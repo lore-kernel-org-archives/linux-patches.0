@@ -1,115 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795858643;
-	b=ZsH0IDKIONWWUSykYbhFq02H9vhpYMgQ6Ua8LfXMCfh61wVrw2qZGAT10Mgx/k650REj
-	 ywObTFVPsOUnJQaOXU7rx9TGnRBcoYZPSR7hARtPRlnlS3LclckA1Rigv9M4enBOd6pJ9
-	 /dod1bRrRWsRrkn5g7NdbQ38eOu2CDxr5SjmhAYJ7VPMeKM83yQVeMG+iUqd+6gJXE3wL
-	 WqOVKvXJ2d3EkxHKn1qC1HjWkf6Cc7jsX42vV4tK5chGJTKClbRLaH4PNRO0vEXzDc92s
-	 IIvJXbRsPQtF0z01z3b9mYMIyNmaD5MoY8Lzk8Wyid5mhErPNxdUcpPZp+2ji8OZ0KA==
+	t=1795883998;
+	b=KZndkp+X/arf8y5+NGcnlNnHp9fr1f4kVU7Q6XJmJ5hUDaCfzAfJgl2rFQyMpjVS9hme
+	 SCbCIXd2cLcDQmUzYWIMXJSnTbaHqKG8dSeCQabo2jYf1l1SF3JF1BbF2g2nTe+fkNEMX
+	 T3iHNalKKdSGsGygjnWz5dZVMCgzlr4/t/zQ7l+g6uQaH10MZe3ngcerNr6t0KG26a88n
+	 L6mvhSafVnKAgD+bkarNzcSiier2Y/7NLvTOHEz+7d11NuEhPNx+A0MPIfpls82iNvc4L
+	 bre+vNErqidCRqcL5FQpV6uaWVNzIUXVM5GrDZpbz3+DTLl4m+FfPLZz654ppCStz8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795858643;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ON/Q49BmG2PkI98HJ4JcC4mrPtdU+GWc0UAsu4CwRZw=;
-	b=cd01KHobVWuD57YDYZQGwCIpb3nCrzxxgWPoxINnim6vqlnr/8PAdf4sPCc7/AgqOsT6
-	 BiSEz7RbXPZUexWHEw8lHbBVmc0C5uo5Jg5+IsWiMskqKgxdPs56FIHSa9EaVFlY9NcOP
-	 VzuGpuPpRu53mr8GFMuhbrUySo1wIMpXHyn5ADgBP9R331h5dHB7anFpdYjok8xemNjdH
-	 BswHKBh1SJ+qFdAw/CURGr+xqIVHKsAJo1vWDZVQ/GeIsDOVXxgTP+1yyf74pY5RVchw5
-	 Sl8gw2iwZmRnQaGCEaIg4s5KwwCBfa95mlUZou6ixy1xCf52wkspvZdItZimdpRJBEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795883998;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=Xmj5oVcG3ZMhpzMx9V8DGIeVZkPO3QyI7dk0nE0g6aE=;
+	b=T10zNHO5HerJI3kc0fCqH70jvMEvXuNdssb+BjI65bv4sCgpW/Pzpo3vl9pBdwDdHJLd
+	 S5J9FmH88kNgMk9fHWt+ZinNOzB4Wg9ew0A9PzOwrBk1yFNDHir6G7ysF1pcQJnpvAkdt
+	 0j56aA8f6fnn+FrTCB9CvehupMlSZlPEHE9HH+jNAcD2dGRCiYQwHhFmnxtDH+EAM97Dm
+	 D5zLjYAGztnXZX4ucV60GVWgmtQ68wow4WSRsWlR/YzRfw6XsXnhjfXKHrKKVYbx5QwF6
+	 Rhg3YU6WmmT8p/xwm7iayJwE9g6Afbu9iDBEnG9c0CHdhleoncga6MEjG5m6XK3hlXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=VWD2+Nao;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="FR/nEjQu";
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nKWFooM/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC72606A31F
-	for <patches@lists.linux.dev>; Sat, 28 Nov 2026 09:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BC72606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A03C606A329;
+	Sat, 28 Nov 2026 16:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm2 header.b=VWD2+Nao;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FR/nEjQu
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id B9D7A1D00596
-	for <patches@lists.linux.dev>; Sat, 28 Nov 2026 04:37:22 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-02.internal (MEProxy); Sat, 28 Nov 2026 04:37:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1795858642;
-	 x=1795945042; bh=ON/Q49BmG2PkI98HJ4JcC4mrPtdU+GWc0UAsu4CwRZw=; b=
-	VWD2+NaoHPWfUVhPQ2Eev3dq0XJV0anSq0NSXvNJd+9Rk6eXjMB9g8nNfYALoTpR
-	izsXFAQUUQytLLUnl5VaOwxVnWqqR50yTmtOZDfXx9hltATVHLdfEt4h61tHu0cG
-	EZ38dDMJLAT/iH/1YCV1UoUfNj1w/K0euytk4QER0RQxjUuuY4ZnorpL8macv1Mw
-	MlMYJcJehpM5XMXDv9ODgZK+OMMAXUCGmaoYk/zWVvfhjwa1g3Ch7kXv0XYkfrEO
-	9ZsxJDHZ6hottPEfo4XhrXrKOMFqiWy4pFnwFCc+Fr9vl81NsUa2W+aNGRHMXBhI
-	PBw6ZgJDD41HuO9F6v41AA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795858642; x=
-	1795945042; bh=ON/Q49BmG2PkI98HJ4JcC4mrPtdU+GWc0UAsu4CwRZw=; b=F
-	R/nEjQu1HfI8QQPUPQJdt7ea2Whg4uYqHXcOAYRCrQ9f38XTgkeryXlH++etXHE+
-	MzXw0Ea6BQha8vgeg5r775ogGG2nhg/O6UWrYTJMZn2d7GENW16W7Vinf54JcJrb
-	GcRLWRtRb2JEei8LgSZVdn50+OBEpgiYHIq+jI/Exx85Bt+q9BRrw4gpZlLqDp5l
-	NVxB+KacNEIWP2qS2SDCtBHeq3ODOmifq6lLY++u+os9C4qc7FjW58EevDG2/Zws
-	18ViGaBcrtSSh7/MSHPcLMxski8chK7hVdyYzZEy3ixHofA3MFIr//6OKow4vXkp
-	ZVbrSvmoS8Pk4Y80SfvCA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795858642; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHBhdGNoZXNAbGlzdHMubGludXguZGV2Pg==;
-	s=fm2:rsa-sha256:FS9C8B65U8J4M7Itu0TzPefJr/U/mbUkbuMNk+RXKFRSw8k
-	z9pKZKwEObSwhHVyoWYhLew5YuvD92m18huXiR/WZtFVlL+vAfhmjCtlSOEETsZe
-	+EhenENeyVzsu3TiOjipTIdleUiCdl7c8YIPlpCV4Bm8VNZddjPFHJa1UYDU20zQ
-	sEg9lJATCwe4Rwfvl2D/W7PSHIEi3ed06XuuE4nNWn6zplUJgCCKPWjrmyPvJPdz
-	Sp8WQEYdSuUAPQDzlmdBPRg4HB4b3523lhm79wxr5B3dEEztr2l2E2iho15dxGPL
-	kSLRhWIanitybBDoHC15zqPhfSwNqP3QeYMtw/g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:cnN87Wf+7hjshH0V4Qt+K4hTrkQ6pHC9UfXCCRwn5J4=:FnGsblhkd+jYsthEwGOdSaNMtkmpkDhnrIki6MiYo0Q=;
-X-ME-Sender: <xms:0aAKa7-Y57qIMt_NUhIlL1u6rgryUMZ-4Ylqcq6bT7XtemtddkZNbA>
-    <xme:0aAKa1aK_yIvGJ-Xvj3BySa_3-Z0NTdaVdMhN7LyAaWNid9gLZxocudkOYohq2Yh5
-    ZVukRhStMzAWYpgA-3ZnGENXsVlBLLYqycfo_8ZfD3Va_xUYInPDSk>
-X-ME-Received: <xmr:0aAKa6wU0uvRzEAjXbUET-qEAU8DSWUFgyJWvIwqji7BZfKowyico2iZvtKbiDeEKqFEhKw6XszHTtFRqpBY6G-dBFrm6SZX>
-X-ME-Proxy-Cause: dmFkZTE0x5ksf0UACFAcTnq4kiNvwSgArjh5zvfBC5tbPh4OGlJtD+wmDkfcZrmmPOUBwf
-    qUMkSy24uw1lEen9/qg97cZK9ITA1HrUjnh59OI1sc6vMIAWG8iCpxf/ug2uuFoWdyLRmS
-    8Uxxt6SpLFVtsN5Or6FR3yoS+x7I056JjLR8Ycb5wsuu7HYBU05bHwVQ/KzfY50BI+6hgp
-    CaGbSFifV+uyjolzi/47d5iUiu3/9fprPXC6KLvqqjcDB7E+wrzVqC2vTOH/yP5SvAgXE2
-    lVuhCaFhxCbJU1hVDC/xDAPMzBB/Snih6QF06gY112vLSkLa1z43Dysp7pKM0HYCaRiTjD
-    NfkW/5NA88O5D3BLQRvMex9i4GS4IyTJ7FeL0rgf0GMeXDTpvywYHhIH66/az6w6BtwXjo
-    wPXPMyFOUzpAjYgW4vYj6YDqvNbRXQVcEjLpwE4QNNTTzqfX+I1fKva8Z68wPX9hn+B64f
-    wETEJKBClflj6qkXldH9aU4QUR9HncvHvrX3ccY3wrj9SR0V7PyW11COgu7MxThg2XW/wt
-    Pizl24IC+iVLQXnq0c9kh89SynX8L7qvmAS0x4I5JdMVYqCWTaadySZ6BeUw+CB9clyrCr
-    Gt+Hv0KLxEWyl4nnGoeDte8jHECUEKDWzpXFtpRhkhFWdFqqezXx4UKAdNcg
-X-ME-Proxy: <xmx:0aAKaz8OAdn4Dz8bTVTxbt-eF54jJJ0GqHtmymzQTn3wejkTvnqDIg>
-    <xmx:0aAKa2xBr9ynGc29xlmGia0GJ_DycH_P7MXbK2DLtrX9BZM5I5byJQ>
-    <xmx:0aAKa4sEwGy1lRZRZQRjOiZclq6gwpGNn36DSpgmmVc3B08meOy5rA>
-    <xmx:0aAKa12FCVZsrXyxJdDKo2VjlnZgm4F2H6yozObwAW9D7jzN58W61Q>
-    <xmx:0qAKawXxaSAR9uEcsdOWb1Wn1xq7vCfqyzHkBolY1MiOBRYBcUwiK3K9>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 28 Nov 2026 04:37:19 -0500 (EST)
-Message-ID: <f7694e69-306d-4f70-a9fa-815c81ce1b25@pobox.com>
-Date: Sat, 28 Nov 2026 01:37:18 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKWFooM/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02CBB1F00897;
+	Sat, 28 Nov 2026 16:39:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795883997;
+	bh=Xmj5oVcG3ZMhpzMx9V8DGIeVZkPO3QyI7dk0nE0g6aE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=nKWFooM/99UZc3nMM8dhy5+pchlXWnzblw1BIM6mYzA6LTHOSU1sM6pPviNuuKekm
+	 vePaUIaCuvueIrLnTbqh/J2MJIcNTNBrLs9cJYrksU+kvs4gQjhSturwzYa+PRYUq2
+	 DHlaQAG652HC86XLbpu8HyPnfJofUYY9RiolyqAAZ/MIxYtEZpqx3ZrO+UrD4g1DUd
+	 YG3NPHT0j/s1Jrp1TsaRllREXrcilKBhiixEJmB2a56KiYGCua7ZBpD3EJN5NSx8MC
+	 5IBTRkRoo4l3SJtgZGTZ91399ktjQOeTGKJsFHvU1K7WnXhIQ7ZpfTAY5uWu27O8Ge
+	 LQn10Y2qr+zug==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <awhVoDXluqpncgcd@arm.com>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-5-aneesh.kumar@kernel.org>
+ <awQd81MwZqi55gf8@arm.com> <yq5aa4mybbmv.fsf@kernel.org>
+ <20261124134621.GI9566@ziepe.ca> <awhVoDXluqpncgcd@arm.com>
+Date: Sat, 28 Nov 2026 22:09:33 +0530
+Message-ID: <yq5ao6b83o6y.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -119,46 +116,52 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5.10 000/264] 5.10.276-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261127052100.671985356@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261127052100.671985356@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 11/26/26 9:25 PM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 5.10.276 release.
-> There are 264 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 29 Nov 2026 05:20:35 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v5.x/stable-review/patch-5.10.276-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-5.10.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+Catalin Marinas <catalin.marinas@arm.com> writes:
 
-Tested on 2 amd64 laptops (a Lenovo ThinkPad T14 Gen 1 and an Apple
-MacBook Air 2017). Working well, no regressions observed.
+> On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
+>> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
+>> 
+>> > Taking Jason's feedback into account, we could have the allocator
+>> > request compound pages and recover the actual allocation order with
+>> > compound_order(). That would avoid passing an order to free:
+>> > 
+>> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
+>> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
+>> > void free_cc_shared(void *addr);
+>> 
+>> It probably shouldn't be order here, that is hard to use. Just size_t
+>> len
+>> 
+>> And round up internally
+>
+> Minor point in favour of keeping the '_pages' naming and order is that
+> it makes it more obvious what alignment is returned for code that needs
+> it like the ITS. Otherwise we can just document it, I don't have a
+> strong opinion either way (only that it's simpler than what was proposed
+> earlier).
+>
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+Thanks. I'll keep the byte-based interface for now and document the
+returned alignment:
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
+void *alloc_cc_shared(gfp_t gfp, size_t len);
+void free_cc_shared(void *addr);
+
+This leaves room for a kmalloc-style shared buffer cache in the future,
+where allocations could come from already-shared backing memory. Callers
+would request a byte count without needing to know the underlying
+allocation order.
+
+For now, the implementation will round up the size internally, allocate
+compound pages, and share the entire allocation. Will add this to the
+kernel doc?
+
+ * Allocate a physically contiguous block of at least @len bytes, rounded
+ * up to the sharing granule and then to a power-of-two number of pages.
+ * The physical base address is aligned to the full allocation size.
+ * The entire allocation is shared and zeroed.
+
+-aneesh
