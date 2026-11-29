@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978818;
-	b=A+R6M5nPyclNUz5hyG3qdg7IOeR3DbgHBM0nYd0IxPWJDfebJCypIJBHQxr/F/2KkQi5
-	 o6USZQiFkwaIWCX+LyR+3KBwlZ76/Ra3X1f5YZZW+TCFovfrsZWtFz4HFlo5KBRsN14Fs
-	 elsEAIl1xnzPDR0Ckalx7UkWy6VPZ+jOk6CGS9TGwASHX9Y5ofwSsKlbwGr3akIBnQRHD
-	 DiaYDIUVhe8z9yfxwwP1SmkfN5aYwgmG2BE4vBi1NbU9jFlJQzbn5K1E1RfewG6qWRkZz
-	 KAKxK8ltJYyNbvmi+9BUdFxsqSxZEXwobkOnGqJ+923fiLax/S3eYLSZT4FCvSSijiA==
+	t=1795978819;
+	b=VrkVn6l5Z/drrwCBXxFHv4ZNOr2M6fZBRbClfYqWhfrSVbHf2/hUspl1u1OTs5uvxXqI
+	 QT9bjSnXGE4LaHUmX2Fn0DNAhsA698/gA162vSaOV5mVuTZkkQS/p+haCa2d8eFIXAFBk
+	 AYEsQ1ON8NMP5EEohh76Ys+XQ/LBLa15S+T0EuqXVcO1R37/SCoUsIcS7fC3LKcb/lv4q
+	 QVZGF8YnMgxG9O8NhlHMIPPdQgURws/KPCVBrvEDXtf383UUWVnJqjeJsu0MwMLCHrFSB
+	 EXMwCdMqjBXmxR4905ywnlhnJCQujhfPIcy6iXh+UMf2dYW8iz6+vm9qUvufZBIDTwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978819;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=niWp7Kv9Fu76yS6uL3cCxGYvQfL6CRLOcQSkRgyjHgY=;
-	b=mDP5Su239MhPMC8i7oLSb3d2940qCIt/vsNHOuG6rfcGub01d8hLKXqkSHKEUPEMcc3p
-	 F9QFe1pzszgynHzB8WCfXX+s1JAbRnz/E6Gz71RG1rT6cEl6lyKuCBDuNugMmFghVhise
-	 +jVGNSGC0u332yS1yeL6ct01Mknti1odJRDOUyLBqdj0+BRqJVBaCBGYqycVnsJuSAl7R
-	 JzFvsn7uzg9mq1QVt6NWrOXEP8Y1HejjFJVcteH+ZAvT60ZOJhhlU4t1EnmlPFUsjtIEc
-	 IWNFMC+gl9g1Y7afvRQwAlSVGo34WPvqyAKUjMtM+x3bQeWNN31M0uGowk45HD8WX1w==
+	bh=JaG+UNdlla1X4nDoAgG4ealawe7IKT6/OBKYF0L0n58=;
+	b=JcmtKxfI9ervY80fzphZtcZa/eGjJY20v7KjRWiUv9YO7RDDyev+8HLUf6UCgVRujo1F
+	 PkN5pD13TKnFP5FPnXZ7OoBkIhh05qpVC9LLGadYEatLtQdvjT6frZqAzeCuIe07iYawG
+	 EwgnKmPEXQPmBvJPxNawxmlgzIYD/hk667AJboelDp9k/CuM0mDezjlADFzRaUwk2T4kJ
+	 j92hL/llvgQ/lWYVJKe8jD909jNHVAy1ZxcNOYqTqQXUr3eBCz+LAnrgdmUB8kOwbwHd5
+	 71WXzMh2U79pufTU444SItWj0QeK/sFAImNLIpfPit9QvtIhAZb+Tg9SWwuPrcFGklA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKocND5D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YM+TsR1l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96F5606A32A;
-	Sun, 29 Nov 2026 19:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87CEA606A31C;
+	Sun, 29 Nov 2026 19:00:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKocND5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3DBF1F000C1;
-	Sun, 29 Nov 2026 19:00:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YM+TsR1l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194531F0089B;
+	Sun, 29 Nov 2026 19:00:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978817;
-	bh=niWp7Kv9Fu76yS6uL3cCxGYvQfL6CRLOcQSkRgyjHgY=;
+	s=k20260515; t=1795978819;
+	bh=JaG+UNdlla1X4nDoAgG4ealawe7IKT6/OBKYF0L0n58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MKocND5DyJCX37HG8h/Ogt6kFjibhKOv8wmS3TA16BYT+1JlM3BXpBevRzs1otyVo
-	 bxpkkjOqVPBxdYOiLyH13Xog/wNsjH7XjJxUSNLdiiFMVs7PT2EttUgmziXrffXPCc
-	 xZdLJ65OhJwtZTx63O07OwZr2ku+2hpj7CkvrkCRyT0t2+uKKaOu8mIPxWNwJyErhI
-	 lYoh2J34qfneZ18BLncDYs3lLKNG30efMUFGJvpXjaJx3oY0g5xNwHoBhhiNITaV5L
-	 VKTheIHjSn60thGBbk3xMamlY1BGKUvNgi0+wa2lpxL1LLTdfSc3WLuyPc2c4ybdOy
-	 LG0J7SXALZorg==
+	b=YM+TsR1le3fN10BfnrvbJZ488BZxUSiIKKyHDJki30Z/96tOmfGOwv37tYExkIKv1
+	 fXIOgsHsR+5Y5/3yuIqt6qKG7bXfbrsBTVGaqmGctPK+igp6BZukC/wEUELXn8hzdF
+	 rjel79jwfILKdZt5SFCWc7rQhphc3sNVhmVR/ODny+05u8c+cVrVmupn6x3E9j5UP0
+	 MUuJcYfYDrARB4tPmv31m+IL8m2uJQGolTEd2kE2IT14j7aVUulYD+JmDnPRJIB7qO
+	 gI3UF5+JX3/hjba12CBADrpq6nt6WKdOGOphV7N4vS1HyocDXwdLnETfCZ8+cd459a
+	 DcLgXgc0KzmBg==
 From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
+To: gregkh@linuxfoundation.org
 Cc: Sasha Levin <sashal@kernel.org>,
+	feng.tang@linux.alibaba.com,
+	horms@kernel.org,
+	pabeni@redhat.com,
 	patches@lists.linux.dev,
-	Daniel Baldin <DBaldin@dspace.de>,
-	Pascal Kneuper <PKneuper@dspace.de>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 6.12 813/816] net: stmmac: restore NET_IP_ALIGN in the RX DMA offset
-Date: Sun, 29 Nov 2026 13:59:38 -0500
-Message-ID: <2026-11-28-1-daily-reply-0011@kernel.org>
+	stable@vger.kernel.org,
+	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+Subject: Re: [PATCH 6.6 0266/3318] selftests: net: reuseport_bpf_numa: consider cpuless numa node
+Date: Sun, 29 Nov 2026 13:59:39 -0500
+Message-ID: <2026-11-28-1-daily-reply-0012@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <27473f99-4847-4ba3-ace8-f3c74682ad7c@oracle.com>
-References: <27473f99-4847-4ba3-ace8-f3c74682ad7c@oracle.com>
+In-Reply-To: <20261127220309.2088120-1-hamzamahfooz@linux.microsoft.com>
+References: <20261127220309.2088120-1-hamzamahfooz@linux.microsoft.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -65,13 +65,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please backport 2324c78a75c5 ("net: stmmac: Set page_pool_params.max_len
-> to a precise size") before this change, maybe let us opt for dropping
-> this patch out ?
+> This patch appears to be causing the build to fail. Seems, like commit
+> f2662ec26b26 ("selftests: kselftest: Create ksft_print_dbg_msg()") is
+> missing from linux-6.6.y.
 
-The whole df542f669307 ("net: stmmac: Switch to zero-copy in non-XDP RX
-path") chain (228, 229, 230, 812, 813 and 814) is dropped from the 6.12
-queue, so this one and its 2-byte overrun go with it, thanks.
+Thanks. The file only needs bool, which f2662ec26b26 gets through
+kselftest.h, but taking that commit breaks the nolibc selftests on 6.12
+and 6.6. I've added a one-line #include <stdbool.h> to
+reuseport_bpf_numa.c on 6.12, 6.6 and 6.1 instead.
 
 -- 
 Thanks,
