@@ -1,98 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956167;
-	b=SkoM6XPPi+KtvfHSZ2xQ+Ua5IoypsSJeDNyT2XpbRLB6CzVTBmn6Wno+QJVZg+HRduc0
-	 +8Sh/5I1PB/sQ5bcGz2dlCcOfPyAJjCi2BT8XDI/D5nW/6dhu6rh3HOxJhA+uRnXgN6eo
-	 N1i9hBRAIQCKnuZC+VBhrMIyR06i6rs1Vq5q3EFIU6bsHH68Ge84VjF4Z78jGnxGtxn8C
-	 HC+lQe72RUR0VtlwWi45l1Dorj7xt4WEDyMuWn9FC/sQzEjWRvaoLG1C3kpr9zoPJlulv
-	 wTxVGSzp6fhlnfGK7iV/eeQwIfd++ISpPz9abyQQmCNy2Fl42RaCGwOlsuF0eGo1mQQ==
+	t=1795978807;
+	b=bZZzGbs8viaHx/IWz7cb4L16E2YVeLlGST90YF0vBdTqe1565C1n2Ql4jmf00jSh+HB1
+	 jQvMsfeEhRNR8D41EyKKa2PjDQxh0SAcyw9ddMl5krDVqAMJYT/YJ7nS14lb08ms4xWOt
+	 M6fZ6xm/l+KJG6ZVO9a2p8T4vKKnmkbjejK5O/zOUuiaNDC9O7FujfWXniu6v/szpLuHM
+	 zOhT3gtLB1dF3M77LGk+NtybHgI8IqgdFszEcXwlqdL+r/ogICONhvQ0zqSHeycxFKlux
+	 8PyCWsIJS/fVjhpCFkyAhBifbexCL54aTyNh9bUIpuNl3Ldwt6EGA8EDb9JvkL8SLcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956167;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:To:Cc:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9STeEX8jKCRCoFL5xCoEMvdqWWuvwnRE6Z81wgG+JgA=;
-	b=UxGP+crQazDNKuWlM3trJy2I6F54VpOg+5Cv17ofTUm4a1jeBvsT1tgB8ojR/9JuGqdX
-	 9QaH4XeqbDpblw5Ka+2e0yOFHPXKwvwF61OGm6M5ZEMU+tUpuEjP6IvAKZf105sAxV/Ga
-	 Da/7fr8nGXxeCJi40aegyCsX4VXzliWcXmOBChqEXmyAYThQBq6Wc9NKYcZONaDgJThRL
-	 0bjKR0KhBR8aWxtjER4mxrpiZ8Tj7V7NzsRkYIEympKbwSiob1Aqx0E6erb0NoBKdVmMc
-	 BNyPtAbF5o2OLgp4V3Kc9xO5KhsJa0DaAaTqnYbrtJljpQAsJfArTdRiGENppxK7v/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978807;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=sYfqRlACgynqznlgQeFlmR1+mJdKeqCL/q0RbQOZWWc=;
+	b=SbLbhg+LXMi39JOBcadiPBg636FY3SF0iitANKZPd0oiCXnB9PlHMGLB5aqznYWarwJI
+	 u17ftkqumeG1P05ibsfGVNNAWtOlhz1172XN4UFJgkTcgGWumwf7n/hmJGfQIPEFIfU3k
+	 sGME3uRBYMs4MVSk5EMp9ZLhQhlhhsSeQb1tFA3f9vpL0GL80uLLEFoOMmri3gFoINmgw
+	 x9WUCYII2xCGaSN2KN5bTvd/BdUsNQp+ffIZzPKb8SbwFjdKRujOxrK4oXtgw2aI6U26a
+	 WD3Lya0APVhO4RvqWHrKFYYB9ImH4X8Pu/1jS8gz/NYd8w8MXTTMU6wAhypVBgK49Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqd9zand;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUHTKM6D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4119C606A323
-	for <patches@lists.linux.dev>; Sun, 29 Nov 2026 12:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4119C606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5455606A323;
+	Sun, 29 Nov 2026 19:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqd9zand
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5365d725440so85114411cf.0
-        for <patches@lists.linux.dev>; Sun, 29 Nov 2026 04:42:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795956165; x=1796560965; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:mime-version
-         :user-agent:date:message-id:from:references:cc:to:subject:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9STeEX8jKCRCoFL5xCoEMvdqWWuvwnRE6Z81wgG+JgA=;
-        b=fqd9zandEN29utPx7hdodqs4pVL180P79PGDqErPsLdjCzsMP1ijVMAaiqvDwpixHG
-         K9qmhCgIssOF9fdvYymmdKKnP21ItpnheIKSm4r+IsfvLKf3hVCxzCum2c3/bmiFQg0Y
-         vWWdLKwBrDuldEJPLs0CqMNkYqMiep8kFmbWSmGhIwLqdQj0LDc2NCB9ATBTckPWW39P
-         QfCI8v242S2EiKnT9acv9ipF2N4Cs4MK9wroNTbrD2fHE9rDqC9QbwWnJoeW9YTNoY/l
-         zyDsvG79vcmpDFkn5ozNfWJulrvicmF34DlqPG2fZtbVC63xa9Gp4jpg+IvhiRypUCsf
-         fIhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795956165; x=1796560965;
-        h=content-transfer-encoding:content-type:in-reply-to:mime-version
-         :user-agent:date:message-id:from:references:cc:to:subject:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9STeEX8jKCRCoFL5xCoEMvdqWWuvwnRE6Z81wgG+JgA=;
-        b=nKT31FhTw4V+7cTpBZV6SruBThXGfeQaNoJk388tjdqgEfIbbbZLJPfgXD94XI3Omr
-         IogGMJsCid6G9vg2a1DTJCE/gap0I2Y6MyAxu9Y5J/hzOoGVLcz3ErYl8ykc/juX+7oM
-         KSbXjcpV8ZgeHIin5NQv5P8E1gTMwDnzwTRmq4eqtcQ0Nh33sMVfrbXvlDmDDLMTAAWQ
-         CyDxIUAou/y5rRaP5Jasdn+JybDn5geNrsXTuK+3zoMBiIcbDwxqjR5t2ybk3M1kRlxZ
-         mt/uNFulVB2MejOX6EXsiSNmWI0N2DPuFFynOauldrZovW1DT/ycw22WYmhmeXsmYFHe
-         1ydg==
-X-Gm-Message-State: APuU4Z9/PGEmBVaDNrQSH40DzMc5+VDbLI66d8m2hRvsJF1XM1ifgORW
-	jelJp9aW++Q/JygRRuPDXEyI671VkuqqV91YPA7Er/LJZCMV0o9Le1M=
-X-Gm-Gg: AZFdTZcuRGuQgAnIQVyqd1pSZl8nicHhYwVZq4gPBfjH9DQPI2wCyXJrpkhuNXF55VE
-	ZeLV7dwqxDvD3EfacP7MbzHFIjERCGSKc/uBgId5SnGisl7w856wRGTQ/V2/TaXFT1BErlKbee6
-	8ZhGc0MIkKC1nuKq48BhrjAb+2AkeIvhhY12TkOOWF6xoBF1M3skdTER5B1dEk3c26YMnSNYHL0
-	bd6Wckx5wUj0dycW+gZVf476N4T05VZ/oPrtxR64zrRwvWDl6DyAksg973xlbI0XLfBO8VWKXXB
-	+XilGTtubURqlgCEc2ArgOQCNxEM872qSEBb1nUSSe2/OeZGV3veorPimybLYXWcUnp92UclpAC
-	jbUVy2fxNM3NFsOWVFpYMj74nMGqeuLnaGvd9n2J7l298rdFn2kjEeJ+ettRuvhQNBYP4bGeTCh
-	3ohOvyrLqsL4ug2PxOZcZl8ID/K/WG9WS5FW19avsTYU/H0FodHv8yxcKosgw2l/pywc1P2g85I
-	NB2vflwc0pAp/FzvcKdsXqOmCFPoWk41pspELNVsuFJYkrrc54JfZxaC/HrXBHOfNAslmQY8Oo7
-	EAMIs9g35Id1PLHPTNxUeP0tB9oguxkeGh5HGlPnB4a6YbVI6Sj8sP6Z3+2pYH0=
-X-Received: by 2002:a05:622a:1386:b0:536:6ee1:a106 with SMTP id d75a77b69052e-55d76ad3f7amr577889881cf.64.1795956165192;
-        Sun, 29 Nov 2026 04:42:45 -0800 (PST)
-Received: from [120.7.1.23] (198-84-204-175.cpe.teksavvy.com. [198.84.204.175])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d788506b0sm252020131cf.17.2026.11.29.04.42.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 04:42:44 -0800 (PST)
-Subject: Re: [PATCH 5.10 000/264] 5.10.276-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261127052100.671985356@linuxfoundation.org>
-From: Woody Suwalski <terraluna977@gmail.com>
-Message-ID: <6d53c85c-480d-7d5e-673d-b66938693f6a@gmail.com>
-Date: Sun, 29 Nov 2026 07:43:12 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101
- Firefox/140.0 SeaMonkey/2.53.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUHTKM6D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9461F00898;
+	Sun, 29 Nov 2026 19:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795978807;
+	bh=sYfqRlACgynqznlgQeFlmR1+mJdKeqCL/q0RbQOZWWc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CUHTKM6Dq34OL6ZYapXMm7NL3lvujZS59VnV6/fDSe417i4bTwptbCKnJb8q8MDf3
+	 1mYtM/4YiEkIUJ4Id8NceNFkGQEXtpnU0F+hGb/6hQfEX86HQ0yNnI3qHvrAtAq0NG
+	 x3PqkMrMZ7cWIV8xIiimJde2LywxFVWi3Q9TV960TrJf+LeT9sRyJACu1YPUGSQWMw
+	 5KxFqw7annjTsKzzkRtauuF87xHqtu6tsZUMBJ0AZT817rprVY7+OwcHYDfBmYgNDP
+	 aIVnN7Vg0S49X4IRrAQbjwdQas1J6Z3V3/HO0wXCYe9kd8WpaJkSyMD803MmrZQl6f
+	 KQfSSNbmaYoYQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	patches@lists.linux.dev,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Subject: Re: [PATCH 6.12 453/816] scsi: scsi_debug: Advance the write pointer over the data written
+Date: Sun, 29 Nov 2026 13:59:31 -0500
+Message-ID: <2026-11-28-1-daily-reply-0004@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <05a8152c-eaeb-4d7f-b0c2-0568a3ba494e@oracle.com>
+References: <05a8152c-eaeb-4d7f-b0c2-0568a3ba494e@oracle.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -102,19 +63,16 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261127052100.671985356@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 5.10.276 release.
-> There are 264 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+> I think this commit is needed:  b8fad9f02485 ("scsi: scsi_debug: Do not
+> write a partial physical block to a zoned device") before this backport.
 >
->
-Built for i386 OK, installed on a 32-bit EeePC, booting fine, no 
-problems noticed.
+> Let us drop this ?
 
-Tested-by: Woody Suwalski <terraluna977@gmail.com>
+I've queued the prerequisite on 7.3, 6.18, 6.12, 6.6 and 6.1 instead,
+thanks.
 
+-- 
+Thanks,
+Sasha
