@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006986;
-	b=GYKxYw9qo/vT6e2fjpL/RZnWeSt7zJiyZfZHUfiKgu2rXFwPzYgM4FpHIHdatiXY9wsM
-	 GKI6tXqz6RROPB4qjBXeYEyw/3OYPIGINaiVEdnX4hYXq8sFEzTaw/Weho7zZ1sQ7dn+N
-	 j6WVpyaEPwgYIAt4U3po0TiU4fqRftdoV7Q5LnyV+YXy11drU6d/B2odK4MqyxK8toUah
-	 LlgAAh3HBbuHTKVE8mDqMFODAlrsnItPAYta2Ltxf5rg+5JbBJxSn3b95I+8j1VWcDnDk
-	 +5qZ+HzZQ95Ruj/7rHPhul/kmqX+/thZowd4K2raSRli8OE0fhxsrdgPvEiCnc9zEiA==
+	t=1796009941;
+	b=HejLRZCR3EeNHxKjiju1WbGyimTHUjfFrOHaO8hxPg0C6/nmxJifDi6Vz2RiUPoS9RoG
+	 WqX7V+YFW5Mq33tSCPGoRo8bANzUSCSMcJAPHdf8y6Bri41w3l1YcRTf/0Yd20iZ9LNAr
+	 gBtqRX4Tv3gf4WvJjmXn34wwIefzoLJHadh09W6uP4Ges1VS7vmMwWjiuzE8NvYS+/gwa
+	 hWSbNUCEbnF7QqCxhRoIu0xguyoy187amvz0FUXNSsigldM+apFOuVLz3YudgNrvW1O7j
+	 TncKchu0TeHfK9ei7Oh6dMRNjd0MgWU/Y9idcztGpxbG8hG1QSnJiKOHcNxn7FW69Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009941;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=XnngYehMGIeJsI5iTBqcfdTBu2DIXWr5LGkGhufoVv4=;
-	b=FsnGfs0buVI2kmslbOyORKkbPdWR3uSGeyKG981DKCQN6GmpGX7rC4mnT4YFLpia11/u
-	 d6h7iC+WhilX8WP0SPhiKYgOopaEvwCQ+tFf34A9hW21kcLA3xkunXSnwPInFgsG3bPG5
-	 HVDOsfzNLhKiImXedDSzhAphwa9Uuf7ZF+rsOgW8JdLM3sCC25N1CrebWtkr/tnlo6YvX
-	 h88pq+nWU5oSqiFpatQHfGO3fDrOMy6YfqF+TGxetUMoZM4JD5tqdy2Vai33AyKIWV8OI
-	 uL874rqFPwhleXTC256ZSHppKUo1m+MmI4SfmtUR5osdsfoJVYRVqVzfaOzMSH4icuw==
+	bh=M2T7xVcn2Ej0ILSZWeLe9g+OP++Fc3AfZJWp5AP+1uc=;
+	b=PTSaA3OlErEmiNK6JTuEqWsSF/HFT7P6hjHdrqHsvDEruFXu3f9GQvQ6ac3Z1DUOoRao
+	 vgUOAbvOpGEpcLh46IqVg3iygK0eU+Ty3MeUV9sol/KHgcPMsheVuarutGuGGWu/jnATG
+	 bWx8pM5tEfygXgEKf+0E/FJAfYIR7rDqQXUMG4aTNy5bEm+mkk+bu/b0abZQ4rrGyIhE7
+	 BCWZokz2/FX4PKe4zpWnpUQO2UsAIYRKa65ngw0MPED/tvjguHV9IkMu2N4Nuduk4MxVq
+	 Oi26XNGk01T8lsvh903SeCml6kejDycCWY1324pPB+afbvc2sw5j/j4/IZq702QoyQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFimlM5z;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lfFSEhxq;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998C6606A327;
-	Mon, 30 Nov 2026 02:49:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998C6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCEA6606A329;
+	Mon, 30 Nov 2026 03:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCEA6606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFimlM5z
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lfFSEhxq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796006986; x=1827542986;
+  t=1796009940; x=1827545940;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=aSpXU3lybEnS3Avc0kizjMar+Ev6TqYZM7qXhNN6bMA=;
-  b=KFimlM5z4RlCvHPy3kSKlC+B7B7hVk66EZTbhZHjxJajSfyJPSAu9lcb
-   SntP4OBP13rDxuYggF7/YzP9936PYaAqyASKGJjKAg9IcIC77xSgQ+gBD
-   Aung2//jnRQAEP1sQpDuyo5gAz/D4MIdvxg503C4wSM4934kNGIYoZpy+
-   7vS6C0ah2j3Kwfih05BObaBEA/KgTALd7Ndz8a43V0C1+vlrdlmCxrKpN
-   UIifMsgV0wImZEyjh1AUot036ty0+c2etRTkYEIk8f3dcC6lT7A1nXQYo
-   ydlF4oxrBycUztYipQnAsjTtd/lzsfqMxh9W48jX8WbJrQIPV7Y4u6vtQ
-   w==;
-X-CSE-ConnectionGUID: LbWBOQ/0QceUtc22cLJbag==
-X-CSE-MsgGUID: 9iJOxEIATdybUVclSN3V5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4731092"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4731092"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:49:45 -0800
-X-CSE-ConnectionGUID: d0codUC5SPqpBKgx2EcAQg==
-X-CSE-MsgGUID: z33Gwwu5RQ2/k6sqp19l6w==
+  bh=PR1zwOi+wzopzrFSgj1FcKJLMDt3CWV32oiuzKbhDCY=;
+  b=lfFSEhxq5hxPlpr6GvNLABGU6sz78tun9ZwETTTUgtah1wCPPcBYAshB
+   S31PNBw+xKVg0hysGlJRggjFuSy8WvDvDE0cH6Bj/M90rIT+uNK0pM7bm
+   /dmSk0FqdoHAPTrf4rTI9kXXDha0QpEhUmQz/KhXYcSKbnYp/bmTpEJYE
+   hNGEA81/F8gNNglXFKJNgVJr70favFkLdtz9TxYzUccfUqfekgygxlD7F
+   y0rwbcb9bsmOZUXi/rlpbWEC95fQCLmlR0ui0vXi5Scmw5Qgv6Egyw9yn
+   7o5tJ4q8sg2h3WezCeOP/46iihxphrU/cRP9BVzy/YiPpy/CMoCo6MQGT
+   A==;
+X-CSE-ConnectionGUID: mCMiraLhSDq/gbei/EzNgg==
+X-CSE-MsgGUID: MDc4WFpERQuSX5ar+Oe6tg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4815615"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4815615"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:38:58 -0800
+X-CSE-ConnectionGUID: Vx3kQIvITCeBqyEohd4uqA==
+X-CSE-MsgGUID: sY6S2EFjR2qiyTBaARFr9Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12691421"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12994729"
 Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa004.jf.intel.com with ESMTP; 29 Nov 2026 18:49:38 -0800
-Date: Mon, 30 Nov 2026 10:39:03 +0800
+  by orviesa001.jf.intel.com with ESMTP; 29 Nov 2026 19:38:52 -0800
+Date: Mon, 30 Nov 2026 11:28:16 +0800
 From: Xu Yilun <yilun.xu@linux.intel.com>
 To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
@@ -89,12 +89,12 @@ Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
 	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
 	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-	patches@lists.linux.dev, Lu Baolu <baolu.lu@linux.intel.com>
-Subject: Re: [PATCH v10 02/18] virt: coco: tsm: Require PCI operations when
- registering a TSM
-Message-ID: <awzhx5VvnK/HZyuv@yilunxu-OptiPlex-7050>
+	patches@lists.linux.dev
+Subject: Re: [PATCH v10 03/18] virt: coco: tsm: Remove the device from lookup
+ before PCI teardown
+Message-ID: <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
 References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-3-aneesh.kumar@kernel.org>
+ <20261125081121.379481-4-aneesh.kumar@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -106,21 +106,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125081121.379481-3-aneesh.kumar@kernel.org>
+In-Reply-To: <20261125081121.379481-4-aneesh.kumar@kernel.org>
 
-On Wed, Nov 25, 2026 at 01:41:05PM +0530, Aneesh Kumar K.V (Arm) wrote:
-> Reject a NULL pci_ops argument in tsm_register(). Every registered TSM
-> now has PCI operations, so registration no longer needs separate paths
-> for TSMs without them.
+On Wed, Nov 25, 2026 at 01:41:06PM +0530, Aneesh Kumar K.V (Arm) wrote:
+> PCI connect looks up a TSM by ID under pci_tsm_rwsem. Previously,
+> pci_tsm_unregister() released that lock after tearing down PCI state
+> while the TSM was still in the class lookup. A racing connect could then
+> attach a new PCI context that the teardown would never see.
 > 
-> Registration guarantees pci_ops is set, so call pci_tsm_unregister()
-> without testing that pointer again.
+> Remove the device from the class lookup before pci_tsm_unregister() that
+> destroy their contexts. Drop the device reference only after PCI
+> teardown completes.
 > 
+> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
 > Cc: Alexey Kardashevskiy <aik@amd.com>
 > Cc: Jason Gunthorpe <jgg@ziepe.ca>
 > Cc: Lukas Wunner <lukas@wunner.de>
 > Cc: linux-coco@lists.linux.dev
-> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+> Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
 > Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>  drivers/virt/coco/tsm-core.c | 20 +++++++++++++-------
+>  1 file changed, 13 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
+> index 3e45b58183e2..863e2f5bb166 100644
+> --- a/drivers/virt/coco/tsm-core.c
+> +++ b/drivers/virt/coco/tsm-core.c
+> @@ -56,8 +56,8 @@ static struct tsm_dev *alloc_tsm_dev(struct device *parent)
+>  	return no_free_ptr(tsm_dev);
+>  }
+>  
+> -static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+> -						 struct pci_tsm_ops *pci_ops)
+> +static int tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+> +				     struct pci_tsm_ops *pci_ops)
+>  {
+>  	int rc;
+>  
+> @@ -66,13 +66,12 @@ static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>  	if (rc) {
+>  		dev_err(tsm_dev->dev.parent,
+>  			"PCI/TSM registration failure: %d\n", rc);
+> -		device_unregister(&tsm_dev->dev);
+> -		return ERR_PTR(rc);
+> +		return rc;
+>  	}
+>  
+>  	/* Notify TSM userspace that PCI/TSM operations are now possible */
+>  	kobject_uevent(&tsm_dev->dev.kobj, KOBJ_CHANGE);
+> -	return tsm_dev;
+> +	return 0;
+>  }
+>  
+>  struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+> @@ -96,14 +95,21 @@ struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>  	if (rc)
+>  		return ERR_PTR(rc);
+>  
+> -	return tsm_register_pci_or_reset(no_free_ptr(tsm_dev), pci_ops);
+> +	rc = tsm_register_pci_or_reset(tsm_dev, pci_ops);
+> +	if (rc) {
+> +		device_del(dev);
+> +		return ERR_PTR(rc);
+> +	}
+> +	return no_free_ptr(tsm_dev);
 
-Reviewed-by: Xu Yilun <yilun.xu@intel.com>
+These changes don't make functional difference, it is just trying to
+use the same function calls as the tsm_unregister(). I still don't
+think they are needed:
+
+ - The postfix "_reset" of tsm_register_pci_or_reset() means the tsm_dev
+   registration would be rolled back on failure. If you split the
+   rollback out, you need to change the function name.
+
+ - All these new changes would be deleted in next patch, replaced by a
+   new flow. So why bother to make a temporary "neat" version, which
+   wastes reviewer's effort.
+
+Maybe a note in changelog is better, like "Don't make the same change
+on register failure path yet as the tsm_register() flow still needs
+refactor in the subsequent patch". Though I don't even think a note is
+needed.
+
+>  }
+>  EXPORT_SYMBOL_GPL(tsm_register);
+>  
+>  void tsm_unregister(struct tsm_dev *tsm_dev)
+>  {
+> +	/* Remove the class lookup first. */
+> +	device_del(&tsm_dev->dev);
+>  	pci_tsm_unregister(tsm_dev);
+> -	device_unregister(&tsm_dev->dev);
+> +	put_device(&tsm_dev->dev);
+>  }
+>  EXPORT_SYMBOL_GPL(tsm_unregister);
+>  
+> -- 
+> 2.43.0
+> 
