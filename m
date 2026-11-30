@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978848;
-	b=1bHAprUgtrTNC4MPCdRT3YXWYpKrKKShte43wRl9cUYrHnIr5CFKIohXlSg/oLSTHVWx
-	 vbSHI3zn65xgIfXQ082x1YUwGfwcx5T7qE3dnJviMV48ydgQUG5MjbLypds5wl3XiqsE0
-	 gxkkrgp/zUMDpUIa40Kob6mAUamK2IMCMmwSElYsTaFD5iZaRnacX1PqnGl9VoUEtSVet
-	 FT5aQDfGp6x58Pbi0bVX1mUVv0hAus3SDJt0HtwDXWgFZt6Agu8byB+PPqvtJgYYcoT8v
-	 g+enJ78j1ppWspTAvcTS7lS/7O7+NxXYEGN+fcTxspWHggs4lgB0MsMVPGk9HGQd0aA==
+	t=1796006986;
+	b=GYKxYw9qo/vT6e2fjpL/RZnWeSt7zJiyZfZHUfiKgu2rXFwPzYgM4FpHIHdatiXY9wsM
+	 GKI6tXqz6RROPB4qjBXeYEyw/3OYPIGINaiVEdnX4hYXq8sFEzTaw/Weho7zZ1sQ7dn+N
+	 j6WVpyaEPwgYIAt4U3po0TiU4fqRftdoV7Q5LnyV+YXy11drU6d/B2odK4MqyxK8toUah
+	 LlgAAh3HBbuHTKVE8mDqMFODAlrsnItPAYta2Ltxf5rg+5JbBJxSn3b95I+8j1VWcDnDk
+	 +5qZ+HzZQ95Ruj/7rHPhul/kmqX+/thZowd4K2raSRli8OE0fhxsrdgPvEiCnc9zEiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978848;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wjQWk0tBjUnlfBR8fc6KOvt0Jq2/nFVJA2Lzo0JWV0U=;
-	b=1C71wyY7n3mQS2SvrU5vgmDpgkXK1b9DyTQc2iWrhHfDN/Ae+Tdw8cjIENS9d+G9do8Q
-	 yC4iogpqWbyyLqIjC1fqnkqZerVRbBUxGT7louT3dVFnunhWtcrFWLbnlFf4lWXyf0o6o
-	 UDPTnHYxLg4LD+xeo5bAUWRJoiTrxKLG+XdATN5UdUvn2bFrq8PAoBV05w1M6AqjLBi4x
-	 vgKuFu2B3riWtLXntnIcsadra7WWbzbqZtZBrnqp0oXysV30RweNdUBEKMvsQ1JCPSaEE
-	 qoKE+4k9K9Laqt0KSB3iZN0pOCsv5KZHRNoSYnVPX/QzdzFTLhHIGJ3cdsM70r8/XqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006986;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=XnngYehMGIeJsI5iTBqcfdTBu2DIXWr5LGkGhufoVv4=;
+	b=FsnGfs0buVI2kmslbOyORKkbPdWR3uSGeyKG981DKCQN6GmpGX7rC4mnT4YFLpia11/u
+	 d6h7iC+WhilX8WP0SPhiKYgOopaEvwCQ+tFf34A9hW21kcLA3xkunXSnwPInFgsG3bPG5
+	 HVDOsfzNLhKiImXedDSzhAphwa9Uuf7ZF+rsOgW8JdLM3sCC25N1CrebWtkr/tnlo6YvX
+	 h88pq+nWU5oSqiFpatQHfGO3fDrOMy6YfqF+TGxetUMoZM4JD5tqdy2Vai33AyKIWV8OI
+	 uL874rqFPwhleXTC256ZSHppKUo1m+MmI4SfmtUR5osdsfoJVYRVqVzfaOzMSH4icuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2Qk1muj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFimlM5z;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC663606A31C;
-	Sun, 29 Nov 2026 19:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998C6606A327;
+	Mon, 30 Nov 2026 02:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998C6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2Qk1muj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3981F008A0;
-	Sun, 29 Nov 2026 19:00:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978848;
-	bh=wjQWk0tBjUnlfBR8fc6KOvt0Jq2/nFVJA2Lzo0JWV0U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T2Qk1mujltDPd13NAwXoOieZxJdj653abT8j9CwwVPSWHvqyIz9uxiCwK/nHc63UI
-	 2h0PlG5HAEL5ZnsLSAmjne7WWv2+Bbwbi+sM8wSC14ZSJKxO397qj+SYHndDG+9HEs
-	 1Ne88axp2AK6GypwM4Z8Or+fDqfuydNd2uF9iT/g6mJSH0E3lS4lOnQhahijUOAxM4
-	 nOAHJtpbjBs/Prnp0Fw1XkwSadCtYQCG+LeSOHu5ddfuson0EK3CA3TBVMOqV8HCEG
-	 n/Kc01t5PedjXhbIzI28NML83pythoXXBiPiGz9wZJbx+jsP90oX9koCrrnnrtZNHu
-	 KDulYWeuHVnRA==
-From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 5.15 074/319] vhost-scsi: reject delayed virtqueue setup
-Date: Sun, 29 Nov 2026 14:00:00 -0500
-Message-ID: <2026-11-28-1-daily-reply-0033@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <07fc48dc-70fa-43bf-8d03-305fe587bf3d@oracle.com>
-References: <07fc48dc-70fa-43bf-8d03-305fe587bf3d@oracle.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFimlM5z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796006986; x=1827542986;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=aSpXU3lybEnS3Avc0kizjMar+Ev6TqYZM7qXhNN6bMA=;
+  b=KFimlM5z4RlCvHPy3kSKlC+B7B7hVk66EZTbhZHjxJajSfyJPSAu9lcb
+   SntP4OBP13rDxuYggF7/YzP9936PYaAqyASKGJjKAg9IcIC77xSgQ+gBD
+   Aung2//jnRQAEP1sQpDuyo5gAz/D4MIdvxg503C4wSM4934kNGIYoZpy+
+   7vS6C0ah2j3Kwfih05BObaBEA/KgTALd7Ndz8a43V0C1+vlrdlmCxrKpN
+   UIifMsgV0wImZEyjh1AUot036ty0+c2etRTkYEIk8f3dcC6lT7A1nXQYo
+   ydlF4oxrBycUztYipQnAsjTtd/lzsfqMxh9W48jX8WbJrQIPV7Y4u6vtQ
+   w==;
+X-CSE-ConnectionGUID: LbWBOQ/0QceUtc22cLJbag==
+X-CSE-MsgGUID: 9iJOxEIATdybUVclSN3V5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4731092"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4731092"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:49:45 -0800
+X-CSE-ConnectionGUID: d0codUC5SPqpBKgx2EcAQg==
+X-CSE-MsgGUID: z33Gwwu5RQ2/k6sqp19l6w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12691421"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa004.jf.intel.com with ESMTP; 29 Nov 2026 18:49:38 -0800
+Date: Mon, 30 Nov 2026 10:39:03 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+	patches@lists.linux.dev, Lu Baolu <baolu.lu@linux.intel.com>
+Subject: Re: [PATCH v10 02/18] virt: coco: tsm: Require PCI operations when
+ registering a TSM
+Message-ID: <awzhx5VvnK/HZyuv@yilunxu-OptiPlex-7050>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-3-aneesh.kumar@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -62,16 +104,23 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125081121.379481-3-aneesh.kumar@kernel.org>
 
-> Upstream already has 5dd639a1646e ("vhost-scsi: Fix handling of multiple
-> calls to vhost_scsi_set_endpoint"), which keeps the first failed
-> attachment from publishing the pointer.
->
-> We might need to take the prerequisite before this backport ?
+On Wed, Nov 25, 2026 at 01:41:05PM +0530, Aneesh Kumar K.V (Arm) wrote:
+> Reject a NULL pci_ops argument in tsm_register(). Every registered TSM
+> now has PCI operations, so registration no longer needs separate paths
+> for TSMs without them.
+> 
+> Registration guarantees pci_ops is set, so call pci_tsm_unregister()
+> without testing that pointer again.
+> 
+> Cc: Alexey Kardashevskiy <aik@amd.com>
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Cc: linux-coco@lists.linux.dev
+> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-Yes, it's now queued on 5.15 and 5.10 ahead of this one, thanks.
-
--- 
-Thanks,
-Sasha
+Reviewed-by: Xu Yilun <yilun.xu@intel.com>
