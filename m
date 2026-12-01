@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.27
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796086352;
-	b=zYthWxKokueh974PNSmAOtSCnXaiSjKAG8yUlpAqQ8ZXhbS1pca+K6Imp5dXlTNmc8Ne
-	 FF+EFR3y3rc/wFciWvnolRx75ojCr1z65EtLgmt1y/cX5XvlP8zgZjCteOJjcWaX3eZ14
-	 MHsTrdxTh1BKHkITW/4WEKQQCIUncPpcAK8SZUB25ChnwE+R/ZuxvvtuR9Ozke4+aJQ6g
-	 BApPv69OE09SHsVIX/gCjGbLrliavVKAZWjlIX05nArGVkQZ6mCe1i+b4KbWN6yJRsn49
-	 0nUiGxHeVChNicVb5mIZUG84iwie7wfaoC9TCNrtzeaXUalMb4wXFIXfTTBEMnWZSFg==
+	b=HQw10Fna8ETV/eiXSaTIsg4OycQdeKPLnEnM27sCobde1Y4BuT1oSVQQECG+iA7pmSYz
+	 SLvM29NkDZxuoTh4orm+67R4oUtcJUyAcozVB9ilk7Rd3DDQHRY2vcmxOAQQr7ad08nbo
+	 7k0b8Y8bHWrrwcRLq4XT7ZZSYYAznPb0c96nsTlj5bvUqoRbPaGcj9cLS3mrwjqhPwuI5
+	 uwQedje7X9f4HfH2S+1F8i3Ls/C67SHfQuiVBkagveG0xP1hXouquM1eUGmtm14csHjNV
+	 ZkTG7grXvcSMqLNJBGiKhhf8CcBlS0L6EuoXjfgq/2jaJ1k79fzeU3y1zkbvmOcA4Qg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796086352;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
@@ -24,43 +24,43 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xfuFBibYTZQoz8ZWtTFi+9YJaoyXh4OE02TLATT/p0A=;
-	b=JFA5Pe3fRMx0DvieOP9py5k1NZP91dhVKOK1aXVXVMc4NX+cso8GtnruW5lncjG4IczG
-	 YgdK4789qCc7loeVL/PW55qCjpSXE5F5eHYuSiC3x6IMua+sjMKh4D7MXO5uaiA8MZ1U6
-	 g+KIuVcWzeGoGBuhXHVsruGDHSTLjoFZz19Y+TquOqHK26nqk3TqMHVROPpSRmQsO8qMh
-	 G6DqowbJ4eW+vzdW4RopHB6n1FZhk4UclK4zQgIUY5ICvEcbHbxaAt7Ji3NZ7S9WBdw9W
-	 Wl04IbyuQS7SkXAONMXDWHZ2S9JjhirUi7Kwk4iUlismGhyHEc6LKLWHMKRslhEangg==
+	bh=wQf7AGatJhbCGwTOTTh3wJiCZZNivWW0Bl9OUz3LFVU=;
+	b=ic3rLke4+/7w8v7DfxQLHYRlg3ZNvAxWGNuCLO9v7RftX3u02CjoG4PaAGGuYN3CXnny
+	 o+enbiqfvIQcowlLNDVNKXtOORg/2XASQyo/nIoOMCe08yKrjcopXuDZHUlR9CynDYdxu
+	 O1ebB73bYnDRIQOxF+nFcaf/RNf04vOlI3Q4fHrvUe6Su58Dns2qp1lKOEigSwLGFpcKI
+	 6IygS26mRdRjG8TvKgGH6LR9gKwlpprv9DTLnZ9VsxQNXvswaKdz2Q508KvZSQfefvfAa
+	 FgM5cu/VYmKgKEnuYSD4I4uKpEhqvMC5AZgIbIAKrTDGpwwb0movXCEhzgyT+slH7uw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HuhDnlxX;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lwJjY0Qt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.27
 Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010027.outbound.protection.outlook.com [52.101.85.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74599606A32E;
-	Tue,  1 Dec 2026 00:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74599606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38427606A335;
+	Tue,  1 Dec 2026 00:52:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38427606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HuhDnlxX
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lwJjY0Qt
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FXfApdlBEtxs5fnmnwIVIXPZjE5qOwUzNZPrwnGK0JvL2oZ33OrUQKelb4RHuJesyLxXkv94iLbKbAtCVIvdC0d1kfvz09ptfPr5rLl/ZUUC3huGuhEItBtCFyn7PZPBjmWEGN5Pg/0UdMoxWE1YBxzjzw9x7eBoqC9pkIAhsCK2wToKwCOstskwYwRxvdjk6NatoDhyNRAvUJcVlNfBCmz8+9vP3eWdgBvIyOz6l9/R0vfMz6fCeD7wtGEK1BmBd1Yz23lw3OpnXffvLh6jA+rXDyehhOZr3W3fGvvo7ROfYCAerFCVBIgGmz+OPGOIdtTYPlj/KaWx7xm145aeDQ==
+ b=Jmj1dDTCPhJXvnIYWLk2Ym6iTRaKOE1YIUqYKEx5kgIWwKQ2wfpKDYveeWyC6BGdbvDbWnZLgXBQVXZ9ZDz5GQ/+EOnHJZeKpIqK0swJqawZK/M+uATnSWgFxFA+4Dqjgi44NpdNwMT3rKoo5eYWxxfbG2pQDgbmRDjXr6HvwObpbb2fL1sWGDoFFGVirg1mL1MOnYttxz6mDm0r5pVLHQ8uJv3+87QcVHyKQIMbBJFioWAGe+tundT18UjZSj9p1s16+7N/lhNjFvX4ZUTA6pekFcwN5rhRl1jj7OyJ0fgY246VeI2zFN7EFBxmJA805lJMdhaYNOhYc2V0bvXHgQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xfuFBibYTZQoz8ZWtTFi+9YJaoyXh4OE02TLATT/p0A=;
- b=rNs8dW5lkZ5bIhrlg/6OX8WgENHUfIhO+jLR0dPDHVcxdnXmIDKJA5twIj999YfqGDaJvJq6s534mSb8NB5JCtP1FLkrYGl4+eEsxbWFIgAkFEUpTMdJc/8zReFdiVRPbaz5vDyws6F0JOLiNTNNuQ2XV/+3uZkmTF9vem9+rIFBsbeEw2llDUHUlNNBq5InH26v+KawNH8mEmdHE5KXQsYCee9MOOBYdo+7LH0YowFsrzj8G8/TTaily7PPwFnOM6UyTSueR1AHCnzpWB1Vp42tLd9p4kImJo6G0bxZbj+4XtD1RshS9ZNkyPWZyomzIhgpPhtAWIkGAfU3mOohIw==
+ bh=wQf7AGatJhbCGwTOTTh3wJiCZZNivWW0Bl9OUz3LFVU=;
+ b=fcCa4DFIy0f4JnzMQpLPPrDvMNjUwQnkMVmw8/968mKGkQp+0y0SkkgMAL4GbJIcOCZHgJNeLdPgz+Lq7kUQAF5gKX+fD/y8NMEiC8ROxriOJCc198ptRdDbWzfSXWxD0PflqwmSw20yoPliFyJo2V2EXZmYzpVEYz02tueaC12df5GazwqWXDWB/z9WF2lv5oSJzCEe2A151gV1ROBPF2tcl/jokTDKMUoSG8lQwx6bL844Q5x1PoGL40ioFOy2GEqmVv5G07CZWxYXU/7SbXLcP3jPW0w+qwiZuhQPKt2ro6grSsgw+QvNUgfJJYHIcd29mq1DKBGJcg0A4ps0Rg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xfuFBibYTZQoz8ZWtTFi+9YJaoyXh4OE02TLATT/p0A=;
- b=HuhDnlxXNyUBVjWqx4UYJzRQTOCeDEEZFJ+PAWPo+gLdlQmkOlfmcc6/dj0Dzci2YVGLNP/VV9LuW09yuAwQUNO5XF63wq0ycNakRVi3ERVPsSiAT60gFcC9ckKcZu5TNPX2yn0c1t9v31E7zN5jyn06zrIuRsl56uOUHGOmbqsewKSWWz/QChPpeCNkkn3wEMWrcM7brNBAODn52uhAPZ4dveYIpnQqc84Lebkbxie1qeJRV0S8z8bBq20nLYLOU5sYzvGq98iV50Ku4HG9R59s7xAz6OmhBnppxtX+oJUsYxNFR7ZCcWj7W3ew3RpEmuGKANeeEovTFdpm5QkxPg==
+ bh=wQf7AGatJhbCGwTOTTh3wJiCZZNivWW0Bl9OUz3LFVU=;
+ b=lwJjY0Qt0ExvwyULsWvbLoBCPXu7LduPEA+Og6bnnQrsvyfVmybP2oQrXaTDdIbR04+Jo8XpzgM6Mxm5pFQfu/R4knTKEBRo/OXPoh+Sh9Byd/Cr/EaUzmZd+sswGOhthOf/3rIdgKQDe1hueFH5PDlJgy0Z17HHLs6BwtjoF+I5RNn6x8GJFDYtyqV6YiC/1L80+wZLpldsvyIiJATbgnvDZ6fHNvUi80nldO1TsljTDpt3xlG+1v/3emN33HC48oDD1K6y2qdtAZCZPr2hPi4n6GMqyt5WdBjuYt3KjGb4poY29QmXvV8sXfGFbr/TV60hj05UsyedE0UCTFMRrg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from CHBPR12MB731189.namprd12.prod.outlook.com
@@ -71,7 +71,7 @@ Received: from CHBPR12MB731189.namprd12.prod.outlook.com
 Received: from CHBPR12MB731189.namprd12.prod.outlook.com
  ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
  ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 00:52:25 +0000
+ 00:52:26 +0000
 From: Jason Gunthorpe <jgg@nvidia.com>
 To: Alexey Kardashevskiy <aik@amd.com>,
 	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
@@ -95,15 +95,15 @@ To: Alexey Kardashevskiy <aik@amd.com>,
 Cc: Jiri Pirko <jiri@resnulli.us>,
 	patches@lists.linux.dev,
 	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: [PATCH tsm 2/4] attestation: Move the ARM Realm Token tsm_report driver
-Date: Mon, 30 Nov 2026 20:52:22 -0400
-Message-ID: <2-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+Subject: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
+Date: Mon, 30 Nov 2026 20:52:24 -0400
+Message-ID: <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 In-Reply-To: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 References:
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: YT3PR01CA0141.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:83::34) To CHBPR12MB731189.namprd12.prod.outlook.com
+X-ClientProxiedBy: YT1PR01CA0137.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:2f::16) To CHBPR12MB731189.namprd12.prod.outlook.com
  (2603:10b6:610:33d::12)
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
@@ -116,221 +116,211 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA0PR12MB8648:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ef5289a-2a3c-46f5-5269-08df4f455dee
+X-MS-Office365-Filtering-Correlation-Id: 053cf5f0-f685-4579-b1a7-08df4f455e09
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|11063799006|6133799003|261009223027099003|22082099003|18002099003|921020|10067099003|56012099006|261028144727099003|261102123227099003|261026130827099003|261022113327099003|261022105027099003|261026140227099003|261022115727099003|261022075727099003|261026121527099003|261021135927099003|261021130227099003|261021123027099003|261021121427099003;
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|11063799006|261009223027099003|22082099003|18002099003|921020|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261022075727099003|261021135927099003|261021123027099003|261021121427099003;
 X-Microsoft-Antispam-Message-Info:
-	avn5N15CfuC3RXFkwY8L3QfrFbIovP+funWMBU4xQKCRemDfzxTVPpO6t2Owpfp7tWJ5j7zp5X8VY+CSS0G+y+UmCGDm68tE0d9OBWZWaqliajg7fgHgEAaCIul76dk3xxRsOJTWNMTbho79zzssg0akSSfxRdxXhRWKt0Hw3rU27HyqjPbpjpMHSB06ftz8EINzdlmtYwnmxxwFl1+jlIDSqGXwEWbYtGtkarEfpawzPGlCkgEmi2bUEx7FQTpgCEflO0sEVQSYlusUd4gmgIQbDV04AHQ2vfgHjzbdPuRisg7PYxrecF/HniSDwfSNgFP2qxHt9H2cBNfdeRELwXS3sT6rl8OOEmfTA4uGMNGvin5zlVFy57ZqSi1nRwDDtBmGXGkxjqSXY0BvUTawQx0aAd0MtUebNptRXc5jl5EXw88z+J+VQLJvTyeh+e+Qn+OL2Rql1J26r8+zi7fXo9j9Dw6ISqmB505yVHAZnsfkiz+k8xINPzxm/wr7xDsgBCkQgdUvpML9XoBX4sS0PZ3lCQhxY6zLoTtKfuHlMy6tg6axWpf6NVoROoKf1FzA8DwieJzpHSGO0fkdetPG8/H1x9Cz1fivbBRNnK2s6ydqTB8B5qB7Ue3SiixAtQJNJ8siLAo7N6yI2gNgNho4ptbMxbOg+9aodYk5nohItJeM2s360cJrPtm1PDQrrRN3KG/8w4MRzCcFXG53NiOg7A==
+	9KVAXhGgFBHk+pNRt1piryjQvy9lunq8dor74L/heMsuueOb6Y0JUFRseyCgzcxwt/o6vzcZtOdiNnUqmx1+EvlLtytlBMIVZBL3QzEjAdHyOpV+KsrmCPrmfD5Sh/cBzCcZ3AoTGAPjyZWbAJI6ESTu0fM/6mjwfLeaLdTfsRMXX2nB7mE6FKNPU2yfXmAYNQz87d5Yv8syM0/Rx6NXiYANGDWrdI84Kohmnv9/ceQ50Si2BclvEh2gUoT5JLehX3jtDWkmLE01OhxyFroiV1i5+ydwCIbCmgRO1ZiFcDSjJGgkW70wnhiMbA45kZkyTqo9uezIjzg7nXJbeyNF4CCkbpsrKcvkDgqpIQlIcP4zZc9DBUKaZnxqKUnQXdkfxXX4ewMmFGEVauSDv1fuwSVcYbdwYKT0ZkmQxHk8U/WpUBE8HG9CiJBjJzzfEchFOylqkAr2fupjF7DnVWN4f4MH97f5bJgFYP5CmvHqwDlG6cuMBtZLd+m4UQWx/niFF8IMRSYwoK69ebR3qcNoUkS+qC6GiSqee0L5UdVaxBNrgaAKcg91TZR1iWTHp+99ZMyqOlP1w1rYeAU4yLAPClWDKgRyHTySHmr4WkLcWGmLV0npHvoISezcEdTBpLRezBzlGyvsOXz1QdQ5FtQUoWPtWRDWSultRsOpzx+r8a5W82xi1V6vaahRXtyFUIhk8UPbetUi/kUH0j8QfktAdQ==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026130827099003)(261022113327099003)(261022105027099003)(261026140227099003)(261022115727099003)(261022075727099003)(261026121527099003)(261021135927099003)(261021130227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(261009223027099003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021135927099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?38izGJEwmuQEJYcr5eSBncRBlLEcRVb0rulS0pzvFGwz6kBVC8DFrWXvDrSt?=
- =?us-ascii?Q?KRRiXCa3nSJrcmGRnhyY5+or9QsPM5miTiaU6S+w7NvzMp1CyYytIHHhF5yk?=
- =?us-ascii?Q?a/e6P9J12UMABBsUR1U6tsEsjyQkbsHCB0YGJV44K0MDEGgb6VJnRYcelJW7?=
- =?us-ascii?Q?S8Is4qyi7LA5Yu7C4EzDeDSk2j8kiNRqxZUHSOmcMsPprkDafqo41H9XPNL9?=
- =?us-ascii?Q?vZ/VJr+Kw/5iuatRrfsu+NChAeMUo808E+gJ+SgiUV8e8bG1oVulCHMc7Hz9?=
- =?us-ascii?Q?JsRSBGS9PK/WNphXZ2ORoDwdQk7lnB4hsoexjAgHpPnptNWA3aZIC9PIFwrf?=
- =?us-ascii?Q?UhqHK4tL84h007+32/XPM3oaryy16hchEHEtqDfmL3N7QlqPMlwv+4yRe67A?=
- =?us-ascii?Q?IJJ3otUX3ivCxgj+d4SXM5ysYAYBum+8gDVV7sfesChbaNXq+P5CtfuEmD/M?=
- =?us-ascii?Q?xEBaV45L9cGNyjI0nj0GH8Gi7jfNUMMbvj0mxxd4tvQcSJuS8VJFcuT2YVUP?=
- =?us-ascii?Q?Nb8KA5G0bKmTyILlgX4/a0ocCsWcjq7xjHsnZ8mEi6IUjMc4HFqwQM9EC5lH?=
- =?us-ascii?Q?CHgm8S9TgIpJuB/DLVq15UeqDcreR2cc/FfIrc9Y5s3n2sfJBfNphiZyBxG4?=
- =?us-ascii?Q?JR2RtgVlEBrsXZDHenz6uZAqULvRchOl2GcLofI+RWkX5XQ/I2JnbpRLtsWn?=
- =?us-ascii?Q?wbipzGhPUgF4/XkM1h8ZmVIFG0Dh+nQHfgTqbbtp3H0pkgZJF/tBqhyWWgdM?=
- =?us-ascii?Q?PArAToXiadUP1Jx32du9Oqgqh4tzzgD3JFtg6AyhqSD5KMn4cFkKh9EoohYY?=
- =?us-ascii?Q?KQVVPG4LjEcsj84/ur577MNDEjywp1lvi+jod/zpVo1Rau7DnV0o4rZ1oidj?=
- =?us-ascii?Q?pVIQJDbxqwuit3EtI3NJOn6AnTK/LXGNerNiyZtesQ/iTcCWCbi1hTTA/i/N?=
- =?us-ascii?Q?3XGqdwSzqTwTlkf9muGPz0GlnAopZvoyeuzSlJKM0z9zBext1gZWacq6rnKa?=
- =?us-ascii?Q?qoXmYhgYYfiVBfIeAmEoY1ODOFEOK6daNundg8HMQy5Y6sowzfWuttC7qUhS?=
- =?us-ascii?Q?VHHI7/rrOoNWBZ9uw/hi8P7tGLCQ2fuJs0G1e0ZgNZd8TaH35BMdGr+HToWn?=
- =?us-ascii?Q?45zgbh/uiN9OaQAOLGAMX2mAqNd8R005uPzL1qnuUO5NIS0y1aWt1hXpMjQA?=
- =?us-ascii?Q?Bvo8wDyrPiGi+rpv3yTEuPREX+fMfr1lWzt74m8M1d/34jB96TCqN3bxDbTm?=
- =?us-ascii?Q?XU7noEpzJUXDQt4PwlaM5ZNCCxOp5VR38CU7Vc/vOkMPkciA5dvoiqLZKOnE?=
- =?us-ascii?Q?vrJSOhYGRC5AE8XCKykbMD+AjgnYiqGg8v9pjutOSPUxv2IZFNn+vGefY0ho?=
- =?us-ascii?Q?iHLFJzOQf03NCL5DV9m4vF/XfWUCOeFNmhBOzxLMbG0y7XIoJQsCJ/S+OoY0?=
- =?us-ascii?Q?2N67KpNYC26QfnpT5HcZIoMO9X5h76txOe3zbcjnCPrRC6dhlKrvyfsZFlcv?=
- =?us-ascii?Q?C51A717iqN8ZtWbazWDUt5Ad5qPd3w/XRgyAOaTZfb52GIj9I1RfV81gEOMQ?=
- =?us-ascii?Q?dbd+Ke2tkiHRnf0YOXimvV3bjn/UkNM1sIc+6O2FlTcQslyi0A2Nj4s/g+gd?=
- =?us-ascii?Q?csTosp5wKrNQkQWsTvm6TspfDADkuPKPWvlBis0GRz7X5QZhZ3SK9WBj+rGm?=
- =?us-ascii?Q?d1xMxlgObAesdPzgO105aaznb8CtStIcQM/Xq3f+rUyEXBxkn8wE5rHH6jN3?=
- =?us-ascii?Q?OHEJRl2y4Q=3D=3D?=
+	=?us-ascii?Q?eZT3E6ZdwuYZ3w75/Jh/OrXRVLPFdnR1uFsEhT66NwbfZ/9RXCweMVSpi3hk?=
+ =?us-ascii?Q?/z0zwFH/P1DD+3k0iVod0zIRs6yv4G5dwBeiJ2AsHA0L7fMDSWEDo5ZkZS8T?=
+ =?us-ascii?Q?3T/pNpwgRBVCgzhH204TTXN7bf1kRuMRGHjHtA/lYt9SR1sO+bWMt/GGyATp?=
+ =?us-ascii?Q?RMMOogYETN05Pw+K0xYrhmgIvyg65A1hz0mNF8rJ6c48dNTDzcOHzUObN+Y5?=
+ =?us-ascii?Q?sj/GU2omeX1kCc7Ac4QodV59AK6SqoQlBBA3g4PACsSRwWE0qmQkOID0irVI?=
+ =?us-ascii?Q?Ws3YiuRfTeqqMfpmJlD3A1z9H6/DKbPIuaS/YO/OFTIDM7os+2JsPdOE4qW9?=
+ =?us-ascii?Q?ry9JcI0+j8blCJXRRJqzaAKGQ4MXERoXXCRPLYRZxd3HF1ksnhMrKnC6zIWo?=
+ =?us-ascii?Q?k8iPktZn2pZrx3oqxfszJYzLfq3XXI5N/4j73gxVgUVZe3ME+4m6cWQnjB19?=
+ =?us-ascii?Q?f3FD+8IIEenZHcM9zvzTgEZXfV1LVGuRUtwWPKuNWspqYnGSgad0AJqBdNff?=
+ =?us-ascii?Q?BVVvb0UWyS6PKirRcGCyajssL+nSgmyfo41fKzkJdK2SeTA5SA464dEqEHS0?=
+ =?us-ascii?Q?84YzT36TMPH5+ohxEhM7p8QN8ZlysJbC+lJZfukuGdNH/hGiqVvRdUj4HH4y?=
+ =?us-ascii?Q?nT8psyjhYdOLr9/NyArEooaEKEf9uZgGP6vANt43DQoMks419Y7wLYplr9S3?=
+ =?us-ascii?Q?tFHQ7qQIQhNRiMxXpXaFXGr05AxQiSgZtC7TlXGLOnifKsokETXuQhHe+w0/?=
+ =?us-ascii?Q?G97b6uP4dOlX2pDuWc/BqhGmL4+VyUcejJjkMiaCHx7yD46oq5no4zbvB5QZ?=
+ =?us-ascii?Q?g1Jc+hXkWp+3rS6mr2pqSUhktLNhsLQnw9Lgh9mJDQ6wNhZrSVgcqNNuMQWP?=
+ =?us-ascii?Q?i3Y0sVXC7uWoEWDg8SLgVtRwTzmJ62IVlMyKumwwrx3pRCf2ncNAHwlK1llw?=
+ =?us-ascii?Q?51+KRDtqraJvIiaa0pyYzadoqlhFkeu88dFNpHZzkjACNbNvjowoXMcUzZnx?=
+ =?us-ascii?Q?cG7vwPDV+GfkXGij5rzbx8/GixYTgk8/vv/38cABA/fMbEL/uJSNyCi9smBP?=
+ =?us-ascii?Q?9s/pRdQnp9M8X7NQwfK68/ZWSC1EsHIhWulxK6n9irsP3t3PVVZ6r2rEfYf9?=
+ =?us-ascii?Q?PAa4lYGRiKetppuD1WDdAzqz7sWQNcX9XLL1KVjzsGRyGWJx4tWk+iSJ3O66?=
+ =?us-ascii?Q?wfzkzE30QDBdHzOkgsQd1CcCvBnKleogjYzgzJfI+FQmJfyEyR8E9gMHfFf4?=
+ =?us-ascii?Q?VL+8+P5PV3XJwOVUFatI6EThMH1ucByxwtxUhQTMIgf/JkIa8dGwgS33MSSz?=
+ =?us-ascii?Q?WAYDZQfV32YRbuzSKOEYd5iI7HJZRkb0pTmREJ/U9HNBwBq33EoJTHmUF3Qm?=
+ =?us-ascii?Q?sQE7pqTYEDOapajifFcQltFe9jh/hIbIIz0qH3dCN2UO+5/rQQwEidb3VF35?=
+ =?us-ascii?Q?kXN0rwxJAErLjuVkOCJ/aMPV8/DM+r2IdZOPboFXLhCRq+o/IkX3yGagPoeS?=
+ =?us-ascii?Q?XkDYFub77joHDX4aygXKY/4LaU9ivdNE5LFClsasL8XEWjgWx9e3lCVE9e5T?=
+ =?us-ascii?Q?lNKbBtpvatcoL+TbtZYSOqgWXC+g3XXHqtAvXaippsMPNMdVovAj/qCbpb6o?=
+ =?us-ascii?Q?H2BWRVV5AUXui56y1yNnlUIB51Gjfnu3gmjjxdAG1eq2B8fQ/OxdOV4BlgyB?=
+ =?us-ascii?Q?/Eu2YHP3YjHMpkfGNhXogeiEnF0iTgAvqBKZs7X0J5GLS+PF?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ef5289a-2a3c-46f5-5269-08df4f455dee
+X-MS-Exchange-CrossTenant-Network-Message-Id: 053cf5f0-f685-4579-b1a7-08df4f455e09
 X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 00:52:25.8160
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 00:52:25.9610
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: d6KHyoMPwqdjYjyMMVWXXKddqqMuqAwMeX6t/vVit+1LItFa4OTcd/0X/p2ZPZea
+X-MS-Exchange-CrossTenant-UserPrincipalName: O/7bN/+LRqvuxpD+p2J3CJedLU6oSkSZFVcVCcvBDKXLVHUW+Asg8NYVno6UD5cb
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8648
 
-drivers/virt/coco/arm-cca-guest/main.c is a bit broadly named, but it is
-the driver for the Root of Trust inside the RMM, which the guest accesses
-only through RSI calls.
+sev-guest.c is the driver for the Root of Trust inside the PSP accessed
+by confidential VMs.
 
-This is commonly called the "Realm Token". It also has 4 measurement
-registers, but there is no driver for them in Linux yet.
+It supports a direct access path and one that first goes through the
+Secure VM Service Module (SVSM) running at VM Privilege Level 0 (VMPL0).
+This allows the SVSM to mix its own data into the challenge, for instance
+to bind the vTPM's EK. It also supports both a new and an old report
+format.
 
-Move it into drivers/attestation/arm/cca-guest.c.
+Move it into drivers/attestation/amd/sev-guest.c.
 
-The simple rename takes the arm_smccc_driver for SMC_RSI_ABI_VERSION along
-with it. This isn't going to work long term, but Yeoreum has some good
-ideas on how to split multi-function SMCCC interfaces into
-subsystem-specific drivers that will solve this.
+Module autoloading still uses the platform_driver created by the arch
+code.
 
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>
 Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 ---
- MAINTAINERS                                          |  1 -
- drivers/attestation/Kconfig                          |  4 ++++
- drivers/attestation/Makefile                         |  2 ++
- drivers/attestation/arm/Kconfig                      | 12 ++++++++++++
- drivers/attestation/arm/Makefile                     |  4 ++++
- .../main.c => attestation/arm/cca-guest.c}           |  2 +-
- drivers/virt/coco/Kconfig                            |  2 --
- drivers/virt/coco/Makefile                           |  1 -
- drivers/virt/coco/arm-cca-guest/Kconfig              | 11 -----------
- drivers/virt/coco/arm-cca-guest/Makefile             |  4 ----
- 10 files changed, 23 insertions(+), 20 deletions(-)
- create mode 100644 drivers/attestation/arm/Kconfig
- create mode 100644 drivers/attestation/arm/Makefile
- rename drivers/{virt/coco/arm-cca-guest/main.c => attestation/arm/cca-guest.c} (99%)
- delete mode 100644 drivers/virt/coco/arm-cca-guest/Kconfig
- delete mode 100644 drivers/virt/coco/arm-cca-guest/Makefile
+ drivers/attestation/Kconfig                       |  1 +
+ drivers/attestation/Makefile                      |  1 +
+ drivers/attestation/amd/Kconfig                   | 15 +++++++++++++++
+ drivers/attestation/amd/Makefile                  |  4 ++++
+ .../sev-guest => attestation/amd}/sev-guest.c     |  2 +-
+ drivers/virt/coco/Kconfig                         |  2 --
+ drivers/virt/coco/Makefile                        |  1 -
+ drivers/virt/coco/sev-guest/Kconfig               | 13 -------------
+ drivers/virt/coco/sev-guest/Makefile              |  2 --
+ 9 files changed, 22 insertions(+), 19 deletions(-)
+ create mode 100644 drivers/attestation/amd/Kconfig
+ create mode 100644 drivers/attestation/amd/Makefile
+ rename drivers/{virt/coco/sev-guest => attestation/amd}/sev-guest.c (99%)
+ delete mode 100644 drivers/virt/coco/sev-guest/Kconfig
+ delete mode 100644 drivers/virt/coco/sev-guest/Makefile
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 841e21afde3d82..e1bffcecea65cd 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4041,7 +4041,6 @@ F:	Documentation/ABI/testing/sysfs-firmware-cca
- F:	Documentation/arch/arm64/
- F:	arch/arm64/
- F:	drivers/firmware/arm_rmm/
--F:	drivers/virt/coco/arm-cca-guest/
- F:	drivers/virt/coco/pkvm-guest/
- F:	include/linux/arm-rmi-cmds.h
- F:	include/linux/arm-rsi-cmds.h
 diff --git a/drivers/attestation/Kconfig b/drivers/attestation/Kconfig
-index 86672fa9477b20..c71b6e1e5a501e 100644
+index d632503a55f85a..4312acc27fc47d 100644
 --- a/drivers/attestation/Kconfig
 +++ b/drivers/attestation/Kconfig
-@@ -15,3 +15,7 @@ menuconfig ATTESTATION
- 	  uAPIs to get the information out to userspace.
- 
+@@ -17,6 +17,7 @@ menuconfig ATTESTATION
  	  If you are unsure, say N.
-+
-+if ATTESTATION
-+source "drivers/attestation/arm/Kconfig"
-+endif # ATTESTATION
+ 
+ if ATTESTATION
++source "drivers/attestation/amd/Kconfig"
+ source "drivers/attestation/arm/Kconfig"
+ source "drivers/attestation/intel/Kconfig"
+ endif # ATTESTATION
 diff --git a/drivers/attestation/Makefile b/drivers/attestation/Makefile
-index 3f89f690089e8e..c48d12d31c6579 100644
+index e12162cb55e30b..2c98a03013f983 100644
 --- a/drivers/attestation/Makefile
 +++ b/drivers/attestation/Makefile
-@@ -3,3 +3,5 @@ attestation-y := \
- 	tsm-mr.o \
+@@ -4,5 +4,6 @@ attestation-y := \
  	tsm-report.o
  obj-$(CONFIG_ATTESTATION) += attestation.o
-+
-+obj-$(CONFIG_ATTESTATION_ARM_CCA_GUEST) += arm/
-diff --git a/drivers/attestation/arm/Kconfig b/drivers/attestation/arm/Kconfig
+ 
++obj-$(CONFIG_ATTESTATION_AMD_SEV_GUEST) += amd/
+ obj-$(CONFIG_ATTESTATION_ARM_CCA_GUEST) += arm/
+ obj-$(CONFIG_ATTESTATION_INTEL_TDX_GUEST) += intel/
+diff --git a/drivers/attestation/amd/Kconfig b/drivers/attestation/amd/Kconfig
 new file mode 100644
-index 00000000000000..8c54374930b751
+index 00000000000000..c3203d2f184f0c
 --- /dev/null
-+++ b/drivers/attestation/arm/Kconfig
-@@ -0,0 +1,12 @@
++++ b/drivers/attestation/amd/Kconfig
+@@ -0,0 +1,15 @@
 +# SPDX-License-Identifier: GPL-2.0-only
-+config ATTESTATION_ARM_CCA_GUEST
-+	tristate "Arm CCA Realm Token Attestation Driver"
-+	depends on ARM_RMM_RSI
-+	depends on HAVE_ARM_SMCCC_DISCOVERY
++config ATTESTATION_AMD_SEV_GUEST
++	tristate "AMD SEV Guest Attestation Driver"
++	depends on AMD_MEM_ENCRYPT
 +	help
-+	  Driver for the Realm Token provided by the Root of Trust inside
-+	  the Realm Management Monitor (RMM) through an RSI.
++	  Driver for the SEV-SNP firmware to access the root of trust in the PSP
++	  for confidential VMs. This provides at least two kinds of signed
++	  reports using a GUID scheme to select them. There are no measurement
++	  registers.
 +
 +	  Reports are available in user-created directories under
-+	  /sys/kernel/config/tsm/report/ with provider "arm_cca_guest".
-+	  This driver does not expose TSM measurement registers.
-diff --git a/drivers/attestation/arm/Makefile b/drivers/attestation/arm/Makefile
++	  /sys/kernel/config/tsm/report/ with provider "sev_guest".
++
++	  The /dev/sev-guest misc device also provides report and derived-key
++	  ioctls. SVSM service reports and manifests use the TSM interface.
+diff --git a/drivers/attestation/amd/Makefile b/drivers/attestation/amd/Makefile
 new file mode 100644
-index 00000000000000..cf39145ac103f1
+index 00000000000000..2d2f5ca188813b
 --- /dev/null
-+++ b/drivers/attestation/arm/Makefile
++++ b/drivers/attestation/amd/Makefile
 @@ -0,0 +1,4 @@
 +# SPDX-License-Identifier: GPL-2.0-only
-+attestation_arm_cca_guest-y := cca-guest.o
++attestation_amd_sev_guest-y := sev-guest.o
 +
-+obj-$(CONFIG_ATTESTATION_ARM_CCA_GUEST) += attestation_arm_cca_guest.o
-diff --git a/drivers/virt/coco/arm-cca-guest/main.c b/drivers/attestation/arm/cca-guest.c
++obj-$(CONFIG_ATTESTATION_AMD_SEV_GUEST) += attestation_amd_sev_guest.o
+diff --git a/drivers/virt/coco/sev-guest/sev-guest.c b/drivers/attestation/amd/sev-guest.c
 similarity index 99%
-rename from drivers/virt/coco/arm-cca-guest/main.c
-rename to drivers/attestation/arm/cca-guest.c
-index f97f593da6e3d3..dfebaf36d05cea 100644
---- a/drivers/virt/coco/arm-cca-guest/main.c
-+++ b/drivers/attestation/arm/cca-guest.c
-@@ -158,7 +158,7 @@ static int arm_cca_report_new(struct tsm_report *report, void *data)
+rename from drivers/virt/coco/sev-guest/sev-guest.c
+rename to drivers/attestation/amd/sev-guest.c
+index 5fade6cc135727..2a32b5bbf198f7 100644
+--- a/drivers/virt/coco/sev-guest/sev-guest.c
++++ b/drivers/attestation/amd/sev-guest.c
+@@ -612,7 +612,7 @@ static bool sev_report_bin_attr_visible(int n)
  }
  
- static const struct tsm_report_ops arm_cca_tsm_report_ops = {
+ static struct tsm_report_ops sev_tsm_report_ops = {
 -	.name = KBUILD_MODNAME,
-+	.name = "arm_cca_guest",
- 	.report_new = arm_cca_report_new,
- };
- 
++	.name = "sev_guest",
+ 	.report_new = sev_report_new,
+ 	.report_attr_visible = sev_report_attr_visible,
+ 	.report_bin_attr_visible = sev_report_bin_attr_visible,
 diff --git a/drivers/virt/coco/Kconfig b/drivers/virt/coco/Kconfig
-index b8960a9e27df61..cc5fa179f2e850 100644
+index 5329f82c2b1e6d..bd226c6ddb3fde 100644
 --- a/drivers/virt/coco/Kconfig
 +++ b/drivers/virt/coco/Kconfig
-@@ -11,8 +11,6 @@ source "drivers/virt/coco/pkvm-guest/Kconfig"
- source "drivers/virt/coco/sev-guest/Kconfig"
+@@ -7,8 +7,6 @@ if VIRT_DRIVERS
+ source "drivers/virt/coco/efi_secret/Kconfig"
  
- source "drivers/virt/coco/tdx-guest/Kconfig"
+ source "drivers/virt/coco/pkvm-guest/Kconfig"
 -
--source "drivers/virt/coco/arm-cca-guest/Kconfig"
+-source "drivers/virt/coco/sev-guest/Kconfig"
  endif
  
  source "drivers/virt/coco/tdx-host/Kconfig"
 diff --git a/drivers/virt/coco/Makefile b/drivers/virt/coco/Makefile
-index 0dcad65fdc376e..acda2e49d5e173 100644
+index ea4e27a5ce5040..dee8fb922755f5 100644
 --- a/drivers/virt/coco/Makefile
 +++ b/drivers/virt/coco/Makefile
-@@ -7,5 +7,4 @@ obj-$(CONFIG_ARM_PKVM_GUEST)	+= pkvm-guest/
- obj-$(CONFIG_SEV_GUEST)		+= sev-guest/
- obj-$(CONFIG_INTEL_TDX_GUEST)	+= tdx-guest/
+@@ -4,6 +4,5 @@
+ #
+ obj-$(CONFIG_EFI_SECRET)	+= efi_secret/
+ obj-$(CONFIG_ARM_PKVM_GUEST)	+= pkvm-guest/
+-obj-$(CONFIG_SEV_GUEST)		+= sev-guest/
  obj-$(CONFIG_INTEL_TDX_HOST)	+= tdx-host/
--obj-$(CONFIG_ARM_CCA_GUEST)	+= arm-cca-guest/
  obj-$(CONFIG_TSM) 		+= tsm-core.o
-diff --git a/drivers/virt/coco/arm-cca-guest/Kconfig b/drivers/virt/coco/arm-cca-guest/Kconfig
+diff --git a/drivers/virt/coco/sev-guest/Kconfig b/drivers/virt/coco/sev-guest/Kconfig
 deleted file mode 100644
-index cfd6e3d9730092..00000000000000
---- a/drivers/virt/coco/arm-cca-guest/Kconfig
+index f615fc9409c86f..00000000000000
+--- a/drivers/virt/coco/sev-guest/Kconfig
 +++ /dev/null
-@@ -1,11 +0,0 @@
--config ARM_CCA_GUEST
--	tristate "Arm CCA Guest driver"
--	depends on ARM_RMM_RSI
--	depends on HAVE_ARM_SMCCC_DISCOVERY
+@@ -1,13 +0,0 @@
+-config SEV_GUEST
+-	tristate "AMD SEV Guest driver"
+-	default m
+-	depends on AMD_MEM_ENCRYPT
 -	depends on ATTESTATION
 -	help
--	  The driver provides userspace interface to request and
--	  attestation report from the Realm Management Monitor(RMM).
+-	  SEV-SNP firmware provides the guest a mechanism to communicate with
+-	  the PSP without risk from a malicious hypervisor who wishes to read,
+-	  alter, drop or replay the messages sent. The driver provides
+-	  userspace interface to communicate with the PSP to request the
+-	  attestation report and more.
 -
--	  If you choose 'M' here, this module will be called
--	  arm-cca-guest.
-diff --git a/drivers/virt/coco/arm-cca-guest/Makefile b/drivers/virt/coco/arm-cca-guest/Makefile
+-	  If you choose 'M' here, this module will be called sev-guest.
+diff --git a/drivers/virt/coco/sev-guest/Makefile b/drivers/virt/coco/sev-guest/Makefile
 deleted file mode 100644
-index 7564f4fcc4a41a..00000000000000
---- a/drivers/virt/coco/arm-cca-guest/Makefile
+index 63d67c27723a60..00000000000000
+--- a/drivers/virt/coco/sev-guest/Makefile
 +++ /dev/null
-@@ -1,4 +0,0 @@
+@@ -1,2 +0,0 @@
 -# SPDX-License-Identifier: GPL-2.0-only
--obj-$(CONFIG_ARM_CCA_GUEST) += arm-cca-guest.o
--
--arm-cca-guest-y += main.o
+-obj-$(CONFIG_SEV_GUEST) += sev-guest.o
 -- 
 2.43.0
 
