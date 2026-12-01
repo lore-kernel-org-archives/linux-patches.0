@@ -1,147 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131319;
-	b=DU2488U8A4Rf2CkIVGlB8o9BbJduhv8dafWBjPnxqYRgIRd8A03s2WFDDB06314dqoq9
-	 WR1sjcWY3CgwAUp5L0hLikVFpSoSZ9DqiyuePf1v6bCHND4AQ//uBFq+IiZn0eA3P7/ez
-	 6Ga3UJMe/+zXoJBKSESPhsBaohUbkm3RqwbfNKfmoUqCY4mtw31/3Q8LJXJyaBKdbZ6Ee
-	 +ta88rfiqKF3F9i+3Q6hoj/qYmK7SwHzenHwdvFq+IIX802VHAdT03UIZAXwlsjwajjdr
-	 EBs+GeaFHXgpFOBautGXMWRK8zfk5q/Zx2dE9NfSGbvuEbuVpTGJs/rZ2lsgo6wjaSw==
+	t=1796131967;
+	b=eqCbnis5+Ms4XdQsOFinBohBkyH9IoQGG4z+1myKaWvr3wffGX1h2g0y8W7N+3zTrrwI
+	 jhWtKJMTrRFFS+bdnQrrcOw3jC500DIDiHe8G+73RpCaozx0HgBnCkK1AbeJ2IBZy2Wa/
+	 41xDKpDimBwwANYKHVC64hNZKaUV9umu3aURCWkKDZTr2Wjf3qS6pMBFLdxrK5+MTlJQv
+	 Lg5Mv3hwDbHn0PR25L8whWQiXrzCAve9rUdL0iJhPTKF9cPXaKIx1hKP6LWiYPSE13DvQ
+	 58l0J5BjyGanE2raawDrAxrmwExvCqhGs5S8s+a/mfk5oIwJy8TlsWXWTAwSQD3ZvEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131967;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
-	b=Evsxuou2JBGlFLDdOBt54j6iCylFfwBFPjfk5D2lQxTzGph16TVsbDnHbBjxG/yfFOfe
-	 l81xqvYwL3zPSsA8oU2NbwTZ/ej0DibcLD2nOd46pVzfcqTzgzAl2Uz7Ml7LamtfzF4Ju
-	 ID1Pu5iCOsR4FpUUHj2exk+sWZEN69VV0li9MZmw4jzJg7bGvUmukXS17flcQvyS6b38E
-	 cZAGej31bWZm5q1wgoClE7MZ1DaTRTPtbBGVlgVgBr595GLJ8mPAIcqZ7lZma7jRo3Orw
-	 2ty22lT7CdXmCb17IL2fxhyvJDLdyEpye+YP4IEhvc3nK+mCU8XNjuWYTp+B2KAt/yA==
+	bh=T3wdSUtvh3b5noX4vPr7Kanz2WiFkhEv7ivn6i/6sMA=;
+	b=z962DlFQBH4zWW62YTLAQCd3tPi4LccDl00G7BtPx+5rfkjGpLZjD7sqK4r+LCdnv3Bv
+	 j6qKqLDbGkTKHaCibZMtNQWj4CtTlGSrWpfMmx66OoSeb9t/1nSk9IKJcFQuTUZVSjmLH
+	 jmY//Km79CssfD7+zXDLrg8PSjE/vN0LzYSuKBMfcC2dY0uKWUqVws/A7v+1Z2CMfCu9a
+	 EWV1vnaK1td68MZfTcT10TlMgUZ7NA3X8baR2ujMdtPKwfd502QLO3pbnoFzwRe35CYrX
+	 WLA5ehy0OjaVnbbGVIw5Eeqb+uHdZTkz7Fv9IangW7nbnOTO7npJkChx2eCLhog00sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ziepe.ca;
 	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=eKLt5fMd;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=KIhbfMDy;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB48D606A329
-	for <patches@lists.linux.dev>; Tue,  1 Dec 2026 13:21:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB48D606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 676D5606A329
+	for <patches@lists.linux.dev>; Tue,  1 Dec 2026 13:32:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 676D5606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=eKLt5fMd
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9210f2622ccso127021476d6.3
-        for <patches@lists.linux.dev>; Tue, 01 Dec 2026 05:21:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=KIhbfMDy
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9495d543b91so717281685a.0
+        for <patches@lists.linux.dev>; Tue, 01 Dec 2026 05:32:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796131317; x=1796736117; darn=lists.linux.dev;
+        d=ziepe.ca; s=google; t=1796131966; x=1796736766; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
-        b=eKLt5fMd4Lus1a2vPytNU3mneYB+EyvsLAlEEp+nT073LfZq2/7V5l0rwWkDcvbsv9
-         MMY9G5eEHTx8OcS3/7mkMmFAWCPtMn9HJHYPKPDJRCC5Q5R6f/Rb8gaJ6/UiPPKiP3md
-         8QqkarPMNvdbq9xmrSjMK2D+POCF+QCIng+c9ytmOUKR9YX7R66JNsu+QIRQ3Yjos665
-         dN1EgXfG3QKBEPJZbFzj3UQYC3Xe/CoZwAe2fbkosV2yYs2sWOoQA6Ig3sFIJ9VAVw8B
-         lyzZuxgRK3U/cB/B5YzNw2wqBSIprHI7gssEfIyBxVwMeJvzCwW9+lDojXywmNSwHTyQ
-         8ErQ==
+        bh=T3wdSUtvh3b5noX4vPr7Kanz2WiFkhEv7ivn6i/6sMA=;
+        b=KIhbfMDyE/Bp3gfEN1V2XI7Khsmii+GfMmXZ0gUlvq/0Rz3kBT8KxO7VfD5MmPgKJq
+         /X6qontQvCqrSinW70Vqjwkom3E87nVQeT+y3Qkihvc0MfarA2IEMyPkQEOZN4+M26Ud
+         I4q2VOMHf17XtOlBqr1elVr7x5PTr1VQ1RB/WmonyPRCiWyR6k4y7jfCw4poKb+cFx58
+         kcpdza9PJoezsuedp9TOQsAm7/5rCPL6TeYeXRg2mjH1mxSE/7ak6RWPVZxcN3V7shCw
+         sODXnlHhwv2CZ94kzI6HSpR3r7uDi3J1ZQScZAKi9q403nSxqH9bpRcdFefzHVk7d8Ya
+         UJkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131317; x=1796736117;
+        d=1e100.net; s=20260707; t=1796131966; x=1796736766;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
-        b=2zC84nFrtPGI2lc6znZeFDrH+UUGCqHkFvnFmYCuDjwvB4CQ89ENZigq+s+7HxiICD
-         Te1RYZcikmnMt//EKuXJ9X2CZW1d+sjGE9yqOHMOMJ9upygk9h4l/O9EJ/Vqt7vxKfh8
-         Wtppf0myQSG8iqdnzpa+u4FplTtqZwDiv1/lHIrDBW/BF2Iu8BixdGNMZ+aSffzFWyj8
-         JVRmyDOchVKsn4ozRh5gn6v+TvaC6yPAHJ0rMiKLS9a5zzz9KMXVyWp4nURfuYcZDYA8
-         mpBLML61jTLJc4FElEuW3BJEMD+Rht4TLwnuVlii6nBFAz0T+LGnqeKvPz/eMdqhsL8S
-         vPRg==
-X-Forwarded-Encrypted: i=1; AL+hErGhB0Kpb8J5mv7AJ1MvkwROXZfUnHCD6MobFUQWxywNr73Un6rTwfNHJcnxOrdz9sCi9+sAJp6y@lists.linux.dev
-X-Gm-Message-State: APuU4Z9au0NbbZ+xgMTUffV4pj7/F/EQokZtH27Eomt1TyrzZG+PFGz5
-	PESzeRRrH2Hmp6k5nOyr8MYWaUSgLhKLbxEN8E+kJBxrA2/qNkigMyHb87IB67rebUc=
-X-Gm-Gg: AZFdTZeP91lVz+PxlWOY0PmX++NNbxtEFVWFCP1BP/hQC7cWduu1y+ayMo/uDIvkgKf
-	nD3/N8ld7dOjTo0Jg1ZguhPsmFuPK25ggO86o1BgDaERvmlroPYWFbtIFRedSQ/W01KwGQ6y1R4
-	mcGGBzn9N971wsSvkGO4ZGvmFaxpRj8AemCp1CmmY4uJC+IENJTS9UupAk4Frqalwr4RPZ0B3Gy
-	bcFXJPkJxSi1V20MiiQoq9eAsPqutvYViKs3IZNTpi/p4its4vrYFcu4LjRH7U/VrnSp+jj3cGS
-	zVgHjkyoNMbU+NLlly5WBGbTnM+6IffCC3n2+kAjX5q73o55RWCf6RKHYjdpvc+Na4ajcN6jL7/
-	+kwxcSM8s+aIfkIlUO/RLw3TCi9V5dDHyUR4C+IwkUQXBifx3tNYcj2TyrR4lvKzFJ2BxBlF4zM
-	izUxcfKe7l46numsekYgYqz7FbChgHhVMkYP2mzNjpuQx0TakUHXKnI6VNwtufpLz9GWWcK7rGi
-	aWr6coSpzJYcpW9p481vRyufu+9Ejdf+4pSnzMgp4mnOFELFkhJUZMwKQcw8EJxvQJmOiGEf8OF
-	uvF+
-X-Received: by 2002:a05:6214:2682:b0:91c:67a7:1373 with SMTP id 6a1803df08f44-92134b89818mr707056536d6.54.1796131317481;
-        Tue, 01 Dec 2026 05:21:57 -0800 (PST)
+        bh=T3wdSUtvh3b5noX4vPr7Kanz2WiFkhEv7ivn6i/6sMA=;
+        b=vz3QYUnsM49T6liiX4gKG/txoZbcMVTrEpKer+dtbgnwny45IWVabNGcIVKLZZtzw/
+         rTt0b3q6DYYM639emQ/h/RUTTVh0KHu5Qe1yIIqNXjjXcgefYsGnglfbcfacTcupwgIY
+         ep75slhke25exvYmzOCxXqdO0ZDa45ScEE/UKqNFvrql92Ncl6IeyKj8/OYst1kS8dOV
+         yevTkOi9tAydDkKUOqeueDZTBu/HXL9beeYQ5NtBU0Bteioiofsmx0d9hosjB+Q2fFwF
+         ugJt4qRuNoOu3BfBKtOKXF+5QsO4yOlrkGAFmqIZ5Qf50yWLREHNRYW5o6U6vklzCwMC
+         x1WA==
+X-Forwarded-Encrypted: i=1; AL+hErFvaSHDDboTf4asU9ZyMQQATldxTiEywlVQVOrrhZeKFFxLbN/scGKf1Qhe3jilAVKAohX46VV/@lists.linux.dev
+X-Gm-Message-State: APuU4Z+BBJM34hjoMd7rGJ5U2TzNdEcgigCALRk7ewpyyi9WB7GEs3Mb
+	eEHNJvSriKzRHgsxp5InCtqFKympSrpplAZBiuEtyy1Jd9YFF53Tjj/gwodklr/NI9Y=
+X-Gm-Gg: AZFdTZeLtXUc7haqYeXUOz+ECg38SBrKhjm1h6ZzrhvtWHQkS+NjicPzqEUSNoM6Yi6
+	Np48V4ESUOow6aPKuWupzmSXVfjq6BHHhLepqEbT2hb+Qr9Igze6/M/9s318AKsxOAcYsr7neTm
+	MSGPYHTLYFKYaMrmhVfgoH2bdXLI4oUHEFxGlVrYw0Gh/Lw1z3YSfVcMo6LPkmeet7pQV17QyZY
+	fZBQ44I49KU3LbMnvBXLrdcVv4TMFLPtVjSDfgYy0ncTYEl75tAft76qzlQ8EQ0u1MdCcHaD0K4
+	a6+WdaVlkkFHMwpX61FzSVxDi9em9KE4a/y1QDO9PCDkRvFK9l1MYw5Q99fPj5m36EK3TTQodn8
+	XxHgftRuWtUnW2f0Cyj2Tu/Ph2vsqIePt4mwjqV1pYCRsDNn4b0Wb0/jrJFDULJ9r4X+0FaKPCq
+	3BFFAcElIQZ5DnbCh8Hr1ZE4Fmbvpugm6YJjN3IE4iiDDzUb/Br3PR/LJZF6WehW8juMk0RjiCI
+	Y/i84N3DUeJkKNJs8FTYKl6tYqMPysaxKHBf9iPEDEY+85ha7l4z/Ddj3j+HmaS3rWovPWuFHfh
+	90b0
+X-Received: by 2002:a05:620a:2401:10b0:949:c503:ce40 with SMTP id af79cd13be357-949c503d18cmr4657980685a.56.1796131966198;
+        Tue, 01 Dec 2026 05:32:46 -0800 (PST)
 Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d0e35sm323498396d6.20.2026.12.01.05.21.56
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm1808666185a.31.2026.12.01.05.32.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:21:56 -0800 (PST)
+        Tue, 01 Dec 2026 05:32:45 -0800 (PST)
 Received: from jgg by wakko with local (Exim 4.97)
 	(envelope-from <jgg@ziepe.ca>)
-	id 1xYNnw-00000000mzp-0ke5;
-	Tue, 01 Dec 2026 09:21:56 -0400
-Date: Tue, 1 Dec 2026 09:21:56 -0400
+	id 1xYNyP-00000000obo-0T2P;
+	Tue, 01 Dec 2026 09:32:45 -0400
+Date: Tue, 1 Dec 2026 09:32:45 -0400
 From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Christian K?nig <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
+To: "Reshetova, Elena" <elena.reshetova@intel.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
 	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Will Deacon <will@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Brian Starkey <Brian.Starkey@arm.com>,
-	John Stultz <jstultz@google.com>,
-	Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
- using CoCo shared memory allocator
-Message-ID: <20261201132156.GC1856591@ziepe.ca>
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-5-aneesh.kumar@kernel.org>
- <awQd81MwZqi55gf8@arm.com>
- <yq5aa4mybbmv.fsf@kernel.org>
- <20261124134621.GI9566@ziepe.ca>
- <awhVoDXluqpncgcd@arm.com>
- <yq5ao6b83o6y.fsf@kernel.org>
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <20261201133245.GE1856591@ziepe.ca>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca>
+ <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -153,58 +123,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5ao6b83o6y.fsf@kernel.org>
+In-Reply-To: <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
 
-On Sat, Nov 28, 2026 at 10:09:33PM +0530, Aneesh Kumar K.V wrote:
-> Catalin Marinas <catalin.marinas@arm.com> writes:
-> 
-> > On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
-> >> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
-> >> 
-> >> > Taking Jason's feedback into account, we could have the allocator
-> >> > request compound pages and recover the actual allocation order with
-> >> > compound_order(). That would avoid passing an order to free:
-> >> > 
-> >> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
-> >> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
-> >> > void free_cc_shared(void *addr);
-> >> 
-> >> It probably shouldn't be order here, that is hard to use. Just size_t
-> >> len
-> >> 
-> >> And round up internally
-> >
-> > Minor point in favour of keeping the '_pages' naming and order is that
-> > it makes it more obvious what alignment is returned for code that needs
-> > it like the ITS. Otherwise we can just document it, I don't have a
-> > strong opinion either way (only that it's simpler than what was proposed
-> > earlier).
-> >
-> 
-> Thanks. I'll keep the byte-based interface for now and document the
-> returned alignment:
-> 
-> void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
-> void *alloc_cc_shared(gfp_t gfp, size_t len);
-> void free_cc_shared(void *addr);
-> 
-> This leaves room for a kmalloc-style shared buffer cache in the future,
-> where allocations could come from already-shared backing memory. Callers
-> would request a byte count without needing to know the underlying
-> allocation order.
-> 
-> For now, the implementation will round up the size internally, allocate
-> compound pages, and share the entire allocation. Will add this to the
-> kernel doc?
-> 
->  * Allocate a physically contiguous block of at least @len bytes, rounded
->  * up to the sharing granule and then to a power-of-two number of pages.
->  * The physical base address is aligned to the full allocation size.
->  * The entire allocation is shared and zeroed.
+On Mon, Nov 30, 2026 at 04:18:28PM +0000, Reshetova, Elena wrote:
 
-It is "power-of-two sharing granule" right?
+> I have a question on this:
+> "Independent host audit must not change guest-visible
+> data; current CCA has no separate host-audit measurement operation."
+> 
+> TDX is the same, i.e. there is a single command on the host to collect
+> measurements from the device with a supplied nonce
+> (RMI_VDEV_GET_MEASUREMENTS in your case, TDH.SPDM.MNG
+> (GET_MEASUREMENTS) in our case).
 
-And when doing the ITS conversions you'll need to min() to the
-required alignments that Mark explained.
+TDX is not quite the same, RMI_VDEV_GET_MEASUREMENTS requires a realm
+to exist before you can even call it, so it is impossible for the host
+to get measurements at all. This is obviously broken and ARM will fix
+it.
+
+TDX at least doesn't seem to have that limitation, but it does have
+the issue that the TDH.SPDM.MNG always changes guest visible
+information.
+
+So the TSM driver must block the host from calling TDH.SPDM.MNG once
+an iommufd vdevice exists, to prevent guest corruption. Intel should
+correct this so they can have full host audit as well. I imagine this
+will just be some simple ERRNO return.
+
+AMD seems to be similar to Intel.
 
 Jason
