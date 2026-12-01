@@ -1,113 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135925;
-	b=BIni1majOeydLhuLOwlcDkv8KMKI1TVuh6EaSDiC8Jnh8715JDZHhApHVtfCQq6AgTRM
-	 WqqBRjYpVccW6CgEoUm/47CiAsfNgOVGP8ridcCZOZaPoFPkyBJtoOAmTFk2L1VY4RGiI
-	 p9UQVtRUL0OyjWU8QCUOPqeU4DM4yhQDe8DJxqGqVlBYcZebgkX4O3DVBefdUP+eaKLFr
-	 7OFsY+COD1xnjL1gbEJGTGDTs2nTq5d3pEI7oVN2mxjkEhNGqq6eFhm0dh+89vJdA+9cW
-	 v6dVXjtBsnjoN0pkDBUKVsWy7H0gVGO6wMsJGxMtWy15CTiBatx7czloa+pbJ00yvMw==
+	t=1796136553;
+	b=1wbbO7sO6gxZ96uJ//fbQ8wRwHioQstmd6Cg2X167+X7Gkr0iwu0k0RB2P6QXvDicipB
+	 V23iYgfPX50BAgSEXCylbqOpUE1tSLOA6u4C95vQ2xINTayvslU1wZEf3kzusMhqRKhhC
+	 H8W6sn1fTmoVoXCHPbdWSJRoeUFv/nuDCW6rLs9qvX5MoTUP1EzsZyborC7SFLXqfMS10
+	 6f4X3oQ2WBQ0W5Ej78dPnvvujkztjnBtZS5f6NmB1pV796xs4J/PyAijkIAt94n3utPDi
+	 oJmEwTZ44m34m09HYbEEAFJhWaXxtPvpHLbPO6R5awR8dTWPzwgqwqRh6A9b9Hl+0Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135925;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=N6FBsZPF8qG81vsCbEQnuIqgUxLgr4Urw/u58RJSqeI=;
-	b=X6SOyW0RmIhPWGzkglRdXlUF1nRqoDPGvDiUlVEboAaHf4u2Tqfjnhow5wW7nuPPtCe5
-	 TACtqSvRW2hbXDAS39mw0pgcfMCHJnbn2Jxi3gJ4QOOhOvtsBGdmRBsiKx/8FPVq4JNMJ
-	 8nNSIwPTnjNodcZHGsGIMaKngA3DkqsoZ9ISMN69LH2MsnXKbmgw3mewPA+44aEAEYMQa
-	 MH6VfL3o+/t2H67+XG2KY4ZaEW831yTPlzRrp1O3J8pMXD2AUsPiZFUK7Y05v+f/5BOOM
-	 8is1ZeF7MZRop6ouqYfOR02JebbFNFqWeijlC0a1Cr+6Crs9HvpKFkbYPelFj1plQQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136553;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=TGCdvg/zM7ptnhYGjVcpouOFtxRvoHJuBrak4Bpskbk=;
+	b=vp8coDHAI8Z4ZjYuE+DKKvz1bDHm/LjTK5+KsGSNFJHKe8jnwmTubld6PylFhMuVLxB6
+	 jIroNs0ZBFF6Y4ZyiQuG51icnQjyBIPPZ56PW9fsHLY1QX5RvNBjx56Jc1iS0EbUyiVmh
+	 P1YO47KJd87IXnjZlv6Bznf67jNuALwOeT5wWyga93ZVYCLgFpNIFxMI7M7XelBuT7nqx
+	 NvnusefJjjkN7kF94GyWBLutSIGB4Omu3doVpx2muM24FIpOtAU+m9Uv6drPZDX4O0dxn
+	 EQJmY4fdk1p5vClP83+ZxHZdWQnO4aJ+wM6Vb3tUU5KKZCGRbap6X3NnuRljdbkZQdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNEJ0xFl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W98WPPCd;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37859606A31A;
-	Tue,  1 Dec 2026 14:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234E8606A322
+	for <patches@lists.linux.dev>; Tue,  1 Dec 2026 14:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNEJ0xFl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6731E1F00926;
-	Tue,  1 Dec 2026 14:38:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135924;
-	bh=N6FBsZPF8qG81vsCbEQnuIqgUxLgr4Urw/u58RJSqeI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=JNEJ0xFl3uW+jiXvVSXhv7NQJWuWZiW2rckcU7WhW3ImICaVN+IvHS6TCJzSHq8yO
-	 h5ILqmUERdUYP7vhhN2itxROWYxsO1+QD4gq2QLaoy2gcFisQRqOuBN8uvjO+8yxBo
-	 GH59rBzqrAPi4KqkHmazajbIJ0sQLxCMQ7D3oODrQ31lHqzFqzsiJGa+bcuc7Xzhb9
-	 g1+nLqQlGqV38itBIemPyO0DJzMto2He0CUwOahripq087Cg6KhiFd9nZr3kkH2dtZ
-	 P+HU8PnVCzQQRuVfldThacoTp8xFY6ZNtyAxfZKLfMtv9nj45TiNKXneDctfP/+lE0
-	 rOpXpvKxlln8A==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Christian K?nig <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Brian Starkey <Brian.Starkey@arm.com>,
-	John Stultz <jstultz@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Radu Rendec <radu@rendec.net>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
- using CoCo shared memory allocator
-In-Reply-To: <20261201132156.GC1856591@ziepe.ca>
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-5-aneesh.kumar@kernel.org>
- <awQd81MwZqi55gf8@arm.com> <yq5aa4mybbmv.fsf@kernel.org>
- <20261124134621.GI9566@ziepe.ca> <awhVoDXluqpncgcd@arm.com>
- <yq5ao6b83o6y.fsf@kernel.org> <20261201132156.GC1856591@ziepe.ca>
-Date: Tue, 01 Dec 2026 20:08:21 +0530
-Message-ID: <yq5a5wxd5an6.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W98WPPCd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796136553; x=1827672553;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=TGCdvg/zM7ptnhYGjVcpouOFtxRvoHJuBrak4Bpskbk=;
+  b=W98WPPCdFSGEAEhVcFBz/P6xYE8H7q8Qj+NRvadeBJiptz5n1cGynLsc
+   sLoeSWiLdiNXFsR1PKZ2I3C5pFbf0Eu7us35uLAznxw3/7zB+1BoMUDJz
+   0h7W0XiHVOSwVLiuCNa6pKxEPWTqxnFXuDPSf4WuDNMyEWQg9WhiZuVP/
+   /+/HcF2wvUJ24EWlhj32drSeHp2VVHKKLFcBStAdhs/keAmCEw9TzLJ5F
+   1pZgjwai1k3iiIeMqIzhON+lcfk+SAA77vGSh2BRgr+wmDnSl06xIHoA2
+   1fwCaoyLcAaVfrOpJCDQQuIaWyfriMBtMjPUdQd/4VjHO1t6ZD5kMjebT
+   Q==;
+X-CSE-ConnectionGUID: b3q/cvnKTa2gbsz5X4PxdQ==
+X-CSE-MsgGUID: 40t6FfDlTJ+lfmaEMTWOBA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4920889"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4920889"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:12 -0800
+X-CSE-ConnectionGUID: MphNVJYLR4GaErk5lMAjZQ==
+X-CSE-MsgGUID: Gc8m2PUNQ4WlAaX70LKpKw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13495106"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:11 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: patches@lists.linux.dev, Randy Dunlap <rdunlap@infradead.org>
+Cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org
+In-Reply-To: <20261201062655.633588-1-rdunlap@infradead.org>
+References: <20261201062655.633588-1-rdunlap@infradead.org>
+Subject: Re: [PATCH] platform/x86: int1092: intel_sar.h: fix kernel-doc
+ warnings
+Message-Id: <179613654486.15932.10350226795609926694.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:49:04 +0200
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -117,78 +79,47 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Jason Gunthorpe <jgg@ziepe.ca> writes:
+On Mon, 30 Nov 2026 22:26:53 -0800, Randy Dunlap wrote:
 
-> On Sat, Nov 28, 2026 at 10:09:33PM +0530, Aneesh Kumar K.V wrote:
->> Catalin Marinas <catalin.marinas@arm.com> writes:
->> 
->> > On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
->> >> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
->> >> 
->> >> > Taking Jason's feedback into account, we could have the allocator
->> >> > request compound pages and recover the actual allocation order with
->> >> > compound_order(). That would avoid passing an order to free:
->> >> > 
->> >> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
->> >> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
->> >> > void free_cc_shared(void *addr);
->> >> 
->> >> It probably shouldn't be order here, that is hard to use. Just size_t
->> >> len
->> >> 
->> >> And round up internally
->> >
->> > Minor point in favour of keeping the '_pages' naming and order is that
->> > it makes it more obvious what alignment is returned for code that needs
->> > it like the ITS. Otherwise we can just document it, I don't have a
->> > strong opinion either way (only that it's simpler than what was proposed
->> > earlier).
->> >
->> 
->> Thanks. I'll keep the byte-based interface for now and document the
->> returned alignment:
->> 
->> void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
->> void *alloc_cc_shared(gfp_t gfp, size_t len);
->> void free_cc_shared(void *addr);
->> 
->> This leaves room for a kmalloc-style shared buffer cache in the future,
->> where allocations could come from already-shared backing memory. Callers
->> would request a byte count without needing to know the underlying
->> allocation order.
->> 
->> For now, the implementation will round up the size internally, allocate
->> compound pages, and share the entire allocation. Will add this to the
->> kernel doc?
->> 
->>  * Allocate a physically contiguous block of at least @len bytes, rounded
->>  * up to the sharing granule and then to a power-of-two number of pages.
->>  * The physical base address is aligned to the full allocation size.
->>  * The entire allocation is shared and zeroed.
->
-> It is "power-of-two sharing granule" right?
->
-> And when doing the ITS conversions you'll need to min() to the
-> required alignments that Mark explained.
->
+> Convert 4 structures to kernel-doc format and remove one excess struct
+> member comment.
+> 
+> Fixes these warnings:
+> Warning: drivers/platform/x86/intel/int1092/intel_sar.h:18 This comment
+>  starts with '/**', but isn't a kernel-doc comment.
+>  * Structure wwan_device_mode_info - device mode information
+> Warning: drivers/platform/x86/intel/int1092/intel_sar.h:34 This comment
+>  starts with '/**', but isn't a kernel-doc comment.
+>  * Structure wwan_device_mode_configuration - device configuration
+> Warning: drivers/platform/x86/intel/int1092/intel_sar.h:48 This comment
+>  starts with '/**', but isn't a kernel-doc comment.
+>  * Structure wwan_supported_info - userspace datastore
+> Warning: drivers/platform/x86/intel/int1092/intel_sar.h:63 This comment
+>  starts with '/**', but isn't a kernel-doc comment.
+>  * Structure wwan_sar_context - context of SAR
+> Warning: drivers/platform/x86/intel/int1092/intel_sar.h:84 Excess struct
+>  member 'sar_kobject' description in 'wwan_sar_context'
+> 
+> [...]
 
-Yes, the allocation size is a power-of-two multiple of the sharing
-granule, since the sharing granule is itself a power-of-two multiple of
-PAGE_SIZE. However, is that the clearest way to document it? The code
-does:
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-	cc_shared_round_size(len, &size);
-	order = get_order(size);
-	page = alloc_pages(gfp, order);
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Would it be clearer to describe the returned alignment in terms of
-PAGE_SIZE and the resulting order?
+The list of commits applied:
+[1/1] platform/x86: int1092: intel_sar.h: fix kernel-doc warnings
+      commit: 64a199418869a556d202cf573ed8dd9b24bc1229
 
-The ITS code already sizes its requests assuming that the allocator
-returns memory aligned to the allocation size. Since the new allocator
-preserves that guarantee, I thought those requests would continue to
-meet the ITS alignment requirements.
+--
+ i.
 
--aneesh
