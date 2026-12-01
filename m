@@ -1,72 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094387;
-	b=dmym9H0+uIp7exAhRjvEwGDcJG8RMg+FP01c1ren6qySUfKozPaGY7hgwQzVrct3sV0i
-	 ShLzM6JRT2EBoFdBAlSGumuOj4I8BP5T70w2+uOZH4jLwBfirx3sR2WL+kxIg0Wc0opdS
-	 IRSemXRTsrwFZBIVGkw9i8A1cwLeBm7L4Ra6aRX4k6Rw8V5vnkC8xtiJFcV9gzMU3DnpM
-	 bWpfBmLBnOsDight7mGUEyEezlNmlxwOo4q7WGHg+H6gO5Mwlsh9xlqGcaBwVhrDPKlms
-	 PIojpq2UzChsqAc36OPX8/nTbQiYkXF53EMM5SF3vu6yLzqW4/XQKVUCtZAB18Pj1uQ==
+	t=1796102712;
+	b=yf1rnRyZsjsObipbxg9qS7tIMfxToc1ra+Rt/u1Ue8BiiGfneMXyA7R0Ynm12d9v9Sr8
+	 HGGv4CSASoPV6NixbGaslIUD1xfO3GJjSDBZrTkhcTkDnKTNJJF63Ib8ss3wYxFfCj5xA
+	 shT2eCgRUEsAOl+DxdYGO5t3DycHOvENhU9eYdZ16BuyC4oLV0pzdsx/CdWyzKUWTtcZp
+	 j/+MRPDW3km1qHD++zOqplBNtaB4xxQpi8RM5JrbGUchxMkX1XhAhzhQfSQ4ZB/kYOf7u
+	 NC+XakZ1lYIuOFLwLVTy+CfSvplPPeXr1HK/nX6UDH4QCgZ5dMj7nvVu7Z3hI1JvlNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094387;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=zexCX5pmHrXBZEW3psBk53ZFDvvdBsztBbdjvB7xAUY=;
-	b=KDNwTrrtEcqiSKqU/xq2Z/gtfCDLP3qRgYu6vuVVGeDW+kmOvVaoLo7rNrC62rMcLucw
-	 HmSMjzB+1BRMJn8tv4MlLgptsoo1ykw2s3/TVpVbkK3mPVwzcxroUOyYRqKb2zAeTrTCN
-	 2V5O01argwfszZ9WhC/7HT1kjcmslEahS3vye5oCorIexOv2fePnlOo402VLSkV+3nbd5
-	 xhDNrOVUTp3LrKoyGhOAans5lkjkzHHgKTaw/r/M1KlQKASBfpUxGCbYx714QxbJhxgiT
-	 SBh3qdcXtJ/f/BOju0H/Vbyyho4LBW4FFcJtBMhBwowI0lZxlTCh5UYEa4e5j9KN1+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102712;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=qLLnv/LCBr55RKcJsbUhy17dW6pYjZus9CfaVan69gA=;
+	b=T+b33avc6i/mkUyuDl4n3ekTyXiovxWHpNfP7tnzj8s+S3uJOYJPAQfgWHGwDZ7GlIFJ
+	 6utMqoxHr9HI0DE1JAksLK6TVgu22BrRxRrvYDgwTl9QfnoKg/YCfsEXFgRjG7hEgKOnH
+	 GMln2hGxrn+SznhHAlmrDXtMcoEVFUxE8dzuyhxj9Bbsb4nMuMGZITcMb73oi0ejc4pmX
+	 6jBVSrKVk3aZKGYoWHtv8xVRv2S9D6hNpoWKe96N2BqMLJt9sghUOGTj4iv5EXmWEnxwW
+	 bUnR4DOvzWps/CGcxCtvroauIRpUwMxyPSK4sMdHc6ZzGFWiTfh5ni15kSVH6Ns7KxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpivx+1A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B9E606A320;
-	Tue,  1 Dec 2026 03:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B9E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0C99040E0219;
-	Tue,  1 Dec 2026 03:06:25 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id tK8HUET-Xnbe; Tue,  1 Dec 2026 03:06:22 +0000 (UTC)
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 3ADCC40E0140;
-	Tue,  1 Dec 2026 03:05:57 +0000 (UTC)
-Date: Mon, 30 Nov 2026 19:05:53 -0800
-From: Borislav Petkov <bp@alien8.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866AE606A31A;
+	Tue,  1 Dec 2026 05:25:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpivx+1A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4C01F00893;
+	Tue,  1 Dec 2026 05:25:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796102712;
+	bh=qLLnv/LCBr55RKcJsbUhy17dW6pYjZus9CfaVan69gA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=dpivx+1Aj8UHZ5TdBLXg24Q+FqaeBxU1AMjsjbwdx2rk5EclNM5vOIKy/O9MtzcHw
+	 k8QEuU+kjHN+X+zk27hZSD13eLXt9Qy7ppGIPEiWG2g/15Jjgb4DPhORR3RG8PcQNb
+	 JdXr3Qcey5tlTbXdkbvqhkWLytZsrSdEY3F+JcLo7NKQGTH7m4L0O9I1osTF8+scDo
+	 qTxUx7Yb7ybviWledEKtjyTzqJJhqvjCEoyAIvkG8lvVVuaEvOl1JSxB+0dbDi0VZx
+	 tKsL6FYoLHHFW1PSXxSLu82qbnS1FK+VHDgQ402cbVFmtPEBmxFezqswqiWG8n9JzS
+	 +OvjxePHVvwIg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: Jason Gunthorpe <jgg@nvidia.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Michael Roth <michael.roth@amd.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Borislav Petkov <bp@alien8.de>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>, kvm@vger.kernel.org,
+	linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>,
+	Ingo Molnar <mingo@redhat.com>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>,
 	Shuah Khan <shuah@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org
+Cc: Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
 	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
-Message-ID: <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+Subject: Re: [PATCH tsm 2/4] attestation: Move the ARM Realm Token
+ tsm_report driver
+In-Reply-To: <2-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+References: <2-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+Date: Tue, 01 Dec 2026 10:55:02 +0530
+Message-ID: <yq5ah5gx609d.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -76,26 +74,43 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+Content-Type: text/plain
 
-On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
-> sev-guest.c is the driver for the Root of Trust inside the PSP accessed
-> by confidential VMs.
+Jason Gunthorpe <jgg@nvidia.com> writes:
 
-"The driver provides userspace interface to communicate with the PSP to
-request the attestation report and more."
+> drivers/virt/coco/arm-cca-guest/main.c is a bit broadly named, but it is
+> the driver for the Root of Trust inside the RMM, which the guest accesses
+> only through RSI calls.
+>
+> This is commonly called the "Realm Token". It also has 4 measurement
+> registers, but there is no driver for them in Linux yet.
+>
+> Move it into drivers/attestation/arm/cca-guest.c.
+>
+> The simple rename takes the arm_smccc_driver for SMC_RSI_ABI_VERSION along
+> with it. This isn't going to work long term, but Yeoreum has some good
+> ideas on how to split multi-function SMCCC interfaces into
+> subsystem-specific drivers that will solve this.
+>
 
-So "and more" is no more?
+ [ ... 150 lines skipped ... ] 
 
-Nothing else is going to need this thing and it will get hijacked into
-attestation/?
+That creates quite a bit of confusion around the guest driver. The CoCo
+driver, arm-cca-guest.ko, will gain many additional features. The model
+I have been working towards is for arm-cca-guest.ko to be the driver for
+the arm-rsi device and, depending on the relevant conditions, register
+with different subsystems. For example, it registers an attestation
+device by calling:
 
-I guess that's a question for Tom and Mike...
+	attestation_cca_guest_register(dsc->realm_dev, dsc->binding, tsm);
 
--- 
-Regards/Gruss,
-    Boris.
+attestation_cca_guest_register() will be provided by
+attestation-cca-guest.ko, with the implementation in
+drivers/attestation/arm/cca/da-guest.c.
 
-https://people.kernel.org/tglx/notes-about-netiquette
+IMHO, drivers/virt/coco should remain the location of the CoCo driver,
+which should manage the arm-rsi device. Once tsm_report is moved to the
+attestation framework, the cca-guest attestation driver would similarly
+provide the corresponding registration functions.
+
+-aneesh
