@@ -1,70 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102712;
-	b=yf1rnRyZsjsObipbxg9qS7tIMfxToc1ra+Rt/u1Ue8BiiGfneMXyA7R0Ynm12d9v9Sr8
-	 HGGv4CSASoPV6NixbGaslIUD1xfO3GJjSDBZrTkhcTkDnKTNJJF63Ib8ss3wYxFfCj5xA
-	 shT2eCgRUEsAOl+DxdYGO5t3DycHOvENhU9eYdZ16BuyC4oLV0pzdsx/CdWyzKUWTtcZp
-	 j/+MRPDW3km1qHD++zOqplBNtaB4xxQpi8RM5JrbGUchxMkX1XhAhzhQfSQ4ZB/kYOf7u
-	 NC+XakZ1lYIuOFLwLVTy+CfSvplPPeXr1HK/nX6UDH4QCgZ5dMj7nvVu7Z3hI1JvlNA==
+	t=1796103308;
+	b=LcLmCr90HxnnxiUitNFNHC+afIW8KrEEv6lsozWlN06kEdi7z9Wxh8KUS3L0eJPQSB6l
+	 4tvjx2VYkSnzpt5mkpqB0Y3jYPyzXuCitMzHJWwE7jNxickPNsh71y34dFOKm/1ENP4Zh
+	 OjVdxeFSzGEX/6aO+na7yee1jsgFevFmdY9ok1ux6HI6vJ829HjTwhsv4P2wfcKoynQ2D
+	 RdDcwC4Y6vv7bOrHcuipQ+GDF+qpjPhtjrr7uq20ZWqE/2H1VaAIpS2esZ/GmNCeUBclo
+	 +cDPcWNxyhrdzUmIhj7B7sDrP8npoiijCctQZ9Rr1PS/8IZ4QtdUxBm1rgYNB1Nk0Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102712;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=qLLnv/LCBr55RKcJsbUhy17dW6pYjZus9CfaVan69gA=;
-	b=T+b33avc6i/mkUyuDl4n3ekTyXiovxWHpNfP7tnzj8s+S3uJOYJPAQfgWHGwDZ7GlIFJ
-	 6utMqoxHr9HI0DE1JAksLK6TVgu22BrRxRrvYDgwTl9QfnoKg/YCfsEXFgRjG7hEgKOnH
-	 GMln2hGxrn+SznhHAlmrDXtMcoEVFUxE8dzuyhxj9Bbsb4nMuMGZITcMb73oi0ejc4pmX
-	 6jBVSrKVk3aZKGYoWHtv8xVRv2S9D6hNpoWKe96N2BqMLJt9sghUOGTj4iv5EXmWEnxwW
-	 bUnR4DOvzWps/CGcxCtvroauIRpUwMxyPSK4sMdHc6ZzGFWiTfh5ni15kSVH6Ns7KxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103308;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=C4Y9hKXt4u4uMwvpThPiiBSOOvedPA74e9IuKfkcFd4=;
+	b=qbvWxky29uC8ByGbsHoJ0beFFuq7sQAXOikHTkQIHM18IdvtjLYmauJ36571YNxZKzaw
+	 JUycOXzhw6oPHWpaSXohPqCB8uJHz/LFoQYJTfOkFCTVwoy7eOTBQAXhEous8D6xL6tDh
+	 rX36PYoZYrr3imH4RB630ImLTajxXV9MxQpMg9BMidLeTAGu0xLr8NGAH2tfrKnVNiUJL
+	 N/vxjOmP+OnZPRUi1SuCBw0q7559+jpBT3viQ96UID544ukHU756gldD9CsCCQS6DJ/4z
+	 up1bXcbDn40AyPaL3puu2dw242it4nJaN42NEydPG0MNFzLoNx7ZZwD/LYDIukCJ4IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpivx+1A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aSccnuSc;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866AE606A31A;
-	Tue,  1 Dec 2026 05:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20095606A31A;
+	Tue,  1 Dec 2026 05:35:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20095606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpivx+1A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4C01F00893;
-	Tue,  1 Dec 2026 05:25:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102712;
-	bh=qLLnv/LCBr55RKcJsbUhy17dW6pYjZus9CfaVan69gA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=dpivx+1Aj8UHZ5TdBLXg24Q+FqaeBxU1AMjsjbwdx2rk5EclNM5vOIKy/O9MtzcHw
-	 k8QEuU+kjHN+X+zk27hZSD13eLXt9Qy7ppGIPEiWG2g/15Jjgb4DPhORR3RG8PcQNb
-	 JdXr3Qcey5tlTbXdkbvqhkWLytZsrSdEY3F+JcLo7NKQGTH7m4L0O9I1osTF8+scDo
-	 qTxUx7Yb7ybviWledEKtjyTzqJJhqvjCEoyAIvkG8lvVVuaEvOl1JSxB+0dbDi0VZx
-	 tKsL6FYoLHHFW1PSXxSLu82qbnS1FK+VHDgQ402cbVFmtPEBmxFezqswqiWG8n9JzS
-	 +OvjxePHVvwIg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jason Gunthorpe <jgg@nvidia.com>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>, kvm@vger.kernel.org,
-	linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>,
-	Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org
-Cc: Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 2/4] attestation: Move the ARM Realm Token
- tsm_report driver
-In-Reply-To: <2-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
-References: <2-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
-Date: Tue, 01 Dec 2026 10:55:02 +0530
-Message-ID: <yq5ah5gx609d.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aSccnuSc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796103308; x=1827639308;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=C4Y9hKXt4u4uMwvpThPiiBSOOvedPA74e9IuKfkcFd4=;
+  b=aSccnuSc0I5edS2lzXpHSMlhtNWZa0SUU8dnBvJ8Rq84FjT11ilJrO/m
+   IH33CV+oChMgBuBU6gEyF0eZ+mm3EqC51Mc2WMgBXDI8W27DETi8f/Zht
+   l/TCFVT9wQkACdebC/0xcNafGcvp9m6LjV9rRn9Vhwn6FLrVFYfHBBML1
+   FH34zs08hlEKBfS8Z9MU+6USzfInqyBqyJmbnt2zDGj+h7vnTsN2vPtPA
+   URsdrY3E0YFdRIJx7x1gphRboDkJbO8WnbenC8IfqE1qMWqb/Zg+qZmNV
+   qZTZ3i1KHh96z8A0tZ9I2ZRhvzKl1FnYf81J/RZKLvybfNKBJ0+14Crz3
+   w==;
+X-CSE-ConnectionGUID: j1jSAvv3RteXtUi6Ld6zYA==
+X-CSE-MsgGUID: fSnS/KM7Rl6DhkfFvQTwxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4807738"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4807738"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 21:35:07 -0800
+X-CSE-ConnectionGUID: j9+MeGr3Q8aEskM70fB1BA==
+X-CSE-MsgGUID: 3HPDmE2UTBqj5MGZDHarCA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13132285"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 21:34:59 -0800
+Message-ID: <1a81c5da-09ec-467d-acf9-25896a1c4a51@linux.intel.com>
+Date: Tue, 1 Dec 2026 13:34:57 +0800
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -74,43 +72,114 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+ Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, iommu@lists.linux.dev,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
+ linux-tegra@vger.kernel.org, patches@lists.linux.dev
+Subject: Re: [PATCH v9 11/13] iommufd/viommu: Allow vIOMMUs without a parent
+ HWPT
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-coco@lists.linux.dev
+References: <20261116081935.85372-1-aneesh.kumar@kernel.org>
+ <20261116081935.85372-12-aneesh.kumar@kernel.org>
+ <620712ae-e21e-4daa-9cd3-0c5d06ffb67f@linux.intel.com>
+ <yq5ajym2by5s.fsf@kernel.org>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <yq5ajym2by5s.fsf@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Jason Gunthorpe <jgg@nvidia.com> writes:
+On 11/24/2026 1:23 PM, Aneesh Kumar K.V wrote:
+> Baolu Lu<baolu.lu@linux.intel.com> writes:
+> 
+>> On 11/16/2026 4:19 PM, Aneesh Kumar K.V (Arm) wrote:
+>>> VIOMMU_ALLOC currently requires a nesting parent HWPT_PAGING even when
+>>> the selected vIOMMU implementation has no use for one. This would force
+>>> implementations such as the following Arm Realm vIOMMU to create an
+>>> unused parent.
+>>>
+>>> Add IOMMUFD_VIOMMU_NO_HWPT so an implementation can opt out. Require
+>>> hwpt_id to be zero in that case and pass a NULL parent domain to its
+>>> initialization callback. For implementations that require a HWPT, verify
+>>> that the parent supports nesting and its domain belongs to the device's
+>>> physical IOMMU driver before invoking viommu_init().
+>>>
+>>> Reject nested domain and hardware queue allocation for a vIOMMU without
+>>> a parent, and document the two allocation modes in the UAPI.
+>>>
+>>> Cc: Jason Gunthorpe<jgg@ziepe.ca>
+>>> Cc: Kevin Tian<kevin.tian@intel.com>
+>>> Cc: Joerg Roedel<joro@8bytes.org>
+>>> Cc: Will Deacon<will@kernel.org>
+>>> Cc: Robin Murphy<robin.murphy@arm.com>
+>>> Cc:iommu@lists.linux.dev
+>>> Signed-off-by: Aneesh Kumar K.V (Arm)<aneesh.kumar@kernel.org>
+>>> ---
+>>>    Documentation/userspace-api/iommufd.rst | 44 +++++++++---------
+>>>    drivers/iommu/iommufd/hw_pagetable.c    | 14 ++++--
+>>>    drivers/iommu/iommufd/viommu.c          | 62 +++++++++++++++----------
+>>>    include/linux/iommufd.h                 | 13 ++++--
+>>>    include/uapi/linux/iommufd.h            |  3 +-
+>>>    5 files changed, 81 insertions(+), 55 deletions(-)
+>>>
+>> [...]
+>>
+>>> diff --git a/drivers/iommu/iommufd/hw_pagetable.c b/drivers/iommu/iommufd/hw_pagetable.c
+>>> index ae62db50885c..52e52ef089a2 100644
+>>> --- a/drivers/iommu/iommufd/hw_pagetable.c
+>>> +++ b/drivers/iommu/iommufd/hw_pagetable.c
+>>> @@ -306,6 +306,10 @@ iommufd_viommu_alloc_hwpt_nested(struct iommufd_viommu *viommu, u32 flags,
+>>>    		return ERR_PTR(-EOPNOTSUPP);
+>>>    	if (!user_data->len)
+>>>    		return ERR_PTR(-EOPNOTSUPP);
+>>> +	if (!viommu->hwpt)
+>>> +		return ERR_PTR(-EOPNOTSUPP);
+>>> +	if (!viommu->iommu_dev)
+>>> +		return ERR_PTR(-EOPNOTSUPP);
+>>>    	if (!viommu->ops || !viommu->ops->alloc_domain_nested)
+>>>    		return ERR_PTR(-EOPNOTSUPP);
+>>>    
+>>> @@ -404,10 +408,12 @@ int iommufd_hwpt_alloc(struct iommufd_ucmd *ucmd)
+>>>    		struct iommufd_viommu *viommu;
+>>>    
+>>>    		viommu = container_of(pt_obj, struct iommufd_viommu, obj);
+>>> -		iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> -		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> -			rc = -EINVAL;
+>>> -			goto out_unlock;
+>>> +		if (viommu->iommu_dev) {
+>>> +			iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> +			if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> +				rc = -EINVAL;
+>>> +				goto out_unlock;
+>>> +			}
+>> Is it intended that every tsm-provided viommu has viommu->iommu_dev ==
+>> NULL?
+>>
+>> If so, could the tsm-provider patch make provider selection exclusive by
+>> looking up the physical iommu only on the fallback path? All checks
+>> against viommu->iommu_dev should be in that patch. This non-parent-hwpt
+>> viommu support patch should no longer check viommu->iommu_dev.
+>>
+> IIUC, you are suggesting moving the iommu_dev check from this patch to
+> patch 10?
 
-> drivers/virt/coco/arm-cca-guest/main.c is a bit broadly named, but it is
-> the driver for the Root of Trust inside the RMM, which the guest accesses
-> only through RSI calls.
->
-> This is commonly called the "Realm Token". It also has 4 measurement
-> registers, but there is no driver for them in Linux yet.
->
-> Move it into drivers/attestation/arm/cca-guest.c.
->
-> The simple rename takes the arm_smccc_driver for SMC_RSI_ABI_VERSION along
-> with it. This isn't going to work long term, but Yeoreum has some good
-> ideas on how to split multi-function SMCCC interfaces into
-> subsystem-specific drivers that will solve this.
->
-
- [ ... 150 lines skipped ... ] 
-
-That creates quite a bit of confusion around the guest driver. The CoCo
-driver, arm-cca-guest.ko, will gain many additional features. The model
-I have been working towards is for arm-cca-guest.ko to be the driver for
-the arm-rsi device and, depending on the relevant conditions, register
-with different subsystems. For example, it registers an attestation
-device by calling:
-
-	attestation_cca_guest_register(dsc->realm_dev, dsc->binding, tsm);
-
-attestation_cca_guest_register() will be provided by
-attestation-cca-guest.ko, with the implementation in
-drivers/attestation/arm/cca/da-guest.c.
-
-IMHO, drivers/virt/coco should remain the location of the CoCo driver,
-which should manage the arm-rsi device. Once tsm_report is moved to the
-attestation framework, the cca-guest attestation driver would similarly
-provide the corresponding registration functions.
-
--aneesh
+Yes.
