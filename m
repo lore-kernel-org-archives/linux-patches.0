@@ -1,108 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796240030;
-	b=xsldzdf7D39tYswLWdQaWPis9S6cZZKmU8osZyWnXi3HWtQsFMNG0NWghULpduqTVj3C
-	 LQy9LhxW5/yZGCW4RhkkdXMlWemklXH2Wac3yDDzN1Ogy88fw9nSnNTjcKm7CvWwgdXlA
-	 a1rdGpuYOxTTprVxRf0XVtmOMRGuACWEa1FThYbb2zA5PcOXORxQ2Y1EGKgolrUDG8hH7
-	 tMSw38gNZfB739f4L6tddFd9hhXy0+a1D0Qt6syPhQpeS3FKjWwtZG3cEICy7+RsMrORf
-	 WHpO50uqdaTXLuR1Q9GGzlm+SYrm7nWnuNpkD915MqQpSb0RAfCLla0+xkZ11wkqMqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240030;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cHFVdG+6GgZ+FP4NyclwPosSGH/pqJihPw0UENQ7opI=;
-	b=tVq0QkYcuvYNjKCHvsP60NafgwhoojKlGwvL3wAumqWXG0Ncf4iLciz6g0hnVlbiBJJN
-	 YX+SJxkjSVhBnnOH3x08BjMTkTlUVsLjf4nuVxpA8tr63PaCDQfVxnCNF7wBBm7bWqBEp
-	 EQbH92qVqBnYDXKUET5yNOcL8GrXJOQv4J31BmQgOs+5xOVJdZXkeYzQwzZdEPOKY1kjX
-	 qsC+3cEGxj8dAVwIB6QQUPU+r9BjwtNWp97Jm/LH/T5s0X57vqNR7i/nQbUOe1ZA/lV+m
-	 h1fHNQId64LQDXxgKaPMk2TfCtT8X2ruA+I0j1zUj/yqw6gxqQQ3wSx19Wr+p6XLRIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CteQljNk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.27
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010027.outbound.protection.outlook.com [52.101.61.27])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796240507;
+	b=u2WevSUiHWyB9lm35BeO0RCULT2brsZIyg2BEQalqgYBSWo0qUsT5J+KqEkp5Ekbubnw
+	 HFt5I158mdHYL5E89oy7DDydkrry8FE/qhdtEo6CcX/j58ClalAJWOaLRGENRZyFbJsiG
+	 aGwaC5U+EGnRZND8lrszm3QDgTY5PMnpugpWYPJJrDXAw3b1J/ygmZCMW/bQjkcUeR6Pq
+	 +KxULqSPq0O37kTauedB8onJcjDo9ly1yTulDRUf6+0olnnsPrghkqgWN1FrfaXvbrQB3
+	 Q5/YxxBapeqUK5d7wcB+TAHxEwAHW9mTssmtbdk//pWGEcVjR4riDfSUGguGM221ZCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240507;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=RQnX+mmGZKiCwew/SUR+vTR+dB13B80DEFPMyc1a6/I=;
+	b=zgtMK8lWJajdKB9KUm6H8x4UJKPvzTU7dV+7tC8WnqbgV5NxfXyEq4Y8gThhdlS1xzBE
+	 Cspw8kcUOy3YCdfCztXyBK3Dk7+0QxlMSTRnVMkS84ktEf4trIwAe6WYjBytkujhxq3m8
+	 wNbFz6PDJ7ewtpcTYDAdy/Fta2tAO8LjQ/a+ObhW2/uTa7sl+ZYZlJPjVSnftmyX2XwnC
+	 X6ElzLXHhVj6ho2D/hWsZ5s1HbpIaEJnRuXc0XD9D77eJyuNDcIa15XDHHFONDIk3qpVN
+	 jdJ2kL3ASGYeqmwIQhhEXYCnhiqRMqwWapQYm7JG4PYuetHk0aqQr30keSelixmQh6Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T0eombE+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c8fEdjXY;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37D0606A32C;
-	Wed,  2 Dec 2026 19:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37D0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDB9606A32C
+	for <patches@lists.linux.dev>; Wed,  2 Dec 2026 19:41:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDB9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CteQljNk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jioXY5tqxbxtplAdya1H4HAPAfyBBMiFN8YbqHHwT9Xu5l5H+pSlZob1Rujfxq1XR1eJr0SyCKSIos5TOg7FA+iYw2K/89gmDRZNvSMXbvmKuxPdP31nTg57Ggm03ORLu1MrlboMxGgvGUAtkMzT/j0+I5sHb311GCQNEE+YGI94iI8PVw/iK4JI+v+UnaAQW7dszvYHZQCz9cp2XZat2WETYQkAQkzqeVur5pBWfegdzrmCqbdVGK5sXKS3mt76KiPeYyOV8Z/2XHgxGp+3jxzdhNGzEKeqMNgsSmX4KRj6CMokkx0wc2P6DikTn0MrDamyyMC4rGnpNGkfYeePuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cHFVdG+6GgZ+FP4NyclwPosSGH/pqJihPw0UENQ7opI=;
- b=ns8sLc/jaKlhASfPn6z1d8lY+caJKP/AdUQSgrarirzLGd+dR1da4wY6jhk1OwxfM6raZue9EkbyWOJWjO2Uc+cy5OqVbSUHa7nMZ+EZYBknw6gVhYuz8aAlkmxUNhA1LB38AOCpL689+616nxaKcotAsfZXeSbWZ8VWKhZzC0EmzaR/T/stxIzV7BmhJ1cQPbMH6nDYWutistrAh5pzr7LaVO0jPMHMQNgg4oJ8V9agQlB1CN2kUOaO/wxLtR+0CGxdaFRWhmrXQqKxr5rUA5JFQypdfiG3WhPLwIVdBob75z63iNFNRUBfwkyRzdw0jedjzFdexxeVPoF0wiAbeg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cHFVdG+6GgZ+FP4NyclwPosSGH/pqJihPw0UENQ7opI=;
- b=CteQljNkfVRXJaJ/p8C1pFXGzBg/z05vzBpCAZu30I4Rewu2UA12cO7CIKI6+hyJnw3jPPzzVj2hZbKtT3x4494vgPIHZCi4emgulIiOMDk7si3uFZQWSaOPljfFz356jLcfQlqPjhPVQV5n7ytqnuV7K+N0iHlZEyMYM8kG8oP93FEwGL+OX85xoTNXh4Wywnpz761up+bdEF5xbybi2UPO+L+jXS7U6QsMs27Ar5wLeAbLE57QWpmXvqikXjt5nVoN1hJVPoSxcXsjtBK0Z4PUGg5E/ZlMJyexrSlYqBVfkD2a9jC6/isM6U1Bw0mAoHE6GYrF2EB29wyTTrLUcg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by MW3PR12MB4412.namprd12.prod.outlook.com
- (2603:10b6:303:58::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
- 2026 19:33:41 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 19:33:41 +0000
-Date: Wed, 2 Dec 2026 15:33:39 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Ard Biesheuvel <ardb@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T0eombE+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c8fEdjXY
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Iu80C1910293
+	for <patches@lists.linux.dev>; Wed, 2 Dec 2026 19:41:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	RQnX+mmGZKiCwew/SUR+vTR+dB13B80DEFPMyc1a6/I=; b=T0eombE+LdgBWIEM
+	JjjEA1vN1QMdDjk5A4yuk4WbTTFVPbowdQCirRhVIH5Rd1P7IwNvd0OS5lwXj93J
+	+hTl6TTFnfhoKBedaRu3lNcSXd737suVOqsP6MZIE6Am0tq8JfblkCt56GbzkkgL
+	nMILnvuPVdCj2h8ezIG0q1jYjRi6Yv6t2SOnOrCmO1cZr/s4cvnBNRB/+w26adgz
+	ZDSnyptIFjPdMnuSpCTyFWaABrnFEET3ZRdQQ8DGmY5xC4ASLntdOyUOFY7KoOG+
+	wjPwYcR7RHUyMns4crEfW0XIWQBpRe5L3VCPyy7TVA/Ibu/f7419VJSHQvUVzDGR
+	+5OVyg==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj4322nb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <patches@lists.linux.dev>; Wed, 02 Dec 2026 19:41:45 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33713e5e6daso19821185eec.0
+        for <patches@lists.linux.dev>; Wed, 02 Dec 2026 11:41:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796240505; x=1796845305; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=RQnX+mmGZKiCwew/SUR+vTR+dB13B80DEFPMyc1a6/I=;
+        b=c8fEdjXY0QEVs4OXXEYEXJ8ezqsPbt6e9kwicjRNcUaGRj4AsaVm+6wgssNn9KNUoD
+         lylXqi4dnKpKKRfcmwhQJ5G/GFVW+QY1VAxaEpGCGSfQl4Rxafx9rJihkw1A3FPSJ8IY
+         hS+f4hZYtRqzbUui4Ff6Dmh3iv/HmfZYgvGzf18HaLV8xM+5vJFGOgGVdr1emJgSHqM0
+         RxxxpB4a+IHK1zM7jtWJAn118v8dS8jigYJd1eMX+vJo6dihWf0uB0512b0p1mxYgimY
+         +fioahUE9Ccb8/gmf9pcB7N0MYZgcLRtQHWbFStFIMaQDIq17feTh6hxlfvjTIJImT2n
+         3JDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796240505; x=1796845305;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RQnX+mmGZKiCwew/SUR+vTR+dB13B80DEFPMyc1a6/I=;
+        b=XYuq05KDVwtwaw97VRhNvrP0gwSgZmDHTwoqU/yEAi2FJ0B66qj0n8JWQEfyIuCX26
+         /uhFTYNfoDZTqH3GOa0g5j75l2/UK87GMceEwmRy3Pr+pGuyXaevbgv8VOo8robXmcoh
+         kzsn1Fe8CEyou3xuG18nByi6XyIBR7uKAa0N47Yrh5fF8TJk1mJmnaUSlVY4jxZdEbV0
+         avDZMS6kJ9kXYp8d1Uq1yH3EUYFrDov+sLekDmpoO1ym73OkLnLk9TvskygTUsNl0rDL
+         68aIpkfKUo0yyCqKx47PXb9NgmL6Rb9fi0/ZyP98Wiv0gOEQSr4Neff3TWn/hac8rvDm
+         rntg==
+X-Forwarded-Encrypted: i=1; AL+hErHYHZhPZ1qde4ziitE+fpUqVWMcS+5GSCtjEVHgkjYXDiHGBCrkS/wp7UTHNmLA7OoNQir1Er7w@lists.linux.dev
+X-Gm-Message-State: APuU4Z9S2LL0zvUeTGg3l1CDya1TDHvyuGJvP88q9OCHLLX6qRz/w2Ol
+	pxSdbp6T3Za6ydyWNukQsDyMhQukU1/T3l2vjBarBY0t8DG0GXlfPYJPLCNo4hJh0qvahfatvVP
+	0kZGywf3x9I/ms5pcj+Yl8I8CT9xMKJojsimjMjZxWVF/hdbkgviky8FVrgMY
+X-Gm-Gg: AZFdTZe3C2hn8LmUaP5XtSMwzKzMAtQEFMTaw57GtSis8Ep6UwlF/BEegTqotUv7dA/
+	xwBYys2k5us2Ac1e3B/N/7Oa4ony2XyoNvyAe4VcModW084mTj2K4uG6+8ku8ap5Hke3P7Nf6O+
+	e0VdFm06Lmxear6O6MMcIUsCW2mvuNc87R9iEiXfxmNt+l+iJIP/8/ux5QuhWnDcBZY060aYWBZ
+	SRIV3W/nffB+PoRZHI8OJmfCJ5v8q5BUXitvuaSSZvYut1cUWWjg8AfJJO/tEvx9JTx/WxYAQY+
+	ycvLRmuCD7dEFDxQnHi0/TOsL9pNICNZn/q9VP4sZia2COTa0AFGqn6C2gWSBwm+ddBHf7Wlbrx
+	YRFjHdSppRkq60kBar8/rPwTWp7NkDYQYJwHMS/TudBofzqMHincH5jq2qBE0KqHo9ea4frh/yi
+	XC87bsIWDXkALLaCZ8oUtPDnsW+pc=
+X-Received: by 2002:a05:693c:414b:10b0:386:9e32:a65b with SMTP id 5a478bee46e88-3869e32aac6mr39761721eec.1.1796240504725;
+        Wed, 02 Dec 2026 11:41:44 -0800 (PST)
+X-Received: by 2002:a05:693c:414b:10b0:386:9e32:a65b with SMTP id 5a478bee46e88-3869e32aac6mr39761656eec.1.1796240504013;
+        Wed, 02 Dec 2026 11:41:44 -0800 (PST)
+Received: from localhost (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm135235121eec.21.2026.12.02.11.41.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 11:41:43 -0800 (PST)
+Date: Wed, 2 Dec 2026 11:41:38 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
 Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
-	llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
-	Bill Wendling <morbo@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Will Deacon <will@kernel.org>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	linux-integrity@vger.kernel.org, patches@lists.linux.dev,
-	Piotr =?utf-8?B?S3LDs2w=?= <piotr.krol@3mdeb.com>,
-	Ross Philipson <ross.philipson@gmail.com>
-Subject: Re: [PATCH v3 00/11] arm64: DRTM, boot portion
-Message-ID: <20261202193339.GA1049945@nvidia.com>
+        Ard
+ Biesheuvel <ardb@kernel.org>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Jonathan Corbet <corbet@lwn.net>,
+        Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>,
+        Justin Stitt <justinstitt@google.com>,
+        linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+        linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+        llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
+        Bill Wendling
+ <morbo@google.com>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers
+ <ndesaulniers@google.com>,
+        Palmer Dabbelt <palmer@dabbelt.com>, Paul
+ Walmsley <pjw@kernel.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Shuah Khan
+ <skhan@linuxfoundation.org>, Will Deacon <will@kernel.org>,
+        linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+        Piotr
+ =?ISO-8859-1?Q?Kr=F3l?= <piotr.krol@3mdeb.com>,
+        Ross Philipson
+ <ross.philipson@gmail.com>
+Subject: Re: [PATCH v3 02/11] efi/libstub: Use free_addr/size as the arg to
+ handle_kernel_image
+Message-ID: <20261202114138.000076af@oss.qualcomm.com>
+In-Reply-To: <2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
 References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-X-ClientProxiedBy: DM2PR04CA0005.namprd04.prod.outlook.com
- (2603:10b6:5:387::20) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	<2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -112,83 +149,197 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW3PR12MB4412:EE_
-X-MS-Office365-Filtering-Correlation-Id: 80809d76-5f01-4309-8941-08df50ab2be6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|1800799024|23010399003|261026121527099003|261022115727099003|56012099006|11063799006|10067099003|261022105027099003|261021121427099003|261009223027099003|261022075727099003|261102123227099003|261026140227099003|261028144727099003|22082099003|18002099003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	D37p25/iUuCJTVeirTxWuKWSm5uO0yV6pPnM8R8gbx8hViczgkaBHN5A2sxsvcM09Il+gAK07EYJ2CFdVJuo9mQmFdy88/65ua8kn4VRFM3mSEhkBobR1rNYfVVu1Xc1mxKSF7ucanVm9MRap9KxlY43Gg0slxyTmBzDGysGx3Mtf1kYc3p+chWabX3PLiKAuwVzlcwppG9iaSGh3xKBQ7ugkfD2XfVEgBIgdFkhaicjKQRhdfjy2MEUFN9s5wu/wwnNxw4lEDicuwBkZCNJZFgyc4t2kR2x2XknSICJV2+VTbYJHM6t+3qj0g2ynH3SiTl7+7fQ9ET+/04ghdIOGgwCStgWbRcdA7OIe/C916GtryrTYehBxVmq+wVIkOW41knGRbEuujFp2Bd5mDMGvLw1EK5HIq7pzEq/3BWh6sJheftK67/Dbadg5mLox87X/n9ZXNGob6yaUig0ZpwPM2ZFpA1LASKVRJK7rVwkh2oRF0wxBZDot/lWGwZcFgfzoZeh54kaiDj/eb1IpsTIangKFMl4+XahqVUezlDyFk++8OeDZm8rm4f5dgd5Wsf7Ng4AfHxhFzumD9CdCL/tAuRGvfNXopXqQTOt4N9XRclF1aiCsD//wIqf0Chql57g9XYURSsUAhlWGBiXvw2/6bR4hcvi+2SHIZ+liUbEMb0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(23010399003)(261026121527099003)(261022115727099003)(56012099006)(11063799006)(10067099003)(261022105027099003)(261021121427099003)(261009223027099003)(261022075727099003)(261102123227099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?hBa9VqcMOYZcd9cyTZnhPwN7GlMttnHGdCPHYoY4jci/820PpY79oscdhfdH?=
- =?us-ascii?Q?JQOJAsbb+Nmq0by6hXM7OI28E2QpM7rQmMhqmqYzDq56Te7PRgW4JgNZRbsf?=
- =?us-ascii?Q?wltyGehe7/JqbJ1t+vr+jnNMg3j4tIP+BQUxJ7XyDxZJnQpE8FXuwM5scwaS?=
- =?us-ascii?Q?dUe2vZcMbxYffQWYqHDJ4rhYfTx1t4LL9I6aZq9P1t4zaH8C+gRcmJ+Pgb1G?=
- =?us-ascii?Q?gFPpO0PPdI3X+s3RvKjkO/czAsO+i2dAbGv8bSnRbJ3rEu1kWvtR9tusOK0c?=
- =?us-ascii?Q?Iwv1XuWIiTPbOiCppvrzoRj1FmvjqH0DMdnf9NXhwBnkrsfIRqZ7Q328lubI?=
- =?us-ascii?Q?4F0tCnTW1bMlbihadwtszc5B7dHP6X20S8HqegJvD5zppFvTtTNOMbmSw0OB?=
- =?us-ascii?Q?E3S5p8XNGDjdeNtcjmq1Uvg5jIL2ve2zJkLPJBbI8nWP5pqH3AK1p/84YZas?=
- =?us-ascii?Q?ErfAaZ3v1R0q+FpjzSan4D+z+Swpe4S6Q9W6ObpbxTYIO26tOQRui1Pj6rtG?=
- =?us-ascii?Q?esEmOtGZslMI7n+iFAt4MvzCc8jbnC97vd2SICQn2dCzuGhHZxgMPBhhgdMM?=
- =?us-ascii?Q?/p1koaFYt2vMK31Ta/E5AqqkyO+LhprdbRoTdz+yY86wpqnDNTkukI2gT6+Z?=
- =?us-ascii?Q?u0tVHI01z0TGpAPDpXg03RlPmr7a0+rWszV8pF2mBzhBhWIUQulg4jueQD07?=
- =?us-ascii?Q?8FBGpGJBb7D7+bdgUUV8F7zRJSxGwQHCyIsv+judlriWQhX5AVO8qAcAsVqm?=
- =?us-ascii?Q?Ybx3WCJ5Hj1qwloYANYfcLhfuqWpi2PAcde9F8wIeECXHywLq+/j537xhjGs?=
- =?us-ascii?Q?ibU9Krnf+KajYVYyaz1t8tcTmql9Wssgc5YPyQMw/8bZjgRitLFOCqT7IMF8?=
- =?us-ascii?Q?krzm99bRTwem0T+toz6TtOlJX7zLUtOTkIQE8R+rb2z07ljmWnpjBr42r2bQ?=
- =?us-ascii?Q?xEhLDlxC6KUPebtktBBqsa8A241NxciE/GnHQG4+8DJcuuBpQkqRmiruXxXH?=
- =?us-ascii?Q?zfKL+JvtnR9M07gIqlHB6nR1JE/DBYnTmbmyxDXfgyDP1DVnKuMq7fnkX3Ls?=
- =?us-ascii?Q?leINgOx6SX67L8TQW3zKA6SpBaUyemwSwAz8D4lQYyZ+kmGn9Dzms8qAYCJV?=
- =?us-ascii?Q?zTdsr3gzIcvpRUoK2WjtAkj2uBykVo8ZT1jzDDGVooVljNB5QVyGm+Zp0h4t?=
- =?us-ascii?Q?/zdLNyxCC1rxRGuKVb1q1ZcupTkKswSWFCdLkti7L98mWZXvPpG1cuwAsjGF?=
- =?us-ascii?Q?8GHDNjNxf36QPHOchRfScFJl+U0akoCf7tlEZhwPsK+tFGTP3mTuULkGQjGZ?=
- =?us-ascii?Q?Bo734XBCbDeOvDGciarga243mwg1iiHeSP97xisNLuZHnZNlWF9kD15F6BGe?=
- =?us-ascii?Q?Nzpq2/47zIzeQSZL0gCrncZxWxCBVPADowShNXDee59m0Fz/Z/OiGlZc3NW4?=
- =?us-ascii?Q?+4lKs2KwvGWuIzIkOk+PcTGeq0SIS7FZ8pAUJrQ16j6dNetA9/Pb64TWZHmF?=
- =?us-ascii?Q?PcSaGXVhq8310djDp0C7zoRTrxAUxFMuB1FIIJF/wVbQBsGB0LK2m4JQNGzl?=
- =?us-ascii?Q?nMWBcIGWEOYxAakoBkQ08TgXzmw3bFd6lWUO3T2svL++G/qaQuYqi9v78CYw?=
- =?us-ascii?Q?xaFv+667hvvVgT0XLE2a0WLwYaDBWQfRDCjoG3PfAXzOKdmR7W06s1nmz/r4?=
- =?us-ascii?Q?qgCOXzrWNbTO+MdIFyLEkIs+1HlFDXzBwAV6WPDWLBsK8nTB?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 80809d76-5f01-4309-8941-08df50ab2be6
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:33:41.7141
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: q3OZqgpWRs/9a8gwvHziT5uDPi+o+frD4oNDIfeNX1784dFa0nF+/XgxPQKNfZfc
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4412
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3OCBTYWx0ZWRfX8Gfdgh1nrCPn
+ uTE8bd05a7gGJd7un+CsR/u6z4CY0AVZDY7ePM/UYa7/dURqmjSfcxqlo04LfA0XI4CKZkk18hC
+ LHb24xwnFemvDXbGyh9+tI+tb1u1DzqaHwCBO9AdRNI1S8A6jBX7l1sBohpmMDFrepMSgnG/ND9
+ 8Cn0Yy65v4Ux3tUEwPJLGjNVX1PjpZPkFUk2mRlFSqMq2VFydCNMpgtOD71LTrEGE1h9coyqgA2
+ y491rQlFYjoXQCar7/o1P7s+ifVtsxpSNJrwgpjfJUz+e3pkzrHZTn3Msk6oFzitXOd4cGcO8fd
+ DnXAwjqSzwohmV+PC/qqBlX1+V/ssg7ngSNK1Kzh2QVlnQkOdomIPuLd2mkDDwTvSIgIX+k9KIF
+ vewNMzU1PXkszXtcDzaVxV5AsJRrf8yNNw+C5VSLSOyvoD7tOOu5d7R05/2JkWOHd0OszE8lVO/
+ rX/Zte4WqTzTw1NVeTw==
+X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b107479 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=Ikd4Dj_1AAAA:8 a=EUspDBNiAAAA:8 a=WqhlrvaR58K3jduf9mQA:9 a=CjuIK1q_8ugA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3OCBTYWx0ZWRfX1t0BCvUeifdA
+ akymJwCopVWrZEVAzJv7wKTmUE2mWlMS6U95unumHLe0mJ6o4OBEojGlgYjU7SOyaaOHcy42yNv
+ pH7v1g21S89QTFTr9afhKqPVIhekLM0=
+X-Proofpoint-GUID: IkweOWBXewWNVwe5ezzHV2AfX9lwp_nh
+X-Proofpoint-ORIG-GUID: IkweOWBXewWNVwe5ezzHV2AfX9lwp_nh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020078
 
-On Fri, Nov 20, 2026 at 01:51:53PM -0400, Jason Gunthorpe wrote:
-> This is the first series for an implementation of ARM's DEN 0113
-> v1.4b Dynamic Root of Trust for Measurement (DRTM) launch protocol.
-> It is built on some generic changes to the EFI stubs that provide for
-> a simple, direct DRTM launch directly into vmlinux.
+On Fri, 20 Nov 2026 13:51:55 -0400
+Jason Gunthorpe <jgg@nvidia.com> wrote:
 
-Ard, I saw you picked up the efi_info series to your tree, thanks! Are
-you OK with the remaining EFI parts in this?
+> The only use for these values is to trigger a memory free if the boot is
+> aborted by efi_pe_entry(), make it clear through the call chain.
+> 
+> This cleanly allows them to be used to describe something that is not the
+> image in the next patch.
+> 
+> Reorganize efi_kaslr_relocate_kernel() with a efi_kaslr_copy_kernel()
+> helper as clang isn't able to grok the original control flow once
+> image_addr is only set by allocation.
+> 
+> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 
-> Jason Gunthorpe (11):
->   efi/libstub: Add generic arch callbacks for DRTM
->   efi/libstub: Use free_addr/size as the arg to handle_kernel_image
->   efi/libstub: Have efi_kaslr_relocate_kernel() handle extra_size
->   efi: Add a __efi_data_handoff section annotation
->   efi/libstub: Put the stub's writable data in unique sections for DRTM
->   arm64: drtm: Add macro definitions for DEN0113
->   arm64: drtm: Update the linker script for EFI_STUB_DRTM
->   arm64: drtm: Add drtm_entry point to head.S
->   arm64: drtm: Call UNPROTECT_MEMORY
->   efi/arm64: Add a way to detect if SMCC 1.1 can be used
->   efi/arm64: Implement ARM64 DRTM in the stub
+One small thing inline.  I think the code flow is a little missleading
+with the update of *free_addr and *free_size inside a function that
+wasn't responsible for the allocation.
 
-?
+With that changed.
 
-Thanks,
-Jason
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+
+
+
+> diff --git a/drivers/firmware/efi/libstub/kaslr.c b/drivers/firmware/efi/libstub/kaslr.c
+> index 7cf68a6123946a..2f1f3e19583def 100644
+> --- a/drivers/firmware/efi/libstub/kaslr.c
+> +++ b/drivers/firmware/efi/libstub/kaslr.c
+> @@ -80,10 +80,30 @@ static bool check_image_region(u64 base, u64 size)
+>  	return false;
+>  }
+>  
+> +static void efi_kaslr_copy_kernel(unsigned long image_addr,
+> +				  unsigned long *free_addr,
+> +				  unsigned long *free_size,
+> +				  const struct efi_image_info **image_info)
+> +{
+> +	unsigned long kernel_base	= efistub_kernel_base(*image_info);
+> +	unsigned long kernel_size	= efistub_kernel_size(*image_info);
+> +	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
+> +	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
+> +
+> +	memcpy((void *)image_addr, (void *)kernel_base, kernel_size);
+> +	*free_addr = image_addr;
+> +	*free_size = kernel_memsize;
+
+This feels like it's in slightly the wrong place.  The allocation
+was what made these necessary to free not the copy.
+
+Could we set those two just before calling this copy function?
+Means duplicating these two lines which isn't ideal.
+
+Or does that not avoid the llvm issue?
+
+> +
+> +	efi_icache_sync(image_addr, image_addr + kernel_codesize);
+> +	efi_remap_image(image_addr, kernel_memsize, kernel_codesize);
+> +
+> +	*(unsigned long *)image_info += image_addr - kernel_base;
+> +}
+> +
+>  /**
+>   * efi_kaslr_relocate_kernel() - Relocate the kernel (random if KASLR enabled)
+> - * @image_addr:		Pointer to variable carrying the image base address
+> - * @alloc_size:		Pointer to variable carrying the allocated size
+> + * @free_addr:		Pointer to variable carrying the address to free
+> + * @free_size:		Pointer to variable carrying the size to free
+>   * @image_info:		Pointer to struct efi_image_info pointer
+>   * @phys_seed:		Random seed used for the relocation
+>   *
+> @@ -93,16 +113,15 @@ static bool check_image_region(u64 base, u64 size)
+>   *
+>   * Return:	status code, EFI_SUCCESS if relocation is successful
+>   */
+> -efi_status_t efi_kaslr_relocate_kernel(unsigned long *image_addr,
+> -				       unsigned long *alloc_size,
+> +efi_status_t efi_kaslr_relocate_kernel(unsigned long *free_addr,
+> +				       unsigned long *free_size,
+>  				       const struct efi_image_info **image_info,
+>  				       u32 phys_seed)
+>  {
+>  	unsigned long kernel_base	= efistub_kernel_base(*image_info);
+> -	unsigned long kernel_size	= efistub_kernel_size(*image_info);
+> -	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
+>  	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
+>  	u64 min_kimg_align		= efi_get_kimg_min_align();
+> +	unsigned long image_addr;
+>  	efi_status_t status;
+>  
+>  	if (IS_ENABLED(CONFIG_RANDOMIZE_BASE) && phys_seed != 0) {
+> @@ -111,43 +130,36 @@ efi_status_t efi_kaslr_relocate_kernel(unsigned long *image_addr,
+>  		 * locate the kernel at a randomized offset in physical memory.
+>  		 */
+>  		status = efi_random_alloc(kernel_memsize, min_kimg_align,
+> -					  image_addr, phys_seed,
+> +					  &image_addr, phys_seed,
+>  					  EFI_LOADER_CODE, 0, EFI_ALLOC_LIMIT);
+> -		if (status != EFI_SUCCESS)
+> -			efi_warn("efi_random_alloc() failed: 0x%lx\n", status);
+> -	} else {
+> -		status = EFI_OUT_OF_RESOURCES;
+> -	}
+> -
+> -	if (status != EFI_SUCCESS) {
+> -		if (!check_image_region(kernel_base, kernel_memsize)) {
+> -			efi_err("FIRMWARE BUG: Image BSS overlaps adjacent EFI memory region\n");
+> -		} else if (IS_ALIGNED(kernel_base, min_kimg_align) &&
+> -			   (kernel_base + kernel_memsize) < EFI_ALLOC_LIMIT) {
+> -			/*
+> -			 * Just execute from wherever we were loaded by the
+> -			 * UEFI PE/COFF loader if the placement is suitable.
+> -			 */
+> +		if (status == EFI_SUCCESS) {
+That means setting free_addr and free_size here...
+> +			efi_kaslr_copy_kernel(image_addr, free_addr, free_size,
+> +					      image_info);
+>  			return EFI_SUCCESS;
+>  		}
+> -
+> -		status = efi_allocate_pages_aligned(kernel_memsize, image_addr,
+> -						    ULONG_MAX, min_kimg_align,
+> -						    EFI_LOADER_CODE);
+> -
+> -		if (status != EFI_SUCCESS) {
+> -			efi_err("Failed to relocate kernel\n");
+> -			return status;
+> -		}
+> +		efi_warn("efi_random_alloc() failed: 0x%lx\n", status);
+>  	}
+>  
+> -	memcpy((void *)*image_addr, (void *)kernel_base, kernel_size);
+> -	*alloc_size = kernel_memsize;
+> +	/* Try to use the image in place */
+> +	if (!check_image_region(kernel_base, kernel_memsize)) {
+> +		efi_err("FIRMWARE BUG: Image BSS overlaps adjacent EFI memory region\n");
+> +	} else if (IS_ALIGNED(kernel_base, min_kimg_align) &&
+> +		   (kernel_base + kernel_memsize) < EFI_ALLOC_LIMIT) {
+> +		/*
+> +		 * Just execute from wherever we were loaded by the UEFI PE/COFF
+> +		 * loader if the placement is suitable.
+> +		 */
+> +		return EFI_SUCCESS;
+> +	}
+>  
+> -	efi_icache_sync(*image_addr, *image_addr + kernel_codesize);
+> -	efi_remap_image(*image_addr, kernel_memsize, kernel_codesize);
+> +	status = efi_allocate_pages_aligned(kernel_memsize, &image_addr,
+> +					    ULONG_MAX, min_kimg_align,
+> +					    EFI_LOADER_CODE);
+> +	if (status != EFI_SUCCESS) {
+> +		efi_err("Failed to relocate kernel\n");
+> +		return status;
+> +	}
+>  
+> -	*(unsigned long *)image_info += *image_addr - kernel_base;
+> -
+> -	return status;
+and here...
+> +	efi_kaslr_copy_kernel(image_addr, free_addr, free_size, image_info);
+> +	return EFI_SUCCESS;
+>  }
+
