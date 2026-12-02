@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205469;
-	b=VfGveYi8d32QUE9soFMmPU/9cVQSb+UnzAmkvlRnidYU4lGu7+CKiwReEgAQvWSgdbzs
-	 U08JCQDsn8RTa+x2GLLPb+6oY/ak/LNpIYUL/5BYh6in4xFqY6gHHKqk8Q5QNHXRx+khQ
-	 tAequp4SC4oCE+aSiz1YPEYpq7hP7Vp9vLBfFxDLDiIf1CIGxo7zZnh34tkaeAN2CLf02
-	 UkSGScLdSeCPw7wgfuvVrFdmsXaeNWU3s6LNcSoj6Z1fjcpTQddZOOc3vzG7hIIfe2993
-	 PnG5lXWl+XyLQZSp3wMcf4xAr1wHsjdyKiYlh3wtD6fT8NE+z1IDxdogyXmtJlQKokQ==
+	t=1796205482;
+	b=O+EipMYUWNtk6AnE8jwNHO54MmYNFF4+CxGZzu/OYOmo0LnM/yEsHmObnlOuwIWnigMc
+	 nxX4xXJ0h/KmQnCGNatVFJmj5mg1GVFuLYKjO8UhdDm1h+Qhgmr8JU6vezo8qtM3yRGuE
+	 IsbEePmQh1rAOfJjVBOmDUgKhfkcwictDjWSNGL0O+5YzcKaYyX+x+DeAFvTTr1O9gIWN
+	 JhcfdQEJxwovMo8tm7fkMCObU7NluFfcS4w30CagG80OvczFAS8Zh/GtRUQ2qxW8RFFNh
+	 kMT+c4PtPsqnLADvkMoqpj7fR6sFjj0ed0RGCnwA/P9OvwuPmyLttsQE1YWL5Pmg1lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205482;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2ghFFUhGi4LJtpOyiLentf64DCRMrHVc0FgBwcaEQyw=;
-	b=GF7UL3ogKjBmJfDi32qwVcCzGY6Lav+66DZ7dEDX/B2h0Ec+2Dk/9SYnjVVrNV6QmFuu
-	 p1Y1WCEfFi8BL4ck9pJ3l3tomWFr3w1x4jZd59/pdX7ZYCVcw1Q90Miwky6xSpTwH4M6w
-	 1r1BaktLRYW9Vytrbdrup1Om4+Kh2aBAv0mY9g5GaQokGxNBL095oHpL1GrgjRh8zbhgq
-	 +Lf5PKVhKHIuIlUqs/BlZ9I4fFqV8+WTwyYqRgr4BB50Ca7VK2QTQdnZ/l4Wte5yI1xfV
-	 7RB9aTCWaWwa4paFavIH9WCEAYySgoRhcrJx5yxlhgLS5a4B7fiQb5NGpvo8rfi96Nw==
+	bh=NdXh/oHknoZgMgowgIVuT8EZDy33MM7N22K7VxfD0Z4=;
+	b=hdGywqzjG4DBjNbLxgMYt9WlnsHtiQW2DSh2NskztN6DKDFMyBg6CyWZm6sti3YqE7Zn
+	 MtU8phv6um9UuZU5oAHAnkICNONBuNzcEV5WwHPZhXM6QZ07JZGwWAQsLHwWP09upn4LG
+	 1JfpESTIDoHb0tlgU8ILdjHP2NigKHHpVI6IEyFXtKg6ipAZqYEmNYm0n/mUATv+xF5T9
+	 fqmzVDOk7RzgglCrFlFoZQX+YkUwQAOvv4UMKqCWM9QmsnPCb5XlhATmajkrFZSVKbl7S
+	 0wKhOkFInrgigIU5Sv9WQdkqPxfGmpcqkv5ZyCtCjTUmsp/NEYQrFyxZDD2WhuBXWVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Amzt5TGs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QG04rkhX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABB7606A31A;
-	Wed,  2 Dec 2026 09:57:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 153FB606A31A;
+	Wed,  2 Dec 2026 09:58:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Amzt5TGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E5E1F000C1;
-	Wed,  2 Dec 2026 09:57:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QG04rkhX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C65E1F00931;
+	Wed,  2 Dec 2026 09:57:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205468;
-	bh=2ghFFUhGi4LJtpOyiLentf64DCRMrHVc0FgBwcaEQyw=;
+	s=k20260515; t=1796205481;
+	bh=NdXh/oHknoZgMgowgIVuT8EZDy33MM7N22K7VxfD0Z4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Amzt5TGsdCXMcJZYVMxr5xCWgkdIyftb9ujncmNZDmIwTaKnpdkUgo/S0FKQG0fw0
-	 A/kfy7rRTVkeDH4OpCCsp4Kgb/g4RYoIX2P558z/78FmtXvYJBhAHFsjV5m5Igmfc2
-	 vsXwc7+0eig24xX0HlTQ1bAA2cNrNw78jjB48ja9gMEUP1eyFcYEcV7I29PyOoJb12
-	 MUuoU1nz6NurN7wlteQEO84cTIq+0XtdHlKzxS1F8J+CaB3Ce6sb1KlmT6Rvak0PP5
-	 CocT/FJrDqhvC4mhWyie36qbUsBPdXdRI53JZ5553XtjH1++SIYBJ0fJl0PcQyqTOE
-	 5pehNID3OqB0A==
+	b=QG04rkhXfnyCWpOFKRc7F4HXUCABK/sRn6O0JXBUQbUncZTioTsUgo+zJ3AQAR0qp
+	 MtSo3KZuNNydTpcZDgd2UH0FRlsN7+OsZxhJ/6AVZO7QiNkqLCFWZNJmx1UgK+Ew+s
+	 fBq6p83voeS9FvDXVefRXb7mE/t8pPMX6k2+70VOdP1F/7Vj2UhJIo4q6Y4gtemv3K
+	 21pljAwFkH5CBZ5SAwN4d2ZarXob5/Wm0Di3yj9gnPj/hBIvoT1nhGj5QTfzsXUghi
+	 Ua8UjodcC2S/Y02wGQX9i/CSH3slNzGVLoPAGwMmb9QJHgSoeKJXfGcvTieSWZN9em
+	 korLGwXx/XLtQ==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 12/23] mm: Avoid zeroing CoCo shared allocations twice
-Date: Wed,  2 Dec 2026 15:24:35 +0530
-Message-ID: <20261202095446.2029567-13-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 13/23] irqchip/gic-v3-its: Resolve the default NUMA node explicitly
+Date: Wed,  2 Dec 2026 15:24:36 +0530
+Message-ID: <20261202095446.2029567-14-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -100,53 +100,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cc_make_shared() now clears memory as part of the private-to-shared
-transition. The subsequent memset() in alloc_cc_shared_node() therefore
-clears the same allocation again.
+alloc_pages_node() resolves NUMA_NO_NODE to numa_mem_id() internally. In
+preparation for switching ITS allocations to the CoCo shared memory
+allocator, resolve the default node explicitly in
+its_alloc_pages_node().
 
-Remove that memset() and leave __GFP_ZERO masked when memory encryption
-is active. When encryption is inactive, set __GFP_ZERO so the page
-allocator supplies zeroed memory.
+The CoCo shared memory allocator interprets NUMA_NO_NODE as a request to
+apply the current task's memory policy. Resolving it to numa_mem_id() in
+the common ITS allocation helper preserves the existing
+nearest-memory-node placement for all callers
 
+This patch does not change the current allocation behavior.
+
+Cc: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- mm/cc_shared.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/irqchip/irq-gic-v3-its.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/mm/cc_shared.c b/mm/cc_shared.c
-index e60e2269adb6..7f114ea68ae4 100644
---- a/mm/cc_shared.c
-+++ b/mm/cc_shared.c
-@@ -120,6 +120,9 @@ int cc_make_private(void *addr, size_t size)
-  * allocation or free individual pages. Release the entire allocation with
-  * free_cc_shared().
-  *
-+ * When memory encryption is active, making the allocation shared always
-+ * zeroes it. Clear __GFP_ZERO before allocating to avoid zeroing it twice.
-+ *
-  * Must be called from sleepable context.
-  * Return: The allocation's linear-map address, or NULL on failure.
-  */
-@@ -148,7 +151,10 @@ void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len)
- 	 */
- 	gfp &= ~(__GFP_HIGHMEM | __GFP_MOVABLE);
- 	gfp |= __GFP_COMP;
--	gfp &= ~__GFP_ZERO;
-+	if (encrypted)
-+		gfp &= ~__GFP_ZERO;
-+	else
-+		gfp |= __GFP_ZERO;
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index c952c069f937..ada5c30af41e 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -32,6 +32,7 @@
+ #include <linux/set_memory.h>
+ #include <linux/slab.h>
+ #include <linux/syscore_ops.h>
++#include <linux/topology.h>
  
- 	if (nid == NUMA_NO_NODE)
- 		page = alloc_pages(gfp, order);
-@@ -171,7 +177,6 @@ void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len)
- 		return NULL;
- 	}
+ #include <linux/irqchip.h>
+ #include <linux/irqchip/arm-gic-v3.h>
+@@ -218,6 +219,9 @@ static struct page *its_alloc_pages_node(int node, gfp_t gfp,
+ 	struct page *page;
+ 	int ret = 0;
  
--	memset(addr, 0, size);
- 	return addr;
- }
- EXPORT_SYMBOL_GPL(alloc_cc_shared_node);
++	if (node == NUMA_NO_NODE)
++		node = numa_mem_id();
++
+ 	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
+ 
+ 	if (!page)
 -- 
 2.43.0
 
