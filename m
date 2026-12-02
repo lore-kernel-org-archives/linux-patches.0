@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205566;
-	b=ehcYERpJZXaetxuXq2v2IMq1nCotjCmMND553lvBYQJ2ODaHC4sX3VOQqdstMUbTEVwH
-	 YbT6KksCUpGNb7oCrzBt4Mz6QxS+4Fz8Yfbt2ms+fNcqtZFe8MW7V3xO/OIvcgrApviBS
-	 H17ewweQ2SZ0GqAfGWhyr+q3tzf6L7qeyHXg0d6doOkrc7hd3wguSffts3uaU6+zFWYKg
-	 kQxco/WGAu6UdiGCgAxFFbUx7DyCP8tlqvGslGR1qZodTqO+8hLFxiO7DPZ/GMlvWgZLJ
-	 QG7xGXNwixReyF3X7lEj+Ju2oxBN8X6Eb1qPyjEJG2mRz2U2sUw/kHXpg9rmIx41x4Q==
+	t=1796205580;
+	b=p5PnNLRYvQYMl98uU1eKcoM3OegxTqEYSmSQLEBNkI+I9eBEywdIDHYy7wcJ8KxCsojp
+	 MWSMGBCyQERi1O73Y7MayjQqLEKudx06q7s1ngW29SPHcFAPrn7IxWkp3BFnm6wLDhMKP
+	 fXVjn9dY8FOpC958aDW7uEbOi6WfuB272cOzGLniBGILWdu9NBiYt1wJ+A40ziLEQgpRr
+	 gXtojR5XijlBJwQj7j/Fga/j3Gz3lQ5shjkXSBGVYx4Z8lfuU9o6B9O3bJRVza5ONUxHx
+	 S0C+GMlMctEwmgSHEKGXxSgjtUEs77FeUg+KADmBIhalOpFP3w59H4kc96R16UePWxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205580;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SRLZP9qRKy0jpobpcWC4qFjGnaLcw2r8Je7k09m73XM=;
-	b=pnmZ2ncRLSQOJ/EHa6nK0NLWddMIuGr/CFFlRFd2qK8ukjTvfl1hmOX/GkmASwJpOICN
-	 AnD73lvY43XfXrA4pLmik/tF32nkV+SxclDSKhtJ0YNfyzNNVs82W8jnfPERLGSy/ErLc
-	 0Dqv1rH4VYR+ghqVqBHaQNfNRB9seckPEfRI611Ym6pK0AbpOswavwqzqKWFfZS4A6Jkp
-	 BRmywkf1sD7shkTrabaHqffUgZo24fU+LdwFCgDXoeqi8Vqc5GvEAdFe9GeGBz1TfCZ5X
-	 4lB14Wyw/9r1WORgRUmARoxV57m6Kywne+IszbkSGzBfeynOOcV0F1YSs3wcUOGzQww==
+	bh=bIXNs4g9mKt7GAdPCVjqpsMjRl76sSbQHi5FoAiGLEA=;
+	b=xDt0lGN4rYzilh+a6niKRuv4Q+95s/sz6mE9Lzm60Eu2da43qN96fYXqAGd4d4i5wYma
+	 s4IwEcMXoPT2bl9zNQZpT6Ml5tgjmI6jsoXiHjeCcP0jsLQp6e7/QDyirZHEdbSzZ7K4e
+	 gZkDy7OhryOLnb8/wUmRUbC4ssJv2XWe7fvmSBOzlmbnoJ0bf7OnEAvMWwX/YMfCsxift
+	 enfm15Tps9dlO8nDMbL9vJmfpSq71EiZ6suT/9OVorCpFIN2Id+PtyDF58KHyE53XEmBJ
+	 Urter44Rv4JhVWGNIixkjkTkzaS29pboW2GxHivNQHUDBF6pQjFbvQPXYWaat6n6V2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yse2661w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hq0vEH4t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF82606A322;
-	Wed,  2 Dec 2026 09:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECCD606A323;
+	Wed,  2 Dec 2026 09:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yse2661w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5666D1F00936;
-	Wed,  2 Dec 2026 09:59:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hq0vEH4t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A87E91F00926;
+	Wed,  2 Dec 2026 09:59:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205565;
-	bh=SRLZP9qRKy0jpobpcWC4qFjGnaLcw2r8Je7k09m73XM=;
+	s=k20260515; t=1796205580;
+	bh=bIXNs4g9mKt7GAdPCVjqpsMjRl76sSbQHi5FoAiGLEA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yse2661wvbWz9RqJeJxG6tA+y9dg69kZRq7HXrViE3aIA7XrbTDXj2xUXR1j7XfQV
-	 3y8sD+GHW/qRFW3HD5eiOP4IsN73qwZtg0ZDiuN9Tyz+eW7Ob0ICKHUH/Avrk7/dTg
-	 QHXhmbea0YvqLzP01sHbx9vwFudyrJn3WulhRQ2//ctwe/ZlCD+Qo9JJXIW6ybPzKC
-	 nSraDT05ag8zyTlWRE6yEpjqxq6f9Wuy5Go2IHyEiskUbT8MfGcmPke4wCWOotCisi
-	 MuJ5wQJMy53EBQcTOPx7aSV1Q2cbOuG60W+JuiEbj3XPv/0V+4XptZbCqhFvuPLvpc
-	 7Cq9q4tCaCKcQ==
+	b=Hq0vEH4tPGWBzY/EsYAhv0xlQfOFuBvut8U6xE1U1FQr80lZ8vL58BjlCUMDRmaoy
+	 SEOOpVlqtfMG8+jK1CN8kZDGiknfwR4iifWlZj+uMSkJ6t6aE9jq/UOWAp2AEyjnIa
+	 Jk7JJFdENVIMqTY6rpnI2SvGw4/g0NBTuzWblfgEee8Yc0X37hicQM9kLAb6Zxa+Xj
+	 noBC5Xt/WkcX+mkT5RfbReFbWNDR0FYA2C1ZsSyF8fMfO549xAiSiDuy5+TdCerwi7
+	 +/zdVRDLqx8fqajC246lhc4vC9uKC6PPJnEcNf+k8MouKyY+zZLKfjBTgLKA2yur0l
+	 4Wvv86G2VlBUQ==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 19/23] swiotlb: Use the common CoCo memory transition helpers
-Date: Wed,  2 Dec 2026 15:24:42 +0530
-Message-ID: <20261202095446.2029567-20-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 20/23] swiotlb: Reject misaligned restricted DMA pools for CoCo guests
+Date: Wed,  2 Dec 2026 15:24:43 +0530
+Message-ID: <20261202095446.2029567-21-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -100,84 +100,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace set_memory_decrypted() and set_memory_encrypted() calls for the
-default and dynamic pools with cc_make_shared() and cc_make_private().
-The common helpers validate the alignment and size of each transition.
+A restricted DMA pool is a firmware-described ownership boundary. Unlike
+a pool allocated by SWIOTLB itself, its base cannot be moved and its
+size cannot be rounded without claiming memory outside the reserved
+region.
 
-If sharing a dynamic pool fails, retain the backing pages without
-attempting to make them private again. A failed transition can leave a
-partially shared range, and making already-private pages private again
-is not safe on every architecture.
+Confidential-computing guests may require private/shared state changes
+to cover units larger than PAGE_SIZE. Passing a misaligned restricted
+region to set_memory_decrypted() can therefore fail.
+
+Validate both the physical base and the complete reserved size with the
+common CoCo shared-range helper before allocating SWIOTLB metadata or
+performing a state transition. Perform the transition through
+cc_make_shared().
 
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/swiotlb.c | 22 ++++++++--------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+ kernel/dma/swiotlb.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 2421efb4436a..83bd825a9a67 100644
+index 83bd825a9a67..dbeb600cbf24 100644
 --- a/kernel/dma/swiotlb.c
 +++ b/kernel/dma/swiotlb.c
-@@ -375,8 +375,7 @@ void __init swiotlb_update_mem_attributes(void)
- 	if (io_tlb_default_mem.cc_shared) {
- 		int ret;
- 
--		ret = set_memory_decrypted((unsigned long)mem->vaddr,
--					   bytes >> PAGE_SHIFT);
-+		ret = cc_make_shared(mem->vaddr, bytes);
- 		if (ret) {
- 			pr_warn("Failed to decrypt default memory pool, disabling it\n");
- 			swiotlb_mark_pool_used(mem);
-@@ -635,8 +634,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 		goto error_slots;
- 
- 	if (io_tlb_default_mem.cc_shared) {
--		rc = set_memory_decrypted((unsigned long)vstart,
--					  (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
-+		rc = cc_make_shared(vstart, nslabs << IO_TLB_SHIFT);
- 		if (rc) {
- 			leak_pages = true;
- 			goto error_decrypt;
-@@ -691,7 +689,7 @@ void __init swiotlb_exit(void)
- 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
- 
- 	if (io_tlb_default_mem.cc_shared) {
--		if (set_memory_encrypted(tbl_vaddr, tbl_size >> PAGE_SHIFT))
-+		if (cc_make_private((void *)tbl_vaddr, tbl_size))
- 			leak_pages = true;
+@@ -40,7 +40,6 @@
+ #include <linux/pfn.h>
+ #include <linux/rculist.h>
+ #include <linux/scatterlist.h>
+-#include <linux/set_memory.h>
+ #include <linux/spinlock.h>
+ #include <linux/string.h>
+ #include <linux/swiotlb.h>
+@@ -2025,6 +2024,14 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 		return -EINVAL;
  	}
  
-@@ -752,15 +750,11 @@ static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
- 	}
++	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT) &&
++	    !cc_shared_range_valid(rmem->base, rmem->size)) {
++		dev_err(dev,
++			"Restricted DMA pool must be aligned to %#zx bytes for memory encryption\n",
++			cc_shared_granule_size());
++		return -EINVAL;
++	}
++
+ 	/*
+ 	 * Since multiple devices can share the same pool, the private data,
+ 	 * io_tlb_mem struct, will be initialized by the first device attached
+@@ -2073,8 +2080,8 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 			int ret;
  
- 	vaddr = phys_to_virt(paddr);
--	if (cc_shared && set_memory_decrypted((unsigned long)vaddr, PFN_UP(bytes)))
--		goto error;
--	return page;
-+	if (cc_shared && cc_make_shared(vaddr, bytes))
-+		/* leak pages on error */
-+		return NULL;
- 
--error:
--	/* Intentional leak if pages cannot be encrypted again. */
--	if (cc_shared && !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
--		__free_pages(page, order);
--	return NULL;
-+	return page;
- }
- 
- /**
-@@ -836,7 +830,7 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
- 
- 	/* Intentional leak if pages cannot be encrypted again. */
- 	if (!cc_shared ||
--	    !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
-+	    !cc_make_private(vaddr, bytes))
- 		__free_pages(virt_to_page(vaddr), get_order(bytes));
- }
- 
+ 			mem->cc_shared = true;
+-			ret = set_memory_decrypted((unsigned long)phys_to_virt(rmem->base),
+-						   (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
++			ret = cc_make_shared(phys_to_virt(rmem->base),
++					     nslabs << IO_TLB_SHIFT);
+ 			if (ret) {
+ 				dev_err(dev, "Failed to decrypt restricted DMA pool\n");
+ 				kfree(pool->areas);
 -- 
 2.43.0
 
