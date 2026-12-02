@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205386;
-	b=xMrM/eRNv3w1kVZdSQD6w52QDyrBws2qova+htxwi5gcNCYQeiffy1nDFYZwdI8qq5VW
-	 qBh4SAiXBtQgy3ZMEKzX1TS8++9a7Jsd2gAORLqNH/JQKdUyPuYFl27XojoUgClnCB+yI
-	 WWz66Yc9sYPCPMJmcxUMX0SQx/orATuXltW6PDTh40D5Bkows4IG7V6Rhv/tmKQJqMtQl
-	 4Ks2AAebGfL8G/lBNK6hoOk2pWUTFTNIapu/QZYgvKrI1xdoRrC69/4z/067CYroGJT3+
-	 M2OCPQe4bM/vKF1dfo2uipZ9+mqoVvrgxkQeVyn8F/rllIiGHN9KhStLlryhjIdlSLg==
+	t=1796205400;
+	b=poKQmkxRQp6KE8e3pffasQ88qYZA+hGTDm69m3xL7Gv4Zmig7v28wkZI7HBJ7ABBaAPi
+	 lGHk2zF1Wbo3gpCfFOXRWTEvQEPKwbagoSvGtkTnjKQh9elsRR1o0KoQOjibz+fC25RRu
+	 gmhqP49ndQYb5IsNhR/Y8Epca/3fYCGFaVMTy3JCNktRsYPrJ/CRtQX2/r+oS1Yv9sT3Q
+	 V7gqnDuLlaOjoOT/L0JzIopwetv/OC+AFRsfu5nrqAU1iokzOyTMYxzdlv6Gi/rsGgB0R
+	 1nod/m6F7EB4F9dW0HxcQFl0JIDv+o5Mi24cBOc0ijAy6oT4YeeJfEFCKB5qsjFOk3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205400;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=;
-	b=Kzas8Dv2ZskXhfrZz9GEE58/Mn1I9YLWY53ogAxoQXyUJfqwU8mu83DSOwEMNbpk+Ih9
-	 2SY9mFIFUT1KQQT1xhvaCeuamuYgVSIpFp6pg8YbyHai60O7E3GoK3LDhQIC95845NENW
-	 MstVobVB+jx5JDD3gJNVLaiTs//TVhh6076eKV8UU3wC1/PZx4LfuYj+XCti2SiqbFjJP
-	 yqIAsBJ+To0Zn2jVy6tGH2ZXSWi1g1D3dKdEvFrn6n9WTscwAKB4bdSnbq7JZe1O7k6/f
-	 1wKL+YOjAZl8JFI2hdABA2YuX5ioaOM46cGVGd/uzw9rORoOe0CTHmhbPa0u6Y9W2dg==
+	bh=UFtG7fruVku5t17JOPkBgjD6VuSRXekdSnWbQIh15j0=;
+	b=n/Y5oNkhMd0jW/Jbabpb1JneikWakHuRSW0vsPjejtATnw7asilspk5xOpzEdeizh65T
+	 Il1dEwtww43rep+H5pJCer/2NgZF7tCv9ZC78uIH21FdQvOHbXvWhj8hN8KouBWwUMhyl
+	 i2PA9QNIDW8SOovz6D5+vcVggfU60D0NTx2U+UVyenBVOHUk8cHSBVMG3iMpbfjndiW3d
+	 ue4CFrSZu/YY3fAYGA+5+y1YvoW4oik0A8k7E11eLHLqMoF5tO5iEIm8nuAbjrwzU8kqu
+	 6qj1QHkvAgAz200q8lJBR2v4pww5BEABoEP8q4LyrTWFCHqPoGhzaO2KffbVefM7V/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRoR64UP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XttGUX0x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D485606A32F;
-	Wed,  2 Dec 2026 09:56:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54829606A31A;
+	Wed,  2 Dec 2026 09:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRoR64UP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11CF11F00926;
-	Wed,  2 Dec 2026 09:56:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XttGUX0x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658221F00932;
+	Wed,  2 Dec 2026 09:56:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205386;
-	bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=;
+	s=k20260515; t=1796205399;
+	bh=UFtG7fruVku5t17JOPkBgjD6VuSRXekdSnWbQIh15j0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FRoR64UP+8nwmNvXjUKwqeRMreGPWfSVpzyMuRWE2a+dctU/urSOVoHpdVebx37eK
-	 5CIaUL81tCdhCAidJfNFG0PSo4gEdYQ3cTQCZhUt7LjVWu4Auwtwj0VnBLHbW+hAzH
-	 D0r+5uzYp01OZuWF9a5KJLEX6RVNxViSO26HR9tOqN9lMnUOhCxR10Quf1jyE4cYbK
-	 L93d6hQoxLInvAy7MuUWXPzR20TdcaQw636zfkgR39o6Nj/JFzJ5vPON+NCHxOXhDd
-	 2b3iBpvxjGPtHF5JYSb07KMyHFLjA3LrXngLjzpq1xOvXBUpb9zwFjrG7Vc6/eadsg
-	 3JI6+Q8kJi6Bg==
+	b=XttGUX0xvdfYxrda1tH0CFxUQfMJgI7pKO2EdvRnttQoWvf/diQLq1Yaz4yBq5nY5
+	 fyZmZQ6AqLc976KvgHlJoQtoPc0RkHPXq/qPqJ1vMRMdrGan9lwXJEFDhmpVMO21P4
+	 99QDS6yLwNJdtO+094nNL8EpWnf5t2lsJ9ZM0F8tE38L/UuM2ZtMP5PvErT5T6UGKm
+	 U/YNRVf8r0mIvFn6V4KtAs2ObbrQj4xMBhzCpggME/8TeV7IqSmw5drR55VaGh8Iz3
+	 AeEzhNb8RzmSeGWFcKsKwDxAwX9ymhcGLQsE7DGY2AChF4Ax57NEWPWdWC5TN9k4Vj
+	 wfb3cIz938Ucg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 06/23] arm64: Zero memory during private-to-shared transitions
-Date: Wed,  2 Dec 2026 15:24:29 +0530
-Message-ID: <20261202095446.2029567-7-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 07/23] x86/mm: Clear memory after successful decryption transitions
+Date: Wed,  2 Dec 2026 15:24:30 +0530
+Message-ID: <20261202095446.2029567-8-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -100,111 +100,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Zero memory at the point required by each arm64 sharing implementation.
-For pKVM, clear and clean the private contents to the point of coherency
-before the host gains access
+Clear the final mapping after __set_memory_enc_dec() succeeds.
+Conversion may change the contents, so zeroing must follow the
+successful transition. This applies to the common x86 wrapper, including
+when no encryption change is needed.
 
-For CCA, clear after successful conversion because the RMM can modify
-the contents while returning the pages to the host.
+The VGA caller already uses set_memory_decrypted_nozero() and therefore
+does not acquire this new explicit clear. Leave existing caller clears
+in place until the subsequent cleanup patches.
 
-Clear the range on the no-encryption path as well.
-
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/arm64/mm/mem_encrypt.c                   |  8 +++++++-
- drivers/firmware/arm_rmm/rsi.c                |  9 +++++++++
- drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c | 11 +++++++++++
- 3 files changed, 27 insertions(+), 1 deletion(-)
+ arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/mm/mem_encrypt.c b/arch/arm64/mm/mem_encrypt.c
-index ee3c0ab04384..25eb67138b28 100644
---- a/arch/arm64/mm/mem_encrypt.c
-+++ b/arch/arm64/mm/mem_encrypt.c
-@@ -17,6 +17,7 @@
- #include <linux/compiler.h>
- #include <linux/err.h>
- #include <linux/mm.h>
-+#include <linux/string.h>
- 
- #include <asm/mem_encrypt.h>
- 
-@@ -42,8 +43,13 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index 16f3f57f973b..bf4466ef1220 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
  
  int set_memory_decrypted(unsigned long addr, int numpages)
  {
--	if (likely(!crypt_ops) || WARN_ON(!PAGE_ALIGNED(addr)))
-+	if (likely(!crypt_ops)) {
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
- 		return 0;
-+	}
+-	return __set_memory_enc_dec(addr, numpages, false);
++	int ret = __set_memory_enc_dec(addr, numpages, false);
 +
-+	if (WARN_ON(!PAGE_ALIGNED(addr)))
-+		return -EINVAL;
- 
- 	return crypt_ops->decrypt(addr, numpages);
- }
-diff --git a/drivers/firmware/arm_rmm/rsi.c b/drivers/firmware/arm_rmm/rsi.c
-index 0fcc4e33bd92..2c1591028b0e 100644
---- a/drivers/firmware/arm_rmm/rsi.c
-+++ b/drivers/firmware/arm_rmm/rsi.c
-@@ -6,6 +6,7 @@
- #include <linux/jump_label.h>
- #include <linux/memblock.h>
- #include <linux/psci.h>
-+#include <linux/string.h>
- #include <linux/swiotlb.h>
- #include <linux/arm-rsi-cmds.h>
- #include <linux/kobject.h>
-@@ -146,6 +147,14 @@ static int realm_set_memory_decrypted(unsigned long addr, int numpages)
- {
- 	int ret = __set_memory_enc_dec(addr, numpages, false);
- 
 +	/*
-+	 * The RMM may scrub pages with nonzero values before returning them to
-+	 * the host. Zeroing before conversion would not guarantee zeroed shared
-+	 * memory, so clear the final shared mapping after the transition.
++	 * Firmware may scrub pages with nonzero values during private-to-shared
++	 * conversion. Clear the final shared mapping after the transition so
++	 * that callers receive zeroed memory.
 +	 */
 +	if (!ret)
 +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
 +
- 	WARN(ret, "Failed to decrypt memory, %d pages will be leaked",
- 	     numpages);
- 
-diff --git a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-index 26fe9c3f22e3..819c26004c99 100644
---- a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-+++ b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-@@ -9,10 +9,12 @@
- 
- #include <linux/arm-smccc.h>
- #include <linux/array_size.h>
-+#include <linux/cacheflush.h>
- #include <linux/io.h>
- #include <linux/mem_encrypt.h>
- #include <linux/mm.h>
- #include <linux/pgtable.h>
-+#include <linux/string.h>
- 
- #include <asm/hypervisor.h>
- 
-@@ -61,6 +63,15 @@ static int pkvm_set_memory_encrypted(unsigned long addr, int numpages)
- 
- static int pkvm_set_memory_decrypted(unsigned long addr, int numpages)
- {
-+	size_t size = numpages * PAGE_SIZE;
-+
-+	/*
-+	 * The host can read the pages as soon as they are shared, possibly
-+	 * through a Non-cacheable mapping. Clear them first.
-+	 */
-+	memset((void *)addr, 0, size);
-+	dcache_clean_poc(addr, addr + size);
-+
- 	return __set_memory_range(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID,
- 				  addr, numpages);
++	return ret;
  }
+ EXPORT_SYMBOL_GPL(set_memory_decrypted);
+ 
 -- 
 2.43.0
 
