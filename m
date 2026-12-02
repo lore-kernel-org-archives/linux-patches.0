@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205496;
-	b=JRTAYA9t6ZF1eEtO+dfsraxM6a/ZfzTFBU6HH4ObQRYW+aGSugh5iXg2rHzd4ssWG1kQ
-	 WWEuilM71jfeUO4gx+Dz8nWL8rpdFLAOJpBfifw4fxFm2yPqmNFvhnKfk8MxdEJxjLbai
-	 HfK/k2111aDOJrztHUuh3liYJML7+by3aG+f3v9CqAvOrNBS/zuYkEKqIeMiE28pUFjPQ
-	 uVhZukolEyo/Bs7yXemqv4J3InQ0Mbwjo/C9vS6IZd19+r5+N+Lun0RFUNKISDnx6kVBP
-	 HmXgbAv23rwDW8vNEEfACWThVQThyK21TPNmiZnoE4edB9EHghvqoUHZopEVtmu6CVA==
+	t=1796205509;
+	b=zRo50nowznARjFuGs6m+i1ZjDIDXJywp0/+oRD+OCKCXqKc5hvv9d/e6TiMHkN2/tq8X
+	 MG3sDrWlQmyFxJKSLeLxCptrxGhkidgMHWgenOeXN3md09ipXwQdoBJ5nYZ2Sih/lDbHX
+	 rh095NFduN4yfIC5KmbbByheJjNV/PKzx+VqC8FPLYGKv9al73ihv8klx250lb5xOKhI7
+	 NoHVcZUJ1wOGzEQ6b1pqX5OFSSnrt3ezxnyjYt8EBnNt6IDRR020wfvNhhCkThY9DBHhS
+	 +chkd2D5C8lkUktMMnBDkfQtH+0Fdg/nSUUPEEvg7J+zHiv7oxMs5Zj+3HnlB66nyGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qbYCEhvWPRHBMWYnlOcAvhSzBDAbV6SfrakpCI1oThY=;
-	b=RyMhOCpnRX4CKf7ZXl/JwFpG0GnC+I33c3Rguui3OgSkr/Bt8aIanrh82I4yRJX9ZwhK
-	 c/fKxLUbd4kKJYHXCp9+kQAMcJF1Mkpd0mmPR+rIAzXfrF4G3yEMJ9h9cGV61HXKC4lVi
-	 hwwejhbjuoc+XmurWCtWhB+oaKYJ6FGFxN7t91JBDhA6A4ecmJrHRRO9fdIJV+kTdOM3r
-	 J/aM+1m510rmTuzYkb+7sz4bIjEWTX5hPfzTuhqlz7wKzoJTmEHyHw3GBD4CIw2tjp+2X
-	 AsHnzzNLWDoF0IeOmVgxjWdo4X8PYCXPEYzIFjyZzRAmTSNCfRXXFZXLqIl6uT8clLg==
+	bh=vnm3sg2sztSZ2YzGg/CWP63uK1fxKdIvgW4aMu8mUTQ=;
+	b=468Xiyn+NxXYXjOYPxiB10kqiYt5++5oSe9qoxB5Op8unVTG17Q6v6qWcBnvxyMwd4kY
+	 TlGKcriU7X6/c2M9L4XR744ecTjKTVxuOCx7qad617kqkImMRXSlXWOwfyR0mCLCDpH0X
+	 kWiMt1/gffjAjImQPT/0Y/Uhd3dbMvhlcPGsFQBx74FPAUiO6LbI+iXdJF2tIDagmZR6H
+	 2dsXEd/3XaB6+SGlzmbuR2L1aaQB0F62EXwfnLT0YjU/qejYUs5gMNo5gdi4l0cv6ePWj
+	 CNjvRQMKWEvHKyzwk42blVlf2ol5gFU6B6/kYYUlHA02bO70ColJTFLg2QSBuLBsdrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFMwgF1E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4NIyRSF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F460606A327;
-	Wed,  2 Dec 2026 09:58:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526E8606A31A;
+	Wed,  2 Dec 2026 09:58:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFMwgF1E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A461F00A17;
-	Wed,  2 Dec 2026 09:58:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4NIyRSF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F011F00939;
+	Wed,  2 Dec 2026 09:58:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205495;
-	bh=qbYCEhvWPRHBMWYnlOcAvhSzBDAbV6SfrakpCI1oThY=;
+	s=k20260515; t=1796205508;
+	bh=vnm3sg2sztSZ2YzGg/CWP63uK1fxKdIvgW4aMu8mUTQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RFMwgF1Ey5h49Uy6Bq3/o0F1cV/c/47BZ//TXrE+zIe/TeaWwVMZnOETn41v/XdQd
-	 iUR5kxgI8tg0Y00biiNW8vTLg74awPbn0WcsDEndMUcA++7XPE9RNPjtXFN5Ehoo/g
-	 cDJaL9FR/JgZu4XckLOQOWCPW5X6CAYwdxbGx35tEjHgFM3gK7lWh22IMIQV7Pd7yZ
-	 i/+P/Thp0nr56rcG8r27zObM/wdTHgNISnOHotgDv98td1YjvuejAGs3xVPPLWIbTM
-	 w2+SKe6oRP2dHydfH9eFnWOIrs6RpXg0dZfyVxmBiZ+GGC0l+Ie2acu+j5biUMwCd4
-	 svM7OUcAFnM9w==
+	b=S4NIyRSF9DqK0fwuw5ZbSdjmE7XasIdAys1cXzjknaurVZyE//qea1YVcrgZxNd7s
+	 s0C8om0Lkn/DR+AhRSuWQ5IJ1k7izwTjaKE8MJb+spUgsclw43whc0Gqk6ViUkZlCK
+	 zF5kXJyicwELuYs7SFeazkmqghfL19e7bjYRUnky2XIsD4n6u0a3502vRt2G8lf4iT
+	 vA0SiBHc4lbD/scgQOCR/EWrP0KnQnQL3Kh/cPjwGBrBFLbK6RVt97LB8hgetUPs9g
+	 PVbKR3irDUlax9uFJIOc/KKzWerDoxG+nJhVQdXvVmhPcpMiyXOgA7zvxKBX58lw2J
+	 ztLZY2KUVY/LA==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 14/23] irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocator
-Date: Wed,  2 Dec 2026 15:24:37 +0530
-Message-ID: <20261202095446.2029567-15-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from DMA attributes
+Date: Wed,  2 Dec 2026 15:24:38 +0530
+Message-ID: <20261202095446.2029567-16-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -100,377 +100,277 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ITS command queues and tables are shared with the host in a confidential
-computing guest.
+Confidential-computing shared DMA allocations require CMA backing memory
+to be aligned to the architecture shared-memory granule. Passing explicit
+alignment orders through the DMA allocation stack exposes this derived
+constraint to callers and requires separate preferred and mandatory values.
 
-Route allocations through alloc_cc_shared_node(), which rounds the byte
-request internally and returns a naturally aligned linear-map address.
-Release whole allocations with free_cc_shared(), without reconstructing
-metadata.
+The DMA core already records whether an allocation needs shared backing in
+__DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
+entry points and derive the mandatory alignment there before calling CMA.
+Preserve the existing alignment clamping for ordinary allocations, while
+rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
+callers can fall back to the page allocator.
 
-Use addresses directly where possible and convert to struct page for the
-existing property and pending table interfaces. Add the actual allocation
-size returned by cc_shared_alloc_size() to the ITT pool.
-
-Cc: Marc Zyngier <maz@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/irqchip/irq-gic-v3-its.c | 142 ++++++++++++-------------------
- 1 file changed, 56 insertions(+), 86 deletions(-)
+ arch/arm/mm/dma-mapping.c   |  5 ++--
+ drivers/iommu/dma-iommu.c   |  2 +-
+ include/linux/dma-map-ops.h |  9 +++----
+ kernel/dma/contiguous.c     | 47 ++++++++++++++++++++++++++++---------
+ kernel/dma/direct.c         |  2 +-
+ kernel/dma/ops_helpers.c    |  2 +-
+ kernel/dma/pool.c           |  2 +-
+ kernel/kexec_file.c         |  3 ++-
+ 8 files changed, 50 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index ada5c30af41e..cc64384109de 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -8,6 +8,7 @@
- #include <linux/acpi_iort.h>
- #include <linux/bitfield.h>
- #include <linux/bitmap.h>
+diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
+index fb2eb0ed7bb8..22888880b832 100644
+--- a/arch/arm/mm/dma-mapping.c
++++ b/arch/arm/mm/dma-mapping.c
+@@ -398,7 +398,8 @@ static void *__alloc_from_contiguous(struct device *dev, size_t size,
+ 	struct page *page;
+ 	void *ptr = NULL;
+ 
+-	page = dma_alloc_from_contiguous(dev, count, order, gfp & __GFP_NOWARN);
++	page = dma_alloc_from_contiguous(dev, count, order, 0,
++					 gfp & __GFP_NOWARN);
+ 	if (!page)
+ 		return NULL;
+ 
+@@ -866,7 +867,7 @@ static struct page **__iommu_alloc_buffer(struct device *dev, size_t size,
+ 		unsigned long order = get_order(size);
+ 		struct page *page;
+ 
+-		page = dma_alloc_from_contiguous(dev, count, order,
++		page = dma_alloc_from_contiguous(dev, count, order, 0,
+ 						 gfp & __GFP_NOWARN);
+ 		if (!page)
+ 			goto error;
+diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+index 78742aeba932..2d2781910740 100644
+--- a/drivers/iommu/dma-iommu.c
++++ b/drivers/iommu/dma-iommu.c
+@@ -1646,7 +1646,7 @@ static void *iommu_dma_alloc_pages(struct device *dev, size_t size,
+ 	struct page *page = NULL;
+ 	void *cpu_addr;
+ 
+-	page = dma_alloc_contiguous(dev, alloc_size, gfp);
++	page = dma_alloc_contiguous(dev, alloc_size, gfp, 0);
+ 	if (!page) {
+ 		cpu_addr = alloc_pages_exact_nid(node, alloc_size, gfp);
+ 		if (!cpu_addr)
+diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
+index afaf2c12189b..7a83942a10f3 100644
+--- a/include/linux/dma-map-ops.h
++++ b/include/linux/dma-map-ops.h
+@@ -99,10 +99,11 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+ 		phys_addr_t limit, struct cma **res_cma, bool fixed);
+ 
+ struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+-				       unsigned int order, bool no_warn);
++		unsigned int order, unsigned long attrs, bool no_warn);
+ bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+ 				 int count);
+-struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp);
++struct page *dma_alloc_contiguous(struct device *dev, size_t size,
++				  gfp_t gfp, unsigned long attrs);
+ void dma_free_contiguous(struct device *dev, struct page *page, size_t size);
+ 
+ void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
+@@ -125,7 +126,7 @@ static inline int dma_contiguous_reserve_area(phys_addr_t size,
+ 	return -ENOSYS;
+ }
+ static inline struct page *dma_alloc_from_contiguous(struct device *dev,
+-		size_t count, unsigned int order, bool no_warn)
++		size_t count, unsigned int order, unsigned long attrs, bool no_warn)
+ {
+ 	return NULL;
+ }
+@@ -136,7 +137,7 @@ static inline bool dma_release_from_contiguous(struct device *dev,
+ }
+ /* Use fallback alloc() and free() when CONFIG_DMA_CMA=n */
+ static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+-		gfp_t gfp)
++		gfp_t gfp, unsigned long attrs)
+ {
+ 	return NULL;
+ }
+diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+index 90937dc7c627..cb777c71ee38 100644
+--- a/kernel/dma/contiguous.c
++++ b/kernel/dma/contiguous.c
+@@ -39,6 +39,7 @@
+ 
+ #include <asm/page.h>
+ 
 +#include <linux/cc_shared.h>
- #include <linux/cpu.h>
- #include <linux/crash_dump.h>
- #include <linux/delay.h>
-@@ -19,7 +20,6 @@
- #include <linux/irqdomain.h>
- #include <linux/list.h>
- #include <linux/log2.h>
--#include <linux/mem_encrypt.h>
  #include <linux/memblock.h>
- #include <linux/mm.h>
- #include <linux/msi.h>
-@@ -29,7 +29,6 @@
- #include <linux/of_pci.h>
- #include <linux/of_platform.h>
- #include <linux/percpu.h>
--#include <linux/set_memory.h>
- #include <linux/slab.h>
- #include <linux/syscore_ops.h>
- #include <linux/topology.h>
-@@ -213,47 +212,18 @@ static DEFINE_IDA(its_vpeid_ida);
- 
- static gfp_t gfp_flags_quirk;
- 
--static struct page *its_alloc_pages_node(int node, gfp_t gfp,
--					 unsigned int order)
-+static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
+ #include <linux/err.h>
+ #include <linux/sizes.h>
+@@ -357,19 +358,31 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+  * dma_alloc_from_contiguous() - allocate pages from contiguous area
+  * @dev:   Pointer to device for which the allocation is performed.
+  * @count: Requested number of pages.
+- * @align: Requested alignment of pages (in PAGE_SIZE order).
++ * @align: Preferred alignment of pages (in PAGE_SIZE order).
++ * @attrs: DMA allocation attributes.
+  * @no_warn: Avoid printing message about failed allocation.
+  *
+  * This function allocates memory buffer for specified device. It uses
+  * device specific contiguous memory area if available or the default
+  * global one. Requires architecture specific dev_get_cma_area() helper
+  * function.
++ *
++ * The preferred alignment is capped at CONFIG_CMA_ALIGNMENT. The internal
++ * shared-allocation attribute requires at least the architecture shared
++ * granule alignment and fails if that exceeds the CMA alignment limit.
+  */
+ struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+-				       unsigned int align, bool no_warn)
++		unsigned int align, unsigned long attrs, bool no_warn)
  {
--	struct page *page;
--	int ret = 0;
--
- 	if (node == NUMA_NO_NODE)
- 		node = numa_mem_id();
+-	if (align > CONFIG_CMA_ALIGNMENT)
+-		align = CONFIG_CMA_ALIGNMENT;
++	unsigned int required_align = 0;
++
++	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
++		required_align = get_order(cc_shared_granule_size());
++
++	if (required_align > CONFIG_CMA_ALIGNMENT)
++		return NULL;
++
++	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
  
--	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
--
--	if (!page)
--		return NULL;
--
--	ret = set_memory_decrypted((unsigned long)page_address(page),
--				   1 << order);
--	/*
--	 * If set_memory_decrypted() fails then we don't know what state the
--	 * page is in, so we can't free it. Instead we leak it.
--	 * set_memory_decrypted() will already have WARNed.
--	 */
--	if (ret)
--		return NULL;
--
--	return page;
--}
--
--static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
--{
--	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
-+	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
-+				    PAGE_SIZE << order);
+ 	return cma_alloc(dev_get_cma_area(dev), count, align, no_warn);
+ }
+@@ -390,10 +403,9 @@ bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+ 	return cma_release(dev_get_cma_area(dev), pages, count);
  }
  
--static void its_free_pages(void *addr, unsigned int order)
-+static void *its_alloc(gfp_t gfp, unsigned int order)
+-static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
++static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp,
++				      unsigned int align)
  {
--	/*
--	 * If the memory cannot be encrypted again then we must leak the pages.
--	 * set_memory_encrypted() will already have WARNed.
--	 */
--	if (set_memory_encrypted((unsigned long)addr, 1 << order))
--		return;
--	free_pages((unsigned long)addr, order);
-+	return its_alloc_node(NUMA_NO_NODE, gfp, order);
+-	unsigned int align = min(get_order(size), CONFIG_CMA_ALIGNMENT);
+-
+ 	return cma_alloc(cma, size >> PAGE_SHIFT, align, gfp & __GFP_NOWARN);
  }
  
- static struct gen_pool *itt_pool;
-@@ -261,24 +231,27 @@ static struct gen_pool *itt_pool;
- static void *itt_alloc_pool(int node, int size)
+@@ -402,6 +414,7 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+  * @dev:   Pointer to device for which the allocation is performed.
+  * @size:  Requested allocation size.
+  * @gfp:   Allocation flags.
++ * @attrs: DMA allocation attributes.
+  *
+  * tries to use device specific contiguous memory area if available, or it
+  * tries to use per-numa cma, if the allocation fails, it will fallback to
+@@ -412,8 +425,11 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+  * there is no need to waste CMA pages for that kind; it also helps reduce
+  * fragmentations.
+  */
+-struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
++struct page *dma_alloc_contiguous(struct device *dev, size_t size,
++				  gfp_t gfp, unsigned long attrs)
  {
- 	unsigned long addr;
--	struct page *page;
-+	void *table_base;
- 
--	if (size >= PAGE_SIZE) {
--		page = its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
--
--		return page ? page_address(page) : NULL;
--	}
-+	if (size >= PAGE_SIZE)
-+		return its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
- 
- 	do {
- 		addr = gen_pool_alloc(itt_pool, size);
- 		if (addr)
- 			break;
- 
--		page = its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
--		if (!page)
-+		table_base = its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, 0);
-+		if (!table_base)
- 			break;
- 
--		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, node);
-+		/*
-+		 * Sharing-granule rounding may allocate more than PAGE_SIZE.
-+		 * Add the entire shared allocation to the pool so the extra
-+		 * space can be used for other ITTs.
-+		 */
-+		gen_pool_add(itt_pool, (unsigned long)table_base,
-+			     cc_shared_alloc_size(table_base), node);
- 	} while (!addr);
- 
- 	return (void *)addr;
-@@ -290,7 +263,7 @@ static void itt_free_pool(void *addr, int size)
- 		return;
- 
- 	if (size >= PAGE_SIZE) {
--		its_free_pages(addr, get_order(size));
-+		free_cc_shared(addr);
- 		return;
- 	}
- 
-@@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
- 
- static struct page *its_allocate_prop_table(gfp_t gfp_flags)
- {
--	struct page *prop_page;
-+	void *addr;
- 
--	prop_page = its_alloc_pages(gfp_flags,
--				    get_order(LPI_PROPBASE_SZ));
--	if (!prop_page)
-+	addr = its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
-+	if (!addr)
++	unsigned int required_align = 0;
++	unsigned int align = get_order(size);
+ #ifdef CONFIG_DMA_NUMA_CMA
+ 	int nid = dev_to_node(dev);
+ #endif
+@@ -421,8 +437,17 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+ 	/* CMA can be used only in the context which permits sleeping */
+ 	if (!gfpflags_allow_blocking(gfp))
+ 		return NULL;
++
++	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
++		required_align = get_order(cc_shared_granule_size());
++
++	if (required_align > CONFIG_CMA_ALIGNMENT)
++		return NULL;
++
++	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+ 	if (dev->cma_area)
+-		return cma_alloc_aligned(dev->cma_area, size, gfp);
++		return cma_alloc_aligned(dev->cma_area, size, gfp, align);
++
+ 	if (size <= PAGE_SIZE)
  		return NULL;
  
--	gic_reset_prop_table(page_address(prop_page));
-+	gic_reset_prop_table(addr);
- 
--	return prop_page;
-+	return virt_to_page(addr);
- }
- 
- static void its_free_prop_table(struct page *prop_page)
- {
--	its_free_pages(page_address(prop_page), get_order(LPI_PROPBASE_SZ));
-+	free_cc_shared(page_address(prop_page));
- }
- 
- static bool gic_check_reserved_range(phys_addr_t addr, unsigned long size)
-@@ -2393,7 +2365,6 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 	u64 type = GITS_BASER_TYPE(val);
- 	u64 baser_phys, tmp;
- 	u32 alloc_pages, psz;
--	struct page *page;
- 	void *base;
- 
- 	psz = baser->psz;
-@@ -2406,11 +2377,10 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 		order = get_order(GITS_BASER_PAGES_MAX * psz);
- 	}
- 
--	page = its_alloc_pages_node(its->numa_node, GFP_KERNEL | __GFP_ZERO, order);
--	if (!page)
-+	base = its_alloc_node(its->numa_node, GFP_KERNEL | __GFP_ZERO, order);
-+	if (!base)
- 		return -ENOMEM;
- 
--	base = (void *)page_address(page);
- 	baser_phys = virt_to_phys(base);
- 
- 	/* Check if the physical address of the memory is above 48bits */
-@@ -2419,7 +2389,7 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 		/* 52bit PA is supported only when PageSize=64K */
- 		if (psz != SZ_64K) {
- 			pr_err("ITS: no 52bit PA support when psz=%d\n", psz);
--			its_free_pages(base, order);
-+			free_cc_shared(base);
- 			return -ENXIO;
+@@ -431,7 +456,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+ 		struct cma *cma = dma_contiguous_numa_area[nid];
+ 		struct page *page;
+ 		if (cma) {
+-			page = cma_alloc_aligned(cma, size, gfp);
++			page = cma_alloc_aligned(cma, size, gfp, align);
+ 			if (page)
+ 				return page;
  		}
- 
-@@ -2475,7 +2445,7 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 		pr_err("ITS@%pa: %s doesn't stick: %llx %llx\n",
- 		       &its->phys_base, its_base_type_string[type],
- 		       val, tmp);
--		its_free_pages(base, order);
-+		free_cc_shared(base);
- 		return -ENXIO;
- 	}
- 
-@@ -2612,7 +2582,7 @@ static void its_free_tables(struct its_node *its)
- 	for (i = 0; i < GITS_BASER_NR_REGS; i++) {
- 		if (its->tables[i].base) {
- 			if (!its->tables[i].shared)
--				its_free_pages(its->tables[i].base, its->tables[i].order);
-+				free_cc_shared(its->tables[i].base);
- 			its->tables[i].base = NULL;
- 		}
- 	}
-@@ -2837,7 +2807,7 @@ static bool allocate_vpe_l2_table(int cpu, u32 id)
- 	void __iomem *base = gic_data_rdist_cpu(cpu)->rd_base;
- 	unsigned int psz, esz, idx, npg, gpsz;
- 	u64 val;
--	struct page *page;
-+	void *table_base;
- 	__le64 *table;
- 
- 	if (!gic_rdists->has_rvpeid)
-@@ -2881,15 +2851,15 @@ static bool allocate_vpe_l2_table(int cpu, u32 id)
- 
- 	/* Allocate memory for 2nd level table */
- 	if (!table[idx]) {
--		page = its_alloc_pages(GFP_KERNEL | __GFP_ZERO, get_order(psz));
--		if (!page)
-+		table_base = its_alloc(GFP_KERNEL | __GFP_ZERO, get_order(psz));
-+		if (!table_base)
- 			return false;
- 
- 		/* Flush Lvl2 table to PoC if hw doesn't support coherency */
- 		if (!(val & GICR_VPROPBASER_SHAREABILITY_MASK))
--			gic_flush_dcache_to_poc(page_address(page), psz);
-+			gic_flush_dcache_to_poc(table_base, psz);
- 
--		table[idx] = cpu_to_le64(page_to_phys(page) | GITS_BASER_VALID);
-+		table[idx] = cpu_to_le64(virt_to_phys(table_base) | GITS_BASER_VALID);
- 
- 		/* Flush Lvl1 entry to PoC if hw doesn't support coherency */
- 		if (!(val & GICR_VPROPBASER_SHAREABILITY_MASK))
-@@ -2908,7 +2878,7 @@ static int allocate_vpe_l1_table(void)
- 	u64 val, gpsz, npg, pa;
- 	unsigned int psz = SZ_64K;
- 	unsigned int np, epp, esz;
--	struct page *page;
-+	void *table_base;
- 
- 	if (!gic_rdists->has_rvpeid)
- 		return 0;
-@@ -3000,12 +2970,12 @@ static int allocate_vpe_l1_table(void)
- 
- 	pr_debug("np = %d, npg = %lld, psz = %d, epp = %d, esz = %d\n",
- 		 np, npg, psz, epp, esz);
--	page = its_alloc_pages(GFP_ATOMIC | __GFP_ZERO, get_order(np * PAGE_SIZE));
--	if (!page)
-+	table_base = its_alloc(GFP_ATOMIC | __GFP_ZERO, get_order(np * PAGE_SIZE));
-+	if (!table_base)
- 		return -ENOMEM;
- 
--	gic_data_rdist()->vpe_l1_base = page_address(page);
--	pa = virt_to_phys(page_address(page));
-+	gic_data_rdist()->vpe_l1_base = table_base;
-+	pa = virt_to_phys(table_base);
- 	WARN_ON(!IS_ALIGNED(pa, psz));
- 
- 	val |= FIELD_PREP(GICR_VPROPBASER_4_1_ADDR, pa >> 12);
-@@ -3043,21 +3013,21 @@ static int its_alloc_collections(struct its_node *its)
- 
- static struct page *its_allocate_pending_table(gfp_t gfp_flags)
- {
--	struct page *pend_page;
-+	void *addr;
- 
--	pend_page = its_alloc_pages(gfp_flags | __GFP_ZERO, get_order(LPI_PENDBASE_SZ));
--	if (!pend_page)
-+	addr = its_alloc(gfp_flags | __GFP_ZERO, get_order(LPI_PENDBASE_SZ));
-+	if (!addr)
+@@ -440,7 +465,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+ 	if (!dma_contiguous_default_area)
  		return NULL;
  
- 	/* Make sure the GIC will observe the zero-ed page */
--	gic_flush_dcache_to_poc(page_address(pend_page), LPI_PENDBASE_SZ);
-+	gic_flush_dcache_to_poc(addr, LPI_PENDBASE_SZ);
- 
--	return pend_page;
-+	return virt_to_page(addr);
+-	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
++	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
  }
  
- static void its_free_pending_table(struct page *pt)
- {
--	its_free_pages(page_address(pt), get_order(LPI_PENDBASE_SZ));
-+	free_cc_shared(page_address(pt));
- }
+ /**
+diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+index 4d05817d6245..77ada1f92ca6 100644
+--- a/kernel/dma/direct.c
++++ b/kernel/dma/direct.c
+@@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+ 	WARN_ON_ONCE(!PAGE_ALIGNED(size));
  
- /*
-@@ -3372,7 +3342,7 @@ static struct its_baser *its_get_baser(struct its_node *its, u32 type)
- static bool its_alloc_table_entry(struct its_node *its,
- 				  struct its_baser *baser, u32 id)
- {
--	struct page *page;
-+	void *table_base;
- 	u32 esz, idx;
- 	__le64 *table;
+ 	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
+-	page = dma_alloc_contiguous(dev, size, gfp);
++	page = dma_alloc_contiguous(dev, size, gfp, 0);
+ 	if (page) {
+ 		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
+ 		    (allow_highmem || !PageHighMem(page)))
+diff --git a/kernel/dma/ops_helpers.c b/kernel/dma/ops_helpers.c
+index 5cdf3f60cf47..11453e5ee0d3 100644
+--- a/kernel/dma/ops_helpers.c
++++ b/kernel/dma/ops_helpers.c
+@@ -66,7 +66,7 @@ struct page *dma_common_alloc_pages(struct device *dev, size_t size,
+ 	struct page *page;
+ 	phys_addr_t phys;
  
-@@ -3390,16 +3360,16 @@ static bool its_alloc_table_entry(struct its_node *its,
+-	page = dma_alloc_contiguous(dev, size, gfp);
++	page = dma_alloc_contiguous(dev, size, gfp, 0);
+ 	if (!page) {
+ 		void *va = alloc_pages_exact_nid(dev_to_node(dev), size, gfp);
  
- 	/* Allocate memory for 2nd level table */
- 	if (!table[idx]) {
--		page = its_alloc_pages_node(its->numa_node, GFP_KERNEL | __GFP_ZERO,
-+		table_base = its_alloc_node(its->numa_node, GFP_KERNEL | __GFP_ZERO,
- 					    get_order(baser->psz));
--		if (!page)
-+		if (!table_base)
- 			return false;
+diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+index 5e8cf12e8222..088149b99103 100644
+--- a/kernel/dma/pool.c
++++ b/kernel/dma/pool.c
+@@ -99,7 +99,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+ 		pool_size = 1 << (PAGE_SHIFT + order);
+ 		if (cma_in_zone(gfp))
+ 			page = dma_alloc_from_contiguous(NULL, 1 << order,
+-							 order, false);
++							 order, 0, false);
+ 		if (!page)
+ 			page = alloc_pages(gfp | __GFP_NOWARN, order);
+ 	} while (!page && order-- > 0);
+diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+index b668ce8d68ee..5bcba818f046 100644
+--- a/kernel/kexec_file.c
++++ b/kernel/kexec_file.c
+@@ -702,7 +702,8 @@ static int kexec_alloc_contig(struct kexec_buf *kbuf)
+ 	if (kbuf->image->type == KEXEC_TYPE_CRASH)
+ 		return -EPERM;
  
- 		/* Flush Lvl2 table to PoC if hw doesn't support coherency */
- 		if (!(baser->val & GITS_BASER_SHAREABILITY_MASK))
--			gic_flush_dcache_to_poc(page_address(page), baser->psz);
-+			gic_flush_dcache_to_poc(table_base, baser->psz);
+-	p = dma_alloc_from_contiguous(NULL, nr_pages, get_order(kbuf->buf_align), true);
++	p = dma_alloc_from_contiguous(NULL, nr_pages,
++				      get_order(kbuf->buf_align), 0, true);
+ 	if (!p)
+ 		return -ENOMEM;
  
--		table[idx] = cpu_to_le64(page_to_phys(page) | GITS_BASER_VALID);
-+		table[idx] = cpu_to_le64(virt_to_phys(table_base) | GITS_BASER_VALID);
- 
- 		/* Flush Lvl1 entry to PoC if hw doesn't support coherency */
- 		if (!(baser->val & GITS_BASER_SHAREABILITY_MASK))
-@@ -5257,7 +5227,7 @@ static int __init its_compute_its_list_map(struct its_node *its)
- static int __init its_probe_one(struct its_node *its)
- {
- 	u64 baser, tmp;
--	struct page *page;
-+	void *table_base;
- 	u32 ctlr;
- 	int err;
- 
-@@ -5293,14 +5263,14 @@ static int __init its_probe_one(struct its_node *its)
- 		}
- 	}
- 
--	page = its_alloc_pages_node(its->numa_node,
-+	table_base = its_alloc_node(its->numa_node,
- 				    GFP_KERNEL | __GFP_ZERO,
- 				    get_order(ITS_CMD_QUEUE_SZ));
--	if (!page) {
-+	if (!table_base) {
- 		err = -ENOMEM;
- 		goto out_unmap_sgir;
- 	}
--	its->cmd_base = (void *)page_address(page);
-+	its->cmd_base = table_base;
- 	its->cmd_write = its->cmd_base;
- 
- 	err = its_alloc_tables(its);
-@@ -5363,7 +5333,7 @@ static int __init its_probe_one(struct its_node *its)
- out_free_tables:
- 	its_free_tables(its);
- out_free_cmd:
--	its_free_pages(its->cmd_base, get_order(ITS_CMD_QUEUE_SZ));
-+	free_cc_shared(its->cmd_base);
- out_unmap_sgir:
- 	if (its->sgir_base)
- 		iounmap(its->sgir_base);
 -- 
 2.43.0
 
