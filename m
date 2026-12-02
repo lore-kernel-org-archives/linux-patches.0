@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205412;
-	b=ly+6XRUFjXhc2hkocHbrnpIvQeShnLFkV8vxKV3wnbmtr7n7w9Zclsu6W11PXB3LvvV5
-	 C31qZckExcGQcYdbkwGCawEJdorMM48vpIyfNXtRMkWes1GRiRPv6VBBctt8AnpTDxY64
-	 w0WaUJe7sWxdU/9TcbotrcJT9LhNYCn9Sj3Z4M2aP3XuZU+xs9vIoipsdgKRiAUU0O0SJ
-	 qmQ8Vkw4Y+tGL0H7yQ7n/CA0Klg6+QqNuKPKzHI6XRXzeZkXrqqCuvy6k0GkebkcX1XGD
-	 tpne8rnDoSEoNfMJ5GyBFr1u4HAj1hcQ2i4h3ooMLHoTuGu/1yTGzz1UPlvNf1gZWlw==
+	t=1796205426;
+	b=JXx2i63v6Q6sS7/KwbDS0mKy5QrjH4RvjjwjpPX426J0lMmTieoYEbKN983I71FDBA6e
+	 GuPb+dL4n+eSqk0/obOeumo3/u4b2TbQYNO7Tb9DiQho+6rFLV6RqkSiaByPSjge9DsTk
+	 R1vMi1rxL7LLTlTPT528Fim8cCq2WKVye2wgfL90IXgN+QRKtqLPtWZlTgaiSjv5oDbR6
+	 s4amvWqzWNue7u5amTr1l3DDqB8VvjMI2gUfYNTzyNe81WFNRrJm5GWQpQMAz5o2UXsHp
+	 Sw8jHRLJbzsAlkKqxt2M2Hpl1KJASTiEQdSacKBQp3W7fJVo+vBo3hrw/5usWTr9aPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205426;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=huEssHtkFTTBYIhOPLmOb/3+lORTnB9fmBDuszd0SUA=;
-	b=hIKG3gQ9Hx0Kvo5I8pO0jt+fwQ7hJWyfdIa4wtvvYEF65ygAyktrcgAXmHe9eEpa7txk
-	 xP7svPDsPxm4UN6P0eqA5GX65tcwPblIf9rTwnpkhu2UbQjHpD8x1NHHKK+jXMqug/pS8
-	 J8oFBob9Y2fVED+kCsxrVyEhHP7p5fQO0L7AxeWuxD8Slh9Pk1cVJcAkSlgK2z6RXfZNt
-	 WcSHnu7Akm1W5gGZ3DSQkQpM7Je++eI/Vgec08tQPJP6TKiLPeQmaPDevPcWZCDEwILTg
-	 hCgcja1r4iy75cAtO9x6VcpLJc0mVdj21V1V8xv3Q8eSHTYovJGBbVsiZE0QYrdy0BA==
+	bh=FOH0nSaRDAdxity6r24+wPQsbL7ss9aM3Rz3RhcpKp0=;
+	b=MPyDpUmuDZL6Wb6gvEdH2GMe+fgtODWvchq+/5z6Jc8EcWiCap+OTiFxyEdBTgS/pWuR
+	 TJXjJZk02U9aM2a4Epxmy7JPLq5xFW92aHPY0yZvdK3Enhsu9AFyPwgbqmVORqhrF3lCT
+	 yk82kNkvU20hw+/8zLU/HKBL7/G5/SQeyBWPx0SVoQ+Q7mHD8DuJCzHnKpj3hJX3Mcuet
+	 //ynJgAs+oFyD/q4nAcOsVB+GQ4CF8sVYAuVG5a33DvaYiCGUK2DRpQRcA+TWjJF16nq0
+	 aRuIQ249YyqBUEnOn2sGTeWGIBGGwqJArtl5BSqFU8GZfld2EHcdD5mwXU9dBPPZ+eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8i3ffnf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzvDVB53;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F65606A327;
-	Wed,  2 Dec 2026 09:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CF7606A31A;
+	Wed,  2 Dec 2026 09:57:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8i3ffnf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81731F00899;
-	Wed,  2 Dec 2026 09:56:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzvDVB53
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9021C1F00897;
+	Wed,  2 Dec 2026 09:56:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205412;
-	bh=huEssHtkFTTBYIhOPLmOb/3+lORTnB9fmBDuszd0SUA=;
+	s=k20260515; t=1796205426;
+	bh=FOH0nSaRDAdxity6r24+wPQsbL7ss9aM3Rz3RhcpKp0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N8i3ffnfZBcsu+nBuYP/6/pxmlzoPeshePFtZBG/vZZ/Iw74JMFw/bCaZU2tFICQu
-	 zk9WL16LwqV01qyteVhcNcpISusY9ByKIiWcWckmqDQrXvqoQPn7JH4ugmYqIRllMF
-	 /BBEJUvp+Bcx3NF0dULXU7pA1sGiLGZZzYiuktO9fupQYbZFdIWIKKD8opeMQBtOts
-	 9HrQ5O31LZH1cqGsQXM1UskN6GZr3tKeKWgXJDpLc28PlvCE7gahLU6l18L3nvwbXs
-	 6puZ4izZdmWfsIfRjY1DxvtOVTZo9wQ4gFmE2Tpyrkum678HU+Ml48LgMTOnqqzuwi
-	 g/mGx0LxI+K3g==
+	b=lzvDVB53A6CkVNKdr1kCX2Ty4aJIjWybJGN6esXdxUAjhww01T2ax4BDrerhyLqh/
+	 oqwkfQvj/2Bs4Ex73Hg3eWve+cLimNXORkXLNenh9s98JPpy5WtgSabMz07oRvXOSk
+	 reZxWr3h6uEv9hy0KtlGA5ihFZPXu3UdY75usvxGUdiQWywvEaicvHBohmAhNUJjow
+	 v57iGFuz4x4YW//v9n5rgrwFENDlKDJ5E1EODCqjIIdFwgKmw1v9R+DO1DbI8OVB2/
+	 VpYbwHYBgHzNcMH2Edp7xyeN9iVlC85LXlyzkFRNclv+6TGWrMi5Rzy3UfnohQjq1m
+	 Fy8SqvpvWap3g==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 08/23] mm: Document zeroing by set_memory_decrypted() and update the fallback
-Date: Wed,  2 Dec 2026 15:24:31 +0530
-Message-ID: <20261202095446.2029567-9-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 09/23] drivers: hv: Remove redundant clearing after decryption
+Date: Wed,  2 Dec 2026 15:24:32 +0530
+Message-ID: <20261202095446.2029567-10-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -100,48 +100,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The architecture implementations now clear memory during successful
-private-to-shared transitions. Make the no-encryption generic fallback
-clear the supplied range too.
+Successful set_memory_decrypted() calls now return zeroed memory. Remove
+redundant post-transition clears from the Hyper-V allocation paths. Keep
+explicit clearing when a path does not call the transition helper.
 
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- include/linux/set_memory.h | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ arch/x86/hyperv/hv_init.c |  1 -
+ drivers/hv/connection.c   |  7 -------
+ drivers/hv/hv.c           | 10 ++++++----
+ drivers/hv/hv_common.c    |  2 --
+ 4 files changed, 6 insertions(+), 14 deletions(-)
 
-diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
-index 27c32fbabfec..43ab0d62b87e 100644
---- a/include/linux/set_memory.h
-+++ b/include/linux/set_memory.h
-@@ -5,6 +5,10 @@
- #ifndef _LINUX_SET_MEMORY_H_
- #define _LINUX_SET_MEMORY_H_
+diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
+index b90e6f487533..8b3e34a9d8de 100644
+--- a/arch/x86/hyperv/hv_init.c
++++ b/arch/x86/hyperv/hv_init.c
+@@ -157,7 +157,6 @@ static int hv_cpu_init(unsigned int cpu)
+ 			 */
+ 			if (*hvp && !ms_hyperv.paravisor_present && hv_isolation_type_snp()) {
+ 				WARN_ON_ONCE(set_memory_decrypted((unsigned long)(*hvp), 1));
+-				memset(*hvp, 0, PAGE_SIZE);
+ 			}
+ 		}
  
-+#include <linux/string.h>
-+
-+#include <asm/page.h>
-+
- /**
-  * DOC: Kernel page table permissions
-  *
-@@ -21,7 +25,8 @@
-  *
-  * When an architecture does not implement these APIs they succeed without
-  * doing anything, so a return value of 0 does not mean that the permissions
-- * were actually changed.
-+ * were actually changed. set_memory_decrypted() also clears the range,
-+ * including when no encryption change is needed.
-  *
-  * Callers that depend on the permissions being applied must ensure that the
-  * architecture supports the required operation for the target addresses. The
-@@ -186,6 +191,7 @@ static inline int set_memory_encrypted(unsigned long addr, int numpages)
+diff --git a/drivers/hv/connection.c b/drivers/hv/connection.c
+index 818667ef9c74..856b30462a7d 100644
+--- a/drivers/hv/connection.c
++++ b/drivers/hv/connection.c
+@@ -279,13 +279,6 @@ int vmbus_connect(void)
+ 		goto cleanup;
+ 	}
  
- static inline int set_memory_decrypted(unsigned long addr, int numpages)
- {
-+	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+-	/*
+-	 * Set_memory_decrypted() will change the memory contents if
+-	 * decryption occurs, so zero monitor pages here.
+-	 */
+-	memset(vmbus_connection.monitor_pages[0], 0x00, HV_HYP_PAGE_SIZE);
+-	memset(vmbus_connection.monitor_pages[1], 0x00, HV_HYP_PAGE_SIZE);
+-
+ 	msginfo = kzalloc(sizeof(*msginfo) +
+ 			  sizeof(struct vmbus_channel_initiate_contact),
+ 			  GFP_KERNEL);
+diff --git a/drivers/hv/hv.c b/drivers/hv/hv.c
+index fe50090dcc01..9f23c687b57b 100644
+--- a/drivers/hv/hv.c
++++ b/drivers/hv/hv.c
+@@ -123,12 +123,14 @@ static int hv_alloc_page(void **page, bool decrypt, const char *note)
+ 	if (!*page)
+ 		return -ENOMEM;
+ 
+-	if (decrypt)
++	if (decrypt) {
+ 		ret = set_memory_decrypted((unsigned long)*page, 1);
+-	if (ret)
+-		goto failed;
++		if (ret)
++			goto failed;
++	} else {
++		memset(*page, 0, PAGE_SIZE);
++	}
+ 
+-	memset(*page, 0, PAGE_SIZE);
  	return 0;
- }
- #endif /* CONFIG_ARCH_HAS_MEM_ENCRYPT */
+ 
+ failed:
+diff --git a/drivers/hv/hv_common.c b/drivers/hv/hv_common.c
+index df2577896271..404d2436346e 100644
+--- a/drivers/hv/hv_common.c
++++ b/drivers/hv/hv_common.c
+@@ -534,8 +534,6 @@ int hv_common_cpu_init(unsigned int cpu)
+ 				/* It may be unsafe to free 'mem' */
+ 				return ret;
+ 			}
+-
+-			memset(mem, 0x00, pgcount * HV_HYP_PAGE_SIZE);
+ 		}
+ 
+ 		/*
 -- 
 2.43.0
 
