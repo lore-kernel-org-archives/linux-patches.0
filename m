@@ -1,45 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205609;
-	b=23yO0aYSAgR9m7EVFc5l3A/g5BVQ5M23buanX4BJCugx1pKvFdABwztMX4NJr3h7JkpB
-	 nSwONLCVgAmT3+/DrQifqujxXFiKCFCX+d392nuKiOY5FwzK00Q3PNsuBuh8T4brJXbTe
-	 TDS/4ghE5UZCkDhFmClqSd3QSAdd4eAv6fO5WwiUjJ9b5OLFO2i0QtloHl5PqOdWd4l+Y
-	 Z2XuaU3NPLSoKwI/VfRkK26KH8TlXhXAAeCgyJSbLaJjIqty8skuUgkXPJbHfyYGWTzq2
-	 YFd9D49EwLKKLuyPrCFfGo2E9IdjIxu7TtwLhZaNKFX3aqJCmjqVBfQlPO9Ix/fdqSg==
+	t=1796205623;
+	b=0XBtgcaDyItXsFJyGpAlZNyqT95+Pw50heFc2Z1ys5cBNuBdD20kjU3VI7QYulsdXe5U
+	 s/F/gU9WSaBKyFV4Sol0GnZ4otQtiI/qfva/b5BgjKPHLBbjl3PI3Cr98d9NMi6OB6/Il
+	 GQT8qajmaSuLrmvL/aN80/zCPccESgbHGGF6u2GQL86UPgbKkZ0L7A16RVgz/fqxLYT7i
+	 DgSZWyNktCokuDYyJ2a1xK/B775hFokuwKc1biouN6EuGHzlFhouAPKCpnaFQwg2/TlMf
+	 ytVTj3gCmoqqABCQ+Zw0rz9iTeecRad22cLX6kgLdS8n3iEfjuyYXrcDZ64QiJD6a7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205623;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KJnprwTNgLM8frs9YbRO9rJVZNNd9J7olyHjpIm6eP4=;
-	b=VZAyPPiGvgJvL4CBY0bvqzXyPmYJthBdgqtlehFK8JppEzv/pPHZHOCqlARkq0QnAOLi
-	 jqpEGFbHnDkfio3RrpxQNwz+rd4YvXovx72E6bEZOJ3jQ229s3IFBjzH+xZFfDjGyE/8z
-	 mYLpnWi02etVE5nJKXCFupD6VGjHmtHI02xNqbHJ8MAPvoqc62ywxqmkmX1wj5X36+rDi
-	 /xaneLL6RyzrCzUJHHcv3GYQGxFujPWngdo2n0YltXPAUr8KL9OdGpFAXpIIEs20xehM0
-	 /HHzu/yHX0qz+crWex9pf1GFuRmOTRjr2tAiWdtXb8q09U13GTjYL6pLy3VCkeiSLiw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=xO/mPMmKondO7aGSg6/2Lwkwym4bwHABYUqhvlFKOlk=;
+	b=AedT++0QRVTVn5k4e415VCCB4aUEzyMNMk+HCxcsNF63gQMFVDSnHIsZAqF59XMVP4F4
+	 2uohdk2tnpO5ksCIb3a7NYGhRhwsOCTPi2doTnBp4l8W226WkNydJE9ke8r2FvyJ9bqCA
+	 dz7wnVaNJP5YCEv2Ou8aQtytBH7T+rar3zYxvt/XVhH9IXhkJ7/1jNFIVlcBNnbjgWO2b
+	 +6ccXNAdwDTqI+RQSEg0AIY+TFuLTVAMi9Eq2WaZzZwGO9L7/iRsJwfujOaWwcVzJQwnV
+	 qc8wB7ZOU56c322/bGJWdwfeTAy8CYMlskuE5kF2ZyL/gFy2iaK0rAL8guvBigBg1ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih4yfaJp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfvoCO5F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917D3606A327;
-	Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BC0606A322;
+	Wed,  2 Dec 2026 10:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih4yfaJp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8321F00919;
-	Wed,  2 Dec 2026 09:59:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfvoCO5F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABEC1F00A16;
+	Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205609;
-	bh=KJnprwTNgLM8frs9YbRO9rJVZNNd9J7olyHjpIm6eP4=;
+	s=k20260515; t=1796205622;
+	bh=xO/mPMmKondO7aGSg6/2Lwkwym4bwHABYUqhvlFKOlk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ih4yfaJp5q8zCaUst7PU+pdh281gxolT7Q5/dHQgLWQXXIuLRGf/14roHuWtLRyzy
-	 UfYfiiw33jrj/Z7X142vWsK8bCfDQModdmkEEgah+W7qabRSDllIaLsJOwOUd1LeQ4
-	 TliMDWtETtT15uuccmDTLpKwWwkwHqK2ccjxrYe5/FgS5AyvdlG6fF8Zcky8zOI/hW
-	 6X/01A6WOK9s0CUnmYKKtCTJgexjz8nZmLs8JvSPhvN2/gywLkuIWCeYMOu3IAWDIN
-	 toYtY/ndhPCCbr2tNJlOU1Qcmdz+nuCcdyd47AD/EIXX/6eyZ+vQGVuLre2RVEHOUn
-	 nyqdlqGuGpZbA==
+	b=lfvoCO5FneJcbA8ppr2bzaqQx3dzqbd2Jbh1JYj/GuYHfGNNHh6HNd1vh11afXtO5
+	 eVSZRvC8Lef+Tlec3ARLth2tZRNcp2JJb5ty+b7RTVgHOKtJjrINtFjs/WVtXfMd29
+	 UrayS2qkwj/7rOizoSPv9aBVfNsH2I1M7uPQa/KlcATXwgkQ6bm1TnnEX46bsqhEoI
+	 XOjhN+o8UNR/rYhvhtnQlNSU5D6vEMfNjNgJXwdzek4DIh3j2zSpmpoaBHTR2Xyg5X
+	 p6hAVswcn4eL6cod8Jvp7A491IfZDSlVHV0f82tqVpJzKJziH41R3A5MV/bNF87TKs
+	 hDEcJfoAmPJgA==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -84,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 22/23] dma-buf: system_heap: Allocate shared buffers using CoCo shared memory allocator
-Date: Wed,  2 Dec 2026 15:24:45 +0530
-Message-ID: <20261202095446.2029567-23-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity allocatable
+Date: Wed,  2 Dec 2026 15:24:46 +0530
+Message-ID: <20261202095446.2029567-24-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -99,244 +98,178 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The system_cc_shared heap currently allocates its backing pages using
-the normal system-heap order policy and changes each resulting compound
-page to shared state. This does not accommodate architectures whose
-sharing granule is larger than PAGE_SIZE: smaller allocations do not
-meet the size and alignment requirements for an independent transition.
+CoCo shared memory may need to be allocated and transitioned in units larger
+than the requested object. Before this change, users handled the resulting
+capacity as follows:
 
-Use the common CoCo shared-memory allocator for backing allocation of
-the shared heap. Preserve the existing preferred-order search and its
-GFP policy: each candidate order is passed to the common allocator as a
-byte request, and that allocator rounds it up when the architecture
-shared granule is larger.
+  User                         Rounded capacity reused
+  dma-buf system heap          no
+  DMA-direct                   no
+  regular GIC tables           no
+  small GIC ITTs               yes, through a gen_pool
+  early SWIOTLB pool           no
+  late SWIOTLB pool            yes
+  persistent dynamic SWIOTLB   no
+  transient dynamic SWIOTLB    no, one mapping only
+  atomic DMA pools             yes, through a gen_pool
+  restricted SWIOTLB pool      no additional padding
 
-Calculate a rounded internal backing length but retain the original
-length in dma_buf::size. The preceding scatterlist-length change ensures
-that the rounded tail is not included in DMA mappings or other
-operations. This permits a 4 KiB request on a 64 KiB shared-granule
-system without exposing the extra 60 KiB to an importer.
+Improve the early and persistent dynamic SWIOTLB pools. They already own
+and transition backing rounded to the shared granule size, and SWIOTLB
+is itself a suballocator. Advertise the rounded extent as slots, size
+the slot metadata to match. This makes the extra capacity available
+without reserving more backing memory.
 
-Cc: Sumit Semwal <sumit.semwal@linaro.org>
-Cc: "T.J. Mercier" <tjmercier@google.com>
-Cc: "Christian König" <christian.koenig@amd.com>
+Record the rounded capacity for buddy-backed shared transient pools too.
+Keep the original suballocation size for non-blocking shared transient
+pools, which allocate from the atomic DMA pools.
+
+With pool start and end recording the rounded backing extent, use the
+recorded size for memory transitions and freeing without aligning it
+again. Keep the atomic-pool return first in swiotlb_free_tlb(), so those
+suballocations are returned using their original size.
+
+Do not attempt the same optimization for dma-buf, DMA-direct or regular
+GIC objects. Those allocations have independent caller-visible sizes and
+lifetimes. Reusing their padding requires a shared-granule suballocator
+with reference counting, per-object mappings and accounting.
+
+Note:
+For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
+already multiples of the 256 KiB IO_TLB segment size. Consequently, the
+rounding does not change any runtime values on current CCA systems. It
+instead makes the code express the intended invariant that pool metadata
+describes the complete shared-granule-aligned backing allocation.
+
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/dma-buf/heaps/system_heap.c | 118 ++++++++++++----------------
- 1 file changed, 51 insertions(+), 67 deletions(-)
+ kernel/dma/swiotlb.c | 40 +++++++++++++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
-index b5b8cdf65f23..db88b36cd1fd 100644
---- a/drivers/dma-buf/heaps/system_heap.c
-+++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -11,14 +11,13 @@
-  */
- 
- #include <linux/cc_platform.h>
-+#include <linux/cc_shared.h>
- #include <linux/dma-buf.h>
- #include <linux/dma-mapping.h>
- #include <linux/dma-heap.h>
- #include <linux/err.h>
- #include <linux/highmem.h>
--#include <linux/mem_encrypt.h>
- #include <linux/mm.h>
--#include <linux/set_memory.h>
- #include <linux/module.h>
- #include <linux/pgtable.h>
- #include <linux/scatterlist.h>
-@@ -65,34 +64,6 @@ static gfp_t order_flags[] = {HIGH_ORDER_GFP, HIGH_ORDER_GFP, LOW_ORDER_GFP};
- static const unsigned int orders[] = {8, 4, 0};
- #define NUM_ORDERS ARRAY_SIZE(orders)
- 
--static int system_heap_set_page_decrypted(struct page *page)
--{
--	unsigned long addr = (unsigned long)page_address(page);
--	unsigned int nr_pages = 1 << compound_order(page);
--	int ret;
--
--	ret = set_memory_decrypted(addr, nr_pages);
--	if (ret)
--		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
--				    page_address(page));
--
--	return ret;
--}
--
--static int system_heap_set_page_encrypted(struct page *page)
--{
--	unsigned long addr = (unsigned long)page_address(page);
--	unsigned int nr_pages = 1 << compound_order(page);
--	int ret;
--
--	ret = set_memory_encrypted(addr, nr_pages);
--	if (ret)
--		pr_warn_ratelimited("dma-buf system heap: failed to re-encrypt page at %p, leaking memory\n",
--				    page_address(page));
--
--	return ret;
--}
--
- static int dup_sg_table(struct sg_table *from, struct sg_table *to)
- {
- 	struct scatterlist *sg, *new_sg;
-@@ -337,6 +308,14 @@ static void system_heap_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
- 	iosys_map_clear(map);
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index dbeb600cbf24..2ef9cdda4d7b 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
+ 	return DIV_ROUND_UP(val, IO_TLB_SIZE);
  }
  
-+static void system_heap_free_page(struct page *page, bool cc_shared)
++static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
 +{
-+	if (cc_shared)
-+		free_cc_shared(page_address(page));
-+	else
-+		__free_pages(page, compound_order(page));
++	unsigned long bytes = nslabs << IO_TLB_SHIFT;
++
++	bytes = ALIGN(bytes, cc_shared_granule_size());
++
++	return bytes >> IO_TLB_SHIFT;
 +}
 +
- static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+ static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
  {
- 	struct system_heap_buffer *buffer = dmabuf->priv;
-@@ -345,19 +324,8 @@ static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
- 	int i;
+ 	unsigned long i;
+@@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
+ 	if (!mem->nslabs || mem->late_alloc)
+ 		return;
  
- 	table = &buffer->sg_table;
--	for_each_sgtable_sg(table, sg, i) {
--		struct page *page = sg_page(sg);
--
--		/*
--		 * Intentionally leak pages that cannot be re-encrypted
--		 * to prevent shared memory from being reused.
--		 */
--		if (cc_shared_buffer(buffer) &&
--		    system_heap_set_page_encrypted(page))
--			continue;
--
--		__free_pages(page, compound_order(page));
--	}
-+	for_each_sgtable_sg(table, sg, i)
-+		system_heap_free_page(sg_page(sg), cc_shared_buffer(buffer));
- 	sg_free_table(table);
- 	kfree(buffer);
+-	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
++	bytes = mem->nslabs << IO_TLB_SHIFT;
+ 
+ 	if (io_tlb_default_mem.cc_shared) {
+ 		int ret;
+@@ -432,11 +441,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
  }
-@@ -375,8 +343,23 @@ static const struct dma_buf_ops system_heap_buf_ops = {
- 	.release = system_heap_dma_buf_release,
- };
  
-+static struct page *system_heap_alloc_order(unsigned int order,
-+	     gfp_t flags, bool cc_shared)
-+{
-+	void *addr;
-+
-+	if (!cc_shared)
-+		return alloc_pages(flags, order);
-+
-+	addr = alloc_cc_shared(flags, PAGE_SIZE << order);
-+	if (!addr)
-+		return NULL;
-+
-+	return virt_to_page(addr);
-+}
-+
- static struct page *alloc_largest_available(unsigned long size,
--					    unsigned int max_order)
-+		unsigned int max_order, bool cc_shared)
+ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+-		unsigned int flags,
++		unsigned long *alloc_nslabs, unsigned int flags,
+ 		int (*remap)(void *tlb, unsigned long nslabs))
  {
- 	struct page *page;
- 	int i;
-@@ -390,7 +373,14 @@ static struct page *alloc_largest_available(unsigned long size,
- 		flags = order_flags[i];
- 		if (mem_accounting)
- 			flags |= __GFP_ACCOUNT;
--		page = alloc_pages(flags, orders[i]);
-+
-+		/*
-+		 * Sharing-granule rounding in system_heap_alloc_order() may
-+		 * produce the same allocation order as an earlier attempt.
-+		 * Still try again: the final fallback allows reclaim and
-+		 * does not set __GFP_NORETRY.
-+		 */
-+		page = system_heap_alloc_order(orders[i], flags, cc_shared);
- 		if (!page)
- 			continue;
- 		return page;
-@@ -405,6 +395,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
- {
- 	struct system_heap_buffer *buffer;
- 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
-+	size_t shared_size;
- 	unsigned long size_remaining = len;
- 	unsigned long sg_remaining = len;
- 	unsigned int max_order = orders[0];
-@@ -417,6 +408,16 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
- 	struct page *page, *tmp_page;
- 	int i, ret = -ENOMEM;
++	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
++	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
+ 	void *tlb;
+-	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
  
-+	if (cc_shared) {
-+		int err;
-+
-+		err = cc_shared_round_size(len, &shared_size);
-+		if (err)
-+			return ERR_PTR(err);
-+
-+		size_remaining = shared_size;
-+	}
-+
- 	buffer = kzalloc_obj(*buffer);
- 	if (!buffer)
- 		return ERR_PTR(-ENOMEM);
-@@ -439,7 +440,8 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
- 			goto free_buffer;
- 		}
- 
--		page = alloc_largest_available(size_remaining, max_order);
-+		page = alloc_largest_available(size_remaining, max_order,
-+					       cc_shared);
- 		if (!page)
- 			goto free_buffer;
- 
-@@ -464,14 +466,6 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
- 		list_del(&page->lru);
+ 	/*
+ 	 * By default allocate the bounce buffer memory from low memory, but
+@@ -454,12 +464,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+ 		return NULL;
  	}
  
--	if (cc_shared_buffer(buffer)) {
--		for_each_sgtable_sg(table, sg, i) {
--			ret = system_heap_set_page_decrypted(sg_page(sg));
--			if (ret)
--				goto free_pages;
--		}
--	}
--
- 	/* create the dmabuf */
- 	exp_info.exp_name = dma_heap_get_name(heap);
- 	exp_info.ops = &system_heap_buf_ops;
-@@ -486,22 +480,12 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
- 	return dmabuf;
+-	if (remap && remap(tlb, nslabs) < 0) {
++	if (remap && remap(tlb, aligned_nslabs) < 0) {
+ 		memblock_free(tlb, bytes);
+ 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
+ 		return NULL;
+ 	}
  
- free_pages:
--	for_each_sgtable_sg(table, sg, i) {
--		struct page *p = sg_page(sg);
--
--		/*
--		 * Intentionally leak pages that cannot be re-encrypted
--		 * to prevent shared memory from being reused.
--		 */
--		if (cc_shared_buffer(buffer) &&
--		    system_heap_set_page_encrypted(p))
--			continue;
--		__free_pages(p, compound_order(p));
--	}
-+	for_each_sgtable_sg(table, sg, i)
-+		system_heap_free_page(sg_page(sg), cc_shared);
- 	sg_free_table(table);
- free_buffer:
- 	list_for_each_entry_safe(page, tmp_page, &pages, lru)
--		__free_pages(page, compound_order(page));
-+		system_heap_free_page(page, cc_shared);
- 	kfree(buffer);
++	*alloc_nslabs = aligned_nslabs;
+ 	return tlb;
+ }
  
- 	return ERR_PTR(ret);
+@@ -472,6 +483,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+ {
+ 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
+ 	unsigned long nslabs;
++	unsigned long alloc_nslabs;
+ 	unsigned int nareas;
+ 	size_t alloc_size;
+ 	void *tlb;
+@@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+ 		swiotlb_adjust_nareas(num_possible_cpus());
+ 
+ 	nslabs = default_nslabs;
+-	nareas = limit_nareas(default_nareas, nslabs);
+-	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
++	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
++					     remap)) == NULL) {
+ 		if (nslabs <= IO_TLB_MIN_SLABS)
+ 			return;
+ 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+-		nareas = limit_nareas(nareas, nslabs);
+ 	}
+ 
++	nslabs = alloc_nslabs;
++	nareas = limit_nareas(default_nareas, nslabs);
++
+ 	if (default_nslabs != nslabs) {
+ 		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
+ 			default_nslabs, nslabs);
+@@ -684,7 +698,7 @@ void __init swiotlb_exit(void)
+ 	io_tlb_default_mem.nslabs = 0;
+ #endif
+ 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
+-	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
++	tbl_size = mem->end - mem->start;
+ 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
+ 
+ 	if (io_tlb_default_mem.cc_shared) {
+@@ -824,9 +838,6 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
+ 	    dma_free_from_pool(NULL, vaddr, bytes))
+ 		return;
+ 
+-	if (cc_shared)
+-		bytes = ALIGN(bytes, cc_shared_granule_size());
+-
+ 	/* Intentional leak if pages cannot be encrypted again. */
+ 	if (!cc_shared ||
+ 	    !cc_make_private(vaddr, bytes))
+@@ -883,6 +894,13 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		tlb_size = nslabs << IO_TLB_SHIFT;
+ 	}
+ 
++	/* Account for granule rounding in buddy-backed shared allocations. */
++	if (mem->cc_shared &&
++	    (!dev || gfpflags_allow_blocking(gfp))) {
++		nslabs = swiotlb_align_nslabs(nslabs);
++		tlb_size = nslabs << IO_TLB_SHIFT;
++	}
++
+ 	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
+ 	pool->slots = (struct io_tlb_slot *)
+ 		__get_free_pages(gfp, slot_order);
 -- 
 2.43.0
 
