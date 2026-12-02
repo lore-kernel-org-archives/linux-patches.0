@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205551;
-	b=u/hViBVdcxvwffZW4PI21X3OxFZsWM8e3HmrNbWYYcM1AGa1Z8VAkAT8R5aah/toEmFs
-	 Y6P0WOPE0bb2GCVdWSEcHjRVknUfbqVv7/vrjodpOKWllc2Y/Feqw6E73233ypqOr0v/m
-	 8yp9/kK+IkYs/bjKqJqifUe/lZuLaxTDR20ebIb2rhAT0MK+UG8aX/EuKwMG1xfDbGELl
-	 BCCa3LGhack88zgutmPGZvFSHJVK0KLfpJS6JSK7mE98f4hO+CxFFkzkaNwFx50g74zYO
-	 Vm+gFe1w3+4kx31M6dk0UXi/1f9fDJTpQcrl32cdBePTZLJwzbxDvfMuNSJkgWwpung==
+	t=1796205566;
+	b=ehcYERpJZXaetxuXq2v2IMq1nCotjCmMND553lvBYQJ2ODaHC4sX3VOQqdstMUbTEVwH
+	 YbT6KksCUpGNb7oCrzBt4Mz6QxS+4Fz8Yfbt2ms+fNcqtZFe8MW7V3xO/OIvcgrApviBS
+	 H17ewweQ2SZ0GqAfGWhyr+q3tzf6L7qeyHXg0d6doOkrc7hd3wguSffts3uaU6+zFWYKg
+	 kQxco/WGAu6UdiGCgAxFFbUx7DyCP8tlqvGslGR1qZodTqO+8hLFxiO7DPZ/GMlvWgZLJ
+	 QG7xGXNwixReyF3X7lEj+Ju2oxBN8X6Eb1qPyjEJG2mRz2U2sUw/kHXpg9rmIx41x4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dnpQ8zSMU3H0VfVYgfPb6tYONdYU3BxYdzvURjuOHG4=;
-	b=uiLDjDfhYifWlwqCKlsmGUPotyJTZEndhW2OWus9V+al+QtDg52NBiJ349xrdRR7JIWs
-	 XA+uSkEMnUIjypUwSj7ZsprMo4MCFKUk3CP2F0dpEDnCTp/ulSMxKhVwINVBb0yfs2vYK
-	 xmtmir4DldWbWekiBBxPf+WUddIrh5+443yLpwcjlfkwTcTEwQFUl9oVGcG9quN4sfwMG
-	 UTDefrbXuChTBlwqjvQmq0HwPRjDtuVmRGdviUUENU+pUxajZCHmpTWKHpZrUQPpSE6n1
-	 zHpWyYxqAMEZffzG99DkR5nCj1w1xic/iPpVskxAC4EcsCgwCUXoSIuINZT6aPSBkWQ==
+	bh=SRLZP9qRKy0jpobpcWC4qFjGnaLcw2r8Je7k09m73XM=;
+	b=pnmZ2ncRLSQOJ/EHa6nK0NLWddMIuGr/CFFlRFd2qK8ukjTvfl1hmOX/GkmASwJpOICN
+	 AnD73lvY43XfXrA4pLmik/tF32nkV+SxclDSKhtJ0YNfyzNNVs82W8jnfPERLGSy/ErLc
+	 0Dqv1rH4VYR+ghqVqBHaQNfNRB9seckPEfRI611Ym6pK0AbpOswavwqzqKWFfZS4A6Jkp
+	 BRmywkf1sD7shkTrabaHqffUgZo24fU+LdwFCgDXoeqi8Vqc5GvEAdFe9GeGBz1TfCZ5X
+	 4lB14Wyw/9r1WORgRUmARoxV57m6Kywne+IszbkSGzBfeynOOcV0F1YSs3wcUOGzQww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQySQofe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yse2661w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4940B606A335;
-	Wed,  2 Dec 2026 09:59:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF82606A322;
+	Wed,  2 Dec 2026 09:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQySQofe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5E791F00932;
-	Wed,  2 Dec 2026 09:58:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yse2661w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5666D1F00936;
+	Wed,  2 Dec 2026 09:59:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205551;
-	bh=dnpQ8zSMU3H0VfVYgfPb6tYONdYU3BxYdzvURjuOHG4=;
+	s=k20260515; t=1796205565;
+	bh=SRLZP9qRKy0jpobpcWC4qFjGnaLcw2r8Je7k09m73XM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GQySQofeb3L+K/KFU9i3cQDwVm3RQS5/xnoQaVsn3rTh085MlBZGokUxBs9nIqDtK
-	 Q/LxVtIJ92dkevXxu7szqIosDvx1IR53BodL/hhEDr5oj7ujhiotB6O+4KFhCBKAV5
-	 9H5IG25VwoZN/T8SBE0EHY3ZykkHp5zLvHSR0bpzpdaGfDd191o61iLkQOieonYgs5
-	 5aFq9AW6b2przJ2jvJA/BOHWXDawoqNyFM5iBWjIkcaZ0/pJjbGJL/yknHKWTcODHx
-	 V+JymO/Z/Ztl84ruQAxV5RUIPJZzM2IxTv9PwqWB21KVhAgbYqtO1IgepudgBag+oE
-	 fn2A1wEoT2EgQ==
+	b=Yse2661wvbWz9RqJeJxG6tA+y9dg69kZRq7HXrViE3aIA7XrbTDXj2xUXR1j7XfQV
+	 3y8sD+GHW/qRFW3HD5eiOP4IsN73qwZtg0ZDiuN9Tyz+eW7Ob0ICKHUH/Avrk7/dTg
+	 QHXhmbea0YvqLzP01sHbx9vwFudyrJn3WulhRQ2//ctwe/ZlCD+Qo9JJXIW6ybPzKC
+	 nSraDT05ag8zyTlWRE6yEpjqxq6f9Wuy5Go2IHyEiskUbT8MfGcmPke4wCWOotCisi
+	 MuJ5wQJMy53EBQcTOPx7aSV1Q2cbOuG60W+JuiEbj3XPv/0V+4XptZbCqhFvuPLvpc
+	 7Cq9q4tCaCKcQ==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 18/23] swiotlb: Align shared IO TLB pools to the shared granule size
-Date: Wed,  2 Dec 2026 15:24:41 +0530
-Message-ID: <20261202095446.2029567-19-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 19/23] swiotlb: Use the common CoCo memory transition helpers
+Date: Wed,  2 Dec 2026 15:24:42 +0530
+Message-ID: <20261202095446.2029567-20-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -100,147 +100,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Align and size the early memblock pool to the common CoCo shared
-granule. Use the same rounded extent when the pool is transitioned and
-when it is released. Leave the slot count unchanged: any rounded tail
-belongs to the pool allocation but is not advertised as allocatable
-SWIOTLB space.
+Replace set_memory_decrypted() and set_memory_encrypted() calls for the
+default and dynamic pools with cc_make_shared() and cc_make_private().
+The common helpers validate the alignment and size of each transition.
 
-Round late and dynamic shared pool allocations to the sharing granule
-and prevent allocation retries from reducing them below that granule.
-Apply the same rounding when releasing their backing pages.
+If sharing a dynamic pool fails, retain the backing pages without
+attempting to make them private again. A failed transition can leave a
+partially shared range, and making already-private pages private again
+is not safe on every architecture.
 
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/swiotlb.c | 35 ++++++++++++++++++++++++++---------
- 1 file changed, 26 insertions(+), 9 deletions(-)
+ kernel/dma/swiotlb.c | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
 diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 786954bc5e6a..2421efb4436a 100644
+index 2421efb4436a..83bd825a9a67 100644
 --- a/kernel/dma/swiotlb.c
 +++ b/kernel/dma/swiotlb.c
-@@ -22,6 +22,7 @@
- 
- #include <linux/cache.h>
- #include <linux/cc_platform.h>
-+#include <linux/cc_shared.h>
- #include <linux/ctype.h>
- #include <linux/debugfs.h>
- #include <linux/dma-direct.h>
-@@ -368,7 +369,8 @@ void __init swiotlb_update_mem_attributes(void)
- 
- 	if (!mem->nslabs || mem->late_alloc)
- 		return;
--	bytes = PAGE_ALIGN(mem->nslabs << IO_TLB_SHIFT);
-+
-+	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
- 
+@@ -375,8 +375,7 @@ void __init swiotlb_update_mem_attributes(void)
  	if (io_tlb_default_mem.cc_shared) {
  		int ret;
-@@ -435,8 +437,8 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 		unsigned int flags,
- 		int (*remap)(void *tlb, unsigned long nslabs))
- {
--	size_t bytes = PAGE_ALIGN(nslabs << IO_TLB_SHIFT);
- 	void *tlb;
-+	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
  
- 	/*
- 	 * By default allocate the bounce buffer memory from low memory, but
-@@ -444,9 +446,9 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 	 * memory encryption.
- 	 */
- 	if (flags & SWIOTLB_ANY)
--		tlb = memblock_alloc(bytes, PAGE_SIZE);
-+		tlb = memblock_alloc(bytes, cc_shared_granule_size());
- 	else
--		tlb = memblock_alloc_low(bytes, PAGE_SIZE);
-+		tlb = memblock_alloc_low(bytes, cc_shared_granule_size());
+-		ret = set_memory_decrypted((unsigned long)mem->vaddr,
+-					   bytes >> PAGE_SHIFT);
++		ret = cc_make_shared(mem->vaddr, bytes);
+ 		if (ret) {
+ 			pr_warn("Failed to decrypt default memory pool, disabling it\n");
+ 			swiotlb_mark_pool_used(mem);
+@@ -635,8 +634,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 		goto error_slots;
  
- 	if (!tlb) {
- 		pr_warn("%s: Failed to allocate %zu bytes tlb structure\n",
-@@ -455,7 +457,7 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 	}
- 
- 	if (remap && remap(tlb, nslabs) < 0) {
--		memblock_free(tlb, PAGE_ALIGN(bytes));
-+		memblock_free(tlb, bytes);
- 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
- 		return NULL;
- 	}
-@@ -577,7 +579,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 		swiotlb_adjust_nareas(num_possible_cpus());
- 
- retry:
--	order = get_order(nslabs << IO_TLB_SHIFT);
-+	order = get_order(ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size()));
- 	nslabs = SLABS_PER_PAGE << order;
- 
- 	while ((SLABS_PER_PAGE << order) > IO_TLB_MIN_SLABS) {
-@@ -586,6 +588,9 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 		if (vstart)
- 			break;
- 		order--;
-+		if (order < get_order(cc_shared_granule_size()))
-+			break;
-+
- 		nslabs = SLABS_PER_PAGE << order;
- 		retried = true;
- 	}
-@@ -599,8 +604,13 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 		free_pages((unsigned long)vstart, order);
- 
- 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
--		if (nslabs < IO_TLB_MIN_SLABS)
-+		if (nslabs <= IO_TLB_MIN_SLABS)
- 			return rc;
-+
-+		/* Avoid infinite loop */
-+		if (WARN_ON(nslabs < (cc_shared_granule_size() >> IO_TLB_SHIFT)))
-+			return rc;
-+
- 		retried = true;
- 		goto retry;
- 	}
-@@ -677,7 +687,7 @@ void __init swiotlb_exit(void)
- 	io_tlb_default_mem.nslabs = 0;
- #endif
- 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
--	tbl_size = PAGE_ALIGN(mem->end - mem->start);
-+	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
+ 	if (io_tlb_default_mem.cc_shared) {
+-		rc = set_memory_decrypted((unsigned long)vstart,
+-					  (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
++		rc = cc_make_shared(vstart, nslabs << IO_TLB_SHIFT);
+ 		if (rc) {
+ 			leak_pages = true;
+ 			goto error_decrypt;
+@@ -691,7 +689,7 @@ void __init swiotlb_exit(void)
  	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
  
  	if (io_tlb_default_mem.cc_shared) {
-@@ -721,12 +731,16 @@ void __init swiotlb_exit(void)
- static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
- 		u64 phys_limit, unsigned long attrs)
- {
--	unsigned int order = get_order(bytes);
- 	bool cc_shared = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
-+	unsigned int order;
- 	struct page *page;
- 	phys_addr_t paddr;
- 	void *vaddr;
+-		if (set_memory_encrypted(tbl_vaddr, tbl_size >> PAGE_SHIFT))
++		if (cc_make_private((void *)tbl_vaddr, tbl_size))
+ 			leak_pages = true;
+ 	}
  
-+	if (cc_shared)
-+		bytes = ALIGN(bytes, cc_shared_granule_size());
-+
-+	order = get_order(bytes);
- 	page = alloc_pages(gfp, order);
- 	if (!page)
- 		return NULL;
-@@ -817,6 +831,9 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
- 	    dma_free_from_pool(NULL, vaddr, bytes))
- 		return;
+@@ -752,15 +750,11 @@ static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
+ 	}
  
-+	if (cc_shared)
-+		bytes = ALIGN(bytes, cc_shared_granule_size());
-+
+ 	vaddr = phys_to_virt(paddr);
+-	if (cc_shared && set_memory_decrypted((unsigned long)vaddr, PFN_UP(bytes)))
+-		goto error;
+-	return page;
++	if (cc_shared && cc_make_shared(vaddr, bytes))
++		/* leak pages on error */
++		return NULL;
+ 
+-error:
+-	/* Intentional leak if pages cannot be encrypted again. */
+-	if (cc_shared && !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
+-		__free_pages(page, order);
+-	return NULL;
++	return page;
+ }
+ 
+ /**
+@@ -836,7 +830,7 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
+ 
  	/* Intentional leak if pages cannot be encrypted again. */
  	if (!cc_shared ||
- 	    !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
+-	    !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
++	    !cc_make_private(vaddr, bytes))
+ 		__free_pages(virt_to_page(vaddr), get_order(bytes));
+ }
+ 
 -- 
 2.43.0
 
