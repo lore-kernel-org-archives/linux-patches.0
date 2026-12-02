@@ -1,69 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224012;
-	b=U5M1hHNpGDekjSB3nF0ZEViqxySwG8W+I7Mi/qI+Wes6LaiqydXoPoMuHu3NnvE45V12
-	 WloxvQzxkAkwQYIq84lkjzmocwUmHMnZVbH8Ia17bdTckeAE/cItYZMEk58MEGx14SStb
-	 peH2wfKhLNZP0JRgfDmg2Ln7+ye5rU+kaGIHRrbs58kl2j53Qp4UWZ0aWufU/pUVavXRT
-	 qSyvlhXrteNkiiUhZXqXb3hMoSIJBoCCy5/hraA/gGiAPABwbrMi0phbXzirmMGEzsaI+
-	 JDeQqqd7nhGVfEJ9dNgHjz3pv24lktn/uSV0HqNtryA4KqXA1vpLA70JPidZRXXuqvQ==
+	t=1796226942;
+	b=jKu3zyKVv2ROyiLs0Ge71B77NfemOkibcP3xDDj1nLZaII7bosk2sQifuZ6Lko9IiybG
+	 gdvz8NCpWW5oRGwXzx/QC/H+dVc75Ra6wHzgv+XrTQqdba5pK1j/Vi/7VU8Ci/wzPRjel
+	 ZIxjaFLCoO9sGsfFS8QFdG78CQ8rNhsgpk3YaN0cbJQWaL9HDYfXP6tpRBs15res25W/j
+	 lNb3oWb53m4+VIcoCVLsSr8blgro6AAxYBOPUOtQ43cm2dz6WRXKAWk53S2oGox3bKNKG
+	 bPjgQAlpjm5jDeJOsSAOsefjH/RY4pHSYNZ4uMZOPCWPPngMVvWt3BHsVyF8F8gmG3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224012;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
-	b=rBdVRnFuBS+ZX+lYzLSpN6vntjDfe+r0XM6jMgrybUqPvq5GctXLzX9zAZ6HEvmnivHf
-	 94Vwj85ITwRexFyRqnIGctmO3+0AtP76x7ItqAio0rZk9Iszav0TslxB9q8iM4KCfUD4O
-	 Y2CJ7xTMieooXxlKCToj4UwC1Go0TOrmPGVRgx2ZDatA/f62GRF4UFVgYO9YPe8/RY6uO
-	 gG5U0S/8SQ7kgiNkcWRYo4Yl9t4U+nQUEqWZc27ifAdXOiW2RWeliVvJ5s0J3asAGe83V
-	 bx9W6KRXfPtEqkK13rxQHDoPKBOkl4BDlKEoxqcstCSDnW/p72vdy8FCWan47MT2Wog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226942;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+	b=Pomo2JsxFGyj/tjDfBGjk0yAyapKn2tvCetd39jmgLjjvgoVWI02DuZ1fC+LSzuVAh6X
+	 qbixQAPYOYjroUvo+YSPbhELi9V6NVO3Hk9DmkhJ+APYWUk17UKmZ8WVKRcHW00s2OnQR
+	 j67DNL15QW8y/qL1BWjLRzcfH4Jm6ZY+BW6+wIK4lGH2NwiEs6YbG1+9NofRDzAwAgYRo
+	 MDTlOEdu4e0B2t31iwAuiavAVwGuHWpZPuSj6UEiqsmxQKrsbUq/ZzVF1PPaBu0+axKUY
+	 oIGopwDGKbYVKy9m2AEmeNHl81FKby8XDvdM2Boh4N4vwnCsrRFjw9u5khNlLY9rV6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQCNe7QH;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=IZYZ4jvK;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0191606A32A;
-	Wed,  2 Dec 2026 15:06:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0191606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA9C606A327
+	for <patches@lists.linux.dev>; Wed,  2 Dec 2026 15:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AA9C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQCNe7QH
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=IZYZ4jvK
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9212dac247aso129123216d6.1
+        for <patches@lists.linux.dev>; Wed, 02 Dec 2026 07:55:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796224012; x=1827760012;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
-  b=XQCNe7QHnyLeLcqJsTqannpSdQPFMmJzD6GHEIwfiakJjw4HrCINqUpR
-   AkrcIlsq8bQ7npAwaP30a8Di1cwnG/7UinBbZsVXSCkG9Q9ZzGWOpgEuK
-   yzw5sm16oaKDcs43PCmzRdy8dkhLoQT5dhLQ9aMjyka17iWsriv9mkCyb
-   ri28yESGaizjCSF/vmwFm0THD2DJkCPbd3yFzJYof8UP8aUDXOxSv2xRw
-   wSTaEyUXbTKURcDjjZvvhaSuxl/pKZEOECvug9LpXbS5f91UktrV6Ha8U
-   DG0SrU+ymKJ4mjxzCHTmFOmYOQzIoVcUo+NtpTHiaWEmaiiIWTRf1eocB
-   w==;
-X-CSE-ConnectionGUID: dg8jWNE6SxOuw6J9mfQhsA==
-X-CSE-MsgGUID: QESGaN7IRbyAueY/XnIF7w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5257160"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5257160"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:51 -0800
-X-CSE-ConnectionGUID: kEdWp1CAQTiOhwaqvrQCCQ==
-X-CSE-MsgGUID: VL7W0YKGQ5Olsdwi0eH2eA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="15302745"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:46 -0800
-Message-ID: <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
-Date: Wed, 2 Dec 2026 07:06:44 -0800
+        d=ziepe.ca; s=google; t=1796226940; x=1796831740; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+        b=IZYZ4jvKlsnGr3KGwBJzfl/IEv2IA7TxzwC76MOsH/Hwoys7i/pmxC6zkOtIeQuCnA
+         NW9x8aOlR0OTqY6sH+s6+z7WjrE2c7QSkOGGobCcloJkhWn9mNdAO3fZSDNXzMRWwPIL
+         mT9sPixvrQGa/M4q+Jw8ELjQMgVgUnNPSQSnmsgjjjp9zQmHB9csqk5YauLyCiBK8wBh
+         OGHi26DKpl0GBdbdLXKM0u4hTEGdK/1tC6/W2sMNj7E6ClCIxlvJNXLcwp5WOW/U4epi
+         7lGnh5BSNHqk9JCpNaDX9Fcn23kpKOo+z0KCC3IRcAhJAb2EaT8hYqI2waWmdLfP1Svr
+         DAiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226940; x=1796831740;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+        b=Mj0n5iZdc3YVB+0pI11p11uLrO/TA/J4hwyq3LHgpUOOYw/QnzVj+j0ZrS+8C34Flp
+         qGDQuR6IHlnOnWSHAF4q8ReDIZC0QEL1Y0gnSOUIhkincaXn9j3+E87ECtl3PTOhjKLb
+         0eqjyxdYb5Ycd3vazeHeRWWDCFF2IZML2eL8awy9BUJ0jFBgudBWG3PQshQcPZIEih6O
+         ZZ/ZZz1omN4EvfNTeDbZGdqTK8f4j4AUFFllmxuvw686vE55sxxaTBODXbwqamHyzRSC
+         B2X3u+8webYYjeIY3jGyAnsWbEPsNEPyi4DJw7MEPQ1gzq8KlOyDlkZNOnOwd/vyghMz
+         wyYA==
+X-Forwarded-Encrypted: i=1; AL+hErGuSNUkLhxgHjjCCpxSRZDsZzAG0USAbhWax+sFAauyNBGPL866QBAk7Hc+ul4jCPw5LqADrq1h@lists.linux.dev
+X-Gm-Message-State: APuU4Z9NaMCl6i1t2348/J82tu2BHq3Lnex+b8HRM8xmay8t2oU/Cpe8
+	Kv0BTWLIER+LVXHOQ7oijg0uJUN5Rn61fLneKrMJA3hqYB6ivbkYFA+JdammuEpRxJU=
+X-Gm-Gg: AZFdTZe+9C7M4q85yR2VUoMXXf1OLxCI4ApWafVLTOrIM7Hjfd6M+u7Td09/Pk9kECV
+	G7FRSAP+u5AtlxJYSvjwPgiV1M+oXOPJjc5oJuuHVGAih0bg60CQZOIu1fAhT1Fxparir4SEyTK
+	l0fwGZNFwJ6mSQjCfMI3LXTNqiSXAaT87D1RtpAlprKgzr7YzmccRnOng/y763nMI4HVPnxEJ04
+	ztT3GUjr/FenC3Jxlh/xyc0DmJXLaA/1KSUKXhjnLi4HgA+EK6kqc0WzkYQMCkyFq49Fi1PvF3E
+	P2VXjui2VkzD/RCyC93bYrEcdFEg7TFoLN0ewNPWl0lrYNRlHX22Kf210WnYKpCHMkUjixS5C3C
+	FRzs0LwwlNYwiHrP3LLmOxWpCh0MfT4ErOeWzbfPX9vPrgNiBc1X2paIJsXFTG/Y4WPvAgfK689
+	h0eFQ1xhbE5gWkJNgsH5TwBbtYkh+QXwW1WhKk6MbNVz8SuQOMU3sAoOyCGTQ599irsSlDpTcZO
+	n38JkZG1nckHpKeNTVfuBg8Vl+/XhlZjPc3yuf0j8XqpsAeFSns1xYwNdNcu9s3xpM2/PaqOb+A
+	CYvN
+X-Received: by 2002:a05:6214:3216:b0:921:1042:c47b with SMTP id 6a1803df08f44-9213496c230mr827666736d6.1.1796226939986;
+        Wed, 02 Dec 2026 07:55:39 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b456csm358415596d6.13.2026.12.02.07.55.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:55:39 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYmgE-00000003wPA-4BIW;
+	Wed, 02 Dec 2026 11:55:39 -0400
+Date: Wed, 2 Dec 2026 11:55:38 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev,
+	Dan Williams <dan.j.williams@intel.com>
+Subject: Re: [PATCH v1 01/10] PCI/TSM: Report active IDE streams per host
+ bridge
+Message-ID: <20261202155538.GB919023@ziepe.ca>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-2-aneesh.kumar@kernel.org>
+ <f377271d-353f-4c8e-94d5-98159a66ab28@amd.com>
+ <20261124024842.GB9566@ziepe.ca>
+ <yq5azeux9xxm.fsf@kernel.org>
+ <1266b093-68e6-4b0f-82c7-0ba624c84189@amd.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -73,99 +120,24 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator for
- host-shared memory
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1266b093-68e6-4b0f-82c7-0ba624c84189@amd.com>
 
-On 12/2/26 01:54, Aneesh Kumar K.V (Arm) wrote:
-> This series tightens the alignment requirements for buffers that are shared
-> between confidential-computing guests and the host, and adds a common
-> allocator for host-shared memory.
+On Wed, Dec 02, 2026 at 04:39:54PM +1100, Alexey Kardashevskiy wrote:
+> should be enough to get the picture of streams. I have a silly script for that:
+> 
+> https://github.com/AMDESE/linux-kvm/commit/d2f2e4780b427222003c9b6d4ec2772a53bef87e
+> 
+> So the sysfs is cure but not necessary and I'd think ctlv will
+> report some of that at some point later on. Thanks,
 
-Thanks for splitting things out. So, serious question here: Have you,
-Aneesh, the human, gone and looked through this series?
+Streams are a complicated thing overall, I don't know exactly what we
+will do eventually.
 
-Because, I suspect that you want me, Dave, the human to go through
-these.
+A chardev thing to manage them is a possibility I guess, but I don't
+have a good idea what it would look like right now.
 
-There's already quite an asymmetry between submitter bandwidth and
-reviewer bandwidth. If you're not looking at these, in detail, before
-they go out the door but you expect me to do so, I'm not sure wor that
-could possible work.
+Lets get through the basic spdm flows before we tackle more :(
+
+Jason
