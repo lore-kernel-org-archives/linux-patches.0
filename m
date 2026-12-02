@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205454;
-	b=jqcswVks0mm88IWOWDwzPJrjj0ccwWEd6hhZygZ34jw+ElHMw+6mUVEw+H9SpGubkYV2
-	 hZO6cJ0Tuovjl5MBrypwj4VDy4vNEBJ7n09eY+nBeiCjmWeUCetGhgDlJwmSycjisgFq5
-	 T4jT2acVgDrt3CCi2eDOZUv9hTuDAr60lrZWRFB62brDQqfNH8hYpYtmj8qcX92Toujxr
-	 CIo3J4EEe+t1MXkyVnAFxKr9gUJz0lnfIPxvHkuYioYuJYZ9nplgFuxJqOLdDj5Ah1HlM
-	 HVJbv4e8IrPeqlmmwl9H1tVlB4Gge8YG/SaJsE1im7qvGwv1gJX0WAxEXR8e0TQnewQ==
+	t=1796205469;
+	b=VfGveYi8d32QUE9soFMmPU/9cVQSb+UnzAmkvlRnidYU4lGu7+CKiwReEgAQvWSgdbzs
+	 U08JCQDsn8RTa+x2GLLPb+6oY/ak/LNpIYUL/5BYh6in4xFqY6gHHKqk8Q5QNHXRx+khQ
+	 tAequp4SC4oCE+aSiz1YPEYpq7hP7Vp9vLBfFxDLDiIf1CIGxo7zZnh34tkaeAN2CLf02
+	 UkSGScLdSeCPw7wgfuvVrFdmsXaeNWU3s6LNcSoj6Z1fjcpTQddZOOc3vzG7hIIfe2993
+	 PnG5lXWl+XyLQZSp3wMcf4xAr1wHsjdyKiYlh3wtD6fT8NE+z1IDxdogyXmtJlQKokQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205469;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6qpyhpyAkXc4t+C5mu2WbmZiL9+Ke6rEys9wm6pJcwA=;
-	b=Lq4zSQTggyBokVCfvhJ66X7/JTUrwpoIout3LR6JW4JxCsFoGk12xkRx+JqsF5HSWd6d
-	 8Oob+FdR4HtGWEs87Zpbx//vUjbgrktcDGziwo+Qikh/oVqbS3f0s7fKG03M/82qDhMza
-	 6HUkVVvkV5mChvOKw6R4oCxgo+JqVeeSDgaclHfzLJ5Gq57DyJ6GP9lc+z+ANSr7CZVPG
-	 gBYWeGvZNYhuEm+okJKwGJsTFQIRpxqXwhRd9iwuyC56E6y+LV+FFHlIum5S59KMdCTng
-	 p3vV9c53o8e+q8x8MfRQqHw77WQX6MtZYqprXlgg3JNyAPjlvlaE81rgcJNdp3DTaIA==
+	bh=2ghFFUhGi4LJtpOyiLentf64DCRMrHVc0FgBwcaEQyw=;
+	b=GF7UL3ogKjBmJfDi32qwVcCzGY6Lav+66DZ7dEDX/B2h0Ec+2Dk/9SYnjVVrNV6QmFuu
+	 p1Y1WCEfFi8BL4ck9pJ3l3tomWFr3w1x4jZd59/pdX7ZYCVcw1Q90Miwky6xSpTwH4M6w
+	 1r1BaktLRYW9Vytrbdrup1Om4+Kh2aBAv0mY9g5GaQokGxNBL095oHpL1GrgjRh8zbhgq
+	 +Lf5PKVhKHIuIlUqs/BlZ9I4fFqV8+WTwyYqRgr4BB50Ca7VK2QTQdnZ/l4Wte5yI1xfV
+	 7RB9aTCWaWwa4paFavIH9WCEAYySgoRhcrJx5yxlhgLS5a4B7fiQb5NGpvo8rfi96Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0C6ePCi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Amzt5TGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D5B606A31A;
-	Wed,  2 Dec 2026 09:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABB7606A31A;
+	Wed,  2 Dec 2026 09:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0C6ePCi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DAE31F000C1;
-	Wed,  2 Dec 2026 09:57:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Amzt5TGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E5E1F000C1;
+	Wed,  2 Dec 2026 09:57:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205453;
-	bh=6qpyhpyAkXc4t+C5mu2WbmZiL9+Ke6rEys9wm6pJcwA=;
+	s=k20260515; t=1796205468;
+	bh=2ghFFUhGi4LJtpOyiLentf64DCRMrHVc0FgBwcaEQyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c0C6ePCi6lyGnKYFLc66K/tHcF4ytKlAi/jdeoIumcEoKA5Q2yqdQ0Cvza/Qn9qqy
-	 /xnRq4+/MNrhYZGM1uWl1xoPhrvykUhr9EsYnyp1ItYYlYL2H9ID+KZIX07X0jiZe4
-	 FUL4Tmts+9iyEYVXOmhr1FO0hoVAAaSvzimblMmmrAu1gpcD8z7sjvuxyoj5oOiO80
-	 HfAq8EBEUFrKrZstjSabwNDUHUv0XJwm3uSDs8dlpkDuldZW5FVKYPLf1aW4h9aYM8
-	 FIgOBbZN/+MeJcVTtU1uiMoSc/yFclSl5tU01Q5j82Fr/XWPyjLQ52QOUlAdSDIBFo
-	 MX1ITeJsz/3sg==
+	b=Amzt5TGsdCXMcJZYVMxr5xCWgkdIyftb9ujncmNZDmIwTaKnpdkUgo/S0FKQG0fw0
+	 A/kfy7rRTVkeDH4OpCCsp4Kgb/g4RYoIX2P558z/78FmtXvYJBhAHFsjV5m5Igmfc2
+	 vsXwc7+0eig24xX0HlTQ1bAA2cNrNw78jjB48ja9gMEUP1eyFcYEcV7I29PyOoJb12
+	 MUuoU1nz6NurN7wlteQEO84cTIq+0XtdHlKzxS1F8J+CaB3Ce6sb1KlmT6Rvak0PP5
+	 CocT/FJrDqhvC4mhWyie36qbUsBPdXdRI53JZ5553XtjH1++SIYBJ0fJl0PcQyqTOE
+	 5pehNID3OqB0A==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 11/23] dma-direct: Avoid redundant clearing of shared allocations
-Date: Wed,  2 Dec 2026 15:24:34 +0530
-Message-ID: <20261202095446.2029567-12-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 12/23] mm: Avoid zeroing CoCo shared allocations twice
+Date: Wed,  2 Dec 2026 15:24:35 +0530
+Message-ID: <20261202095446.2029567-13-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -100,92 +100,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A successful decryption transition now clears the shared allocation.
-Avoid a second memset() on that path, while retaining explicit zeroing
-for allocations that do not undergo a transition.
+cc_make_shared() now clears memory as part of the private-to-shared
+transition. The subsequent memset() in alloc_cc_shared_node() therefore
+clears the same allocation again.
 
-Keep the explicit clear after remapping for potentially highmem buffers.
+Remove that memset() and leave __GFP_ZERO masked when memory encryption
+is active. When encryption is inactive, set __GFP_ZERO so the page
+allocator supplies zeroed memory.
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/direct.c | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ mm/cc_shared.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index 25e9a86835fd..4d05817d6245 100644
---- a/kernel/dma/direct.c
-+++ b/kernel/dma/direct.c
-@@ -229,7 +229,8 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 	if (force_dma_unencrypted(dev))
- 		attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
+diff --git a/mm/cc_shared.c b/mm/cc_shared.c
+index e60e2269adb6..7f114ea68ae4 100644
+--- a/mm/cc_shared.c
++++ b/mm/cc_shared.c
+@@ -120,6 +120,9 @@ int cc_make_private(void *addr, size_t size)
+  * allocation or free individual pages. Release the entire allocation with
+  * free_cc_shared().
+  *
++ * When memory encryption is active, making the allocation shared always
++ * zeroes it. Clear __GFP_ZERO before allocating to avoid zeroing it twice.
++ *
+  * Must be called from sleepable context.
+  * Return: The allocation's linear-map address, or NULL on failure.
+  */
+@@ -148,7 +151,10 @@ void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len)
+ 	 */
+ 	gfp &= ~(__GFP_HIGHMEM | __GFP_MOVABLE);
+ 	gfp |= __GFP_COMP;
+-	gfp &= ~__GFP_ZERO;
++	if (encrypted)
++		gfp &= ~__GFP_ZERO;
++	else
++		gfp |= __GFP_ZERO;
  
--	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED) {
-+	mark_mem_decrypt = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
-+	if (mark_mem_decrypt) {
- 		/*
- 		 * Unencrypted/shared DMA requires a linear-mapped buffer
- 		 * address to look up the PFN and set architecture-required PFN
-@@ -237,7 +238,6 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 		 * allocation.
- 		 */
- 		allow_highmem = false;
--		mark_mem_decrypt = true;
- 	}
- 
- 	size = PAGE_ALIGN(size);
-@@ -341,7 +341,9 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 		cpu_addr = page_address(page);
- 	}
- 
--	memset(cpu_addr, 0, size);
-+	/* Zero after remapping because the page may be in HighMem. */
-+	if (!mark_mem_decrypt)
-+		memset(cpu_addr, 0, size);
- 
- 	if (set_uncached) {
- 		void *uncached_cpu_addr;
-@@ -451,10 +453,13 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
- 	unsigned long attrs = 0;
- 	struct page *page;
- 	void *cpu_addr;
-+	bool mark_mem_decrypt;
- 
- 	if (force_dma_unencrypted(dev))
- 		attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
- 
-+	mark_mem_decrypt = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
-+
- 	if ((attrs & __DMA_ATTR_ALLOC_CC_SHARED) && dma_direct_use_pool(dev, gfp))
- 		return dma_direct_alloc_from_pool(dev, size, dma_handle,
- 						  &cpu_addr, gfp, attrs);
-@@ -465,6 +470,7 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
- 			return NULL;
- 
- 		cpu_addr = page_address(page);
-+		mark_mem_decrypt = false;
- 		goto setup_page;
- 	}
- 
-@@ -473,11 +479,14 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 	if (nid == NUMA_NO_NODE)
+ 		page = alloc_pages(gfp, order);
+@@ -171,7 +177,6 @@ void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len)
  		return NULL;
+ 	}
  
- 	cpu_addr = page_address(page);
--	if ((attrs & __DMA_ATTR_ALLOC_CC_SHARED) &&
--	    dma_set_decrypted(dev, cpu_addr, size))
--		goto out_leak_pages;
- setup_page:
--	memset(cpu_addr, 0, size);
-+	if (mark_mem_decrypt) {
-+		if (dma_set_decrypted(dev, cpu_addr, size))
-+			goto out_leak_pages;
-+	} else {
-+		memset(cpu_addr, 0, size);
-+	}
-+
- 	*dma_handle = phys_to_dma_direct(dev, page_to_phys(page),
- 					 attrs & __DMA_ATTR_ALLOC_CC_SHARED);
- 	return page;
+-	memset(addr, 0, size);
+ 	return addr;
+ }
+ EXPORT_SYMBOL_GPL(alloc_cc_shared_node);
 -- 
 2.43.0
 
