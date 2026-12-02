@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205400;
-	b=poKQmkxRQp6KE8e3pffasQ88qYZA+hGTDm69m3xL7Gv4Zmig7v28wkZI7HBJ7ABBaAPi
-	 lGHk2zF1Wbo3gpCfFOXRWTEvQEPKwbagoSvGtkTnjKQh9elsRR1o0KoQOjibz+fC25RRu
-	 gmhqP49ndQYb5IsNhR/Y8Epca/3fYCGFaVMTy3JCNktRsYPrJ/CRtQX2/r+oS1Yv9sT3Q
-	 V7gqnDuLlaOjoOT/L0JzIopwetv/OC+AFRsfu5nrqAU1iokzOyTMYxzdlv6Gi/rsGgB0R
-	 1nod/m6F7EB4F9dW0HxcQFl0JIDv+o5Mi24cBOc0ijAy6oT4YeeJfEFCKB5qsjFOk3w==
+	t=1796205412;
+	b=ly+6XRUFjXhc2hkocHbrnpIvQeShnLFkV8vxKV3wnbmtr7n7w9Zclsu6W11PXB3LvvV5
+	 C31qZckExcGQcYdbkwGCawEJdorMM48vpIyfNXtRMkWes1GRiRPv6VBBctt8AnpTDxY64
+	 w0WaUJe7sWxdU/9TcbotrcJT9LhNYCn9Sj3Z4M2aP3XuZU+xs9vIoipsdgKRiAUU0O0SJ
+	 qmQ8Vkw4Y+tGL0H7yQ7n/CA0Klg6+QqNuKPKzHI6XRXzeZkXrqqCuvy6k0GkebkcX1XGD
+	 tpne8rnDoSEoNfMJ5GyBFr1u4HAj1hcQ2i4h3ooMLHoTuGu/1yTGzz1UPlvNf1gZWlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205412;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UFtG7fruVku5t17JOPkBgjD6VuSRXekdSnWbQIh15j0=;
-	b=n/Y5oNkhMd0jW/Jbabpb1JneikWakHuRSW0vsPjejtATnw7asilspk5xOpzEdeizh65T
-	 Il1dEwtww43rep+H5pJCer/2NgZF7tCv9ZC78uIH21FdQvOHbXvWhj8hN8KouBWwUMhyl
-	 i2PA9QNIDW8SOovz6D5+vcVggfU60D0NTx2U+UVyenBVOHUk8cHSBVMG3iMpbfjndiW3d
-	 ue4CFrSZu/YY3fAYGA+5+y1YvoW4oik0A8k7E11eLHLqMoF5tO5iEIm8nuAbjrwzU8kqu
-	 6qj1QHkvAgAz200q8lJBR2v4pww5BEABoEP8q4LyrTWFCHqPoGhzaO2KffbVefM7V/A==
+	bh=huEssHtkFTTBYIhOPLmOb/3+lORTnB9fmBDuszd0SUA=;
+	b=hIKG3gQ9Hx0Kvo5I8pO0jt+fwQ7hJWyfdIa4wtvvYEF65ygAyktrcgAXmHe9eEpa7txk
+	 xP7svPDsPxm4UN6P0eqA5GX65tcwPblIf9rTwnpkhu2UbQjHpD8x1NHHKK+jXMqug/pS8
+	 J8oFBob9Y2fVED+kCsxrVyEhHP7p5fQO0L7AxeWuxD8Slh9Pk1cVJcAkSlgK2z6RXfZNt
+	 WcSHnu7Akm1W5gGZ3DSQkQpM7Je++eI/Vgec08tQPJP6TKiLPeQmaPDevPcWZCDEwILTg
+	 hCgcja1r4iy75cAtO9x6VcpLJc0mVdj21V1V8xv3Q8eSHTYovJGBbVsiZE0QYrdy0BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XttGUX0x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8i3ffnf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54829606A31A;
-	Wed,  2 Dec 2026 09:56:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F65606A327;
+	Wed,  2 Dec 2026 09:56:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XttGUX0x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658221F00932;
-	Wed,  2 Dec 2026 09:56:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8i3ffnf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81731F00899;
+	Wed,  2 Dec 2026 09:56:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205399;
-	bh=UFtG7fruVku5t17JOPkBgjD6VuSRXekdSnWbQIh15j0=;
+	s=k20260515; t=1796205412;
+	bh=huEssHtkFTTBYIhOPLmOb/3+lORTnB9fmBDuszd0SUA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XttGUX0xvdfYxrda1tH0CFxUQfMJgI7pKO2EdvRnttQoWvf/diQLq1Yaz4yBq5nY5
-	 fyZmZQ6AqLc976KvgHlJoQtoPc0RkHPXq/qPqJ1vMRMdrGan9lwXJEFDhmpVMO21P4
-	 99QDS6yLwNJdtO+094nNL8EpWnf5t2lsJ9ZM0F8tE38L/UuM2ZtMP5PvErT5T6UGKm
-	 U/YNRVf8r0mIvFn6V4KtAs2ObbrQj4xMBhzCpggME/8TeV7IqSmw5drR55VaGh8Iz3
-	 AeEzhNb8RzmSeGWFcKsKwDxAwX9ymhcGLQsE7DGY2AChF4Ax57NEWPWdWC5TN9k4Vj
-	 wfb3cIz938Ucg==
+	b=N8i3ffnfZBcsu+nBuYP/6/pxmlzoPeshePFtZBG/vZZ/Iw74JMFw/bCaZU2tFICQu
+	 zk9WL16LwqV01qyteVhcNcpISusY9ByKIiWcWckmqDQrXvqoQPn7JH4ugmYqIRllMF
+	 /BBEJUvp+Bcx3NF0dULXU7pA1sGiLGZZzYiuktO9fupQYbZFdIWIKKD8opeMQBtOts
+	 9HrQ5O31LZH1cqGsQXM1UskN6GZr3tKeKWgXJDpLc28PlvCE7gahLU6l18L3nvwbXs
+	 6puZ4izZdmWfsIfRjY1DxvtOVTZo9wQ4gFmE2Tpyrkum678HU+Ml48LgMTOnqqzuwi
+	 g/mGx0LxI+K3g==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 07/23] x86/mm: Clear memory after successful decryption transitions
-Date: Wed,  2 Dec 2026 15:24:30 +0530
-Message-ID: <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 08/23] mm: Document zeroing by set_memory_decrypted() and update the fallback
+Date: Wed,  2 Dec 2026 15:24:31 +0530
+Message-ID: <20261202095446.2029567-9-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -100,50 +100,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Clear the final mapping after __set_memory_enc_dec() succeeds.
-Conversion may change the contents, so zeroing must follow the
-successful transition. This applies to the common x86 wrapper, including
-when no encryption change is needed.
+The architecture implementations now clear memory during successful
+private-to-shared transitions. Make the no-encryption generic fallback
+clear the supplied range too.
 
-The VGA caller already uses set_memory_decrypted_nozero() and therefore
-does not acquire this new explicit clear. Leave existing caller clears
-in place until the subsequent cleanup patches.
-
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Andy Lutomirski <luto@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ include/linux/set_memory.h | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index 16f3f57f973b..bf4466ef1220 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+index 27c32fbabfec..43ab0d62b87e 100644
+--- a/include/linux/set_memory.h
++++ b/include/linux/set_memory.h
+@@ -5,6 +5,10 @@
+ #ifndef _LINUX_SET_MEMORY_H_
+ #define _LINUX_SET_MEMORY_H_
  
- int set_memory_decrypted(unsigned long addr, int numpages)
++#include <linux/string.h>
++
++#include <asm/page.h>
++
+ /**
+  * DOC: Kernel page table permissions
+  *
+@@ -21,7 +25,8 @@
+  *
+  * When an architecture does not implement these APIs they succeed without
+  * doing anything, so a return value of 0 does not mean that the permissions
+- * were actually changed.
++ * were actually changed. set_memory_decrypted() also clears the range,
++ * including when no encryption change is needed.
+  *
+  * Callers that depend on the permissions being applied must ensure that the
+  * architecture supports the required operation for the target addresses. The
+@@ -186,6 +191,7 @@ static inline int set_memory_encrypted(unsigned long addr, int numpages)
+ 
+ static inline int set_memory_decrypted(unsigned long addr, int numpages)
  {
--	return __set_memory_enc_dec(addr, numpages, false);
-+	int ret = __set_memory_enc_dec(addr, numpages, false);
-+
-+	/*
-+	 * Firmware may scrub pages with nonzero values during private-to-shared
-+	 * conversion. Clear the final shared mapping after the transition so
-+	 * that callers receive zeroed memory.
-+	 */
-+	if (!ret)
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-+
-+	return ret;
++	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(set_memory_decrypted);
- 
+ #endif /* CONFIG_ARCH_HAS_MEM_ENCRYPT */
 -- 
 2.43.0
 
