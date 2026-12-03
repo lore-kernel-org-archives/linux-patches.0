@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295701;
-	b=C7C5k/oJzWvxyX+zxH9vbsZVgEV5rpO0L4YkrB/d7KVgrj+aJDsyQLUVK7p+/V0V+Lv3
-	 CW5dviVzxydKeXk+PfZCXKekjy0ArY3Z4vHiXwzJkh3vQaWT7aKB2XZtVs2rVTxWA7xTI
-	 8ivIo+0gmNKhZ8Jis6Ie8a4JxLgxbtQr3/djDBiWeI+XUATJH0KuEJb9fYollQNfwLmO9
-	 rulMlB5L5ZxtOos5kj5PydhuVTjZAv0fNgi3WguWzaILRoiWUJ7EUTa4ifEjYqd4EUeXj
-	 vJjEaUk77e8s489PbcABIOJPbNnpf5VOGUdFIqRVcPhDLBtSclQKCaQPN4y2Toud0rQ==
+	t=1796303611;
+	b=YFq1NTLd67HV98Da1szI6J23g0xRio2VH7i5YEY/GQS2lwYQxF6AfyRateU8qeN5dDuw
+	 0hzZ/QFT3STiuAReyWfKcP9POatatuS0hYBjtO+wwaNAqFFp55alMWKVwpbEYHrSDvGJb
+	 tuGinHmWmwoXQFYydHYDC/qq2Nij6z5m1ss91XVlTT+jhEK+SJUNDVp7u1IH5W7koF/44
+	 9Cn1QeZjuz2zUdufJ+e6NsOTKChxcdhZoEiC62Ah1nvN+zNcfDlAz271tHM77WmOcA2ZB
+	 WolkRd5BlIbLK67eHj/laRYpri6QEZUlc8t96UTR4z0A7srrS35EtukDYh++jalM7xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295701;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3eSRRk2rRdaDMVZgfzH6e2gElghOyOfow/cn91gZPrg=;
-	b=YI+7IgX9z0NBETDnjB264M1yDx1g7b2xyop3E1ni0zcX7WcyA/G7uHvS3J57VE7Nkzx9
-	 RSLTRucFQxuC1wgVAU5nLLZNP3tuvXLZ3NQ6gAFi3mhXrEoT29qfjQegGabYFTbytj/F8
-	 xwqAJop7lpXEx+7/XHynnA4kELNWzFknAVnIsvnsUVwOiG5rHn3cR8Z6bLSyltz6FMyRW
-	 W53HP6VUY92Xkfn4HJQQdxhrY/i5A35E9t8WpfNpbvHwtKwe3KGf8hfKBrfylNGhcOlP6
-	 41iQG/GmIUo+AzyNYPER9u1irAjStQBqspFEdND0ljHfR3//iX6m6OtCJ5i1hKuRqRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303611;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
+	b=jBluq15gv4IOHCIEiXzI5dRXr2/0TkDnlBBBuVXFcpHxvumHPH3WImyhNE8ariohJuwN
+	 swVWnrHg/8YTfEs2N0BRkPauoPNUgtyPviDkgDBHJric1+MSzDqJ3a5lGnVydtFVLaMLm
+	 zezDqmVtyNNdxCN8ibrQSwo2CVvopT0BYcpRCrZHO3kZCG6o6JJLIYAYq5M+TWFnZ2w7M
+	 W8v+qMRUumI//8c8WxmQy3MvQlLEE7/3kLrtITlmxaiiMeg+y1WQLpfXkDQZAvP1cxYXB
+	 CpeUGL3P5lg3r/7SQ5jlLTDZ99SU5RgIOn1kNBydcitovtA64TXPZ5hYQP/xUgEaDiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxowhWcu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FOPuJOA2;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766D0606A322;
-	Thu,  3 Dec 2026 11:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85FC606A32C;
+	Thu,  3 Dec 2026 13:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85FC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxowhWcu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784FE1F00893;
-	Thu,  3 Dec 2026 11:01:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295701;
-	bh=3eSRRk2rRdaDMVZgfzH6e2gElghOyOfow/cn91gZPrg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IxowhWcuqSA7pWBLwiQi6ZWktudm1JtpYgRZzQ2VmaWURpMyuEzIqrmJZU0QEZ8eE
-	 22XGRxvAidpI4jNANXoeOaICUFOXJo/H8iJPiTSImdVPFZ2J0YkNikGUMfshrGA8iF
-	 iS1LinqTATQG7N4eUcaqU+ecAXxgSAH+8PczR/QTSxZt43spUcV0g7iohqnWMx/ut+
-	 oJtd0YsWm8XGpzNjF6OlpOOUDHQLbeXfQeAM+O0tDg363gAlHHv4jtfgwRa4SfhRkg
-	 bH9ogriqYP3TZ+ZYHPLdTqQJWO168Xdlk+1tcpSJM5a/EFj4GAkVNwzNnK2mt6nmf8
-	 gg7M/lEZM16TQ==
-Date: Thu, 3 Dec 2026 13:01:36 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 1/4] attestation: Start the new subsystem using
- tsm_report and mr
-Message-ID: <20261203110136.GP31440@unreal>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <1-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FOPuJOA2
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G;
+	Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796303607;
+	bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=FOPuJOA2ubCcICSb8mzurJdXV5UhWhtIpI/luSIA5bQ0AAY/4jPxfGa3H37FxIbRd
+	 lq068i8dtS6cZmEHRfffLeiZplyONIaw8vHXEdj0lRJ+yInMKOn0Hp6fgYC6AtjAFK
+	 1r6WgT4UTMzC1KjprmZ9kZmOJLyQKlcf9rSHJznc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322~twJ0S7rWL1909219092eucas1p1P;
+	Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203131322eusmtip289d153dc65ddb108a15136dfaa8a2cab~twJvagisF2363823638eusmtip2T;
+	Thu,  3 Dec 2026 13:13:21 +0000 (GMT)
+Message-ID: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 3 Dec 2026 14:13:21 +0100
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -71,73 +64,330 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas
+	<catalin.marinas@arm.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+	<christian.koenig@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
+	<joro@8bytes.org>, Marc Zyngier <maz@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, Steven Price <steven.price@arm.com>, Sumit Semwal
+	<sumit.semwal@linaro.org>, Suzuki K Poulose <suzuki.poulose@arm.com>, Will
+	Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>, Madhavan
+	Srinivasan <maddy@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+	<svens@linux.ibm.com>, Dave Hansen <dave.hansen@linux.intel.com>, Kiryl
+	Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo
+	Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Haiyang Zhang
+	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+	<decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>, Alexander Gordeev <agordeev@linux.ibm.com>, Gerald
+	Schaefer <gerald.schaefer@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org, dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	<CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+	<20261202095446.2029567-16-aneesh.kumar@kernel.org>
 
-On Mon, Nov 30, 2026 at 08:52:21PM -0400, Jason Gunthorpe wrote:
-> Create a basic starting point for drivers/attestation by moving the
-> tsm_report and tsm_mr core code into drivers/attestation and revising the
-> Documentation.
-> 
-> The attestation subsystem is intended to support drivers for all Roots of
-> Trust (ROTs), both local to the CPU and on-device ROTs accessed through
-> SPDM. A well-known example of a ROT is a Trusted Platform Module, though
-> many different specifications for much simpler ROTs now exist.
-> 
-> In general, a ROT is a HW device that securely holds a private key, can
-> generate signed evidence reflecting its current state, and often includes
-> a measurement register system to create a tamper-proof log signed by its
-> private key. Sophisticated ROTs may also provide functions like sealing.
-> 
-> ROTs have become a significant security technology in the server space.
-> They are used to ensure the supply chain has not been tampered with and
-> to confirm directly that devices are running the expected, untampered
-> firmware and software.
-> 
-> tsm_report and tsm_mr each implement half of a ROT. tsm_mr allows
-> manipulating the measurement registers that tsm_report produces signed
-> evidence over. As things are restructured there will be one driver for
-> the ROT, and the two uAPIs of report and mr will continue forward using
-> that single driver.
-> 
-> Ultimately the subsystem should encompass at least the following devices:
->  * A simplified TPM interface for quote and PCR extend
->  * AMD CC VM signed reports
->  * ARM CCA VM signed reports and REM measurement registers
->  * ARM FIRME bare metal signed reports
->  * Caliptra open source ROT
->  * Intel TDX CC VM signed reports and RTMR measurement registers
->  * SPDM protocol over PCIe DOE and other transports in bare metal
->  * "SPDM" evidence inside a CC guest using a TDISP device
-> 
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+> Confidential-computing shared DMA allocations require CMA backing memory
+> to be aligned to the architecture shared-memory granule. Passing explicit
+> alignment orders through the DMA allocation stack exposes this derived
+> constraint to callers and requires separate preferred and mandatory values.
+>
+> The DMA core already records whether an allocation needs shared backing in
+> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
+> entry points and derive the mandatory alignment there before calling CMA.
+> Preserve the existing alignment clamping for ordinary allocations, while
+> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
+> callers can fall back to the page allocator.
 
-<...>
+Do we really need to pass the information about required alignment to every
+low-level allocator? I think that all low-level allocator obey the common rule
+that the buffer is aligned to the nearest power-of-2 larger/equal to the
+requested size.
 
-> --- /dev/null
-> +++ b/drivers/attestation/Kconfig
-> @@ -0,0 +1,17 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
+IMHO it would be much easier to ensure that the caller simply aligns the
+requested buffer size to the shared-memory granule size?
+
+
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>  arch/arm/mm/dma-mapping.c   |  5 ++--
+>  drivers/iommu/dma-iommu.c   |  2 +-
+>  include/linux/dma-map-ops.h |  9 +++----
+>  kernel/dma/contiguous.c     | 47 ++++++++++++++++++++++++++++---------
+>  kernel/dma/direct.c         |  2 +-
+>  kernel/dma/ops_helpers.c    |  2 +-
+>  kernel/dma/pool.c           |  2 +-
+>  kernel/kexec_file.c         |  3 ++-
+>  8 files changed, 50 insertions(+), 22 deletions(-)
+>
+> diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
+> index fb2eb0ed7bb8..22888880b832 100644
+> --- a/arch/arm/mm/dma-mapping.c
+> +++ b/arch/arm/mm/dma-mapping.c
+> @@ -398,7 +398,8 @@ static void *__alloc_from_contiguous(struct device *dev, size_t size,
+>  	struct page *page;
+>  	void *ptr = NULL;
+>  
+> -	page = dma_alloc_from_contiguous(dev, count, order, gfp & __GFP_NOWARN);
+> +	page = dma_alloc_from_contiguous(dev, count, order, 0,
+> +					 gfp & __GFP_NOWARN);
+>  	if (!page)
+>  		return NULL;
+>  
+> @@ -866,7 +867,7 @@ static struct page **__iommu_alloc_buffer(struct device *dev, size_t size,
+>  		unsigned long order = get_order(size);
+>  		struct page *page;
+>  
+> -		page = dma_alloc_from_contiguous(dev, count, order,
+> +		page = dma_alloc_from_contiguous(dev, count, order, 0,
+>  						 gfp & __GFP_NOWARN);
+>  		if (!page)
+>  			goto error;
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..2d2781910740 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1646,7 +1646,7 @@ static void *iommu_dma_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page = NULL;
+>  	void *cpu_addr;
+>  
+> -	page = dma_alloc_contiguous(dev, alloc_size, gfp);
+> +	page = dma_alloc_contiguous(dev, alloc_size, gfp, 0);
+>  	if (!page) {
+>  		cpu_addr = alloc_pages_exact_nid(node, alloc_size, gfp);
+>  		if (!cpu_addr)
+> diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
+> index afaf2c12189b..7a83942a10f3 100644
+> --- a/include/linux/dma-map-ops.h
+> +++ b/include/linux/dma-map-ops.h
+> @@ -99,10 +99,11 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>  		phys_addr_t limit, struct cma **res_cma, bool fixed);
+>  
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int order, bool no_warn);
+> +		unsigned int order, unsigned long attrs, bool no_warn);
+>  bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  				 int count);
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp);
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs);
+>  void dma_free_contiguous(struct device *dev, struct page *page, size_t size);
+>  
+>  void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
+> @@ -125,7 +126,7 @@ static inline int dma_contiguous_reserve_area(phys_addr_t size,
+>  	return -ENOSYS;
+>  }
+>  static inline struct page *dma_alloc_from_contiguous(struct device *dev,
+> -		size_t count, unsigned int order, bool no_warn)
+> +		size_t count, unsigned int order, unsigned long attrs, bool no_warn)
+>  {
+>  	return NULL;
+>  }
+> @@ -136,7 +137,7 @@ static inline bool dma_release_from_contiguous(struct device *dev,
+>  }
+>  /* Use fallback alloc() and free() when CONFIG_DMA_CMA=n */
+>  static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> -		gfp_t gfp)
+> +		gfp_t gfp, unsigned long attrs)
+>  {
+>  	return NULL;
+>  }
+> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+> index 90937dc7c627..cb777c71ee38 100644
+> --- a/kernel/dma/contiguous.c
+> +++ b/kernel/dma/contiguous.c
+> @@ -39,6 +39,7 @@
+>  
+>  #include <asm/page.h>
+>  
+> +#include <linux/cc_shared.h>
+>  #include <linux/memblock.h>
+>  #include <linux/err.h>
+>  #include <linux/sizes.h>
+> @@ -357,19 +358,31 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>   * dma_alloc_from_contiguous() - allocate pages from contiguous area
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @count: Requested number of pages.
+> - * @align: Requested alignment of pages (in PAGE_SIZE order).
+> + * @align: Preferred alignment of pages (in PAGE_SIZE order).
+> + * @attrs: DMA allocation attributes.
+>   * @no_warn: Avoid printing message about failed allocation.
+>   *
+>   * This function allocates memory buffer for specified device. It uses
+>   * device specific contiguous memory area if available or the default
+>   * global one. Requires architecture specific dev_get_cma_area() helper
+>   * function.
+> + *
+> + * The preferred alignment is capped at CONFIG_CMA_ALIGNMENT. The internal
+> + * shared-allocation attribute requires at least the architecture shared
+> + * granule alignment and fails if that exceeds the CMA alignment limit.
+>   */
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int align, bool no_warn)
+> +		unsigned int align, unsigned long attrs, bool no_warn)
+>  {
+> -	if (align > CONFIG_CMA_ALIGNMENT)
+> -		align = CONFIG_CMA_ALIGNMENT;
+> +	unsigned int required_align = 0;
 > +
-> +menuconfig ATTESTATION
-> +	tristate "Attestation and root of trust devices"
-
-I wonder if you really want this subsystem to be built as module. Why
-not to declare as bool?
-
-Thanks
-
-> +	select CONFIGFS_FS
-> +	select CRYPTO_HASH_INFO
-> +	help
-> +	  Attestation and root of trust (RoT) devices include a range of
-> +	  hardware used in machine attestation. Typically, this hardware
-> +	  protects a private key and can generate signed evidence to report
-> +	  its state. A root of trust often has measurement registers used to
-> +	  create a tamper-proof log.
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
 > +
-> +	  The subsystem supports drivers for devices of this class and provides
-> +	  uAPIs to get the information out to userspace.
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
 > +
-> +	  If you are unsure, say N.
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  
+>  	return cma_alloc(dev_get_cma_area(dev), count, align, no_warn);
+>  }
+> @@ -390,10 +403,9 @@ bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  	return cma_release(dev_get_cma_area(dev), pages, count);
+>  }
+>  
+> -static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+> +static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp,
+> +				      unsigned int align)
+>  {
+> -	unsigned int align = min(get_order(size), CONFIG_CMA_ALIGNMENT);
+> -
+>  	return cma_alloc(cma, size >> PAGE_SHIFT, align, gfp & __GFP_NOWARN);
+>  }
+>  
+> @@ -402,6 +414,7 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @size:  Requested allocation size.
+>   * @gfp:   Allocation flags.
+> + * @attrs: DMA allocation attributes.
+>   *
+>   * tries to use device specific contiguous memory area if available, or it
+>   * tries to use per-numa cma, if the allocation fails, it will fallback to
+> @@ -412,8 +425,11 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * there is no need to waste CMA pages for that kind; it also helps reduce
+>   * fragmentations.
+>   */
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs)
+>  {
+> +	unsigned int required_align = 0;
+> +	unsigned int align = get_order(size);
+>  #ifdef CONFIG_DMA_NUMA_CMA
+>  	int nid = dev_to_node(dev);
+>  #endif
+> @@ -421,8 +437,17 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	/* CMA can be used only in the context which permits sleeping */
+>  	if (!gfpflags_allow_blocking(gfp))
+>  		return NULL;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  	if (dev->cma_area)
+> -		return cma_alloc_aligned(dev->cma_area, size, gfp);
+> +		return cma_alloc_aligned(dev->cma_area, size, gfp, align);
+> +
+>  	if (size <= PAGE_SIZE)
+>  		return NULL;
+>  
+> @@ -431,7 +456,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  		struct cma *cma = dma_contiguous_numa_area[nid];
+>  		struct page *page;
+>  		if (cma) {
+> -			page = cma_alloc_aligned(cma, size, gfp);
+> +			page = cma_alloc_aligned(cma, size, gfp, align);
+>  			if (page)
+>  				return page;
+>  		}
+> @@ -440,7 +465,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	if (!dma_contiguous_default_area)
+>  		return NULL;
+>  
+> -	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
+> +	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
+>  }
+>  
+>  /**
+> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+> index 4d05817d6245..77ada1f92ca6 100644
+> --- a/kernel/dma/direct.c
+> +++ b/kernel/dma/direct.c
+> @@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+>  	WARN_ON_ONCE(!PAGE_ALIGNED(size));
+>  
+>  	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (page) {
+>  		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
+>  		    (allow_highmem || !PageHighMem(page)))
+> diff --git a/kernel/dma/ops_helpers.c b/kernel/dma/ops_helpers.c
+> index 5cdf3f60cf47..11453e5ee0d3 100644
+> --- a/kernel/dma/ops_helpers.c
+> +++ b/kernel/dma/ops_helpers.c
+> @@ -66,7 +66,7 @@ struct page *dma_common_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page;
+>  	phys_addr_t phys;
+>  
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (!page) {
+>  		void *va = alloc_pages_exact_nid(dev_to_node(dev), size, gfp);
+>  
+> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+> index 5e8cf12e8222..088149b99103 100644
+> --- a/kernel/dma/pool.c
+> +++ b/kernel/dma/pool.c
+> @@ -99,7 +99,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>  		pool_size = 1 << (PAGE_SHIFT + order);
+>  		if (cma_in_zone(gfp))
+>  			page = dma_alloc_from_contiguous(NULL, 1 << order,
+> -							 order, false);
+> +							 order, 0, false);
+>  		if (!page)
+>  			page = alloc_pages(gfp | __GFP_NOWARN, order);
+>  	} while (!page && order-- > 0);
+> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+> index b668ce8d68ee..5bcba818f046 100644
+> --- a/kernel/kexec_file.c
+> +++ b/kernel/kexec_file.c
+> @@ -702,7 +702,8 @@ static int kexec_alloc_contig(struct kexec_buf *kbuf)
+>  	if (kbuf->image->type == KEXEC_TYPE_CRASH)
+>  		return -EPERM;
+>  
+> -	p = dma_alloc_from_contiguous(NULL, nr_pages, get_order(kbuf->buf_align), true);
+> +	p = dma_alloc_from_contiguous(NULL, nr_pages,
+> +				      get_order(kbuf->buf_align), 0, true);
+>  	if (!p)
+>  		return -ENOMEM;
+>  
+
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
