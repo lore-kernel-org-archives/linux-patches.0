@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282133;
-	b=jlQ2Yvul1/AGvIod1DSsWAByFP2Nq4UXtuYvPFAseNkzotwtxQr6PW72/HcBpgxOdDcL
-	 0SsJZf69pCSe7nvzZFJp4rrUuzyTXEaxwAw3P+iuCjM/42AOWN4Cyr72NtgPfMJDIGc9X
-	 wICWx2OTR7a2p5LvWAUX1BlhpPPQ6Mx+kn95Huy5kjulalSlWOzOmAulkr+WyY3IR3RzQ
-	 WF/c0W/jx655d3o5RkADmIFpp4Bro9tGcohQ/2357w578bxRTGlBIEzihyHQLuc7Ppt9M
-	 tEhB8b+mvJXFdK81Nyvk8fB/NwMh8WC43ATtUYCwU2f/cqvGVtlz7LHAbUP4rkE38rg==
+	t=1796285836;
+	b=fItJXiSdiKUuUP9vb+8LX34XozHSqT/vqLICDokvu2el6EMx0w8DeS6SnBIJfXjlChQK
+	 PobaAbN/PZ20wC6i4hEudEAfPSG4M/o4SB+cjR740xgd5NPcX8R8FTBbyxT1qUUqfN3cj
+	 be2K7c0kM3aZRUrZleKPLwmra8OoCzQbQRLXgLQ0DV/OLzN+NzzKFr4pvwVpAi5cfPlwn
+	 t/iEb0KOaHJQ6Pm8KhOoe8YjpdHtw2lxQEF6FZw4prCVYjmzY6hmoj/U0jLymCUZsoa9S
+	 p9PUWnUcDjNXMCxZmlDHiBzN9afLNJZmhTW58eFiATNESbBazheqoSqW20DVc8afZyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285836;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=fBzxVtXznoV5vEcynZXukC69DEl2Lp1TfDv8bs9/EFc=;
-	b=oljA6LlvE3j3/P9OfwlS677LLbpqmVPO6jKxnArymr1824r+1NiLUOlwFj2z8r7WK4uq
-	 Ovjjyq6AE8f7h6LF9p0gNEg3KtrmqG98RDA794Uy1g1ctLVWSsCkKzKIhzojCOM22EJh/
-	 A64dU3tVOT/CBI013QAWMOLZieywvfl0ZgDd39GdJilT5adXfufN1JRCEBATwN3SfRt9s
-	 qVybLdQiFCoXJ+wbk506byAzcqoVp+x22LzPDrsZHnb5OhwhbNVWiAIsKS4o2a4rBX9cT
-	 ZOhFQGSxQY4UWLOMf6bDRY+BkHKolGjBsViyZVnfvAaGSB1GC/lOxjDnIIrcSKIF6RQ==
+	bh=3wr9ncCLJbjppuFdP/F5Eze8NF5jQr02HmPgHDy7m1o=;
+	b=mkYDBYzvBNkC4dfvolxhCF9pwUKNjsVtJHj4hcexBX+ZtiUsFvrbkwlS0B7y5tKdZvYo
+	 GhBMdIyr5AvrCno54AyzUywHEm8e6lAHyTtZT+Ak+4csZsBwevHVonv8/Cf67NG7slGXf
+	 IE4qSB/ZXUfyqP7CNCC6A5Ziv4ZnhiUE5TyPQ4Sly3WcCP5N2hl08pvhMHpuNikf566IJ
+	 L4mZkiEB+0fpoAMzTK9QBz4j0F/kshJ5doebO/jL38+29E3pcL6p9qS5xld4f7vD5hgTs
+	 V8/fFSZtWdUyNAfCro5nUjSsji3TqqdcO5dNntiUJU0xS+9i3aR9JjZuBtfT4YPtkBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0SsAcX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VQaf/lL6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED9E606A332;
-	Thu,  3 Dec 2026 07:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BA6606A338;
+	Thu,  3 Dec 2026 08:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0SsAcX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8921F00893;
-	Thu,  3 Dec 2026 07:15:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQaf/lL6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 100991F00899;
+	Thu,  3 Dec 2026 08:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796282133;
-	bh=fBzxVtXznoV5vEcynZXukC69DEl2Lp1TfDv8bs9/EFc=;
+	s=k20260515; t=1796285836;
+	bh=3wr9ncCLJbjppuFdP/F5Eze8NF5jQr02HmPgHDy7m1o=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=FX0SsAcXQX6z65s9WvBOrRqoqV7TM+j1Q84dKfZ/4RSnn2hkFk60WYXDwRmyNToV/
-	 ByIBJn558rVLx6Zp9mVWVAfEFevOjH+Y5wlwpD4Do8K+otRQoiw+hqD0860k7Zb1am
-	 M9VoBM0nDYDmdUqyOBmI0ku+1Wc17KL0bsozh7NnqD+UQYqC4mALXNpAfXlWfcUM3W
-	 /XY71eUuHHgcXiH2GpiL/nReapi3e/xlZAD09oyufFG6MgZJF/45yelZ+ox7J3vwUW
-	 6xDHPDlmpXiaBQkzavfanK40/wrg97wT+YvWZcl8dUxb52fEx93Dqvnuqn7+kCtENQ
-	 ImqImKRlqxGIQ==
+	b=VQaf/lL6jADeyU/h6TiSQyoeTJ1OCZQYhmiaDoQ/Na1wp7q3h3mbi5kSHByayWXGC
+	 tStOfW4ntRSWIGJUIkdGnLO/HyquRJ8bdq90guKbQ0KVlHMOKzgdnqYI/kM6jgMXSu
+	 rFzI699xv3YwKVmJsW6Z/3XXnZrAHBfejGX4pWSTGxDQWW7LFk4cfc2WxtEge9vE/0
+	 HxeHPIr4RrsUp6zrf9EEgll/ZXT8gAPkdXE8j0xag/X8ezQwrDYIj52b5tFWv7lq/t
+	 JWArYLBuBNOQZoTVJIz2cv0bghrEkUC5uJKrYF2pG23HcGMtwbdp34hUf50y+raAb7
+	 RkgxjA0vJ0jkw==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: "Tian, Kevin" <kevin.tian@intel.com>,
@@ -74,14 +74,15 @@ Cc: Alex Williamson <alex@shazbot.org>,
 	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
 	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
 	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: RE: [PATCH v10 00/18] iommufd: TSM-backed virtual IOMMUs for
- confidential guests
-In-Reply-To: <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+	"patches@lists.linux.dev" <patches@lists.linux.dev>,
+	Lu Baolu <baolu.lu@linux.intel.com>
+Subject: RE: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl framework
+In-Reply-To: <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
 References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Date: Thu, 03 Dec 2026 12:45:15 +0530
-Message-ID: <yq5a4icu4yyk.fsf@kernel.org>
+ <20261125081121.379481-9-aneesh.kumar@kernel.org>
+ <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Date: Thu, 03 Dec 2026 13:47:03 +0530
+Message-ID: <yq5a1p7y4w3k.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -98,55 +99,36 @@ Content-Type: text/plain
 >> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 >> Sent: Wednesday, November 25, 2026 4:11 PM
 >> 
->> This series adds IOMMUFD and PCI/TSM infrastructure for assigning PCI
->> devices to confidential guests. A TEE Security Manager (TSM) can provide a
->> virtual IOMMU (vIOMMU), and an IOMMUFD vDEVICE object represents a
->> physical
->> device within that virtual IOMMU.
+>> Add IOMMU_VDEVICE_OP to execute operations on a vDEVICE using
+>> separate
+>> request and response buffers. Each operation defines its request and
+>> response formats, with response capacity checked before changing device
+>> state.
 >> 
->> The series adds a common framework for operations on vDEVICE objects and
->> updates lifetime management to keep the VM and device-security resources
->> available while those objects are in use.
+>> Look up the vDEVICE and check its supported_ops mask before dispatching
+>> an operation. Reject out-of-range operation numbers before testing the
+>> corresponding bit. Backends set the mask during vdevice_init().
 >> 
->> The Arm CCA backend is provided in a separate series, together with
->> operations for TEE Device Interface Security Protocol (TDISP) state changes
->> and access to cached device-attestation objects.
->> 
->> The full series, including the Arm CCA backend, is available at:
->> 
->>   https://git.gitlab.arm.com/linux-arm/linux-cca.git
->>   branch: cca/topics/7.4/cca-da-integration-v2
->> 
->> Notes:
->> * Codex was used to assist with commit message formatting and code
->>   rearrangement.
->> 
->> Changes from v9:
->> https://lore.kernel.org/all/20261116081935.85372-1-
->> aneesh.kumar@kernel.org
->> * Split the PCI/TSM get/put helpers from removal of the legacy bind/unbind
->>   interface.
->> * Split the TSM lookup/reference helpers from their IOMMUFD
->>   callers
->> * Replace allocated PCI/TSM contexts with get/put helpers that update the
->>   DSM user count on PF0. Remove unused context accessors and
->>   pci_tsm_is_configured().
->> * Add a tagged union for the physical IOMMU and TSM pointers in a
->> vIOMMU.
+>> This patch defines no operations. The default dispatch returns
+>> -EOPNOTSUPP; later patches can add operations independently.
 >> 
 >
-> I think this is respun too quickly. As Jason pointed out there are many dependencies
-> here, so it's still far from landing. It would be better to allow more time between
-> versions to ensure receiving as much feedback as possible from key stakeholders
->  (Jason, Alexey, etc.)
->
+> Given this is a tsm series, it'd be clearer to include related ops definition
+> (e.g. IOMMU_VDEVICE_OP_SET_TDISP_STATE) in this series instead of
+> leaving it to be dig out from your cca repo. 
 
-One reason for the quick respin was to accommodate feedback from related
-discussions in other threads. The last two patches and their locking
-will be simplified further based on:
 
-https://patch.msgid.link/20261123083337.2731019-9-aneesh.kumar@kernel.org
+The conclusion was that the required set of operations is still unclear.
+We initially had multiple operations to read or regenerate different
+SPDM objects. After switching to an attestation-based interface, the CCA
+series now has:
 
-So you can skip reviewing those patches for now.
+enum iommu_vdevice_ops {
+	IOMMU_VDEVICE_OP_SET_TDISP_STATE = 0,
+	IOMMU_VDEVICE_OP_GET_ATTESTATION_FD = 1,
+};
+
+This was not included in the series to keep the interface open until the
+TDX and TIO implementations help finalize the operations list.
 
 -aneesh
