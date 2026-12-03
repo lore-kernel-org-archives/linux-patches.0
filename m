@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285836;
-	b=fItJXiSdiKUuUP9vb+8LX34XozHSqT/vqLICDokvu2el6EMx0w8DeS6SnBIJfXjlChQK
-	 PobaAbN/PZ20wC6i4hEudEAfPSG4M/o4SB+cjR740xgd5NPcX8R8FTBbyxT1qUUqfN3cj
-	 be2K7c0kM3aZRUrZleKPLwmra8OoCzQbQRLXgLQ0DV/OLzN+NzzKFr4pvwVpAi5cfPlwn
-	 t/iEb0KOaHJQ6Pm8KhOoe8YjpdHtw2lxQEF6FZw4prCVYjmzY6hmoj/U0jLymCUZsoa9S
-	 p9PUWnUcDjNXMCxZmlDHiBzN9afLNJZmhTW58eFiATNESbBazheqoSqW20DVc8afZyg==
+	t=1796285970;
+	b=Nddn4cOcJLzMjvqQZlN4yNIlrQ01DjXta1xrg1JOPGU+wpDmBlXYJOEBvdrCQW95JflT
+	 yMKRL267hQPkfmiCemwF57pafLvnCdnxv7iT21MaRDM2OdwcfQBYL05URV/9dCnSIvsN0
+	 C5V40siFG2fK1uCs2KzcIua3GfIe0N6KaiYqNCexMCDXlI53g4CEyoDIZTHtpwrLchUCB
+	 lcMs+SjcpiuNxrydI0mMiZvcF5apnBwHYheCR6ctNDuCZU6yGPiq3euQLv0W4FlCcF60p
+	 OdxIVYQc8HLBDlnBgGz/lWYkxRyVFSPUOM07lC2diT8lvnP0TCfu0RA5OF44grEzmZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285970;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=3wr9ncCLJbjppuFdP/F5Eze8NF5jQr02HmPgHDy7m1o=;
-	b=mkYDBYzvBNkC4dfvolxhCF9pwUKNjsVtJHj4hcexBX+ZtiUsFvrbkwlS0B7y5tKdZvYo
-	 GhBMdIyr5AvrCno54AyzUywHEm8e6lAHyTtZT+Ak+4csZsBwevHVonv8/Cf67NG7slGXf
-	 IE4qSB/ZXUfyqP7CNCC6A5Ziv4ZnhiUE5TyPQ4Sly3WcCP5N2hl08pvhMHpuNikf566IJ
-	 L4mZkiEB+0fpoAMzTK9QBz4j0F/kshJ5doebO/jL38+29E3pcL6p9qS5xld4f7vD5hgTs
-	 V8/fFSZtWdUyNAfCro5nUjSsji3TqqdcO5dNntiUJU0xS+9i3aR9JjZuBtfT4YPtkBg==
+	bh=tZm9wCARE5TVtU4Icek2RrylHUHdNAHbRq/53eY9wm8=;
+	b=yNDk5fovEpI7tne0yWKRS9Klfyn0RP25voSQFYJ7XBn+QESXsJpEAJyLdyFXt2umxEuJ
+	 +qccqkMik/XeikC987NrOUldFikJMju2T0Cjjp57qJFmGPrRzrUmgH1GL3iNKiJ9r6V09
+	 bIiyovgSQxBTJe7SG42qw807RuLECGzu31h7oiNxxjlvBYlJyJE4WwAZWz8Og9Wr5Hfns
+	 D07cRl4J1Sk6VP9p7in6p7adWtMWsi/4T8q7e2/It0vdZUHHYccxJM6Syi8ci7j2I8Wbs
+	 uNy/BHXZ6iSAmjrxPIQpornZ8ZbeX7+XlLDSEmqoXiGwYE86fabODHzQGIL8oF1mcvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VQaf/lL6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IM/Ppc/m";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BA6606A338;
-	Thu,  3 Dec 2026 08:17:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCC3606A322;
+	Thu,  3 Dec 2026 08:19:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQaf/lL6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 100991F00899;
-	Thu,  3 Dec 2026 08:17:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IM/Ppc/m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768CD1F00893;
+	Thu,  3 Dec 2026 08:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796285836;
-	bh=3wr9ncCLJbjppuFdP/F5Eze8NF5jQr02HmPgHDy7m1o=;
+	s=k20260515; t=1796285970;
+	bh=tZm9wCARE5TVtU4Icek2RrylHUHdNAHbRq/53eY9wm8=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=VQaf/lL6jADeyU/h6TiSQyoeTJ1OCZQYhmiaDoQ/Na1wp7q3h3mbi5kSHByayWXGC
-	 tStOfW4ntRSWIGJUIkdGnLO/HyquRJ8bdq90guKbQ0KVlHMOKzgdnqYI/kM6jgMXSu
-	 rFzI699xv3YwKVmJsW6Z/3XXnZrAHBfejGX4pWSTGxDQWW7LFk4cfc2WxtEge9vE/0
-	 HxeHPIr4RrsUp6zrf9EEgll/ZXT8gAPkdXE8j0xag/X8ezQwrDYIj52b5tFWv7lq/t
-	 JWArYLBuBNOQZoTVJIz2cv0bghrEkUC5uJKrYF2pG23HcGMtwbdp34hUf50y+raAb7
-	 RkgxjA0vJ0jkw==
+	b=IM/Ppc/mf40bI+IOfjEveNJVOwfdwJgxgMixkQ6H9xuqEmm10ztd68t5WVKqmBOC5
+	 17MURS9kK981CGBUQDDr3SkF8j5FtU6yr7HcTS2EYNBCYEO7D93YgA13JPNdTlstKR
+	 PmbgCHRRi476qXCfZdfJbonmEu9178hq6eT6YEfcs25ucXNwAymKJ/KkYMUYnMbf6R
+	 X/xagMCyz16Jf+gnv2dwuk3ZBQOzFra0u3bTBJy3Bs3KKy5QAuW9/26Nt//L4xeWEB
+	 kP9mBWAoMDfw0Oyo8P3VGyQF6C5NxzqNHZq1xxBYltCHLB/5UnxQhSU7rnkWVvFW/W
+	 GZlPZmeR8g/uQ==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: "Tian, Kevin" <kevin.tian@intel.com>,
@@ -75,14 +75,16 @@ Cc: Alex Williamson <alex@shazbot.org>,
 	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
 	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
 	"patches@lists.linux.dev" <patches@lists.linux.dev>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: RE: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl framework
-In-Reply-To: <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: RE: [PATCH v10 09/18] PCI/TSM: Remove the legacy guest request
+ interface
+In-Reply-To: <SA2PR11MB4844593AA0FBB3F61577767F8C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
 References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-9-aneesh.kumar@kernel.org>
- <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
-Date: Thu, 03 Dec 2026 13:47:03 +0530
-Message-ID: <yq5a1p7y4w3k.fsf@kernel.org>
+ <20261125081121.379481-10-aneesh.kumar@kernel.org>
+ <SA2PR11MB4844593AA0FBB3F61577767F8C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Date: Thu, 03 Dec 2026 13:49:17 +0530
+Message-ID: <yq5ay0a63hfe.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -99,36 +101,17 @@ Content-Type: text/plain
 >> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 >> Sent: Wednesday, November 25, 2026 4:11 PM
 >> 
->> Add IOMMU_VDEVICE_OP to execute operations on a vDEVICE using
->> separate
->> request and response buffers. Each operation defines its request and
->> response formats, with response capacity checked before changing device
->> state.
+>> Guest TSM requests can now be dispatched through the IOMMUFD
+>> IOMMU_VDEVICE_OP ioctl. Remove the PCI-device-based guest request entry
+>> point, its scope enum and the corresponding PCI/TSM driver callback.
 >> 
->> Look up the vDEVICE and check its supported_ops mask before dispatching
->> an operation. Reject out-of-range operation numbers before testing the
->> corresponding bit. Backends set the mask during vdevice_init().
->> 
->> This patch defines no operations. The default dispatch returns
->> -EOPNOTSUPP; later patches can add operations independently.
 >> 
 >
-> Given this is a tsm series, it'd be clearer to include related ops definition
-> (e.g. IOMMU_VDEVICE_OP_SET_TDISP_STATE) in this series instead of
-> leaving it to be dig out from your cca repo. 
+> IMHO since the legacy interfaces (this and bind/unbind) has no user we should
+> simply remove them immediately from upstream kernel.
 
-
-The conclusion was that the required set of operations is still unclear.
-We initially had multiple operations to read or regenerate different
-SPDM objects. After switching to an attestation-based interface, the CCA
-series now has:
-
-enum iommu_vdevice_ops {
-	IOMMU_VDEVICE_OP_SET_TDISP_STATE = 0,
-	IOMMU_VDEVICE_OP_GET_ATTESTATION_FD = 1,
-};
-
-This was not included in the series to keep the interface open until the
-TDX and TIO implementations help finalize the operations list.
+Are you suggesting that I send this patch separately for immediate
+merging? I'm not sure there is enough urgency to justify that. Why not
+remove the legacy interfaces as part of merging this series?
 
 -aneesh
