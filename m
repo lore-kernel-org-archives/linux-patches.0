@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286385;
-	b=qeL3yYFgEqAYwX7Y+yv6ITqRodElMXnPP3sEtMGPFdTFCKwaNxvE0/pVg4G9cObNEXn+
-	 Ni3ErtNqw+s87RJoNCxRzJklBchciC0QeTQezz1cyiQprDC4qu6jGDaaw1QaCke7MFyb+
-	 b6AHNeT84VsUwZP0G+qXJH6b2j4toyYGB5BB0YMoDs5O/eLnmFYT3K7fg2RXycZy8+5lo
-	 l5W8VVJUQ46ttmGIgW8GcdMGTcbowtQYwN3q1jCjied0UDTvVhGxdthSMGclgHrBjpNaS
-	 udyPbURcb4Johp6+fFqgHc1gNnGtbmkZl9o1J639Tao9YTJH6OYYT4c2YYR+EMvgyrg==
+	t=1796286482;
+	b=Oazs13mqBCl239ObCs8ngXc/bthqTi6WmxQQ6b6ETBOpbXckUajNyQ5MU+bd/bWMr4AT
+	 gIClcgDuEGXEr3pafCEtN63+VukfWt2zZOcmKyEl19zPXdatfoGbZSplmwVmybNAuncJp
+	 hczg9TuggY18qRIw0b2U2Sj2BiMkszjs6iifGXprLofxvPkAZi8grLNt+s4XwHpBkWIjI
+	 VInKpg2eTjP+cCOv/K6wYNgq/YFN8PRdx1cgUfGtucDEwQDNBZZ1i6g+EALx8mZ1a2dj5
+	 veJD9AXdG8FIK/yLqDRDdSJthI7P3Zmnn4b/7gmTxOoEL4174m2V+sp8nOQta3b4d/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286482;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=HlyGyNJKsYzt77ijDMRz/kwXkq17OV//KU9JKEV8W4U=;
-	b=xfjSmukfYdXIQRle8ij1XymmUMfC1zECLnRSPGvMlBIgEJmM5mHowBBIsakjnlXedEa7
-	 PR3+sRY4OUKwKTBDe9vcujSjQg7OkYDynQYtNgoM2iaQRAFmz7tP6AsbtIv6Y2lTqVJIy
-	 QXj+DMnhpK80mztNMspc7ee5kZNVMc9DER8GBodmdzLcLL1rPzwgT/DgU7tD/oksUyxGJ
-	 X52p3ktVQ4xvBS4JOXQcKBhkIld7jxyVcSTOUbSG/WoEw7dyG6pFQsJOmD2WNQG9PotC3
-	 pcqEp89SwvRVvSj5Jrd4ROiHygn9h707tq0SCINav9FuyI0w4xAfpXN4GO06NzpSnPQ==
+	bh=2pzcTI+I2SCk1p9YyEQh8MKuiJr+7KGkgOmcrFr+vLc=;
+	b=GdkaIktwawODTXI3wnA+2XHS6m3jwU0SdPbFQhLl00yyyA2BObdaX6vLt62hNJUSEz3T
+	 hEGaI1OjpX/aza60hLBvE8l3Pg8zIMq5kC3Xl4FHfrSg2V4RzeColyX8k5gYsvmsLoljd
+	 ECYFtpKY7l3tmXNECZ68udojsGwx3/syMyV6zWsmmXry8/ft2L5KHFllo8ucNrs9jcu9K
+	 O2IaXnT8/T4AFc/AUv4pOKf4oNbOpLP1/G6jOxqM9lLAb1/qMxMiJfmxr8sFOCrcBB1zy
+	 yKQqjHy6x2knqr8LkDeTSyib7aOXil5o4IzZ2vVzW3qxPEY1KkwxvC0nZ+1KWOow53w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2mkEJud;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCo+kGol;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B473606A32C;
-	Thu,  3 Dec 2026 08:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467D4606A322;
+	Thu,  3 Dec 2026 08:28:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2mkEJud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DB91F00893;
-	Thu,  3 Dec 2026 08:26:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCo+kGol
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCF4E1F000C1;
+	Thu,  3 Dec 2026 08:27:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286385;
-	bh=HlyGyNJKsYzt77ijDMRz/kwXkq17OV//KU9JKEV8W4U=;
+	s=k20260515; t=1796286481;
+	bh=2pzcTI+I2SCk1p9YyEQh8MKuiJr+7KGkgOmcrFr+vLc=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=i2mkEJudguVFsMbSdHa+cUlDPhWLjoHQtROoMNfIlE4hPUfZJME5XaT9JBqd4R+88
-	 o10kOET4CQqlSGNJxiTx8bTcupLzpX8NM3yoPJB693NOZHfWEc0Z+xwqegWxEGO3NF
-	 ruwHPFqu2piE5a/iIjw/1btjDV9xjCPBUk2G3C4K8IfoSnG2tpnEqbBcaN1owybdtv
-	 fop6+m7J2jxKxsa/sVwLN5AP5RUCj4vMtR/q1adHOmPMcnfcyblZqAAH9yJk7xboWj
-	 d0k8XIl1hj/yGgohtwPb13V8a5O/v+o+R70mLsCKsCoxzPpH/dRrYyv0XOJxOMPtkO
-	 GEfWHXoC8BPzg==
+	b=TCo+kGol5UgiysPolJMuUMRbLry0OjVVAQuKXBMIM/ORonKGaGA121BNSH3Si2f77
+	 w0jEu6mHlZRJUEr2oLkZVgEjFdRaeDQSgbbGUgIzAlHrwRw3JgYHtMCl2hr+bniIuD
+	 utvM4z2LzKA089DOldsFBudR1Ld0trElq6LlneRs87dQWv6KVpuANioOfyHc23x4PM
+	 rOIiZ2TmFbMMn/8SSvkRddUQLUe48m5eL+NFrqc70O36+mWmajCbFtqTRKW4Jvg607
+	 wlhOCu9WNn3/yQtl0yZqYmvmJGIhJXhiPv4vyzKf2m7t5vPIiZTn3RMoeUfZjU6a/7
+	 IbWCZRmszbArQ==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: "Tian, Kevin" <kevin.tian@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
-Cc: Alex Williamson <alex@shazbot.org>,
+To: Baolu Lu <baolu.lu@linux.intel.com>, linux-coco@lists.linux.dev
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
 	Alexey Kardashevskiy <aik@amd.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
@@ -52,6 +51,7 @@ Cc: Alex Williamson <alex@shazbot.org>,
 	Joerg Roedel <joro@8bytes.org>,
 	Jonathan Cameron <jic23@kernel.org>,
 	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
 	Krishna Reddy <vdumpa@nvidia.com>,
 	Lukas Wunner <lukas@wunner.de>,
 	Nicolin Chen <nicolinc@nvidia.com>,
@@ -68,21 +68,18 @@ Cc: Alex Williamson <alex@shazbot.org>,
 	Ashish Kalra <ashish.kalra@amd.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: RE: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
- while in use
-In-Reply-To: <SA2PR11MB4844865AF97FF7F85B5F6D928C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v10 13/18] PCI/TSM: Add helpers to look up and reference
+ a device's TSM
+In-Reply-To: <ee5a19b8-a8c6-496d-9bba-16978a7b28c4@linux.intel.com>
 References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-11-aneesh.kumar@kernel.org>
- <SA2PR11MB4844865AF97FF7F85B5F6D928C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
-Date: Thu, 03 Dec 2026 13:56:14 +0530
-Message-ID: <yq5ase0e3h3t.fsf@kernel.org>
+ <20261125081121.379481-14-aneesh.kumar@kernel.org>
+ <ee5a19b8-a8c6-496d-9bba-16978a7b28c4@linux.intel.com>
+Date: Thu, 03 Dec 2026 13:57:49 +0530
+Message-ID: <yq5apkvi3h16.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -94,38 +91,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-"Tian, Kevin" <kevin.tian@intel.com> writes:
+Baolu Lu <baolu.lu@linux.intel.com> writes:
 
->> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> Sent: Wednesday, November 25, 2026 4:11 PM
+> On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+>> Add tsm_get_device() to find and reference the TSM attached to a device,
+>> using pci_tsm_get_device() for PCI devices. Resolve the PCI association
+>> under pci_tsm_rwsem and acquire TSM device and backend module
+>> references. Return NULL when no TSM is attached and an error if the
+>> module cannot be pinned.
 >> 
->> Add PCI TEE Security Manager (TSM) helpers that prevent PF0 disconnect
->> while a function is in use. Validate the function's TSM association and
->> increment PF0's dsm_context_users count on get. Find PF0 through the
->> same function and decrement the count on put. Reject disconnect with
->> -EBUSY until all users have released it.
->
-> 'context' is confusing here. what about 'link_users" as the real purpose
-> is to reject link disconnect when the count is positive?
->
-> then the related helpers can be renamed:
->
-> pci_tsm_context_get/put() -> pci_tsm_link_get/put()
->
-
-
-Sure, I'll update the names.
-
->
+>> Add tsm_put_device() to release the device reference before the module
+>> reference, since the final device put may call into the backend module.
 >> 
->> The caller must prevent removal of the function between get and put, for
->> example by keeping its VFIO device open. No per-call allocation is
->> needed.
+>> Set the AMD SEV TSM operations owner to THIS_MODULE so lookup pins the
+>> module implementing its callbacks.
+>> 
+>> Following patch lets IOMMUFD use vIOMMU operations implemented by the
+>> selected device's TSM. vIOMMU allocation must look up that TSM to find
+>> its operations. The vIOMMU keeps the TSM device and module references
+>> until it is destroyed, so the TSM allocation cannot be freed and its
+>> callback code cannot be unloaded while the vIOMMU can still call it.
+>> 
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>   drivers/crypto/ccp/sev-dev-tsm.c |  1 +
+>>   drivers/pci/tsm.c                | 19 +++++++++++++++++++
+>>   drivers/virt/coco/tsm-core.c     | 32 ++++++++++++++++++++++++++++++++
+>>   include/linux/pci-tsm.h          | 10 ++++++++++
+>>   include/linux/tsm.h              | 19 +++++++++++++++++++
+>>   5 files changed, 81 insertions(+)
+>> 
 >
-> closing the VFIO device doesn't remove the pci device.
+> [...]
+>
+>> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
+>> index bf09bb4546de..4f735c628ec3 100644
+>> --- a/drivers/virt/coco/tsm-core.c
+>> +++ b/drivers/virt/coco/tsm-core.c
+>> @@ -16,6 +16,38 @@ static const struct class tsm_class = {
+>>   };
+>>   static DEFINE_IDA(tsm_ida);
+>>   
+>> +/**
+>> + * tsm_get_device() - Pin the TSM attached to a device
+>> + * @dev: device whose TSM is to be pinned
+>> + *
+>> + * A successful lookup takes a TSM device reference and pins the backend
+>> + * module. Release both with tsm_put_device(). The TSM must remain registered
+>> + * while the module is pinned.
+>
+> How can a caller enforce "the TSM must remain registered while the
+> module is pinned"? This should be guaranteed by the TSM core, not a
+> requirement on the caller.
 >
 
-What I meant is that VFIO prevents the PCI function itself from being
-removed.
+The last patch implements that.
+
+>
+>> + * Return: NULL if no TSM is attached, an error if the module
+>> + * cannot be pinned, or the TSM device associated with the pinned backend.
+>
+> Nit: a blank line before "Return:".
+>
 
 -aneesh
