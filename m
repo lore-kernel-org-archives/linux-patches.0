@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285970;
-	b=Nddn4cOcJLzMjvqQZlN4yNIlrQ01DjXta1xrg1JOPGU+wpDmBlXYJOEBvdrCQW95JflT
-	 yMKRL267hQPkfmiCemwF57pafLvnCdnxv7iT21MaRDM2OdwcfQBYL05URV/9dCnSIvsN0
-	 C5V40siFG2fK1uCs2KzcIua3GfIe0N6KaiYqNCexMCDXlI53g4CEyoDIZTHtpwrLchUCB
-	 lcMs+SjcpiuNxrydI0mMiZvcF5apnBwHYheCR6ctNDuCZU6yGPiq3euQLv0W4FlCcF60p
-	 OdxIVYQc8HLBDlnBgGz/lWYkxRyVFSPUOM07lC2diT8lvnP0TCfu0RA5OF44grEzmZw==
+	t=1796286215;
+	b=06+Eg1d08PAB0E5FyoTS82FoYKX5gedtBlQ2AeOvOgUdgNfSBdt/XwCi3YZPqtVFKoys
+	 Au01rTwd996zaCk94kN0MlBvXcAXenFE6UaJ7mksHQ8bUqVOd7ozhZvLNxvMjOsZAcHRq
+	 qRnl0/izmT/LsPnvNskS2h+3O54CvZBRkew8jugsqCE7IY5k/waebZuBbPnsrDsgqCCf7
+	 Pz/QMZQHNam/rkNvxcpuT7q2mlw0QqB1+TQF3LhJubQsMaT/BnaS7mrq2cXX9RMhkW//v
+	 3wbrR6Iy6E2QAbI4Joz9Pozb8k/6hsgiBvQ4yHRiMXdXgbWWs4M8bMGaXzlK6elXM9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286215;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=tZm9wCARE5TVtU4Icek2RrylHUHdNAHbRq/53eY9wm8=;
-	b=yNDk5fovEpI7tne0yWKRS9Klfyn0RP25voSQFYJ7XBn+QESXsJpEAJyLdyFXt2umxEuJ
-	 +qccqkMik/XeikC987NrOUldFikJMju2T0Cjjp57qJFmGPrRzrUmgH1GL3iNKiJ9r6V09
-	 bIiyovgSQxBTJe7SG42qw807RuLECGzu31h7oiNxxjlvBYlJyJE4WwAZWz8Og9Wr5Hfns
-	 D07cRl4J1Sk6VP9p7in6p7adWtMWsi/4T8q7e2/It0vdZUHHYccxJM6Syi8ci7j2I8Wbs
-	 uNy/BHXZ6iSAmjrxPIQpornZ8ZbeX7+XlLDSEmqoXiGwYE86fabODHzQGIL8oF1mcvA==
+	bh=9UDDopUcjrIQP/BRDKeLFMYpEXO7XKZ5vBgNx0zWF0E=;
+	b=nIiv3j0w01pHM0D3IgIQa07CCLO+FzfkTEtK9N7B1QJovu8dA5l88GJJI8iSwMyu9n8P
+	 mAFFtaCI3uAQe+WLMkCuEVea7PDL4mmKTvUP5hrE3CgWQNoeZD2pxU78pTKo5A718VVcv
+	 pzgdWFlCiQepRJL0yP5LlpjlyLTJ2VUowvb3ANNcx7jhzs+qkbcAo6W/AhtalEQStFsSE
+	 SnoVWkUpuzmlrXPjB4P25kj4wZ6GV/OnpslLGaK20Me0KAeILNTdLSNTZa/XD9pUA32M5
+	 FF9KNRk9b7u9PJNSNp13EbfMBKexRFpJ2EnQP49+Yx+ZTUOHhUQ9Nsu6aTBbWvhzSEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IM/Ppc/m";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi+mPEzI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCC3606A322;
-	Thu,  3 Dec 2026 08:19:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFFC606A32C;
+	Thu,  3 Dec 2026 08:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IM/Ppc/m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768CD1F00893;
-	Thu,  3 Dec 2026 08:19:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi+mPEzI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76C541F000C1;
+	Thu,  3 Dec 2026 08:23:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796285970;
-	bh=tZm9wCARE5TVtU4Icek2RrylHUHdNAHbRq/53eY9wm8=;
+	s=k20260515; t=1796286215;
+	bh=9UDDopUcjrIQP/BRDKeLFMYpEXO7XKZ5vBgNx0zWF0E=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=IM/Ppc/mf40bI+IOfjEveNJVOwfdwJgxgMixkQ6H9xuqEmm10ztd68t5WVKqmBOC5
-	 17MURS9kK981CGBUQDDr3SkF8j5FtU6yr7HcTS2EYNBCYEO7D93YgA13JPNdTlstKR
-	 PmbgCHRRi476qXCfZdfJbonmEu9178hq6eT6YEfcs25ucXNwAymKJ/KkYMUYnMbf6R
-	 X/xagMCyz16Jf+gnv2dwuk3ZBQOzFra0u3bTBJy3Bs3KKy5QAuW9/26Nt//L4xeWEB
-	 kP9mBWAoMDfw0Oyo8P3VGyQF6C5NxzqNHZq1xxBYltCHLB/5UnxQhSU7rnkWVvFW/W
-	 GZlPZmeR8g/uQ==
+	b=Gi+mPEzIz68GekDiXij96c+mVNK1TEIS+3ATkqnxkhLoa6GiRtfYTLFcFTiGZsKyb
+	 EPTvCDGWbUBOt5Yy3b3OReYbChZiMzdlpsTplH+9IJ6tZK060O9wvU7Mh9QeDOERVr
+	 NDSckjdAL2KLiH5xCVkePBpKT46QFAPB8Kh3mzkgTOJe4lDNodJTXoL+/PyjrakZDY
+	 BlsCruTTWFG4xlZhwHhfRKvvZU9NZASANtsEVo1SD9Tzvub9VS0gwjMFlocHUN2WQw
+	 2aYjUGY3u2CfMDcqp5L46vdewcxwNZ8aySQV045PF+PdOFQvi8l99SxVFEWlbGf5F2
+	 H0sKZmtXLEo5g==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: "Tian, Kevin" <kevin.tian@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
-Cc: Alex Williamson <alex@shazbot.org>,
+To: Baolu Lu <baolu.lu@linux.intel.com>, linux-coco@lists.linux.dev
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
 	Alexey Kardashevskiy <aik@amd.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
@@ -52,6 +51,7 @@ Cc: Alex Williamson <alex@shazbot.org>,
 	Joerg Roedel <joro@8bytes.org>,
 	Jonathan Cameron <jic23@kernel.org>,
 	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
 	Krishna Reddy <vdumpa@nvidia.com>,
 	Lukas Wunner <lukas@wunner.de>,
 	Nicolin Chen <nicolinc@nvidia.com>,
@@ -68,23 +68,18 @@ Cc: Alex Williamson <alex@shazbot.org>,
 	Ashish Kalra <ashish.kalra@amd.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: RE: [PATCH v10 09/18] PCI/TSM: Remove the legacy guest request
- interface
-In-Reply-To: <SA2PR11MB4844593AA0FBB3F61577767F8C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
+ while in use
+In-Reply-To: <a2173358-0a3f-4327-9dfb-89caeaf08440@linux.intel.com>
 References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-10-aneesh.kumar@kernel.org>
- <SA2PR11MB4844593AA0FBB3F61577767F8C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
-Date: Thu, 03 Dec 2026 13:49:17 +0530
-Message-ID: <yq5ay0a63hfe.fsf@kernel.org>
+ <20261125081121.379481-11-aneesh.kumar@kernel.org>
+ <a2173358-0a3f-4327-9dfb-89caeaf08440@linux.intel.com>
+Date: Thu, 03 Dec 2026 13:53:22 +0530
+Message-ID: <yq5av75a3h8l.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -96,22 +91,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-"Tian, Kevin" <kevin.tian@intel.com> writes:
+Baolu Lu <baolu.lu@linux.intel.com> writes:
 
->> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> Sent: Wednesday, November 25, 2026 4:11 PM
+> On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+>> Add PCI TEE Security Manager (TSM) helpers that prevent PF0 disconnect
+>> while a function is in use. Validate the function's TSM association and
+>> increment PF0's dsm_context_users count on get. Find PF0 through the
+>> same function and decrement the count on put. Reject disconnect with
+>> -EBUSY until all users have released it.
 >> 
->> Guest TSM requests can now be dispatched through the IOMMUFD
->> IOMMU_VDEVICE_OP ioctl. Remove the PCI-device-based guest request entry
->> point, its scope enum and the corresponding PCI/TSM driver callback.
+>> The caller must prevent removal of the function between get and put, for
+>> example by keeping its VFIO device open. No per-call allocation is
+>> needed.
 >> 
+>> Cc: Bjorn Helgaas <bhelgaas@google.com>
+>> Cc: linux-pci@vger.kernel.org
+>> Cc: Alexey Kardashevskiy <aik@amd.com>
+>> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+>> Cc: Lukas Wunner <lukas@wunner.de>
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>   Documentation/ABI/testing/sysfs-bus-pci |  1 +
+>>   drivers/pci/tsm.c                       | 79 ++++++++++++++++++++++---
+>>   include/linux/pci-tsm.h                 | 14 +++++
+>>   3 files changed, 85 insertions(+), 9 deletions(-)
 >> 
+>> diff --git a/Documentation/ABI/testing/sysfs-bus-pci b/Documentation/ABI/testing/sysfs-bus-pci
+>> index be9126e56894..2906257eb610 100644
+>> --- a/Documentation/ABI/testing/sysfs-bus-pci
+>> +++ b/Documentation/ABI/testing/sysfs-bus-pci
+>> @@ -660,6 +660,7 @@ Contact:	linux-coco@lists.linux.dev
+>>   Description:
+>>   		(WO) Write the name of the TSM device that was specified
+>>   		to 'connect' to teardown the connection.
+>> +		The write fails with EBUSY if the TSM is in use.
 >
-> IMHO since the legacy interfaces (this and bind/unbind) has no user we should
-> simply remove them immediately from upstream kernel.
+> "In use" is vague for an ABI document. Something like "while any
+> function managed by this DSM is assigned to a TVM" would tell userspace
+> what to undo before retrying.
+>
 
-Are you suggesting that I send this patch separately for immediate
-merging? I'm not sure there is enough urgency to justify that. Why not
-remove the legacy interfaces as part of merging this series?
+Sure, I'll update the ABI documentation.
+
+>
+>>   
+>>   What:		/sys/bus/pci/devices/.../tsm/dsm
+>>   Contact:	linux-coco@lists.linux.dev
+>> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
+>> index 1423c64dc9c8..73f16a9a78ef 100644
+>> --- a/drivers/pci/tsm.c
+>> +++ b/drivers/pci/tsm.c
+>> @@ -292,6 +292,51 @@ static int remove_fn(struct pci_dev *pdev, void *data)
+
+ [ ... 109 lines skipped ... ] 
+
+>>   
+>> -	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev))
+>> -		pci_tsm_disconnect(pdev);
+>> -	else
+>> +	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev)) {
+>> +		if (pci_tsm_disconnect(pdev))
+>> +			pci_warn(pdev, "TSM connection is still in use\n");
+>
+> This will cause leaks and use-after-free. A warning is not a good
+> solution for such BUSY case in a cannot-fail path.
+>
+
+The full series makes both the destroy and disconnect paths wait,
+similar to how VFIO makes PCI device destruction wait. The final two
+patches implement this.
+
+>
+>> +	} else {
+>>   		pci_tsm_fn_exit(pdev);
+>> +	}
+>>   }
+>>   
 
 -aneesh
