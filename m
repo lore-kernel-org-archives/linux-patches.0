@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384359;
-	b=fGG7dbBOwD18pPMRfM+DiobVhnoofRUhHPIVAa9OIMDnx/7oGQMGcpw84UnZmFYgANid
-	 LeV/Stvrxlb39DxvdhQtTmM21Y0PEnR6JfuPinOLE4FsD3LQWlVy9knKGX7h2aUI3oXq6
-	 iC2Bp47oSUzuXd9uuq1sAe0NfIswJCrf6H1a2bwkPVBGoLogLITAJlJAA089o0nbXTMnY
-	 b4rQwC8wwh0XML7ZFIixwC6Z2fCM5LmsSuelbTG1Bydoqs2cl5fOzbKQsu7bejpxZwt5p
-	 syKdmRiBqhCjPeHmQL8y7PHCWjC+gqxhxFvmcM++SpEV1x8DVvfMT1Ig0vdp0oOGzrw==
+	t=1796384363;
+	b=11WhcRRiCtvz1A3VlU5lWlKznQ+WbeMwCeZWyyoprHskq+HI5Sg2Qwqfeoaxn9YBh1Xe
+	 2XrBTrpo/QfI+fSxwuVPFZcbwfW8RNEIkHJBgV5TEmBZMAwd9BZaTq0VsRDz83RFsf2GI
+	 4fPI3H0S4RLTkgYVVUJXlatLYzKMYxiiLHAoTlZSNhvV9dk4jn/oyapRbI3n9L+ERF3Qe
+	 8Lv5gpD/6armHV0LQZ7cjYTReMm/n/XFcDfy4209xWbctT2a8zwRk+p3A2Wk5L0aIYZMj
+	 3NlMRXwjT/ttNKvbNLGAVjlv9WJkduOK9GPPxNyFU8udAyi8WW2Ehx8eU8SVsRvlc9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384363;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EGqqDWhhxremtam/27ZBAJGcflk6tOm53qwuiH9d+XY=;
-	b=xh1IYj3NQh0vY+NMtNMhu5oxtJchFoXGXiixqwM43qpHzXQrf7x/6ALYbUJB03kb8vyE
-	 1iRf3lHWb7pIMRZNOChEhEo8U/vHw6R6mPGCBN1pTM7tyilyGZgQZMBhLLtmrzPFckH7C
-	 nG00NPKrXB4LtuRdP3sZwREV1z14/8TZbGIA+rge6+JtPcYhCVEsfxt+zeX1tKtKwg/+J
-	 EQO1V8Lj1EGcIzudcqh6GK4aXw6K/a4tJG9akL/14yK7i41FFfOGv9NlxtRge0UZOJc0+
-	 pU+O1GSNoi2xIeCjJUzCqNARZb1pV8Fqh5AYrjUs3LDQOVkDKruIgLt7dq+zuPuqV2w==
+	bh=EL6HwUno0XkW0mx6FfA2ZIfhB3zxieOv4piqJha+UUo=;
+	b=a9euK31uN4fWpEotefR6LQBGGnx1ULaGtVhEutT6BNNugW+LZtqHArYSz+rWfVx2WpN+
+	 ig3EtDn66He22KZxkvl6y6E78EATx36Sd/N8HG89cMcJzLc0aVakBxvyZ7HRZjm4aoSgQ
+	 56T3mNXuDGmFeMf8FbJG4TEhpPGv5N/5ARQlD2aw3gE3kUlnSJJiTQ2GGm7ILXRUETKV+
+	 RdKceXHxM9YATm5EVgANhCyoMzaccljMvvexEgYZswOKbeb64sqI681kb2HY+/28QlKwX
+	 kFF0H0tzCaEx4qpY2zgH2oKfLoCDr3l6nBwNxkA3eJrK9jw79us2DQPDDz9ZFZdcFmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oL7YQ4uO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQxPxbMP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E43606A699;
-	Fri,  4 Dec 2026 11:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F4A606A68E;
+	Fri,  4 Dec 2026 11:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oL7YQ4uO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B62F1F00937;
-	Fri,  4 Dec 2026 11:39:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQxPxbMP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C22451F00933;
+	Fri,  4 Dec 2026 11:39:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384358;
-	bh=EGqqDWhhxremtam/27ZBAJGcflk6tOm53qwuiH9d+XY=;
+	s=korg; t=1796384363;
+	bh=EL6HwUno0XkW0mx6FfA2ZIfhB3zxieOv4piqJha+UUo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oL7YQ4uOZR1bcUWJ/LGqT4G6NHmdbMh42hmttFJwQ15lwnUh1gNPjNoaxxRnXPZFJ
-	 SlWC1V18xl/hlSAGsNo2uMqNu5lVpszb4Ws6WY89OGDKSicpWOcLQU1eRIlXAs9L1f
-	 lkZu9BIiB+pQ2S89cUZm9ouVNzRS8cprfo8nhAoA=
+	b=tQxPxbMP16DmA587KMJ4Gs8E7iCTM0SolSKWuTu4e+0JFHHEHypkh+j/ALacvytqJ
+	 uMSLWe4lLz1XvClQEFJP1WEeFOow3K+88MUYWcy3R+5cAobvuTce/JyhovHqYeBFjo
+	 /NSVG7h0hm1MXHGONhui+4U5KDMqB4eDx+VCoACg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Catherine L <catherine.l@intel.com>,
-	Kiran K <kiran.k@intel.com>,
+	Kevin Dewald <kevin@simpleble.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0118/1167] Bluetooth: btintel: fix buffer over-read in fw payload
-Date: Fri,  4 Dec 2026 18:52:25 +0900
-Message-ID: <20261204100705.165844558@linuxfoundation.org>
+Subject: [PATCH 6.6 0119/1167] Bluetooth: hci_event: Clear explicit connect state on LE connection
+Date: Fri,  4 Dec 2026 18:52:26 +0900
+Message-ID: <20261204100705.192416295@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,67 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Catherine L <catherine.l@intel.com>
+From: Kevin Dewald <kevin@simpleble.org>
 
-[ Upstream commit f92b7bca985205082c86140d0bd7c86c5be00efc ]
+[ Upstream commit f5cd268af1c6f87fb3847e98274e22b8c6324aa4 ]
 
-The firmware decoder cast fw_ptr + frag_len to struct
-hci_command_hdr and read cmd->plen before confirming the
-header and payload still fit in the remaining firmware
-buffer.
+Since commit 6cd29ec6ae5e ("Bluetooth: hci_sync: Wait for proper events
+when connecting LE"), create_le_conn_complete() only runs once the LE
+Connection Complete event has been handled, and le_conn_complete_evt()
+has already removed the connection parameters from pend_le_conns by
+then. hci_connect_le_scan_cleanup() looks the parameters up in
+pend_le_conns, so after a successful connection it no longer clears
+explicit_connect, nor deletes the parameters that were only created for
+the explicit connect.
 
-Add explicit bounds checks before each dereference:
-1. Reject if the command header is not fully contained
-   in remain.
-2. Reject if the full command including payload exceeds
-   remain.
-3. Log the offending fragment length and remaining size
-   before returning -EINVAL.
+The parameters of every device connected through an explicit connect,
+such as an L2CAP or ATT connect or MGMT Pair Device, are thus left with
+explicit_connect set. MGMT Remove Device for all devices then keeps
+them as HCI_AUTO_CONN_EXPLICIT instead of freeing them, and if the
+device was set to auto-connect and is disconnected, they also stay on
+pend_le_conns: the kernel keeps scanning for the device and connects to
+it as soon as it advertises, although no one asked for it any more.
 
-Fixes: fbbe83c52bc0d ("Bluetooth: btintel: Create common function for firmware download")
-Signed-off-by: Catherine L <catherine.l@intel.com>
-Tested-by: Kiran K <kiran.k@intel.com>
+Do the cleanup in le_conn_complete_evt() instead, where the explicit
+connect request is fulfilled: clear explicit_connect, delete the
+parameters if they only existed for it, and put report parameters back
+on pend_le_reports. Auto-connect parameters are added back to
+pend_le_conns on disconnection, as before. Update the comment in
+hci_explicit_conn_params_set() that names hci_connect_le_scan_cleanup()
+as the only place deleting them.
+
+Fixes: 6cd29ec6ae5e ("Bluetooth: hci_sync: Wait for proper events when connecting LE")
+Assisted-by: Claude:claude-opus-5.5
+Signed-off-by: Kevin Dewald <kevin@simpleble.org>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/btintel.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ net/bluetooth/hci_conn.c  |  5 +++--
+ net/bluetooth/hci_event.c | 22 ++++++++++++++++++++++
+ 2 files changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index 6aadd6547970d..10340df63009e 100644
---- a/drivers/bluetooth/btintel.c
-+++ b/drivers/bluetooth/btintel.c
-@@ -1070,7 +1070,29 @@ static int btintel_download_firmware_payload(struct hci_dev *hdev,
- 	err = -EINVAL;
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 7e209176d7db2..987f780a5acd8 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -1414,8 +1414,9 @@ static int hci_explicit_conn_params_set(struct hci_dev *hdev,
+ 		if (!params)
+ 			return -ENOMEM;
  
- 	while (fw_ptr - fw->data < fw->size) {
--		struct hci_command_hdr *cmd = (void *)(fw_ptr + frag_len);
-+		struct hci_command_hdr *cmd;
-+		size_t remain = fw->size - (fw_ptr - fw->data);
+-		/* If we created new params, mark them to be deleted in
+-		 * hci_connect_le_scan_cleanup. It's different case than
++		/* If we created new params, mark them to be deleted once the
++		 * explicit connect is done, see le_conn_complete_evt() and
++		 * hci_connect_le_scan_cleanup(). It's different case than
+ 		 * existing disabled params, those will stay after cleanup.
+ 		 */
+ 		params->auto_connect = HCI_AUTO_CONN_EXPLICIT;
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 982f96c1acb28..33e513f033c26 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -5826,6 +5826,28 @@ static void le_conn_complete_evt(struct hci_dev *hdev, u8 status,
+ 			hci_conn_put(params->conn);
+ 			params->conn = NULL;
+ 		}
 +
-+		/* Ensure the header fits before dereferencing */
-+		if (frag_len + sizeof(*cmd) > remain) {
-+			bt_dev_err(hdev,
-+				   "Firmware buffer overrun at header (frag_len %u, need %zu, remain %zu)",
-+				   frag_len, frag_len + sizeof(*cmd), remain);
-+			err = -EINVAL;
-+			goto done;
++		/* An explicit connect request is complete once connected, so
++		 * clean it up here: hci_connect_le_scan_cleanup() no longer
++		 * finds the params since they have just been removed from
++		 * pend_le_conns.
++		 */
++		if (params->explicit_connect) {
++			params->explicit_connect = false;
++
++			switch (params->auto_connect) {
++			case HCI_AUTO_CONN_EXPLICIT:
++				hci_conn_params_del(hdev, &conn->dst,
++						    conn->dst_type);
++				break;
++			case HCI_AUTO_CONN_REPORT:
++				hci_pend_le_list_add(params,
++						     &hdev->pend_le_reports);
++				break;
++			default:
++				break;
++			}
 +		}
-+
-+		cmd = (void *)(fw_ptr + frag_len);
-+
-+		/* Ensure the full command (header + payload) fits before use */
-+		if (frag_len + sizeof(*cmd) + cmd->plen > remain) {
-+			bt_dev_err(hdev,
-+				   "Firmware buffer overrun at payload (frag_len %u, plen %u, need %zu, remain %zu)",
-+				   frag_len, cmd->plen,
-+				   frag_len + sizeof(*cmd) + cmd->plen, remain);
-+			err = -EINVAL;
-+			goto done;
-+		}
+ 	}
  
- 		frag_len += sizeof(*cmd) + cmd->plen;
- 
+ unlock:
 -- 
 2.53.0
 
