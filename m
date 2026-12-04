@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387213;
-	b=fMzwg9ygNWa9rGAvWHpPSeroHMXKqXO+97rOPOs6qZ0RtQiKZFBBHBV9fCySSxVAHNAl
-	 0cZuQZlIa5k7h0JSxitZDzTQirtygeC0oIO+fSGEuEsSXy93bZ8NnapaTg5S9Jp1x1o1B
-	 5wb0rkxmhkkYaUhVJ6qb5PxTAliDZ/HcrbbR/cljxwPrVLeZjdjkW97r/Q7AUF7Zk4eH3
-	 SATbainqV1RfTYB+qG3qw3WhvmbXdFzxi1kH5mVLgsSntmLDI04Btnx7zcIb4jsha9sAx
-	 3ts45ATDlrBNTtdpmqvt9H2cp+hIrkc6cp554Mv/ltVck7ApWzx6Wb819JlZ4NpJsWw==
+	t=1796387215;
+	b=g0tA3+NUTfhdYllrCk7FVglrLgj5nc4Y/1jAfjTSbKmYhFXwuOO8JSp5Sny3zXAANxTJ
+	 2++ZY0CKbCcskWLG+CkbClfTC4qmcLh3VhU1eNaAjCHVGFapt8Xzj77buzrcN5GwrOBFr
+	 KdYqcsYyz8rcliiI900XsgPm556ts7dsI5uddCqnUdLxofqx4XJqbHBEo7ieAzciOUuVS
+	 P/R6/W2D77m3zPu2p0qubv9CV6mLR6VFscdJBzMkcLDUFeJ80id8HU2Yc/cUFLNlu7as6
+	 85smwzKjwUTwZU5VJO2I+34YwRNJYdehY/xMSWWAe/hJ3Rc+NIFj7HrYvdu6PLu3XTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387215;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J1Eh+SJg/Ytu8fK6wkzIPPrIuj8kRTs9UHYpZjnNyBE=;
-	b=BGcOlrvR/DtzQgSNZc1G4WsgS3naaxaGrHuZV8a/6pOXid3iOn6+ynVrIUutKHlGUvx5
-	 ZmZkmfnJEiF3YzU3F8EE8YWgK3j3J3izjiWmgc0Ju6OfLUQdUdiqS2LT9ygAyLuaUExV1
-	 SR2kdrhq1OMGG+mw66sT+OFomJGNJa8/1i/4eUK1Y54xS6jwu97No2sV0/1oQsPc3WXNl
-	 frnfS71CKVNkZgVvkII2kNXJ57+HU8w4ODHLMczbbQz97cuITGE+sFxzinOfoEkXYL5ny
-	 PUPTkSXUpbrNLSXPmArMsGSpNzfmsUT/AjXsSNRPHUaLLf0SFuvOBXKNqpJBlxZ8xSw==
+	bh=97udWv/DEmzmhUSqddP17Yvywp8j79lb50QpzHBdyOA=;
+	b=wHQzuM6N7GhLjw0ladyQZ0koSY+0eEwp9FfuszIkhIrLKZ4lHTmWEoyW3M+o9qf8S4ZN
+	 Shpku15RTPTz1O7lF0Afna41KqnulCDTMmGQSUelllOrJCOwjYyvvs/zA2GG34/XZYecH
+	 VVNMRxaO44fBzCUAmBTMK0qDxZ+HYw/uPTeGkARTk7LmU3r0D46ponznGtVo2sp2APoj5
+	 seMbplcM+grJ0u3I4R425a2WnwT9dEuT6b3GOVx7abBi5GhA46gu73PO5lxxXqo7VUHCU
+	 ldFF9nQ3+9dAtmytfQ0BJL4c3AvsZxla903IMKD07el/CnCimYRVcF7DAeVP2K7wTCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zpWe6qRf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rm6OQPQo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCCA606A322;
-	Fri,  4 Dec 2026 12:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 709ED606A322;
+	Fri,  4 Dec 2026 12:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zpWe6qRf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AF621F0092C;
-	Fri,  4 Dec 2026 12:26:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rm6OQPQo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD46C1F00897;
+	Fri,  4 Dec 2026 12:26:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387213;
-	bh=J1Eh+SJg/Ytu8fK6wkzIPPrIuj8kRTs9UHYpZjnNyBE=;
+	s=korg; t=1796387215;
+	bh=97udWv/DEmzmhUSqddP17Yvywp8j79lb50QpzHBdyOA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zpWe6qRfaGYUTVEqp49FDK0HSvmxETVwL9WDHwgXODCMXEIyeRQDbOdKJg45qAuqO
-	 YcUdmCVnrpCBwtzo+bw+8Fw4BD0avmdFsAEEaWkvzbj6ybk2m+AThJpCsK+EXR+yN+
-	 TyFyHDDqTbMTOJVrFtLBY7r/eEn6pmexuGm93VVw=
+	b=rm6OQPQo6XG4dam9PL/1wvlbB/U6OFmaYysSRxsE0Tn8Q6JJIQrlWp5flZIAl3BYb
+	 0Cv/qWcQe0VhV9SZ9AAadAS3JRmn7+7AsC2CbBmw2CKB4iA8uPyStkiNju7QHpba87
+	 bB9BUD8xSlNv106IdwY6qRiLrT8F+SC/DfyOkGa4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
+	David Laight <david.laight@aculab.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0100/1059] null_blk: fix opening closed zones at the active zone limit
-Date: Fri,  4 Dec 2026 18:53:51 +0900
-Message-ID: <20261204100646.712975937@linuxfoundation.org>
+Subject: [PATCH 6.1 0144/1059] locking/osq_lock: Clarify osq_wait_next() calling convention
+Date: Fri,  4 Dec 2026 18:54:35 +0900
+Message-ID: <20261204100647.947847904@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,65 +68,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: David Laight <David.Laight@ACULAB.COM>
 
-[ Upstream commit 6f2b59737bf9cf3623719857ac149f0d431db109 ]
+[ Upstream commit 563adbfc351b2af9f1406b809ba60b9f1673a882 ]
 
-When the open zone limit is reached, null_check_open() closes an
-implicitly open zone only if the active zone limit is not reached.
+osq_wait_next() is passed 'prev' from osq_lock() and NULL from
+osq_unlock() but only needs the 'cpu' value to write to lock->tail.
 
-Closing an implicitly open zone does not change the number of active
-zones, so this check is wrong. For an empty zone, the active zone limit
-was already checked by null_check_zone_resources(). For a closed zone,
-the check makes writing to, opening or finishing the zone fail with
-BLK_STS_ZONE_OPEN_RESOURCE at the active zone limit, whereas ZBC-3
-(4.5.3.2.7.2) and NVMe ZNS (2.1.1.4.1) require closing an implicitly
-open zone instead.
+Just pass prev->cpu or OSQ_UNLOCKED_VAL instead.
 
-Remove the check, and update the comment above
-null_check_zone_resources() accordingly.
+Should have no effect on the generated code since gcc manages to assume
+that 'prev != NULL' due to an earlier dereference.
 
-Fixes: dc4d137ee3b7 ("null_blk: add support for max open/active zone limit for zoned devices")
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Link: https://patch.msgid.link/20261022092158.2248831-6-cassel@kernel.org
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: David Laight <david.laight@aculab.com>
+[ Changed 'old' to 'old_cpu' by request from Waiman Long  - Linus ]
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Stable-dep-of: 1b9e01fcc47a ("locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/null_blk/zoned.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ kernel/locking/osq_lock.c | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
-index 78efccc77caa4..643fe80a43fb0 100644
---- a/drivers/block/null_blk/zoned.c
-+++ b/drivers/block/null_blk/zoned.c
-@@ -341,10 +341,8 @@ static blk_status_t null_check_open(struct nullb_device *dev)
- 		return BLK_STS_OK;
+diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
+index d5610ad52b92b..ebb1493915ce9 100644
+--- a/kernel/locking/osq_lock.c
++++ b/kernel/locking/osq_lock.c
+@@ -37,26 +37,23 @@ static inline struct optimistic_spin_node *decode_cpu(int encoded_cpu_val)
+ /*
+  * Get a stable @node->next pointer, either for unlock() or unqueue() purposes.
+  * Can return NULL in case we were the last queued and we updated @lock instead.
++ *
++ * If osq_lock() is being cancelled there must be a previous node
++ * and 'old_cpu' is its CPU #.
++ * For osq_unlock() there is never a previous node and old_cpu is
++ * set to OSQ_UNLOCKED_VAL.
+  */
+ static inline struct optimistic_spin_node *
+ osq_wait_next(struct optimistic_spin_queue *lock,
+ 	      struct optimistic_spin_node *node,
+-	      struct optimistic_spin_node *prev)
++	      int old_cpu)
+ {
+ 	struct optimistic_spin_node *next = NULL;
+ 	int curr = encode_cpu(smp_processor_id());
+-	int old;
+-
+-	/*
+-	 * If there is a prev node in queue, then the 'old' value will be
+-	 * the prev node's CPU #, else it's set to OSQ_UNLOCKED_VAL since if
+-	 * we're currently last in queue, then the queue will then become empty.
+-	 */
+-	old = prev ? prev->cpu : OSQ_UNLOCKED_VAL;
  
- 	if (dev->nr_zones_imp_open) {
--		if (null_check_active(dev) == BLK_STS_OK) {
--			null_close_imp_open_zone(dev);
--			return BLK_STS_OK;
--		}
-+		null_close_imp_open_zone(dev);
-+		return BLK_STS_OK;
+ 	for (;;) {
+ 		if (atomic_read(&lock->tail) == curr &&
+-		    atomic_cmpxchg_acquire(&lock->tail, curr, old) == curr) {
++		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
+ 			/*
+ 			 * We were the last queued, we moved @lock back. @prev
+ 			 * will now observe @lock and will complete its
+@@ -186,7 +183,7 @@ bool osq_lock(struct optimistic_spin_queue *lock)
+ 	 * back to @prev.
+ 	 */
+ 
+-	next = osq_wait_next(lock, node, prev);
++	next = osq_wait_next(lock, node, prev->cpu);
+ 	if (!next)
+ 		return false;
+ 
+@@ -226,7 +223,7 @@ void osq_unlock(struct optimistic_spin_queue *lock)
+ 		return;
  	}
  
- 	return BLK_STS_ZONE_OPEN_RESOURCE;
-@@ -360,8 +358,11 @@ static blk_status_t null_check_open(struct nullb_device *dev)
-  *
-  * ZBC states that an implicit open zone shall be closed only if there is not
-  * room within the open limit. However, with the addition of an active limit,
-- * it is not certain that closing an implicit open zone will allow a new zone
-- * to be opened, since we might already be at the active limit capacity.
-+ * it is not certain that closing an implicit open zone will allow an empty
-+ * zone to be opened, since we might already be at the active limit capacity.
-+ * Therefore, the active limit is checked first for an empty zone. A closed
-+ * zone already holds an active zone resource, so only the open limit has to
-+ * be checked for a closed zone.
-  */
- static blk_status_t null_check_zone_resources(struct nullb_device *dev,
- 					      struct nullb_zone *zone)
+-	next = osq_wait_next(lock, node, NULL);
++	next = osq_wait_next(lock, node, OSQ_UNLOCKED_VAL);
+ 	if (next)
+ 		WRITE_ONCE(next->locked, 1);
+ }
 -- 
 2.53.0
 
