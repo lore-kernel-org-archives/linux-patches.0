@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379449;
-	b=KT7w9huIt/hmjuDa6C22SgPHKyKcxGr/EfFdtl7Lj6jVlM0ai3DgbGvwEN3FTpMt4whL
-	 tL8g7S0I/XG/Olr6s93y6Gzk/M1Lyj3BcJVmyMlUMOFzz/COBb+WBzirIle9DaeNZU6xZ
-	 0CDtApnbKr5J8Na1ZDIh5nWuH9MqQ0IDEBPs9v4qtDQl5hcXIcxi581dBq9o0qZPEr3XV
-	 XBdLIzZAzNn2w15mSPopthxgW8Rr4+JGH6uLrdBq7gtMVibTRPihqdhlq/nVgwW/Np+de
-	 9yuP3NdeTAblukRto5v5iHiSg6dVssbjX0Db3CAUemfy9JzK2Wndt5EVXZ1Ev3IMaaQ==
+	t=1796379453;
+	b=rNbr9pbFVvPptzJGNDPsrGtHjLbYkzNRwDfpl8mhp38ZvOXNpSyQq/fhqFDurEr1s8cM
+	 pFzwz+3n6+C+J4EtIcQRjnQm/hlcqKREkZY1FnlLDhMH42mGSVR5xdTzIz5f2qaHrmM3D
+	 2+R520yP33O4vs5SaF1GiDikNOHfrPlDRuG+MHmGaSPaTleFRkO3GtIRgUGhvtgjNZTBl
+	 7piYNmfmQhkxIfYzkWWm07cjBmKBRWxGO6FHrwRUh2rHB0LLb7wuiNVjvmHKXXcYxvzQm
+	 ST1tmeQle6qk3VFzjdhW8pqmr//4wigUDT6E12i2jgdOCP100ywieNXvMXZFyeezTCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379453;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HM1Ve5/WpO1vXth8bPVR385PBvYbNlEsl1UjUfXzQsg=;
-	b=L0pgi9l/l4v1PDBX0rwx6LAFcMMuU9UcBObmewspRWGJ7KfOb3vBp8t9/m+4kCb+zYVw
-	 6RfULcr8/+lUW40PKEVb2bcjl71DzHtRYRDQobKVEKI5u5uIInLpo1/EUSTl8um5Sufi3
-	 XaErHMJ6tXK9eo9Q8O9X6sjRGnacLzaSby4IQIGJPyy8gWgiSQjjVZ7hZDpnWFk/lWp/g
-	 psh6SessKIuMHlpMMjo9gOCaRsyux3WuOm44Znv8AMlMQ1eaCtcLfzwZx5ut0+5qpb/bf
-	 b0GlxNtqB77DvlCnpyZ4SX45TgFQF3nSaUOykRXP4EI8+qgSknb3AdxgcZXitUY1EuQ==
+	bh=6k8LnUXcJaubQs8dgULlGdMLWyBSyks5dhORQnm9fXU=;
+	b=FW9VUdQmLDTkYmb814KUuZEmvF7wlIuacvy6qm9n/wrhN1BjCGS/b/3GAOfSJTAPrQEb
+	 5Kmne/hKvqWb0RLwXNNsgDZkyMFq1uAPWb4bJIh0DCeqhd/dR7pluWLIOy0am7853z7L9
+	 aDA5rhdzmRjqsvZIhvb/EBWrSbcbwiokyYzkedM9mBKVBVXij0UGRnUzVs+v3WCyAcdZz
+	 rKn5bpFXenS08Z9tLHIiB/yjJdo4rketQn1SMkGqC9VX36NRNROeaKfHwHjobvqN1CoIn
+	 Ckdx/6Bhlm3dnAwjvL7kKXT6Zlyr3N3inZH7jhBKxWplXWqXyRziQPfCGR7CRYyc+IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="vxD/OtM3";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oAQHWxzt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ADF606A322;
-	Fri,  4 Dec 2026 10:17:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F82606A322;
+	Fri,  4 Dec 2026 10:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vxD/OtM3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC8E71F000C2;
-	Fri,  4 Dec 2026 10:17:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oAQHWxzt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FA61F000CE;
+	Fri,  4 Dec 2026 10:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379449;
-	bh=HM1Ve5/WpO1vXth8bPVR385PBvYbNlEsl1UjUfXzQsg=;
+	s=korg; t=1796379452;
+	bh=6k8LnUXcJaubQs8dgULlGdMLWyBSyks5dhORQnm9fXU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vxD/OtM3DvxMzdaA5A00/2+m0uFo0H5U4eBq3Vlj8hLJ9EQwrI/CJ014juIDpc7+N
-	 NRPEegPocbcx4Sx7qIuqxjli4dNAtL4FbFo24izf1ykyGWnYMLiqyalmce1OXC00DB
-	 FUEpmSiNIB8/WioHp83nclZvy6bafA/QsGvTOlv8=
+	b=oAQHWxztuSVrMHCKRcv9FURsZUggBmuhWB5zDZs5D9b4gwzVU9lFcdlKV4/kuWZHt
+	 D2fM/3DScq5F2+0EjBLTU6p38FLSnoJzWtBzHOZT0Bpnss9nCwSWyoaJM4kCU+P3zo
+	 5qCHaOXvQQ9PGo4KfJyWCBG4agOoXPDmH6NCgkHw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 033/555] tracing/probes: Enable newly appended probe when target event is enabled
-Date: Fri,  4 Dec 2026 19:01:16 +0900
-Message-ID: <20261204100606.558969075@linuxfoundation.org>
+Subject: [PATCH 6.12 034/555] tracing/probes: Fix missing BTF kind checks in char pointer/array helpers
+Date: Fri,  4 Dec 2026 19:01:17 +0900
+Message-ID: <20261204100606.679947677@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,117 +69,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 72d3a5cb0cd7335553549aaffecc683e3ecc0c43 ]
+[ Upstream commit c1e2c63e65421068566db3dde44dfd4fe7adb46d ]
 
-Unlike kprobe events, fprobe and uprobe events only register their
-underlying probes when the trace event is enabled. When a new probe is
-appended to an existing multiprobe fprobe or uprobe event that is
-already enabled, the appended probe is linked into the event's probe
-list without being registered.
+In struct btf_type, the type ID and byte size share a union, and only
+BTF_KIND_INT types are followed by a 32-bit integer encoding word.
+Because btf_type_is_char_ptr() and btf_type_is_char_array() do not
+verify that the outer type is BTF_KIND_PTR or that the resolved element
+type is a non-NULL BTF_KIND_INT before inspecting it, non-pointer BTF
+types can have their byte size misinterpreted as a BTF type ID, and
+arrays of non-integer types read out-of-bounds or misinterpret trailing
+BTF metadata as BTF_INT_* encoding bits.
 
-As a result, the newly appended probe never fires until the event is
-disabled and re-enabled. Moreover, disabling an fprobe event calls
-unregister_fprobe() on the unregistered fprobe, and opening or closing a
-perf event on an enabled uprobe event dereferences a NULL tu->uprobe in
-uprobe_apply().
+Validate the BTF type kinds and NULL pointers before reading inner type
+metadata in both helpers.
 
-Register and enable the newly appended fprobe or uprobe immediately when
-the target event is already enabled.
+Link: https://lore.kernel.org/all/179455851632.403392.258264246782960594.stgit@devnote2/
 
-Link: https://lore.kernel.org/all/179455849798.403392.135678786198324285.stgit@devnote2/
-
-Fixes: 41af3cf587f4 ("tracing/uprobe: Add multi-probe per uprobe event support")
-Fixes: 2db832ec9090 ("tracing: fprobe-events: Register fprobe-events only when it is enabled")
+Fixes: 27973e5c64b9 ("tracing/probes: Add string type check with BTF")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Dropped the fprobe hunks, which have no counterpart here, and kept only the uprobe changes, moving trace_uprobe_enable() and filter_func_t earlier with a forward declaration of uprobe_perf_filter. ]
+[ sashal: Kept this branch's existing &tid argument to btf_type_skip_modifiers() where upstream passes NULL, resolving the context conflict in both helpers. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_uprobe.c | 56 ++++++++++++++++++++++++-------------
- 1 file changed, 37 insertions(+), 19 deletions(-)
+ kernel/trace/trace_probe.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
-index cf5dc4b456eee..d18669586afab 100644
---- a/kernel/trace/trace_uprobe.c
-+++ b/kernel/trace/trace_uprobe.c
-@@ -443,6 +443,28 @@ static bool trace_uprobe_has_same_uprobe(struct trace_uprobe *orig,
- 	return false;
- }
+diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+index deb47ca572bd7..786552250ac13 100644
+--- a/kernel/trace/trace_probe.c
++++ b/kernel/trace/trace_probe.c
+@@ -326,6 +326,9 @@ static bool btf_type_is_char_ptr(struct btf *btf, const struct btf_type *type)
+ 	u32 intdata;
+ 	s32 tid;
  
-+typedef bool (*filter_func_t)(struct uprobe_consumer *self, struct mm_struct *mm);
++	if (BTF_INFO_KIND(type->info) != BTF_KIND_PTR)
++		return false;
 +
-+#ifdef CONFIG_PERF_EVENTS
-+static bool uprobe_perf_filter(struct uprobe_consumer *uc, struct mm_struct *mm);
-+#else
-+#define uprobe_perf_filter NULL
-+#endif
-+
-+static int trace_uprobe_enable(struct trace_uprobe *tu, filter_func_t filter)
-+{
-+	struct inode *inode = d_real_inode(tu->path.dentry);
-+	struct uprobe *uprobe;
-+
-+	tu->consumer.filter = filter;
-+	uprobe = uprobe_register(inode, tu->offset, tu->ref_ctr_offset, &tu->consumer);
-+	if (IS_ERR(uprobe))
-+		return PTR_ERR(uprobe);
-+
-+	tu->uprobe = uprobe;
-+	return 0;
-+}
-+
- static int append_trace_uprobe(struct trace_uprobe *tu, struct trace_uprobe *to)
- {
- 	int ret;
-@@ -462,10 +484,22 @@ static int append_trace_uprobe(struct trace_uprobe *tu, struct trace_uprobe *to)
+ 	real_type = btf_type_skip_modifiers(btf, type->type, &tid);
+ 	if (!real_type)
+ 		return false;
+@@ -351,6 +354,11 @@ static bool btf_type_is_char_array(struct btf *btf, const struct btf_type *type)
+ 	array = (const struct btf_array *)(type + 1);
  
- 	/* Append to existing event */
- 	ret = trace_probe_append(&tu->tp, &to->tp);
--	if (!ret)
--		dyn_event_add(&tu->devent, trace_probe_event_call(&tu->tp));
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	if (trace_probe_is_enabled(&tu->tp)) {
-+		ret = trace_uprobe_enable(tu,
-+			trace_probe_test_flag(&tu->tp, TP_FLAG_PROFILE) ?
-+			uprobe_perf_filter : NULL);
-+		if (ret) {
-+			trace_probe_unlink(&tu->tp);
-+			return ret;
-+		}
-+	}
+ 	real_type = btf_type_skip_modifiers(btf, array->type, &tid);
++	if (!real_type)
++		return false;
 +
-+	dyn_event_add(&tu->devent, trace_probe_event_call(&tu->tp));
-+
-+	return 0;
- }
++	if (BTF_INFO_KIND(real_type->info) != BTF_KIND_INT)
++		return false;
  
- /*
-@@ -1104,22 +1138,6 @@ print_uprobe_event(struct trace_iterator *iter, int flags, struct trace_event *e
- 	return trace_handle_return(s);
- }
- 
--typedef bool (*filter_func_t)(struct uprobe_consumer *self, struct mm_struct *mm);
--
--static int trace_uprobe_enable(struct trace_uprobe *tu, filter_func_t filter)
--{
--	struct inode *inode = d_real_inode(tu->path.dentry);
--	struct uprobe *uprobe;
--
--	tu->consumer.filter = filter;
--	uprobe = uprobe_register(inode, tu->offset, tu->ref_ctr_offset, &tu->consumer);
--	if (IS_ERR(uprobe))
--		return PTR_ERR(uprobe);
--
--	tu->uprobe = uprobe;
--	return 0;
--}
--
- static void __probe_event_disable(struct trace_probe *tp)
- {
- 	struct trace_uprobe *tu;
+ 	intdata = btf_type_int(real_type);
+ 	return !(BTF_INT_ENCODING(intdata) & BTF_INT_SIGNED)
 -- 
 2.53.0
 
