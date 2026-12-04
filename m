@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382384;
-	b=nwOjUmlu9G3HuPLkkIRGXBc4YO/OWObn0AfhEloCaf6fx66zODjsTpDdjjAFByxFOCHW
-	 1eroj30lC/Pwt+yUJog+Q5nRch+Z5H8ucFZXbTb7x7302OSSFg9fsjqTC53PrNgChNy5S
-	 EHyF7mBmx7TJpaFVxtZDMMrrHe+1FU+nDHbi035LUNyexXo9G4s6WFwalPFDCL9yIiC8j
-	 uxOW9QBZThWm4HTgnAEp9a3ENMdRQz72+xCDB4mJFc4GKSYckesK5ADrm7f0CKxb9x67f
-	 W/8rFLFLbNpzVqMmwGgFVJ/62UM6OUc35m76e+JoCvN1d6pYCsjdqP7H7QDMHVGY5iw==
+	t=1796382386;
+	b=kRTmiVGsdeNvWUz+ZxMvL9ed756VVJ9VQTHEP7WmJdz4lvcSjypDjHG6eoqt9m/f/xry
+	 eyNOriS9cJNDYzzGoBvcSKa3AADODVIuxYVjB4eAnJfm2alY8iQSiAgwIhjDvAuKASFNG
+	 3o1f7Jlc4onEnybRQHmCTbOa6xQzw+7HtfjgyX2QChpt3+1MSgbB3UpSjzJ74klcV9nzN
+	 6Rfq+y0Z00rIm+kCnMXmYzXSZ+hLeIXW2JRhTicZjp386cWdHalgsM0hXk4q0IAwpvFha
+	 uf3aee8XhmaDR6KYbARARU/qjgX+Z8RvKtkvip85FAU0uRRpPSJRb9PnEDgS091v7cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382386;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0TyO+sH3+Q8z4D+Ei5rJhgXE6cHBRAhPU12bgvM9lo4=;
-	b=yQ5XLpW2bvHdwgLuu99dbx6ODZx2Cn8w8w47T+Qd1+vGXW7qMGQnVMlkfGBlceuk4BUj
-	 6A3Jzj5Lzloo9omrV84FyAc903uGvCps8T6fXTt0cRGGUo0owaAveLb/X8EASR6VNLnbi
-	 c10b31xv7gJMK3pUsd+KAgd9vxJx5y5u6fcSITGWpyi4IMqMWzbMyvrZC4c69E8JXp+uZ
-	 2M6jRvr9nu8iQ0zafFsWHD9HTYvkz58EvIZllTtY9zAObN8Lm8ietlstxjNan6MEwIbMh
-	 ZSOkrZHmKnb9kBzf8tZYrVfIiftQubu24gfYZUQdU0DuQ2j2jxoopQ4aiJxVA3moHDQ==
+	bh=CosrQ/BBRryFBhHUjmTBQ+78dCvOuWHxBj5YIcd5T24=;
+	b=yFb9fAiGpzzNI8C5jBnc0LN1cKye7iVMJY3fydxBXkJBy+Iw8oSRVHq5BIYKhwTPesaj
+	 sOUekOBwV6o1CVjjEAa0OFL/KurZWydGi8m1WXNOP+xnKjU9icly5lhV3rtDJkiCpO7MP
+	 u1RsSmviAQ+55jEKaQFdY+tNfHv5VQfwbI95Hz2f0yESaINS6NiAY/pHKCKS33Ltr4NUi
+	 lAcj22fr17fHtzPyTEiqcTkAbfejvolbqRQrPNAkbk3VoQjKogp5d6v7rhY5dL3jGsFVA
+	 XdHKaEKCcchr06EulvR2vd9IrXqMPI/FgZZA0/C0sXIFqiAQG9tL/zJCdxtRQdveAug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LsnYMY1u;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4OwSXcT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045F0606A322;
-	Fri,  4 Dec 2026 11:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79451606A322;
+	Fri,  4 Dec 2026 11:06:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LsnYMY1u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 750CA1F000C2;
-	Fri,  4 Dec 2026 11:06:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4OwSXcT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91621F000CE;
+	Fri,  4 Dec 2026 11:06:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382383;
-	bh=0TyO+sH3+Q8z4D+Ei5rJhgXE6cHBRAhPU12bgvM9lo4=;
+	s=korg; t=1796382386;
+	bh=CosrQ/BBRryFBhHUjmTBQ+78dCvOuWHxBj5YIcd5T24=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LsnYMY1ugzzW0M8LFwSPEgrHk6tndNZTJ+glPDGX/JeHCdgICROx/TTaCgMumpgFA
-	 ZlCG3UvH1KIf9LATohp7KnOr0ensWZJzMupRVSieiaBNygDLpOhREVMcFxmxC5FYMx
-	 ph6DEARAk0Hs/L/zxgGnnqJyTEjos6iUjyYKie4s=
+	b=j4OwSXcTd8b0prigZ/+dMS2UPOql+yHcvE7IIPuc9MqqXKAnuYQcIaoZcLDUMFGb7
+	 LR2DzpEB0elDoKfWH2VcWvAiW17Nt2AUyKBGsxubaV1Ig9EX9ekLl6Iut08RptLuWB
+	 69ZbEWbSO/zojlAV4TcyeCIkwnn70BbAuY/2iUiE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Gwanhyun Lee <gwanhyunlee@gmail.com>,
+	Junyoung Jang <graypanda.inzag@gmail.com>,
+	Amir Goldstein <amir73il@gmail.com>,
 	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 6.18 430/703] fuse: limit name size in listxattr
-Date: Fri,  4 Dec 2026 19:05:29 +0900
-Message-ID: <20261204100639.259485752@linuxfoundation.org>
+Subject: [PATCH 6.18 431/703] fuse: skip dcache instantiation for readdirplus names with embedded NUL
+Date: Fri,  4 Dec 2026 19:05:30 +0900
+Message-ID: <20261204100639.286417890@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -66,31 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Junyoung Jang <graypanda.inzag@gmail.com>
 
-commit 7f7b822d09c5590defcc61a37ffbd5a3533ed518 upstream.
+commit ae932b1f5727004f585d603e0cbab7e0725c04cf upstream.
 
-Limit the size of names to XATTR_NAME_MAX.  Return -EIO to the listxattr()
-caller if the server exceeds this limit.
+FUSE READDIRPLUS can pass a length-bearing qstr with an embedded NUL to
+d_splice_alias().  Unlike verify_dirent_name() in fs/readdir.c, this
+path can create a dentry whose d_name.len extends past the NUL.
 
-Fixes: 92a8780e1136 ("[PATCH] FUSE - extended attribute operations")
+For such a name, strscpy() in inotify_handle_inode_event() and the
+fanotify name-copy helpers stop early.  The kmalloc() and kvmalloc()
+event-name buffers retain uninitialized bytes within the recorded name
+length, which copy_event_to_user() and copy_fid_info_to_user() can expose.
+
+Some FUSE servers include a terminating NUL in namelen.  Follow
+nfs_prime_dcache() in commit 78d04af4995a1 ("NFS: nfs_prime_dcache must
+validate the filename") by skipping dcache instantiation without
+failing getdents().  Return -EIO from fuse_direntplus_link() so
+parse_dirplusfile() sends FUSE_FORGET for the unused lookup reference
+and continues readdir.
+
+Fixes: 0b05b18381ee ("fuse: implement NFS-like readdirplus support")
 Cc: stable@vger.kernel.org
+Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/xattr.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/fuse/readdir.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/fs/fuse/xattr.c
-+++ b/fs/fuse/xattr.c
-@@ -96,7 +96,7 @@ static int fuse_verify_xattr_list(char *
- 	while (size) {
- 		size_t thislen = strnlen(list, size);
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@ -194,6 +194,8 @@ static int fuse_direntplus_link(struct f
+ 		return -EIO;
+ 	if (fuse_invalid_attr(&o->attr))
+ 		return -EIO;
++	if (memchr(name.name, '\0', name.len))
++		return -EIO;
  
--		if (!thislen || thislen == size)
-+		if (!thislen || thislen == size || thislen > XATTR_NAME_MAX)
- 			return -EIO;
- 
- 		size -= thislen + 1;
+ 	fc = get_fuse_conn(dir);
+ 	epoch = atomic_read(&fc->epoch);
 
 
