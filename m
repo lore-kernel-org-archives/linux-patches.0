@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386496;
-	b=sG6ZMpw40xxrmC4h2PzOz4wwQYLbx/W0yBzAQYuEGTq6v8WZTE1/NAFODjyidXDIl8Qr
-	 uMAENbtLyACo5NoACQLmVLJYmVYiGlf4aiWBWq2Ig4wzt9T8QnvLOPkWqeYLjQ6wtNxWg
-	 MOPxn1pZqV8ylzebk0fOaqy1tUlcyD7ZsL620jcYRn8DbTTpw6fwLm/AJcGBbzO6FjDcl
-	 kB2RJY64QYUU9nQY2QEVzlWmlue7M+GpfTJmLTKuYAYR04crnRoo9UG1A5ZOLpbe+FYIe
-	 6XZja7xTF1oOIovqFXtZobJDkKrVsLHCGhvOQflAzZlhwZu8pPXqbJe7xLs810HzFxQ==
+	t=1796386500;
+	b=do/4oIYlUKJvPXP4M7wwjyDt1OF6i3OZMO6ieI0qN4tTTtKqOkjIJGmxNKTEZddjxmSy
+	 319Qnnqi7l7z2DBbfpj6almsG5SA3Cev+Uujxrg96hLLiMXGx6e12cr75RVco4ABlFoS2
+	 TUHdBm8xZhIz42ZCEPhR0WovA2ewYvXQ1OrIAWfh2O5v7A4wYxeouxKO8i4eGunvkaLdG
+	 b+QWeJxYVtZr6ZbAjN1NsvFODBzguRWz9lvEA7tRp8nhPzI+vhXai/n7C4rXb+N3V48sI
+	 dtT8Gc1IWD9PBc5cUT7gmtaNw1od60k9ZxA8Vmho9EKCosVhaOP82Z9EwchI5WHr/1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386500;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YpgbbpuY604XGbQjrBow50hIDN387goxHYfojDZ3PRM=;
-	b=keWxAXBx8V7SRt1MrCEfH6GjrdRkcG//CeYsca8R9nn7rzRmvSj78v1uz9dE2I2CxajH
-	 8NaTXpL4UhPfxF7TciLJ9zJDsrytOWDPkG3TmofZv4pnQ9XCUh4+3VuRJkqW/TJ3QUrDS
-	 ZPTapxRftjYZ4PUJGy/Qv/UNFvd5qNJoCrdB9WIINp/WtI19gorBdhGofQXm8hDV1mWad
-	 S6evfm8P6xYZgzhUgj/XCePi5/r3b95NODoMT6W9zykwA/v1zylpLB6pKZOhby04sDY1g
-	 tm/G66RXA+BEpScMRdeOWRbmRmZ+EwlZdiw4HEJyB4AIUe9piIK4UA48HQndgp2yw3Q==
+	bh=7xdQm69YNOrKFpf4NJVD4rOofazdAFee7FRRsQhm8Dg=;
+	b=oTk0/C4w2KHPiM3GaPoVyLlVGR5ad1aYqzas04Mb/DHgTezEtdukvRxo6PijjVfw6SXO
+	 U8gREo7n6awFigqduWd9O4DrdiiKxOSIjhumUZQg1MfbWGlh0V44JiV1H3hbnZ6UveGcj
+	 5H7INn8WktLC9PU1XZKSMhNQeb4l8/yJAEDryuAwglhPa6F6NqyuYpj+w3EJ65MyScWpw
+	 Vmx+ANzj42BUZyDmxcocP7Bacnmj9iWia+0VcNpJUbQ4HaINO18WZpd2HJ+35D5q1zFRL
+	 lDsy/wULeNXsYyNepFTPUKuKMQ4sxaf62gGc10P0uvlTig2US9vTwKK4YLl0jBhC0mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NXwFdXq1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mTo/qnzt";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E8CB606A338;
-	Fri,  4 Dec 2026 12:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7E0606A322;
+	Fri,  4 Dec 2026 12:15:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NXwFdXq1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1023E1F000CE;
-	Fri,  4 Dec 2026 12:14:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mTo/qnzt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EA501F00936;
+	Fri,  4 Dec 2026 12:14:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386496;
-	bh=YpgbbpuY604XGbQjrBow50hIDN387goxHYfojDZ3PRM=;
+	s=korg; t=1796386500;
+	bh=7xdQm69YNOrKFpf4NJVD4rOofazdAFee7FRRsQhm8Dg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NXwFdXq1eomHM3WIIH41U3G1ZCEpIwxokM8CVWSbrMQ/4b0aiQuG4msnU3PakI6mc
-	 b2kvH7YNn9cuWZHfInAqHKJB37VvdqVZhWIya0wEenLCwUGm3KafpVe76CNHDWa9e8
-	 sPVizNTYEhgJe+7nNGhAXxRlLuof0EcW1gfqtpHE=
+	b=mTo/qnzt4TdRYpaOET54an//PAYmTyKs4/1BG8IumIfQPXUxqdQN0E4yjoZxO83gO
+	 BVTm1NqJgbzBFtRGG7+KDpSTSX9jN9hlRt+J9JlxBN1KjkU1XAD2EuGOB0NegzfDpT
+	 8K7dGeqtj7wUm4uQBXKM1HHS6yNtF+WzbcpN7VqI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0981/1167] gpio: mvebu: validate ngpios before use
-Date: Fri,  4 Dec 2026 19:06:48 +0900
-Message-ID: <20261204100727.753840135@linuxfoundation.org>
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Jackie Liu <liuyun01@kylinos.cn>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.6 0990/1167] drm/amd/display: Fix logger leak on perf trace allocation failure
+Date: Fri,  4 Dec 2026 19:06:57 +0900
+Message-ID: <20261204100727.989957443@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,42 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Jackie Liu <liuyun01@kylinos.cn>
 
-[ Upstream commit 62a41997c1553b723a7a333c0246d0646ebd2c95 ]
+commit 5b148562d193fd63e5d1ae3c442d3d54403c7e51 upstream.
 
-If ngpios is read as 0 from device tree, it is passed via
-irq_alloc_domain_generic_chips() as irqs_per_chip, which leads to a
-division by zero in DIV_ROUND_UP(d->revmap_size, irqs_per_chip).
-Reject ngpios == 0 early.
+dc_construct_ctx() allocates a logger and stores an alias in dc->dml.logger
+before allocating the performance trace object. If dc_perf_trace_create()
+fails, the function frees dc_ctx without releasing the logger. Since
+dc->ctx is assigned only after the trace allocation succeeds,
+dc_destruct() cannot reclaim the logger on this error path.
 
-Also reject higher than 32, which is the limit.
+Free the logger before discarding dc_ctx and clear dc->dml.logger to avoid
+leaving a dangling alias after the failed construction.
 
-Fixes: fefe7b0923459 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261126002650.603321-1-rosenp@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 5d72e247e58c ("drm/amd/display: switch DC over to the new DRM logging macros")
+Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Jackie Liu <liuyun01@kylinos.cn>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit ac088505e74932f276ea6e3bbe19713e5770e7a1)
+Cc: stable@vger.kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-mvebu.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/amd/display/dc/core/dc.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 4a90ef79cdca2..ede802d8a1c24 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -1196,6 +1196,9 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
- 		return -ENODEV;
- 	}
+--- a/drivers/gpu/drm/amd/display/dc/core/dc.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc.c
+@@ -889,6 +889,8 @@ static bool dc_construct_ctx(struct dc *
  
-+	if (ngpios == 0 || ngpios > MVEBU_MAX_GPIO_PER_BANK)
-+		return dev_err_probe(&pdev->dev, -EINVAL, "ngpios must be between 1 and 32\n");
-+
- 	id = of_alias_get_id(pdev->dev.of_node, "gpio");
- 	if (id < 0) {
- 		dev_err(&pdev->dev, "Couldn't get OF id\n");
--- 
-2.53.0
-
+ 	dc_ctx->perf_trace = dc_perf_trace_create();
+ 	if (!dc_ctx->perf_trace) {
++		kfree(dc_ctx->logger);
++		dc->dml.logger = NULL;
+ 		kfree(dc_ctx);
+ 		ASSERT_CRITICAL(false);
+ 		return false;
 
 
