@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381058;
-	b=C7nweLBkO8D5cXn5yw6I3dsdVQufJjf2R+q414E84IgHbCC15fHH+gYcGspu+NkVlVu4
-	 ESuAqrudaPslUVYgiNPyYgLeeATfbHLvnhH1qWtLJPuy8d7rgaAqmLgf3ADODEde9fo77
-	 xNByixW8GftybOpznrOjlbEOp+ami99y9G/vL+Z9d5MtVlOr2XmwaY285eXGGDlwflcoV
-	 fDlS7NgtaLOlVgD+3kKU9mkPfxC9FBUeWt4wEH8UuOoV+6yZHSqIi54nFCxkqKYJFISWy
-	 EqZ+Sqv6C0s4dSbDTW1wtqxwymixyql5z+yu3wyf1Hsl2RlQqU8Wgt07gmrtmc9sCHw==
+	t=1796381060;
+	b=yEuNmgQ33zdYELInwK1MHXNpRZBmaLKZ7nmZcUtZCitpwrOWeHsQvES9T7Q7a36x64vf
+	 HFuhPDxjGyUy/l8OA8S0edZbElq3nsmGaBARDCfdkal0yqqq9Pch5sc0+xWd1WDlYgp2f
+	 +PyGQTbc0WS1u8t3eN6Quyl01iP6CQgYO+XhV1G+8pxMU1huISbcEm9sad5w7rR3OmdAD
+	 AIPWiKcwy69Lkr2bXHZYTwme1s3sxM6DojdM7dvhHivS8dPFtno8g/9dw+7/7HAhpopuu
+	 5XxDXiysN8EXihsmxECzO/+/GP/f9+KAaA57zB65V6M5DUdFnDCk036KMBRoYnfkHcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381060;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7eDSjs+HexiJkw3axB1OiXgXcwZNO+vYOeVsrIZOxe8=;
-	b=O1mM7W6kuHvrN++pAm4ALGkWh+FPmp09Or7u6+oT5ZiAYKiAaOK2ARYpF/pMQSPLfgnR
-	 /JwidaHS/y5sG2zbU3CvynccEJoX3MCam4w0dHcqQuKG13ADWXD03HkQGgNJmnlkdwPgu
-	 e2SGJhCa/Blhrj7FGzX0k+xBx+BDwkLFjNtIChWk2YZg8ecPxeDw50scO7Ee6PQqZGlJA
-	 xpmrsrUehbCocwfWQOUJtcUno/HwKUAenaGuDORrWMvMzAKv0YMndiNzY+sxlKhCCU5wm
-	 VSrtFFqExXqgLPghhQrpsRgRWImLhXljrbQZuQbVbpM0zsMUXe8kqxZq5ZR1ypXKQAg==
+	bh=8a1qj3jV0U64h8ocGpZIX/BI2MESLZWfzOmg2IX1kF8=;
+	b=ZneogaGNDBwHYfxLgfaMq8D2//R+ieqWvP5ortgFKsn4QyyknKxmJBmcibD8BXfaH2C0
+	 pgw7QOfmdPiHUbPaTfwUt9C5emvWjPQxq10xX5a7Px72ifV7okqpPGV6c0a5iyVlIfCeq
+	 07u8N3mgaE0h0j71tRbaZ2cFfBH/VGIhqYzRoSyHZc7R3Tp5F2qV2odaxofVwHraLPv+A
+	 RLijlTihWq8PRiDMx3TH3guRw5uOdzuGa7Xj8lUfVf8Yo+XMH0iRFRx3R0sGHpJlv02r/
+	 QP0JwKJ3KRjOwY+ikl1NmMh/a5+KfGO2yF8tnBFsf0vV1TJJeuwSNZGdidA9pX/ksRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yX+fm1ZJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dva2YtfO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5276A606A32C;
-	Fri,  4 Dec 2026 10:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A86606A337;
+	Fri,  4 Dec 2026 10:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yX+fm1ZJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C195E1F000C2;
-	Fri,  4 Dec 2026 10:44:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dva2YtfO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 094F31F00897;
+	Fri,  4 Dec 2026 10:44:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381058;
-	bh=7eDSjs+HexiJkw3axB1OiXgXcwZNO+vYOeVsrIZOxe8=;
+	s=korg; t=1796381060;
+	bh=8a1qj3jV0U64h8ocGpZIX/BI2MESLZWfzOmg2IX1kF8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yX+fm1ZJs2BH+y4kMrPjgOY0R9MLOIFiGe3oe5cozlRfMZBW2W+apfQ5SuDAD8W1+
-	 QKTQLqccuflihiMcnQScR3aNHsYNqG7YqfAetHR4NK5PYf7dKASCkUImmB28zjnczz
-	 PtnV8tawUGfz/LPR1s/LjXAqm1AFcQBJAtEwnrDc=
+	b=dva2YtfObAKY+1bBw7fVH6pUUmRJn6Nu3AFJXroZzNnHh6/NgENarPMH5HT9LC1RB
+	 kmVVPcBFMcUQfuIArJeee5k/NR8T+A7dpbCMmgDOkUe8LzQTdOoDv7mRz0ut1udCqS
+	 FvdA87pLjAvbTIB+KpCBRr9svAODmC7xCf9CB5VQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
 	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Hugh Dickins <hughd@google.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Zach OKeefe <zokeefe@google.com>,
-	SJ Park <sj@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	Lance Yang <lance.yang@linux.dev>,
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-	Pedro Falcato <pfalcato@suse.de>,
 	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 541/742] mm/khugepaged: dont map folios that are not uptodate in MADV_COLLAPSE
-Date: Fri,  4 Dec 2026 19:06:45 +0900
-Message-ID: <20261204100649.540081868@linuxfoundation.org>
+Subject: [PATCH 7.3 542/742] mm/memfd: handle GUP pins more reliably when write-sealing
+Date: Fri,  4 Dec 2026 19:06:46 +0900
+Message-ID: <20261204100649.564505162@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -78,53 +71,56 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 043a2260b96ffc13121a1dd65282e67eb2e1d8a8 upstream.
+commit d369ba5a46c65c54b94c94713ca1fb4ad6a87ebf upstream.
 
-madvise(MADV_COLLAPSE) can map PMD-sized pagecache folios that are not
-uptodate. For example, shmem fallocate() can put such folios into the
-page cache.
+memfd_wait_for_pins() detects GUP references by comparing a folio's
+actual refcount with its expected refcount. As spelled out by
+folio_expected_ref_count(), obtaining the expected refcount when there
+can be concurrent folio (un)mapping is racy.
 
-collapse_file() already refuses to proceed with folios that are not
-uptodate. Let's just do the same in try_collapse_pte_mapped_thp() and skip
-such folios, leaving handling to the page faults.
+So it is possible that a changing folio mapcount can race with our
+check for GUP references, and F_SEAL_WRITE might succeed even if there
+are some, allowing file contents to be modified after sealing.
 
-Note that collapse_file() effectively clears shmem folios through
-shmem_get_folio(); let's keep this fix simple and simply let the page
-fault path deal with that.
+For folios with a reliable pincount, detect FOLL_PIN references using
+folio_maybe_dma_pinned() before falling back to the refcount comparison.
+For small folios without that, the 1024 pinning BIAS makes it very hard
+(although not impossible) to misguide the refcount comparison.
 
-Fixes: 34488399fa08 ("mm/madvise: add file and shmem support to MADV_COLLAPSE")
-Reported-by: Chris Mason <mason@kernel.org>
+This improves FOLL_PIN detection for folios with a pincount. Handling
+FOLL_GET and small folios requires a more fundamental change.
+
+Fortunately, most interfaces that allow for GUP'ing such pages use
+FOLL_PIN, in particular interfaces using FOLL_LONGTERM. However, we
+still have some FOLL_GET leftovers ...
+
+Fixes: 05f65b5c7090 ("shm: wait for pins to be released when sealing")
 Cc: stable@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>
 Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Acked-by: Hugh Dickins <hughd@google.com>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Zach O'Keefe <zokeefe@google.com>
-Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Link: https://patch.msgid.link/20261103-fixes_core_2-v1-1-f332954f1df4@kernel.org
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Link: https://patch.msgid.link/20261105-set_huge_pmd_uptodate-v1-1-a78d8a1b7117@kernel.org
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/khugepaged.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ mm/memfd.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1912,6 +1912,12 @@ static enum scan_result try_collapse_pte
- 		goto drop_folio;
- 	}
+--- a/mm/memfd.c
++++ b/mm/memfd.c
+@@ -32,6 +32,13 @@
  
-+	/* Leave any uninitialized folios to the page fault path. */
-+	if (!folio_test_uptodate(folio)) {
-+		result = SCAN_FAIL;
-+		goto drop_folio;
-+	}
+ static bool memfd_folio_has_extra_refs(struct folio *folio)
+ {
++	/*
++	 * Use the precise pincount where available to avoid racy refcount
++	 * comparisons.
++	 */
++	if (folio_has_pincount(folio) && folio_maybe_dma_pinned(folio))
++		return true;
 +
- 	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
- 	switch (result) {
- 	case SCAN_SUCCEED:
+ 	return folio_ref_count(folio) != folio_expected_ref_count(folio);
+ }
+ 
 
 
