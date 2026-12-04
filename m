@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388252;
-	b=lLo+U1gIsvz5Dd9TMZmRRGWp/MRYMJsGTTZUbGXcn13nLtcD2i5WQx+0o2boYhL0okMa
-	 5s8fxHl9tePMyyS8orQAxsGEVZFHYP7UtR6OQcfUUxJdmldWvdFrFjVC/VhEjLDgFRiwA
-	 CyCG6Wjv8eQDegliNDBb5FpDpIENgs9f/FR/eXDkVAfj0zze2ljhGW/RuHPrWBWpkvM1F
-	 NO/nLmM52a6NGnv9BUOh6unhLaX3hISMUR6GdZBye4f0pHFZ5Mq/iJw4ENl/ex6fgBE2x
-	 Fi5x0kf80Fg8zf+B5c0w0YkCAg1yQLQXqz6Jtr1OWebgSKoOisT7fxAErSz8C3cphFg==
+	t=1796388255;
+	b=yb0cyNNC6elrgjX/KizxPjJdSsxnLHLrUoi4NlrH1gHz11XVxOkfC/HhC7ctaRPVxZTG
+	 mY90/GlqhLyWzFFSh8BCpxF8ZhUNzFE62Xhn/q9XDwm1Y8Wo0TdVgtqfq5QTu5XuAarow
+	 TZA+qY/OfaBmKbeYnxyigD0LM/TWPQjIvVUtv9iNBIdg5loKptJUPuB4N8V7pW8rA+SF5
+	 +ij4O64vQZazFiW/VhNEIV00m3h6HWQZg0F4Wl0T2I2+NMHD5jguQYsaMmqxnwBmNpKZW
+	 BMPYGzxkZDe9OX9HfIFM2Jw3SQdHgN+FfSiSjpGiArs3LCgbGysUeV2XXUe7w0RLqnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388255;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sopUwC4GGf5mhsIV0ERssGMZ2wv15YLsauNCf++2WWU=;
-	b=YDbqWxZWCZWMlK68WITXkwCZ9/uRX075su7CvNtG2EaI2z59/GZWeWD87ndSaG51X3+y
-	 k7S52fW35Bp+zSF7YbEcuuSNQMtdwyzWGK8W61ugdQhfji6LoNg/GyBRdOFqOiuRez9kV
-	 4AzXa/+5MqhSKaRxd+fNvS7WcoyM/qj15ZWrkg71ujRv8AquJWmPch2LlbKFxS1bYHdAV
-	 a7uNnOx3u3z4HaMfEB55WoPQ7Ga4XiXVHtwM7hkka2PuYd/6SgpSkfruZsZSHBEC8bJqO
-	 MQD2p1I1mbzgZ32JwZohy0GS0KppldFkD6pJwxGCyreIRhTqNFsGRLh8ZHd2u8hSwLg==
+	bh=vvY1+dsU0x2MN8jg/OOhs0aEVMko03XJbqwSHr+4RLM=;
+	b=Sgm45Oo773QG9Ltj1SCG1Fv7xmfKd5cEBp5WK6XtCiDsb0DNtb21mde7R5BVU+4gxRqq
+	 c5XcnSwisDRfrDatN6JWFWg3f759JR2PubLpAFDmVxudttmX+1FgytpBr2gg7zBY7i/Rt
+	 UDRqvDWzYKOxzgsIijaQbBh9cDDJc3rPPaxXjBPKRfuF832ZmDY2wtM9hris2kfzTRI7f
+	 BHTE8V04f2fjt8g8kgquFPWbEqojVXk2+Tf8laRS1XZIzgy58ydbpddMKLxW3Qvv9z4Of
+	 tsOpVb6oNs9fJRJ5Rb20HAmN7yg4dGsnAXVUtI1mX3Sq/cbECnh1Vh54NOyCDmWocFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oofHZhWp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NyGxNR7a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FF9606A32C;
-	Fri,  4 Dec 2026 12:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45E0606A322;
+	Fri,  4 Dec 2026 12:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oofHZhWp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25B811F000CE;
-	Fri,  4 Dec 2026 12:44:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NyGxNR7a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA601F000CE;
+	Fri,  4 Dec 2026 12:44:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388252;
-	bh=sopUwC4GGf5mhsIV0ERssGMZ2wv15YLsauNCf++2WWU=;
+	s=korg; t=1796388254;
+	bh=vvY1+dsU0x2MN8jg/OOhs0aEVMko03XJbqwSHr+4RLM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oofHZhWpEUBzooNlRkw8i1BUZdHQr4/2P+8AsU2KWM6LCaioUisFGotwygHYQTIKf
-	 arQcT2E6OQY05ci/jn6tMYujjDIHFka65LPyhCAlm56CiM8c50lRQ3H14iuhTVCBpN
-	 yKYdGKqACDttDWvkYrv8Bg4Ag0nwR+HEfPEozdwI=
+	b=NyGxNR7aJ3+MmHZkT0r73uXzAD643kizYUzGTAzbthqAUEp6n08JjcK+Zxtl6PZoW
+	 MUsIskxd2bNxcACXrKtslWaFKrUOo/BDJmBQicQIuSSt5qCG7XhlZ1zW8hnYo6StXG
+	 RlXNt2qBtXtOq2HbUeTgaQyJiWOWq0RAonzE1EOo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>,
+	stable@kernel.org,
+	Xin Long <lucien.xin@gmail.com>,
+	Kyle Zeng <kylebot@openai.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0492/1059] net: mana: report RX checksum offload for IPv6
-Date: Fri,  4 Dec 2026 19:00:23 +0900
-Message-ID: <20261204100656.978147640@linuxfoundation.org>
+Subject: [PATCH 6.1 0537/1059] sctp: avoid requeueing pending control chunks
+Date: Fri,  4 Dec 2026 19:01:08 +0900
+Message-ID: <20261204100658.117212234@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,59 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-commit bbcd02741c4cfbf9e1c59b1906f21ef772bd15eb upstream.
+commit 665b4149e91b781a71bce8637c3a4d7d64dba05f upstream.
 
-The hardware validates TCP and UDP checksums for both IPv4 and IPv6 and
-reports the result in rx_tcp_csum_succeed and rx_udp_csum_succeed.
-However, mana_rx_skb() also requires rx_iphdr_csum_succeed before it
-sets CHECKSUM_UNNECESSARY. That bit is only set for IPv4 (since IPv6
-has no header checksum), so IPv6 TCP and UDP traffic is always
-checksummed again in software.
+The T4 and RE-CONFIG timeout handlers take a reference to their cached
+control chunk and submit it through SCTP_CMD_REPLY. A previous
+transmission can still be on the control outqueue when output is corked
+or suppressed, or when sctp_packet_transmit_chunk() could not append the
+chunk.
 
-So, only look at the L4 result. For IPv4 this makes no material
-difference since CHECKSUM_UNNECESSARY only covers the L4 checksum, and
-ip_rcv_core() always verifies the IPv4 header checksum in software.
+sctp_outq_tail() then adds the same list node a second time. Re-adding a
+non-tail entry can corrupt the list without being caught by the
+insertion-time list checks. A subsequent flush or association teardown
+can access an already freed chunk. The ASCONF path is reproducible by an
+unprivileged SCTP socket owner in a user/network namespace, with KASAN
+reporting a use-after-free in __sctp_outq_teardown().
 
-Between two Azure Standard_E16s_v6 VMs (VF enabled), IPv6 TCP and UDP
-packets (including VXLAN over IPv6), now arrive with
-CHECKSUM_UNNECESSARY instead of CHECKSUM_NONE, so GRO no longer
-checksums them in software. Calls to __skb_gro_checksum_complete() on
-the receiver during an 8 second iperf3 run:
+Check sctp_chunk_pending() in both timeout handlers before taking the
+extra reference and issuing SCTP_CMD_REPLY. If the chunk is already
+linked, leave the existing entry for normal output processing. Keep
+the remaining timer and error-handling commands unchanged. This also
+covers RE-CONFIG retransmission after sctp_assoc_rm_peer() moves the
+request to another transport and starts its timer.
 
-                               before    after
-  TCP/IPv4, 12.2 Gbps              23       28
-  TCP/IPv6, 12.1 Gbps         8728419       25
-  UDP/IPv6, 1.5 Gbps          1071380       20
-  TCP/VXLAN/IPv6, 10.9 Gbps   7934373       18
+The issue was found by an LLM.
 
-Cc: stable@vger.kernel.org
-Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
-Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-Link: https://patch.msgid.link/20261109142856.779955-1-hamzamahfooz@linux.microsoft.com
+Fixes: 2e3216cd54b1 ("sctp: Follow security requirement of responding with 1 packet")
+Fixes: 7b9438de0cd4 ("sctp: add stream reconf timer")
+Cc: stable@kernel.org
+Suggested-by: Xin Long <lucien.xin@gmail.com>
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/20261107030532.32310-1-kylebot@openai.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/microsoft/mana/mana_en.c |    7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ net/sctp/sm_statefuns.c |   16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -1153,10 +1153,9 @@ static void mana_rx_skb(void *buf_va, st
- 	skb_checksum_none_assert(skb);
- 	skb_record_rx_queue(skb, rxq_idx);
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -1121,9 +1121,11 @@ enum sctp_disposition sctp_sf_send_recon
+ 		return SCTP_DISPOSITION_DELETE_TCB;
+ 	}
  
--	if ((ndev->features & NETIF_F_RXCSUM) && cqe->rx_iphdr_csum_succeed) {
--		if (cqe->rx_tcp_csum_succeed || cqe->rx_udp_csum_succeed)
--			skb->ip_summed = CHECKSUM_UNNECESSARY;
--	}
-+	if ((ndev->features & NETIF_F_RXCSUM) &&
-+	    (cqe->rx_tcp_csum_succeed || cqe->rx_udp_csum_succeed))
-+		skb->ip_summed = CHECKSUM_UNNECESSARY;
+-	sctp_chunk_hold(asoc->strreset_chunk);
+-	sctp_add_cmd_sf(commands, SCTP_CMD_REPLY,
+-			SCTP_CHUNK(asoc->strreset_chunk));
++	if (!sctp_chunk_pending(asoc->strreset_chunk)) {
++		sctp_chunk_hold(asoc->strreset_chunk);
++		sctp_add_cmd_sf(commands, SCTP_CMD_REPLY,
++				SCTP_CHUNK(asoc->strreset_chunk));
++	}
+ 	sctp_add_cmd_sf(commands, SCTP_CMD_STRIKE, SCTP_TRANSPORT(transport));
  
- 	if (cqe->rx_hashtype != 0 && (ndev->features & NETIF_F_RXHASH)) {
- 		hash_value = cqe->ppi[0].pkt_hash;
+ 	return SCTP_DISPOSITION_CONSUME;
+@@ -6193,9 +6195,11 @@ enum sctp_disposition sctp_sf_t4_timer_e
+ 	 * chunk, it MUST be the same (including its serial number) as the last
+ 	 * ASCONF sent.
+ 	 */
+-	sctp_chunk_hold(asoc->addip_last_asconf);
+-	sctp_add_cmd_sf(commands, SCTP_CMD_REPLY,
+-			SCTP_CHUNK(asoc->addip_last_asconf));
++	if (!sctp_chunk_pending(asoc->addip_last_asconf)) {
++		sctp_chunk_hold(asoc->addip_last_asconf);
++		sctp_add_cmd_sf(commands, SCTP_CMD_REPLY,
++				SCTP_CHUNK(asoc->addip_last_asconf));
++	}
+ 
+ 	/* ADDIP 4.1 B5) Restart the T-4 RTO timer. Note that if a different
+ 	 * destination is selected, then the RTO used will be that of the new
 
 
