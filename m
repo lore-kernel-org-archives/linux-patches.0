@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383836;
-	b=w4G2qeYLiEI+7XP41/IZIxypqg8GCk+Qbckb5g7lZV/ledT+F57ACOMSthA4s4+aXo/Q
-	 cmT91qul5SmX/s6VgibpZudoJKCUmbazWGnuGTxkcWNHjuFV2zLKn8jEk3aV0Jua4SCAD
-	 uqIDp1F6GyTvFdxxT+1cB1I1BmJSRhGyCBVDv9xuWBawjuN81ZDdSorVSurLg1DotaK9T
-	 NCnK4hrZqwV7CEDRExGeT7Vxf3Jwrwn7tR4NXSsjBikArsyQUO3sT8SgbXFjZ9xXQpC9g
-	 vywEOM/mRb6tIsKJqjWy95C01RThGBDGy+R5OpQvT5HzC5nsa4cz7dyTYaOjinj5sAA==
+	t=1796383838;
+	b=1lPt7OT62j3uZJuugK2c170S1cmeWQekf76iS/6GxzEg6UA1UXOEd/3/N5ryUI+GjDQd
+	 obGZriXkYJdSxIZQpd3r8okW3whvDcZPm45w7CigOJAftM/dFPA4oQj5tOA45g9i/8Ck4
+	 q1Y97phSxvHhlf1+e1FlkzqfZF7Wi73VsFi9Kd3k3E0Xk+6VK6bTEjLOhi4UUTovxHCFy
+	 GcvAJ/6Y0M0Gm1Umj4F4YWsAmAckSMpEZa+lQqSM6roD0Z3kc7Y+lE3FlNmzhjBZ4rfoI
+	 ra5avivOQ3LxMlA7qfKzSjGB7i2T5PVpdVXEY+BjkyJFt9vR1UKE+TyE2dRgA3IvVhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NtVh+YrI0KpiKqMk/5n2QxFB19O0DLmYyObe1h2Jl18=;
-	b=0ndKejsT0Y2psNjgpTy8jfgLrUPx2Jnv2ovUK/iVuMlAkGLVcD1x+wMyaxXizRUBolbD
-	 NhcsgFWwCUWgZFBRyLAOJra5C97XJ6W+VQMaGnLniWLvZt7T51KREK6xBEbyztQAKdFQe
-	 JmXhyvZedJ90EkwkZ7Ej0F6JE+NZOa0O4YcezvXEKu+1FSDJcBTc870plofwQJGD4CneE
-	 WoS+sLiPA6uOaFSYrmoJfxI/R45WL49bNKIIKkOrLtJaK4bXjHjU6FMnr5drty8ExSXza
-	 76+8B3eyrspvPlwxxcry6nOqJSIxwr2oG2wlMb2jcz13x2M3SMTmreHbUQC8CprCj/w==
+	bh=y+h7pIPWB8oRFSFb3+uduCeW0aBTXceMkFk3gZWkQuM=;
+	b=hX9cvXkX3qirnpk5kRmWxCkudWWSNovmbi3VhaGUfndXVG85gZUUbxuV78YjSFHBt1Zg
+	 CY+FJ+x+5N78RaaqZgbMVokUCqGPWmkVmmlTL6BOB9MR3fPuU8uNJ6YyKJjx4FuU1YtwO
+	 TlZFPo5RvnIE4I4/v901VntrWNcEKk8QWoOWNAwG/W6vt/JmFrutfiTNCJNDKDG/mTiDJ
+	 MbcswAyeNIajavfxpOyskIddsr361cumZSKlTuodfdtwVonx8MQj89JjucXOj6px5BIKw
+	 3EdmOcMRxZxjQsfjOXFr49hC8+9tgrLQCmBBv/fSSjPrM5CBatbTywAszkgoqhSs9Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jjkJjKCn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MLlbWHpk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3770C606A32C;
-	Fri,  4 Dec 2026 11:30:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76543606A322;
+	Fri,  4 Dec 2026 11:30:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jjkJjKCn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA0001F000C2;
-	Fri,  4 Dec 2026 11:30:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MLlbWHpk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1FEA1F000CE;
+	Fri,  4 Dec 2026 11:30:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383836;
-	bh=NtVh+YrI0KpiKqMk/5n2QxFB19O0DLmYyObe1h2Jl18=;
+	s=korg; t=1796383838;
+	bh=y+h7pIPWB8oRFSFb3+uduCeW0aBTXceMkFk3gZWkQuM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jjkJjKCnIBXLtoIxgyuhM62MgVTQ1nTO3v4ELp9bhKblMwhYg/pLKO/xbF99lHFns
-	 IglUlM8xIIU7Zz3DwjOpQpumGRCBDWHHOcLS0GGFWMVHakmv9upmb+ZyaYnooWWr74
-	 ahA3uTiqG7jl+blqrJejxO1UhYydxoRg7Vw6nc9Q=
+	b=MLlbWHpkQhTF0+X2IMzW5d+4XLAsoO14W08r5BBIX5yclyHFXqs/LKk9aVC3G7Ecm
+	 3Z9l56qxzeILWTxX3CX3c1aAipnX/58UJx+LfrzvkcEJCL3s2HNab9/ESSkrdFOlHl
+	 ixj+iI6x7XahcQj1FNe+AqCexlSRDCQfi6+hN8eY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aristeu Rozanski <aris@redhat.com>,
-	Andrew Luebke <andrew.luebke@gmail.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>
-Subject: [PATCH 6.12 371/555] EDAC/i5000: Fix slot number passed to determine_mtr()
-Date: Fri,  4 Dec 2026 19:06:54 +0900
-Message-ID: <20261204100624.061030997@linuxfoundation.org>
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.12 389/555] iavf: fix ASQ command buffer leak on init failure
+Date: Fri,  4 Dec 2026 19:07:12 +0900
+Message-ID: <20261204100624.546010854@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,55 +70,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aristeu Rozanski <aris@redhat.com>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-commit a088b092a8962db62327690ae2d0d68827e81229 upstream.
+commit 2a1f106379a90ce7ac63f96a57c241a4cf20a983 upstream.
 
-When the logic mapping branch/slot/channel was reworked back in
+iavf_alloc_adminq_asq_ring() allocates cmd_buf before the remaining ASQ
+resources. If iavf_alloc_asq_bufs() or iavf_config_asq_regs() fails, the
+unwind path elides cmd_buf while freeing the other allocations.
 
-  64e1fdaf55d6 ("i5000_edac: Fix the logic that retrieves memory information")
+The ASQ count is not set until initialization succeeds, so the shutdown
+path cannot reclaim the buffer. Free cmd_buf in the common unwind path.
 
-i5000_init_csrows() was not updated and kept passing twice the number
-of slots to determine_mtr(), which leads to accessing past the end of
-i5000_pvt.b1_mtr[]. This was found by KASAN.
-
-Fixes: 64e1fdaf55d6 ("i5000_edac: Fix the logic that retrieves memory information")
-Signed-off-by: Aristeu Rozanski <aris@redhat.com>
-Signed-off-by: Andrew Luebke <andrew.luebke@gmail.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Tested-by: Andrew Luebke <andrew.luebke@gmail.com>
+Fixes: d358aa9a7a2d ("i40evf: init code and hardware support")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20220921181009.oxytvicy6sry6it7@redhat.com
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-6-anthony.l.nguyen@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/edac/i5000_edac.c |    4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/net/ethernet/intel/iavf/iavf_adminq.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/edac/i5000_edac.c
-+++ b/drivers/edac/i5000_edac.c
-@@ -1250,14 +1250,12 @@ static int i5000_init_csrows(struct mem_
- 	struct i5000_pvt *pvt;
- 	struct dimm_info *dimm;
- 	int empty;
--	int max_csrows;
- 	int mtr;
- 	int csrow_megs;
- 	int channel;
- 	int slot;
+--- a/drivers/net/ethernet/intel/iavf/iavf_adminq.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_adminq.c
+@@ -60,6 +60,7 @@ static enum iavf_status iavf_alloc_admin
+  **/
+ static void iavf_free_adminq_asq(struct iavf_hw *hw)
+ {
++	iavf_free_virt_mem(hw, &hw->aq.asq.cmd_buf);
+ 	iavf_free_dma_mem(hw, &hw->aq.asq.desc_buf);
+ }
  
- 	pvt = mci->pvt_info;
--	max_csrows = pvt->maxdimmperch * 2;
- 
- 	empty = 1;		/* Assume NO memory */
- 
-@@ -1268,7 +1266,7 @@ static int i5000_init_csrows(struct mem_
- 	 * to map the dimms. A good cleanup would be to remove this array,
- 	 * and do a loop here with branch, channel, slot
- 	 */
--	for (slot = 0; slot < max_csrows; slot++) {
-+	for (slot = 0; slot < pvt->maxdimmperch; slot++) {
- 		for (channel = 0; channel < pvt->maxch; channel++) {
- 
- 			mtr = determine_mtr(pvt, slot, channel);
 
 
