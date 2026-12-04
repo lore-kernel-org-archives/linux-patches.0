@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385467;
-	b=gQj4rz1yOCK06MUfszpAECuEICaSYzV7WT82GRrCMptDekQIPa1/odVXScw2oq1CVwec
-	 o9RJCuzqUlEgIzwjK12pv+7BfRVNJEAZkNq3oU5pEtpQE7TggAE/hmY+ciWZwaEjcqj+S
-	 tZ3XEraAlDmRju4mxP1WvT1SdHHgU0PwZpFE9GYUGDt9UT0S0EbPYdjKp9JLtuALeM98T
-	 rtcRNQhgUiG4NK4a3CiD7QEw0FL4l9Bz/SXJz12fFypRIaVXJGLjsF11WBMk4uMsQ6hfg
-	 P327MX9Hc6DVtpT4lFbWKhGCax4Ciz1TNcNkZfjM3I5YsjkhnEbGFoA2AQ+H0KaZO5g==
+	t=1796385471;
+	b=NBGvLYE8u/ypGlyY2LLgUeXIY5t3/14QAwkO9qbM1d7LbQMQJrtWFU2dsfH4yYP2M6f8
+	 /54kToswGF/ddgoOR+iGVDZkQUW0MXvuFWS3Wc9aVjCe7jaBnDJqk6obZ8vwfmwKzpDNV
+	 9aiqNRXdn/7DWIpb3rSoraLr/T/pKsU4aAKCIw4ONFae5BIgkgw+UB94q32i9XB5Ub3w2
+	 e11AScbWEERGM0/SyX9WABnpNluh7Zxpfq0x9GbFJ1YUM92ZFV5WOqI3omxDj/I3o7j9O
+	 5AGB9O2bJlCVxI/B8crCOGsOK7VTqAEAM3BlWV2JDrBXXd1SpJVt5YEopW6EeNfSPkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YTJN3mB+opF3IU42J5NiyZqk5rb1K1XzlfIK9iAw4js=;
-	b=qO7qW9XTMmk75arLBlQCF2Lg9OihPY7SG/zyD40yeJQjBqZ3WSwPiFrJNV0lEmvbHM4B
-	 uPhD6KOFWtw6UFrL6t878D7kDFZghUiDXt3I5fO+3YJYbLbpjn2qQPV09+ZHru8504HRg
-	 IgqP+5qMO8lKU4d8cS5AXwfG4ZhAIuoM6vKTo8pY84SJpKvIhgn30+W9xIYwRX1KBSbsi
-	 UD+FLjLF0/+iYTh2Q+9Dehugi0KYYIr/nY3q1Au1gt0GrLgEb6TxnpRV2r39ZQy2SDGyD
-	 0LllzjRHHlbL8+UMxrQJr8n0AOTH9eSt503rxnySh7QdLFc7WH6YdTzvVezG5VWigeQ==
+	bh=VoZLih6R8nPEAZnw3A2aUPoWuEVPhu9IXLLYr2X3tY4=;
+	b=u6IZtob/bwDjpSKflRMqFJMIkMe2BYThNBFUx+T1iOnzA2PYJgP9met6O/g2+ubGjTsp
+	 YU87IY89XQlkP7t5rV7F7awRRmSqIP9NZ1H6M9Sf4mcvl6hbdtH2NOhrpPvJdJfd2+tZk
+	 nTBq32pRjaz3/Ijs0/FmFBszUK9L/KT7gqHVQhw4YNePa/QMglNqE2KElPBRUk8R+vb4T
+	 SLu7qEq6QfJL7yUAhW7IYPzKy3I9yTIctTGHMG3ODDipZ4hP8tct6fOwRUtn3LztyAASU
+	 gA5RnkDv796ZJWQ2SJy8F2nwCtuRWLPTJrGBW1fRpHjtLm/2wsYCuFapp//lyb7L/MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=embB3S+n;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=crFhi6+a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB71606A32F;
-	Fri,  4 Dec 2026 11:57:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16190606A682;
+	Fri,  4 Dec 2026 11:57:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=embB3S+n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8CC51F000C2;
-	Fri,  4 Dec 2026 11:57:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=crFhi6+a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AEEB1F00935;
+	Fri,  4 Dec 2026 11:57:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385467;
-	bh=YTJN3mB+opF3IU42J5NiyZqk5rb1K1XzlfIK9iAw4js=;
+	s=korg; t=1796385470;
+	bh=VoZLih6R8nPEAZnw3A2aUPoWuEVPhu9IXLLYr2X3tY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=embB3S+nL8mdcTTy0SnIdMgcw+/sGaCTYYts2me+tjq/C3PwSUpqgbVHXbsGd6qIl
-	 C62IXl+kFHD1DCnC7cD43UMsyy6Dn9BhsWd+LBuiGZvOIIV+Pheh8JsYth6np1Bni/
-	 6+zvSO/PXWlJLXVv5BX1OiAm9vJzCh7t4VBo38U8=
+	b=crFhi6+atPGtDJEEyzQPwpFzaeogvai6+hFDdL0sWKUF54j5M/iM/Ew4/wsWhnuTQ
+	 HhRzzTcrYYNgZhnW33WmTKKMrMKtSNy9LOdGXmsZvbT5iNnyWxnP8TBxlLsGe6wIlf
+	 NTJ2aU5DwQPduHP/RW0vWIaMcP3S6EWnO+uzxHKQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrey Misiurov <andrey.misyrov@gmail.com>,
+	Tim Budding <tim.budding@gmail.com>,
 	Xin Long <lucien.xin@gmail.com>,
-	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
-Subject: [PATCH 6.6 0567/1167] sctp: fix ASCONF address change on single-homed hosts
-Date: Fri,  4 Dec 2026 18:59:54 +0900
-Message-ID: <20261204100716.818096921@linuxfoundation.org>
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.6 0568/1167] sctp: fix I-FORWARD-TSN handling of fragments on other streams
+Date: Fri,  4 Dec 2026 18:59:55 +0900
+Message-ID: <20261204100716.843875699@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,72 +68,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <andrey.misyrov@gmail.com>
+From: Tim Budding <tim.budding@gmail.com>
 
-commit 5175b2fb34c77cf2cd56a290affa45412cb3a228 upstream.
+commit 5b9cfc6491a6e32e7315dc222992c7dbd5baa3e9 upstream.
 
-Commit 9b2854f86f0b ("sctp: don't free the ASCONF's own transport in
-DEL-IP processing") refuses a DEL-IP of the transport the ASCONF was
-located by, so that a later wildcard DEL-IP cannot use it after free.
+sctp_report_iftsn() incorrectly frees queued I-DATA fragments in two
+cases. First, it drops any queued fragments with TSN less than or equal
+to the New Cumulative TSN. This prevents reconstruction of messages
+still being received on other streams and can fully block an ordered
+stream. Second, it calls sctp_intl_abort_pd() if the New Cumulative TSN
+equals the highest TSN seen. This check exists for association resets
+but can be inadvertently triggered by any I-FORWARD-TSN that arrives
+before data with a higher TSN, causing data loss and, if a partial
+delivery is in progress on an ordered stream, an aborted association.
 
-This also breaks the single-homed address change (RFC 5061 5.3.2). The
-host sends [Address Parameter L] [ADD-IP S] [DEL-IP L], the association
-is located by L, and DEL-IP L is now refused. The sender never gets an
-all-success ASCONF-ACK, keeps src_out_of_asoc_ok set and stops sending
-data, so the association stalls.
+Fix the first by freeing fragments from sctp_intl_skip() based on
+stream, U bit, and MID instead of TSN. Fix the second by moving the call
+to sctp_intl_abort_pd() from sctp_report_iftsn() to the corresponding
+reset handlers.
 
-Fix the wildcard DEL-IP instead: look up the transport of the packet
-source rather than reusing asconf->transport. Both DEL-IP paths can
-now free asconf->transport, and chunks bundled after the ASCONF still
-use it, so point it at a surviving transport: the packet source for the
-wildcard delete, the primary path for a plain one.
+Observed in real use as unexpected message loss. Reproduced on an
+unmodified kernel with the sctp_ifwdtsn.sh selftest added later in this
+series, which passes with this fix. Reproduction and fix done with AI
+assistance.
 
-Found by manual code inspection while reviewing a backport of commit
-9b2854f86f0b; reproduced on a two-namespace single-homed renumber.
-
-Fixes: 9b2854f86f0b ("sctp: don't free the ASCONF's own transport in DEL-IP processing")
+Fixes: 47b20a88566f ("sctp: implement report_ftsn for sctp_stream_interleave")
 Cc: stable@vger.kernel.org
-Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+Signed-off-by: Tim Budding <tim.budding@gmail.com>
 Acked-by: Xin Long <lucien.xin@gmail.com>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Link: https://patch.msgid.link/20261105050225.49292-4-tim.budding@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/sm_make_chunk.c |   17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ net/sctp/stream.c            |    2 ++
+ net/sctp/stream_interleave.c |   32 +++++++++++---------------------
+ 2 files changed, 13 insertions(+), 21 deletions(-)
 
---- a/net/sctp/sm_make_chunk.c
-+++ b/net/sctp/sm_make_chunk.c
-@@ -3191,9 +3191,12 @@ static __be16 sctp_process_asconf_param(
- 		 * packet MUST be deleted.
- 		 */
- 		if (af->is_any(&addr)) {
--			sctp_assoc_set_primary(asoc, asconf->transport);
--			sctp_assoc_del_nonprimary_peers(asoc,
--							asconf->transport);
-+			peer = sctp_assoc_lookup_paddr(asoc, &asconf->source);
-+			if (!peer)
-+				return SCTP_ERROR_REQ_REFUSED;
-+			sctp_assoc_set_primary(asoc, peer);
-+			sctp_assoc_del_nonprimary_peers(asoc, peer);
-+			asconf->transport = peer;
- 			return SCTP_ERROR_NO_ERROR;
- 		}
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -749,6 +749,7 @@ struct sctp_chunk *sctp_process_strreset
+ 	 */
+ 	max_tsn_seen = sctp_tsnmap_get_max_tsn_seen(&asoc->peer.tsn_map);
+ 	asoc->stream.si->report_ftsn(&asoc->ulpq, max_tsn_seen);
++	asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
  
-@@ -3206,13 +3209,9 @@ static __be16 sctp_process_asconf_param(
- 		if (!peer)
- 			return SCTP_ERROR_DNS_FAILED;
+ 	/* G1: Compute an appropriate value for the Receiver's Next TSN -- the
+ 	 *     TSN that the peer should use to send the next DATA chunk.  The
+@@ -1028,6 +1029,7 @@ struct sctp_chunk *sctp_process_strreset
+ 			LIST_HEAD(temp);
  
--		/* Don't free asconf->transport; a later wildcard DEL-IP
--		 * parameter reuses it.
--		 */
--		if (peer == asconf->transport)
--			return SCTP_ERROR_REQ_REFUSED;
+ 			asoc->stream.si->report_ftsn(&asoc->ulpq, mtsn);
++			asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
+ 
+ 			sctp_tsnmap_init(&asoc->peer.tsn_map,
+ 					 SCTP_TSN_MAP_INITIAL,
+--- a/net/sctp/stream_interleave.c
++++ b/net/sctp/stream_interleave.c
+@@ -1203,28 +1203,21 @@ static void sctp_report_fwdtsn(struct sc
+ 	sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
+ }
+ 
+-static void sctp_intl_reasm_flushtsn(struct sctp_ulpq *ulpq, __u32 ftsn)
++static void sctp_intl_reasm_flush_mid(struct sk_buff_head *reasm, __u16 sid,
++				      __u32 mid)
+ {
+ 	struct sk_buff *pos, *tmp;
+ 
+-	skb_queue_walk_safe(&ulpq->reasm, pos, tmp) {
++	skb_queue_walk_safe(reasm, pos, tmp) {
+ 		struct sctp_ulpevent *event = sctp_skb2event(pos);
+-		__u32 tsn = event->tsn;
+ 
+-		if (TSN_lte(tsn, ftsn)) {
+-			__skb_unlink(pos, &ulpq->reasm);
+-			sctp_ulpevent_free(event);
+-		}
+-	}
++		if (event->stream < sid)
++			continue;
++		if (event->stream > sid || MID_lt(mid, event->mid))
++			break;
+ 
+-	skb_queue_walk_safe(&ulpq->reasm_uo, pos, tmp) {
+-		struct sctp_ulpevent *event = sctp_skb2event(pos);
+-		__u32 tsn = event->tsn;
 -
- 		sctp_assoc_rm_peer(asoc, peer);
-+		if (asconf->transport == peer)
-+			asconf->transport = asoc->peer.primary_path;
- 		break;
- 	case SCTP_PARAM_SET_PRIMARY:
- 		/* ADDIP Section 4.2.4
+-		if (TSN_lte(tsn, ftsn)) {
+-			__skb_unlink(pos, &ulpq->reasm_uo);
+-			sctp_ulpevent_free(event);
+-		}
++		__skb_unlink(pos, reasm);
++		sctp_ulpevent_free(event);
+ 	}
+ }
+ 
+@@ -1232,11 +1225,6 @@ static void sctp_report_iftsn(struct sct
+ {
+ 	/* Move the Cumulattive TSN Ack ahead. */
+ 	sctp_tsnmap_skip(&ulpq->asoc->peer.tsn_map, ftsn);
+-	/* purge the fragmentation queue */
+-	sctp_intl_reasm_flushtsn(ulpq, ftsn);
+-	/* abort only when it's for all data */
+-	if (ftsn == sctp_tsnmap_get_max_tsn_seen(&ulpq->asoc->peer.tsn_map))
+-		sctp_intl_abort_pd(ulpq, GFP_ATOMIC);
+ }
+ 
+ static void sctp_handle_fwdtsn(struct sctp_ulpq *ulpq, struct sctp_chunk *chunk)
+@@ -1260,6 +1248,7 @@ static void sctp_intl_skip(struct sctp_u
+ 			sctp_intl_stream_abort_pd(ulpq, sid, mid, 0x1,
+ 						  GFP_ATOMIC);
+ 		}
++		sctp_intl_reasm_flush_mid(&ulpq->reasm_uo, sid, mid);
+ 		return;
+ 	}
+ 
+@@ -1271,6 +1260,7 @@ static void sctp_intl_skip(struct sctp_u
+ 		sctp_intl_stream_abort_pd(ulpq, sid, mid, 0x0, GFP_ATOMIC);
+ 	}
+ 
++	sctp_intl_reasm_flush_mid(&ulpq->reasm, sid, mid);
+ 	sctp_mid_skip(stream, in, sid, mid);
+ 
+ 	sctp_intl_reap_ordered(ulpq, sid);
 
 
