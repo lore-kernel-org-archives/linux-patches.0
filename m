@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383472;
-	b=2DT+cBv5N4MWUM6UmN8pKOvxwvlPCos6cViVujmtwTwOTd/9as6wqOeW4zZ4RkKvhUmg
-	 iQvbWM7g8yUi7fRj+UavpS3ySoxvMtq34DEV9KgUyFecsKhWNVqonFiR8f4lGL+KO5hg/
-	 V3YXCuFi6SCSlwP5qaF3F/ozOCxtUhTba3m6EwdprJfoYnRNoKfH1xAWMTMpTQ9wqdrCm
-	 nv3V850x/PKXGJli5mYmPSKWR52Um5m7BpaQ7rGoVbw1CfMO6imAstiyRbbsjc4NgKsU6
-	 sv2Ibli7MnrakD0Y68E3lmi16IQgtHPSfcZq1RHZABHVfqxT4Il8T2JhZgTiO+sgU9g==
+	t=1796383475;
+	b=jjTq62QA6id2sgMXjl2RyW+I3VukWsKL0L9GN1JeqtzRJ/5cKxX25IwSe+Ug1LjPQ9R5
+	 UW+BTEqSvv6b3bXQNuO3VqTxeEx24IwhYlNNxVScKKOiEB0AZE1gEyk5n/tcaZktRNBiR
+	 P8VDAma9l/mDlzfwNNndU+C21v9NGCgcpjyBVtXyV1rr+GhMKWCWb6WMgezMmGVdYZUoz
+	 RT8Ejt2QHrpMgZDpAUoRzBxaKWQcvMMCaAAJLBkRts66tG6pvVD9/t5TVY2SVIYrphBE0
+	 PhhRWssmEkV44qN/Iwo9bEgcXUgRxKwNIVlIVu52EQC1pSCFs5MDJNdri24blaI0Ehw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383475;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vm+WWSvBaNAEu3mJ4G/85mxR94TFB1VqFLxgOJpg9U0=;
-	b=OOXwPqi01/QofquqDRaiREOkZomGJE8bqm0DJQVxPdI5qgGEmyeX9u903ZbD5X/0/U6n
-	 Ls0QbVYu9XsChTiN3LaJ0R4XNHdkHHzDWFBW++KfmdACtqS3etv7hZTf1RyXXIy+L/ciB
-	 Wa4MBr+DxpJU91gQCCyDl4PP5CsSuSXr4mW2IVElLs6jFNfwJ/CYOoKay/mZbuEOVrJSB
-	 a/UjOsI5JUOQx719uUbQV8MMs2pY8mi/pU/ZwE54XKQJZqnjeVLi/v5xpid/MEcSR5NY6
-	 ETApzgAmBw3m3NsBPK4bE+YGnPd+7ZKtlTqeEaMt3JOctHEOKLKbB07Y4xztHPLCsAQ==
+	bh=AXv/pI9zLNXh2L8YF1nJ3vO0liY9BTiIuoEGF14et60=;
+	b=CJa+RRS/FIcmJu0FH7fx/xke82QEfiVwMAgD26CWgAnf/UgcGJOwiaDbSizc7WyKYHsW
+	 wJsbo+Yqv47z96NAu/ab+WJMeOp1bvYfotEnUzhUQV5P9Ag/N5SC8RGAqR5abeOsYnn1n
+	 rm44ZzPpBoINjacqY4AseWaGqajjyDaRjWVdWU/MK3B+Wj3WPZGktXwO1eqwEnBwILgh2
+	 Qj4U3UQLkCorubz4aUy58EwQzcaNpbg32NII6KVrOjCDJg4GCsSytGTTDknr1MF3bqmJs
+	 SI5wl4wm2QefO0oCDCksFreBhvfJEki4y+eZCGspBYy7MoOFbgz+I6dQw5ykrvFQwkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t8ixpLeC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c4pmoA1x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D78606A330;
-	Fri,  4 Dec 2026 11:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E55606A33D;
+	Fri,  4 Dec 2026 11:24:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t8ixpLeC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4ED71F00A05;
-	Fri,  4 Dec 2026 11:24:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c4pmoA1x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1600E1F000C2;
+	Fri,  4 Dec 2026 11:24:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383472;
-	bh=Vm+WWSvBaNAEu3mJ4G/85mxR94TFB1VqFLxgOJpg9U0=;
+	s=korg; t=1796383474;
+	bh=AXv/pI9zLNXh2L8YF1nJ3vO0liY9BTiIuoEGF14et60=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t8ixpLeCs1Wpd5D/nwGEjPF62Dg2c/s3n7xz2UAXDT4LoLcwO0OkmrnnMELLkqXZX
-	 JadYpRs038X8iPM8Joe6xpOfTr3hYqnTMeEwndG1EpVtvN8uYV5c7E9D6Cnxy8goak
-	 Kt94We77pMVxmeBXfx7s7ZyCNXs2TIWliZNzP0qQ=
+	b=c4pmoA1xsys8tiak+xIV1IoQZhsILr4wGtxEBzzHFIcTbNZw64i/T7HL+stze7t33
+	 VdomazX2Kv93Bf3PRgGGxOPCwPwm3C8z/3DjleRLxfnbcR3jU39IO+8DoFPnmbK84z
+	 5QQKHFf4bJkGAsMQ0w7pVMdoJ9j0nVJwXT+F3kxs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 239/555] tools/bootconfig: Use the registered global tracing parameter names
-Date: Fri,  4 Dec 2026 19:04:42 +0900
-Message-ID: <20261204100618.306483954@linuxfoundation.org>
+Subject: [PATCH 6.12 240/555] tun: complete the zerocopy buffer of packets consumed by XDP
+Date: Fri,  4 Dec 2026 19:04:43 +0900
+Message-ID: <20261204100618.339978126@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,117 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Antonio Quartulli <antonio@mandelbit.com>
 
-[ Upstream commit 51934668ca98f1b23c51ce4edea3c61018da342c ]
+[ Upstream commit 3896ae4adf5ffc11ffd0f7f42c3923e8dc195e75 ]
 
-The boot-time tracing guide lists four kernel.* keys that do not match
-the parameters registered by the tracing code. For example,
-ftrace2bconf.sh emits kernel.fgraph_max_depth, which bootconfig passes
-as fgraph_max_depth on the kernel command line. The function-graph
-tracer registers ftrace_graph_max_depth.
+When vhost-net passes a zerocopy buffer that tun_get_user() does not use,
+because the packet spans too many pages, the packet is copied and the
+buffer completed. If the copy goes through build_skb() and native XDP
+consumes the packet (DROP, TX or REDIRECT), tun_get_user() returns
+without completing it: vhost-net never gets the descriptor back, and
+closing the vhost-net device then blocks forever.
 
-Use the registered names in the guide and the exporter. Teach
-bconf2ftrace.sh to read those names, with the previous script keys as
-fallbacks so existing replay configurations still work.
+Complete it in that case too, as copied.
 
-Link: https://lore.kernel.org/all/fecf6e33d4f7e2ddf031526e7a1abef27e28f754.1795307698.git.edumucelli@gmail.com/
+Reproducer: vhost-net with experimental_zcopytx=1 on a tap device with a
+native XDP_DROP program; send one 806-byte packet as 40 descriptors, each
+in its own page. The descriptor is never returned and close() of the
+vhost-net fd does not return. With the patch it is returned.
 
-Fixes: 47781947947a ("Documentation: tracing: Add boot-time tracing document")
-Fixes: 7e66ef0046cc ("tools/bootconfig: Add a script to generate ftrace shell-command from bootconfig")
-Fixes: 2b86062a34a8 ("tools/bootconfig: Add a script to generates bootconfig from ftrace")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Tested in an x86-64 VM with the reproducer and the tun kselftest.
+
+Found by the Sashiko AI review bot, as a pre-existing issue while
+reviewing an unrelated tun patch, and confirmed with the reproducer.
+
+Link: https://sashiko.dev/#/bug/linux-f9997fb6-303f-41d6-93e2-60c392b1856f
+Fixes: 761876c857cb ("tap: XDP support")
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+Link: https://patch.msgid.link/20261113232843.2338734-1-antonio@mandelbit.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/trace/boottime-trace.rst   |  8 ++++----
- tools/bootconfig/scripts/bconf2ftrace.sh | 21 ++++++++++++++++-----
- tools/bootconfig/scripts/ftrace2bconf.sh |  5 +++--
- 3 files changed, 23 insertions(+), 11 deletions(-)
+ drivers/net/tun.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/trace/boottime-trace.rst b/Documentation/trace/boottime-trace.rst
-index d594597201fdd..ac3aad42d73c5 100644
---- a/Documentation/trace/boottime-trace.rst
-+++ b/Documentation/trace/boottime-trace.rst
-@@ -36,20 +36,20 @@ these options are passed as a part of kernel legacy command line.
- kernel.tp_printk
-    Output trace-event data on printk buffer too.
- 
--kernel.dump_on_oops [= MODE]
-+kernel.ftrace_dump_on_oops [= MODE]
-    Dump ftrace on Oops. If MODE = 1 or omitted, dump trace buffer
-    on all CPUs. If MODE = 2, dump a buffer on a CPU which kicks Oops.
- 
- kernel.traceoff_on_warning
-    Stop tracing if WARN_ON() occurs.
- 
--kernel.fgraph_max_depth = MAX_DEPTH
-+kernel.ftrace_graph_max_depth = MAX_DEPTH
-    Set MAX_DEPTH to maximum depth of fgraph tracer.
- 
--kernel.fgraph_filters = FILTER[, FILTER2...]
-+kernel.ftrace_graph_filter = FILTER[, FILTER2...]
-    Add fgraph tracing function filters.
- 
--kernel.fgraph_notraces = FILTER[, FILTER2...]
-+kernel.ftrace_graph_notrace = FILTER[, FILTER2...]
-    Add fgraph non-tracing function filters.
- 
- 
-diff --git a/tools/bootconfig/scripts/bconf2ftrace.sh b/tools/bootconfig/scripts/bconf2ftrace.sh
-index 850c2073433e1..ba29f7411f62a 100755
---- a/tools/bootconfig/scripts/bconf2ftrace.sh
-+++ b/tools/bootconfig/scripts/bconf2ftrace.sh
-@@ -275,15 +275,26 @@ setup_instance() { # [instance]
- }
- 
- # ftrace global configs (kernel.*)
--if xbc_has_key "kernel.dump_on_oops"; then
--	dump_mode=`xbc_get_val "kernel.dump_on_oops" 1`
-+# Prefer the kernel parameter names and accept the old script keys as fallbacks.
-+dump_key=kernel.ftrace_dump_on_oops
-+xbc_has_key "$dump_key" || dump_key=kernel.dump_on_oops
-+if xbc_has_key "$dump_key"; then
-+	dump_mode=`xbc_get_val "$dump_key" 1`
- 	[ "$dump_mode" ] && dump_mode=`eval echo $dump_mode` || dump_mode=1
- 	run_cmd "echo \"$dump_mode\" > /proc/sys/kernel/ftrace_dump_on_oops"
- fi
- 
--set_value_of kernel.fgraph_max_depth $TRACEFS/max_graph_depth
--set_array_of kernel.fgraph_filters $TRACEFS/set_graph_function
--set_array_of kernel.fgraph_notraces $TRACEFS/set_graph_notrace
-+graph_depth_key=kernel.ftrace_graph_max_depth
-+xbc_has_key "$graph_depth_key" || graph_depth_key=kernel.fgraph_max_depth
-+set_value_of "$graph_depth_key" $TRACEFS/max_graph_depth
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index e8b4d988cd330..016fc158e13af 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1844,8 +1844,15 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		err = PTR_ERR_OR_ZERO(skb);
+ 		if (err)
+ 			goto drop;
+-		if (!skb)
++		if (!skb) {
++			/* consumed by XDP, after copying */
++			if (msg_control) {
++				struct ubuf_info *uarg = msg_control;
 +
-+graph_filter_key=kernel.ftrace_graph_filter
-+xbc_has_key "$graph_filter_key" || graph_filter_key=kernel.fgraph_filters
-+set_array_of "$graph_filter_key" $TRACEFS/set_graph_function
-+
-+graph_notrace_key=kernel.ftrace_graph_notrace
-+xbc_has_key "$graph_notrace_key" || graph_notrace_key=kernel.fgraph_notraces
-+set_array_of "$graph_notrace_key" $TRACEFS/set_graph_notrace
- 
- # Per-instance/per-event configs
- if ! xbc_has_branch "ftrace" ; then
-diff --git a/tools/bootconfig/scripts/ftrace2bconf.sh b/tools/bootconfig/scripts/ftrace2bconf.sh
-index 1603801cf1264..564a3085525f3 100755
---- a/tools/bootconfig/scripts/ftrace2bconf.sh
-+++ b/tools/bootconfig/scripts/ftrace2bconf.sh
-@@ -46,10 +46,11 @@ emit_kv() { # key =|+= value
- 
- global_options() {
- 	val=`cat $TRACEFS/max_graph_depth`
--	[ $val != 0 ] && emit_kv kernel.fgraph_max_depth = $val
-+	[ $val != 0 ] && emit_kv kernel.ftrace_graph_max_depth = $val
- 	if grep -qv "^#" $TRACEFS/set_graph_function $TRACEFS/set_graph_notrace ; then
- 		cat 1>&2 << EOF
--# WARN: kernel.fgraph_filters and kernel.fgraph_notrace are not supported, since the wild card expression was expanded and lost from memory.
-+# WARN: Cannot export kernel.ftrace_graph_filter and kernel.ftrace_graph_notrace.
-+# Only the expanded function list is available.
- EOF
- 	fi
- }
++				uarg->ops->complete(NULL, uarg, false);
++			}
+ 			return total_len;
++		}
+ 	} else {
+ 		if (!zerocopy) {
+ 			copylen = len;
 -- 
 2.53.0
 
