@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385854;
-	b=1eDro8nJWku9nR3Ei79URJ6xg7CGUSHUsdCAS1eOTNVQl+TL5DIrVAeLpQ0k/wfFr7rC
-	 HiT6m53IGFc05fFdyP2OyY2BlC5mQQqVJg3awYPqnOYRlirq3KhdujKy/RLoI+gxgBOXq
-	 Lp/FyXlR8MI3JUogDYhOY9+i9jFSmWPXrD3zSyekIjmQYYHGdPeD3qxIIPtPw36VJ+Vjw
-	 laZ9ufB2T9Bi9dVV6YEHpaxp2AA+Kkdh585HYc0s2J0wsSeT0XOdyk9v9UGfDxMSGiDxf
-	 yoM7GUPmu46/1bfa4Z5mT4bDAUeDTnhEwtbbFkC4k93V2QFFMV2u0CWi4qFJSZs0xeQ==
+	t=1796385857;
+	b=2EcG00ZNFQlByn77y6FogIcxDcCNvRakDeyTQkVrghMHlQ7V8VAwpcD2zb5/GFhaRMtZ
+	 9x/J/1albvMFbosa3kiKsdD/3x0+STwECF9lLaQ/Qq1ksGzdNCPIQJaGuNwirjOSCZlEw
+	 NkmyEzxRgngLPa7dJ3MfCqBSMUF/vBzFAHYH8LKwy9WUZFzidXzHJ1LfSKVeQFmCq6eGP
+	 OhV6e70v/+zWCneTsAWVf9yUcBmqAY+G5Bb9n2i5wKCjWFtPHIMfg326bAck36ouCrH0i
+	 yTohyzN4KQnSRMBYljUK+k63Ea5EX0SSZ+VuWcnBwZFci6/S0nQnT8rRmZqRFyWW3uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385857;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GJ9TxMUFSQJFxjIg+KhT0no/kaBSb+0A6yl3OFe6Z2o=;
-	b=VJluEcUhHUC3ueXYLzQWAxQDzhZvYqymhpbcEWNCmdzdKbS+l+LC54txVLUJmls+PulS
-	 9stQC7PiLRRukPnaTMJtRWAdY7D/DVlULdFnWTaynrLzHoBbILfs/atQxKqPocyR+rj4i
-	 x/A6gNmj5idNfo5BIZrPKiTlbhiKTR+1FYDLNKVHCqQQhbA+pJkQIxFNP8sV0MjTbOYKj
-	 7MaYnRTTO2gL/rNgsQr54cwXLomFjYAkKBBObazLOkgGgDmdIVbowQbrSfG7WLK5Hc0Xv
-	 0vmmPRP54WTi5VT8mYggx6w3NaeiXEGGaC5u4Ab1pPvUDSWK3eGCJLoZVq3uSru+L8g==
+	bh=Mwo8QJdRZt86fuIPlABD1r/+NI5zZFIuOIbvnZLKgwY=;
+	b=OXj1111q8YUtnBTIuq8HTFGQEMe2Gwtcukweo54CNH0one2+CFoZ/C9WrMmfwC1BsVY3
+	 TruWK0TJ/UqQUodNSshHMiQMYHQ6cIf1hkYD146ApsTOOEIq+UvuubmSAHbTLovoMJ2rZ
+	 upla4EBNqdwFq8vIa6nkfFsupuA6WNxuRdf11j/5h3lrNk/3fNP+VuvEkHV7JCOOnaE0d
+	 C6NUfnpx6awdBKokfAZujCiUTYpCua1QPHVjXGcBMCncaP4f2UJbEyX9+7/yR2R1q5VpJ
+	 uBrPxVPoyVnMv/i1kPQd/qXWjkYm0z/U6B+jSJSf+zqKHlI7kI4SDjDQidO6AETJQaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoA7GFkn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XoLQwAAJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66910606A322;
-	Fri,  4 Dec 2026 12:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28E5606A32C;
+	Fri,  4 Dec 2026 12:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoA7GFkn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3ADF1F000C2;
-	Fri,  4 Dec 2026 12:04:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XoLQwAAJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E7BE1F000C2;
+	Fri,  4 Dec 2026 12:04:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385854;
-	bh=GJ9TxMUFSQJFxjIg+KhT0no/kaBSb+0A6yl3OFe6Z2o=;
+	s=korg; t=1796385857;
+	bh=Mwo8QJdRZt86fuIPlABD1r/+NI5zZFIuOIbvnZLKgwY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CoA7GFknogE3cJqCUZy3G+gtxgD0r2t4iVNa2u5I/zxNbfpCDJuE6iHkSiGE2Fxfx
-	 8wu2Q8qUA1e4YiG5E49XkA/bpJ7VwcaPJC8Kz42BQJh++RSiDF6N7EUnVkSECufoXn
-	 f5AJGYSEvdJLdQjDkMeRLvUbF+gM/t6XR61Xyc2g=
+	b=XoLQwAAJEglCucVrXERwm+VledN0qw0cylkV6HEcV7dWouhqkYx3bm9v8FsFmlQDy
+	 qv1rsJEnysGCvSKJCIhASf+yCir9DCEEKTz9920NPV436LyYhXjmA4HvOOxegE8D/s
+	 2hre8oJIa4moMu0k+wXzUgzy3V+n4xwi60cgOy+U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
+	Joshua Crofts <crofts@kernel.org>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.6 0679/1167] dt-bindings: iio: adc: Add syscon property for multi-SCU SoCs
-Date: Fri,  4 Dec 2026 19:01:46 +0900
-Message-ID: <20261204100719.741983746@linuxfoundation.org>
+Subject: [PATCH 6.6 0680/1167] iio: accel: kxsd9: Fix potential use-after-free on removal
+Date: Fri,  4 Dec 2026 19:01:47 +0900
+Message-ID: <20261204100719.769143546@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,61 +68,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Billy Tsai <billy_tsai@aspeedtech.com>
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-commit 6ec0623a7c77bc2c383e9971d7b0c9df3ec988fb upstream.
+commit fd7334314f63a3a2a4927f209b2ca0e33d111840 upstream.
 
-The ADC's reference-voltage trimming data lives in a System Control
-Unit (SCU) register. SoCs with a single SCU instance let the driver
-locate it without any additional information, but SoCs such as AST2700
-that expose more than one SCU node need an explicit phandle to
-disambiguate which one holds the trimming data.
+Unregistering an IIO device with an active triggered buffer detaches its
+poll function. Freeing the poll function first can therefore make
+iio_device_unregister() access freed memory.
 
-Add an "aspeed,trim-syscon" phandle property, and require it for the
-AST2700 compatibles since they are the first multi-SCU SoCs supported
-by this driver.
+Unregister the device before cleaning up the triggered buffer.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
+This issue was found by our static analysis tool under development.
+
+Fixes: 0427a106a98a ("iio: accel: kxsd9: Add triggered buffer handling")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml |   17 ++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/iio/accel/kxsd9.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml
-@@ -62,6 +62,11 @@ properties:
-     description:
-       Inform the driver that last channel will be used to sensor battery.
+--- a/drivers/iio/accel/kxsd9.c
++++ b/drivers/iio/accel/kxsd9.c
+@@ -484,8 +484,8 @@ void kxsd9_common_remove(struct device *
+ 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
+ 	struct kxsd9_state *st = iio_priv(indio_dev);
  
-+  aspeed,trim-syscon:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Phandle to the SCU holding the ADC's reference-voltage trimming data.
-+
- required:
-   - compatible
-   - reg
-@@ -69,6 +74,18 @@ required:
-   - resets
-   - "#io-channel-cells"
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - aspeed,ast2700-adc0
-+              - aspeed,ast2700-adc1
-+    then:
-+      required:
-+        - aspeed,trim-syscon
-+
- additionalProperties: false
- 
- examples:
+-	iio_triggered_buffer_cleanup(indio_dev);
+ 	iio_device_unregister(indio_dev);
++	iio_triggered_buffer_cleanup(indio_dev);
+ 	pm_runtime_get_sync(dev);
+ 	pm_runtime_put_noidle(dev);
+ 	pm_runtime_disable(dev);
 
 
