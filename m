@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387529;
-	b=sMDcykyU+pE09o1+lhfsVUkOt7E5qrqdoWSlONNjzlIw6YZ/4EIQGN7Qy6pBkhCjcSGE
-	 Yc0wr6hCw36De7dEsWPOIGkUEKjytZTeZlVoItjGA5telJP6VtooAYaWwCQ+AeAs2fMH6
-	 UYBT5zHDx9YnJFQmvI/BKm3AKfd2Zw1tH3CuC2C+7P2wfhjShZsOEAZcpyYJRcLFPgfCp
-	 BgyNjX0wMiMIqd96gN27i9FJTEySJ04Y9xJzFmPg8RACPskO4tIbknWjHT4dgqH3xcpPI
-	 o4VP87TP2k2wuPWwlZ02P3D5YD+wSXigeh/B/Hff/b7WU4Urm5ruDWZHPsC+/RyMPgQ==
+	t=1796387532;
+	b=UsflAGDQdAIniNVQtLF5g85V1nWLBJ6OIXwcI1v05ZpWD7d34dnaw1qZ/eUO99AyH7RZ
+	 Rs/ez/w3kjJhqVfT+0Fu+jIGBEnWzs8PYJcCEhmkl0DD0W3Wy1kx4h2V63sKZR0iZoSmo
+	 3rU1Uj6E69KdoHnbAn7iSZtHqZuZLMwkY0JsKeiPeNU6PNyVL502j2MQHO1eloKyt6OiW
+	 GpufOwHmprEFrnkE3d5zg8+WasbgraiBl2eBWnr8KhThyA9rmHL3NC26wg2GkWXh/3kjR
+	 +TvN1G8YLhzjt1TiVYB6W0ujfUQkL9b9ThRPtMF560xU3Z2GzIEUnuZhiatbBhkSWXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387532;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=23mBxmMmqrQbohfKhkpnAys3ufYeafSq29VWv3Gc7dc=;
-	b=MAVSByzNxcTcbGid3eLz9cwAu5DvPQohk/gKV5kzOMSnXzUL81fdBUaYfMiSm34YLUPS
-	 hTkz3TEUwWOZEKd8DxFHdpZf+/Bk9MS5poSh7YDrU67KmQi1ctYcqHeyK+juIjHx6yb3q
-	 n2HWbWiIsfTCCfeSkfW7VG+0g711X0sDvTdS2sB5+y8KQmWabghl7h3e9F72CIT1mj/YA
-	 1Ed8Jv1/YtVhRhjhp+DqL4nlklmL9Z2+dOz6oAa7cVi1dS4+W53NgS7q3Va8qxlX+EyJK
-	 fyxTVGw6g03Zr/IlD6rPvgTJ+xKZwKzLLVjlKX9LjOZMg/Rm+VkTa4lk6XqaTZ2ipyg==
+	bh=aKQGGRO7d97ve9bl0+T3UtndfiYm1jJD53/2oxy8d0E=;
+	b=k1yjhy5J6meEYbY3fgQqdg8qjmpEA+DnrmwitiRRDVq/b0hns6++oQH6H8kGG/UROGkG
+	 YpzoTqokSmSZxsHEsKypPNmLXLCSWP72sssyXapBoY8/5pgMsmzXORncvTfBH9dIHqyeR
+	 doZpWf8GRf/Tv6IAuqzSL8MzIgHTFmyXOqzcRbZm9NboKB1C/Ty2PuY8C3BuWglo7DXLc
+	 n+AkRFZaqxt3yAhEoxIrJl5XRukpB660PjpuqaLVfK/jKPE1ffrrF4fqXesz3BHsxtQOR
+	 xMDVnj1V9ub4sZQZT+ot+zIVg/9p3KCWyNXruN5Qq1LmVY3uo+pYpZqOJxX12AhuQqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8peTxQX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rwpRs9R1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB900606A32C;
-	Fri,  4 Dec 2026 12:32:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C53E606A322;
+	Fri,  4 Dec 2026 12:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8peTxQX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249F21F00897;
-	Fri,  4 Dec 2026 12:32:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rwpRs9R1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D711F000CE;
+	Fri,  4 Dec 2026 12:32:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387529;
-	bh=23mBxmMmqrQbohfKhkpnAys3ufYeafSq29VWv3Gc7dc=;
+	s=korg; t=1796387532;
+	bh=aKQGGRO7d97ve9bl0+T3UtndfiYm1jJD53/2oxy8d0E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8peTxQXxAPj/tu3FzDL25IkHI1ytJyqRkUAaJF8AkfPm+PyJsX7Bdl29V6UjoXdG
-	 irLqN/4yoPVl48JrdBKXTMZGM1ukzBp69Yj860NWhnZWGeJIDkmPF/TZW0fQl0Vr0z
-	 SH7svq0bFzqqA8Ng+BfUuGZrpFJzuxrCu4OIXez8=
+	b=rwpRs9R1oiLD4a6d5o+CE4Uf5d3Jex/xnQwHOBFZvlypAEmJ2+R0yjHJew2me25SP
+	 9KIp1dCfBc+x3KLtaT79cw6qzhz/jfigovYnpswvV9R8QidKyoOfENo0JVlMRzfwy7
+	 2c4U42WzPjRMIh9XTCvTxbCxeVevKaVkCk6ixPuE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Ahsan Atta <ahsan.atta@intel.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	Thomas Huth <thuth@redhat.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0284/1059] kernfs: dont repeat or skip an entry when readdir resumes
-Date: Fri,  4 Dec 2026 18:56:55 +0900
-Message-ID: <20261204100651.629943075@linuxfoundation.org>
+Subject: [PATCH 6.1 0285/1059] crypto: qat - fix active_devs leak on crypto alg registration failure
+Date: Fri,  4 Dec 2026 18:56:56 +0900
+Message-ID: <20261204100651.655001736@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,132 +70,151 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Ahsan Atta <ahsan.atta@intel.com>
 
-[ Upstream commit 5ebcb578adeec7407dd501108ab2f423ca8e3e55 ]
+[ Upstream commit 178829f1b5b259938188a10f4103fdb901b6435e ]
 
-readdir keeps its place as a name hash in ctx->pos and pins the entry in
-file->private_data.  If that entry is gone when the listing comes back,
-kernfs_dir_pos() searches the rbtree for the hash and keeps whatever
-node the descent stopped on.  That is the entry before or after the
-missing one, depending on the shape of the tree.
+adf_dev_start() registered both alg sets in a single condition.
+If qat_algs_register() succeeds but qat_asym_algs_register() fails,
+ADF_STATUS_CRYPTO_ALGS_REGISTERED is left clear, so adf_dev_stop() skips
+qat_algs_unregister(): the skciphers and aeads stay registered with
+active_devs stuck at 1, pinning the module.
 
-Landing before it repeats an entry the previous getdents(2) call already
-reported.  Landing after it, kernfs_dir_next_pos() calls rb_next() and
-steps over an unreported entry.
+Both helpers leak active_devs internally as well - they increment it and
+return without decrementing when a crypto_register_*() call fails, and
+the asym path also leaves the already-registered akcipher behind.
 
-With children A(10), B(20), C(30):
+Split the registration in adf_dev_start() so that an asym failure
+unregisters qat_algs, and unwind active_devs (and the akcipher) on the
+error paths of both register helpers. While at it, propagate the error
+code returned by the register helpers instead of a blanket -EFAULT.
 
-  report A, ctx->pos = 10
-                                    A removed
-  kernfs_dir_next_pos(10, A)
-    A is gone, the search for 10 stops at B
-    rb_next(B) -> C, so B is never reported
-
-Only the repeat happens today, between two getdents(2) calls.  The skip
-needs the pinned entry to go away inside one call, which the next patch
-allows when it drops kernfs_rwsem around dir_emit().
-
-Before the commit 4e4d6d860b93 the descent kept a node only on the way
-left, which is a search for the first entry at or after the hash.  That
-commit moved the assignment to the top of the loop, where it runs on
-right turns too.  Restore that search, and step forward only when the
-pinned entry is still there rather than when the hash matches, since two
-entries in one directory can share a hash.
-
-While here, kernfs_dir_next_pos() called the hash @ino.  It is never an
-inode number, so name it @hash.
-
-Fixes: 4e4d6d860b93 ("sysfs: Add s_hash to sysfs_dirent and order directory entries by hash")
-Acked-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Link: https://patch.msgid.link/20260911182815.1992483-2-shakeel.butt@linux.dev
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Adapted to the older tree's plain void *ns and direct pos->parent and pos->name accesses, since it has no ns_common, RCU parent or RCU name. ]
+Fixes: 9b2f33a1bfcd ("crypto: qat - fix unregistration of crypto algorithms")
+Signed-off-by: Ahsan Atta <ahsan.atta@intel.com>
+Reviewed-by: Giovanni Cabiddu <giovanni.cabiddu@intel.com>
+Reviewed-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+[ sashal: Added a missing int ret; declaration in adf_dev_start() because this tree's older version of the function doesn't declare it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/kernfs/dir.c | 38 ++++++++++++++++++++++++++++----------
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ drivers/crypto/qat/qat_common/adf_init.c      | 25 +++++++++++++-----
+ drivers/crypto/qat/qat_common/qat_algs.c      | 15 ++++++-----
+ drivers/crypto/qat/qat_common/qat_asym_algs.c | 26 ++++++++++++++-----
+ 3 files changed, 46 insertions(+), 20 deletions(-)
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index c01d900f09de1..0798f582149f1 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1774,27 +1774,42 @@ static int kernfs_dir_fop_release(struct inode *inode, struct file *filp)
- 	return 0;
+diff --git a/drivers/crypto/qat/qat_common/adf_init.c b/drivers/crypto/qat/qat_common/adf_init.c
+index c397c58bd4a96..306bbf8eb46f1 100644
+--- a/drivers/crypto/qat/qat_common/adf_init.c
++++ b/drivers/crypto/qat/qat_common/adf_init.c
+@@ -169,6 +169,7 @@ int adf_dev_start(struct adf_accel_dev *accel_dev)
+ 	struct adf_hw_device_data *hw_data = accel_dev->hw_device;
+ 	struct service_hndl *service;
+ 	struct list_head *list_itr;
++	int ret;
+ 
+ 	set_bit(ADF_STATUS_STARTING, &accel_dev->status);
+ 
+@@ -210,13 +211,23 @@ int adf_dev_start(struct adf_accel_dev *accel_dev)
+ 	clear_bit(ADF_STATUS_STARTING, &accel_dev->status);
+ 	set_bit(ADF_STATUS_STARTED, &accel_dev->status);
+ 
+-	if (!list_empty(&accel_dev->crypto_list) &&
+-	    (qat_algs_register() || qat_asym_algs_register())) {
+-		dev_err(&GET_DEV(accel_dev),
+-			"Failed to register crypto algs\n");
+-		set_bit(ADF_STATUS_STARTING, &accel_dev->status);
+-		clear_bit(ADF_STATUS_STARTED, &accel_dev->status);
+-		return -EFAULT;
++	if (!list_empty(&accel_dev->crypto_list)) {
++		ret = qat_algs_register();
++		if (ret) {
++			dev_err(&GET_DEV(accel_dev), "Failed to register crypto algs\n");
++			set_bit(ADF_STATUS_STARTING, &accel_dev->status);
++			clear_bit(ADF_STATUS_STARTED, &accel_dev->status);
++			return ret;
++		}
++
++		ret = qat_asym_algs_register();
++		if (ret) {
++			dev_err(&GET_DEV(accel_dev), "Failed to register crypto asym algs\n");
++			qat_algs_unregister();
++			set_bit(ADF_STATUS_STARTING, &accel_dev->status);
++			clear_bit(ADF_STATUS_STARTED, &accel_dev->status);
++			return ret;
++		}
+ 	}
+ 	set_bit(ADF_STATUS_CRYPTO_ALGS_REGISTERED, &accel_dev->status);
+ 
+diff --git a/drivers/crypto/qat/qat_common/qat_algs.c b/drivers/crypto/qat/qat_common/qat_algs.c
+index 1e3bc170bf2d0..c578d45508d6d 100644
+--- a/drivers/crypto/qat/qat_common/qat_algs.c
++++ b/drivers/crypto/qat/qat_common/qat_algs.c
+@@ -1396,19 +1396,22 @@ int qat_algs_register(void)
+ 	ret = crypto_register_skciphers(qat_skciphers,
+ 					ARRAY_SIZE(qat_skciphers));
+ 	if (ret)
+-		goto unlock;
++		goto err_dec;
+ 
+ 	ret = crypto_register_aeads(qat_aeads, ARRAY_SIZE(qat_aeads));
+ 	if (ret)
+-		goto unreg_algs;
++		goto err_unreg_skciphers;
+ 
+-unlock:
+ 	mutex_unlock(&algs_lock);
+-	return ret;
++	return 0;
+ 
+-unreg_algs:
++err_unreg_skciphers:
+ 	crypto_unregister_skciphers(qat_skciphers, ARRAY_SIZE(qat_skciphers));
+-	goto unlock;
++err_dec:
++	active_devs--;
++unlock:
++	mutex_unlock(&algs_lock);
++	return ret;
  }
  
-+/*
-+ * Find where a listing left off.  @resumed says whether @pos is still that
-+ * entry; if not, the first entry at or after @hash is returned instead.
-+ */
- static struct kernfs_node *kernfs_dir_pos(const void *ns,
--	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
-+	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
-+	bool *resumed)
- {
-+	if (resumed)
-+		*resumed = false;
- 	if (pos) {
- 		int valid = kernfs_active(pos) &&
- 			pos->parent == parent && hash == pos->hash;
- 		kernfs_put(pos);
- 		if (!valid)
- 			pos = NULL;
-+		else if (resumed)
-+			*resumed = true;
- 	}
- 	if (!pos && (hash > 1) && (hash < INT_MAX)) {
- 		struct rb_node *node = parent->dir.children.rb_node;
+ void qat_algs_unregister(void)
+diff --git a/drivers/crypto/qat/qat_common/qat_asym_algs.c b/drivers/crypto/qat/qat_common/qat_asym_algs.c
+index fc0613f37b7e1..96f0fece1ceac 100644
+--- a/drivers/crypto/qat/qat_common/qat_asym_algs.c
++++ b/drivers/crypto/qat/qat_common/qat_asym_algs.c
+@@ -1284,13 +1284,25 @@ int qat_asym_algs_register(void)
+ 	int ret = 0;
+ 
+ 	mutex_lock(&algs_lock);
+-	if (++active_devs == 1) {
+-		rsa.base.cra_flags = 0;
+-		ret = crypto_register_akcipher(&rsa);
+-		if (ret)
+-			goto unlock;
+-		ret = crypto_register_kpp(&dh);
+-	}
++	if (++active_devs != 1)
++		goto unlock;
 +
-+		/*
-+		 * Keep a node only on the way left, so the search ends on the
-+		 * first entry at or after @hash.  The empty name sorts before
-+		 * every entry sharing the hash, so it lands on the first.
-+		 */
- 		while (node) {
--			pos = rb_to_kn(node);
-+			struct kernfs_node *kn = rb_to_kn(node);
- 
--			if (hash < pos->hash)
-+			if (kernfs_name_compare(hash, "", ns, kn) < 0) {
-+				pos = kn;
- 				node = node->rb_left;
--			else if (hash > pos->hash)
-+			} else {
- 				node = node->rb_right;
--			else
--				break;
-+			}
- 		}
- 	}
- 	/* Skip over entries which are dying/dead or in the wrong namespace */
-@@ -1809,10 +1824,13 @@ static struct kernfs_node *kernfs_dir_pos(const void *ns,
- }
- 
- static struct kernfs_node *kernfs_dir_next_pos(const void *ns,
--	struct kernfs_node *parent, ino_t ino, struct kernfs_node *pos)
-+	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
- {
--	pos = kernfs_dir_pos(ns, parent, ino, pos);
--	if (pos) {
-+	bool resumed;
++	rsa.base.cra_flags = 0;
++	ret = crypto_register_akcipher(&rsa);
++	if (ret)
++		goto err_dec;
 +
-+	pos = kernfs_dir_pos(ns, parent, hash, pos, &resumed);
-+	/* Step over @pos only if it survived; two entries can share a hash. */
-+	if (pos && resumed) {
- 		do {
- 			struct rb_node *node = rb_next(&pos->rb);
- 			if (!node)
-@@ -1841,7 +1859,7 @@ static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
- 	if (kernfs_ns_enabled(parent))
- 		ns = kernfs_info(dentry->d_sb)->ns;
- 
--	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos);
-+	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos, NULL);
- 	     pos;
- 	     pos = kernfs_dir_next_pos(ns, parent, ctx->pos, pos)) {
- 		const char *name = pos->name;
++	ret = crypto_register_kpp(&dh);
++	if (ret)
++		goto err_unreg_akcipher;
++
++	mutex_unlock(&algs_lock);
++	return 0;
++
++err_unreg_akcipher:
++	crypto_unregister_akcipher(&rsa);
++err_dec:
++	active_devs--;
+ unlock:
+ 	mutex_unlock(&algs_lock);
+ 	return ret;
 -- 
 2.53.0
 
