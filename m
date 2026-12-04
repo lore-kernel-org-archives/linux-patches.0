@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383756;
-	b=a1H6o0ff97HzZHPdlvRZHMFrE0V3dtEvlrrrn9PfF73WbNal2vcIMU3YyniKuXuDAT39
-	 twdpdMXjICJgNQquCGq1/Rs9SezduyKNoD9/l5QTbplVgswNp6T9417YeElxbIhSpDmkZ
-	 guSNX9WmX88vFM4UP/JYU4xs4L5oBoE5owULJXMBZRKwv5IoDx7ZgUTNpvZCkaUqsRTLu
-	 traKyggADV/av8yGClIY6MJ9Q8avSYCyj+/X0F0+EaYVW9jGXz7jlX14149tRiq7m/jrf
-	 xksils31wFrtRfNN/G/fyh8CmqLwQANh4biKd3Wo5wvBpFKgGJ0zIkr7X/qVhpnaO1A==
+	t=1796383758;
+	b=yYMfTVmlY4Ac5lyGYpCjVQdAf6/9Tzwnb+0HJGrcigf93N1+NnLOSLHsOpSxChD1GnDB
+	 tSzKWj+/Qj3w4j7wMQu9Ljv4Qh5ebnsymBLZLcutwRJUvyWq+KpFJ27IX3YoeP9ikD/ea
+	 MceOBLjO5X0/+pR1/ISZ4UIHxv/c6ywNB4/yMB6p4lRAb//veFS3T6D6WpRa6ZRXs7+AA
+	 Lta+NJAPnz+td80nTCuPFSbv6B3OojZHLQqaxefGvOMNCtVEtFo0D5/pUmynFKP9RrAIS
+	 hgUK7rg2REFUvUrRUbPk0xfLXR+6qRcbAzKmbSLFerG66ZotPkFDcmWokJP/niE3TXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iNVvtrYoe0NzNL0l44u6IC0OPbrbX6H3V3k0jZR/z+U=;
-	b=yRVQgwqrPdQwNlj7hmEJoVvaxHOdWz7apATKFZGi63BlE8AmF2aZplwVoRWun4U/R1Qk
-	 mtWIbT+JoUjV6OARgXbFXRNrtMjCA/qkkDEKJmIZVlUDSDsGl/I424Nxslq5MyCbVUrOf
-	 gXP0eRoHNmRxb/arNlRaqnu16lhZill1u50hSZFMqWEoqXrn2gFUtJp/eUYKR/E1912YI
-	 pzPoKgbhIvwRsKNB3gFE7QZCtnrR+1jsTKNd56Xu+QxcDTeHTqYnU7lW3bv9vf91581rh
-	 1K1Z87PO7DRSETIzMgJZkCv8KgbrKwhkQIOsHgKBtxeXo8XyQilxhQHNxtw5wZM6HOg==
+	bh=17sIwpY439aV5b28AgWEpVaKhrzKWcGEJL5APot1Dxs=;
+	b=cRPTjtbX7NsHsO03sEfgt/6hQIF9+WICIdoxe/lOqJTPJwuLS62MJJMgVMZJXlZQ1zWH
+	 OUwY6GtDvRj2q4a5rKVHWU08vVKDN9oL2fCMi1XIXo77IvhK2i5YsuuT596IAf1r2TopK
+	 L9WigcfzJ1+Djp6G4VCsq1xisWn1n5cJxQ4G0/J1SBMBUm0xoWHk/b5VWru9zf6nnpYtX
+	 5mHpH6yxQZ+PWKak+a0i/LKx7/3oM38yP3+nFTPoeqZWHfw8MAVBTYcLp3wGKVLdcpa2Y
+	 O64vRwgvmlnH1PYKMD87ZI8A5rC8xLEFkBBjn0zNh+W8iqHBS9xL7/WezffGi6Ix0Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1IimI9aj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rc6Yy07r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F134E606A322;
-	Fri,  4 Dec 2026 11:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AA1606A333;
+	Fri,  4 Dec 2026 11:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1IimI9aj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697E71F0092C;
-	Fri,  4 Dec 2026 11:29:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rc6Yy07r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0741F00A0A;
+	Fri,  4 Dec 2026 11:29:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383755;
-	bh=iNVvtrYoe0NzNL0l44u6IC0OPbrbX6H3V3k0jZR/z+U=;
+	s=korg; t=1796383758;
+	bh=17sIwpY439aV5b28AgWEpVaKhrzKWcGEJL5APot1Dxs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1IimI9ajKR5zT9acpXTs+aMazv8YxmRi2i7qhYpi+3c9jfJIdVLBk4OzqywpM7cQx
-	 DjmqS3woksqaVWIF5xLqz6eqMLyoAIKF67d/5o4x322SoUTg12NjOiR+gwAqXCccoJ
-	 SH4OLcAi+lfKbjwuRcXHVrAUUjjl836UgD/4GpQ8=
+	b=Rc6Yy07rwPTLpstpRuQRMnE5KklqAS7cYIwXUpXtVVKFwMjV/J/6OmREvZgJXnjAG
+	 PMJOJX2d0/xI1cdw6zIDb938NekpO3fLsz3XjoTnFsgXZdze65pPmvzBDnJNYpHCCe
+	 eAx//5kWsQhSGga/+5Bl61ycd8EQ3ASLLuU3BRuk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>,
-	Zack Rusin <zack.rusin@broadcom.com>
-Subject: [PATCH 6.12 354/555] drm/vmwgfx: close TOCTOU on guest_memory_bo in surface reference ioctl
-Date: Fri,  4 Dec 2026 19:06:37 +0900
-Message-ID: <20261204100623.413751130@linuxfoundation.org>
+	Ye Weihua <yeweihua4@huawei.com>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 6.12 355/555] ALSA: pcm: oss: Restore params flag after failed reconfiguration
+Date: Fri,  4 Dec 2026 19:06:38 +0900
+Message-ID: <20261204100623.442851203@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,85 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: Ye Weihua <yeweihua4@huawei.com>
 
-commit 30131b82b062180183a09a97183a944fadab72ee upstream.
+commit bc3d6817c5325e76578cdd75e9c08bdadc5f73c4 upstream.
 
-vmw_gb_surface_reference_internal() checks srf->res.guest_memory_bo
-for NULL and reads its vma_node offset and base.size outside the
-cmdbuf_mutex scope that protects the backup pointer.
+snd_pcm_runtime_buffer_set_silence() may fail with -EBUSY when a
+concurrent PCM transfer is accessing the buffer.  The error path
+releases runtime->oss.buffer and clears the plugins, but leaves
+runtime->oss.params cleared as well.  A subsequent small read/write
+then skips the reconfiguration and dereferences the released buffer:
 
-A concurrent backup switch, e.g. from SVGA_3D_CMD_BIND_GB_SURFACE
-via vmw_resource_unreserve(), drops its reference to the old buffer
-and installs a new one under cmdbuf_mutex. The unlocked check in
-the surface reference ioctl can see a transient NULL. The reads
-after the unlock can return another buffer's offset and size; a
-further switch can drop that buffer's last reference and free it
-while the ioctl reads from it.
+  Unable to handle kernel NULL pointer dereference at virtual address
+  0000000000000000
+  pc : __arch_copy_from_user+0x78/0x23c
+  lr : snd_pcm_oss_write+0x10c/0x340 [snd_pcm_oss]
 
-Move the NULL check inside the mutex, and read buffer_map_handle
-and buffer_size while still holding it.
+Restore runtime->oss.params on the error path so that the next OSS
+operation reconfigures and reallocates the buffer.
 
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
+Fixes: 47c27c9c9c72 ("ALSA: pcm: Improve the fix for race of buffer access at PCM OSS layer")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/20260808233347.209DD1F000E9@smtp.kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20261007212051.2574235-3-qwe.aldo@gmail.com
+Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
+Link: https://patch.msgid.link/20261116064850.3540576-1-yeweihua4@huawei.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_surface.c |   18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ sound/core/oss/pcm_oss.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-@@ -1753,23 +1753,32 @@ vmw_gb_surface_reference_internal(struct
+--- a/sound/core/oss/pcm_oss.c
++++ b/sound/core/oss/pcm_oss.c
+@@ -1082,8 +1082,10 @@ static int snd_pcm_oss_change_params_loc
  
- 	user_srf = container_of(base, struct vmw_user_surface, prime.base);
- 	srf = &user_srf->srf;
-+	metadata = &srf->metadata;
-+
-+	mutex_lock(&dev_priv->cmdbuf_mutex);
-+
- 	if (!srf->res.guest_memory_bo) {
-+		mutex_unlock(&dev_priv->cmdbuf_mutex);
- 		DRM_ERROR("Shared GB surface is missing a backup buffer.\n");
- 		ret = -EINVAL;
- 		goto out_bad_resource;
- 	}
--	metadata = &srf->metadata;
- 
--	mutex_lock(&dev_priv->cmdbuf_mutex); /* Protect res->backup */
- 	ret = drm_gem_handle_create(file_priv, &srf->res.guest_memory_bo->tbo.base,
- 				    &backup_handle);
--	mutex_unlock(&dev_priv->cmdbuf_mutex);
- 	if (ret != 0) {
-+		mutex_unlock(&dev_priv->cmdbuf_mutex);
- 		drm_err(dev, "Wasn't able to create a backing handle for surface sid = %u.\n",
- 			req->sid);
- 		goto out_bad_resource;
- 	}
- 
-+	rep->crep.buffer_map_handle =
-+		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
-+	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
-+
-+	mutex_unlock(&dev_priv->cmdbuf_mutex);
-+
- 	rep->creq.base.svga3d_flags = SVGA3D_FLAGS_LOWER_32(metadata->flags);
- 	rep->creq.base.format = metadata->format;
- 	rep->creq.base.mip_levels = metadata->mip_levels[0];
-@@ -1782,9 +1791,6 @@ vmw_gb_surface_reference_internal(struct
- 	rep->crep.handle = user_srf->prime.base.handle;
- 	rep->crep.backup_size = srf->res.guest_memory_size;
- 	rep->crep.buffer_handle = backup_handle;
--	rep->crep.buffer_map_handle =
--		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
--	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
- 
- 	rep->creq.version = drm_vmw_gb_surface_v1;
- 	rep->creq.svga3d_flags_upper_32_bits =
+ 	err = 0;
+ failure:
+-	if (err)
++	if (err) {
++		runtime->oss.params = 1;
+ 		snd_pcm_oss_release_buffers(substream);
++	}
+ 	kfree(sw_params);
+ 	kfree(params);
+ 	kfree(sparams);
 
 
