@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379961;
-	b=ZJ363fzaHwx0TkwTejkEqbeyoEmdSzVVpN7e89266MssNq62KNEqyr0PqiOytZiZJ7Ac
-	 OZ3aASDnPN6arVf9jUluqXvCSc+NW4oK6dUiOsXNXIi9DpY6ywFD+bbGWL3Fap9TGAcnu
-	 4Jy5UtUDEmQO+Si4kXGHlurzxNO0fiWOs/aAEDhcQIqoxO27VyOJVJe9Fb6knfA+4538J
-	 cX+QEf2hln/JPGiJbLkXPdlNAdjn1l7HstCjF/UZPN6665n44zKUgsTPHfHpitckDVBLS
-	 2t1x9flAExkEuCULE9JwMwKI/JW5ciw2Xq4aW+hlcCdhyy4xzjOmXwf2I88KK+YG9QQ==
+	t=1796379963;
+	b=KUcQ6wqYavUbsMCoRC4u0mQ3X6KkaIRgOOrkHgw7W9LZKC6/sCmbtBruvsEr8LCDM8QU
+	 SG7kcMZ/0xoW1MEQwPglVPyUy6czjIuYy2i0CfT5ZN3+z38JOmQuyiYVgvj4rRQdijKRt
+	 OTv8m9RHrH2dRefaBXSiRUnTLf5MjIBYmRWHLiKRuYV0NNcXFR3k3hemADb/KjIBEGQR0
+	 bm2IO8SvVyHlLnChuTChVZffMAS3WXNmuq8NFCz908OSq40DVC4GNvd9xLvYPqMwlW2RL
+	 r9HHDRHS7CJSDS0oWFzA2URwz2Pr/8aFdiL6Mkx1sSqnOQyehM7qYxDRd9iy0+Wcy3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379963;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MUc5j2+6qK7EotMapSarh5t4XOPQay5d4Q7Uk9t6DZI=;
-	b=BQf+nkYzOZ7JqWZYDGbCFKFwe+eAPf7bpGVVBDpcIC7Xy2NBj39HkhFHSRqceWAmAoE3
-	 UAWMbe5EMW+4xd1tC9vaEqjlOYOPpZTralUyTM3sI+Q3AHtlpgF3zUYc/nKyTCXPcotGd
-	 r39T/4n1aRoQPM799bpHyK8xpEJ0IA3zNRo9zZQxZmFHPQQq1zc0LI4Yh2Jv3zsh2IlPx
-	 vJlB4BOSRm0coLLIup6lCVzi82sYYz8jDqjDFH9dz63m4gMu849vVUfobjJ6HTMQRZDHC
-	 0/R7uYrPyHeryyoMIUJUm/9gG07QBy03T2da3pai4mKXFQnxqattpgorLq9s6EJQ0uA==
+	bh=JckbmcfoZWsKcmWLqAj3JxDWbGuq7neNkWOqjJLpc4w=;
+	b=nsOsUGPxlgCyquemg5tReeKe8hBW77U1txOa1udsUa8Q9j02e++6b9F7BHn1dI+IWx9L
+	 ii0h5/6Dll7ejxCZeFXZDFDg3DSpzVqHOReY0VnZjgTm3ptPZp3+RV7XxLG4SzpUjsYmb
+	 QGczUyHgbMvz3V2YtFk7vPIV59sylId4EjyrYwK8hTdzrOGvuzgsxj2b3jP8CVrskR6KN
+	 0ugo7VZZj7/yjfEZiB8p9Oq/k8g1nrShlMVLfnESt1D9aesmpgBMtZ7TH87QdCEjQunJt
+	 aMF4eRv73rKN2wMpHtBm9HX+QUdzmka6Ys6F/ZfBMC8fVZijz9unwjkZTEb4tp3GvlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t8b3Kmua;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlouZaFo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7EE606A322;
-	Fri,  4 Dec 2026 10:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00839606A322;
+	Fri,  4 Dec 2026 10:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t8b3Kmua
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 316531F000C2;
-	Fri,  4 Dec 2026 10:26:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlouZaFo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707401F000C2;
+	Fri,  4 Dec 2026 10:26:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379960;
-	bh=MUc5j2+6qK7EotMapSarh5t4XOPQay5d4Q7Uk9t6DZI=;
+	s=korg; t=1796379962;
+	bh=JckbmcfoZWsKcmWLqAj3JxDWbGuq7neNkWOqjJLpc4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t8b3Kmua9t0WH1YeIe2zGdleGUoCI43HPZA0dvI4IiYJzOA5bgDnmsgSBjjAsDx4Z
-	 PcataW6UjcYLcHZODpTPHkQR9HVJoM/Jd5WDsnhjQ4LouGnKrSP4ORAPMVqMC6B+HC
-	 1NkuE28i/tWL3MfLJIEuRMhX1ybsobPvnhMI5nHM=
+	b=QlouZaFoV4yPBzAx3Pm07TcLkxNnIDp6bywFiVhoiyDhtd2kceq0fqDs8BLCU0Qrf
+	 N6qIRrCCXVKj9PtuQGASIqeXv3v/6ssR5hLU2uEV3pB1CM7EVl1tqy9oWekFf0+NHO
+	 dqlckHXDBFnn4tTFhwk2gcskD7kJ4Rh+M7Vygt7Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
-	Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 069/742] reset: spacemit: Fix the RCPU2 PWM reset registers
-Date: Fri,  4 Dec 2026 18:58:53 +0900
-Message-ID: <20261204100636.911403821@linuxfoundation.org>
+Subject: [PATCH 7.3 070/742] reset: Fix reset_control leak when put after controller unregister
+Date: Fri,  4 Dec 2026 18:58:54 +0900
+Message-ID: <20261204100636.939183388@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,70 +69,131 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hung-Chun Tseng <alan.tseng.cs@gmail.com>
+From: Tzung-Bi Shih <tzungbi@kernel.org>
 
-[ Upstream commit 168cae7e87463c34758db2b51537937a29b753f1 ]
+[ Upstream commit f06482ceb314c8dc19f3d084b29c27af237556b5 ]
 
-Every entry in k1_rcpu2_resets[] uses RCPU2_PWM9_CLK_RST, so asserting
-or deasserting the reset of any RCPU2 PWM from 0 to 8 acts on PWM9
-instead. Each PWM has its own register, RCPU2_PWMn_CLK_RST at offset
-4 * n, as k1-syscon.h already defines.
+After commit 8c91302a29bc ("reset: protect struct reset_control with its
+own mutex"), reset_control_put_internal() returns early if `rcdev` is
+NULL.
 
-On a Milk-V Jupiter running the vendor kernel, which uses RCPU2 PWM2
-for the fan, the RCPU2 registers read:
+When a reset controller is unregistered while consumers still hold
+reset_control handles, reset_controller_unregister() sets `rstc->rcdev`
+to NULL.  When consumers later release their handles via
+reset_control_put(), the early return skips kref_put(), resulting in
+leaking resources.
 
-  0x00: 0x4  0x04: 0x4  0x08: 0x1  0x0c: 0x4  ...  0x24: 0x4
+Call kref_put() in reset_control_put_internal() even if `rcdev` is NULL.
 
-Only PWM2's register has its reset deasserted, which matches one
-register per PWM.
-
-Use the matching register for each reset. No in-tree device tree uses
-the RCPU2 PWMs yet, so this has no effect on current boards, but it
-would break the first one that does.
-
-Build-tested only (riscv defconfig, W=1); the fix could not be tested
-at runtime, as mainline has no RCPU2 PWM node to exercise it.
-
-Fixes: c479d7cf06c3 ("reset: spacemit: add support for SpacemiT CCU resets")
-Signed-off-by: Hung-Chun Tseng <alan.tseng.cs@gmail.com>
-Reviewed-by: Yixun Lan <dlan@kernel.org>
-Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Fixes: 8c91302a29bc ("reset: protect struct reset_control with its own mutex")
+Signed-off-by: Tzung-Bi Shih <tzungbi@kernel.org>
 Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/reset/spacemit/reset-spacemit-k1.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ drivers/reset/core.c | 47 ++++++++++++++++++++++++++++++++------------
+ 1 file changed, 34 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/reset/spacemit/reset-spacemit-k1.c b/drivers/reset/spacemit/reset-spacemit-k1.c
-index 8f3b5329ea5f6..dbd783c138b1b 100644
---- a/drivers/reset/spacemit/reset-spacemit-k1.c
-+++ b/drivers/reset/spacemit/reset-spacemit-k1.c
-@@ -154,15 +154,15 @@ static const struct ccu_reset_controller_data k1_rcpu_reset_data = {
- };
+diff --git a/drivers/reset/core.c b/drivers/reset/core.c
+index 38e189d04d09b..f0ab09795ae1b 100644
+--- a/drivers/reset/core.c
++++ b/drivers/reset/core.c
+@@ -160,6 +160,9 @@ int reset_controller_register(struct reset_controller_dev *rcdev)
+ }
+ EXPORT_SYMBOL_GPL(reset_controller_register);
  
- static const struct ccu_reset_data k1_rcpu2_resets[] = {
--	[RESET_RCPU2_PWM0]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
--	[RESET_RCPU2_PWM1]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
--	[RESET_RCPU2_PWM2]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
--	[RESET_RCPU2_PWM3]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
--	[RESET_RCPU2_PWM4]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
--	[RESET_RCPU2_PWM5]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
--	[RESET_RCPU2_PWM6]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
--	[RESET_RCPU2_PWM7]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
--	[RESET_RCPU2_PWM8]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM0]	= RESET_DATA(RCPU2_PWM0_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM1]	= RESET_DATA(RCPU2_PWM1_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM2]	= RESET_DATA(RCPU2_PWM2_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM3]	= RESET_DATA(RCPU2_PWM3_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM4]	= RESET_DATA(RCPU2_PWM4_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM5]	= RESET_DATA(RCPU2_PWM5_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM6]	= RESET_DATA(RCPU2_PWM6_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM7]	= RESET_DATA(RCPU2_PWM7_CLK_RST, BIT(2), BIT(0)),
-+	[RESET_RCPU2_PWM8]	= RESET_DATA(RCPU2_PWM8_CLK_RST, BIT(2), BIT(0)),
- 	[RESET_RCPU2_PWM9]	= RESET_DATA(RCPU2_PWM9_CLK_RST, BIT(2), BIT(0)),
- };
++static void __reset_control_release(struct kref *kref);
++static void __reset_control_free(struct reset_control *rstc);
++
+ static void reset_controller_remove(struct reset_controller_dev *rcdev,
+ 				    struct reset_control *rstc)
+ {
+@@ -185,11 +188,18 @@ void reset_controller_unregister(struct reset_controller_dev *rcdev)
+ 		/*
+ 		 * Numb but don't free the remaining reset control handles that are
+ 		 * still held by consumers.
++		 *
++		 * Hold a temporary reference on rstc before clearing rstc->rcdev:
++		 * once rstc->rcdev is NULL, a concurrent reset_control_put_internal()
++		 * will not acquire rcdev->lock and could otherwise free rstc.
+ 		 */
+ 		list_for_each_entry_safe(rstc, pos, &rcdev->reset_control_head, list) {
++			kref_get(&rstc->refcnt);
+ 			rcu_assign_pointer(rstc->rcdev, NULL);
+ 			synchronize_srcu(&rstc->srcu);
+ 			reset_controller_remove(rcdev, rstc);
++			if (kref_put(&rstc->refcnt, __reset_control_release))
++				__reset_control_free(rstc);
+ 		}
+ 	}
  
+@@ -886,14 +896,16 @@ __reset_control_get_internal(struct reset_controller_dev *rcdev,
+ 	return rstc;
+ }
+ 
++/*
++ * Detaches rstc from rcdev (if still attached) when refcnt reaches 0.
++ * If rstc is still attached, the caller must hold rcdev->lock.
++ */
+ static void __reset_control_release(struct kref *kref)
+ {
+ 	struct reset_control *rstc = container_of(kref, struct reset_control,
+ 						  refcnt);
+ 	struct reset_controller_dev *rcdev;
+ 
+-	lockdep_assert_held(&rstc->srcu);
+-
+ 	rcdev = rcu_replace_pointer(rstc->rcdev, NULL, true);
+ 	if (rcdev) {
+ 		lockdep_assert_held(&rcdev->lock);
+@@ -903,6 +915,17 @@ static void __reset_control_release(struct kref *kref)
+ 	mutex_destroy(&rstc->lock);
+ }
+ 
++/*
++ * Must be called outside the rstc->srcu read-side critical section after
++ * kref_put(..., __reset_control_release) returns true.
++ */
++static void __reset_control_free(struct reset_control *rstc)
++{
++	synchronize_srcu(&rstc->srcu);
++	cleanup_srcu_struct(&rstc->srcu);
++	kfree(rstc);
++}
++
+ static void reset_control_put_internal(struct reset_control *rstc)
+ {
+ 	struct reset_controller_dev *rcdev;
+@@ -913,19 +936,17 @@ static void reset_control_put_internal(struct reset_control *rstc)
+ 
+ 	scoped_guard(srcu, &rstc->srcu) {
+ 		rcdev = srcu_dereference(rstc->rcdev, &rstc->srcu);
+-		if (!rcdev)
+-			/* Already released. */
+-			return;
+-
+-		guard(mutex)(&rcdev->lock);
+-		ret = kref_put(&rstc->refcnt, __reset_control_release);
++		if (rcdev) {
++			guard(mutex)(&rcdev->lock);
++			ret = kref_put(&rstc->refcnt, __reset_control_release);
++		} else {
++			/* Already detached from rcdev. */
++			ret = kref_put(&rstc->refcnt, __reset_control_release);
++		}
+ 	}
+ 
+-	if (ret) {
+-		synchronize_srcu(&rstc->srcu);
+-		cleanup_srcu_struct(&rstc->srcu);
+-		kfree(rstc);
+-	}
++	if (ret)
++		__reset_control_free(rstc);
+ }
+ 
+ static void reset_gpio_aux_device_release(struct device *dev)
 -- 
 2.53.0
 
