@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388056;
-	b=FC+AF+h6cNbynp+2x7zlS4SYIh4QI0XHwqyHL4L7d7/+I/j5nW44EJ7Y7hrp05hQRjPK
-	 RVJWXspbROlubf4u0VyQSkvSGdIexpHeTUPXmH9tYorLGE/l4hNBXs76m3up+wWMr5h1d
-	 MoccNpLIQUU35ALDuVHukIS8+7cO8MF9ZByDKrfU0Rf/JUTL9XEubOKx73GCmAkulLd63
-	 gNRIyri+66FVBVaHwgphaRZ5zNdCQgq0MChD600Sl3MB2rYNr2TiKC3oHKhZlgLwqp322
-	 /pp9y3k09zI6d6oVZILd/ahJX4TJNTbezsO6JWWZtHDDauNDgOrXs739Ck9kDvLJgoA==
+	t=1796388059;
+	b=nxMiw3ZcWVHepQP4p+1YMVjpVGOXDksv6335HZT1YUXxhfCapCccSTecRI0lKAf4hvbV
+	 Aaz72viVTj3lE5DDF7Ly0USF/IFSTqM9298zumxS1AQ01vjRAJS6rEcHrhIIyX0TFYGGw
+	 8tHckt18y+uZYhljd2beX+rcf36SUiA9r+hJWbguOib5eRUeCDFJpYGpRruIDx0KZMe7E
+	 Xjcr1SX2bybtdA4gi8UvYPJ4CgLWYevgh4HOj1XeH4anpRSj4GQPX2wej6D6eoOVQKhIW
+	 T6hSGP50VHDLGiztBQmr9mwJyiH6FUW4EEOCbpJByKHIrU0CHCAl6GnXktXOhPKNEpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388059;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xPBuQCVZnWynJm3M66YYPVkP+TbpN+gih8I5RORJGJ8=;
-	b=tLDaiTYJol5g1K0DldYW5mLy+QzJbyKhkiW54axK0F3AWtvC6McVRqJ9HdB7h2iv/RDj
-	 gVIvgKH7JVcGa9oaL4raYVouaHTafVBdwrqzPm4tIANBc7yWxgvPKu0+5ZD8YJokG2A9i
-	 5OjluOghzfPJx3s+zD350oDjZjwPrN+jG/sy/loyEteoUpeJ2w0bktKRPzu2BofR0bcLd
-	 juBdt84gc5scMCzB5VyM96KEK1WmHuT9LoRfB1B+zCXoeqzkZoz+feVCvm8sFKcUsO8h2
-	 isZMP7NyakhToGop2ulJceo/cZ0nO30RYucGUUw73oQiRrHxotaB++AUL4+BIphs4iQ==
+	bh=1/7k2CuJKPgZV7lXhudVywYwULJvCL9V/lW3f/7sysY=;
+	b=nZWgLleUEXg+6c1D/O3mntFjU39OQ1PqldraP9rFhKYyz33vTv4gOisiMmRw4fTh/ONL
+	 OzkOsYQT4Ic/+NJ0p7MnOoZ/2PpOZfJQPjD1k7ulv8XOF4cAzCf5+/F12xSUfExSoKlHa
+	 +FOSWxFun9XhKKt/QvozG+bfwKepAJGRR01XrBRB9f845oD4V0IO41pH1FnMBL4ndRr5f
+	 EcyUsDlH9RjyaRtkEejqGjob9tuKwgkrpMbcDHGhJv2U6ZqlhaVFewZlDQYZ4phLDL7Cd
+	 +1Km4xb7D4myWqGgllvajx9lZl4Qd/leQUOWesy2Ci7F/r35PCVj2LKOwIBp7tie4VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uF4Tpa3K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KcK5b1jS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386A1606A32C;
-	Fri,  4 Dec 2026 12:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD87606A322;
+	Fri,  4 Dec 2026 12:40:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uF4Tpa3K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38661F000CE;
-	Fri,  4 Dec 2026 12:40:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KcK5b1jS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECF301F00931;
+	Fri,  4 Dec 2026 12:40:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388056;
-	bh=xPBuQCVZnWynJm3M66YYPVkP+TbpN+gih8I5RORJGJ8=;
+	s=korg; t=1796388058;
+	bh=1/7k2CuJKPgZV7lXhudVywYwULJvCL9V/lW3f/7sysY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uF4Tpa3KRif2h/lCX2mLRCRa+suLHu6UtDDPQ/hYHJCq0Vk96Td1vADCB60Pc5SPt
-	 NYUM6nPdT4MprdVHWxcYoihw+rgqi7jZFUHMtEtYULqMOvosWL9roeH0RCd6dSb20Y
-	 9pFszIWKnyCVm7UQqA3XN6I/HBER2bM6JneWyooI=
+	b=KcK5b1jSXHPFaZHdzn1OD+uflAU1sZ49zZo6b3ZIV4sG6rQh5I5kujtVyhwcFS8Dx
+	 3c4r7/9iLOnIAgGeOPYVO9+CBf5WRaDYEnDISW8lNewLxwMj1AGGCK030BrgJy8iaO
+	 BloPYGmb7TeyUzzcExotzVwnoojpQzigjR8uoCKY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linkui Xiao <xiaolinkui@kylinos.cn>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0450/1059] net: bridge: netlink: do not clear the vlan info dump error
-Date: Fri,  4 Dec 2026 18:59:41 +0900
-Message-ID: <20261204100655.950749983@linuxfoundation.org>
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 6.1 0468/1059] KEYS: Verify the key identity in __key_unlink_begin
+Date: Fri,  4 Dec 2026 18:59:59 +0900
+Message-ID: <20261204100656.382891666@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,56 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linkui Xiao <xiaolinkui@kylinos.cn>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit fcc00b15cb21a6de76826e5012b2c758505f5e65 ]
+commit 7a7f70ff7b26519c98b339a3e0cd9ee3c8d17f77 upstream.
 
-br_fill_ifinfo() assigns the result of br_fill_vlan_tunnel_info() over
-the result of br_fill_ifvlaninfo() or br_fill_ifvlaninfo_compressed()
-instead of only running the second helper when the first one succeeded.
+When two keys have identical type and description, linking the second key
+replaces the first in a keyring. However, attempting to unlink the first
+key (no longer in the keyring) unlinks the second key.
 
-When the vlan information no longer fits in the skb but the port has no
-vlan mapped to a tunnel dst, br_fill_vlan_tunnel_info() walks the vlan
-list and returns 0 without touching the skb. The -EMSGSIZE is lost,
-br_fill_ifinfo() completes a message whose IFLA_AF_SPEC is truncated,
-and the dump carries on to the next interface instead of stopping, so
-userspace silently sees an incomplete vlan list.
+This happens because __key_unlink_begin() calls assoc_array_delete() with
+&key->index_key, matching only on type and description rather than the
+key's identity.
 
-Only fill the tunnel information when the vlan information was filled
-successfully.
+Example:
 
-This was flagged as a pre-existing issue in the Sashiko review of the
-net-next series, which noted that the VLAN fill result is overwritten
-before it is tested (see the Link tag below). Not triggered or tested.
+  keyctl new_session >/dev/null
+  keyctl newring ring_a @s
+  keyctl newring ring_b @s
+  A=$(keyctl add user A ss %:ring_a)
+  B=$(keyctl add user A qq %:ring_b)
+  keyctl newring R @s
+  keyctl link $A %:R
+  keyctl link $B %:R
+  keyctl unlink $A %:R
+  keyctl show
 
-Fixes: efa5356b0d97 ("bridge: per vlan dst_metadata netlink support")
-Link: https://lore.kernel.org/bridge/ed1de95e-e112-4076-93f0-6f7668e657ad@blackwall.org/T/#u#5
-Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
-Link: https://patch.msgid.link/20261027085200.1501599-1-xiaolinkui@126.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted the one-line !err && guard to this branch's older flag test, port->flags & BR_VLAN_TUNNEL, in place of test_bit(BR_VLAN_TUNNEL_BIT, ...). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Verify the key identity before unlinking, and return -ENOENT on mismatch,
+instead of unlinking the key with the wrong identity.
+
+Cc: stable@vger.kernel.org
+Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
+Reviewed-by: David Howells <dhowells@redhat.com>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Link: https://lore.kernel.org/r/20261020174325.2229448-4-jarkko@kernel.org
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bridge/br_netlink.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ security/keys/keyring.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/net/bridge/br_netlink.c b/net/bridge/br_netlink.c
-index e9e5c77ef0f4a..bd99091edeb6f 100644
---- a/net/bridge/br_netlink.c
-+++ b/net/bridge/br_netlink.c
-@@ -518,7 +518,7 @@ static int br_fill_ifinfo(struct sk_buff *skb,
- 		else
- 			err = br_fill_ifvlaninfo(skb, vg);
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -1506,9 +1506,15 @@ static int __key_unlink_begin(struct key
+ 			      struct assoc_array_edit **_edit)
+ {
+ 	struct assoc_array_edit *edit;
++	const void *object;
  
--		if (port && (port->flags & BR_VLAN_TUNNEL))
-+		if (!err && port && (port->flags & BR_VLAN_TUNNEL))
- 			err = br_fill_vlan_tunnel_info(skb, vg);
- 		rcu_read_unlock();
- 		if (err)
--- 
-2.53.0
-
+ 	BUG_ON(*_edit != NULL);
+ 
++	object = assoc_array_find(&keyring->keys, &keyring_assoc_array_ops,
++				  &key->index_key);
++	if (!object || keyring_ptr_to_key(object) != key)
++		return -ENOENT;
++
+ 	edit = assoc_array_delete(&keyring->keys, &keyring_assoc_array_ops,
+ 				  &key->index_key);
+ 	if (IS_ERR(edit))
 
 
