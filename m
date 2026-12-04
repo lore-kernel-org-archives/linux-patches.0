@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381934;
-	b=YZSUxwSVb1rv917xmzUuYRE5SOP4CeyZRMFah7F01evfBqtD4uc6bA3AW0OKVGLrT4oU
-	 dNNzADKZJRP3K9MWj2fvKYt8hD3sMV/MXJdWEuMzIm+6ZuI0yg5PwBH6Gb75JNfoY8lFQ
-	 T+6KWEPrseNTC5kJgCW2fFHMy1Tj1dRrdrdGWgWCyTostrIA081Nt59Oe1G+sOcHTXUfu
-	 0OVSYQ9f0E5YBNCDjd8VJTkW0t9demNOnFRiUCww1/AxmTMc1HUrfXuJ50dJwuf4vQCZG
-	 y17zqBR/S06u9yPFT5OinHCtfj+qufC8qIqAMx/HYi9RXHzV0uaMQu1D6+hIopfEM8A==
+	t=1796381936;
+	b=5mMvzW3o79l8X5BShHv2xbzDQOMDHAkvb+7eYC4FsZcq5W+dN5eYBpPbTD5sUf5VaL1l
+	 NPlnrErUBtTsLmSmrz7EUBcAVorF+fG1kf2uMreV28OIcgIgLxHcid+sE4WnXgY8+IXXj
+	 jdzFbGcaMGm7bhMdPfBiVO8NWHBiVXJCWjYAaICQ7G2A5qFl1U6HeSNYJ37WJJ1QDnKVB
+	 RQugdPi6fUskjBPwWKhVkP8f18Cc2cxGBVRW8YwsTST7YxCasltGKLrL9tZwLcTGgaquS
+	 QgJC8SNlxXOW3ktxQvKwK7/0kfiqf9+E4099LXRdbGO2NZuiDUrZwTY+LSyX9WuGYbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381936;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V3sNOJgUZ2bklsn7bqWFVEyL24zez07bPXLvq9I9Hnc=;
-	b=C5dhEMcbeVYN4NC0QohMPOV2NOogDNcSgPFGSnR+kt1TcqEZtgr+rT8orTU4YSPakX50
-	 q3UmSogPjcG+eIW1D3ZgmfKD4+AMquGwPAFJZqffEO5Hk5yDfMrT4w8OzOEXtSYfi0L1Q
-	 ekzoTHKgEBAY6rGko6VlWqAoIWZLIuwftRi7EhhFusYffpvW65Z8R7dV9rO9z5SY/K4WX
-	 rzG3xkBhotqK78unyj9J4zQuFWn0sFHgT2nCfZJpkQLDCahESZdp/v8jMDC3kRK3YN38a
-	 yjZyt+OWIlZaE5vQY6ST1wrn7e/6SP+/ZZLxT6uWL+y5S31iESkq6dO2lv2L0Rw+I8A==
+	bh=nKxGdcg++6EOM6obPbM76PDJojgLKmAxsfnIRbJQBbw=;
+	b=5J9n4j7Shxk3lKivvggWKXs4a9VbfftEmFZwaLScTxlglPjH8rCVDrqo67qVGEF/jGAd
+	 p/qO8KB7km+J+tKNZ1Hc3By/SYpfNeVgAN2dU4eWGF0QzJ1wN/5aO6j8hahvHrlriDD/Z
+	 4Ako9kSQyMQKyWvunUeGUlO1e6p8gVpRmguPWCu4kccFlfGQtDimHol9qdHZfwxiAIU+a
+	 AyJmLrrJGJY2wGMCfgahMep1G33JHK6J/1titnEW5a+uM2yvGoWtSNxcAMBSzNtgX+P6f
+	 VJ8Xpt8a7H2D6RQrw2fNS2W0Vr9yPa9P4ep7TvSCwtDZGTx39MFiJi94IvLLJG5I8Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sFbQ/Igi";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x9NJBKPj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D36F606A32C;
-	Fri,  4 Dec 2026 10:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4813606A322;
+	Fri,  4 Dec 2026 10:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sFbQ/Igi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963FB1F000C2;
-	Fri,  4 Dec 2026 10:58:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x9NJBKPj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2B401F000C2;
+	Fri,  4 Dec 2026 10:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381934;
-	bh=V3sNOJgUZ2bklsn7bqWFVEyL24zez07bPXLvq9I9Hnc=;
+	s=korg; t=1796381936;
+	bh=nKxGdcg++6EOM6obPbM76PDJojgLKmAxsfnIRbJQBbw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sFbQ/Igi/1LVfw7w0P1K0v/mjjqOvC9rGhYs4SpTZJvEfIXXcGuQiPzuUF2JQwtDF
-	 7OF6C/iH5ftOLca8j6hi7iaK/vSkEKxPLmNpCci/8UCbtCx+dVtF5KGRls6kQjQvEg
-	 a81LNHV+XsnibBV0D6fF6QSuAhG2wUFVhoOw2I2c=
+	b=x9NJBKPjTMiqwNTBiPlkDUIiagX4iOi8FtrftkNCCrukoJqTRAod9vKc5qVs5KH66
+	 lYcfrRPO8YLyQyl79uKlkDUuXa5g2qj3PBjiViNYJu4pKjbccRsIafttSh6DCjpYW4
+	 DwRLJeLe9FXnKu+FHeyRQ+4Tz6e/dqNrDNXdwsMs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Anastasia Eskova <anastasia.eskova@ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 229/703] ice: use global queue index in TC to-queue offload
-Date: Fri,  4 Dec 2026 19:02:08 +0900
-Message-ID: <20261204100633.916309129@linuxfoundation.org>
+Subject: [PATCH 6.18 238/703] s390/cert_store: Allocate keyring with link restriction
+Date: Fri,  4 Dec 2026 19:02:17 +0900
+Message-ID: <20261204100634.141523199@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -72,44 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
+From: Anastasia Eskova <anastasia.eskova@ibm.com>
 
-[ Upstream commit 9175e1d6d2f0d4f353682833f78188cb35b80e4d ]
+[ Upstream commit 602af7b1c19309330a36ffe787336cb95e040ab1 ]
 
-Previously index within PF was used, which caused rules to fail on any PF
-other than PF0. Switch to global queue index by adding first RX queue id
-from caps.
+The keyring is linked into the user session keyring on allocation, but
+keyring_restrict() is only called after all certificates were added.
+Until then a possessor of the keyring can link arbitrary keys into it.
+If keyring_restrict() fails, the error is only logged and the keyring
+stays writable.
 
-Triggered during code development. Validated on HW by adding different
-set of to queue rules on various PFs
+Allocate the keyring with a restriction which rejects all links, create
+the certificate keys with KEY_ALLOC_BYPASS_RESTRICTION and drop the late
+keyring_restrict() call.
 
-Fixes: 143b86f346c7 ("ice: Enable RX queue selection using skbedit action")
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Signed-off-by: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113231225.1864810-2-anthony.l.nguyen@intel.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Anastasia Eskova <anastasia.eskova@ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_tc_lib.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/s390/kernel/cert_store.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_tc_lib.c b/drivers/net/ethernet/intel/ice/ice_tc_lib.c
-index fb9ea7f8ef444..9ce2aba9b59b1 100644
---- a/drivers/net/ethernet/intel/ice/ice_tc_lib.c
-+++ b/drivers/net/ethernet/intel/ice/ice_tc_lib.c
-@@ -1202,7 +1202,8 @@ ice_add_tc_flower_adv_fltr(struct ice_vsi *vsi,
- 		break;
- 	case ICE_FWD_TO_Q:
- 		/* HW queue number in global space */
--		rule_info.sw_act.fwd_id.q_id = tc_fltr->action.fwd.q.hw_queue;
-+		rule_info.sw_act.fwd_id.q_id = tc_fltr->action.fwd.q.hw_queue +
-+			hw->func_caps.common_cap.rxq_first_id;
- 		rule_info.sw_act.vsi_handle = dest_vsi->idx;
- 		rule_info.priority = ICE_SWITCH_FLTR_PRIO_QUEUE;
- 		rule_info.sw_act.src = hw->pf_id;
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index d8f1c1cd6b1a2..8c93b94335624 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -402,6 +402,7 @@ static void cleanup_cs_keys(void)
+ 
+ static struct key *create_cs_keyring(void)
+ {
++	struct key_restriction *restriction;
+ 	struct key *cs_keyring, *us_keyring;
+ 
+ 	/* Cleanup previous cs_keyring and all associated keys if any. */
+@@ -409,13 +410,21 @@ static struct key *create_cs_keyring(void)
+ 	us_keyring = get_user_session_keyring();
+ 	if (IS_ERR(us_keyring))
+ 		return NULL;
++	restriction = kzalloc_obj(*restriction);
++	if (!restriction) {
++		key_put(us_keyring);
++		return NULL;
++	}
++	/* Reject all links, the kernel bypasses the restriction. */
++	restriction->check = restrict_link_reject;
+ 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
+ 				   GLOBAL_ROOT_GID, current_cred(),
+ 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
+ 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
+-				   NULL, us_keyring);
++				   restriction, us_keyring);
+ 	key_put(us_keyring);
+ 	if (IS_ERR(cs_keyring)) {
++		kfree(restriction);
+ 		pr_dbf_msg("Can't allocate cert_store keyring");
+ 		return NULL;
+ 	}
+@@ -478,7 +487,7 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
+ 		vce->vce_hdr.vc_length,
+ 		(KEY_POS_ALL & ~KEY_POS_SETATTR)  | KEY_USR_VIEW | KEY_USR_READ,
+-		KEY_ALLOC_NOT_IN_QUOTA);
++		KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_BYPASS_RESTRICTION);
+ 
+ 	rc = PTR_ERR_OR_ZERO(newkey);
+ 	if (rc) {
+@@ -646,14 +655,6 @@ static int add_certificates_to_keyring(struct vcssb *vcssb, struct key *keyring)
+ 
+ 	pr_info("Added %d of %d keys to cert_store keyring", added, count);
+ 
+-	/*
+-	 * Do not allow to link more keys to certificate store keyring after all
+-	 * the VCEs were processed.
+-	 */
+-	rc = keyring_restrict(make_key_ref(keyring, true), NULL, NULL);
+-	if (rc)
+-		pr_dbf_msg("Failed to set restriction to cert_store keyring (%d)", rc);
+-
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
