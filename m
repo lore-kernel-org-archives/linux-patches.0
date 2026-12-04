@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381547;
-	b=ZvgFYfAGcIvGK9vbtonR6qhd4qoi4zxK7i9yRcEZAZ+HvARnJqS+bdjbK489jF79M3cZ
-	 b3cKagYUKSZrScm5tqlot2HuTTqmgiNscmQkvlrCy76oHk592WOhFr8JqBE97GY1UzI2b
-	 HlmkTHxa0YFnYiYNCUXD642e+wksRgF3gwPsHADIRchLhBVmKiirdDu6UZYrzrRp5d9Fx
-	 1uxxzrjlXoaLUKFH1l2aXXj7D3qv2ZaQg5AbLYxD+8ixxnyftYszvzryQqKc59Tv0Uiqq
-	 pKLvfW4jgc09yLnJRnRomzWPt9QaoI089/+zDT12+teAhLqTNRE2ubePtq3ckyp0l3A==
+	t=1796381550;
+	b=dZ/a+VS4fHYkTeeKPDxYzGyYfaAHqDanpG7qqMiEkgXdejt6+4R80zp1Tncd6bLfi+dn
+	 YgFP6lfAn2pJQjDXFuFaRlNVgCIuabv40DXw8Fqiil/fdvmZwlX2ZtQseDlessxzFQunZ
+	 N0SytgauNtZVBurrGzwjg8R+nZOtvxHIuoSPa4OYBASevHcEjcrKYr4QBwuHf9TpZtxkE
+	 zHmspCEeqqSfCwn/2X03/WAhkP1tJkS0wyt1Q6sckYf49arVB0+FEKefa+PV5EzP1A7rm
+	 N/+0il0PpgHDbn4z8Aq9OZRWAVcSechKqiHK6A0tnJXCltcP5shvRunEMIlfjUPpj5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B3cY4Ba6VXdabpG5Xdu7ZAWFnNi6+rvFGGGa6XxFKAc=;
-	b=I5Z8jjBXLD4Fs1Xivq1gARM8oeqSh7NHO7tPC1yIAZIzgyPRDe7VlzzSLfz5NW4dHhNR
-	 bDtP9W7VFik9Q94IJD83OgMOmvB2e4q6iUsrT4ECh7ynTZeMbvmzXZV8TyiZS84AoOqn1
-	 MENoj+vBu8Tvnn54PDnIIohpqodkO29dxubk/wdWnkpi9ewlhMVQMsIYWPBYr/+EmSGXq
-	 7swJqBPBqapMhzd10w5siZBxjjyD30GD+Ylbq8B9vJUlTlrq/ionk7DoqLMW4Vj9bl5X5
-	 /SHmHJZHO2M7csF6I32r19FAxnazP3g+usHiawMuo0hWKzrzvbdNLDP1YQ7+FYTPmug==
+	bh=E+aX16ew332eTYuroL6aHnQ8w0JQDrSFpWCOh4fq+uk=;
+	b=LdmBdLhy/fV89ojkGgWk+GtGOn3+83lUyXOQTG6adjWfKeK/5wKMUf7/mpODsT9Mnc/i
+	 jK3BRKOobgzYV3WzATHMcUlV/U0RcK/wp04UIy4Ln1RL38JEHn0xwyllnlY45ecxezF7J
+	 MDMkZoqD0ZfQ2vXlZmLY9Nj/0peZm+V/ehN5ajVwi+yjH+QVvk7njK+fYEj6/36ZVEDak
+	 Knu8ct0E4Zlt8+DznqMBJVfW3HS53jvB1zsaBQck+Va+HtbkzwOWUocxva0891fAPSen9
+	 MdWUjp36kTmpZzBWck38hUwLI7Zk/wRVa8WfFnIQEcgr3ZOe+UJY3rjajsH2ludi+Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaNoFxBL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="jm/wuOWA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B97606A322;
-	Fri,  4 Dec 2026 10:52:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A498606A322;
+	Fri,  4 Dec 2026 10:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaNoFxBL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547621F000C2;
-	Fri,  4 Dec 2026 10:52:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jm/wuOWA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954CA1F000C2;
+	Fri,  4 Dec 2026 10:52:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381547;
-	bh=B3cY4Ba6VXdabpG5Xdu7ZAWFnNi6+rvFGGGa6XxFKAc=;
+	s=korg; t=1796381550;
+	bh=E+aX16ew332eTYuroL6aHnQ8w0JQDrSFpWCOh4fq+uk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SaNoFxBLmEh9hntZhMm6zRqI9pHOqCSayLwNe4i15q3wP8kUHb8zxLielmnwW+768
-	 csIIP6iT35YEsroRJpEqc1ow8MfHU5RRziB4g/o+DLBELpsglRImrPG548oCNGUuXK
-	 B0dQjTNhZWOJr37pO4FaH9cKorvynmY+IfLxn2hI=
+	b=jm/wuOWATCBIWJQLiQoZslODzjm7nfGSazlcFkClweWGrmSmuGZl4iCgR8qA6PsCv
+	 iSiQrXy7D7xoCeQ3Hys7tq45VYEQoL4xlGJV6Kugm8A/sSRtRI2/WhEyHS6sbC2UCT
+	 6IPfvxWT2B3B1jUp7qK0MCQ/d5/gU0jDABfC/JO8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Vishwaroop A <va@nvidia.com>,
+	Thierry Reding <treding@nvidia.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 072/703] Bluetooth: L2CAP: Only accept LE responses to outstanding requests
-Date: Fri,  4 Dec 2026 18:59:31 +0900
-Message-ID: <20261204100629.639377916@linuxfoundation.org>
+Subject: [PATCH 6.18 073/703] spi: tegra210-quad: Refactor error handling into helper functions
+Date: Fri,  4 Dec 2026 18:59:32 +0900
+Message-ID: <20261204100629.667530710@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,207 +69,164 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Vishwaroop A <va@nvidia.com>
 
-[ Upstream commit f50b32aa233d4687af2d241ddcb572da969e8989 ]
+[ Upstream commit 6022eacdda8b0b06a2e1d4122e5268099b62ff5d ]
 
-The LE and ECRED response handlers match channels by identifier without
-checking whether they sent the request. An incoming channel stores the
-identifier chosen by the peer, so an unsolicited response can bypass
-deferred setup, delete an established channel, or leave an unaccepted
-socket and channel allocated after l2cap_chan_del().
+Extract common cleanup code into dedicated helper functions to simplify
+the code and improve readability. This refactoring includes:
 
-Extend the BR/EDR lookup from commit a518b9a9ef6e ("Bluetooth: L2CAP:
-Only accept connection responses to outstanding requests") to LE.
-Require the matching connect-request flag and add a reconfigure-request
-flag. Check reconfigure identifiers under the channel lock, since
-BT_RCVMTU can replace a request without the connection lock. Match all
-members of a rejected ECRED request, which share one identifier.
+- tegra_qspi_reset(): Device reset and interrupt cleanup
+- tegra_qspi_dma_stop(): DMA termination and disable
+- tegra_qspi_pio_stop(): PIO mode disable
 
-A reconfigure request can outlive close(). Complete it even in
-BT_DISCONN, and call the close callback after deletion to release an
-orphaned socket. Otherwise deletion cancels the timer and removes the
-channel before the disconnect response or the channel timeout can close
-it.
+No functional changes. This is purely a code reorganization to prepare
+for improved timeout handling in subsequent patches.
 
-AI assistance was used.
-
-Fixes: f1496dee9cbd ("Bluetooth: Add initial code for LE L2CAP Connect Request")
-Fixes: 71fb419724fa ("Bluetooth: Fix handling of L2CAP Command Reject over LE")
-Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
-Cc: <stable@vger.kernel.org> # 5.7.x: a518b9a9ef6e: Bluetooth: L2CAP: Only accept connection responses to outstanding requests
-Cc: <stable@vger.kernel.org> # 5.7.x
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Dropped the __must_hold(&conn->lock) annotations and lockdep_assert_held() calls, and adjusted context in the l2cap_chan_lock and hold lines, because the older tree lacks them. ]
+Signed-off-by: Vishwaroop A <va@nvidia.com>
+Acked-by: Thierry Reding <treding@nvidia.com>
+Link: https://patch.msgid.link/20251028155703.4151791-3-va@nvidia.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Stable-dep-of: d04ad85dd801 ("spi: tegra210-quad: Unmap DMA buffers on transfer timeout")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/l2cap.h |  1 +
- net/bluetooth/l2cap_core.c    | 78 +++++++++++++++++------------------
- 2 files changed, 40 insertions(+), 39 deletions(-)
+ drivers/spi/spi-tegra210-quad.c | 84 +++++++++++++++++----------------
+ 1 file changed, 44 insertions(+), 40 deletions(-)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index d56db97d45c5d..89b8af8d3e0a7 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -752,6 +752,7 @@ enum {
- 	FLAG_DEFER_SETUP,
- 	FLAG_LE_CONN_REQ_SENT,
- 	FLAG_ECRED_CONN_REQ_SENT,
-+	FLAG_ECRED_RECONF_REQ_SENT,
- 	FLAG_PENDING_SECURITY,
- 	FLAG_HOLD_HCI_CONN,
- 	FLAG_DEL,
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index eef49a65084b4..d03a20b87287b 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -149,23 +149,12 @@ static struct l2cap_chan *l2cap_get_chan_by_dcid(struct l2cap_conn *conn,
- 	return c;
+diff --git a/drivers/spi/spi-tegra210-quad.c b/drivers/spi/spi-tegra210-quad.c
+index b91d0131acc51..a7f8fef7d8256 100644
+--- a/drivers/spi/spi-tegra210-quad.c
++++ b/drivers/spi/spi-tegra210-quad.c
+@@ -1048,17 +1048,22 @@ static void tegra_qspi_dump_regs(struct tegra_qspi *tqspi)
+ 		tegra_qspi_readl(tqspi, QSPI_FIFO_STATUS));
  }
  
--static struct l2cap_chan *__l2cap_get_chan_by_ident(struct l2cap_conn *conn,
--						    u8 ident)
--{
--	struct l2cap_chan *c;
--
--	list_for_each_entry(c, &conn->chan_l, list) {
--		if (c->ident == ident)
--			return c;
--	}
--	return NULL;
--}
--
- /* Our connection request has been sent and is still outstanding */
- static bool l2cap_chan_connect_pending(struct l2cap_chan *chan)
+-static void tegra_qspi_handle_error(struct tegra_qspi *tqspi)
++static void tegra_qspi_reset(struct tegra_qspi *tqspi)
  {
- 	return chan->state == BT_CONNECT &&
--	       test_bit(CONF_CONNECT_PEND, &chan->conf_state);
-+	       (test_bit(CONF_CONNECT_PEND, &chan->conf_state) ||
-+		test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags));
- }
- 
- /* Other channels may hold the same ident for a response they still have
-@@ -177,7 +166,7 @@ static struct l2cap_chan *__l2cap_get_connect_chan_by_ident(struct l2cap_conn *c
- 	struct l2cap_chan *c;
- 
- 	list_for_each_entry(c, &conn->chan_l, list) {
--		if (c->ident == ident && l2cap_chan_connect_pending(c))
-+		if (l2cap_chan_connect_pending(c) && c->ident == ident)
- 			return c;
+-	dev_err(tqspi->dev, "error in transfer, fifo status 0x%08x\n", tqspi->status_reg);
+-	tegra_qspi_dump_regs(tqspi);
+-	tegra_qspi_flush_fifos(tqspi, true);
+ 	if (device_reset(tqspi->dev) < 0) {
+ 		dev_warn_once(tqspi->dev, "device reset failed\n");
+ 		tegra_qspi_mask_clear_irq(tqspi);
  	}
- 	return NULL;
-@@ -4919,7 +4908,7 @@ static int l2cap_le_connect_rsp(struct l2cap_conn *conn,
- 	BT_DBG("dcid 0x%4.4x mtu %u mps %u credits %u result 0x%2.2x",
- 	       dcid, mtu, mps, credits, result);
- 
--	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
-+	chan = __l2cap_get_connect_chan_by_ident(conn, cmd->ident);
- 	if (!chan)
- 		return -EBADSLT;
- 
-@@ -5454,9 +5443,10 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
- 		struct l2cap_chan *orig;
- 		u16 dcid;
- 
--		if (chan->ident != cmd->ident ||
-+		if (chan->state != BT_CONNECT ||
- 		    chan->mode != L2CAP_MODE_EXT_FLOWCTL ||
--		    chan->state == BT_CONNECTED)
-+		    !test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags) ||
-+		    chan->ident != cmd->ident)
- 			continue;
- 
- 		l2cap_chan_hold(chan);
-@@ -5671,23 +5661,24 @@ static inline int l2cap_ecred_reconf_rsp(struct l2cap_conn *conn,
- 
- 	BT_DBG("result 0x%4.4x", result);
- 
--	if (!result) {
--		list_for_each_entry(chan, &conn->chan_l, list) {
--			if (chan->ident == cmd->ident)
--				chan->ident = 0;
--		}
--		return 0;
--	}
--
- 	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
--		if (chan->ident != cmd->ident)
-+		/* Reconfiguration updates ident with only chan->lock held. */
-+		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
- 			continue;
- 
- 		if (!l2cap_chan_hold_unless_zero(chan))
- 			continue;
- 		l2cap_chan_lock(chan);
- 
--		l2cap_chan_del(chan, ECONNRESET);
-+		if (chan->ident == cmd->ident &&
-+		    test_and_clear_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags)) {
-+			if (result) {
-+				l2cap_chan_del(chan, ECONNRESET);
-+				chan->ops->close(chan);
-+			} else {
-+				chan->ident = 0;
-+			}
-+		}
- 
- 		l2cap_chan_unlock(chan);
- 		l2cap_chan_put(chan);
-@@ -5701,25 +5692,33 @@ static inline int l2cap_le_command_rej(struct l2cap_conn *conn,
- 				       u8 *data)
- {
- 	struct l2cap_cmd_rej_unk *rej = (struct l2cap_cmd_rej_unk *) data;
--	struct l2cap_chan *chan;
-+	struct l2cap_chan *chan, *tmp;
- 
- 	if (cmd_len < sizeof(*rej))
- 		return -EPROTO;
- 
--	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
--	if (!chan)
--		goto done;
-+	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
-+		/* Reconfiguration updates ident with only chan->lock held. */
-+		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
-+			continue;
- 
--	chan = l2cap_chan_hold_unless_zero(chan);
--	if (!chan)
--		goto done;
-+		if (!l2cap_chan_hold_unless_zero(chan))
-+			continue;
- 
--	l2cap_chan_lock(chan);
--	l2cap_chan_del(chan, ECONNREFUSED);
--	l2cap_chan_unlock(chan);
--	l2cap_chan_put(chan);
-+		l2cap_chan_lock(chan);
-+		if (chan->ident == cmd->ident &&
-+		    ((chan->state == BT_CONNECT &&
-+		      (test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags) ||
-+		       test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags))) ||
-+		     test_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags))) {
-+			l2cap_chan_del(chan, ECONNREFUSED);
-+			chan->ops->close(chan);
-+		}
-+
-+		l2cap_chan_unlock(chan);
-+		l2cap_chan_put(chan);
-+	}
- 
--done:
- 	return 0;
  }
  
-@@ -7558,6 +7557,7 @@ static void l2cap_ecred_reconfigure(struct l2cap_chan *chan)
- 	pdu->scid[0] = cpu_to_le16(chan->scid);
++static void tegra_qspi_handle_error(struct tegra_qspi *tqspi)
++{
++	dev_err(tqspi->dev, "error in transfer, fifo status 0x%08x\n", tqspi->status_reg);
++	tegra_qspi_dump_regs(tqspi);
++	tegra_qspi_flush_fifos(tqspi, true);
++	tegra_qspi_reset(tqspi);
++}
++
+ static void tegra_qspi_transfer_end(struct spi_device *spi)
+ {
+ 	struct tegra_qspi *tqspi = spi_controller_get_devdata(spi->controller);
+@@ -1103,6 +1108,30 @@ static u32 tegra_qspi_addr_config(bool is_ddr, u8 bus_width, u8 len)
+ 	return addr_config;
+ }
  
- 	chan->ident = l2cap_get_ident(conn);
-+	set_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags);
++static void tegra_qspi_dma_stop(struct tegra_qspi *tqspi)
++{
++	u32 value;
++
++	if ((tqspi->cur_direction & DATA_DIR_TX) && tqspi->tx_dma_chan)
++		dmaengine_terminate_all(tqspi->tx_dma_chan);
++
++	if ((tqspi->cur_direction & DATA_DIR_RX) && tqspi->rx_dma_chan)
++		dmaengine_terminate_all(tqspi->rx_dma_chan);
++
++	value = tegra_qspi_readl(tqspi, QSPI_DMA_CTL);
++	value &= ~QSPI_DMA_EN;
++	tegra_qspi_writel(tqspi, value, QSPI_DMA_CTL);
++}
++
++static void tegra_qspi_pio_stop(struct tegra_qspi *tqspi)
++{
++	u32 value;
++
++	value = tegra_qspi_readl(tqspi, QSPI_COMMAND1);
++	value &= ~QSPI_PIO;
++	tegra_qspi_writel(tqspi, value, QSPI_COMMAND1);
++}
++
+ static int tegra_qspi_combined_seq_xfer(struct tegra_qspi *tqspi,
+ 					struct spi_message *msg)
+ {
+@@ -1110,7 +1139,7 @@ static int tegra_qspi_combined_seq_xfer(struct tegra_qspi *tqspi,
+ 	struct spi_transfer *xfer;
+ 	struct spi_device *spi = msg->spi;
+ 	u8 transfer_phase = 0;
+-	u32 cmd1 = 0, dma_ctl = 0;
++	u32 cmd1 = 0;
+ 	int ret = 0;
+ 	u32 address_value = 0;
+ 	u32 cmd_config = 0, addr_config = 0;
+@@ -1180,39 +1209,16 @@ static int tegra_qspi_combined_seq_xfer(struct tegra_qspi *tqspi,
+ 			if (WARN_ON_ONCE(ret == 0)) {
+ 				dev_err_ratelimited(tqspi->dev,
+ 						    "QSPI Transfer failed with timeout\n");
+-				if (tqspi->is_curr_dma_xfer) {
+-					if ((tqspi->cur_direction & DATA_DIR_TX) &&
+-					    tqspi->tx_dma_chan)
+-						dmaengine_terminate_all(tqspi->tx_dma_chan);
+-					if ((tqspi->cur_direction & DATA_DIR_RX) &&
+-					    tqspi->rx_dma_chan)
+-						dmaengine_terminate_all(tqspi->rx_dma_chan);
+-				}
  
- 	l2cap_send_cmd(conn, chan->ident, L2CAP_ECRED_RECONF_REQ,
- 		       struct_size(pdu, scid, 1), pdu);
+ 				/* Abort transfer by resetting pio/dma bit */
+-				if (!tqspi->is_curr_dma_xfer) {
+-					cmd1 = tegra_qspi_readl
+-							(tqspi,
+-							 QSPI_COMMAND1);
+-					cmd1 &= ~QSPI_PIO;
+-					tegra_qspi_writel
+-							(tqspi, cmd1,
+-							 QSPI_COMMAND1);
+-				} else {
+-					dma_ctl = tegra_qspi_readl
+-							(tqspi,
+-							 QSPI_DMA_CTL);
+-					dma_ctl &= ~QSPI_DMA_EN;
+-					tegra_qspi_writel(tqspi, dma_ctl,
+-							  QSPI_DMA_CTL);
+-				}
++				if (tqspi->is_curr_dma_xfer)
++					tegra_qspi_dma_stop(tqspi);
++				else
++					tegra_qspi_pio_stop(tqspi);
+ 
+ 				/* Reset controller if timeout happens */
+-				if (device_reset(tqspi->dev) < 0) {
+-					dev_warn_once(tqspi->dev,
+-						      "device reset failed\n");
+-					tegra_qspi_mask_clear_irq(tqspi);
+-				}
++				tegra_qspi_reset(tqspi);
++
+ 				ret = -EIO;
+ 				goto exit;
+ 			}
+@@ -1311,12 +1317,10 @@ static int tegra_qspi_non_combined_seq_xfer(struct tegra_qspi *tqspi,
+ 						  QSPI_DMA_TIMEOUT);
+ 		if (WARN_ON(ret == 0)) {
+ 			dev_err(tqspi->dev, "transfer timeout\n");
+-			if (tqspi->is_curr_dma_xfer) {
+-				if ((tqspi->cur_direction & DATA_DIR_TX) && tqspi->tx_dma_chan)
+-					dmaengine_terminate_all(tqspi->tx_dma_chan);
+-				if ((tqspi->cur_direction & DATA_DIR_RX) && tqspi->rx_dma_chan)
+-					dmaengine_terminate_all(tqspi->rx_dma_chan);
+-			}
++
++			if (tqspi->is_curr_dma_xfer)
++				tegra_qspi_dma_stop(tqspi);
++
+ 			tegra_qspi_handle_error(tqspi);
+ 			ret = -EIO;
+ 			goto complete_xfer;
 -- 
 2.53.0
 
