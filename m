@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380874;
-	b=ylbkyet+GShk3pp/XTsqAGTkpLErdZr70oIFCqC7Kqzhyd7Y0o7hR3D5OVrpbq6vmlOl
-	 IJAOsalWmBMQXVhwnCJbutKi13ZS8dY5VMzI14Mvysv5LAQvl+jLso7edtnAq+Ev4e/ib
-	 SaU+APbt3NhQclAAOeSq//Wmm7qX8ZPM8N1XmRlFc3nySQI0Qd5Eygks4Um8/XN16vVVW
-	 vlKhMlnavJIbcOix7Aih/THtp6MFkR1W3UgcBemhZs8rep5Da53+Gb1jGJ3xFZ2CeQQxP
-	 7x+ultBg5DCaEAJvzN1P11q9NZwTBrvEeK/KRhlxmuPIVa3krzv8rse8MScyHNRzhcQ==
+	t=1796380876;
+	b=PVeD5rHvAkBmOgb2YMJCCFZ3pssATexk+D5bK28h25h6QRvQyldTvERDdtxfWsKf3fvc
+	 m7c5AVjPd8sfjwgnE9i3JvMlqWOc8o4l+uH6l+8jCFLrVssPmD5/N+A7uhBPlMfu6h94a
+	 RYOcI111LGjn4Sgv5xm3N42BHDpMNynwtO3w+EOEfI3FaY1n0G+plEk6Wtlq/TJQIlpZJ
+	 TWWtpjCwoc7Xz/SeOpmjjfxhYnv388MAzeYvBwjTCIyaX9tFDC+QXI/x7AgjChh6RHpTw
+	 iY72lVBqNjQyeDAPAF2pasdGDjoAXMyxVAohawPoLYX4KkTCloAsOYaMYnWUuW/ztTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380876;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HXlU//3csDEKYa/GbBkBKyMc7fi8UKmWoyRzP5pOysE=;
-	b=ccGf5axUozAjzROVJm3um8cfF3Ay6+nEHcohTmbMdKoi4aN7MQVXPTt0FE6ZSgQgDKzW
-	 ScCXheEaUUHHwRzcdlj9+LGYSvbYKcc02Cdexy45gPrpWRg0qxGa7tXb4Wl4M+9k9RGmR
-	 ebnZVBQOkwP6GqNYdPgFlT0eyg98CFAcMar5TdlTH0vM8yNE5VU5TDgoMSQHs2HwN+Y4m
-	 3DWg43r0SBSx+FGsY1Y1Am4LZDJMXJiBHdHd+gobRs9sxpx6fcWPo3wbCxu2XqxC9s6Ol
-	 rrkZ9z/vYc/5OjCl8CK2yE77flJ6bOkJRx1jjN6e/QX8kC95Rhf2534EGU5RCtSP87Q==
+	bh=SKwSVW0t15k+Rto//2x0HDy2o0sMvbrlisNn/AvAFYQ=;
+	b=iKgVWvNNfopLoTUuvhGVb0sQgv1HMEsL+RyjVY/IUd3xdI9cvTj9/mM7qCn6izLmMX6Y
+	 1ww2xpiPY8vZtVHIs9JBLFndrCmCv8peE58PC3Wd0F8U+ID/yhIWNygMpWhGGdzVvwXeY
+	 41Rkj6T9OokgRNKVWY9hOktB37zv6tR3zjqF5tBep1hIKFIy1CcdldbQCd9AapfpA3iDk
+	 7tG/PcrTcBxQQybDgZpnYVCaK1++EpEtcgSrQRWL/wsTkC/rzBno27+yXyMQI2FRHHtjZ
+	 1pGXW2yNdsf5KRJyu4D7ODSFPYbq42SlYffy/nRlkA50+v3bFNu8ac3+UnJ0eD+QBmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5EfI9nx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e3EsAwDt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3436606A322;
-	Fri,  4 Dec 2026 10:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CFA606A32D;
+	Fri,  4 Dec 2026 10:41:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5EfI9nx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E8DA1F000C2;
-	Fri,  4 Dec 2026 10:41:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e3EsAwDt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6B331F000CE;
+	Fri,  4 Dec 2026 10:41:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380873;
-	bh=HXlU//3csDEKYa/GbBkBKyMc7fi8UKmWoyRzP5pOysE=;
+	s=korg; t=1796380876;
+	bh=SKwSVW0t15k+Rto//2x0HDy2o0sMvbrlisNn/AvAFYQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p5EfI9nxJ4dsz43mAN2rQh22DefGdooKxyO3+TJaB4PnHEF7EeVC+/tbfs4xmQzaT
-	 kBBZ8vHHURO5pmWqNDQlTkjpkEI0T26nRpWTw7wHSERRlaR5r2ue6sMC+TVyPjmYtQ
-	 eZECe8pCGUyrGC96qw4r64HEbC9Xt5I7HTjxPGeg=
+	b=e3EsAwDttSJmLOQWC6ZM3O9sX/NCn1et9OdzHDf0UQVgFN5mMCe+r5pSUO5kN8AP0
+	 QEy1/+TGZ0d+tBA5zEGZlpdXPJI6eMuUgnmIeURyWPNhueShHSEC1kQmook7PrNq+Z
+	 TRJGA0xQ6RFiLxE/+tYSa1J+P+aQDdZwHna7BozA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vineet Gupta <vineet.gupta@linux.dev>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 461/742] fgraph: Allocate shadow stacks inline with GFP_NOWAIT
-Date: Fri,  4 Dec 2026 19:05:25 +0900
-Message-ID: <20261204100647.407505851@linuxfoundation.org>
+Subject: [PATCH 7.3 462/742] fgraph: Do not mark index 0 in every shadow stack frame
+Date: Fri,  4 Dec 2026 19:05:26 +0900
+Message-ID: <20261204100647.433225519@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,171 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vineet Gupta <vineet.gupta@linux.dev>
+From: Breno Leitao <leitao@debian.org>
 
-commit 700e5c063fd765fd09c1007ec8a927bddd82798b upstream.
+commit 65f42f1fa03829e0ab1473369461a7aabf525cb2 upstream.
 
-When ftrace graphing is turned on, all tasks in the system missing
-return stack page are assigned one. This is done in a simplistic
-multi-sweep loop of FTRACE_RETSTACK_ALLOC_SIZE (currently 32) tasks
-at a time as follows:
+We are seeing this warning on an arm64 host:
 
-   start_graph_tracing()
-	do {
-		alloc_retstack_tasklist
-	} while (-EAGAIN);
+  WARNING: kernel/trace/fprobe.c:676 at fprobe_return+0x260/0x2c8, CPU#16: FuncSched/3281330
+  Call trace:
+   fprobe_return+0x260/0x2c8 (P)
+   ftrace_return_to_handler+0x2bc/0x5a8
+   return_to_handler+0x20/0x48
+   futex_wait+0xa4/0x218
+   do_futex+0xb4/0x1d0
+   __arm64_sys_futex+0x15c/0x278
 
-   alloc_retstack_tasklist()
-	alloc x32           # GFP_KERNEL, may sleep
-	rcu_read_lock()     # preempt off
-		for_each_process_thread    walk N_total, no cond_resched
-                     t->ret_stack = new_page
-	rcu_read_unlock()   # preempt enable but no explicit yield
+The theory is that function_graph_enter_regs() sets BIT(0) in the bitmap
+of every frame, a leftover of an old tail-call check, while the return
+path calls the retfunc of every set bit.
 
-Each successive iteration of loop invokes for_each_process_thread()
-which doesn't support cursor based resume and always restarts from the
-init_task. Thus each successive loop needs to skip the tasks assigned
-ret_stack in prior sweeps and thus take longer and longer to find the
-candidate 32 tasks. And while the loop end calls rcu unlock,
-and re-enables preemption briefly, there is no explicit yield.
+A reproducer on linux-next supports the theory. On a fresh boot, with no
+other fgraph user yet:
 
-The total number of iterations turn out to be
+  cd /sys/kernel/tracing
+  echo 'f:fpexit vfs_read%return' >> dynamic_events
+  echo 1 > events/fprobes/fpexit/enable	# fprobe_graph_ops: index 0
+  echo vfs_write > set_ftrace_filter
+  echo function_graph > current_tracer	# function_graph: index 1
+  echo x > /dev/null			# WARN on vfs_write return
 
-	N_total * N_null / (2 * FTRACE_RETSTACK_ALLOC_SIZE)
+Removing the bit was agreed in the review of the series that added it
+[0], but the line stayed. Drop it now.
 
-where N_total is the number of threads on the system and N_null the number
-of those whose ret_stack is still NULL. After boot with no fgraph user that
-is every thread.
+[0] https://lore.kernel.org/all/20240527093436.7060d358a64cc2ea3213b07b@kernel.org/
 
-This is not a tracing-only path. Since commit 4346ba160409 ("fprobe:
-Rewrite fprobe on function-graph tracer") fprobe is built on fgraph,
-so an ordinary kprobe_multi BPF attach that flips ftrace_graph_active
-from 0 to 1 pays the whole cost inside one bpf() syscall. Commit
-2c67dc457bc6 ("tracing: fprobe: optimization for entry only case")
-narrows that to return and session probes but does not remove it.
-
-A host running hundreds of thousands of threads, with the current batch
-size of 32, turns the ftrace_graph_active 0 -> 1 transition into a
-multi-second, and eventually multi-minute, operation which showed up as
-RCU stall and softlockup_panic on heavily loaded Meta Fleet machines
-with preemption disabled.
-
-    rcu: INFO: rcu_sched self-detected stall on CPU
-    rcu: 0-....: (20718 ticks this GP) (t=21000 jiffies g=913 q=8 ncpus=8)
-    CPU: 0 UID: 0 PID: 160141 Comm: bpftrace
-     ___slab_alloc+0x549/0xa20
-     kmem_cache_alloc_noprof+0x16c/0x340
-     register_ftrace_graph+0x3d7/0x6c0
-     register_fprobe_ips+0x2d5/0x310
-     bpf_kprobe_multi_link_attach+0x218/0x7e0
-     __sys_bpf+0x267a/0x27a0
-
-Fix this by allocating inline with GFP_NOWAIT instead of pre-allocating
-a fixed batch. GFP_NOWAIT does not sleep, so it is legal inside the RCU
-read-side critical section.
-
-A single sweep now serves every task, so the walk becomes O(N) rather
-than O(N_total * N_null), and the retry loop is no longer the normal
-path.
-
-The pre-allocated array remains as the fallback when GFP_NOWAIT fails.
-The runs below never needed it, so it was exercised with failslab
-injection: at a 100% failure rate every task falls back and -EAGAIN
-retries ~1560 times for 50000 threads, with no stall or splat.
-
-smp_store_release() is a drop-in replacement for the smp_wmb() and
-plain store it replaces.
-
-Measured on a 60-core Sapphire Rapids machine running a PREEMPT_LAZY
-kernel (CONFIG_PREEMPT_DYNAMIC=y, mode lazy), timing the write that
-drives the ftrace_graph_active 0 -> 1 transition. Threads are spawned
-while fgraph is inactive so every one of them has ret_stack == NULL,
-and the loop was instrumented to count sweeps:
-
-	threads   before              after
-	          sweeps   time       sweeps   time
-	100000     3126     15.3 s      1       0.019 s
-	200000     6253     59.1 s      1       0.047 s
-	400000    12503    227.8 s      1       0.092 s
-
-The sweep count is 1 throughout. Time now scales linearly with the
-thread count at roughly 230 ns per task, which is the allocation and
-initialisation of one shadow stack.
-
-Fixes: f201ae2356c7 ("tracing/function-return-tracer: store return stack into task_struct and allocate it dynamically")
-Suggested-by: Peter Zijlstra <peterz@infradead.org>
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
-Tested-by: Vineet Gupta <vineet.gupta@linux.dev>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261021174406.2891598-2-vineet.gupta@linux.dev
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Link: https://patch.msgid.link/20261112-fgraph-bit0-v1-1-695ad14f4b1e@debian.org
+Fixes: 7aa1eaef9f42 ("function_graph: Allow multiple users to attach to function graph")
+Signed-off-by: Breno Leitao <leitao@debian.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/fgraph.c |   39 ++++++++++++++++++++++++---------------
- 1 file changed, 24 insertions(+), 15 deletions(-)
+ kernel/trace/fgraph.c |    6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 --- a/kernel/trace/fgraph.c
 +++ b/kernel/trace/fgraph.c
-@@ -1033,13 +1033,16 @@ void ftrace_stub_graph(struct ftrace_gra
- trace_func_graph_ret_t ftrace_graph_return = ftrace_stub_graph;
- trace_func_graph_ent_t ftrace_graph_entry = ftrace_graph_entry_stub;
+@@ -700,11 +700,7 @@ int function_graph_enter_regs(unsigned l
+ 	if (!bitmap)
+ 		goto out_ret;
  
--/* Try to assign a return stack array on FTRACE_RETSTACK_ALLOC_SIZE tasks. */
-+/*
-+ * Loop thru all the tasks in the system and assign ret_stack.
-+ * The @ret_stack_list is a small pre-allocated fallback, in case
-+ * the GFP_NOWAIT allocations here fail.
-+ */
- static int alloc_retstack_tasklist(unsigned long **ret_stack_list)
- {
--	int i;
--	int ret = 0;
- 	int start = 0, end = FTRACE_RETSTACK_ALLOC_SIZE;
- 	struct task_struct *g, *t;
-+	int i, ret = 0;
- 
- 	if (WARN_ON_ONCE(!fgraph_stack_cachep))
- 		return -ENOMEM;
-@@ -1056,20 +1059,26 @@ static int alloc_retstack_tasklist(unsig
- 
- 	rcu_read_lock();
- 	for_each_process_thread(g, t) {
--		if (start == end) {
--			ret = -EAGAIN;
--			goto unlock;
--		}
-+		unsigned long *rs;
-+
-+		if (t->ret_stack)
-+			continue;
- 
--		if (t->ret_stack == NULL) {
--			atomic_set(&t->trace_overrun, 0);
--			ret_stack_init_task_vars(ret_stack_list[start]);
--			t->curr_ret_stack = 0;
--			t->curr_ret_depth = -1;
--			/* Make sure the tasks see the 0 first: */
--			smp_wmb();
--			t->ret_stack = ret_stack_list[start++];
-+		rs = kmem_cache_alloc(fgraph_stack_cachep, GFP_NOWAIT);
-+		if (!rs) {
-+			if (start == end) {
-+				ret = -EAGAIN;
-+				goto unlock;
-+			}
-+			rs = ret_stack_list[start++];
- 		}
-+
-+		atomic_set(&t->trace_overrun, 0);
-+		ret_stack_init_task_vars(rs);
-+		t->curr_ret_stack = 0;
-+		t->curr_ret_depth = -1;
-+		/* Make sure the tasks see the 0 first: */
-+		smp_store_release(&t->ret_stack, rs);
- 	}
- 
- unlock:
+-	/*
+-	 * Since this function uses fgraph_idx = 0 as a tail-call checking
+-	 * flag, set that bit always.
+-	 */
+-	set_bitmap(current, offset, bitmap | BIT(0));
++	set_bitmap(current, offset, bitmap);
+ 	ftrace_test_recursion_unlock(bit);
+ 	return 0;
+  out_ret:
 
 
