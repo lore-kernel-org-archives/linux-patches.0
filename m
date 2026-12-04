@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379275;
-	b=kz5BwNlm0+xyHnC+qbmAbyeTLdiH5fNFMZfIHtCBgiHd+rnoUbDzu5NMfxBQAFzxq1sn
-	 U+6PxrpPciKI7OwN71pISGz6NmUh5xEMTMdO+Uvkjx0G801Pxfu3xLpDFctp4rqpA+mMA
-	 A/X0ysQpYqzmzMgj/mT97jG3mCfF02NWL5wLIy5C08HY0cafs06Lhi3F/v1t8TMHD4rfb
-	 rRNvPim82BLERtLTBOCr7/G2e4gioyr60+nar/5KmpDnlhuq04n53Y5+Lgx37jXRaAc3w
-	 XF8AaW59gfRafSuGdyHrR8hs9sYAZYR9F6X+avlHxQY0XtcT7E6pyqKEFSXQdXeDlDg==
+	t=1796379279;
+	b=ybmF0rFtlACRI6ICozR3X0Pd8clDKhZNIyh93PTEZS+h7Acn79ofV/4ysEug9eTlM6xj
+	 1Mxu/jL8j5Wk08ZfGkM64pa74wlWfZd7p9G2mR0n8ojk8dHLeMVuXtHngokuzDuc0CI0Y
+	 fUk1ysFDbtT3Rppl4VNxgJl/hf/4FaDRsYtoMF+QH9z4QdDQL30DClC/H/O3JsUrZ3A/k
+	 UPdAbwHpKS7g8pufcypt5TE3iuvTRHcDbJLjAOGk+EASLtFkA87QCN28DZ3tWuQg+8HNq
+	 2nBuLcilRpcCRoqoU4zdiK+mWnQiG0ArN3cM+H37LWviGmOX4hMXm/hstUJ9ALmQcIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379279;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EVhf1sL/yfLNF8Z8WLMyOptxvE7LUqzN/70Ahyk+1NU=;
-	b=yR1fTm/hzSItpvuURmuVqYqoVWCPj6vqRbzH3rAeLcUqrk4zqVYfRRC5w5Uq23BDejcE
-	 e0tg7PBw9kq1DSYVpvtu8mMfieiEOTEEKVmDe4kaTlSGFX+ja2UyXSbiPHZfZFSCtnIza
-	 PNkTbsxJYsdqjHbxQzLDQyjPHDstT4NAFTGgV/BVikSuaSjb6YTiKpHjWsLtee5IDmhKO
-	 cH2VPbrIQQpVtK5A0tuMxddJUN/B2xZbKwNR0hpxOYz3JwjbQf80UfpqR1WQM4cBRcL9k
-	 7Bryv1UxcEplmEhb62jp26KTFm4ilaL5xZVJi2rGc2mxTh6cqJ0lqY9P8t2LUB54zoA==
+	bh=wrYLIS988OnK3gXv5TfZgjkZc+xNneUBlmOpAbmu7yo=;
+	b=LMnmkcKv5+yjvfVnA1s1vdeBccki0QAAUHGdr6oDOQnR2ILPjeRmJ2g3Qh2v9g0I6yyK
+	 25M3GUVaGtKafA8QQXLyjGRqS09mfUCxeGLGodJL3AQLvJ14Gwg5Jj4btHeWXkO2L5y5g
+	 6vNCZUBcatxoPa77gdM+hvjlwqD/1G+wuGYX3hcqxvqjZ+rlEmJSWNq6Wkct1wstOIxgy
+	 Mwyy9D7UggAuKMV/TB33RDHzVUiZO3QV8r8eznw3s2Dvi5qyDnuRne8NXeCbnbKf8/Jge
+	 UTdTAPk+iZ4bt7O2tfVX3X9MUxHTdiuLGykk45emIA7xMK3IYdP17nJRYqDAfRJ4A+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbKqmHHv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wKLQJZ8j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EF4606A32D;
-	Fri,  4 Dec 2026 10:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D870F606A322;
+	Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbKqmHHv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9871F000C2;
-	Fri,  4 Dec 2026 10:14:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wKLQJZ8j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A41B1F00897;
+	Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379275;
-	bh=EVhf1sL/yfLNF8Z8WLMyOptxvE7LUqzN/70Ahyk+1NU=;
+	s=korg; t=1796379279;
+	bh=wrYLIS988OnK3gXv5TfZgjkZc+xNneUBlmOpAbmu7yo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nbKqmHHvdyHHe93juTvF3DsHOBGz/oeTmJl4WOx2R5cCH8/O7QV8OWiZcxqHU4lw4
-	 QFRhOqXWSXBcVDXlNIROMArh2w6NqGOwf9xFJMICmuINSJOPgiV7PZc2CFKyUYO9yZ
-	 4KSfJfTgqftu4jpYZDII6sZlIs/Fk0k23luMWQi4=
+	b=wKLQJZ8jGos30mbYExACKxUf6SoY9LZ8bkCIkRoQLx9DOcihJFJjQBGn27Mv5ufKF
+	 h41fLkqB9YBPWPh9Ghr8dF4VT/7aJjKOtwadbJokYb96hd6ctbKrmvpSFMbxSOE7ed
+	 1DakBpLI/Z3B8PEY0RVjrP7qeybY9tnXG4ioNQVU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pin-yen Lin <treapking@google.com>,
-	Joshua Washington <joshwash@google.com>,
-	Jordan Rhee <jordanrhee@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 007/742] gve: Block invalid ring sizes when device options are 0
-Date: Fri,  4 Dec 2026 18:57:51 +0900
-Message-ID: <20261204100635.238925515@linuxfoundation.org>
+Subject: [PATCH 7.3 016/742] kprobes: Switch ftrace ops when adding probe with post_handler
+Date: Fri,  4 Dec 2026 18:58:00 +0900
+Message-ID: <20261204100635.473986596@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,65 +67,144 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pin-yen Lin <treapking@google.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit edc9a730ad3c98662047a76db2d7f26ea4350b2e ]
+[ Upstream commit f60f98881b54b0cf36b61f41c91fbd93b76a2d9c ]
 
-On older device versions, minimum ring sizes in the device option are
-reported as 0. The driver imports these 0 values, allowing userspace
-(`ethtool -G`) to request invalidly small ring sizes.
+When an ftrace-based kprobe is registered without a post_handler, it is
+armed using kprobe_ftrace_ops. If a second probe with a post_handler is
+subsequently registered at the same address, register_aggr_kprobe() sets
+ap->post_handler to aggr_post_handler, but leaves the probe armed using
+kprobe_ftrace_ops.
 
-This issue was discovered and actually triggered by the
-drivers/net/ring_reconfig.py selftest (ringparam test case). Halving the
-ring size down to 1 triggered a kernel NULL pointer dereference in
-gve_tx_alloc_rings_dqo():
+When the probe is later disarmed or disabled, disarm_kprobe_ftrace()
+checks whether p->post_handler is non-NULL and attempts to disarm from
+kprobe_ipmodify_ops. This fails with -ENOENT, decrements
+kprobe_ipmodify_enabled below zero, leaves the probe armed on
+kprobe_ftrace_ops, and aborts unregistration, leading to a use-after-free
+if the probe module is unloaded.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000002
-  RIP: 0010:gve_tx_alloc_rings_dqo+0x1c4/0x510 [gve]
-  Call Trace:
-   <TASK>
-   gve_queues_mem_alloc+0x29/0xa0 [gve]
-   gve_adjust_config+0x1b/0x140 [gve]
-   gve_set_ringparam+0x1f4/0x250 [gve]
-   ethnl_set_rings+0x260/0x440
-   ...
+Switch the armed probe from kprobe_ftrace_ops to kprobe_ipmodify_ops in
+register_aggr_kprobe() outside of text_mutex and cpus_read_lock to avoid
+lockdep and deadlock issues when modifying ftrace code. Defer adding the
+new probe onto ap->list until the ftrace ops switch completes so that the
+new probe's handlers are not published prematurely while ap is still on
+kprobe_ftrace_ops, and mark ap disabled if rollback re-arming fails.
+Also restore ftrace ops registration and counter if ftrace_set_filter_ip()
+fails in __disarm_kprobe_ftrace().
 
-Fix this by falling back to the driver's default minimum ring sizes
-(GVE_DEFAULT_MIN_RX_RING_SIZE and GVE_DEFAULT_MIN_TX_RING_SIZE) whenever
-the device option reports minimum ring sizes as 0.
-The device reports either both minimum ring sizes or neither, so a
-single fallback for both is sufficient.
+Link: https://lore.kernel.org/all/179440641120.328088.15542754095040659094.stgit@devnote2/
 
-This change was tested using the DQO RDA queue format.
-
+Fixes: 5dd7caf0bdc5 ("kprobes: Skip clearing aggrprobe's post_handler in kprobe-on-ftrace case")
 Cc: stable@vger.kernel.org
-Fixes: ed4fb326947d ("gve: add support to read ring size ranges from the device")
-Signed-off-by: Pin-yen Lin <treapking@google.com>
-Reviewed-by: Joshua Washington <joshwash@google.com>
-Reviewed-by: Jordan Rhee <jordanrhee@google.com>
-Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Link: https://patch.msgid.link/20261109182036.2910559-4-hramamurthy@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/google/gve/gve_adminq.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/kprobes.c | 55 +++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 45 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve_adminq.c b/drivers/net/ethernet/google/gve/gve_adminq.c
-index f05f4895f4c74..5e2f91b633350 100644
---- a/drivers/net/ethernet/google/gve/gve_adminq.c
-+++ b/drivers/net/ethernet/google/gve/gve_adminq.c
-@@ -189,7 +189,9 @@ void gve_parse_device_option(struct gve_priv *priv,
- 		*dev_op_modify_ring = (void *)(option + 1);
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index 2461116015805..0fd0d40a71ee2 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -1200,9 +1200,14 @@ static int __disarm_kprobe_ftrace(struct kprobe *p, struct ftrace_ops *ops,
+ 	(*cnt)--;
  
- 		/* device has not provided min ring size */
--		if (option_length == GVE_DEVICE_OPTION_NO_MIN_RING_SIZE)
-+		if (option_length == GVE_DEVICE_OPTION_NO_MIN_RING_SIZE ||
-+		    be16_to_cpu((*dev_op_modify_ring)->min_rx_ring_size) == 0 ||
-+		    be16_to_cpu((*dev_op_modify_ring)->min_tx_ring_size) == 0)
- 			priv->default_min_ring_size = true;
- 		break;
- 	case GVE_DEV_OPT_ID_FLOW_STEERING:
+ 	ret = ftrace_set_filter_ip(ops, (unsigned long)p->addr, 1, 0);
+-	WARN_ONCE(ret < 0, "Failed to disarm kprobe-ftrace at %pS (error %d)\n",
+-		  p->addr, ret);
+-	return ret;
++	if (WARN_ONCE(ret < 0, "Failed to disarm kprobe-ftrace at %pS (error %d)\n",
++		      p->addr, ret)) {
++		if (*cnt == 0)
++			register_ftrace_function(ops);
++		(*cnt)++;
++		return ret;
++	}
++	return 0;
+ }
+ 
+ static int disarm_kprobe_ftrace(struct kprobe *p)
+@@ -1331,16 +1336,12 @@ void kprobe_busy_end(void)
+ }
+ 
+ /* Add the new probe to 'ap->list'. */
+-static int add_new_kprobe(struct kprobe *ap, struct kprobe *p)
++static void add_new_kprobe(struct kprobe *ap, struct kprobe *p)
+ {
+ 	if (p->post_handler)
+ 		unoptimize_kprobe(ap, true);	/* Fall back to normal kprobe */
+ 
+ 	list_add_rcu(&p->list, &ap->list);
+-	if (p->post_handler && !ap->post_handler)
+-		ap->post_handler = aggr_post_handler;
+-
+-	return 0;
+ }
+ 
+ /*
+@@ -1373,6 +1374,8 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
+ {
+ 	int ret = 0;
+ 	struct kprobe *ap = orig_p;
++	bool reset_post_handler = false;
++	bool ftrace_switch_ops = false;
+ 
+ 	scoped_guard(cpus_read_lock) {
+ 		/* For preparing optimization, jump_label_text_reserved() is called */
+@@ -1419,18 +1422,50 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
+ 					| KPROBE_FLAG_DISABLED;
+ 		}
+ 
++		if (p->post_handler && !ap->post_handler) {
++			reset_post_handler = true;
++			if (kprobe_ftrace(ap) && !kprobes_all_disarmed &&
++			    !kprobe_disabled(ap))
++				ftrace_switch_ops = true;
++			else
++				ap->post_handler = aggr_post_handler;
++		}
++
+ 		/* Copy the insn slot of 'p' to 'ap'. */
+ 		copy_kprobe(ap, p);
+-		ret = add_new_kprobe(ap, p);
++		if (!ftrace_switch_ops)
++			add_new_kprobe(ap, p);
++	}
++
++	if (ftrace_switch_ops) {
++		/*
++		 * Must switch ftrace ops outside of text_mutex and cpus_read_lock
++		 * to prevent deadlocks when ftrace code modification acquires text_mutex.
++		 */
++		ret = disarm_kprobe_ftrace(ap);
++		if (ret)
++			return ret;
++
++		ap->post_handler = aggr_post_handler;
++		ret = arm_kprobe_ftrace(ap);
++		if (ret) {
++			ap->post_handler = NULL;
++			if (arm_kprobe_ftrace(ap))
++				ap->flags |= KPROBE_FLAG_DISABLED;
++			return ret;
++		}
++		add_new_kprobe(ap, p);
+ 	}
+ 
+-	if (ret == 0 && kprobe_disabled(ap) && !kprobe_disabled(p)) {
++	if (kprobe_disabled(ap) && !kprobe_disabled(p)) {
+ 		ap->flags &= ~KPROBE_FLAG_DISABLED;
+ 		if (!kprobes_all_disarmed) {
+ 			/* Arm the breakpoint again. */
+ 			ret = arm_kprobe(ap);
+ 			if (ret) {
+ 				ap->flags |= KPROBE_FLAG_DISABLED;
++				if (reset_post_handler)
++					ap->post_handler = NULL;
+ 				list_del_rcu(&p->list);
+ 				synchronize_rcu();
+ 			}
 -- 
 2.53.0
 
