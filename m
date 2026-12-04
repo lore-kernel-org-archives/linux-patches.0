@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387450;
-	b=Rwar61VhQ/23tzBis+PjD4SOaD1xGBPIJy7w4c23cWmILmJkRcjX6Ndr2ZhNAaxTisPA
-	 92d30tsya0sZzRuQ2y+hHIq+vf/h/XuZfCtXM4YMQHd/OC4sKKMMLZGjCUEvF2W8pYdCF
-	 wt69gj/iGyapJSL0IjWVVVfS8BLi44upCIQDdplrPf+7+iYhiW0m879P5+56T7sPZhNFf
-	 XlJkCn777vAsRXuHihPL6oNG6x2eg0xcr9vYk3FJust5dsBXKekUAKz9SHCxD19/Cbsbd
-	 t2SqYPqf/tU2yGtbwO9I+/i7g6bJW0WrlCKtYKkK02CAq/uVeKYphbZEe1tb5RxiUcg==
+	t=1796387452;
+	b=biCPRvf1w4HM5cs31K78IVCJg8Q8kYlM3mRZT/SJLbmPSJWwRYdlcXAO96ftk5zW2G3W
+	 7+v10lmKuhfLAYZVkSfo8OhtlSyRW5vuLUf18Z/MIN/SYS0vDKQ35uUsXSh1a47H0ORz7
+	 JeC5U9KcYREVLEVnkQbSYrw25yd1CX0Yxp9gGW7jHroCFlNqSYmeB54JtpEF6EasEqnjv
+	 VWsjBiRNZE5rM9ejN/cVbzxHPi4zj3j09tHZCM30XOf9BwXGTazMpCrukcKLQP3H/+O7p
+	 iI0mxLnK4/GUQI58JKQRS9pyuEYiSKON5mtf2Q3jNQOGv61NDSd9axd8G9Z5p65kkOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RwpKkYPJO+QWiM1MY03ddMMxL2hF/vanxqC0SUDfRIc=;
-	b=QDHx8CK43wu1fH8P8/FPWWboygEL2BvliBx5XrLIVT/D84c/F4Fb9stAJBFzf2kB9DDo
-	 B8zZMwbfk0NmwxlL/s85UTx2rA299X3zSEYFo0BOJfsVLseN39XJ6unngRwvewUXBbvC6
-	 8krlIVCIGFIXiivZCxcxkO8llpkdOF16RnuT4nuom1/xpzMhCSWLAHqkO19Ebxyvfg8xd
-	 KfMLMN3rWTY+QC+ngVRHLbNV9+3hwSpopV7pjdWoQOIQPc6Emt0N15YIVrXGr9VGf6BrM
-	 OJQdT1Ux61MZZ+LtW4pFyVZU85xR/YfC5PUZBWuRzcB8f5Lhwgi+Iu9tcCxTgL4mWew==
+	bh=ls/LKlOyy2aH7Fp8GOiAzjIVoj0QkbBNuGjDYXN9Dqw=;
+	b=gbR/MZvp55OPczLQ+Te7mc6Dc3qXCNLWUbyDqhfI1SnNrxVcxzVskBzdomsGYLTsQs4r
+	 V5uwvbgCuQce/W8q/xmIEG60gbQUvBSw4mxIdhtdIKfkyykU9JmCH7pP36kvOzWeFkH5y
+	 l4H8ZpAdk5+m6GukWPMEQFEgOwC0Yh8w0vlrFhtExRwGL5CzeB3I2gZszR7Sfpv5N4RR1
+	 MwBVKnhpsbggiyxlKN83IDpRvZ1/4Ham0lWjzjXibUz3yHQhPJawPcWNGuQ2eEyJ/qhe0
+	 +nUa4Xa/xFwWQK4uz1NpXHfOXkvE4zW0gbqOJ0kEnPapooocSGz+Wzo7cJbaswuRAWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JzmenYTy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YA9ZuTt2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A825606A32C;
-	Fri,  4 Dec 2026 12:30:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F90A606A334;
+	Fri,  4 Dec 2026 12:30:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JzmenYTy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415F31F000C2;
-	Fri,  4 Dec 2026 12:30:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YA9ZuTt2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EFE01F000CE;
+	Fri,  4 Dec 2026 12:30:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387449;
-	bh=RwpKkYPJO+QWiM1MY03ddMMxL2hF/vanxqC0SUDfRIc=;
+	s=korg; t=1796387451;
+	bh=ls/LKlOyy2aH7Fp8GOiAzjIVoj0QkbBNuGjDYXN9Dqw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JzmenYTyjm8bE+ZpF1txaJRUQgp3hP9YuCBngHD204fYvO/zfX9ZPnktowwmAwbV9
-	 rVy7BozQJiOvsxvIB2FKyCJV85pswqQ6nETR8UDLpQEeLN+OHOi0dao7IBSUelPVAF
-	 Cge4JLnvSQX0JwnL4/ivHmp3Wu3yHVkrAF7fCNJ4=
+	b=YA9ZuTt23zedT7xQEkHvg0MChZ39ZqWFpU2ut0+VDIJq8N2FBGc1YKdK6d4euSt2v
+	 DMnyPNZ2Ua+qSkM+inIO8x5/H7Ix50W+YTJmtkLnQpXDOzplKSpsyWHctzXk/6mcGI
+	 TR4JjwfJhX+7Q5y2gaKTA8Fb+p5BNqATxJJeTk90=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tapio Reijonen <tapio.reijonen@vaisala.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Nanzhe Zhao <zhaonanzhe@xiaomi.com>,
+	Chao Yu <chao@kernel.org>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0249/1059] gpio: pcf857x: implement get_direction()
-Date: Fri,  4 Dec 2026 18:56:20 +0900
-Message-ID: <20261204100650.721719469@linuxfoundation.org>
+Subject: [PATCH 6.1 0232/1059] f2fs: read i_size once in f2fs_vm_page_mkwrite
+Date: Fri,  4 Dec 2026 18:56:03 +0900
+Message-ID: <20261204100650.283450463@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,96 +70,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
 
-[ Upstream commit ed14364ae8c310cc3f3f649ffcbc7f82befe1579 ]
+[ Upstream commit c04f209773ecb31e592cababce0d6658ee0b8d58 ]
 
-The GPIO core warns (and taints the kernel) when a gpiochip lacks
-.get_direction() and a consumer queries a line's direction, for example
-via /sys/kernel/debug/gpio. pcf857x provided direction_input/output but
-no get_direction.
+f2fs_vm_page_mkwrite() reads i_size twice: once to check whether the
+folio is partially beyond EOF, and once to calculate the offset for
+folio_zero_segment(). But a concurrent buffered write can extend isize
+and cause the following race condition to corrupt data:
 
-These quasi-bidirectional expanders cannot report direction in hardware,
-and the 'out' software latch alone is ambiguous - a released (input)
-line and an output driven high both read back as a set bit. Track the
-direction explicitly in a 'dir' latch updated by the direction_input(),
-direction_output() and set_multiple() paths, and return it from
-get_direction(). Initialise it from the same reset state as 'out':
-released lines are inputs, lines flagged in the power-on latch are
-driven-low outputs.
+buffered write writes [0,3500)
 
-Fixes: 15fae37d9f5f ("gpiolib: pcf857x i2c gpio expander support")
-Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260825-b4-gpio-pcf857x-get-direction-v1-1-de15996ae354@vaisala.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Omitted the pcf857x_set_multiple() hunk since this driver has no .set_multiple, and adapted context to older unsigned types and the pcf857x_probe() signature using id->driver_data. ]
+CPU0 (write fault)                        CPU1 (buffered write)
+ ----                                     ----
+ f2fs_vm_page_mkwrite()
+ folio_lock(folio)
+ if (((loff_t)(folio->index + 1) << PAGE_SHIFT) >
+ i_size_read(inode))
+ /* i_size_read() = 3500 */
+                                           write(fd, buf, 200, 4096)
+                                           /* writes into page1, does not
+                                              wait for folio lock */
+                                           i_size_write(inode, 4296)
+ offset = i_size_read(inode) & ~PAGE_MASK
+ /* i_size_read() = 4296, offset = 200 */
+ folio_zero_segment(folio, offset, folio_size(folio))
+ /* valid data [200, 3500) is zeroed */
+
+Fix this by reading i_size once and using the same value for both the
+EOF check and the zeroing offset.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261012030315.978375-1-zhaonanzhe%40xiaomi.com
+Fixes: fbfa2cc58d53 ("f2fs: add file operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
+Reviewed-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+[ sashal: Adapted the fix to the page-based f2fs_vm_page_mkwrite() (lock_page, page_offset, zero_user_segment) instead of the folio API, with the need_alloc context line differing. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-pcf857x.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ fs/f2fs/file.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpio/gpio-pcf857x.c b/drivers/gpio/gpio-pcf857x.c
-index e98ea47d72379..c6ad3b916bb8a 100644
---- a/drivers/gpio/gpio-pcf857x.c
-+++ b/drivers/gpio/gpio-pcf857x.c
-@@ -72,8 +72,9 @@ MODULE_DEVICE_TABLE(of, pcf857x_of_table);
- struct pcf857x {
- 	struct gpio_chip	chip;
- 	struct i2c_client	*client;
--	struct mutex		lock;		/* protect 'out' */
-+	struct mutex		lock;		/* protect 'out' and 'dir' */
- 	unsigned		out;		/* software latch */
-+	unsigned		dir;		/* direction latch (1 = input) */
- 	unsigned		status;		/* current status */
- 	unsigned		irq_enabled;	/* enabled irqs */
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index e94d30e397e2c..f1b1754fb4de4 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -58,6 +58,7 @@ static vm_fault_t f2fs_vm_page_mkwrite(struct vm_fault *vmf)
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+ 	struct dnode_of_data dn;
+ 	bool need_alloc = true;
++	loff_t isize;
+ 	int err = 0;
  
-@@ -126,12 +127,21 @@ static int pcf857x_input(struct gpio_chip *chip, unsigned offset)
+ 	if (unlikely(IS_IMMUTABLE(inode)))
+@@ -115,8 +116,14 @@ static vm_fault_t f2fs_vm_page_mkwrite(struct vm_fault *vmf)
+ 	}
  
- 	mutex_lock(&gpio->lock);
- 	gpio->out |= (1 << offset);
-+	gpio->dir |= (1 << offset);
- 	status = gpio->write(gpio->client, gpio->out);
- 	mutex_unlock(&gpio->lock);
- 
- 	return status;
- }
- 
-+static int pcf857x_get_direction(struct gpio_chip *chip, unsigned int offset)
-+{
-+	struct pcf857x *gpio = gpiochip_get_data(chip);
+ 	lock_page(page);
++	/*
++	 * A concurrent buffered write can extend isize, so we store isize in a
++	 * local variable to let the zeroing offset match the EOF check below.
++	 */
++	isize = i_size_read(inode);
 +
-+	return (gpio->dir & (1 << offset)) ? GPIO_LINE_DIRECTION_IN
-+					   : GPIO_LINE_DIRECTION_OUT;
-+}
-+
- static int pcf857x_get(struct gpio_chip *chip, unsigned offset)
- {
- 	struct pcf857x	*gpio = gpiochip_get_data(chip);
-@@ -152,6 +162,7 @@ static int pcf857x_output(struct gpio_chip *chip, unsigned offset, int value)
- 		gpio->out |= bit;
- 	else
- 		gpio->out &= ~bit;
-+	gpio->dir &= ~bit;
- 	status = gpio->write(gpio->client, gpio->out);
- 	mutex_unlock(&gpio->lock);
+ 	if (unlikely(page->mapping != inode->i_mapping ||
+-			page_offset(page) > i_size_read(inode) ||
++			page_offset(page) > isize ||
+ 			!PageUptodate(page))) {
+ 		unlock_page(page);
+ 		err = -EFAULT;
+@@ -147,11 +154,10 @@ static vm_fault_t f2fs_vm_page_mkwrite(struct vm_fault *vmf)
+ 	f2fs_wait_on_block_writeback(inode, dn.data_blkaddr);
  
-@@ -278,6 +289,7 @@ static int pcf857x_probe(struct i2c_client *client,
- 	gpio->chip.set			= pcf857x_set;
- 	gpio->chip.direction_input	= pcf857x_input;
- 	gpio->chip.direction_output	= pcf857x_output;
-+	gpio->chip.get_direction	= pcf857x_get_direction;
- 	gpio->chip.ngpio		= id->driver_data;
+ 	/* page is wholly or partially inside EOF */
+-	if (((loff_t)(page->index + 1) << PAGE_SHIFT) >
+-						i_size_read(inode)) {
++	if (((loff_t)(page->index + 1) << PAGE_SHIFT) > isize) {
+ 		loff_t offset;
  
- 	/* NOTE:  the OnSemi jlc1562b is also largely compatible with
-@@ -349,6 +361,7 @@ static int pcf857x_probe(struct i2c_client *client,
- 	 * reset state.  Otherwise it flags pins to be driven low.
- 	 */
- 	gpio->out = ~n_latch;
-+	gpio->dir = ~n_latch;
- 	gpio->status = gpio->read(gpio->client);
- 
- 	/* Enable irqchip if we have an interrupt */
+-		offset = i_size_read(inode) & ~PAGE_MASK;
++		offset = isize & ~PAGE_MASK;
+ 		zero_user_segment(page, offset, PAGE_SIZE);
+ 	}
+ 	set_page_dirty(page);
 -- 
 2.53.0
 
