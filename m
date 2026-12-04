@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384879;
-	b=SsrpLCX4NRluMRhyj+c1RMNjyiq5Ln5IfbsIek4bdi3VCfdPHMIMli8CpL4JehRHVc1n
-	 rws7Uivg80D2Dg9JLqkfvrrj7PlTx3dQMdKhflBdFai38vhBjcvkB2PT1xzL5G1sd7Et4
-	 xMdjnivYF2M+QmZutVNzuW05ehcN7acft7+hbmNrFJN8HN8sF5a4jpqxT5DeKzbwllO4C
-	 16OCbw1Mx+JarDIDKQV+nVYoE1nsWYY6he4o7cFf4oa5GpnJKN7KaT5TfLeAJw7fph/XY
-	 oSWz+OOZb6Qs0IMU1CYw3khiT5oDy7bSleF7D8gdm31aPlgN4g/SCvF85WTKYGPDHqg==
+	t=1796384882;
+	b=jvlBfXaxqZo3xLrXQsnem8p8cfNeRsQ+2CmksVIrVXXmGcyGyIw4PSEI8HkAgZuXbLnX
+	 6QY2piQkALLDJ2oXZVrISSwRHwLpw+wSgWr6lk0R6ARlK/ltU6mSVy9rdPn1My/AjTdbi
+	 P9NfmX7dzMGJAD80h5eRByGAvIcmjlTY3DqRAgaf7GJNBtFV0423UqlhISAJkrPFdKQJC
+	 XYUa99IHpIB+/pxykmaVvgTVwvkllHDEA/X+dlWo1LG4hAEkQKO26AazlxG6FA9WVUIli
+	 m7pU0Ai3Nmn8GXt0YoIPhhxPBP480RhPJcaelUqhbEJd+lenbwNT4hR8NXg6yfsSklQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384882;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9/UPn7n4Ul7SdTDd/5uBGtql36xXcN16/sHISvxfn1k=;
-	b=rMUjMj7DFV7InAUTIq9gUQhEtUjg5iCtDtp+hjOtr/1qVklNqmV19BEQHgEcwnTuF9QV
-	 OoNQS0Jrq3IGfkC97jsCDhlxbkV7dW77J90oSX8TuMIa3E9kA2kiteVRCJ9OcWfu1h++r
-	 tQw85/y14qfBZ5HEjRsrHwz93ynx0kC8FTJgnaEzeSTuR1bzWkIlo6W/Y4XfpJZyve2qq
-	 QTh2fJy5xH2EI1i93pmUF9R+QoHuN0iHDVOwv8aDCJsKq4w7kxuCkUC7Zh6yctun2STR/
-	 +UjEmhg0sGeEqhJ6HSRBHxbYovJWuu+pNiVALahFuO4dG3gr+yV3wuEAPnhDpSfA7gA==
+	bh=4RujBlZ+e9YkQGOu6GCjhyuBUGbVDM4sWffytfbMR2U=;
+	b=PvYnmp4Us/vP8XMtMD2CXd17/Oibubx+tDx28/WKg6RHKR3OwS749o3LLizosNhK9pTm
+	 HKKnFsrrcgpAmaMcBnkCBi1lt/fVnXbIZ99Ce/NijXGlwbvC2hnS5L3MsgitR3gx+A1LA
+	 BZOTj0DLmU3d3l4efjTngyqBqOp/n4hTevshWpBjvW1Pq8aSEHZj/9LZJmVUPeJVKuxfW
+	 Ncp4G53oniDCWtWRcEE6NjhlS3fOyyFWf0GZV9bVLAtMFBMDLH0msN4qOLkvNWhbcn0+O
+	 juhv6pnuGsCY/NcxFVzK52XT6JIEZw93QlcilIAwfVZywKkR0Rgo1lJD57HllHb/qMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nnIa9Fem;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zc6ZHAmQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0950606A322;
-	Fri,  4 Dec 2026 11:47:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12825606A322;
+	Fri,  4 Dec 2026 11:48:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nnIa9Fem
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B331F000C2;
-	Fri,  4 Dec 2026 11:47:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zc6ZHAmQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4591F000CE;
+	Fri,  4 Dec 2026 11:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384879;
-	bh=9/UPn7n4Ul7SdTDd/5uBGtql36xXcN16/sHISvxfn1k=;
+	s=korg; t=1796384881;
+	bh=4RujBlZ+e9YkQGOu6GCjhyuBUGbVDM4sWffytfbMR2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nnIa9FemxMCtVzCR+BL9o/EXL23ttPBW7wBFqVZ/OM7B2Ge+2+wii9tDpsdv5g+sw
-	 GSJ/1UPSgzbzgqAgA4rJx2B8QpIpSGp6eHcHoB3Hy9ReCge92cKtaUCxbfTOaZH1zg
-	 65fc6z/I0p5XtJgniMoeCgl0NKMYyQvsZimuX/NE=
+	b=Zc6ZHAmQlUAgVGCuPxpkr0Fw2gGZHCqr7uabSQ51sCbw8rI6an/muFhvldR+akXSx
+	 JqGMHKXgTvU4IFjFPHglVZgU98M+S4nY9bdi2sgdXmRuaXi5jgMxqGCils8zoLyar/
+	 8UU5/gHeXCRDkbs6msaGx4gB+tdmRkUCLPMlVil0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ping-Ke Shih <pkshih@realtek.com>,
 	Kim Wooseok <5mghybrid@khu.ac.kr>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0333/1167] wifi: rtl8xxxu: unwind incomplete receive startup
-Date: Fri,  4 Dec 2026 18:56:00 +0900
-Message-ID: <20261204100710.677143749@linuxfoundation.org>
+Subject: [PATCH 6.6 0334/1167] wifi: rtl8xxxu: preserve RX requests across recoverable transfer errors
+Date: Fri,  4 Dec 2026 18:56:01 +0900
+Message-ID: <20261204100710.700931487@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,230 +70,169 @@ Content-Transfer-Encoding: 8bit
 
 From: Kim Wooseok <5mghybrid@khu.ac.kr>
 
-[ Upstream commit 4c58fb8944a2cfbe5506534de0cf58646408d31a ]
+[ Upstream commit 2f77c66694108785a1f6ae6c5de06453e7f7a91f ]
 
-rtl8xxxu_start() allocates and submits RX URBs one at a time. If a later
-allocation fails, the error path frees the TX pool but leaves earlier RX
-requests active. A partial TX or RX allocation failure can also leave
-ret at zero, so start reports success despite the incomplete setup.
+rtl8xxxu resubmits completed RX requests when more than eight URBs are
+waiting on the pending list. It starts with 32 URBs, but frees them on
+completion errors. After enough errors, the remaining pool can no longer
+reach the submission threshold. Reception then stays stopped even after
+the errors end. Temporary submission failures can leave a small batch
+waiting with no further work scheduled, too.
 
-Allocate the RX pool before submitting any of it, and return ENOMEM
-whenever a pool allocation fails. Pass start errors through
-rtl8xxxu_stop(), including interrupt URB submission failures, so the
-existing stop path cancels work and releases both active requests and
-partially allocated pools.
+Keep the URB when a completion reports EPROTO, EILSEQ, ETIME, EOVERFLOW,
+ECOMM or ENOSR. Free its receive buffer and return the request to the
+same pending list used by normal completions. ENOMEM/EAGAIN from startup
+or worker submission uses this path as well, so a submission failure
+cannot strand a request during recovery.
 
-Share the submission loop with the RX worker. Both callers keep requests
-that fail with ENOMEM/EAGAIN. For a fatal error during startup, free the
-rest of the unsubmitted batch and return the error so start can unwind.
-In the worker, free only the failed request and continue with the rest
-of the batch.
+Use one delayed work item to submit the pending requests. An error
+queues a retry after 100 ms without moving an existing reservation back.
+If a normal completion takes the pending count above eight,
+mod_delayed_work(..., 0) brings the work forward. This limits repeated
+retries when reception is not progressing, while allowing normal traffic
+to replenish the pool promptly. The 100 ms delay is therefore not a
+minimum wait for each failed URB.
 
-Keep the allocation loop in a small helper so the setup and error paths
-in start remain easy to follow.
-
-On an RTL8192EU, I exercised every error exit in rtl8xxxu_start()
-except interrupt-URB allocation and submission failures, which this
-adapter does not use.
+Keep the shutdown check, queue insertion and scheduling under the RX
+lock. Stop sets shutdown under that lock, cancels the delayed work
+synchronously, then drains active and pending requests. Cancellation and
+device removal continue to free their URBs.
 
 Fixes: 26f1fad29ad9 ("New driver: rtl8xxxu (mac80211)")
 Assisted-by: GPT-6 Astra
-Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
 Signed-off-by: Kim Wooseok <5mghybrid@khu.ac.kr>
+Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
 Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260921-codex-rtl-rx-v3-submit-v4-2-eeb09fe8f791@khu.ac.kr
-[ sashal: adapted allocator calls to the older kmalloc(sizeof(), GFP_KERNEL) form and dropped the bool suspend argument from rtl8xxxu_stop() to match the older mac80211 stop callback. ]
+Link: https://patch.msgid.link/20260921-codex-rtl-rx-v3-submit-v4-3-eeb09fe8f791@khu.ac.kr
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../wireless/realtek/rtl8xxxu/rtl8xxxu_core.c | 96 +++++++++++--------
- 1 file changed, 54 insertions(+), 42 deletions(-)
+ .../net/wireless/realtek/rtl8xxxu/rtl8xxxu.h  |  2 +-
+ .../wireless/realtek/rtl8xxxu/rtl8xxxu_core.c | 46 ++++++++++++-------
+ 2 files changed, 30 insertions(+), 18 deletions(-)
 
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
+index af541e52e683b..a6e83c340f401 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
++++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
+@@ -1798,7 +1798,7 @@ struct rtl8xxxu_priv {
+ 	struct list_head rx_urb_pending_list;
+ 	int rx_urb_pending_count;
+ 	bool shutdown;
+-	struct work_struct rx_urb_wq;
++	struct delayed_work rx_urb_wq;
+ 
+ 	u8 mac_addr[ETH_ALEN];
+ 	char chip_name[8];
 diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
-index b625de928ebd7..729f4e8b79710 100644
+index 729f4e8b79710..899d81cfe5420 100644
 --- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
 +++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
-@@ -76,6 +76,7 @@ MODULE_PARM_DESC(dma_agg_pages, "Set DMA aggregation pages (range 1-127, 0 to di
+@@ -72,6 +72,7 @@ MODULE_PARM_DESC(dma_agg_pages, "Set DMA aggregation pages (range 1-127, 0 to di
+ #define USB_VENDOR_ID_REALTEK		0x0bda
+ #define RTL8XXXU_RX_URBS		32
+ #define RTL8XXXU_RX_URB_PENDING_WATER	8
++#define RTL8XXXU_RX_URB_RETRY_DELAY_MS	100
+ #define RTL8XXXU_TX_URBS		64
  #define RTL8XXXU_TX_URB_LOW_WATER	25
  #define RTL8XXXU_TX_URB_HIGH_WATER	32
- 
-+static void rtl8xxxu_stop(struct ieee80211_hw *hw);
- static int rtl8xxxu_submit_rx_urb(struct rtl8xxxu_priv *priv,
- 				  struct rtl8xxxu_rx_urb *rx_urb);
- 
-@@ -5824,6 +5825,28 @@ static void rtl8xxxu_free_rx_resources(struct rtl8xxxu_priv *priv)
- 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
+@@ -5848,9 +5849,8 @@ static int rtl8xxxu_alloc_rx_urbs(struct rtl8xxxu_priv *priv)
  }
  
-+static int rtl8xxxu_alloc_rx_urbs(struct rtl8xxxu_priv *priv)
-+{
-+	struct rtl8xxxu_rx_urb *rx_urb;
-+	int i;
-+
-+	/* No RX work is active until the complete pool has been allocated. */
-+	for (i = 0; i < RTL8XXXU_RX_URBS; i++) {
-+		rx_urb = kmalloc(sizeof(struct rtl8xxxu_rx_urb), GFP_KERNEL);
-+		if (!rx_urb)
-+			return -ENOMEM;
-+
-+		usb_init_urb(&rx_urb->urb);
-+		INIT_LIST_HEAD(&rx_urb->list);
-+		rx_urb->hw = priv->hw;
-+
-+		list_add_tail(&rx_urb->list, &priv->rx_urb_pending_list);
-+		priv->rx_urb_pending_count++;
-+	}
-+
-+	return 0;
-+}
-+
  static void rtl8xxxu_queue_rx_urb(struct rtl8xxxu_priv *priv,
- 				  struct rtl8xxxu_rx_urb *rx_urb)
+-				  struct rtl8xxxu_rx_urb *rx_urb)
++				  struct rtl8xxxu_rx_urb *rx_urb, bool defer_schedule)
  {
-@@ -5851,32 +5874,21 @@ static void rtl8xxxu_queue_rx_urb(struct rtl8xxxu_priv *priv,
- 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
- }
- 
--static void rtl8xxxu_rx_urb_work(struct work_struct *work)
-+static int rtl8xxxu_submit_rx_urbs(struct rtl8xxxu_priv *priv, bool startup)
- {
--	struct rtl8xxxu_priv *priv;
- 	struct rtl8xxxu_rx_urb *rx_urb, *tmp;
--	struct list_head local;
+-	struct sk_buff *skb;
  	unsigned long flags;
-+	LIST_HEAD(local);
- 	int ret;
  
--	priv = container_of(work, struct rtl8xxxu_priv, rx_urb_wq);
--	INIT_LIST_HEAD(&local);
--
  	spin_lock_irqsave(&priv->rx_urb_lock, flags);
--
- 	list_splice_init(&priv->rx_urb_pending_list, &local);
- 	priv->rx_urb_pending_count = 0;
--
- 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
- 
- 	list_for_each_entry_safe(rx_urb, tmp, &local, list) {
- 		list_del_init(&rx_urb->list);
- 		ret = rtl8xxxu_submit_rx_urb(priv, rx_urb);
+@@ -5858,16 +5858,13 @@ static void rtl8xxxu_queue_rx_urb(struct rtl8xxxu_priv *priv,
+ 	if (!priv->shutdown) {
+ 		list_add_tail(&rx_urb->list, &priv->rx_urb_pending_list);
+ 		priv->rx_urb_pending_count++;
 -		/*
--		 * If out of memory or temporary error, put it back on the
--		 * queue and try again. Otherwise the device is dead/gone
--		 * and we should drop it.
+-		 * Arm the worker under rx_urb_lock so this is atomic with the
+-		 * shutdown check: moving it out of the lock would let a
+-		 * completion arm the work after rtl8xxxu_stop() canceled it.
 -		 */
- 		switch (ret) {
- 		case 0:
+-		if (priv->rx_urb_pending_count > RTL8XXXU_RX_URB_PENDING_WATER)
+-			schedule_work(&priv->rx_urb_wq);
++		/* Serialize scheduling with the shutdown check and cancellation. */
++		if (defer_schedule)
++			schedule_delayed_work(&priv->rx_urb_wq,
++					      msecs_to_jiffies(RTL8XXXU_RX_URB_RETRY_DELAY_MS));
++		else if (priv->rx_urb_pending_count > RTL8XXXU_RX_URB_PENDING_WATER)
++			mod_delayed_work(system_percpu_wq, &priv->rx_urb_wq, 0);
+ 	} else {
+-		skb = (struct sk_buff *)rx_urb->urb.context;
+-		dev_kfree_skb_irq(skb);
+ 		usb_free_urb(&rx_urb->urb);
+ 	}
+ 
+@@ -5894,7 +5891,7 @@ static int rtl8xxxu_submit_rx_urbs(struct rtl8xxxu_priv *priv, bool startup)
  			break;
-@@ -5885,11 +5897,29 @@ static void rtl8xxxu_rx_urb_work(struct work_struct *work)
- 			rtl8xxxu_queue_rx_urb(priv, rx_urb);
+ 		case -ENOMEM:
+ 		case -EAGAIN:
+-			rtl8xxxu_queue_rx_urb(priv, rx_urb);
++			rtl8xxxu_queue_rx_urb(priv, rx_urb, true);
  			break;
  		default:
-+			usb_free_urb(&rx_urb->urb);
-+			if (startup)
-+				goto free_remaining;
- 			dev_warn(&priv->udev->dev,
- 				 "failed to requeue urb with error %i\n", ret);
--			usb_free_urb(&rx_urb->urb);
- 		}
- 	}
-+
-+	return 0;
-+
-+free_remaining:
-+	list_for_each_entry_safe(rx_urb, tmp, &local, list) {
-+		list_del(&rx_urb->list);
-+		usb_free_urb(&rx_urb->urb);
-+	}
-+	return ret;
-+}
-+
-+static void rtl8xxxu_rx_urb_work(struct work_struct *work)
-+{
-+	struct rtl8xxxu_priv *priv = container_of(work, struct rtl8xxxu_priv, rx_urb_wq);
-+
-+	rtl8xxxu_submit_rx_urbs(priv, false);
- }
+ 			usb_free_urb(&rx_urb->urb);
+@@ -5917,7 +5914,8 @@ static int rtl8xxxu_submit_rx_urbs(struct rtl8xxxu_priv *priv, bool startup)
  
- /*
-@@ -7183,7 +7213,6 @@ static void rtl8xxxu_watchdog_callback(struct work_struct *work)
- static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ static void rtl8xxxu_rx_urb_work(struct work_struct *work)
  {
- 	struct rtl8xxxu_priv *priv = hw->priv;
--	struct rtl8xxxu_rx_urb *rx_urb;
- 	struct rtl8xxxu_tx_urb *tx_urb;
- 	unsigned long flags;
- 	int ret, i;
-@@ -7198,14 +7227,13 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
- 	if (priv->usb_interrupts) {
- 		ret = rtl8xxxu_submit_int_urb(hw);
- 		if (ret)
--			goto exit;
-+			goto error_out;
- 	}
+-	struct rtl8xxxu_priv *priv = container_of(work, struct rtl8xxxu_priv, rx_urb_wq);
++	struct rtl8xxxu_priv *priv = container_of(to_delayed_work(work),
++					       struct rtl8xxxu_priv, rx_urb_wq);
  
- 	for (i = 0; i < RTL8XXXU_TX_URBS; i++) {
- 		tx_urb = kmalloc(sizeof(struct rtl8xxxu_tx_urb), GFP_KERNEL);
- 		if (!tx_urb) {
--			if (!i)
--				ret = -ENOMEM;
-+			ret = -ENOMEM;
- 
- 			goto error_out;
- 		}
-@@ -7216,31 +7244,21 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
- 		priv->tx_urb_free_count++;
- 	}
- 
-+	ret = rtl8xxxu_alloc_rx_urbs(priv);
-+	if (ret)
-+		goto error_out;
-+
- 	priv->tx_stopped = false;
- 
- 	spin_lock_irqsave(&priv->rx_urb_lock, flags);
- 	priv->shutdown = false;
- 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
- 
--	for (i = 0; i < RTL8XXXU_RX_URBS; i++) {
--		rx_urb = kmalloc(sizeof(struct rtl8xxxu_rx_urb), GFP_KERNEL);
--		if (!rx_urb) {
--			if (!i)
--				ret = -ENOMEM;
--
--			goto error_out;
--		}
--		usb_init_urb(&rx_urb->urb);
--		INIT_LIST_HEAD(&rx_urb->list);
--		rx_urb->hw = hw;
--
--		ret = rtl8xxxu_submit_rx_urb(priv, rx_urb);
--		if (ret)
--			rtl8xxxu_queue_rx_urb(priv, rx_urb);
--	}
-+	ret = rtl8xxxu_submit_rx_urbs(priv, true);
-+	if (ret)
-+		goto error_out;
- 
- 	schedule_delayed_work(&priv->ra_watchdog, 2 * HZ);
--exit:
- 	/*
- 	 * Accept all data and mgmt frames
- 	 */
-@@ -7253,13 +7271,7 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
- 	return ret;
- 
- error_out:
--	rtl8xxxu_free_tx_resources(priv);
--	/*
--	 * Disable all data and mgmt frames
--	 */
--	rtl8xxxu_write16(priv, REG_RXFLTMAP2, 0x0000);
--	rtl8xxxu_write16(priv, REG_RXFLTMAP0, 0x0000);
--
-+	rtl8xxxu_stop(hw);
- 	return ret;
+ 	rtl8xxxu_submit_rx_urbs(priv, false);
  }
+@@ -6492,10 +6490,24 @@ static void rtl8xxxu_rx_complete(struct urb *urb)
  
+ 		skb = NULL;
+ 		rx_urb->urb.context = NULL;
+-		rtl8xxxu_queue_rx_urb(priv, rx_urb);
++		rtl8xxxu_queue_rx_urb(priv, rx_urb, false);
+ 	} else {
+ 		dev_dbg(dev, "%s: status %i\n",	__func__, urb->status);
+-		goto cleanup;
++
++		switch (urb->status) {
++		case -EPROTO:
++		case -EILSEQ:
++		case -ETIME:
++		case -EOVERFLOW:
++		case -ECOMM:
++		case -ENOSR:
++			dev_kfree_skb(skb);
++			urb->context = NULL;
++			rtl8xxxu_queue_rx_urb(priv, rx_urb, true);
++			return;
++		default:
++			goto cleanup;
++		}
+ 	}
+ 	return;
+ 
+@@ -7294,7 +7306,7 @@ static void rtl8xxxu_stop(struct ieee80211_hw *hw)
+ 	 * it drained via rtl8xxxu_submit_rx_urb(), so a worker still running
+ 	 * after the kill could submit a URB that escapes it.
+ 	 */
+-	cancel_work_sync(&priv->rx_urb_wq);
++	cancel_delayed_work_sync(&priv->rx_urb_wq);
+ 
+ 	usb_kill_anchored_urbs(&priv->rx_anchor);
+ 	usb_kill_anchored_urbs(&priv->tx_anchor);
+@@ -7566,7 +7578,7 @@ static int rtl8xxxu_probe(struct usb_interface *interface,
+ 	spin_lock_init(&priv->tx_urb_lock);
+ 	INIT_LIST_HEAD(&priv->rx_urb_pending_list);
+ 	spin_lock_init(&priv->rx_urb_lock);
+-	INIT_WORK(&priv->rx_urb_wq, rtl8xxxu_rx_urb_work);
++	INIT_DELAYED_WORK(&priv->rx_urb_wq, rtl8xxxu_rx_urb_work);
+ 	INIT_DELAYED_WORK(&priv->ra_watchdog, rtl8xxxu_watchdog_callback);
+ 	INIT_WORK(&priv->update_beacon_work, rtl8xxxu_update_beacon_work_callback);
+ 	skb_queue_head_init(&priv->c2hcmd_queue);
 -- 
 2.53.0
 
