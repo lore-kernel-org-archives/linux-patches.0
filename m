@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379368;
-	b=z8iuLADQ6cQpVprF9NODiNKDCEf/60FbthV0xufra1xY8bTWyKlcZg6pHZD3T6L6alMT
-	 aiqh6d/j26k8DdQlJfjsRVddz3mFo8d/KvSJYKejq6XHWy7yO9kQKqyliTC4QptjaGdVj
-	 KGdgrOwuKk/vs9ZUAB5GyGwB0ipAmfyPXJPVc2FXthBDbpV52c6TUeV5yqrWXrfrXg4Jw
-	 P4R5x4DN0bngRuJ3ZnWUIVMF3cNtCT3/9WPCDeB/MSq9xiHhK2REfDUHDN2RMB9y3JDkK
-	 eLbTfPyfdTya8SUyBtzdjtV2Roess87MA+9E3CBWutVHTNvPwtnbzb8MYqAnQi7LkVg==
+	t=1796379371;
+	b=CVTU30e3cVJv8K64RganSQLjKlCEcsOuErYh6f3uGps4JrtGKHm1dfFarR8yTiE+yhux
+	 nm/+5XJK00DnEbUf8zXwoZsAM/xrMokpeOql3IDUQc95/DdsVWlesG7H6YHeFuAZynH21
+	 cmhRhNgkWR55AECokm0IzZrOTs0zQ2ReZk37VnHIYebkyhLi+ciQWFgchoZIrVcmAFVr3
+	 m347TmpaoG8HoxwRZb5dTm2nRoJApq4tDhGCXZBqIFa3W3/CcdJVM0xaVIm/DyWnF88JL
+	 WtPB9S0UbArHjbIjirBC6v8EEp4z5uPzdcehsBQ9g+C70sI6pB1rckSmCNZOHdGj1/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379371;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kgH4CvJNK49sDO9NyFafqzkGqOyrwu8Ji6UzfgLKoXs=;
-	b=ZlunlW9eNi/8v9IoMBR4UueqMBu61E2KLZjUCxVUglw7IXcXvLlKEwmKb/DrGsB21wEO
-	 OS3hteyaKaLaPeIGxmWvoffD9yi7mVXfuvoUzFUBZ6iP3lco3kpbjRnwfFw6/bcCJLcJk
-	 HRb+psc7MRszpxu06nX75vzfd4Ff5q+NAe3taLmoiNIrFQobZqag2sxZUW1zLWGxWnRBH
-	 WofMci+VK1lZlr63CWsXTuWAQKYy1G2bbXIWjM0fOqDuvURfhCmpxLJaACpR05wUqOg5z
-	 zq/NzP/yXgqyBBwgQlXL+1QBAgeBX5hPwqCunJWrBRDOK6DWUZniqLniiHXJfzF8mNQ==
+	bh=ITi9Y3RJmOtt5C3BxuyleyBj0Aq8n6qIe7uH9QMvhYo=;
+	b=QvkhB64ArgZRfFiQp9Hx9jsl13llVR6S3yMKXA7MeTX2x10lIiCUh3C2riwTZupYYOcy
+	 y29KG9frkbNZNLORruj7cU0DQ5vm+c0a7z8e41V0Ntusd32rs4JqRdc+nbZxqAYa4TXfL
+	 IN6QKJoOgjzoea9zvQOzJpDUKbKC0GsjAEznMWmuw4NWt0NOBG1NASDw/URznAxnH1PxG
+	 bSOyiA4+cIUTLR5t54WqeRmgujt8J56M8JwdjoCShKPvs6AO47ztVppofe8YcXM112qfr
+	 UVoarRIfGpW9QpEu75DpeQPBMPKLzyV4b2VmoQMa2hcHfTM0H5l16cMYTGWRFSTenrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kPDdk1Bj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoENFTTR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF39F606A322;
-	Fri,  4 Dec 2026 10:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B1B606A322;
+	Fri,  4 Dec 2026 10:16:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kPDdk1Bj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F2321F000CE;
-	Fri,  4 Dec 2026 10:16:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoENFTTR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2E91F000C2;
+	Fri,  4 Dec 2026 10:16:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379368;
-	bh=kgH4CvJNK49sDO9NyFafqzkGqOyrwu8Ji6UzfgLKoXs=;
+	s=korg; t=1796379371;
+	bh=ITi9Y3RJmOtt5C3BxuyleyBj0Aq8n6qIe7uH9QMvhYo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kPDdk1Bj6F+nBqHh9W7UMfufxzBSi1htsv21VV3H2PZWDl37W3VrZTyp7fQ4/EReQ
-	 32wSQVrsFAKfkYEjvtkYmobr2DBHUlvKmsKhct/60kAT7DeF8+cJVBmTbRvuWK7Ess
-	 ZkeRSCcgXOscW0LVhSA4rV4QF+/VsN1wzDR0oEC4=
+	b=JoENFTTRUvk/9k5157xs2YKk24puhT1IepuGbp3cMR+u1BgAiFb0VuXEHW0YzxlwH
+	 K13PhYNKCm0+9BIMsclMKgJB8pX88SNWbEToj34AFJC+Wfr98ChsisY6O9jxUJTwNo
+	 NNrbFNxmB505E8rUtOOKbsHyLlUiJzRmf6c2fVYE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Yifan Wu <yifanwucs@gmail.com>,
-	Juefei Pu <tomapufckgml@gmail.com>,
-	Xin Liu <bird@lzu.edu.cn>,
-	Yuan Tan <yuantan098@gmail.com>,
-	Longxuan Yu <ylong030@ucr.edu>,
-	Ren Wei <n05ec@lzu.edu.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Artem Dinaburg <artem@trailofbits.com>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 031/703] 8021q: delete cleared egress QoS mappings
-Date: Fri,  4 Dec 2026 18:58:50 +0900
-Message-ID: <20261204100628.423190607@linuxfoundation.org>
+Subject: [PATCH 6.18 032/703] Bluetooth: btusb: fix use-after-free in force_poll_sync
+Date: Fri,  4 Dec 2026 18:58:51 +0900
+Message-ID: <20261204100628.450392288@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -75,101 +70,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Longxuan Yu <ylong030@ucr.edu>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-[ Upstream commit 7dddc74af369478ba7f9bc136d0fc1dc4570cb66 ]
+[ Upstream commit 868c886f45f7c10dc888b94c6993352702a84d04 ]
 
-vlan_dev_set_egress_priority() currently keeps cleared egress
-priority mappings in the hash as tombstones. Repeated set/clear cycles
-with distinct skb priorities therefore accumulate mapping nodes until
-device teardown and leak memory.
+The force_poll_sync debugfs file uses the driver's struct btusb_data as
+its private data. The file is created under hdev->debugfs and is removed
+only when the HCI device is released, while btusb_disconnect() frees
+btusb_data unconditionally. The HCI device can outlive the driver data,
+for example when an HCI socket still references it, so reading or
+writing the already opened file then dereferences freed memory:
 
-Delete mappings when vlan_prio is cleared instead of keeping tombstones.
-Now that the egress mapping lists are RCU protected, the node can be
-unlinked safely and freed after a grace period.
+  BUG: KASAN: slab-use-after-free in force_poll_sync_read+0x129/0x140
+  Read of size 1 at addr ffff88800cfb7038
+  ...
+  Freed by task ...:
+   kfree
+   btusb_disconnect
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@kernel.org
-Reported-by: Yifan Wu <yifanwucs@gmail.com>
-Reported-by: Juefei Pu <tomapufckgml@gmail.com>
-Reported-by: Xin Liu <bird@lzu.edu.cn>
-Co-developed-by: Yuan Tan <yuantan098@gmail.com>
-Signed-off-by: Yuan Tan <yuantan098@gmail.com>
-Signed-off-by: Longxuan Yu <ylong030@ucr.edu>
-Signed-off-by: Ren Wei <n05ec@lzu.edu.cn>
-Link: https://patch.msgid.link/ecfa6f6ce2467a42647ff4c5221238ae85b79a59.1776647968.git.yuantan098@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Remove the debugfs file before the private data is freed.
+debugfs_remove() waits for callers that are already inside the file
+operations, and any later access fails with -EIO instead of reaching the
+driver, so the force_poll_sync file can no longer dereference btusb_data
+after it is gone.
 
-[ Backport to 6.18.y: context adjusted in vlan_dev_set_egress_priority();
-  6.18.y predates the kmalloc_obj() conversion. No functional change
-  from upstream. ]
-Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
+Fixes: 800fe5ec302e ("Bluetooth: btusb: Add support for queuing during polling interval")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/8021q/vlan_dev.c     | 20 ++++++++++++++------
- net/8021q/vlan_netlink.c |  4 ----
- 2 files changed, 14 insertions(+), 10 deletions(-)
+ drivers/bluetooth/btusb.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-index f86f6b7706099..5b4ac6c127f08 100644
---- a/net/8021q/vlan_dev.c
-+++ b/net/8021q/vlan_dev.c
-@@ -208,26 +208,34 @@ int vlan_dev_set_egress_priority(const struct net_device *dev,
- 				 u32 skb_prio, u16 vlan_prio)
- {
- 	struct vlan_dev_priv *vlan = vlan_dev_priv(dev);
-+	struct vlan_priority_tci_mapping __rcu **mpp;
- 	struct vlan_priority_tci_mapping *mp;
- 	struct vlan_priority_tci_mapping *np;
- 	u32 bucket = skb_prio & 0xF;
- 	u32 vlan_qos = (vlan_prio << VLAN_PRIO_SHIFT) & VLAN_PRIO_MASK;
+diff --git a/drivers/bluetooth/btusb.c b/drivers/bluetooth/btusb.c
+index 6143414711c5d..99bee6e6d286f 100644
+--- a/drivers/bluetooth/btusb.c
++++ b/drivers/bluetooth/btusb.c
+@@ -1018,6 +1018,8 @@ struct btusb_data {
  
- 	/* See if a priority mapping exists.. */
--	mp = rtnl_dereference(vlan->egress_priority_map[bucket]);
-+	mpp = &vlan->egress_priority_map[bucket];
-+	mp = rtnl_dereference(*mpp);
- 	while (mp) {
- 		if (mp->priority == skb_prio) {
--			if (mp->vlan_qos && !vlan_qos)
-+			if (!vlan_qos) {
-+				rcu_assign_pointer(*mpp, rtnl_dereference(mp->next));
- 				vlan->nr_egress_mappings--;
--			else if (!mp->vlan_qos && vlan_qos)
--				vlan->nr_egress_mappings++;
--			WRITE_ONCE(mp->vlan_qos, vlan_qos);
-+				kfree_rcu(mp, rcu);
-+			} else {
-+				WRITE_ONCE(mp->vlan_qos, vlan_qos);
-+			}
- 			return 0;
- 		}
--		mp = rtnl_dereference(mp->next);
-+		mpp = &mp->next;
-+		mp = rtnl_dereference(*mpp);
- 	}
+ 	int oob_wake_irq;   /* irq for out-of-band wake-on-bt */
  
- 	/* Create a new mapping then. */
-+	if (!vlan_qos)
-+		return 0;
++	struct dentry *force_poll_sync_dentry;
 +
- 	np = kmalloc(sizeof(struct vlan_priority_tci_mapping), GFP_KERNEL);
- 	if (!np)
- 		return -ENOBUFS;
-diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
-index a5b16833e2cee..368d53ca7d870 100644
---- a/net/8021q/vlan_netlink.c
-+++ b/net/8021q/vlan_netlink.c
-@@ -263,10 +263,6 @@ static int vlan_fill_info(struct sk_buff *skb, const struct net_device *dev)
- 			for (pm = rcu_dereference_rtnl(vlan->egress_priority_map[i]); pm;
- 			     pm = rcu_dereference_rtnl(pm->next)) {
- 				u16 vlan_qos = READ_ONCE(pm->vlan_qos);
--
--				if (!vlan_qos)
--					continue;
--
- 				m.from = pm->priority;
- 				m.to   = (vlan_qos >> 13) & 0x7;
- 				if (nla_put(skb, IFLA_VLAN_QOS_MAPPING,
+ 	struct qca_dump_info qca_dump;
+ };
+ 
+@@ -4418,8 +4420,9 @@ static int btusb_probe(struct usb_interface *intf,
+ 
+ 	usb_set_intfdata(intf, data);
+ 
+-	debugfs_create_file("force_poll_sync", 0644, hdev->debugfs, data,
+-			    &force_poll_sync_fops);
++	data->force_poll_sync_dentry =
++		debugfs_create_file("force_poll_sync", 0644, hdev->debugfs,
++				    data, &force_poll_sync_fops);
+ 
+ 	return 0;
+ 
+@@ -4455,6 +4458,9 @@ static void btusb_disconnect(struct usb_interface *intf)
+ 	if (!data)
+ 		return;
+ 
++	debugfs_remove(data->force_poll_sync_dentry);
++	data->force_poll_sync_dentry = NULL;
++
+ 	hdev = data->hdev;
+ 	usb_set_intfdata(data->intf, NULL);
+ 
 -- 
 2.53.0
 
