@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389442;
-	b=1pzl5ylNJkUCsfzwaRRhZPZbzK4SguhRQpbgZIxjtoe+Mxi5TXhJ5oOkGbjaj/9/zdMD
-	 AzojMczFMYjkAbBs1ZD/fnJcP9BAoIA8h9367NHQQbEvwVDVu045x5/jl+ivYHVvgsmy5
-	 qAuLinAsNSJr3awFjRklXKtGZpNWpLWDeT+dH0SzTxOZhlJGn8PvxokxvB+tvM2JMwgyh
-	 nd5jCr50ZgsggGNkquvWkq6+LorBdlaDnkLzsdkS0BCikvPvh+h+l6jrh3LyNryGEyrzn
-	 ZCsA6pY69iXKyY8ud+6cKNTm7DmSZa6kdk3VqjkSaMgHJzW0+aXRv7u+nwbUpe71HIw==
+	t=1796389444;
+	b=meAS0KRdGg962/5Z/dOIDYRrB2lCPqn6MytdT59cr/kJGB1yzb79FFtmq+r3yXg5DCcj
+	 hl3YJqpLOq8eL2OMJ70LRsguGUPQHYr+O4p6RUZpBv9MwiLJntmur0HSx5qagnHLKt9KV
+	 v/4TKWQ1YXQKeC46GEgyaMcGU/BEsr6S0wDMnOY60FtPqNT2LgSQTejJ3NMsTB/cS+zii
+	 8YX8AAi3U3ilHgof2TA5+R0MkUn6BvbGDyomsfOG4ppF9O3LaZ9GDkrDetMOjkPNfZ7Nn
+	 1jPQM0Xs9yacQMlL2Y2FKRzDraTCtD8t16iFZvM9560jyQGiErbLOnRnAEWObX7j8iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389444;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fNDE196VWZQiIV7Hr3iv+LKRroKCn1NWrG8UQxHzkVc=;
-	b=UMgb99u67Emzsfn08FhVXH8OCiFjGsdk1tG7pYwDDtZgyvFnbb1Vx57FZ8skR0E3ObyH
-	 dvAWFpeK/Hc9J+y44IasxWpx2zURo/BHRwT8tnp1rg4qzF2tIRtC1Y6Q2n80qnAPpFrFL
-	 /t7oMREUpRQvMBUi0KLIPYJqAl8rGkJXHU1tNtDAxELywPzUXfqyRy+yxFls/HCN2y2yu
-	 Bg6/txOyPblG1LNqw4aQgmjNYLEu9P22b1MHHD7ciMF+Ox+Lo/0jBGrVdASKAFVgwCLmC
-	 lt4h+r80uKTTUDr/jyuMogFYOLIhLpN100gbSeFVIslTyNnRQiNqDlz2QSP5n1h4JHg==
+	bh=z+9mXPBUEAz/HUjKi1YS9inN4ojJIXhG4sxN9p+oHiw=;
+	b=TAMkJeqUVMsBpk6HlulNwnKVIxGK15y5EWBg10oSvKBxePj6akAH307ldtWBDf8olsZL
+	 Orb1SC0RizHuydrsTI+c1AbHGaumEO/MltVBYj5+jodXpIG+ohIEXAx94raJINm1m89tM
+	 1IONGdUxY4ruXJe97E1a3bbPhuM2zTNTmxtzwqvACu8VWyZhfLCIMu4MXaF/4iyXCIpgE
+	 5+ozftsZ8kDvfkR4Edfee1Z1aNhaVWaPpdnl7N7nJuje8b2GoTHz8IiH7Wi+KhoT5Ot/9
+	 XJpxbaDfWe4pjj11x6Yr0zJgpeH5/SkopvULu5BJWx/Ka6Jf3RUYGIOsjKriOAhFGeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SoSsqiSu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=guetl8Bu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D959606A322;
-	Fri,  4 Dec 2026 13:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6630606A330;
+	Fri,  4 Dec 2026 13:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SoSsqiSu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD751F00931;
-	Fri,  4 Dec 2026 13:04:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=guetl8Bu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256621F00A02;
+	Fri,  4 Dec 2026 13:04:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389441;
-	bh=fNDE196VWZQiIV7Hr3iv+LKRroKCn1NWrG8UQxHzkVc=;
+	s=korg; t=1796389444;
+	bh=z+9mXPBUEAz/HUjKi1YS9inN4ojJIXhG4sxN9p+oHiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SoSsqiSuf2J1+dwEX2h/Kts/QeXplOqWBbw0gw/7jjqDU+amDgMlnLYyVeavkZx4H
-	 QjOF/ubB3GpW+wCZhjzFbjxm4NGEOGr4XD65yxSG3kaIK/0rRQeGYdUHVB7aurfVV3
-	 dii+So0ylJn/Vn6l4CpOM4lRa4ytUEpPmypwy314=
+	b=guetl8BuCoLFa+8FXFzxXNDFnbUjBM5d8//FTeI8aPXuQXp1SBqD+f7drJZnMVUV7
+	 /+TpQuafCEO5amZPwZRypBvWEK+MUonLqtlgrLnGqwrylX4aZujnwkaNK3PkpRwWrv
+	 j83PZn5SJFb7cbdI/uvpbTEHDv38BwgXLHcdDjXA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Weitao Wang <WeitaoWang-oc@zhaoxin.com>,
+	Adrian Schlegel <me@adrianschlegel.com>,
 	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Koichiro Den <den@valinux.co.jp>,
-	Thomas Gleixner <tglx@linutronix.de>
-Subject: [PATCH 6.1 0993/1059] x86/apic/msi: Fix MSI interrupt affinity configuration
-Date: Fri,  4 Dec 2026 19:08:44 +0900
-Message-ID: <20261204100709.717146659@linuxfoundation.org>
+	Qiuxu Zhuo <qzhuo@nvidia.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	stable@kernel.org
+Subject: [PATCH 6.1 0994/1059] x86/mce: Do not treat cache hierarchy errors as memory errors
+Date: Fri,  4 Dec 2026 19:08:45 +0900
+Message-ID: <20261204100709.743727081@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,65 +72,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: WeitaoWang-oc <WeitaoWang-oc@zhaoxin.com>
+From: Adrian Schlegel <me@adrianschlegel.com>
 
-commit 068d82afd070beb8ea32c8ee64d685af7d3f36e2 upstream.
+commit 29b74cf57f432d60da2b79c827f1379125409611 upstream.
 
-The two step update sequence in msi_set_affinity() is required for MSI
-interrupts which cannot be migrated atomically, i.e. devices which do not
-provide MSI masking.
+On Intel and Zhaoxin, mce_is_memory_error() also returns true for cache
+hierarchy errors. All callers expect it to report memory errors only.
 
-The MSI message update writes address and data registers separately, so such
-a device can raise an interrupt in between, which results in a message built
-from half updated state: a stray interrupt on a stale vector and a possibly
-lost device interrupt.
+The CEC uses it to count corrected DRAM errors. A corrected cache error only
+names the cache line that was affected, not a faulty DRAM page.  With a faulty
+CPU core, the CEC therefore soft-offlines healthy pages.  On an i9-9900K this
+caused about 500 soft-offline attempts per hour.
 
-The update sequence is selected by a per interrupt quirk flag, which is set
-for interrupts which cannot use reservation mode. Reservation mode is only
-enabled for maskable interrupts, i.e. devices which provide MSI-X or
-mask support, so the quirk flag is the inverse of the reservation mode
-bit.
+Report only memory controller errors on Intel and Zhaoxin, as is already done
+for AMD.
 
-The removal of the quirk flag replaced the flag check with a reservation mode
-check, but dropped the negation of the removed condition:
-
-   - if (!irqd_msi_nomask_quirk(irqd) || ...)
-   + if (!irqd_can_reserve(irqd) || ...)
-
-As the quirk flag is the inverse of the reservation mode bit, the replacement
-inverted the condition and selects the wrong update path for every interrupt:
-non-maskable interrupts take the direct update path again, which reopens the
-race, while maskable interrupts needlessly go through the two step update.
-
-Restore the original condition so that the direct update path is selected when
-reservation mode is enabled, which also matches the comment above the check:
-direct update is possible when the MSI is maskable, which is the case when the
-reservation mode bit is set.
-
-  [ bp: Massage commit message. ]
-
-Fixes: b56ebe7c896d ("x86/apic/msi: Fix misconfigured non-maskable MSI quirk")
-Signed-off-by: Weitao Wang <WeitaoWang-oc@zhaoxin.com>
+Fixes: fa92c5869426 ("x86, mce: Support memory error recovery for both UCNA and Deferred error in machine_check_poll")
+Signed-off-by: Adrian Schlegel <me@adrianschlegel.com>
 Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Koichiro Den <den@valinux.co.jp>
-Acked-by: Thomas Gleixner <tglx@linutronix.de>
-Cc: stable@vger.kernel.org # v6.1+
-Link: https://patch.msgid.link/20261016181016.3850-1-WeitaoWang-oc@zhaoxin.com
+Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
+Reviewed-by: Tony Luck <tony.luck@intel.com>
+Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
+Reviewed-by: Sohil Mehta <sohil.mehta@intel.com>
+Cc: <stable@kernel.org>
+Link: https://patch.msgid.link/20261012193305.38931-1-me@adrianschlegel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kernel/apic/msi.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/kernel/cpu/mce/core.c |   18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
---- a/arch/x86/kernel/apic/msi.c
-+++ b/arch/x86/kernel/apic/msi.c
-@@ -62,7 +62,7 @@ msi_set_affinity(struct irq_data *irqd,
- 	 * - The interrupt is not yet started up
- 	 * - The new destination CPU is the same as the old destination CPU
- 	 */
--	if (!irqd_can_reserve(irqd) ||
-+	if (irqd_can_reserve(irqd) ||
- 	    cfg->vector == old_cfg.vector ||
- 	    old_cfg.vector == MANAGED_IRQ_SHUTDOWN_VECTOR ||
- 	    !irqd_is_started(irqd) ||
+--- a/arch/x86/kernel/cpu/mce/core.c
++++ b/arch/x86/kernel/cpu/mce/core.c
+@@ -514,21 +514,13 @@ bool mce_is_memory_error(struct mce *m)
+ 	case X86_VENDOR_INTEL:
+ 	case X86_VENDOR_ZHAOXIN:
+ 		/*
+-		 * Intel SDM Volume 3B - 15.9.2 Compound Error Codes
++		 * Intel SDM Volume 3B "Compound Error Codes".
+ 		 *
+-		 * Bit 7 of the MCACOD field of IA32_MCi_STATUS is used for
+-		 * indicating a memory error. Bit 8 is used for indicating a
+-		 * cache hierarchy error. The combination of bit 2 and bit 3
+-		 * is used for indicating a `generic' cache hierarchy error
+-		 * But we can't just blindly check the above bits, because if
+-		 * bit 11 is set, then it is a bus/interconnect error - and
+-		 * either way the above bits just gives more detail on what
+-		 * bus/interconnect error happened. Note that bit 12 can be
+-		 * ignored, as it's the "filter" bit.
++		 * Memory controller errors have an MCACOD of 000F 0000 1MMM CCCC:
++		 * bit 7 set, bits 8-11 and 13-15 clear. Bit 12 is the "filter"
++		 * bit and is ignored.
+ 		 */
+-		return (m->status & 0xef80) == BIT(7) ||
+-		       (m->status & 0xef00) == BIT(8) ||
+-		       (m->status & 0xeffc) == 0xc;
++		return (m->status & 0xef80) == BIT(7);
+ 
+ 	default:
+ 		return false;
 
 
