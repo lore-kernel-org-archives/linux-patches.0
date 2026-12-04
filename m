@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382361;
-	b=khzALw96pTdA7irHH2rsdPjdBpIiuzg7CHdVEIj1XICNk4Em/yWPMWXM4d4AAOhWB+wv
-	 KyGfEB76njn2LsQwLaLa3BiqWsjSGYo1vVkGNbvOxM02prqhKtQMZVmIl6IQlmwwLJdYn
-	 ZAh12PNq6HoR9+H1/E1tvb5BmYRlI8bjaffcjftHlb79N4QFmtra7bS6NuswmvDLcm637
-	 tZx2YjWDDv6yKXLdzxU9Mj1SkSDGrNErWYIIiaU42OfKWAoS2S7CiCem5K02pIEreJoD8
-	 +bkU1L3erQ4dRRjs9k2GNZSdCaqdbZBlrDXamxOdcxsK6pdhNHpOfGK8B5KiB34039A==
+	t=1796382363;
+	b=nin3ULR2Nhldod7UIJYnAFvkFrK/C+F+O/S8HyRhy06nxA1VEWRzPNwK6XWz0ODXnvUe
+	 cqGkV2WpQWDEpf1ezMRJ2iy26DkLr1r4ms6IzDHpUrFs2W8exoGuuZJjE/HYSQkTKwgeR
+	 pN2GnmZivPW7RJnhaS7FfIV+KcWd/qlCcFNsU5N+/X7Mh0p162Fp/2IMkXIskphVX+2pK
+	 QdpzZJh0el2YZyaRz4/bszOee633UZyjk11hyYEveykH5Xqx/7o1o71QORABtd/fEdNk5
+	 p4KU0QPqYG0cPpsJnaPpY9er/GirGXXZ9xeDRUWZ1czf/4a32u/lq82MDIaM1PPvI+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382363;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oxygXi6tI9ka5LZ36YM2v5vduaIwWUxN0zRg81K7dK4=;
-	b=c3EjAFRYUexIqR4VmdGRmvqSBJASnmD57JwI+y8ALj+AGYm7xefOevcU5w3YXhqyt3hi
-	 YgrLsY8girdwNuazIUt+z0Z8g/GwAQjyMI7XTqJeVQP5nLamyD9kISyoePAJ5kolJrxPc
-	 HBPEtdp2p3tedFrR8Tyujf/Lozm44qcjPrBbv+A7qm1hijAwqnS5YeHB0lIPaMg+r9R0e
-	 V+eXcF9pb/PMMiHoam0dg9H9QDVj6II7npvbJImz9PTY4EzXqECuxXMgCFitlCF9T7rWg
-	 aTIhzGQe/sHTSgYjEowKfH+tDXAo1sQAhyJzNVCdhs8RKtZrNFzGM/7sEFAx92467pw==
+	bh=tX/hjHOfsh1qoE9ar9AI/WwglPoaFG7TmI6TJaRj1Qk=;
+	b=wML4AJMgDedUGPG93OYlTH7ajfCGK9STSQ+b+osjZTbMPjZsVKuHK2RK1GKleaGVXybF
+	 ji4nAgTClJMN9Um9CCnxfXK7/CO/Yec1tuwNSB4p26+OngVszaKg9taN65tOsIfwCcodd
+	 dsYZWDNt6644OHVOKO+kj7c8j779HEcLxP2u3zf+CnvNUSRc24qDnMEmA60zA5nKcLpSS
+	 +Lp1VMY0z3q+UwF+y1KNPenVdhgYwisPs9tmNeknsWpbhSYzzKJW7CBnik0xacqBioWqW
+	 RXhpQdnNSdIoIJXI2w1mtXvZBA1eryj4c/TUAjXzibhJzsv/vcPv1SZsuFbSSDyH9Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oe4bkt4E;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M31Ofjrx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5EC606A32C;
-	Fri,  4 Dec 2026 11:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 934A7606A32C;
+	Fri,  4 Dec 2026 11:06:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oe4bkt4E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C01831F000C2;
-	Fri,  4 Dec 2026 11:06:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M31Ofjrx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D0BE1F000CE;
+	Fri,  4 Dec 2026 11:06:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382361;
-	bh=oxygXi6tI9ka5LZ36YM2v5vduaIwWUxN0zRg81K7dK4=;
+	s=korg; t=1796382363;
+	bh=tX/hjHOfsh1qoE9ar9AI/WwglPoaFG7TmI6TJaRj1Qk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oe4bkt4EoS38n+JLgKt4BJz59u9CmgF+zBL/OG3jWiQmz5F8vO+IfHexqYDRnp+oW
-	 wyC4uKZ15I1MDY46C+436rPQA1+p6Cz5+AdRb7KGmpQxmNt+1+c8/Pj8WvdVQREZsN
-	 YiG3Wa4Vp13vmEiM0BACdXPzOD285oR/uKQJFKRk=
+	b=M31Ofjrxz882c1jM0XvBdXxmR6XVmgIsvG990/NGaVNYLXAmirob1/kD417PWuJ79
+	 J/aVZhSiVEpMogLUDKi21rmH524LBIJKWmztY7UFvYbSyMWCDxEU892f7Gm2xgk3br
+	 RERn32tKAFV4r0jb4s1792yj0UUKYn2qmhszmoV8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jianqiang Zou <jq.zou@outlook.com>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.18 421/703] fbdev: radeonfb: reject a zero pixclock in radeonfb_check_var()
-Date: Fri,  4 Dec 2026 19:05:20 +0900
-Message-ID: <20261204100639.025642443@linuxfoundation.org>
+Subject: [PATCH 6.18 422/703] fbdev: smscufx: allocate the size advertised in smem_len
+Date: Fri,  4 Dec 2026 19:05:21 +0900
+Message-ID: <20261204100639.051046961@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,62 +67,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jianqiang Zou <jq.zou@outlook.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit b3f1631d362539cfe14571ccfd7db919ffbc08c7 upstream.
+commit ae14fe6f367a9779e108449b4af41791bd6aaa47 upstream.
 
-radeonfb_set_par() derives the dot clock from the user supplied
-struct fb_var_screeninfo:
+ufx_realloc_framebuffer() allocates line_length * yres bytes but records
+PAGE_ALIGN(line_length * yres) in info->fix.smem_len.  ufx_ops_set_par()
+clears the framebuffer by writing smem_len bytes, so the write runs past
+the end of the vmalloc() allocation whenever the mode size is not page
+aligned:
 
-	dotClock = 1000000000 / pixClock;
+  BUG: KASAN: vmalloc-out-of-bounds in ufx_ops_set_par
+  Write of size 2 at addr ffffc90005518600
+  Call Trace:
+   ufx_ops_set_par
+   ufx_usb_probe
+   usb_probe_interface
 
-where pixClock is copied from mode->pixclock.  A zero pixclock
-bypasses the existing validation and makes the kernel divide by zero
-in radeonfb_set_par().
+This runs from the probe path, before any client can open the device: with
+the fallback mode of 800x600 at 16 bpp the framebuffer is 960000 bytes and
+PAGE_ALIGN() adds 2560 bytes that were never allocated.
 
-The driver does have a check for this: fb_validate_mode() returns
--EINVAL when pixclock is 0, but radeon_match_mode() only calls it when
-the output has no scaler and an EDID-derived mode database is
-available:
+Allocate the page aligned size that is published in smem_len instead, so
+the buffer covers every byte the driver and the framebuffer core can reach
+through smem_start and smem_len.
 
-	if (has_rmx == 0 && rinfo->mon1_modedb)
-		if (fb_validate_mode(...))
-			return -EINVAL;
-
-mon1_modedb is only filled in when an EDID is read, so when no
-EDID-derived mode database is available the validation is skipped and
-the invalid mode reaches radeonfb_set_par().
-
-Reject a zero pixclock in radeonfb_check_var() before matching the
-mode.  fb_set_var() calls it on the FBIOPUT_VSCREENINFO path before
-->fb_set_par(), so the invalid value is rejected before the mode is
-applied.  This is the same check other fbdev drivers use (i740fb,
-arkfb, s3fb).
-
-Reproduced on Linux 7.3.0 using a custom QEMU PCI stub device with
-vendor/device ID 1002:5955; no physical Radeon hardware was used.  A
-single FBIOPUT_VSCREENINFO with pixclock = 0 is enough to trigger the
-divide error.
-
-Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
+Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 Cc: stable@vger.kernel.org
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/aty/radeon_base.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/video/fbdev/smscufx.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/video/fbdev/aty/radeon_base.c
-+++ b/drivers/video/fbdev/aty/radeon_base.c
-@@ -836,6 +836,9 @@ static int radeonfb_check_var (struct fb
-         int nom, den;
- 	unsigned int pitch;
+--- a/drivers/video/fbdev/smscufx.c
++++ b/drivers/video/fbdev/smscufx.c
+@@ -1280,9 +1280,10 @@ static int ufx_realloc_framebuffer(struc
  
-+	if (!var->pixclock)
-+		return -EINVAL;
-+
- 	if (radeon_match_mode(rinfo, &v, var))
- 		return -EINVAL;
+ 	if (PAGE_ALIGN(new_len) > old_len) {
+ 		/*
+-		 * Alloc system memory for virtual framebuffer
++		 * Alloc system memory for virtual framebuffer.  smem_len is
++		 * rounded up to a page, so allocate that much as well.
+ 		 */
+-		new_fb = vmalloc(new_len);
++		new_fb = vmalloc(PAGE_ALIGN(new_len));
+ 		if (!new_fb)
+ 			return -ENOMEM;
  
 
 
