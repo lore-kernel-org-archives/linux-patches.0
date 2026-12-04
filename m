@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387887;
-	b=rLj78DYtQbcdNTAbT+l8ibh8ZCE40GXID5GELu76XnRSPD7UMDMyx9lmfUB+3LwzYBzC
-	 UzsMS8bttkHtE+dhzdUi6eeV2i6w0GJiT7ylbMLbvk5lfSS64OGY5bCaO/j0xahz4s25E
-	 VdqSkwwG9bKYgwVd+E86E3gfOyDwk1h0xsWO9LiF0i/5pS7sKsFDaNaSvUYG6MVtPh9ht
-	 pSKTFQqkeZSUD+95T7PK5E4nxzeKVa0HHOfa20QucKqRXJ6v2/ZJuuPJhWwk2gRVDebGD
-	 LZolaelVPpd4nC8yV/YsgbRwo93fmM2Uiu7pZTdc0nCSLZiBnwJZ4J9KT5ag7u1FcOw==
+	t=1796387889;
+	b=t2ZAegT30si4yEikpt3sdPyjvpLPeAIAp0NCP2wehTvJ7STbkCECNJsSPwKiMGwaeesK
+	 cMd0E5j/3DjAHsu2gTQIU4fta4CK21Ux9lpgdNHlLDNjrqTPRXs8Cxcfm0qLvQcJlEu0G
+	 HNPaVaPHLt6dhsLncfHi2FkEYkMo6/qXOyRCFEFc1BjQ3fQ4hdQdP7g6ys72E13QtqzxJ
+	 6J/XfLr+pdQ9hOd6ngH6vfFiWDzXimd6T1wwjpgXk2UAEVtc+KKeQQpY/CvxXwovczZfX
+	 JCyWeFr/e0Q/dM6qV8x/Y0/QjXxRy12u2cqrZMrHFCgK29V5QeCAebZRZXh5VwM1hKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387889;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rJ3mo7RyQJfy4vL6ioH/054vLrVPGw3ITTo2QscbcnQ=;
-	b=I92QlvGSKx5MafczZIED9LgBkBGQPiySQUC3be4Z7LC4plODgpmyoYbUbM0pqUd7oAfl
-	 fXBPh+SEiB5urhW18ly+sVA/avlgmVlgaDywDRlUhWLy6ZMARTIVcFh1WiGAFzsTNNihZ
-	 lt55DTiRoqBeZsqQeTvSXHgPBEFI98I5W2cXOSC8KSjadvIV/1TgW63GH/rKxKp+behFr
-	 BG/+MUJFKffO1g2W8l0BXaHaXmk8386i75tHBwqFGnfUeWoqxyn8BdAr38P0Wb1blyflf
-	 iqFO5NuYdwY/ouFsBjLPXjaEEt+9B3Lqn3hnDTIH4an4sosL4Fhijal758j2c8/pdDQ==
+	bh=+1Nim4YpMIbZoB2H962Dq5TRUtmKb+E3AKSORf3QgpE=;
+	b=etgVIn6Uq0af6zzJkTE4FeRkdwwJMHi98IoZBbQb+AOuAD9i+1FlXzgwsgSUMln/o608
+	 IRKqMmTIIl9HKOU4May2X4QT5LAav9Ux2F7DzkDk+BPOgRaMd70CXNg9D20R6C/D+XE3F
+	 RlswKOSOZAoq0Ij2QpNC7Un1HPL2/VyDY81Too4i/WLJV5acvOekGu1+bUQ2cEF+tMkKp
+	 TiMuVtap/P5Tt/ujoP+5o0R0G59EKR2g8DHt5H8MnahF3wddnULxQX/x+KE7LM7DmHAb4
+	 cVwY2WOK/7krfkbJ9hxe8abxEgwAvvTNz0TlQzRp6symYLvKC0byfv2Zu+BWPYLF6Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hXJxyQR3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v9wMjln7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E7E606A322;
-	Fri,  4 Dec 2026 12:38:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875B9606A322;
+	Fri,  4 Dec 2026 12:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hXJxyQR3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FAAE1F00897;
-	Fri,  4 Dec 2026 12:38:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v9wMjln7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9BD51F000C2;
+	Fri,  4 Dec 2026 12:38:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387887;
-	bh=rJ3mo7RyQJfy4vL6ioH/054vLrVPGw3ITTo2QscbcnQ=;
+	s=korg; t=1796387889;
+	bh=+1Nim4YpMIbZoB2H962Dq5TRUtmKb+E3AKSORf3QgpE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hXJxyQR3bUdG7qMTXNj4jENbw+6cpNOYUPnK3RL9MGM5PiaTsYiYLJGkAlL9Te5dH
-	 2LLhSsgOcFzm26q/ZbrjbRZYIFOhFfSmf6Q5hov7Xbo5Lwua6z33v1fBgrJhfpo8gN
-	 pEdlAjMdGVq9+H1rU+7o4vhEl2odqRvyTRTEbhjo=
+	b=v9wMjln77mcHwCh4Zi+78Z1HpD32igEjfkC1Izo/OG84tNUMedP/oqvz+dH6Ag+mA
+	 3CkpNkLhgKRVVuWnedge0kz/pSFc22xBjDVUFHfJ+jnJ+qDrE1bLOerT8XT4X5HHJC
+	 lhG3fB3+DTFS4lfIikOPlMCRYEks9EWz1BETLs9c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Honggang LI <honggangli@163.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0398/1059] RDMA/rxe: Fix out-of-range unsigned-to-signed conversion for RDMA message in 2GiB size
-Date: Fri,  4 Dec 2026 18:58:49 +0900
-Message-ID: <20261204100654.638629649@linuxfoundation.org>
+Subject: [PATCH 6.1 0399/1059] ASoC: rt5645: Shut down the button timer on removal
+Date: Fri,  4 Dec 2026 18:58:50 +0900
+Message-ID: <20261204100654.666587464@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,162 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Honggang LI <honggangli@163.com>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-[ Upstream commit 56a27df6cedd4f3918969d61c7b9d3cc177b2d1b ]
+[ Upstream commit f0ecc305442f20a6df2575943e9897825d80cc5d ]
 
-When RDMA READ request for 2GiB in single WR, res->read.resid is u32
-0x80000000, which is INT_MIN (-2147483648).
+jack_detect_work can rearm btn_check_timer, and the timer callback can
+queue jack_detect_work. Deleting the timer before cancelling the work
+does not break this cycle: an already running worker can rearm the timer
+after timer_delete_sync() returns. The timer can then outlive removal.
 
-    payload = min_t(int, res->read.resid, mtu);
+Use timer_shutdown_sync() before cancelling the delayed work so that
+subsequent attempts to rearm the timer are ignored. The IRQ producer has
+already been removed at this point. Keep the restartable timer deletion
+in the suspend path.
 
-The `min_t` function will return -2147483648 for payload. The wrong
-size is propagated through call chain, `read_reply` -> `prepare_ack_packet`
--> `rxe_init_packet` -> `alloc_skb` . `alloc_skb` failed because of
-invalid size. The passive side failed to emit response packet for RDMA
-READ request.
+This issue was identified as part of our ongoing research while
+reviewing kernel code.
 
-After fixed it, the active side of RDMA READ failed with error code
-"IB_WC_LOC_PROT_ERR". When RDMA_READ_RESPONSE_FIRST packet recived by
-the active side, `do_read` call `copy_data`. dma->resid is u32 0x80000000.
-
-   int resid	= dma->resid;
-
-This conversion set resid to -2147483648. `copy_data` abort as length
-greater than resid.
-
-RDMA SEND and WRITE 2GiB message works too, after fixed these two bugs.
-
-Fixes: 8700e3e7c485 ("Soft RoCE driver")
-Signed-off-by: Honggang LI <honggangli@163.com>
-Link: https://patch.msgid.link/20261002142250.657151-1-honggangli@163.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: Adjusted two rxe_loc.h prototype hunks to this tree's surrounding declarations, applying only the u32 type changes for copy_data() and rxe_init_packet(). ]
+Fixes: 7ff6319e7da5 ("ASoC: rt5645: use polling to support HS button")
+Assisted-by: LLM
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Link: https://patch.msgid.link/179203261324.2681924.5002100194676410503.rt5645-button-timer@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Changed the del_timer_sync() context and removed line to match the older name, since the timer_delete_sync() rename isn't present here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/sw/rxe/rxe_loc.h  |  4 ++--
- drivers/infiniband/sw/rxe/rxe_mr.c   |  8 ++++----
- drivers/infiniband/sw/rxe/rxe_net.c  |  2 +-
- drivers/infiniband/sw/rxe/rxe_resp.c | 17 +++++++++--------
- 4 files changed, 16 insertions(+), 15 deletions(-)
+ sound/soc/codecs/rt5645.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/infiniband/sw/rxe/rxe_loc.h b/drivers/infiniband/sw/rxe/rxe_loc.h
-index ab638db78594b..5505df192f0aa 100644
---- a/drivers/infiniband/sw/rxe/rxe_loc.h
-+++ b/drivers/infiniband/sw/rxe/rxe_loc.h
-@@ -71,7 +71,7 @@ int rxe_mr_init_fast(int max_pages, struct rxe_mr *mr);
- int rxe_mr_copy(struct rxe_mr *mr, u64 iova, void *addr, int length,
- 		enum rxe_mr_copy_dir dir);
- int copy_data(struct rxe_pd *pd, int access, struct rxe_dma_info *dma,
--	      void *addr, int length, enum rxe_mr_copy_dir dir);
-+	      void *addr, u32 length, enum rxe_mr_copy_dir dir);
- void *iova_to_vaddr(struct rxe_mr *mr, u64 iova, int length);
- struct rxe_mr *lookup_mr(struct rxe_pd *pd, int access, u32 key,
- 			 enum rxe_mr_lookup_type type);
-@@ -92,7 +92,7 @@ void rxe_mw_cleanup(struct rxe_pool_elem *elem);
- 
- /* rxe_net.c */
- struct sk_buff *rxe_init_packet(struct rxe_dev *rxe, struct rxe_av *av,
--				int paylen, struct rxe_pkt_info *pkt);
-+				u32 paylen, struct rxe_pkt_info *pkt);
- int rxe_prepare(struct rxe_av *av, struct rxe_pkt_info *pkt,
- 		struct sk_buff *skb);
- int rxe_xmit_packet(struct rxe_qp *qp, struct rxe_pkt_info *pkt,
-diff --git a/drivers/infiniband/sw/rxe/rxe_mr.c b/drivers/infiniband/sw/rxe/rxe_mr.c
-index 86f65c17e9b2f..d49e43c64e602 100644
---- a/drivers/infiniband/sw/rxe/rxe_mr.c
-+++ b/drivers/infiniband/sw/rxe/rxe_mr.c
-@@ -366,13 +366,13 @@ int copy_data(
- 	int			access,
- 	struct rxe_dma_info	*dma,
- 	void			*addr,
--	int			length,
-+	u32			length,
- 	enum rxe_mr_copy_dir	dir)
- {
--	int			bytes;
-+	u32			bytes;
- 	struct rxe_sge		*sge	= &dma->sge[dma->cur_sge];
--	int			offset	= dma->sge_offset;
--	int			resid	= dma->resid;
-+	u32			offset	= dma->sge_offset;
-+	u32			resid	= dma->resid;
- 	struct rxe_mr		*mr	= NULL;
- 	u64			iova;
- 	int			err;
-diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
-index 779cd547ce839..c75b7d39106f0 100644
---- a/drivers/infiniband/sw/rxe/rxe_net.c
-+++ b/drivers/infiniband/sw/rxe/rxe_net.c
-@@ -445,7 +445,7 @@ int rxe_xmit_packet(struct rxe_qp *qp, struct rxe_pkt_info *pkt,
- }
- 
- struct sk_buff *rxe_init_packet(struct rxe_dev *rxe, struct rxe_av *av,
--				int paylen, struct rxe_pkt_info *pkt)
-+				u32 paylen, struct rxe_pkt_info *pkt)
- {
- 	unsigned int hdr_len;
- 	struct sk_buff *skb = NULL;
-diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
-index 3cf214a7b715c..276886687a5d7 100644
---- a/drivers/infiniband/sw/rxe/rxe_resp.c
-+++ b/drivers/infiniband/sw/rxe/rxe_resp.c
-@@ -548,7 +548,7 @@ static enum resp_states check_rkey(struct rxe_qp *qp,
- }
- 
- static enum resp_states send_data_in(struct rxe_qp *qp, void *data_addr,
--				     int data_len)
-+				     u32 data_len)
- {
- 	int err;
- 
-@@ -684,20 +684,21 @@ static enum resp_states atomic_reply(struct rxe_qp *qp,
- static struct sk_buff *prepare_ack_packet(struct rxe_qp *qp,
- 					  struct rxe_pkt_info *ack,
- 					  int opcode,
--					  int payload,
-+					  u32 payload,
- 					  u32 psn,
- 					  u8 syndrome)
- {
- 	struct rxe_dev *rxe = to_rdev(qp->ibqp.device);
- 	struct sk_buff *skb;
--	int paylen;
--	int pad;
-+	u32 paylen;
-+	u32 pad = 0;
- 	int err;
+diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
+index 7d4ebef1edfd7..434c3d527c622 100644
+--- a/sound/soc/codecs/rt5645.c
++++ b/sound/soc/codecs/rt5645.c
+@@ -19,6 +19,7 @@
+ #include <linux/acpi.h>
+ #include <linux/dmi.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/timer.h>
+ #include <sound/core.h>
+ #include <sound/pcm.h>
+ #include <sound/pcm_params.h>
+@@ -4189,10 +4190,10 @@ static void rt5645_i2c_remove(struct i2c_client *i2c)
+ 		free_irq(i2c->irq, rt5645);
  
  	/*
- 	 * allocate packet
+-	 * Since the rt5645_btn_check_callback() can queue jack_detect_work,
+-	 * the timer need to be delted first
++	 * The timer and jack_detect_work can rearm each other. Shut down the
++	 * timer before cancelling the work.
  	 */
--	pad = (-payload) & 0x3;
-+	if (payload % 4)
-+		pad = 4 - payload % 4;
- 	paylen = rxe_opcode[opcode].length + payload + pad + RXE_ICRC_SIZE;
+-	del_timer_sync(&rt5645->btn_check_timer);
++	timer_shutdown_sync(&rt5645->btn_check_timer);
  
- 	skb = rxe_init_packet(rxe, &qp->pri_av, paylen, ack);
-@@ -791,9 +792,9 @@ static enum resp_states read_reply(struct rxe_qp *qp,
- {
- 	struct rxe_pkt_info ack_pkt;
- 	struct sk_buff *skb;
--	int mtu = qp->mtu;
-+	u32 mtu = qp->mtu;
- 	enum resp_states state;
--	int payload;
-+	u32 payload;
- 	int opcode;
- 	int err;
- 	struct resp_res *res = qp->resp.res;
-@@ -831,7 +832,7 @@ static enum resp_states read_reply(struct rxe_qp *qp,
- 
- 	res->state = rdatm_res_state_next;
- 
--	payload = min_t(int, res->read.resid, mtu);
-+	payload = min(res->read.resid, mtu);
- 
- 	skb = prepare_ack_packet(qp, &ack_pkt, opcode, payload,
- 				 res->cur_psn, AETH_ACK_UNLIMITED);
+ 	cancel_delayed_work_sync(&rt5645->jack_detect_work);
+ 	cancel_delayed_work_sync(&rt5645->rcclock_work);
 -- 
 2.53.0
 
