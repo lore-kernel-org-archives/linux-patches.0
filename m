@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381219;
-	b=wcl1Md3l2gj0HH07CMX8C0YJ5frAIJ0dwQD5WdW/AcSXOKAJMphUKBM1/cU946o39uel
-	 g+04JgZw9WG+OzZcbOPfEIG4XgefyhVmi6NrZL1OvrZ8WoyPLOnP/adVUgbFaHezu/7J/
-	 sAUh/FVzP69zeHt5NhPigKDuXZWfiJHr/QzxKfAIwRcMt7vHCsTx0gqpRXNo/txxtSpNS
-	 BrV5fXZYof7Ieb56j9wBsV3J1TLq+0HQTm9kFp4+G3g1RRLSiWiGa8XRGhLD2fHvv39Mt
-	 I+pF4Ok7X0aY7JZ7jul10UbJzz16S1VxwM3iYDD/M/PCJURS3y6RwbwGy0kd/Cry9SA==
+	t=1796381221;
+	b=nnirr+UxHjtnSMb0eI0DNwcjnsbinLSJ54qt5QoWu0JsoQJ9MXyAbEHhS+lzpxLxcYmp
+	 jWGh3ZwEUBKD/c/XF3vudpUUkiJHnANeYX9Z2aJc+XTKvWEwVvb0VEvOYUvW4WFMgqHjO
+	 F53hikTI+/Mhexpq0UxW6k1m/OLwe3z89sfKfvBDLKEmjP4s9WFmD13GT9gFc/aHpBtVo
+	 vEBfKM90MnYseHAu36GEpoiSHASyc0BRxzlpQRNsf3zlYMgMt3W0El4mpAKSzNHv4iTgl
+	 DOty3xOx3rlwOyzn3CUq7NRev7c8HMGTkjHZUKmpZFzu1ywlH182hI4BYoTqOcG4Rag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5OycD6LvLtXAVrwmq+9rKIZDS6w8mTwCLrZoxjrRwhk=;
-	b=thbWxRejblfyrrilpGZjR8OAlzZmQ8edXl9/7N7AJ9UGQPFZygih6c0HekhmXDBqDHHY
-	 ZkyqMyb7YfpNrZvLuDaaX1vQRDeHX3hDDDHr/h+QwF55xGNRcbBphIhTpxMXwU2uHbIMP
-	 h+3QTb/mFM2v1KBWpy0j8mMd2Qgv8E7CKf/nvmoDGyrC2LHY5FcdbTleH1HazgB6NATM6
-	 P3khIvp//nzRPMReZAVbc1mDDXw37EUi/PP1sVdX+wjxvlVgKyqawgPwDyrGTl2ChseU4
-	 kziXDjHfCzON1TBZKZa+p6hLohb2sIgGsS+kR/0X8mWpKbv4w/o7FoVd8I/0WDjrh+Q==
+	bh=kO+uK+harRSbw3MnvoRiiHI72HdPdhUSLWJT6Rnmq6w=;
+	b=T5IfpeIJ95qTNiygkUGirgwFKNgLxdmd/ffK2dFsbwcS6ClDrAsV0o4YZl9+z1IV+pY4
+	 ZGMCtQCTSr1gzHFKYCYfo4PosB3iJebUA6NKYQfXqGUta5GC6OpMIUSGiCJy7xXw03NYL
+	 yLd6+9C/eJRnveA/8h63vldcmr6ceOUFd79pGxGSvTEItoHHZHllPJxm6si+Op/2PVAd7
+	 DcdjWdYjYxc0ob73naxltx1ZFNU2pnsAdsX2EEK76RhXUZEQdazhpOq/Yfmb3h3FF9NWG
+	 EmgWhPLd/qjJzwLboK4Jvdyoi0GxXX8Jfyg47dPPRp1Nz0w9WM9teDT3cCgA6Sa4KEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYeURgG0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pkbSF60B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39774606A322;
-	Fri,  4 Dec 2026 10:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F71B606A322;
+	Fri,  4 Dec 2026 10:47:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYeURgG0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6CBA1F000CE;
-	Fri,  4 Dec 2026 10:46:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pkbSF60B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E7A1F000CE;
+	Fri,  4 Dec 2026 10:47:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381219;
-	bh=5OycD6LvLtXAVrwmq+9rKIZDS6w8mTwCLrZoxjrRwhk=;
+	s=korg; t=1796381221;
+	bh=kO+uK+harRSbw3MnvoRiiHI72HdPdhUSLWJT6Rnmq6w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zYeURgG0bI0EKBv8Bd1wMWcuH3BxSJ4CFH8TjElr/FppSNu3MSFMR/iQV4Nik1NFJ
-	 Zq47l/Lv9ngUyfMTaDPgJOqmNy4KAtRs2FeKAl5FuunyyEjKTi1a1WmbFivHzUNL/v
-	 gMusaVQkz+sNvAYKfURBhAsDVX+ZNA2MzcfH876E=
+	b=pkbSF60BvRwDbKVVIGwWe7ZyHJ9BkGCKVe66k/ce559vFvg1jtWpIDxaai/2z2495
+	 4FnsJqkLycSd3uBvxzl4QA/+D6lTC4x29XjdvELehx8P8y2/923LaHjTIvdxxWSs4V
+	 09o84lArOSFh0Hj0s0G7A8hbl83jJkDQi2nLQn64=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antonio Borneo <antonio.borneo@foss.st.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 609/742] watchdog: stm32_iwdg: serialize accesses to EWCR register
-Date: Fri,  4 Dec 2026 19:07:53 +0900
-Message-ID: <20261204100651.294322179@linuxfoundation.org>
+	Vincent Donnefort <vdonnefort@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 7.3 574/742] ring-buffer: Order remote page commit with data and timestamp
+Date: Fri,  4 Dec 2026 19:07:18 +0900
+Message-ID: <20261204100650.385811647@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,101 +67,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Antonio Borneo <antonio.borneo@foss.st.com>
+From: Vincent Donnefort <vdonnefort@google.com>
 
-commit abbf55699ff6a8830b864aa1fab9f24edc9e72a6 upstream.
+commit d1a4551c99aa6a29c1c4e6466dfebaa4449ad0ed upstream.
 
-On STM32MP1xx platforms, EWCR contains both the pretimeout
-interrupt configuration and a write-only bit used to acknowledge
-the interrupt.
+__rb_get_reader_page_from_remote() uses page::commit to check if more
+data is available for consumption. However, it needs to make sure that
+data and page::time_stamp are not stale. Enforce page::commit order with
+page::data and page::time_stamp, and defer updating read_stamp on page
+swap until rb_page_size() confirms committed data is present.
 
-On SMP systems, the read-modify-write operation in the pretimeout
-IRQ handler can race with writes that update the pretimeout
-configuration.
-
-Protect these accesses with a spinlock to prevent concurrent
-updates.
-Don't use the helpers reg_read()/reg_write() in the critical
-sections as they rely on relaxed memory access, which are not
-ordered against locking.
-
-Fixes: 3ab1663af6c1 ("watchdog: stm32_iwdg: Add pretimeout support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Antonio Borneo <antonio.borneo@foss.st.com>
-Link: https://patch.msgid.link/20261116132416.1184447-3-antonio.borneo@foss.st.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Link: https://patch.msgid.link/20261113152729.837429-4-vdonnefort@google.com
+Fixes: 2e67fabd8b77 ("ring-buffer: Introduce ring-buffer remotes")
+Fixes: 34e5b958bdad ("tracing: Introduce simple_ring_buffer")
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/stm32_iwdg.c |   21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ kernel/trace/ring_buffer.c        |   23 ++++++++++++++++-------
+ kernel/trace/simple_ring_buffer.c |    5 +++++
+ 2 files changed, 21 insertions(+), 7 deletions(-)
 
---- a/drivers/watchdog/stm32_iwdg.c
-+++ b/drivers/watchdog/stm32_iwdg.c
-@@ -19,6 +19,7 @@
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pm_wakeirq.h>
-+#include <linux/spinlock.h>
- #include <linux/watchdog.h>
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -5841,11 +5841,8 @@ __rb_get_reader_page_from_remote(struct
+ 	smp_rmb();
  
- #define DEFAULT_TIMEOUT 10
-@@ -82,6 +83,7 @@ struct stm32_iwdg {
- 	struct clk		*clk_lsi;
- 	struct clk		*clk_pclk;
- 	unsigned int		rate;
-+	spinlock_t		lock; /* serialize IWDG_EWCR register access */
- };
+ 	/* More to read on the reader page */
+-	if (cpu_buffer->reader_page->read < rb_page_size(cpu_buffer->reader_page)) {
+-		if (!cpu_buffer->reader_page->read)
+-			cpu_buffer->read_stamp = cpu_buffer->reader_page->page->time_stamp;
+-		return cpu_buffer->reader_page;
+-	}
++	if (cpu_buffer->reader_page->read < rb_page_size(cpu_buffer->reader_page))
++		goto out;
  
- static inline u32 reg_read(void __iomem *base, u32 reg)
-@@ -98,6 +100,7 @@ static int stm32_iwdg_start(struct watch
+ 	if (!rb_num_of_entries(cpu_buffer))
+ 		return NULL;
+@@ -5891,10 +5888,22 @@ __rb_get_reader_page_from_remote(struct
+ 	cpu_buffer->reader_page = new_reader;
+ 	cpu_buffer->reader_page->read = 0;
+ 	cpu_buffer->pages = &new_head->list;
+-	cpu_buffer->read_stamp = new_reader->page->time_stamp;
+ 	cpu_buffer->lost_events = cpu_buffer->meta_page->reader.lost_events;
+ 
+-	return rb_page_size(cpu_buffer->reader_page) ? cpu_buffer->reader_page : NULL;
++	if (!rb_page_size(cpu_buffer->reader_page))
++		return NULL;
++
++out:
++	/*
++	 * Order page::commit read before page::data and page::time_stamp, most
++	 * likely paired with simple_ring_buffer_commit().
++	 */
++	smp_rmb();
++
++	if (!cpu_buffer->reader_page->read)
++		cpu_buffer->read_stamp = cpu_buffer->reader_page->page->time_stamp;
++
++	return cpu_buffer->reader_page;
+ }
+ 
+ static struct buffer_page *
+--- a/kernel/trace/simple_ring_buffer.c
++++ b/kernel/trace/simple_ring_buffer.c
+@@ -294,6 +294,11 @@ EXPORT_SYMBOL_GPL(simple_ring_buffer_res
+  */
+ void simple_ring_buffer_commit(struct simple_rb_per_cpu *cpu_buffer)
  {
- 	struct stm32_iwdg *wdt = watchdog_get_drvdata(wdd);
- 	u32 tout, ptot, presc, iwdg_rlr, iwdg_ewcr, iwdg_pr, iwdg_sr;
-+	unsigned long flags;
- 	int ret;
++	/*
++	 * Order page::data and page::time_stamp before page::commit. Paired
++	 * with __rb_get_reader_page_from_remote().
++	 */
++	smp_wmb();
+ 	local_set(&cpu_buffer->tail_page->page->commit,
+ 		  cpu_buffer->tail_page->write);
  
- 	dev_dbg(wdd->parent, "%s\n", __func__);
-@@ -124,8 +127,11 @@ static int stm32_iwdg_start(struct watch
- 	/* set prescaler & reload registers */
- 	reg_write(wdt->regs, IWDG_PR, iwdg_pr);
- 	reg_write(wdt->regs, IWDG_RLR, iwdg_rlr);
--	if (wdt->data->has_early_wakeup)
--		reg_write(wdt->regs, IWDG_EWCR, iwdg_ewcr | EWCR_EWIE);
-+	if (wdt->data->has_early_wakeup) {
-+		spin_lock_irqsave(&wdt->lock, flags);
-+		writel(iwdg_ewcr | EWCR_EWIE, wdt->regs + IWDG_EWCR);
-+		spin_unlock_irqrestore(&wdt->lock, flags);
-+	}
- 	reg_write(wdt->regs, IWDG_KR, KR_KEY_ENABLE);
- 
- 	/* wait for the registers to be updated (max 100ms) */
-@@ -185,11 +191,16 @@ static irqreturn_t stm32_iwdg_isr(int ir
- {
- 	struct watchdog_device *wdd = wdog_arg;
- 	struct stm32_iwdg *wdt = watchdog_get_drvdata(wdd);
-+	unsigned long flags;
- 	u32 reg;
- 
--	reg = reg_read(wdt->regs, IWDG_EWCR);
-+	spin_lock_irqsave(&wdt->lock, flags);
-+
-+	reg = readl(wdt->regs + IWDG_EWCR);
- 	reg |= EWCR_EWIC;
--	reg_write(wdt->regs, IWDG_EWCR, reg);
-+	writel(reg, wdt->regs + IWDG_EWCR);
-+
-+	spin_unlock_irqrestore(&wdt->lock, flags);
- 
- 	watchdog_notify_pretimeout(wdd);
- 
-@@ -323,6 +334,8 @@ static int stm32_iwdg_probe(struct platf
- 	if (!wdt)
- 		return -ENOMEM;
- 
-+	spin_lock_init(&wdt->lock);
-+
- 	wdt->data = of_device_get_match_data(&pdev->dev);
- 	if (!wdt->data)
- 		return -ENODEV;
 
 
