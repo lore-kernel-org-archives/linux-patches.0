@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380081;
-	b=v7ag5+Yelfft6THJaXcPFOxdaPm7t0t7nzPh76oRv1DUeHtkgWV2UGaxJocXYFm3r00/
-	 ZIy6BQLzy/+W2uPAtfj5+vbgmaI+uyV8XpEcpmgNqps/2wZZcB6R/hpUZ4Euw5ZwwJBXf
-	 uepnTEi+CaYExMr0yAhN/BcolMMv8CnORyGmr2RaE4BVzjbLgf11j3oEHYAyFBV7ZhQVL
-	 wffREY1IGGFiQVVmz3dlwRJ1Lh3P0Sap6hX5gaxMFth11VwXYSRUQ+GCdeRVk2y0BGY/H
-	 JsMENbcOuc4oLZNRQT1fJAoCE5JSoxBEnuYWxjXQtJb7iUcsGy7h0E0WCn4VJvc0a9w==
+	t=1796380083;
+	b=FrllElCkKGRfch2E6XsNASgjbpLoP2dg5daH1TsRA7bdADezITxMhO1LRcyIaMGLAXW0
+	 cQeZ6uXAMmi+v1uoG5Z2qtNGUloSCGe0JE3+wuhHe6T+c8jqp26NtNHHILWvkdNbQXtgJ
+	 Ec1bKuyziqTv49K8wdhwS1CRzHEnVUZ7g4PmX1MUwQRmyQWzKsTgI2N/MWKrJ6LatXur5
+	 E6/T7DQq9AoR4yapqA2ksb2HqVy7Jq/yyWcxxtoGc8JzQhaRBDsKERibT1XCYTJarbkbR
+	 HU5vBrQaZ3+l6wRGUdBjGNh2B1EoDg+NK6gbqKh/WkY/Kxx9RRmC+GJyIXYvH2yqJXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fSCMC/2fd1Hu705GSTraPsB9GbqAFcaPLXowswfUrHA=;
-	b=MEwviL7QOL59bUmywEIPQ0An6wtaYFunvMAow7KD0ZVavEcNcBBy9k8rM1AjCFy8XaWo
-	 l+1Di9LU/afCPz6WdiCsfh/PPlWWKxeCMqdG+7ullGHY4go5lHgysA5bwpIuIBRvIWNTk
-	 V+HIWKY0F4W2n3An58Mi6HXTTQiOswCERk79ClZ1A3tyhrsBoopK5EAQXbL9AZeyypp01
-	 WSTtXwtET+IgiOnovDIY6eypKdulzmGJKgUf1Y7pMt/CYYV9fMS/bQCLQ17ARFb5Y1/G5
-	 ueYt/+yxoHAn7JIP4YYxvu6HqOkuQEzln7/lTut+v40upFX6fH8yGxldbCLPbHFNY6w==
+	bh=CxfRD74N+BuYu3JhP47Kv/VEvlU7KjTRPVI56myAFug=;
+	b=VgO0niAea9XN37O5ao/8Fhse71yZ68B7/hPfaJ+tuPZcBJfzcSafIaErtdPNe+5g+kFp
+	 SUHbXP1gPYw2M5AUOoaKhFp37oevKt7UyU0+UNG3j4TDUNSkMYZs5cg4guvYNg6+gytVy
+	 asIeaX0FAhQcOvKnT3ahxCZYewk9DYz5FItXYIol7UF/NRb2imCkKnhNFgqipMTa4RjVQ
+	 hOBrUUA2JoFum6oRUyYbhCsvYOeb+MjZVxUIwv1TbDhS3PiXqxhvvjuSg8ijM0fER2IKf
+	 1JQk7ezFJRi/Dkx39RTxH892WNc8tpvEuLf90XTcHdne/z1JZN1c0HClRJ6Mw/Q6gDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AUqXF84z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efwFgnm4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E47606A322;
-	Fri,  4 Dec 2026 10:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650B6606A33E;
+	Fri,  4 Dec 2026 10:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AUqXF84z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BC501F000C2;
-	Fri,  4 Dec 2026 10:28:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efwFgnm4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33931F000C2;
+	Fri,  4 Dec 2026 10:28:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380081;
-	bh=fSCMC/2fd1Hu705GSTraPsB9GbqAFcaPLXowswfUrHA=;
+	s=korg; t=1796380083;
+	bh=CxfRD74N+BuYu3JhP47Kv/VEvlU7KjTRPVI56myAFug=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AUqXF84z49Mm/QaC5huWy9NyjT0Dlw0PqfAgo8AXlUpoUpvWvjoXa4WjanX+W8Y2m
-	 CseljlNLlbPvRYPHlnsPX1cnCIM74mAXEi0BmUly1HaIFMMtoR9ClRBeuemEROYiBQ
-	 vN1Dj9EGxpDOVzTX1yjSeZtSwYvan5vVLf86b85A=
+	b=efwFgnm43srgcN6QhWZ5E5I0ZjDvuR7vjSZ6cFVEZsYO3385Fk6gvaIKqD5QcA7c/
+	 qpYql7lFZ3v3A4IYFHxS6YmWuGPtqYXRyzwfQyoJ8nfFvOHsbbORYbTWipvG7HZz9I
+	 COD6K09MEiaQZ7131QFVJxIqlcYooHQFDttEvYjc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 091/742] Bluetooth: L2CAP: return LE credits from recvmsg under the conn lock
-Date: Fri,  4 Dec 2026 18:59:15 +0900
-Message-ID: <20261204100637.529298905@linuxfoundation.org>
+Subject: [PATCH 7.3 118/742] Bluetooth: mgmt: Reject zero multi advertising rotation duration
+Date: Fri,  4 Dec 2026 18:59:42 +0900
+Message-ID: <20261204100638.263309373@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,94 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 5beb86f98c3d45f6d64be5b6d6c77480487b41b4 ]
+[ Upstream commit 4e0dc0523bd98adbd45ce1c66dd1a96d4f6a3ec9 ]
 
-l2cap_chan_le_send_credits() allocates an ident from conn->tx_ida, sends
-L2CAP_LE_CREDITS and frees the ident right away, since the command has
-no response. The RX path frees idents in l2cap_put_ident() under
-conn->lock. That only works if the credits path holds conn->lock too,
-so that no response can be processed between the allocation and the
-free.
+A zero def_multi_adv_rotation_duration makes
+hci_schedule_adv_instance_sync() requeue itself with no delay, spinning
+the request workqueue. Reject it in Set Default System Configuration.
 
-The RX path does, but l2cap_sock_recvmsg() calls l2cap_publish_rx_avail()
--> l2cap_chan_rx_avail() -> l2cap_chan_le_send_credits() with only the
-socket lock held. If the remote answers the credits packet with
-L2CAP_COMMAND_REJ, l2cap_put_ident() can free the ident first, and the
-credits path then frees it again:
-
-  ida_free called for id=3 which is not allocated.
-  WARNING: lib/idr.c:594 at ida_free+0x24c/0x2d4 lib/idr.c:594
-  Call trace:
-   ida_free+0x24c/0x2d4 lib/idr.c:594
-   l2cap_chan_le_send_credits+0x17c/0x29c net/bluetooth/l2cap_core.c:7113
-   l2cap_chan_rx_avail+0xb4/0x134 net/bluetooth/l2cap_core.c:7126
-   l2cap_publish_rx_avail+0x110/0x168 net/bluetooth/l2cap_sock.c
-   l2cap_sock_recvmsg+0x280/0x7b8 net/bluetooth/l2cap_sock.c:1317
-
-The same unlocked call also updates chan->rx_credits and reads chan->sdu
-concurrently with the RX path.
-
-Publish rx_avail from recvmsg under conn->lock and chan->lock, taken with
-l2cap_chan_lock_conn() as l2cap_sock_defer() already does, before taking
-the socket lock to keep the conn->lock -> chan->lock -> sk_lock order.
-Assert conn->lock in l2cap_chan_le_send_credits() so that an unlocked
-caller is caught by lockdep.
-
-Fixes: 6e1930ece855 ("Bluetooth: L2CAP: fix tx ident leak for commands without a response")
-Reported-by: syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9dc8780713b11155dd74
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-24ecb695-0c5c-408a-a016-a980c3115e95
+Fixes: 17896406ff35 ("Bluetooth: implement read/set default system parameters mgmt")
+Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Stable-dep-of: 06b6fbe05f5c ("Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_CREDITS")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_core.c | 3 +++
- net/bluetooth/l2cap_sock.c | 8 ++++++--
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ net/bluetooth/mgmt_config.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 7ac5dd0fb6fe4..eeeddb3ced8cd 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -6967,6 +6967,9 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
- 	pkt.cid     = cpu_to_le16(chan->scid);
- 	pkt.credits = cpu_to_le16(return_credits);
+diff --git a/net/bluetooth/mgmt_config.c b/net/bluetooth/mgmt_config.c
+index fdcc752c6f13f..ef1b8da539903 100644
+--- a/net/bluetooth/mgmt_config.c
++++ b/net/bluetooth/mgmt_config.c
+@@ -224,6 +224,14 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
+ 				MGMT_STATUS_INVALID_PARAMS);
+ 		}
  
-+	/* Keeps l2cap_put_ident() from releasing ident before we do */
-+	lockdep_assert_held(&conn->lock);
++		/* A zero rotation duration would make the advertising instance
++		 * scheduler requeue itself with no delay.
++		 */
++		if (type == 0x000c && !TLV_GET_LE16(buffer))
++			return mgmt_cmd_status(sk, hdev->id,
++				MGMT_OP_SET_DEF_SYSTEM_CONFIG,
++				MGMT_STATUS_INVALID_PARAMS);
 +
- 	ident = l2cap_get_ident(conn);
- 
- 	l2cap_send_cmd(conn, ident, L2CAP_LE_CREDITS, sizeof(pkt), &pkt);
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index f413e5beab9e4..c7fe12445df42 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1292,6 +1292,7 @@ static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- {
- 	struct sock *sk = sock->sk;
- 	struct l2cap_pinfo *pi = l2cap_pi(sk);
-+	bool have_conn;
- 	int err;
- 
- 	if (unlikely(flags & MSG_ERRQUEUE))
-@@ -1312,9 +1313,12 @@ static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 	    pi->chan->mode != L2CAP_MODE_EXT_FLOWCTL)
- 		return err;
- 
--	lock_sock(sk);
--
-+	/* Returning credits must be serialized with the RX path */
-+	have_conn = l2cap_chan_lock_conn(pi->chan);
- 	l2cap_publish_rx_avail(pi->chan);
-+	l2cap_chan_unlock_conn(pi->chan, have_conn);
-+
-+	lock_sock(sk);
- 
- 	/* Attempt to put pending rx data in the socket buffer */
- 	while (!list_empty(&pi->rx_busy)) {
+ 		buffer_left -= exp_len;
+ 		buffer += exp_len;
+ 	}
 -- 
 2.53.0
 
