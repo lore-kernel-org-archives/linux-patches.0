@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379809;
-	b=xcFi/DnnohCoX/o/COcbBmSWsuABaiixJmbz+s1hkvDwI3bKVRPnKWuDfDIPj6GVWI6f
-	 yxB4Nq3I2QbYa59aEorCwTgVsWAEGKmLuOICstVbfGDUyPlyJOFIYJUWbU35FfaI1PgVU
-	 Ooj+vrCML8GEsoJxDrU/xximjfe7b2i4x0IMuVZ5bgK1v69oBZhBaJpIc1/KBynBJZmL3
-	 GqwIoKwapfSUOTRqZGtyK9j0YVxTm9n8aJHg0AlyMALR5DPXwEjaAJh2lJEpEqa2DO+Uf
-	 8PMtuQrNLS85rBd+W66J08ECNi65OJ3aN9UnwdE2g/fa3oP155kF6FnZQ8+0WWYKPDA==
+	t=1796379811;
+	b=yazvP1CDPjaGzplLSpWNNcTQ5g9GA3kCqGsGz/PU5raIMZ7cy601MIrIFcIbJDmPrs3b
+	 EFZ//3jtp/VHOtW7TnxMxE9yTwBRMP6dVIxuBj8U7XFWeErIt/E1gbq58JDsUczTNcA2r
+	 JXaCSMOdJeg9BMe29Vtd2LVLxbqVlEkoVUsgL4EHpicl2DiImRSXlRH8dZxpMBj0c0h5p
+	 h2+QKfelfuhOZAAhjRS0PzyhjJ3qVOEbEWG2T6yZ5b0N3mF57BgooUMqVds8yrm4Dh8fv
+	 814YYXMgkW9Q9iLztlacgJnnWQlDRB64NuiAZcwYrFr9q+mQzqTBfszZQdcHP71aoYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379811;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YIXW5KFoqxMXHD5FYmX8o47lOd0xmWuOZI8iCoWbChk=;
-	b=T6/+vR28aQDHSaZ9h16oXTqJyfiM/Jv2TYHKTego2T4n70koGFgKwG9mTwR6O8k+0HxB
-	 vTBOa2c9kPcElrTS4QkTCPkbwlsonCFs8lHGsvNZjbgi7iapLtTfe16WkM2UAAhDP6GEd
-	 OkCHWEw3Qc7dNBhDAIdVpoz25/k3NRx52I6RBTBpmuAYhgMkdif8MNSnOcr5FlNP/Uvx5
-	 7SGfwV3inBw36+HZWy7Q0oUq9p+oO2zWlRKx5prZVhFhZmurwLTtnMEaWd8M+RPydR20L
-	 MwrtOEnrSbtkVgmqTsHtwWlQKyvIRWR8zkcXebHQY7vZbFDx/CNea0SgMyRH9oFrxoQ==
+	bh=8mvl0L3bltF2uwJDBdRGHGyjGDeD9fuHC1Zokq4rFMw=;
+	b=FMEjmc9Y0tyjmeOm8jfIG1y96SdE54jampyQZM0+dqbYzoA2i3sdZYzHCHKN0CG6n8yV
+	 oGOGbgnbn3r10mUFhAJ2M6yraWYkkoZNXVWJY5ygCQVMhxdfAr5L9x7TMmTqaBaQodK7C
+	 zOFL1v6zMnaImQQul2xCt3COR5BmP6nbDLSJVWas42MQzJWKJR8eNTMj9RC2nxRhz5ZZQ
+	 2OklJSn8/YmW3U5H+Ci0KiFQ8RfE7Iqc72Zx69d4q8sSD1B7CAZ+6xJPRAMwYNTXgT9Uw
+	 x35+Gwou9ftAdfipopZsNmJFPiNKWd4acEqZQfFDxu8PPlQ+tiDnQ5H7zmDynoTGKng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cAvINJ0/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cRRBJgoY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E9C606A322;
-	Fri,  4 Dec 2026 10:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84A5606A322;
+	Fri,  4 Dec 2026 10:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cAvINJ0/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2BD01F00897;
-	Fri,  4 Dec 2026 10:23:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cRRBJgoY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C93A1F000C2;
+	Fri,  4 Dec 2026 10:23:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379809;
-	bh=YIXW5KFoqxMXHD5FYmX8o47lOd0xmWuOZI8iCoWbChk=;
+	s=korg; t=1796379811;
+	bh=8mvl0L3bltF2uwJDBdRGHGyjGDeD9fuHC1Zokq4rFMw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cAvINJ0/HxicPWepy2dB5qprQ/ETc5OUVxVSaHDXgdjmJrLxY7C/sXP7y/CKCzJRC
-	 o9f+RdlMZnMOgcWF6slA/zygw1kW6Tthtb3afjpSIe4o6PWCUl8T51jwr2KdrvNskf
-	 RvjhkdZuDLgGJ+C1tn/Fr0KDuCCqNTJH1plOg9rU=
+	b=cRRBJgoYcc39Vdl/yrUyazdE48/VVZ1d3kf/T22rg9M3tme1xThqfENvbPuYNKVvZ
+	 cTD4QHn2IbJ6nQWgHWEYOg/Rr7aw2PWt1eUj3bfEZxsRYAZTI2+J2LRcVx+unkd3kK
+	 grGYezZgqtCDobhlDxALyQFTNWcX1C78ZxmAecmI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chuck Lever <cel@kernel.org>,
-	Tim Menninger <tmenninger@everpuredata.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Debarghya Kundu <debarghyak@google.com>,
+	Pin-yen Lin <treapking@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 044/555] xprtrdma: serialize unmap_sync with xprt_disconnect
-Date: Fri,  4 Dec 2026 19:01:27 +0900
-Message-ID: <20261204100607.715475038@linuxfoundation.org>
+Subject: [PATCH 6.12 045/555] gve: Fix race between stats query and queue reconfig
+Date: Fri,  4 Dec 2026 19:01:28 +0900
+Message-ID: <20261204100607.778574631@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,337 +70,203 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tim Menninger <tmenninger@everpuredata.com>
+From: Pin-yen Lin <treapking@google.com>
 
-[ Upstream commit 1fa415883c37b02ff17acdd7977ed591d3d389ee ]
+[ Upstream commit 7de69da15088ac2add08eb2b5f5c0a79fd461c1e ]
 
-frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits
-for the matching CQE. This can race with rpcrdma_xprt_disconnect():
+Fix a concurrency bug where network statistics queries race with queue
+reconfiguration or interface teardown, causing a Use-After-Free (UAF) or
+NULL pointer dereference.
 
-    1. frwr_unmap_sync() samples r_xprt->rx_ep
-    2. rpcrdma_xprt_disconnect() drains the QP
-    3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain
-    4. No CQE arrives, so wait_for_completion() blocks indefinitely
+Currently, statistics queries access priv->tx and priv->rx without
+locking. When an interface is brought down or reconfigured,
+gve_queues_mem_remove() frees these arrays. A concurrent stats query
+can dereference freed queue structures and crash the kernel.
 
-The hung task appears in the rpciod workqueue:
+This issue was discovered and actually triggered by the
+drivers/net/stats.py selftest. When an interface was brought down,
+querying per-queue statistics via Netlink caused a kernel NULL pointer
+dereference in gve_get_rx_queue_stats():
 
-Workqueue: rpciod rpc_async_schedule [sunrpc]
-    wait_for_completion()
-    frwr_unmap_sync()
-    xprt_rdma_free()
-    xprt_release()
+  BUG: kernel NULL pointer dereference, address: 00000000000000a0
+  RIP: 0010:gve_get_rx_queue_stats+0x17/0x50 [gve]
+  Call Trace:
+   <TASK>
+   netdev_stat_queue_sum+0x11c/0x250
+   netdev_nl_stats_by_netdev+0x21b/0x2d0
+   netdev_nl_qstats_get_dumpit+0xd2/0x220
+   genl_dumpit+0x32/0x90
+   netlink_dump+0x1d2/0x450
+   __netlink_dump_start+0x1db/0x2a0
+   genl_family_rcv_msg_dumpit+0x9b/0x100
+   ...
 
-Serialize synchronous MR invalidation against QP teardown with
-rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds
-and submits the LOCAL_INV chain. Disconnect holds the write side across
-QP drain and resource teardown. Drop the read side before waiting so
-disconnect can drain the submitted Work Requests and deliver their CQEs.
+The per-queue stats callbacks run under the netdev instance lock, so
+this NULL dereference is not a race; it happens on any query while the
+interface is down.
 
-Disconnect can reset a request while frwr_unmap_sync() waits for the
-read side. Recheck rl_registered after acquiring the rwsem and return
-without posting if the request has already been reset.
+Additionally, concurrent stats queries during queue reconfiguration can
+race with gve_queues_mem_remove(), causing a Use-After-Free.
+This affects gve_get_stats(), which does not hold the instance lock.
+gve_handle_report_stats() also runs without it; it is stopped before
+queue teardown, but can still read priv->rx[idx] while the single-queue
+restart path rewrites it.
 
-Move the synchronous invalidation completion from the final MR to the
-request, whose lifetime covers xprt_rdma_free(). This allows disconnect
-to destroy MRs after draining the QP while frwr_unmap_sync() is still
-waiting. On a post failure, call rpcrdma_force_disconnect() before
-dropping the read side so the endpoint is not dereferenced after
-disconnect can run.
+Fix this by introducing stats_lock to serialize stats queries against
+queue teardown. In gve_queues_mem_remove(), queue pointers are set to
+NULL under stats_lock before freeing. Stats readers acquire the lock
+and verify pointers are non-NULL before reading counters.
+The per-queue stats callbacks already run under the instance lock, but
+take stats_lock as well for consistency.
+The single-queue restart path also rewrites priv->rx[idx] in place, so
+gve_rx_queue_stop() and gve_rx_queue_start() do those writes under
+stats_lock as well.
 
-frwr_unmap_async() runs inline from Receive completion processing.
-rpcrdma_xprt_drain() drains the Receive Queue before the Send Queue, so
-asynchronous LOCAL_INV Work Requests are submitted before Send Queue
-drain. frwr_unmap_sync(), however, runs from xprt_rdma_free() after the
-transport send lock has been released, so it is not ordered against
-disconnect.
+This change was tested using the DQO RDA queue format.
 
-Tested on v7.4-rc1 under pNFS load with repeated data server restarts
-to provoke rapid QP disconnect/reconnect cycling. Without the fix, a
-hung task in frwr_unmap_sync() reproduced twice in six attempts. With
-the fix, no hang occurred across 200 cycles.
-
-Also observed on v6.8 and v6.18.34.
-
-Fixes: e28ce90083f0 ("xprtrdma: kmalloc rpcrdma_ep separate from rpcrdma_xprt")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:opus-4-7
-Reviewed-by: Chuck Lever <cel@kernel.org>
-Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Fixes: f5cedc84a30d ("gve: Add transmit and receive support")
+Fixes: 2e5e0932dff5 ("gve: add support for basic queue stats")
+Co-developed-by: Debarghya Kundu <debarghyak@google.com>
+Signed-off-by: Debarghya Kundu <debarghyak@google.com>
+Signed-off-by: Pin-yen Lin <treapking@google.com>
+Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Link: https://patch.msgid.link/20261109182036.2910559-2-hramamurthy@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Dropped the two per-queue stats callback hunks since that code doesn't exist in this tree, and adjusted context plus the lock span in gve_queues_start() to match the older code. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sunrpc/xprtrdma/frwr_ops.c  | 89 ++++++++++++++++++++-------------
- net/sunrpc/xprtrdma/transport.c |  2 +
- net/sunrpc/xprtrdma/verbs.c     | 16 ++++--
- net/sunrpc/xprtrdma/xprt_rdma.h | 10 +++-
- 4 files changed, 78 insertions(+), 39 deletions(-)
+ drivers/net/ethernet/google/gve/gve.h      |  5 +++++
+ drivers/net/ethernet/google/gve/gve_main.c | 22 ++++++++++++++++++++--
+ 2 files changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/net/sunrpc/xprtrdma/frwr_ops.c b/net/sunrpc/xprtrdma/frwr_ops.c
-index a82eefe5e6b58..90107c4e8317a 100644
---- a/net/sunrpc/xprtrdma/frwr_ops.c
-+++ b/net/sunrpc/xprtrdma/frwr_ops.c
-@@ -27,13 +27,17 @@
- 
- /* Transport recovery
-  *
-- * frwr_map and frwr_unmap_* cannot run at the same time the transport
-- * connect worker is running. The connect worker holds the transport
-- * send lock, just as ->send_request does. This prevents frwr_map and
-- * the connect worker from running concurrently. When a connection is
-- * closed, the Receive completion queue is drained before the allowing
-- * the connect worker to get control. This prevents frwr_unmap and the
-- * connect worker from running concurrently.
-+ * frwr_map() is serialized with the connect worker by the transport
-+ * send lock.
-+ *
-+ * frwr_unmap_async() runs from Receive completion processing.
-+ * rpcrdma_xprt_drain() drains the Receive Queue before the Send Queue,
-+ * so asynchronous LOCAL_INV Work Requests are submitted before Send
-+ * Queue drain.
-+ *
-+ * frwr_unmap_sync() runs after the transport send lock is released.
-+ * rx_unmap_rwsem orders its LOCAL_INV submission before disconnect
-+ * drains the QP.
-  *
-  * When the underlying transport disconnects, MRs that are in flight
-  * are flushed and are likely unusable. Thus all MRs are destroyed.
-@@ -139,7 +143,6 @@ int frwr_mr_init(struct rpcrdma_xprt *r_xprt, struct rpcrdma_mr *mr)
- 	mr->mr_ibmr = frmr;
- 	mr->mr_device = NULL;
- 	INIT_LIST_HEAD(&mr->mr_list);
--	init_completion(&mr->mr_linv_done);
- 	frwr_cid_init(ep, mr);
- 
- 	sg_init_table(sg, depth);
-@@ -468,40 +471,60 @@ static void frwr_wc_localinv(struct ib_cq *cq, struct ib_wc *wc)
-  * @cq: completion queue
-  * @wc: WCE for a completed LocalInv WR
-  *
-- * Awaken anyone waiting for an MR to finish being fenced.
-+ * Wake frwr_unmap_sync() after the final LOCAL_INV completion.
-  */
- static void frwr_wc_localinv_wake(struct ib_cq *cq, struct ib_wc *wc)
- {
- 	struct ib_cqe *cqe = wc->wr_cqe;
- 	struct rpcrdma_mr *mr = container_of(cqe, struct rpcrdma_mr, mr_cqe);
-+	struct rpcrdma_req *req = mr->mr_req;
- 
- 	/* WARNING: Only wr_cqe and status are reliable at this point */
- 	trace_xprtrdma_wc_li_wake(wc, &mr->mr_cid);
- 	frwr_mr_done(wc, mr);
--	complete(&mr->mr_linv_done);
-+	complete(&req->rl_linv_done);
- 
- 	rpcrdma_flush_disconnect(cq->cq_context, wc);
- }
- 
- /**
-- * frwr_unmap_sync - invalidate memory regions that were registered for @req
-+ * frwr_unmap_sync - synchronously invalidate MRs registered for @req
-  * @r_xprt: controlling transport instance
-- * @req: rpcrdma_req with a non-empty list of MRs to process
-+ * @req: request whose registered MRs are to be invalidated
-  *
-- * Sleeps until it is safe for the host CPU to access the previously mapped
-- * memory regions. This guarantees that registered MRs are properly fenced
-- * from the server before the RPC consumer accesses the data in them. It
-- * also ensures proper Send flow control: waking the next RPC waits until
-- * this RPC has relinquished all its Send Queue entries.
-+ * If @req still owns registered MRs after synchronizing with transport
-+ * disconnect, post a chain of LOCAL_INV Work Requests and wait for the
-+ * final completion. On successful completion, this fences the mapped
-+ * regions from remote access and preserves Send Queue flow control.
-+ *
-+ * A concurrent disconnect can reset @req while this function waits for
-+ * the read side. In that case the MRs have already been released and no
-+ * LOCAL_INV Work Requests are posted.
-+ *
-+ * Context: Process context. Takes and releases
-+ *	    @r_xprt->rx_unmap_rwsem for read. May sleep.
-  */
- void frwr_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
- {
- 	struct ib_send_wr *first, **prev, *last;
--	struct rpcrdma_ep *ep = r_xprt->rx_ep;
- 	const struct ib_send_wr *bad_wr;
-+	struct rpcrdma_ep *ep;
- 	struct rpcrdma_mr *mr;
- 	int rc;
- 
-+	/* serialize against rpcrdma_xprt_disconnect() */
-+	down_read(&r_xprt->rx_unmap_rwsem);
-+
-+	/*
-+	 * Disconnect can reset this request while we wait for the read side.
-+	 * Recheck rl_registered in case rx_ep now refers to a new connection.
+diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
+index e19d722e8e9a1..3e768c64a5776 100644
+--- a/drivers/net/ethernet/google/gve/gve.h
++++ b/drivers/net/ethernet/google/gve/gve.h
+@@ -802,6 +802,11 @@ struct gve_priv {
+ 	struct workqueue_struct *gve_wq;
+ 	struct work_struct service_task;
+ 	struct work_struct stats_report_task;
++	/* Protects the priv->tx/priv->rx arrays, the in-place rewrite of
++	 * priv->rx[idx] and the queue counts against stats readers that do
++	 * not hold the netdev instance lock.
 +	 */
-+	ep = r_xprt->rx_ep;
-+	if (!ep || list_empty(&req->rl_registered)) {
-+		up_read(&r_xprt->rx_unmap_rwsem);
-+		return;
-+	}
-+
- 	/* ORDER: Invalidate all of the MRs first
- 	 *
- 	 * Chain the LOCAL_INV Work Requests and post them with
-@@ -528,37 +551,35 @@ void frwr_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
- 		prev = &last->next;
- 	} while ((mr = rpcrdma_mr_pop(&req->rl_registered)));
++	spinlock_t stats_lock;
+ 	unsigned long service_task_flags;
+ 	unsigned long state_flags;
  
--	mr = container_of(last, struct rpcrdma_mr, mr_invwr);
--
- 	/* Strong send queue ordering guarantees that when the
- 	 * last WR in the chain completes, all WRs in the chain
- 	 * are complete.
- 	 */
- 	last->wr_cqe->done = frwr_wc_localinv_wake;
--	reinit_completion(&mr->mr_linv_done);
-+	reinit_completion(&req->rl_linv_done);
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index 974b493d712d2..a620dc6bc52ef 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -112,6 +112,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
+ 	int num_tx_queues;
+ 	int ring;
  
--	/* Transport disconnect drains the receive CQ before it
--	 * replaces the QP. The RPC reply handler won't call us
--	 * unless re_id->qp is a valid pointer.
-+	/*
-+	 * The read side prevents disconnect from draining this QP until the
-+	 * LOCAL_INV chain has been submitted.
- 	 */
- 	bad_wr = NULL;
- 	rc = ib_post_send(ep->re_id->qp, first, &bad_wr);
-+	if (rc) {
-+		/* On error, the MRs get destroyed once the QP has drained. */
-+		trace_xprtrdma_post_linv_err(req, rc);
-+
-+		/* Force a connection loss to ensure complete recovery.
-+		 */
-+		rpcrdma_force_disconnect(ep);
-+	}
-+	up_read(&r_xprt->rx_unmap_rwsem);
- 
- 	/* The final LOCAL_INV WR in the chain is supposed to
- 	 * do the wake. If it was never posted, the wake will
- 	 * not happen, so don't wait in that case.
- 	 */
- 	if (bad_wr != first)
--		wait_for_completion(&mr->mr_linv_done);
--	if (!rc)
--		return;
--
--	/* On error, the MRs get destroyed once the QP has drained. */
--	trace_xprtrdma_post_linv_err(req, rc);
--
--	/* Force a connection loss to ensure complete recovery.
--	 */
--	rpcrdma_force_disconnect(ep);
-+		wait_for_completion(&req->rl_linv_done);
++	spin_lock_bh(&priv->stats_lock);
+ 	num_tx_queues = gve_num_tx_queues(priv);
+ 	if (priv->rx) {
+ 		for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
+@@ -139,6 +140,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
+ 			s->tx_bytes += bytes;
+ 		}
+ 	}
++	spin_unlock_bh(&priv->stats_lock);
  }
  
- /**
-diff --git a/net/sunrpc/xprtrdma/transport.c b/net/sunrpc/xprtrdma/transport.c
-index 5ff8e5126a6c2..308fd79e09df3 100644
---- a/net/sunrpc/xprtrdma/transport.c
-+++ b/net/sunrpc/xprtrdma/transport.c
-@@ -364,6 +364,8 @@ xprt_setup_rdma(struct xprt_create *args)
- 	INIT_DELAYED_WORK(&new_xprt->rx_connect_worker,
- 			  xprt_rdma_connect_worker);
+ static int gve_alloc_flow_rule_caches(struct gve_priv *priv)
+@@ -1345,9 +1347,13 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
+ 	struct gve_rx_alloc_rings_cfg rx_alloc_cfg = {0};
  
-+	init_rwsem(&new_xprt->rx_unmap_rwsem);
+ 	gve_get_curr_alloc_cfgs(priv, &tx_alloc_cfg, &rx_alloc_cfg);
+-	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
 +
- 	xprt->max_payload = RPCRDMA_MAX_DATA_SEGS << PAGE_SHIFT;
- 
- 	return xprt;
-diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
-index 111c415f1aeda..3c44c2c28c4f3 100644
---- a/net/sunrpc/xprtrdma/verbs.c
-+++ b/net/sunrpc/xprtrdma/verbs.c
-@@ -572,20 +572,24 @@ int rpcrdma_xprt_connect(struct rpcrdma_xprt *r_xprt)
-  * rpcrdma_xprt_disconnect - Disconnect underlying transport
-  * @r_xprt: controlling transport instance
-  *
-- * Caller serializes. Either the transport send lock is held,
-- * or we're being called to destroy the transport.
-+ * Context: Caller serializes. Either the transport send lock is held,
-+ *	    or the transport is being destroyed. Takes and releases
-+ *	    @r_xprt->rx_unmap_rwsem for write. May sleep.
-  *
-  * On return, @r_xprt is completely divested of all hardware
-  * resources and prepared for the next ->connect operation.
-  */
- void rpcrdma_xprt_disconnect(struct rpcrdma_xprt *r_xprt)
- {
--	struct rpcrdma_ep *ep = r_xprt->rx_ep;
-+	struct rpcrdma_ep *ep;
- 	struct rdma_cm_id *id;
- 	int rc;
- 
-+	down_write(&r_xprt->rx_unmap_rwsem);
++	spin_lock_bh(&priv->stats_lock);
+ 	priv->tx = NULL;
+ 	priv->rx = NULL;
++	spin_unlock_bh(&priv->stats_lock);
 +
-+	ep = r_xprt->rx_ep;
- 	if (!ep)
--		return;
-+		goto out_unlock;
- 
- 	/* Prevent teardown-generated events from requesting another close. */
- 	atomic_xchg(&ep->re_force_disconnect, 1);
-@@ -604,6 +608,9 @@ void rpcrdma_xprt_disconnect(struct rpcrdma_xprt *r_xprt)
- 		rdma_destroy_id(id);
- 
- 	r_xprt->rx_ep = NULL;
-+
-+out_unlock:
-+	up_write(&r_xprt->rx_unmap_rwsem);
++	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
  }
  
- /* Fixed-size circular FIFO queue. This implementation is wait-free and
-@@ -912,6 +919,7 @@ struct rpcrdma_req *rpcrdma_req_create(struct rpcrdma_xprt *r_xprt,
+ /* The passed-in queue memory is stored into priv and the queues are made live.
+@@ -1361,6 +1367,7 @@ static int gve_queues_start(struct gve_priv *priv,
+ 	int err;
  
- 	INIT_LIST_HEAD(&req->rl_free_mrs);
- 	INIT_LIST_HEAD(&req->rl_registered);
-+	init_completion(&req->rl_linv_done);
- 	spin_lock(&buffer->rb_lock);
- 	list_add(&req->rl_all, &buffer->rb_allreqs);
- 	spin_unlock(&buffer->rb_lock);
-diff --git a/net/sunrpc/xprtrdma/xprt_rdma.h b/net/sunrpc/xprtrdma/xprt_rdma.h
-index ae14f6a526e6e..d8e02a06771f4 100644
---- a/net/sunrpc/xprtrdma/xprt_rdma.h
-+++ b/net/sunrpc/xprtrdma/xprt_rdma.h
-@@ -46,6 +46,7 @@
- #include <linux/spinlock.h> 		/* spinlock_t, etc */
- #include <linux/atomic.h>		/* atomic_t, etc */
- #include <linux/kref.h>			/* struct kref */
-+#include <linux/rwsem.h>		/* struct rw_semaphore */
- #include <linux/workqueue.h>		/* struct work_struct */
- #include <linux/llist.h>
+ 	/* Record new resources into priv */
++	spin_lock_bh(&priv->stats_lock);
+ 	priv->tx = tx_alloc_cfg->tx;
+ 	priv->rx = rx_alloc_cfg->rx;
  
-@@ -248,7 +249,6 @@ struct rpcrdma_mr {
- 	int			mr_nents;
- 	enum dma_data_direction	mr_dir;
- 	struct ib_cqe		mr_cqe;
--	struct completion	mr_linv_done;
- 	union {
- 		struct ib_reg_wr	mr_regwr;
- 		struct ib_send_wr	mr_invwr;
-@@ -331,6 +331,7 @@ struct rpcrdma_req {
- 	struct list_head	rl_free_mrs;
- 	struct list_head	rl_registered;
- 	struct rpcrdma_mr_seg	rl_segments[RPCRDMA_MAX_SEGS];
-+	struct completion	rl_linv_done;
- };
+@@ -1375,9 +1382,11 @@ static int gve_queues_start(struct gve_priv *priv,
+ 	else
+ 		priv->num_xdp_queues = 0;
  
- static inline struct rpcrdma_req *
-@@ -432,6 +433,13 @@ struct rpcrdma_xprt {
- 	struct delayed_work	rx_connect_worker;
- 	struct rpc_timeout	rx_timeout;
- 	struct rpcrdma_stats	rx_stats;
++	gve_init_sync_stats(priv);
++	spin_unlock_bh(&priv->stats_lock);
 +
-+	/*
-+	 * Orders frwr_unmap_sync()'s LOCAL_INV submission ahead of the
-+	 * QP drain. Disconnect holds the write side across the drain
-+	 * and resource teardown.
-+	 */
-+	struct rw_semaphore	rx_unmap_rwsem;
- };
+ 	gve_tx_start_rings(priv, 0, tx_alloc_cfg->num_rings);
+ 	gve_rx_start_rings(priv, rx_alloc_cfg->qcfg->num_queues);
+-	gve_init_sync_stats(priv);
  
- #define rpcx_to_rdmax(x) container_of(x, struct rpcrdma_xprt, rx_xprt)
+ 	err = netif_set_real_num_tx_queues(dev, priv->tx_cfg.num_queues);
+ 	if (err)
+@@ -2155,6 +2164,7 @@ void gve_handle_report_stats(struct gve_priv *priv)
+ 	if (!gve_get_report_stats(priv))
+ 		return;
+ 
++	spin_lock_bh(&priv->stats_lock);
+ 	be64_add_cpu(&priv->stats_report->written_count, 1);
+ 	/* tx stats */
+ 	if (priv->tx) {
+@@ -2219,6 +2229,7 @@ void gve_handle_report_stats(struct gve_priv *priv)
+ 			};
+ 		}
+ 	}
++	spin_unlock_bh(&priv->stats_lock);
+ }
+ 
+ /* Handle NIC status register changes, reset requests and report stats */
+@@ -2468,8 +2479,10 @@ static int gve_rx_queue_stop(struct net_device *dev, void *per_q_mem, int idx)
+ 	gve_turnup_and_check_status(priv);
+ 
+ 	gve_per_q_mem = (struct gve_rx_ring *)per_q_mem;
++	spin_lock_bh(&priv->stats_lock);
+ 	*gve_per_q_mem = priv->rx[idx];
+ 	memset(&priv->rx[idx], 0, sizeof(priv->rx[idx]));
++	spin_unlock_bh(&priv->stats_lock);
+ 	return 0;
+ }
+ 
+@@ -2520,7 +2533,9 @@ static int gve_rx_queue_start(struct net_device *dev, void *per_q_mem, int idx)
+ 		return -EAGAIN;
+ 
+ 	gve_per_q_mem = (struct gve_rx_ring *)per_q_mem;
++	spin_lock_bh(&priv->stats_lock);
+ 	priv->rx[idx] = *gve_per_q_mem;
++	spin_unlock_bh(&priv->stats_lock);
+ 
+ 	/* Single-queue creation requires quiescence on all queues */
+ 	gve_turndown(priv);
+@@ -2556,7 +2571,9 @@ static int gve_rx_queue_start(struct net_device *dev, void *per_q_mem, int idx)
+ 	 * which needs the rtnl lock, will not run till this func returns and
+ 	 * its caller gives up the lock.
+ 	 */
++	spin_lock_bh(&priv->stats_lock);
+ 	memset(&priv->rx[idx], 0, sizeof(priv->rx[idx]));
++	spin_unlock_bh(&priv->stats_lock);
+ 	return err;
+ }
+ 
+@@ -2663,6 +2680,7 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	}
+ 	INIT_WORK(&priv->service_task, gve_service_task);
+ 	INIT_WORK(&priv->stats_report_task, gve_stats_report_task);
++	spin_lock_init(&priv->stats_lock);
+ 	priv->tx_cfg.max_queues = max_tx_queues;
+ 	priv->rx_cfg.max_queues = max_rx_queues;
+ 
 -- 
 2.53.0
 
