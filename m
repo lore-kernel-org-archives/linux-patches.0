@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386900;
-	b=zApFS1Q6YLHshC82muoLjOXL/AWNnxlKkVkQIj3tP6pLp7hVpado0/5GgBWP/CSPVEj4
-	 7vHoDNI2iotfHCt4/EfslZRUsLZRBNhXyBgqNczyG0C1GmkEph9wqqVMsUv1faA9D1gBR
-	 3OiKDBG8HAS4z0E8frQ4Udu/3Zd/+cwPyv4TU4i9xYZ+gv3YlkPzyeVZz+eC2tDLIMCwH
-	 b0Vz7fY87rz4IPe82EF6LENaRkDQEQbrOQ3B4dnxnjz2fU1eTcmgWny7eKO7C+fhGdqS8
-	 Fp07N9jk9AP4TJgymwC8R5NqkiA7qGt9RJuQMh7hnjiNi43raU3JLaSqKKzBzZuAkZQ==
+	t=1796386903;
+	b=IzOLJtYcVb798/lbb/ymoP+w2X1rbfIdl9BH4h9ICslMe/3OMwqd0k+BF6xSBuZJFxEx
+	 ryrOuai6VlGm7qMRtcDa3heXL3vkzJlmE195D+/rmeCRCpe12IX5HuIklvhBeS2+5cgOM
+	 NFA0wV9UBF00VcdDjKXTpPMjJp85LfEcSvor9Iyk50NrVcPLiBY1JVKh0ZFE7nawewCh+
+	 Ic69X9PPVFoMDjxzFXwrwEFHoO5yN1S4WHPAUlIVgYTYvhWK0qKsgKXEym56N5ZI7bQNE
+	 Af4L3Io4njK11qEYBGJazNlHE7U41/CPek/oPpZMJTaK05llUsdU5bRciizwB0j9rTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386903;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RwjTsQfdYJDR4/+KSULo0WhhEQgXH8OEnTpMp+dsTV0=;
-	b=kQQWiB81wXw9NPnO1p7ifO5aMgRuuwHVnImxRHp4vsJv3FEqrfTT6PbSwrxiSMFxA829
-	 OA+cbz5uOVGDYxtUPstERlGbieROqTnlBLoJ6ENSeUm+lIJKmDcB4fupubD1YE1uMCsi8
-	 7uT4ievYtSnd3DMOKgtfFkvUMCu0Lg/G9cQ+GC8RkGuzEWRfpojDNCouiCqG2kfzSXixU
-	 DsAtYPXxZdUKmhUS8aZbz98CrAUQ5LVEzTxCiBuCL7X/8Iugk9G+m4G19YOGUw9Cd6lvx
-	 RcK/xJkviuQow4XlrrYkLBCyTiVnJqhfKiEWluHFPzRSOe92ATaltw9Nt0cQbNMxkQA==
+	bh=GO+NpuhGGvuB0Kyl1UrKLx5WGsDbQDSBXP+pkuMaZig=;
+	b=UHzIVpY7Z8Dhya2hfXGpSLjUGGWsOJs54n/3YN+pROesD7sppc5BYUvEXiwgrGReQndj
+	 L1ntnA4WN8uIdXiZP6mrJbywmVMZTxAiIyUdLmH0GveY+tN9WsFxFK9/hnNcGyuELXANM
+	 op20KDplHQaQYkD+1e2rr4KGOS+BWD4PcbtUSg+tLh1yejx80TG+dheAoXSwcgu3s5/n1
+	 DV3uHv3ThODHOl+aW1iCKrkybFhPjoUW7+RXMGarQXNEvSaDuCyV4sJmm1CzhXRuUE+fn
+	 gIC7lByh8OtIPKUv7ovzhtfTZ+PwcwJdmyWIuKQ9rNoErz1DuYd7orDM6DgpBZP18Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o7FLwNUo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B9iOhyl+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1AA606A322;
-	Fri,  4 Dec 2026 12:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0826606A322;
+	Fri,  4 Dec 2026 12:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o7FLwNUo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F8C1F00897;
-	Fri,  4 Dec 2026 12:21:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B9iOhyl+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A991F00897;
+	Fri,  4 Dec 2026 12:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386900;
-	bh=RwjTsQfdYJDR4/+KSULo0WhhEQgXH8OEnTpMp+dsTV0=;
+	s=korg; t=1796386902;
+	bh=GO+NpuhGGvuB0Kyl1UrKLx5WGsDbQDSBXP+pkuMaZig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o7FLwNUov/n84ElF29ACX1wT5Pr+nn5LlroJEq/3WfmHzzIdtOEh+fnjwLiWKRzix
-	 0or3iYfnsNJdgRn9XDVAduki8kdC0TwoZcN1ZvOBcEjrV0zVaxkdI1/9+LyMTsT2sW
-	 yoH5LiXUfo7cftsPdwMELLkZyFw+QQgHP7nt3LNQ=
+	b=B9iOhyl+7gGibe+SiMKr6yZDwgZwFw6ksZq5yocRQuzrGKVkx7nVweiOlLvBoWeEB
+	 nqcLmj9CQ1L96yazVbwfCDNRuLSaToYb9s1uBgCLTEr8L5KkeQDBGnd4RgsTgSEAeN
+	 ezI7Qph3n5bYDn+f5EVdYWkfb4ljF9/z0bBqdD1g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.6 1119/1167] scsi: target: Fix NULL pointer dereference in core_alua_do_port_transition()
-Date: Fri,  4 Dec 2026 19:09:06 +0900
-Message-ID: <20261204100731.334229676@linuxfoundation.org>
+Subject: [PATCH 6.6 1120/1167] scsi: target: Fix NULL pointer dereference in target_dev_alua_lu_gp_store()
+Date: Fri,  4 Dec 2026 19:09:07 +0900
+Message-ID: <20261204100731.363426781@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,48 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit c0bb6614132c64205a3c40c32dc1494c1bfeffe1 upstream.
+commit fe5988e8708e1d42cb844bd9ac8f0a51388061fc upstream.
 
-core_alua_do_port_transition() assumes that the device has an ALUA LU group
-member and that the member is associated with an LU group. Neither is
-guaranteed: internal-use HBAs never allocate dev_alua_lu_gp_mem, and the
-association with an LU group is dropped when "NULL" is written to the
-device's alua_lu_gp attribute.
+Writing "NULL" to the alua_lu_gp attribute clears the ALUA LU group
+association of a device. The attribute can be written again after the
+association has already been cleared. In that case lu_gp_mem->lu_gp and
+lu_gp_new are both NULL, but the code still calls
+__core_alua_attach_lu_gp_mem(), which dereferences the NULL lu_gp pointer:
 
-The configfs path can reach the second case. After clearing the LU group
-association, writing the implicit ALUA access state of a target port group
-calls core_alua_do_port_transition(), which dereferences the NULL lu_gp in
-atomic_inc(&lu_gp->lu_gp_ref_cnt).
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  ...
+  __core_alua_attach_lu_gp_mem
+  target_dev_alua_lu_gp_store
 
-Return -ENODEV when the device has no LU group association instead.
+Clearing an already cleared association is a no-op, so return early when
+there is no association left to clear.
 
 Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261026195133237y2UxJLoV1FK6aD1zrFbIU@zte.com.cn
+Link: https://patch.msgid.link/20261026194955694FnXGoQ352dstLk5HPBqCG@zte.com.cn
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/target_core_alua.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/target/target_core_configfs.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/drivers/target/target_core_alua.c
-+++ b/drivers/target/target_core_alua.c
-@@ -1073,8 +1073,15 @@ int core_alua_do_port_transition(
- 		return -EINVAL;
+--- a/drivers/target/target_core_configfs.c
++++ b/drivers/target/target_core_configfs.c
+@@ -2424,6 +2424,14 @@ static ssize_t target_dev_alua_lu_gp_sto
  
- 	local_lu_gp_mem = l_dev->dev_alua_lu_gp_mem;
-+	if (!local_lu_gp_mem)
-+		return -ENODEV;
-+
- 	spin_lock(&local_lu_gp_mem->lu_gp_mem_lock);
- 	lu_gp = local_lu_gp_mem->lu_gp;
-+	if (!lu_gp) {
-+		spin_unlock(&local_lu_gp_mem->lu_gp_mem_lock);
-+		return -ENODEV;
+ 	spin_lock(&lu_gp_mem->lu_gp_mem_lock);
+ 	lu_gp = lu_gp_mem->lu_gp;
++	if (!lu_gp && !lu_gp_new) {
++		/*
++		 * The LU group association has already been cleared, so
++		 * there is nothing left to do.
++		 */
++		spin_unlock(&lu_gp_mem->lu_gp_mem_lock);
++		return count;
 +	}
- 	atomic_inc(&lu_gp->lu_gp_ref_cnt);
- 	spin_unlock(&local_lu_gp_mem->lu_gp_mem_lock);
- 	/*
+ 	if (lu_gp) {
+ 		/*
+ 		 * Clearing an existing lu_gp association, and replacing
 
 
