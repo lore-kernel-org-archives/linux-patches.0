@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381511;
-	b=0VnW9x5fP0610AP1EQQn5GfCS0mdp8IOQDCL0/ZKE/dF9o9evsd0Xi1rxBkpkLjw0xi9
-	 3BFxFZLP0FX0WjNkmZ1Be3d8eHNSDiwK5BY/5aG4FoTQf/osHSrDISnyVsNftQ/EXIWeq
-	 AusNovY3ukR9p7hO9/vP21QB0ry5PX0QU1CUeHnLSBPc2GoVtLJ58rZFyTnjGZ57RT1i6
-	 +IR8ghH2ypoIfbocIZtJ7HbGiqaiBjx9qtDfq9fdrnlyQcSt8Am3HGARkfIH8SWdIrDXB
-	 uAXiYGGDuNYVnEhsmVRsSj990BxD4ePHSZTx9DKVYprWBJylcuFZwKCqy3MzeDlBXgw==
+	t=1796381514;
+	b=gewspnDAtIYkJj+nphajk9kc9CVb/tZlrCm/wQgsLtCGn0FNslyz+exDQTtlbbkRa3/W
+	 AzNphLEutuZtzIcZMNHnWG/4BL9Qi+8ftOLuzXal8cJyp5hIxsLhtyT+gVVISCerKCfrg
+	 2tFy4iQzheVtRy622FuIsE0W110bfg5yMBoFwKsPMNCJvLjM88qh3Lv+iQ5t7Tr6hoaZD
+	 LoX5DxC5amsfvu0dhEXzO112J6IGO263iU84VBHuzxTjXRleJvNrAKHTZIkBum/TuQgqg
+	 9LdMqiCJj8bAz2Nd9cCZGrZw8Tgw5DSMhNmOxPh17hIgKmBN/RGyUHMPrbNLzXrH8gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381514;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+OQbWna8YJN6cu3rv72gx4FdUYslzAfM0jM4TxXFtTg=;
-	b=p4XDvGss552p2+MrxO31Yzj11GdBToPAXZ5rfK7957H9PUlisnQdY/7jvaiRTMfu8VDp
-	 GlU0hX8ab1wRRFYhzvzLUDZ37CmC2d2hWeF+7A0KE/uME3JGqZKWIYxnEdFwRntWrNnfK
-	 T3YsuQOJ86XQfijXB8AdA/a9Et9z2AfA1sUt7havhTMOp3vFUQsttAPVhbUWSsHbUZBWE
-	 uuw4Qbbm9mqc5rsqBY8/4RaVBbGFEmeaPdghcsW5iC/dbodq5UVIuz5OdDTwQGMQhLa3r
-	 q2aHamrlUoxf0FkTnw4zl+kRvAyRDhECQkATDM5XUAKoFKpgyW+6QnycPnbjQaXErtw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+w3BKk6MdQR5q47DO7bGXCB8hWRt2fhuEZK4KB3YqxM=;
+	b=g2YE3h5omHH15FcTmZ7YX6hj4AF5HSwtxTey5twfb6TWIk6pWx7dXDT6BywHK1ruvilJ
+	 phHzivVvdaCKPJWveW/smfWkjobXVPyx2lW5pJulvlJMF9kJKzgWH5NNbfuYdwxLsviZ2
+	 IH91BAcLdT9aiCZl1ZaGjEf9bobsO8ONHynjByDsQwjwTIg+mpKo6UFe+z39IdV7z2NfM
+	 AQB9a6Bx3qqq44R42DxxSrq771vZw6VfVlpOQYeR2N7h2x5CjXTp/muKta1BNnYrUrFr6
+	 LizNZ7HRdAMTG5rhaPZdAZqSBlafs1qQp7VmwsocKwGsau3+YQvZSGsWRG1bP3vu9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mNqpgDHh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mq2M9J/T";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944D0606A684;
-	Fri,  4 Dec 2026 10:51:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9F7606A683;
+	Fri,  4 Dec 2026 10:51:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mNqpgDHh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DC441F00935;
-	Fri,  4 Dec 2026 10:51:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mq2M9J/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520BC1F000C2;
+	Fri,  4 Dec 2026 10:51:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381511;
-	bh=+OQbWna8YJN6cu3rv72gx4FdUYslzAfM0jM4TxXFtTg=;
+	s=korg; t=1796381513;
+	bh=+w3BKk6MdQR5q47DO7bGXCB8hWRt2fhuEZK4KB3YqxM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mNqpgDHh/g56U9Tc/V1Ncc4mfNQwVDkkL1vqBcX9XmNToFtBbnPnGyGPgv++7uHOB
-	 LUbt5JUWlhMT2TosW3IFtZ8+6E8Ms3CkGGYt/v4W1cGkDbf5CxCpQHXkbSW6DGF3Xw
-	 tVTJTCFKsVa95h/oWlhnU3tG61kN/bvhWOQ1V6to=
+	b=mq2M9J/TXu/k76zs9f5ubYLzAq3i7PD308VQ69zzXgSi1RGHJSsES4dJYVHxBBmYj
+	 SHpWehOAWmQlJnlYoqFe1YsQM1mvxrV3pwDHSldFoyaM4v7uaIDEZKGEWQIXCSohC9
+	 iJowvCntsAcsHBOPRxHtRswoUHS3tkbTabidE8Sg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dwi Siswanto <me@dw1.io>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 735/742] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
-Date: Fri,  4 Dec 2026 19:09:59 +0900
-Message-ID: <20261204100654.626727763@linuxfoundation.org>
+Subject: [PATCH 7.3 736/742] ipvs: fix problems during connection deletion
+Date: Fri,  4 Dec 2026 19:10:00 +0900
+Message-ID: <20261204100654.656234387@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,97 +62,319 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Günther Noack <gnoack3000@gmail.com>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291 ]
+[ Upstream commit 5ae07c10854f7ac38da02e8313a59dfcfeb44a61 ]
 
-In landlock_get_fs_access_mask(), only add the
-LANDLOCK_ACCESS_FS_REFER right if any filesystem access rights are
-handled at all.  This prevents us from accidentally treating
-non-filesystem layers as if they handled LANDLOCK_ACCESS_FS_REFER.
+Sashiko reports for problem when deleting connections.
 
-landlock_get_fs_access_mask() is used when initializing the layer
-masks for doing access right checks, so this bug meant that we
-unintentionally denied "refer" (e.g., link, rename) operations in
-layered cases, where the same operation would have been accepted if
-only either one of the two layers had been enforced.  If the rulesets
-individually allow an operation, the composition of these rulesets
-should also allow it.
+If connection timer expires, its callback can not be
+concurrently running but if connection is deleted
+the callback can be running on another CPU even
+after all references are released. Before now we
+continued with the connection freeing, risking the
+callback to access the deleted connection after it
+is freed. As ip_vs_conn_del() runs under RCU lock
+there is no risk for accessing a connection freed
+by concurrent timer callback. As Sashiko warns, the
+risk is present if normal connection expires and
+tries to delete its cp->control chain with
+ip_vs_conn_del_put() without holding a RCU read lock.
 
-The bug only manifests as soon as one other layer handles filesystem
-access rights.  Otherwise, Landlock filesystem path walk is guarded by
-an early exit for the case that no filesystem-enforcing layer exists.
+It is evident that as the pending timer and the
+running timer callback do not hold reference for
+the connection, there are races which is difficult
+to avoid.
 
-Reported-by: Dwi Siswanto <me@dw1.io>
-Closes: https://github.com/landlock-lsm/linux/issues/67
-Closes: https://github.com/landlock-lsm/go-landlock/issues/66
-Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
-Cc: stable@vger.kernel.org
-Signed-off-by: Günther Noack <gnoack3000@gmail.com>
-Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-1-02d7e42bcdfd@gmail.com
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Change the connection refcounting as follows:
+
+* the connection hashing does not take reference anymore
+
+* new connection handoffs its reference to the timer
+if started in __ip_vs_conn_put_timer(), to hold it
+while it is pending.
+
+* if user finds connection in hash table it gets reference
+and can handoff this reference to the pending timer if
+this timer is started in __ip_vs_conn_put_timer(),
+otherwise puts its reference if the timer was already
+pending which is the common case.
+
+* the pending timer handoffs its reference to the
+running timer callback implicitly. By this way, the
+timer callback in the common case has the last reference.
+In rare cases, while the timer callback is running and
+before it changes refcnt from 1 to 0, other users can get
+reference and to handoff it again to the pending timer
+they arm. In this case, the expiration is deferred
+for later time.
+
+As result, cp->refcnt accounts all current connection
+users and the pending and running timer.
+
+Two paths can try to delete the connection: the
+normal expiration path and ip_vs_conn_del() if it
+successfully steals the connection reference from the
+pending timer. refcount_dec_if_one() will tell us if
+we were the last active user with no packets accessing
+the connection and no pending/running timers.
+
+Change ip_vs_conn_unlink() to directly unhash the
+connection because when we are the last user the
+connection's forwarding method can not change.
+Use smp_acquire__after_ctrl_dep() after refcount_dec_if_one()
+and before reading the connection fields.
+
+ip_vs_conn_expire() does not need to call timer_delete()
+anymore because the pending timer is already accounted
+in refcnt.
+
+Add explicit rcu_read_lock() while deleting the cp->control
+chain to protect from concurrent timer callback for ct to
+expire it before us and to cause use-after-free.
+
+During such races, try to keep 0 in cp->timeout as it is
+a request for deleting our cp->control chain immediately.
+Make sure we do not send timeout 0 (seconds) in the
+v1 sync message because the backup server will select some
+large default value which is not desired for small timeouts.
+
+Remove the smp_mb__before_atomic() call from __ip_vs_conn_put(),
+it is from the atomic_dec() era, now refcount_dec() has
+RELEASE semantics.
+
+Link: https://sashiko.dev/#/patchset/cover.1789435989.git.zihanx%40nebusec.ai
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1790266803.git.zihanx%40nebusec.ai
+Fixes: f9200a52eedf ("ipvs: avoid expiring many connections from timer")
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Stable-dep-of: d4e4cd04de2c ("ipvs: avoid stack overflow from recursive connection expiration")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/landlock/domain.h       |   13 ++++++++++---
- security/landlock/errata/abi-4.h |   21 +++++++++++++++++++++
- 2 files changed, 31 insertions(+), 3 deletions(-)
+ include/net/ip_vs.h             |    1 
+ net/netfilter/ipvs/ip_vs_conn.c |   99 +++++++++++++++++++++-------------------
+ net/netfilter/ipvs/ip_vs_sync.c |    2 
+ 3 files changed, 55 insertions(+), 47 deletions(-)
 
---- a/security/landlock/domain.h
-+++ b/security/landlock/domain.h
-@@ -257,9 +257,16 @@ static inline access_mask_t
- landlock_get_fs_access_mask(const struct landlock_domain *const domain,
- 			    const u16 layer_level)
+--- a/include/net/ip_vs.h
++++ b/include/net/ip_vs.h
+@@ -1687,7 +1687,6 @@ static inline bool __ip_vs_conn_get(stru
+ /* put back the conn without restarting its timer */
+ static inline void __ip_vs_conn_put(struct ip_vs_conn *cp)
  {
--	/* Handles all initially denied by default access rights. */
--	return domain->layers[layer_level].handled.fs |
--	       _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
-+	access_mask_t handled = domain->layers[layer_level].handled.fs;
+-	smp_mb__before_atomic();
+ 	refcount_dec(&cp->refcnt);
+ }
+ void ip_vs_conn_put(struct ip_vs_conn *cp);
+--- a/net/netfilter/ipvs/ip_vs_conn.c
++++ b/net/netfilter/ipvs/ip_vs_conn.c
+@@ -293,7 +293,6 @@ static inline int ip_vs_conn_hash(struct
+ 	cp->flags |= IP_VS_CONN_F_HASHED;
+ 	WRITE_ONCE(cp->hn0.hash_key, hash_key);
+ 	WRITE_ONCE(cp->hn1.hash_key, hash_key2);
+-	refcount_inc(&cp->refcnt);
+ 	hlist_bl_add_head_rcu(&cp->hn0.node, head);
+ 	if (use2)
+ 		hlist_bl_add_head_rcu(&cp->hn1.node, head2);
+@@ -319,11 +318,27 @@ static inline bool ip_vs_conn_unlink(str
+ 	struct hlist_bl_head *head, *head2;
+ 	u32 hash_key, hash_key2;
+ 	struct ip_vs_rht *t;
+-	bool ret = false;
+ 	bool use2;
+ 
++	/* No more users and no running/pending timer except us? */
++	if (!refcount_dec_if_one(&cp->refcnt))
++		return false;
 +
-+	/*
-+	 * Handles all initially denied by default access rights, but only for
-+	 * layers handling filesystem accesses.
++	/* The ONE_PACKET connection is special:
++	 * - the flag is present only for normal connections, not for templates
++	 * - its timer is never started
++	 * - it is never hashed, so you can not find it and delete it
++	 * - it is not synced
++	 * - it has only one user
++	 * - it is freed after use immediately
 +	 */
-+	if (handled)
-+		handled |= _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
+ 	if (cp->flags & IP_VS_CONN_F_ONE_PACKET)
+-		return refcount_dec_if_one(&cp->refcnt);
++		return true;
 +
-+	return handled;
++	/* Add the needed ACQUIRE barrier between the above
++	 * refcount_dec_if_one() call and the read of cp fields
++	 */
++	smp_acquire__after_ctrl_dep();
+ 
+ 	rcu_read_lock();
+ 	local_bh_disable();
+@@ -337,15 +352,11 @@ static inline bool ip_vs_conn_unlink(str
+ 		      false /* new_hash2 */, &head, &head2);
+ 
+ 	if (cp->flags & IP_VS_CONN_F_HASHED) {
+-		/* Decrease refcnt and unlink conn only if we are last user */
+-		if (use2 == ip_vs_conn_use_hash2(cp) &&
+-		    refcount_dec_if_one(&cp->refcnt)) {
+-			hlist_bl_del_rcu(&cp->hn0.node);
+-			if (use2)
+-				hlist_bl_del_rcu(&cp->hn1.node);
+-			cp->flags &= ~IP_VS_CONN_F_HASHED;
+-			ret = true;
+-		}
++		/* Unlink conn as we are the last user */
++		hlist_bl_del_rcu(&cp->hn0.node);
++		if (use2)
++			hlist_bl_del_rcu(&cp->hn1.node);
++		cp->flags &= ~IP_VS_CONN_F_HASHED;
+ 	}
+ 
+ 	conn_tab_unlock(head, head2);
+@@ -353,7 +364,7 @@ static inline bool ip_vs_conn_unlink(str
+ 	local_bh_enable();
+ 	rcu_read_unlock();
+ 
+-	return ret;
++	return true;
  }
  
- static inline access_mask_t
---- a/security/landlock/errata/abi-4.h
-+++ b/security/landlock/errata/abi-4.h
-@@ -20,3 +20,24 @@
-  * that rely on these protocols while using Landlock network restrictions.
-  */
- LANDLOCK_ERRATUM(1)
-+
-+/**
-+ * DOC: erratum_5
-+ *
-+ * Erratum 5: Denial of ``LANDLOCK_ACCESS_FS_REFER`` in layered domains
-+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+ *
-+ * This fix addresses an issue where ``LANDLOCK_ACCESS_FS_REFER`` was implicitly
-+ * handled in domain layers that handle no filesystem access rights.
-+ *
-+ * With this fix, a reparenting operation is allowed in a layered Landlock
-+ * domain if and only if each layer, enforced on its own, would allow it.
-+ *
-+ * Impact:
-+ *
-+ * In kernels without this fix, if a domain combined a layer that handles
-+ * filesystem access rights with a layer that doesn't, the resulting layered
-+ * domain would deny all ``LANDLOCK_ACCESS_FS_REFER`` operations, even when the
-+ * filesystem layer granted these operations with a rule.
+ 
+@@ -623,9 +634,12 @@ static void __ip_vs_conn_put_timer(struc
+ {
+ 	unsigned long t = (cp->flags & IP_VS_CONN_F_ONE_PACKET) ?
+ 		0 : cp->timeout;
+-	mod_timer(&cp->timer, jiffies+t);
+ 
+-	__ip_vs_conn_put(cp);
++	/* Handoff our reference to the timer if it was just armed,
++	 * put the reference if timer was already pending.
++	 */
++	if (mod_timer(&cp->timer, jiffies + t))
++		__ip_vs_conn_put(cp);
+ }
+ 
+ void ip_vs_conn_put(struct ip_vs_conn *cp)
+@@ -1324,9 +1338,18 @@ static void ip_vs_conn_rcu_free(struct r
+ 	kmem_cache_free(ip_vs_conn_cachep, cp);
+ }
+ 
+-/* Try to delete connection while not holding reference */
++/* Try to delete connection while not holding reference.
++ * It can be called concurrently and always under RCU lock
++ * to protect from connection deletion from others.
++ * Used when we need to remove the connection immediately
++ * and without overloading the timer processing.
++ * OTOH, we use ip_vs_conn_expire_now() when we prefer to
++ * leave the current context (packet processing) and to
++ * remove the connection from timer.
 + */
-+LANDLOCK_ERRATUM(5)
+ static void ip_vs_conn_del(struct ip_vs_conn *cp)
+ {
++	/* Steal reference from the pending timer */
+ 	if (timer_delete(&cp->timer)) {
+ 		/* Drop cp->control chain too */
+ 		if (cp->control)
+@@ -1335,20 +1358,11 @@ static void ip_vs_conn_del(struct ip_vs_
+ 	}
+ }
+ 
+-/* Try to delete connection while holding reference */
+-static void ip_vs_conn_del_put(struct ip_vs_conn *cp)
+-{
+-	if (timer_delete(&cp->timer)) {
+-		/* Drop cp->control chain too */
+-		if (cp->control)
+-			cp->timeout = 0;
+-		__ip_vs_conn_put(cp);
+-		ip_vs_conn_expire(&cp->timer);
+-	} else {
+-		__ip_vs_conn_put(cp);
+-	}
+-}
+-
++/* Connection is removed in the following steps:
++ * - timer expires (with ref) or connection is deleted (with stolen ref)
++ * - there should be no more users except us (pending/running timer,
++ * n_control>0 or refcnt>1)
++ */
+ static void ip_vs_conn_expire(struct timer_list *t)
+ {
+ 	struct ip_vs_conn *cp = timer_container_of(cp, t, timer);
+@@ -1364,23 +1378,18 @@ static void ip_vs_conn_expire(struct tim
+ 	if (likely(ip_vs_conn_unlink(cp))) {
+ 		struct ip_vs_conn *ct = cp->control;
+ 
+-		/* delete the timer if it is activated by other users */
+-		timer_delete(&cp->timer);
+-
+ 		/* does anybody control me? */
+ 		if (ct) {
+-			bool has_ref = !cp->timeout && __ip_vs_conn_get(ct);
+-
++			rcu_read_lock();
+ 			ip_vs_control_del(cp);
+ 			/* Drop CTL or non-assured TPL if not used anymore */
+-			if (has_ref && !atomic_read(&ct->n_control) &&
++			if (!cp->timeout && !atomic_read(&ct->n_control) &&
+ 			    (!(ct->flags & IP_VS_CONN_F_TEMPLATE) ||
+ 			     !(ct->state & IP_VS_CTPL_S_ASSURED))) {
+ 				IP_VS_DBG(4, "drop controlling connection\n");
+-				ip_vs_conn_del_put(ct);
+-			} else if (has_ref) {
+-				__ip_vs_conn_put(ct);
++				ip_vs_conn_del(ct);
+ 			}
++			rcu_read_unlock();
+ 		}
+ 
+ 		if ((cp->flags & IP_VS_CONN_F_NFCT) &&
+@@ -1415,8 +1424,8 @@ static void ip_vs_conn_expire(struct tim
+ 		  refcount_read(&cp->refcnt),
+ 		  atomic_read(&cp->n_control));
+ 
+-	refcount_inc(&cp->refcnt);
+-	cp->timeout = 60*HZ;
++	if (cp->timeout || atomic_read(&cp->n_control))
++		cp->timeout = 60 * HZ;
+ 
+ 	if (ipvs->sync_state & IP_VS_STATE_MASTER)
+ 		ip_vs_sync_conn(ipvs, cp, sysctl_sync_threshold(ipvs));
+@@ -1434,7 +1443,7 @@ static void ip_vs_conn_expire(struct tim
+ void ip_vs_conn_expire_now(struct ip_vs_conn *cp)
+ {
+ 	/* Using mod_timer_pending will ensure the timer is not
+-	 * modified after the final timer_delete in ip_vs_conn_expire.
++	 * started without giving it new reference.
+ 	 */
+ 	if (timer_pending(&cp->timer) &&
+ 	    time_after(cp->timer.expires, jiffies))
+@@ -1502,9 +1511,9 @@ ip_vs_conn_new(const struct ip_vs_conn_p
+ 	spin_lock_init(&cp->lock);
+ 
+ 	/*
+-	 * Set the entry is referenced by the current thread before hashing
+-	 * it in the table, so that other thread run ip_vs_random_dropentry
+-	 * but cannot drop this entry.
++	 * Set the entry as referenced by the current thread before starting
++	 * the timer and giving it our reference to allow other threads to
++	 * run ip_vs_random_dropentry() or any deletion method safely.
+ 	 */
+ 	refcount_set(&cp->refcnt, 1);
+ 
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -749,7 +749,7 @@ sloop:
+ 	s->v4.vport = cp->vport;
+ 	s->v4.dport = cp->dport;
+ 	s->v4.fwmark = htonl(cp->fwmark);
+-	s->v4.timeout = htonl(cp->timeout / HZ);
++	s->v4.timeout = htonl(max(1UL, cp->timeout / HZ));
+ 	m->nr_conns++;
+ 
+ #ifdef CONFIG_IP_VS_IPV6
 
 
