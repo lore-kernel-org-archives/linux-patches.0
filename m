@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385057;
-	b=ZEe8bQI1Gn0SEmDJkJkCQ8bhL2FCmYruhR4ZkHAQeAM/VDe0Fkvwa69rJgWFdZ2X2UyW
-	 FCDL40Gd0/2hoB7CkCK+/8afEWy9f/IB8vs9vQEILAsqGhwrfaocgpw26g4dBJYy/0wWk
-	 FNlKLzaFC6wsM0R7wSFomqqg/JALCg7oD6mJVWhPEyFKqR+0u/O+KLbwImnEiTdhEa1Do
-	 JtIzY6qQuDCFZpQknhsaSAgc5maV8r8ABXoqDZIkMzg74sR79ELhvE5OmHFq65LxY8XSp
-	 GwX65iGMVu1ehDOWvjP6AMEr7A6vNRBk8Fjz9jzjPXPltB650+B7uQszf/H47Y4LE6w==
+	t=1796385060;
+	b=RKzf+BL7i7RTMexWHbxVkeGB5ejWEYZE8L5gfhyiRZLlJdHC8zrthd5iAd5c1ALvihak
+	 B/BrEfW47Qb3cs7V7OrLbQkfB/bSWKwMppKf+V1ZLiIaoUlnKs/MaKiBiHjwQvzB3q9aN
+	 rfIRtyybj+zJqJsRRrlbVxtTLwgmXirVichzpbbrLXAaacTjkgmBQb/UUxioEaZbz1Een
+	 tun1VaFYoveENxwnguZeFMauYWSPCTPNs1s3wp1yCPmIn/CwOP2M1kXvp9x924niAA1l8
+	 Ci8VecDwK+xmUOoX96bff308Ld4L4NwZLUPj4dpOhhFZZB5zbKVLtc0ormBrkQRz/kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385060;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gXQndvkxcqdop//lKIS8FMZVkF3JiDcIV97aJ70+ZHs=;
-	b=bcEbvwGHq1GvW9sg/Kdz+M/1KTNLUlRSA4uIaIJyIdwDxppS9Ihe21274MlKGOVhtvQd
-	 iCCpAM/xmIAzfbopxzuYwNfTYUk92FTfkTe06YkdUMLDm6E4559ZNNm0lrU95tNjejHQl
-	 Mvd9Ypfyjk09eEPELhLMRo5qrnrGM75k6VEwJsWwrwajslODwV+L4JEct8FYENjDU2H8x
-	 Qreeam4cxPyd1REmeyRU3LLnyOMWj7Vypqcsna3Zfa5PGNAmCCTF9xdCoLL8UgrZzudW1
-	 Dpb/fG+sPIbwmb0oMcFPpZEN82bbG/8uuGumSz7P6LWo90ZmXqLrjCf0FmggBQPRSRg==
+	bh=MFAkgqWc0RiyBS185dCo+Pjqf8rh58Vb8YzrrLDaS4I=;
+	b=1YVzgtka8YNh29/3H9oG3NJuEF1uRUaYKg+uUL9ImIO56me/qA2KIQNQovZIvBeiw5cL
+	 OraAmAD7x0Z9kzFaJvoZRPRSOY4pVUUr2fozsSYB9xLn+V/8zo9RnUKi0lS/m3KCpGnbq
+	 qVrStQ1YhLdhhXbqKvPoS7JU2pVo8IKemXA76G5uYzUBsHDGaaFvMMkpKJlVsVTBuDFLL
+	 e+/QPLBEC2U/gzU0aUH1djV7yLB0qez8/+MNRQNzeDPMgrXBsGr9eyEHyLCQeTo5U039Y
+	 G9SQVqPzo+An7vw2iJhW785L4xT7NKuix24FtnTKet6vajYniXPduaR0TyySY6qx9ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ATQY1mgD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pBePydBY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD419606A322;
-	Fri,  4 Dec 2026 11:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE21606A322;
+	Fri,  4 Dec 2026 11:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ATQY1mgD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44DBC1F000C2;
-	Fri,  4 Dec 2026 11:50:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pBePydBY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8342C1F000C2;
+	Fri,  4 Dec 2026 11:50:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385057;
-	bh=gXQndvkxcqdop//lKIS8FMZVkF3JiDcIV97aJ70+ZHs=;
+	s=korg; t=1796385060;
+	bh=MFAkgqWc0RiyBS185dCo+Pjqf8rh58Vb8YzrrLDaS4I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ATQY1mgD1cpjX/iZnq9qpsi0+NTycJgjJeWzeLwf3onXNFabxpzTSA/3zzV1nHaPy
-	 R6if+VtE4aUe4x75ywtT8SgM/UQs4yVmtBJf6c9UzayL/TrfaMiCSxBt1BC09c3fqw
-	 4VKi0RHLl370PMjMsIMwlPdyE6tBKcz7Q8Dw1wCQ=
+	b=pBePydBYPJGrVXlYoJzFOkDisnDu2ssSHcdYJ3TDU8axFWtAIQtQGQ3IWzSWbqJMf
+	 fRgLCPxZsF8AbiOR0KtCDfQhAaKWmLqn56nTHBCZ0ZYJokBtgcafcvBBQhVGvpMCA1
+	 wpHq59QoHBLW/msAaMUojqpgb5l/Yt9z9T08xAAM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Qu Wenruo <wqu@suse.com>,
-	Guanghui Yang <3497809730@qq.com>,
+	Daniel Vacek <neelx@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0400/1167] btrfs: roll back sprout setup after device add failure
-Date: Fri,  4 Dec 2026 18:57:07 +0900
-Message-ID: <20261204100712.445172752@linuxfoundation.org>
+Subject: [PATCH 6.6 0401/1167] btrfs: fix off-by-one end offset check in report_setget_bounds()
+Date: Fri,  4 Dec 2026 18:57:08 +0900
+Message-ID: <20261204100712.472106699@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,94 +70,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guanghui Yang <3497809730@qq.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit f5166f53b60b4d1ee9957c0baccd3b09735001d4 ]
+[ Upstream commit 08f750d9f8930e4ca053913b5ca3fd49fd9268c9 ]
 
-btrfs_init_new_device() calls btrfs_setup_sprout() before creating the
-first writable chunks for a seed filesystem. That moves the seed devices
-out of fs_info->fs_devices, clears the seeding state and installs a new
-fsid for the sprout filesystem.
+The addressable range with an extent buffer goes from byte 0 to byte
+eb->len - 1, so if a byte address matches eb->len, it's already beyond
+the addressable range and we should log that it's bad start address
+and not end address.
 
-If a later step fails, the error path removes the new device but leaves
-fs_info->fs_devices in the partially initialized sprout state.  The
-mounted filesystem can then be left with no open devices after the
-failed device add.
-
-Add the inverse of btrfs_setup_sprout() and use it from the error path
-so the mounted seed filesystem is restored before the temporary
-seed_devices copy is released.
-
-Fixes: 2b82032c34ec ("Btrfs: Seed device support")
-Assisted-by: Codex:gpt-5
+Fixes: 234fdd2815ce ("btrfs: remove redundant check in up check_setget_bounds")
 Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Guanghui Yang <3497809730@qq.com>
-[ Fix a conflict with per-profile available space, revert sprout before
-  updating per-profile available space estimation. ]
-Signed-off-by: Qu Wenruo <wqu@suse.com>
+Reviewed-by: Daniel Vacek <neelx@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Dropped the btrfs_update_per_profile_avail(fs_info) call and its context line, since that helper doesn't exist in this tree. ]
+[ sashal: Applied the same > to >= change inline in check_setget_bounds(), since the report_setget_bounds() helper doesn't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/volumes.c | 37 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ fs/btrfs/accessors.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 626f6aa5ef2f3..1c2df0e24350d 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -2696,6 +2696,41 @@ static void btrfs_setup_sprout(struct btrfs_fs_info *fs_info,
- 	btrfs_set_super_flags(disk_super, super_flags);
- }
- 
-+static void btrfs_rollback_sprout(struct btrfs_fs_info *fs_info,
-+				  struct btrfs_fs_devices *seed_devices)
-+{
-+	struct btrfs_fs_devices *fs_devices = fs_info->fs_devices;
-+	struct btrfs_super_block *disk_super = fs_info->super_copy;
-+	struct btrfs_device *device;
-+	u64 super_flags;
-+
-+	lockdep_assert_held(&uuid_mutex);
-+	lockdep_assert_held(&fs_devices->device_list_mutex);
-+
-+	list_del_init(&seed_devices->seed_list);
-+	list_splice_init_rcu(&seed_devices->devices, &fs_devices->devices, synchronize_rcu);
-+	list_for_each_entry(device, &fs_devices->devices, dev_list) {
-+		device->fs_devices = fs_devices;
-+	}
-+
-+	fs_devices->seeding = true;
-+	fs_devices->num_devices = seed_devices->num_devices;
-+	fs_devices->open_devices = seed_devices->open_devices;
-+	fs_devices->missing_devices = seed_devices->missing_devices;
-+	fs_devices->rotating = seed_devices->rotating;
-+	fs_devices->latest_dev = seed_devices->latest_dev;
-+
-+	memcpy(fs_devices->fsid, seed_devices->fsid, BTRFS_FSID_SIZE);
-+	memcpy(fs_devices->metadata_uuid, seed_devices->metadata_uuid, BTRFS_FSID_SIZE);
-+	memcpy(disk_super->fsid, seed_devices->fsid, BTRFS_FSID_SIZE);
-+
-+	super_flags = (btrfs_super_flags(disk_super) | BTRFS_SUPER_FLAG_SEEDING);
-+	btrfs_set_super_flags(disk_super, super_flags);
-+
-+	seed_devices->opened = 0;
-+	free_fs_devices(seed_devices);
-+}
-+
- /*
-  * Store the expected generation for seed devices in device items.
-  */
-@@ -3003,6 +3038,8 @@ int btrfs_init_new_device(struct btrfs_fs_info *fs_info, const char *device_path
- 				    orig_super_total_bytes);
- 	btrfs_set_super_num_devices(fs_info->super_copy,
- 				    orig_super_num_devices);
-+	if (seeding_dev)
-+		btrfs_rollback_sprout(fs_info, seed_devices);
- 	mutex_unlock(&fs_info->chunk_mutex);
- 	mutex_unlock(&fs_info->fs_devices->device_list_mutex);
- error_trans:
+diff --git a/fs/btrfs/accessors.c b/fs/btrfs/accessors.c
+index 206cf1612c1d0..7a9d8b8d648f3 100644
+--- a/fs/btrfs/accessors.c
++++ b/fs/btrfs/accessors.c
+@@ -16,7 +16,7 @@ static bool check_setget_bounds(const struct extent_buffer *eb,
+ 	if (unlikely(member_offset + size > eb->len)) {
+ 		btrfs_warn(eb->fs_info,
+ 		"bad eb member %s: ptr 0x%lx start %llu member offset %lu size %d",
+-			(member_offset > eb->len ? "start" : "end"),
++			(member_offset >= eb->len ? "start" : "end"),
+ 			(unsigned long)ptr, eb->start, member_offset, size);
+ 		return false;
+ 	}
 -- 
 2.53.0
 
