@@ -1,57 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385743;
-	b=Fmqa75ndvPsUXfR53JpFtD0NtWEWLs6b42w3+okfhzx8vHjdOKQxYv9n1G+jer0pcMLk
-	 GHh4F1Afx2j1d8bcL1Pm/I9QrFejqm4oNXGc4aN0OOoF+VShFSTyKwrI1aVH1dYvqueDh
-	 vW3KqyV86KJXwcLTC7ZLCy7FqtOZlZ2ZYQipR9ChbLh6GFX3kc8RKVQrGNuc6qHLVBqMR
-	 LT2geHo+Ndiu3cfvaGQ5JwY/iz7xK8WITraqTXtJ/qDpxcS0O9TvVt3IlV4CcAs+aobWh
-	 +DI1UZaFabz7z08OysxHAnpX+4g12z6PcoEWycu4LliIRSCvq7IeFXY63Ig7amgjYKQ==
+	t=1796385746;
+	b=XTUVRtbXbFMZYbf5XyOyVfsa6pqzFWRRe9lZy3XJOOEzezlhNtvuWa2bssPaDsPvuoFt
+	 6v3d2vMpn59TFVKWCWLSeU7dbatbM1ROkQys/SuJWVGlqdaMHx49tR/8PBpUPPIwVGxUb
+	 qmAYzVdD689zXxyxGP1m14L7Tjqrw03azM/DcPwoYP4nXWl2LOGLCaj+N8ZHPoSbCR9Ar
+	 lQ3jSYdyYaFQpkbu1AgcfyZMOFfr8Arl1VL/8pHvSDcTxoaF7nzuQhWYTMCN9FA4UobdQ
+	 iAsjtPHrDNk1EFaxnTzHSwBFb80JB/ixvwMHtmltf337OjVkP/z75RF9sLlN6O9mVqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385746;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pLvoKgjaP/H3vOLKrBNbui2Nc2rEiiDIb9avVAE1C1o=;
-	b=FKbeJjNNa/piRXGaMRgUo4cDArbhV+IUG0yiBRfQ4so+jv90wCUpZD5IINoRZHAqP0JW
-	 XyLbbNoFyFHEpttaOCCM6wp8TL+c3J0VdxF/NZafxhXKb5EvV8fM+zOVEfRWHKZ5+0h/g
-	 NrTRN9logdkaqaJd7wtiHlVagirxlKoCxhNQgpVApPtqaHKbDvlKfgXTFvr9UakdS5/Wy
-	 3Fy9meCzJs/2jd8/+qE01Jln82ecCnFju0KIb82u68nKIXfkL2feGCm/5QdhorST4b/wv
-	 ecKIFWECuCN0tp8srr+IBvTAjIMKKPSa9Vj3L5bzwIdW9LgKisCw09yIJyNPvrCDZYg==
+	bh=17y09g8sA6lml/GHW42hLOi9zSqZCxuhUs6UcGKzUTU=;
+	b=pdMybF+/ruXoqTHcegGpiU1DYeP8o9OWZw6pFXWu9lykoxDw9OH2oY/FOIQt7NPE5Ctv
+	 XpWK4YKNRKb9iptq0Z66tNUzNho93Hc9s587Kjhmgd6NwljzY49aG5UVlANaMjs0TwF+y
+	 OvkIrOA//Aw3TNyIv946Sk1QIfxIXio7j+mBuFnRv5lqzoCXgNXF1byNi3SUe9qFFBt2G
+	 qnNR200ZhERhSO5oyIsZGiFOH+15eX4ssM6pewMU/gOnNP+EjvcGQyZbYbJK1oIMGHaJs
+	 8A/eePuH7+frVEHxbOYS6ZwR/JgGrFtE5cZJhKZEok1tnFEVy/AyCqetAanpN7ey+Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s9k9+Ool;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dnouGjCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA725606A322;
-	Fri,  4 Dec 2026 12:02:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F033E606A32F;
+	Fri,  4 Dec 2026 12:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s9k9+Ool
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381A71F000CE;
-	Fri,  4 Dec 2026 12:02:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dnouGjCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6001F000CE;
+	Fri,  4 Dec 2026 12:02:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385743;
-	bh=pLvoKgjaP/H3vOLKrBNbui2Nc2rEiiDIb9avVAE1C1o=;
+	s=korg; t=1796385745;
+	bh=17y09g8sA6lml/GHW42hLOi9zSqZCxuhUs6UcGKzUTU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s9k9+OolN09my/ViJQeJ9c6TppsE+NTBns6NIHEi7Byus5UDpTuJ5923jH779BrqJ
-	 Oy9Jj3NGjoBH3CjJJg0Swpd0Z2eSVaFL0TTQGDeDdmyNRx8a3kitzSEI4PyQIIMgXG
-	 tX6tyDSaMzsM+GIewiGSU5/FzCDa3ac9zSy3U0v4=
+	b=dnouGjCdECbL8bCKRGsVWgod0HbwrUQRPaMZSTgKbmLheSOTnCIEaOoiDd27hXOGU
+	 NzrqWesjLFRejENEkVa7+ly/X6XO5A7KoxsQfjv4gMBtga3VRsD/y13pxRGz5GQkoi
+	 FQwX9sZ06QMHBotbWXBcOzZF8rYyfwK6Sy2UVjVU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Kukjin Kim <kgene.kim@samsung.com>,
-	Thomas Abraham <thomas.abraham@linaro.org>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.6 0636/1167] serial: samsung: put the previous baud clock
-Date: Fri,  4 Dec 2026 19:01:03 +0900
-Message-ID: <20261204100718.624483922@linuxfoundation.org>
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Subject: [PATCH 6.6 0637/1167] tty: fix misapplied compat_ptr() in tty_compat_ioctl()
+Date: Fri,  4 Dec 2026 19:01:04 +0900
+Message-ID: <20261204100718.648865045@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,56 +66,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 
-commit eedf2cf3505c1562a2fb24f8b997056f023d242b upstream.
+commit 895dc0eaa2779ff46a0b2a20b5ce9eb0b1125cb2 upstream.
 
-s3c24xx_serial_getclk() returns the best baud clock with the reference
-which clk_get() has taken.  s3c24xx_serial_set_termios() stores it in
-ourport->baudclk and disables the clock which was there before, but does
-not put it.
+Since commit f0193d3ea73b below, `cmd` was converted with compat_ptr(),
+while `arg` was passed to ld->ops->ioctl() unmodified. Fix it so `cmd`
+stays `cmd` and `arg` gets converted through compat_ptr() as intended.
 
-clk_get() hands out a new handle on every call, so the new clock never
-equals the old one, and every call of ->set_termios() leaks a handle: a
-struct clk and a copy of the connection name.  Whoever has the port open
-can repeat that at will with tcsetattr().
+Notes:
+2) compat_ptr() did nothing to `cmd`, provided it is uint,
+1) compat_ptr() is no-op everywhere (was different on s390 before
+   8e0b986c59c6 ("s390: Remove compat support")),
+3) `arg` might not have been chopped correctly until 8e0b986c59c6. But I
+   am not sure why noone noticed all those (7) years (from f0193d3ea73b
+   to 8e0b986c59c6)?
 
-Put the old clock when it is replaced, and the new one in case it is not
-stored.
-
-Fixes: 5f5a7a5578c5 ("serial: samsung: switch to clkdev based clock lookup")
-Cc: stable <stable@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Peter Griffin <peter.griffin@linaro.org>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: Kukjin Kim <kgene.kim@samsung.com>
-Cc: Thomas Abraham <thomas.abraham@linaro.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://patch.msgid.link/20261027-tty-llm-v1-22-99b0202ae546@linuxfoundation.org
+Fixes: f0193d3ea73b ("change semantics of ldisc ->compat_ioctl()")
+Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+Cc: stable@vger.kernel.org # applicable from 4.20 to 6.18 incl
+Assisted-by: LLM
+Link: https://patch.msgid.link/63e9d84a1e8e23852423206cf3f8907aafc88f17.1793704520.git.jirislaby@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/serial/samsung_tty.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/tty/tty_io.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/tty/serial/samsung_tty.c
-+++ b/drivers/tty/serial/samsung_tty.c
-@@ -1561,11 +1561,14 @@ static void s3c24xx_serial_set_termios(s
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -2983,8 +2983,7 @@ static long tty_compat_ioctl(struct file
+ 	if (ld->ops->compat_ioctl)
+ 		retval = ld->ops->compat_ioctl(tty, cmd, arg);
+ 	if (retval == -ENOIOCTLCMD && ld->ops->ioctl)
+-		retval = ld->ops->ioctl(tty, (unsigned long)compat_ptr(cmd),
+-				arg);
++		retval = ld->ops->ioctl(tty, cmd, (unsigned long)compat_ptr(arg));
+ 	tty_ldisc_deref(ld);
  
- 		if (!IS_ERR(ourport->baudclk)) {
- 			clk_disable_unprepare(ourport->baudclk);
-+			clk_put(ourport->baudclk);
- 			ourport->baudclk = ERR_PTR(-EINVAL);
- 		}
- 
- 		ourport->baudclk = clk;
- 		ourport->baudclk_rate = clk ? clk_get_rate(clk) : 0;
-+	} else {
-+		clk_put(clk);
- 	}
- 
- 	if (ourport->info->has_divslot) {
+ 	return retval;
 
 
