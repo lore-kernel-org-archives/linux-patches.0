@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386684;
-	b=RNp+k5YjzXc9i/E6PxkGH82zBWYAAwK+vVoPypDislZb91GC4j+zQVSX4LKfdm50M5DQ
-	 Ch2cQo46l6R3OQ78p6LWhjilv18IRIryUTE1D0kplnP6+JQxn+cDb2ngbNmoqc7PwH5z2
-	 raIaG7nku8iyoTIs0v/rpCvs7vqjLPUHvV+bFxsjMTreLbfxekRGEV0vrxfkgt3ZNMRUM
-	 P3YlgG67Pwgx74rm1+k+oddI1TcsPMSuvSRTm6m+xdOKwsuGCS+dj33gn7GdICGqrfEYC
-	 7nIV6w1x60jf8uoiWqrtYMdPa2LypPlyA1BkV6ZvgAjEIsIGJFn32P+SMsq8J1ytyow==
+	t=1796386687;
+	b=T1LsOCeMJUwUmAPC2h7XHDg4PwnQrBUqZRh2IbGaNpzijPHXfcZ5/DS1tvbHmll/7C2x
+	 tRMfzuUry1J/cnKqXiQhJBa8qoZdo5TEC9SpyRqWbe8MdPvHFMFuNnztTehzAGLuCO/N7
+	 V1szXC9dWZlzUmpE4syHujtlIhjAkgiWGjr/9NN2fjhIPDVq2st4nm0HPS16Mm4wS9rve
+	 7CKba/FwZc2cfiUctV3LeG9NbyV1EodOdlHYWrozZK1HXOuhNlQ37MP8zRMw0wD6dZaho
+	 2FW90uacwrj86VrFXfwNTUGpHHk3K8hRfWqIQ4KSTCjKEjPeR5Z+1eO4euU7tosta3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386687;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i6xpDcii3o9BkDyIbJF/qf4IHu6gRfrGhLXlmjhqqYI=;
-	b=rQjuZs1i7D9P8g5Q7IfBovNeQTZVmDriZ328WCE8tCZQyVXmlVsWP0/eCUxRN/7HS2Oi
-	 1BmkdYQR2x17fQpCJ9HstPTNeaaEQY9wsIcGMvz+hjdBxi6HePf0Bq79UkwVwqHijmBFx
-	 nd3MChBvdgas9chjpZutd1BaA8u39PZYJvHQjgTws06EWkwwbb0i41+hUpvP+K2c/rc++
-	 tYePS1Xt765ylfRIzckGE/B073U/fVtBZBbVw+cbFTcdhWGFikBrFeQ7Fa9ew2RSC6FHe
-	 xdJBo2VGtHPlnkOibOxpUxuiWWk15xD4KkGbbjTEnPnESrnawX/5gdCiUWV/a+u+pcg==
+	bh=Oe83pB+JVv+a7UPJ6aFRlCi1/RBUhbpwDHYam5G059g=;
+	b=CjKI2hm7JeA3JjkZXMEJcqOgBDIo4HzU7XeyiAItRBRI94+bHQKbO4VdOqjwglruQook
+	 JTcME1Ibh2ixHgcDtkb3CDT3xv1/HmTQ/m+/myDWqnxGZsjzzaaMn98mvZRcAndWtpfcP
+	 4aZi2Mry8As5W21ASsc0S3UI56hzynOZV61Tzxj9lrwUWJJEkMS0gPFJWxICaDMJFGnG0
+	 dJE8aV+YJUeJh8QGyTfx/zp2T+zbPhm2FfENsOPT8JfZbS+C9t3Kzv09iUyfsEZ/6EDuY
+	 4Fhh03AbZ59fvsDL7fRDmj0Qk9WH756UYmP+Y3w/Wip1KDb3brEwVZSjV+d1Hltbmqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=es3N4rNE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PoGP13EB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48F3606A322;
-	Fri,  4 Dec 2026 12:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F051606A32D;
+	Fri,  4 Dec 2026 12:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=es3N4rNE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4E71F000C2;
-	Fri,  4 Dec 2026 12:18:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PoGP13EB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4A51F000CE;
+	Fri,  4 Dec 2026 12:18:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386684;
-	bh=i6xpDcii3o9BkDyIbJF/qf4IHu6gRfrGhLXlmjhqqYI=;
+	s=korg; t=1796386686;
+	bh=Oe83pB+JVv+a7UPJ6aFRlCi1/RBUhbpwDHYam5G059g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=es3N4rNEaetuRTG8mjxMN23njoeHpXD1O26brEIVURH3hipeDv//1McAvAgIfB76/
-	 eloX6d5EzhTjw7yKJJ0hxBIvAJRgGVfco7iBJHEH/GsMsL6TOB0qb1bywr8k/uWmq+
-	 AwjlqXHrVBHEMufT8AACB5V+EaYunmPIo8gWO640=
+	b=PoGP13EBbatcqz2qx+rwZL9feL0f4DgcGX1VgKxNuOQWnHaxqo/OoSTTu3lOGMiPE
+	 0I8+wlujNdukfbz9UxG+i4ooOsSUSucihhNWeG+TSge/Ejqet/5URxsODf98+aCO7u
+	 uZbV7P4rOQIjTSIa9Z0YbaX+hd39vwnQr7j4Bc4Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aveline Noir <jm5905938@gmail.com>,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
-Subject: [PATCH 6.6 1067/1167] mm/damon/core: reset watermark wait state on each iteration
-Date: Fri,  4 Dec 2026 19:08:14 +0900
-Message-ID: <20261204100729.990863140@linuxfoundation.org>
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.6 1028/1167] fbdev: smscufx: allocate the size advertised in smem_len
+Date: Fri,  4 Dec 2026 19:07:35 +0900
+Message-ID: <20261204100728.979783200@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,67 +67,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aveline Noir <jm5905938@gmail.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit 5fe092741502770107a0be7b3885ce55f7761f01 upstream.
+commit ae14fe6f367a9779e108449b4af41791bd6aaa47 upstream.
 
-Patch series "mm/damon: fix watermark state, kunit pid leak and selftest
-fake pass".
+ufx_realloc_framebuffer() allocates line_length * yres bytes but records
+PAGE_ALIGN(line_length * yres) in info->fix.smem_len.  ufx_ops_set_par()
+clears the framebuffer by writing smem_len bytes, so the write runs past
+the end of the vmalloc() allocation whenever the mode size is not page
+aligned:
 
-Three hotfixes for core, kunit and selftest.  Fix kdamond deactivation
-from missed watermark reset with patch 1.  Fix pid leak in kunit test
-with patch 2.  Fix a selftest wrongly passing when it should skip, with
-patch 3.
+  BUG: KASAN: vmalloc-out-of-bounds in ufx_ops_set_par
+  Write of size 2 at addr ffffc90005518600
+  Call Trace:
+   ufx_ops_set_par
+   ufx_usb_probe
+   usb_probe_interface
 
-Note for reviewers.  This series is a collection of fixes that were
-initially developed by different people.  Changelog is in each patch.
+This runs from the probe path, before any client can open the device: with
+the fallback mode of 800x600 at 16 bpp the framebuffer is 960000 bytes and
+PAGE_ALIGN() adds 2560 bytes that were never allocated.
 
+Allocate the page aligned size that is published in smem_len instead, so
+the buffer covers every byte the driver and the framebuffer core can reach
+through smem_start and smem_len.
 
-This patch (of 3):
-
-Found while reviewing the DAMON source code that if an online commit
-removes all schemes while kdamond is waiting for watermark activation,
-the scheme loop becomes empty but min_wait_time keeps the previous
-positive value.  kdamond then keeps sleeping instead of resuming
-monitoring without schemes.
-
-The way to wake up the kdamond again without DAMON is bit complicated.
-Install a scheme having watermarks that can activate the kdamond again,
-and remove the scheme again.  Doable but cumbersome and complicated.
-
-Initialize min_wait_time and init_wait_time on each loop iteration so
-the wait is calculated from the current schemes and an empty scheme
-list resumes monitoring.
-
-Link: https://lore.kernel.org/20261102144627.88843-1-sj@kernel.org
-Link: https://lore.kernel.org/20261102144627.88843-2-sj@kernel.org
-Fixes: da87878010e5 ("mm/damon/sysfs: support online inputs update")
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
-Cc: <stable@vger.kernel.org> # 5.19.x
+Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: stable@vger.kernel.org
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/damon/core.c |    5 +++--
+ drivers/video/fbdev/smscufx.c |    5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -1467,10 +1467,11 @@ static int kdamond_wait_activation(struc
- {
- 	struct damos *s;
- 	unsigned long wait_time;
--	unsigned long min_wait_time = 0;
--	bool init_wait_time = false;
+--- a/drivers/video/fbdev/smscufx.c
++++ b/drivers/video/fbdev/smscufx.c
+@@ -1319,9 +1319,10 @@ static int ufx_realloc_framebuffer(struc
  
- 	while (!kdamond_need_stop(ctx)) {
-+		unsigned long min_wait_time = 0;
-+		bool init_wait_time = false;
-+
- 		damon_for_each_scheme(s, ctx) {
- 			wait_time = damos_wmark_wait_us(s);
- 			if (!init_wait_time || wait_time < min_wait_time) {
+ 	if (PAGE_ALIGN(new_len) > old_len) {
+ 		/*
+-		 * Alloc system memory for virtual framebuffer
++		 * Alloc system memory for virtual framebuffer.  smem_len is
++		 * rounded up to a page, so allocate that much as well.
+ 		 */
+-		new_fb = vmalloc(new_len);
++		new_fb = vmalloc(PAGE_ALIGN(new_len));
+ 		if (!new_fb)
+ 			return -ENOMEM;
+ 
 
 
