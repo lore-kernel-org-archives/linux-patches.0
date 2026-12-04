@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379039;
-	b=XYRLxX1e3bIwZGIELPoqlK9h2moubvDaxvwIbdh9L6NW/yl0pD2Q3aROeGpOvJ/SSb1t
-	 7ghEYNHyEg3aKPK6fhC3rcZCYwX+/N+H3KiDbppoZ6PGjYCzKJdCTewd1k4gpILRSIouU
-	 N7of7H/yS7yEeKceignG8skc9Y6TVEpUTiNEWIXFdiTW91yqFrs+YjnZHMDyGxUCtuRO6
-	 JiTaxaXSACDxjvixq9fOSTaWMup4GcHVL4VI6l1fvdugPrsP4hAkAX6H8uHBhD04Lyd39
-	 8teoGv1j/QEPpARsTv/5hWqk09swH3wo0YHz2LG7BWLStQf4UtflRmXUlidO9q0UwNA==
+	t=1796379041;
+	b=DcCTXMrFTyXVHFGV5KONnPI8PAwGHMuV3xB2CFd7SbG/WxHFhSmp4grca88C/OlcV1zs
+	 RjBOnZk5c6XU8D57h3H2RXkx5usA8VwtDS76PWaGXvzOqYnMUmW+7zWhdjlGNKlSjqWHn
+	 1ivo73SdC+iXe9PDnIMogIsvZ+dVJ40rc49AIP6Non/kM/XedwsJOPVKsH8/LWDCCJqPF
+	 UyuuIMNbrFFJhbB3+B101FNlboj/BWD4ZedmyTDipDX0tOo5CpUqNwELK/TKhoBzt0LO8
+	 pIyeGyMmZ3ZOV4W1DAKOMuRgJkrgzMr0ermtHgNz/rbAfhu04rkZ/W5wMFRZ94qnPCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qgSLK7T0hr0pbHx/N2vPDE/c7SZKzxAVj1omi8zEeZ8=;
-	b=Gsrohrn4T1MuV/VC88V2x+Kq3LT/LfLPlOkxez0TQ1VKif60JvGBrLVM3b6LWkxHsVhU
-	 kI1f4D/XBjcUEuXOLr6yPkvZ2PxJZn8LANGWenU/E+S4+edRe4LJm634d/0Y/4a13oByr
-	 mTbyXUvn4gj6KfpwNtsmdMbRe0lWtezrOYrThAkxbsh8FSNll4cUu9iFtTa4aXKojS0tk
-	 WDg3UovC7YRr1Ka4/gHe0wnNxiXN4pZl2qFmjvfjQfoymUG8K2Em+x6a0g5rEYQKyPqTn
-	 nZQ3g4Lx1PpR7E3GZPznIHPBOKOMeivtRPBhgYJbTME2rDTAMBD94yOcOitkwkfRQMQ==
+	bh=xPYRNnw6dUHz/asIj7JQyi2krQBy/r4Dl8niJgF90J4=;
+	b=AwmCxE/HP3jlrfZNbeiyGJJ27ozvdAUVEXAXc1JbHtTfWlYPz2iAvKvTxnmBTsnHE0fT
+	 Ve6ifNPrh2e7RRmgYEAaHTkKaHrdEnNnQWzt+Vc6YDswRpHv+o/Dp2Skd2zpkqeoag/ad
+	 jtFOM+Jx3+RMfgcmCGpDT5DNz4+l0fxquHqHFHvB3mtEDuL+tkSiW6cFs56xArjhH7qSS
+	 4994B1CgbR+6gWZD3XGwJ5+n6FrFXtnu9V/OM6RPcRL2e2MaHYJg5Diq/Lm19oY7Hhq9M
+	 NxCbqeJiy5QloexR/IAFnmZ4IrLvFYxpQX86cIEfyTUBSn+oDzPaw/0rE6SP+IcZMOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i0wkMMrQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Boo7Zzip;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F896606A32F;
-	Fri,  4 Dec 2026 10:10:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC43606A32D;
+	Fri,  4 Dec 2026 10:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i0wkMMrQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0AD11F000CE;
-	Fri,  4 Dec 2026 10:10:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Boo7Zzip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE7F41F00934;
+	Fri,  4 Dec 2026 10:10:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379039;
-	bh=qgSLK7T0hr0pbHx/N2vPDE/c7SZKzxAVj1omi8zEeZ8=;
+	s=korg; t=1796379041;
+	bh=xPYRNnw6dUHz/asIj7JQyi2krQBy/r4Dl8niJgF90J4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i0wkMMrQfOHxkC7jkchqTorykYYUS2CRvxCzAmv3N+y8cGiWz4/GnZohIz+jgV1lZ
-	 thZNgkb1nYknakw+ALmlqAx5VORW5iEv8aSHS/75WQfHJnYk/d4mHIuPkkAf21pP+a
-	 HG1eS/gmnQEkLvkDZuB3oj0cJdeI1+r/Dp6NHsoE=
+	b=Boo7Zzipl55LO/Ro6Pd0s9YquX3c5LFJn6ReS8PyDHeyjTx4m2pUP8i1ZqfjncBIc
+	 ppjbHgNfKVAx5Fb0OglLDWRGEPHH1Ku/lemSnJETZeCap5hW2+Bvlp6s2Utu6+Qu6i
+	 VQLK55XvpiyT5K2bsAyoFVxrVjDzghdLwwD1KUlc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cheng Xu <chengyou@linux.alibaba.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Mark Bundschuh <mkbund@amazon.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0001/1059] RDMA/erdma: Use IRQ-safe XArray helpers for QP and CQ tables
-Date: Fri,  4 Dec 2026 18:52:12 +0900
-Message-ID: <20261204100644.029969501@linuxfoundation.org>
+Subject: [PATCH 6.6 0001/1167] netfilter: nft_ct: expectation timeouts are passed in milliseconds
+Date: Fri,  4 Dec 2026 18:50:28 +0900
+Message-ID: <20261204100702.092070105@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -64,99 +65,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Cheng Xu <chengyou@linux.alibaba.com>
+From: Florian Westphal <fw@strlen.de>
 
-[ Upstream commit 00baeade709fb66da647e8327e8398bb532e30f7 ]
+[ Upstream commit 6fb421bd07f156cdf0cdede062d31f1c21def326 ]
 
-Locked QP and CQ lookups from EQ interrupts can deadlock with
-create-path XArray updates. If an interrupt arrives while the create
-path holds the plain xa_lock, the lookup spins forever trying to
-acquire the same lock.
+Userspace passes '5000' in case user asks for 5 seconds.
 
-Use IRQ-safe XArray helpers for all QP and CQ create-path updates,
-including the GSI QP store and error paths. Initialize both arrays with
-XA_FLAGS_LOCK_IRQ so sleeping allocations preserve interrupt state.
+Allowing for sub-second expectation lifetimes makes sense to me. so
+fix up the kernel side instead of munging nft to send a value rounded
+up to next second.
 
-[ The GSI QP create path is not present in 6.1.y, so omit that hunk. ]
+Also note that this violates nft convention of passing integers in
+network byte order, but we can't change this anymore.
 
-Fixes: 98df2aee1459 ("RDMA/erdma: Hold CQ references when processing EQ events")
-Fixes: a52eeff32024 ("RDMA/erdma: Hold QP references for AE and CM processing")
-Signed-off-by: Cheng Xu <chengyou@linux.alibaba.com>
-Link: https://patch.msgid.link/20260828030344.88021-1-chengyou@linux.alibaba.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
+Signed-off-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Stable-dep-of: 3679da4ad8be ("netfilter: nft_ct: move custom expectation support to helper")
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/erdma/erdma_main.c  |  4 ++--
- drivers/infiniband/hw/erdma/erdma_verbs.c | 16 ++++++++--------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ net/netfilter/nft_ct.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
-index 49d9319217414..ca93686b03784 100644
---- a/drivers/infiniband/hw/erdma/erdma_main.c
-+++ b/drivers/infiniband/hw/erdma/erdma_main.c
-@@ -500,8 +500,8 @@ static int erdma_ib_device_add(struct pci_dev *pdev)
- 	INIT_LIST_HEAD(&dev->cep_list);
+diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
+index 3a4f5c4da0e35..13e47c7b42785 100644
+--- a/net/netfilter/nft_ct.c
++++ b/net/netfilter/nft_ct.c
+@@ -1198,11 +1198,23 @@ struct nft_ct_expect_obj {
+ 	u32		timeout;
+ };
  
- 	spin_lock_init(&dev->lock);
--	xa_init_flags(&dev->qp_xa, XA_FLAGS_ALLOC1);
--	xa_init_flags(&dev->cq_xa, XA_FLAGS_ALLOC1);
-+	xa_init_flags(&dev->qp_xa, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_IRQ);
-+	xa_init_flags(&dev->cq_xa, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_IRQ);
- 	dev->next_alloc_cqn = 1;
- 	dev->next_alloc_qpn = 1;
++static int nft_ct_expect_timeout_get(const struct nlattr *attr, u32 *val)
++{
++	unsigned long jiffies_val = msecs_to_jiffies(nla_get_u32(attr));
++
++	if (jiffies_val > UINT_MAX)
++		return -ERANGE;
++
++	*val = jiffies_val;
++	return 0;
++}
++
+ static int nft_ct_expect_obj_init(const struct nft_ctx *ctx,
+ 				  const struct nlattr * const tb[],
+ 				  struct nft_object *obj)
+ {
+ 	struct nft_ct_expect_obj *priv = nft_obj_data(obj);
++	int err;
  
-diff --git a/drivers/infiniband/hw/erdma/erdma_verbs.c b/drivers/infiniband/hw/erdma/erdma_verbs.c
-index 2ddc56335b9a6..b848828287d19 100644
---- a/drivers/infiniband/hw/erdma/erdma_verbs.c
-+++ b/drivers/infiniband/hw/erdma/erdma_verbs.c
-@@ -693,9 +693,9 @@ int erdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
- 	kref_init(&qp->ref);
- 	init_completion(&qp->safe_free);
- 
--	ret = xa_alloc_cyclic(&dev->qp_xa, &qp->ibqp.qp_num, qp,
--			      XA_LIMIT(1, dev->attrs.max_qp - 1),
--			      &dev->next_alloc_qpn, GFP_KERNEL);
-+	ret = xa_alloc_cyclic_irq(&dev->qp_xa, &qp->ibqp.qp_num, qp,
-+				  XA_LIMIT(1, dev->attrs.max_qp - 1),
-+				  &dev->next_alloc_qpn, GFP_KERNEL);
- 	if (ret < 0) {
- 		ret = -ENOMEM;
- 		goto err_out;
-@@ -750,7 +750,7 @@ int erdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
- 	else
- 		free_kernel_qp(qp);
- err_out_xa:
--	xa_erase(&dev->qp_xa, QP_ID(qp));
-+	xa_erase_irq(&dev->qp_xa, QP_ID(qp));
- err_out:
- 	return ret;
- }
-@@ -1433,9 +1433,9 @@ int erdma_create_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
- 	refcount_set(&cq->refcount, 1);
- 	init_completion(&cq->free);
- 
--	ret = xa_alloc_cyclic(&dev->cq_xa, &cq->cqn, cq,
--			      XA_LIMIT(1, dev->attrs.max_cq - 1),
--			      &dev->next_alloc_cqn, GFP_KERNEL);
-+	ret = xa_alloc_cyclic_irq(&dev->cq_xa, &cq->cqn, cq,
-+				  XA_LIMIT(1, dev->attrs.max_cq - 1),
-+				  &dev->next_alloc_cqn, GFP_KERNEL);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -1482,7 +1482,7 @@ int erdma_create_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
+ 	if (!tb[NFTA_CT_EXPECT_L4PROTO] ||
+ 	    !tb[NFTA_CT_EXPECT_DPORT] ||
+@@ -1238,8 +1250,11 @@ static int nft_ct_expect_obj_init(const struct nft_ctx *ctx,
+ 		return -EOPNOTSUPP;
  	}
  
- err_out_xa:
--	xa_erase(&dev->cq_xa, cq->cqn);
-+	xa_erase_irq(&dev->cq_xa, cq->cqn);
++	err = nft_ct_expect_timeout_get(tb[NFTA_CT_EXPECT_TIMEOUT], &priv->timeout);
++	if (err)
++		return err;
++
+ 	priv->dport = nla_get_be16(tb[NFTA_CT_EXPECT_DPORT]);
+-	priv->timeout = nla_get_u32(tb[NFTA_CT_EXPECT_TIMEOUT]);
+ 	priv->size = nla_get_u8(tb[NFTA_CT_EXPECT_SIZE]);
  
- 	return ret;
- }
+ 	return nf_ct_netns_get(ctx->net, ctx->family);
+@@ -1259,7 +1274,7 @@ static int nft_ct_expect_obj_dump(struct sk_buff *skb,
+ 	if (nla_put_be16(skb, NFTA_CT_EXPECT_L3PROTO, htons(priv->l3num)) ||
+ 	    nla_put_u8(skb, NFTA_CT_EXPECT_L4PROTO, priv->l4proto) ||
+ 	    nla_put_be16(skb, NFTA_CT_EXPECT_DPORT, priv->dport) ||
+-	    nla_put_u32(skb, NFTA_CT_EXPECT_TIMEOUT, priv->timeout) ||
++	    nla_put_u32(skb, NFTA_CT_EXPECT_TIMEOUT, jiffies_to_msecs(priv->timeout)) ||
+ 	    nla_put_u8(skb, NFTA_CT_EXPECT_SIZE, priv->size))
+ 		return -1;
+ 
+@@ -1309,7 +1324,7 @@ static void nft_ct_expect_obj_eval(struct nft_object *obj,
+ 		          &ct->tuplehash[!dir].tuple.src.u3,
+ 		          &ct->tuplehash[!dir].tuple.dst.u3,
+ 		          priv->l4proto, NULL, &priv->dport);
+-	exp->timeout += priv->timeout * HZ;
++	exp->timeout += priv->timeout;
+ 
+ 	if (nf_ct_expect_related(exp, 0) != 0)
+ 		regs->verdict.code = NF_DROP;
 -- 
 2.53.0
 
