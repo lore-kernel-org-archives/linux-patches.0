@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383139;
-	b=BazI2srdUOR6mePeC9TTXVLSWci/eeYd/0xoeCd/vxeRPcjBlluYcnw6FfT60hhqkmpN
-	 1fMHgr6QaBcyzheeGNb0GnnaYtGh6BiCGMKwGBaQlHH6GfqCCaz6UBTOvPH5GYMOuzKe2
-	 0cUTQ/WH9LpWYWB1ZsW97xxzYncz3H2R2rvWd/4bhJ6btkhUFg6qvvmjaF+rSgfT9Llr0
-	 Kpg+qu4GJRyaaZDn1fzBh2NhO2yMWEuYUFkv2Eyd/CZMQsbSvrllJQlikwcPVIc1vvveg
-	 Zg3GFJe5xOJ6ngwIo6lG06XRUnAPHe3qNvuZ/l2o8M+cmSDSle3HhQ2RCYOjt9pldSg==
+	t=1796383141;
+	b=Ki6Dl97+e0/Rxb8JxaUK8pwVRQ6P/Z4iYm87lQBjXZYB2mWcg0wtvqf6EpZj/NhJpBPO
+	 W/VimjVbm0AqruQO0fvZ+OmFqTgZZgIpnlRGrAmwWvWJ8+yjGiImO6qdVwbfQnXBtpBfi
+	 BShCepEArAL6rrxYOm0qSo/SBGFWAmhh015VES3L1gxyqKIikCw+Ldx8GTTh64WNFnNpB
+	 kD/nniF9iHmtNd59y2HtjdcKQcyYgPZ3WzioiLZkcPtJyC13acT/zKZfDLvlP0YVEUweD
+	 6rmUdzig8C856JxMFFsNxelHUp5svECkyJvLy/ICGxNDcmiJw5kCstgUJ3riBu8BF6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383141;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G2r7EK0jnCTGKwJep6PbNbKjyXdfpjyU8L+EUUNM7JI=;
-	b=LgTtdD2UttPwShS3cdEvljicaQMz+e42DLsySCyXj2MLnIBb3IGZD7VRU8E+Vu/96iBJ
-	 1m/8wlVLbxts9LtYclY5Tnm9kBkfK4IxHh5idn3wE6tp41lwNeRcYDDox0wgAS34deFV9
-	 nvX9f1UXz0vf3yb+Rr06/u5XNkxHLarsdEmm2f7JOfYmumMC196EE1lU0WSDZFnzdvN4j
-	 u6eL0EkD2lv8UsbfcwfVU5/Ef1Hski2D8fFDzvXTaMUY6fQAoMe2MJD4Gmn2t8tajw9Xr
-	 CKPNAVdMQOB6xLpCvOJiOC6gvsJT4RpG23dmZg2XdAGZ+jo/hyIvs4hEF4iFftmv+jA==
+	bh=l56clUXhiTzmorRUrqN96kx2MqApe2mT1itlkHdREpE=;
+	b=JGikNsGkuNM0CX2Za9eWYEdzqCXYzQfbW1LjIDjTgFlNlS8+lfU5FNaG0jZR41MEnMbH
+	 uVkKlT6cSC4kJXuMWzm9bFvj9YdIdgJqofcKFItskRo4mxSoL2ym7gBHxV2dn8zimbp5v
+	 g6cArIfGfJCZsDIjiiNLKbK8ct9v6kgT6NsdT9qYJc9JZh7VaIT14AByl1+svjS2zIGH0
+	 9fnmUVGoWP8b1ohsxhPmxPR4tH8vbi3mtWhkjpqneN/OpzzEPk1jxQhzuaTHGd6nZIDs7
+	 PleuqFIVWVv3WxKXaLstyGUNCXFAVYDzWIy31DnhrLaGfVoyyEa+VCon5IQJe/mPg7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CBx2yStA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1cynlxVu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F192606A689;
-	Fri,  4 Dec 2026 11:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B42606A334;
+	Fri,  4 Dec 2026 11:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CBx2yStA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192CD1F00897;
-	Fri,  4 Dec 2026 11:18:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1cynlxVu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6AF71F000CE;
+	Fri,  4 Dec 2026 11:19:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383138;
-	bh=G2r7EK0jnCTGKwJep6PbNbKjyXdfpjyU8L+EUUNM7JI=;
+	s=korg; t=1796383141;
+	bh=l56clUXhiTzmorRUrqN96kx2MqApe2mT1itlkHdREpE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CBx2yStANIMA+zM9RHpE6ogu9YhttHXJ/+9SMG1IasNmyKyD18VYwgjubgtuPx86b
-	 vW2aWXgetGr81AhH14Vr/c772ND3bU60LhcaZe3NrKt/4Tb5c6yO0dmPESqWLHmAFE
-	 zmDJAoV+fbg+T6qSRcvsV745PK8q6hDBLAPT5I60=
+	b=1cynlxVuddcMSnb5bm5wbH5GwkRFVFIbzH35vHGftlbOiGfgu1Q8MUBB6aY8wfZ5P
+	 //fcehv5/xnqBjetKzcm4lhAJI65FKn/ZLQBFrbdhiWRSbFmi7Vf71qUKOxYFGbiUZ
+	 MWglfu+BRycMVkjb2krgOsMUiEVJYT8r65i4O4s8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 100/555] Revert "mm/hugetlb_vmemmap: fix incorrect vmemmap restore in rollback"
-Date: Fri,  4 Dec 2026 19:02:23 +0900
-Message-ID: <20261204100611.214856504@linuxfoundation.org>
+Subject: [PATCH 6.12 101/555] selftests: net: reuseport_bpf_numa: include stdbool.h
+Date: Fri,  4 Dec 2026 19:02:24 +0900
+Message-ID: <20261204100611.263347041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -66,90 +66,33 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-This reverts commit 4b7920465ee8e19fa0837ef26e64d7b2ee9d0bdd.
+The backport of commit 88b8d85e889e ("selftests: net: reuseport_bpf_numa:
+consider cpuless numa node") uses bool, and nothing this file includes
+provides it in this tree, so the selftest fails to build with "unknown
+type name 'bool'".
+
+Upstream fixed this with commit f2662ec26b26 ("selftests: kselftest:
+Create ksft_print_dbg_msg()"), which includes stdbool.h from kselftest.h.
+That commit breaks the nolibc selftests that include kselftest.h in this
+tree, so include <stdbool.h> here instead.
 
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/hugetlb_vmemmap.c | 36 ++++++++++++++++++------------------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ tools/testing/selftests/net/reuseport_bpf_numa.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 52e68a7df2c88..1394c13c1516f 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -207,8 +207,6 @@ static void vmemmap_remap_pte(pte_t *pte, unsigned long addr,
- 
- 	/* Remapping the head page requires r/w */
- 	if (unlikely(walk->nr_walked == 0 && walk->vmemmap_head)) {
--		VM_WARN_ON_ONCE(!PageHead((const struct page *)addr));
--
- 		list_del(&walk->vmemmap_head->lru);
- 
- 		/*
-@@ -220,8 +218,6 @@ static void vmemmap_remap_pte(pte_t *pte, unsigned long addr,
- 
- 		entry = mk_pte(walk->vmemmap_head, PAGE_KERNEL);
- 	} else {
--		VM_WARN_ON_ONCE(!PageTail((const struct page *)addr));
--
- 		/*
- 		 * Remap the tail pages as read-only to catch illegal write
- 		 * operation to the tail pages.
-@@ -236,28 +232,33 @@ static void vmemmap_remap_pte(pte_t *pte, unsigned long addr,
- static void vmemmap_restore_pte(pte_t *pte, unsigned long addr,
- 				struct vmemmap_remap_walk *walk)
- {
--	struct page *src = pte_page(ptep_get(pte)), *dst;
-+	struct page *page;
-+	struct page *from, *to;
-+
-+	page = list_first_entry(walk->vmemmap_pages, struct page, lru);
-+	list_del(&page->lru);
- 
- 	/*
--	 * When rolling back vmemmap_remap_free(), keep the copied head page
--	 * mapping and restore only PTEs currently pointing at the shared tail
--	 * page.
-+	 * Initialize tail pages in the newly allocated vmemmap page.
-+	 *
-+	 * There is folio-scope metadata that is encoded in the first few
-+	 * tail pages.
-+	 *
-+	 * Use the value last tail page in the page with the head page
-+	 * to initialize the rest of tail pages.
- 	 */
--	if (walk->vmemmap_tail && walk->vmemmap_tail != src)
--		return;
--
--	VM_WARN_ON_ONCE(PageHead((const struct page *)addr));
--
--	dst = list_first_entry(walk->vmemmap_pages, struct page, lru);
--	list_del(&dst->lru);
--	copy_page(page_to_virt(dst), page_to_virt(src));
-+	from = compound_head((struct page *)addr) +
-+		PAGE_SIZE / sizeof(struct page) - 1;
-+	to = page_to_virt(page);
-+	for (int i = 0; i < PAGE_SIZE / sizeof(struct page); i++, to++)
-+		*to = *from;
- 
- 	/*
- 	 * Makes sure that preceding stores to the page contents become visible
- 	 * before the set_pte_at() write.
- 	 */
- 	smp_wmb();
--	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	set_pte_at(&init_mm, addr, pte, mk_pte(page, PAGE_KERNEL));
- }
- 
- /**
-@@ -323,7 +324,6 @@ static int vmemmap_remap_free(unsigned long start, unsigned long end,
- 	 */
- 	walk = (struct vmemmap_remap_walk) {
- 		.remap_pte	= vmemmap_restore_pte,
--		.vmemmap_tail	= vmemmap_tail,
- 		.vmemmap_pages	= vmemmap_pages,
- 		.flags		= 0,
- 	};
+diff --git a/tools/testing/selftests/net/reuseport_bpf_numa.c b/tools/testing/selftests/net/reuseport_bpf_numa.c
+index b04b511809ad2..627b56f0129c0 100644
+--- a/tools/testing/selftests/net/reuseport_bpf_numa.c
++++ b/tools/testing/selftests/net/reuseport_bpf_numa.c
+@@ -14,6 +14,7 @@
+ #include <linux/in.h>
+ #include <linux/unistd.h>
+ #include <sched.h>
++#include <stdbool.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
 -- 
 2.53.0
 
