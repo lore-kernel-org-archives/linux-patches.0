@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387910;
-	b=VV5Pz8/qQ+RZpajDH+fuVGlppA7xfouPaJTrGZHTfuZhEw1sRtkO1tpM0KaXx56MZNoY
-	 uFAUO/CJT/pKshKzt37UXMJe12H88mtclWmhCuLzSlOjes4ywnEMyP3fRJRFefalVA5X1
-	 R7eSbZbKHhjxeVtrDiiuxpNYKXFXBpxzE9LOXWQnY6IH6089GxGmsaS6UwRmxSYz9SUTB
-	 6dEyvPx7iyjCiHyBEe0lUp/kJwsQY+BeYmSXKOaEaXadSqyRL7SfjhB6pjc5XuPD3XH1r
-	 sTKnI5IC054s+/ew/7HDo6W8tYvXUel4K+S5lyj5m24NyzJQJZuAtci3Fod7wfFN6lQ==
+	t=1796387913;
+	b=PBZlIjKQ0qcCQ2zOStJurnt0riKzCyjVNdi6ZgdZASG/zQj6xU3xMSxoTiP3ME8+qa2Z
+	 WppEUs4spl4CbO66n/pr5fM/KlEjo90/BLrvE1LaTHqTd3m5/2FHsn3xDI7YJCJAJok/Q
+	 5y3VO2gvqjZkaqFvSQNAI0aotevBymKIxWaswKdEIGpkgxFYEZg920cvkiox2EJn2DocS
+	 zpK14gMlJwt8/yzJLxjpo6OlEjngyd4SZLPbpfpNWiH/FSJ0Af0Was9M775nhq4osGSpx
+	 vffvas/e9tJupfTy2nUZDZQpA6KTXdWw1K8LPujtN4wFIUbg9mxY7OrFcNKfcWubovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387913;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dieutcuRioedFzJO2xni+RKtQUJBdJjEhTqDzcjgXiw=;
-	b=gcA3jy8JRxvUmUtcaD3ZlAtJVuwvjDbl1lqEndoP7Xw9riiIEgAFHiEu6/w7UOBxy25q
-	 szCLxKIqIrw/GCMirsGpoRLjgI0dE8sQZudU3rwIDT7FDRCpPYbIugV9jRKDrRdnTnann
-	 NzkXZVmZzM0MhUkZccAG0rxLPDqblZgzgPLUYtDNgBdyZxiCf1t1233IplhFRfZwu9keg
-	 y/7QDcH/GO600TSmM+b7mFSmlmcBhOc49hMyh31JAu9e4mFfzbxIViGc5mxz7QgHVLmlh
-	 xfP9Nub4XxKXmwkgsAFqkMOWC7xMLl9dcw7K6PKUUekjvxopFdlMy9O1NSiTYwpDshA==
+	bh=05FWlk80ZfITDJkhI/a3lcuPU3SVIaZk6UqQrovd2Gc=;
+	b=mXB6KtQWmpmHH11q9PqZ3nz71hBT2h3XfTYixBB1k7FuUB2yoQ1w4GZ/xQ11BOSLQgX8
+	 +qDcdKXtHUqC7w8CYC9I6FmoWxxV5s8gQrve0Uc2IEiAB5ujDPkIttzhMILPY9r8DtmUK
+	 FyhT6jyRwzQjmAbV2T1MhWLj+eH704mr1BXoORpfDnANucGPSeMwKPr7fX0AxSzRwDyRB
+	 yCKqLuoUArEkt3VueJ12LpSJiGEykkiCueR/CyDBvCMGj17Ye+MX80BC3o1ilkVS84gOP
+	 e6lVMj/Rrt0a6qZRC/OrCcSiJVwaVI+D3Yqw+aC85rScgX9+5Zi8EU5Qp65jRNPwfvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aKabd9FY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ASllxaJ/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CE0606A322;
-	Fri,  4 Dec 2026 12:38:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20BE606A32C;
+	Fri,  4 Dec 2026 12:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aKabd9FY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 301B41F000C2;
-	Fri,  4 Dec 2026 12:38:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ASllxaJ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F09A1F000CE;
+	Fri,  4 Dec 2026 12:38:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387910;
-	bh=dieutcuRioedFzJO2xni+RKtQUJBdJjEhTqDzcjgXiw=;
+	s=korg; t=1796387912;
+	bh=05FWlk80ZfITDJkhI/a3lcuPU3SVIaZk6UqQrovd2Gc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aKabd9FYp1AXzSJrKdP+XYydWT5Zvj38r2WQ4OWPnQ+CyejG6U8CglqTuohZGP8Pu
-	 ly8ZlYUp5nn+bx0Zm8MmrMwGKhX1Od2YMQc7bepU7wLcKAgW2QYvL1+GU9Pa5i9tPj
-	 HKeiLdp8qfEsK73vlcAnoHVhgUu1PQKctPu7raLw=
+	b=ASllxaJ/pOJava0LTHuYePQ/I/FZ0Kk/13VRKH0IS8jTyulYEh7v37zU1Q6K2DsPN
+	 kvCU5wX230pEeP0r4uTroYUemYZc3dvc9M+s6TkWjdyeiG8tqCpPyOSsCcX+d6iWgU
+	 e1L7/lpeq+nN4VBreFstBm0a6VGj4nsWRVtSp9fI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Berg <johannes.berg@intel.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Reinette Chatre <reinette.chatre@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0367/1059] wifi: mac80211: fix mbssid/rnr allocation in beacon data
-Date: Fri,  4 Dec 2026 18:58:18 +0900
-Message-ID: <20261204100653.783849268@linuxfoundation.org>
+Subject: [PATCH 6.1 0368/1059] fs/resctrl: Ensure default group reports tasks on monitor-only systems
+Date: Fri,  4 Dec 2026 18:58:19 +0900
+Message-ID: <20261204100653.811332558@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,114 +70,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Tony Luck <tony.luck@intel.com>
 
-[ Upstream commit baf0d4feed2f0fed8e045f948534a4bd43ae464e ]
+[ Upstream commit 2c10b3fa5bdf61e344bc522e6c2e00d870ce7ab8 ]
 
-These structs are placed after the tail, but that can make
-them unaligned. Change the order so the structs are after
-one another, and then followed by the head/tail/elements.
+resctrl can be mounted on a system that supports monitoring but not allocation.
 
-Assisted-by: LLM
-Fixes: 2b3171c6fe0a ("mac80211: MBSSID beacon handling in AP mode")
-Link: https://patch.msgid.link/20261005224950.2f554b2c7c10.Ie961eb6b1435f956446e052936258758b966c67f@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-[ sashal: Adjusted declarations to keep u32 changed and add u8 *pos, and dropped the old && guard in the old-RNR lookup since the patch moves it into the old->mbssid_ies branch. ]
+On such a system reading the "tasks" file in the default group reports no
+tasks, even when there are tasks assigned to the default group. This problem
+occurs because the check for whether a task belongs to a CTRL_MON group is
+gated by a check for whether the system supports allocation.
+
+The resctrl_arch_alloc_capable() check in is_closid_match() breaks task
+reporting for the default group on monitor-only systems so remove this check.
+On systems that support allocation the check is redundant.
+
+Fixes: e6b2fac36fcc ("x86/resctrl: Use is_closid_match() in more places")
+Closes: https://sashiko.dev/#/patchset/20260831174421.13921-1-tony.luck%40intel.com?part=9
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Tony Luck <tony.luck@intel.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Link: https://patch.msgid.link/20261009193923.15498-1-tony.luck@intel.com
+[ sashal: Removed the rdt_alloc_capable term from is_closid_match() in the old arch/x86/kernel/cpu/resctrl/rdtgroup.c location, since this tree has no resctrl_arch_alloc_capable() and compares t->closid directly. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/cfg.c | 53 +++++++++++++++++++++++++++-------------------
- 1 file changed, 31 insertions(+), 22 deletions(-)
+ arch/x86/kernel/cpu/resctrl/rdtgroup.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 16bd28290ae68..216e49359b9a1 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -1120,6 +1120,7 @@ static int ieee80211_assign_beacon(struct ieee80211_sub_if_data *sdata,
- 	struct beacon_data *new, *old;
- 	int new_head_len, new_tail_len;
- 	int size, err;
-+	u8 *pos;
- 	u32 changed = BSS_CHANGED_BEACON;
- 	struct ieee80211_bss_conf *link_conf = link->conf;
+diff --git a/arch/x86/kernel/cpu/resctrl/rdtgroup.c b/arch/x86/kernel/cpu/resctrl/rdtgroup.c
+index 6de03440d66ae..7100cda2ea4ab 100644
+--- a/arch/x86/kernel/cpu/resctrl/rdtgroup.c
++++ b/arch/x86/kernel/cpu/resctrl/rdtgroup.c
+@@ -611,8 +611,7 @@ static int __rdtgroup_move_task(struct task_struct *tsk,
  
-@@ -1147,20 +1148,16 @@ static int ieee80211_assign_beacon(struct ieee80211_sub_if_data *sdata,
- 	/* new or old multiple BSSID elements? */
- 	if (params->mbssid_ies) {
- 		mbssid = params->mbssid_ies;
--		size += struct_size(new->mbssid_ies, elem, mbssid->cnt);
--		if (params->rnr_ies) {
--			rnr = params->rnr_ies;
--			size += struct_size(new->rnr_ies, elem, rnr->cnt);
--		}
--		size += ieee80211_get_mbssid_beacon_len(mbssid, rnr,
--							mbssid->cnt);
-+		rnr = params->rnr_ies;
- 	} else if (old && old->mbssid_ies) {
- 		mbssid = old->mbssid_ies;
-+		rnr = old->rnr_ies;
-+	}
-+
-+	if (mbssid) {
- 		size += struct_size(new->mbssid_ies, elem, mbssid->cnt);
--		if (old && old->rnr_ies) {
--			rnr = old->rnr_ies;
-+		if (rnr)
- 			size += struct_size(new->rnr_ies, elem, rnr->cnt);
--		}
- 		size += ieee80211_get_mbssid_beacon_len(mbssid, rnr,
- 							mbssid->cnt);
- 	}
-@@ -1172,26 +1169,38 @@ static int ieee80211_assign_beacon(struct ieee80211_sub_if_data *sdata,
- 	/* start filling the new info now */
+ static bool is_closid_match(struct task_struct *t, struct rdtgroup *r)
+ {
+-	return (rdt_alloc_capable &&
+-	       (r->type == RDTCTRL_GROUP) && (t->closid == r->closid));
++	return (r->type == RDTCTRL_GROUP && t->closid == r->closid);
+ }
  
- 	/*
--	 * pointers go into the block we allocated,
--	 * memory is | beacon_data | head | tail | mbssid_ies | rnr_ies
-+	 * pointers go into the block we allocated, the order in memory is
-+	 *  - struct beacon_data
-+	 *  - struct mbssid_ies (including variable array)
-+	 *  - struct rnr_ies (including variable array)
-+	 *  - beacon head
-+	 *  - beacon tail
-+	 *  - mbssid/rnr elements
-+	 * so that the structs (which contain pointers) are all aligned
- 	 */
--	new->head = ((u8 *) new) + sizeof(*new);
--	new->tail = new->head + new_head_len;
--	new->head_len = new_head_len;
--	new->tail_len = new_tail_len;
--	/* copy in optional mbssid_ies */
-+	pos = (u8 *)(new + 1);
- 	if (mbssid) {
--		u8 *pos = new->tail + new->tail_len;
--
- 		new->mbssid_ies = (void *)pos;
- 		pos += struct_size(new->mbssid_ies, elem, mbssid->cnt);
--		pos += ieee80211_copy_mbssid_beacon(pos, new->mbssid_ies,
--						    mbssid);
- 		if (rnr) {
- 			new->rnr_ies = (void *)pos;
- 			pos += struct_size(new->rnr_ies, elem, rnr->cnt);
--			ieee80211_copy_rnr_beacon(pos, new->rnr_ies, rnr);
- 		}
-+	}
-+
-+	new->head = pos;
-+	new->head_len = new_head_len;
-+	pos += new_head_len;
-+	new->tail = pos;
-+	new->tail_len = new_tail_len;
-+	pos += new_tail_len;
-+
-+	/* copy in optional mbssid_ies */
-+	if (mbssid) {
-+		pos += ieee80211_copy_mbssid_beacon(pos, new->mbssid_ies,
-+						    mbssid);
-+		if (rnr)
-+			ieee80211_copy_rnr_beacon(pos, new->rnr_ies, rnr);
- 		/* update bssid_indicator */
- 		link_conf->bssid_indicator =
- 			ilog2(__roundup_pow_of_two(mbssid->cnt + 1));
+ static bool is_rmid_match(struct task_struct *t, struct rdtgroup *r)
 -- 
 2.53.0
 
