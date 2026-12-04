@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387915;
-	b=Ua8L/WuXrOIVb2zIcKebs2webWIPMIxtVf47RVUb5ylsuZxc7zdX+eLwQbQ44umK/+p1
-	 xQmSP+wYEM6TNjyM+bLym/VCZG3chzctH+i/pQ2a4zOTF84Uv3IJhJ7DYzkB3plkeV+WF
-	 q+24XxrtxHVu/A8TAiadZEBYLdnELxoSObHs0K4wEPb2cpW1SZwkhzLLTasOs3uEI1ISq
-	 gvaYl2s8W7JJFtEEIfUFN1QBrT5qGozugmgY+pDTw5p2GTMbwpYtAOOqDfdfg6jWwlg6W
-	 vqZII7SSVhsaW+wkRC3HYmVgUviGY4XNsRG1RmGw7vtP5PXR5TPzIsKlBRp6lNt/Ppw==
+	t=1796387917;
+	b=0RC+H4TLaQyqNGRACQx3WwLH9kwRbzpwlma0AIZQVQMQ3uk1lCfqpVPOIIb+VRhewQ+Q
+	 zsAXBKpXIFV3gnm8PIR34dlB0i1NBxeoMyzC830o05Qgfg5a+bAINjfkdNUgAkgs4nFs1
+	 iE6J9YeW4x04sfjwXOhlWgcbYs3Y3gyDq2+8U8shmSou7W/YroLO8KE4RZNGMiG4kCptq
+	 6YhMJDnrlBf9pPOn4REbRn0xxg3ep8uy9if5nf6W4PK0/U3VCP2WsW7U/LRGRp/8ULIeP
+	 DDGnXe36ejMvNmRWFHoMW9+w/j/tiYCMTbA4rpp3mevxXg4Y71ClnSNYyJ3ZI+QWJbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387917;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vx6BwWNsH7kXlv4vVoCIhpRAi3+jvzL/y4rG5PCCRrA=;
-	b=LbQBqJdmKQrLAwW1TpKRSnO4L5REx1FAMM8LcfdabZSt8fkd2lvXqfFB9AXKm6RuVrH3
-	 +cLMZu9GOx8BDKQdsXXlc3p0Xrs83baHCtO1lbB+PmtF6ltwEfbDXMuRum19ui5v/9z6I
-	 pIswJEY8y9/6od4ytt/1iEm64bsjYcbwMqiKj9lgwoxFWvoGrSAmI+cEvbNBHX+xIQ4X1
-	 /k6h8UTNe4uu3GLL0/VkjtqE04tyw9NnlXVANhyUbGGIXNojsG6jtwJqodq9B3Ou4MfYs
-	 gyTal8YLGs7wWqkiZr3yCtTUplmEewkyOnA/pYNbo1nD3TebzyCTlx69OkIa7/hzkrw==
+	bh=ELN1IRrVKh8p8Jm3XFL98usoz6zSTiuRZe0gMA/fInA=;
+	b=BbsoiqOuwElQsu6Uhp05YN/02oVEaSNRMDWWDlA8CDeb5b6D+iHpVj0A3olSn2xTYX1o
+	 59ox0SnmtbqxPNxEhg/8JoemK0mlbNNdpzVA/qZj1BolRQHMDmE2yeIwPIL9s6ZlOOLkc
+	 KObVmRcaIB0mWQoJDRZgkXSDRzgin4t+vxXefug+VkJcN7D79fhGqa8Vx81+24ON5zYtT
+	 0qYhEW6UuZ8+DnaVqPmnwFD830cxAxkS1es/QEjFl7jhrHnayAG3KygU0Q+66Xuwa7ggl
+	 4FNwpKgLtAnEIgy0wn9GuKNhkMRgOH2dHhL4BEcHLoesjNDzIfJPht+iCN6EQYouTOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLqosJf+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aTJDT61v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B56B606A322;
-	Fri,  4 Dec 2026 12:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D84606A322;
+	Fri,  4 Dec 2026 12:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLqosJf+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A53701F000C2;
-	Fri,  4 Dec 2026 12:38:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aTJDT61v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0953C1F000CE;
+	Fri,  4 Dec 2026 12:38:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387915;
-	bh=Vx6BwWNsH7kXlv4vVoCIhpRAi3+jvzL/y4rG5PCCRrA=;
+	s=korg; t=1796387917;
+	bh=ELN1IRrVKh8p8Jm3XFL98usoz6zSTiuRZe0gMA/fInA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OLqosJf+5gx21yM+eR/fbxwScZ6EKfv2FPfyG//XF2dH+DkieGxYBbIN+mOD/Dah+
-	 3ohmxBqtAm1deibT8M9Wk8c3tlQfjohryOrLVYrMn5LW966vXdWoMURe+/vmKrhmXG
-	 K+ScnVCezAFKbhfcz56HScwlHXdkdjiYAZyH5e+U=
+	b=aTJDT61vats779wEC67npAdZEYk6tw42KlRQaPX08eMkYSwT9Ut1hRCg5OLLlB2iO
+	 8GAgUpWZ2OTq/F46njlPFlmxzOSgdqBT2u4mBrJfSd0nWhw+nz48YWq2yZmk0qXkpR
+	 NBRYlhiYmCfL9FfGjaoyInvo6nB7JhF+DaGJ80yY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Quanye Yang <quanyeyang@proton.me>,
-	Farhad Alemi <farhad.alemi@berkeley.edu>,
-	Jack Wang <jinpu.wang@cloud.ionos.com>,
+	Jacob Moroni <jmoroni@google.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0369/1059] RDMA/rtrs-clt: Fix recv repost to satisfy ib_drain_rq
-Date: Fri,  4 Dec 2026 18:58:20 +0900
-Message-ID: <20261204100653.839417033@linuxfoundation.org>
+Subject: [PATCH 6.1 0370/1059] RDMA/core: Clear driver_udata before destroying objects in rdma_core
+Date: Fri,  4 Dec 2026 18:58:21 +0900
+Message-ID: <20261204100653.865744625@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,129 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Quanye Yang <quanyeyang@proton.me>
+From: Jacob Moroni <jmoroni@google.com>
 
-[ Upstream commit 3255d6b83491574b115806ec958d8f6ca090fa9c ]
+[ Upstream commit d37e98844afea39a9614cac0de837701263c90f7 ]
 
-On disconnect the client error recovery path calls ib_drain_qp(), which
-requires one free RQ slot and that no recv WQEs are posted while the
-queue is being drained.
+When uobject creation fails while copying user output data (i.e.,
+after the HW object has been created), it calls
+rdma_alloc_abort_uobject() with hw_obj_valid=true which then
+invokes the object's destroy callback, but passes the
+uverbs_attr_bundle from the original creation command.
 
-When the server is loaded with always_invalidate=N, the path does not
-advertise RTRS_MSG_NEW_RKEY_F.  A client-requested invalidation is then
-a standalone SEND_WITH_INV.  The recv completion path did not repost
-that WQE; it posted two empty recv WQEs later, when the RDMA-with-IMM
-response carried RTRS_IO_RSP_W_INV_IMM.  If the invalidate receive
-never arrived, each such response increased RQ occupancy by one until
-ib_post_recv() started returning -ENOMEM and __ib_drain_rq() failed
-with:
+The issue is that drivers are expected to validate the udata
+and return an error if there's unexpected content, and data from
+the wrong command counts as "unexpected content", so this ends
+up causing the driver's destroy call to fail.
 
-  failed to drain recv queue: -12
+A similar issue exists in the rereg_mr path when a new MR
+is created and the old one is destroyed.
 
-Repost one empty recv WQE for every receive completion, including
-SEND_WITH_INV completions on the always_invalidate=N path, and only
-while the path is still connected so CQ polling cannot race with
-ib_drain_qp().  Size IO connection RQs to 2 * queue_depth + 1 to match
-the posted recv count and leave the drain slot.
+Fix this by clearing driver_udata before invoking the driver's
+destroy method.
 
-Tested with a synthetic RTRS client flooding unpaired
-RTRS_IO_RSP_W_INV_IMM messages; error recovery no longer triggers
-__ib_drain_rq() warnings.
-
-Fixes: 6a98d71daea1 ("RDMA/rtrs: client: main functionality")
-Signed-off-by: Quanye Yang <quanyeyang@proton.me>
-Link: https://lore.kernel.org/linux-rdma/CA+0ovCihE2_pxLimjmmR8NMz4g-ie8dvvq1jmAj-Om33y3Vzfg@mail.gmail.com
-Link: https://patch.msgid.link/20261005-rtrs-fix-ib-drain-rq-v2-1-35535a3ed115@proton.me
-Tested-by: Quanye Yang <quanyeyang@proton.me>
-Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Acked-by: Jack Wang <jinpu.wang@cloud.ionos.com>
+Fixes: 6e0954b11c05 ("RDMA/uverbs: Allow drivers to create a new HW object during rereg_mr")
+Fixes: 0ac8903cbbe6 ("RDMA/core: Allow the ioctl layer to abort a fully created uobject")
+Signed-off-by: Jacob Moroni <jmoroni@google.com>
+Link: https://patch.msgid.link/20261006152908.888059-1-jmoroni@google.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: kept the branch's existing min_t(int, ...) layout and %d error print, changing only the recv WR factor from 3 to 2 instead of upstream's plain min() form. ]
+[ sashal: Backport calls the existing out-of-line uverbs_get_cleared_udata() in rdma_core.c only, skipping the header inline move and the create_qp() cleanup because this tree's layout lacks them. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/ulp/rtrs/rtrs-clt.c | 45 +++++++++-----------------
- 1 file changed, 15 insertions(+), 30 deletions(-)
+ drivers/infiniband/core/rdma_core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/infiniband/ulp/rtrs/rtrs-clt.c b/drivers/infiniband/ulp/rtrs/rtrs-clt.c
-index 7e592e3c04c6c..846a3b17afcd6 100644
---- a/drivers/infiniband/ulp/rtrs/rtrs-clt.c
-+++ b/drivers/infiniband/ulp/rtrs/rtrs-clt.c
-@@ -582,25 +582,21 @@ static struct ib_cqe io_comp_cqe = {
- 	.done = rtrs_clt_rdma_done
- };
- 
--/*
-- * Post x2 empty WRs: first is for this RDMA with IMM,
-- * second is for RECV with INV, which happened earlier.
-- */
--static int rtrs_post_recv_empty_x2(struct rtrs_con *con, struct ib_cqe *cqe)
-+static int rtrs_clt_repost_recv(struct rtrs_clt_con *con)
- {
--	struct ib_recv_wr wr_arr[2], *wr;
--	int i;
-+	struct rtrs_clt_path *clt_path = to_clt_path(con->c.path);
-+	int err;
- 
--	memset(wr_arr, 0, sizeof(wr_arr));
--	for (i = 0; i < ARRAY_SIZE(wr_arr); i++) {
--		wr = &wr_arr[i];
--		wr->wr_cqe  = cqe;
--		if (i)
--			/* Chain backwards */
--			wr->next = &wr_arr[i - 1];
--	}
-+	if (READ_ONCE(clt_path->state) != RTRS_CLT_CONNECTED)
-+		return 0;
- 
--	return ib_post_recv(con->qp, wr, NULL);
-+	err = rtrs_post_recv_empty(&con->c, &io_comp_cqe);
-+	if (err) {
-+		rtrs_err(con->c.path, "rtrs_post_recv_empty(): %pe\n",
-+			 ERR_PTR(err));
-+		rtrs_rdma_error_recovery(con);
-+	}
-+	return err;
+diff --git a/drivers/infiniband/core/rdma_core.c b/drivers/infiniband/core/rdma_core.c
+index 29b1ab1d5f933..54d008e9ae85a 100644
+--- a/drivers/infiniband/core/rdma_core.c
++++ b/drivers/infiniband/core/rdma_core.c
+@@ -687,6 +687,7 @@ void rdma_assign_uobject(struct ib_uobject *to_uobj, struct ib_uobject *new_uobj
+ 	 * If this fails then the uobject is still completely valid (though with
+ 	 * a new ID) and we leak it until context close.
+ 	 */
++	uverbs_get_cleared_udata(attrs);
+ 	uverbs_destroy_uobject(to_uobj, RDMA_REMOVE_DESTROY, attrs);
  }
  
- static void rtrs_clt_rdma_done(struct ib_cq *cq, struct ib_wc *wc)
-@@ -661,19 +657,7 @@ static void rtrs_clt_rdma_done(struct ib_cq *cq, struct ib_wc *wc)
- 			rtrs_wrn(con->c.path, "Unknown IMM type %u\n",
- 				  imm_type);
- 		}
--		if (w_inval)
--			/*
--			 * Post x2 empty WRs: first is for this RDMA with IMM,
--			 * second is for RECV with INV, which happened earlier.
--			 */
--			err = rtrs_post_recv_empty_x2(&con->c, &io_comp_cqe);
--		else
--			err = rtrs_post_recv_empty(&con->c, &io_comp_cqe);
--		if (err) {
--			rtrs_err(con->c.path, "rtrs_post_recv_empty(): %d\n",
--				  err);
--			rtrs_rdma_error_recovery(con);
--		}
-+		rtrs_clt_repost_recv(con);
- 		break;
- 	case IB_WC_RECV:
- 		/*
-@@ -689,6 +673,7 @@ static void rtrs_clt_rdma_done(struct ib_cq *cq, struct ib_wc *wc)
+@@ -702,6 +703,7 @@ void rdma_alloc_abort_uobject(struct ib_uobject *uobj,
+ 	int ret;
  
- 			return  rtrs_clt_rkey_rsp_done(con, wc);
- 		}
-+		rtrs_clt_repost_recv(con);
- 		break;
- 	case IB_WC_RDMA_WRITE:
+ 	if (hw_obj_valid) {
++		uverbs_get_cleared_udata(attrs);
+ 		ret = uobj->uapi_object->type_class->destroy_hw(
+ 			uobj, RDMA_REMOVE_ABORT, attrs);
  		/*
-@@ -1709,7 +1694,7 @@ static int create_con_cq_qp(struct rtrs_clt_con *con)
- 			      /* QD * (REQ + RSP + FR REGS or INVS) + drain */
- 			      clt_path->queue_depth * 4 + 1);
- 		max_recv_wr = min_t(int, wr_limit,
--			      clt_path->queue_depth * 3 + 1);
-+			      clt_path->queue_depth * 2 + 1);
- 		max_send_sge = 2;
- 	}
- 	atomic_set(&con->c.sq_wr_avail, max_send_wr);
 -- 
 2.53.0
 
