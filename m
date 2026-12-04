@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381065;
-	b=CKK7akCa+8am3Kt0wqEpr5IyFJyk3xrgMRm6I6avTno2w9nE+ktVMTgGBC1hgbgjf9zY
-	 D+muLhI0wZpB2SXkv+bMUtWDN4nEFUfMccDrxVZQTY/eYPGNzi8iPjFWhoI0kX1BxHCYT
-	 fMFYCFLiwiQCOcfOCtPMUl2j0LAU48+AxZBSPhaImTT4lXJ3Tl60wc8FTIsMpM7eIVXd6
-	 D2+13kJq1DwYQGK3p263QiHGKH/hV6F8dvK8KwnsRtNyHgqfUzf8gwJP9xW8TQPw7LDYt
-	 Eiq0WQp2iQq8CoFSKUAAEClc3V1Bt+08brirzqfY4dSVAiOYifzT0tu+NHigli5fO+Q==
+	t=1796381067;
+	b=2IpcAB9kNWXgNW+j92x62QGsIyg9MwAv8TPgmpY81bhueZ60E9uqM/AztIlEhIzNVejP
+	 pbYnUJz6S2NYqRtBMHilDQmUL/9rb5hBPi8yz3EIz7z20gaCGLkdLJIdy/hMtNob/euOt
+	 I+PA5a9PVt1hN49vMZJpI5NfZI8IEksAVi7axaD4+cHx0wAPdEtok9aEXiY/f29YpI2yT
+	 wpQwB4zpC/oiEWCMLW/+h1BgbTj21+ZgUulTwZK4TJq5tFK4sfyidJVUcCE1qLCpCfBo8
+	 fa3SqWRqDuFb6Mk0wr4hxzNREbiLYxnpADhuoX5JnnPchth2RGgwwg2TwDSFm0JdwWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381067;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=StUdpVlu5V9+Ykjnw5tvPS/jrLe/4qsbq1MLnx9e6uc=;
-	b=EM2ihZ18BEt9NWxF1mR2r30kW1R0kpgP814zOsSF0O1uKU8VrQAioNwVuO3RYRl3Mhri
-	 mWRIS2uji1v2Lg5ZuIEodGnvoVFlX24cqeI8iVA/hw49FpkqLuk7FQLjTYlkk1Q4WXtid
-	 LEVzViwN61pj+m9GnZSiKPjejvU6rX6kTQ5FQ2aajtVqXKj6qRmv1HWHv6bu3Ofnf/d1E
-	 RRpu0mm2CtGvk7Yll2gAaiVdqufM6Rxjzs+nH3O168yKUktKtd8dmHyjdip4sfbuC52Ru
-	 +HQVYG33bQ9dVapFnf3uoBSgl/SFSOYakbRzXWZ+rujiWirLNEnHXVIK00TWR3tjMnw==
+	bh=XqEG9yuaVb5FNtikZIuQg3vX4Cm1MtGgt0YKsIfey50=;
+	b=SI217YpGyd2Z1/YRcdXuWxgeitYFO7G/gpbFquB+coNPlLXJwkyGMF38rvMlgiLpyKFg
+	 XZZP5YFNI2uVLX8hd6YT7NQGubRFNA9TT5+GJypWStLMBvYOP4CTujFpk7L4MyFkk6cCo
+	 EmOfzMW0mBB/zcHUMDOODiHo2ypfxBDdxcNwNtPDJLz4Pro8UtOj5SR0mXC6kbtQcyyNv
+	 aPRgeeoRhP770QAjpMaWLb2AoMxQdJqZCbldzKUbDzO/C4rzuykd1k1xMBQdI1TFOoq/u
+	 zzNOqyijHBN8CIA3Uq2rv/PHvUxSmDh8y0yyr67eA+83hrUQFr8RIAc09kICNeCzuEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pFIrAx1i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dTbBvOgc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211DA606A337;
-	Fri,  4 Dec 2026 10:44:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2EEA606A33E;
+	Fri,  4 Dec 2026 10:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pFIrAx1i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 952FF1F000CE;
-	Fri,  4 Dec 2026 10:44:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dTbBvOgc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240531F00936;
+	Fri,  4 Dec 2026 10:44:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381065;
-	bh=StUdpVlu5V9+Ykjnw5tvPS/jrLe/4qsbq1MLnx9e6uc=;
+	s=korg; t=1796381067;
+	bh=XqEG9yuaVb5FNtikZIuQg3vX4Cm1MtGgt0YKsIfey50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pFIrAx1iIwhn1mnorz4kJTev98qjQX0li2iIfMxBLDyZAUmJQZxUmdrJx/WHoLT2G
-	 nWxZvwHcKYQFEBpL8vwZGIHaKpNY/C7COE2FBPiDSyX8NIyGtIYwdbCsw5uKxQs06v
-	 OUIS/Yc26CmKidRvCSwGIBigCYxHSLDz2vamsXDI=
+	b=dTbBvOgcMTND1ZPoRa9fVUp53SwHpYV40zGXSE66j1rnfPReoD5RvwkSH+qDtmwZP
+	 Xo3yxFbnR8qguW5xm6dkJuHJ+mdHPT8r7zheUzkRAZBu9FNe2xCZisyFrfbkegrhlq
+	 fXclqNFuIba098SlWbRsahFub9QZ+8GJtXpPk7Ao=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Ridong Chen <chenridong@xiaomi.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Zi Yan <ziy@nvidia.com>,
-	Rakie Kim <rakie.kim@sk.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
 	Ying Huang <ying.huang@linux.alibaba.com>,
-	Harry Yoo <harry@kernel.org>
-Subject: [PATCH 7.3 544/742] mm/mempolicy: use one node set for interleave weights
-Date: Fri,  4 Dec 2026 19:06:48 +0900
-Message-ID: <20261204100649.614678170@linuxfoundation.org>
+	Alistair Popple <apopple@nvidia.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	"Garg, Shivank" <shivankg@amd.com>
+Subject: [PATCH 7.3 545/742] mm/migrate: move NR_FILE_THPS on cross-node migration
+Date: Fri,  4 Dec 2026 19:06:49 +0900
+Message-ID: <20261204100649.639746239@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -73,74 +77,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Morton <akpm@linux-foundation.org>
+From: Ridong Chen <chenridong@xiaomi.com>
 
-commit d7e3ce464470d0ff90b4a0ac87df9b3b7d8258da upstream.
+commit a2108a958143de74b4e5ddca12b01f05ecd030f9 upstream.
 
-Switching weighted interleave back to automatic mode while memory is being
-onlined can cause a kernel divide error on x86, and a panic if
-panic_on_oops is set.
+When a page cache folio is migrated to another node,
+__folio_migrate_mapping() moves the per-node and per-memcg counters
+that are keyed off the folio's node: NR_FILE_PAGES, NR_SHMEM,
+NR_SHMEM_THPS, NR_SWAPCACHE and NR_FILE_DIRTY.  NR_FILE_THPS is not
+moved, although __filemap_add_folio() charges it to the source node and
+filemap_unaccount_folio() takes it off whatever node the folio lives on
+when it is removed.
 
-reduce_interleave_weights() scans N_MEMORY three times, but hotplug can
-cause N_MEMORY to change at runtime - and torn reads on that nodemask can
-cause a total sum of zero bandwidth.  A node that was hot-unplugged and
-then hotplugged back can then cause this loop to generate a div/0.
+Commit 0b52c420350e ("mm: fix shmem THP counters on migration") added
+the NR_SHMEM_THPS case but not its file-backed counterpart.  Now that
+ext4, xfs, btrfs and erofs can all have PMD-sized page cache folios,
+migrating them via NUMA balancing, mbind(), migratepages, demotion or
+memory offlining leaks FileHugePages on the source node and underflows
+it on the destination, in both /sys/devices/system/node/nodeN/meminfo
+and memory.numa_stat.  The global value is unaffected, which is why this
+went unnoticed.
 
-Record the nodes visited while summing their bandwidth, then use that same
-set when scaling and reducing the weights.  This gives us a consistent
-state even if N_MEMORY changes.
+Reproducer, on a 2-node QEMU guest with THP set to "always":
 
-Link: https://lore.kernel.org/20261030161046.1497894-1-gourry@gourry.net
-Fixes: e341f9c3c841 ("mm/mempolicy: Weighted Interleave Auto-tuning")
+  1. read a 256M ext4 file through a MADV_HUGEPAGE mapping while bound
+     to node 0, so its page cache is 128 PMD-sized folios on node 0;
+  2. move the mapping to node 1 with mbind(MPOL_MF_MOVE);
+  3. unmap the file and drop its page cache.
+
+nr_file_hugepages in /sys/devices/system/node/nodeN/vmstat after each
+step (in units of PMD-sized folios):
+
+                    without this patch     with this patch
+                     node0     node1       node0     node1
+  1. cached           128         0         128         0
+  2. migrated         128         0           0       128
+  3. dropped          128         0 (*)       0         0
+
+  (*) the counter has underflowed to -128; negative values read as 0.
+
+Without the patch the 128 folios stay accounted to node 0 forever, and
+every further round adds another 128.  The same happens to the per-memcg
+per-node counter: after step 3, memory.stat of the cgroup shows
+"file_thp 0", while memory.numa_stat still shows
+"file_thp N0=268435456 N1=0".  With the patch both are 0.
+
+Move NR_FILE_THPS together with NR_FILE_PAGES, using the same condition
+filemap_unaccount_folio() uses to take it off, so that THPs in the swap
+cache are left alone.
+
+Link: https://lore.kernel.org/20261025110209.4105994-1-ridong.chen@linux.dev
+Fixes: d68eccad3706 ("mm/filemap: Allow large folios to be added to the page cache")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>
-Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Gregory Price <gourry@gourry.net>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Harry Yoo <harry@kernel.org>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: "Garg, Shivank" <shivankg@amd.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/mempolicy.c |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ mm/migrate.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -187,15 +187,22 @@ static u8 get_il_weight(int node)
-  */
- static void reduce_interleave_weights(unsigned int *bw, u8 *new_iw)
- {
-+	nodemask_t nodes = NODE_MASK_NONE;
- 	u64 sum_bw = 0;
- 	unsigned int cast_sum_bw, scaling_factor = 1, iw_gcd = 0;
- 	int nid;
- 
--	for_each_node_state(nid, N_MEMORY)
-+	/*
-+	 * N_MEMORY can change while wi_state_lock is held. Remember the
-+	 * nodes contributing to sum_bw so all passes use the same set.
-+	 */
-+	for_each_node_state(nid, N_MEMORY) {
-+		node_set(nid, nodes);
- 		sum_bw += bw[nid];
-+	}
- 
- 	/* Scale bandwidths to whole numbers in the range [1, weightiness] */
--	for_each_node_state(nid, N_MEMORY) {
-+	for_each_node_mask(nid, nodes) {
- 		/*
- 		 * Try not to perform 64-bit division.
- 		 * If sum_bw < scaling_factor, then sum_bw < U32_MAX.
-@@ -214,7 +221,7 @@ static void reduce_interleave_weights(un
- 	}
- 
- 	/* 1:2 is strictly better than 16:32. Reduce by the weights' GCD. */
--	for_each_node_state(nid, N_MEMORY)
-+	for_each_node_mask(nid, nodes)
- 		new_iw[nid] /= iw_gcd;
- }
- 
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -700,6 +700,10 @@ static int __folio_migrate_mapping(struc
+ 				mod_lruvec_state(old_lruvec, NR_SHMEM_THPS, -nr);
+ 				mod_lruvec_state(new_lruvec, NR_SHMEM_THPS, nr);
+ 			}
++		} else if (!folio_test_swapbacked(folio) &&
++			   folio_test_pmd_mappable(folio)) {
++			mod_lruvec_state(old_lruvec, NR_FILE_THPS, -nr);
++			mod_lruvec_state(new_lruvec, NR_FILE_THPS, nr);
+ 		}
+ #ifdef CONFIG_SWAP
+ 		if (folio_test_swapcache(folio)) {
 
 
