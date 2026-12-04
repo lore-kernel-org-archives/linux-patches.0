@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388087;
-	b=rXZ7JyggqLI9GeSZpmaoSma9U1CNyzlHJzSk8qhkZmgPx6LizueZvoZ9qZp7m9tuKCzO
-	 30gXyv4Wyv1Uxhv53fYrziwaH+wUdKDjahYsfAcNrgV0K9IzKXoRk0Ms6R40TloJdkosR
-	 zPfDN+yB88e96MrC80pXfdh4EhwR/rrcHYHlXGWYbxmYsiaLw9K27ih+aaaUa4qoOqJwZ
-	 j2AFhidVzdefY3XQxYfyz7CYmgfhZqGjYmYSmfBT52cY3q1VqwrGvcYlVpmMOYMwPWw3s
-	 KnVBmOpzb45dZCBS5vbQVEgCsRXoefljLD3gIpueIl7206pRu14XqkxL14UcxGc4NaA==
+	t=1796388089;
+	b=H1qfmykjZquqMsHuXeepMPZENq85YdcXIM+FibvC9XoxpTqK6toO8fXX+0LEIshNqOEw
+	 tlIXABu+Y9FKiu57EcmfbfoG+riFWUPS3M/eAY7cGZpiHYPFaK9CC5CZJ4UU23CRPdQ1f
+	 rFiVpmWjWMURWCi3lnKgzHO7aLB6Zqq8edryVgH/Jgo0tosAyLuqnyGhiqDL1hOkQ9jyT
+	 AuV7rhuGqmTAU4tSWKGjLS8MtJSH4jYa4gfKted+1T/oA/F7u1Pea0ZIMRkn079k/Z8xD
+	 zgKizjx2GvcrQsBJvnwdQJFyX5/GZq9S8jF0TtD4vH0gHP6qnpt+Zfzo6+gAixtvk3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388089;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6Jddmcc1bMh7AR/32Cymew/5Ni5DxKGRNR0e2ZRDmyE=;
-	b=0Bia4tZARR7Yq0IPwm0GGPZGos0kemG6uYx1/WekdB60yHbO7S537luMKhivHrsJ8UIb
-	 NaRaXJsEB66XWPjZf9n9Fpy6D9XHXK8J12YO8kvy/wHEwvQkUJIROfrGC9Mwckxe0vC28
-	 RGaXVJoAQ1KC9u1nQ3ROpCDcbNzS2VyN3iJ2IUI9OKsjWRtfnJUkE8i1Z/IYi/NdsfddB
-	 hlbBQwk8DHdRB1pmBZZZv4dry3sH27JIcDYA5gDqqA274T5ou3VolxkKSKuaSUSLezjpx
-	 Htprf8N89cv0but60gyjv1o/lwbKfst7ZUc6BNDmO6M8Wv6MKh3yfB/RsRvIZdIDUtg==
+	bh=1I+gfNv+HVRNn2h7OqgmWdnmfSncKggYWqzLAXIoCv4=;
+	b=AZHHnAqlpohjHzuwTv1L5eSJaghh/uSEUP6ZIu/W176BObgIJaNFpcVtcHpLwVv4DIwB
+	 TVlK7Bb/Qlf2AgKghuSlFVxMigPUBTuw+S4qrVhQz0vuiiUwD8ZLhhaq69BxTs7V1g/uV
+	 lXRsx+3rijXMNnyLgSLA3g5A7iCt4E6KKM75Lx9D3SkSe9Pzf7wmdcF4UM+wNzPir+Lp2
+	 3Qhx4WGI/fIKsU7VSykpkp3eI48XMIqWngPAwr9oVa8ntb4D3NCxzQ18rKkTb/Eg7EZy5
+	 4vsTI5wfn6nVKJdjgSf+joTZP8XI2Qjl8tkASutWoDAKSks5JxvgIDenUjMeWRTVg8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AgUHjTQl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HgIGBmwy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE389606A322;
-	Fri,  4 Dec 2026 12:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD4F606A322;
+	Fri,  4 Dec 2026 12:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AgUHjTQl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FAD31F0092C;
-	Fri,  4 Dec 2026 12:41:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HgIGBmwy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A970A1F0092C;
+	Fri,  4 Dec 2026 12:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388086;
-	bh=6Jddmcc1bMh7AR/32Cymew/5Ni5DxKGRNR0e2ZRDmyE=;
+	s=korg; t=1796388089;
+	bh=1I+gfNv+HVRNn2h7OqgmWdnmfSncKggYWqzLAXIoCv4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AgUHjTQlp4u/FLy6uyj4DqATuBo1e7e7Z9j5FLdEMUNv9jOwlHB9N4nx/MS8+7xQP
-	 jtfPyVmT3yu3bOlpxRhyVwF1JIYla7OxKeEtqGBIX5HX9PkFkX+xfHzvW0HfLOelbo
-	 4bRJaui/qlw68SjtiiRTHout9pBuTSYkJz/IOdG0=
+	b=HgIGBmwyiIwm6NT422WyPYgliN0W1PUsD7fA8O2qzMAQrZ3OqwihXaeCAFDpyoV3x
+	 uYhaMRhkJDXCoY3nj9i1lhismaf+a92DabD+4VGi/pSlwtOBPYkBl/Ay7T3ldhW5pU
+	 l28B0cfXnE8AwIhB/4g+79g/ZFELUfCWOu6GclLY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dominik Maier <dmnk@google.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0451/1059] xattr: always invoke cap_convert_nscap() for security.capability writes
-Date: Fri,  4 Dec 2026 18:59:42 +0900
-Message-ID: <20261204100655.974153141@linuxfoundation.org>
+	Mani Tofigh <mt4022@columbia.edu>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.1 0478/1059] eventpoll: wake the next waiter when a woken waiter is killed
+Date: Fri,  4 Dec 2026 19:00:09 +0900
+Message-ID: <20261204100656.629827782@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,68 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dominik Maier <dmnk@google.com>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-[ Upstream commit 0f4a9e682f7fa5becc3af7204606d9bf4780e425 ]
+commit 9f4413e522faed76f4cf610098b2369eb3ba1f1c upstream.
 
-Commit 8db6c34f1dbc ("Introduce v3 namespaced file capabilities") changed
-cap_inode_setxattr() to return 0 unconditionally for XATTR_NAME_CAPS
-("security.capability") and moved capability validation into
-cap_convert_nscap(), but placed the call inside the "if (size)" block in
-setxattr(). Commit 7c03e2cda4a5 ("vfs: move cap_convert_nscap() call into
-vfs_setxattr()") preserved that "size &&" condition in vfs_setxattr():
+Processes sharing an epoll instance can sleep forever while an event is
+ready.  An event wakes only one waiter, which then wakes the next one in
+ep_done_scan() if events are still ready.  Since commit c257a340ede0
+("fs, epoll: short circuit fetching events if thread has been killed"),
+ep_send_events() returns before the scan when the waiter has a fatal
+signal.  If the woken waiter is killed before it runs, nobody wakes the
+next one:
 
-	if (size && strcmp(name, XATTR_NAME_CAPS) == 0) {
-		error = cap_convert_nscap(idmap, dentry, &value, size);
-		...
-	}
+  Task A                     Task B                 Task C
+  epoll_wait(ep, -1)         epoll_wait(ep, -1)
+                                                    write(efd)
+                                                      /* wakes A only */
+                                                    kill(A, SIGKILL)
+  ep_send_events()
+    return -EINTR
+      /* skips ep_done_scan() */
+                             /* still asleep */
 
-For security.* extended attributes, xattr_permission() skips
-inode_permission(MAY_WRITE) and leaves permission checks to the security
-module, while cap_inode_setxattr() returns 0 for XATTR_NAME_CAPS assuming
-cap_convert_nscap() has already validated the write. Because
-__vfs_setxattr() treats size == 0 as an empty attribute write (setting
-value = "") rather than a removal, calling setxattr(2) on
-"security.capability" with size == 0 bypasses cap_convert_nscap() and
-allows an unprivileged caller without CAP_SETFCAP or write permission on
-the target inode to write a 0-byte security.capability xattr (or
-overwrite an existing one).
+B then sleeps until another file on the instance becomes ready, if ever.
+This can hit eg a pre-fork server whose worker gets OOM killed.  Commit
+7fab29e35630 ("fs/epoll: restore waking from ep_done_scan()") fixed the
+same kind of hang when the wakeup in ep_done_scan() was removed.
 
-When that binary is subsequently executed, get_vfs_caps_from_disk() reads
-the 0-byte security.capability xattr and fails the
-size < sizeof(magic_etc) check with -EINVAL, causing execve(2) to fail
-with -EINVAL.
+Keep the early return so that a dying task still doesn't take events
+nobody will see, but wake the next waiter there if events are ready, as
+ep_done_scan() would have.  With the fix, B gets the event.
 
-Always invoke cap_convert_nscap() when strcmp(name, XATTR_NAME_CAPS) == 0
-regardless of size, so that 0-byte writes hit the existing !*ivalue /
-!validheader() checks in cap_convert_nscap() and are rejected with
--EINVAL.
+This bug was identified and confirmed with the help of a deterministic
+hypervisor currently under development.  The C reproducer below however
+hits it within about 2s.
 
-Fixes: 8db6c34f1dbc ("Introduce v3 namespaced file capabilities")
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Link: https://patch.msgid.link/20261022232119.2537209-1-dmnk@google.com
+Fixes: c257a340ede0 ("fs, epoll: short circuit fetching events if thread has been killed")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Link: https://patch.msgid.link/20261103-epoll-killed-waiter-v1-1-36e08c16b8a2@columbia.edu
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Adjusted the context lines to use struct user_namespace *mnt_userns instead of const struct mnt_idmap *idmap in the cap_convert_nscap() call. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/xattr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/eventpoll.c |   11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/fs/xattr.c b/fs/xattr.c
-index 427b8cea1f968..deae26650abda 100644
---- a/fs/xattr.c
-+++ b/fs/xattr.c
-@@ -297,7 +297,7 @@ vfs_setxattr(struct user_namespace *mnt_userns, struct dentry *dentry,
- 	const void  *orig_value = value;
- 	int error;
+--- a/fs/eventpoll.c
++++ b/fs/eventpoll.c
+@@ -1673,10 +1673,17 @@ static int ep_send_events(struct eventpo
+ 	/*
+ 	 * Always short-circuit for fatal signals to allow threads to make a
+ 	 * timely exit without the chance of finding more events available and
+-	 * fetching repeatedly.
++	 * fetching repeatedly. The wakeup that got us here may have been the
++	 * only one for the events on ->rdllist, so pass it on to the next
++	 * waiter, as ep_done_scan() would have.
+ 	 */
+-	if (fatal_signal_pending(current))
++	if (fatal_signal_pending(current)) {
++		spin_lock_irq(&ep->lock);
++		if (!list_empty(&ep->rdllist))
++			wake_up(&ep->wq);
++		spin_unlock_irq(&ep->lock);
+ 		return -EINTR;
++	}
  
--	if (size && strcmp(name, XATTR_NAME_CAPS) == 0) {
-+	if (strcmp(name, XATTR_NAME_CAPS) == 0) {
- 		error = cap_convert_nscap(mnt_userns, dentry, &value, size);
- 		if (error < 0)
- 			return error;
--- 
-2.53.0
-
+ 	init_poll_funcptr(&pt, NULL);
+ 
 
 
