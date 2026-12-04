@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385258;
-	b=RddVyUmWMZ5jA3NRgfgMxUJx1TKHudTHtq/4pj+XaYl/VnxJmNsPpz6AAgi4ItnCLssp
-	 jJj+erC6TyIHWYVyUu9362yHJX6sQkn+SvyjWVoW+ddd5EXIqsVsKKvOepTakQ2EUBsz9
-	 NIlglCrETgKsjZwxe9TxKjE+YX6rRFMxPWOTMy5gh6moi+eWhlutNFkuFm1OqJK48mwLR
-	 TyZR2w9eLmH5YHS4HO6Ut5CAwFSZjULLZ58yCGR6Shni7qXJH8CIcQuziroSS27NSZ7HE
-	 wFe1EIicm9aii6VK0IfMEI0A4PgYB0IFCc3HUvbfxUOGQFT9P83T4MJ2pBAf3h9WhSw==
+	t=1796385261;
+	b=j2qgIR5l6C/Vk8nnMF4DkPhJPRwRJr+om9sI5BaHb1ovVfeasDANQVsbg5UzHj1X8uK1
+	 Fy8f14/x7V2GriOlBG5MnBJXvAYM6vkM0lWNQglldTBWxG4xifC47D/EQMB9HV/saoqnK
+	 WpS49cdv29MctXSTfoIXILBxs4EL4QV8annzKgvItG9u+oTloSDTdulix7Emf+KEv4kcE
+	 jtQ3DJdrOUafrbJdAUx27hXlEi9FIYoFa6FkRblfmqiiqcMOBq9jcq5HmPHoQwl9JDbBV
+	 DOcAUv4Vz8KkpaLkby4WB8GIdzgd8t4kvyDFi6H1W+IhszEVSzzMQViG9RLSGQXfytw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385261;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WcaaTgv206wZz1sGM+jh/sup9eJuH8FsCYxefJ+Qtio=;
-	b=n9PXDLJfGdHs5f95kC2mbbvWm2R2NVjFN2nSacUCKB/wJta+MxXfWmMAUdXMLNhounzK
-	 q2oM+K14MvBhSO+wVbmY4Ll9PhZATiOI9T3aNP4nTEvXyuInTHTBv0s2CsJeEDnjrUxmD
-	 YBihQfROwyaDn1uCq9B3h7c2LvhMBZyguM9Wa6SalP2HkgTnQ7yDgj4zgtlHwUuRnjFH5
-	 d+Vc+ZeQSVV8LygCLu9K5f9q1cfRLFMqSoZfpQx9lqs98Qvj6jvtZGy0VyFki/6bSQUfv
-	 ZhvjiPmCu5h3+BbEJQAMl/MBX6c40DzTtrx1vOjdPjsxxRyDJEM8uh09RTEY/pZo9fw==
+	bh=5+h1HuA0vuZrterwEzLv2kPpNmYdodNJRouqyqZhzKA=;
+	b=rOsG2jF+NEfEiV8INXoeEU59mCUrchKXpRL/8a+2DWYDPHhXSqdbGgT7LciDa+p8QLhn
+	 xdELj6+s91A2lO2C6GfZZDtCwNIKYWT6d40OPLkb63csoL6OxUdwtKEiPgRiAECoL2Bn1
+	 TldeaxXM/DXm03sTCRUEW4PChJVTjt6LdUP0O1XX8oiWUaVUlzXSbXMQeYmdqH97Vm/YX
+	 29egutfBPCRoLrUJxzpuBS22GUL5oEm7b9UQ+o0T73J324V/GDjZTZ6AEUZxm6fR9ky3S
+	 n05x+dE6DsPBYPTNeo7vAACHKutzVfhkdeZfmjXpT7H2XgKetsQwh2WGpbygGnFvKDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eoFE4FeG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="h/jvoMt9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EB6606A680;
-	Fri,  4 Dec 2026 11:54:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694AD606A684;
+	Fri,  4 Dec 2026 11:54:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eoFE4FeG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A19F1F00931;
-	Fri,  4 Dec 2026 11:54:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h/jvoMt9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96B11F000C2;
+	Fri,  4 Dec 2026 11:54:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385257;
-	bh=WcaaTgv206wZz1sGM+jh/sup9eJuH8FsCYxefJ+Qtio=;
+	s=korg; t=1796385261;
+	bh=5+h1HuA0vuZrterwEzLv2kPpNmYdodNJRouqyqZhzKA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eoFE4FeGavnh5siuPNAnKkEgztP3Huc/qehEM3NoOgE8PqeIvaxPn1XLaN41pFz+w
-	 Z75a9yrbm6CKqmfiIR5x40IHuuc84xM1rmuODRYWG0bSYU0S0H8fkRqEgXR/vlLFtH
-	 SyxUdzPf5O7bslHQ81pfEF1/12ixLqMQD8NvTfJo=
+	b=h/jvoMt9fyn5e7cvqJyixV/L9/Ogsz5Y8womogvZ61KaPMvlbmjrCmy/tZOH9Ozld
+	 cp5cxP6iUfxNMHd+Dw1Vl+g+AxnNE5FcqjMelSdCmg+iWt0vaihGt9RyjfenXmtHeZ
+	 m/MVWhIGlmG6alctK6QENDgAL1TVs1F7pxXWpVTc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Mikhail Malyshev <mike.malyshev@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0482/1167] tun: clear stale skb->protocol of NAPI frags skbs
-Date: Fri,  4 Dec 2026 18:58:29 +0900
-Message-ID: <20261204100714.615289860@linuxfoundation.org>
+Subject: [PATCH 6.6 0483/1167] io_uring/io-wq: apply the current cpuset to new workers
+Date: Fri,  4 Dec 2026 18:58:30 +0900
+Message-ID: <20261204100714.639992521@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,58 +68,122 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Mikhail Malyshev <mike.malyshev@gmail.com>
 
-[ Upstream commit 3287cd714a853d9443c4a743eca010aedcfbbcdd ]
+[ Upstream commit 0659e44ce739ecd856164c75a5325b7959a2921d ]
 
-With IFF_NAPI_FRAGS, tun_napi_alloc_frags() gets its skb from
-napi_get_frags(). If GRO merged the previous frame with
-GRO_MERGED_FREE, that skb was recycled by napi_reuse_skb(), which does
-not reset skb->protocol set by napi_frags_skb() for the previous frame.
+Since commit 84eacf177faa ("io_uring/io-wq: inherit cpuset of cgroup in
+io worker"), io_wq_create() copies the cpuset of the creating task into
+wq->cpu_mask, and io_init_new_worker() gives each new worker that copy.
+A cpuset change, or a move of the task to another cgroup, updates the
+workers that exist but not the copy, so workers started later run on
+the CPUs the cgroup had when the io-wq was created, which may since
+have been given to other tasks. Workers come and go for the life of the
+io-wq, and a worker that cpuset moved is also retired at its next idle
+timeout and replaced on the old CPUs.
 
-tun_get_user() calls tun_vnet_hdr_tnl_to_skb() before eth_type_trans(),
-so the virtio header checks see the protocol of the previous frame:
-GSO packets without VIRTIO_NET_HDR_F_NEEDS_CSUM are dissected with the
-wrong protocol. A following change checks the outer protocol of UDP
-tunnel GSO packets, which would then reject a valid frame when the two
-ethertypes differ.
+Keep wq->cpu_mask for the affinity of the io-wq itself, all CPUs or the
+mask set with IORING_REGISTER_IOWQ_AFF, and intersect it with the cpuset
+of the worker when the worker starts, falling back to the cpuset if the
+two do not intersect, as __set_cpus_allowed_ptr() does. Use the same
+mask in the idle exit test, and go back to all CPUs when the registered
+affinity is removed.
 
-This needs GRO to hold packets across writes, and IFF_NAPI_FRAGS needs
-CAP_NET_ADMIN.
-
-Clear skb->protocol in tun_napi_alloc_frags(), like skbs allocated
-by tun_alloc_skb() or build_skb(). eth_type_trans() sets it later.
-
-Fixes: 90e33d459407 ("tun: enable napi_gro_frags() for TUN/TAP driver")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179386753589.488856.11455181721004759454@kernel.org/
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261110213628.3476051-3-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 84eacf177faa ("io_uring/io-wq: inherit cpuset of cgroup in io worker")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
+Link: https://patch.msgid.link/20261111162705.1150983-1-mike.malyshev@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ io_uring/io-wq.c | 44 +++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 39 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index e81a97944d7c9..ea808985fbc4b 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -1490,6 +1490,12 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
- 	if (!skb)
- 		return ERR_PTR(-ENOMEM);
+diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
+index 1a5f6ef2dbe19..ee0506b8de424 100644
+--- a/io_uring/io-wq.c
++++ b/io_uring/io-wq.c
+@@ -685,6 +685,34 @@ static bool io_worker_retire(struct io_wq *wq, struct io_wq_acct *acct,
+ 	return false;
+ }
  
-+	/* An skb recycled by napi_reuse_skb() keeps the protocol of a
-+	 * previous frame. eth_type_trans() sets it after the virtio
-+	 * header checks, which must not see a stale one.
-+	 */
-+	skb->protocol = 0;
++/*
++ * The CPUs a worker of @wq runs on: those of the io-wq affinity that the
++ * worker's cpuset allows, or the cpuset if they have none in common, as the
++ * scheduler does with a task's requested affinity when its cpuset changes.
++ * Read the cpuset each time: it can change while the io-wq exists.
++ */
++static void io_wq_worker_cpus(struct io_wq *wq, struct task_struct *tsk,
++			      struct cpumask *cpus)
++{
++	cpuset_cpus_allowed(tsk, cpus);
++	if (cpumask_intersects(cpus, wq->cpu_mask))
++		cpumask_and(cpus, cpus, wq->cpu_mask);
++}
 +
- 	linear = iov_iter_single_seg_count(it);
- 	err = __skb_grow(skb, linear);
- 	if (err)
++/* Is the current worker on a CPU that a new worker would not get? */
++static bool io_wq_worker_off_cpus(struct io_wq *wq)
++{
++	cpumask_var_t cpus;
++	bool off;
++
++	if (!alloc_cpumask_var(&cpus, GFP_KERNEL))
++		return false;
++	io_wq_worker_cpus(wq, current, cpus);
++	off = !cpumask_test_cpu(raw_smp_processor_id(), cpus);
++	free_cpumask_var(cpus);
++	return off;
++}
++
+ static int io_wq_worker(void *data)
+ {
+ 	struct io_worker *worker = data;
+@@ -746,8 +774,7 @@ static int io_wq_worker(void *data)
+ 		}
+ 		if (!ret) {
+ 			last_timeout = true;
+-			exit_mask = !cpumask_test_cpu(raw_smp_processor_id(),
+-							wq->cpu_mask);
++			exit_mask = io_wq_worker_off_cpus(wq);
+ 		}
+ 	}
+ 
+@@ -797,9 +824,16 @@ void io_wq_worker_sleeping(struct task_struct *tsk)
+ static void io_init_new_worker(struct io_wq *wq, struct io_worker *worker,
+ 			       struct task_struct *tsk)
+ {
++	cpumask_var_t cpus;
++
+ 	tsk->worker_private = worker;
+ 	worker->task = tsk;
+-	set_cpus_allowed_ptr(tsk, wq->cpu_mask);
++	/* Without a mask, the worker keeps its creator's CPUs. */
++	if (alloc_cpumask_var(&cpus, GFP_KERNEL)) {
++		io_wq_worker_cpus(wq, tsk, cpus);
++		set_cpus_allowed_ptr(tsk, cpus);
++		free_cpumask_var(cpus);
++	}
+ 
+ 	raw_spin_lock(&wq->lock);
+ 	hlist_nulls_add_head_rcu(&worker->nulls_node, &wq->free_list);
+@@ -1267,7 +1301,7 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
+ 
+ 	if (!alloc_cpumask_var(&wq->cpu_mask, GFP_KERNEL))
+ 		goto err;
+-	cpuset_cpus_allowed(data->task, wq->cpu_mask);
++	cpumask_copy(wq->cpu_mask, cpu_possible_mask);
+ 	wq->acct[IO_WQ_ACCT_BOUND].max_workers = bounded;
+ 	wq->acct[IO_WQ_ACCT_UNBOUND].max_workers =
+ 				task_rlimit(current, RLIMIT_NPROC);
+@@ -1451,7 +1485,7 @@ int io_wq_cpu_affinity(struct io_uring_task *tctx, cpumask_var_t mask)
+ 		else
+ 			ret = -EINVAL;
+ 	} else {
+-		cpumask_copy(tctx->io_wq->cpu_mask, allowed_mask);
++		cpumask_copy(tctx->io_wq->cpu_mask, cpu_possible_mask);
+ 	}
+ 	rcu_read_unlock();
+ 
 -- 
 2.53.0
 
