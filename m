@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386769;
-	b=SC9Sz/uzg+BMGPSTcpMXynu49qWfLBi4dI79UkA+QtsU1gSM0B6vw7zwOX6hi6jFFsIR
-	 TV2Ly7LPNn1r7I4Qga4dBVR9MOfnRGGZWYdxykToGSPB5D8hzRAVhx8wpQi9nX4m5++iO
-	 20PxIaje7rx3ZD807WdAtefFAJ2uV+QExeTMEU7aa6LHlyQdCyCmZbJYW/QRspAgDJDAA
-	 yQ2IulZdvxqJ9zDa5Z1GYU1yTx/JdFHW4GDWS5cdNbV5LJNOa1swdOBZdIw4DhfqfwveK
-	 elq1wrTqdRFEYsWHeHvYBdqSVtdUnKp7WHYUclSS/If8Uwj0E8tIHrmIGVyStLyPVkg==
+	t=1796386771;
+	b=SySBqPU7nvbZbUmxMLXMCIS4hcbNEYZd09DNUhxkyu+kNBn9rkKCAGGD2prvbXSpnZhP
+	 JD/DjaksutlQpDgS7J3hQqs/HgfHA+xBQ6Ak8IG66pEwfFS6u2b2t2N6lXLz/UU1GrRM0
+	 DykZTdHtlysn3xlIDay0qHlbjB6/wjKcpt4PodPtqA/Ib2qRTwb7UDdbtY2S5C04QJEzv
+	 rcFYMVw63QUfuDjEZceT3ntKs7XUDZpkDXSL2gWhhcjsSM8vPRS+Jl6Hv67fRkFyUoHGu
+	 YSsXIot+dmf8Jcnj8mmn9citMUjjywvIrK+Rxh6gDgv2e24ylAdLHLWmmrsRKgZSoFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386771;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N2QThrXi7JVDLT1D/F64vrQU5jc727LlXbzaQ2H+P4s=;
-	b=PrE3unPoomFXW3C/8Eq7K390qxZ4HGN8XYTPyIos2nQ7+SwwNs57RjxrF6VhDj44BLV7
-	 DlcrrZltUjml4PQ9j3VCDTA3NSY0BFlBczNuO8QaRGdDihfcoKzit1rju9PnLymTecw/a
-	 mTBPd2JfZaHx1DNBRkXxm0o1MTmxBSuymLxHoeChLXHcd/hUWet5XQKdDThAkxpt3uau/
-	 cMQWtTYlcPmGWhq6UhT/fqWqkfWiF3+yNwUHPZqTLjpLPQ+DbDB5VDBo0pyXvw1bdfgAk
-	 WE9Fe7i5GlfIEVvpWbE6s2Ow/lZnd4/kGyzYK3WA+olWBnI18nLylT/48QwtZBhhz6w==
+	bh=HsifF8Tye1NsW8vFNrDNM71abIU7hNHhtQQ+ykqdDEE=;
+	b=m8sTnf7cPleM6WmQNonZc+Xm+mHw6oi2Cowa9dHS9EE/tHlpsLTslEJ5wz16F0agTSjw
+	 r0+huAY7P0c/edqVewePwm5vu3gw87q+x/R/n7KsCL8sjuJwIE1NNOSqoti8Qh63CkXV1
+	 RnNdkxVHUrOQrprQSME/EtOswAZsuxdtdHU6qfa2BlTwdIsc6Q46QhFG95ch1sbrow66s
+	 kymQh4M5a40QhsmLDDBxvD04tM6Rquc6bWrjQcKbP6tEdMfPenZXGdgohI1fK+sjPUVhj
+	 ue4DNQY7XKB6om3GdX8x3Jzh/Ei+G5906GelhTgyZrmQBck21SsQ4BvKP2kwN6BMmQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UeP3uAkD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EcyFKMJL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702D9606A322;
-	Fri,  4 Dec 2026 12:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A867C606A683;
+	Fri,  4 Dec 2026 12:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UeP3uAkD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E093D1F000C2;
-	Fri,  4 Dec 2026 12:19:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EcyFKMJL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23E9E1F000CE;
+	Fri,  4 Dec 2026 12:19:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386769;
-	bh=N2QThrXi7JVDLT1D/F64vrQU5jc727LlXbzaQ2H+P4s=;
+	s=korg; t=1796386771;
+	bh=HsifF8Tye1NsW8vFNrDNM71abIU7hNHhtQQ+ykqdDEE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UeP3uAkDMtdOg6UvrNpaSluRBjaWCGfCveSPcRkio6ksnV2HP1X7OqF/IYtDwnYLw
-	 gcF1bvFi4ZUyVfVzZcn9SCXiyYC6sC0dl7mWPKK0ld/xTzx6lGk1Eufbr+YjQXOQz3
-	 Vl+6oGQmeAHsGVQhNIlKgc4AGLMjsgCzydx/pa0I=
+	b=EcyFKMJLRx3OL8Cp9QDhfKTOODN28orXnWLfQb7LMcxPWE8PR5BsbLOPXiFByAvf+
+	 j60dqde2RdmzzUXf//BMiWHiSGwykPbJ/1zqIcugwVeozgLEKswUZadhl1Wv5MwtyI
+	 rHIsaIw9XBh/tDTC9FysuuTbKka7MgNdfrhSgxIU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 1105/1167] net: microchip: encx24j600: Avoid unsequenced accesses to jiffies in encx24j600_tx()
-Date: Fri,  4 Dec 2026 19:08:52 +0900
-Message-ID: <20261204100730.971977911@linuxfoundation.org>
+	Christian Schmidbauer <opensource@grische.xyz>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.6 1106/1167] net: stmmac: dwmac1000: dont discard frames with only a checksum error
+Date: Fri,  4 Dec 2026 19:08:53 +0900
+Message-ID: <20261204100730.997565303@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,54 +68,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Christian Schmidbauer <opensource@grische.xyz>
 
-commit 5ec918f8d66a0311c52cc767ade67e7019beb176 upstream.
+commit 596c9408682feba536d7f39de97959807eb3ba1c upstream.
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in encx24j600_tx(), which
-can break the build with CONFIG_WERROR=y / W=e:
+On dwmac1000 with enhanced descriptors, the hardware sets the Error
+Summary (ES) bit of the Rx descriptor not only for L2 errors but also
+for an L3/L4 checksum error. enh_desc_get_rx_status() returns
+discard_frame whenever ES is set, and since commit 1b746ce8b397 ("net:
+stmmac: don't overwrite discard_frame status") the checksum status is
+only evaluated for good frames.
 
-  drivers/net/ethernet/microchip/encx24j600.c:898:14: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-    898 |                   jiffies, jiffies - dev_trans_start(dev));
-        |                   ~~~~~~~  ^
+Return discard_frame only when ES comes with one of the L2 error bits.
+A frame with only a checksum error is then reported as csum_none and
+reaches the stack as CHECKSUM_NONE, so the stack verifies the checksum
+itself. This matches dwmac4, whose Error Summary bit does not cover
+checksum errors.
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
-function call is indeterminately sequenced, meaning any side effects in
-the arguments are unsequenced.
+RDES0 bit 7 is not in the mask, because depending on the core and on
+Rx checksum offload it reports a timestamp, an IP header checksum error
+or a giant frame, and enh_desc_get_rx_status() cannot tell which. In
+threshold Rx mode, a giant frame that fits one buffer therefore reaches
+the stack with a verified FCS.
 
-Add a local variable to hold the value of jiffies before the function
-call so that there are no unsequenced side effects, clearing up the
-warning.
+Also remove the pr_err that enh_desc_get_rx_status() prints when bit 7
+is set. Once the MAC stops dropping checksum-error frames, any host on
+the link can flood the kernel log by sending frames with a bad IPv4
+header checksum.
 
-Cc: stable@vger.kernel.org
-Fixes: 04fbfce7a222 ("net: Microchip encx24j600 driver")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2196
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261114-encx24j600-wunsequenced-v1-1-c978fc36cacd@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+This prepares for setting DMA_CONTROL_DT, which makes the MAC deliver
+checksum-error frames instead of dropping them in its Rx FIFO.
+
+Fixes: 1b746ce8b397 ("net: stmmac: don't overwrite discard_frame status")
+Cc: <stable@vger.kernel.org> # 6.6.x: ee0aace5f844: net: stmmac: Correctly handle Rx checksum offload errors
+Cc: <stable@vger.kernel.org> # 6.6.x
+Signed-off-by: Christian Schmidbauer <opensource@grische.xyz>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261114133640.3285413-3-opensource@grische.xyz
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/microchip/encx24j600.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/stmicro/stmmac/enh_desc.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/net/ethernet/microchip/encx24j600.c
-+++ b/drivers/net/ethernet/microchip/encx24j600.c
-@@ -891,9 +891,10 @@ static netdev_tx_t encx24j600_tx(struct
- static void encx24j600_tx_timeout(struct net_device *dev, unsigned int txqueue)
- {
- 	struct encx24j600_priv *priv = netdev_priv(dev);
-+	unsigned long j = jiffies;
+--- a/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
++++ b/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
+@@ -221,9 +221,6 @@ static int enh_desc_get_rx_status(struct
+ 		if (unlikely(rdes0 & RDES0_OVERFLOW_ERROR))
+ 			x->rx_gmac_overflow++;
  
- 	netif_err(priv, tx_err, dev, "TX timeout at %ld, latency %ld\n",
--		  jiffies, jiffies - dev_trans_start(dev));
-+		  j, j - dev_trans_start(dev));
+-		if (unlikely(rdes0 & RDES0_IPC_CSUM_ERROR))
+-			pr_err("\tIPC Csum Error/Giant frame\n");
+-
+ 		if (unlikely(rdes0 & RDES0_COLLISION))
+ 			x->rx_collision++;
+ 		if (unlikely(rdes0 & RDES0_RECEIVE_WATCHDOG))
+@@ -235,7 +232,10 @@ static int enh_desc_get_rx_status(struct
+ 		if (unlikely(rdes0 & RDES0_CRC_ERROR)) {
+ 			x->rx_crc_errors++;
+ 		}
+-		ret = discard_frame;
++		if (rdes0 & (RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_ERROR |
++			     RDES0_COLLISION | RDES0_RECEIVE_WATCHDOG |
++			     RDES0_MII_ERROR | RDES0_CRC_ERROR))
++			ret = discard_frame;
+ 	}
  
- 	dev->stats.tx_errors++;
- 	netif_wake_queue(dev);
+ 	/* After a payload csum error, the ES bit is set.
 
 
