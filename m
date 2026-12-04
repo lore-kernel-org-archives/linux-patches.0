@@ -1,53 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384749;
-	b=KDApc5v3HolUSDU+DZEL2by4EKX1LdN7Fjgi1hW5oZulzF9chdSUCpmu7HrW8JFGllFk
-	 IJdI3Hivy7ucqTnzIU+Kl+MydIkq0EG1+igRatMT5EYcH5plRvfOt4KCR2zX2nDmRGR57
-	 bK5fM7EJLGeivanMT1zjiNs2egMNkTb8ogWvSftf370Gfh08IpNWFBw515fUwrHfv/nAJ
-	 jPPY0NtdBvTmcnvue4q+Y6jxdPNgk3WsR0smDTYkib0G6nJL3BcatEbcjHBoRpxMrLxvc
-	 To5wkN7tTc7xgwlEP/7eog/sua9Rw5DWe3+zlwM9jUBCpu09MQ48djLBquhnKiOOTfw==
+	t=1796384751;
+	b=PAd3y0UrL0Zzhq1vmlTiZs4IgHYIsbOSuU3j3pDhUPsXtss3tlEYLQ/Qw9vRq+UZxvfE
+	 lD/V5QCRwY+soQq+ylNDvjyH8peoGsMStuR9WXfZWTtXyz7Scfn/63ibawRHCRldqre41
+	 CjUAXQi9pHjS94VlySBVRHXLD+7h6bRACUww56UcYxDL99MX81sgRQS1qNgoGB3XUpgHB
+	 O4XKE1i2v3NnGfGlq6oR9pLjRcWQGKLOXVcTg2EXyvu0p4ODOXLex3ojN28EP+jeVoK4R
+	 46TuDaHeyZjkutyRSU++opnLJQldNuL0TXBxGDQNz7BZxSPhqg98HrHzgjinpudlQ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384751;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rmk8FVhEu+2YQYJDJse1+wN3hisJwFe4GuM7TDZhn/I=;
-	b=3PGPF0sfnc8FASm/bg0rDU+ZY7M6TXGWwv2VlJVeIX56Jikb1VNzvpQWg+mb6HC+bbQa
-	 ElMHjhaJDkTKx34/fTayN9iAtPQEzN9tsfKyE7vHnPaO2Jx6eWhiesa2/mRlxoKuFeYAT
-	 gZWaYDxmQB8/IpRe38sr42FQthhsMLyyv4Ms3MlibPVtbopVZ9x1Ivcbsn8ynN5XvcntG
-	 YFL33XHqovG50x36DeLNf2JrU6bMQXz380DBh3JBdqb8M07jY9IeTQmWdxclIJZ5Nq4fZ
-	 pC95jOqan5J50cV/FfDyh0TekmaA82gA0/qUo1/+7jNGDqdawMmpS4po+IXnTtzj7cg==
+	bh=v/pkkdVKtUiiVyghIRwVl+bOfPK76b7DiidrDufmQn0=;
+	b=PpqK4XXLnh/AqLNn2kL/PjRzJEn4y0IScQTEEDlqD2/b7hJdqnyJALKSJSfUKXcVejEj
+	 nJP/UUznspLARsLCqpTbQ2Jg9sSlutp6GMsi/wt7e0AYvl+G0aZV1CxQ6NJTBSICR55Oh
+	 k73h5N28XKRLCqspOPp5er5QYuADcSljTXb+pp/I2Hy+Hggoh+80YE075mya7KUa5bnep
+	 wkN6OHqYaG6mUy3dCLUN+u76/I/LDE8M1p4jbnCe4oXiI243mISwNqGKy7qhXyH3loIa9
+	 jc5YGIjSzt2wOXeqI3nuuowkFbgNYSefJ2Lj3ItZlxYcBE4fyDuO0OCAXrZIaBPRs0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1TR6Ym5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UlbswJaP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E05606A322;
-	Fri,  4 Dec 2026 11:45:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D604606A322;
+	Fri,  4 Dec 2026 11:45:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1TR6Ym5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE6A91F000C2;
-	Fri,  4 Dec 2026 11:45:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UlbswJaP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0E6B1F000CE;
+	Fri,  4 Dec 2026 11:45:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384749;
-	bh=Rmk8FVhEu+2YQYJDJse1+wN3hisJwFe4GuM7TDZhn/I=;
+	s=korg; t=1796384751;
+	bh=v/pkkdVKtUiiVyghIRwVl+bOfPK76b7DiidrDufmQn0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D1TR6Ym5e3+oHTmKnfkkoYSyKNcfrzigoB4OV8JefMEvQkLkWYOQzD31cYLupOF5E
-	 wqvctFHZo8yWTqcpmkhZ3TWU2P5sUgTwBcPyIPibXns0BgyOijp0piWhPt4liiaOfO
-	 nqsgIxmN83+WZgr/lRbJRGkI7colXMpbQ6DN5iFI=
+	b=UlbswJaPFE3Lvduun3/e4XoHmwODnpaJNw+BhfsZqEJiKGjAj0plMcpcfHmKtof6O
+	 m6YsnNVUiiVGvHAGa3gxBWjmGh5BxPaaBbz8jMgedSZ/NsctyTQqSN+D6PEU0T7aw8
+	 geG5sIGnkBuaKjyBMGzkoEedscPrfFpm1C/P1lkk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Abdifatah Suruur <suruurism@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Eric Dumazet <edumazet@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-afs@lists.infradead.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0275/1167] smb: client: reject short SESSION_SETUP responses
-Date: Fri,  4 Dec 2026 18:55:02 +0900
-Message-ID: <20261204100709.215930194@linuxfoundation.org>
+Subject: [PATCH 6.6 0276/1167] rxrpc: Fix lack of short-send handling in rxrpc_kernel_send_data()
+Date: Fri,  4 Dec 2026 18:55:03 +0900
+Message-ID: <20261204100709.240672732@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,100 +75,238 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Abdifatah Suruur <suruurism@gmail.com>
+From: David Howells <dhowells@redhat.com>
 
-[ Upstream commit 4d8930afa3446041358a7db33e7b23a0bb9459b5 ]
+[ Upstream commit af208f36ae22440cf6011a43cb3064fd525d85b4 ]
 
-smb2_check_message() accepts frames shorter than struct smb2_pdu when
-the SMB2 status is non-zero, before the minimum-PDU check added by
-b4694f269e66d. A 64-byte STATUS_MORE_PROCESSING_REQUIRED SESSION_SETUP
-response is therefore accepted even though it cannot contain the
-SecurityBufferOffset and SecurityBufferLength fields.
+Fix rxrpc_kernel_send_data() to loop around if it detects a short send.
+David Laight suggested doing it here rather than wrapping all the calls in
+loops.  Further, remove the len argument and use the iterator count instead
+and return 0 on success, not the amount copied.
 
-The parser then reads those fields from stale bytes left in the reused
-receive buffer by an earlier frame. With a long stale
-SecurityBufferLength, decode_ntlmssp_challenge() copies up to about
-64 KB from beyond the receive object and sends the data back to the
-server in the NTLMv2 AUTHENTICATE target info.
+Note this is also a prerequisite for changing the way rxrpc_send_data()
+works to return a short send rather than an error if some data was
+buffered.
 
-Reject short MPR SESSION_SETUP responses before the short-error path,
-and validate SecurityBufferOffset + SecurityBufferLength against the
-received response length before decoding the challenge.
-
-The ordering bypass is not new: the short-error early return predates
-b4694f269e66d, and the unvalidated SecurityBufferLength read predates
-the 2016 raw NTLMSSP split in 166cea4dc3a4, so all supported stable
-trees are affected. Reproduced on 6.6.87.2; the path is unchanged on
-mainline.
-
-Fixes: 5478f9ba9a34 ("CIFS: Add session setup/logoff capability for SMB2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Replaced the missing min-PDU-length table lookup with sizeof(struct smb2_sess_setup_rsp) and adapted the offset/length check in the rawntlmssp negotiate path to the tree's older code without boff or smb_EIO1. ]
+Fixes: 651350d10f93 ("[AF_RXRPC]: Add an interface to the AF_RXRPC module for the AFS filesystem to use")
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260824091645.415423-1-dhowells%40redhat.com
+Suggested-by: David Laight <david.laight.linux@gmail.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
+cc: Marc Dionne <marc.dionne@auristor.com>
+cc: Eric Dumazet <edumazet@google.com>
+cc: "David S. Miller" <davem@davemloft.net>
+cc: Jakub Kicinski <kuba@kernel.org>
+cc: Paolo Abeni <pabeni@redhat.com>
+cc: Simon Horman <horms@kernel.org>
+cc: linux-afs@lists.infradead.org
+cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261006133011.531806-5-dhowells@redhat.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Kept the branch's existing abort_call/afs_abort_send_error error handling in the two AFS reply functions and only dropped the len argument from the rxrpc_kernel_send_data() calls. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smb2misc.c | 15 +++++++++++++++
- fs/smb/client/smb2pdu.c  | 12 ++++++++++--
- 2 files changed, 25 insertions(+), 2 deletions(-)
+ Documentation/networking/rxrpc.rst |  8 +++++---
+ fs/afs/rxrpc.c                     |  8 +++-----
+ include/net/af_rxrpc.h             |  5 ++---
+ net/rxrpc/rxperf.c                 | 25 ++++++++++---------------
+ net/rxrpc/sendmsg.c                | 27 +++++++++++++++++++--------
+ 5 files changed, 39 insertions(+), 34 deletions(-)
 
-diff --git a/fs/smb/client/smb2misc.c b/fs/smb/client/smb2misc.c
-index 23320b794b177..7be338ad755b1 100644
---- a/fs/smb/client/smb2misc.c
-+++ b/fs/smb/client/smb2misc.c
-@@ -193,6 +193,21 @@ smb2_check_message(char *buf, unsigned int len, struct TCP_Server_Info *server)
- 		return 1;
+diff --git a/Documentation/networking/rxrpc.rst b/Documentation/networking/rxrpc.rst
+index 257513e446184..cbb77e2fbd34a 100644
+--- a/Documentation/networking/rxrpc.rst
++++ b/Documentation/networking/rxrpc.rst
+@@ -873,7 +873,6 @@ The kernel interface functions are as follows:
+ 	int rxrpc_kernel_send_data(struct socket *sock,
+ 				   struct rxrpc_call *call,
+ 				   struct msghdr *msg,
+-				   size_t len,
+ 				   rxrpc_notify_end_tx_t notify_end_rx);
+ 
+      This is used to supply either the request part of a client call or the
+@@ -882,14 +881,17 @@ The kernel interface functions are as follows:
+      exclusively to in-kernel virtual addresses.  msg.msg_flags may be given
+      MSG_MORE if there will be subsequent data sends for this call.
+ 
+-     The msg must not specify a destination address, control data or any flags
+-     other than MSG_MORE.  len is the total amount of data to transmit.
++     msg must not specify a destination address, control data or any flags
++     other than MSG_MORE or MSG_WAITALL.
+ 
+      notify_end_rx can be NULL or it can be used to specify a function to be
+      called when the call changes state to end the Tx phase.  This function is
+      called with a spinlock held to prevent the last DATA packet from being
+      transmitted until the function returns.
+ 
++     It returns 0 if all the provided data has been buffered and a negative
++     error code on failure.
++
+  (#) Receive data from a call::
+ 
+ 	int rxrpc_kernel_recv_data(struct socket *sock,
+diff --git a/fs/afs/rxrpc.c b/fs/afs/rxrpc.c
+index 9f312f29bb4bd..22f2b22bd0455 100644
+--- a/fs/afs/rxrpc.c
++++ b/fs/afs/rxrpc.c
+@@ -411,8 +411,7 @@ void afs_make_call(struct afs_addr_cursor *ac, struct afs_call *call, gfp_t gfp)
+ 	msg.msg_controllen	= 0;
+ 	msg.msg_flags		= MSG_WAITALL | (call->write_iter ? MSG_MORE : 0);
+ 
+-	ret = rxrpc_kernel_send_data(call->net->socket, rxcall,
+-				     &msg, call->request_size,
++	ret = rxrpc_kernel_send_data(call->net->socket, rxcall, &msg,
+ 				     afs_notify_end_request_tx);
+ 	if (ret < 0)
+ 		goto error_do_abort;
+@@ -424,7 +423,6 @@ void afs_make_call(struct afs_addr_cursor *ac, struct afs_call *call, gfp_t gfp)
+ 
+ 		ret = rxrpc_kernel_send_data(call->net->socket,
+ 					     call->rxcall, &msg,
+-					     iov_iter_count(&msg.msg_iter),
+ 					     afs_notify_end_request_tx);
+ 		*call->write_iter = msg.msg_iter;
+ 
+@@ -883,7 +881,7 @@ void afs_send_empty_reply(struct afs_call *call)
+ 	msg.msg_controllen	= 0;
+ 	msg.msg_flags		= 0;
+ 
+-	ret = rxrpc_kernel_send_data(net->socket, call->rxcall, &msg, 0,
++	ret = rxrpc_kernel_send_data(net->socket, call->rxcall, &msg,
+ 				     afs_notify_end_reply_tx);
+ 	if (ret < 0) {
+ 		rxrpc_kernel_abort_call(net->socket, call->rxcall,
+@@ -916,7 +914,7 @@ void afs_send_simple_reply(struct afs_call *call, const void *buf, size_t len)
+ 	msg.msg_controllen	= 0;
+ 	msg.msg_flags		= 0;
+ 
+-	ret = rxrpc_kernel_send_data(net->socket, call->rxcall, &msg, len,
++	ret = rxrpc_kernel_send_data(net->socket, call->rxcall, &msg,
+ 				     afs_notify_end_reply_tx);
+ 	if (ret < 0) {
+ 		rxrpc_kernel_abort_call(net->socket, call->rxcall,
+diff --git a/include/net/af_rxrpc.h b/include/net/af_rxrpc.h
+index 051429e8987c8..4716bfb5ecce2 100644
+--- a/include/net/af_rxrpc.h
++++ b/include/net/af_rxrpc.h
+@@ -56,9 +56,8 @@ struct rxrpc_call *rxrpc_kernel_begin_call(struct socket *sock,
+ 					   bool upgrade,
+ 					   enum rxrpc_interruptibility interruptibility,
+ 					   unsigned int debug_id);
+-int rxrpc_kernel_send_data(struct socket *, struct rxrpc_call *,
+-			   struct msghdr *, size_t,
+-			   rxrpc_notify_end_tx_t);
++int rxrpc_kernel_send_data(struct socket *sock, struct rxrpc_call *call,
++			   struct msghdr *msg, rxrpc_notify_end_tx_t notify_end_tx);
+ int rxrpc_kernel_recv_data(struct socket *, struct rxrpc_call *,
+ 			   struct iov_iter *, size_t *, bool, u32 *, u16 *);
+ bool rxrpc_kernel_abort_call(struct socket *, struct rxrpc_call *,
+diff --git a/net/rxrpc/rxperf.c b/net/rxrpc/rxperf.c
+index 25903cd294637..c16afe540d09c 100644
+--- a/net/rxrpc/rxperf.c
++++ b/net/rxrpc/rxperf.c
+@@ -512,8 +512,8 @@ static int rxperf_process_call(struct rxperf_call *call)
+ 	struct msghdr msg = {};
+ 	struct bio_vec bv;
+ 	struct kvec iov[1];
+-	ssize_t n;
+ 	size_t reply_len = call->reply_len, len;
++	int ret;
+ 
+ 	rxrpc_kernel_set_tx_length(rxperf_socket, call->rxcall,
+ 				   reply_len + sizeof(rxperf_magic_cookie));
+@@ -523,13 +523,11 @@ static int rxperf_process_call(struct rxperf_call *call)
+ 		bvec_set_page(&bv, ZERO_PAGE(0), len, 0);
+ 		iov_iter_bvec(&msg.msg_iter, WRITE, &bv, 1, len);
+ 		msg.msg_flags = MSG_MORE;
+-		n = rxrpc_kernel_send_data(rxperf_socket, call->rxcall, &msg,
+-					   len, rxperf_notify_end_reply_tx);
+-		if (n < 0)
+-			return n;
+-		if (n == 0)
+-			return -EIO;
+-		reply_len -= n;
++		ret = rxrpc_kernel_send_data(rxperf_socket, call->rxcall, &msg,
++					     rxperf_notify_end_reply_tx);
++		if (ret < 0)
++			return ret;
++		reply_len -= len;
  	}
  
-+	/*
-+	 * A SESSION_SETUP response that asks for more processing carries a
-+	 * security blob and is parsed as a normal reply. Do not let the
-+	 * short-error path below accept a frame that cannot hold the fixed
-+	 * response fields.
-+	 */
-+	if (command == SMB2_SESSION_SETUP_HE &&
-+	    shdr->Status == STATUS_MORE_PROCESSING_REQUIRED &&
-+	    len < sizeof(struct smb2_sess_setup_rsp)) {
-+		cifs_server_dbg(VFS,
-+				"%s: session setup response too short: %u < %zu\n",
-+				__func__, len, sizeof(struct smb2_sess_setup_rsp));
-+		return 1;
-+	}
-+
- 	if (len < pdu_size) {
- 		if ((len >= hdr_size)
- 		    && (shdr->Status != 0)) {
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index a93421b8c3828..24863ba8a0926 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -1764,6 +1764,8 @@ SMB2_sess_auth_rawntlmssp_negotiate(struct SMB2_sess_data *sess_data)
- 	if (rc)
- 		goto out;
+ 	len = sizeof(rxperf_magic_cookie);
+@@ -537,16 +535,13 @@ static int rxperf_process_call(struct rxperf_call *call)
+ 	iov[0].iov_len	= len;
+ 	iov_iter_kvec(&msg.msg_iter, WRITE, iov, 1, len);
+ 	msg.msg_flags = 0;
+-	n = rxrpc_kernel_send_data(rxperf_socket, call->rxcall, &msg, len,
+-				   rxperf_notify_end_reply_tx);
+-	if (n >= 0)
+-		return 0; /* Success */
+-
+-	if (n == -ENOMEM)
++	ret = rxrpc_kernel_send_data(rxperf_socket, call->rxcall, &msg,
++				     rxperf_notify_end_reply_tx);
++	if (ret == -ENOMEM)
+ 		rxrpc_kernel_abort_call(rxperf_socket, call->rxcall,
+ 					RXGEN_SS_MARSHAL, -ENOMEM,
+ 					rxperf_abort_oom);
+-	return n;
++	return ret;
+ }
  
-+	u16 blen = le16_to_cpu(rsp->SecurityBufferLength);
-+
- 	if (offsetof(struct smb2_sess_setup_rsp, Buffer) !=
- 			le16_to_cpu(rsp->SecurityBufferOffset)) {
- 		cifs_dbg(VFS, "Invalid security buffer offset %d\n",
-@@ -1771,8 +1773,14 @@ SMB2_sess_auth_rawntlmssp_negotiate(struct SMB2_sess_data *sess_data)
- 		rc = -EIO;
- 		goto out;
- 	}
--	rc = decode_ntlmssp_challenge(rsp->Buffer,
--			le16_to_cpu(rsp->SecurityBufferLength), ses);
-+	if ((u32)le16_to_cpu(rsp->SecurityBufferOffset) + blen >
-+	    sess_data->iov[0].iov_len) {
-+		cifs_dbg(VFS, "%s: invalid security buffer length: %u\n",
-+			 __func__, blen);
-+		rc = -EINVAL;
-+		goto out;
-+	}
-+	rc = decode_ntlmssp_challenge(rsp->Buffer, blen, ses);
- 	if (rc)
- 		goto out;
+ /*
+diff --git a/net/rxrpc/sendmsg.c b/net/rxrpc/sendmsg.c
+index dc86edb9bd3a8..7ba5a6de3e4e1 100644
+--- a/net/rxrpc/sendmsg.c
++++ b/net/rxrpc/sendmsg.c
+@@ -745,7 +745,6 @@ int rxrpc_do_sendmsg(struct rxrpc_sock *rx, struct msghdr *msg, size_t len)
+  * @sock: The socket the call is on
+  * @call: The call to send data through
+  * @msg: The data to send
+- * @len: The amount of data to send
+  * @notify_end_tx: Notification that the last packet is queued.
+  *
+  * Allow a kernel service to send data on a call.  The call must be in an state
+@@ -754,8 +753,7 @@ int rxrpc_do_sendmsg(struct rxrpc_sock *rx, struct msghdr *msg, size_t len)
+  * more data to come, otherwise this data will end the transmission phase.
+  */
+ int rxrpc_kernel_send_data(struct socket *sock, struct rxrpc_call *call,
+-			   struct msghdr *msg, size_t len,
+-			   rxrpc_notify_end_tx_t notify_end_tx)
++			   struct msghdr *msg, rxrpc_notify_end_tx_t notify_end_tx)
+ {
+ 	int ret;
  
+@@ -764,12 +762,25 @@ int rxrpc_kernel_send_data(struct socket *sock, struct rxrpc_call *call,
+ 	ASSERTCMP(msg->msg_name, ==, NULL);
+ 	ASSERTCMP(msg->msg_control, ==, NULL);
+ 
+-	mutex_lock(&call->user_mutex);
++	for (;;) {
++		mutex_lock(&call->user_mutex);
++
++		ret = rxrpc_send_data(rxrpc_sk(sock->sk), call, msg,
++				      msg_data_left(msg), notify_end_tx);
++		if (ret == -ESHUTDOWN)
++			ret = call->error;
++		if (ret < 0)
++			break;
++		if (msg_data_left(msg) == 0) {
++			ret = 0;
++			break;
++		}
++		if (ret == 0) {
++			ret = -EIO;
++			break;
++		}
++	}
+ 
+-	ret = rxrpc_send_data(rxrpc_sk(sock->sk), call, msg, len,
+-			      notify_end_tx);
+-	if (ret == -ESHUTDOWN)
+-		ret = call->error;
+ 	_leave(" = %d", ret);
+ 	return ret;
+ }
 -- 
 2.53.0
 
