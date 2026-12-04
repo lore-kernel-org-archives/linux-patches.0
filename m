@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385153;
-	b=DI5QY60FvZedKuYGftOVeXx6kwNyQP3f6LbRGrNzYB3IxiY1Xwwiw53LOAcXM3sz8OIq
-	 /I7QY1q7nFsm2pVq7M2n4NFNru+jq6g1wU8g+2WvhB+Io4Dh3Svv106nTVudJhphJ6oMT
-	 S1JhNx12Vm1Bgfasqc5gMKn4dpbtzp681Hm/uwtx9r7VHVtQ5sPJyS2EwzVC3b2PMX4d6
-	 BjzL3CDdIjh7q2uyHPO/A3L1Zx7IDMsn8rIY2zWtUZTkf6pqvEG+jvlOkq4RkBa7bys8i
-	 TstAYvReQ3dNNoi7VTklhCThvDbDQYpbrMQN4/Ex7V9yx+qYyoLWfBSMBPAyQnzXUFw==
+	t=1796385155;
+	b=5Vo65NtPOammcyJoli4q3hpm6hsw5ckLlDw4nHRebjlhZW78Hoeq2/KwRbSFsQ5oN8ua
+	 sxqLOQJARuS9uShEP2bh78GNTvzW7Yak0CNK9ngppk4g1Yk/uAQkz3AxfkfnDy92Nl4Uc
+	 zMyfHvkB4rhZAmdunkTfOJ45/yohgpTJFeeh6/mfD6Kj+fKzMcPCVXO2n3qUijBNC6Hj1
+	 Kq4XC/wyb7ZgFWABmQ3hTysTAxsKRKrCrJX0R54IvhvnEnmcPAPxJcuDoZq/MQEfGgRco
+	 gsL0LH2ZfjEU4PZ/m6HsXHpOlzWZYHdlXa+hKhMmFLDJIz24MRDEeOLONRjIss2vLxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385155;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1GeRYYf+2sjnwx4jIwOSoa30BMBwPxbQF26VCvFAhNk=;
-	b=QkrdoPzrqBRyBcmT6sMahPg1px+HdGeBekKTB7/ghdTBh/xUCGuJN4KP5Sv/kTcOAnuV
-	 UrJ67xY+e9uFZAo9fi2yaj3OOX+PNis52McFbsQHuR7nGypkYveSUHT9B1JVXQ3ITC+x8
-	 53/x6abz2180xoptLCUCEx/08V3MpEEicjaFQ/nOTBdxRzc/bqOZap0rU+1mn2XjiRBBn
-	 bmRH2ataf8tsI1I6vXd7ceiqxHiSZD1kEMVkmIZVpShpT1ksGhFIh9kIBCExe3/P27SnO
-	 mg9QyhgKAxrSUUQdR+2/qcKZIkVLvyl2nKFbN3LtwkNoX+nXc65UTAHFTRMLtkpEXMQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GBmNLZTyxmxPO1qcnCY+1sWNJ2dND4/CIqEgmYpHa1o=;
+	b=mFG7GpruIo65WkjvJWYusLgMimh6z/C2ynpVH5gfRxuR44EQl6kOCbkJ5XyOoDTbPb5a
+	 ycc6GGesPqpQ+M3BmewaY6UZRtsV7bi0Zg6ixb00QEG5UkyCfHAlhx1A5WH9lx8D0RcG2
+	 OQBMQ+O0NjImsDVeXOCF1UvooIMS/EBWS0E3i65zqs9bNVBXiNNG9IufZeWa9WBZNdvBQ
+	 mYE89DgYYDscBwLhv4tOmEm5wxUkexhO4mLE+TrjP0pDN8qChag+bp5iOaAZiGSPf7vnD
+	 rCRHMJINaISD51baVDCS7AMDNCIPqNx1oJFc/DAjus3399o05X8w7BeyWjtYdLuTyTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rSTX+VTV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSAgugpN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6468606A322;
-	Fri,  4 Dec 2026 11:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4648606A332;
+	Fri,  4 Dec 2026 11:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rSTX+VTV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24BB11F000C2;
-	Fri,  4 Dec 2026 11:52:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSAgugpN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 581021F0092C;
+	Fri,  4 Dec 2026 11:52:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385153;
-	bh=1GeRYYf+2sjnwx4jIwOSoa30BMBwPxbQF26VCvFAhNk=;
+	s=korg; t=1796385155;
+	bh=GBmNLZTyxmxPO1qcnCY+1sWNJ2dND4/CIqEgmYpHa1o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rSTX+VTVHkQ/Zt9c974qicFDTJ3sYI37Qf/GbAiKF4HAJ00rwCMFOlD//keTAszmy
-	 zhDuL1fGPTchemVbhOvQuGf+UeSSazx6uxqSHrNA6JhstS0cHnzQhSEWl6uTRhXDJf
-	 J9oG0SAkYR33cryqNXSd15n3+TNB7iW2cusfZvh4=
+	b=iSAgugpNWWFqEJ1XZoiVP7usWOhqmTXBUUXYQmbS0gqHHwDw/miYuTm5y3JpaIGB/
+	 lzcy6QBjC/ycFzhd0HJrV0iJBSO/tEVMRv/IcO2JmeRIG17P8QNe5HefHIIiHiy7ur
+	 SJr42978R3zwJRtdkKAfHWt4Q7LomhsoksUGd1j4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0440/1167] ALSA: jack: Pin the module while debugfs files are open
-Date: Fri,  4 Dec 2026 18:57:47 +0900
-Message-ID: <20261204100713.476934728@linuxfoundation.org>
+Subject: [PATCH 6.6 0414/1167] veth: clear rx queue hint in veth_xmit
+Date: Fri,  4 Dec 2026 18:57:21 +0900
+Message-ID: <20261204100712.809314504@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -62,117 +65,95 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 8b479b265301e97bfbec0ef25de1c1f7eb4d2f74 ]
+[ Upstream commit 1b1c0e87cfe78d731bbab99c9c018655980b6790 ]
 
-With CONFIG_SND=m and CONFIG_SND_JACK_INJECTION_DEBUG enabled, an in-tree
-HDA jack creates these debugfs files through snd_jack_new() and
-snd_jack_add_debugfs(). Their file_operations live in snd, but none sets
-.owner. full_proxy_open_regular() therefore takes no snd module reference
-when it calls fops_get(real_fops).
+With more tx queues on one end of a veth pair than rx queues on the
+other, and RPS or generic XDP enabled on the receiving end, we get:
 
-A debugfs descriptor can outlive removal of its HDA card. Once the card
-and dependent modules, including the OSS emulation modules, have been
-removed, snd can be unloaded while that descriptor is still open:
+    veth1 received packet on queue 2, but number of RX queues is 2
+    WARNING: net/core/dev.c:5212 at get_rps_cpu+0x560/0x1360
+    Call Trace:
+     <TASK>
+     netif_rx_internal+0x1af/0x4c0
+     __netif_rx+0x99/0x350
+     veth_xmit+0x713/0xca0
+     dev_hard_start_xmit+0x166/0x5f0
+     __dev_queue_xmit+0x1797/0x42d0
+     ip_finish_output2+0xa34/0x1f40
+     __ip_finish_output+0x510/0x7e0
+     ip_finish_output+0x2f/0x320
+     ip_output+0x17a/0x3f0
+     ip_send_skb+0x1bc/0x220
+     ......
 
-  Descriptor holder                   Card/module teardown
-  -----------------                   --------------------
-  open jack debugfs file
-    full_proxy_open_regular()
-      fops_get(real_fops)
-        owner == NULL: no snd pin
-  keep descriptor open
-                                      remove HDA card
-                                        snd_card_disconnect()
-                                          snd_jack_dev_disconnect()
-                                          remove debugfs nodes
-                                        snd_jack_dev_free()
-                                      unload dependent modules
-                                      rmmod snd
-                                        alsa_sound_exit()
-                                        free_module(): unmap snd
-  close descriptor
-    full_proxy_release()
-      read real_fops->release
-      fops_put(real_fops)
-        read real_fops->owner
+Easy to hit with "ethtool -L veth0 tx 4", "ethtool -L veth1 rx 2",
+rps_cpus set on veth1 and a few flows sent over the pair [1].
 
-debugfs_remove() drains active operations, but does not wait for idle
-open descriptors. Release deliberately bypasses removal protection and
-reads the real table even when no release callback is installed. The
-last close can therefore access unloaded snd storage.
+veth_xmit() uses skb->queue_mapping to pick the peer rq, but never
+clears it before veth_forward_skb(), so the rx side still sees the tx
+queue index. Everything on the rx side that goes through
+skb_get_rx_queue(), like get_rps_cpu() and netif_get_rxqueue() for
+generic XDP, takes it as a recorded rx queue and warns once it is out
+of range.
 
-Set .owner to THIS_MODULE in all six tables. The existing proxy
-fops_get()/fops_put() pair then keeps snd loaded through the final table
-access on close.
+Clear it before handing the skb to the peer:
 
-Fixes: 2d670ea2bd53 ("ALSA: jack: implement software jack injection via debugfs")
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Link: https://patch.msgid.link/pm-pmb-431ddb947e1a13b95d3a-v3-02d37dd7b4eb4774e100@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: Context lines use this branch's .open = simple_open, style instead of upstream's tab-aligned members, and the added .owner = THIS_MODULE, lines match it. ]
+- It is the tx queue index of this device, it says nothing about the
+  rx queue of the peer.
+
+- The two sides don't even agree on the encoding. The tx side stores
+  the index as is, the rx side stores index + 1 so that 0 can mean
+  "not recorded". So tx queue k is read back as rx queue k - 1, and
+  tx queue 0 as "not recorded".
+
+- Commit 710ad98c363a ("veth: Do not record rx queue hint in
+  veth_xmit") already decided that veth should not pass any queue
+  hint to the peer. There is no tx->rx queue mapping to preserve, so
+  nothing is lost by clearing it.
+
+On NETDEV_TX_BUSY the skb goes back to the qdisc, which looks up the
+txq from skb->queue_mapping to decide when to retry, so restore it
+there, next to the existing __skb_push().
+
+[1]: https://lore.kernel.org/netdev/156834bb-8e40-496e-9443-9d515fa18eab@linux.dev/
+
+Fixes: 76ff5cc91935 ("rtnl: allow to specify number of rx and tx queues on device creation")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Reviewed-by: Toshiaki Makita <toshiaki.makita1@gmail.com>
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261009040412.14571-1-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Added the skb_set_queue_mapping(skb, 0) clear before forwarding, but dropped the NETDEV_TX_BUSY queue-mapping restore because this tree's veth_xmit() has no such path. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/jack.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/net/veth.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/sound/core/jack.c b/sound/core/jack.c
-index d5b4330747f22..5147ab8cf9263 100644
---- a/sound/core/jack.c
-+++ b/sound/core/jack.c
-@@ -307,6 +307,7 @@ static ssize_t jack_type_read(struct file *file,
- }
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 486eea7d060ec..1a8ff02fb050c 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -375,6 +375,10 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	}
  
- static const struct file_operations jack_type_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = jack_type_read,
- 	.llseek = default_llseek,
-@@ -314,6 +315,7 @@ static const struct file_operations jack_type_fops = {
- #endif
- 
- static const struct file_operations sw_inject_enable_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = sw_inject_enable_read,
- 	.write = sw_inject_enable_write,
-@@ -321,24 +323,28 @@ static const struct file_operations sw_inject_enable_fops = {
- };
- 
- static const struct file_operations jackin_inject_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.write = jackin_inject_write,
- 	.llseek = default_llseek,
- };
- 
- static const struct file_operations jack_kctl_id_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = jack_kctl_id_read,
- 	.llseek = default_llseek,
- };
- 
- static const struct file_operations jack_kctl_mask_bits_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = jack_kctl_mask_bits_read,
- 	.llseek = default_llseek,
- };
- 
- static const struct file_operations jack_kctl_status_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = jack_kctl_status_read,
- 	.llseek = default_llseek,
+ 	skb_tx_timestamp(skb);
++
++	/* tx queue index of this device, meaningless as rx queue of the peer */
++	skb_set_queue_mapping(skb, 0);
++
+ 	if (likely(veth_forward_skb(rcv, skb, rq, use_napi) == NET_RX_SUCCESS)) {
+ 		if (!use_napi)
+ 			dev_sw_netstats_tx_add(dev, 1, length);
 -- 
 2.53.0
 
