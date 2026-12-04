@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388140;
-	b=LKpKXITcHuOlrvdNwlIHDI8uP1ENm1xoupNvDfaJvepLmfAYpYoIfIbivBaT2adEAvHJ
-	 lvlCxskGJC/KYPbpp3qhCj1kq3yRP4lDDiLfOiYwfhlRbWMBl+XRPABHtl8nBcsIrUD7/
-	 mgDsJUAteagQcwOlTm7jbHef5k798ud7v0EZ5oSQIFE3vKgUt6S53NrQVnWi2M20yQ6Dh
-	 reKgLNZLC39/o/3xqV8Lg3PIXDVs1pFcuD4iSA6sTvs1HcuFgaHxQV5zWTExz468d0eUS
-	 kPQ8C/bif9l/VQb6ckVxVSIcKeB516s1jRQ1mZy2o6izZ0nw+7P0uuIwu3BmYMDh02Q==
+	t=1796388142;
+	b=bYT9A2VcK08ez/W/4aCKERZgfCDF0I/sCNZvLOEGf9jqtyP+aoi9FpkIw2+w8nNeeKHX
+	 lEEJ/AHku9Tk6bGW5v/ThBzRXS1iXqiu4vkiUhUnQs7fXE1YdOiBK/9Wg/3T6WrI6H7DM
+	 ycL5iYXRUhy6Bctiu2B7xX4XzIpYfkqZCc3Ajkra4u5Qxyd5qSpzdi+Spk6s0mYflwTV2
+	 nyp5xY0xF/QvCPZiCJ67xL2lnahYr6dgDw8fNdxobgW2YZrePTzv3VrSNaX+8WkxNbp8j
+	 oNMoUwaSJfRVM3+JsoEkLoZ0LccY209Vvm8yetHjXpr6hnoBt0poQ45BI/ZN5ieFfkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388142;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s8NAhEnMBOoEb3VcYNJK23RH2Hx5vCmFODMvJC4ykk4=;
-	b=RVnAkg8RSA98MpOWRBygZ+JqNJXodVwE7MBAV48ntu+h2HRzG5n6iyYhJ/LSjW5DHGWe
-	 QGqq5dMH8gwhryjf3pQq81zsUZPLjU5HcYQhU3zYa2fYQJoHG2lu1VPgvU6B9Ti+10iv1
-	 7Tc2WQhP3Xo4AwPLQ7j6VoFHyI2rWhNEJlQ6GAPhDQeHsjxAdWWXQXwTJmrhEJuNo6jDO
-	 yNJcrivIVfiwvGsG5lGcS6t5keXYjSOGMCg/qlKzbEupDNTwxH6wJ6vIdIRH1lTFOZgB4
-	 oMT7uLaWkJiJQlBdjpqE1PgH7w/0qHfyw8Qbbzr39h277TJ/hB9lctqoGIGW+3LLjUQ==
+	bh=RUBTZBfOY9VDHLRCCfrSHdlXgMxmyZ0rdPpc1lOWzLY=;
+	b=3oaA3n1JEA41VXgMS/uUAV43xzjbaL3g0TDt4OZlz3NiupR1K+7DhWdiGDSM44+QfT3e
+	 QnNgyWXzn8Bly0S1DiLrcHb7KaQlBxcS07vzIdnfFb3X2M/avXjfPxqna/kN6lP1Ylhzu
+	 L3n/9RJxlqHQejg0axXgXSqMqDsnaKKrT9jbnogDW9pmHmAn98SzIrYAR+g9Eu7C9OAOM
+	 xsrfcZf83BrXl/L9Vaz7BB8rZVPHrbbLtgeVtfybrCe6O7OQU16KVblhFoT4tLS7VYZYK
+	 R+e4j4dc9wxThpNPQR5t2Bm8kxmHUNhigdz2kuaLgughvJsRDN2ovRJzDaNQj5smBQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fHukwYKt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=twHLrp4t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF96606A322;
-	Fri,  4 Dec 2026 12:42:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0084606A32D;
+	Fri,  4 Dec 2026 12:42:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fHukwYKt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0A531F000C2;
-	Fri,  4 Dec 2026 12:42:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=twHLrp4t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C86C1F000C2;
+	Fri,  4 Dec 2026 12:42:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388140;
-	bh=s8NAhEnMBOoEb3VcYNJK23RH2Hx5vCmFODMvJC4ykk4=;
+	s=korg; t=1796388142;
+	bh=RUBTZBfOY9VDHLRCCfrSHdlXgMxmyZ0rdPpc1lOWzLY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fHukwYKt3gkI4jvKLM7TmBT/Y2Dmj5GPN51QGqtpV87PdWl5eQlqoTLXNstdfHjhg
-	 MqlSbqltC9pqFfaGUXRxFwSxY/0LmdqhEQLFum9icw4Q/15QrVEujXuTm0x+8yUPL8
-	 jZpQDzdlIGVjdFwFX5JGPGTMGdc1/G/LGZk55cgg=
+	b=twHLrp4tLY4TeptJvo2WfA1v980SBFM3KHO7zEjLtTn/TcO2JccC+6U9gAUXX4Mks
+	 6w+DAnX2QW4cHWeNfplscS+WRaF7TISqfJYB3JUw56YdYwCR3PouTJKV+v8mcst9XK
+	 aj6M4wLVN8Cb2gxqn7FdbPTI4ZhXvRlAHnbb8vYw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0448/1059] blk-throttle: make blkio.reset_stats reset I/O counts
-Date: Fri,  4 Dec 2026 18:59:39 +0900
-Message-ID: <20261204100655.902602778@linuxfoundation.org>
+	Oleg Nesterov <oleg@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Hungyu Lin <dennylin0707@gmail.com>
+Subject: [PATCH 6.1 0493/1059] tsacct: Keep task begin times stable across suspend
+Date: Fri,  4 Dec 2026 19:00:24 +0900
+Message-ID: <20261204100657.005007564@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,55 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-[ Upstream commit ac81a07a0bd5e75e8edc0eb5be563be1b2d56554 ]
+commit c49b3c20a2d0b22700e2100a527e68e829ece7f0 upstream.
 
-blkio.throttle.io_service_bytes and io_serviced were reset by
-blkcg_reset_stats() while the counters were part of the blkg. Now that
-they live in the throtl_grp, add a pd_reset_stats_fn for them.
+bacct_add_tsk() derives ac_btime and ac_btime64 by subtracting a
+CLOCK_MONOTONIC elapsed duration from CLOCK_REALTIME. MONOTONIC stops
+during suspend while REALTIME continues, so querying an existing task
+after resume moves its reported begin time forward by the time spent
+suspended.
 
-Fixes: 7ca464383aec ("blk-throtl: stop using blkg->stat_bytes and ->stat_ios")
-Cc: Tejun Heo <tj@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Acked-by: Tejun Heo <tj@kernel.org>
-Link: https://patch.msgid.link/20261028164415.1262013-27-axboe@kernel.dk
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Adjusted context because the surrounding functions are ordered differently, so the new reset-stats function and its ops hook land after a different neighbor. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Calculate the begin time from the wall-clock boot timestamp and the
+task's CLOCK_BOOTTIME start timestamp instead. This accounts for suspend
+and adds the nanoseconds before truncating to seconds. Keep ac_etime and
+ac_tgetime on CLOCK_MONOTONIC and retain the existing rebasing when the
+wall clock is adjusted.
+
+The new begin time can be negative: setting CLOCK_REALTIME is bounded
+by CLOCK_MONOTONIC, which excludes suspend, rather than CLOCK_BOOTTIME.
+A permitted backward clock adjustment after suspend can therefore put
+the task's begin time before the epoch. Clamp ac_btime64 at zero too,
+instead of wrapping in the unsigned field, and retain its positive range.
+
+Fixes: f3cef7a99469 ("[PATCH] csa: basic accounting over taskstats")
+Reported-by: Oleg Nesterov <oleg@redhat.com>
+Suggested-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20130611200600.GA15168@redhat.com
+Link: https://lore.kernel.org/r/alpine.DEB.2.21.1911071335320.4256@nanos.tec.linutronix.de
+Link: https://patch.msgid.link/20261030054227.35453-3-dennylin0707@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- block/blk-throttle.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ kernel/tsacct.c |   10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/block/blk-throttle.c b/block/blk-throttle.c
-index 869c92ab87c59..0256a53258c4e 100644
---- a/block/blk-throttle.c
-+++ b/block/blk-throttle.c
-@@ -1733,6 +1733,14 @@ static void throtl_shutdown_wq(struct request_queue *q)
- 	cancel_work_sync(&td->dispatch_work);
- }
+--- a/kernel/tsacct.c
++++ b/kernel/tsacct.c
+@@ -24,7 +24,7 @@ void bacct_add_tsk(struct user_namespace
+ 	const struct cred *tcred;
+ 	u64 utime, stime, utimescaled, stimescaled;
+ 	u64 now_ns, delta;
+-	time64_t btime;
++	struct timespec64 btime;
  
-+static void throtl_pd_reset_stats(struct blkg_policy_data *pd)
-+{
-+	struct throtl_grp *tg = pd_to_tg(pd);
-+
-+	blkg_rwstat_reset(&tg->stat_bytes);
-+	blkg_rwstat_reset(&tg->stat_ios);
-+}
-+
- struct blkcg_policy blkcg_policy_throtl = {
- 	.dfl_cftypes		= throtl_files,
- 	.legacy_cftypes		= throtl_legacy_files,
-@@ -1742,6 +1750,7 @@ struct blkcg_policy blkcg_policy_throtl = {
- 	.pd_online_fn		= throtl_pd_online,
- 	.pd_offline_fn		= throtl_pd_offline,
- 	.pd_free_fn		= throtl_pd_free,
-+	.pd_reset_stats_fn	= throtl_pd_reset_stats,
- };
+ 	BUILD_BUG_ON(TS_COMM_LEN < TASK_COMM_LEN);
  
- void blk_throtl_cancel_bios(struct gendisk *disk)
--- 
-2.53.0
-
+@@ -39,9 +39,11 @@ void bacct_add_tsk(struct user_namespace
+ 	do_div(delta, NSEC_PER_USEC);
+ 	stats->ac_etime = delta;
+ 	/* Convert to seconds for btime (note y2106 limit) */
+-	btime = ktime_get_real_seconds() - div_u64(delta, USEC_PER_SEC);
+-	stats->ac_btime = clamp_t(time64_t, btime, 0, U32_MAX);
+-	stats->ac_btime64 = btime;
++	getboottime64(&btime);
++	btime = timespec64_add(btime, ns_to_timespec64(tsk->start_boottime));
++	stats->ac_btime = clamp_t(time64_t, btime.tv_sec, 0, U32_MAX);
++	/* Setting the clock back after suspend can make btime negative. */
++	stats->ac_btime64 = max_t(time64_t, btime.tv_sec, 0);
+ 
+ 	if (tsk->flags & PF_EXITING)
+ 		stats->ac_exitcode = tsk->exit_code;
 
 
