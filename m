@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383704;
-	b=Gc2sjkn5mWK6gZy5FT7qWYzdOarh7sJbP36wn11+b+XS8d5gFnz3K2Sff+trRRjWrJh4
-	 3/TkPFCFETXzbHdCMZWXvd6KvrDakcaqLQrRpDZ9OzH4bmNT9t2aA5HWBXvqaQUx9BaYm
-	 wT+pvtT7TBlcnrDkKZq2HQCC3ovfQesQFxNRfc1fuhSZfC0lWCJjqrqL85EMVQysc2Ysi
-	 XTXnCJYX2ufiqmrV4e0fc8VOljdbxyoRBnTF6kpWtnF8BXR4QrK3Rbbf2Kaj8T1E/bQwA
-	 p3/R7XJRCiK39Xjf/NKJzQ+t0yn+t/A+g4lg8roLIltn1eQbm25Hpd1VmIfyNBSZ8eA==
+	t=1796383707;
+	b=1GmhjZ0c6tR7tpVZ3CwQabrbQ8gwV5Rau80SM/rToLl4WJN41frUei+Xb6+4mOGNxpn+
+	 PAOIuu9AqxS7x6F54fjJRJwDtC1ivEZYp8q1hbR58vxggwVbrlivoPn7V5EN9y2us/QUR
+	 hBosUXXndhau5N+Vf+Zb3vbPAyLA8G9wVS4nZFsJx0raKnxxUpcMyl/7tRH2rcK7oass1
+	 FgtTs6QQ2D2RmW300G3/ffZoe2Bo0dZs/4n+tmQc7RznCTYzRoqw80gVClZsCsoJE/Kig
+	 LJe7NAASF0FzLwI62rPCbT8FY1O/22cegl5KeVPQe/PwbgNcVF5W1UWj7Sw7X7d2XtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383707;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=arO7eSJpoKxlg2B220Dcc/HQWSvA7Nmw8PmS1+HXRHQ=;
-	b=nbB6iXLPO19vnId2x3J7uEWOKsziHOmAHptu/8jfZG9pPQNStbfLLTn2Rqa9Ge/RBqYS
-	 UGHWBeV1Oo6dfDUvmCehMl4OHeRQEDAKKh7Fd81EyN3PLAm+gPbF6xpzk56jf5T6r4bQk
-	 Xd6r7o9kbWMAgNONaOqIqoRFoULWDuwRb1xg/gRWU13GTdOjeqda/Ad8PMwEXMiKLwOWt
-	 mhL6l9KoG81uXFg+wui8diPUbT83nR5bCQAD0gSRuI7ZJlXOSP/LXMJ+wXySlOhFo9Nyd
-	 QJ0hxcSE6QjqIwGfQJy8ljYEZD/fQLCeGhsLscIvMSpO2nZ1W3OQ6EQafvBXoVJr9QQ==
+	bh=C9UNnM6eK+KP66er6lq7W/YYHHVTEJKb59PbQAoOzf0=;
+	b=CpTYScNh8VQHTx8wTtR+3pUvUMtaEdYIOl/u6Ha6y5CwJW8i0WXwKlV8+Xb6iNU0Ajfj
+	 4XqBhBl4Ubm/ZhbP+Beqjsr0nuhVIqeXRHRywBkbHfpfY/gHVEaG00Emb0ImCTItOfAOA
+	 4fzZIrqocrwExLLNZEfSyKRZ6t2bwSJ2kBaLY45WjAkvxXe2CMdxz/EHRirt1SXK1qxUQ
+	 E7ObC5lvU4b4NYOPWLdFjHOLcjEAECpJi9yCMWezi7xqRjRf/M+aSJxehfOPj1KrCWFJg
+	 ZQawYW4bzrsJTOwyJfFhRHKu6SMZbeQXrCHOd4mDmoOw9mFZvrc6h/RVGxIDxj0DSBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xYVTjBkB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x4wxCoQc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB1A606A322;
-	Fri,  4 Dec 2026 11:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05130606A322;
+	Fri,  4 Dec 2026 11:28:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xYVTjBkB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB69D1F000C2;
-	Fri,  4 Dec 2026 11:28:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x4wxCoQc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03FF71F000CE;
+	Fri,  4 Dec 2026 11:28:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383704;
-	bh=arO7eSJpoKxlg2B220Dcc/HQWSvA7Nmw8PmS1+HXRHQ=;
+	s=korg; t=1796383706;
+	bh=C9UNnM6eK+KP66er6lq7W/YYHHVTEJKb59PbQAoOzf0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xYVTjBkBXMm3ZIOyfPawP0SDV3S/YTmEglfsbczTz9m5krIxU6c/6QOmOVy/LvCS0
-	 BOuI7HsAEKfTJkrg2+hpF05cIiyrutx5LUDiyL/yAgwi3dgnCdIHN/Enm6BbjhuguW
-	 25+5DBDI3NSlxLVEXuBslyfzMSMeZO7WR0BFd+4s=
+	b=x4wxCoQck49RiRWl8SExE3KhXXp7Jm3YHRiWC+nemZX2+WppiT4rDz7+ERV4i1CuJ
+	 +jenTOsbo8IN9Dtbl5rIC8Y3bKKefcC3GuDJwzpi9MB/1eH37V71xvkbUUD9ChpNWB
+	 fcvoDvWUGshJx8Wolw08QUt0JDdKWND4Yesq0IwM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Qiang Han <qiangh@amd.com>,
+	Philip Yang <Philip.Yang@amd.com>,
 	Felix Kuehling <felix.kuehling@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.12 337/555] drm/amdkfd: keep the DMA addresses of a range intact if splitting fails
-Date: Fri,  4 Dec 2026 19:06:20 +0900
-Message-ID: <20261204100622.772426736@linuxfoundation.org>
+Subject: [PATCH 6.12 338/555] drm/amdkfd: wait for the queue quiesce in concurrent SVM evictions
+Date: Fri,  4 Dec 2026 19:06:21 +0900
+Message-ID: <20261204100622.819648772@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,99 +69,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Qiang Han <qiangh@amd.com>
 
-commit 63b42ad2fdd371ae4a86658295943d60a86a519b upstream.
+commit 8c417209754a9d2cd8dc1e78c0dfadefd0ad0e82 upstream.
 
-svm_range_split_pages() splits the DMA address array of one GPU after
-the other, and each split replaces the old range's array by a shorter
-one. If a later GPU's array can't be allocated, the old range is left
-with the arrays of the earlier GPUs already shortened, but with its old
-size. Unmapping it then walks past their end.
+With XNACK off, svm_range_evict() leaves the GPU page tables in place
+and relies on the process's queues being stopped before the MMU
+notifier returns.
 
-On navi31 with its iGPU, an SVM range accessible by both GPUs, and
-unmapping a page in its middle with allocations failing in turn through
-failslab:
+Only the first eviction (evicted_ranges == 1) calls
+kgd2kfd_quiesce_mm(). The quiesce preempts every GPU the process has
+opened and takes milliseconds. Any other range invalidated in the
+meantime sees evicted_ranges > 1 and returns at once. The core mm then
+frees, migrates or reuses the page while the queues still run, and an
+in-flight SDMA or blit copy accesses it through the old GPU PTE. The
+result is silent corruption of the copy, or of whatever process now
+owns the page.
 
-  BUG: KASAN: slab-out-of-bounds in svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
-  Read of size 8 at addr ffff88819ac32800 by task kworker/8:1/171
-   svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
-   svm_range_dma_unmap+0x119/0x2c0 [amdgpu]
-   svm_range_free+0x312/0x520 [amdgpu]
-   svm_range_handle_list_op+0x326/0x500 [amdgpu]
-   svm_range_deferred_list_work+0x338/0x790 [amdgpu]
-  Allocated by task 2749:
-   svm_range_copy_array.constprop.0+0x55/0x190 [amdgpu]
-   svm_range_split+0x388/0x17b0 [amdgpu]
-   svm_range_unmap_split+0x254/0x370 [amdgpu]
-   svm_range_cpu_invalidate_pagetables+0xb29/0x11d0 [amdgpu]
-  The buggy address is located 0 bytes to the right of
-   allocated 2048-byte region [ffff88819ac32000, ffff88819ac32800)
+Hold a new svms->evict_lock across the first evictor's quiesce, so that
+concurrent evictions return only after the queues have stopped. This is
+the scheme amdgpu_amdkfd_evict_userptr() uses with
+process_info->notifier_lock. evict_lock nests inside prange->lock and
+is taken nowhere else. Under it, the quiesce path takes the dqm lock,
+which is already used in MMU notifiers (memalloc_noreclaim).
 
-Split the arrays of all GPUs first and only replace the old ones once
-all succeeded. With that the 2759 unmaps of the same sweep give no
-report.
+One way to reach this: a pageable hipMemcpy() larger than 1 MiB. ROCclr
+pins the buffer with hsa_amd_memory_lock(), libhsakmt registers it as
+a KFD SVM range, and host memory pressure (reclaim, compaction,
+allocator purge) invalidates the range.
 
-Fixes: f80fe9d3c114 ("drm/amdkfd: map svm range to GPUs")
+Fixes: 8a7c184a16d7 ("drm/amdkfd: svm range eviction and restore")
+Signed-off-by: Qiang Han <qiangh@amd.com>
+Signed-off-by: Philip Yang <Philip.Yang@amd.com>
 Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 3cbd0b498ac18821ec01c08e39050a4d22ea9eeb)
+(cherry picked from commit d443bd2512c04a5d34c4473ce9ce2f2a6f7bf8f5)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c |   23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h |    2 +
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c  |   35 ++++++++++++++++++++++------------
+ 2 files changed, 25 insertions(+), 12 deletions(-)
 
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -882,6 +882,8 @@ struct svm_range_list {
+ 	struct list_head		deferred_range_list;
+ 	struct list_head                criu_svm_metadata_list;
+ 	spinlock_t			deferred_list_lock;
++	/* serializes XNACK-off evictions with the queue quiesce */
++	struct mutex			evict_lock;
+ 	atomic_t			evicted_ranges;
+ 	atomic_t			drain_pagefaults;
+ 	struct delayed_work		restore_work;
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -974,7 +974,7 @@ svm_range_split_array(void *ppnew, void
- 		kvfree(new);
- 		return -ENOMEM;
- 	}
--	kvfree(pold);
-+	/* The caller frees pold once all arrays of the range are split */
- 	*(void **)ppold = old;
- 	*(void **)ppnew = new;
+@@ -2022,21 +2022,30 @@ svm_range_evict(struct svm_range *prange
+ 		if (prange->start <= last && prange->last >= start)
+ 			atomic_inc(&prange->invalid);
  
-@@ -985,19 +985,36 @@ static int
- svm_range_split_pages(struct svm_range *new, struct svm_range *old,
- 		      uint64_t start, uint64_t last)
- {
-+	dma_addr_t *old_dma[MAX_GPU_INSTANCE];
- 	uint64_t npages = last - start + 1;
- 	bool has_dma_addr = false;
- 	int i, r;
++		/* The MMU notifier must not return before the GPU has stopped
++		 * accessing the invalidated pages. Only the first eviction stops
++		 * the queues, which takes milliseconds (HWS preemption on every
++		 * GPU of the process). Serialize all evictions of this process so
++		 * that a concurrent invalidation of another range waits until
++		 * that quiesce has completed instead of returning while queues
++		 * still run on stale PTEs.
++		 */
++		mutex_lock(&svms->evict_lock);
+ 		evicted_ranges = atomic_inc_return(&svms->evicted_ranges);
+-		if (evicted_ranges != 1)
+-			return r;
++		if (evicted_ranges == 1) {
++			pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
++				 prange->svms, prange->start, prange->last);
  
-+	/*
-+	 * Split the arrays of all GPUs before replacing any of them, the old
-+	 * range must stay intact if one fails.
-+	 */
- 	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
-+		old_dma[i] = old->dma_addr[i];
- 		if (old->dma_addr[i])
- 			has_dma_addr = true;
--		r = svm_range_split_array(&new->dma_addr[i], &old->dma_addr[i],
-+		r = svm_range_split_array(&new->dma_addr[i], &old_dma[i],
- 					  sizeof(*old->dma_addr[i]), old->start,
- 					  npages, new->start, new->npages,
- 					  old->actual_loc ? &new->vram_pages : NULL);
+-		pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
+-			 prange->svms, prange->start, prange->last);
+-
+-		/* First eviction, stop the queues */
+-		r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
 -		if (r)
-+		if (r) {
-+			/* new->dma_addr[] goes with the new range */
-+			while (i--)
-+				if (old_dma[i] != old->dma_addr[i])
-+					kvfree(old_dma[i]);
- 			return r;
+-			pr_debug("failed to quiesce KFD\n");
++			/* First eviction, stop the queues */
++			r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
++			if (r)
++				pr_debug("failed to quiesce KFD\n");
+ 
+-		pr_debug("schedule to restore svm %p ranges\n", svms);
+-		queue_delayed_work(system_freezable_wq, &svms->restore_work,
+-			msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
++			pr_debug("schedule to restore svm %p ranges\n", svms);
++			queue_delayed_work(system_freezable_wq, &svms->restore_work,
++					   msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
 +		}
-+	}
-+	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
-+		if (old_dma[i] == old->dma_addr[i])
-+			continue;
-+		kvfree(old->dma_addr[i]);
-+		old->dma_addr[i] = old_dma[i];
++		mutex_unlock(&svms->evict_lock);
+ 	} else {
+ 		unsigned long s, l;
+ 		uint32_t trigger;
+@@ -3332,6 +3341,7 @@ void svm_range_list_fini(struct kfd_proc
+ 		svm_range_free(prange, true);
  	}
- 	if (old->actual_loc) {
- 		/*
+ 
++	mutex_destroy(&p->svms.evict_lock);
+ 	mutex_destroy(&p->svms.lock);
+ 
+ 	pr_debug("pasid 0x%x svms 0x%p done\n", p->pasid, &p->svms);
+@@ -3344,6 +3354,7 @@ int svm_range_list_init(struct kfd_proce
+ 
+ 	svms->objects = RB_ROOT_CACHED;
+ 	mutex_init(&svms->lock);
++	mutex_init(&svms->evict_lock);
+ 	INIT_LIST_HEAD(&svms->list);
+ 	atomic_set(&svms->evicted_ranges, 0);
+ 	atomic_set(&svms->drain_pagefaults, 0);
 
 
