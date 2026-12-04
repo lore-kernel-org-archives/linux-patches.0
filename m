@@ -1,57 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386163;
-	b=iLVItn5coPrtEaNvfwij8t46uU2dCFqileBvAE8RFn1A39SZuuf/dv9QAGh7CNSftItY
-	 EGAMdngZfPKbxEg6VvtId9rOdtfy5ZblPpe1rpnfJCQQ9Nw7/rLuzY6hQ7M6YoWAeosYX
-	 VILvYeH2d8MsWz+1KVboSPaFcoStWD6CGsgybfg+G3UwOz7H0NLARQqpbC4cYcamwGb/t
-	 DhOuvpukg8QhXyXYJjBfH+VcRkVKQKdsYUAyZLg2513fd0NBrz5Lm6FUS0sviRyxVlsqq
-	 OHcnpgsfn9KTSZx+YHlqWh0RB40fNb+ltybd+yWeVBgzTEFtu79LxEpYlPbdo1NVGxQ==
+	t=1796386165;
+	b=VBeiRs3AoZIkukYQ4fMU2Kz9YpER/BaMIuppsiTh/yhbYfPVkcdEuNlVfuJKMokiVK01
+	 7An0zF/Y4GgciXg/u0SV68HoZKkcC1eqwSgBm9TjP9ptZuvlAQd08RbPXPlmLTN6WTl17
+	 PXXlGJKr/vcxm5WDKDDf2rr7uBm92STH37R3yBcLhtaxEetWnbu07WCKEyW21EUtRrtz1
+	 WGIvQ9gC5kF68zBSLYTF+C6jhr/JPczxZ9SyGUhnAIeYbzwMzPVYLUikLeuyfScFRKM03
+	 fUebeFjo1ME94y0Utg2+UMJw1Gx5BIKED0hBIpZ1uXRC3D61uqQVMoJqJJpwMJx1O6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386165;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HGkhNTmLUxy898PLySqKmMaGmVnlNdC1PB/+dF/CkYU=;
-	b=K/1osxc3X35LUpqncPG2LKciVc3t79av1B1eTpK7WNuUn87fE2aVSguPbKPlqxHjT00D
-	 qlZPMJ7VKp8FnHMseiiOWcJJrUCOdz5BSZ4QstTHN7hqbc6JYSM2YYZtRF93hK/SgbrrU
-	 sqUFF1AsBJ2HWvsIls8oDZtgWi3YCC3PezUELwWhOnX/LQIlEu9/Wsh0LJzmghhBn38gH
-	 OhhpWkwltdMn2f7662mWT3tZWy7qYefg9VDEP29jOuDO6OZqP2eh1VG79YnTqpojbmm7k
-	 zvA1a003+a1+cYJPCXAZ87LR0jhSqCvo6dReCMYeeFqwliYgW0miaZ68jU1xRzVrOMQ==
+	bh=9r0pEh52Rm+cBi5v33e45iQ4dk9obs1aFrzqGyuedmc=;
+	b=2k1OIKeUlIOAvVK1efXZhthEdsL5YAEXO7F0Nc4SOgIcNUVVItDbe2JVPtNyD894DFpD
+	 m2LjD+T0TaGmSNK3vBd767bz6247/0S3DiK/gxLZexZHerz4Klc+qDr2b7z27ROx7A7nX
+	 vu6yThSiuXoB9Iou/mXdO+//7WxZiy9mi8lTJ4LK4qUZSAm2rHNAP6/W+6gllYh5kzSIu
+	 dGOtoKdZSAUrZKTQ/TM1raB20a5J4F29q0x2hytHz0svGAXjuimGJv5dOYeHqTqfCOmh0
+	 HVhHYn7mNEd+N4gFUX2DK2fCJ1g/6MnWcIHGymH092FzUpE+FiUSe6VTK8esAIfkGug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKC2ttnT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H1KtdHVP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB39606A32F;
-	Fri,  4 Dec 2026 12:09:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBEA606A32D;
+	Fri,  4 Dec 2026 12:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKC2ttnT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A28D1F000C2;
-	Fri,  4 Dec 2026 12:09:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H1KtdHVP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDAC91F000CE;
+	Fri,  4 Dec 2026 12:09:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386163;
-	bh=HGkhNTmLUxy898PLySqKmMaGmVnlNdC1PB/+dF/CkYU=;
+	s=korg; t=1796386165;
+	bh=9r0pEh52Rm+cBi5v33e45iQ4dk9obs1aFrzqGyuedmc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kKC2ttnTrUS4IDGdv1OEwYU1VFwwYspFip7XOYHCFMiJSuZsge3GBjHaKetwZha8H
-	 gDPzUJ054b81gyWmSqXO0eyAamw3sRE460xDMUmz+MRHQpnbAJTonHELJF+COVAfQE
-	 PdhKe6Ptr0VC995Ew2LxJY77HdLG2c+3n8HZFhAw=
+	b=H1KtdHVPU0aFYn38AG2bOU9pwuSVcpUQIHgd3WE6z2qQBnBBDEnhkGAtJ41nk7V3v
+	 sUxc/lGQq/XxXx6dTf+w7m9Cd/dbXI6v/T1sS/unxI9sGTUWV8w4qy2i7vTam6YKt6
+	 a125lrnEk+GM5rEr49uxYy/Nj2ulw/KIF0mH7O6c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Muchun Song <songmuchun@bytedance.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Vlastimil Babka <vbabka@suse.cz>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Cristian-Marian Fotache <cristianmarianfotache@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0812/1167] mm: list_lru: fix UAF for memory cgroup
-Date: Fri,  4 Dec 2026 19:03:59 +0900
-Message-ID: <20261204100723.276582609@linuxfoundation.org>
+Subject: [PATCH 6.6 0813/1167] Revert "ALSA: hda/realtek: Fix silent speaker on Higole F9B"
+Date: Fri,  4 Dec 2026 19:04:00 +0900
+Message-ID: <20261204100723.301555536@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,93 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Muchun Song <songmuchun@bytedance.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit 5161b48712dcd08ec427c450399d4d1483e21dea upstream.
+[ Upstream commit b9fd2f07df77076f83a58fe7a5640cbcbc5a61ff ]
 
-The mem_cgroup_from_slab_obj() is supposed to be called under rcu lock or
-cgroup_mutex or others which could prevent returned memcg from being
-freed.  Fix it by adding missing rcu read lock.
+This reverts commit 2a8ee6897302ca12ff39e8eb180503956797c60c.
 
-Found by code inspection.
+We've received a regression report due to this commit, and it turned
+out that the PCI SSID for this quirk entry is too generic (10ec:111e)
+that may match with several different models.
 
-[songmuchun@bytedance.com: only grab rcu lock when necessary, per Vlastimil]
-  Link: https://lkml.kernel.org/r/20240801024603.1865-1-songmuchun@bytedance.com
-Link: https://lkml.kernel.org/r/20240718083607.42068-1-songmuchun@bytedance.com
-Fixes: 0a97c01cd20b ("list_lru: allow explicit memcg and NUMA node selection")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Acked-by: Vlastimil Babka <vbabka@suse.cz>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Usually a workaround would be to apply the quirk for a more unique ID
+such as codec SSID, but in this case, unfortunately, the codec SSID is
+also 10ec:111e, so BIOS is in a premature state.
+
+For addressing the regression, revert the change for now.
+
+Fixes: 2a8ee6897302 ("ALSA: hda/realtek: Fix silent speaker on Higole F9B")
+Reported-by: Cristian-Marian Fotache <cristianmarianfotache@gmail.com>
+Closes: https://lore.kernel.org/CACGjpbf73XdwrG34ffjmYU3ZYuStPpFNXf9w+AGYcTmLyHCN_w@mail.gmail.com
+Link: https://patch.msgid.link/20261123093436.48511-1-tiwai@suse.de
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/list_lru.c | 28 ++++++++++++++++++++++------
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ sound/pci/hda/patch_realtek.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/mm/list_lru.c b/mm/list_lru.c
-index fcca67ac26ec0..e362a956bf8fd 100644
---- a/mm/list_lru.c
-+++ b/mm/list_lru.c
-@@ -116,6 +116,7 @@ list_lru_from_kmem(struct list_lru *lru, int nid, void *ptr,
- }
- #endif /* CONFIG_MEMCG_KMEM */
- 
-+/* The caller must ensure the memcg lifetime. */
- bool list_lru_add(struct list_lru *lru, struct list_head *item, int nid,
- 		    struct mem_cgroup *memcg)
- {
-@@ -140,14 +141,22 @@ EXPORT_SYMBOL_GPL(list_lru_add);
- 
- bool list_lru_add_obj(struct list_lru *lru, struct list_head *item)
- {
-+	bool ret;
- 	int nid = page_to_nid(virt_to_page(item));
--	struct mem_cgroup *memcg = list_lru_memcg_aware(lru) ?
--		mem_cgroup_from_slab_obj(item) : NULL;
- 
--	return list_lru_add(lru, item, nid, memcg);
-+	if (list_lru_memcg_aware(lru)) {
-+		rcu_read_lock();
-+		ret = list_lru_add(lru, item, nid, mem_cgroup_from_slab_obj(item));
-+		rcu_read_unlock();
-+	} else {
-+		ret = list_lru_add(lru, item, nid, NULL);
-+	}
-+
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(list_lru_add_obj);
- 
-+/* The caller must ensure the memcg lifetime. */
- bool list_lru_del(struct list_lru *lru, struct list_head *item, int nid,
- 		    struct mem_cgroup *memcg)
- {
-@@ -170,11 +179,18 @@ EXPORT_SYMBOL_GPL(list_lru_del);
- 
- bool list_lru_del_obj(struct list_lru *lru, struct list_head *item)
- {
-+	bool ret;
- 	int nid = page_to_nid(virt_to_page(item));
--	struct mem_cgroup *memcg = list_lru_memcg_aware(lru) ?
--		mem_cgroup_from_slab_obj(item) : NULL;
- 
--	return list_lru_del(lru, item, nid, memcg);
-+	if (list_lru_memcg_aware(lru)) {
-+		rcu_read_lock();
-+		ret = list_lru_del(lru, item, nid, mem_cgroup_from_slab_obj(item));
-+		rcu_read_unlock();
-+	} else {
-+		ret = list_lru_del(lru, item, nid, NULL);
-+	}
-+
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(list_lru_del_obj);
- 
+diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
+index 4443b30e75b87..12d4a9add0dcc 100644
+--- a/sound/pci/hda/patch_realtek.c
++++ b/sound/pci/hda/patch_realtek.c
+@@ -10502,7 +10502,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x10cf, 0x1757, "Lifebook E752", ALC269_FIXUP_LIFEBOOK_HP_PIN),
+ 	SND_PCI_QUIRK(0x10cf, 0x1845, "Lifebook U904", ALC269_FIXUP_LIFEBOOK_EXTMIC),
+ 	SND_PCI_QUIRK(0x10ec, 0x10f2, "Intel Reference board", ALC700_FIXUP_INTEL_REFERENCE),
+-	SND_PCI_QUIRK(0x10ec, 0x111e, "Higole F9B", ALC290_FIXUP_MONO_SPEAKERS),
+ 	SND_PCI_QUIRK(0x10ec, 0x118c, "Medion EE4254 MD62100", ALC256_FIXUP_MEDION_HEADSET_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x10ec, 0x119e, "Positivo SU C1400", ALC269_FIXUP_ASPIRE_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x10ec, 0x11bc, "VAIO VJFE-IL", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
 -- 
 2.53.0
 
