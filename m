@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385244;
-	b=1B23YEik+238iU1h//XyTCtqdljLJEe8MG6LRVYypT7iEmHP6xYO1/hwjMXxEZhxQjYC
-	 VjpJMQptwv64F70zvXBOGxJ3h08g43SO49P/uyL+t/EaLRal5bWuT/XGUUc4StHEJReWu
-	 5TGr1GIfB4SEgRwp2B4ClFVIYmB9KG6/ia/zEwpoJ7VvKDZKAI3jmlDKA05tbMXxX31D+
-	 HKgYk0kvDl2lwdnoXb9Ro025oTRgCHZ1rjgE4TsTiNzhjz89bw1GyR/tlJtbntzh/pPBH
-	 /DaXZ1u9USn0j7nQL0T80rpsJUHqqdFQ0hS0urEny2n3/XFd8XKYnxgaNZz2e2kVB7Q==
+	t=1796385247;
+	b=LGLaX2kRxveku6aJJbaYO6xbvlXvAc2TxwZuS9hwlYWJ2VmXKDsgnxkyD51kiZSY/pon
+	 Hc3Kkm7nWe654pgmMlR5ikC8zFmUZGKlBor7NczYxoIW56g/Je1cFhgQocncGBpoKUF92
+	 nSYuwsbHGQLxj1H+adXv+eacIhpyMABhpHxF7bjjBVNGpL5VT+xZFgBr6jfuzfWPNaALB
+	 fsWlVVnztB2IySg8uIvbqqnvZgoAX/v4pXTxkaRTgNkG9CTBi7pjgPqLGih1GNrwtAcaT
+	 KdqkHvGan3pnoux15Jp0Tej/8ahDRCDicsZ7BCvBSbLzJBOpilduXoEwklnaeGd6NvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385247;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v8Ua/GcsakbCuu3ccU2/XNTfr8coaRWRteQFwGDdQdM=;
-	b=fNXbA5KZSwYit3G9cJXDsM7De0zfh+CApJ4EsJ7R8IXu8aLG0omDhOMI5QpaUstP2dcQ
-	 Fx7UB13p55Q8lBanLl1wMRI9i41y4FntByuF19zu4jCMoeJqtUSQW4npNeQUoXDXcocfx
-	 jVqy0p3GIAv5WHavd+GzL1bqNKuaqWk2WsPW9i8xFs72tg5ISkwOzcRcC7XlIN4XI9A1+
-	 qRPfJjnqwF9gcM8/0u1+Of74bQnfrBQtJNo6PyywqB0WvzUKrwcgPb8Mg+a9UG2Q0l6Az
-	 /6OUbYx1TOSj4g3sF4X7wDjx9VukrQ7vsZmI0w4T2RF6sUz5nXtvKlQfZba08PF0HFQ==
+	bh=05dluIYZI4JiCytyJ5sd53oSUZJYfkYUiCEOaS53xOk=;
+	b=sgDh0eYPxZyxv4ale+5oDVhQoqfyaUvjj8HpMAE1hm3qjXSc7323nPUMFJ4DVa8/X4i7
+	 tdniy4v9FZ6cdUkkhxqKEzBW67YnvvvCBpPquRmYlHKeg/+r98XJTK4CrQfrgF5UxRZkF
+	 7OIb9TWPJnYyeuAlJZmJldPn4yRaUGjUiu+ot9b1kXku7ovPaDZzJOmHIcDvgmkmlAKMN
+	 mOBjqTAA2YIX/GgIMr5buzjEKEFEy3+yHklH1te4jaS3JM/NxW0klhN6TQwR4O1h0cNCv
+	 xwCs2Fv4Ye+ONxS9O9jIm6RfYGPU11zzHWGK8VO/Exa4aXDBuQJ8halXI+p/8shtsDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GboMMdHV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EsirKCMl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D679606A334;
-	Fri,  4 Dec 2026 11:54:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57801606A680;
+	Fri,  4 Dec 2026 11:54:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GboMMdHV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F1481F000CE;
-	Fri,  4 Dec 2026 11:54:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EsirKCMl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DEFD1F00931;
+	Fri,  4 Dec 2026 11:54:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385244;
-	bh=v8Ua/GcsakbCuu3ccU2/XNTfr8coaRWRteQFwGDdQdM=;
+	s=korg; t=1796385246;
+	bh=05dluIYZI4JiCytyJ5sd53oSUZJYfkYUiCEOaS53xOk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GboMMdHVTzxXVTrEYovqxHj9vWjMQMqzZZwVe8HA3Pq7lqJ/xNUr16yLrOE+X27+N
-	 k2eGewxHZOuGtBXlqxrlJwgA6tifS87asxvz3Pi23pkZ45Uz1weXS/tLOCFtWDfQzf
-	 lnBT2Lk8YaSoIR+YZiLxlA9DLpZMkvLy1CRe0YOU=
+	b=EsirKCMlAd6NH1FleZ1/7aVr0HqsX78ryUaNzVgejPwpda8jo3mkM/1I05YO2AKNa
+	 Kzcl1/NGCitWTACdeXr9qT5ZWkzSAjBE/exMs4x16MoGG1ylDhuQxjHgPTU9DI67c2
+	 rniartwGVztw5+qtVjEo/Dgz+5lKVfxaZKDAE7s8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Naman Gulati <namangulati@google.com>,
+	Michael Chan <michael.chan@broadcom.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0477/1167] netdev-genl: ignore NETDEV_UNREGISTER rebroadcasts
-Date: Fri,  4 Dec 2026 18:58:24 +0900
-Message-ID: <20261204100714.485295321@linuxfoundation.org>
+Subject: [PATCH 6.6 0478/1167] eth: bnxt: dont leak buffers when XDP agg buffer allocation fails
+Date: Fri,  4 Dec 2026 18:58:25 +0900
+Message-ID: <20261204100714.511111901@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,104 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Naman Gulati <namangulati@google.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit fd0909e963ed8f36967bd072ed484be7babe46de ]
+[ Upstream commit 1b2f02fb4ba92d01603c8261c94be8d348de65b0 ]
 
-netdev_wait_allrefs_any() re-sends NETDEV_UNREGISTER every second while
-it waits for the last references on a device to be dropped. By then
-netdev_run_todo() has already marked the device NETREG_UNREGISTERED and
-RTNL has been dropped at least once since the initial notification sent
-by unregister_netdevice_many_notify().
+If a replacement agg buffer can't be allocated for a packet received
+with XDP attached, bnxt_rx_pkt() drops the packet without returning
+its head buffer to the ring. The head buffer leaks, and since rx_prod
+still advances, the device gets a BD with a stale DMA address which
+points at a buffer the driver no longer owns. When that BD completes
+the driver finds no buffer in the slot.
 
-netdev_genl_netdevice_event() does not tell these rebroadcasts apart
-from the initial notification and sends a NETDEV_CMD_DEV_DEL_NTF
-multicast for each of them. At best this spams NETDEV_NLGRP_MGMT
-listeners with duplicate notifications; at worst the pernet state of
-the netns the device belongs to is already gone and the handler
-dereferences a NULL pointer.
+The agg buffers consumed before the failing one have already been
+replaced on the agg ring, they are referenced only by the frags of
+the xdp_buff, which nobody frees. bnxt_xdp_buff_frags_free() would
+skip them since the frags flag is set only on success, so set it
+upfront.
 
-default_device_exit_batch() only unregisters the devices still listed
-in the exiting netns; it does not wait for in-flight unregistrations of
-devices that were already unlisted (the barrier doing that was removed
-by commit 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()")).
-So when a device is unregistered by something other than the
-cleanup_net() of its own netns while references on it are still held,
-e.g. a veth whose peer in another netns gets deleted, and that netns
-exits while the device is stuck in netdev_wait_allrefs_any(), the
-remaining pernet exit handlers run and genl_pernet_exit() sets
-net->genl_sock to NULL. The next rebroadcast then crashes in
-genl_has_listeners():
+Pointed out in LLM review of the first patch of the series.
+Tested on a BCM57504 at MTU 9000 with a frags-capable XDP_PASS
+program, receiving 8000B ICMPv6 echo requests (a head and two agg
+buffers each) while page_pool_alloc_netmems() called from
+bnxt_rx_agg_netmems_xdp() failed half of the time (bpftrace
+override()). 44.7k packets were dropped, the page pools' inflight
+count stayed flat and there were no KASAN or DEBUG_PAGEALLOC splats.
 
-  BUG: KASAN: null-ptr-deref in netlink_has_listeners+0x3d/0x3f0 net/netlink/af_netlink.c:1388
-  Read of size 8 at addr 0000000000000578 by task syz.0.0/5325
-  Call Trace:
-   <TASK>
-   netlink_has_listeners+0x3d/0x3f0 net/netlink/af_netlink.c:1388
-   genl_has_listeners include/net/genetlink.h:644 [inline]
-   netdev_genl_dev_notify+0x161/0x450 net/core/netdev-genl.c:93
-   netdev_genl_netdevice_event+0x98/0x3c0 net/core/netdev-genl.c:1491
-   notifier_call_chain+0x1a5/0x3d0 kernel/notifier.c:85
-   netdev_wait_allrefs_any net/core/dev.c:11690 [inline]
-   netdev_run_todo+0x731/0x1060 net/core/dev.c:11808
-   rtnl_unlock net/core/rtnetlink.c:157 [inline]
-   rtnl_dellink+0x68f/0x810 net/core/rtnetlink.c:3707
-
-syzbot hit this by moving one end of a veth pair into a short-lived
-netns while netdevsim's deferred FIB event processing still held a
-reference on it, and then deleting the other end (repro [1]). While the
-source of this bug is netdevsim deferring FIB processing for and holding
-onto the device reference for O(seconds) which is being fixed
-separately [2], any driver may introduce such a delay and trigger the
-null-ptr-deref.
-
-Skip the rebroadcasts, which are the only NETDEV_UNREGISTER events
-delivered with reg_state == NETREG_UNREGISTERED. The notifications sent
-by unregister_netdevice_many_notify() and, for a device leaving a netns,
-by __dev_change_net_namespace() are issued under RTNL in the same
-critical section that unlists the device, before its netns can be torn
-down, and keep being handled. This mirrors what ip6_route_dev_notify()
-already does to cope with the rebroadcasts.
-
-This change should not break the UAPI spec as it defines dev-del-ntf as
-a "Notification about device disappearing." which is a single event. The
-rebroadcast in netdev_wait_allrefs_any() exists to re-kick in-kernel
-subsystems holding references; netdev-genl happens to be on the notifier
-chain and forwards it.
-
-[1] https://gist.github.com/NamanGulati/2d1b49b8757f9a88b0bd6e55018c02ae
-[2] https://lore.kernel.org/r/20261023191517.607834-1-kuniyu@google.com
-
-Fixes: d3d854fd6a1d ("netdev-genl: create a simple family for netdev stuff")
-Reported-by: syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Naman Gulati <namangulati@google.com>
-Link: https://patch.msgid.link/20261026221306.3151025-1-namangulati@google.com
+Fixes: 4c6c123c9af9 ("bnxt: adding bnxt_rx_agg_pages_xdp for aggregated xdp")
+Reviewed-by: Michael Chan <michael.chan@broadcom.com>
+Link: https://patch.msgid.link/20261027234940.1267225-4-kuba@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Added the upstream NETDEV_UNREGISTER guard to the bare notify call, since this tree lacks the netdev_lock()/netdev_unlock() context that the upstream hunk expects. ]
+[ sashal: Replaced this tree's __bnxt_rx_agg_pages(), bnxt_rx_agg_pages_xdp() and plain struct xdp_buff xdp for the upstream netmem names and bnxt_xdp wrapper in the context lines. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/netdev-genl.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/net/core/netdev-genl.c b/net/core/netdev-genl.c
-index c1aea8b756b6c..4003efc5ddbba 100644
---- a/net/core/netdev-genl.c
-+++ b/net/core/netdev-genl.c
-@@ -129,6 +129,12 @@ static int netdev_genl_netdevice_event(struct notifier_block *nb,
- 		netdev_genl_dev_notify(netdev, NETDEV_CMD_DEV_ADD_NTF);
- 		break;
- 	case NETDEV_UNREGISTER:
-+		/* netdev_wait_allrefs_any() rebroadcasts NETDEV_UNREGISTER
-+		 * while waiting for the last references to be dropped; the
-+		 * netns may already be torn down by then. Notify only once.
-+		 */
-+		if (READ_ONCE(netdev->reg_state) == NETREG_UNREGISTERED)
-+			break;
- 		netdev_genl_dev_notify(netdev, NETDEV_CMD_DEV_DEL_NTF);
- 		break;
- 	case NETDEV_XDP_FEAT_CHANGE:
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 9751ddcf416c0..00df2b34ba742 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -1185,16 +1185,19 @@ static u32 bnxt_rx_agg_pages_xdp(struct bnxt *bp,
+ 	struct skb_shared_info *shinfo = xdp_get_shared_info_from_buff(xdp);
+ 	u32 total_frag_len = 0;
+ 
+-	if (!xdp_buff_has_frags(xdp))
++	if (!xdp_buff_has_frags(xdp)) {
++		xdp_buff_set_frags_flag(xdp);
+ 		shinfo->nr_frags = 0;
++	}
+ 
+ 	total_frag_len = __bnxt_rx_agg_pages(bp, cpr, shinfo,
+ 					     idx, agg_bufs, tpa, xdp);
+-	if (total_frag_len) {
+-		xdp_buff_set_frags_flag(xdp);
+-		shinfo->nr_frags = agg_bufs;
+-		shinfo->xdp_frags_size = total_frag_len;
++	if (!total_frag_len) {
++		bnxt_xdp_buff_frags_free(cpr->bnapi->rx_ring, xdp);
++		return 0;
+ 	}
++	shinfo->nr_frags = agg_bufs;
++	shinfo->xdp_frags_size = total_frag_len;
+ 	return total_frag_len;
+ }
+ 
+@@ -1967,8 +1970,10 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_cp_ring_info *cpr,
+ 			u32 frag_len = bnxt_rx_agg_pages_xdp(bp, cpr, &xdp,
+ 							     cp_cons, agg_bufs,
+ 							     false);
+-			if (!frag_len)
++			if (!frag_len) {
++				bnxt_reuse_rx_data(rxr, cons, data);
+ 				goto oom_next_rx;
++			}
+ 
+ 		}
+ 		xdp_active = true;
 -- 
 2.53.0
 
