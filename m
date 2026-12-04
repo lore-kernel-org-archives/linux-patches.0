@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387891;
-	b=vOTVVpQpsHDOMDLu7Bxouv6w6OwZTlVobh4cEdB6CZ/IOfXVQVEVNiyOMsJ4CXIzODMP
-	 TElchQGTAq1dQ68cOIKhzueapoycX3zuMfbcP4gU3bwRTtFZm3jiQe/yttWWgnCbjb/hJ
-	 oAECvTn3ttyNaAygPihfkHb72FiRmmo1WyrtE45Q7XdNXoeqUJJx1+l14Wt2rC3TxS7HI
-	 eyF16BnNIDEQQdI1sPT6OwuTKCPAfgU5nj9uAjOFz9xUDu/ePXyUGNxgdwvRi/WgnVNNR
-	 aOxG+fYL9MOTHbz9TqTuNxUpd59x38mear/2BhAqwjQfJ4WV54JnS8YhnvWX5eAu/4A==
+	t=1796387895;
+	b=eW2rOHNuL06+w6oNFvX3dO3QWgytyZtrlyOIhOItsgH7x6z7KrVSKzyGDEHTyZZdk9WX
+	 PX+TWfcyc3KcBFycAuPYV9fCuHMQpZsDaYh2q3HZKfFejcTKGcYHijiOvjNWAQUqICSst
+	 4oc8UMALUfVKnYfX0J51M5OWYMpeZlam7/fgt3ero/+d26Hy7g15/RlYHa8W/EAvtt4IW
+	 Og6SlHHDvD9r34VkHxqm4bXR2EsswDdDsT5qHUW8R3qXFVjzkCNt7suJbg8wfwmvvNkY1
+	 YaUuuc4hHX5QvBUDARD1ib93+KIl/ElVVg4775JwMj44KC7OTDHCYX/zaih18x2cSCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387895;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XKzy5NAVfKAZsgwtYIVBquIPoTPVIulDzzxHK7OFWuE=;
-	b=Wn06zSBFoIZLzh6vA5Oixa5YtJWQ224weWedIbk/VOPq043HS97UgJk0t9dF9mie7YEe
-	 Xe+0ssPOm0+ZaDwHsE5mkuGe9lC5pyzDzP4ptwLo7js3ve3G8VwHnG5SvMMbPrWxxQ276
-	 BvKtavC+wpQh5xjnPx1jzFGWA9Q3y7bZBROKzKIFL5ogPCBPAgNqKUYTCXfY8LmCTppeZ
-	 XW0d/QjTliHFBBSpWarUiNIW2wEn7BqsV5bapKp3TcIGkrnzABwYOslhs+WDU26TTQMPK
-	 C+0EtFHaQ1ESCB2GxNevO6JyGYIoJiVVmqjV5MbHHRMOEqIk6RTPiUDHJQ0Mr6bojpA==
+	bh=gez7aD3zg2GgZF11MmXyz2Kogp7bjO4LKhJiorY6miQ=;
+	b=0UlUVYZ7dXWWIk4L+qJBLPvB+am5nFpDWbwMPNh4iKbmmHITkhBKD74pfty06dlXXeo2
+	 fl6MK6zW+Pu+PmEAo35njTqpvnWkFREmpM+prVVoHFu0LjQhCGOq3kec1GNVFbSHCvr11
+	 Iq7dfeZmgFIZj3mgw9g0EYmP6NgrJoKRBuQan50Av8i0gmiMEYJ3v0LOhV2LBMQfwQL2m
+	 +6hF0qQVoBX7mmDBEKZC7He74W4TugKoDUvFvZrypiYsVD42qhKKIU/HwHQdBYtSE8R2g
+	 iSK6tPvoMNqpXe/6j3KpZpRcKhiaZWViNc4Xnm3xWm+fBkckZQCEU+i9dhMTeTQ2cqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6K9MeGC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0r0NSwxn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB568606A322;
-	Fri,  4 Dec 2026 12:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2241F606A322;
+	Fri,  4 Dec 2026 12:38:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6K9MeGC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A901F000CE;
-	Fri,  4 Dec 2026 12:38:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0r0NSwxn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE961F000C2;
+	Fri,  4 Dec 2026 12:38:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387891;
-	bh=XKzy5NAVfKAZsgwtYIVBquIPoTPVIulDzzxHK7OFWuE=;
+	s=korg; t=1796387895;
+	bh=gez7aD3zg2GgZF11MmXyz2Kogp7bjO4LKhJiorY6miQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=z6K9MeGC+W+fAgdcYTzZBDzQNrjLuCuHPhKR3rs5va6cGr2/MbrryYgHF96KUwj2h
-	 dqYOpL/ckbDfKUio1iEVngxb3bsJFZy7ktaOE4Ssu7Ur1VW0bHDoovkSqqOmEw+FSR
-	 WdoiSQQRj/8ZuKbm19qmzmcNk5b7q+YOIGl6S160=
+	b=0r0NSwxnNxpJCMKNd4km7Hupg9VJkwh3zfjniBpDlzw2BG0zQaXFoB/4R7A4mAN18
+	 ltS8bATjt40sKzvwga19OwXqVI0EYA1wN8m+m5jMokeNP+ZZPDbBGQ66h5vWilLSx0
+	 QhApSmowZHGYQNWUxa2sEzVu6UFYCybGySR50rHw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Mark Brown <broonie@kernel.org>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0400/1059] ASoC: Intel: avs: Unprepare a stream when recovery occurs
-Date: Fri,  4 Dec 2026 18:58:51 +0900
-Message-ID: <20261204100654.692862337@linuxfoundation.org>
+Subject: [PATCH 6.1 0365/1059] wifi: nl80211: reject zero RNR/MBSSID elements
+Date: Fri,  4 Dec 2026 18:58:16 +0900
+Message-ID: <20261204100653.728866715@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,47 +67,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cezary Rojewski <cezary.rojewski@intel.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 85bc213f96ac03d74a3e531968c68861e5598281 ]
+[ Upstream commit c767e1173aeab7825a8dfb197041d3996db84e39 ]
 
-Recovery on alsa-lib side is handled with either:
-1) snd_pcm_prepare(state=XRUN)
-2) snd_pcm_drop/drain() -> snd_pcm_prepare(state=SETUP)
+That's a nonsensical configuration, and we get errors
+reported further down in mac80211 for it; hostapd has
+code that only adds the nested element if it'll not be
+an empty list.
 
-before starting the PCM anew. Relying solely on state=XRUN leaves 2)
-unaccounted for. sound/core/pcm_native.c ensures correctness of the
-state machine so plain state!=PREPARED check suffices.
+Remove an unnecessary NULL check while at it.
 
-This is the BE equivalent of job done previously for FE side only with
-commit cfca1637bc2b ("ASoC: Intel: avs: Unprepare a stream when XRUN
-occurs") and its follow up titled: ("ASoC: Intel: avs: Reset the stream
-unless it is already prepared").
-
-Link: https://lore.kernel.org/linux-sound/20261010103753.16969-1-stiraspo@gmail.com/T/
-Fixes: d070002a20fc ("ASoC: Intel: avs: HDA PCM BE operations")
-Signed-off-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Link: https://patch.msgid.link/20261015190240.729793-2-cezary.rojewski@intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Inserted the two-line link_prepared reset at the equivalent spot, since this tree's function reads link_stream from runtime->private_data and lacks the upstream context lines. ]
+Fixes: dbbb27e183b1 ("cfg80211: support RNR for EMA AP")
+Assisted-by: LLM
+Link: https://patch.msgid.link/20261005224950.97db49d9d104.I5765a3310528b3d1cb1673dc90ad5ab5fc3ea571@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[ sashal: Kept the tree's existing kzalloc(struct_size(...), GFP_KERNEL) allocation instead of kzalloc_flex() and added the new zero-count check above it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/intel/avs/pcm.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/wireless/nl80211.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/intel/avs/pcm.c b/sound/soc/intel/avs/pcm.c
-index b6730cbd12224..91446a458d0c3 100644
---- a/sound/soc/intel/avs/pcm.c
-+++ b/sound/soc/intel/avs/pcm.c
-@@ -313,6 +313,8 @@ static int avs_dai_hda_be_prepare(struct snd_pcm_substream *substream, struct sn
- 	unsigned int format_val;
- 	int ret;
+diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
+index 42eeb3782c1f9..458483ab21bea 100644
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -5462,6 +5462,9 @@ nl80211_parse_mbssid_elems(struct wiphy *wiphy, struct nlattr *attrs,
+ 		num_elems++;
+ 	}
  
-+	if (substream->runtime->state != SNDRV_PCM_STATE_PREPARED)
-+		link_stream->link_prepared = false;
- 	if (link_stream->link_prepared)
- 		return 0;
++	if (!num_elems)
++		return ERR_PTR(-EINVAL);
++
+ 	elems = kzalloc(struct_size(elems, elem, num_elems), GFP_KERNEL);
+ 	if (!elems)
+ 		return ERR_PTR(-ENOMEM);
+@@ -5497,6 +5500,9 @@ nl80211_parse_rnr_elems(struct wiphy *wiphy, struct nlattr *attrs,
+ 		num_elems++;
+ 	}
  
++	if (!num_elems)
++		return ERR_PTR(-EINVAL);
++
+ 	elems = kzalloc(struct_size(elems, elem, num_elems), GFP_KERNEL);
+ 	if (!elems)
+ 		return ERR_PTR(-ENOMEM);
+@@ -5645,7 +5651,8 @@ static int nl80211_parse_beacon(struct cfg80211_registered_device *rdev,
+ 			if (IS_ERR(rnr))
+ 				return PTR_ERR(rnr);
+ 
+-			if (rnr && rnr->cnt < bcn->mbssid_ies->cnt) {
++			/* RNR elements are only used with MBSSID elements */
++			if (rnr->cnt < bcn->mbssid_ies->cnt) {
+ 				kfree(rnr);
+ 				return -EINVAL;
+ 			}
 -- 
 2.53.0
 
