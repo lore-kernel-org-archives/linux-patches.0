@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381367;
-	b=DK1KZj5MZJp+se+WYEEgkiUlI2Y22HXPlFR8KObZrJwYpuG6sml8tTFz9ZVZsTgbZx1b
-	 DFX3aJbnm7XjBl5dZ9xizCODrh0UxZxnCHL+aWU9c7y7/rcSMJpOB3B4pIAH7rzrZzBD/
-	 pCkGjfMPl51jTXLIrgyvGcjpRdAQ0AVJ7pR1CsLOWvbipyHS6qbupahlhcC6UcHSt+tAa
-	 vIlHjBuFNhmaM6avtAJuG4qTbtz+Ejf3rhuR1kshOrGOZ8koGx+vUOtUhDzRTqI8JRAn5
-	 HRgJ+V9Avk6F4p4uBFObiZ3Fv32sBMm761GjNzkWM6KDjh0ChluPbvdnRNiYLYqGgPg==
+	t=1796381369;
+	b=WGSXVwiMnkYfwcLZVOAOlU2PLkAAygqCYMCjf+Vg2MT+CWn14DqyGl7iGH2XC2WqYXtp
+	 csGE5aE2vZ29LSXNoVXUpJ/rxhuKs7SBeVGdsV8UJ3V4aR3VAPZ/Tb5o15UXUrdueTOP3
+	 Nazznbt6yizPi1X+r1tOSsVXHvmjXfbFb7kCUh1M138QkytwiPoID62Av7ifMPF5p/hDf
+	 BKWAI3jOEug0et4q8+hskOur3fpszjrFFsJlnAZ7vtmXSewDAddMPOS7bgQntcLLCOEI5
+	 zIMtc5cDCnGoStdVYtBFvGe5GNBWbz6Qk1Y+95cucTBeZaN13ccgQeTi9bwmjCG7vWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381369;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=M2+ig3C5NCGWbrFbXBX33dBqIcYoVhEGVbddrHnULdU=;
-	b=ofJE44pgr13Rzpd5yKkiYjU1fZ1sHVp5Xp65AF0lUCXIdkPPYuRguDugUsvZCnCZdYMi
-	 DD47FxXQGuKGssiH1zbNk/4XxYU+3/C1iNVCpb30Jeb0PCoeRDJjVcRrRKOoWMTopFLO2
-	 cnRjKep/KVvZC8LfDCgC9bXHtW/AgPCPsTV+FzbuDXv4i3xNWk5fC9j/JYyuIa+zIGLw0
-	 WZsPNWTc2b25Posb4IGLFtFo9Oot4rwp3v1aVEJtUJEnG12GUMr7ITwjykqi2Ds/k44x1
-	 X6wn9D3QqzuUkDHVtGsXRFsYaGf/mlWnCepkFCHeLZBD5FV018PB/rF0we1IEOMbuIA==
+	bh=dek6+ZIb/dt13I+3tMZCwx1KZ/5elnNT9tfwht26RiE=;
+	b=BFpjh5+7l0mits+bXskZaWqYRxzjM6mLK2KY9ASAug21UNfPxNidtlXmvwRKUYjYv38G
+	 Xt62WVTlj0LG6u2YqUDDF1ZHrdOiI9sW4Ka2dVt14iFAz5W9G4ZL9ISbdCwkEnOblsPrw
+	 ifo3AjknpSijryhG8783PrdGeAzh0J/G/ocY2PMLXvmyIfbo+YxqKvNTAHRl++H6cNXQm
+	 3AyJPz/KvwotDF41mNuqadNCI4WUmZStzlaU29Vz95t3nouzu+tnSPRdON2LP1FYsorgb
+	 CCzMVotZVsCclmJAiQTKVNXseWYKW9vyqr2GLJM+Yit8uz6dj3hItO1uvO2LDc81agw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgS7V1vq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2aEQioDH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B950A606A322;
-	Fri,  4 Dec 2026 10:49:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D1B606A32C;
+	Fri,  4 Dec 2026 10:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgS7V1vq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEBA31F000C2;
-	Fri,  4 Dec 2026 10:49:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2aEQioDH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BD451F000CE;
+	Fri,  4 Dec 2026 10:49:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381367;
-	bh=M2+ig3C5NCGWbrFbXBX33dBqIcYoVhEGVbddrHnULdU=;
+	s=korg; t=1796381369;
+	bh=dek6+ZIb/dt13I+3tMZCwx1KZ/5elnNT9tfwht26RiE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lgS7V1vq5JzYu3UeeUX9SNBDTvo5UJmfzmCJ6uWIHkCSA88vIWm+JusPcKOEOxBW9
-	 r+QiJxxNPy+ip956RZU14j0QNMdBiQtj9h/UegEcR5jL3PTAGyL1qKhWL3VbgFm581
-	 JPV+NbbqrLXz216Cor7mZUCpeSU3psZNt5DbgyX8=
+	b=2aEQioDHQa/uAgImHIgojS8DqybRs/AiyzrbB2XS3cVv9hNilsPZfGnT2kNy0bzDS
+	 Lcbp7XziCk3cG1m6ODBbxl8O1MdQyY/53ljBaXOgrTuWJNchAyNhKMBoH4lcXpckMh
+	 IHfu9q63lR6+4KjWizk4pSxj7taF+dLrzjg+EPJA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 674/742] tracing/filters: Treat zero-length dynamic strings as empty
-Date: Fri,  4 Dec 2026 19:08:58 +0900
-Message-ID: <20261204100652.970451939@linuxfoundation.org>
+Subject: [PATCH 7.3 675/742] tracing: Add notrace to event functions that hook to ftrace
+Date: Fri,  4 Dec 2026 19:08:59 +0900
+Message-ID: <20261204100652.995497495@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,117 +66,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-commit 97adb02064c6e3f378523b35563848cedbc23ec7 upstream.
+commit 39bc1fdbce1e5f435f8d02d57a9415735690bb1f upstream.
 
-The regex callbacks use a length of zero for NUL-terminated strings of
-unknown size, such as the trailing buffer in a trace_marker record.
-However, filter_pred_strloc() and filter_pred_strrelloc() pass the length
-from a data locator directly to those callbacks. A zero-length locator
-has no data and need not point at a NUL byte.
+A few functions in trace_events.c are used to hook to the ftrace function
+hooks. Before CONFIG_FUNCTION_SELF_TRACING was added, these functions were not
+marked for tracing because the entire directory was set to "notrace". But
+now that certain files can be traced by ftrace when the
+CONFIG_FUNCTION_SELF_TRACING config is set, individual functions that use ftrace
+must be annotated with "notrace" otherwise they can trigger a triple fault
+when called.
 
-In particular, syscall entry events can contain an empty captured array
-or a failed user-string copy. Matching such a field with an equality,
-prefix, or substring filter can read beyond the record. The per-CPU perf
-trace buffer is reused, so an unprivileged counting syscall event can
-disclose bytes left by a previous kernel tracepoint even when raw
-sampling is denied and exclude_kernel prevents counting that tracepoint.
+Annotate the trace_events.c functions that are attached to ftrace with
+"notrace.
 
-Handle both locator formats through a common helper. For a zero-length
-field, pass an empty string and its actual size to the regex callback.
-This gives all matching modes the empty-string semantics without reading
-the locator's target. Keep nonzero fields and the legacy trace_marker
-unknown-length convention unchanged.
-
-Fixes: 10f20e9f9da9 ("tracing: Have zero size length in filter logic be full string")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261006225642.58778-1-kylebot@openai.com
-Assisted-by: Codex:gpt-6-astra
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Link: https://patch.msgid.link/20261119124319.3a8bfe50@gandalf.local.home
+Fixes: f93a7d0caccd6 ("ftrace: Allow tracing of some of the tracing code")
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_filter.c |   38 +++++++++++++++++++++++--------------
- 1 file changed, 24 insertions(+), 14 deletions(-)
+ kernel/trace/trace_events.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -889,6 +889,25 @@ static int filter_pred_pchar_user(struct
- 	return filter_pchar(pred, str);
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -4279,7 +4279,7 @@ static void update_event_probe(struct ev
+ 		set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &data->file->flags);
  }
  
-+static __always_inline int filter_dyn_string(struct filter_pred *pred,
-+					     char *str, int len)
-+{
-+	int cmp;
-+
-+	/*
-+	 * The regex callbacks use zero for an unknown-length, NUL-terminated
-+	 * string. A zero-length data_loc or rel_loc field has no bytes at all.
-+	 * Match an empty string instead of reading past the end of the field.
-+	 */
-+	if (!len) {
-+		str = "";
-+		len = 1;
-+	}
-+
-+	cmp = pred->regex->match(str, pred->regex, len);
-+	return cmp ^ pred->not;
-+}
-+
- /*
-  * Filter predicate for dynamic sized arrays of characters.
-  * These are implemented through a list of strings at the end
-@@ -905,13 +924,8 @@ static int filter_pred_strloc(struct fil
- 	int str_loc = str_item & 0xffff;
- 	int str_len = str_item >> 16;
- 	char *addr = (char *)(event + str_loc);
--	int cmp, match;
--
--	cmp = pred->regex->match(addr, pred->regex, str_len);
- 
--	match = cmp ^ pred->not;
--
--	return match;
-+	return filter_dyn_string(pred, addr, str_len);
+-static void
++static void notrace
+ event_enable_probe(unsigned long ip, unsigned long parent_ip,
+ 		   struct trace_array *tr, struct ftrace_probe_ops *ops,
+ 		   void *data)
+@@ -4296,7 +4296,7 @@ event_enable_probe(unsigned long ip, uns
+ 	update_event_probe(edata);
  }
  
- /*
-@@ -928,13 +942,8 @@ static int filter_pred_strrelloc(struct
- 	int str_loc = str_item & 0xffff;
- 	int str_len = str_item >> 16;
- 	char *addr = (char *)(&item[1]) + str_loc;
--	int cmp, match;
--
--	cmp = pred->regex->match(addr, pred->regex, str_len);
--
--	match = cmp ^ pred->not;
+-static void
++static void notrace
+ event_enable_count_probe(unsigned long ip, unsigned long parent_ip,
+ 			 struct trace_array *tr, struct ftrace_probe_ops *ops,
+ 			 void *data)
+@@ -5167,7 +5167,7 @@ static DEFINE_PER_CPU(atomic_t, ftrace_t
  
--	return match;
-+	return filter_dyn_string(pred, addr, str_len);
- }
+ static struct trace_event_file event_trace_file __initdata;
  
- /* Filter predicate for CPUs. */
-@@ -1019,7 +1028,8 @@ static int filter_pred_function(struct f
-  *
-  * @str: the string to be searched
-  * @r:   the regex structure containing the pattern string
-- * @len: the length of the string to be searched (including '\0')
-+ * @len: the length of the string to be searched (including '\0'), or zero
-+ *       for a NUL-terminated string of unknown length
-  *
-  * Note:
-  * - @str might not be NULL-terminated if it's of type DYN_STRING
-@@ -1028,7 +1038,7 @@ static int filter_pred_function(struct f
- 
- static int regex_match_full(char *str, struct regex *r, int len)
+-static void __init
++static void notrace __init
+ function_test_events_call(unsigned long ip, unsigned long parent_ip,
+ 			  struct ftrace_ops *op, struct ftrace_regs *regs)
  {
--	/* len of zero means str is dynamic and ends with '\0' */
-+	/* Zero is reserved for a NUL-terminated string of unknown length. */
- 	if (!len)
- 		return strcmp(str, r->pattern) == 0;
- 
 
 
