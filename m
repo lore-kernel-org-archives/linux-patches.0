@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387199;
-	b=4L8an1kVZXWZc8aYbA3vPMHWbztEELlksxpvMAcMJ87C+axUSsiIUk/na7tm0fc9pgTg
-	 WLlGvDNyngv1rfhulQAo/ulKuZBNgr8NT4S8oYJuwOfM2Po31xW760eFwCTZSPtJ1YIXj
-	 EPjEL/NV3Riti1g7jmOJFn8FXA/acJCwDgO6Y6lCmP3HeLDnsZe+EnhkWwS2I55L/AoKl
-	 acCOYQHbSkpWZGB8sqSo01MZ4gMBHM/ODQ+GGPifsp703LLb99YfV3zP3pXcmGBfamk2F
-	 My+e4PpQ2E6luRY/1uj/5Drw/o/D5puri4x80qJLd3RrauAtcyYJIWu07X+mLCzXXhA==
+	t=1796387201;
+	b=xcp7vsZJohpDBwUtyDLlDGfT/sS1pOHWu+krqrfrFLJK+RuaBpG/VDcl7QBvKFofU9bK
+	 +O30gJAWcPfSsaN+/gy83tkqQKnsPPilk3zwvvB+MyHPVdf2hEzhfpz5DW3n1ChRtG2Hc
+	 e7qCzC/4HS3XYqr1CsI/GVXy7D0nAEiyKgGEX9VIYR7RlBkW6wRUtOfzMgdYrxgu3PLzA
+	 UJJfXviOjfmEAiGHdvkDV1Sp0qKf/Qzi0G8EYXS8PapdV+YqIw9iEroCRvJi4e/jHM3Kt
+	 U6xu8wyvs+JMheGdKeawcTizint8hGdi3o26dF5jB5xcBeOy/QJfyp/AupkszsbePfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387201;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/HHfsnNqkrc5Z8yKAOOCRBW4j6SfsfTcQcfJ8JJbkxw=;
-	b=y0suPozdRYroHBNPUlU5cAj/I3Wxs8pjUW4LrtGcod4uA+8lPnmFzgz18Izjr0/T+Dd4
-	 173cxUqFI1Fwm90PWoFlbvc+AbZVqpapws51WX6blUaok1xYs/lsNzdYIc+r3wHCUmEfA
-	 46o1V1twGrbmU2OYkQb/ZtnU2unZujteOAxfv0wC68fh+Rfyj51lPqJFp7A+4hUj/4VyC
-	 6Im2f6wQDSYtJi/cAaXGZmepM6Xjg/AbwG+pMy5io/BGB5HDs9UrKNuu9zN91g8RZJFgn
-	 SwB/8Oovx45lIVa3/I6n6yeLo6upOggcY2+EtM5ja8q9/kXcHS+B+dznwMRuiVJP2Qw==
+	bh=uFu7orLdgkMPvD7q06rJ1LW1dn4NqvGTkeFZD5pZRbQ=;
+	b=3H8hQFSlJf2VGkJkAJ17Q5KApwdiMefG2EL771NzRWnrpeR05nrjV1NZCeUFh4wBbTyI
+	 qvsn+El6MPl0hrKDzhUAmPx0VkoCGa9LW1mw8D7fdZ3iEzpXJvVSqB9JwRY7xAfU90sy9
+	 PBFCwnWfbUGpRF2ePZROxF2ALcnIX7Z7rJ6Sih7B2G9qexs/1QH5yQ3B1IT335kKVQxGJ
+	 nVSB3LQYJ6OtdFWDJ+lXgUzM6b3ubECJSaJQC60rQOZEz2bQXXhy5Mt751qY899LGULAm
+	 7NBuN0YbfgoMze/hpvszDile/gOLL0Xnsxcnkf2umpk7Ff/ZM/YQ8CRTr+PzLBnzSig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IDk2m2ZW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HZmzQz6N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73265606A322;
-	Fri,  4 Dec 2026 12:26:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D53606A322;
+	Fri,  4 Dec 2026 12:26:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IDk2m2ZW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80BB1F0092C;
-	Fri,  4 Dec 2026 12:26:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HZmzQz6N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4371F00897;
+	Fri,  4 Dec 2026 12:26:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387199;
-	bh=/HHfsnNqkrc5Z8yKAOOCRBW4j6SfsfTcQcfJ8JJbkxw=;
+	s=korg; t=1796387201;
+	bh=uFu7orLdgkMPvD7q06rJ1LW1dn4NqvGTkeFZD5pZRbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IDk2m2ZWnMihhWrbfYcmpoEDEUWKTMTlDWgwEv1cIePFAz+6i8m9bBqo8P2QxeZ2o
-	 Tw7KQ0gMiD0vejVnRG7BT5Lg2U4Mug9qgb+gHYmgb/yTrdyKvHHstrsAL5PWBGJRtL
-	 MxAWnnXcWrkNm6EYhw99a7BA6sJ/wLsWfz0owPlI=
+	b=HZmzQz6NVOb1xOWvakIxS/yw+KZKtggQ0zXVbZNrYrCUmwPRp0mzRQI2LPRl6c0o4
+	 QIZmmAGu+nW/e/ekj16wzc99o974PtXvIJuc+Dc6bATRRHWJPTcVkCYUqzNGk/7Eh0
+	 b4rVJsaKWfGFy596bwmY15NeQI0jOdXVAAoYee9o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hui Su <sh_def@163.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Kayra Cizmeci <kayracizmeci@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Chris Mason <mason@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0142/1059] sched/pelt: Fix u32 truncation of the PELT period count
-Date: Fri,  4 Dec 2026 18:54:33 +0900
-Message-ID: <20261204100647.895939812@linuxfoundation.org>
+Subject: [PATCH 6.1 0105/1059] nvmet-rdma: disconnect only established queues
+Date: Fri,  4 Dec 2026 18:53:56 +0900
+Message-ID: <20261204100646.920960238@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,45 +72,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hui Su <sh_def@163.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit a0c755e574e37fddb59edf175f27dc3877e7fe23 ]
+[ Upstream commit 000a9f4492abad6008682b55571ddc31941963e3 ]
 
-accumulate_sum() computes the number of elapsed PELT periods in a
-u64 but returns u32. When the count is a multiple of 2^32, it is
-truncated to zero even though the PELT sums have been updated.
+Over iWARP, rdma_disconnect() sleeps in iw_cm_disconnect() until the
+ESTABLISHED event of the connection has been handled, and iw_cm handles
+all events of all connections one at a time on iw_cm_wq.
+nvmet_rdma_destroy_port_queues(), nvmet_rdma_remove_one() and
+nvmet_rdma_delete_ctrl() walk the queue list with
+nvmet_rdma_queue_mutex held and call rdma_disconnect() for each, while
+nvmet_rdma_cm_handler() takes the same mutex. If the walk sleeps on a
+queue whose ESTABLISHED is queued behind another queue's event, both
+are stuck and iWARP connection handling is dead until reboot. A peer
+sets that up by connecting in a loop, or over siw by asking for MPA
+peer-to-peer mode and then staying silent, which delays ESTABLISHED
+indefinitely.
 
-The caller interprets zero as no period boundary crossed and skips
-recomputing the averages, leaving *_avg stale relative to *_sum.
+Only call rdma_disconnect() for a queue in NVMET_RDMA_Q_LIVE, which the
+handler sets when it gets ESTABLISHED. A queue that never got there is
+left to the release work: ib_drain_qp() moves the QP to the error
+state, which ends the connection, and rdma_destroy_id() tells the peer.
+Over IB and RoCE the skipped call did nothing more than that.
 
-Return the period count as u64 so the caller can test it without
-truncation.
-
-Fixes: a481db34b9be ("sched/fair: Optimize ___update_sched_avg()")
-Signed-off-by: Hui Su <sh_def@163.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
-Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-Link: https://patch.msgid.link/20261023025207.2967903-1-sh_def@163.com
+Fixes: f1d4ef7d8883 ("nvmet-rdma: register ib_client to not deadlock in device removal")
+Fixes: fcf73a804c7d ("nvmet-rdma: fix use-after-free when a port is removed")
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: Chaitanya Kulkarni <kch@nvidia.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/pelt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/target/rdma.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
-index 0f310768260c1..e7433f87c6294 100644
---- a/kernel/sched/pelt.c
-+++ b/kernel/sched/pelt.c
-@@ -98,7 +98,7 @@ static u32 __accumulate_pelt_segments(u64 periods, u32 d1, u32 d3)
-  *      d1 y^p + 1024 \Sum y^n + d3 y^0		(Step 2)
-  *                     n=1
-  */
--static __always_inline u32
-+static __always_inline u64
- accumulate_sum(u64 delta, struct sched_avg *sa,
- 	       unsigned long load, unsigned long runnable, int running)
+diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
+index 87f1a4b6f4b9e..7e595b8dcdc75 100644
+--- a/drivers/nvme/target/rdma.c
++++ b/drivers/nvme/target/rdma.c
+@@ -1691,7 +1691,7 @@ static void nvmet_rdma_queue_established(struct nvmet_rdma_queue *queue)
+ 
+ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
  {
+-	bool disconnect = false;
++	bool disconnect = false, live = false;
+ 	unsigned long flags;
+ 
+ 	pr_debug("cm_id= %p queue->state= %d\n", queue->cm_id, queue->state);
+@@ -1710,6 +1710,7 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ 		}
+ 		fallthrough;
+ 	case NVMET_RDMA_Q_LIVE:
++		live = queue->state == NVMET_RDMA_Q_LIVE;
+ 		queue->state = NVMET_RDMA_Q_DISCONNECTING;
+ 		disconnect = true;
+ 		break;
+@@ -1719,7 +1720,17 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ 	spin_unlock_irqrestore(&queue->state_lock, flags);
+ 
+ 	if (disconnect) {
+-		rdma_disconnect(queue->cm_id);
++		/*
++		 * Over iWARP rdma_disconnect() sleeps until the CM has handled
++		 * the ESTABLISHED event of this connection. The CM handles the
++		 * events of all connections one at a time, and our handler
++		 * takes nvmet_rdma_queue_mutex, which callers of this function
++		 * hold. So a queue that has not seen the event is left to the
++		 * release work: ib_drain_qp() moves the queue pair to the error
++		 * state, which ends the connection.
++		 */
++		if (live)
++			rdma_disconnect(queue->cm_id);
+ 		queue_work(nvmet_wq, &queue->release_work);
+ 	}
+ }
 -- 
 2.53.0
 
