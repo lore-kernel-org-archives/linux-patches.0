@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379652;
-	b=SdXjU/zY2qR97dskGlccnYgt6HGpNbBZkkxqId/Y8zXWMTe/+QwarNxnXzHzfOcC75R0
-	 x0jNY4jl/uCZAGncrE0mi4+ymrA/gi2OG7LMsKMvqAkglQFbuGvQZ1vWR7uqoLUYT/Vl6
-	 w807x9+4T46Zjdvc/4R8A1+CI8Y8W9Tjbg36B+dDI+n+VCV4MrFO74EVlA5r2owYcps5B
-	 qV0oNeCeJoeRT37yV7NOY3mFfeDlg8D3kTC/Vv1BueDctjR1NWD/9xoAm12VUxRyg8vI0
-	 4SXXF+PmfngogtiZ4nwPqOcPq7CbsmFlZndUTAW5SsXVZBLUGSwL0trxcHIDie4w2Rg==
+	t=1796379654;
+	b=pIXlTN7AnZEiCbJBWY+/kYCLlDEM64eKmZP2lXAXwIFEBZKPxDza5FLUz2AlQIKWOKMR
+	 A2tuThRRnqAQSJmNlGa0VkaMhoRHI/fv9Knq97iG7cjEl0hADPt1o9pglJhiuVthcddHz
+	 chjo0gHxJ+pOarZhtv9+cf4bK/Y4WBe2eGMu8TR3S5up13Nu+RmVeK+euiXb8FOy8NJnw
+	 Fee8SETaclJn8U8XVBOsmfR/FHqqFlrOPlJpmWOq1HeczZAH2V1JJvnl2qDH/ruD3titw
+	 awf+iqNS62Y6XEj0OhDR4DGJs5D6gx5qrFHORh0OYm1NpF43t5H1cyNJ8x2zRIsvUdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379654;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kZ4RjucLk/C9SqxzxAEJcugaw9ksqO0E1QdieciWClo=;
-	b=c21hXjSfsRjdxL5gBljnNhrzqtFJNoqB+zexkyWVFQrridIMZloEjCitLpw1KCLjhI5n
-	 SrxMEFbW+QDvVOewpIC/TUkaZ57Lhfh/98I7qnergIgTXHEd92WhrrPsNiq96XaONbOc/
-	 adNtfiV0sMNpGVqWRfTIgC1C1dr0BbOGJIDXY51g6t4Xnkq3X9+C1ErIfPDv0qVSyfvr7
-	 d+bGaDjWP2UDhLr9dCtxYtnpy2LigAiDaRQ/9lXKhjkzKfHGbV4UOqe/xaM6FQeamD9g+
-	 2EZl84CHXoFGYK6xSC8IhXDm53hks2lciHIFoPl9Bf3wWoJVyvEEeznXVXQNFNTs2qw==
+	bh=llg3UyeAT+dB9ehLDCSvu2zUSom7qYaBmt4dDc6gc70=;
+	b=zwKwg4UvK4KjQBMom1WHt2JAQX28mK5jk0LxN5wN7BdnM98aU1EweIDKkraFgTdONf9p
+	 xYyi8qKdpCgoUKmEctcqDYGM6eNSCECYuAJpGHOruH5QE2OpQ24weAp0G1rUlyodSdqUp
+	 ZAb8+a0dgGRixn43ysP4aCuBYXLurvun99GnXxMUzN/LFeRorA4VN4ye8ai8j0FJVjVN9
+	 0jDADrKT2QCSvLhhnxBoUpndPPY70Kjut4T6MRNHt576TEvIHvG5HvK2qvthMDSMWJiCa
+	 Z+FKdZ1SCF3gMPi4ORrhTx7LM+4LH7IrnkQ2vnR/UFRNaMCMUZ0Vqbic3T9s1H7zLqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vNYe1wyb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C8ECGUaF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CBF606A322;
-	Fri,  4 Dec 2026 10:20:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 436A7606A32D;
+	Fri,  4 Dec 2026 10:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vNYe1wyb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8181F1F00897;
-	Fri,  4 Dec 2026 10:20:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C8ECGUaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48401F000C2;
+	Fri,  4 Dec 2026 10:20:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379651;
-	bh=kZ4RjucLk/C9SqxzxAEJcugaw9ksqO0E1QdieciWClo=;
+	s=korg; t=1796379654;
+	bh=llg3UyeAT+dB9ehLDCSvu2zUSom7qYaBmt4dDc6gc70=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vNYe1wyb+/fiFbMdWLDMYvfBEm/bBXpHrfone5wQwgXyFQZ4cdIi0BlTLL2CVorkF
-	 gYnK5CArjje4XBcdX0kArT7q8m5rTwjxNNoS89N6W2QXbEfnKRshu010ntuLKzfk+E
-	 f4fF2qls0RU5fCabE023p/4V3tYoXepZLsnzJytY=
+	b=C8ECGUaFcjcWWUcGZElXKmAbc/WI5SSt/gQyIuq9v2uUgzOh+b6am+2ETEUdt2V60
+	 pn2xkJ9AnlNqmuQ7WpI4bqFviR+jq3IpXN2qPFc3QWHmtY1VOLU/2t/NKbJmS2Byeb
+	 oxD+Btv2I1/qovWFECW+po1146RngnfwxkuMLDzw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0055/1059] bpf: Require BPF_LWT_REROUTE when an lwt_in prog changes the protocol
-Date: Fri,  4 Dec 2026 18:53:06 +0900
-Message-ID: <20261204100645.503572802@linuxfoundation.org>
+Subject: [PATCH 6.1 0038/1059] ptp: drain virtual clock sysfs operations before unregistering children
+Date: Fri,  4 Dec 2026 18:52:49 +0900
+Message-ID: <20261204100645.033224982@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,57 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit d9618a6196953718f7470de5d2e84121bed063f7 ]
+[ Upstream commit 0e4a135aebc7686286d87e286499ce55e5bd5aad ]
 
-When an lwt_in prog returns BPF_OK, bpf_input() calls orig_input(), the
-input handler of the route. This handler is for one IP version and needs a
-dst of the same family. But BPF_LWT_ENCAP_IP lets the prog push a header of
-the other IP version and thus change skb->protocol. Then the handler reads
-and changes a header of the other IP version. The push of an SRH also
-replaces the dst, because seg6_lookup_nexthop() puts an rt6_info into the
-skb. Then ip_forward() uses the rt6_info as a struct rtable.
+Parent clock removal walks its virtual clocks before removing the
+n_vclocks sysfs attribute. The mutex taken by ptp_vclock_in_use() is
+released before that walk, so a concurrent sysfs deletion can pick the
+same child and unregister and free its ptp_vclock a second time. A
+reference held by the device iterator does not protect that separately
+allocated virtual clock.
 
-Drop the skb with -EINVAL when skb->protocol changes, as bpf_xmit() does.
-Drop it also when the family of the dst changes, because skb->protocol does
-not always show this change. Today no such skb leaves as the prog made it.
-A prog works as before if it returns BPF_LWT_REROUTE, or if it pushes an
-SRH on an IPv6 route.
+Remove n_vclocks before walking the children. Removing the attribute
+prevents new stores and drains stores already running, without holding
+n_vclocks_mux across a callback that needs that mutex. Skip virtual
+clocks, which do not have this attribute.
 
-The commit in the first Fixes tag lets a prog change skb->protocol. The
-commit in the second tag adds the check to bpf_xmit() only.
+This race was found by code inspection of virtual-clock registration
+failure cleanup and parent removal.
 
-Fixes: 52f278774e79 ("bpf: implement BPF_LWT_ENCAP_IP mode in bpf_lwt_push_encap")
-Fixes: 3bd0b15281af ("bpf: add handling of BPF_LWT_REROUTE to lwt_bpf.c")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-24-alexei.starovoitov@gmail.com
+Fixes: bfcbb76b0f59 ("ptp: unregister virtual clocks when unregistering physical clock.")
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-1-e705612541f1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/lwt_bpf.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/ptp/ptp_clock.c   | 5 +++++
+ drivers/ptp/ptp_private.h | 1 +
+ drivers/ptp/ptp_sysfs.c   | 6 ++++++
+ 3 files changed, 12 insertions(+)
 
-diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index fde1b4a2f4aac..87fae6fdeeba8 100644
---- a/net/core/lwt_bpf.c
-+++ b/net/core/lwt_bpf.c
-@@ -157,6 +157,16 @@ static int bpf_input(struct sk_buff *skb)
- 			bpf_lwt_reset_cb(skb, proto);
- 		if (ret == BPF_LWT_REROUTE)
- 			return bpf_lwt_input_reroute(skb);
-+		/*
-+		 * orig_input() is for the old protocol only, see bpf_xmit().
-+		 * It also needs a dst of the old family. BPF_LWT_ENCAP_SEG6
-+		 * puts an IPv6 dst into the skb.
-+		 */
-+		if (skb->protocol != proto ||
-+		    skb_dst(skb)->ops->family != dst->ops->family) {
-+			kfree_skb(skb);
-+			return -EINVAL;
-+		}
- 	}
+diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
+index 850ae55596850..f0b08061f395a 100644
+--- a/drivers/ptp/ptp_clock.c
++++ b/drivers/ptp/ptp_clock.c
+@@ -372,6 +372,11 @@ static int unregister_vclock(struct device *dev, void *data)
  
- 	if (unlikely(!dst->lwtstate->orig_input)) {
+ int ptp_clock_unregister(struct ptp_clock *ptp)
+ {
++	/*
++	 * Stop and drain virtual-clock creation and deletion before walking the
++	 * children. Do not hold n_vclocks_mux while waiting for sysfs callbacks.
++	 */
++	ptp_vclock_remove_sysfs(ptp);
+ 	if (ptp_vclock_in_use(ptp)) {
+ 		device_for_each_child(&ptp->dev, NULL, unregister_vclock);
+ 	}
+diff --git a/drivers/ptp/ptp_private.h b/drivers/ptp/ptp_private.h
+index ef6b9ef145efa..7da867424b586 100644
+--- a/drivers/ptp/ptp_private.h
++++ b/drivers/ptp/ptp_private.h
+@@ -153,6 +153,7 @@ extern const struct attribute_group *ptp_groups[];
+ 
+ int ptp_populate_pin_groups(struct ptp_clock *ptp);
+ void ptp_cleanup_pin_groups(struct ptp_clock *ptp);
++void ptp_vclock_remove_sysfs(struct ptp_clock *ptp);
+ 
+ struct ptp_vclock *ptp_vclock_register(struct ptp_clock *pclock);
+ void ptp_vclock_unregister(struct ptp_vclock *vclock);
+diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
+index 4ff6afb15d913..df43f40482e4b 100644
+--- a/drivers/ptp/ptp_sysfs.c
++++ b/drivers/ptp/ptp_sysfs.c
+@@ -250,6 +250,12 @@ static ssize_t n_vclocks_store(struct device *dev,
+ }
+ static DEVICE_ATTR_RW(n_vclocks);
+ 
++void ptp_vclock_remove_sysfs(struct ptp_clock *ptp)
++{
++	if (!ptp->is_virtual_clock)
++		device_remove_file(&ptp->dev, &dev_attr_n_vclocks);
++}
++
+ static ssize_t max_vclocks_show(struct device *dev,
+ 				struct device_attribute *attr, char *page)
+ {
 -- 
 2.53.0
 
