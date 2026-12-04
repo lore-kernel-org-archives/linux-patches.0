@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387658;
-	b=K1NZ39lypcWbfWIyj40BOKGL0Ja5rmWmg+8yHqdeUwNpqotAX8udF7lsB9Fj+GvKvPIo
-	 cC1Vdq7K1pF43sxLRYRmA7j5YY2cYJzDNwWCjHzXvFDHe4Y6Vxbiy/kLUZtCYJ/vKlEiB
-	 KGBDlHkSeKAnpQM3c49L/J//hZn6OxbsGGcCAx1tsdniShH07eaO0ROd1zB2TWgsc16sy
-	 IYCG+uF7grmrMIag3V6ROf+vMtLW33QPF8CJTOqLeg8CbvIdyTWm62l3+LndeTCpRAxFM
-	 W/pxbSv6St4AUQVIF+RaMdFWQBu+OfuTvV56GrT55XEV41sFpUYzzfj/b50/BA+VuRg==
+	t=1796387661;
+	b=eNQnuiUAhrpbnlZrlTUh2y8IZVzwQlQuyIe7QuiiTSsEDBOmio4BE3QkEzr6IvnTdBK7
+	 3IrvxiFUqHY9z6qoR5OLsmVQzfS/IWIbYur0aYLH4qUjoPeJxcUhMFQWkZm/LyPthmoEI
+	 arZ7LaLbR9B2YGHihLps2RDNsmx+znkZ3kP1TguSovcIHlns73d7Bq69fVuhYYTumpqX0
+	 SrgYHkjYLSjYq+E2MlwyAgEWAZUwqN2vrnKoGheFU8333aPNqq9GwievNoD3lovDUZfn+
+	 Wd5iE1n+cinJir/JR+nsGIrk9mUd41Y8oIVrHUS9AWTYx2Tu4SlAOb5Z6i9UShLoH2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387661;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=miepoXX+YnHj0Ke1ib8OjaolBq14NUqcFOIKkGarWTA=;
-	b=GE7Yeh6e63WVxMOpUmPEcZPJPfHihNIOIPd+UXoQgRqWEeyFO++wiy0iJPMji8LaRkve
-	 p54C0SfbAPiZp6r0qowSnajgDCifHrr0VrGV89JGZqYuxNvRzqtT0kBHJY92OVjU8Kzqy
-	 VvDHtDktT1htLZlWZMyE/6l2ee1npdAgEuI+SXP+8UuoLOhIqQupu6yKdOMnxT3j4qfUS
-	 y/OMO21ABiKzkOKlW8IYOoiYGFNRetA9e/QIAJSTq+llWuCoTbV9tdLJ/aIdEyhVKsL0Q
-	 YfujplbMYCjNV+dg3VodcGTZ6U8veEWSrXKBC9zuiC1yM8rCtH2TvQFe9pjYsTWG4GA==
+	bh=CIf9YEv1k5ECCUmonsYnmPW2qHOh5yVC+/Me8+gtBFY=;
+	b=HKx1ZzZUqtoTczJ8GM8x6xy+zj0Pe67U6sk+8O5ZdYMF41mr+Mn6Ym4vqFUMpG9jbm+X
+	 w8KxCOt+d8nwCVwiVDdqt3H3nOE5a08CukgE4X3osF3+MK2bsR4YdtwNLx1FEZlzSu+Bw
+	 y0SceDDGhVnWar4wj1PUjfRH1CWP1qv95mjk0ieNwaEkka0lQovZLpqUeejuRYbGalN4W
+	 R/r9Xg5v3hZaNFTdZoWRpmh0ULotv4GYr13BOxG5S6YltUyT7dgGis67ZY0KQlcNxEWie
+	 FyF4PKvcWzKXcWIk5f6xtle6HG+trZOpX346e9MpsgfSw/+UOl78PwuY9kfdlbdOXJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyH8VbZl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q+ufBiFb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5BA606A339;
-	Fri,  4 Dec 2026 12:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2B8606A322;
+	Fri,  4 Dec 2026 12:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyH8VbZl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 121711F000C2;
-	Fri,  4 Dec 2026 12:34:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q+ufBiFb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 536341F000CE;
+	Fri,  4 Dec 2026 12:34:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387658;
-	bh=miepoXX+YnHj0Ke1ib8OjaolBq14NUqcFOIKkGarWTA=;
+	s=korg; t=1796387660;
+	bh=CIf9YEv1k5ECCUmonsYnmPW2qHOh5yVC+/Me8+gtBFY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gyH8VbZlHuHiZVdc1r7KhUxwozGWrTeJ3uqqe1RD3lEw1Vfyo8ie+VXWaXWMpQCX1
-	 PMQ+lvSjR+MCamUYHx1OXT6Lwb4ggFlHCB96JBzAXIFuEokTKKHH2ilkPccwYrSev2
-	 XRgIt12pgzJqCfD5oV3R+flmtHDeiDhDiHF38Ta0=
+	b=q+ufBiFb1gWgWb6Cgiv+KZLZnfuoqPZCAqMSC9avpLZFNNhKq6XrmAHbdK5QuYUzU
+	 ezbv+0RkP3ckTA/vKueDzRHGo3Vgc6EVTAArWMRcYYmZuR+r/7eDJQC3viL1Jf5vTV
+	 cznNhGN6YgOH9Eaaqtgptil/uOrwHH2wjIiyig1k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Abdifatah Suruur <suruurism@gmail.com>,
-	Alex Williamson <alex@shazbot.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0319/1059] vfio/fsl-mc: prevent read-only region mappings from becoming writable
-Date: Fri,  4 Dec 2026 18:57:30 +0900
-Message-ID: <20261204100652.531366188@linuxfoundation.org>
+Subject: [PATCH 6.1 0337/1059] dmaengine: ste_dma40: Fix physical cyclic capability
+Date: Fri,  4 Dec 2026 18:57:48 +0900
+Message-ID: <20261204100652.998334853@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,58 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Abdifatah Suruur <suruurism@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit 25fd8b27ee8d4f59cc2ad99cf67aef4570b82096 ]
+[ Upstream commit 11101a8e3e42273a5910a149f6324040b88f4747 ]
 
-vfio_fsl_mc_mmap() rejects writable mappings of regions without the
-WRITE flag, but leaves VM_MAYWRITE set.  Userspace can map such a region
-read-only and then upgrade the mapping to writable with mprotect().
+d40_dmaengine_init() configures dma_both for physical channels that can
+handle both slave and memcpy transfers. Physical DMA40 channel setup has
+supported cyclic LLIs since cyclic transfer support was added, but the
+DMA_CYCLIC capability is set on dma_slave a second time instead of
+dma_both.
 
-Clear VM_MAYWRITE for regions without the WRITE flag, as i915 does for
-its read-only objects and as fixed in drm/vc4 (CVE-2026-68445),
-drm/panthor (CVE-2024-53071) and commit a5edadbae57e ("ptp: vmclock:
-prevent read-only mappings from becoming writable").
+Set DMA_CYCLIC on dma_both so d40_ops_init() installs
+device_prep_dma_cyclic and physical channels advertise cyclic support.
 
-Note this is defensive hardening: the fsl-mc bus publishes all device
-regions with the WRITE flag set, so no device can currently reach the
-read-only path.  The guard costs nothing and keeps the mmap() interface
-honest if a read-only region ever appears.
-
-Fixes: 67247289688d4 ("vfio/fsl-mc: Allow userspace to MMAP fsl-mc device MMIO regions")
-Reviewed-by: Ioana Ciornei <ioana.ciornei@nxp.com>
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
-Link: https://lore.kernel.org/r/20260929094848.7439-3-suruurism@gmail.com
-Signed-off-by: Alex Williamson <alex@shazbot.org>
-
-[ sashal: Replaced the vm_flags_clear(vma, VM_MAYWRITE) call with the open-coded vma->vm_flags &= ~VM_MAYWRITE; because the helper doesn't exist in this tree. ]
-
+Fixes: 0c842b551063 ("dma40: cyclic xfer support")
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Assisted-by: LLM
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20260927-dma40-fixes-v7-1-89f595e8851d@kernel.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vfio/fsl-mc/vfio_fsl_mc.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/dma/ste_dma40.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/vfio/fsl-mc/vfio_fsl_mc.c b/drivers/vfio/fsl-mc/vfio_fsl_mc.c
-index b16874e913e4f..cc3de911adafc 100644
---- a/drivers/vfio/fsl-mc/vfio_fsl_mc.c
-+++ b/drivers/vfio/fsl-mc/vfio_fsl_mc.c
-@@ -409,9 +409,13 @@ static int vfio_fsl_mc_mmap(struct vfio_device *core_vdev,
- 			&& (vma->vm_flags & VM_READ))
- 		return -EINVAL;
+diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
+index 594b016e76efc..e06f8f0e9c825 100644
+--- a/drivers/dma/ste_dma40.c
++++ b/drivers/dma/ste_dma40.c
+@@ -2885,7 +2885,7 @@ static int __init d40_dmaengine_init(struct d40_base *base,
+ 	dma_cap_zero(base->dma_both.cap_mask);
+ 	dma_cap_set(DMA_SLAVE, base->dma_both.cap_mask);
+ 	dma_cap_set(DMA_MEMCPY, base->dma_both.cap_mask);
+-	dma_cap_set(DMA_CYCLIC, base->dma_slave.cap_mask);
++	dma_cap_set(DMA_CYCLIC, base->dma_both.cap_mask);
  
--	if (!(vdev->regions[index].flags & VFIO_REGION_INFO_FLAG_WRITE)
--			&& (vma->vm_flags & VM_WRITE))
--		return -EINVAL;
-+	/* Prevent read-only region mappings from being upgraded with mprotect() */
-+	if (!(vdev->regions[index].flags & VFIO_REGION_INFO_FLAG_WRITE)) {
-+		if (vma->vm_flags & VM_WRITE)
-+			return -EINVAL;
-+
-+		vma->vm_flags &= ~VM_MAYWRITE;
-+	}
- 
- 	vma->vm_private_data = mc_dev;
- 
+ 	d40_ops_init(base, &base->dma_both);
+ 	err = dmaenginem_async_device_register(&base->dma_both);
 -- 
 2.53.0
 
