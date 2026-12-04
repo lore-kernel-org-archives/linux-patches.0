@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381464;
-	b=t++nrWw17dLpJTJB3+C8HslW57BvNWCNt/ECH669q/eUxEV7XNzMwRqEaCjFrIex0gny
-	 03ktsHs1cIcUmV9OQETYtMzM81joIuoisHD8ZgmCCB8ZNJBt+yo49AKwgm2ydRew50/mb
-	 iQ9mSn5L5azsJQGR6JbF13nyYgdr0xODr6nlfmKrf6o9JeNok+sw12HfWOPH6pq41YPTR
-	 Hq8NQWYccxwzq4CVySdBmsDrN2rOWaNXSfXxqVGlT4lZMnOuBpynB9ih9ZvFNpBA4/cSm
-	 aq+nhlmA3ibjHiM5PgXdpknC4zzwmDbdEo3eVGTB95eQioxgU10gUwyZlFesP3UtGYg==
+	t=1796381466;
+	b=f+3yrgndjiqoX3i78uLg91TbQ9z/1KYYru41JF1gYv+e8HKisqQWDBMUDrXOMKUod/Lw
+	 xW2+w1VK4H4LkohcVIeUp1bHeuLhXauwgyNRD/1zjIP1KZoWuM1H4Z+8YpoIXf4/6R6rt
+	 Nm/PVuoHOiESDKW87bZhfbMI61zDMyof1uXjozShGtYzBQWz9BlaHXdnD10BKtdV2Ppvv
+	 Gb0y5AzAPU7/7u+W/6ftUw3aH/nWe+T+AxlHZ0ZuhAyzLag7dqEQYef1ep4hClTTmOIXW
+	 cghd3TFkLRL3jNVxloq0PPZeSVTHq8fh21JIJJBY5YfZXv6n+yPiIyzoN5SvOUBWlzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lhe3eXFf0KmM1t5XM2n8Ki6JAvxAtgTm8LjuheiJRVc=;
-	b=pEIKmw9Us6oYk9kCuuuUozTkpqWncFfWRjLwSdezEbTjq++NTi+2uoLTgIj7A3+/oEw1
-	 xJ9MOm3HbYFynR8NQr0lwOa3wWHkhNd84k9AHzUXq9oBiQYmOKdJRUpz6qCQHStTImG8Y
-	 0ldIgEIQD48MGkIOqVm1ZFEnh/VMvHSBicHTDWV8ArmxE33hNmY5c5IQdxGglKixoL1ic
-	 +2PRbKY6D2FQwcnFlScEAJNFrqJQC3rhjX/RoT7w9ljEDXgQbt7wD0LHORjOZrS0FaMlv
-	 G2PzJj4mGCeiLqOeO5US/1g6lO5HioaC0BNj6nKLcsXUzk6txuERZIkAuhoeF+edXiQ==
+	bh=SbRYG2zbqAEsslMC78NXTk/4C2E7o9wGyl1tdElT+kc=;
+	b=CAX4WZvZXdKrHBy/9Armtl+4sY68pENH6+TwVDwDjTs+TeMNcM65cu3zNHmwpgERoY06
+	 nREpGSGgYYKmIF8bGd3OVBlQkJ5KdtoPJEEbWnGgkv9qOac6/cIgVQ/5S5bUwK47oE2QL
+	 3yu0iXmsGxubxe10R3QONictGRI73dSZl0C99bIn2Uks7J4ZkuZ+16WQD/5xdirgoBQ33
+	 661eDBjS4P7+deUfB6rhAkQhjb0CTknyl8JAv2iauIbyIKOe0eV/YiDdJJWtZfjbQUtH1
+	 G7HLb3RRyFxm4gUlhRLgu7b3xYWI1qGM3t02UyoaGYPbkulZTKTU3QSt4k8Sp3/NP5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1EV+e8xo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esLUdP7+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030C2606A32C;
-	Fri,  4 Dec 2026 10:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8A8606A322;
+	Fri,  4 Dec 2026 10:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1EV+e8xo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325A61F000CE;
-	Fri,  4 Dec 2026 10:51:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esLUdP7+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79FFE1F000C2;
+	Fri,  4 Dec 2026 10:51:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381463;
-	bh=Lhe3eXFf0KmM1t5XM2n8Ki6JAvxAtgTm8LjuheiJRVc=;
+	s=korg; t=1796381465;
+	bh=SbRYG2zbqAEsslMC78NXTk/4C2E7o9wGyl1tdElT+kc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1EV+e8xorY3HwPKjTQ5arFxBFx7JB3Eug/HMexn9bjs64oalcDx4iCTJ1ubKVplVB
-	 cjk0FburF+1a5s48E57YgFm3Ac9RmEaub1zfD4QG1yhjsC3m92wYQ+XnRL6r5eLDRN
-	 Dp0wt0GGP2JWfWoyUfYaee9UvLV2YWkHlKBHT9GA=
+	b=esLUdP7+8LgQdz/ZPhlJiWw+sUVYHqUNVu83mW6ORSmEDNE13HspNkPBeH6UXtcut
+	 R7nm0l3bmLlL3fKfStnKQeaESWbsL5ZjWBFYAKjFb1M19NCrSbdQ0Pd0J3FGVnerNa
+	 tlpGKWtPfDSGVmtQvorzbXd/rcaFz9awxBAjL1VI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gyeyoung Baek <gye976@gmail.com>,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Kent Overstreet <kent.overstreet@linux.dev>,
+	Borislav Petkov <bp@alien8.de>,
+	Miguel Ojeda <ojeda@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 716/742] accel/rocket: Fix drm_mm UAF on close vs in-flight job
-Date: Fri,  4 Dec 2026 19:09:40 +0900
-Message-ID: <20261204100654.095666126@linuxfoundation.org>
+Subject: [PATCH 7.3 717/742] x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds
+Date: Fri,  4 Dec 2026 19:09:41 +0900
+Message-ID: <20261204100654.122084579@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,370 +69,113 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gyeyoung Baek <gye976@gmail.com>
+From: Miguel Ojeda <ojeda@kernel.org>
 
-commit c3fe8795ecd844d0bf76102217bec01cce01b715 upstream.
+commit 1eaa31fa41125db78a50abef7f0a35aa22af40d0 upstream.
 
-The drm_mm and its mutex live in rocket_file_priv, which
-rocket_postclose() frees on fd close.  But a BO held by an
-in-flight job is only freed after close, from the drm_sched
-free_job worker, and its destructor then accesses the already
-freed drm_mm and mutex.
+The C compiler is asked to add a `cs` prefix to the `call` and `jmp`
+instructions that go through the indirect thunks for the `r8`-`r15`
+registers, which makes them 6 bytes long instead of 5. That gives
+`patch_retpoline()` enough room to inline them, e.g. as `lfence; call
+*%r11` for `spectre_v2=retpoline,lfence`.
 
-  BUG: KASAN: slab-use-after-free in __mutex_trylock_common+0x90/0x1e8
-  Workqueue: <NPU>.npu drm_sched_free_job_work [gpu_sched]
-  Call trace:
-    __mutex_lock
-    rocket_gem_bo_free
-    rocket_job_cleanup
-    rocket_job_free
-    drm_sched_free_job_work [gpu_sched]
+However, Rust code does not get the prefix, e.g. for a
+`CONFIG_MITIGATION_RETPOLINE=y` build:
 
-Move drm_mm and the mutex out of rocket_file_priv into the
-kref-managed rocket_iommu_domain (renamed to rocket_vm).  Their
-lifetime now matches the vm's: as long as a BO or job references
-the vm, the address-space state stays alive.
+    $ objdump -dr rust/kernel.o
+    ...
+      e2b: e8 00 00 00 00        call   e30 <...>
+                e2c: R_X86_64_PLT32  __x86_indirect_thunk_r11-0x4
 
-Fixes: 658ebeac3351 ("accel/rocket: Add IOCTL for BO creation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
-Reviewed-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-[tomeu: Rebased on the BO creation error path fix]
-[tomeu: Fixes points at the commit that added the drm_mm to rocket_file_priv]
-Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Link: https://patch.msgid.link/20261101073700.1261966-1-gye976@gmail.com
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
+Moreover, since commit 4a1e02b15ac1 ("x86,retpoline: Optimize
+patch_retpoline()"), `emit_indirect()` assumes there is enough room
+for the inlined sequence -- e.g. with `spectre_v2=retpoline,lfence`,
+the kernel warns and dies while patching a site inside `core`:
+
+    WARNING: arch/x86/kernel/alternative.c:736 at apply_retpolines+0x2ee/0x400, CPU#0: swapper/0/0
+    ...
+    Call Trace:
+     <TASK>
+     ? _RNvMs6_NtNtCshS2CUL9MEDn_4core3fmt8buildersNtB5_9DebugList21finish_non_exhaustive+0x5b/0xd0
+     ...
+     alternative_instructions+0x1d/0x60
+     arch_cpu_finalize_init+0x5a/0xb0
+     start_kernel+0x1f4/0x280
+
+Similarly, paranoid FineIBT rewrites each kCFI call site into a fixed
+20-byte sequence, i.e. the 14 bytes of the kCFI check plus a 6-byte
+call. For a 5-byte call, that overwrites the first byte of the next
+instruction, corrupting Rust code:
+
+    SMP alternatives: Using paranoid FineIBT CFI
+    ...
+    Oops: double fault: 0000 [#1]
+    ...
+    RIP: 0010:_RNvNtCsdVypMZsLRAh_4core3fmt5write+0x1e9/0x210
+    Code: ... b8 68 81 16 9f 41 3b 43 f5 2e 4d 8d 5b f0 75 fd 41 ff e3 <cc> c0 eb 02 b0 01 ...
+    ...
+    Kernel panic - not syncing: Fatal exception in interrupt
+
+Non-paranoid FineIBT is not affected, since it only rewrites the kCFI
+check and leaves the call itself to `apply_retpolines()`.
+
+We added support for `-Zindirect-branch-cs-prefix` [1][2] in Rust 1.91.0
+[3]. Thus pass it for `RETPOLINE` builds when possible, which makes all
+sites indeed get the prefix:
+
+      e3c: 2e e8 00 00 00 00     cs call e42 <...>
+                e3e: R_X86_64_PLT32  __x86_indirect_thunk_r11-0x4
+
+The kernel above boots fine with `spectre_v2=retpoline,lfence`, inlining
+the Rust sites as well.
+
+For older Rust compilers, set the LLVM module flag instead, which
+has the same code-generation effect. This means that every Rust version
+that the kernel supports gets the prefix, that the kernel boots fine with
+`spectre_v2=retpoline,lfence`, and that paranoid FineIBT no longer
+corrupts.
+
+In addition, add it to our target modifier workaround for `rustdoc`.
+
+Cc: stable@vger.kernel.org # 6.18.y+
+Link: https://github.com/rust-lang/rust/issues/116852 [1]
+Link: https://github.com/rust-lang/compiler-team/issues/899 [2]
+Link: https://github.com/rust-lang/rust/pull/140740 [3]
+Reported-by: Kent Overstreet <kent.overstreet@linux.dev>
+Acked-by: Borislav Petkov <bp@alien8.de>
+Link: https://patch.msgid.link/20261018175457.87803-1-ojeda@kernel.org
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/accel/rocket/rocket_drv.c | 74 +++++++++++++++----------------
- drivers/accel/rocket/rocket_drv.h | 13 +++---
- drivers/accel/rocket/rocket_gem.c | 35 ++++++++-------
- drivers/accel/rocket/rocket_gem.h |  4 +-
- drivers/accel/rocket/rocket_job.c |  6 +--
- drivers/accel/rocket/rocket_job.h |  2 +-
- 6 files changed, 66 insertions(+), 68 deletions(-)
+ arch/x86/Makefile | 1 +
+ rust/Makefile     | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index 538e0950035ca..a27d587ac5179 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -26,46 +26,54 @@ static struct platform_device *drm_dev;
- static struct rocket_device *rdev;
+diff --git a/arch/x86/Makefile b/arch/x86/Makefile
+index 8af6b80cffdd8..01c848855f992 100644
+--- a/arch/x86/Makefile
++++ b/arch/x86/Makefile
+@@ -21,6 +21,7 @@ RETPOLINE_CFLAGS	:= -mretpoline-external-thunk
+ RETPOLINE_VDSO_CFLAGS	:= -mretpoline
+ endif
+ RETPOLINE_CFLAGS	+= $(call cc-option,-mindirect-branch-cs-prefix)
++RETPOLINE_RUSTFLAGS	+= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
  
- static void
--rocket_iommu_domain_destroy(struct kref *kref)
-+rocket_vm_destroy(struct kref *kref)
- {
--	struct rocket_iommu_domain *domain = container_of(kref, struct rocket_iommu_domain, kref);
-+	struct rocket_vm *vm = container_of(kref, struct rocket_vm, kref);
+ ifdef CONFIG_MITIGATION_RETHUNK
+ RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
+diff --git a/rust/Makefile b/rust/Makefile
+index 3879411d7bb97..0d055a3352c54 100644
+--- a/rust/Makefile
++++ b/rust/Makefile
+@@ -167,7 +167,7 @@ pin_init-flags := \
+ rustdoc_modifiers_workaround := $(if $(call rustc-min-version,108800),-Cunsafe-allow-abi-mismatch=fixed-x18)
  
--	iommu_domain_free(domain->domain);
--	domain->domain = NULL;
--	kfree(domain);
-+	drm_mm_takedown(&vm->mm);
-+	mutex_destroy(&vm->lock);
-+	iommu_domain_free(vm->domain);
-+	vm->domain = NULL;
-+	kfree(vm);
- }
+ # Similarly, for doctests (https://github.com/rust-lang/rust/issues/146465).
+-doctests_modifiers_workaround := $(rustdoc_modifiers_workaround)$(if $(call rustc-min-version,109100),$(comma)sanitizer)
++doctests_modifiers_workaround := $(rustdoc_modifiers_workaround)$(if $(call rustc-min-version,109100),$(comma)sanitizer$(comma)indirect-branch-cs-prefix)
  
--static struct rocket_iommu_domain*
--rocket_iommu_domain_create(struct device *dev)
-+static struct rocket_vm *
-+rocket_vm_create(struct device *dev)
- {
--	struct rocket_iommu_domain *domain = kmalloc_obj(*domain);
-+	struct rocket_vm *vm = kmalloc_obj(*vm);
-+	u64 start, end;
- 	void *err;
- 
--	if (!domain)
-+	if (!vm)
- 		return ERR_PTR(-ENOMEM);
- 
--	domain->domain = iommu_paging_domain_alloc(dev);
--	if (IS_ERR(domain->domain)) {
--		err = ERR_CAST(domain->domain);
--		kfree(domain);
-+	vm->domain = iommu_paging_domain_alloc(dev);
-+	if (IS_ERR(vm->domain)) {
-+		err = ERR_CAST(vm->domain);
-+		kfree(vm);
- 		return err;
- 	}
--	kref_init(&domain->kref);
- 
--	return domain;
-+	start = vm->domain->geometry.aperture_start;
-+	end = vm->domain->geometry.aperture_end;
-+	drm_mm_init(&vm->mm, start, end - start + 1);
-+	mutex_init(&vm->lock);
-+	kref_init(&vm->kref);
-+
-+	return vm;
- }
- 
--struct rocket_iommu_domain *
--rocket_iommu_domain_get(struct rocket_file_priv *rocket_priv)
-+struct rocket_vm *
-+rocket_vm_get(struct rocket_file_priv *rocket_priv)
- {
--	kref_get(&rocket_priv->domain->kref);
--	return rocket_priv->domain;
-+	kref_get(&rocket_priv->vm->kref);
-+	return rocket_priv->vm;
- }
- 
- void
--rocket_iommu_domain_put(struct rocket_iommu_domain *domain)
-+rocket_vm_put(struct rocket_vm *vm)
- {
--	kref_put(&domain->kref, rocket_iommu_domain_destroy);
-+	kref_put(&vm->kref, rocket_vm_destroy);
- }
- 
- static int
-@@ -73,7 +81,6 @@ rocket_open(struct drm_device *dev, struct drm_file *file)
- {
- 	struct rocket_device *rdev = to_rocket_device(dev);
- 	struct rocket_file_priv *rocket_priv;
--	u64 start, end;
- 	int ret;
- 
- 	if (!try_module_get(THIS_MODULE))
-@@ -86,29 +93,22 @@ rocket_open(struct drm_device *dev, struct drm_file *file)
- 	}
- 
- 	rocket_priv->rdev = rdev;
--	rocket_priv->domain = rocket_iommu_domain_create(rdev->cores[0].dev);
--	if (IS_ERR(rocket_priv->domain)) {
--		ret = PTR_ERR(rocket_priv->domain);
-+	rocket_priv->vm = rocket_vm_create(rdev->cores[0].dev);
-+	if (IS_ERR(rocket_priv->vm)) {
-+		ret = PTR_ERR(rocket_priv->vm);
- 		goto err_free;
- 	}
- 
- 	file->driver_priv = rocket_priv;
- 
--	start = rocket_priv->domain->domain->geometry.aperture_start;
--	end = rocket_priv->domain->domain->geometry.aperture_end;
--	drm_mm_init(&rocket_priv->mm, start, end - start + 1);
--	mutex_init(&rocket_priv->mm_lock);
--
- 	ret = rocket_job_open(rocket_priv);
- 	if (ret)
--		goto err_mm_takedown;
-+		goto err_vm_put;
- 
- 	return 0;
- 
--err_mm_takedown:
--	mutex_destroy(&rocket_priv->mm_lock);
--	drm_mm_takedown(&rocket_priv->mm);
--	rocket_iommu_domain_put(rocket_priv->domain);
-+err_vm_put:
-+	rocket_vm_put(rocket_priv->vm);
- err_free:
- 	kfree(rocket_priv);
- err_put_mod:
-@@ -122,9 +122,7 @@ rocket_postclose(struct drm_device *dev, struct drm_file *file)
- 	struct rocket_file_priv *rocket_priv = file->driver_priv;
- 
- 	rocket_job_close(rocket_priv);
--	mutex_destroy(&rocket_priv->mm_lock);
--	drm_mm_takedown(&rocket_priv->mm);
--	rocket_iommu_domain_put(rocket_priv->domain);
-+	rocket_vm_put(rocket_priv->vm);
- 	kfree(rocket_priv);
- 	module_put(THIS_MODULE);
- }
-diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
-index 2c673bb99ccc1..2754f46f17498 100644
---- a/drivers/accel/rocket/rocket_drv.h
-+++ b/drivers/accel/rocket/rocket_drv.h
-@@ -11,22 +11,23 @@
- 
- extern const struct dev_pm_ops rocket_pm_ops;
- 
--struct rocket_iommu_domain {
-+struct rocket_vm {
- 	struct iommu_domain *domain;
-+	struct drm_mm mm;
-+	/* protects @mm */
-+	struct mutex lock;
- 	struct kref kref;
- };
- 
- struct rocket_file_priv {
- 	struct rocket_device *rdev;
- 
--	struct rocket_iommu_domain *domain;
--	struct drm_mm mm;
--	struct mutex mm_lock;
-+	struct rocket_vm *vm;
- 
- 	struct drm_sched_entity sched_entity;
- };
- 
--struct rocket_iommu_domain *rocket_iommu_domain_get(struct rocket_file_priv *rocket_priv);
--void rocket_iommu_domain_put(struct rocket_iommu_domain *domain);
-+struct rocket_vm *rocket_vm_get(struct rocket_file_priv *rocket_priv);
-+void rocket_vm_put(struct rocket_vm *vm);
- 
- #endif
-diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
-index 79135351b8e38..8f802df3e0f14 100644
---- a/drivers/accel/rocket/rocket_gem.c
-+++ b/drivers/accel/rocket/rocket_gem.c
-@@ -14,20 +14,20 @@
- static void rocket_gem_bo_free(struct drm_gem_object *obj)
- {
- 	struct rocket_gem_object *bo = to_rocket_bo(obj);
--	struct rocket_file_priv *rocket_priv = bo->driver_priv;
-+	struct rocket_vm *vm = bo->vm;
- 	size_t unmapped;
- 
- 	drm_WARN_ON(obj->dev, refcount_read(&bo->base.pages_use_count) > 1);
- 
--	unmapped = iommu_unmap(bo->domain->domain, bo->mm.start, bo->size);
-+	unmapped = iommu_unmap(vm->domain, bo->mm.start, bo->size);
- 	drm_WARN_ON(obj->dev, unmapped != bo->size);
- 
--	mutex_lock(&rocket_priv->mm_lock);
-+	mutex_lock(&vm->lock);
- 	drm_mm_remove_node(&bo->mm);
--	mutex_unlock(&rocket_priv->mm_lock);
-+	mutex_unlock(&vm->lock);
- 
--	rocket_iommu_domain_put(bo->domain);
--	bo->domain = NULL;
-+	rocket_vm_put(vm);
-+	bo->vm = NULL;
- 
- 	drm_gem_shmem_free(&bo->base);
- }
-@@ -64,6 +64,7 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	struct drm_gem_shmem_object *shmem_obj;
- 	struct rocket_gem_object *rkt_obj;
- 	struct drm_gem_object *gem_obj;
-+	struct rocket_vm *vm;
- 	struct sg_table *sgt;
- 	int ret;
- 
-@@ -74,8 +75,8 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	gem_obj = &shmem_obj->base;
- 	rkt_obj = to_rocket_bo(gem_obj);
- 
--	rkt_obj->driver_priv = rocket_priv;
--	rkt_obj->domain = rocket_iommu_domain_get(rocket_priv);
-+	vm = rocket_vm_get(rocket_priv);
-+	rkt_obj->vm = vm;
- 	rkt_obj->size = args->size;
- 	rkt_obj->offset = 0;
- 
-@@ -85,15 +86,15 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 		goto err;
- 	}
- 
--	mutex_lock(&rocket_priv->mm_lock);
--	ret = drm_mm_insert_node_generic(&rocket_priv->mm, &rkt_obj->mm,
-+	mutex_lock(&vm->lock);
-+	ret = drm_mm_insert_node_generic(&vm->mm, &rkt_obj->mm,
- 					 rkt_obj->size, PAGE_SIZE,
- 					 0, 0);
--	mutex_unlock(&rocket_priv->mm_lock);
-+	mutex_unlock(&vm->lock);
- 	if (ret)
- 		goto err;
- 
--	ret = iommu_map_sgtable(rocket_priv->domain->domain,
-+	ret = iommu_map_sgtable(vm->domain,
- 				rkt_obj->mm.start,
- 				shmem_obj->sgt,
- 				IOMMU_READ | IOMMU_WRITE);
-@@ -118,17 +119,17 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	return 0;
- 
- err_unmap:
--	iommu_unmap(rocket_priv->domain->domain,
-+	iommu_unmap(vm->domain,
- 		    rkt_obj->mm.start, rkt_obj->size);
- 
- err_remove_node:
--	mutex_lock(&rocket_priv->mm_lock);
-+	mutex_lock(&vm->lock);
- 	drm_mm_remove_node(&rkt_obj->mm);
--	mutex_unlock(&rocket_priv->mm_lock);
-+	mutex_unlock(&vm->lock);
- 
- err:
--	rocket_iommu_domain_put(rkt_obj->domain);
--	rkt_obj->domain = NULL;
-+	rocket_vm_put(rkt_obj->vm);
-+	rkt_obj->vm = NULL;
- 	drm_gem_shmem_object_free(gem_obj);
- 
- 	return ret;
-diff --git a/drivers/accel/rocket/rocket_gem.h b/drivers/accel/rocket/rocket_gem.h
-index 2404303345094..e1fbbd8cf7190 100644
---- a/drivers/accel/rocket/rocket_gem.h
-+++ b/drivers/accel/rocket/rocket_gem.h
-@@ -9,9 +9,7 @@
- struct rocket_gem_object {
- 	struct drm_gem_shmem_object base;
- 
--	struct rocket_file_priv *driver_priv;
--
--	struct rocket_iommu_domain *domain;
-+	struct rocket_vm *vm;
- 	struct drm_mm_node mm;
- 	size_t size;
- 	u32 offset;
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 088e41e404338..278128b817a13 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -240,7 +240,7 @@ static void rocket_job_cleanup(struct kref *ref)
- 						refcount);
- 	unsigned int i;
- 
--	rocket_iommu_domain_put(job->domain);
-+	rocket_vm_put(job->vm);
- 
- 	dma_fence_put(job->done_fence);
- 	dma_fence_put(job->inference_done_fence);
-@@ -321,7 +321,7 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
- 	if (ret < 0)
- 		goto err_put_fences;
- 
--	ret = iommu_attach_group(job->domain->domain, core->iommu_group);
-+	ret = iommu_attach_group(job->vm->domain, core->iommu_group);
- 	if (ret < 0)
- 		goto err_put_pm;
- 
-@@ -562,7 +562,7 @@ static int rocket_ioctl_submit_job(struct drm_device *dev, struct drm_file *file
- 	kref_init(&rjob->refcount);
- 
- 	rjob->rdev = rdev;
--	rjob->domain = rocket_iommu_domain_get(file_priv);
-+	rjob->vm = rocket_vm_get(file_priv);
- 
- 	ret = drm_sched_job_init(&rjob->base,
- 				 &file_priv->sched_entity,
-diff --git a/drivers/accel/rocket/rocket_job.h b/drivers/accel/rocket/rocket_job.h
-index 4ae00feec3b93..9373c3d0273b4 100644
---- a/drivers/accel/rocket/rocket_job.h
-+++ b/drivers/accel/rocket/rocket_job.h
-@@ -36,7 +36,7 @@ struct rocket_job {
- 	/* Fence to be signaled by IRQ handler when the job is complete. */
- 	struct dma_fence *done_fence;
- 
--	struct rocket_iommu_domain *domain;
-+	struct rocket_vm *vm;
- 
- 	struct kref refcount;
- };
+ quiet_cmd_rustdoc = RUSTDOC $(if $(rustdoc_host),H, ) $<
+       cmd_rustdoc = \
 -- 
 2.53.0
 
