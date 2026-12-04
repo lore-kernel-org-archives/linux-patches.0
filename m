@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387035;
-	b=kpL+XAHcQx+6CBGkO+U5RrvGZQK+pjEYpxlGeTvJqBWFpopfezSKj1E2Ro7ePxgHIkU0
-	 TjS78Fplg+ymd5sksUedZgsOPrY+F6qO6ch81v5JZClUdrWKlQDQ+Qj1HM+9L30QyT1NS
-	 zFGno8TADgKs/1O9L4Ha2Vj5ZNBreAhfMyK7UwIQVk6rZPjEQ+LlWoMrZllQcDXXNWcYq
-	 veqKoRRIJ1lWGcBv42Fyt2QoRydJJYOUOp6OJBbciwHWlAD/QgZDTCdLjoPtdEHJlw5zq
-	 J1OWEDZYJH7nFq3PPBMjzklP9fYpwEnwTXlUrEmLeQ9HesalztijNtsol3cZNJjVJmA==
+	t=1796387037;
+	b=eYFsSSTEG81Vo4wgiEhO9ZJbRCRqIydBleKLkQoybBqOc5OM1Iuf6ZnDrmZKasbQXr6S
+	 tzVdHOvdQUPs7U1VlG6KlIMAhdkXFAyVvkCFQjSbULOMI7Fe8jfuf0jHTkyLgmMGd8KOj
+	 /1e/TQjnWfyf8SUwYex2tvy+3eymi9pCYFEkniytAvsbqqeDrSBn4zfSD8/PlAD/YmfaG
+	 rB2ukLnhJqY22zlf1zsaa8RM7s5TrpM4ImNDfMbse+IKJVJBDieIJme2DE1air4klFGFs
+	 8gSSNwbuQtEtQ9aSn952fAOEEL7JVuhHhpYV/A0rwk4Fw454qQ0+Ichz1pWFkDDjmCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7E0+tazl1dGyBmFnuskdeVNhz5pnix+ogLgy0QCbnJU=;
-	b=l848X19nBwcaA78rAYZPStESoWYDWbIM6zcuiViCgEBZLPX8Kx+2yRIqIPlTl1N1OKXF
-	 cThtsYnk++8AZnkrRduLU6uEB6hnyb3fFEfDsoRsH7CDraopLybdaunl/pgDIxjy4KiHu
-	 h3nt3abC/l15DEvqfTnRUJJZvDLjX7mwl1r1vb35qVuhg4gxn9NOpwHkYSNz4lYi/9RMG
-	 dBYu4aIVLn1Ciaqx0SpkbcWQFykNVoVxTAskVgmmMri5ut+ERnO3cqdEovk8gFY+vBMeP
-	 LCwVigOj6k3NmrptIqr8c7jQckvVHt8Ge7fmC78zzOs599WvoTE0xDtEPmoIvXlKI5w==
+	bh=c4si7QI4sh3y0vcRiP0GCToiRJGNHIB2BZliDNGnNuM=;
+	b=EoI4kG76btCj/fqcrKs5op+TrDUK6u9muDUd5WH/oRspEWxgt3LpwHLTyorVYycT6zYO
+	 UMQzmZqzMVNWRERlBHL7o5h/lUdQlFFoQznqZRXMzZAWQXa3H/xReXN9KnqiaeCRAEEPZ
+	 Lb7tqJ/OQHIaKCTtkoh4FxG8olkZizoxLrtGbJ2ZtDEtMiuOoeUQ6Kz67YkRCG9gcp8K0
+	 uoi9cjMo7QI2FKkRjPcCK0zFL8KhDMEglDbasGdymyfQxOkNx5RTzo6m4wrMytsQaR6e2
+	 WoZDIVS8cEizsAkmVMx7WZ6zOIqA2c6QqaRlxLVl+lznLUjDrX4GIDxeqYJlI671rQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0O8o2YeY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WxK/zrej";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40815606A322;
-	Fri,  4 Dec 2026 12:23:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D00D606A32C;
+	Fri,  4 Dec 2026 12:23:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0O8o2YeY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD94F1F000C2;
-	Fri,  4 Dec 2026 12:23:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WxK/zrej
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF02B1F000CE;
+	Fri,  4 Dec 2026 12:23:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387035;
-	bh=7E0+tazl1dGyBmFnuskdeVNhz5pnix+ogLgy0QCbnJU=;
+	s=korg; t=1796387037;
+	bh=c4si7QI4sh3y0vcRiP0GCToiRJGNHIB2BZliDNGnNuM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0O8o2YeYdK9TB1lv0VogkoxdqJbEEngKXaL69ux/YWqA2nCT6HcW4OntNaBlmAGeU
-	 sm/uubjve6rT9SM2miIqfupinB22XsNvRalOY4zsg7p2bxXZkN30gOfKd+MzgNDfqd
-	 ROgisaBuBRtlNveSnGUwj+1ASpttu3kBbimmWRsc=
+	b=WxK/zrej5Rj5ncMYhkEUelig77rfoYz/NiyIFrYA/qi04Th/p14/dZ+QXAZJYFTjt
+	 4YmRs/lJcvv4W24MeN5bSxG98+dV1AE8R4R11YYu7pO3eaEM793N0nbx9ndgyBbjGH
+	 qF/PJZqqlRcJHy8hdLwkZjJAf0/FzIgYC4bl3ehY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+6dcbccedc9ec6452@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Paul Moses <p@1g4.org>,
+	Yuqiang Sun <izaiahsun@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0069/1059] vdpa: fix double free of the reply skb in vdpa_nl_cmd_dev_config_get_doit()
-Date: Fri,  4 Dec 2026 18:53:20 +0900
-Message-ID: <20261204100645.878643716@linuxfoundation.org>
+Subject: [PATCH 6.1 0060/1059] bpf: lwt: Free the skb when bpf_xmit() fails to expand the headroom
+Date: Fri,  4 Dec 2026 18:53:11 +0900
+Message-ID: <20261204100645.640963766@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,81 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Yuqiang Sun <izaiahsun@gmail.com>
 
-[ Upstream commit 1f8824fe7f6eaaf2355404db08d3cd05a28aa576 ]
+[ Upstream commit 5e96760b25fdedbbf9312827f1f237d6b18b03e8 ]
 
-genlmsg_reply() consumes the reply skb on every outcome: netlink_unicast()
-frees it whether it queues it, drops it, or bails out early.
-vdpa_nl_cmd_dev_config_get_doit() lets its return value fall through to the
-shared error label, which calls nlmsg_free(msg) again and double-frees the
-sk_buff on any reply failure. The failure is reachable unprivileged:
-VDPA_CMD_DEV_CONFIG_GET carries no GENL_ADMIN_PERM, so batching several
-requests into one sendto() on a socket with a shrunken SO_RCVBUF fills the
-receive queue, and netlink_attachskb() then takes its MSG_DONTWAIT path,
-freeing the skb and returning -EAGAIN.
+When an LWT xmit program returns BPF_OK, bpf_xmit() makes sure that
+the skb still has room for the link layer header. If
+pskb_expand_head() fails there, bpf_xmit() returns -ENOMEM without
+freeing the skb. Its callers, lwtunnel_xmit() and then
+ip_finish_output2() or ip6_finish_output2(), take any return value
+other than LWTUNNEL_XMIT_CONTINUE to mean that the skb has been
+consumed, so nothing frees it.
 
-Set msg to NULL once genlmsg_reply() has consumed it so the shared exit
-path frees the skb only on the early error gotos that still own it;
-nlmsg_free(NULL) is a no-op.
+Each such failure leaks the skb, together with what it holds: its dst
+and its charge to the sending socket, so the socket is never freed
+either. The other error paths of bpf_xmit() (BPF_DROP, an illegal
+return code, a changed protocol, a failed reroute) all free the skb.
 
-  BUG: KASAN: slab-use-after-free in sk_skb_reason_drop (net/core/skbuff.c:1220)
-  Read of size 4 at addr ffff88800d99d49c by task exploit/147
-  Call Trace:
-   sk_skb_reason_drop (net/core/skbuff.c:1220)
-   vdpa_nl_cmd_dev_config_get_doit (drivers/vdpa/vdpa.c:1324)
-   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
-   genl_rcv_msg (net/netlink/genetlink.c:1194)
-   netlink_rcv_skb (net/netlink/af_netlink.c:2556)
-   genl_rcv (net/netlink/genetlink.c:1218)
-   netlink_unicast (net/netlink/af_netlink.c:1345)
-   netlink_sendmsg (net/netlink/af_netlink.c:1900)
-   __sys_sendto (net/socket.c:2281)
-   __x64_sys_sendto (net/socket.c:2284)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+Free it here too.
 
-  The buggy address belongs to the object at ffff88800d99d3c0
-   which belongs to the cache skbuff_head_cache of size 232
-  The buggy address is located 220 bytes inside of
-   freed 232-byte region [ffff88800d99d3c0, ffff88800d99d4a8)
+The leak was found with kbound, a static analysis prototype for
+ownership mismatches at kernel interfaces, on v7.2.12; it is present in
+mainline.
 
-Fixes: ad69dd0bf26b ("vdpa: Introduce query of device config layout")
-Reported-by: co+6dcbccedc9ec6452@bugs.sh
-Closes: https://lore.kernel.org/all/ILTHcT8oe1HP47sY25JVxssvKmkCTjYlX9Hs%40bugs.sh/
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Reported-by: Paul Moses <p@1g4.org>
-Message-ID: <20260912215401.126194-1-xmei5@asu.edu>
+Build-tested with x86_64 and arm64 allmodconfig (W=1, sparse): no new
+warnings. Run-tested on QEMU (x86_64, KVM) with KASAN: a route through a
+dummy device with an LWT xmit program that pushes one byte with
+bpf_skb_change_head(), so the headroom check has to expand the head, and
+failslab limited to allocations under bpf_xmit(). Each of 10 pings then
+fails with ENOMEM. Without this patch each leaves a raw socket behind
+(RAW slab objects 6 -> 16); with it none does (6 -> 6), and nothing else
+is reported. Without injection both kernels go from 6 to 6.
+
+Fixes: 3a0af8fd61f9 ("bpf: BPF for lightweight tunnel infrastructure")
+Signed-off-by: Yuqiang Sun <izaiahsun@gmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101182343.17991-1-izaiahsun@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/vdpa.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ net/core/lwt_bpf.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/vdpa/vdpa.c b/drivers/vdpa/vdpa.c
-index 908b3f98ecbee..ee1a6fdcb30c2 100644
---- a/drivers/vdpa/vdpa.c
-+++ b/drivers/vdpa/vdpa.c
-@@ -1062,15 +1062,16 @@ static int vdpa_nl_cmd_dev_config_get_doit(struct sk_buff *skb, struct genl_info
- 	}
- 	err = vdpa_dev_config_fill(vdev, msg, info->snd_portid, info->snd_seq,
- 				   0, info->extack);
--	if (!err)
-+	if (!err) {
- 		err = genlmsg_reply(msg, info);
-+		msg = NULL;
-+	}
+diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
+index 87fae6fdeeba8..14d76b527e134 100644
+--- a/net/core/lwt_bpf.c
++++ b/net/core/lwt_bpf.c
+@@ -337,8 +337,10 @@ static int bpf_xmit(struct sk_buff *skb)
+ 			 * made before LWT xmit.
+ 			 */
+ 			ret = xmit_check_headroom(skb, hroom);
+-			if (unlikely(ret))
++			if (unlikely(ret)) {
++				kfree_skb(skb);
+ 				return ret;
++			}
  
- mdev_err:
- 	put_device(dev);
- dev_err:
- 	up_read(&vdpa_dev_lock);
--	if (err)
--		nlmsg_free(msg);
-+	nlmsg_free(msg);
- 	return err;
- }
- 
+ 			return LWTUNNEL_XMIT_CONTINUE;
+ 		case BPF_REDIRECT:
 -- 
 2.53.0
 
