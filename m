@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389394;
-	b=JBHFbzAQZM1qSXF7tWWSkJh9uAtjM5fAediCV0mnXGbVK9JBvPLwRGHNQ6YK7pseUEQD
-	 wSBMc5pnqlpx/9l9tEQbgRqvesuFZfiQV0j2aDqRecLPumiOT/V8tcDCNOQRygqkWS5tr
-	 uuxLfZZJifAXgAAZBd+nDFE5NpGyza2vL2OdgdiEVszrazDBY0Rf5mtHehiijKhbOrjFo
-	 ii9+zRVt/7DjyqYQU5b0pbwkjdqzdXC/+i9dRfvg1FPFyKpVdi+UQd3zw1GxkPygPT9xw
-	 pISg7U4fNAPgIaHEPKb7Z3Y/M/0xlTzQNKCy9T1q8ZT7hTmivuUNLFXw93nmFAtkfzw==
+	t=1796389396;
+	b=TWG65T8itAoFZUnGYtdLNw3U8HXZBEkfuRElK+rc6iw4yMqlMH/Mj8JJOrDnUikr55Q8
+	 muw1TxF8hTilPFgi4qWuDJ/IeV5mD7TlaftgydH7pME807oL8B8Cew5uk35r/B2kc+nNY
+	 468xvT0tIWgF5a5WrzRNVUW96EiXWA+LHqcKBFT2vQGaaDDRwXyokDeWWyDBxKxw/SGd7
+	 PoNYxQb+i48hmQHtLr0/58WpI6yBRWzLVvsJ63lD58d53soK3XisE+OwYPKw2qb+uE2Hh
+	 V23LfdKvjspGixK6AYrp+9q+GgLv344AtW3eGL75cKhMy7usiTwMCxStYq+svzs2AUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389396;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L+KVcHMTWYZjNAsQUK6l1oZJ7Z713VPTGHU1lMIeS0A=;
-	b=yi/woat/NFmWB4wP3tj8RK56uiOnA5HVhKC1f+2/hlElGlhWU1gNikji/sumH2CIckuZ
-	 nkH8Q3tNS9wF/lOWPfrdMbmQt/xn0ZJoQx+CfANVkn9OA9JuzeetyLaSkKHvQOko72GGM
-	 l6LpUL5ATnFx21QoMMbP3GmC/C7xJuTwx2QH4aifT8guWS4GWMUr+r1VeEGKO2ax0d/eb
-	 GGsXPiwgOLt2rKBsY0Le4eNsy3EzCp1c45LJdOMePBqCLfj/rsfpxm2dbBweAV1S1XpRO
-	 VeusayE6omoEmwjSWsB8zvLX0SHk+dZ/sifC+9b7AfCy+W3buDZBdxm7sB2ixLTjszg==
+	bh=o8W3qshAyQ2NRHT0SMcpqVER/L7m8q9vXY2tWcuVRZM=;
+	b=LKGu1n2toQkwKBuBI+zxnULQNzqHkqF6m371m92fQUYKzaU0g8d8ebsMxOjAJe/stBzB
+	 O7lS1LiWbWEE82JaDsXrol6vA07PeDAvDG4yE87LAtjjrL0HlE7Ntoe9o3wRjHMeqjeiC
+	 7AQHkSY0aASvTmbrleHMiLHLJDTIa3aVTWfHBdXc/CXhTuaBAUFp1r4uyukl5w15wuxd8
+	 WqPmv/it0VN6lfIbE5hIsTS95kkarW0asEw2m9c6B9DXqokFuY/jQobMJIGJTBlF4MpsS
+	 Bby2yRIOY70dddy9HNWk/zunBrnTFTmOvIJy8JN/63aA4Qe/QeaFw9j4cXu3q/u4Slg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yme429Q+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=seBMdRrA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E2F606A322;
-	Fri,  4 Dec 2026 13:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBE1606A322;
+	Fri,  4 Dec 2026 13:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yme429Q+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40E91F00897;
-	Fri,  4 Dec 2026 13:03:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=seBMdRrA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25511F000CE;
+	Fri,  4 Dec 2026 13:03:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389393;
-	bh=L+KVcHMTWYZjNAsQUK6l1oZJ7Z713VPTGHU1lMIeS0A=;
+	s=korg; t=1796389396;
+	bh=o8W3qshAyQ2NRHT0SMcpqVER/L7m8q9vXY2tWcuVRZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yme429Q+fqT2XAaNGJehHFoog85ZrZpnAiCEviuE323ufvYOER3O8dyGhw261cnWR
-	 NphA6d7ofLPIwod+bHGytKeLnybWdUPp4ja3P59RceJI5QA5xqrTm6AZ4ysUlkQyjD
-	 6TxNlWfTyo7oiobVJerURgczRk1bZbd4IORePd9E=
+	b=seBMdRrAEgD8hQvcp6tD54I9Y0Ckl4wZjD82lsifV0gKheOA1nhCWO55KLB2u5XDQ
+	 1/sCkb8NePdDVutKuIXnSxCKLg6Oleqmqr7fAxEHYPSKMq6sz3foH378El7EyCQ40/
+	 hGGHrn+xBmxGFscULos5Yp0F+o5oklUY05nnHgOM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tim Douglas <me@timdoug.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.1 0934/1059] fbdev: valkyriefb: keep the framebuffer mapping size fixed
-Date: Fri,  4 Dec 2026 19:07:45 +0900
-Message-ID: <20261204100708.215882899@linuxfoundation.org>
+	co+b0df61d49532b2ee@bugs.sh,
+	Helge Deller <deller@gmx.de>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH 6.1 0935/1059] fbdev: vfb: Validate framebuffer geometry and memory size
+Date: Fri,  4 Dec 2026 19:07:46 +0900
+Message-ID: <20261204100708.243441235@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,59 +68,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tim Douglas <me@timdoug.com>
+From: Weiming Shi <bestswngs@gmail.com>
 
-commit fa9bebccf45571bd710b0591359b28d5354e7e7a upstream.
+commit b438bb88f65a8b464ad08057873db9605cdae945 upstream.
 
-When /dev/fb0 is mapped before a depth change, as with Xorg's fbdev
-driver, the mapping may be too short for the new mode. At 640x480,
-a full frame at 16 bpp is 600 KiB, so drawing it through the
-original 300 KiB mapping from 8 bpp can fault.
+FBIOPUT_VSCREENINFO can supply a virtual width large enough to
+overflow get_line_length()'s int multiplication and bypass the
+video-memory limit, allowing fbcon to write past the framebuffer. The
+offset additions can also wrap, while an excessive videomemorysize
+module parameter can be truncated when PAGE_ALIGN() is assigned to
+unsigned int.
 
-Set smem_len to the usable video RAM by subtracting the 4 KiB offset
-already applied to smem_start, then keep that size across mode
-changes.
+Limit virtual geometry and offsets to 8192 x 8192 and cap video
+memory at 512 MiB, keeping the stride, framebuffer-size, and generic
+fbdev drawing calculations within their destination types.
 
-On a Performa 6200CD using a kernel with local platform support,
-a write past the mapping caused a fault during an Xorg test at
-16 bpp. With the corrected mapping size in the test kernel, twm
-and xterm were displayed successfully in Xorg at 640x480 and 16 bpp.
+KASAN reports:
 
-In a test on a Quadra 630 in MAME with Linux v7.4-rc3, /dev/fb0 was
-mapped at 8 bpp and the depth was changed to 16 bpp with the original
-mapping still in place. A SIGSEGV was reported during the 16 bpp draw
-before the fix, and all 480 lines were drawn afterward.
+  BUG: KASAN: vmalloc-out-of-bounds in sys_fillrect
+    drivers/video/fbdev/core/sysfillrect.c:24
+  Write of size 8 at addr ffa0000001671000 by task poc/198
+  sys_fillrect
+    drivers/video/fbdev/core/sysfillrect.c:24
+  bit_clear_margins
+    drivers/video/fbdev/core/bitblit.c:247
+  fbcon_clear_margins.constprop.0
+    drivers/video/fbdev/core/fbcon.c:1410
+  fbcon_switch
+    drivers/video/fbdev/core/fbcon.c:2261
+  redraw_screen
+    drivers/tty/vt/vt.c:994
+  fbcon_modechanged
+    drivers/video/fbdev/core/fbcon.c:2693
+  fbcon_update_vcs
+    drivers/video/fbdev/core/fbcon.c:2732
 
-AI assistance was used to investigate the mapping size and draft
-the fix.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Tim Douglas <me@timdoug.com>
 Cc: stable@vger.kernel.org
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: co+b0df61d49532b2ee@bugs.sh
+Suggested-by: Helge Deller <deller@gmx.de>
+Assisted-by: LLM
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/valkyriefb.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/video/fbdev/vfb.c |   18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
---- a/drivers/video/fbdev/valkyriefb.c
-+++ b/drivers/video/fbdev/valkyriefb.c
-@@ -512,7 +512,7 @@ static void valkyrie_init_fix(struct fb_
- 	fix->mmio_len = sizeof(struct valkyrie_regs);
- 	fix->type = FB_TYPE_PACKED_PIXELS;
- 	fix->smem_start = p->frame_buffer_phys + 0x1000;
--	fix->smem_len = p->total_vram;
-+	fix->smem_len = p->total_vram - 0x1000;
+--- a/drivers/video/fbdev/vfb.c
++++ b/drivers/video/fbdev/vfb.c
+@@ -30,7 +30,10 @@
+      *  The default can be overridden if the driver is compiled as a module
+      */
  
- 	fix->type_aux = 0;
- 	fix->ywrapstep = 0;
-@@ -525,7 +525,6 @@ static void valkyrie_init_fix(struct fb_
- static void valkyrie_par_to_fix(struct fb_par_valkyrie *par,
- 	struct fb_fix_screeninfo *fix)
+-#define VIDEOMEMSIZE	(1*1024*1024)	/* 1 MB */
++#define MAX_XRES		8192
++#define MAX_YRES		8192
++#define VIDEOMEMSIZE		(1 * 1024 * 1024)	/* 1 MB */
++#define MAX_VIDEOMEMSIZE	(8192 * 8192 * sizeof(u32))
+ 
+ static void *videomemory;
+ static u_long videomemorysize = VIDEOMEMSIZE;
+@@ -161,6 +164,14 @@ static int vfb_check_var(struct fb_var_s
+ 	else
+ 		return -EINVAL;
+ 
++	if (var->xres_virtual > MAX_XRES ||
++	    var->yres_virtual > MAX_YRES)
++		return -EINVAL;
++
++	if (var->xoffset > MAX_XRES - var->xres ||
++	    var->yoffset > MAX_YRES - var->yres)
++		return -EINVAL;
++
+ 	if (var->xres_virtual < var->xoffset + var->xres)
+ 		var->xres_virtual = var->xoffset + var->xres;
+ 	if (var->yres_virtual < var->yoffset + var->yres)
+@@ -434,9 +445,12 @@ static int __init vfb_setup(char *option
+ static int vfb_probe(struct platform_device *dev)
  {
--	fix->smem_len = valkyrie_vram_reqd(par->vmode, par->cmode);
- 	fix->visual = (par->cmode == CMODE_8) ?
- 		FB_VISUAL_PSEUDOCOLOR : FB_VISUAL_DIRECTCOLOR;
- 	fix->line_length = par->vxres << par->cmode;
+ 	struct fb_info *info;
+-	unsigned int size = PAGE_ALIGN(videomemorysize);
++	unsigned int size;
+ 	int retval = -ENOMEM;
+ 
++	videomemorysize = min(videomemorysize, MAX_VIDEOMEMSIZE);
++	size = PAGE_ALIGN(videomemorysize);
++
+ 	/*
+ 	 * For real video cards we use ioremap.
+ 	 */
 
 
