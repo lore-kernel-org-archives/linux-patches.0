@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382368;
-	b=MXdWeEKUJMyxI6UipXflEbCHowj+85puX4lN4IbJxOaoTIrBNjCA4QzfN4Pbzwu9qxEB
-	 AKk9qhaehE8u4H6+hvmRXrPs8zPku/+N7ZYgxe7Dx+dlr8FcEouFzSAStAXqD+u3SatQs
-	 mCcVd7gMMP4Fsu1c3NnStJSmFWG8xJ6hq5HKJa1Hgn7tvoKzYuIFMprhW1QXAI4SYiZdG
-	 ZeqXxyEp+a6noTfldq/AtQ1/K41sLcAgzA2X6ubENerMWQaVDEmv/7DVZ6BgCcsOMJ+Sp
-	 r8sTIPDFZ98hKdL9xvFzkszH780ooGTKgLeAxYDSE40pogR+Y6rM4cazxaK+xeevUMQ==
+	t=1796382370;
+	b=HBFZFEkRrDw8ThchLEbbDv4877lQMHUhpSOjmohzENG9BRKORBiXbGR/j1IsBxzybWmk
+	 47Pf03APPF3FNzec0eVZ7XPNMq1UEq230mxPoNcjdX2WDdbm31UWRWsgZ9MdKJi4mq5QM
+	 F4lU4m8cCfZn8aDyNC2JFnWTKyuN2kip2rlyffuJKH4d+Sc02HWhRGJGNBKvaOqVDPeLB
+	 yL5UFND2uwBPELI09znDBfzufzDbkUvDGxtjWVEGzboVP7DmtSpVII9E1qfrSgb7qx5RN
+	 SdVknv/o8bsAJlqGPYTkn+fYidAgpLeWVsWmQ7FPQcW7+Go6AjzMWYmn3MG0+KDlRPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=po6t5BOJLQ9p2yJPLXhvK4Ys3/uzRQ6mgftmg8BcCOo=;
-	b=qmlSTpuy7zNBd98hEYDcYzSdv+a04fVCA658M1VFtmAkXf8Mc7hiGLtMWnS4jEQtXsvS
-	 9ZDsZuJUh+IxJ/akBIltxkzefmEJdIbpW9zKsae5y8nJ34OLyDzUGXPEeemFK21gF6SJX
-	 j7U6GH+eeMZCB8O01QXX0NSCj7D75yTAL0f7KfnZ8gCFz6AlHKl36hF1gP/DDM/LWOHN0
-	 /rVRdyiUVPSy26DCYa9OTR2nXOJxZTbJCwhprww857H6EJQF46qMdR4k36EFQcTitYv8Z
-	 Qj72H99bBEn7ENs1muNgN3IL/ap6hbSBNBz9qtbiRo7bhNN9ED2xi3ZXmFGbpotP9ow==
+	bh=NJFdtGHgmQWICEcpmpxUmtVN3hS8s+UZj3SbfXWc+QI=;
+	b=NYeBfOpZs+2o9ndGZwbrDueuLxfrBXJ3Z+5cw06v/YDVM3db3RPrg2CC2JSuFNfad7Hq
+	 bocm1JvOd4qERu0h0pQNwmWunS2B1oVeSarni3LtQgfwE1q3+hzP7VGIHGFdxTw/eey9r
+	 abjj2VcJjVaTlTcAyBI9p7zeuMcpMztXAhjSV61qr6KyHyWcux5xJ4sXCLsFcmrhbm5vq
+	 LM6aaM+tXEd+75vuP/UQ604qCYvQlQOGIC1A5HSVorxYcusGtH6R3pwJwpIs1SuXQKxB0
+	 VS91KLB8W6yGn1wIr0X7I8FUlzE8bDEQnjZgEOrWRWIu0O/NZcK7F2YSrtJaa3/BMvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h7uterUe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=avM6XfTG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79229606A322;
-	Fri,  4 Dec 2026 11:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E37606A322;
+	Fri,  4 Dec 2026 11:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h7uterUe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C5EF1F000CE;
-	Fri,  4 Dec 2026 11:06:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=avM6XfTG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF29C1F000C2;
+	Fri,  4 Dec 2026 11:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382368;
-	bh=po6t5BOJLQ9p2yJPLXhvK4Ys3/uzRQ6mgftmg8BcCOo=;
+	s=korg; t=1796382370;
+	bh=NJFdtGHgmQWICEcpmpxUmtVN3hS8s+UZj3SbfXWc+QI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h7uterUeFSHjpQJZWKHeIxIpJtx4COwL+sO+9m4g4jiuIjK+SUZW/OIEJK/79X7Pa
-	 LfoJH2HZ6sPy24VgZaLUlLHF0c7NLrcc3W/GaTBCmlOGPnvGdB/goPI654rcsJhdXQ
-	 CNhyuoX6xSjMmMzho/yFoofq+a75EjRJrBH5V/0c=
+	b=avM6XfTG/S56SyQ7HkWXa18nAJvoy3lUjP+p2oL81jLLq7cQVmJ6xh7wj38vAIQJW
+	 TDHv7RWrv+cfhTIGrYTa4eJdWweqLMFTLN2IzqyeHjE/1WwQ5nXtYySB6GGYriiKiF
+	 6CtbKUnVgyA1caF4uhX3g4Q9teJklnnaz2q83ncM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xu Rao <raoxu@uniontech.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.18 406/703] Bluetooth: MGMT: Fix runtime config status opcode
-Date: Fri,  4 Dec 2026 19:05:05 +0900
-Message-ID: <20261204100638.634719758@linuxfoundation.org>
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.18 424/703] fbdev: smscufx: keep the usb_device alive while ufx_data is in use
+Date: Fri,  4 Dec 2026 19:05:23 +0900
+Message-ID: <20261204100639.102514748@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,40 +67,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xu Rao <raoxu@uniontech.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit 4728474344793dd67956e03a2cb244b71383ef7c upstream.
+commit e8645fe7419828fd95a90171149c565c1bb72911 upstream.
 
-The Set Default Runtime Configuration command uses opcode 0x004e,
-but set_def_runtime_config() reports its invalid-parameter status with
-the Set Default System Configuration opcode, 0x004c.
+ufx_usb_probe() stores the usb_device pointer in dev->udev without
+taking a reference, and ufx_usb_disconnect() does not wait for in-flight
+control transfers.  A mode set or blank request that runs while the
+device is being unplugged - through ufx_ops_set_par() or ufx_ops_blank()
+on an open /dev/fbN file - keeps issuing synchronous control messages for
+the whole ufx_set_vid_mode() sequence, including two msleep(1) delays in
+ufx_config_pix_clk().  Once the disconnect callback returns, the USB core
+may release the usb_device, and the next ufx_reg_write()/ufx_reg_read()
+dereferences dev->udev through __create_pipe():
 
-A management client that matches Command Status events to its pending
-request by opcode therefore cannot associate the response with the
-request it sent. Runtime configuration parameters are not implemented,
-so the command still returns MGMT_STATUS_INVALID_PARAMS.
+  general protection fault, probably for non-canonical address
+  0xdffffc0000000006: 0000 [#1] SMP
+  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
+  RIP: __create_pipe include/linux/usb.h:2031
+  Call Trace:
+   ufx_set_vid_mode
+   ufx_ops_set_par
+   fb_set_var
+   fb_set_var_from_user
+   store_rotate
 
-Use MGMT_OP_SET_DEF_RUNTIME_CONFIG for the status event so the response
-identifies the command that was actually handled.
+Take a reference to the usb_device in ufx_usb_probe() and drop it in
+ufx_free(), so dev->udev and dev->gdev stay valid until the last
+ufx_data user is gone.  The control transfers then fail with -ENODEV
+instead of dereferencing freed memory.
 
-Fixes: aececa645dc7 ("Bluetooth: mgmt: Add commands for runtime configuration")
-Signed-off-by: Xu Rao <raoxu@uniontech.com>
+Also return early from ufx_set_vid_mode() while the device is inactive,
+matching the other transmit paths.  That check alone is not enough,
+because it is not serialized against ufx_usb_disconnect() and the
+transfer sequence continues after it; it only avoids a long series of
+failing transfers.
+
+Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bluetooth/mgmt_config.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/video/fbdev/smscufx.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/net/bluetooth/mgmt_config.c
-+++ b/net/bluetooth/mgmt_config.c
-@@ -349,6 +349,6 @@ int set_def_runtime_config(struct sock *
- {
- 	bt_dev_dbg(hdev, "sock %p", sk);
+--- a/drivers/video/fbdev/smscufx.c
++++ b/drivers/video/fbdev/smscufx.c
+@@ -661,8 +661,12 @@ static int ufx_set_vid_mode(struct ufx_d
+ 	u32 temp;
+ 	u16 h_total, h_active, h_blank_start, h_blank_end, h_sync_start, h_sync_end;
+ 	u16 v_total, v_active, v_blank_start, v_blank_end, v_sync_start, v_sync_end;
++	int status;
  
--	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_DEF_SYSTEM_CONFIG,
-+	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_DEF_RUNTIME_CONFIG,
- 			       MGMT_STATUS_INVALID_PARAMS);
+-	int status = ufx_reg_write(dev, 0x8028, 0);
++	if (!atomic_read(&dev->usb_active))
++		return -ENODEV;
++
++	status = ufx_reg_write(dev, 0x8028, 0);
+ 	check_warn_return(status, "ufx_set_vid_mode error disabling RGB pad");
+ 
+ 	status = ufx_reg_write(dev, 0x8024, 0);
+@@ -1067,6 +1071,7 @@ static void ufx_free(struct kref *kref)
+ {
+ 	struct ufx_data *dev = container_of(kref, struct ufx_data, kref);
+ 
++	usb_put_dev(dev->udev);
+ 	kfree(dev);
  }
+ 
+@@ -1610,6 +1615,8 @@ static int ufx_usb_probe(struct usb_inte
+ 
+ 	dev->udev = usbdev;
+ 	dev->gdev = &usbdev->dev; /* our generic struct device * */
++	/* keep the device alive until the last ufx_data user is gone */
++	usb_get_dev(usbdev);
+ 	usb_set_intfdata(interface, dev);
+ 
+ 	dev_dbg(dev->gdev, "%s %s - serial #%s\n",
 
 
