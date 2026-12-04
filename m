@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380575;
-	b=PBXF0SWxjYPewIyNrlPwLwL2EsVenKRgXBaPAMK6J6uMnXLMAo4Gj8XBKWqlG44dKvz6
-	 U9DPzXgDXRcLBzMbvbg1Dad7MJxQJKhT8mFU6VCx8RO4+4TOUbcXuzT1z1h83vGpjcmrx
-	 IDMiRSNEzBuamtFAhZqKby4mdPzWuUusbhfThAnTiQiun9u1p074a5UshJ49kPui1PvH7
-	 pWx0ETpWXjczNi9EU0+TGC6+78LWVguIpfpmnJjP6I4oPbPqr6jPL6Us20jWamZEaw5M6
-	 p974p7TTlkTbawrFRg+6uDmYSFtin0NZ6dXFAYiPrOAhQtpPmaxC0LzSUvpw3nJ18bA==
+	t=1796380577;
+	b=tu/PHwpO1lmJHagWAvHaqzBrp77Iu1gKcbRYpsotx9/tJzPMSNP74aDiNNI5KfWWJuzc
+	 SAPd0n3tBfBFqSrPBrtRL0Pv1klUSTUn3o/6IMchroV9OnbRNVu20nYHHO8FwTs0+16oR
+	 bTTrnuIO6EA8pvzLi7tJxGyfVvzISSt9VWScRRRnlQJXd8yHQ/pOQfvoqPLxTXfO0zdRT
+	 YJH2Sk6QnudjRxm/zvs7dnRDVZJHnJmaV6gH4aa14qjYW0l71nmSkkSZoz6XcwuwV5Fo1
+	 N20IDEqNQwsVVl9q196UqA4xW3rfLL8XCIUqGZfAD8BHow9eR2qBk1zyIYCFO76N6Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380577;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F9tGyTs8G3K35bGVqxFaT1V4+BObohyqr1kKfiCqUVc=;
-	b=QmfnajuR67uq0T+o5h1J11070kYp/ez9qi/NcpnF0TY3zI/SKkawH+C0g29GP4hCs3BC
-	 n1vFEfHycFhuRRpaR9SjNEB8PlcbmPPWFoqx8QHMvZreC4PYqLUyKd0G+43D9Zouhb2rn
-	 BjC5E0MhrupJ5283NMo6W+HXbLW4PWyqXnd2yy/yh6oKWu0jouALLMMeCBhq4Oy7KxhsR
-	 6byzuKlf6ccaiJ1juu99SntYW5kl7n8ZM4X8SOiq0YTP9ehUnpqxN44wNZodmKavwIOyG
-	 ulcKsBF21yk8TBeZ+IDcCIrFQ/yAaeIY7/+HJnwOmS2RpqnaCI3Z4veF03soSagoTRQ==
+	bh=fBYwxB5DlJ8jo9tVLpBVyM+Ky1o6q70ZXbAlGQbdP1A=;
+	b=4FfXGSF0a01Q0qy3EmfbmSmM8Z4oibCb48EfvG+IJgfiurOC8hic5owvIXzYozMxmoVK
+	 hQEzxrZjRFPAjRgrejwLzZGxwa2bK798Czzydq9yix+WG/+NgQR+G7/Zm6roU2OFyjFLx
+	 Redsfl+4gnYvaBqZ9OaFh2OCfOSnV+fRIT941FsLcuSqSJ36X+ZpkoH0yEGoybSHdvr4p
+	 iZ8z2jNFlM6st1dWZLI497QPFvYkonYD/toxwt1j6CuU3dJsvdB07o1uyl1rSPOciMI7k
+	 5VlglA3EVWajvRqNIKUYzJY3NMfnhKgh/BrrLgWqKcASTHzFU7zQYMHFjhnqMZK6EXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RdV7sD3z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2MtosQ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A685606A683;
-	Fri,  4 Dec 2026 10:36:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4E8606A684;
+	Fri,  4 Dec 2026 10:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RdV7sD3z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7780F1F000CE;
-	Fri,  4 Dec 2026 10:36:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2MtosQ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BA91F00933;
+	Fri,  4 Dec 2026 10:36:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380574;
-	bh=F9tGyTs8G3K35bGVqxFaT1V4+BObohyqr1kKfiCqUVc=;
+	s=korg; t=1796380577;
+	bh=fBYwxB5DlJ8jo9tVLpBVyM+Ky1o6q70ZXbAlGQbdP1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RdV7sD3zXmLO6HUtRVKHCRywTpK6njFBxth02BXWf/B+THu5POFCWnvHUH7yHhUss
-	 c6Vtc1dJWscHCidLgLCCJGppG7OQcqW/3zImN3FUv/9a1dKrv8AfiWNgcLUfFGq1LM
-	 qxCySj/45e+WQVleIpK5+IThFMI8jRdbVDLH6IgQ=
+	b=D2MtosQ4+1qA2CQYXotvdLavFG3NVdH9Kjz4E9lLtBgrqq2rT7S+FVUy+WucuZCG3
+	 K308rKly6s1LsjV3nbAVZVf7Jq6/rNY909P1vCuy0kXVm5WytxeXs5u1gTtvFozrYd
+	 TTJHiKW47aduj5990qrdCeLUE0iF2QU6F6AyyY3s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
 	Ming Lei <tom.leiming@gmail.com>,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 333/742] selftests: ublk: fix the build and file offsets on 32-bit
-Date: Fri,  4 Dec 2026 19:03:17 +0900
-Message-ID: <20261204100643.896943764@linuxfoundation.org>
+Subject: [PATCH 7.3 334/742] selftests/ublk: use the configured kernel UAPI headers
+Date: Fri,  4 Dec 2026 19:03:18 +0900
+Message-ID: <20261204100643.921458553@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,96 +70,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Sasha Levin <sashal@kernel.org>
 
-[ Upstream commit 3197517875fdcfae1e9b5a4dcaf35cbbd66c413c ]
+[ Upstream commit d9667b1a6a3387ef934667b9a2e6c099eee0e4f1 ]
 
-kublk puts pointers into 64-bit UAPI and SQE fields with a plain (__u64)
-cast. ublk builds with -Werror, so it fails to build on 32-bit
-architectures:
+With generated headers in an output directory, the hardcoded source-tree
+include path falls through to distribution headers. New ublk flags and
+structure members, including UBLK_F_IO_DESC_SIZE, are then missing.
 
-  batch.c:379:42: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
+Use KHDR_INCLUDES to consume the headers from the kernel under test, and
+add the headers target as an order-only prerequisite of the ublk
+programs, as nolibc-test does, so that a standalone build installs them
+first. Baseline builds fail on the missing definitions; GCC 14 and Clang
+21 builds succeed with the output-directory headers and target liburing
+development files available.
 
-Cast through uintptr_t. kublk also passes 64-bit user copy offsets,
-which start at UBLKSRV_IO_BUF_OFFSET (2 GB), to pread() and pwrite(),
-and with glibc those are truncated to a 32-bit off_t there. Build with
--D_FILE_OFFSET_BITS=64 as well.
-
+Fixes: e371b9d3368c ("selftests: ublk: kublk: fix include path")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Reviewed-by: Ming Lei <tom.leiming@gmail.com>
-Link: https://patch.msgid.link/20261103163928.641519-1-sashal@kernel.org
+Link: https://patch.msgid.link/20261126231706.1303486-1-sashal@kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Stable-dep-of: d9667b1a6a33 ("selftests/ublk: use the configured kernel UAPI headers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/ublk/Makefile | 1 +
- tools/testing/selftests/ublk/batch.c  | 6 +++---
- tools/testing/selftests/ublk/ctrl.c   | 2 +-
- tools/testing/selftests/ublk/kublk.c  | 2 +-
- 4 files changed, 6 insertions(+), 5 deletions(-)
+ tools/testing/selftests/ublk/Makefile | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
-index fc64b8f028332..1a50d4695c9fa 100644
+index 1a50d4695c9fa..8fc3291eaed94 100644
 --- a/tools/testing/selftests/ublk/Makefile
 +++ b/tools/testing/selftests/ublk/Makefile
-@@ -1,6 +1,7 @@
+@@ -1,6 +1,6 @@
  # SPDX-License-Identifier: GPL-2.0
  
- CFLAGS += -O3 -Wl,-no-as-needed -Wall -I $(top_srcdir)/usr/include
-+CFLAGS += -D_FILE_OFFSET_BITS=64
+-CFLAGS += -O3 -Wl,-no-as-needed -Wall -I $(top_srcdir)/usr/include
++CFLAGS += -O3 -Wl,-no-as-needed -Wall $(KHDR_INCLUDES)
+ CFLAGS += -D_FILE_OFFSET_BITS=64
  ifneq ($(WERROR),0)
  	CFLAGS += -Werror
- endif
-diff --git a/tools/testing/selftests/ublk/batch.c b/tools/testing/selftests/ublk/batch.c
-index d8d9ebed5979f..00957d55c4494 100644
---- a/tools/testing/selftests/ublk/batch.c
-+++ b/tools/testing/selftests/ublk/batch.c
-@@ -376,10 +376,10 @@ static int __ublk_batch_queue_prep_io_cmds(struct ublk_thread *t, struct ublk_qu
- 		if (ublk_queue_use_auto_zc(q))
- 			elem->buf_index = ublk_batch_io_buf_idx(t, q, i);
- 		else if (!ublk_queue_no_buf(q))
--			elem->buf_addr = (__u64)io->buf_addr;
-+			elem->buf_addr = (__u64)(uintptr_t)io->buf_addr;
- 	}
+@@ -86,6 +86,7 @@ include ../lib.mk
  
--	sqe->addr = (__u64)buf;
-+	sqe->addr = (__u64)(uintptr_t)buf;
- 	sqe->len = t->commit_buf_elem_size * nr_elem;
+ $(OUTPUT)/kublk: $(filter-out $(STANDALONE_UTILS),$(wildcard *.c))
+ $(OUTPUT)/ublk_cancel_ready: ublk_cancel_ready.c ctrl.c
++$(TEST_GEN_PROGS_EXTENDED): | headers
  
- 	ublk_init_batch_cmd(t, q->q_id, sqe, UBLK_U_IO_PREP_IO_CMDS,
-@@ -466,7 +466,7 @@ static void __ublk_batch_commit_io_cmds(struct ublk_thread *t,
- 
- 	ublk_io_alloc_sqes(t, &sqe, 1);
- 	buf_idx = cb->buf_idx;
--	sqe->addr = (__u64)cb->elem;
-+	sqe->addr = (__u64)(uintptr_t)cb->elem;
- 	sqe->len = nr_elem * t->commit_buf_elem_size;
- 
- 	/* commit isn't per-queue command */
-diff --git a/tools/testing/selftests/ublk/ctrl.c b/tools/testing/selftests/ublk/ctrl.c
-index 53d54799f9097..5e0762cfc4eae 100644
---- a/tools/testing/selftests/ublk/ctrl.c
-+++ b/tools/testing/selftests/ublk/ctrl.c
-@@ -204,7 +204,7 @@ int ublk_ctrl_get_params(struct ublk_dev *dev,
- 	struct ublk_ctrl_cmd_data data = {
- 		.cmd_op	= UBLK_U_CMD_GET_PARAMS,
- 		.flags	= CTRL_CMD_HAS_BUF,
--		.addr = (__u64)params,
-+		.addr = (__u64)(uintptr_t)params,
- 		.len = sizeof(*params),
- 	};
- 
-diff --git a/tools/testing/selftests/ublk/kublk.c b/tools/testing/selftests/ublk/kublk.c
-index 5a4ff689c1f7a..115f25351d309 100644
---- a/tools/testing/selftests/ublk/kublk.c
-+++ b/tools/testing/selftests/ublk/kublk.c
-@@ -148,7 +148,7 @@ static int ublk_ctrl_get_affinity(struct ublk_dev *ctrl_dev, cpu_set_t **ptr_buf
- 	for (i = 0; i < ctrl_dev->dev_info.nr_hw_queues; i++) {
- 		data.data[0] = i;
- 		data.len = sizeof(cpu_set_t);
--		data.addr = (__u64)&buf[i];
-+		data.addr = (__u64)(uintptr_t)&buf[i];
- 
- 		ret = __ublk_ctrl_cmd(ctrl_dev, &data);
- 		if (ret < 0) {
+ check:
+ 	shellcheck -x -f gcc *.sh
 -- 
 2.53.0
 
