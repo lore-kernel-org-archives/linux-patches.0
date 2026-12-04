@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387197;
-	b=cA+wwdV+0/rRhxmqEpZ2DzxlhOiMVLe37OVj621OPXaiX18C4r8Sqehp3vaAoTSPUWHu
-	 R/NVRc2avwKK2z18ASdC+UNgm1YndJ/QoCP3ky467KhNO+qHHokBYSgQTQ2YlPEfwbom6
-	 rGBl1u8F3QMEGw3YsdyyOHPJ7K5K+Yl44V50cyrEE1849ojmD51CEN6gyPZ7VVxanSpyU
-	 HJpWI0r1qFzKjlli2bKi7r3fYNTVMUH4LWyldmnl/uppxhHVQO/7HuUZEmK5DY98+ozbD
-	 VwgUJW0UfPhImVh/yglaIPJJgnZoykZMTdUSqFjRU1psOMlI9yQcfEwzCr9TKrOAH3w==
+	t=1796387199;
+	b=4L8an1kVZXWZc8aYbA3vPMHWbztEELlksxpvMAcMJ87C+axUSsiIUk/na7tm0fc9pgTg
+	 WLlGvDNyngv1rfhulQAo/ulKuZBNgr8NT4S8oYJuwOfM2Po31xW760eFwCTZSPtJ1YIXj
+	 EPjEL/NV3Riti1g7jmOJFn8FXA/acJCwDgO6Y6lCmP3HeLDnsZe+EnhkWwS2I55L/AoKl
+	 acCOYQHbSkpWZGB8sqSo01MZ4gMBHM/ODQ+GGPifsp703LLb99YfV3zP3pXcmGBfamk2F
+	 My+e4PpQ2E6luRY/1uj/5Drw/o/D5puri4x80qJLd3RrauAtcyYJIWu07X+mLCzXXhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387199;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rKR11TkWzgU/siasgO2XXt6KxgJU2o3lc6OtH2y05Tw=;
-	b=DNQDKGLcWqsYpIyx94BKw5uQzxjV/9hai32VxMYRLZjm7aHRN7cyznULwHMCUfF2y77+
-	 3CsRIaCLf4YhEMWhPom1oEcmRNgxBK28hwPQ8rN0MNHbakaaA/R7a/MXK+3fhfqG4h5j6
-	 I8m0GsLICc8ebS018iPZHBomuYZxh5MFcAFeGVgsw/Xc0yQSf3N38xVPvHSEPphuefuwE
-	 cdVANLgUTN/+8qgkjpflBdBVZPRj5QQRsiu0/JHfd2G56rAS0LG1q8i0i1xb/v862y9wC
-	 /9LKkAyN15p9kroxlR0KZQPm3C3pTcT0js5qtFrtKO8IxxzSWqBilrOxdseOSoMCNgg==
+	bh=/HHfsnNqkrc5Z8yKAOOCRBW4j6SfsfTcQcfJ8JJbkxw=;
+	b=y0suPozdRYroHBNPUlU5cAj/I3Wxs8pjUW4LrtGcod4uA+8lPnmFzgz18Izjr0/T+Dd4
+	 173cxUqFI1Fwm90PWoFlbvc+AbZVqpapws51WX6blUaok1xYs/lsNzdYIc+r3wHCUmEfA
+	 46o1V1twGrbmU2OYkQb/ZtnU2unZujteOAxfv0wC68fh+Rfyj51lPqJFp7A+4hUj/4VyC
+	 6Im2f6wQDSYtJi/cAaXGZmepM6Xjg/AbwG+pMy5io/BGB5HDs9UrKNuu9zN91g8RZJFgn
+	 SwB/8Oovx45lIVa3/I6n6yeLo6upOggcY2+EtM5ja8q9/kXcHS+B+dznwMRuiVJP2Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tfRYriIW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IDk2m2ZW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E49C2606A322;
-	Fri,  4 Dec 2026 12:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73265606A322;
+	Fri,  4 Dec 2026 12:26:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tfRYriIW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D421F00935;
-	Fri,  4 Dec 2026 12:26:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IDk2m2ZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80BB1F0092C;
+	Fri,  4 Dec 2026 12:26:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387196;
-	bh=rKR11TkWzgU/siasgO2XXt6KxgJU2o3lc6OtH2y05Tw=;
+	s=korg; t=1796387199;
+	bh=/HHfsnNqkrc5Z8yKAOOCRBW4j6SfsfTcQcfJ8JJbkxw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tfRYriIWfuSdNu3wecENAN+6NYLvAKRPRw6ymk5ZOFKwG4X6Lg53EYQukHGTfgOmA
-	 kfs0EDjLjdf6PVqF645fa5yo7I3j+Gv1EMh0CrcmsNFMhUUhedwNZUXd0q0tFHdtdR
-	 SKTGK8/yH2gSSTQKxxZh/bkiSmkY1jg9dJMG82SA=
+	b=IDk2m2ZWnMihhWrbfYcmpoEDEUWKTMTlDWgwEv1cIePFAz+6i8m9bBqo8P2QxeZ2o
+	 Tw7KQ0gMiD0vejVnRG7BT5Lg2U4Mug9qgb+gHYmgb/yTrdyKvHHstrsAL5PWBGJRtL
+	 MxAWnnXcWrkNm6EYhw99a7BA6sJ/wLsWfz0owPlI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Hui Su <sh_def@163.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Kayra Cizmeci <kayracizmeci@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0141/1059] vfs: preserve subsecond timestamps at filesystem time limits
-Date: Fri,  4 Dec 2026 18:54:32 +0900
-Message-ID: <20261204100647.869490017@linuxfoundation.org>
+Subject: [PATCH 6.1 0142/1059] sched/pelt: Fix u32 truncation of the PELT period count
+Date: Fri,  4 Dec 2026 18:54:33 +0900
+Message-ID: <20261204100647.895939812@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,55 +71,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Hui Su <sh_def@163.com>
 
-[ Upstream commit 55a0c91000646b008261e3b1e15d1e774f3026e4 ]
+[ Upstream commit a0c755e574e37fddb59edf175f27dc3877e7fe23 ]
 
-timestamp_truncate() clears tv_nsec whenever the clamped seconds equal
-either filesystem time limit. This also drops the fractional part of
-timestamps whose seconds were already within the supported range.
+accumulate_sum() computes the number of elapsed PELT periods in a
+u64 but returns u32. When the count is a multiple of 2^32, it is
+truncated to zero even though the PELT sums have been updated.
 
-For example, setting a JFS mtime to 0.123456789 produces 0.000000000,
-although the filesystem can store the requested value. Utilities such
-as touch and cp -p consequently lose valid subsecond timestamps when
-preserving these endpoint values. Timestamps strictly between the
-filesystem limits are unaffected.
+The caller interprets zero as no period boundary crossed and skips
+recomputing the averages, leaving *_avg stale relative to *_sum.
 
-Only clear tv_nsec when clamping actually changes tv_sec. Continue to
-truncate in-range nanoseconds to the filesystem's timestamp granularity,
-including when the seconds equal either endpoint.
+Return the period count as u64 so the caller can test it without
+truncation.
 
-Ben Hutchings suggested comparing clamped and original seconds in the
-2019 utimes review. That caller was switched to timestamp_truncate(),
-but the helper retained its endpoint equality check.
-
-Link: https://lore.kernel.org/lkml/12c095e595836a7ff7f2c7b2a32cb5544dd29b55.camel@codethink.co.uk/
-Fixes: 50e17c000c46 ("vfs: Add timestamp_truncate() api")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Link: https://patch.msgid.link/20261101113815.52911-1-dennylin0707@gmail.com
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: a481db34b9be ("sched/fair: Optimize ___update_sched_avg()")
+Signed-off-by: Hui Su <sh_def@163.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
+Link: https://patch.msgid.link/20261023025207.2967903-1-sh_def@163.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/inode.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ kernel/sched/pelt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/inode.c b/fs/inode.c
-index 08fbf3648ce78..c21db9bf09d4d 100644
---- a/fs/inode.c
-+++ b/fs/inode.c
-@@ -2512,9 +2512,10 @@ struct timespec64 timestamp_truncate(struct timespec64 t, struct inode *inode)
+diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
+index 0f310768260c1..e7433f87c6294 100644
+--- a/kernel/sched/pelt.c
++++ b/kernel/sched/pelt.c
+@@ -98,7 +98,7 @@ static u32 __accumulate_pelt_segments(u64 periods, u32 d1, u32 d3)
+  *      d1 y^p + 1024 \Sum y^n + d3 y^0		(Step 2)
+  *                     n=1
+  */
+-static __always_inline u32
++static __always_inline u64
+ accumulate_sum(u64 delta, struct sched_avg *sa,
+ 	       unsigned long load, unsigned long runnable, int running)
  {
- 	struct super_block *sb = inode->i_sb;
- 	unsigned int gran = sb->s_time_gran;
-+	time64_t seconds = t.tv_sec;
- 
- 	t.tv_sec = clamp(t.tv_sec, sb->s_time_min, sb->s_time_max);
--	if (unlikely(t.tv_sec == sb->s_time_max || t.tv_sec == sb->s_time_min))
-+	if (unlikely(t.tv_sec != seconds))
- 		t.tv_nsec = 0;
- 
- 	/* Avoid division in the common cases 1 ns and 1 s. */
 -- 
 2.53.0
 
