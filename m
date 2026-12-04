@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383458;
-	b=0/PghY4g36gmtkQBdBg3huBm/HQbqlqk1SwLMlBQudYvxuntMvQmSyCkTnt/PsgEZcv5
-	 8Zy+USr3n4v275HU5/KuvE4QnARUIFXLe48NHNIWxWN1jNHbUjUHiCaBMsBshLHkNrlSy
-	 TsFwVhCxCHh+BBWItHHkFESSD7FSgLj5hg6j2yyrL85U8DFADvVCGxzocTPsMDjPfqha3
-	 wn0eY6Jjms1QlhG8Vds5aSyOyj4GP9Fsf6fKzebjeUQ4yGbMmrn3l62YThXZYdnB1UUOX
-	 VFVBvyihz90pf/QShqwVl3XscpvHYftrptGyfOP5DDDjAx8xz/M2SZSQXIH3bAk60cQ==
+	t=1796383461;
+	b=OuK/TOcc/oyBczXJOxbS/E7o49U2/9Olk5Y5d3FfrQDTYTdxdQzrQ0Z1FTdEGFwiMK8V
+	 ajEDLKPVSttyVAPatep5DTOIhmHo29JgpM5Z873PKErmSkG/x92/Da8aI/+ZY/oJ3BlR7
+	 eFrCKy4cdikomEtj81fB7VHVHujuWfcqTEsQABcUqOJ5jB74/7W3V4UUKEouRBEROqSMs
+	 6H4F1e/kg7fNLAhuyWISriqUFHb34nwiZ22FZnrbs/4amuXvklIDI3hjk6cI+S5BHSDiI
+	 EO8Ud8HedJl3rOyx+knKAhzQR/WllT4rkYWKgO2ng79wdhbhQXoRKPX6K2PjfLurmjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vokmf6+uPMkg+7frdLWDBGUceMF2luKeGljM1l6RGIg=;
-	b=RaqBiSLXELv/7aMSRwucvPGQImuRe8BLD43It2//259kNc1frripvomSAaOpw5Dd54yN
-	 Cab7TlSK83vekFn3k1i4PnKvIFATtMf28OffIUk2CgiuproqKRNimhlGu/DQwDYMVCvlB
-	 Jm7F3q39T1sGhwBSF+eLraU3NRlmUzp+mjghBW39pZr/0w5TqAJB3X3XkQCx94kjbsl52
-	 DGKJlcViV2Gz2SDkcfkQ071Y2AKPBcm/TF/5t+h8ZjGrX93JPk/fHt2ghFlzD95f1Mm3n
-	 Y9kUQLHEAhXZZaB1mwcYfkor+5kMnCUsTuGC/zWm+LakkpmNQ4JM1D8N2HuYIclxsag==
+	bh=lrmcvf2M+wOAYX0Ci5t+r6EWo0eEzhPY822tOEL973o=;
+	b=w38CWUv15JQo9+coMyp6Odd+tglDFa90mOqgbcy0rAfOOluptaurCf3/ortrsTScf3Ys
+	 KnGSbVs+T0D3WJ4plCEGINSeZtvUl9pJM0N8dFsWhoXMWXRxEytqLTGR+lORTYixDLHWS
+	 6ts9dwxFzVdImvEn3GThmACHPh/HQVSM2I3ehqLDC8++a/eZihrKlRxyxv4FEMd/5Bfwj
+	 prCh0hsyMkUOK8As9cuc97YiN03/uY74z72xzSX4Vxh3erAnqxLrWbIsez213en/kO3qR
+	 FdONem4yJTCyvrPPS0cSUIytR+6GNVNO2Wpfgdsyz7bGNgiqEAdLBKLzgF50Lf/knyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ldW+x57p;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0dcoQoa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1655606A32C;
-	Fri,  4 Dec 2026 11:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0864606A332;
+	Fri,  4 Dec 2026 11:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ldW+x57p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9471F000C2;
-	Fri,  4 Dec 2026 11:24:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0dcoQoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E5E1F000C2;
+	Fri,  4 Dec 2026 11:24:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383458;
-	bh=vokmf6+uPMkg+7frdLWDBGUceMF2luKeGljM1l6RGIg=;
+	s=korg; t=1796383461;
+	bh=lrmcvf2M+wOAYX0Ci5t+r6EWo0eEzhPY822tOEL973o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ldW+x57pAwCjBY36C/NcQ64ktb7g8b5dVqZFhJvv+w8Bhk6HzSq80BlXiHi+WxNdK
-	 ZCEHh2bz/yRwAkcLee1vtaXpO6AtO1gtNBHaqP4sHrSiEiRvvGBcemyFySP9vleLZE
-	 t9BnTCinRDfHydMTue/7LO1tuwYlj8TRhgVxeDfA=
+	b=k0dcoQoaFPkOTb2IhR2Ej8ZRcFWO6vPEDE/+tGuiBYrrJWrsAIcziXdVMYij8Fcp1
+	 f1r7LX8/EuSmd6IU8WANanMypHeRzBJkjpOZ7F7KaKu1JXu1f4xZZNoBFHHxImx6Jh
+	 8g9tJKZekoI5hctjUuVEsXC1dL/kchu9GlD4WXso=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 184/555] s390/cert_store: Validate hash length in check_certificate_valid()
-Date: Fri,  4 Dec 2026 19:03:47 +0900
-Message-ID: <20261204100615.183774929@linuxfoundation.org>
+Subject: [PATCH 6.12 175/555] Bluetooth: SMP: Dont create the BR/EDR channel while unregistered
+Date: Fri,  4 Dec 2026 19:03:38 +0900
+Message-ID: <20261204100614.862156424@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,53 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heiko Carstens <hca@linux.ibm.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 8b4e340f7742c8c3b12353e882ad5d4d25c7acc9 ]
+[ Upstream commit 8a119ba64f33dd9ab265d3b978f7811a80b7fe8a ]
 
-Validate that vc_hash_length is SHA256_DIGEST_SIZE before checking the
-hash and use sizeof(hash) in memcmp(). This avoids an out-of-bounds
-read if vc_hash_length is incorrect.
+smp_force_bredr() created a BR/EDR SMP channel even when the controller
+was powered off or not LE capable, leaving a stale channel that
+smp_register() later warns about and leaks. Only create it when SMP is
+registered and guard the removal; smp_register() creates it on power on
+if the flag is set. Since smp_unregister() runs with hdev->lock take it
+around smp_register() as well so they can't race with each other nor with
+smp_force_bredr().
 
-Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
-Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-a921c99c-0b41-485c-91a4-1c6e54b45b0b
+Fixes: 300acfdec916 ("Bluetooth: Introduce force_bredr_smp debugfs option for testing")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ net/bluetooth/hci_sync.c |  2 ++
+ net/bluetooth/smp.c      | 20 ++++++++++++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index dd6e0f0e5b72b..870185014cf11 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -260,13 +260,11 @@ static int diag320(unsigned long subcode, void *addr)
- static int check_certificate_hash(const struct vce *vce)
- {
- 	u8 hash[SHA256_DIGEST_SIZE];
--	u16 vc_hash_length;
- 	u8 *vce_hash;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index f89bd2c365554..84ae44fa41240 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -3842,7 +3842,9 @@ int hci_powered_update_sync(struct hci_dev *hdev)
+ 	 * registration is required so that LE SMP can clearly decide if
+ 	 * the public address or static address is used.
+ 	 */
++	hci_dev_lock(hdev);
+ 	smp_register(hdev);
++	hci_dev_unlock(hdev);
  
- 	vce_hash = (u8 *)vce + vce->vce_hdr.vc_hash_offset;
--	vc_hash_length = vce->vce_hdr.vc_hash_length;
- 	sha256((u8 *)vce + vce->vce_hdr.vc_offset, vce->vce_hdr.vc_length, hash);
--	if (memcmp(vce_hash, hash, vc_hash_length) == 0)
-+	if (memcmp(vce_hash, hash, sizeof(hash)) == 0)
- 		return 0;
+ 	err = hci_write_ssp_mode_sync(hdev, 0x01);
+ 	if (err)
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index c3e82763b1bcb..1406898272eab 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -3394,20 +3394,28 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP))
+ 		return -EALREADY;
  
- 	pr_dbf_msg("SHA256 hash of received certificate does not match");
-@@ -292,6 +290,10 @@ static int check_certificate_valid(const struct vce *vce)
- 		pr_dbf_msg("Hash type is not supported");
- 		return -EINVAL;
++	/* The channels are only registered while the controller is powered
++	 * and LE capable. Otherwise just record the flag, smp_register() will
++	 * create the BR/EDR channel on the next power on.
++	 */
+ 	if (enable) {
+ 		struct l2cap_chan *chan;
+ 
+-		chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
+-		if (IS_ERR(chan))
+-			return PTR_ERR(chan);
++		if (hdev->smp_data && !hdev->smp_bredr_data) {
++			chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
++			if (IS_ERR(chan))
++				return PTR_ERR(chan);
+ 
+-		hdev->smp_bredr_data = chan;
++			hdev->smp_bredr_data = chan;
++		}
+ 	} else {
+ 		struct l2cap_chan *chan;
+ 
+ 		chan = hdev->smp_bredr_data;
+-		hdev->smp_bredr_data = NULL;
+-		smp_del_chan(chan);
++		if (chan) {
++			hdev->smp_bredr_data = NULL;
++			smp_del_chan(chan);
++		}
  	}
-+	if (vce->vce_hdr.vc_hash_length != SHA256_DIGEST_SIZE) {
-+		pr_dbf_msg("Hash length is not supported");
-+		return -EINVAL;
-+	}
  
- 	return check_certificate_hash(vce);
- }
+ 	hci_dev_change_flag(hdev, HCI_FORCE_BREDR_SMP);
 -- 
 2.53.0
 
