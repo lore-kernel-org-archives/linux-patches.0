@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388562;
-	b=bOPhtgEIEGf6JVyn2vwZ9T+yqhgdo8KjDOMP2A+XhjCMpCB2C2xOLp8broswYY/HKB1D
-	 L73z0B6OXKUdFGunt0O/eskhruNWRxDHSd3AjbSFoaFd6hNb0LfHk15L2QOUCVHazJYgK
-	 e8FM/9k+D23+iWVATgoKJ5CNBfUX2JgntFouPSEZZY9dmG+1aSq3JeqzFslGtsXAakM8M
-	 Ia0Cz51Xz6yUl4RklmUXff8wYnfdJAanPmb8rnnbZxVTobV1menbb0303pe78Q5aaulus
-	 /dgBnvSOgz0M4axGlt+2dpF8OR8ESrb2OG/676TLckYyJCCHwiJKtq2Q1nw7HXM5N3w==
+	t=1796388564;
+	b=HG3snaMLMEnuVbqUKE6BoXQ6a125Ep9Cqbe5U5s3iDEItPnkIaFNT9LpNyGOISpYEh5W
+	 OtB2MEsfuqE+3yOVoku1uZNFPAmSxRW9mXRlm6ZBb2W7JW/I74WJgmkOZOYxilLOtFknv
+	 M8Y7ODnIBzoCo9F5Za/lYFKdw1HmWhYRSBjFjqusXVGdlnDOMO4N55hP5+D17EateTFiH
+	 wcveZBLcj4wiRm85YdDqlUGReFI+3mkitUhlad2aRS/8a0WFPHclj+3Cc2F7fo0iYMjKB
+	 1Bho9XcB4dsclhhuX5pjirEQwo+TmfnQJlulkZq6LyXPa3P3UxSmwSOLW8YLGjDWkuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u9zDHIiC1ScEUDNcmXISiA0F8yo7KR5CcyUP14jsrws=;
-	b=kdPcSf3JR9E700hXFRduc2tplNhfg2vecTf3LPCks7SICx9rXN/H65kcTeIz6tAXISkW
-	 +fI/cA5gUovqv4ITka55t2E0NM1QydSJ0BY23c7l2sDb5QoWQ8L1+Eq+VZNZOrdSHTLSo
-	 eAVICPfsvDqHGKMCfPu+7QhpPKlD9ZUQuSGcdRRDuaOF5Qq5Hp8eguQ5gGB2VtwM+Wysi
-	 3n2TWHPY06KTCfXYLvMY6v8dYu5QvILzGBvzo6jiOZq+I+7pFAQBHdsGktJDcN+TqoY8j
-	 dJo+yxUkMVt3Y9oUZprWK/3h5xcYZBcopOilEpocmcpTTGVtqOYs91hHKUoNXxnBW6Q==
+	bh=EXfNN1DlYfYJfq33A/Zxt5sg5hBVLWU9colySmcw21A=;
+	b=g+kQ1GyasKhpNm7YRtGD46UNqGYP8RHEN+mNwJsgae12g+XBhCVr0XN84eUQY4tse71+
+	 gbG9me4Bq9P4ieBC4KsDbkv+NNs+LkT4tWQ9cKt2BTK1FngDC+qNOiJTkhr6JoSik85Pd
+	 i1WWMpTCBD7pfeMT8+Y9HQy/iyZsVwBhf/OqhKFulhxv2Ih1ls8Zegvo7Skxpxo1MNi7r
+	 sruJXjWcquohedRRlEhFsz3Y+qKVKNr5iFGPhN2FdMuYNgqiHgTaS4Xr1OVC1EUrRGCKb
+	 e2J6W4XYWsKBFky/6D2luoRR7PgWBm1+2ySc8NcsZbTTjXb5VoY5xK/t+AQCyMePraA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DkVYuqdB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRrress3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DACC606A322;
-	Fri,  4 Dec 2026 12:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D00F606A322;
+	Fri,  4 Dec 2026 12:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DkVYuqdB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DEA91F000C2;
-	Fri,  4 Dec 2026 12:49:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRrress3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB4551F000CE;
+	Fri,  4 Dec 2026 12:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388562;
-	bh=u9zDHIiC1ScEUDNcmXISiA0F8yo7KR5CcyUP14jsrws=;
+	s=korg; t=1796388564;
+	bh=EXfNN1DlYfYJfq33A/Zxt5sg5hBVLWU9colySmcw21A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DkVYuqdBTPiMJxj0TXNvINwtrzJ7sFU3winqxl9SxwkNc7wOMyPLLvpHzf81w4usf
-	 XONo9UUpfrwxcmMMz27GwGj+jeNkq/1G6C0zK9roVwsfldYLhjGz63IEIjdS4Fu0xt
-	 r3aaxmMs/QH9gtpRYNnzAtX5q/leA4j51d9+5wPI=
+	b=zRrress3YExLiql/cyDSSlBtsGdSk6z+tvElD5ZUx1Wj1rTcPyoQ8ojgPXTTXROT+
+	 o53nortgIuZiYGRSrsSddp/3UYhrYCcK8sqADC2rI7fj6nrE8vC4D2/+TJCUe4QXbi
+	 cb3jTRkCo4PZXqdjQ93VLP2EuxnyK5/GsHGjGBzs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Zi Yan <ziy@nvidia.com>,
+	Josef Bacik <josef@toxicpanda.com>,
 	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0664/1059] mm/page_alloc: dont undo another isolation in alloc_contig_range
-Date: Fri,  4 Dec 2026 19:03:15 +0900
-Message-ID: <20261204100701.235217086@linuxfoundation.org>
+Subject: [PATCH 6.1 0665/1059] mm/page_alloc: remove the zone_spans_pfn() check from get_pfnblock_bitmap_bitidx()
+Date: Fri,  4 Dec 2026 19:03:16 +0900
+Message-ID: <20261204100701.258647424@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,71 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gregory Price (Meta) <gourry@gourry.net>
+From: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 
-[ Upstream commit 7d9c29ed8feec8bfbe5e5f673ba2b5926da11375 ]
+[ Upstream commit 2122887b04f3f2d76daa80055c2c273926032fa0 ]
 
-An alloc_contig_range() that overlaps a block going offline can leave
-the offline spinning until it gets a signal, holding the device hotplug
-lock.  When isolation fails, alloc_contig_frozen_range() undoes it over
-the whole range, clearing the offline's MIGRATE_ISOLATE too:
+Whenever the flags of a pageblock are read or written, a kernel with
+CONFIG_DEBUG_VM makes sure that the pfn lies within the zone of the page.
+Unlike bad_range(), that check reads zone->zone_start_pfn and
+zone->spanned_pages without zone->span_seqlock.
 
-  CPU 1 (offline_pages)               CPU 2 (alloc_contig_range)
-  start_isolate_page_range()
-    blocks are MIGRATE_ISOLATE
-                                      start_isolate_page_range()
-                                        -EBUSY on CPU 1's blocks
-                                      undo_isolate_page_range()
-                                        blocks are MIGRATE_MOVABLE
-  test_pages_isolated()
-    never succeeds again
+Memory hotplug changes the two fields one after the other. If the lower
+end of a zone moves, the zone seems to end before its last pages in
+between. A page of that part which is freed at that moment, on another
+CPU, ends in
 
-start_isolate_page_range() fails only on a block someone else isolated,
-after undoing its own, so this undo only ever clears another caller's.
-Return directly, as before alloc_contig_range() went pageblock granular.
+  page dumped because: VM_BUG_ON_PAGE(!zone_spans_pfn(page_zone(page), pfn))
+  kernel BUG at mm/page_alloc.c:372!
+   free_unref_folios+0x55e/0xed0
+   folios_put_refs+0x2b5/0x530
 
-With offline_pages() parked after isolating a DIMM block and a 1G
-hugetlb allocation made over it, the offline on base still loops 30s
-later in 4 of 4 runs:
+An attempt has been made [1] to fix this with the span seqlock check.
+But that can trigger all sorts of problems in restricted contexts, as
+noted by sashiko [2].
 
-  offline_pages+0x5b2/0x1570
-  memory_subsys_offline+0x17e/0x470
-  device_offline+0x250/0x340
-  state_store+0x88/0x110
+Since this is just a sanity debug check and anything with BUG_ON is
+frowned upon anyway, just remove it altogether.
 
-With this patch the allocation still fails, and the offline completes in
-3 of 3 runs.
-
-Fixes: b2c9e2fbba32 ("mm: make alloc_contig_range work at pageblock granularity")
+Reported-by: Josef Bacik <josef@toxicpanda.com>
+Closes: https://lore.kernel.org/all/20261027-pgalloc-ai-hotfixes-v1-9-9c7d1aca801e@kernel.org/ [1]
+Link: https://lore.kernel.org/all/sashiko-outbox-188081@kernel.org/ [2]
+Fixes: 86051ca5eaf5 ("mm: fix usemap initialization")
 Cc: stable@vger.kernel.org
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Link: https://patch.msgid.link/20261027042204.3741307-5-gourry@gourry.net
-Reviewed-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261103-pgalloc-ai-hotfixes-v2-5-e0d2890ab74f@kernel.org
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-[ sashal: Adapted the change to alloc_contig_range(), where start_isolate_page_range() takes migratetype, 0, and gfp_mask instead of mode. ]
+[ sashal: Adapted the zone_spans_pfn() check removal to its location in set_pfnblock_flags_mask(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ mm/page_alloc.c | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 44a22f7f213da..96dbf055ae99f 100644
+index 96dbf055ae99f..49dd1d679ccd6 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -9358,9 +9358,13 @@ int alloc_contig_range(unsigned long start, unsigned long end,
- 	 * put back to page allocator so that buddy can use them.
- 	 */
+@@ -623,8 +623,6 @@ void set_pfnblock_flags_mask(struct page *page, unsigned long flags,
+ 	word_bitidx = bitidx / BITS_PER_LONG;
+ 	bitidx &= (BITS_PER_LONG-1);
  
-+	/*
-+	 * On failure this has undone its own isolation, and any other
-+	 * isolated blocks in the range belong to someone else, e.g. offline.
-+	 */
- 	ret = start_isolate_page_range(start, end, migratetype, 0, gfp_mask);
- 	if (ret)
--		goto done;
-+		return ret;
- 
- 	drain_all_pages(cc.zone);
+-	VM_BUG_ON_PAGE(!zone_spans_pfn(page_zone(page), pfn), page);
+-
+ 	mask <<= bitidx;
+ 	flags <<= bitidx;
  
 -- 
 2.53.0
