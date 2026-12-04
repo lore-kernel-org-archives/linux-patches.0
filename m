@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388517;
-	b=idbzjPWYaaEqBeoL/xNmPlpvuik1VCkiSud76XfG99zgifN4lGTuGT4vd1WnWaYOGL7H
-	 A/qYc5ltdvwJbAddUlz1ZsQF6pCgUZohQSJli+AUh94ApGRmfNm0xw2TMYPCHQ/kR8Mo0
-	 +wvQhzz6N+Bra/B+3iIW9XN1s0abuZuLCxx2RP2rSm7aLEGhiCcshgoFTf3eYMZ5JkvX8
-	 5bTrv/adxHT+XP1a95qwzqOIDoeni1cl1svcuoF2pMRNUxFHBbSV5IEmhbeKKPIO3WxoS
-	 CTLqYe/+iCP2295wrLLB+t34bJ867CN7lvwtXF9IOwxx1qGYTY4zEU2p8VuhBdqm2QQ==
+	t=1796388519;
+	b=gJWi8/Gqrr7DOuMQZToZO8Mf622N/FotGsdU32rB8FIbJkdX52czkgIEXTDuux2rHlIM
+	 MPrzhnHOkHSeQEOMaw4+4FHpkgjlUWlxJF4vRjs8bqrz5tNvggrU1rVezv6rTTKnHaKNA
+	 waV6ftg6/FPYV8PVcY/JieHYhVJIhcWCVvglDgZFfE9/S147kRcdM45FMjBlxdq3xOHuD
+	 YuRY7MA4Z7ngXwS1aq5ysoMfrInUKaBsNEwBoFUIndzjyacDvTHvU9x+mU5SJPq8ZZOjK
+	 fQzR4yvmlxsgQ0YtARBc/tbo+VAYQiyWL7/btk+/m+vkX2lJP1P17P2/MaTFy/5FGUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KoWCOOdAmtDfKZRI4kZkkR4ysZNwUXrDgL4ii7h8pNw=;
-	b=B8c7ucSjioO6ZMTLauqNnuQxjCMSyT6XMxD+4T+blyOCsRkDwmEy4jhCSGdHelXcZ99n
-	 YpRLIBoVKVNM8Cjf/Fp3VCxVW3YoMAnOIiR+W2alY5chLvwlqvxwdCKSy9R2rbGiN1hCY
-	 2rthcU1ISsNvdnPQkJrklBpvATDMXg2U8Xxdwy2hs004HH5TGeOnKtDiRMnCXmPV05BVV
-	 aR1jfeNetg2vxVY4LlV2fK7nD3jEXG6CxYzMIsopP0Fqo2TlJCX7tbN3Ey19azLvz+1PP
-	 m9+Lywzf9ss7sUfdyhqFcJTvqXQ889k4i2x9Uc1leHx6xEClLdnOp1BJqVOGvEGd3Dg==
+	bh=9H9EzBYKlMvkgKiPkN3RJ1XCRX4Y8HwyJ5XuMkp02Mg=;
+	b=l9F5xMqRFND3/BpQn3rdxUa2yZfrjubVx2u7VkVqbHZ+/tNUGxw5nnZk76tO2GiicHPg
+	 S/K6x5qTMdxYeEOjS3zdynbSISDrYN36q79VZEaq457njQsQHfPdijunYd6edbU5iX3Bk
+	 usDJPHx+GwctjHDSYRkb0Oq01bI67Rt3XZIVKs4ma7KNYIs1dHgSDiTidBAFx4PwI0BE5
+	 tSa9EBKNIadAUuG8FrgR3mbYZ88lpkIYi8aj1gfFRfOhoFeirgy5uSxN5ocQ/YWlf+rft
+	 /oFLJ+BiyLwxbIN+JYUGGxBKpMIb1eaxzlZX5b3v1Bt73Fpw9jRmGoicTSnVoRUGvAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dWLPqrP6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kh5DPOsf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2FD606A337;
-	Fri,  4 Dec 2026 12:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68000606A682;
+	Fri,  4 Dec 2026 12:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dWLPqrP6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A47E1F00897;
-	Fri,  4 Dec 2026 12:48:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kh5DPOsf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18411F00897;
+	Fri,  4 Dec 2026 12:48:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388516;
-	bh=KoWCOOdAmtDfKZRI4kZkkR4ysZNwUXrDgL4ii7h8pNw=;
+	s=korg; t=1796388519;
+	bh=9H9EzBYKlMvkgKiPkN3RJ1XCRX4Y8HwyJ5XuMkp02Mg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dWLPqrP6KU1VNRJVSUicWUuUxynyfQFgTphG8TeQMavlswwveWIVIY5GLlGTfe5vM
-	 SKRiDl7W6fZKGAysGE1nIs7Dj26IqN/kkRgbwEDRYoS5ITfoVOIs5gnUvVVXcFHmJR
-	 DRiPvQQoDRB/61uyouUl8Xk/FQi/yvmG/hFd73XU=
+	b=kh5DPOsfIGmO8dJB0oZqOhz3Zrg6Xt4lFXEUzja2V5uzaBWVW7y5fcNOmuZ3VRpEU
+	 JK4NlWPcP7FvaaYIU3k0Pcvu20AZgBqzFbBdRIafJoy3wAxGFe2OnyD3YRIWwv/NEA
+	 ypy7JHO2ZGqDYpFE5jSWnjElwuV80K9lOlbOxLUA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>,
-	Michael Ellerman <mpe@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.1 0647/1059] powerpc/watchdog: disable watchdog when watchdog_thresh=0
-Date: Fri,  4 Dec 2026 19:02:58 +0900
-Message-ID: <20261204100700.825552345@linuxfoundation.org>
+	Sandipan Das <sandipan.das@amd.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>
+Subject: [PATCH 6.1 0648/1059] perf/x86/amd/uncore: Avoid PMU registration if counters are unavailable
+Date: Fri,  4 Dec 2026 19:02:59 +0900
+Message-ID: <20261204100700.850401537@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,90 +67,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+From: Sandipan Das <sandipan.das@amd.com>
 
-commit d513ec3c907b067d4a32b14ec6f73c3e041cb136 upstream.
+commit f997e208b6c96858a2f6c0855debfbdb9b52f131 upstream.
 
-On powerpc, trying to disable the hardlockup detector with:
+X86_FEATURE_PERFCTR_NB and X86_FEATURE_PERFCTR_LLC are derived from
+CPUID leaf 0x80000001 ECX bits 24 and 28 respectively and denote the
+availability of DF and L3 counters. When these bits are not set, the
+corresponding PMUs have no counters and hence, should not be registered.
 
- # echo 0 > /proc/sys/kernel/watchdog_thresh
-
-causes an immediate and endless hardlockup detection, eventually leading
-to an unusable system (splat example below). This happens because
-watchdog_calc_timeouts() sets wd_timer_period_ms, wd_panic_timeout_tb
-and wd_smp_panic_timeout_tb to zero, but start_watchdog() still starts
-the timer (with expiry=0) in this code path:
-
-proc_watchdog_thresh()
-  proc_watchdog_update()
-    __lockup_detector_reconfigure()
-      watchdog_hardlockup_start()
-        start_watchdog_on_cpu()
-          start_watchdog()
-            hrtimer_start() /* wd_timer_period_ms=0 */
-
-However, according to Documentation/admin-guide/sysctl/kernel.rst,
-setting watchdog_thresh=0 should disable both the soft and hard lockup
-detectors.
-
-This condition is already checked in __lockup_detector_reconfigure() for
-the soft lockup detector and the arch-independent hardlockup detector,
-what's missing is powerpc performing the same check in start_watchdog().
-
-[  278.110085] watchdog: CPU 0 detected hard LOCKUP on other CPUs 1
-[  278.110086] watchdog: CPU 1 became unstuck TB:33050716089564575
-[  278.110097] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Kdump: loaded Tainted: G            E       7.4.0-rc1 #1 PREEMPT(full)
-[  278.110103] watchdog: CPU 0 TB:33050716089564185, last SMP heartbeat TB:33050716089563885 (0ms ago)
-[  278.110109] Tainted: [E]=UNSIGNED_MODULE
-[  278.110126] Hardware name: IBM,8375-42A POWER9 (architected) 0x4e0202 0xf000005 of:IBM,FW940.00 (VL940_027) hv:phyp pSeries
-[  278.110136] NIP:  c0000000001bd518 LR: c0000000014dedf8 CTR: 0000000000000000
-[  278.110145] REGS: c000000004b17a80 TRAP: 0900   Tainted: G            E        (7.4.0-rc1)
-[  278.110155] MSR:  800000000280b033 <SF,VEC,VSX,EE,FP,ME,IR,DR,RI,LE>  CR: 22000224  XER: 20040004
-[  278.110189] CFAR: 0000000000000000 IRQMASK: 0
-GPR00: 0000000000000000 c000000004b17d20 c000000001c38100 0000000000000000
-GPR04: 000000000000ffff 0000000000000000 0000000000000000 0000000000000000
-GPR08: 0000000000000000 0000000000000080 0000000000000080 ffffffffffffffff
-GPR12: 0000000000000000 c000000017fff300 0000000000000000 000000002ef3d820
-GPR16: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
-GPR20: 0000000000000000 0000000000000000 0000000000000000 0000000000000001
-GPR24: 0000000000000001 00000040c0a6075e 0000000000000000 0000000000000001
-GPR28: c0000001fdb5b140 0000000000000001 c000000002291968 c000000002291970
-[  278.110306] NIP [c0000000001bd518] plpar_hcall_norets_notrace+0x18/0x2c
-[  278.110319] LR [c0000000014dedf8] check_and_cede_processor+0x48/0x60
-[  278.110333] Call Trace:
-[  278.110338] [c000000004b17d20] [c000000004b17dd0] 0xc000000004b17dd0 (unreliable)
-[  278.110354] [c000000004b17d80] [c0000000014df020] shared_cede_loop+0x70/0x170
-[  278.110367] [c000000004b17dc0] [c0000000014de460] cpuidle_enter_state+0x2f0/0x748
-[  278.110381] [c000000004b17e70] [c000000000fe43b8] cpuidle_enter+0x48/0x70
-[  278.110397] [c000000004b17eb0] [c0000000002cdcf8] call_cpuidle+0x48/0x90
-[  278.110409] [c000000004b17ed0] [c0000000002d6300] cpuidle_idle_call+0x160/0x2d0
-[  278.110422] [c000000004b17f20] [c0000000002d6578] do_idle+0x108/0x1f0
-[  278.110434] [c000000004b17f60] [c0000000002d6938] cpu_startup_entry+0x48/0x50
-[  278.110446] [c000000004b17f90] [c0000000000615c0] start_secondary+0x290/0x2a0
-[  278.110459] [c000000004b17fe0] [c00000000000e258] start_secondary_prolog+0x10/0x14
-
-Fixes: 2104180a5369 ("powerpc/64s: implement arch-specific hardlockup watchdog")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
-Reviewed-by: Michael Ellerman <mpe@kernel.org>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261104034018.2676750-1-luiz.capitulino@linux.dev
+Fixes: 07888daa056e ("perf/x86/amd/uncore: Move discovery and registration")
+Signed-off-by: Sandipan Das <sandipan.das@amd.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://lkml.kernel.org/r/20240626074404.1044230-1-sandipan.das@amd.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/kernel/watchdog.c |    3 +++
- 1 file changed, 3 insertions(+)
+ arch/x86/events/amd/uncore.c |   22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
---- a/arch/powerpc/kernel/watchdog.c
-+++ b/arch/powerpc/kernel/watchdog.c
-@@ -482,6 +482,9 @@ static void start_watchdog(void *arg)
- 	if (!(watchdog_enabled & NMI_WATCHDOG_ENABLED))
- 		return;
+--- a/arch/x86/events/amd/uncore.c
++++ b/arch/x86/events/amd/uncore.c
+@@ -634,17 +634,20 @@ int amd_uncore_df_ctx_init(struct amd_un
+ {
+ 	struct attribute **df_attr = amd_uncore_df_format_attr;
+ 	struct amd_uncore_pmu *pmu;
++	int num_counters;
  
-+	if (!watchdog_thresh)
-+		return;
+ 	/* Run just once */
+ 	if (uncore->init_done)
+ 		return amd_uncore_ctx_init(uncore, cpu);
+ 
++	num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
++	if (!num_counters)
++		goto done;
 +
- 	if (!cpumask_test_cpu(cpu, &watchdog_cpumask))
- 		return;
+ 	/* No grouping, single instance for a system */
+ 	uncore->pmus = kzalloc(sizeof(*uncore->pmus), GFP_KERNEL);
+-	if (!uncore->pmus) {
+-		uncore->num_pmus = 0;
++	if (!uncore->pmus)
+ 		goto done;
+-	}
+ 
+ 	/*
+ 	 * For Family 17h and above, the Northbridge counters are repurposed
+@@ -654,7 +657,7 @@ int amd_uncore_df_ctx_init(struct amd_un
+ 	pmu = &uncore->pmus[0];
+ 	strscpy(pmu->name, boot_cpu_data.x86 >= 0x17 ? "amd_df" : "amd_nb",
+ 		sizeof(pmu->name));
+-	pmu->num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
++	pmu->num_counters = num_counters;
+ 	pmu->msr_base = MSR_F15H_NB_PERF_CTL;
+ 	pmu->rdpmc_base = RDPMC_BASE_NB;
+ 
+@@ -763,17 +766,20 @@ int amd_uncore_l3_ctx_init(struct amd_un
+ {
+ 	struct attribute **l3_attr = amd_uncore_l3_format_attr;
+ 	struct amd_uncore_pmu *pmu;
++	int num_counters;
+ 
+ 	/* Run just once */
+ 	if (uncore->init_done)
+ 		return amd_uncore_ctx_init(uncore, cpu);
+ 
++	num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
++	if (!num_counters)
++		goto done;
++
+ 	/* No grouping, single instance for a system */
+ 	uncore->pmus = kzalloc(sizeof(*uncore->pmus), GFP_KERNEL);
+-	if (!uncore->pmus) {
+-		uncore->num_pmus = 0;
++	if (!uncore->pmus)
+ 		goto done;
+-	}
+ 
+ 	/*
+ 	 * For Family 17h and above, L3 cache counters are available instead
+@@ -783,7 +789,7 @@ int amd_uncore_l3_ctx_init(struct amd_un
+ 	pmu = &uncore->pmus[0];
+ 	strscpy(pmu->name, boot_cpu_data.x86 >= 0x17 ? "amd_l3" : "amd_l2",
+ 		sizeof(pmu->name));
+-	pmu->num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
++	pmu->num_counters = num_counters;
+ 	pmu->msr_base = MSR_F16H_L2I_PERF_CTL;
+ 	pmu->rdpmc_base = RDPMC_BASE_LLC;
  
 
 
