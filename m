@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379643;
-	b=Ix1prnOtVFKibAyoZ/oQ91soKIFeTUzrtg8J7ICKzT7GLzEvWEqJVv4feYSOjDAkpMDM
-	 8NjKY5dTBQOW6Xv4iTGrHhUqej9QuWMD8QREUzoR8edeyt47+lTYq8POk7xs4L96tYRJ/
-	 Uh3KrI/Uoinp+wZb9vHf4ihC/alTLB5lEn95YuxQMvBv9J6ka6WH/f1ndZSknt7GNQvKY
-	 xu9JOBcaa0WDrdIo79OyC6Ry5Jn69Rl47yaig0JUh06rUd599m8h55Q4IAyph0rDzs2Fq
-	 N35GcnKLy4bgehLD8OoqSb4OPfeZ9+igSisIcC7+7VVEp2a79gTzHrdEtH0fwmwliSQ==
+	t=1796379645;
+	b=QTMEXiK46sOmiL79J4TMv9iW6kYfwl6eNa/ybea7xXINTp+epz6WNMYkz20nwwVWpUva
+	 QcMx8SGfXL9X/sUgnxobMR3E+5DQdgmts3PJC5rCeJBe4AONb8QnYCJM8q1Mov1Wb36uB
+	 KM2YIg2m1agkT1YahvDS7zmufUdDNDtrMAPJjhgpQg8uMIBXq9hFxGA7hOroBc3C22dzj
+	 6IPqWhNwNROT/Zg5deAxyxWXrWlELVKLM5PrVZyYpHRVVdGBMl/w/LKMEYtLGSQINlKxl
+	 L7tqw4iBJ0OfJ33xXjFJC/YCmvMpg1vy2ZyxHy+/+TdaC2/3Dx7AVpwe50D29fkPW6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379645;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TqqCegXrOIFLSrvvNCPVGFjBCnoPIlBjs3lzwJCCGpY=;
-	b=qldc0KPnbs7k8X0WC6lBwY0zwIc7lTqeVvUR5um21zBaxzEemy/ykqKj+mKav8L3YEPb
-	 fzejLxW/D5OOgSMUx6mCmMa5C6ewSYdWT0KYsxOP3PFt1DYva5vgWU47BWUbpMtXqASrc
-	 9N4VJ/svdP2DBzOsT4QYiM9stspOPaw3efYrhEPAJ6dg1x3exnD5eL1Slc4QfweMbzFKT
-	 4EID8D9D07mKRandp8k10B/Ta8d/Rq/BaYLqGCtmEER18vgRUlYIY8EvKfWaRlMTb4nk/
-	 TxSQ3ExO0P304q4aP271Fag2Zq8oG1Vq7x4YjxgXgkjoSGPlu4D+rkbBgX8WBOXuCcw==
+	bh=bxr5X8scq8CsRa5zukwNiVQ07CYt3YDMT0I5vieqRp8=;
+	b=eDsS1dMvc+5oCj8ThT+EF+tMEnJSRuwgF6viT9R/DtbQ9+2SBcdWpBzXohPr7kq3fZTs
+	 Uuh5LVcviOvfNIOmmrG+WjYpeZM2VSKhdIou9ROaS4ya/Meu/pbAxxhDobOHwpBrXykDu
+	 wp6Ug0wYA6+NYC51HjhMzJDEXhtEyaYxmO83A4p1mmE9yh5Dxk+WYhJyyT3znuXCUJBFY
+	 NUexLdkHCfUJ01MZT8hUIs7jX7I5rrmNrifKYIcti1q2y8NR8SodQmjXaV74HEWIbVjEp
+	 hdmJNjRuUQ4xo4Y5yLyz9fLlAI8ucxwh+pQTBf9R5Ghtl4CoPXrF4cTZEEku+iSHJ5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ADvha31Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JXxUuYSS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4FB606A322;
-	Fri,  4 Dec 2026 10:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D2B606A322;
+	Fri,  4 Dec 2026 10:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ADvha31Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A3B1F000CE;
-	Fri,  4 Dec 2026 10:20:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JXxUuYSS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6FF1F000C2;
+	Fri,  4 Dec 2026 10:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379643;
-	bh=TqqCegXrOIFLSrvvNCPVGFjBCnoPIlBjs3lzwJCCGpY=;
+	s=korg; t=1796379645;
+	bh=bxr5X8scq8CsRa5zukwNiVQ07CYt3YDMT0I5vieqRp8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ADvha31ZEUAteJE2Krwxaczbjm6AXGQFubN0bkhx2WlH45KXCEjhmcIxHqyyh4KQ+
-	 E9iK8vXHD7UaU6lZhQmBiXFAbHdxF+ApFBMuNihuUrA+79AUN0hESRwDNcyOBuxFjQ
-	 EQEDJm3U7TTqdMKujBC/4NY0WY5SpIFZT7UFRDU0=
+	b=JXxUuYSSnw2gNANYoONXA0t4itkxnZgGRqi+m+gCQrHzfLlsWTXurSKWA1RjYfYfT
+	 coV4hgAdVXUq+/FzRl86pOFyNz7g2zYSddWyVCpZJs+7c5FBPCn4oe/5ID7C09P9is
+	 l69fnhhcjiepl7JI7wFwpKHMNoAWqFqBM4W1OoL0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Guillaume Nault <gnault@redhat.com>,
+	Florian Westphal <fw@strlen.de>,
+	David Ahern <dsahern@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0051/1059] bpf: Dont leave a stale MAC header in bpf_lwt_push_ip_encap()
-Date: Fri,  4 Dec 2026 18:53:02 +0900
-Message-ID: <20261204100645.392052182@linuxfoundation.org>
+Subject: [PATCH 6.1 0052/1059] ipv4: Unmask upper DSCP bits in input route lookup
+Date: Fri,  4 Dec 2026 18:53:03 +0900
+Message-ID: <20261204100645.418571529@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,58 +71,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Ido Schimmel <idosch@nvidia.com>
 
-[ Upstream commit 701ffd202b9e32942c8cfc065c9fe76ceaccc302 ]
+[ Upstream commit df9131c7fafdc0d4c85686f5c7711a4dd4f3ae60 ]
 
-With BPF_LWT_ENCAP_IP, bpf_lwt_push_encap() pushes a new IP header. The new
-header overwrites the MAC header of a received skb. But skb->mac_header
-continues to point to the same bytes. Code that reads the MAC header after
-the push, for example netfilter, gets bytes of the new header.
+Unmask the upper DSCP bits in input route lookup so that in the future
+the lookup could be performed according to the full DSCP value.
 
-  before the push                        | MAC header  | old IP | payload
-                                         ^ mac_header  ^ network_header
-  today                            | new header        | old IP | payload
-                    network_header ^     ^ mac_header
-  this patch, lwt_in | MAC header  | new header        | old IP | payload
-                     ^ mac_header  ^ network_header
-  this patch, lwt_xmit             | new header        | old IP | payload
-                    network_header ^     mac_header is not set
+No functional changes intended since the upper DSCP bits are masked when
+comparing against the TOS selectors in FIB rules and routes.
 
-For lwt_in, move the MAC header in front of the new header before the
-memcpy(), as __seg6_do_srh_encap() does. skb_cow_head() already reserves
-len + skb->mac_len bytes.
-
-For lwt_xmit, the output path makes a new MAC header. Thus mark
-skb->mac_header as not set. This is the state of a locally generated skb.
-
-Fixes: 52f278774e79 ("bpf: implement BPF_LWT_ENCAP_IP mode in bpf_lwt_push_encap")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-22-alexei.starovoitov@gmail.com
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Reviewed-by: Guillaume Nault <gnault@redhat.com>
+Acked-by: Florian Westphal <fw@strlen.de>
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Link: https://patch.msgid.link/20240821125251.1571445-9-idosch@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: b3ad42f61832 ("bpf: Reset skb->cb after an lwt prog pushes an IP header")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/lwt_bpf.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/ipv4/route.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index 8c83b34ed58af..87a892c1a587b 100644
---- a/net/core/lwt_bpf.c
-+++ b/net/core/lwt_bpf.c
-@@ -640,6 +640,14 @@ int bpf_lwt_push_ip_encap(struct sk_buff *skb, void *hdr, u32 len, bool ingress)
- 	if (ingress)
- 		skb_postpush_rcsum(skb, iph, len);
- 	skb_reset_network_header(skb);
-+	/*
-+	 * The new header goes over the MAC header. On ingress move it first.
-+	 * On egress the packet gets a new one, so forget the old one.
-+	 */
-+	if (ingress)
-+		skb_mac_header_rebuild(skb);
-+	else
-+		skb_unset_mac_header(skb);
- 	if (is_udp_tunnel) {
- 		size_t iph_sz = ipv4 ? iph->ihl * 4 : sizeof(struct ipv6hdr);
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index bd8ea5b8fa583..0ba1313651503 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -2553,7 +2553,7 @@ int ip_route_input_noref(struct sk_buff *skb, __be32 daddr, __be32 saddr,
+ 	struct fib_result res;
+ 	int err;
  
+-	tos &= IPTOS_RT_MASK;
++	tos &= INET_DSCP_MASK;
+ 	rcu_read_lock();
+ 	err = ip_route_input_rcu(skb, daddr, saddr, tos, dev, &res);
+ 	rcu_read_unlock();
 -- 
 2.53.0
 
