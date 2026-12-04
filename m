@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384958;
-	b=y+ngCUhiB53biHH/2uqpetGKghpagzUyBU45Qms2CRh5KwlCZX2UKpPiOD5DYexdPbv1
-	 jwi5wmlCwOMRaPGI7cvhIoSRP4YNBCJzAGlRagofVM31RLZ8eNratHR8KZaseR2pu50Tt
-	 OuDq/GM5LG77sSchwfZD2z3FGj0QTxF/i1ZDNLCkt1KQ/1mG6+e+LLKMT5LucGsNkYbZQ
-	 eFQGEOzMyne7hl2fIPOherXWshXxyWMSuEnbqzkL6iQC7j2zC4TFFnu4UfHAzFh6b5l92
-	 OIU+ok1urS9WoUOG1mVRLzDiHS0FH+oK5AjuI9c7Jg3mH+Tm3huq945ozN2HFNDXHrA==
+	t=1796384961;
+	b=fTw/fbpkQ8w0tjmEHHS/mqZpBvomVK9ZWUXOLLWBwYigmVnx8CCVsOJzEXmwZQb1haHS
+	 fEfIaSr2dL0GRR2zsSvUlmb0PFILEiygk7rfkIqkk3B5p0W5BN9eXSPFI6Opeg1NjsycW
+	 NLKW5vQL1RbeOrKQzr7Y4jBASH0gdwpnvWvCs2HBu2YFjFVvwKK1tXkEfr9h979sBHp9/
+	 vlbgU7g8HR/Wlz+L4wc3MNZPhuVfezPpBkSZ0dobRFg2KBB2GNv94UxPqeKpNzdr630YL
+	 D0ELG3sY6nagWzHPQECG5V2tuiV2Y/9X9S7jL5oEpDiJI693x7i2Gcmls/ZcbaFuzZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JVm+97C7WbianGaNvGIRCsbhlV5xGIdzdI4sABmKIjI=;
-	b=0Ozy9gVCaBF0TOkB2jgns2TQnqVM3YGcx2dH8bvY2IZ/Iq7lFKHBnRU3D4esUwenbnna
-	 XBxjKaHTctpV54bRtALx/2tEPyqL23xUNSkc58ml5erc73O+v5mQjNXxij/NX1A5mUyHB
-	 4JjxLjMH9iXh9peqPH7meeIDQLVJJKHSp1fPKmZNMly8ti4eBcbquBdOeEKhCkBsdFF1e
-	 zoKgjlSEnmFxIdFhRC24fF6OGxM+fdvjYvy9KmaJ/U4pe9yl0YY15pm+rURUEUIYnfJYM
-	 BefUi2QnC22UTJQIsen48yzFaHiavCJ2YLYtGbpkFVwWjauzBXLcWyQqnhFqpj6U+jw==
+	bh=uGse3nD/ebAPEpGQDIb94ybQMrpCBMOs4UJHLrgiOPs=;
+	b=EpsA9/11FIQi/oUMcuYKC9J1CNZVy0Q/+JqlZZN9qNZCKpGQjnqjoS9Fp385n1aYdUIi
+	 /pxhhHAkd62MgbFOGdJYUGPI6YduDJ7RIh2K1AdnNNWThJJZmihNm/drfC0QUWN40yjgZ
+	 oIvKYEwefG9c+O3B7t1zFZ+L+bZ+bUDguLmXLdanZgY8iQ6IIPHLmJ7wqZZJdOsLYyqlS
+	 qPQC4FVTxKxSgSWSp3W6OYiwI3onsZlvtCeBlVkGwp019AEJqm5MV1pN0vusFz/cVLSJ6
+	 t9lDBy3C3B6PJFHldTv8MszkUeJsNCC1HXAPIX/DSrNJE3jxZeoSofcn3WQ0EQxVAtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F71Z6vYr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xrvu8QLu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FFC606A339;
-	Fri,  4 Dec 2026 11:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162A2606A32C;
+	Fri,  4 Dec 2026 11:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F71Z6vYr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4B21F00A14;
-	Fri,  4 Dec 2026 11:49:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xrvu8QLu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79CE21F00A18;
+	Fri,  4 Dec 2026 11:49:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384958;
-	bh=JVm+97C7WbianGaNvGIRCsbhlV5xGIdzdI4sABmKIjI=;
+	s=korg; t=1796384960;
+	bh=uGse3nD/ebAPEpGQDIb94ybQMrpCBMOs4UJHLrgiOPs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F71Z6vYrqw2A0JNeNjLCP7BYVwPJR95lo10IPSH6K/i1CAK4yPAKX084VqG2HhjPq
-	 Od3/LGulO2+wbz8fGi4q+oWGSRL339FPM57pkpfjEqoiKjw9aD7hkkC+5+DZiEH5Ev
-	 ysRpAVGFbtkPAwVdrfbUk1hwkTvBml/mvuS3XjGM=
+	b=Xrvu8QLuBlTBhKUqJgzXWJNVdK0riM+MURVbXoeFHjT1b3Q9u/xGDPsBaWJTmGYcU
+	 3FJrBig8vWeNp7jfgJYiCZCnq2QMm8ckr3BEOf4MuPAfdhCU3ra/aB30IA8tCOqfCp
+	 XXO3ED516BhQC5e2sFYcK95Y/nxTJnluMuLVHtDU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Niklas Cassel <cassel@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	syzbot+50f9bc7ab8eb224b7629@syzkaller.appspotmail.com,
+	Zizhi Wo <wozizhi@huawei.com>,
+	Yu Kuai <yukuai@fygo.io>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0362/1167] scsi: scsi_debug: Avoid 32-bit overflow in WRITE SCATTERED offsets
-Date: Fri,  4 Dec 2026 18:56:29 +0900
-Message-ID: <20261204100711.411358520@linuxfoundation.org>
+Subject: [PATCH 6.6 0327/1167] md/raid5: reject a per-device size smaller than one chunk
+Date: Fri,  4 Dec 2026 18:55:54 +0900
+Message-ID: <20261204100710.522498978@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,86 +69,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Zizhi Wo <wozizhi@huawei.com>
 
-[ Upstream commit 92feb036a2d33c7b78b8daa2384f5c70d6679a91 ]
+[ Upstream commit 370ca0760b18c64592a258bcb057ff0a2531aabf ]
 
-resp_write_scat() computes the length of an LBA range in bytes as a 32-bit
-product, num_by = num * lb_size, and adds it to sg_off, the 32-bit offset
-of the next range in the data-out buffer. The product wraps for a range of
-4 GiB or more, which check_device_access_params() allows once the store is
-that large, and sg_off wraps once the ranges add up to 4 GiB, which neither
-their number nor their overlap prevents.  The ranges that follow are then
-written from the wrong offset in the buffer.
+Both raid5_run() and raid5_resize() align the per-device size down to a
+whole multiple of the chunk size:
 
-Make num_by and sg_off 64-bit, and pass do_device_access() sg_off capped at
-the length of the buffer. An offset at the end of the buffer copies
-nothing, and sg_copy_buffer(), which takes it as an off_t, is never given
-one larger than the buffer that it copies.
+	mddev->dev_sectors &= ~(chunk_sectors - 1);
 
-Assisted-by: LLM
-Fixes: 481b5e5c7949 ("scsi: scsi_debug: add resp_write_scat function")
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://patch.msgid.link/20260929082456.857423-21-cassel@kernel.org
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Kept this tree's existing log line and six-argument do_device_access() call, applying only the u64 types, %llu formats and the min_t() capped offset. ]
+Neither checks the result, so a size smaller than one chunk silently
+becomes zero.
+
+In raid5_run() that is harmless: the array size is derived from the same
+zero, so the disk just ends up with no capacity.
+
+In raid5_resize() it leaves the array inconsistent -- mddev->dev_sectors
+becomes zero, while mddev->array_sectors and the gendisk capacity keep the
+previous. A later raid4/raid5 -> raid0 takeover copies the zero into every
+rdev->sectors (raid0_takeover_raid45()), so create_strip_zones() builds a
+strip zone table whose zone_end is zero. Any read then passes
+bio_check_eod() against the stale capacity and hits the BUG() in
+find_zone():
+
+ kernel BUG at drivers/md/raid0.c:318!
+ Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+ Call Trace:
+   raid0_make_request
+   md_handle_request
+   submit_bio_noacct_nocheck
+   block_read_full_folio
+   read_part_sector
+   bdev_disk_changed
+   bdev_open
+
+Reject a size smaller than one chunk in both functions, so that a running
+raid4/raid5 array always has mddev->dev_sectors >= one chunk.
+
+The check is done where the value takes effect, not where it is assigned.
+mddev->dev_sectors is written from several places, and none of them can
+tell whether the value is usable: the chunk size may still change later.
+raid5_run() and raid5_resize() are where every input is final, so one check
+in each covers them all.
+
+Fixes: eea136d69f9f ("md: fix buglet in RAID5 -> RAID0 conversion.")
+Reported-by: syzbot+50f9bc7ab8eb224b7629@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=50f9bc7ab8eb224b7629
+Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+Link: https://patch.msgid.link/20260916095137.1157801-1-wozizhi@huaweicloud.com
+Signed-off-by: Yu Kuai <yukuai@fygo.io>
+[ sashal: Omitted the ret = -EINVAL; line before goto abort in raid5_run() because that function has no ret variable here, so it returns -EIO instead of -EINVAL. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/scsi_debug.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ drivers/md/raid5.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index f7a3c20a4acf7..7e4e119b67250 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -3721,7 +3721,8 @@ static int resp_write_scat(struct scsi_cmnd *scp,
- 	struct sdeb_store_info *sip = devip2sip(devip, true);
- 	u8 wrprotect;
- 	u16 lbdof, num_lrd, k;
--	u32 num, num_by, bt_len, lbdof_blen, sg_off, cum_lb;
-+	u32 num, bt_len, lbdof_blen, cum_lb;
-+	u64 num_by, sg_off;
- 	u32 lb_size = sdebug_sector_size;
- 	u32 ei_lba;
- 	u64 lba;
-@@ -3795,14 +3796,14 @@ static int resp_write_scat(struct scsi_cmnd *scp,
- 		num = get_unaligned_be32(up + 8);
- 		if (sdebug_verbose)
- 			sdev_printk(KERN_INFO, scp->device,
--				"%s: %s: k=%d  LBA=0x%llx num=%u  sg_off=%u\n",
-+				"%s: %s: k=%d  LBA=0x%llx num=%u  sg_off=%llu\n",
- 				my_name, __func__, k, lba, num, sg_off);
- 		if (num == 0)
- 			continue;
- 		ret = check_device_access_params(scp, lba, num, true);
- 		if (ret)
- 			goto err_out_unlock;
--		num_by = num * lb_size;
-+		num_by = (u64)num * lb_size;
- 		ei_lba = is_16 ? 0 : get_unaligned_be32(up + 12);
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 9bfd9cdc363a9..f8fb315fcd033 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -8084,6 +8084,11 @@ static int raid5_run(struct mddev *mddev)
  
- 		if ((cum_lb + num) > bt_len) {
-@@ -3829,7 +3830,9 @@ static int resp_write_scat(struct scsi_cmnd *scp,
- 			}
- 		}
+ 	/* device size must be a multiple of chunk size */
+ 	mddev->dev_sectors &= ~((sector_t)mddev->chunk_sectors - 1);
++	if (!mddev->dev_sectors) {
++		pr_warn("md/raid:%s: device size is smaller than one chunk\n",
++			mdname(mddev));
++		goto abort;
++	}
+ 	mddev->resync_max_sectors = mddev->dev_sectors;
  
--		ret = do_device_access(sip, scp, sg_off, lba, num, true);
-+		ret = do_device_access(sip, scp,
-+				       min_t(u64, sg_off, scsi_bufflen(scp)),
-+				       lba, num, true);
- 		/* If ZBC zone then bump its write pointer */
- 		if (sdebug_dev_is_zoned(devip))
- 			zbc_inc_wp(devip, lba, num);
-@@ -3840,7 +3843,7 @@ static int resp_write_scat(struct scsi_cmnd *scp,
- 			goto err_out_unlock;
- 		} else if (unlikely(sdebug_verbose && (ret < num_by)))
- 			sdev_printk(KERN_INFO, scp->device,
--			    "%s: write: cdb indicated=%u, IO sent=%d bytes\n",
-+			    "%s: write: cdb indicated=%llu, IO sent=%d bytes\n",
- 			    my_name, num_by, ret);
- 
- 		if (unlikely((sdebug_opts & SDEBUG_OPT_RECOV_DIF_DIX) &&
+ 	if (mddev->degraded > dirty_parity_disks &&
+@@ -8490,6 +8495,8 @@ static int raid5_resize(struct mddev *mddev, sector_t sectors)
+ 	if (raid5_has_log(conf) || raid5_has_ppl(conf))
+ 		return -EINVAL;
+ 	sectors &= ~((sector_t)conf->chunk_sectors - 1);
++	if (!sectors)
++		return -EINVAL;
+ 	newsize = raid5_size(mddev, sectors, mddev->raid_disks);
+ 	if (mddev->external_size &&
+ 	    mddev->array_sectors > newsize)
 -- 
 2.53.0
 
