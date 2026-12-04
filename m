@@ -1,58 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385950;
-	b=Sul9UxBa14wGOmE6t4fgHSBzdNmfjc0Fhrl83oV8m2/GljE+qkV9Ec0Qnla3SRu6psg2
-	 p64HvcBxWgP0vKm7arwAxETHu7eyzLlSWAha8gZzFELDOtkOjEfFXnjl3BCRNkXdtfkM1
-	 oLuaeMndfuFMDAwRrgfGAVl4z6rI1FG/XYpcvggnvirSWwXtAdpBiPfbCr+Mm5ZdGY7ZG
-	 l05OG5fU+TNpMu5mHrXAq3fptz9SQ61psyXBdFiQhJFqtGCqmv1AX2vJCthmEqYXwITjG
-	 XfxR8nTbxv6nAiNJZRbdADf6vwaoKLn3ygIOaGbExQJ/dIy46p8zAmUI46unmjWFNdw==
+	t=1796385952;
+	b=rAlhRMyh/VswyJ4hx2FxmEmxVqV3Zi1j8XENJz3nZvst3SybeXdud1c2a0DX6naeZEmU
+	 BrXuxs3fxtS8j/Vi/Faa5njqXam5YhnQUVA1ErTnZw2S77YPfeZEzsu1EJBGG7xxhaTMY
+	 IP1IhRdlrBZuqpr/MLAGDzXaYjsQNu40TsHZFoBRa1xk/TJeAnuKTK0RaWVW663MrAhmJ
+	 93buuGCT1+KVvLa42zp5ofnQwIKmatU/mVnBfc8Q6n/MNdHH7q0yuDuUcFImWlOV4mSeD
+	 HJF5ULRTIrBblUgjjsXHZpPfVr2ds6gSRXXWrDCxoagQUuRvDxHET9PepvFWAktQWbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385952;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=01YnSajmHR1UOSY/oYtOvwgws/9XxboE7y7QuF75or0=;
-	b=4okK1hFVfTJGirk+Huw0EohVLCtbJ6wMal5VgUF7jTWjn7OZE3vPvFLxthRr/yzml8kb
-	 f/dCQ+4qVHyz+/2hRgBEzedDQii2hGhnZpqxXEXW0T/sGAGMSXiJ4lkM3yqmO0QOCKXQU
-	 Lgdj/uHrkCL3Pyz1ohaoqEuVvDvcQiQLl1eue2GiaXgj1Vj+pyWME7tpy8iLOzkMrwBtd
-	 e2QUzue1EiTAfNyC4mUMLUUar7XMVpKkmOqwh1v9Jpu5q5V8M3nzphlKHH3EtLGGAsYNa
-	 YzhvYr6C91NLtVq1LPV5EydOb032/E61fnCW9L/KpGHlBEcCB9WZLZPn/mi8tW9QRHw==
+	bh=NepGOo7NMnSG1HE6vf+t60ohIZ9Ido3P1OT1EZTzPW0=;
+	b=nDBiYAIjVtz/EIwAdLc/i6S43sMVd/ohamv9QJMHVLjN4VdYHPl8VL7/Ix8JYLczXVyE
+	 qSBDWAo9cggiRApOXjAtlT+VDmDdNRTpJgTjjkFZp9yLcljOcLKLoF5At7gc8RGYwXQyB
+	 ut4Q8yA68NR5AJna7+5jkWLJjFdhXWNLYqKD9k0b0yCta/bfUue3Lzr315uB2BlJh5u44
+	 O5m1OYDA8cC8XcWDj+jlBtmxLLW6Raso/VmkVXKSqz/jlnlIekwOdyDYCxeFzc1SpcTIS
+	 ZAhTS6JwfF+PBWZEYPuVG9DiawjowN/XH/fS8eG+hGzH83qtZE/A6gMIjHL/epRiRxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLiyB7FF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oUdCzNEG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D269606A32C;
-	Fri,  4 Dec 2026 12:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7865606A32C;
+	Fri,  4 Dec 2026 12:05:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLiyB7FF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2C7B1F000CE;
-	Fri,  4 Dec 2026 12:05:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oUdCzNEG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4681F000C2;
+	Fri,  4 Dec 2026 12:05:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385950;
-	bh=01YnSajmHR1UOSY/oYtOvwgws/9XxboE7y7QuF75or0=;
+	s=korg; t=1796385952;
+	bh=NepGOo7NMnSG1HE6vf+t60ohIZ9Ido3P1OT1EZTzPW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jLiyB7FFnTuBWOWv3pKJbE9CFmG9uILjkpzXAOlUojP+CJeHZJdiBigluNzPHZrhj
-	 f9prIOFCrjthExHBXtS7qhmBEVmVkPWZ1QgUETffL9mHeOXRFN76BtfhnIFa2R1hzT
-	 WeTOGM45Ifrp4kMPr/PNrIsegK3xEjcY0oNIdcSk=
+	b=oUdCzNEGD+pEp5ol9EyI/+2bT2TxDDbC7zTt1BIaVQ01UC863RkvmicM2suSl25Di
+	 XLw4SJDzgj3rryxzkxFQSelCH+7D6N18ruI75An0HS8CM16kHvRYxz/hfbsxo69Opz
+	 Vr4Bn9HiOOl6jT2sqIuHGHwwa5wEBqQehUtx/B3U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Franz Schnyder <franz.schnyder@toradex.com>,
-	Marco Felsch <m.felsch@pengutronix.de>,
-	Ming Qian <ming.qian@oss.nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	stable@kernel.org,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	stable <stable@kernel.org>,
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Ian Abbott <abbotti@mev.co.uk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0759/1167] media: verisilicon: Fix kernel panic due to __initconst misuse
-Date: Fri,  4 Dec 2026 19:03:06 +0900
-Message-ID: <20261204100721.847353861@linuxfoundation.org>
+Subject: [PATCH 6.6 0760/1167] comedi: comedi_bond: Fix leak of opened device references
+Date: Fri,  4 Dec 2026 19:03:07 +0900
+Message-ID: <20261204100721.874410335@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -74,63 +69,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ming Qian <ming.qian@oss.nxp.com>
+From: Ian Abbott <abbotti@mev.co.uk>
 
-[ Upstream commit e8d97c270cb46a2a88739019d0f8547adc7d97da ]
+commit fa0858523f07f8dd71d89b221f4422c3b8096d90 upstream.
 
-Fix a kernel panic when probing the driver as a module:
+bonding_attach() calls do_dev_config() to open other comedi devices
+specified by the user and tries to make use of them as part of the
+'bonding' device.  If it successfully opens the other device but cannot
+use it (either because it does not any subdevices of a type the
+'bonding' device can use, or because of some error that occurs while
+dealing with its subdevices) then it is left in the open state and the
+fact that it is open does not get recorded by the 'bonding' device, so
+the reference to the opened device gets lost.  Fix it by closing the
+opened device if it could not be bound to the 'bonding' device.
 
-  Unable to handle kernel paging request at virtual address
-  ffffd9c18eb05000
-  of_find_matching_node_and_match+0x5c/0x1a0
-  hantro_probe+0x2f4/0x7d0 [hantro_vpu]
+To match previous behavior, if the opened device is unsuitable then
+ignore it (after closing it).  The opened devices recorded by the
+'bonding' device will eventually get closed by bonding_detach() even if
+bonding_attach() returns an error.
 
-The imx8mq_vpu_shared_resources array is referenced by variant
-structures through their shared_devices field. When built as a
-module, __initconst causes this data to be freed after module
-init, but it's later accessed during probe, causing a page fault.
-
-The imx8mq_vpu_shared_resources is referenced from non-init code,
-so keeping __initconst or __initconst_or_module here is wrong.
-
-Drop the __initconst annotation and let it live in the normal .rodata
-section.
-
-A bug of __initconst called from regular non-init probe code
-leading to bugs during probe deferrals or during unbind-bind cycles.
-
-Reported-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Closes: https://lore.kernel.org/all/68ef934f-baa0-4bf6-93d8-834bbc441e66@kernel.org/
-Reported-by: Franz Schnyder <franz.schnyder@toradex.com>
-Closes: https://lore.kernel.org/all/n3qmcb62tepxltoskpf7ws6yiirc2so62ia23b42rj3wlmpl67@rvkbuirx7kkp/
-Fixes: e0203ddf9af7 ("media: verisilicon: Avoid G2 bus error while decoding H.264 and HEVC")
-Suggested-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Suggested-by: Marco Felsch <m.felsch@pengutronix.de>
-Reviewed-by: Marco Felsch <m.felsch@pengutronix.de>
-Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: stable@kernel.org
-Signed-off-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Fixes: 3cf840f65ad5 ("Staging: comedi: add comedi_bond driver")
+Cc: stable <stable@kernel.org>
+Reported-by: Wentao Liang <vulab@iscas.ac.cn>
+Link: https://lore.kernel.org/lkml/20261103063301.1025860-1-vulab@iscas.ac.cn
+Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
+Link: https://patch.msgid.link/20261103173610.89687-1-abbotti@mev.co.uk
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+(cherry picked from commit fa0858523f07f8dd71d89b221f4422c3b8096d90)
+Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/media/platform/verisilicon/imx8m_vpu_hw.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/comedi/drivers/comedi_bond.c | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/media/platform/verisilicon/imx8m_vpu_hw.c b/drivers/media/platform/verisilicon/imx8m_vpu_hw.c
-index cdaac2f18fb54..de27c142b7fe4 100644
---- a/drivers/media/platform/verisilicon/imx8m_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/imx8m_vpu_hw.c
-@@ -361,7 +361,7 @@ const struct hantro_variant imx8mq_vpu_variant = {
- 	.num_regs = ARRAY_SIZE(imx8mq_reg_names)
- };
+diff --git a/drivers/comedi/drivers/comedi_bond.c b/drivers/comedi/drivers/comedi_bond.c
+index 78c39fa841776..076aecae2c776 100644
+--- a/drivers/comedi/drivers/comedi_bond.c
++++ b/drivers/comedi/drivers/comedi_bond.c
+@@ -182,7 +182,9 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
+ 		char file[sizeof("/dev/comediXXXXXX")];
+ 		int minor = it->options[i];
+ 		struct comedi_device *d;
+-		int sdev = -1, nchans;
++		int sdev = -1;
++		int nchans;
++		int nope = 1;
+ 		struct bonded_device *bdev;
+ 		struct bonded_device **devs;
  
--static const struct of_device_id imx8mq_vpu_shared_resources[] __initconst = {
-+static const struct of_device_id imx8mq_vpu_shared_resources[] = {
- 	{ .compatible = "nxp,imx8mq-vpu-g1", },
- 	{ .compatible = "nxp,imx8mq-vpu-g2", },
- 	{ /* sentinel */ }
+@@ -221,11 +223,14 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
+ 				dev_err(dev->class_dev,
+ 					"comedi_get_n_channels() returned %d on minor %u subdev %d!\n",
+ 					nchans, minor, sdev);
+-				return -EINVAL;
++				nope = -EINVAL;
++				break;
+ 			}
+ 			bdev = kmalloc(sizeof(*bdev), GFP_KERNEL);
+-			if (!bdev)
+-				return -ENOMEM;
++			if (!bdev) {
++				nope = -ENOMEM;
++				break;
++			}
+ 
+ 			bdev->dev = d;
+ 			bdev->minor = minor;
+@@ -246,10 +251,12 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
+ 				dev_err(dev->class_dev,
+ 					"Could not allocate memory. Out of memory?\n");
+ 				kfree(bdev);
+-				return -ENOMEM;
++				nope = -ENOMEM;
++				break;
+ 			}
+ 			devpriv->devs = devs;
+ 			devpriv->devs[devpriv->ndevs++] = bdev;
++			nope = 0;	/* keeps the device open */
+ 			{
+ 				/* Append dev:subdev to devpriv->name */
+ 				char buf[20];
+@@ -260,6 +267,13 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
+ 					sizeof(devpriv->name));
+ 			}
+ 		}
++
++		if (nope) {
++			/* Opened device cannot be used, so close it. */
++			comedi_close(d);
++			if (nope < 0)
++				return nope;
++		}
+ 	}
+ 
+ 	if (!devpriv->nchans) {
 -- 
 2.53.0
 
