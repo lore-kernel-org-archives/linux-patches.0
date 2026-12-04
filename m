@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389379;
-	b=uTzO4Cf1t/Fecq5WPU8QclY+/Jp6fWvJL0SZOGziTR/wslkdx2GSCdb6Frq5yL3AnC9L
-	 PkYBqW9BxPXklUuPfGkOlgfL5gHEvvK00STRWzym+TEOEf7gFylhqjGkwJ1bz2Fk/6rtx
-	 vqiGoaZ/pRVuZ3VfKNV1Ji1+2QT06GaXq7sas+2L7kLcwNxAn1U0f11tF2LaXZwv/bFH4
-	 62DcAJfc9MiBFe82gin8vyBkVd58cUwUffmdOofy60t5w9swVMac0iZZuSMTsxYZXvVYz
-	 L9PAlNJDd7tC+T7pGCyZj22s6CPmRWFzbdo93r4NfypoL//Keig5oG/Y7raBxjg1+/Q==
+	t=1796389382;
+	b=PPff8sNIgBLQ9f2TdIxNYiBmTpXsGHK8Mz+oiGWkuBlx9u7tkaAtsqGwkPxuZkr7C6q6
+	 xUuQchtlpfhOBDPiNkyf1fIjDUbZ8IemiUniRjfBTW/Q/DOVlYKRJ7yMmUAqJwRVBUum6
+	 sHJUS9UQk/AAQ5xvPuV96rQ8bpCLNEbCGVITMcdHBCYXcYfwQscm1rP69iLLcLOeWnKwQ
+	 xNTqcZPtFYsh29uR72vr0rOpyPLOwU0vnUtGUo/8xyGTu19LDaiMZd54pNAM/LicXeqFT
+	 EgEMpUHP1AdlamDHHPN7qw/oWRvEKeb7gOBGqlLNImyNBI2dm/GpHcY9mW0/6WZH9Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GV9SFtycNr6geJlspmN/3nw418njbGVUUJSWaULcoHw=;
-	b=0QvuSlBVCGVdo5sD1o/jozQha5aRmcVJh/GKo8HhWeUa37TrbYtbi5mMZNC6xcqX+VL9
-	 IDueS65Db+fV+mFtUy7Z+ByzV9cHA1DCSaP1jF0ZPB8Kg8DJ8hlhU8/gZJaJscygj3waC
-	 QlfsvsopPDNH7XVVPeEsy7L1kjKK2/oF1pw7KZOdknhwLWGahULBm3djaA/YZLZ4GOHEy
-	 BBLawITE6axygMkU79CsxUiARZs/yRq4otQRW+lHym+IEeHqQwboki+/SBuX0z9WBR2Ue
-	 6UyTs3c0QjINl1vtWGtMkbLg6KSMKHbBNEWBRdOwAkYyqy+tOFkGcblZL6p67V3M/hw==
+	bh=i+ni9qtXtC5EV/B9OUENp17UzElGOoTyr3wfGMfBUcw=;
+	b=LgCPEwy/K/F9BTMFmIbbstFjUjU3+OwapZOVFy9mBqMSX9t8iNJaCe/M6OZ99AMII8tV
+	 FjnQ3kaH2YHJYBGU//5242L+KEEnYjlKIw2lC0EXmCFxW23CyQruF6ve4SXxlcN0Ji0Hd
+	 y8lVSfnJVxMdZOENgXXvXRN8wuH3XCxaNE8Vb7HnN0z3hkShU008r7yfSwLsmrNA39HOK
+	 mo2yO8P1MkLCyvi+6jkiYgbb7lPin++GyUfFBtyYiAfKsA6+/idqBwFY2gjk/Yc+aarnd
+	 uFT8p74NEHOCjYHt5pSEI7HynoAf6x2mQ6HIhjtPpImUvoY61BtvOoXmd+sSNGWmTlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LFucAIBK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KteK/Vzh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA00606A322;
-	Fri,  4 Dec 2026 13:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30553606A322;
+	Fri,  4 Dec 2026 13:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LFucAIBK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968D41F00931;
-	Fri,  4 Dec 2026 13:02:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KteK/Vzh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFAE1F00933;
+	Fri,  4 Dec 2026 13:03:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389379;
-	bh=GV9SFtycNr6geJlspmN/3nw418njbGVUUJSWaULcoHw=;
+	s=korg; t=1796389381;
+	bh=i+ni9qtXtC5EV/B9OUENp17UzElGOoTyr3wfGMfBUcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LFucAIBKNIYXNC/gsk35vUpgdwABxst/09JJjoq5ddvoGiRCjOp5fZKmmgCzEnzgU
-	 iMccpr2LJ357x3Ayle8kkIpqFUME+7yAJoLII5OyihextF3kcu4JYKrjXfxSeFd1xn
-	 sZ6e/6v/Si7NjKsdD49h8Nmo3ci7pY1yFgJhZKds=
+	b=KteK/Vzhp1Ejmr44uqO7e4nUNAqRB2uA5R9T280C5hoiS8TVopolW8kdjcwU+GTTB
+	 eaVZbuWn4fcj6G0G/F801uSk4w26Z7JFcyrhqo0QDHprFVhMZdxJK8vLHsde/QSfJ7
+	 QCqxwq7xmrYS8mriINz90cstK2TCxRe4d7ExBfH4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xue Haolin <xuehaolin@uniontech.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.1 0933/1059] fbdev: sstfb: Error out if pixclock equals zero
-Date: Fri,  4 Dec 2026 19:07:44 +0900
-Message-ID: <20261204100708.191091058@linuxfoundation.org>
+	Nathan Chancellor <nathan@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.1 0969/1059] qca_spi: Avoid unsequenced accesses to jiffies in qcaspi_netdev_tx_timeout()
+Date: Fri,  4 Dec 2026 19:08:20 +0900
+Message-ID: <20261204100709.116916932@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,46 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xue Haolin <xuehaolin@uniontech.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-commit f37d206e145d25607c6a8e920d7bb643d203a1f7 upstream.
+commit 695d0824cb6b27ff1a1cdeabb2d5138f00b15251 upstream.
 
-The userspace program could pass any values to the driver through
-ioctl() interface. If the driver doesn't check the value of pixclock,
-it may cause divide-by-zero error.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in
+qcaspi_netdev_tx_timeout(), which can break the build with
+CONFIG_WERROR=y / W=e:
 
-sstfb_check_var() calls PICOS2KHZ(var->pixclock) which expands to
-1000000000UL / var->pixclock. If var->pixclock is zero, this causes
-a divide-by-zero exception.
+  drivers/net/ethernet/qualcomm/qca_spi.c:805:16: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
+    805 |                     jiffies, jiffies - dev_trans_start(dev));
+        |                     ~~~~~~~  ^
 
-Fix this by checking whether pixclock is zero at the beginning of
-sstfb_check_var(), before it is used as a divisor.
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
+function call is indeterminately sequenced, meaning any side effects in
+the arguments are unsequenced.
 
-This is similar to CVE-2022-3061 in i740fb which was fixed by
-commit 15cf0b82271b ("video: fbdev: i740fb: Error out if
-'pixclock' equals zero"), and the fix in savagefb by
-commit 04e5eac8f3ab ("fbdev: savage: Error out if pixclock equals zero").
+Printing jiffies on its own is not that useful for debugging transmit
+timeouts, so get rid of it to clear up the warning.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xue Haolin <xuehaolin@uniontech.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Fixes: 291ab06ecf67 ("net: qualcomm: new Ethernet over SPI driver for QCA7000")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2197
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Acked-by: Stefan Wahren <wahrenst@gmx.net>
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+Link: https://patch.msgid.link/20261115-qca_spi-wunsequenced-v2-1-8cf32f12d546@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/sstfb.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/ethernet/qualcomm/qca_spi.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/video/fbdev/sstfb.c
-+++ b/drivers/video/fbdev/sstfb.c
-@@ -359,6 +359,9 @@ static int sstfb_check_var(struct fb_var
- 	int tiles_in_X, real_length;
- 	unsigned int freq;
+--- a/drivers/net/ethernet/qualcomm/qca_spi.c
++++ b/drivers/net/ethernet/qualcomm/qca_spi.c
+@@ -812,8 +812,8 @@ qcaspi_netdev_tx_timeout(struct net_devi
+ {
+ 	struct qcaspi *qca = netdev_priv(dev);
  
-+	if (!var->pixclock)
-+		return -EINVAL;
-+
- 	if (sst_calc_pll(PICOS2KHZ(var->pixclock), &freq, &par->pll)) {
- 		printk(KERN_ERR "sstfb: Pixclock at %ld KHZ out of range\n",
- 				PICOS2KHZ(var->pixclock));
+-	netdev_info(qca->net_dev, "Transmit timeout at %ld, latency %ld\n",
+-		    jiffies, jiffies - dev_trans_start(dev));
++	netdev_info(qca->net_dev, "Transmit timeout, latency %ld\n",
++		    jiffies - dev_trans_start(dev));
+ 	qca->net_dev->stats.tx_errors++;
+ 	/* Trigger tx queue flush and QCA7000 reset */
+ 	qca->sync = QCASPI_SYNC_UNKNOWN;
 
 
