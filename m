@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385542;
-	b=b3zDGkLTAGJhUQgrWBXBZK8/tpneK8+jLH/GR0L3rcBiQcLS2ngZLFUHHdWxYA9rjNuN
-	 kV9yXOQWoe/GvDk1pqf36TAxY/YIlqKK+grtQLd8bDM2Q2OyQNCQlS2b0yBmAVaWFoU4j
-	 VvfSq5UC6kAQmcbBr2QKGo5jXMVrjkWuqvNRVUmCRz3orkD+iPia/gG8HjrkbTNTp4d6y
-	 Cr3w9UKYithMlF4goWPrWw8TKZUk53BlR0kBOi1TDnIMn19MDQXLv1+BEOCd9Lmx6vbKZ
-	 29w20/uQVbkYAnSgtD65V4QSoNqE7K2QT8CSVIUR2QPuoHCGTxw3iTgQIQyEdjZ+bqw==
+	t=1796385544;
+	b=UlhANf3OYynB5yjbmH43ObA4KP792gNh45bykQER96LRWH/cGB9lfs3pVMflYWGEo8tP
+	 s3xnGP8wtV3ebmCHldx7vM9gss1Z/w8f3LelcqeH7XOSvdG37myzgUgZ1IRX6xzj4rb1w
+	 xt7u+hjvXncpqZjkaJuRYAnEiV3hmQMRXjHzTAaQ8q7jdrF3mUqh+y6UF4LX5/z+FiDzx
+	 vCP+VqJ2vgitEVvEf8YgA6g4bjWA/d73TvZ1IbFzGOhHR34QBG3dxSzy1A03CIUHcanqa
+	 8yzDqk5Os0vNuQVdAY7t3fDfgrN0JI4vUCCTLNbIw0dtkRAdnxfUlmniglz8miZtMXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385544;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bm5vtGPG+LcKWKj2ifwJCXPf1uIgrdEDtIyalmr/UZY=;
-	b=aXgCcHpiQUbZWtRqV+5hJ5G+HFUDtUlHBjI/lmP7ZrRbP9FjGawah3rYxhjg8jn/fj4y
-	 Ym50TpedDqayqUBMX2+JIU8AQplRHc5btcY3XYjDyMZxze/ceoPoBomvGjAsgwSX2ep5M
-	 TmoAXl+JtMfE1i+KKY6QQ1NZcFCb46l2p5Tf3lZ5bLhJupiHef2ZqOmrFKoo0VrMdzbv2
-	 FOZZUypMRC7+phjNBpVUmN7NZ9rPe59SDqPZ6tIcunhs+8vaH36QEZf3t7MfNkf0RpoL1
-	 nLmcqsZKY/aL89owAig1o8qPmEvWxkjijQhQAxK7YSM6L4LvuM1S//4tPop03hKcH0A==
+	bh=DAmK3Tq12/xChy3gdyyTFeZQKVF6FHfVUj48QtJNmlg=;
+	b=3WmL2/rKsNsUzc963RafxfK8X9fBCZdTb07sWmAg9xV08DIfGqRx+9Y6OPk1OnD1/Vom
+	 CKVN0cjrOVW+YcP52JTbPLW6tvMq7fVEkjMmVARuyECBkX5d4OuybKvXkeDQcTT817VE7
+	 aEJgJuDnFw1LjAx2cduBGILVYiTq3AFg759XvkDruWTOlX82qfhpQTGnMek6ki5kputU/
+	 0ORXnhysZU6DEH3p4/Gu6M9GOC2/1erRnBGuxfcz4wncSRpsrnqiT0P4z0MAQhHSSSzQr
+	 kvErRV1B+/vLny1n2SG06E+kyWFvjaUSfdPjukoJO4QMEP7wCCKxqOkhOCxZquR32Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NLSAQwD2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vRUX+v+x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DD2606A322;
-	Fri,  4 Dec 2026 11:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6DE606A322;
+	Fri,  4 Dec 2026 11:59:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NLSAQwD2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB5341F000C2;
-	Fri,  4 Dec 2026 11:59:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vRUX+v+x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF94D1F00937;
+	Fri,  4 Dec 2026 11:59:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385541;
-	bh=Bm5vtGPG+LcKWKj2ifwJCXPf1uIgrdEDtIyalmr/UZY=;
+	s=korg; t=1796385544;
+	bh=DAmK3Tq12/xChy3gdyyTFeZQKVF6FHfVUj48QtJNmlg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NLSAQwD22/mRRkxJqwh3EzUH7FTWbuZDkx4o2O2w6aWEnS8Xn9YyiABzdc33g6Xm2
-	 OhmPNFWuLUmmEeKYT1CAOnzQdc+QoVFgXvD0oJhXAPgfdkSf7g1fQ5OVy2nZVEwSUC
-	 ALckq4VvOtn3N2hIwRvAsCRE3mBSUxH80mx66+HU=
+	b=vRUX+v+xXo9+G8D56BIoSGXDi17+d7iZ4FJrbHRmmBKIdg1tSXr3dX/VNymAG9jjJ
+	 be3yb03nLmt5kC6p1sPW89VUoMy4pvedN6TcplDB+Iysd9M710ZD0Pv6pqdSygNK0j
+	 Vh671nE9A7uqN7gU4sdFfx3l4lz2u1W2PKL6Whh4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <lgs201920130244@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.6 0586/1167] gpio: brcmstb: fix UAF after IRQ domain setup failure
-Date: Fri,  4 Dec 2026 19:00:13 +0900
-Message-ID: <20261204100717.314791614@linuxfoundation.org>
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.6 0595/1167] smb: client: dont block dying tasks waiting for writeback on close
+Date: Fri,  4 Dec 2026 19:00:22 +0900
+Message-ID: <20261204100717.553566477@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,44 +66,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <lgs201920130244@gmail.com>
+From: Paulo Alcantara <pc@manguebit.org>
 
-commit baa14758afb3e2828de1f76511edc1de50216f39 upstream.
+commit 15ea186abbcd04157c62e0901701870b812bb2bd upstream.
 
-When devm_request_irq() fails in brcmstb_gpio_irq_setup(), the error
-path removes the IRQ domain but leaves priv->irq_domain non-NULL.
+cifs_flush() waits uninterruptibly for the writeback it starts.  A task
+that gets killed while closing a file on a hard mount with an
+unresponsive server is stuck in D state until the server comes back.  It
+also consumes any writeback error for a caller that is about to exit,
+hiding it from everyone else.
 
-The probe error path subsequently calls brcmstb_gpio_remove(), which
-checks priv->irq_domain and attempts to access the already-freed
-domain through irq_find_mapping(). It also attempts to remove the
-domain again, resulting in a use-after-free and potentially further
-memory corruption.
+Wait killably instead.  If the closer gets killed, stop waiting and leave
+the error bits in the mapping for others to see; writeback already in
+flight completes on its own.  Don't wait at all, nor check for errors,
+if it is already dying.
 
-Set priv->irq_domain to NULL after removing it so that the common
-cleanup path skips the already-freed IRQ domain.
+This is also needed before letting dying tasks issue their writes from a
+worker, which would otherwise make them wait for every one of them.
 
-This issue was found by our static analysis tool under development.
-
-Fixes: 0ba31dc201de ("gpio: brcmstb: consolidate interrupt domains")
+Fixes: d3f1322af8f8 ("cifs: wait for writeback to complete in cifs_flush")
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Link: https://patch.msgid.link/20261026115227.41779-1-lgs201920130244@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-brcmstb.c |    1 +
- 1 file changed, 1 insertion(+)
+ fs/smb/client/file.c |   33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
---- a/drivers/gpio/gpio-brcmstb.c
-+++ b/drivers/gpio/gpio-brcmstb.c
-@@ -490,6 +490,7 @@ static int brcmstb_gpio_irq_setup(struct
- 
- out_free_domain:
- 	irq_domain_remove(priv->irq_domain);
-+	priv->irq_domain = NULL;
- 
- 	return err;
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -3474,17 +3474,44 @@ fsync_exit:
+ 	return rc;
  }
+ 
++static int cifs_wait_writeback_killable(struct address_space *mapping)
++{
++	struct folio_batch fbatch;
++	pgoff_t index = 0;
++	int rc = 0;
++
++	folio_batch_init(&fbatch);
++	while (!rc &&
++	       filemap_get_folios_tag(mapping, &index, (pgoff_t)-1,
++				      PAGECACHE_TAG_WRITEBACK, &fbatch)) {
++		for (unsigned int i = 0;
++		     !rc && i < folio_batch_count(&fbatch); i++)
++			rc = folio_wait_writeback_killable(fbatch.folios[i]);
++		folio_batch_release(&fbatch);
++		cond_resched();
++	}
++	return rc;
++}
++
+ /*
+  * As file closes, flush all cached write data for this inode checking
+  * for write behind errors.
+  */
+ int cifs_flush(struct file *file, fl_owner_t id)
+ {
++	struct address_space *mapping = file->f_mapping;
+ 	struct inode *inode = file_inode(file);
+-	int rc = 0;
++	int rc = 0, rc2;
+ 
+-	if (file->f_mode & FMODE_WRITE)
+-		rc = filemap_write_and_wait(inode->i_mapping);
++	if (file->f_mode & FMODE_WRITE) {
++		rc = filemap_fdatawrite(mapping);
++		if (fatal_signal_pending(current) ||
++		    cifs_wait_writeback_killable(mapping))
++			return 0;
++		rc2 = filemap_check_errors(mapping);
++		if (!rc)
++			rc = rc2;
++	}
+ 
+ 	cifs_dbg(FYI, "Flush inode %p file %p rc %d\n", inode, file, rc);
+ 	if (rc) {
 
 
