@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387733;
-	b=q4MqISAjawBE+XZ6vDFZHPvv1qf/lO1QQcr4zhMkFcqEqUweAClOzevbdGahLHXwNTbb
-	 z9qutcctgp1/N4jDx8zIuOhRCgc92xbCgBdpw6+THKakcx4APkwf1k1WvaYQ0m6e+TYMZ
-	 YfP4/Jmp2WK9Ek2Z2FhRcNplhZGsi1HbFqfj6DEXlTXfuYmz6hKDyfYvMO6XdQrkCvI2i
-	 BCgA61l0yFl/UfRHMpmOPxQ5OeVMxlxSnTeCl2GDakxM5tIsAxC6BPmzOWTSewrpkGCXS
-	 gDcX7OUsbYNBORn6M0MCTS8X0h1Am7Ct3No3BEd81dKY7ETtlre12nCEJkoU0roUuzQ==
+	t=1796387735;
+	b=WtPNO0ylwWE1/A2Q+gVTARC4Jusj1XJKnId2G63TtIc2NNHbuiLXzqtM+KeQH5JL08Rd
+	 nn2Ycdeqigke+pOfWC9X0CDYpqcwkgVdepdyDVOgLomjETAYqc6o/gBqrz/mgUyw5ij7N
+	 9L4rlgzwHnBfUcQ6bM0zhvlGxCmAZDAy+xIIbalIWyhj0RbCc2ogcNCq3OrmrEQsncm7o
+	 rbdcCGyDic4ATVfyqzuMUo4l+azvtZiUdJY3KaAr7PPaFhR6N1LTlTtgFFiYvwe9jPMKj
+	 reHfwjIyPhLGgSGugeRgeGpQU5SN7K97VTAETKJh/Rkkk/TswVyQHzmM33qnQLfOcdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XV28mxe4x+YXPKCcV2Qpt9eCKoqgsbq6xB1Qj4embSc=;
-	b=ex+gJhOb4dfc1WQtFvB9crQ+dleZs0POdPLl9rAQBxxm2xeOEBeLFJL3zwUX2OAFFWey
-	 gdvbW5Kj1EXAPM3ILdRNHkByzelS2PoTeScWajCmQ4y2t8i/WHjxnd6Ahfw43oh7zgEZt
-	 o2EqDBx4BfqL+lOUrodk+sp9jYqVkOijeouMkQtR1nyOZdCODCG/RIezUrbVA5geLSPli
-	 FTicA2B0hGT5R+bZGsXXtA6TorQS9nmOr9vO3XtOyaNcRePj/dyPYh2OQPl8oqW0EHmpx
-	 xb+jzsmmd8/+d3ll4rnDBLA9hmxlbhbSGqeAKFAjkruCYdHPdD+9SCfRrZBvpFQpNfw==
+	bh=47dwCFkg8q1iMB4q2Y5wZAkzSFfnkUw1hCO/4L+786M=;
+	b=ggvAzfxAu2E8EEJ19kEXaYwd9c8QP8XY1QlSuL9V5ylq1SCRJZozEVNbPkVn4CI6ehyE
+	 pCPJx1B3uSFoBMNl9/3mhGFzUSkWPdz5/dNS6gFJbJOLR10Izax4yEz7G4BvIHK2rYPEx
+	 xeRL2LtPXkQzK+lIX7i26YSN5Oko4M1kyKJY2a0Hh5En+4V6N7/aaROFF0jn7vpGOISfS
+	 RS82jO6JfUSrfa+9CzagklS98FGGxEBvsXS/EqX60Jif3zfNBJ9xhMaihprEie7vHHYtx
+	 EC+Z9J0uAPxj4gwCPYulWWzB8iAeEdPOa2HToiKEUd7PjOv8+dL88QzsIvb3l7iUjkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/ehvwBQ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LT4DwMy2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFDD606A322;
-	Fri,  4 Dec 2026 12:35:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E7E606A322;
+	Fri,  4 Dec 2026 12:35:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/ehvwBQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADEF61F00897;
-	Fri,  4 Dec 2026 12:35:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LT4DwMy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB8D1F000CE;
+	Fri,  4 Dec 2026 12:35:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387733;
-	bh=XV28mxe4x+YXPKCcV2Qpt9eCKoqgsbq6xB1Qj4embSc=;
+	s=korg; t=1796387735;
+	bh=47dwCFkg8q1iMB4q2Y5wZAkzSFfnkUw1hCO/4L+786M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k/ehvwBQSmUA4JvlyV5VLkGaCYYycAV4ZNmGpJ+3MuxnaYSVDfLjQ1fWL9FEMQWRQ
-	 rFLnuG2nsjWLTyNrBszGx0VuLzAws+ntZcci8rJ2qJAdaKqaIPycmMaihDBFHIMyBn
-	 Azg063BMhHems4WG6xAlFfjt2o63sdda0GqDv4VQ=
+	b=LT4DwMy2prIp+bk1plRz/43WCRl0CzMzB3PUP4qRjU9++wgDxw9Kyf2gWJu1mo2PH
+	 CX9XDAHmjqo2itcdRlfk0En6J3cfKTgWZiZmPQBAnyY2kre7bnq8G4n/t+ML+UW3jj
+	 rq8da+8otZrA3ayu24ZqpVq06Yan4gSTeR6woT7c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Yuan Chen <chenyuan@kylinos.cn>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Jiale Yao <yaojiale02@163.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0326/1059] bpf: Roll back freplace link state when bpf_arch_text_poke() fails
-Date: Fri,  4 Dec 2026 18:57:37 +0900
-Message-ID: <20261204100652.713657091@linuxfoundation.org>
+Subject: [PATCH 6.1 0317/1059] RDMA/mlx4: Do not allow the user to write to the clock page
+Date: Fri,  4 Dec 2026 18:57:28 +0900
+Message-ID: <20261204100652.480726161@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,58 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yuan Chen <chenyuan@kylinos.cn>
+From: Jiale Yao <yaojiale02@163.com>
 
-[ Upstream commit 5ec398d9ec8fe13f8058af9a2e5f5e8f46e0a35a ]
+[ Upstream commit 33db1d9683b8fb00bc233d0bea093e694ed9afc5 ]
 
-A freplace attach claims the target prog by bumping
-tgt_prog->aux->freplace_link_cnt and setting tr->extension_prog.
-bpf_arch_text_poke() then makes the extension take effect.  If the
-poke fails, the claims are never released: the attach unwinds
-through bpf_link_cleanup(), which clears link->prog, so
-bpf_trampoline_unlink_prog() never runs.
+mlx4_ib_mmap() maps the internal clock page to userspace through
+rdma_user_mmap_io(), which does not restrict write access. Userspace can
+request PROT_WRITE directly, or upgrade a read-only mapping later with
+mprotect() because VM_MAYWRITE remains set.
 
-Drop the link count under ext_mutex on the error path, and set
-tr->extension_prog only after the poke succeeded.  The count is
-still bumped before the poke: it blocks prog_array updates while
-the entry is patched.
+Reject VM_WRITE, VM_EXEC and clear VM_MAYWRITE, applying the same read-only
+policy as commit c660133c339f ("RDMA/mlx5: Do not allow the user to write to the
+clock page"). The rdma-core mlx4 provider requests this mapping with
+PROT_READ, so its existing behavior is unchanged.
 
-Fixes: d6083f040d5d ("bpf: Prevent tailcall infinite loop caused by freplace")
-Fixes: be8704ff07d2 ("bpf: Introduce dynamic program extensions")
-Suggested-by: Leon Hwang <leon.hwang@linux.dev>
-Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Link: https://patch.msgid.link/20260928091121.219333-1-chenyuan_fl@163.com
-[ sashal: Adapted the freplace fix to use struct bpf_tramp_link (link->link.prog) and the older bpf_arch_text_poke() signature without the old-text-type argument. ]
+Fixes: 52033cfb5aab ("IB/mlx4: Add mmap call to map the hardware clock")
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Link: https://patch.msgid.link/20260926111150.3197004-1-yaojiale02@163.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[ sashal: Replaced the missing vm_flags_clear(vma, VM_MAYWRITE) helper with the open-coded vma->vm_flags &= ~VM_MAYWRITE. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/trampoline.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/mlx4/main.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
-index 75f4173a0c24a..b509357019e70 100644
---- a/kernel/bpf/trampoline.c
-+++ b/kernel/bpf/trampoline.c
-@@ -590,9 +590,16 @@ static int __bpf_trampoline_link_prog(struct bpf_tramp_link *link,
- 		err = bpf_freplace_link_tgt_prog(tgt_prog);
- 		if (err)
- 			return err;
-+		err = bpf_arch_text_poke(tr->func.addr, BPF_MOD_JUMP, NULL,
-+					 link->link.prog->bpf_func);
-+		if (err) {
-+			/* Undo the claim from bpf_freplace_link_tgt_prog(). */
-+			guard(mutex)(&tgt_prog->aux->ext_mutex);
-+			tgt_prog->aux->freplace_link_cnt--;
-+			return err;
-+		}
- 		tr->extension_prog = link->link.prog;
--		return bpf_arch_text_poke(tr->func.addr, BPF_MOD_JUMP, NULL,
--					  link->link.prog->bpf_func);
-+		return 0;
- 	}
- 	if (cnt >= BPF_MAX_TRAMP_LINKS)
- 		return -E2BIG;
+diff --git a/drivers/infiniband/hw/mlx4/main.c b/drivers/infiniband/hw/mlx4/main.c
+index 0f0b130cc8aac..cc0a8b71add4a 100644
+--- a/drivers/infiniband/hw/mlx4/main.c
++++ b/drivers/infiniband/hw/mlx4/main.c
+@@ -1171,6 +1171,10 @@ static int mlx4_ib_mmap(struct ib_ucontext *context, struct vm_area_struct *vma)
+ 		struct mlx4_clock_params params;
+ 		int ret;
+ 
++		if (vma->vm_flags & (VM_WRITE | VM_EXEC))
++			return -EPERM;
++		vma->vm_flags &= ~VM_MAYWRITE;
++
+ 		ret = mlx4_get_internal_clock_params(dev->dev, &params);
+ 		if (ret)
+ 			return ret;
 -- 
 2.53.0
 
