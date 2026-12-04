@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385533;
-	b=fXBd/nLJWOoBZjFDNYYK5U15z4A8RuE3Gai9QEC6B8wtfT91tsOMTk+ezzUlzz0w0Bno
-	 U6BOMLrqOAgqhJEOyBv817F92b4ByqMX+23vJftBijipXLWS+swfa21d9i745bhZl3b0C
-	 mDZpX4zJD+UBeML/qgm3eaHj7O6mAfDfsPfv5weudRmuRZo2xAVadwikPDTJtP0GZwrPJ
-	 sqdaeT+8KyMhbM3a/UHwu1OzWPs57tt7XaVO1yjwnTYzxSoMj1y9ACYpcZ78kY+rJStPe
-	 BjMWcZoTNc3ZWQVQRxriJBNDhVkD1Qzm6uCthYCq9eIqNr+FX3uaJ02/Enb8VEJub+w==
+	t=1796385536;
+	b=iT2IhyooRQVdoMVgehoP0ijxB4Z5qtmpO9YHZQmGSIBI7rKPfUQ1pb+GpgYZMs6lnUQI
+	 iYMkbncKHLjUY+fx38g4pfL6NGBmbG0/poSVPzUk2ZWTO81nb9/cOqjUEBwwvxY2Bm63k
+	 A1Oc04BXRgTyMkrI+CNvbErmiPzO35C9aAMe4nWkzz1eH7oIoH8sOzAdxugZQC1vsaWeV
+	 R+gSO0Jo+eeL/rQawRc+gfsNdBw8iUDiv0jG000naaWDf1K1N1wn7AqKb3e/k56lyWLiA
+	 Nj9KNUiNsNWND+PDuyScRKv+rEtajVrTmXSU43yFb43lNC2Fm22TvPsoEsoC7trM+Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385536;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rdN/b2mKhtT/eK133XVqEuwBu0gOv2zUKwKGvJBN9Wg=;
-	b=DH5RU8wJKyPKE18U8CqNS/2Ep8ShSgyaYzIRblhqCKT44WMTQXiN6/4g+3cLKPBJ/It/
-	 piwiSnm3sgsevMlDTRawPLI63paEzgRQ7TZ2QQjgC+7zOzfm68AVryLnHUR42Vq+yd07M
-	 T0x+IqP5FCuODjZbU9PTd62Y1T/sGOdPvkRqrxTu5dgPglOHfiBXr85F+OfmlktRaHAWO
-	 az54I8o8FpIfbK7Yc3kg9YXiTKneuXoE0h0Gmzl856Ni5ZF5ZC1wRapLsvq3GSMUvJIKS
-	 OJBYnxoI3Q0fb6aTJwyMzLy4d7mddwWwKPxxeqWMGL+oGxVcsV4jqtQvmBvIF+GzxWw==
+	bh=56WWOAlzCWMh08xbH3fF20U7VA5zJKfG2lbKdMBFs50=;
+	b=PaUrELPhnn7wEhsDkc403SeERaRF6CHX9vWD8xHrtB2i/6Q2sOfNQWgpH1VEZ9gKPkLL
+	 g/3YoVWhoRKVY/j0GdlY2p88rIbprImw1EolPzq1poKLWIqpDALcfVIK9pk3K9cTbF0ze
+	 PHC9hCCgl9jFw25wIpzC17DZavFpEO7NiVXzxcG5leHUzF2pTcFTjykOKBP7dN3NSgUwB
+	 AvDTEeodAHatWAXte2Rc6wRWVM3AAJ7cS3v3xCQ+BF/6MNB0Vap8AJd1gQvyCdm37+roM
+	 4y86jpDIFl8j8IPyQrzMGDkWZ3ZAYD/aOB0Q2zkb47FYfg8b2JllgavBar34d4qkObw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bmYEWlMh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VLVivbgq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B48606A322;
-	Fri,  4 Dec 2026 11:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D1A4606A322;
+	Fri,  4 Dec 2026 11:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bmYEWlMh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D22A21F000C2;
-	Fri,  4 Dec 2026 11:58:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VLVivbgq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A1D1F000C2;
+	Fri,  4 Dec 2026 11:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385533;
-	bh=rdN/b2mKhtT/eK133XVqEuwBu0gOv2zUKwKGvJBN9Wg=;
+	s=korg; t=1796385535;
+	bh=56WWOAlzCWMh08xbH3fF20U7VA5zJKfG2lbKdMBFs50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bmYEWlMhDMnzTS7sfOju+dPr/xgn7DpUI/Hyy88xjSXx8wrDXxax5Y7ULohi/UBOg
-	 lFaOgqZBSAaur9+ndISCUKOb0D+4bL9T7g2IufWsN1pnkNbb8CLSRXJdu4v2frOViN
-	 NfivqMPgD2VwwNpFT+hZGyRXjcy7VVPShxIn76vo=
+	b=VLVivbgqSa7JPVnUPlkpxsoNUmD7QPZRHolbHn75y7D3cT/upd/Krin4Qsglfa7Ft
+	 x3PN1946sXa+ocMWRMCpFMtFivd8PnVJHUe4ddqG/+MbXOkzNpW26WkSdVc6TIhcrC
+	 kX29Li+J7rp3SDJJZ13mR1M40hg/Q3/+9lATGmDw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guanglei Zhu <zhugl3@xiaopeng.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.6 0550/1167] tpm: eventlog: check the payload size before reading tag events
-Date: Fri,  4 Dec 2026 18:59:37 +0900
-Message-ID: <20261204100716.382762085@linuxfoundation.org>
+	Jaeyoung Chung <jjy600901@snu.ac.kr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Linus Torvalds <torvalds@linuxfoundation.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>
+Subject: [PATCH 6.6 0551/1167] x86/mm: Ensure write visibility during LDT installation
+Date: Fri,  4 Dec 2026 18:59:38 +0900
+Message-ID: <20261204100716.407955460@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,75 +70,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
+From: Dave Hansen <dave.hansen@linux.intel.com>
 
-commit 0a385f668ba77d29ae167c1668fd452418ebc9d6 upstream.
+commit 0dc2a4dac3d04e9e4479aeb0b46172feab1cca0a upstream.
 
-The EVENT_TAG branch of get_event_name() casts the event payload to
-struct tcpa_pc_event and reads from it:
+During LDT installation, the intent is to overwrite the old per-mm
+LDT value, then send an IPI to the mm user CPUs to have each load
+the new value.
 
-	pc_event = (struct tcpa_pc_event *)event_entry;
+But there is an ordering problem: a new mm user CPU sets itself in
+mm_cpumask() and then reads mm->context.ldt. The LDT-installing CPU
+writes mm->context.ldt and then reads mm_cpumask(). But, there is
+nothing which orders the LDT installation side actions. The CPU
+can read mm_cpumask() before its write becomes visible.
 
-	switch (do_endian_conversion(pc_event->event_id)) {
-	...
-		for (i = 0; i < 20; i++)
-			d_len += sprintf(&data[2*i], "%02x",
-					pc_event->event_data[i]);
+Ensure that new mm user CPUs see the new mm->context.ldt. Make
+mm->context.ldt visible before reading mm_cpumask().
 
-The log iterators only verify that the event header plus the declared
-event_size stays within the log buffer; they do not require the
-payload of an EVENT_TAG entry to be large enough for the fields the
-branch reads. A truncated entry makes the branch read up to 20 bytes
-of event_data[] past the end of the entry, and, for the last entry in
-the log, past the end of the buffer itself.
+Also convert the smp_store_release() over to a WRITE_ONCE().
+smp_store_release() has an internal barrier which is weaker than
+the new smp_mb(). Avoid an extra barrier by converting it to
+WRITE_ONCE().
 
-The legacy PC Client spec defines the EV_EVENT_TAG payload as a
-TCPA_PC_EVENT - event_id, event_size and event-type-specific data -
-so a conformant entry carries the 8-byte header and the hash-type
-ids carry a full digest. The log itself, however, is an ACPI table
-the firmware leaves in memory: the TPM never measures the log, so
-the kernel cannot tell a conformant log from a corrupted one. The
-iterators already work on that assumption - they stop once the
-declared event_size runs past the buffer end - and the readers
-should apply the same rule to what they take off the payload.
+Also refresh/correct misleading comments. READ/WRITE_ONCE() do not
+"synchronize" anything themselves.
 
-Skip entries whose payload cannot even hold the event id, and skip
-the 20-byte digest dump when the payload cannot hold the full
-tcpa_pc_event header plus the digest, so the branch never reads
-beyond the entry it is formatting.
-
-Cc: stable@vger.kernel.org
-Fixes: 55a82ab3181b ("[PATCH] tpm: add bios measurement log")
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Reported-by: Jaeyoung Chung <jjy600901@snu.ac.kr>
+Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Tested-by: Jaeyoung Chung <jjy600901@snu.ac.kr>
+Acked-by: Linus Torvalds <torvalds@linuxfoundation.org>
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/char/tpm/eventlog/tpm1.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/x86/kernel/ldt.c |   12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
---- a/drivers/char/tpm/eventlog/tpm1.c
-+++ b/drivers/char/tpm/eventlog/tpm1.c
-@@ -178,6 +178,10 @@ static int get_event_name(char *dest, st
- 		}
- 		break;
- 	case EVENT_TAG:
-+		if (do_endian_conversion(event->event_size) <
-+		    sizeof(pc_event->event_id))
-+			break;
-+
- 		pc_event = (struct tcpa_pc_event *)event_entry;
+--- a/arch/x86/kernel/ldt.c
++++ b/arch/x86/kernel/ldt.c
+@@ -43,7 +43,7 @@ void load_mm_ldt(struct mm_struct *mm)
+ {
+ 	struct ldt_struct *ldt;
  
- 		/* ToDo Row data -> Base64 */
-@@ -203,6 +207,9 @@ static int get_event_name(char *dest, st
- 			name = tcpa_pc_event_id_strings[do_endian_conversion
- 							(pc_event->event_id)];
- 			n_len = strlen(name);
-+			if (do_endian_conversion(event->event_size) <
-+			    sizeof(struct tcpa_pc_event) + 20)
-+				break;
- 			for (i = 0; i < 20; i++)
- 				d_len += sprintf(&data[2*i], "%02x",
- 						pc_event->event_data[i]);
+-	/* READ_ONCE synchronizes with smp_store_release */
++	/* Pairs with WRITE_ONCE() in install_ldt() */
+ 	ldt = READ_ONCE(mm->context.ldt);
+ 
+ 	/*
+@@ -422,8 +422,14 @@ static void install_ldt(struct mm_struct
+ {
+ 	mutex_lock(&mm->context.lock);
+ 
+-	/* Synchronizes with READ_ONCE in load_mm_ldt. */
+-	smp_store_release(&mm->context.ldt, ldt);
++	/*
++	 * Ensure that new mm user CPUs either see the new LDT value
++	 * or get an IPI. Make the store visible before reading
++	 * mm_cpumask(). New mm users make their mm_cpumask() writes
++	 * visible before reading mm->context.ldt.
++	 */
++	WRITE_ONCE(mm->context.ldt, ldt);
++	smp_mb();
+ 
+ 	/* Activate the LDT for all CPUs using currents mm. */
+ 	on_each_cpu_mask(mm_cpumask(mm), flush_ldt, mm, true);
 
 
