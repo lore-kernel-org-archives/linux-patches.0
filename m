@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383386;
-	b=iPgvEbE0pMtFoayGrMdqC7h6cRS8oXA3tTrE/gvk/1G9N5YifgWq3z/YS7HP8nNYYXtU
-	 A2HdA+WAwfHrv6SCawN2ynRG3Od3f8eoQawZvTr1VXaBNEdpUplKH6jaW/srwQN8DkCU2
-	 0s2NLLE9U5yHFyEaUsSXq2Oal63BQ+hK5kE9W72OAv71iwG7FDsz+muihbaAAc1+/HZdC
-	 2zlUsHsL4C5P0XY2RRvJz0TvjOxOBJMyXbAN0D7665mA/HXcDjghHPIYogh/m3+srlstE
-	 DTXAI2rrqNbphALmKWKzI0KlCwYjqNKYs6VjmQPzOqff1ehRYbw/dwNLJIXVDuW1X/g==
+	t=1796383389;
+	b=pzWze/GVmp9FmJoeyBUkdCqbX1aGyQWmv7lhUhgncUjNO8fRK+4EJ/WYHImj0YxD9CJ9
+	 aLVHwcy3rxJGe2V0Ej9zY0jchmj4UOQzSfL4h/bYgCKSEn+9nuWB+bCbFzTMTvkjpQkp+
+	 66lRPqIXEcgEp8tXGaukYObS0FOlUJ/dWHOdvQ1Y6KA+J+vd4m2ls3b9j7FW4xBY1Url8
+	 YfrZxx1fftWSXoFN/jQDyH7KI/VGLWRnaKMnxRX940yEunlyIS4Uo9GtDwbKUFvp2+Hju
+	 wgiBQ2iF+nuEAvfM6bc808EgRFNA+b/g20UGuA8UcUSnGEY7dadgiJD1AowIdXw0vBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383389;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=90qekRTBkUvvUs2p2LCMSjtOqR4Uv6dl5Nftu8B4OPY=;
-	b=hMiy309I+GFUspnWJzrQ5pDKyKhPa7QIatsSF3F0Zl4VFC+3d0PYwVy33BK+yLGZXKDj
-	 jUObiSlYUCkbIvHCbIAdLYgs5qP2O32vZI1Vv2n9aZ4kSypzCyf/SFm9YgUTm05v5xMNF
-	 IzgLbtHiZA53wmQv0WaQJE4L+cEDMn6MwVSQ7DYZKZmKpnoevA+1FjI2qQUnhTHWvf3My
-	 83BMWVU+Lad+il43H1cu4JXfhpuYEYSaK+pBemOfXB+pdAUz838lb8hJp1ZkSCB7OzRcD
-	 mpsmFYyz2sNj7yYMS5BcmfOTWlYvlK/DDa0zD4nsYXcc+WTqAuoBz8m8ygj8ubIJn0A==
+	bh=OLIN6DSHb2dWoLcDFGuHGMIw7JW4M/saD1tANXZuWcw=;
+	b=cQVlZ8W2Uyglh2f1Qk+8xomFN4PGPQKmDqyYrsCQOANgIc9E6jex9/W9gY/0/A2vN93m
+	 hfmKaZvvV0MwsBGjM+YdPQy1VypZOLxiIeG1PV42lJnt7Dn2kRtXJXGepZ8LmtYgY5nVV
+	 uFd0rLtXLC9OJ6SEuErN/Q3yB6dplvSMIwVnJowSBaruu4bO5wzVLMHgG3+taXG7ayu7q
+	 jLx1UNSzFRkB1tjz/wgF0RgG2UWQRZbTcMHjwv9tpNUeBSgmWR1U7dGr4iyOIFtEwapG5
+	 NAiy+qQfvPDygBTeN6aUwkLgPwjOjYtCrXSyjJpeHprOvXXsWYbQD9Il5byNxwJEERQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nMEwz7q3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g+ZYRHH1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A2E606A334;
-	Fri,  4 Dec 2026 11:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BDA606A32D;
+	Fri,  4 Dec 2026 11:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nMEwz7q3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292E51F00933;
-	Fri,  4 Dec 2026 11:23:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g+ZYRHH1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EE3A1F000C2;
+	Fri,  4 Dec 2026 11:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383386;
-	bh=90qekRTBkUvvUs2p2LCMSjtOqR4Uv6dl5Nftu8B4OPY=;
+	s=korg; t=1796383388;
+	bh=OLIN6DSHb2dWoLcDFGuHGMIw7JW4M/saD1tANXZuWcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nMEwz7q375ni1/rM05ZnVftdMFvqRhPe/SgD2bvZeeMOi3Ifz0M3CbXmtYQjfqefn
-	 iI2ZNVCN4ZJqaafl34WCO1PCKXzFmXlqkKijmY4sz9e4FT22yp3rAmS4s36filVitu
-	 cFeKo8tbY4KK6DahUfkw1tZtD6qRbCXZqhLNG5rA=
+	b=g+ZYRHH1J3wiCeb+t68obuEyCeVRZF/rT7e4qTQWYyC0E+kLoFj6snTNVSB5zy4IC
+	 dXSeHvGG+W2y3yzSe4JAWTYHv2BUsmQlj7WBHG0FeiYUnDlHqyWhOcxylMOVvIjVlL
+	 1kqW7AX0l6Iaq38WB2+P8wLsJB7oVD5YwbMEK5Z4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 178/555] s390/cert_store: Fix cs_keyring reference leak in fill_cs_keyring()
-Date: Fri,  4 Dec 2026 19:03:41 +0900
-Message-ID: <20261204100614.968694888@linuxfoundation.org>
+Subject: [PATCH 6.12 205/555] net: bcm4908_enet: unmap RX buffers on stop with their mapped size
+Date: Fri,  4 Dec 2026 19:04:08 +0900
+Message-ID: <20261204100616.229671419@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,37 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heiko Carstens <hca@linux.ibm.com>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit f992716c4c767a89b6be32e24ee6e4e41ad99da4 ]
+[ Upstream commit 1da02595e8d2647a04c2cdd4f668dee0b8ac1ae9 ]
 
-create_cs_keyring() returns cs_keyring with a reference held. On the
-success path fill_cs_keyring() never drops it, leaking the reference.
-The keyring is kept alive by its link to the session keyring.
+Since the switch to build_skb() the RX buffers are mapped with
+ENET_RX_BUF_DMA_SIZE and slot->len is no longer set for them, but
+bcm4908_enet_dma_uninit() still unmaps them with slot->len. Use the
+size they were mapped with.
 
-Drop the reference after add_certificates_to_keyring() returns.
+Found by reading the code.
 
-Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Fixes: 3a1cc23a75ab ("net: broadcom: bcm4908_enet: use build_skb()")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-6-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 4b54e57ad5e42..f8e41c488eedd 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -716,6 +716,7 @@ static int fill_cs_keyring(void)
- 	if (rc)
- 		goto cleanup_cs_keyring;
- 
-+	key_put(cs_keyring);
- 	goto out;
- 
- cleanup_cs_keyring:
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index d531bb56703e2..a44ab9169d024 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -334,7 +334,8 @@ static void bcm4908_enet_dma_uninit(struct bcm4908_enet *enet)
+ 		slot = &rx_ring->slots[i];
+ 		if (!slot->buf)
+ 			continue;
+-		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_FROM_DEVICE);
++		dma_unmap_single(dev, slot->dma_addr, ENET_RX_BUF_DMA_SIZE,
++				 DMA_FROM_DEVICE);
+ 		skb_free_frag(slot->buf);
+ 		slot->buf = NULL;
+ 	}
 -- 
 2.53.0
 
