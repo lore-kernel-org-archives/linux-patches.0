@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386792;
-	b=C8M3PITNqntuBOUL1NSufivGkPfDjy5vElLQh+c0jj3JnJ4YeWBeq24LdyPUBqx8ItGW
-	 s3O7167h0l//dHCzBNpm/Alax2jwEvPc4lIXGBeQUFI5c3TfK2zZ1WFzoiu/Y4hDxzlK9
-	 kYnB0fB5Zkx/i5VUDNzi+CjIwepDqh7GaUQlHDaEZ9tE23ezlUt3RD6CNBpMLgGR2/P8D
-	 2KHcds22uDg56TJrMFEaW4fp4PT0pvBQ/o2FFDCXIZqY4hnOwU/qh2K8JWXYstsJj8ANw
-	 7xtKqoGMvl1wkN+EFHqWkoP1fqRYbP13t6D+eHs9IuSeniMUIHL1a49yoWudIp+Z0bg==
+	t=1796386794;
+	b=ZWjqZbIRQww+mWc4xpEM9YWDy5k9glyPyTiFG4kw0bq8eyHUDvnJfTOPbrxok/zQ9MOI
+	 AjrZKZQb860J4dX+L95IoLTpR+XAojEY+QesgIOqopKfEmc99SNpwGHWlXk5+S6MlwLxt
+	 HMiifF4VI+oH3MF74Cmc1rEk2T9qJ/rIquGr1BHahRNIYwz2xvLdrXi6+HOVPYzku/+Wh
+	 +u2rAED/gfO6oGttTGzy0v3uaWRcLq5bAbjNhmiPuJCyRo5DWAFV3u4jvoOy86fzSGhpt
+	 uaV+EBjHwRbfgue32TJWbJ6O+qhWhQEy2LPL0uxzx9zBLiUbRsMl/C7BbRa3qu/BE6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386794;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yS6eQVAlfZDY+S26nyrgFI34iXC5lGi8x+VvDBD3JSA=;
-	b=BEr47DFxkfNqY3wnCcmIIfvLQNgmsNWBzJRTZjlpJcK7picirpti+NHu+CVsuNnXPzvK
-	 m7V0z0FV6prZQr8XMYUlch/nGNgJqAUpf4+zY4Ju65y9XnfNI4T1A1u2XVUi7YUDX2QXV
-	 jeWKi9N6Y5vu/a90lJIl5B9IfEPhVyCICA5pxlbzB+S2EgArxAiYFEQBIYndI4rkh7KpK
-	 JeKq1V5GqAYyGjONFF8MFMKEFowB6gnwlgblQbTSAYbESvGNGDso8Q2Hsvv6O8YRLZOy+
-	 BsD7i8P9ky2j8AvLOBWUVYTASdfJ5GqxiZw3Ed7/aWf0/EHWSndH7HwH/WDgXbVGoMg==
+	bh=qwebRnjQ3ivRALBwp40ytfVo3DJQrdIGXIpCxDTCG5M=;
+	b=K1IettLEKZBFXnqdjlZTUeaZqySXO5t+jmWgn8eAEpA66ugJcFTbJRpfZGUMVGxg3qe0
+	 gzpcuKLMmHJ3a/M/ZtSPIkQBhsJeUGFbayQ4KHtoqWfLZbSsViSIq4l6OjxGiBGRuQVh6
+	 hkcZNPsrb3uaumG6txZJrTSpzT3VLYxsODQsuZ42ctxpuBaNh5RQNvfzLFdAKtdWrGzRP
+	 rIv8KcDnKiiTr1gUf+FspWleJp/N9aR0btkEGc+qfTH28Wbgtj5YWZgE7ccsobRcR8fmy
+	 waZLan9auipNKdJdZQuPXNWAuFDM34CkcNkRD/6ARXqtoJSxw2Gab9igG4c7rG0y/4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F2neB8w5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="S/GlSJoY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B77606A322;
-	Fri,  4 Dec 2026 12:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5771A606A322;
+	Fri,  4 Dec 2026 12:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F2neB8w5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7621F000CE;
-	Fri,  4 Dec 2026 12:19:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S/GlSJoY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C479E1F000C2;
+	Fri,  4 Dec 2026 12:19:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386791;
-	bh=yS6eQVAlfZDY+S26nyrgFI34iXC5lGi8x+VvDBD3JSA=;
+	s=korg; t=1796386794;
+	bh=qwebRnjQ3ivRALBwp40ytfVo3DJQrdIGXIpCxDTCG5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F2neB8w5rpVXK497pVuNVMzIRUcFAWT8CuwYVRrkxTyt+b2zMhSEnBnYtIjO/I5Cu
-	 JDZaWnEfXBDh4TWeFnGXFBVjumKT6pkDdaC7ZkTXWHyE6OZvcflZE/u485vu8qyqyV
-	 ZaCiWJBud91L6ri4RVlS+ZEpHYVtQjOydwA5jevM=
+	b=S/GlSJoYZvr5qc+7juwEYj9Mwr59gb/Ykf7YEykHyQF34hfxjvF5xLy/rwkHK1GYa
+	 4NWInWjUkSNfq18U6OCwuqsR7DcE1OR9n+NGU/21IrYTF5+TFXNZIvcrbUGuV5wg6H
+	 RokzsEBffzVFAGrxIr4u7wmtNnlpp0dcug3YG1Zs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 6.6 1076/1167] RDMA/srpt: widen the indirect RDMA context counters
-Date: Fri,  4 Dec 2026 19:08:23 +0900
-Message-ID: <20261204100730.224186552@linuxfoundation.org>
+	Jiale Yao <yaojiale02@163.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.6 1077/1167] powerpc/eeh: NUL-terminate force recovery input
+Date: Fri,  4 Dec 2026 19:08:24 +0900
+Message-ID: <20261204100730.249425226@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,65 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Jiale Yao <yaojiale02@163.com>
 
-commit 013eb66a8ef25ef531bf41d79815948ab4938571 upstream.
+commit f294ebd827e7a2b831b1eef4aaf437f07b2c235e upstream.
 
-srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values
-stored in them is bounded by 255.
+eeh_force_recover_write() can fill its entire stack buffer from userspace
+and then pass the unterminated data to strncmp() and sscanf(). This can
+make the string helpers read beyond the buffer.
 
-n_rw_ctx counts the INDIRECT descriptors a command carries, and the count
-guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus
-data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to
-zero, and srpt_release_cmd() frees the contexts only when it is non-zero,
-so every scatterlist and RDMA context the command allocated leaks.
+Reserve the last byte and initialize the buffer so every accepted input is
+NUL-terminated. Propagate copy errors before parsing as well.
 
-n_rdma is not a descriptor count at all. It is the sum of the
-rdma_rw_ctx_init() return values, which is the number of work requests
-each context needs, accumulated by ioctx->n_rdma += ret. A handful of
-descriptors for large transfers can pass 255 on their own, with no
-unusual descriptor count involved. A wrapped n_rdma is then handed to
-atomic_sub_return(ioctx->n_rdma, &ch->sq_wr_avail) and tested by
-WARN_ON(ioctx->n_rdma <= 0), so the send queue work request accounting
-drifts too.
-
-Make both counters int, the type the values they accumulate already have.
-
-Fixes: b99f8e4d7bcd ("IB/srpt: convert to the generic RDMA READ/WRITE API")
+Fixes: 954bd99435b8 ("powerpc/eeh: Add eeh_force_recover to debugfs")
 Cc: stable@vger.kernel.org
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261025013748.3755639-4-yhlee@isslab.korea.ac.kr
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261029052948.2525048-1-yaojiale02@163.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/ulp/srpt/ib_srpt.c |    2 +-
- drivers/infiniband/ulp/srpt/ib_srpt.h |    4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ arch/powerpc/kernel/eeh.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/infiniband/ulp/srpt/ib_srpt.c
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -959,7 +959,7 @@ static int srpt_alloc_rw_ctxs(struct srp
- 	struct srpt_rdma_ch *ch = ioctx->ch;
- 	struct scatterlist *prev = NULL;
- 	unsigned prev_nents;
--	u8 n_rdma, n_rw_ctx;
-+	int n_rdma, n_rw_ctx;
- 	int ret, i;
+--- a/arch/powerpc/kernel/eeh.c
++++ b/arch/powerpc/kernel/eeh.c
+@@ -1647,10 +1647,12 @@ static ssize_t eeh_force_recover_write(s
+ 	struct pci_controller *hose;
+ 	uint32_t phbid, pe_no;
+ 	struct eeh_pe *pe;
+-	char buf[20];
++	char buf[20] = {};
+ 	int ret;
  
- 	if (nbufs == 1) {
---- a/drivers/infiniband/ulp/srpt/ib_srpt.h
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.h
-@@ -223,8 +223,8 @@ struct srpt_send_ioctx {
- 	struct ib_cqe		rdma_cqe;
- 	enum srpt_command_state	state;
- 	struct se_cmd		cmd;
--	u8			n_rdma;
--	u8			n_rw_ctx;
-+	int			n_rdma;
-+	int			n_rw_ctx;
- 	bool			queue_status_only;
- 	u8			sense_data[TRANSPORT_SENSE_BUFFER];
- };
+-	ret = simple_write_to_buffer(buf, sizeof(buf), ppos, user_buf, count);
++	ret = simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count);
++	if (ret < 0)
++		return ret;
+ 	if (!ret)
+ 		return -EFAULT;
+ 
 
 
