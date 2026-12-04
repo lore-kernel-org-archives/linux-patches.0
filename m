@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382390;
-	b=X5Pwmb28qXnGXBpdmFWbxl7zDJOEBsFWRwzeZiuMQ9rQ6GYLqwWg5Lk/U4iUX0NRKcvy
-	 eOGS75BDn3rMCW4X6HS7zO5497cypxEN2oeSNjXQbXfbsDFqpKaJQEMPuyYegdRcpO3Vz
-	 DLmw+u4UI1Q9EuWulxUJLeBkFUayF3dRMOwOocwtK9DBHadUD9R+OsoLyLaYVAQlNWxCg
-	 HEZr0EEYbhE6yV5BcHsZgDR5JpZLIMD2gQaNQ2bkG4FnMXn3VnL+6FQoFiQnuEnBP0+4J
-	 72+LPs2Ws47shRhvLRK9IlwEEw8DiTnAEQGpP+G3u2XE4LWr7kVKovv6goqZe6KS3Fw==
+	t=1796382393;
+	b=tMacelJVMAuU833qwt5wUQ0IkXccfl2KRQqSCeybD0VHOwh3txs7YkYL649VIx1WmrpH
+	 RFjLd/b30s6HfZ++rsSLVLJFqqzD3b5wSQT9UjkfZnvBEIvW/gMbA2YJVAkG+lHUh0tSA
+	 /Iza1i8gjfHIRtrdFJ/vh+a+Dr79xR2vYLbC9EVrcNoaYDSy+HtkWxOBfJekcQtoqytWH
+	 t3vmR0f3JoBBWUkwK1xK/wD/NHpy4p92wcurHLcdVF6yUBK2kyrlGcopb4KIJ6AfPbava
+	 tRiL5GUDRbqfteXDVPK1Rn1MGmzHFojV5ruYTxxnibOMNCEZU085swO6ihw6k0gqsgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382393;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n+3i7VE3ftfvfuBM1M9Ql0++JMvVGUNGUGAV5qVJ7Bs=;
-	b=MKzS/sJ/sS47CTYwhpRD0TppJmifcN0Kn3yp8SX0XI5jR5bCgybWfuWzDN1EyOd8r0jf
-	 Rm03sD3iAvRX2JcPGMu14WGBJ3ZE1CUZk/ERKh0I5FgPMT1VWHIy85uBs9+TRQF33z6Go
-	 hDJYiDkr8g9lEk1qy0rRwTE4EpHEJ0A6AEZ5YIbNSbUBhJMD56TWpAY88Czo+R7dEp1B1
-	 2DaiTw9XQXwr0zQAwK3oN2ekk1f6h4jsEl7ilS/0XRkuiPWp6Gt9T4qIrin/5G2yicKua
-	 XyIVRUdVjQi7Ky7RfwblF3aZpjfuebV5+D7pSEtCqaZL1BXwnOZJxDqnOogY3Y57yNg==
+	bh=xbb+TTJeByyMHYsuOYhQ6YMJC0evweUqFGSoxvdeivI=;
+	b=kNpFYWhshJXQ2MT2FREAiinT/ngNqzr8+7dLNHwd3+EZz1Y8N0uKqPn3MOSOiYeIZ08y
+	 VwGIqzGCL0EK2YY0Y8fjNkQKY5gh1vnu4IoyU77okLOe8nz3zobqgTMmUxOv8h8REslv/
+	 3702U++BFt645kQpj9xdQ8YsE+4Hb5XBQMCYJl0RSXWh1aqgNyngF4h6OU+rHk0FoST/u
+	 i8dQFxjWRFaEqaTMt5/lNmMHrjXJ4xNfN5iEvkjNMtWCvmtKJpDDHHDomZqMTeivD0TDZ
+	 RUg5gXU7n6rnYpIolylAmEWEZAl7P1jyJZx/2umW+BIeMiunijTkaDSs1RokjsET85w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=axVv91Sp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JRixhGxh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFFD606A322;
-	Fri,  4 Dec 2026 11:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662F2606A322;
+	Fri,  4 Dec 2026 11:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=axVv91Sp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E6D41F000C2;
-	Fri,  4 Dec 2026 11:06:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JRixhGxh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854B21F0092C;
+	Fri,  4 Dec 2026 11:06:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382390;
-	bh=n+3i7VE3ftfvfuBM1M9Ql0++JMvVGUNGUGAV5qVJ7Bs=;
+	s=korg; t=1796382392;
+	bh=xbb+TTJeByyMHYsuOYhQ6YMJC0evweUqFGSoxvdeivI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=axVv91SpvtYignw3MTzkwbJER1d3H7qy9bsxIWYq3Wzxf6yrDUAY4oW6uenkaAsHY
-	 eTFa55Kay0Or74ZalLI54Irprlh5lcgAERvUiDTyTNqWYJ/t9iDHAADvAmrFjwX4u9
-	 FI23O0h3FPTB8p29i8dK75Ph5Py/0wbSWinlJDd0=
+	b=JRixhGxhF0+9m2Kw6XOdWBecNCyOn2HbacPPL8Mlyl6khZVDDq7YKix5ANCogb1Cy
+	 nEg+d17Izp5/kFo/be0sPet2+cm/vReNWhtkENPTV+F9/fhnYLvXrsdGqLcVSKZmin
+	 GYaVaJfn1BuF6J+1HFYAB3KsKHvXPVM4q4EqWZRs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexandre Becholey <alex@becholey.ch>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 433/703] gpio: ljca: Validate the pin index of interrupt events
-Date: Fri,  4 Dec 2026 19:05:32 +0900
-Message-ID: <20261204100639.338432078@linuxfoundation.org>
+	rtm@csail.mit.edu,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>
+Subject: [PATCH 6.18 407/703] bpf: Restrict uprobe ctx writes to the registers ptrace can set
+Date: Fri,  4 Dec 2026 19:05:06 +0900
+Message-ID: <20261204100638.660395849@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,78 +68,175 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexandre Becholey <alex@becholey.ch>
+From: Jiri Olsa <jolsa@kernel.org>
 
-commit e6e2181c6920ff59ded349a100f80cf85d074601 upstream.
+commit ca44731a7009da1dbcdf1979438d1985d93331d1 upstream.
 
-ljca_gpio_event_cb() takes the pin index of every item in a GPIO
-interrupt event from the device and passes it to set_bit() on the
-reenable_irqs bitmap, which is only LJCA_MAX_GPIO_NUM (64) bits long.
-The index is a u8, so a malfunctioning or malicious device can set
-bits past the end of the bitmap, in the members that follow it in
-struct ljca_gpio_dev: the output_enabled bitmap, the connect_mode
-pointer and the irq_lock mutex. connect_mode is later dereferenced and
-written to by ljca_gpio_set_config() and ljca_irq_set_type(), so the
-device can flip bits of a kernel pointer that is then used for a write.
+Since commit 7384893d970e ("bpf: Allow uprobe program to change context
+registers") a uprobe program can write any field of struct pt_regs.
+Some of those fields are not plain user registers. The exit to user
+space loads them into the CPU:
 
-Until commit 4c4e6ea4a120 ("gpio: ljca: Fix duplicated IRQ mapping")
-an index without an IRQ mapping made irq_find_mapping() fail and the
-handler returned before set_bit(). Since that change nothing checks
-the index.
+  arch    field   exit path                        ptrace
+  ------  ------  -------------------------------  ------------------
+  riscv   status  csrw CSR_STATUS, a0              not in the regset
+  arm64   pstate  msr spsr_el1, x22                valid_user_regs()
+  x86-64  cs, ss  (cs & 3) == 0: iretq to ring 0   set_segment_reg()
+  x86-64  flags   iretq loads IF and IOPL          set_flags()
 
-A device bound to usb-ljca can trigger this by sending one GPIO
-interrupt event, once the gpiochip is registered, with an index that
-sets a bit of connect_mode which is still clear in a kernel pointer:
-175 (bit 47) on arm64, 174 (bit 46) on x86_64. The next GPIO line
-request then faults in ljca_gpio_set_config(). With dummy_hcd and
-KASAN, on arm64 (torvalds/master 067c5c24cef2):
+On riscv a program that sets sstatus.SPP in pt_regs.status makes
+ret_from_exception return to user code in supervisor mode. On x86-64 a
+program that writes a kernel selector to cs makes iretq return to
+ring 0.
+ptrace guards these fields, but the bpf verifier does not.
 
- Unable to handle kernel paging request at virtual address ffff7000023dfd30
- pc : ljca_gpio_set_config (drivers/gpio/gpio-ljca.c:212)
+Add arch_uprobe_regs_writable(). Each arch lists the registers that
+ptrace can set to any value, and kprobe_prog_is_valid_access() rejects
+writes to any other offset when the program is loaded:
 
-and on x86_64 (torvalds/master 7e1392a42ea2, nokaslr):
+  arm64:   x0 to x30, sp, pc
+  riscv:   epc, ra to t6
+  x86-64:  r15 to di, ip, sp
 
- BUG: unable to handle page fault for address: ffffc8800f5452b8
- RIP: 0010:ljca_gpio_set_config (drivers/gpio/gpio-ljca.c:212)
+The default is no writes, so arches without a list (and 32-bit x86)
+lose ctx writes for uprobe programs. Reads are not affected.
 
-Ignore event items whose pin index is not below the number of GPIOs of
-the chip. That number never exceeds LJCA_MAX_GPIO_NUM, because
-usb-ljca rejects larger values at enumeration, so set_bit() stays
-inside the bitmap. Valid items in the same event are still handled.
+flags on x86-64 and pstate on arm64 become read-only, including the
+condition bits that ptrace would let a debugger change. orig_ax is
+read-only too.
 
-The bug was found by AI agents (Claude Mythos and Claude Opus models). The
-analysis and the patch were reviewed by a human, who also reproduced the
-bug on x86_64 and aarch64 with current master.
+Kprobe programs that write ctx were already rejected when they were
+attached. Those that write one of these fields now fail to load.
 
-Fixes: 4c4e6ea4a120 ("gpio: ljca: Fix duplicated IRQ mapping")
+Fixes: 7384893d970e ("bpf: Allow uprobe program to change context registers")
+Reported-by: rtm@csail.mit.edu
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Becholey <alex@becholey.ch>
-Link: https://patch.msgid.link/20261113144432.1354180-1-alex@becholey.ch
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261118084451.12590-2-jolsa@kernel.org
+Closes: https://lore.kernel.org/bpf/30318.1794850523@30-11-166.wireless.csail.mit.edu/
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-ljca.c |   11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ arch/arm64/kernel/probes/uprobes.c |    6 ++++++
+ arch/riscv/kernel/probes/uprobes.c |    6 ++++++
+ arch/x86/kernel/uprobes.c          |   15 +++++++++++++++
+ include/linux/uprobes.h            |    5 +++++
+ kernel/events/uprobes.c            |    9 +++++++++
+ kernel/trace/bpf_trace.c           |   10 +++++++++-
+ 6 files changed, 50 insertions(+), 1 deletion(-)
 
---- a/drivers/gpio/gpio-ljca.c
-+++ b/drivers/gpio/gpio-ljca.c
-@@ -292,9 +292,14 @@ static void ljca_gpio_event_cb(void *con
- 		return;
+--- a/arch/arm64/kernel/probes/uprobes.c
++++ b/arch/arm64/kernel/probes/uprobes.c
+@@ -155,6 +155,12 @@ bool arch_uretprobe_is_alive(struct retu
+ 		return regs->sp < ret->stack;
+ }
  
- 	for (i = 0; i < packet->num; i++) {
--		generic_handle_domain_irq(ljca_gpio->gc.irq.domain,
--					packet->item[i].index);
--		set_bit(packet->item[i].index, ljca_gpio->reenable_irqs);
-+		u8 index = packet->item[i].index;
++bool arch_uprobe_regs_writable(int off, int size)
++{
++	/* From x0 to x30, sp, pc. */
++	return off + size <= offsetof(struct pt_regs, pstate);
++}
 +
-+		/* The pin index comes from the device, do not trust it */
-+		if (index >= ljca_gpio->gc.ngpio)
-+			continue;
-+
-+		generic_handle_domain_irq(ljca_gpio->gc.irq.domain, index);
-+		set_bit(index, ljca_gpio->reenable_irqs);
- 	}
+ unsigned long
+ arch_uretprobe_hijack_return_addr(unsigned long trampoline_vaddr,
+ 				  struct pt_regs *regs)
+--- a/arch/riscv/kernel/probes/uprobes.c
++++ b/arch/riscv/kernel/probes/uprobes.c
+@@ -126,6 +126,12 @@ bool arch_uretprobe_is_alive(struct retu
+ 		return regs->sp < ret->stack;
+ }
  
- 	schedule_work(&ljca_gpio->work);
++bool arch_uprobe_regs_writable(int off, int size)
++{
++	/* epc, from ra to t6. */
++	return off + size <= offsetof(struct pt_regs, status);
++}
++
+ unsigned long
+ arch_uretprobe_hijack_return_addr(unsigned long trampoline_vaddr,
+ 				  struct pt_regs *regs)
+--- a/arch/x86/kernel/uprobes.c
++++ b/arch/x86/kernel/uprobes.c
+@@ -1970,6 +1970,21 @@ bool arch_uretprobe_is_alive(struct retu
+ 		return regs->sp <= ret->stack;
+ }
+ 
++bool arch_uprobe_regs_writable(int off, int size)
++{
++	int end = off + size;
++
++	/* The 32-bit pt_regs has segments in front of orig_ax. */
++	if (!IS_ENABLED(CONFIG_X86_64))
++		return false;
++	/* From r15 to di. Not orig_ax, cs, flags, ss. */
++	if (end <= offsetof(struct pt_regs, orig_ax))
++		return true;
++	if (off >= offsetof(struct pt_regs, ip) && end <= offsetofend(struct pt_regs, ip))
++		return true;
++	return off >= offsetof(struct pt_regs, sp) && end <= offsetofend(struct pt_regs, sp);
++}
++
+ /*
+  * Heuristic-based check if uprobe is installed at the function entry.
+  *
+--- a/include/linux/uprobes.h
++++ b/include/linux/uprobes.h
+@@ -243,6 +243,7 @@ extern void arch_uprobe_init_state(struc
+ extern void handle_syscall_uprobe(struct pt_regs *regs, unsigned long bp_vaddr);
+ extern void arch_uprobe_optimize(struct arch_uprobe *auprobe, unsigned long vaddr);
+ extern unsigned long arch_uprobe_get_xol_area(void);
++extern bool arch_uprobe_regs_writable(int off, int size);
+ #else /* !CONFIG_UPROBES */
+ struct uprobes_state {
+ };
+@@ -304,5 +305,9 @@ static inline void uprobe_copy_process(s
+ static inline void uprobe_clear_state(struct mm_struct *mm)
+ {
+ }
++static inline bool arch_uprobe_regs_writable(int off, int size)
++{
++	return false;
++}
+ #endif /* !CONFIG_UPROBES */
+ #endif	/* _LINUX_UPROBES_H */
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -2706,6 +2706,15 @@ void __weak arch_uprobe_optimize(struct
+ }
+ 
+ /*
++ * Can a bpf prog write these bytes of pt_regs? An arch opts in and lists the
++ * registers that ptrace can set to any value.
++ */
++bool __weak arch_uprobe_regs_writable(int off, int size)
++{
++	return false;
++}
++
++/*
+  * Run handler and ask thread to singlestep.
+  * Ensure all non-fatal signals cannot interrupt thread while it singlesteps.
+  */
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -1351,8 +1351,16 @@ static bool kprobe_prog_is_valid_access(
+ 	if (off + size > sizeof(struct pt_regs))
+ 		return false;
+ 
+-	if (type == BPF_WRITE)
++	if (type == BPF_WRITE) {
++		/*
++		 * pt_regs also holds what the kernel restores on the way to
++		 * user space: cs and flags on x86, pstate on arm64, status on
++		 * riscv. A prog can write the registers of the task only.
++		 */
++		if (!arch_uprobe_regs_writable(off, size))
++			return false;
+ 		prog->aux->kprobe_write_ctx = true;
++	}
+ 
+ 	return true;
+ }
 
 
