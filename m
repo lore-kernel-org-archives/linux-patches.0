@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383721;
-	b=R/93v2S6UXo91LgvS6cCrvkP1mRyr9I2o73rzXpM7Hmc5WB+YxDIfdQc3OUB5l+s/zoU
-	 z1A1UwEJg0+XCzjsWiL3IqMvTOWmGqBRaqhR7tUrEWKVZRWxZqUHeuqWwVzVQSDjeirFI
-	 QUX2taP7Er2t5Wjcq1HO8KAVjAhLXG+AwTY87o6i7GQQ1qTf5OpfVpb5KCFrLu5oeStPz
-	 oG+6cLg89QFsexBz567gQsIAFE2rpu6LZajtt19tpeRgJOTBY0u6KbLk9Jk4+ZkzodiGe
-	 JsTk9HW//DXhDkIUE1KpTh93WHx7JcuVm4Iazg/txmwgSqzZe24Vp6fHDGFbBVYtbqA==
+	t=1796383723;
+	b=CuKk1d8MRED9BE8qBf/C6p6KGY43lPpZDTyp5JKZphHJuk5eR1z2mlEprXRJ/eie5dSz
+	 Cr6xdw8boRJqVboNAalgE21/Kl2kvxLfjItMfcDTdYyKTXE5Mw92OezYTvDl5gFa8YB6g
+	 28SI6W4qGkoTUjNBN0W5JZmRTWkN2arr2RT48WlWfsggobKprcZSWj11DqF1mST/FmiD3
+	 9ZtUzWfNXP+0TwpQNBmyqRvjX0uWMROaWbb07IBHH8vsdXn/m1k8nKkqGvERm8A4S4mLX
+	 L85mvTykeBCiaIhl1FGpVg8J+mLdr2uY3O20/0XQkEXpB5hG17W0ceU2z62uLwAOj/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=oawn3mRtu54KQN5Wq+ZrM3HouIHknZBzX5WBRnfgQEQ=;
-	b=0HB5AlBMT/1UI/3SR8Sy1SKrRN5yVlhrXXSf0KSRxxa5kY17MuNVLc9vM677TyzVVU3m
-	 YzHW7ooyqsB+GeiMUq1dBcGTDpteNi8GesIKjiW7wmZ9j75+VIcMs4NmLrcEJmVIDUcPR
-	 soId5zlRWCqHl4ycv2/WhS0LehE9y01tbM2zaqke/WyZesPIXLhNhhwlEvXF5Br89At9v
-	 QWgnmy/JsY0buhT99ys4o1JaDeSZ4/xLf83X/o5TY7Z7c9Gm6sEmGP/fok/I9+RR6tDOw
-	 Cxe72plNQM03ky81fMtflzfax05PYsCv2roOPqqz4xAiOU3ycyrYtUDaMuL2KklWZbA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VZCByrtRjOeLdCb1VS4fckKn21PLeweI+KOuXgeuGuk=;
+	b=dSmejC0fPYyAoaankSleaRk/u29VX0CU6kyVfqrZNrCYWSBAwgvOm1My9SjhXdKgkZGy
+	 22KjfCsAsP2nnGyYAJELM4NnsWPEQ84C57x5AlJ3OUNKU731zU7lBIVYRE7KeSR+NIexg
+	 dmL7luMIF7+VnpUX6otlO2EFV8W1kImMI4PsVXO7xNUeTtwIEMvfTm18qhF/BdX63kBzc
+	 kJtKJw9bJoqpMduVC+pvUklRomLXBhetGbQtf3Jkddvw1/0iP+LwTc7ub7lAiJsgMNRZ/
+	 uZgt8zQ5K9uTQDIPx5J9+Jc+nmoUJUPEXn95DpKssY9HnMY5ZrScxCO61zZObAtS3qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tp+GV93M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8Q8ljKd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2014E606A68F;
-	Fri,  4 Dec 2026 11:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C51606A69A;
+	Fri,  4 Dec 2026 11:28:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tp+GV93M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C880B1F000C2;
-	Fri,  4 Dec 2026 11:28:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8Q8ljKd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE501F0093A;
+	Fri,  4 Dec 2026 11:28:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383720;
-	bh=oawn3mRtu54KQN5Wq+ZrM3HouIHknZBzX5WBRnfgQEQ=;
+	s=korg; t=1796383723;
+	bh=VZCByrtRjOeLdCb1VS4fckKn21PLeweI+KOuXgeuGuk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tp+GV93MT3nLM0Fm6AE65h29N+NHLsS3JaIdjeaJ1m/Ga8RXa4ZIKOr4L1xWlDmv5
-	 5VH66Q16wiN+ch0K1KblOLrdZ9tRJM2UtLlab/lKC/EPiFdcAUlppRFVaRf57gUYdm
-	 FOtgIyjEa/Y3+e+l8uiWfJYz0H9lAA0JhzLd8NHM=
+	b=D8Q8ljKd+32UnatYitJYHK+mLhz374yKNdSh7+waygj9y420FsQefi7bVpZ8MTiga
+	 eDkNc+eeakXmNZVi2Uts2EfpOWSbDC+viXcfihSxWRziRORNs5ciBXa1EiIeSK3Akd
+	 f/rXPZfCXiaaUGiqz60TzdVf8VWUv8aDXT6KV3WA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 6.12 343/555] drm/vc4: Start shader code at varying offsets in its BO
-Date: Fri,  4 Dec 2026 19:06:26 +0900
-Message-ID: <20261204100623.096776458@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Andrey Misiurov <amisiurov@cloudlinux.com>
+Subject: [PATCH 6.12 326/555] drm/radeon: Bound GPIO I2C table entry count from VBIOS
+Date: Fri,  4 Dec 2026 19:06:09 +0900
+Message-ID: <20261204100622.322000351@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -61,206 +61,83 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Andrey Misiurov <amisiurov@cloudlinux.com>
 
-commit c0e1ed41ad86cf5230d64dc5f2c6d2e3aeb59937 upstream.
+commit 7345797c8652c976d18dc4be4bae632557c3bc38 upstream.
 
-VC4 is affected by the HW erratum GFXH-16: the QPUs can get stuck in a
-loop where instruction cache loads are evicted before they are used.
+radeon_atombios_i2c_init() derives the number of GPIO I2C entries from
+the size field of the VBIOS GPIO_I2C_Info table and stores a bus for
+every valid entry in rdev->i2c_bus[i], which has RADEON_MAX_I2C_BUS
+(16) slots.  A table that claims more than 16 entries makes it write
+past the end of the array into the rest of struct radeon_device.  A
+size smaller than the common header wraps the subtraction and the loop
+walks far past the table.  radeon_lookup_i2c_gpio() uses the same
+calculation.
 
-The QPUs of a slice share one instruction cache. Shader BOs are page
-aligned and the code always starts at offset 0, so instructions at the
-same position in different shaders end up mapping to the same cache sets.
-When the four QPUs of a slice run four different shaders, their fills
-evict each other, no instruction executes and the hangcheck resets the
-GPU.
+Reject undersized tables and cap the entry count at
+RADEON_MAX_I2C_BUS.
 
-Place each shader's code at one of four offsets, 256 bytes apart, inside
-its BO, and add the offset when relocating the shader record. Shader code
-is position independent, as the validator only accepts relative branches.
-The offsets are tracked per client, so shaders a given client creates in
-sequence (which tend to run together) start in different sets.
-
-Notice that this approach makes the livelock unlikely, but not impossible.
-The next commit will address the remaining cases.
-
-On a Raspberry Pi 3 running the issue's reproducer, GPU resets went from
-dozens in an hour to none.
-
+Fixes: f376b94fbc0a ("drm/radeon/kms: unify i2c handling")
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit ad5ddb2f77ff5e80b3c793f062dc1cad9907a2b9)
 Cc: stable@vger.kernel.org
-Fixes: 463873d57014 ("drm/vc4: Add an API for creating GPU shaders in GEM BOs.")
-Closes: https://gitlab.freedesktop.org/mesa/mesa/-/issues/16652
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-3-5b8adc2c84fe@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_bo.c               |   43 ++++++++++++++++++++++-------
- drivers/gpu/drm/vc4/vc4_drv.h              |   10 ++++++
- drivers/gpu/drm/vc4/vc4_validate.c         |    3 +-
- drivers/gpu/drm/vc4/vc4_validate_shaders.c |    7 ++--
- 4 files changed, 48 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/radeon/radeon_atombios.c |   22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/vc4/vc4_bo.c
-+++ b/drivers/gpu/drm/vc4/vc4_bo.c
-@@ -17,6 +17,7 @@
-  */
- 
- #include <linux/dma-buf.h>
-+#include <linux/overflow.h>
- 
- #include <drm/drm_fourcc.h>
- 
-@@ -836,6 +837,19 @@ int vc4_mmap_bo_ioctl(struct drm_device
- 	return 0;
+--- a/drivers/gpu/drm/radeon/radeon_atombios.c
++++ b/drivers/gpu/drm/radeon/radeon_atombios.c
+@@ -125,6 +125,22 @@ static struct radeon_i2c_bus_rec radeon_
+ 	return i2c;
  }
  
 +/*
-+ * QPUs sharing a slice's instruction cache can livelock evicting each
-+ * other's fills. Considering that shader BOs are page aligned, any code
-+ * at offset 0 maps every shader to the same cache sets. This makes a
-+ * livelock more likely to happen due to GFXH-16.
-+ *
-+ * Start each shader at one of four offsets, cycled per client, to spread
-+ * them across sets. The use of four different offsets is motivated by the
-+ * number of QPUs per slice (4 QPUs).
++ * The VBIOS table size is not checked against the image; cap the
++ * entry count to RADEON_MAX_I2C_BUS, the size of rdev->i2c_bus[].
 + */
-+#define VC4_SHADER_OFFSET_STEP	256
-+#define VC4_SHADER_OFFSET_NUM	4
++static int radeon_atombios_gpio_i2c_num_entries(uint16_t size)
++{
++	u32 bytes;
 +
- int
- vc4_create_shader_bo_ioctl(struct drm_device *dev, void *data,
- 			   struct drm_file *file_priv)
-@@ -844,6 +858,7 @@ vc4_create_shader_bo_ioctl(struct drm_de
- 	struct vc4_file *vc4file = file_priv->driver_priv;
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct vc4_bo *bo = NULL;
-+	u32 offset, size;
- 	int ret;
- 
- 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
-@@ -865,29 +880,37 @@ vc4_create_shader_bo_ioctl(struct drm_de
- 		return -EINVAL;
- 	}
- 
-+	offset = ((u32)atomic_inc_return(&vc4file->shader_offset_idx) %
-+		  VC4_SHADER_OFFSET_NUM) * VC4_SHADER_OFFSET_STEP;
++	if (size < sizeof(ATOM_COMMON_TABLE_HEADER))
++		return 0;
 +
-+	if (check_add_overflow(offset, args->size, &size))
-+		return -EINVAL;
++	bytes = size - sizeof(ATOM_COMMON_TABLE_HEADER);
++	return min_t(u32, bytes / sizeof(ATOM_GPIO_I2C_ASSIGMENT),
++		     RADEON_MAX_I2C_BUS);
++}
 +
- 	ret = vc4_grab_bin_bo(vc4, vc4file);
- 	if (ret)
- 		return ret;
- 
--	bo = vc4_bo_create(dev, args->size, true, VC4_BO_TYPE_V3D_SHADER);
-+	bo = vc4_bo_create(dev, size, true, VC4_BO_TYPE_V3D_SHADER);
- 	if (IS_ERR(bo))
- 		return PTR_ERR(bo);
- 
- 	bo->madv = VC4_MADV_WILLNEED;
-+	bo->shader_offset = offset;
- 
--	if (copy_from_user(bo->base.vaddr,
--			     (void __user *)(uintptr_t)args->data,
--			     args->size)) {
-+	/* Clear the memory around the code, which may come from the BO
-+	 * cache.
-+	 */
-+	memset(bo->base.vaddr, 0, offset);
-+	if (copy_from_user(bo->base.vaddr + offset,
-+			   (void __user *)(uintptr_t)args->data,
-+			   args->size)) {
- 		ret = -EFAULT;
- 		goto fail;
- 	}
--	/* Clear the rest of the memory from allocating from the BO
--	 * cache.
--	 */
--	memset(bo->base.vaddr + args->size, 0,
--	       bo->base.base.size - args->size);
-+	memset(bo->base.vaddr + offset + args->size, 0,
-+	       bo->base.base.size - offset - args->size);
- 
--	bo->validated_shader = vc4_validate_shader(&bo->base);
-+	bo->validated_shader = vc4_validate_shader(&bo->base, offset);
- 	if (!bo->validated_shader) {
- 		ret = -EINVAL;
- 		goto fail;
---- a/drivers/gpu/drm/vc4/vc4_drv.h
-+++ b/drivers/gpu/drm/vc4/vc4_drv.h
-@@ -277,6 +277,9 @@ struct vc4_bo {
- 	 */
- 	struct vc4_validated_shader_info *validated_shader;
- 
-+	/* Byte offset of the shader code in the BO. */
-+	u32 shader_offset;
-+
- 	/* One of enum vc4_kernel_bo_type, or VC4_BO_TYPE_COUNT + i
- 	 * for user-allocated labels.
- 	 */
-@@ -785,6 +788,11 @@ struct vc4_file {
- 	} perfmon;
- 
- 	bool bin_bo_used;
-+
-+	/* Counter picking the start offset of the next shader BO's code,
-+	 * see vc4_create_shader_bo_ioctl().
-+	 */
-+	atomic_t shader_offset_idx;
- };
- 
- static inline struct vc4_exec_info *
-@@ -1072,7 +1080,7 @@ bool vc4_check_tex_size(struct vc4_exec_
- 
- /* vc4_validate_shader.c */
- struct vc4_validated_shader_info *
--vc4_validate_shader(struct drm_gem_dma_object *shader_obj);
-+vc4_validate_shader(struct drm_gem_dma_object *shader_obj, u32 offset);
- 
- /* vc4_perfmon.c */
- void vc4_perfmon_get(struct vc4_perfmon *perfmon);
---- a/drivers/gpu/drm/vc4/vc4_validate.c
-+++ b/drivers/gpu/drm/vc4/vc4_validate.c
-@@ -861,7 +861,8 @@ validate_gl_shader_rec(struct drm_device
- 		void *uniform_data_u;
- 		uint32_t tex, uni;
- 
--		*(uint32_t *)(pkt_v + o) = bo[i]->dma_addr + src_offset;
-+		*(uint32_t *)(pkt_v + o) = bo[i]->dma_addr + src_offset +
-+					   to_vc4_bo(&bo[i]->base)->shader_offset;
- 
- 		if (src_offset != 0) {
- 			DRM_DEBUG("Shaders must be at offset 0 of "
---- a/drivers/gpu/drm/vc4/vc4_validate_shaders.c
-+++ b/drivers/gpu/drm/vc4/vc4_validate_shaders.c
-@@ -777,7 +777,7 @@ vc4_handle_branch_target(struct vc4_shad
- }
- 
- struct vc4_validated_shader_info *
--vc4_validate_shader(struct drm_gem_dma_object *shader_obj)
-+vc4_validate_shader(struct drm_gem_dma_object *shader_obj, u32 offset)
+ static struct radeon_i2c_bus_rec radeon_lookup_i2c_gpio(struct radeon_device *rdev,
+ 							       uint8_t id)
  {
- 	struct vc4_dev *vc4 = to_vc4_dev(shader_obj->base.dev);
- 	bool found_shader_end = false;
-@@ -791,8 +791,9 @@ vc4_validate_shader(struct drm_gem_dma_o
- 		return NULL;
+@@ -142,8 +158,7 @@ static struct radeon_i2c_bus_rec radeon_
+ 	if (atom_parse_data_header(ctx, index, &size, NULL, NULL, &data_offset)) {
+ 		i2c_info = (struct _ATOM_GPIO_I2C_INFO *)(ctx->bios + data_offset);
  
- 	memset(&validation_state, 0, sizeof(validation_state));
--	validation_state.shader = shader_obj->vaddr;
--	validation_state.max_ip = shader_obj->base.size / sizeof(uint64_t);
-+	validation_state.shader = shader_obj->vaddr + offset;
-+	validation_state.max_ip = (shader_obj->base.size - offset) /
-+				  sizeof(uint64_t);
+-		num_indices = (size - sizeof(ATOM_COMMON_TABLE_HEADER)) /
+-			sizeof(ATOM_GPIO_I2C_ASSIGMENT);
++		num_indices = radeon_atombios_gpio_i2c_num_entries(size);
  
- 	reset_validation_state(&validation_state);
+ 		gpio = &i2c_info->asGPIO_Info[0];
+ 		for (i = 0; i < num_indices; i++) {
+@@ -176,8 +191,7 @@ void radeon_atombios_i2c_init(struct rad
+ 	if (atom_parse_data_header(ctx, index, &size, NULL, NULL, &data_offset)) {
+ 		i2c_info = (struct _ATOM_GPIO_I2C_INFO *)(ctx->bios + data_offset);
  
+-		num_indices = (size - sizeof(ATOM_COMMON_TABLE_HEADER)) /
+-			sizeof(ATOM_GPIO_I2C_ASSIGMENT);
++		num_indices = radeon_atombios_gpio_i2c_num_entries(size);
+ 
+ 		gpio = &i2c_info->asGPIO_Info[0];
+ 		for (i = 0; i < num_indices; i++) {
 
 
