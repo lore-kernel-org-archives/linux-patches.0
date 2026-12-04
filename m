@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385094;
-	b=sbx0FIrkxfiGvI4dejuBt3b5GhgJx1AeyBaozYrhURLz5Ag7InEElMQCdBIOlvkQKscO
-	 9hrl0/YHRtKX21RtZUkqVuSpizLe4RU17C6b00FvLnty6WLoFDeHDN5C+GqetcN0iy+AJ
-	 nCPC8dyUfXhjkvMPqKxq8iCj3iBXAsKEO+c87oHbna3ra7Q4F8YNWtKBYx/eyH/NdISP8
-	 N9On4zE24uDTH4SG978RDMfMLXVGZhpHXyFii6o4F9f+NVnrQwdttrIcyf7WoMRzXBLdh
-	 r3pm+AMFq8UGxCj1pSLmAAC8LMrBTbIzLNFZG5Xqnl9DdMnj809lQb4011RydWHWJww==
+	t=1796385097;
+	b=A81LSAikMWtfktWbN8BoF1Rx9hk17k+aThg1WQef4bOE2DGEDvuI+w5H1yykf6jfi7BH
+	 rYcOtLeiDLmUlIxiOVGFi0+2xd5C577ysr4fU164Xak0n+rHx34/2BZbGDQLfogHjdzli
+	 FVPjBE5TXkOiEM6j0rpC2CnOH6Bnwf65TJ3nC7l7QRVs5wld/yy/nXFWdNvD+FGA0DExp
+	 xEwBnk9yuxnRywpKfTWc5ZVZ1T5EUwFxHjmbpEuczpCdHQhZsIneAAEUVY7B05OQGdywX
+	 aCTjpzrWPPHKqDoWThSsmYmLgWVFaMATKAPjvo3ZVgedl1h/qPkOE0DfVimQjo7EMJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=M4JEZuR85i9BCbfmeoWdQOEEViH7cMFe1Fd0am6NvGY=;
-	b=q7hONJCoa3/R+ZQIKVyNsX4ennCINB6Ft5sa6VDh2cnrNUu5z+TZA3viH8AfAGAo4H9f
-	 Ge/IE0dYMMKvtOjE6qUhnoLjeHoa10OrayUu4TAcpVjVqlaZhT1LJfTbqMBA3OX3HcG3Q
-	 baHoyOnqcISRfjKCHuaDWcbXJlvLj6gA7JCw1P0BbJ8JIU5pPw4qTqB8Ci3VluUN8xm9r
-	 H4/4wp0cGAbHndcxpkmYw+X3CnlHKBMHlCjewEfgFo8r7gA95hOgBkqukvI+ldB1YDDnQ
-	 G81BtmX+SiC6/kjz9V3TV9rgW+ZlLbEuku1q1wcksD/mdi1dnNU8JnVW1QT/nenz6Aw==
+	bh=Plo+jRdWbYsYv6oQjdgpsiYXXuys68MgNdk+xj6ZsHE=;
+	b=vRyuwYQQe2ubSBaykQRQabmERfKDAcmVFZGrltnf7m3CDqiNjV+L57NbrQyOm+or8c9L
+	 0bNzU61JvSRTYd2xLwrkw9VMhz4f/DHKbsjczfeWBpJViUti0Z1I8Iy438Yc6bD4Bk4Jr
+	 npbCZUMzkS74OUC7dsv8FjyG3f5svNaYsa6WubQMjigee4Q8jrB2jzDu4fOMAkT34Zl2k
+	 b6WlRiO89a3bJu8ju6nk+NPETqFvilZ7GvtcwbQtY59VZ1DXNmUWFRZzXlxkpxXmIqsQz
+	 KUpocLUpGTM98gLJGZnfVzK7PS1VqxkUq77UExGQgJxjOQEAt+gKJE4f1UOvYs49CWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPuCMCNF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ys10IDAq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B4AF606A32C;
-	Fri,  4 Dec 2026 11:51:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A182606A32C;
+	Fri,  4 Dec 2026 11:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPuCMCNF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B051F00933;
-	Fri,  4 Dec 2026 11:51:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ys10IDAq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1403F1F00935;
+	Fri,  4 Dec 2026 11:51:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385093;
-	bh=M4JEZuR85i9BCbfmeoWdQOEEViH7cMFe1Fd0am6NvGY=;
+	s=korg; t=1796385096;
+	bh=Plo+jRdWbYsYv6oQjdgpsiYXXuys68MgNdk+xj6ZsHE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yPuCMCNFI9dmNs2ynygckckb4VqEZ1aiiP/vaquc6zyFtkDNcPJ/awJKowRXs2+mK
-	 iJV6fm240z7zjEfo1CbxbWqO+DwSeqEM0Hgctse2MI5vQwdiyj5DGofS3pWJOi5MD2
-	 EnJUnEXgd9qCwwsXCEfUntahvKmZgegrEBOWrwcE=
+	b=ys10IDAq24N2li9Og2ni2MBOhOMmB6ESj6KfcwZli1vm4ulCzF8reA7AptJS2Y0f0
+	 qey2HMo3bnk79yOGVM9hA9op0OP5x6YsPVGVK2Tir9Dt5UHybKc7qSvQ8Xf1wfhQQd
+	 bYWaGj+KQq/YUcbuLNLHHrAVIw9euBuKwhr/rRdQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrei Vagin <avagin@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	Felix Fietkau <nbd@nbd.name>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0375/1167] proc: report SIGEV_NONE in /proc/pid/timers if target task has died
-Date: Fri,  4 Dec 2026 18:56:42 +0900
-Message-ID: <20261204100711.765304811@linuxfoundation.org>
+Subject: [PATCH 6.6 0376/1167] wifi: mt76: mt7921: honour FIF_FCSFAIL instead of hardcoding drop_err
+Date: Fri,  4 Dec 2026 18:56:43 +0900
+Message-ID: <20261204100711.791741641@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,81 +68,133 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrei Vagin <avagin@google.com>
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
 
-[ Upstream commit 0a27f795030ce6a2c71525b0544e3b13bba8828e ]
+[ Upstream commit f8794eb3ff6dedbba0337c5197626b62da0ef057 ]
 
-When a posix timer is created targeting a specific thread (using
-SIGEV_SIGNAL | SIGEV_THREAD_ID), it takes a reference to the target struct
-pid in timer->it_pid.  If the target thread subsequently terminates, its
-numeric tid is freed and can be recycled for an unrelated task.  However,
-the timer holds its reference to the original struct pid.
+When a monitor interface asks to see frames that failed their checksum,
+mac80211 passes the request down to the driver. mt7921 works out the
+answer, sends it to the firmware as a receive filter, and then configures
+the sniffer with a hardcoded byte telling it to drop those frames anyway.
+The answer is used once and never kept, so the sniffer never gets to see
+it.
 
-show_timer() in /proc/[pid]/timers previously called pid_nr_ns() directly
-on timer->it_pid without checking whether any task remained attached to
-that struct pid.  As a result:
+That matters to anyone using monitor mode to judge a link honestly, which
+is most of the reason to be in monitor mode at all.
 
-1. It reported the stale tid, which could mistakenly refer to a recycled
-   pid.
+Mark Anthony Agarro posted the same change for mt7925: keep what mac80211
+asked for on the phy, and read it back when the sniffer is configured.
+This does that for mt7921, and applies on top of it, since that patch is
+what adds the field.
 
-2. In the kernel, expired signals for dead target threads are dropped by
-   posixtimer_send_sigqueue() because posixtimer_get_target() returns
-   NULL, so the timer functionally acts as SIGEV_NONE.
+https://lore.kernel.org/linux-wireless/20260826091757.469953-1-markanthonyagarro@gmail.com/
 
-3. Checkpoint/restore tools (CRIU) parsing /proc/[pid]/timers would try
-   to restore a timer with SIGEV_SIGNAL | SIGEV_THREAD_ID targeting a
-   non-existent or unrelated thread.
+The stored value is read in one place only, configuring the sniffer, which
+has a single caller, and that call sits inside a branch reached only by a
+monitor interface. Nothing else changes.
 
-Check pid_has_task(timer->it_pid, timer->it_pid_type) in show_timer().  If
-the target task has died, override notify to SIGEV_NONE and report PID 0
-(e.g., 'notify: none/pid.0').
+Measured on an MT7922 with a read-only probe on the command as the driver
+sends it, so these are the driver's own bytes rather than an inference
+from what came back:
 
-Link: https://lore.kernel.org/20260816161216.984580-1-avagin@google.com
-Fixes: 57b8015e07a7 ("posix-timers: Show sigevent info in proc file")
-Signed-off-by: Andrei Vagin <avagin@google.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-Cc: Thomas Gleixner <tglx@linutronix.de>
-[ sashal: Replaced the missing it_pid_type with an inline (notify & SIGEV_THREAD_ID) ? PIDTYPE_PID : PIDTYPE_TGID, and kept this tree's older list_entry()/unlocked show_timer() instead of the hlist, guard() and posixtimer_valid() lines. ]
+  request  arm      drop_err
+  none     stock    1 1 1 1
+  none     patched  1 1 1 1
+  fcsfail  stock    1 1
+  fcsfail  patched  0 0
+
+Stock sends the drop byte whether or not anyone asked for it. Patched
+sends it only when nobody did. Withdrawing the request and making it again
+inside one driver load moves the byte back and forth, 0 then 1 then 0
+across three changes, so nothing sticks once set.
+
+If it does appear to stick when trying this against an MT7927, that is
+mac80211 rather than the driver. It raises the filter count
+unconditionally when a monitor comes up, but skips lowering it again for
+drivers that set NO_VIRTUAL_MONITOR, and that is the only chip in this
+family which does.
+
+Fixes: 914189af23b8 ("wifi: mt76: mt7921: fix channel switch fail in monitor mode")
+Signed-off-by: Devin Wittmayer <lucid_duck@justthetip.ca>
+Link: https://patch.msgid.link/20260826231029.39632-1-lucid_duck@justthetip.ca
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+[ sashal: added the missing u32 rxfilter field to struct mt792x_phy, since the prerequisite mt7925 patch that introduces it is absent; the rest matches upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/proc/base.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c   | 8 +++-----
+ drivers/net/wireless/mediatek/mt76/mt7921/mcu.c    | 2 +-
+ drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h | 5 +++++
+ drivers/net/wireless/mediatek/mt76/mt792x.h        | 1 +
+ 4 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 881c2d4846d7c..aa1cc9c5ee95c 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -2529,6 +2529,7 @@ static int show_timer(struct seq_file *m, void *v)
- 	struct k_itimer *timer;
- 	struct timers_private *tp = m->private;
- 	int notify;
-+	pid_t nr = 0;
- 	static const char * const nstr[] = {
- 		[SIGEV_SIGNAL] = "signal",
- 		[SIGEV_NONE] = "none",
-@@ -2538,6 +2539,12 @@ static int show_timer(struct seq_file *m, void *v)
- 	timer = list_entry((struct list_head *)v, struct k_itimer, list);
- 	notify = timer->it_sigev_notify;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+index aa112371c07ce..1d44922ae59e2 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+@@ -647,12 +647,8 @@ static void mt7921_configure_filter(struct ieee80211_hw *hw,
+ 				    unsigned int *total_flags,
+ 				    u64 multicast)
+ {
+-#define MT7921_FILTER_FCSFAIL    BIT(2)
+-#define MT7921_FILTER_CONTROL    BIT(5)
+-#define MT7921_FILTER_OTHER_BSS  BIT(6)
+-#define MT7921_FILTER_ENABLE     BIT(31)
+-
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
++	struct mt792x_phy *phy = mt792x_hw_phy(hw);
+ 	u32 flags = MT7921_FILTER_ENABLE;
  
-+	if (timer->it_pid && pid_has_task(timer->it_pid,
-+			(notify & SIGEV_THREAD_ID) ? PIDTYPE_PID : PIDTYPE_TGID))
-+		nr = pid_nr_ns(timer->it_pid, tp->ns);
-+	else
-+		notify = SIGEV_NONE;
+ #define MT7921_FILTER(_fif, _type) do {			\
+@@ -664,6 +660,8 @@ static void mt7921_configure_filter(struct ieee80211_hw *hw,
+ 	MT7921_FILTER(FIF_CONTROL, CONTROL);
+ 	MT7921_FILTER(FIF_OTHER_BSS, OTHER_BSS);
+ 
++	phy->rxfilter = flags;
 +
- 	seq_printf(m, "ID: %d\n", timer->it_id);
- 	seq_printf(m, "signal: %d/%px\n",
- 		   timer->sigq->info.si_signo,
-@@ -2545,7 +2552,7 @@ static int show_timer(struct seq_file *m, void *v)
- 	seq_printf(m, "notify: %s/%s.%d\n",
- 		   nstr[notify & ~SIGEV_THREAD_ID],
- 		   (notify & SIGEV_THREAD_ID) ? "tid" : "pid",
--		   pid_nr_ns(timer->it_pid, tp->ns));
-+		   nr);
- 	seq_printf(m, "ClockID: %d\n", timer->it_clock);
+ 	mt792x_mutex_acquire(dev);
+ 	mt7921_mcu_set_rxfilter(dev, flags, 0, 0);
+ 	mt792x_mutex_release(dev);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
+index f4e3c99bf729b..0c24831380060 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
+@@ -1046,7 +1046,7 @@ int mt7921_mcu_config_sniffer(struct mt792x_vif *vif,
+ 			.len = cpu_to_le16(sizeof(req.tlv)),
+ 			.control_ch = chandef->chan->hw_value,
+ 			.center_ch = ieee80211_frequency_to_channel(freq1),
+-			.drop_err = 1,
++			.drop_err = !(vif->phy->rxfilter & MT7921_FILTER_FCSFAIL),
+ 		},
+ 	};
+ 	if (chandef->chan->band < ARRAY_SIZE(ch_band))
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h b/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h
+index bb54832358f56..c2aecb08669ab 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h
+@@ -7,6 +7,11 @@
+ #include "../mt792x.h"
+ #include "regs.h"
  
- 	return 0;
++#define MT7921_FILTER_FCSFAIL		BIT(2)
++#define MT7921_FILTER_CONTROL		BIT(5)
++#define MT7921_FILTER_OTHER_BSS		BIT(6)
++#define MT7921_FILTER_ENABLE		BIT(31)
++
+ #define MT7921_MAX_AID                  20
+ 
+ #define MT7921_TX_RING_SIZE		2048
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
+index 6c347495e1185..47761acaf3c40 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x.h
++++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
+@@ -106,6 +106,7 @@ struct mt792x_phy {
+ 	s16 coverage_class;
+ 	u8 slottime;
+ 
++	u32 rxfilter;
+ 	u32 rx_ampdu_ts;
+ 	u32 ampdu_ref;
+ 
 -- 
 2.53.0
 
