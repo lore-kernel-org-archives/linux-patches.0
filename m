@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383281;
-	b=VMcYZRbhiGuHf2fy6NkT1nvkEw+e1gIVc2X+A0Y5VpbREickfhOAic65ABKkGJ43rw/w
-	 uarJNLpPviyXdj19NhhoXmlMMKVJ1XoOhm6csr3o+ITRivHdzwuAmusq3tqSmQDyPIjHk
-	 ZfcS60Ji3iVSV62xGCXFpmWR/+hiWNiG2akyTcw7z3ofguU4cuQhyRWN7Z+5vBwgZfDDp
-	 cdaUa8t5tCoYhFORV8FQ3+w9zOM4GQQHw93cL5tXvvARsYbDyOEu48LUXYQTxsKGmC4Dk
-	 s/HfV6Gozn2IjvfEiEAuJzHfwB1WVSmjDbNj3T5XgSDyrA8n9GZrnIKnZOKTew/XM8g==
+	t=1796383287;
+	b=kDc0t24rt1EsczuSqnLqnzPL64mbsun5M9MuRHtFmy85POl15UNflJDvTgJwTSTnLl7z
+	 4duad290HIAu6WjkcK4zM8mN5SSUBpNVbUC67xWpw2RCJejYOFUzQQZkvR1jHo0hBlPYB
+	 X4I54Qf93xdwO8psTGirLmllL/GxX0LnHv1TDN8d+wLtVN6IhSr59DR/+egaZhEOrQrzL
+	 Foro6GcywcZvXp/UJL7G705q3ZkExUnaLl2cwkhXbnuT5sGxM80WU5Rpy2NMAEjOo5kUg
+	 EMzX25b6Y5bXp0g5FQsZH1053n+XSH19beFsB8eMZcBDcQ+BaDwu9I3ujjaS2tUe01g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383287;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j1ldRoVu1inAEDBoPK9tmTqFABREEgfF2JfRbUvGN6E=;
-	b=U2K9ElDTH/u+1LKduZ0r/R/zqtQo3nQFEJeCEKFFjtT9yCjkLBgQ2IormSwUOxKmATGB
-	 l8BSSQcr6duthvvyTyDmDc9Gh5Om+IiLfADIzK20+igDF9OqC6O/3zJwNNaZ0XDmDkjHB
-	 I2Dugv/wgJS5aYL4S6F0ZnRR4ytASEcgq+E1Ert+osAnDd45TyBtzxzKgv324mMxEc5Dy
-	 AwjEs/Qv/Ey2xyZTODkXFHuomb+PRmmNCYxOSoRZFGhFxIVglQdVGkangU7xDG3aSodLk
-	 hMbL4qh6O2HY6RBP4jdF3j5OxvSjL8VmxBlx5hI5r7OvFOkeC7QVyQrDfiuggNKh/OQ==
+	bh=HxbmJFsomS902rbRVk/AFr1MdzT4ShzQATZATFtNhU4=;
+	b=k8bLerhrtRIl48AojTLhpqkfUo8gbUXGuCGsFTn7nfouW0RGuvY7Ax0xoWtWmWYkZ1AR
+	 fUUo1FIosf57dcVyXB/ct//OQiNFf+Lbc+LJcyoN4dk8svoB9bjJw78f/BOXCXhHDtOs5
+	 55HMZF0iDNHbCBw/KZUuJ69ywgwi8du6zTQQnKAPfUbW2uonkmpWhZ9kOpYP23JVzaKPE
+	 0Wev4vBaH5rMhMekTj3c4KA1WbjgJTJugszjblMrBBeBwu6F1B+ket9oc8OLnZU+HjUkp
+	 e9ZU/+6fszcnWC85YsF4PXRJmtQu9pOEJDScYHWeRBIFj+lkh5RhOkBTxhC+bfjZNCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V03YVM1J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoemBqqM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40A6606A332;
-	Fri,  4 Dec 2026 11:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876C4606A339;
+	Fri,  4 Dec 2026 11:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V03YVM1J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19DCB1F000C2;
-	Fri,  4 Dec 2026 11:21:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoemBqqM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060151F000CE;
+	Fri,  4 Dec 2026 11:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383281;
-	bh=j1ldRoVu1inAEDBoPK9tmTqFABREEgfF2JfRbUvGN6E=;
+	s=korg; t=1796383287;
+	bh=HxbmJFsomS902rbRVk/AFr1MdzT4ShzQATZATFtNhU4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V03YVM1JR+GhbisssEj5zCLDTkST69a5hN0RHSkV04TIVhKPEf23/qnw1bUtEMlc6
-	 7eYesakKs3XPDOCzAwmIMgdrOLf/zo31m7K8S2KDouqzJfuwqYG167oGJ8fA7+k2iW
-	 uBv32+Qx9GVIwNgX9LDXJopMvoF+/5U64rhId/Tc=
+	b=CoemBqqMVbUWQoFrcQKeyl4DB4pzQrLl2yq+n5ka+P50xgXi2ajtXcxZN2yc/LmHF
+	 k7yPGsiDr7btfQcuYhG2q0GtJrUEJt76b1jwEtgqrBxzp0o+oHwF+2/8G4rPbNfdQp
+	 j5UEr48M/GvclLltO9sLlPAYu1HnDoDsXff8nyLc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Moksh Panicker <mokshpanicker.7@gmail.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 133/555] iio: light: apds9306: fix PM reference leak in apds9306_read_data()
-Date: Fri,  4 Dec 2026 19:02:56 +0900
-Message-ID: <20261204100612.829055228@linuxfoundation.org>
+Subject: [PATCH 6.12 161/555] phy: ti: pipe3: Fix clock resource leak on probe errors
+Date: Fri,  4 Dec 2026 19:03:24 +0900
+Message-ID: <20261204100614.363467631@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,88 +69,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Moksh Panicker <mokshpanicker.7@gmail.com>
+From: Hongling Zeng <zenghongling@kylinos.cn>
 
-commit d378fceaafd79e0dc59d3546bda251a3058062c0 upstream.
+[ Upstream commit 6dc01e3516d79cf4d690d892499a0bd08a14285b ]
 
-apds9306_read_data() calls pm_runtime_resume_and_get() but several
-error paths return directly without calling pm_runtime_put_autosuspend(),
-leaking the runtime PM reference and preventing the device from
-autosuspending.
+When devm_phy_create() or devm_of_phy_provider_register() fails,
+the refclk that was enabled earlier is not disabled, causing a
+resource leak.
 
-Use PM_RUNTIME_ACQUIRE_AUTOSUSPEND() and PM_RUNTIME_ACQUIRE_ERR() to
-automatically handle runtime PM reference release on all return paths.
+Fix this by adding an error handling path to disable the clock
+when these functions fail.
 
-Fixes: 620d1e6c7a3f ("iio: light: Add support for APDS9306 Light Sensor")
-Signed-off-by: Moksh Panicker <mokshpanicker.7@gmail.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-[ adapted to 6.12.y: no PM_RUNTIME_ACQUIRE helpers, goto the put ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: 234738ea3390 ("phy: ti-pipe3: move clk initialization to a separate function")
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260909122630.1313205-3-zenghongling@kylinos.cn
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/light/apds9306.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ drivers/phy/ti/phy-ti-pipe3.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iio/light/apds9306.c b/drivers/iio/light/apds9306.c
-index db648e2cb5200..5e483cf4dc153 100644
---- a/drivers/iio/light/apds9306.c
-+++ b/drivers/iio/light/apds9306.c
-@@ -477,19 +477,21 @@ static int apds9306_read_data(struct apds9306_data *data, int *val, int reg)
- 
- 	ret = regmap_field_read(rf->intg_time, &intg_time_idx);
- 	if (ret)
--		return ret;
-+		goto out_pm;
- 
- 	ret = regmap_field_read(rf->repeat_rate, &repeat_rate_idx);
- 	if (ret)
--		return ret;
-+		goto out_pm;
- 
- 	ret = regmap_field_read(rf->int_src, &int_src);
- 	if (ret)
--		return ret;
-+		goto out_pm;
- 
- 	intg_time = iio_gts_find_int_time_by_sel(&data->gts, intg_time_idx);
--	if (intg_time < 0)
--		return intg_time;
-+	if (intg_time < 0) {
-+		ret = intg_time;
-+		goto out_pm;
-+	}
- 
- 	/* Whichever is greater - integration time period or sampling period. */
- 	delay = max(intg_time, apds9306_repeat_rate_period[repeat_rate_idx]);
-@@ -512,7 +514,7 @@ static int apds9306_read_data(struct apds9306_data *data, int *val, int reg)
- 						  APDS9306_ALS_INT_STAT_MASK)),
- 				       APDS9306_ALS_READ_DATA_DELAY_US, delay * 2);
- 	if (ret)
--		return ret;
-+		goto out_pm;
- 
- 	/* If we reach here before the interrupt handler we push an event */
- 	if ((status & APDS9306_ALS_INT_STAT_MASK)) {
-@@ -532,15 +534,16 @@ static int apds9306_read_data(struct apds9306_data *data, int *val, int reg)
- 	ret = regmap_bulk_read(data->regmap, reg, buff, sizeof(buff));
- 	if (ret) {
- 		dev_err_ratelimited(dev, "read data failed\n");
--		return ret;
-+		goto out_pm;
+diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
+index 91604c96f2294..de0c045f655c0 100644
+--- a/drivers/phy/ti/phy-ti-pipe3.c
++++ b/drivers/phy/ti/phy-ti-pipe3.c
+@@ -834,21 +834,39 @@ static int ti_pipe3_probe(struct platform_device *pdev)
+ 	 */
+ 	if (phy->mode == PIPE3_MODE_SATA) {
+ 		if (!IS_ERR(phy->refclk)) {
+-			clk_prepare_enable(phy->refclk);
++			ret = clk_prepare_enable(phy->refclk);
++			if (ret) {
++				dev_err(dev, "Failed to enable refclk %d\n", ret);
++				goto err_pm_disable;
++			}
+ 			phy->sata_refclk_enabled = true;
+ 		}
  	}
  
- 	*val = get_unaligned_le24(&buff);
+ 	generic_phy = devm_phy_create(dev, NULL, &ops);
+-	if (IS_ERR(generic_phy))
+-		return PTR_ERR(generic_phy);
++	if (IS_ERR(generic_phy)) {
++		ret = PTR_ERR(generic_phy);
++		goto err_clk_disable;
++	}
  
-+out_pm:
- 	pm_runtime_mark_last_busy(data->dev);
- 	pm_runtime_put_autosuspend(data->dev);
+ 	phy_set_drvdata(generic_phy, phy);
  
--	return 0;
+ 	ti_pipe3_power_off(generic_phy);
+ 
+ 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+-	return PTR_ERR_OR_ZERO(phy_provider);
++	if (IS_ERR(phy_provider)) {
++		ret = PTR_ERR(phy_provider);
++		goto err_clk_disable;
++	}
++
++	return 0;
++
++err_clk_disable:
++	if (phy->sata_refclk_enabled)
++		clk_disable_unprepare(phy->refclk);
++err_pm_disable:
++	pm_runtime_disable(dev);
 +	return ret;
  }
  
- static int apds9306_intg_time_get(struct apds9306_data *data, int *val2)
+ static void ti_pipe3_remove(struct platform_device *pdev)
 -- 
 2.53.0
 
