@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388195;
-	b=dHXfVsz4WRfAw33DSUmYuQPKmYExlZZ57A4S+nWNZkvL3BK/5YIov4MP0r3RL89X8gZ1
-	 sadtFui8zegxygkqHOA6kAkpqaiHsGvo4yA6wHyz5BEEauubUfnXIIZM5MKWq6wbnVPba
-	 mGnRfo12iJRQ2rILvbhBPS53ZwQkpHgHW+/PHP9pfTKL9zav8hPoUqfvPEgxK6i8i8Gdd
-	 /s/Q6Pu7M0gSXrkNIur24JlqqFMz0gcy4AsJw15mg8olBQ9DLdtX4Gk3yBDkVx3ARSV1A
-	 GbyvkH4vNZX5GwV+BwL2/AfW07TTBgzVu48Q/2Du5jSYugqveMxdja6K/fn6ZyVXqwQ==
+	t=1796388197;
+	b=JDYqLozxZG3XZj01pswj/FdzhREWb5H81XQhFRzir/AZNgkP4pwMtw89EvxnaD99N+d0
+	 QEla+YZoWCPLwsrMio+rdtlq7y/tyiqT5vdP9a05z78EVLuMQrITJSKUNxxfpd4uyyWXz
+	 Lqh0jdHWCAHJNBw/c2C0Rs66F5jGIaATZHXf6ynowpOW53sVklUknh0lKteptzRSoARse
+	 gQ7VsgbgI4OP72rKk0Iaf8xakGXmhzf04HTZUwsWjQWgeXlfuQHeMwt5tTevhi5b++ve0
+	 F+Bs2vpHjGGR1caeAO/vHOdu3hIzVxxg2zVlAaDTuphuLI7RCsMkBH967fXTjzuK+Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388197;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MrhSSDloXsO6oPb5zFgkaIqw0O+cy5fZDJpQxq4S8Fw=;
-	b=LJbkTpx+r/6TXAPx7+IcDpCaopk53VdpZYpHKIBh7go3yJ9U1biC+FR4esLM1OSeyEF5
-	 c92SAKJogMwCOt8UPP2tvv2T2fTh1lrkBh28038xrXvcL/Pg8rtZZlOeEgQjbTIHeQsuf
-	 p53hT3irnecPZkDReDD0e6IPkPfNjGfGMMLPd6qToSGs1CU7Yf8inxyYG6sI1Mack6jJ/
-	 f5i5YPc4Pe65DeAX9cJwMR3D1TS9czZYQv1I7vwC+7/piXv24mg7CfDmAQDfpvB5big2g
-	 4EIF6jg78lnZP6f60+e+AsH7VRAC2lf0ypSsfrAwSTCS8tdXk0To5GJCBn6404faC3Q==
+	bh=JpJ2IvCccJflk8JLB0p9enTT5kq33HBgltnaSXFkwtA=;
+	b=vLE+PswWUX4RzVM8bgjis3oUUZy5lup9IraZU0KmL3LtkPJd7Js0kIvnRdpVojPQzt9L
+	 T4UVxH+yQllhi6u14FMaQsG/oc9Db8hp29B5rUTSVGB6ydHCNZUhgak+hfAU1WMhDR8ke
+	 K2eo0IUSkf39rKylQ8xTLbrHE4msSuIfYA30fRk9iqwRtZ5zp7eK2UQocDshkmCDCKNNg
+	 1GrEt0BAKgnxFdRCC+c1FgRKK+mnFVU5uItL2VdyyD0UtwS1NkT1e/JarkJAXpjvhoKs1
+	 B36IRunloBEy0/CXAmZ9mfJnaZT5zRGR4Cp543yvnLgrM1T7ZufBugIddoQjeqOGZmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UywEevAa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MnuNa+zj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7324C606A32D;
-	Fri,  4 Dec 2026 12:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC603606A332;
+	Fri,  4 Dec 2026 12:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UywEevAa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3E9F1F000C2;
-	Fri,  4 Dec 2026 12:43:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MnuNa+zj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297421F0092C;
+	Fri,  4 Dec 2026 12:43:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388195;
-	bh=MrhSSDloXsO6oPb5zFgkaIqw0O+cy5fZDJpQxq4S8Fw=;
+	s=korg; t=1796388197;
+	bh=JpJ2IvCccJflk8JLB0p9enTT5kq33HBgltnaSXFkwtA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UywEevAa+/c75J+Cjlpuazzl3fhIESqXME+QD/D2ZCwAFMQRs/gM5nAg47A8gxXw4
-	 rhzyPJ9y6iy5IFdldbO004svgSo7EMZHF0kc7B7Rl6eotI+zMxCFG23O0DNrC+SCWW
-	 AmItYvGIQNTepH8gEH1OhtV3R8+sQDvAgt1RUi7Q=
+	b=MnuNa+zj51V5DZjDt1e/Ie/9kjGu/87T4QuK1XeDSeDUWFcxXY0bBUQdGo6yapXEE
+	 Z2SGLGifpkd4fAqNUdhAnvBVKZSk4JZsTNBELxXF1q4lrGq/5RU8Xew3GCX9X+02B+
+	 Sc+cDSPJW2li7Mpo8VmcDQRiveK9ezZaqTDumxpc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.1 0520/1059] software node: only let the owner release a managed node
-Date: Fri,  4 Dec 2026 19:00:51 +0900
-Message-ID: <20261204100657.703930403@linuxfoundation.org>
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>
+Subject: [PATCH 6.1 0521/1059] timekeeping: Read getboottime64() offsets under the sequence counter
+Date: Fri,  4 Dec 2026 19:00:52 +0900
+Message-ID: <20261204100657.727856586@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,82 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-commit f8623ce596492d2e96ca57eeec992938d3d79f00 upstream.
+commit 385b5ec1f31dd39297578eed42be74b07ae74017 upstream.
 
-device_create_managed_software_node() creates a node whose lifetime is
-tied to the device it was created for. software_node_notify_remove() is
-called for every device that has the node as its fwnode (primary OR
-secondary) and, if the node is managed, unconditionally detaches it from
-that device and drops the creation reference.
+getboottime64() computes the wall-clock boot timestamp from offs_real
+minus offs_boot without checking tk_core.seq. A concurrent timekeeping
+update can leave the reader with an inconsistent pair of offsets or,
+on 32-bit systems, a torn 64-bit offset, producing an incorrect boot
+timestamp.
 
-This breaks when the node is shared with another device. Example: the
-i2c-designware copies the parent's fwnode to the adapter's struct device.
-When the adapter is deleted, it releases the reference that belongs to
-the owner and the latter ends up with a dangling pointer.
+Read both offsets under tk_core.seq and retry if an update overlaps
+the sample. Convert the resulting local value to a timespec64 afterward.
 
-Record the device's "manager" and only perform the actual release when
-notify is called for that "owner" device.
-
-Note that it was never the intention that managed software nodes would
-be shared, but descendants reusing ancestor firmware nodes is not
-uncommon and such use is hard to predict when allocating software nodes.
-
-Reported-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
-Closes: https://lore.kernel.org/all/20261009164241.923756-2-balasubramani.vivekanandan@intel.com/
-Fixes: 151f6ff78cdf ("software node: Provide replacement for device_add_properties()")
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Fixes: 0f485f88656a ("drm/xe/i2c: use device_create_managed_software_node()")
-Reviewed-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
-Tested-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Fixes: 7c3f1a573237 ("Introduce boot based time")
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Acked-by: John Stultz <jstultz@google.com>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261102-swnode-only-owner-release-v1-1-ee4c9022a629@oss.qualcomm.com
-[ johan: drop temporary variable; skip clearing owner field;
-         mention reuse not intended in commit message ]
-Signed-off-by: Johan Hovold <johan@kernel.org>
+Link: https://patch.msgid.link/20261030054227.35453-2-dennylin0707@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/base/swnode.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ kernel/time/timekeeping.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/drivers/base/swnode.c
-+++ b/drivers/base/swnode.c
-@@ -18,6 +18,8 @@ struct swnode {
- 	struct fwnode_handle fwnode;
- 	const struct software_node *node;
- 	int id;
-+	/* Device the managed node's lifetime is tied to. */
-+	struct device *owner;
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -2252,7 +2252,13 @@ void update_wall_time(void)
+ void getboottime64(struct timespec64 *ts)
+ {
+ 	struct timekeeper *tk = &tk_core.timekeeper;
+-	ktime_t t = ktime_sub(tk->offs_real, tk->offs_boot);
++	unsigned int seq;
++	ktime_t t;
++
++	do {
++		seq = read_seqcount_begin(&tk_core.seq);
++		t = ktime_sub(tk->offs_real, tk->offs_boot);
++	} while (read_seqcount_retry(&tk_core.seq, seq));
  
- 	/* hierarchy */
- 	struct ida child_ids;
-@@ -26,7 +28,6 @@ struct swnode {
- 	struct swnode *parent;
- 
- 	unsigned int allocated:1;
--	unsigned int managed:1;
- };
- 
- static DEFINE_IDA(swnode_root_ids);
-@@ -1110,7 +1111,7 @@ int device_create_managed_software_node(
- 	if (IS_ERR(fwnode))
- 		return PTR_ERR(fwnode);
- 
--	to_swnode(fwnode)->managed = true;
-+	to_swnode(fwnode)->owner = dev;
- 	set_secondary_fwnode(dev, fwnode);
- 
- 	if (device_is_registered(dev))
-@@ -1154,7 +1155,7 @@ void software_node_notify_remove(struct
- 	sysfs_remove_link(&dev->kobj, "software_node");
- 	kobject_put(&swnode->kobj);
- 
--	if (swnode->managed) {
-+	if (swnode->owner == dev) {
- 		set_secondary_fwnode(dev, NULL);
- 		kobject_put(&swnode->kobj);
- 	}
+ 	*ts = ktime_to_timespec64(t);
+ }
 
 
