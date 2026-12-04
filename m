@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385955;
-	b=XeK2W4UJ7T7aC0jX0Apu8Mqui/5/RM6cEryO4XJASiCNIbKgsq+1tAUO/JE5d7NONHKE
-	 XaxK+SHIIcScy41zU6yAK0EgdGKBPky2Tl4a8ORV2LpoBYmYs0Ee4WiFufYwcHnZSb9t1
-	 D0WCc3H+1viBak7v7pkYivadlb828oVfjP1sZMD/p/1jBXbv8cvtPQaTxHFYRRe2Zdzpc
-	 SpRE1iA+g+KUoXf863fV2U3S3kwX5bBWd1rOEbvoRwgama5Z+UM4/rZVlDTNOZQMRilND
-	 RjwUb4obGCJ8hJmbymvaXr7d0l/0PkIy+DrjIWx0GdsIXMynNoxWIF9ZkVpG5krd4ew==
+	t=1796385957;
+	b=UjwpCLDO3sNar5cOBf5kA1H7XolU9nli8+5Z14mjZSQX6Ypx6kkdOZdpt+Z7HwW/RSD5
+	 nmtuM421d6HT4q01R/V7RA0PA1f0Eya7VDae9GH9CBlis1B6csTGh1by2IfnGnXp5rlZ4
+	 MB7r49/jGfVQq1wpqlfwNabTP+Lv9xImfwLL9Ray2uXVquBin04sQ7Cznt8HXu3c8I4l0
+	 vOC8JN7oTUlGww3+Gqr2MQnVZ8K/XTP4YOTfD2jxBnqQkl7/f1s7IoOJUTbd7ERpuGtyo
+	 DXhAbQyV1KY6BMuXFn5gWNb9Cys8SeBQtuHkSqawVXE8COGYz+aWHqi0H1Yt2EN20VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385957;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rvN6Ka81ToJ3kYcNro6PtTZ1C5h9Pug9kVeYm5GuMHc=;
-	b=BCKsP627DnK7AHOnzI7Hfew3w1xcuvzMuSelShw5IloAEOtkVe/DI0wrYUgtqIYjPRLp
-	 y1lEkfHdZxkPdpNLecrRnyy5ATfc9Xc9wRYGTt0w6ulJzkRiUNS3bE0wBSlI4hMsCYJNZ
-	 f3yZMInr83oq5dfVsZNna3o6GyJ/Tw4A17JwkJVkzdh6a94qRMOrYdm+u1+rw+rVvbwOr
-	 P6vi8Woj0TPfpEU94bQMbfHCCtd7bQBtFgCGsooNYAMWMedvVR3jyCwBIaV9Ph9JVavGV
-	 zVfd5IasKQhnvEkSNrp4ShKANXjMVb9efF1LeIcW0kaG7DD/V/qYqV+LoQarS9uDxag==
+	bh=t+xx35XNXVDDShtS5A1T4Z9tMbQxnrmg+LtQTi9ViXE=;
+	b=t/37FnjR65sVMRsFi+9GIduct34GH7K3jWMwXEmaYXB5w1wkYM0QbKOJBrJbvgJwp64s
+	 HUuo81ijgGkxsQzJAJDMtUIhxtu/lr8gKAiy/oWdeZ9untp0n+IwSA5Kei/GivjmpBcjk
+	 h94hpMocFz2S6WnqoK7dCL7mAucsBotSDk3TIz83Nfv6D0qDCd6eBvA6rqwZQZcwFgdh1
+	 BmifHU0xhvNUuIv6tRt+ywrJ/qpRqDKnLLtVvBY1r6xswnxvU9vRu16yLyLCA2m/o2sbK
+	 nkT+08qKDzm5jAhKwLX4c434ANvVXSpqIrFhQ+HZJkdtIVYce27p5rKXk1f2gaIrYyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vhKXFof2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XCY1Jwln;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB425606A32C;
-	Fri,  4 Dec 2026 12:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A37606A32C;
+	Fri,  4 Dec 2026 12:05:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vhKXFof2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63FA01F000CE;
-	Fri,  4 Dec 2026 12:05:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XCY1Jwln
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C3421F000C2;
+	Fri,  4 Dec 2026 12:05:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385954;
-	bh=rvN6Ka81ToJ3kYcNro6PtTZ1C5h9Pug9kVeYm5GuMHc=;
+	s=korg; t=1796385957;
+	bh=t+xx35XNXVDDShtS5A1T4Z9tMbQxnrmg+LtQTi9ViXE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vhKXFof2H9TG321h7m4pwjzLAy0H+sWFOhJfYGKN4iDYDMP1GtSKUQpByby0WqG3z
-	 2vyjbVgExywnV9W7oTbM71b1WuBXj1GQFJKKs2CURYrno9y4NrYpfjWRHJfsF1HDzu
-	 EoqiDMP2/Iu3j5S6QWc2xTFEz2exsHduG/BOa4oY=
+	b=XCY1JwlniuXx+zLiNGtUzYqquQ3YubSWqgfCozwGM/P56R3OhNPA9rM+srEv17HDp
+	 E6lZ9kNe/X+XnykFNJSuE+F4I++MaPhEOrezu//rx9XApyWPLiPKUyqIqQTkrJ1Lo7
+	 ljUM+/WKsE/e+HKxNKwlIkdg+lvXYPol3DpZJh58=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunwoo Kim <imv4bel@gmail.com>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0722/1167] tcp: do not coalesce segments after FIN
-Date: Fri,  4 Dec 2026 19:02:29 +0900
-Message-ID: <20261204100720.881423774@linuxfoundation.org>
+Subject: [PATCH 6.6 0723/1167] net: gro: do not undo remote checksum offload on merged packets
+Date: Fri,  4 Dec 2026 19:02:30 +0900
+Message-ID: <20261204100720.906465722@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,135 +68,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunwoo Kim <imv4bel@gmail.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 1c46780dec48893b8c25fd5e33a3127e8dc39dd4 ]
+[ Upstream commit c817ec1b06875b98460fbd19591be541bc3fa924 ]
 
-A FIN consumes a sequence number. If another FIN segment is coalesced
-into an skb that already carries FIN, end_seq advances to account for
-the additional FIN, but tcp_flags still contains only one FIN bit.
+skb_gro_flush_final_remcsum() calls skb_gro_remcsum_cleanup() to undo
+the checksum adjustment done by skb_gro_remcsum_process() when the
+packet was not consumed by GRO.
 
-When the preceding gap is filled and tcp_ofo_queue() processes the
-coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive
-path consumes all data in the skb, copied_seq advances by the data
-length and one sequence number for FIN. If three or more FIN segments
-have been coalesced into one skb, tcp_inq() can still return a positive
-value after the receive queue becomes empty and the SOCK_DONE adjustment
-is applied.
+When the inner handler merged the packet (NAPI_GRO_CB(skb)->same_flow
+is set), grc->offset can no longer be trusted:
 
-TCP_ZEROCOPY_RECEIVE is another consumer affected by this state.
-tcp_zerocopy_receive() takes its length from tcp_inq() and follows
-skb->next without checking for the end of the receive queue.
+- skb_gro_receive() either gives the frags or the head of the skb
+  to the held packet, or uses __skb_pull(skb, offset) before adding
+  the skb to the frag_list of the held packet.
 
-Software kTLS receive is one consumer affected by this state. When
-strp->copy_mode is false, tls_strp_msg_consume() calls the TCP helper
-tcp_read_done() to consume the current TLS record. In the reproducer,
-tcp_read_done() consumed the record data and one FIN before freeing the
-receive skb.
+- skb_gro_receive_list() uses skb_pull(skb, skb_gro_offset(skb)).
 
-When kTLS looked for the next record, tcp_inq() reported at least
-TLS_HEADER_SIZE bytes even though the receive queue was empty.
-tcp_recv_skb() returned NULL, so tls_strp_load_anchor_with_queue() hit
-WARN_ON_ONCE() and returned without updating the anchor.
+grc->offset is relative to the original skb->data, so the 2-byte
+read-modify-write done by skb_gro_remcsum_cleanup() can land in
+the payload of a packet which now belongs to the GRO packet.
+pskb_may_pull() can also be called on this frag_list member.
 
-Since tcp_inq() had reported at least TLS_HEADER_SIZE,
-tls_strp_read_sock() proceeded to tls_strp_check_queue_ok().
-skb_shinfo(strp->anchor)->frag_list still pointed to the freed receive
-skb. tls_strp_check_queue_ok() then read TCP_SKB_CB(first)->seq through
-the stale pointer, causing a use-after-free.
+With fraglist GRO, this can also be a use-after-free:
+pskb_may_pull(skb, skb_gro_offset(skb)) in skb_gro_receive_list()
+or udp_gro_receive_segment() releases the first page fragment if it
+only contains headers. NAPI_GRO_CB(skb)->frag0 and frag0_len are not
+updated, so skb_gro_remcsum_cleanup() takes the fast path and writes
+through frag0 into a page the skb no longer holds a reference on.
+The non merged case, where frag0 is used after this pull, is handled
+in the following patch.
 
-The reproducer followed this call path:
+For skbs merged by skb_gro_receive(), the cleanup can be skipped:
+the skb is freed, or its headers are rebuilt from the head skb in
+skb_segment().
 
-  tls_rx_rec_done()
-    tls_strp_msg_consume()
-      tcp_read_done()                       // frees the receive skb
-    tls_strp_check_rcv()
-      tls_strp_read_sock()
-        tls_strp_load_anchor_with_queue()   // returns after WARN_ON_ONCE()
-          tcp_recv_skb() == NULL
-        tls_strp_check_queue_ok()
-          TCP_SKB_CB(first)->seq            // reads the freed receive skb
+Fraglist members keep their own inner headers, as skb_segment_list()
+only copies the link-layer and tunnel headers from the head skb.
+Their checksum can not be right in all cases: a packet forwarded with
+its tunnel header needs the original value, while a VXLAN packet
+decapsulated locally needs the adjusted one, as vxlan_remcsum() only
+adjusts the head skb. Make skb_gro_receive_list() refuse packets with
+skb->remcsum_offload set, so that fraglist members never carry an
+adjusted checksum.
 
-KASAN reported:
+This affects VXLAN (VXLAN_F_REMCSUM_NOPARTIAL) and GUE
+(FOU_F_REMCSUM_NOPARTIAL).
 
-  BUG: KASAN: slab-use-after-free in tls_strp_check_queue_ok.isra.0+0x5f/0x100
-  Read of size 4 at addr ffff888103169ca8 by task ktls-server/71
-  ...
-  Call Trace:
-   <TASK>
-   ...
-   tls_strp_check_queue_ok.isra.0+0x5f/0x100
-   tls_strp_check_rcv+0x2a9/0x400
-   ...
-   tls_sw_recvmsg+0x3ce/0xa10
-   ...
-   sock_recvmsg+0xea/0x100
-   __sys_recvfrom+0x142/0x1f0
-   ...
-   __x64_sys_recvfrom+0x76/0x90
-   do_syscall_64+0xdd/0x4a0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   ...
-   </TASK>
-  ...
-  Freed by task 71:
-   ...
-   napi_skb_cache_put+0x24/0xf0
-   skb_attempt_defer_free+0x183/0x3b0
-   tcp_read_done+0x2d4/0x340
-   tls_strp_msg_consume+0x45/0x80
-   tls_sw_recvmsg+0x3c4/0xa10
-   ...
+This was found while fixing a report from Taesoo Kim and Cen Zhang,
+who used LLM assisted code analysis and provided reproducers.
 
-In tcp_try_coalesce(), skip coalescing when the destination skb already
-carries FIN. tcp_add_backlog() calls skb_try_coalesce() directly instead
-of using this helper, so add the same check there. Since both paths check
-only the destination skb, a final segment carrying data and FIN can still
-be coalesced into an skb without FIN when the other coalescing checks pass.
-
-Fixes: e93a0435f809 ("tcp: allow segment with FIN in tcp_try_coalesce()")
-Fixes: 4f693b55c3d2 ("tcp: implement coalescing on backlog queue")
+Fixes: 26c4f7da3e41 ("net: Fix remcsum in GRO path to not change packet")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/au3HMfqNW3_DRMqS@v4bel
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261104151042.1157782-2-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: adapted context to use mptcp_skb_can_collapse() and the TLS decrypted check in place of tcp_skb_can_collapse_rx(), adding the same two FIN checks. ]
+[ sashal: adjusted the placement of the remcsum_offload check in skb_gro_receive_list() because this tree lacks the pskb_may_pull() call that upstream has there (the pull is in the UDP caller). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_input.c | 4 ++++
- net/ipv4/tcp_ipv4.c  | 2 ++
- 2 files changed, 6 insertions(+)
+ include/net/gro.h | 8 +++++++-
+ net/core/gro.c    | 7 +++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 2efd492f40001..cb020f26b27dd 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -4846,6 +4846,10 @@ static bool tcp_try_coalesce(struct sock *sk,
- 		return false;
- #endif
+diff --git a/include/net/gro.h b/include/net/gro.h
+index 439aa18578f69..886e267528d26 100644
+--- a/include/net/gro.h
++++ b/include/net/gro.h
+@@ -352,7 +352,13 @@ static inline void skb_gro_remcsum_cleanup(struct sk_buff *skb,
+ 	void *ptr;
+ 	size_t plen = grc->offset + sizeof(u16);
  
-+	/* Nothing follows a FIN. */
-+	if (unlikely(TCP_SKB_CB(to)->tcp_flags & TCPHDR_FIN))
-+		return false;
+-	if (!grc->delta)
++	/* Once merged, grc->offset can not be trusted: the frags or head
++	 * of this skb now belong to the GRO packet, or skb->data was pulled
++	 * past the headers before adding it to a frag_list.
++	 * skb_gro_receive_list() does not merge packets with an adjusted
++	 * checksum, other merged packets do not use their headers anymore.
++	 */
++	if (!grc->delta || NAPI_GRO_CB(skb)->same_flow)
+ 		return;
+ 
+ 	ptr = skb_gro_header(skb, plen, grc->offset);
+diff --git a/net/core/gro.c b/net/core/gro.c
+index 755496f53415e..4a5822591a7de 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -244,6 +244,13 @@ int skb_gro_receive_list(struct sk_buff *p, struct sk_buff *skb)
+ 		     NAPI_GRO_CB(skb)->flush))
+ 		return -E2BIG;
+ 
++	/* Fraglist members keep their own headers. Their checksum can not
++	 * be right both for a forwarded packet and for a decapsulated one,
++	 * if remote checksum offload adjusted it.
++	 */
++	if (unlikely(skb->remcsum_offload))
++		return -EINVAL;
 +
- 	if (!skb_try_coalesce(to, from, fragstolen, &delta))
- 		return false;
- 
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 6eb0270275343..59b3e88b5efeb 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -1883,6 +1883,8 @@ bool tcp_add_backlog(struct sock *sk, struct sk_buff *skb,
- #ifdef CONFIG_TLS_DEVICE
- 	    tail->decrypted != skb->decrypted ||
- #endif
-+	    /* Nothing follows a FIN, see tcp_try_coalesce() */
-+	    (TCP_SKB_CB(tail)->tcp_flags & TCPHDR_FIN) ||
- 	    !mptcp_skb_can_collapse(tail, skb) ||
- 	    thtail->doff != th->doff ||
- 	    memcmp(thtail + 1, th + 1, hdrlen - sizeof(*th)))
+ 	if (NAPI_GRO_CB(p)->last == p)
+ 		skb_shinfo(p)->frag_list = skb;
+ 	else
 -- 
 2.53.0
 
