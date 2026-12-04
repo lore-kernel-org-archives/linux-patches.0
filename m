@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387001;
-	b=C80LfFxL0xKskxiLiScycSagAcWu0yoT+Gs4JA5f4IyO3C7jI79zeYR89anuW6T5DiJ/
-	 Ia3nvVVX/KoWb02EZNzyJGuKLhygD3WVgiXLvkNtNCk4gZ6pmqUaYj4oB5MIHxyZ1SMrW
-	 w2xuaPWXBYFzRttKA0KxCjnORvphw4P9MreWgv0p6aVbkyKaBFxZK66W0u0eLz0hIugYx
-	 o7inIgxtB6nXVRjJsaBSKFy6h19QpepmYUhyU9GLFFV8F12sOlsIfEpPGLRLORV1ozV+b
-	 Oamqp96/md4kwxq6YjNSJx8xH0LXwJfuSoOcWVSZQOshPpBTy3aeR6KHIpWpTpg2lvQ==
+	t=1796387003;
+	b=HfQ38PynjWOlnyEge1WWKJX2A5oSDEW9UnjipV05WXgShZgqPHF0C9r6MgXqBIZSQ1tx
+	 PKhFaAWHO7TOFiMZh1ZmwZ3sqjJTIGOBx0xY1CJtKsqmAl+rnhxYvA/MfXEP+wkX/xLuI
+	 q0f+Nydg46dCgc3tz7AhisT/irFgBaJASDWYYxSeb3aLxfDV/uOIh4p1oDKJUtsMNmeBU
+	 c7l/mWqByrc7z0enOjjZkAwwSBMkkIH6qDaHEjeNgxb+TG/pzc2cS2VrxEbCxDIaUYN9A
+	 k3pc8zt9uV6IHcQXaBuig/42U4qlDKuuxY8XyMnZAsa3hfTATjHWR569u2C4FKlWZVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387003;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XMxoZ4VjRDG7Yih+NN5ueiwN9HKaivF9s6a6Mr/ZuPA=;
-	b=2EbkhagY6iMzNe5gsILguJZSiRMlyaq9pyaES/5lkfM2VdbfwebtHSviHt5pK23ojJ/q
-	 fu9Cp/lKlbSIbT4pNVYpnlcc9x9cbt4PlZO24hlxWR7ouaaetq1wobQkv6BRj7+IxHH+j
-	 Bji6EniBuLd3DnPWu+ajTQQOsBbT1AaAhevyZI9n5UpOoJ1LZUR6m/1dCdf7wwgKjlGNE
-	 enfLfcbSxBu8RKY+rTbbZy+b9rwuq3QUpbj/eyHsqgQ/Kj9IUMdE5Hg3UZXqNTioEHqEl
-	 vrgsz7Dtnzrhq14pvsOS63z9njKSV7UUYIqQQHLf65mIsxA/8lFkTVR/4mSPOyrsvSQ==
+	bh=5Xy+XNuAGV9YHRxdjkChZ+osyTZxngN/z2cjce6YQXc=;
+	b=ti65E8bInAMXD4iFRInAC/PujpoMhuXetz3wYKcVwRMLkq6Lv57mlYMMNsqQNtraz7Q7
+	 /W83FrV52PJmqJfOZ7m9pbwKU1cBYhhhlPNEcFDyvjW4i1c+zO9N/WRKcyplzYIv5B/It
+	 wDbbETjOkkr3YaUbxH/41+nv5lvkvHuHxY7a6aZHNbX474OkegTvrKaa6OiNM40gitfW2
+	 r+NeOnrRJfwppK4HzSZG2JrUme+ymj8cLIvZRqH4CllGTltKwwy153+pKA5sV2x/bKsNI
+	 e70Wwby1Wf39pc7P4k/WaeOYoiawH7nbJ9QIuLS7qRRvVqOjf1bPjZ9LMldnB1VkmrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gU+bMOs8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vyN+Kr9D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCD5606A322;
-	Fri,  4 Dec 2026 12:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46620606A322;
+	Fri,  4 Dec 2026 12:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gU+bMOs8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FE9C1F000C2;
-	Fri,  4 Dec 2026 12:23:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vyN+Kr9D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B071D1F000C2;
+	Fri,  4 Dec 2026 12:23:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387000;
-	bh=XMxoZ4VjRDG7Yih+NN5ueiwN9HKaivF9s6a6Mr/ZuPA=;
+	s=korg; t=1796387003;
+	bh=5Xy+XNuAGV9YHRxdjkChZ+osyTZxngN/z2cjce6YQXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gU+bMOs84sZW3OjMpXaSz12m+9SeXmFpifIhFk6rLBbvglyMpxhrbZO/dN5LHyKrt
-	 wy3S65JYpxxR1LDODv6Ek7bKOubSnfI327eJzo84fBAh8rs1BPTFPtowAaaX5XfyEv
-	 CilgXyK0TqhKIdcAtvSQIQ5A1rWeOAd3Ek1fIWwA=
+	b=vyN+Kr9D94wfCjxxTjmlNsDRdLIXnLo+HBniOD59ZkhsFOxLC3Jxco5hv+9p6CR0y
+	 0Gb9uUW0wMPVSOIdRubRNq9HucZfUV0AExhUjGogVhTMLN7xYu3jk0gluVtMP9sXO1
+	 z+y9uyAu/wESf00X6EJ5CP/D/HKQXXUtT0pL1TpI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0090/1059] Bluetooth: hci_sync: Copy the resolving-list IRK under RCU
-Date: Fri,  4 Dec 2026 18:53:41 +0900
-Message-ID: <20261204100646.446932647@linuxfoundation.org>
+Subject: [PATCH 6.1 0091/1059] Bluetooth: hci_core: Initialize advertising RPA work only once
+Date: Fri,  4 Dec 2026 18:53:42 +0900
+Message-ID: <20261204100646.472209793@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,185 +70,91 @@ Content-Transfer-Encoding: 8bit
 
 From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 9ff737119177a6c1ce6083ef8c0fc06355f11869 ]
+[ Upstream commit a7c5c18b7cc30dcd2a9ae5a0fb38378d3998417e ]
 
-hci_le_add_resolve_list_sync() copies the peer IRK into the LE Add
-Device To Resolving List command after hci_find_irk_by_addr() has
-returned. The finder ends its RCU read-side section before returning
-the borrowed entry, and neither the request worker nor
-interleave_scan_work() holds hdev->lock here. The resolving-list
-membership check between the lookup and the copy takes hdev->lock and
-may sleep on it, which widens the window.
+hci_add_adv_instance() also updates existing instances and calls
+INIT_DELAYED_WORK() on their rpa_expired_cb every time, even when the
+work is pending or running. cancel_delayed_work_sync() then no longer
+finds the work, so hci_remove_adv_instance() can free the instance
+under it:
 
-When LL privacy programs a peer with address resolution enabled,
-MGMT_OP_LOAD_IRKS can free its IRK before the copy:
+  hdev->workqueue                 MGMT_OP_ADD_EXT_ADV_PARAMS
+  adv_instance_rpa_expired()
+                                  hci_dev_lock(hdev)
+                                  hci_add_adv_instance()
+                                    INIT_DELAYED_WORK()
+                                  mgmt_pending_new() fails
+                                  hci_remove_adv_instance()
+                                    cancel_delayed_work_sync()
+                                      returns without waiting
+                                    kfree(adv)
+                                  hci_dev_unlock(hdev)
+    adv->rpa_expired = true
 
-  Request worker                   Management / RCU reclamation
-  hci_le_add_resolve_list_sync()
-    irk = hci_find_irk_by_addr()
-                                   load_irks()
-                                     hci_dev_lock(hdev)
-                                     hci_smp_irks_clear(hdev)
-                                       list_del_rcu(), kfree_rcu()
-                                     hci_dev_unlock(hdev)
-                                   grace period ends, irk is freed
-    resolving-list membership check
-    memcpy(cp.peer_irk, irk->val, 16)
-
-Copy the IRK value in an RCU read-side section right after the lookup,
-as hci_le_set_privacy_mode_sync() does for the identity address. The
-section ends before hdev->lock is taken and before the synchronous HCI
-command is sent.
-
-KASAN reported this on a test kernel with scheduling hooks, whose
-frames appear in the trace. The report predates the hdev->lock taken
-by the membership check.
+The work has been initialized on every update since it was added.
+Initialize it only when the instance is allocated.
 
 KASAN report as below:
 
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in hci_le_add_resolve_list_sync+0x8d9/0x910
-    Read of size 16 at addr ffff88810d21452d by task kworker/u17:0/504
+    BUG: KASAN: slab-use-after-free in adv_instance_rpa_expired+0x139/0x160
+    Write of size 1 at addr ffff888108d84b2e by task kworker/u17:0/504
 
-    CPU: 2 UID: 0 PID: 504 Comm: kworker/u17:0 Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #2 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Workqueue: hci0 interleave_scan_work
+    Workqueue: hci0 adv_instance_rpa_expired
     Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? hci_le_add_resolve_list_sync+0x8d9/0x910
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? hci_le_add_resolve_list_sync+0x8d9/0x910
-     kasan_report+0xe0/0x110
-     ? hci_le_add_resolve_list_sync+0x8d9/0x910
-     hci_le_add_resolve_list_sync+0x8d9/0x910
-     ? __pfx_hci_le_add_resolve_list_sync+0x10/0x10
-     ? pmbd_probe_hit_cookie+0xe7/0x1c0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_probe_hit_cookie+0xee/0x1c0
-     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
-     hci_le_add_accept_list_sync+0x18e/0x820
-     ? conn_params_copy+0x36e/0x650
-     ? __pfx_hci_le_add_accept_list_sync+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? conn_params_copy+0x3a0/0x650
-     hci_passive_scan_sync+0x95f/0x1f10
-     ? __pfx_hci_passive_scan_sync+0x10/0x10
-     ? debug_object_deactivate+0x2f8/0x3c0
-     ? pwq_dec_nr_in_flight+0x880/0xdf0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_acquire+0x17b/0x2f0
-     ? process_one_work+0x895/0x19c0
-     interleave_scan_work+0x11b/0x470
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
+     adv_instance_rpa_expired+0x139/0x160
 
-    Allocated by task 535:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x251/0x610
-     hci_add_irk+0xb6/0x220
-     load_irks+0x5f9/0x840
+    Allocated by task 560:
+     hci_add_adv_instance+0x68d/0x9d0
+     add_ext_adv_params+0x4d4/0xb60
      hci_sock_sendmsg+0x128b/0x22e0
-     __sys_sendto+0x425/0x470
-     __x64_sys_sendto+0xe5/0x1c0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-    Freed by task 0:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     __rcu_free_sheaf_prepare+0x65/0x2a0
-     rcu_free_sheaf+0x1f/0xe0
-     rcu_core+0x661/0x1d10
-     handle_softirqs+0x201/0x930
-     __irq_exit_rcu+0x110/0x1e0
-     irq_exit_rcu+0xe/0x20
-     sysvec_apic_timer_interrupt+0x6c/0x80
-     asm_sysvec_apic_timer_interrupt+0x1a/0x20
+    Freed by task 594:
+     kfree+0x307/0x580
+     hci_remove_adv_instance+0x230/0x540
+     add_ext_adv_params+0xa43/0xb60
+     hci_sock_sendmsg+0x128b/0x22e0
 
-    The buggy address belongs to the object at ffff88810d214500
-     which belongs to the cache kmalloc-64 of size 64
-    The buggy address is located 45 bytes inside of
-     freed 64-byte region [ffff88810d214500, ffff88810d214540)
+    Last potentially related work creation:
+     insert_work+0x37/0x210
+     __queue_work+0xaba/0x1270
+     call_timer_fn+0x171/0x500
 
-    The buggy address belongs to the physical page:
-    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x10d214
-    flags: 0x200000000000000(node=0|zone=2)
-    page_type: f5(slab)
-    raw: 0200000000000000 ffff8881000428c0 dead000000000100 dead000000000122
-    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
-    page dumped because: kasan: bad access detected
+    The buggy address belongs to the object at ffff888108d84800
+     which belongs to the cache kmalloc-1k of size 1024
+    The buggy address is located 814 bytes inside of
+     freed 1024-byte region [ffff888108d84800, ffff888108d84c00)
 
-    Memory state around the buggy address:
-     ffff88810d214400: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-     ffff88810d214480: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-    >ffff88810d214500: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-                                      ^
-     ffff88810d214580: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-     ffff88810d214600: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-    ==================================================================
-
-Fixes: e8907f76544f ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 3")
-Assisted-by: LLM
+Fixes: a73c046a2869 ("Bluetooth: Implement Set ADV set random address")
 Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ net/bluetooth/hci_core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 71526e35a219d..2884ca241b526 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2577,9 +2577,17 @@ static int hci_le_add_resolve_list_sync(struct hci_dev *hdev,
- 		goto done;
- 	}
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index ef8cb26bc3994..ff31509ea4728 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -1719,6 +1719,9 @@ struct adv_info *hci_add_adv_instance(struct hci_dev *hdev, u8 instance,
+ 		if (!adv)
+ 			return ERR_PTR(-ENOMEM);
  
-+	rcu_read_lock();
++		INIT_DELAYED_WORK(&adv->rpa_expired_cb,
++				  adv_instance_rpa_expired);
 +
- 	irk = hci_find_irk_by_addr(hdev, &params->addr, params->addr_type);
--	if (!irk)
-+	if (!irk) {
-+		rcu_read_unlock();
- 		return 0;
-+	}
-+
-+	memcpy(cp.peer_irk, irk->val, 16);
-+
-+	rcu_read_unlock();
+ 		adv->pending = true;
+ 		adv->instance = instance;
  
- 	/* Check if the IK has _not_ been programmed yet. */
- 	hci_dev_lock(hdev);
-@@ -2591,7 +2599,6 @@ static int hci_le_add_resolve_list_sync(struct hci_dev *hdev,
+@@ -1755,8 +1758,6 @@ struct adv_info *hci_add_adv_instance(struct hci_dev *hdev, u8 instance,
+ 	else
+ 		adv->duration = duration;
  
- 	cp.bdaddr_type = params->addr_type;
- 	bacpy(&cp.bdaddr, &params->addr);
--	memcpy(cp.peer_irk, irk->val, 16);
+-	INIT_DELAYED_WORK(&adv->rpa_expired_cb, adv_instance_rpa_expired);
+-
+ 	BT_DBG("%s for %dMR", hdev->name, instance);
  
- 	/* Default privacy mode is always Network */
- 	params->privacy_mode = HCI_NETWORK_PRIVACY;
+ 	return adv;
 -- 
 2.53.0
 
