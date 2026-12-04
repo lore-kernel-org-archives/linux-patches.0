@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384971;
-	b=fMrEiotGbTaxoiZn9qZhCwf6XkxAUSKuQZrQWJC6VxkNgpD69qAzhJwUfkgxbaqsInvz
-	 XhZSESZh1bPQ9+YlDa13GgurwAxzO/vbSuowlQMDkhGGJHa/32/Ua4ebhD4gXJI7HbvG1
-	 6eejqoPNJynPSPnQ8JT0H0Z0uvya7xEXHozla1/qtyQ5zgSqy0fnfb0IusPmMe2PltgJb
-	 wlIhPrwVfpEQddgkYkiDSk5ccYSKI+WOCKI+dp7ewLCQ3N6mUDfh0RIvABLBZRQmVb9qu
-	 kUdue2B58vSyIIfDuSOPdMBnDqJ+AhxZj6Wot1ioMMO7cw/2ueaUWnnb6Je3QCR/Qzw==
+	t=1796384974;
+	b=Kuj0mSm+f5gHof6qV5qPzG08a82K7c8xmHMA9LCWzf5jfqZfhwrpmYIDshNw47LeYLu7
+	 TxaKLEPNPyLQ+20fa0sq0P0fr9OGDwJ8NextakiZQDsHtiSwl2AWCs2I6ITJsKVex4Xyd
+	 0LNUuIJeEjiwxuPETEltErHW0oKH40c0IRNe08Pxus8fBf+AmqIs21VNOqINLP67e1SaA
+	 Qp/37ZXo+816Kn+b3On3h0avYGXc1aWr8acbxsokQvjOQTHIx+G3J6hxer2CigOyAv9tI
+	 Rfzk57f/+MPFOePeYKOozuS2+MiAwDi9RJZQUDu8c0iGlVmUANv8RYYQhnpGLwz6KAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384974;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AXHCKh23L6XNEP5rTT+Lx9QMP8WE8OoAXHq4XaxmBAY=;
-	b=PN11Ra60FZt/B8+4edelY8xxUTAE+Y4NzIjWmbLpOuQu10txXAU8EwnECPZgBjar+y0r
-	 BrQQ3Nd8fXpWcEV340tz6Y+O0BO9Fr2oCoV2UleYk+8W6fvh56Mzs4vELs2uEZAJli6jF
-	 bUv36da3E5jLXM48mm2pLaTpHQVCov+6QGIapKvmt3eiMqP9NNQduPNIfBzlkfSBjg/u8
-	 xPTqNn1HOAqSqxAbYTUAmPALeguRirt7LbyeVfJu9e4KG091fo78Z5STk8dRro/Vni5Oz
-	 I5kbxw+jePGfB2NG7V9R8wkp0q2bCOCYEpm4Rwk+loMnBe4aDwgA8+SJ+VHlPAPPxFw==
+	bh=hImfhRx9Fd+gyokj6DB76OC3zNSn9E5PnbsQJpt7Dzs=;
+	b=IMfI6mz06JM8jgObjdoqe6OI+4S52PeCDRConlr3QDPdSVJvvY79uh7SjkUVXpXZGOYc
+	 myWzZo3kEG8zv8a6/EGY/cEs/geBAgkiHR+JlvZ5YM/dL/dewIm2PyAZBzxg6E7opPxNz
+	 kIhrdaGw7drOPZCc5Y3uQvivxBkyQSdf8XdE4hZQFs5kmuwekoQmC8UAvDvowuQvaO1j6
+	 EMHoITQ8O1pJZ3TYnPYnDw4ICIw92TdESqaWoZkEASTCmE0Oyi2vN3qphZFR36wej9w4V
+	 pJgdrXCxvw1ChS7xv45XvNP8RUyqnTkBAnI4Ul/EriRXZA2EtJthf1LS68cB7vGKS+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TRCjHfxj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iF4HTMAZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F387606A322;
-	Fri,  4 Dec 2026 11:49:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A4D606A68D;
+	Fri,  4 Dec 2026 11:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TRCjHfxj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F7531F0092C;
-	Fri,  4 Dec 2026 11:49:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iF4HTMAZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730EF1F00934;
+	Fri,  4 Dec 2026 11:49:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384971;
-	bh=AXHCKh23L6XNEP5rTT+Lx9QMP8WE8OoAXHq4XaxmBAY=;
+	s=korg; t=1796384973;
+	bh=hImfhRx9Fd+gyokj6DB76OC3zNSn9E5PnbsQJpt7Dzs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TRCjHfxjNeoO5Q9CjCtcAQgYJy4KCL2ztI44tD3R8fvwC8KFp2AGER70Gza7txvft
-	 Mar6Bk7oS9BvFPL6yZ6MKrip7pScEDbhFMOAaCibzCo0Se7LDbzyGBYPSJo5DS76aL
-	 SjC56qqn9Ijwyx8qHOkgD1XH2BdydluH3Npys4vc=
+	b=iF4HTMAZ1pjTWj4NeaBZGU/kp72LMyfBhAoh34wJPHZPNWYFtjLzQUG1D//TUqEgP
+	 gq4Wjbblt4trtT8NXFF1Ws6IdWLO4aRmEklCw+7xl5jzbDMQ4TiRKEDjpg9j6aOzlP
+	 ZNiAU5SBY19KXZTWKvXIFsYR+Jv81X2qpkuqYIIc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Niklas Cassel <cassel@kernel.org>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0365/1167] scsi: scsi_debug: Do not write a partial physical block to a zoned device
-Date: Fri,  4 Dec 2026 18:56:32 +0900
-Message-ID: <20261204100711.491582905@linuxfoundation.org>
+Subject: [PATCH 6.6 0366/1167] scsi: scsi_debug: Advance the write pointer over the data written
+Date: Fri,  4 Dec 2026 18:56:33 +0900
+Message-ID: <20261204100711.517701305@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,72 +71,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit b8fad9f02485f179e35bc4677386b6608d8cefb0 ]
+[ Upstream commit cb2d2a7c80c62d1e5e476609706f29dd9584d0e0 ]
 
-do_device_access() copies one logical block at a time and stops at the
-first short copy, so a data-out buffer smaller than the transfer length of
-the command can leave part of a physical block written. An initiator can
-arrange that with SG_IO.
+resp_write_dt0() and resp_write_scat() advance the write pointer of a
+sequential write required zone by the transfer length of the command
+without looking at what do_device_access() returned, which is -1 when the
+data direction of the command does not match the operation, and a short
+byte count when the data-out buffer is smaller than the transfer length. An
+initiator can produce both with SG_IO.
 
-That is acceptable everywhere but a sequential write required zone, where
-ZBC-3 r06 (T10/BSR INCITS 579), 4.5.3.3.2, requires a write to end on a
-physical block boundary.
+The zone then describes more data than is on the medium, and a write at the
+position where the data really ends is terminated with UNALIGNED WRITE
+COMMAND, so the zone has to be reset before it can be written to again.
 
-For such a zone, stop at the last whole physical block that the buffer
-holds. The bytes left over are not written, and are reported to the
-initiator as part of the residual.
+Advance the write pointer over the data that was written instead. As
+do_device_access() does not write a partial physical block to such a zone,
+that leaves the write pointer where a write can end.
 
 Assisted-by: LLM
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Fixes: f0d1cf9378bd ("scsi: scsi_debug: Add ZBC zone commands")
 Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Link: https://patch.msgid.link/20260929082456.857423-24-cassel@kernel.org
+Link: https://patch.msgid.link/20260929082456.857423-25-cassel@kernel.org
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ sashal: Context lines adapted to the older tree (scsi_debug_lbp(), sdeb_write_unlock(sip), and no group/atomic arguments in do_device_access()); the changed lines match upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/scsi_debug.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/scsi/scsi_debug.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index 0a7dff23a4e90..3be6f38d473d1 100644
 --- a/drivers/scsi/scsi_debug.c
 +++ b/drivers/scsi/scsi_debug.c
-@@ -3020,6 +3020,8 @@ static int do_device_access(struct sdeb_store_info *sip, struct scsi_cmnd *scp,
- 	u64 block, rest = 0;
- 	enum dma_data_direction dir;
- 	struct scsi_data_buffer *sdb = &scp->sdb;
-+	struct scsi_device *sdp = scp->device;
-+	struct sdebug_dev_info *devip = (struct sdebug_dev_info *)sdp->hostdata;
- 	u8 *fsp;
- 
- 	if (do_write) {
-@@ -3035,6 +3037,25 @@ static int do_device_access(struct sdeb_store_info *sip, struct scsi_cmnd *scp,
- 		return -1;
- 	fsp = sip->storep;
- 
-+	/*
-+	 * A write to a sequential write required zone has to end on a physical
-+	 * block boundary, so if the data-out buffer does not hold all of the
-+	 * data that the command asks for, write up to the last whole physical
-+	 * block that it does hold. What is left over is reported as part of
-+	 * the residual.
-+	 */
-+	if (do_write && sdebug_dev_is_zoned(devip)) {
-+		struct sdeb_zone_state *zsp = zbc_zone(devip, lba);
-+
-+		if (zsp->z_type == ZBC_ZTYPE_SWR) {
-+			u32 avail = (sdb->length - sg_skip)
-+				>> ilog2(sdebug_sector_size);
-+
-+			if (avail < num)
-+				num = round_down(avail, 1U << sdebug_physblk_exp);
-+		}
-+	}
-+
- 	block = do_div(lba, sdebug_store_sectors);
- 	if (block + num > sdebug_store_sectors)
- 		rest = block + num - sdebug_store_sectors;
--- 
-2.53.0
-
+@@ -3708,9 +3708,9 @@ static int resp_write_dt0(struct scsi_cm
+ 	ret = do_device_access(sip, scp, 0, lba, num, true);
+ 	if (unlikely(scsi_debug_lbp()))
+ 		map_region(sip, lba, num);
+-	/* If ZBC zone then bump its write pointer */
+-	if (sdebug_dev_is_zoned(devip))
+-		zbc_inc_wp(devip, lba, num);
++	/* If ZBC zone then bump its write pointer over the data written */
++	if (sdebug_dev_is_zoned(devip) && ret > 0)
++		zbc_inc_wp(devip, lba, ret >> ilog2(sdebug_sector_size));
+ 	sdeb_write_unlock(sip);
+ 	if (unlikely(-1 == ret))
+ 		return DID_ERROR << 16;
+@@ -3870,9 +3870,10 @@ static int resp_write_scat(struct scsi_c
+ 		ret = do_device_access(sip, scp,
+ 				       min_t(u64, sg_off, scsi_bufflen(scp)),
+ 				       lba, num, true);
+-		/* If ZBC zone then bump its write pointer */
+-		if (sdebug_dev_is_zoned(devip))
+-			zbc_inc_wp(devip, lba, num);
++		/* If ZBC zone then bump its write pointer over the data written */
++		if (sdebug_dev_is_zoned(devip) && ret > 0)
++			zbc_inc_wp(devip, lba,
++				   ret >> ilog2(sdebug_sector_size));
+ 		if (unlikely(scsi_debug_lbp()))
+ 			map_region(sip, lba, num);
+ 		if (unlikely(-1 == ret)) {
 
 
