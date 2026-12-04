@@ -1,53 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379588;
-	b=mRrZajIrrDabQMJ9NYAigw471JhLj038j+HepY0sD4Bo1Q4QlZE7mDyqx/Lck8WrYvc2
-	 FBJfQaWbPLPYHvpE7TwTvTqAHUCpNHX4L/WbyjUdvKQ9JjY2pDnWj1OpKqhT+AHYmduSy
-	 DPWqvFP9dhVrGEREl1w7IXDqjQYne1RTimS7XKM9OoN6CTY5UUL219yurjFV+BJd9gIFE
-	 Zh+6aQenZ3VEzyVCXt8XaFsTyppGpvNQVI4OKwPi3UCZzc5Gx+FzozXrpMiMYEFkeaXs7
-	 kATVZeU7PPqqO3Lp8dFYnBfWVaQSMzUtdnM5S1kf3E/hutfLdlQ41aH2wiPC6iNgUtA==
+	t=1796379590;
+	b=2oDwtZJizPMA9i+V/yQ/mrU3YMf2tiEI/OFBVAw2//LCXR9X4LlAn10k/qMTHXXCzOwf
+	 QZRUNy0tzAv/QpFmV8nVXJirRLxequ1J8dRNZRzsCtcP8PhU24AyYDVGrWhjleLRAQnvw
+	 f3JAXaoCASQCWMDW2fjilm0+d2JE/f14ZdhhZZ3i3LSVtAKU78/+ytwoa9VOAcJAbeShe
+	 R3vTa2jSTb594daInGn2Tq756GwIfd3aaCMs1iFEWHN40/Vw6QVCURYl2BcG0m7n44j2g
+	 tNc9kAtO4rjHd83zQflF3NBDilIJZRj+yG3QNvw5Wnae/pgls5g9LcEtpRn6dj+hhLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379590;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gmg+Bl23GzWF1lC6kJM3TgHmnSmXLECCk94ba3fh1wo=;
-	b=dqmrLm6yN0+OF0Z+MYuL/3sah1ZodF3OXq1GHWeq4pfUsG41VBB0xqK1Uiqu2LX1kgzd
-	 gq7CAechPNyC4ax/dt9ITu/PUX5XgmOEXYC3wOdU+uCpEPwhclQpCwhq8Dj3FOED70jPG
-	 tUxYzqLKrqRJ2UhXbsKqMyB08TQEB0sqauYn5uio2bcBiUm0+Kqg1eYLujB913ywfB9Zx
-	 r2fwBMATt+dT/MHis41MfnecsW1EGIzl1pXpkbpmX6ZfyXRCNo2X1vAA0C5Njyn4XKr3k
-	 olu5BwUMWj2mnJISAMEhzEg//BCcUqWsXHmcINjUDbAFKcWwhs1LI/MIZ/WqIOPwsKw==
+	bh=LGZqx7RLTeXsO9cQS/UiuOSUFjF3K5T0bDNsQln23rQ=;
+	b=vMyxUPJZb6gbwJCY79p1sgSeDtWT87DqHdEwFzP0jjNUavCQ8jryx4lnzsyWaKXPkzVf
+	 iSMUqw3dM1j2t6xj7hRb9UOC5r/gcpn+XYWnpSmyXcr/QEuDqj/W3a/2c5QL1WbbL/ce1
+	 unO9FPjxOVmjceROtB0QymeWVPyGj8+hd+57ngcKZ7xHtdQI4CVQVdo1SlF54EP2rwJaf
+	 VPzPPKa125XHdEb1Kq6/YuEk5FN2qaciTDmYvUE7dfi8BOP8PfGPvjCpVA5rs5Fx+dKdS
+	 quGnBI5NPgcElTTmBHSqStKTeq0AJQ3e3+yeZRdu6B1mC0Q/l41SJoWIMN4LhCJGNQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jeEykj74;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n9nRoaCa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C73D606A683;
-	Fri,  4 Dec 2026 10:19:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B55606A68F;
+	Fri,  4 Dec 2026 10:19:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jeEykj74
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DDB1F00897;
-	Fri,  4 Dec 2026 10:19:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n9nRoaCa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349851F00931;
+	Fri,  4 Dec 2026 10:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379588;
-	bh=Gmg+Bl23GzWF1lC6kJM3TgHmnSmXLECCk94ba3fh1wo=;
+	s=korg; t=1796379590;
+	bh=LGZqx7RLTeXsO9cQS/UiuOSUFjF3K5T0bDNsQln23rQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jeEykj74huQAxgi6z6Qlf/KfjKskRxuxloBIkfAAMZtOVrQ8c3aLMvzCUYC3gCvsl
-	 XTR3W0jCd06N/NDx6DTnK5XX2M1yvZVirABhoBb4doNrSdoKtHdKnr3rsFzgTd0GLH
-	 8u1qYB4YT+DE+a9xhJgerY4Oar7F0qjH2gHleDxs=
+	b=n9nRoaCaNxxpe1HRzwfJeVGjhI+eouGQ5FD5PIbtnKVIWVMdDFuzMZoez5SvgSWjw
+	 oUz7PVPXXt4CTDHQX3VrZqyD5kSV3+LS/f/0+NNTXOyQiUSwLhMkTrntxhEB4Hiuhg
+	 oNqHkgQCaa/Q+HX2SaYe7nxqAmOZRMNxUAYaDbQw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <clm@meta.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <chuck.lever@oracle.com>,
+	David Hildenbrand <david@redhat.com>,
+	Peter Xu <peterx@redhat.com>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Hugh Dickins <hughd@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Vlastimil Babka <vbabka@suse.cz>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lance Yang <lance.yang@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0012/1059] SUNRPC: svcauth_gss: enforce krb5 token minimum length
-Date: Fri,  4 Dec 2026 18:52:23 +0900
-Message-ID: <20261204100644.332668457@linuxfoundation.org>
+Subject: [PATCH 6.1 0013/1059] mm/ksm: simplify break_ksm() to not rely on VM_FAULT_WRITE
+Date: Fri,  4 Dec 2026 18:52:24 +0900
+Message-ID: <20261204100644.359347255@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,69 +77,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <clm@meta.com>
+From: David Hildenbrand <david@redhat.com>
 
-[ Upstream commit a919c5c88769cf8fb3ec071e6078d830bf512489 ]
+[ Upstream commit 58f595c6659198e1ad0ed431a408ddd79b21e579 ]
 
-svcauth_gss_unwrap_priv() validates only an upper bound on the
-wire-supplied opaque length before handing the buffer to
-gss_unwrap():
+Now that GUP no longer requires VM_FAULT_WRITE, break_ksm() is the sole
+remaining user of VM_FAULT_WRITE.  As we also want to stop triggering a
+fake write fault and instead use FAULT_FLAG_UNSHARE -- similar to
+GUP-triggered unsharing when taking a R/O pin on a shared anonymous page
+(including KSM pages), let's stop relying on VM_FAULT_WRITE.
 
-    if (len > xdr_stream_remaining(xdr))
-            goto unwrap_failed;
-    offset = xdr_stream_pos(xdr);
-    ...
-    maj_stat = gss_unwrap(ctx, offset, offset + len, buf);
+Let's rework break_ksm() to not rely on the return value of
+handle_mm_fault() anymore to figure out whether COW-breaking was
+successful.  Simply perform another follow_page() lookup to verify the
+result.
 
-The wire value `len` flows unchanged as the upper bound into the
-krb5 unwrap path, so a len in [0, 16] passes this check and is
-handed to gss_unwrap(). For a krb5 v2 context that lands in
-gss_krb5_unwrap_v2(), which reads the 16-byte RFC 4121 token
-header fields at ptr+4 and ptr+6 and then calls rotate_left()
-before any integrity check. With a sub-header length the header
-reads run past the token, and _rotate_left()'s `shift %= buf->len`
-path can divide by zero when buf->len has been driven to zero by
-the truncated token. A header-only token (len == 16) is equally
-invalid: with a non-zero RRC field and the opaque blob ending at
-the XDR buffer boundary, rotate_left() builds a zero-length
-subbuffer, reaching the same division.
+While this makes break_ksm() slightly less efficient, we can simplify
+handle_mm_fault() a little and easily switch to FAULT_FLAG_UNSHARE without
+introducing similar KSM-specific behavior for FAULT_FLAG_UNSHARE.
 
-Reject the token at the server entry point before it reaches the
-krb5 unwrap core. A valid sealed RFC 4121 token must contain
-the 16-byte header plus at least some encrypted payload.
+In my setup (AMD Ryzen 9 3900X), running the KSM selftest to test unmerge
+performance on 2 GiB (taskset 0x8 ./ksm_tests -D -s 2048), this results in
+a performance degradation of ~4% -- 5% (old: ~5250 MiB/s, new: ~5010
+MiB/s).
 
-Fix by adding a minimum-length check immediately after the
-existing upper-bound check:
+I don't think that we particularly care about that performance drop when
+unmerging.  If it ever turns out to be an actual performance issue, we can
+think about a better alternative for FAULT_FLAG_UNSHARE -- let's just keep
+it simple for now.
 
-    if (len <= GSS_KRB5_TOK_HDR_LEN)
-            goto unwrap_failed;
+Link: https://lkml.kernel.org/r/20221021101141.84170-3-david@redhat.com
+Signed-off-by: David Hildenbrand <david@redhat.com>
+Acked-by: Peter Xu <peterx@redhat.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: John Hubbard <jhubbard@nvidia.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Vlastimil Babka <vbabka@suse.cz>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 
-Fixes: 7c9fdcfb1b64 ("[PATCH] knfsd: svcrpc: gss: server-side implementation of rpcsec_gss privacy")
-Cc: stable@vger.kernel.org
-Assisted-by: kres (claude-opus-4-7)
-Signed-off-by: Chris Mason <clm@meta.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Link: https://patch.msgid.link/20260524010213.557424-2-cel@kernel.org
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-[ sashal: Kept the older pre-xdr_stream code and inserted the two-line len <= GSS_KRB5_TOK_HDR_LEN check after the existing len > remaining_len check, since upstream's xdr_stream context lines don't exist. ]
+Signed-off-by: Lance Yang <lance.yang@linux.dev>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sunrpc/auth_gss/svcauth_gss.c | 2 ++
- 1 file changed, 2 insertions(+)
+ mm/ksm.c | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svcauth_gss.c
-index 64fba16d8afc1..cc92e28c1a27d 100644
---- a/net/sunrpc/auth_gss/svcauth_gss.c
-+++ b/net/sunrpc/auth_gss/svcauth_gss.c
-@@ -1022,6 +1022,8 @@ svcauth_gss_unwrap_priv(struct svc_rqst *rqstp, struct xdr_buf *buf, u32 seq,
- 	remaining_len = total_buf_len(buf);
- 	if (len > remaining_len)
- 		goto unwrap_failed;
-+	if (len <= GSS_KRB5_TOK_HDR_LEN)
-+		goto unwrap_failed;
- 	pad = remaining_len - len;
- 	buf->len -= pad;
- 	fix_priv_head(buf, pad);
+diff --git a/mm/ksm.c b/mm/ksm.c
+index 22b991218f403..b35485868d5b8 100644
+--- a/mm/ksm.c
++++ b/mm/ksm.c
+@@ -442,26 +442,27 @@ static int break_ksm(struct vm_area_struct *vma, unsigned long addr)
+ 	vm_fault_t ret = 0;
+ 
+ 	do {
++		bool ksm_page = false;
++
+ 		cond_resched();
+ 		page = follow_page(vma, addr,
+ 				FOLL_GET | FOLL_MIGRATION | FOLL_REMOTE);
+ 		if (IS_ERR_OR_NULL(page))
+ 			break;
+ 		if (PageKsm(page))
+-			ret = handle_mm_fault(vma, addr,
+-					      FAULT_FLAG_WRITE | FAULT_FLAG_REMOTE,
+-					      NULL);
+-		else
+-			ret = VM_FAULT_WRITE;
++			ksm_page = true;
+ 		put_page(page);
+-	} while (!(ret & (VM_FAULT_WRITE | VM_FAULT_SIGBUS | VM_FAULT_SIGSEGV | VM_FAULT_OOM)));
++
++		if (!ksm_page)
++			return 0;
++		ret = handle_mm_fault(vma, addr,
++				      FAULT_FLAG_WRITE | FAULT_FLAG_REMOTE,
++				      NULL);
++	} while (!(ret & (VM_FAULT_SIGBUS | VM_FAULT_SIGSEGV | VM_FAULT_OOM)));
+ 	/*
+-	 * We must loop because handle_mm_fault() may back out if there's
+-	 * any difficulty e.g. if pte accessed bit gets updated concurrently.
+-	 *
+-	 * VM_FAULT_WRITE is what we have been hoping for: it indicates that
+-	 * COW has been broken, even if the vma does not permit VM_WRITE;
+-	 * but note that a concurrent fault might break PageKsm for us.
++	 * We must loop until we no longer find a KSM page because
++	 * handle_mm_fault() may back out if there's any difficulty e.g. if
++	 * pte accessed bit gets updated concurrently.
+ 	 *
+ 	 * VM_FAULT_SIGBUS could occur if we race with truncation of the
+ 	 * backing file, which also invalidates anonymous pages: that's
 -- 
 2.53.0
 
