@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380922;
-	b=wHOBFpwshA2jbXitcIXUSDghqpvCI29HQe8VYj8/0bTaj3cNVLXxVO3oOmpBTJw32cLo
-	 jHkC3IRzZulEq8mIaZyjcB87GQNE6aOtVPDvPoxX+ljmS6Yd1kQ4ol409t6xI/9XQ2Ac+
-	 p7gHmWuL+XgUPlhoIlzruzqag1gSjizPcYXKM8NOcQPc2eNjjSfNQoGjGoHq201LkdXbU
-	 j/l60W2jvlD3LCxKB8pzf9Xadb7DKCygr8z7qHxzL4ZiXDeLdujFbEwfHIJrOfeT+lVRF
-	 LvxchWzbYVZ5NoG7pElaZpRXQaMZvrb45v0GIeEXvHwcwnpWs8vfrClQ2aoipDRkk/A==
+	t=1796380925;
+	b=QqV9dCKnCgT+Fh5sKcGg6FJyOw1iW+bzxKOaFFqVy6B1gaRDmazVadVdCLdM8yxZ+cUh
+	 873ekOovcxWF5Hxb4pq7scJUcl6Yx7S0kc7tg7GUI0kdIl1HPpiAKj0i2SQMFucB4f82t
+	 lYsKJcO5Tw9O0kpv1QUVJZEie3onkuFY+A9YvMVKe2gIbwGi9AecF4jHk+RHtGKZTwtg6
+	 om2mI46Zf+FTSsAFIApTgkfI56GEV0+9ORN3cYQKSY3VQGluhJVXM0J8DEms5IGa4K8WT
+	 DU0xyA6gZb3uX0LW7Sg1NpIhcmayy8oGPbgGp10JO7B0u/Mdj6Pe6bYzyYKov7FKssw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380925;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9Alad4SgYYOciP5r97Nq9X1b+392z47gvR3HD0+pyGs=;
-	b=AkaAxdwIZ06eIS1rVVcQ+4bY3osx3mv+jfGZxvMcdCOYy6idXivgIxgov1Kqzp+xdXLn
-	 ir3JopN1fH+1PHAEew9S+u/ZhCd31nny6ti9Dem+/Y5cR3PjTcaxh7Qm0WOV3i1pmgIoU
-	 +oMtMIW2u4TJeZKMNRrgYz3SqiFPF9l3DhGspHOZVE9e6qcdW0fuy3aHa0AEMgbnRRhv4
-	 YEqED7lYiWS8yGs50JXLHh4lQ/z2YIKtbtodi59iRVZ40oII4zmN54X+FvpByLwuzvroN
-	 qmCUBfJCR55ys5JQRO8tROtsS5TsYXdW3x5MzvI+ZiKst1uFX+eaDq5o8BQ1N1aCX9g==
+	bh=o3fzPKfTsykG3TLgyxNmadCL6BlmkdQy2R6TerkK0ic=;
+	b=SOl9bpUad2gfa/sR2q1w8pL+fJQvgc2T+l6vwB00JMoTrMykTqfljYh6WzMEk2Y4mEZ/
+	 JyARgZvoiukL59Ysc1Xo80+55i/toLxJloJ/Rtf0MdKD51VwXAh1qgib1QGWgU2p480Jz
+	 xbEMel8unZN0GC4igRF70p3iiokn6RNIM7oahtfAmEVYLRPJhxXNRrhh0FUNm69XlwulQ
+	 X4m33e8pvqW0fSssfS0tk1SpTtQMFuvgj/7jsEi5PlVEAfOK/nt57HNkJZDlPBMNkI0Jh
+	 K9UKIHqpRDNiuO+4Q/Xf7z1fSpFWbNSODmwgt9iKTHA6D8yPZjnrvILcVBjws2rpuxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JSg7HaXc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HuJwiZEG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C35606A322;
-	Fri,  4 Dec 2026 10:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1876E606A322;
+	Fri,  4 Dec 2026 10:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JSg7HaXc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E6B1F000CE;
-	Fri,  4 Dec 2026 10:42:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HuJwiZEG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877351F000CE;
+	Fri,  4 Dec 2026 10:42:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380922;
-	bh=9Alad4SgYYOciP5r97Nq9X1b+392z47gvR3HD0+pyGs=;
+	s=korg; t=1796380924;
+	bh=o3fzPKfTsykG3TLgyxNmadCL6BlmkdQy2R6TerkK0ic=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JSg7HaXcbzLsUFjce6cucc8FKvIt/H9VJeCkbGZCJj3B+M9JSIMv5ajzcDNEcMWRt
-	 Gdh0qDqJf1FTNVERybmgeq9jUgAHUT1siiGc2q7bvYfO2pMcp3NKYgFwcdPx2Hh+wR
-	 nDRORZq7HemsWa1r7VGbDlA6CmRReCtnwea4qzlM=
+	b=HuJwiZEGyvgYj0jIT2Hjeov9qV7lajXX6W0FuZC/19HbcMvoeNfH7cKfPJQeX6gc2
+	 dfOnq4gnF4fWcnrr5fGLt3FcbkHOnQm2CL3+uvYnZ/QVOAp2e0HqeD8PLUyv0SH0BQ
+	 AWs/5mq9DtoP/t3hdxOxji6fpnYor42CkoRPEDdI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kent Gibson <warthog618@gmail.com>,
+	Alexandre Becholey <alex@becholey.ch>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 480/742] gpio: cdev: dont overwrite the whole flags field when configuring lines
-Date: Fri,  4 Dec 2026 19:05:44 +0900
-Message-ID: <20261204100647.897012394@linuxfoundation.org>
+Subject: [PATCH 7.3 481/742] gpio: ljca: Validate the pin index of interrupt events
+Date: Fri,  4 Dec 2026 19:05:45 +0900
+Message-ID: <20261204100647.922331569@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,186 +67,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Alexandre Becholey <alex@becholey.ch>
 
-commit fa8bc4aa06674e78a4ee702966419aa4fdd8dc94 upstream.
+commit e6e2181c6920ff59ded349a100f80cf85d074601 upstream.
 
-linehandle_flags_to_desc_flags() and
-gpio_v2_line_config_flags_to_desc_flags() read the flags word with
-READ_ONCE(), modify the local copy and write it back with WRITE_ONCE().
+ljca_gpio_event_cb() takes the pin index of every item in a GPIO
+interrupt event from the device and passes it to set_bit() on the
+reenable_irqs bitmap, which is only LJCA_MAX_GPIO_NUM (64) bits long.
+The index is a u8, so a malfunctioning or malicious device can set
+bits past the end of the bitmap, in the members that follow it in
+struct ljca_gpio_dev: the output_enabled bitmap, the connect_mode
+pointer and the irq_lock mutex. connect_mode is later dereferenced and
+written to by ljca_gpio_set_config() and ljca_irq_set_type(), so the
+device can flip bits of a kernel pointer that is then used for a write.
 
-The per-request config_mutex does not exclude sysfs, the irq core or
-drivers touching the same descriptor, so bits they set or clear
-concurrently can be lost.
+Until commit 4c4e6ea4a120 ("gpio: ljca: Fix duplicated IRQ mapping")
+an index without an IRQ mapping made irq_find_mapping() fail and the
+handler returned before set_bit(). Since that change nothing checks
+the index.
 
-Build the mask of bits owned by the line configuration and their new
-values locally and apply them with gpiod_update_flags(). The whole
-group changes in a single atomic step.
+A device bound to usb-ljca can trigger this by sending one GPIO
+interrupt event, once the gpiochip is registered, with an index that
+sets a bit of connect_mode which is still clear in a kernel pointer:
+175 (bit 47) on arm64, 174 (bit 46) on x86_64. The next GPIO line
+request then faults in ljca_gpio_set_config(). With dummy_hcd and
+KASAN, on arm64 (torvalds/master 067c5c24cef2):
 
-While at it: rename the functions whose semantics changed from
-"conversion" to "flags update" accordingly.
+ Unable to handle kernel paging request at virtual address ffff7000023dfd30
+ pc : ljca_gpio_set_config (drivers/gpio/gpio-ljca.c:212)
 
+and on x86_64 (torvalds/master 7e1392a42ea2, nokaslr):
+
+ BUG: unable to handle page fault for address: ffffc8800f5452b8
+ RIP: 0010:ljca_gpio_set_config (drivers/gpio/gpio-ljca.c:212)
+
+Ignore event items whose pin index is not below the number of GPIOs of
+the chip. That number never exceeds LJCA_MAX_GPIO_NUM, because
+usb-ljca rejects larger values at enumeration, so set_bit() stays
+inside the bitmap. Valid items in the same event are still handled.
+
+The bug was found by AI agents (Claude Mythos and Claude Opus models). The
+analysis and the patch were reviewed by a human, who also reproduced the
+bug on x86_64 and aarch64 with current master.
+
+Fixes: 4c4e6ea4a120 ("gpio: ljca: Fix duplicated IRQ mapping")
 Cc: stable@vger.kernel.org
-Fixes: b7adfb6076ff ("gpio: cdev: update flags at once when reconfiguring from user-space")
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-5-2f463bce8086@oss.qualcomm.com
+Signed-off-by: Alexandre Becholey <alex@becholey.ch>
+Link: https://patch.msgid.link/20261113144432.1354180-1-alex@becholey.ch
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib-cdev.c |   95 +++++++++++++++++++++-----------------------
- 1 file changed, 47 insertions(+), 48 deletions(-)
+ drivers/gpio/gpio-ljca.c |   11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -140,24 +140,25 @@ static int linehandle_validate_flags(u32
- 	return 0;
- }
+--- a/drivers/gpio/gpio-ljca.c
++++ b/drivers/gpio/gpio-ljca.c
+@@ -292,9 +292,14 @@ static void ljca_gpio_event_cb(void *con
+ 		return;
  
--static void linehandle_flags_to_desc_flags(u32 lflags, unsigned long *flagsp)
-+static void linehandle_update_desc_flags(u32 lflags, struct gpio_desc *desc)
- {
--	unsigned long flags = READ_ONCE(*flagsp);
-+	unsigned long flags = 0, mask;
- 
--	assign_bit(GPIOD_FLAG_ACTIVE_LOW, &flags,
--		   lflags & GPIOHANDLE_REQUEST_ACTIVE_LOW);
--	assign_bit(GPIOD_FLAG_OPEN_DRAIN, &flags,
--		   lflags & GPIOHANDLE_REQUEST_OPEN_DRAIN);
--	assign_bit(GPIOD_FLAG_OPEN_SOURCE, &flags,
--		   lflags & GPIOHANDLE_REQUEST_OPEN_SOURCE);
--	assign_bit(GPIOD_FLAG_PULL_UP, &flags,
--		   lflags & GPIOHANDLE_REQUEST_BIAS_PULL_UP);
--	assign_bit(GPIOD_FLAG_PULL_DOWN, &flags,
--		   lflags & GPIOHANDLE_REQUEST_BIAS_PULL_DOWN);
--	assign_bit(GPIOD_FLAG_BIAS_DISABLE, &flags,
--		   lflags & GPIOHANDLE_REQUEST_BIAS_DISABLE);
-+	mask = BIT(GPIOD_FLAG_ACTIVE_LOW) |
-+	       BIT(GPIOD_FLAG_OPEN_DRAIN) |
-+	       BIT(GPIOD_FLAG_OPEN_SOURCE) |
-+	       BIT(GPIOD_FLAG_PULL_UP) |
-+	       BIT(GPIOD_FLAG_PULL_DOWN) |
-+	       BIT(GPIOD_FLAG_BIAS_DISABLE);
+ 	for (i = 0; i < packet->num; i++) {
+-		generic_handle_domain_irq(ljca_gpio->gc.irq.domain,
+-					packet->item[i].index);
+-		set_bit(packet->item[i].index, ljca_gpio->reenable_irqs);
++		u8 index = packet->item[i].index;
 +
-+	__assign_bit(GPIOD_FLAG_ACTIVE_LOW, &flags, lflags & GPIOHANDLE_REQUEST_ACTIVE_LOW);
-+	__assign_bit(GPIOD_FLAG_OPEN_DRAIN, &flags, lflags & GPIOHANDLE_REQUEST_OPEN_DRAIN);
-+	__assign_bit(GPIOD_FLAG_OPEN_SOURCE, &flags, lflags & GPIOHANDLE_REQUEST_OPEN_SOURCE);
-+	__assign_bit(GPIOD_FLAG_PULL_UP, &flags, lflags & GPIOHANDLE_REQUEST_BIAS_PULL_UP);
-+	__assign_bit(GPIOD_FLAG_PULL_DOWN, &flags, lflags & GPIOHANDLE_REQUEST_BIAS_PULL_DOWN);
-+	__assign_bit(GPIOD_FLAG_BIAS_DISABLE, &flags, lflags & GPIOHANDLE_REQUEST_BIAS_DISABLE);
- 
--	WRITE_ONCE(*flagsp, flags);
-+	set_mask_bits(&desc->flags, mask, flags);
- }
- 
- static long linehandle_set_config(struct linehandle_state *lh,
-@@ -182,7 +183,7 @@ static long linehandle_set_config(struct
- 
- 	for (i = 0; i < lh->num_descs; i++) {
- 		desc = lh->descs[i];
--		linehandle_flags_to_desc_flags(lflags, &desc->flags);
-+		linehandle_update_desc_flags(lflags, desc);
- 
- 		if (lflags & GPIOHANDLE_REQUEST_OUTPUT) {
- 			int val = !!gcnf.default_values[i];
-@@ -346,7 +347,7 @@ static int linehandle_create(struct gpio
- 		if (ret)
- 			return ret;
- 		lh->descs[i] = desc;
--		linehandle_flags_to_desc_flags(handlereq.flags, &desc->flags);
-+		linehandle_update_desc_flags(handlereq.flags, desc);
- 
- 		ret = gpiod_set_transitory(desc, false);
- 		if (ret < 0)
-@@ -1221,37 +1222,35 @@ static int gpio_v2_line_config_validate(
- 	return 0;
- }
- 
--static void gpio_v2_line_config_flags_to_desc_flags(u64 lflags,
--						    unsigned long *flagsp)
-+static void linereq_update_desc_flags(u64 lflags, struct gpio_desc *desc)
- {
--	unsigned long flags = READ_ONCE(*flagsp);
-+	unsigned long flags = 0, mask;
- 
--	assign_bit(GPIOD_FLAG_ACTIVE_LOW, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_ACTIVE_LOW);
-+	mask = BIT(GPIOD_FLAG_ACTIVE_LOW) |
-+	       BIT(GPIOD_FLAG_EDGE_RISING) |
-+	       BIT(GPIOD_FLAG_EDGE_FALLING) |
-+	       BIT(GPIOD_FLAG_OPEN_DRAIN) |
-+	       BIT(GPIOD_FLAG_OPEN_SOURCE) |
-+	       BIT(GPIOD_FLAG_PULL_UP) |
-+	       BIT(GPIOD_FLAG_PULL_DOWN) |
-+	       BIT(GPIOD_FLAG_BIAS_DISABLE) |
-+	       BIT(GPIOD_FLAG_EVENT_CLOCK_REALTIME) |
-+	       BIT(GPIOD_FLAG_EVENT_CLOCK_HTE);
++		/* The pin index comes from the device, do not trust it */
++		if (index >= ljca_gpio->gc.ngpio)
++			continue;
 +
-+	__assign_bit(GPIOD_FLAG_ACTIVE_LOW, &flags, lflags & GPIO_V2_LINE_FLAG_ACTIVE_LOW);
-+	__assign_bit(GPIOD_FLAG_EDGE_RISING, &flags, lflags & GPIO_V2_LINE_FLAG_EDGE_RISING);
-+	__assign_bit(GPIOD_FLAG_EDGE_FALLING, &flags, lflags & GPIO_V2_LINE_FLAG_EDGE_FALLING);
-+	__assign_bit(GPIOD_FLAG_OPEN_DRAIN, &flags, lflags & GPIO_V2_LINE_FLAG_OPEN_DRAIN);
-+	__assign_bit(GPIOD_FLAG_OPEN_SOURCE, &flags, lflags & GPIO_V2_LINE_FLAG_OPEN_SOURCE);
-+	__assign_bit(GPIOD_FLAG_PULL_UP, &flags, lflags & GPIO_V2_LINE_FLAG_BIAS_PULL_UP);
-+	__assign_bit(GPIOD_FLAG_PULL_DOWN, &flags, lflags & GPIO_V2_LINE_FLAG_BIAS_PULL_DOWN);
-+	__assign_bit(GPIOD_FLAG_BIAS_DISABLE, &flags, lflags & GPIO_V2_LINE_FLAG_BIAS_DISABLED);
-+	__assign_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &flags,
-+		     lflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME);
-+	__assign_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &flags,
-+		     lflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE);
++		generic_handle_domain_irq(ljca_gpio->gc.irq.domain, index);
++		set_bit(index, ljca_gpio->reenable_irqs);
+ 	}
  
--	assign_bit(GPIOD_FLAG_EDGE_RISING, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_EDGE_RISING);
--	assign_bit(GPIOD_FLAG_EDGE_FALLING, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_EDGE_FALLING);
--
--	assign_bit(GPIOD_FLAG_OPEN_DRAIN, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_OPEN_DRAIN);
--	assign_bit(GPIOD_FLAG_OPEN_SOURCE, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_OPEN_SOURCE);
--
--	assign_bit(GPIOD_FLAG_PULL_UP, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_BIAS_PULL_UP);
--	assign_bit(GPIOD_FLAG_PULL_DOWN, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_BIAS_PULL_DOWN);
--	assign_bit(GPIOD_FLAG_BIAS_DISABLE, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_BIAS_DISABLED);
--
--	assign_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME);
--	assign_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &flags,
--		   lflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE);
--
--	WRITE_ONCE(*flagsp, flags);
-+	set_mask_bits(&desc->flags, mask, flags);
- }
- 
- static long linereq_get_values(struct linereq *lr, void __user *ip)
-@@ -1409,7 +1408,7 @@ static long linereq_set_config(struct li
- 		 */
- 		if (!(flags & GPIO_V2_LINE_DIRECTION_FLAGS))
- 			continue;
--		gpio_v2_line_config_flags_to_desc_flags(flags, &desc->flags);
-+		linereq_update_desc_flags(flags, desc);
- 		edflags = flags & GPIO_V2_LINE_EDGE_DETECTOR_FLAGS;
- 		if (flags & GPIO_V2_LINE_FLAG_OUTPUT) {
- 			int val = gpio_v2_line_config_output_value(&lc, i);
-@@ -1665,7 +1664,7 @@ static int linereq_create(struct gpio_de
- 
- 		lr->lines[i].desc = desc;
- 		flags = gpio_v2_line_config_flags(lc, i);
--		gpio_v2_line_config_flags_to_desc_flags(flags, &desc->flags);
-+		linereq_update_desc_flags(flags, desc);
- 
- 		ret = gpiod_set_transitory(desc, false);
- 		if (ret < 0)
-@@ -2060,7 +2059,7 @@ static int lineevent_create(struct gpio_
- 	le->desc = desc;
- 	le->eflags = eflags;
- 
--	linehandle_flags_to_desc_flags(lflags, &desc->flags);
-+	linehandle_update_desc_flags(lflags, desc);
- 
- 	ret = gpiod_direction_input(desc);
- 	if (ret)
+ 	schedule_work(&ljca_gpio->work);
 
 
