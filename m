@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382729;
-	b=id+1ECJWMrO6JBTDH+f08hwChW+d8Z89Ms53WqUjZkFVz/XecTRS43Sd4PulFIOKkQAg
-	 Lfbl8jd9Fsj1wVR1L6XrsH3oHhLhdqLOYbTVDpqGAm3ZI+8zA93zMw8XyZEi1v7tG+0vC
-	 sVQExtbLdbYmkJcXNc1w2EJhOJou0bIILxbaQPEccjwGoSahE73TSHJ1LKwUMdMcVPKSe
-	 n7qR79hVgGVXAL673Vq52sMMZsjA7wByUPzPehqXnsY5r23HSyAnuxc2VghU+W5MnSjMh
-	 /UprGV6t+os1+SZ8tfKD66krENIfwrth5yBuyRcsqLzeZ7wv486taSkffBViB8u8q9Q==
+	t=1796382732;
+	b=cK00VCteoJIbnIEAkkZUUEilI6K3ukoT2EBLNwINBBpU5/8GxFP0bc/gKpJYWpdk9OpJ
+	 tX9KoKdZEcjtju3jCUUAockQbYa26kCvDS460SRjPRL4fcv9fe+aTJApHp4oZiU9Kc7b5
+	 zzvXUpiOq++IU1ds67QqaE16k8fwLmyKpIrCgC335SJWwhCM/htwCw0z7hYy4RWlfWqSQ
+	 APze9v7K5tiOpcLquXx+8iCdCiYJhvwxwmszVuFjyrFrzMAJjz3+FA9PDFXBFZov5TTRa
+	 j3FOawY451qOtQ/d9tkC530ivywU8CQ4gxDmZ0rRxH9SH+Zxoq5lwF8vLtugKSZqTkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382732;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ERd3Zahj9tY7QMB/lqucLVL/NBrtkem67xifhcF0nQw=;
-	b=vHPNMMB0z9C5ht88ZNY/+00wdOISpeEzsc3/nS5cDDsGXRqCeHM6zN/FZRtM4bHKhDg5
-	 ToC8DyD0MpMe0LAOFpDMRyvj6UMBc7F/21mE/wEMZBQLEWwbtyYeu3YSWvaPXc6P40KAi
-	 oUhTN235cpVw4WutkiXr92cKZ6zYP89Y1qtSQg1IGk+h+inxesD/Fq9+BhNpMGritb+wo
-	 la+v4WgLw3Xdc4edyQ7iQMomzxHoEObiIlB2WKV4zYYUAMtt1AKpk+uiDGs96u3bbGxqH
-	 s3er6wsxKffSnTTmZ9Fi5o6Y3BluQxYe5autCi4rkqPnwtmsUfhwcrLBva1mvSZ4qyA==
+	bh=SxCt+H/usFWwmLAMHA1pCuO2ntr1HseuB8pL62l7p/0=;
+	b=Yw5FDMrXagGnEy5kFaOeWQUbQBFM0z+BSfdH95ilISTR2GIkOryy5DQO22QIloR5S2pt
+	 8hkmaUPvAlMvFXSvWpekptuEo5ZVhmD6FDyyVF41DAVsJUyxz0SgX2csrrGz5auQGLw38
+	 k5szG9S/ZrA76fOJ0ldzgk81xZfdSlROULVpNV0pLUGeYUUENq2f2XLDj+zVOUzhbtfmR
+	 tLgPp78S9ioNftLP+5eMMNDf2ZzOsufYue/PX9Vc/kcDRTqt3P+TBTmzKLO37hl1HqROw
+	 pRG/y9UhKMmhPn1LUsP1Z8DUR2c7GXQiz2zVwzSNeMLD5mQc9PCQadqIXgfJ2UA9h7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WyYCaYLm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o+LTVewl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5193F606A33E;
-	Fri,  4 Dec 2026 11:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AB3606A32C;
+	Fri,  4 Dec 2026 11:12:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WyYCaYLm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA8B1F00A3F;
-	Fri,  4 Dec 2026 11:12:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o+LTVewl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C731F000C2;
+	Fri,  4 Dec 2026 11:12:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382729;
-	bh=ERd3Zahj9tY7QMB/lqucLVL/NBrtkem67xifhcF0nQw=;
+	s=korg; t=1796382731;
+	bh=SxCt+H/usFWwmLAMHA1pCuO2ntr1HseuB8pL62l7p/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WyYCaYLmo5FdnS53sRnRfqD5+VeXeWuwGRGVzYeb9y+vssrXO8jLzTQgWz8yeDSOA
-	 4JltkGAO3MMe3PKBB0XoC4j88CNF3GA8HHmNF/OKo5P+Ij5ixXmUEsTRUH+xjPzXGb
-	 V7XdGuLHmfW0l1gIxIBo8bram89FiwXVin18bghg=
+	b=o+LTVewly6CcBgHeSTkMmLvxomrpy5khedipFgYsp19RjJEjysmhuzdmP0TWQDkeB
+	 sm4Dbe4E55cgq+9PFeLuFslB3CDOSaxfU4WnJcwK+NFwkgpBeEPTk4Y889BKGiPSBb
+	 j6n+Hk8UxSqHHbNlrfX3pLZ8xXvSPUZh+I/2WTns=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adrian Schlegel <me@adrianschlegel.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Qiuxu Zhuo <qzhuo@nvidia.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	stable@kernel.org
-Subject: [PATCH 6.18 542/703] x86/mce: Do not treat cache hierarchy errors as memory errors
-Date: Fri,  4 Dec 2026 19:07:21 +0900
-Message-ID: <20261204100642.201959529@linuxfoundation.org>
+	Stanley Jhu <stanleyjhu@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Peter Wang <peter.wang@mediatek.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.18 578/703] scsi: ufs: bsg: Abort ufs_bsg_request() when runtime resume fails
+Date: Fri,  4 Dec 2026 19:07:57 +0900
+Message-ID: <20261204100643.137785913@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -72,63 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Adrian Schlegel <me@adrianschlegel.com>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-commit 29b74cf57f432d60da2b79c827f1379125409611 upstream.
+commit 2b8541edf7c43f0294c45d2e687bbc1288292f4e upstream.
 
-On Intel and Zhaoxin, mce_is_memory_error() also returns true for cache
-hierarchy errors. All callers expect it to report memory errors only.
+ufs_bsg_request() resumes the UFS device W-LUN with ufshcd_rpm_get_sync()
+and ignores its return value:
 
-The CEC uses it to count corrected DRAM errors. A corrected cache error only
-names the cache line that was affected, not a faulty DRAM page.  With a faulty
-CPU core, the CEC therefore soft-offlines healthy pages.  On an i9-9900K this
-caused about 500 soft-offline attempts per hour.
+ 1. The W-LUN is runtime suspended.
+ 2. User space submits a BSG request.
+ 3. ufs_bsg_request() calls ufshcd_rpm_get_sync().
+ 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 6. ufs_bsg_request() dispatches the BSG command while the W-LUN is
+    still suspended.
 
-Report only memory controller errors on Intel and Zhaoxin, as is already done
-for AMD.
+Use ufshcd_rpm_resume_and_get() and jump to out_complete on error so the
+BSG job is completed via bsg_job_done() with the failure code without
+dropping an unacquired runtime PM reference.
 
-Fixes: fa92c5869426 ("x86, mce: Support memory error recovery for both UCNA and Deferred error in machine_check_poll")
-Signed-off-by: Adrian Schlegel <me@adrianschlegel.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
-Reviewed-by: Tony Luck <tony.luck@intel.com>
-Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
-Reviewed-by: Sohil Mehta <sohil.mehta@intel.com>
-Cc: <stable@kernel.org>
-Link: https://patch.msgid.link/20261012193305.38931-1-me@adrianschlegel.com
+Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
+Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261029040003.2100003-5-stanleyjhu@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kernel/cpu/mce/core.c |   18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ drivers/ufs/core/ufs_bsg.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/arch/x86/kernel/cpu/mce/core.c
-+++ b/arch/x86/kernel/cpu/mce/core.c
-@@ -540,21 +540,13 @@ bool mce_is_memory_error(struct mce *m)
- 	case X86_VENDOR_INTEL:
- 	case X86_VENDOR_ZHAOXIN:
- 		/*
--		 * Intel SDM Volume 3B - 15.9.2 Compound Error Codes
-+		 * Intel SDM Volume 3B "Compound Error Codes".
- 		 *
--		 * Bit 7 of the MCACOD field of IA32_MCi_STATUS is used for
--		 * indicating a memory error. Bit 8 is used for indicating a
--		 * cache hierarchy error. The combination of bit 2 and bit 3
--		 * is used for indicating a `generic' cache hierarchy error
--		 * But we can't just blindly check the above bits, because if
--		 * bit 11 is set, then it is a bus/interconnect error - and
--		 * either way the above bits just gives more detail on what
--		 * bus/interconnect error happened. Note that bit 12 can be
--		 * ignored, as it's the "filter" bit.
-+		 * Memory controller errors have an MCACOD of 000F 0000 1MMM CCCC:
-+		 * bit 7 set, bits 8-11 and 13-15 clear. Bit 12 is the "filter"
-+		 * bit and is ignored.
- 		 */
--		return (m->status & 0xef80) == BIT(7) ||
--		       (m->status & 0xef00) == BIT(8) ||
--		       (m->status & 0xeffc) == 0xc;
-+		return (m->status & 0xef80) == BIT(7);
+--- a/drivers/ufs/core/ufs_bsg.c
++++ b/drivers/ufs/core/ufs_bsg.c
+@@ -152,7 +152,9 @@ static int ufs_bsg_request(struct bsg_jo
+ 		goto out_complete;
+ 	}
  
- 	default:
- 		return false;
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret)
++		goto out_complete;
+ 
+ 	msgcode = bsg_request->msgcode;
+ 	switch (msgcode) {
 
 
