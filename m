@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379910;
-	b=kagVrkNBemaMWYUX3DqejQQGf9Hmr5wQDhG5EjyqPaNgrsshM4kt+oW9YWk2CacrA9u4
-	 B2gmHW0krz5d+aMuxfNmHWUHrROJQvNVoCREXFjp5D0/qssdI/6d/unrDXsbDYE6c0toK
-	 5oaflQ/5V3djYs8kkPnL4uqYG/8S7PyXq1noNm9PZw/Y2gce2vhRceqZj/yUxA9BpPXsV
-	 l/rSodEpXz16XJPeLiMVRA7mOQM0j0nX4s5tXqXg0gda0cqBFm8RQzqTMHHTAsTMlVnvu
-	 Em+N1R+s8vIYcj8ZKS7WDQQzJSSoRZl11YmUMUokYAw4pYdlNni233hidcvgCfCpl0A==
+	t=1796379912;
+	b=ofahaszoC1Q/hYqQg7joEQA51ESPwW78979VMn4Bdms3ruxXezL13IlwvlhKmw+silz6
+	 reNZY0zMdLqDfYnpdA3u9UMzb40o/7Gw1s5y/B+9sSlQjbaZ4JHWjJGZRPJMO4VLXUUF7
+	 DDCU4h0sljfSZEqxb9WZ1mSUy+jfujLSJbezKk0TSAtdPcLVtjxhTy3tmpe1AJCS9B36b
+	 Ibp73WMJIgc0lYk7RmKWLe+G5+KADpuvcKi+53+Bbj1vftFFYrK5SMF7968obXuyWF19F
+	 lzML4rynXZ4sFQ30aCLlObUIgDZ15Zkvxb0lVCji0aCpKuqEJHFKR8+yunR00CAq+3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379912;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sDCFyMeTPjTjh+rjgDvUoNKa1TWQx0AiZVmtw126Lac=;
-	b=vQIwgYDqrM3gifJcDYorl/xSrkPvPvXE3LyXFRFzqGeX1/cR1TRAXvfdEmD6dBkf8klf
-	 PKk7CBbPeVnEmjfoaqVQF6LueN7xzVl39hKYj5TRTM8UQk+7WM6lUWoR+eivjOSTQFcQ9
-	 piATgm+OiHI0fAE5jXw2UMdemjIewWpVoS+z0N+v/VRBffc9E45eBEtRSG5lwPt/qHI4r
-	 xrUfna8SzyfN8R6UHJYfS4+9lVeDwc+vOmvmaHBxc3xfshj7JVcBVFYtgDlpKNA4ueFDQ
-	 ZjTyVTPa9rfyzIjWc6NJCsEcorLCVbGUvHz5fV7v/ZzyXDlXkVXzGiSI4iadSxx9h6w==
+	bh=+CaMLz583y8OSsSSt67Yb5ZFyPDQhp3YrDR52yKe7ZM=;
+	b=v16QnFuPHnXbn0J1FuGgCjrJ2lFH2+xfE2iSuYjO+neGhu1IU/HSVdpeh5gcs8GBQbuh
+	 QvNY6twbCMXr4xoTx229n9fm9Dz6Z+mjrvpfslGpFdbK/dWx7G72niILNkhfNku/WYQZi
+	 IsvTvALgASKYrlsorUQNohQJYTcPCBjhEfsP8eel+VCMxSo6jWJDE2LZQI23na5jhfuKt
+	 pM2e7wqU3LS8l4qUfoL5yOQrhmYZsHMslG0iyWaBNR2RN89ddJMX5pAHx5pw/3qG0FctL
+	 o9iHDOKhDzu3rmdsKnhzEfwkHMAG51v9QZ6+UJ/H0WFGFqPV+uCHquBpRcA+y3Vdftw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uN2IjgjS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="j/FPHU5b";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60773606A322;
-	Fri,  4 Dec 2026 10:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED9E606A322;
+	Fri,  4 Dec 2026 10:25:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uN2IjgjS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD2D11F000CE;
-	Fri,  4 Dec 2026 10:25:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j/FPHU5b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205F71F000CE;
+	Fri,  4 Dec 2026 10:25:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379910;
-	bh=sDCFyMeTPjTjh+rjgDvUoNKa1TWQx0AiZVmtw126Lac=;
+	s=korg; t=1796379912;
+	bh=+CaMLz583y8OSsSSt67Yb5ZFyPDQhp3YrDR52yKe7ZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uN2IjgjSX51tH8PFjkt0My8I01sccBW9Fr90QT44ty6bj3pXnKmPBL2yLSt2c/Adh
-	 80G3t84vvHCaOPdEWC9EKk3fvb1klG2uuQ5eHlKU3+zsOWwPuVjCmhf5T4Ac3d1t73
-	 l68jkg8QM7iN15ZdjSH6c7yt4p50QOF/M9naysUs=
+	b=j/FPHU5bL9AEgN9ZVXYEeugbohDVJqy5jcAm4uhs+UMw75jukmlfJ0JAhFrOQmDfz
+	 3Z316HQwAcporiXifN5NmeyUnqF80VydDG10PAQov77NWTX1qlVFWjnceZZwOwSWgy
+	 UF9XKbW3el3JguTNlvEcDGOfBghdKdOd+oqPEUIQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Bridges <icb@fastmail.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	stable <stable@kernel.org>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 029/742] ksmbd: skip metadata-only stream opens in the delete check
-Date: Fri,  4 Dec 2026 18:58:13 +0900
-Message-ID: <20261204100635.829359532@linuxfoundation.org>
+Subject: [PATCH 7.3 047/742] xhci: keep port link_inactive and connected flags in sync when polled
+Date: Fri,  4 Dec 2026 18:58:31 +0900
+Message-ID: <20261204100636.316822875@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,47 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Bridges <icb@fastmail.org>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-[ Upstream commit 2f14fe2d589583ce649b2bf1b449cc9839abda8b ]
+[ Upstream commit bb261776d1a29768b8fd84eb4f42d99dafa29c93 ]
 
-A metadata-only named-stream open without FILE_SHARE_DELETE blocks a
-later DELETE open of the file. It also blocks setting the file delete
-pending.
+Update port 'link_inactive' and 'connected' flags even if xHC isn't
+generating port change events.
 
-Ignore a stream open unless its effective access includes data, execute
-or delete access. Reuse the sharing-access helper so overwriting a
-stream, or creating one on an existing file, still counts as
-FILE_WRITE_DATA. The Time Machine AFP_AfpInfo synthesis keeps only its
-requested access.
+xHC only generates port change events on port changes after old port
+change bits are cleared. Hub driver is often kept up to date
+by polling the port status.
 
-Fixes: 19043971c947 ("ksmbd: honor stream delete sharing for base file")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Sashiko reported a possible case where all port changes after a port
+reset take place before hub driver clears the reset change bit.
+This way the port can end up connected and fully running with link
+in u0 without a port event clearing the 'link_inactive' or setting
+the 'connected' flags.
+
+A protocol STALL in this state would set EP_DROP_PENDING, and
+prevent all future URBs for the endpoint.
+
+Fix this by also updating the flags during get_port_status(), when
+hub driver is polling the port state.
+
+Fixes: 6895dbdc19d9 ("xhci: give back TDs and clean up ep0 after disconnect")
+Link: https://lore.kernel.org/linux-usb/sashiko-outbox-190046@kernel.org/
+Cc: stable <stable@kernel.org>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261105175106.241182-2-mathias.nyman@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/vfs_cache.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/usb/host/xhci-hub.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index c6999ed4e6d67..e0b78623d7b62 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -344,7 +344,12 @@ bool ksmbd_has_stream_without_delete_share(struct ksmbd_file *fp)
- 		if (file_inode(fp->filp) != file_inode(prev_fp->filp))
- 			continue;
+diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
+index 470bafe1802be..55430b673f1e9 100644
+--- a/drivers/usb/host/xhci-hub.c
++++ b/drivers/usb/host/xhci-hub.c
+@@ -1166,6 +1166,12 @@ static u32 xhci_get_port_status(struct usb_hcd *hcd, struct xhci_bus_state *bus_
+ 	if (portsc & PORT_RESET)
+ 		status |= USB_PORT_STAT_RESET;
  
--		if (!(prev_fp->saccess & FILE_SHARE_DELETE_LE)) {
-+		/*
-+		 * A stream open with no right in FILE_SHARE_CHECKED_ACCESS_LE,
-+		 * implied writes included, never conflicts.
-+		 */
-+		if (!(prev_fp->saccess & FILE_SHARE_DELETE_LE) &&
-+		    ksmbd_sharing_daccess(prev_fp) & FILE_SHARE_CHECKED_ACCESS_LE) {
- 			ret = true;
- 			break;
- 		}
++	/* track connect and link error status when hub is polling */
++	if (!(portsc & PORT_RESET)) {
++		port->link_inactive = (portsc & PORT_PLS_MASK) == XDEV_INACTIVE;
++		port->connected = !!(portsc & PORT_CONNECT);
++	}
++
+ 	/* USB2 and USB3 specific bits, including Port Link State */
+ 	if (hcd->speed >= HCD_USB3)
+ 		xhci_get_usb3_port_status(port, &status, portsc);
 -- 
 2.53.0
 
