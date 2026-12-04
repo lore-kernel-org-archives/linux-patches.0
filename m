@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387178;
-	b=AQJRDL9yq6rDMFYm1c8/Qkh0ZcEMV5btZV+eN3pFa+wIpnXzxfIZKJc7iNCjSOV8G1z7
-	 ANNcC6AD0yepUVzIYROkuhhiU55xkFxyDo7PyjWoMi67wXCr1hDFSE8UobAnj16UnmLQo
-	 pfaccwg8Ci+khwpt4n7g3vKBW1fEoOEhO5jRSvKBGqDAVpkFFeaIEHEVFIcSXYP42tf+U
-	 KoyLcyhlX6J0kyyjHyqYqd0mVWyyhvk/xVAp7MgB2VmgADOflGtoUBmGAqSVhaQZFQR9b
-	 0WJhgMVV4m+y+KmM/ahsGLSUZ2bsUB3VtdS/8ouaFFevEUvZ1RQqY/sckV4n8x/0Asw==
+	t=1796387180;
+	b=LyHPU5fd8HirDJzVs6PujbwYPVvb6VvWGeZHBZBCc4q55NBr5txPfQHlaPMnpnW94Vxd
+	 Q51VhqfdWTDmTEIzQlaUm8m11Nf2u1YnZJjNwRkvuIgM6H6krvIMkLU946e/DHeC32vnj
+	 5t88SE6ME6/nipO3Fg/fZteyJoH7xrKWjcjzUtCkwUPXWxr8nGKO5TCrAG6FxZaPISen2
+	 RLsM1peZKR9fQbnP4O2uFXvWl032Vvh51rZHw7yCjJSoQh8nnG8hByScT/TIVkRV8KFBy
+	 9aGWIvDFOqLeSW/4VLwLTGKpiuB0U4I2qYl0QT+H0mOryfRx7xHGRF+W9V11hetqkAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387180;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q4YIxQjTOZX2f51GwBxCO3MGYPThovu27jAyKN0TjgU=;
-	b=2psQWXygJEFOxt2Ub/PJ/j5iQ7Dy1vQrDuqpdUI4qWa3FfpD4uiKmC23XkPam7AzlT0P
-	 wCuDHR2yzrNN5zosRTaoHV3GuspfQf6Cb8b4wtYoGVusDunFH7xht3JJ2fNc7caiQ0llu
-	 Lu6y6mbHxTM3LTiz4tUHuF9py7X21/LrBLzhdNggLJfWsNjKJUmKsp7HwurzbvHGw0yki
-	 psLc18EhnYRfxwACcATdSwBB98RxerTbKJPIcNqFb3IZbXTxvAhpCGrH1gYa1VHGa6xsc
-	 WhHMlFDuCtlYEvyNfUpVNjpE9yPkebUxgTDcTzHBslTreepFBgKyr8fBJjv5LYL9HVQ==
+	bh=oE0olNYKX65VP7FYFwMDZOjn2PvHLBwTuMOsceZjf8U=;
+	b=cxeQ+fopD3hg6eMmOA39Eu7LEAEkgGwfuHJECHC2Rvdn53osbT9zofoNmWhtFK5HhATZ
+	 X4zo80IQnbk8RDaRt+2I/OZTSU9B9k7i/DVwZnUf7YVzvaVDLN1M2rya4gzpeDctOujKg
+	 mk6ukJf7xIiYHin0+tNcnYSefwT5zw1ZKC5lpOtePXk9cINHUPFne9WY5woW9cnBlxVPa
+	 lB5ZadH1isIWCNoRwHXszp4RMb+TtNIY8pn7QxzlAWL/b+6/P3TGsBPTr0nDZz3ZBZ5pY
+	 YNOhgcQfdSgN5WPuDltr0TqHPJ5nVA9yKLjUfCZ0UDOOJa3Z1MR5oRZcY7bI/FxgrNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fTRYTtI+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lqRMKi3j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B90606A32D;
-	Fri,  4 Dec 2026 12:26:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECF1606A32F;
+	Fri,  4 Dec 2026 12:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fTRYTtI+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E00771F000C2;
-	Fri,  4 Dec 2026 12:26:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lqRMKi3j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296F91F000CE;
+	Fri,  4 Dec 2026 12:26:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387178;
-	bh=Q4YIxQjTOZX2f51GwBxCO3MGYPThovu27jAyKN0TjgU=;
+	s=korg; t=1796387180;
+	bh=oE0olNYKX65VP7FYFwMDZOjn2PvHLBwTuMOsceZjf8U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fTRYTtI+YswdjRh/Wd71QINenmiUGk1ao0MUwYsh+cBf0F9xLW81MpPqv3m4GcUoa
-	 PLBnk0wdW815V5897NIwTFpVUF72S7Er5YBvAssAsL42Y1Zk3a5KBl1qrRTau7xzq0
-	 wovr6cOzQVnETrMtN4CZUXhcfoTIymjPHaHy/6J8=
+	b=lqRMKi3jvhnU+Nq0CDeH7r2hw4+0DA/NqoncR4tB3ucXslP+cqWmPWGGp93mJZpD7
+	 1YGql7nhG8A0J8aT4b9M+Zxvb3oaLKdqH8EdYnh0LhhD0AnO2OVC5rCt2KAr37/pXs
+	 4oo2bFDR1ggRCOU7JgZbeBKPvlf8wIUhfDsDuS4A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Xingyuan Mo <hdthky0@gmail.com>,
 	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0134/1059] netfilter: nf_conntrack_sip: fix OOB read in ct_sip_parse_transport()
-Date: Fri,  4 Dec 2026 18:54:25 +0900
-Message-ID: <20261204100647.692085612@linuxfoundation.org>
+Subject: [PATCH 6.1 0135/1059] netfilter: nf_tables: fix memleak when rule deletion fails with hardware offload
+Date: Fri,  4 Dec 2026 18:54:26 +0900
+Message-ID: <20261204100647.717315236@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,58 +68,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit 7af52bda65c0bbbf40894aa3df36ac1bb5697984 ]
+[ Upstream commit e95b3be75ae0652d40a48a210f0cf5197b3b3783 ]
 
-ct_sip_parse_transport() compares the value of the "transport=" header
-parameter against "TCP"/"UDP" with strncasecmp(..., 3), but it never
-checks that the parsed value is at least 3 bytes long.
+Allocate flow rule object after transaction has been allocation and rule
+deactivation has been performed, otherwise memleak is possible.  Let the
+transaction unwind the existing rule deactivation from the abort path,
+this needs to update nft_flow_rule_destroy() to skip release if
+flow_rule is null.
 
-ct_sip_parse_param() returns matchlen = end - start, where end is the
-next ';' or, when there is no ';', the end of the payload buffer
-(limit = dptr + datalen).  If the "transport=" value is only 1 or 2
-bytes long and runs exactly to the end of the payload (e.g. a REGISTER
-request whose Contact header ends in ";transport=T" with no trailing
-CRLF), matchlen is less than 3 while strncasecmp() still reads up to 3
-bytes, reading 1-2 bytes past the end of the linearized skb data.
+While at this, remove check for non-null flow_rule in newrule error path
+now that nft_flow_rule_destroy() is skipped if flow_rule is null.
 
-Add a matchlen check before the comparison, mirroring the
-sdp_media_type() pattern a few lines below, so short values cannot reach
-strncasecmp().
-
-The bug was found by LLM-assisted manual review of the SIP helper's
-parsers and confirmed with a userspace ASan harness built from the
-verbatim parser functions, which reports a heap-buffer-overflow read of
-size 2 in strncasecmp() called from ct_sip_parse_transport().
-
-Fixes: ea45f12a2766d ("[NETFILTER]: nf_conntrack_sip: parse SIP headers properly")
-Link: https://patch.msgid.link/20260815133104.50369-1-joasantonio108@gmail.com/
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Assisted-by: Claude:claude-opus-5-5
-Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Fixes: 63b48c73ff56 ("netfilter: nf_tables_offload: undo updates if transaction fails")
+Reported-by: Xingyuan Mo <hdthky0@gmail.com>
+Link: https://patch.msgid.link/20261028062204.1079089-1-hdthky0@gmail.com/
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nf_conntrack_sip.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/netfilter/nf_tables_api.c     | 21 +++++++++------------
+ net/netfilter/nf_tables_offload.c |  3 +++
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_conntrack_sip.c
-index 3cab167224ec1..7b6c7023c7359 100644
---- a/net/netfilter/nf_conntrack_sip.c
-+++ b/net/netfilter/nf_conntrack_sip.c
-@@ -707,9 +707,9 @@ static int ct_sip_parse_transport(struct nf_conn *ct, const char *dptr,
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index 99fba693ab4f6..1bf44559e00fd 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -519,16 +519,6 @@ static int nft_delrule(struct nft_ctx *ctx, struct nft_rule *rule)
+ 	if (trans == NULL)
+ 		return -ENOMEM;
  
- 	if (ct_sip_parse_param(ct, dptr, dataoff, datalen, "transport=",
- 			       &matchoff, &matchlen)) {
--		if (!strncasecmp(dptr + matchoff, "TCP", strlen("TCP")))
-+		if (matchlen >= 3 && !strncasecmp(dptr + matchoff, "TCP", 3))
- 			*proto = IPPROTO_TCP;
--		else if (!strncasecmp(dptr + matchoff, "UDP", strlen("UDP")))
-+		else if (matchlen >= 3 && !strncasecmp(dptr + matchoff, "UDP", 3))
- 			*proto = IPPROTO_UDP;
- 		else
- 			return 0;
+-	if (ctx->chain->flags & NFT_CHAIN_HW_OFFLOAD) {
+-		flow = nft_flow_rule_create(ctx->net, rule);
+-		if (IS_ERR(flow)) {
+-			nft_trans_destroy(trans);
+-			return PTR_ERR(flow);
+-		}
+-
+-		nft_trans_flow_rule(trans) = flow;
+-	}
+-
+ 	err = nf_tables_delrule_deactivate(ctx, rule);
+ 	if (err < 0) {
+ 		nft_trans_destroy(trans);
+@@ -536,6 +526,14 @@ static int nft_delrule(struct nft_ctx *ctx, struct nft_rule *rule)
+ 	}
+ 	nft_rule_expr_deactivate(ctx, rule, NFT_TRANS_PREPARE);
+ 
++	if (ctx->chain->flags & NFT_CHAIN_HW_OFFLOAD) {
++		flow = nft_flow_rule_create(ctx->net, rule);
++		if (IS_ERR(flow))
++			return PTR_ERR(flow);
++
++		nft_trans_flow_rule(trans) = flow;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -3884,8 +3882,7 @@ static int nf_tables_newrule(struct sk_buff *skb, const struct nfnl_info *info,
+ err_destroy_flow_rule:
+ 	nft_use_dec_restore(&chain->use);
+ err_destroy_flow:
+-	if (flow)
+-		nft_flow_rule_destroy(flow);
++	nft_flow_rule_destroy(flow);
+ err_release_rule:
+ 	nft_rule_expr_deactivate(&ctx, rule, NFT_TRANS_PREPARE_ERROR);
+ 	nf_tables_rule_destroy(&ctx, rule);
+diff --git a/net/netfilter/nf_tables_offload.c b/net/netfilter/nf_tables_offload.c
+index 27907fa6f1571..6c91cba23d13e 100644
+--- a/net/netfilter/nf_tables_offload.c
++++ b/net/netfilter/nf_tables_offload.c
+@@ -147,6 +147,9 @@ void nft_flow_rule_destroy(struct nft_flow_rule *flow)
+ 	struct flow_action_entry *entry;
+ 	int i;
+ 
++	if (!flow)
++		return;
++
+ 	flow_action_for_each(i, entry, &flow->rule->action) {
+ 		switch (entry->id) {
+ 		case FLOW_ACTION_REDIRECT:
 -- 
 2.53.0
 
