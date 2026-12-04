@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383637;
-	b=X3O8ged2TAeWehsqymIJsuL5nkFVijnSE1lI5z/IZQiy+QXL3PPCQz8lUd74RfPqt0vF
-	 yfC0dc1ZQ5q49O0/bHbDdi5uU59ce/IaIWNoOUdNkjJ9JrXn/16XSRPMdgQjPFsowjtE7
-	 Ulgfy39pYZP2lCkqKQI2MfXAD3oLKFVskdzZHJcjC3eDa+Bx9P8K2cCEqMlFBvqj4zpRX
-	 ABqxWOG6vmCykWxxO0lgz3RO+YV5s7aed7Yd7k+kiyJjwgjuF5VxZaXRxqbQ2a/xaOMKJ
-	 EVY8aAHRFGfqNvHEoV36g1U5K3YTKIKIIVinyClIcAAl8bAH63Gpr/ndyMEfZ8eUjRg==
+	t=1796383640;
+	b=h7J07JNe5xFuWgLJ+Ft7csXTFZXyoUyAe/mO1G6m2s3RzrncZK3HEcnCW73vgHbBEV8E
+	 3IgCadiDqJ7JZCUBBckm55xnS7Lea1dqxw5Bfz5HGtzNGnqEBrJZJlkl4gQqMbIXihRVx
+	 kk9U3Qi4KfJVnbKMK8XBBVcFZ5cBeHr4msMU0wMKfCFKYgvn+l8GpmF06pPrB1QtOLrsK
+	 JvNppLrMv/DFRsypymWZkx/6el3qYUMy5VKllE/3Z7WwAltcYjFlxH7lMCu4pt+GUmGR9
+	 3czz946dfqlF7gENVvvxbYJRlNVKg0jJNMx9mpwTzDP9dJst0sE4R7E6zHSRWi6GI/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p4V1QMIptnHkmjshHjxA/WyW40MATDY06eXFBi8p4A8=;
-	b=X2PIdQrYAynduCQxSgQcEg5rGTRLrOvddEfnHcXhhKR9p+zxlCgeJOPOtI3yBlM/60Vy
-	 C4L/WHnOBNrpmnagX8IZJ4FvKAEo/nk0X4iSuxWA64QD847k8CWxu6Wsg4WhIfBl/BE2e
-	 N2vHdySoYDfAK7VdsAu1MNqLXA/e/vH00QZR4gdZihrxXlxVf5IXATe6zD79fd1GKzjfZ
-	 FRP3aCItQZWEQ2B0bf30yKcQ2D2fEbZ4tE/Zz3NJ0AgFEHvCENQIuxQQcFivjsQ3aj/3y
-	 N6gl37ZvVAFmMzi9fcVvuParmZEUXg8x9nUkx9Od4Ug/XDTJHzrLVgsg5yPHrpVKZyA==
+	bh=VJ9Q18fynfh0pBNh7ok/VXS9acVEP958aFKCnCN8bk4=;
+	b=5AeFZxfb3XYjAMkkrTc6D/tmyM+GNTRopaE+gYPT8VD+v7koPxGDwc6CAP9q0NV7Fe4e
+	 fjlpRB7c20g6tVPUsXj3/iViVHavo5qufVnZnVkOQ5/omJGPCHHnoh27+74LA+a30VP4e
+	 5iYZIlq2tlXneQHF2GrsmIdjyYKCdCzfjCOlChZ4UD2/+xu3bJnh+sQCgIl5fxBUpOVJy
+	 Kif63mhRRRVqQ7I46B9eaBoJmj/oY7iJZXrLTy0WhD2d91Tj5R5U3564V6ul4qqB04r5I
+	 mNzoQZVWjetMbvCIG75TEw9S2Y/ZvVCGoGPUVYy0ZQKN6Y0o0deXnmZPxQBwrV0YSWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vnHL77IP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qcPSeJWj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEE8606A322;
-	Fri,  4 Dec 2026 11:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA90606A322;
+	Fri,  4 Dec 2026 11:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vnHL77IP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A6A01F000C2;
-	Fri,  4 Dec 2026 11:27:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qcPSeJWj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727651F000CE;
+	Fri,  4 Dec 2026 11:27:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383637;
-	bh=p4V1QMIptnHkmjshHjxA/WyW40MATDY06eXFBi8p4A8=;
+	s=korg; t=1796383639;
+	bh=VJ9Q18fynfh0pBNh7ok/VXS9acVEP958aFKCnCN8bk4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vnHL77IPSFm8EpQjRGl/FtKA4IYW0awOmKqRUuxjSgBxdzLih7jQux0lqYl36XzsL
-	 VGaagqxTFZlD0p9BieW8bCaQzgF/f6QpXBYKXZlE84Lc+bvGPlyuKdMSwgc1t8Fpeh
-	 ZYu4dB/Ac0rt60gC+jboOQ9d50B2Y0l6MsS2ov/s=
+	b=qcPSeJWjEc/49MeKIcepxYpvnH5kHqXfud3PjqDYC6yxSloQVGDncHps5HmsWRrYY
+	 IKwcueuXsjMQ+GnpSO3teps/Kw9B+54B8bG+Z7QEmmXgGVVtxA0N8t4SUNVs+UQY6E
+	 eTnbvlXFG2DnA48mP/cCFUgRO55FNh0ZX1BrwH4U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 307/555] bpf: Keep the MAC header in bpf_skb_change_tail()
-Date: Fri,  4 Dec 2026 19:05:50 +0900
-Message-ID: <20261204100621.113955054@linuxfoundation.org>
+Subject: [PATCH 6.12 308/555] bpf, sockmap: Hold the psock of the work in sk_psock_backlog()
+Date: Fri,  4 Dec 2026 19:05:51 +0900
+Message-ID: <20261204100621.159868454@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,35 +69,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 28ffeb9cb9722f39854f11e5f0511a4a8c12d9fb ]
+[ Upstream commit 9abfa0ad4f7606619586187152a0479efd306b13 ]
 
-The least length of the skb is the offset of the transport header when
-it's set, also when that is below the offset of the network header.
-Callers of tc programs count on a skb that is not shorter than mac_len.
+The socket can leave its map and come back after the test of
+SK_PSOCK_TX_ENABLED. sk_psock_get() takes a reference to the new psock
+then, and the work puts the old one that has none left. The new one and
+its socket are never freed.
 
-Take the bigger one of the two offsets.
+Take the reference that is put.
 
-Fixes: 5293efe62df8 ("bpf: add bpf_skb_change_tail helper")
+Fixes: 8259eb0e06d8 ("bpf, sockmap: Avoid using sk_socket after free when sending")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-44-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-46-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 2 +-
+ net/core/skmsg.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index c2e26724a7548..377cbf801d7e3 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3911,7 +3911,7 @@ static u32 __bpf_skb_min_len(const struct sk_buff *skb)
- 	if (skb_transport_header_was_set(skb)) {
- 		offset = skb_transport_offset(skb);
- 		if (offset > 0)
--			min_len = offset;
-+			min_len = max_t(u32, min_len, offset);
- 	}
- 	return min_len;
- }
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 6eca57da3cff6..d8589771a504a 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -690,7 +690,7 @@ static void sk_psock_backlog(struct work_struct *work)
+ 	 * before sk_socket freed. If refcnt increment fails, it indicates
+ 	 * sock_map_close() completed with sk_socket potentially already freed.
+ 	 */
+-	if (!sk_psock_get(psock->sk))
++	if (!refcount_inc_not_zero(&psock->refcnt))
+ 		return;
+ 	mutex_lock(&psock->work_mutex);
+ 	while ((skb = skb_peek(&psock->ingress_skb))) {
 -- 
 2.53.0
 
