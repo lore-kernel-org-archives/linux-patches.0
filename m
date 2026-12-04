@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385762;
-	b=l0YjHKIx6hB0q1BFXl8SHMtqTis4SMX3gcwgdRmY+f0mlJpvEnfPSWu/chFJ1hg/nKpw
-	 i80Danm9XbnpeLYU2S8cQ8iWk7m5IasAOKMOZAcgEnD4s5p7ka7XqNcsG/waeAjQigThz
-	 ev9MvxfIA6pVKE+j5QEoyJYyvYRFBxSzZ/+NMb5KpxZE3Aga/kd5S7KQYtuAPfELgMUba
-	 hbqqvrl7+Q+GklVoe54nf+akz537L904iZMZ/g+TAH0aYoKBcrXv6CR7zNbKgusNaJY54
-	 lHEjVI3OLgiOjteb/3I5HlQleiIaZWXxNIlTK0dd+3/BtltIc4aWcoxXQrFOgw4PcCA==
+	t=1796385764;
+	b=HKWI+Ah4ywkGdqvnCQ8DfjgQTY3w/sN79Ri/JkbbYbSYu+awkoWWP/RjdneAmf8xrRsA
+	 OqrU4QBj7zhuPGeo4zfaon8mLKjhGmAOj2vFgsK4j+ixYxIV5vBRx+RmRLiV+BsC5FsTF
+	 +fcBjk37PebbRvoP45qGApFPdwWIt4NZnQxX3X+1XT6pgF0P5WspibnBGJQMYJMTRTK+0
+	 0gQ1jPz5ZtVAApLEaxXRLgcS3ebsTFLVjQq+h8QjlZVtgB4ENtGQ9zTOCF7J0UOXuKCrl
+	 4PHZo7wU0qy/sECxfm9nGkztWqK7AZfEDVSDhcMssGEjAkQidKUrowpXDthrGokQn2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385764;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PlOvIqU7zIMY7ju6OI8OQZIT7Y1cxClcSUkkHUUGwQQ=;
-	b=KAu8+qGcw/LItH+YvczvbAG/biZP0Mw2i/ETQkHqaWDCmAz13dvomg4cBoQtgLe8ivyz
-	 KBR00LPOE/QEqU8w8BXZhQjjTRu2MnoLg0U/RW4yvG+oQP/50o7o1mBCf6tD8Q+rXV1h/
-	 4YjLqqg7U0Y/Vw4IbV77SWYtiMRkEbbfSSDMvKtPyVTVjATDvrwobGZbVDfEHvysP3Por
-	 x3Gsu3xNDWVtsuYZPbl2UhP4rua/gV+4rF4u8btN/FfKWYHLWpUP1+QbsSzhoOzYEORLP
-	 9kwR07hEhQkphAQd39s9QmQmzrFrcpZuXYCsebu8pJ9EgjKXpGBOXOyQ6YNjylve8Fg==
+	bh=1G5FmRcwQxggnqeGQGtEbrbvcvB1XFqUcZse6NRShX4=;
+	b=zRX9/KNZe3YfG0M0rDoZdwtMga10MvaYRfAoBN4uukitYy2orzE/1iXYgq1fkyYz2UrR
+	 A31Uv9M4JMJFz/QjlVb1sVmquiCMHN1/1J6u1LacMBg3tHebNl/iujNJD7AlPqDGhfaO2
+	 2HyIGQAxsHoRL3ca7cj7zSDKi1q0pduvIF6Vvuvo92hzCJ/XHFq0ebVLVnK+jIRxrnCLR
+	 FWljv2iAXUTTCP1CwHXPgkM5jP6wuDK68tgvd2CzbTCs421H+cEUFYRfj1XlZx1Q0D0Cm
+	 8QG620l53s0IxILGoEaKUfYSB0XnJrWoneqeNMpJ5aJL1XYDt11MGtZ/rTuKhx5JE6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J2yzy1ms;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cRKBl8rI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E51D606A32D;
-	Fri,  4 Dec 2026 12:02:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2AE606A322;
+	Fri,  4 Dec 2026 12:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J2yzy1ms
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C4B1F000C2;
-	Fri,  4 Dec 2026 12:02:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cRKBl8rI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CA41F000C2;
+	Fri,  4 Dec 2026 12:02:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385762;
-	bh=PlOvIqU7zIMY7ju6OI8OQZIT7Y1cxClcSUkkHUUGwQQ=;
+	s=korg; t=1796385764;
+	bh=1G5FmRcwQxggnqeGQGtEbrbvcvB1XFqUcZse6NRShX4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J2yzy1msTRnpm10qv1JTsUC/15AbwS7CqeaeEgIF+dao9WCbUZ4o97pYCurT9QIiR
-	 Fcog75gOWmhdyg2MAvqWRdKaA+0vNyI45GddJhimasAVUh7PXaz+YSuiCDLP3S62pv
-	 Ch89Xwe0/agrL1C/yeItyVhcphzKj4amu8OM1WhI=
+	b=cRKBl8rICygf8dFo0RGFP+kpyvYAnBMSM4ZNfAvTxMkkK15W4avaRIJZPVOPNtGg+
+	 S6eOPZ1FvzV8CBxP7EIoRnchRZp0KT+eYF6neXgAX0uEh4ArOkzS7a0yQ+Woze4I3l
+	 0wroLl/SRKD+56YBXmr/uYd284rvev2jfSMNUfCc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maximilian Czirr <maxx-cz@web.de>,
 	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Semyon Maryasin <simeon@maryasin.name>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.6 0685/1167] iio: hid-sensor: Fix scale for magnetic north heading
-Date: Fri,  4 Dec 2026 19:01:52 +0900
-Message-ID: <20261204100719.906538023@linuxfoundation.org>
+Subject: [PATCH 6.6 0686/1167] iio: hid-sensors: fix fractional part for unit exponents -7 and -8
+Date: Fri,  4 Dec 2026 19:01:53 +0900
+Message-ID: <20261204100719.933828019@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,43 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maximilian Czirr <maxx-cz@web.de>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-commit c72dcaeaabd60e164e7324f80ccb037e879eefdd upstream.
+commit 79c8dffd84e9784ec05bea68dbe5e71f7ec9941a upstream.
 
-hid_sensor_format_scale() applies the HID unit exponent only when
-the usage and unit match an entry in unit_conversion[].
+split_micro_fraction() scales the remainder to micro units by
+multiplying it by 10^(6 - exp). The unit exponent of a HID field goes
+down to -8, so exp can be 7 or 8 here. Then the argument of int_pow()
+is negative, which the unsigned parameter turns into a huge power of
+ten: 0 modulo 2^64. As a result, the fractional part of a value read
+from the hysteresis attributes is always reported as 0.
 
-Rotation-from-north support uses
-HID_USAGE_SENSOR_ORIENT_COMP_MAGN_NORTH, but that usage has no entry in
-the conversion table. As a result, the unit exponent is ignored and the
-heading can be exposed with a scale of 1 instead of the scale specified
-by the HID descriptor.
+Divide by 10^(exp - 6) in these two cases. This matches the reverse
+conversion in convert_to_vtf_format().
 
-Add a unitless conversion entry so the HID unit exponent is applied to
-the magnetic north heading. A sensor reporting an exponent of -5 then
-correctly exposes a scale of 0.00001 instead of 1.
-
-Fixes: abea9c62c32f ("iio: hid-sensor-magn-3d: Add support for rotation from north")
+Fixes: 73c6768b710a ("iio: hid-sensors: Common attribute and trigger")
 Cc: stable@vger.kernel.org
-Signed-off-by: Maximilian Czirr <maxx-cz@web.de>
-Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Tested-by: Semyon Maryasin <simeon@maryasin.name>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/common/hid-sensors/hid-sensor-attributes.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/iio/common/hid-sensors/hid-sensor-attributes.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 --- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
 +++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-@@ -38,6 +38,8 @@ static struct {
- 	{HID_USAGE_SENSOR_COMPASS_3D, 0, 0, 1000000},
- 	{HID_USAGE_SENSOR_COMPASS_3D, HID_USAGE_SENSOR_UNITS_GAUSS, 1, 0},
+@@ -95,9 +95,14 @@ static void simple_div(int dividend, int
+ static void split_micro_fraction(unsigned int no, int exp, int *val1, int *val2)
+ {
+ 	int divisor = int_pow(10, exp);
++	unsigned int rem;
  
-+	{HID_USAGE_SENSOR_ORIENT_COMP_MAGN_NORTH, 0, 1, 0},
-+
- 	{HID_USAGE_SENSOR_INCLINOMETER_3D, 0, 0, 17453293},
- 	{HID_USAGE_SENSOR_INCLINOMETER_3D,
- 		HID_USAGE_SENSOR_UNITS_DEGREES, 0, 17453293},
+ 	*val1 = no / divisor;
+-	*val2 = no % divisor * int_pow(10, 6 - exp);
++	rem = no % divisor;
++	if (exp > 6)
++		*val2 = rem / (unsigned int)int_pow(10, exp - 6);
++	else
++		*val2 = rem * int_pow(10, 6 - exp);
+ }
+ 
+ /*
 
 
