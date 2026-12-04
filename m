@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388136;
-	b=N1/P15ExkAiPRIE+TAtslRdhBqE10kdFnBZ2SxTYsH4FDimVrB8i/edOadXf5+xMAWeA
-	 dmh/aFbviaSuVgIcvT3ZA/Hk1H0Ggz/7oLpuiYzgH2rAfAdSWKc8rDhFrOvP4YIw22I+L
-	 aC2Y9piAJ9g6Mjbg5gLTYG56cdEsr58yLZPhbaUFzBbDRuGjyQuK72X0AZTCphVhcMKvK
-	 1XJZlXVSETTTWYzkP1DH+kkpkaHUEDitNAQsMyZ/VxhGj6FSrVseJBQ+iCRGHh41sPA18
-	 +GKpC+MrY7aWILgRhxXyhspeHwEbkrlKvYF4m+9O2Ur49j4yQtyBiCeJBgX2BkU7Y/Q==
+	t=1796388138;
+	b=JaC3ahB0top8Oiot0rVSB0m/3Fg6XXShzhvL5KgwrGRsn0ld13rQKaS5Z5EYjhVhFf00
+	 nIjnNK4NfhsnhEatyQe9CYYKQC5G2lloK3C6DJiuw1H76YCiAnkGAx3T8cW41AgFM89Ck
+	 LRLk35daknmF0xQlKhoR1vt3NOHN/OpIsGRH84xkStonLS5cZBuVj37NAd9mYkl7fwYTZ
+	 IXShJqrzsZVDAhnNYFGV2Ezhy/+7QIMl9xCOPSrXIuC7S98LaQglV2lO+9mPxUK2ZulM2
+	 yD47/WbehJ76I2jclvwgX9yMxLlNwXDbNjrOuwFCvKPqliDdBjJHjR6ddrg1ecvCf5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388138;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+7RoT15mnSaJYU0LpcLCCTckAdLnBL4kAL2XSfrr8Lo=;
-	b=QZ2sN8huuTOfQMJeBo3PcM0MvFfr75FFYwTbsDQXhNcavTe//LLHXQRy6NE6ErGOtHDG
-	 qn8cgGWlohc/K3OmxWJd9N2NAaZu1dO5yAsKjTNmshfBgKscGRucFWKJfekwlG8Jw4Amr
-	 Ml6Kqf0G0jFDgCXnVQ86jeaUXhaTxIqf9eIxKX6/89BsKEbuu8aSnqdwT2W/XtFXRl2sA
-	 zO8QZLymixQuSMnX2gFbRTJo6SKnUUHlCGSGajIpGBSYTdd6SzBfYAi/GS8Gf7aAsB56m
-	 v3QkJH/rCmygdBufFHCo2xzvzWHGEKj4scWJa4yE5FcQ2nKKJislhvxjF6E8e0EGddw==
+	bh=HTDG/4XpTVaQMy6u2Lr/KMWJ3+pOXcUfwXIQwOyH+DQ=;
+	b=m38yPnMyPr/+9L/X2ZzUQHB4Ti2tAVZtY+h2YxIQ2xvLPoCcY0cHvd8wdVb+/ewGCAul
+	 mgUzkuTDetEGE0WEfdoU7GeWpH3xG9PcDSBfyVv8yehp7GbUzvEc6dhk6WzdG5Pk5aHU2
+	 +DnPzngRIwH7U07b0SbCPi2hFj6rii4NtAm7SzVAouSdLOlWSnfT2hE7qIlNFeOPwpoVC
+	 9rc9uK4fJ1+daCM5nq1GMFY9Msi2nmhEYbcGBJrAEdDsDBm1YE2B7hU/ux+jZrxpo7pn1
+	 bphrBbKbTkkMSqgtCW40fwv3PWOCTroU69fiopcrz8xzpWTL704A4MdWHPUoxQ7/vZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XkjrFVHv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cCySdHUO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC3A606A322;
-	Fri,  4 Dec 2026 12:42:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31583606A334;
+	Fri,  4 Dec 2026 12:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XkjrFVHv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 687EA1F000CE;
-	Fri,  4 Dec 2026 12:42:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cCySdHUO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A19031F00897;
+	Fri,  4 Dec 2026 12:42:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388135;
-	bh=+7RoT15mnSaJYU0LpcLCCTckAdLnBL4kAL2XSfrr8Lo=;
+	s=korg; t=1796388138;
+	bh=HTDG/4XpTVaQMy6u2Lr/KMWJ3+pOXcUfwXIQwOyH+DQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XkjrFVHviFkCpx71MV2QCUmJ30fdWgh6KwcT9NxAMHv+veA+w5t78CUEKuIFApSok
-	 jglRbCNsDE273jJSPYubCCWyMMBiTx3wJC39op+GoKXPx8Mv6B5FCYtaoOfaIbdIAP
-	 ypfZ9XuBs5eKDg1InWCMtEQNMjsGB6/l0kySni9E=
+	b=cCySdHUO8H3Vuuhg1zdfvKzg8cWGNnSD/p+n8pq+e02JttIfY7z/KhcGWMvzmrsuf
+	 +PkR+c8ULU4wwIsFhUVeuByGIGO0ie3FPjOQsOQsXpQY8FN+BTB5yizVAuwR1sMrw0
+	 HuQxORMTeeBINu8U8Mq8rZIkZhXHTSqGGmtAPjRA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Maxime=20B=C3=A9lair?= <maxime.belair@canonical.com>,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
 	John Johansen <john.johansen@canonical.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0456/1059] apparmor: convert duplicated dfa transitions to match_char()
-Date: Fri,  4 Dec 2026 18:59:47 +0900
-Message-ID: <20261204100656.095963219@linuxfoundation.org>
+Subject: [PATCH 6.1 0457/1059] apparmor: check connect permission for SCTP
+Date: Fri,  4 Dec 2026 18:59:48 +0900
+Message-ID: <20261204100656.118236176@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,168 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maxime Bélair <maxime.belair@canonical.com>
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-[ Upstream commit e667fc72f7f4a54674962c324048ca2cc58bc703 ]
+[ Upstream commit 2f764c08bb191a8c8f4051926dba0d25d195f39b ]
 
-For historical reasons several matchers duplicate the dfa character
-transition instead of using match_char().
+SCTP can start an association through sendmsg() or CONNECTX. These paths
+call the SCTP-specific sctp_bind_connect hook instead of the normal socket
+connect hook, but AppArmor does not register it. As a result, a profile can
+deny connect and allow send or setopt, yet a task can still create an SCTP
+association.
 
-This is because aa_dfa_match_until() and aa_dfa_matchn_until() were
-written on a branch that did not yet have match_char(), and copied code
-from aa_dfa_match(). leftmatch_fb() used the same pattern.
+Register the SCTP hook. Ask for connect permission when SENDMSG_CONNECT
+or CONNECTX creates an association.
 
-When match_char() added support for diff-encoded states, the change was
-never ported to these copies.
-
-match_char() resolves a diff encoded state by using def[state] and
-retrying the same character, until it reaches a state with a valid
-transition. The copies instead do a simple `state = def[state];` after
-the character is consumed, so on a diff encoded state one byte is dropped
-and the walk continues from the diff parent in the wrong state.
-
-This makes an unnamed px/Px/cx/Cx transition resolve to no profile, and
-exec fails with
-
-  apparmor="DENIED" operation="exec" info="profile transition not found"
-
-Convert the three copies to match_char(). For a dfa with no diff
-encoded state this is a no-op.
-
-This bug is latent until the kernel advertises policy/diff-encode.
-
-Closes: https://gitlab.com/apparmor/apparmor/-/work_items/663
-Fixes: 21f606610502 ("apparmor: improve overlapping domain attachment resolution")
-Fixes: 031dcc8f4e84f ("apparmor: dfa add support for state differential encoding")
-Signed-off-by: Maxime Bélair <maxime.belair@canonical.com>
+Fixes: 56974a6fcfef ("apparmor: add base infastructure for socket mediation")
+Assisted-by: LLM
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Signed-off-by: John Johansen <john.johansen@canonical.com>
-[ sashal: Kept the tree's older types (unsigned int state, u16 tables, non-const dfa) in the three function declarations and only dropped the unused pos variable. ]
+[ sashal: Adjusted context: the new SCTP hook function is inserted before the kerneldoc comment above apparmor_socket_listen(), and the neighbouring include and af_select() context differ. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/apparmor/match.c | 52 ++++++++++++++-------------------------
- 1 file changed, 19 insertions(+), 33 deletions(-)
+ security/apparmor/lsm.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/security/apparmor/match.c b/security/apparmor/match.c
-index adcf27ac94600..77947afd85463 100644
---- a/security/apparmor/match.c
-+++ b/security/apparmor/match.c
-@@ -598,7 +598,7 @@ unsigned int aa_dfa_match_until(struct aa_dfa *dfa, unsigned int start,
- 	u16 *next = NEXT_TABLE(dfa);
- 	u16 *check = CHECK_TABLE(dfa);
- 	u32 *accept = ACCEPT_TABLE(dfa);
--	unsigned int state = start, pos;
-+	unsigned int state = start;
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index 501e3ec6c3e7d..65d09c76a0670 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -15,6 +15,7 @@
+ #include <linux/mount.h>
+ #include <linux/namei.h>
+ #include <linux/ptrace.h>
++#include <linux/sctp.h>
+ #include <linux/ctype.h>
+ #include <linux/sysctl.h>
+ #include <linux/audit.h>
+@@ -915,6 +916,18 @@ static int apparmor_socket_connect(struct socket *sock,
+ 			 aa_sk_perm(OP_CONNECT, AA_MAY_CONNECT, sock->sk));
+ }
  
- 	if (state == 0)
- 		return 0;
-@@ -609,22 +609,18 @@ unsigned int aa_dfa_match_until(struct aa_dfa *dfa, unsigned int start,
- 		u8 *equiv = EQUIV_TABLE(dfa);
- 		/* default is direct to next state */
- 		while (*str) {
--			pos = base_idx(base[state]) + equiv[(u8) *str++];
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			u8 c = equiv[(u8) *str++];
++static int apparmor_sctp_bind_connect(struct sock *sk, int optname,
++				      struct sockaddr *address, int addrlen)
++{
++	switch (optname) {
++	case SCTP_SOCKOPT_CONNECTX:
++	case SCTP_SENDMSG_CONNECT:
++		return aa_sk_perm(OP_CONNECT, AA_MAY_CONNECT, sk);
++	}
 +
-+			match_char(state, def, base, next, check, c);
- 			if (accept[state])
- 				break;
- 		}
- 	} else {
- 		/* default is direct to next state */
- 		while (*str) {
--			pos = base_idx(base[state]) + (u8) *str++;
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			u8 c = (u8) *str++;
++	return 0;
++}
 +
-+			match_char(state, def, base, next, check, c);
- 			if (accept[state])
- 				break;
- 		}
-@@ -659,7 +655,7 @@ unsigned int aa_dfa_matchn_until(struct aa_dfa *dfa, unsigned int start,
- 	u16 *next = NEXT_TABLE(dfa);
- 	u16 *check = CHECK_TABLE(dfa);
- 	u32 *accept = ACCEPT_TABLE(dfa);
--	unsigned int state = start, pos;
-+	unsigned int state = start;
- 
- 	*retpos = NULL;
- 	if (state == 0)
-@@ -671,22 +667,18 @@ unsigned int aa_dfa_matchn_until(struct aa_dfa *dfa, unsigned int start,
- 		u8 *equiv = EQUIV_TABLE(dfa);
- 		/* default is direct to next state */
- 		for (; n; n--) {
--			pos = base_idx(base[state]) + equiv[(u8) *str++];
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			u8 c = equiv[(u8) *str++];
-+
-+			match_char(state, def, base, next, check, c);
- 			if (accept[state])
- 				break;
- 		}
- 	} else {
- 		/* default is direct to next state */
- 		for (; n; n--) {
--			pos = base_idx(base[state]) + (u8) *str++;
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			u8 c = (u8) *str++;
-+
-+			match_char(state, def, base, next, check, c);
- 			if (accept[state])
- 				break;
- 		}
-@@ -735,7 +727,7 @@ static unsigned int leftmatch_fb(struct aa_dfa *dfa, unsigned int start,
- 	u32 *base = BASE_TABLE(dfa);
- 	u16 *next = NEXT_TABLE(dfa);
- 	u16 *check = CHECK_TABLE(dfa);
--	unsigned int state = start, pos;
-+	unsigned int state = start;
- 
- 	AA_BUG(!dfa);
- 	AA_BUG(!str);
-@@ -753,13 +745,10 @@ static unsigned int leftmatch_fb(struct aa_dfa *dfa, unsigned int start,
- 		/* default is direct to next state */
- 		while (*str) {
- 			unsigned int adjust;
-+			u8 c = equiv[(u8) *str++];
- 
- 			wb->history[wb->pos] = state;
--			pos = base_idx(base[state]) + equiv[(u8) *str++];
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			match_char(state, def, base, next, check, c);
- 			if (is_loop(wb, state, &adjust)) {
- 				state = aa_dfa_match(dfa, state, str);
- 				*count -= adjust;
-@@ -772,13 +761,10 @@ static unsigned int leftmatch_fb(struct aa_dfa *dfa, unsigned int start,
- 		/* default is direct to next state */
- 		while (*str) {
- 			unsigned int adjust;
-+			u8 c = (u8) *str++;
- 
- 			wb->history[wb->pos] = state;
--			pos = base_idx(base[state]) + (u8) *str++;
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			match_char(state, def, base, next, check, c);
- 			if (is_loop(wb, state, &adjust)) {
- 				state = aa_dfa_match(dfa, state, str);
- 				*count -= adjust;
+ /**
+  * apparmor_socket_listen - check perms before allowing listen
+  */
+@@ -1256,6 +1269,7 @@ static struct security_hook_list apparmor_hooks[] __lsm_ro_after_init = {
+ 	LSM_HOOK_INIT(socket_getsockopt, apparmor_socket_getsockopt),
+ 	LSM_HOOK_INIT(socket_setsockopt, apparmor_socket_setsockopt),
+ 	LSM_HOOK_INIT(socket_shutdown, apparmor_socket_shutdown),
++	LSM_HOOK_INIT(sctp_bind_connect, apparmor_sctp_bind_connect),
+ #ifdef CONFIG_NETWORK_SECMARK
+ 	LSM_HOOK_INIT(socket_sock_rcv_skb, apparmor_socket_sock_rcv_skb),
+ #endif
 -- 
 2.53.0
 
