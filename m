@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384557;
-	b=tVnlQOdpuHsL/2WGK1Xf+rcZSviPT3YzIL/XhXprps1PNYcjPsdOdVzKvQkXNDqFIpHy
-	 XzFnz7MHaX581Q4Y2a5jC7uFY5DVdsm2uV+2EV1EHv2H93WQQBowpIOgPL4qTZ2mOtIiQ
-	 hpqM7XARxJ8sDKOG1MlCq0MrqOMjMai8wXXG2nij6zqQAyibvsWVWHbV5t3jQxym1FRvB
-	 9TV1ZXqHWLKwR7Vbw4A/WdSPDLad+yXKrnwrfVYF/tcJRv6DffBNiz3yXgquyr4TDpN+r
-	 L9HySitWC0h8MObo61eRcVmDw9WvuczK4LJ166LqZUMtwYG/lIjAkxxHU1Zw+0DbcUQ==
+	t=1796384560;
+	b=031+b7O3Tgy2oZb26R7gBYvxFYtA0NZkip3gviF40s6AKFMJ572OF6H57r3KgYjRG42o
+	 XEawBBhVYHey/k/UYs+b6LtRzZSH0QK5KxYBcX4QRgI2/dJfnRDv3sOouEnrFFWCUww0B
+	 xBQWlKn6VpHySimNQ8bs4SXSK6B/GieTjdJNkO/nAAvrSVxhXG+WBmdP/Q7WFcwE+8SkH
+	 d04Ine2gnSRORNZwMiqhvtEuQLQ8+4hA8tScmsXpI+J2inx4CaTcM0UeL2uL7fmtiJe2h
+	 1rP908GT6xfETot6EExByS7zK18LlhuyxmkFrTEhcz2qigv6xBGjg1UAeaLr/swtN8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384560;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HRFecsKiviLI00LdHa0vtxgn1AAZzptrHtrZQ2ISnd4=;
-	b=PV5Klo65ZngVpogHLX4uGI27w0+/4+6zgSl0ryP54Jsldw5uUGEwvpzRYBi0qdlMtdyK
-	 4MY5rSiOWjAwYP4kI7SQ3N9OX3DBsT5ZCMPf86n5CNxjiH4pY4/EJhmhYawLwQQWKkem6
-	 RaSS0GjT8EjOXCi44Wp5kFamWs07uH39vEI6tbIB8sAF0kdBiE1Onvdq6c+qBNYsEXAa3
-	 gnXoXSXn5PCujePeGwUTTWsJa2JVEqdH02UmL7NSPKICVRjxnRveHO+o2uLLw+6E5ZRV3
-	 DnirzCoIKp9NPyqfPGSpnul2Pa982BlyxEXhU1grVrELNSBKkW43sEMpwzZwh1ZmQBg==
+	bh=1/O/wALj0IKRrDHtPE0aM6LhWfGkvPtK2/LJoGljLp4=;
+	b=GvWstckdKSHSN0eYMjZrVqeO0iLUeWMHvDeU3c/fmxC8bxA+mLUNIjFnInY4dNqP8IEC
+	 tlPlaTpgd/tTtxIv6j5GnlOOUB6HTS0yTO2MZQaCxA72Xv1NC+28bP4Q6YTjJIdg6nmYM
+	 yUBX9H5sp1WbH4JaUz06AF+iCOwXT5eJ3W0Dfxcr9mUJOkxvBEeKo8tNC5DAJwbRE1mCP
+	 PQlekc5hKhULN8t9ShDP7Xw2otTHY0RKq0LiznPhUDlbADit5zbUBgh9LCXFPcIBnaRAV
+	 D3vSliMX86uIfpRjf7YXm24Pj9u8pTYwDjxnjSIib7Wj78A5fTQL0q/Yhmh/rLLIeSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="irRXj7/G";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tFbOw7Ol;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626E7606A322;
-	Fri,  4 Dec 2026 11:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C67606A338;
+	Fri,  4 Dec 2026 11:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irRXj7/G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FE51F000C2;
-	Fri,  4 Dec 2026 11:42:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tFbOw7Ol
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8B81F00897;
+	Fri,  4 Dec 2026 11:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384557;
-	bh=HRFecsKiviLI00LdHa0vtxgn1AAZzptrHtrZQ2ISnd4=;
+	s=korg; t=1796384559;
+	bh=1/O/wALj0IKRrDHtPE0aM6LhWfGkvPtK2/LJoGljLp4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=irRXj7/Gvp4DgFewbkAP96mAk1j0msE2ZUqgvwon+sUWsjGftVFa/PHcHF+2hKZ3Z
-	 dT40+WyPtCDDu7KqzigPaItQrWpOpsDTIpCC3o52pwMqv+g0GM9qtkgFXutrCQNFGW
-	 zwKezs26Z4qpbS3ZRNxn3cXCUij74WeWwS0rmF+E=
+	b=tFbOw7Ol3Ts4muXBknD9VJw+e4KftvemobSfoftYHRp4+eWKb84A96+S4N9oxoldo
+	 oysq/WT4frYM2qzpWCYe+cSi9GmLJEzEOJJNEaX+WDRGceVXJ9YLCjj5fOTYJef0Zk
+	 aDQ4B8zZ41n4yCHubxL1rJ1c2Z2fbLRdLMj+YnmE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Laight <david.laight.linux@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Waiman Long <longman@redhat.com>,
-	linux-kernel@vger.kernel.org,
+	Prathamesh Deshpande <prathameshdeshpande7@gmail.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0193/1167] locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering
-Date: Fri,  4 Dec 2026 18:53:40 +0900
-Message-ID: <20261204100707.089924102@linuxfoundation.org>
+Subject: [PATCH 6.6 0202/1167] net/mlx5e: IPoIB, Fix QPN lookup race
+Date: Fri,  4 Dec 2026 18:53:49 +0900
+Message-ID: <20261204100707.327526221@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,53 +69,126 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peter Zijlstra <peterz@infradead.org>
+From: Prathamesh Deshpande <prathameshdeshpande7@gmail.com>
 
-[ Upstream commit 1b9e01fcc47aff00d2fd64693c5dcd620eff5865 ]
+[ Upstream commit 29066b0fc046a2965129a74325b98d9abb4647a9 ]
 
-The atomic_cmpxchg() in osq_wait_next() removes the current CPU's node
-from the tail of the queue and puts @old_cpu back.
+The parent RX completion path can load a QPN hash entry before
+mlx5i_pkey_del_qpn() unlinks and frees it, then dereference freed memory.
 
-This is very much like an 'unlock', which is RELEASE, rather than
-ACQUIRE.
+Use RCU hlist operations and defer freeing with kfree_rcu(). The existing
+RCU read-side section in mlx5e_napi_poll() covers the lookup. Keep ht_lock
+for writers and acquire it before looking up the entry to delete.
 
-Additionally, on success (the only case where the ordering is
-effective), this returns NULL which means both callsites will do nothing
-more, there are no subsequent operations to order against.
-
-Furthermore, the osq_lock() caller will then return false, indicating
-failure to acquire -- the mutex must go block. Again, not making a case
-for ACQUIRE.  Neither atomics nor locks provide ordering on failure.
-
-Since ACQUIRE makes no sense, while RELEASE makes it more symmetric with
-osq_unlock(), switch the ordering. This then makes osq_unlock()
-consistently RELEASE.
-
-Fixes: c55a6ffa6285 ("locking/osq: Relax atomic semantics")
-Suggested-by: David Laight <david.laight.linux@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Waiman Long <longman@redhat.com>
-Cc: linux-kernel@vger.kernel.org
+Fixes: 7e7f4780c340 ("net/mlx5e: IPoIB, Use hash-table to map between QPN to child netdev")
+Signed-off-by: Prathamesh Deshpande <prathameshdeshpande7@gmail.com>
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261031225749.14214-1-prathameshdeshpande7@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/locking/osq_lock.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../ethernet/mellanox/mlx5/core/ipoib/ipoib.h |  2 +-
+ .../mellanox/mlx5/core/ipoib/ipoib_vlan.c     | 26 +++++++++++--------
+ 2 files changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
-index ebb1493915ce9..b3748ed287ebb 100644
---- a/kernel/locking/osq_lock.c
-+++ b/kernel/locking/osq_lock.c
-@@ -53,7 +53,7 @@ osq_wait_next(struct optimistic_spin_queue *lock,
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
+index f3f2af972020a..ffdbbae87fc14 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
+@@ -80,7 +80,7 @@ void mlx5i_pkey_qpn_ht_cleanup(struct net_device *netdev);
+ int mlx5i_pkey_add_qpn(struct net_device *netdev, u32 qpn);
+ int mlx5i_pkey_del_qpn(struct net_device *netdev, u32 qpn);
  
- 	for (;;) {
- 		if (atomic_read(&lock->tail) == curr &&
--		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
-+		    atomic_cmpxchg_release(&lock->tail, curr, old_cpu) == curr) {
- 			/*
- 			 * We were the last queued, we moved @lock back. @prev
- 			 * will now observe @lock and will complete its
+-/* Get the net-device corresponding to the given underlay QPN */
++/* Get the net-device for a QPN. Caller must hold rcu_read_lock(). */
+ struct net_device *mlx5i_pkey_get_netdev(struct net_device *netdev, u32 qpn);
+ 
+ /* Shared ndo functions */
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+index 03e681297937f..fc77e38c43e1c 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+@@ -31,6 +31,7 @@
+  */
+ 
+ #include <linux/hash.h>
++#include <linux/rculist.h>
+ #include "ipoib.h"
+ 
+ #define MLX5I_MAX_LOG_PKEY_SUP 7
+@@ -39,11 +40,12 @@ struct qpn_to_netdev {
+ 	struct net_device *netdev;
+ 	struct hlist_node hlist;
+ 	u32 underlay_qpn;
++	struct rcu_head rcu;
+ };
+ 
+ struct mlx5i_pkey_qpn_ht {
+ 	struct hlist_head buckets[1 << MLX5I_MAX_LOG_PKEY_SUP];
+-	spinlock_t ht_lock; /* Synchronise with NAPI */
++	spinlock_t ht_lock; /* Serialize hash table updates */
+ };
+ 
+ int mlx5i_pkey_qpn_ht_init(struct net_device *netdev)
+@@ -68,13 +70,14 @@ void mlx5i_pkey_qpn_ht_cleanup(struct net_device *netdev)
+ 	kfree(ipriv->qpn_htbl);
+ }
+ 
+-static struct qpn_to_netdev *mlx5i_find_qpn_to_netdev_node(struct hlist_head *buckets,
+-							   u32 qpn)
++static struct qpn_to_netdev *
++mlx5i_find_qpn_to_netdev_node(struct mlx5i_pkey_qpn_ht *ht, u32 qpn)
+ {
+-	struct hlist_head *h = &buckets[hash_32(qpn, MLX5I_MAX_LOG_PKEY_SUP)];
++	struct hlist_head *h = &ht->buckets[hash_32(qpn, MLX5I_MAX_LOG_PKEY_SUP)];
+ 	struct qpn_to_netdev *node;
+ 
+-	hlist_for_each_entry(node, h, hlist) {
++	hlist_for_each_entry_rcu(node, h, hlist,
++				 lockdep_is_held(&ht->ht_lock)) {
+ 		if (node->underlay_qpn == qpn)
+ 			return node;
+ 	}
+@@ -96,7 +99,7 @@ int mlx5i_pkey_add_qpn(struct net_device *netdev, u32 qpn)
+ 	new_node->netdev = netdev;
+ 	new_node->underlay_qpn = qpn;
+ 	spin_lock_bh(&ht->ht_lock);
+-	hlist_add_head(&new_node->hlist, &ht->buckets[key]);
++	hlist_add_head_rcu(&new_node->hlist, &ht->buckets[key]);
+ 	spin_unlock_bh(&ht->ht_lock);
+ 
+ 	return 0;
+@@ -109,16 +112,17 @@ int mlx5i_pkey_del_qpn(struct net_device *netdev, u32 qpn)
+ 	struct mlx5i_pkey_qpn_ht *ht = ipriv->qpn_htbl;
+ 	struct qpn_to_netdev *node;
+ 
+-	node = mlx5i_find_qpn_to_netdev_node(ht->buckets, qpn);
++	spin_lock_bh(&ht->ht_lock);
++	node = mlx5i_find_qpn_to_netdev_node(ht, qpn);
+ 	if (!node) {
++		spin_unlock_bh(&ht->ht_lock);
+ 		mlx5_core_warn(epriv->mdev, "QPN to netdev delete from HT failed\n");
+ 		return -EINVAL;
+ 	}
+ 
+-	spin_lock_bh(&ht->ht_lock);
+-	hlist_del_init(&node->hlist);
++	hlist_del_rcu(&node->hlist);
+ 	spin_unlock_bh(&ht->ht_lock);
+-	kfree(node);
++	kfree_rcu(node, rcu);
+ 
+ 	return 0;
+ }
+@@ -128,7 +132,7 @@ struct net_device *mlx5i_pkey_get_netdev(struct net_device *netdev, u32 qpn)
+ 	struct mlx5i_priv *ipriv = netdev_priv(netdev);
+ 	struct qpn_to_netdev *node;
+ 
+-	node = mlx5i_find_qpn_to_netdev_node(ipriv->qpn_htbl->buckets, qpn);
++	node = mlx5i_find_qpn_to_netdev_node(ipriv->qpn_htbl, qpn);
+ 	if (!node)
+ 		return NULL;
+ 
 -- 
 2.53.0
 
