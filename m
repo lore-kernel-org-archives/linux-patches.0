@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387465;
-	b=rrrIle8y0R6Xsj/5EfjYQC+pLGkBDnyDfSWWXg7L/d4f40wvuby0j9qgT9X9kV0DlnbN
-	 mUb4muyCpskdA38nSZZFcqHNCTdIFOo7KSUC21xAdrwawuCMtQazAuCWp3qNd40cwnukj
-	 xckwn0tuV36/+tyeVHi+/C0/1/s12BwdvXlew98gzkmZnODVzWKd1Bmhbr75YX3aa2j+3
-	 7nc6fSFcOwqEWiMQcWGsJQ0MRG2LGeu8MXIElcO6vXCtHI6yVDkkmSRgjzWz+bmBWMvpP
-	 iktjow9K/xDsURrPD+dqHxyKJ8KUIjl7hwL5WO+cm5FPIFPwEbW/7VaImkzzhdxcRQg==
+	t=1796387467;
+	b=l11qNVDPWFC8Qd86LBAqzVsYvX0J1pWk8Ut628xzJM9ee/bTbcf8xpO9hmMg7ZLflsOE
+	 cdHY7N5XEkaReK6Ym1Pxc83e398oLUnH17wxluV/ka6aoEcl3if9v7gz/PkNMSXuebgdm
+	 JT/lTzmukfkRWYddl4CrnuiXcxVl5NjK7QKe5pP/6/TZUplBuABNDU8xzk+2EyPpfX6h5
+	 +2OAb3f0keqWYavtcM5B4kpP9sa2L3QT+wViyYNBkY7KjEHwkLj0oXJ2bbq2R+lK4vsYm
+	 ndlN8cnOs+HBFEG+tbaX5QEEXLWmBVLwgyBy8ymIuPGLl/zwEI7RKMojZnvE1f2p5SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387467;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zyiW4plkBknyzP9aXeeuUAgD9DC+TcJQYeBQxN1+kzI=;
-	b=yR3Lkm4Qxj5eKiBbA410JXZbnchmscyVwlo5Tt0RvzNyhCB+SfQPseQ3x0kaLPEjAf+q
-	 /hg8k2r8vhC8k4s6dSuG0wYrPTUeszCW1PiB9D0FeQT0591XqAhXFmZXLZjeE8fA/by4h
-	 obh/Sn+z2hvX6xqZXkvvoP4cgu+1xUGslbwOkofVbxGfC8x0ahwcSTZB8OTv8Td5kGCaS
-	 JsWJVsRZabqlD3WfwiARgFFHCzxFa2m6fS+x2QiENP/f/14eVXcLxJJ374eax4HjjddjC
-	 YmNlRE1ZCJBQvmsfEY5Xqaj3ZLLJRJRfTRtDkq5Jbnf44C67BXoiHQr1RH8o5EZKLww==
+	bh=c8l76TvpS54tEZHwSwgvuSszi1tlp0m4r8jq1Uiw0g0=;
+	b=uJC1L0NuFNODaM2pAsuLLnE5bRBhB9Ek/A5QH7m/0YujMneWy0Av/ggnadD3xozDO4Xv
+	 ev9pEjeytDyFi76zUIML5YTqSu2ISjgBgZbK9I7HZCvyK8f6zRc/QSk0PAAXtIIUdbrP0
+	 znLalWi2RYSZnFAlcuAdLc/Fho64G+YDVNmIYqYk5tG0S6M2iIoyf3pzkiX7ZRTgPKGIC
+	 dvXuKChZPO/Y2Y5489MeGF/eHBqg/yUbCHZpifs2HFwCDSbz2sbjTcUAgBPUbDiUyF4ki
+	 CWMfVOmhE56loNoR49Wp6dLytkshLHkGWfW01CmDvi2cERKG8XTtszinqwNKDh6XQ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OrySTGAW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zqe0fI3V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF62606A322;
-	Fri,  4 Dec 2026 12:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F4B606A32C;
+	Fri,  4 Dec 2026 12:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OrySTGAW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07F611F000CE;
-	Fri,  4 Dec 2026 12:31:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zqe0fI3V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514561F000CE;
+	Fri,  4 Dec 2026 12:31:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387465;
-	bh=zyiW4plkBknyzP9aXeeuUAgD9DC+TcJQYeBQxN1+kzI=;
+	s=korg; t=1796387467;
+	bh=c8l76TvpS54tEZHwSwgvuSszi1tlp0m4r8jq1Uiw0g0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OrySTGAWUIyeqds0nzQ0yMUy83rMNx/NDb6eqcEZSrpCqPMQlT2WK/BPeccAGKxON
-	 61hSs/X+HaKKJFeZ85vn1EbVqjuNEOVQlyJM++gCN6VzVvGig3Z4gAxL2WOxuL+2cW
-	 uMJVO/FHKGcNswHfoYe6HDr8SQ/Kbk0+rqQohjnI=
+	b=Zqe0fI3VvAj4YbY0cHbE32wSiBWA8Su1Oh/i9iqs3FbJLRXwlcXlvbhF/erWYW6F5
+	 eOXzr/QyMlvEzn0J1b/x9DH56EQwCYw18eRieNXKmFwvwFMn1FHLRMogooKfXlyHVU
+	 pwYTBcncegyMSe1TnEHAhLdIFYqMmdWj/xsI5afg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Berg <johannes.berg@intel.com>,
+	sashiko-bot@kernel.org,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0255/1059] wifi: mac80211: fix IEEE80211_TX_CTL_REQ_TX_STATUS mixup
-Date: Fri,  4 Dec 2026 18:56:26 +0900
-Message-ID: <20261204100650.876478504@linuxfoundation.org>
+Subject: [PATCH 6.1 0256/1059] ACPI: APEI: GHES: Validate memory error section length before payload access
+Date: Fri,  4 Dec 2026 18:56:27 +0900
+Message-ID: <20261204100650.901706465@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,59 +71,101 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Dave Jiang <dave.jiang@intel.com>
 
-[ Upstream commit e035900ffe9e8978f7c0d7b61811b6b578751697 ]
+[ Upstream commit 10338c9085b4939a428a8dc78d2bbf62c161278b ]
 
-In ieee80211_build_hdr(), IEEE80211_TX_CTL_REQ_TX_STATUS is checked
-in ctrl_flags, which is wrong - IEEE80211_TX_CTL_REQ_TX_STATUS is in
-info->flags, so the check is for IEEE80211_TX_CTRL_PORT_CTRL_PROTO
-instead. This works out OK because the only place setting _that_ at
-a point before this gets called is in fact ieee80211_tx_control_port()
-which was intended here. This is actually needed for correctness, if
-jt were checking info->flags instead, TDLS would fill/leak the status
-frames created here.
+ghes_do_proc() hands the CPER_SEC_PLATFORM_MEM payload to the report chain,
+arch_apei_report_mem_error() and ghes_handle_memory_failure() without
+checking gdata->error_data_length. All three read validation_bits and
+physical_addr, at offsets 0 and 16, so a shorter section reads past the
+record.
 
-However, we can just fix it by using the cookie instead, that'll be
-set for PREAUTH frames via ieee80211_tx_control_port() as well, and
-no other frames.
+Check the length once in ghes_do_proc(), before any consumer runs. Take the
+73-byte struct cper_sec_mem_err_old as the floor: older firmware
+legitimately emits that UEFI 2.1/2.2 layout, and it makes validation_bits
+safe to read.
 
-Additionally, the code also erroneously set it, but that just caused
-preauth frames to get it set, since storing the ACK SKB will also set
-the correct flag. Drop this assignment entirely.
+The fields from "extended" on are absent from that layout, so also require
+whatever length the validation bits claim. Derive it per field rather than
+demanding the full 80 bytes: rank needs only 76, and the BANK_GROUP and
+BANK_ADDRESS bits describe "bank" at offset 38, which every record carries.
+Testing the whole mask against one size, as cper_print_mem() does, gets it
+wrong both ways.
 
-Fixes: a7528198add8 ("mac80211: support control port TX status reporting")
-Link: https://patch.msgid.link/20260803141309.292711-10-johannes@sipsolutions.net
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-[ sashal: Replaced the missing sk_requests_wifi_status() helper with the branch's open-coded skb->sk SKBTX_WIFI_STATUS check, while still swapping the ctrl_flags term for cookie. ]
+Reported-by: sashiko-bot@kernel.org
+Closes: https://sashiko.dev/#/patchset/20260714231835.303081-1-dave.jiang@intel.com?part=7
+Fixes: ca104edc1784 ("ACPI, APEI, GHES: Cleanup ghes memory error handling")
+Reviewed-by: Hanjun Guo <guohanjun@huawei.com>
+Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+Link: https://patch.msgid.link/20260904172337.1409775-12-dave.jiang@intel.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+[ sashal: Added the section-length checks in ghes_do_proc() ahead of ghes_edac_report_mem_error() instead of the notifier chain call, with the helper placed before ghes_do_proc() since the surrounding code differs. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/tx.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/acpi/apei/ghes.c | 41 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index c3256eb8adae5..3fa10e1d56431 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -2908,7 +2908,7 @@ static struct sk_buff *ieee80211_build_hdr(struct ieee80211_sub_if_data *sdata,
+diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+index 517ed5f77008f..b8599ec04b1ad 100644
+--- a/drivers/acpi/apei/ghes.c
++++ b/drivers/acpi/apei/ghes.c
+@@ -644,6 +644,28 @@ static void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
+ 	schedule_work(&entry->work);
+ }
  
- 	if (unlikely(!multicast && ((skb->sk &&
- 		     skb_shinfo(skb)->tx_flags & SKBTX_WIFI_STATUS) ||
--		     ctrl_flags & IEEE80211_TX_CTL_REQ_TX_STATUS)))
-+		     cookie)))
- 		info_id = ieee80211_store_ack_skb(local, skb, &info_flags,
- 						  cookie);
++/*
++ * The fields from "extended" on are absent from the 73-byte UEFI 2.1/2.2
++ * layout that older firmware still emits. Return the length needed for the
++ * fields the validation bits claim, so over-claiming is rejected without
++ * rejecting an honest short record.
++ */
++static u32 ghes_mem_err_min_len(u64 validation_bits)
++{
++	u32 len = sizeof(struct cper_sec_mem_err_old);
++
++	if (validation_bits & (CPER_MEM_VALID_ROW_EXT | CPER_MEM_VALID_CHIP_ID))
++		len = offsetof(struct cper_sec_mem_err, rank);
++	if (validation_bits & CPER_MEM_VALID_RANK_NUMBER)
++		len = offsetof(struct cper_sec_mem_err, mem_array_handle);
++	if (validation_bits & CPER_MEM_VALID_CARD_HANDLE)
++		len = offsetof(struct cper_sec_mem_err, mem_dev_handle);
++	if (validation_bits & CPER_MEM_VALID_MODULE_HANDLE)
++		len = sizeof(struct cper_sec_mem_err);
++
++	return len;
++}
++
+ static bool ghes_do_proc(struct ghes *ghes,
+ 			 const struct acpi_hest_generic_status *estatus)
+ {
+@@ -668,6 +690,25 @@ static bool ghes_do_proc(struct ghes *ghes,
+ 		if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM)) {
+ 			struct cper_sec_mem_err *mem_err = acpi_hest_get_payload(gdata);
  
-@@ -6101,9 +6101,6 @@ int ieee80211_tx_control_port(struct wiphy *wiphy, struct net_device *dev,
- 	if (unencrypted)
- 		flags |= IEEE80211_TX_INTFL_DONT_ENCRYPT;
++			/*
++			 * Check once for all three consumers below. The 73-byte
++			 * UEFI 2.1/2.2 layout is the floor, matching
++			 * cper_estatus_print_section() and making
++			 * validation_bits safe to read.
++			 */
++			if (gdata->error_data_length <
++			    sizeof(struct cper_sec_mem_err_old))
++				continue;
++
++			/* Then require what the claimed fields actually need. */
++			if (gdata->error_data_length <
++			    ghes_mem_err_min_len(mem_err->validation_bits)) {
++				pr_warn_ratelimited(FW_WARN GHES_PFX
++						    "memory error section too small (%u) for the fields it claims\n",
++						    gdata->error_data_length);
++				continue;
++			}
++
+ 			ghes_edac_report_mem_error(sev, mem_err);
  
--	if (cookie)
--		ctrl_flags |= IEEE80211_TX_CTL_REQ_TX_STATUS;
--
- 	flags |= IEEE80211_TX_INTFL_NL80211_FRAME_TX;
- 
- 	skb = dev_alloc_skb(local->hw.extra_tx_headroom +
+ 			arch_apei_report_mem_error(sev, mem_err);
 -- 
 2.53.0
 
