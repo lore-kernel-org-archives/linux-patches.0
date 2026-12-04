@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379766;
-	b=JifHetpfG9og+MEjCMy6Or/7J7tu89tIZvBgvBRxljrMCelY8MJNz2Yc2Wjs/+dBl96a
-	 hFp9XYNVJyK3BWTI/xyuGRowj9GpBK7HT0NG1BzxW9AnlOUZFA+1vom1pY/unrXivGJmJ
-	 moYv8ju4Vlr5VIUm4w72QZN2h0Bdk3RR2TiPsL8pB9GEOnxx/YVJvU0Xe+UeaJ7l/NurQ
-	 pWnqItcbUTi1RnU2x1/xBZZpmM2UTSz0NCAhpo3O6rt/+XQUcSgySTiVw0oNq39hr04Gb
-	 25IvrVdevQllnU8JaADmlMEmvfT3uw8uJ/LSXUMouNNyG+3rd1CHrYRKrvWO6vKs8LQ==
+	t=1796379768;
+	b=yNHNyZXTnF4DMH2knBBSdvciFFiCUotyrELybOzpi9w2LEm7+2qNbjkekuTGyepBu/04
+	 Cx1qiHFh4H5HzfUAqATqSCNe0LWFYhQZACZ2/9WNcIM4PqJpMJFKSb5zqTqFVBEmKvW4C
+	 4Ga+uDVTsbOY37yZQtcP2bQ5Ta8lg39GtslBj2BJPoPyGRpTT+A84p1eZ6Xyr83ZCkFzq
+	 kt6vffxtJT5R8+duzi18qlocOaVlasr15RYFbPTAH4Fng9HxYsD+1aS+qkETYyuxd8hxr
+	 UhOHIPC2hORSd2B2QuBTPP/t2MtFkE1ATl2xp6OnCtp++FnUN2Shk91hdFbyk+ZCYDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379768;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n5ai1fE7H3dRl4eJ60oZs4E+TneVwantjBc44/UbWf4=;
-	b=3KCuxaYmZcDv1svZJqlcOiYh3u+twRGTQvC+BJf3B8jLrPwZpE5hyn6W9O7h3imWu9PI
-	 fXNWuWY6NVdXrO+vW6wOY3V5sdEiznIuOa03JsBPqSe/dZwM68LRhEGjybXFOX3v9Xi7t
-	 b8w0H/Tq2VRsxvggaMLk6OdukAwUhBfJrjvFhti3P0imp3xoq555IanZnXyFBwGcoM6LA
-	 4YZGvFPSQeWVSl3VbZ9Sfri7TtIrZVaJlq89WrauTBFcrxFl9cirYKBCdK+1N/NlLACAf
-	 Upe0DGbYJHJ6AxI//l+6hw9QU8/M/YWB2tgnUc+VYnnlfUv1quDCKfHAqGM9i8sUwKw==
+	bh=wPPrEYvSyjLHXeDvYsM0XZN1KaeiM+H+JlH/v0MXsaI=;
+	b=nafSdcM3YQf/6rSgOm5lHkA7av/c2suCI64qfFp9RcdabVh5vrlaC9BMOzF1f17Uwkqp
+	 PPzjQnpR+WxSuWCqO1/w/lc9blKWg3wpfviNbRxCFV4NQpk1Nx8MA/cOiqTRJADLHwB4F
+	 OyIh5WWZL4R6/Sfg2kKRthzIV+apTHNxTVX9gqwLG9pVxNDVKRCw/88Q0Q1CklJiaPXVn
+	 lJR6aWmxEwPmCdFCyCodfQHCmXBzFtAM18EgfJ9LDmmnGLHclvLRtuM+pNQwJBEUc+2iC
+	 u1JXWicngVbiMABEasqeqKeR40TAHIlL5tAUWPW2OF+A6qHP0uYj6PfxscZc8R8nlcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1/Cd/AKB";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=No0e5zja;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BBE606A322;
-	Fri,  4 Dec 2026 10:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502A4606A322;
+	Fri,  4 Dec 2026 10:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1/Cd/AKB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6641F000CE;
-	Fri,  4 Dec 2026 10:22:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=No0e5zja
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C321F000CE;
+	Fri,  4 Dec 2026 10:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379766;
-	bh=n5ai1fE7H3dRl4eJ60oZs4E+TneVwantjBc44/UbWf4=;
+	s=korg; t=1796379768;
+	bh=wPPrEYvSyjLHXeDvYsM0XZN1KaeiM+H+JlH/v0MXsaI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1/Cd/AKBpdhPMkekbQmEmZbBP/6EIemmgHTIpY8Q1VZ7vwfD/rpphRR0wwQw1/ZwV
-	 ABsOQkRSgzB4ZrzK6D08565TYWxGWrbLD4w41RcQ4KJXrjKJsrk94lMWLW4YoMUwHb
-	 +hEwAlLyl0sFCjPaSDsKP6hIn5ZNYY/lEhreoLA4=
+	b=No0e5zjaIDtWulePXlxJr97v1od3RhTukFbRvq+9ixh46Cbm6+NG/nNHvjoyd1LrO
+	 AnpEFcyDsbYL+DS0YlzE5P8hYL1iC7u0m+VHNTx+mJD4Bnh5aan66rLk3mpRKliYzx
+	 22H3Cp1n25yvH2vHU4RNHIJAjKt2Dg3q7bkwZLPo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Ian Abbott <abbotti@mev.co.uk>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 051/555] comedi: comedi_bond: Fix leak of opened device references
-Date: Fri,  4 Dec 2026 19:01:34 +0900
-Message-ID: <20261204100608.259193110@linuxfoundation.org>
+Subject: [PATCH 6.12 052/555] Bluetooth: btusb: fix use-after-free in force_poll_sync
+Date: Fri,  4 Dec 2026 19:01:35 +0900
+Message-ID: <20261204100608.341680896@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,100 +70,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Abbott <abbotti@mev.co.uk>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit fa0858523f07f8dd71d89b221f4422c3b8096d90 upstream.
+[ Upstream commit 868c886f45f7c10dc888b94c6993352702a84d04 ]
 
-bonding_attach() calls do_dev_config() to open other comedi devices
-specified by the user and tries to make use of them as part of the
-'bonding' device.  If it successfully opens the other device but cannot
-use it (either because it does not any subdevices of a type the
-'bonding' device can use, or because of some error that occurs while
-dealing with its subdevices) then it is left in the open state and the
-fact that it is open does not get recorded by the 'bonding' device, so
-the reference to the opened device gets lost.  Fix it by closing the
-opened device if it could not be bound to the 'bonding' device.
+The force_poll_sync debugfs file uses the driver's struct btusb_data as
+its private data. The file is created under hdev->debugfs and is removed
+only when the HCI device is released, while btusb_disconnect() frees
+btusb_data unconditionally. The HCI device can outlive the driver data,
+for example when an HCI socket still references it, so reading or
+writing the already opened file then dereferences freed memory:
 
-To match previous behavior, if the opened device is unsuitable then
-ignore it (after closing it).  The opened devices recorded by the
-'bonding' device will eventually get closed by bonding_detach() even if
-bonding_attach() returns an error.
+  BUG: KASAN: slab-use-after-free in force_poll_sync_read+0x129/0x140
+  Read of size 1 at addr ffff88800cfb7038
+  ...
+  Freed by task ...:
+   kfree
+   btusb_disconnect
 
-Fixes: 3cf840f65ad5 ("Staging: comedi: add comedi_bond driver")
-Cc: stable <stable@kernel.org>
-Reported-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://lore.kernel.org/lkml/20261103063301.1025860-1-vulab@iscas.ac.cn
-Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
-Link: https://patch.msgid.link/20261103173610.89687-1-abbotti@mev.co.uk
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-(cherry picked from commit fa0858523f07f8dd71d89b221f4422c3b8096d90)
-Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
+Remove the debugfs file before the private data is freed.
+debugfs_remove() waits for callers that are already inside the file
+operations, and any later access fails with -EIO instead of reaching the
+driver, so the force_poll_sync file can no longer dereference btusb_data
+after it is gone.
+
+Fixes: 800fe5ec302e ("Bluetooth: btusb: Add support for queuing during polling interval")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/comedi/drivers/comedi_bond.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ drivers/bluetooth/btusb.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/comedi/drivers/comedi_bond.c b/drivers/comedi/drivers/comedi_bond.c
-index 78c39fa841776..076aecae2c776 100644
---- a/drivers/comedi/drivers/comedi_bond.c
-+++ b/drivers/comedi/drivers/comedi_bond.c
-@@ -182,7 +182,9 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
- 		char file[sizeof("/dev/comediXXXXXX")];
- 		int minor = it->options[i];
- 		struct comedi_device *d;
--		int sdev = -1, nchans;
-+		int sdev = -1;
-+		int nchans;
-+		int nope = 1;
- 		struct bonded_device *bdev;
- 		struct bonded_device **devs;
+diff --git a/drivers/bluetooth/btusb.c b/drivers/bluetooth/btusb.c
+index 6142546c387ee..48ae89803c4fd 100644
+--- a/drivers/bluetooth/btusb.c
++++ b/drivers/bluetooth/btusb.c
+@@ -995,6 +995,8 @@ struct btusb_data {
+ 	int (*disconnect)(struct hci_dev *hdev);
  
-@@ -221,11 +223,14 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
- 				dev_err(dev->class_dev,
- 					"comedi_get_n_channels() returned %d on minor %u subdev %d!\n",
- 					nchans, minor, sdev);
--				return -EINVAL;
-+				nope = -EINVAL;
-+				break;
- 			}
- 			bdev = kmalloc(sizeof(*bdev), GFP_KERNEL);
--			if (!bdev)
--				return -ENOMEM;
-+			if (!bdev) {
-+				nope = -ENOMEM;
-+				break;
-+			}
- 
- 			bdev->dev = d;
- 			bdev->minor = minor;
-@@ -246,10 +251,12 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
- 				dev_err(dev->class_dev,
- 					"Could not allocate memory. Out of memory?\n");
- 				kfree(bdev);
--				return -ENOMEM;
-+				nope = -ENOMEM;
-+				break;
- 			}
- 			devpriv->devs = devs;
- 			devpriv->devs[devpriv->ndevs++] = bdev;
-+			nope = 0;	/* keeps the device open */
- 			{
- 				/* Append dev:subdev to devpriv->name */
- 				char buf[20];
-@@ -260,6 +267,13 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
- 					sizeof(devpriv->name));
- 			}
- 		}
+ 	int oob_wake_irq;   /* irq for out-of-band wake-on-bt */
 +
-+		if (nope) {
-+			/* Opened device cannot be used, so close it. */
-+			comedi_close(d);
-+			if (nope < 0)
-+				return nope;
-+		}
- 	}
++	struct dentry *force_poll_sync_dentry;
+ 	unsigned cmd_timeout_cnt;
  
- 	if (!devpriv->nchans) {
+ 	struct qca_dump_info qca_dump;
+@@ -4231,8 +4233,9 @@ static int btusb_probe(struct usb_interface *intf,
+ 
+ 	usb_set_intfdata(intf, data);
+ 
+-	debugfs_create_file("force_poll_sync", 0644, hdev->debugfs, data,
+-			    &force_poll_sync_fops);
++	data->force_poll_sync_dentry =
++		debugfs_create_file("force_poll_sync", 0644, hdev->debugfs,
++				    data, &force_poll_sync_fops);
+ 
+ 	return 0;
+ 
+@@ -4268,6 +4271,9 @@ static void btusb_disconnect(struct usb_interface *intf)
+ 	if (!data)
+ 		return;
+ 
++	debugfs_remove(data->force_poll_sync_dentry);
++	data->force_poll_sync_dentry = NULL;
++
+ 	hdev = data->hdev;
+ 	usb_set_intfdata(data->intf, NULL);
+ 
 -- 
 2.53.0
 
