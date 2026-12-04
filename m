@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386837;
-	b=5GUooSZswNdzaM4IRi5/nenlhJcP9HBHXHaJA3UP+FRsm9QwUKxOMrh0YzNb4m3kNgA7
-	 FUsbz7IhMfLWLHqnWitLj0+EvIXwekyAeVUytHjQOqpJakJLA0X20fQlevRO175bJ+5/b
-	 Ox77wc+wCw4JlTze4gmX/MA5xF1D5hna3VdIk9b+OYpUluu0QgzaiVopDSeGIbKFolcTS
-	 iqsvI2Tv/3CkK+c6teuIEilRuaNcI12FUyTjN76IpiQWhfba5x1ywlyJuVCicYWbUx6dE
-	 3eaWSs5rSbitZf07t2ZqufYmi7Vohv4nXbt6u6ztkPWBJIpLLcrLFbB2k0MnGk77oAg==
+	t=1796386839;
+	b=yD/nA1AZ8fxEdNOnk9ZhDD6TsMnyP6+XfnKYpx0cDf5WCnV6WEQBXDUNsQE5YuKATVVL
+	 q8MII82gy+1Q7GLKvhu7K8v7tcOQL3n0C0NoLd4kkeRhe3nZ3Hli40632nCpISm6agjYQ
+	 AZxRO4A5fXFOZ50Hc2njHKNl4xo90Wwy9GIY4RPumeZjIk3TuK8EwAo4Zc66hhgGXqdmS
+	 20cAUl17/E9Ule1o4/fRXdBGz+D2S2o97ys+XnalWO8r1OGFRfBmntVt2OtZJGOd/YrAT
+	 g416bL8PoPLg5tBEmu64JQwuFJbc1ukI86jmWOIcn5b81VmZJkh/7Rcb2G0e7wQk8SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386839;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=myQRIHvCbh3dkWBGK+G5g+M2tqAEYk6TfJHd4aTB0+s=;
-	b=qp/XyhGN4RHuSfmBhXXSUQI7FtVMBg4a+yD0dCTXPBcFLDtW9TDBZ04c2Z1D1ZXajucm
-	 Hgdk9ntJkBg9STauuu1yVV0qs4/XpDTxhLUTAzouOp0vh1jFru2WQL8zPRzAkh0F3lvXN
-	 L4N3eN3o35TVvIsP7Z4tPm1FZtW7t5eQoepIPqaRuvdG81+VB0az3th4qDnZnfnPZofNg
-	 Tbx/68RvWss+tUlmzemD3QRtKwwI4mT/kswdx91CJM6YsjAAssXNAST8NgU0OMq6/Cay7
-	 Ua/EowwBLQZOPMbX9M1E2H0HxRpmciCedzs/PKBYgK+F4hTokvSC2hJacPgHPRCAjIw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=f/7fNahfjMPn/T65WxY7ebWN9epSCjh+x8uul0UhMik=;
+	b=TwYaTEdT5KHh6RaPqQSmeWDa5wyVOC1pyDKe/bsQwY0NdX1FTkgRCYphEdTLiaZY44OB
+	 ax7TITSD29YuKv+5XUxcZp22uJOmWCSYCudJO4y6vPEwD4lqj/TPKI7+VKrjiZXidtVCF
+	 DKYg1xWEJp9sQ5AWwXCfZ/aXBIDIktaKHX1b3LcUxjDZQ20nxiFYqGz6cauZ5pigX8uXY
+	 I7OHwz6hxjBF3WB97pmt2SuUIBCAk9s+i0aIi6lijIlN/vzJXUryKX7AzH+SxGtxVrsmY
+	 9equxlaWmB4NK5SkiDkhRkXTYNOmyRqmxxILc0ZyH2CdV0wV4D6mRnQ4Or908N6BIfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CehKVSuR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoAAlCwL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69D5606A32C;
-	Fri,  4 Dec 2026 12:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11BC606A335;
+	Fri,  4 Dec 2026 12:20:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CehKVSuR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2B521F00A08;
-	Fri,  4 Dec 2026 12:20:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoAAlCwL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A1A1F0092C;
+	Fri,  4 Dec 2026 12:20:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386837;
-	bh=myQRIHvCbh3dkWBGK+G5g+M2tqAEYk6TfJHd4aTB0+s=;
+	s=korg; t=1796386839;
+	bh=f/7fNahfjMPn/T65WxY7ebWN9epSCjh+x8uul0UhMik=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CehKVSuRcx5ccNnahzxbmCb6jVgPYYdID4SASoz3QHr+0JyEnQkH6Bsgoh7381FeB
-	 K+onjmpftbiHWDfxDGyoh95Ve8ZC+NP82lLwFRTYaA4MJT99JVkPd5qHgQXXZOIpK2
-	 g92dvYr+DNptZTX4923oPOlL2QG3oEfRMvuQMtkM=
+	b=CoAAlCwLkitO2E2+WtsL13AMIeiPmFkri7vMd5dtL1yOgXZRuVLrHYb6fU0l9WAp0
+	 8KtNDddJwcJHbzGSSxezX1hH29BfpQgRMRPzODPpAztkKk6BxsONx8Gj17GmPy892u
+	 Qs8ZK30w9Vy4s2NtUkVSz4yZNeseGSqbRkoYTsw4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+051024d603432b4ab395@syzkaller.appspotmail.com,
-	Hillf Danton <hdanton@sina.com>,
-	Biren Pandya <birenpandya@gmail.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Vega <vega@nebusec.ai>,
+	Eric Dumazet <edumazet@google.com>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Artem Dinaburg <artem@trailofbits.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 1135/1167] media: cec: disable delayed work before freeing an interrupted transmit
-Date: Fri,  4 Dec 2026 19:09:22 +0900
-Message-ID: <20261204100731.750696384@linuxfoundation.org>
+Subject: [PATCH 6.6 1136/1167] net/sched: codel: bound the dropping loop per dequeue call
+Date: Fri,  4 Dec 2026 19:09:23 +0900
+Message-ID: <20261204100731.776890048@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -65,79 +67,134 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Biren Pandya <birenpandya@gmail.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-commit 0fbd5c2327020858c45b2d1c65775d64cdeca523 upstream.
+[ Upstream commit 7f4a5ec6258fd7c92633ec4b0493fc51166d9398 ]
 
-cec_transmit_msg_fh() drops adap->lock to wait for a blocking transmit in
-wait_for_completion_killable(). If that wait is interrupted by a signal,
-cancel_delayed_work_sync() can run before the CEC kthread arms the reply
-timeout via schedule_delayed_work(&data->work) in cec_transmit_done_ts().
-The work is then armed after the cancel, and the data is freed with its
-delayed_work still pending:
+The CoDel control law schedules the next drop one interval/sqrt(count)
+after the previous drop, using the configured interval
+(codel_params.interval). For very small intervals the scheduled step
+rounds down to zero, so the dropping loop in codel_dequeue() never
+advances and drains the entire backlog under the qdisc lock in one
+call - an unprivileged user can trigger a soft lockup this way.
 
-  ODEBUG: free active (active state 0) object: ... hint: cec_wait_timeout
+Fix in the shared codel code used by both codel and fq_codel:
 
-Use disable_delayed_work_sync(): it cancels the work and disables it, so
-the later schedule_delayed_work() becomes a no-op and the work cannot be
-re-armed. The data is freed right after, so it need not be re-enabled.
+1. Make the control-law step at least 1 tick so the dropping loop
+   always moves forward.
 
-Fixes: 490d84f6d73c ("media: cec: forgot to cancel delayed work")
-Reported-by: syzbot+051024d603432b4ab395@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=051024d603432b4ab395
-Suggested-by: Hillf Danton <hdanton@sina.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Biren Pandya <birenpandya@gmail.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
-[ adapted to 6.6.y: detach blocked transmit before draining timeout ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+2. Cap the dropping loop at CODEL_MAX_DROPS_PER_DEQUEUE (256) drops
+   per codel_dequeue() call, resyncing drop_next to now when the cap
+   is hit: the catch-up owed to the loop grows with the idle gap and
+   the backlog, which no interval threshold can bound. This is a
+   deliberate behaviour change after long idle gaps.
+
+The cap applies to fq_codel (4b549a2ef4be) and the mac80211 TXQ path
+(fixed interval, cap only).
+
+The target sojourn delay (codel_params.target) is not validated: it
+does not feed the control law, so a sub-tick value is aggressive
+rather than deadlock-prone.
+
+Conditions to recreate the bug:
+  - tc qdisc add dev lo root handle 1: tbf rate 1kbit burst 2kb limit 1000000
+  - tc qdisc add dev lo parent 1:1 handle 10: codel interval 2us target 1ms noecn limit 1000000 (same for fq_codel)
+  - unpatched kernel: tc accepts it; a UDP flood under the 1kbit tbf
+    soft-lockups (watchdog: BUG: soft lockup) while one
+    codel_dequeue() call drops the backlog under the qdisc lock
+  - patched kernel: same setup, at most 256 drops per dequeue call,
+    no soft lockup
+
+Testing: claim reproducer and interval 2us/3us variants run clean;
+tdc qdisc category passes (see the selftests patch).
+
+Fixes: 76e3cc126bb2 ("codel: Controlled Delay AQM")
+Reported-by: Vega <vega@nebusec.ai>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Tested-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Reviewed-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Link: https://patch.msgid.link/QDISC-1L5H.v1.20260912080102@mojatatu.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ Backport to 6.6.y: context adjusted in codel_dequeue(); 6.6.y lacks
+  the upstream WRITE_ONCE() annotations of the codel state. The added
+  code is unchanged. ]
+Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/media/cec/core/cec-adap.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ include/net/codel.h      |  5 +++++
+ include/net/codel_impl.h | 16 +++++++++++++++-
+ 2 files changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/cec/core/cec-adap.c b/drivers/media/cec/core/cec-adap.c
-index 6bd1dbf0e24af..863fd200e4cdb 100644
---- a/drivers/media/cec/core/cec-adap.c
-+++ b/drivers/media/cec/core/cec-adap.c
-@@ -919,7 +919,6 @@ int cec_transmit_msg_fh(struct cec_adapter *adap, struct cec_msg *msg,
- 	 */
- 	mutex_unlock(&adap->lock);
- 	err = wait_for_completion_killable(&data->c);
--	cancel_delayed_work_sync(&data->work);
- 	mutex_lock(&adap->lock);
+diff --git a/include/net/codel.h b/include/net/codel.h
+index aa80f744826cd..183d43c2bd434 100644
+--- a/include/net/codel.h
++++ b/include/net/codel.h
+@@ -140,6 +140,11 @@ struct codel_vars {
+ /* needed shift to get a Q0.32 number from rec_inv_sqrt */
+ #define REC_INV_SQRT_SHIFT (32 - REC_INV_SQRT_BITS)
  
- 	if (err)
-@@ -936,9 +935,12 @@ int cec_transmit_msg_fh(struct cec_adapter *adap, struct cec_msg *msg,
- 	/* The transmit completed (possibly with an error) */
- 	*msg = data->msg;
- 	if (WARN_ON(!list_empty(&data->list)))
--		list_del(&data->list);
-+		list_del_init(&data->list);
- 	if (WARN_ON(!list_empty(&data->xfer_list)))
--		list_del(&data->xfer_list);
-+		list_del_init(&data->xfer_list);
-+	mutex_unlock(&adap->lock);
-+	cancel_delayed_work_sync(&data->work);
-+	mutex_lock(&adap->lock);
- 	kfree(data);
- 	return 0;
++/* Cap on drops per codel_dequeue() call: the loop's work depends on the
++ * idle gap and backlog, both outside our control; resync when exceeded.
++ */
++#define CODEL_MAX_DROPS_PER_DEQUEUE 256
++
+ /**
+  * struct codel_stats - contains codel shared variables and stats
+  * @maxpacket:	largest packet we've seen so far
+diff --git a/include/net/codel_impl.h b/include/net/codel_impl.h
+index b2c359c6dd1b8..4d5e471472f6a 100644
+--- a/include/net/codel_impl.h
++++ b/include/net/codel_impl.h
+@@ -93,12 +93,17 @@ static void codel_Newton_step(struct codel_vars *vars)
+  * CoDel control_law is t + interval/sqrt(count)
+  * We maintain in rec_inv_sqrt the reciprocal value of sqrt(count) to avoid
+  * both sqrt() and divide operation.
++ *
++ * Clamp the increment to at least 1 tick: a very small interval (or a
++ * large count) can truncate it to zero, stalling the dropping loop.
+  */
+ static codel_time_t codel_control_law(codel_time_t t,
+ 				      codel_time_t interval,
+ 				      u32 rec_inv_sqrt)
+ {
+-	return t + reciprocal_scale(interval, rec_inv_sqrt << REC_INV_SQRT_SHIFT);
++	return t + max_t(u32, 1,
++			 reciprocal_scale(interval,
++					  rec_inv_sqrt << REC_INV_SQRT_SHIFT));
  }
-@@ -1211,7 +1213,7 @@ void cec_received_msg_ts(struct cec_adapter *adap,
- 			list_del_init(&data->list);
  
- 			/* Cancel the pending timeout work */
--			if (!cancel_delayed_work(&data->work)) {
-+			if (!cancel_delayed_work(&data->work) && !data->blocking) {
- 				mutex_unlock(&adap->lock);
- 				cancel_delayed_work_sync(&data->work);
- 				mutex_lock(&adap->lock);
+ static bool codel_should_drop(const struct sk_buff *skb,
+@@ -154,6 +159,7 @@ static struct sk_buff *codel_dequeue(void *ctx,
+ 				     codel_skb_dequeue_t dequeue_func)
+ {
+ 	struct sk_buff *skb = dequeue_func(vars, ctx);
++	unsigned int drops = 0;
+ 	codel_time_t now;
+ 	bool drop;
+ 
+@@ -180,6 +186,14 @@ static struct sk_buff *codel_dequeue(void *ctx,
+ 			 */
+ 			while (vars->dropping &&
+ 			       codel_time_after_eq(now, vars->drop_next)) {
++				if (++drops > CODEL_MAX_DROPS_PER_DEQUEUE) {
++					/* fell far behind the schedule */
++					WRITE_ONCE(vars->drop_next,
++						   codel_control_law(now,
++								     params->interval,
++								     vars->rec_inv_sqrt));
++					break;
++				}
+ 				vars->count++; /* dont care of possible wrap
+ 						* since there is no more divide
+ 						*/
 -- 
 2.53.0
 
