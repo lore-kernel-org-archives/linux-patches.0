@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383838;
-	b=1lPt7OT62j3uZJuugK2c170S1cmeWQekf76iS/6GxzEg6UA1UXOEd/3/N5ryUI+GjDQd
-	 obGZriXkYJdSxIZQpd3r8okW3whvDcZPm45w7CigOJAftM/dFPA4oQj5tOA45g9i/8Ck4
-	 q1Y97phSxvHhlf1+e1FlkzqfZF7Wi73VsFi9Kd3k3E0Xk+6VK6bTEjLOhi4UUTovxHCFy
-	 GcvAJ/6Y0M0Gm1Umj4F4YWsAmAckSMpEZa+lQqSM6roD0Z3kc7Y+lE3FlNmzhjBZ4rfoI
-	 ra5avivOQ3LxMlA7qfKzSjGB7i2T5PVpdVXEY+BjkyJFt9vR1UKE+TyE2dRgA3IvVhA==
+	t=1796383841;
+	b=no/3oV5JaXsSyXAyXRP77xRiAmu/x4Bpa6UDjDPSL2qCYskh+PiE9xY8VpWngYojzPTx
+	 tbm0xlKaMyaCJ/Rf1Fs85u1n+QWq18+n0/iZ1R+aLCqYLo/dxih+fjkykNxJ7zTey+VcB
+	 AOGSvREnu4V8VGTzVIedu4GLtr6AGjtMrRbedpP0WXZVfF2FvztOm+weZkBkb72BlR5be
+	 iNctNAi0oAlNAHssg53gwB36dgykaHUHK6VIZOigdjUJcxxrbpZox8mkwC/rCZGZMFH8C
+	 B79aYv/EAeavNvcN8ptIWtBBIgGqE11t6VGIYPs8KsZpk+UiyaYp+G5m5yXyGYz3U3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383841;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=y+h7pIPWB8oRFSFb3+uduCeW0aBTXceMkFk3gZWkQuM=;
-	b=hX9cvXkX3qirnpk5kRmWxCkudWWSNovmbi3VhaGUfndXVG85gZUUbxuV78YjSFHBt1Zg
-	 CY+FJ+x+5N78RaaqZgbMVokUCqGPWmkVmmlTL6BOB9MR3fPuU8uNJ6YyKJjx4FuU1YtwO
-	 TlZFPo5RvnIE4I4/v901VntrWNcEKk8QWoOWNAwG/W6vt/JmFrutfiTNCJNDKDG/mTiDJ
-	 MbcswAyeNIajavfxpOyskIddsr361cumZSKlTuodfdtwVonx8MQj89JjucXOj6px5BIKw
-	 3EdmOcMRxZxjQsfjOXFr49hC8+9tgrLQCmBBv/fSSjPrM5CBatbTywAszkgoqhSs9Cw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9e5X8xSvyKFc04MLXCQka5w/ADjxPUlyl2p7huma4dk=;
+	b=IknGBbxy7DNRvx44gVZdCikPvisNCJ1B82mWJp0mXfPnZt9rISDQ0Y/tbpPJlAXNZYj9
+	 87Nky+foQvJovTd7poDGA0Fn6ANJn0ctS6g0HT/snLO66zz9vlSAiv5A/KDqwLB+ySbfe
+	 zRL8JMPUAQQwt6yWIFtXilUzRCTatPMVTj0h0b/sENK3C0qfxqOySeuGMDltP1mInatGC
+	 BZhMNq/46Kz08u0RuaoG13NYxuIvh5wSU+7lzFAcvBPJ8EfWuWJBzrZNnYv+nTijutY1j
+	 oXM+bjSUuj9g7FJtcGbCFpgJwW5ezX9YQN6BFNFc/mY6dZT9a1wjTg9dbMs4FOLGEeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MLlbWHpk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="h+8g/rBa";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76543606A322;
-	Fri,  4 Dec 2026 11:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E9F606A322;
+	Fri,  4 Dec 2026 11:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MLlbWHpk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1FEA1F000CE;
-	Fri,  4 Dec 2026 11:30:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h+8g/rBa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FA501F000CE;
+	Fri,  4 Dec 2026 11:30:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383838;
-	bh=y+h7pIPWB8oRFSFb3+uduCeW0aBTXceMkFk3gZWkQuM=;
+	s=korg; t=1796383841;
+	bh=9e5X8xSvyKFc04MLXCQka5w/ADjxPUlyl2p7huma4dk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MLlbWHpkQhTF0+X2IMzW5d+4XLAsoO14W08r5BBIX5yclyHFXqs/LKk9aVC3G7Ecm
-	 3Z9l56qxzeILWTxX3CX3c1aAipnX/58UJx+LfrzvkcEJCL3s2HNab9/ESSkrdFOlHl
-	 ixj+iI6x7XahcQj1FNe+AqCexlSRDCQfi6+hN8eY=
+	b=h+8g/rBaAz90FhbEnDih6ZmbfhZBBPKjQWyOvp3P0z4vVuDpZY7KC5rHPR7yfLXq/
+	 K94W5m8MFAxFrZ1z5t8Df+j58w/8Gi2BQ9zrT7ygptIHaoTFlSqus8KwxbPOspYpm7
+	 GO9h0iTihDAd2TCyMIgh0VcBSDc2uZ8fTx+4bsNA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.12 389/555] iavf: fix ASQ command buffer leak on init failure
-Date: Fri,  4 Dec 2026 19:07:12 +0900
-Message-ID: <20261204100624.546010854@linuxfoundation.org>
+	=?UTF-8?q?V=C3=ADtor=20Hugo=20Silva?= <vitorhg20080@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.12 390/555] hwmon: (ads7871) Add error handle from spi_setup()
+Date: Fri,  4 Dec 2026 19:07:13 +0900
+Message-ID: <20261204100624.571915601@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -64,45 +61,46 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Vítor Hugo Silva <vitorhg20080@gmail.com>
 
-commit 2a1f106379a90ce7ac63f96a57c241a4cf20a983 upstream.
+commit 449cdc5e29c63aa66b41ce8c2783f6b0d84c62b0 upstream.
 
-iavf_alloc_adminq_asq_ring() allocates cmd_buf before the remaining ASQ
-resources. If iavf_alloc_asq_bufs() or iavf_config_asq_regs() fails, the
-unwind path elides cmd_buf while freeing the other allocations.
+The ads7871 probe() ignores the spi_setup() error return value
+and it attempts to write to registers even if spi_setup() fails.
 
-The ASQ count is not set until initialization succeeds, so the shutdown
-path cannot reclaim the buffer. Free cmd_buf in the common unwind path.
+Return the setup error before accessing any registers.
 
-Fixes: d358aa9a7a2d ("i40evf: init code and hardware support")
+AI was used for peer-review the patch.
+
+Fixes: e0c70b8078629 ("hwmon: add TI ads7871 a/d converter driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113004602.129864-6-anthony.l.nguyen@intel.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Vítor Hugo Silva <vitorhg20080@gmail.com>
+Link: https://patch.msgid.link/20261118092928.163553-1-vitorhg20080@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/intel/iavf/iavf_adminq.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/hwmon/ads7871.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/net/ethernet/intel/iavf/iavf_adminq.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_adminq.c
-@@ -60,6 +60,7 @@ static enum iavf_status iavf_alloc_admin
-  **/
- static void iavf_free_adminq_asq(struct iavf_hw *hw)
- {
-+	iavf_free_virt_mem(hw, &hw->aq.asq.cmd_buf);
- 	iavf_free_dma_mem(hw, &hw->aq.asq.desc_buf);
- }
+--- a/drivers/hwmon/ads7871.c
++++ b/drivers/hwmon/ads7871.c
+@@ -164,7 +164,9 @@ static int ads7871_probe(struct spi_devi
+ 	/* Configure the SPI bus */
+ 	spi->mode = (SPI_MODE_0);
+ 	spi->bits_per_word = 8;
+-	spi_setup(spi);
++	ret = spi_setup(spi);
++	if (ret)
++		return ret;
  
+ 	ads7871_write_reg8(spi, REG_SER_CONTROL, 0);
+ 	ads7871_write_reg8(spi, REG_AD_CONTROL, 0);
 
 
