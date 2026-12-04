@@ -1,50 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382297;
-	b=GOFPBFNzETbYbB8Rj3uEm5VdD5BmwMgQz9fT6t2kxamq8gDYZ9lEmax0wiWd6P8M1TDM
-	 ru2iH077/K7JxyYOeWxmMtMuVqkjzQItFWoVwhXaqzXbsoSWegO6EvDfHa982LPfgAAtq
-	 MHD/8cjocF0Sgfpua7JbH6Yqbz5HTXV2fDU23fSeOMvyS9nlTNltypN0AyHFxJRc0c/o7
-	 RiZcbgyyCQwvAOgplryptsleEjO+tfblPc0UTid42gZDnSDHeoUs5gu5VVBoGBVfTYOSF
-	 n+ssU9qXowTW5JmDHT41u3IV230pH5aXpZo/m+FamYXPdYgWSF2Qm3WkAcmpPb7h0IQ==
+	t=1796382300;
+	b=DvjHrPKr8xwqBjkkJs3KG6H1cqCK2nw7BCfKeFA6pjvkjsc9gsP2PpAIeom2fcNCLaA0
+	 0UwXL5brroRBRJOyzKXJSx9uBUBfEoahpJIPu/XJgyLoUryabS2NvfyLXpN9OpV7Wqsa7
+	 oPJjqdTst2yqJ6Ds86VNVn2eusdXr7BqTZFnUSFMotPxa0bDacy9fgD9wZ80kGLKYOvPf
+	 EtF2rq5RbDfbka6I1iyTgY/ZfZP41ZcgL2PQyZKbb/w4s0p+jtZXUBGP7qd3N1ecaTAFe
+	 FHG0xjFPBH/BUisL91Kv6/X/5jTydFRosECujOFyoeU4w2gF+/t6RvhonCr+UEZQ5IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382300;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=griSrCsxgh7o1DRnJvI0GTgUC0loSlRX5Pt4dPqeoFE=;
-	b=S5JQqBy7EYcP/si9JMxVeOSlROI1lHDQElcgQMe6RM1Pa+F4709090XNUNaLy6P2Hh1I
-	 fLBYJ545QA7gt76idquGNFnZoRnrvdNLzFW9zXW/9OLNX3fCfSqhrMtdOxwwHPemCOuzE
-	 kQb3COVy+rg/bmIlbap+8TAQL9fTSpqqcbduLdgASQpZFxfBxSONXyRFhwo5vMOG5VbEc
-	 JI6JwARJjyh90I24lzcpnSC8KzV1eqByH3Tmd9NW1XrAOedpyd96nzO9bJCVCGcePonOZ
-	 tZMGrcjUB5K5WM/1QmdtRr4rrgUzGLMfY9pOAjd8e0vB1eRIgMUbO1FPRJB3vcfOdmw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=T9pRwZ9cIh3n1eUO+TDirMYfeoEOqJt4E+tsVCRDsVY=;
+	b=bxdnRkT+r02cikksqUGnyu1OlDB6PXHRQL1ALozfhiHJuZMGdUPlYIInHu18sygyJ8S1
+	 HmG791JWEO+wgB3LGPsT6fcis+RxhEiANXXJWUzzu+q09wXgeNx0jTHEMPMd/BuJMGfVN
+	 U/MskCh4yf8HOK98THcKykX/9TsUFvVWs9uQXNCzrV5XMeYEtskom3bMB3xWoaF/8F1g/
+	 Fdb+DHRV8kOcwjQaQH47sODaxbIqBRB4RYPXikSfCPo7vrQcgiwSmObN/tvLBrL8rcjJJ
+	 Ezbx7VneEp2qHvRLRcypTR4JyvX/SYTze7Kz5mo1+/xqFMA+E1vd+aFfOIkXci333WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eNYgH3B9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BOX/+pI9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BECC606A322;
-	Fri,  4 Dec 2026 11:04:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17191606A322;
+	Fri,  4 Dec 2026 11:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eNYgH3B9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F186A1F000CE;
-	Fri,  4 Dec 2026 11:04:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BOX/+pI9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28B161F000C2;
+	Fri,  4 Dec 2026 11:04:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382297;
-	bh=griSrCsxgh7o1DRnJvI0GTgUC0loSlRX5Pt4dPqeoFE=;
+	s=korg; t=1796382299;
+	bh=T9pRwZ9cIh3n1eUO+TDirMYfeoEOqJt4E+tsVCRDsVY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eNYgH3B9Q3o4g+k6w4bx8yo16baStUrPQNR7lCYr2TRuN1io/KOxqLb+yGn/oww3I
-	 2uVsDLLVlcBlqyAS8EuSU7Wnhq1FtGu4qphbe7cGUHxLKgIomnESwH78DjBQBgBsKV
-	 8ECSS9A+TdLaTcrfw9iRXMSlli2X6ztT6Mmn/AQg=
+	b=BOX/+pI92fqh2q35L3yLNBumlxNd88bCZNiTErcO8b/gifYevHWJLXvLJu7+xO6yP
+	 HOZ1LrFB3gnbJSfZ1BIs1kMxID2or81O7iFEGq7h2MWCWZ5Tw94nlbIbWbvTD08jul
+	 kr94azNWDURBFtRFyDP8jNo43wXG7Vyhuk4AGIB4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vineet Gupta <vgupta@kernel.org>
-Subject: [PATCH 6.18 392/703] ARC: io: work around GCC PR127718 in __raw_write{w,l}()
-Date: Fri,  4 Dec 2026 19:04:51 +0900
-Message-ID: <20261204100638.262725232@linuxfoundation.org>
+	Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Dave Hansen <dave.hansen@intel.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Alistair Popple <apopple@nvidia.com>
+Subject: [PATCH 6.18 393/703] arm64/mm: fix destructor for unconstructed hotplug page tables
+Date: Fri,  4 Dec 2026 19:04:52 +0900
+Message-ID: <20261204100638.290074697@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -60,79 +76,69 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Vineet Gupta <vgupta@kernel.org>
+From: Muchun Song <muchun.song@linux.dev>
 
-commit 603b4fd69b4e77770761ea03451e2164186f8590 upstream.
+commit 26601a6c80c52c5336cd02b3379710077aeafc4a upstream.
 
-The __raw_write{w,l}() accessors use inline asm with an "m" operand for
-the store destination. GCC's ARC backend lets "m" match any legitimate
-address, including the register-indexed [b,c] forms that only loads
-support: stores only have [reg], [reg,s9] and [limm] addressing. With
-newer GCC (late-combine in GCC 15, combine in GCC 16), a writew() with a
-scaled, non-constant offset gets
+Commit c594b83457cc ("arm64: mm: call pagetable dtor when freeing
+hot-removed page tables") made free_hotplug_pgtable_page()
+unconditionally run the page-table destructor. This matches page tables
+allocated by the arm64 mapping code, which runs the corresponding
+constructors.
 
-	stw.as r2,[r0,r1]
+However, arm64 also uses the generic sparse-vmemmap population code.
+Runtime intermediate page tables allocated by that code do not run a
+page-table constructor. Freeing one during memory hot-remove therefore
+runs a destructor without a matching constructor and corrupts
+NR_PAGETABLE accounting.
 
-which the assembler rejects:
+Free intermediate page-table pages through pagetable_free(). It runs the
+destructor only for constructor-backed pages and then releases the page
+through the page-table freeing path.
 
-  Error: inappropriate arguments for opcode 'stw'
-
-With GCC 16 this breaks even hsdk_defconfig (drivers/net/pcs/
-pcs-xpcs-plat.c) and axs101_defconfig. allyesconfig additionally trips
-in drivers/pinctrl/renesas/pinctrl-rza2.c and drivers/video/fbdev/
-s3c-fb.c.
-
-Work around it by passing the address in a register and using a fixed
-[%1] address in the asm template, so the compiler can't pick an
-addressing mode that stores don't support. This is the minimal fix.
-The next patch drops the inline asm altogether.
-
-Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127718
-Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Gupta <vgupta@kernel.org>
+Link: https://lore.kernel.org/20261023063428.3658761-5-songmuchun@bytedance.com
+Fixes: c594b83457cc ("arm64: mm: call pagetable dtor when freeing hot-removed page tables")
+Signed-off-by: Muchun Song <muchun.song@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Dave Hansen <dave.hansen@intel.com>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Björn Töpel <bjorn@rivosinc.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arc/include/asm/io.h |   13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ arch/arm64/mm/mmu.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/arch/arc/include/asm/io.h
-+++ b/arch/arc/include/asm/io.h
-@@ -133,10 +133,14 @@ static inline void __raw_writeb(u8 b, vo
- #define __raw_writew __raw_writew
- static inline void __raw_writew(u16 s, volatile void __iomem *addr)
- {
-+	/*
-+	 * Not an "m" operand: GCC can pick a register-indexed address for it,
-+	 * which ST doesn't support (GCC PR target/127718).
-+	 */
- 	__asm__ __volatile__(
--	"	stw%U1 %0, %1	\n"
-+	"	stw %0, [%1]	\n"
- 	:
--	: "r" (s), "m" (*(volatile u16 __force *)addr)
-+	: "r" (s), "r" (addr)
- 	: "memory");
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -1459,8 +1459,7 @@ static void free_hotplug_page_range(stru
  
- }
-@@ -144,10 +148,11 @@ static inline void __raw_writew(u16 s, v
- #define __raw_writel __raw_writel
- static inline void __raw_writel(u32 w, volatile void __iomem *addr)
+ static void free_hotplug_pgtable_page(struct page *page)
  {
-+	/* See __raw_writew() above for why this doesn't use an "m" operand. */
- 	__asm__ __volatile__(
--	"	st%U1 %0, %1	\n"
-+	"	st %0, [%1]	\n"
- 	:
--	: "r" (w), "m" (*(volatile u32 __force *)addr)
-+	: "r" (w), "r" (addr)
- 	: "memory");
- 
+-	pagetable_dtor(page_ptdesc(page));
+-	free_hotplug_page_range(page, PAGE_SIZE, NULL);
++	pagetable_free(page_ptdesc(page));
  }
+ 
+ static bool pgtable_range_aligned(unsigned long start, unsigned long end,
 
 
