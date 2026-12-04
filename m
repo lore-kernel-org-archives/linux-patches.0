@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384756;
-	b=ed/PGVqwvGJ6vRcd9gUZu4c1DptvdDeUydmpAnXt0NbkdiGBGW25VQY8eM9fV7QWRRPM
-	 C6fhiAcMz0+9GNbys4NDaPRo6j4h8x4HbmNM1oA6tgqHThlCRP1vyBgaB6uqaWsrJrTQ0
-	 X81qrDTFY+7RQWAM4riWXjotHYqpG4OzeyYDRa2dtehHVOq0gO0ecqplq2daCjy1Fg3Ue
-	 qYqvOiZLO17XeUxeYqJOnLUROxM+X/6ALh+MkjD9bbHUbjhQPc6Mcn6uIYiUQdSUqM5F0
-	 rPYu3sG2okVvZTb/5K/FYhiPDll+Sf8VeV9pEgEIk4G6M2hQ4EgNXabX3P3GtTbQYvQ==
+	t=1796384758;
+	b=J7jMIHLzCVUYIdUoztpMSTK6LLZI1LJsTdm7LV4CfCPnxjCiKToWp6JE6C26WGAD/9GK
+	 gYoVCFUUkRJ1BBLOiOq8ve1jtXmH/7HKvyxK2k+KLfp+ocaNrMk78VD7aZwpNz13BnPGn
+	 fUtOLfxRE/lFoJ0QIxK3SjYMhkeTc3fsTw5GbCl3fRSqDugLcmqAkb+99nHOxeL2ts8jI
+	 phC0KOLd035vXigJYC1vEiK1m+FTzNDFj+snJcW/2ZmzY8k/2AjMhAlMJgvE5XuxVRXxv
+	 Ya8HvNDt+pPQIixudN/N7I5mzbPrb62MPHrgmlsbsuCYZkO609qM8bcILAEVhUtF97w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E85DhgTIz+OKnmwb9pw+l2Wp7P7UqlVZDMkea0pWD4M=;
-	b=yDZxfAysePdQVxxMgFmk6b4UhByfStImlCzVJRhzWUkSR6LCcc17l8JCHRUGpc4El27m
-	 7hTpaPnFnNxrn4GHGqI/Kyyx7WYbSfi1rLNTHZlyL4Rcnf3JOPk+x5Pgzd82aC8KPxiS5
-	 3oqUogSh4kbZZUIA9vB56vTD6xaVmCny1ljzKgDDy/M2Wd1D3kj579zbgvzF8cFQSLSUA
-	 DiYvaavRAOx5VN4q56wph8QNZ8EjVG19mhtRy47Mrqfa35R0s8TPjSnrQpIQE3qm3XiMT
-	 Feqkjvu4r4wOlX6WYNr4FOyM9Q6H7VItYYSzHA4ey/qcMGBYUKhjRbkMJj1Ul+qD88A==
+	bh=52/NiBOMumk+mG174N1ekVcqnHkqTSZoyl1VaZ3vgcY=;
+	b=cjUvkOjiU0gyy9OmPNSbwBq8RlnTwfsD76CXIqMdCjYUnwlxffZOm9F5oH2RNRuKCiBs
+	 qpLV3jlcaDJmFdlrkvvumOdkipQqg416bnG7gkfMakvvHgmNZkNUx9FRqkKaXzY3xGt6/
+	 /hg0C5ipqnyhv5lqx8LuSLEIRivKc5BzPvxwlzKuTuCP3QA+DsBUsu9J4dkeVt1XkmhM1
+	 JLXQHHv9UGBiCDIsWnwH/r1DSWZMBTiolbpoGEsMWquj+OKaAIhEwp6LAlW5A+2wGHJxP
+	 czpzFuAfr61Svq4eHNmn6kBvF8SsDSIILe2dozn3cMtNOhcwB07tLRDqHARms/cxyDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=srn5XPFz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QoP8GzAV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C274606A322;
-	Fri,  4 Dec 2026 11:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F7E606A322;
+	Fri,  4 Dec 2026 11:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=srn5XPFz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF331F000C2;
-	Fri,  4 Dec 2026 11:45:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QoP8GzAV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B54461F000C2;
+	Fri,  4 Dec 2026 11:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384755;
-	bh=E85DhgTIz+OKnmwb9pw+l2Wp7P7UqlVZDMkea0pWD4M=;
+	s=korg; t=1796384758;
+	bh=52/NiBOMumk+mG174N1ekVcqnHkqTSZoyl1VaZ3vgcY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=srn5XPFzviC+odFVmF2EdqN6vf/b9UekS85Gf8w4BgaS3m0wX5WjTdyYd/Z1lRoKS
-	 WDah+l6C9sAPZfzLz5W7IwzeYlDby1LEeDPkd8Me3HdzzGN8YX7dnt6SdbHkpBPvXU
-	 JMoTc8W2fXuwW52NAKKhJz8TOqQ15+H1698AFT/A=
+	b=QoP8GzAV+G1m12EEdi0hgy4Ut5wmdHmgiSh3enOXc54CAESAD6NKc9xyH0jVwsWQ0
+	 8zEL5oV3+h8oqJW8tdVtDemBWKvDGHzpNTCHGseW3etyNxl2a3SAcI83Wf8qvQrLqT
+	 MOK/6+mFlFsjbTACDmS72jCb9vUQ+N0sCwoIfW4k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiaoyao Li <xiaoyao.li@intel.com>,
-	Yan Zhao <yan.y.zhao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Sean Christopherson <seanjc@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Chase Hiltz <me@chasehil.tz>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0278/1167] KVM: VMX: Formally define KVMs "0xdead" exit reason used for failed VM-Enter
-Date: Fri,  4 Dec 2026 18:55:05 +0900
-Message-ID: <20261204100709.294887152@linuxfoundation.org>
+Subject: [PATCH 6.6 0240/1167] ipv4: route: dont blackhole in-use routes when retiring fnhe routes
+Date: Fri,  4 Dec 2026 18:54:27 +0900
+Message-ID: <20261204100708.321013294@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,76 +70,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Chase Hiltz <me@chasehil.tz>
 
-[ Upstream commit d85f7dc8cf3c91a131946dae4c3aa8d9c97322d7 ]
+[ Upstream commit ae89f2724db1afa96a1f1b661174fc41ae1e88fa ]
 
-Add EXIT_REASON_UNDEFINED to track KVM's magic "0xdead" value that's used
-to stuff the exit reason on a failed VM-Enter so that the magic can be
-reused by TDX, and to make it more obvious that it's an arbitrary, KVM-
-defined value (though the whole "dead" thing makes it pretty darn obvious).
+When a route cached in a nexthop exception (fnhe) is replaced or
+flushed, rt_bind_exception() and fnhe_flush_routes() call
+dst_dev_put() on it. That sets dst->dev to blackhole_netdev and
+dst->input/output to dst_discard*(), but other CPUs can still be
+using the route, e.g. as a noref dst taken from the fnhe under RCU.
+Packets that reach dst_input() or dst_output() after that are dropped.
 
-Opportunistically add a compile-time assert to ensure the KVM-defined exit
-reason never collides with a "real" exit reason.
+If dst_dev_put() runs after a forwarded packet has entered ip_output(),
+ip_skb_dst_mtu() in __ip_finish_output() can return the MTU of
+blackhole_netdev (68), and ip_fragment() can then drop a DF packet and
+send ICMP_FRAG_NEEDED with mtu 68 to its source.
 
-No functional change intended.
+Commit 5018c59607a5 ("ipv4: fix race condition between route lookup and
+invalidation") fixed the same race in rt_cache_route() by putting the
+old route on the uncached list instead of calling dst_dev_put(). Do the
+same for routes retired from an fnhe. rt_flush_dev() still moves them
+to blackhole_netdev when their device is unregistered.
 
-Cc: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: Yan Zhao <yan.y.zhao@intel.com>
-Cc: Binbin Wu <binbin.wu@linux.intel.com>
-Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Cc: stable@vger.kernel.org
-Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
-Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
-Link: https://patch.msgid.link/20260921235656.1107929-1-seanjc@google.com
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-[ sashal: Placed the new EXIT_REASON_UNDEFINED define after the includes in vmx.h and used the branch's non-vt exit_reason field and static vmx_get_exit_info context. ]
+fnhe routes are also retired on fnhe expiry (ip_del_fnhe()) and
+eviction (fnhe_remove_oldest()). Those paths don't bump rt_genid, so
+without the obsolete marking ipv4_dst_check() could still accept the
+route. Keep marking retired routes DST_OBSOLETE_DEAD, as dst_dev_put()
+did, so that users that cached them, such as sockets, look up again.
+
+In a netns reproducer that forwards IPv4 traffic over an ip6tnl device,
+with an fnhe for the destination, while the FIB keeps changing, this
+patch stops the mtu 68 ICMPs and the drops.
+
+Fixes: 95c47f9cf5e0 ("ipv4: call dst_dev_put() properly")
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Chase Hiltz <me@chasehil.tz>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261105182640.2999521-1-me@chasehil.tz
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/include/asm/vmx.h | 8 ++++++++
- arch/x86/kvm/vmx/vmx.c     | 4 +++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ net/ipv4/route.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/arch/x86/include/asm/vmx.h b/arch/x86/include/asm/vmx.h
-index 0e73616b82f34..ff14badb156ab 100644
---- a/arch/x86/include/asm/vmx.h
-+++ b/arch/x86/include/asm/vmx.h
-@@ -19,6 +19,14 @@
- #include <uapi/asm/vmx.h>
- #include <asm/vmxfeatures.h>
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index d9a44430df72d..8528786ec9603 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -583,6 +583,17 @@ static void ip_rt_build_flow_key(struct flowi4 *fl4, const struct sock *sk,
  
-+/*
-+ * UNDEFINED is a KVM-defined value used to indicate that the basic exit reason
-+ * is undefined/invalid, e.g. on VM-Fail or if TDX never attempted VM-Enter.
-+ * The value itself is arbitrary, it just needs to not collide with a real exit
-+ * reason.
+ static DEFINE_SPINLOCK(fnhe_lock);
+ 
++/* Other CPUs may still be using @rt, so don't dst_dev_put() it.
++ * rt_flush_dev() handles it if its device is unregistered.
++ * Marking it dead makes ipv4_dst_check() fail for users that cached it.
 + */
-+#define EXIT_REASON_UNDEFINED			0xdead
++static void fnhe_retire_route(struct rtable *rt)
++{
++	WRITE_ONCE(rt->dst.obsolete, DST_OBSOLETE_DEAD);
++	rt_add_uncached_list(rt);
++	dst_release(&rt->dst);
++}
 +
- #define VMCS_CONTROL_BIT(x)	BIT(VMX_FEATURE_##x & 0x1f)
- 
- /*
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index bf95123701461..81aa80a8e7bc9 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -6168,6 +6168,8 @@ static int (*kvm_vmx_exit_handlers[])(struct kvm_vcpu *vcpu) = {
- static const int kvm_vmx_max_exit_handlers =
- 	ARRAY_SIZE(kvm_vmx_exit_handlers);
- 
-+static_assert(EXIT_REASON_UNDEFINED >= ARRAY_SIZE(kvm_vmx_exit_handlers));
-+
- static void vmx_get_exit_info(struct kvm_vcpu *vcpu, u32 *reason,
- 			      u64 *info1, u64 *info2,
- 			      u32 *intr_info, u32 *error_code)
-@@ -7309,7 +7311,7 @@ static noinstr void vmx_vcpu_enter_exit(struct kvm_vcpu *vcpu,
- 	vmx_enable_fb_clear(vmx);
- 
- 	if (unlikely(vmx->fail)) {
--		vmx->exit_reason.full = 0xdead;
-+		vmx->exit_reason.full = EXIT_REASON_UNDEFINED;
- 		goto out;
+ static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
+ {
+ 	struct rtable *rt;
+@@ -590,14 +601,12 @@ static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
+ 	rt = rcu_dereference(fnhe->fnhe_rth_input);
+ 	if (rt) {
+ 		RCU_INIT_POINTER(fnhe->fnhe_rth_input, NULL);
+-		dst_dev_put(&rt->dst);
+-		dst_release(&rt->dst);
++		fnhe_retire_route(rt);
  	}
+ 	rt = rcu_dereference(fnhe->fnhe_rth_output);
+ 	if (rt) {
+ 		RCU_INIT_POINTER(fnhe->fnhe_rth_output, NULL);
+-		dst_dev_put(&rt->dst);
+-		dst_release(&rt->dst);
++		fnhe_retire_route(rt);
+ 	}
+ }
+ 
+@@ -1510,10 +1519,8 @@ static bool rt_bind_exception(struct rtable *rt, struct fib_nh_exception *fnhe,
+ 		if (do_cache) {
+ 			dst_hold(&rt->dst);
+ 			rcu_assign_pointer(*porig, rt);
+-			if (orig) {
+-				dst_dev_put(&orig->dst);
+-				dst_release(&orig->dst);
+-			}
++			if (orig)
++				fnhe_retire_route(orig);
+ 			ret = true;
+ 		}
  
 -- 
 2.53.0
