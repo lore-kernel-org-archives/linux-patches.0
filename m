@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387851;
-	b=aeCRm2fGrSLk62aXFJz0OXA+tqpw9UQ3jdiZeoIMejeSXvesjwDjW7DC8QY6dCS6+nbX
-	 tAkm1WKXdG/lomzwqWqWiELCJDLvQ8C8qFQ80W5zf3ehImqrmpRVDo2r/xMEg0LWpasFj
-	 jCHVBx0ggEDbyVIZaWLkBKOrpWRMTDuWv+8UvIHMqZGSyeLMPD+ccacMpz4rhpDIQxmw6
-	 j5oPUnmBoClRKpCcccPHf5ECJuedqywxvzrts4CG18rqCDLxEqniQ3epMbRtlHGnWwgSy
-	 EqfP7MPT1FzGdBiwT/ltfOQVtPJYA35AVuDxVmjP4YmLNLAXyR/AFJhJhWNpUULZ8JA==
+	t=1796387854;
+	b=afOXFM9hvO1YB08eoGNeRZz6yB112e/KNwsO8gZ/qooFlSevX4VzGVml884OxTqrdRV+
+	 Z7NmAV8l2jnFbA5TmcjsNez2u4SJyeNQNo7tLYdifhjl2Sgbsc+p7uHbHq6Z/eMSZYYaI
+	 ugaFKw1qUZsiayZjrX03LvhZ1gcCxCZ3jDvFAmMjPoQAPQ6tZQtUR4sFjqknNFZQgmyzH
+	 fWrLZUGSIe+f54YRYS72Nmg3DkDwMZe66Oxp5kcAJvHYJs073Yyaf1rI04tJA0P0WvRAC
+	 y/hsyIdqDfviQe6AodXrFMTgU+Dn5DDymwIwvlfGYMMdzRdob1SX+gOjj0uJSaclXzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387854;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YexHBHsDblN55lmUHmba/TntpIYuTlyDVlvY0vROuNw=;
-	b=bCtXXWExw73nZncbgtSeklkSZIDATnkNusGwwm59rbvELDriQit2+4rPQTDdh29Zna5O
-	 7mYZDvaw5KszLqdscU9et+FDGu2mWJsjv/d6CMJmHjcVzs01a61FLOkolqKqYu+6gfod9
-	 SIOf3grQdgZuY1AdxTltUNZkxWAoAgkIw7Xyo43BQYygW9N2IaS8NNX9Kf41/u9HKT3SB
-	 MLpgAw6+BFYSyM78Fbejnx1tj+gADfBIarEk3j5Hse8PNQr6bqWhiIv+NLJ2/bivzFJXN
-	 HfX4jb1a1/QXSKasB/Bk8YRXZDi2T2ONXS0Ac7ann68RDwKFZuq6JMmk04Xx3u3TJrg==
+	bh=WM1XsaZCVpRnszbruGCR2cawDIP2ckTg8crO+ReG8GQ=;
+	b=YwHWfRPMarG4kUDvz6xyV5wusMD7pRcyfGIFFZgwH2HkfQmK67csY8Tzq6hXiZxPnuI6
+	 EFN5NmnG0PyGxs7YBDolhBLdXWIbv/YVijVDxfANrvRLlMahAIBEgXeftWtaSgH3quY0s
+	 gVCVA2qR5GlNek5LxwqnBJrS3KU5M7w4/1Nqt/jDmrAJYpYK6qz0vis/G30afAVOdt8Rp
+	 iwCWLN/HRODOTs4O17B4Fw4Th78VuoBPI1rxIAsrZq8HFcj1dG8SamDz17LgLP/I3d2x9
+	 +YV99rlF/pOI6Px1WgWThBlNeuM/cfLQYqnz3AxprW4Ko6xEK/5OPMpzNi+CP/T7gZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hznKYS1T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ8h6tUi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1445606A32C;
-	Fri,  4 Dec 2026 12:37:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDA6606A32C;
+	Fri,  4 Dec 2026 12:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hznKYS1T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45D471F000C2;
-	Fri,  4 Dec 2026 12:37:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ8h6tUi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE361F000C2;
+	Fri,  4 Dec 2026 12:37:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387851;
-	bh=YexHBHsDblN55lmUHmba/TntpIYuTlyDVlvY0vROuNw=;
+	s=korg; t=1796387854;
+	bh=WM1XsaZCVpRnszbruGCR2cawDIP2ckTg8crO+ReG8GQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hznKYS1TUvakUTgqetzzIygI7lgIVS037yt4JUWpVjfe8xmaPCPuZ5Z+4MsSUmCzL
-	 nfb/DU8NkJf6HVBoE65eDdadyhY6366mtdR/3K4Uaqhp7Yhn2HJY+r5ZZfXg/Kb6Ki
-	 GmLcsWYWhhMywNufrQsPrNmDiRz3O3JUZAs9F00E=
+	b=bQ8h6tUiBu+fu7szo3Rddf6EBDC0KTpGTetNrLqIUTER0k8ouJZbzKvXDcm0NWuXM
+	 Kq0OI8QV9qX1TXtq2LUszlmJq+ZXUO+Uci7x9M5461+SBL0eLKHn99zquQcsHauUH5
+	 36ubUAlzlIhK7SLT3Ux99al8qWwiDjW4kpHo5NRc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Margolin <mrgolin@amazon.com>,
-	Tom Sela <tomsela@amazon.com>,
-	Yonatan Nachum <ynachum@amazon.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0384/1059] RDMA/efa: Fix race between admin command timeout and completion
-Date: Fri,  4 Dec 2026 18:58:35 +0900
-Message-ID: <20261204100654.248620821@linuxfoundation.org>
+Subject: [PATCH 6.1 0385/1059] fs/ntfs3: do not mark frame pages uptodate on read error
+Date: Fri,  4 Dec 2026 18:58:36 +0900
+Message-ID: <20261204100654.274923255@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,124 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yonatan Nachum <ynachum@amazon.com>
+From: Weiming Shi <bestswngs@gmail.com>
 
-[ Upstream commit 466612f8a8020c6b3af6377c730775a4c630f12c ]
+[ Upstream commit 80218408836fa6fc91a9c26a9c014f81abf9e41f ]
 
-An admin command that times out can race with the interrupt handler
-processing its completion, in two ways.
+ni_read_frame() ends with a loop that marks every page of a compressed
+frame uptodate regardless of whether the read succeeded:
 
-The timeout path releases the completion context without synchronizing
-against the handler. A handler that has already seen the command as
-submitted then copies the CQE into the caller's response buffer after
-the waiter returned and that buffer went out of scope.
+	out:
+		for (i = 0; i < pages_per_frame; i++) {
+			pg = pages[i];
+			SetPageUptodate(pg);
+		}
 
-The waiter can also observe the command as completed before the CQE was
-copied, since the status is published first. It decodes its own
-uninitialized response buffer, returns success with garbage contents and
-leaks stack data to the caller. Both wait paths read the status without
-the CQ lock.
+Non-critical frame pages come from __filemap_get_folio(FGP_CREAT) and are
+not zeroed. On an error path that reaches out: before frame_mem is
+written, these pages keep uninitialized page-allocator contents but are
+still marked uptodate. A later read() is then served from the page cache
+and returns that stale kernel memory to user space.
 
-Add a timed-out state and publish it under the CQ lock in both wait
-paths before returning, so the handler, which only completes commands in
-submitted state, cannot act on an abandoned context. In the interrupt
-wait path test the return value of the wait instead of the status: the
-handler signals the completion after copying the CQE, so a successful
-wait implies a valid response. Read the status in the polling wait path
-inside the critical section that drains the CQ, which also lets a
-completion arriving on the last iteration be honored instead of reported
-as a timeout.
+For an unprivileged user mounting a crafted NTFS image this is a
+repeatable kernel memory disclosure.
 
-Fixes: 0420e542569b ("RDMA/efa: Implement functions that submit and complete admin commands")
-Reviewed-by: Michael Margolin <mrgolin@amazon.com>
-Reviewed-by: Tom Sela <tomsela@amazon.com>
-Signed-off-by: Yonatan Nachum <ynachum@amazon.com>
-Link: https://patch.msgid.link/20261012165113.576899-1-ynachum@amazon.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: Context lines differ from upstream (no EFA_CMD_ALLOCATED state, an older log format string, and int err declared at function scope), but the changed lines match upstream. ]
+Mark the pages uptodate only on success; on error leave them !uptodate so
+the read path re-reads them or reports the error.
+
+Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+Reported-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+[ sashal: Only the ni_read_frame() out: loop was changed; the unused-variable removal for pg was not carried over because this tree still uses pg elsewhere in the function. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/efa/efa_com.c | 28 ++++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ fs/ntfs3/frecord.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/infiniband/hw/efa/efa_com.c b/drivers/infiniband/hw/efa/efa_com.c
-index 00e339abc2c13..fab32b1da93fb 100644
---- a/drivers/infiniband/hw/efa/efa_com.c
-+++ b/drivers/infiniband/hw/efa/efa_com.c
-@@ -23,6 +23,7 @@
- enum efa_cmd_status {
- 	EFA_CMD_SUBMITTED,
- 	EFA_CMD_COMPLETED,
-+	EFA_CMD_TIMED_OUT,
- };
- 
- struct efa_comp_ctx {
-@@ -497,6 +498,7 @@ static int efa_com_comp_status_to_errno(u8 comp_status)
- static int efa_com_wait_and_process_admin_cq_polling(struct efa_comp_ctx *comp_ctx,
- 						     struct efa_com_admin_queue *aq)
- {
-+	bool comp_timeout = false;
- 	unsigned long timeout;
- 	unsigned long flags;
- 	int err;
-@@ -506,12 +508,19 @@ static int efa_com_wait_and_process_admin_cq_polling(struct efa_comp_ctx *comp_c
- 	while (1) {
- 		spin_lock_irqsave(&aq->cq.lock, flags);
- 		efa_com_handle_admin_completion(aq);
--		spin_unlock_irqrestore(&aq->cq.lock, flags);
--
--		if (comp_ctx->status != EFA_CMD_SUBMITTED)
-+		if (comp_ctx->status != EFA_CMD_SUBMITTED) {
-+			spin_unlock_irqrestore(&aq->cq.lock, flags);
- 			break;
+diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+index b8b5304be183e..4eab9dda3738e 100644
+--- a/fs/ntfs3/frecord.c
++++ b/fs/ntfs3/frecord.c
+@@ -2830,11 +2830,10 @@ int ni_read_frame(struct ntfs_inode *ni, u64 frame_vbo, struct page **pages,
+ out1:
+ 	vunmap(frame_mem);
+ out:
+-	for (i = 0; i < pages_per_frame; i++) {
+-		pg = pages[i];
+-		if (err)
+-			clear_highpage(pg);
+-		SetPageUptodate(pg);
++	if (!err) {
++		for (i = 0; i < pages_per_frame; i++) {
++			SetPageUptodate(pages[i]);
 +		}
+ 	}
  
- 		if (time_is_before_jiffies(timeout)) {
-+			comp_ctx->status = EFA_CMD_TIMED_OUT;
-+			comp_timeout = true;
-+		}
-+
-+		spin_unlock_irqrestore(&aq->cq.lock, flags);
-+
-+		if (comp_timeout) {
- 			ibdev_err_ratelimited(
- 				aq->efa_dev,
- 				"Wait for completion (polling) timeout\n");
-@@ -535,11 +544,12 @@ static int efa_com_wait_and_process_admin_cq_polling(struct efa_comp_ctx *comp_c
- static int efa_com_wait_and_process_admin_cq_interrupts(struct efa_comp_ctx *comp_ctx,
- 							struct efa_com_admin_queue *aq)
- {
--	unsigned long flags;
-+	unsigned long flags, remaining_jiffies;
-+	bool completed;
- 	int err;
- 
--	wait_for_completion_timeout(&comp_ctx->wait_event,
--				    usecs_to_jiffies(aq->completion_timeout));
-+	remaining_jiffies = wait_for_completion_timeout(
-+		&comp_ctx->wait_event, usecs_to_jiffies(aq->completion_timeout));
- 
- 	/*
- 	 * In case the command wasn't completed find out the root cause.
-@@ -547,14 +557,16 @@ static int efa_com_wait_and_process_admin_cq_interrupts(struct efa_comp_ctx *com
- 	 * 1) No completion (timeout reached)
- 	 * 2) There is completion but the device didn't get any msi-x interrupt.
- 	 */
--	if (comp_ctx->status == EFA_CMD_SUBMITTED) {
-+	if (remaining_jiffies == 0) {
- 		spin_lock_irqsave(&aq->cq.lock, flags);
- 		efa_com_handle_admin_completion(aq);
-+		completed = (comp_ctx->status == EFA_CMD_COMPLETED);
-+		comp_ctx->status = EFA_CMD_TIMED_OUT;
- 		spin_unlock_irqrestore(&aq->cq.lock, flags);
- 
- 		atomic64_inc(&aq->stats.no_completion);
- 
--		if (comp_ctx->status == EFA_CMD_COMPLETED)
-+		if (completed)
- 			ibdev_err_ratelimited(
- 				aq->efa_dev,
- 				"The device sent a completion but the driver didn't receive any MSI-X interrupt for admin cmd %s(%d) status %d (ctx: 0x%p, sq producer: %d, sq consumer: %d, cq consumer: %d)\n",
+ 	return err;
 -- 
 2.53.0
 
