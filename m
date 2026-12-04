@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386379;
-	b=YJVboePuaofENRfLq1E14/mcMPyeVe1spPwKFxGGe57FLHQWL5QfvAIUbUqD53t53C2h
-	 4p26tnWIXcYInuhe1jKZ/f5+IfAsIYFf59FTCi5Om7pKfAkLqEzPWInYK15H4HydTB0g3
-	 WhSz8Y4fhxFNTpTXJPtz1b67Tv+C6OOjok2+QVa2IOpVCHOLmi8ckwBNR/Gr4GQYFW9QW
-	 bS42XI/l4r3OMyxZ5unj/Idip5SIzGZGnGeJ2g1+5CZd9YDXf3NRwa8ygv0U6oeyoXxr5
-	 7AqjnbouHIKzqEuL7WK3eBUbgXrUK8xJMuM+HwexPdiJ9777h1wdDeCNRpQp2Elr0Pg==
+	t=1796386382;
+	b=zJQjMCfpDio8jGva4gDhZnit+DslKMzWPqdRzeZW7AsMO4rCgWSWhsaUT0bPb7Ge9ngf
+	 yc8sl4TfY9G2xLbK6sw5re1ZEKqHlCiMAM4U+fWr9i/vXYYX7M2BvYuOcpVs4V+9HA52O
+	 KPNuN+P2fP3WYxyq8sZrr7HOqfViLuADNLjTe4vns6Vg/ymRTAbMuTog+kxOoNzl8jOGJ
+	 t9DRGyS93ogp0y6KmELKSTS2xakq3PHAFu/4S7e7HoZ4TPr0lMkrUGd/eC/Of4cVeO0w2
+	 xp+0EvTJGjJqdl9ig6W83Dl5361zk3facNaWQF/2uNFfqz7D95rz51kk6Zdq36DviCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GDeh/jVnSUOM6lX8sQfN9hc/v+WwWRxDgCtekaI3Vd0=;
-	b=0PysyJj55YHuKQhLCAaNT8RvSeFPVXJDzW88+henUj+RgeTMkL1nEwQLec3u5jiQhOhU
-	 PQhKSO6W53vRJAbFjGt6REnqAoc45osj8du/dEp6WhNpcMlfEV9+fz0mhNGThoYgMiY80
-	 uL2YYw9rTolSyFHxWbIEFb2p9Mv9Bw14/s+MXBrCMJv0JKGDedryLkhpHOyu2A+psgkZG
-	 ArPQP/gVA+cLlBMpcktSl6KlMS2zgkNkunuoqBbOqJmkqUJdwCbrnqescgmz01UlRcH2Z
-	 OZvuwNAezcVJKQ9H9Kx4X9AtPIqG0BOjUvIzXMuOCt9m0BufnLy5Hcs4pKI9izKFmLg==
+	bh=V87nxbfMT5d4MJhEIXoZw9WuW/5LZbh9okJj27pKdq0=;
+	b=TQInN+3PpBlVybEr3DLn+heb7oqTuriyslQzup87dOLai8kksDgH2+1C4agBQ68pQbyP
+	 OqUZsUX4e0OTEC7q55YUQmS+gKr998wYhBogC3WvL0GvrAaOQTjoKQt/pSjQBxQJ1h2Mk
+	 G2fI5wr0fgxTxGt1IgzbqxXeOET9VN9WtofSoM4rOOt1pMC1fuECEe6Rv3fA1Opui4raV
+	 Bte7HlYe3uAIA75pK2GFDAZJjMgamoD1z29eKO3vwbDUs1jVSbgwsA5Lba0jCkRX9F6Jp
+	 eHUQxpMuUJpGFXQm38zFjyPMUxbcuIJbA73jU3d6bC4ccLnpEpyI9+BnFKi46ar6yVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TnaSK62D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vNBWv1jO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43936606A684;
-	Fri,  4 Dec 2026 12:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2FF7606A337;
+	Fri,  4 Dec 2026 12:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TnaSK62D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AA381F00933;
-	Fri,  4 Dec 2026 12:12:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vNBWv1jO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61B401F00935;
+	Fri,  4 Dec 2026 12:13:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386379;
-	bh=GDeh/jVnSUOM6lX8sQfN9hc/v+WwWRxDgCtekaI3Vd0=;
+	s=korg; t=1796386381;
+	bh=V87nxbfMT5d4MJhEIXoZw9WuW/5LZbh9okJj27pKdq0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TnaSK62DrKxi0dTxHS/e8PUK9LJ6Iht5iygiqR35phYiLADK79207xpm7IB4AKoZd
-	 gnF8fAmInB8EODmNYsLVm9QA2srv4nRGLHeEtCXd3Aq3y9j1rckePimFMh7K+t1xXg
-	 +0WP0mgSWMPS+tO1Pttcvzs9TGb6fHldrpxuoR5E=
+	b=vNBWv1jOfmskV+Fl3bnKcnWFPG79J5vRdTHqhB35lawXu6ZrNdlDC9BoL3CNK4vRg
+	 vQ80yI4BQy75gcauCVH8pXgmikD/o+sKtmgr5Wz7QJXy0oLe8QLNWhbs9icqjwfIzY
+	 LiYeGoKwCnUAA640kN4jpVt0FUCUgQDjztGLwSrI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Jun <zhujun2@cmss.chinamobile.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0935/1167] tools: gpio: Return success after monitoring requested events
-Date: Fri,  4 Dec 2026 19:06:02 +0900
-Message-ID: <20261204100726.546613632@linuxfoundation.org>
+Subject: [PATCH 6.6 0898/1167] net: bcm4908_enet: unmap RX buffers on stop with their mapped size
+Date: Fri,  4 Dec 2026 19:05:25 +0900
+Message-ID: <20261204100725.596461490@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,43 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Jun <zhujun2@cmss.chinamobile.com>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit 1eaf27d99938dd30ea7855174b65e37a2503a349 ]
+[ Upstream commit 1da02595e8d2647a04c2cdd4f668dee0b8ac1ae9 ]
 
-After reading the requested number of events, monitor_device() returns
-the positive byte count left in ret by read(). main() passes this value
-through as the exit status, so a successful invocation with -c reports
-failure.
+Since the switch to build_skb() the RX buffers are mapped with
+ENET_RX_BUF_DMA_SIZE and slot->len is no longer set for them, but
+bcm4908_enet_dma_uninit() still unmaps them with slot->len. Use the
+size they were mapped with.
 
-Clear ret when the event limit is reached, keeping read failures on their
-existing error paths.
+Found by reading the code.
 
-Fixes: 97f69747d8b1 ("tools/gpio: add the gpio-event-mon tool")
-Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261120062107.98391-1-zhujun2@cmss.chinamobile.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 3a1cc23a75ab ("net: broadcom: bcm4908_enet: use build_skb()")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-6-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/gpio/gpio-event-mon.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tools/gpio/gpio-event-mon.c b/tools/gpio/gpio-event-mon.c
-index 5dee2b98ab604..77807be4fc39b 100644
---- a/tools/gpio/gpio-event-mon.c
-+++ b/tools/gpio/gpio-event-mon.c
-@@ -124,8 +124,10 @@ int monitor_device(const char *device_name,
- 		fprintf(stdout, "\n");
- 
- 		i++;
--		if (i == loops)
-+		if (i == loops) {
-+			ret = 0;
- 			break;
-+		}
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index b98c2c59863c5..9dc944f6d69d1 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -334,7 +334,8 @@ static void bcm4908_enet_dma_uninit(struct bcm4908_enet *enet)
+ 		slot = &rx_ring->slots[i];
+ 		if (!slot->buf)
+ 			continue;
+-		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_FROM_DEVICE);
++		dma_unmap_single(dev, slot->dma_addr, ENET_RX_BUF_DMA_SIZE,
++				 DMA_FROM_DEVICE);
+ 		skb_free_frag(slot->buf);
+ 		slot->buf = NULL;
  	}
- 
- exit_line_close:
 -- 
 2.53.0
 
