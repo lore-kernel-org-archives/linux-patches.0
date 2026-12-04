@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386570;
-	b=OHwCD48qrPR4UFyT+v8C5Y+IQezmBh540d/21yZX8xj86Jnj/URv4mIjO4HSlAbi6yEN
-	 Pn2X9QnlLOZwzPJbYVdGOFH7GX7ek1YihhMJlMMI3h+TF2XJv0YG+0Rp37cNjlQ73r69g
-	 388pee8U/X/G2E36FWkTrSwC6IElwTCbq5lXBgd2a9rGs0ouyUhRKekoa+L3cCYP/NqtE
-	 Jt+A0l0v/gGuT4JdmgkOukHU5IkIaElbGffyvnDNdMjMFMvWUmcVslWWcsnGXqNt3KAS1
-	 ySLkcVbj+9R0PAxcGZBSTeKA80T8BY8rvEiM16oetH8bmgJ/6+qbkb7HQtu1A2wrYkg==
+	t=1796386572;
+	b=i94bRqSgEGwaD1WVFz/9DqjlAzR/FkXOURhQJbYtWyIt+0mdzEYQJBXTRtpPpdLIsnKA
+	 sFznX/GMt9WdA5aUD+ROJJOirCBDgEoMBZ1bBdMeQPiy5Ol7bLWifQ9bdtv8WDm2GKRLt
+	 HTsC6QWWFAwPIidxzfudC+tk7aAEpmCRJKXfFSH3kuEqDB8Tmfihtt0ImbomGmdQRxCt+
+	 uklL2J0ZalM/VRkNuSBO/FEs7q1D0rkaihXpg22lR49HrC7oyUVHphZbbqRJ4ka5yNxye
+	 6CNvxxMmHkjLUS8hGPZT1ipxkm2ko5RuLn10AJajbD0EYOQXfqElHfHkcBdBwuebTlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386572;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=54UlfyDnOmEY/NrOv2a81tPnGnFgeFgYSMYMEuP6EJE=;
-	b=NS5itiZVXQid76VL5sx2AnVK612EQQ1GO9lmtyQfXE/qD0bj5iF/yLCwImZ9ymJFGm2B
-	 ZUOfpEEkPrEA7dx7K74xLiMj4SYctE7bu4DwruyVd9FaL09LPbF65HsEApDWF1NnOorsg
-	 kyd547RpjKWjLfshmwozYFA88MJ+CKOCEyzlP9ax9K4tdijWDMO1pswcvILT0FGMCndGj
-	 CYlBDXJrpXcNzFf1N0KIpfcIIoqA4fm7Wlm0Ok1ZgCJituGo68wO/onhx1zxsWJtCwR6B
-	 nDFyB6Hsg6CCuSf47DNuhv0sO6wQxZpWoKDtzevxLdVwiURzGqj2cueBxIxrZgmOEVA==
+	bh=B8tmI5nyZGVAEvo0BayQzyfE8vrWwIDtO7AcS/uaa28=;
+	b=pIQ9aaYj3z/2KCMOHH0ratZljbNjFViuSD7tbMJGpowehskwk2vuEeUvehxAcoElrQUk
+	 m3DMakkLbGg+wwVWLLbpzjsWsoBsJ/bjjzC5MzGe1b3ro3W6NU7FH9/r1hqkKpLyzDaTf
+	 vak04cW4wu86dSAg8E9CmZdaERRD4UMp818+AKC8NyT/zBCk19QHm3o/RUvi1A2SYbg1G
+	 Nsh6eYLkYukMAgVHMGDlTcyLdV97fmsQrvXEO/UUHqIE3Uuk74CLxTQH1iMLEt3KS9191
+	 4ypFh1kjeUw4U4Audug+BnKzOVcZZUYmONCiUqeZWIIwa71X0mKrTEP/dOJ8jIirh4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LATzB3wY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sRIG9voc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37318606A322;
-	Fri,  4 Dec 2026 12:16:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9037D606A322;
+	Fri,  4 Dec 2026 12:16:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LATzB3wY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78F201F000C2;
-	Fri,  4 Dec 2026 12:16:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sRIG9voc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5E8B1F000C2;
+	Fri,  4 Dec 2026 12:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386569;
-	bh=54UlfyDnOmEY/NrOv2a81tPnGnFgeFgYSMYMEuP6EJE=;
+	s=korg; t=1796386572;
+	bh=B8tmI5nyZGVAEvo0BayQzyfE8vrWwIDtO7AcS/uaa28=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LATzB3wYkTannIPaegxXEHlXnoHUWrembpxvQ2mAhbwOMA0bUEvZObEI9WKWqfJth
-	 97kjk/ANMOoh8bKhUeDeKzFEb9xliLk6Prt+tJ8caO35UuWgUkRdaUmcZATGyoS2va
-	 rpphEBPxCHKjAJdzPqJUFvpZODbMOLObAZyHCvY0=
+	b=sRIG9vocyYbO6e9potNVeitdjU/1i3sh+XlLDny4nGOqsASaAPFbq2F/7QYvmty8/
+	 2bkxIqSnw1u1PE6s8wbLhRNJ73tKpTBUME/CTSeiQ3Bc1fgJz3GKnGyaKVCvtCULou
+	 yvtwlK4XMj/c/IpzktChlA+xdF/MPFTMs699i8ro=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xu Rao <raoxu@uniontech.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.6 1018/1167] Bluetooth: MGMT: Fix runtime config status opcode
-Date: Fri,  4 Dec 2026 19:07:25 +0900
-Message-ID: <20261204100728.724747622@linuxfoundation.org>
+	Sumit Gupta <sumitg@nvidia.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 6.6 1019/1167] cpufreq: CPPC: Set CPPC Enable register in cpu_init()
+Date: Fri,  4 Dec 2026 19:07:26 +0900
+Message-ID: <20261204100728.751000790@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,40 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xu Rao <raoxu@uniontech.com>
+From: Sumit Gupta <sumitg@nvidia.com>
 
-commit 4728474344793dd67956e03a2cb244b71383ef7c upstream.
+commit 7cca01c39cc89f6ef39079484d26b6d99287a610 upstream.
 
-The Set Default Runtime Configuration command uses opcode 0x004e,
-but set_def_runtime_config() reports its invalid-parameter status with
-the Set Default System Configuration opcode, 0x004c.
+As per ACPI 6.x s8.4.6.1.4 (CPPC Enable Register):
 
-A management client that matches Command Status events to its pending
-request by opcode therefore cannot associate the response with the
-request it sent. Runtime configuration parameters are not implemented,
-so the command still returns MGMT_STATUS_INVALID_PARAMS.
+  "If supported by the platform, OSPM writes a one to this register
+   to enable CPPC on this processor. If not implemented, OSPM assumes
+   the platform always has CPPC enabled."
 
-Use MGMT_OP_SET_DEF_RUNTIME_CONFIG for the status event so the response
-identifies the command that was actually handled.
+The driver never writes this register. CPPC therefore stays disabled
+on platforms such as NVIDIA GB10 that wait for OSPM to enable it.
 
-Fixes: aececa645dc7 ("Bluetooth: mgmt: Add commands for runtime configuration")
-Signed-off-by: Xu Rao <raoxu@uniontech.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Call cppc_set_enable() in cppc_cpufreq_cpu_init(). Fail init if
+enabling CPPC fails. If init fails after CPPC is enabled, disable it
+again. The register is optional, so -EOPNOTSUPP is not an error.
+
+Fixes: 5477fb3bd1e8 ("ACPI / CPPC: Add a CPUFreq driver for use with CPPC")
+Cc: All applicable <stable@vger.kernel.org> # ab482f1bac6b "ACPI: CPPC: Refactor register value get and set ABIs"
+Signed-off-by: Sumit Gupta <sumitg@nvidia.com>
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+[ rjw: Subject tweak ]
+Link: https://patch.msgid.link/20261110101246.3665797-1-sumitg@nvidia.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bluetooth/mgmt_config.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/cpufreq/cppc_cpufreq.c |   14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
---- a/net/bluetooth/mgmt_config.c
-+++ b/net/bluetooth/mgmt_config.c
-@@ -349,6 +349,6 @@ int set_def_runtime_config(struct sock *
- {
- 	bt_dev_dbg(hdev, "sock %p", sk);
+--- a/drivers/cpufreq/cppc_cpufreq.c
++++ b/drivers/cpufreq/cppc_cpufreq.c
+@@ -675,7 +675,17 @@ static int cppc_cpufreq_cpu_init(struct
+ 		pr_debug("Unsupported CPU co-ord type: %d\n",
+ 			 policy->shared_type);
+ 		ret = -EFAULT;
+-		goto out;
++		goto out_put;
++	}
++
++	/*
++	 * Enable CPPC. The Enable register is optional - some platforms
++	 * may not support it.
++	 */
++	ret = cppc_set_enable(cpu, true);
++	if (ret && ret != -EOPNOTSUPP) {
++		pr_err("Failed to enable CPPC for CPU%u (%d)\n", cpu, ret);
++		goto out_put;
+ 	}
  
--	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_DEF_SYSTEM_CONFIG,
-+	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_DEF_RUNTIME_CONFIG,
- 			       MGMT_STATUS_INVALID_PARAMS);
+ 	policy->fast_switch_possible = cppc_allow_fast_switch();
+@@ -703,6 +713,8 @@ static int cppc_cpufreq_cpu_init(struct
+ 	return 0;
+ 
+ out:
++	cppc_set_enable(cpu, false);
++out_put:
+ 	cppc_cpufreq_put_cpu_data(policy);
+ 	return ret;
  }
 
 
