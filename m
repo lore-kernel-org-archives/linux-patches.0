@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382581;
-	b=N95cLl+QC8fvoun7nf29Ogzl+jP61JrXHBw6kS3Texwihej/zkNyMmmMY9HQMVF+VjIq
-	 4fVRNDmNLRfnUpKwVE2jO1KTdhNBJxTv2mbIK9xm4zpQZthP59CW7JFiuvqqcmqvA26PE
-	 p+mWO0KKIdeOJQsTcjpAqB34TX29c2gBG0FdkAzlCcpvo2pn/p9pMJC18C7wkoIWHx8pq
-	 MPnoo7HHFTE0h0ifQcwA8Lq+4ziwseXP6cUACUN73UiwRHdMTAE6LQ4fxIqEDnepFojH1
-	 AjyWa90DhcfcLlJ+qg7UAJSSaAj7xvgH538468xRpmiOxnV8U96xEXb+si4+VR3M2Wg==
+	t=1796382583;
+	b=tFTp35U/2ho+/2adcHo+UwSiV25RX82zF4Dti8ozkbGGsO9etCdr8c2UbPThK9QFaZtC
+	 uHeT8+MiM+aG02La59LVqWwhkngoW5cWqfG/GWefqnjzS3UfMZCkw/VEtIuu5pXsnBxHl
+	 QH/JUI4W7BzNvxgmD/tQi+4vcmh6jhgsszBBMISIgGq5IpTkVfOMb4dxmwXFXdc25wCfb
+	 +blZDcrVtVkLr2zSC0+RJquM1x7zqYUmFxbcq+h9k+MraWEsBBiM9uGBSqSMndZEgU94I
+	 yV4SLkPnhgNXl1fvqulQLHsm3O2c7CfBgi97PD5EIf4y+pzdH+9dihHVWLnUBCd8TLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zfil/ipYETqKmtXhx3Y6RMMkbUkQw/QYiRfeWgrTvr4=;
-	b=kqUwnsjHp+u5VHOXXxXF2vqhJx2+Gh7Dsf+Zqj+3ojNAJk8pqpyzclo44m+VmBOoA5/6
-	 JW0GSUTUtPrlPrc3PK4v34xAvSv2rHeQ7y7zlVMnjpoiOQM9oYo50Ew0ywfBHBr4miHUS
-	 6Tw7reyKNwf/qcxHQ6EgjDfpKqAs6u2smuM/Wr5jdE1Au/JSA1KP97XcqTs5I58XcSP5r
-	 yex3FB5Wy5lXvpiugKxs3QhakK3bU5DfB3xcIb2EKBTHRWy0sTIwk++YXfmZyVkKIA08b
-	 V+SBSQ0UFWUT6ZCgikwURtV0e15zFlZOMew8DDMs+6vyMv2fJ0shmOnqYTP8VUQDc4g==
+	bh=fc5OehYdPL0zu3JOv1T4VsAelaVS4Tsu7s9Ckcp9YyI=;
+	b=joXYgk46CBHNvoMQUTkisgIP7ZaKWces9esnvjv8DI+Z3pB6rYCqCNTOrYMFLXj4Rue0
+	 pP2VJGZB/UCj8UhRx4DF7AHv+ZRj5BbvyjnU1J8WsINZO32yEBmt6gZ7/z5rWmSFTiykp
+	 x/+DUsV4EDzevVvNMpsMv4TTXl5MpF5MbUnn8Lo3aHyceIea3SBgCj8XsXprLSYPWRj2f
+	 nX+ATNFkibVmK/AP4g5ezKzFUgkYl02WnFnax/2dsLpXi+REEuKmINkvvYmcjeGA0Q+Sa
+	 oI+1+X79T9ok67JcVLb0XUlfI3yesk1yzkrLca1DuFWoVG0ytg+unOHJAVZI0Hsd7Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TkG7vWPC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OkoY3+8J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84430606A32C;
-	Fri,  4 Dec 2026 11:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DF8606A322;
+	Fri,  4 Dec 2026 11:09:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TkG7vWPC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B264D1F000CE;
-	Fri,  4 Dec 2026 11:09:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OkoY3+8J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027EC1F000C2;
+	Fri,  4 Dec 2026 11:09:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382581;
-	bh=Zfil/ipYETqKmtXhx3Y6RMMkbUkQw/QYiRfeWgrTvr4=;
+	s=korg; t=1796382583;
+	bh=fc5OehYdPL0zu3JOv1T4VsAelaVS4Tsu7s9Ckcp9YyI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TkG7vWPCK+7lFXedJwQmUwHavwq+MCZgN/20bTw7Xvn1kh27vK7vSddsElVjZzFCG
-	 htRg4DhlQD9RCjggfz2DuDSbfeKXTUePRRG/4pKNV4WUEmIFyt5Vawa9b5/Hwzkduh
-	 FuGwIaSdaVqh0RNiWYvJhWDC79ZTn4abVfxAfYio=
+	b=OkoY3+8JE59ryNBbUERUHjQd63WCLce3uSPAU484C04d3v9nsh4S5jTGlF2LG87Fm
+	 VcQDmy52BBVG2V3qEn3xFdeX44r87SbCbtiyCihM6nq8ldKt9TvJVlIr4I0q/dYAi3
+	 ULY3BlS8SBJP3zjh8mdn7PiqPk1LLJL25Re52UKk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Jiale Yao <yaojiale02@163.com>,
-	Heiko Carstens <hca@linux.ibm.com>
-Subject: [PATCH 6.18 515/703] s390/dcssblk: Initialize device semaphore before sysfs registration
-Date: Fri,  4 Dec 2026 19:06:54 +0900
-Message-ID: <20261204100641.497232890@linuxfoundation.org>
+	"Milan P. Gandhi" <mgandhi@redhat.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.18 516/703] scsi: mpi3mr: Validate reply frame size bounds
+Date: Fri,  4 Dec 2026 19:06:55 +0900
+Message-ID: <20261204100641.522665400@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,47 +67,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Milan P. Gandhi <mgandhi@redhat.com>
 
-commit 64ee7f863655e67f26947420516daba4e232675d upstream.
+commit e550f2b2b4aab4c5f12db89d04d8978ce4ed7b4e upstream.
 
-device_create_file() makes the add and remove attributes writable before
-the device list semaphore is initialized. A sysfs write racing module
-initialization can therefore acquire an uninitialized rwsem.
+Firmware provides reply_frame_size in dwords, which the driver multiplies
+by 4 to compute facts.reply_sz (u16). If the reported size exceeds U16_MAX
+/ 4, the multiplication overflows u16 before assignment, causing
+under-allocated DMA reply buffers.
 
-Initialize the semaphore before registering the root device and its
-attributes.
+Furthermore, several paths assume a minimal reply frame size:
 
-[hca@linux.ibm.com: Use DECLARE_RWSEM() instead of moving init_rwsem()]
+ - logdata_entry_sz calculations underflow or hit zero when reply_sz <= 20
+   bytes, leading to zero-size allocations and divide-by-zero crashes.
 
+ - Unsolicited status descriptors and fixed replies (such as struct
+   mpi3_iounit_control_reply, 64 bytes) require at least 16 dwords.
+
+Validate reply_frame_size in mpi3mr_issue_iocfacts() to ensure it is within
+[16, U16_MAX / 4] dwords before processing facts data.
+
+Fixes: 824a156633df ("scsi: mpi3mr: Base driver code")
 Cc: stable@vger.kernel.org
-Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Milan P. Gandhi <mgandhi@redhat.com>
+Link: https://patch.msgid.link/20261105122401.266559-1-mgandhi@redhat.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/s390/block/dcssblk.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/scsi/mpi3mr/mpi3mr.h    |    1 +
+ drivers/scsi/mpi3mr/mpi3mr_fw.c |   18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
 
---- a/drivers/s390/block/dcssblk.c
-+++ b/drivers/s390/block/dcssblk.c
-@@ -102,7 +102,7 @@ static DEVICE_ATTR(remove, S_IWUSR, NULL
- static struct device *dcssblk_root_dev;
+--- a/drivers/scsi/mpi3mr/mpi3mr.h
++++ b/drivers/scsi/mpi3mr/mpi3mr.h
+@@ -83,6 +83,7 @@ extern atomic64_t event_counter;
+ #define MPI3MR_ADMIN_REPLY_Q_SIZE	(8 * MPI3MR_PAGE_SIZE_4K)
+ #define MPI3MR_ADMIN_REQ_FRAME_SZ	128
+ #define MPI3MR_ADMIN_REPLY_FRAME_SZ	16
++#define MPI3MR_MIN_REPLY_FRAME_SZ_DWORDS	16	/* 64 bytes */
  
- static LIST_HEAD(dcssblk_devices);
--static struct rw_semaphore dcssblk_devices_sem;
-+static DECLARE_RWSEM(dcssblk_devices_sem);
- 
- /*
-  * release function for segment device.
-@@ -1030,7 +1030,6 @@ dcssblk_init(void)
- 	if (rc < 0)
- 		goto out_root;
- 	dcssblk_major = rc;
--	init_rwsem(&dcssblk_devices_sem);
- 
- 	dcssblk_check_params();
- 	return 0;
+ /* Operational queue management definitions */
+ #define MPI3MR_OP_REQ_Q_QD		512
+--- a/drivers/scsi/mpi3mr/mpi3mr_fw.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+@@ -3032,6 +3032,7 @@ static int mpi3mr_issue_iocfacts(struct
+ 	struct mpi3_ioc_facts_data *facts_data)
+ {
+ 	struct mpi3_ioc_facts_request iocfacts_req;
++	u16 reply_frame_size;
+ 	void *data = NULL;
+ 	dma_addr_t data_dma;
+ 	u32 data_len = sizeof(*facts_data);
+@@ -3089,6 +3090,23 @@ static int mpi3mr_issue_iocfacts(struct
+ 		goto out_unlock;
+ 	}
+ 	memcpy(facts_data, (u8 *)data, data_len);
++
++	reply_frame_size = le16_to_cpu(facts_data->reply_frame_size);
++	/*
++	 * Validate reply_frame_size:
++	 * - Must be at least 16 dwords (64 bytes) to accommodate fixed reply
++	 *   structures and avoid underflow/divide-by-zero in logdata sizing.
++	 * - Must not exceed U16_MAX / 4 to prevent integer overflow.
++	 */
++	if (reply_frame_size < MPI3MR_MIN_REPLY_FRAME_SZ_DWORDS ||
++	    reply_frame_size > (U16_MAX / 4)) {
++		ioc_err(mrioc, "Invalid reply_frame_size %u (must be %u..%u dwords)\n",
++			reply_frame_size, MPI3MR_MIN_REPLY_FRAME_SZ_DWORDS,
++			(unsigned int)(U16_MAX / 4));
++		retval = -EINVAL;
++		goto out_unlock;
++	}
++
+ 	mpi3mr_process_factsdata(mrioc, facts_data);
+ out_unlock:
+ 	mrioc->init_cmds.state = MPI3MR_CMD_NOTUSED;
 
 
