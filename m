@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382163;
-	b=008fQn2r0N4uJfeLPPuWl2oDZi8NNVkWYjovggxjH8k3dJM+EIDZHfDASHOkPhGb9Sfe
-	 n2IxRwSiOHBPMbz9de+yO6nQH02sgs3DWgi0+6Smsd77UOWU7SyG2yrkqkQHBe7HJfLGe
-	 jSD9UWJzi8ZwDAgtezGS+iC5dQMR3gnp8WHqULSJZKc3zwbBIxS8aYtarTE2c1R+ESVqw
-	 BrrujM1jiG3qEfpWWva2NVPrq0tCjh55qLb0la93eqDN4OWayYpR8Wr5PPjKI/3clQDL9
-	 uUKYILCbxejGGbd+US2Ry1tMIZRUaDn9FIO8e1ZFBYQKDXNGdxyWgNA1UW3t5v6Py5g==
+	t=1796382166;
+	b=DPABgDU+n1iiFQebemsZ7o5QfWoK0M9ETb7o5XPDJxpUJpl8Odpvcspefnd1Yy+8dzjy
+	 ENfhY0RWGRFVF+eMLK7gRffcLiCS4nXZZE//UWelxDsf9M0iGCEaSWFGxwpAuJjqkSMex
+	 MMqB9/Emp3ctqFeLXoEuHihDr9F28hJw4FXwmneRQ6fMxCvU2Ju3UV2s+5lUYi1LedJ6R
+	 hRdfHduv/cVcLB+zsMjMlRjh4xvff2hQ9xnQ8ERE94mDlzUNrUi+oI4ZcjNvfg8ccrVX8
+	 ZuIoOzJiJqNMSIo9Qnk/SbP4QbMmLLfVc/oPWltd+rQPaU18joQL9YcR9COoNf3Ddrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382166;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+smypuktVjjoUVLoDivfNfJNdXroOCj3Ughd7yLimWI=;
-	b=L2OdygsdYX7TGdOy+rT0ZYbiCgOks7pb37i91olayVLyi5+882nKlH3EInHXzcOxZsCQ
-	 wjZXKHMImzFnHY8zXDhn/EDnLtCzAb7v69R1CjIBY2fJ7brxAh5PV8v3UqrZ9v7qqZVVp
-	 DkOvhnSrqxltR7Lq/na4CRGxxOF9JaVOlGx1DljObPMXxti7zQI6xCCzZ7ndoWdczbZKY
-	 xCDlYLwEuyrdtECfWkMDh9fwgyVuNox7toBIPTq2SjRU3S2FvjyFYWHePFp0aaCeSDYnU
-	 RNVqRcLQzRpHIKLOyvXIgXpbDJcyBl7CFBkvDb+WwGY+P6rrOPsfvz4r3SRct/LatqQ==
+	bh=evBy9JHfLUNyytRW1tLBgO7Qo0UfhycQLqYfzATX9I4=;
+	b=2bf3oh8CrUtiCWpYAGeqbU/0LnHYaTtkzg5g50JmZ61VreAYhL2n7Sd+wrsswJSzsUN0
+	 9E3ll8wFpRHI0VJOzhps0h8qsf4U16Ix0c/B/X9KRG9ZWrG+oj9jYCGde+XvwRdnHtcgn
+	 FT5IWu4bNsNxQ2I2uqAcnqfKdQfOjDQ3Q67VAkUU3l73+B4e9D1rqLxVup9hxGKnws7q3
+	 5jc/Jfymq1Dfmkls+su1MbniD0W1W2cqy+EOPtHzcBj6tu472O5rXH7fOSUiTvjjaclZv
+	 t3cy1EiSa81ksdQh16Ji3avXHGagjYmvlICR95Dy89cnBNxeDC5TXhrXcgUQdxowung==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fZjhkv8M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=slxa1732;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB5A606A322;
-	Fri,  4 Dec 2026 11:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAF0606A322;
+	Fri,  4 Dec 2026 11:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fZjhkv8M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C61C1F000C2;
-	Fri,  4 Dec 2026 11:02:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=slxa1732
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5491F000C2;
+	Fri,  4 Dec 2026 11:02:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382163;
-	bh=+smypuktVjjoUVLoDivfNfJNdXroOCj3Ughd7yLimWI=;
+	s=korg; t=1796382165;
+	bh=evBy9JHfLUNyytRW1tLBgO7Qo0UfhycQLqYfzATX9I4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fZjhkv8Mj7eHavp7r7mJZoOskrXH05px8F8o1gyBx/tFJPwxB1evzaOAuzCcuBAYP
-	 cLzbKctEmaJrvhu7d9PmjgJhNYaC3uxIj+9S0lt+6IS/7S84bMH3kqEqVfNLHhcAsa
-	 IItm3zBTkhjrhj6kE6tQJhI9cmyXmIYr2dle1sl0=
+	b=slxa1732pHe2GGdq8QETzuIDaWBD2ZN0XqerH0v66pWlpYjFXr8uMoqF57iuxncG3
+	 wyOmRA5tWJD7CyICd1FbQ0pUPBBiSd8a+fcJsm5B0/zqzB2jLtwbZPxleD78pxgurc
+	 RlR2SFo2AzYoJX36zYYPq9rh3V90h2ORr2zO4YWs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zizhi Wo <wozizhi@huawei.com>,
-	Yu Kuai <yukuai@fygo.io>,
-	Christoph Hellwig <hch@lst.de>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 336/703] block: fix BLKSECDISCARD zero-length range causing page cache invalidation
-Date: Fri,  4 Dec 2026 19:03:55 +0900
-Message-ID: <20261204100636.722064260@linuxfoundation.org>
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Ruben Wauters <rubenru09@aol.com>
+Subject: [PATCH 6.18 337/703] drm/gud: avoid divide error in gud_stats_debugfs
+Date: Fri,  4 Dec 2026 19:03:56 +0900
+Message-ID: <20261204100636.748833732@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,70 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zizhi Wo <wozizhi@huawei.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-[ Upstream commit aea1c2ec03b399434ff1bafbb2f0d5076f74ce03 ]
+commit 431c2dffd2b7c1240a6e579f0c74104cd2e17329 upstream.
 
-Commit 697ba0b6ec4a ("block: fix integer overflow in BLKSECDISCARD") fixed
-the start+len overflow via check_add_overflow() but did not handle the
-start=0, len=0 case. There, start + len = 0, so end = 0 passes all checks,
-and truncate_bdev_range()->truncate_inode_pages_range() is then called with
-lend=UINT64_MAX, whitch is the "truncate to the end of file" sentinel, so
-the entire page cache is invalidated.
+gud_stats_debugfs() computes the compression ratio by dividing the
+accumulated uncompressed length by stats_actual_length. That counter is
+zero until the first framebuffer flush has completed, so reading the
+stats debugfs file on a display which negotiates LZ4 compression raises
+a divide error before any frame has been sent. The wrap-around reset in
+gud_flush_rect() also clears the counter for a moment, which a
+concurrent read can observe.
 
-Fix this by replacing the validation with blk_validate_byte_range(), which
-already rejects a zero-length range and is what BLKDISCARD uses. This also
-switches the alignment check from a hardcoded 512 to
-bdev_logical_block_size().
+Copy the counter into a local variable and skip the ratio computation
+when it is zero.
 
-Fixes: 0bd1ed4860d0 ("block: pass inclusive 'lend' parameter to truncate_inode_pages_range")
-Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
-Reviewed-by: Yu Kuai <yukuai@fygo.io>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Link: https://patch.msgid.link/20261102080420.3774409-1-wozizhi@huaweicloud.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 40e1a70b4aed ("drm: Add GUD USB Display driver")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Acked-by: Ruben Wauters <rubenru09@aol.com>
+Link: https://patch.msgid.link/20261029073311.14556-1-25031212351@stu.xidian.edu.cn
+Signed-off-by: Ruben Wauters <rubenru09@aol.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- block/ioctl.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/gud/gud_drv.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/block/ioctl.c b/block/ioctl.c
-index 73ba266948f3c..8d043b5cd22e1 100644
---- a/block/ioctl.c
-+++ b/block/ioctl.c
-@@ -183,8 +183,7 @@ static int blk_ioctl_discard(struct block_device *bdev, blk_mode_t mode,
- static int blk_ioctl_secure_erase(struct block_device *bdev, blk_mode_t mode,
- 		void __user *argp)
- {
--	uint64_t start, len, end;
--	uint64_t range[2];
-+	uint64_t range[2], start, len;
- 	int err;
+--- a/drivers/gpu/drm/gud/gud_drv.c
++++ b/drivers/gpu/drm/gud/gud_drv.c
+@@ -329,10 +329,17 @@ static int gud_stats_debugfs(struct seq_
+ 	seq_puts(m, "\n");
  
- 	if (!(mode & BLK_OPEN_WRITE))
-@@ -196,15 +195,13 @@ static int blk_ioctl_secure_erase(struct block_device *bdev, blk_mode_t mode,
+ 	if (gdrm->compression) {
++		u64 actual_length = gdrm->stats_actual_length;
+ 		u64 remainder;
+-		u64 ratio = div64_u64_rem(gdrm->stats_length, gdrm->stats_actual_length,
+-					  &remainder);
+-		u64 ratio_frac = div64_u64(remainder * 10, gdrm->stats_actual_length);
++		u64 ratio, ratio_frac;
++
++		if (!actual_length) {
++			seq_puts(m, "Compression ratio: n/a\n");
++			return 0;
++		}
++
++		ratio = div64_u64_rem(gdrm->stats_length, actual_length, &remainder);
++		ratio_frac = div64_u64(remainder * 10, actual_length);
  
- 	start = range[0];
- 	len = range[1];
--	if ((start & 511) || (len & 511))
--		return -EINVAL;
--	if (check_add_overflow(start, len, &end) ||
--	    end > bdev_nr_bytes(bdev))
--		return -EINVAL;
-+	err = blk_validate_byte_range(bdev, start, len);
-+	if (err)
-+		return err;
- 
- 	inode_lock(bdev->bd_mapping->host);
- 	filemap_invalidate_lock(bdev->bd_mapping);
--	err = truncate_bdev_range(bdev, mode, start, end - 1);
-+	err = truncate_bdev_range(bdev, mode, start, start + len - 1);
- 	if (!err)
- 		err = blkdev_issue_secure_erase(bdev, start >> 9, len >> 9,
- 						GFP_KERNEL);
--- 
-2.53.0
-
+ 		seq_printf(m, "Compression ratio: %llu.%llu\n", ratio, ratio_frac);
+ 	}
 
 
