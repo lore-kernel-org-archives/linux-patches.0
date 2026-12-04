@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381977;
-	b=ksd8xaiuMjp2aKB69DHC9TRegMzhslbzo4Al6TLqsvpqzbdBTnYkLi+Qzr/XFvxmtKfU
-	 wHQsGV9oPbCryUGTCabDE/B1TDyK84s3ywQFqV9WffzKVLZu9l27LsTUR3elqPnewvbdH
-	 pNWjDtptgZmaAtz62uVMLFLJkJTtac6sKlQHnJRTEiGAaoL/ENQ+qUx7zHGYXtkg0p2ke
-	 9K2CV0ho0i9Mz9vz4L6/eXsh9MKgBmeGxqBY4G06/HUnRjTvZTOPlGmMpAiEI6rWpfEcP
-	 W2TLlzw9X/KpnfcT9KV3ycv+tgTxdzXdmJa3dsGGFiy4dpInoQlKjX0C/uhP9+OkYCQ==
+	t=1796381979;
+	b=H6ahAzzrusaH7n6nRIhG4+ZxdyTCRKk20CjiG0mZtCzI8GJyRgwdthE9q1Ei6OaQIIEp
+	 9QAmjDGEyuGLIX2os+jLpgKHAjViZOE1lU78VOU0GmxzX+sfWrC4QMMD0cELOFwTOnlBP
+	 4cM4yUZQJZhQk44dh6v4xLmdrG2bb61aYoSRNZzMsGioK5Rcag5c44Rhiagn3YDeH/WCd
+	 wRA9wfmWxvYymeRl7441F8CiXu0G6nT8ylvoYc69onUJfbr2sBAVRAcoMTrmxMhM+oGJP
+	 lA17A+T6uHoAxQN2GHWi+EUPfI2qzcBKF/TWFW0Vq8DlIRz/vNXApUVc+XFuVE0ePUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381979;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vilrZ6PvhlrKnuG8ciiTNFKdRDgluJYPPGYCZfkx284=;
-	b=H2JUF+6q6TjwnjOE9+XHBHefNyrmcfrKZMlKXPWTIbbJ9YdkgH4tMT52gqYYOC9euGoN
-	 SZ4GKR7ROkdXfxUDmFM5wJRT8B+IrtJBkxJB+iBkpvKT4Z7NCgZrE9+LYmffSNP5yZ6nd
-	 iuIVtzuawdalvthJKOglhpgcggGyf4tLZJ2jDv7tylLw/8A9QQ6AaQPTe/oOXOOHzZDDr
-	 nHnJ9jIc6Mq2SrA1rxrs+zsIkk6N2MYpl2XPTSSOOgKDS2XlK2AAOpvQyvZK6h5YRQBMf
-	 gW14U+WDOMxT9lzz2bx7p+5XIrog3Y0rlzQNXUrq/k13yFEfzdeXcOW82KzOJN+Oplw==
+	bh=Pkgch/3eE4GpuYHT1VSWFNf5d5+RytqsovEHMvYhvmg=;
+	b=m1NL/2ujLbPsLiLwTUVhaPImul90i4KET3EHO2AaFCSVyokOqJrKPuTU5i+HwF/YVCLA
+	 phxPtvQwV9KPbkxmhrvU6hiN021BQR4BQDOfNVd6vBfdUmZ+9yxOSfUNDycs0MjAbG3kd
+	 ZbP15f7rgKHOpgiJ9ZaT40U2tIblpVyaWqUYP3e/EZHa7HpMBU6Oli1KyEaGVPUANJst7
+	 UNSOUqa+qJQFOSOLlZtWQKQCqZIDYZn/mCarnMLpQS3D6BpYAyxQ7FDjGIrJUQCP3tmLq
+	 EHdGfobImVHcMqLgBL1GwJ6hg64TbaixtD+0xsDNOiGix7mdTSFAHS8EQx2kz+R/ohQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hQjWaY29;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Psfvx38o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9C1606A322;
-	Fri,  4 Dec 2026 10:59:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C61606A322;
+	Fri,  4 Dec 2026 10:59:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hQjWaY29
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04C01F000CE;
-	Fri,  4 Dec 2026 10:59:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Psfvx38o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3132D1F000C2;
+	Fri,  4 Dec 2026 10:59:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381977;
-	bh=vilrZ6PvhlrKnuG8ciiTNFKdRDgluJYPPGYCZfkx284=;
+	s=korg; t=1796381979;
+	bh=Pkgch/3eE4GpuYHT1VSWFNf5d5+RytqsovEHMvYhvmg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hQjWaY2973IYEDtsVTGa8eBrU2btk03GCgsmn2qCBX4u782IF1kyG3DNmhNHu2139
-	 DBNUNmTU0CKe9YMfWtn6WpOJtoIKPBAc1DxH4VxfHGRV+ys6+HfU2/P0EC3bhEhFFn
-	 zWgjNnF4OsaNA3KSkBGPAjJ4AH6zb+KXOWt+AUkY=
+	b=Psfvx38oP4L13Mbp+wrgSfcmBagDcEwUTWEop6ZfLWCiZSkC01lMr2OBK4szg2JUE
+	 VABmmEDvvSVvZ0rnav5EHoP+fZAmQ1quNmiObRbrmYC7VC8MEsUfFyOuyEiG6zZLXF
+	 3wMeCE6QkHQHOasJpifsZq1u8SBLe7VbcBpUsF+g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 255/703] btrfs: zstd: fix UAF due to race between putting workspace and reclaim
-Date: Fri,  4 Dec 2026 19:02:34 +0900
-Message-ID: <20261204100634.577899412@linuxfoundation.org>
+Subject: [PATCH 6.18 256/703] ASoC: SOF: control: reject out-of-range enum values
+Date: Fri,  4 Dec 2026 19:02:35 +0900
+Message-ID: <20261204100634.605110107@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,75 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit 2d8b3d9b210a388129e41757372d70c66ae20a5b ]
+[ Upstream commit 3092b9e481fedc413bf7acda9edc04b0bd8cb28a ]
 
-When we put a workspace with a level matching the requested level, we add
-it back to the lru list of the workspace manager and set the timer to
-run the reclaim function (zstd_reclaim_timer_fn()). If that workspace than
-gets used by some other task, obtained with zstd_find_workspace(), for
-some compression level lower than the workspace's level, we set the
-workspace's req_level field to the requested level (done in
-zstd_find_workspace()) and leave it in the lru list without updating the
-last_used field of the workspace. Once the last_used field ages past the
-ZSTD_BTRFS_RECLAIM_JIFFIES value, when zstd_put_workspace() is called it
-skips the lru update branch because the workspace's req_level does not
-match its level, and then it sets its req_level to 0 before releasing
-the workspace manager's lock - and after that and before
-zstd_put_workspace() does:
+snd_sof_enum_put() passes the item indexes from user space to the IPC
+enum_put() op unchecked, and the IPC3 and IPC4 ops store them as they
+are and send them to the DSP. With the IPC4 sof-hda-generic-2ch.tplg on
+a Tiger Lake laptop, "Dmic0 Capture TDFB angle set enum" has 13 items
+but accepts 13 and 0xffffffff, and reads them back. The ALSA mixer-test
+selftest reports this as a write_invalid failure.
 
-  if (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL))
-       cond_wake_up(&zwsm->wait);
+Reject indexes past the last item, as snd_soc_put_enum_double() does.
 
-the reclaim function, zstd_reclaim_timer_fn(), can run, see the workspace
-in the lru list and see that it has a req_level of 0 and an expired
-last_used time, and therefore call zstd_free_workspace() to free the
-workspace, right before the task that is putting the workspace executes
-the code above to read its level.
-
-Fix this by reading the workspace's level before unlocking the workspace
-manager in zstd_put_workspace().
-
-Link: https://sashiko.dev/#/bug/linux-92b08485-a86c-4bb5-9138-fa80c84389f0
-Fixes: 3f93aef535c8 ("btrfs: add zstd compression level support")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: c3078f539704 ("ASoC: SOF: Add Sound Open Firmware KControl support")
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Link: https://patch.msgid.link/20261118103129.113970-1-kapoorarnav43@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zstd.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ sound/soc/sof/control.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
-index ced6406425f9d..aaaa1f6657a9c 100644
---- a/fs/btrfs/zstd.c
-+++ b/fs/btrfs/zstd.c
-@@ -340,6 +340,7 @@ void zstd_put_workspace(struct btrfs_fs_info *fs_info, struct list_head *ws)
- {
- 	struct zstd_workspace_manager *zwsm = fs_info->compr_wsm[BTRFS_COMPRESS_ZSTD];
- 	struct workspace *workspace = list_to_workspace(ws);
-+	bool wakeup;
+diff --git a/sound/soc/sof/control.c b/sound/soc/sof/control.c
+index a3fd1d523c094..29a22af5fabc7 100644
+--- a/sound/soc/sof/control.c
++++ b/sound/soc/sof/control.c
+@@ -120,6 +120,11 @@ int snd_sof_enum_put(struct snd_kcontrol *kcontrol,
+ 	struct snd_soc_component *scomp = scontrol->scomp;
+ 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
+ 	const struct sof_ipc_tplg_ops *tplg_ops = sof_ipc_get_ops(sdev, tplg);
++	unsigned int i;
++
++	for (i = 0; i < scontrol->num_channels; i++)
++		if (ucontrol->value.enumerated.item[i] >= se->items)
++			return -EINVAL;
  
- 	ASSERT(zwsm);
- 	spin_lock_bh(&zwsm->lock);
-@@ -363,9 +364,14 @@ void zstd_put_workspace(struct btrfs_fs_info *fs_info, struct list_head *ws)
- 	list_add(&workspace->list, &zwsm->idle_ws[workspace->level]);
- 	workspace->req_level = 0;
- 
-+	/*
-+	 * Check if we should wakeup before releasing the lock because after
-+	 * that the reclaim function can run and free the workspace.
-+	 */
-+	wakeup = (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL));
- 	spin_unlock_bh(&zwsm->lock);
- 
--	if (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL))
-+	if (wakeup)
- 		cond_wake_up(&zwsm->wait);
- }
- 
+ 	if (tplg_ops && tplg_ops->control && tplg_ops->control->enum_put)
+ 		return tplg_ops->control->enum_put(scontrol, ucontrol);
 -- 
 2.53.0
 
