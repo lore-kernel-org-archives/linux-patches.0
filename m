@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383256;
-	b=TG9VWY8X2ml0+rmzfhHg0RqFe0UWDjK8+aAUqQ4Sr6zu6has8FVHra+/g55jIGHi/qV/
-	 SBEfzQRIweXpimAUT2LqUDhX+au5/Q9/CeK+8oek9gSdlv660RWR3Z9BYcACtAqLo9jJi
-	 LG6BySNBniMe6ROIxY33CQ1bV4UCHaruFWRCCj3M/KTur51ieWuWdWQqX/cX1/+MfWB1W
-	 HQS1Lm/9ScAfvesS3TjbTrFAeD9B5TUw1YHxoi6C6+52ANOfxCselNbML3Y81CN0xS1V4
-	 MyDQUR1NoqZdNPPCoZTX8Qv13TG/RoU9ev+sjMRGToNhscEKeRQqs1OSyjkV7DuVNCg==
+	t=1796383259;
+	b=QXzuggB3tYTa9qCxAgPCZGQVIRLk4qSpspef/G8Bkf/YuieckF/9rCigh6FZeJ+Zs5Jv
+	 agI09OUZEi5msbeGTRIjb48sWL9+UDVi10VfCKR6oQ40XyxgjGl4RRw3umeMMqPoeDwrQ
+	 pkGnY3DA6lq+pl7P12XobGO+X27bpZgV68OwxrnQt8vOEXxun85RFZZp7mziycfLdS5hK
+	 HEbuoCXJ/4oI63IZju+mRzPoBowEr5N5dUqMaCTQdPdgLjM0lTh02XmqFOedFbZ7Hq/8G
+	 is6MZrbb/MGl8lV4a4I6zJRt8Z6TssZ+v0M1EZgS99zN8nns/ILsGuyAJvimDvK1jYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YDKoYGbkXdixZiD04SJDN5ysijZJBoW7qIOWyy9js/c=;
-	b=DjLuRAqMarm5ovySgwn9tQcQaeEMf3UW+nCMCQZ+8UuyU6T47NHoMnfKO5fp6CjrsM8f
-	 Y+5QYWC3L6+S33JKHMHN55lkRnQX77n4p9No9ibY+WOFFyvyX+iLDkL+I25hxWDpnLmsn
-	 cQEXaJZ9T1IVskkJ802oio6K2an1I8220LB8qlmecvkfvsXcbQSXy2ANNIiXt1JRu6Q8w
-	 VNY0pzHSmm5rc+5fJnhxRzmJR+t+7YVCfdVv013D9QFgayNJbYCG3gs63Dww9LvNHkkbz
-	 Q/jEjM5gT0C4i/IHWPe343IpBsR6JP9fWYgCnWZWn/srsfcw7VtcZd3aPZ0HTjyUg1A==
+	bh=iJWTjw6PbC0UorJMXu6vyOwwa72vUVmFtgeAVrojIWc=;
+	b=3U279LZVCxBv89bulTSQ69XmiHQW5pk+L+kWQy6YXcCEa7RH32jVLP27JV9BJ8tyozxD
+	 Cki5wwfJvI8gA0cTuIBtDx0m8CIZeLWPIaqdfDA7/UDzeneLBRNdaCdSUjlyuSwhKh/AM
+	 GxHtGG4aABg36SqiI7oYZWKX9Xm7z9VL/gjHRoqL89USj2TaryKGmQtTVaH3xKJGAPWmW
+	 LTw++vl3GM5DQ/yViGP+ULOjCuTRVNBb5GFJIbIjKaGIbFD/XI+wDRlTcdzTFqyMQQuSy
+	 I1V5J17fNjiXrCTHfzkVts3SW3gTJzoHQJsKfXrRVbu8loJ34EEP76DsxxqQ+WZXtFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AxH2GB3H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Q6GY/6hJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524E3606A333;
-	Fri,  4 Dec 2026 11:20:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0744606A32F;
+	Fri,  4 Dec 2026 11:20:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AxH2GB3H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4CB61F000CE;
-	Fri,  4 Dec 2026 11:20:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q6GY/6hJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCC91F00931;
+	Fri,  4 Dec 2026 11:20:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383256;
-	bh=YDKoYGbkXdixZiD04SJDN5ysijZJBoW7qIOWyy9js/c=;
+	s=korg; t=1796383258;
+	bh=iJWTjw6PbC0UorJMXu6vyOwwa72vUVmFtgeAVrojIWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AxH2GB3H0NcS7RjZrbJJueP5V5aWPdqnw/1g1NJEBkf9U0ciW8d2zLSWlVh8p0vdE
-	 XX76pTKZIGde4ud0Akq+HiIjvoPDzM//SX7xDz/M3gF9IWG6Ad5gt+qVr3bsv/RQ9o
-	 MFeRZjelhXYK05z2dfDTBzLkfaQ/S/B6Q4UJUQ4c=
+	b=Q6GY/6hJ5Np/jvEW2DNd0FC/DCps1zNxPxuKy4viTtAAD9o46XT8/JoFwt4/Ilnka
+	 USN5FOhKqo0iatxPz74WUXQgfFwxXk1Nxlr3ieYSHmPaDPxsOCGozP2pIEjBBQhCrK
+	 hL8rc3mC/XfLU/L50V9xm/0cVtFtg1iHSUvWoKQM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Oleg Keri <okerixx@gmail.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 132/555] ipvs: honor the overload state and do not enter it forever
-Date: Fri,  4 Dec 2026 19:02:55 +0900
-Message-ID: <20261204100612.798662481@linuxfoundation.org>
+Subject: [PATCH 6.12 150/555] soundwire: qcom: disable the interrupt before gating the clock
+Date: Fri,  4 Dec 2026 19:03:13 +0900
+Message-ID: <20261204100613.985859537@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,233 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Julian Anastasov <ja@ssi.bg>
+From: Oleg Keri <okerixx@gmail.com>
 
-[ Upstream commit 567ca80d77baf4c9ab635865375956084c8bb52a ]
+[ Upstream commit 6c067677192f054bbfa815caf04f536bb8dcdee2 ]
 
-Sashiko warns that we may enter the dest overload state forever
-if setting the u_threshold to 1 races with the ip_vs_unbind_dest()
-call for the last connection for dest. The problem is that we
-prefer ip_vs_unbind_dest() to avoid using locks while reading the
-threshold.
+swrm_runtime_suspend() gates hclk straight after the ClockStopNow
+broadcast, while the interrupt thread that completed it is still
+clearing the status and CLK_STOP_FINISHED is about to fire. Both touch
+registers with the clock going away; on x1e80100 and glymur hclk is the
+SoundWire clock itself. The next clock-stop exit then fails at random
+(bus clash, parity errors, AUTO_ENUM_FAILED) and one side of the
+speakers stays detached until reboot.
 
-To avoid the race, add a smp_mb() in __ip_vs_dest_update_overload()
-that is paired with the atomic_fetch_dec() in ip_vs_unbind_dest()
-which allows to re-read the totalconns and to leave the overload
-state if we are below l_threshold_val.
+Disable the interrupt before gating the clock and enable it again once
+the clock is back.
 
-Also, remove the overload parameter from ip_vs_dest_update_overload()
-because we just need to know the current state while deciding
-which threshold ranges to use. This ip_vs_dest_is_overloaded() check
-can be in __ip_vs_dest_update_overload() instead.
-
-To avoid ip_vs_bind_dest() to enter lock just to initialize
-u_threshold_val to INT_MAX, do it in ip_vs_new_dest().
-
-The LBLC and LBLCR schedulers do not honor the global overload state
-for cached dests, so add a ip_vs_dest_is_overloaded() check for
-the situations where we may fallback from overloaded dest (LBLC and
-LBLCR) or when we hit a cached dest (LBLC).
-
-Also, move the ip_vs_dest_set_min() call in LBLCR after the
-ip_vs_dest_set_erase() call that removes the most-loaded
-server because due to races we may work with dest that is
-in process of removing, i.e. ip_vs_dest_set_min() and
-ip_vs_dest_set_max() may return same dest.
-
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261019150249.1879516-2-pablo%40netfilter.org
-Fixes: 3ba20137287f ("ipvs: fix more races around the overload flag")
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
+Signed-off-by: Oleg Keri <okerixx@gmail.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261009082639.22662-1-okerixx@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/ip_vs.h              |  2 +-
- net/netfilter/ipvs/ip_vs_conn.c  |  4 ++--
- net/netfilter/ipvs/ip_vs_ctl.c   | 30 ++++++++++++++++++------------
- net/netfilter/ipvs/ip_vs_lblc.c  |  8 +++++---
- net/netfilter/ipvs/ip_vs_lblcr.c | 13 +++++++------
- 5 files changed, 33 insertions(+), 24 deletions(-)
+ drivers/soundwire/qcom.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/net/ip_vs.h b/include/net/ip_vs.h
-index d212b3ae0f4ea..7053d16b3632c 100644
---- a/include/net/ip_vs.h
-+++ b/include/net/ip_vs.h
-@@ -1583,7 +1583,7 @@ static inline void ip_vs_dest_put_and_free(struct ip_vs_dest *dest)
- 		kfree(dest);
- }
- 
--void ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload);
-+void ip_vs_dest_update_overload(struct ip_vs_dest *dest);
- 
- /* Check if dest is in overloaded state */
- static inline bool ip_vs_dest_is_overloaded(const struct ip_vs_dest *dest)
-diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index 1ece384aec792..f88c99a1ca5b7 100644
---- a/net/netfilter/ipvs/ip_vs_conn.c
-+++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -634,7 +634,7 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
- 			atomic_inc(&dest->activeconns);
- 		tc = atomic_inc_return(&dest->totalconns);
- 		if (tc >= READ_ONCE(dest->u_threshold_val))
--			ip_vs_dest_update_overload(dest, true);
-+			ip_vs_dest_update_overload(dest);
- 	} else {
- 		/* It is a persistent connection/template, so increase
- 		   the persistent connection counter */
-@@ -727,7 +727,7 @@ static inline void ip_vs_unbind_dest(struct ip_vs_conn *cp)
- 			atomic_dec(&dest->activeconns);
- 		tc = atomic_fetch_dec(&dest->totalconns);
- 		if (tc <= READ_ONCE(dest->l_threshold_val))
--			ip_vs_dest_update_overload(dest, false);
-+			ip_vs_dest_update_overload(dest);
- 	} else {
- 		/* It is a persistent connection/template, so decrease
- 		   the persistent connection counter */
-diff --git a/net/netfilter/ipvs/ip_vs_ctl.c b/net/netfilter/ipvs/ip_vs_ctl.c
-index b46b1c850b23e..a74778706aaaa 100644
---- a/net/netfilter/ipvs/ip_vs_ctl.c
-+++ b/net/netfilter/ipvs/ip_vs_ctl.c
-@@ -960,12 +960,12 @@ void ip_vs_stats_free(struct ip_vs_stats *stats)
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index db7c8fb04f117..4704df8e6b70f 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1667,6 +1667,7 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
  	}
- }
  
--/* Update overload flag based on number of dest conns and lower/upper
-+/* Update overload state based on number of dest conns and lower/upper
-  * connection thresholds:
-- * - conns reach u_threshold and exceed it: set the flag
-- * - conns go below l_threshold (or 75% of u_threshold): clear the flag
-+ * - conns reach u_threshold and exceed it: set the overload state
-+ * - conns go below l_threshold (or 75% of u_threshold): clear the state
-  */
--static void __ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload)
-+static void __ip_vs_dest_update_overload(struct ip_vs_dest *dest)
- {
- 	int conns;
- 	u32 l, u;
-@@ -976,10 +976,18 @@ static void __ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload)
- 		/* Low threshold defaults to 75% of upper threshold */
- 		l = READ_ONCE(dest->l_threshold) ? : (u - (u >> 2));
- 		conns = atomic_read(&dest->totalconns);
--		if (conns >= (overload ? l : u)) {
-+		if (conns >= (ip_vs_dest_is_overloaded(dest) ? l : u)) {
- 			WRITE_ONCE(dest->u_threshold_val, INT_MAX);
- 			WRITE_ONCE(dest->l_threshold_val, l);
--			return;
-+			/* Commit thresholds before repeating the check,
-+			 * it is paired with atomic_fetch_dec() in
-+			 * ip_vs_unbind_dest() to avoid entering the
-+			 * overload state forever.
-+			 */
-+			smp_mb();
-+			conns = atomic_read(&dest->totalconns);
-+			if (conns >= l)
-+				return;
+ 	clk_prepare_enable(ctrl->hclk);
++	enable_irq(ctrl->irq);
+ 
+ 	if (ctrl->clock_stop_not_supported) {
+ 		reinit_completion(&ctrl->enumeration);
+@@ -1750,6 +1751,7 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
  		}
  	}
  
-@@ -987,10 +995,10 @@ static void __ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload)
- 	WRITE_ONCE(dest->l_threshold_val, 0);
- }
++	disable_irq(ctrl->irq);
+ 	clk_disable_unprepare(ctrl->hclk);
  
--void ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload)
-+void ip_vs_dest_update_overload(struct ip_vs_dest *dest)
- {
- 	spin_lock_bh(&dest->dst_lock);
--	__ip_vs_dest_update_overload(dest, overload);
-+	__ip_vs_dest_update_overload(dest);
- 	spin_unlock_bh(&dest->dst_lock);
- }
- 
-@@ -1062,13 +1070,10 @@ __ip_vs_update_dest(struct ip_vs_service *svc, struct ip_vs_dest *dest,
- 
- 	if (READ_ONCE(dest->u_threshold) != udest->u_threshold ||
- 	    READ_ONCE(dest->l_threshold) != udest->l_threshold) {
--		bool overload;
--
- 		spin_lock_bh(&dest->dst_lock);
- 		WRITE_ONCE(dest->u_threshold, udest->u_threshold);
- 		WRITE_ONCE(dest->l_threshold, udest->l_threshold);
--		overload = ip_vs_dest_is_overloaded(dest);
--		__ip_vs_dest_update_overload(dest, overload);
-+		__ip_vs_dest_update_overload(dest);
- 		spin_unlock_bh(&dest->dst_lock);
- 	}
- 
-@@ -1133,6 +1138,7 @@ ip_vs_new_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
- 	if (ret < 0)
- 		goto err_stats;
- 
-+	dest->u_threshold_val = INT_MAX;
- 	dest->af = udest->af;
- 	dest->protocol = svc->protocol;
- 	dest->vaddr = svc->addr;
-diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
-index 5ee1f2f00cce8..1726ffdc1d5f0 100644
---- a/net/netfilter/ipvs/ip_vs_lblc.c
-+++ b/net/netfilter/ipvs/ip_vs_lblc.c
-@@ -467,10 +467,11 @@ is_overloaded(struct ip_vs_dest *dest, struct ip_vs_service *svc)
- 		struct ip_vs_dest *d;
- 
- 		list_for_each_entry_rcu(d, &svc->destinations, n_list) {
--			if (atomic_read(&d->activeconns)*2
--			    < atomic_read(&d->weight)) {
-+			if (ip_vs_dest_is_overloaded(d))
-+				continue;
-+			if (atomic_read(&d->activeconns) * 2 <
-+			    atomic_read(&d->weight))
- 				return 1;
--			}
- 		}
- 	}
- 	return 0;
-@@ -507,6 +508,7 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
- 
- 		dest = en->dest;
- 		if ((dest->cflags & IP_VS_DEST_CF_AVAILABLE) &&
-+		    !ip_vs_dest_is_overloaded(dest) &&
- 		    atomic_read(&dest->weight) > 0 && !is_overloaded(dest, svc))
- 			goto out;
- 	}
-diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
-index 81539aab73121..23fbbcabf4e95 100644
---- a/net/netfilter/ipvs/ip_vs_lblcr.c
-+++ b/net/netfilter/ipvs/ip_vs_lblcr.c
-@@ -630,10 +630,11 @@ is_overloaded(struct ip_vs_dest *dest, struct ip_vs_service *svc)
- 		struct ip_vs_dest *d;
- 
- 		list_for_each_entry_rcu(d, &svc->destinations, n_list) {
--			if (atomic_read(&d->activeconns)*2
--			    < atomic_read(&d->weight)) {
-+			if (ip_vs_dest_is_overloaded(d))
-+				continue;
-+			if (atomic_read(&d->activeconns) * 2 <
-+			    atomic_read(&d->weight))
- 				return 1;
--			}
- 		}
- 	}
- 	return 0;
-@@ -658,9 +659,6 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
- 	if (en) {
- 		en->lastuse = jiffies;
- 
--		/* Get the least loaded destination */
--		dest = ip_vs_dest_set_min(&en->set);
--
- 		/* More than one destination + enough time passed by, cleanup */
- 		if (atomic_read(&en->set.size) > 1 &&
- 		    time_after(jiffies, en->set.lastmod +
-@@ -676,6 +674,9 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
- 			spin_unlock_bh(&svc->sched_lock);
- 		}
- 
-+		/* Get the least loaded destination */
-+		dest = ip_vs_dest_set_min(&en->set);
-+
- 		/* If the destination is not overloaded, use it */
- 		if (dest && !is_overloaded(dest, svc))
- 			goto out;
+ 	usleep_range(300, 305);
 -- 
 2.53.0
 
