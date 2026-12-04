@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380788;
-	b=sw9C9deW6kzclQQd1AOVLLpAfoe8vKp5xenTs8YtcP7/Bji/nSkf99B7/+frGAZvqQdi
-	 s6Jr4OOHdc+dQJcqGpRDlsq+gDf2MkqkYGbjwHhMGw+YJllNbRvfVfi6tDFBRY6SlDT5R
-	 BV1yzkEo/b43hZpCcnJ9UXrtoENJst6+elSPo5eilzaJ6jg/lSD72DEw1jjL17UQys4Dr
-	 tGbln/fJmfs+pAkh+d6kfnEGBH8YI430UBxGifqtBg60vbkqRViZimhQIBZwpDUOYvO41
-	 WVbDU41PpcEfHahQpJyGNcOYzde1/j8jnS1VhhV542UwSdWsbChSvzys941JcJnPmug==
+	t=1796380790;
+	b=bRGtY6jWEqnutN35jWVplSmV9lHxP+oZOQi4GnVwa8iFMZhGUW1iVDu1AxD9ghQiwWS4
+	 dbN3WrCoKkxoCls3UWeAkEoKiD/+offdxkPlSkysGB5YLE9KmHowr0DfrgJsCClosec47
+	 AcuEX17/OPyxTf8zDz1wRHN+WdhXw09jRi37C7JACrJK6u8HUCx1wH+/a2zs3DaeP8FXy
+	 qXGtY08VLIb+NzfG/VP1a5wTVWvmhKFouE9TtWwfImEoBEduRt8MFelcHTz08K8YXvC/t
+	 +5vZQj+vFRzqLWfkjWdBPIiGig6lvcdFq0S23PyYG04grFNZppinIRpRap2UZlQnEzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380790;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ywqaPRvhQ4m/Wa4R9qOWe4JVg7qnDWP+gWUSFOiSoCo=;
-	b=eIU2iGGvJqgHl9HYfW62AVkCVfhuPxvgM7/0Pzg1wTLA3JRRLOn+skBpAVOaMtNudjdH
-	 M9EV9GfG+3TYzCx+3oZW1aWdxZk2QpH2psS52CYpcfexQtwOSpUHmAf16SNxOSTyIPcEF
-	 WnRm0hd/+trzGz+TOLmO26fzwnMQAImnltgVcQF3Uc4Tc9G1HVDlutbbA0iVfvG3S8fE4
-	 A1POeoIH31eU9xwXyos/ymaGV8ZzFZqu9Z+nsYwlCwKA4A852mdEaLqs1chXq3zahGp3k
-	 ZNO3VmY0uFvvuTMXobMwpr4NcDN2aTvPaxAyjPW0QEOduZBZ2Xs4vpq1iAcR57KrL2Q==
+	bh=NP2IoiQI1nlXMcKKumi+rjnVVkx5D558KpxSF+RW1u4=;
+	b=PCzXXAlDG0ylLeb/+jbv/7aTzuX2zGjMEucCilyCo+GLknS9nk0V/DfDu8gMExNqlaa8
+	 enKiZ9EdXT/d7QbbFyY2mXz4MJD1tGmhNsENUgVOGC3AHTqDfwErjat9h6FcBxN9kPQjd
+	 v9TNB7S1xdIcPe99SHqdX7V2nLw4o4gySZg4BUH6GavB7UYCbhopWNPecymd7ecxjrUhs
+	 gih4Ucqk1JmOVq7kxpem++lfEoI+MNAUJtUowUGpXvBl1XhgMgc3bLgBWQAEVvjwdso6X
+	 Xp1bzuTe9/8MNc02nBa/Yo9mpLLQJji555NGfXAZnb2tEUUe4cD26Mk0eQYXFIQ64ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pORy3ZBO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Khy8k8IS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17912606A322;
-	Fri,  4 Dec 2026 10:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5526F606A322;
+	Fri,  4 Dec 2026 10:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pORy3ZBO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 811371F000CE;
-	Fri,  4 Dec 2026 10:39:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Khy8k8IS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5BAE1F000CE;
+	Fri,  4 Dec 2026 10:39:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380787;
-	bh=ywqaPRvhQ4m/Wa4R9qOWe4JVg7qnDWP+gWUSFOiSoCo=;
+	s=korg; t=1796380790;
+	bh=NP2IoiQI1nlXMcKKumi+rjnVVkx5D558KpxSF+RW1u4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pORy3ZBO6T/n5YvNCqbvCs7S1/ALB8HcO418IiQVCCMM9kceGnm1rwfn+G9xSMF3y
-	 VOZUBrqGx8ayWVU/Gygkq4nzthF8O0rhtK120eFGo1JMZoUQBNqBtF1KGE9M9MN9jd
-	 V8CBgEyLTTHFBbqy1JkmazVXyiBgoRmEPwX6y738=
+	b=Khy8k8ISwVwpD0vWtq+WPvjxgbOtCY/LF5KthvWc/a74a8xA7e8dHSOHU/bpO2vKb
+	 7lW/0msqq/xmwZza+DbqWa1qCexALHWsYb01CFaf3vYaROcM691H3u1jV/HB5JDl7Y
+	 kuU9qlzyHy2ZbDWY1XScf3/lLLjqf1dIytfBPuYU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>,
-	Zack Rusin <zack.rusin@broadcom.com>
-Subject: [PATCH 7.3 424/742] drm/vmwgfx: close TOCTOU on guest_memory_bo in surface reference ioctl
-Date: Fri,  4 Dec 2026 19:04:48 +0900
-Message-ID: <20261204100646.365982333@linuxfoundation.org>
+	Qiang Han <qiangh@amd.com>,
+	Philip Yang <Philip.Yang@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 398/742] drm/amdkfd: wait for the queue quiesce in concurrent SVM evictions
+Date: Fri,  4 Dec 2026 19:04:22 +0900
+Message-ID: <20261204100645.667753403@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,85 +69,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: Qiang Han <qiangh@amd.com>
 
-commit 30131b82b062180183a09a97183a944fadab72ee upstream.
+commit 8c417209754a9d2cd8dc1e78c0dfadefd0ad0e82 upstream.
 
-vmw_gb_surface_reference_internal() checks srf->res.guest_memory_bo
-for NULL and reads its vma_node offset and base.size outside the
-cmdbuf_mutex scope that protects the backup pointer.
+With XNACK off, svm_range_evict() leaves the GPU page tables in place
+and relies on the process's queues being stopped before the MMU
+notifier returns.
 
-A concurrent backup switch, e.g. from SVGA_3D_CMD_BIND_GB_SURFACE
-via vmw_resource_unreserve(), drops its reference to the old buffer
-and installs a new one under cmdbuf_mutex. The unlocked check in
-the surface reference ioctl can see a transient NULL. The reads
-after the unlock can return another buffer's offset and size; a
-further switch can drop that buffer's last reference and free it
-while the ioctl reads from it.
+Only the first eviction (evicted_ranges == 1) calls
+kgd2kfd_quiesce_mm(). The quiesce preempts every GPU the process has
+opened and takes milliseconds. Any other range invalidated in the
+meantime sees evicted_ranges > 1 and returns at once. The core mm then
+frees, migrates or reuses the page while the queues still run, and an
+in-flight SDMA or blit copy accesses it through the old GPU PTE. The
+result is silent corruption of the copy, or of whatever process now
+owns the page.
 
-Move the NULL check inside the mutex, and read buffer_map_handle
-and buffer_size while still holding it.
+Hold a new svms->evict_lock across the first evictor's quiesce, so that
+concurrent evictions return only after the queues have stopped. This is
+the scheme amdgpu_amdkfd_evict_userptr() uses with
+process_info->notifier_lock. evict_lock nests inside prange->lock and
+is taken nowhere else. Under it, the quiesce path takes the dqm lock,
+which is already used in MMU notifiers (memalloc_noreclaim).
 
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
+One way to reach this: a pageable hipMemcpy() larger than 1 MiB. ROCclr
+pins the buffer with hsa_amd_memory_lock(), libhsakmt registers it as
+a KFD SVM range, and host memory pressure (reclaim, compaction,
+allocator purge) invalidates the range.
+
+Fixes: 8a7c184a16d7 ("drm/amdkfd: svm range eviction and restore")
+Signed-off-by: Qiang Han <qiangh@amd.com>
+Signed-off-by: Philip Yang <Philip.Yang@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit d443bd2512c04a5d34c4473ce9ce2f2a6f7bf8f5)
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/20260808233347.209DD1F000E9@smtp.kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20261007212051.2574235-3-qwe.aldo@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_surface.c |   18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h |    2 +
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c  |   35 ++++++++++++++++++++++------------
+ 2 files changed, 25 insertions(+), 12 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-@@ -1718,23 +1718,32 @@ vmw_gb_surface_reference_internal(struct
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -906,6 +906,8 @@ struct svm_range_list {
+ 	struct list_head		deferred_range_list;
+ 	struct list_head                criu_svm_metadata_list;
+ 	spinlock_t			deferred_list_lock;
++	/* serializes XNACK-off evictions with the queue quiesce */
++	struct mutex			evict_lock;
+ 	atomic_t			evicted_ranges;
+ 	atomic_t			drain_pagefaults;
+ 	struct delayed_work		restore_work;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -2113,21 +2113,30 @@ svm_range_evict(struct svm_range *prange
+ 		if (prange->start <= last && prange->last >= start)
+ 			atomic_inc(&prange->invalid);
  
- 	user_srf = container_of(base, struct vmw_user_surface, prime.base);
- 	srf = &user_srf->srf;
-+	metadata = &srf->metadata;
-+
-+	mutex_lock(&dev_priv->cmdbuf_mutex);
-+
- 	if (!srf->res.guest_memory_bo) {
-+		mutex_unlock(&dev_priv->cmdbuf_mutex);
- 		DRM_ERROR("Shared GB surface is missing a backup buffer.\n");
- 		ret = -EINVAL;
- 		goto out_bad_resource;
++		/* The MMU notifier must not return before the GPU has stopped
++		 * accessing the invalidated pages. Only the first eviction stops
++		 * the queues, which takes milliseconds (HWS preemption on every
++		 * GPU of the process). Serialize all evictions of this process so
++		 * that a concurrent invalidation of another range waits until
++		 * that quiesce has completed instead of returning while queues
++		 * still run on stale PTEs.
++		 */
++		mutex_lock(&svms->evict_lock);
+ 		evicted_ranges = atomic_inc_return(&svms->evicted_ranges);
+-		if (evicted_ranges != 1)
+-			return r;
++		if (evicted_ranges == 1) {
++			pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
++				 prange->svms, prange->start, prange->last);
+ 
+-		pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
+-			 prange->svms, prange->start, prange->last);
+-
+-		/* First eviction, stop the queues */
+-		r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
+-		if (r)
+-			pr_debug("failed to quiesce KFD\n");
++			/* First eviction, stop the queues */
++			r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
++			if (r)
++				pr_debug("failed to quiesce KFD\n");
+ 
+-		pr_debug("schedule to restore svm %p ranges\n", svms);
+-		queue_delayed_work(system_freezable_wq, &svms->restore_work,
+-			msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
++			pr_debug("schedule to restore svm %p ranges\n", svms);
++			queue_delayed_work(system_freezable_wq, &svms->restore_work,
++					   msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
++		}
++		mutex_unlock(&svms->evict_lock);
+ 	} else {
+ 		unsigned long s, l;
+ 		uint32_t trigger;
+@@ -3398,6 +3407,7 @@ void svm_range_list_fini(struct kfd_proc
+ 		svm_range_free(prange, true);
  	}
--	metadata = &srf->metadata;
  
--	mutex_lock(&dev_priv->cmdbuf_mutex); /* Protect res->backup */
- 	ret = drm_gem_handle_create(file_priv, &srf->res.guest_memory_bo->tbo.base,
- 				    &backup_handle);
--	mutex_unlock(&dev_priv->cmdbuf_mutex);
- 	if (ret != 0) {
-+		mutex_unlock(&dev_priv->cmdbuf_mutex);
- 		drm_err(dev, "Wasn't able to create a backing handle for surface sid = %u.\n",
- 			req->sid);
- 		goto out_bad_resource;
- 	}
++	mutex_destroy(&p->svms.evict_lock);
+ 	mutex_destroy(&p->svms.lock);
  
-+	rep->crep.buffer_map_handle =
-+		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
-+	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
-+
-+	mutex_unlock(&dev_priv->cmdbuf_mutex);
-+
- 	rep->creq.base.svga3d_flags = SVGA3D_FLAGS_LOWER_32(metadata->flags);
- 	rep->creq.base.format = metadata->format;
- 	rep->creq.base.mip_levels = metadata->mip_levels[0];
-@@ -1747,9 +1756,6 @@ vmw_gb_surface_reference_internal(struct
- 	rep->crep.handle = user_srf->prime.base.handle;
- 	rep->crep.backup_size = srf->res.guest_memory_size;
- 	rep->crep.buffer_handle = backup_handle;
--	rep->crep.buffer_map_handle =
--		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
--	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
+ 	pr_debug("process pid %d svms 0x%p done\n",
+@@ -3411,6 +3421,7 @@ int svm_range_list_init(struct kfd_proce
  
- 	rep->creq.version = drm_vmw_gb_surface_v1;
- 	rep->creq.svga3d_flags_upper_32_bits =
+ 	svms->objects = RB_ROOT_CACHED;
+ 	mutex_init(&svms->lock);
++	mutex_init(&svms->evict_lock);
+ 	INIT_LIST_HEAD(&svms->list);
+ 	atomic_set(&svms->evicted_ranges, 0);
+ 	atomic_set(&svms->drain_pagefaults, 0);
 
 
