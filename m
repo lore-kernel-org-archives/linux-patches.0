@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385659;
-	b=NTGYYZ7oA0prbT1hSnoFxdox5eUqPXn3YHlErAjoz9MB+U5a30eS0NI64Kt46kLYf6rx
-	 Ea8VEzgP0VI8u8C5fHWHc/DlkDCrPRXxWDBpNrryzQeTYMaRQjlkzjwf8kP+gc2C3L0Ma
-	 R8k1UKfmh+6NY0cIxlKO1lCy+H1RecXmRbYRdEA/voQzbpgRbvcV/ypFR0IDbju2wC+Ku
-	 eJDoO4cOG7LYfhYfKwNPGQSB4D8BXvv0b4LTeeiQdFL2xBCR/oeAYn7YjZ3psrkWV47P4
-	 SDouEyN/1ztBwYyUnoYmi4P/b72pTwfFIfUufdtq5VZPIcAk/pJcZLJlQyxpCH1t+oA==
+	t=1796385661;
+	b=PocyF6zOArQqB5zGsnI/bp0/HghbCxreP+IvTu+1Q4K+Lz6A/pXDF1qw4SjJB1NFM4rC
+	 6NrHKSzaCpqasPX6gjfq/VlSO9Rpt5d7EP4dC32ll3R6f5uV86mukA5i6zEWc2ff8YGKD
+	 rHwV2DGSQ8/bmqdEEoxweu4di3bVfQqpcEsdPGTJrtFGDiuYBGnCt4VNIIFdgL0g6Hq+I
+	 9hY2r0GzVJp0JI3zBvTKpce85j+73ZP02KwN82hsVn2oCm8pDQWcJaMJbJDNHvLs63ZIv
+	 fE7EXcL9inpDWHrbvHWQA2j/Cw0a01t66JUtwNStgoZHnivLFym7f43lWU1ucqhLMAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385661;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L/u5abVHLbqSw9GWALG2l1mJKFK6N6o+Et5svHhgQ4w=;
-	b=UzDozdRR4wMathZDeP4DQd8RS5vfK4ivJN/hLsl9SqUfdzuMjhMF5FV4gx+fobIouWJp
-	 6SDPYnCNJZ+cD0t7ZFBCf/CjdROjo1DEd3sFQHcdO50y3hF96VHsUp3+aKJShFclG/ZjQ
-	 bRW/pkGNjpz6ASDjS8fnH3nMbp7bX5gpIph93w3EUNi9otefLBzvu2C11kYf8voW21ivt
-	 g8Hqif39VCP/XmHVkXCns9uZfqmK2oUBhJLmMqdRKhy34CpkFSXh0LO2iONs2WD3fmn58
-	 1q0Apb/ymUocYizq2Ui7WmdpZLYKK0eDLseEFuHP903oBdRHN37aVQ4AjHcLTJqcQIA==
+	bh=FZBs2ElHaRfvvB8InjaGNn2MTitlV7g6KsOfSMxh3FM=;
+	b=YaiH685n6e7dkzq2oiJWKI+3sBsv6NJtNS4nPIN+/tAOFHYTAaGpAmbN4Vo8FgvofftE
+	 t41Dvc4smZpyvNwgR+BivL1yjOXklB9RmXTAvVIXpjC8iVvWnit+hS/Teu6fIYOQW2qMj
+	 XQTTdR+VhpTHWvT3ni4vrHRNetnS+fuYm/prWLoKkO1cShZoBhBnD49VWRB3m9ijdSrbk
+	 c0eM9ewfsrtP+89GjNtcIdD6veRYkqHHnIuYmzobRPkGQoZpEGXT1y9BtADCZAtxKXxv/
+	 EwLbP5j00m8YWX+jZvOam/GOcHNMUqqCuetUCXEcPb7znYve2fRXcMazITiaiYR6gww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2t+rK4i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mXwcCkVO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13822606A32F;
-	Fri,  4 Dec 2026 12:00:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44DF8606A32C;
+	Fri,  4 Dec 2026 12:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2t+rK4i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC4A1F00897;
-	Fri,  4 Dec 2026 12:00:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mXwcCkVO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66561F000CE;
+	Fri,  4 Dec 2026 12:01:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385658;
-	bh=L/u5abVHLbqSw9GWALG2l1mJKFK6N6o+Et5svHhgQ4w=;
+	s=korg; t=1796385661;
+	bh=FZBs2ElHaRfvvB8InjaGNn2MTitlV7g6KsOfSMxh3FM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w2t+rK4i1iuESazxvhH+yuZK+WPQ1GtnmvqYS0A/pAN55nTtO+QjbqTKqK7FjPPcY
-	 6nNaBNZuykYh6Ez8vUv9Wdpt6QtGrBWzdyscbooDdJeIZpzlHt50Kbux+N7yl1fv8u
-	 kvDBe8eGjrsTcmg22boGIzVblvJO/CLnWQ7Q5a/8=
+	b=mXwcCkVOpRWTzTeun44GXKmbik/NgG1WgMfPsl52imlrMFDQfOpp7O8fC7dNKGVRA
+	 wyFPIkvtIg0plA8QiQDNaH7WdH4UBFionErdYvB0AhpXWWqf/Wl1lJuO3cninyORvR
+	 6V5u0UipzqlLO8WW8mVdcwV8w8uJDgCWt8O3BWgQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.6 0641/1167] USB: serial: oti6858: fix the teardown order in close
-Date: Fri,  4 Dec 2026 19:01:08 +0900
-Message-ID: <20261204100718.754533928@linuxfoundation.org>
+	Joonhoe Kim <26rote@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Subject: [PATCH 6.6 0642/1167] usb: typec: mux: fsa4480: Keep the USB 2.0 switch on in DP-only modes
+Date: Fri,  4 Dec 2026 19:01:09 +0900
+Message-ID: <20261204100718.783409432@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,102 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Joonhoe Kim <26rote@gmail.com>
 
-commit f184ae84a5d19554d980a918a9c8baaef87ac301 upstream.
+commit 89aaaa26f6985d55676fc5c90440f279733fa132 upstream.
 
-The driver passes a baton around: the completion handler of the
-interrupt urb either resubmits the urb, submits the read urb or
-schedules one of the two delayed works, and the works and the bulk
-completion handlers submit the interrupt urb again.
+DisplayPort pin assignments C and E give all four SuperSpeed lanes to
+DisplayPort, but the USB 2.0 D+/D- pair is not part of the pin
+assignment and stays available. The FSA4480 sits on that pair, and in
+these modes the driver turns its USB switch off, so a USB 2.0 hub or
+device behind a DisplayPort sink is disconnected as soon as the
+DisplayPort mode is set.
 
-oti6858_close() cancels the works first and kills the urbs afterwards.
-An interrupt urb that completes in between schedules a work again:
+Configure the USB switch the same way in all DisplayPort modes.
 
-	oti6858_close()
-	  cancel_delayed_work_sync(setup)
-	  cancel_delayed_work_sync(write)
-				oti6858_read_int_callback()
-				  schedule_delayed_work(setup)
-	  usb_kill_urb(interrupt_in_urb)	/* not in flight */
-				setup_line()
-				  usb_submit_urb(interrupt_in_urb)
-
-The port is now closed with the baton still going round. The next open
-fails because the interrupt urb is already submitted, and if the device
-is unplugged, oti6858_port_remove() frees the private data while a work
-may be pending or running.
-
-Poison the interrupt urb first: that waits for the handler and makes all
-further submissions fail, so nothing schedules the works any more. Then
-cancel the works, after which only the bulk urbs are left, kill those,
-and make the interrupt urb usable again for the next open. Don't print
-an error for the submissions that fail with -EPERM in this window, as
-oti6858_read_bulk_callback() already does.
-
-Fixes: 49cdee0ed0fc ("USB: oti6858 usb-serial driver (in Nokia CA-42 cable)")
+Fixes: c7054c31c1c9 ("usb: typec: fsa4480: rework mux & switch setup to handle more states")
 Cc: stable <stable@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Joonhoe Kim <26rote@gmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Link: https://patch.msgid.link/20261022165143.1327-1-26rote@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/serial/oti6858.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ drivers/usb/typec/mux/fsa4480.c |    9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
---- a/drivers/usb/serial/oti6858.c
-+++ b/drivers/usb/serial/oti6858.c
-@@ -252,7 +252,7 @@ static void setup_line(struct work_struc
- 
- 	dev_dbg(&port->dev, "%s(): submitting interrupt urb\n", __func__);
- 	result = usb_submit_urb(port->interrupt_in_urb, GFP_KERNEL);
--	if (result != 0) {
-+	if (result != 0 && result != -EPERM) {
- 		dev_err(&port->dev, "%s(): usb_submit_urb() failed with error %d\n",
- 			__func__, result);
- 	}
-@@ -304,7 +304,7 @@ static void send_data(struct work_struct
- 
- 		dev_dbg(&port->dev, "%s(): submitting interrupt urb\n", __func__);
- 		result = usb_submit_urb(port->interrupt_in_urb, GFP_NOIO);
--		if (result != 0) {
-+		if (result != 0 && result != -EPERM) {
- 			dev_err(&port->dev, "%s(): usb_submit_urb() failed with error %d\n",
- 				__func__, result);
- 		}
-@@ -566,6 +566,13 @@ static void oti6858_close(struct usb_ser
- 
- 	dev_dbg(&port->dev, "%s(): after buf_clear()\n", __func__);
- 
-+	/*
-+	 * The interrupt urb schedules the works, and the works and the bulk
-+	 * urbs resubmit the interrupt urb: keep it from being submitted until
-+	 * all of them are gone.
-+	 */
-+	usb_poison_urb(port->interrupt_in_urb);
-+
- 	/* cancel scheduled setup */
- 	cancel_delayed_work_sync(&priv->delayed_setup_work);
- 	cancel_delayed_work_sync(&priv->delayed_write_work);
-@@ -574,7 +581,8 @@ static void oti6858_close(struct usb_ser
- 	dev_dbg(&port->dev, "%s(): shutting down urbs\n", __func__);
- 	usb_kill_urb(port->write_urb);
- 	usb_kill_urb(port->read_urb);
--	usb_kill_urb(port->interrupt_in_urb);
-+
-+	usb_unpoison_urb(port->interrupt_in_urb);
- }
- 
- static int oti6858_tiocmset(struct tty_struct *tty,
-@@ -831,7 +839,7 @@ static void oti6858_write_bulk_callback(
- 	/* schedule the interrupt urb if we are still open */
- 	dev_dbg(&port->dev, "%s(): submitting interrupt urb\n", __func__);
- 	result = usb_submit_urb(port->interrupt_in_urb, GFP_ATOMIC);
--	if (result != 0) {
-+	if (result != 0 && result != -EPERM) {
- 		dev_err(&port->dev, "%s(): failed submitting int urb,"
- 					" error %d\n", __func__, result);
- 	}
+--- a/drivers/usb/typec/mux/fsa4480.c
++++ b/drivers/usb/typec/mux/fsa4480.c
+@@ -84,16 +84,9 @@ static int fsa4480_set(struct fsa4480 *f
+ 		sel = FSA4480_SEL_USB;
+ 	} else if (fsa->svid) {
+ 		switch (fsa->mode) {
+-		/* DP Only */
+ 		case TYPEC_DP_STATE_C:
+-		case TYPEC_DP_STATE_E:
+-			enable |= FSA4480_ENABLE_SBU;
+-			if (reverse)
+-				sel = FSA4480_SEL_SBU_REVERSE;
+-			break;
+-
+-		/* DP + USB */
+ 		case TYPEC_DP_STATE_D:
++		case TYPEC_DP_STATE_E:
+ 		case TYPEC_DP_STATE_F:
+ 			enable |= FSA4480_ENABLE_USB | FSA4480_ENABLE_SBU;
+ 			sel = FSA4480_SEL_USB;
 
 
