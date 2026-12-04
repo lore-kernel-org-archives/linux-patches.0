@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380895;
-	b=iEbSxwFRmYhwhLeET5qGVU3ZFJE6r1PdZEubaM5TejGdMS0o5Kvj/mqUZL6TAC3HOnZu
-	 T1Zs4+9atZaa+N6/CPGOtAaUUXWlZHaQMNzJ9TnxbtKEFPZZA1y614baTTzjffaoCP6rI
-	 hcntt4V/nTY/Qna2WNXUT4CNwVSacLw9evZAWTT2PQbPkG7z7v1aJS8Bchxqfli+c0dm5
-	 /+n71ENc6b4nNrVnyajU7A1nUx27Vk6XwUEfMHH1enT3hDllx4v2pjlpEGn7V+s8JndB+
-	 cYFhtAok82ndXu8KiP44K0nhdpAK0bK+ZJF6RjbYe066R8XNhzOG1Oke+URTGcbDGVA==
+	t=1796380898;
+	b=pK4Z6A0y3xtI6LmlALjiEX7cTplW3HliFUPjghFq6t84fqDOiMExtQSH+Yacu9l4yqyi
+	 grbNXU9I+eAG6MOJLbOqkJX0+Me4j9/y+KU9O0kzr4hKEdCYmJJPmP2rIlAFEE05XbiWV
+	 eG74gNHn4SsqL1g7zWUU3h+rACfuPpRrlMbNggxJB3AHZEdMp4cGHPVTzWaOnt7cwq6eI
+	 PZtHo1iCTlbB4Kwj7RN1Be7uNIaeaxTKfxT8KoHgMThyNcVMnLymG2lz3BiEj72ODzvnZ
+	 ZP+ot0p3OKiFeFtLDxdaHE6kVucMlRhc4QhoO63EGI6yP2XEK7KqI+RAOPd785/7Hww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380898;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4rIIjZGD4vIxz65rnFHo0yF9FBMykfC/UcJzkxzzy60=;
-	b=Y3j5E/le2WrLdA/EV1b3gsVK2UpB0UDE+66HmJc5KBxOvoMzBJPpZCRzNZey8oXNiVBA
-	 cJ+RnKdmm0HQAR5fG8QFtLTLXc6Ai/f2Iwd2wTWQ0fAGctHbZaT9Mkp4UO4AaL1Sl5XeM
-	 TDBFTgQZdMkM6Cq6F2LE6+7YurNJr3gBMaCxOmmjxMJ2x12Zg28eLNeVJbHB85Qca3msW
-	 ApfarKUkmrSmaos1RVAYeMKJ1/pg5WyGo6iSI3zt6IYmUSMiOHqZ7Zkr2NSiKRr9G6zbI
-	 c8ALa9uK2zp4ho0NIS7ap85ESFXdFHm9mVwEv8IVzgYo9PpJccNLihUVTOsfu7OCFdQ==
+	bh=iF2P756RDDouiqDeBcmd9uvvQqalJ8UND8XRN9NbPoY=;
+	b=ycxdqtxtDY8rN9kYf8Fuuw5I/9Dxzbou0BrooW4pIfW2BSVScQyD6km59eWdw/3kCwnd
+	 MR58dzAU/p5jGZa2x/iYHuCe2cW4gB8HZUckX6L73Nhj/ELa+9Hdwg+G6AuCa6c24bD+p
+	 dJPxzfGKo4BF/tcMz1XsayXLcnKyNnEQsgakdD8cJOZRtftT+9d6IOt/xoQNGvzOAjPpw
+	 Q4gXvPLlylpI9YxQ8wZfBaYeg/ohuxCdF5ZcDs4VUhk+/ycQSRUrJ0JbkN+Ef0EAkPcyM
+	 OgjAjVr9cz2dHtZzuhBgdh+K+iPVSBLmkAkF3lQMfHdJKdXwpMY533kz2tXyCwIfVyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IrPrcacK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LrcyjI5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F20E606A333;
-	Fri,  4 Dec 2026 10:41:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3F2606A32C;
+	Fri,  4 Dec 2026 10:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IrPrcacK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBF11F000C2;
-	Fri,  4 Dec 2026 10:41:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LrcyjI5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370081F000C2;
+	Fri,  4 Dec 2026 10:41:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380895;
-	bh=4rIIjZGD4vIxz65rnFHo0yF9FBMykfC/UcJzkxzzy60=;
+	s=korg; t=1796380897;
+	bh=iF2P756RDDouiqDeBcmd9uvvQqalJ8UND8XRN9NbPoY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IrPrcacKnpFZkXIIpuU70krOBzWZRQ63ykEQZT6Eu0rEW0jvkRHKVi6KMAgNbsrNL
-	 Rex4fXfS7cj7ckdyh5+UAreI2FJE1+gkX7T5YvMcoQWekS8RXJST6ggj3/k4H0qpQC
-	 1ZL8wqbnLJSpt0/WPjeR9vwKCMmNF9bIH9nnUXz4=
+	b=LrcyjI5dZ8BBcgVM1c0XjY3fmHpCNF3nFO50/UhhNRua2hXG3b3TyzzSa8480QLbn
+	 2tJYkz0RR9Cqcbfml7HHY+5lAmCN4aC73gpzbKlrIrQQ0/pJMWmszy+rws8QwHYTod
+	 T5hHhBlUHWVu1G0HDg6L7xi4sDZQagY57WiYErY0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 7.3 469/742] fbdev: smscufx: allocate the size advertised in smem_len
-Date: Fri,  4 Dec 2026 19:05:33 +0900
-Message-ID: <20261204100647.613482153@linuxfoundation.org>
+Subject: [PATCH 7.3 470/742] fbdev: smscufx: dont free registered framebuffer on probe error
+Date: Fri,  4 Dec 2026 19:05:34 +0900
+Message-ID: <20261204100647.639785351@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,28 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit ae14fe6f367a9779e108449b4af41791bd6aaa47 upstream.
+commit ed52e47133f72195f246a9f70c98e47431bb566d upstream.
 
-ufx_realloc_framebuffer() allocates line_length * yres bytes but records
-PAGE_ALIGN(line_length * yres) in info->fix.smem_len.  ufx_ops_set_par()
-clears the framebuffer by writing smem_len bytes, so the write runs past
-the end of the vmalloc() allocation whenever the mode size is not page
-aligned:
+register_framebuffer() can return an error after the framebuffer has
+already been installed: do_register_framebuffer() bumps info->count,
+creates /dev/fbN and stores the fb_info in registered_fb[] before it
+returns the result of the console takeover, and that takeover may fail.
+ufx_usb_probe() treats any error as "nothing was registered" and unwinds
+through reset_active, which releases the fb_info and drops both
+references to struct ufx_data, freeing @dev.
 
-  BUG: KASAN: vmalloc-out-of-bounds in ufx_ops_set_par
-  Write of size 2 at addr ffffc90005518600
+The framebuffer stays registered and can still be opened, so the next
+open() of /dev/fbN reaches ufx_ops_open() with info->par pointing at
+freed memory:
+
+  refcount_t: addition on 0; use-after-free.
+  WARNING: lib/refcount.c:25 at refcount_warn_saturate
   Call Trace:
-   ufx_ops_set_par
-   ufx_usb_probe
-   usb_probe_interface
+   kref_get
+   ufx_ops_open    drivers/video/fbdev/smscufx.c:1033
+   fb_open         drivers/video/fbdev/core/fb_chrdev.c:351
+   chrdev_open
+   ...
+  refcount_t: underflow; use-after-free.
+  WARNING: lib/refcount.c:28 at refcount_warn_saturate
+  Call Trace:
+   ufx_ops_release drivers/video/fbdev/smscufx.c:1135
+   fb_release       drivers/video/fbdev/core/fb_chrdev.c:378
+   __fput
 
-This runs from the probe path, before any client can open the device: with
-the fallback mode of 800x600 at 16 bpp the framebuffer is 960000 bytes and
-PAGE_ALIGN() adds 2560 bytes that were never allocated.
-
-Allocate the page aligned size that is published in smem_len instead, so
-the buffer covers every byte the driver and the framebuffer core can reach
-through smem_start and smem_len.
+Reuse the "has this fb_info been registered" test that ufx_setup_modes()
+already uses: take the error path only when refcount_read(&info->count)
+says the core did not register the framebuffer.  A failed console
+takeover is not fatal for the driver, so report it and keep the
+framebuffer registered; the disconnect callback will unregister it
+normally.
 
 Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
 Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
@@ -98,23 +111,29 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/smscufx.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/video/fbdev/smscufx.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 --- a/drivers/video/fbdev/smscufx.c
 +++ b/drivers/video/fbdev/smscufx.c
-@@ -1280,9 +1280,10 @@ static int ufx_realloc_framebuffer(struc
+@@ -1701,8 +1701,16 @@ static int ufx_usb_probe(struct usb_inte
+ 	dev_dbg(dev->gdev, "registering framebuffer");
+ 	retval = register_framebuffer(info);
+ 	if (retval < 0) {
+-		dev_err(dev->gdev, "error %d register_framebuffer", retval);
+-		goto reset_active;
++		/*
++		 * info is installed before the takeover can fail; freeing @dev
++		 * here would leave registered_fb[] and /dev/fbN pointing at
++		 * freed memory.
++		 */
++		if (!refcount_read(&info->count)) { /* not registered */
++			dev_err(dev->gdev, "error %d register_framebuffer", retval);
++			goto reset_active;
++		}
++		dev_warn(dev->gdev, "console takeover failed: %d\n", retval);
+ 	}
  
- 	if (PAGE_ALIGN(new_len) > old_len) {
- 		/*
--		 * Alloc system memory for virtual framebuffer
-+		 * Alloc system memory for virtual framebuffer.  smem_len is
-+		 * rounded up to a page, so allocate that much as well.
- 		 */
--		new_fb = vmalloc(new_len);
-+		new_fb = vmalloc(PAGE_ALIGN(new_len));
- 		if (!new_fb)
- 			return -ENOMEM;
- 
+ 	dev_info(dev->gdev, "SMSC UDX USB device /dev/fb%d attached. %dx%d resolution."
 
 
