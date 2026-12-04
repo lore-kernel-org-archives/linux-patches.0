@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386109;
-	b=ByM3t3NuKr3CnN9a1JHqR269gyjwhOjCgLQBp/TrEMF5w3SWUSoTmiWO8bKzrNE2kSVx
-	 G4XW59EK24u3/vtLbOueOuR+L0/DCQrTXcuKYoDuXBESGHogYZ9GKqmQpYvDWKqfksMgK
-	 SraOHXbzSiV3busv25ndmRHXwq4keR14wGil37Nt0bNYfBtk+2jbyrWQGG1y5FzLn4zRy
-	 m3BRlBECMLJ/PItYaMs5KrpQRP5nfdB+rewMeEwXRl+T1Y9Uc2JJLGm67v08kw3ck41XU
-	 qQraLY6uYnZPMZYfh12wCYn/jE9GRK0d8TDp+/68lUH/tJoURmK5+KLhwAVMBLEHEaw==
+	t=1796386111;
+	b=FvK+4RqZUovHPxiSspzEz54oAJxMRILBozvZNeXOJXn1He3zubHom57EHwpLs5JcgK4I
+	 pqvhsUdaF8UoLNuQQeMYfgjKTgwyMmpDZK3BkRjmHYWB4MwJkugTl5tlufH+FckdYHS1G
+	 yB+OaOXAceonL9yx89NL0bzx+C0t4LoMgVavGZVUxNUkhp8reIAEck8T85aZxbBGBdFTM
+	 +CO38tkOC2JW0hTGA+mYO4HToEf+YqUHenlOEFde+pe3ITkFlULArnpXlpce9+FriOuUh
+	 cqjTBUI1OmV3Ja/TGlN9hws1tgMk9Hj/HzfUFHTgSgL8/5Xn1qsmtWw8YB6Y3CtdEQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=31fdODAwoeHz2VjK68dMJFYpJbYqPk71QZzwdZdp1lM=;
-	b=qjSYcD48t6bHeHiyCNevdxsExpKGXKhS79Jg+mXeqMX6uK6m1yQLQNxmOCc4Uj5GsiCk
-	 xRU+knR28GEGEWFMhufyjJ/CX1YcusCP6iM+kwwRiN+jSbDP93T/YhsiiUnLcn6dFyHrA
-	 BnV+MKlSBpRMolDrEPGZh44GGrXXpkDtTHYiEXEFREwHIZK9W82BFa/64weFbMyCkXFlO
-	 9iq8F/cKSQ+temdjRiJMkemiXrOWBUtQoiup+Dt/EI5Uqo9y0nXMwBXQiGO90Hpd81Dav
-	 oRPgCJCf0Qs8hrrnlFVGcrRLHYuHL4QTsPS/mVkD0Y3fjODAMssQDVgkr0gMvKmWPhg==
+	bh=MZg/gf0G3fHPSoTx1wfgSoAhUAE5oobwKO0KHc9P6vY=;
+	b=qZ2sfT2iTQ9XYgVITLjPfo61hZDj+BrEHqJsi9/HStAvuOI40k/tTWnRtdHdPDKd+ywD
+	 wBux3NrhvdzOL6ZshErSPKxro67kkdy+esPX1oRQj/kxXodt4YTVY5j7zsI/S91uxw3GQ
+	 VK7eSHs3XQMOEGL+nnKs+lnDbScJdpv4+3/Gx2M3lREAnQyj0l/LxKPgj8lp1gnK+V5Nq
+	 hOjg9wFWdLY27cOaAkvRN97WcUtnnHSuQ01ggq5ZCg0nZR5tjDLU9ZDuCp5zK74XSzdPQ
+	 j+SAGSDZ8u1uErwzkR3vOSjH3L/GI1yfe3JBHKEKr5XuSFdU2UIeTi6evXJsWrNPeiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wgd8+AsA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ROQAcZ1Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10254606A322;
-	Fri,  4 Dec 2026 12:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458F4606A322;
+	Fri,  4 Dec 2026 12:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wgd8+AsA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875311F000C2;
-	Fri,  4 Dec 2026 12:08:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ROQAcZ1Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1D531F000CE;
+	Fri,  4 Dec 2026 12:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386108;
-	bh=31fdODAwoeHz2VjK68dMJFYpJbYqPk71QZzwdZdp1lM=;
+	s=korg; t=1796386111;
+	bh=MZg/gf0G3fHPSoTx1wfgSoAhUAE5oobwKO0KHc9P6vY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wgd8+AsAz6VvGc1RFRrkeu9rlHtUa81ErtNXgJsS7AfFkSZ7NWc3M+2z3rSbCJ3g+
-	 V2YaioDbzODw6HabWeUOtItTlrTdgcKXCO+GDaiFIk2g72YEIM43/G+qTTOxgAOeH1
-	 HeaDDWboEqoZf96LIQIH1OHAP6L+OdrXgAdfYwvE=
+	b=ROQAcZ1Qkgu1sF27lCzLIqcgMLhnWwieOB4qminvNdUHNa6p30SodU9DJA2LKtEfQ
+	 y04CwP5lLNSgq4MKw/LYBRCNjxCtiDjguPnjWlJrOGliurAoNODyzXlsJLbUkENpvX
+	 MRzAq7Sm2Hr5SK1mFLviq0DnvQJ+oYZaVpuoESRM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bryan ODonoghue <bryan.odonoghue@linaro.org>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Dickson Wu <dickson.wu@certik.com>,
-	Sasha Levin <sashal@kernel.org>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.6 0831/1167] usb: typec: qcom-pmic-typec: drain cc_debounce_dwork if port_start() fails
-Date: Fri,  4 Dec 2026 19:04:18 +0900
-Message-ID: <20261204100723.767644808@linuxfoundation.org>
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 0832/1167] ipvs: read flags and seqs in master atomically
+Date: Fri,  4 Dec 2026 19:04:19 +0900
+Message-ID: <20261204100723.795403495@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,51 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Julian Anastasov <ja@ssi.bg>
 
-commit c9273c83885835dbd1e8835d5665dfb8503d65e0 upstream.
+[ Upstream commit aa9afc79f57ba5ef4385aa85cfb7dd50d5c484f6 ]
 
-cc_debounce_dwork can be queued before port_start() fails:
-tcpm_register_port() runs first, and its state machine may invoke
-set_cc() or start_toggling() from the TCPM worker.  The error path then
-calls tcpm_unregister_port(), whose worker flush may queue the delayed
-work before devres frees pmic_typec_port.
+After we fixed the double read of cp->flags in the master with
+commit 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
+Sashiko reports that we should also read the cp->flags and the seqs
+atomically. So if the SEQ_MASK is set, re-read the flags and the
+seqs under cp->lock to provide a snapshot when sending the sync
+message.
 
-Disable and drain the delayed work directly at port_start()'s error
-exit.  Do not use port_stop() for this path: its IRQs use IRQF_NO_AUTOEN
-and are enabled only after a successful port_start().
-
-This issue was found by an in-house static analysis tool.
-
-Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
-Cc: stable <stable@kernel.org>  # v6.10+
-Suggested-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Assisted-by: Codex:gpt-5.6
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Link: https://patch.msgid.link/20260820135307.153773-3-fanwu01@zju.edu.cn
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ adapted to 6.6.y: call the port's debounce shutdown helper ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/netfilter/ipvs/ip_vs_sync.c | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-index f0e5e8ab06c04..8e6507ce895f1 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-@@ -502,6 +502,9 @@ int qcom_pmic_typec_port_start(struct pmic_typec_port *pmic_typec_port,
- 		enable_irq(pmic_typec_port->irq_data[i].irq);
+diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
+index 52562ad8359f5..fc91f49b6c72b 100644
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -540,6 +540,7 @@ static int ip_vs_sync_conn_needed(struct netns_ipvs *ipvs,
+ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 			       int pkts)
+ {
++	struct ip_vs_sync_conn_options opts;
+ 	struct ip_vs_sync_mesg_v0 *m;
+ 	struct ip_vs_sync_conn_v0 *s;
+ 	struct ip_vs_sync_buff *buff;
+@@ -558,6 +559,14 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
+ 		return;
  
- done:
-+	if (ret)
-+		qcom_pmic_typec_port_disable_debounce(pmic_typec_port);
++	if (flags & IP_VS_CONN_F_SEQ_MASK) {
++		/* Take atomic snapshot of flags and seqs */
++		spin_lock_bh(&cp->lock);
++		flags = cp->flags;
++		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
++		spin_unlock_bh(&cp->lock);
++	}
 +
- 	return ret;
- }
+ 	spin_lock_bh(&ipvs->sync_buff_lock);
+ 	if (!(ipvs->sync_state & IP_VS_STATE_MASTER)) {
+ 		spin_unlock_bh(&ipvs->sync_buff_lock);
+@@ -605,7 +614,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 	if (seq_mask) {
+ 		struct ip_vs_sync_conn_options *opt =
+ 			(struct ip_vs_sync_conn_options *)&s[1];
+-		memcpy(opt, &cp->sync_conn_opt, sizeof(*opt));
++		memcpy(opt, &opts, sizeof(*opt));
+ 	}
  
+ 	m->nr_conns++;
+@@ -631,6 +640,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+  */
+ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ {
++	struct ip_vs_sync_conn_options opts;
+ 	struct ip_vs_sync_mesg *m;
+ 	union ip_vs_sync_conn *s;
+ 	struct ip_vs_sync_buff *buff;
+@@ -652,6 +662,13 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
+ 		goto control;
+ 	flags = READ_ONCE(cp->flags);
++	if (flags & IP_VS_CONN_F_SEQ_MASK) {
++		/* Take atomic snapshot of flags and seqs */
++		spin_lock_bh(&cp->lock);
++		flags = cp->flags;
++		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
++		spin_unlock_bh(&cp->lock);
++	}
+ 
+ 	/* Sanity checks */
+ 	pe_name_len = 0;
+@@ -753,9 +770,9 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ 	if (seq_mask) {
+ 		*(p++) = IPVS_OPT_SEQ_DATA;
+ 		*(p++) = sizeof(struct ip_vs_sync_conn_options);
+-		hton_seq(&cp->in_seq, (struct ip_vs_seq *)p);
++		hton_seq(&opts.in_seq, (struct ip_vs_seq *)p);
+ 		p += sizeof(struct ip_vs_seq);
+-		hton_seq(&cp->out_seq, (struct ip_vs_seq *)p);
++		hton_seq(&opts.out_seq, (struct ip_vs_seq *)p);
+ 		p += sizeof(struct ip_vs_seq);
+ 	}
+ 	/* Handle pe data */
 -- 
 2.53.0
 
