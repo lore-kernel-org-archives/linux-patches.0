@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382338;
-	b=yzV3+cUWvM9EDsgpAWhfnzXr9AQ9ifPaK3K8sdpUuNwzzdTT3T/5LdoUe421wqX3WD83
-	 XG5e79Jh07hGWKYcBFfHQExNbeLzDUPX+JPndiuYXrp9oIs0lXNKFeTbPwB+EA6mvZWMN
-	 IJCgqFgJW0c62fnYd3LNcQoCGfmzJniw65DFq9aOFgiiNDUx1XeWDkiNvnE0CrlMvp/0l
-	 rC4JAe4/prATJlyohDzGrOeSX9xtnGz5kjEzxfynyI34nd6JsJon5fRhPs/Qjot/JPsjB
-	 ZxjONqDB4TddJirFg79e7Gu1xpaBIHcIUd28oQElx0Jk7JM6Ne3wPOhWJ4tIQ1zoTcg==
+	t=1796382340;
+	b=BdnUeuijLrct9WuwEfrhj/X2xvCUAS431HGrXz9Y80FGwP7QTf4rACRMdha0PIf82S7G
+	 PSx8ByuHOt98qgKBindc8RYFJKBOeB76T3I3ryOrGzqt666ATJLRi9Z3ZyG0KBq8v2qA3
+	 cjgnaPpc54RepcI1eAWuU3xYPfAXHYQ4VNQUxUoV7KA3zvAlfEKzCvxQYMG3nC9ebWE09
+	 kcuekcCNv1qHT4V9UB0e0/6cb4tFh1UIJqECzebQrvwAOEnR2N/Usl/Nrm3A5MG/ZMuCN
+	 IXbcx6lYHPuQpTWfg+lrdppibkOfbD7iS8cuAuhpBdYnmPJApYvx95vcPZpcvWFREJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I/BF2kH5aGzmSyS6v+NtWnCixJtsA00226Nn3PfEgvA=;
-	b=175QN6FwYkOdqxg7AT/jsSR0+Kfx41oQHG15xfqQrVgkvPBE2Ms4lpumCspScdp6piUC
-	 gHnTTx1Ld82TPUIyB2q646IHCfiirM7QqWHAneWd61LdYdt0Z+CZ+FjFWj599AKx3XysC
-	 Ap78vrw6xVdZWFA5lBuF/NCjlrX3EgM16uy6sEi5aG2K54dEovLp9M2BHRzwPksh/OJoL
-	 MxmwPVA2Y0HU4vw0mq++yUrTDPQjEL71ZcQZPxxN3tuWC5uK0p9cnXK3SX+qleJbJQboB
-	 7aIxtYAeBlz/LWtIi7Nf/ADcDzOZhPGuvrVJXUXED7rSjSpG35bUSfW66WCtHOkcIJg==
+	bh=pDphmeUuGql4hE8Qcx6wz4166jQeP9l2KvcaL6mfuV0=;
+	b=tdt//OlgRlLiseMildGYPy/i8J68p2KEcjriTv3f39+FFQih5/KhfyXQSRxgiTgcX/Vl
+	 Ak89IXc8B/auAEzml6a4sRG9FWpsjbcc0GPFBL2av6pVoiNxshKahV1nPFq8jsRvu/IYZ
+	 Vj8V248KZeYS8Sm/bQx3EgAxcxYB2aGKhDc2lTrkFb7YN/IyBA3BWeQe96c7VDSqES6ra
+	 9/xQWKT/erG+jXUeFUohUAGa+pqpFeyLUw3mg3v0n1qwKP+fXnMg2F84IFx1rjk3vQXuO
+	 QXITnstSXQNMWJf4b5zWNjgZpTZ0pLFhsRkGrYZLUq0t1tT7fAyxylUmt51SfHKWNuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wIXJeWYV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zvJyoqKr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A7A606A337;
-	Fri,  4 Dec 2026 11:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCA4606A32C;
+	Fri,  4 Dec 2026 11:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wIXJeWYV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F141F000C2;
-	Fri,  4 Dec 2026 11:05:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zvJyoqKr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FBA31F000CE;
+	Fri,  4 Dec 2026 11:05:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382338;
-	bh=I/BF2kH5aGzmSyS6v+NtWnCixJtsA00226Nn3PfEgvA=;
+	s=korg; t=1796382340;
+	bh=pDphmeUuGql4hE8Qcx6wz4166jQeP9l2KvcaL6mfuV0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wIXJeWYVAHe35J1uc0xzpvkhSlgF5qdrh9NlEcR++UtGm/yYKzaQYm/TvhXockBBc
-	 gsjxzPqMPpWTpUu9MZpSxLNBqtJcbQoNZOWPtPWt9cmzzG84Cj+pYOnAEJ3D8wmqik
-	 df2xCXxIci5+LrHyJj+uGXSmniPw9ijLZ9vXIIUA=
+	b=zvJyoqKrdVn+lFJ3SXoKLgG6ysVRdKWgOPql4TG+qHO3NyJ3o+MstYNWeMk36f0Zv
+	 42MGo2pRUEZUS/mKIKd49Z7EjZhlF8gR2fxraz2u41036WqXd5ivppJ7A+idnvTPrK
+	 1L5/EkvbUdEt6qimQAQ/yCIWZG4iP5Lx9zIUrLLI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>
-Subject: [PATCH 6.18 360/703] drm/amdgpu: only unregister the ATPX handler if we registered it
-Date: Fri,  4 Dec 2026 19:04:19 +0900
-Message-ID: <20261204100637.388894271@linuxfoundation.org>
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Subject: [PATCH 6.18 405/703] Bluetooth: hci_qca: clear qca_memdump when discarding dump packets
+Date: Fri,  4 Dec 2026 19:05:04 +0900
+Message-ID: <20261204100638.609046123@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,72 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiaming Fan <fan.jiaming@hotmail.com>
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-commit 53fc1be11892a8e695937fdbc24db2699d23dabf upstream.
+commit 45a25a1bfd267d9e420119a48e5291d7882395df upstream.
 
-amdgpu_register_atpx_handler() registers the ATPX handler with
-vga_switcheroo only when ATPX is detected, and ignores the result:
-vga_switcheroo has a single handler slot and refuses a second handler
-with -EINVAL. amdgpu_unregister_atpx_handler() calls
-vga_switcheroo_unregister_handler() in either case, and that clears the
-slot no matter who set it.
+qca_controller_memdump() frees qca_memdump when a memdump packet with a
+non-zero sequence number arrives while QCA_MEMDUMP_COLLECTION is not
+set, but leaves qca->qca_memdump pointing at the freed object.
 
-So unloading amdgpu removes a handler registered by another driver, such
-as apple-gmux. No AMD GPU is needed for this; loading and unloading
-amdgpu is enough. Afterwards vga_switcheroo can no longer switch outputs,
-and a client that uses the vga_switcheroo runtime PM domain, such as
-nouveau on a non-Optimus machine with a v1 DSM, can dereference the now
-NULL handler during runtime suspend.
+The next run of the work reads the stale pointer into its local
+variable, skips the allocation and uses the freed memory.  Another
+packet with a non-zero sequence number frees it a second time, and a
+packet with sequence number 0 writes ram_dump_size, current_seq_no and
+received_dump into it.
 
-Record whether the registration succeeded and unregister only in that
-case.
+The original code cleared the pointer here; the assignment was dropped
+when the condition was changed to test QCA_MEMDUMP_COLLECTION.  All
+other places that free the structure clear the pointer.
 
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit fbb6ebeff9d5327e8d06a83a3f7daa88422c9127)
+A controller that sends two memdump events without a leading sequence
+number 0 can trigger a use-after-free or double free of a kmalloc
+object.
+
+Found by LLM-assisted source review.
+
+Fixes: 06d3fdfcdf5c ("Bluetooth: hci_qca: Add qcom devcoredump support")
 Cc: stable@vger.kernel.org
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c |   13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/bluetooth/hci_qca.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
-@@ -45,6 +45,7 @@ struct amdgpu_atpx {
- static struct amdgpu_atpx_priv {
- 	bool atpx_detected;
- 	bool bridge_pm_usable;
-+	bool handler_registered;
- 	unsigned int quirks;
- 	/* handle for device - and atpx */
- 	acpi_handle dhandle;
-@@ -663,7 +664,8 @@ void amdgpu_register_atpx_handler(void)
- 	if (!r)
- 		return;
- 
--	vga_switcheroo_register_handler(&amdgpu_atpx_handler, handler_flags);
-+	if (!vga_switcheroo_register_handler(&amdgpu_atpx_handler, handler_flags))
-+		amdgpu_atpx_priv.handler_registered = true;
- }
- 
- /**
-@@ -673,5 +675,14 @@ void amdgpu_register_atpx_handler(void)
-  */
- void amdgpu_unregister_atpx_handler(void)
- {
-+	/*
-+	 * vga_switcheroo has a single handler slot and unregistering clears it
-+	 * no matter who set it, so leave a handler registered by another
-+	 * driver, such as apple-gmux, in place.
-+	 */
-+	if (!amdgpu_atpx_priv.handler_registered)
-+		return;
-+
- 	vga_switcheroo_unregister_handler();
-+	amdgpu_atpx_priv.handler_registered = false;
- }
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1130,6 +1130,7 @@ static void qca_controller_memdump(struc
+ 		if (!test_bit(QCA_MEMDUMP_COLLECTION, &qca->flags)) {
+ 			bt_dev_err(hu->hdev, "QCA: Discarding other packets");
+ 			kfree(qca_memdump);
++			qca->qca_memdump = NULL;
+ 			kfree_skb(skb);
+ 			mutex_unlock(&qca->hci_memdump_lock);
+ 			return;
 
 
