@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388540;
-	b=D+9il4w9DpA+ixKt0qcSu07Gm/W3jZwjb19YPwxNMUnyj1/I2j4CR6sItt5qPDUXxrED
-	 aiHM8EKv8FehBLzBGC+jUkhSK1Qjxn5yxgtK8uS/WXWXBAGsrKUB9Ov9VGWrT3ykhKAiU
-	 wwFciDjFBC1TqdmfQFoYEs1HJf+361ROqhUT8sqkmughDcYFQZW2vYH4TVxRSkR0NHZqr
-	 brt9wIAvoIV3UMV5wAv3eA/wCDADvVWTgMzUXF8SDGi6wNt4f0oe5DrtAu5HERA+8z3yf
-	 Gd//ViAv5gQABPkfpWEWDVHQIis32u8LE8fMT3HumzTt05HS9gT4cthjkbmFYejOBUQ==
+	t=1796388542;
+	b=GuYF6fTXyIFjDkwyU7WxuohHQZSO2oI8RNcIcMBldWzw53TPi1dGYVw7km9jO7P94glg
+	 UaPixqdTf3A4sO75WQLFLj5Mt5sqTQ9ETdHgdVew5hXUoy6Rlkv+inxGjTFZIcBkK+w31
+	 yUG1wLHRvHb8O0x8bZfvIravA+6hA9Hfq6Qo5BayVcT5Saw0YcIk7bkpAcrtwttI6IKOY
+	 HbnRAodesGQo05/msVadCJwz7ThAM0r2ub6NZxwEOhrGZfyhICrJJjzeAvd+8EMXp3WWj
+	 vMLZP6N50pU0qBOg6QgqqpMQ8jXmm9cZCYPX9no37QfZSyx8cI4utQ1KWkDjIQtwO7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388542;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IZNceDvtsah3ogbgruBOOROYfhXxwJvmBabUCX8A0qE=;
-	b=Q63aylSTUOjaNbvBYnvkZ4taXegD8ByDf4MCC7nCiSFIDTSFmfkrB4KO5Ul4qUmzi1vg
-	 7l9dNpH67S3L3D/FD6vVnlF5OUlqbPgn9Kv0XopQky6ms8wHe4WUIrCHrC5K+QUAz3y3L
-	 Hu6roMpusgHzKg+ud0Kbu8N3x8XwXre82HOaxrumXruyJ4UbY/tc2Ag/3RdwJyqtOzAc8
-	 Yw+oDDLw+/kcZapmJk8Dq5wkZWdJeaQxfVaHrM6ICu0cl2PR8qQtF6ylho5vp71i4IK/Z
-	 a0SQKjjj/7eTFkXsIeyZ6+C5FE5FiLrqSI5E2jC/qYnsK1EDnSeSXAPohoBpos5OMYw==
+	bh=imyCSyOc7b+1QdnDUDHv/Vhg4lvESztJtgWwipufc/0=;
+	b=c+TNxuPsb705gC3cfjQ0ldeWxfzFgZuan2HcgUtP7N8d1U/mgFwIZMYXpxoHeYj2kjNK
+	 d+gt2G4GYatEIJeEG3pxNL2L9NcUHfFSCzRhNvK7dvVhX2V9wZQXob1GzNzjEQ6RgDf/F
+	 JCbjtpffkgCSZOGxbUIpWn6plHoWvauvE13T+T2DAJxR9RLcHjBIUIh7pvxgZFgopItlG
+	 nick12TuUjDf9S7OOgL3ySw8x9E17d9EYOgZM9tc+KN1gip6E2WcSM4osopiJnTmcox8D
+	 9trcERybdYCpCjbp2Bpmb/R1slIwf/8oh0v6YPAhw0iVDXVRq+TPaaO7GqIWjLVDfkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ya9rJEMU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWP6VAPK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50458606A322;
-	Fri,  4 Dec 2026 12:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929AA606A322;
+	Fri,  4 Dec 2026 12:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ya9rJEMU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B801F000C2;
-	Fri,  4 Dec 2026 12:48:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWP6VAPK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E4861F00897;
+	Fri,  4 Dec 2026 12:49:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388540;
-	bh=IZNceDvtsah3ogbgruBOOROYfhXxwJvmBabUCX8A0qE=;
+	s=korg; t=1796388542;
+	bh=imyCSyOc7b+1QdnDUDHv/Vhg4lvESztJtgWwipufc/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ya9rJEMUhGjdF8iB+zg2hE1l+JVUo0E+n4Lrq7wTUfQnGJNFMKqnhcRVuqZ5W6P28
-	 D74L6EpcDXIawG5x6avq00fOuY7n/lcUsj1EukQPeMPjk05TWeCfTKvxxA/US1TopZ
-	 /TrabdMLcUg6ghyLfZfTbOkHjhJ6HUwCs/RRJJq4=
+	b=zWP6VAPKi0pZhoAa+w+Met5wAICRzH0pfgaZf+UmNCw/VY3178vzCnOZfld3EPcTi
+	 P5GDo9XVgZ10VnkWJYgN054BPF3SNnylk4xDotHIwGxQIBZuxUrTGP0qTkuYj87/Am
+	 2Rl2LC/t7XFUYF3xPNiAOUn3qm2FGYDPEXs3nRo8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Shivank Garg <shivankg@amd.com>,
+	Wei Yang <richard.weiyang@gmail.com>,
+	David Hildenbrand <david@redhat.com>,
+	"Mike Rapoport (IBM)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0656/1059] btrfs: fix xattr replace when multiple xattrs are packed in the same item
-Date: Fri,  4 Dec 2026 19:03:07 +0900
-Message-ID: <20261204100701.042585476@linuxfoundation.org>
+Subject: [PATCH 6.1 0657/1059] mm: improve code consistency with zonelist_* helper functions
+Date: Fri,  4 Dec 2026 19:03:08 +0900
+Message-ID: <20261204100701.067295926@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,250 +71,201 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Wei Yang <richard.weiyang@gmail.com>
 
-commit 858bee1c77857aabcc2327cd32dd8266332de332 upstream.
+[ Upstream commit 29943248af0a8ac3edb808564baa417b40e35521 ]
 
-If we have a btrfs_dir_item item that packs multiple xattrs and then we
-replace the value of one of them (with the setxattr(2) family of syscalls)
-with another value of a different size, we end up not having a fully
-initialized btrfs_dir_item, resulting in a corruption that the tree
-checker will detect at extent buffer writeback time.
+Replace direct access to zoneref->zone, zoneref->zone_idx, or
+zone_to_nid(zoneref->zone) with the corresponding zonelist_* helper
+functions for consistency.
 
-This is because in btrfs_setxattr() when we find a btrfs_dir_item with
-multiple xattrs (due to the crc32c hash of their name being the same)
-we delete one of the xattr items (btrfs_dir_item) and then insert a new
-one, but the deletion and insertion results in shifting existing data in
-the leaf and therefore when the new value of a xattr has a different size,
-the new btrfs_dir_item is placed in a leaf section that was not
-initialized and we only copy the value's data and set the value's length
-in the new btrfs_dir_item, without setting the name, the name's length,
-the key (which must be all zeroes for xattrs), flags (BTRFS_FT_XATTR) and
-transaction ID.
+No functional change.
 
-The following script reproduces the issue:
-
-  $ cat test.sh
-  #!/bin/bash
-
-  DEV=/dev/sdi
-  MNT=/mnt/sdi
-
-  mkfs.btrfs -f $DEV
-  mount $DEV $MNT
-
-  touch $MNT/testfile
-
-  # Add two xattrs that, on btrfs, have the same hash (crc32c) for their
-  # name and therefore are packed into the same btrfs_dir_item.
-  setfattr -n user.foobar -v 123 $MNT/testfile
-  setfattr -n user.WvG1c1Td -v qwerty $MNT/testfile
-
-  # Verify the xattrs are present.
-  echo "xattrs before:"
-  getfattr --absolute-names --dump $MNT/testfile
-
-  # Now replace the value of the foobar xattr with a significantly larger
-  # value.
-  setfattr -n user.foobar -v abcdefghijklmnopqrstuvwxyz $MNT/testfile
-
-  # Check the xattrs have the expected values.
-  echo "xattrs after:"
-  getfattr --absolute-names --dump $MNT/testfile
-
-  umount $MNT
-
-Running it:
-
-  $ ./test.sh
-  (...)
-  xattrs before:
-  # file: /mnt/sdi/testfile
-  user.WvG1c1Td="qwerty"
-  user.foobar="123"
-
-  xattrs after:
-  # file: /mnt/sdi/testfile
-  user.WvG1c1Td="qwerty"
-
-So the "user.foobar" xattr is missing and there was a transaction abort
-when unmounting the fs with the following traces in dmesg:
-
-  $ dmesg
-  [869800.159271] BTRFS warning (device sdi): access to eb bytenr 30474240 len 16384 out of range start 16015 len 25964
-  [869800.159293] ------------[ cut here ]------------
-  [869800.159296] WARNING: fs/btrfs/extent_io.c:4408 at report_eb_range+0x44/0x60 [btrfs], CPU#8: getfattr/2605179
-  [869800.168961] Modules linked in: btrfs dm_thin_pool (...)
-  [869800.190527] CPU: 8 UID: 0 PID: 2605179 Comm: getfattr Tainted: G        W           7.3.0-rc3-btrfs-next-244+ #1 PREEMPT(full)
-  [869800.193726] Tainted: [W]=WARN
-  [869800.194502] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.2-0-gea1b7a073390-prebuilt.qemu.org 04/01/2014
-  [869800.197576] RIP: 0010:report_eb_range+0x44/0x60 [btrfs]
-  [869800.198985] Code: 48 8b 7b 18 (...)
-  [869800.203531] RSP: 0018:ffffce4541937d58 EFLAGS: 00010246
-  [869800.204609] RAX: 0000000000000000 RBX: ffff8dde054b8738 RCX: 0000000000000000
-  [869800.206137] RDX: 0000000000000000 RSI: 0000000000000001 RDI: ffffffffc04c92a0
-  [869800.207645] RBP: 0000000000003e8f R08: 0000000000000000 R09: 3fffffffffefffff
-  [869800.226175] R10: ffffce4541937a88 R11: 0000000000000003 R12: 000000000000656c
-  [869800.227594] R13: ffff8dde14be800f R14: 000000000000656c R15: 0000000000000069
-  [869800.229097] FS:  00007f59023bb780(0000) GS:ffff8de5788ed000(0000) knlGS:0000000000000000
-  [869800.231137] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  [869800.232321] CR2: 0000558dc45e6a78 CR3: 0000000765b16004 CR4: 0000000000370ef0
-  [869800.233783] Call Trace:
-  [869800.234330]  <TASK>
-  [869800.234791]  read_extent_buffer+0x4d/0x100 [btrfs]
-  [869800.235898]  btrfs_listxattr+0x199/0x240 [btrfs]
-  [869800.236912]  vfs_listxattr+0x51/0xa0
-  [869800.237683]  listxattr+0x7e/0x100
-  [869800.238398]  path_listxattrat+0x9e/0x190
-  [869800.239117]  do_syscall_64+0x89/0x470
-  [869800.239877]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  [869800.240914] RIP: 0033:0x7f59024cdcb7
-  [869800.241686] Code: f0 ff ff 73 (...)
-  [869800.245353] RSP: 002b:00007ffd056dcdb8 EFLAGS: 00000246 ORIG_RAX: 00000000000000c2
-  [869800.246892] RAX: ffffffffffffffda RBX: 00007ffd056df2e2 RCX: 00007f59024cdcb7
-  [869800.248853] RDX: 0000000000006600 RSI: 0000558dc45e0470 RDI: 00007ffd056df2e2
-  [869800.250514] RBP: 00007ffd056df2e2 R08: 0000000000006600 R09: 0000000000006600
-  [869800.252295] R10: 0000000000000004 R11: 0000000000000246 R12: 00000000ffffff9c
-  [869800.254105] R13: 0000558dc45e0470 R14: 0000000000006600 R15: 0000000000000000
-  [869800.255931]  </TASK>
-  [869800.256529] ---[ end trace 0000000000000000 ]---
-  [869800.260071] page: refcount:2 mapcount:0 mapping:000000007ccfc77f index:0x1d10 pfn:0x608c69
-  [869800.260075] memcg:ffff8dde00344d40
-  [869800.260076] aops:btree_aops [btrfs] ino:1
-  [869800.260151] flags: 0x17fffc00000402a(uptodate|lru|private|writeback|node=0|zone=2|lastcpupid=0x1ffff)
-  [869800.260154] raw: 017fffc00000402a fffff4adc773d4c8 fffff4adc48f3d88 ffff8de36504ba30
-  [869800.260155] raw: 0000000000001d10 ffff8dde054b8738 00000002ffffffff ffff8dde00344d40
-  [869800.260156] page dumped because: eb page dump
-  [869800.260157] BTRFS critical (device sdi): corrupt leaf: root=5 block=30474240 slot=5 ino=257, invalid location key type, have 46, expect 132 or 1
-  [869800.260161] BTRFS info (device sdi): leaf 30474240 gen 9 total ptrs 6 free space 15629 owner 5
-  [869800.260163] BTRFS info (device sdi): refs 3 lock_owner 0 current 2550294
-  [869800.260164] 	item 0 key (256 INODE_ITEM 0) itemoff 16123 itemsize 160
-  [869800.260165] 		inode generation 3 transid 0 size 0 nbytes 16384
-  [869800.260166] 		block group 0 mode 40755 links 1 uid 0 gid 0
-  [869800.260167] 		rdev 0 sequence 0 flags 0x0
-  [869800.260168] 		atime 1790340637.0
-  [869800.260169] 		ctime 1790340637.0
-  [869800.260169] 		mtime 1790340637.0
-  [869800.260170] 		otime 1790340637.0
-  [869800.260170] 	item 1 key (256 INODE_REF 256) itemoff 16111 itemsize 12
-  [869800.260172] 		index 0 name_len 2
-  [869800.260172] 	item 2 key (256 DIR_ITEM 982728850) itemoff 16073 itemsize 38
-  [869800.260173] 		location key (257 1 0) type 1
-  [869800.260174] 		transid 9 data_len 0 name_len 8
-  [869800.260175] 	item 3 key (257 INODE_ITEM 0) itemoff 15913 itemsize 160
-  [869800.260176] 		inode generation 9 transid 9 size 0 nbytes 0
-  [869800.260177] 		block group 0 mode 100664 links 1 uid 0 gid 0
-  [869800.260177] 		rdev 0 sequence 0 flags 0x0
-  [869800.260178] 		atime 1790340638.38778502
-  [869800.260179] 		ctime 1790340638.38778502
-  [869800.260179] 		mtime 1790340638.38778502
-  [869800.260180] 		otime 1790340638.38778502
-  [869800.260180] 	item 4 key (257 INODE_REF 256) itemoff 15895 itemsize 18
-  [869800.260181] 		index 2 name_len 8
-  [869800.260182] 	item 5 key (257 XATTR_ITEM 751495445) itemoff 15779 itemsize 116
-  [869800.260183] 		location key (0 0 0) type 8
-  [869800.266052] 		transid 9 data_len 6 name_len 13
-  [869800.266053] 		location key (8243121639454149888 46 7229457603934778967) type 0
-  [869800.266055] 		transid 113 data_len 26 name_len 0
-  [869800.266056] 		location key (8608196880778817904 120 162425) type 9
-  [869800.266057] 		transid 8391162079612502016 data_len 26982 name_len 25964
-  [869800.266058] BTRFS error (device sdi): block=30474240 write time tree block corruption detected
-  [869800.266091] ------------[ cut here ]------------
-  [869800.266092] WARNING: fs/btrfs/disk-io.c:336 at btree_csum_one_bio+0x20b/0x220 [btrfs], CPU#7: kworker/u50:7/2550294
-  [869800.268392] Modules linked in: btrfs dm_thin_pool (...)
-  [869800.365851] CPU: 7 UID: 0 PID: 2550294 Comm: kworker/u50:7 Tainted: G        W           7.3.0-rc3-btrfs-next-244+ #1 PREEMPT(full)
-  [869800.368937] Tainted: [W]=WARN
-  [869800.369834] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.2-0-gea1b7a073390-prebuilt.qemu.org 04/01/2014
-  [869800.372778] Workqueue: writeback wb_workfn (flush-btrfs-3821)
-  [869800.374314] RIP: 0010:btree_csum_one_bio+0x20b/0x220 [btrfs]
-  [869800.375915] Code: 89 44 24 04 (...)
-  [869800.380639] RSP: 0018:ffffce4548e3f7d0 EFLAGS: 00010246
-  [869800.382008] RAX: 0000000000000000 RBX: ffff8dde054b8738 RCX: 0000000000000000
-  [869800.383850] RDX: 0000000000000000 RSI: 0000000000000001 RDI: ffff8de091c2ddc0
-  [869800.385710] RBP: ffff8dde196a2000 R08: 0000000000000000 R09: 3fffffffffefffff
-  [869800.387388] R10: ffffce4548e3f500 R11: 0000000000000003 R12: ffffce4548e3f7d8
-  [869800.388973] R13: ffff8dde196a2000 R14: ffff8de36504b750 R15: ffff8dde4c497b00
-  [869800.390414] FS:  0000000000000000(0000) GS:ffff8de5788ad000(0000) knlGS:0000000000000000
-  [869800.392002] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  [869800.393160] CR2: 000055cd6e92ad5c CR3: 00000007cb264001 CR4: 0000000000370ef0
-  [869800.394595] Call Trace:
-  [869800.395113]  <TASK>
-  [869800.395570]  btrfs_submit_bbio+0x872/0x890 [btrfs]
-  [869800.397284]  write_meta_extent_buffer+0x70/0x80 [btrfs]
-  [869800.398940]  btree_writepages+0x141/0x4f0 [btrfs]
-  [869800.400426]  ? get_random_u32+0x8a/0xf0
-  [869800.401417]  ? build_slab_freelist+0x47/0x130
-  [869800.402574]  ? preempt_count_add+0x6b/0xa0
-  [869800.403633]  ? _raw_spin_lock_irqsave+0x23/0x50
-  [869800.404807]  ? _raw_spin_unlock_irqrestore+0x22/0x40
-  [869800.406085]  ? alloc_from_new_slab+0x18f/0x330
-  [869800.407223]  do_writepages+0xc6/0x160
-  [869800.408191]  ? refill_objects+0xd8/0x300
-  [869800.409211]  __writeback_single_inode+0x42/0x350
-  [869800.410408]  writeback_sb_inodes+0x231/0x560
-  [869800.411511]  wb_writeback+0x8a/0x300
-  [869800.412440]  wb_workfn+0xbf/0x460
-  [869800.413291]  ? _raw_spin_unlock+0x14/0x30
-  [869800.414328]  ? finish_task_switch.isra.0+0xb9/0x380
-  [869800.415105]  process_one_work+0x1d1/0x3d0
-  [869800.416633]  worker_thread+0x1c4/0x330
-  [869800.417467]  ? __pfx_worker_thread+0x10/0x10
-  [869800.418452]  kthread+0xfc/0x130
-  [869800.419257]  ? __pfx_kthread+0x10/0x10
-  [869800.420089]  ret_from_fork+0x1f7/0x2c0
-  [869800.420863]  ? __pfx_kthread+0x10/0x10
-  [869800.421654]  ret_from_fork_asm+0x1a/0x30
-  [869800.422484]  </TASK>
-  [869800.422953] ---[ end trace 0000000000000000 ]---
-  [869800.424005] BTRFS error (device sdi state A): Transaction 9 aborted (-EIO)
-  [869800.424010] BTRFS: error (device sdi state A) in __btrfs_run_delayed_items:1162: errno=-5 IO failure
-  [869800.424011] BTRFS info (device sdi state EA): forced readonly
-  [869800.424013] BTRFS warning (device sdi state EA): Skipping commit of aborted transaction.
-  [869800.424014] BTRFS: error (device sdi state EA) in cleanup_transaction:2076: errno=-5 IO failure
-
-Fix this by always setting all fields in the new btrfs_dir_item when we
-replace an existing xattr.
-
-Fixes: 5f5bc6b1e2d5 ("Btrfs: make xattr replace operations atomic")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ adapted to 6.1: use btrfs_set_dir_type() for BTRFS_FT_XATTR ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Link: https://lkml.kernel.org/r/20240729091717.464-1-shivankg@amd.com
+Co-developed-by: Shivank Garg <shivankg@amd.com>
+Signed-off-by: Shivank Garg <shivankg@amd.com>
+Signed-off-by: Wei Yang <richard.weiyang@gmail.com>
+Acked-by: David Hildenbrand <david@redhat.com>
+Cc: Mike Rapoport (IBM) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: 6c48b3ab4ee4 ("mm, page_alloc: pass zone pointer to trace_reclaim_retry_zone")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/xattr.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ include/linux/mmzone.h     |  4 ++--
+ include/trace/events/oom.h |  4 ++--
+ mm/mempolicy.c             |  4 ++--
+ mm/mmzone.c                |  2 +-
+ mm/page_alloc.c            | 22 +++++++++++-----------
+ 5 files changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/fs/btrfs/xattr.c b/fs/btrfs/xattr.c
-index 5bb8d8c863119..d7eb340c818a4 100644
---- a/fs/btrfs/xattr.c
-+++ b/fs/btrfs/xattr.c
-@@ -170,6 +170,7 @@ int btrfs_setxattr(struct btrfs_trans_handle *trans, struct inode *inode,
- 		const u16 old_data_len = btrfs_dir_data_len(leaf, di);
- 		const u32 item_size = btrfs_item_size(leaf, slot);
- 		const u32 data_size = sizeof(*di) + name_len + size;
-+		unsigned long name_ptr;
- 		unsigned long data_ptr;
- 		char *ptr;
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 7951de0ca970e..f0a0288bafc7b 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -1524,7 +1524,7 @@ static inline struct zoneref *first_zones_zonelist(struct zonelist *zonelist,
+ 			zone = zonelist_zone(z))
  
-@@ -198,8 +199,16 @@ int btrfs_setxattr(struct btrfs_trans_handle *trans, struct inode *inode,
- 		ptr = btrfs_item_ptr(leaf, slot, char);
- 		ptr += btrfs_item_size(leaf, slot) - data_size;
- 		di = (struct btrfs_dir_item *)ptr;
-+		memzero_extent_buffer(leaf, (unsigned long)ptr +
-+				      offsetof(struct btrfs_dir_item, location),
-+				      sizeof(struct btrfs_disk_key));
-+		btrfs_set_dir_type(leaf, di, BTRFS_FT_XATTR);
-+		btrfs_set_dir_transid(leaf, di, trans->transid);
-+		btrfs_set_dir_name_len(leaf, di, name_len);
- 		btrfs_set_dir_data_len(leaf, di, size);
-+		name_ptr = (unsigned long)(di + 1);
- 		data_ptr = ((unsigned long)(di + 1)) + name_len;
-+		write_extent_buffer(leaf, name, name_ptr, name_len);
- 		write_extent_buffer(leaf, value, data_ptr, size);
- 		btrfs_mark_buffer_dirty(leaf);
- 	} else {
+ #define for_next_zone_zonelist_nodemask(zone, z, highidx, nodemask) \
+-	for (zone = z->zone;	\
++	for (zone = zonelist_zone(z);	\
+ 		zone;							\
+ 		z = next_zones_zonelist(++z, highidx, nodemask),	\
+ 			zone = zonelist_zone(z))
+@@ -1560,7 +1560,7 @@ static inline bool movable_only_nodes(nodemask_t *nodes)
+ 	nid = first_node(*nodes);
+ 	zonelist = &NODE_DATA(nid)->node_zonelists[ZONELIST_FALLBACK];
+ 	z = first_zones_zonelist(zonelist, ZONE_NORMAL,	nodes);
+-	return (!z->zone) ? true : false;
++	return (!zonelist_zone(z)) ? true : false;
+ }
+ 
+ 
+diff --git a/include/trace/events/oom.h b/include/trace/events/oom.h
+index b799f3bcba823..8c834a0d22817 100644
+--- a/include/trace/events/oom.h
++++ b/include/trace/events/oom.h
+@@ -55,8 +55,8 @@ TRACE_EVENT(reclaim_retry_zone,
+ 	),
+ 
+ 	TP_fast_assign(
+-		__entry->node = zone_to_nid(zoneref->zone);
+-		__entry->zone_idx = zoneref->zone_idx;
++		__entry->node = zonelist_node_idx(zoneref);
++		__entry->zone_idx = zonelist_zone_idx(zoneref);
+ 		__entry->order = order;
+ 		__entry->reclaimable = reclaimable;
+ 		__entry->available = available;
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index a8e990a6aa0c0..bfc94fb823608 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -1925,7 +1925,7 @@ unsigned int mempolicy_slab_node(void)
+ 		zonelist = &NODE_DATA(node)->node_zonelists[ZONELIST_FALLBACK];
+ 		z = first_zones_zonelist(zonelist, highest_zoneidx,
+ 							&policy->nodes);
+-		return z->zone ? zone_to_nid(z->zone) : node;
++		return zonelist_zone(z) ? zonelist_node_idx(z) : node;
+ 	}
+ 	case MPOL_LOCAL:
+ 		return node;
+@@ -2617,7 +2617,7 @@ int mpol_misplaced(struct page *page, struct vm_area_struct *vma, unsigned long
+ 				node_zonelist(numa_node_id(), GFP_HIGHUSER),
+ 				gfp_zone(GFP_HIGHUSER),
+ 				&pol->nodes);
+-		polnid = zone_to_nid(z->zone);
++		polnid = zonelist_node_idx(z);
+ 		break;
+ 
+ 	default:
+diff --git a/mm/mmzone.c b/mm/mmzone.c
+index 68e1511be12de..9e268ee0a34db 100644
+--- a/mm/mmzone.c
++++ b/mm/mmzone.c
+@@ -66,7 +66,7 @@ struct zoneref *__next_zones_zonelist(struct zoneref *z,
+ 			z++;
+ 	else
+ 		while (zonelist_zone_idx(z) > highest_zoneidx ||
+-				(z->zone && !zref_in_nodemask(z, nodes)))
++				(zonelist_zone(z) && !zref_in_nodemask(z, nodes)))
+ 			z++;
+ 
+ 	return z;
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index ba7f386331a65..5b5a64db3f3be 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -4303,7 +4303,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 		}
+ 
+ 		if (no_fallback && nr_online_nodes > 1 &&
+-		    zone != ac->preferred_zoneref->zone) {
++		    zone != zonelist_zone(ac->preferred_zoneref)) {
+ 			int local_nid;
+ 
+ 			/*
+@@ -4311,7 +4311,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 			 * fragmenting fallbacks. Locality is more important
+ 			 * than fragmentation avoidance.
+ 			 */
+-			local_nid = zone_to_nid(ac->preferred_zoneref->zone);
++			local_nid = zonelist_node_idx(ac->preferred_zoneref);
+ 			if (zone_to_nid(zone) != local_nid) {
+ 				alloc_flags &= ~ALLOC_NOFRAGMENT;
+ 				goto retry;
+@@ -4340,7 +4340,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 				goto try_this_zone;
+ 
+ 			if (!node_reclaim_enabled() ||
+-			    !zone_allows_reclaim(ac->preferred_zoneref->zone, zone))
++			    !zone_allows_reclaim(zonelist_zone(ac->preferred_zoneref), zone))
+ 				continue;
+ 
+ 			ret = node_reclaim(zone->zone_pgdat, gfp_mask, order);
+@@ -4362,7 +4362,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 		}
+ 
+ try_this_zone:
+-		page = rmqueue(ac->preferred_zoneref->zone, zone, order,
++		page = rmqueue(zonelist_zone(ac->preferred_zoneref), zone, order,
+ 				gfp_mask, alloc_flags, ac->migratetype);
+ 		if (page) {
+ 			prep_new_page(page, order, gfp_mask, alloc_flags);
+@@ -5152,7 +5152,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 */
+ 	ac->preferred_zoneref = first_zones_zonelist(ac->zonelist,
+ 					ac->highest_zoneidx, ac->nodemask);
+-	if (!ac->preferred_zoneref->zone)
++	if (!zonelist_zone(ac->preferred_zoneref))
+ 		goto nopage;
+ 
+ 	/*
+@@ -5164,7 +5164,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 		struct zoneref *z = first_zones_zonelist(ac->zonelist,
+ 					ac->highest_zoneidx,
+ 					&cpuset_current_mems_allowed);
+-		if (!z->zone)
++		if (!zonelist_zone(z))
+ 			goto nopage;
+ 	}
+ 
+@@ -5544,8 +5544,8 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
+ 			continue;
+ 		}
+ 
+-		if (nr_online_nodes > 1 && zone != ac.preferred_zoneref->zone &&
+-		    zone_to_nid(zone) != zone_to_nid(ac.preferred_zoneref->zone)) {
++		if (nr_online_nodes > 1 && zone != zonelist_zone(ac.preferred_zoneref) &&
++		    zone_to_nid(zone) != zonelist_node_idx(ac.preferred_zoneref)) {
+ 			goto failed;
+ 		}
+ 
+@@ -5604,7 +5604,7 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
+ 	pcp_trylock_finish(UP_flags);
+ 
+ 	__count_zid_vm_events(PGALLOC, zone_idx(zone), nr_account);
+-	zone_statistics(ac.preferred_zoneref->zone, zone, nr_account);
++	zone_statistics(zonelist_zone(ac.preferred_zoneref), zone, nr_account);
+ 
+ out:
+ 	return nr_populated;
+@@ -5662,7 +5662,7 @@ struct page *__alloc_pages(gfp_t gfp, unsigned int order, int preferred_nid,
+ 	 * Forbid the first pass from falling back to types that fragment
+ 	 * memory until all local zones are considered.
+ 	 */
+-	alloc_flags |= alloc_flags_nofragment(ac.preferred_zoneref->zone, gfp);
++	alloc_flags |= alloc_flags_nofragment(zonelist_zone(ac.preferred_zoneref), gfp);
+ 
+ 	/* First allocation attempt */
+ 	page = get_page_from_freelist(alloc_gfp, order, alloc_flags, &ac);
+@@ -6633,7 +6633,7 @@ int local_memory_node(int node)
+ 	z = first_zones_zonelist(node_zonelist(node, GFP_KERNEL),
+ 				   gfp_zone(GFP_KERNEL),
+ 				   NULL);
+-	return zone_to_nid(z->zone);
++	return zonelist_node_idx(z);
+ }
+ #endif
+ 
 -- 
 2.53.0
 
