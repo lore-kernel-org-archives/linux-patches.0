@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385315;
-	b=tKz9WNadEcfYVcB4Njm1RbymRC/SobM8hwZPtPG5X4Cl/VZZcIotJQSMNz/ELmRDpn8P
-	 Tg4WTacdcZhHTYIdI2Wx3uhEJoLLwnEOMlWBf+9QfC1GC+IrYddoDin7Mb3qHwX5ilSYt
-	 W1StEH78bEPEy8o9Ox7WlXsPdMuiFuNA0blxhJ2i66IGyUpxENRtkxe4g2eVwWQ+Mokol
-	 CO4BNqgeDnX8HF0TzM6NfwjQorxcETdcjyCUr76/VS+jdti75XH/vbp+s86Atob9Z3x8e
-	 Cyz+xBQBBrgUgBI7YGs8tMkvkSs2LpgNZygBxzdxuCJoFS3qqK82emjdywrW/Leq6sw==
+	t=1796385317;
+	b=CLESIq2N4sf628vo8bKrgmopDDrRB/Xx2HZXFKHycg7dh6S5BwIME3tW0RRKDsrYEF/v
+	 Os1wQU5uZp0+7bZeJFBipFELaqBuK06pMCq6TYw9q6WsIG6V2LPoa5A8I/v5h8UuS4b6t
+	 t5yZrPzfmVMtS0IEQK1t+RSdbVjUHFdsAMfovw9sQHj4dbpI21OQUfygOdCHCQQoS6kSW
+	 5LHPv1auNBL3KtE7KpTj5ntFyf8c1y/awtFJ6Dr6/7R3LyTDjD8kjdIzZUmGgJvStCu8g
+	 YngFM8fmEIOcShZJ8JLXIy1cNDS9YjBNOUGNQA1P4u8rZ5oPPqDgKRJ34s/52w4oJNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385317;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cy9MCusKP40fLC+V/OYEvzAJdwOAxsPgVuVr5THPdcg=;
-	b=AKErIGBfNkPT8HO47h1ljiLB1RN2TlePVAc/9rCdM6Vv9rPJAsqdGnLRyVzs+bxAMtYW
-	 tLLKMENCvtgVPA8rRF8t0vMzSukgr/c3p3vAFgTjW2PBdBbtgfuB7cEfHjaBopPtteji/
-	 ecoCbIJ9EsuMwVpZaGZL5Kvx9tCePu7bEnSk9iHxyCQBLjqOudAabSXQrnNsbJpas8ZQr
-	 cu+e/q2OrQkYxV2R02nPlUzGuGktfls4XaI7yARpUOYI6CfguJneqnEDursas4t2BvTh2
-	 +PKsQ7njnDv49tefurjI6f8MvBL06+egDT+KFCQx8DZOV7i2ubLGVGKGmb62KgFMbhw==
+	bh=LVwdOUPYiE5Nsp6GRN8Ap7nuPmZDTB1ucDqEAY4Lyak=;
+	b=BMI28WadZmYV9hse5GJ43uyNxZ26wPZux0OpJGgni3rUdV9Dv8vg06PX1tekLy1YEJou
+	 pQU+y/Q+7ECG6ZToCtK/3SkJTVO65WwiQKvF3og6PvXGDBmXW5mompARjdPNvH1EOA4Yw
+	 kwI/rNNrNw/oFNINsO085OQNrbuquLpY9/mABU6xjzIW6wm7FKkL7zI+YW7JnlgdxLJbx
+	 hwjxKd/6DJ+x5Hi2mOuBodqEzIphrMsoCl6GooXWF9woSTXISUgnQ5JgtyjWRQZzbM4+t
+	 y0X4iYGRWC9ZDZaxQZlfEIRTLliBeQax4YiJNc4H2MFf7pdXu9a8kqJ84tjMwKJ1dFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bjIBzqHB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yN/h+Bj0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E9B606A32C;
-	Fri,  4 Dec 2026 11:55:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AAB606A322;
+	Fri,  4 Dec 2026 11:55:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bjIBzqHB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A4A01F000C2;
-	Fri,  4 Dec 2026 11:55:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yN/h+Bj0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0F291F000CE;
+	Fri,  4 Dec 2026 11:55:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385315;
-	bh=cy9MCusKP40fLC+V/OYEvzAJdwOAxsPgVuVr5THPdcg=;
+	s=korg; t=1796385317;
+	bh=LVwdOUPYiE5Nsp6GRN8Ap7nuPmZDTB1ucDqEAY4Lyak=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bjIBzqHBmBwkdpnnjmIY+28TwXorDhmS5mog7jSnig5C+GQs93FYvpuxVv2UTXy5S
-	 aYeWuauBSR392wPyRFxqaDEwvKXmPKM+83LrcDj/mPjXi7wLcThk4p8jL9f2ME0mpO
-	 jsLB8fOWemRo/u2ey43nnwQekwNPoiJGqH2L1qv0=
+	b=yN/h+Bj0VMh/nBIR/oEfjLQPHg9Re4IWhJb2gbvokRYCZaz6btam+3hYLVMGnQUem
+	 QeXlPsgOW/zQM1nYTzVCBlh49obGfCU1IsZIpvC0Lkj8b+8qOGevO/Ua0vxVzqsTkI
+	 P1OnhmHESWqq/D6+HIDAo0sgA3d7nuXn3ozsJBOw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Alexey Dobriyan <adobriyan@gmail.com>
-Subject: [PATCH 6.6 0455/1167] selftests/proc: proc-pid-vm: fix unused variable warning on non-x86
-Date: Fri,  4 Dec 2026 18:58:02 +0900
-Message-ID: <20261204100713.864739957@linuxfoundation.org>
+	Avi Weiss <thnkslprpt@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.6 0499/1167] splice, net: avoid MSG_MORE when the bvec array fills
+Date: Fri,  4 Dec 2026 18:58:46 +0900
+Message-ID: <20261204100715.062479032@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,54 +67,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-[ Upstream commit c4d9005e7e1ee6ce277f47cf53d44fc5b90b287b ]
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-g_vsyscall is only used by the x86_64 test, so clang builds for other
-architectures get:
+commit 8eaa35c6c29ae669949f4b5b0814c3d34c8ed658 upstream.
 
-  proc-pid-vm.c:224:21: warning: unused variable 'g_vsyscall' [-Wunused-variable]
+splice_to_socket() leaves tail at the last included pipe buffer when
+its 16-entry bvec array fills. If the requested length exceeds the
+available pipe data, pipe_occupancy() counts that buffer again and sets
+MSG_MORE even though the pipe is empty. Small TCP transfers can then be
+delayed until the cork timeout expires.
 
-The vsyscall strings next to it had the same problem and were marked
-__maybe_unused for it. Move all of the vsyscall variables into the
-__x86_64__ block that uses them instead, and drop those annotations
-along with the local __maybe_unused fallback that was added for them.
+Advance tail before checking the array limit so the occupancy test
+counts only pipe buffers that have not been included in the send.
 
-Link: https://lore.kernel.org/20261012115330.3777115-1-sashal@kernel.org
-Fixes: 17415606f9d8 ("tools/testing/selftests/proc/proc-pid-vm.c: test with vsyscall in mind")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Andrew Morton <akpm@linux-foundation.org>
-Assisted-by: LLM
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Alexey Dobriyan <adobriyan@gmail.com>
-[ sashal: Dropped the second #ifdef __x86_64__ and its preceding #endif to move the vsyscall variables into the x86 block, keeping the local ../kselftest.h include and omitting __maybe_unused removals the tree never had. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: ca2d49f77ce4 ("splice, net: Fix splice_to_socket() to handle pipe bufs larger than a page")
+Cc: stable@vger.kernel.org
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Link: https://patch.msgid.link/20261031095922.3577591-2-thnkslprpt@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/testing/selftests/proc/proc-pid-vm.c | 2 --
- 1 file changed, 2 deletions(-)
+ fs/splice.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/proc/proc-pid-vm.c b/tools/testing/selftests/proc/proc-pid-vm.c
-index cacbd2a4aec91..fb4b4b648240a 100644
---- a/tools/testing/selftests/proc/proc-pid-vm.c
-+++ b/tools/testing/selftests/proc/proc-pid-vm.c
-@@ -209,7 +209,6 @@ static int make_exe(const uint8_t *payload, size_t len)
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -860,9 +860,9 @@ ssize_t splice_to_socket(struct pipe_ino
  
- 	return fd1;
- }
--#endif
+ 			bvec_set_page(&bvec[bc++], buf->page, seg, buf->offset);
+ 			remain -= seg;
++			tail++;
+ 			if (remain == 0 || bc >= ARRAY_SIZE(bvec))
+ 				break;
+-			tail++;
+ 		}
  
- /*
-  * 0: vsyscall VMA doesn't exist	vsyscall=none
-@@ -225,7 +224,6 @@ static const char str_vsyscall_1[] =
- static const char str_vsyscall_2[] =
- "ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0                  [vsyscall]\n";
- 
--#ifdef __x86_64__
- static void sigaction_SIGSEGV(int _, siginfo_t *__, void *___)
- {
- 	_exit(g_vsyscall);
--- 
-2.53.0
-
+ 		if (!bc)
 
 
