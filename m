@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388168;
-	b=3ssqbHmT9mr/LQx+VAOkh31cMxao6C7BAW/EE710bX4T9DD6uKXclqfLmr+rz4x6Z4Xr
-	 FDZeXRMdqH97mf9ymgam3SMrLfUy8vUaCZm3hykHpEahFzrx1F/4EP3QhACEnYC1qJlEd
-	 V/UByLN0+Wma8vV7EVGO9FcxI/RH7WPBNA/n0jWWqdmyX0zEguVEp8fiyQI9Lq8I9nxbs
-	 63R4P0yiQj3X/y1NQkQ+GKhNllWS2Y40/ZqwImerTTSGpWYOKTzvxCJtgWEIyikPD3E+b
-	 tjiOBOvcv02dxkHxSZ/eLobgUyLL+8JzvHrr4c1CcnD/t2bBRV5jVgFLGNAEJpQuF+Q==
+	t=1796388170;
+	b=ZM560JwPhONdSOxTU8kioscTYxNMTLTMar2+8vJtbrGMegFzPMg+QpHUFpTxiaxOv8S7
+	 gQqVi0vWpeEjwPKD/TEWX2o8tYad6/oNKxB0br3VoD6XJENghtO9OjEnzEYR4dmFB1pwJ
+	 iUEskGlXAsu+KXutjvQamRLpHkrLdoCNpLLi2cslKA2Fk0UokD67Lp1gLLvWAGS/gMRWT
+	 kTi2la3dZIIAJ4wARFJefpP8Y9kH5ki5F9qQBfbqec6/NYyIfk4fi9+CD2YezBLAvHIPy
+	 r9fAzx6ErhClp0AAMOYLtwMu4qrvcrZmspzL1ch0d09IqdSviOFqQrFrh9iwRbV/6JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388170;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6TyZLrPQQP9Xi5EPoJdNyOq8Q95YYFlNYMV69kFht8M=;
-	b=0ILvyniONOGGARhcQAKEeD6VScPVDAd49tM05nnV1lUDKnHTXDN1dfUc3JeFfcIWr2vI
-	 AN43D1ieXHLclGXRnRdvjSpEkPXdkxr5irNhukMq1Ky3DMtKbOFLNgrjNH3SFDIN32xaU
-	 edhEflNzbztoDRDSQcq+Aeg2omOgrOmBNlxba2OaQgqOpyLYmvsJV0EuC317BUgzUmfTD
-	 TS9Nf6HzM0DEvjdli90gnhCx5VWAEy7UocJtbeekiNAAshiLisuR+tUz422l+sghTIgdQ
-	 C2mVGC0rI4k255R8UN8zCW0EjTRxOwl1dBUOGY0DFjcEQnKeB3nXRXzHc9reZhjLoZg==
+	bh=ncCgWqAOTpiRL0N1ROywP0AZnBkDzhOAZcPJmehn+fg=;
+	b=bLf/+Id2k5gKU+HYSFvW9DCoNGvvZ/BNjiexjynSDT0b7Ha1PaL4zWRMtwYDrqaTKsC7
+	 aZHhEi4ZcnzpbNB7s4ivQjvPfWwZpokcN0vh4mmlsMdlzevYTM2GpmD0HF4AURpbx7UAN
+	 jmXDJ6+XlWxiO+sUehzM49Z36r0o/iAIFhC0b+Q+d27nxKRJm2lzdKHwV4tfy79N6Vawb
+	 O6N+tlOAA59Vqxzu+vHyifiAXm+K8olNdRfQt8+v5tW9C56v4uzoOxgSeJyBUh6bG98X7
+	 orz3MeXUKxp+X9ZHedlfXoOQNlcjEOIpt3tyyHybE3PwDePK78iA8QjccnCyD9EBK3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dEVeHDYF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pzDkFRUb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7D4606A32C;
-	Fri,  4 Dec 2026 12:42:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71E9606A32C;
+	Fri,  4 Dec 2026 12:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dEVeHDYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F051F000C2;
-	Fri,  4 Dec 2026 12:42:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pzDkFRUb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B911F000C2;
+	Fri,  4 Dec 2026 12:42:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388168;
-	bh=6TyZLrPQQP9Xi5EPoJdNyOq8Q95YYFlNYMV69kFht8M=;
+	s=korg; t=1796388170;
+	bh=ncCgWqAOTpiRL0N1ROywP0AZnBkDzhOAZcPJmehn+fg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dEVeHDYFEV7/6HszCHGFWGPLUExaCMPZstNbuMJLWyeqpdXDWvtC/qcwQ0OchOnpP
-	 MSvyomAuqbl1aZkwWSqvQo68QHkHF3dQlIhMQ/8V1wg/NToPn7p7XQJdmJG+i0NHvA
-	 88V2l+7BK/Pll2q3VhxnLqv25ptZocfPKgPzFFCk=
+	b=pzDkFRUbXuYR7suFB9JIql7p+FKl/M0OwN/EoY1lfS6f7GP9dCscnX9sld7HjW/i1
+	 5FRcF3FTscDtEM28w8kJXw6bWR8ARAAZAd7bPO531xk4DvHNy8Od9CeOpQgYsY+IlT
+	 tdTbxkem9DJQnwM3anFKVcTBWBOmTO88HNN8+b/I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.1 0511/1059] Bluetooth: hci_qca: fix use-after-free in ibs debugfs files
-Date: Fri,  4 Dec 2026 19:00:42 +0900
-Message-ID: <20261204100657.483377065@linuxfoundation.org>
+	Rishikesh Jethwani <rjethwani@purestorage.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.1 0494/1059] tls: only install push_pending_record for a TX context
+Date: Fri,  4 Dec 2026 19:00:25 +0900
+Message-ID: <20261204100657.032223870@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,62 +67,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Rishikesh Jethwani <rjethwani@purestorage.com>
 
-commit eeca795cec6d9c6c193c2c1bd0cb26cde44f9fc3 upstream.
+commit c47e766c5307c06a78304582b2b5b5ab01ee1358 upstream.
 
-qca_debugfs_init() creates an "ibs" directory under hdev->debugfs and
-stores pointers to fields of struct qca_data in the debugfs files.
-qca_close() frees qca_data without removing that directory, while
-hdev->debugfs is only removed when the HCI device is released. The HCI
-device can outlive the driver data, for example when an HCI socket still
-references it, so reading or writing one of the ibs files then
-dereferences freed memory.
+tls_set_sw_offload() assigns ctx->push_pending_record for both
+directions, but the hook is a TX-side dispatcher. On a socket whose TX
+side is HW offloaded, tls_set_device_offload() installs
+tls_device_push_pending_record(); any later TLS_RX setsockopt
+overwrites it with tls_sw_push_pending_record(), because
+tls_set_device_offload_rx() itself calls tls_set_sw_offload(sk, 0, NULL)
+for the software half of a successful HW RX offload, and so does the
+fallback when the RX offload is declined (NIC with TX-only offload,
+tls_dev_add() failure).
 
-Store the directory dentry in struct qca_data and remove the directory
-with debugfs_remove_recursive() before qca_data is freed.
-debugfs_remove() waits for callers that are already inside the file
-operations, and any later access fails with -EIO instead of reaching the
-debugfs helpers. This covers the two writable files as well.
+>From then on tls_handle_open_record() (a TLS_SET_RECORD_TYPE cmsg after
+a MSG_MORE send, or the close path with a pending writer) runs
+tls_sw_push_pending_record() against priv_ctx_tx, which is a
+struct tls_offload_context_tx, not a struct tls_sw_context_tx, and
+reads open_rec from inside the offload context. On x86_64 without lock
+debugging that field overlays sg_tx_data[2].dma_address, which is never
+set, so the push is silently skipped and the data buffered by the
+MSG_MORE send is later sent under the cmsg's record type, e.g.
+application data in a handshake or alert record. Enabling
+CONFIG_DEBUG_SPINLOCK, CONFIG_DEBUG_LOCK_ALLOC and CONFIG_LOCKDEP, but
+not CONFIG_LOCK_STAT, in the tested x86_64 configuration moves open_rec
+over sg_tx_data[5].page_link. Once populated, its page pointer and
+scatterlist flags are interpreted as a tls_rec pointer and dereferenced
+while reading msg_plaintext.sg.size.
 
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261102113654.8724-1-25031212351%40stu.xidian.edu.cn
-Fixes: 0ff252c1976d ("Bluetooth: hciuart: Add support QCA chipset for UART")
+Only set the hook when initialising the TX side.
+
+Found by code review while developing TLS 1.3 HW offload rekey support.
+
+Tested with HW TLS TX and RX offload on Mellanox ConnectX-6 Dx (Crypto
+Enabled): after setting TLS_RX, send() "AAAA" with MSG_MORE, then
+sendmsg() "BBBB" with a TLS_SET_RECORD_TYPE cmsg for a handshake
+record. Without this patch the peer receives a single handshake record
+"AAAABBBB"; with it, an application data record "AAAA" followed by a
+handshake record "BBBB".
+
+Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
 Cc: stable@vger.kernel.org
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
+Link: https://patch.msgid.link/20261102213011.4191020-1-rjethwani@purestorage.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/bluetooth/hci_qca.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ net/tls/tls_sw.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -161,6 +161,7 @@ struct qca_data {
- 	struct delayed_work ctrl_memdump_timeout;
- 	struct qca_memdump_data *qca_memdump;
- 	unsigned long flags;
-+	struct dentry *debugfs_ibs_dir;
- 	struct completion drop_ev_comp;
- 	wait_queue_head_t suspend_wait_q;
- 	enum qca_memdump_states memdump_state;
-@@ -649,6 +650,7 @@ static void qca_debugfs_init(struct hci_
- 		return;
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -2971,7 +2971,8 @@ int tls_set_sw_offload(struct sock *sk,
+ 		}
+ 	}
  
- 	ibs_dir = debugfs_create_dir("ibs", hdev->debugfs);
-+	qca->debugfs_ibs_dir = ibs_dir;
+-	ctx->push_pending_record = tls_sw_push_pending_record;
++	if (tx)
++		ctx->push_pending_record = tls_sw_push_pending_record;
  
- 	/* read only */
- 	mode = 0444;
-@@ -724,6 +726,9 @@ static int qca_close(struct hci_uart *hu
+ 	rc = crypto_aead_setkey(*aead, key, keysize);
  
- 	hu->priv = NULL;
- 
-+	debugfs_remove_recursive(qca->debugfs_ibs_dir);
-+	qca->debugfs_ibs_dir = NULL;
-+
- 	kfree(qca);
- 
- 	return 0;
 
 
