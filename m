@@ -1,57 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382519;
-	b=i5Eo/l0h+WLFHr5qrdGUsjO5yKGiRrfmClF7++lKNjnxQm5jiEYfucdLRr4GNXutlqru
-	 A8QzRQiGjQXi58xUoF8SV94ehDq+SU1N+Cp6KLFwPV5i0jXKh7f4Coc0cgNpKYDlAEMWf
-	 MVcw0OY8JJk9D4bLATeN9zNIhJtMU2+0YA8qHywNZY+hVOXJc/uXtMIWAibAdg0fWKBcj
-	 Edo/QihGQI2QHkwYIYVO4zl2l2Kn8jqBBlpliPFrGa3u33eVkrJu+x52sjQR4Lj411Ahm
-	 cidyT6I+jqMx90Fs1itXtfX+uWE4LBvTTpfL4qSvnQETBY+yRIIS7WaiQ5bBI3EVdnA==
+	t=1796382522;
+	b=LzDpvm4vMjuBrt9Mk2e7ut6uj1wWrEQiNKdOfzh8KvlowxhchZ/8kRoFv8NzjycV2WnF
+	 HH72w0hu4vh71J/8ZHID0ey+AT8xSZhlly1zlQ8FV3YGZ0isFTCHBd9H3zeb/W75IJtxF
+	 uZkYdh2ZoEKacS7mEfocCI7aXZSf93EdQP0FWGA2W/m9r38bKrumsE00hppquCXjkCUkZ
+	 f3zQi/y5/ywJuEl+QlI2Pwu4dhAoKW0zvDm6H8O3St12xt+VvBIeqvyLVtMvZQa1u4/86
+	 d6xcxBBIeAjOgBeVUxX1vZbTyGIgqkQ+ymAuV2EOzBuBfp1G4l1JrYebQ9EW8dOVttw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382522;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8Ky/kY2gUePqXn6OVk8WrZC8P9E7xmIe/ZLC10om4jc=;
-	b=3IzFLuqBpGlP2EcssiAis9nAMAOceF6aeblUw49/Ve5XgfvksAnqF5O08MqEci+zSZR6
-	 /C7U+UpzwoCpBoUbmai5+nqVjfxf9Q9l6Pc+ivU8wrQ7YyFes5pDjTy3kb+UFLMtsftyT
-	 /v//RambkkmwpjeCslyk/ZIgSIhPGkDHV+qPgdck7TqsH/Rm9L/FOLToPvdihn9fE02Ax
-	 5prRLRA7ZelywHRnevtt9M+9qZ5LByKclYYwwdhJA3KoXZYfj8p+5//tSyp4Zfgm1V2wH
-	 2/ucVWPVCxqcgs6OjixEEKoXNNC/CAHILLba4xgKfhmIghGUgYSi3k2Y1VE8vDINFVg==
+	bh=WFI+LGXmzm1Mpyx+ZqRbSrCvwhjG5hnbsFgCOzLgPao=;
+	b=dUXbYApVvMKHnu3QAnamdcDUV88KDzazQ2D3hYL7VbNzNYKRg2QJIK36xll0812yP5Rf
+	 SlkJ5sep3veY7VC7gjtsma4NulyDvSVx0PRq3erNTKQ6nNQka39A/+rg+1J8aF0y4OyI5
+	 rVBbTl3rkl7RY8Ik3SBvB3IorvDe6t9ooNrs163nqBLix+4fTkXrgNLbH5o0e2BbG9AMM
+	 RfPFjMtaWm9KL+IU8r8Nga71L0r6fZyqPHHWjeinDmzhkE/6B5g0vBr6F7nL/qotX9Hkx
+	 PXJQDjR7d8qHyIMFcKFo32ojKi5mbCcoACeNN9hkEpUJIjo+UnwOjLmO23Pq8l95gQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pXXY2gvg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gq9+vtTG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C6F606A32D;
-	Fri,  4 Dec 2026 11:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F672606A322;
+	Fri,  4 Dec 2026 11:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pXXY2gvg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349561F0093A;
-	Fri,  4 Dec 2026 11:08:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gq9+vtTG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787E51F000C2;
+	Fri,  4 Dec 2026 11:08:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382519;
-	bh=8Ky/kY2gUePqXn6OVk8WrZC8P9E7xmIe/ZLC10om4jc=;
+	s=korg; t=1796382521;
+	bh=WFI+LGXmzm1Mpyx+ZqRbSrCvwhjG5hnbsFgCOzLgPao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pXXY2gvgMx8pMJ3IquXHGC/3DvaciQbgMHA4GAPOz+vBGm5XauOS0dsuDIFlh74Hq
-	 AZJL1wOWISVjUA/UxuJfdQ4KYbSJxrIOsKfkXOD5rDjcbiqf1XWTwYazQsPBsMD2TA
-	 qnEKSnV92FPrVLaELd9t7OlgNZO5mO1L07g5kVAI=
+	b=Gq9+vtTG5FYsBRSTThE+q69WZFqO7B3lLF//XGZssPDNU+tcQ6mFrak+sd77/PQ6r
+	 viNJq/OOxnCWkwCl+thAi4kWl8PN19tbnFBEX/B4uHEwQlF86WHWbiQsYkvhuf5368
+	 3ifvQooIgrvl3HE3QVZyjfr7ogJcOvTMykREKMzQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Harry Yoo <harry@kernel.org>
-Subject: [PATCH 6.18 488/703] mm/mempolicy: use one node set for interleave weights
-Date: Fri,  4 Dec 2026 19:06:27 +0900
-Message-ID: <20261204100640.784420320@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Wayne Ho <wayneho219@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 453/703] hwmon: (sht3x) Fix overflow when writing alert limits
+Date: Fri,  4 Dec 2026 19:05:52 +0900
+Message-ID: <20261204100639.837886252@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -73,74 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Morton <akpm@linux-foundation.org>
+From: Wayne Ho <wayneho219@gmail.com>
 
-commit d7e3ce464470d0ff90b4a0ac87df9b3b7d8258da upstream.
+commit e6872defbb2eb1dc61b3ea168ca13e1362efbd86 upstream.
 
-Switching weighted interleave back to automatic mode while memory is being
-onlined can cause a kernel divide error on x86, and a panic if
-panic_on_oops is set.
+limit_write() encodes the limits with 32-bit arithmetic, which overflows
+for the largest accepted values:
 
-reduce_interleave_weights() scans N_MEMORY three times, but hotplug can
-cause N_MEMORY to change at runtime - and torn reads on that nodemask can
-cause a total sum of zero bandwidth.  A node that was hot-unplugged and
-then hotplugged back can then cause this loop to generate a div/0.
+  (130000 + 45000) * 24543 = 4295025000 > U32_MAX
+  100000 * 42950           = 4295000000 > U32_MAX
 
-Record the nodes visited while summing their bandwidth, then use that same
-set when scaling and reducing the weights.  This gives us a consistent
-state even if N_MEMORY changes.
+Writing 130000 to temp1_max therefore programs -45 degrees C, and
+writing 100000 to humidity1_max programs 0 %RH, so a limit set to its
+maximum makes the alert fire instead of never firing. Reading the
+attributes back returns the cached values, so this is not visible from
+sysfs.
 
-Link: https://lore.kernel.org/20261030161046.1497894-1-gourry@gourry.net
-Fixes: e341f9c3c841 ("mm/mempolicy: Weighted Interleave Auto-tuning")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Rakie Kim <rakie.kim@sk.com>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: <stable@vger.kernel.org>
+Use 64-bit arithmetic and clamp each result to its field width. Even
+with 64-bit arithmetic, 130000 encodes to 0x200, which overflows the
+9-bit temperature field, and 100000 encodes to 0x10000, which is still 0
+after masking.
+
+Prepared with the help of an AI coding assistant (Claude); I reproduced
+the bug and tested the fix on hardware.
+
+Fixes: 7c84f7f80d6f ("hwmon: add support for Sensirion SHT3x sensors")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-hwmon/20260725222229.EA69B1F000E9@smtp.kernel.org/
+Signed-off-by: Wayne Ho <wayneho219@gmail.com>
+Link: https://patch.msgid.link/20261113054857.97048-1-wayneho219@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/mempolicy.c |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/hwmon/sht3x.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -184,15 +184,22 @@ static u8 get_il_weight(int node)
-  */
- static void reduce_interleave_weights(unsigned int *bw, u8 *new_iw)
- {
-+	nodemask_t nodes = NODE_MASK_NONE;
- 	u64 sum_bw = 0;
- 	unsigned int cast_sum_bw, scaling_factor = 1, iw_gcd = 0;
- 	int nid;
+--- a/drivers/hwmon/sht3x.c
++++ b/drivers/hwmon/sht3x.c
+@@ -387,8 +387,8 @@ static size_t limit_write(struct device
+ 	 * adapted for fixed point arithmetic and packed the same as
+ 	 * in limit_read()
+ 	 */
+-	raw = ((u32)(temperature + 45000) * 24543) >> (16 + 7);
+-	raw |= ((humidity * 42950) >> 16) & 0xfe00;
++	raw = min(((u64)(temperature + 45000) * 24543) >> (16 + 7), 0x1ff);
++	raw |= min(((u64)humidity * 42950) >> 16, 0xffff) & 0xfe00;
  
--	for_each_node_state(nid, N_MEMORY)
-+	/*
-+	 * N_MEMORY can change while wi_state_lock is held. Remember the
-+	 * nodes contributing to sum_bw so all passes use the same set.
-+	 */
-+	for_each_node_state(nid, N_MEMORY) {
-+		node_set(nid, nodes);
- 		sum_bw += bw[nid];
-+	}
- 
- 	/* Scale bandwidths to whole numbers in the range [1, weightiness] */
--	for_each_node_state(nid, N_MEMORY) {
-+	for_each_node_mask(nid, nodes) {
- 		/*
- 		 * Try not to perform 64-bit division.
- 		 * If sum_bw < scaling_factor, then sum_bw < U32_MAX.
-@@ -211,7 +218,7 @@ static void reduce_interleave_weights(un
- 	}
- 
- 	/* 1:2 is strictly better than 16:32. Reduce by the weights' GCD. */
--	for_each_node_state(nid, N_MEMORY)
-+	for_each_node_mask(nid, nodes)
- 		new_iw[nid] /= iw_gcd;
- }
- 
+ 	put_unaligned_be16(raw, position);
+ 	position += SHT3X_WORD_LEN;
 
 
