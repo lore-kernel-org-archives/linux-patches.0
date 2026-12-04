@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386622;
-	b=1WtsAISquBdY0DuL1WzHXqJYRvG4l67YgsR791tdBE8b/D2CLj383HNYbfoZQ8hSan7a
-	 yhU8awERQuG1UHJquTqX6EmWyB+8fjcMwND83PACacdM7Gtnmi3d908nI9UBPoNeIP8hc
-	 39JBZ1aEorrYFdj8DDVzssN0/GcW/U1xW8YO9gX2VkG5eKtQ2AdXZl2s4EqWu0PNV44U0
-	 YkDcFSM+ClI3yxNGoxsz6lsTBfiTKeJ+jfLkQi+ZwAvs87c/79G9p1eq3bTXh+lDmEKog
-	 qjjCXaNBSIM+laha7A9F/+yA108My9CX/lOW+x0Uv8bp3fITKQ8/I53ZKuWwQV9wsJA==
+	t=1796386625;
+	b=eJC2dKKqBUg3n8gGm4EisLzCvHT4yi0+d9gfQU5VHsQE/cvbUHcB9wYO6QV1X97AchIq
+	 a+5ZCntGi78nFrY34n7Nth0527ykTtp2v48X3jrLRZhXvSswNSzfySI2rPBiJDk4ow9DQ
+	 XTYc81YBlFKPwg98weOAxsUbJz6XsD8jbKnUQO4/mmgGr5FD3RwQZpRxu8LYk8YbIb8JI
+	 Iheu8DWfCc+ii1ep2BMmf+78VHmV5FNYFuzcexjnQmkdrLRSbp3aN/T4+rs4onHUm4Kwu
+	 SFUcrT3BALNCDi+y/iwrQ4TYd5duAfQ+KzTIa/huS/wm4GmeloMybD3t0GQ/mfM0Reg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386625;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YXWCwelISr07iZWhknZJVzznOYT+cpXLMTEhXt8B/tI=;
-	b=pj5nC3gZDxZVzlMzAq/1mJysXvnxxphQgCwFOgb5SLmLw+1f5jEMsx1fBoePCATNZtur
-	 7qofTDOmMn5aMtRdfrMjqeq1wyq9e00AWF+b19cbm8vk35JIG8HjAhPo9FzSPfrwCg1qy
-	 JwK/fNT4v764Ldtxq2mbevx26wowP3O5hzqzduk8OGCI0tMxPoZP5MXBO+3Hi57iC8oSL
-	 DjjT26/bSoHO7prm02qiDjaPmvLsEFWIqvnj6aJbuG/MQT7WQKQEqo+L1rt5fSCVQ8Eua
-	 PGXTwDtD2tgoB68EeUm19lmF44IXe/nSo3EWThfvYPkQ2/QuzQlccBMlMSlREKJRmuw==
+	bh=1vq0n2z2AFCBUPR2bHGeKFdX1MqIM58f2p3M99l7Hmc=;
+	b=sxaIrZ5li8esY0Y7WtaUR7QPFUrv+4ACahcKNoHWxV2f5d+VnxTO+bd1jav8kMGSaUjk
+	 wcrjgfGOgGZ/BCE1iXQm6Xcyhv8Z0OP1o7waJvQKcVKJBxOlKiblJ5Hh/8PugwTYO2Kkq
+	 nnmUtUg7tOOR3Rrm97hGny//U0QG3NpI/rq3Y2A5TNYD8cTa27dt4e+U+zOqg1LEyjE1H
+	 JgJCTDEYLuyXkpE49x5WgGOGlB/rrrOjFNqBMKOZrSDGfnStzXSIusThLlevgi5agQU7Z
+	 fxgls0ZZVNXwh1dJW8AwUVSuF9E6gpblti/u9r4EmXC+Mc/o9OTGtShRw+Pc21KwyLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YoBLFxeD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FTg68KG7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2525606A32D;
-	Fri,  4 Dec 2026 12:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AC2606A32C;
+	Fri,  4 Dec 2026 12:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YoBLFxeD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5301F000C2;
-	Fri,  4 Dec 2026 12:17:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FTg68KG7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B191F000C2;
+	Fri,  4 Dec 2026 12:17:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386622;
-	bh=YXWCwelISr07iZWhknZJVzznOYT+cpXLMTEhXt8B/tI=;
+	s=korg; t=1796386624;
+	bh=1vq0n2z2AFCBUPR2bHGeKFdX1MqIM58f2p3M99l7Hmc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YoBLFxeDhvR2EI1EF+iw6K+icJIFzT0VXK1bFzihc60D0vlg7N70kf+3C0NNzNjES
-	 A6sxkXVmzqTsth0ayXyc3VMAlZCrzlFEphqMv3kvmbNGAWkcboAEw9ywVbeqtLmkO1
-	 S9+/2ycmcAhau3k+Vo7mfQioLt37Qhae6eiKlesA=
+	b=FTg68KG7SwP1cMjR5NdzGpzWfn2QeSxgDkJWAGbSqA4OEkfktVXl3rfuXp7n/Ouev
+	 QHhgb074MTGbMTtEMxXQY61+WDLSCzBz/3JfPKFHTgLHS0jvLVZorf/KxaJyd2yHnu
+	 4z9JXDsZhA0ZDy5i1RQy2d3MNVQtPu9a/IQXr8ZM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Steffen A. Mork" <linux-dev@morknet.de>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.6 1025/1167] fbdev: fm2fb: Fix iomem access
-Date: Fri,  4 Dec 2026 19:07:32 +0900
-Message-ID: <20261204100728.901208045@linuxfoundation.org>
+	Rosen Penev <rosenp@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.6 1043/1167] hwmon: (dell-smm) Reject out-of-range pwm values
+Date: Fri,  4 Dec 2026 19:07:50 +0900
+Message-ID: <20261204100729.370073508@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,32 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Steffen A. Mork <linux-dev@morknet.de>
+From: Rosen Penev <rosenp@gmail.com>
 
-commit 7d4a8a804cd1a3bcaa1a9a38e87517ead3130ca1 upstream.
+commit 7494b0c50c9fcd9f9f5235777bb506dd45676557 upstream.
 
-This driver has not been tested for at least twenty years. In the meantime,
-the frame buffer API has been updated. This patch addresses this issue and
-makes the driver functional again.
+dell_smm_write() scales the value written to pwmN with
 
-Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
+	DIV_ROUND_CLOSEST(val, data->i8k_pwm_mult)
+
+before clamping the result to the valid fan states. The rounding adds
+i8k_pwm_mult / 2 to val first, which overflows for values near
+LONG_MAX and wraps to a large negative number. That is then clamped to
+0, so writing a huge value turns the fan off instead of running it at
+the highest speed. With the default fan_max of 2, writing any value
+from LONG_MAX - 63 up to LONG_MAX selects fan state 0.
+
+The pwm range is well defined, so return -EINVAL for values outside
+0 to 255, as is the convention for pwm attributes.
+
+Fixes: e7f5f275c62a ("i8k: Implement hwmon based fan speed control")
 Cc: stable@vger.kernel.org
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261118040417.19049-1-rosenp@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/fm2fb.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hwmon/dell-smm-hwmon.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/video/fbdev/fm2fb.c
-+++ b/drivers/video/fbdev/fm2fb.c
-@@ -257,7 +257,7 @@ static int fm2fb_probe(struct zorro_dev
- 	strcpy(fb_fix.id, is_fm ? "FrameMaster II" : "Rainbow II");
+--- a/drivers/hwmon/dell-smm-hwmon.c
++++ b/drivers/hwmon/dell-smm-hwmon.c
+@@ -874,6 +874,9 @@ static int dell_smm_write(struct device
+ 	case hwmon_pwm:
+ 		switch (attr) {
+ 		case hwmon_pwm_input:
++			if (val < 0 || val > 255)
++				return -EINVAL;
++
+ 			pwm = clamp_val(DIV_ROUND_CLOSEST(val, data->i8k_pwm_mult), 0,
+ 					data->i8k_fan_max);
  
- 	/* make EBU color bars on display */
--	ptr = (unsigned long *)fb_fix.smem_start;
-+	ptr = (unsigned long *)info->screen_base;
- 	for (y = 0; y < 576; y++) {
- 		for (x = 0; x < 96; x++) *ptr++ = 0xffffff;/* white */
- 		for (x = 0; x < 96; x++) *ptr++ = 0xffff00;/* yellow */
 
 
