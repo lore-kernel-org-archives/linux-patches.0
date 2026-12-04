@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382564;
-	b=0ufu4j/umwAr8F/S384xX8dtIa/gMFQ4uTqLb4DW4PqWhJ2ot8kR85xUVFKX9pIh1PCw
-	 v+YYajlg6NccF3mh16PaqzJjpQiTfPL1AAoyCG3gX01lx04eNfXwwqpScFyaPyWOi97r5
-	 tZlpivEDli+0WqjDkTRkJkucoambbu2SytPuJytThWc0PfY81kWjNWIxZR8N2Al0+U3Ob
-	 EWdp3jMdqBcEX5wXJbvGHw/Yr4gsrKDVjtcnpY0SHAP2GD028Qebej9pr1hkPArOLLk+l
-	 7rZvzarWSuOt42FJukPlKYM22ERCKwn3/YwJGAASJ5zhSB3LZejtqD00hgvAujPODGA==
+	t=1796382567;
+	b=x/0ovtpJFIYxsCyMYWvI6qMWFoSTq5ufMCS0O5iiYD8khXwPVn/sbyzEF8vDWwBCtD72
+	 qxdDzzSD3I+zwUN9g+AvXPRVlhUH5cj+CqPZu5jRWCBXLOM1IMCQf8gnsXYaL+Lf3Lt4R
+	 6z5xmUI2GQCorqSt4zCzcaj1irCNMQCEd6TxZD/TZKIglCSeHxwpVeWPpzVRLTlImh6YB
+	 c1xf4zEYswnhJ6sXXaUFME2+LXH9Ag+CrbLjfRwJN3e8ssFWltJtouvTThMMFCK0v8h8a
+	 zkWEJh4Wj2+aEM6rwRgKo4WzUd2Is+NhgEx8xfiN5+xxvBadGrsoBON7EDRufUQW1oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KT0D+siEEIBbunbpxRuqxL2MZNAcUdJIWr5m3sVF5wQ=;
-	b=csmL3mjRDTdh4i7wHKJWN8h4wBdTmf3GtrGYmLfaT6QnKNmFKHRzUh2IMc5B/PxdCRbT
-	 PZonMiYLWBz3TPsbNGHQC12/q30JwLNqEIR1qgd/ysxJnU+gcggLCe23K+taB/C+DNiZC
-	 Ji2Y0Gj6LvQKD32WmEEWm0Zs52P+ljEM0HvomEx9PqJeAwNOH2teV97oQxfA8fIjcbuSZ
-	 7vNgJJGxLLMz7aIiXvaZHBIDgtVAdIDm8a/eX28qhxIDJNmCCbKOpHXuG1PK5h3iHVEHa
-	 o6mIbRuzAAgN66W3HGL5UXpLnqYfKBQ4FDPEm4PFPWLwkRPN2P/7GnIX4WKd0v3R+2Q==
+	bh=E1l+RFyFOCqo8aJxiUcT6YZZXJkFsRKydqVeC1aOfhM=;
+	b=0RrL8Gi1LBqYJmTswPvwQQ6xLEdMMSCW49NMOnsmvvp+xa7LKZj/94Mxl6lQ+RyQAcfu
+	 20P+YOoQhhUROf2rM/jJX1lNUYLtCaVmWZ078Fdtk3rkwTRen0hUJGjLEA45SnyMz8vB6
+	 htpF/TnYcvVZic2l6IMSPdllEYGk4c0wg+kQ5mPCOwkqEClKdY7mKth9ud7w6JcU+up8E
+	 L5XgdQrSH974qEIQOpdSDkSZkdJIMlQj7BJMcoLGdvCVaw+q3uiOOBh/9Vd0gBat/ZTE+
+	 603aTWkRnxWIBR9+H27W1njjxtiRTiVxQAbLUo0CdxolkXFvZ/lJNq9o+sY3YpgGqOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AzjZ4X+f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z3PvRN8M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE719606A330;
-	Fri,  4 Dec 2026 11:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3F4606A322;
+	Fri,  4 Dec 2026 11:09:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AzjZ4X+f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281F11F000C2;
-	Fri,  4 Dec 2026 11:09:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z3PvRN8M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57E1B1F000CE;
+	Fri,  4 Dec 2026 11:09:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382564;
-	bh=KT0D+siEEIBbunbpxRuqxL2MZNAcUdJIWr5m3sVF5wQ=;
+	s=korg; t=1796382567;
+	bh=E1l+RFyFOCqo8aJxiUcT6YZZXJkFsRKydqVeC1aOfhM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AzjZ4X+f4WxIoCqgWb8I1e9pO/QZJUIdH+u1TWFjJiu+P80nY3TT28HZE/cQIKYEg
-	 nL8wZkOl//kE55ymhLNlP9N9oyicaqz99+ZnVExP9Lx8/XvDLNwzwKlA5Dg7dSnj2h
-	 +MpNPHw10HOJSO4Yyl9QzqQ8D5lflnZ1MHk+zGdg=
+	b=z3PvRN8M0ZyACDgbqGd596WrgmEaKOEDkYDGxzaGd0hXeRkvKCKM6MOzKgfaOIVvW
+	 jPcCmFxwmLETeCAZQLFJwpR7OUagQg7wPlvPq6IJeqaQZsYod73HRoLNe0hou5AZ2h
+	 IyzSQqlzVd5lDcjxJdKHygTtbNiALuPcckZQULMo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yunhui Cui <cuiyunhui@bytedance.com>,
-	Jisheng Zhang <jszhang@kernel.org>,
 	Andy Chiu <tchiu@tenstorrent.com>,
-	Yicong Yang <yang.yicong@picoheart.com>,
+	Guobin Zhang <guobin.zhang@intel.com>,
 	Paul Walmsley <pjw@kernel.org>
-Subject: [PATCH 6.18 509/703] riscv: Fix SR_SUM leakage across context switches
-Date: Fri,  4 Dec 2026 19:06:48 +0900
-Message-ID: <20261204100641.337717244@linuxfoundation.org>
+Subject: [PATCH 6.18 510/703] riscv: signal: protect regs->status RMW from concurrent preemption
+Date: Fri,  4 Dec 2026 19:06:49 +0900
+Message-ID: <20261204100641.365914236@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,55 +68,172 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yunhui Cui <cuiyunhui@bytedance.com>
+From: Guobin Zhang <guobin.zhang@intel.com>
 
-commit 807b09be9c8f234ce758bcf43101f34e0a036b83 upstream.
+commit 018fe0700c569b50465b27d68deee7e9157e8e5f upstream.
 
-__switch_to() saves the sstatus value of prev and restores the SR_SUM bit
-of next with csrs. However, csrs only sets bits. If prev has SR_SUM set
-and next has SR_SUM clear in its saved state, the old SR_SUM bit remains
-set in sstatus.
+__fstate_clean() performs a non-atomic read-modify-write (RMW) on
+task_pt_regs(current)->status to clear the FS bits. This RMW is
+unprotected - it runs with preemption enabled and IRQs on during
+signal delivery (setup_rt_frame -> fstate_save) and sigreturn
+(restore_fp_state -> fstate_restore).
 
-This lets next run with user memory access enabled even though its saved
-SR_SUM state is clear.
+If a reschedule IPI or timer interrupt triggers preemption between
+the load and store of this RMW, __switch_to_vector() calls
+riscv_v_vstate_set_restore() which modifies the VS bits of the
+same regs->status. When the preempted task resumes, it stores back
+the stale value captured before preemption, overwriting the VS
+update and restoring VS=DIRTY while TIF_RISCV_V_DEFER_RESTORE
+remains set - a combination that should never occur and leads to
+vector state corruption.
 
-Use csrrc to save the sstatus value of prev and clear SR_SUM from the
-live CSR before restoring the saved SR_SUM state of next. This keeps
-prev's SR_SUM state intact, while preventing it from leaking to next.
+The race window:
 
-Fixes: 788aa64c01f1 ("riscv: save the SR_SUM status over switches")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
-Reviewed-by: Jisheng Zhang <jszhang@kernel.org>
+  __fstate_clean (signal path)      set_restore (schedule path)
+  -----------------------------     -----------------------------
+  ld  a0, regs->status  // VS=DIRTY, FS=DIRTY
+                                     <- preempted (reschedule IPI)
+                                     regs->status VS = INITIAL
+                                     set TIF_RISCV_V_DEFER_RESTORE
+                                     <- resumed
+  andi a0, ~FS
+  ori  a0, FS_CLEAN     // stale a0 still has VS=DIRTY
+  sd   a0, regs->status // overwrites VS=INITIAL with VS=DIRTY
+  -> result: VS=DIRTY + DEFER -> ANOMALY
+
+Fix by adding preempt_disable/enable in fstate_save() and
+fstate_restore(), which covers the RMW in __fstate_clean(), and
+around the RMW in fstate_off(). Add fstate_{save,restore}_preempt_off()
+for code that already runs with preemption disabled (the scheduler and
+kernel_mode_fpu).
+
+riscv_v_vstate_set_restore() has the identical hazard: it is called
+from __restore_v_state() (sigreturn path) with preemption enabled, and
+it can race the same way against the scheduler's own call to
+riscv_v_vstate_set_restore() for the same task in __switch_to_vector().
+Wrap that call site with preempt_disable/enable as well.
+
+Add WARN_ON_ONCE(preemptible()) to riscv_v_vstate_restore()
+to catch any future unprotected callers at development time.
+
+Suggested-by: Andy Chiu <tchiu@tenstorrent.com>
+Signed-off-by: Guobin Zhang <guobin.zhang@intel.com>
 Reviewed-by: Andy Chiu <tchiu@tenstorrent.com>
-Reviewed-by: Yicong Yang <yang.yicong@picoheart.com>
-Link: https://patch.msgid.link/20261022083212.84721-1-cuiyunhui@bytedance.com
+Link: https://patch.msgid.link/20261020-vector_fpu_regs_status_rmw_fix-v2-1-474a59155e96@intel.com
+Cc: stable@vger.kernel.org
 Signed-off-by: Paul Walmsley <pjw@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/riscv/kernel/entry.S |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/riscv/include/asm/switch_to.h  |   30 ++++++++++++++++++++++++------
+ arch/riscv/include/asm/vector.h     |    2 ++
+ arch/riscv/kernel/kernel_mode_fpu.c |    4 ++--
+ arch/riscv/kernel/signal.c          |    2 ++
+ 4 files changed, 30 insertions(+), 8 deletions(-)
 
---- a/arch/riscv/kernel/entry.S
-+++ b/arch/riscv/kernel/entry.S
-@@ -408,15 +408,15 @@ SYM_FUNC_START(__switch_to)
- 	REG_S s10, TASK_THREAD_S10_RA(a3)
- 	REG_S s11, TASK_THREAD_S11_RA(a3)
+--- a/arch/riscv/include/asm/switch_to.h
++++ b/arch/riscv/include/asm/switch_to.h
+@@ -27,11 +27,13 @@ static inline void __fstate_clean(struct
+ static inline void fstate_off(struct task_struct *task,
+ 			      struct pt_regs *regs)
+ {
++	preempt_disable();
+ 	regs->status = (regs->status & ~SR_FS) | SR_FS_OFF;
++	preempt_enable();
+ }
  
--	/* save the user space access flag */
--	csrr  s0, CSR_STATUS
-+	/* Save and clear the user space access flag. */
-+	li    s1, SR_SUM
-+	csrrc s0, CSR_STATUS, s1
- 	REG_S s0, TASK_THREAD_SUM_RA(a3)
+-static inline void fstate_save(struct task_struct *task,
+-			       struct pt_regs *regs)
++static inline void fstate_save_preempt_off(struct task_struct *task,
++					   struct pt_regs *regs)
+ {
+ 	if ((regs->status & SR_FS) == SR_FS_DIRTY) {
+ 		__fstate_save(task);
+@@ -39,8 +41,8 @@ static inline void fstate_save(struct ta
+ 	}
+ }
  
- 	/* Save the kernel shadow call stack pointer */
- 	scs_save_current
- 	/* Restore context from next->thread */
- 	REG_L s0,  TASK_THREAD_SUM_RA(a4)
--	li    s1,  SR_SUM
- 	and   s0,  s0, s1
- 	csrs  CSR_STATUS, s0
- 	REG_L ra,  TASK_THREAD_RA_RA(a4)
+-static inline void fstate_restore(struct task_struct *task,
+-				  struct pt_regs *regs)
++static inline void fstate_restore_preempt_off(struct task_struct *task,
++					      struct pt_regs *regs)
+ {
+ 	if ((regs->status & SR_FS) != SR_FS_OFF) {
+ 		__fstate_restore(task);
+@@ -48,14 +50,30 @@ static inline void fstate_restore(struct
+ 	}
+ }
+ 
++static inline void fstate_save(struct task_struct *task,
++			       struct pt_regs *regs)
++{
++	preempt_disable();
++	fstate_save_preempt_off(task, regs);
++	preempt_enable();
++}
++
++static inline void fstate_restore(struct task_struct *task,
++				  struct pt_regs *regs)
++{
++	preempt_disable();
++	fstate_restore_preempt_off(task, regs);
++	preempt_enable();
++}
++
+ static inline void __switch_to_fpu(struct task_struct *prev,
+ 				   struct task_struct *next)
+ {
+ 	struct pt_regs *regs;
+ 
+ 	regs = task_pt_regs(prev);
+-	fstate_save(prev, regs);
+-	fstate_restore(next, task_pt_regs(next));
++	fstate_save_preempt_off(prev, regs);
++	fstate_restore_preempt_off(next, task_pt_regs(next));
+ }
+ 
+ static __always_inline bool has_fpu(void)
+--- a/arch/riscv/include/asm/vector.h
++++ b/arch/riscv/include/asm/vector.h
+@@ -314,6 +314,8 @@ static inline void riscv_v_vstate_save(s
+ static inline void riscv_v_vstate_restore(struct __riscv_v_ext_state *vstate,
+ 					  struct pt_regs *regs)
+ {
++	WARN_ON_ONCE(preemptible());
++
+ 	if (riscv_v_vstate_query(regs)) {
+ 		__riscv_v_vstate_restore(vstate, vstate->datap);
+ 		__riscv_v_vstate_clean(regs);
+--- a/arch/riscv/kernel/kernel_mode_fpu.c
++++ b/arch/riscv/kernel/kernel_mode_fpu.c
+@@ -14,7 +14,7 @@
+ void kernel_fpu_begin(void)
+ {
+ 	preempt_disable();
+-	fstate_save(current, task_pt_regs(current));
++	fstate_save_preempt_off(current, task_pt_regs(current));
+ 	csr_set(CSR_SSTATUS, SR_FS);
+ }
+ EXPORT_SYMBOL_GPL(kernel_fpu_begin);
+@@ -22,7 +22,7 @@ EXPORT_SYMBOL_GPL(kernel_fpu_begin);
+ void kernel_fpu_end(void)
+ {
+ 	csr_clear(CSR_SSTATUS, SR_FS);
+-	fstate_restore(current, task_pt_regs(current));
++	fstate_restore_preempt_off(current, task_pt_regs(current));
+ 	preempt_enable();
+ }
+ EXPORT_SYMBOL_GPL(kernel_fpu_end);
+--- a/arch/riscv/kernel/signal.c
++++ b/arch/riscv/kernel/signal.c
+@@ -124,7 +124,9 @@ static long __restore_v_state(struct pt_
+ 	 * to avoid getting the vstate incorrectly clobbered by the
+ 	 *  discarded vector state.
+ 	 */
++	preempt_disable();
+ 	riscv_v_vstate_set_restore(current, regs);
++	preempt_enable();
+ 
+ 	/* Copy everything of __sc_riscv_v_state except datap. */
+ 	err = __copy_from_user(&current->thread.vstate, &state->v_state,
 
 
