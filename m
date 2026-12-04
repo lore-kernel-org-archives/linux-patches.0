@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385289;
-	b=Rbet76x28HTAZu7f5osgUJO1Caor0C7Ym5k62edJsNHhntRvaQMmX0WB+x4MJmVai3Yx
-	 +czyQyAPXZakXX64qsehJkLJRmJXelVEJeaVZMi3w+VPv19kI+9thTTq9G/eQGr52X+C1
-	 I1ca9lz2V6qKSvl432kIMHijWFjFrUfmgujb82+zgC9/RLlxG+09iWaH8OVGx6KzLszzZ
-	 BnCNcdG2HcBvHudhGc3JNPNuUV6I0BRbLvstxN/5GxpBkmxaJdHfT+bR7cqMZx2DWGcBb
-	 IoJpA94/7eeCm2ItrvB2VGaD3478j6LuaTL1j41urhEfSvi0tkfqS3GLbFscHw89W/w==
+	t=1796385292;
+	b=zAQTqB3df5xX5xg1xzGsWbBDhqMq59Knxm0BOVTBgKhIAH9fdBiOf9+ieMvvetWCw/2s
+	 dA4tjX9jQIFnV7F3jP7Tf7hEAMowiPbU8KtwfFMwK+Cx7YBE6lA4jOWuYcKk1IKZKxSjP
+	 nEs8fnsYs9siURwx6xP59kit2LxBkYg81+wrYfM6Cj5xTI+qROk3N5HSDXG5R7XhAF+dG
+	 CD+k5CTFAD+/iGeISNuEUk5Kc4mbfkG40z81VR4C2cJGip5jrV+vMKgNgRCBsQQnpC1VB
+	 LI5/EPzJIkEu3W4XkLlzStWQnuZDPnQoq/YTEHoMrGDD/cmhLlCB7ugG+q1/jjHhprA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385292;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kc3CM6LQ9dBteswZZjC/AUg8EQ9eDAYephfgujObHXk=;
-	b=ut2t0r66MDqtA7We2SS7d/0nUtploVTHtDCHLVeFSHCj0jL0+L+zAD9TLLIexCxbvcia
-	 foBs/gnocUdQjr6DXLReVMWk95WMieR+4vphne68a0nMmCm/vMpxbJrCM3S//kBAt/7uV
-	 B3ct6ai2J2L3+1SJKIs8gkKIXRRrPzyrXLX3Jtho6OqThjZrzTWTjhO7f9rxyHNB9zqLy
-	 3vjWWvAtCJoQyB7MF/H/3CYOv02tDf7kdMSWR9h5Ik3fm26TlR8kMHUhg9x/bcmkBHMEx
-	 4XxBAFS5niwKjXt3nsuYaNqlfpJmMOl4fUPn01HQO6tn2T8pCL8FMNS2yFyRO4bx1CQ==
+	bh=D6fGMEHkULvJvJa1FbGTHdC9apnZNtXdEvO46ECaaLc=;
+	b=kLLcsyugqto8yYoimK5/65HBr+yG5IOg5CwUOvaM/gyJPLS/eb0LS5t3kCHYhbgcxiaA
+	 Ll1zBf+xhNRzfzuLVlQCtNtWglyNWb4hOeWeJU2D/5WiqGAmZW4LBarYnFIdoW2Zj36cp
+	 nm9AqA77pB4ixedhURxfNpTfTkxYl4Z4ooN3n2p0tujFEnOCx2ZVjwK3BbNigSkSiElaL
+	 Bfoyq3QKd/r3FbXj8Yc4jfTqaFeMtw+4El6UqwxAsnaDFATNIX4yvG0n4BYza+NOxfNcP
+	 4OoFuyRIUUFBb/zN1SNapM3pI4D3vQOwCnDxRtur+2LLqRNvd2ewqBso7uIpm5cI/Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0MWL3r1r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f7RFfrq2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF215606A33B;
-	Fri,  4 Dec 2026 11:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DCF606A322;
+	Fri,  4 Dec 2026 11:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0MWL3r1r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ADBF1F000CE;
-	Fri,  4 Dec 2026 11:54:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f7RFfrq2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879BE1F0092C;
+	Fri,  4 Dec 2026 11:54:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385289;
-	bh=kc3CM6LQ9dBteswZZjC/AUg8EQ9eDAYephfgujObHXk=;
+	s=korg; t=1796385292;
+	bh=D6fGMEHkULvJvJa1FbGTHdC9apnZNtXdEvO46ECaaLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0MWL3r1rX8F6Ty15C5L2crEcET54CZnrg6XKizlBCo6K1ewEewxnqy/bDfMdEZh/2
-	 vy2wz0a9DVC4TWg0Dr+74NN2xWpvZCq5oN93jE/iDFxT0xnCApJCm8KA/tou32OZrz
-	 kgX9O1Yyil1qNTegG3RGYVuJnwExXN1xniz3g/YY=
+	b=f7RFfrq2ih9Qoaq6ejLFrX5dw/WmmsMM5BEsjazAuFw4qnlh5LClsylKGPkO+81l5
+	 A+Vc6iQB9RNonv6rtOuWNJCxEvB87luT2N04L/iiwmXIijGo/VqsxzU8CS9rEeZmtC
+	 psMhFjELzZLGjHQljJmnk05fXfseH0ynQNbQGiFc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Igor Velkov <iav@iav.lv>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.6 0493/1167] mmc: meson-gx: report busy from DAT0 alone
-Date: Fri,  4 Dec 2026 18:58:40 +0900
-Message-ID: <20261204100714.904487043@linuxfoundation.org>
+Subject: [PATCH 6.6 0494/1167] mmc: meson-gx: honour the busy timeout for R1b commands
+Date: Fri,  4 Dec 2026 18:58:41 +0900
+Message-ID: <20261204100714.930175592@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,45 +70,66 @@ Content-Transfer-Encoding: 8bit
 
 From: Igor Velkov <iav@iav.lv>
 
-commit 318fdb75f4dc9d18ae621b9fb25eb11160c95649 upstream.
+commit 7e3cc541aa5855bc36e6cbffa82efc2795955a10 upstream.
 
-meson_mmc_card_busy() reports busy only while DAT0..3 are all low. A
-busy card drives DAT0 low and leaves DAT1..3 to the pull-ups, and the
-callback is defined as "Check if the card is pulling dat[0] low". So a
-busy card is reported free, and the core, which prefers card_busy over
-CMD13 in mmc_busy_cb(), stops polling after CMD6 and erase at once. The
-controller hides this on R1b commands, where it waits for busy itself.
-Once max_busy_timeout is reported, the core sends the longer waits, the
-120 s BKOPS and 240 s sanitize switches among them, as R1 and has only
-the polling left.
+For a command without data the driver programs a fixed 1024 ms into the
+CMD_CFG timeout field, and for R1b the controller waits for the card to
+release busy within that time. The core sends erase and cache flush as
+R1b with busy timeouts of up to 60 s and 30 s, and the controller gives
+up after one second:
 
-Look at DAT0 only, as sdhci_card_busy() does. The checks around the
-voltage switch in mmc_set_uhs_voltage() still hold: the card drives
-DAT0..3 low together after CMD11 and keeps them low together on
-failure.
+  mmc_erase: erase error -110, status 0x0
+  mmc1: cache flush error -110
 
-Fixes: 186cd8b7f586 ("mmc: meson-gx: implement card_busy callback")
+Program the timeout from cmd->busy_timeout, kept between 1024 ms, the
+fixed value until now, and 32768 ms, the most the field holds, and
+rounded up to a power of two. The clamp comes first: MMC_IOC_CMD passes
+cmd_timeout_ms from user space straight into busy_timeout, and
+roundup_pow_of_two() of a value above 2^31 does not fit in unsigned
+int. sdhci takes its command timeout from cmd->busy_timeout in the
+same way.
+
+Fixes: 51c5d8447bd7 ("MMC: meson: initial support for GX platforms")
 Cc: stable@vger.kernel.org
 Signed-off-by: Igor Velkov <iav@iav.lv>
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/meson-gx-mmc.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/mmc/host/meson-gx-mmc.c |   16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 --- a/drivers/mmc/host/meson-gx-mmc.c
 +++ b/drivers/mmc/host/meson-gx-mmc.c
-@@ -1079,8 +1079,8 @@ static int meson_mmc_card_busy(struct mm
- 
- 	regval = readl(host->regs + SD_EMMC_STATUS);
- 
--	/* We are only interrested in lines 0 to 3, so mask the other ones */
--	return !(FIELD_GET(STATUS_DATI, regval) & 0xf);
-+	/* The card signals busy on DAT0 alone. */
-+	return !(FIELD_GET(STATUS_DATI, regval) & BIT(0));
+@@ -214,6 +214,20 @@ static unsigned int meson_mmc_get_timeou
+ 	return min(timeout, 32768U); /* max. 2^15 ms */
  }
  
- static int meson_mmc_voltage_switch(struct mmc_host *mmc, struct mmc_ios *ios)
++/* For R1b the controller waits for busy to be released within this timeout. */
++static unsigned int meson_mmc_get_cmd_timeout_msecs(struct mmc_command *cmd)
++{
++	unsigned int timeout = cmd->busy_timeout;
++
++	if (!timeout)
++		return SD_EMMC_CMD_TIMEOUT;
++
++	timeout = clamp_t(unsigned int, timeout, SD_EMMC_CMD_TIMEOUT,
++			  SD_EMMC_CMD_TIMEOUT_MAX);
++
++	return roundup_pow_of_two(timeout);
++}
++
+ static struct mmc_command *meson_mmc_get_next_command(struct mmc_command *cmd)
+ {
+ 	if (cmd->opcode == MMC_SET_BLOCK_COUNT && !cmd->error)
+@@ -840,7 +854,7 @@ static void meson_mmc_start_cmd(struct m
+ 		cmd_data = host->bounce_dma_addr & CMD_DATA_MASK;
+ 	} else {
+ 		cmd_cfg |= FIELD_PREP(CMD_CFG_TIMEOUT_MASK,
+-				      ilog2(SD_EMMC_CMD_TIMEOUT));
++				      ilog2(meson_mmc_get_cmd_timeout_msecs(cmd)));
+ 	}
+ 
+ 	/* Last descriptor */
 
 
