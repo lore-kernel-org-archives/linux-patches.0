@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382334;
-	b=Dr5BhM0zWpPw6A8w3LwvpGJJc9IqQyt+0K2KLPPLpc+JY7NIxuoGg4jUr1ep5al8d7s1
-	 nCtujbwE/oUxAIia9DElQUgkWeRhPOCXufqBV6KAi7hN88QFR6Sv5blKLRnD1RXYznomx
-	 wkxEoTHPEmqaUVH7W2ey+aXVeloZK00LsePm2Eb8R7Sauaim8EFKvstnikhNEVdQv3Iqx
-	 jBEvqZM058hhHcdl5pQXE3pwF08n+reK5CFCnms5NnofVj8QemVaHIwt4qitNlINJGqxF
-	 /boQRBWcKn/FFFauvT3ZWfBbdeCBaGdv8vspYNPxui30SBhbfNVUEt2M/QhFT9qNEaw==
+	t=1796382336;
+	b=pPD/KVu4duw87t0APAcexIsb8W76XNue+kpvmx8UMvqrnb233N+/n0v8O3eR+XKUrL78
+	 xwCcrhbize4j1smSVe5bgWgciiMB1c7joAsYACI6GQUTM0YRUz81UScKxqO5Bgh58Mk7F
+	 98sPqU2Vdl3hhLe4K3pgPJxPeS4biG61Xf6BTBYB6Nv56SdZm5vvopUEUpWZ6ywhWc8Ji
+	 ELYwvPAWlFr0S0sTlTQUSgRMFWZmYYJrWliyZGczwzyGUz0ZsPOuZEhf17a3ABybJ/HNP
+	 Fh/kht6TNLuuWbloYOLkjnE3KbgxAxJYGEdo3z7fNt3VgObxUJTbraC0di4HyOTeR4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382336;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6yx/Y8FVfS4tOPHL2qicczC/aMMH9+HQlrbo+EJYrWQ=;
-	b=mK4tMjgWqt/ym+GzxXihpdUyW6NXl9YMKvnbrYHkwbJHBDuszCBZSX+NtjUlIC90irz6
-	 w552MpoYgvB0UufOAvC9XBv77W58Nf5o/EqaVR9lVOuOW2/lYPeXVI4zAQaavxKLmb7Ny
-	 D24Z9Zk7AhxyBd/uHBZQF3gCE7HyTcGf+IXWFdIITzdSdmm7G0fbwnjZmfTCekii3cy4g
-	 yvXMAA3gA8O6OxnRi8rzXCnac1HjR7MuDktlzGN5RrZWhFVm3QCH/RW8sA3aP/YzHU/3R
-	 57MfvwALhrCd4q+EfvtHIolR3AYqRowkM8rQV96fA/4UgKJU59Eg8NwAnTIX5Z65wkg==
+	bh=xyqEbZEiZAt0381pm6cnKHIGxYFp79bbT7KSmxGW9YM=;
+	b=33PvuinayKQiBFDZnh/9ehmMX+abPzoRW1XkmCN4fbLMRby5Reu2UznjbwNzLdBj03tX
+	 BDw2ARiZYL32K3ETTEXT59JSU8W8QHV88rbVu0NpuZM+ONCMnmr4txPZmHkkQG2Ye4JH/
+	 GuflSinhWGJcscgPID6YzQUk3KxAkSNIllL0B8g/1K6q7qY5dtaYa2DswZcNr5fP7I5KF
+	 brYEHfXq2cjnBwUONy5AwrvykBFBXrMrkQDaaq1quLUW0Jujqjs+wAMt5F+QRVSjknDmQ
+	 E+8jksMj6HhCcBb4UMdOeq4Vh5Dald5an5YnwSAv54+gID+wUyl4o1F6lT/Z5Zuwirg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xB3BWJez;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bEgBF4Te;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63370606A68D;
-	Fri,  4 Dec 2026 11:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1863606A682;
+	Fri,  4 Dec 2026 11:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xB3BWJez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5101F00A07;
-	Fri,  4 Dec 2026 11:05:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bEgBF4Te
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D80CF1F0092C;
+	Fri,  4 Dec 2026 11:05:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382334;
-	bh=6yx/Y8FVfS4tOPHL2qicczC/aMMH9+HQlrbo+EJYrWQ=;
+	s=korg; t=1796382336;
+	bh=xyqEbZEiZAt0381pm6cnKHIGxYFp79bbT7KSmxGW9YM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xB3BWJezBcPbo71ErKhnIXQu5fjcnP5rAdaZTKM4gwNMfUCSxkPzpv7yaqjMGVY/I
-	 NbKbl6Y6y+STv3LRbByyRs9oTWHP3CGaORoqj+4Hs035sStv/g1wKey34iIj8B+Ov+
-	 go3IJjGj9UYkBdi5fDWFfXFsx19n6YQSa0BE6TV0=
+	b=bEgBF4TeW7DVgAJh3Y3na8+aZ3dvq8SZCdCIieBcbRu9Vg9BbyrozseiBAKDr9d7X
+	 Dw+EzOGZnHEmCGnirqni69rOqGHm/wyNdb+fwi68iLVuCBoElUgI5KkEinxkiM+oYj
+	 uisNUYuJ1PTu3mtFzEVHXdFmx4vVDBz75ywpGAj8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Iago Toral Quiroga <itoral@igalia.com>,
 	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 6.18 368/703] drm/vc4: Check for a validated shader before reading its thread mode
-Date: Fri,  4 Dec 2026 19:04:27 +0900
-Message-ID: <20261204100637.600129532@linuxfoundation.org>
+Subject: [PATCH 6.18 369/703] drm/vc4: Clear the slice caches before resetting a stalled GPU
+Date: Fri,  4 Dec 2026 19:04:28 +0900
+Message-ID: <20261204100637.624925584@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,57 +70,95 @@ Content-Transfer-Encoding: 8bit
 
 From: Maíra Canal <mcanal@igalia.com>
 
-commit 15da41dff1f66a389d238db60a1c19fa83582d07 upstream.
+commit af1cf92e8617a7f7aa24b415596cbf64b76a12e7 upstream.
 
-validate_gl_shader_rec() reads the thread mode from the validated_shader
-of the FS, VS and CS BOs before checking it for NULL. A shader record
-pointing at a BO not created by DRM_IOCTL_VC4_CREATE_SHADER_BO has no
-validated_shader, so userspace can trigger a NULL pointer dereference.
+Starting shader code at varying offsets makes the GFXH-16 icache livelock
+unlikely, but not impossible. When the livelock happens, the QPUs make no
+progress and the hangcheck resets the GPU, losing the job.
 
-Check that every shader BO has a validated shader before using it.
+When the hangcheck finds no progress, clear the slice instruction and
+uniforms caches and check again before resetting. If the stall is a
+livelock, clearing the caches can break it and let the job continue.
+
+Drop round_jiffies_up() from the hangcheck timer, so checks run every
+100 ms instead of at the next whole second. This shortens the screen
+freeze before the caches are cleared. Long jobs are unaffected: while the
+control lists advance, the hangcheck won't clear the caches or reset the
+GPU.
 
 Cc: stable@vger.kernel.org
-Fixes: c778cc5df944 ("drm/vc4: Add fragment shader threading support")
+Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
+Closes: https://gitlab.freedesktop.org/mesa/mesa/-/issues/16652
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-2-5b8adc2c84fe@igalia.com
+Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-4-5b8adc2c84fe@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_validate.c |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/vc4/vc4_drv.h |    5 +++++
+ drivers/gpu/drm/vc4/vc4_gem.c |   20 ++++++++++++++++++--
+ 2 files changed, 23 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/vc4/vc4_validate.c
-+++ b/drivers/gpu/drm/vc4/vc4_validate.c
-@@ -822,6 +822,9 @@ validate_gl_shader_rec(struct drm_device
- 		bo[i] = to_drm_gem_dma_obj(exec->bo[src_handles[i]]);
- 		if (!bo[i])
- 			return -EINVAL;
+--- a/drivers/gpu/drm/vc4/vc4_drv.h
++++ b/drivers/gpu/drm/vc4/vc4_drv.h
+@@ -223,6 +223,11 @@ struct vc4_dev {
+ 	struct {
+ 		struct timer_list timer;
+ 		struct work_struct reset_work;
 +
-+		if (!to_vc4_bo(&bo[i]->base)->validated_shader)
-+			return -EINVAL;
++		/* The instruction and uniforms caches were cleared at the
++		 * last check that found no progress.
++		 */
++		bool caches_cleared;
+ 	} hangcheck;
+ 
+ 	struct drm_modeset_lock ctm_state_lock;
+--- a/drivers/gpu/drm/vc4/vc4_gem.c
++++ b/drivers/gpu/drm/vc4/vc4_gem.c
+@@ -42,8 +42,7 @@ vc4_queue_hangcheck(struct drm_device *d
+ {
+ 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 
+-	mod_timer(&vc4->hangcheck.timer,
+-		  round_jiffies_up(jiffies + msecs_to_jiffies(100)));
++	mod_timer(&vc4->hangcheck.timer, jiffies + msecs_to_jiffies(100));
+ }
+ 
+ struct vc4_hang_state {
+@@ -342,6 +341,7 @@ vc4_hangcheck_elapsed(struct timer_list
+ 
+ 	/* If idle, we can stop watching for hangs. */
+ 	if (!bin_exec && !render_exec) {
++		vc4->hangcheck.caches_cleared = false;
+ 		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
+ 		return;
  	}
- 	for (i = shader_reloc_count; i < nr_relocs; i++) {
- 		bo[i] = vc4_use_bo(exec, src_handles[i]);
-@@ -842,7 +845,8 @@ validate_gl_shader_rec(struct drm_device
+@@ -358,11 +358,27 @@ vc4_hangcheck_elapsed(struct timer_list
+ 			bin_exec->last_ct0ca = ct0ca;
+ 		if (render_exec)
+ 			render_exec->last_ct1ca = ct1ca;
++
++		vc4->hangcheck.caches_cleared = false;
++
+ 		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
+ 		vc4_queue_hangcheck(dev);
+ 		return;
  	}
  
- 	for (i = 0; i < shader_reloc_count; i++) {
--		struct vc4_validated_shader_info *validated_shader;
-+		struct vc4_validated_shader_info *validated_shader =
-+			to_vc4_bo(&bo[i]->base)->validated_shader;
- 		uint32_t o = shader_reloc_offsets[i];
- 		uint32_t src_offset = *(uint32_t *)(pkt_u + o);
- 		uint32_t *texture_handles_u;
-@@ -857,10 +861,6 @@ validate_gl_shader_rec(struct drm_device
- 			return -EINVAL;
- 		}
++	/* Clear the slice caches to workaround GFXH-16 */
++	if (!vc4->hangcheck.caches_cleared) {
++		V3D_WRITE(V3D_SLCACTL, VC4_SET_FIELD(0xf, V3D_SLCACTL_ICC) |
++			  VC4_SET_FIELD(0xf, V3D_SLCACTL_UCC));
++
++		vc4->hangcheck.caches_cleared = true;
++		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
++		vc4_queue_hangcheck(dev);
++		return;
++	}
++
++	vc4->hangcheck.caches_cleared = false;
++
+ 	spin_unlock_irqrestore(&vc4->job_lock, irqflags);
  
--		validated_shader = to_vc4_bo(&bo[i]->base)->validated_shader;
--		if (!validated_shader)
--			return -EINVAL;
--
- 		if (validated_shader->uniforms_src_size >
- 		    exec->uniforms_size) {
- 			DRM_DEBUG("Uniforms src buffer overflow\n");
+ 	/* We've gone too long with no progress, reset.  This has to
 
 
