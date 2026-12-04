@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383617;
-	b=oT7rU8X5/Ops0o/LpH2b11a9+kzy74baNxhFAHw02Nm+cipkqDAvfTPGI236vhbyU69q
-	 s0w34oN9UYZSGgTXQ0C32OopnwtqXs7UGwHUTrjFvnQWWh+W2e1Heqs4lvas/O/qsT5A4
-	 W1vbr9gun2QToT/2Mey89I6NAE6cctdOMStO7LOQ5uKhQ/VY56Lr4ZgMZXXzefEPCPQiK
-	 tNgND6MnrgZi7xZbZxXKpcCFBvvFSvQjuWvMyut34VPb9i3PinvO5HwJ8aNAhyakOWM8P
-	 RdJrBC9aZPYoOrYu+ape+yvCOfOalPEjtM3Nhhz5y+f3Xh2cSCgcWTVqk39ZutVYHGQ==
+	t=1796383619;
+	b=vyNHo8442whei6ZRG0wCdL1EHYjAAkjonNStQKNJuaaYtfA/Mf6YnjC+J2HBMZxzh6U0
+	 cwbHHAErsOiyIynlzl6q3eH7tPnNkEZE2fKrhneZIT4coun4YGWH1SxO+EUxIKcq4ohjt
+	 ONJ3XPK4HvEMJ3tMO/KzPgnoOgIuMng3812bYZc8dYuj0iVV3UmmZr9m7gytwuz8isqUl
+	 DWodQCTNJsvFStY+xSe4vqbvSVL85htYpZ5YKiNEYPPIt0TKcNgM6BzT+V1cKwxw24fjs
+	 6BsXTep5nTIpx0JLCeaiS2y5z+UhI9Ad6jhRnzL8LXdh7xDkqZ1RBQyU6B+165sZK9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383619;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tz89jUrfmvkW4bcjuzz4eXC3LNSkzGpr0g4eoyaoXPc=;
-	b=F/6MUhYBIhrc80y6QXXjyqiWOLqfKtCTgF0ndhs3HLmsTMQ6zI/gGq+DuQ14mjKj/J3P
-	 aKkx3wG+BieWrc7O97QEADWXJTFvg6KsDF4dgiln2N13HM/fUVkpj9Je1LsZsQYilTiSf
-	 SlKHwdcYN+4Y8IfO8wwHpSW9Z8L19M4XeWSFf1wrQzM8KvSNM4ZjmqJVVAxPyowzQp+6A
-	 2Blm6imxkdy0F+8n7lU4Y8KOkU100b/FyFcAIoP3tqM/pu5VJ/RdOg0MgfZCqKuGlyc9m
-	 RWRYTgRzSYvCrygMKpNXaoGk7zyododYD7nlois8vKkIAAdYf2vwWbUlvjGAUeD9iCQ==
+	bh=K7mjKq9JFOOZhv8ZhC4gRBoeGpsbz+x6WCqiOt5+6gQ=;
+	b=3qbUPtWJUfqsqzrp+vazVKzlwYhuldx8idpcvGVeDBEC7ia8eAIfT0MfqKzgedW7AK8N
+	 utXRkvKG9LytqYD6eNlIC5hhcI1lAw6fOqRufafjmA/bf/+hyMtyl1DFSIxztLV5ZsuNM
+	 EJWyI5lcxb6TkJEP76hmVGFAlpHsfntKAImBqPFGWPa0AAAEOzDD5eHGPtPb65519xb/l
+	 aKImszeq3DZyDpiZSRcRKDkLJ2vjOS/FnSJnW4M4xnpdRMJwl1hj6XnT0gKqPBnoL3nsa
+	 AsZv1oUrNSavoW2AW7M38ucNddvUmpQb/XfLwKryv9eTPx3dEN9ebhpgqBJWF9CWbig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MHQ3WqEy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1DwETn7K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED45606A322;
-	Fri,  4 Dec 2026 11:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DD5606A335;
+	Fri,  4 Dec 2026 11:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MHQ3WqEy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792C11F0092C;
-	Fri,  4 Dec 2026 11:26:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1DwETn7K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7B8A1F0092C;
+	Fri,  4 Dec 2026 11:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383616;
-	bh=tz89jUrfmvkW4bcjuzz4eXC3LNSkzGpr0g4eoyaoXPc=;
+	s=korg; t=1796383619;
+	bh=K7mjKq9JFOOZhv8ZhC4gRBoeGpsbz+x6WCqiOt5+6gQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MHQ3WqEy7FAV3b8IL3lWJCPQHLsjaCF2JjFu014Q8vyfBuhNntQ0H1XDz/qQ4bfhK
-	 i3MNXV3RLtEI2wcoGdtAkCanEIvyGjWSdEpFOZDuPNxy3cThOPMWlMftDySCfSa/im
-	 pl2dZMHx6g+0pDw4u5vQWngaqqQ2dlCIR8r2425M=
+	b=1DwETn7Kmq6JBJs4MYOmqMApJJv/gY3RAzEi8e2qDHosVhrMxzPssIpxg/cT7llEY
+	 GVjJHIVVQRRRJ+5YOpWEDGw7uaMKeBkMn2ThLdYszx2DCQYBwAErCwIKEudxrGne1g
+	 6jmlSmBVcT39uXKhjk6Y4Ea1U1/a2EEX2Qwi9evY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 299/555] bpf: Give syscall programs without CAP_PERFMON the base helpers only
-Date: Fri,  4 Dec 2026 19:05:42 +0900
-Message-ID: <20261204100620.687527552@linuxfoundation.org>
+Subject: [PATCH 6.12 282/555] net: bcmgenet: accumulate the DIM packet and byte counters
+Date: Fri,  4 Dec 2026 19:05:25 +0900
+Message-ID: <20261204100619.869831428@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,50 +69,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Nicolai Buchwitz <nb@tipi-net.de>
 
-[ Upstream commit 2ff55b023f637d61a56a893b0a3eb534acfb2ffd ]
+[ Upstream commit a15079369636f4324d2985cede7ce7fbefddf4b3 ]
 
-A syscall program needs CAP_BPF only, and it gets all helpers of tracing
-programs. These don't ask for CAP_PERFMON, the load of a tracing program
-does.
+net_dim() computes rates from the difference between two samples and
+needs running totals, but bcmgenet_desc_rx() passes the counts of the
+last poll. Adaptive coalescing then picks profiles from wrong rates.
 
-The helpers for loader programs take current for the loader. It's
-another task in a callback. bpf_kallsyms_lookup_name() answers in a
-callback of bpf_wq, as a kworker has all capabilities. bpf_sys_close()
-in a task work closes a file of any process.
+On a CM4 at a steady 300 Mbit/s UDP, DIM changed profile about 1000
+times in 20 s. With the fix it settles, and Rx interrupts drop from about
+4500/s to 2240/s.
 
-Give the program the base helpers. It loses bpf_perf_event_output() too.
-Loader programs are not affected, bpf_sys_bpf() needs CAP_PERFMON
-already.
+Accumulate the counters instead.
 
-Fixes: 79a7f8bdb159 ("bpf: Introduce bpf_sys_bpf() helper and program type.")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-26-alexei.starovoitov@gmail.com
+Fixes: 9f4ca05827a2 ("net: bcmgenet: Add support for adaptive RX coalescing")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/syscall.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/broadcom/genet/bcmgenet.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 6657e4fbd8bb3..f7a06b3179c57 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -6098,10 +6098,12 @@ static const struct bpf_func_proto bpf_kallsyms_lookup_name_proto = {
- static const struct bpf_func_proto *
- syscall_prog_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- {
-+	if (!bpf_token_capable(prog->aux->token, CAP_PERFMON))
-+		return bpf_base_func_proto(func_id, prog);
-+
- 	switch (func_id) {
- 	case BPF_FUNC_sys_bpf:
--		return !bpf_token_capable(prog->aux->token, CAP_PERFMON)
--		       ? NULL : &bpf_sys_bpf_proto;
-+		return &bpf_sys_bpf_proto;
- 	case BPF_FUNC_btf_find_by_name_kind:
- 		return &bpf_btf_find_by_name_kind_proto;
- 	case BPF_FUNC_sys_close:
+diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+index 9e9d079564b77..5413497aba081 100644
+--- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
++++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+@@ -2411,8 +2411,8 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 		bcmgenet_rdma_ring_writel(priv, ring->index, ring->c_index, RDMA_CONS_INDEX);
+ 	}
+ 
+-	ring->dim.bytes = bytes_processed;
+-	ring->dim.packets = rxpktprocessed;
++	ring->dim.bytes += bytes_processed;
++	ring->dim.packets += rxpktprocessed;
+ 
+ 	return rxpktprocessed;
+ }
 -- 
 2.53.0
 
