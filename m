@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382304;
-	b=JcK1tjS+1DT1eULKMrghTSdYqLvMoTVG8dNY2CHPiX4+Hc/RgfPHICqUEMXn7gpRQU/1
-	 xNpUaKzGs9jHrfoWB+NHMOd9m6E26NYaBTEQlDpTyoaMFh6NSH1LIbzw5WgWfhJWHaRfc
-	 JFPuu8DXtuVb4Gmgyodf1OCIRMvN0ADVtwtWQmdA+9VKbU3oJMgp/uoaj0n//e8nIxKsj
-	 jIgiGr6EcAV+KSEc+/NMONKvGtqdVQ2CoeOl6ZinLaTpUqe1UIWBOV/x9qYwC/gZXMWZu
-	 r0Ldh3ElWrd76tgR15DAEyf1t5KSTL3wuaYYQh7Gv/Zsi08OyQKB+3DLPb9eXAhxr7g==
+	t=1796382307;
+	b=Ry3WR5114QQga1nDNkgnG/sC28AOCvODSzpLlCxOb7EvqUV0yGTHJrsijiQROXqZRw9z
+	 rU0VNi0VrNcx7PQobiLpA7QPvEf2krXWaPv/It4utZ6/Y90yv+FbY83klgsEMbob+BwC4
+	 LdDZPvRVW6xEVGpUdadb5m0roeBCfTzvFEZJV9bQzhrbXk1dU327/xCj+spKplN+7o1pF
+	 lxfCp2519g7QWyoRWYPnEC9+VMvXb7/VbYC4sojAZJBowynF0uewcDSb+C82I++kLSODQ
+	 Hc7+D9rP9+9n3MPCWBtyOCuHb1aw4zpqNgrVDVNSx6CsZIIzctpxMA3Wzny4aJsW+Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZALiKVCmFstJzobVksEMY9S4lH+w2RiiQPlrDhJ/jIE=;
-	b=HZzFtain3Ce1hamkyDQOBxXZrVWhFT0xHDhVefXcnxYBgs5S5/5DO3Zic0mHOMcNmQeU
-	 9BvOGobBZCadrTTiCdzvDFLjCZXFHNfSUzPk4tLDUB25Rg6baRXPIWtS4jZLzMgnaDPtY
-	 L2xECJd0AHXlLE1Mw39YpsE21d++JvfPMLDokOwaN/ujpdUF7xf7AoRGn0rU/fPIon5Fj
-	 CGhhRwtu3Kl66BHYEFJgd62XFWP7eQgj2rnpyadpB5VgpoGuLyMcxCO1DGo7Z8AG4bQ8V
-	 KMBMVwEjAdu/6BkLlmF+Eh36uJKdh5tXkCCyn2g52MQOnyY3Y5QVcrtIXIF20kPiDXg==
+	bh=nd3ViSAGLkvugQXOWv0mXHQHtzYqUYLsIVnRXbnExpk=;
+	b=ndJKGsfagaduSkAM9wN3FwZOg3ynYfvaU1a+1w8wMkjM/HssJPJdc1iGYpyhkj3PQu1e
+	 U97NmHOGSbniNC8chz/M24G55tpVBLFiV4y16Z0zjtVmAglqfiW7ReoNQhJ+5jEaxyb36
+	 DQ5/5LESMw57MMv1hUEUZb4f542AT8I2VIvsMxY6e1qT53YHF5/P308J3NPwV+poxOlO3
+	 QF01bohzUs4ciNyQ6RojDIVjiP7JrR4Tjo1Tz/HBRwsg51V8+liMY7pR9RvjX/pA+8vDz
+	 vy72VPbKigs7nMloTjlPeIkP3Ic9P6mcrqGieTxdeGKCotUOdZs/ulbgUfIqBTsQZ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zk08tFEp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWL0WtDM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8C1606A339;
-	Fri,  4 Dec 2026 11:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0838F606A33C;
+	Fri,  4 Dec 2026 11:05:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zk08tFEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEA011F000C2;
-	Fri,  4 Dec 2026 11:05:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWL0WtDM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322D91F00A02;
+	Fri,  4 Dec 2026 11:05:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382304;
-	bh=ZALiKVCmFstJzobVksEMY9S4lH+w2RiiQPlrDhJ/jIE=;
+	s=korg; t=1796382306;
+	bh=nd3ViSAGLkvugQXOWv0mXHQHtzYqUYLsIVnRXbnExpk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zk08tFEpa6BxXm740aDQCQqR1weGLfbAaEP+D+QknWudMX8kk5Fj7/TTgO9+SoR5y
-	 9acsJ44hG69MsrCYNgMdnpxwQuuc9Re1pWpCqWDOe+IYFzvI4Zh0BV4Diux7T8ALHG
-	 P4/YzfkJO8TKzeQZdGfOXa5kgy0zrECKyFQKC4OU=
+	b=fWL0WtDM21H/Oi7Pvb2mLCQUIl4dSWU6tUVTZCPAjxOzGUCN6jviat21GVFOk58Aq
+	 oSuELc7DY7fGjdK2O5PemlKmdWj4x29mLxMUSoXzFk8+3KTtKLCjyEe7YnxZehj/ZU
+	 lm6wqApI2+mrkG6Npub6O0lZXQ9nQOu5MiJhbjjA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kees Cook <kees@kernel.org>,
-	Ben Cressey <ben@cressey.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 6.18 395/703] arm64: kexec: use a typed entry to fix kCFI oops
-Date: Fri,  4 Dec 2026 19:04:54 +0900
-Message-ID: <20261204100638.340702722@linuxfoundation.org>
+	"Nicholas E. Andrade" <sdnick484@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 6.18 396/703] ASoC: amd: acp: fix PDM ring buffer address on ACP7.x resume
+Date: Fri,  4 Dec 2026 19:04:55 +0900
+Message-ID: <20261204100638.366045074@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,137 +67,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ben Cressey <ben@cressey.dev>
+From: Nicholas E. Andrade <sdnick484@gmail.com>
 
-commit b059e957d07b3cab92eef4656988244043f5769a upstream.
+commit a3d8527ed469a31aeeb02c5e52ed89de410e46e6 upstream.
 
-An arm64 Linux kernel built with CONFIG_CFI=y oopses after "Bye!" on
-every kexec that relocates the image. Crash images load in place and are
-not affected. The oops reproduces under QEMU:
+On ACP7.x the DMIC ring buffer lives at ACP7x_DMIC_MEM_WINDOW_START,
+and acp_dmic_prepare() programs ACP_WOV_RX_RINGBUFADDR accordingly.
+The system resume path (acp70_pcm_resume() -> restore_acp_pdm_params()
+-> set_acp_pdm_ring_buffer()) however still uses the pre-ACP7.x
+calculation, stream->reg_offset + MEM_WINDOW_START (0x6080000).
 
- Unable to handle kernel paging request at virtual address 00000000544bfffc
- pc : machine_kexec+0x104/0x274
- Code: d5182008 d5033fdf aa1303e0 f9418a68 (b85fc110)
+That window is not backed by the PTEs config_acp_dma() writes for the
+DMIC stream (scratch offset 0x6000, i.e. window 0x4C00000), so after
+resume the ATU translates DMIC DMA through uninitialised SRAM and the
+ACP writes to random IOVAs. With the IOMMU enabled, a capture stream
+held open across s2idle produces a continuous stream of faults until
+it is closed, and captures nothing useful:
 
-b85fc110 is "ldur w16, [x8, #-4]", the kCFI check's load of the type
-hash in front of the callee. Commit efc2d0f20a9d ("arm64: kexec: keep
-MMU enabled during kexec relocation") made machine_kexec() call the
-control page's copy of arm64_relocate_new_kernel() indirectly, while
-TTBR0 maps only that page. The copy starts at the page's first byte, so
-the load faults. SYM_CODE_START() also gives the routine no hash.
+  snd_acp_pci 0000:c4:00.5: AMD-Vi: Event logged [IO_PAGE_FAULT
+  domain=0x0018 address=0x1ddeee9942398e20 flags=0x0030]
 
-SYM_TYPED_FUNC_START() emits the hash inside .kexec_relocate.text, and
-machine_kexec_post_load() already copies that whole section, at most
-4 KiB, to the page's start, so the mapped page holds both hash and
-entry.
+Commit 3ee257aba1d5 ("ASoC: amd: acp: Audio is not resuming after
+s0ix") fixed the same problem for the I2S restore path in
+set_acp_i2s_dma_fifo() but left the PDM path unchanged. Select the
+ACP7.x window there too, matching acp_dmic_prepare().
 
-The ASSERT from commit dc4824faa265 ("arm64: avoid executing padding
-bytes during kexec / hibernation") kept the entry first, since C
-branched to the page's start. Relax it, so the entry need only be in the
-section.
+Tested on a Lenovo ThinkPad P14s Gen 6 AMD (ACP rev 0x71, kernel
+7.3.1) by holding
+  arecord -D hw:CARD=acppdmmach,DEV=0 -f S32_LE -r 48000 -c 2
+open across s2idle: before the fix, IO_PAGE_FAULTs after every resume
+and no audio; after, no faults and audio captured correctly after
+resume.
 
-Fix by typing the routine with SYM_TYPED_FUNC_START() and a C prototype,
-and entering the copy at the symbol's offset in the section.
+The bug was diagnosed and the fix drafted with the help of an AI
+coding assistant (Claude); the analysis, change and testing were
+reviewed and verified by the submitter on the hardware above.
 
-The code is Kees Cook's, as posted in review, with two comments and the
-ASSERT message reworded.
-
-An LLM diagnosed the oops.
-
-Fixes: efc2d0f20a9d ("arm64: kexec: keep MMU enabled during kexec relocation")
+Fixes: f6f7d25b1103 ("ASoC: amd: acp: Add pte configuration for ACP7.0 platform")
 Cc: stable@vger.kernel.org
-Suggested-by: Kees Cook <kees@kernel.org>
-Link: https://lore.kernel.org/linux-arm-kernel/202609241804.BB23BF10@keescook/
-Signed-off-by: Ben Cressey <ben@cressey.dev>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+
+Signed-off-by: Nicholas E. Andrade <sdnick484@gmail.com>
+Link: https://patch.msgid.link/20261109-for-next-v1-1-54a06f391bda@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/include/asm/kexec.h      |    2 ++
- arch/arm64/kernel/machine_kexec.c   |    7 +++++--
- arch/arm64/kernel/relocate_kernel.S |   11 +++++++----
- arch/arm64/kernel/vmlinux.lds.S     |    5 +++--
- 4 files changed, 17 insertions(+), 8 deletions(-)
+ sound/soc/amd/acp/acp-legacy-common.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/arch/arm64/include/asm/kexec.h
-+++ b/arch/arm64/include/asm/kexec.h
-@@ -100,6 +100,8 @@ void cpu_soft_restart(unsigned long el2_
- 		      unsigned long arg0, unsigned long arg1,
- 		      unsigned long arg2);
+--- a/sound/soc/amd/acp/acp-legacy-common.c
++++ b/sound/soc/amd/acp/acp-legacy-common.c
+@@ -154,7 +154,10 @@ static void set_acp_pdm_ring_buffer(stru
  
-+void arm64_relocate_new_kernel(struct kimage *kimage);
-+
- int machine_kexec_post_load(struct kimage *image);
- #define machine_kexec_post_load machine_kexec_post_load
- #endif
---- a/arch/arm64/kernel/machine_kexec.c
-+++ b/arch/arm64/kernel/machine_kexec.c
-@@ -136,9 +136,12 @@ int machine_kexec_post_load(struct kimag
- 	kimage->arch.ttbr1 = __pa(trans_pgd);
- 	kimage->arch.zero_page = __pa_symbol(empty_zero_page);
+ 	period_bytes = frames_to_bytes(runtime, runtime->period_size);
+ 	pdm_size = frames_to_bytes(runtime, runtime->buffer_size);
+-	physical_addr = stream->reg_offset + MEM_WINDOW_START;
++	if (chip->acp_rev >= ACP70_PCI_ID)
++		physical_addr = ACP7x_DMIC_MEM_WINDOW_START;
++	else
++		physical_addr = stream->reg_offset + MEM_WINDOW_START;
  
-+	/* Copy the whole section: a kCFI hash may precede the entry point */
- 	reloc_size = __relocate_new_kernel_end - __relocate_new_kernel_start;
- 	memcpy(reloc_code, __relocate_new_kernel_start, reloc_size);
--	kimage->arch.kern_reloc = __pa(reloc_code);
-+	kimage->arch.kern_reloc = __pa(reloc_code) +
-+		((unsigned long)arm64_relocate_new_kernel -
-+		 (unsigned long)__relocate_new_kernel_start);
- 	rc = trans_pgd_idmap_page(&info, &kimage->arch.ttbr0,
- 				  &kimage->arch.t0sz, reloc_code);
- 	if (rc)
-@@ -193,7 +196,7 @@ void machine_kexec(struct kimage *kimage
- 		restart(is_hyp_nvhe(), kimage->start, kimage->arch.dtb_mem,
- 			0, 0);
- 	} else {
--		void (*kernel_reloc)(struct kimage *kimage);
-+		typeof(arm64_relocate_new_kernel) *kernel_reloc;
- 
- 		if (is_hyp_nvhe())
- 			__hyp_set_vectors(kimage->arch.el2_vectors);
---- a/arch/arm64/kernel/relocate_kernel.S
-+++ b/arch/arm64/kernel/relocate_kernel.S
-@@ -8,6 +8,7 @@
-  * Pasha Tatashin <pasha.tatashin@soleen.com>
-  */
- 
-+#include <linux/cfi_types.h>
- #include <linux/kexec.h>
- #include <linux/linkage.h>
- 
-@@ -32,11 +33,13 @@
-  * new image to its final location.  To assure that the
-  * arm64_relocate_new_kernel routine which does that copy is not overwritten,
-  * all code and data needed by arm64_relocate_new_kernel must be between the
-- * symbols arm64_relocate_new_kernel and arm64_relocate_new_kernel_end.  The
-- * machine_kexec() routine will copy arm64_relocate_new_kernel to the kexec
-+ * symbols __relocate_new_kernel_start and __relocate_new_kernel_end.  The
-+ * machine_kexec_post_load() routine will copy that whole region to the kexec
-  * safe memory that has been set up to be preserved during the copy operation.
-+ *
-+ * Called indirectly by machine_kexec(), this routine needs a kCFI type hash.
-  */
--SYM_CODE_START(arm64_relocate_new_kernel)
-+SYM_TYPED_FUNC_START(arm64_relocate_new_kernel)
- 	/*
- 	 * The kimage structure isn't allocated specially and may be clobbered
- 	 * during relocation. We must load any values we need from it prior to
-@@ -97,4 +100,4 @@ SYM_CODE_START(arm64_relocate_new_kernel
- 	mov	x2, xzr
- 	mov	x3, xzr
- 	br	x28				/* Jumps from el1 */
--SYM_CODE_END(arm64_relocate_new_kernel)
-+SYM_FUNC_END(arm64_relocate_new_kernel)
---- a/arch/arm64/kernel/vmlinux.lds.S
-+++ b/arch/arm64/kernel/vmlinux.lds.S
-@@ -406,6 +406,7 @@ ASSERT(swapper_pg_dir - tramp_pg_dir ==
- ASSERT(__relocate_new_kernel_end - __relocate_new_kernel_start <= SZ_4K,
-        "kexec relocation code is bigger than 4 KiB")
- ASSERT(KEXEC_CONTROL_PAGE_SIZE >= SZ_4K, "KEXEC_CONTROL_PAGE_SIZE is broken")
--ASSERT(__relocate_new_kernel_start == arm64_relocate_new_kernel,
--       "kexec control page does not start with arm64_relocate_new_kernel")
-+ASSERT(arm64_relocate_new_kernel >= __relocate_new_kernel_start &&
-+       arm64_relocate_new_kernel < __relocate_new_kernel_end,
-+       "kexec relocation code does not contain arm64_relocate_new_kernel")
- #endif
+ 	/* Init ACP PDM Ring buffer */
+ 	writel(physical_addr, chip->base + ACP_WOV_RX_RINGBUFADDR);
 
 
