@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380218;
-	b=3g6qh3uYElcw710qLKvjEYNSY3BkPguED0Vt0wasBrh7joAajtStM6FwqSzfeDjTja7t
-	 KjO0365e9NLqsNuSDD3oa8evPYKPdpkTAW/kYB6IXxBh9zcNAb4oJld48Y1j3RGkyl+re
-	 2gfeSygPKrtQD4VzPjbzhvHsLhnc4suHyG+pn8VBMBu4mXPrPi7SJs68VG8fl5YIdP/Zo
-	 FYMynUWfdA5zskLbGtwuVINy2KrE4acDu9EocyjKhCE41QNlx1S3uzRFztj9x/kNHwFKv
-	 1CI5MqT50uijJeuSYio/Itk4DhIVanP3MdxwguViT9ep7V4qa+KGi469JGHrN6uh5oA==
+	t=1796380221;
+	b=e4a1LkROGaXkhvJkYBXynR1IPJqmymIB/DQRdOrAwgygTebpKotmlnPa1fQvQLYOELoY
+	 kZsFpChaj/4aS7nggyhLECTHkX4CKi+vAsXxi8IA4r/pVhNYEEwr3ecoqyvCLI+gHKCZk
+	 ZZwsBnCLlx422nX1oF41qpzdwD/k+XvrHcxM/LaLdp0qYWkkw2m0GMaPJeAI3/TFc1KL5
+	 3XZU8+q5X5g/fFtseyrG6MxBD4QfdSa/hvPvbJ8YGGlBi/wMONfQtp0iL8OsygbeaK0Gc
+	 xZrXfkC7IV3upIArgJduzYMGRYj4Xx8F5yhbyFKEGw+MwVMHvC1RmxTN+yU3OvVuZnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WkuxyACKvOcG80zfXRmiM7Ka1fK1vbV6IEjhYn+1O5w=;
-	b=D3FvRKGuVulszYWgsbjk6krF+DZ+0v6Bcwz1Bc123Fg+q0AXZpJBKbYkSUCBRju7kjZQ
-	 ymex33gO1SP7YPnjnQxGRZNbPYakPoa6tBT2kHfHtcKwBC8Zl/ZZDgOazYiAKKswM1Orp
-	 sC9T7PgrZBEonrcj07mJPsURLOmt9EmZ3Go2fgfINShE96p99VSBwP0oEbH3moafirPQj
-	 hI36SP5/yHFYacDPwKVP3szJXGfDCj2PzaXLqIl/uEPI6O4aTgzQyxH18s9mUpRtoxSfQ
-	 96gE0CftHWAYYjtAZ0Miz57kiY3TXKr0hcgokDA+OlJNMnZ1VLcY12xM8VJsjIZBP/Q==
+	bh=YR7ryZhGHs7ECSnpV565UMXqOOFuVQ5FL4ANg9Hhpv8=;
+	b=kfijKX7l/hd615QevJiqMM9/cuC/MiHsYVBL8RkH2hhBjc319ihQxCTTFuG9hLEhQfSZ
+	 CHm4HkhoUMrancfuxUpzmyCVGAKNpZNcRF6drXiwILmLsBAKvV2wg3JkZkruoDG1uT2d+
+	 Z4ouXHLVrZrhcSH9PWf5OyNkq/++/khofOzXBW2Pj/OuATBJho/96iVsIhf6/8h223BrF
+	 9MAwOPzvRkTYEbijriOR9w/iHHveAQdY3HFD+56gEtvHoUzEC08xvviZTwYCp5I4JXS8j
+	 YR9ZGMz6Do5bmgsUj6wji1+asU9t6GAu6U+QnjGfk6PUUvi4FtGFOXT+7gLXCg3BjDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CfVIMQGV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pv0I7Wag;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20C7606A336;
-	Fri,  4 Dec 2026 10:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A99606A332;
+	Fri,  4 Dec 2026 10:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CfVIMQGV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 392961F00931;
-	Fri,  4 Dec 2026 10:30:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pv0I7Wag
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EBBF1F0092C;
+	Fri,  4 Dec 2026 10:30:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380218;
-	bh=WkuxyACKvOcG80zfXRmiM7Ka1fK1vbV6IEjhYn+1O5w=;
+	s=korg; t=1796380220;
+	bh=YR7ryZhGHs7ECSnpV565UMXqOOFuVQ5FL4ANg9Hhpv8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CfVIMQGVh78fU3qwLRfMQ8FobD1+jzTs5OBmlvEenKFhxorSpnJ4d/QmkxxCbJCIX
-	 RUaMvpMsgQbtH2cfq3MpxoJVqpZujNv5TAWUDH3HH5Rp5crkNvjyfn0nsxeLzjdZ/c
-	 4axzZ/e1P6MhEsX6pH40KwLdWJOKRZ+qKXBWcRuc=
+	b=Pv0I7WagHanZ+enqSQ/OU/NL/kQc4dG44ikoYTUEYsJQAq4VKPJ8m5GnhOMupv+hG
+	 p1DFAhrBeg+FoXLZV6D7MrD0jz8btTKGP9daAoFZeXJvOnKUoL2ivB/f9NI1X3+ixO
+	 hbOC4AxKRXdgD+CwdDqIS/LgdbtGNGXfyPpExGIA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Duyck <alexanderduyck@fb.com>,
+	Artemii Mashanov <ralerrdirsardx@gmail.com>,
+	Potnuri Bharat Teja <bharat@chelsio.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 137/742] fbnic: Initialize and reset the HW stats before they can be read
-Date: Fri,  4 Dec 2026 19:00:01 +0900
-Message-ID: <20261204100638.765747842@linuxfoundation.org>
+Subject: [PATCH 7.3 138/742] cxgb4: allocate the full ethtool filter location array
+Date: Fri,  4 Dec 2026 19:00:02 +0900
+Message-ID: <20261204100638.791249193@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,140 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexander Duyck <alexanderduyck@fb.com>
+From: Artemii Mashanov <ralerrdirsardx@gmail.com>
 
-[ Upstream commit 4b5153b389627d81f80eef49a5f27032c36378f6 ]
+[ Upstream commit ad2c7240a3981fd5f0142b61ca913b02ab476ede ]
 
-The HW stats are kept as running totals that advance by the difference
-between each counter and the value last read, so the last values have
-to be captured before the first read, and rebased whenever the hardware
-counters are reset. Three paths get the ordering wrong.
+The ethtool filter location array stores nentries u32 values, but
+cxgb4_init_ethtool_filters() passes nentries to kvzalloc() as a byte
+count. The insertion and lookup paths allow indices below nentries,
+which can address memory beyond the requested allocation.
 
-The fbnic_probe function creates the debugfs directory, including the
-pcie_stats file, before it calls the fbnic_init_hw_stats function. A
-read in that window takes the stats lock before it has been initialized,
-and accumulates deltas against baselines that have not been captured.
+Allocate nentries elements with kvcalloc() and the element size.
+The array remains compatible with the existing kvfree() calls.
 
-On resume, the __fbnic_pm_attach function rebases the stats only after
-it has returned early for a device in init failure mode, though such a
-device still exposes the PCIe stats through debugfs. And during PCI
-error recovery it runs from the resume callback, after the
-__fbnic_pm_resume function has already restored MMIO access from the
-slot_reset callback, so a debugfs read in between takes its delta
-against the values from before the reset and the totals jump by close
-to the full width of each counter.
+The size mismatch was found by reviewing the allocation, the array
+declaration and the indexed accesses in the filter handlers.
 
-Initialize the stats before the debugfs directory and the devlink
-instance are registered. Rebase them in the __fbnic_pm_resume function,
-in the same stats lock section that restores MMIO access, so no read can
-see the reset counters first, ahead of its init failure check.
-
-The issue was found by code review, and the recovery case confirmed by
-hardware testing with forced AER/DPC recovery.
-
-Fixes: 25ba596d137d ("eth: fbnic: add PCIe hardware statistics")
-Fixes: 9f61eb2d185b ("eth: fbnic: add locking support for hw stats")
-Fixes: 05ec5504ff69 ("fbnic: Fix service task races with ndo_stop and PM suspend")
-Signed-off-by: Alexander Duyck <alexanderduyck@fb.com>
-Link: https://patch.msgid.link/179460251204.8819.12233374584808838528.stgit@ahduyck-xeon-server.home.arpa
+Fixes: d915c299f1da ("cxgb4: add skeleton for ethtool n-tuple filters")
+Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
+Reviewed-by: Potnuri Bharat Teja <bharat@chelsio.com>
+Link: https://patch.msgid.link/20261117090608.33178-1-ralerrdirsardx@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c | 11 +++++++++--
- drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h |  1 +
- drivers/net/ethernet/meta/fbnic/fbnic_pci.c      | 16 ++++++++++------
- 3 files changed, 20 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
-index c3b9e8fae396f..076bfcac47d67 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
-@@ -539,9 +539,10 @@ static void fbnic_reset_hw_mac_stats(struct fbnic_dev *fbd,
- 	mac->get_rmon_stats(fbd, true, &mac_stats->rmon);
- }
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+index 0092bc16f8870..c72c0bcd45c80 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -2269,7 +2269,9 @@ int cxgb4_init_ethtool_filters(struct adapter *adap)
+ 	eth_filter->nentries = nentries;
  
--void fbnic_reset_hw_stats(struct fbnic_dev *fbd)
-+void __fbnic_reset_hw_stats(struct fbnic_dev *fbd)
- {
--	spin_lock(&fbd->hw_stats.lock);
-+	lockdep_assert_held(&fbd->hw_stats.lock);
-+
- 	fbnic_reset_phy_stats(fbd, &fbd->hw_stats.phy);
- 	fbnic_reset_tmi_stats(fbd, &fbd->hw_stats.tmi);
- 	fbnic_reset_tti_stats(fbd, &fbd->hw_stats.tti);
-@@ -550,6 +551,12 @@ void fbnic_reset_hw_stats(struct fbnic_dev *fbd)
- 	fbnic_reset_hw_rxq_stats(fbd, fbd->hw_stats.hw_q);
- 	fbnic_reset_pcie_stats_asic(fbd, &fbd->hw_stats.pcie);
- 	fbnic_reset_hw_mac_stats(fbd, &fbd->hw_stats.mac);
-+}
-+
-+void fbnic_reset_hw_stats(struct fbnic_dev *fbd)
-+{
-+	spin_lock(&fbd->hw_stats.lock);
-+	__fbnic_reset_hw_stats(fbd);
- 	spin_unlock(&fbd->hw_stats.lock);
- }
- 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h
-index caea4be46762a..5eb1e8b29ef9d 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h
-@@ -154,6 +154,7 @@ struct fbnic_hw_stats {
- 
- u64 fbnic_stat_rd64(struct fbnic_dev *fbd, u32 reg, u32 offset);
- 
-+void __fbnic_reset_hw_stats(struct fbnic_dev *fbd);
- void fbnic_reset_hw_stats(struct fbnic_dev *fbd);
- void fbnic_init_hw_stats(struct fbnic_dev *fbd);
- void fbnic_get_hw_q_stats(struct fbnic_dev *fbd,
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_pci.c b/drivers/net/ethernet/meta/fbnic/fbnic_pci.c
-index 1335310a1cc18..51a1acc5fca17 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_pci.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_pci.c
-@@ -347,13 +347,13 @@ static int fbnic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	 */
- 	fbnic_fw_log_enable(fbd, true);
- 
-+	/* Capture snapshot of hardware stats so netdev can calculate delta */
-+	fbnic_init_hw_stats(fbd);
-+
- 	fbnic_devlink_register(fbd);
- 	fbnic_devlink_otp_check(fbd, "error detected during probe");
- 	fbnic_dbg_fbd_init(fbd);
- 
--	/* Capture snapshot of hardware stats so netdev can calculate delta */
--	fbnic_init_hw_stats(fbd);
--
- 	fbnic_hwmon_register(fbd);
- 
- 	if (!fbd->dsn) {
-@@ -495,10 +495,16 @@ static int __fbnic_pm_resume(struct device *dev)
- 	struct fbnic_net *fbn;
- 	int err;
- 
--	/* Restore MMIO access */
-+	/* Restore MMIO access and rebase the HW stats in one step, so that
-+	 * no stats read can take its delta from counters the reset cleared
-+	 * against the values read before it.
-+	 */
- 	iomap_table = pcim_iomap_table(to_pci_dev(dev));
-+	spin_lock(&fbd->hw_stats.lock);
- 	fbd->uc_addr0 = iomap_table[0];
- 	fbd->uc_addr4 = iomap_table[4];
-+	__fbnic_reset_hw_stats(fbd);
-+	spin_unlock(&fbd->hw_stats.lock);
- 
- 	/* Rerequest the IRQs */
- 	err = fbnic_alloc_irqs(fbd);
-@@ -579,8 +585,6 @@ static void __fbnic_pm_attach(struct device *dev)
- 	rtnl_lock();
- 	netdev_lock(netdev);
- 
--	fbnic_reset_hw_stats(fbd);
--
- 	if (netif_running(netdev))
- 		fbnic_up(fbn);
- 
+ 	for (i = 0; i < adap->params.nports; i++) {
+-		eth_filter->port[i].loc_array = kvzalloc(nentries, GFP_KERNEL);
++		eth_filter->port[i].loc_array =
++			kvcalloc(nentries, sizeof(*eth_filter->port[i].loc_array),
++				 GFP_KERNEL);
+ 		if (!eth_filter->port[i].loc_array) {
+ 			ret = -ENOMEM;
+ 			goto free_eth_finfo;
 -- 
 2.53.0
 
