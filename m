@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387164;
-	b=s2BMVinZZD75ANw6n2IAVXqFmkuIViuIgYZcKwF/oli1S2AaJla6RMkc0TVq+rS8GU2c
-	 JOHnQj2snM2B+kNVA5nQ1W/CDMpy/TF9yK+ywJzDjBshgccXdZ4abx4Kv1EZb9/ThiEiL
-	 QNG5H1ggS8Cj5mR1YshqBLO9h1Yknh9jTGM189KH9+uhuIc6BMJbgvQ9Xx2oV5CtrJYlD
-	 k9LvER77HmCOn3GHPO4aL9+P/JMwfz1HWrADUcBxEw2YZ8F1Ri9cs+LLtbGN6hCcmbVB9
-	 cGPEqV0nE9V4ZFQsLVydjrn1f4b4CX6Dmd4l3QOzOybSgdnLvJCexvu3JxcLCqFgI8w==
+	t=1796387166;
+	b=b3GYSbWHNbcrrzUMPCwPt1D4vkL0iFziW/zNxurLj9ywSRErATNEtfcs2sKaMHoVhcJg
+	 FtIvzXriJJgd6jB9yU4puifHOiPDBjX0zkxdlEE9tQvBUFIWCR9tIRi7rLhL5Ac9ENSsH
+	 65U65RxwjySqga1HfybRfnyzZ0W18EAT+PcgYDyl7ln3XFWp08EKvzOthFXFw5TL2uswh
+	 SFRzTQ3a6aG40b98A0m/0LlTZ4tORtlyEEOJyO2v0xjo1ZM9HMPA/jQwVvVXyfVOF1L5E
+	 YIZNx5kVRX5E466DOkXalG6h59WnXs9zUJzGjxp3KOSXinD9Ozt72k6qhVWbMH6zzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387166;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QmFHH2SV+ccDAhijjmzc7OO3szy88T9FcqEQnPNVgu8=;
-	b=hBTDrtvLUlsOYjyRyYSzKehNZA43t+IzrayQ4l5rua2XLDVCO9aDL39hXWJnwJiAGR9n
-	 J+KU0nylKFf190nVnfkST7AElVE7fjCselEIyrbXoRzpX3NQwuiWPc1X5BHQcT3djiGjw
-	 TWMZEjPdCALcYWSPURs+HLn+DT6zjS2F1UpLajTwv24JuMdw/3TMoRsV2KdOaeMhjwIbG
-	 XUuD27qhYUY1XDKu1sewlzYupcGvkG2P8/nwoHYpkfQY/FtGjNGsGvIbKtk7ZFzvgGZD6
-	 KwxMkvOi1qFjwocmJtasO/lMC6DQ9BFm+o8v1Ow5l8bqLddqOLAFFXAvDft5Q68SAAw==
+	bh=BOP00l8hvDOf519QlhJi8ZU5nITlzxtoCa3ZU/TBYjg=;
+	b=nA/hq5lHT7ExJ+Y9bmVLFiV+0DDQrr+C1J/KJ8dvgI//x5CtTIhlZH7Rohe7yyJTy85Q
+	 MxlNcCn483bRWCZE0q2ma+MD9HM77JvSwa47Go64tudFdaDHQrujh3cmMEFdYjJawdjq+
+	 XGbnb2e0D0EPLrZRKcHAj16j6rWTDUgnn+6PsBvlt3/anKqwlfneD/AtJ7NaydvbYIRpv
+	 DG/TQAA0qRX32WwohDphIzCVFSNDXbQi4gBfpHmZtnj4zdShcllwZdmAvYdFTDNwYS5kG
+	 rCByzn6QoFBDf8JLTq1dV2f7BUItT5BQbyVrlARmMlQ4Tf9g0tMDxm+CClSAQ5EJXFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BReVuoAB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ut020lll;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A70606A322;
-	Fri,  4 Dec 2026 12:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4C7606A322;
+	Fri,  4 Dec 2026 12:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BReVuoAB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF2E1F000CE;
-	Fri,  4 Dec 2026 12:26:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ut020lll
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12D371F000C2;
+	Fri,  4 Dec 2026 12:26:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387163;
-	bh=QmFHH2SV+ccDAhijjmzc7OO3szy88T9FcqEQnPNVgu8=;
+	s=korg; t=1796387166;
+	bh=BOP00l8hvDOf519QlhJi8ZU5nITlzxtoCa3ZU/TBYjg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BReVuoABiuGAcg4zUzt0SI1R1QDGPbQThXEJs/qACh+eJN5VDTT1Ja6Shg6ygXXru
-	 l0VjeXVmVWpM0LHs6rdsy9BMJJ+Vxk5Jlvx8iFd673NMUNsgEjcBuAcgD/soC43zFq
-	 hV8HXw5mPiYQSfbk7ku1zvp8Yr1I30wnx0hW6Ll0=
+	b=ut020lllmxvXtb2kKqBe81aeAVO74jAq4Xz61znnzIsxMXJ4jJNMPaGooRTAdk3Qr
+	 AUxG7tgBmlHysuv/59GNhatsrng7rvCZy/Jhy3p0w0mbTFSwSD+EvT4ZrnAuEYyVep
+	 6iYI2lQEpSW3Qd8pKPB2fA7DEwQ7NSJW2K4oP1+o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Timur Stukan <timur.stukan.linux@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0129/1059] bonding: 3ad: dont set BOND_LINK_FAIL on a slave that is not up
-Date: Fri,  4 Dec 2026 18:54:20 +0900
-Message-ID: <20261204100647.560603421@linuxfoundation.org>
+Subject: [PATCH 6.1 0103/1059] net: dsa: b53: Enable IGMP and MLD control packet CPU copies
+Date: Fri,  4 Dec 2026 18:53:54 +0900
+Message-ID: <20261204100646.873595431@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,84 +68,182 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Timur Stukan <timur.stukan.linux@gmail.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit 9a65b9c2a97594bcaaf393329807653eff895bbf ]
+[ Upstream commit 3362cb822ea750399a15b741713181fd8560bd17 ]
 
-In 802.3ad mode, when bond_update_speed_duplex() fails on NETDEV_UP or
-NETDEV_CHANGE, bond_slave_netdev_event() sets the slave link to FAIL if
-the slave has ever been up (last_link_up != 0), and to DOWN otherwise,
-so that miimon can set it right once speed/duplex are valid.
+IGMPv2 reports and MLDv1 reports are addressed to the multicast group
+itself. Once the first listener is installed in the ARL table, subsequent
+reports can follow that entry without reaching the CPU. The bridge then
+fails to learn additional listeners, although static MDB forwarding works.
 
-last_link_up is never cleared, so a slave that is currently DOWN but
-was up before is set to FAIL as well. miimon then treats it as a slave
-that is still in use and takes it through the full down path again:
-the link failure count is incremented, "link status definitely down"
-is logged and the 802.3ad port is disabled a second time, although the
-slave has not been up since it went down.
+Enable the high-level protocol classifiers so that IGMP and MLD control
+packets are copied to the CPU independently of the multicast ARL lookup.
+Retain normal L2 forwarding by clearing the CPU-only forwarding modes,
+and preserve unrelated protocol-control fields.
 
-Reproduced in 802.3ad mode with miimon=100 by setting a slave down and
-up again. On NETDEV_UP the speed is still unknown, so the notifier sets
-FAIL, and the next miimon pass sees no carrier and proposes DOWN:
+Handle the BCM5395's 16-bit register and different classifier fields
+separately from the 32-bit layout on the BCM531xx, BCM5301x and newer
+integrated RoboSwitch families, including BCM7445, BCM7278 and BCM4908.
+Export the helper and call it from bcm_sf2_sw_setup() as well, since SF2
+uses its own setup operation instead of b53_setup(). This also restores
+the classifiers after the switch reset on resume. Leave older devices
+with different IGMP controls untouched, and propagate register access
+failures during setup.
 
-	ip link add bond0 type bond mode 802.3ad miimon 100 lacp_rate 1
-	ip link set enp0s3 down
-	ip link set enp0s4 down
-	ip link set enp0s3 master bond0
-	ip link set enp0s4 master bond0
-	ip link set enp0s3 up
-	ip link set enp0s4 up
-	ip link set bond0 up
-	# wait for LACP to settle
-	ip link set enp0s3 down
-	ip link set enp0s3 up
+The SF2 setup integration and BCM4908 chip gate were updated with
+assistance from OpenAI Codex in response to review feedback.
 
-procfs then shows "Link Failure Count: 2" in enp0s3 slave part. Also in
-dmesg wrote twice: "link status definitely down, disabling slave".
-
-Fix this by setting FAIL only for a slave that is currently UP and
-leaving other states alone. An up slave that loses speed/duplex still
-goes through FAIL as before, and DOWN/BACK slaves are left to miimon,
-as in the other modes.
-
-Fixes: ea53abfab960 ("bonding/802.3ad: fix link_failure_count tracking")
-Signed-off-by: Timur Stukan <timur.stukan.linux@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261101145653.63648-1-timur.stukan.linux@gmail.com
+Fixes: 5d65b64a3d97 ("net: dsa: b53: Add support for MDB")
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Link: https://patch.msgid.link/20261028235100.3892374-2-florian.fainelli@broadcom.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ drivers/net/dsa/b53/b53_common.c | 57 ++++++++++++++++++++++++++++++++
+ drivers/net/dsa/b53/b53_priv.h   |  1 +
+ drivers/net/dsa/b53/b53_regs.h   | 17 ++++++++++
+ drivers/net/dsa/bcm_sf2.c        |  5 +++
+ 4 files changed, 80 insertions(+)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 1bf3ba0ebdb12..635fec9e8cded 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -3982,18 +3982,13 @@ static int bond_slave_netdev_event(unsigned long event,
- 	case NETDEV_CHANGE:
- 		/* For 802.3ad mode only:
- 		 * Getting invalid Speed/Duplex values here will put slave
--		 * in weird state. Mark it as link-fail if the link was
--		 * previously up or link-down if it hasn't yet come up, and
--		 * let link-monitoring (miimon) set it right when correct
--		 * speeds/duplex are available.
-+		 * in weird state. Mark an up slave as link-fail and let
-+		 * miimon set it right when correct speed/duplex are available.
- 		 */
- 		if (bond_update_speed_duplex(slave) &&
--		    BOND_MODE(bond) == BOND_MODE_8023AD) {
--			if (slave->last_link_up)
--				slave->link = BOND_LINK_FAIL;
--			else
--				slave->link = BOND_LINK_DOWN;
--		}
-+		    BOND_MODE(bond) == BOND_MODE_8023AD &&
-+		    slave->link == BOND_LINK_UP)
-+			slave->link = BOND_LINK_FAIL;
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index 7777d4cef351f..2e40e30d1c612 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -709,6 +709,59 @@ void b53_brcm_hdr_setup(struct dsa_switch *ds, int port)
+ }
+ EXPORT_SYMBOL(b53_brcm_hdr_setup);
  
- 		if (BOND_MODE(bond) == BOND_MODE_8023AD)
- 			bond_3ad_adapter_speed_duplex_changed(slave);
++int b53_enable_mcast_snooping(struct b53_device *dev)
++{
++	u16 val16;
++	u32 val;
++	int ret;
++
++	/* Older switches use different IGMP controls, not HL_PRTC_CTRL. */
++	if (is5325(dev) || is5365(dev) || dev->chip_id == BCM5389_DEVICE_ID ||
++	    is5397_98(dev) || is63xx(dev))
++		return 0;
++
++	/* IGMPv2 and MLDv1 reports use the group's destination MAC. Once
++	 * the first listener is offloaded, ordinary multicast forwarding
++	 * can keep subsequent reports from reaching the bridge CPU.
++	 */
++
++	/* BCM5395 has a narrower register and a single IGMP classifier.
++	 * Its ICMPv6 classifier also covers MLD.
++	 */
++	if (dev->chip_id == BCM5395_DEVICE_ID) {
++		ret = b53_read16(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, &val16);
++		if (ret)
++			return ret;
++
++		val16 |= HL_PRTC_IGMP_IP_EN_5395 | HL_PRTC_ICMPV6_EN;
++		/* Zero forwarding modes copy control traffic to the CPU
++		 * independently of the ARL lookup, retaining L2 forwarding.
++		 */
++		val16 &= ~(HL_PRTC_IGMP_FWD_MODE_5395 |
++			   HL_PRTC_ICMPV6_FWD_MODE);
++
++		return b53_write16(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL,
++				   val16);
++	}
++
++	ret = b53_read32(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, &val);
++	if (ret)
++		return ret;
++
++	val |= HL_PRTC_IGMP_RPTLVE_EN | HL_PRTC_IGMP_QRY_EN |
++	       HL_PRTC_IGMP_UKN_EN | HL_PRTC_MLD_RPTDONE_EN |
++	       HL_PRTC_MLD_QRY_EN;
++	/* Zero forwarding modes copy control traffic to the CPU
++	 * independently of the ARL lookup, retaining L2 forwarding.
++	 */
++	val &= ~(HL_PRTC_IGMP_RPTLVE_FWD_MODE | HL_PRTC_IGMP_QRY_FWD_MODE |
++		 HL_PRTC_IGMP_UKN_FWD_MODE | HL_PRTC_MLD_RPTDONE_FWD_MODE |
++		 HL_PRTC_MLD_QRY_FWD_MODE);
++
++	return b53_write32(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, val);
++}
++EXPORT_SYMBOL(b53_enable_mcast_snooping);
++
+ static void b53_enable_cpu_port(struct b53_device *dev, int port)
+ {
+ 	u8 port_ctrl;
+@@ -1159,6 +1212,10 @@ static int b53_setup(struct dsa_switch *ds)
+ 			b53_disable_port(ds, port);
+ 	}
+ 
++	ret = b53_enable_mcast_snooping(dev);
++	if (ret)
++		return ret;
++
+ 	return b53_setup_devlink_resources(ds);
+ }
+ 
+diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
+index 795cbffd5c2be..30a1b563c24ce 100644
+--- a/drivers/net/dsa/b53/b53_priv.h
++++ b/drivers/net/dsa/b53/b53_priv.h
+@@ -323,6 +323,7 @@ static inline int b53_switch_get_reset_gpio(struct b53_device *dev)
+ /* Exported functions towards other drivers */
+ void b53_imp_vlan_setup(struct dsa_switch *ds, int cpu_port);
+ int b53_configure_vlan(struct dsa_switch *ds);
++int b53_enable_mcast_snooping(struct b53_device *dev);
+ void b53_get_strings(struct dsa_switch *ds, int port, u32 stringset,
+ 		     uint8_t *data);
+ void b53_get_ethtool_stats(struct dsa_switch *ds, int port, uint64_t *data);
+diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
+index 95f70248c194d..0b4343fcfcfd8 100644
+--- a/drivers/net/dsa/b53/b53_regs.h
++++ b/drivers/net/dsa/b53/b53_regs.h
+@@ -255,6 +255,23 @@
+ /* Revision ID register (8 bit) */
+ #define B53_REV_ID			0x40
+ 
++/* High-level protocol control (16 bit on BCM5395, otherwise 32 bit) */
++#define B53_HL_PRTC_CTRL			0x50
++#define   HL_PRTC_ICMPV6_EN		BIT(4)
++#define   HL_PRTC_ICMPV6_FWD_MODE		BIT(5)
++#define   HL_PRTC_IGMP_IP_EN_5395		BIT(6)
++#define   HL_PRTC_IGMP_FWD_MODE_5395	BIT(8)
++#define   HL_PRTC_IGMP_RPTLVE_EN		BIT(9)
++#define   HL_PRTC_IGMP_RPTLVE_FWD_MODE	BIT(10)
++#define   HL_PRTC_IGMP_QRY_EN		BIT(11)
++#define   HL_PRTC_IGMP_QRY_FWD_MODE	BIT(12)
++#define   HL_PRTC_IGMP_UKN_EN		BIT(13)
++#define   HL_PRTC_IGMP_UKN_FWD_MODE	BIT(14)
++#define   HL_PRTC_MLD_RPTDONE_EN		BIT(15)
++#define   HL_PRTC_MLD_RPTDONE_FWD_MODE	BIT(16)
++#define   HL_PRTC_MLD_QRY_EN		BIT(17)
++#define   HL_PRTC_MLD_QRY_FWD_MODE		BIT(18)
++
+ /* Broadcom header RX control (16 bit) */
+ #define B53_BRCM_HDR_RX_DIS		0x60
+ 
+diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
+index 7defcfd1c213f..b3feb6e36629a 100644
+--- a/drivers/net/dsa/bcm_sf2.c
++++ b/drivers/net/dsa/bcm_sf2.c
+@@ -1050,6 +1050,7 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
+ {
+ 	struct bcm_sf2_priv *priv = bcm_sf2_to_priv(ds);
+ 	unsigned int port;
++	int ret;
+ 
+ 	/* Enable all valid ports and disable those unused */
+ 	for (port = 0; port < priv->hw_params.num_ports; port++) {
+@@ -1065,6 +1066,10 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
+ 	b53_configure_vlan(ds);
+ 	bcm_sf2_enable_acb(ds);
+ 
++	ret = b53_enable_mcast_snooping(priv->dev);
++	if (ret)
++		return ret;
++
+ 	return b53_setup_devlink_resources(ds);
+ }
+ 
 -- 
 2.53.0
 
