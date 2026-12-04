@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381957;
-	b=EYbqvweFpBB8y22YgwptZOHq95rn0a90SykKv9AWD/+2gRB2XRDnxFNBTqnWftR8amIm
-	 I4cDb82pnkdvUMcmg4C7iC+/5KSEt1hy68X6vL3Ck4ZnVFF4yWXPw3LJ4jrnU5c1e4xax
-	 Hda4I+ubZ1RDNnW7C7QhFJ1DUwS6Gd2FAqErrfwlmlv2bAvgMMlZ9wzZueg5TD9PDaazG
-	 rqX2nbhaYlH818eTQchfm0oiYyEdAAPKkn9QZmHNa28f3wIr9aWOYYXwOdRcMEbWTZNQg
-	 1/D+MTobYsxkKD4Lnue+2vhSxHMbD+xf5B8jtkGurFDYlfB4nEBmij4Ja+5KLYVe+hg==
+	t=1796381959;
+	b=DCmIRJJSToYPFQI7fqDcfE//06XiIfdy8Pud0i7pnUiEvpKI7+6aOWwRJJn0iddmr4K6
+	 EummKig4vjeVFnrLt6GWieCtH77Te5txrZXjqcmdzRIBKknzxgDGiL+boto9Eyo6ss44K
+	 6Bbylri1mDrps+UP20vE62klmjFIAhJzRP6pSoKOS7Fu+/9GIClGZggykaFJFdTnNuDMs
+	 ujWRGaAgK0lNYgvn7yPQGDYPcIuDvv7uasPUDChasuRF0HeV/gy02sxI9BzNZWCT4FtYY
+	 YDtCpNYvWW1kPJW5O01X098nSWfxVo+vkPXe8E+/YFapEKYDR/fOHAO5A8zhJumJ/LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381959;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nhzrO53fKbw0CL+OfOHfvZpsRPTv7u6ylgn6Qu+qpMo=;
-	b=O/T4KrDk6zNedxlGKrkjGFtIQQPNDlXslV4nRAryWlqBBGs/J4Sq0H/Vk1E3TD978J84
-	 q+a7SxXusTdwXNS70CR1SBT+MWhwLLKub66L894G4YTQf0DLqeU6W8/ogNkvYOUhaPIKo
-	 UgULxqtlCti4nGD6H0TQFalpse+H/EBjIBp9iGHvLrELK0NWnqaH02v0WGpv0MGkNPJYN
-	 rle3pHFbVe7E36Et+3TH3YpXe+wmWoXcEsq9UILZDhxAI3SuZ3S5tpNiBU6ehD0TJwiA7
-	 EuHj6n49+qppruc07eAHoST84jhNs616ybCSHE6IcfQuemfQ0seTWbyE+C4WKMjlROw==
+	bh=r73z+W9K0nJ9VNpfs3vG7h5Q0094YYo9aHRD1gLBtgo=;
+	b=WlImHLyuuQsbKOQ0N6G1o+DFN/7qVup03Y8glg8cWX7OGRnUOW4mjQcBHO3g4nIBSHfZ
+	 h07Wt7R48UOmBGeBAr4uWYMaBTItMZ/p3Qil12KCHQUzPoejIBSZncfOZ2TssSh02/2D+
+	 NcGxrA2DCAJvd6zNNvQlEbnkEaGTSHePE0m9NQkDi0VrRb7XplJtQvalF4IbZGZpFPW7U
+	 zBsUTJZbDqo0j2l4QoK/eYjdDIa78NeiQZaperBpahibEI18IC9RXPKgrjA8l6F8NkIF6
+	 tqmKCd1z8SPckRkVdxPeiuSNghkyh5ad0pzLnd6uIJMCb60Wh/jOg0cBMrFJFY0kaWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=keKs64Z8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HHxgKp9t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C667606A32C;
-	Fri,  4 Dec 2026 10:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A8B606A32C;
+	Fri,  4 Dec 2026 10:59:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=keKs64Z8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4C931F000CE;
-	Fri,  4 Dec 2026 10:59:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HHxgKp9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05ADA1F000C2;
+	Fri,  4 Dec 2026 10:59:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381957;
-	bh=nhzrO53fKbw0CL+OfOHfvZpsRPTv7u6ylgn6Qu+qpMo=;
+	s=korg; t=1796381959;
+	bh=r73z+W9K0nJ9VNpfs3vG7h5Q0094YYo9aHRD1gLBtgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=keKs64Z8Cy7gkbJY0qMoOixGcXan10pJI0hK7fBUTmJ//k2IeQEBqEHEcI5olGkQt
-	 RpsC6LJYnP2oh6cvIfQrqN02RILETrrGj0MONTAkmpPfAEYj7JLNsX3Nvi1BI5DhXt
-	 v8XoOouKDxz734RXNqmF8oi03CWGJYP8ss4Lulnw=
+	b=HHxgKp9tz0Wq/BK8eGEKXvQQY65Y5lumQnbeAvJStugG/04dJDrzKLrKuVZEmi6eM
+	 A2Iv8O7O/QmaAw/OKHlc3vaUJ3VJvVJ2NEXO2zeFhcWkuvu+3Aqjyj1e4WALWFAVTR
+	 NblUI5d7nM/7Sfu/j+DdSIqK//WJ0F/8OS7/C3/Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Petr Oros <poros@redhat.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 247/703] ASoC: fsl_easrc: fix context ownership on repeated hw_params
-Date: Fri,  4 Dec 2026 19:02:26 +0900
-Message-ID: <20261204100634.370370338@linuxfoundation.org>
+Subject: [PATCH 6.18 230/703] ice: allow reading the last byte of the NVM and Shadow RAM regions
+Date: Fri,  4 Dec 2026 19:02:09 +0900
+Message-ID: <20261204100633.942414441@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,58 +72,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
+From: Petr Oros <poros@redhat.com>
 
-[ Upstream commit f50dfefe6d4dd8cf5e826353de21228b9f073e68 ]
+[ Upstream commit dc84cae413bdcebfe130803022b8e02abc2ffa83 ]
 
-hw_params() can be called again without hw_free() in between.
-fsl_easrc_hw_params() then requests a second context while the stream
-still owns the first one, which is never released. After close, that
-easrc->pair[] entry points to freed memory and is dereferenced by
-fsl_easrc_runtime_resume() on the next open.
+ice_devlink_nvm_read() rejects a read whose end lands exactly on the
+region size, so feeding back the size devlink itself reports fails:
 
-The EASRC slots depend on the number of channels, so release the owned
-context before requesting a new one, and make
-fsl_easrc_release_context() ignore a context it does not own.
+  devlink region show pci/0000:04:00.0/nvm-flash
+  pci/0000:04:00.0/nvm-flash: size 10485760 snapshot [] max 1
 
-Fixes: 955ac624058f ("ASoC: fsl_easrc: Add EASRC ASoC CPU DAI drivers")
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261116093751.138455-5-stefan.ghetu@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+  devlink region read pci/0000:04:00.0/nvm-flash address 0 length 10485760
+  Error: ice: Cannot read beyond the region size.
+
+shadow-ram behaves the same. The regions are created with those sizes, so
+a read ending on the size is the whole region and has to be allowed.
+ice_read_flat_nvm() uses > for its own Shadow RAM check, and so does
+ixgbe, which grew its region support from this code.
+
+Fixes: 3af4b40b0f2f ("ice: implement direct read for NVM and Shadow RAM regions")
+Signed-off-by: Petr Oros <poros@redhat.com>
+Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Acked-by: Jacob Keller <jacob.e.keller@intel.com>
+Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113231225.1864810-7-anthony.l.nguyen@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_easrc.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/net/ethernet/intel/ice/devlink/devlink.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
-index fc0364fdaf897..93ae23191f35f 100644
---- a/sound/soc/fsl/fsl_easrc.c
-+++ b/sound/soc/fsl/fsl_easrc.c
-@@ -1353,6 +1353,10 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
+diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+index 4bd377a668421..2566fabf78559 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
++++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+@@ -1947,7 +1947,7 @@ static int ice_devlink_nvm_read(struct devlink *devlink,
+ 		return -EOPNOTSUPP;
+ 	}
  
- 	spin_lock_irqsave(&easrc->lock, lock_flags);
- 
-+	/* Nothing to release if the context is not owned by @ctx */
-+	if (easrc->pair[ctx->index] != ctx)
-+		return;
-+
- 	fsl_easrc_release_slot(easrc, ctx->index);
- 
- 	easrc->channel_avail += ctx->channels;
-@@ -1508,6 +1512,12 @@ static int fsl_easrc_hw_params(struct snd_pcm_substream *substream,
- 	snd_pcm_format_t format = params_format(params);
- 	int ret;
- 
-+	/* hw_params() may be called again without hw_free() in between */
-+	if (ctx_priv->ctx_streams & BIT(substream->stream)) {
-+		ctx_priv->ctx_streams &= ~BIT(substream->stream);
-+		fsl_easrc_release_context(ctx);
-+	}
-+
- 	ret = fsl_easrc_request_context(channels, ctx);
- 	if (ret) {
- 		dev_err(dev, "failed to request context\n");
+-	if (offset + size >= nvm_size) {
++	if (offset + size > nvm_size) {
+ 		NL_SET_ERR_MSG_MOD(extack, "Cannot read beyond the region size");
+ 		return -ERANGE;
+ 	}
 -- 
 2.53.0
 
