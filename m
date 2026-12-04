@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382878;
-	b=SN/VkZYIKZRtM9u3BYt87B/97L8XY8vPMtoKmhmssIQOV1Ex8L0XAYziPfKTounJgkES
-	 xmuO/vR++Dm0MYefA8mRlVWPxjg3YcDT/2HLrurZdqgP1au0HLPznIarEWp9Hazobl9Uk
-	 Bjv8f1fG2bsnT8YJNUrQL1RVbBe1HvpQjZSy4SMiGcCX7CP7Crqg1PXsMClLJUL1vygs0
-	 Lvv20IAA0TzxbK2K1O1U5QNS3vQ8XmOIlVHkke7S5+1bA/HMS2UcOQarel0mRpbt7vmKH
-	 9nQnMnhSyoR84k4IDxmsvQnisGHFSFFsY712FzR4t2h1hwzrAKcFgtAzxi1j+99WeuQ==
+	t=1796382880;
+	b=d8R69qsWjjnO+0plzaNhX16Bmybkth+kTaju1mutYSO4We+bQApomb4RA4yvxoHoU/De
+	 erSNKRlwDrLhTIf1t4PGkGVEmVJbK7IgJaWSRKDqNAk88RWLWgtBHkI8bW9SMIlmbLZBC
+	 kKyIYLd77XiXbojaYomyxCflXtGGPGdfNoWEmsHcuKUjf/H/Gs6Aq2S+nLhDVRnDxSaKJ
+	 p8Z0zWcwBQmQQbTJcuQQBBVR6M10qSI+AVpJy6mNPnPSQR7Zw+ZY5Y7vu/C5Fa17AJwi7
+	 LLRxBVfZ/2/1+2Z8mL5UBXyNMtbxez9ok//VJCa8W4TohbX6UtgMcSyV7Jmnd7oaXQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382880;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UOsJut7uzTFuRnxFGwIirzYAHGGMywYd4MRCAqsB13c=;
-	b=IrWw70WrUFXufJo0nMzjTxExOeveHnACxX6jPr5xnghinSo97ugTkPZ6b1Bmgr5Oyjy/
-	 NPe0PnHE48sXu5GQXtLvudQItG6/Acvghvn0Ttk8fo9Tfx3fob9dD1sHjA0rVtUo0jgJy
-	 dx1FiXDgj4HUXh/vpbKL+gy3vXjVMecsLtJhvOvZYZVY9G2rLVKVTpHlfrjvSBvBoYLg2
-	 /ZbT05oX2AOWOKqThLqKg+pY6l53dFy0z+tM+PDbii1ryjETIk/nfdIge1wXm/2o8HtI+
-	 3N8rr9mrwmduyZsT1NDHPRpp2NEuxfBOW1UUx0iHzPqMmBHyPajE8XMYe30TKjbMpVg==
+	bh=I+weCWCts+VOPFwcXknV0rwQjeaFuW6BNTStBiu4gSg=;
+	b=t26Eg1WBDS4v+bzvMFrgH7cC8LBT9GiJLu+BGbAAM8pE813tQ0Mg/Lzyu5hUvdVKQl1k
+	 OfHfVaKNiW20Vo7trGIgIvyCZxcHsdp4Uy3vxwgzmJG704n2v6EC9ydkxWTmUXZ+/yC1u
+	 WVlCXKV/7Um3l0CXXFn86E6KoMBasqTaBxgOckcB+LPyAH6jGMj4QtzA0/OB8gC06yp8H
+	 9iDjC4GBwevcWXmlMububyxf5idXIzlqh1Hf1a70580L9Dhg0yBqAkvTI92PpXBcQ8ayJ
+	 qpLCxdWZIoRN0ZicUR8A+CbY6LLiHYOFdhOHywtyNehcmOTRsrjcodE0uJCPzxiTKYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lok1y5bj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XXvCkGYw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC57606A685;
-	Fri,  4 Dec 2026 11:14:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A425F606A322;
+	Fri,  4 Dec 2026 11:14:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lok1y5bj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60E91F00931;
-	Fri,  4 Dec 2026 11:14:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XXvCkGYw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15BB51F000C2;
+	Fri,  4 Dec 2026 11:14:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382878;
-	bh=UOsJut7uzTFuRnxFGwIirzYAHGGMywYd4MRCAqsB13c=;
+	s=korg; t=1796382880;
+	bh=I+weCWCts+VOPFwcXknV0rwQjeaFuW6BNTStBiu4gSg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lok1y5bjQRtaNIGu0D1QslXjZrzOhs95BNrmXiCZTFOJYmKbm1EmqXc5KPVB3qIJ5
-	 m2AaqIPcGeXOh+Q0XB0oOxGfzY0Mbx4Ebyj5bunoRdUPqaIlHKXS7IfQTtD5XrP65X
-	 zJDcNUf0Ztdo9mKaXmUwh9eboODWD80jn0x1j7P8=
+	b=XXvCkGYw8zNoM0wpsRJlvzqp4mDxUGjtNi1wzTzzlWRUtKuBUCDnBXekexko1qxmx
+	 zZVz9YgSRGFrMU92sV3kOAOKGfpStutN9uByOsfbQvOXfdtrtsp4llnRhm6GND0Luz
+	 zF4YYAxDsUj2jkvnwBreoa8cWf7R7XMhi/1srWXA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Oleg Antonyan <oleg.b.antonyan@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.18 626/703] ALSA: hda/realtek: Fix headset mic on ASUS Zenbook S 13 UX5304MA
-Date: Fri,  4 Dec 2026 19:08:45 +0900
-Message-ID: <20261204100644.441014214@linuxfoundation.org>
+	Guicai Ma <maguicai@kylinos.cn>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 6.18 635/703] KEYS: Use kfree_sensitive() in keyctl_pkey_e_d_s()
+Date: Fri,  4 Dec 2026 19:08:54 +0900
+Message-ID: <20261204100644.676436080@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,40 +67,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oleg Antonyan <oleg.b.antonyan@gmail.com>
+From: Guicai Ma <maguicai@kylinos.cn>
 
-commit 896ec6bbe7dd2f29aff1a12eb318a6828be1edd8 upstream.
+commit f779bd424bf27e17cee57c94f068328be29f3662 upstream.
 
-The ASUS Zenbook S 13 UX5304MA (1043:1c33) uses an ALC294 codec with
-CS35L41 amplifiers over SPI. Its BIOS leaves pin 0x19 unconfigured, so
-the headset mic on the combo jack does not work.
+keyctl_pkey_e_d_s() frees the temporary 'in' and 'out' buffers with
+kfree(). For encrypt, decrypt and sign operations these buffers hold
+plaintext or other sensitive data.
 
-Use ALC294_FIXUP_ASUS_SPI_HEADSET_MIC like the UX3405MA and UX3402VA.
-It configures the headset mic pin and chains to
-ALC245_FIXUP_CS35L41_SPI_2 to keep the speakers working.
+Free them with kfree_sensitive() instead.
 
-Tested on a UX5304MA: headset mic, internal mic and speakers work.
-
-Fixes: 61cbc08fdb04 ("ALSA: hda/realtek: Add quirks for ASUS 2024 Zenbooks")
+Closes: https://sashiko.dev/#/bug/linux-4199b169-0b8d-4055-9a71-6b5b79e38eb3
+Fixes: 00d60fd3b932 ("KEYS: Provide keyctls to drive the new key type ops for asymmetric keys [ver #2]")
 Cc: stable@vger.kernel.org
-Signed-off-by: Oleg Antonyan <oleg.b.antonyan@gmail.com>
-Link: https://patch.msgid.link/20261122-ux5304ma-headset-mic-v1-1-80589ae749a8@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+Link: https://lore.kernel.org/r/20261124052849.940005-1-maguicai@kylinos.cn
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/hda/codecs/realtek/alc269.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ security/keys/keyctl_pkey.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7341,7 +7341,7 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x1043, 0x1bbd, "ASUS Z550MA", ALC255_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1043, 0x1c03, "ASUS UM3406HA", ALC294_FIXUP_ASUS_I2C_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1c23, "Asus X55U", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
--	SND_PCI_QUIRK(0x1043, 0x1c33, "ASUS UX5304MA", ALC245_FIXUP_CS35L41_SPI_2),
-+	SND_PCI_QUIRK(0x1043, 0x1c33, "ASUS UX5304MA", ALC294_FIXUP_ASUS_SPI_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1c43, "ASUS UX8406MA", ALC245_FIXUP_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x1c62, "ASUS GU603", ALC289_FIXUP_ASUS_GA401),
- 	SND_PCI_QUIRK(0x1043, 0x1c63, "ASUS GU605M", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
+--- a/security/keys/keyctl_pkey.c
++++ b/security/keys/keyctl_pkey.c
+@@ -323,9 +323,9 @@ out_up_key_sem:
+ 		ret = -EFAULT;
+ 
+ error_out:
+-	kfree(out);
++	kfree_sensitive(out);
+ error_in:
+-	kfree(in);
++	kfree_sensitive(in);
+ error_params:
+ 	keyctl_pkey_params_free(&params);
+ 	return ret;
 
 
