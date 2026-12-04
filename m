@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381369;
-	b=WGSXVwiMnkYfwcLZVOAOlU2PLkAAygqCYMCjf+Vg2MT+CWn14DqyGl7iGH2XC2WqYXtp
-	 csGE5aE2vZ29LSXNoVXUpJ/rxhuKs7SBeVGdsV8UJ3V4aR3VAPZ/Tb5o15UXUrdueTOP3
-	 Nazznbt6yizPi1X+r1tOSsVXHvmjXfbFb7kCUh1M138QkytwiPoID62Av7ifMPF5p/hDf
-	 BKWAI3jOEug0et4q8+hskOur3fpszjrFFsJlnAZ7vtmXSewDAddMPOS7bgQntcLLCOEI5
-	 zIMtc5cDCnGoStdVYtBFvGe5GNBWbz6Qk1Y+95cucTBeZaN13ccgQeTi9bwmjCG7vWA==
+	t=1796381372;
+	b=isHfQl4KSDBi41vfVfDh6awkF9xPlz4fcNLWEfKIkkl8WSTEnv3IICFQUJQucrsewSO8
+	 Bn9oo5CXP5X6NrM+6PmHazJe3jXmfR1AXLylQMdYvzZ77K4DRyMTvyc/Wzgpf49t1iPcG
+	 +nOLqk3XO4jK32eQ4NdISVs45TvG1nWH78a6V7LtuvWLpOc/rAZnVbQGyCKX7CUvuxXY8
+	 q8cO6AkVIKa3QE6F/FDU2E2vLjbSPcyTQbTlAZruCOf+pO5AOzDtXfVpFqOKB09Ni+e4N
+	 sL41Dj/Cx5Ouswn2a6rolbTsptjHzDQYAio4xyC3nxq4YZ2/62XAe6lt2lF+FzWlUjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dek6+ZIb/dt13I+3tMZCwx1KZ/5elnNT9tfwht26RiE=;
-	b=BFpjh5+7l0mits+bXskZaWqYRxzjM6mLK2KY9ASAug21UNfPxNidtlXmvwRKUYjYv38G
-	 Xt62WVTlj0LG6u2YqUDDF1ZHrdOiI9sW4Ka2dVt14iFAz5W9G4ZL9ISbdCwkEnOblsPrw
-	 ifo3AjknpSijryhG8783PrdGeAzh0J/G/ocY2PMLXvmyIfbo+YxqKvNTAHRl++H6cNXQm
-	 3AyJPz/KvwotDF41mNuqadNCI4WUmZStzlaU29Vz95t3nouzu+tnSPRdON2LP1FYsorgb
-	 CCzMVotZVsCclmJAiQTKVNXseWYKW9vyqr2GLJM+Yit8uz6dj3hItO1uvO2LDc81agw==
+	bh=bzU5Na03EwHT4JDReslJjsJnwJH51kOr/WbKEPqQ9Lg=;
+	b=HouJtSGDZ27DjoNHAUb1o2LF1kItpaCNCDgL/TG1Mq60otCBW0dIdIcvhVb2bPJkuP74
+	 bUYyTT/R9lanCgLfKuETtEtIINRvWl9vldfrnKdqauUHXSawNwizbSn1H/FLvTHokTaiQ
+	 mqGz5bOjI3EZJRX/ExqPqS+T9V1TEGqWGm1LBxUNNJijSX7vKPeNiXwIJtWRxBHM+5Yb+
+	 rLK/JYLHgNwCMlA2Ttsr4DSq11/qw3SujK41Qu9O4Or/l9cC/T/M6VCab947wi5DxZkIj
+	 c+e/EGUM+hKRcSfpf34d95LoA17zc/t4TB/V4gLeHoG7+zTbQFiezi+k8TUl14vUTUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2aEQioDH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oahEx2ps;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D1B606A32C;
-	Fri,  4 Dec 2026 10:49:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D89606A32D;
+	Fri,  4 Dec 2026 10:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2aEQioDH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BD451F000CE;
-	Fri,  4 Dec 2026 10:49:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oahEx2ps
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 857EB1F000CE;
+	Fri,  4 Dec 2026 10:49:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381369;
-	bh=dek6+ZIb/dt13I+3tMZCwx1KZ/5elnNT9tfwht26RiE=;
+	s=korg; t=1796381372;
+	bh=bzU5Na03EwHT4JDReslJjsJnwJH51kOr/WbKEPqQ9Lg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2aEQioDHQa/uAgImHIgojS8DqybRs/AiyzrbB2XS3cVv9hNilsPZfGnT2kNy0bzDS
-	 Lcbp7XziCk3cG1m6ODBbxl8O1MdQyY/53ljBaXOgrTuWJNchAyNhKMBoH4lcXpckMh
-	 IHfu9q63lR6+4KjWizk4pSxj7taF+dLrzjg+EPJA=
+	b=oahEx2pssjD4HNV7Ndhn5WVx/Wy67AUA89lLRMv3QIVJ5jOQxMrc0E1pyG3HfE8kj
+	 mEjtPBQqqJ0a9RKgFAQzpYrS/6KY2Jm/RQppeAv1xTVAq/HYTNf8n3k0jqRJxUvD9u
+	 hRjlboIdt1UVlY4Y3Ic67YTW6u+6iEjwFrBb0pr0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Jaewon Jung <jaewon8868@gmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 675/742] tracing: Add notrace to event functions that hook to ftrace
-Date: Fri,  4 Dec 2026 19:08:59 +0900
-Message-ID: <20261204100652.995497495@linuxfoundation.org>
+Subject: [PATCH 7.3 676/742] tracing: Avoid undefined shifts for zero histogram map size
+Date: Fri,  4 Dec 2026 19:09:00 +0900
+Message-ID: <20261204100653.020727428@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -66,58 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Steven Rostedt <rostedt@goodmis.org>
+From: Jaewon Jung <jaewon8868@gmail.com>
 
-commit 39bc1fdbce1e5f435f8d02d57a9415735690bb1f upstream.
+commit cae7fb0d853eff05c70b08ef9e7ecb18867f8945 upstream.
 
-A few functions in trace_events.c are used to hook to the ftrace function
-hooks. Before CONFIG_FUNCTION_SELF_TRACING was added, these functions were not
-marked for tracing because the entire directory was set to "notrace". But
-now that certain files can be traced by ftrace when the
-CONFIG_FUNCTION_SELF_TRACING config is set, individual functions that use ftrace
-must be annotated with "notrace" otherwise they can trigger a triple fault
-when called.
+Reject size=0 before calling roundup_pow_of_two().
 
-Annotate the trace_events.c functions that are attached to ftrace with
-"notrace.
+include/linux/log2.h documents roundup_pow_of_two() as:
 
+  - the result is undefined when n == 0
+
+With CONFIG_UBSAN_SHIFT=y, a size=0 histogram trigger reports:
+
+  UBSAN: shift-out-of-bounds in include/linux/log2.h
+  shift exponent 64 is too large for 64-bit type 'long unsigned int'
+
+Tested on x86_64 QEMU: size=0 is rejected without UBSAN warnings,
+and the histogram modifier and parser tests pass.
+
+Fixes: 7ef224d1d0e3 ("tracing: Add 'hist' event trigger command")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261119124319.3a8bfe50@gandalf.local.home
-Fixes: f93a7d0caccd6 ("ftrace: Allow tracing of some of the tracing code")
+Link: https://patch.msgid.link/20261028074610.2212374-1-jaewon8868@gmail.com
+Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ kernel/trace/trace_events_hist.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -4279,7 +4279,7 @@ static void update_event_probe(struct ev
- 		set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &data->file->flags);
- }
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -1430,6 +1430,11 @@ static int parse_map_size(char *str)
+ 	if (ret)
+ 		goto out;
  
--static void
-+static void notrace
- event_enable_probe(unsigned long ip, unsigned long parent_ip,
- 		   struct trace_array *tr, struct ftrace_probe_ops *ops,
- 		   void *data)
-@@ -4296,7 +4296,7 @@ event_enable_probe(unsigned long ip, uns
- 	update_event_probe(edata);
- }
- 
--static void
-+static void notrace
- event_enable_count_probe(unsigned long ip, unsigned long parent_ip,
- 			 struct trace_array *tr, struct ftrace_probe_ops *ops,
- 			 void *data)
-@@ -5167,7 +5167,7 @@ static DEFINE_PER_CPU(atomic_t, ftrace_t
- 
- static struct trace_event_file event_trace_file __initdata;
- 
--static void __init
-+static void notrace __init
- function_test_events_call(unsigned long ip, unsigned long parent_ip,
- 			  struct ftrace_ops *op, struct ftrace_regs *regs)
- {
++	if (!size) {
++		ret = -EINVAL;
++		goto out;
++	}
++
+ 	map_bits = ilog2(roundup_pow_of_two(size));
+ 	if (map_bits < TRACING_MAP_BITS_MIN ||
+ 	    map_bits > TRACING_MAP_BITS_MAX)
 
 
