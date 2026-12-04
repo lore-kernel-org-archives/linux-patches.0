@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383961;
-	b=CqFLOoiA43Kz2+lDd7sTJBHwT3YT9usWXcLEHRzUWUdxSo/arg90mzjoNwugQ+eZo0DR
-	 FNdOTBpzrfJxE9+wk+dd8CbNMLLKktr/4YjghE0nsh93aLSW3OTYFY26NDE5Pwny6YaXX
-	 scNA31p+5VEWWxuDMl+4ePNPYq51cZDMBB/9ELUoIxIJO1Wl6jwWAFXORHbuyA9YNWNC6
-	 S0SY+EGHIUlADIsGESBVHUYxwZKKP4vCktpSDnqMbKazXY2Jq5tj7oNrJSi6pzukMmtnk
-	 QWRndctYhJGgzAdbqEKSDrn31Jj4VVzhIMVzzO6LH1VfpAjzYrnKexTx9i1/3dSvx6g==
+	t=1796383963;
+	b=yPH4IVDpVjSEiwpKzeXazI4JvOl5PM5VR/0M/D7Ffu8hqEGYKKUZz2zMJXgzn2XO/n40
+	 wY6undOjcmn2OqMzZqAM/HfYb5qybi0e58trRHUZu/Hrm1urtdBMLp7lBmThDYj8GlNvw
+	 YJA0GW50zh2XnJ5DTaH2yP/TG/qF2ooCwy03cFeSuHsdTCAJgmgSJHri+QI4Y1Zgg5PpU
+	 1q92y3/2Gr9PI5kWC3ovNR9krmZKLGDTfeMtVgtGnWCqCH2FtFIO4WGc+J9Iq4R1VzcOz
+	 hLEZd9dTs8mnv3i4JgvmH7BM63Prdm8cpIxN1HNdcwdG66PuiZA+tRfjhaafeokmINg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383963;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bTWl/JX3IKLOTlQxGLLNCRlr5hRwCrwNJNx49Pl2YGg=;
-	b=IUrJADJYcQnqsqTn3ZgRrCvPddOrRClaepAuXN4vjkEUh4FjZHPfcWIjAsP+f8egSl5w
-	 ZW5mplHl47pqV383u3BEsaVv/123ErkPhT9S2RgF/9LWJvFK5iZyqcsJUxXkzRWmAsuEs
-	 bAO2pdHntFOU9JMsKvgKS2Sw/Bvc5+/PHYSufgBKc8eEiuK6A9eht2Cu/6ecTRxXF26J8
-	 8hJAeEx11Odha2QIUDbmQvIbJoauWgBu0Xehuu+hRX9CjNcF78jMA0Qz9FHJN+wB1f3lc
-	 0BvfX+rScfG0mgmciyVKah623fB9Pao+hNRBlxyVCP4aLrmQV1uYR95E9uFSJrFq2Dw==
+	bh=lrXOcBfsGcPTQ7o/CmWRwUlvQMBBcQReWn3JcDknh/s=;
+	b=A2l7mqKDg1eQ1lnwf5a5vx1UFiaxTfiY6LDuymceQKfC70TAwsLeZfOzk4lSw6f8g7eO
+	 9REz62ciHmtkEqNpc3OI1bR/YwUyAGh9SXvVhcJdAtM3CKpb1RtfHUQFfAl3tE2mQvPMP
+	 uVCQL1oXMOO5ZA0QV1qj9B+DZzl3S1HD9WWYCv5DAc8+e1DDoV2IwuZSYWC9DyMRT+SBf
+	 NOH9LNkQwAAXZXFmwh4+jCWSyykypxavGocjf0lND4J4XE0ZXGRS1c3TEfvJs8ch1jOHO
+	 WScbdgeF15sYpwrMHIIfbLaS4NDSLAQmBrsjdt0g3kT+MK3MbOPSAlxkwGB/MmOQbPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eA91qtFs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ig+EAvD4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCF7606A332;
-	Fri,  4 Dec 2026 11:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE816606A332;
+	Fri,  4 Dec 2026 11:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eA91qtFs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E38A1F000C2;
-	Fri,  4 Dec 2026 11:32:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ig+EAvD4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D68731F000C2;
+	Fri,  4 Dec 2026 11:32:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383960;
-	bh=bTWl/JX3IKLOTlQxGLLNCRlr5hRwCrwNJNx49Pl2YGg=;
+	s=korg; t=1796383963;
+	bh=lrXOcBfsGcPTQ7o/CmWRwUlvQMBBcQReWn3JcDknh/s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eA91qtFsivCOJ9s2S5BVIW8+1ZI0LR6MB1Epsbxnpn18T/BYST9YVPocG64zsLrS7
-	 uKkpo2Xc7OOSDd+dFUJKy93mrCChPyeLDFmvjLxQ9EJqVEu9gQfBjrRbEKURydSabg
-	 /QCg/nM3rD2FYgMctS87cIWxNoXa/ogKKcQDilr8=
+	b=Ig+EAvD494dRHR3ryWs0SpR6OZtDg4jyL+OlQEwSZv3zsUuJ22M1eu3GKucnwzVnU
+	 PHMsjitHEoVhsHeOYUqXW52K3rnVT2D/veXZowXKGp+PZiByK+fisy5JCBcJ+lqYXm
+	 juHwzerP6EomIx4N6GYJbr83gtPq7ZsdOQOcuztw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>
-Subject: [PATCH 6.12 438/555] s390/appldata: Fix error handling in appldata_generic_handler()
-Date: Fri,  4 Dec 2026 19:08:01 +0900
-Message-ID: <20261204100626.247664465@linuxfoundation.org>
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Heiko Carstens <hca@linux.ibm.com>
+Subject: [PATCH 6.12 439/555] s390/dcssblk: Initialize device semaphore before sysfs registration
+Date: Fri,  4 Dec 2026 19:08:02 +0900
+Message-ID: <20261204100626.272600364@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,67 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+From: Jiale Yao <yaojiale02@163.com>
 
-commit 0f01f3156f260a5fbce3b4017e1f1ff93cb29465 upstream.
+commit 64ee7f863655e67f26947420516daba4e232675d upstream.
 
-appldata_generic_handler() always returns 0 after starting or stopping
-monitor recording.
+device_create_file() makes the add and remove attributes writable before
+the device list semaphore is initialized. A sysfs write racing module
+initialization can therefore acquire an uninitialized rwsem.
 
-So "echo {0,1} > /proc/sys/appldata/{os,mem,net_sum}" returns success even
-when DIAG 0xDC failed. A failed start would keep ops->active as 0, so
-reading the sysctl later would correctly reflect this.
+Initialize the semaphore before registering the root device and its
+attributes.
 
-A failed stop would falsely set ops->active to 0 and decrement module
-refcount. This would allow the data gathering module to be removed, and
-the data buffer to be freed, while z/VM monitor service is still collecting
-data from that buffer.
-
-Fix this by returning -EIO when appldata_diag() failed, and only set
-ops->active to 0 and decrement module refcount when it succeeded on stop
-path.
+[hca@linux.ibm.com: Use DECLARE_RWSEM() instead of moving init_rwsem()]
 
 Cc: stable@vger.kernel.org
-Signed-off-by: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
+Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/s390/appldata/appldata_base.c |   12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/s390/block/dcssblk.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/arch/s390/appldata/appldata_base.c
-+++ b/arch/s390/appldata/appldata_base.c
-@@ -319,21 +319,25 @@ appldata_generic_handler(const struct ct
- 			pr_err("Starting the data collection for %s "
- 			       "failed with rc=%d\n", ops->name, rc);
- 			module_put(ops->owner);
-+			rc = -EIO;
- 		} else
- 			ops->active = 1;
- 	} else if (!active && (ops->active == 1)) {
--		ops->active = 0;
- 		rc = appldata_diag(ops->record_nr, APPLDATA_STOP_REC,
- 				(unsigned long) ops->data, ops->size,
- 				ops->mod_lvl);
--		if (rc != 0)
-+		if (rc != 0) {
- 			pr_err("Stopping the data collection for %s "
- 			       "failed with rc=%d\n", ops->name, rc);
--		module_put(ops->owner);
-+			rc = -EIO;
-+		} else {
-+			ops->active = 0;
-+			module_put(ops->owner);
-+		}
- 	}
- 	mutex_unlock(&appldata_ops_mutex);
- 	module_put(ops->owner);
--	return 0;
-+	return rc;
- }
+--- a/drivers/s390/block/dcssblk.c
++++ b/drivers/s390/block/dcssblk.c
+@@ -101,7 +101,7 @@ static DEVICE_ATTR(remove, S_IWUSR, NULL
+ static struct device *dcssblk_root_dev;
  
- /*************************** /proc stuff <END> *******************************/
+ static LIST_HEAD(dcssblk_devices);
+-static struct rw_semaphore dcssblk_devices_sem;
++static DECLARE_RWSEM(dcssblk_devices_sem);
+ 
+ /*
+  * release function for segment device.
+@@ -1008,7 +1008,6 @@ dcssblk_init(void)
+ 	if (rc < 0)
+ 		goto out_root;
+ 	dcssblk_major = rc;
+-	init_rwsem(&dcssblk_devices_sem);
+ 
+ 	dcssblk_check_params();
+ 	return 0;
 
 
