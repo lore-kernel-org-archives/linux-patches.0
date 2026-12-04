@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388717;
-	b=PmoddgSDAnFNwI7OGlYViptyFhbs13PyNhe+R7WrEWvqy5I9C36rl0HpkC/IVH8964ME
-	 NYmcsOCgRFEh0t7xmf3bk84tV3CQmOTKYhskrxDJL6Hi/qLfsMAD6rUJ+8hmtLDUEY25s
-	 XhR6Sj/om/yhw92bTeQzN63tLUizJTvfPYX5dWs5xaNUqnjGJjBkO7JbSbM/e8nDQnwtR
-	 FrQdMKsJ40/uvXFA/p+kX9NNuzzG+YjbK8nEG647r7kwn1uQ/QF1dM60iBjRmhyEwAa23
-	 pTsJd9xO41y3n59mM0uPWows8x+HV4REtPJaTWWq2w4Iuk1aLhwkjOIQXE1/4Hzp0qw==
+	t=1796388719;
+	b=dXedg888QDLMYt6pPObDJKXi2fnyqoH2kcmBSCWRz+u7UzeTH/vIOQBAPbBqQic8dtFh
+	 /jBjbRKxGBNAvgrfJ/JZHZRk9O5/PqyWbs+8i31f9dKOMZIhHcgtrL1U6vAYJaKlYJAMo
+	 SaXlKXJWsnzvlGztWPm14B8OrMdEknUdZTYjAnRadb05gQlgfChX0S4Tr3BoXgwjXfY6o
+	 OsF990FTWHxnOID2xzsWJD7+e1mpl9kt2kg4P8ZkHzvvWZHyN6u6kQmem1ZTrv7hgjBnM
+	 7PrhVUYDOO2aoLrElQ5YvrC8JHxJ4eTev+JDM1KhbcvbdoXUn1200mQTDEd88d7RIEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388717;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388719;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RFy9WvwoNaQSzy7IFjB688gfnBWXpeNiJ0xc4Ukd17o=;
-	b=Jos2tqXxTvhWZ0q4yyHO88W8rkTZe0IJrJH9hFMg2/JjtDcguQOn2FtBEYVyYk3Gg3m1
-	 uV+VNhVtiNFOdp9+chtXTl/20ZOhLigG+c9qsCuG6TusYEfhGfcHkoj+IikB8qDw93WPP
-	 7CRQ2GqG6faFBHBjQ6nVbVBuemBGnUH/VJdvFdrUvBFw8hwHkk+nbQN/GkaD2mKDPkjuA
-	 hv5BGy/GbwOQcIyKKb2DvNb1+qDPMd8XfLw74JeXRVM2/DLZjnlK0/1AvbFRNp74R2SEp
-	 zNcvjdOnGxj1IPxyeK6TQ/zPWZfwaRf2hsrhxXQiCD0WF1bzOfkyuHuTh0VyXcdzVBg==
+	bh=Z7lEAKW9L+Yo1MB5qe6EN0Kv4fUYK4+PlNfzooaSR8U=;
+	b=yc06208HwphG6q0Jbm3q4UpnsnF0SELK7jcKEzHM0Mo/T2qjO65k4Jkw4iRa/UpCvJrU
+	 jwnpTxjbLJ90FS0bk2LUFnwFXTpnBZJG7lQc5FJauSx4WVL1UQzJsSVUT84d1Fknxf9PV
+	 RFc98cST5IO3O/1feNljy6OkPI33K3HHkDsm0PNe/o4By95cvKqxugXmXGDOdwMduXf25
+	 8vEf4C2grUutzY6LfsoA4fatqB4JDmam0g7rKg66FAkFJI2ePtNI+Cz58rztWVap8YmNd
+	 9DCrfqvQnlo7fi7vJvLWhBLUZnADaXRFLo9lbguS4bV4kSRn6HNR/oKTwb+lHSuDl/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1BV+f0U3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=obiccYzH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788DC606A33C;
-	Fri,  4 Dec 2026 12:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B364C606A687;
+	Fri,  4 Dec 2026 12:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1BV+f0U3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0CDF1F0092C;
-	Fri,  4 Dec 2026 12:51:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=obiccYzH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31B731F000CE;
+	Fri,  4 Dec 2026 12:51:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388717;
-	bh=RFy9WvwoNaQSzy7IFjB688gfnBWXpeNiJ0xc4Ukd17o=;
+	s=korg; t=1796388719;
+	bh=Z7lEAKW9L+Yo1MB5qe6EN0Kv4fUYK4+PlNfzooaSR8U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1BV+f0U3Qgpx8VC1a0FYlIRtkMdIAebSrRCqiWGQI1+5O/DqGwXhaGDymJ26moTE5
-	 CmvmlpIbSFWYGIQWxqMS7Iyd/XyEHIMQaRaOgvrCaKjrfMn8uLmd+jAYNAC1I7dfDg
-	 COHAKZw9KcXnXP7OkakzAPoWd3TZq8jXm5rw1OtQ=
+	b=obiccYzHtXYRH4o70nmJ8+Yb8IoflXOrdDkGL7GIRt+ImpTRoWKZedVNLNrfmyZ3d
+	 lomOPT7TyhagXiVAeugRiaFg+bMF+rPqy7FqWb5i5pmRMoXEakUpZAt4JRp+l0HsEM
+	 MmsIXtg5bu8NYG+iJynsiLJhQVz28VUXOMQJxDug=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0727/1059] wifi: mac80211_hwsim: ignore non-generic netlink releases
-Date: Fri,  4 Dec 2026 19:04:18 +0900
-Message-ID: <20261204100702.802043619@linuxfoundation.org>
+Subject: [PATCH 6.1 0728/1059] tracing/probes: Fix user-space dereference string array store type
+Date: Fri,  4 Dec 2026 19:04:19 +0900
+Message-ID: <20261204100702.828213570@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,46 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 989f47c56e48d442d79497a25ed946d029c4dc53 ]
+[ Upstream commit 2721573e6c6faaba2e31f352f2c02ec5f3ecf5e9 ]
 
-Closing an unrelated netlink socket can remove mac80211_hwsim radios or
-clear the active wmediumd registration when its port ID matches a generic
-netlink socket.
+When finalizing a string array argument (e.g. +0u(%reg):string[N]),
+finalize_fetch_insn() advances the instruction pointer to a new slot
+for the store operation before checking whether the preceding operation
+was FETCH_OP_UDEREF. As a result, user-space dereference string arrays
+with type "string" emit FETCH_OP_ST_STRING (kernel memory read) instead
+of FETCH_OP_ST_USTRING.
 
-mac80211_hwsim_netlink_notify() handles every NETLINK_URELEASE event,
-but netlink port IDs are scoped by protocol. The notifier therefore treats
-a release from another protocol as a MAC80211_HWSIM socket release.
+Check for FETCH_OP_UDEREF before advancing the instruction pointer.
 
-Ignore release notifications unless they come from NETLINK_GENERIC.
+Link: https://lore.kernel.org/all/179455854396.403392.18073771811100192405.stgit@devnote2/
 
-LLM assistance was used to find the bug and review.
-
-Fixes: 7882513bacb1 ("mac80211_hwsim driver support userspace frame tx/rx")
-Fixes: e9ed49bf4c2c ("mac80211-hwsim: Add support for HWSIM_ATTR_DESTROY_RADIO_ON_CLOSE")
+Fixes: e65f7ae7f4da ("tracing/probe: Support user-space dereference")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Link: https://patch.msgid.link/20261028141751.6728-2-enderaoelyther@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Adapted to older code: the string store logic sits inline in traceprobe_parse_probe_arg_body() rather than finalize_fetch_insn(), and the context uses FETCH_OP_DATA instead of FETCH_OP_IMMSTR. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/mac80211_hwsim.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace_probe.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/mac80211_hwsim.c b/drivers/net/wireless/mac80211_hwsim.c
-index 8ebc76cbb0d98..7b076fab1f1d1 100644
---- a/drivers/net/wireless/mac80211_hwsim.c
-+++ b/drivers/net/wireless/mac80211_hwsim.c
-@@ -5412,7 +5412,7 @@ static int mac80211_hwsim_netlink_notify(struct notifier_block *nb,
- {
- 	struct netlink_notify *notify = _notify;
- 
--	if (state != NETLINK_URELEASE)
-+	if (state != NETLINK_URELEASE || notify->protocol != NETLINK_GENERIC)
- 		return NOTIFY_DONE;
- 
- 	remove_user_radios(notify->portid);
+diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+index f5df2a2d3681d..9fdd0cbf50143 100644
+--- a/kernel/trace/trace_probe.c
++++ b/kernel/trace/trace_probe.c
+@@ -679,6 +679,8 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
+ 	ret = -EINVAL;
+ 	/* Store operation */
+ 	if (parg->type->is_string) {
++		bool is_uderef;
++
+ 		if (!strcmp(parg->type->name, "symstr")) {
+ 			if (code->op != FETCH_OP_REG && code->op != FETCH_OP_STACK &&
+ 			    code->op != FETCH_OP_RETVAL && code->op != FETCH_OP_ARG &&
+@@ -696,6 +698,8 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
+ 				goto fail;
+ 			}
+ 		}
++
++		is_uderef = (code->op == FETCH_OP_UDEREF);
+ 		if (!strcmp(parg->type->name, "symstr") ||
+ 		    (code->op == FETCH_OP_IMM || code->op == FETCH_OP_COMM ||
+ 		     code->op == FETCH_OP_DATA) || code->op == FETCH_OP_TP_ARG ||
+@@ -715,8 +719,7 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
+ 			}
+ 		}
+ 		/* If op == DEREF, replace it with STRING */
+-		if (!strcmp(parg->type->name, "ustring") ||
+-		    code->op == FETCH_OP_UDEREF)
++		if (!strcmp(parg->type->name, "ustring") || is_uderef)
+ 			code->op = FETCH_OP_ST_USTRING;
+ 		else if (!strcmp(parg->type->name, "symstr"))
+ 			code->op = FETCH_OP_ST_SYMSTR;
 -- 
 2.53.0
 
