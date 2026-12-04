@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389059;
-	b=N5b9JQJ1BPZZRd5GOqi0PFlVGV+U8j3fNjkTUTnHpqhT+fT7wABPRitcx7hkbT2pZ+yo
-	 vEYP/aQN5ZQdolYcYxmReorb5ckLefs3KLYa89rV2fzoHaPDcQ21oZDGxwhFk6F396FLo
-	 oenTDCknlTjp6WVBDmPIzF4z0+mzoI8+LbrWw0R6EYMzj9gLm/PpQUwPX6a/73y/PjZLf
-	 kAOP3fGfQpfkOPQpU47Jz3DEjHbHbXcWVa6X+5owVcinzcew44U+NFq1PNtQuN9DZZnYb
-	 24ea+IGfSUrXWGc8wGnrlFWrGTxNY9jLpcq47WkMlqazLO/bzIH9Gwo0gn80W+peJ+Q==
+	t=1796389064;
+	b=z1wkvw4ELZJyub9/qxc2J1V/Gg5nHl54z6xSi4ftYWyRz00LjOgc1qzLVVxWSJEXHLmU
+	 yTp+mBBc7ybytYje5UCp7/Vr6MB320a0cAKblyB9EuKwR+6MOkJHfBP5W0vHn7KuLZPN0
+	 Hv812VpCI1Mrg1wuP3L/JzfLQrbcaCb63oVbeZWVCjh2tgAY43fKp5iA4lyRtl7dkPdLT
+	 dnI46RWE2Bfuv+g0jR/N20iECF18z6IatsyL4tPXY/K3eLTIabgwndHc86y+IMD/34pMz
+	 D5S9ocZvDyV8WTOiQ1ddfbzj4JQOv9+yBdOav1rd8aMolNufc0KTIbL+YsZqx0J7/+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389064;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kSVPOPMbmgB+r898LO21pbwIfJ7/mUMg3QTzTEuRvWQ=;
-	b=gMdsfuwpkepgFkIr5D8taldssUJZHdEQ+FmgLXj7TcjQ1l6oyBIXsW+VUgJd/FM2hGo+
-	 KL/Sdmp6gmd+y3288xm6Ae5vCJnvHp8SOfa1QCmDUZ+6nsOLKb4APMq9ebTTwUC7xGHm8
-	 4LwEnhyp2sBhNwPW5N+38il6Mpbp7mrLj7xLv5t61qZormw0MfSkBlQJ5S80akrlk9oDQ
-	 c2KY+VqBZlH+J/vi2/oL7JtwjqW6dp4LBynBbTr+C5O9pnAB1ktOAwjCacND9nD7+5XXD
-	 481BxpTudLjtSc/wKlM8uBuP9a8m9kYyjFggCWWe1+dbNbpNgM55UG+3DDAPzIOZePA==
+	bh=zDy5j1PSb8emSexNkaagiYCWbGjR1DTjPTTMjdvlItE=;
+	b=DDQ/uHeoE4ekjq6fKTk299zSF9099y1aHRaGFNnA6YwPUmIV/G0qKFrHH6onZVnbuhl2
+	 RDVRZIUiZKYXnalfYu1F1jmNKbmOPw+xrqcOdRmvc4iWlKrF0GDQuFnWf1Y56KqyvZRZX
+	 J7zengcliMScp7XJL22mBfOcycAhmX9XO0eO8//OEmsNxiRpt2JahOb7nam/xKOcaO7XH
+	 ytfKSSZv0b3upqLImR9kET3kMsNDue8slw1GEOOJBef6Fqh295uV6Xcu3Kyj1vFEYNGKc
+	 CVY1nRHLuD7Tdq55vM9r4RrqhVSWhDnIawj0rm595ysb36ngUWqNzdg1GPzRfbmxwgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="H/8FSQLO";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hrPV2+b3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B67A606A332;
-	Fri,  4 Dec 2026 12:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85FA8606A689;
+	Fri,  4 Dec 2026 12:57:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H/8FSQLO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352591F00A0A;
-	Fri,  4 Dec 2026 12:57:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hrPV2+b3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE6AF1F00A1B;
+	Fri,  4 Dec 2026 12:57:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389058;
-	bh=kSVPOPMbmgB+r898LO21pbwIfJ7/mUMg3QTzTEuRvWQ=;
+	s=korg; t=1796389064;
+	bh=zDy5j1PSb8emSexNkaagiYCWbGjR1DTjPTTMjdvlItE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H/8FSQLOdUfPe35vlRcviyVcKB8sCB+JQClGWZxeCC20F0BEGwqKd16/3kFFOwO/B
-	 PY0D4hJbMN4E6FxEhiHUy6h7KKNULlrwZL98bFzHYaO530ZiYhYlM3C/2zz2WWxnyB
-	 bq7vlfsbE8TkAtNuskaWkXYFWF/2PH6WEplb9DMI=
+	b=hrPV2+b3OyKl5bvsOPJDhfA6UUL04MbczsybQLyCH3CXx0jDzkSuxN0yn9Mwdo4V6
+	 qbS4tqHuJiSrzywUU9Qc4WeK1+bYsLCU2SdQ7ghg/c6GZy/2yCIWtydC1J/5GM3/E5
+	 67ASS7+/uL1mCdnLYYbCN1uaxX1wTZxAPG/fTQ3Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jim Cromie <jim.cromie@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0852/1059] chardev: GPIO common access methods: repair non-kernel-doc comment
-Date: Fri,  4 Dec 2026 19:06:23 +0900
-Message-ID: <20261204100706.096124561@linuxfoundation.org>
+Subject: [PATCH 6.1 0854/1059] btrfs: send: fix invalid access to inline extents in clone_range()
+Date: Fri,  4 Dec 2026 19:06:25 +0900
+Message-ID: <20261204100706.146507972@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,42 +69,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit d4dc896fa2bdfd7d1a78911598a0fa3e3c831d92 ]
+[ Upstream commit beed53bd3cb5f0b0a0aad453aa6f0b49060ff2dc ]
 
-Change a "/**" non-kernel-doc comment to a plain C comment "/*"
-to avoid 21 warnings like these:
+We can't access the disk_bytenr and offset fields of a file extent item
+that represents an inline extent, since the extent's data starts at the
+offset of the disk_bytenr field and the offset field is after that, so
+both fields point either to inline data or beyond the file extent item
+in case the data is too small.
 
-Warning: ./include/linux/nsc_gpio.h:2 Cannot find identifier on line:
-   nsc_gpio.c
-Warning: ./include/linux/nsc_gpio.h:4 Cannot find identifier on line:
-   National Semiconductor GPIO common access methods.
-Warning: ./include/linux/nsc_gpio.h:6 Cannot find identifier on line:
-   struct nsc_gpio_ops abstracts the low-level access
+Fix this by not reading the disk_bytenr and offset fields if we are
+dealing with an inline extent.
 
-Fixes: fe3a168a2ce1 ("[PATCH] chardev: GPIO for SCx200 & PC-8736x: add gpio-ops vtable")
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Acked-by: Jim Cromie <jim.cromie@gmail.com>
-Acked-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261123004501.1771603-1-rdunlap@infradead.org
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Link: https://sashiko.dev/#/bug/linux-b662b951-0491-465b-a262-f01a108d8146
+Fixes: 040ee6120cb6 ("Btrfs: send, improve clone range")
+Fixes: d906d49fc5f4 ("Btrfs: send, fix file corruption due to incorrect cloning operations")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/nsc_gpio.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/btrfs/send.c | 29 ++++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/include/linux/nsc_gpio.h b/include/linux/nsc_gpio.h
-index d7a04a6e3783a..342ce97975e8a 100644
---- a/include/linux/nsc_gpio.h
-+++ b/include/linux/nsc_gpio.h
-@@ -1,5 +1,5 @@
- /* SPDX-License-Identifier: GPL-2.0 */
--/**
-+/*
-    nsc_gpio.c
+diff --git a/fs/btrfs/send.c b/fs/btrfs/send.c
+index afab6a4e6a3c6..2ef340cad3085 100644
+--- a/fs/btrfs/send.c
++++ b/fs/btrfs/send.c
+@@ -5755,7 +5755,7 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
+ 		u8 type;
+ 		u64 ext_len;
+ 		u64 clone_len;
+-		u64 clone_data_offset;
++		u64 clone_data_offset = 0;
+ 		bool crossed_src_i_size = false;
  
-    National Semiconductor GPIO common access methods.
+ 		if (slot >= btrfs_header_nritems(leaf)) {
+@@ -5819,23 +5819,26 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
+ 			crossed_src_i_size = true;
+ 		}
+ 
+-		clone_data_offset = btrfs_file_extent_offset(leaf, ei);
+-		if (btrfs_file_extent_disk_bytenr(leaf, ei) == disk_byte) {
+-			clone_root->offset = key.offset;
+-			if (clone_data_offset < data_offset &&
+-				clone_data_offset + ext_len > data_offset) {
+-				u64 extent_offset;
+-
+-				extent_offset = data_offset - clone_data_offset;
+-				ext_len -= extent_offset;
+-				clone_data_offset += extent_offset;
+-				clone_root->offset += extent_offset;
++		if (type != BTRFS_FILE_EXTENT_INLINE) {
++			clone_data_offset = btrfs_file_extent_offset(leaf, ei);
++			if (btrfs_file_extent_disk_bytenr(leaf, ei) == disk_byte) {
++				clone_root->offset = key.offset;
++				if (clone_data_offset < data_offset &&
++				    clone_data_offset + ext_len > data_offset) {
++					u64 extent_offset;
++
++					extent_offset = data_offset - clone_data_offset;
++					ext_len -= extent_offset;
++					clone_data_offset += extent_offset;
++					clone_root->offset += extent_offset;
++				}
+ 			}
+ 		}
+ 
+ 		clone_len = min_t(u64, ext_len, len);
+ 
+-		if (btrfs_file_extent_disk_bytenr(leaf, ei) == disk_byte &&
++		if (type != BTRFS_FILE_EXTENT_INLINE &&
++		    btrfs_file_extent_disk_bytenr(leaf, ei) == disk_byte &&
+ 		    clone_data_offset == data_offset) {
+ 			const u64 src_end = clone_root->offset + clone_len;
+ 			const u64 sectorsize = SZ_64K;
 -- 
 2.53.0
 
