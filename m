@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387077;
-	b=vdPbyKxKcHLXfzRFM2xtO3Ip2FCjPtPYYWA+fxBwkzbC4CZ9pVLItGDwzvQOlBSdLoJi
-	 MWas7NQ60Oc1QYklF1mhYxJkj8Ud5vC9I3WWpfyBCudrZtr+OcFADNY6E59/lUAxVIKel
-	 SxyIGXJEdk1oS5Cnmp0VLRq5Ohh/q4owii+m7QGUrzyIEssCfFL/gAT+dwMgcTBXRsyR4
-	 6pRRnJDhiU1zb6D3jKMGvDYdEW5xJ0RdV2/KGTZBy93/GgtkK7oZ5apWjm317e8hMB4cu
-	 x4NGVdlbkiJbw2Eu4Ji5nlDONzHqWJPCadqgeRKiIZQ27vfrGVpyngk0xQiaWiiEjlw==
+	t=1796387079;
+	b=mlQaiTwkTNeYl+/+6Pwpay3yttWjo27Er6ovqPSq4wftXBMqgiCqSmX7XHav0ZkGDxtc
+	 wii+Jq+FqhOYO0mSYS3ZaFb5FDYUgtFm1bYN1LiBwCP7KloGiy0Fw8moNysKbbXNN4t5R
+	 Hm9lx6XbYbmMC84CRyMQJzy/9jwVnP9wsMBGSg4geYxJAziAXtvfoIo9pDAo9A523kLKM
+	 vA+FvUNsTox33XVGr6WWUtVpZhnMk+kPu44Dotc7NA6Tgg/G0tLmAM2MQjFp+r9znf9fG
+	 p49cSOFMCcYdiEbu8d9GNTSO4pF0swv4J4tLIxrjr4yp5C1mXrFds71p/Lnt5FocEVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387079;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ovLn8LkYYn7cHAF7oFQC8OkeW8tQqZjJEVPjQivqJkM=;
-	b=0zFOX4xCeQFCFfCVEom/Kr1V92GR1Dh6H0laRLNL7HIEruX608D/1JCvQJN+DaVSSxWb
-	 1lP4uhURzmPxQKo9FR8UR1SHsHWxwoJeDvD2AQyGoNH5A83XbCcBk6gYT0WmGKAJPdVNC
-	 kxK0EFryjD/BNipeUWuu8b2GSDSzsAVARlivUdfixixeJoh9txxqxa8g52GD3vJ5yA++Z
-	 jIKtuaFFraULy/2WzZPCayzVukWVHaCSPxs6q7/lwkdqwuyrbOmayL6K0FmYRyGMQ2cse
-	 hn6X7WHb8m7xoMXQvXF5HMlVltG3/aiOc3o5w6nL7qiCn1yLYGpCsE2H5gi/zfGWU+w==
+	bh=YYBeYssWFy6ZH8yAVT4kyvdOA+KuDy6uVOPaVCviZ2U=;
+	b=pKECi0ke0jQd9u7bv6GwqYNNedwNaCIZSiJdiksLVRQbOkTvGqOCs7KoqJA9T33DTl64
+	 U1tDVwbXpuA8Xkn1TbpW4MnMqQ60FBclDQlbhNP8VoUrzigmdTL0O9c6kyH+gotfAI1SQ
+	 X+zZWonfet7xn3RjwLzSaNY4BRWHHx5NiTLyZLDZ65sjI6xdIPK0sSlH4tNfnrTc7nEj3
+	 O6t9UYDWkMU42aniQ+w4rWYldjexfcTlQZtYeUTMTemXJVnYE7AK1+QMnR5yW6px8z7xH
+	 F02RULPG3zzDgUPWcBo2cDkgf1AKSyPDG8piNSKz0aKYdajOPkv/v1tXKU4eeno9r/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FAxRL6n7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3ZyLTKQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AF5606A322;
-	Fri,  4 Dec 2026 12:24:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FBFE606A322;
+	Fri,  4 Dec 2026 12:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FAxRL6n7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFDD91F000C2;
-	Fri,  4 Dec 2026 12:24:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3ZyLTKQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008911F000C2;
+	Fri,  4 Dec 2026 12:24:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387077;
-	bh=ovLn8LkYYn7cHAF7oFQC8OkeW8tQqZjJEVPjQivqJkM=;
+	s=korg; t=1796387079;
+	bh=YYBeYssWFy6ZH8yAVT4kyvdOA+KuDy6uVOPaVCviZ2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FAxRL6n791JqFQIyJhPhj24zcWfhgjhMkF9NcpsjMoepCQJ0vCnV6MhGOLwAMzDFz
-	 h4CD+7H/RvlwAh/9cxL3YM32jiQjqFY/zDbW/B8fO4cU/jA5jKq8ur6moOIZiVzA+S
-	 3cMvY70sobMfu8VdOLP1lefIUoTZVrq4aW0Bmsss=
+	b=S3ZyLTKQ1iCRRfXsO3cisynaHHLtLBk7WuknEFISIM3/Y7RZuwx26IqsC6VlPp4JU
+	 55zp7/PEKZLQ8S/GLyutB5see2bMuxw0GfWK71ptdA0Fz/YXIbhGHgf4DcOnf01Z7k
+	 11RJob8UI48jD3knHSFpi/5zJaHUkCN5+HeMSa+s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0124/1059] net: dsa: b53: restore the NSP IMP port 2 Gbps mode
-Date: Fri,  4 Dec 2026 18:54:15 +0900
-Message-ID: <20261204100647.434262394@linuxfoundation.org>
+Subject: [PATCH 6.1 0125/1059] Bluetooth: Fix not updating of hdev->commands[] after reset
+Date: Fri,  4 Dec 2026 18:54:16 +0900
+Message-ID: <20261204100647.458021366@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,53 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Fainelli <florian.fainelli@broadcom.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 41af38324341df9d769641d6485abb67fd5209ed ]
+[ Upstream commit e00aa1a33f81a5e25b510f569ab9cb9f97eb41b9 ]
 
-The Northstar Plus IMP port uses the switch's proprietary 2 Gbps mode for
-its internal link to the AMAC.  Its fixed-link description reports 1 Gbps,
-so applying that speed clears PORT_OVERRIDE_SPEED_2000M and leaves the two
-ends of the internal link configured at different speeds.
+Read Local Supported Commands was only read once during the INIT/SETUP
+flow, but the supported commands bits may change at runtime, for
+example after a firmware change applied with vendor commands, so update
+hdev->commands[] every time the response is received.
 
-Force the 2 Gbps mode and flow control for BCM5301x and NSP CPU ports.  The
-mismatch caused switch output queue discards on both copper and SerDes
-ports, with one discard for every TCP retransmission.  With both ends
-restored to their high-speed modes, iperf3 reports no retransmissions.
-
-Fixes: b6a8a5477fe9 ("net: dsa: b53: fix resetting speed and pause on forced link")
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261029211540.4123250-3-florian.fainelli@broadcom.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 6a070e6e81ad ("Bluetooth: Store supported commands only during setup procedure")
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/dsa/b53/b53_common.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/bluetooth/hci_event.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index b7846042ddedd..5c7c75eb5a815 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -1513,9 +1513,15 @@ void b53_phylink_mac_link_up(struct dsa_switch *ds, int port,
- 		return;
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 26b859c2c9c58..8e6017834bb59 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -785,9 +785,7 @@ static u8 hci_cc_read_local_commands(struct hci_dev *hdev, void *data,
+ 	if (rp->status)
+ 		return rp->status;
  
- 	if (mode == MLO_AN_FIXED) {
--		/* Force flow control on BCM5301x's CPU port */
--		if (is5301x(dev) && dsa_is_cpu_port(ds, port))
--			tx_pause = rx_pause = true;
-+		/* Force flow control and 2Gbits/sec on BCM5301x and NSP CPU
-+		 * ports
-+		 */
-+		if ((is5301x(dev) || dev->chip_id == BCM58XX_DEVICE_ID) &&
-+		    dsa_is_cpu_port(ds, port)) {
-+			tx_pause = true;
-+			rx_pause = true;
-+			speed = 2000;
-+		}
+-	if (hci_dev_test_flag(hdev, HCI_SETUP) ||
+-	    hci_dev_test_flag(hdev, HCI_CONFIG))
+-		memcpy(hdev->commands, rp->commands, sizeof(hdev->commands));
++	memcpy(hdev->commands, rp->commands, sizeof(hdev->commands));
  
- 		b53_force_port_config(dev, port, speed, duplex,
- 				      tx_pause, rx_pause);
+ 	return rp->status;
+ }
 -- 
 2.53.0
 
