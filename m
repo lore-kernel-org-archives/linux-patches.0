@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379334;
-	b=n0mi0jlGwqThuilwRduE4ipWsVye/nOGdYIw3A/zp2/Q6o/016eW+Tlkd+29tzDw109G
-	 rzz2fBS0+Q/ngV/JodKXUxKZb/HVQOzg9H+shNGEkaQCnWMaCITBHCbps06Y+gUT9Cogt
-	 3991eMaD+XvCfrSBPjobJ1lggsSFlNaPutAVexUIHfblux8GKDxMkjpFyAE2FbR/YRxcL
-	 0tsFmeqyCntzyxpYyE0+pmUZMmoYXJhgDB1ATl6hCsCf5xgeGc45W/MA5Fru1N9CIe8FZ
-	 MR3GwX1WxKkc4PL+XY/JingZH0PuQdYarjHW2lm0HVSuUpiuHRiIdePlG4lAVBZDxDQ==
+	t=1796379337;
+	b=04EI3S/4gjSPVBBzy2UNumBwuf/zMMA9iUSbnyy7120yi/qPqqYHsO8fCz0VlwHxTy8N
+	 c7ckBOXAmRAvKXjoki8hEB3iWAKlZ2h0eNUSeirWU61R6gawG08HWUlFUjbLRJJuin4kG
+	 y8H84zSzWJ1g52fwP3XcdZvyBDtzhHzQqpfjyuaBT50YVCMHOwWEhqkDLnQEdIpkXQ841
+	 9Q0Dg/xgLwy28EQNvWtvCc+ZAsTPsQeYPcl6cXJ6k2beSkalAkrWkpfGeY6D8nDvtSzOV
+	 Q1LdaB8WJY5QPT8KB3CoeHbcQdyv3BxfCEt4zBUjqsttIQ2YUPL2szcPPVC5sD/uwvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379337;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xhMsuDBiGU0Obe1ta7YdeDYmN63qSt7g/PQANntlpvw=;
-	b=KyIPRn+WoQeo/CS9R2maMLcin7BifJozFY+7EWZx9lorgKcIEz8v9plxtZ3zo6i47HAG
-	 rv+F3kjeFb0yYILhS25HHhqWup7bMqvWmhJliArtxOCMrqkDSJ5lwTV3H4To96BBqZzAO
-	 Ug9lxR+Wlq9p+aveMV6NIHtIYEfAmqYUH44aDaE2XvZJjKzHciidxP/N4LWbPVyl/m3M1
-	 c7hY0pDrJJjdsJ9SGhV8qdi3CPXs/XC5W88dLe2lw1XvQY/BBE7uk7lA3US4kVV8NLpMZ
-	 sJb8BvRfEj4Z2dldStNiZifoGEVGdDZnnkeMqbmCUv5rpgTH90WfiiKAnHCs61JGNyw==
+	bh=6gpQUW5feZN7yG+K9a+WCSUdI5RdBfbP67ohD7OpdrY=;
+	b=SuxVXgR2BjusQnxvV+emgXsakBw6MyuN9+F0Oy/1X0Zyn8HeuNKPDolRzXCgpezofL+s
+	 bI8wHKIoZwGq0Hd+/o+Pj+v5PVZ9Iel+AWsEHTg4gSIJlm826ZY3yG6K3ksfbejwffrB4
+	 Z6XXz4uqupcdrrDvQGiXnaeMtos3LqbDOo6yBixRgSwpNvLyOu/9lVS2I2LcmT/pXHEJ5
+	 tNB98GcT0HRoRodbMetUwNMHObDdvdCxOrlooHwaN0OlATn+3mJgjnemmi68cL2tvg4RL
+	 aLpIGQuf9PNc4NhGmMuUvIBZFR3iV/QS+dZ4WK8+QSu6pdv/z6JN8sWBPw+PJFKXs1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="g/N4M/7X";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tYJEaZmQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6223606A32C;
-	Fri,  4 Dec 2026 10:15:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F34E606A32C;
+	Fri,  4 Dec 2026 10:15:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g/N4M/7X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4176E1F000CE;
-	Fri,  4 Dec 2026 10:15:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tYJEaZmQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0001F000C2;
+	Fri,  4 Dec 2026 10:15:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379334;
-	bh=xhMsuDBiGU0Obe1ta7YdeDYmN63qSt7g/PQANntlpvw=;
+	s=korg; t=1796379337;
+	bh=6gpQUW5feZN7yG+K9a+WCSUdI5RdBfbP67ohD7OpdrY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g/N4M/7XdL6n4RcXH3YdlqnYpaZwm20SV6qoPPYo19dVFU/x/glmkuN268DEgHVF+
-	 zAR9LDeT4lwnOX9sgDqz6AT+1zkln8FwsESUZ1WyWMvfxfk+88xUQEHpXZH6KhY5si
-	 I5hoLlc9l4k+jl6BV9LPm9gA6A1uYjXtYxW3gjjs=
+	b=tYJEaZmQpesUgHAYF7IdYbiP0SYCbxm0ND0gZp+t/DYITxvKwGfkLz0N8+MnvAljY
+	 s8R3K0ae0QiE7uOYJpDD9SP5kWt4Y0k8+Mou5fiEH/NGVmthhw+aJ71uqwkDz4ahri
+	 oEqAMjH/tKHHneGCUb7FcSnIqj2QWajPt4MuwicE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 017/703] bpf: Disallow interpreter fallback for BPF_ADDR_PERCPU insn
-Date: Fri,  4 Dec 2026 18:58:36 +0900
-Message-ID: <20261204100628.010842106@linuxfoundation.org>
+Subject: [PATCH 6.18 018/703] mm/mmzone: read each zoneref slot once when filtering by nodemask
+Date: Fri,  4 Dec 2026 18:58:37 +0900
+Message-ID: <20261204100628.040558630@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,96 +69,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Leon Hwang <leon.hwang@linux.dev>
+From: Gregory Price (Meta) <gourry@gourry.net>
 
-[ Upstream commit 7a0855e73757ee9cf25ba635a1c735018ecba742 ]
+[ Upstream commit e55119ab611a0e47595db7e1d2ac1e69f7a73ff0 ]
 
-The BPF_MOV64_PERCPU_REG insn requires JIT to emit native code to for
-'dst_reg = src_reg + <percpu_base_off>'.
+__next_zones_zonelist() tests a slot's zone for NULL, then reads the
+slot again to look up the zone's node. Offlining a zone's last block
+rebuilds the zonelists in place, so the second read can return the
+terminator:
 
-However, the interpreter ignores the 'off' at its ALU64_MOV_X label.
-The 'off' indicates the insn is BPF_MOV64_PERCPU_REG insn. Then, when
-the interpreter loads memory from the register, it will hit a page
-fault.
+  CPU 0                             CPU 1
+  __next_zones_zonelist(nodemask)
+    zonelist_zone(slot 1) = NORMAL
+                                    offline_pages()
+                                      build_all_zonelists()
+                                        [MOVABLE, NORMAL, NULL]
+                                        -> [NORMAL, NULL]
+    zref_in_nodemask(slot 1)
+      zone_to_nid(NULL)
 
-[    2.545572] BUG: unable to handle page fault for address: ffffffffacaaf034
-[    2.546485] #PF: supervisor read access in kernel mode
-[    2.547167] #PF: error_code(0x0000) - not-present page
-[    2.547850] PGD 134e63067 P4D 134e63067 PUD 134e64063 PMD 10021c063 PTE 800ffffeca550062
-[    2.548912] Oops: Oops: 0000 [#1] SMP PTI
+Current GCC and clang merge the two reads, but nothing requires it.
+With mm/mmzone.o built with -fno-inline -fno-ipa-sra, holding a
+nodemask allocation between the reads while the node's last movable
+block goes offline oopses every time:
 
-Set jit_required as true in order to disallow interpreter fallback in
-core.c::__bpf_prog_select_runtime(), if any BPF_ADDR_PERCPU insn is
-patched to the prog.
+  BUG: kernel NULL pointer dereference, address: 0000000000000060
+  RIP: 0010:zone_to_nid+0x0/0x10
+  Call Trace:
+   zref_in_nodemask+0x9/0x20
+   __next_zones_zonelist+0x23/0x70
+   prepare_alloc_pages.constprop.0+0x16c/0x190
+   __alloc_frozen_pages_noprof+0xaf/0x330
 
-BTW, rename the helper bpf_map_supports_cpu_flags() to
-bpf_map_is_percpu_map().
+Read the slot once and test that zone. A NULL zone still ends the walk.
+To achieve that, rename zref_in_nodemask() to zone_in_nodemask() and
+pass a zone instead of zoneref pointer.
 
-Fixes: 7bdbf7446305 ("bpf: add special internal-only MOV instruction to resolve per-CPU addrs")
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
-Link: https://lore.kernel.org/bpf/20260715141122.15783-4-leon.hwang@linux.dev
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-[edit]
-  Add bpf_map_is_percpu_map() directly because 6.18.y lacks
-  bpf_map_supports_cpu_flags().
-
-  Apply the map lookup and bpf_get_smp_processor_id() changes to
-  do_misc_fixups() in kernel/bpf/verifier.c.
-
-  Omit the current-task helper hunk because 6.18.y lacks the verifier
-  inlining introduced by commit
-  eaedea154eb9 ("bpf, x86: inline bpf_get_current_task() for x86_64").
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Link: https://patch.msgid.link/20261101021340.2251928-8-gourry@gourry.net
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+[ sashal: Adjusted the context line because the helper still has the old one-line signature, and took upstream's const nodemask_t * post-image unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/bpf.h   | 13 +++++++++++++
- kernel/bpf/verifier.c |  4 ++++
- 2 files changed, 17 insertions(+)
+ mm/mmzone.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index cc9c58ea53b10..74110a8c800d9 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -3784,4 +3784,17 @@ int bpf_prog_get_file_line(struct bpf_prog *prog, unsigned long ip, const char *
- 			   const char **linep, int *nump);
- struct bpf_prog *bpf_prog_find_from_stack(void);
+diff --git a/mm/mmzone.c b/mm/mmzone.c
+index 0c8f181d9d500..cabe38127f798 100644
+--- a/mm/mmzone.c
++++ b/mm/mmzone.c
+@@ -43,12 +43,14 @@ struct zone *next_zone(struct zone *zone)
+ 	return zone;
+ }
  
-+static inline bool bpf_map_is_percpu_map(enum bpf_map_type map_type)
-+{
-+	switch (map_type) {
-+	case BPF_MAP_TYPE_PERCPU_ARRAY:
-+	case BPF_MAP_TYPE_PERCPU_HASH:
-+	case BPF_MAP_TYPE_LRU_PERCPU_HASH:
-+	case BPF_MAP_TYPE_PERCPU_CGROUP_STORAGE:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
- #endif /* _LINUX_BPF_H */
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index ec862cd11942b..40265041cc056 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -23346,6 +23346,9 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
- 					return -EFAULT;
- 				}
+-static inline int zref_in_nodemask(struct zoneref *zref, nodemask_t *nodes)
++/* A NULL zone terminates the zonelist, so it ends the search. */
++static inline bool zone_in_nodemask(const struct zone *zone,
++				    const nodemask_t *nodes)
+ {
+ #ifdef CONFIG_NUMA
+-	return node_isset(zonelist_node_idx(zref), *nodes);
++	return !zone || node_isset(zone_to_nid(zone), *nodes);
+ #else
+-	return 1;
++	return true;
+ #endif /* CONFIG_NUMA */
+ }
  
-+				if (bpf_map_is_percpu_map(map_ptr->map_type))
-+					prog->jit_required = true;
-+
- 				new_prog = bpf_patch_insn_data(env, i + delta,
- 							       insn_buf, cnt);
- 				if (!new_prog)
-@@ -23450,6 +23453,7 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
- 			 * way, it's fine to back out this inlining logic
- 			 */
- #ifdef CONFIG_SMP
-+			prog->jit_required = true;
- 			insn_buf[0] = BPF_MOV64_IMM(BPF_REG_0, (u32)(unsigned long)&cpu_number);
- 			insn_buf[1] = BPF_MOV64_PERCPU_REG(BPF_REG_0, BPF_REG_0);
- 			insn_buf[2] = BPF_LDX_MEM(BPF_W, BPF_REG_0, BPF_REG_0, 0);
+@@ -66,7 +68,7 @@ struct zoneref *__next_zones_zonelist(struct zoneref *z,
+ 			z++;
+ 	else
+ 		while (zonelist_zone_idx(z) > highest_zoneidx ||
+-				(zonelist_zone(z) && !zref_in_nodemask(z, nodes)))
++		       !zone_in_nodemask(zonelist_zone(z), nodes))
+ 			z++;
+ 
+ 	return z;
 -- 
 2.53.0
 
