@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387681;
-	b=Dn7dPVDG2Wyq7yF0Ps3U3fS1xEqM+IssYAJ8mut/mkTe/+C5oPpgCXAYjE1EywbL5JYe
-	 1UqFcWAymmaHxnilVwG+G7XATaKAdNVUgQedOfqJlCdLDyWCR9Ee66qiiGGRND0MUeAC3
-	 taxjPimNi+eEKhfobdQtNqyMmld3R83WeaD1KJjmCfT0Uf1uGBUqZbad8t6t2v7BQdib6
-	 82uGzlrNnSFDsNGfSbozJM2tkYr24a2tMhJ4xjSH1/bJmOJcDNGlObZs4BHDIpTPqSdPf
-	 wwVYk2nn1XZU/snYD8lm1e9QvElue/Sv0j7OsWaX9oucW6pX0fb2kLBAhVn2+B/rcSw==
+	t=1796387683;
+	b=uSWiXeILL2FuOTtPofjuiZY9X8T4rpzBDtOtey6HAZgOHOcA2xfkziOixYm9HV7Mws+H
+	 fSS2KhiBE7XW51BsNLiK9OyKhyIoszdeooERjfDd9LowFwpssGOlGjFdjPXh/gGA9MfXc
+	 0oKcLCmKawGdbR3DzzKhx/0kDXoJFPg0mWpBLkzr9sOmQzkGF1kOqfRdVbRQ7TX7dvjiG
+	 M0r98VEKPHsFqICbtm+XBEGEWp8ieAoBCMTd9mhk0GLuU3sbp9p379YQyw2q/+fgnRUq6
+	 zUSKAy3v6mgC0778wypADsptD1WlJL4mpjoc3qNjLo1kyjYPdtH3TueBhzitts0+E9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387683;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TuCZkssIe5V/Sj5qphM1M4C/v5klTP0sb3P4d7zjFmU=;
-	b=V+fcTaILAIr8dk6CqsBWZCmv0lHWvxMv6s1QqYEiZMzoZA6QAczpZ9lXR7/rkNfFoEAL
-	 Qyj4FAUnAEtY1jqm/IZogSDaFc9oesYCxnRvu+nA5g+Faqv1HqoOO92FUR/0Dg1YoEoeZ
-	 SEDRM82Q2QtOvDeGAxFZES8wUe7pjifdLwDN3jdtjNyXI4To13oMI+ydUHhi2Z9EaMUYn
-	 j0kk4ZU54h6BgaoT/z3yZNpAh40YOxRYh/vWQlVwKR9371vJOkDwCc5BNGMQfPM9P9cxh
-	 3CCx+47KbuuJGCJERQ2ZHYCcpeBJe6EOB1+BD3Vi9awGJKWbFJ8EMGy5tQ/OHrIV7FQ==
+	bh=rFMER1hu520N02U+OS39MDlCHFfD2eaCUa+0xteVfJs=;
+	b=3lzUAG5u6MkC+vs/D6vqqm79ND88TrGakSVaizqEqdwBd1RhN4gNfDcjsRs/ELCsurkz
+	 c9wTWC44Wp7o/CHDMMcdeX6/MgAYrnrriT24bvtzoG011iP4D+w+y70pWeRc2K6OmwaAF
+	 K1qFEAt+idPLsoeR5Aqkm1FujIal7enUCHWOjkd8LnsurwIU7kQTIqI5JcJsWdvTepnme
+	 OcvZT8aILwHO1+5yIpFAgvZd9Q+d9V/9y7D9ZlYv9sVtju8XS00V++l5SSNHBGhVug8xV
+	 5zFRZklI+ioV8CmD7mhXQg2A7WAoyOuc4jRBowLrQZVSDTpX7DNAF7fckwi+PnTwcHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzCIdRO3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TqIMljCL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0118606A322;
-	Fri,  4 Dec 2026 12:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A7D606A32C;
+	Fri,  4 Dec 2026 12:34:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzCIdRO3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6FBF1F000C2;
-	Fri,  4 Dec 2026 12:34:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TqIMljCL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A831F000C2;
+	Fri,  4 Dec 2026 12:34:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387681;
-	bh=TuCZkssIe5V/Sj5qphM1M4C/v5klTP0sb3P4d7zjFmU=;
+	s=korg; t=1796387683;
+	bh=rFMER1hu520N02U+OS39MDlCHFfD2eaCUa+0xteVfJs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UzCIdRO31CEuAGDGBdeTRpR6MP5DpqSVPV6wt2D0YB0ggDsay0bhE8d/YettBFnM8
-	 cHwbVjrU1kGAee5nbAAlWEQFwAg3qFuwQbB7DR/52fsupSbYwYZvSQw7/aQdb8aszP
-	 CaNFnzawN1njAa+YkKEc0jhCcfsC6ctWaJ0uxlPY=
+	b=TqIMljCLBUOZN6SyBIIlg+HZoDqit+vnNsJh/sr7mRRnImQ3XinGX3q4AaqJwdwzY
+	 TtRIelxSP55B6vHzbpKg0IB0tZaBdVirS7/2omRtBiCW4xPiRpS/6LyKrtGLbB2Mpd
+	 xXLvPu5C0IkCew+ZsTnippelNrpYhyhZhohcpV40=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linus Walleij <linusw@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Zipdox <zipdox@zipdox.net>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0346/1059] dmaengine: ste_dma40: Fix V4B event group mapping
-Date: Fri,  4 Dec 2026 18:57:57 +0900
-Message-ID: <20261204100653.226798989@linuxfoundation.org>
+Subject: [PATCH 6.1 0320/1059] ALSA: usb-audio: Fix UAC2 mixer unit request handling
+Date: Fri,  4 Dec 2026 18:57:31 +0900
+Message-ID: <20261204100652.556787862@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,170 +68,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linus Walleij <linusw@kernel.org>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit b36f8fce7314fed53563c60e683ff86deb8a51ae ]
+[ Upstream commit 0458d97859840506c3688a963dcd4f72b4a23083 ]
 
-DMA40 physical resources are connected in pairs to event groups. The
-mapping repeats after each complete set of groups.
+For a request for a Mixer Unit on UAC2 (also UAC3), the wValue is
+different from UAC1 and an incompatible value must be passed.
+Namely, UAC1 takes a word consisting of 1-based input channel in the
+high byte and 1-based output channel in the low byte.
+Meanwhile, UAC2/3 takes UAC2_MU_MIXER in the high byte and a MCN
+(0-based bit position of input/output channels) in the low byte.
+The current driver implementation blindly assumes the UAC1 way, hence
+it would cause a firmware error.
 
-D40_GROUP_SIZE and D40_PHYS_TO_GROUP() encode the four-group V4A layout.
-On V4B, which has five groups, resources 8 and 9 are consequently offered
-both to event groups 0 and 4. The GCC clock bookkeeping also treats these
-resources as group 0 instead of group 4.
+This patch attempts to implement the conversion to UAC2 MCN at
+get_ctl_value_v2() and snd_usb_mixer_set_ctl_value() for mixer units.
+At the points above, the old wValue containing ICN and OCN is
+converted to the corresponding MCN, and it's used as the proper
+wValue.
 
-Derive the physical-resource stride and reverse mapping from the
-variant-specific number of event groups. This preserves the V4A mapping
-and gives V4B a ten-resource stride: resources 8 and 9 belong only to
-group 4, while resources 10 and 11 repeat group 0.
-
-Fixes: 3cb645dc85a0 ("dmaengine: ste_dma40: support more than 128 event lines")
-Assisted-by: LLM
-Signed-off-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260927-dma40-fixes-v7-21-89f595e8851d@kernel.org
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Reported-by: Zipdox <zipdox@zipdox.net>
+Closes: https://lore.kernel.org/d46fcac6-bd7e-4fc4-95e1-4e8d39f92ad3@zipdox.net
+Fixes: 23caaf19b11e ("ALSA: usb-mixer: Add support for Audio Class v2.0")
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260930155356.348608-3-tiwai@suse.de
+[ sashal: Context line adjusted in the struct header because get_cur_broken is missing here, and the return statement context in get_ctl_value_v1() differs; the added code is otherwise identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/ste_dma40.c    | 47 ++++++++++++++++++++++++++------------
- drivers/dma/ste_dma40_ll.h |  2 --
- 2 files changed, 33 insertions(+), 16 deletions(-)
+ sound/usb/mixer.c | 23 +++++++++++++++++++++++
+ sound/usb/mixer.h |  2 ++
+ 2 files changed, 25 insertions(+)
 
-diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 7e4db98b1b05b..321e277cdf621 100644
---- a/drivers/dma/ste_dma40.c
-+++ b/drivers/dma/ste_dma40.c
-@@ -54,6 +54,7 @@
- /* Number of event groups per hardware register layout */
- #define D40_EVENT_GROUPS_V4A 4
- #define D40_EVENT_GROUPS_V4B 5
-+#define D40_PHYS_PER_EVENT_GROUP 2
- 
- /* Max number of logical channels per physical channel */
- #define D40_MAX_LOG_CHAN_PER_PHY 32
-@@ -1989,6 +1990,12 @@ static bool d40_alloc_mask_free(struct d40_phy_res *phy, bool is_src,
- 	return is_free;
+diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+index 9b61c8b45a842..85d4a31e2ed84 100644
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -340,6 +340,17 @@ static int get_ctl_value_v1(struct usb_mixer_elem_info *cval, int request,
+ 	return err;
  }
  
-+static int d40_phy_to_group(struct d40_base *base, int phy)
++/* convert the given UAC1 wValue (ICN|OCN) to UAC2 MCN */
++static unsigned char to_mcn(const struct usb_mixer_elem_info *cval,
++			    unsigned int validx)
 +{
-+	return (phy / D40_PHYS_PER_EVENT_GROUP) %
-+	       base->gen_dmac.num_event_groups;
++	unsigned char m = (validx >> 8) & 0xff; /* 1-based input channel */
++	unsigned char v = validx & 0xff; /* 1-based output channel */
++
++	/* num_inputs * num_outputs is guaranteed to be < 256 */
++	return (m - 1) * cval->num_outputs + (v - 1);
 +}
 +
- static int d40_allocate_channel(struct d40_chan *d40c, bool *first_phy_user)
+ static int get_ctl_value_v2(struct usb_mixer_elem_info *cval, int request,
+ 			    int validx, int *value_ret)
  {
- 	int dev_type = d40c->dma_cfg.dev_type;
-@@ -1999,11 +2006,14 @@ static int d40_allocate_channel(struct d40_chan *d40c, bool *first_phy_user)
- 	int j;
- 	int log_num;
- 	int num_phy_chans;
-+	int phy_group_stride;
- 	bool is_src;
- 	bool is_log = d40c->dma_cfg.mode == STEDMA40_MODE_LOGICAL;
+@@ -352,6 +363,10 @@ static int get_ctl_value_v2(struct usb_mixer_elem_info *cval, int request,
  
- 	phys = d40c->base->phy_res;
- 	num_phy_chans = d40c->base->num_phy_chans;
-+	phy_group_stride = D40_PHYS_PER_EVENT_GROUP *
-+			   d40c->base->gen_dmac.num_event_groups;
+ 	val_size = uac2_ctl_value_size(cval->val_type);
  
- 	if (d40c->dma_cfg.dir == DMA_DEV_TO_MEM) {
- 		log_num = 2 * dev_type;
-@@ -2037,13 +2047,18 @@ static int d40_allocate_channel(struct d40_chan *d40c, bool *first_phy_user)
- 				}
- 			}
- 		} else
--			for (j = 0; j < d40c->base->num_phy_chans;
--			     j += D40_GROUP_SIZE) {
--				int phy_num = j  + event_group * 2;
--				if (phy_num + 1 >= num_phy_chans)
-+			for (j = 0; j < num_phy_chans;
-+			     j += phy_group_stride) {
-+				int phy_num = j + event_group *
-+					      D40_PHYS_PER_EVENT_GROUP;
++	/* correct wValue for UAC2 mixer control with MCN */
++	if (cval->v2_mixer)
++		validx = (UAC2_MU_MIXER << 8) | to_mcn(cval, validx);
 +
-+				if (phy_num + D40_PHYS_PER_EVENT_GROUP >
-+				    num_phy_chans)
- 					break;
+ 	if (request == UAC_GET_CUR) {
+ 		bRequest = UAC2_CS_CUR;
+ 		size = val_size;
+@@ -476,6 +491,10 @@ int snd_usb_mixer_set_ctl_value(struct usb_mixer_elem_info *cval,
+ 		}
  
--				for (i = phy_num; i < phy_num + 2; i++) {
-+				for (i = phy_num;
-+				     i < phy_num + D40_PHYS_PER_EVENT_GROUP;
-+				     i++) {
- 					if (d40_alloc_mask_set(&phys[i],
- 							       is_src,
- 							       0,
-@@ -2062,9 +2077,10 @@ static int d40_allocate_channel(struct d40_chan *d40c, bool *first_phy_user)
- 		return -EINVAL;
- 
- 	/* Find logical channel */
--	for (j = 0; j < d40c->base->num_phy_chans; j += D40_GROUP_SIZE) {
--		int phy_num = j + event_group * 2;
--		if (phy_num + 1 >= num_phy_chans)
-+	for (j = 0; j < num_phy_chans; j += phy_group_stride) {
-+		int phy_num = j + event_group * D40_PHYS_PER_EVENT_GROUP;
+ 		request = UAC2_CS_CUR;
 +
-+		if (phy_num + D40_PHYS_PER_EVENT_GROUP > num_phy_chans)
- 			break;
- 
- 		if (d40c->dma_cfg.use_fixed_channel) {
-@@ -2091,14 +2107,17 @@ static int d40_allocate_channel(struct d40_chan *d40c, bool *first_phy_user)
- 		 * channels.
- 		 */
- 		if (is_src) {
--			for (i = phy_num; i < phy_num + 2; i++) {
-+			for (i = phy_num;
-+			     i < phy_num + D40_PHYS_PER_EVENT_GROUP;
-+			     i++) {
- 				if (d40_alloc_mask_set(&phys[i], is_src,
- 						       event_line, is_log,
- 						       first_phy_user))
- 					goto found_log;
- 			}
- 		} else {
--			for (i = phy_num + 1; i >= phy_num; i--) {
-+			for (i = phy_num + D40_PHYS_PER_EVENT_GROUP - 1;
-+			     i >= phy_num; i--) {
- 				if (d40_alloc_mask_set(&phys[i], is_src,
- 						       event_line, is_log,
- 						       first_phy_user))
-@@ -3236,9 +3255,9 @@ static int __init d40_phy_res_init(struct d40_base *base)
- 			base->phy_res[i].allocated_src = D40_ALLOC_PHY;
- 			base->phy_res[i].allocated_dst = D40_ALLOC_PHY;
- 			base->phy_res[i].reserved = true;
--			gcc |= D40_DREG_GCC_EVTGRP_ENA(D40_PHYS_TO_GROUP(i),
-+			gcc |= D40_DREG_GCC_EVTGRP_ENA(d40_phy_to_group(base, i),
- 						       D40_DREG_GCC_SRC);
--			gcc |= D40_DREG_GCC_EVTGRP_ENA(D40_PHYS_TO_GROUP(i),
-+			gcc |= D40_DREG_GCC_EVTGRP_ENA(d40_phy_to_group(base, i),
- 						       D40_DREG_GCC_DST);
- 
- 
-@@ -3258,9 +3277,9 @@ static int __init d40_phy_res_init(struct d40_base *base)
- 		base->phy_res[chan].allocated_src = D40_ALLOC_PHY;
- 		base->phy_res[chan].allocated_dst = D40_ALLOC_PHY;
- 		base->phy_res[chan].reserved = true;
--		gcc |= D40_DREG_GCC_EVTGRP_ENA(D40_PHYS_TO_GROUP(chan),
-+		gcc |= D40_DREG_GCC_EVTGRP_ENA(d40_phy_to_group(base, chan),
- 					       D40_DREG_GCC_SRC);
--		gcc |= D40_DREG_GCC_EVTGRP_ENA(D40_PHYS_TO_GROUP(chan),
-+		gcc |= D40_DREG_GCC_EVTGRP_ENA(d40_phy_to_group(base, chan),
- 					       D40_DREG_GCC_DST);
- 		num_phy_chans_avail--;
++		/* correct wValue for UAC2 mixer control with MCN */
++		if (cval->v2_mixer)
++			validx = (UAC2_MU_MIXER << 8) | to_mcn(cval, validx);
  	}
-diff --git a/drivers/dma/ste_dma40_ll.h b/drivers/dma/ste_dma40_ll.h
-index c504e855eb02b..b04c4e92b4ed0 100644
---- a/drivers/dma/ste_dma40_ll.h
-+++ b/drivers/dma/ste_dma40_ll.h
-@@ -16,8 +16,6 @@
  
- #define D40_TYPE_TO_GROUP(type) (type / 16)
- #define D40_TYPE_TO_EVENT(type) (type % 16)
--#define D40_GROUP_SIZE 8
--#define D40_PHYS_TO_GROUP(phys) ((phys & (D40_GROUP_SIZE - 1)) / 2)
+ 	value_set = convert_bytes_value(cval, value_set);
+@@ -2205,6 +2224,10 @@ static void build_mixer_unit_ctl(struct mixer_build *state,
  
- /* Most bits of the CFG register are the same in log as in phy mode */
- #define D40_SREG_CFG_MST_POS		15
+ 	snd_usb_mixer_elem_init_std(&cval->head, state->mixer, unitid);
+ 	cval->control = in_ch + 1; /* based on 1 */
++	if (state->mixer->protocol == UAC_VERSION_2 ||
++	    state->mixer->protocol == UAC_VERSION_3)
++		cval->v2_mixer = true;
++	cval->num_outputs = num_outs;
+ 	cval->val_type = USB_MIXER_S16;
+ 	for (i = 0; i < num_outs; i++) {
+ 		__u8 *c = uac_mixer_unit_bmControls(desc, state->mixer->protocol);
+diff --git a/sound/usb/mixer.h b/sound/usb/mixer.h
+index 36cb4f7daee58..d9e8a0453d676 100644
+--- a/sound/usb/mixer.h
++++ b/sound/usb/mixer.h
+@@ -94,6 +94,8 @@ struct usb_mixer_elem_info {
+ 	int cache_val[MAX_CHANNELS];
+ 	u8 initialized;
+ 	u8 min_mute;
++	u8 num_outputs;
++	bool v2_mixer;
+ 	void *private_data;
+ };
+ 
 -- 
 2.53.0
 
