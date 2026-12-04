@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385857;
-	b=2EcG00ZNFQlByn77y6FogIcxDcCNvRakDeyTQkVrghMHlQ7V8VAwpcD2zb5/GFhaRMtZ
-	 9x/J/1albvMFbosa3kiKsdD/3x0+STwECF9lLaQ/Qq1ksGzdNCPIQJaGuNwirjOSCZlEw
-	 NkmyEzxRgngLPa7dJ3MfCqBSMUF/vBzFAHYH8LKwy9WUZFzidXzHJ1LfSKVeQFmCq6eGP
-	 OhV6e70v/+zWCneTsAWVf9yUcBmqAY+G5Bb9n2i5wKCjWFtPHIMfg326bAck36ouCrH0i
-	 yTohyzN4KQnSRMBYljUK+k63Ea5EX0SSZ+VuWcnBwZFci6/S0nQnT8rRmZqRFyWW3uQ==
+	t=1796385860;
+	b=WbSMoFH8y+EPK7uuYLZa1D6cmJyIV9tq9LNjkWzerETRZvI1BaWPcxBk3/w9TpdYwvx+
+	 YYRUohpTYr4pK/WusJNIBK0ZuBsUgn8WmIdQM8DZKqI+9zqyuTb0gDQMbk06lDxlG2sof
+	 2zEUK77FFD/78bwP4mDM1DRxP/wULvBpuVDwh01PBu/3MX1nQiUWarYpE2U7Yw08u8NlY
+	 vjUgqLMrYoxanVj+RdYWXL5q8RE1NRj7rnHGnG7yzow0nmSjcal+DyFlLQeHXvu5QsQ9n
+	 p0ZO7vHkgxZ0ZVuk9+0z6lxo3IrLsAa+R8UXvyPTrmd2jr/yhoUWnWCrl8rk6SSqxQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385860;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mwo8QJdRZt86fuIPlABD1r/+NI5zZFIuOIbvnZLKgwY=;
-	b=OXj1111q8YUtnBTIuq8HTFGQEMe2Gwtcukweo54CNH0one2+CFoZ/C9WrMmfwC1BsVY3
-	 TruWK0TJ/UqQUodNSshHMiQMYHQ6cIf1hkYD146ApsTOOEIq+UvuubmSAHbTLovoMJ2rZ
-	 upla4EBNqdwFq8vIa6nkfFsupuA6WNxuRdf11j/5h3lrNk/3fNP+VuvEkHV7JCOOnaE0d
-	 C6NUfnpx6awdBKokfAZujCiUTYpCua1QPHVjXGcBMCncaP4f2UJbEyX9+7/yR2R1q5VpJ
-	 uBrPxVPoyVnMv/i1kPQd/qXWjkYm0z/U6B+jSJSf+zqKHlI7kI4SDjDQidO6AETJQaw==
+	bh=EDPabCCyTHEVMbxGfQSBcSyhpySQTpgl+sOhucPX8Es=;
+	b=oLMEQtXmKrx05wbUfqYMLqitdR5Uw6Ow/l21LE+2dYeho/ZA0dUd9qIUYBBvrSpvlX/F
+	 NaE5ZvnPO9HNnUctOXlyaoqyJTeyVELsFZ3qkgqxKIs766cvHoU85jdH/SvO3vuJmzvbt
+	 heW0lvJYaa1FhoZTHbdzRnYFtmWdUlbbEf1Up6SqksPNWf8MSjalpgvw6cXSABxRrvE+A
+	 vKxi+7nMA9XnHKp1Jw9wU/WK84ea0zSNX6Gjiq+izX+leM4JvLbEsEU4xaSFr/N8LOk3A
+	 1nt1WM9UQfvkWGeSmDgUYJyRdKaM6y3CHgu/CUbgKzmYEgmKxWrmC+lLBdTPC4QhY9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XoLQwAAJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W3MAV1vX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28E5606A32C;
-	Fri,  4 Dec 2026 12:04:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E052F606A32C;
+	Fri,  4 Dec 2026 12:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XoLQwAAJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E7BE1F000C2;
-	Fri,  4 Dec 2026 12:04:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W3MAV1vX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592F81F000C2;
+	Fri,  4 Dec 2026 12:04:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385857;
-	bh=Mwo8QJdRZt86fuIPlABD1r/+NI5zZFIuOIbvnZLKgwY=;
+	s=korg; t=1796385859;
+	bh=EDPabCCyTHEVMbxGfQSBcSyhpySQTpgl+sOhucPX8Es=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XoLQwAAJEglCucVrXERwm+VledN0qw0cylkV6HEcV7dWouhqkYx3bm9v8FsFmlQDy
-	 qv1rsJEnysGCvSKJCIhASf+yCir9DCEEKTz9920NPV436LyYhXjmA4HvOOxegE8D/s
-	 2hre8oJIa4moMu0k+wXzUgzy3V+n4xwi60cgOy+U=
+	b=W3MAV1vXKWf4OVZGrzuIKqGJgbjAIVE6OflDY251BjRFFmy4KHdDrUlS8xVz6UFlx
+	 SDuwp7VqkTSN0D0Vzw2BRtL+686d1wecr9uPGAujHMGkfzvIyhhv1KPxFiCZ/SwHO+
+	 EdW0zzJ+RhI/NhRLJtysTK11VsmAPYeI8yfWkNuM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Joshua Crofts <crofts@kernel.org>,
+	Andrea Amer <and.amer@gmail.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.6 0680/1167] iio: accel: kxsd9: Fix potential use-after-free on removal
-Date: Fri,  4 Dec 2026 19:01:47 +0900
-Message-ID: <20261204100719.769143546@linuxfoundation.org>
+Subject: [PATCH 6.6 0681/1167] iio: afe: rescale: expose offset if rescaler or source has one
+Date: Fri,  4 Dec 2026 19:01:48 +0900
+Message-ID: <20261204100719.795806119@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,39 +67,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Andrea Amer <and.amer@gmail.com>
 
-commit fd7334314f63a3a2a4927f209b2ca0e33d111840 upstream.
+commit c293f0db308fe76a0a9b0f6674cd2dea149b03aa upstream.
 
-Unregistering an IIO device with an active triggered buffer detaches its
-poll function. Freeing the poll function first can therefore make
-iio_device_unregister() access freed memory.
+A rescale channel advertises IIO_CHAN_INFO_OFFSET only when its own
+offset is non-zero. A child rescale therefore hides a source offset,
+and consumers apply raw * scale and drop it, even though
+rescale_read_raw() folds the source offset in.
 
-Unregister the device before cleaning up the triggered buffer.
+Expose the attribute when either the rescaler or the source channel
+provides an offset.
 
-This issue was found by our static analysis tool under development.
-
-Fixes: 0427a106a98a ("iio: accel: kxsd9: Add triggered buffer handling")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+Fixes: a29c3283653b ("iio: afe: rescale: add offset support")
+Signed-off-by: Andrea Amer <and.amer@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/accel/kxsd9.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iio/afe/iio-rescale.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/iio/accel/kxsd9.c
-+++ b/drivers/iio/accel/kxsd9.c
-@@ -484,8 +484,8 @@ void kxsd9_common_remove(struct device *
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct kxsd9_state *st = iio_priv(indio_dev);
+--- a/drivers/iio/afe/iio-rescale.c
++++ b/drivers/iio/afe/iio-rescale.c
+@@ -304,7 +304,8 @@ static int rescale_configure_channel(str
+ 	chan->info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+ 		BIT(IIO_CHAN_INFO_SCALE);
  
--	iio_triggered_buffer_cleanup(indio_dev);
- 	iio_device_unregister(indio_dev);
-+	iio_triggered_buffer_cleanup(indio_dev);
- 	pm_runtime_get_sync(dev);
- 	pm_runtime_put_noidle(dev);
- 	pm_runtime_disable(dev);
+-	if (rescale->offset)
++	if (rescale->offset ||
++	    iio_channel_has_info(schan, IIO_CHAN_INFO_OFFSET))
+ 		chan->info_mask_separate |= BIT(IIO_CHAN_INFO_OFFSET);
+ 
+ 	/*
 
 
