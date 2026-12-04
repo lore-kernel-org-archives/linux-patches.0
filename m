@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380071;
-	b=2iLrpRedzu6XJEdoEWVT2skvlDSMqnBqk0hkFDqETiQNQ2ItowohZVXOiCgUUYI1KQE9
-	 hC8Ap0CUan2E0RxjQv6xIyZUyNbIhJhHkjCoUL7I34WD2PzSYONNIOMDTryXsvaFnMSxE
-	 ClF/X2xbOihRXpFy4ufMiryXQZIRoEty1Les3OCPjF8D3Yiww2VNO5xuVcOipo3DPJe4u
-	 rOeQP3p7VAe+5G1KTWHK+xaVw1UqQFGQAb/Saj+wgmdSELuF7Hcsy0WIMShOMwQN72RSX
-	 8eQPyWELAEJFNd/CNTplhbfLwUTVS4d3Ua4rdgmrLtJvhX/wCy82YX+PI0REvuvbGBA==
+	t=1796380074;
+	b=v3X2E3MAh+3GpyiWR2fA3z8Dg3El/ZTk/dNnO0XvrO/ipmBmIfd6SGAN8AL2X0DGHEFP
+	 UbifFwWjT6t+SWyXNC/y0mpSnxJvJYKeIz9dQKJERxtJzaas1FuyvjCj4Hg6YijbJCMYM
+	 AvqEvOzCnHy3Ik110BDIw+rEWllWu6YvZQKBzeTX9myanxrm6xNtQV1qQchpIwGqMVJaE
+	 lsIkX8vK8zihQz2LiQr1Os8vs89mR70Kvk23L4QT6LGnmsoLHKvrtoJrF/V6gsPRSRMOq
+	 rM4MMCQGV5raSaO9FKqpfO3LQkbae2flzy5CzbSw9UcbaBzmZHf2yGnMiot/JNFZr8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380074;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gFjE5tj3lDql+2k4kaw7tLt+KBQ8krA1sceeKGf29vM=;
-	b=136evZPkGuPbCogist4GWJIjSPXveimIe8nzfykgTA32ghFXCdaTK04e/cit+GsLKJjn
-	 PJoa1LjXV+6dtRPACBdAr5XxtxtiHQbhA7wdjqp3Pi92X9k9WLNa0m1ZiPWgp2qKkBo/V
-	 45N0/LURNr2W3aX75lvJUHef+K6AYLv2UMsNLQdVXgg+gaf3xbLFoGBtbVVzUDFl/3kwd
-	 9vfnpapBegRd/BSxvcWdltT0GnyS5/tNQ3IzCBJHqLkNXrzJQRSDfmD5f6MGXqAah89EG
-	 ME/oTY7LRvb2J7sltkUn2j93o9hhwTFbfOMNwBohGlILTUxj4vIqHGaCUgS80i6wiFQ==
+	bh=yvxgyriLXmsK2SlDtIbflw++ipy12xmfDKKBI5/D50w=;
+	b=KOEJMl6tJghOO02POpALOMDYkn/C+7TDPdPpJ+W3T1tUuaG0du+6Y41nl1l5a5yMlam4
+	 KKj/YsaH3tL4gDaMCn6jUkJNqayYtd8Rpruq1kFGrHlnLevDJOhDUh4E6WtUPXo01I7RY
+	 GYCDgXQrJGIhvaDJ0nC3DR3aWaP9rXhV+cvEGfmd3qH3J8KlmHYtlgm/KALSuB1XThAtL
+	 6hGJ1IRot+Ya4+BKa7tgZVS1VhOafZRDgPKPDfclhGXNkOIsnQoNWgXVuOVSvVxCTTeEj
+	 6+ufQ0AD4GcCLjVmGFzjZ3RX8gU731gn9mHKeP0x3dqfEx345qR+2ZwjRfASdeRHipw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C3MPK5VH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1Woenn1P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA329606A322;
-	Fri,  4 Dec 2026 10:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F260E606A322;
+	Fri,  4 Dec 2026 10:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C3MPK5VH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3D81F00897;
-	Fri,  4 Dec 2026 10:27:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1Woenn1P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A52D1F000C2;
+	Fri,  4 Dec 2026 10:27:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380071;
-	bh=gFjE5tj3lDql+2k4kaw7tLt+KBQ8krA1sceeKGf29vM=;
+	s=korg; t=1796380073;
+	bh=yvxgyriLXmsK2SlDtIbflw++ipy12xmfDKKBI5/D50w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C3MPK5VHRUhOyEQpJ7YTHUNRss4Eq6SAff2CoDkO0E7mAgydlL95aiUyWjpSG+++p
-	 Bo9wfwnFWQhkVfJKh//DPnzljWPgrD8AhEm2NMYYXKXbE7LN6acrde9fLJRN5trm9p
-	 SjEKp8Yl9PNuVyQEJqCb6wdYNBgg9b0cytUa6qxQ=
+	b=1Woenn1PBxJ+HSGtrhBe/eM68OcvEMbn/l3CzbMYQOuIN87jCR4gfZTYeFb5KmJl6
+	 /4RwiOkVkoaF2cy9kNaHjJGfJYUZkm2X0dUuUqOw20J5fSIA9RFGNKPdjlMxfKsqrf
+	 14gJmN1wORrjgJW52NOA4IvOHbzAbeSbgaeSzj1c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 114/742] s390/cert_store: Validate hash length in check_certificate_valid()
-Date: Fri,  4 Dec 2026 18:59:38 +0900
-Message-ID: <20261204100638.162649798@linuxfoundation.org>
+Subject: [PATCH 7.3 115/742] s390/cert_store: Fix max_vcxe_length output in pr_dbf_vcssb()
+Date: Fri,  4 Dec 2026 18:59:39 +0900
+Message-ID: <20261204100638.187573279@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,11 +70,9 @@ Content-Transfer-Encoding: 8bit
 
 From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 8b4e340f7742c8c3b12353e882ad5d4d25c7acc9 ]
+[ Upstream commit 9d263bd8ddc31c9c3ebe3612df575d70848f5772 ]
 
-Validate that vc_hash_length is SHA256_DIGEST_SIZE before checking the
-hash and use sizeof(hash) in memcmp(). This avoids an out-of-bounds
-read if vc_hash_length is incorrect.
+Print the correct value for max_vcxe_length.
 
 Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
 Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
@@ -82,39 +80,22 @@ Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ arch/s390/kernel/cert_store.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 1014f62b82a0a..56a16b71a8d7d 100644
+index 56a16b71a8d7d..8b7216710e187 100644
 --- a/arch/s390/kernel/cert_store.c
 +++ b/arch/s390/kernel/cert_store.c
-@@ -261,13 +261,11 @@ static int diag320(unsigned long subcode, void *addr)
- static int check_certificate_hash(const struct vce *vce)
- {
- 	u8 hash[SHA256_DIGEST_SIZE];
--	u16 vc_hash_length;
- 	u8 *vce_hash;
- 
- 	vce_hash = (u8 *)vce + vce->vce_hdr.vc_hash_offset;
--	vc_hash_length = vce->vce_hdr.vc_hash_length;
- 	sha256((u8 *)vce + vce->vce_hdr.vc_offset, vce->vce_hdr.vc_length, hash);
--	if (memcmp(vce_hash, hash, vc_hash_length) == 0)
-+	if (memcmp(vce_hash, hash, sizeof(hash)) == 0)
- 		return 0;
- 
- 	pr_dbf_msg("SHA256 hash of received certificate does not match");
-@@ -293,6 +291,10 @@ static int check_certificate_valid(const struct vce *vce)
- 		pr_dbf_msg("Hash type is not supported");
- 		return -EINVAL;
- 	}
-+	if (vce->vce_hdr.vc_hash_length != SHA256_DIGEST_SIZE) {
-+		pr_dbf_msg("Hash length is not supported");
-+		return -EINVAL;
-+	}
- 
- 	return check_certificate_hash(vce);
- }
+@@ -225,7 +225,7 @@ static void pr_dbf_vcssb(const struct vcssb *s)
+ 	pr_dbf_msg("total_vc_index_count: %u", s->total_vc_index_count);
+ 	pr_dbf_msg("max_vc_index_count: %u", s->max_vc_index_count);
+ 	pr_dbf_msg("max_vce_length: %u", s->max_vce_length);
+-	pr_dbf_msg("max_vcxe_length: %u", s->max_vce_length);
++	pr_dbf_msg("max_vcxe_length: %u", s->max_vcxe_length);
+ 	pr_dbf_msg("max_single_vcb_length: %u", s->max_single_vcb_length);
+ 	pr_dbf_msg("total_vcb_length: %u", s->total_vcb_length);
+ 	pr_dbf_msg("max_single_vcxb_length: %u", s->max_single_vcxb_length);
 -- 
 2.53.0
 
