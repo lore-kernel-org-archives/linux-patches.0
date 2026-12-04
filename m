@@ -1,64 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379341;
-	b=JJ2cACFJNt4q2Dq3xij7rFcsQZ2f5wGpaFC38Yw63sbr0iLZs06LG1tbJG+kH8SPLinA
-	 BtkLF16TKiSOxc3bSK9eQgYbp+/utCZIhfCYxx4vVUy4gv03kmIDyy6RsqXkndxo/uK9H
-	 1WVarvOl2tHhZxnAMtySpSKS4xW37NY8opqY0gpP33j4WShKsghXW/m6uy+rOlSlRtHMr
-	 F7MkdEBUHdeHkGBFQ3O6OUcgONqVy/KJl77CodqDc/NqHuRCtbhs98NN5xkCMcIYvC7Z9
-	 3AfuidcxK9uHuIM1TjDWfNxCKmYPm6VHcI8Q27FiM+9D8o/GQ4l2r0bLLmTE9fnyAjg==
+	t=1796379344;
+	b=W67M154s7JvxlG4IauyxQM/Dg1nVTe2tsKhIod5OpjvGL4naa7v22aPSdANVuRSNGmeT
+	 QRenNkD+ytKR2gCCJ2eYJ4fZfRsGdc6G83Ci8j68QtevxpaAfu1lbtD6NsPRyVnxhUoQO
+	 uY6UvRCcDqMyXn4H9EXjuUSmBbSzDzybFjxsQ/MYPyUqW9WjNRImd22ocvFKVmiJ5jzYr
+	 TSicAHNK581APYZgC5fE03CUGeA12vIaoQeVWyUlLdKZXF4vIFlw/OcVz9obnVJzqH/wU
+	 Nco8A57japUqXwwIcaJvUYz3L1wdHPx9dVX1BuF53VXbYF+WkPJoAAvvh8uRQp7h6jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379344;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wwTz2iSetnW4axKHNJV0teOsy2AAGWaJXj/aBgTbK+E=;
-	b=wEzK4V1hfcXlph40laEiOiKC9Mq2UN7uzN8P9w8nff9Fhv3RrioQ9YUNdpkifOkGozqO
-	 1Tu6hSrc2pLKEBq0Aqk55wWrVxewYHvz0H4inszRkB80KFbyWrC//wFCOOVbc2v2q8AN1
-	 MQwfZRfQo7lfF1rNznuP7WABbl2pAAg7VaRsJoj1065XhtY7CAXH8d2u83GD+QU8qrpzd
-	 +Wqredju7rcs/7DecDTKZTsUTka95jhrxqvgL9VroK/1MK2u1pzya0ud8rdfrHzxPURXR
-	 CggxKFwgylkt7ry1sTWeYrFdG3RUvZgcNT50XJq3mUk34q1bg+NYN4X00Cc7vcGWT6Q==
+	bh=rxApQoHm/dt5Ef8DWgYcyADGH/9ZPghx0rzNk8gtDOU=;
+	b=EdLozREXXyxgDPB2z2mfiXWU/C37ubLu0HNYhyjGwZKCXnjDv+7Z9JIBMtLV+ocW0coQ
+	 5eBsLX6Se6oZ+OonC2G1vv0gsA4IiSXN6+8T2bdlRJp32uQs8VJB72dq+06BJCFb674x8
+	 qLK5z0IxsKt5t6UYg8Dz8NfixYVXflZfoIBOwK4ozk6rApNqog76ekou4ySghNJenkspm
+	 jUFlZCQ3zuN7pN9+jhlSLqMIx6xydevbwwjE2WxWV2qi4v+G+HLKgcN3vdBjVtPhUDZgu
+	 iT16bxHA7RniyJ8h6pNAsfzu2/ub6vc2H0mdquSRy+S+Fqi+sqvSwltDNOQa9+Kw0/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YSC5GC+N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WfK2PaYv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41C7606A32F;
-	Fri,  4 Dec 2026 10:15:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B590606A32F;
+	Fri,  4 Dec 2026 10:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YSC5GC+N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B2BE1F000CE;
-	Fri,  4 Dec 2026 10:15:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WfK2PaYv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 936841F000CE;
+	Fri,  4 Dec 2026 10:15:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379341;
-	bh=wwTz2iSetnW4axKHNJV0teOsy2AAGWaJXj/aBgTbK+E=;
+	s=korg; t=1796379344;
+	bh=rxApQoHm/dt5Ef8DWgYcyADGH/9ZPghx0rzNk8gtDOU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YSC5GC+NlS4AZ21VLfGCShA2B5OuaNJ87PkQSM4NX12G0//7k1xij2SMzqt8YPZ+y
-	 9OzRqfuQ5CvfwZWGN0xoTF5rYUtIGaxUDzzuhBKabW8Rd3n93dMqBI55+vfXNDplep
-	 guBeQOG5zw7QUFxLjA6Zq1X2ytDF2RA8bXxP6U+g=
+	b=WfK2PaYv3PiHZlaHSXv8CKDd52yS9lBSLn1MgifaGCpr44RauiRnV3Xbur/idQ2WN
+	 Acc2aRvMjPPKCMAEWGvMHIM6Du7PMnwF0SQvSlCBl8m/0PbTiOX9OlNy8ckNcrrkU9
+	 ayEj7bdhe5GjPUdKud1PAq30r/drUgRoXTPjfB1M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	JP Kobryn <jp.kobryn@linux.dev>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Brendan Jackman <jackmanb@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Frank van der Linden <fvdl@google.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Chuck Lever <cel@kernel.org>,
+	Tim Menninger <tmenninger@everpuredata.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 020/703] mm/page_alloc: use existing highatomic reserves on the buddy fastpath
-Date: Fri,  4 Dec 2026 18:58:39 +0900
-Message-ID: <20261204100628.095912235@linuxfoundation.org>
+Subject: [PATCH 6.18 021/703] xprtrdma: serialize unmap_sync with xprt_disconnect
+Date: Fri,  4 Dec 2026 18:58:40 +0900
+Message-ID: <20261204100628.124169987@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -80,132 +69,337 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: JP Kobryn <jp.kobryn@linux.dev>
+From: Tim Menninger <tmenninger@everpuredata.com>
 
-[ Upstream commit 9f2fd03c9bde366c928c9242fc9b2e2c5111a134 ]
+[ Upstream commit 1fa415883c37b02ff17acdd7977ed591d3d389ee ]
 
-ALLOC_HIGHATOMIC currently provides both access to MIGRATE_HIGHATOMIC free
-pages and permission to create new highatomic pageblock reserves.  This
-makes it unsuitable for the fastpath.
+frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits
+for the matching CQE. This can race with rpcrdma_xprt_disconnect():
 
-However, the fastpath can reach rmqueue_buddy() while MIGRATE_HIGHATOMIC
-reserves have free pages available.  In this situation, the allocation can
-fall back to other migratetypes without trying those reserves first.
+    1. frwr_unmap_sync() samples r_xprt->rx_ep
+    2. rpcrdma_xprt_disconnect() drains the QP
+    3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain
+    4. No CQE arrives, so wait_for_completion() blocks indefinitely
 
-Allow high-priority non-blocking allocations to use existing
-MIGRATE_HIGHATOMIC reserves on the buddy fastpath without growing them.
-First tighten the criteria for reserving pageblocks so that growth may
-only occur in the slowpath.  Then allow fastpath usage by enabling
-ALLOC_HIGHATOMIC when the GFP mask describes a non-blocking high-priority
-allocation.  This logic has been factored out from gfp_to_alloc_flags() to
-a new function gfp_to_alloc_flags_nonblocking().
+The hung task appears in the rpciod workqueue:
 
-A UDP receive workload was run with free MIGRATE_HIGHATOMIC pageblocks
-available in the target zone.  Before this patch, the workload did not
-consume these blocks.  With this patch, eligible order-1 allocations
-reaching the buddy path consumed existing MIGRATE_HIGHATOMIC pageblocks,
-with no highatomic misses observed.  The workload did not grow highatomic
-reserves and NAPI page-frag allocations remained healthy with no failures
-or order-0 fallbacks.
+Workqueue: rpciod rpc_async_schedule [sunrpc]
+    wait_for_completion()
+    frwr_unmap_sync()
+    xprt_rdma_free()
+    xprt_release()
 
-Link: https://lore.kernel.org/20260623004600.113347-1-jp.kobryn@linux.dev
-Signed-off-by: JP Kobryn <jp.kobryn@linux.dev>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Acked-by: Johannes Weiner <hannes@cmpxchg.org>
-Reviewed-by: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Brendan Jackman <jackmanb@google.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Frank van der Linden <fvdl@google.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Serialize synchronous MR invalidation against QP teardown with
+rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds
+and submits the LOCAL_INV chain. Disconnect holds the write side across
+QP drain and resource teardown. Drop the read side before waiting so
+disconnect can drain the submitted Work Requests and deliver their CQEs.
+
+Disconnect can reset a request while frwr_unmap_sync() waits for the
+read side. Recheck rl_registered after acquiring the rwsem and return
+without posting if the request has already been reset.
+
+Move the synchronous invalidation completion from the final MR to the
+request, whose lifetime covers xprt_rdma_free(). This allows disconnect
+to destroy MRs after draining the QP while frwr_unmap_sync() is still
+waiting. On a post failure, call rpcrdma_force_disconnect() before
+dropping the read side so the endpoint is not dereferenced after
+disconnect can run.
+
+frwr_unmap_async() runs inline from Receive completion processing.
+rpcrdma_xprt_drain() drains the Receive Queue before the Send Queue, so
+asynchronous LOCAL_INV Work Requests are submitted before Send Queue
+drain. frwr_unmap_sync(), however, runs from xprt_rdma_free() after the
+transport send lock has been released, so it is not ordered against
+disconnect.
+
+Tested on v7.4-rc1 under pNFS load with repeated data server restarts
+to provoke rapid QP disconnect/reconnect cycling. Without the fix, a
+hung task in frwr_unmap_sync() reproduced twice in six attempts. With
+the fix, no hang occurred across 200 cycles.
+
+Also observed on v6.8 and v6.18.34.
+
+Fixes: e28ce90083f0 ("xprtrdma: kmalloc rpcrdma_ep separate from rpcrdma_xprt")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:opus-4-7
+Reviewed-by: Chuck Lever <cel@kernel.org>
+Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 44 ++++++++++++++++++++++++++++++--------------
- 1 file changed, 30 insertions(+), 14 deletions(-)
+ net/sunrpc/xprtrdma/frwr_ops.c  | 89 ++++++++++++++++++++-------------
+ net/sunrpc/xprtrdma/transport.c |  2 +
+ net/sunrpc/xprtrdma/verbs.c     | 16 ++++--
+ net/sunrpc/xprtrdma/xprt_rdma.h | 10 +++-
+ 4 files changed, 78 insertions(+), 39 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 6b4a1dd7253e8..7c10d42e31d8f 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -3259,10 +3259,11 @@ struct page *rmqueue_buddy(struct zone *preferred_zone, struct zone *zone,
- 	} while (check_new_pages(page, order));
+diff --git a/net/sunrpc/xprtrdma/frwr_ops.c b/net/sunrpc/xprtrdma/frwr_ops.c
+index a82eefe5e6b58..90107c4e8317a 100644
+--- a/net/sunrpc/xprtrdma/frwr_ops.c
++++ b/net/sunrpc/xprtrdma/frwr_ops.c
+@@ -27,13 +27,17 @@
  
- 	/*
--	 * If this is a high-order atomic allocation then check
--	 * if the pageblock should be reserved for the future
-+	 * Slowpath (precarious) high-atomic allocations may reserve
-+	 * a pageblock for future use.
- 	 */
--	if (unlikely(alloc_flags & ALLOC_HIGHATOMIC))
-+	if (unlikely((alloc_flags & ALLOC_HIGHATOMIC) &&
-+			((alloc_flags & ALLOC_WMARK_MASK) == ALLOC_WMARK_MIN)))
- 		reserve_highatomic_pageblock(page, order, zone);
+ /* Transport recovery
+  *
+- * frwr_map and frwr_unmap_* cannot run at the same time the transport
+- * connect worker is running. The connect worker holds the transport
+- * send lock, just as ->send_request does. This prevents frwr_map and
+- * the connect worker from running concurrently. When a connection is
+- * closed, the Receive completion queue is drained before the allowing
+- * the connect worker to get control. This prevents frwr_unmap and the
+- * connect worker from running concurrently.
++ * frwr_map() is serialized with the connect worker by the transport
++ * send lock.
++ *
++ * frwr_unmap_async() runs from Receive completion processing.
++ * rpcrdma_xprt_drain() drains the Receive Queue before the Send Queue,
++ * so asynchronous LOCAL_INV Work Requests are submitted before Send
++ * Queue drain.
++ *
++ * frwr_unmap_sync() runs after the transport send lock is released.
++ * rx_unmap_rwsem orders its LOCAL_INV submission before disconnect
++ * drains the QP.
+  *
+  * When the underlying transport disconnects, MRs that are in flight
+  * are flushed and are likely unusable. Thus all MRs are destroyed.
+@@ -139,7 +143,6 @@ int frwr_mr_init(struct rpcrdma_xprt *r_xprt, struct rpcrdma_mr *mr)
+ 	mr->mr_ibmr = frmr;
+ 	mr->mr_device = NULL;
+ 	INIT_LIST_HEAD(&mr->mr_list);
+-	init_completion(&mr->mr_linv_done);
+ 	frwr_cid_init(ep, mr);
  
- 	__count_zid_vm_events(PGALLOC, page_zonenum(page), 1 << order);
-@@ -4544,6 +4545,29 @@ static void wake_all_kswapds(unsigned int order, gfp_t gfp_mask,
- 	}
+ 	sg_init_table(sg, depth);
+@@ -468,40 +471,60 @@ static void frwr_wc_localinv(struct ib_cq *cq, struct ib_wc *wc)
+  * @cq: completion queue
+  * @wc: WCE for a completed LocalInv WR
+  *
+- * Awaken anyone waiting for an MR to finish being fenced.
++ * Wake frwr_unmap_sync() after the final LOCAL_INV completion.
+  */
+ static void frwr_wc_localinv_wake(struct ib_cq *cq, struct ib_wc *wc)
+ {
+ 	struct ib_cqe *cqe = wc->wr_cqe;
+ 	struct rpcrdma_mr *mr = container_of(cqe, struct rpcrdma_mr, mr_cqe);
++	struct rpcrdma_req *req = mr->mr_req;
+ 
+ 	/* WARNING: Only wr_cqe and status are reliable at this point */
+ 	trace_xprtrdma_wc_li_wake(wc, &mr->mr_cid);
+ 	frwr_mr_done(wc, mr);
+-	complete(&mr->mr_linv_done);
++	complete(&req->rl_linv_done);
+ 
+ 	rpcrdma_flush_disconnect(cq->cq_context, wc);
  }
  
-+static inline unsigned int
-+gfp_to_alloc_flags_nonblocking(gfp_t gfp_mask, unsigned int order)
-+{
-+	unsigned int alloc_flags = 0;
-+
-+	if (gfp_mask & __GFP_DIRECT_RECLAIM)
-+		return 0;
+ /**
+- * frwr_unmap_sync - invalidate memory regions that were registered for @req
++ * frwr_unmap_sync - synchronously invalidate MRs registered for @req
+  * @r_xprt: controlling transport instance
+- * @req: rpcrdma_req with a non-empty list of MRs to process
++ * @req: request whose registered MRs are to be invalidated
+  *
+- * Sleeps until it is safe for the host CPU to access the previously mapped
+- * memory regions. This guarantees that registered MRs are properly fenced
+- * from the server before the RPC consumer accesses the data in them. It
+- * also ensures proper Send flow control: waking the next RPC waits until
+- * this RPC has relinquished all its Send Queue entries.
++ * If @req still owns registered MRs after synchronizing with transport
++ * disconnect, post a chain of LOCAL_INV Work Requests and wait for the
++ * final completion. On successful completion, this fences the mapped
++ * regions from remote access and preserves Send Queue flow control.
++ *
++ * A concurrent disconnect can reset @req while this function waits for
++ * the read side. In that case the MRs have already been released and no
++ * LOCAL_INV Work Requests are posted.
++ *
++ * Context: Process context. Takes and releases
++ *	    @r_xprt->rx_unmap_rwsem for read. May sleep.
+  */
+ void frwr_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
+ {
+ 	struct ib_send_wr *first, **prev, *last;
+-	struct rpcrdma_ep *ep = r_xprt->rx_ep;
+ 	const struct ib_send_wr *bad_wr;
++	struct rpcrdma_ep *ep;
+ 	struct rpcrdma_mr *mr;
+ 	int rc;
+ 
++	/* serialize against rpcrdma_xprt_disconnect() */
++	down_read(&r_xprt->rx_unmap_rwsem);
 +
 +	/*
-+	 * Not worth trying to allocate harder for __GFP_NOMEMALLOC even
-+	 * if it can't schedule.
++	 * Disconnect can reset this request while we wait for the read side.
++	 * Recheck rl_registered in case rx_ep now refers to a new connection.
 +	 */
-+	if (gfp_mask & __GFP_NOMEMALLOC)
-+		return 0;
++	ep = r_xprt->rx_ep;
++	if (!ep || list_empty(&req->rl_registered)) {
++		up_read(&r_xprt->rx_unmap_rwsem);
++		return;
++	}
 +
-+	alloc_flags |= ALLOC_NON_BLOCK;
-+
-+	if (order > 0 && (gfp_mask & __GFP_HIGH))
-+		alloc_flags |= ALLOC_HIGHATOMIC;
-+
-+	return alloc_flags;
-+}
-+
- static inline unsigned int
- gfp_to_alloc_flags(gfp_t gfp_mask, unsigned int order)
- {
-@@ -4566,18 +4590,9 @@ gfp_to_alloc_flags(gfp_t gfp_mask, unsigned int order)
- 	alloc_flags |= (__force int)
- 		(gfp_mask & (__GFP_HIGH | __GFP_KSWAPD_RECLAIM));
+ 	/* ORDER: Invalidate all of the MRs first
+ 	 *
+ 	 * Chain the LOCAL_INV Work Requests and post them with
+@@ -528,37 +551,35 @@ void frwr_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
+ 		prev = &last->next;
+ 	} while ((mr = rpcrdma_mr_pop(&req->rl_registered)));
  
--	if (!(gfp_mask & __GFP_DIRECT_RECLAIM)) {
--		/*
--		 * Not worth trying to allocate harder for __GFP_NOMEMALLOC even
--		 * if it can't schedule.
--		 */
--		if (!(gfp_mask & __GFP_NOMEMALLOC)) {
--			alloc_flags |= ALLOC_NON_BLOCK;
+-	mr = container_of(last, struct rpcrdma_mr, mr_invwr);
 -
--			if (order > 0 && (alloc_flags & ALLOC_MIN_RESERVE))
--				alloc_flags |= ALLOC_HIGHATOMIC;
--		}
-+	alloc_flags |= gfp_to_alloc_flags_nonblocking(gfp_mask, order);
- 
-+	if (!(gfp_mask & __GFP_DIRECT_RECLAIM)) {
- 		/*
- 		 * Ignore cpuset mems for non-blocking __GFP_HIGH (probably
- 		 * GFP_ATOMIC) rather than fail, see the comment for
-@@ -5370,6 +5385,7 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
- 	 * memory until all local zones are considered.
+ 	/* Strong send queue ordering guarantees that when the
+ 	 * last WR in the chain completes, all WRs in the chain
+ 	 * are complete.
  	 */
- 	alloc_flags |= alloc_flags_nofragment(zonelist_zone(ac.preferred_zoneref), gfp);
-+	alloc_flags |= gfp_to_alloc_flags_nonblocking(gfp, order) & ALLOC_HIGHATOMIC;
+ 	last->wr_cqe->done = frwr_wc_localinv_wake;
+-	reinit_completion(&mr->mr_linv_done);
++	reinit_completion(&req->rl_linv_done);
  
- 	/* First allocation attempt */
- 	page = get_page_from_freelist(alloc_gfp, order, alloc_flags, &ac);
+-	/* Transport disconnect drains the receive CQ before it
+-	 * replaces the QP. The RPC reply handler won't call us
+-	 * unless re_id->qp is a valid pointer.
++	/*
++	 * The read side prevents disconnect from draining this QP until the
++	 * LOCAL_INV chain has been submitted.
+ 	 */
+ 	bad_wr = NULL;
+ 	rc = ib_post_send(ep->re_id->qp, first, &bad_wr);
++	if (rc) {
++		/* On error, the MRs get destroyed once the QP has drained. */
++		trace_xprtrdma_post_linv_err(req, rc);
++
++		/* Force a connection loss to ensure complete recovery.
++		 */
++		rpcrdma_force_disconnect(ep);
++	}
++	up_read(&r_xprt->rx_unmap_rwsem);
+ 
+ 	/* The final LOCAL_INV WR in the chain is supposed to
+ 	 * do the wake. If it was never posted, the wake will
+ 	 * not happen, so don't wait in that case.
+ 	 */
+ 	if (bad_wr != first)
+-		wait_for_completion(&mr->mr_linv_done);
+-	if (!rc)
+-		return;
+-
+-	/* On error, the MRs get destroyed once the QP has drained. */
+-	trace_xprtrdma_post_linv_err(req, rc);
+-
+-	/* Force a connection loss to ensure complete recovery.
+-	 */
+-	rpcrdma_force_disconnect(ep);
++		wait_for_completion(&req->rl_linv_done);
+ }
+ 
+ /**
+diff --git a/net/sunrpc/xprtrdma/transport.c b/net/sunrpc/xprtrdma/transport.c
+index 5ff8e5126a6c2..308fd79e09df3 100644
+--- a/net/sunrpc/xprtrdma/transport.c
++++ b/net/sunrpc/xprtrdma/transport.c
+@@ -364,6 +364,8 @@ xprt_setup_rdma(struct xprt_create *args)
+ 	INIT_DELAYED_WORK(&new_xprt->rx_connect_worker,
+ 			  xprt_rdma_connect_worker);
+ 
++	init_rwsem(&new_xprt->rx_unmap_rwsem);
++
+ 	xprt->max_payload = RPCRDMA_MAX_DATA_SEGS << PAGE_SHIFT;
+ 
+ 	return xprt;
+diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
+index 111c415f1aeda..3c44c2c28c4f3 100644
+--- a/net/sunrpc/xprtrdma/verbs.c
++++ b/net/sunrpc/xprtrdma/verbs.c
+@@ -572,20 +572,24 @@ int rpcrdma_xprt_connect(struct rpcrdma_xprt *r_xprt)
+  * rpcrdma_xprt_disconnect - Disconnect underlying transport
+  * @r_xprt: controlling transport instance
+  *
+- * Caller serializes. Either the transport send lock is held,
+- * or we're being called to destroy the transport.
++ * Context: Caller serializes. Either the transport send lock is held,
++ *	    or the transport is being destroyed. Takes and releases
++ *	    @r_xprt->rx_unmap_rwsem for write. May sleep.
+  *
+  * On return, @r_xprt is completely divested of all hardware
+  * resources and prepared for the next ->connect operation.
+  */
+ void rpcrdma_xprt_disconnect(struct rpcrdma_xprt *r_xprt)
+ {
+-	struct rpcrdma_ep *ep = r_xprt->rx_ep;
++	struct rpcrdma_ep *ep;
+ 	struct rdma_cm_id *id;
+ 	int rc;
+ 
++	down_write(&r_xprt->rx_unmap_rwsem);
++
++	ep = r_xprt->rx_ep;
+ 	if (!ep)
+-		return;
++		goto out_unlock;
+ 
+ 	/* Prevent teardown-generated events from requesting another close. */
+ 	atomic_xchg(&ep->re_force_disconnect, 1);
+@@ -604,6 +608,9 @@ void rpcrdma_xprt_disconnect(struct rpcrdma_xprt *r_xprt)
+ 		rdma_destroy_id(id);
+ 
+ 	r_xprt->rx_ep = NULL;
++
++out_unlock:
++	up_write(&r_xprt->rx_unmap_rwsem);
+ }
+ 
+ /* Fixed-size circular FIFO queue. This implementation is wait-free and
+@@ -912,6 +919,7 @@ struct rpcrdma_req *rpcrdma_req_create(struct rpcrdma_xprt *r_xprt,
+ 
+ 	INIT_LIST_HEAD(&req->rl_free_mrs);
+ 	INIT_LIST_HEAD(&req->rl_registered);
++	init_completion(&req->rl_linv_done);
+ 	spin_lock(&buffer->rb_lock);
+ 	list_add(&req->rl_all, &buffer->rb_allreqs);
+ 	spin_unlock(&buffer->rb_lock);
+diff --git a/net/sunrpc/xprtrdma/xprt_rdma.h b/net/sunrpc/xprtrdma/xprt_rdma.h
+index ae14f6a526e6e..d8e02a06771f4 100644
+--- a/net/sunrpc/xprtrdma/xprt_rdma.h
++++ b/net/sunrpc/xprtrdma/xprt_rdma.h
+@@ -46,6 +46,7 @@
+ #include <linux/spinlock.h> 		/* spinlock_t, etc */
+ #include <linux/atomic.h>		/* atomic_t, etc */
+ #include <linux/kref.h>			/* struct kref */
++#include <linux/rwsem.h>		/* struct rw_semaphore */
+ #include <linux/workqueue.h>		/* struct work_struct */
+ #include <linux/llist.h>
+ 
+@@ -248,7 +249,6 @@ struct rpcrdma_mr {
+ 	int			mr_nents;
+ 	enum dma_data_direction	mr_dir;
+ 	struct ib_cqe		mr_cqe;
+-	struct completion	mr_linv_done;
+ 	union {
+ 		struct ib_reg_wr	mr_regwr;
+ 		struct ib_send_wr	mr_invwr;
+@@ -331,6 +331,7 @@ struct rpcrdma_req {
+ 	struct list_head	rl_free_mrs;
+ 	struct list_head	rl_registered;
+ 	struct rpcrdma_mr_seg	rl_segments[RPCRDMA_MAX_SEGS];
++	struct completion	rl_linv_done;
+ };
+ 
+ static inline struct rpcrdma_req *
+@@ -432,6 +433,13 @@ struct rpcrdma_xprt {
+ 	struct delayed_work	rx_connect_worker;
+ 	struct rpc_timeout	rx_timeout;
+ 	struct rpcrdma_stats	rx_stats;
++
++	/*
++	 * Orders frwr_unmap_sync()'s LOCAL_INV submission ahead of the
++	 * QP drain. Disconnect holds the write side across the drain
++	 * and resource teardown.
++	 */
++	struct rw_semaphore	rx_unmap_rwsem;
+ };
+ 
+ #define rpcx_to_rdmax(x) container_of(x, struct rpcrdma_xprt, rx_xprt)
 -- 
 2.53.0
 
