@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382885;
-	b=DL/0SQP3PSADnvzHyB736FxMB8H16AD+lVJJbfSxmb1cuX/QwDDH5NPlDlIyR4PZnxIC
-	 YOxtMfERLrlM6hg+2nOjA0n2CgonN5qMefj+jjda/U1xiq4udxw6pXy8vYKSbWADs+Ndd
-	 Yz9Fxv5xmTAfma1luveRYDlZSnqSzVnk8+bcKOCJakDwOTo+kZT1WykLa3tga/hD2LHF8
-	 xjcrhLRpb/oqLV7JSt9mXLOaX4h0ygvoqI61Bd50ysVFTTj7QmRukNfAGVt/tQEpgQtp4
-	 i8VNOjE/5NFaA7Go5Isg+LewDku0+L2sdv5S70AOc9yWfphLP72C4+Nu/keRKtT9EYw==
+	t=1796382887;
+	b=1+UXuNAdKsOlwFfcisAQLEje/L3EynmCysC7pHRCqxt+pWwEmsnP1BY8PGIcKvbZEwfs
+	 YZtFyPcaXZ16/0j0oj7XswSh3OgqMHWlel2bEstJXk+ueXSNxYDimBDqgL7hE4+AUGpdz
+	 2NJPu+hSy3YlbsBCa+WXfajwoWg07g9vELEMSHX8gVy8769y68pXHU3fWTbNzsX2MEnFt
+	 ZXc7b6w89v6qbOUfmqb1XUf4b0nfgdnIovNUXi4o4+cvuA3hYB2IPv8Rs6MH2UgxNCMaa
+	 OMo4tsdDzqnFGUXMAc2Ng4Y+tzURz3kx6Nq/AzubGi14WI9vr6JawJ6XdkOR1+vxpdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=W4jYfhHEqntcx4niNJBrE8fKzX1qniO/PNLWifUSgLc=;
-	b=X1bPQDH9JfNWb06cxkgJpDfVw+uhEbbgl6bl9kdFVSVrJx9p4GJvFh4DUUvxcaNynWbr
-	 XhyaoWFPS5fv787mUpOug6XMJQJ3EOUxrWhNotLPVcvi5UnQXn+s3EKtE3EZFEYCGHjlv
-	 gXc4MU+hNQZbjOV+tRTN1k86jfPo8w8CQOU5WQ/kzstsgLbScNYMp67CGjpeHRmpzf4KG
-	 ml7MxfcJvX44lKWafNNG7UbpagIcxJo5TfEboVsa4//c1LFOHXu1WWEVc0BqeVF4AEBjX
-	 pgOhW2M/jv3xLXIF3BxaDtnLOGRTJ+uciWjsPMqLCbTLYG36yDyNOkUO7b113ixOFIQ==
+	bh=gBJJc7iGI5V/y0eMhqgTJwDNRyFlV/yCHWe++1/l1kI=;
+	b=suG6B3SeF+e6ADJA9uYWEG1YzgZyENj/oZ3K5BkOVTSeR71I+C0PxX5I19EM01dcQYsA
+	 pQn2dedskh6ZEXt44DmIDWhtmEFk9o22+xJrHFxtT80WztX+pOgDgQEaktse219rTrjfx
+	 M34gukqNcCArQTsT4WgOmSKIrR0TmEkzhEkkaBBm9qIelEGP0cUImMIyI91SI/rd+4Fwe
+	 1vUNdW+zOef1/kIF4xjWfK+usssPcEuABKkZ0jAlu7LFS2UPM47NlmwMUFD2Kz84mzXOr
+	 TFZfnDxTjhwVPQWQZbs9hu49ipvIEzD2vzELuDQVBGceg1UdlEFFUsjbWW+blVI6cmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WhMiwzsj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tRAaM2IM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8796E606A334;
-	Fri,  4 Dec 2026 11:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7A3606A330;
+	Fri,  4 Dec 2026 11:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WhMiwzsj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B71101F00A0A;
-	Fri,  4 Dec 2026 11:14:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tRAaM2IM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E0A1F00936;
+	Fri,  4 Dec 2026 11:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382885;
-	bh=W4jYfhHEqntcx4niNJBrE8fKzX1qniO/PNLWifUSgLc=;
+	s=korg; t=1796382887;
+	bh=gBJJc7iGI5V/y0eMhqgTJwDNRyFlV/yCHWe++1/l1kI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WhMiwzsjDb+kHGpDEccgfD5uxI/Ff4Zy+WDNTkO+5C2Dtl0bSDDBLVk7j2JvNe4UT
-	 B/gyS5ib5PMfqG16lXKGI7n+h7xhaC5HFlGy0l9rRHyE77J2xVpqxB5EE5xsxOx224
-	 fQaz7hpVxj/8ewSfbDg6zZF1sJ+UYTYUnohR5xqM=
+	b=tRAaM2IMMaVW5lJdpe9UC/GV6IpEhO7Q+EKPGTJ0Jn+Y1zoPUmOHrrAhyS6Cgtbyi
+	 ZyEkZBP/4UGZssMHEGx85WkpCUs93WeR5Q+DG5UvysU7POPU7JOvX/v9CfAFeX8/19
+	 6In1I2/f135Og/cSadZ4ovkSoGAKIHU90WT01v1A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 637/703] xfrm: interface: drop non-IP packets before pskb_inet_may_pull()
-Date: Fri,  4 Dec 2026 19:08:56 +0900
-Message-ID: <20261204100644.730864415@linuxfoundation.org>
+	Carlos Bilbao <carlos.bilbao@kernel.org>,
+	Dmitry Bogdanov <d.bogdanov@yadro.com>,
+	"Martin K. Petersen" <martin.petersen@oracle.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 638/703] scsi: target: iscsi: reject invalid size Extended CDB AHS
+Date: Fri,  4 Dec 2026 19:08:57 +0900
+Message-ID: <20261204100644.757862085@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,71 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shuai Liu <847807867@qq.com>
+From: Carlos Bilbao <carlos.bilbao@kernel.org>
 
-commit e509726660dd06ce107437aecf7c106c9d3fc1e7 upstream.
+[ Upstream commit 2f3835771dff512750205aa5f5f61aec0f2b8cb7 ]
 
-AF_XDP sockets bound to an xfrm interface submit skbs with
-skb->protocol unset (0) and skb->network_header still 0 from the
-__alloc_skb() zero-initialization; skb_reserve() only moves data
-NET_SKB_PAD bytes into the headroom.
+If ecdb_ahdr->ahslength is zero, two bugs follow:
 
-Since commit 86de3a1118a16 ("xfrm: interface: validate the IP header
-on xmit"), xfrmi_xmit() calls pskb_inet_may_pull() unconditionally.
-For such a skb, pskb_inet_may_pull_reason() selects nhlen = 0 for the
-unknown protocol and pskb_may_pull_reason() receives
-len = skb_network_offset(skb) = network_header - data = -64, which as
-unsigned int exceeds INT_MAX and trips the
-DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason():
+  kmalloc(be16_to_cpu(ecdb_ahdr->ahslength) + 15, ...)
 
-  WARNING: ./include/linux/skbuff.h:2856 at pskb_may_pull_reason [inline]
-  WARNING: ./include/linux/skbuff.h:3286 at pskb_network_may_pull_reason [inline]
-  WARNING: ./include/net/ip_tunnels.h:483 at pskb_inet_may_pull_reason [inline]
-  WARNING: ./include/net/ip_tunnels.h:488 at pskb_inet_may_pull [inline]
-  WARNING: ./include/net/ip_tunnels.h:488 at xfrmi_xmit+0x1844/0x1eb0
-    net/xfrm/xfrm_interface_core.c:534
-  RIP: 0010:pskb_may_pull_reason include/linux/skbuff.h:2856 [inline]
-  Call Trace:
-   __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:5164
-   __xsk_generic_xmit net/xdp/xsk.c:1288 [inline]
-   xsk_generic_xmit+0x27d8/0x47a0 net/xdp/xsk.c:1344
-   xsk_poll+0x326/0x670 net/xdp/xsk.c:1472
+allocates 15 bytes, but the immediately following memcpy writes
+ISCSI_CDB_SIZE (16) bytes into it, a one-byte heap overflow. Also:
 
-The packet is dropped by the pull returning PKT_TOO_SMALL and hitting
-the default case afterwards anyway, so the only visible effect is the
-warning; reject unknown protocols before the pull to restore the
-pre-86de3a1118a16 behavior of dropping them silently via the switch
-default.
+  memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb,
+           be16_to_cpu(ecdb_ahdr->ahslength) - 1);
 
-Reported-by: syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=d29af9ef5c96a3f5e96c
-Fixes: 86de3a1118a16 ("xfrm: interface: validate the IP header on xmit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shuai Liu <847807867@qq.com>
-Acked-by: Steffen Klassert <steffen.klassert@secunet.com>
-Link: https://patch.msgid.link/tencent_46F20906773869221623F9FA26275C133107@qq.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+(u16)0 - 1 promotes to (int)-1 which converts to SIZE_MAX as size_t,
+causing a massive out-of-bounds write.
+
+Reject ahslength == 0 with ISCSI_REASON_PROTOCOL_ERROR before the kmalloc.
+Also reject ahslength values that exceed the actual AHS buffer advertised.
+
+Fixes: 8f1f7d297bce ("scsi: target: iscsi: Add support for extended CDB AHS")
+Signed-off-by: Carlos Bilbao <carlos.bilbao@kernel.org>
+Reviewed-by: Dmitry Bogdanov <d.bogdanov@yadro.com>
+Link: https://patch.msgid.link/20260415040728.187680-1-carlos.bilbao@kernel.org
+Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_interface_core.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/target/iscsi/iscsi_target.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
---- a/net/xfrm/xfrm_interface_core.c
-+++ b/net/xfrm/xfrm_interface_core.c
-@@ -531,6 +531,14 @@ static netdev_tx_t xfrmi_xmit(struct sk_
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index ce90f3d6194c2..5f8efbef3b765 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -995,6 +995,7 @@ int iscsit_setup_scsi_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 	int data_direction, payload_length;
+ 	struct iscsi_ecdb_ahdr *ecdb_ahdr;
+ 	struct iscsi_scsi_req *hdr;
++	u16 ahslength, cdb_length;
+ 	int iscsi_task_attr;
+ 	unsigned char *cdb;
+ 	int sam_task_attr;
+@@ -1108,14 +1109,27 @@ int iscsit_setup_scsi_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 				ISCSI_REASON_CMD_NOT_SUPPORTED, buf);
+ 		}
  
- 	memset(&fl, 0, sizeof(fl));
- 
-+	switch (skb->protocol) {
-+	case htons(ETH_P_IPV6):
-+	case htons(ETH_P_IP):
-+		break;
-+	default:
-+		goto tx_err;
-+	}
+-		cdb = kmalloc(be16_to_cpu(ecdb_ahdr->ahslength) + 15,
+-			      GFP_KERNEL);
++		ahslength = be16_to_cpu(ecdb_ahdr->ahslength);
++		if (!ahslength) {
++			pr_err("Extended CDB AHS with zero length, protocol error.\n");
++			return iscsit_add_reject_cmd(cmd,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
++		}
++		if (ahslength > (hdr->hlength * 4) - 3) {
++			pr_err("Extended CDB AHS length %u exceeds available PDU buffer.\n",
++			       ahslength);
++			return iscsit_add_reject_cmd(cmd,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
++		}
 +
- 	if (!pskb_inet_may_pull(skb))
- 		goto tx_err;
++		cdb_length = ahslength - 1 + ISCSI_CDB_SIZE;
++
++		cdb = kmalloc(cdb_length, GFP_KERNEL);
+ 		if (cdb == NULL)
+ 			return iscsit_add_reject_cmd(cmd,
+ 				ISCSI_REASON_BOOKMARK_NO_RESOURCES, buf);
+ 		memcpy(cdb, hdr->cdb, ISCSI_CDB_SIZE);
+-		memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb,
+-		       be16_to_cpu(ecdb_ahdr->ahslength) - 1);
++		memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb, cdb_length - ISCSI_CDB_SIZE);
+ 	}
  
+ 	data_direction = (hdr->flags & ISCSI_FLAG_CMD_WRITE) ? DMA_TO_DEVICE :
+-- 
+2.53.0
+
 
 
