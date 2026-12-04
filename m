@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389518;
-	b=pdSqeZCtnMJlfEGVeiqld1+O99pqWc/9sAaUA6CcVIb2NEY/k2L/aO1Mg7+1zWW9DynN
-	 5gKJvthXW7Wutgmj5mTY4LhFIzG0kfbPQcXjO5XODdLHCwjQeNGJDDnN4lMQc6g3B87GS
-	 BiLBir02AHoGLkGFKLFV5nIwwpFtWIapSX63A2+pP4Qv3liBBTLonzv0nymoT1ghYRe1k
-	 Hom5ZNG/V9QLk8jencOXOLE485HkqfvdmpvKgx/YMrHcqsD92Dg+0hEoRX9uRGZPP+t2G
-	 d5GHsNT9iSnoeo6o8Zo1mz3rF/ye7leIbmIO/83qyfFeimOX68IaIOlz3d3KOwYR49g==
+	t=1796389521;
+	b=Q/mqoBkV0o/ttEHb8hIFMZ3TsfSRwCzuROTQp/J2V/hW2B/ocBOod+ZSC5TraZxY079n
+	 y5T31XbfniI3BtkbF+er39oU5skTzpC9T3zqBFiPCuFqmI4fAg4UJW4NZ2i7B/Z9Prq8H
+	 u0hYF0YXtVEtULfRYrg+DyDdPComB08KUZOjI7//vYCKMjaUn8Xw54yP/7Eon6w6OXLVM
+	 EyOAa73pY5SXBjwjDQCRcqCsd1dQIS4I+7Bm1zR2lbJ/sMZ/RSlX87W7jOKW2x7QNdLC9
+	 R1BdMZTEyWlfoKw8+5JOPwyDftgiMEBRPisc25KAF6c1a/HkmAQRiHpHYmLbUNOxGvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YkAlsqCiLUPySUdcjvYI+bc4sVXMMvugARsR+nxee5A=;
-	b=RKiXFPtYUWSG1hHO5zIGFBAllP9LAetgHqbAq2YKSUzlGxp26OSuJJShnovagNQEKgZf
-	 nq5Pm0zfYrs3Qdt85z2W3Tn1GMmbJVZqfF2oX8DJXxRFB0IL5UkEcBGfBcZLlA1k3Oo/U
-	 zwIY4EpnJsnwlVNLTkZfk2+nqLxM3A25+25X772Fb9byJGrl/tw2g8jmlg6uTOeNHQGNV
-	 g9JZ9WfMAr3X83T3UGz6oY/LLkqISby+ItNul2jQhkElGk99IKWuZxfcGD1Dvq94/rHB1
-	 16CjxkhtGcQdRszWsUaAmOjdUa6J/afhT/1jwPt5AaxbVp1nbaEkJsVRGpRNRZU5irA==
+	bh=ncvl4BGegAO4C5+EmpCQ/mllkyLZQzkrZ4MfSCj02TI=;
+	b=ny6WmMa+S4sVKVuMcxZxsVio645zECUUDQM224C3nDtjC9zsJBXpGvNUGlYBM5SZ/g+7
+	 YBR0YJA9Lza2oTR7PX01HmBtSDpJ2rHuRopo0lv9Tx96zKKeQARmuPaycYAj/b+qmDXIg
+	 hNjQk4WZIKWF1mYI38tKKg0cXmnoU43zfrwCZkmt4ooLkSPfLxWYWEN3mzDLfDSPL/Cqc
+	 oEXMkAB/lKNxpYeQmRXbZpjLy9Zp0JiGJoZ/ZHq3JtXdDOtwP0dUuwwTCsRh/gZPv+Kmy
+	 MkDq5Ej6rxnmmht0CIt/Jlhxo6UrPk8jH0uYmnGOHEBa43yHDqA+UZFR0Pl0D+Ene1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="THzhvKL/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b80E7bDK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1BA606A322;
-	Fri,  4 Dec 2026 13:05:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C83606A322;
+	Fri,  4 Dec 2026 13:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=THzhvKL/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58A371F0092C;
-	Fri,  4 Dec 2026 13:05:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b80E7bDK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A206A1F000C2;
+	Fri,  4 Dec 2026 13:05:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389518;
-	bh=YkAlsqCiLUPySUdcjvYI+bc4sVXMMvugARsR+nxee5A=;
+	s=korg; t=1796389521;
+	bh=ncvl4BGegAO4C5+EmpCQ/mllkyLZQzkrZ4MfSCj02TI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=THzhvKL/gOhlYa/w8YVxaQTP+cdmRDWNbsabeVUeGQbiKnkfx7fyAZRcqBdckRAFy
-	 H685glSYeVBaLJtnGL52cEFy72kBKAMubz8jsJbJaYmFZarpeTbJ5kbHtjsFpBMQ5B
-	 HpSRmhltmxAvMRzlNg04pjpAcQKLUfZtMrBaGFhI=
+	b=b80E7bDK8a2qkfujPICTTYzL7EK77YMYoHxq7RZucuoVWKPabFFbGjkifiWKzz8xT
+	 VJJPYCcquQQxlpAtAQFP1WNnef2sREmf3P/+aTtgKb5sqDDZPkpRX6hJojJPsLMnlN
+	 N7sHtcCHtnC7dJHs7vQzEykAfoOAxPkUs5XHqlts=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+4a4f9998e2b4b490@bugs.sh,
-	Boyan Liu <yymhvert@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.1 0982/1059] scsi: sd_zbc: Cap zone report count by buffer size
-Date: Fri,  4 Dec 2026 19:08:33 +0900
-Message-ID: <20261204100709.439931450@linuxfoundation.org>
+	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Leon Romanovsky <leon@kernel.org>
+Subject: [PATCH 6.1 0973/1059] RDMA/srpt: reject zero-length buffer descriptors
+Date: Fri,  4 Dec 2026 19:08:24 +0900
+Message-ID: <20261204100709.215428048@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,87 +68,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Boyan Liu <yymhvert@gmail.com>
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-commit 612293fb469c81408829e6325bae25725968986f upstream.
+commit 252fc17ff4fbc2c6ead5e2f9404c9d0c490f0965 upstream.
 
-sd_zbc_report_zones() limits descriptor parsing to the requested zone
-count and the device-reported ZONE LIST LENGTH, but not to the number of
-descriptors that fit in the allocated report buffer. A malicious or
-malfunctioning device can report an oversized length and cause
-out-of-bounds reads while the descriptors are parsed:
+srpt_alloc_rw_ctxs() takes each buffer descriptor length straight from the
+wire and hands it to target_alloc_sgl(), which has no length check of its
+own.
 
-    BUG: KASAN: slab-out-of-bounds in sd_zbc_report_zones (drivers/scsi/sd_zbc.c:256)
-    Read of size 8 at addr ffff88802c8d2610 by task kworker/u8:2/37
-    Call Trace:
-     sd_zbc_report_zones (drivers/scsi/sd_zbc.c:256)
-     blk_revalidate_disk_zones (block/blk-zoned.c:2354)
-     sd_zbc_revalidate_zones (drivers/scsi/sd_zbc.c:566)
-     sd_revalidate_disk (drivers/scsi/sd.c:3898)
-     sd_probe (drivers/scsi/sd.c:4101)
+For the single descriptor of a DIRECT request, and for the last descriptor
+of an INDIRECT table, chainable is false, so a zero length makes
+sgl_alloc_order() compute nalloc zero. kmalloc_objs() answers that with
+ZERO_SIZE_PTR, which is not NULL, so the allocation looks like it
+succeeded and sg_init_table(sgl, 0) runs. That reaches sg_init_marker(),
+which does sg_mark_end(&sgl[nents - 1]) with nents unsigned, so the index
+is 4294967295 rather than minus one and the read modify write of page_link
+lands far outside any allocation.
 
-Cap the descriptor count with min3() over the remaining requested zones,
-the device-reported count, and max_in_buf derived from buflen. This
-matches nvme_ns_report_zones() and preserves iteration over reports that
-require multiple commands. Use shared constants for the REPORT ZONES
-header and zone descriptor sizes.
+  Oops: general protection fault, probably for non-canonical address 0xdffffc03fffffffe: 0000 [#1] KASAN PTI
+  KASAN: probably user-memory-access in range [0x0000001ffffffff0-0x0000001ffffffff7]
+  CPU: 0 UID: 0 PID: 43 Comm: kunit_try_catch Tainted: G                 N   7.3.0-12378-g6fba331225f5-dirty #1 PREEMPT(lazy)
+  Tainted: [N]=TEST
+  RIP: 0010:sgl_alloc_order+0xb6/0x370
+  Code: ef 01 4c 89 e2 49 89 c4 31 f6 49 c1 e7 05 48 89 c7 e8 ae e0 cb ff 4d 01 e7 48 b8 00 00 00 00 00 fc ff df 4c 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 6b 02 00 00 49 bc 00 00 00 00 00 fc ff df 49 8b
+  RSP: 0000:ffff888002d4fa38 EFLAGS: 00010202
+  RAX: dffffc0000000000 RBX: 0000000000001000 RCX: 0000000000000000
+  RDX: 00000003fffffffe RSI: 0000000000000000 RDI: 0000000000000010
+  RBP: 0000000000000000 R08: ffff888002b158a0 R09: 0000000000000000
+  R10: 0000000000000010 R11: 0000000000000037 R12: 0000000000000010
+  R13: ffff888002d6803c R14: 0000000000000000 R15: 0000001ffffffff0
+  FS:  0000000000000000(0000) GS:0000000000000000(0000) knlGS:0000000000000000
+  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+  CR2: ffff88802f1c8000 CR3: 000000002e458000 CR4: 00000000000006f0
+  Call Trace:
+   <TASK>
+   target_alloc_sgl+0x2b/0x70
+   srpt_alloc_rw_ctxs+0x2ef/0x870
+   srpt_test_parse+0x114/0x580
+   ? __pfx_srpt_test_parse+0x10/0x10
+   ? srpt_test_ctx_init_direct+0x17d/0x280
+   srpt_direct_len0_test+0xa4/0x280
+   ? __pfx_srpt_direct_len0_test+0x10/0x10
+   ? __set_cpus_allowed_ptr+0x181/0x240
+   ? __pfx_read_tsc+0x10/0x10
+   ? ktime_get_ts64+0x192/0x250
+   kunit_try_run_case+0x1ca/0x4b0
+   ? __pfx_kunit_try_run_case+0x10/0x10
+   ? kthread_affine_node+0x24b/0x370
+   ? __pfx_kthread_affine_node+0x10/0x10
+   ? __pfx_kunit_try_run_case+0x10/0x10
+   ? __pfx_kunit_generic_run_threadfn_adapter+0x10/0x10
+   kunit_generic_run_threadfn_adapter+0x7b/0xe0
+   kthread+0x36e/0x500
+   ? __pfx_kthread+0x10/0x10
+   ret_from_fork+0x34d/0x620
+   ? __pfx_ret_from_fork+0x10/0x10
+   ? __switch_to+0x22/0xdd0
+   ? __pfx_kthread+0x10/0x10
+   ret_from_fork_asm+0x19/0x30
+   </TASK>
 
-[mkp: define constants]
+The KUnit harness that forces this is not part of this patch.
 
-Fixes: d41003513e61 ("block: rework zone reporting")
+A zero length descriptor elsewhere in a table is chainable, so one entry
+is allocated and that write does not happen, but the entry count comes
+back zero and the mapping in rdma_rw_ctx_init() then refuses it.
+
+The target core never hands the same allocator a zero length. Its own call
+in transport_generic_new_cmd() sits behind a cmd->data_length test.
+
+Reject a descriptor whose length is zero. The existing unwind label covers
+the first iteration, where its loop body does not run because nothing has
+been allocated yet.
+
+Fixes: b99f8e4d7bcd ("IB/srpt: convert to the generic RDMA READ/WRITE API")
 Cc: stable@vger.kernel.org
-Reported-by: co+4a4f9998e2b4b490@bugs.sh
-Signed-off-by: Boyan Liu <yymhvert@gmail.com>
-Link: https://patch.msgid.link/20261028061651.110435-1-yymhvert@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Link: https://patch.msgid.link/20261025013748.3755639-3-yhlee@isslab.korea.ac.kr
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/sd_zbc.c     |    9 +++++++--
- include/scsi/scsi_proto.h |    3 +++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ drivers/infiniband/ulp/srpt/ib_srpt.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/drivers/scsi/sd_zbc.c
-+++ b/drivers/scsi/sd_zbc.c
-@@ -256,7 +256,7 @@ int sd_zbc_report_zones(struct gendisk *
- {
- 	struct scsi_disk *sdkp = scsi_disk(disk);
- 	sector_t lba = sectors_to_logical(sdkp->device, sector);
--	unsigned int nr, i;
-+	unsigned int nr, i, max_in_buf;
- 	unsigned char *buf;
- 	u64 zone_length, start_lba;
- 	size_t offset, buflen = 0;
-@@ -275,13 +275,18 @@ int sd_zbc_report_zones(struct gendisk *
- 	if (!buf)
- 		return -ENOMEM;
+--- a/drivers/infiniband/ulp/srpt/ib_srpt.c
++++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
+@@ -980,6 +980,12 @@ static int srpt_alloc_rw_ctxs(struct srp
+ 		u32 size = be32_to_cpu(db->len);
+ 		u32 rkey = be32_to_cpu(db->key);
  
-+	max_in_buf = (buflen - ZBC_REPORT_ZONES_HEADER_SIZE) /
-+		ZBC_ZONE_DESCRIPTOR_SIZE;
++		if (size == 0) {
++			pr_err("received SRP_CMD buffer descriptor with zero length\n");
++			ret = -EINVAL;
++			goto unwind;
++		}
 +
- 	while (zone_idx < nr_zones && lba < sdkp->capacity) {
- 		ret = sd_zbc_do_report_zones(sdkp, buf, buflen, lba, true);
+ 		ret = target_alloc_sgl(&ctx->sg, &ctx->nents, size, false,
+ 				i < nbufs - 1);
  		if (ret)
- 			goto out;
- 
- 		offset = 0;
--		nr = min(nr_zones, get_unaligned_be32(&buf[0]) / 64);
-+		nr = min3(nr_zones - zone_idx,
-+			  get_unaligned_be32(&buf[0]) / ZBC_ZONE_DESCRIPTOR_SIZE,
-+			  max_in_buf);
- 		if (!nr)
- 			break;
- 
---- a/include/scsi/scsi_proto.h
-+++ b/include/scsi/scsi_proto.h
-@@ -302,6 +302,9 @@ enum zbc_zone_reporting_options {
- 
- #define ZBC_REPORT_ZONE_PARTIAL 0x80
- 
-+#define ZBC_REPORT_ZONES_HEADER_SIZE	64
-+#define ZBC_ZONE_DESCRIPTOR_SIZE	64
-+
- /* Zone types of REPORT ZONES zone descriptors */
- enum zbc_zone_type {
- 	ZBC_ZONE_TYPE_CONV		= 0x1,
 
 
