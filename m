@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388123;
-	b=gxGoSdLt6J4yyZ8JIExu/Exzw51bmG5krdsTQkIHl7I23KxPMhazFdEke4+xckjK7l+t
-	 TFGkgQTO3zJ0aEfI8Er84aXgqCujlftYhUX4hGcesOfcjpOtrZl7Nfeou57q887yABPje
-	 Rb9cfK0lEZ9EVUgS+ut5yq5Rtj8cJKwZu68tEksaj5M76t8tZV7dLjbO93wTtVlOfVltU
-	 utPdvdDLA7HvthJhnREwb2D1OEBuX5+8crHuDl9v6dWV+2tCUbDtcGF6zczW6r9rdtbD4
-	 qZ4iSoFMk9AGYOkdECSVBaIXtAMEBB72mDCdyfrMAcukJHELLAgNPsfa7dM+Io1I3AA==
+	t=1796388126;
+	b=a3wC3w/sjHeMc6hlL424uf9nPLziNIUG4ObYPGeZA7YULIfIqwz/fDs0GAyywqN1TphO
+	 OOz6yYSXlKt7nHJCOpjUzqEs83wQggwa/Iy9juA7woDkEXV43CkoIiBOkYW5DsXULPdPp
+	 /ZI0CDx2bBo2k6dzhvTvIcpebryJUxhymAX3YtNZHNdrRGHQTa2AbV/lpVGeqGtXBFIDc
+	 4mid5pDttZyqdyIpuXUq6okankx1OYdA5eGyRq4w4vAFw08l5jhrTaEincVeMDebt0Zz/
+	 J9WWvvuOgzD6bUDZ+CL+EUPWd3x28VyO2OyiTDz8U1E9xE0oBZt3gpUYsRxDoAy2/Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388126;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zol1GI/cw38/Fh2/3MTeV9SXYMgvcX6pMUK0Oq7XnZI=;
-	b=ptAFv8+Geu4t3IYfMy7HUJjtxXdtFgMngcJRpnhIy3jxpGqHPEK+4BgX3HuTkt/Ftv45
-	 LYDuVLPkhAIiA9POJv4z7xYaw9Gx9r4LQpRMNeV/mLTZEyCE4EflwGAiFvjhhg1fgVhsj
-	 a0E6tLt86k1Zr48Jiq7irk/wNrZbx9RLcmiu7q8miMqVY8PT8wbP0T5PrKceH/ikT+2L+
-	 F0uSqq97Fdi0FMLb1JqzD7o/w9QjX6EfmpXdORDR1SmIaCs/5R37a/YC72qoMuirjiV4v
-	 m+gRWgLF5zeunz0XtQsiX5x4etzt7IQbwudFP7BVs6JoUzSEMyQRRHWcw94U1Wa4tVw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yKvBuEOR6nl3S8L22AvvuasI40nDBy3RIySeP4+g4JQ=;
+	b=mljQflT9Tn6yquFgq5TBUymWibTI4Ciu8GFuTJ5A3o7DtmrG1d7fTzshLYYtRCVAinr+
+	 VoGnuzyX1q2UGyqwFg6ppdHSZhvubz/nUtaQHtzgiUZ1Z2VEauw2tyz+aeP9WMBygL35C
+	 PKQu1Vhc4LnvKxoGx7LjgGALt7+CU8m2mI5+bxWOcIuSXwzl2KyBM5Oucb295nw2btkHs
+	 pzicdeGBXNJixZUQm+OZsmvYJiPdyGKqJtLbg/iMhooP9iiC1MCqdllV1rNMMFG74firo
+	 F9H/W+WwETyqg5iXL3xk4x2EjTcMDV/t+syG433NIklzxaEIMB3dVKcDm1BSp0G/Ggg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SRnbnpNV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KcKXA6HM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2443E606A322;
-	Fri,  4 Dec 2026 12:42:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D95606A322;
+	Fri,  4 Dec 2026 12:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SRnbnpNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B355E1F000C2;
-	Fri,  4 Dec 2026 12:42:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KcKXA6HM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539351F00897;
+	Fri,  4 Dec 2026 12:42:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388123;
-	bh=Zol1GI/cw38/Fh2/3MTeV9SXYMgvcX6pMUK0Oq7XnZI=;
+	s=korg; t=1796388125;
+	bh=yKvBuEOR6nl3S8L22AvvuasI40nDBy3RIySeP4+g4JQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SRnbnpNVNfxaP5IrJzDXrlRYed9UvWz9+BBBCOqf1I02PB758ZTw8p2XfvfzIkuKJ
-	 BKBpMijm8A0VXsvxvVRStYjGlW65rWlBeI92r1LuFUDGXpRQA4PL4vfjVO4C3JpyPC
-	 ly3wKXbTXcBWDWXcLPnVV6X9WiVVimtOODKYQeR0=
+	b=KcKXA6HMO1XBGTvqJw9+ok8CCVfZBHY9VL0O1bZd0H2E9NdocOda6T+hG5V1aU6NJ
+	 yx84HCsXWjQUT6ySUnzIbAdGcDebOsKbrwzl0CUOkojiikjw9pq3Gj8+aLrtBy12+e
+	 TRytTn+u1UC3AHUyDh2RbQZ0mpll0YMIELKfT7Dc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tapio Reijonen <tapio.reijonen@vaisala.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1 0490/1059] net: dsa: microchip: initialize the IRQ access mutex
-Date: Fri,  4 Dec 2026 19:00:21 +0900
-Message-ID: <20261204100656.928403345@linuxfoundation.org>
+	=?UTF-8?q?Luk=C3=A1=C5=A1=20Lalinsk=C3=BD?= <lukas@lalinsky.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Subject: [PATCH 6.1 0491/1059] net: leave O_NONBLOCK to the sendmsg and recvmsg syscalls
+Date: Fri,  4 Dec 2026 19:00:22 +0900
+Message-ID: <20261204100656.954286138@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -62,63 +62,82 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+From: Jens Axboe <axboe@kernel.dk>
 
-commit ba1dc196502f3435f4ae53ed6745caacf066f83e upstream.
+commit bdc350ddbcbe4788158019d4d8e8e9345cb16235 upstream.
 
-ksz_switch_register() initializes dev_mutex, regmap_mutex, alu_mutex and
-vlan_mutex but not lock_irq, which the IRQ chip takes in its bus lock
-callbacks on every mask and unmask of a switch interrupt, and the PTP
-code takes the same way. The zeroed mutex happens to work on the
-uncontended fast path, but with CONFIG_DEBUG_MUTEXES the first lock,
-from the IRQ domain mapping during probe, warns:
+____sys_sendmsg() and ____sys_recvmsg() turn O_NONBLOCK on the socket
+into MSG_DONTWAIT. That is right for the system calls, but io_uring uses
+__sys_sendmsg_sock() and __sys_recvmsg_sock() for a blocking attempt
+from io-wq as well, after the non-blocking attempts with MSG_DONTWAIT
+have failed. On an O_NONBLOCK socket that attempt can't block either and
+the request completes with -EAGAIN, unlike IORING_OP_SEND and RECV,
+which call sock_sendmsg() and sock_recvmsg() directly and don't look at
+O_NONBLOCK at all.
 
-  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-  WARNING: kernel/locking/mutex.c:625 at __mutex_lock
-  ...
-  ksz_irq_domain_map
-  irq_domain_associate_locked
-  irq_create_mapping_affinity
-  ksz_irq_common_setup
-  ksz9477_setup
-  dsa_register_switch
-  ksz_spi_probe
+Move the O_NONBLOCK handling to ___sys_sendmsg() and ___sys_recvmsg(),
+which the sendmsg, sendmmsg, recvmsg and recvmmsg system calls go
+through. The io_uring helpers then pass the flags the caller asked for.
 
-and turns lock debugging off for the rest of the boot.
-
-Initialize it with the other mutexes.
-
-Triggered at every boot of a KSZ9897S over SPI on an i.MX6 SoloX board
-with CONFIG_DEBUG_MUTEXES, on v7.4-rc1 and earlier. With this patch the
-same board boots with lock debugging enabled and it stays enabled
-(debug_locks 1) through two hours of unrelated stress tests.
-
-Fixes: c9cd961c0d43 ("net: dsa: microchip: lan937x: add interrupt support for port phy link")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261104-ksz-irq-mutex-init-v1-1-e3bb7d9dbd80@vaisala.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 0fa03c624d8f ("io_uring: add support for sendmsg()")
+Fixes: aa1fa28fc73e ("io_uring: add support for recvmsg()")
+Link: https://lore.kernel.org/io-uring/a5589b66-9a20-4b1c-a0f1-1b5b31af3667@app.fastmail.com/
+Reported-by: Lukáš Lalinský <lukas@lalinsky.com>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/dsa/microchip/ksz_common.c |    1 +
- 1 file changed, 1 insertion(+)
+ net/socket.c |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
---- a/drivers/net/dsa/microchip/ksz_common.c
-+++ b/drivers/net/dsa/microchip/ksz_common.c
-@@ -2923,6 +2923,7 @@ int ksz_switch_register(struct ksz_devic
- 	mutex_init(&dev->regmap_mutex);
- 	mutex_init(&dev->alu_mutex);
- 	mutex_init(&dev->vlan_mutex);
-+	mutex_init(&dev->lock_irq);
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -2501,8 +2501,6 @@ static int ____sys_sendmsg(struct socket
+ 	flags &= ~MSG_INTERNAL_SENDMSG_FLAGS;
+ 	msg_sys->msg_flags = flags;
  
- 	ret = ksz_switch_detect(dev);
- 	if (ret)
+-	if (sock->file->f_flags & O_NONBLOCK)
+-		msg_sys->msg_flags |= MSG_DONTWAIT;
+ 	/*
+ 	 * If this is sendmmsg() and current destination address is same as
+ 	 * previously succeeded address, omit asking LSM's decision.
+@@ -2566,6 +2564,9 @@ static int ___sys_sendmsg(struct socket
+ 
+ 	msg_sys->msg_name = &address;
+ 
++	if (sock->file->f_flags & O_NONBLOCK)
++		flags |= MSG_DONTWAIT;
++
+ 	err = sendmsg_copy_msghdr(msg_sys, msg, flags, &iov);
+ 	if (err < 0)
+ 		return err;
+@@ -2729,9 +2730,6 @@ static int ____sys_recvmsg(struct socket
+ 	/* We assume all kernel code knows the size of sockaddr_storage */
+ 	msg_sys->msg_namelen = 0;
+ 
+-	if (sock->file->f_flags & O_NONBLOCK)
+-		flags |= MSG_DONTWAIT;
+-
+ 	if (unlikely(nosec))
+ 		err = sock_recvmsg_nosec(sock, msg_sys, flags);
+ 	else
+@@ -2773,6 +2771,9 @@ static int ___sys_recvmsg(struct socket
+ 	struct sockaddr __user *uaddr;
+ 	ssize_t err;
+ 
++	if (sock->file->f_flags & O_NONBLOCK)
++		flags |= MSG_DONTWAIT;
++
+ 	err = recvmsg_copy_msghdr(msg_sys, msg, flags, &uaddr, &iov);
+ 	if (err < 0)
+ 		return err;
 
 
