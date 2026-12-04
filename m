@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387376;
-	b=3YGE/98l2J9+s8Jmf+u/t3tSX6LeCK2t6IkFf/1uYfD32NWeV4DcGAsXLUiPLhdfF1Gj
-	 knnzTz2BpJf+uvCKitWyv9Yq42+NcjqCpu+PgtFunmQ01Nkqlnx9VV27hoMV9jiiIXvTq
-	 gXx5ASw5baj3K42kubDHW6ez7WLyKZGXbACj1figE1gwdn68WJQsJm3O3WF4n+74nStM5
-	 vRL3aDev5AQu/28U+k1hmFOt/Da6k9YCQEP6OdvBpr8pjsiMBf5xzuCXGqNvgF6Xz6eN+
-	 wd6dNia86VaoIoiE4mA6rOetaB65m5Xli0wxOMcVDdw1bGJXgu7I/8pz6U+BAzJYlQw==
+	t=1796387379;
+	b=c7xbIVeuBCAAK6cMYwnZu2Gn6TbSE2zic72Dtx3jg84h3jGZ3mZ+swRrZYMCQyMnZSqa
+	 +2UKegcmf+OdpijHDjbF0izCYBWErjgubnfdk5DJv+cSy/Q5kuNCvaFqafRoAJB/qrwSG
+	 HZKVAlekMZPc+GkciAVjm5xI5NVJku9DT6XE7JTtPFKcWVxzSnbBs/qMij6iq158nD1pk
+	 qNHJakU9vHO/NWTxFz5lawrl2zUH/2SF0k8LeMNhMZaVwfgYJq7sOWgbtVUvxUOwqNped
+	 R+socQI8vIKc2ZzplhkuIUTAuF4Hk7ivRrYewlSsNxRu7c/OhuVGUvVjPIEZrAzigGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=m46JEwtsEQduu6kQh3nmpWUkcBhLpVHZHrOMJiLIpx8=;
-	b=Xs4R8oU5RBp2x9n+/nzJ1ZS9tiwLX0RzouUAtCtkMXhmIGrk+rq1c/C3xRjLENKhFINe
-	 Vm8EFvPjR0+8hr+j8kUxZ/tJAYiZlNWY6pIFkbWTOdwuDU+6OdhdnTeyR5fi5YWxjoAyj
-	 YlJ4nbkdjPOcvrpb21QA3jeqzlX1sibGyDXFQRN0qStVXxHqtIphYkX99cWXlqkZDYPtE
-	 k9AKjlnxPK1v6JUHmI8d7sN4ToutaWEwFImWmjFfl8vd+JDUhz7p5gyCnPGDyyYmQTGcw
-	 44NEC/L9GIwTZKcqtE2iSd/Gwu4D30d4+Qh3LoVlWfa1i/M+g9iDlyAAsHrGg7ftIsg==
+	bh=5ENjCZWQk+q41hk6yqT1jaKWj0QbiDWFWqe3MrBZHyc=;
+	b=FQFd9x8Qhw1ir7YJEdddvGVofbgqBIRlqnLdS+IurFK1Z9C+enuWJnpXocMwAmviYSxZ
+	 WU/QM5ZZ+StrWN2mEKiLfpX63H3eJcJipxO7phHxN9PXFng+CHNwnitbOTn8zfOy2jr9K
+	 kmoc+7cWTqYi4c2zj5AnAtO4MJnXPjF0XTFPffdPEKDGOmLIaIRC3TBAABKzF4F8VPWBs
+	 9hUmbCESQaFa80rKCZ9S2QPY410sTDiv10sKbR/cW0sTOS5aRq4WeXLsOP5TnckpNerSg
+	 lS+EOsK0wsIjEdtltgJCYDtwNw+WqFSmE1uXx0KRB5eI6tIGdR5lS2J5Y9dAPl59uTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M9IL+G4w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Nt2IcfH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6D3606A322;
-	Fri,  4 Dec 2026 12:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3F9606A322;
+	Fri,  4 Dec 2026 12:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M9IL+G4w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57AB1F000CE;
-	Fri,  4 Dec 2026 12:29:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Nt2IcfH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E421F000C2;
+	Fri,  4 Dec 2026 12:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387376;
-	bh=m46JEwtsEQduu6kQh3nmpWUkcBhLpVHZHrOMJiLIpx8=;
+	s=korg; t=1796387378;
+	bh=5ENjCZWQk+q41hk6yqT1jaKWj0QbiDWFWqe3MrBZHyc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M9IL+G4wOI9yt2BRJXzHutVZQSpwHNFjSNkXYI4V9LTypLqwp25GPMZePqsTXiQ+R
-	 ZhOF6Q4X8EwN4RiyTTlYyWZk3jWsiuHXNTtqNqLfjhkmaT/lGfEwJpdf9TBJqkVJbw
-	 PXgOWB0v7+ip2iI2YENWeJPJlG6Fs14r8wZb98ts=
+	b=2Nt2IcfHnaEdg16IZUMZ/DzXgLM9io161siOCDUx0rysa02EqxSHJzu2J4Gknk/kJ
+	 +qmFBHNnrBHkJRW8TCz8+v1wHdJjGkrLhBniBTaBlijlLqEwxbgIYl2T1W/4R2cNGp
+	 Rt21n7tUuVTdQPmPxIZKoVd6MpdsjO9c0CjbW8rA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paulo Alcantara <pc@manguebit.org>,
+	Diego Oliva <diego@bynar.io>,
 	David Howells <dhowells@redhat.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0218/1059] smb: client: reclaim credits for decrypted reads with no matching mid
-Date: Fri,  4 Dec 2026 18:55:49 +0900
-Message-ID: <20261204100649.918875696@linuxfoundation.org>
+Subject: [PATCH 6.1 0219/1059] smb: client: reject FIND data areas that run past the received response
+Date: Fri,  4 Dec 2026 18:55:50 +0900
+Message-ID: <20261204100649.946016613@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,97 +69,130 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.org>
+From: Diego Oliva <diego@bynar.io>
 
-[ Upstream commit 78f73985846465a25a7bd1d89904053661f3ca92 ]
+[ Upstream commit 29bd6773187cb5c1bbbdf90d677c6add7d58af26 ]
 
-When a decrypted SMB2 READ response carries a MessageId that matches no
-outstanding request, both the inline receive_encrypted_read() and the
-offloaded smb2_decrypt_offload() paths drop the frame without accounting
-the credits the server granted in it.  The plaintext unknown-frame path in
-cifs_demultiplex_thread() already reclaims them with
-smb2_add_credits_from_hdr(), so encrypted reads leak credits that the
-plaintext path would not.
+CIFSFindFirst() and CIFSFindNext() take the directory entries of a
+TRANS2_FIND_FIRST2 or TRANS2_FIND_NEXT2 response from DataOffset for
+DataCount bytes. validate_t2() bounds DataOffset at 1024 and
+ParameterCount + DataCount by the byte count, and nothing compares
+DataOffset + DataCount with the number of bytes SendReceive() copied
+into the buffer.
 
-This also happens for legitimate frames - e.g. a reply that arrives after
-the client has timed out and dropped the mid - so over a long-lived
-connection the client's credit count drifts down and can eventually starve
-it of the ability to issue requests.  The frame is AEAD-authenticated, so
-the granted credits in the decrypted header come from the real server and
-are safe to apply.
+smb_init() places the request and the response in the same
+cifs_request allocation and cifs_buf_get() clears only the start of
+it, so a short response whose data area extends past its end has
+srch_entries_start point at bytes of the request that was just sent,
+or at whatever the allocation held before, and those bytes are parsed
+as directory entries. cifs_readdir() and find_cifs_entry() walk the
+entries with nxt_dir_entry(), which checks every entry but the first
+of a response against the end of the SMB; cifs_query_path_info() and
+cifs_backup_query_path_info() read the first entry with no check at
+all. Those reads stay inside the allocation, but what they return is
+not part of the response. The last entry, which LastNameOffset locates
+relative to the data area, is bounded against the received response
+by an earlier patch of this series, as is every entry that
+cifs_fill_dirent() parses; the walk itself and the two query functions
+are not.
 
-Reclaim the credits from the decrypted header before dropping the frame,
-and export smb2_add_credits_from_hdr() so the SMB2 receive paths can use it.
+SMB1 is not negotiated by default; reaching this code requires an
+explicit vers=1.0 mount.
 
-Fixes: c42a6abe3012 ("CIFS: Add capability to decrypt big read responses")
-Fixes: 35cf94a39728 ("smb3: allow parallelizing decryption of reads")
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Reviewed-by: David Howells <dhowells@redhat.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
+Reject a response whose data area extends past the received length,
+with the -EINVAL that validate_t2() returns for the other malformed
+transaction responses. cifs_query_path_info() and
+cifs_backup_query_path_info() still read a whole entry from a data
+area that may be smaller than one; that is not changed here.
+
+A conforming server is not affected. The data block of a transaction
+response is part of the SMB, so DataOffset + DataCount cannot exceed
+the smbCalcSize() bytes that SendReceive() copies; coalesce_t2()
+appends each secondary response to the data area and adds its length
+to both DataCount and the byte count, which keeps that relation.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-[ sashal: Context lines in the cifsproto.h prototype hunk were adjusted, since the older tree still uses extern prototypes, while the logic changes match the original. ]
+Assisted-by: Bynario AI
+Signed-off-by: Diego Oliva <diego@bynar.io>
+Reviewed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Dropped the in_len references from the declaration hunks in both find functions, since that local doesn't exist here, and left the rest identical to upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsproto.h | 1 +
- fs/smb/client/connect.c   | 3 +--
- fs/smb/client/smb2ops.c   | 6 ++++--
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ fs/smb/client/cifssmb.c | 29 ++++++++++++++++++++++++-----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index 8cfa504e6bd83..7f462ba39a93d 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -160,6 +160,7 @@ cifs_mark_tcp_ses_conns_for_reconnect(struct TCP_Server_Info *server,
- 				      bool mark_smb_session);
- extern int cifs_reconnect(struct TCP_Server_Info *server,
- 			  bool mark_smb_session);
-+void smb2_add_credits_from_hdr(char *buffer, struct TCP_Server_Info *server);
- extern int checkSMB(char *buf, unsigned int len, struct TCP_Server_Info *srvr);
- extern bool is_valid_oplock_break(char *, struct TCP_Server_Info *);
- extern bool backup_cred(struct cifs_sb_info *);
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 7895f0f4831e6..df8634228cbad 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1163,8 +1163,7 @@ cifs_handle_standard(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- 	return 0;
- }
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index a64a1f44300c4..3ab798341f0f0 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -3910,8 +3910,9 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
+ /* level 257 SMB_ */
+ 	TRANSACTION2_FFIRST_REQ *pSMB = NULL;
+ 	TRANSACTION2_FFIRST_RSP *pSMBr = NULL;
+-	T2_FFIRST_RSP_PARMS *parms;
++	unsigned int data_off, data_count;
+ 	struct nls_table *nls_codepage;
++	T2_FFIRST_RSP_PARMS *parms;
+ 	unsigned int lnoff;
+ 	__u16 params, byte_count;
+ 	int bytes_returned = 0;
+@@ -4030,11 +4031,19 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
+ 		return rc;
+ 	}
  
--static void
--smb2_add_credits_from_hdr(char *buffer, struct TCP_Server_Info *server)
-+void smb2_add_credits_from_hdr(char *buffer, struct TCP_Server_Info *server)
++	data_off = le16_to_cpu(pSMBr->t2.DataOffset);
++	data_count = le16_to_cpu(pSMBr->t2.DataCount);
++	if (data_off + data_count > (unsigned int)bytes_returned) {
++		cifs_dbg(VFS, "%s: data area offset %u count %u past response length %d\n",
++			 __func__, data_off, data_count, bytes_returned);
++		cifs_buf_release(pSMB);
++		return -EINVAL;
++	}
++
+ 	psrch_inf->unicode = !!(pSMBr->hdr.Flags2 & SMBFLG2_UNICODE);
+ 	psrch_inf->ntwrk_buf_start = (char *)pSMBr;
+ 	psrch_inf->smallBuf = false;
+-	psrch_inf->srch_entries_start = (char *)&pSMBr->hdr.Protocol +
+-		le16_to_cpu(pSMBr->t2.DataOffset);
++	psrch_inf->srch_entries_start = (char *)&pSMBr->hdr.Protocol + data_off;
+ 
+ 	parms = (T2_FFIRST_RSP_PARMS *)((char *)&pSMBr->hdr.Protocol +
+ 					le16_to_cpu(pSMBr->t2.ParameterOffset));
+@@ -4067,6 +4076,7 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
  {
- 	struct smb2_hdr *shdr = (struct smb2_hdr *)buffer;
- 	int scredits, in_flight;
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 17a44992667c2..20a166e1a5b52 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5113,9 +5113,10 @@ static void smb2_decrypt_offload(struct work_struct *work)
+ 	TRANSACTION2_FNEXT_REQ *pSMB = NULL;
+ 	TRANSACTION2_FNEXT_RSP *pSMBr = NULL;
++	unsigned int data_off, data_count;
+ 	T2_FNEXT_RSP_PARMS *parms;
+ 	unsigned int name_len;
+ 	unsigned int lnoff;
+@@ -4151,13 +4161,22 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
+ 		cifs_buf_release(pSMB);
+ 		return rc;
+ 	}
++
++	data_off = le16_to_cpu(pSMBr->t2.DataOffset);
++	data_count = le16_to_cpu(pSMBr->t2.DataCount);
++	if (data_off + data_count > (unsigned int)bytes_returned) {
++		cifs_dbg(VFS, "%s: data area offset %u count %u past response length %d\n",
++			 __func__, data_off, data_count, bytes_returned);
++		cifs_buf_release(pSMB);
++		return -EINVAL;
++	}
++
+ 	/* BB fixme add lock for file (srch_info) struct here */
+ 	psrch_inf->unicode = !!(pSMBr->hdr.Flags2 & SMBFLG2_UNICODE);
+ 	response_data = (char *)&pSMBr->hdr.Protocol +
+ 		le16_to_cpu(pSMBr->t2.ParameterOffset);
+ 	parms = (T2_FNEXT_RSP_PARMS *)response_data;
+-	response_data = (char *)&pSMBr->hdr.Protocol +
+-		le16_to_cpu(pSMBr->t2.DataOffset);
++	response_data = (char *)&pSMBr->hdr.Protocol + data_off;
  
- 	dw->server->lstrp = jiffies;
- 	mid = smb2_find_dequeue_mid(dw->server, dw->buf);
--	if (mid == NULL)
-+	if (mid == NULL) {
- 		cifs_dbg(FYI, "mid not found\n");
--	else {
-+		smb2_add_credits_from_hdr(dw->buf, dw->server);
-+	} else {
- 		mid->decrypted = true;
- 		rc = handle_read_data(dw->server, mid, dw->buf,
- 				      dw->server->vals->read_rsp_size,
-@@ -5245,6 +5246,7 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
- 	*mid = smb2_find_mid(server, buf);
- 	if (*mid == NULL) {
- 		cifs_dbg(FYI, "mid not found\n");
-+		smb2_add_credits_from_hdr(buf, server);
- 		rc = -1;
- 	} else {
- 		cifs_dbg(FYI, "mid found\n");
+ 	if (psrch_inf->smallBuf)
+ 		cifs_small_buf_release(psrch_inf->ntwrk_buf_start);
 -- 
 2.53.0
 
