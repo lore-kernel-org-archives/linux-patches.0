@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388640;
-	b=PR0mBB06mhmwY1UYKTn+Cz/tY2otbP8w+CqSwAmubbHzFJnJr+o9a/vWN5LOAPwsQbn1
-	 rYTHwZqbvHj/3KbGIDq8PX4b/NmZXNoIf+bgSbW7pCFBndr912LmJwXtoa97e5jXva2wF
-	 ls3WO5b8TSgxQl4G/WMDL+D3WsV1esWwo4ho87Dc20DnveEmBHpwxxpfRR50JMF8yExtf
-	 n+yw2jajSB47tOvkG9dvGlLuHtAw+3q7pjvA9uqKIc4OyK4MZYPr4gHja9MWo3RBUXhbH
-	 Qu7VTpavRgSEE+UIw8cpnlBTl/uVd496VqSz8JONvPwHyOMzliz13HdBGr5P1TTEAqA==
+	t=1796388643;
+	b=u6E/D4PcmwWmZAcaXd9WCuAWUhcNyTvAhH047UcC5Ad9gk3c9EkADB9webYoHkWFJUn9
+	 G7SNR6eanivD2y3RJupyDf0wb1hbIKDiWVMmDXvk4jddbrzW01lV7J6lUsYzihWKv0EN9
+	 cZrr5DKQFREaJigK3Nriy8Zyf5e5Db8dflu1whyqktc/owpqsiwdij0nwfYeFRPgINzZJ
+	 EhXSHXu4voDy9843WTXshJikNjPmpj/0+2n66+MYyUd/ywfeOhPFPGHCJ8k2JhWT1LpsG
+	 RvtG0G1VXN5drz1sQi0lkojs0sXNT5gJ0QDwYPfKadqRcN97336FMeTkmsWO9NcdYsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388643;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1KMJPKLi20sMnItXkC69FH396O9C8Jta80krF6yAyPU=;
-	b=wlPjSdcnYVTHu+Dkho5yX5l6gVfnuLj9zB2r9kzSZqulom3xkm+vZUSTw8wLOYf1zTAR
-	 +JcoSGu4SXqFboNN22ETb939MZbT0w1vt/Q/o6zUM6xvLS7Len95k7ie2A2e9lrj1nDtK
-	 wWpZ0tlcluiAdlUDrGNcXyMQJIp/R5yXw5HTRaOyJO5AfuC591n+6Xwrmq8qjmL1xSkBm
-	 uBigzEByoevwqFPylXwAXhcgbXypixeg+wZf433SNdg3PDNb1hwTzJRiDBRUp3sZKAWQj
-	 BxrxmjXRX0Tdl/SthC13yua9+xLaf32+FaQXMz1jQZGbJvT8tafzZJQLQLo+aOezrYA==
+	bh=z8o18qA2MV/5GaeJ03t5eU0l3q7fT6ZeuAVEyh/PKjk=;
+	b=Ex+GRU9f0+22oO7AdVgINmQahitAEdJ+AYFqNXLYZDh9Plyq7WndkU+7uf8BegO9pH95
+	 a7AO7SnMTSR7Uve55tqKo9xsvvhqXgDUafXX+xL+kBBSB6c2aH/w9p5EGfW2z3n/NQwCm
+	 TIoHwR/QemtfhKHorM/kPVlLPklwZzNJqawShLjqW4BelITqveopY0Pkm7uwB+MWH5NjX
+	 RI9d+W4bcAj/FMQX1ThF5ev1HBHe9/qdRyWQS4GU0YxNet1XAkpt6uRHA1tzxeBHCHkuf
+	 gJdD2EATO842G0Gqih4Z10MVTrqCdy2gI6lAe3QGaABwKZgBuQ1oTlQa7yKkayw8kkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R2IjAj0S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ABPF1z2T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48531606A322;
-	Fri,  4 Dec 2026 12:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0910A606A32D;
+	Fri,  4 Dec 2026 12:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R2IjAj0S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44F0F1F00931;
-	Fri,  4 Dec 2026 12:50:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ABPF1z2T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC8081F000C2;
+	Fri,  4 Dec 2026 12:50:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388639;
-	bh=1KMJPKLi20sMnItXkC69FH396O9C8Jta80krF6yAyPU=;
+	s=korg; t=1796388642;
+	bh=z8o18qA2MV/5GaeJ03t5eU0l3q7fT6ZeuAVEyh/PKjk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R2IjAj0SRMs+zo1I+8/6mMZQ9fwIjuX8UG6dkEh9mhdNTMMcUvzxTEyM272b9rMS/
-	 YK0VPnJOi2WpI77vEImUuHefNyOycq7VkEZ9pofagFKXacJjKOmJDoNXJGeukab6Oq
-	 clP7QApiaP6/VkWZwE6ythEEOTc0fv+yt+uXbuMU=
+	b=ABPF1z2TCUJwyuGm7/KVjWUPd2eK2Rp4ejzI1+0076J7GoqHpen47nSc/Ko+KStP7
+	 CZIIoI+oxwSyCTmCWed56XJEK3CjUGBTrvKkJjAdeRDK1AAgaBboXESm+lxlOHmppN
+	 neyIXwjSRInRYLHtQQ1pMUtE35gQKAR+I9XaQoSs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0697/1059] kprobes: Fix error return and slot leak in __register_kprobe()
-Date: Fri,  4 Dec 2026 19:03:48 +0900
-Message-ID: <20261204100702.031633770@linuxfoundation.org>
+Subject: [PATCH 6.1 0698/1059] kprobes: Validate re-registration earlier in register_kretprobe()
+Date: Fri,  4 Dec 2026 19:03:49 +0900
+Message-ID: <20261204100702.058808907@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,40 +69,159 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 6a658cc2d605e5acf35e638c62f480460d5939cd ]
+[ Upstream commit a553b499f22bf054964d4fd16d136f3d4f836c23 ]
 
-When arm_kprobe() fails in __register_kprobe(), the probe is removed
-from kprobe_table and synchronize_rcu() is executed, but the error code
-ret was ignored and try_to_optimize_kprobe(p) was executed, returning 0.
-Additionally, the instruction slot allocated by prepare_kprobe() was
-leaked.
+register_kretprobe() only checked for re-registration if rp->kp.addr was
+specified, skipping the check when rp was registered with symbol_name
+and rp->kp.addr was NULL. In that scenario, register_kretprobe()
+proceeded to allocate a new rethook (or kretprobe holder), and when
+register_kprobe(&rp->kp) subsequently failed due to re-registration, the
+error path freed and NULL-ed rp->rh (or rp->rph) on the still-active
+kretprobe, leading to NULL pointer dereferences when the active probe
+was hit.
 
-Fix this by releasing the instruction slot via arch_remove_kprobe(p)
-and returning ret when arm_kprobe() fails.
+Resolve the target address via _kprobe_addr() up-front and check whether
+the probe is already registered at that address via
+check_kprobe_rereg_at() before allocating any resources, and drop the
+WARN_ON_ONCE() in the re-registration check now that re-registration is
+gracefully detected and rejected.
 
-Link: https://lore.kernel.org/all/179375030756.247640.10859474201266455798.stgit@devnote2/
+Link: https://lore.kernel.org/all/179375032568.247640.17429793187163536192.stgit@devnote2/
 
-Fixes: 587e8e6d640b ("kprobes: Adopt guard() and scoped_guard()")
+Fixes: 0188b87899ff ("kretprobe: Avoid re-registration of the same kretprobe earlier")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/kprobes.c | 2 ++
- 1 file changed, 2 insertions(+)
+ kernel/kprobes.c | 72 +++++++++++++++++++++++++++---------------------
+ 1 file changed, 40 insertions(+), 32 deletions(-)
 
 diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 7b3fe9307fb1a..1954834b79556 100644
+index 1954834b79556..03c7688fe2954 100644
 --- a/kernel/kprobes.c
 +++ b/kernel/kprobes.c
-@@ -1644,6 +1644,8 @@ static int __register_kprobe(struct kprobe *p)
- 		if (ret) {
- 			hlist_del_rcu(&p->hlist);
- 			synchronize_rcu();
-+			arch_remove_kprobe(p);
-+			return ret;
- 		}
- 	}
+@@ -1483,52 +1483,61 @@ _kprobe_addr(kprobe_opcode_t *addr, const char *symbol_name,
+ 	return addr;
+ }
  
+-static kprobe_opcode_t *kprobe_addr(struct kprobe *p)
+-{
+-	bool on_func_entry;
+-
+-	return _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
+-}
+-
+ /*
+  * Check the 'p' is valid and return the aggregator kprobe
+  * at the same address.
+  */
+-static struct kprobe *__get_valid_kprobe(struct kprobe *p)
++static struct kprobe *__get_valid_kprobe_at(struct kprobe *p, kprobe_opcode_t *addr)
+ {
++	struct hlist_head *head;
+ 	struct kprobe *ap, *list_p;
+ 
+ 	lockdep_assert_held(&kprobe_mutex);
+ 
+-	ap = get_kprobe(p->addr);
+-	if (unlikely(!ap))
++	if (unlikely(!addr))
+ 		return NULL;
+ 
+-	if (p == ap)
+-		return ap;
+-
+-	list_for_each_entry(list_p, &ap->list, list)
+-		if (list_p == p)
+-		/* kprobe p is a valid probe */
++	head = &kprobe_table[hash_ptr(addr, KPROBE_HASH_BITS)];
++	hlist_for_each_entry_rcu(ap, head, hlist,
++				 lockdep_is_held(&kprobe_mutex)) {
++		if (ap == p) {
++			p->addr = addr;
+ 			return ap;
++		}
++		if (ap->addr == addr && kprobe_aggrprobe(ap)) {
++			list_for_each_entry(list_p, &ap->list, list) {
++				if (list_p == p) {
++					p->addr = addr;
++					return ap;
++				}
++			}
++		}
++	}
+ 
+ 	return NULL;
+ }
+ 
+-/*
+- * Warn and return error if the kprobe is being re-registered since
+- * there must be a software bug.
+- */
+-static inline int warn_kprobe_rereg(struct kprobe *p)
++static inline struct kprobe *__get_valid_kprobe(struct kprobe *p)
++{
++	return __get_valid_kprobe_at(p, p->addr);
++}
++
++/* Return error if the kprobe is being re-registered */
++static inline int check_kprobe_rereg_at(struct kprobe *p, kprobe_opcode_t *addr)
+ {
+ 	guard(mutex)(&kprobe_mutex);
+ 
+-	if (WARN_ON_ONCE(__get_valid_kprobe(p)))
++	if (__get_valid_kprobe_at(p, addr))
+ 		return -EINVAL;
+ 
+ 	return 0;
+ }
+ 
++static inline int check_kprobe_rereg(struct kprobe *p)
++{
++	return check_kprobe_rereg_at(p, p->addr);
++}
++
+ static int check_ftrace_location(struct kprobe *p)
+ {
+ 	unsigned long addr = (unsigned long)p->addr;
+@@ -1667,7 +1676,7 @@ int register_kprobe(struct kprobe *p)
+ 		return PTR_ERR(addr);
+ 	p->addr = addr;
+ 
+-	ret = warn_kprobe_rereg(p);
++	ret = check_kprobe_rereg(p);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -2202,20 +2211,19 @@ int register_kretprobe(struct kretprobe *rp)
+ 	struct kretprobe_instance *inst;
+ 	int i;
+ 	void *addr;
++	bool on_func_entry;
+ 
+-	ret = kprobe_on_func_entry(rp->kp.addr, rp->kp.symbol_name, rp->kp.offset);
+-	if (ret)
+-		return ret;
++	addr = _kprobe_addr(rp->kp.addr, rp->kp.symbol_name, rp->kp.offset, &on_func_entry);
++	if (IS_ERR(addr))
++		return PTR_ERR(addr);
+ 
+-	/* If only 'rp->kp.addr' is specified, check reregistering kprobes */
+-	if (rp->kp.addr && warn_kprobe_rereg(&rp->kp))
++	if (!on_func_entry)
+ 		return -EINVAL;
+ 
+-	if (kretprobe_blacklist_size) {
+-		addr = kprobe_addr(&rp->kp);
+-		if (IS_ERR(addr))
+-			return PTR_ERR(addr);
++	if (check_kprobe_rereg_at(&rp->kp, addr))
++		return -EINVAL;
+ 
++	if (kretprobe_blacklist_size) {
+ 		for (i = 0; kretprobe_blacklist[i].name != NULL; i++) {
+ 			if (kretprobe_blacklist[i].addr == addr)
+ 				return -EINVAL;
 -- 
 2.53.0
 
