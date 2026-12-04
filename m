@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380532;
-	b=5LQjNvtZLwmphRdFjZyMlMbdxeGM/lUeSKCa2cs12AAmhqt2C/sAHmLkPF6k5yThH7c0
-	 M+V3WCcmtqYNDo5JtvSLWkeboChJeVLTuDUW9DoWH/fGDWd5Y/JLz+ef8w7WBl1o8rs/z
-	 BErWtRrGJ9xfAurLoENGZda6WGTLOUL4X1MVNK+8iw7PxqBxo+hAVbunajGAA2LzoupE+
-	 YIrG71TBlEL8VgM5GcYZMb6MZJMe8R1e2+v/OnlY8wrPQMW7qZkhOuyWaG/Ifek4xA3zj
-	 Gsn3tTkwF+tY1xuIcFYkDj1y8Ei/d9D9tw64h/NDjeBL8LI3ZJxgssWtMToSuv60Sqg==
+	t=1796380534;
+	b=YJxVluZ16BpkrojnLJWQUN1qZs+IDQ/4DsfczHziGEYbyQVbMeFnFs8VnTb0vNokxT+f
+	 5hFzGXx4d2mXf3ONa8KDSCyPHJgr9d08jvu+CX7oeO36oHV3EnN1Yl84qsoaY2TY/EFiG
+	 gPFr8Rw74z0ZvbAm/OWqMg+z/SX+xpUTajGADelSDIaWEcI6FlxaMBP7bq4Zz0Cy+UaW1
+	 Kv4uv/OyakPdAlrqVR+ELbWfWxFB3YHYG2/bvB4HKvEdto8I30ClczY9KEWc00npJhVAd
+	 I3cBIN2HArpJcZpavi0UHV3uPyrrmRccRyUZNnTgaOUkJkOuC7FLvo2RJ09zyjkR1vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380534;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WiqYCVjHPwL7gYxSNwuuid/yHQnJNDTfJwBiFg06Ras=;
-	b=hhNSH7I+8ilxBYuJ52CaiQA05PuWhvv0c3V4gPVFPrHfElXWkL6UqESXd3ET/EJ0EwLx
-	 J1Lw+hEPSetHvD5PcbF+ti3MlZadmpCJbG2D0E1p5JtfuAQsSgWe2aeZBUi5iXrxsBIDe
-	 hql6WhiinIYvccau6Yt0G+a2Ke+qK0cJ2GuBwiUf4dgO7V0iPgC6n4Bdgxz9eKM1wK3Yd
-	 TxSaQoiKsLc2Uj9hZqToW9Qx+zVSV4bkJiQCuzo5SjYKljeg97Oc7FUrpYfYZj5Rf5kqO
-	 O2aD9tnXTkyhBNrkl5018WbY6+7qaOhkSQiNS2J58X9RewEsT2Mx7l6mTZG7AVA+cYw==
+	bh=AgM46GTMZYVTneNyxYnuOVfdB0rkb8wdrrqAyHhDsw0=;
+	b=OTEwbJ4XYvkP+1O010urOT3JxAlul+kHbLoKW3GqPqXXx+lwZVkaHyaIqacLa9ELqjp/
+	 MpjLxjbogCWNKFqwK5K2K5SHT4WsBgHYP6kcr7suN+BjkLbOCadRbzhQXjTbNhgSsl539
+	 maqqEF1M0Y7kLYPz0yn/3Fk6L0KTcRhO91T0sQfVSHFtjEqEV7S4/8Ad24zAzjlabuHgC
+	 AmfYIlKMsci2SlqhnA1IoEU8u2KVjMNyom0QyO7PxFho4S+mye7QdgEk77uWLtaV2Mqsa
+	 UeUl59zXQFzfnsmNsxxIP3IcZRA9mMyN7uVj41ed7v2pAiGvVy+Kwu/uxBYdeS4d3KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CsUH1vZf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FLDx9ySK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26092606A682;
-	Fri,  4 Dec 2026 10:35:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 597FC606A693;
+	Fri,  4 Dec 2026 10:35:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CsUH1vZf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5841D1F000C2;
-	Fri,  4 Dec 2026 10:35:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FLDx9ySK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 934B21F000C2;
+	Fri,  4 Dec 2026 10:35:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380531;
-	bh=WiqYCVjHPwL7gYxSNwuuid/yHQnJNDTfJwBiFg06Ras=;
+	s=korg; t=1796380534;
+	bh=AgM46GTMZYVTneNyxYnuOVfdB0rkb8wdrrqAyHhDsw0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CsUH1vZfQ70W/ecTCl7LFOD7aMcyYPektjVIiTrLVlZ4z0PtjSFjx30kf2bUvvT0U
-	 XYbvIyN9vxkjZfwRISqgV85LN5+38kgx9vPSwMMJkSkf5CT6JRBUcDdOqARgIadZ8u
-	 AMT0hDHHyYQEULHAq1E0grpo+A7M4wbEmsItEnRw=
+	b=FLDx9ySKxwiUWQ3aHhjcn98awfM4eJAtW9Lm3YNKM/IXh24GtMRsBUHpdS4uIOgfx
+	 IsYAtV7g1Ki0sN9gXnH677VT1QOwNOHMX7zY7FCeN5XeuxiEqr90DxIKxgNEgK9KdM
+	 uRDx+gCbtCf0XFcMkpscra2DDZf48mzfkqACyniI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Robert-Ionut Alexa <robert-ionut.alexa@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 263/742] bpf: Save irq flags on the stack when freeing a list head or rb root
-Date: Fri,  4 Dec 2026 19:02:07 +0900
-Message-ID: <20261204100642.048433067@linuxfoundation.org>
+Subject: [PATCH 7.3 308/742] net: dpaa2-eth: fix objtool warning and logic bug
+Date: Fri,  4 Dec 2026 19:02:52 +0900
+Message-ID: <20261204100643.213288532@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,107 +73,161 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit 81c6c8c608b6075846d3bd5b6f57958300a56eda ]
+[ Upstream commit 25faec9ce61c01fb45abf812a222c5b43c3cd5c5 ]
 
-bpf_spin_lock() saves the irq flags in the per-cpu variable irqsave_flags,
-and bpf_spin_unlock() restores them from there. One word per cpu is enough
-as long as a cpu takes no second bpf_spin_lock before it releases the
-first.
+This commit came about because I locally had a build with COMPILE_TEST
+and various runtime hardening features (that don't make sense for a pure
+build test anyway) disabled - and objtool complained about some of the
+code as a result:
 
-bpf_list_head_free() and bpf_rb_root_free() take a second one. They lock
-the list or the tree that they free with __bpf_spin_lock_irqsave(), and
-they can run while a program holds a bpf_spin_lock of its own.
-bpf_list_add(), bpf_list_push_front(), bpf_list_push_back() and
-bpf_rbtree_add() drop the node when they fail. The drop frees a node that
-has no other reference, with its fields, and the node can have a list or a
-tree itself, like struct foo of the selftests' linked_list.h:
+   drivers/net/ethernet/freescale/dpaa2/fsl-dpaa2-eth.o: warning: objtool: dpaa2_eth_add_bufs+0x3f8: stack state mismatch: reg1[15]=-1+0 reg2[15]=-2-208
 
-  bpf_spin_lock(&glock)               irqsave_flags = on
-  bpf_list_add(&ghead, foo, prev)     prev is not in the list
-    bpf_list_head_free(&foo->head)
-      __bpf_spin_lock_irqsave()       irqsave_flags = off
-  bpf_spin_unlock(&glock)             restores off
+The reason seems to be that without the hardening features, objtool
+notices that gcc is doing really odd things with the 'page' variable,
+which is uninitialized in the path where 'ch->xsk_zc' is true.
 
-The program returns with irqs off.
+Now, this seems to be just objtool becoming confused about some ugly
+code, but that code is _also_ actively buggy in a different way, so
+let's just fix this all.
 
-Keep the flags of the two functions in a local variable, and take the lock
-with __bpf_spin_lock(). Both functions unlock before they drop the nodes,
-so nothing else runs between the save and the restore.
+What confuses objtool seems to be the stack slot for the uninitialized
+'page' variable - for the case where that variable isn't actually used.
+There is some shared error handling code that frees the previously
+allocated page or xsk buffers depending on previous state.
 
-A failed add drops the node since the commit below. Until bpf_list_add()
-existed, an add failed only for a node that a list or a tree still owned,
-with a reference of its own, so the drop freed the node only in a race
-with the release of that reference. bpf_list_add() fails for any node when
-@prev is not in the list.
+That code is ugly and worth fixing: just free the page or buffers in the
+context where they are actually allocated, not at some common point
+where you have to wonder "which one is it I'm supposed to free again?".
 
-Fixes: d2dcc67df910 ("bpf: Migrate bpf_rbtree_add and bpf_list_push_{front,back} to possibly fail")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Link: https://patch.msgid.link/178849392dfb8ddf82d7ba4259be6113349bdc2e.1795550092.git.memxor@gmail.com
+That gets rid of the objtool warning, because now gcc doesn't take messy
+and incomprehensible source code and turn it into messy and even more
+incomprehensible object code any more.  No more questionable stack
+frames with CFI information that blows objtool's little mind.
+
+But fixing that then makes a real bug more obvious: the freeing of the
+xsk buffers is buggy.  It frees the buffers that never got mapped:
+
+		for (; i < batch; i++)
+			xsk_buff_free(xdp_buffs[i]);
+
+and that looks sane enough: iterate over the unused part of the batch.
+
+But it's horrendously wrong, because it updates 'i'.
+
+And 'i' isn't some harmless little local loop counter.  It's the
+variable that is supposed to contain how many buffers have been
+successfully mapped.  So now that 'free the buffers we didn't map' loop
+ends up updating that counter, and after the loop 'i' will be the whole
+batch we allocated.
+
+So that loop first freed the buffers that failed to map, and then as a
+side effect said "all these buffers I just freed were successfully
+mapped" and they would be released to hardware.
+
+So objtool didn't actually find a real bug.  It just found code that was
+so ugly that it triggered a false positive.  And as is often the case
+with ugly code: people hadn't understood it either, and it was buggy.
+
+It's worth noting that the code is still ugly.  A variable name like 'i'
+is perfectly fine for some random anonymous loop iterator that is just
+that.  But when it has serious meaning outside the loop, you should give
+it a serious name that makes sense non-locally.
+
+This does not fix that kind of ugliness.  This is just the minimal fix
+for the objtool warning and the entirely incidental bug it then
+uncovered.  They had nothing in common except for the obfuscated C code
+contest entry.
+
+Fixes: 48276c08cf5d ("net: dpaa2-eth: AF_XDP RX zero copy support")
+Cc: Robert-Ionut Alexa <robert-ionut.alexa@nxp.com>
+Cc: Ioana Ciornei <ioana.ciornei@nxp.com>
+Cc: David S. Miller <davem@davemloft.net>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../net/ethernet/freescale/dpaa2/dpaa2-eth.c  | 28 ++++++++-----------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 9100283e2935e..13b0ee50254b3 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2254,6 +2254,7 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
- 			struct bpf_spin_lock *spin_lock)
- {
- 	struct list_head *head = list_head, drain, *pos, *n;
-+	unsigned long flags;
+diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+index 6f1046c9cc515..d81b014163fa3 100644
+--- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
++++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+@@ -1681,11 +1681,9 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 	struct device *dev = priv->net_dev->dev.parent;
+ 	u64 buf_array[DPAA2_ETH_BUFS_PER_CMD];
+ 	struct dpaa2_eth_swa *swa;
+-	struct page *page;
+ 	dma_addr_t addr;
+ 	int retries = 0;
+ 	int i = 0, err;
+-	u32 batch;
  
- 	BUILD_BUG_ON(sizeof(struct list_head) > sizeof(struct bpf_list_head));
- 	BUILD_BUG_ON(__alignof__(struct list_head) > __alignof__(struct bpf_list_head));
-@@ -2265,7 +2266,8 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
- 	 * section, and end up doing map ops that call bpf_list_head_free for
- 	 * the same map value again.
- 	 */
--	__bpf_spin_lock_irqsave(spin_lock);
-+	local_irq_save(flags);
-+	__bpf_spin_lock(spin_lock);
- 	if (!head->next || list_empty(head))
- 		goto unlock;
- 	list_for_each_safe(pos, n, head) {
-@@ -2277,7 +2279,8 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
- 	}
- unlock:
- 	INIT_LIST_HEAD(head);
--	__bpf_spin_unlock_irqrestore(spin_lock);
-+	__bpf_spin_unlock(spin_lock);
-+	local_irq_restore(flags);
+ 	/* Allocate buffers visible to WRIOP */
+ 	if (!ch->xsk_zc) {
+@@ -1695,14 +1693,16 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 			 * the entire page except for a tailroom reserved for
+ 			 * skb shared info
+ 			 */
+-			page = dev_alloc_pages(0);
++			struct page *page = dev_alloc_pages(0);
+ 			if (!page)
+ 				goto err_alloc;
  
- 	while (!list_empty(&drain)) {
- 		struct bpf_list_node_kern *node;
-@@ -2314,19 +2317,22 @@ void bpf_rb_root_free(const struct btf_field *field, void *rb_root,
- 	struct rb_root_cached orig_root, *root = rb_root;
- 	struct bpf_rb_node_kern *node;
- 	struct rb_node *pos, *n;
-+	unsigned long flags;
- 	void *obj;
+ 			addr = dma_map_page(dev, page, 0, priv->rx_buf_size,
+ 					    DMA_BIDIRECTIONAL);
+-			if (unlikely(dma_mapping_error(dev, addr)))
+-				goto err_map;
++			if (unlikely(dma_mapping_error(dev, addr))) {
++				__free_pages(page, 0);
++				goto err_alloc;
++			}
  
- 	BUILD_BUG_ON(sizeof(struct rb_root_cached) > sizeof(struct bpf_rb_root));
- 	BUILD_BUG_ON(__alignof__(struct rb_root_cached) > __alignof__(struct bpf_rb_root));
+ 			buf_array[i] = addr;
  
--	__bpf_spin_lock_irqsave(spin_lock);
-+	local_irq_save(flags);
-+	__bpf_spin_lock(spin_lock);
- 	orig_root = *root;
- 	bpf_rbtree_postorder_for_each_entry_safe(pos, n, &orig_root.rb_root) {
- 		node = rb_entry(pos, struct bpf_rb_node_kern, rb_node);
- 		WRITE_ONCE(node->owner, BPF_PTR_POISON);
- 	}
- 	*root = RB_ROOT_CACHED;
--	__bpf_spin_unlock_irqrestore(spin_lock);
-+	__bpf_spin_unlock(spin_lock);
-+	local_irq_restore(flags);
+@@ -1718,8 +1718,8 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 		 * of DPAA2_ETH_BUFS_PER_CMD. Bail out if the UMEM cannot
+ 		 * provide enough buffers at the moment
+ 		 */
+-		batch = xsk_buff_alloc_batch(ch->xsk_pool, xdp_buffs,
+-					     DPAA2_ETH_BUFS_PER_CMD);
++		u32 batch = xsk_buff_alloc_batch(ch->xsk_pool, xdp_buffs,
++						 DPAA2_ETH_BUFS_PER_CMD);
+ 		if (!batch)
+ 			goto err_alloc;
  
- 	bpf_rbtree_postorder_for_each_entry_safe(pos, n, &orig_root.rb_root) {
- 		obj = pos;
+@@ -1729,8 +1729,11 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 			swa->xsk.xdp_buff = xdp_buffs[i];
+ 
+ 			addr = xsk_buff_xdp_get_frame_dma(xdp_buffs[i]);
+-			if (unlikely(dma_mapping_error(dev, addr)))
+-				goto err_map;
++			if (unlikely(dma_mapping_error(dev, addr))) {
++				for (int j = i; j < batch; j++)
++					xsk_buff_free(xdp_buffs[j]);
++				goto err_alloc;
++			}
+ 
+ 			buf_array[i] = addr;
+ 
+@@ -1761,13 +1764,6 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 
+ 	return i;
+ 
+-err_map:
+-	if (!ch->xsk_zc) {
+-		__free_pages(page, 0);
+-	} else {
+-		for (; i < batch; i++)
+-			xsk_buff_free(xdp_buffs[i]);
+-	}
+ err_alloc:
+ 	/* If we managed to allocate at least some buffers,
+ 	 * release them to hardware
 -- 
 2.53.0
 
