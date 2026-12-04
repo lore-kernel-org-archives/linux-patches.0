@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387320;
-	b=iI56dSO2Dif5nrdvt9/uP+TIUvmcD9jZTAIA9aMC5o4DSe5dsM/La8SnRWKU79Uqh2J5
-	 7SjEbYRBPD1ggsPA/ksA5/TmT3BXZqbEqDgbeb5nKVc0BlFR5YM0rpP0hwhZxiRZA1ikZ
-	 jH4EcXEUHwFZ94oGHWoR/hJTs1IquRSxizUYkw8skNH53QZrO+TORviTE/TA3J9FLwMG6
-	 8F8MDy5R5IbQkj2HAV361dD1GL4qv4iSj9Lz7pGaMB/QsUfbUmMr3one+x96RAMzMF3sA
-	 EI4L0qr1CngfNVcTM+W6BoJHo6GXYzMCB93r2uezve0myC5qipxa8wVzlDs8+7WPOCg==
+	t=1796387322;
+	b=Zdk++2VT3ymyC2V4H+Mmr+ISEqiZeDXh2yKRi0c6xgCP8vMRocnkDA7xTP1+B2ECNrhq
+	 BCxAlkSFd8mVPMGsplk02msMwy/o+u5DHTx8us2AWZQgTK0I3l4LCOQ0vCYdqRDtU3IMM
+	 8o6cpsOeJxeSDscAOWkbUcCQONwU/drJFuoWpbQgYJ+qqb5t6BOOkxn4qRaPYL0cyC3Y2
+	 67XrG4mCc5+z9HgjIzAX8ncqZYhGovKEZHmhcBjo4tSBw4cEIk/7jtPu3GFXg87qXeLcz
+	 B3ADVk1QeHJf1wDv2XxQhRp5ESMpAOgwYWdKHGfaJqv+KDhOpXWgtGm2cq0O+7gJ3dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387322;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TSOG5swMqvQdgXRIplNjVvRRVSKBoW5qxGVqnUimSNY=;
-	b=EewcW1DKGdmKvLIM2LcGlE1qtIcFMw/Z4y92G0m8kmQBT0AKp/BSJZa5w9xM4N4+cLuu
-	 DKgcF41q/B1JPyFnGTXA4LhJIToY0GqxdQ4M4ibm8ljYAfu0G1fdKdp+eKHEml5uPH2Tc
-	 7MJLoYAa894M73ZsoRDVdMwrb3hIqqBhE5qLIs9HFH4eqyed9VL6glz1Zic+jVtXDtBvB
-	 Iso27ehoR3TIylgYrKPhEnNKN/jaXTQr6j/o/sa+kYFKYDggHqQ7JVnvIs1KyNL7MUwbL
-	 +kUrUvme8WLIQhxxGMp24pGVUtegi3g7Uc4UcgDecLmgmac5KRxXoKXqSHI7toVUslg==
+	bh=J1qwxg66pZNaH7uyfnbKljc0TeYIS5sPHnwLshJ02ac=;
+	b=u7XOil/y2ouSNd98z6n0/2v5aor+XAI7ozydhwDPT+o1RfNFsxSqmtCf6BsQ2/c/rk7W
+	 JJTTDgp4SAC/3cVB0wS3RtBlV1HZqT+lGaarHSnYHWaB3eigpRIcPaCRxEn7FtDSeKHAd
+	 sjceish93IsIrrkD9qMcztWKZL94t+BZIFvHw5ZXXCSn1TqfQ/u8ROn0+5TIYByWTgtzM
+	 WazbxU5Q1uIH2ZZ00RlyQEM2vksELOlFvnc/D4l94jpM4lF6ErPtZqV1na9zgy+yYCd9A
+	 nrrH3LfMAKhCp+AeWHlmXNxbYO4slkLspmNjF+o2FgOkb9RQZUq06Q5ik2WbG2crbIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cCOK619f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pr5Lxh3m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C318606A322;
-	Fri,  4 Dec 2026 12:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5FB606A322;
+	Fri,  4 Dec 2026 12:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cCOK619f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 263F31F000CE;
-	Fri,  4 Dec 2026 12:28:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pr5Lxh3m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1521F000C2;
+	Fri,  4 Dec 2026 12:28:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387319;
-	bh=TSOG5swMqvQdgXRIplNjVvRRVSKBoW5qxGVqnUimSNY=;
+	s=korg; t=1796387322;
+	bh=J1qwxg66pZNaH7uyfnbKljc0TeYIS5sPHnwLshJ02ac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cCOK619fV/oTTZA6mjMZZl7FKOifYX8rTUa9Y6Tf1e3O/H+wnSeqLjMWA/xVmm/Uh
-	 vNAjElq/28WWup1UkwDmM7dVwgn6UqmcrJC3oMLIJyOS2BDnJ9A72jd0Fl5RG/lQ0f
-	 iIL9YAPtZCA9ad011V8Y713OydJg0C2jSRfG7Gko=
+	b=pr5Lxh3mOV1k+qTYH4cyOORgjpJJUJ8bxLEyD2+F9H3jx8kVXSSOUMhKg0beKOL+X
+	 jYlz4GWJ7zTTh2fBxBA2T+UhNMFQ2tBJxCLv+sf2VB0xYQu3/HZGEvzYW/A5P2zJCr
+	 SxMUt3m3VMpXmb+7MMFX2vIt8gFmtLQfTmVTs9FY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+9ea34da5ca6100593c90@syzkaller.appspotmail.com,
-	Kalpesh Solanki <skalpesh942@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Ofri Zangi <ofriz@xsightlabs.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0197/1059] tun: disallow setting IEEE 802.15.4 and 6LoWPAN link types via TUNSETLINK
-Date: Fri,  4 Dec 2026 18:55:28 +0900
-Message-ID: <20261204100649.383685563@linuxfoundation.org>
+Subject: [PATCH 6.1 0198/1059] tls: fix async encryption race on weakly ordered architectures
+Date: Fri,  4 Dec 2026 18:55:29 +0900
+Message-ID: <20261204100649.411830503@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,69 +68,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kalpesh Solanki <skalpesh942@gmail.com>
+From: Ofri Zangi <ofriz@xsightlabs.com>
 
-[ Upstream commit 968f2b94a5964b75d9c0da84523e42530c1891f0 ]
+[ Upstream commit a2fd526d644233d6a892c28173f07c61e21e4c93 ]
 
-A userspace application can set the link type of a TUN/TAP interface
-to ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, or ARPHRD_6LOWPAN
-via ioctl(fd, TUNSETLINK, arg) because tun_get_addr_len() explicitly
-recognized these types.
+With async encryption, a record can be transmitted without its TLS
+header on weakly ordered architectures such as arm64, because the
+consumer may observe rec->tx_ready set while still seeing the old
+scatterlist entry.
 
-However, TUN devices cannot function as genuine IEEE 802.15.4 or 6LoWPAN
-interfaces:
+tls_encrypt_done() restores the TLS header in the scatterlist entry
+(sge->offset -= prot->prepend_size, sge->length += prot->prepend_size)
+and then publishes the record with smp_store_mb(rec->tx_ready, true).
+On another CPU, tls_tx_records() checks rec->tx_ready with READ_ONCE()
+and then reads the entry in tls_push_sg().
 
-1. They lack wpan_phy, channels, PAN IDs, and MLME operations, and tun
-   never initializes dev->ieee802154_ptr or dev->ml_priv. When an
-   unprivileged user creates a TUN interface in a user+net namespace,
-   changes its link type to ARPHRD_IEEE802154, and issues a netlink dump
-   request (such as IEEE802154_LLSEC_LIST_KEY),
-   ieee802154_llsec_dump_table() unconditionally dereferences
-   dev->ieee802154_ptr / ieee802154_mlme_ops(dev), triggering a supervisor
-   null-pointer dereference / general protection fault. Similar
-   dereferences occur across net/ieee802154/nl-phy.c (ieee802154_del_iface)
-   and net/ieee802154/socket.c.
+Nothing orders these accesses. The barrier in smp_store_mb() comes
+after the tx_ready store, so it does not order the earlier scatterlist
+update before it. On the reader side, READ_ONCE() does not order the
+later loads of sge->offset and sge->length. The reader can therefore
+see tx_ready set together with the old offset and length, and pushes
+the record without its header.
 
-2. Similarly, the 6LoWPAN subsystem assumes via lowpan_dev(dev) that
-   netdev_priv(dev) is struct lowpan_dev. On a TUN device, netdev_priv(dev)
-   is struct tun_struct. On netdev events (such as NETDEV_DOWN in
-   net/6lowpan/core.c:lowpan_device_event), it clears bits in
-   lowpan_dev(dev)->ctx.table flags, which corrupts private memory inside
-   tun_struct.
+Publish tx_ready with smp_store_release() in tls_encrypt_done() and read
+it with smp_load_acquire() in tls_tx_records(), so that observing
+tx_ready guarantees the restored scatterlist entry is visible. Keep the
+full barrier that smp_store_mb() provided as an explicit smp_mb(), as
+it is still needed to order the tx_ready store before the tx_list head
+check.
 
-Rather than scattering checks across subsystems, fix the issue at the
-source: disallow setting ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, and
-ARPHRD_6LOWPAN via TUNSETLINK by returning -EINVAL. Cast arg to unsigned
-short in the comparison to prevent upper-bit truncation bypasses (e.g.
-arg = ARPHRD_IEEE802154 | 0x10000).
+The issue was discovered during development on an arm64 system.
+A curl download test over kTLS failed with:
 
-Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
-Reported-by: syzbot+9ea34da5ca6100593c90@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9ea34da5ca6100593c90
-Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261109083037.22337-1-skalpesh942@gmail.com
+  curl: (56) OpenSSL SSL_read: error:0A00010B:SSL routines::wrong version number, errno 0
+
+Fixes: a42055e8d2c3 ("net/tls: Add support for async encryption of records for performance")
+Signed-off-by: Ofri Zangi <ofriz@xsightlabs.com>
+Link: https://patch.msgid.link/20261108-tls-async-tx-ordering-v1-1-f9a1844ca88e@xsightlabs.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/tls/tls_sw.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 22f35e92f5424..df786382da6b1 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -3244,6 +3244,10 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
- 			netif_info(tun, drv, tun->dev,
- 				   "Linktype set failed because interface is up\n");
- 			ret = -EBUSY;
-+		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
-+			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
-+			   (unsigned short)arg == ARPHRD_6LOWPAN) {
-+			ret = -EINVAL;
- 		} else {
- 			ret = call_netdevice_notifiers(NETDEV_PRE_TYPE_CHANGE,
- 						       tun->dev);
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index 2aeeeca57da65..6354cb42cbe13 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -435,7 +435,8 @@ int tls_tx_records(struct sock *sk, int flags)
+ 
+ 	/* Tx all ready records */
+ 	list_for_each_entry_safe(rec, tmp, &ctx->tx_list, list) {
+-		if (READ_ONCE(rec->tx_ready)) {
++		/* Pairs with smp_store_release() in tls_encrypt_done() */
++		if (smp_load_acquire(&rec->tx_ready)) {
+ 			if (flags == -1)
+ 				tx_flags = rec->tx_flags;
+ 			else
+@@ -505,8 +506,14 @@ static void tls_encrypt_done(crypto_completion_data_t *data, int err)
+ 	if (rec) {
+ 		struct tls_rec *first_rec;
+ 
+-		/* Mark the record as ready for transmission */
+-		smp_store_mb(rec->tx_ready, true);
++		/* Mark the record as ready for transmission. Pairs with
++		 * smp_load_acquire() in tls_tx_records(): the sge
++		 * offset/length update above must be visible before tx_ready.
++		 */
++		smp_store_release(&rec->tx_ready, true);
++
++		/* Order the tx_ready store before the tx_list head check */
++		smp_mb();
+ 
+ 		/* If received record is at head of tx_list, schedule tx */
+ 		first_rec = list_first_entry(&ctx->tx_list,
 -- 
 2.53.0
 
