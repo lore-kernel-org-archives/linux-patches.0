@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387858;
-	b=M9m1chDyoRdyB1KORTIcgW+7B0yUZHhAHsIPaDlIcmfGqIpQNMv8Jy5c/YvG8wtAPHYA
-	 wC4MJvXF2LW2LjxJftgm7kJjYzSD47ekF25mAni5ivhVCPlffJCZ1MKkLV1Vy6rX0iom7
-	 r1z/BZMVJ7TbwbP0gPKXOihjwSZ2/j71eqvACdbAbhbdEpsiJZIop2nMuqt74u6GOQV+N
-	 kKpdyig7sZONPj275ophXtl1fTMEbzsR0myKxKlLTj3Y5yIxGCrRWeJJpPWh1ib+dLjom
-	 5hZPYn7eHgmC8heU86UvQmh/Yu52c/KS91/BFxUP/2lUNQlzZwwVcQFY17QOH8NYRnw==
+	t=1796387861;
+	b=LB0ewo6rE+AWEitdmTibgrXXnlhe0DWnKxbW9oRlzKPt9R2MmocHx54f28GZOdea4sTr
+	 xuK/1oPu+uwYBFLt+GrJISn47wYaJdMylTo1RVuo60bPfqoQJGTL0iNpyhjcv+Qzr/oxi
+	 i5ave2ZDoCWOXD6ChSHkNZFIexyaJ5z5IJuSXiDQ8iqq9MHtJxwVp8k7mGmWNprs9R9Mg
+	 ++ELaAVCbP+onvUZ+7oV964uY0XAkrjmH6R6+8yuvVPRXx/Kn5MOAgfx+HMLFM7GKFJ+6
+	 4Ck/4yvtIwMmJpATHVSVQ0J042wgnDULWUWZ6x9AaMSGGfrUUGgrf0RqGFLwgHwQ9BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jyo2rNrYoojnrfaTDvRntlyqpqUQZ1HPvpyI34gOZ/c=;
-	b=mbG8NbNTyBgePQei/nWi3CV1a0tyT9IcLbrHNga/6UTRUHKK2Q+QEaWEt3GSs9bIzm4n
-	 SN8Znw8me1MpynTbUtq2/g/Pl0EcZFCK2ftzk59Ficv8DC3+JLl1YSSA0uhgnDjpLmJrz
-	 +nC15tqGgI68UDxJ6I0wRnyjdEOyRBWXtWQm7d7TNURSGyJYJzYkrbVREaxrHTBdIDQg6
-	 u1iYaRpnzPR3aQBeaCSRkwfU71D7LYeWw+pdZcd3EFtNmsMHCjWoCLNIZ1ZBfCr5kZMu2
-	 V21wqxGJsVqX/uirIbStFAReYkqsLneuOCQjtH43gNV2vDeIspVDYrYGsy2a5yTl5Fw==
+	bh=H2tGr7o+ZJcLffUp6Qc6Z2nNaRG/o7gGU7hxRX2KmNA=;
+	b=dsBljgm0kPBh68Cp2XzHDi6J3rHQ4Bzn8TZUje4b7+54KDAIG9jFr+b6amBFT/lP+H5U
+	 xhpKhNipFPbq8xrI5yeybmnb3HfFCxrL6kgehXr6Hb8a9QUaPYlBw0teHAiK2jGRJ4qTk
+	 uvaFzVJavFctRjLNQ7Su/BdVDn53sUy9fIxklYTYaxScUpkdV4N43x9vujdFNDthSn8y/
+	 Fof7Fhg7Sw/77SsM9Scu/FhHi1YBZYgnt9hPL8jSfr2oP6+kPklkg8ysu4q5iBd4g+JhR
+	 9gs6JEuDsHoVeEueXbi6xoZtlzv6scYigdMKkPB+bVl0tlMbnVoJ3kBgDd7IHsoVjOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ynq0Lo3q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bbCAsKZ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD04C606A322;
-	Fri,  4 Dec 2026 12:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211D9606A322;
+	Fri,  4 Dec 2026 12:37:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ynq0Lo3q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37FA11F000CE;
-	Fri,  4 Dec 2026 12:37:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bbCAsKZ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762241F000C2;
+	Fri,  4 Dec 2026 12:37:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387858;
-	bh=jyo2rNrYoojnrfaTDvRntlyqpqUQZ1HPvpyI34gOZ/c=;
+	s=korg; t=1796387860;
+	bh=H2tGr7o+ZJcLffUp6Qc6Z2nNaRG/o7gGU7hxRX2KmNA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ynq0Lo3qgg+PvnUDVGgbV3jlhsU+f0uZ9prGJubdzFCCj+y3asIRFvb+RLdQNMvqN
-	 Ku2t0Ogm0ybMPFdRTIscfE5hIAplmoQbd6t4bc+5bYtcteXI8+hZDbJXVfcFNDwvsW
-	 o7lCYi4Lev0SeuBHxBfuQNuwG31nfQY4kuVahb0o=
+	b=bbCAsKZ0cQ/6VudJA9o67NGzAkR+zfCoU8oasCz6Dw54SSgMWjdJ/JEHIAIzpXNik
+	 +c2NnAZtbzNv8lv+NJ59HGsSwC3PikfngAAmwyybxcTGG2PoAV1MQ9X2poIe5q7H6L
+	 ii2LahkQFW/80i1kRHiM3fRX3o6NDbnpxtLDjWJY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -47,9 +47,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Remi Bernon <rbernon@codeweavers.com>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0387/1059] perf symbol: Fix symbol loading from libbfd
-Date: Fri,  4 Dec 2026 18:58:38 +0900
-Message-ID: <20261204100654.331292530@linuxfoundation.org>
+Subject: [PATCH 6.1 0388/1059] perf symbol: Add missing symsrc__destroy() for libbfd
+Date: Fri,  4 Dec 2026 18:58:39 +0900
+Message-ID: <20261204100654.357963379@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,13 +73,11 @@ Content-Transfer-Encoding: 8bit
 
 From: Namhyung Kim <namhyung@kernel.org>
 
-[ Upstream commit f814d9e6cdbef6413a72d6dd6d5e4e79e815cf44 ]
+[ Upstream commit 35477b351e6a697c85dc7d37e5081621889f8e40 ]
 
-The dso__load() should return a positive number (number of symbols
-loaded) when it succeded to load symbols.  But dso__load_bfd_symbols()
-only returns 0 and it's hard to check if it actually loaded symbols or
-not.  Let's return the value of dso__has_symbol() and check it in
-dso__load() so that it can return 1 for success.
+When libbfd loaded symbols and there's a pending syms_ss, it'd be lost
+or overwrite existing symbols.  Let's destroy it before breaking the
+loop so that it can safely return from the function.
 
 Closes: https://lore.kernel.org/r/sashiko-outbox-162540@kernel.org
 Fixes: eac9a4342e5447ca ("perf symbols: Try reading the symbol table with libbfd")
@@ -88,50 +86,32 @@ Reviewed-by: Ian Rogers <irogers@google.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 Cc: Remi Bernon <rbernon@codeweavers.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-[ sashal: Moved the libbfd code's hunk into the older symbol.c layout, used old-style dso field accesses, and adjusted the test's dso__find_symbol_by_name() call to lack the idx argument. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/pe-file-parsing.c | 2 +-
- tools/perf/util/symbol.c           | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ tools/perf/util/symbol.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/tests/pe-file-parsing.c b/tools/perf/tests/pe-file-parsing.c
-index c09a9fae16897..0a9c08ee7db74 100644
---- a/tools/perf/tests/pe-file-parsing.c
-+++ b/tools/perf/tests/pe-file-parsing.c
-@@ -58,7 +58,7 @@ static int run_dir(const char *d)
- 	TEST_ASSERT_VAL("Failed to get dso", dso);
- 
- 	ret = dso__load_bfd_symbols(dso, debugfile);
--	TEST_ASSERT_VAL("Failed to load symbols", ret == 0);
-+	TEST_ASSERT_VAL("Failed to load symbols", ret > 0);
- 
- 	dso__sort_by_name(dso);
- 	sym = dso__find_symbol_by_name(dso, "main");
 diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index b434f2398df5a..2550f62e98d72 100644
+index 2550f62e98d72..ee984bb80f6b4 100644
 --- a/tools/perf/util/symbol.c
 +++ b/tools/perf/util/symbol.c
-@@ -1693,7 +1693,7 @@ int dso__load_bfd_symbols(struct dso *dso, const char *debugfile)
- 	symbols__fixup_duplicate(&dso->symbols);
- 	dso->adjust_symbols = 1;
+@@ -1916,7 +1916,7 @@ int dso__load(struct dso *dso, struct map *map)
  
--	err = 0;
-+	err = dso__has_symbols(dso);
- out_free:
- 	free(symbols);
- out_close:
-@@ -1914,8 +1914,8 @@ int dso__load(struct dso *dso, struct map *map)
- 		if (nsexit)
- 			nsinfo__mountns_enter(dso->nsinfo, &nsc);
- 
--		if (bfdrc == 0) {
--			ret = 0;
-+		if (bfdrc > 0) {
-+			ret = 1;
- 			break;
+ 		if (bfdrc > 0) {
+ 			ret = 1;
+-			break;
++			goto out_destroy;
  		}
  
+ 		if (!is_reg || sirc < 0)
+@@ -1969,6 +1969,7 @@ int dso__load(struct dso *dso, struct map *map)
+ 			ret += nr_plt;
+ 	}
+ 
++out_destroy:
+ 	for (; ss_pos > 0; ss_pos--)
+ 		symsrc__destroy(&ss_[ss_pos - 1]);
+ out_free:
 -- 
 2.53.0
 
