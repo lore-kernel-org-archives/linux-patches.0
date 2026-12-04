@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386041;
-	b=oy1bxxIMjF6il5sYa7ONcJKYsfvhRG2ASTEMUl3mJhQCCicSxOMHxvGt9OS7EHuVAREN
-	 1D44N8G5/8zh9232T2o642Amo5zVmdE9M4CLl9TzrHkEcQElidKgrFaHOd4q2R8jRasGU
-	 oKpdMUm1kwZE+3pbfOt13ipLFQBViwTWgeUWcnw0pMZs3TmWvJ5b4VJEo+HLTu+BMM7SU
-	 RWPiOi3AV90jm0izudddHwljBocWjE0y9zMi5RS+7jrjimu5PCRXjXZm9T6f0z6ptftUP
-	 MwOiYtaNy+MUT7AEF5aXlsYrXS50s/jbFTZveF0tMEo2Zv4xhr60glMdtRtIA7MtPUg==
+	t=1796386043;
+	b=l3zrX0Bcs3Yvf5IuJswC2poh8K0JWYu7deb0ynQyec7/mEq6wXHIkwBBehI+DKxJYQiD
+	 nBWO5bKNp2R6BrsqjkMar3+26X7OWgJy70SK3M5MiOQq69mJHtVRsSG++AoKpWfIzhbFR
+	 weo0OvlWjbwMgNB39f1bIMfuiiw2ijN83rtptrnI8rCDmzQwUMaDZPdPttly+d4R7mfwm
+	 e7Rhud0DRey9coolf/A4Ynj3Ixg+UUxUnN6vYholnKhg3TGlS7hTpdJ21q0a6sl4bSrkS
+	 HFtq317/bTbFka29RUDla/+/s6OJywl4suKVPLo3Q2pmUEvXLS3xnA//nDFOeYWimiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386043;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=29fgsjk/bRCnepN3BX5cYj61HI7JiG6zHMIyJ25dedY=;
-	b=eTMBtJJw7YH6jJZ0e3C9Duew2yZBo4wwuv/9ZK2Hn5SiVNFz5oTdgXrsj1TKn2NUcb/h
-	 tszTHZykX/tYctmjOWOEMbtnjz32l583p8QdmzMlrtDHqi5FXOt0YNHYekhkCyqcKlND0
-	 UiJNatrZmRbXpfNcqh5XUdzVcmk7szOLDoXQudtksBxMsp55gZg8L6uW/qmL3bJhFs0mQ
-	 ADXceCWTbL4vkQpETWdxuM4mjclbxRWMADxpIWPAkOnVa2xgiUXEq+ZZqCE2zFOatua+S
-	 HMTfGQoBpZI5OuiYu3oQHQ8Xu28W3xQ8au1I6toXIx8XZ6XZuTROUyVv9ZEsZyG/Mcg==
+	bh=UXQRfXOpcC3tLbWfTFt6ufP5NZxlGQaXJL2wYMysWmA=;
+	b=4XF6ZP538V4dxcc3uclKqqtQCg3ErGhuS5LJZ17XvdnPxcKL8TCpXOX8HEMA9o5jzOrA
+	 dAURBm+H+yZW1PCfeQ8F0ZxPhS8Gbq5SvnjtYwcIYxQPM9IxPtDbm7Qa/OcQ93FRtiODp
+	 d66ag+/7H2szW/EWciYP6L3jDLGA1BPjZWa1AEbymbY8IFpQ7lF10xsxa0EvUu7SqXcL2
+	 CI6aHLxLED7EDNeAYaCux6Wr6iNe1OQF9JNKpdUQFDLTbZ/UjKDcxuU4PjAttvQDzSKzJ
+	 YgbS/Nrx5LYTQZBhvgKXVKVfzoAg0pJ7DTuJYqQ8ZpjROoSWf9tYcYJpOCCw/biHIfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NEVtPEA8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N24Mbu8l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D61606A322;
-	Fri,  4 Dec 2026 12:07:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4EC606A322;
+	Fri,  4 Dec 2026 12:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NEVtPEA8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F501F000CE;
-	Fri,  4 Dec 2026 12:07:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N24Mbu8l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95A21F000C2;
+	Fri,  4 Dec 2026 12:07:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386041;
-	bh=29fgsjk/bRCnepN3BX5cYj61HI7JiG6zHMIyJ25dedY=;
+	s=korg; t=1796386043;
+	bh=UXQRfXOpcC3tLbWfTFt6ufP5NZxlGQaXJL2wYMysWmA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NEVtPEA8n4aB/ArblBYsH5owIbLheqFi1KV5ySWJh11CDAbOINOFgKNZgzxpjxheZ
-	 pl955MmqNle9ulj3xOOEy/Xd1u2w9nTMEunws/y6Wf0TYTy+hXl9GkWdJJYaJheQAS
-	 hquWG54PhqJifNl8kaYSX9O7fxIMGbDfZxKMqO00=
+	b=N24Mbu8labMPZ2PLrLpnBjpMuQiPIcCjgf1iSkEzVdjXMMWZRlQsngmSnp86NbzPD
+	 0a++1mCyy1rP9ZkyXoyi+lIcfiYARLWCBTRbYtpaN+tRUVziUTe9nReZru/7yoVTT2
+	 65hlETcMhHhwsfCu77dxN6hXWqd0oQTmxJ9h3zlc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0800/1167] tracing/probes: Enable newly appended probe when target event is enabled
-Date: Fri,  4 Dec 2026 19:03:47 +0900
-Message-ID: <20261204100722.964457043@linuxfoundation.org>
+Subject: [PATCH 6.6 0765/1167] KEYS: Expand key->{datalen,quotalen} to unsigned int
+Date: Fri,  4 Dec 2026 19:03:12 +0900
+Message-ID: <20261204100722.010156200@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,134 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit 72d3a5cb0cd7335553549aaffecc683e3ecc0c43 ]
+[ Upstream commit 4a65eaf146f0d10ebaa88cfaef9c3b24f93766d9 ]
 
-Unlike kprobe events, fprobe and uprobe events only register their
-underlying probes when the trace event is enabled. When a new probe is
-appended to an existing multiprobe fprobe or uprobe event that is
-already enabled, the appended probe is linked into the event's probe
-list without being registered.
+In key_alloc() and key_payload_reserve(), key->quotalen and key->datalen
+can receive values larger than USHRT_MAX.
 
-As a result, the newly appended probe never fires until the event is
-disabled and re-enabled. Moreover, disabling an fprobe event calls
-unregister_fprobe() on the unregistered fprobe, and opening or closing a
-perf event on an enabled uprobe event dereferences a NULL tu->uprobe in
-uprobe_apply().
+Example:
 
-Register and enable the newly appended fprobe or uprobe immediately when
-the target event is already enabled.
+  keyctl new_session >/dev/null
+  owner=$(keyctl newring owner @s)
+  keeper=$(keyctl newring keeper @s)
 
-Link: https://lore.kernel.org/all/179455849798.403392.135678786198324285.stgit@devnote2/
+  for ((i=0; i<16384; i++)); do
+      key=$(keyctl add user "k$i" x "$keeper")
+      keyctl link "$key" "$owner"
+  done
 
-Fixes: 41af3cf587f4 ("tracing/uprobe: Add multi-probe per uprobe event support")
-Fixes: 2db832ec9090 ("tracing: fprobe-events: Register fprobe-events only when it is enabled")
+  awk -v uid="$(id -u):" '$1 == uid {print $NF}' /proc/key-users
+  keyctl clear "$owner"
+  awk -v uid="$(id -u):" '$1 == uid {print $NF}' /proc/key-users
+
+Because key->datalen wraps around 65535, the quota refunded upon clearing
+is truncated, causing quota bytes to leak in /proc/key-users.
+
+Change the types of key->datalen and key->quotalen from unsigned short to
+unsigned int so that they can carry the full payload length without
+truncation.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Dropped the fprobe hunks, which fix code this tree lacks, and hand-applied the uprobe fix using this tree's tu->inode/uprobe_register() API and three-argument filter_func_t. ]
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reviewed-by: David Howells <dhowells@redhat.com>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Link: https://lore.kernel.org/r/20261020174325.2229448-2-jarkko@kernel.org
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+[ sashal: Replaced the smb_EIO1()/smb_EIO2() error-trace helper calls with a plain rc = -EIO since those helpers don't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_uprobe.c | 71 +++++++++++++++++++++++--------------
- 1 file changed, 45 insertions(+), 26 deletions(-)
+ fs/smb/client/cifsacl.c | 6 +++---
+ include/linux/key.h     | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
-index 9b2348bcea154..3adbf674fca24 100644
---- a/kernel/trace/trace_uprobe.c
-+++ b/kernel/trace/trace_uprobe.c
-@@ -434,6 +434,36 @@ static bool trace_uprobe_has_same_uprobe(struct trace_uprobe *orig,
- 	return false;
- }
- 
-+typedef bool (*filter_func_t)(struct uprobe_consumer *self,
-+				enum uprobe_filter_ctx ctx,
-+				struct mm_struct *mm);
-+
-+#ifdef CONFIG_PERF_EVENTS
-+static bool uprobe_perf_filter(struct uprobe_consumer *uc,
-+				enum uprobe_filter_ctx ctx, struct mm_struct *mm);
-+#else
-+#define uprobe_perf_filter NULL
-+#endif
-+
-+static int trace_uprobe_enable(struct trace_uprobe *tu, filter_func_t filter)
-+{
-+	int ret;
-+
-+	tu->consumer.filter = filter;
-+	tu->inode = d_real_inode(tu->path.dentry);
-+
-+	if (tu->ref_ctr_offset)
-+		ret = uprobe_register_refctr(tu->inode, tu->offset,
-+				tu->ref_ctr_offset, &tu->consumer);
-+	else
-+		ret = uprobe_register(tu->inode, tu->offset, &tu->consumer);
-+
-+	if (ret)
-+		tu->inode = NULL;
-+
-+	return ret;
-+}
-+
- static int append_trace_uprobe(struct trace_uprobe *tu, struct trace_uprobe *to)
- {
- 	int ret;
-@@ -453,10 +483,22 @@ static int append_trace_uprobe(struct trace_uprobe *tu, struct trace_uprobe *to)
- 
- 	/* Append to existing event */
- 	ret = trace_probe_append(&tu->tp, &to->tp);
--	if (!ret)
--		dyn_event_add(&tu->devent, trace_probe_event_call(&tu->tp));
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	if (trace_probe_is_enabled(&tu->tp)) {
-+		ret = trace_uprobe_enable(tu,
-+			trace_probe_test_flag(&tu->tp, TP_FLAG_PROFILE) ?
-+			uprobe_perf_filter : NULL);
-+		if (ret) {
-+			trace_probe_unlink(&tu->tp);
-+			return ret;
-+		}
-+	}
-+
-+	dyn_event_add(&tu->devent, trace_probe_event_call(&tu->tp));
-+
-+	return 0;
- }
- 
- /*
-@@ -1087,29 +1129,6 @@ print_uprobe_event(struct trace_iterator *iter, int flags, struct trace_event *e
- 	return trace_handle_return(s);
- }
- 
--typedef bool (*filter_func_t)(struct uprobe_consumer *self,
--				enum uprobe_filter_ctx ctx,
--				struct mm_struct *mm);
--
--static int trace_uprobe_enable(struct trace_uprobe *tu, filter_func_t filter)
--{
--	int ret;
--
--	tu->consumer.filter = filter;
--	tu->inode = d_real_inode(tu->path.dentry);
--
--	if (tu->ref_ctr_offset)
--		ret = uprobe_register_refctr(tu->inode, tu->offset,
--				tu->ref_ctr_offset, &tu->consumer);
--	else
--		ret = uprobe_register(tu->inode, tu->offset, &tu->consumer);
--
--	if (ret)
--		tu->inode = NULL;
--
--	return ret;
--}
--
- static void __probe_event_disable(struct trace_probe *tp)
- {
- 	struct trace_uprobe *tu;
+diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+index d88869d99dfe9..bcbc963fe47a2 100644
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -319,7 +319,7 @@ id_to_sid(unsigned int cid, uint sidtype, struct smb_sid *ssid)
+ 		goto out_revert_creds;
+ 	} else if (sidkey->datalen < CIFS_SID_BASE_SIZE) {
+ 		rc = -EIO;
+-		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu)\n",
++		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u)\n",
+ 			 __func__, sidkey->datalen);
+ 		goto invalidate_key;
+ 	}
+@@ -336,7 +336,7 @@ id_to_sid(unsigned int cid, uint sidtype, struct smb_sid *ssid)
+ 	ksid_size = CIFS_SID_BASE_SIZE + (ksid->num_subauth * sizeof(__le32));
+ 	if (ksid_size > sidkey->datalen) {
+ 		rc = -EIO;
+-		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu, ksid_size=%u)\n",
++		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u, ksid_size=%u)\n",
+ 			 __func__, sidkey->datalen, ksid_size);
+ 		goto invalidate_key;
+ 	}
+@@ -431,7 +431,7 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
+ 	 */
+ 	BUILD_BUG_ON(sizeof(uid_t) != sizeof(gid_t));
+ 	if (sidkey->datalen != sizeof(uid_t)) {
+-		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu)\n",
++		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u)\n",
+ 			 __func__, sidkey->datalen);
+ 		key_invalidate(sidkey);
+ 		goto out_key_put;
+diff --git a/include/linux/key.h b/include/linux/key.h
+index 3c936cbd6b258..146e98f5fe764 100644
+--- a/include/linux/key.h
++++ b/include/linux/key.h
+@@ -219,8 +219,8 @@ struct key {
+ 	kuid_t			uid;
+ 	kgid_t			gid;
+ 	key_perm_t		perm;		/* access permissions */
+-	unsigned short		quotalen;	/* length added to quota */
+-	unsigned short		datalen;	/* payload data length
++	unsigned int		quotalen;	/* length added to quota */
++	unsigned int		datalen;	/* payload data length
+ 						 * - may not match RCU dereferenced payload
+ 						 * - payload should contain own length
+ 						 */
 -- 
 2.53.0
 
