@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387239;
-	b=Wgr3ra99xBK/WUoGwTHkz3uFtEOLOxdQY8ukJObFW/bZ6/mTtuZ4tdEGrmu6+5UQCZ/9
-	 +Xd3UurztXLq2/UINUjpljCpg5gUFZD3Q/IyjsUaqwNGzDHoi0wXHZ+ulYBF+DZ9RhNwk
-	 wGlHVOtYlvxKTNISHUWmE3EFQJFdWuohSrlgBr6j9DXtxo6jZZVZtKdbo3tnLmFd/PeiN
-	 9ZJzApAjk87+Yl9W/teFf+KYXMd6iuFjuBFRVuduaorZItc6V5o5zq6f2M5wRydZ9ET9e
-	 uG0mxB2FA+cF6tOvAJ17yrSsGRqi/CF6LYGmWskR0j5TDQ3x3+TFdRtto4EWiuiaatw==
+	t=1796387241;
+	b=FZRVLFUH8Q731rjFNOsJKtBTO31Bd6wsUi9ho7Mgj2cblW/5rtMbv7MTXENO+N2t8f3+
+	 0mFBIvWxemSeWvwJCVV2ZGlD7o7pe9Jw4g34LiNRUMBZ5WrPWK2/mzm2SIIwvQAWvwE/e
+	 5jIFJoUxrj7y+jZ7Ar3MMWQYkBzoNVPr41kpaLaDlunK/fPirQd4usombcXEH+b9rnw/P
+	 ETVTTGRNraoYllPdih937HWMEPBg8iVXGEVA8jNStQiCUwWIT3wAgAVxq2Mn67LV7uyx/
+	 +McsfpG7gJmLz/0k5HqPzREiXKs+Qv1o8Clqpk9O2x72belRM+vNI7HpgkYUhXzXcOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lPiTdFpbFtSi2UPisO11rNTt0Ibe/L2dedo85DQ9zBE=;
-	b=e3WEo9Qzxzh447yp6OW4bgf2OKrzoo9eL2XuULJ4xz75JJ/AHCDXezItG9FvHD3M9wrg
-	 BxoOniDy2TTAY0/hKde24rjksExLNuQTEUH05wbTocPKyNy3c5ncdjdhm/1IerJNhwUnM
-	 kvPHmVnF54AVnx8f1vhx+grLzvUc5xfm0SAL0ZA5K3ZotQ9XSbg00fG++xex1L4P/Dw+O
-	 yHGJv24AY2Z6c8vjwx+00/sxKjFZ1g/kSxy1c1497c7tINqhI65bw0ogdSzm3DC+XmtqO
-	 GQ1N1jYK5rw3ezVfpmIP90MrysGvvWClwfx3HOy9NvlWZmRCsXE2RfGh3HuX9v2oI0w==
+	bh=pdmJ5WDyiy74Tu5LZjZ8A30WOjUe5RWVOFOHHyvNs3k=;
+	b=TPbwsvHT3cN9Cb43n/mKfLuzbOKFcy+oe7EXwM62qFOTHGAIL8dLCZx/wEne7QI7wSub
+	 C+BwsbZpRregHkXmWBoAjGYRxYfr52SkhzUhnwOq2zRc2IG4AAsiBnrbBgjfRUyGVSxN3
+	 n6JxMxGZyi9Oc8rIz12l1xPqAaJuRZbcXUC+cNLh8G0Yi7abEJZ+KZclb63gvB/EowBPo
+	 ZT7ScX/DvyW2j2kVa295kSqjbm0e8RPJJkmmP+m9Ehv42tUjaAOiIrAS5fLS/53e6Bu3B
+	 XNhdGwS9HSIMUml8Ztkr5lwIfobl5+UPBsEnhZoiPhOS8kHOu6rUZ7+MTWRb1W0pVVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OZrr1rXS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uluLfB22;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503A6606A322;
-	Fri,  4 Dec 2026 12:27:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399BA606A322;
+	Fri,  4 Dec 2026 12:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OZrr1rXS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67A761F000C2;
-	Fri,  4 Dec 2026 12:27:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uluLfB22
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0381F000C2;
+	Fri,  4 Dec 2026 12:27:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387238;
-	bh=lPiTdFpbFtSi2UPisO11rNTt0Ibe/L2dedo85DQ9zBE=;
+	s=korg; t=1796387241;
+	bh=pdmJ5WDyiy74Tu5LZjZ8A30WOjUe5RWVOFOHHyvNs3k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OZrr1rXS13OqGmQigF8UkRCmfwl7vFozgf+RhOksQA/s5buR4333niR0d5Z2/kXlC
-	 byloIqdCRa8PaLoyBUENzmJ+tP/5SSD6/TLou7BaKvlqfRBJB8ScWigmliZweQ4WHN
-	 b8AnGDZ4vwEf/GLZ6T4QxwM4FInysKi3BvR+Tkdc=
+	b=uluLfB22D58gXaGVTlFEUvAuPIEE3dRA31g6Vyw69XmO8TEsDbD/imTgKx0zz+SUb
+	 4ifwW5Ib9vW3C+mE6J7QqokXFM1x5ZGKJGyfJWkWAXurOXQr+p89Xt4stsB0MZ3dhY
+	 qmhlbUDRo7L+/b4eJZ9ybHTrRLFGMkY5aKd7R2zo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Waiman Long <longman@redhat.com>,
+	linux-kernel@vger.kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0162/1059] gpiolib: of: return -ENOENT from of_gpio_count() stub
-Date: Fri,  4 Dec 2026 18:54:53 +0900
-Message-ID: <20261204100648.421186199@linuxfoundation.org>
+Subject: [PATCH 6.1 0145/1059] locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering
+Date: Fri,  4 Dec 2026 18:54:36 +0900
+Message-ID: <20261204100647.973149444@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,43 +72,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit e20e4b8cda2b4d7dd32dbd2c0875a15d92545f04 ]
+[ Upstream commit 1b9e01fcc47aff00d2fd64693c5dcd620eff5865 ]
 
-gpiod_count() and its firmware backends are expected to return either a
-positive number of GPIOs or a negative error code (-ENOENT) when no
-GPIOs are assigned. However, the !CONFIG_OF_GPIO stub for
-of_gpio_count() returns 0 instead of -ENOENT. This causes gpiod_count()
-to skip the platform_gpio_count() fallback (which triggers when
-count < 0) and erroneously return 0 to callers.
+The atomic_cmpxchg() in osq_wait_next() removes the current CPU's node
+from the tail of the queue and puts @old_cpu back.
 
-Change the stub to return -ENOENT to match the real of_gpio_count()
-implementation and the other error-returning stubs in gpiolib-of.h.
+This is very much like an 'unlock', which is RELEASE, rather than
+ACQUIRE.
 
-Fixes: f626d6dfb709 ("gpio: of: Break out OF-only code")
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://patch.msgid.link/20261105-b4-gpiolib-free-v3-3-bb47ad58642d@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Additionally, on success (the only case where the ordering is
+effective), this returns NULL which means both callsites will do nothing
+more, there are no subsequent operations to order against.
+
+Furthermore, the osq_lock() caller will then return false, indicating
+failure to acquire -- the mutex must go block. Again, not making a case
+for ACQUIRE.  Neither atomics nor locks provide ordering on failure.
+
+Since ACQUIRE makes no sense, while RELEASE makes it more symmetric with
+osq_unlock(), switch the ordering. This then makes osq_unlock()
+consistently RELEASE.
+
+Fixes: c55a6ffa6285 ("locking/osq: Relax atomic semantics")
+Suggested-by: David Laight <david.laight.linux@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Waiman Long <longman@redhat.com>
+Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib-of.h | 2 +-
+ kernel/locking/osq_lock.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpiolib-of.h b/drivers/gpio/gpiolib-of.h
-index 8af2bc899aab2..9cab0194554eb 100644
---- a/drivers/gpio/gpiolib-of.h
-+++ b/drivers/gpio/gpiolib-of.h
-@@ -28,7 +28,7 @@ static inline int of_gpiochip_add(struct gpio_chip *gc) { return 0; }
- static inline void of_gpiochip_remove(struct gpio_chip *gc) { }
- static inline int of_gpio_get_count(struct device *dev, const char *con_id)
- {
--	return 0;
-+	return -ENOENT;
- }
- static inline bool of_gpio_need_valid_mask(const struct gpio_chip *gc)
- {
+diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
+index ebb1493915ce9..b3748ed287ebb 100644
+--- a/kernel/locking/osq_lock.c
++++ b/kernel/locking/osq_lock.c
+@@ -53,7 +53,7 @@ osq_wait_next(struct optimistic_spin_queue *lock,
+ 
+ 	for (;;) {
+ 		if (atomic_read(&lock->tail) == curr &&
+-		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
++		    atomic_cmpxchg_release(&lock->tail, curr, old_cpu) == curr) {
+ 			/*
+ 			 * We were the last queued, we moved @lock back. @prev
+ 			 * will now observe @lock and will complete its
 -- 
 2.53.0
 
