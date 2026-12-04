@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385110;
-	b=KuDOW3tfaPYj0wyHvOO5K81zqUuqHElo/CCma++lBtqNSBhLgQmFrS5poguVAPIgSjap
-	 6jUjHRFf5FS6f5JtNudJfDv5SvnqOUkCCv2szmTBBciqFOIK0joj/0M+yyT+Pom1fLrZt
-	 qZxhSPx/rRTcBkA56pNDX6KNBvv67cqUXnp5BgwGT65Ij2gM97skTKexRQ64noR/ra1xu
-	 ZrIPgOtmZhA8xz8zfJ6UVBVE2IwADyZU9GMrui1S+6UAd70Cv3EfaZnxM8WnTeNWptgZ7
-	 gcW8B//mmBcH86Wsw4vyXx0+niQZVK5r4YrjPxveOQifbjLCn7/7Sqv+K22idWryPOQ==
+	t=1796385113;
+	b=YCqAX23po19Z7F4N1esJu2n4Vga2J/1ndbp8P3DzysXreBSqHOKK9bfmzwc/yR/LmiNk
+	 LhU9VuFVqJGtom6LTmIsr796Q5oN4PHzQ6KeNHRHIyIYKwrhkk4d4/l5KZjqjaBShV4oF
+	 tS0OknUSh58IYqvkO54wGqx9SSzplZE5X4dftlqnt+Jl3MQejqi9ZEUtu2CvOPOrosfLY
+	 qr5N4Eo1WMknFkFWl/z3Zt6yZfGhfDtSOBI4g5hqWUp6wvbL4N1EkZN22Kx4abVek2BUR
+	 W2vhIscznRzHMRI3HPZzR47V+qXHHGNE8pV63K70ya49vKd8YEzcoXK5Qc2pl4EAvSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385113;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VQFwys16ynhghIwXurO2vAc3mERDMAmM7B5i4XMUqBk=;
-	b=5gWj7Z72Scm0g6dzKJ6f4VvSS5cyw/RyXUPLgJAushvxuwDQO9DEMTFNe5oNKHi2oiqK
-	 8w178V1lRIRao3XPfd3b7UNRSWmbVYO3B8buKZqain9oEW8oQn8aDVg1J3aNIL00tUTwV
-	 cwo8aCMmLmK+fTEhFvHBP+qPgvb37hSpofdzm91U5xNI4q1IKmNYhNpT3FSScb2gYniys
-	 vOCpGbAxUH/3vm4Qa6m9AM8i8mt/CcxsSptpvpaqq3b3ZaMWwzeV4p+Di85hSY2c8sJy/
-	 ZSSFZ168vLTRZkMkLC6nQ5X1jNVCuGiyFaVNHWK92f7At0CsmNtxoIvz2fidLP7zRwA==
+	bh=LqWfXN9Hw1zyp1IB0HpsR+C7RXdjGHQiIGZRHQbGDzY=;
+	b=XcXrPrcMK5aPw5StCK2mXpZxynM0pF25Q4HnHef2yQqbrOJPNVA6nv7P7dUILsjF7iKF
+	 EN0SvKR+OWcdKxXXu7193cbY8EBliLRK687FJpnHvMK2wxDXohwbqd0ZvKi4fyO/43A/S
+	 VZ0RjYwWlGl7UItOuryyqQP2T/WUASsJSW5gsSU/ryMUM6mXwH01jHaArLJeScaeu81Gz
+	 GQlLv6Qr6n685INc20WlYagUpCeWeGAuquDt9TqS9kWpFPHZqZ9JyUqg5jFOd873vyjrQ
+	 Swl61625eLt3uu/D/DZvcTLLYgJAJs+mw+RQRCYx03BSssVW/XdlQllDmzS96PJEU1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="2rGmOTj/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a9DTXWSj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC145606A32D;
-	Fri,  4 Dec 2026 11:51:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C01606A339;
+	Fri,  4 Dec 2026 11:51:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rGmOTj/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC9741F000C2;
-	Fri,  4 Dec 2026 11:51:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a9DTXWSj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86EBD1F00933;
+	Fri,  4 Dec 2026 11:51:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385110;
-	bh=VQFwys16ynhghIwXurO2vAc3mERDMAmM7B5i4XMUqBk=;
+	s=korg; t=1796385112;
+	bh=LqWfXN9Hw1zyp1IB0HpsR+C7RXdjGHQiIGZRHQbGDzY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2rGmOTj/z475CnRgxGdl6k9MhJFZmC/op8NFEtWo66/IKwrRM69ZQdx3prLPqeqLI
-	 1/ktCEpLI7YWtL5pYx3ORdxKcg24xOlqg6eVtjT0Jvqvbl3ozrN4SWDRIRgLHQFBYJ
-	 +qWg7b6Gh1FoGCd8KffH1i5VkrC5nVkTb579jb24=
+	b=a9DTXWSjTZbCeqZZUQyPrRkTM2xhfGBkAYQfVWjUgiGz3xqQQWGQsDVc65WYUFRlz
+	 ifkZMZgA1ITfsrIgWGfpDsLhJA/Vu03lzpQKghnOFw9/z81nZOnBVAzma/agvObh4L
+	 eKbyH7M+lh/uL3gZkNwSCTK2GkM1C8unc9mvykf8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Viktor Menshin <ripeeerr@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Tal Zussman <tz2294@columbia.edu>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0423/1167] ALSA: hda/realtek: Fix hiss/crackle on Lenovo Xiaoxin 14 GT (17aa:3912)
-Date: Fri,  4 Dec 2026 18:57:30 +0900
-Message-ID: <20261204100713.038838948@linuxfoundation.org>
+Subject: [PATCH 6.6 0424/1167] btrfs: drop the extent maps of the written part of a failed ordered extent
+Date: Fri,  4 Dec 2026 18:57:31 +0900
+Message-ID: <20261204100713.063895858@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,124 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Viktor Menshin <ripeeerr@gmail.com>
+From: Tal Zussman <tz2294@columbia.edu>
 
-[ Upstream commit 2fc28b1186d6fce8b046e6118072cf3ca32f2960 ]
+[ Upstream commit bca2cf55a7331e6b0ff95ad47fc2a7e8ecc7dc74 ]
 
-Commit 3a3e810e9108 ("ALSA: hda/realtek: Add quirk for Lenovo Xiaoxin
-14 GT") added a quirk mapping SSID 17aa:3912 to
-ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN, chosen by analogy with
-neighboring SSIDs (0x390d, 0x3911, 0x391a) without being verified on
-hardware, as noted in that commit's own message.
+If a truncated ordered extent fails to complete, the extent maps for the
+part that was written are kept while the extent itself is freed below.
+A later read can follow them to blocks that have been reallocated.
+Drop the maps for the whole range on error.
 
-I have since tested it on the actual hardware (Lenovo Xiaoxin Pro 14
-ASP10, same 17aa:3912 SSID) and confirmed it does not fix the reported
-issue. ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN only repoints pin 0x17
-and the preferred DAC pairs for the bass speaker; it does not touch
-the codec's vendor processing coefficients. The actual symptom -
-constant electrical hiss/crackle on both the headphone jack and the
-internal speakers, independent of volume - is unrelated to pin/DAC
-routing and is also present on stock Windows before the Realtek
-driver is installed, which points at those coefficients being left
-at their power-on default.
-
-To find the correct values, I passed the physical HD Audio controller
-through to a Windows 10 VM (VFIO, with QEMU patched to log CORB verb
-traffic) and captured the coefficient writes the vendor Realtek driver
-performs at init. Replaying a single one of them on Linux via hda-verb
-reproducibly eliminates the headphone jack noise:
-
-    hda-verb /dev/snd/hwC#D0 0x20 SET_COEF_INDEX 0x36
-    hda-verb /dev/snd/hwC#D0 0x20 SET_PROC_COEF  0x77d7
-
-This has held up across reboots and kernel updates for several weeks
-(applied via a small systemd oneshot unit while testing).
-
-Add a dedicated fixup that performs this coefficient write and chains
-it with the existing ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN (which may
-still be relevant for the bass speaker pin wiring on this board), and
-point the 17aa:3912 quirk entry at it instead.
-
-Honesty note: this fixes the headphone jack. The internal speakers
-still have noise under certain conditions (notably worse on AC power)
-that I have not been able to isolate via coefficient-table replay;
-that part remains open. Sending what is verified to work rather than
-holding this back.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=221203
-Fixes: 3a3e810e9108 ("ALSA: hda/realtek: Add quirk for Lenovo Xiaoxin 14 GT")
-Signed-off-by: Viktor Menshin <ripeeerr@gmail.com>
-Link: https://patch.msgid.link/20261015132157.57198-1-ripeeerr@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: Moved the new Xiaoxin 14 GT fixup function into the older file layout, placing it after the yoga9 bass speaker fixup it chains to instead of before the yoga pro7 fixup. ]
+Fixes: 77cef2ec5484 ("Btrfs: allow partial ordered extent completion")
+Assisted-by: LLM
+Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: adjusted the hunk to the existing unwritten_start declaration at the top of the if (ret || truncated) block, so the condition change also widens the clear_extent_uptodate() range on error. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 31 ++++++++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ fs/btrfs/inode.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 17b81ffb6ff5b..4443b30e75b87 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -7287,6 +7287,28 @@ static void alc287_fixup_yoga9_14iap7_bass_spk_pin(struct hda_codec *codec,
- 	}
- }
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index b6d40f0f0fb28..b99f485ce0516 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -3329,12 +3329,14 @@ int btrfs_finish_one_ordered(struct btrfs_ordered_extent *ordered_extent)
+ 					     &ordered_extent->flags))
+ 			mapping_set_error(ordered_extent->inode->i_mapping, -EIO);
  
-+/*
-+ * The Lenovo Xiaoxin 14 GT (SSID 17aa:3912) uses the same bass-speaker
-+ * pin wiring as its 0x390d/0x3911/0x391a siblings, but on this board the
-+ * codec's vendor processing coefficients (node 0x20) are left at their
-+ * power-on default instead of being programmed the way the vendor
-+ * (Windows) driver programs them. That leaves audible hiss/crackle on
-+ * both the headphone jack and the internal speakers, independent of
-+ * volume, regardless of which pin/DAC routing is used.
-+ *
-+ * This single coefficient write was captured from the vendor driver's
-+ * own init sequence (via a VFIO pass-through of the physical codec to a
-+ * Windows VM) and confirmed to eliminate the headphone jack noise.
-+ */
-+static void alc287_fixup_lenovo_xiaoxin_14gt_hp_noise(struct hda_codec *codec,
-+						       const struct hda_fixup *fix, int action)
-+{
-+	if (action != HDA_FIXUP_ACT_INIT)
-+		return;
-+
-+	alc_write_coef_idx(codec, 0x36, 0x77d7);
-+}
-+
- static void alc295_fixup_dell_inspiron_top_speakers(struct hda_codec *codec,
- 					  const struct hda_fixup *fix, int action)
- {
-@@ -7634,6 +7656,7 @@ enum {
- 	ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK,
- 	ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN,
- 	ALC287_FIXUP_YOGA9_14IMH9_BASS_SPK_PIN,
-+	ALC287_FIXUP_LENOVO_XIAOXIN_14GT_HP_NOISE,
- 	ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS,
- 	ALC236_FIXUP_DELL_DUAL_CODECS,
- 	ALC287_FIXUP_CS35L41_I2C_2_THINKPAD_ACPI,
-@@ -9883,6 +9906,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC287_FIXUP_CS35L41_I2C_2,
- 	},
-+	[ALC287_FIXUP_LENOVO_XIAOXIN_14GT_HP_NOISE] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc287_fixup_lenovo_xiaoxin_14gt_hp_noise,
-+		.chained = true,
-+		.chain_id = ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN,
-+	},
- 	[ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc295_fixup_dell_inspiron_top_speakers,
-@@ -10696,7 +10725,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x17aa, 0x3902, "Lenovo E50-80", ALC269_FIXUP_DMIC_THINKPAD_ACPI),
- 	SND_PCI_QUIRK(0x17aa, 0x390d, "Lenovo Yoga Pro 7 14ASP10", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
- 	SND_PCI_QUIRK(0x17aa, 0x3911, "Lenovo Yoga Pro 7 14IAH10", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
--	SND_PCI_QUIRK(0x17aa, 0x3912, "Lenovo Xiaoxin 14 GT", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
-+	SND_PCI_QUIRK(0x17aa, 0x3912, "Lenovo Xiaoxin 14 GT", ALC287_FIXUP_LENOVO_XIAOXIN_14GT_HP_NOISE),
- 	SND_PCI_QUIRK(0x17aa, 0x3913, "Lenovo 145", ALC236_FIXUP_LENOVO_INV_DMIC),
- 	SND_PCI_QUIRK(0x17aa, 0x3977, "IdeaPad S210", ALC283_FIXUP_INT_MIC),
- 	SND_PCI_QUIRK(0x17aa, 0x3978, "Lenovo B50-70", ALC269_FIXUP_DMIC_THINKPAD_ACPI),
+-		if (truncated)
++		if (truncated && !ret)
+ 			unwritten_start += logical_len;
+ 		clear_extent_uptodate(io_tree, unwritten_start, end, NULL);
+ 
+ 		/*
+ 		 * Drop extent maps for the part of the extent we didn't write.
++		 * On error the written part is freed below as well, so drop
++		 * its maps too.
+ 		 *
+ 		 * We have an exception here for the free_space_inode, this is
+ 		 * because when we do btrfs_get_extent() on the free space inode
 -- 
 2.53.0
 
