@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389154;
-	b=m4zWVujTpy/c4RYAx2IVvt29HFV+Vi8udz8+gq3TKDU8akFwlJ1uMHZoKd/DrCcR0DJH
-	 obD7EFttXFNRO/fdM96tsJXCdhNn3htDxCxGlnEs1M0wk5pNQzPwdSlPejPFCCdUOn+sA
-	 wQgjCQ1aEXFTNAkq3EEo62+iQHCvgSCfMSMIZtzexHeSWcwuRrKSmXcOYL76VFKrrO38+
-	 Fbf9w2XtelTVaA+DN6sXCr3Hl4S8ro9zVOoyQgVJlvZ2qZjDRPGQhnZO/YOhHWmK4bUec
-	 0Fxt2+22Rr9UEPUXiXyi0LCRu6JeDo5wUxALq3KgZOzwh4Dtajf6tTH8hfzG2K+MfaA==
+	t=1796389156;
+	b=4g/wm/IsFhqSoqvgS8FEIZn0j/wgs9gTO2pwdUGTdLyn12Fbfkg6zhyBrZUviEm73B8j
+	 kFrkyeMf+240OHZ6h9LeBd1MRNi4Wo3JPTlaT02QKUC54fZR4EoSKyvQg8qUWlrgNu8Hw
+	 PzYKf9oEMpCbUu24Xwv0yFfNbQFwNEXgErlXNQ/yN7GdmIGKP+Js3ZjpPpAUM4FrVuUWI
+	 g8HJ14vPMKiQ2FzQDUwsOBjOnRJiw8PraxHzWBRNd8/u+zd0la7NGWPq9ctkbjadkurrt
+	 H6Ab73OkPB1SSh1hkSAOagC3eZsxqpgKKbkR3iIXOTTsgWUhtGW0DUfZUcE5b4uXwDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389156;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AaM9ZI8L7UF1RWdpNFtfZwbinBm5S0dRaoNTTcqYDH0=;
-	b=Jl8BogUhNeHrqYQe+k6zUr3/7NOunThVKa1eouBXa6lOjouUY07cAct874cJzPzol9hI
-	 Zw7gTz74rzocm9C08Z0U745Z6GNBvvcqD/hb79KAkpVreP8I7HXxCdAERVODY7VVDZcWe
-	 IfCmgIoFFfdEZHX56tS/qr6Dn2r/NJKYWe3fpa9CNTxMaFVUzHN3gM+I4WkGLqqR0GGq7
-	 Kp/Azb/sB3TuJx0REb0rRSxNmpkhfMAGtwJRP7i16MdBaiHLPHZALSd4lYLkC0qsOP9bX
-	 qorrxyA14/tR7wxHJdCT6fSTwmtgdo7ynYeINbY206rlplYso/hGXPOx3FdkLNbzzeg==
+	bh=CCS/sZs/ljOiv5XbSBd2SfXLwJwvdeddg0O6AKJrm3Q=;
+	b=lgeXMq2RrgiOHBPjEZ6h3iUqAXJP62lW9c0ItqA7+zdjGSN+nWWwEtbfIG5cCCG06h5+
+	 n9ggIKiCev0AdTqXWsWx+7zxwPjHVFGeWyk/Wkk4vdeP2UiTPYBoSpesCacgVaSyNcuWi
+	 ZQGAxC21otyTfy5sDirGcjx64/ZGQMU6Nknf13HwQUragw/UqG7nrQRrvMLZERCFG74rA
+	 D9ICWT1fvLVpdnhSQDnCOmQppE4TSNexrwIS/e155196FMm2X4uJmtBnWmLpDGA2miOmQ
+	 6kcoTKBuBYAiJwnXuBfsl7+r3V8Z7oM0hrwRVMkTbITDLYxrbXcxvasUPf1hdmR/u/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J2JbJmyB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1yE0v0mN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5AB606A32F;
-	Fri,  4 Dec 2026 12:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DFE606A338;
+	Fri,  4 Dec 2026 12:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J2JbJmyB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90F701F00A0B;
-	Fri,  4 Dec 2026 12:59:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1yE0v0mN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3695F1F00933;
+	Fri,  4 Dec 2026 12:59:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389154;
-	bh=AaM9ZI8L7UF1RWdpNFtfZwbinBm5S0dRaoNTTcqYDH0=;
+	s=korg; t=1796389156;
+	bh=CCS/sZs/ljOiv5XbSBd2SfXLwJwvdeddg0O6AKJrm3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J2JbJmyBBRsT3ZoUyKF/OAGIu2rWqrzYQOxwBnzEIY4vKQ8szt6MkDU8FzDzwUrGR
-	 9xGMCcw1yiS2CbiPhovk0GDlT2FrFj96OalOyBFVnsJZSVfLoz7qaTLud/wpLFxLSd
-	 hW1deZ5ELStuEIanjPVeN8d2rFpgYfODrm3lEV4Y=
+	b=1yE0v0mNtfMOzdilbq6TF3XjJX3SkrKZ0QDvWWCRX7M+Lz4i6Cs1pgi2FSMtUxvOP
+	 8WzXucjcQdZSz7g6i4i4B0rK5TtzAD/cjTJI4q0+Nkf8QrIVcPLCT/j9SeItQLU7Lx
+	 JbCpvBYH7uQj+Zh7e1HDGxfHAK2kmScQ3kS8NYog=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Max Altgelt <max.altgelt@nextron-systems.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0882/1059] bpf: Fix reads past an enum in prints of BTF data
-Date: Fri,  4 Dec 2026 19:06:53 +0900
-Message-ID: <20261204100706.861402597@linuxfoundation.org>
+Subject: [PATCH 6.1 0883/1059] bpf: dont skip other information if xlated_prog_insns is skipped
+Date: Fri,  4 Dec 2026 19:06:54 +0900
+Message-ID: <20261204100706.887075660@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,96 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Altgelt, Max (Nextron) <max.altgelt@nextron-systems.com>
 
-[ Upstream commit 6c8d5a113c2341a9fc12a6550c0645d5cda0d56d ]
+[ Upstream commit 4722981cca373a338bbcf3a93ecf7144a892b03b ]
 
-An enum has 1, 2, 4 or 8 bytes. It's read as int, enum64 as u64,
-whatever the size is. The file of a map in bpffs shows what is behind
-a key or a value that ends with a short enum.
+If xlated_prog_insns should not be exposed, other information
+(such as func_info) still can and should be filled in.
+Therefore, instead of directly terminating in this case,
+continue with the normal flow.
 
-Read as many bytes as the type has. The check of a member of a struct
-with bitfields takes any enum for 4 bytes, so an enum of 8 bytes can
-stick out of it. Use the size there too.
-
-Short enums are printed by their names. BTF with an enum that sticks
-out of its struct is refused, compilers don't make it.
-
-Fixes: 9eea98497951 ("bpf: fix BTF verification of enums")
-Fixes: 6089fb325cf7 ("bpf: Add btf enum64 support")
+Signed-off-by: Max Altgelt <max.altgelt@nextron-systems.com>
+Link: https://lore.kernel.org/r/efd00fcec5e3e247af551632726e2a90c105fbd8.camel@nextron-systems.com
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-24-alexei.starovoitov@gmail.com
+Stable-dep-of: b8aa487429d4 ("bpf: Require CAP_PERFMON for dumps of xlated insns")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/btf.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ kernel/bpf/syscall.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index d3934136af85a..44e23eb07d962 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -3688,7 +3688,7 @@ static int btf_enum_check_kflag_member(struct btf_verifier_env *env,
- 			return -EINVAL;
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 4d1a3523105ef..87fc358fc8775 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -4103,19 +4103,19 @@ static int bpf_prog_get_info_by_fd(struct file *file,
+ 		struct bpf_insn *insns_sanitized;
+ 		bool fault;
+ 
+-		if (prog->blinded && !bpf_dump_raw_ok(file->f_cred)) {
++		if (!prog->blinded || bpf_dump_raw_ok(file->f_cred)) {
++			insns_sanitized = bpf_insn_prepare_dump(prog, file->f_cred);
++			if (!insns_sanitized)
++				return -ENOMEM;
++			uinsns = u64_to_user_ptr(info.xlated_prog_insns);
++			ulen = min_t(u32, info.xlated_prog_len, ulen);
++			fault = copy_to_user(uinsns, insns_sanitized, ulen);
++			kfree(insns_sanitized);
++			if (fault)
++				return -EFAULT;
++		} else {
+ 			info.xlated_prog_insns = 0;
+-			goto done;
  		}
+-		insns_sanitized = bpf_insn_prepare_dump(prog, file->f_cred);
+-		if (!insns_sanitized)
+-			return -ENOMEM;
+-		uinsns = u64_to_user_ptr(info.xlated_prog_insns);
+-		ulen = min_t(u32, info.xlated_prog_len, ulen);
+-		fault = copy_to_user(uinsns, insns_sanitized, ulen);
+-		kfree(insns_sanitized);
+-		if (fault)
+-			return -EFAULT;
+ 	}
  
--		nr_bits = int_bitsize;
-+		nr_bits = member_type->size * BITS_PER_BYTE;
- 	} else if (nr_bits > int_bitsize) {
- 		btf_verifier_log_member(env, struct_type, member,
- 					"Invalid member bitfield_size");
-@@ -3771,12 +3771,30 @@ static void btf_enum_log(struct btf_verifier_env *env,
- 	btf_verifier_log(env, "size=%u vlen=%u", t->size, btf_type_vlen(t));
- }
- 
-+static s64 btf_enum_read(const struct btf_type *t, const void *data)
-+{
-+	bool sign = btf_type_kflag(t);
-+
-+	switch (t->size) {
-+	case 1:
-+		return sign ? *(s8 *)data : *(u8 *)data;
-+	case 2:
-+		return sign ? *(s16 *)data : *(u16 *)data;
-+	case 4:
-+		return sign ? (s64)*(s32 *)data : *(u32 *)data;
-+	default:
-+		return *(s64 *)data;
-+	}
-+}
-+
- static void btf_enum_show(const struct btf *btf, const struct btf_type *t,
- 			  u32 type_id, void *data, u8 bits_offset,
- 			  struct btf_show *show)
- {
- 	const struct btf_enum *enums = btf_type_enum(t);
- 	u32 i, nr_enums = btf_type_vlen(t);
-+	/* Old compilers don't set the flag for negative values */
-+	u32 mask = t->size < 4 ? BIT(t->size * BITS_PER_BYTE) - 1 : U32_MAX;
- 	void *safe_data;
- 	int v;
- 
-@@ -3784,10 +3802,10 @@ static void btf_enum_show(const struct btf *btf, const struct btf_type *t,
- 	if (!safe_data)
- 		return;
- 
--	v = *(int *)safe_data;
-+	v = btf_enum_read(t, safe_data);
- 
- 	for (i = 0; i < nr_enums; i++) {
--		if (v != enums[i].val)
-+		if ((v ^ enums[i].val) & mask)
- 			continue;
- 
- 		btf_show_type_value(show, "%s",
-@@ -3887,7 +3905,7 @@ static void btf_enum64_show(const struct btf *btf, const struct btf_type *t,
- 	if (!safe_data)
- 		return;
- 
--	v = *(u64 *)safe_data;
-+	v = btf_enum_read(t, safe_data);
- 
- 	for (i = 0; i < nr_enums; i++) {
- 		if (v != btf_enum64_value(enums + i))
+ 	if (bpf_prog_is_dev_bound(prog->aux)) {
 -- 
 2.53.0
 
