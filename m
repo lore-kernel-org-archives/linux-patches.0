@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386397;
-	b=GM5IVncGqc0sv7tCRQnhOc/wCCs6WMfBs9Ev59rhllRTAi+1r60D4ixztUeomW9RcO5R
-	 6u0jJqNdSu9bppD3gBhCXBMfJyylPeYUoXgXmfQKnu3+8Qvm1wlab4KjNyNyK+KJXelVB
-	 jvaQfFgoQl4HUuKhdM42VAHbMcdel65DwVOM+vfRm0Q/UN2IBnmerqUuCDE0juVIXUXzx
-	 KDDawt6oBJJ9gpKkpQoqeTqAq9td56OZQ2BcFAKyjOfzjh5z7TUf/tvcFLlO0ttrlwphw
-	 V7QCeIs/hjGG5p2xHF0uCy3CZv09Cwck9+bQ202kfcYzz6Hyx4lXmJSlKMPu+MGd0AQ==
+	t=1796386399;
+	b=VTyhVKxN4wbv0zu3Pr2CYht/022fsHQb3pRFGEOnSOyFuZ4jFlCPidEOIfU0cyGiBxMG
+	 Xtep44ZtYvrLonP6zW88GuLrA0xtQKmQm4k23aBX66Jvwf7q7tuifLLBTkeNC6Zj38XN1
+	 TWPirW12/qgB/BVu4CknSE5OPek4rtVDSzy0fyyzFl8YtiJjIDCaw4LeU3Lkh9U1lO+et
+	 olxSE7QlMyzKRnCVHosXXraj3hCRQ4q3adU61I8PmL+nyvqJGtugvxHwaQvbK+6m7jHCM
+	 PUzhNrq/VcH4jG8A1limClEDr7ObnJnLmHa7HaiQIT0A3RoIGNpyttRVmf8zo1l0tJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386399;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hfQzWUmOQrPR5qJ3mvvXVmMj19qrgtuqK7qjgWJ00hI=;
-	b=IogVNZhqeUA5Z6XzJyEbskxW/q9Q+oXDcoTtqLDdeLvREUAaFdvU+Qy7L8VGohlCZYHS
-	 cT5hoJY8sPN6dpWoaoYmvUH8vn22KBesVOZoAnW2y/XSaIuTPanud0AYRfnjevjqeDxQd
-	 x4lDs7SwqPyPrGBkSSMSElU1LbjWTQ/b/EysIemB9TvPYT1r02D8quy2ZD73GWxBip0Fj
-	 wG34uvjmskqx62ydXfo0khsD77u2ObwKRQ8WHCl4yZbe7+85maAEmxZzCcHPTTlcwflKG
-	 ftY8OlnLcsq0Y0dnAHVxwotxkB2ukLC6d0Lfz/8/WAnVALJ3M6olUqVJQqSNS0waAjA==
+	bh=TO/UAgCDT3ZBupBujbp/DwTgzJBbTJU2u+kY4qkeJVo=;
+	b=l35P7vwSCaDsD2EOqFUZo2KgBM4nJah0YcltKNvwjsJlR5lVvkE0178igGfj8P7OX9O5
+	 gJngGqYj5abzPxRAVdKQ0KvuBcwV2tIP7df55gtKv/V5M9V6lHZwEa7zqwmY8y+k101lP
+	 0vzd0uAvkDeDKCBvA/suiNhSrjIN/LJPpHpsmnwcf0j64ubYoffu/0vjofb7ePiqzuwYw
+	 s9odQZ+ROSIgNWpZUrCr515H1FlHjGZ7JJQwkO/WUPCqcqmnt/JnTScdC5OWLFjruRVBl
+	 LAXqwLDu1GocN5WBjaKeuk0bY/4EVYJ4sO3MEn+iR3JHP927XvPeXm/KG9zWxEjT4TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fq28zjLh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RMsYIq61;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA90606A32C;
-	Fri,  4 Dec 2026 12:13:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F16606A32C;
+	Fri,  4 Dec 2026 12:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fq28zjLh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243AE1F000C2;
-	Fri,  4 Dec 2026 12:13:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RMsYIq61
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0F61F000CE;
+	Fri,  4 Dec 2026 12:13:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386396;
-	bh=hfQzWUmOQrPR5qJ3mvvXVmMj19qrgtuqK7qjgWJ00hI=;
+	s=korg; t=1796386398;
+	bh=TO/UAgCDT3ZBupBujbp/DwTgzJBbTJU2u+kY4qkeJVo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fq28zjLhiGu7F/2GTpy2oDtaGG8gRjG9A0QB1GA4sSq7aoMAmPRztJkXIus51PFUz
-	 JyZz3yWWloB/p2Jg7n0RLnGrnig0KXPpe/0OklrZupU5Ty5yw1dNtl/DwJdv1KToE2
-	 5ufAgj2vnigzOJKRloV/tjSuuMu0BuLM/PF9PN6g=
+	b=RMsYIq61Ej+M2+iILlIxUYOPXeDK0Np6wMA0eXLIwP/2OYxhw31XiRFGkXcHVnf1N
+	 C1YBkkBjnImxjXaKcA8d1GbUGTqAX62558kvQnd9Xt69uelJp6Y1BMS3WEwLsoCehf
+	 HecuaPl91klKOhfVmc8EtSZGbFlF45ie3DWOJV+s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anastasia Eskova <anastasia.eskova@ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0937/1167] s390/cert_store: Only allow the kernel to create cert_store_key keys
-Date: Fri,  4 Dec 2026 19:06:04 +0900
-Message-ID: <20261204100726.599498973@linuxfoundation.org>
+Subject: [PATCH 6.6 0946/1167] btrfs: do not utilize goto to implement delayed inode ref deletion
+Date: Fri,  4 Dec 2026 19:06:13 +0900
+Message-ID: <20261204100726.829495979@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,90 +69,114 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anastasia Eskova <anastasia.eskova@ibm.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 23a04cb4f2bdbfc87fc4e1c15450e7f8cfc9842a ]
+[ Upstream commit 9ba7c686feb04f16088ca4523c204ed49b07fc0a ]
 
-Keys of type cert_store_key can be created by any user with add_key() in
-any keyring, as the key type has no vet_description() callback. The type
-is registered whenever CONFIG_CERT_STORE is enabled, even if the machine
-has no DIAG 320 support.
+[PROBLEM]
+The function __btrfs_update_delayed_inode() is doing something not
+meeting the code standard of today:
 
-cert_store_key_describe() expects a description in the format created by
-get_key_description(), i.e. a 64 byte key name followed by the VCE index
-and the certificate store token. If a key with a shorter description is
-created, seq_puts() may read beyond the end of the description
-allocation. Reading /proc/keys may then disclose adjacent kernel heap
-memory to the user space. Also, a consumer which trusts keys by type can
-be fooled by keys that were not created from the certificate store.
+	path->slots[0]++
+	if (path->slots[0] >= btrfs_header_nritems(leaf))
+		goto search;
+again:
+	if (!is_the_target_inode_ref())
+		goto out;
+	ret = btrfs_delete_item();
+	/* Some cleanup. */
+	return ret;
 
-Add a vet_description() callback which only accepts the task currently
-executing refresh_store(), which creates all valid keys of this type.
+search:
+	ret = search_for_the_last_inode_ref();
+	goto again;
 
-Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
-Signed-off-by: Anastasia Eskova <anastasia.eskova@ibm.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+With the tag named "again", it's pretty common to think it's a loop, but
+the truth is, we only need to do the search once, to locate the last
+(also the first, since there should only be one INODE_REF or
+INODE_EXTREF now) ref of the inode.
+
+[FIX]
+Instead of the weird jumps, just do them in a stream-lined fashion.
+This removes those weird labels, and add extra comments on why we can do
+the different searches.
+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+Stable-dep-of: 3100f46985fd ("btrfs: fix delayed inode count leak after failure to delete inode ref")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ fs/btrfs/delayed-inode.c | 45 +++++++++++++++++++++-------------------
+ 1 file changed, 24 insertions(+), 21 deletions(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 67a55afeb6c13..3dcbc30a52508 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -44,6 +44,9 @@
- static debug_info_t *cert_store_dbf;
- static debug_info_t *cert_store_hexdump;
+diff --git a/fs/btrfs/delayed-inode.c b/fs/btrfs/delayed-inode.c
+index 4fde25d02298f..77c1173754806 100644
+--- a/fs/btrfs/delayed-inode.c
++++ b/fs/btrfs/delayed-inode.c
+@@ -1033,14 +1033,33 @@ static int __btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
+ 	if (!test_bit(BTRFS_DELAYED_NODE_DEL_IREF, &node->flags))
+ 		goto out;
  
-+/* Task currently running refresh_store(). Written under cs_refresh_lock. */
-+static struct task_struct *cs_refresh_task;
+-	path->slots[0]++;
+-	if (path->slots[0] >= btrfs_header_nritems(leaf))
+-		goto search;
+-again:
++	/*
++	 * Now we're going to delete the INODE_REF/EXTREF, which should be the
++	 * only one ref left.  Check if the next item is an INODE_REF/EXTREF.
++	 *
++	 * But if we're the last item already, release and search for the last
++	 * INODE_REF/EXTREF.
++	 */
++	if (path->slots[0] + 1 >= btrfs_header_nritems(leaf)) {
++		key.objectid = node->inode_id;
++		key.type = BTRFS_INODE_EXTREF_KEY;
++		key.offset = (u64)-1;
 +
- #define pr_dbf_msg(fmt, ...) \
- 	debug_sprintf_event(cert_store_dbf, 3, fmt "\n", ## __VA_ARGS__)
++		btrfs_release_path(path);
++		ret = btrfs_search_slot(trans, root, &key, path, -1, 1);
++		if (ret < 0)
++			goto err_out;
++		ASSERT(ret > 0);
++		ASSERT(path->slots[0] > 0);
++		ret = 0;
++		path->slots[0]--;
++		leaf = path->nodes[0];
++	} else {
++		path->slots[0]++;
++	}
+ 	btrfs_item_key_to_cpu(leaf, &key, path->slots[0]);
+ 	if (key.objectid != node->inode_id)
+ 		goto out;
+-
+ 	if (key.type != BTRFS_INODE_REF_KEY &&
+ 	    key.type != BTRFS_INODE_EXTREF_KEY)
+ 		goto out;
+@@ -1067,22 +1086,6 @@ static int __btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
+ 		btrfs_abort_transaction(trans, ret);
  
-@@ -146,12 +149,24 @@ static void cert_store_key_describe(const struct key *key, struct seq_file *m)
- 		seq_printf(m, ": %u", key->datalen);
+ 	return ret;
+-
+-search:
+-	btrfs_release_path(path);
+-
+-	key.type = BTRFS_INODE_EXTREF_KEY;
+-	key.offset = -1;
+-
+-	ret = btrfs_search_slot(trans, root, &key, path, -1, 1);
+-	if (ret < 0)
+-		goto err_out;
+-	ASSERT(ret);
+-
+-	ret = 0;
+-	leaf = path->nodes[0];
+-	path->slots[0]--;
+-	goto again;
  }
  
-+/*
-+ * Only the kernel may create keys of this type. Accept the task which runs
-+ * refresh_store(), as it cannot execute userspace during the refresh.
-+ */
-+static int cert_store_key_vet_description(const char *description)
-+{
-+	if (READ_ONCE(cs_refresh_task) != current)
-+		return -EPERM;
-+	return 0;
-+}
-+
- /*
-  * Certificate store key type takes over properties of
-  * user key but cannot be updated.
-  */
- static struct key_type key_type_cert_store_key = {
- 	.name		= CERT_STORE_KEY_TYPE_NAME,
-+	.vet_description = cert_store_key_vet_description,
- 	.preparse	= user_preparse,
- 	.free_preparse	= user_free_preparse,
- 	.instantiate	= generic_key_instantiate,
-@@ -760,6 +775,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
- 	if (rc)
- 		return rc;
- 
-+	WRITE_ONCE(cs_refresh_task, current);
- 	for (retries = 0; retries < DIAG_MAX_RETRIES; retries++) {
- 		/* Request certificates from certificate store. */
- 		rc = fill_cs_keyring();
-@@ -768,6 +784,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
- 		if (rc != -EAGAIN)
- 			break;
- 	}
-+	WRITE_ONCE(cs_refresh_task, NULL);
- 	cs_status_val = rc;
- 	mutex_unlock(&cs_refresh_lock);
- 
+ static inline int btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
 -- 
 2.53.0
 
