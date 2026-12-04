@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380832;
-	b=XeUVb3P7lGKinKRqMU82rQHQRGWSBmhOqnZv2JglL22TG1RVL2DksFhIm+zQjNQzEP3e
-	 sjQr6i962HO/8b5SCYqugcx0P/PplzmbEOZ77GVMEYGN3jGcIbNcg0dZ9eoPPHx8h1uzd
-	 3lRk/V0BxaZoHUJvWGZkCQHclWAW5W8VP83a9D94IxMqqQEQgq11z4IQhN3s/9p6TY+ZA
-	 cAofVPSVDPAAJodfbyo38qiIMk20MipYHZyIgF6P/kVKLg1pr4tUPM8LKFQhxqR5cjiHH
-	 MzhRu8ymWqXd9FXlcOn8qqjUcJwrguXV986oLoi5kT5f6ut+DOSWsbotiaiB6O7kkvw==
+	t=1796380834;
+	b=AnfyOl5UmM1Cg5Unt6lXcnU2oJnhuYU71fcAzQ1SfEqy3ROJf60HbmTVtG9knUcDGskR
+	 kIN7jdg2bwqN8PNaNi7FGTQ5kzecf1z9ZqoJAo6vM9HnDctcRIHOKRmGc9jSQyzOtS+Kf
+	 eNHp0wKRqYIpVswsqxn/OXYJrGOrR4+knNH2M4HnHJn3A66sn9D/1ZLP7bZ4+JVLEYTTV
+	 /ipNsGI1mXCQG6m0zl/+92LIWonIbc/eowNYCiF3EcxJEWudHoXEolfdA1r7yWimavm5/
+	 8+Ee3UCNEGyHf8gyHGNghTr+pmdSjvDI2zpHQD+5LGO8QI50GzaubKa4q5Zv6H8O9tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380834;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=71ES44Ff4c+4WBLryzyCXaFmz8KsjFnJjMIuar64ShA=;
-	b=2GTAzG3/hcXcuoJSIMxsuvcOny1Vg5AqzqOcZWlYU6d7swl7fW1RCMwEi2lrVL0Jpmld
-	 i2bqDJnyiUQmrC0KYcL8SvBZx1Xp5BACrjcLokYbA4plxbWRIWEwM/pwMABMf+Y7HFGmT
-	 1hsrXfDGSAGPQfnq929Za4CliLTA2Tn3EGzUsRNYA3jGeSP4iG2TJuma4OqbrqMtgHaW1
-	 Ydi5Xdca4LUl58uLJA8hdWjS8yjaQ0QFQDQ+5QoGTlYlWGS6ZmtXnkVjxWaleGKKm9HyW
-	 KVUjE/VliK9Fse39VelNNvGWCYVgdXPYos9J32DJB577gtP6Ghi0Ty0PqW3xnZg0wTQ==
+	bh=7zQlfqNIrraVuIzfz21JPThZ8PUMJkdpcqkOFInbomQ=;
+	b=RoAswEohlynYJltu4jYHCIRT6BCfYXqZ0lROv3PmlwJcIo6fx8RBlZDCmKlNVGyKLdsr
+	 Q53goS87VbhAEQr8pUSPSbZl3bdHhfgZFi6WI8nbk111IpwS6d5cYkhuKRwk/P5zcGEnV
+	 4wpa5nE+gOq+Wp0cnmDMPQGe9AWLF/Jaz2IwNMoHhl3hCxzJPYp1ArRMnbd5+ncOvsal6
+	 Yah2VIPD9lvVGiNHUmTJXhv1XpySCzbpg+1qdMslPCWVjsxBSsubjJbW5+ZsA0j15gmbE
+	 rTDcyWSVu4v2Rt2lu23ak12KMdtjNGFnVpFhqAqz384cpoenNJSh7nDFu/C/8ktf//A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E+OPqpJ4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bV6EcY3P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1090606A32F;
-	Fri,  4 Dec 2026 10:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7134606A322;
+	Fri,  4 Dec 2026 10:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E+OPqpJ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFBC1F000CE;
-	Fri,  4 Dec 2026 10:40:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bV6EcY3P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 554F31F000C2;
+	Fri,  4 Dec 2026 10:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380832;
-	bh=71ES44Ff4c+4WBLryzyCXaFmz8KsjFnJjMIuar64ShA=;
+	s=korg; t=1796380834;
+	bh=7zQlfqNIrraVuIzfz21JPThZ8PUMJkdpcqkOFInbomQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E+OPqpJ4iI7KClCUn2AmRrBJgBWfC2D49PYxWqFbPd7h7GmtDwkMGC39o/G/lLiMi
-	 7hcA8NDmWOUUBoLBn6o8AAN8vmkSl+RI3TRzB4x9vISYinrzufXwLLaK6xiNFQNiPv
-	 xw9iS2hvLyd0yUNc9p3jjNHchCtKbQeMWmeWcBBE=
+	b=bV6EcY3PdDclWDggI2YIr14mVN732YYDabpAlcVpvKCHI4c9g1GoGAwTp+CUn11P6
+	 khJ11fehmg5b53pVJw6ZHIUZmA7mvG53Zg1+q8ahEiGITExCokJz/ZhpqUDIxQBaeC
+	 tyvZJRiMwe2rYEk7R9ny72iLvyHiTN2T5NOVChss=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Iago Toral Quiroga <itoral@igalia.com>,
 	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 7.3 402/742] drm/vc4: Clear the slice caches before resetting a stalled GPU
-Date: Fri,  4 Dec 2026 19:04:26 +0900
-Message-ID: <20261204100645.774001844@linuxfoundation.org>
+Subject: [PATCH 7.3 403/742] drm/vc4: Drop BO usecnt before releasing the old FB
+Date: Fri,  4 Dec 2026 19:04:27 +0900
+Message-ID: <20261204100645.799536364@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,95 +70,145 @@ Content-Transfer-Encoding: 8bit
 
 From: Maíra Canal <mcanal@igalia.com>
 
-commit af1cf92e8617a7f7aa24b415596cbf64b76a12e7 upstream.
+commit 43b85636ea0d33152bf16816b7601e785723596d upstream.
 
-Starting shader code at varying offsets makes the GFXH-16 icache livelock
-unlikely, but not impossible. When the livelock happens, the QPUs make no
-progress and the hangcheck resets the GPU, losing the job.
+The async page flip completion drops the old FB reference before
+decrementing its BO usecnt. If that was the last reference, the BO is
+already freed or recycled into the BO cache when vc4_bo_dec_usecnt()
+runs, leading to a use-after-free or a refcount underflow. For example,
+while running glmark2-es2-drm in the Raspberry Pi 3, the following
+warning appears:
 
-When the hangcheck finds no progress, clear the slice instruction and
-uniforms caches and check again before resetting. If the stall is a
-livelock, clearing the caches can break it and let the job continue.
+[  459.078834] ------------[ cut here ]------------
+[  459.078855] refcount_t: underflow; use-after-free.
+[  459.078952] WARNING: lib/refcount.c:96 at refcount_dec_not_one+0xa0/0xa8, CPU#0: swapper/0/0
+<snip>
+[  459.079316] Call trace:
+[  459.079323]  refcount_dec_not_one+0xa0/0xa8 (P)
+[  459.079335]  vc4_bo_dec_usecnt+0x30/0x118 [vc4]
+[  459.079371]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
+[  459.079395]  dma_fence_signal_timestamp_locked+0xb0/0x12c
+[  459.079408]  dma_fence_signal+0x3c/0x6c
+[  459.079416]  vc4_irq_render_job_done+0x24/0xbc [vc4]
+[  459.079440]  vc4_irq+0x120/0x138 [vc4]
 
-Drop round_jiffies_up() from the hangcheck timer, so checks run every
-100 ms instead of at the next whole second. This shortens the screen
-freeze before the caches are cleared. Long jobs are unaffected: while the
-control lists advance, the hangcheck won't clear the caches or reset the
-GPU.
+This could happen when userspace removes the old FB and closes its GEM
+handle while the flip is still pending.
+
+Decrement the BO usecnt before releasing the old FB reference. Do this
+by unifying the two fence callbacks and only decrementing the BO usecnt
+in VC4_GEN_4.
 
 Cc: stable@vger.kernel.org
-Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
-Closes: https://gitlab.freedesktop.org/mesa/mesa/-/issues/16652
+Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-flip callback")
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-4-5b8adc2c84fe@igalia.com
+Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_drv.h |    5 +++++
- drivers/gpu/drm/vc4/vc4_gem.c |   20 ++++++++++++++++++--
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/vc4/vc4_crtc.c |   60 ++++++++++++++---------------------------
+ 1 file changed, 21 insertions(+), 39 deletions(-)
 
---- a/drivers/gpu/drm/vc4/vc4_drv.h
-+++ b/drivers/gpu/drm/vc4/vc4_drv.h
-@@ -223,6 +223,11 @@ struct vc4_dev {
- 	struct {
- 		struct timer_list timer;
- 		struct work_struct reset_work;
-+
-+		/* The instruction and uniforms caches were cleared at the
-+		 * last check that found no progress.
-+		 */
-+		bool caches_cleared;
- 	} hangcheck;
- 
- 	struct drm_modeset_lock ctm_state_lock;
---- a/drivers/gpu/drm/vc4/vc4_gem.c
-+++ b/drivers/gpu/drm/vc4/vc4_gem.c
-@@ -43,8 +43,7 @@ vc4_queue_hangcheck(struct drm_device *d
+--- a/drivers/gpu/drm/vc4/vc4_crtc.c
++++ b/drivers/gpu/drm/vc4/vc4_crtc.c
+@@ -895,6 +895,7 @@ vc4_async_page_flip_complete(struct vc4_
  {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	struct drm_crtc *crtc = flip_state->crtc;
+ 	struct drm_device *dev = crtc->dev;
++	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	struct drm_plane *plane = crtc->primary;
  
--	mod_timer(&vc4->hangcheck.timer,
--		  round_jiffies_up(jiffies + msecs_to_jiffies(100)));
-+	mod_timer(&vc4->hangcheck.timer, jiffies + msecs_to_jiffies(100));
+ 	vc4_plane_async_set_fb(plane, flip_state->fb);
+@@ -909,39 +910,27 @@ vc4_async_page_flip_complete(struct vc4_
+ 	drm_crtc_vblank_put(crtc);
+ 	drm_framebuffer_put(flip_state->fb);
+ 
+-	if (flip_state->old_fb)
+-		drm_framebuffer_put(flip_state->old_fb);
+-
+-	kfree(flip_state);
+-}
++	if (flip_state->old_fb) {
++		/*
++		 * Decrement the BO usecnt in order to keep the inc/dec
++		 * calls balanced when the planes are updated through
++		 * the async update path.
++		 *
++		 * FIXME: we should move to generic async-page-flip when
++		 * it's available, so that we can get rid of this
++		 * hand-made cleanup_fb() logic.
++		 */
++		if (vc4->gen == VC4_GEN_4) {
++			struct drm_gem_dma_object *dma_bo =
++				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
+ 
+-static void vc4_async_page_flip_complete_with_cleanup(struct dma_fence *fence,
+-						      struct dma_fence_cb *cb)
+-{
+-	struct vc4_async_flip_state *flip_state =
+-		container_of(cb, struct vc4_async_flip_state, cb);
+-	struct vc4_bo *bo = NULL;
++			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
++		}
+ 
+-	if (flip_state->old_fb) {
+-		struct drm_gem_dma_object *dma_bo =
+-			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
+-		bo = to_vc4_bo(&dma_bo->base);
++		drm_framebuffer_put(flip_state->old_fb);
+ 	}
+ 
+-	vc4_async_page_flip_complete(flip_state);
+-	dma_fence_put(fence);
+-
+-	/*
+-	 * Decrement the BO usecnt in order to keep the inc/dec
+-	 * calls balanced when the planes are updated through
+-	 * the async update path.
+-	 *
+-	 * FIXME: we should move to generic async-page-flip when
+-	 * it's available, so that we can get rid of this
+-	 * hand-made cleanup_fb() logic.
+-	 */
+-	if (bo)
+-		vc4_bo_dec_usecnt(bo);
++	kfree(flip_state);
  }
  
- struct vc4_hang_state {
-@@ -343,6 +342,7 @@ vc4_hangcheck_elapsed(struct timer_list
+ static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
+@@ -959,30 +948,23 @@ static int vc4_async_set_fence_cb(struct
+ {
+ 	struct drm_framebuffer *fb = flip_state->fb;
+ 	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
+-	dma_fence_func_t async_page_flip_complete_function;
+-	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	struct dma_fence *fence;
+ 	int ret;
  
- 	/* If idle, we can stop watching for hangs. */
- 	if (!bin_exec && !render_exec) {
-+		vc4->hangcheck.caches_cleared = false;
- 		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
- 		return;
+-	if (vc4->gen == VC4_GEN_4)
+-		async_page_flip_complete_function = vc4_async_page_flip_complete_with_cleanup;
+-	else
+-		async_page_flip_complete_function = vc4_async_page_flip_fence_complete;
+-
+ 	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ, &fence);
+ 	if (ret)
+ 		return ret;
+ 
+ 	/* If there's no fence, complete the page flip immediately */
+ 	if (!fence) {
+-		async_page_flip_complete_function(fence, &flip_state->cb);
++		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
+ 		return 0;
  	}
-@@ -359,11 +359,27 @@ vc4_hangcheck_elapsed(struct timer_list
- 			bin_exec->last_ct0ca = ct0ca;
- 		if (render_exec)
- 			render_exec->last_ct1ca = ct1ca;
-+
-+		vc4->hangcheck.caches_cleared = false;
-+
- 		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
- 		vc4_queue_hangcheck(dev);
- 		return;
- 	}
  
-+	/* Clear the slice caches to workaround GFXH-16 */
-+	if (!vc4->hangcheck.caches_cleared) {
-+		V3D_WRITE(V3D_SLCACTL, VC4_SET_FIELD(0xf, V3D_SLCACTL_ICC) |
-+			  VC4_SET_FIELD(0xf, V3D_SLCACTL_UCC));
-+
-+		vc4->hangcheck.caches_cleared = true;
-+		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
-+		vc4_queue_hangcheck(dev);
-+		return;
-+	}
-+
-+	vc4->hangcheck.caches_cleared = false;
-+
- 	spin_unlock_irqrestore(&vc4->job_lock, irqflags);
+ 	/* If the fence has already been completed, complete the page flip */
+ 	if (dma_fence_add_callback(fence, &flip_state->cb,
+-				   async_page_flip_complete_function))
+-		async_page_flip_complete_function(fence, &flip_state->cb);
++				   vc4_async_page_flip_fence_complete))
++		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
  
- 	/* We've gone too long with no progress, reset.  This has to
+ 	return 0;
+ }
 
 
