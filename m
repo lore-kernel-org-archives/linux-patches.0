@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381106;
-	b=ru83bl4Qek7zvzP19HMb6GiF68wWvnbGnRCzyFY7D5EaedaPI2+T/t9Ut95MYPRfOPib
-	 YsEjs+qZwbb6pCJjnDW1M32DWhyzd4vcTy6au81+9G0yOMdtc9TFR0iMXlnKsd0zdOHI5
-	 AcydbfnONgB9ySrxo/+aKB1JkRCuC5h/ljUObF/RiCcoKOUUWdVXwTEVY7LEOPndcXo14
-	 03151p9EEUo6X9BEZ3zZmjX7LVPZ3PZ+Qkg9xYXAIoITtWxCd58H6gYioQPl3JNMucu7F
-	 X5h3tjq/uXnieMC6KIDEXvCVCJ8Ff8/nbDfKL2sTsRlHxLKNS3Q10HoD2K86hF1nY7Q==
+	t=1796381108;
+	b=A4fzAR7DnTaGyxB3KaEvQABT3l0VDh6hsJl172ndTsFbWRFBtt1vJLC3qvXGmmTKMwzo
+	 /Tw9OyXU7ku2jRbHUHXYzI+gps4QdA6E8snSYcLYuS5EZtWhvR7at2aTU0Tfg3SKhH9Mc
+	 iKqSbQR+tICDn1HoycK+eGla5dDS/lc6uwovvMq0NiYt5hX50/U27PEOazZRLAE5uWIDv
+	 D4lWkcN7EsryXjbknvhOBi5R9stgNNiJAY6db3NFdWP7XvCp7XKDQe+ZuZavxXETRmwtu
+	 OmdEVMe5X2HCovqONn0n8oIlTT3QKfMSrgEhkYzYynRY/Vi1vVfFN4kbEGenrGIXpjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381108;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zJTytAk4HOIjiOziYBdRDe/LdjO32Tq+TJSlwzhA0ks=;
-	b=Sw7VbosrhICfj/U10AOtUTKIhJnCqkcLsGDJxE+TCX8Zdu9cMyqBWA/7hoeRdnSIUoYZ
-	 9JOM79NeoaZKACnHxH7fOCCm4EnpyGFUYzW9ESjZMjvZ/JGBz/pxEQyiEY4EZRkeINcw/
-	 ROW8I/y3TrQR8SYUMWpGx9DA0H5OVEGIdtAtj589nQN7kQWj7z09aL6xeHZEK/PIqYWez
-	 EXhUEkexQtnIs5xPK87CdatrKO8d7M+nT4N5yjyR6xKUM8DKbEFHds2XWeL7dvf7RKatr
-	 PIH9CtJ92o7O2AMKB81EdWanLuBnC7nA4L1DeFHLGTsqaxInncPk9BkKx9SMrOWV6aQ==
+	bh=x/DlQGmOP932drpWSujCRB9kPm23oE/FiJrlhpXqoSU=;
+	b=G0xTCTwBeEijVxdSmq9nOR/ZxfWmkt+QxykrcUlSIH8ykngd1ogn1nzwfjIM4dQ7rC7i
+	 zcpY6DJpCEkcYNWeCx3KYZ/bjJPPpepZyVGPcyTzLkE1v1bmew+WwdVPztXqczUv0El0X
+	 syB0AINrtaqrmaTQXI2etJ+HM/QhkjchNd7SXiwQVadOq8+iuNGugoJ9ZK6G8v2VQA0j+
+	 uB04uai4oARbjKEOu5EuNPpwd91mKetD0+msQvc53VGYGgujSJt+g+DOvmn8RTYTIifNi
+	 uqVFWKsj+1lyfyCtRI+OYwR4d643dj6Ax4Nh3vnIwoVfSTAfeb8JjZ2U8WXxQwdNePw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UgteabLR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d6PE7kqr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686A6606A32F;
-	Fri,  4 Dec 2026 10:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA537606A33B;
+	Fri,  4 Dec 2026 10:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UgteabLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD7A41F00934;
-	Fri,  4 Dec 2026 10:45:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d6PE7kqr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F131F00A0E;
+	Fri,  4 Dec 2026 10:45:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381106;
-	bh=zJTytAk4HOIjiOziYBdRDe/LdjO32Tq+TJSlwzhA0ks=;
+	s=korg; t=1796381108;
+	bh=x/DlQGmOP932drpWSujCRB9kPm23oE/FiJrlhpXqoSU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UgteabLRAhoMfFEsmvlI9ZgGcEcMN5Wflj8RvFf/NxLI5YDXWMqM4U7QsqnEin7Y2
-	 lVSjhcsM7xe32/iNZbH2/Al0j+kRKcmxbrIDYh+c4YqwEz2BRYwS0+IN1zJ5Xyo2tX
-	 G+i6LVgZB8GllikVamDmkWtxAJ06u9Y4/1Y07oSQ=
+	b=d6PE7kqrdtMlLnKSLFwBmhHHIfUX8Lp34DsTc51EwSfzbVbv8clynpWQqBcOehHwF
+	 FFob8OHPM8OVT2MT4E0mxsXgOPNy05jCVrGy1UE4nxqMxE5YlX4PWSKOx+gE4fX4nA
+	 G6zw+fndX9AOk642S3Q+DjVYfkZZRLCH5qOd+4y4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Keith Lucas <keith.lucas@oracle.com>,
-	Abhijit Gangurde <abhijit.gangurde@amd.com>,
+	Dezhen Lu <dezhen.lu@student.uni-tuebingen.de>,
+	Jason Gunthorpe <jgg@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 7.3 560/742] RDMA/ionic: Use a linear QID space when udma_shift is zero
-Date: Fri,  4 Dec 2026 19:07:04 +0900
-Message-ID: <20261204100650.025231362@linuxfoundation.org>
+Subject: [PATCH 7.3 561/742] RDMA/mlx5: Fix DevX umem page size truncation for pages >= 4G
+Date: Fri,  4 Dec 2026 19:07:05 +0900
+Message-ID: <20261204100650.051733494@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,82 +68,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+From: Dezhen Lu <dezhen.lu@student.uni-tuebingen.de>
 
-commit 687a1e161457b267963f8334fd143896515cec25 upstream.
+commit b5c11bf9759834731440806708143c40638dc2ff upstream.
 
-Firmware reports udma_shift as the log2 of the number of queues in
-a queue group. A value of zero means the queues are not striped
-across two UDMAs, so the QID space is linear and the device has one UDMA.
+devx_umem_find_best_pgsize() computes the page size in an unsigned long
+but returns it as unsigned int, and devx_umem_reg_cmd_alloc() stores it
+in an unsigned int. When the DMA mapping of the umem is contiguous and
+aligned to 4 GiB or more, and the umem length is a multiple of that
+size, ib_umem_find_best_pgoff() selects a page size >= 2^32. Since the
+value is a power of two, the truncation turns it into 0 and the
+registration fails with -EINVAL.
 
-The interleaved bitid/qid transform treats bit 0 as the UDMA selector
-when the group shift is zero. QID 1 then becomes bitid
-1 << half_qid_shift, and freeing that QID releases the wrong allocator
-index. Skip the transform and select one UDMA so QP and CQ allocation
-uses the QID directly.
+The umem log_page_size field is 5 bits wide on top of
+MLX5_ADAPTER_PAGE_SHIFT, so the command can encode these page sizes.
 
-Fixes: e8521822c733 ("RDMA/ionic: Register device ops for control path")
-Reported-by: Keith Lucas <keith.lucas@oracle.com>
-Link: https://lore.kernel.org/r/20261021161651.4020222-1-haakon.bugge@oracle.com
-Cc: stable@vger.kernel.org # 6.18
-Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
-Link: https://patch.msgid.link/20261030082402.841751-1-abhijit.gangurde@amd.com
+Seen on two GH200 nodes (ConnectX-7, firmware 32.38.3056 and
+32.43.1014) with a dma-buf exported from cudaMalloc memory: registering
+4 GiB or 8 GiB umems at 4 GiB-aligned offsets of the dma-buf fails with
+EINVAL every time, while 2 GiB umems at the same offsets and
+ibv_reg_dmabuf_mr() of the same ranges succeed. Restricting the user
+pgsz_bitmap to <= 2 GiB makes all of them succeed.
+
+Other large physically contiguous buffers, such as a 16 GiB hugetlb
+page on an arm64 kernel with 64K base pages, should hit the same path.
+
+Use unsigned long for the page size, as commit f0c2427412b4
+("RDMA/mlx5: Fix page_size variable overflow") already did for the MR
+paths.
+
+The bug was found by an AI coding assistant (Claude Opus 5.5, Anthropic)
+during an audit of 32-bit truncations of page sizes and offsets in
+drivers/infiniband/core and drivers/infiniband/hw/mlx5. The assistant
+also wrote the reproducer and this patch. The reproducer was run on the
+GH200 nodes described above.
+
+Fixes: 7610ab57de56 ("RDMA/mlx5: Allow larger pages in DevX umem")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dezhen Lu <dezhen.lu@student.uni-tuebingen.de>
+Link: https://patch.msgid.link/20261103142804.67210-1-dezhen.lu@student.uni-tuebingen.de
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/hw/ionic/ionic_lif_cfg.c |    2 +-
- drivers/infiniband/hw/ionic/ionic_res.h     |   23 ++++++++++++++++-------
- 2 files changed, 17 insertions(+), 8 deletions(-)
+ drivers/infiniband/hw/mlx5/devx.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/infiniband/hw/ionic/ionic_lif_cfg.c
-+++ b/drivers/infiniband/hw/ionic/ionic_lif_cfg.c
-@@ -83,7 +83,7 @@ void ionic_fill_lif_cfg(struct ionic_lif
- 	cfg->cq_qtype = ident->rdma.cq_qtype.qtype;
- 	cfg->eq_qtype = ident->rdma.eq_qtype.qtype;
- 	cfg->udma_qgrp_shift = ident->rdma.udma_shift;
--	cfg->udma_count = 2;
-+	cfg->udma_count = cfg->udma_qgrp_shift ? 2 : 1;
- 
- 	cfg->max_stride = ident->rdma.max_stride;
- 	cfg->expdb_mask = ionic_get_expdb(lif);
---- a/drivers/infiniband/hw/ionic/ionic_res.h
-+++ b/drivers/infiniband/hw/ionic/ionic_res.h
-@@ -125,10 +125,14 @@ static inline void ionic_resid_put(struc
- static inline u32 ionic_bitid_to_qid(u32 bitid, u8 qgrp_shift,
- 				     u8 half_qid_shift)
- {
--	u32 udma_bit =
--		(bitid & BIT(half_qid_shift)) >> (half_qid_shift - qgrp_shift);
--	u32 grp_bits = (bitid & GENMASK(half_qid_shift - 1, qgrp_shift)) << 1;
--	u32 idx_bits = bitid & (BIT(qgrp_shift) - 1);
-+	u32 udma_bit, grp_bits, idx_bits;
-+
-+	if (!qgrp_shift)
-+		return bitid;
-+
-+	udma_bit = (bitid & BIT(half_qid_shift)) >> (half_qid_shift - qgrp_shift);
-+	grp_bits = (bitid & GENMASK(half_qid_shift - 1, qgrp_shift)) << 1;
-+	idx_bits = bitid & (BIT(qgrp_shift) - 1);
- 
- 	return grp_bits | udma_bit | idx_bits;
+--- a/drivers/infiniband/hw/mlx5/devx.c
++++ b/drivers/infiniband/hw/mlx5/devx.c
+@@ -2294,8 +2294,8 @@ static int devx_umem_get(struct mlx5_ib_
+ 	return 0;
  }
-@@ -145,9 +149,14 @@ static inline u32 ionic_bitid_to_qid(u32
-  */
- static inline u32 ionic_qid_to_bitid(u32 qid, u8 qgrp_shift, u8 half_qid_shift)
- {
--	u32 udma_bit = (qid & BIT(qgrp_shift)) << (half_qid_shift - qgrp_shift);
--	u32 grp_bits = (qid & GENMASK(half_qid_shift, qgrp_shift + 1)) >> 1;
--	u32 idx_bits = qid & (BIT(qgrp_shift) - 1);
-+	u32 udma_bit, grp_bits, idx_bits;
-+
-+	if (!qgrp_shift)
-+		return qid;
-+
-+	udma_bit = (qid & BIT(qgrp_shift)) << (half_qid_shift - qgrp_shift);
-+	grp_bits = (qid & GENMASK(half_qid_shift, qgrp_shift + 1)) >> 1;
-+	idx_bits = qid & (BIT(qgrp_shift) - 1);
  
- 	return udma_bit | grp_bits | idx_bits;
- }
+-static unsigned int devx_umem_find_best_pgsize(struct ib_umem *umem,
+-					       unsigned long pgsz_bitmap)
++static unsigned long devx_umem_find_best_pgsize(struct ib_umem *umem,
++						unsigned long pgsz_bitmap)
+ {
+ 	unsigned long page_size;
+ 
+@@ -2333,7 +2333,7 @@ static int devx_umem_reg_cmd_alloc(struc
+ 				   int access)
+ {
+ 	unsigned long pgsz_bitmap;
+-	unsigned int page_size;
++	unsigned long page_size;
+ 	__be64 *mtt;
+ 	void *umem;
+ 	int ret;
 
 
