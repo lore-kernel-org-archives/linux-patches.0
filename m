@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380579;
-	b=YZAsyBxHam80v+BhUcbTrCHeW9fELbwPiWHqaHPddYA/m7VRDr5wrPROJxzNO/EK9gQv
-	 3UG+l8sRKfFGaALm/jio2D8klBfeb4bdb+CEMdhNIpjAYNaDs8h4mDqRY43HlVIwjwFKU
-	 xR27IPeXomMw5BVKQCdQpc8gYEveZoWh364Q4bpQFGFnr8d0wxWi4Qk0pW/zuyhMXsT4j
-	 AhPLTmiUHYZ5ANF/sYTcoHvOnjFQAvXYLyIbTDLIlBMXpxrrg0IK9PfK25ftmXg37JuFs
-	 ySPbjBuTOeFismBG8z5gogqS3rn7M0fFo4mpF5ZPodcaJaVhemt26VY3LtcDFJahCzw==
+	t=1796380581;
+	b=0deKq7DeunldIr2F6ZD4N11W7lzBc6eWhThue6a1XqV3sRnmftumAjn9CcT72Yt6c8wE
+	 tI0XIjbInz5AOHlOGiTSHW5OtyxKVoxkx3UI0tsKjMmwCq8xGV2ufAuNvJpkUtKbERUEc
+	 AQIkH05dZBd5knf2xJlqVhxnl1F9eX5WyR7/dZZtFVt3LwYFpEKytb5nYUZWiaH8kBvas
+	 BtHCNSPXVVkjTFeGl6v5abdJdo9z5I7quL7kMZlMqaL1id4aeFlhd6YeUTtKujmgw7g72
+	 faZenTEvKtlovNXy/gH0lqT0vdDsJ1RCIgQihcTiNuuGfXGr7j+LUSbmGdTurC9zGlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380581;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BHRvSEq7tMyS3nCNhg1iRFD+mhfWAwEubArVDsQqia8=;
-	b=Ud9Vm0TbNzL3QuzdtXmJWdJnCq/Q0EQpL1jeZ/OgHWneNRn863O3kkuKNmixaMLujidG
-	 k5om596h4T2iOce8R9V2socgoiR1kgQk+Sa+F+YK0do42mIQNFuDcC0OzMZ2i42T2Aqjo
-	 SZzctcs1oM7YWE5X6KoUpxB6WBJaBJ7zimrNiAjpJfVOt8VppGas8573BPQrIrwWEa7D0
-	 dIW+EaIhh7b1+FiLVJZzLy5BcbMBN9tk8gwjWWz0Rs5lc1S+jHN1oYMV1mGu3OZvQHaET
-	 Ro7+iMen7faeLccykzUnyKcUVq8a9kvBLGmT50Kfxus7ink6Kh9cBoYUEP97jmQPvTA==
+	bh=OvvLGfr79f1+fr0l8DqYzrTRcjCUIKrqasR+GpbClHg=;
+	b=TzcxkLxU/XcEGHP+yfq0ZLN0Qq2Dqpda1ra7O1YdqiqM2TveQo/mHZcqJ9CvNowo3I3O
+	 FzGlvVWZKTPSiwgoMsBZFoW39RJ7KEDNahu5JPfiTD1Kph/iZLCI7+01ZcVahnl/O/uER
+	 rNSSNKw3NBZW1c1dVStA5Q2cbdExLsIFNRlVuEyVegFeXkMr2pMWQ4yAaxfznqSO1nGID
+	 TAlE4lR0O24Dioeq6EEYKqRLzdfDPdjB/B00FxgV+keqjHjx4vmpJ4OW/ZuT21bQxGjQX
+	 LLCKgHSfcATAs0/B7k9CKP8YuifkZtvXJi1Z2BbxOiDeO00BdaL2qSOBPDuzrh93r+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ULCgo+l2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oz7SmyDo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89970606A33E;
-	Fri,  4 Dec 2026 10:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD51606A681;
+	Fri,  4 Dec 2026 10:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ULCgo+l2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9DD1F000C2;
-	Fri,  4 Dec 2026 10:36:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oz7SmyDo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 511F01F000CE;
+	Fri,  4 Dec 2026 10:36:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380579;
-	bh=BHRvSEq7tMyS3nCNhg1iRFD+mhfWAwEubArVDsQqia8=;
+	s=korg; t=1796380581;
+	bh=OvvLGfr79f1+fr0l8DqYzrTRcjCUIKrqasR+GpbClHg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ULCgo+l2+gEvpF3i0WqkW5voXSruP0+OYsXDeEeu63gmQ5sSD3j/lgCIFvkzsvcXS
-	 doayfqXtBdhpuoGbALp0l04AbckedLrVCO/A1l9toG2w699K5wjMpd3k1eCM9w8L1f
-	 GVHOKZbC9kvdvG8FXKYjJaN9r679nZFenBgVR/eY=
+	b=oz7SmyDohAK62cjCBIVxNL6IqSpT4jqj3iR8gqN3VFKDFUr02N//XXdbuCvmjHtyh
+	 DLE22kelJAYBxGGaqzpNXj1VdkP3e+8exnNMSQI50v/dQCNOunaBGAVO589W+Itx3I
+	 nC+9M75oDiW/abFm5SAFfhU7L1NRI/hjoHh4zxZU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zizhi Wo <wozizhi@huawei.com>,
-	Yu Kuai <yukuai@fygo.io>,
-	Christoph Hellwig <hch@lst.de>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Jens Axboe <axboe@kernel.dk>,
+	Fernand Sieber <sieberf@amazon.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 335/742] block: fix BLKSECDISCARD zero-length range causing page cache invalidation
-Date: Fri,  4 Dec 2026 19:03:19 +0900
-Message-ID: <20261204100643.947631407@linuxfoundation.org>
+Subject: [PATCH 7.3 336/742] sched/core: Rank DL server picks as deadline in the core-wide pick
+Date: Fri,  4 Dec 2026 19:03:20 +0900
+Message-ID: <20261204100643.975206867@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,68 +69,153 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zizhi Wo <wozizhi@huawei.com>
+From: Fernand Sieber <sieberf@amazon.com>
 
-[ Upstream commit aea1c2ec03b399434ff1bafbb2f0d5076f74ce03 ]
+[ Upstream commit edf8ee40167473828c1ae20ab9c6442f2e66dded ]
 
-Commit 697ba0b6ec4a ("block: fix integer overflow in BLKSECDISCARD") fixed
-the start+len overflow via check_add_overflow() but did not handle the
-start=0, len=0 case. There, start + len = 0, so end = 0 passes all checks,
-and truncate_bdev_range()->truncate_inode_pages_range() is then called with
-lend=UINT64_MAX, whitch is the "truncate to the end of file" sentinel, so
-the entire page cache is invalidated.
+Commit 4b26cfdd3956 ("sched/core: Fix priority checking for DL server
+picks") made the core-wide selection rank a task picked through a DL
+server as deadline, so that a fair task competing with RT tasks under
+core scheduling still gets its server's bandwidth. It keys on
+p->dl_server, which pick_task() used to set.
 
-Fix this by replacing the validation with blk_validate_byte_range(), which
-already rejects a zero-length range and is what BLKDISCARD uses. This also
-switches the alignment check from a hardcoded 512 to
-bdev_logical_block_size().
+Since commit bd9bbc96e835 ("sched: Rework dl_server"), pick_task()
+records the server in rq->dl_server and p->dl_server is only set once
+the task is switched in. The core-wide selection still ranks each
+sibling's pick with prio_less(), so a task the sibling's server has
+just picked ranks as a plain fair or ext task and loses to an RT task
+on another sibling. The server's CPU then runs a task with the RT
+task's cookie or is forced idle, and the fair task gets none of the
+server's bandwidth for as long as the RT task runs.
 
-Fixes: 0bd1ed4860d0 ("block: pass inclusive 'lend' parameter to truncate_inode_pages_range")
-Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
-Reviewed-by: Yu Kuai <yukuai@fygo.io>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Link: https://patch.msgid.link/20261102080420.3774409-1-wozizhi@huaweicloud.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Rank each sibling's pick by the server it came through, rq_i->dl_server.
+prio_less() keeps using p->dl_server for the core tree, whose tasks are
+not being picked.
+
+Fixes: bd9bbc96e835 ("sched: Rework dl_server")
+Signed-off-by: Fernand Sieber <sieberf@amazon.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Link: https://patch.msgid.link/20261112161548.78189-4-sieberf@amazon.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/ioctl.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ kernel/sched/core.c | 51 +++++++++++++++++++++++++++++++--------------
+ 1 file changed, 35 insertions(+), 16 deletions(-)
 
-diff --git a/block/ioctl.c b/block/ioctl.c
-index fb2f4b4d2505e..96da0c87802be 100644
---- a/block/ioctl.c
-+++ b/block/ioctl.c
-@@ -177,8 +177,7 @@ static int blk_ioctl_discard(struct block_device *bdev, blk_mode_t mode,
- static int blk_ioctl_secure_erase(struct block_device *bdev, blk_mode_t mode,
- 		void __user *argp)
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 645111c09d7ea..9c518ba210c14 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -196,12 +196,13 @@ __read_mostly int scheduler_running;
+ DEFINE_STATIC_KEY_FALSE(__sched_core_enabled);
+ 
+ /* kernel prio, less is more */
+-static inline int __task_prio(const struct task_struct *p)
++static inline int __task_prio(const struct task_struct *p,
++			      const struct sched_dl_entity *dl_server)
  {
--	uint64_t start, len, end;
--	uint64_t range[2];
-+	uint64_t range[2], start, len;
- 	int err;
+ 	if (p->sched_class == &stop_sched_class) /* trumps deadline */
+ 		return -2;
  
- 	if (!(mode & BLK_OPEN_WRITE))
-@@ -190,15 +189,13 @@ static int blk_ioctl_secure_erase(struct block_device *bdev, blk_mode_t mode,
+-	if (p->dl_server)
++	if (dl_server)
+ 		return -1; /* deadline */
  
- 	start = range[0];
- 	len = range[1];
--	if ((start & 511) || (len & 511))
--		return -EINVAL;
--	if (check_add_overflow(start, len, &end) ||
--	    end > bdev_nr_bytes(bdev))
--		return -EINVAL;
-+	err = blk_validate_byte_range(bdev, start, len);
-+	if (err)
-+		return err;
+ 	if (rt_or_dl_prio(p->prio))
+@@ -223,12 +224,19 @@ static inline int __task_prio(const struct task_struct *p)
+  * ge(a,b) := !l(a,b)
+  */
  
- 	inode_lock(bdev->bd_mapping->host);
- 	filemap_invalidate_lock(bdev->bd_mapping);
--	err = truncate_bdev_range(bdev, mode, start, end - 1);
-+	err = truncate_bdev_range(bdev, mode, start, start + len - 1);
- 	if (!err)
- 		err = blkdev_issue_secure_erase(bdev, start >> 9, len >> 9,
- 						GFP_KERNEL);
+-/* real prio, less is less */
+-static inline bool prio_less(const struct task_struct *a,
+-			     const struct task_struct *b, bool in_fi)
++/*
++ * real prio, less is less
++ *
++ * @a_dl_server and @b_dl_server are the DL servers @a and @b run on
++ * behalf of, if any.
++ */
++static inline bool __prio_less(const struct task_struct *a,
++			       const struct sched_dl_entity *a_dl_server,
++			       const struct task_struct *b,
++			       const struct sched_dl_entity *b_dl_server,
++			       bool in_fi)
+ {
+-
+-	int pa = __task_prio(a), pb = __task_prio(b);
++	int pa = __task_prio(a, a_dl_server), pb = __task_prio(b, b_dl_server);
+ 
+ 	if (-pa < -pb)
+ 		return true;
+@@ -239,18 +247,13 @@ static inline bool prio_less(const struct task_struct *a,
+ 	if (pa == -1) { /* dl_prio() doesn't work because of stop_class above */
+ 		const struct sched_dl_entity *a_dl, *b_dl;
+ 
+-		a_dl = &a->dl;
+ 		/*
+-		 * Since,'a' and 'b' can be CFS tasks served by DL server,
++		 * Since 'a' and 'b' can be tasks served by a DL server,
+ 		 * __task_prio() can return -1 (for DL) even for those. In that
+ 		 * case, get to the dl_server's DL entity.
+ 		 */
+-		if (a->dl_server)
+-			a_dl = a->dl_server;
+-
+-		b_dl = &b->dl;
+-		if (b->dl_server)
+-			b_dl = b->dl_server;
++		a_dl = a_dl_server ?: &a->dl;
++		b_dl = b_dl_server ?: &b->dl;
+ 
+ 		return !dl_time_before(a_dl->deadline, b_dl->deadline);
+ 	}
+@@ -266,6 +269,12 @@ static inline bool prio_less(const struct task_struct *a,
+ 	return false;
+ }
+ 
++static inline bool prio_less(const struct task_struct *a,
++			     const struct task_struct *b, bool in_fi)
++{
++	return __prio_less(a, a->dl_server, b, b->dl_server, in_fi);
++}
++
+ static inline bool __sched_core_less(const struct task_struct *a,
+ 				     const struct task_struct *b)
+ {
+@@ -6251,6 +6260,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 	__must_hold(__rq_lockp(rq))
+ {
+ 	struct task_struct *next, *p, *max;
++	struct sched_dl_entity *max_dl_server;
+ 	bool fi_before = false;
+ 	bool core_clock_updated = (rq == rq->core);
+ 	unsigned long cookie;
+@@ -6365,6 +6375,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 	 * Tie-break prio towards the current CPU
+ 	 */
+ 	max = NULL;
++	max_dl_server = NULL;
+ 	for_each_core_cpu_wrap(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 
+@@ -6388,8 +6399,16 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 		rq_i->core_pick = p;
+ 		rq_i->core_dl_server = rq_i->dl_server;
+ 
+-		if (!max || prio_less(max, p, fi_before))
++		/*
++		 * p->dl_server is only set once @p runs; rank a pick that
++		 * came through a DL server by that server.
++		 */
++		if (!max || __prio_less(max, max_dl_server,
++					p, rq_i->dl_server,
++					fi_before)) {
+ 			max = p;
++			max_dl_server = rq_i->dl_server;
++		}
+ 	}
+ 
+ 	cookie = rq->core->core_cookie = max->core_cookie;
 -- 
 2.53.0
 
