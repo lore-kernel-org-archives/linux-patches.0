@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384789;
-	b=JE3n/FdHXWAxReQfGOd+diY1k4PJy+9IkwuGdyht4M0IOzzusI5w14DTi22V6E0dyfYk
-	 SWYgVW0uTM2qcwh/ev0V5Sr06I+wIT598QiXHzkHd3nLpACPPFpRimdscgfu4WWo45+S6
-	 /fD/IXRC7kA0ruhqIR2LYBH/+LAryIl75eeV9yLhRlyPbVuppbjIi4tRK7oH5CTRzyboH
-	 PIuXRa/lV7GLOJXM9J5ZqFpXXhlBJXacwmNBQnqNlNNQ3DhAJ26qPz/sCavB/8d4jlGj6
-	 V1yUXYSFQJzj+wWdXvpNagDG2tiqibmQ9HjF2lTQIWogIw+Trnc/08l+MU3cxMfwZ/Q==
+	t=1796384791;
+	b=X6rzVAFeXzVxpgCXHyObtplaYUKZ0nvBw8WHSaW+2OhHDjVpDdR/kD7QZ2Z6QU6w6pdu
+	 MlTuIBkv7mzelUCzJB2PsC9SJQiyDc7QN3FNLLQCSbIuHfAlrMzEAlAWWHekCFLBQ89Ld
+	 Qgk49TaGsN5OrO1++HP8KggTEsNPI38XCxYC3yT/84K8CiKzs5mByWArrwUsUv+ghkd5Y
+	 zkmUxkSqhzfj0y2OZR679VxdQ80CWytpmPS5VvYkESYTVoPh01y4pnG8/GdlSFwGBqd0H
+	 71UAWiQaf9TjuxHFjM//bM9KNWC/a0zQO6OlXNOn6CFj7xtC+d7ruKc7jxRYvoNaLoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E/EXVuei6ie1Qz+XS4w8FKyGFOCfPJhy2ffplkRnozo=;
-	b=bt3QPbwM0vLpo0EBYJ0cnfxnm3O7Qq62sg1TjcI/vX/RjtXs3GPeUGg3pFF6ITbsiCa3
-	 IQ5/QnjlK2DQpz/K9TjWwSyR0/iFWdh2iKWq6FWstXWxZvYRf+gHEH2IDlVm2zIQN2uKq
-	 ASGR46bTylwGI8r6F0EMROG0fq56TdeJnevHK9J66mGiKK3VIA9DdIL4dTY4orOE43hTa
-	 4X6B2+ZCzz+R/ScBSD7Fj+Qem4O1hUpyct/okOSiXPdFoFi92nNnYzdPUq49p7rKxn4MW
-	 oUn6nt7ajZKxzx0zvLW1a1q8/8Y5dDy9w+t/s+UE7DLcqgihdtstdLc9hvbIc5FSUPw==
+	bh=kMRgYubC5vQP39KaZhLB1gMu54v8dhL+xo/c2Mbm5dQ=;
+	b=s6MdzIJW3N78zsHuBnaOnZHQfMUZEL5YTF7g4LeDZMKqrls7+FEguvRktVkOi98i9sUX
+	 27G1LGX7KM3u7z6Uq6bxQUbn0jnjBY7ARDznNGyf1y1Q6iq6aRuSDkTCQixtFIHmvZtnr
+	 eLEeqzXOul/7yo1tMMjs/OqGAX3yDBBVbtQOwhbyZK7HMDTFWUNzaGtRTH9pvfGEIHWBx
+	 v2u1bp6om6dBOQWmncAENKyOEkkIGgH4OOgwY5DyAxVeev0mTRbj7RXASFfAXNlg+cK8Q
+	 hgvuvXSMcq208jGTY0FNNhbEMc5AeZIRV7ETd8cqGVkzB8NkkFZSUlX9s+FsukR9DWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tIcyOqyH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=07GCxNbn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C806606A322;
-	Fri,  4 Dec 2026 11:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589C6606A32F;
+	Fri,  4 Dec 2026 11:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tIcyOqyH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D4D01F000C2;
-	Fri,  4 Dec 2026 11:46:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=07GCxNbn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5061F0093B;
+	Fri,  4 Dec 2026 11:46:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384789;
-	bh=E/EXVuei6ie1Qz+XS4w8FKyGFOCfPJhy2ffplkRnozo=;
+	s=korg; t=1796384791;
+	bh=kMRgYubC5vQP39KaZhLB1gMu54v8dhL+xo/c2Mbm5dQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tIcyOqyHBa84WssYeU8hMxtMz7A2/7XfgcjvRgK0OxB/vwa4gawFOjgdgOpuwPP0b
-	 9aQjKuBkqkwgUHPEZIGtUyZdCcwOqBq4aPJVUVSz2SbMYA0gbDoKf+Sb0ayMc3/d5Y
-	 au19eTTMkBmwSlbe74HTFuD0EeOhOvayjR0L+s0U=
+	b=07GCxNbnO2D5VXFHwSQ41EqJJ5cV879zCpjpvDzg+Ii/veKtImLxn5mG2LNA6J+wt
+	 pBJuo6P070Y2u/672OR6xZpbHlxQxbZx/KIEND9BLzNZAFH8Rw3qrcWmRhC9901rlj
+	 ol/Lu59orV1gLhsvYVk+3xdN/9QCTpwE+RgACgYk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
+	syzbot+16bf7cd0ebeb1de93aa5@syzkaller.appspotmail.com,
+	Lance Yang <lance.yang@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0295/1167] mm/userfaultfd: wake all waiters on unregister
-Date: Fri,  4 Dec 2026 18:55:22 +0900
-Message-ID: <20261204100709.718976789@linuxfoundation.org>
+Subject: [PATCH 6.6 0296/1167] khugepaged: fix readahead lock inversion in collapse_file()
+Date: Fri,  4 Dec 2026 18:55:23 +0900
+Message-ID: <20261204100709.742427001@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,76 +72,121 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Lance Yang <lance.yang@linux.dev>
 
-[ Upstream commit 3afb19d68cc5e7851fdb1069c8094af97bd80417 ]
+[ Upstream commit eadce52a9ef657d561b3e76c9b5f178bd99735f5 ]
 
-UFFDIO_UNREGISTER only wakes pending faults if VM_UFFD_MISSING is set.
-Threads waiting on write-protect, minor or RWP faults can therefore remain
-asleep after unregistering a range that does not track missing faults.
+collapse_file() can call page_cache_sync_readahead() while still holding
+source folios locked. If truncate holds mapping->invalidate_lock
+exclusively and waits for one of those folios, readahead waits for
+invalidate_lock and neither side can make progress.
 
-Wake pending faults regardless of the registration mode so they can retry
-without an explicit UFFDIO_WAKE or closing the userfaultfd. This matches
-the existing behavior for missing faults, including removing unread fault
-messages for the woken waiters.
+We need to release those folio locks before starting readahead. On a page
+cache miss, roll back first, populate the collapse range, and retry once.
+Doing readahead after rollback avoids an extra pass when all folios are
+already present. If another miss occurs on retry, give up rather than keep
+retrying while truncate or reclaim removes folios.
 
-Fix generated by an LLM and sent by Josef Bacik in private.
+Keep page_cache_sync_readahead() and wait for read I/O with
+filemap_lock_folio(), releasing each folio before moving to the next. The
+existing uptodate check during collapse still handles read errors.
 
-Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
+Shmem uses shmem_get_folio() for swapin and fallocated folios without
+taking mapping->invalidate_lock, so it is unaffected.
+
+Reported-by: syzbot+16bf7cd0ebeb1de93aa5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=16bf7cd0ebeb1de93aa5
+Fixes: 730633f0b7f9 ("mm: Protect operations adding pages to page cache with invalidate_lock")
 Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ david: rebase; simplify description ]
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Link: https://patch.msgid.link/20261031-fixes_core-v3-24-d6437171ecc3@kernel.org
+Signed-off-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Link: https://patch.msgid.link/20261026152013.10511-1-lance.yang@linux.dev
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Replaced the unregister wake's ctx argument with vma->vm_userfaultfd_ctx.ctx, the VMA's own context, and the file path is fs/ instead of mm/. ]
+[ sashal: adapted collapse_file() to the older page-based code (struct page, int result, find_lock_page) instead of folios and enum scan_result, keeping the same readahead-after-rollback logic. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/userfaultfd.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ mm/khugepaged.c | 44 +++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 33 insertions(+), 11 deletions(-)
 
-diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index ba138f968526f..460eb3017b23c 100644
---- a/fs/userfaultfd.c
-+++ b/fs/userfaultfd.c
-@@ -1659,6 +1659,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 4933bafe61760..2eae83f34c76c 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1802,6 +1802,8 @@ static int collapse_file(struct mm_struct *mm, unsigned long addr,
+ 	LIST_HEAD(pagelist);
+ 	XA_STATE_ORDER(xas, &mapping->i_pages, start, HPAGE_PMD_ORDER);
+ 	int nr_none = 0, result = SCAN_SUCCEED;
++	bool do_readahead = false;
++	bool readahead_done = false;
  
- 	ret = 0;
- 	for_each_vma_range(vmi, vma, end) {
-+		struct userfaultfd_wake_range range;
+ 	VM_BUG_ON(!IS_ENABLED(CONFIG_READ_ONLY_THP_FOR_FS) && !is_shmem);
+ 	VM_BUG_ON(start & (HPAGE_PMD_NR - 1));
+@@ -1813,6 +1815,10 @@ static int collapse_file(struct mm_struct *mm, unsigned long addr,
+ 
+ 	mapping_set_update(&xas, mapping);
+ 
++retry:
++	result = SCAN_SUCCEED;
++	do_readahead = false;
++	xas_set_order(&xas, start, HPAGE_PMD_ORDER);
+ 	__folio_set_locked(new_folio);
+ 	if (is_shmem)
+ 		__folio_set_swapbacked(new_folio);
+@@ -1877,17 +1883,9 @@ static int collapse_file(struct mm_struct *mm, unsigned long addr,
+ 			}
+ 		} else {	/* !is_shmem */
+ 			if (!page || xa_is_value(page)) {
+-				xas_unlock_irq(&xas);
+-				page_cache_sync_readahead(mapping, &file->f_ra,
+-							  file, index,
+-							  end - index);
+-				/* drain lru cache to help isolate_lru_page() */
+-				lru_add_drain();
+-				page = find_lock_page(mapping, index);
+-				if (unlikely(page == NULL)) {
+-					result = SCAN_FAIL;
+-					goto xa_unlocked;
+-				}
++				do_readahead = !readahead_done;
++				result = SCAN_FAIL;
++				goto xa_locked;
+ 			} else if (PageDirty(page)) {
+ 				/*
+ 				 * khugepaged only works on read-only fd,
+@@ -2218,6 +2216,30 @@ static int collapse_file(struct mm_struct *mm, unsigned long addr,
+ 	new_folio->mapping = NULL;
+ 
+ 	folio_unlock(new_folio);
 +
- 		cond_resched();
- 
- 		BUG_ON(!vma_can_userfault(vma, vma->vm_flags));
-@@ -1679,18 +1681,14 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
- 		/* Prevent new userfaults from being queued after the wakeup. */
- 		vma_start_write(vma);
- 
--		if (userfaultfd_missing(vma)) {
--			/*
--			 * Wake any concurrent pending userfault while
--			 * we unregister, so they will not hang
--			 * permanently and it avoids userland to call
--			 * UFFDIO_WAKE explicitly.
--			 */
--			struct userfaultfd_wake_range range;
--			range.start = start;
--			range.len = vma_end - start;
--			wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
--		}
-+		/*
-+		 * Wake any concurrent pending userfault while we unregister,
-+		 * so they will not hang permanently and it avoids userland to
-+		 * call UFFDIO_WAKE explicitly.
-+		 */
-+		range.start = start;
-+		range.len = vma_end - start;
-+		wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
- 
- 		/* Reset ptes for the whole vma range if wr-protected */
- 		if (userfaultfd_wp(vma))
++	/* Readahead may take invalidate_lock; source folios are unlocked. */
++	if (do_readahead) {
++		for (index = start; index < end;) {
++			folio = filemap_lock_folio(mapping, index);
++			if (IS_ERR(folio)) {
++				page_cache_sync_readahead(mapping, &file->f_ra,
++							  file, index, end - index);
++				folio = filemap_lock_folio(mapping, index);
++				if (IS_ERR(folio)) {
++					result = SCAN_FAIL;
++					goto out_put;
++				}
++			}
++			index = folio_next_index(folio);
++			folio_unlock(folio);
++			folio_put(folio);
++		}
++		/* Drain the local LRU batch before retrying isolation. */
++		lru_add_drain();
++		readahead_done = true;
++		goto retry;
++	}
++out_put:
+ 	folio_put(new_folio);
+ out:
+ 	VM_BUG_ON(!list_empty(&pagelist));
 -- 
 2.53.0
 
