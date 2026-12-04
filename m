@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388834;
-	b=Dm54Sn/Wm2mWrwLCVyyoGCB4vupo16T+TuHL/M1KcqE7qsD4HYIUECLxbfqUtZn3asBv
-	 jnyJWPTXB21iX0q8GcXm2pTzJtAwMRbLL5qMFKPxk+zuPJA8ASjKMYvkQK+gX89k2z0xs
-	 y1sr2zQF8pn5D1xOcebzoxYWcrjfHkXPXaQ2dtkH3OFcgh5nS1K42ycCscf7c0UJaS6Xt
-	 WWc1KKUQbQfzscLYm7Prt546k3C4Qm6u0QQ7QNu+wLuT+507ZMRTMx2fvL5rj/G2DWmHB
-	 DBXYCX52bGnIOnFaXa37aK03fWHVxSdxHYvJUfAtQFE2iGlNetxZ+0kalrzUo9ZpNHA==
+	t=1796388836;
+	b=yep4YQUV/AoSV5GJ0+p2uSmftIzWdCPwhme4aUugKF3YGwmyXndSpa8st2ToL8N0Yjsm
+	 xtzP2aiNPsKeJiDsDBCLzm9F5/4MAv/7eUakQAwKke9lH+Ydmop1mU5FykNMiKgau/xyH
+	 phdMp7WZEy46m2n1L3gJTbw6HIXXhZhQQKk7Pdn28UlYMehbOQWO74/kkGLuMlLi3N7C5
+	 /3cBpSi7xqWqaDWOuNQqmT+D7LjDK0YmXa0+DWM5jSOWiCQgmT6Mkt2PbS3X3bLDsKpBZ
+	 CbNCdK5SKnQzcaRJxPu5gHHWt23nftpvdgr23yb1vbG+PLCODSKTvP2ytCkBIKPfkng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fyVpWBaNo8+MQZFr05MMYJTJsMZZ+rVesmzJbcPplso=;
-	b=oripjvrxy9JcWrvZnXgAPeFXanYqO9Ieu2vOz34PV9kgpgTMevKRVaKnTeg1IRFgMNTh
-	 HCoN8KmUSBrHdGb+WSavgWVIiMMIFpt6w9F0heUgJzMTU6Bt7QXWyWY3EvYkPgr5EoDt7
-	 /KnL0S4HhCxjH3ods3aJJ3rNSsfTwJWidDiIJ3EQ9nEdgYVuwA+1y1ppDvMYbY0P0MVg7
-	 d/mUWrvU2qjtJjjmx3GbqruSpU18gG3/7+YPi6LyGQPfcjrhKpTqX4lIUwlXUjE0Sgn22
-	 rIBfnmCEdQ3Xdufz7kgm2zOIawCARB4W+lkNI+Zqm5V5wAZ9s4G6SzhH6a30Ex7PFxA==
+	bh=YQNasRTnlVt6OY8h7JbCZvUKsM1NH6kWnfrmmoxGix0=;
+	b=eKE/wzwjBkRtqZfJEZKGL5q/EsvVqDRppVBfskF12clwW+OYR/epUXutWWR4zsSyVXTl
+	 Wy4WwjNKfHui1ASFWvFqxVW+FiDUrFkv6MphFIxn8TjvzHF4OSIB36L1Om8cQFjI11aHq
+	 07mpyniDQ6DQLLMeEMPsyFpGEJ7Vx7At4dhc2qukhD+xhaRpn5KKDKLM5akMFXwy6U4oU
+	 8xseybUuJVfrFz3ZzMngkcsPTcLKJix2bvjJlJPXwo23xHoFv8q5d3T1oG773RJjEQL7N
+	 l/7YHtD1V7ZI9f1QzzCpgiZU7eSttjtzrjZ311dIG+MDjB4/30bYGAnultwJ1gGaRBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fk7mWGAR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iru0N7sO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4D8606A33B;
-	Fri,  4 Dec 2026 12:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C26C606A330;
+	Fri,  4 Dec 2026 12:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fk7mWGAR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AFC51F000C2;
-	Fri,  4 Dec 2026 12:53:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iru0N7sO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD191F00935;
+	Fri,  4 Dec 2026 12:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388833;
-	bh=fyVpWBaNo8+MQZFr05MMYJTJsMZZ+rVesmzJbcPplso=;
+	s=korg; t=1796388836;
+	bh=YQNasRTnlVt6OY8h7JbCZvUKsM1NH6kWnfrmmoxGix0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fk7mWGARbW2FNLsHHfaweufsMNZU6GXjUQxN2BZ1hmLxpWlb3qRvWgzqCRELm+w0v
-	 wpA5c55IK1f0tzrLAISvRoOXLRdXQCZB6vqSVZW5FFy7KT1Qr8w/LSNYhDhLpskn1w
-	 GehmM9d2bwX8lSZ1Zj/lUxWzD/ZXkJnwy96bozoA=
+	b=iru0N7sOqp5yxoj8qSjlNtXJpWj8xmA/R80D2inUzxqIKQkjtAmo/KvXoNVqBGRkz
+	 O0+POsAwUdsZkRBQ5fNIkugmOZyRtgK0D0qb5xWHg5XuxVu0kWM+0WLxeS2eJwykgR
+	 s6bexKgt5Hb9GHc6sLPT1GKhsBoVhX6MKrdxcy6s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Subject: [PATCH 6.1 0770/1059] Revert "wifi: ath10k: Stop unanswered temperature reads"
-Date: Fri,  4 Dec 2026 19:05:01 +0900
-Message-ID: <20261204100703.953006046@linuxfoundation.org>
+	Marc Zyngier <maz@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0771/1059] firmware: smccc: Provide stubs for HAVE_ARM_SMCCC_DISCOVERY=n
+Date: Fri,  4 Dec 2026 19:05:02 +0900
+Message-ID: <20261204100703.981420879@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,71 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+From: Julian Braha <julianbraha@gmail.com>
 
-commit b1ed5a45b994a6473ca1cf34f35a1bf87f1d8e2a upstream.
+[ Upstream commit 6cc03818814aa98c3584a346b82165f1b561f2b7 ]
 
-As reported by Nicolas Escande [1] this will break some setups where
-temperature reporting is supported but there are occasional requests where
-there isn't a response. Revert this implementation where a single
-unreported temperature read at any time will stop all future requests.
+Add fallbacks for callers to avoid needing #ifdef guards when
+HAVE_ARM_SMCCC_DISCOVERY is disabled (32-bit arm).
 
-Alternate solutions are being discussed.
-
-Link: https://lore.kernel.org/all/DMRPC2GCD51O.S4DMHZFDKRFG@gmail.com/ # [1]
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 35727af2b15d ("irqchip/gicv3: Workaround for NVIDIA erratum T241-FABRIC-4")
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Link: https://patch.msgid.link/20261020222817.1231643-2-julianbraha@gmail.com
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/ath/ath10k/core.c    |    1 -
- drivers/net/wireless/ath/ath10k/thermal.c |    9 +--------
- drivers/net/wireless/ath/ath10k/thermal.h |    2 --
- 3 files changed, 1 insertion(+), 11 deletions(-)
+ include/linux/arm-smccc.h | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/net/wireless/ath/ath10k/core.c
-+++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -2926,7 +2926,6 @@ int ath10k_core_start(struct ath10k *ar,
- 	clear_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
+diff --git a/include/linux/arm-smccc.h b/include/linux/arm-smccc.h
+index 2d1d02eac500c..0b101007880c3 100644
+--- a/include/linux/arm-smccc.h
++++ b/include/linux/arm-smccc.h
+@@ -202,6 +202,7 @@ enum arm_smccc_conduit {
+ 	SMCCC_CONDUIT_HVC,
+ };
  
- 	ar->running_fw = fw;
--	ar->thermal.broken = false;
++#ifdef CONFIG_HAVE_ARM_SMCCC_DISCOVERY
+ /**
+  * arm_smccc_1_1_get_conduit()
+  *
+@@ -241,6 +242,12 @@ s32 arm_smccc_get_soc_id_version(void);
+  * When ARM_SMCCC_ARCH_SOC_ID is not present, returns SMCCC_RET_NOT_SUPPORTED.
+  */
+ s32 arm_smccc_get_soc_id_revision(void);
++#else   /* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
++#define arm_smccc_1_1_get_conduit()	SMCCC_CONDUIT_NONE
++#define arm_smccc_get_version()		0
++#define arm_smccc_get_soc_id_version()	SMCCC_RET_NOT_SUPPORTED
++#define arm_smccc_get_soc_id_revision()	SMCCC_RET_NOT_SUPPORTED
++#endif	/* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
  
- 	if (!test_bit(ATH10K_FW_FEATURE_NON_BMI,
- 		      ar->running_fw->fw_file.fw_features)) {
---- a/drivers/net/wireless/ath/ath10k/thermal.c
-+++ b/drivers/net/wireless/ath/ath10k/thermal.c
-@@ -74,12 +74,6 @@ static ssize_t ath10k_thermal_show_temp(
- 		goto out;
- 	}
- 
--	/* Don't stall every read on firmware that never answers */
--	if (ar->thermal.broken) {
--		ret = -EOPNOTSUPP;
--		goto out;
--	}
--
- 	reinit_completion(&ar->thermal.wmi_sync);
- 	ret = ath10k_wmi_pdev_get_temperature(ar);
- 	if (ret) {
-@@ -95,8 +89,7 @@ static ssize_t ath10k_thermal_show_temp(
- 	time_left = wait_for_completion_timeout(&ar->thermal.wmi_sync,
- 						ATH10K_THERMAL_SYNC_TIMEOUT_HZ);
- 	if (!time_left) {
--		ath10k_warn(ar, "failed to synchronize thermal read, not asking again until the firmware restarts\n");
--		ar->thermal.broken = true;
-+		ath10k_warn(ar, "failed to synchronize thermal read\n");
- 		ret = -ETIMEDOUT;
- 		goto out;
- 	}
---- a/drivers/net/wireless/ath/ath10k/thermal.h
-+++ b/drivers/net/wireless/ath/ath10k/thermal.h
-@@ -19,8 +19,6 @@ struct ath10k_thermal {
- 	/* protected by conf_mutex */
- 	u32 throttle_state;
- 	u32 quiet_period;
--	/* the running firmware did not answer a temperature request */
--	bool broken;
- 	/* temperature value in Celsius degree
- 	 * protected by data_lock
- 	 */
+ /**
+  * struct arm_smccc_res - Result from SMC/HVC call
+-- 
+2.53.0
+
 
 
