@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388028;
-	b=aAtVzyIRGdEvRiiW9T0zV+oAbQuIwJzidJUUSSM/Sd4d2m7m9JT+JE4IjmnlfhFKYbNA
-	 wqzwWlV5dwBArnuHFYWhyeI3/TbGV8/3POM42pUV2Y0jI1U/70WCfnjzhDx0RIFdm7ok6
-	 fldIRaIJ18QF6jXRytS6YLsVjES7yud/OeThj8am4KQzHRhJJnIFW2Z+PtIhP88yOWAV6
-	 9sczXlNObdNS5w3WEBgX0LQyst21Ypa3oJcqGLC1vE8ZlFB5oF2W4FnYGCJclshIZi7s9
-	 iTsdD3DxXuFLH5VL542Pf804l3kOe10jvleOI/HNaC0P1xbgsE9wRsr1khOFLroCfUA==
+	t=1796388031;
+	b=tXHCtGMciGtWzKS5h2XkH2gaLQDBqJ7zv7AwaWu3R6dBXPU/e6TaizVQAvdkeZsR6Oe+
+	 fzO81lUaOckO32rveKGiwG39Zq/sZK+/3OlnUSIXgISfXYgcpnhnMCYPMK9FJturubNJV
+	 pQ8UKkAYS5wjDhdwirIXqIN0oRevK1Jqdp5lFm92Aqi/xh2iqt6XIjRg3b7HysReRvUZ7
+	 CKWXcRHRglWnEPeE9djQ26tG5yzfIjxce3aI/Ci28GitcMVNh1r0MWgzXn6KTvlh4B/1R
+	 MB7M3WmZ0F+tbhh6afiAJbKUrpCAr1g6q3eOWbt4TSseiHIz+dDUMs6H9o54HouBNJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388031;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0oaO52fz8+1FIrtmLoRxg57FIH07LlZrkCIV1eRJlng=;
-	b=ypm9x5AMgIa+Ih9tx6IgMp0kyeUnYsWF1UkVk5ALo2vJ7bhyJvpSm4BWP877xmFhkG28
-	 bpJNL4iRBbhhA1HhUkpTYcmMZx17rweaYKlaJZFd30KeVG7iOFixWxapeRzdsrDAUQbV5
-	 p5bIuipMQAbjY6laizSAV7b4sJgfdk5uZjayZHEXqrjVppFVs4jzCdldTzT86ucV3TOnb
-	 8Uvsd4MpeUC1QAr9vg5ndVnX2ogwwA35wffsw+gnZVxHzh7HMwCyIK7SGiuen+J8e4bL4
-	 QzSnVK39ZVeJCWJzkEszbSj/LBFaPgwqO/+4U43+R9Yj41LYB5M0amnospORDbnn1OA==
+	bh=OHtJJsbzWP6bljTiGWvX/caFEwk7B1Etg4PxMFWnv6g=;
+	b=xE2dMJUsucytZKDtXVzgKEnL78YB3toa27AGH2glUqO6yTJnqHo1pV+uZ1WMk4IsADLE
+	 4K7Sw+eu7j/tA3vmlSP0JQNcpZ6PlVvYnvGomShG0WdcS/5Fp+wtoG6GyyYe/Hp2wpJdA
+	 vKzxTXdqpsQ/TLMUMU0Ns0Iv8rYOaG3X2+1UMURTScs9qV6zkCpa81NdAJT4ShDdFpkon
+	 U2XYZglE+HKV6Q+1/UL6HPmKc0qzbRAumIn5jzzqBhO2jU//PDrqLzj2we2sEbz2gWcPH
+	 RMvk6JiSlS8h/++i9RDePH5A29Y5lInyZ/uduYa5WxxLO5Y/D2+3cxrF90aJyv2PaKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thALlRT1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LbbnCSxS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8AC606A330;
-	Fri,  4 Dec 2026 12:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE46E606A32D;
+	Fri,  4 Dec 2026 12:40:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thALlRT1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203171F000CE;
-	Fri,  4 Dec 2026 12:40:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LbbnCSxS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26871F000C2;
+	Fri,  4 Dec 2026 12:40:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388028;
-	bh=0oaO52fz8+1FIrtmLoRxg57FIH07LlZrkCIV1eRJlng=;
+	s=korg; t=1796388031;
+	bh=OHtJJsbzWP6bljTiGWvX/caFEwk7B1Etg4PxMFWnv6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=thALlRT1VtTgMpA8hFX5w89rk1HstAGvBpikAYFqyxUGfroCdSrQn4OHi+cqA7kY1
-	 QDAIaxWd4oiQCWWjJ4MUl6Nl7B4aLOlDZXSMoXrCSXp8kg7xbsEgGSpispEy0K20Hh
-	 IusizmlpVRbulaRiaacJ0aWgt+OBZhHst6hvlO/o=
+	b=LbbnCSxSdKjL7NLs9Oqc/WXiHlwbH3gmv2iM/7fl3RYAQawYh80fnX9L2wbV9BEMJ
+	 IcNfF7iOxX2Se98U46yYmz/HJxzBCvhFplU8mquJkq0aBLoIH4BMv9ENLTsklBSSmH
+	 klLySVG+CsNcGpI4I8SPembtcHRlCLoe5/8Vi7vs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Chan <michael.chan@broadcom.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0458/1059] eth: bnxt: dont leak buffers when XDP agg buffer allocation fails
-Date: Fri,  4 Dec 2026 18:59:49 +0900
-Message-ID: <20261204100656.140949052@linuxfoundation.org>
+Subject: [PATCH 6.1 0459/1059] tcp: avoid double destroy in tcp_abort() of an unaccepted child
+Date: Fri,  4 Dec 2026 18:59:50 +0900
+Message-ID: <20261204100656.165050808@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,82 +70,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 1b2f02fb4ba92d01603c8261c94be8d348de65b0 ]
+[ Upstream commit dbd62ad55a4c898f5a4c9edb20c0c062afb799df ]
 
-If a replacement agg buffer can't be allocated for a packet received
-with XDP attached, bnxt_rx_pkt() drops the packet without returning
-its head buffer to the ring. The head buffer leaks, and since rx_prod
-still advances, the device gets a BD with a stale DMA address which
-points at a buffer the driver no longer owns. When that BD completes
-the driver finds no buffer in the slot.
+tcp_abort() checks for TCP_CLOSE while only owning the socket lock,
+then grabs the BH lock before calling tcp_done_with_error().
 
-The agg buffers consumed before the failing one have already been
-replaced on the agg ring, they are referenced only by the frags of
-the xdp_buff, which nobody frees. bnxt_xdp_buff_frags_free() would
-skip them since the frags flag is set only on success, so set it
-upfront.
+For a child still sitting in a listener accept queue (which can be
+reached via SOCK_DESTROY or bpf_sock_destroy()), inet_csk_listen_stop()
+can run in this window: it only holds the child BH lock, and calls
+inet_child_forget(), which disconnects, orphans and destroys the child.
 
-Pointed out in LLM review of the first patch of the series.
-Tested on a BCM57504 at MTU 9000 with a frags-capable XDP_PASS
-program, receiving 8000B ICMPv6 echo requests (a head and two agg
-buffers each) while page_pool_alloc_netmems() called from
-bnxt_rx_agg_netmems_xdp() failed half of the time (bpftrace
-override()). 44.7k packets were dropped, the page pools' inflight
-count stayed flat and there were no KASAN or DEBUG_PAGEALLOC splats.
+tcp_abort() then calls tcp_done_with_error() -> tcp_done(), which sees
+SOCK_DEAD and calls inet_csk_destroy_sock() a second time, leading to
+a double sock_put() and a use-after-free.
 
-Fixes: 4c6c123c9af9 ("bnxt: adding bnxt_rx_agg_pages_xdp for aggregated xdp")
-Reviewed-by: Michael Chan <michael.chan@broadcom.com>
-Link: https://patch.msgid.link/20261027234940.1267225-4-kuba@kernel.org
+Recheck TCP_CLOSE after acquiring the BH lock, unless we just closed
+a listener ourselves, in which case tcp_done_with_error() must still
+run to report the error.
+
+Note that the WARN_ON(sock_owned_by_user(child)) in
+inet_csk_listen_stop() can still trigger in this window.
+
+Fixes: bac76cf89816 ("tcp: fix forever orphan socket caused by tcp_abort")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[edumazet: recheck TCP_CLOSE under the BH lock instead of moving the test, smaller diff]
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261028160847.2170959-1-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Renamed bnxt_rx_agg_netmems_xdp() to bnxt_rx_agg_pages_xdp() and adapted the __bnxt_rx_agg_netmems() call to the older __bnxt_rx_agg_pages() signature with an explicit shinfo argument. ]
+[ sashal: Kept the unconditional release_sock() and returned ret at the end of tcp_abort(), since the has_current_bpf_ctx() guard is not in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ net/ipv4/tcp.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 3519dd4c3d911..0ea54713c1d7f 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -1223,16 +1223,19 @@ static u32 bnxt_rx_agg_pages_xdp(struct bnxt *bp,
- 	struct skb_shared_info *shinfo = xdp_get_shared_info_from_buff(xdp);
- 	u32 total_frag_len = 0;
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 0d0cf7848d83b..19359e35bb8d2 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -4744,6 +4744,8 @@ EXPORT_SYMBOL_GPL(tcp_done);
+ int tcp_abort(struct sock *sk, int err)
+ {
+ 	int state = inet_sk_state_load(sk);
++	bool listener = false;
++	int ret = 0;
  
--	if (!xdp_buff_has_frags(xdp))
-+	if (!xdp_buff_has_frags(xdp)) {
-+		xdp_buff_set_frags_flag(xdp);
- 		shinfo->nr_frags = 0;
-+	}
- 
- 	total_frag_len = __bnxt_rx_agg_pages(bp, cpr, shinfo,
- 					     idx, agg_bufs, tpa, xdp);
--	if (total_frag_len) {
--		xdp_buff_set_frags_flag(xdp);
--		shinfo->nr_frags = agg_bufs;
--		shinfo->xdp_frags_size = total_frag_len;
-+	if (!total_frag_len) {
-+		bnxt_xdp_buff_frags_free(cpr->bnapi->rx_ring, xdp);
-+		return 0;
+ 	if (state == TCP_NEW_SYN_RECV) {
+ 		struct request_sock *req = inet_reqsk(sk);
+@@ -4775,20 +4777,30 @@ int tcp_abort(struct sock *sk, int err)
+ 	if (sk->sk_state == TCP_LISTEN) {
+ 		tcp_set_state(sk, TCP_CLOSE);
+ 		inet_csk_listen_stop(sk);
++		listener = true;
  	}
-+	shinfo->nr_frags = agg_bufs;
-+	shinfo->xdp_frags_size = total_frag_len;
- 	return total_frag_len;
+ 
+ 	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
+ 	local_bh_disable();
+ 	bh_lock_sock(sk);
+ 
++	/* An unaccepted child might have been closed by
++	 * inet_csk_listen_stop() while we were not holding its BH lock.
++	 */
++	if (!listener && sk->sk_state == TCP_CLOSE) {
++		ret = -ENOENT;
++		goto out;
++	}
++
+ 	if (tcp_need_reset(sk->sk_state))
+ 		tcp_send_active_reset(sk, GFP_ATOMIC);
+ 	tcp_done_with_error(sk, err);
+ 
++out:
+ 	bh_unlock_sock(sk);
+ 	local_bh_enable();
+ 	release_sock(sk);
+-	return 0;
++	return ret;
  }
+ EXPORT_SYMBOL_GPL(tcp_abort);
  
-@@ -2003,8 +2006,10 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_cp_ring_info *cpr,
- 			u32 frag_len = bnxt_rx_agg_pages_xdp(bp, cpr, &xdp,
- 							     cp_cons, agg_bufs,
- 							     false);
--			if (!frag_len)
-+			if (!frag_len) {
-+				bnxt_reuse_rx_data(rxr, cons, data);
- 				goto oom_next_rx;
-+			}
- 
- 		}
- 		xdp_active = true;
 -- 
 2.53.0
 
