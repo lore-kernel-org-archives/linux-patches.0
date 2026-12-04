@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382065;
-	b=CEWLC/2K7qi5f8xK6FMzb0IJLgM42l8ToDNV3X7NBuGBTD3tUPmT92inN4U6o3Dhohzu
-	 vuRrz7qRMGEOU08dJfsp/lcZwXlIHIR5NqPye+sVoesdMuAAzTlq1Vp6t8ng9dYCis+Y8
-	 G9SPap9FCWe9ldqPhBklPL4cwiL9iS1UHmpIkFhEoLo7nKx7oGiADDYzBfIXgbnf31g/6
-	 Mqh8pZaTBwatXXjapY/jKsc/UFAnUIHNYWppx56fQsgiz7s4EgIzo9RnUXT3ED4YlsIAc
-	 h404tmK1dQCy8IlSy3Tgl84g/fWz5487Q5oyleLXsopKaUlg/nCmm+mjXUXI0fFjTwA==
+	t=1796382067;
+	b=q/MpvoXscj04YIzrIdFOk6Q+WrjC8Za2gHOIdF5aFGJL8gzf1fgl0O4pN6VmvDG14MeB
+	 7bbx8nwB3alCTWlHlRchxUiKKOaz6cOVG4WeUD4oIEvF+yL0BJWxj5XH0hncG4ZOrrQkx
+	 1+V0Sd767pGUwca2g8EMQypUvgjBmXoWo3BCpuI1CfrA0Ft5c2IcNQlJ9jU6cuMvmzpDP
+	 6WLdHo1iCldqbCERMmHSukmDtqrHTxCGAe+cntWW3irYRscAcy8iZrNmf6/CqH6snnGqQ
+	 crPRhdl5cbaLmbElsE5DDVIHsduFVE6xrF5pth3Yf+fvmyc+46am7RldbsqhivBd83Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382067;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9llKRJ2ZVQ5Km2YhJGTihEYInJ+DSdOudMNtDECHLDU=;
-	b=Hd5lf6+OVIpgCwlz0/dwS5mpixLOChA3GeZKGxBl6LMM5zesIx4kmhgQrknfHpScMMUx
-	 cUHBVaHLzn/lrL+RzTTmpYfv/RrcKXbGyabEbIGL8hFMiCHxJTKoAPipHQreSdneisnKc
-	 ixuLRlKezhFyNmyi4/i5A45reQZIuPos5o8sS+cEaSHvsUEevd5fXvidskLFo0HRnGDjX
-	 ofYa8lYKKZMCYqeosXVIqQgb+fvz6lMAsUSRxKtI1mZmmc+sy1sll6jlOmEJQX1op9pbo
-	 PkMA/sB0BY0MAfX8b2meuAN+5Ip3LxyJfKX64sN2y+jn+ilnaoFoxV68mTS3sw6JJ7w==
+	bh=TKPMM1WaID6nCsPs16GH5b+/8Kh9bmtRfLPS7VEo9WY=;
+	b=GFyQLB7w7XyWVayF+MFtCgNU3t8jLzt0ABSpJj0L5qd5eKO7uXP/FA/1PRaB6sMVZpRI
+	 anEEkc8iCIC/tXPeGD7fRoD7ybAsz7KHI4N+K7RofgwqqPZg6hc4xWb7xmheH3N2hE3l8
+	 fsD/ay5wAsoRmJbxO1T0wbILb3eeer0R1wlmnYwWaF8h0H4sJtYhu0espiRRrVzHVczi1
+	 ehi+w5AxemEZmsKnbOe90xXaR7cBS3qC55nps2jRTvzztCeGEDdI9JRw6aakiPvrMKQT1
+	 0G6svQojs68fZP9E/LNqFYbpB0Ti2ZvPCMFQ4lef6SoPu1WdDlkaaJmPldQimIaveiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gAOSa5dg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tCmjAC7T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E2B606A322;
-	Fri,  4 Dec 2026 11:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19EA606A32C;
+	Fri,  4 Dec 2026 11:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gAOSa5dg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ACBC1F000CE;
-	Fri,  4 Dec 2026 11:01:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tCmjAC7T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F68F1F000CE;
+	Fri,  4 Dec 2026 11:01:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382065;
-	bh=9llKRJ2ZVQ5Km2YhJGTihEYInJ+DSdOudMNtDECHLDU=;
+	s=korg; t=1796382067;
+	bh=TKPMM1WaID6nCsPs16GH5b+/8Kh9bmtRfLPS7VEo9WY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gAOSa5dgMrZrIXIL2E8EyeNpPMqvmUOHc6qL5O4frLMXkN2ks0cW1wC9SodnLtdGX
-	 AUFjSKgpjXUoPMfBsA3Rqocqz/9Ti61gh6f2SRvak7HluJKZEOqHyExulbOQPH0Tiu
-	 lJ3CuZA9FWx2ennakKR7R0FGEb6zkX+9TtegfS78=
+	b=tCmjAC7TcTwWhKLJME5ztSJv/sf7pp12tJakBWOLNTwiF7Mx1x1icclkOiaTlLO2a
+	 YbSCS7B1jul8tTl0UTd6ZUPrP/0kzJvdNT4K5WXifNdbFKgK9rhLGcT1I+GkRVFcAS
+	 UvYt9Ou0ywOv6AjlQICS/4zEPV/l1ihjU0BNaFTk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 293/703] tun: bound the NAPI receive queue
-Date: Fri,  4 Dec 2026 19:03:12 +0900
-Message-ID: <20261204100635.584567453@linuxfoundation.org>
+Subject: [PATCH 6.18 294/703] bpf: net_sched: Defer bpf_kfree_skb() to irq_work with irqs off
+Date: Fri,  4 Dec 2026 19:03:13 +0900
+Message-ID: <20261204100635.608234847@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,177 +68,148 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Antonio Quartulli <antonio@mandelbit.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit cc7fe6e741730fef549e484379281736d32746f0 ]
+[ Upstream commit 73f17a98ea707b505b75c45f1ad7535f8d060195 ]
 
-With IFF_NAPI, tun_get_user() queues every written packet for NAPI on
-an unbounded list. When the poll runs asynchronously (threaded NAPI or
-ksoftirqd) and is slower than the writer, the queue grows until the
-system runs out of memory. An unprivileged user can do this from its own
-user and network namespaces, and the queued skbs are not charged to its
-memcg: in a test VM, a uid 1000 process limited to 128 MB caused a
-global OOM in ~6 seconds. The socket send buffer does not help: tun sets
-it to INT_MAX by default, the build_skb() path is only used while it is
-INT_MAX, and the XDP batch path never checks it.
+bpf_kfree_skb() is also the destructor of an skb kptr. A destructor runs
+wherever an object or a map value with such a field is freed. That can be
+with irqs off, for example:
 
-Drop packets once more than netdev_max_backlog of them are queued, like
-enqueue_to_backlog() does, and count them as rx_dropped; the write still
-reports success, as for a full backlog. The check sits where packets are
-queued for NAPI, in tun_get_user() and in tun_xdp_one() for the batches
-vhost-net passes, so packets consumed by XDP or delivered through
-IFF_NAPI_FRAGS are not affected. A dropped zerocopy skb completes its
-buffer when freed. The check is lockless, so concurrent writers can each
-still add one packet.
+ - bpf_list_add() drops the new node when @prev is not in the list, while
+   the program holds the bpf_spin_lock of the list, which keeps irqs off.
+   The drop frees a node that has no other reference, with its fields.
 
-The NAPI poll moved the whole queue out, processed up to its budget and
-put the rest back: while it ran, the queue looked empty to writers, so
-with the poll on another CPU the backlog could still grow without limit.
-Take at most budget packets instead: the rest stays on the queue writers
-check.
+ - bpf_local_storage_map_free() frees the fields of each value under the
+   lock of its bucket, which bpf_selem_unlink_nofail() takes with
+   raw_res_spin_lock_irqsave(). A qdisc program can keep an skb in task
+   storage.
 
-Dropping also schedules NAPI. vhost-net sends with MSG_MORE while it has
-more packets, and tun_get_user() schedules NAPI only for a packet
-without it or once more than NAPI_POLL_WEIGHT are queued. With a
-netdev_max_backlog below that, the queue fills first and the packet
-without MSG_MORE is dropped too: nothing would schedule NAPI, and the
-queued packets, with zerocopy also their buffers, would wait forever.
+The rq lock can be held as well. A program that shares a list with the
+qdisc program gets there:
 
-Reproducer, as an unprivileged user in a new user and network
-namespace, without kernel modifications or fault injection:
-  ip tuntap add t0 mode tun; ip addr add 10.11.0.1/24 dev t0
-  ip link add d0 type dummy; ip addr add 10.20.0.1/24 dev d0
-  ip link set t0 up; ip link set d0 up; sysctl net.ipv4.ip_forward=1
-  install ~500 iptables FORWARD rules, to slow down the poll, and a
-  MASQUERADE rule on d0
-  open t0 with IFF_TUN | IFF_NO_PI | IFF_NAPI
-  echo 1 > /sys/class/net/t0/threaded
-  write() 1400-byte IPv4 packets for 10.20.0.2 in a loop
+  prog                    drops the node with
+  ----------------------  ----------------------------------------
+  sched_ext ops.dispatch  bpf_obj_drop()
+  tp_btf/sched_switch     bpf_list_add(), @prev is not in the list
 
-Found by code inspection while analysing the performance of the tun
-write path. Tested in an x86-64 VM on net, with 1 and 2 vCPUs: the
-reproducer causes a global OOM without the patch, while with it memory
-use stays flat and the forwarding rate is unchanged; the tun kselftest
-passes; a local vhost-net test of the batch, copy and zerocopy paths
-with netdev_max_backlog set to 8 passes, and fails without the patch;
-an XDP program on the device sees every packet while the excess is
-dropped.
+The check from commit 94c8d1c21be4 ("bpf: Reject bpf_obj_drop() from
+tracing progs") catches neither.
 
-Still open: neither the packet size nor the queued memory is bounded,
-and the skbs are not charged to the writer's memcg. A single write can
-create an skb of several hundred KB, so even one queue can hold a lot,
-and IFF_MULTI_QUEUE (allowed in a user namespace) and more devices
-multiply it. This bounds the queue as enqueue_to_backlog() bounds the
-per-CPU backlog; charging the skbs to the writer is left to a follow-up.
+Currently bpf_kfree_skb() calls kfree_skb(), which is not made for that.
+The destructor of the skb may enable softirqs, take a lock that sleeps on
+PREEMPT_RT, or wake a task. sock_wfree() wakes the task that waits for
+the socket to become writable, and under the rq lock that deadlocks:
 
-Fixes: 943170998b20 ("tun: enable NAPI for TUN/TAP driver")
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261119153056.353156-1-antonio@mandelbit.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+  __schedule()                        holds rq lock, irqs are off
+    bpf_kfree_skb_dtor(skb)
+      kfree_skb(skb)
+        sock_wfree(skb)               a task polls the socket for write
+          __wake_up_common_lock()
+            try_to_wake_up()          the task belongs on this cpu
+              rq_lock(rq)             <- same rq
+
+dev_kfree_skb_any() does not solve it. With irqs off it leaves the skb to
+NET_TX_SOFTIRQ, and raising a softirq outside of an interrupt wakes
+ksoftirqd:
+
+  __schedule()                        holds rq lock, irqs are off
+    bpf_kfree_skb_dtor(skb)
+      dev_kfree_skb_irq_reason(skb)
+        raise_softirq_irqoff()        in_interrupt() == 0
+          wake_up_process(ksoftirqd)
+            ttwu_queue()              cpu == this_cpu
+              rq_lock(rq)             <- same rq
+
+With irqs on it is kfree_skb(), which on PREEMPT_RT must not run with
+preemption off either, as after bpf_preempt_disable():
+
+  bpf_kfree_skb(skb)                  preempt_count() == 1
+    sock_wfree(skb)                   a writer sleeps in sk_wq
+      __wake_up_common_lock()
+        spin_lock_irqsave(&wq_head->lock)
+
+Free the skb from an irq_work in these contexts, like
+bpf_async_refcount_put() does: with irqs off, and on PREEMPT_RT whenever
+the caller is not preemptible. The skb waits on a lock-less list, linked
+through skb->ll_node. A shared skb only loses the reference of the caller:
+as in dev_kfree_skb_irq_reason(), the last reference is the one that may
+link the skb.
+
+The irq_work frees the list with dev_kfree_skb_any(). Without PREEMPT_RT
+it runs in hard irq context, where dev_kfree_skb_any() leaves the skb to
+NET_TX_SOFTIRQ and wakes nobody. With PREEMPT_RT it runs in the irq_work
+thread, where dev_kfree_skb_any() is kfree_skb() and may sleep.
+
+Everywhere else bpf_kfree_skb() remains kfree_skb(). Qdisc_ops::enqueue
+and Qdisc_ops::dequeue run with irqs on, so a qdisc pays for the test of
+the irq flag and no more. NET_SCH_BPF cannot be a module, so no exit path
+has to wait for the irq_work.
+
+Fixes: 870c28588afa ("bpf: net_sched: Add basic bpf qdisc kfuncs")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Link: https://patch.msgid.link/7a28c63f6b3d61442dbee1950f9a76d278a0f5be.1795550039.git.memxor@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 52 +++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 44 insertions(+), 8 deletions(-)
+ net/sched/bpf_qdisc.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 4419f7d1f50b7..fa038ecbebf42 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -58,6 +58,7 @@
- #include <linux/nsproxy.h>
- #include <linux/virtio_net.h>
- #include <linux/rcupdate.h>
-+#include <net/hotdata.h>
- #include <net/net_namespace.h>
- #include <net/netns/generic.h>
- #include <net/rtnetlink.h>
-@@ -224,6 +225,16 @@ struct veth {
- static void tun_flow_init(struct tun_struct *tun);
- static void tun_flow_uninit(struct tun_struct *tun);
+diff --git a/net/sched/bpf_qdisc.c b/net/sched/bpf_qdisc.c
+index e9bea9890777d..71a230c6fbc36 100644
+--- a/net/sched/bpf_qdisc.c
++++ b/net/sched/bpf_qdisc.c
+@@ -5,6 +5,7 @@
+ #include <linux/bpf.h>
+ #include <linux/btf.h>
+ #include <linux/filter.h>
++#include <linux/irq_work.h>
+ #include <net/pkt_sched.h>
+ #include <net/pkt_cls.h>
  
-+/* In IFF_NAPI mode written packets wait in the tfile's sk_write_queue for the
-+ * NAPI poll, which may run later in a kthread or ksoftirqd. Bound that queue
-+ * like the per-CPU backlog.
-+ */
-+static bool tun_napi_queue_full(const struct sk_buff_head *queue)
-+{
-+	return skb_queue_len_lockless(queue) >
-+	       READ_ONCE(net_hotdata.max_backlog);
-+}
-+
- static int tun_napi_receive(struct napi_struct *napi, int budget)
- {
- 	struct tun_file *tfile = container_of(napi, struct tun_file, napi);
-@@ -234,21 +245,22 @@ static int tun_napi_receive(struct napi_struct *napi, int budget)
- 
- 	__skb_queue_head_init(&process_queue);
- 
-+	/* At most budget skbs: the rest stays on the queue writers check */
- 	spin_lock(&queue->lock);
--	skb_queue_splice_tail_init(queue, &process_queue);
-+	if (skb_queue_len(queue) <= budget) {
-+		skb_queue_splice_tail_init(queue, &process_queue);
-+	} else {
-+		while (skb_queue_len(&process_queue) < budget &&
-+		       (skb = __skb_dequeue(queue)))
-+			__skb_queue_tail(&process_queue, skb);
-+	}
- 	spin_unlock(&queue->lock);
- 
--	while (received < budget && (skb = __skb_dequeue(&process_queue))) {
-+	while ((skb = __skb_dequeue(&process_queue))) {
- 		napi_gro_receive(napi, skb);
- 		++received;
- 	}
- 
--	if (!skb_queue_empty(&process_queue)) {
--		spin_lock(&queue->lock);
--		skb_queue_splice(&process_queue, queue);
--		spin_unlock(&queue->lock);
--	}
--
- 	return received;
+@@ -184,6 +185,19 @@ static int bpf_qdisc_gen_epilogue(struct bpf_insn *insn_buf, const struct bpf_pr
+ 	return insn - insn_buf;
  }
  
-@@ -1968,6 +1980,19 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
- 		struct sk_buff_head *queue = &tfile->sk.sk_write_queue;
- 		int queue_len;
- 
-+		/* Queue full: drop, and schedule NAPI, which a MSG_MORE sender
-+		 * may not have done yet. Lockless: concurrent writers can each
-+		 * still add one.
-+		 */
-+		if (unlikely(tun_napi_queue_full(queue))) {
-+			local_bh_disable();
-+			napi_schedule(&tfile->napi);
-+			local_bh_enable();
-+			rcu_read_unlock();
-+			drop_reason = SKB_DROP_REASON_FULL_RING;
-+			goto drop;
-+		}
++static LLIST_HEAD(bpf_skb_free_list);
 +
- 		spin_lock_bh(&queue->lock);
- 
- 		if (unlikely(tfile->detached)) {
-@@ -2530,6 +2555,17 @@ static int tun_xdp_one(struct tun_struct *tun,
- 
- 	if (tfile->napi_enabled) {
- 		queue = &tfile->sk.sk_write_queue;
++static void bpf_skb_free_irq_work(struct irq_work *work)
++{
++	struct llist_node *list = llist_del_all(&bpf_skb_free_list);
++	struct sk_buff *skb, *next;
 +
-+		/* Queue full: drop, and schedule NAPI so that it drains even if
-+		 * nothing in this batch gets queued.
-+		 */
-+		if (unlikely(tun_napi_queue_full(queue))) {
-+			napi_schedule(&tfile->napi);
-+			kfree_skb_reason(skb, SKB_DROP_REASON_FULL_RING);
-+			dev_core_stats_rx_dropped_inc(tun->dev);
-+			return 0;
-+		}
++	llist_for_each_entry_safe(skb, next, list, ll_node)
++		dev_kfree_skb_any(skb);
++}
 +
- 		spin_lock(&queue->lock);
++static DEFINE_IRQ_WORK(bpf_skb_free_work, bpf_skb_free_irq_work);
++
+ __bpf_kfunc_start_defs();
  
- 		if (unlikely(tfile->detached)) {
+ /* bpf_skb_get_hash - Get the flow hash of an skb.
+@@ -196,9 +210,22 @@ __bpf_kfunc u32 bpf_skb_get_hash(struct sk_buff *skb)
+ 
+ /* bpf_kfree_skb - Release an skb's reference and drop it immediately.
+  * @skb: The skb whose reference to be released and dropped.
++ *
++ * Also the destructor of an skb kptr, which runs wherever an object or a map
++ * value with such a field is freed: under a bpf_spin_lock too, with irqs off.
++ * rq lock can be held as well, so don't wake up ksoftirqd from here.
+  */
+ __bpf_kfunc void bpf_kfree_skb(struct sk_buff *skb)
+ {
++	if (irqs_disabled() ||
++	    (IS_ENABLED(CONFIG_PREEMPT_RT) && !preemptible())) {
++		/* Only the last reference may link the skb. */
++		if (refcount_dec_not_one(&skb->users))
++			return;
++		llist_add(&skb->ll_node, &bpf_skb_free_list);
++		irq_work_queue(&bpf_skb_free_work);
++		return;
++	}
+ 	kfree_skb(skb);
+ }
+ 
 -- 
 2.53.0
 
