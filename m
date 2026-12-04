@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386625;
-	b=eJC2dKKqBUg3n8gGm4EisLzCvHT4yi0+d9gfQU5VHsQE/cvbUHcB9wYO6QV1X97AchIq
-	 a+5ZCntGi78nFrY34n7Nth0527ykTtp2v48X3jrLRZhXvSswNSzfySI2rPBiJDk4ow9DQ
-	 XTYc81YBlFKPwg98weOAxsUbJz6XsD8jbKnUQO4/mmgGr5FD3RwQZpRxu8LYk8YbIb8JI
-	 Iheu8DWfCc+ii1ep2BMmf+78VHmV5FNYFuzcexjnQmkdrLRSbp3aN/T4+rs4onHUm4Kwu
-	 SFUcrT3BALNCDi+y/iwrQ4TYd5duAfQ+KzTIa/huS/wm4GmeloMybD3t0GQ/mfM0Reg==
+	t=1796386627;
+	b=lu6fwlDRQkooj48eJhiIYeeoJRJy6dZEuOCe9YJTKOulfBqdr9LFruDAzNqNY57lygJI
+	 YUhLHXdd8Dl3ur6F/swc4UtTQ6rnmIBVN3Q6xMlVszf/JXC3uEoqeiGx3odc6RtdabYPw
+	 QBYLT4BW+MvjQkP7mgDY6cMKRc58tXdNxBuZWyMCMELZVjTSXBCzx4pKFhrncwTkIqb/E
+	 O0MDvRA6113kZL6zqV8ygZMvYC03DYjEsU4MLv0fsuorFC2kDBZqcHJJcB4cgtgaDdZja
+	 AvEf21fExTfj8/fZy/tsebZbWLKSNWKbohKkISlIC/UGKJl92YaCs6OX59BqApUEPzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386627;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1vq0n2z2AFCBUPR2bHGeKFdX1MqIM58f2p3M99l7Hmc=;
-	b=sxaIrZ5li8esY0Y7WtaUR7QPFUrv+4ACahcKNoHWxV2f5d+VnxTO+bd1jav8kMGSaUjk
-	 wcrjgfGOgGZ/BCE1iXQm6Xcyhv8Z0OP1o7waJvQKcVKJBxOlKiblJ5Hh/8PugwTYO2Kkq
-	 nnmUtUg7tOOR3Rrm97hGny//U0QG3NpI/rq3Y2A5TNYD8cTa27dt4e+U+zOqg1LEyjE1H
-	 JgJCTDEYLuyXkpE49x5WgGOGlB/rrrOjFNqBMKOZrSDGfnStzXSIusThLlevgi5agQU7Z
-	 fxgls0ZZVNXwh1dJW8AwUVSuF9E6gpblti/u9r4EmXC+Mc/o9OTGtShRw+Pc21KwyLQ==
+	bh=+ULgwzcJVauHZ+CvgzBAc3CSqKPk5mj+GMn8jpJmDPw=;
+	b=KeNObfJsbpGYe66cVXxv6X3OVJRWce7U3qRLIoXn31iwFGZZLv6BSCQed7kzdGSFEvox
+	 WS+8s/ehOslAY9zePXp2z77lqmuKKzc62ija0cjxtotTqOmZLdZlNdXSqMMdbibSipNLr
+	 qGP/oqbjfc6umghzsHp3ido3Az5FToVKRCS5e/EFVrABDaLKlvQUgk8n/SMbqDQW7+xnL
+	 r/D3FGxeXBs9sQUYeeTzzxfEmjREKqwD4jIUEv/3HQP02nSEdFIpTnjyqVmHVwVyI7As3
+	 qcKvEMqq1OetBbaxYsY6dSwMU675Pagwpvk9MLy4Zufi961NGBWoVv/DvZbe7KJ6z8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FTg68KG7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GIb7gfaI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AC2606A32C;
-	Fri,  4 Dec 2026 12:17:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA18606A32C;
+	Fri,  4 Dec 2026 12:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FTg68KG7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B191F000C2;
-	Fri,  4 Dec 2026 12:17:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GIb7gfaI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2CF1F000CE;
+	Fri,  4 Dec 2026 12:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386624;
-	bh=1vq0n2z2AFCBUPR2bHGeKFdX1MqIM58f2p3M99l7Hmc=;
+	s=korg; t=1796386627;
+	bh=+ULgwzcJVauHZ+CvgzBAc3CSqKPk5mj+GMn8jpJmDPw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FTg68KG7SwP1cMjR5NdzGpzWfn2QeSxgDkJWAGbSqA4OEkfktVXl3rfuXp7n/Ouev
-	 QHhgb074MTGbMTtEMxXQY61+WDLSCzBz/3JfPKFHTgLHS0jvLVZorf/KxaJyd2yHnu
-	 4z9JXDsZhA0ZDy5i1RQy2d3MNVQtPu9a/IQXr8ZM=
+	b=GIb7gfaI3153IM4Q34SSc2MZ4GMv4cUMJswFEgNkbEHJ6UXtYLSi135CejXyfTKom
+	 qPbYX90M2+kKF3ewmHfPjr9HvChQ1FFcKB3iLQSTmyUZkCvV9IgC6Vh1XnWAlV0iBf
+	 t8AdKSVUEOaXrGykmCPvvo92vcB0OG20iYG6O7qA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
+	Ziheng Wei <zihengw03@163.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.6 1043/1167] hwmon: (dell-smm) Reject out-of-range pwm values
-Date: Fri,  4 Dec 2026 19:07:50 +0900
-Message-ID: <20261204100729.370073508@linuxfoundation.org>
+Subject: [PATCH 6.6 1044/1167] hwmon: (nct6775) Fix incorrect struct cast in beep callbacks
+Date: Fri,  4 Dec 2026 19:07:51 +0900
+Message-ID: <20261204100729.393914870@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,45 +67,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Ziheng Wei <zihengw03@163.com>
 
-commit 7494b0c50c9fcd9f9f5235777bb506dd45676557 upstream.
+commit 07571b42cf41d0e42fb890713340a8f0a3c03d56 upstream.
 
-dell_smm_write() scales the value written to pwmN with
+On big-endian architectures, writing the in[1-*]_beep, fan[1-*]_beep
+and temp[1-*]_beep sysfs attributes in the nct6775 hardware monitoring
+driver always changes channel 0 due to an incorrect struct downcast in
+the beep store callbacks.
 
-	DIV_ROUND_CLOSEST(val, data->i8k_pwm_mult)
+The driver defines these sysfs attributes using SENSOR_TEMPLATE(),
+which initializes them as struct sensor_device_attribute (where the
+index is a 32-bit int). However, the sysfs store callbacks
+nct6775_store_beep() and store_temp_beep() incorrectly downcast the
+attribute to a struct sensor_device_attribute_2 (where the index is
+an 8-bit u8).
 
-before clamping the result to the valid fan states. The rounding adds
-i8k_pwm_mult / 2 to val first, which overflows for values near
-LONG_MAX and wraps to a large negative number. That is then clamped to
-0, so writing a huge value turns the fan off instead of running it at
-the highest speed. With the default fan_max of 2, writing any value
-from LONG_MAX - 63 up to LONG_MAX selects fan state 0.
+Because both structs start with struct device_attribute,
+container_of() resolves to the same base address. On big-endian
+architectures, reading the 8-bit index field from the memory layout
+of a 32-bit int fetches the most significant byte (which is 0),
+rather than the intended channel number.
 
-The pwm range is well defined, so return -EINVAL for values outside
-0 to 255, as is the convention for pwm attributes.
+This type mismatch causes all beep writes to change the beep setting
+of channel 0, regardless of which channel the user targeted.
 
-Fixes: e7f5f275c62a ("i8k: Implement hwmon based fan speed control")
+Fix the type casts in the two store callbacks.
+
+Not runtime-tested: the only big-endian machine available to me (s390x
+under QEMU) cannot build the platform driver (no HAS_IOPORT).
+
+Fixes: 30846993047b ("hwmon: (nct6775) Add support for beep attributes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261118040417.19049-1-rosenp@gmail.com
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Link: https://patch.msgid.link/20261115080203.910033-2-zihengw03@163.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/dell-smm-hwmon.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/hwmon/nct6775-core.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/dell-smm-hwmon.c
-+++ b/drivers/hwmon/dell-smm-hwmon.c
-@@ -874,6 +874,9 @@ static int dell_smm_write(struct device
- 	case hwmon_pwm:
- 		switch (attr) {
- 		case hwmon_pwm_input:
-+			if (val < 0 || val > 255)
-+				return -EINVAL;
-+
- 			pwm = clamp_val(DIV_ROUND_CLOSEST(val, data->i8k_pwm_mult), 0,
- 					data->i8k_fan_max);
- 
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -1819,7 +1819,7 @@ EXPORT_SYMBOL_GPL(nct6775_show_beep);
+ ssize_t
+ nct6775_store_beep(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+ {
+-	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
+ 	struct nct6775_data *data = dev_get_drvdata(dev);
+ 	int nr = data->BEEP_BITS[sattr->index];
+ 	int regindex = nr >> 3;
+@@ -1873,7 +1873,7 @@ static ssize_t
+ store_temp_beep(struct device *dev, struct device_attribute *attr,
+ 		const char *buf, size_t count)
+ {
+-	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
+ 	struct nct6775_data *data = dev_get_drvdata(dev);
+ 	int nr, bit, regindex;
+ 	unsigned long val;
 
 
