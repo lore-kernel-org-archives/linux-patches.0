@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388496;
-	b=GzZzrdlq65l7R1Z9PCeZBXDOqOuKLWTz0b/9XSmvcQsQwvNuI8o+IQmuhOe8hMhcfajQ
-	 aIaNpqC4uUuVKOIacJpd/O3lS56ziduxNrOO3gmF7YcYphZmUQzmoMnvSPnB7EJDsKDYs
-	 sCiD9BY5rOebkcjczqhl7TucnZ+Vpcgl+KmR02gcpsLzBrfqoCt7tIeR1b7rk2Vw3wSyt
-	 w+9wjRodRyKwnOakSgOLz3GPfsL961815JIiATetrHCE5VBQeVCGC9xh+91xdZgiLOjFV
-	 qYlqNVTsH7EL8rqNPGTldynL6gqDyhTuNbqTDrGDjUbTEHDF9XrxPCM0dyyFjfPnbPg==
+	t=1796388498;
+	b=jp45YeuVHEbq37gFtfixZACQPMVZxC4HpKT5332hLf2UhwNt9pHTIu6zCnMJybgEdWVC
+	 4lmEXtFu5Ki9qw5vqXwPObmEFEYxf8AVDSfoL4spODKZ3D/pcOjcojroVxpKV5V7v2SBO
+	 9euXseJzJC2u6arCfQd4Xs4bF80Bmq79h/iFTq5SM6vtafR4rbU3yUnBUZbZKMgn/VcMs
+	 NZnffAIe4HReD6EN1BZ6bsA/0zsVA0l/yumxE4ZlwBCFkmxqQJiLzg0AK4xMY52bs8TFe
+	 bJVKZm9e8Zx/lTJ7ui1BlZZhe+WTIijNP3bw4K22etaS+PS/23ILlYmnCYMda9lcN2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388498;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IcRBimKTHFfe64pbJzrvg+aA+2g65YESO0pM0yc/Rs8=;
-	b=r0cg1SWkWVov3rqvvJgG2Ky7/h0GNDxA+KgJQR7AX/B9ffktUWHTTdzwmXp8HwmCr736
-	 3SUGDx1wNsfl6ifttAuXfWat2q/qfpLjQAWrvICVJVYCAVMXIdQHaHG6pjpJJ1zQ2j2uu
-	 ozGsOTPhd5KWFi9HCS014LUE8nQV8nqmZkntmWP/fcvm9gwzY0AxPKWgoqRsSgslcty9V
-	 yHUhb6luHR6zcGxBxukz4FCCgipXYQBG7KqxC6GXSKraYR1XYhEUO6lsYuCbLBtAqhCnF
-	 NKD2PoKlYtOS6gFs0TTaCEVbuQS97CzEDijTfUcFjtSXQc8hWzxmjx76nZ4eE/MANMA==
+	bh=BLCWXclH+DnNJpN8c3rMccCUm1XxRpaa166c0INQB0M=;
+	b=h/Aa5pUbwQ+NdvwyW8LMsXLYc7JuSViOPDOGx2xbn5GXvDcP6YWhFh5Sqmd3gOr8cG0c
+	 dFcCYrkV11RwGr7aZ0zjPAeGa2JjNRTJdsqO4Seh547Eum1jK34Hk1RDiH0UgJePZCk10
+	 zAcobHJ04hw1EhjPytYKgPM8tggoLFjgWB9AqV7iw+fe5U577H5DpX00dEKXsRpLPDfUJ
+	 qeunxmXtdFkn2SV19kiGn2G2O8xKe11VeyTQ1tKLBXU2I+3KKbh/XTfxZAM+KdQuxQlX8
+	 FirFgsxj95ea9wQzrrVE3vC4KBG4qS6RsmbyTqg4Ag3V7XGwetvU0S6SB83NBo36O/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xORK4Dqw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="MZRI/ZYS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75604606A32C;
-	Fri,  4 Dec 2026 12:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697C6606A322;
+	Fri,  4 Dec 2026 12:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xORK4Dqw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C5ED1F000C2;
-	Fri,  4 Dec 2026 12:48:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZRI/ZYS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D91A91F000CE;
+	Fri,  4 Dec 2026 12:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388496;
-	bh=IcRBimKTHFfe64pbJzrvg+aA+2g65YESO0pM0yc/Rs8=;
+	s=korg; t=1796388498;
+	bh=BLCWXclH+DnNJpN8c3rMccCUm1XxRpaa166c0INQB0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xORK4DqwYtqILNGwuom+Q7FvuS/+YgHkAMVjk6vSuBCPVtMRnTWJtJVtFHhKS3ajH
-	 sInc7dXcsYc137Uniyn6wDv8wcXw29IWxmCTiuiGvG7EmeHwfVGLV3OQjiUWG2B7tT
-	 6BAyanclmswScWv5tdj4RxjGxalbW21EdEkf9XpM=
+	b=MZRI/ZYSFhmyMBrFfXUTzQXM2F7MTIzClUCCaoj4lt0B1BSjtXi4Dxf7dr5Yy4I7f
+	 MLCaqWtjnEKrf9GE5jaWKcqw11QvKjJrqv3jsEvwg5tE+SyJwpfVQ4utiyINrgcsyf
+	 JZSBLoIsEQmA/A8f5sw1SZ0QWBdJoaW1EMFaNsFc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shashank Mohan Jain <jain.sm@gmail.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.1 0639/1059] iio: magnetometer: mmc35240: leave cache-only mode before the cache sync
-Date: Fri,  4 Dec 2026 19:02:50 +0900
-Message-ID: <20261204100700.628660010@linuxfoundation.org>
+Subject: [PATCH 6.1 0640/1059] iio: proximity: sx9324: fix out-of-bounds read of scan period table
+Date: Fri,  4 Dec 2026 19:02:51 +0900
+Message-ID: <20261204100700.654135122@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,70 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shashank Mohan Jain <jain.sm@gmail.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-commit 38e05cf38df705b7fa9e8ada931589fa96816f09 upstream.
+commit 7b5f54280f8e6ef07664f6705dd005feefbe87d1 upstream.
 
-mmc35240_resume() marks the register cache dirty and calls
-regcache_sync_region() while the regmap is still in cache-only mode.
-It calls regcache_cache_only(false) only after the sync. This
-ordering has been wrong since the resume support was added; it happened
-to work until regmap started rejecting a sync in cache-only mode.
+The scan period of the SX9324 is selected by the 5 bit wide
+SX9324_REG_GNRL_CTRL0_SCANPERIOD field, so it has 32 possible values.
+sx9324_scan_period_table[] however only has 16 entries, it was copied
+over from the SX9310 driver where the field is only 4 bits wide.
 
-Since commit afc8e3ee8307 ("regcache: Validate cache_only state in
-regcache_sync_region()") a sync in cache-only mode is refused with a
-WARN and -EINVAL. Every resume now gives
+sx9324_wait_for_sample() indexes the table with the raw field value, so
+all the codes from 16 to 31 read past the end of the array. The default
+value of the register is SX9324_REG_GNRL_CTRL0_SCANPERIOD_100MS (0x16,
+i.e. 22), so the out-of-bounds read happens with the default
+configuration of the device. It is only avoided when the device has an
+interrupt line, as the wait is only done in the polling case.
 
-  WARNING: drivers/base/regmap/regcache.c:536 at regcache_sync_region+0x1a4/0x1c0
-  ...
-   mmc35240_resume+0x30/0x70
-   dpm_run_callback+0x7d/0x1c0
-   device_resume+0x175/0x270
-  ...
-  mmc35240 1-0030: Failed to restore control registers
+The value read is then used as the duration of an msleep() call, so the
+sensor is polled with a completely random delay.
 
-and the control registers are not written. If the chip lost its state
-during suspend, it runs with the reset value of CTRL1 while the cache,
-and with it the sampling frequency attribute, still has the configured
-value. Writing the same frequency again does not repair this, because
-regmap_update_bits() finds no difference to the cache.
+Fill the table with the scan periods of all 32 codes, which are the
+periods documented for the corresponding sx9324_samp_freq_table[]
+entries, and add a static assertion to keep both tables in sync.
 
-Leave cache-only mode first, then mark the cache dirty and sync it.
-
-Reproduced in qemu with the driver bound to an i2c-stub device: set
-in_magn_sampling_frequency to 25 (CTRL1 = 0x02), clear CTRL0 and CTRL1
-of the stub behind the driver's back to emulate the power loss, and run
-a suspend/resume cycle with "devices" in /sys/power/pm_test. Without
-this change CTRL1 is still 0x00 after resume and the warning is
-printed. With it, and also with the regcache commit reverted, CTRL1 is
-0x02 again and there is no warning. Not tested on real hardware.
-
-Fixes: 553a776b7908 ("iio: magnetometer: mmc35240: Add PM sleep support")
-Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
+Fixes: 4c18a890dff8 ("iio:proximity:sx9324: Add SX9324 support")
 Cc: stable@vger.kernel.org
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/magnetometer/mmc35240.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/iio/proximity/sx9324.c |   13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
---- a/drivers/iio/magnetometer/mmc35240.c
-+++ b/drivers/iio/magnetometer/mmc35240.c
-@@ -537,14 +537,13 @@ static int mmc35240_resume(struct device
- 	struct mmc35240_data *data = iio_priv(indio_dev);
- 	int ret;
+--- a/drivers/iio/proximity/sx9324.c
++++ b/drivers/iio/proximity/sx9324.c
+@@ -280,11 +280,20 @@ static const struct {
+ 	{ 0, 250000 },  /* 11111: 4 s */
+ };
  
-+	regcache_cache_only(data->regmap, false);
- 	regcache_mark_dirty(data->regmap);
- 	ret = regcache_sync_region(data->regmap, MMC35240_REG_CTRL0,
- 				   MMC35240_REG_CTRL1);
- 	if (ret < 0)
- 		dev_err(dev, "Failed to restore control registers\n");
++/*
++ * The scan period of the SX9324 is selected by the 5-bit wide
++ * SX9324_REG_GNRL_CTRL0_SCANPERIOD field. The values below are the scan
++ * periods in ms of the corresponding sx9324_samp_freq_table[] entries.
++ */
+ static const unsigned int sx9324_scan_period_table[] = {
+-	2,   15,  30,  45,   60,   90,	 120,  200,
+-	400, 600, 800, 1000, 2000, 3000, 4000, 5000,
++	1, 2, 4, 6, 8, 10, 14, 18,			/* 0x00 - 0x07 */
++	22, 26, 30, 34, 38, 42, 46, 50,			/* 0x08 - 0x0f */
++	56, 62, 68, 74, 80, 90, 100, 200,		/* 0x10 - 0x17 */
++	300, 400, 600, 800, 1000, 2000, 3000, 4000,	/* 0x18 - 0x1f */
+ };
  
--	regcache_cache_only(data->regmap, false);
--
- 	return 0;
- }
- 
++static_assert(ARRAY_SIZE(sx9324_scan_period_table) == ARRAY_SIZE(sx9324_samp_freq_table));
++
+ static const struct regmap_range sx9324_writable_reg_ranges[] = {
+ 	/*
+ 	 * To set COMPSTAT for compensation, even if datasheet says register is
 
 
