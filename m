@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388389;
-	b=QtT8lq98ZwhAUGJ/+Udd239dF+IE/OfiarQaXgO2VqXBh//vPHS1h8JGxsWbfF6h4zGT
-	 iU2b7LNnnlE/9VOOPe5J8adlzJZWW7l1VWV+ZNQp3ibpuqTx6zHRnWcs7KzgyVLHjHyST
-	 Tui9mdZEazfApGf7GVCoZOjWg2T7YOUG1T8cjd3nwkABMn0LgY4jZNo52WGtZcuWJaJQb
-	 +OKvrOqm28sdXsWx2GahirNQR4GxpvvHBoe00IcLvzxb34LcdhUeVhQ0D4HS6QvGFzxxy
-	 y9jBXva9D+QivpNcAe5PdxBpzGL+wBSgr6NEKhig+PoEcqP60Fm7UF7jDhiKWKIxroQ==
+	t=1796388391;
+	b=ytm/8zvEcm4lOsQF6A0fu8oAGaYlbHcthSCcemBv2p+tRhRdbbRuzwUxBjnzNJDBoajf
+	 N3PQsqfSLZdvx0jWbpzPTPuMsgDfidl9gOi8nGb5rwMTqQzaxx9eKaWXnXEBKQTqKSLSR
+	 0FtG0ZRGHXRWkYPtPy/9jzbUQ33J0KjNB7+th48cfk0WuPQJFjq5fjqL+frnGkEmDxTE4
+	 mvE+I9Vvhs11Egr9J6GDvziW3uEUWiY5zLdigqHUMy27UZ9wXmUA7OLBUBGz5b30/ehQX
+	 Nejk0cuVuVqnDue682kbATyhhGpXj7TWuWgpK5NNxZTqS926q+8lv8xeDLkO485bgEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388391;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9pzcAddfeHHOa/zPR3ATnbLNWYlfyqGexxtww5GACzA=;
-	b=FkbdsdGCQQd+yzYbeZ3qEV0XPnEAA8txTY4Mxg0iAN1Bae/Hux3w3DxtqZloomDMQzWC
-	 E/iKwuw4Q9vOfxKI3WVeLI/zPK11/E79heQOWLyyim+XwY+HovTRvMxC/UEZZcsbTHBxm
-	 CPSybZuUQGl0UW9hlr4S67eFm2j2rn2MgVWc0wV4a/e0hmy9idBeqCe/7W0Vh2/qI5ZVA
-	 qhKHyPJilgQHP90Iohi5TBbwwv5Q8RWURRJdj4KL+WUm8A+FlBhOx3TmYfVy1wrK4uGMX
-	 pZQBTci4N53Ra0cZTguAkNXNQNvcTtdHh5rlaDHIkH9ZkaxVqj9dhfzghFraZ7XgBVg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JJcWr0xirRarvV7bkG+z4ze+4r2eO4LjX0xfj9vPHZE=;
+	b=YhsNSDWO451pTkh7OXPgrOaDDbPiajZJ0cw7XjT91oaK6JgVP4xhLXNzQO+oRFl3ec19
+	 f4v1i4A7uVVf1tpFgvp4VfCgp/qms+bgpvdEMpzn7jTOop47cTing5krUdD+Ox4QmjhXC
+	 4IvAc7XK6a+oTI7lXde9xjfnXXqEvfD4u4W99XxZQx+5hDXSWnXC3DIhuAUP3cHPzrkHK
+	 wfQcSwhxpXk+zMQV1gvvdYqQJIkB1Fh/mOPkisXOdGjvQmH6a2j0E0e0j086gXOjdzt0M
+	 rB20bqKev5CjSa93PG+KP9gqMypVsYzlprntU3YD7wy0slQYfsEMAHCiaHGKZ53bTTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCIn5tzA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S7ISlfsO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BEF606A322;
-	Fri,  4 Dec 2026 12:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95F7606A322;
+	Fri,  4 Dec 2026 12:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCIn5tzA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7FC1F000CE;
-	Fri,  4 Dec 2026 12:46:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S7ISlfsO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D16271F00897;
+	Fri,  4 Dec 2026 12:46:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388388;
-	bh=9pzcAddfeHHOa/zPR3ATnbLNWYlfyqGexxtww5GACzA=;
+	s=korg; t=1796388391;
+	bh=JJcWr0xirRarvV7bkG+z4ze+4r2eO4LjX0xfj9vPHZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uCIn5tzAY6knHG6mLfEzrUo/YTQfHPbVFSX+DjxINJA6Cph6VbwpLCYeMPp9OzeMl
-	 ybpMi7G6xj5oIcq2NWb4pgv1/EF8lJn4EzD34/u3CQkSr+LREemzfqZjdJt8xodNoE
-	 f7mfsnjQB7UUufU1T0R9ztzjSkPpyZooszh/jPAw=
+	b=S7ISlfsO8GZt4Cs2hg9GYjKuFhUwxpv77/s81t0LL2+CHb+85tatiODtOAg8VlZd6
+	 o3skI558h6i4Sjo0hS6LJX2VRiLoKeFqJZSmWW7Uz5Pmt3EI/BKJOcXuKxXi7ejoPM
+	 v3xaUng4RLcosRkxiuB6jR3vkMmNkkdXOVuw7sUA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Olivier Kaloudoff <olivier.kaloudoff@gmail.com>,
 	stable <stable@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.1 0594/1059] USB: serial: oti6858: fix the teardown order in close
-Date: Fri,  4 Dec 2026 19:02:05 +0900
-Message-ID: <20261204100659.527773500@linuxfoundation.org>
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 6.1 0595/1059] usb: uas: ignore UAS for ASMT135x bridges (174c:55aa)
+Date: Fri,  4 Dec 2026 19:02:06 +0900
+Message-ID: <20261204100659.550718924@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -62,108 +62,96 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Olivier Kaloudoff <olivier.kaloudoff@gmail.com>
 
-commit f184ae84a5d19554d980a918a9c8baaef87ac301 upstream.
+commit fafd23d61494461256d374f67c121f2712e1af2f upstream.
 
-The driver passes a baton around: the completion handler of the
-interrupt urb either resubmits the urb, submits the read urb or
-schedules one of the two delayed works, and the works and the bulk
-completion handlers submit the interrupt urb again.
+The ASMedia chip detection in uas_use_uas_driver() assumes that every
+device with idVendor/idProduct 174c:5106 or 174c:55aa reporting a
+config.MaxPower of 0 is an ASM1153 with working UAS.
 
-oti6858_close() cancels the works first and kills the urbs afterwards.
-An interrupt urb that completes in between schedules a work again:
+ASMT135x bridges (iProduct "ASMT135x") share the same 174c:55aa id and
+also report MaxPower == 0, so they take the "ASM1153, do nothing"
+path — but their UAS implementation is broken:
 
-	oti6858_close()
-	  cancel_delayed_work_sync(setup)
-	  cancel_delayed_work_sync(write)
-				oti6858_read_int_callback()
-				  schedule_delayed_work(setup)
-	  usb_kill_urb(interrupt_in_urb)	/* not in flight */
-				setup_line()
-				  usb_submit_urb(interrupt_in_urb)
+- The first READ(16) issued by sd probing times out after 30 s;
+  enumeration only completes after a uas_eh_abort_handler plus a full
+  uas_eh_host_reset_handler cycle:
 
-The port is now closed with the baton still going round. The next open
-fails because the interrupt urb is already submitted, and if the device
-is unplugged, oti6858_port_remove() frees the private data while a work
-may be pending or running.
+    scsi 3:0:0:0: Direct-Access  ASMT  ASMT135x  0  PQ: 0 ANSI: 6
+    sd 3:0:0:0: [sdb] tag#26 uas_eh_abort_handler 0 uas-tag 1 inflight: CMD IN
+    sd 3:0:0:0: [sdb] tag#26 CDB: Read(16) 88 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00
+    scsi host3: uas_eh_host_reset_handler start
+    usb 6-2: reset SuperSpeed USB device number 2 using xhci_hcd
+    scsi host3: uas_eh_host_reset_handler success
 
-Poison the interrupt urb first: that waits for the handler and makes all
-further submissions fail, so nothing schedules the works any more. Then
-cancel the works, after which only the bulk urbs are left, kill those,
-and make the interrupt urb usable again for the next open. Don't print
-an error for the submissions that fail with -EPERM in this window, as
-oti6858_read_bulk_callback() already does.
+- Under concurrent load the bridge stalls: all inflight commands (20+
+  UAS tags in the captured incident, mixed READ(16)/WRITE(16)) hit the
+  30 s UAS timeout in the same event, forcing repeated abort/reset
+  cycles and eventually a USB disconnect.  Writes dropped mid-flight
+  during these resets returned zeros to the filesystem (observed as
+  XFS metadata corruption on the mounted volume).
 
-Fixes: 49cdee0ed0fc ("USB: oti6858 usb-serial driver (in Nokia CA-42 cable)")
+- Sequential-write throughput is ~45 MiB/s under UAS versus ~136 MiB/s
+  after disabling UAS (usb-storage BOT mode), which is fully stable:
+  several tens of GiB written without a single error.
+
+- Bulk reads of healthy LBA ranges do work under UAS (~190 MiB/s, no
+  errors); the failure pattern is command-timeout at enumeration and
+  under queue depth / write load, not a broken transfer path.
+
+Since 174c:55aa is shared across several ASMedia bridges and enclosure
+rebrandings, distinguish the ASMT135x by its product string — the same
+approach used for the HIKSEMI MD202 check a few lines below.  The
+product strings of working bridges using the same id ("ASM1053E",
+"ASM1153", "ASM1153E", "ASM1351", vendor rebrands such as "YZWY_TECH")
+do not contain "ASMT135", so the match is safe.
+
+Verified on an ORICO enclosure (iManufacturer "ASMT", iProduct
+"ASMT135x", bcdDevice 1.00) attached through an Alpine Ridge TB3 dock:
+with the equivalent usb-storage quirks parameter (174c:55aa:u) the
+device is completely stable.
+
+Signed-off-by: Olivier Kaloudoff <olivier.kaloudoff@gmail.com>
 Cc: stable <stable@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20261014165741.35758-1-olivier.kaloudoff@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/serial/oti6858.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ drivers/usb/storage/uas-detect.h |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/serial/oti6858.c
-+++ b/drivers/usb/serial/oti6858.c
-@@ -252,7 +252,7 @@ static void setup_line(struct work_struc
- 
- 	dev_dbg(&port->dev, "%s(): submitting interrupt urb\n", __func__);
- 	result = usb_submit_urb(port->interrupt_in_urb, GFP_KERNEL);
--	if (result != 0) {
-+	if (result != 0 && result != -EPERM) {
- 		dev_err(&port->dev, "%s(): usb_submit_urb() failed with error %d\n",
- 			__func__, result);
- 	}
-@@ -304,7 +304,7 @@ static void send_data(struct work_struct
- 
- 		dev_dbg(&port->dev, "%s(): submitting interrupt urb\n", __func__);
- 		result = usb_submit_urb(port->interrupt_in_urb, GFP_NOIO);
--		if (result != 0) {
-+		if (result != 0 && result != -EPERM) {
- 			dev_err(&port->dev, "%s(): usb_submit_urb() failed with error %d\n",
- 				__func__, result);
- 		}
-@@ -566,6 +566,13 @@ static void oti6858_close(struct usb_ser
- 
- 	dev_dbg(&port->dev, "%s(): after buf_clear()\n", __func__);
- 
-+	/*
-+	 * The interrupt urb schedules the works, and the works and the bulk
-+	 * urbs resubmit the interrupt urb: keep it from being submitted until
-+	 * all of them are gone.
-+	 */
-+	usb_poison_urb(port->interrupt_in_urb);
-+
- 	/* cancel scheduled setup */
- 	cancel_delayed_work_sync(&priv->delayed_setup_work);
- 	cancel_delayed_work_sync(&priv->delayed_write_work);
-@@ -574,7 +581,8 @@ static void oti6858_close(struct usb_ser
- 	dev_dbg(&port->dev, "%s(): shutting down urbs\n", __func__);
- 	usb_kill_urb(port->write_urb);
- 	usb_kill_urb(port->read_urb);
--	usb_kill_urb(port->interrupt_in_urb);
-+
-+	usb_unpoison_urb(port->interrupt_in_urb);
- }
- 
- static int oti6858_tiocmset(struct tty_struct *tty,
-@@ -831,7 +839,7 @@ static void oti6858_write_bulk_callback(
- 	/* schedule the interrupt urb if we are still open */
- 	dev_dbg(&port->dev, "%s(): submitting interrupt urb\n", __func__);
- 	result = usb_submit_urb(port->interrupt_in_urb, GFP_ATOMIC);
--	if (result != 0) {
-+	if (result != 0 && result != -EPERM) {
- 		dev_err(&port->dev, "%s(): failed submitting int urb,"
- 					" error %d\n", __func__, result);
- 	}
+--- a/drivers/usb/storage/uas-detect.h
++++ b/drivers/usb/storage/uas-detect.h
+@@ -78,6 +78,8 @@ static int uas_use_uas_driver(struct usb
+ 	 * ASM1051 - with broken (*) uas support
+ 	 * ASM1053 - with working uas support, but problems with large xfers
+ 	 * ASM1153 - with working uas support
++	 * ASMT135x - broken uas support, shares the ASM1153 MaxPower == 0
++	 *            signature, identify it by its product string
+ 	 *
+ 	 * Devices with these chips re-use a number of device-ids over the
+ 	 * entire line, so the device-id is useless to determine if we're
+@@ -99,7 +101,11 @@ static int uas_use_uas_driver(struct usb
+ 			(le16_to_cpu(udev->descriptor.idProduct) == 0x5106 ||
+ 			 le16_to_cpu(udev->descriptor.idProduct) == 0x55aa)) {
+ 		if (udev->actconfig->desc.bMaxPower == 0) {
+-			/* ASM1153, do nothing */
++			if (udev->product && strstr(udev->product, "ASMT135")) {
++				/* ASMT135x, broken uas */
++				flags |= US_FL_IGNORE_UAS;
++			}
++			/* else ASM1153, do nothing */
+ 		} else if (udev->speed < USB_SPEED_SUPER) {
+ 			/* No streams info, assume ASM1051 */
+ 			flags |= US_FL_IGNORE_UAS;
 
 
