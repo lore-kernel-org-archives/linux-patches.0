@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385491;
-	b=fGl66oMCrZw4HwN9Ge5tAkI4N7nl+DmBK++4SbISclx4LY5YqjxsVMGX+bJpN/Iv126p
-	 uZPIeoFolNnbyR0j5Zeq5zf1rDJaG51K+FLXEVzB0cci28IYCIHHS+eCgycKSrq/g2KYh
-	 x9ZKudifqC06TzOKjtY7Dw424+FQ6qOI39Ck/lp8/K3zWa9+GoqQssCu0KJef7QMoJwa/
-	 nkqD/QQJe/tnrpVzvzTKLPy4bFS27ICd8OTG/Ypd/mDzqGzrb2ybzHt7TbHrjhZgRMX91
-	 /f0ce5KEMlyhqlKBfZB+J543Kp8q9Pse3KRCN6sfanvvad8exCXAzcYamnx2sJBxZVg==
+	t=1796385494;
+	b=NCp5r27erXl+GBeLhN+kaTN30ObozEdIDDP6MCoI7/YibU9Oal1iG5P6v4g2fMbzRU5a
+	 kdXIbK1w6sR/G3dHECdsxg8Xe/EosjEUat2J1hg0vO3eWOHDBpFZ/pvXKJmLU0hROCOmu
+	 ml5C6JmglWr0GQwRdlrpWmA49us5W6yTkvKSYlApf2gvGsIPDbNe1SV5DXeA/Am8s9wld
+	 Ck7BfsyA1jAnOfCuME0/3SkT6gusBhcQuNMFEcY6FuxjAhULt/FWh68uxaiL+02+Jwfs/
+	 I3xZeYL0Bf9qzdJUXH7HSgb+wfb6lGTPkjovhEZmqxC+uBjqi9EOHIJdKSU25nRC/GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385494;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6Ydr2NIXxwoOOnfpWvcQFmmE1O7SryE0mv+NE0V7b/A=;
-	b=rM8nyDGjblcwDO42LfUhHH0nEnl1cbR67lmyS7pUpGA6sD7Zg7QEc2wb1BeHmrHlhH79
-	 EvWl/pxHF4yLBxGsr1Wb/xfbJ6xRbPGvmiqJASZzmCp5JHopN3rxEX0nLKAlCDdqLpuq1
-	 d9scxjb4JZfYFR02ETWRGfv3UPkPTd3rmtK6TIv37vb3pfn4KWrKNgPgacCzqv5ctJ8tl
-	 xstMisJvRR9NZnuAs557PeiurJSAbQGPX5c/+ThUorUhMKvKXZY9LqjXzo4MGRX4fhcAp
-	 iyEH8U2Z9JNZkqlI+k2wHgD2HI3e3pHdHRnbq88SUW6MAEg5+SF24xxcwkoAmkPySGw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=C6s40FCbsJj9mbu+MLtZ/0hrIGqmGW8BDeUWSbujBKE=;
+	b=INNmjG6hvNYIOp71FmAYyVVfmHtTjAceirHpO5pj+P9HCyzkGbDDj0vXGObMnwhpHjPN
+	 fh46bk3KNrmOf7/K6pf+6xoua89zyVJ2tbJEkwAgznB9BC54qMi0Lj42dM4A6JShEdOsj
+	 J5ROCi6xaBVudWyRTTTfWcmaYS8QAPIi3G9zp5hnOFwPRvDt7ASF4Zd51RdODpQQSlADX
+	 3s5Fq1X1Zpp0b9px7WX3TNHEX7yuU4v/oiKa4a6j+YMNndslHgnWRCS8it1nY4mqTTlW+
+	 nYnKBKlyfAiK2PL9JfLPoXrNUu6u4YEKZB8CkBSS263Qol86rkaWs1rdlA+9Ii1idiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dsUGQPrG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pj8Hf83W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE92606A689;
-	Fri,  4 Dec 2026 11:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384DA606A332;
+	Fri,  4 Dec 2026 11:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dsUGQPrG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234111F00A22;
-	Fri,  4 Dec 2026 11:58:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pj8Hf83W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C4D1F00897;
+	Fri,  4 Dec 2026 11:58:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385491;
-	bh=6Ydr2NIXxwoOOnfpWvcQFmmE1O7SryE0mv+NE0V7b/A=;
+	s=korg; t=1796385494;
+	bh=C6s40FCbsJj9mbu+MLtZ/0hrIGqmGW8BDeUWSbujBKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dsUGQPrGY34MekqpLZdAmvyw52dnHDDZas8VPOtFTYc9nCigKgElGBw+hux7lTECV
-	 b+7CYQSZbVudeM3WZFJztCu6lf9wLOZ1fV/q60EhvT6lhsxBaYD4XPOgcMG0cQjnAg
-	 SJ7NgAOVXXc0L1aU7hWcVDZkrFzRDg41mxP+H4pQ=
+	b=Pj8Hf83WjMKkiGlilr5PKbSSw6jAImYkrldm2xUWScsgOtBEIbZGavp9gTBCD64r+
+	 wgY1uPvS414dDJDAkVk1rig0JWoAGi9eHrrclL2cFj/NlPDOvNav5PSWwyUW9Mv5pT
+	 WNT1IXzkE/MO7ptlXZTZ5zKhjOAaxC2b2ANViL8Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Subject: [PATCH 6.6 0574/1167] wifi: ath9k_htc: do not start ANI before the first channel is set
-Date: Fri,  4 Dec 2026 19:00:01 +0900
-Message-ID: <20261204100717.003741226@linuxfoundation.org>
+	Zhao Li <enderaoelyther@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH 6.6 0575/1167] wifi: cfg80211: release rejected nontransmitted BSS reference
+Date: Fri,  4 Dec 2026 19:00:02 +0900
+Message-ID: <20261204100717.030936955@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -62,67 +61,46 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-commit dda63dd136ba2bc3b297079b190ac81a0aea40ae upstream.
+commit f3c45d5b741a7d7586e639c2f55d2557029f2e1a upstream.
 
-ath9k_htc_add_interface() starts ANI for the first AP interface, before
-any channel is configured. The per-channel calibration data only gets
-attached by the first ath9k_htc_set_channel() that is not a fast
-channel change, and that same call cancels the ANI work a few
-milliseconds after add_interface, so normally the work never runs.
+Repeated MBSSID reports without an SSID can leak BSS entries outside the
+scan cache, where the BSS entry limit cannot account for them.
 
-When the bring-up stalls for more than the 100 ms ANI poll interval in
-between, it does run, and ar9002_hw_per_calibration() records the IQ
-calibration result in the calibration data that does not exist yet:
+__cfg80211_bss_update() returns a referenced BSS. If adding it to the
+transmitting BSS list fails, unlinking drops the cache reference, but the
+caller reference is lost when res is cleared.
 
-  Unable to handle kernel NULL pointer dereference at virtual address
-  00000008
-  PC is at ar9002_hw_calibrate+0x1f8/0x570 [ath9k_hw]
-  Workqueue: phy0 ath9k_htc_ani_work [ath9k_htc]
+Release the caller reference before discarding the unlinked BSS.
 
-Seen about once per thousand AP starts with an AR9271 on a Cortex-A5
-board that starts hostapd while still booting; a 500 ms delay after
-add_interface reproduces it on every start. The crashed work never
-completes, so the next cancel_delayed_work_sync() blocks for good.
+LLM assistance was used to find the bug and review.
 
-Drop the start; it has nothing to calibrate against and is cancelled
-anyway. The TSF adjust bit that shared its condition is now set for
-every AP interface, which is harmless: the next reset applies it. The
-next patch starts ANI once the interface beacons.
-
-Fixes: a236254c35f0 ("ath9k_htc: Add ANI for AP mode")
+Fixes: 0b7808818cb9 ("wifi: cfg80211: fix BSS refcounting bugs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20261005072209.4101009-2-mehmet.fide@gmail.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261028141731.6185-1-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/ath/ath9k/htc_drv_main.c |    5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ net/wireless/scan.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/net/wireless/ath/ath9k/htc_drv_main.c
-+++ b/drivers/net/wireless/ath/ath9k/htc_drv_main.c
-@@ -1098,11 +1098,8 @@ static int ath9k_htc_add_interface(struc
- 
- 	ath9k_htc_set_opmode(priv);
- 
--	if ((priv->ah->opmode == NL80211_IFTYPE_AP) &&
--	    !test_bit(ATH_OP_ANI_RUN, &common->op_flags)) {
-+	if (priv->ah->opmode == NL80211_IFTYPE_AP)
- 		ath9k_hw_set_tsfadjust(priv->ah, true);
--		ath9k_htc_start_ani(priv);
--	}
- 
- 	ath_dbg(common, CONFIG, "Attach a VIF of type: %d at idx: %d\n",
- 		vif->type, avp->index);
+--- a/net/wireless/scan.c
++++ b/net/wireless/scan.c
+@@ -2232,6 +2232,7 @@ cfg80211_inform_single_bss_data(struct w
+ 		if (cfg80211_add_nontrans_list(data->source_bss, &res->pub)) {
+ 			if (__cfg80211_unlink_bss(rdev, res)) {
+ 				rdev->bss_generation++;
++				bss_ref_put(rdev, res);
+ 				res = NULL;
+ 			}
+ 		}
 
 
