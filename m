@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385891;
-	b=Lq/Sw+Tf9cfAUe7RaxBtAbNn1ywaLKzEY6OjUozqPZx5Zqx9awooOJi+S52TjfRUEx8b
-	 0mwYqqQzOJ5I1bKYJ+ktuBoiSLOemUW8nco+yxL3THOE/b9dKQOe784Ygpf6rH8nMyenQ
-	 ONJjnPcTTMmuHp1/buYHMdRUFC3a1EpAa7NjSSdb09twV8MJX0hhh/iEA4VAk/je4Ug9z
-	 WXArJ+wKxCGsK/OsSgaUOQJqJQg6mP9hE/YDouM5olBI9bq6HMhXnqH1a9KmyzWnRn4VR
-	 zWgswaFS6kbrZWx9bkES8cTtW5SPwMGsExe+93qM8cVZfUdM8QzH6f1J0xlrei/R7eQ==
+	t=1796385893;
+	b=eVSQ4uuYPduSBt9rEOVaYqEMSa9yxDaiUbh9FibpGZYhkGpKKSjMl72u/Fwf2qEwxH0V
+	 XYIQzWd8LItuGhadZvAbjuIkGdLCJluv0I3rRINXwtDmRDM/WNredr+TIesQ2BSFMmiYs
+	 V0SaJwy31MybmYCYfn/udHpU2BTTU6JDgodiXewxAdC59+Itf+iyQpexndzi2xqzkWR7p
+	 c30NlCKDYjlQ698Q5SVPGW7mUm8FCdEThbOn4aP7nKbGH+Kjl8FrhHJCV/vDHF0ZTHCiv
+	 sS8mflpW/G8OiikxXcvuRI+0PwlTJPh7LnRzRSg15IdZDl5du4AMNqBH1qPbSOsdjIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385893;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1h6PGx9As3R86IJIRG08qWVAyRp49idoN97Go+G3ns4=;
-	b=YyIZxwXJf1jOqRLKPGJI5zv6DSvL0vwWAFdyCCQG6kPm/GD7jKguIqyCjuGDFiLMfP6h
-	 ppldoyhGhMzKHuCJZWOOMznxRw44nHgrLzDGfDED0SufGF4Cw2mz6lx0E2DL3Jxeq5abt
-	 wC0EwD1tYboK2LU46Tp1rKdiOHKQ4BGwskWIAubUXpQVMmCo/6A9KWKqi7lMrwyXKo84J
-	 sH3xCAjrUMzbKu/96vpad9uF8Ciyqk8+xuWWW6CFGsxUi7tm2GrPRzwRuSz7oUhIwqI2G
-	 mFae7vjE+2xNXlrUap6LN8U113h0BhEEpysxGkbIQLXB2F/h6UqwHQXF2oRS3/2D1LQ==
+	bh=RLO7XgF5HBAUyOVtU0nibIRq/VtiUvArMDGhrX8lNJQ=;
+	b=r+ZpurUMn74dfdXVdF2eeDC7HKzuGG5Tupc+3rceM8gkB4v31vdS2INJEpxq+69AO6st
+	 cASPtXW0uxbUm0RY/JtGnRjfqvyzvAHRmclPwAAyCIP6Wv2w6u542RNGuRdFyc336yj0/
+	 InOOvq947yhYOx0/icexaWt2XBAP3Hdt0eZMzdhXFYP4vO3aut9WjEJR5mJpH+hWtmvUI
+	 y8tAQeIwl/uTd71Y8hUby/ot50bFjOXCTPSm44fNPQygZv+TKDYmnQ1iwRjKvojKzV+58
+	 8E9ws+GwWE0k82eTzRessmqTQAL3CNPdea2N0CAUhPvV9gIq228mglFbD8KNPNTuwSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsL46ti9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvdAwqec;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB53B606A32D;
-	Fri,  4 Dec 2026 12:04:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F1A606A322;
+	Fri,  4 Dec 2026 12:04:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsL46ti9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B931F00931;
-	Fri,  4 Dec 2026 12:04:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvdAwqec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E4E1F00897;
+	Fri,  4 Dec 2026 12:04:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385891;
-	bh=1h6PGx9As3R86IJIRG08qWVAyRp49idoN97Go+G3ns4=;
+	s=korg; t=1796385893;
+	bh=RLO7XgF5HBAUyOVtU0nibIRq/VtiUvArMDGhrX8lNJQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IsL46ti9leIWzeMLRhCaGRipxlKaZwfuCzLVyMNKf7pn1WM8keV+V3YE8GMxhpjoU
-	 NG0Q6S9J77P7mSvh14J5n9Jnk8nQxB4GVPWGuTyiU2FDG7ATII0beyGe7NPUJ8ZwG5
-	 fE5kNWWA2cX0t4br7x8pnEcOMZPXZDj8MykAibvo=
+	b=wvdAwqecV7vgYAh5/fEW1vnezhJbRsNqfVaxVjuVDbnEaHlQXSvKD8GUin11aKyWS
+	 LfOgAgZcjF9aI4bv0gEH5k9iAvwOaac/PkMY4ilz6NBbStE+SPo3dZJWnW5sOPuA6a
+	 O4DkAyXIdAC4IG5CwTmOrZ3tm7sDYssrOjPbnp2o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Ulf Hansson <ulfh@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Zi Yan <ziy@nvidia.com>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0736/1167] mmc: omap: synchronize clock timer before disabling fclk
-Date: Fri,  4 Dec 2026 19:02:43 +0900
-Message-ID: <20261204100721.241544128@linuxfoundation.org>
+Subject: [PATCH 6.6 0719/1167] mm, page_alloc: pass zone pointer to trace_reclaim_retry_zone
+Date: Fri,  4 Dec 2026 19:02:26 +0900
+Message-ID: <20261204100720.799592332@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,56 +71,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit c931c51681e33b24bc8d65c6df35b70e1827daa2 ]
+[ Upstream commit 6c48b3ab4ee435c41c3395d31e8ec3dbccc3478c ]
 
-mmc_omap_select_slot() removes clk_timer with timer_delete() before
-switching slots and changing the functional clock state.  timer_delete()
-only removes a pending timer and does not wait for a callback that is
-already running.
+should_reclaim_retry() walks a zonelist and passes the zoneref pointer
+to the reclaim_retry_zone tracepoint, which loads the zone from the
+entry again to find the node.
 
-If mmc_omap_clk_timer() is already running, it can therefore call
-mmc_omap_fclk_enable() while the request or slot-switch path changes the
-same clock state.  During host removal, the same window can overlap the
-final clock shutdown.
+Memory hotplug rebuilds the zonelists in place while allocations are
+under way. When a zone in front of the zoneref entry has become empty,
+the entries move up, and this one can be the end marker by the time the
+tracepoint looks at it. zonelist_node_idx() then dereferences a NULL
+zone. Short of that, the event can name another zone than the one its
+numbers belong to.
 
-Use timer_delete_sync() so the callback has completed before slot switching
-or changing the functional clock state.  Keep the timer restartable for
-normal request handling.
+Pass the zone pointer instead of the zoneref pointer.
 
-Fixes: 0807a9b5739a ("MMC: OMAP: Lazy clock shutdown")
+Fixes: d379f01de095 ("oom, trace: add oom detection tracepoints")
 Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Adapted to the older timer API, using del_timer()/del_timer_sync() in place of timer_delete()/timer_delete_sync(). ]
+Assisted-by: LLM
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261101021340.2251928-4-gourry@gourry.net
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/omap.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/trace/events/oom.h | 8 ++++----
+ mm/page_alloc.c            | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/mmc/host/omap.c b/drivers/mmc/host/omap.c
-index 0293a4dbe7e01..afe94b1e3266e 100644
---- a/drivers/mmc/host/omap.c
-+++ b/drivers/mmc/host/omap.c
-@@ -215,7 +215,7 @@ static void mmc_omap_select_slot(struct mmc_omap_slot *slot, int claimed)
- 	host->mmc = slot->mmc;
- 	spin_unlock_irqrestore(&host->slot_lock, flags);
- no_claim:
--	del_timer(&host->clk_timer);
-+	del_timer_sync(&host->clk_timer);
- 	if (host->current_slot != slot || !claimed)
- 		mmc_omap_fclk_offdelay(host->current_slot);
+diff --git a/include/trace/events/oom.h b/include/trace/events/oom.h
+index 8c834a0d22817..008c62cc078b1 100644
+--- a/include/trace/events/oom.h
++++ b/include/trace/events/oom.h
+@@ -33,7 +33,7 @@ TRACE_EVENT(oom_score_adj_update,
  
-@@ -274,7 +274,7 @@ static void mmc_omap_release_slot(struct mmc_omap_slot *slot, int clk_enabled)
- 		/* Keeps clock running for at least 8 cycles on valid freq */
- 		mod_timer(&host->clk_timer, jiffies  + HZ/10);
- 	else {
--		del_timer(&host->clk_timer);
-+		del_timer_sync(&host->clk_timer);
- 		mmc_omap_fclk_offdelay(slot);
- 		mmc_omap_fclk_enable(host, 0);
- 	}
+ TRACE_EVENT(reclaim_retry_zone,
+ 
+-	TP_PROTO(struct zoneref *zoneref,
++	TP_PROTO(struct zone *zone,
+ 		int order,
+ 		unsigned long reclaimable,
+ 		unsigned long available,
+@@ -41,7 +41,7 @@ TRACE_EVENT(reclaim_retry_zone,
+ 		int no_progress_loops,
+ 		bool wmark_check),
+ 
+-	TP_ARGS(zoneref, order, reclaimable, available, min_wmark, no_progress_loops, wmark_check),
++	TP_ARGS(zone, order, reclaimable, available, min_wmark, no_progress_loops, wmark_check),
+ 
+ 	TP_STRUCT__entry(
+ 		__field(	int, node)
+@@ -55,8 +55,8 @@ TRACE_EVENT(reclaim_retry_zone,
+ 	),
+ 
+ 	TP_fast_assign(
+-		__entry->node = zonelist_node_idx(zoneref);
+-		__entry->zone_idx = zonelist_zone_idx(zoneref);
++		__entry->node = zone_to_nid(zone);
++		__entry->zone_idx = zone_idx(zone);
+ 		__entry->order = order;
+ 		__entry->reclaimable = reclaimable;
+ 		__entry->available = available;
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index a9f36007f6778..f9321e1197f9d 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -3894,7 +3894,7 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
+ 		 */
+ 		wmark = __zone_watermark_ok(zone, order, min_wmark,
+ 				ac->highest_zoneidx, alloc_flags, available);
+-		trace_reclaim_retry_zone(z, order, reclaimable,
++		trace_reclaim_retry_zone(zone, order, reclaimable,
+ 				available, min_wmark, *no_progress_loops, wmark);
+ 		if (wmark) {
+ 			ret = true;
 -- 
 2.53.0
 
