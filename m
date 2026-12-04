@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380513;
-	b=rH3oFMnNwqwrMhgcIePsigVqgGEBERIQHumfVxZhWdQjz2FT+7YwIqMEZhBbavdB/ApL
-	 V5uMaQcLBlSgvXDK7c6DsggBQ9Ic+acllyxWMAfxNBk2QxG90/sgAADXQFuC9did3dqjA
-	 dTkoi31z2e646Lmdgmv6g/hN/GOvGXylDQC++QUNCoCr+VqD43wWMk38P/zjN/gkMpG3z
-	 83/SKqtWTKEx1272wVCU55fMhy3OKDBkFi6y7xRnXqufLlaGV7U9ta0HbP5dWe1PIIX4y
-	 M0ryIdBklCSMB+OUbcRXuyve2wazst8Lvl79QKmkibzksdTjnasGAWvPeW8+UkLNBKQ==
+	t=1796380515;
+	b=ANYfcT6XeaRyPqxDRjFMkpqt5Ij8z6nTTu+F25CMWhMX/CJm5429hnQ2d8GQuZKAHr8J
+	 axInjD3RmuecDNvMRiuG50THL5bi8cvkbb+xd+wPEQlbXg2Nkm5mRm4VOYJLzMfwYxNq9
+	 nNgPGreOp5nNHIWRRBPXNV5uUjXg7xrRZhz29KkiIKMYTvSssgcshDGASGdi7LscCi3ca
+	 cexoZfLFf73S2EZWYvUVwWIOoAVc49gArYGxN4MJSraNSapL2H+7XSJCteGPR/TSTA0b/
+	 dnmV7HjiiKAVwLwZtsiNzhqK7Xspqbg5BhWmiZWTk3JR9Gz2qzcRNNbKc4IRdmbUacQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y3qME3cSlBrZVWcEv8ptc9BCwHnZhZ9R3ATZn7ABC88=;
-	b=S+bigvY81jJMI+54Iq55KXcciHbIhIlQG+rVZYRcxctAf5FrEnWelOq9F9vvgMYCZd7V
-	 vtv7IsExPvnUB3YHO3FW9TrG65i2xyb9iBsQGPgx5YlJ05PcAMfUuvNEelRG3rGveRFDT
-	 rxZ0X7rEqKOUrtXT8Agk64mdFne9+L3V3sNPGtcTyvZLdZg0EUFQ32T2nBteFuxG07wQX
-	 8fegW+KKmhvMN9jmn1Ee+8ZkZ6f/WhGXF0NUkVy7Mv+rk+8Mn0gQ8RmU0mMMG9pENsqtT
-	 fR7N9w07VmOcnjzZ4xXWt7IMPT4dwrjAsrYHiaa/3yeRpf39+tHe8ZWBgJC88iLHYvw==
+	bh=ORfhtLOMiR7mQJoyp05dwk+EkyuJ8G75Mafc96bWdCM=;
+	b=Mn26WxMOBtzRqgLHkn/abSRA8Vom/dODkf5tANEGd3Izhrc1AEmusV799pkxtnGzf8tq
+	 ABl2eWz2KPijR7P6dKHfkvCphCXL9uBPtGpuwK7+XAA1aPQviW8ikdl33NoMf9E3WSp0n
+	 o9Sy9TjBbxXf9SX3UaREeSZXGnW7yjziZNKBdqxovFd0ed1UJRyGPabBBzwlqyqWT3mqb
+	 R16k5elGB9WpULUn4aD7tXYV3WZNprOwuJLIzBQ4HOIgFJDEjjAQOVZ1WtlPPBWFNggEa
+	 URHRtlrEVHlJ1YgX9+Qjfysje1WChx/94v3qlrA968I+m/VpSaqzhVU1I6HoyBAv+Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cG5LBJDb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rqMzLsyR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C914606A682;
-	Fri,  4 Dec 2026 10:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622D6606A689;
+	Fri,  4 Dec 2026 10:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cG5LBJDb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972C01F00934;
-	Fri,  4 Dec 2026 10:35:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rqMzLsyR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1D3D1F00931;
+	Fri,  4 Dec 2026 10:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380513;
-	bh=Y3qME3cSlBrZVWcEv8ptc9BCwHnZhZ9R3ATZn7ABC88=;
+	s=korg; t=1796380515;
+	bh=ORfhtLOMiR7mQJoyp05dwk+EkyuJ8G75Mafc96bWdCM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cG5LBJDboW0JG/Wom9M6shufP2W8q7i4nNdkD5nmQhP2QlOXPiRivUGjHvAZafsHu
-	 PiBI64KJvmymD/J+1aYO9MZVtyPa9t+auVgTi72Zafk+/VpAJC6RE+SirFk6j5hYW4
-	 jiLdY3Fx8Yf0vzxSmOMwZvHZkEamH6WwVrKcS2gU=
+	b=rqMzLsyR+uCDkPZbMrNdG6f7Cv+JZj5KO7i52Qgff7sjq6bCAkakqADVxWfrhT1Or
+	 morrX3tveFam93LbDWhz1ocSUlw4Nxw8QtRQhsFCI8lLPZ0vt5qwlj7G+7hh07nq/Q
+	 0RKVTZwDIMRwE42kwBDEzYb0Y0d/74EftyJsFASs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 304/742] bpf, sockmap: Hold the psock of the work in sk_psock_backlog()
-Date: Fri,  4 Dec 2026 19:02:48 +0900
-Message-ID: <20261204100643.110031367@linuxfoundation.org>
+Subject: [PATCH 7.3 305/742] libbpf: Fix struct_ops members 59-61 and optional struct_ops maps
+Date: Fri,  4 Dec 2026 19:02:49 +0900
+Message-ID: <20261204100643.135537625@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,36 +69,79 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 9abfa0ad4f7606619586187152a0479efd306b13 ]
+[ Upstream commit 434ea9c5125a8c3ad16e241687e1983309f99d1c ]
 
-The socket can leave its map and come back after the test of
-SK_PSOCK_TX_ENABLED. sk_psock_get() takes a reference to the new psock
-then, and the work puts the old one that has none left. The new one and
-its socket are never freed.
+expected_attach_type of a struct_ops program is the index of the member.
+For members 59, 60 and 61 it is equal to an attach type of tracing
+multi, and attach_btf_obj_fd is overwritten. The load fails when the
+struct is in a module. Look at the type of the program too.
 
-Take the reference that is put.
+Only the first map of SEC("?.struct_ops") or SEC("?.struct_ops.link") is
+not created by default. The '?' is skipped in the loop over the
+variables, so the next ones do not see it. They are created, and their
+programs are loaded. Look at it once.
 
-Fixes: 8259eb0e06d8 ("bpf, sockmap: Avoid using sk_socket after free when sending")
+Fixes: f2aa370dfe57 ("libbpf: Add support to create tracing multi link")
+Fixes: 5ad0ecbe056a ("libbpf: Struct_ops in SEC("?.struct_ops") / SEC("?.struct_ops.link")")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-46-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-47-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skmsg.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/lib/bpf/libbpf.c | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index 9d6cbde8ed1f1..c4bc16115c9e1 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -690,7 +690,7 @@ static void sk_psock_backlog(struct work_struct *work)
- 	 * before sk_socket freed. If refcnt increment fails, it indicates
- 	 * sock_map_close() completed with sk_socket potentially already freed.
- 	 */
--	if (!sk_psock_get(psock->sk))
-+	if (!refcount_inc_not_zero(&psock->refcnt))
- 		return;
- 	mutex_lock(&psock->work_mutex);
- 	while ((skb = skb_peek(&psock->ingress_skb))) {
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 4c3b79239a270..81d4e0e4c265a 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -1412,6 +1412,7 @@ static int init_struct_ops_maps(struct bpf_object *obj, const char *sec_name,
+ 	__s32 type_id, datasec_id;
+ 	const struct btf *btf;
+ 	struct bpf_map *map;
++	bool optional;
+ 	__u32 i;
+ 
+ 	if (shndx == -1)
+@@ -1426,6 +1427,14 @@ static int init_struct_ops_maps(struct bpf_object *obj, const char *sec_name,
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * Follow same convention as for programs autoload:
++	 * SEC("?.struct_ops") means map is not created by default.
++	 */
++	optional = sec_name[0] == '?';
++	/* from now on forget there was ? in section name */
++	sec_name += optional;
++
+ 	datasec = btf__type_by_id(btf, datasec_id);
+ 	vsi = btf_var_secinfos(datasec);
+ 	for (i = 0; i < btf_vlen(datasec); i++, vsi++) {
+@@ -1461,14 +1470,8 @@ static int init_struct_ops_maps(struct bpf_object *obj, const char *sec_name,
+ 			return -ENOMEM;
+ 		map->btf_value_type_id = type_id;
+ 
+-		/* Follow same convention as for programs autoload:
+-		 * SEC("?.struct_ops") means map is not created by default.
+-		 */
+-		if (sec_name[0] == '?') {
++		if (optional)
+ 			map->autocreate = false;
+-			/* from now on forget there was ? in section name */
+-			sec_name++;
+-		}
+ 
+ 		map->def.type = BPF_MAP_TYPE_STRUCT_OPS;
+ 		map->def.key_size = sizeof(int);
+@@ -7967,7 +7970,7 @@ static int libbpf_prepare_prog_load(struct bpf_program *prog,
+ 		opts->attach_btf_id = btf_type_id;
+ 	}
+ 
+-	if (is_tracing_multi(prog->expected_attach_type)) {
++	if (prog->type == BPF_PROG_TYPE_TRACING && is_tracing_multi(prog->expected_attach_type)) {
+ 		int err, btf_obj_fd = 0;
+ 
+ 		err = tracing_multi_mod_fd(prog, &btf_obj_fd);
 -- 
 2.53.0
 
