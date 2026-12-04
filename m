@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389325;
-	b=g4xTicqN+rVP/boX/mUgSC8RFRyTdOyzFRVku5DV515fBV75/StbyyL99s/FgcSHzVvx
-	 ft1BqKfPFXs8fYWP/7VXQ7hwqiy6kprrbjWlRgwYnlxL+RvJwtSISiL/vnd0g0P6FEBdw
-	 1CHhMiquaryprBO/svdYdCSJXTXAX93EMG0c1eAWdlWKkasrwiwBqOjCqKKeHpdXe8jLF
-	 Soztph9Gr1V5PTjzhXP8nS1hoxpmfzlbUrjAeiyDfGRxNHNhUWpRDzV3C1hrJeue2resL
-	 YhGqJ7LhCySikE6i2d2CCPN/ZnjdEjPKUoNqKtIeeblDns8tqtvQSKy5fchz/iTClfA==
+	t=1796389327;
+	b=Dkw4rP3fBzlIak9Kc3ezvKACpGAR9PS2h9G8fbPJsT015XzHWkizZSWNBP9PpY6LFeNl
+	 KE0yyn1uBFICC+5mF8sLIH2K65mCyGu6+JSmM+ecxnXGVNSy2CPO9mwsqcKM5C0hXZaAa
+	 4UfaetwJg2eeEvKVb535AHkUBbgKaztCfeV5y9XefuNCEoBADV//3zZtw0Oqpvo4CF8SJ
+	 YtECqdybW6iok2bEfrWOIkknlsAFYB1++QSZhyOwjByAsdA9Dkv/w9RKsiqbo5txG9OUC
+	 vjblyluH4vbOGBAqicceBX+8EAxiI91fsBWDkPkWcjilj/548HDxjWXvKSLl0OCpdVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389327;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2Z0tRPVpiNTrjSdo1Z52aOUnmX5TErMqNh3+8fuvFK8=;
-	b=pLYNRovyH4z98UOi2wP3EV2eDSj3PiecLVug7T5baRyU/YTzsHiL56/XtAWbKfAWmSvI
-	 JewOL4Sq7XMQH4jWOlUve4osLeTBvHMmgJDmp9UhjnttcWgb5VDMA6GVyE5tE7qya26AU
-	 0/E+hE9nMaXap+SF9whxQ/HGCxy4PwTWOIwmS0YY5vwYIW9E+cvtdEK5PsTvw95u4baFE
-	 HibfJ06sQabPUA0zfl9L8FRXJenzMGCfteVa4AypHBnNOlVfp+qMTT6wOi0WjPrtxXLCz
-	 T1n6UdpyoXQ7MWpJN5/ItK+yMtGjiTEx5jJ9iLOhNkB6dDhI9rL1iaTE0T4DJF1z+iQ==
+	bh=hiP9k7a/EX0kxBdOxWkdiGAZNkixnGleCYmHhIejMIg=;
+	b=a3i5m1PIzA0noGi7LMoacwOwKkCj9oRCDLvc8/SS68VVPrrY79LrQ/MojReiq1aoITss
+	 ihhKEiWdq9P08imbofCFVN9LCIQva4SskJGQe3DkuvsBwhiM3vZLCXK9FIeofLD7RYB47
+	 nvrvjGHjymOVne0cALK8APAoYDhujyYKjAIIYJK8lLxf7V33dunKxWRfJhZaNTUIEoavc
+	 CrnWTjPwJmO4xskzMaPm7gGBfWQW3p6+e6EBGxPOyebf4XCKxICObR/Fbki9CT5Xnkf9X
+	 mf1GWUKxOcPx/DH6OFNikm0uqnTh78BWx1KCRJ7FUXaZVUWZE8bq5+I96nnamF9s18g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gN3M5Amp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bK8QysD7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D21A606A684;
-	Fri,  4 Dec 2026 13:02:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8802E606A338;
+	Fri,  4 Dec 2026 13:02:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gN3M5Amp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72FB1F00897;
-	Fri,  4 Dec 2026 13:02:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bK8QysD7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0373B1F00935;
+	Fri,  4 Dec 2026 13:02:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389325;
-	bh=2Z0tRPVpiNTrjSdo1Z52aOUnmX5TErMqNh3+8fuvFK8=;
+	s=korg; t=1796389327;
+	bh=hiP9k7a/EX0kxBdOxWkdiGAZNkixnGleCYmHhIejMIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gN3M5AmpD+1ynmsbDBOwrkZOV5mO0ZlOA7ft7YQczdgMutKBp01fO1YffoKyUqvZ0
-	 eewFr1bY6V9jcw2NUxas262qWbRhbPgkRHTHGctbfCzDraEi7+2HOK1wtfG88KgSN6
-	 95yTQHgXA+m2ucCSLba/AcuW6lddL+lCbtyJ/oIk=
+	b=bK8QysD7IRBR0apvgQQ9yVBFo3+Spqgzetyawn8jgsnNsYoCIzVvqI6KZaMQE/Jct
+	 HN1p84fBYtzp45UvrbAXsN2GA/11bWMqI0sUcOKWJSbGyZM1Q0kqLVeUwlmIHkOCo2
+	 tqhLprPXFCYz1oa3LVbRQUf8TpgTuYbye4sizTZQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wentao Liang <vulab@iscas.ac.cn>,
+	Ivan Verbovoy <ivanverbovoy@gmail.com>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.1 0950/1059] Input: cyapa - fix runtime PM leak in cyapa_update_rt_suspend_scanrate()
-Date: Fri,  4 Dec 2026 19:08:01 +0900
-Message-ID: <20261204100708.629611804@linuxfoundation.org>
+Subject: [PATCH 6.1 0951/1059] Input: da7280 - do not advertise FF_GAIN
+Date: Fri,  4 Dec 2026 19:08:02 +0900
+Message-ID: <20261204100708.654868831@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,45 +67,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Ivan Verbovoy <ivanverbovoy@gmail.com>
 
-commit f5f8cc539f8b2bd5324c03dfce8cca57284653e6 upstream.
+commit c1f4db7e869ce7dafd1811a75b392740985e1199 upstream.
 
-pm_runtime_get_sync() unconditionally increments the runtime PM usage
-counter. If mutex_lock_interruptible() is interrupted, the function
-returns without dropping that reference, so the usage count stays
-elevated for as long as the driver is bound and the device can no longer
-be autosuspended. Drop the reference on the error path.
+The driver sets FF_GAIN in the device's force feedback capabilities but
+provides no set_gain() callback. input_ff_event() checks the capability
+bit, not the callback, before calling ff->set_gain(), so an EV_FF/FF_GAIN
+event written to the event node by any process with write access to it
+calls through a NULL pointer.
 
-Use pm_runtime_put_autosuspend() rather than the synchronous variant
-there: nothing has been done to the device on this path, so there is
-nothing to wait for, and with the 2 s autosuspend delay the driver
-configures the put only arms the autosuspend timer instead of suspending
-the device.
+The driver has no global gain to set: a constant effect carries its own
+level, and a periodic effect plays a pattern from the device's waveform
+memory. Drop FF_GAIN from the capabilities, so that input_ff_event()
+ignores such an event.
 
-Fixes: 672865080a8f ("Input: cyapa - add runtime power management support")
+Fixes: cd3f609823a5 ("Input: new da7280 haptic driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/1794120347.2701234.vulab@iscas.ac.cn
+Signed-off-by: Ivan Verbovoy <ivanverbovoy@gmail.com>
+Link: https://patch.msgid.link/20261109-da7280-fixes-v1-1-09cc3650261c@gmail.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/mouse/cyapa.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/input/misc/da7280.c |    1 -
+ 1 file changed, 1 deletion(-)
 
---- a/drivers/input/mouse/cyapa.c
-+++ b/drivers/input/mouse/cyapa.c
-@@ -904,8 +904,10 @@ static ssize_t cyapa_update_rt_suspend_s
- 	pm_runtime_get_sync(dev);
+--- a/drivers/input/misc/da7280.c
++++ b/drivers/input/misc/da7280.c
+@@ -1229,7 +1229,6 @@ static int da7280_probe(struct i2c_clien
+ 	input_set_capability(haptics->input_dev, EV_FF, FF_PERIODIC);
+ 	input_set_capability(haptics->input_dev, EV_FF, FF_CUSTOM);
+ 	input_set_capability(haptics->input_dev, EV_FF, FF_CONSTANT);
+-	input_set_capability(haptics->input_dev, EV_FF, FF_GAIN);
  
- 	error = mutex_lock_interruptible(&cyapa->state_sync_lock);
--	if (error)
-+	if (error) {
-+		pm_runtime_put_autosuspend(dev);
- 		return error;
-+	}
- 
- 	cyapa->runtime_suspend_sleep_time = min_t(u16, time, 1000);
- 	cyapa->runtime_suspend_power_mode =
+ 	error = input_ff_create(haptics->input_dev,
+ 				DA7280_FF_EFFECT_COUNT_MAX);
 
 
