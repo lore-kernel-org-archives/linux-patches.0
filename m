@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381881;
-	b=uKSCW85wzdx/1l95xW7q0Vo95bCmr5BFFEkJMRN0EZ6SFBxaeBwBKSpRVfPIDeP+DLKI
-	 QYf7iQ/GSRf45HXRQnRd4wJXIDfzvzRcJxKrLAHbEmHKy1p85SYEK+472ZTMaebWhlMxM
-	 97pquABG0TrprkQ8c38CE8ieaTn8uYkrhEq6heNbRIlxdwmqWU9kcfe2vgf1RXZlX+aSh
-	 0sA+6o2U+1rnuuzor5txwxTnwP4tntpEXcwY4SSCTqYl2ID37i7RojPWFhNGdu5wQMvs1
-	 QrUfCuJ6e5d06EGPCoJEwjiznEqJsCg+7Kzzmin6WHKe87nKq9BLlFUw/eNBz8GHOjg==
+	t=1796381883;
+	b=eJ5TctJFg48dxQRXroV+91o69mtJz/u7VCybf7gG0E0paJuLfflUdsZBF4emrRjkB0YO
+	 AGmO5n3vVPCaMcf6QVdwuAFdyWsmbSXE9H2hnQE4fyqot9YGOBIa8rfy80IsfR9SHEEca
+	 q8fJFdtqk8nj/rTWVo+J4xbBZ8aQCeGWhBiwXrU79JtaYBAQH6xQxSoK2dVZ844886tH/
+	 eMPqBrz6DxsvMBNLYJg/YG6f54RhhnX4eysa/1WdtZAUTNZjewRwCr4yEUb5g0U9bRc9L
+	 ZAVOCD4G1FVRj11sxEUW8ZrcnPs3uA2sIAIaAXZrIHLvccNhMSElHBt2Fpf7wMQ/d5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381883;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8n8YerlULaabGDhB6ZeByGzKWgyBUHOu8Ald7wbDl7s=;
-	b=yaN9p63lBFvhq457o5CiYGCeaXWVX6k4Wixh3kraM+ofxwqenJagNug5KuyMueJ6mdq0
-	 tpjxSQOWTU5ut1Ef/IU5LJtOJHx8yiZ/kkZfD/ojtpXY6RxT3Jvz5yiYKRNMlprx48Q4Z
-	 1uyL+hLDz/FY5/OI7pny701LejPhNmAFremJpC5iENbl23MExPudvO8b1r4oOZ+o5Tsei
-	 j6VPWrtmMfk/bJdQ+ButE4d74d3KN6arKWq0cSwKz85STRps1RzJdVMzhX9e5xkV1mz6O
-	 uaxsN9SaMvQjJek3VIHvJsewcJtE3GL2iQ/ti2arexGVOc5JXIuOBlSkKhfMtyVdElQ==
+	bh=7qykmub33v+iZumfXVkxYdhP6z+qlqm9jmVH8KJ/K90=;
+	b=aYynlGc7T6J2/MAf4kaiiG5zD5vr3cowPVBT5HsVVYiM4nWBkPmrxFMemwCyCtHS970E
+	 Fh1prODkYH7yBtPxoVd7Gs3NVSpBUDMXBZgHfGysXJiY7fMxqWEfwZCHUv4Csx1e/SV+t
+	 0ztHzjt/Ic0bhGkauZ0s+MdwAclag8NQd9qBZlDm5P+T2a0Q57yTFWqcCiCzPI7W2FiaO
+	 52k8kuRVWDQKEG4etkMPjpGelnkZ7pQNvn5XBN9xJXosU4gpiaAU4YHfSrBXdDTeRhwdp
+	 gYiVDhwRMQEvtwdk1Bps0LgmG0ISMV/HZ2/tJIQrHfaQ1LEWY0UMUS7N3RdsrjpBw3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t0qVpWB2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IXKuphp6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F14E606A322;
-	Fri,  4 Dec 2026 10:58:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB3E606A32D;
+	Fri,  4 Dec 2026 10:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t0qVpWB2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08F91F000C2;
-	Fri,  4 Dec 2026 10:58:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IXKuphp6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080AA1F000C2;
+	Fri,  4 Dec 2026 10:58:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381881;
-	bh=8n8YerlULaabGDhB6ZeByGzKWgyBUHOu8Ald7wbDl7s=;
+	s=korg; t=1796381883;
+	bh=7qykmub33v+iZumfXVkxYdhP6z+qlqm9jmVH8KJ/K90=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t0qVpWB25Crtufx7yuQ8DGrl4t2IzjooDeWvRlF9SJEp4TcQsutkXj5gqG4w7kgUW
-	 75gSY1AgDvt86i2ojCw3J3ricLSQVSvv6jAhvn1Frd93HqgKzr5sKyjywbvW4TQRJ8
-	 5H4cx9Ot5TNwqWzgenrf1JRtYcfse9HwlLLPFBcE=
+	b=IXKuphp6Q+pNuP0Rm3zkLHHQJeYQRGWpXfqmukwddZAMdCJXKd4aTR1cKtD6NSftw
+	 YkYRizq8PmNjDqjKc/jUejjWTKcqA9+4gZL13dqSVhuLz/57BCb/mMtD0eZHVq5wDH
+	 qdw8JjmpFK8DVkYOh1aJBlOIsgvlGo1YLrdOGllw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Christopher Snowhill <chris@kode54.net>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 187/703] net: bcm4908_enet: unmap RX buffers on stop with their mapped size
-Date: Fri,  4 Dec 2026 19:01:26 +0900
-Message-ID: <20261204100632.838006179@linuxfoundation.org>
+Subject: [PATCH 6.18 214/703] ALSA: usb-audio: Ignore trailing whitespace in quirk_flags
+Date: Fri,  4 Dec 2026 19:01:53 +0900
+Message-ID: <20261204100633.532895089@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,41 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: chris@kode54.net <chris@kode54.net>
 
-[ Upstream commit 1da02595e8d2647a04c2cdd4f668dee0b8ac1ae9 ]
+[ Upstream commit 9d30450b6ac8cfc827be3d38f4f5ee86f68687ad ]
 
-Since the switch to build_skb() the RX buffers are mapped with
-ENET_RX_BUF_DMA_SIZE and slot->len is no longer set for them, but
-bcm4908_enet_dma_uninit() still unmaps them with slot->len. Use the
-size they were mapped with.
+Writing a flag name to the quirk_flags module parameter through sysfs
+with echo leaves a trailing newline on the string. The parser keeps it
+as part of the last flag name, so a valid flag is rejected:
 
-Found by reading the code.
+  snd_usb_audio: unknown flag SKIP_IFACE_SETUP
+   while parsing param quirk_flags
 
-Fixes: 3a1cc23a75ab ("net: broadcom: bcm4908_enet: use build_skb()")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-6-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Numeric flags are not affected because kstrtou64() accepts a trailing
+newline. Strip leading and trailing whitespace before parsing.
+
+Fixes: ffd586126a82 ("ALSA: usb-audio: improve module param quirk_flags")
+Assisted-by: AI
+Signed-off-by: Christopher Snowhill <chris@kode54.net>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261120120356.10909-2-chris@kode54.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/usb/quirks.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index 219368723a373..9e2eb386a8216 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -334,7 +334,8 @@ static void bcm4908_enet_dma_uninit(struct bcm4908_enet *enet)
- 		slot = &rx_ring->slots[i];
- 		if (!slot->buf)
- 			continue;
--		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_FROM_DEVICE);
-+		dma_unmap_single(dev, slot->dma_addr, ENET_RX_BUF_DMA_SIZE,
-+				 DMA_FROM_DEVICE);
- 		skb_free_frag(slot->buf);
- 		slot->buf = NULL;
- 	}
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 01a5564eda7af..139efeb95d47b 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2602,7 +2602,7 @@ void snd_usb_init_quirk_flags_parse_string(struct snd_usb_audio *chip,
+ 	if (!val)
+ 		return;
+ 
+-	for (p = val; p && *p;) {
++	for (p = strim(val); p && *p;) {
+ 		/* Each entry consists of VID:PID:flags */
+ 		field = strsep(&p, ":");
+ 		if (!field)
 -- 
 2.53.0
 
