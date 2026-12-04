@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382011;
-	b=AHrTO+VbYKupJGDSzBlgh6CLY7hdPcxfkB1KY0k21LfjApPbIoMNpplXnW52fGF2Cb4p
-	 8oJ/dQG5/o+Bap5cWVr802aifoez3Qo/GlIgnfp0N68D2O7mhmEh6d/iOdFGCuTRJGPI4
-	 i4EzBHpI/I8muM7Zc9j5YrqHYPOnzS1n/8iRn34h3oWnizU5FsFIhrUIrLWU5jzeo0H6Z
-	 NjfHay3bDD6D/2IF2S2WZQDYjYclhgbhxXkfEKcw+W9Epj27MmjJwXKE2ovCgnBDvKX6f
-	 6mAFpsVbbQIw5LOgzQXUKbkBY3AHJlwmclFVOsdS2mAt0jGvPW4Jjk8PRaK6Qz3IlMw==
+	t=1796382013;
+	b=CRWqvY/Y/1jJXcdg8ZTkZfiUtznH3jVPa7EXTV4ZMkKGWk7E4ODtzH0J196lMXKhG+De
+	 eWibXTvHo16x4nlcB92/Nc5dTJBAEd9EdO46RnFyYjqVDkGo4h7/Ba40J7xVWSEADaTKk
+	 UBPEe4LFNL464DCA9t2pVDDfmpkIaQAvsq9+C7JU2KfjdmCPjZ3zV/6o93/8ujkgQopV2
+	 SqW5wY/x+/f60zIZAOQaHL0ZJ6mHrybQFovXgoiSx1BmIHjQ8ZX2M7At4uYln5inEW8ju
+	 qoz3X2E6wEGEpoyunIby/Iso1xVpoahmvueU07YsOjy34Mjl6KJeNLzLfsTz14g4P/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382013;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MIyPCfJpQimBP7EVPBkUlfwe7voT2z15tAM2Yk7Bpng=;
-	b=P1KCHxW6gbH93/u/rBwmjSNPLz32fzyt+vaEGC5Xzu/uXeSDz9sXJsA6iYW3Wfoz24nD
-	 jubIYUbw+aHzfRgLms3m+NrUk2e6HIRc2Vo4gF4Mq/m5ePaeOGLwtK6HFJ05T0zWlPiz6
-	 pGALknVwMFLpXqC3CkjE9zmWCHRZcc3VcMSbkMn1lPzy0qjisrIX+sd1iJW1ofiE+UHlD
-	 kATwuYzk1Lc/RCbxHkh3AM4JDQ+E+aKeRWygXdBFdjisho2r0JQdSbuzynfexMI8aTXPB
-	 oNaTQFGmP33jl/Cp5KLlnzYEi6moRQ2kJVtmEtR0oFwyCCbSiYsDzCMDymi2nC0xbCw==
+	bh=noTmXx8tGNbEg0yl9sy7XGvTgReTyo94NCxQrMhqKCk=;
+	b=oAaag6z33koUwOMF8SoXgqBl4hUfr2BkpXQp8qa9k3pLVjszmlKy2JHI6wFT2z/msQQJ
+	 PHjQ/5hTYUpKlsBbvJnpfITOOsD/erFEqlpr40BC99oAmel359M8mAawh2/9TJHFUunL/
+	 Pw3x/+1uR2i19KZmngblTPFkP9BXdjaGj2YnXimb7wfhiiXPpFjuS1WXDtfYozpvYz749
+	 rbsagQgs/agYYBza1G3LpUAlLqgMDMWA6ytnqH9ESxFVgpSTTwubZLDafDbjqPtcJ+ujQ
+	 Cq1PngMX9tFkNw+CuINZ/G4uVR6+aoTBKkGVDzC5X4DENUKhnMgfumOlVC+nG7icppw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hBQOwLjj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oJ9XIK5C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E609C606A336;
-	Fri,  4 Dec 2026 11:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECEC3606A322;
+	Fri,  4 Dec 2026 11:00:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hBQOwLjj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9DD1F00897;
-	Fri,  4 Dec 2026 11:00:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oJ9XIK5C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DEB1F000C2;
+	Fri,  4 Dec 2026 11:00:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382010;
-	bh=MIyPCfJpQimBP7EVPBkUlfwe7voT2z15tAM2Yk7Bpng=;
+	s=korg; t=1796382012;
+	bh=noTmXx8tGNbEg0yl9sy7XGvTgReTyo94NCxQrMhqKCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hBQOwLjj1IQi8k3f+LT1nxaJOz9wO2FU2aPFuAE6n6XUzzgTyizji/QlIATHNb0bd
-	 VBkE3iJIIQFpqNGbzes+rtMqNKNPKYEjydCiWebDdOW43LG8HxlT4pjupNZJsnGcwG
-	 SDbpfFdgG/ypXsgfeHHKEUdp7sYBU+HxSrF13rw0=
+	b=oJ9XIK5CNKkzT84rOTmP1vPpL4U0FjbyoO/lnJwz3stGJDMB5HO5tUjvCH+bUrBhB
+	 qlT1cayKgCHFvIEAPDKyWDJtkvUVVJxg9pH5O8XRvudpBBc6YslGmsVlQLgNCW9P/G
+	 dsy2e8yim3XVcFzk/nPMF7Qa2nerDUKfVlE7yvRc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	"Jasmeet (Jazz) Bhatia" <jasmeet.bhatia.us@gmail.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 232/703] tools/bootconfig: Use the registered global tracing parameter names
-Date: Fri,  4 Dec 2026 19:02:11 +0900
-Message-ID: <20261204100633.992331570@linuxfoundation.org>
+Subject: [PATCH 6.18 268/703] x86/efi: Disregard the INITRD and MEMATTR config tables after kexec
+Date: Fri,  4 Dec 2026 19:02:47 +0900
+Message-ID: <20261204100634.912755960@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,117 +69,140 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-[ Upstream commit 51934668ca98f1b23c51ce4edea3c61018da342c ]
+[ Upstream commit 6863183e8b65e833f8140e20d526282a725e040e ]
 
-The boot-time tracing guide lists four kernel.* keys that do not match
-the parameters registered by the tracing code. For example,
-ftrace2bconf.sh emits kernel.fgraph_max_depth, which bootconfig passes
-as fgraph_max_depth on the kernel command line. The function-graph
-tracer registers ftrace_graph_max_depth.
+When the EFI stub loads the initrd itself, it describes its location and
+size to the core kernel via a LINUX_EFI_INITRD_MEDIA_GUID configuration
+table, which is allocated from EFI loader data, just like the initrd.
+On x86, the stub passes the same information via boot_params as well,
+which takes precedence, but the core kernel will fall back to the INITRD
+config table if boot_params does not describe an initrd.
 
-Use the registered names in the guide and the exporter. Teach
-bconf2ftrace.sh to read those names, with the previous script keys as
-fallbacks so existing replay configurations still work.
+The EFI configuration table array is passed on to kexec'd kernels as-is,
+and so a kexec'd kernel that is booted without an initrd will pick up
+the INITRD config table that was installed during the original boot, and
+use the initrd it describes, which no longer exists at that point.
 
-Link: https://lore.kernel.org/all/fecf6e33d4f7e2ddf031526e7a1abef27e28f754.1795307698.git.edumucelli@gmail.com/
+Commit 6e62d1c6f2c7 ("efi: Wipe INITRD config table from memory after
+consumption") mitigated this by wiping the base and size fields of the
+table once it has been consumed. However, the memory holding the table
+is released to the page allocator as well, and so it may have been
+reused by the time the kexec occurs, in which case the kexec'd kernel
+will interpret whatever happens to be stored there as the base and size
+of the initrd, e.g.,
 
-Fixes: 47781947947a ("Documentation: tracing: Add boot-time tracing document")
-Fixes: 7e66ef0046cc ("tools/bootconfig: Add a script to generate ftrace shell-command from bootconfig")
-Fixes: 2b86062a34a8 ("tools/bootconfig: Add a script to generates bootconfig from ftrace")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+  [    0.000000] efi: ... INITRD=0x7c41cc18 ...
+  [    0.000000] RAMDISK: [mem 0x9090909090909090-0xd1e7d1e68aaeafff]
+  [    0.000000] Kernel panic - not syncing: Cannot find place for new RAMDISK of size 4708303772963442675
+
+Crash kernels will find the stale table as well, and wipe it again, i.e.,
+write to the memory of the crashed kernel that they are supposed to
+capture.
+
+Both kexec_file_load() and kexec-tools pass a SETUP_EFI setup_data entry
+to the next kernel when EFI is enabled, which the x86 EFI code already
+relies on to detect that it was booted via kexec. Such kernels are
+entered directly, bypassing the EFI stub, and so any INITRD config table
+they encounter is necessarily stale. So wire up
+efi_config_table_is_usable() for x86, and use it to disregard the INITRD
+config table when a SETUP_EFI setup_data entry is present.
+
+While at it, use the same mechanism to disregard the Memory Attributes
+table after kexec, which is currently achieved by overwriting its address
+in the firmware's config table array with EFI_INVALID_TABLE_ADDR in
+efi_reuse_config(). This only happens on 64-bit firmware, and only if
+the SETUP_EFI entry carries the address of an SMBIOS table, which
+kexec-tools does not provide on systems that only expose an SMBIOS3
+entry point. In that case, the kexec'd kernel will parse the table, which
+may be stale as well, given that EDK2 based firmware allocates it from
+EFI boot services data, which is released to the page allocator after
+boot too, e.g.,
+
+  [    0.000000] efi: memattr: Unexpected EFI Memory Attributes table version -1958647317
+
+Reviewed-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Tested-by: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
+Fixes: f4dc7fffa987 ("efi: libstub: unify initrd loading between architectures")
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/trace/boottime-trace.rst   |  8 ++++----
- tools/bootconfig/scripts/bconf2ftrace.sh | 21 ++++++++++++++++-----
- tools/bootconfig/scripts/ftrace2bconf.sh |  5 +++--
- 3 files changed, 23 insertions(+), 11 deletions(-)
+ arch/x86/platform/efi/efi.c    | 26 ++++++++++++++++++++++++++
+ arch/x86/platform/efi/quirks.c |  4 ----
+ include/linux/efi.h            |  3 +++
+ 3 files changed, 29 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/trace/boottime-trace.rst b/Documentation/trace/boottime-trace.rst
-index 651f3a2c01de8..1bacbd13fb5f0 100644
---- a/Documentation/trace/boottime-trace.rst
-+++ b/Documentation/trace/boottime-trace.rst
-@@ -36,20 +36,20 @@ these options are passed as a part of kernel legacy command line.
- kernel.tp_printk
-    Output trace-event data on printk buffer too.
- 
--kernel.dump_on_oops [= MODE]
-+kernel.ftrace_dump_on_oops [= MODE]
-    Dump ftrace on Oops. If MODE = 1 or omitted, dump trace buffer
-    on all CPUs. If MODE = 2, dump a buffer on a CPU which kicks Oops.
- 
- kernel.traceoff_on_warning
-    Stop tracing if WARN_ON() occurs.
- 
--kernel.fgraph_max_depth = MAX_DEPTH
-+kernel.ftrace_graph_max_depth = MAX_DEPTH
-    Set MAX_DEPTH to maximum depth of fgraph tracer.
- 
--kernel.fgraph_filters = FILTER[, FILTER2...]
-+kernel.ftrace_graph_filter = FILTER[, FILTER2...]
-    Add fgraph tracing function filters.
- 
--kernel.fgraph_notraces = FILTER[, FILTER2...]
-+kernel.ftrace_graph_notrace = FILTER[, FILTER2...]
-    Add fgraph non-tracing function filters.
- 
- 
-diff --git a/tools/bootconfig/scripts/bconf2ftrace.sh b/tools/bootconfig/scripts/bconf2ftrace.sh
-index 850c2073433e1..ba29f7411f62a 100755
---- a/tools/bootconfig/scripts/bconf2ftrace.sh
-+++ b/tools/bootconfig/scripts/bconf2ftrace.sh
-@@ -275,15 +275,26 @@ setup_instance() { # [instance]
+diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
+index 5b00b13f72d4a..2c48a72b2a099 100644
+--- a/arch/x86/platform/efi/efi.c
++++ b/arch/x86/platform/efi/efi.c
+@@ -433,6 +433,32 @@ static int __init efi_systab_init(unsigned long phys)
+ 	return 0;
  }
  
- # ftrace global configs (kernel.*)
--if xbc_has_key "kernel.dump_on_oops"; then
--	dump_mode=`xbc_get_val "kernel.dump_on_oops" 1`
-+# Prefer the kernel parameter names and accept the old script keys as fallbacks.
-+dump_key=kernel.ftrace_dump_on_oops
-+xbc_has_key "$dump_key" || dump_key=kernel.dump_on_oops
-+if xbc_has_key "$dump_key"; then
-+	dump_mode=`xbc_get_val "$dump_key" 1`
- 	[ "$dump_mode" ] && dump_mode=`eval echo $dump_mode` || dump_mode=1
- 	run_cmd "echo \"$dump_mode\" > /proc/sys/kernel/ftrace_dump_on_oops"
- fi
- 
--set_value_of kernel.fgraph_max_depth $TRACEFS/max_graph_depth
--set_array_of kernel.fgraph_filters $TRACEFS/set_graph_function
--set_array_of kernel.fgraph_notraces $TRACEFS/set_graph_notrace
-+graph_depth_key=kernel.ftrace_graph_max_depth
-+xbc_has_key "$graph_depth_key" || graph_depth_key=kernel.fgraph_max_depth
-+set_value_of "$graph_depth_key" $TRACEFS/max_graph_depth
++/*
++ * kexec passes the firmware's config table array on to the next kernel as-is,
++ * but some of the tables it describes must be disregarded when booting via
++ * kexec, which is indicated by the presence of a SETUP_EFI setup_data entry:
++ *
++ * - The INITRD table is installed by the EFI stub to describe the initrd that
++ *   it loaded. Both the table and the initrd are allocated from EFI loader
++ *   data, which is released to the page allocator once the kernel is up and
++ *   running, and so the table is stale by the time kexec boots the next kernel.
++ *
++ * - The Memory Attributes table may reside in EFI boot services data, which is
++ *   released to the page allocator as well. Even if it is still intact, the
++ *   sanity check in efi_memattr_init() may fail spuriously, given that only
++ *   the runtime regions of the EFI memory map are passed on via kexec. Applying
++ *   the permissions it describes is not critical, so just ignore it.
++ */
++bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
++					   unsigned long table)
++{
++	if (!efi_setup)
++		return true;
 +
-+graph_filter_key=kernel.ftrace_graph_filter
-+xbc_has_key "$graph_filter_key" || graph_filter_key=kernel.fgraph_filters
-+set_array_of "$graph_filter_key" $TRACEFS/set_graph_function
++	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
++	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
++}
 +
-+graph_notrace_key=kernel.ftrace_graph_notrace
-+xbc_has_key "$graph_notrace_key" || graph_notrace_key=kernel.fgraph_notraces
-+set_array_of "$graph_notrace_key" $TRACEFS/set_graph_notrace
+ static int __init efi_config_init(const efi_config_table_type_t *arch_tables)
+ {
+ 	void *config_tables;
+diff --git a/arch/x86/platform/efi/quirks.c b/arch/x86/platform/efi/quirks.c
+index 1f234c33c85a7..e6672a2fcbb4c 100644
+--- a/arch/x86/platform/efi/quirks.c
++++ b/arch/x86/platform/efi/quirks.c
+@@ -611,10 +611,6 @@ int __init efi_reuse_config(u64 tables, int nr_tables)
+ 		if (!efi_guidcmp(guid, SMBIOS_TABLE_GUID))
+ 			((efi_config_table_64_t *)p)->table = data->smbios;
  
- # Per-instance/per-event configs
- if ! xbc_has_branch "ftrace" ; then
-diff --git a/tools/bootconfig/scripts/ftrace2bconf.sh b/tools/bootconfig/scripts/ftrace2bconf.sh
-index 1603801cf1264..564a3085525f3 100755
---- a/tools/bootconfig/scripts/ftrace2bconf.sh
-+++ b/tools/bootconfig/scripts/ftrace2bconf.sh
-@@ -46,10 +46,11 @@ emit_kv() { # key =|+= value
+-		/* Do not bother to play with mem attr table across kexec */
+-		if (!efi_guidcmp(guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID))
+-			((efi_config_table_64_t *)p)->table = EFI_INVALID_TABLE_ADDR;
+-
+ 		p += sz;
+ 	}
+ 	early_memunmap(tablep, nr_tables * sz);
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index 0ec9f3dc596d4..1ce4733378890 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -1335,10 +1335,13 @@ struct linux_efi_initrd {
+ #define EFI_SECRET_TABLE_HEADER_GUID	EFI_GUID(0x1e74f542, 0x71dd, 0x4d66,  0x96, 0x3e, 0xef, 0x42, 0x87, 0xff, 0x17, 0x3b)
  
- global_options() {
- 	val=`cat $TRACEFS/max_graph_depth`
--	[ $val != 0 ] && emit_kv kernel.fgraph_max_depth = $val
-+	[ $val != 0 ] && emit_kv kernel.ftrace_graph_max_depth = $val
- 	if grep -qv "^#" $TRACEFS/set_graph_function $TRACEFS/set_graph_notrace ; then
- 		cat 1>&2 << EOF
--# WARN: kernel.fgraph_filters and kernel.fgraph_notrace are not supported, since the wild card expression was expanded and lost from memory.
-+# WARN: Cannot export kernel.ftrace_graph_filter and kernel.ftrace_graph_notrace.
-+# Only the expanded function list is available.
- EOF
- 	fi
- }
+ bool xen_efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table);
++bool x86_efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table);
+ 
+ static __always_inline
+ bool efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table)
+ {
++	if (IS_ENABLED(CONFIG_X86) && !x86_efi_config_table_is_usable(guid, table))
++		return false;
+ 	if (!IS_ENABLED(CONFIG_XEN_EFI))
+ 		return true;
+ 	return xen_efi_config_table_is_usable(guid, table);
 -- 
 2.53.0
 
