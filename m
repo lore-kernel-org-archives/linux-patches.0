@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383227;
-	b=E+R6vwKnyIkQ39lIuqNTGnDSbCjZGq7Kg0kLwbnKyIxtuk3FUbfD8bD6Stx7kM/Cotw+
-	 li4hn8c52EGB8DEVfbHr5EFnF9RHkK8mDBcBbF0cg30b28TC5cUhWhmj0scEMBUQs1h7A
-	 u3h/tP5hL1r5XKwx32tLGSWR4RMUEwcVUef0CA4bp6qfeUPkCvavnX/j3JkV6qsljglL2
-	 +1GIO4cRnfqUg8nIdw7eDOffFta/8Ir3vk9IuVp8VSUmE7TwFADY5KRntVmhQn8aUsL0w
-	 YclKSCD4uT5mnNhqaNTn6O5X7mxZMIbJ/BvwK94VYr/8GkQnfXJUbenVDm5j7IqUDgA==
+	t=1796383229;
+	b=bt/CNOJw9PqjllsMhyvTq/pTs+8NsatY0dxA6KSoOCfLOuFyqlCT8dG81EvZp1IfvI7r
+	 zcBz/DDftwAIBVW+q0p6ceC77CugRttHjwxv6JEcwIQV46h/SIK1LBsm3IdcRlfH/1lix
+	 f5YmweVwQmNiJ4VtTB0JkhiTY/VMzjRpdWCgDrlQ9Z4KCAuLOSRIMMt7OnclWuAJfXYdh
+	 Q4cbLeuN77DmtAKqd/u+cc5/+dWYZnmaVf2q05k3qs2ltQGJhj4qv44Y2sGr7DWX82unk
+	 b7Q6zq39mOn3bGrNCEVLJooKzCr+M45HzjvbckmtTHP9HRWyLxpIvDJCJFdWz/wFhcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DY2RuGJrfbBj1PSAQo/k80S5sh1O3/vv8Sdvk8XK11Y=;
-	b=zMt+z1VBdJ4HX7MdnmFIoqrBcOUTK61R8KDPJzDBa2b7CLEXykUZYcg4WUZh3ZQ2sYY3
-	 dqbMnx5eu/4R7tFAFmPVU66pW2Tw/Huy6oMICbZ0XlTWLMWvZUMc6hy43FLFaYgjIGawa
-	 hFOcXa/SmHRoynzvL7BXeqRhjFw+XZ9Qjod958pL6cQ2oEnSUULxeDN+whOp6Bkv9V5Jm
-	 ELfQYLRI5JMXStU1ax3bY3RzvnCqZW6r+VcbnT2Qz5acf0frf4kte03oBS/pT7CoFmB92
-	 A1UbFG8sYhRgv4qCi6zPN4IdcpAVSW/JkJEL/UUiXWaJP1rXK8ailgSKfBTQb0uAWdg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FlI9OXFGpX45FA3aCsTqWEdsqq3mEUZZKMOy1WFeRxE=;
+	b=DHwcZZV867Ofqt72R7FEqZ4rXjIwTKCZoFxE3gb+ZEE5dFBIl7bHIrDGENHv5n9tsqnt
+	 pENg9A35AQ79/RzN0HW7du/Qz5g37afI+i69uTLEzYw20y3xqXeXyHXj93d5C1FCnXtF5
+	 CvJGxUUry5jKKxBgWO6lXyyRpl0gBYslYnehZ16Xbw+D5xB0f7h+oFhIxwHSqWlqgXN7L
+	 tX4KXaeUNCc4ZVaDQkglzc7h2OEUhosvFVSmeWG6TvKCY7JRvuCNufbYFib8q7X3caSVF
+	 hVUw97R62qm2feOBdWhRf4v2tAXziYMSrVI8xJ9vLMxSS4ExlxhNyvXinIinoFABhxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VrG8+6r+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fmm3OCFO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B42606A32F;
-	Fri,  4 Dec 2026 11:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EAB2606A32D;
+	Fri,  4 Dec 2026 11:20:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VrG8+6r+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75ACF1F000CE;
-	Fri,  4 Dec 2026 11:20:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fmm3OCFO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8D321F000C2;
+	Fri,  4 Dec 2026 11:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383226;
-	bh=DY2RuGJrfbBj1PSAQo/k80S5sh1O3/vv8Sdvk8XK11Y=;
+	s=korg; t=1796383229;
+	bh=FlI9OXFGpX45FA3aCsTqWEdsqq3mEUZZKMOy1WFeRxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VrG8+6r+1EhzGOTByDCQDFvwbiPV9yArswgQt7F9Ex9og7k9w0CBisrUDWINZo5iM
-	 OfWPyN1m6BNOWyWjNUijh7KmloIKOLjDW9vSMVeyTNz5UC1aLAaLdGkMbqHNeHpa4l
-	 WqhmKqXMig+6KyH/2PVI3NSAircfKgmHMAB63K/c=
+	b=Fmm3OCFOkRFRhKG0uSJLDc1NSWslxso72eF+zFkzefvrvNusj1xEHZGp0iClpQTJS
+	 Dg4cYK9eRpZIgsemsEiApsJ4ehhXez+M8yCinfoXgn9mbWVlvsqpOwBxYSpNC9nJLe
+	 LNoJ/Gog24M+tDIbHB+gBa/A4m/XuZeMhC1zCDBM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Viresh Kumar <viresh.kumar@linaro.org>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 095/555] cpufreq: Introduce policy->boost_supported flag
-Date: Fri,  4 Dec 2026 19:02:18 +0900
-Message-ID: <20261204100610.876919402@linuxfoundation.org>
+Subject: [PATCH 6.12 086/555] kprobes: Reduce preempt disable scope in check_kprobe_access_safe()
+Date: Fri,  4 Dec 2026 19:02:09 +0900
+Message-ID: <20261204100610.417996409@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -61,66 +63,131 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Viresh Kumar <viresh.kumar@linaro.org>
+From: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
-[ Upstream commit 1f7d1bab50e6ae517f8b6699e56d709d61ae13e5 ]
+[ Upstream commit 1703abb4dead917ec7e6d9ccb4c13632a6f0994d ]
 
-It is possible to have a scenario where not all cpufreq policies support
-boost frequencies. And letting sysfs (or other parts of the kernel)
-enable boost feature for that policy isn't correct.
+Commit a189d0350f387 ("kprobes: disable preempt for module_text_address() and kernel_text_address()")
+introduced a preempt_disable() region to protect against concurrent
+module unloading. However this region also includes the call to
+jump_label_text_reserved() which takes a long time;
+up to 400us, iterating over approx 6000 jump tables.
 
-Add a new flag, boost_supported, which will be set to true by the
-cpufreq core only if the freq table contains valid boost frequencies.
+The scope protected by preempt_disable() is largen than necessary.
+core_kernel_text() does not need to be protected as it does not interact
+with module code at all.
+Only the scope from __module_text_address() to try_module_get() needs to
+be protected.
+By limiting the critical section to __module_text_address() and
+try_module_get() the function responsible for the latency spike remains
+preemptible.
 
-Some cpufreq drivers though don't have boost frequencies in the
-freq-table, they can set this flag from their ->init() callbacks.
+This works fine even when !CONFIG_MODULES as in that case
+try_module_get() will always return true and that block can be optimized
+away.
 
-Once all the drivers are updated to set the flag correctly, we can check
-it before enabling boost feature for a policy.
+Limit the critical section to __module_text_address() and
+try_module_get(). Use guard(preempt)() for easier error handling.
 
-Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
-Stable-dep-of: 75120f31aed0 ("cpufreq: Fix updates of cached resolved frequency and index")
+While at it also remove a spurious *probed_mod = NULL in an error
+path. On errors the output parameter is never inspected by the caller.
+Some error paths were clearing the parameters, some didn't.
+Align them for clarity.
+
+Link: https://lore.kernel.org/all/20241121-kprobes-preempt-v1-1-fd581ee7fcbb@linutronix.de/
+
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Stable-dep-of: f60f98881b54 ("kprobes: Switch ftrace ops when adding probe with post_handler")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/freq_table.c | 4 ++++
- include/linux/cpufreq.h      | 3 +++
- 2 files changed, 7 insertions(+)
+ kernel/kprobes.c | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
-index 178e17009a16e..9db21ffc11979 100644
---- a/drivers/cpufreq/freq_table.c
-+++ b/drivers/cpufreq/freq_table.c
-@@ -367,6 +367,10 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index cfcfb7be5f519..064f0866c9c90 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -39,6 +39,7 @@
+ #include <linux/static_call.h>
+ #include <linux/perf_event.h>
+ #include <linux/execmem.h>
++#include <linux/cleanup.h>
+ 
+ #include <asm/sections.h>
+ #include <asm/cacheflush.h>
+@@ -1581,16 +1582,25 @@ static int check_kprobe_address_safe(struct kprobe *p,
  	if (ret)
  		return ret;
+ 	jump_label_lock();
+-	preempt_disable();
  
-+	/* Driver's may have set this field already */
-+	if (policy_has_boost_freq(policy))
-+		policy->boost_supported = true;
+ 	/* Ensure the address is in a text area, and find a module if exists. */
+ 	*probed_mod = NULL;
+ 	if (!core_kernel_text((unsigned long) p->addr)) {
++		guard(preempt)();
+ 		*probed_mod = __module_text_address((unsigned long) p->addr);
+ 		if (!(*probed_mod)) {
+ 			ret = -EINVAL;
+ 			goto out;
+ 		}
 +
- 	return set_freq_table_sorted(policy);
- }
++		/*
++		 * We must hold a refcount of the probed module while updating
++		 * its code to prohibit unexpected unloading.
++		 */
++		if (unlikely(!try_module_get(*probed_mod))) {
++			ret = -ENOENT;
++			goto out;
++		}
+ 	}
+ 	/* Ensure it is not in reserved area. */
+ 	if (in_gate_area_no_mm((unsigned long) p->addr) ||
+@@ -1599,21 +1609,13 @@ static int check_kprobe_address_safe(struct kprobe *p,
+ 	    static_call_text_reserved(p->addr, p->addr) ||
+ 	    find_bug((unsigned long)p->addr) ||
+ 	    is_cfi_preamble_symbol((unsigned long)p->addr)) {
++		module_put(*probed_mod);
+ 		ret = -EINVAL;
+ 		goto out;
+ 	}
  
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index 5947659a4b9d4..0f83ae7871d1e 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -147,6 +147,9 @@ struct cpufreq_policy {
- 	/* Per policy boost enabled flag. */
- 	bool			boost_enabled;
+ 	/* Get module refcount and reject __init functions for loaded modules. */
+ 	if (IS_ENABLED(CONFIG_MODULES) && *probed_mod) {
+-		/*
+-		 * We must hold a refcount of the probed module while updating
+-		 * its code to prohibit unexpected unloading.
+-		 */
+-		if (unlikely(!try_module_get(*probed_mod))) {
+-			ret = -ENOENT;
+-			goto out;
+-		}
+-
+ 		/*
+ 		 * If the module freed '.init.text', we couldn't insert
+ 		 * kprobes in there.
+@@ -1621,13 +1623,11 @@ static int check_kprobe_address_safe(struct kprobe *p,
+ 		if (within_module_init((unsigned long)p->addr, *probed_mod) &&
+ 		    !module_is_coming(*probed_mod)) {
+ 			module_put(*probed_mod);
+-			*probed_mod = NULL;
+ 			ret = -ENOENT;
+ 		}
+ 	}
  
-+	/* Per policy boost supported flag. */
-+	bool			boost_supported;
-+
- 	/* The policy has been suspended. */
- 	bool			suspended;
+ out:
+-	preempt_enable();
+ 	jump_label_unlock();
  
+ 	return ret;
 -- 
 2.53.0
 
