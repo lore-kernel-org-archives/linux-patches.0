@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384909;
-	b=2U6CgifBodNtEL8gL5JGsCkVS8Kf7hTQ6N7OliIqcXtWbpX4d69dN+y39o7m5PzAD54c
-	 NPZF024nvgUUHZgDE+CqgqBBAYuNpyl/0jPAGgmaRLBUJIcKWp9vA9UYIyiWd1h5NAD4b
-	 FxuharasmQ6BLt0PKQIVVjkk051am3Bp9HZ9YCz3jsiqZ75hJY/qbdWBQnd3mcXv3I3Fb
-	 Fx1m01JLnRMeCkYSdAKU/l/CT2PfV5yOc4FNWtge6NhFYSbtmA2b6nnsSAbW0utZsvITz
-	 gFIkDk1bbVx1Ppo1GdcZVufLrsp4b+zynpkNvixo6EYTeCcCV7aCieOiErCuffXCkqQ==
+	t=1796384912;
+	b=bbBFq4+xoq/mFzGxj4R4uUCGtmRQdkUZX2zIzTNYDanbjj4naRpWJdiB5IAIHJrMcICF
+	 4AcuEiNn2dcL2/ThXd7sb+3B8J9Kr6lApiVX18qguuyVDRq7mvO5Y7Wh9YEzWjKOEv0Rk
+	 c+6GN/hX1LhHLgJFZ/xp6/fOxo6cyL7M+Bbmi69773SiyFtwBAhz1JnrKz4NTuoa+uNXJ
+	 e5BNqiyCdY2jksZAI7i7e2MZr6ITR1LPZtP5R5300Kahj75hLvx4IMNZUw5BRLwGYaBPn
+	 LiarukDIXdDlVA9SP4gGLvNxWKygNoKMBiOacV42viQzbdmU9pocEW60Rg5VVSYXcuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384912;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YZoNuU2/P1/CUtNBvTKYaLzaJOplpeo9GCFINJ5PSiI=;
-	b=o5/vBe7gFjdelrPKibkNOZ6V4k+kuPALbv0+RsUFJyotN9gsMS29F4rpCe1kj8Qmg2n2
-	 A51mliXKRzL6dMfHaorebQFay7A/iJGqWM/IABu79FxU/LKBUv1ocOke2oBnYzY5+eMJE
-	 ZLgd2yfqGB86dGNxP4J61nUJP/STFzuOvWdBCU+/v7d4s3Y8y5sJnlGllUvk6jtnfvQZs
-	 wTb+QHgswRBI4cTWDXjYdsBRNweRGJGOM+9ovoLlnPXCutqCsvADJ03YM2Ntfljr5cl9t
-	 IBP45KukThwZlkNQp4NQn/WAEIZbjNr76PbwntNOjQYoXMwgsiY8ynDzdehzjfA+LWg==
+	bh=I68rEgNwD0LrOp+aPJ4GhT2jdonaxAaITvyTzusuQE0=;
+	b=cE3PPdMIURwlQl7hdJTxU0UDffKo0uc2VvaWzl3YYPf7iaHGdydff1LiQNwZaSJ05vqV
+	 A8xZVA6qv+TKjpxkRO+BOvJ/OrkCnulesbP5cY4WwiN6876nPgosDTuyje/zEIrNeXCAx
+	 nUAXTlmsnciBPoCG3RT9XX/E6Csu5t4XV2YqpLQHt7Le/TMiAMo5/4eDkJ2G466oz4HJ7
+	 zhlquFQhVmUtqGOpjn7lgW6+tjGDZDAuuXTSx8iXjA/QfQF6fNxaZQPcdMdiU6btrNuSJ
+	 4wAkILKQJ2f7RJXHYU2V1XUjlZpe7rrmQctm7IV00jgrLiafuTeQyvCQFW94q8WnOSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F0r4qxHm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N5cxnrIS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1CA606A32C;
-	Fri,  4 Dec 2026 11:48:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8DE606A322;
+	Fri,  4 Dec 2026 11:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F0r4qxHm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908D21F000CE;
-	Fri,  4 Dec 2026 11:48:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N5cxnrIS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F541F000CE;
+	Fri,  4 Dec 2026 11:48:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384909;
-	bh=YZoNuU2/P1/CUtNBvTKYaLzaJOplpeo9GCFINJ5PSiI=;
+	s=korg; t=1796384911;
+	bh=I68rEgNwD0LrOp+aPJ4GhT2jdonaxAaITvyTzusuQE0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F0r4qxHm28TwyDFDhjHgGFWxG3U0PratZL5QHxuJvzltJuAQ80E+AlR+Nc2UrZEHe
-	 HgepJZqwiBIwC5oUF+bWoGK9nkGcSl273iBxsW2UCmXCuZHhvvZWRjtcYtj1tZGc/Q
-	 DYno9a8SU37cWiiuFLYIUIyiFi6CTWt3VYPQVCSk=
+	b=N5cxnrISk1lTMfZwSrw6enDGVasyvSGbpZG+ULqPcSW21HR3x7qB2Zwk1chc9w3Om
+	 C4d7B0OW/M63JVNTXFcyYirgQs2/Zo2YckSxaNdRXI6o3BKUqzga1g3a+OKmr5NBxF
+	 BHpa4+Sw7TKUanw8SgziXbVn6WZEGL63sP0nTXpo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yibo Tan <lhfff@tju.edu.cn>,
-	Joel Granados <joel.granados@kernel.org>,
+	Huisong Li <lihuisong@huawei.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0344/1167] sysctl: unregister tables before freeing bitmap
-Date: Fri,  4 Dec 2026 18:56:11 +0900
-Message-ID: <20261204100710.949960644@linuxfoundation.org>
+Subject: [PATCH 6.6 0345/1167] ACPI: PCC: Free channel on OpRegion deactivation
+Date: Fri,  4 Dec 2026 18:56:12 +0900
+Message-ID: <20261204100710.976734611@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,54 +69,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yibo Tan <lhfff@tju.edu.cn>
+From: Sudeep Holla <sudeep.holla@kernel.org>
 
-[ Upstream commit 238dfe02fb0a9f72d7fd275d74ce80f13923ef31 ]
+[ Upstream commit fa9c7ee692988edddc1da74bc5257d53dd3c7130 ]
 
-The table registered for bitmap_0001 retains a pointer to
-test_data.bitmap_0001. unregister_sysctl_table() prevents new handlers
-from starting and waits for active handlers to finish.
+ACPICA calls the address space setup callback with
+ACPI_REGION_DEACTIVATE when a PCC OperationRegion is torn down.
 
-test_sysctl_exit() currently frees the bitmap before unregistering the
-table. A concurrent read during module removal can therefore enter
-proc_do_large_bitmap() while the bitmap is freed. KASAN reports a
-slab-use-after-free in _find_next_bit().
+The PCC setup callback currently allocates a fresh pcc_data and requests
+the mailbox channel before looking at the function argument. If ACPICA
+deactivates a region, this can leave the existing region context and
+mailbox channel unreleased, and may also request a channel during
+teardown.
 
-Unregister all tables before freeing the bitmap so the unregister rundown
-provides the required lifetime boundary.
+Handle ACPI_REGION_DEACTIVATE before allocation. Free the PCC mailbox
+channel, release the region context and clear the context pointer.
 
-The unmodified module reproduced the use-after-free in three KASAN runs.
-With this change, three runs each completed 100 load, read and unload race
-rounds without a kernel diagnostic.
-
-Fixes: 2ea622b887e7 ("tools/testing/selftests/sysctl/sysctl.sh: add proc_do_large_bitmap() test case")
-Assisted-by: LLM
-Signed-off-by: Yibo Tan <lhfff@tju.edu.cn>
-Signed-off-by: Joel Granados <joel.granados@kernel.org>
+Fixes: 77e2a04745ff ("ACPI: PCC: Implement OperationRegion handler for the PCC Type 3 subtype")
+Reviewed-by: Huisong Li <lihuisong@huawei.com>
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+Link: https://patch.msgid.link/20260922144302.3847593-4-sudeep.holla@kernel.org
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+[ sashal: Replaced kzalloc_obj(*data) with kzalloc(sizeof(*data), GFP_KERNEL) because the kzalloc_obj() helper doesn't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/test_sysctl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/acpi/acpi_pcc.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/lib/test_sysctl.c b/lib/test_sysctl.c
-index 8036aa91a1cbd..a56e0cdd4c528 100644
---- a/lib/test_sysctl.c
-+++ b/lib/test_sysctl.c
-@@ -241,13 +241,13 @@ module_init(test_sysctl_init);
+diff --git a/drivers/acpi/acpi_pcc.c b/drivers/acpi/acpi_pcc.c
+index 683924a708ba0..04bb232603965 100644
+--- a/drivers/acpi/acpi_pcc.c
++++ b/drivers/acpi/acpi_pcc.c
+@@ -55,6 +55,19 @@ acpi_pcc_address_space_setup(acpi_handle region_handle, u32 function,
+ 	struct pcc_mbox_chan *pcc_chan;
+ 	acpi_status ret;
  
- static void __exit test_sysctl_exit(void)
- {
--	kfree(test_data.bitmap_0001);
- 	if (sysctl_test_headers.test_h_setup_node)
- 		unregister_sysctl_table(sysctl_test_headers.test_h_setup_node);
- 	if (sysctl_test_headers.test_h_mnt)
- 		unregister_sysctl_table(sysctl_test_headers.test_h_mnt);
- 	if (sysctl_test_headers.test_h_mnterror)
- 		unregister_sysctl_table(sysctl_test_headers.test_h_mnterror);
-+	kfree(test_data.bitmap_0001);
- }
- 
- module_exit(test_sysctl_exit);
++	if (function == ACPI_REGION_DEACTIVATE) {
++		data = *region_context;
++		if (data) {
++			pcc_mbox_free_channel(data->pcc_chan);
++			kfree(data);
++			*region_context = NULL;
++		}
++		return AE_OK;
++	}
++
++	if (function != ACPI_REGION_ACTIVATE)
++		return AE_BAD_PARAMETER;
++
+ 	data = kzalloc(sizeof(*data), GFP_KERNEL);
+ 	if (!data)
+ 		return AE_NO_MEMORY;
 -- 
 2.53.0
 
