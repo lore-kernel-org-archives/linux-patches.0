@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388484;
-	b=czN089/lEo9Tm1QVvpYOKaljSI8S83nHtfHrFNnJaRsWDKqqVlbANu4PZViSp7b0cTx8
-	 znjmlVL2TV1FT/SYnWG+fM1M6sTIWtRaARlnAd/cDdB9ok1/a3pnVP0PEjKIE7M2Y/vHC
-	 8nwt/CpmIPhUikFcQFo23k3dDhjvTYo1UnDkjUFa9YPm+iBBL3NzY7JTZSIqTu7DzAMDV
-	 qdzYRpczg6pOSgcvPDiddAxXE85lMQ7HPcD4kqO22JEGaEB6hD6ZQKqbU9f9tM01A596+
-	 8eTfinxO0JJoTcCyQmSJT8J+8RhD/xRllvimGM3zQfowEkKbxlI+ljGsl4D+v7oCy0w==
+	t=1796388486;
+	b=el/bQ6U0fP4Kz88PoqFpCiLi9ExL7HfVEvXg7poy+Bi2VXaOjWB1gh57Ir7HaZaVyDDg
+	 xUhWjY7lGxGbYs84tzoIwLmn5TKh+4oFPiGA1JXAGtcV4mCgbqMXKYTyuuFxHPJG8Jh5t
+	 YeM1DqJBFPfyBh7JqnMYX30MRYu5Hq00kwzYHB7HWXqJ6/1UGt0X5EF9W4Dwr2Ws92G1j
+	 6rWUZWHQO+X2Ma/NC19hhHujqV/Z3p2A2HGxBGGW+mmB3rbkUnTCRMFqMGnsPPcAnKTCz
+	 ZFEFTQEIVXVkNmOy5vlASQa3mWt7ysXAdp1Sgli6WfxjiNuxTwkTxUxZbufQcVYiMSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388486;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gmj7ay7VeaGMBuLE4vskx33eS4s2hbcRPdTSEI3fvI0=;
-	b=YE8ON5lohJ5Wm171Fc+iW7qQ0NTFMaOZ3st+nt2GLCfd/Fr5jmAcTvUi5TZ/VEZnYqP7
-	 cu37P1YoiETwIBCO9kJ9M4jwiBH9VAt6XIo9R2j8O7JnDeLcTuhZuCFC76rWTq5PKFhES
-	 mGcr1PqhqfnDoxONw4j8Idm0f2lIP1+yLdPpIDMli75jmJdPIOEK0YmbknOWkuVborAnY
-	 +I2a7tpcG6eezP5J8piCAIqffk5H8Hp8KqN3d6O0dlm7xxPY2kR2ESHMCIoyUfBCRwH6W
-	 39ESLveZCBY6b55aQCxUFIGKt1x7JWYQqW+O/oRedj8R5tur01ksvNKiXYQEAqLj7+A==
+	bh=81lH4o9pY/Vklgjl4q/DHHlYvX22UnuMS/n9aNJdTc4=;
+	b=4i8YEke4P6O0BttUAuhvu8J6TfdWLBNDe0XfrwSvZCjN7IAvn4ugnx7tbCw//LdYWyU2
+	 gOm3+KivjtPubZgn/PogWMh7RgXhglhIh5nEoIqPJmm26Iyj0D4SbxLznZ3u/OHKXpjgP
+	 +09AGwdf/i2obKp2889b9dznbZZe06DxzulbDQxTJWjPQ5NdlRqGSV+fj4bTD/xlkU/Qs
+	 P37KOD2pXIVXIu6M7X7S37B75xRs2j2V49OWXmg9JzMrTDJj40D2N/4yo1NrIrNczwtjJ
+	 Ipq6egFpn9FqXXBH/oaWUTgtPTQJiDmfhH53o3Ys24/XdXHPF+YyuAnfiWvTuhGj3tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ABPYmVGH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SsDP8NRb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D348606A322;
-	Fri,  4 Dec 2026 12:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A589C606A33A;
+	Fri,  4 Dec 2026 12:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ABPYmVGH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A962B1F000C2;
-	Fri,  4 Dec 2026 12:48:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SsDP8NRb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E61301F000CE;
+	Fri,  4 Dec 2026 12:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388484;
-	bh=Gmj7ay7VeaGMBuLE4vskx33eS4s2hbcRPdTSEI3fvI0=;
+	s=korg; t=1796388486;
+	bh=81lH4o9pY/Vklgjl4q/DHHlYvX22UnuMS/n9aNJdTc4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ABPYmVGH90kU0zRl7HZeGiq2AnmmayeH6BPTF3w6hWO9DPt5EIxnj3XVvIsk0JCQN
-	 iOYFvw+lrpZ1ktnkKaFyJYanj/mbs5cTXucSjm8xG92WmE1TkivQ0z9yHPGO86evwZ
-	 8SUQS6sCx3NPdRELTrOwFqw80t1KeVgzY8w3dOOo=
+	b=SsDP8NRb5cfPBedOCVdr2cPLKJtcL+Al5L+OBZslUZp6OqZDWYoo8E1VfIOTGOZDV
+	 RXTu8lEy9eTmNUx1R4A+6ZtnNzS3VxNm9SLORTajTGt+oKP/tLef13oGlq9LA3QdPH
+	 j6DQv1HKk3d/g5TFzFcgNfbXopIyoZRceWIyD9Cc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vidhu Sarwal <vidhu.linux@gmail.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.1 0634/1059] iio: humidity: am2315: fix negative temperature decoding
-Date: Fri,  4 Dec 2026 19:02:45 +0900
-Message-ID: <20261204100700.507948041@linuxfoundation.org>
+Subject: [PATCH 6.1 0635/1059] iio: imu: inv_mpu6050: fix magnetometer scale of Y and Z axes
+Date: Fri,  4 Dec 2026 19:02:46 +0900
+Message-ID: <20261204100700.531757984@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,55 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vidhu Sarwal <vidhu.linux@gmail.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-commit 0a570feeca37d85fbfd6b4f6e3d9f33e1461c634 upstream.
+commit e5f7a6684a23d9b20184a81b4ebded3b3504ccdc upstream.
 
-The AM2315/AM2320 report temperature as a sign-magnitude value,
-with bit 15 as the sign and bits 14-0 as the magnitude.
-am2315_read_data() stores the raw value directly in an s16, causing
-negative temperatures to be interpreted as two's complement. Both the
-read_raw and the triggered buffer paths are affected.
+inv_mpu_magn_get_scale() returns st->magn_raw_to_gauss[chan->address],
+where magn_raw_to_gauss[] holds one coefficient per axis, computed in
+inv_magn_init() from the per-axis factory sensitivity adjustment values
+(ASAX, ASAY, ASAZ) of the AK8975/AK8963 magnetometer.
 
-Decode the sign bit before storing the temperature value. Positive
-readings are unaffected.
+However INV_MPU9X50_MAGN_CHAN() never sets .address, so it is 0 for all
+three magnetometer channels. As a result the Y and Z channels report the
+scale computed from the X axis adjustment value, and userspace scales
+the Y and Z readings with the wrong per-axis calibration.
 
-Fixes: 366a3270c1c5 ("iio: humidity: Add support for AM2315")
-Signed-off-by: Vidhu Sarwal <vidhu.linux@gmail.com>
+Set .address to the axis index (0 for X, 1 for Y, 2 for Z) in the
+channel macro, matching the order used to fill magn_raw_to_gauss[].
+
+Fixes: b1392de06184 ("iio: imu: inv_mpu6050: add MPU925x magnetometer support")
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Acked-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/humidity/am2315.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/iio/imu/inv_mpu6050/inv_mpu_core.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/iio/humidity/am2315.c
-+++ b/drivers/iio/humidity/am2315.c
-@@ -113,6 +113,7 @@ static int am2315_read_data(struct am231
- 	 */
- 	u8 rx_buf[8];
- 	u16 crc;
-+	u16 temp_raw;
- 
- 	/* First wake up the device. */
- 	am2315_ping(data->client);
-@@ -144,8 +145,15 @@ static int am2315_read_data(struct am231
- 
- 	sensor_data->hum_data = (rx_buf[AM2315_HUM_OFFSET] << 8) |
- 				 rx_buf[AM2315_HUM_OFFSET + 1];
--	sensor_data->temp_data = (rx_buf[AM2315_TEMP_OFFSET] << 8) |
--				  rx_buf[AM2315_TEMP_OFFSET + 1];
-+
-+	/*
-+	 * Temperature is sign-magnitude, not two's complement:
-+	 * bit 15 is the sign, bits 14-0 are the magnitude (x0.1 degC).
-+	 */
-+	temp_raw = (rx_buf[AM2315_TEMP_OFFSET] << 8) |
-+		   rx_buf[AM2315_TEMP_OFFSET + 1];
-+	sensor_data->temp_data = (temp_raw & 0x8000) ?
-+				  -(temp_raw & 0x7fff) : temp_raw;
- 
- 	return ret;
- 
+--- a/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
++++ b/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
+@@ -1162,6 +1162,8 @@ static const unsigned long inv_mpu_scan_
+ 		.type = IIO_MAGN,					\
+ 		.modified = 1,						\
+ 		.channel2 = _chan2,					\
++		/* index of the axis in magn_raw_to_gauss[] */		\
++		.address = (_chan2) - IIO_MOD_X,			\
+ 		.info_mask_separate = BIT(IIO_CHAN_INFO_SCALE) |	\
+ 				      BIT(IIO_CHAN_INFO_RAW),		\
+ 		.scan_index = _index,					\
 
 
