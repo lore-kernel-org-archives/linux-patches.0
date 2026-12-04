@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385354;
-	b=WR4ryiEpy937pQ0b5MJ3McjV+dkOZTPz5BBMw7xOTulu9kMMRgxgxuDsKDgEeIQmKCeZ
-	 BUMV64SNVOMgWnWVKXlZBzOxUKxkGo0+9VE3x2FFKo1XtDSMDgN01tRGKDaTq2X+QX3zi
-	 yezMKZkIDzXTdAQn9m+gyakFR+djK2NO/97E9IHaZuRE9//jCJnND4XhWCCJZ2uxfgNS5
-	 av/jtFLmrX+531VeWWSiY5ZLOcSKTNsExJXOsK+Xfl0maWyM8kAOe/tgyqY/jsap/1jIC
-	 DT9+8VFIZHCcxwxaDSboS5v5SBqgLl4aprVcBsPIw0ToA6gXOK6jK+zipbCbYrXZmzg==
+	t=1796385356;
+	b=kCLhSH9J8G4snbnqKG8+v00Bfr45SzJREr6Ek7yb48cPMD2Tzje9Bh4tUk78vYQc3B8T
+	 e1ALwnAUtBAqUaQyJKV3YOowhvMyFaR1oLW7dUZtoLMoELeYdKvt1s1mU46+BpQNQH6q0
+	 EcJE8gthNHN6wAwE2yRxwlRz/dCKtOCkWoeOoiNeEJ1NcEts3736EMMJZcLao2R5LAlci
+	 IErYkGEo8S4zywiCT1nWLfW1BebUpnMdGKcxDY/QGHZcAuA8FXn7LyqtVNBhotqd4XgJ/
+	 xMTlLdCv3c1R7WnmYBVQ0BHAhjYnR+M1bsiUlKaVq235ZiylghZOl4qPxV7vZUyFX6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0i/keNCu1pqKjYJk4cbkHwogduUxdSVOZBy0AVjqxcU=;
-	b=pIp995V/9n3on8sPOa+ARmNTTn7egOghH22xWFleK3op7myXN8HOQpffAo/P9ekplYUr
-	 rSAjWr7+IsDB2zb90FkxLTgoRgAtEwR6JhZV6yjlO5dTrkpFGDCqaJhsOJM4w7Z/bki4Q
-	 aEY7sbvxuugtO7v392P6NDB6ELrvT+MgeRdH4NKWseEnY4qKOQ8XIzBH8nd8jhNx9lcDC
-	 pgiJ5EH/1JbYGdxeTu5LgxL8ZY4tDhtL2UDQ47E0LJCsMEktlWrd1ORMgQheXtkDGAt+/
-	 bTAG/rzNJh9jA3PvLxFspGrg0Gz3HlGCajWCV3OKe+9SNF+dI7R3ZKl20KmVPnukuvA==
+	bh=YJJswvknGZSWfW78S/h30jhvl+b02L7C7pnDdzzM+cA=;
+	b=3AgAZErkzpG2sue3k0diM9SAuvx+x85ueo7v91YjjPa/VyebDAoAwq0nEJi5YDu7Bmml
+	 TzQt0DPhnODVr7gQkJ/jJ52tpf1jhh5H69uFlHSPZTyWic/d0MBioHx354R8PaIEPFmxj
+	 r630YHiI33f4Oz2CKXRAbknLWZezyfy+EHW+orBsS2tDw1OPQ+l1v+OSiF2faDwy5v8jK
+	 Out83yPcjF+8KoFmZi/84ldPEMB/XHnjLVEBRAwgP7VYbSJ+DTLvTiRmQuOKSXk+fb/TE
+	 37sp/lC530ZNhhx21yY8D4OZNszRwhC6sgPjfq7RrwieOod14SqJOVBDEOcoPtf63Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgipyZb2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eXPeB1xq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD30B606A322;
-	Fri,  4 Dec 2026 11:55:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A820A606A322;
+	Fri,  4 Dec 2026 11:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgipyZb2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC71C1F000C2;
-	Fri,  4 Dec 2026 11:55:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eXPeB1xq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23AB61F000CE;
+	Fri,  4 Dec 2026 11:55:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385354;
-	bh=0i/keNCu1pqKjYJk4cbkHwogduUxdSVOZBy0AVjqxcU=;
+	s=korg; t=1796385356;
+	bh=YJJswvknGZSWfW78S/h30jhvl+b02L7C7pnDdzzM+cA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dgipyZb2xHAA3mDYOxCS488zkxTIPcAodO5YNHCikHFZNGnyR0XHL4+yhy1grj805
-	 PlOIWwcooV9iyBQ9p+VzWzveevsyMhRCjjNIrk2+msJ2gTsUpCEhKtKwRkgT4oLOgP
-	 sadU5vOEV3XfUBl0gz37/iO7kbgf/aOllKfavgvw=
+	b=eXPeB1xqW/q1SflSyNSaLFlPQDOeVf9u4MVIMIQYBdRK/S1DzzUN5pN6gnDoMxqDM
+	 PpX4lr2Wtk4EK0SqJrUFzyfRllLP8xh/8gknKZcz4lFlgLjt/t0uw4bomA9pLJXvwE
+	 4EosOJi4qI4oY8MFXIvGLsdjKPy2EEyc5MxaSBnk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chengfeng Ye <nicoyip.dev@gmail.com>,
 	Julian Anastasov <ja@ssi.bg>,
 	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.6 0522/1167] ipvs: Defer application parent freeing until after RCU readers
-Date: Fri,  4 Dec 2026 18:59:09 +0900
-Message-ID: <20261204100715.656120395@linuxfoundation.org>
+Subject: [PATCH 6.6 0523/1167] ipvs: fix protocol data lifetime during namespace teardown
+Date: Fri,  4 Dec 2026 18:59:10 +0900
+Message-ID: <20261204100715.682114239@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,74 +70,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Chengfeng Ye <nicoyip.dev@gmail.com>
 
-commit 1e0808008e44d736e57a897a51d14fa995099010 upstream.
+commit 832aa3e89e806bb2667fe4e656b705f4088b3c9d upstream.
 
-unregister_ip_vs_app() removes each incarnation from its protocol list and
-uses call_rcu() to defer freeing it, but frees the parent application
-immediately. An RCU reader that already found an incarnation can still
-access the parent through inc->app in ip_vs_app_inc_get().
+IPVS frees its per-net protocol data before control cleanup cancels
+defense work and unregisters the sysctl table. A defense worker can load
+a protocol data pointer, then namespace cleanup can unlink and free that
+object before the worker dereferences pd->pp or pd->next. The worker's
+securetcp_lock does not serialize with protocol cleanup. A concurrent
+defense-mode sysctl write can reach the same timeout update path.
 
-During FTP helper module unload, the following interleaving is possible:
-
-  CPU 0 (RCU reader)                 CPU 1 (module unload)
-  tcp_app_conn_bind()
-    find inc in protocol list
-                                     unregister_ip_vs_app()
-                                       ip_vs_app_inc_release(inc)
-                                         list_del_rcu(&inc->p_list)
-                                         call_rcu(&inc->rcu_head, ...)
-                                       kfree(a)
-    ip_vs_app_inc_get(inc)
-      try_module_get(inc->app->module)
-
-The helper module is already going away, so try_module_get() would fail,
-but evaluating its argument first reads the freed parent. The subsequent
-rcu_barrier() in pernet unregistration cannot protect this earlier free.
 KASAN reported:
 
-  BUG: KASAN: slab-use-after-free in ip_vs_app_inc_get+0x7c/0x90
+  BUG: KASAN: slab-use-after-free in ip_vs_protocol_timeout_change
+  Workqueue: events_long defense_work_handler
   Call Trace:
-   ip_vs_app_inc_get+0x7c/0x90
-   tcp_app_conn_bind+0x1bc/0x290
-   ip_vs_conn_new+0x1915/0x20d0
-   ip_vs_schedule+0x697/0xea0
-   tcp_conn_schedule+0x489/0x820
-   ip_vs_in_hook+0x7bf/0x1f40
-  Allocated by task 88:
-   kmemdup_noprof+0x20/0x50
-   register_ip_vs_app+0x12d/0x2c0
-   __ip_vs_ftp_init+0x56/0x160 [ip_vs_ftp]
-  Freed by task 104:
-   kfree+0x131/0x3c0
-   unregister_ip_vs_app+0x2f4/0x5b0
-   unregister_pernet_operations+0x232/0x490
-   unregister_pernet_subsys+0x1c/0x30
-   __do_sys_delete_module+0x346/0x510
+   ip_vs_protocol_timeout_change+0x1b4/0x1e0
+   update_defense_level+0x63e/0xd80
+   defense_work_handler+0x1e/0xc0
+  Allocated by task 125:
+   ip_vs_protocol_net_init+0xda/0x2f0
+   __ip_vs_init+0x16b/0x240
+   setup_net+0xfc/0x310
+  Freed by task 12:
+   ip_vs_protocol_net_cleanup+0x1d6/0x2e0
+   __ip_vs_cleanup_batch+0x7d/0x100
+   cleanup_net+0x38c/0x770
 
-Use kfree_rcu() with the existing rcu_head to keep the parent alive until
-these readers finish. Successful helper references already prevent normal
-module unload, and incarnation RCU callbacks do not access the parent.
+Run control cleanup before protocol cleanup so that defense work and
+active sysctl handlers have finished before their protocol data is freed.
+Initialize protocols before exposing the control interface, and unwind
+in reverse order, to enforce the same lifetime on initialization failure.
+Protocol initialization and exit do not depend on control state.
 
-Fixes: 363c97d7435e ("ipvs: convert app locks")
+Fixes: 9330419d9aa4 ("IPVS: netns, use ip_vs_proto_data as param.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chengfeng Ye <nicoyip.dev@gmail.com>
 Acked-by: Julian Anastasov <ja@ssi.bg>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/ipvs/ip_vs_app.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/netfilter/ipvs/ip_vs_core.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
---- a/net/netfilter/ipvs/ip_vs_app.c
-+++ b/net/netfilter/ipvs/ip_vs_app.c
-@@ -243,7 +243,7 @@ void unregister_ip_vs_app(struct netns_i
- 		}
+--- a/net/netfilter/ipvs/ip_vs_core.c
++++ b/net/netfilter/ipvs/ip_vs_core.c
+@@ -2315,12 +2315,12 @@ static int __net_init __ip_vs_init(struc
+ 	if (ip_vs_estimator_net_init(ipvs) < 0)
+ 		goto estimator_fail;
  
- 		list_del(&a->a_list);
--		kfree(a);
-+		kfree_rcu(a, rcu_head);
+-	if (ip_vs_control_net_init(ipvs) < 0)
+-		goto control_fail;
+-
+ 	if (ip_vs_protocol_net_init(ipvs) < 0)
+ 		goto protocol_fail;
  
- 		/* decrease the module use count */
- 		ip_vs_use_count_dec();
++	if (ip_vs_control_net_init(ipvs) < 0)
++		goto control_fail;
++
+ 	if (ip_vs_app_net_init(ipvs) < 0)
+ 		goto app_fail;
+ 
+@@ -2340,10 +2340,10 @@ sync_fail:
+ conn_fail:
+ 	ip_vs_app_net_cleanup(ipvs);
+ app_fail:
+-	ip_vs_protocol_net_cleanup(ipvs);
+-protocol_fail:
+ 	ip_vs_control_net_cleanup(ipvs);
+ control_fail:
++	ip_vs_protocol_net_cleanup(ipvs);
++protocol_fail:
+ 	ip_vs_estimator_net_cleanup(ipvs);
+ estimator_fail:
+ 	net->ipvs = NULL;
+@@ -2360,8 +2360,8 @@ static void __net_exit __ip_vs_cleanup_b
+ 		ipvs = net_ipvs(net);
+ 		ip_vs_conn_net_cleanup(ipvs);
+ 		ip_vs_app_net_cleanup(ipvs);
+-		ip_vs_protocol_net_cleanup(ipvs);
+ 		ip_vs_control_net_cleanup(ipvs);
++		ip_vs_protocol_net_cleanup(ipvs);
+ 		ip_vs_estimator_net_cleanup(ipvs);
+ 		IP_VS_DBG(2, "ipvs netns %d released\n", ipvs->gen);
+ 		net->ipvs = NULL;
 
 
