@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379289;
-	b=aKx5jZi6ZIDzG9IG785xj+EOwWSPkaqq3LOl/ld2tdESV55kf1fY7YM3akqVZgZyX9oH
-	 2gvmC2R7iNW3ZYJGLerlnOafOTWMPOMNaKidjBuEusBl1fswU13KJs5Gx0A574pdoNZXs
-	 wMnuWCxkNGDj6lwjhdAHrAINU+KBmoqhjEPeQkHfV6fg859RnjU/u0zNoeBk9IktDZZrt
-	 PMbssoobWptDpgTLmpUFII/SX7YxkDAHmpleAsepSPJyeTgGi1BS9oKhCQFjO9rxVq3HD
-	 FycVn2f8zV6gb/r2w4ob3Nr1dinL4j8cJ2GadA4GxDmecrSI7i7+zxBsjVTnCPb405w==
+	t=1796379291;
+	b=fkzE+0xBqM583bG/KYTLRssZRBUKhFWPoZdgyeWvoAD/ZQWQ3s9ODQoILNagvSKw5l0t
+	 OxdtsLO56+c4ubxlc6kkkerlViwTLhklW+KGRet0+tlnj0eCe18DDTnqNljeXjK81PgeG
+	 UWt+xSyXeddIb5LQQHSoKGeLjCQ8zQ2HHLAOs8mIGjUHjvrMY5pL13sJisF9zF+8nmdeK
+	 7Xk5e5MKXR67ggC5kOS0TOfGjZuO26tzywuSMvV0UWLn1xRGBc+10y/lgunDyLsQpKQwv
+	 NAT1SRU4/aZfSfaqF/boYIqfvpLgeGHSD+8wMowCObLiwZQpNIoy858iB/o+tIgPBSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379291;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NwN6/BWY9qmJzDAGib8UanjcVpLY2wWOkn10bZBfSUI=;
-	b=jOwKseSXqlTwjMAD0BFeY5HeslghXzc8IlnlofuBzrD6ayQkRKZeLEDdkjI23wwuUs/W
-	 QjCxl5TSVXCKoKC2tSQx34FownAacl7HlBTpdj0iuYOBg5+OhH0FWndbWH2iJeIu2KFyu
-	 cdV/JTkg6ZV0TeNpvqOxt+3Fyx242QCTE2Rye4lsryPkSRb85+fXXTj4HXznV+pRdtv3N
-	 AhJ7VTfP5F3YvlkZy2Ph75mGNZU064xAaIt9mXrV0/mV+3hNFauaj32iLuqzLxhiX0HHV
-	 UgxjLOBK2XcBWr7eeDIeWOmxDCHSdpAW9QLpvir+QIzbIMSbY+UXIbV43SV330w8r0g==
+	bh=0P/ZT8TJTNsgQbCt4zQEswDXSSEdJnJbQl3S0SfkQig=;
+	b=gsiaOW5PSi/N6fKFucG8E7oD04jQc4xQu2kVZNyuePPTSHZCOKnE9YdMH4dOT1Q8ooH1
+	 ZVo1IKwfcPxWygwC0iRasOSZyit6kLwBeFFHKGuntYD+HfdveXPeo7kcriS4rP7PzOz+M
+	 /FJZCRa/4aDhwdX0A2ORuNhGdVua2nZ0bLH+E87VWl18hXUysh7y4rbuY+TyhYpcYSYEJ
+	 3pl8b8wrhl2zfRYTmkNV3LheMY/H4D8F22Dx2YadLRxMSiCjsdUcbBAf1sfYeT/aXy0/N
+	 FiegQ/AUqx82AVeOttmCXAyEeVvjwCJODfkyr6WQ9lfupRUJJ1zC6Kbmw+V6bBqqb3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWlcmbKF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FkZ3y3iF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECCBF606A322;
-	Fri,  4 Dec 2026 10:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3629C606A322;
+	Fri,  4 Dec 2026 10:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWlcmbKF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302191F00897;
-	Fri,  4 Dec 2026 10:14:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FkZ3y3iF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 668371F000CE;
+	Fri,  4 Dec 2026 10:14:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379288;
-	bh=NwN6/BWY9qmJzDAGib8UanjcVpLY2wWOkn10bZBfSUI=;
+	s=korg; t=1796379290;
+	bh=0P/ZT8TJTNsgQbCt4zQEswDXSSEdJnJbQl3S0SfkQig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sWlcmbKFi3XtwT7Z606VtziTAvJ2alcFxCwckzFu43drMnsQpquXcx7LJJ+f6Y3T/
-	 5bJXwNPtu2qPXgMubUB4wSCp7Kkw/vEA39VgJB6NaNtFZG6Saoyl7Wa8agmfwcy69P
-	 4qa9j/1rw6Q0Wf/G/dnJ+6msITP6Q0UNbqcz+hrE=
+	b=FkZ3y3iFwmFa+B0PDus0K+Cl4oIwCvGrzq2Oei4o4T9zNoyfAKWzY7gu4Y9yF0rFc
+	 dditg20y9nlOI3f9L8rFWINtKU+BQFKKZnUpbMvwyw86HaMFoPj5RMbSum0ZgGQw66
+	 5HWIxnY1QqTsm4swPA4A8QPHyu3iSXSQ6VhYtuuc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>,
 	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 020/742] NFSv4/flexfiles: report the intended opnum when DS connection setup fails
-Date: Fri,  4 Dec 2026 18:58:04 +0900
-Message-ID: <20261204100635.599591851@linuxfoundation.org>
+Subject: [PATCH 7.3 021/742] pNFS: allow layout drivers to cancel I/O to a single device
+Date: Fri,  4 Dec 2026 18:58:05 +0900
+Message-ID: <20261204100635.624325816@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,23 +71,25 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 
-[ Upstream commit 3a612faba5c40a59257db50e3a2da30c02a8c969 ]
+[ Upstream commit 94dc092b208ad324981caa85fcf8416b905ca593 ]
 
-When nfs4_ff_layout_prepare_ds() cannot establish a connection to a
-data server, it records a device error with opnum OP_ILLEGAL, since no
-operation ever made it to the wire.  But servers can use the ff_ioerr4
-opnum to distinguish failed read-class operations from write-class
-operations when deciding how to recover the affected mirror -- a mirror
-that may have missed writes needs to be brought back in sync, while one
-that merely failed to serve a read does not.  OP_ILLEGAL gives the
-server nothing to act on.
+The ->cancel_io() layout operation cancels all in-flight I/O for a
+layout segment that is being returned.  When the return is triggered
+by the failure of a single mirror instance, cancelling I/O to the
+healthy mirrors is both unnecessary and harmful: requests that were
+already transmitted cannot be un-sent, and will complete on the data
+servers after the layout has been returned.
 
-Every caller of nfs4_ff_layout_prepare_ds() knows which operation it
-was preparing to send, and the existing fail_return argument already
-divides the callers along the same boundary (false for READ, true for
-WRITE and COMMIT).  Replace the boolean with the intended opnum, derive
-the layout return decision from it, and report it in the tracked device
-error instead of OP_ILLEGAL.
+Give ->cancel_io() a device ID argument identifying the failed device,
+and thread it through pnfs_error_mark_layout_for_return() and
+pnfs_mark_matching_lsegs_return().  The flexfiles implementation
+compares it against the raw device ID from the layout, so that it can
+identify the failed mirror instance even when its device ID node was
+never instantiated.
+
+A NULL device ID preserves the existing cancel-everything behavior,
+and all callers pass NULL for now, so this patch makes no change in
+behavior.
 
 Assisted-by: Claude:claude-fable-5
 Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
@@ -96,123 +98,338 @@ Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Stable-dep-of: 9e28836b480c ("pNFS: avoid repeatedly cancelling I/O for the same lseg")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/flexfilelayout/flexfilelayout.c    | 13 ++++++++-----
- fs/nfs/flexfilelayout/flexfilelayout.h    |  2 +-
- fs/nfs/flexfilelayout/flexfilelayoutdev.c | 14 ++++++++------
- 3 files changed, 17 insertions(+), 12 deletions(-)
+ fs/nfs/blocklayout/blocklayout.c          |  6 +++--
+ fs/nfs/callback_proc.c                    |  2 +-
+ fs/nfs/filelayout/filelayout.c            |  4 +--
+ fs/nfs/flexfilelayout/flexfilelayout.c    | 16 +++++++-----
+ fs/nfs/flexfilelayout/flexfilelayoutdev.c |  2 +-
+ fs/nfs/pnfs.c                             | 32 ++++++++++++++---------
+ fs/nfs/pnfs.h                             | 14 ++++++----
+ 7 files changed, 46 insertions(+), 30 deletions(-)
 
+diff --git a/fs/nfs/blocklayout/blocklayout.c b/fs/nfs/blocklayout/blocklayout.c
+index d54a141a89b3b..d86702e604f95 100644
+--- a/fs/nfs/blocklayout/blocklayout.c
++++ b/fs/nfs/blocklayout/blocklayout.c
+@@ -859,7 +859,8 @@ bl_pg_init_read(struct nfs_pageio_descriptor *pgio, struct nfs_page *req)
+ 
+ 	if (pgio->pg_lseg &&
+ 		test_bit(NFS_LSEG_UNAVAILABLE, &pgio->pg_lseg->pls_flags)) {
+-		pnfs_error_mark_layout_for_return(pgio->pg_inode, pgio->pg_lseg);
++		pnfs_error_mark_layout_for_return(pgio->pg_inode, pgio->pg_lseg,
++						  NULL);
+ 		pnfs_set_lo_fail(pgio->pg_lseg);
+ 		nfs_pageio_reset_read_mds(pgio);
+ 	}
+@@ -921,7 +922,8 @@ bl_pg_init_write(struct nfs_pageio_descriptor *pgio, struct nfs_page *req)
+ 	if (pgio->pg_lseg &&
+ 		test_bit(NFS_LSEG_UNAVAILABLE, &pgio->pg_lseg->pls_flags)) {
+ 
+-		pnfs_error_mark_layout_for_return(pgio->pg_inode, pgio->pg_lseg);
++		pnfs_error_mark_layout_for_return(pgio->pg_inode, pgio->pg_lseg,
++						  NULL);
+ 		pnfs_set_lo_fail(pgio->pg_lseg);
+ 		nfs_pageio_reset_write_mds(pgio);
+ 	}
+diff --git a/fs/nfs/callback_proc.c b/fs/nfs/callback_proc.c
+index 3fb10c8e42718..ddc8736100e11 100644
+--- a/fs/nfs/callback_proc.c
++++ b/fs/nfs/callback_proc.c
+@@ -292,7 +292,7 @@ static u32 initiate_file_draining(struct nfs_client *clp,
+ 	switch (pnfs_mark_matching_lsegs_return(lo, &free_me_list,
+ 				&args->cbl_range,
+ 				be32_to_cpu(args->cbl_stateid.seqid),
+-				args->cbl_layoutchanged)) {
++				args->cbl_layoutchanged, NULL)) {
+ 	case 0:
+ 	case -EBUSY:
+ 		/* There are layout segments that need to be returned */
+diff --git a/fs/nfs/filelayout/filelayout.c b/fs/nfs/filelayout/filelayout.c
+index 727fe1270aab5..53808e42546a0 100644
+--- a/fs/nfs/filelayout/filelayout.c
++++ b/fs/nfs/filelayout/filelayout.c
+@@ -187,7 +187,7 @@ static int filelayout_async_handle_error(struct rpc_task *task,
+ 		dprintk("%s DS connection error %d\n", __func__,
+ 			task->tk_status);
+ 		nfs4_mark_deviceid_unavailable(devid);
+-		pnfs_error_mark_layout_for_return(inode, lseg);
++		pnfs_error_mark_layout_for_return(inode, lseg, NULL);
+ 		pnfs_set_lo_fail(lseg);
+ 		rpc_wake_up(&tbl->slot_tbl_waitq);
+ 		fallthrough;
+@@ -857,7 +857,7 @@ fl_pnfs_update_layout(struct inode *ino,
+ 
+ 	status = filelayout_check_deviceid(lo, fl, gfp_flags);
+ 	if (status) {
+-		pnfs_error_mark_layout_for_return(ino, lseg);
++		pnfs_error_mark_layout_for_return(ino, lseg, NULL);
+ 		pnfs_set_lo_fail(lseg);
+ 		pnfs_put_lseg(lseg);
+ 		lseg = NULL;
 diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index a4ccd53c79e79..121c55f4a46d9 100644
+index 121c55f4a46d9..9e1a78d7d6336 100644
 --- a/fs/nfs/flexfilelayout/flexfilelayout.c
 +++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -904,7 +904,7 @@ ff_layout_choose_ds_for_read(struct pnfs_layout_segment *lseg,
- 		mirror_ds = ff_layout_get_mirror_ds(lseg->pls_layout, mirror,
- 						    *dss_id);
- 		ds = nfs4_ff_layout_prepare_ds(lseg, mirror, mirror_ds,
--					       *dss_id, false);
-+					       *dss_id, OP_READ);
- 		if (IS_ERR(ds)) {
- 			nfs4_ff_layout_put_deviceid(mirror_ds);
- 			ret = ERR_CAST(ds);
-@@ -1183,7 +1183,7 @@ ff_layout_pg_init_write(struct nfs_pageio_descriptor *pgio,
- 		mirror_ds = ff_layout_get_mirror_ds(pgio->pg_lseg->pls_layout,
- 						    mirror, dss_id);
- 		ds = nfs4_ff_layout_prepare_ds(pgio->pg_lseg, mirror,
--					       mirror_ds, dss_id, true);
-+					       mirror_ds, dss_id, OP_WRITE);
- 		if (IS_ERR(ds)) {
- 			nfs4_ff_layout_put_deviceid(mirror_ds);
- 			if (!ff_layout_no_fallback_to_mds(pgio->pg_lseg))
-@@ -2277,7 +2277,8 @@ ff_layout_read_pagelist(struct nfs_pgio_header *hdr)
- 		mirror->dss_count,
- 		offset);
- 	mirror_ds = ff_layout_get_mirror_ds(lseg->pls_layout, mirror, dss_id);
--	ds = nfs4_ff_layout_prepare_ds(lseg, mirror, mirror_ds, dss_id, false);
-+	ds = nfs4_ff_layout_prepare_ds(lseg, mirror, mirror_ds, dss_id,
-+				       OP_READ);
- 	if (IS_ERR(ds)) {
- 		ds_fatal_error = nfs_error_is_fatal(PTR_ERR(ds));
- 		goto out_failed;
-@@ -2374,7 +2375,8 @@ ff_layout_write_pagelist(struct nfs_pgio_header *hdr, int sync)
- 		mirror->dss_count,
- 		offset);
- 	mirror_ds = ff_layout_get_mirror_ds(lseg->pls_layout, mirror, dss_id);
--	ds = nfs4_ff_layout_prepare_ds(lseg, mirror, mirror_ds, dss_id, true);
-+	ds = nfs4_ff_layout_prepare_ds(lseg, mirror, mirror_ds, dss_id,
-+				       OP_WRITE);
- 	if (IS_ERR(ds)) {
- 		ds_fatal_error = nfs_error_is_fatal(PTR_ERR(ds));
- 		goto out_failed;
-@@ -2481,7 +2483,8 @@ static int ff_layout_initiate_commit(struct nfs_commit_data *data, int how)
- 	mirror = FF_LAYOUT_COMP(lseg, idx);
- 	dss_id = calc_dss_id_from_commit(lseg, data->ds_commit_index);
- 	mirror_ds = ff_layout_get_mirror_ds(lseg->pls_layout, mirror, dss_id);
--	ds = nfs4_ff_layout_prepare_ds(lseg, mirror, mirror_ds, dss_id, true);
-+	ds = nfs4_ff_layout_prepare_ds(lseg, mirror, mirror_ds, dss_id,
-+				       OP_COMMIT);
- 	if (IS_ERR(ds))
- 		goto out_err;
+@@ -1333,7 +1333,7 @@ static void ff_layout_resend_pnfs_read(struct nfs_pgio_header *hdr)
+ 	mirror_ds = ff_layout_choose_any_ds_for_read(hdr->lseg, idx, &new_idx,
+ 						     hdr->args.offset, &dss_id);
+ 	if (IS_ERR(mirror_ds)) {
+-		pnfs_error_mark_layout_for_return(hdr->inode, hdr->lseg);
++		pnfs_error_mark_layout_for_return(hdr->inode, hdr->lseg, NULL);
+ 	} else {
+ 		nfs4_ff_layout_put_deviceid(mirror_ds);
+ 		ff_layout_send_layouterror(hdr->lseg);
+@@ -1346,7 +1346,7 @@ static void ff_layout_reset_read(struct nfs_pgio_header *hdr)
+ 	struct rpc_task *task = &hdr->task;
  
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.h b/fs/nfs/flexfilelayout/flexfilelayout.h
-index 24de108af2cf8..19b833f547416 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.h
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.h
-@@ -269,7 +269,7 @@ nfs4_ff_layout_prepare_ds(struct pnfs_layout_segment *lseg,
- 			  struct nfs4_ff_layout_mirror *mirror,
- 			  struct nfs4_ff_layout_ds *mirror_ds,
- 			  u32 dss_id,
--			  bool fail_return);
-+			  enum nfs_opnum4 opnum);
+ 	pnfs_layoutcommit_inode(hdr->inode, false);
+-	pnfs_error_mark_layout_for_return(hdr->inode, hdr->lseg);
++	pnfs_error_mark_layout_for_return(hdr->inode, hdr->lseg, NULL);
  
- struct rpc_clnt *
- nfs4_ff_find_or_create_ds_client(const struct nfs4_ff_layout_ds *mirror_ds,
+ 	if (!test_and_set_bit(NFS_IOHDR_REDO, &hdr->flags)) {
+ 		dprintk("%s Reset task %5u for i/o through MDS "
+@@ -1660,7 +1660,7 @@ static void ff_layout_io_track_ds_error(struct pnfs_layout_segment *lseg,
+ 		fallthrough;
+ 	default:
+ 		pnfs_error_mark_layout_for_return(lseg->pls_layout->plh_inode,
+-						  lseg);
++						  lseg, NULL);
+ 	}
+ 
+ out:
+@@ -2342,7 +2342,7 @@ ff_layout_read_pagelist(struct nfs_pgio_header *hdr)
+ 		 * FF_FLAGS_NO_IO_THRU_MDS: force fresh LAYOUTGET,
+ 		 * never fall through to MDS I/O.
+ 		 */
+-		pnfs_error_mark_layout_for_return(hdr->inode, lseg);
++		pnfs_error_mark_layout_for_return(hdr->inode, lseg, NULL);
+ 		return PNFS_TRY_AGAIN;
+ 	}
+ 	trace_pnfs_mds_fallback_read_pagelist(hdr->inode,
+@@ -2442,7 +2442,7 @@ ff_layout_write_pagelist(struct nfs_pgio_header *hdr, int sync)
+ 		 * FF_FLAGS_NO_IO_THRU_MDS: force fresh LAYOUTGET,
+ 		 * never fall through to MDS I/O.
+ 		 */
+-		pnfs_error_mark_layout_for_return(hdr->inode, lseg);
++		pnfs_error_mark_layout_for_return(hdr->inode, lseg, NULL);
+ 		return PNFS_TRY_AGAIN;
+ 	}
+ 	trace_pnfs_mds_fallback_write_pagelist(hdr->inode,
+@@ -2570,7 +2570,8 @@ static bool ff_layout_match_io(const struct rpc_task *task, const void *data)
+ 	return false;
+ }
+ 
+-static void ff_layout_cancel_io(struct pnfs_layout_segment *lseg)
++static void ff_layout_cancel_io(struct pnfs_layout_segment *lseg,
++				const struct nfs4_deviceid *devid)
+ {
+ 	struct nfs4_ff_layout_segment *flseg = FF_LAYOUT_LSEG(lseg);
+ 	struct nfs4_ff_layout_mirror *mirror;
+@@ -2583,6 +2584,9 @@ static void ff_layout_cancel_io(struct pnfs_layout_segment *lseg)
+ 	for (idx = 0; idx < flseg->mirror_array_cnt; idx++) {
+ 		mirror = flseg->mirror_array[idx];
+ 		for (dss_id = 0; dss_id < mirror->dss_count; dss_id++) {
++			if (devid && memcmp(&mirror->dss[dss_id].devid, devid,
++					    sizeof(*devid)) != 0)
++				continue;
+ 			rcu_read_lock();
+ 			mirror_ds = rcu_dereference(mirror->dss[dss_id].mirror_ds);
+ 			if (IS_ERR_OR_NULL(mirror_ds) ||
 diff --git a/fs/nfs/flexfilelayout/flexfilelayoutdev.c b/fs/nfs/flexfilelayout/flexfilelayoutdev.c
-index 3cef6a4a51a70..fa4e9ddafea6f 100644
+index fa4e9ddafea6f..b10c6de2f6d59 100644
 --- a/fs/nfs/flexfilelayout/flexfilelayoutdev.c
 +++ b/fs/nfs/flexfilelayout/flexfilelayoutdev.c
-@@ -378,7 +378,7 @@ ff_layout_get_mirror_ds(struct pnfs_layout_hdr *lo,
-  * @mirror_ds: referenced device node for the stripe, from
-  *	ff_layout_get_mirror_ds() (may be an ERR_PTR)
-  * @dss_id: DS stripe id to select stripe to use
-- * @fail_return: return layout on connect failure?
-+ * @opnum: operation this connection is being prepared for
-  *
-  * Try to prepare a DS connection to accept an RPC call. This involves
-  * selecting a mirror to use and connecting the client to it if it's not
-@@ -386,8 +386,10 @@ ff_layout_get_mirror_ds(struct pnfs_layout_hdr *lo,
-  *
-  * Since we only need a single functioning mirror to satisfy a read, we don't
-  * want to return the layout if there is one. For writes though, any down
-- * mirror should result in a LAYOUTRETURN. @fail_return is how we distinguish
-- * between the two cases.
-+ * mirror should result in a LAYOUTRETURN. @opnum is how we distinguish
-+ * between the two cases. On failure, @opnum is also reported in the tracked
-+ * device error so that the server can tell which class of I/O the client
-+ * was unable to send to the mirror.
-  *
-  * Returns a pointer to a connected DS object on success or NULL on failure.
-  */
-@@ -396,7 +398,7 @@ nfs4_ff_layout_prepare_ds(struct pnfs_layout_segment *lseg,
- 			  struct nfs4_ff_layout_mirror *mirror,
- 			  struct nfs4_ff_layout_ds *mirror_ds,
- 			  u32 dss_id,
--			  bool fail_return)
-+			  enum nfs_opnum4 opnum)
- {
- 	struct nfs4_pnfs_ds *ds;
- 	struct inode *ino = lseg->pls_layout->plh_inode;
-@@ -443,9 +445,9 @@ nfs4_ff_layout_prepare_ds(struct pnfs_layout_segment *lseg,
- 	ff_layout_track_ds_error(FF_LAYOUT_FROM_HDR(lseg->pls_layout),
- 				 mirror, dss_id, lseg->pls_range.offset,
- 				 lseg->pls_range.length, NFS4ERR_NXIO,
--				 OP_ILLEGAL, GFP_NOIO);
-+				 opnum, GFP_NOIO);
+@@ -448,7 +448,7 @@ nfs4_ff_layout_prepare_ds(struct pnfs_layout_segment *lseg,
+ 				 opnum, GFP_NOIO);
  	ff_layout_send_layouterror(lseg);
--	if (fail_return || !ff_layout_has_available_ds(lseg))
-+	if (opnum != OP_READ || !ff_layout_has_available_ds(lseg))
- 		pnfs_error_mark_layout_for_return(ino, lseg);
+ 	if (opnum != OP_READ || !ff_layout_has_available_ds(lseg))
+-		pnfs_error_mark_layout_for_return(ino, lseg);
++		pnfs_error_mark_layout_for_return(ino, lseg, NULL);
  	ds = ERR_PTR(status);
  out:
+ 	return ds;
+diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
+index ff85b82a1e222..0af3a02cea6fb 100644
+--- a/fs/nfs/pnfs.c
++++ b/fs/nfs/pnfs.c
+@@ -433,7 +433,7 @@ bool nfs4_layout_refresh_old_stateid(nfs4_stateid *dst,
+ 		}
+ 		/* Try to update the seqid to the most recent */
+ 		err = pnfs_mark_matching_lsegs_return(lo, &head, &range, 0,
+-						      true);
++						      true, NULL);
+ 		if (err != -EBUSY) {
+ 			dst->seqid = lo->plh_stateid.seqid;
+ 			*dst_range = range;
+@@ -487,7 +487,8 @@ static int pnfs_mark_layout_stateid_return(struct pnfs_layout_hdr *lo,
+ 		.length = NFS4_MAX_UINT64,
+ 	};
+ 
+-	return pnfs_mark_matching_lsegs_return(lo, lseg_list, &range, seq, true);
++	return pnfs_mark_matching_lsegs_return(lo, lseg_list, &range, seq, true,
++					       NULL);
+ }
+ 
+ static int
+@@ -525,7 +526,7 @@ pnfs_layout_io_set_failed(struct pnfs_layout_hdr *lo, u32 iomode)
+ 
+ 	spin_lock(&inode->i_lock);
+ 	pnfs_layout_set_fail_bit(lo, pnfs_iomode_to_fail_bit(iomode));
+-	pnfs_mark_matching_lsegs_return(lo, &head, &range, 0, true);
++	pnfs_mark_matching_lsegs_return(lo, &head, &range, 0, true, NULL);
+ 	spin_unlock(&inode->i_lock);
+ 	pnfs_free_lseg_list(&head);
+ 	dprintk("%s Setting layout IOMODE_%s fail bit\n", __func__,
+@@ -740,7 +741,7 @@ pnfs_mark_matching_lsegs_invalid(struct pnfs_layout_hdr *lo,
+ 			if (mark_lseg_invalid(lseg, tmp_list))
+ 				continue;
+ 			remaining++;
+-			pnfs_lseg_cancel_io(server, lseg);
++			pnfs_lseg_cancel_io(server, lseg, NULL);
+ 		}
+ 	dprintk("%s:Return %i\n", __func__, remaining);
+ 	return remaining;
+@@ -1462,7 +1463,7 @@ _pnfs_return_layout(struct inode *ino)
+ 	}
+ 	valid_layout = pnfs_layout_is_valid(lo);
+ 	pnfs_clear_layoutcommit(ino, &tmp_list);
+-	pnfs_mark_matching_lsegs_return(lo, &tmp_list, &range, 0, true);
++	pnfs_mark_matching_lsegs_return(lo, &tmp_list, &range, 0, true, NULL);
+ 
+ 
+ 	/* Don't send a LAYOUTRETURN if list was initially empty */
+@@ -2628,7 +2629,8 @@ pnfs_layout_process(struct nfs4_layoutget *lgp)
+ 			.iomode = IOMODE_ANY,
+ 			.length = NFS4_MAX_UINT64,
+ 		};
+-		pnfs_mark_matching_lsegs_return(lo, &free_me, &range, 0, true);
++		pnfs_mark_matching_lsegs_return(lo, &free_me, &range, 0, true,
++						NULL);
+ 		goto out_forget;
+ 	} else {
+ 		/* We have a completely new layout */
+@@ -2661,6 +2663,7 @@ pnfs_layout_process(struct nfs4_layoutget *lgp)
+  * @return_range: describe layout segment ranges to be returned
+  * @seq: stateid seqid to match
+  * @cancel_io: signal io be cancelled
++ * @devid: only cancel io directed at this device (all devices if NULL)
+  *
+  * This function is mainly intended for use by layoutrecall. It attempts
+  * to free the layout segment immediately, or else to mark it for return
+@@ -2675,7 +2678,8 @@ int
+ pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
+ 				struct list_head *tmp_list,
+ 				const struct pnfs_layout_range *return_range,
+-				u32 seq, bool cancel_io)
++				u32 seq, bool cancel_io,
++				const struct nfs4_deviceid *devid)
+ {
+ 	struct pnfs_layout_segment *lseg, *next;
+ 	struct nfs_server *server = NFS_SERVER(lo->plh_inode);
+@@ -2702,7 +2706,7 @@ pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
+ 			remaining++;
+ 			set_bit(NFS_LSEG_LAYOUTRETURN, &lseg->pls_flags);
+ 			if (cancel_io)
+-				pnfs_lseg_cancel_io(server, lseg);
++				pnfs_lseg_cancel_io(server, lseg, devid);
+ 		}
+ 
+ 	if (remaining) {
+@@ -2720,7 +2724,8 @@ pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
+ 
+ static void
+ pnfs_mark_layout_for_return(struct inode *inode,
+-			    const struct pnfs_layout_range *range)
++			    const struct pnfs_layout_range *range,
++			    const struct nfs4_deviceid *devid)
+ {
+ 	struct pnfs_layout_hdr *lo;
+ 	bool return_now = false;
+@@ -2738,7 +2743,7 @@ pnfs_mark_layout_for_return(struct inode *inode,
+ 	 * for how it works.
+ 	 */
+ 	if (pnfs_mark_matching_lsegs_return(lo, &lo->plh_return_segs, range, 0,
+-					    true) != -EBUSY) {
++					    true, devid) != -EBUSY) {
+ 		const struct cred *cred;
+ 		nfs4_stateid stateid;
+ 		enum pnfs_iomode iomode;
+@@ -2755,7 +2760,8 @@ pnfs_mark_layout_for_return(struct inode *inode,
+ }
+ 
+ void pnfs_error_mark_layout_for_return(struct inode *inode,
+-				       struct pnfs_layout_segment *lseg)
++				       struct pnfs_layout_segment *lseg,
++				       const struct nfs4_deviceid *devid)
+ {
+ 	struct pnfs_layout_range range = {
+ 		.iomode = lseg->pls_range.iomode,
+@@ -2763,7 +2769,7 @@ void pnfs_error_mark_layout_for_return(struct inode *inode,
+ 		.length = NFS4_MAX_UINT64,
+ 	};
+ 
+-	pnfs_mark_layout_for_return(inode, &range);
++	pnfs_mark_layout_for_return(inode, &range, devid);
+ }
+ EXPORT_SYMBOL_GPL(pnfs_error_mark_layout_for_return);
+ 
+@@ -2853,7 +2859,7 @@ static int pnfs_layout_return_unused_byserver(struct nfs_server *server,
+ 		pnfs_get_layout_hdr(lo);
+ 		pnfs_set_plh_return_info(lo, range->iomode, 0);
+ 		if (pnfs_mark_matching_lsegs_return(lo, &lo->plh_return_segs,
+-						    range, 0, true) != 0 ||
++						    range, 0, true, NULL) != 0 ||
+ 		    !pnfs_prepare_layoutreturn(lo, &stateid, &cred, &iomode)) {
+ 			spin_unlock(&inode->i_lock);
+ 			rcu_read_unlock();
+diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
+index 5725ea06efc2d..6638ffe877b32 100644
+--- a/fs/nfs/pnfs.h
++++ b/fs/nfs/pnfs.h
+@@ -178,7 +178,8 @@ struct pnfs_layoutdriver_type {
+ 	int (*prepare_layoutcommit) (struct nfs4_layoutcommit_args *args);
+ 	int (*prepare_layoutstats) (struct nfs42_layoutstat_args *args);
+ 
+-	void (*cancel_io)(struct pnfs_layout_segment *lseg);
++	void (*cancel_io)(struct pnfs_layout_segment *lseg,
++			  const struct nfs4_deviceid *devid);
+ };
+ 
+ struct pnfs_commit_ops {
+@@ -301,7 +302,8 @@ int pnfs_mark_matching_lsegs_invalid(struct pnfs_layout_hdr *lo,
+ int pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
+ 				struct list_head *tmp_list,
+ 				const struct pnfs_layout_range *recall_range,
+-				u32 seq, bool cancel_io);
++				u32 seq, bool cancel_io,
++				const struct nfs4_deviceid *devid);
+ int pnfs_mark_layout_stateid_invalid(struct pnfs_layout_hdr *lo,
+ 		struct list_head *lseg_list);
+ bool pnfs_roc(struct inode *ino, struct nfs4_layoutreturn_args *args,
+@@ -351,7 +353,8 @@ int pnfs_read_done_resend_to_mds(struct nfs_pgio_header *);
+ int pnfs_write_done_resend_to_mds(struct nfs_pgio_header *);
+ struct nfs4_threshold *pnfs_mdsthreshold_alloc(void);
+ void pnfs_error_mark_layout_for_return(struct inode *inode,
+-				       struct pnfs_layout_segment *lseg);
++				       struct pnfs_layout_segment *lseg,
++				       const struct nfs4_deviceid *devid);
+ void pnfs_layout_return_unused_byclid(struct nfs_client *clp,
+ 				      enum pnfs_iomode iomode);
+ int pnfs_layout_handle_reboot(struct nfs_client *clp);
+@@ -691,10 +694,11 @@ pnfs_lseg_request_intersecting(struct pnfs_layout_segment *lseg, struct nfs_page
+ }
+ 
+ static inline void pnfs_lseg_cancel_io(struct nfs_server *server,
+-				       struct pnfs_layout_segment *lseg)
++				       struct pnfs_layout_segment *lseg,
++				       const struct nfs4_deviceid *devid)
+ {
+ 	if (server->pnfs_curr_ld->cancel_io)
+-		server->pnfs_curr_ld->cancel_io(lseg);
++		server->pnfs_curr_ld->cancel_io(lseg, devid);
+ }
+ 
+ extern unsigned int layoutstats_timer;
 -- 
 2.53.0
 
