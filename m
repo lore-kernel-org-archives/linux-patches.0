@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382323;
-	b=Vbd4bXcD+Bd2M4uTSkn9djoztFJ7J5fAU5U55eztS5zRZ+kw7OuQMKCBJe/Ne6Jqvmca
-	 Vtl2qq/OIPgdL9CDGOxioKWyeX6xhOfa+QxactWXg+B3KFh3njaJbtKlLKmdvJJ0wh8+f
-	 kt+3rImnpCubPIKAFmol57Xyf1BKRPtinUbqYIY1dNKCRMB0hZJFDoqdZ/0YRvrkMDrEH
-	 Q3n6Ay4c5dkz5AfkTKpNsmSl/h7GtmKMObtMg2U0dRVswFzsL8uKdxQBK0TJSbmOO+scs
-	 AF2qldjZA4elErTUOIDyYGpCQqdoj5j1UU4xUqSgqAaUY4iE50g2dtES9yNUt6b9TPw==
+	t=1796382325;
+	b=w0FOvDrjgTlabx4qbc/4QCNNOp5fbCFiw2L37TUqhHQGQ3yCBcFkW+uqUiS1aYVXM2e+
+	 8ZwfB/1fwS8UaDG7RFvgczw+Qby5TeP9aGS9q93GRQllP2+NyZAVJXY7kMAkwQh/BbCv/
+	 zDj5/5VShy2OmQf9Dv1fW36/tMYMoBQzOo6Xzi/yDoBTmkRniD8tz6wVXjQENOTiv7uV/
+	 okBLQuo3SujhSlL+qOVUSV/8egp3kK1uzDL0MW7IcQBcYOGuCecBBBjb7i2fxStPjcgRR
+	 D0d25ThIWqiPqnbjhSFl32lNa4vlh0QW9vQ/kkyaYJFM2dznlb5RUpjx/r/WeqUBL7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382325;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nnRCjBzsi0SrCQblag7SF7zHZXwf7PhjMDm3JoQB5Yo=;
-	b=c1/IMEzOG+0pSiz8lRSj4p5h0AsUcgEgg/FD2hnzTWzpb5Bor8ku3PAR6o3fvg96Hy7g
-	 yPhiZ2OyDAWMboszZA0uJ72uydv3gdAEwxrZC2GxPvteY7FISxa6uSxGJ7d0oO6X7zd95
-	 J17eXMJ+jyT9heFP+3Z6S80BlyWMFt/TJf/dT9yT2nHvsZAyqHJdv+HHJkZ58TJUpgaaE
-	 EjCwhEVtM4zTV7EhL2PEH1p6LtNJn3aw5343dwxjbjkATQQ68cSnjWT9ld6l1WwWBODng
-	 jlpEi47vC0bfGb85TwPN/KB5DJ/xdw7i+ZH94xlmiLC5OWixTCGhO1mdasgE840qp3g==
+	bh=h7vdWB5Ms7QAIXiFS5Y5zf7RYwQz/vJTOLlevXJ25bI=;
+	b=nHOOrejiB3V3ald4gjsAAD5CKnN1ruXayglkhSHGiwG+qsZQ62zuwedfG+5INW5kLuOY
+	 GcsIQ5KAei+JeZJFKe3sJ0DggaBTaTgmq1rrfqqigQKss9ae9OL02Xi96GvAfPgiNgZ/a
+	 twarJfdJjBkuL0OYPF3ot1VeXBprn9p+nm/oMZt7RMPH+7Mqa195ikucFl0Bs6tG1Espe
+	 lhyeYibmw5DI6l//Lgvn/b8MSyIsUQx543evdvKk/KuqWKE6yI2BzhY9qEHhF+ra08Ymr
+	 V5LlKkxw4p3q9EYLDq73i9TRdQPCudQSnfjQiPJzo9TqBy5GEWWGc6SgdUTTkbJNqNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IW788A0w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nPMglp4X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E23606A322;
-	Fri,  4 Dec 2026 11:05:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1301E606A322;
+	Fri,  4 Dec 2026 11:05:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IW788A0w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4215B1F000C2;
-	Fri,  4 Dec 2026 11:05:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nPMglp4X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2DC1F000CE;
+	Fri,  4 Dec 2026 11:05:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382322;
-	bh=nnRCjBzsi0SrCQblag7SF7zHZXwf7PhjMDm3JoQB5Yo=;
+	s=korg; t=1796382324;
+	bh=h7vdWB5Ms7QAIXiFS5Y5zf7RYwQz/vJTOLlevXJ25bI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IW788A0wL/C0vdwoZMeEYpHJ9DAfKyw80qCNkvpuaHT+3iCSfpQxd1vX/P2uxbgJA
-	 I3Uci+RDZxY0y7yzzb6Kbnh8OmpsonIxzZj70tRoYEEoSdQpWh9r2keaYNWglfNZnh
-	 1S6oH+49PIBu2AbUeg/LZ7RPcPRGu5bNQctBmVXc=
+	b=nPMglp4XFL8XxC69FSPKg5GtvtzwSRPYfZ1UIlTuFnlJy/vM9CMgFlttza5vO63XX
+	 DglXuq/Qtt4VDg2Rie2ZeWx90WEjBcTZj1tXTcSc2yAaiv1IEOqkLI06IlL1v24fJi
+	 EadlsTHN2DB3KEzn1Af8Mt/o7WjSbFFtPFRnajmQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Justinien Bouron <jbouron@amazon.com>,
-	Gunnar Kudrjavets <gunnarku@amazon.com>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>
-Subject: [PATCH 6.18 402/703] ata: libata-core: Add max sector quirk to INTEL SSDSCKKB240G8
-Date: Fri,  4 Dec 2026 19:05:01 +0900
-Message-ID: <20261204100638.521937667@linuxfoundation.org>
+Subject: [PATCH 6.18 403/703] ata: libata-scsi: fix the INC_512 bit test for SECURITY PROTOCOL IN/OUT
+Date: Fri,  4 Dec 2026 19:05:02 +0900
+Message-ID: <20261204100638.547387581@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,49 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Justinien Bouron <jbouron@amazon.com>
+From: Niklas Cassel <cassel@kernel.org>
 
-commit a12cc63129380a5364e787d92b30a3257f66c250 upstream.
+commit e2954988bb987c1432806379f602573d2388df93 upstream.
 
-INTEL SSDSCKKB240G8 with firmware version XC311102 runs into FPDMA
-timeout errors when queue/max_sectors_kb is set to
-BLK_DEF_MAX_SECTORS_CAP = 4096KiB / 8192 sectors. Similar to model
-SSDSC2KG480G8, the issue disappears when setting this max size to 8191
-sectors, thus apply the same quirk.
+ata_scsi_security_inout_xlat() tests the INC_512 bit with cdb[4] & 7.
+INC_512 is bit 7 of byte 4 of the SECURITY PROTOCOL IN and SECURITY
+PROTOCOL OUT CDBs (SPC-6, tables 280 and 282), and bits 6:0 of that
+byte are reserved.
 
-Firmware version X5A1ME59 for SSDSCKKB240G8 is un-affected by this bug
-thus keep the quirk specific to firmware XC311102.
+Test bit 7 instead.
 
-Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
-Signed-off-by: Justinien Bouron <jbouron@amazon.com>
-Reviewed-by: Gunnar Kudrjavets <gunnarku@amazon.com>
+Fixes: 818831c8b22f ("libata: implement SECURITY PROTOCOL IN/OUT")
 Cc: stable@vger.kernel.org
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20261116205430.44305-1-jbouron@amazon.com
+Link: https://lore.kernel.org/r/20261116191008.2954277-2-cassel@kernel.org
 Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ata/libata-core.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/ata/libata-scsi.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/ata/libata-core.c
-+++ b/drivers/ata/libata-core.c
-@@ -4131,6 +4131,7 @@ static const struct ata_dev_quirk_value
- 	{ "LITEON EP1-*",		NULL,		1024 },
- 	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
- 	{ "INTEL SSDSC2KG480G8",	"XCV10120",	8191 },
-+	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
- 	{ },
- };
+--- a/drivers/ata/libata-scsi.c
++++ b/drivers/ata/libata-scsi.c
+@@ -4473,7 +4473,7 @@ static unsigned int ata_scsi_security_in
+ 		return 1;
+ 	}
  
-@@ -4401,6 +4402,8 @@ static const struct ata_dev_quirks_entry
- 						ATA_QUIRK_MAX_SEC },
- 	{ "INTEL*SSDSC2CT*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM |
- 						ATA_QUIRK_NO_FUA },
-+	{ "INTEL SSDSCKKB240G8", "XC311102",	ATA_QUIRK_ZERO_AFTER_TRIM |
-+						ATA_QUIRK_MAX_SEC },
- 	{ "INTEL*SSD*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
- 	{ "SSD*INTEL*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
- 	{ "Samsung*SSD*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+-	if (cdb[4] & 7) { /* INC_512 */
++	if (cdb[4] & 0x80) { /* INC_512 */
+ 		if (len > 0xffff) {
+ 			ata_scsi_set_invalid_field(qc->dev, scmd, 6, 0);
+ 			return 1;
 
 
