@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381418;
-	b=Q2SNoFF4/TNLTkPDprAbpyWsHPA5O2gPCkLBqpp4KprAaFsFlG1RroOchzj8VOQh+kt/
-	 XpBasgNxx61NVvI5JEBJIfWBcje2gR71zVrJRevvq6io19vsaK1hjDztARYJN+LzLI/6/
-	 36gDsg8j9/1lZmiBgslSSS0zpzYJ03OIDqC8uQV+aPwwZJj7Oar++wRjBVgMLAtE/xQ+s
-	 IRfTAu96rCEpsBaTvhBFSOrTYCwT83IJ1z+24EvRV9KWUChToqlqHIwlDFI098ymnGbgU
-	 gPkArgdXf2/g8Fvi8yE9h6cvnAm1A+PFOhVzlbUQ/MEOB6T+hiEh3f6T4/d7DotdUOQ==
+	t=1796381420;
+	b=GoAAz0wQRcMaE+Dk/Aj0lFoWYg6/8R66rqKL/8RC6UvjDCPNXwuoJ8/J9oJe+YZLWDYQ
+	 7Bwmd71buJdBYxgshOCcF5xnYbkZQ95lmMlTwH1xaOvG+lr1LUUFHQSIoTwuN8u9EOFXt
+	 BSW69vE7VE0voJF9Klh1yG+38+Sn/C6kr6LaHaUW67FRzm9CNL7IsTZz//AfT4wEzlHOc
+	 yW2w8qTJaixP3yAt+qUaj1+1IV5bEJ0bfb5gFx4X7iTsjssl+egJ/0yInG4zD3TBnJFJe
+	 2n2lac/q0Jny01T2Vua6ZmFSm9AcTp/gj3ThhFjSzRH3CR79LOIL88g7K36k1Dl8ERA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381420;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/vCdrj7nLkv+pGaVsRWWxZmk90S+7/M9Z00o1G72LxI=;
-	b=GfvFJpt0Wlaa41mRZKSxoNmK72iKv/qcBF4F333qf9ze+cKmypRxGk1o5/o8aheBGTez
-	 LZVAk+opCWcUftV3aQlNbzvQ/Q6hRn7azdfSUEnsIbgRFbK/fzBpdxAUvnAZRad6B85Pj
-	 By2GHwcnL5FLrlpDJNm+QxfNOQLaSTeEL6wiIDMYFucB2earZ8y9npgGeZXYxYTcpCjFu
-	 k4XY+nGFh4ymlaxUrdiOhxw9Tlxo0ifjgZRmcxmTtocq+u5eyIykRx3I3w5DqO48qnzbZ
-	 lcCZX9pRPgd0umURVGJgEIW2Q2K6uNt+o4ac93uOUhonu1nnrdG+bZj7KlkUdIsmYqQ==
+	bh=/nRZJONqedY3ZRAfXpKvYDtjHphoGqzl64CybI2oPEk=;
+	b=RD/n8W4VVo+oGy198WJjON1aDMRjVmJAPRnL73XNZYixVMZ4M/Bd5wv2edIxkKP6ZiNR
+	 6F90gH0nNukFb/n2Q4FwV3qunZmtMqnEK0X58cmoy/XQts0nGhg2jESd7A47QMLaxjRqA
+	 GhhMdeLa1EcSZIx5WODkJjB2yj/BRBbx8Mns5caFv5NPDerqh0BC8wGexexhpdhZkppVw
+	 lzgK35jrV926OOXX5JE3/908MCyapcLj4k6RAQ+ZqB73/NBkqdDst0+QWI+AW58B0Kd5c
+	 4cGdg3lpUTOoh7LJViv3QLp7epzLUHqXPTSiY9WKa3YbDor93wZew/gFYMHfpO7UOOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpCTXsSf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BCAxN/bv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352B5606A334;
-	Fri,  4 Dec 2026 10:50:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D9E606A32C;
+	Fri,  4 Dec 2026 10:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpCTXsSf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72A761F0093A;
-	Fri,  4 Dec 2026 10:50:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BCAxN/bv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97BE1F000CE;
+	Fri,  4 Dec 2026 10:50:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381417;
-	bh=/vCdrj7nLkv+pGaVsRWWxZmk90S+7/M9Z00o1G72LxI=;
+	s=korg; t=1796381420;
+	bh=/nRZJONqedY3ZRAfXpKvYDtjHphoGqzl64CybI2oPEk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dpCTXsSfayV0QJjOUq7rSkjS3w3eY1MS7OF/F7lT39Ii1LCHi2ZcK/1VxU0JDnIvJ
-	 dPHguyjpoPniF14bjB2NmMp/t37AUUB4magf4YIp7BIqyC/D4xpDo0QjWW1pr5vW+Q
-	 GJDiC2F4iwZ3EGewD9XToinZdohmi56x6DgYcDiA=
+	b=BCAxN/bv/ik5aQk7hdvlcajVASxNM+avDof7K+1o4JclqyUGslqg0penqc95PxE3Y
+	 ocapa2gzfgXF0yVnYfjtJNZNgHHZm53LnzuY8IoiHGlYxfFWBPaheMJUYuE6VOj2j1
+	 DQ116A/xpqhWcXHYIXDm00o9Li5tkicxRu+mU5Xs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Edward Bentall <bentallea@gmail.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 694/742] ALSA: hda/realtek: Fix regression on another Lenovo Legion 16IRX9H model
-Date: Fri,  4 Dec 2026 19:09:18 +0900
-Message-ID: <20261204100653.489281054@linuxfoundation.org>
+Subject: [PATCH 7.3 695/742] ALSA: fireworks: Abort the transaction on a bus reset
+Date: Fri,  4 Dec 2026 19:09:19 +0900
+Message-ID: <20261204100653.516531577@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,37 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit 1e04af2e3e17d62bc6d82ee890a3218341cae9d1 upstream.
+commit 890eff85e8a01012e1d3b6c54cba787416331381 upstream.
 
-There is yet another Lenovo Legion 16IRX9H model with the codec SSID
-17aa:38cb that suffers from the same regression as stated in the
-commit 0b4d69e8d2b5 ("ALSA: hda/realtek: Fix regression on Lenovo
-Legion 16IRX9H").
+When snd_efw_transaction_bus_reset() marks a transaction as
+STATE_BUS_RESET, snd_efw_transaction_run() sleeps and resends the
+command, but leaves the state as it is. The response to the resent
+command is then ignored, and the next wait returns at once, so the loop
+keeps resending the command without a retry limit until sending fails.
 
-Cover this device in the same way, too.
+Fireworks devices also accept AV/C commands, and the AV/C general
+specification says that a bus reset discards any transaction in
+progress. Do the same as for FCP: end the transaction on a bus reset and
+return -EAGAIN. ERROR_DELAY_MS has no users left, so drop it.
 
-Fixes: f2293e7b2ddd ("ALSA: hda/realtek: Enable all four speaker amps on Lenovo ThinkBook X G2 IAH")
-Cc: <stable@vger.kernel.org>
-Reported-by: Edward Bentall <bentallea@gmail.com>
-Closes: https://lore.kernel.org/CACw1+JLf_0i+GvJ4POkFUrPo_AWNHp9X2aCxyQVFRcdrKbKVxQ@mail.gmail.com
-Link: https://patch.msgid.link/20261124125606.570355-1-tiwai@suse.de
+Found with a static analysis tool and checked by hand.
+
+Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Fixes: bde8a8f23bbe ("ALSA: fireworks: Add transaction and some commands")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261122-firewire-busreset-v2-2-e104d785c8a1@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/hda/codecs/realtek/alc269.c |    1 +
- 1 file changed, 1 insertion(+)
+ sound/firewire/fireworks/fireworks_transaction.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8345,6 +8345,7 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x17aa, 0x3834, "Lenovo IdeaPad Slim 9i 14ITL5", ALC287_FIXUP_YOGA7_14ITL_SPEAKERS),
- 	SND_PCI_QUIRK(0x17aa, 0x383d, "Legion Y9000X 2019", ALC285_FIXUP_LEGION_Y9000X_SPEAKERS),
- 	/* Legion 16IRX9H shares PCI SSID 17aa:3842 with Thinkpad X G2 below */
-+	HDA_CODEC_QUIRK(0x17aa, 0x38cb, "Lenovo Legion 16IRX9H", ALC287_FIXUP_TAS2781_I2C),
- 	HDA_CODEC_QUIRK(0x17aa, 0x38cd, "Lenovo Legion 16IRX9H", ALC287_FIXUP_TAS2781_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x3842, "ThinkBook X G2 IAH", ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_4_THINKPAD),
- 	SND_PCI_QUIRK(0x17aa, 0x3843, "Lenovo Yoga 9i / Yoga Book 9i", ALC287_FIXUP_LENOVO_YOGA_BOOK_9I),
+--- a/sound/firewire/fireworks/fireworks_transaction.c
++++ b/sound/firewire/fireworks/fireworks_transaction.c
+@@ -34,7 +34,6 @@
+ #define MEMORY_SPACE_EFW_RESPONSE	0xecc080000000ULL
+ 
+ #define ERROR_RETRIES 3
+-#define ERROR_DELAY_MS 5
+ #define EFC_TIMEOUT_MS 125
+ 
+ static DEFINE_SPINLOCK(instances_lock);
+@@ -99,7 +98,8 @@ int snd_efw_transaction_run(struct fw_un
+ 			ret = t.size;
+ 			break;
+ 		} else if (t.state == STATE_BUS_RESET) {
+-			msleep(ERROR_DELAY_MS);
++			ret = -EAGAIN;
++			break;
+ 		} else if (++tries >= ERROR_RETRIES) {
+ 			dev_err(&t.unit->device, "EFW transaction timed out\n");
+ 			ret = -EIO;
 
 
