@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389191;
-	b=377Cj4aKfNFx5vZZCpf3n0faYshAwvIqxbejtQkzARVa3FjZcVtL4zuVDmNxMdj/49fu
-	 NQrHRe29r6zPrkHpv48ZZTNivC7zmgrA5xIqVGcA9AMy6OmNicET0wfVzjI+8nftFwyxb
-	 FsdFCGKHNIgRH7c+1455ml//9Ljtq3B69T6+5AKpXdkNjFG0yLC0Z2DDdSTUCAgVkw7cf
-	 DH14Sg9zuaIcTbOB1ofTxqgI09FXjk1vcOqABIibb0OOG1x5tTQIEi040SOI7I9oeefUc
-	 sQFqGOA7YB7BrlbNs98ODnGUYOZ4xeVj4jLC9CJRMTYLdQ7Js+Xc6yenTnjOTOJj+IA==
+	t=1796389193;
+	b=h9K2q+g791/roR/JdgOAT90FzRyuJaDBjX//NnRalDZC1nBZb41G5U4XhXTc1w7ZWne4
+	 A2z2BS69+Tkcbb3YgVszULmGWvy7I09+/CWmFQtYOXq8hRL4tGSreIg5/7gn+qVch+2Qd
+	 XXlE9wKJSy9vnE1gvju2XSNEUbfYKzM9R1PqYtMIcv174FMu+8cQwqN1K/tQdRGdQIPJW
+	 PzNgp/SrlbapxWVjFABfuE2xL0yaR0YGCmW6rp9Pn7Go+8NAOmc/yDkju7dPBfhGFg6sO
+	 Pfqz6qwwoOxhWBPvUpE5ZOJ5xmoOKZEWeYGmv37BQhEpy4+hsyjlvMS6v83xRJK0Z5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389193;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6DvRGmvbHhvIhIv6tv6n0J0jKB/jTmFVms9hkG+t+pc=;
-	b=II3BtNrMnr2RZ+bxRQMS9dbpwLsgt0NWU7RFYtRrgTgLOVc/ckwVnCSuX4wvE9LgYLIy
-	 QJcB/29BGaUELg7tMk4eYB9KgSCoLkL7lFw+HFWNvyd99L4DQVTCCOf88Sx8c02CGpZyW
-	 O2r0lMjCqzWEe/xbNAabMnyOM7TGw3XLXzeS/HqS7J0KaA1Nqu3KgkIq7m9AVXaT5cK9U
-	 uXizWApDSHWTJKCHzQZr3kZYXxVwDAFTbSsZyCSkRD0oA7D8pUGk9vZP0C9F43ASg4z8x
-	 sjnm8Jr2tjx73dNmAaaYr5kWdzpOlrsHSjpSgojDwPqxnqEvW89muzAEaL+Kvm2YKZw==
+	bh=NwA/hmWmkGwvNZjXMfCuAEKhvBMZd6o01fUs3K7mYBM=;
+	b=I4mG8HKTRNCABUllLZ9bVqxkOkL9eiMP2PyHaehodeulyepkJKrI202L803Vqmooi0xz
+	 XkPBpgQbebZdHFyv2KL03wEwS095fTR2o5byyjdlDqS5AFMNd4WVGDK4/j/Ji7zWzdlQp
+	 1ZMdRb8NUZdlKWzjueMl4dYLae64swibQOgvnwL6SQAFMxjkh3F8ywTtC1JZ0P4SOUpRP
+	 QgvMxxZoR6WZhu21NjGl6WhugBUByohTMzXkli48BHMu0Z/nBVWa2Zca3U3xIQzts/cDG
+	 3MhvYyiSsi2vATZqOoI7pTWm8wN5bwbs7p87dCFdyBgGNNHDPFXLS/JCbqWOOEOrhOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S6YEouWI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cDQDCMp3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0457606A334;
-	Fri,  4 Dec 2026 12:59:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18E3606A333;
+	Fri,  4 Dec 2026 12:59:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S6YEouWI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4F2E1F0093B;
-	Fri,  4 Dec 2026 12:59:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cDQDCMp3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C97C1F000C2;
+	Fri,  4 Dec 2026 12:59:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389191;
-	bh=6DvRGmvbHhvIhIv6tv6n0J0jKB/jTmFVms9hkG+t+pc=;
+	s=korg; t=1796389193;
+	bh=NwA/hmWmkGwvNZjXMfCuAEKhvBMZd6o01fUs3K7mYBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S6YEouWIy+tj5kPDKF+FingdN52kHWZXf6tbz3Ja6HIA2c3TR2H1NBagkgFYk2Dxh
-	 gigbKWhjESyJ3Ft75IJ6brP4I20esiwj1jMmi+Gh/UiuA/CSeLmkzoPKjMxPIIb7J2
-	 q398xzkP+HTRCuffMZwn4SibIw64+yg/v273o/6k=
+	b=cDQDCMp3OTq2kyN9Gs7Uy16sxng48bOF2KQ6z5+ASEhgQS2/UVMH+ea8IN4xW749o
+	 LmuxHjQViUYYUOeWJ9BSEvcjkCJQqmXVzJWBMHeSJDSBHCYoepyAps1rOlwLPqCxn0
+	 wxwJDBpMlFqDsiSH/LdoTdq4SoTmRY2uvd5tSP14=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Wang Jiang <jiangwang@kylinos.cn>
-Subject: [PATCH 6.1 0899/1059] drm/amdgpu/gfx_v9_0: Add gfxoff quirk for Lenovo Picasso 318F
-Date: Fri,  4 Dec 2026 19:07:10 +0900
-Message-ID: <20261204100707.301961333@linuxfoundation.org>
+	Andrei Krautsou <an9949an@gmail.com>,
+	Kenneth Feng <kenneth.feng@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.1 0900/1059] drm/amdgpu: enable MGCG/FGCG/PERF_CLK for GC 11.0.2
+Date: Fri,  4 Dec 2026 19:07:11 +0900
+Message-ID: <20261204100707.327423207@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,53 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wang Jiang <jiangwang@kylinos.cn>
+From: Andrei Krautsou <an9949an@gmail.com>
 
-commit 24916f2c98f86c90db617d0e828d930d7a35577e upstream.
+commit 491aa2b083e18ef11d34f776bcb0e396a84f47e4 upstream.
 
-GFXOFF causes gfx ring timeout and desktop freeze on Lenovo 90NYA05DCD
-(Ryzen 5 3400G, Picasso). Add a quirk entry with ANY_REV marker to
-disable gfxoff for subsystem 17aa:318f regardless of chip revision.
+GC 11.0.2 (Navi33) never got the GFX MGCG, FGCG and PERF_CLK clock
+gating flags. GC 11.0.0, 11.0.1 and 11.0.4 have all three, GC 11.0.3
+has MGCG. The gfx_v11_0 code behind these flags is shared by all
+GC 11 parts. Enable them for GC 11.0.2, same as for GC 11.0.0.
 
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Wang Jiang <jiangwang@kylinos.cn>
+Without the flags the driver does not clear the override bits in
+RLC_CGTT_MGCG_OVERRIDE (0x000605e7 under load), so this gating stays
+off. On RX 7600S the GFX clock is limited by the GFX TDC limit
+(68 A), in Linux and in Windows. With the gating off each MHz costs
+more GFX current, so PMFW stops at a lower clock than in Windows.
+
+vkpeak fp32-scalar for 300 s, median after the first 60 s, GFX
+current is about 68 A (TDC limit) in all cases:
+
+                          gfxclk    VDDGFX   GFLOPS
+  current flags           2030 MHz  800 mV    8915
+  + MGCG                  2261 MHz  873 mV    9921
+  + MGCG, FGCG, PERF_CLK  2314 MHz  894 mV   10104
+  Windows 11, AMD driver            910 mV   10157-10186
+
+GFLOPS per MHz is the same, only the current per clock goes down.
+Windows shows other clock sensors, so there I compare GFLOPS only.
+With all three flags vkpeak is within 1% of Windows. MGCG gives most
+of the gain, FGCG and PERF_CLK add about 2% more.
+
+Tested on one laptop, ASUS TUF A16 FA617NS (RX 7600S, PMFW 82.97.0),
+Fedora kernel 7.2.11, Mesa 26.2.5, with the same flags set by a local
+debug patch. One 300 s vkpeak run for each setting and some gaming,
+no amdgpu errors in dmesg. Suspend/resume and long runs are not
+tested yet.
+
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6082
+Signed-off-by: Andrei Krautsou <an9949an@gmail.com>
+Reviewed-by: Kenneth Feng <kenneth.feng@amd.com>
+Signed-off-by: Andrei Krautsou <an9949an@gmail.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 32a647c3218d8bb5bf03f68784fbc405c1e5fbd3)
+(cherry picked from commit 85e5015b7879c04f7b9aabc865cdf7bcdf3d7470)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/soc21.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-@@ -1164,6 +1164,9 @@ struct amdgpu_gfxoff_quirk {
- 	u8 revision;
- };
- 
-+/* Match any chip revision in amdgpu_gfxoff_quirk.revision */
-+#define AMDGPU_GFXOFF_QUIRK_ANY_REV	0xff
-+
- static const struct amdgpu_gfxoff_quirk amdgpu_gfxoff_quirk_list[] = {
- 	/* https://bugzilla.kernel.org/show_bug.cgi?id=204689 */
- 	{ 0x1002, 0x15dd, 0x1002, 0x15dd, 0xc8 },
-@@ -1173,6 +1176,7 @@ static const struct amdgpu_gfxoff_quirk
- 	{ 0x1002, 0x15dd, 0x1002, 0x15dd, 0xc6 },
- 	/* Apple MacBook Pro (15-inch, 2019) Radeon Pro Vega 20 4 GB */
- 	{ 0x1002, 0x69af, 0x106b, 0x019a, 0xc0 },
-+	{ 0x1002, 0x15d8, 0x17aa, 0x318f, AMDGPU_GFXOFF_QUIRK_ANY_REV },
- 	/* https://bbs.openkylin.top/t/topic/171497 */
- 	{ 0x1002, 0x15d8, 0x19e5, 0x3e14, 0xc2 },
- 	/* HP 705G4 DM with R5 2400G */
-@@ -1189,7 +1193,8 @@ static bool gfx_v9_0_should_disable_gfxo
- 		    pdev->device == p->chip_device &&
- 		    pdev->subsystem_vendor == p->subsys_vendor &&
- 		    pdev->subsystem_device == p->subsys_device &&
--		    pdev->revision == p->revision) {
-+		    (p->revision == AMDGPU_GFXOFF_QUIRK_ANY_REV ||
-+		     pdev->revision == p->revision)) {
- 			return true;
- 		}
- 		++p;
+--- a/drivers/gpu/drm/amd/amdgpu/soc21.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc21.c
+@@ -637,7 +637,10 @@ static int soc21_common_early_init(void
+ 		adev->cg_flags =
+ 			AMD_CG_SUPPORT_GFX_CGCG |
+ 			AMD_CG_SUPPORT_GFX_CGLS |
++			AMD_CG_SUPPORT_GFX_MGCG |
+ 			AMD_CG_SUPPORT_REPEATER_FGCG |
++			AMD_CG_SUPPORT_GFX_FGCG |
++			AMD_CG_SUPPORT_GFX_PERF_CLK |
+ 			AMD_CG_SUPPORT_VCN_MGCG |
+ 			AMD_CG_SUPPORT_JPEG_MGCG |
+ 			AMD_CG_SUPPORT_ATHUB_MGCG |
 
 
