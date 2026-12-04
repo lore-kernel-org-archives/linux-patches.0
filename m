@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388409;
-	b=Q9nEj50qRgkOwKg7LuIMRIzztlFvTawaSl5StpUwQFy9hguK9sKLGIiWdLJCDP7vvFXM
-	 WETkD95wZ0vfHlHeaHVDdN6lPw+hdJ3Hh6GrbPnjsYI7J+2YQgiHyr72Bn6b72bfqXyZ8
-	 hhxC2rT0qFi8+EGV9NrGDgDlSSqaVNkT4NBUEOjJQMmpag/loI4dDdvX8pSGccVp8A+Kl
-	 IlNFEKA0IKkdYufTtnuK4eQP6W0mtuud4ZCArqOteCEyspheiDguRLo6NlZxOSr/Au/1G
-	 pKaTa6DapW/WW24qjISCByOBYgNenTyLQx7X0KMq+OxKSlHIksS9f//9bSqpnTkEodQ==
+	t=1796388411;
+	b=rBmKMlijM26Dy80MOZLAgSDhIiQnCODolZXOor9JIn5cIC5qVgzAUF6q9QYpQ536LX/2
+	 dL8iQKynl35fc5uWHR9vxBLSzDXsPvJVnl5Bbh46WcAaZRXR2jdE8yw+a0IThfhrtYuuQ
+	 +hLcoBvQAShLVbAGNieO0PCsfZOhoKMRInIR2e+htsN1POx91hLy5SJFThfI38J/MMwtK
+	 +ClbR/4qICtBaVzmay7/NCCs4ZQluTK1TonW6e1aFlbuZmw8/5z1pTdlNWQH6OMh7FyiX
+	 Dp9T0maDGLed+7NNPNlrMJyzAe6gmDqU3PD4iaeUAbvkqab4xTxl81V9KyZXJDAskNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yTWE/648lVQ16onNmN0ZCJv7iDHZUlBb2poQvMaA7XE=;
-	b=BXelxZ6c6Qs3QgfbLcHkYozpnihvDRcPlGLbSLnRc/CZc18oSniTRjxswS5/jVfHfQPs
-	 sWDlHO7e9nHl9x5KUvkxtF7/bP5e9xLP9f2nf5XcOYGQVgNbKl7uDDysX93ED1lsZweC+
-	 yWuGLKotiCphtBPEYWtIOaUFfmTG9LoGRAR9pR+zfyUt+rk11LI1WlgWPiRtcxD2walTE
-	 Umiu4bhdt3gukcpOTbqIKgCw3vYwGYWWsZxiGw2eRh8nK0hymuyj1SfufogCTUb4FvQh5
-	 38c5+Fd+bfL8x0kh4I1nJFLhcaGp/hKOsbwV0phtkIVAt+4jJorNJOfW/W3ziykPcqg==
+	bh=J+Y28g2T68O6ULFUEyDPvksdY1OUkVurGgqoUDtI2ho=;
+	b=VZrTTtsIqmWM+Re56GgE49HpQGRoLepm76Trpvexbslaw4Tn80snRSrVp6FIZuCnpJNs
+	 6p4rBbW9n/W1SJUGqJW9QlIaix8k/rRypE3sZ5yWZY62FZtmDdkkpy/HsOQymu8WwEu4p
+	 WDwHtlPDtYWYDHEHneJjF1suHc43bDRyGCxt6QSaJpQPFPfCf8DNFpHtvmmBUVNJ8ZbTo
+	 77jh5yc2BMxjIGdNhwbs/PYrVBjPuX5c8c6M2L3fhwVf7F0kOuvEy3F6cu9HtUxIfs9Eh
+	 zcShghyHODLoGtDI5WXXN0ENFZBZfknnI+U7OW38/0pLuEDZ7LQWhyMngGmiYpf4KiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wCPy738u;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LtTObBsX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BAE606A322;
-	Fri,  4 Dec 2026 12:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388E1606A32F;
+	Fri,  4 Dec 2026 12:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wCPy738u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516311F000CE;
-	Fri,  4 Dec 2026 12:46:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LtTObBsX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32921F000C2;
+	Fri,  4 Dec 2026 12:46:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388408;
-	bh=yTWE/648lVQ16onNmN0ZCJv7iDHZUlBb2poQvMaA7XE=;
+	s=korg; t=1796388411;
+	bh=J+Y28g2T68O6ULFUEyDPvksdY1OUkVurGgqoUDtI2ho=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wCPy738u0FmtqqSKNcVVt7wRUjYKMFjCgDRWvAFxIvtMIww15alEb05MDs17itZDV
-	 qjEfeki6qlqzKcdlXNnFh1r7IrgQXTowPCU/5WiYkEL6bZyy3NAf2qOij9Blriu6i0
-	 /IUqsZdIcB55F4Z/Z28eAMaCbiT/iRw7eArWUeXk=
+	b=LtTObBsXB8/1SKX7bhA8AqJLTDHKv5+H/6TWK+NbOKE6hRJdmuR6ZFIDgNSOWevOt
+	 RjBcrLkUZ8wF/CZDgieSdR/1bOmMtk+UtHqEjG1w2QyJjAcrPGcxftUYvIXLQwI3tX
+	 3WS4eEdeLo5ZjS5qqmAO/g8z+J31m/3MKSb6dVvY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+782b2f1063e38ba8fa6e@syzkaller.appspotmail.com,
 	stable <stable@kernel.org>,
-	Brian Ellis <brianellis@gotenna.com>
-Subject: [PATCH 6.1 0601/1059] usb: gadget: u_serial: fix NULL deref in gs_close() after failed open
-Date: Fri,  4 Dec 2026 19:02:12 +0900
-Message-ID: <20261204100659.694872385@linuxfoundation.org>
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Subject: [PATCH 6.1 0602/1059] usb: dwc3: gadget: Clear delayed stop on End Transfer completion
+Date: Fri,  4 Dec 2026 19:02:13 +0900
+Message-ID: <20261204100659.719563711@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,71 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Brian Ellis <brianellis@gotenna.com>
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-commit ea6cf69ad03c8d85138830c0d2c3b946b5ae231d upstream.
+commit f2bd20f92a7dc68980a6098397503067192ce63a upstream.
 
-gs_close() opens with
+When an End Transfer command times out outside of the SETUP phase, the
+driver sets DWC3_EP_DELAY_STOP to retry it on the next SETUP phase. If
+the command completes in the meantime, the flag is left set. Requests
+queued to the endpoint are then deferred, and the retry may end a
+transfer that is started later.
 
-	struct gs_port *port = tty->driver_data;
-	...
-	spin_lock_irq(&port->port_lock);
+Clear DWC3_EP_DELAY_STOP when the End Transfer command completes.
 
-and never checks port.  gs_open() assigns tty->driver_data only on the
-port.count 0 -> 1 edge, so any failure earlier in gs_open() leaves it NULL,
-and tty_open() calls tty_release(), and hence ->close(), when ->open()
-fails.
-
-syzbot hit exactly this on arm64.  Fault injection failed the kfifo_alloc()
-of the write buffer in gs_open():
-
-   __kfifo_alloc_node+0x10c/0x208 lib/kfifo.c:44
-   gs_open+0x144/0x514 drivers/usb/gadget/function/u_serial.c:636
-   tty_open+0x404/0x89c drivers/tty/tty_io.c:2137
-
-and the tty core's close of the failed open then took port_lock through
-the NULL port:
-
-  BUG: unable to handle kernel paging request in gs_close
-  KASAN: null-ptr-deref in range [0x00000000000003a0-0x00000000000003a7]
-  Call trace:
-   spin_lock_irq include/linux/spinlock.h:372 [inline]
-   gs_close+0xac/0x65c drivers/usb/gadget/function/u_serial.c:698
-   tty_release+0x2c4/0xffc drivers/tty/tty_io.c:1745
-   tty_open+0x46c/0x89c drivers/tty/tty_io.c:2146
-
-Return early instead.  There is nothing to release when the open never got
-far enough to claim the port.
-
-Unlike the check reverted by commit f6c7bc4a6823 ("Revert "usb: gadget:
-u_serial: Add null pointer check in gs_start_io""), this is not hiding a
-race: the tty core calls ->close() for an ->open() that failed by design,
-so driver_data is legitimately unset on that path.
-
-Fixes: c1dca562be8a ("usb gadget: split out serial core")
-Reported-by: syzbot+782b2f1063e38ba8fa6e@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=782b2f1063e38ba8fa6e
+Fixes: 4db0fbb60136 ("usb: dwc3: gadget: Don't delay End Transfer on delayed_status")
 Cc: stable <stable@kernel.org>
-Assisted-by: LLM
-Signed-off-by: Brian Ellis <brianellis@gotenna.com>
-Link: https://patch.msgid.link/20261013-u_serial-gs-close-null-v4-1-9ea038501994@gotenna.com
+Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/c28a9660f7b6bfa626077ddcfbadd50e6b503f86.1792542945.git.Thinh.Nguyen@synopsys.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/u_serial.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/dwc3/gadget.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/usb/gadget/function/u_serial.c
-+++ b/drivers/usb/gadget/function/u_serial.c
-@@ -678,6 +678,9 @@ static void gs_close(struct tty_struct *
- 	struct gs_port *port = tty->driver_data;
- 	struct gserial	*gser;
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -3663,6 +3663,7 @@ static void dwc3_gadget_endpoint_command
+ 	if (dep->stream_capable)
+ 		dep->flags |= DWC3_EP_IGNORE_NEXT_NOSTREAM;
  
-+	if (!port)
-+		return;
-+
- 	spin_lock_irq(&port->port_lock);
- 
- 	if (port->port.count != 1) {
++	dep->flags &= ~DWC3_EP_DELAY_STOP;
+ 	dep->flags &= ~DWC3_EP_END_TRANSFER_PENDING;
+ 	dep->flags &= ~DWC3_EP_TRANSFER_STARTED;
+ 	dwc3_gadget_ep_cleanup_cancelled_requests(dep);
 
 
