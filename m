@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382187;
-	b=NtFaKQUKTOycq1joZN4x723r+wzh/B/Q0okfq2HZWkP6V7VlkJ7sfz5NktkCVUVEIZhL
-	 DwjLM3g9pP7oVYTz2y/8CN7AS1pB3BctZbfRM2yIHSwW+VPviF8b3dKwBefrOEHIG0jiA
-	 pMLXlIKhWshX4pZSimgK4LLWr3W9zNEQh1Bm0xdj88/+YTxZRvVlSRWqydRjoXhLjfzOb
-	 O6s7TzsYrA1Nc6X9Hu1YFBQyGZk66BxG3acwhIZ/2OciWvNidd0LxgJpik9J9XRg/KpeZ
-	 8vZ/8vJf9RtgOgUWjjm1khURDsgd8bZnKos+GhqD82OwBDCyg/6bxQvQDRBsOX/Sn0A==
+	t=1796382189;
+	b=yGGV1IX/5kGbPxcsPRDENLLYEUi5u8wazNbbtPPGqnjreeu0TgcL/cWCwzLjDujUzcZ6
+	 HW+fPC1/0mrlDKqnWM740/IZ1RTsT0hEDVF/hZt/gbSqB9Icqo5BzufFkUa1YTWggRJog
+	 fF1ko4hGwybDIDbtIRAJ/R5Ym8MTXUOTcN5HHmlpKAoUSI3EVlleaUaN36YpHwU0zo+S6
+	 eNY/WqDdAZYxRAPdzMi0MxRhLjjxCezskKD5qVtLowoftEgny+p4kNGDSiso4JCvn6r2z
+	 jLQeibTZHzxwvkuKO1DfTxjbx/Z6xFM5RjqtwQmayAIOLD7x8CCTw0Dz47yWqLh7LRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382189;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VmTxQBJ1ESvJzyHBmubbeRVGv4hBssZ1y7A7ZehUX04=;
-	b=zNHwsdErl2PuHVNtmxoRmJOjllZKfkOtpIkxmeHhj1lI/TiLQd6Nw6qKxadeEEGUb9/J
-	 g9b9i3jhh4ZrG0oR/SJuMl2g5k+6BHLqpOkR+dfoGNSAq1v8nlD4hhr19fcF4lw4TewMB
-	 spLqohPHN2HLmObwHB4oMQTmPtvLhOV4sw5c+5TJ0/uiPck8zFvQsckzDPAauHx5XxTqB
-	 Pjs9hUMKkiBuKVtvMihKL1BWn2B9M9fc0cGTxq/AR3bSeIT9Kn57kVUqdCVoWaZ+gbLq4
-	 B3/3DArrgFEmU0q3eNA0FWB4B6aIOkxkyjN5lRmOQScV5i11dMdEegcYEMolx5a1kCg==
+	bh=x69d+zDYxpvDC90TWKBIEACEzN+lgZMlGZnkme67o3g=;
+	b=VM2SPNjFaBinZGqIC6wIEF5/FX8TZg4PAW2ODfOS+b91dMA20Eu+u+FhS96o5rnya5Co
+	 rF6tQ6wSjhbPyFCpCzo+gllD64TEqkBdm77V+/E8BaxSLZ9R7hS5J0oefkxy3TxKDZoSx
+	 KwPJtJK+iwsfHLf350wELaSQmUuNtRfnUWn97Y8IEh0Zl0gseB5endJ0abxoDelqwZB52
+	 iue3c62sH/n3avjKwUgqT5nQlolKurdO53GjfQcijfOJ3VlG8qfAwqhhAC7+Tdsmq52Te
+	 ocDxX6hSe+qSzvWacG6x6nwqsrBu68dqoSQX39cuYJVQNYLPsn86ByfdOi90KYgzRnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2NUHPFWq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k4/FhDmK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3563606A322;
-	Fri,  4 Dec 2026 11:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A125606A322;
+	Fri,  4 Dec 2026 11:03:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2NUHPFWq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6755D1F00897;
-	Fri,  4 Dec 2026 11:03:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k4/FhDmK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5E7A1F000C2;
+	Fri,  4 Dec 2026 11:03:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382186;
-	bh=VmTxQBJ1ESvJzyHBmubbeRVGv4hBssZ1y7A7ZehUX04=;
+	s=korg; t=1796382189;
+	bh=x69d+zDYxpvDC90TWKBIEACEzN+lgZMlGZnkme67o3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2NUHPFWqvnXDWUI8ta9tkuqpP84M2zeASLYDOyNqsDDUn0r6smTiGrkzoHIMc5157
-	 JcW91fR6dw9+CXeKm4eZ6O73759so21iVdfQ2xmiltLuVqQgbwds+IRHwkJUGV403r
-	 IOnJKYC6fq0SF344pHgNsel3lpXAetUUNo1EE1R8=
+	b=k4/FhDmKqbwI9eOuhwI+gvBuPgU5FRsPH0xXvNA5YUPydTLLrDUBg7TZI6seA7RIH
+	 ui02AvPcrnL1a+EQVTtXsI1Fwww6+Y17M0Cvp50+MoUJURdRMPy22jYo0DrZ8Cv09h
+	 X00cw0znqxnHUOmeaAqFAkpWbktzgHZP7eCC5s4M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 319/703] bpf: Take a neighbour of the L3 master in bpf_redirect_neigh()
-Date: Fri,  4 Dec 2026 19:03:38 +0900
-Message-ID: <20261204100636.263704372@linuxfoundation.org>
+	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
+	Thomas Andersen <phomes@gmail.com>,
+	Dave Airlie <airlied@redhat.com>
+Subject: [PATCH 6.18 346/703] drm/nouveau: do not return early from a synchronous VM_BIND
+Date: Fri,  4 Dec 2026 19:04:05 +0900
+Message-ID: <20261204100636.992779030@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,45 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
 
-[ Upstream commit c1b5decc73149f69db0b8d28ebcea204249e3b0b ]
+commit b1939b201353d803f09a8eb07aa69e44f8441701 upstream.
 
-bpf_redirect_neigh() takes the neighbour from the route, the skb gets
-the device that the program has named. They are not always the same for
-IPv4, and the queue of a neighbour is purged with its own device only.
+A synchronous VM_BIND waits for its job with an interruptible wait and
+ignores the result. On a signal the ioctl returns 0 while the job is
+still queued. Userspace can then use the new mappings before the page
+tables are written, and the channel can take an MMU fault.
 
-When a L3 master was named take a neighbour of that device, as IPv6
-does. Its driver drops the header and routes the packet, one entry does
-for all.
+Wait uninterruptibly. A synchronous job takes no syncobjs, so only the
+jobs queued before it on the same scheduler can delay it.
 
-Fixes: ba452c9e996d ("bpf: Fix bpf_redirect_neigh helper api to support supplying nexthop")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-43-alexei.starovoitov@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+Tested-by: Thomas Andersen <phomes@gmail.com>
+Reviewed-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+Link: https://patch.msgid.link/20261117214352.337961-2-mohamedahmedegypt2001@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/filter.c | 6 +++++-
+ drivers/gpu/drm/nouveau/nouveau_sched.c |    6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index b65d58fe1d4cb..f34315dff06ca 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2366,7 +2366,11 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
+--- a/drivers/gpu/drm/nouveau/nouveau_sched.c
++++ b/drivers/gpu/drm/nouveau/nouveau_sched.c
+@@ -330,7 +330,11 @@ nouveau_job_submit(struct nouveau_job *j
+ 	mutex_unlock(&sched->mutex);
+ 
+ 	if (done_fence) {
+-		dma_fence_wait(done_fence, true);
++		/* The job is queued and its VA space changes are applied. It
++		 * can neither be restarted nor reported as failed, so wait
++		 * until it has run.
++		 */
++		dma_fence_wait(done_fence, false);
+ 		dma_fence_put(done_fence);
  	}
  
- 	rcu_read_lock();
--	if (!nh) {
-+	if (!nh && netif_is_l3_master(dev)) {
-+		/* The route leads to another device, this one looks it up again */
-+		skb_dst_drop(skb);
-+		neigh = ip_neigh_gw4(dev, htonl(INADDR_ANY));
-+	} else if (!nh) {
- 		struct rtable *rt = skb_rtable(skb);
- 
- 		neigh = ip_neigh_for_gw(rt, skb, &is_v6gw);
--- 
-2.53.0
-
 
 
