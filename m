@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381283;
-	b=io3W6LQH6/t+GI366E6oDWQvfhe3jWQY97dakmGHz2urPg2xgkw1gpWlefIg2CCogRDg
-	 XUQrXv6dXsaIZQeX7YEv9oWaYE9spD37AHty7LtAdk4wcXck3/Kj4bdt2tR4KCBWe2Ul+
-	 lJMv6ih5g+k2tYo09qPf2/yTkrnnTJNUnIkvmhGOSAiNFYRpcSp/Afo58hlu1813JTI+y
-	 Aw6BrCO0VSLNVf6AO3htYLWYROIIoc6d/HqIv/KLOLQNxhFtRXbq2LS7reFPFYloiQJt8
-	 VOTkFAJBIo96N+yxhe7XlwfU+OJMvM+mHVcouvhZPrNr0wHDyiltDQcocqeHQ4voKGg==
+	t=1796381285;
+	b=jf4gum/RSqQGkE7s8CnJdXVGqiu5VjgGm576coZKms1ryLirBG34tYqQoT2XkOUYxGL8
+	 RESoUpYQO6hivHMA4dZNFJwb9P/XJlEC1Q2sVDKGDyxtP+JYXSkoHEtnlZ1v8TGWznRg3
+	 sof6dCLOBybWc0Nl3QzK9Epe4L6puPSuCL5V9eSW9Xu3TgXIXf1Cl1POAogOayxagzIkw
+	 RMVXXU6L88XyCWXu9R1RMyejmYOioYLRuzTD+RmWU9LHgYaCzx+cTwKHr5voh+Hp3VAKT
+	 y1W+QcaArilHvZZ4VFZEn+nRjWr5nhv/VO5zoYBwlz9uwiASYxEv9yljc89eLmclJeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381285;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XqGK29YfXZ2DHc63wBsaLL/qowtr36IbJd4A3nhDAJ8=;
-	b=w9NeO6TzLjtjEYlq2QHhty/ZZLjRJociujEBFIf5jYR/A19xxcUll6mBFwt+UarsBuf2
-	 JGA0v2RdP07r49EogqR0U5YAZbmG0ebQxssdK3Af5vcwRmCmNY3TK569+rdx93cULoD44
-	 6Lap88Fc1cHVyREs5ge4Gw5QpADE7i/ML5JYNyoE6ZFgJIzJ6Xorx6cMwU26vWKK84K39
-	 lGKBADj9IdKc8z6LJ6sl7L3Viy08EpGiZcGZ7mPxCKAv6r03lfxE3BjMKyF3EtnWi6ze7
-	 HZdJUFulQsj3e4VpjqqX5EtbMF1oEe2gHI7kwppCEYrQypIiaiMZ6DrHnKWgXENlrZg==
+	bh=wW7Y37U7dK7oE2aHYjVJpgT3AIPuyvpuudG2WFKxzjg=;
+	b=rwmjlt69C/ijT++nykG9j2gqDJqrTUZNsVIPnO69CIRxppsFukjdWmA3aEAuuHfznGkC
+	 mGEj7pXtYAjHlZY3FlPObNuw1Jsa9EXysNIbi9KK/TO7e7eurSb2UyGVW/HksE8mlHBFS
+	 n4CoY1TUFQN4cPMXrAj7G8go2yI46QKZNb8LXEnN7HU5ii4XKv5F3g+8ginw75zVV9e+T
+	 JQPwdMnoAqNTH3yqZ+NhTPt8sjz2aqGi5Gm56nw3i/2TIm4ktFL0jMqR+Ow6rDo7EdtKS
+	 KyiA4oPKI2uqhBIH1u4CjQHzzA7aMFlGyXl7FCcJknA6IXzYdSpzL0cCypqNna0zoYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XcurApfR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mDquAaD0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC89606A689;
-	Fri,  4 Dec 2026 10:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF25E606A339;
+	Fri,  4 Dec 2026 10:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XcurApfR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE63E1F0092C;
-	Fri,  4 Dec 2026 10:48:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mDquAaD0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0378B1F0092C;
+	Fri,  4 Dec 2026 10:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381283;
-	bh=XqGK29YfXZ2DHc63wBsaLL/qowtr36IbJd4A3nhDAJ8=;
+	s=korg; t=1796381285;
+	bh=wW7Y37U7dK7oE2aHYjVJpgT3AIPuyvpuudG2WFKxzjg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XcurApfR8Nrlr9we4K59diA6CsjTJfBtAO7ZOz9lCPmclU+vfdo/bFvw8xL6RPqQT
-	 ZgGgDweM+lruELq9AUEGFPaUDgy9VZ/g5v18/bHoUEWg0sUFvaffOpCY0TAPfXeWfp
-	 QjisB6YluLKqoZpTbakUaeYBkjfMYvESV+3BLJMI=
+	b=mDquAaD0Nwt6CnojpakavxTojux0Vo1Nco0Na4tHkCwFd1//ZVM8aQo+wQMiw/f8E
+	 uDvnCP0PLD/uN/zHnVhsIPqiiaDNwelY+4/HstMCWIum70/0ymv1JguFvVxgoFPO0B
+	 uNBZUFZdPeVssjP1wMl+iLiyQJvymeW5p2lxHCZk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yingjie Wang <1075151112@qq.com>,
-	Christoph Hellwig <hch@lst.de>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 638/742] nvme: avoid wrapping admin_timeout and io_timeout
-Date: Fri,  4 Dec 2026 19:08:22 +0900
-Message-ID: <20261204100652.041111953@linuxfoundation.org>
+Subject: [PATCH 7.3 639/742] nvme: reject invalid reconnect_delay sysfs values
+Date: Fri,  4 Dec 2026 19:08:23 +0900
+Message-ID: <20261204100652.067726427@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,78 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yingjie Wang <1075151112@qq.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 4a5aeebf1a00360bcc53c9e29fcd8d47aefa4c1d upstream.
+commit f92fe8dea19c743eb9e4d998ae0384344dd40091 upstream.
 
-NVME_ADMIN_TIMEOUT and NVME_IO_TIMEOUT multiply the admin_timeout and
-io_timeout module parameters by HZ in unsigned int arithmetic, and
-nvme_fw_act_work() does the same through secs_to_jiffies(). The parameters
-accept any unsigned int, so values above UINT_MAX / HZ wrap. With HZ=1000,
-io_timeout=4294968 becomes 704 jiffies, and a controller created afterwards
-times out I/O after 0.7 seconds instead of about 49.7 days. On 32-bit
-systems, results above MAX_JIFFY_OFFSET are also unsafe relative delays and
-can be treated as already expired.
+nvme_ctrl_reconnect_delay_store() stores whatever kstrtou32() accepted
+into opts->reconnect_delay without validating it.  The nvme-fabrics
+option parser refuses reconnect_delay values that are zero or negative,
+and the rest of the driver relies on that: nvme_ctrl_loss_tmo_store()
+computes
 
-These large values are used in practice. AWS documents
-nvme_core.io_timeout=4294967295 for EBS volumes and says Amazon Linux uses
-it by default. With HZ=1000, the current code happens to wrap this setting
-to 4294966296 jiffies, which still behaves as a long timeout on 64-bit
-systems.
+	opts->max_reconnects = DIV_ROUND_UP(ctrl_loss_tmo,
+					    opts->reconnect_delay);
 
-Add nvme_timeout_to_jiffies(), which caps the seconds value so that the
-result fits the u32 timeout fields and stays within MAX_JIFFY_OFFSET for
-32-bit timers, and use it for both macros and for the firmware
-activation wait. On 64-bit kernels every timeout that did not wrap is
-unchanged. Larger values saturate instead of being rejected so that the
-documented setting keeps a long timeout.
+Writing 0 to reconnect_delay and then a positive value to ctrl_loss_tmo
+therefore divides by zero in the kernel.  In addition, a value larger
+than INT_MAX is truncated to a negative int in the assignment and
+silently bypasses the checks done by the fabrics parser.
 
-Fixes: 8ae4e4477d8f ("nvme: update timeout module parameter type")
+Reject zero and values that do not fit into the signed int field.
+
+Fixes: 764075fdcb2f ("nvme: expose reconnect_delay and ctrl_loss_tmo via sysfs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yingjie Wang <1075151112@qq.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/core.c |    2 +-
- drivers/nvme/host/nvme.h |   13 +++++++++++--
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ drivers/nvme/host/sysfs.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4893,7 +4893,7 @@ static void nvme_fw_act_work(struct work
- 	if (ctrl->mtfa)
- 		fw_act_timeout = jiffies + msecs_to_jiffies(ctrl->mtfa * 100);
- 	else
--		fw_act_timeout = jiffies + secs_to_jiffies(admin_timeout);
-+		fw_act_timeout = jiffies + NVME_ADMIN_TIMEOUT;
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -630,6 +630,9 @@ static ssize_t nvme_ctrl_reconnect_delay
+ 	if (err)
+ 		return err;
  
- 	nvme_quiesce_io_queues(ctrl);
- 	while (nvme_ctrl_pp_status(ctrl)) {
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -22,11 +22,20 @@
- 
- extern const struct pr_ops nvme_pr_ops;
- 
-+/* Seconds to jiffies, capped for the u32 timeouts and timer delays */
-+static inline unsigned int nvme_timeout_to_jiffies(unsigned int timeout)
-+{
-+	unsigned long max_secs;
++	if (!v || v > INT_MAX)
++		return -EINVAL;
 +
-+	max_secs = min_t(unsigned long, UINT_MAX, MAX_JIFFY_OFFSET) / HZ;
-+	return min_t(unsigned long, timeout, max_secs) * HZ;
-+}
-+
- extern unsigned int nvme_io_timeout;
--#define NVME_IO_TIMEOUT	(nvme_io_timeout * HZ)
-+#define NVME_IO_TIMEOUT	nvme_timeout_to_jiffies(nvme_io_timeout)
- 
- extern unsigned int admin_timeout;
--#define NVME_ADMIN_TIMEOUT	(admin_timeout * HZ)
-+#define NVME_ADMIN_TIMEOUT	nvme_timeout_to_jiffies(admin_timeout)
- 
- #define NVME_DEFAULT_KATO	5
- 
+ 	ctrl->opts->reconnect_delay = v;
+ 	return count;
+ }
 
 
