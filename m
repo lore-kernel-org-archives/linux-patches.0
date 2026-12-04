@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382502;
-	b=NuJsDQ8iBOQSBwF7VtnjU6h6Bqt4RSjgR7iYifRSDYtBCcCJpmHqpZHqBjvK7j9BSQqR
-	 lQGIdO1ZmrDY6pxJ+oNKgaOXm/Y6Fi4BBeffinm/RDU42fCeoN+H1+N1e9mVZb/BWI5Nq
-	 WCKANR+pam+4VdXWtcE+6o2vE6oWg4MUroROgFsPOs/jG1J9pTbTz1xRQR98SIyqPduO5
-	 BpUNWaMr33ElkltjTWJ0uLG0FZ2y3U56R59RXk4gB3cSGXwFFrwOR7J1hgiWACwaEvd+q
-	 0ofJutWZp9w7KHVnWYGGdkllRfs8JxXHtOmX4kYsRGY9GC8UJSjuqQojYWQ6lAmAB1g==
+	t=1796382504;
+	b=fPqCoyiywqi13rdg/qIcX1CCrW7TQPfNOp8H2d+OZu4ytWkkMnUJnfyS2VQb21ERAklG
+	 f5cGixT2Lu8im1T9rdxiSp1tsYmGxjwXmvGaufzK8v4wbQY1nmORBUavRNlFiRmYJ8NEq
+	 IhqB99EHQffcGJ526BJNTtr3SyJbgEHFXKdowQ7jP3Qn99PtopI6w86ARYzfh17NAGkds
+	 joOsYb1iHNUN+AAqgQrpWHXlQcYg3heUkEcMKhk1ABnk7xKoNpPGu9Yot1NddV5kL1lkY
+	 bU7gdC9HrxJZ45aiK+ubaK1ndm/MAT9SdUcrZ+1elJqiSO8vkPjE3Js7Rv8GDmhvjfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382504;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OyELIJm28mVPKp+qs3BAES+risQ0mFWWsZ+e4iRE6Cs=;
-	b=kjRN2esSTENujT+Zsx5dxgyUmLYkt47NT24XxXZtGsqsINDY/mbOgp72AE9sjjZUtfzJ
-	 VMqDdJV9Y6Pl8GWWKUdmvVW12rZCqjp1sFZT+xkWrFD04IKmR1cH74IQHEZa6gYWtq2MR
-	 E+nXcNjYNfBLpoHxEXwQtAgPNFTEsQSrw+nWwF2/EAl7aRRJiYYuO7UmKg563NGONQ09M
-	 8uQ6iaXWoijvhd0O3CvixsxDGwX5u+hVEwiT3INUMQHdnJDGemK6dy9N02AF/pipTLP+x
-	 oCawulSIMgd12ZrFSv7dN0fbrvopAITPu+7Lt0fUoeeQ7Txs9908FnQKmDcQFmJn38Q==
+	bh=CZJ1zs55QPmBlvjjEpV+d+hWCSTOgTm2axy1c/MLpWQ=;
+	b=aAeECTpnZSwUldHh3qKAfi36GV66wdUlZrjU7HwzgOtqMQ7sgNxJEHAIInKe65LyLL8g
+	 d+ns8XwbMkukvhvDztN3uAb6j+kHwl6Dt19poOJoJuPYPoxJvd6FICxB1abeUX3GAxwJA
+	 cLJ8pcrJoJfqHfzHdcGoHBsSiZBAdKCh5QGRJcpnODOhXvYLHpT6EA2el1KF3uh/3YI6D
+	 iR85PnFdxrmSEwL1oTdt6T8apiOG9qjbGf49Z+Yi7A3ClSL8sqOk6rfDF3hBFH2GLxRmX
+	 TMMjI698SMASW7WpkMbCKm8J8JgKMx1Rk9AEVr5IyJ5v5NoNvi8pZGxAyiCD48ayJoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0l0CaiN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jovxceX8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36B4606A337;
-	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36772606A687;
+	Fri,  4 Dec 2026 11:08:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0l0CaiN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57FE81F000CE;
-	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jovxceX8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C381F00934;
+	Fri,  4 Dec 2026 11:08:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382501;
-	bh=OyELIJm28mVPKp+qs3BAES+risQ0mFWWsZ+e4iRE6Cs=;
+	s=korg; t=1796382504;
+	bh=CZJ1zs55QPmBlvjjEpV+d+hWCSTOgTm2axy1c/MLpWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o0l0CaiNwznACZckWPfX+59huraxgBUO+iZNp3NEvu95cufrW+xR3jsvi1JVXRbgs
-	 prRcYvKSrx7qyZvf3Q8tvtavwcY7tCDkeH1oytLXQ5xqjZt9vNaxr8YZ4Cnjm9oCgA
-	 3Z3ScAoNfvrJsvlmIW2VIYvGvTf201oVNYJTSaPk=
+	b=jovxceX8v+4LdfCLlz67ONElj/yYVGGWS3tgG5xRMZvdazZSp2i057cGalJ5inB5n
+	 0b+fkbSEbZsMF/Y+Fe5VTJFLmEOMH/yO8s9vxeBkL8h1ki2qlxC+DFZlCLjixMeL2m
+	 e1sxy4TxJfRjK36lVmaSHkZUKoyFikwYXAo+AhVo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mani Tofigh <mt4022@columbia.edu>,
+	Aveline Noir <jm5905938@gmail.com>,
+	SJ Park <sj@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Tal Zussman <tz2294@columbia.edu>,
-	Kairui Song <ryncsn@gmail.com>
-Subject: [PATCH 6.18 481/703] mm, swap: stop cluster list scans once swapoff clears SWP_WRITEOK
-Date: Fri,  4 Dec 2026 19:06:20 +0900
-Message-ID: <20261204100640.597907801@linuxfoundation.org>
+	Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
+Subject: [PATCH 6.18 482/703] mm/damon/core: reset watermark wait state on each iteration
+Date: Fri,  4 Dec 2026 19:06:21 +0900
+Message-ID: <20261204100640.625977844@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -76,105 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mani Tofigh <mt4022@columbia.edu>
+From: Aveline Noir <jm5905938@gmail.com>
 
-commit 53a6f71c147a445a6c305513acaa25f2e01a44e9 upstream.
+commit 5fe092741502770107a0be7b3885ce55f7761f01 upstream.
 
-SWP_WRITEOK is cleared under si->lock when swapoff starts so that no
-new swap entries are allocated from the device, and try_to_unuse()
-then waits for writeback of the folios that still use the device.
+Patch series "mm/damon: fix watermark state, kunit pid leak and selftest
+fake pass".
 
-However, an order-0 allocation that chose the device can race with
-swapoff clearing the flag and then loop forever.  It takes a cluster
-from the fragment cluster list of a higher order with
-isolate_lock_cluster(), the allocation from that cluster fails because
-SWP_WRITEOK is clear, and relocate_cluster() puts the cluster back on
-the same list, so the loop keeps finding clusters on it.
+Three hotfixes for core, kunit and selftest.  Fix kdamond deactivation
+from missed watermark reset with patch 1.  Fix pid leak in kunit test
+with patch 2.  Fix a selftest wrongly passing when it should skip, with
+patch 3.
 
-The looping task is in reclaim, and it may have set writeback on a
-folio whose write has been queued but not yet submitted.  swapoff then
-waits for that folio, while the reclaiming task, stuck in the loop,
-never reaches the point where it submits the write:
+Note for reviewers.  This series is a collection of fixes that were
+initially developed by different people.  Changelog is in each patch.
 
-  CPU0 (reclaim)                          CPU1 (swapoff)
-  --------------                          --------------
-  shrink_folio_list()
-    pageout(F)
-      /* F under writeback,
-         write not submitted */
-    folio_alloc_swap(G)  /* order 0 */
-      swap_alloc_slow()
-                                          del_from_avail_list(si, true)
-                                            si->flags &= ~SWP_WRITEOK
-                                          try_to_unuse()
-                                            folio_wait_writeback(F)
-        cluster_alloc_swap_entry()
-          isolate_lock_cluster()
-          /* allocation fails:
-             !SWP_WRITEOK */
-          relocate_cluster()
-          /* repeats forever */
-    swap_write_submit()
-    /* never reached */
 
-This results in a soft lockup on CPU0 and a swapoff that never returns.
+This patch (of 3):
 
-isolate_lock_cluster() used to check SWP_WRITEOK under si->lock until
-commit 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap
-table") removed that check.  Restore the check.  Since swapoff clears
-the flag under the same lock, isolate_lock_cluster() then returns NULL,
-which ends the scan; the swap slot allocation for G fails, and reclaim
-goes on to submit the write of F.
+Found while reviewing the DAMON source code that if an online commit
+removes all schemes while kdamond is waiting for watermark activation,
+the scheme loop becomes empty but min_wait_time keeps the previous
+positive value.  kdamond then keeps sleeping instead of resuming
+monitoring without schemes.
 
-Given that this is a race, its reproducibility is non-deterministic.
-We reproduce it by using a non-rotational swap device that is not
-synchronous, with 64K mTHP enabled, where one CPU repeatedly pages out
-two 64K folios and a 4K page with madvise(MADV_PAGEOUT), while other
-CPUs run swapoff and swapon on the same device.  In my tests it
-triggers within 20s in each run, and with the fix applied, it runs for
-300s without any hang/kernel report.  This bug was found and
-reproduced deterministically using a deterministic hypervisor that is
-currently under development.
+The way to wake up the kdamond again without DAMON is bit complicated.
+Install a scheme having watermarks that can activate the kdamond again,
+and remove the scheme again.  Doable but cumbersome and complicated.
 
-Link: https://lore.kernel.org/20261026-swapoff-writeok-v1-1-4f4cd420aa33@columbia.edu
-Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap table")
-Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Initialize min_wait_time and init_wait_time on each loop iteration so
+the wait is calculated from the current schemes and an empty scheme
+list resumes monitoring.
+
+Link: https://lore.kernel.org/20261102144627.88843-1-sj@kernel.org
+Link: https://lore.kernel.org/20261102144627.88843-2-sj@kernel.org
+Fixes: da87878010e5 ("mm/damon/sysfs: support online inputs update")
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Kairui Song <kasong@tencent.com>
-Cc: Chris Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Tal Zussman <tz2294@columbia.edu>
-Cc: Kairui Song <ryncsn@gmail.com>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
+Cc: <stable@vger.kernel.org> # 5.19.x
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/swapfile.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ mm/damon/core.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -599,6 +599,10 @@ static struct swap_cluster_info *isolate
- 	struct swap_cluster_info *ci, *found = NULL;
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2724,10 +2724,11 @@ static int kdamond_wait_activation(struc
+ {
+ 	struct damos *s;
+ 	unsigned long wait_time;
+-	unsigned long min_wait_time = 0;
+-	bool init_wait_time = false;
  
- 	spin_lock(&si->lock);
+ 	while (!kdamond_need_stop(ctx)) {
++		unsigned long min_wait_time = 0;
++		bool init_wait_time = false;
 +
-+	if (unlikely(!(si->flags & SWP_WRITEOK)))
-+		goto out;
-+
- 	list_for_each_entry(ci, list, list) {
- 		if (!spin_trylock(&ci->lock))
- 			continue;
-@@ -613,6 +617,7 @@ static struct swap_cluster_info *isolate
- 		found = ci;
- 		break;
- 	}
-+out:
- 	spin_unlock(&si->lock);
- 
- 	if (found && !cluster_table_is_alloced(found)) {
+ 		damon_for_each_scheme(s, ctx) {
+ 			wait_time = damos_wmark_wait_us(s);
+ 			if (!init_wait_time || wait_time < min_wait_time) {
 
 
