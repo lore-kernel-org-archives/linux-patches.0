@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388189;
-	b=RQmdaXa6yoVQ8qq1agh4B4P+Ux7X0OEyyry4DHJ6U+voleJt4JUJGQw7xjNx3V8CFFKg
-	 9wVq07hLB94H4XDj7INrpAKU1S8rmjUNrJ4sasBw05necZO07k2rgsjXg4Y6Oqn05ZN/K
-	 NfXrrQ771kGP93BD8ePnbdX7lGxjfuBCcnq7sPBgkr6r3E8ZH9UT7OCcEhmgqb9rv1yuP
-	 yJ38o9CFYXl8eU+oLfbaImSBqmsmk+r+7telqs+bW1AFQBmGRyETaWA4o1rlU0BK/Y3lF
-	 egvo7foCEE8LcchC578nMd6QkpipZtBsD8S3oPsRNkfp5GcXtNX4qkVByuTGVYU7Wuw==
+	t=1796388193;
+	b=pQm0zVTIypMu0Jnlh0VIdjeEAp9oUhoRO9TVU3JTPEsn6kADcifSLmT13WfVgYkexKPd
+	 y8J1fa1d96+sWc95YgDwFbXBl+SLFjPeydSBKVTS5psE2Bg/5R/PvCjLdFHO/8aZ9i/Hx
+	 NO16qKJpK3bvrIUJDvfNVJqMO3LHKn6rQaUzSVMsyURSOyficELt0/Kj82z+PdYYB7SHB
+	 fjHTpntv4GorIAaHDUzBNMp6Hp4fq0SQlLTyX+sz7NeNusqQiG6h/fzeC/JYX5bZ+C911
+	 uut4jjlycl26BfvfEsEXM48BPe8XhXDIyjdNYTXg/VGHiIuBUHOjlOLdEzU6WNjMtwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388193;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DNP44MAGToNmLXWe9aP/QOU0GrNtM2I5Z9IE2Ugi+18=;
-	b=SoQ33sw0xQ3AOXrGvzYIgvYrQDmUJ9IqAT9sEkeEFc7EShiXHROFRClg6SON+ySssbcJ
-	 YwI5Vo1VU1SKWb6J900zRw5YWSokcET+0rd7q+dapAEZU35OxTkUboTELOnWH64hwuiGg
-	 4crXL+1Lmz8gaF9h0pQ/9wbCV/NJsvc4g1MXN2dFv2EF3fUfdNSP6VkB/7Jjmyczf7Wdu
-	 TAPFtnBrf9GHyTR9nGAg3a7jxR7aV911Eq0wIBy+xeV96Q80z57kw5u0utiU+oOu8GYfk
-	 SrHqxta3btEDJxcUVgKabhnUm16IFtlzY/odBYhXB7woqrDBLnDtNHREMwr7DNP0z1g==
+	bh=XZnvxwBYeydO3KEJcdT5fgPkSy8+ZFVTmmgKFTagZcg=;
+	b=x/2TLuCf3++wBGywUldJb6GbHPoGOfFTWTtX4XpAeFhsTPQWpo3XuENCbMtcekXH07mC
+	 MPAmsK/osh/TLppkoHn5JQ2dkxsPXsBdxdv2j4CiTAIfM7x8fH3V7Bt+otE+HkiRGcDEW
+	 hv2NO/iKQqKpjWI0L0VMZRl5fKjMIyg1DQt9uDfuu8WJ6l/1G+JCQbh7Z/faSEgmx902a
+	 brs2qqF5U9S4HjZjg0QIRik06ivOxe8oVX0d027HjAcVzVG+uLvFa81EXarpdv1M0/TWd
+	 cb1LURNsUW5ZDNE6yBpI+2UjRu/M2Ih14V7xMiSZSnI4cvGaZC3DD0kUjqOI+4ob9gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CtQyJU/K";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KyyUM8f0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7FA606A322;
-	Fri,  4 Dec 2026 12:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0525606A335;
+	Fri,  4 Dec 2026 12:43:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CtQyJU/K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B028E1F000CE;
-	Fri,  4 Dec 2026 12:43:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KyyUM8f0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8CD1F00933;
+	Fri,  4 Dec 2026 12:43:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388189;
-	bh=DNP44MAGToNmLXWe9aP/QOU0GrNtM2I5Z9IE2Ugi+18=;
+	s=korg; t=1796388192;
+	bh=XZnvxwBYeydO3KEJcdT5fgPkSy8+ZFVTmmgKFTagZcg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CtQyJU/KxmKnImQzf7zATqK9aKwW68Xk8qgYa8VWurIrvpdXohdk+3ytrk205DysX
-	 7E8OInmOEBjdk3N9AjZ+hFzGyoUq5wqZpgDajnKYw87iNESbnSxHShsCKKaUHvXA1H
-	 NmNuOAf+j3nk6yKrsf/Q7rIK1DXIRXTjXG9vd7YU=
+	b=KyyUM8f0U+z8UdW25WsGqUzOAkgbOsqP3kaSXDWBPjCVhhz0/GSmm/lm56fDX48tN
+	 jhQkr7UOq6Cu3NIf/c+7gV5rIcAeNzDiu2x/sIw7Fjb59OHvxmIaoh/6nvXWsVyoNY
+	 fFCUu9XSS15auLtT0B54ndxrLg7YSWOCqEvBD+BE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zak Brighton Knight <zakbrightonknight@gmail.com>,
-	Doug Smythies <dsmythies@telus.net>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
 	Christian Loehle <christian.loehle@arm.com>
-Subject: [PATCH 6.1 0518/1059] cpufreq: intel_pstate: Clear last written P-state value on suspend
-Date: Fri,  4 Dec 2026 19:00:49 +0900
-Message-ID: <20261204100657.652702302@linuxfoundation.org>
+Subject: [PATCH 6.1 0519/1059] cpufreq: Cache post-resolution target frequency in __resolve_freq()
+Date: Fri,  4 Dec 2026 19:00:50 +0900
+Message-ID: <20261204100657.678489614@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,68 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-commit 02e77af824d5be3a94fdd885835a352f90d24c5c upstream.
+commit 166207cac45191637c47a457a5c16ca6b6773a16 upstream.
 
-Preserving cpu->pstate.current_pstate across system suspend-resume
-cycles, when running in the passive mode with HWP disabled, is a mistake
-because its value from before system suspend may become stale after the
-subsequent system resume and in some cases it prevents MSR_IA32_PERF_CTL
-from being updated properly after system resume [1].
+get_next_freq() in the schedutil governor returns the resolved
+frequency from cpufreq_driver_resolve_freq(), and that resolved value
+is then passed to cpufreq_driver_fast_switch().  The only reader of
+cached_target_freq, acpi_cpufreq_fast_switch(), compares it with the
+post-resolution target frequency, but it holds the pre-resolution
+clamped frequency, so any request that falls between table entries
+misses the cache and falls back to a table scan.
 
-Address this by clearing cpu->pstate.current_pstate after the governor
-has been stopped during system suspend.
+Address this by making __resolve_freq() store the post-resolution
+frequency in cached_target_freq.
 
-Fixes: 001c76f05b01 ("cpufreq: intel_pstate: Generic governors support")
-Fixes: 4adcf2e5829f ("cpufreq: intel_pstate: Add ->offline and ->online callbacks")
-Link: https://lore.kernel.org/linux-pm/20261027143725.3763827-1-zakbrightonknight@gmail.com/ [1]
-Reported-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
-Reported-by: Doug Smythies <dsmythies@telus.net>
-Cc: All applicable <stable@vger.kernel.org> # 342d3a73c5db cpufreq: Force passing target frequency to driver during resume
+Fixes: e3c062360870 ("cpufreq: add cpufreq_driver_resolve_freq()")
+Cc: All applicable <stable@vger.kernel.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Tested-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Tested-by: Doug Smythies <dsmythies@telus.net>
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
 Tested-by: Christian Loehle <christian.loehle@arm.com>
-Link: https://patch.msgid.link/14150222.uLZWGnKmhe@rafael.j.wysocki
+Link: https://patch.msgid.link/14161745.uLZWGnKmhe@rafael.j.wysocki
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/cpufreq/intel_pstate.c |   14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/cpufreq/cpufreq.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/cpufreq/intel_pstate.c
-+++ b/drivers/cpufreq/intel_pstate.c
-@@ -3024,10 +3024,11 @@ static int intel_cpufreq_cpu_exit(struct
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -541,8 +541,8 @@ static unsigned int __resolve_freq(struc
  
- static int intel_cpufreq_suspend(struct cpufreq_policy *policy)
- {
-+	struct cpudata *cpu = all_cpu_data[policy->cpu];
-+
- 	intel_pstate_suspend(policy);
+ 	idx = cpufreq_frequency_table_target(policy, target_freq, min, max, relation);
+ 	policy->cached_resolved_idx = idx;
+-	policy->cached_target_freq = target_freq;
+-	return policy->freq_table[idx].frequency;
++	policy->cached_target_freq = policy->freq_table[idx].frequency;
++	return policy->cached_target_freq;
+ }
  
- 	if (hwp_active) {
--		struct cpudata *cpu = all_cpu_data[policy->cpu];
- 		u64 value = READ_ONCE(cpu->hwp_req_cached);
- 
- 		/*
-@@ -3038,6 +3039,17 @@ static int intel_cpufreq_suspend(struct
- 		value &= ~HWP_DESIRED_PERF(~0L);
- 		wrmsrl_on_cpu(cpu->cpu, MSR_HWP_REQUEST, value);
- 		WRITE_ONCE(cpu->hwp_req_cached, value);
-+	} else {
-+		/*
-+		 * Invalidate the cached P-state value that may be stale when
-+		 * the governor is started again during resume and may prevent
-+		 * MSR_IA32_PERF_CTL from being updated.
-+		 *
-+		 * This does not require synchronization because the core
-+		 * prevents frequency updates for suspended policies from
-+		 * occurring.
-+		 */
-+		cpu->pstate.current_pstate = 0;
- 	}
- 
- 	return 0;
+ /**
 
 
