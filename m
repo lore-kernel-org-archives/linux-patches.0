@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385959;
-	b=MIWcpfVXPHwoFStxEbAtm1v8gB7moiaGCGx10nJGz0Lj/clYDKuZ5E1hmZcqkXGBLZSy
-	 byrX1eoyiKg1voRm0F557CkKq+1LNJEh942KEGa0C3KaAvyf6l9CV4mJ9PNePKBUCWGnD
-	 8b5UNSAarQfCxXKfjY2hVTWe1lyRi7kHlcWNgrHP1O0/Vc2cQ/oS6mJoNZ68L05ofvT89
-	 RvwkYBm5mCSZG0e6E9bpUmyBKGN3N80ap3SvKh/MC9+m9sUHo0vWAsLGtiWURB789fCJh
-	 OKhQmakVxvtXLPBPJZx/IqWCYYINYchIuJt6MekDzLpSKbY0XsMG0H8tDtLQEsKtmNw==
+	t=1796385961;
+	b=xDeA/W+z9mLIL+L7cjODA+Nf1crs9DOvKQrIL++U+gKgEuSnVor+xKGWI3wP18fJ7J1b
+	 u5Pji+Fg13cO63lu5TqQiPEgfzzOVE1FmCmPpW4EAwnmXXrfVbNK3Kzs5KEdfmKvWu+Yv
+	 OUs2AV8tSWWHC6WNWPC6N59xZ9a7sUPjSAJZ4CTIAAseVjgdt9zJa0xZNOUjivbZQnXrl
+	 NDv/EFu4dw3sVpAan613EbMJeWuF3DlfCbcabxk9K74l+tjtD9FaC+m/HwTfyp9FW9V8q
+	 qa0/DvuuD+9kIKckX9TMaZNtNF6W+XeZFdntpefzMCPbLiBUTD8NeRQI+y7LxWb0hAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/vfXaA3HrJ4A7tdb4YB52K/5bOmY63ZpNF9Ipt2TZ/4=;
-	b=Xy1nnTCEwGFjDJnGr5W40fWMFPdo3gbHFjZyeRy25ElUuwbX9J2sNQd0Ig6EPjYc3P2o
-	 bxn5NUjEMbes8HvV+io/ZiawbRl/6vZQC4e90izWwjhaZT3EG2S/PKUY9T9M+MGUv17gT
-	 igdMAtEc1tq5w4Ual9Tn6a5Oqt4JB9VPCL8C4gSw0zOOA2kiFMTHeGjS5sMPLP/K2coMt
-	 LXjUQQc2djiPcsrWTySdd3sq5fitMXiwWmPpjghe28ZPlQjTS/kUbOwEU2dYRzHjIOY2W
-	 z+OmyWdOG+nEAHvl/N3RwyyWSVpFgbuINHgaH1sOzuZioh63HTlzEMbqi+MWCDh9K3w==
+	bh=isCfEDQa2R1VBmGkPNX4qC5RnQj494eEoBZ/930Got4=;
+	b=YliI3i7a3G390B7AAPU+YKwDMz035CYpQ8zWO7GUDRm2xew0oNiTOzE+iYFRPZhU6Xgm
+	 zolcsTQNG7qvcbOhJlnrtGN6YKsBRdXeZrADJfJVTVngBwHoSz+jXTxPFNumQRCc/yXyV
+	 K/i2zjwDKJy4qOp/X7mCbMMYSBmn7S110mQIRddOVysVDZKiaXip03doWADPsWJc27cu1
+	 xswuM2Y7vrbPIEwUAvXtybsPRDHWiJsjUwV9Qf9eq0duY3jlzgnk2BHwtlN8zHcyci6rU
+	 CO7mDtJkBF0P5/7UUtBJBkaxJzt4icKcWNtqJR6EGqZPGrSewmsin0oYlJwh8+Togqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1W6UIXNV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r7Y2LT78;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D148606A322;
-	Fri,  4 Dec 2026 12:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9972E606A322;
+	Fri,  4 Dec 2026 12:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1W6UIXNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E481F000CE;
-	Fri,  4 Dec 2026 12:05:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r7Y2LT78
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1275D1F000C2;
+	Fri,  4 Dec 2026 12:06:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385959;
-	bh=/vfXaA3HrJ4A7tdb4YB52K/5bOmY63ZpNF9Ipt2TZ/4=;
+	s=korg; t=1796385961;
+	bh=isCfEDQa2R1VBmGkPNX4qC5RnQj494eEoBZ/930Got4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1W6UIXNVIv39q33cAJAEpeQjlETtDftSVLmSq9a6tlRwJlZqK75WhkKXoOlBZNlhO
-	 sHJNkbx+heHJaatT7/suBEuWGDmh5CiWe7RT6ExX66ZMdwg1ObiXGL6eXBRWMf/FmZ
-	 mO6dqxjFURrhi9H+nQ5Rnmw0Ju1vBq5QnokKlLag=
+	b=r7Y2LT781FSZs+EB5aHaCccBTPUzNmFxfY2PtXNcQQoGkYxVtAB6P/KjQQMc6DzZb
+	 e/CnYaJknRa3Qhayc7XOiqMdT/WrNMKz04GLvY51joGfldsTUrnLOao10RweXgEgDW
+	 lAHo9orXLIgX2wVSwCbniYaOwFksYh2HAK6MCE+g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Andrea Parri <parri.andrea@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Kayra Cizmeci <kayracizmeci@gmail.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
+	Mark Bundschuh <mkbund@amazon.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Damien Le Moal <dlemoal@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0724/1167] sched/core: Fix cpuset_mutex double unlock in __sched_setscheduler()
-Date: Fri,  4 Dec 2026 19:02:31 +0900
-Message-ID: <20261204100720.931089191@linuxfoundation.org>
+Subject: [PATCH 6.6 0725/1167] dm: fix infinite loop in dm_blk_do_report_zones()
+Date: Fri,  4 Dec 2026 19:02:32 +0900
+Message-ID: <20261204100720.958226428@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,168 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Mark Bundschuh <mkbund@amazon.com>
 
-[ Upstream commit f7141257dd67d4936f906a6cfd1d0007721f6898 ]
+[ Upstream commit 648320de920b30ae1730bbf0e8b86c0df0fb490a ]
 
-A sched_setattr() with SCHED_FLAG_KEEP_POLICY on a SCHED_DEADLINE task
-unlocks cpuset_mutex twice if the task's policy changes concurrently:
+If the device underlying a zoned target is removed, its capacity is set
+to 0 and blkdev_report_zones() returns 0 without reporting any zones.
+The mapped device keeps its old capacity, so args->zone_idx and
+args->next_sector never advance and dm_blk_do_report_zones() loops
+forever. On non-preemptible kernels this causes soft lockups and RCU
+stalls.
 
-  WARNING: bad unlock balance detected!
-  7.4.0-rc1 #1 Not tainted
-  -------------------------------------
-  repro/126 is trying to release lock (cpuset_mutex) at:
-  [<ffffffff9a17cacc>] __sched_setscheduler+0x9cc/0xc40
-  but there are no more locks to release!
-  ...
-  Call Trace:
-   print_unlock_imbalance_bug.part.0+0xfb/0x110
-   lock_release+0x286/0x2e0
-   __mutex_unlock_slowpath+0x1a/0x400
-   __sched_setscheduler+0x9cc/0xc40
-   __x64_sys_sched_setattr+0xa3/0x1b0
-   do_syscall_64+0x106/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+The following sequence of commands triggers the hang:
 
-__sched_setscheduler() samples p->policy before taking any lock, and
-restarts from the recheck label if p->policy differs under the rq lock.
-The restart drops cpuset_mutex but leaves cpuset_locked set, so a pass
-that no longer needs the mutex still unlocks it on its way out:
+modprobe scsi_debug zbc=managed dev_size_mb=1024 zone_size_mb=64
+udevadm settle
+echo '0 2097152 linear /dev/sda 0' | dmsetup create lin
+echo 1 > /sys/block/sda/device/delete
+blkzone report -o 0 -c 1 /dev/mapper/lin
 
-  CPU 1                                CPU 2
-  __sched_setscheduler(KEEP_POLICY)
-    policy = p->policy /* DEADLINE */
-                                       __sched_setscheduler(SCHED_OTHER)
-                                         p->policy = SCHED_OTHER
-    cpuset_locked = true
-    cpuset_lock()
-    rq = task_rq_lock(p)
-    oldpolicy != p->policy
-      cpuset_unlock()
-      goto recheck
-    /* no cpuset_lock() this time */
-    ...
-    if (cpuset_locked)
-      cpuset_unlock()
+Fix this by returning -EIO when a target reports no zones. The target
+always maps args->next_sector, so a zero return means the underlying
+device no longer covers that sector.
 
-Without CONFIG_DEBUG_MUTEXES, or CONFIG_DEBUG_RT_MUTEXES on PREEMPT_RT,
-nothing warns. The second unlock still clears the owner field regardless
-of who holds the mutex, so another task can lose cpuset_mutex inside its
-critical section. Entering SCHED_DEADLINE needs CAP_SYS_NICE, but a
-racing caller that owns the task does not need it if it samples a policy
-other than SCHED_DEADLINE.
-
-Clear cpuset_locked when dropping the mutex for the restart. This should be
-safe because the flag is only tested on the paths leaving the next pass,
-after that pass has set it again if it took the mutex.
-
-The following program, run as root, reproduces the splat, which no longer
-appears with this applied. On PREEMPT_RT it crashes the kernel within
-seconds, which this also fixes:
-
-  #define _GNU_SOURCE
-  #include <pthread.h>
-  #include <stdint.h>
-  #include <sys/syscall.h>
-  #include <unistd.h>
-
-  struct attr {
-      uint32_t size, policy;
-      uint64_t flags;
-      int32_t nice;
-      uint32_t prio;
-      uint64_t runtime, deadline, period;
-  };
-
-  static volatile int stop;
-  static volatile pid_t target;
-
-  static void set(struct attr a)
-  {
-      a.size = sizeof(a);
-      syscall(SYS_sched_setattr, target, &a, 0);
-  }
-
-  static void *sleeper(void *arg)
-  {
-      target = syscall(SYS_gettid);
-      while (!stop)
-          usleep(1000);
-      return arg;
-  }
-
-  static void *switcher(void *arg)
-  {
-      while (!stop) {
-          /* SCHED_DEADLINE, 2us every 1s */
-          set((struct attr){ .policy = 6, .runtime = 2000,
-                             .deadline = 1000000000,
-                             .period = 1000000000 });
-          set((struct attr){ .policy = 0 }); /* SCHED_OTHER */
-      }
-      return arg;
-  }
-
-  static void *racer(void *arg)
-  {
-      /* KEEP_POLICY | KEEP_PARAMS */
-      while (!stop)
-          set((struct attr){ .flags = 0x18 });
-      return arg;
-  }
-
-  int main(void)
-  {
-      pthread_t t[5];
-      int i;
-
-      pthread_create(&t[0], NULL, sleeper, NULL);
-      while (!target)
-          usleep(100);
-      pthread_create(&t[1], NULL, switcher, NULL);
-      for (i = 2; i < 5; i++)
-          pthread_create(&t[i], NULL, racer, NULL);
-      sleep(30);
-      stop = 1;
-      for (i = 0; i < 5; i++)
-          pthread_join(t[i], NULL);
-      return 0;
-  }
-
-An LLM helped find the PREEMPT_RT crash and write this patch and its test.
-
-Fixes: 111cd11bbc54 ("sched/cpuset: Bring back cpuset_mutex")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Waiman Long <longman@redhat.com>
-Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Fixes: d41003513e61 ("block: rework zone reporting")
 Cc: stable@vger.kernel.org
-Link: https://sashiko.dev/#/patchset/20261016062629.2102883-1-sh_def%40163.com
-Link: https://patch.msgid.link/20261102134606.242743-1-parri.andrea@gmail.com
-[ sashal: Applied the same one-hunk change to __sched_setscheduler() in kernel/sched/core.c, since the upstream file for that function doesn't exist in this tree. ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+[ Context differs due to commit: fdb9aed869f3 ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/md/dm-zone.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ae06385109049..d777139c7a909 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -7810,8 +7810,10 @@ static int __sched_setscheduler(struct task_struct *p,
- 	if (unlikely(oldpolicy != -1 && oldpolicy != p->policy)) {
- 		policy = oldpolicy = -1;
- 		task_rq_unlock(rq, p, &rf);
--		if (cpuset_locked)
-+		if (cpuset_locked) {
- 			cpuset_unlock();
-+			cpuset_locked = false;
-+		}
- 		goto recheck;
- 	}
+diff --git a/drivers/md/dm-zone.c b/drivers/md/dm-zone.c
+index eb9832b22b14e..c7d373afa0f4e 100644
+--- a/drivers/md/dm-zone.c
++++ b/drivers/md/dm-zone.c
+@@ -42,6 +42,8 @@ static int dm_blk_do_report_zones(struct mapped_device *md, struct dm_table *t,
+ 					      nr_zones - args.zone_idx);
+ 		if (ret < 0)
+ 			return ret;
++		if (!ret)
++			return -EIO;
+ 	} while (args.zone_idx < nr_zones &&
+ 		 args.next_sector < get_capacity(disk));
  
 -- 
 2.53.0
