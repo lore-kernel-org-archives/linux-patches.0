@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386269;
-	b=5VZ2qK0SrTIy7q5oFaB9JSIeQDFZunfsw4jxAcv5NiUzixYUPZQxWOWxwuoN4QevggaA
-	 dmxMn3emwf7Mt+KZwHUyySVQPWellDO7XxdLviM4FN3tKbpMiF9mvI/d1MX0OI0cHWI+f
-	 vIw0NrlQ2QeO+5WSymUWVjfRCrNgYxqna41OVJO9fBktIuyyDj+j0PCDjY9eJIga0wSZW
-	 SOiz2AhzPojv8Ha49X1rFebfiNUfKw/1AmUejPqtUZc9G2oODlzE+DQGr7z59OOmKZ9on
-	 eJI9CR9P5sXmSrx7nXkSonvpR9yOTGop5WYJboaTBFYcufBniNBKlSeBXXBayhtZ/AA==
+	t=1796386272;
+	b=DvmqDUVAct2vC6KvUlqqnTWPq2RVOXyyhWBF8xOMC3yItq9esQZlkD5ZimkHfcMrtQmd
+	 KoJ8u5plgfG4DH49DBAZqh5JVE5DaPHVMjEpKxphefw/3E1c2JppwdQwoOFl65FxkiGJ1
+	 EP57dD2NFm6MzD1biG7QP6QegaMX6/RV09/O9D0tBsnMe58paEFSA1LNenMDRnPpPnwa9
+	 I2pBr21PrI2TttnPU3ewU8LERdSBnat+NvOEMceUO544l9Rvck2RPhXWas9sybZ1lgfTI
+	 Ap1XNICRt91CSMLG4Oes6UEsHIMOcDGBXtL7GdijduOPJB0YqD6fRFX28uLQeNfQwRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386272;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AKmZXp5t6ky//McK2FZNgUh/w3Q1LWf68yaaXId9TQM=;
-	b=i8IYfO1NH9hgsQQDMt2dgpG/LaT5sWSbwoZp0umXimcIpU2V5VFWAvvRDatwxDvV45Rz
-	 +GNWTPqJ/hdf60T3ZXoEpZ8924T6UOr2OyK2TbuXRQog68Vl0/CDZIf3wN05yabHOqh++
-	 8myBjD+DFaTQEA9Nu8KQiWZPyYwpc2fKVdMsO8iOBLM9cTaMpdaNG8LdB4N0C/uxZg52p
-	 EoZcZN09SZSOpM6n+VQtNsKLRlct5nQILqqFTdb5VJLY8MlXlrP5qXZu8kZlnR8EsBjX6
-	 P7nwwtiYNidS9BTCfpzzUfgg+oemFCy1NBS7zsLPnR66iRg7r5P3+X5TRXncYrMksjQ==
+	bh=xJPZlCJwDlVbrdsoG0488V7OyxAJizz8cmxUro0X8eQ=;
+	b=r3WCYCbTNMURtTPBoEXI9jFlCzgg1cixfunZp4/nY3NStWwgirm3Ndpig3XgI/pQRQ6U
+	 OSlN/f0TTy+bO0g9E4kOh2Dbn2FQ459jMnNPpN026ECHLK9sDez8LSkn3tiYbbTx2CFso
+	 Le2NlL42MqWxIpX4lnMeR96MTe5ZDdqii3TsNvEyfSPuQU0KRWAhaB1HjloiTYBlvfN6w
+	 6MnbMeRhGlZ7IFgRwK9cTSg3UsAX+J7b5hyvTqQAZMn5GVgq06/KLzC/BsSr3MYST5PZQ
+	 Gfn7FP6ypyXs72+cZ2sCx13oo5ooCKomVH+ZULPG3L5tpENmOGCUAhpS/lEQp7FJJEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DwZ0emEw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eZrvRt+i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C7E606A6AA;
-	Fri,  4 Dec 2026 12:11:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9B3606A336;
+	Fri,  4 Dec 2026 12:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DwZ0emEw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D1BB1F00937;
-	Fri,  4 Dec 2026 12:11:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eZrvRt+i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C931F00931;
+	Fri,  4 Dec 2026 12:11:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386269;
-	bh=AKmZXp5t6ky//McK2FZNgUh/w3Q1LWf68yaaXId9TQM=;
+	s=korg; t=1796386271;
+	bh=xJPZlCJwDlVbrdsoG0488V7OyxAJizz8cmxUro0X8eQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DwZ0emEwft84UqJ5jrAKcAZl40S04YpkTDUfQ+Yn+a9l2V9NHe6fZA/cHCtOiTjNN
-	 2lQiNpLoXm9Zo3lGTWEFXElRljD09FOlD2sKF+QT6dSL4J+MJXSoADVr4MZrhtT6o2
-	 MTZRLjT44r2AODdVm3UVZKwPgsA1NnBvA8VaO4DA=
+	b=eZrvRt+io+gbGlDj3h4437xdEUg1izFlmWhxOLy1JT2TFbLsWJYLNp6DRo17vZwc3
+	 B9cHlOdrfxVFmoWvenCi3bmpzZ68PsytWKvEIyQpUdc56PFIsYQd0a4bF8mn1Q8zub
+	 yemDtt4Qn5cko2l6bz+azUn31DoB4eErNfZp4QeQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -48,9 +48,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0891/1167] HID: sensor: custom: Set owner for misc device
-Date: Fri,  4 Dec 2026 19:05:18 +0900
-Message-ID: <20261204100725.402969700@linuxfoundation.org>
+Subject: [PATCH 6.6 0892/1167] HID: sensor: custom: Disable sensor before hub close on removal
+Date: Fri,  4 Dec 2026 19:05:19 +0900
+Message-ID: <20261204100725.432426347@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -74,10 +74,11 @@ Content-Transfer-Encoding: 8bit
 
 From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit 452a24b2c2ed95aa246fcb3fcaf74a97a95c02a4 ]
+[ Upstream commit 6e66d69837cf07a00cbcdeb6198e08332b422b6c ]
 
-Set .owner in the misc-device file operations so open file descriptors
-keep the module loaded until their release callbacks have completed.
+When removing an enabled sensor, set its power and reporting states to
+off before closing the hub. Keep the field descriptors alive until the
+state update has completed, and release the hub's open reference.
 
 Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
 Reported-by: Semyon Maryasin <simeon@maryasin.name>
@@ -90,21 +91,27 @@ Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-custom.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/hid/hid-sensor-custom.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
-index 635ab761dcb0e..d993e0b2bb65d 100644
+index d993e0b2bb65d..7cd85fc8f2d3e 100644
 --- a/drivers/hid/hid-sensor-custom.c
 +++ b/drivers/hid/hid-sensor-custom.c
-@@ -720,6 +720,7 @@ static __poll_t hid_sensor_custom_poll(struct file *file,
- }
+@@ -1054,6 +1054,13 @@ static int hid_sensor_custom_remove(struct platform_device *pdev)
+ 	/* Remove enable_sensor first as it uses fields via power_state/report_state. */
+ 	sysfs_remove_group(&sensor_inst->pdev->dev.kobj,
+ 			   &enable_sensor_attr_group);
++	mutex_lock(&sensor_inst->mutex);
++	if (sensor_inst->enable) {
++		set_power_report_state(sensor_inst, false);
++		sensor_hub_device_close(hsdev);
++		sensor_inst->enable = false;
++	}
++	mutex_unlock(&sensor_inst->mutex);
+ 	hid_sensor_custom_remove_attributes(sensor_inst);
+ 	sensor_hub_remove_callback(hsdev, hsdev->usage);
  
- static const struct file_operations hid_sensor_custom_fops = {
-+	.owner = THIS_MODULE,
- 	.open =  hid_sensor_custom_open,
- 	.read =  hid_sensor_custom_read,
- 	.release = hid_sensor_custom_release,
 -- 
 2.53.0
 
