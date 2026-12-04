@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384997;
-	b=FtIh9W4txfya65fXc3pPSGqqfhLOa71+928XHERPS3Z2Ad3+7ri/erLW6i20KF2rOCfd
-	 0D5L4Wj6wMbI/QUhTj9k0zrUtYcqhlS3b4F70CCjMV1yZtlhWwta5Is//yfrbB/NGIcqw
-	 mjlmQTvWovh3YGqo3szZ3nmBm/j+pT2kP7SOwg8qD4x8RZNMEM1fOgs+5B+qQrlD7HIUl
-	 20BUAelZ499WJL0fHqMQEu5F/7GG3S3ngKBnd0WfM7hcJkEXpr9FnAHv6q9KGCf8RaP7V
-	 V6b6l8gE8JjGkKT8jv4zCcMRbqDArq+HfPMIxk8gTD4QcYCrBUMJ9GMyWAHApIJsUJg==
+	t=1796384999;
+	b=hJDyeL4bZRA7a0BFwdfEHXPOyTuLRBA4Cb5jhzEh2k4M+Rmjz0qGlveOU84kmMj765Tl
+	 17t9lW8TU3wf4475zRRxUCyTYrJwH72At5hHXsNy24C4GFGs813ilwyi/3pOe7OnrLTfB
+	 OiLMuorsrOhiYq80/77x1z/u1QZrsK7XkeNFUizvyl+66aSFnMfEFxoSg6/PFCeuLIvGu
+	 ycOSasUbUog4p73ZkdfT6moXqZ1GYhXkT5gTZaShGifDuveRtqVdRlrMS/wOTPCDVq6cL
+	 ///PgZLGwIK8iuBehBOz9iJJjxs3SNCE5qmEaqi0mslUaE/6Ey+8OCvdw6dTgVxrBRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384999;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cQrKAcl04voOEGe37sUnSi3OCjTFr7Hdn83NmsnHcew=;
-	b=LTdoQCXlkkAEzHr61RVJHsWtOqjurBF4cbgwOh30avnlbUyFWqJo0BRlWESNfEjggqu6
-	 bAj4UG8ecDOYCxhX/a5A/8Uv6G40M2Vp9BWCDUc6UJTL1qBIRvdaH/8M30lZZJ6Uuu7Ij
-	 xXrd6At0dXM6icXFiYn6UXRu1grigUVxS/tnWmRU11HpwB75EK5rBioyRNmsaM6H5qqb2
-	 3/EehRGHMiUjyd6kMxlocRSD7Cse7NF7YtUzTAr/ohm5JQRzwoXfuIncw6lCEvXCEh7nE
-	 /zWyDbJELSzC1gL7t3D0YxwxwCNqQEbnvlf8oLvmrGk6KhDA07tJuTjOJwh24p7IHcw==
+	bh=vekW/8j/pUu/Yr7ALw0pEPXrUFKqY3WF8/lQNn7lJBU=;
+	b=ccnZNNmIwPcH8k2Z1Gl75E3g+7xU+rRzXy6kMtqqIzoUnLpf5Vaj8RoA10jKBTwlXKF/
+	 hde5F1s6eaCZ7gYhvDYLT3GDTZ15CX1MYurFkHBtIpufOxRx8Rx7eVULGZjYBmo/tH0iA
+	 Hgg4bezS5/QGq3Ltio8SYzJPEytecP2AzsVdKAv/4JZN0lZgfM3DdHfONiTIOXm9+30pz
+	 mNi9G+cBmLrvk2B4rjiMt9lHyDLw4IYufw0JS5hoCR8DDCTkPtf3FpcQLZRJJYBiTi31m
+	 ei1+t9kjuBGZey+cYi8gJFNphW+Xy0N4u9FKGun95rdv7bHQwHGgAakuMLdkFO9kgOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z3wvBCel;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s1JegUGt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 637C0606A322;
-	Fri,  4 Dec 2026 11:49:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D277606A322;
+	Fri,  4 Dec 2026 11:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z3wvBCel
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96CED1F000CE;
-	Fri,  4 Dec 2026 11:49:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s1JegUGt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E310E1F00897;
+	Fri,  4 Dec 2026 11:49:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384997;
-	bh=cQrKAcl04voOEGe37sUnSi3OCjTFr7Hdn83NmsnHcew=;
+	s=korg; t=1796384999;
+	bh=vekW/8j/pUu/Yr7ALw0pEPXrUFKqY3WF8/lQNn7lJBU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=z3wvBCel/82/rTyhnYoHX1b2TlhSjb5hrZDHC1wC488qnJSx77LItyY3WWas36Woj
-	 1a2L1SlsG1zdvHH3paMas0axCR4KWVxbdgwjI0kYrViuZKCxY+cMkvxpHgijJDpBh6
-	 W5NIwGXB7yqDt51ShUAEVh5MTO4hfgL47oCJBwjU=
+	b=s1JegUGtX8+GTits+bE0krKPnRyDszaWP2pMFRLLNqOGSYSoLrDCOC47YdlCwQPM1
+	 DuVQNyeOeoC6pHEN743dFxsyej4fz+hQgSSE6bfN+cKcZzBSHO5bBdHObwvSPYQZcv
+	 WmK7GxUkkRlo4xHbrf0yaUKD/jIlU8SZb6X5zKbU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	John Crispin <john@phrozen.org>,
-	Felix Fietkau <nbd@nbd.name>,
+	Melissa Wen <mwen@igalia.com>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Roman Li <roman.li@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0378/1167] wifi: mt76: mt7996: disable the RX NAPIs before the DMA cleanup
-Date: Fri,  4 Dec 2026 18:56:45 +0900
-Message-ID: <20261204100711.847929109@linuxfoundation.org>
+Subject: [PATCH 6.6 0379/1167] drm/amd/display: declare amdgpu_dm_atomic_state_template as an event class
+Date: Fri,  4 Dec 2026 18:56:46 +0900
+Message-ID: <20261204100711.874711561@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,56 +71,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: John Crispin <john@phrozen.org>
+From: Melissa Wen <mwen@igalia.com>
 
-[ Upstream commit 7a5a3843178c61d99d939b231318692d08fff79b ]
+[ Upstream commit 6c4f8c5cc00326f6c709bff0d640d504c90862ca ]
 
-mt7996_unregister_device() leaves the RX NAPIs enabled, so
-mt76_dma_cleanup() deletes enabled NAPIs and destroys page pools that
-are still bound to them. On rmmod, the kernel warns in
-__netif_napi_del_locked() for every RX queue and in
-page_pool_disable_direct_recycling(). Until the IRQ tasklet is disabled,
-an interrupt can still schedule a NAPI that was already deleted.
+Don't create an amdgpu_dm_atomic_state_template event since this is just
+a template. Declare the template as an event class that will be used by
+actual event tracers.
 
-Disable every RX NAPI that was added before the MCU exit and the DMA
-cleanup. This includes the host RRO queues: mt76_dma_init() skips them,
-but mt7996_dma_rro_start() adds their NAPIs later when WED is not
-active, so a check for mt76_queue_is_wed_rro() would miss them.
-
-Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
-Signed-off-by: John Crispin <john@phrozen.org>
-Link: https://patch.msgid.link/20261006205936.669125-27-nbd@nbd.name
-Signed-off-by: Felix Fietkau <nbd@nbd.name>
-[ sashal: Dropped the WED RRO context (the wed_rro.work cancel and mt7996_wed_rro_free() call) since they don't exist here; the hunk context uses rc_work and unregister_phy instead, with the same RX NAPI disable loop. ]
+Fixes: e8a982355f96 ("drm/amd/display: Add tracepoint for amdgpu_dm")
+Signed-off-by: Melissa Wen <mwen@igalia.com>
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Roman Li <roman.li@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+[ sashal: Changed the drm_atomic_commit type name to drm_atomic_state in TP_PROTO and the __field entry, since this tree still uses the older name. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/mediatek/mt76/mt7996/init.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../amd/display/amdgpu_dm/amdgpu_dm_trace.h   | 56 +++++++++----------
+ 1 file changed, 26 insertions(+), 30 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/init.c b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-index 6acd7c10d28aa..38eef6fa154ce 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-@@ -930,6 +930,8 @@ int mt7996_register_device(struct mt7996_dev *dev)
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h
+index 6ec98d240fef7..6ed9f34a1d289 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h
+@@ -310,36 +310,32 @@ DEFINE_EVENT(amdgpu_dm_plane_state_template, amdgpu_dm_atomic_update_cursor,
+ 	     TP_PROTO(const struct drm_plane_state *state),
+ 	     TP_ARGS(state));
  
- void mt7996_unregister_device(struct mt7996_dev *dev)
- {
-+	int i;
-+
- 	cancel_work_sync(&dev->dump_work);
- 	cancel_work_sync(&dev->reset_work);
- 	cancel_work_sync(&dev->rc_work);
-@@ -937,6 +939,10 @@ void mt7996_unregister_device(struct mt7996_dev *dev)
- 	mt7996_unregister_phy(mt7996_phy2(dev), MT_BAND1);
- 	mt7996_coredump_unregister(dev);
- 	mt76_unregister_device(&dev->mt76);
-+	for (i = 0; i < ARRAY_SIZE(dev->mt76.napi); i++) {
-+		if (dev->mt76.napi[i].dev)
-+			napi_disable(&dev->mt76.napi[i]);
-+	}
- 	mt7996_mcu_exit(dev);
- 	mt7996_tx_token_put(dev);
- 	mt7996_dma_cleanup(dev);
+-TRACE_EVENT(amdgpu_dm_atomic_state_template,
+-	    TP_PROTO(const struct drm_atomic_state *state),
+-	    TP_ARGS(state),
+-
+-	    TP_STRUCT__entry(
+-			     __field(const struct drm_atomic_state *, state)
+-			     __field(bool, allow_modeset)
+-			     __field(bool, legacy_cursor_update)
+-			     __field(bool, async_update)
+-			     __field(bool, duplicated)
+-			     __field(int, num_connector)
+-			     __field(int, num_private_objs)
+-	    ),
+-
+-	    TP_fast_assign(
+-			   __entry->state = state;
+-			   __entry->allow_modeset = state->allow_modeset;
+-			   __entry->legacy_cursor_update = state->legacy_cursor_update;
+-			   __entry->async_update = state->async_update;
+-			   __entry->duplicated = state->duplicated;
+-			   __entry->num_connector = state->num_connector;
+-			   __entry->num_private_objs = state->num_private_objs;
+-	    ),
+-
+-	    TP_printk("state=%p allow_modeset=%d legacy_cursor_update=%d "
+-		      "async_update=%d duplicated=%d num_connector=%d "
+-		      "num_private_objs=%d",
+-		      __entry->state, __entry->allow_modeset, __entry->legacy_cursor_update,
+-		      __entry->async_update, __entry->duplicated, __entry->num_connector,
+-		      __entry->num_private_objs)
++DECLARE_EVENT_CLASS(amdgpu_dm_atomic_state_template,
++		    TP_PROTO(const struct drm_atomic_state *state),
++		    TP_ARGS(state),
++		    TP_STRUCT__entry(__field(const struct drm_atomic_state *, state)
++				     __field(bool, allow_modeset)
++				     __field(bool, legacy_cursor_update)
++				     __field(bool, async_update)
++				     __field(bool, duplicated)
++				     __field(int, num_connector)
++				     __field(int, num_private_objs)
++		    ),
++		    TP_fast_assign(__entry->state = state;
++				   __entry->allow_modeset = state->allow_modeset;
++				   __entry->legacy_cursor_update = state->legacy_cursor_update;
++				   __entry->async_update = state->async_update;
++				   __entry->duplicated = state->duplicated;
++				   __entry->num_connector = state->num_connector;
++				   __entry->num_private_objs = state->num_private_objs;
++		    ),
++		    TP_printk("state=%p allow_modeset=%d legacy_cursor_update=%d "
++			      "async_update=%d duplicated=%d num_connector=%d "
++			      "num_private_objs=%d",
++			      __entry->state, __entry->allow_modeset,
++			      __entry->legacy_cursor_update, __entry->async_update,
++			      __entry->duplicated, __entry->num_connector,
++			      __entry->num_private_objs)
+ );
+ 
+ DEFINE_EVENT(amdgpu_dm_atomic_state_template, amdgpu_dm_atomic_commit_tail_begin,
 -- 
 2.53.0
 
