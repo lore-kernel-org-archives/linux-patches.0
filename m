@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387063;
-	b=XkBYw8NJbm7z8Edavugset1ppe3NbyrGD5isT0zTkBQzgYoihPA5h/pR7TMGBJAfR7UY
-	 K2pu/Gw0zDpPdQDEf9Y7lZW/0Uvz1oU8LBdazbRQibpFwNanWT1ZwTymfAXo8bMB5M65T
-	 1Ye6eJagDDKwiF3Y23+J7kAuwkeXmRlfad0ikSAqCirdgRP+Zeq+nBTY0F3OD771T8pcV
-	 4KbcBmrSaF3xLhIYhGPFuvAKijdL3FZJC9LJkMn56QAb3477aDL9KzON4aqss0TPxfO9+
-	 YczXOfIhoqOGd7q1C1+i7uf3Ku/ouknHQ9kR8+4yvMSSsqxGRxZ8JmdZUTKZYmVEYJQ==
+	t=1796387065;
+	b=iIu7q4OnfkqBfv5RuHDwieJDlLRO1PNDmWGp7VCSMCpTuq+l88spLdeNXAWzhHQiJh+b
+	 QMfyg1mVTZvXXNaW0H87dWnk3WZOdB/2hN5ShbPdPpXFZc1GhMLpTyEv6/uejQfVQtfFs
+	 TJeiwBq5hdsy3PEgTQ5iFNDuu3p/b/fJZ9n/3M8VwGV2kbkzVCuBIA8NlgBkGpIBU6U1J
+	 3Zyg0czMIJa+57tP7ehEMqthxcZboKrPpqVXWTuiYqGcZRF9aoD+InjJP5hD8HcnINLC+
+	 SLvVTeN/fvouY8sprPtb1F8X2cdwTkDHzyIwzRZV+ycdkAFM5osJKV8K1Fg8oSdfabA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387065;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eD13hTUtPSiM8JhxOMsZYFUuNW/oe8wWxnBeB8/zq9Y=;
-	b=0eKdn8gzOIHeQTKiQ+cMXFazSB8SgL1vCTwUAXE1GLxS5X4WHoI6luhBqo1FSGJxLIM/
-	 iw6tq9JTzGt+mLQ5jBi0P06HANvHwGlZw7sGExvqYl93Pour9W5EqY9Csz2syAXSCrOvU
-	 NA0YT8OQXk+L4JTZoQwr39Mqaeynk8JNpnmpsPqktdPilHiMNNzc3zDzVn3Wuz3zvK0FY
-	 i/VtL2yyq6Z4dWTWNEuEsE/vt8Wqh5DaAY2di/EP54A0lCsn9NtE3VxBnHTD+OfNz4ViA
-	 4i5cQDD/Xp2UBCWicCUJ9EGzvX1hHdmd9FAfUKNLigbHk7Y6ZeJr4AEqEH6N0gBUs4w==
+	bh=Jba0JDLCBDnnKUOHqSRNskWX9svTU7DPmIVEUFXpAmY=;
+	b=5ibcvrdjVkccXLWoGUkCgwhMXVsKPue+CiJMGWW9gikAeGQN4xKZkfLIiUG2PeiakTw3
+	 X59Mz9YEl1k8h8JwK/1AsZLpJDh3OkC8cIgP2IiD5ptq2GvHAshJVsjOEnEWfThnE6a8k
+	 DryAhauZ1UiCZU2pgGwN9NRZHXNh7YxfNtiOp4J7utzbVSrvvG6V9F7EgeLtWrI2JMXgL
+	 5UpYJLUT2S4NnIjY+LrhHRxP/sCsMuGpa4EqfgGN6X2ZInmxjKisypfRnORw2xXJgQY1i
+	 m9h0s1FZlpuxVlXuWXGlZbhUzDtbBjNW4JU8/KM0UG7LBrjgYMvyMqmqO/cOfZmMwOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qwo58wej;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2YGvoAEJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9575606A322;
-	Fri,  4 Dec 2026 12:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD009606A322;
+	Fri,  4 Dec 2026 12:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qwo58wej
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 219F01F000C2;
-	Fri,  4 Dec 2026 12:24:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2YGvoAEJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EFD51F000C2;
+	Fri,  4 Dec 2026 12:24:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387063;
-	bh=eD13hTUtPSiM8JhxOMsZYFUuNW/oe8wWxnBeB8/zq9Y=;
+	s=korg; t=1796387065;
+	bh=Jba0JDLCBDnnKUOHqSRNskWX9svTU7DPmIVEUFXpAmY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qwo58wejbgyjT9W2Jg5rTKul75GDd2guaGwQBDA1E5wwfQGXDTL9FTnu2ltfmCmbp
-	 ZAcEVy8ue/JQZuPoslyqGF4zYA24SlbN3yvbgktKnit4lZizIXqSCFFlppP5IdhiPE
-	 O3HTK6VJs5UOwxONRt3FV8MZmFcv8+HrGLXh7T4I=
+	b=2YGvoAEJUtx2zAKudbY6Dlvvwy0wEBvzbLnZ4gCth4e4JQivDQaPxVK1tlHw3i4SF
+	 rGKjRMzqSCMEDFVM3yJvcr3HppcYmy98d7+W1aFZ7yNiSMfktLcFBASQapzjgvWWwO
+	 Iu2tXubDIesRbFuD+P0H53D3qMsii2vD/om0bi/E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
+	Kyle Zeng <kylebot@openai.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0119/1059] ASoC: wm_adsp: Prevent negative string length in wm_adsp_control_add()
-Date: Fri,  4 Dec 2026 18:54:10 +0900
-Message-ID: <20261204100647.303220304@linuxfoundation.org>
+Subject: [PATCH 6.1 0102/1059] tcp: wait for TIME_WAIT teardown before freeing per-netns ehash
+Date: Fri,  4 Dec 2026 18:53:53 +0900
+Message-ID: <20261204100646.848998319@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,54 +71,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 4d07af76ca41cc1a03240cd3b5f44dc428856214 ]
+[ Upstream commit 647b81ddefc6364290e67bf33c89d54971f8995e ]
 
-Check that avail does not become < 1 in wm_adsp_control_add(). This
-prevents overflows during subsequent operations.
+inet_twsk_kill() removes a TIME_WAIT socket from the established hash
+before it finishes using the ehash lock, hashinfo and bind tables, and
+before it drops the death-row reference. A running timer can therefore
+unhash its socket before inet_twsk_purge() reaches it. The purge cannot
+synchronize with that timer, and tcp_sk_exit_batch() can free the
+private ehash and hashinfo while inet_twsk_kill() is still using them.
 
-The main aim is to trap a negative value in avail, but a zero length
-would mean that the control ends up without a name, so 1 is the smallest
-valid value.
+An unprivileged reproducer using user and network namespaces, a private
+TCP ehash and a FIN_WAIT2 timer triggers a KASAN slab-use-after-free in
+inet_twsk_kill(). The allocation and free stacks point to
+inet_pernet_hashinfo_alloc() and inet_pernet_hashinfo_free().
 
-Fixes: b7ede5af62ab6 ("ASoC: wm_adsp: Take prefix into account in control name length")
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261104133322.1085061-1-rf@opensource.cirrus.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Wait for an RCU grace period after purging the whole batch, if one
+netns in the batch uses a private ehash. TIME_WAIT removal runs with
+bottom halves disabled, so this also waits for removers that were
+already invisible to the purge. Keep the wait under
+tcp_exit_batch_mutex, before freeing any private hashinfo.
+
+The same window exists with the shared tcp_hashinfo. There, the
+hashinfo memory stays valid, but tcp_sk_exit_batch() can decrement
+tcp_death_row.tw_refcount from 2 to 1 before inet_twsk_kill() drops its
+own reference. This triggers the WARN_ON_ONCE() in tcp_sk_exit_batch(),
+then a refcount_t "decrement hit 0" warning from inet_twsk_kill().
+
+Adding a grace period for the shared case would be costly on busy
+hosts. It is not needed: struct net is freed by a later cleanup_net(),
+after the synchronize_rcu() in ops_undo_list(), so inet_twsk_kill()
+can safely drop the last tw_refcount reference itself.
+Use refcount_dec_if_one() and only warn if tw_refcount is not 1
+after a grace period.
+
+Fixes: d1e5e6408b30 ("tcp: Introduce optional per-netns ehash.")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[edumazet: only call synchronize_net() if one netns in the batch uses a private ehash,
+ use refcount_dec_if_one() to avoid a false WARN with the shared ehash]
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261030075843.2567707-1-edumazet@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/wm_adsp.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/ipv4/tcp_ipv4.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/wm_adsp.c b/sound/soc/codecs/wm_adsp.c
-index bc9798ea5a25e..74a9db5ecc8f2 100644
---- a/sound/soc/codecs/wm_adsp.c
-+++ b/sound/soc/codecs/wm_adsp.c
-@@ -42,6 +42,9 @@
- #define adsp_dbg(_dsp, fmt, ...) \
- 	dev_dbg(_dsp->cs_dsp.dev, "%s: " fmt, _dsp->cs_dsp.name, ##__VA_ARGS__)
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 0e6d03af09e5b..c88228c76920d 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -3392,6 +3392,7 @@ static int __net_init tcp_sk_init(struct net *net)
  
-+#define adsp_warn_once(_dsp, fmt, ...) \
-+	dev_warn_once(_dsp->cs_dsp.dev, "%s: " fmt, _dsp->cs_dsp.name, ##__VA_ARGS__)
-+
- #define compr_err(_obj, fmt, ...) \
- 	adsp_err(_obj->dsp, "%s: " fmt, _obj->name ? _obj->name : "legacy", \
- 		 ##__VA_ARGS__)
-@@ -630,6 +633,13 @@ static int wm_adsp_control_add(struct cs_dsp_coeff_ctl *cs_ctl)
- 		if (dsp->component->name_prefix)
- 			avail -= strlen(dsp->component->name_prefix) + 1;
+ static void __net_exit tcp_sk_exit_batch(struct list_head *net_exit_list)
+ {
++	bool synced = false;
+ 	struct net *net;
  
-+		if (avail < 1) {
-+			adsp_warn_once(dsp,
-+				       "%.*s: ALSA prefix too long: control not created\n",
-+				       cs_ctl->subname_len, cs_ctl->subname);
-+			return -EINVAL;
+ 	/* make sure concurrent calls to tcp_sk_exit_batch from net_cleanup_work
+@@ -3406,9 +3407,27 @@ static void __net_exit tcp_sk_exit_batch(struct list_head *net_exit_list)
+ 
+ 	tcp_twsk_purge(net_exit_list);
+ 
++	/* inet_twsk_kill() unhashes a twsk before it is done with ehash
++	 * and bhash, and before it drops its tw_refcount reference,
++	 * so tcp_twsk_purge() can miss it. Such callers run with BH
++	 * disabled: wait for them before freeing a private ehash.
++	 */
++	list_for_each_entry(net, net_exit_list, exit_list) {
++		if (net->ipv4.tcp_death_row.hashinfo->pernet) {
++			synchronize_net();
++			synced = true;
++			break;
 +		}
++	}
 +
- 		/* Truncate the subname from the start if it is too long */
- 		if (cs_ctl->subname_len > avail)
- 			skip = cs_ctl->subname_len - avail;
+ 	list_for_each_entry(net, net_exit_list, exit_list) {
+ 		inet_pernet_hashinfo_free(net->ipv4.tcp_death_row.hashinfo);
+-		WARN_ON_ONCE(!refcount_dec_and_test(&net->ipv4.tcp_death_row.tw_refcount));
++		/* Without a grace period, a concurrent inet_twsk_kill() might
++		 * still hold a tw_refcount reference. Let it drop it: struct net
++		 * is freed by a later cleanup_net(), after an RCU grace period.
++		 */
++		if (!refcount_dec_if_one(&net->ipv4.tcp_death_row.tw_refcount))
++			WARN_ON_ONCE(synced);
+ 		tcp_fastopen_ctx_destroy(net);
+ 	}
+ 
 -- 
 2.53.0
 
