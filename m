@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384404;
-	b=38rUrJLxcT2yhAaiMUmYe05vSY7WVlcWehj2v/MQ/fO/P2svmU23vmeSsjZE7o1VUwtX
-	 oBALrqsxIdb4tkrPxf4YXNbIaUkKikngtJpRTL5XeqtpDd13pdK+jkQlmLjqE06L9Ymcn
-	 Qamu1AmhaPU9tRa98GTqJcpRNe1C+XI9f9WuVo0Yugcww9neAvBibkKne8uvsyz7e78hv
-	 p/KIXGqZMzvvu85l8dMuZX+e427bt1hAGs2Hi7uROwJCpa3tbUs+VGHdJxO79dKxT7T09
-	 NXEI/GuAsE48ZulqBVVckZsQPiAJSZy1bLStzA8rlbISVgzBWEnRkMYBTsJsmctjaxg==
+	t=1796384406;
+	b=PKFj9pHKO84gSVXxHHC7GOzEM0EZE3pW7v4neTehpfq3oQaJBjvbPnB08M/msbnXr+pR
+	 hkTK+3NMqdaeVrXL+ng/GXfT0p2oA29G48IScUu6xbharQhdUTA3iKV7aJ1Re9UX6Ajof
+	 B710Z9zrWuLeAhHIdcwtd4/aF3EtOlAzfkwB0iQcibn962WtTKY/tGrobMn7JpbL5Q7jG
+	 /25yHX8eOu0LCqvhK36ttf6zMMtPIqzx0wGky7h36uCfs03FiyGf134owY3195Ku+2Mco
+	 aYLYU2JjxvUzgGBUFKX+QaZ/a+pD/n3sKNtejmw7vtX8U5/oIl3LT8pLjEQeiv07jtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y08durELhEGdXg3s954dOvPIcDk/n0MorNjD/zY6lCI=;
-	b=qRvAh7BGOxQDloY8qAAxgG1Vp94FDMv/ZSVQnz/YjNvDD8M+gPEuGkDHjrgOVRt45wwj
-	 TreIf89sD/ElevV53c6F6ziRkeIxYSXSk6WwYyac3aBWkfsKwsBZn7tnPZceY+3F1EoiZ
-	 JvCXeHMYNOB15Mcs1fB0tLVxb4XzYYuDweXDxcR1GBh1jMfo/LIrkhvhwq0YqfsZkFZVm
-	 JZWxwvsdAclE8AicIrOljHiFy9Yhn8mLl8l3jCjXffp3WcvJ6EYhTC+16xaCN9H0kqY7C
-	 /dv0RM1k8lD9sLVbtZPXlSWcZ/6N7NI1h+C/FLl76N2ViXiTYKBv+lhjohTNoPSL80A==
+	bh=V0+hO6P3hiWnVDoY4OK9HtVsHfv43+YMCWXpWRF34AU=;
+	b=PVfMOIfkCV946yWyuWzX7beKdRfzgg7dt9Lsv3iNydA6TPwXpRb3nJEooT3D4ANf1D5N
+	 ucZB0cpyNyCDvRJBD0tsbaqn6mX4hVO0s5zB0ShHPw9ToYN4BpT+OUs+TAG6cdc1upIa6
+	 x2c/gDJky/Jy9Cs7ttjaO33+hnYtMJxOZyRrkrT7NcItlWY0d2ScMWj2t+lW1h44AnOIH
+	 G0vSud9fCZapzHW82+dNKxo0eZTa5xyARmtOVzh0+A7LBTCNkP/RmYspWNq/18qdxseNX
+	 SLuhz8D9n6ItVFWUmygYzaosQ67bgc3kzzAcjlkTPqQG2rDFOYKPCW6y5LL2s8oS2jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G56VRJ3a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXF1qNm8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B900A606A322;
-	Fri,  4 Dec 2026 11:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1E5606A334;
+	Fri,  4 Dec 2026 11:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G56VRJ3a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBDAC1F000C2;
-	Fri,  4 Dec 2026 11:40:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXF1qNm8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AE291F000C2;
+	Fri,  4 Dec 2026 11:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384404;
-	bh=Y08durELhEGdXg3s954dOvPIcDk/n0MorNjD/zY6lCI=;
+	s=korg; t=1796384406;
+	bh=V0+hO6P3hiWnVDoY4OK9HtVsHfv43+YMCWXpWRF34AU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G56VRJ3a+4NsebevAQmY8cwKBSkxQ6pEGQUKNpthApa/qg4E4LGnnD3XANnIHXNHL
-	 3UF4J5Rss+FxW/PV6Wfg84c6BZGyfZpoQDUNhF/hoQt9vDgiXs6sX4E24Xll9mvOaY
-	 5bi43vt1JsEMCK0lnGNAizeBEAdV3EdWWl41k99M=
+	b=cXF1qNm8jfM8RCKEtLPVkbUQjggJYizWx3afxyISyO1EqtPRRIJr246P+6C/ftEtx
+	 6NyB+p6vNFOeuhF37CDqXtjzlZSOSLQl+AxdmfNabl7aIbkh/fOCk4igSrtxFB6n+i
+	 CaDbVbl9mX820/u0mL3mlh/Oy28qdootuUxpcVQI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0134/1167] vhost-vdpa: initialize state before publishing cdev
-Date: Fri,  4 Dec 2026 18:52:41 +0900
-Message-ID: <20261204100705.576799953@linuxfoundation.org>
+Subject: [PATCH 6.6 0135/1167] ext2: only flush DIRSYNC directories on every change
+Date: Fri,  4 Dec 2026 18:52:42 +0900
+Message-ID: <20261204100705.602580318@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,57 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linfeng Sun <linfeng.sun.dev@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 4b03d1e7f13613af708441a061556de99891a516 ]
+[ Upstream commit 3f57fc2c49ed05ccfc56e4dc9eda41be95925bbd ]
 
-Initialize the completion and as hash buckets before cdev_device_add()
-makes the device accessible.
+Every change of an ext2 directory is written to disk before the system call
+returns, whether the directory is DIRSYNC or not: its pages with
+filemap_write_and_wait() and its inode with sync_inode_metadata().
 
-Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
-Assisted-by: OpenAI-Codex:GPT-5.6
-Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261011-fix-null-pointer-in-vhost_vdpa_release-v2-1-66ba929971ce@gmail.com>
+Writes which reach the device for 2000 files, and 200 directories, in a
+directory without DIRSYNC, with the flusher turned off:
+
+            create   rename   unlink   mkdir
+    before    4000     8000     4000     800
+    after        0        0        0       0
+
+In a directory with chattr +D the numbers are those of "before", before and
+after.
+
+commit bc943f4872a7 ("ext2: Don't flush page immediately for DIRSYNC
+directories") moved the flush from ext2_commit_chunk() to the new
+ext2_handle_dirsync().  The IS_DIRSYNC() check which was around it didn't
+move along.
+
+Fix by putting the check into ext2_handle_dirsync().
+
+Fixes: bc943f4872a7 ("ext2: Don't flush page immediately for DIRSYNC directories")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-b4-ext2-dirsync-v1-1-3dcd012d518d@toxicpanda.com
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vhost/vdpa.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ fs/ext2/dir.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index ac0da85b6df81..36e0c8b314593 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -1622,7 +1622,7 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
- 		return minor;
- 	}
+diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
+index b335f17f682f7..73c14858eabaa 100644
+--- a/fs/ext2/dir.c
++++ b/fs/ext2/dir.c
+@@ -445,6 +445,9 @@ static int ext2_handle_dirsync(struct inode *dir)
+ {
+ 	int err;
  
--	atomic_set(&v->opened, 0);
-+	atomic_set(&v->opened, 1);
- 	spin_lock_init(&v->config_lock);
- 	v->minor = minor;
- 	v->vdpa = vdpa;
-@@ -1646,16 +1646,17 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
- 
- 	cdev_init(&v->cdev, &vhost_vdpa_fops);
- 	v->cdev.owner = THIS_MODULE;
-+	init_completion(&v->completion);
-+	for (i = 0; i < VHOST_VDPA_IOTLB_BUCKETS; i++)
-+		INIT_HLIST_HEAD(&v->as[i]);
- 
- 	r = cdev_device_add(&v->cdev, &v->dev);
- 	if (r)
- 		goto err;
- 
--	init_completion(&v->completion);
- 	vdpa_set_drvdata(vdpa, v);
- 
--	for (i = 0; i < VHOST_VDPA_IOTLB_BUCKETS; i++)
--		INIT_HLIST_HEAD(&v->as[i]);
-+	atomic_set_release(&v->opened, 0);
- 
- 	return 0;
- 
++	if (!IS_DIRSYNC(dir))
++		return 0;
++
+ 	err = filemap_write_and_wait(dir->i_mapping);
+ 	if (!err)
+ 		err = sync_inode_metadata(dir, 1);
 -- 
 2.53.0
 
