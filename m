@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387846;
-	b=y2/t8aBsZJFCocbFUDTwpsm+s+BV8dVPqvbs8XXm4jwpMrR0N532mrnF7rnv9MfhptJx
-	 4STozlIAmRelrZGXOXuUFPTiXZn2YUjTcBPdjmTF7iB7fjRrkNMTsWHlPwGkh557AajLG
-	 /KdV/V6K0hBvyZDl1ZDE+dP/k1dgzgG8WOMHVB5pezcKUNNUok+ssCJwdfCdW79nTxZdx
-	 T703NUrQYrnzvgnxN2O8JHWLl5bx0SwYGKegdjoOgkL8FAQO/nhJovnWNOYBGFe578UvQ
-	 kVCEfTx4KK+cS9Rv6DnTmkIno7k9FpLvjohbeQRDNP1Rm1MGmaTeR6UMvqdD1ZjLTvg==
+	t=1796387849;
+	b=SeaP5tLOkbCsRA6HyKMYe0MqHVUK1N45EgGKS6d+NZvEKFF+5UYU+dKAWlM6VUscJlNV
+	 OtkKF/t+aAJH7pFgKBWGMRlIDR8d5U/Z/aqjxhbqrMTi7i3I+8C9+oVhr2nc9gm57Ox1p
+	 qiDBFi7O5cxt8TX6p439fMAAWfBFso8ujDc9Qzp0qv6nT8ks+LZGn87g3cG6TAfxjHZcn
+	 UgAEaDCxAhMqIyCqG6289QSE6J7Yp5HvqElrqY5lir7UtzrmXHanRqPhFYOQDO5i9IJej
+	 e2VpOvaA80qrxWV+Fhp2tytTMvsrwXGD+76FEBvweeG3lLD9cSQsVdpJQ2vfuMUqKqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387849;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ZPZ9raAbGiRGiMSJ7yp0d/SPajL5tWiwq9irnf76Kw0=;
-	b=QS/mc9utD04an9teDhtKYdFvpCdouEmSmAfAx9n+npmTtylh89rGHLL5fUWf6g7DecfX
-	 xEoLJau+qnrc6TICMOQGXumDaFJWd1YxOyP1UHCP/nVpzHJm63GAlG4VAf1vLYwwGtDcT
-	 89B5/OmEcN09MlLvbTpmU12hHK9rR4ODbOh6G3utL8oRf/oU1aCTlYZ8mvnKeqOn6X7/Y
-	 sjo6PlDHrK89Raw/kOOJbyjjj7s8AFsQw0ECc0DwzmmVW26KGozumZkxRHWsRRZhHRlVF
-	 aD8YSV4/pshhTXeRODpxTDGQK3LBZaKdlwH074v+Q0+BqgZ83iBPL3HAyzg450lrt3g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SJy3IDJPs0dkteC4T9sqVEkCYIX+j3TNcuMTQXDwbUQ=;
+	b=jTrsbW4rPjIFHJxocQvrAKfFe5A8O/Ca/CSPts4bq+EEh4l0Ut2oed9dEBakr1N+bubd
+	 vRhOAlmCXQUmcuXx9KKcpzspXPqzqFW4FTsG7fJn8A8RXSMpwqzxRk/UaCrEGk4Ntq2XN
+	 PglBg5u/+4sA/WuboFONv2GPDXtPV+6wkm7A1wueI/oVcdKIfWmipSOfSLBr6JStd3cxd
+	 R6og9ERT6masp3Z7ozz/NIX4A0scH36d02SaHMJU/gwE9nQYH4E5XUSdtgc35M5F1qSaO
+	 EkmKHvs7QGPfwQTno+r34DjtHZOeNMKgPb4I8XRmTGRsgd63hSh2BCRRvTowEmS1Lmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lnmKND2W;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gcocm1ud;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78410606A32F;
-	Fri,  4 Dec 2026 12:37:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22350606A335;
+	Fri,  4 Dec 2026 12:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lnmKND2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2921F00936;
-	Fri,  4 Dec 2026 12:37:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gcocm1ud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BB9E1F000CE;
+	Fri,  4 Dec 2026 12:37:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387846;
-	bh=ZPZ9raAbGiRGiMSJ7yp0d/SPajL5tWiwq9irnf76Kw0=;
+	s=korg; t=1796387849;
+	bh=SJy3IDJPs0dkteC4T9sqVEkCYIX+j3TNcuMTQXDwbUQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lnmKND2WUlDLsGJXUPZU425MT1omgOQ6b42JywrJkgeoQklHDvAYnNWJV0rFMo0Gt
-	 rzLUm4zu9myt6ydF3q2rapNoXdzMZMRsp9k4955cPH+dxC63u5hnyxehsphFsrCQwy
-	 GIBViWIDfqUpfJLZDnqxHcx/8s+x88po8vu154hk=
+	b=Gcocm1udUtugfpiy6POfWm2dJGouZNpoqwEcrhOQocrL6chwGJEUWMYohlOf4f3kp
+	 PxmSr4xU0C9vU2gfc8Dcw9NkOrZVUMdilaAWSAuswt175gY8wd2Zlnw7Pzwe7G6llx
+	 nHR9Z3EPKWK0KImCi7xXE7bXJZ2rLktpYk5L+wgk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0382/1059] platform/x86/amd/pmc: clear devm-managed pointers on remove to prevent stale reuse
-Date: Fri,  4 Dec 2026 18:58:33 +0900
-Message-ID: <20261204100654.189727988@linuxfoundation.org>
+Subject: [PATCH 6.1 0383/1059] ALSA: rawmidi: Drain input work before freeing the runtime
+Date: Fri,  4 Dec 2026 18:58:34 +0900
+Message-ID: <20261204100654.219368225@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -63,59 +62,70 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit c9ba86f5411730ebd333d94b9e1aa8f652dc743f ]
+[ Upstream commit 8c3529f0a8faaac7d73333486f69da1617ecc579 ]
 
-The driver stores its state in a single file-scope static struct
-amd_pmc_dev, which is reused on every bind. Its regbase, smu_virt_addr,
-stb_virt_addr and fch_virt_addr members are MMIO mappings created with
-devm_ioremap().
+The input runtime embeds event_work, so the work must be drained before
+close_substream() frees the runtime. The cancellation in
+snd_rawmidi_input_trigger() runs before close clears substream->opened,
+leaving a window for snd_rawmidi_receive() to enqueue more work.
 
-On unbind the driver core unmaps these mappings, but it does not clear
-the pointers in the static struct. Since the struct is not freed, the
-members keep pointing at the now-unmapped addresses.
+With a sequencer subscription to a USB MIDI input port, an in-flight
+completion can overlap the last subscription's midisynth_unsubscribe():
 
-On the next bind, the probe path re-maps a region only when its pointer
-is still NULL, so the stale pointer is reused and the following
-memcpy_fromio()/ioread32() touches freed MMIO, causing use-after-unmap
-crash. Clear these pointers in amd_pmc_remove() so the next probe re-maps
-them instead of reusing stale ones.
+1. snd_usbmidi_input_data() observes input_triggered and is delayed
+   before calling snd_rawmidi_receive().
+2. Unsubscribe enters close_substream(), clears input_triggered through
+   the provider trigger callback and returns from cancel_work_sync().
+   The substream is still opened.
+3. The completion resumes. snd_rawmidi_receive() takes substream->lock,
+   sees opened set and queues runtime->event_work before dropping the
+   lock.
+4. Close clears opened under that lock, closes the provider and frees
+   the runtime. Stopping USB URBs does not drain the raw-MIDI work.
+5. The queued work runs and snd_rawmidi_input_event_work() reads event
+   or substream from the freed runtime, causing a use-after-free.
 
-Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Fixes: 156ec4731cb22b ("platform/x86: amd-pmc: Add AMD platform support for S2Idle")
-Link: https://patch.msgid.link/20260929155609.1712638-1-Shyam-sundar.S-k@amd.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-[ sashal: Added four NULL assignments in amd_pmc_remove() after mutex_destroy(), since the function returns int and lacks the upstream deinit call used as context. ]
+Cancel input event_work again after clearing opened, before closing the
+provider or releasing the runtime's private data. Receive holds
+substream->lock through its opened check and work enqueue, so once close
+has cleared opened under that lock, no further receive can queue work.
+The final cancellation therefore drains any late work before the
+runtime is freed. Keep it outside the spinlock so a running callback can
+finish.
+
+Fixes: b3c705aa9e91 ("ALSA: rawmidi - Use workq for event handling")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://patch.msgid.link/pm-pmb-98489078ab56528d8e4a-v2-9408ce8c8f3c70b5c10d@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ sashal: Context-only adaptation: kept the older spin_lock_irq()/spin_unlock_irq() block instead of scoped_guard(), and added the same cancel_work_sync() lines right after the unlock. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/platform/x86/amd/pmc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/core/rawmidi.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/platform/x86/amd/pmc.c b/drivers/platform/x86/amd/pmc.c
-index ca3b874058ff0..9df5f7eb66115 100644
---- a/drivers/platform/x86/amd/pmc.c
-+++ b/drivers/platform/x86/amd/pmc.c
-@@ -1024,6 +1024,10 @@ static int amd_pmc_remove(struct platform_device *pdev)
- 	amd_pmc_dbgfs_unregister(dev);
- 	pci_dev_put(dev->rdev);
- 	mutex_destroy(&dev->lock);
-+	dev->regbase = NULL;
-+	dev->smu_virt_addr = NULL;
-+	dev->stb_virt_addr = NULL;
-+	dev->fch_virt_addr = NULL;
- 	return 0;
- }
- 
+diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
+index a1c4e280e7894..473b41a1a86a4 100644
+--- a/sound/core/rawmidi.c
++++ b/sound/core/rawmidi.c
+@@ -564,6 +564,9 @@ static void close_substream(struct snd_rawmidi *rmidi,
+ 	substream->opened = 0;
+ 	substream->append = 0;
+ 	spin_unlock_irq(&substream->lock);
++	/* Drain input work queued after the earlier cancellation. */
++	if (substream->stream == SNDRV_RAWMIDI_STREAM_INPUT)
++		cancel_work_sync(&substream->runtime->event_work);
+ 	substream->ops->close(substream);
+ 	if (substream->runtime->private_free)
+ 		substream->runtime->private_free(substream);
 -- 
 2.53.0
 
