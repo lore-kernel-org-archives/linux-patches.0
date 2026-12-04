@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384932;
-	b=Wxfb5zmN+EMnbPlW781ccwEhm2Ll0T9CFM9IJZ7gt5GclHBEjqnqJ6tekz4pu0lVMHdt
-	 3eSfgzMfz0MyV+wqMZ2hceWxmwxscl+t80l+/Y84d5wy4Bfz53b/PPBVkh15PBKSVgHXe
-	 y2zEXf8mbJ7kFUqu2bOC4SL22xbloyQ90v6rE9eN0yczQBsuxjAmbECqryXrrfDSJsG0e
-	 24FPEu7qFLEg4yriHmgqCC8PhhCQ4TDHL2QuXx98iAXtuRcQO9kkU13YKEQjE70nasSZF
-	 mdRXdrJ6OSnIyCXBdoe1yano5zkTatqsPqr7gm4fImfKDL4HIfM77bqTia6diihKQWQ==
+	t=1796384935;
+	b=zRMJNbaXhQPwVYvIbXOS9kRuotFAHUOxMeoy+SNLP9ml7ReOUlWi0Ysdlhc4n+NWWLKL
+	 nG0+GAdykyQQGXaJsoW7A8H964WJP56IGbp/QIWOmBk9ztaPwh7lkezJntyABDQ9MRfGq
+	 9adWOWyy49TAeIgJjkxFgrKXEpmvm8AdE9wdvbEJcI6rXVxqa3TN/d5Fi94wcXO8OfDvN
+	 L2KVIHkyA5QoAJw6ZwB3/IS2CumGSx55KiQAerMbBNW5oUNOMJ27mTPDU3qtJyt9obrSr
+	 9TqTWl2hpCOlNmyZrKBEZSAszumEVZtscbcIn9JYO5ZZQAbW0HwfkiRwIlOwnRj7lSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384935;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OuPaT3h+LgzWCSeFIiZKKK/m/wcTAxkMdAcAKiWHjTE=;
-	b=Ha4o3m4U99SCwHFqylaPObMAfp9mNd8ybp9ZxsRRXPVVMjqlayx/cy3ZSpB/QJ3leAvh
-	 Dbr4K/XBh/eO4EYOzMFW707XtQ7RiQ+6ghzVATrfgpYFH6Q7ld9UmNUrK3g2RrK5rTMqU
-	 DOIuz7INGUXqPIxdDkjkegd3BsqtnsbIMKKiL2/g/Sq0boOODN8FL2/LsHwkjTKLx1bBh
-	 3Gnom5n7UvN6m0uXSElpbggMC+F1ReTW9B31KBbuOTRB3bWPe25a5CEWJtTrR+Z4rBmP/
-	 wmioKgS3Q9/Dnk5MI2pJppYRVShaIAooeLtxFtWMJt+22HL79oZANtqD+ksRchQCFFw==
+	bh=BAIEyoZXz+226vmks7K38fjm2DSxB41lv/iWqnA3fQM=;
+	b=BLD+whaQ8ja16p0YaJto45KxerL3dIS/YUnojb99sNqATXFyKZ8b9xoCQ6L2McCh0n6v
+	 dXZO7JJwLmXA6F1z24prPNOhcXnObbN3+2x2wfOmp845Ip9Ek8Gek/wwZVGPAns9lz9Z/
+	 G3zakTS191ubl8KFXVBJD5sfcQ1ahWDC5HTG1IdD4Bw+vt+562wqGJcaEqSTrgXqIqBhQ
+	 QVxGBt5ov+G1udwQHouX4uiOqV8BG5qpZSTZb0PivlcjQnoNUbZy76C65Ow/bzQU3vTe4
+	 3eToj+tOloXvQXBRDROgR8AGL16SK2kLjmpR526ePH3Ge0eRQoHnmSBX2Y28rFAnyzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aPi0U5/o";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NnOzKIQT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322E3606A32F;
-	Fri,  4 Dec 2026 11:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFB3606A33A;
+	Fri,  4 Dec 2026 11:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aPi0U5/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993431F00934;
-	Fri,  4 Dec 2026 11:48:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NnOzKIQT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2241F000C2;
+	Fri,  4 Dec 2026 11:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384932;
-	bh=OuPaT3h+LgzWCSeFIiZKKK/m/wcTAxkMdAcAKiWHjTE=;
+	s=korg; t=1796384935;
+	bh=BAIEyoZXz+226vmks7K38fjm2DSxB41lv/iWqnA3fQM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aPi0U5/om3oapTURaN6tdsDPWIJDGEuhMb+XpbFV2LZDD97qHyRxuEb+u2jBmjbRy
-	 kRYIBCO2Bx8baq2TiyrXnWwfr0qu+PX9JBrFhiYL0zaKiyhX3gznzXGrsvxusYA3tX
-	 rlGp1/Zsl/Pnf6cURi1/MTNdi/tchp78T01/W3NY=
+	b=NnOzKIQTXlVwwUAdATLXNLVkXVWQ7VLi0SyYOZ5mmWVw2U/R2mLV4k0GEgVp/rmtO
+	 QlM22PlEMASaO+CjLaFEnSn2Znm9HXqtAM5q/Fxi+y+Oog77+q2DufZt9Fkx4BKBJJ
+	 dem0gWwBrsryvzq4C9fc9Bfm2+NyrCxhfmfiC+Do=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Mark Brown <broonie@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0326/1167] ASoC: rt1015: make control calibration failures observable
-Date: Fri,  4 Dec 2026 18:55:53 +0900
-Message-ID: <20261204100710.495309108@linuxfoundation.org>
+Subject: [PATCH 6.6 0353/1167] perf build: Clean libperf-gtk.so in make clean
+Date: Fri,  4 Dec 2026 18:56:20 +0900
+Message-ID: <20261204100711.187164018@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,156 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 98fe8aab04cec6fcadeb10a757235225d550be36 ]
+[ Upstream commit fb0da4af899ab1d6a66d29b21189bda3c68c2ce0 ]
 
-The bypass-boost control runs a hardware calibration while bypassing the
-register cache. It ignores every register access and cache restore
-failure, then publishes both the requested mode and calibration
-completion.
+When GTK support was made opt-in (first via GTK2=1 and recently ported
+to GTK4=1), $(OUTPUT)libperf-gtk.so is only added to ALL_PROGRAMS when
+GTK4 is defined. As a result, running 'make clean' without GTK4=1 does
+not remove $(OUTPUT)libperf-gtk.so.
 
-Return failures from the complete calibration sequence, always restore
-normal cache operation and unlock DAPM, and only publish the control
-state after the calibration and final mode write both succeed. The mixer
-control callback is an effective error consumer, independent of deferred
-component resume.
+Add $(OUTPUT)libperf-gtk.so explicitly to the core-progs clean list so
+it is always removed by 'make clean'.
 
-Fixes: da145172b236 ("ASoC: rt1015: Fix DC calibration on bypass boost mode")
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260830142118.36668-1-pengpeng@iscas.ac.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Adapted context to this tree's DAPM and component lookup APIs (&component->dapm, snd_soc_kcontrol_component()), while the added and removed lines match upstream. ]
+Fixes: 4751bddd3f983af2 ("perf tools: Make GTK2 support opt-in")
+Closes: https://lore.kernel.org/linux-perf-users/CAP-5=fV6+mzN3Lf_mCAJ4aP42JFZsF55ekvt8XrX505xOWwrmA@mail.gmail.com/
+Reported-by: Ian Rogers <irogers@google.com>
+Assisted-by: Antigravity:gemini-3.1-pro
+Signed-off-by: Ian Rogers <irogers@google.com>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+[ sashal: adjusted the core-progs clean line, which is a single long line in this tree rather than wrapped, by appending $(OUTPUT)libperf-gtk.so to the end. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/rt1015.c | 81 +++++++++++++++++++++++++++++++--------
- 1 file changed, 65 insertions(+), 16 deletions(-)
+ tools/perf/Makefile.perf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/rt1015.c b/sound/soc/codecs/rt1015.c
-index 99ec0f9a83626..4cc03dfa59e4b 100644
---- a/sound/soc/codecs/rt1015.c
-+++ b/sound/soc/codecs/rt1015.c
-@@ -491,34 +491,71 @@ static int rt1015_bypass_boost_get(struct snd_kcontrol *kcontrol,
- 	return 0;
- }
- 
--static void rt1015_calibrate(struct rt1015_priv *rt1015)
-+static int rt1015_calibrate(struct rt1015_priv *rt1015)
- {
- 	struct snd_soc_component *component = rt1015->component;
- 	struct regmap *regmap = rt1015->regmap;
-+	int ret, sync_ret;
- 
- 	snd_soc_dapm_mutex_lock(&component->dapm);
- 	regcache_cache_bypass(regmap, true);
- 
--	regmap_write(regmap, RT1015_CLK_DET, 0x0000);
--	regmap_write(regmap, RT1015_PWR4, 0x00B2);
--	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x0009);
-+	ret = regmap_write(regmap, RT1015_CLK_DET, 0x0000);
-+	if (ret)
-+		goto restore_cache;
-+
-+	ret = regmap_write(regmap, RT1015_PWR4, 0x00B2);
-+	if (ret)
-+		goto restore_cache;
-+
-+	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x0009);
-+	if (ret)
-+		goto restore_cache;
-+
- 	msleep(100);
--	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000A);
-+	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000A);
-+	if (ret)
-+		goto restore_cache;
-+
- 	msleep(100);
--	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000C);
-+	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000C);
-+	if (ret)
-+		goto restore_cache;
-+
- 	msleep(100);
--	regmap_write(regmap, RT1015_CLSD_INTERNAL8, 0x2028);
--	regmap_write(regmap, RT1015_CLSD_INTERNAL9, 0x0140);
--	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000D);
-+	ret = regmap_write(regmap, RT1015_CLSD_INTERNAL8, 0x2028);
-+	if (ret)
-+		goto restore_cache;
-+
-+	ret = regmap_write(regmap, RT1015_CLSD_INTERNAL9, 0x0140);
-+	if (ret)
-+		goto restore_cache;
-+
-+	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000D);
-+	if (ret)
-+		goto restore_cache;
-+
- 	msleep(300);
--	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x0008);
--	regmap_write(regmap, RT1015_SYS_RST1, 0x05F5);
--	regmap_write(regmap, RT1015_CLK_DET, 0x8000);
-+	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x0008);
-+	if (ret)
-+		goto restore_cache;
-+
-+	ret = regmap_write(regmap, RT1015_SYS_RST1, 0x05F5);
-+	if (ret)
-+		goto restore_cache;
-+
-+	ret = regmap_write(regmap, RT1015_CLK_DET, 0x8000);
-+
-+restore_cache:
- 
- 	regcache_cache_bypass(regmap, false);
- 	regcache_mark_dirty(regmap);
--	regcache_sync(regmap);
-+	sync_ret = regcache_sync(regmap);
-+	if (!ret)
-+		ret = sync_ret;
- 	snd_soc_dapm_mutex_unlock(&component->dapm);
-+
-+	return ret;
- }
- 
- static int rt1015_bypass_boost_put(struct snd_kcontrol *kcontrol,
-@@ -528,6 +565,8 @@ static int rt1015_bypass_boost_put(struct snd_kcontrol *kcontrol,
- 		snd_soc_kcontrol_component(kcontrol);
- 	struct rt1015_priv *rt1015 =
- 		snd_soc_component_get_drvdata(component);
-+	int bypass_boost = rt1015->bypass_boost;
-+	int ret;
- 
- 	if (rt1015->dac_is_used) {
- 		dev_err(component->dev, "DAC is being used!\n");
-@@ -537,13 +576,23 @@ static int rt1015_bypass_boost_put(struct snd_kcontrol *kcontrol,
- 	rt1015->bypass_boost = ucontrol->value.integer.value[0];
- 	if (rt1015->bypass_boost == RT1015_Bypass_Boost &&
- 			!rt1015->cali_done) {
--		rt1015_calibrate(rt1015);
--		rt1015->cali_done = 1;
-+		ret = rt1015_calibrate(rt1015);
-+		if (ret)
-+			goto restore_boost;
-+
-+		ret = regmap_write(rt1015->regmap, RT1015_MONO_DYNA_CTRL,
-+				   0x0010);
-+		if (ret)
-+			goto restore_boost;
- 
--		regmap_write(rt1015->regmap, RT1015_MONO_DYNA_CTRL, 0x0010);
-+		rt1015->cali_done = 1;
- 	}
- 
- 	return 0;
-+
-+restore_boost:
-+	rt1015->bypass_boost = bypass_boost;
-+	return ret;
- }
- 
- static const struct snd_kcontrol_new rt1015_snd_controls[] = {
+diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+index ff72a0d9dea0c..36195f5013e5a 100644
+--- a/tools/perf/Makefile.perf
++++ b/tools/perf/Makefile.perf
+@@ -1158,7 +1158,7 @@ clean:: $(LIBAPI)-clean $(LIBBPF)-clean $(LIBSUBCMD)-clean $(LIBSYMBOL)-clean $(
+ 	$(call QUIET_CLEAN, core-objs)  $(RM) $(LIBPERF_A) $(OUTPUT)perf-archive $(OUTPUT)perf-iostat $(LANG_BINDINGS)
+ 	$(Q)find $(or $(OUTPUT),.) -name '*.o' -delete -o -name '\.*.cmd' -delete -o -name '\.*.d' -delete
+ 	$(Q)$(RM) $(OUTPUT).config-detected
+-	$(call QUIET_CLEAN, core-progs) $(RM) $(ALL_PROGRAMS) perf perf-read-vdso32 perf-read-vdsox32 $(OUTPUT)$(LIBJVMTI).so
++	$(call QUIET_CLEAN, core-progs) $(RM) $(ALL_PROGRAMS) perf perf-read-vdso32 perf-read-vdsox32 $(OUTPUT)$(LIBJVMTI).so $(OUTPUT)libperf-gtk.so
+ 	$(call QUIET_CLEAN, core-gen)   $(RM)  *.spec *.pyc *.pyo */*.pyc */*.pyo $(OUTPUT)common-cmds.h TAGS tags cscope* $(OUTPUT)PERF-VERSION-FILE $(OUTPUT)FEATURE-DUMP $(OUTPUT)util/*-bison* $(OUTPUT)util/*-flex* \
+ 		$(OUTPUT)util/intel-pt-decoder/inat-tables.c \
+ 		$(OUTPUT)tests/llvm-src-{base,kbuild,prologue,relocation}.c \
 -- 
 2.53.0
 
