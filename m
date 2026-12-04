@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380308;
-	b=IB3YVeoKDTT8fKYj+6GZGd9UqpE9LU2Ed1PKHZSbj6g63pzyn8doDxl0xkkoQYjVlukh
-	 Z86yN7yxpT5ClEpQh+QjHZd/pHDHtTkz7GzkqXBFliLFXGnVIVxEKyPMIQ765JBEoaSyH
-	 LttFujtc8okvBcmpaGyyfNKe6EFqbKozVqZnfbV7uJk3x0XS33qJDOWsDVV0oMwse6nlW
-	 mp89ECpGMJTPVf3LZvwr/tQjqm4qY4ym8ldQUOioNPx+bxxq/DniSscfLBUGeejLwuCmL
-	 R1lCSIDzabKy+MmAxf/RJa9Wa6Uwo7LH2/+ydF8N/5w1Aqe8PAeAXmroYbhsHXK7MGQ==
+	t=1796380310;
+	b=MDc+o0Y/Np46Cpk3qAZjzV6mjEQtXMvpKnGfPp3Lwce2O38aXTao/Kv58Eby57C02+0q
+	 tkTPkFqPWbgl0WN+PvBA5rfIItalwBLKSJLJ1tfiTmKwJlosp2fT/CdA3MzzBAt1JOM2A
+	 cZEHlezL7+MsFhzCuv/bLnYuy5JTBtyKbuSViL1wvwdqexKJILatNGBV/UcXxQ1x6OMix
+	 AQPEwyZzDkrDxsNumGSnkrcbStEmVZSLoWS4JNCP1kMxJiEVH4zzX8FRE1IAHhDpn5XLd
+	 7+Ya/aov7wV0bAceuyIe53GOxlTrkZRMXHWu/fywTqFqbP/TGBvaK8duTH50SZBhBUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NkvqufoyUpSlptvkjn+msNUfBu1cGXj57/jdEnJ8sEY=;
-	b=jXNafLVexu+Tn9Ru71c93zenBVI1f6Px9TpqSTLEPpwM/UPlMv+Y/RKzXO0cJNYtdGGS
-	 2BsZVKLvLDQcB5zXo5eGmIZtGvPQyZf8DZQns1jJ5+ApPQlL28BkBbmjTZt707UI7K/66
-	 OdoSd3cPqT7zrGWz++xlIBUAfYiytw6AhdwH8qLXSljF4s0O3kfaBQx19g37z+w4k6kQC
-	 wTMsnjpIPnKVr6gsabnEm2t4YbLnip0SGyQC4smN5YM4A/1c6kz5diNLwyMVVKtEpMpPY
-	 hfTmSCebl5o+GI7gIK3NwcGaoi+NIvQ/msI+XO7zFLxi1ZGOHiU1685ascEVAHr/CHg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BDQLPj1CzpB1+eTpLyRpQJVW+pF+4p4aRQ+VdyulUUU=;
+	b=Ww6hNsZy/OPwSlKAnMyJXh6+sHIlJuTIG24Zc0CBzY8liIIOkxYv3Nc+zGVnWRvHUYfG
+	 UnVmCVLH/ttkvGriR0G0J7guQ03XK7EsyWNzACmW5xqSRiVOePO/67t29p1M91LxfDn1C
+	 zgE/tjJykO4fRvoommf8L5kcF2W0IdYrlyAw8DlgrMXMeIt79IBfsz6rMwC57magAuIH6
+	 tPzJBVNQn3/uT5w1hoVb0cDJ/WiXWSkLn68+p6oo9CNgxYYyOt8K6IxtOWqKilDN3TQ7X
+	 t9v1x8OF26jpQjoxly8u8b9lcDagdcZrkncvDkHKcRNzv5m8g6RFJoThtq0Wg758QUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Twl4C76X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aMhkUnR9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A313606A322;
-	Fri,  4 Dec 2026 10:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70775606A32F;
+	Fri,  4 Dec 2026 10:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Twl4C76X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56AD1F000CE;
-	Fri,  4 Dec 2026 10:31:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aMhkUnR9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E079C1F000C2;
+	Fri,  4 Dec 2026 10:31:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380308;
-	bh=NkvqufoyUpSlptvkjn+msNUfBu1cGXj57/jdEnJ8sEY=;
+	s=korg; t=1796380310;
+	bh=BDQLPj1CzpB1+eTpLyRpQJVW+pF+4p4aRQ+VdyulUUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Twl4C76XwR/0Psoi5SvXfwP2rJXIP9HkLLWo+kq4fRYG3k/Qy1gwOM/I4AgrN+raV
-	 nRBwOV6Af5ZgmqTJXVkgvNLyOLHdMCb77zRx2KxxzoGgEXFL6W/AGEOuDs56DB3gXO
-	 18O/LY8uT90rglYl9vw8UxOSJPNSQunSTBUAs12Q=
+	b=aMhkUnR9bzTqaI/jSxmUTQ1an30KwaH8L3tDqWETAXXSL+jCYtuuqNJolHAfgCJBP
+	 h7zBalvyY26uMrah8nCcxytgsw506YAsyJvH0QkyEUKrPnMhAHwHI2+XWzghcI4VXh
+	 kN4weeYoY17gIoo2VPEyWPpWrNARwnU7ZhbRgzYs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dimitri Daskalakis <daskald@meta.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	Boris Burkov <boris@bur.io>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 180/742] eth: fbnic: skip freed Tx rings in fbnic_get_ts_stats()
-Date: Fri,  4 Dec 2026 19:00:44 +0900
-Message-ID: <20261204100639.863505364@linuxfoundation.org>
+Subject: [PATCH 7.3 216/742] btrfs: downgrade the reflink source inode lock for tree walking
+Date: Fri,  4 Dec 2026 19:01:20 +0900
+Message-ID: <20261204100640.816434319@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,57 +63,135 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Dimitri Daskalakis <daskald@meta.com>
+From: Boris Burkov <boris@bur.io>
 
-[ Upstream commit 729f807b58f6ed646b81cf7fd7939b2271daa33f ]
+[ Upstream commit cf02c310d018c7e5363b80dfd68ffdf159f3c914 ]
 
-fbnic_stop() frees the NAPI vectors, which clears fbn->tx[] while
-num_tx_queues is left unchanged. fbnic_get_ts_stats() walks fbn->tx[]
-without checking for NULL, so asking for timestamping statistics while
-the interface is down dereferences a NULL ring.
+When doing a reflink, we are not writing to the src inode or modifying
+it in any way, so it is counter-intuitive to have to lock it
+exclusively. This has the cost of blocking other shared lock users of
+the src file for the duration of any new writeback since the optimistic
+pre-flush and all the actual reflinking. So we would like to downgrade
+the lock to shared as much as possible.
 
-This was found by AI and reproduced on HW.
+There are two important gotchas to do with direct io that must be
+addressed to make this idea work.
 
-  # ip link set dev eth0 down; ethtool -I -T eth0
-  BUG: kernel NULL pointer dereference, address: 0000000000000050
-  RIP: 0010:fbnic_get_ts_stats+0x38/0x60
-  Call Trace:
-   tsinfo_prepare_data+0x82/0xb0
-   ethnl_default_doit+0x213/0x470
-   genl_family_rcv_msg_doit+0xdd/0x110
-   ...
+The first gotcha is that dio writes that come in under EOF try to take
+inode->i_rwsem shared, which would result in messed up views of the
+extents in the reflinked file. Therefore, add "being used as a reflink
+src" as another inode flag exception for the dio write shared tests that
+already exist to check for other dangerous conditions. In order to
+ensure that this flag is visible to the dio writer, reflink must first
+take i_rwsem exclusive, then set the flag, then downgrade to shared.
 
-Fixes: 96f358f75d1a ("eth: fbnic: add ethtool timestamping statistics")
-Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261117215416.1901246-4-dimitri.daskalakis1@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+The second is that dio reads increment inode->i_dio_count which blocks
+inode_dio_wait() in __generic_remap_file_range_prep(). Therefore, we
+must remain exclusive to dio reads through finishing the prep or risk
+starving the clone on a stream of dio readers. There is still O(extents)
+work in btrfs_clone() which can be done without holding the lock
+exclusive, so we should downgrade to shared and admit dio readers (and
+other shared lock users like lseek) after we are finished with
+inode_dio_wait().
+
+By running concurrent clones and lseeks or dio reads on a src file with
+32k extents on a vm, I can demonstrate 100ms+ stalls on the readers
+without this patch and they go away entirely with the patch.
+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Boris Burkov <boris@bur.io>
+Signed-off-by: David Sterba <dsterba@suse.com>
+Stable-dep-of: ad4bb983915d ("btrfs: fix race between concurrent sync direct IO writes")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/btrfs/btrfs_inode.h |  6 ++++++
+ fs/btrfs/direct-io.c   |  7 +++++++
+ fs/btrfs/reflink.c     | 17 +++++++++++++++--
+ 3 files changed, 28 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-index cb4258bd20538..ae32b5d55d139 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-@@ -1728,6 +1728,9 @@ static void fbnic_get_ts_stats(struct net_device *netdev,
- 	ts_stats->lost = fbn->tx_stats.twq.ts_lost;
- 	for (i = 0; i < fbn->num_tx_queues; i++) {
- 		ring = fbn->tx[i];
-+		if (!ring)
-+			continue;
+diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
+index 89e5e9c0c904f..a1bc1eb2ff31f 100644
+--- a/fs/btrfs/btrfs_inode.h
++++ b/fs/btrfs/btrfs_inode.h
+@@ -98,6 +98,12 @@ enum {
+ 	 * range).
+ 	 */
+ 	BTRFS_INODE_COW_WRITE_ERROR,
++	/*
++	 * Set by reflink while it holds the source's VFS inode lock shared.
++	 * Direct IO writes also take that lock shared; one that finds this bit
++	 * set after acquiring it must retry with the exclusive lock.
++	 */
++	BTRFS_INODE_REFLINK_SRC,
+ 	/*
+ 	 * Indicate this is a directory that points to a subvolume for which
+ 	 * there is no root reference item. That's a case like the following:
+diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
+index 3075d79927130..ed3914257d395 100644
+--- a/fs/btrfs/direct-io.c
++++ b/fs/btrfs/direct-io.c
+@@ -913,6 +913,13 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
+ 		goto relock;
+ 	}
+ 
++	if ((ilock_flags & BTRFS_ILOCK_SHARED) &&
++	    test_bit(BTRFS_INODE_REFLINK_SRC, &BTRFS_I(inode)->runtime_flags)) {
++		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
++		ilock_flags &= ~BTRFS_ILOCK_SHARED;
++		goto relock;
++	}
 +
- 		do {
- 			start = u64_stats_fetch_begin(&ring->stats.syncp);
- 			ts_packets = ring->stats.twq.ts_packets;
+ 	ret = generic_write_checks(iocb, from);
+ 	if (ret <= 0) {
+ 		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
+diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
+index 24c0b226bc316..ac8dfd6fa8140 100644
+--- a/fs/btrfs/reflink.c
++++ b/fs/btrfs/reflink.c
+@@ -939,6 +939,7 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
+ 	struct btrfs_inode *dst_inode = BTRFS_I(file_inode(dst_file));
+ 	bool same_inode = dst_inode == src_inode;
+ 	u64 wb_start, wb_len;
++	bool src_downgraded = false;
+ 	int ret;
+ 
+ 	if (btrfs_is_shutdown(src_inode->root->fs_info))
+@@ -970,6 +971,12 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
+ 	if (ret < 0 || len == 0)
+ 		goto out_unlock;
+ 
++	if (!same_inode) {
++		set_bit(BTRFS_INODE_REFLINK_SRC, &src_inode->runtime_flags);
++		downgrade_write(&src_inode->vfs_inode.i_rwsem);
++		src_downgraded = true;
++	}
++
+ 	if (remap_flags & REMAP_FILE_DEDUP)
+ 		ret = btrfs_extent_same(src_inode, off, len, dst_inode, destoff);
+ 	else
+@@ -980,8 +987,14 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
+ 		btrfs_inode_unlock(src_inode, BTRFS_ILOCK_MMAP);
+ 	} else {
+ 		btrfs_double_mmap_unlock(src_inode, dst_inode);
+-		unlock_two_nondirectories(&src_inode->vfs_inode,
+-					  &dst_inode->vfs_inode);
++		if (src_downgraded) {
++			clear_bit(BTRFS_INODE_REFLINK_SRC, &src_inode->runtime_flags);
++			inode_unlock_shared(&src_inode->vfs_inode);
++			inode_unlock(&dst_inode->vfs_inode);
++		} else {
++			unlock_two_nondirectories(&src_inode->vfs_inode,
++						  &dst_inode->vfs_inode);
++		}
+ 	}
+ 
+ 	/*
 -- 
 2.53.0
 
