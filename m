@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380434;
-	b=VNJ/txnmEwoIBqCz8dMkM+ZwmE5cbvPLykFYQguFnz6k6+oJY/t+djPK2oBe2k7PS1Le
-	 76ZQxshZvaV6maAWzkrp1zLsjYJU4xFCJXVScwZfcIxxJbUT0WKJCNFp76e4dBRUGV33p
-	 CFfRltMyZ9LwTlbayH7ZZEfJid42tO3K6O7o3+OVXIoXYLHFkNt5xG4a5A8z5SezXBw3X
-	 aOdQMi5lXKAfTDRndlbHAqvPfzj4UR68GIYLjb9acOMco47IRgeE3s8qJ/i0kzGytR3U9
-	 edmzQHrvnZLJkegDpBQZsXfy9psT8IW9pnUTnhYGqRhBfm8G8Hf4JtIZRJYmjA9QrYw==
+	t=1796380436;
+	b=3RXHVGGDkO6+bDpX79OfFj58vJMllDy3vhoEvw+BZPgH8F92ZS7wgDR2fkTln9SgNjXz
+	 a2/nug198P9Yh7fF/x6pnxJ6J8f/sdeMxWrCJTZ1hJ8WPW4TTa9qSw4G5RmQvcZPAZ/rU
+	 TxSzBoxvj2mmz7mN76jm3SYlX4+XBUiWPbmiy/OlkbJS3L/bvIudBfmWvMzNDVkzU8pfP
+	 M/GgCGXFH3UuyZiRiD+Fq20XODiB0ID2NDi6CHurG9JxCoRFJfbXZ5X6YvQi09CHMo2iY
+	 Gr3pRfqmzATZkS2R5aZsgR0gQaotSfTjie5iUSzpd9fUTiVEVJvvnNHK5JWkicHF7mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1CQ4DjMhwGUzTyvgaVkQVL+9eRH53FCu5lQM8h7YGLg=;
-	b=dnNr7AiUbFgyOO5MyasKhzoTk+ictoyEQaQ0dWkTymQzD+RGZY5+5Jjsgw9yFKhoZAqk
-	 5Ck53TXo4gI2yxzGZN3WUfRAWdzddkeVtwBWMJG03cKqKNSKefPxS7FubxzAEKcNxKWNV
-	 U6lhe3CGbQJ9ZhnXIFM910epiz12UIRtj5MwgPh9o2QLqfl9LnwSRS+fhMWVJ102MfsZR
-	 LmbsYB6eB+Db9dUcPmWY7aSw3l6evUWGbMG+u9CGNNTtS4L84L2I0O2chtm9Cx8JRR6/F
-	 1hxs44SVz+BbHsZSeBxfnbtaQw7APGdalcX+nDe6vNXIGUgWJgp5V21vRjhxiU2BBxw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qIJWNd7qpOykj1pa0Tlxh0RbgbRiSbcPCIhqE60BGmU=;
+	b=xSSlMpSfRMPkKnj0KNgypkShTjrykBkxT/CovpvIgC4QWGZYjnk5iFktjYCMa6HsiekI
+	 eSec/jslOJxcK6cpLdtY5QVxzZv4h6KhC5WkiJPDPWT9OfvKsdIl+SctNakG3Mr5h0Nk4
+	 4fJpvIo/Dgke45IISxsPGwnwW15dhLzDYuxSf9HjPXklTHdfL31IaCV71jJlTj6FN2tdU
+	 fQxUz9WQFwvsHnJwZKbIWjXyu0co5nMn24F4MWmsDeuqHohzDkGy90iLauB+joaGGHKYU
+	 K+gwQoEW+vycH44VJbKSc1hoEn2wZerIMIoDrSRirWSGi2a1wvBCgwDtsn+PZp38fJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FfZky8Ec;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nPHnsyyf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45988606A688;
-	Fri,  4 Dec 2026 10:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DFE606A687;
+	Fri,  4 Dec 2026 10:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FfZky8Ec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404691F000CE;
-	Fri,  4 Dec 2026 10:33:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nPHnsyyf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8611F000CE;
+	Fri,  4 Dec 2026 10:33:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380433;
-	bh=1CQ4DjMhwGUzTyvgaVkQVL+9eRH53FCu5lQM8h7YGLg=;
+	s=korg; t=1796380435;
+	bh=qIJWNd7qpOykj1pa0Tlxh0RbgbRiSbcPCIhqE60BGmU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FfZky8EctF2ARJNLP+deeN/Cb8WJ8CVdEXC1BKIwBjfiH7nSv23K5fQoQgEjl0kef
-	 SLg0nXCOYPHKZ/xlwL4cnOLQ74clQ3M6g6CaZN5JnxxUw2rnKFqwo7Aj4oAq5xLi3A
-	 nURFAPTgu395s79iV3DB6q2sfNXDzYJqXf925s1o=
+	b=nPHnsyyfznP0TjrcdIgJkYfXbFemce4NgCIuWSB8mcY1jkM7V5x3wrQ+x8AnKzPmL
+	 x3lzTD842HVx5rWc32SyK+Nd3B+cHku/zWPMBH0gUnCcSXoj1VoYWWepIP0KUV6fp3
+	 iM1km8IACBVHHvY8X1Sq5WJlu/O4DBCZ/GrV6opc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jan=20Sch=C3=A4r?= <jan@jschaer.ch>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 264/742] gpiolib: fix inverted trace values in gpiod_get_array_value()
-Date: Fri,  4 Dec 2026 19:02:08 +0900
-Message-ID: <20261204100642.076543826@linuxfoundation.org>
+Subject: [PATCH 7.3 273/742] bpf: Reserve cookie and ip in the trampoline for tail calls
+Date: Fri,  4 Dec 2026 19:02:17 +0900
+Message-ID: <20261204100642.303509307@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,50 +61,51 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jan Schär <jan@jschaer.ch>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 601acadb79b62ee52edbd29ec69d8f677dc32dcd ]
+[ Upstream commit bf675c92165500367509fc126338ef3dea4611ed ]
 
-Almost all trace_gpio_value() calls report the raw value.
-gpiod_get_array_value_complex() is the only exception; it reports
-the logical value in traces unless the caller requests raw values.
-This inconsistency makes GPIO traces confusing.
+The trampoline has a session cookie and the address of the function
+only when the program that is attached asks for them. After a tail call
+bpf_get_func_ip() returns what is on the stack, and
+bpf_session_cookie() points to the first argument, which the trampoline
+passes to the function:
 
-Move the trace call earlier, where the value is still raw.
-Now, all GPIO traces consistently report raw values.
+  KASAN: maybe wild-memory-access in range [0x4141414141414148-0x414141414141414f]
+  RIP: 0010:vfs_truncate+0x32/0x450
 
-Fixes: eec1d566cdf9 ("gpio: Introduce ->get_multiple callback")
-Signed-off-by: Jan Schär <jan@jschaer.ch>
-Link: https://patch.msgid.link/20261120130208.89621-1-jan@jschaer.ch
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Ask for both when the program has a tail call.
+
+Fixes: 9b99edcae5c8 ("bpf: Add bpf_get_func_ip helper for tracing programs")
+Fixes: eeee4239dbb1 ("bpf: support fsession for bpf_session_cookie")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-9-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/bpf/fixups.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index a16a787c58cbd..53d123661ebeb 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -3623,10 +3623,10 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 			int hwgpio = gpiod_hwgpio(desc);
- 			int value = test_bit(hwgpio, bits);
- 
-+			trace_gpio_value(desc_to_gpio(desc), 1, value);
- 			if (!raw && test_bit(GPIOD_FLAG_ACTIVE_LOW, &desc->flags))
- 				value = !value;
- 			__assign_bit(j, value_bitmap, value);
--			trace_gpio_value(desc_to_gpio(desc), 1, value);
- 			j++;
- 
- 			if (array_info)
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index 524e6d3de0776..927078bda67be 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -2018,6 +2018,10 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
+ 			 * the program array.
+ 			 */
+ 			prog->cb_access = 1;
++			prog->call_get_func_ip = 1;
++			if (prog_type == BPF_PROG_TYPE_TRACING &&
++			    (eatype == BPF_TRACE_FSESSION || eatype == BPF_TRACE_FSESSION_MULTI))
++				prog->call_session_cookie = 1;
+ 			if (!bpf_allow_tail_call_in_subprogs(env))
+ 				prog->aux->stack_depth = MAX_BPF_STACK;
+ 			prog->aux->max_pkt_offset = MAX_PACKET_OFF;
 -- 
 2.53.0
 
