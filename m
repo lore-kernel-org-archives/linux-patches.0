@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387241;
-	b=FZRVLFUH8Q731rjFNOsJKtBTO31Bd6wsUi9ho7Mgj2cblW/5rtMbv7MTXENO+N2t8f3+
-	 0mFBIvWxemSeWvwJCVV2ZGlD7o7pe9Jw4g34LiNRUMBZ5WrPWK2/mzm2SIIwvQAWvwE/e
-	 5jIFJoUxrj7y+jZ7Ar3MMWQYkBzoNVPr41kpaLaDlunK/fPirQd4usombcXEH+b9rnw/P
-	 ETVTTGRNraoYllPdih937HWMEPBg8iVXGEVA8jNStQiCUwWIT3wAgAVxq2Mn67LV7uyx/
-	 +McsfpG7gJmLz/0k5HqPzREiXKs+Qv1o8Clqpk9O2x72belRM+vNI7HpgkYUhXzXcOQ==
+	t=1796387243;
+	b=1XKhv61+xipr+fFNdwX4MmkNfJNtmZNnSaoDloI8W6mGkRUO8ZX8ek0yVHBdLsRPRI/S
+	 HJXFqUxqx8P4fC/gKiQ3Os+fF3sQzAR/ef/ORZZINg+ai9thwSE6udyKY3Pl3hnqJ+ICj
+	 52xRr9N3hkvjLJjgSaB/C3kHVGVDl1mynXSBJ2CNkKoAKvzYRaY3ru/CSlD1NKvBSSx4Y
+	 SvQ/6fza5RyTfE6gv+sxdrERsqn0yFtAOXYf+N5YrZCZfcn8TMVmgQr8UHi/RAu8cYrm7
+	 IwMRbdj1W42p6TP2CmrZkGPRzQoVdNsLEKPppfPFfAc7RwoYktvukds7HcghuZKnWSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387243;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pdmJ5WDyiy74Tu5LZjZ8A30WOjUe5RWVOFOHHyvNs3k=;
-	b=TPbwsvHT3cN9Cb43n/mKfLuzbOKFcy+oe7EXwM62qFOTHGAIL8dLCZx/wEne7QI7wSub
-	 C+BwsbZpRregHkXmWBoAjGYRxYfr52SkhzUhnwOq2zRc2IG4AAsiBnrbBgjfRUyGVSxN3
-	 n6JxMxGZyi9Oc8rIz12l1xPqAaJuRZbcXUC+cNLh8G0Yi7abEJZ+KZclb63gvB/EowBPo
-	 ZT7ScX/DvyW2j2kVa295kSqjbm0e8RPJJkmmP+m9Ehv42tUjaAOiIrAS5fLS/53e6Bu3B
-	 XNhdGwS9HSIMUml8Ztkr5lwIfobl5+UPBsEnhZoiPhOS8kHOu6rUZ7+MTWRb1W0pVVg==
+	bh=Mj33xa4zvJzijaVNDfLtOqllOaO9aujkfGDeZUwz4VQ=;
+	b=l7Kqhj8GYtB/HQGv1jstZdIH+2YdQdgtqIzdzXFaHhgwkY/PvcjbtST0sW71qo6meBD1
+	 wYdQodMlUw3xRHmC133d4P8P++j7iGR3sD4hHDUFYfZXtw0pzDKLZKFm/B/Ko6B7SxX5s
+	 ZFYJfp0PoLzE7XermR27QCD7ljV0JuzfzXAhJySBP7k1rfBQFdTjBnZLBkEC3tJHsReWi
+	 sHBE425tH1Klcxcg2YY+MxAfXkLE6haw4Iegw3AVQ04cOyAOwE7F/gGjwpTR8SUReubAU
+	 pwUf5wNcKzXinQ/htRjk/jIehYpYVUBgCiMmsmA+WESlnhqWvD2pEfDrZwG0bh1Al7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uluLfB22;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cf9xF1fX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399BA606A322;
-	Fri,  4 Dec 2026 12:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F29606A32F;
+	Fri,  4 Dec 2026 12:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uluLfB22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0381F000C2;
-	Fri,  4 Dec 2026 12:27:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cf9xF1fX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D93371F000C2;
+	Fri,  4 Dec 2026 12:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387241;
-	bh=pdmJ5WDyiy74Tu5LZjZ8A30WOjUe5RWVOFOHHyvNs3k=;
+	s=korg; t=1796387243;
+	bh=Mj33xa4zvJzijaVNDfLtOqllOaO9aujkfGDeZUwz4VQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uluLfB22D58gXaGVTlFEUvAuPIEE3dRA31g6Vyw69XmO8TEsDbD/imTgKx0zz+SUb
-	 4ifwW5Ib9vW3C+mE6J7QqokXFM1x5ZGKJGyfJWkWAXurOXQr+p89Xt4stsB0MZ3dhY
-	 qmhlbUDRo7L+/b4eJZ9ybHTrRLFGMkY5aKd7R2zo=
+	b=cf9xF1fXPZ/ic8wkUj1JcOFSKAZhsitaFqtc6t1ZMk2Gg1Me5peEyD5a4MTUNnqOa
+	 NID/slB2hWJuEHe01TiU1aVXcYf2RmCnQ7Fmn0LKagbh3QFGago4oqM2rA5BA9MWsC
+	 UHRHSO3vT5pwx+h4j1z7+s4eyDwo23zru1d6rSIw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Laight <david.laight.linux@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Waiman Long <longman@redhat.com>,
-	linux-kernel@vger.kernel.org,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0145/1059] locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering
-Date: Fri,  4 Dec 2026 18:54:36 +0900
-Message-ID: <20261204100647.973149444@linuxfoundation.org>
+Subject: [PATCH 6.1 0163/1059] NFSv4.1: retain MDS I/O until both thresholds are met
+Date: Fri,  4 Dec 2026 18:54:54 +0900
+Message-ID: <20261204100648.449409808@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,53 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peter Zijlstra <peterz@infradead.org>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 1b9e01fcc47aff00d2fd64693c5dcd620eff5865 ]
+[ Upstream commit eab627dcd18a18a44a2cbee47df3058d3637ba0d ]
 
-The atomic_cmpxchg() in osq_wait_next() removes the current CPU's node
-from the tail of the queue and puts @old_cpu back.
+When both size and I/O thresholds are configured,
+pnfs_within_mdsthreshold() uses size && io to decide whether to
+keep I/O on the MDS. Both variables indicate an unmet threshold,
+so reaching only one threshold returns false and may trigger
+pNFS layout acquisition while the other threshold remains unmet.
 
-This is very much like an 'unlock', which is RELEASE, rather than
-ACQUIRE.
+Use logical OR instead of AND to stay with MDS I/O until both
+thresholds are met, as recommended by RFC 8881 Section 5.12.6.
+The new RFC contains the same threshold selection rule as RFC
+5661 which is referenced in function comment.
 
-Additionally, on success (the only case where the ordering is
-effective), this returns NULL which means both callsites will do nothing
-more, there are no subsequent operations to order against.
-
-Furthermore, the osq_lock() caller will then return false, indicating
-failure to acquire -- the mutex must go block. Again, not making a case
-for ACQUIRE.  Neither atomics nor locks provide ordering on failure.
-
-Since ACQUIRE makes no sense, while RELEASE makes it more symmetric with
-osq_unlock(), switch the ordering. This then makes osq_unlock()
-consistently RELEASE.
-
-Fixes: c55a6ffa6285 ("locking/osq: Relax atomic semantics")
-Suggested-by: David Laight <david.laight.linux@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Waiman Long <longman@redhat.com>
-Cc: linux-kernel@vger.kernel.org
+Fixes: d23d61c8d351 ("NFSv4.1 test the mdsthreshold hint parameters")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/locking/osq_lock.c | 2 +-
+ fs/nfs/pnfs.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
-index ebb1493915ce9..b3748ed287ebb 100644
---- a/kernel/locking/osq_lock.c
-+++ b/kernel/locking/osq_lock.c
-@@ -53,7 +53,7 @@ osq_wait_next(struct optimistic_spin_queue *lock,
- 
- 	for (;;) {
- 		if (atomic_read(&lock->tail) == curr &&
--		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
-+		    atomic_cmpxchg_release(&lock->tail, curr, old_cpu) == curr) {
- 			/*
- 			 * We were the last queued, we moved @lock back. @prev
- 			 * will now observe @lock and will complete its
+diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
+index e188a2cfae419..9e1c50e0d6a53 100644
+--- a/fs/nfs/pnfs.c
++++ b/fs/nfs/pnfs.c
+@@ -1927,7 +1927,7 @@ static bool pnfs_within_mdsthreshold(struct nfs_open_context *ctx,
+ 		break;
+ 	}
+ 	if (size_set && io_set) {
+-		if (size && io)
++		if (size || io)
+ 			ret = true;
+ 	} else if (size || io)
+ 		ret = true;
 -- 
 2.53.0
 
