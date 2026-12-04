@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379279;
-	b=ybmF0rFtlACRI6ICozR3X0Pd8clDKhZNIyh93PTEZS+h7Acn79ofV/4ysEug9eTlM6xj
-	 1Mxu/jL8j5Wk08ZfGkM64pa74wlWfZd7p9G2mR0n8ojk8dHLeMVuXtHngokuzDuc0CI0Y
-	 fUk1ysFDbtT3Rppl4VNxgJl/hf/4FaDRsYtoMF+QH9z4QdDQL30DClC/H/O3JsUrZ3A/k
-	 UPdAbwHpKS7g8pufcypt5TE3iuvTRHcDbJLjAOGk+EASLtFkA87QCN28DZ3tWuQg+8HNq
-	 2nBuLcilRpcCRoqoU4zdiK+mWnQiG0ArN3cM+H37LWviGmOX4hMXm/hstUJ9ALmQcIg==
+	t=1796379282;
+	b=i4VAs+MQHzU3tk01x6ocLpKjR33kPoSk+kqoAXogaQJleGpnxd+FM1zG1JLswjB/didf
+	 8SxdUr04CXONrZRQOoIKp+ZFdvdIhX3hfnM6Glj0OZG5ptbZnus1N4n3BRvwfiTWvmIdO
+	 JO7dpFv3N76pPv7o9fCMzuutxnDExvKAwAXwWTXvDlLK/sGG1CGeKyski3ePAeyS0rP68
+	 rMCNvRy8ins7nUeCJEMyfrLrEGHuf6PNJx4KteR8q8rgBJ/PlL0SfCS7hKSFXwTlc+rkr
+	 V3QTrpGGTrmhpgwwmcGVXjA6/pa3zwj/djlnnvbGNZT8g5629cSqu+HrVCCP/4SMS9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379282;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wrYLIS988OnK3gXv5TfZgjkZc+xNneUBlmOpAbmu7yo=;
-	b=LMnmkcKv5+yjvfVnA1s1vdeBccki0QAAUHGdr6oDOQnR2ILPjeRmJ2g3Qh2v9g0I6yyK
-	 25M3GUVaGtKafA8QQXLyjGRqS09mfUCxeGLGodJL3AQLvJ14Gwg5Jj4btHeWXkO2L5y5g
-	 6vNCZUBcatxoPa77gdM+hvjlwqD/1G+wuGYX3hcqxvqjZ+rlEmJSWNq6Wkct1wstOIxgy
-	 Mwyy9D7UggAuKMV/TB33RDHzVUiZO3QV8r8eznw3s2Dvi5qyDnuRne8NXeCbnbKf8/Jge
-	 UTdTAPk+iZ4bt7O2tfVX3X9MUxHTdiuLGykk45emIA7xMK3IYdP17nJRYqDAfRJ4A+w==
+	bh=hfPmKpvPaN5kaCbyKLIj1gbMfpVAC6B+n977fK3lXtY=;
+	b=44LiMVFiAxC5i8+pMukVxtXSZQyl/zXKiSZm4yuAQdc+obz5A5siImjPHLRzaCJdqBmR
+	 /f+Z25rC/KNoRtC+O1hCNXXppnRvj3ndvcVweEZM7pfpJljnTq5qNBFST2peDpMKbmggG
+	 jCxYzOkCTQ22i8fI8uCzrmgSvdJr9ytH2kahPufRYLDt9DtC5ntCW+dOPmMojwP2X6qwA
+	 7p1Hsud8Oh2J7eHXOq5jKfpCW318qc0NOAfmvz0GStnASQj7v7rREKIt1gqeESDHAMM3l
+	 KYdcR9i8/9h6yPTpj90NzQlhtIufQZYe5Dxlt9Kt6qIEsBvOLs0RBqkrZBrHxDB/Ulw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wKLQJZ8j;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xx00jayP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D870F606A322;
-	Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A56C606A322;
+	Fri,  4 Dec 2026 10:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wKLQJZ8j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A41B1F00897;
-	Fri,  4 Dec 2026 10:14:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xx00jayP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711991F0092C;
+	Fri,  4 Dec 2026 10:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379279;
-	bh=wrYLIS988OnK3gXv5TfZgjkZc+xNneUBlmOpAbmu7yo=;
+	s=korg; t=1796379281;
+	bh=hfPmKpvPaN5kaCbyKLIj1gbMfpVAC6B+n977fK3lXtY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wKLQJZ8jGos30mbYExACKxUf6SoY9LZ8bkCIkRoQLx9DOcihJFJjQBGn27Mv5ufKF
-	 h41fLkqB9YBPWPh9Ghr8dF4VT/7aJjKOtwadbJokYb96hd6ctbKrmvpSFMbxSOE7ed
-	 1DakBpLI/Z3B8PEY0RVjrP7qeybY9tnXG4ioNQVU=
+	b=xx00jayP9eHriZOS4gp5Qga4LCdsm9UVe1ZlYVhLFIGIsXqossBEKUmFeES2GOvjq
+	 4f02rVgQvIo5ldoas93h5t6m1CJx/vhpofSeTZMtD8fKVeti5BkGdsflw+Qd9YiH01
+	 vLgzZ3EG5893/FE1gb9I5KY5T+WH3bqQsb4/FU6U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Debarghya Kundu <debarghyak@google.com>,
+	Pin-yen Lin <treapking@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 016/742] kprobes: Switch ftrace ops when adding probe with post_handler
-Date: Fri,  4 Dec 2026 18:58:00 +0900
-Message-ID: <20261204100635.473986596@linuxfoundation.org>
+Subject: [PATCH 7.3 017/742] gve: Fix backward stats when interface goes down or configuration is adjusted
+Date: Fri,  4 Dec 2026 18:58:01 +0900
+Message-ID: <20261204100635.498373577@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,144 +70,249 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Debarghya Kundu <debarghyak@google.com>
 
-[ Upstream commit f60f98881b54b0cf36b61f41c91fbd93b76a2d9c ]
+[ Upstream commit 6752dfc316b94ce02998a79509df62a3aba51d1c ]
 
-When an ftrace-based kprobe is registered without a post_handler, it is
-armed using kprobe_ftrace_ops. If a second probe with a post_handler is
-subsequently registered at the same address, register_aggr_kprobe() sets
-ap->post_handler to aggr_post_handler, but leaves the probe armed using
-kprobe_ftrace_ops.
+gve_get_base_stats() sets all the stats to 0, so the stats go backwards
+when interface goes down or configuration is adjusted.
+ndo_get_stats64 has the same problem, since gve_get_stats() only sums
+the live rings, which are freed when the interface goes down.
 
-When the probe is later disarmed or disabled, disarm_kprobe_ftrace()
-checks whether p->post_handler is non-NULL and attempts to disarm from
-kprobe_ipmodify_ops. This fails with -ENOENT, decrements
-kprobe_ipmodify_enabled below zero, leaves the probe armed on
-kprobe_ftrace_ops, and aborts unregistration, leading to a use-after-free
-if the probe module is unloaded.
+This issue was discovered and actually triggered by the
+drivers/net/stats.py selftest (check_down test case). Bringing down the
+interface caused statistics counters to reset to 0, triggering selftest
+assertion failures because netdevice stats must not go backwards.
 
-Switch the armed probe from kprobe_ftrace_ops to kprobe_ipmodify_ops in
-register_aggr_kprobe() outside of text_mutex and cpus_read_lock to avoid
-lockdep and deadlock issues when modifying ftrace code. Defer adding the
-new probe onto ap->list until the ftrace ops switch completes so that the
-new probe's handlers are not published prematurely while ap is still on
-kprobe_ftrace_ops, and mark ap disabled if rollback re-arming fails.
-Also restore ftrace ops registration and counter if ftrace_set_filter_ip()
-fails in __disarm_kprobe_ftrace().
+Fix this by persisting baseline stats across queue teardown in
+gve_queues_mem_remove() and single-queue stop in gve_rx_queue_stop().
+The baseline is reported by both ndo_get_stats64 and
+gve_get_base_stats().
 
-Link: https://lore.kernel.org/all/179440641120.328088.15542754095040659094.stgit@devnote2/
+Also report the live XDP TX ring counters in gve_get_base_stats(), as
+those rings are not exposed as netdev queues.
 
-Fixes: 5dd7caf0bdc5 ("kprobes: Skip clearing aggrprobe's post_handler in kprobe-on-ftrace case")
+This change was tested using the DQO RDA queue format.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: f5cedc84a30d ("gve: Add transmit and receive support")
+Fixes: 2e5e0932dff5 ("gve: add support for basic queue stats")
+Signed-off-by: Debarghya Kundu <debarghyak@google.com>
+Co-developed-by: Pin-yen Lin <treapking@google.com>
+Signed-off-by: Pin-yen Lin <treapking@google.com>
+Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Link: https://patch.msgid.link/20261109182036.2910559-3-hramamurthy@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/kprobes.c | 55 +++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 45 insertions(+), 10 deletions(-)
+ drivers/net/ethernet/google/gve/gve.h      |   7 ++
+ drivers/net/ethernet/google/gve/gve_main.c | 125 +++++++++++++++++----
+ 2 files changed, 110 insertions(+), 22 deletions(-)
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 2461116015805..0fd0d40a71ee2 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -1200,9 +1200,14 @@ static int __disarm_kprobe_ftrace(struct kprobe *p, struct ftrace_ops *ops,
- 	(*cnt)--;
+diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
+index 59c7fb32fda76..5fe8653883526 100644
+--- a/drivers/net/ethernet/google/gve/gve.h
++++ b/drivers/net/ethernet/google/gve/gve.h
+@@ -797,6 +797,10 @@ struct gve_ptp {
+ 	struct gve_priv *priv;
+ };
  
- 	ret = ftrace_set_filter_ip(ops, (unsigned long)p->addr, 1, 0);
--	WARN_ONCE(ret < 0, "Failed to disarm kprobe-ftrace at %pS (error %d)\n",
--		  p->addr, ret);
--	return ret;
-+	if (WARN_ONCE(ret < 0, "Failed to disarm kprobe-ftrace at %pS (error %d)\n",
-+		      p->addr, ret)) {
-+		if (*cnt == 0)
-+			register_ftrace_function(ops);
-+		(*cnt)++;
-+		return ret;
++struct gve_ring_err_stats {
++	u64 rx_alloc_fails;
++};
++
+ struct gve_priv {
+ 	struct net_device *dev;
+ 	struct gve_tx_ring *tx; /* array of tx_cfg.num_queues */
+@@ -886,11 +890,14 @@ struct gve_priv {
+ 	/* Protects the priv->tx/priv->rx arrays, the in-place rewrite of
+ 	 * priv->rx[idx] and the queue counts against stats readers that do
+ 	 * not hold the netdev instance lock.
++	 * Also protects base_net_stats and base_ring_err_stats.
+ 	 */
+ 	spinlock_t stats_lock;
+ 	unsigned long service_task_flags;
+ 	unsigned long state_flags;
+ 
++	struct gve_ring_err_stats base_ring_err_stats;
++	struct rtnl_link_stats64 base_net_stats;
+ 	struct gve_stats_report *stats_report;
+ 	u64 stats_report_len;
+ 	dma_addr_t stats_report_bus; /* dma address for the stats report */
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index 1bcc8318c9d9d..af56a5bcc4e2a 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -106,16 +106,44 @@ static netdev_tx_t gve_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		return gve_tx_dqo(skb, dev);
+ }
+ 
+-static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
++static void gve_add_base_stats(struct gve_priv *priv,
++			       struct rtnl_link_stats64 *s)
++{
++	struct rtnl_link_stats64 *base_stats = &priv->base_net_stats;
++
++	s->rx_packets += base_stats->rx_packets;
++	s->rx_bytes += base_stats->rx_bytes;
++	s->tx_packets += base_stats->tx_packets;
++	s->tx_bytes += base_stats->tx_bytes;
++}
++
++static void gve_add_tx_ring_range_stats(struct gve_priv *priv, int start_ring,
++					int end_ring, u64 *packets, u64 *bytes)
++{
++	int ring;
++
++	for (ring = start_ring; ring < end_ring; ring++) {
++		struct gve_tx_ring *tx = &priv->tx[ring];
++		unsigned int start;
++		u64 pkts, byts;
++
++		do {
++			start = u64_stats_fetch_begin(&tx->statss);
++			pkts = tx->pkt_done;
++			byts = tx->bytes_done;
++		} while (u64_stats_fetch_retry(&tx->statss, start));
++		*packets += pkts;
++		*bytes += byts;
 +	}
-+	return 0;
- }
- 
- static int disarm_kprobe_ftrace(struct kprobe *p)
-@@ -1331,16 +1336,12 @@ void kprobe_busy_end(void)
- }
- 
- /* Add the new probe to 'ap->list'. */
--static int add_new_kprobe(struct kprobe *ap, struct kprobe *p)
-+static void add_new_kprobe(struct kprobe *ap, struct kprobe *p)
++}
++
++static void gve_get_ring_stats(struct gve_priv *priv,
++			       struct rtnl_link_stats64 *s)
  {
- 	if (p->post_handler)
- 		unoptimize_kprobe(ap, true);	/* Fall back to normal kprobe */
+-	struct gve_priv *priv = netdev_priv(dev);
+ 	unsigned int start;
+ 	u64 packets, bytes;
+-	int num_tx_queues;
+ 	int ring;
  
- 	list_add_rcu(&p->list, &ap->list);
--	if (p->post_handler && !ap->post_handler)
--		ap->post_handler = aggr_post_handler;
--
--	return 0;
- }
- 
- /*
-@@ -1373,6 +1374,8 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
- {
- 	int ret = 0;
- 	struct kprobe *ap = orig_p;
-+	bool reset_post_handler = false;
-+	bool ftrace_switch_ops = false;
- 
- 	scoped_guard(cpus_read_lock) {
- 		/* For preparing optimization, jump_label_text_reserved() is called */
-@@ -1419,18 +1422,50 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
- 					| KPROBE_FLAG_DISABLED;
+-	spin_lock_bh(&priv->stats_lock);
+-	num_tx_queues = gve_num_tx_queues(priv);
+ 	if (priv->rx) {
+ 		for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
+ 			do {
+@@ -129,19 +157,41 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
+ 			s->rx_bytes += bytes;
  		}
- 
-+		if (p->post_handler && !ap->post_handler) {
-+			reset_post_handler = true;
-+			if (kprobe_ftrace(ap) && !kprobes_all_disarmed &&
-+			    !kprobe_disabled(ap))
-+				ftrace_switch_ops = true;
-+			else
-+				ap->post_handler = aggr_post_handler;
-+		}
-+
- 		/* Copy the insn slot of 'p' to 'ap'. */
- 		copy_kprobe(ap, p);
--		ret = add_new_kprobe(ap, p);
-+		if (!ftrace_switch_ops)
-+			add_new_kprobe(ap, p);
-+	}
-+
-+	if (ftrace_switch_ops) {
-+		/*
-+		 * Must switch ftrace ops outside of text_mutex and cpus_read_lock
-+		 * to prevent deadlocks when ftrace code modification acquires text_mutex.
-+		 */
-+		ret = disarm_kprobe_ftrace(ap);
-+		if (ret)
-+			return ret;
-+
-+		ap->post_handler = aggr_post_handler;
-+		ret = arm_kprobe_ftrace(ap);
-+		if (ret) {
-+			ap->post_handler = NULL;
-+			if (arm_kprobe_ftrace(ap))
-+				ap->flags |= KPROBE_FLAG_DISABLED;
-+			return ret;
-+		}
-+		add_new_kprobe(ap, p);
  	}
+-	if (priv->tx) {
+-		for (ring = 0; ring < num_tx_queues; ring++) {
+-			do {
+-				start =
+-				  u64_stats_fetch_begin(&priv->tx[ring].statss);
+-				packets = priv->tx[ring].pkt_done;
+-				bytes = priv->tx[ring].bytes_done;
+-			} while (u64_stats_fetch_retry(&priv->tx[ring].statss,
+-						       start));
+-			s->tx_packets += packets;
+-			s->tx_bytes += bytes;
+-		}
++	if (priv->tx)
++		gve_add_tx_ring_range_stats(priv, 0, gve_num_tx_queues(priv),
++					    &s->tx_packets, &s->tx_bytes);
++}
++
++static void gve_get_ring_err_stats(struct gve_priv *priv,
++				   struct gve_ring_err_stats *err_stats)
++{
++	int ring;
++
++	if (!priv->rx)
++		return;
++
++	for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
++		struct gve_rx_ring *rx = &priv->rx[ring];
++		unsigned int start;
++		u64 rx_alloc_fails;
++
++		do {
++			start = u64_stats_fetch_begin(&rx->statss);
++			rx_alloc_fails = rx->rx_skb_alloc_fail +
++					 rx->rx_buf_alloc_fail;
++		} while (u64_stats_fetch_retry(&rx->statss, start));
++
++		err_stats->rx_alloc_fails += rx_alloc_fails;
+ 	}
++}
++
++static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
++{
++	struct gve_priv *priv = netdev_priv(dev);
++
++	spin_lock_bh(&priv->stats_lock);
++	gve_get_ring_stats(priv, s);
++	gve_add_base_stats(priv, s);
+ 	spin_unlock_bh(&priv->stats_lock);
+ }
  
--	if (ret == 0 && kprobe_disabled(ap) && !kprobe_disabled(p)) {
-+	if (kprobe_disabled(ap) && !kprobe_disabled(p)) {
- 		ap->flags &= ~KPROBE_FLAG_DISABLED;
- 		if (!kprobes_all_disarmed) {
- 			/* Arm the breakpoint again. */
- 			ret = arm_kprobe(ap);
- 			if (ret) {
- 				ap->flags |= KPROBE_FLAG_DISABLED;
-+				if (reset_post_handler)
-+					ap->post_handler = NULL;
- 				list_del_rcu(&p->list);
- 				synchronize_rcu();
- 			}
+@@ -1390,6 +1440,9 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
+ 	gve_get_curr_alloc_cfgs(priv, &tx_alloc_cfg, &rx_alloc_cfg);
+ 
+ 	spin_lock_bh(&priv->stats_lock);
++	gve_get_ring_stats(priv, &priv->base_net_stats);
++	gve_get_ring_err_stats(priv, &priv->base_ring_err_stats);
++
+ 	priv->tx = NULL;
+ 	priv->rx = NULL;
+ 	spin_unlock_bh(&priv->stats_lock);
+@@ -2679,9 +2732,19 @@ static int gve_rx_queue_stop(struct net_device *dev, void *per_q_mem, int idx)
+ 
+ 	gve_per_q_mem = (struct gve_rx_ring *)per_q_mem;
+ 	spin_lock_bh(&priv->stats_lock);
++	priv->base_net_stats.rx_packets += priv->rx[idx].rpackets;
++	priv->base_net_stats.rx_bytes += priv->rx[idx].rbytes;
++	priv->base_ring_err_stats.rx_alloc_fails +=
++		priv->rx[idx].rx_skb_alloc_fail +
++		priv->rx[idx].rx_buf_alloc_fail;
+ 	*gve_per_q_mem = priv->rx[idx];
+ 	memset(&priv->rx[idx], 0, sizeof(priv->rx[idx]));
+ 	spin_unlock_bh(&priv->stats_lock);
++
++	gve_per_q_mem->rpackets = 0;
++	gve_per_q_mem->rbytes = 0;
++	gve_per_q_mem->rx_skb_alloc_fail = 0;
++	gve_per_q_mem->rx_buf_alloc_fail = 0;
+ 	return 0;
+ }
+ 
+@@ -2839,12 +2902,30 @@ static void gve_get_base_stats(struct net_device *dev,
+ 			       struct netdev_queue_stats_rx *rx,
+ 			       struct netdev_queue_stats_tx *tx)
+ {
+-	rx->packets = 0;
+-	rx->bytes = 0;
+-	rx->alloc_fail = 0;
++	const struct gve_ring_err_stats *base_err_stats;
++	const struct rtnl_link_stats64 *base_stats;
++	struct gve_priv *priv;
+ 
+-	tx->packets = 0;
+-	tx->bytes = 0;
++	priv = netdev_priv(dev);
++	base_stats = &priv->base_net_stats;
++	base_err_stats = &priv->base_ring_err_stats;
++
++	spin_lock_bh(&priv->stats_lock);
++	rx->packets = base_stats->rx_packets;
++	rx->bytes = base_stats->rx_bytes;
++	rx->alloc_fail = base_err_stats->rx_alloc_fails;
++
++	tx->packets = base_stats->tx_packets;
++	tx->bytes = base_stats->tx_bytes;
++	/* XDP TX rings are not exposed as netdev queues, so report their live
++	 * counters here to keep the device totals consistent with
++	 * ndo_get_stats64.
++	 */
++	if (priv->tx)
++		gve_add_tx_ring_range_stats(priv, priv->tx_cfg.num_queues,
++					    gve_num_tx_queues(priv),
++					    &tx->packets, &tx->bytes);
++	spin_unlock_bh(&priv->stats_lock);
+ }
+ 
+ static const struct netdev_stat_ops gve_stat_ops = {
 -- 
 2.53.0
 
