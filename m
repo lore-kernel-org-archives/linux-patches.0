@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384858;
-	b=Qz1NJQ7+m6aGd8/pEaAlm7urYHswg2oj7h5ixl4txbz6U4J1gbDAISo3BKNus6Kf7G1F
-	 sM2VXdTtMAuI2fj3WfpIjkoRjIdTOPROWHZ6cnJdp7Y+B0cgWuGlbSr63lRltqO269lDN
-	 obIOP3UgpTFkFaxbaab97oxZtBJfDOi432KNOFk4EfVJ7efLhxZVyIinnKjQZ0tyajRsq
-	 xTcRYmDJxg85JqbKCUuz5hLIpG+3fYRkhThdTiNo/AFUnhb8J++/+M9j4E1reiCEmRjon
-	 82JmR36EUZ9TnUqS77U3OSji0nQhgQDVtnmUtEGnFbWwMWGFzZnvEmlnsjai/h71r6A==
+	t=1796384861;
+	b=35Lh2p8876MkBMFQaNQ5OkFaK9Hm/jLuI/M7gDCBTnUjeqyoNSvW39ahQpzOlrnFIcd5
+	 nMBn4BDQQCWLIRHSOqjRSvgfFD88Wq778OGUGq6sIXXkxTFO/1mAieyaPofJrcvuj4q03
+	 2aaYZXRVuCt37aYxP6BoEdO0NiexXBcmHeR3FYJQfwuf7tlK7mSFoqTGTRZZVOSMhVNYp
+	 Kbeb3sFRtmG68bcJ1VVdM8QsFNufN95dLxAbgQAYAgpcrlRLzb4mQC5yVXUOdO1j16n52
+	 axuJH1fXcxJcdQCW+mkTCErbAa/50L2UexYMdxcr356tIuzXtNhjg8Zr+UoZS4f4Uvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SXAxJUhQbHYYC845PP1oZuKpgovNAYeTw4h5rMCjXmc=;
-	b=ljKW37yk42idZ5YQN3go7K+iwhC/QI0hEzAWu1D/CiPjaIpT5j+k6Kn5jznutiCEezLC
-	 5GA9Gt+F3n9OBlQZPVRVvs8nXrIdIygdLexO7g8u61qdvqldtCLJB5S29qkQfUDX5lMdb
-	 JfS4otbUiHV4496ctNqsPStxfq9+Xdo1opmrWXtTB6LR41Zc94w9UAMjhrUSy2+4vK3NX
-	 TIajVUpLzBhcAI8eYuBCUTVzDI564KfLyV9GvFhYi8J22mOi7ZNS9UUDxeHY9Mq5I/jNd
-	 KoHndhjT/L+GekLm7fDZ+W5wvJNWaR56L+aX2/EBnHOD1qQLER2xmrsbLf8DTrP78Zg==
+	bh=IWF/9rIJb2PGX2y2OTBfCuHgkCPUTJ1vRpnx9aNHzwE=;
+	b=vfj7lV06KjzfaF1vd9HgxVm/f6+PgjmaAkNmG5AXuwVLwWP1XFPcYrff5RgDS85wm43J
+	 o/2JroJ8dhCBH0CW0RpOTUmwANM2B3EjB5jAk/0Y1F8oElYymA5ReN9ERsgS95wrZ6xWK
+	 O/NksYy9LS1eOlmenN1mn92h3vZyLYBq3e04I8n5w5eS11DTMLCHKtYdc9xfQQygraEKl
+	 ka+Ftl2NI7WOpEAa4102FRQH+iqICdbs4CcJsldUG625g9/CnOK8y1tkv6Q9nTiilysLk
+	 edIUmXWX68RaoUDpsdlxggMxfCelnOKz6nzCZKl/gwjXpFV/aCiVYqyU5Y8MPl0jwdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIeXMrqx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RMM80GEx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54AA606A32C;
-	Fri,  4 Dec 2026 11:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790F5606A322;
+	Fri,  4 Dec 2026 11:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIeXMrqx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1B31F00931;
-	Fri,  4 Dec 2026 11:47:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RMM80GEx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2C71F00931;
+	Fri,  4 Dec 2026 11:47:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384858;
-	bh=SXAxJUhQbHYYC845PP1oZuKpgovNAYeTw4h5rMCjXmc=;
+	s=korg; t=1796384861;
+	bh=IWF/9rIJb2PGX2y2OTBfCuHgkCPUTJ1vRpnx9aNHzwE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cIeXMrqxXnUQ6b2ZePaCJiWsjVYffYAgxHiAYIA6SZWZkxg11pJKsTFTY+iXXvjWV
-	 e6trN6kFyyCS5bHbr2RMOOv6tAeBXkoPFkhQwkjkfBbBaoXRd+MkKBrrU4cnVYuqwJ
-	 +o2jF4tDYDOd1/g+paR5mUe5ng4VTKvq15tHC8+I=
+	b=RMM80GExgVQ690yvSX1PLEKk/Iqz2NdDE/0gG+OV/npa4sIfVCBo6pxnmCvGv6ANS
+	 7kUyS8WCqcdeOPuSx29Elo8LN0QF4TuHgp5rFHHJl7ftHJOEgVTSOD7kBu3H/SXMyi
+	 CyfNKL8fnt9IbAatWc0XjwQBllya+wYf662ara1s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Michael Walle <mwalle@kernel.org>,
+	Bradley Morgan <brads@mainlining.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Petr Mladek <pmladek@suse.com>,
+	Guenetr Roeck <linux@roeck-us.net>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Wang Jinchao <wangjinchao600@gmail.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0322/1167] mtd: spi-nor: spansion: Remove s25fs256s0
-Date: Fri,  4 Dec 2026 18:55:49 +0900
-Message-ID: <20261204100710.397127645@linuxfoundation.org>
+Subject: [PATCH 6.6 0284/1167] panic: flatten nmi_panic control flow
+Date: Fri,  4 Dec 2026 18:55:11 +0900
+Message-ID: <20261204100709.441013930@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,43 +73,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takahiro Kuwano <takahiro.kuwano@infineon.com>
+From: Bradley Morgan <brads@mainlining.org>
 
-[ Upstream commit f917d9edf54c3dd578efc231b8fbcd35744f99cd ]
+[ Upstream commit 75eb687ff2bcec9fba31bbe266e5f91e5c283efe ]
 
-The Spansion ID table lists s25fs256s0 and s25fs256s1 as variants
-distinguished by id[4] (0x00 for 256 KB sectors and 0x01 for 64 KB
-sectors), following an incorrect statement in the datasheet.
+panic() is __noreturn, so the else after panic_try_start() is dead.  Drop
+it so the force_cpu path can be added cleanly on top.
 
-The sector size of s25fs256s is configurable between 256 KB and 64 KB.
-The factory default is 64 KB, and id[4] is always 0x01 regardless of the
-configured sector size. Remove the invalid s25fs256s0 entry from the ID
-table.
-
-Fixes: 075fd6dff24a ("mtd: spi-nor: spansion: Differentiate between s25fl256s and s25fs256s")
-Signed-off-by: Takahiro Kuwano <takahiro.kuwano@infineon.com>
-Signed-off-by: Michael Walle <mwalle@kernel.org>
-[ sashal: adjusted by removing the old-format INFO6 s25fs256s0 entry instead of the SNOR_ID entry, because this tree's flash table predates the SNOR_ID conversion. ]
+Link: https://lore.kernel.org/20260916182957.7788-3-brads@mainlining.org
+Signed-off-by: Bradley Morgan <brads@mainlining.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Petr Mladek <pmladek@suse.com>
+Cc: Guenetr Roeck <linux@roeck-us.net>
+Cc: Sashiko <sashiko-bot@kernel.org>
+Cc: Wang Jinchao <wangjinchao600@gmail.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: <stable@vger.kernel.org>
+[ sashal: Replaced the missing panic_try_start() and panic_on_other_cpu() helpers with the open-coded old_cpu == PANIC_CPU_INVALID and old_cpu != cpu checks when removing the else. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mtd/spi-nor/spansion.c | 4 ----
- 1 file changed, 4 deletions(-)
+ kernel/panic.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
-index 828b442735ee8..757c5636d3e35 100644
---- a/drivers/mtd/spi-nor/spansion.c
-+++ b/drivers/mtd/spi-nor/spansion.c
-@@ -790,10 +790,6 @@ static const struct flash_info spansion_nor_parts[] = {
- 		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
- 		MFR_FLAGS(USE_CLSR)
- 		.fixups = &s25fs_s_nor_fixups, },
--	{ "s25fs256s0", INFO6(0x010219, 0x4d0081, 256 * 1024, 128)
--		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
--		MFR_FLAGS(USE_CLSR)
--	},
- 	{ "s25fs256s1", INFO6(0x010219, 0x4d0181, 64 * 1024, 512)
- 		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
- 		MFR_FLAGS(USE_CLSR)
+diff --git a/kernel/panic.c b/kernel/panic.c
+index d7973e9754748..3698d2f8c925e 100644
+--- a/kernel/panic.c
++++ b/kernel/panic.c
+@@ -199,7 +199,8 @@ void nmi_panic(struct pt_regs *regs, const char *msg)
+ 
+ 	if (old_cpu == PANIC_CPU_INVALID)
+ 		panic("%s", msg);
+-	else if (old_cpu != cpu)
++
++	if (old_cpu != cpu)
+ 		nmi_panic_self_stop(regs);
+ }
+ EXPORT_SYMBOL(nmi_panic);
 -- 
 2.53.0
 
