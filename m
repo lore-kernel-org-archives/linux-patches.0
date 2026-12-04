@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380452;
-	b=g77m+zSJMn3DDYXbVEfchClCCyv8PyjfHyGz5TKw8NG6VxYriReun+Q2/qvstGnGodFD
-	 RjPa2YXDxnsaNhW/ajEtx+XjZu0pDY/Wxa1nMCgKZc1CueOpL6UPPX1Ir3i4SXyOgbOMw
-	 4PE9D+20elN/7pBizunsJ6mauXI3LfJwX6bK2W2Xf+QeOeQXGUEy+Uo9BxmtPe0JhVJ0I
-	 ORtdy+F462ZVVE+Wd/nlvhogvJ02VQqXNF1CaDBI3ZqoDpnmHHeDo+I1Y4/cXSed3va3v
-	 H5OODrweOonK0CcuSu5AAQgeOFdHPWY65shSgDS1q2Wltz+eL8C93AE+OfYoPszgz9A==
+	t=1796380454;
+	b=FkE++kb9UeUW+q2BYhEnphBgGTk5hsR9Tw1Iv86InMiX1M6ff5/wGE1V0CCYjA7vNz/v
+	 35OYvEZsqEkmzGntI/mho/SEuK2xm6RJYdTSvmB3wGeRaPR9lZesWw8lLc2KGo1hZEI05
+	 UOP3DjHNN76c8HqNglBqJVVVS8/IF5a4JbKw8j1BzuCyIZcHxRu96hn2925ezDniSGbEB
+	 WDSJlkObDI4OZqu+OaqE2xv6ckudEpqaIr4fZHE+2dLockGPWCKogMBaV8c0U10P+hBuc
+	 uxlsAJmOOz6hSHbS3LNWiJLtpVLfHpJJhG4ITggvncbz0sgl7Ll3BdJk7+nXePH/TFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380454;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zoRInPLdOgYoOJ7f6xGmujqToLj/gxCkn0DN0GKpgGM=;
-	b=4xvng6osJFQmjzLY47OoxWQSengF2ECd4Gh2kkk3xaaOAGASYLDXQz/P5pXmaCUV55rQ
-	 3Z1w6ZfSjF3D7T8fCWtf3SO2UYH+h5PqU/GWiivYC8vMT0pmfvPncm+z5jG8h+go/cWyp
-	 EhlWlGIqcccrT3swhB7/ErcGJOVBaNdeWPVZIsrff7QXn6Ac6JeV2uEJ2D8u9n/sK7bfd
-	 8k96mHmIEh7BKHKTyojj43jIoenldmsFeMwkn3m2Cy8aYT5AHh4yV1v/FjxAzPswznBz8
-	 zmwZ970+epS5CZWZAXIvlNEL+wFZdSVp1BYdZg8PsehMbekIrr0SSt02WTDZR+8WHUg==
+	bh=GM+sNO46cm2UKQVa4EqI2kFnm7TevIG8AjHLkaXJ5X4=;
+	b=jpScmDYl33PSjNpXGxpKj4NAPhwOxFN4HgoQFxOlozeHK/92M0IebV+WI32uVvTmKc0O
+	 IG2spR9eEjmbx/4O1Z0aYJ4bEttP06wMK4ec903i9poJJgegXVUv1snKMb421QMaoN3N7
+	 JeioDKlqnhODGpCze+qmxPAZIt+aK4SIFct7DZTrGbyEkGAt47A8aQV7Z0ShpBVZVS1b5
+	 v74haE7iKd8vshRdLrizGEilAeSqQ/XDn2D85fYEiUMwevwYbs0ZDPODhYkzdLuDCb8/o
+	 PT7IR24j9Ou2ptcP/XbgFCRyOh4eWxKee6xXIvowDuUiopX08WXxhvfbRbQ9qp1NI6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jtNn6EnH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iX6FIrYB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E1A606A69A;
-	Fri,  4 Dec 2026 10:34:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39161606A68D;
+	Fri,  4 Dec 2026 10:34:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jtNn6EnH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 713561F00931;
-	Fri,  4 Dec 2026 10:34:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iX6FIrYB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97DF1F00931;
+	Fri,  4 Dec 2026 10:34:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380451;
-	bh=zoRInPLdOgYoOJ7f6xGmujqToLj/gxCkn0DN0GKpgGM=;
+	s=korg; t=1796380454;
+	bh=GM+sNO46cm2UKQVa4EqI2kFnm7TevIG8AjHLkaXJ5X4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jtNn6EnHNDEW6IM3KuJ+IIfgRcUr+9SN4tBGoiGVZ1Nl3gjcp/A2WPiPv/O8jotP3
-	 viqKKTBGzvUB8Q8x9JSIy6IMtbL/4l3thALKDI6TDMYyu/SbJonQR0qGnYgLiOHGYZ
-	 vd3WsvLSaOFjpzLcaRG29eJuCYrA+ZgBAj9gZbCc=
+	b=iX6FIrYBKXw7Nc4jvFAuI4OcnFYHqQDG9/vlp1RORvEH+GEdhVl/gWkEL0bo/rVMM
+	 /znrC/iEqvME7sbtNM6IENDOJp6zFbrUGuaotIk79GhvEd+DwIYu+nTw1sD3Fwf/dS
+	 CZsI3uqjzQWxiqoMpEm5WbAZs+Lmhd79y3q/EWAg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 280/742] bpf: Fix NULL dereference in XDP redirect from async callbacks
-Date: Fri,  4 Dec 2026 19:02:24 +0900
-Message-ID: <20261204100642.487078019@linuxfoundation.org>
+Subject: [PATCH 7.3 281/742] bpf: Check the attach type when a cgroup link gets another program
+Date: Fri,  4 Dec 2026 19:02:25 +0900
+Message-ID: <20261204100642.512745141@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,67 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit f28ed533106bc01aedba6ba47c0e1a1098c92092 ]
+[ Upstream commit a5e757f6cb34e1be0700359a02567722bcbbf6e3 ]
 
-bpf_redirect() and bpf_redirect_map() do not take the context, so the
-timer callback of an XDP program can call them. There is no
-current->bpf_net_context then:
+BPF_LINK_UPDATE compares only the type of the program. A program that is
+verified for one hook runs in another one. In setsockopt the result of
+bpf_get_retval() is an errno, in getsockopt it is any int.
 
-  KASAN: null-ptr-deref in range [0x0000000000000038-0x000000000000003f]
-  RIP: 0010:bpf_xdp_redirect+0x5b/0x170
+Check expected_attach_type, as the attach does.
 
-Return XDP_ABORTED, like the tc helpers return TC_ACT_SHOT. It is one
-more test and branch on a value that is loaded anyway.
-
-Fixes: 401cb7dae813 ("net: Reference bpf_redirect_info via task_struct on PREEMPT_RT.")
+Fixes: 0c991ebc8c69 ("bpf: Implement bpf_prog replacement for an active bpf_cgroup_link")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-17-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-18-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/filter.h | 5 +++--
- net/core/filter.c      | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ kernel/bpf/cgroup.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 39decde7fc730..94bbdb948ab02 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1863,13 +1863,14 @@ static __always_inline long __bpf_xdp_redirect_map(struct bpf_map *map, u64 inde
- 						   u64 flags, const u64 flag_mask,
- 						   void *lookup_elem(struct bpf_map *map, u32 key))
- {
--	struct bpf_redirect_info *ri = bpf_net_ctx_get_ri();
- 	const u64 action_mask = XDP_ABORTED | XDP_DROP | XDP_PASS | XDP_TX;
-+	struct bpf_redirect_info *ri;
+diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+index 59326938a01ea..7455d0b7d559c 100644
+--- a/kernel/bpf/cgroup.c
++++ b/kernel/bpf/cgroup.c
+@@ -1040,6 +1040,24 @@ static bool cgroup_bpf_storages_compatible(struct bpf_prog *old_prog,
+ 	return true;
+ }
  
- 	/* Lower bits of the flags are used as return code on lookup failure */
--	if (unlikely(flags & ~(action_mask | flag_mask)))
-+	if (unlikely(!bpf_net_ctx_get() || flags & ~(action_mask | flag_mask)))
- 		return XDP_ABORTED;
++/* See bpf_prog_attach_check_attach_type() */
++static bool prog_is_for_attach_type(const struct bpf_prog *prog, enum bpf_attach_type type)
++{
++	switch (prog->type) {
++	case BPF_PROG_TYPE_CGROUP_SKB:
++		if (!prog->enforce_expected_attach_type)
++			return true;
++		fallthrough;
++	case BPF_PROG_TYPE_CGROUP_SOCK:
++	case BPF_PROG_TYPE_CGROUP_SOCK_ADDR:
++	case BPF_PROG_TYPE_CGROUP_SOCKOPT:
++	case BPF_PROG_TYPE_LSM:
++		return prog->expected_attach_type == type;
++	default:
++		return true;
++	}
++}
++
+ /**
+  * __cgroup_bpf_replace() - Replace link's program and propagate the change
+  *                          to descendants
+@@ -1066,7 +1084,8 @@ static int __cgroup_bpf_replace(struct cgroup *cgrp,
  
-+	ri = bpf_net_ctx_get_ri();
- 	ri->tgt_value = lookup_elem(map, index);
- 	if (unlikely(!ri->tgt_value) && !(flags & BPF_F_BROADCAST)) {
- 		/* If the lookup fails we want to clear out the state in the
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 30bbd0c20a044..53ca1457fd331 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -4895,11 +4895,12 @@ int xdp_do_generic_redirect(struct net_device *dev, struct sk_buff *skb,
+ 	progs = &cgrp->bpf.progs[atype];
  
- BPF_CALL_2(bpf_xdp_redirect, u32, ifindex, u64, flags)
- {
--	struct bpf_redirect_info *ri = bpf_net_ctx_get_ri();
-+	struct bpf_redirect_info *ri;
+-	if (link->link.prog->type != new_prog->type)
++	if (link->link.prog->type != new_prog->type ||
++	    !prog_is_for_attach_type(new_prog, link->link.attach_type))
+ 		return -EINVAL;
  
--	if (unlikely(flags))
-+	if (unlikely(!bpf_net_ctx_get() || flags))
- 		return XDP_ABORTED;
- 
-+	ri = bpf_net_ctx_get_ri();
- 	/* NB! Map type UNSPEC and map_id == INT_MAX (never generated
- 	 * by map_idr) is used for ifindex based XDP redirect.
- 	 */
+ 	hlist_for_each_entry(pl, progs, node) {
 -- 
 2.53.0
 
