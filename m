@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381784;
-	b=wo34GwMTZ6xCpNE91wTS51hj8vsSCtwLxnm9juPEkfYZArTD+FhktCEg3zmZo8EUxQ+3
-	 ObqugL7q1N4C2IJ3l7/JRO7Hjj/ozY8DUXNxm9Obrovg9f0UvYLAR44UvW8LUW7QvlzKy
-	 0nmkbCP3xoUt7CV+i/MNQl0PAMJuB7TIYjfWh50o0AqB+2hMjXD5s165+hjjMY+h3MxST
-	 uQ/HQm1a44RBsnOCB9fYuZnWndcFQPOjp7TtWwR7sU4gAR9Vita9jagyxHUnrT0y1bi40
-	 ZZfj+O8/13ndfGi2icodU2D9x2EIIkHFom9lmoB/NoB2B8k/liwvqJO1GWp6Qyxra/g==
+	t=1796381787;
+	b=VeMGFJUzc6hUQgUDxeWFsAYSHbXkNqD30CTbFun4GVUpCAuqq+LFlHdPehwxVMA6kVfA
+	 gQ6tINV2p4Tw49NAAJdyOMzKuD4eDfKS7MGbo8VkoV5qzlsZ6ED1Y7C+N+voXhBfxzSrk
+	 fLitGW2Kg8lVgegRIRuSewp1wVPAaWtRHdMDG+0Z2mwPM9LB8c/XmAHNMWbMcHzC6/ys0
+	 S7BrSygjc3mpiDhy+fvnZaCl5at4VLFxen6fqcNEqmiqB2eGe1sWK3VkU1Zf4/YCdF7yB
+	 duXLaCkzkNSeCjhhOYwaOcbL9ojpk0/gIFp+2ogpj3Qn9QewAHmqFx2WrD2cBWYdcqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381787;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3U/wVGX26qN+O2UbyOw89drcoseEbLkpKwlQKStaz2I=;
-	b=X7sD/Qpj4WNUR26xUE2VkVJKaN1zJF/I9cLtFgxucEjbvJLvIx33K41SCoN1sZnU79LC
-	 hgrw5aSFhCLvNmVPBHoA52Z1CmBQ94FJJlph8nwdE8VfuPf0lVf4MuXdHiTYgRxUCaAfc
-	 sfxxCCG9+Bc6XFK3R5i2TQouP+M983ybDQjnVXgSEW7Gtq61Fr0jthd6l/yQlSVqG7DPL
-	 F57p1sqidJ/sIMxLfNBXiPgQmGb241oFPZMOQCRf9rAhjStFUrnNAHUinmjX8d9uvhvIS
-	 eqygSzDwj5IkVK/im+apdIPtYWhGXjtC3qGs/q5sS9ALs9WkdD9IF6GAANRN0zPUAmw==
+	bh=OJJMto6Y/2qNF5m3ntnLqBfzZhEfBns0rWYuqhKvky8=;
+	b=iOUuZgv41ahyJXpHLE0LIfoAqan+2jNoi+eyMaWzIgL29hqaX0VD63PS6Vit0d5ZDw2d
+	 rmco46D6djP6miy/A/3KDRLck1b9oYJUvOXvbbNJxpNlEvjnafxEC1b5kzOz5ETE0ElnQ
+	 P/cfE6R0YlGm0y0PZiKXLKrIfs/JCZ7Mu7XpG2D8m0jCCMtAy3WkNWfiQVL/+u22b2Mf3
+	 uBfA5u6ieEb0+HGDLQR3/Fu4E6HBtwO2F3psQ07u5jESjkjwpLC1VXH3B81h0f/lfySWl
+	 XR44UhqH/hRmcOMcbHGzdwqFzJJTPOics0WkpT7o0FAyCnMzDCnyfGp5kWoHrcr7HcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2K4ZnTXy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUtok1V+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86F6606A322;
-	Fri,  4 Dec 2026 10:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272E7606A322;
+	Fri,  4 Dec 2026 10:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2K4ZnTXy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555981F000CE;
-	Fri,  4 Dec 2026 10:56:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUtok1V+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E7D1F000C2;
+	Fri,  4 Dec 2026 10:56:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381784;
-	bh=3U/wVGX26qN+O2UbyOw89drcoseEbLkpKwlQKStaz2I=;
+	s=korg; t=1796381787;
+	bh=OJJMto6Y/2qNF5m3ntnLqBfzZhEfBns0rWYuqhKvky8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2K4ZnTXybcesszYDDT0x8xeXtDqSw+vdDjT8HsgdJ2+4CSF8Rfiv0aAIpe2oZvBT/
-	 bYQlPGUhxJ1VljrBwEvr/d7dmoBY1J3Ql//TsQ39gudV81B5eodToN3BVsMEVXLTCp
-	 tJ2xZIlJhXd/velk4SXXCvHDg6MBM2OPEGm/uKvU=
+	b=SUtok1V+8tFxpngXR2y0pUKoCOlXzQPtKYxfYY865U1mg4N1TaaSXQvCqUG/e1fZt
+	 nvOSMcm+q0E64j6QymaGsiNguE4ANzugxO9ISGkAZVl+zhWNEjaNjX3Qm8sXfgnar0
+	 Mb7JeQQxjc3WtovzrMHO3nlNsZq4HjYIgtCMFNnw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 171/703] Bluetooth: MSFT: Protect the event prefix with hdev->lock
-Date: Fri,  4 Dec 2026 19:01:10 +0900
-Message-ID: <20261204100632.430340978@linuxfoundation.org>
+Subject: [PATCH 6.18 172/703] Bluetooth: hci_debugfs: Fix racy toggling of debugfs controlled flags
+Date: Fri,  4 Dec 2026 19:01:11 +0900
+Message-ID: <20261204100632.453926930@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,122 +70,156 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 0434cd10518c1b58ca3f5366341f0b1c469afbca ]
+[ Upstream commit b49abf5f92ea0e03ebc0fe41ce4af87b094fe9b5 ]
 
-msft_vendor_evt() read msft->evt_prefix_len and compared evt_prefix before
-taking hdev->lock, while msft_do_open() (and the supported features
-reply) free and reallocate the prefix without it, so an event received
-while the controller is being opened could access freed memory. Take
-hdev->lock for the whole event processing and while updating the prefix.
+The debugfs writers checked the current state of the flag, then blindly
+inverted it with hci_dev_change_flag(). Two concurrent writers both pass
+the check and the second inversion undoes the first one, leaving the flag
+out of sync with the actual controller/SMP channel state (e.g. DUT mode
+flag vs controller, or the BR/EDR SMP channel being leaked or removed
+twice).
+
+Set or clear the flag explicitly instead, redo the dut_mode check under
+hci_req_sync_lock() and serialize smp_force_bredr() with hdev->lock. The
+same applies to the quirk attributes.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-246df501-f32c-46fd-8779-7fa755ed7f9d
-Fixes: 5031ffcc79b8 ("Bluetooth: Keep MSFT ext info throughout a hci_dev's life cycle")
+Link: https://sashiko.dev/#/bug/linux-442108d5-76ce-44a1-a84d-16b44d6a26a6
+Fixes: 4b4148e9acc1 ("Bluetooth: Add support for setting DUT mode")
+Fixes: b55d1abf568c ("Bluetooth: Expose quirks through debugfs")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/msft.c | 29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ net/bluetooth/hci_debugfs.c | 32 +++++++++++++++++++++++++-------
+ net/bluetooth/smp.c         | 25 +++++++++++++++++++------
+ 2 files changed, 44 insertions(+), 13 deletions(-)
 
-diff --git a/net/bluetooth/msft.c b/net/bluetooth/msft.c
-index 1407225ac7520..14b761e944f81 100644
---- a/net/bluetooth/msft.c
-+++ b/net/bluetooth/msft.c
-@@ -170,11 +170,16 @@ static bool read_supported_features(struct hci_dev *hdev,
- 		goto failed;
- 	}
+diff --git a/net/bluetooth/hci_debugfs.c b/net/bluetooth/hci_debugfs.c
+index 807c9e0e212c9..921c2ac7522d5 100644
+--- a/net/bluetooth/hci_debugfs.c
++++ b/net/bluetooth/hci_debugfs.c
+@@ -62,7 +62,7 @@ static ssize_t __name ## _write(struct file *file,			      \
+ 	if (enable == test_bit(__quirk, hdev->quirk_flags))		      \
+ 		return -EALREADY;					      \
+ 									      \
+-	change_bit(__quirk, hdev->quirk_flags);				      \
++	assign_bit(__quirk, hdev->quirk_flags, enable);			      \
+ 									      \
+ 	return count;							      \
+ }									      \
+@@ -780,7 +780,10 @@ static ssize_t force_static_address_write(struct file *file,
+ 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_STATIC_ADDR))
+ 		return -EALREADY;
  
-+	/* The event prefix is used by msft_vendor_evt() with hdev->lock held */
-+	hci_dev_lock(hdev);
+-	hci_dev_change_flag(hdev, HCI_FORCE_STATIC_ADDR);
++	if (enable)
++		hci_dev_set_flag(hdev, HCI_FORCE_STATIC_ADDR);
++	else
++		hci_dev_clear_flag(hdev, HCI_FORCE_STATIC_ADDR);
+ 
+ 	return count;
+ }
+@@ -1184,7 +1187,10 @@ static ssize_t force_no_mitm_write(struct file *file,
+ 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_NO_MITM))
+ 		return -EALREADY;
+ 
+-	hci_dev_change_flag(hdev, HCI_FORCE_NO_MITM);
++	if (enable)
++		hci_dev_set_flag(hdev, HCI_FORCE_NO_MITM);
++	else
++		hci_dev_clear_flag(hdev, HCI_FORCE_NO_MITM);
+ 
+ 	return count;
+ }
+@@ -1310,20 +1316,32 @@ static ssize_t dut_mode_write(struct file *file, const char __user *user_buf,
+ 		return -EALREADY;
+ 
+ 	hci_req_sync_lock(hdev);
 +
- 	if (rp->evt_prefix_len > 0) {
- 		msft->evt_prefix = kmemdup(rp->evt_prefix, rp->evt_prefix_len,
- 					   GFP_KERNEL);
--		if (!msft->evt_prefix)
-+		if (!msft->evt_prefix) {
-+			hci_dev_unlock(hdev);
- 			goto failed;
-+		}
- 	}
- 
- 	msft->evt_prefix_len = rp->evt_prefix_len;
-@@ -183,6 +188,8 @@ static bool read_supported_features(struct hci_dev *hdev,
- 	if (msft->features & MSFT_FEATURE_MASK_CURVE_VALIDITY)
- 		hdev->msft_curve_validity = true;
- 
-+	hci_dev_unlock(hdev);
++	/* Check again now that concurrent writers are excluded */
++	if (enable == hci_dev_test_flag(hdev, HCI_DUT_MODE)) {
++		hci_req_sync_unlock(hdev);
++		return -EALREADY;
++	}
 +
- 	kfree_skb(skb);
- 	return true;
- 
-@@ -648,10 +655,12 @@ void msft_do_open(struct hci_dev *hdev)
- 	bt_dev_dbg(hdev, "Initialize MSFT extension");
- 
- 	/* Reset existing MSFT data before re-reading */
-+	hci_dev_lock(hdev);
- 	kfree(msft->evt_prefix);
- 	msft->evt_prefix = NULL;
- 	msft->evt_prefix_len = 0;
- 	msft->features = 0;
-+	hci_dev_unlock(hdev);
- 
- 	if (!read_supported_features(hdev, msft)) {
- 		hci_dev_lock(hdev);
-@@ -1078,12 +1087,15 @@ static void msft_monitor_device_evt(struct hci_dev *hdev, struct sk_buff *skb)
- 
- void msft_vendor_evt(struct hci_dev *hdev, void *data, struct sk_buff *skb)
- {
--	struct msft_data *msft = hdev->msft_data;
-+	struct msft_data *msft;
- 	u8 *evt_prefix;
- 	u8 *evt;
- 
-+	hci_dev_lock(hdev);
-+
-+	msft = hdev->msft_data;
- 	if (!msft)
--		return;
-+		goto unlock;
- 
- 	/* When the extension has defined an event prefix, check that it
- 	 * matches, and otherwise just return.
-@@ -1091,23 +1103,21 @@ void msft_vendor_evt(struct hci_dev *hdev, void *data, struct sk_buff *skb)
- 	if (msft->evt_prefix_len > 0) {
- 		evt_prefix = msft_skb_pull(hdev, skb, 0, msft->evt_prefix_len);
- 		if (!evt_prefix)
--			return;
-+			goto unlock;
- 
- 		if (memcmp(evt_prefix, msft->evt_prefix, msft->evt_prefix_len))
--			return;
-+			goto unlock;
- 	}
- 
- 	/* Every event starts at least with an event code and the rest of
- 	 * the data is variable and depends on the event code.
- 	 */
- 	if (skb->len < 1)
--		return;
-+		goto unlock;
- 
- 	evt = msft_skb_pull(hdev, skb, 0, sizeof(*evt));
- 	if (!evt)
--		return;
+ 	if (enable)
+ 		skb = __hci_cmd_sync(hdev, HCI_OP_ENABLE_DUT_MODE, 0, NULL,
+ 				     HCI_CMD_TIMEOUT);
+ 	else
+ 		skb = __hci_cmd_sync(hdev, HCI_OP_RESET, 0, NULL,
+ 				     HCI_CMD_TIMEOUT);
+-	hci_req_sync_unlock(hdev);
 -
--	hci_dev_lock(hdev);
-+		goto unlock;
+-	if (IS_ERR(skb))
++	if (IS_ERR(skb)) {
++		hci_req_sync_unlock(hdev);
+ 		return PTR_ERR(skb);
++	}
  
- 	switch (*evt) {
- 	case MSFT_EV_LE_MONITOR_DEVICE:
-@@ -1121,6 +1131,7 @@ void msft_vendor_evt(struct hci_dev *hdev, void *data, struct sk_buff *skb)
- 		break;
+ 	kfree_skb(skb);
+ 
+-	hci_dev_change_flag(hdev, HCI_DUT_MODE);
++	if (enable)
++		hci_dev_set_flag(hdev, HCI_DUT_MODE);
++	else
++		hci_dev_clear_flag(hdev, HCI_DUT_MODE);
++
++	hci_req_sync_unlock(hdev);
+ 
+ 	return count;
+ }
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index 5cb4c1e5f6761..345cff1aa37e1 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -3391,8 +3391,14 @@ static void smp_del_chan(struct l2cap_chan *chan)
+ 
+ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ {
+-	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP))
+-		return -EALREADY;
++	int err = 0;
++
++	hci_dev_lock(hdev);
++
++	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP)) {
++		err = -EALREADY;
++		goto unlock;
++	}
+ 
+ 	/* The channels are only registered while the controller is powered
+ 	 * and LE capable. Otherwise just record the flag, smp_register() will
+@@ -3403,8 +3409,10 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 
+ 		if (hdev->smp_data && !hdev->smp_bredr_data) {
+ 			chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
+-			if (IS_ERR(chan))
+-				return PTR_ERR(chan);
++			if (IS_ERR(chan)) {
++				err = PTR_ERR(chan);
++				goto unlock;
++			}
+ 
+ 			hdev->smp_bredr_data = chan;
+ 		}
+@@ -3418,9 +3426,14 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 		}
  	}
  
+-	hci_dev_change_flag(hdev, HCI_FORCE_BREDR_SMP);
++	if (enable)
++		hci_dev_set_flag(hdev, HCI_FORCE_BREDR_SMP);
++	else
++		hci_dev_clear_flag(hdev, HCI_FORCE_BREDR_SMP);
+ 
+-	return 0;
 +unlock:
- 	hci_dev_unlock(hdev);
++	hci_dev_unlock(hdev);
++	return err;
  }
  
+ int smp_register(struct hci_dev *hdev)
 -- 
 2.53.0
 
