@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388279;
-	b=ogyKZ6f4OJY8cuw1cko08ewZeC4ka2A++UAu+bAs6RsMg/sPGtoywC41SNpZomJppbrd
-	 vTlreGKCZ0Wll/tICZsY4kD5QofHtZeXjm/1VMIGPYC++7Rx5vlHWZMb9cs92tp7w8D6w
-	 90eexKlZY3gXGmhG3Anr36fVLxR+Qhyd/rBW4NBCfSN2vT01zNrqS5ZOy7aXVNrJ5RPlC
-	 sIr30K53WPiAmjZ8N4fnbLcnXu6F7u0ma+oPtwooK3qVxRx2j0FZ8xF9xpRI73sB4QeYj
-	 DXd2GSmuB/izUkOxnCD8vGL8RVu60HJa+sxV4Eoe94wkTJO7OEIyBSoW1c9RhhZUxow==
+	t=1796388281;
+	b=UxljRQjD49a0EmWxRfaNSPCv3yspajOGgwZZbp4b8mtRbmFC8R/GBTNhf0jwiBAVVohm
+	 LabcKi0WYfEefd8S5aV+z7zP/cDZU9GbUwAH8QK7Wv2cPIt6iI2wW4u6Lbf0ryWJsCoEf
+	 XD7eW88zaQSLXKwLfpW0n4yUVK8i3GR3TvQb/M16YZOwUNZykGdXl74nT31mvE0vUUAfg
+	 BBq9h3zwwGaltjmcancKwOe7RLde4UWxVia3FDBWcTxlhS2zNaArMfyoiSZrBspMSKgO4
+	 FBj+xitCKmGqeLYLCA5TrlQUIGezNNyxCnoyu5ZqR/mI/82V36rrqjU8BhWzoDyAIIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388281;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hWSA7hZI6M3tJCx0Yoa0qUJugkAwmp14LI110a7pKrs=;
-	b=s5hppydp+o9fHbgqJHqYhN3ise+NRcSDQdEAlQd238+1LWXfqcPH+230XOekFyyVcgab
-	 tDQ9xPl6jYqs1g0zuSv3MPQNnaCepim8wT+j/sxcymFsnntVByigc/dsAItg/7s4212f9
-	 vemNHQQHFBsKXCPkfJKlVcrW5aLHTUAoPNf6aXhyAhXx0L9IcehCrmkH8274BAkCVH8hX
-	 0W1H2GAcUjTJxa9J9Hp5/9FS6iaAb88Yc3du5bA7afr6F849H1d4FH3saUHGhPDkIsEPs
-	 9KVslMl9r4Mx+wgGtkcqz/Ha37InQk6KnEU0JSnf9UOKLntN6rpByc+lVe2W5vr5dhA==
+	bh=zrJjAhQXXzChHeMu4qavUuh/89iDCvo6XMFX8TROJ/s=;
+	b=eUiXcegezc2+GtFbx/abuYgXDwwOZMXPIKuh91PL52IdciJYflXBIZ87O2LyzhdZ++nh
+	 yhQfXAWyBPlNlwDRj3GYwp98v1fMkxx/La0c0ESoaxLL9uDLxCG/bTIL9IbTRkp0suVA1
+	 tvnt/+TpvVLeBRimZQhwbCLr99pao4kKAHQe0JvyRMuF+VOPr6oxOtI6NEmYrTNYRRKXd
+	 CtvLIsg9Wif2Vg7nezsGbo07fs3RduxMdAb9cPnes6Xa0+vmV8pnRROxjAdLosZKf9Sz9
+	 i7AlcdeES2tXHdugz/zm7eVYkSNR/6Fw5IjGt7toRx1MK63gb+bhOs8gr3H7Z3Px6JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vGLPt9nO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cxhTgY9s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9609F606A32D;
-	Fri,  4 Dec 2026 12:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDE6606A322;
+	Fri,  4 Dec 2026 12:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vGLPt9nO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C92F41F00897;
-	Fri,  4 Dec 2026 12:44:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cxhTgY9s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7A51F000CE;
+	Fri,  4 Dec 2026 12:44:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388279;
-	bh=hWSA7hZI6M3tJCx0Yoa0qUJugkAwmp14LI110a7pKrs=;
+	s=korg; t=1796388281;
+	bh=zrJjAhQXXzChHeMu4qavUuh/89iDCvo6XMFX8TROJ/s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vGLPt9nO2K48aRcy9jzisVyt1unpi6wn0PwVBk7JTnka/PZ0Z5xnbNgovd9psLs2+
-	 JVgredmBjxeLotXDCLI5fpYQpYzoURcDHimfJK3zQLVZN0vB8ej5No8UB87ETa/CFC
-	 fLRD76i8hNj6iXDPAsK9KV+D13TonyLkZTlAGnBE=
+	b=cxhTgY9s+1iCx1fQ4KVezrblWTco5EwzgG/pDJNJ+AoI14h9I0TUVEzXjZbUvRBn1
+	 +yR0LZ6AB0cjuWJN679MpQCqkEGcgylsOsmrK4jdvH2RBaQgQP0tplDZLeFrculW+O
+	 OtBVFD5Zj5g9lenOhDNDGm6zXVuJCcYmOK+foiyE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.1 0555/1059] smb: client: dont block dying tasks waiting for writeback on close
-Date: Fri,  4 Dec 2026 19:01:26 +0900
-Message-ID: <20261204100658.563325621@linuxfoundation.org>
+	Andrey Misiurov <andrey.misyrov@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Subject: [PATCH 6.1 0538/1059] sctp: fix ASCONF address change on single-homed hosts
+Date: Fri,  4 Dec 2026 19:01:09 +0900
+Message-ID: <20261204100658.142639256@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,81 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.org>
+From: Andrey Misiurov <andrey.misyrov@gmail.com>
 
-commit 15ea186abbcd04157c62e0901701870b812bb2bd upstream.
+commit 5175b2fb34c77cf2cd56a290affa45412cb3a228 upstream.
 
-cifs_flush() waits uninterruptibly for the writeback it starts.  A task
-that gets killed while closing a file on a hard mount with an
-unresponsive server is stuck in D state until the server comes back.  It
-also consumes any writeback error for a caller that is about to exit,
-hiding it from everyone else.
+Commit 9b2854f86f0b ("sctp: don't free the ASCONF's own transport in
+DEL-IP processing") refuses a DEL-IP of the transport the ASCONF was
+located by, so that a later wildcard DEL-IP cannot use it after free.
 
-Wait killably instead.  If the closer gets killed, stop waiting and leave
-the error bits in the mapping for others to see; writeback already in
-flight completes on its own.  Don't wait at all, nor check for errors,
-if it is already dying.
+This also breaks the single-homed address change (RFC 5061 5.3.2). The
+host sends [Address Parameter L] [ADD-IP S] [DEL-IP L], the association
+is located by L, and DEL-IP L is now refused. The sender never gets an
+all-success ASCONF-ACK, keeps src_out_of_asoc_ok set and stops sending
+data, so the association stalls.
 
-This is also needed before letting dying tasks issue their writes from a
-worker, which would otherwise make them wait for every one of them.
+Fix the wildcard DEL-IP instead: look up the transport of the packet
+source rather than reusing asconf->transport. Both DEL-IP paths can
+now free asconf->transport, and chunks bundled after the ASCONF still
+use it, so point it at a surviving transport: the packet source for the
+wildcard delete, the primary path for a plain one.
 
-Fixes: d3f1322af8f8 ("cifs: wait for writeback to complete in cifs_flush")
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Found by manual code inspection while reviewing a backport of commit
+9b2854f86f0b; reproduced on a two-namespace single-homed renumber.
+
+Fixes: 9b2854f86f0b ("sctp: don't free the ASCONF's own transport in DEL-IP processing")
 Cc: stable@vger.kernel.org
+Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/file.c |   33 ++++++++++++++++++++++++++++++---
- 1 file changed, 30 insertions(+), 3 deletions(-)
+ net/sctp/sm_make_chunk.c |   17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -3148,17 +3148,44 @@ fsync_exit:
- 	return rc;
- }
+--- a/net/sctp/sm_make_chunk.c
++++ b/net/sctp/sm_make_chunk.c
+@@ -3196,9 +3196,12 @@ static __be16 sctp_process_asconf_param(
+ 		 * packet MUST be deleted.
+ 		 */
+ 		if (af->is_any(&addr)) {
+-			sctp_assoc_set_primary(asoc, asconf->transport);
+-			sctp_assoc_del_nonprimary_peers(asoc,
+-							asconf->transport);
++			peer = sctp_assoc_lookup_paddr(asoc, &asconf->source);
++			if (!peer)
++				return SCTP_ERROR_REQ_REFUSED;
++			sctp_assoc_set_primary(asoc, peer);
++			sctp_assoc_del_nonprimary_peers(asoc, peer);
++			asconf->transport = peer;
+ 			return SCTP_ERROR_NO_ERROR;
+ 		}
  
-+static int cifs_wait_writeback_killable(struct address_space *mapping)
-+{
-+	struct folio_batch fbatch;
-+	pgoff_t index = 0;
-+	int rc = 0;
-+
-+	folio_batch_init(&fbatch);
-+	while (!rc &&
-+	       filemap_get_folios_tag(mapping, &index, (pgoff_t)-1,
-+				      PAGECACHE_TAG_WRITEBACK, &fbatch)) {
-+		for (unsigned int i = 0;
-+		     !rc && i < folio_batch_count(&fbatch); i++)
-+			rc = folio_wait_writeback_killable(fbatch.folios[i]);
-+		folio_batch_release(&fbatch);
-+		cond_resched();
-+	}
-+	return rc;
-+}
-+
- /*
-  * As file closes, flush all cached write data for this inode checking
-  * for write behind errors.
-  */
- int cifs_flush(struct file *file, fl_owner_t id)
- {
-+	struct address_space *mapping = file->f_mapping;
- 	struct inode *inode = file_inode(file);
--	int rc = 0;
-+	int rc = 0, rc2;
+@@ -3211,13 +3214,9 @@ static __be16 sctp_process_asconf_param(
+ 		if (!peer)
+ 			return SCTP_ERROR_DNS_FAILED;
  
--	if (file->f_mode & FMODE_WRITE)
--		rc = filemap_write_and_wait(inode->i_mapping);
-+	if (file->f_mode & FMODE_WRITE) {
-+		rc = filemap_fdatawrite(mapping);
-+		if (fatal_signal_pending(current) ||
-+		    cifs_wait_writeback_killable(mapping))
-+			return 0;
-+		rc2 = filemap_check_errors(mapping);
-+		if (!rc)
-+			rc = rc2;
-+	}
- 
- 	cifs_dbg(FYI, "Flush inode %p file %p rc %d\n", inode, file, rc);
- 	if (rc) {
+-		/* Don't free asconf->transport; a later wildcard DEL-IP
+-		 * parameter reuses it.
+-		 */
+-		if (peer == asconf->transport)
+-			return SCTP_ERROR_REQ_REFUSED;
+-
+ 		sctp_assoc_rm_peer(asoc, peer);
++		if (asconf->transport == peer)
++			asconf->transport = asoc->peer.primary_path;
+ 		break;
+ 	case SCTP_PARAM_SET_PRIMARY:
+ 		/* ADDIP Section 4.2.4
 
 
