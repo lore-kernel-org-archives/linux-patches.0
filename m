@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383398;
-	b=fOiSC6qbDAk3TiTf7msc9cdlIqmd4N46i4AlA61MKn9gZfSBGzMkeWG2IF2beo1D8JTF
-	 3lo01LVecdV52AdmFoWww0krZFtnWUp9e2XhLkg00Wa6iDbl4h3Iruc1+4KuEh/na+6Fi
-	 5xc4VWflLC1qeIpP5TqduHL8U8vDK/rsgM3KwcVt7kajD5mq6P2QV4rcpYc0jBWFzQlwA
-	 MQBylWK+aiDGRfOUKdBeoLWaECz1oJ6UCGFS8+d6+gBAs+iotJZHmkStGh1NiV8UqPq7j
-	 8txSEU3ySjzm3WhJ68aTGNCO488M8Oy8E5gZlWBpEFZn67kmTtG2bhDarI9JrwRz98w==
+	t=1796383400;
+	b=sos1chNyQh5pKZ9DGjuB2NB5iA3aJhQ/yezvu4DNRjD/xDYltOxdQh8VNfUC9CTDg56g
+	 9sUVW3MCYxtfx+zTUKoi6fA/jMlnK30m6osxi1XlY6kE4ZhSoLBSdgS65VBZHrE651tYe
+	 JW9xfZAVtV+s+oI1zX1z42EpW/rEzg399PoiRXFqIxuO+T6/I/SMV7ym7hEIR/aXzlh8o
+	 efoyOV1VdedGmBZouqywM5YBpPCq3VnL2GgJ3M2rvpX7AWjWbe7QPkUsb4cl/J9YORE4k
+	 OQ5Zrhqui1yGb7M6XtIdtKZXMJwXhrX+tq2eO/ZtxcUk0Mc0NiN6hHiolkahuv/U3IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383400;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HvgRXnk9T3JffEaNGtoBwbveYmOgz+bn8KVCoRIeAIA=;
-	b=K3OsiKfNYRGrRfyhDoeLNrRKFxS8Sr1DAx+4EL9mrp4zMh1IKao1gsY1sgkllozCyBUL
-	 OgxPmV1mxb89om2D+p6ZfRrj/bJfa0z7MeINRcdyNhfXsnte0A91aFoKSd0n6KALaqS6N
-	 puaPYrYKljwD9auoUgbPN/ZgPyHaflOD//NP66nqAEtmjTh6IOOm1nncWkGTbTA+2stwW
-	 4r6zhMExuUbV7PhzjsJyjRzQnpW+1mWnfw7lxxI8eu/1vT/PmYci1T8WAxk+GxqBs8p/G
-	 xd4mBSajcD/CezKQhtdFwukqDX/ZwGllwiXf1rTf/6Azjwp1ueEQvhyoOlLUsKP/+BA==
+	bh=XNK3PaY14tJkByyB4Uroy4g4W0EJgDiPjQFaJGIaj3o=;
+	b=A7Edevaobyfpo+KiRpDrYQUir+LM5po1dCsAfw8LOaA0CTYGNt8LY00mm+7Mt6az5Gn1
+	 4pgN65NV23gI/j3rZ4AZqTr2e2MIPotGPmY6/gZcxn6eGSVhFGfY77xGUJXrVrshrNqih
+	 gTJRun/AkQl1TymZV2p7+W8m4sl9fbuIQeU0xDvLBNAuK1fTzsR1jcKp4+ETOp4DNtKP8
+	 sWognWGzZ34xwIiMXarDIdKJVu78xNdF550bTRoCzM1/w91ZtDKO1bakyhBDqOtnFnXLD
+	 a/1XtnLYjlyjnZWwfw+WTbydDxl2t0CD/dTMOgq75cvRlNujJatpwFPQCxARUpMVzVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=btxKhCHr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ux83y4+x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52007606A322;
-	Fri,  4 Dec 2026 11:23:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B44A606A32F;
+	Fri,  4 Dec 2026 11:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=btxKhCHr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB81C1F000CE;
-	Fri,  4 Dec 2026 11:23:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ux83y4+x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07D8B1F000C2;
+	Fri,  4 Dec 2026 11:23:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383398;
-	bh=HvgRXnk9T3JffEaNGtoBwbveYmOgz+bn8KVCoRIeAIA=;
+	s=korg; t=1796383400;
+	bh=XNK3PaY14tJkByyB4Uroy4g4W0EJgDiPjQFaJGIaj3o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=btxKhCHriOQbw2KAxjyJE+Zc6WAPOjSKGTL9p39cOrx6FTPPrIFM6dmAc/pMHMwVt
-	 lvbXjSt+OUAY0tQ+U6z7X4fDl/f6npJVZ9RNbQdJBSKuHbOKsuhA2j0YBo5cmVkmqg
-	 WpAAA7r1QU+04jkuGPZJgbZihzIiWWkrGuVQt1iw=
+	b=Ux83y4+xcKKzeHVE5/MeYFWT6auaRuyJP6OVpx8LFJOwsAFv+t4FlHowzyNnYlppR
+	 OI5Yv2+EzOxw6DdhTzvY1omzZFtKWTrwkMylc45MitDFSbm/bCkXmHDSDqxd6BTZS+
+	 dg8Z1G+/Y2eL18hrkp6PKo434uQL+lLpTA72Xgr0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	SeungUk Nam <tmddnr49449@gmail.com>,
 	Frank Li <Frank.Li@nxp.com>,
-	Amelie Delaunay <amelie.delaunay@foss.st.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 209/555] dmaengine: stm32-mdma: Fix runtime PM reference leak in pm_suspend
-Date: Fri,  4 Dec 2026 19:04:12 +0900
-Message-ID: <20261204100616.595089052@linuxfoundation.org>
+Subject: [PATCH 6.12 210/555] dmaengine: idxd: Free the minor number when cdev setup fails
+Date: Fri,  4 Dec 2026 19:04:13 +0900
+Message-ID: <20261204100616.668249738@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,42 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+From: SeungUk Nam <tmddnr49449@gmail.com>
 
-[ Upstream commit 34c8c2ea213aab7b452df93e5b7547f4459a49e9 ]
+[ Upstream commit 56cbd7f69ce6037738410a5c50efb7cacf52b0ae ]
 
-stm32_mdma_pm_suspend() increments the runtime PM usage counter with
-pm_runtime_resume_and_get(), but when a channel is still enabled it
-returns -EBUSY directly without dropping the reference.  The matching
-pm_runtime_put_sync() only runs on the success path.
+idxd_wq_add_cdev() allocates a minor number from cdev_ctx->minor_ida for
+the new struct idxd_cdev. When dev_set_name() or cdev_device_add()
+fails, the error path calls put_device(), and the release callback
+idxd_cdev_dev_release() only frees idxd_cdev, so the minor number is
+never returned to the ida. Leaked numbers accumulate across bind/unbind
+cycles, up to MINORMASK, for as long as the module stays loaded.
 
-Each failed suspend attempt therefore leaks one runtime PM reference,
-so the device can never runtime suspend afterwards.  Drop the
-reference before returning -EBUSY.
+Free the minor number before put_device() drops the last reference on
+that path.
 
-Fixes: 7cb819c856d9 ("dmaengine: stm32-mdma: add suspend/resume power management support")
-Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Fixes: c311f5e92484 ("dmaengine: idxd: Fix freeing the allocated ida too late")
+Signed-off-by: SeungUk Nam <tmddnr49449@gmail.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
-Link: https://patch.msgid.link/20261102104432.873-1-laixiangwu@cmss.chinamobile.com
+Link: https://patch.msgid.link/20260910074832.15729-1-tmddnr49449@gmail.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/stm32/stm32-mdma.c | 1 +
+ drivers/dma/idxd/cdev.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/dma/stm32/stm32-mdma.c b/drivers/dma/stm32/stm32-mdma.c
-index 3560a6945fbfc..958a79c6e76ac 100644
---- a/drivers/dma/stm32/stm32-mdma.c
-+++ b/drivers/dma/stm32/stm32-mdma.c
-@@ -1785,6 +1785,7 @@ static int stm32_mdma_pm_suspend(struct device *dev)
- 		ccr = stm32_mdma_read(dmadev, STM32_MDMA_CCR(id));
- 		if (ccr & STM32_MDMA_CCR_EN) {
- 			dev_warn(dev, "Suspend is prevented by Chan %i\n", id);
-+			pm_runtime_put_sync(dev);
- 			return -EBUSY;
- 		}
- 	}
+diff --git a/drivers/dma/idxd/cdev.c b/drivers/dma/idxd/cdev.c
+index 14b322ac6e6c6..1cd4afbdc8c68 100644
+--- a/drivers/dma/idxd/cdev.c
++++ b/drivers/dma/idxd/cdev.c
+@@ -576,6 +576,7 @@ int idxd_wq_add_cdev(struct idxd_wq *wq)
+ 	return 0;
+ 
+  err:
++	ida_free(&cdev_ctx->minor_ida, minor);
+ 	put_device(dev);
+ 	wq->idxd_cdev = NULL;
+ 	return rc;
 -- 
 2.53.0
 
