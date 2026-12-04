@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385097;
-	b=A81LSAikMWtfktWbN8BoF1Rx9hk17k+aThg1WQef4bOE2DGEDvuI+w5H1yykf6jfi7BH
-	 rYcOtLeiDLmUlIxiOVGFi0+2xd5C577ysr4fU164Xak0n+rHx34/2BZbGDQLfogHjdzli
-	 FVPjBE5TXkOiEM6j0rpC2CnOH6Bnwf65TJ3nC7l7QRVs5wld/yy/nXFWdNvD+FGA0DExp
-	 xEwBnk9yuxnRywpKfTWc5ZVZ1T5EUwFxHjmbpEuczpCdHQhZsIneAAEUVY7B05OQGdywX
-	 aCTjpzrWPPHKqDoWThSsmYmLgWVFaMATKAPjvo3ZVgedl1h/qPkOE0DfVimQjo7EMJA==
+	t=1796385099;
+	b=zqkU52a9P/fIZR0kkxnqVBfDvcjcMvU5mx0GwhvPHeX0JYMaYLt2LU1PQNSouJLDQZZZ
+	 +1AJ+aRckOhAb8c61WlCRLoPlJ6gUvrEsf0L3E6GcZPyv3xTJjj4fcApoQ+4hVUNsMab7
+	 5DHUQG8J8P/nDYqav+Go1id0J13hsefuU6gszH5/Xcvz+a8TF+dGQzD5fxC2VDnLWhyFS
+	 Qp3x/vrDZwG+N7G8a5yX9uhNnZBMPrN1eI64yT553r1iK48XgAVRQI1umaimz/GqtqeE8
+	 Hl/Frh12OKp7PJkHwgZnhjDr3bs/ou91wHNGrMj5jNMrHe3JikTxUiyXAkW/HMza1OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385099;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Plo+jRdWbYsYv6oQjdgpsiYXXuys68MgNdk+xj6ZsHE=;
-	b=vRyuwYQQe2ubSBaykQRQabmERfKDAcmVFZGrltnf7m3CDqiNjV+L57NbrQyOm+or8c9L
-	 0bNzU61JvSRTYd2xLwrkw9VMhz4f/DHKbsjczfeWBpJViUti0Z1I8Iy438Yc6bD4Bk4Jr
-	 npbCZUMzkS74OUC7dsv8FjyG3f5svNaYsa6WubQMjigee4Q8jrB2jzDu4fOMAkT34Zl2k
-	 b6WlRiO89a3bJu8ju6nk+NPETqFvilZ7GvtcwbQtY59VZ1DXNmUWFRZzXlxkpxXmIqsQz
-	 KUpocLUpGTM98gLJGZnfVzK7PS1VqxkUq77UExGQgJxjOQEAt+gKJE4f1UOvYs49CWw==
+	bh=fg9IpyNvNnJKMdeW/hhryKH9vHg14iSA2okmeU23JKM=;
+	b=XttLzZe9qbX5mlxwwydQJ7kygcKxQc/QSjuI21S8C0x1AWW5DrUVVgBmeD3jzZSyyezC
+	 i0s02LMgL5myHW6DMW86XRBeWnOwHxg7zcBE2Tc59n+JB63EzCMXlT2/iaZjbbd7zThB7
+	 6vAorVPRK0YGizMHbViUIvZSaDsHFvTn89dP0Uk1+p+BNUu8kBfz6G3cTKpllGj3/Pvxb
+	 2O3G2ldFz2Ggoj8aIxvpXQ90WQ4WDqaQF1uZP8NY6SxBAFc7HEa5Ldf3mm7D/X7GeQwxI
+	 +xs3PytH0xdJUxMoCUYrX8gcEFy/qpxzTDp6PctCwnNDFqGZ2HUBdY3QNRzZV8utfBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ys10IDAq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WzowPjlT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A182606A32C;
-	Fri,  4 Dec 2026 11:51:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FAC606A33C;
+	Fri,  4 Dec 2026 11:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ys10IDAq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1403F1F00935;
-	Fri,  4 Dec 2026 11:51:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WzowPjlT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78461F00A08;
+	Fri,  4 Dec 2026 11:51:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385096;
-	bh=Plo+jRdWbYsYv6oQjdgpsiYXXuys68MgNdk+xj6ZsHE=;
+	s=korg; t=1796385099;
+	bh=fg9IpyNvNnJKMdeW/hhryKH9vHg14iSA2okmeU23JKM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ys10IDAq24N2li9Og2ni2MBOhOMmB6ESj6KfcwZli1vm4ulCzF8reA7AptJS2Y0f0
-	 qey2HMo3bnk79yOGVM9hA9op0OP5x6YsPVGVK2Tir9Dt5UHybKc7qSvQ8Xf1wfhQQd
-	 bYWaGj+KQq/YUcbuLNLHHrAVIw9euBuKwhr/rRdQ=
+	b=WzowPjlTH/Ny+zdLRvv4vsrZW/qKS6XQkK32oLP7fDggo1Z1W4InPAy3DfKHqd4YX
+	 d8gLcv0PABi4UycgbPgsOVSM5rbkIWvW6g57KTqYf/lnDtZNd5r7f40zdKUg3zts7y
+	 Bo9b9bEtNJjIcrIy0RG0q9Gv1L1btCNSKpj/LN3E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Devin Wittmayer <lucid_duck@justthetip.ca>,
-	Felix Fietkau <nbd@nbd.name>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Will Deacon <will@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0376/1167] wifi: mt76: mt7921: honour FIF_FCSFAIL instead of hardcoding drop_err
-Date: Fri,  4 Dec 2026 18:56:43 +0900
-Message-ID: <20261204100711.791741641@linuxfoundation.org>
+Subject: [PATCH 6.6 0367/1167] iommu/arm-smmu-v3: Dont rb_erase() a never-inserted stream node
+Date: Fri,  4 Dec 2026 18:56:34 +0900
+Message-ID: <20261204100711.544835610@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,133 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Devin Wittmayer <lucid_duck@justthetip.ca>
+From: Nicolin Chen <nicolinc@nvidia.com>
 
-[ Upstream commit f8794eb3ff6dedbba0337c5197626b62da0ef057 ]
+[ Upstream commit 2888520bdcbe0599cfc77b2fad8dc6c95505a3cb ]
 
-When a monitor interface asks to see frames that failed their checksum,
-mac80211 passes the request down to the driver. mt7921 works out the
-answer, sends it to the firmware as a receive filter, and then configures
-the sniffer with a hardcoded byte telling it to drop those frames anyway.
-The answer is used once and never kept, so the sniffer never gets to see
-it.
+arm_smmu_insert_master() skips inserting a stream whose StreamID duplicates
+one the same master already owns (bridged PCI devices can present duplicate
+IDs), leaving that master->streams[i].node zeroed and unlinked from the
+smmu->streams rb-tree.
 
-That matters to anyone using monitor mode to judge a link honestly, which
-is most of the reason to be in monitor mode at all.
+Both the insert error-rollback loop and arm_smmu_remove_master() then call
+rb_erase() on every master->streams[i].node unconditionally. rb_erase() on
+a zeroed node sees a NULL parent, treats the node as the tree root and sets
+root->rb_node = NULL, silently emptying the whole SID tree and breaking SID
+lookups (and DMA) for every other master on the SMMU.
 
-Mark Anthony Agarro posted the same change for mt7925: keep what mac80211
-asked for on the phy, and read it back when the sniffer is configured.
-This does that for mt7921, and applies on top of it, since that patch is
-what adds the field.
+Mark each node with RB_CLEAR_NODE() after sort_nonatomic() reorders the
+array, since sorting relocates the entries and would leave the earlier
+self-referential RB_CLEAR_NODE() pointer stale. An un-inserted node then
+stays RB_EMPTY_NODE() and is skipped in both erase loops; inserted nodes
+are linked by rb_find_add() and erased as before.
 
-https://lore.kernel.org/linux-wireless/20260826091757.469953-1-markanthonyagarro@gmail.com/
-
-The stored value is read in one place only, configuring the sniffer, which
-has a single caller, and that call sits inside a branch reached only by a
-monitor interface. Nothing else changes.
-
-Measured on an MT7922 with a read-only probe on the command as the driver
-sends it, so these are the driver's own bytes rather than an inference
-from what came back:
-
-  request  arm      drop_err
-  none     stock    1 1 1 1
-  none     patched  1 1 1 1
-  fcsfail  stock    1 1
-  fcsfail  patched  0 0
-
-Stock sends the drop byte whether or not anyone asked for it. Patched
-sends it only when nobody did. Withdrawing the request and making it again
-inside one driver load moves the byte back and forth, 0 then 1 then 0
-across three changes, so nothing sticks once set.
-
-If it does appear to stick when trying this against an MT7927, that is
-mac80211 rather than the driver. It raises the filter count
-unconditionally when a monitor comes up, but skips lowering it again for
-drivers that set NO_VIRTUAL_MONITOR, and that is the only chip in this
-family which does.
-
-Fixes: 914189af23b8 ("wifi: mt76: mt7921: fix channel switch fail in monitor mode")
-Signed-off-by: Devin Wittmayer <lucid_duck@justthetip.ca>
-Link: https://patch.msgid.link/20260826231029.39632-1-lucid_duck@justthetip.ca
-Signed-off-by: Felix Fietkau <nbd@nbd.name>
-[ sashal: added the missing u32 rxfilter field to struct mt792x_phy, since the prerequisite mt7925 patch that introduces it is absent; the rest matches upstream. ]
+Fixes: b00d24997a11 ("iommu/arm-smmu-v3: Fix iommu_device_probe bug due to duplicated stream ids")
+Assisted-by: LLM
+Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Signed-off-by: Will Deacon <will@kernel.org>
+[ sashal: Placed the RB_CLEAR_NODE() loop right after master->num_streams is set, since this tree has no sort() call, no up-front ID fill and no build_invs, and dropped the sort comment. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/mediatek/mt76/mt7921/main.c   | 8 +++-----
- drivers/net/wireless/mediatek/mt76/mt7921/mcu.c    | 2 +-
- drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h | 5 +++++
- drivers/net/wireless/mediatek/mt76/mt792x.h        | 1 +
- 4 files changed, 10 insertions(+), 6 deletions(-)
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index aa112371c07ce..1d44922ae59e2 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -647,12 +647,8 @@ static void mt7921_configure_filter(struct ieee80211_hw *hw,
- 				    unsigned int *total_flags,
- 				    u64 multicast)
- {
--#define MT7921_FILTER_FCSFAIL    BIT(2)
--#define MT7921_FILTER_CONTROL    BIT(5)
--#define MT7921_FILTER_OTHER_BSS  BIT(6)
--#define MT7921_FILTER_ENABLE     BIT(31)
--
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
-+	struct mt792x_phy *phy = mt792x_hw_phy(hw);
- 	u32 flags = MT7921_FILTER_ENABLE;
+diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+index b9b1703a0132c..3131f86f143c2 100644
+--- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
++++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+@@ -2611,6 +2611,9 @@ static int arm_smmu_insert_master(struct arm_smmu_device *smmu,
+ 		return -ENOMEM;
+ 	master->num_streams = fwspec->num_ids;
  
- #define MT7921_FILTER(_fif, _type) do {			\
-@@ -664,6 +660,8 @@ static void mt7921_configure_filter(struct ieee80211_hw *hw,
- 	MT7921_FILTER(FIF_CONTROL, CONTROL);
- 	MT7921_FILTER(FIF_OTHER_BSS, OTHER_BSS);
- 
-+	phy->rxfilter = flags;
++	for (i = 0; i < fwspec->num_ids; i++)
++		RB_CLEAR_NODE(&master->streams[i].node);
 +
- 	mt792x_mutex_acquire(dev);
- 	mt7921_mcu_set_rxfilter(dev, flags, 0, 0);
- 	mt792x_mutex_release(dev);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-index f4e3c99bf729b..0c24831380060 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-@@ -1046,7 +1046,7 @@ int mt7921_mcu_config_sniffer(struct mt792x_vif *vif,
- 			.len = cpu_to_le16(sizeof(req.tlv)),
- 			.control_ch = chandef->chan->hw_value,
- 			.center_ch = ieee80211_frequency_to_channel(freq1),
--			.drop_err = 1,
-+			.drop_err = !(vif->phy->rxfilter & MT7921_FILTER_FCSFAIL),
- 		},
- 	};
- 	if (chandef->chan->band < ARRAY_SIZE(ch_band))
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h b/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h
-index bb54832358f56..c2aecb08669ab 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h
-@@ -7,6 +7,11 @@
- #include "../mt792x.h"
- #include "regs.h"
+ 	mutex_lock(&smmu->streams_mutex);
+ 	for (i = 0; i < fwspec->num_ids; i++) {
+ 		struct arm_smmu_stream *new_stream = &master->streams[i];
+@@ -2646,7 +2649,9 @@ static int arm_smmu_insert_master(struct arm_smmu_device *smmu,
  
-+#define MT7921_FILTER_FCSFAIL		BIT(2)
-+#define MT7921_FILTER_CONTROL		BIT(5)
-+#define MT7921_FILTER_OTHER_BSS		BIT(6)
-+#define MT7921_FILTER_ENABLE		BIT(31)
-+
- #define MT7921_MAX_AID                  20
+ 	if (ret) {
+ 		for (i--; i >= 0; i--)
+-			rb_erase(&master->streams[i].node, &smmu->streams);
++			if (!RB_EMPTY_NODE(&master->streams[i].node))
++				rb_erase(&master->streams[i].node,
++					 &smmu->streams);
+ 		kfree(master->streams);
+ 	}
+ 	mutex_unlock(&smmu->streams_mutex);
+@@ -2665,7 +2670,8 @@ static void arm_smmu_remove_master(struct arm_smmu_master *master)
  
- #define MT7921_TX_RING_SIZE		2048
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index 6c347495e1185..47761acaf3c40 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -106,6 +106,7 @@ struct mt792x_phy {
- 	s16 coverage_class;
- 	u8 slottime;
+ 	mutex_lock(&smmu->streams_mutex);
+ 	for (i = 0; i < fwspec->num_ids; i++)
+-		rb_erase(&master->streams[i].node, &smmu->streams);
++		if (!RB_EMPTY_NODE(&master->streams[i].node))
++			rb_erase(&master->streams[i].node, &smmu->streams);
+ 	mutex_unlock(&smmu->streams_mutex);
  
-+	u32 rxfilter;
- 	u32 rx_ampdu_ts;
- 	u32 ampdu_ref;
- 
+ 	kfree(master->streams);
 -- 
 2.53.0
 
