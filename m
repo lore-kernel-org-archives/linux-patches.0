@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383486;
-	b=24v7fZFiqhz34grape11+JS/xNmKF72GVJrsGgmVWAovZ5yA28qItBnINh+6ZDO8GvY0
-	 omPSTq0yZfeJMXuJT3lNxq17qZw7V4P54umAZve81tYo9lu0WI4ljE2jn7csm9fWfpG6T
-	 lj31GKDt1TPXoC3fDBIF8t9Xt8rDzpdDmWwV7qFsiFQNgQxfFzYHy86CjqfN7W05HL5E3
-	 86ztIoQKk23fTKoAiMXGuM8BRk6NNCddpJIEa1LwMtcOBMJi75FWFvaQDnw8Dx/6xNXq5
-	 dh2MkhfRPLGAjjKHVlHVRS3CnBoJWlalvaq8c1+nN2M11ep3KzIdfq+fmm603Baq0cA==
+	t=1796383488;
+	b=ehSCnco96BBzr3qpBLmbR90fvhYowVYc22Vyxz+xKBtvAAL5FLEYuoacxpYp85j9yD4F
+	 KdYkZmaewZ9U+kwM674orrpMv3s3F4ObMPslqoaE+ZhotaUTY7nhpfc4VbkceDCsFWZUC
+	 bUsdqNSs2r+bkNKR5cgixKQKPBRHGo5WeDLvyWo0meh1gSv5ca6f5wMUeuplD5lcNCGIv
+	 GncRUmSFhg+ba5+IU2RtjWBCzPM8CdtoqQ5ny5TNES8iKK6aA3vVHiACMDPE1QHGk6Lu/
+	 TbIrmhmyIhIDCsJSL2YuarEy/A3v2B94ALGKoYraQ6dyyl/PmUncMUpnRksVzxs47gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383488;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=azVOFzD5v6mldmxvhONgZk7QV83qhp2gbCjEIjOuLNI=;
-	b=CWa6gXO3ocspSWASOdgcx6GtI403aew/7dpJurya4Srqs/fLoiLTw6EdbrP3op4CWGkZ
-	 AV1qU7uqdjlUM+uqalfWT2FNlNFcLyUaOkvQSQw0T8BCdivTHoFUhCtyGWGO0ILO1qFyg
-	 VqT4amx02ptH+JX2Jn1HJ6FQJoCLbXe6yW2lFEuxE47bHd1VBpsuEKaI2XZlQlML0HeKk
-	 XTRAvgTR8JD+87muqDZfjpOX8nn7sxU7DnQK5bjt6+qRHa5nqrk/APL4FarniV9CafEJK
-	 hUehyy8Fwhuic2OV4zL970jgItluJ+1YY9WPRUH3yS0WyDyJbF6TeA4LqlbswVHPbew==
+	bh=15AUpdT6M91gFwmPWAW0Pxfastbc5TTNieXXrYaMTgo=;
+	b=3+UqdvChrHRyVyUs/cWnrmIhlqzpozTpYgGy94WyWse6zY7qHjWbiyU+WNqxxUSbYrIp
+	 /WjcIlNCcCIMNiNbl1aQ+x8Ud3056RIV1BN2HF0naV0hD5yAnTeQT2kRcXslCWMYQWxyc
+	 kFssG/591B/ybWpe1Cr6fGqNchpJoXLWiyhlvXRgs8TqMIWP3WK/a8ArO3ZOeWV+v7u9P
+	 RRWEo6fQhk6iJBKSvvo4K2R2pnfhwwxrqwUiJws7PjsA0wsFryn7PfQYtC1aYhWfSUSSi
+	 1x8W1oPDdT4WrQwInSvNn3gumTC+jaWF3jUYovYGd87lTj6FkUDAc8aqg+erO92UcGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj+PP1Gi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="o4U/V43k";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77234606A32D;
-	Fri,  4 Dec 2026 11:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E7F606A32D;
+	Fri,  4 Dec 2026 11:24:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj+PP1Gi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AEC1F00897;
-	Fri,  4 Dec 2026 11:24:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o4U/V43k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194DC1F000C2;
+	Fri,  4 Dec 2026 11:24:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383485;
-	bh=azVOFzD5v6mldmxvhONgZk7QV83qhp2gbCjEIjOuLNI=;
+	s=korg; t=1796383488;
+	bh=15AUpdT6M91gFwmPWAW0Pxfastbc5TTNieXXrYaMTgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vj+PP1GiZ1O9VoCVWsHMrt21thQa1KJXn+mp3SW4UwnL3bCq2l8wEhWgj/9lLtYiH
-	 otfTc5FZV00X2n7wfBm1G5L9nrUxuUNbzBqH/VgkZ5hVua1QGD99qW4Eri8wghUaQw
-	 KqJu61Jm+7jhdf7oVHZS3CtTldvd9jwFgztV7E04=
+	b=o4U/V43k5anncjpbxzQBit6aXr+EgD0301r2R7op7/AHbawwpnPBgoSBao5b6078u
+	 XW8S7X+22yB+xRFFSPhP5yPRSxFv7vSD9c5beDuZXmUKQ+jBgQRHKhh6vvVfzTB6cG
+	 wPHR8kXkhkYRgMNvY7PSCZg3YqKJ85Sx6XfEvJmo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jarkko Sakkinen <jarkko@kernel.org>,
 	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 244/555] s390/cert_store: Allocate keyring with link restriction
-Date: Fri,  4 Dec 2026 19:04:47 +0900
-Message-ID: <20261204100618.478511527@linuxfoundation.org>
+Subject: [PATCH 6.12 245/555] s390/cert_store: Only allow the kernel to create cert_store_key keys
+Date: Fri,  4 Dec 2026 19:04:48 +0900
+Message-ID: <20261204100618.512572758@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -71,17 +71,23 @@ Content-Transfer-Encoding: 8bit
 
 From: Anastasia Eskova <anastasia.eskova@ibm.com>
 
-[ Upstream commit 602af7b1c19309330a36ffe787336cb95e040ab1 ]
+[ Upstream commit 23a04cb4f2bdbfc87fc4e1c15450e7f8cfc9842a ]
 
-The keyring is linked into the user session keyring on allocation, but
-keyring_restrict() is only called after all certificates were added.
-Until then a possessor of the keyring can link arbitrary keys into it.
-If keyring_restrict() fails, the error is only logged and the keyring
-stays writable.
+Keys of type cert_store_key can be created by any user with add_key() in
+any keyring, as the key type has no vet_description() callback. The type
+is registered whenever CONFIG_CERT_STORE is enabled, even if the machine
+has no DIAG 320 support.
 
-Allocate the keyring with a restriction which rejects all links, create
-the certificate keys with KEY_ALLOC_BYPASS_RESTRICTION and drop the late
-keyring_restrict() call.
+cert_store_key_describe() expects a description in the format created by
+get_key_description(), i.e. a 64 byte key name followed by the VCE index
+and the certificate store token. If a key with a shorter description is
+created, seq_puts() may read beyond the end of the description
+allocation. Reading /proc/keys may then disclose adjacent kernel heap
+memory to the user space. Also, a consumer which trusts keys by type can
+be fooled by keys that were not created from the certificate store.
+
+Add a vet_description() callback which only accepts the task currently
+executing refresh_store(), which creates all valid keys of this type.
 
 Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
 Signed-off-by: Anastasia Eskova <anastasia.eskova@ibm.com>
@@ -89,67 +95,63 @@ Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ arch/s390/kernel/cert_store.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index d91f1d21e3795..35b64bad24c19 100644
+index 35b64bad24c19..8e9c0025f2dba 100644
 --- a/arch/s390/kernel/cert_store.c
 +++ b/arch/s390/kernel/cert_store.c
-@@ -402,6 +402,7 @@ static void cleanup_cs_keys(void)
+@@ -45,6 +45,9 @@
+ static debug_info_t *cert_store_dbf;
+ static debug_info_t *cert_store_hexdump;
  
- static struct key *create_cs_keyring(void)
- {
-+	struct key_restriction *restriction;
- 	struct key *cs_keyring, *us_keyring;
++/* Task currently running refresh_store(). Written under cs_refresh_lock. */
++static struct task_struct *cs_refresh_task;
++
+ #define pr_dbf_msg(fmt, ...) \
+ 	debug_sprintf_event(cert_store_dbf, 3, fmt "\n", ## __VA_ARGS__)
  
- 	/* Cleanup previous cs_keyring and all associated keys if any. */
-@@ -409,13 +410,21 @@ static struct key *create_cs_keyring(void)
- 	us_keyring = get_user_session_keyring();
- 	if (IS_ERR(us_keyring))
- 		return NULL;
-+	restriction = kzalloc_obj(*restriction);
-+	if (!restriction) {
-+		key_put(us_keyring);
-+		return NULL;
-+	}
-+	/* Reject all links, the kernel bypasses the restriction. */
-+	restriction->check = restrict_link_reject;
- 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
- 				   GLOBAL_ROOT_GID, current_cred(),
- 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
- 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
--				   NULL, us_keyring);
-+				   restriction, us_keyring);
- 	key_put(us_keyring);
- 	if (IS_ERR(cs_keyring)) {
-+		kfree(restriction);
- 		pr_dbf_msg("Can't allocate cert_store keyring");
- 		return NULL;
- 	}
-@@ -478,7 +487,7 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
- 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
- 		vce->vce_hdr.vc_length,
- 		(KEY_POS_ALL & ~KEY_POS_SETATTR)  | KEY_USR_VIEW | KEY_USR_READ,
--		KEY_ALLOC_NOT_IN_QUOTA);
-+		KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_BYPASS_RESTRICTION);
- 
- 	rc = PTR_ERR_OR_ZERO(newkey);
- 	if (rc) {
-@@ -646,14 +655,6 @@ static int add_certificates_to_keyring(struct vcssb *vcssb, struct key *keyring)
- 
- 	pr_info("Added %d of %d keys to cert_store keyring", added, count);
- 
--	/*
--	 * Do not allow to link more keys to certificate store keyring after all
--	 * the VCEs were processed.
--	 */
--	rc = keyring_restrict(make_key_ref(keyring, true), NULL, NULL);
--	if (rc)
--		pr_dbf_msg("Failed to set restriction to cert_store keyring (%d)", rc);
--
- 	return 0;
+@@ -147,12 +150,24 @@ static void cert_store_key_describe(const struct key *key, struct seq_file *m)
+ 		seq_printf(m, ": %u", key->datalen);
  }
+ 
++/*
++ * Only the kernel may create keys of this type. Accept the task which runs
++ * refresh_store(), as it cannot execute userspace during the refresh.
++ */
++static int cert_store_key_vet_description(const char *description)
++{
++	if (READ_ONCE(cs_refresh_task) != current)
++		return -EPERM;
++	return 0;
++}
++
+ /*
+  * Certificate store key type takes over properties of
+  * user key but cannot be updated.
+  */
+ static struct key_type key_type_cert_store_key = {
+ 	.name		= CERT_STORE_KEY_TYPE_NAME,
++	.vet_description = cert_store_key_vet_description,
+ 	.preparse	= user_preparse,
+ 	.free_preparse	= user_free_preparse,
+ 	.instantiate	= generic_key_instantiate,
+@@ -761,6 +776,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
+ 	if (rc)
+ 		return rc;
+ 
++	WRITE_ONCE(cs_refresh_task, current);
+ 	for (retries = 0; retries < DIAG_MAX_RETRIES; retries++) {
+ 		/* Request certificates from certificate store. */
+ 		rc = fill_cs_keyring();
+@@ -769,6 +785,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
+ 		if (rc != -EAGAIN)
+ 			break;
+ 	}
++	WRITE_ONCE(cs_refresh_task, NULL);
+ 	cs_status_val = rc;
+ 	mutex_unlock(&cs_refresh_lock);
  
 -- 
 2.53.0
