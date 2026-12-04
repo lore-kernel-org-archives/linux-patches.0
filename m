@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383368;
-	b=uqLQYvhiSs7Zv5bN1dadanV4uqb0qzLcFEzIuRCIspIkr7M0qz//u9cPmRTHiWIKcGP1
-	 FcK5iOTu0zP5FqkMcs0yoKRNI5+nEOOcplIM0XmvuJTNv380+nfjM6hSbH1HM8n5dufYu
-	 vGr+CwPpca1mPCZSZAiE3cbwWquTfbFWuQrrsIbuqCAvm/uMQjVl/u6RXlsCgy6EGaYP1
-	 vu9agaTwTdYk6uzWaLHPPo/f5+SWclX7XwODWW3HIX3f+u5Q3X5O7tHLVf2PPkx9V3LeV
-	 T3mGLhXsJd41j13bdZ9Yn/et5M9Jt511RFDmwDsW0P7Le3g+bjZ1Xtk2Y4BKZMdZlRg==
+	t=1796383371;
+	b=cQm7qpeasZ4xUCWiYi6Nb2EU7qA+HXPgWQoyjbc97jTLqCHmBcUEV9h906AP25wCb4xr
+	 LmutI+ychwu0EdqzKct/9Q2qpquE0yWpa/nh8NncUnL9KAutGVMQSVM4bdyoV6iautWr5
+	 c4EpqZZ/gYkPf/8YUtOztamrnyLc6fi4h3QjYGluHzxaJFyJ3/8RIOUkElhWyMbRNgqFW
+	 9vxLw4ZlrYN0gUg3c/ZfuehxKtReZKecdT2uPfV8H467hfQ6VLk8tpLBYxRRvPjI3gZAL
+	 9Dnz3R4t/MGy9nhcvWElC1Lri9OyTdSxyVRAIdwyY1RL+NGa/v5CKxGIr1G3HVjU7UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383371;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ImK9VOw/khZxUMLLzpDy0h47avx3SHR8FWdMpP5U4G8=;
-	b=FA337BHDvSZIHLmYXG7qHQcHoS7vNx8pjUg/7MMKTNx2coQSX4q5MxcfjGYxvw0xsPNd
-	 b2OA8V8tLitkZulIqqZ0Y+0gVE40QC3ci4P+oG0RTIIrwk3AwDVRsKdk7ylY9vELedfMH
-	 VFTi3nb9kpvxXy8VsnsHAXvkyzew5nug6xOK/8ycIJTaBsExDg0cbZBAM7B2jhkHVSKGM
-	 ZzDRh900qdm4OrLytCZsKDhrfbqrzg2WZDPfHhsb7MPfmENHZzoYcMyWL0E6TUX/4PFm3
-	 Zq2Sn0loSbNI4hgGCOhY+cx1zJt71vkFwOQ/f8pspO8fsil36GQAaDCWis8xusrsYjQ==
+	bh=nwqen4VNTgJdFlJl4iUDsdHd85mX2FIB/wx6dpSSbs4=;
+	b=VEIcpIlVXxIVqubVNRsCM7POKvera4m86dDpz2ydz1kHbenq99LOZSSuygJgUUf461F2
+	 cEjdAQh5poSw5HCz+uuI8+S1EKr2vpms+rMuEhY6lND/lE6x75gIdpOM4EA7U9gLIJioi
+	 +uUCwyTBZ44cv+YSx6YpVKJsm68jTMIDB5/dYdoQJl5zReJXQ2OzSmB32MtXHK+seANVN
+	 iAU9pJVpeQjV0LUDvOCaUBrSnLmxAyicQJCym2d3IKMjlzG4koV63dG58Z0r1P4veJIZG
+	 tobK4SYHjpf+nvPM5i8P4aRbR9jGHCKai5k3HBFmP3b91Vf5/N/B/5CtHjeuvCG+Elg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vmJES3VJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uBOxcmEX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0AB1606A322;
-	Fri,  4 Dec 2026 11:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0AE606A32D;
+	Fri,  4 Dec 2026 11:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vmJES3VJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E6D01F000C2;
-	Fri,  4 Dec 2026 11:22:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uBOxcmEX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63D8D1F000C2;
+	Fri,  4 Dec 2026 11:22:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383368;
-	bh=ImK9VOw/khZxUMLLzpDy0h47avx3SHR8FWdMpP5U4G8=;
+	s=korg; t=1796383370;
+	bh=nwqen4VNTgJdFlJl4iUDsdHd85mX2FIB/wx6dpSSbs4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vmJES3VJjiIZ7NV90ZXjZGFsDuPhSlfHpsMbEIeFJShcbyTrJwmCGZGqh4Q3PjsvL
-	 LQ4XdPV+nWjWDOauukoLU56OAeyB23Rc5LncJCUQsebwB3Jm3uWFMoWN0rJAh+bxD6
-	 o64ptKfMdwPFya2oSVy1Lj3fO1IjOKIOPd/PIPxE=
+	b=uBOxcmEXoJ21sWyI6hDD5AkNrCioSEE72ijoyxzG2NMUTjqc66HRFfLL/q9++jRes
+	 psMc8gNTVQswVsYOyuX778mrgoSwLGv8R+Weulfbb8uzA3F5fjJzPKMTOXFH5NNPAb
+	 SE1J4U4mfzGBcTCzFhHfPe4573UPFkiJ4SEalE1c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -48,9 +48,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 197/555] HID: sensor-hub: Synchronize callback removal with raw events
-Date: Fri,  4 Dec 2026 19:04:00 +0900
-Message-ID: <20261204100615.714307032@linuxfoundation.org>
+Subject: [PATCH 6.12 198/555] HID: sensor: custom: Set owner for misc device
+Date: Fri,  4 Dec 2026 19:04:01 +0900
+Message-ID: <20261204100615.766180907@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -74,18 +74,12 @@ Content-Transfer-Encoding: 8bit
 
 From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit abe10ad9c5fd868553b1262df403d5aaea3eff64 ]
+[ Upstream commit 452a24b2c2ed95aa246fcb3fcaf74a97a95c02a4 ]
 
-Raw-event processing holds pdata->lock across callback lookup and
-invocation, and takes dyn_callback_lock during lookup. Removal must
-prevent both active callbacks and future lookups before client state can
-be released.
+Set .owner in the misc-device file operations so open file descriptors
+keep the module loaded until their release callbacks have completed.
 
-Take pdata->lock before dyn_callback_lock, matching raw-event order,
-and unlink the callback while holding both locks. This ensures active
-raw-event callbacks have finished and prevents future lookups.
-
-Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
 Reported-by: Semyon Maryasin <simeon@maryasin.name>
 Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
 Reviewed-by: Joshua Crofts <crofts@kernel.org>
@@ -96,34 +90,21 @@ Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-hub.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/hid/hid-sensor-custom.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index faeb9c4536f52..9f14439cc0788 100644
---- a/drivers/hid/hid-sensor-hub.c
-+++ b/drivers/hid/hid-sensor-hub.c
-@@ -173,7 +173,9 @@ int sensor_hub_remove_callback(struct hid_sensor_hub_device *hsdev,
- 	struct sensor_hub_data *pdata = hid_get_drvdata(hsdev->hdev);
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&pdata->dyn_callback_lock, flags);
-+	/* Serialize callback removal with raw-event callback execution. */
-+	spin_lock_irqsave(&pdata->lock, flags);
-+	spin_lock(&pdata->dyn_callback_lock);
- 	list_for_each_entry(callback, &pdata->dyn_callback_list, list)
- 		if (callback->usage_id == usage_id &&
- 						callback->hsdev == hsdev) {
-@@ -181,7 +183,8 @@ int sensor_hub_remove_callback(struct hid_sensor_hub_device *hsdev,
- 			kfree(callback);
- 			break;
- 		}
--	spin_unlock_irqrestore(&pdata->dyn_callback_lock, flags);
-+	spin_unlock(&pdata->dyn_callback_lock);
-+	spin_unlock_irqrestore(&pdata->lock, flags);
- 
- 	return 0;
+diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
+index e9d2aacf5d8fd..cc0be03a49314 100644
+--- a/drivers/hid/hid-sensor-custom.c
++++ b/drivers/hid/hid-sensor-custom.c
+@@ -719,6 +719,7 @@ static __poll_t hid_sensor_custom_poll(struct file *file,
  }
+ 
+ static const struct file_operations hid_sensor_custom_fops = {
++	.owner = THIS_MODULE,
+ 	.open =  hid_sensor_custom_open,
+ 	.read =  hid_sensor_custom_read,
+ 	.release = hid_sensor_custom_release,
 -- 
 2.53.0
 
