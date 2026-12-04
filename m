@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381297;
-	b=HoTNK3plVzK685SiNzqsZWmyysFj/B5kY+afkxuFZ9IHAt3edUsvWGIDifO7MmTlK9rT
-	 fZ6RGDlN4MgJ2edngBlwBD1mcQ+dhvbzZeFYAdr3NxkKhBOjXHnS2rhwM4+TZUpIQ15A3
-	 2Wj+ps/B8xd8SzL1FcLdxkB6POE9aqI7t3b06UjotvSD+3NLHAF9tcpy6YpLZYFNCNXEP
-	 rPP9lZUNhY62ltMlCXok9RBkYJt4hGLevg+LeHWmQJKdcGfthwEYdywt91K2wQUCaCI2t
-	 jhp17AZo88yR+B+zDxasAXezD2/yArQTjBEscPDfrktL/kprxGD/508Qk/8qHJu1NEw==
+	t=1796381299;
+	b=3C0D0mbhSi0UNwXeUXuxf3lXg9yRJberLWu5rHfNFIY7drL3luNbD+K7hI+JKbrSZv7O
+	 +FWjsyVRLK7ypv+uNRCUj/DOlG9R0fkcHfxqoHqUaO9O2C5i81CA7ESdmFR8EJtNAOMdf
+	 da+AooBKKOUtKCaRGvSblIt53qSukRCK9SWgQYUk3fWItjnHUnyQPtZYC7Rny45QPOZKr
+	 cvF97PBdyEtAX4yyHEsd2gLQBS7l+wJQklTtct0WJ3uivGm64jqCSemcdJth5Ryyr48CR
+	 nxUNdypnwEhSztKs1Yhd3ftpHMkFeDd+vBwPfUpQe5EQTM9gBRzIZL2f6kjWIUZjGaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0+88ETobQwSyVBeEYgIxnfvkhxs3BF7egs1lk5odiyE=;
-	b=ZvzHHT4ReAuE62omcO1uSYettwlu1BE4kfhBbs9JOkqUBE9KLLwyMkVSLBxNAmoz6kf+
-	 lIV4//froRLsXo5c4YozCCX1tJXz+q0dEzBeJbBGotijiMg9Kr5n6ApY3Cpc2ku4SoRGA
-	 6i78/UVVszaFvM4W423Vs3F8p1VLeje2Y19HxwXFBquuf+2KFmpZuI/JnRm0fKfHwmOsC
-	 avGEp+dRAjK1Z1tlB2TG/LWIDgGMrXxMAawpdLaA+QOBXBE1eJ3hGtsvbrgKBLqEstM3K
-	 NbSaqoOxKYM9YR/psLzqCzrAb5Pq6tecutTdEcPwJ4fsmxLSldQknAlaIbQIuyKqUSQ==
+	bh=1eVmIPPeqGit/8Dwi8ui4hjAK3m9GMDg8WLZDErRvI0=;
+	b=DCzFN8Xk3sqsxjbuJBuyM8b8kWBNIl1YeXeTitWAnjoN9hbyB2sqGC0X8fGkT38ORzpP
+	 InBTHG2pIam7kTlrF7sYlJchpAkfZib4wcP1H0c+ixOGA0546sw2wntypnCEYE8DuzJ1b
+	 ArAwzKZb+8onS03Iprx+zQS4TtghZNTDp4UPYXxcptf9XXzgCNsV1QwClGyOMirgESGjD
+	 es6pIKLiT6B1pizda3sA1yRoR8vYy6NE8ZiEdT3JJcIVBb31GwIzVcVShWc4Q5kTUeMLO
+	 MhG7CDsxHP7lalj/XRYiXuI0v96L45x0nY3JBK+vBN022jTlwT1GU6s4W32pDmsLgUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FWPcIiRr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2YEqDU3F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EAA606A322;
-	Fri,  4 Dec 2026 10:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95587606A32C;
+	Fri,  4 Dec 2026 10:48:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FWPcIiRr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C801F000CE;
-	Fri,  4 Dec 2026 10:48:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2YEqDU3F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4731F000C2;
+	Fri,  4 Dec 2026 10:48:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381296;
-	bh=0+88ETobQwSyVBeEYgIxnfvkhxs3BF7egs1lk5odiyE=;
+	s=korg; t=1796381299;
+	bh=1eVmIPPeqGit/8Dwi8ui4hjAK3m9GMDg8WLZDErRvI0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FWPcIiRr1oRvekG1hxgQx8aLL9RamXUhzOdLmCx1Y6xytceRIxUD2U8Vr2U2vA4wW
-	 bMlxtIOZ5VvOZbztbdfu3Le6NVkoudHhsM+990Jtx3zbGW2+GIEjV5lsVBo3Yh8TMN
-	 4jYFnm9abtiI3VlgADIcl93NUnq4JQuXGYUzCjkg=
+	b=2YEqDU3FaW6l5AAUwp+tmtL6U43+BPoWHoqTqSnR0p+xMILipjP0MBzdatmc4q2qU
+	 aY9oXOCCHKWg+8/b+EceU05gXr869koBrXHnxYLlDcL28khFwwRRd/x9StsxO6FH8I
+	 eMrlXn8S069IdUatDeAVo2Qj4ZP7Xm7171Ykh7dQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 7.3 616/742] xor: arm/arm64: Move NEON xor_gen() dispatch into the glue code
-Date: Fri,  4 Dec 2026 19:08:00 +0900
-Message-ID: <20261204100651.474265309@linuxfoundation.org>
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 7.3 643/742] nvmet-tcp: only wait for in-capsule data for inline SGLs
+Date: Fri,  4 Dec 2026 19:08:27 +0900
+Message-ID: <20261204100652.173176741@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,231 +67,114 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 14e3460321430a3f9ed2260f3c6198bdeaba5792 upstream.
+commit 9dac3b1aa2a99e126a5504b7f5bc781c8b2771e0 upstream.
 
-The NEON intrinsics code in xor-neon.c and arm64/xor-eor3.c includes xor_impl.h
-for the definition of __DO_XOR_BLOCKS(), which pulls in <linux/types.h> via
-<linux/init.h> and <linux/minmax.h>. This only works because
-asm/neon-intrinsics.h overrides the compiler's predefined macros that
-<stdint.h> uses to define the C99 types, so that they match the kernel's
-definitions in <linux/types.h>.
+nvmet-tcp decides whether to wait for in-capsule data using only the
+write direction and SGL length.  A write using a transport SGL can fit
+within inline_data_size without carrying any in-capsule data.  The
+response path then withholds its R2T, leaving the command stuck.
 
-So instead, follow the approach taken by LoongArch, and instantiate the
-dispatch routines using DO_XOR_BLOCKS() in the glue code, which already
-includes the kernel headers, and does not use NEON intrinsics itself.  This
-requires the NEON routines that handle a fixed number of sources to be exposed
-to the glue code, which means that the arm64 glue code can use __xor_neon_2()
-directly for the EOR3 flavor as well, and so the __xor_eor3_2() alias can be
-dropped.
+If request initialization fails, the same length-only test both
+withholds the error response and attempts to drain inline data that
+will never arrive.  This can also consume the following PDU as data
+or a digest.
 
-This makes the NEON intrinsics code independent of the kernel's own headers,
-which will allow the macro overrides in asm/neon-intrinsics.h to be removed.
+Require an offset data-block SGL in both checks.  Share a helper that
+only uses command and port fields, as the completion callback can run
+before nvmet_req_init() has finished.
 
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Tested-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Fixes: bdaf13279192 ("nvmet-tcp: fix a segmentation fault during io parsing error")
+Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- lib/raid/xor/arm/xor-neon-glue.c   |    3 +++
- lib/raid/xor/arm/xor-neon.h        |   16 ++++++++++++++--
- lib/raid/xor/arm64/xor-eor3.c      |   15 +++------------
- lib/raid/xor/arm64/xor-neon-glue.c |    5 +++++
- lib/raid/xor/arm64/xor-neon.h      |   31 +++++++++++++++++++++++++++----
- lib/raid/xor/xor-neon.c            |   16 ++++------------
- 6 files changed, 56 insertions(+), 30 deletions(-)
+ drivers/nvme/target/tcp.c |   42 +++++++++++++++++++++++++++++-------------
+ 1 file changed, 29 insertions(+), 13 deletions(-)
 
---- a/lib/raid/xor/arm/xor-neon-glue.c
-+++ b/lib/raid/xor/arm/xor-neon-glue.c
-@@ -5,6 +5,9 @@
- #include "xor_impl.h"
- #include "xor_arch.h"
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -270,6 +270,30 @@ static inline bool nvmet_tcp_has_inline_
+ 		!cmd->rbytes_done;
+ }
  
-+DO_XOR_BLOCKS(neon_inner, __xor_neon_2, __xor_neon_3, __xor_neon_4,
-+		__xor_neon_5);
++/*
++ * Check whether the SGL of @cmd carries in-capsule data that the host
++ * will send right after the command PDU.  Only the offset form of the
++ * data block descriptor is in-capsule; a regular transport SGL is
++ * fetched through an R2T instead.
++ */
++static inline bool nvmet_tcp_sgl_is_inline(struct nvmet_tcp_cmd *cmd)
++{
++	struct nvme_sgl_desc *sgl = &cmd->req.cmd->common.dptr.sgl;
++	u32 len = le32_to_cpu(sgl->length);
 +
- static void xor_gen_neon(void *dest, void **srcs, unsigned int src_cnt,
- 		unsigned int bytes)
- {
---- a/lib/raid/xor/arm/xor-neon.h
-+++ b/lib/raid/xor/arm/xor-neon.h
-@@ -3,5 +3,17 @@
- extern struct xor_block_template xor_block_arm4regs;
- extern struct xor_block_template xor_block_neon;
- 
--void xor_gen_neon_inner(void *dest, void **srcs, unsigned int src_cnt,
--		unsigned int bytes);
-+void __xor_neon_2(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2);
-+void __xor_neon_3(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3);
-+void __xor_neon_4(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3,
-+		const unsigned long * __restrict p4);
-+void __xor_neon_5(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3,
-+		const unsigned long * __restrict p4,
-+		const unsigned long * __restrict p5);
---- a/lib/raid/xor/arm64/xor-eor3.c
-+++ b/lib/raid/xor/arm64/xor-eor3.c
-@@ -1,14 +1,8 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
--#include <linux/cache.h>
- #include <asm/neon-intrinsics.h>
--#include "xor_impl.h"
--#include "xor_arch.h"
- #include "xor-neon.h"
- 
--extern void __xor_eor3_2(unsigned long bytes, unsigned long * __restrict p1,
--		const unsigned long * __restrict p2);
--
- static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
- {
- 	uint64x2_t res;
-@@ -19,7 +13,7 @@ static inline uint64x2_t eor3(uint64x2_t
- 	return res;
- }
- 
--static void __xor_eor3_3(unsigned long bytes, unsigned long * __restrict p1,
-+void __xor_eor3_3(unsigned long bytes, unsigned long * __restrict p1,
- 		const unsigned long * __restrict p2,
- 		const unsigned long * __restrict p3)
- {
-@@ -53,7 +47,7 @@ static void __xor_eor3_3(unsigned long b
- 	} while (--lines > 0);
- }
- 
--static void __xor_eor3_4(unsigned long bytes, unsigned long * __restrict p1,
-+void __xor_eor3_4(unsigned long bytes, unsigned long * __restrict p1,
- 		const unsigned long * __restrict p2,
- 		const unsigned long * __restrict p3,
- 		const unsigned long * __restrict p4)
-@@ -96,7 +90,7 @@ static void __xor_eor3_4(unsigned long b
- 	} while (--lines > 0);
- }
- 
--static void __xor_eor3_5(unsigned long bytes, unsigned long * __restrict p1,
-+void __xor_eor3_5(unsigned long bytes, unsigned long * __restrict p1,
- 		const unsigned long * __restrict p2,
- 		const unsigned long * __restrict p3,
- 		const unsigned long * __restrict p4,
-@@ -141,6 +135,3 @@ static void __xor_eor3_5(unsigned long b
- 		dp5 += 8;
- 	} while (--lines > 0);
- }
--
--__DO_XOR_BLOCKS(eor3_inner, __xor_eor3_2, __xor_eor3_3, __xor_eor3_4,
--		__xor_eor3_5);
---- a/lib/raid/xor/arm64/xor-neon-glue.c
-+++ b/lib/raid/xor/arm64/xor-neon-glue.c
-@@ -9,6 +9,11 @@
- #include "xor_arch.h"
- #include "xor-neon.h"
- 
-+DO_XOR_BLOCKS(neon_inner, __xor_neon_2, __xor_neon_3, __xor_neon_4,
-+		__xor_neon_5);
-+DO_XOR_BLOCKS(eor3_inner, __xor_neon_2, __xor_eor3_3, __xor_eor3_4,
-+		__xor_eor3_5);
++	if (sgl->type != ((NVME_SGL_FMT_DATA_DESC << 4) |
++			  NVME_SGL_FMT_OFFSET))
++		return false;
 +
- #define XOR_TEMPLATE(_name)						\
- static void xor_gen_##_name(void *dest, void **srcs, unsigned int src_cnt, \
- 		unsigned int bytes)					\
---- a/lib/raid/xor/arm64/xor-neon.h
-+++ b/lib/raid/xor/arm64/xor-neon.h
-@@ -1,6 +1,29 @@
- /* SPDX-License-Identifier: GPL-2.0-only */
- 
--void xor_gen_neon_inner(void *dest, void **srcs, unsigned int src_cnt,
--		unsigned int bytes);
--void xor_gen_eor3_inner(void *dest, void **srcs, unsigned int src_cnt,
--		unsigned int bytes);
-+void __xor_neon_2(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2);
-+void __xor_neon_3(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3);
-+void __xor_neon_4(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3,
-+		const unsigned long * __restrict p4);
-+void __xor_neon_5(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3,
-+		const unsigned long * __restrict p4,
-+		const unsigned long * __restrict p5);
++	if (!nvme_is_write(cmd->req.cmd))
++		return false;
 +
-+void __xor_eor3_3(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3);
-+void __xor_eor3_4(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3,
-+		const unsigned long * __restrict p4);
-+void __xor_eor3_5(unsigned long bytes, unsigned long * __restrict p1,
-+		const unsigned long * __restrict p2,
-+		const unsigned long * __restrict p3,
-+		const unsigned long * __restrict p4,
-+		const unsigned long * __restrict p5);
---- a/lib/raid/xor/xor-neon.c
-+++ b/lib/raid/xor/xor-neon.c
-@@ -4,12 +4,11 @@
-  * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
-  */
- 
--#include "xor_impl.h"
- #include "xor-neon.h"
- 
- #include <asm/neon-intrinsics.h>
- 
--static void __xor_neon_2(unsigned long bytes, unsigned long * __restrict p1,
-+void __xor_neon_2(unsigned long bytes, unsigned long * __restrict p1,
- 		const unsigned long * __restrict p2)
++	if (!len)
++		return false;
++
++	return len <= cmd->req.port->inline_data_size;
++}
++
+ static inline struct nvmet_tcp_cmd *
+ nvmet_tcp_get_cmd(struct nvmet_tcp_queue *queue)
  {
- 	uint64_t *dp1 = (uint64_t *)p1;
-@@ -36,7 +35,7 @@ static void __xor_neon_2(unsigned long b
- 	} while (--lines > 0);
- }
+@@ -626,25 +650,19 @@ static void nvmet_tcp_queue_response(str
+ 	struct nvmet_tcp_queue	*queue = cmd->queue;
+ 	enum nvmet_tcp_recv_state queue_state;
+ 	struct nvmet_tcp_cmd *queue_cmd;
+-	struct nvme_sgl_desc *sgl;
+-	u32 len;
  
--static void __xor_neon_3(unsigned long bytes, unsigned long * __restrict p1,
-+void __xor_neon_3(unsigned long bytes, unsigned long * __restrict p1,
- 		const unsigned long * __restrict p2,
- 		const unsigned long * __restrict p3)
+ 	/* Pairs with store_release in nvmet_prepare_receive_pdu() */
+ 	queue_state = smp_load_acquire(&queue->rcv_state);
+ 	queue_cmd = READ_ONCE(queue->cmd);
+ 
+ 	if (unlikely(cmd == queue_cmd)) {
+-		sgl = &cmd->req.cmd->common.dptr.sgl;
+-		len = le32_to_cpu(sgl->length);
+-
+ 		/*
+-		 * Wait for inline data before processing the response.
+-		 * Avoid using helpers, this might happen before
+-		 * nvmet_req_init is completed.
++		 * Wait for in-capsule data before processing the response.
++		 * This can happen before nvmet_req_init() has completed, so
++		 * only look at the SGL descriptor itself.
+ 		 */
+ 		if (queue_state == NVMET_TCP_RECV_PDU &&
+-		    len && len <= cmd->req.port->inline_data_size &&
+-		    nvme_is_write(cmd->req.cmd))
++		    nvmet_tcp_sgl_is_inline(cmd))
+ 			return;
+ 	}
+ 
+@@ -982,7 +1000,6 @@ static int nvmet_tcp_handle_icreq(struct
+ static int nvmet_tcp_handle_req_failure(struct nvmet_tcp_queue *queue,
+ 		struct nvmet_tcp_cmd *cmd, struct nvmet_req *req)
  {
-@@ -72,7 +71,7 @@ static void __xor_neon_3(unsigned long b
- 	} while (--lines > 0);
- }
+-	size_t data_len = le32_to_cpu(req->cmd->common.dptr.sgl.length);
+ 	int ret;
  
--static void __xor_neon_4(unsigned long bytes, unsigned long * __restrict p1,
-+void __xor_neon_4(unsigned long bytes, unsigned long * __restrict p1,
- 		const unsigned long * __restrict p2,
- 		const unsigned long * __restrict p3,
- 		const unsigned long * __restrict p4)
-@@ -117,7 +116,7 @@ static void __xor_neon_4(unsigned long b
- 	} while (--lines > 0);
- }
- 
--static void __xor_neon_5(unsigned long bytes, unsigned long * __restrict p1,
-+void __xor_neon_5(unsigned long bytes, unsigned long * __restrict p1,
- 		const unsigned long * __restrict p2,
- 		const unsigned long * __restrict p3,
- 		const unsigned long * __restrict p4,
-@@ -170,10 +169,3 @@ static void __xor_neon_5(unsigned long b
- 		dp5 += 8;
- 	} while (--lines > 0);
- }
--
--__DO_XOR_BLOCKS(neon_inner, __xor_neon_2, __xor_neon_3, __xor_neon_4,
--		__xor_neon_5);
--
--#ifdef CONFIG_ARM64
--extern typeof(__xor_neon_2) __xor_eor3_2 __alias(__xor_neon_2);
--#endif
+ 	/*
+@@ -992,8 +1009,7 @@ static int nvmet_tcp_handle_req_failure(
+ 	 * otherwise we will need to prepare a buffer and receive the
+ 	 * stale data before continuing forward.
+ 	 */
+-	if (!nvme_is_write(cmd->req.cmd) || !data_len ||
+-	    data_len > cmd->req.port->inline_data_size) {
++	if (!nvmet_tcp_sgl_is_inline(cmd)) {
+ 		nvmet_prepare_receive_pdu(queue);
+ 		return 0;
+ 	}
 
 
