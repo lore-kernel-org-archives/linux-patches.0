@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386691;
-	b=F8PFjwxQmJmTArnBycej2wLoePPF37gb4pfx0zQ/jviD7e9Eii/vxSFoXKkkBwLuPN4/
-	 ixGymKiUugb25ee/9ncx8D9HS38PyVgWzH+oWdOxnBepAS7lpu52IYxcx2tDCl8K6/oDG
-	 Z5IQ0jkBb1H1XYFF4GWq9pADzcanwpt06gqdnpIrUc4yaUbJBz6JTysOF/ZiMBm98tRN6
-	 rQJLTQPSremPsCxvygil/wilhJjY+s3qRk5ndh0Sx8VRLrfsPRBgIzZKBFweD6JGb8sxQ
-	 XptlE7ZMShih4+e1xVklWovYp74yOMzFoHBTxpJhD6hrCvUopLFffPYYeDQ84gqoDWQ==
+	t=1796386693;
+	b=u/us0P6Hh+15FAeiFiXL/akSAtjQ5PMFtVveDBEhc/fNd95/22aPaoXSTQoTXMF9Xhzy
+	 sTfNUdBXu27t9uqmgdNiXtrjTG25F6pEF932ZM2k0V5Z4xpU1JeB1OZY5X8P1Mq4XHmo5
+	 EUnBsADzo8nRgcuQ3yzUV95lulSZZ1PFBIEu13V3N+sS3lWkx+xB2Y7ZAGsEu/eT+4vUk
+	 xMIYfWADvfivxLdevyT8aE/SZYRMSPte4K7SiLiHiMOAS+cDx06M4NJb8xj7b9wHp/t4v
+	 YvdxJ2eO9Iv60V/PXxKRhESc819ZpiwVir8fMFUHC2f8mHT/nAEqkrybImBmBG62VGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386693;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=W+SKiyywsIkHJRgMhNV64dVirBslSV/pTaYxltgY4Ks=;
-	b=NkxEsjkxBz/452zdY66ycUIwwqfS5RZawDiZtBghuqX3HFFaWem4iu/E/uhf0BYJECWu
-	 SFEVg0AxXyKrgM3IFEXMaH2LIKma+Jxl4bFgj7Im/X7P8LSCDWrlB/lpZ90VxMIygjwRO
-	 zMuB0Gu6l+0XBG7Vl/3/ihhynhSOebJ2ZGULxNxxIabxYeeiS9svL5/GNtw8fGuznIplG
-	 aIAvylaNZi1b0+jpAZ3qS18OVeOWeNXX1XjUAoyuy1jsm89krEZCZkrwQd/Ya0/vYuxs0
-	 RXjtgRikv34hXZXnhdw0TR7xzLb2vpOUeJMS/FUtLo1y7xYdh0gTqOQTpPCGAtUpt1w==
+	bh=0bC7fGALaT3XvtNyTx+DbtMoLZ9r/f15q7DQtSxdcZI=;
+	b=oA5r4vtX4KHMegIwo0SP0+WAmxgs9T5Kc9pB+xFL0L98ccXrrSUyA2Rv74UghMjmwbUf
+	 ECZCcWOZ4HdZ5FhsTQovrmcp/JsdCXJIx/rnCCx/9mW3rMtWjpPO0SOHifAgS9CaFW9yW
+	 KOt37PACD49aFfFVcs2F/YLyuOP9+0JcNAfN4kaWH1GFfrNVoKtoDfdfnc7uPcepVQHDE
+	 ziPvcBvVJn8oGhpmeQygBGmARBJoSdiSXt5sMmmTZYL2HNp26LcMdfPs1/TzTqYChjD43
+	 h987os63ho+jpeZwkSN9wMal9JciJ+cVW9+Mr770EvT/N5WN1bVXIPDdMK+6jocI+eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l+WTjXbf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUd2qHph;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B93606A32C;
-	Fri,  4 Dec 2026 12:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA39606A32C;
+	Fri,  4 Dec 2026 12:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l+WTjXbf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28E31F00933;
-	Fri,  4 Dec 2026 12:18:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUd2qHph
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C89C1F000C2;
+	Fri,  4 Dec 2026 12:18:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386691;
-	bh=W+SKiyywsIkHJRgMhNV64dVirBslSV/pTaYxltgY4Ks=;
+	s=korg; t=1796386693;
+	bh=0bC7fGALaT3XvtNyTx+DbtMoLZ9r/f15q7DQtSxdcZI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l+WTjXbfNQAIH7KbjSgTXMlzcXBLxUm2DWP3OrKl4ZSpC3AVG9le/YsDAvgONVVz3
-	 pEr2zudOOoH5/omtOCNVi+XkwFFhDRes8EEP6tUS4OuTiIrWtkWa+mRIDyxM97E7Rw
-	 j+QeYAJAzPYe/xMLEjmpNuZcDy+BWcrhgU1w3IBk=
+	b=VUd2qHphQCxfVBxWzuQiLhIpD8/39Sld1gyb7RnUH8XQtDHAeE7kouodi3ERMe5Wk
+	 64TdO1QyvGVMu1zANuziwOKUQW2t5raIE2nOMh4sYqWuWtkhu2//BQJjniB0XbYJSW
+	 /RdPKfSQipMOqu3o42P5E+KxPX7WHTrj0KilFEGc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Xue Haolin <xuehaolin@uniontech.com>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.6 1030/1167] fbdev: smscufx: keep the usb_device alive while ufx_data is in use
-Date: Fri,  4 Dec 2026 19:07:37 +0900
-Message-ID: <20261204100729.029621096@linuxfoundation.org>
+Subject: [PATCH 6.6 1031/1167] fbdev: sstfb: Error out if pixclock equals zero
+Date: Fri,  4 Dec 2026 19:07:38 +0900
+Message-ID: <20261204100729.056060524@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,83 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Xue Haolin <xuehaolin@uniontech.com>
 
-commit e8645fe7419828fd95a90171149c565c1bb72911 upstream.
+commit f37d206e145d25607c6a8e920d7bb643d203a1f7 upstream.
 
-ufx_usb_probe() stores the usb_device pointer in dev->udev without
-taking a reference, and ufx_usb_disconnect() does not wait for in-flight
-control transfers.  A mode set or blank request that runs while the
-device is being unplugged - through ufx_ops_set_par() or ufx_ops_blank()
-on an open /dev/fbN file - keeps issuing synchronous control messages for
-the whole ufx_set_vid_mode() sequence, including two msleep(1) delays in
-ufx_config_pix_clk().  Once the disconnect callback returns, the USB core
-may release the usb_device, and the next ufx_reg_write()/ufx_reg_read()
-dereferences dev->udev through __create_pipe():
+The userspace program could pass any values to the driver through
+ioctl() interface. If the driver doesn't check the value of pixclock,
+it may cause divide-by-zero error.
 
-  general protection fault, probably for non-canonical address
-  0xdffffc0000000006: 0000 [#1] SMP
-  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
-  RIP: __create_pipe include/linux/usb.h:2031
-  Call Trace:
-   ufx_set_vid_mode
-   ufx_ops_set_par
-   fb_set_var
-   fb_set_var_from_user
-   store_rotate
+sstfb_check_var() calls PICOS2KHZ(var->pixclock) which expands to
+1000000000UL / var->pixclock. If var->pixclock is zero, this causes
+a divide-by-zero exception.
 
-Take a reference to the usb_device in ufx_usb_probe() and drop it in
-ufx_free(), so dev->udev and dev->gdev stay valid until the last
-ufx_data user is gone.  The control transfers then fail with -ENODEV
-instead of dereferencing freed memory.
+Fix this by checking whether pixclock is zero at the beginning of
+sstfb_check_var(), before it is used as a divisor.
 
-Also return early from ufx_set_vid_mode() while the device is inactive,
-matching the other transmit paths.  That check alone is not enough,
-because it is not serialized against ufx_usb_disconnect() and the
-transfer sequence continues after it; it only avoids a long series of
-failing transfers.
+This is similar to CVE-2022-3061 in i740fb which was fixed by
+commit 15cf0b82271b ("video: fbdev: i740fb: Error out if
+'pixclock' equals zero"), and the fix in savagefb by
+commit 04e5eac8f3ab ("fbdev: savage: Error out if pixclock equals zero").
 
-Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
+Signed-off-by: Xue Haolin <xuehaolin@uniontech.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/smscufx.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/video/fbdev/sstfb.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/video/fbdev/smscufx.c
-+++ b/drivers/video/fbdev/smscufx.c
-@@ -661,8 +661,12 @@ static int ufx_set_vid_mode(struct ufx_d
- 	u32 temp;
- 	u16 h_total, h_active, h_blank_start, h_blank_end, h_sync_start, h_sync_end;
- 	u16 v_total, v_active, v_blank_start, v_blank_end, v_sync_start, v_sync_end;
-+	int status;
+--- a/drivers/video/fbdev/sstfb.c
++++ b/drivers/video/fbdev/sstfb.c
+@@ -359,6 +359,9 @@ static int sstfb_check_var(struct fb_var
+ 	int tiles_in_X, real_length;
+ 	unsigned int freq;
  
--	int status = ufx_reg_write(dev, 0x8028, 0);
-+	if (!atomic_read(&dev->usb_active))
-+		return -ENODEV;
++	if (!var->pixclock)
++		return -EINVAL;
 +
-+	status = ufx_reg_write(dev, 0x8028, 0);
- 	check_warn_return(status, "ufx_set_vid_mode error disabling RGB pad");
- 
- 	status = ufx_reg_write(dev, 0x8024, 0);
-@@ -1123,6 +1127,7 @@ static void ufx_free(struct kref *kref)
- {
- 	struct ufx_data *dev = container_of(kref, struct ufx_data, kref);
- 
-+	usb_put_dev(dev->udev);
- 	kfree(dev);
- }
- 
-@@ -1649,6 +1654,8 @@ static int ufx_usb_probe(struct usb_inte
- 
- 	dev->udev = usbdev;
- 	dev->gdev = &usbdev->dev; /* our generic struct device * */
-+	/* keep the device alive until the last ufx_data user is gone */
-+	usb_get_dev(usbdev);
- 	usb_set_intfdata(interface, dev);
- 
- 	dev_dbg(dev->gdev, "%s %s - serial #%s\n",
+ 	if (sst_calc_pll(PICOS2KHZ(var->pixclock), &freq, &par->pll)) {
+ 		printk(KERN_ERR "sstfb: Pixclock at %ld KHZ out of range\n",
+ 				PICOS2KHZ(var->pixclock));
 
 
