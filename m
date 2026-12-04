@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382227;
-	b=l3xXpQ+6YFcBnoR5B5LG+VWpecVtw5GqBew3XA/XIRM+cb7q2SHUXWUkF9K9hNIEMFsl
-	 87k8/3tt0py9VKaxu2JBYCDOlKXHAZKRQhXO1hHQKaI0u/htjg7SweU7DOOdxwtF2pcAh
-	 ov0GRs15YlhynemfKao6HFgDtvu0A0gLew21B/Ud6LHQyw+L38y2wY4kmBloiYItiZMWM
-	 YEGCAY1n7dz+IaPpVXXcN77do6udrZwYS8i2mV1qLYor3Ur16RjWVhxwmh4qgjK1xcLeg
-	 JCBDc1aZ8N1skzrKqCfjHkd+PAKK8wHKYDf6M/D3GypuI7m5G+UKK+JtdTBvzYdV6wA==
+	t=1796382230;
+	b=3KqBaZ+JYZ4Dw8S2lX7XWkNm+5edj8noRBJutvmUCnc02XDsqY5cGOibkRLpg+7LNPQX
+	 sF1qdIhmzRamWLBicu82HiDj85V41WVmWvxDR/7n91w448P/DT/Krsjcp1cdmofdJGqa1
+	 MVcJOdCRJSaYNimqPzxk7z+HHOIQzw7QCMztP8z5YDAIgEEmkBcz1AQeJoO44hgvB3m2c
+	 eYg3aDycy6qESuYtJmbplT57t58wl38ebA7CMAurrPHLtidchTMM8FtXXM/iWmeFstEj+
+	 oNSZCtw9PSCc/i0ud9jneObv9S/yvPKP+VVZ62X6tiY/FRU4Q40HGCLAZij+mV2Dvfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382230;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wapy4zEq1TCQVJMlSwG3zipGxHdP+6hdC8A53aOrVW0=;
-	b=CVUXbv7BCe8c4WkrP4lWnX2qNsKjhklsZDC2El9sVaP+QxN38GjIi6d+7/ERcKClxiYp
-	 93uyZZD65MGau6X8dQzwS/BzeIoLqwcXpL+5g+7O88SGNJGeazmJk82/AB97xeghZPVXi
-	 eWbws1keu1ZDAXu+eeCgSDdHKAsyeNw8zPn5mS2r1e0uAfw1AfTdOAsLs6W6/t2OlbMdQ
-	 vu0cAFuBFIecvp/SJMUmZWRtD3UNq20Q8snvTdxhAKBgCQLMjtnhY5nFcokamEoKM4RxY
-	 Qe/uGty/SQQ2xJwApZ0uCG5W1KgSoV0qtWtJtQW/W3fvXOjbCzhp513FFGpFrIYCn9A==
+	bh=VhSKx8ofjnVHKuvFux0cxdHajE5/ajMidLTnLlLLRLw=;
+	b=p2tARwSrPYNUJTxOTsVKaZd9vg6YFzt6RjHNI2QPpdlCNVqyRHTYp2ZCsJc3HO0wlmhN
+	 Gz+q2+29b2j6XIrqrKSJPTB4k1Ar9wxk3uRiRdjnvkqaWMylTikrUapoH3j+UXWkOpoaA
+	 m/I9xywsgKtvM09XdLU8bD/Dl/Kb7qYpdEPII70784mENmwnKY+/Xn1rAqxXghxiU1BYm
+	 jQ6Mu+ZlypMg4RaYhefVSaX1D+EQ9YYoFU+q9/SWwZOIxW0ZKLqdristgXKf2MN9R45Ae
+	 xqt1o6KSUFNFiyXu2OlpM07j72mMmKy30TRvfYJnRt5I7vcB4QN0d0UpGBCFb0WlWBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c8FobJAM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=skLSFNnF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D989F606A322;
-	Fri,  4 Dec 2026 11:03:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347A2606A32C;
+	Fri,  4 Dec 2026 11:03:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c8FobJAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4E21F000CE;
-	Fri,  4 Dec 2026 11:03:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=skLSFNnF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4B531F000C2;
+	Fri,  4 Dec 2026 11:03:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382227;
-	bh=wapy4zEq1TCQVJMlSwG3zipGxHdP+6hdC8A53aOrVW0=;
+	s=korg; t=1796382230;
+	bh=VhSKx8ofjnVHKuvFux0cxdHajE5/ajMidLTnLlLLRLw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c8FobJAMHe8R04BirGaTvPKpMz3RI3A18LmrfKWSaQ0v5E4YpJelq+L2YKTta5yQQ
-	 9sVeB3ClUoKY/F1FL2E/fZGKOIgum8hG3tb8PDn3Oeb/SCPdyypA78BGvcZ6Urie/D
-	 HcPFbrF2bYj22ifv+8Qk68tKqKv5qtNLdM3cGoOI=
+	b=skLSFNnFi0hQonVr6S4sMlViVB0RGBsLMp9J0TxsxRizzybCG3jG4At9YF2pxhPN2
+	 k8xegxar65lqWJ6rl/tllSYKCKNLWcVn8wvzX4xBWoE9BB+pza547NRMi0w5Egdk8Q
+	 R88A2KWugMx8FlEdy7pNWHRpzoMnDLmo6/36v4qk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Robert-Ionut Alexa <robert-ionut.alexa@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 322/703] tcp: fix negative sk_forward_alloc after MSG_ZEROCOPY append
-Date: Fri,  4 Dec 2026 19:03:41 +0900
-Message-ID: <20261204100636.343373845@linuxfoundation.org>
+Subject: [PATCH 6.18 323/703] net: dpaa2-eth: fix objtool warning and logic bug
+Date: Fri,  4 Dec 2026 19:03:42 +0900
+Message-ID: <20261204100636.368717640@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,87 +73,161 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit e50436deae925d1b95b01936e2499428c4782a6a ]
+[ Upstream commit 25faec9ce61c01fb45abf812a222c5b43c3cd5c5 ]
 
-Our local syzbot reported the following warning:
+This commit came about because I locally had a build with COMPILE_TEST
+and various runtime hardening features (that don't make sense for a pure
+build test anyway) disabled - and objtool complained about some of the
+code as a result:
 
-  WARNING: ./include/linux/ucopysize.h:57 at tcp_sendmsg_locked+0x1e13/0x1f20
-  Modules linked in:
-  CPU: 3 UID: 0 PID: 377 Comm: syz.2.2248 Not tainted 7.4.0-rc2+ #398 PREEMPT
-  RIP: 0010:tcp_sendmsg_locked+0x1e13/0x1f20
-  Call Trace:
-   <TASK>
-   tcp_sendmsg+0x2c/0x50
-   inet_sendmsg+0x62/0xb0
-   __sys_sendto+0x2fe/0x350
-   __x64_sys_sendto+0x7f/0xb0
-   x64_sys_call+0x1375/0x27e0
-   do_syscall_64+0xe4/0x470
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-   </TASK>
+   drivers/net/ethernet/freescale/dpaa2/fsl-dpaa2-eth.o: warning: objtool: dpaa2_eth_add_bufs+0x3f8: stack state mismatch: reg1[15]=-1+0 reg2[15]=-2-208
 
-The problem is here:
+The reason seems to be that without the hardening features, objtool
+notices that gcc is doing really odd things with the 'page' variable,
+which is uninitialized in the path where 'ch->xsk_zc' is true.
 
-  if (!skb_zcopy_pure(skb)) {
-          copy = tcp_wmem_schedule(sk, copy);
-          if (!copy)
-                  goto wait_for_space;
-  }
+Now, this seems to be just objtool becoming confused about some ugly
+code, but that code is _also_ actively buggy in a different way, so
+let's just fix this all.
 
-When MSG_ZEROCOPY data is appended to a skb that already holds copied
-data, only the user length is scheduled, but the pinned pages are then
-charged by their truesize:
+What confuses objtool seems to be the stack slot for the uninitialized
+'page' variable - for the case where that variable isn't actually used.
+There is some shared error handling code that frees the previously
+allocated page or xsk buffers depending on previous state.
 
- skb_zerocopy_iter_stream
-   __zerocopy_sg_from_iter
-    zerocopy_fill_skb_from_iter  //truesize += PAGE_ALIGN(copied + start)
-    sk_mem_charge(sk, truesize)  //sk_forward_alloc goes negative
+That code is ugly and worth fixing: just free the page or buffers in the
+context where they are actually allocated, not at some common point
+where you have to wonder "which one is it I'm supposed to free again?".
 
-For example, sending 8 iovecs of 1 byte each schedules 8 bytes and
-charges 32768 with 4K pages.
+That gets rid of the objtool warning, because now gcc doesn't take messy
+and incomprehensible source code and turn it into messy and even more
+incomprehensible object code any more.  No more questionable stack
+frames with CFI information that blows objtool's little mind.
 
-On a later sendmsg() without MSG_ZEROCOPY, if sk_wmem_schedule() fails
-(e.g. tcp_mem hard limit is reached), tcp_wmem_schedule() returns
-min(copy, sk->sk_forward_alloc), which is negative. The negative copy
-is passed to skb_copy_to_page_nocache() and triggers the warning, and
-sendmsg() fails with -EFAULT.
+But fixing that then makes a real bug more obvious: the freeing of the
+xsk buffers is buggy.  It frees the buffers that never got mapped:
 
-A few options were considered:
+		for (; i < batch; i++)
+			xsk_buff_free(xdp_buffs[i]);
 
-1) Schedule the truesize up front. It is not known before the pages
-   are pinned, it depends on the iovec layout.
-2) Do not append zerocopy data to a non pure skb. This splits a small
-   header and its zerocopy payload into two skbs.
-3) Schedule the missing part right after the pages are charged. They
-   are already in the skb at this point, so this can not fail.
+and that looks sane enough: iterate over the unused part of the batch.
 
-Go with 3).
+But it's horrendously wrong, because it updates 'i'.
 
-Fixes: 849b425cd091 ("tcp: fix possible freeze in tx path under memory pressure")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261123122432.297135-1-jiayuan.chen@linux.dev
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+And 'i' isn't some harmless little local loop counter.  It's the
+variable that is supposed to contain how many buffers have been
+successfully mapped.  So now that 'free the buffers we didn't map' loop
+ends up updating that counter, and after the loop 'i' will be the whole
+batch we allocated.
+
+So that loop first freed the buffers that failed to map, and then as a
+side effect said "all these buffers I just freed were successfully
+mapped" and they would be released to hardware.
+
+So objtool didn't actually find a real bug.  It just found code that was
+so ugly that it triggered a false positive.  And as is often the case
+with ugly code: people hadn't understood it either, and it was buggy.
+
+It's worth noting that the code is still ugly.  A variable name like 'i'
+is perfectly fine for some random anonymous loop iterator that is just
+that.  But when it has serious meaning outside the loop, you should give
+it a serious name that makes sense non-locally.
+
+This does not fix that kind of ugliness.  This is just the minimal fix
+for the objtool warning and the entirely incidental bug it then
+uncovered.  They had nothing in common except for the obfuscated C code
+contest entry.
+
+Fixes: 48276c08cf5d ("net: dpaa2-eth: AF_XDP RX zero copy support")
+Cc: Robert-Ionut Alexa <robert-ionut.alexa@nxp.com>
+Cc: Ioana Ciornei <ioana.ciornei@nxp.com>
+Cc: David S. Miller <davem@davemloft.net>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../net/ethernet/freescale/dpaa2/dpaa2-eth.c  | 28 ++++++++-----------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 4d41f16bd6103..0c5f5bd2621d7 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1309,6 +1309,8 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+index 6fd478572ef8f..964ec0fcf739d 100644
+--- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
++++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+@@ -1679,11 +1679,9 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 	struct device *dev = priv->net_dev->dev.parent;
+ 	u64 buf_array[DPAA2_ETH_BUFS_PER_CMD];
+ 	struct dpaa2_eth_swa *swa;
+-	struct page *page;
+ 	dma_addr_t addr;
+ 	int retries = 0;
+ 	int i = 0, err;
+-	u32 batch;
  
- 			err = skb_zerocopy_iter_stream(sk, skb, msg, copy, uarg,
- 						       binding);
-+			if (!skb_zcopy_pure(skb))
-+				sk_forced_mem_schedule(sk, 0);
- 			if (err == -EMSGSIZE || err == -EEXIST) {
- 				tcp_mark_push(tp, skb);
- 				goto new_segment;
+ 	/* Allocate buffers visible to WRIOP */
+ 	if (!ch->xsk_zc) {
+@@ -1693,14 +1691,16 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 			 * the entire page except for a tailroom reserved for
+ 			 * skb shared info
+ 			 */
+-			page = dev_alloc_pages(0);
++			struct page *page = dev_alloc_pages(0);
+ 			if (!page)
+ 				goto err_alloc;
+ 
+ 			addr = dma_map_page(dev, page, 0, priv->rx_buf_size,
+ 					    DMA_BIDIRECTIONAL);
+-			if (unlikely(dma_mapping_error(dev, addr)))
+-				goto err_map;
++			if (unlikely(dma_mapping_error(dev, addr))) {
++				__free_pages(page, 0);
++				goto err_alloc;
++			}
+ 
+ 			buf_array[i] = addr;
+ 
+@@ -1716,8 +1716,8 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 		 * of DPAA2_ETH_BUFS_PER_CMD. Bail out if the UMEM cannot
+ 		 * provide enough buffers at the moment
+ 		 */
+-		batch = xsk_buff_alloc_batch(ch->xsk_pool, xdp_buffs,
+-					     DPAA2_ETH_BUFS_PER_CMD);
++		u32 batch = xsk_buff_alloc_batch(ch->xsk_pool, xdp_buffs,
++						 DPAA2_ETH_BUFS_PER_CMD);
+ 		if (!batch)
+ 			goto err_alloc;
+ 
+@@ -1727,8 +1727,11 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 			swa->xsk.xdp_buff = xdp_buffs[i];
+ 
+ 			addr = xsk_buff_xdp_get_frame_dma(xdp_buffs[i]);
+-			if (unlikely(dma_mapping_error(dev, addr)))
+-				goto err_map;
++			if (unlikely(dma_mapping_error(dev, addr))) {
++				for (int j = i; j < batch; j++)
++					xsk_buff_free(xdp_buffs[j]);
++				goto err_alloc;
++			}
+ 
+ 			buf_array[i] = addr;
+ 
+@@ -1759,13 +1762,6 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
+ 
+ 	return i;
+ 
+-err_map:
+-	if (!ch->xsk_zc) {
+-		__free_pages(page, 0);
+-	} else {
+-		for (; i < batch; i++)
+-			xsk_buff_free(xdp_buffs[i]);
+-	}
+ err_alloc:
+ 	/* If we managed to allocate at least some buffers,
+ 	 * release them to hardware
 -- 
 2.53.0
 
