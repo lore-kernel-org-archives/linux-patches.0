@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387880;
-	b=oX1fT2TCGqPshjfIMEVtuE68F4faKJbZyTf4j55e520uYgB2dnRHOImi9ACX++mmSeXu
-	 fg8sAvitMoTCiOraGPFJAjBLQ0DOAK8HamUSvi7GeZi1QGfQWVfHaHxybm6itzVuMq9jj
-	 rMorieHm7Y6pBjVzINrH01Yy9+iUg5FvFXhi+NaUn6fD3z8jIR/CHQ/idVjRnWZVd1UQ8
-	 4R3mmlvabV+PQweUyJ7CGclR5wye5VzNeIg/8CUoE1+hiG3pAMNCeHxaXGKOCYb8d2vuO
-	 tDUGU9PR0A/eoGqrQW7cCFdCm/ofPSGfojQKJA/uv1pZwbz/4EXsNbUC41/isDJ/PQA==
+	t=1796387882;
+	b=xisbhTMfdsLuUH0W1M3fxdzL9wvO0lL8Kc2j0Y0Vxhi6eXR8I6WDwVGR5n4cY1J3yDMX
+	 9D2zzkktDP9dTvq2n7CPK26xxfZnUuNdKjxffZb7h3OfETKPLhfSAsWK5F+rk5Nc+Khaj
+	 s1JRrXNnxc+L5ZmGnqpvSkh3vBUGipIPg+nww92oe5Hv1R9HI0Inyb1jAK0/B+Nco993+
+	 zkA/nlskz1EwJVpIevfMFG6AkgjFfjkmPwhPqKaavSMtdb9QfnSr7LoKDYDQac8QOUdB9
+	 rjZcLnf2MoQQsMBBGovBVSAWc0bHVyrn9YqnTnYFCFy1VvnrHNQDDsHIDT8tGithPvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387882;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1zrJCq9B+HWzInYMkLiUKWYc9Z+iiO5Fl9OR0yw9jck=;
-	b=rrDanQiE75ifzgoW6h6Gq0XpAh8pVgRc17ejiOt0u8x7dXlNbLFSL6DKEboTaE7Ef8+p
-	 dA+XEqATCqblNLwcyUc2pDKr0XyTCN5OLWzeEs/8Cp51vXj0gNPDv+XoFa5c6zhLEtBf1
-	 kxFP6PVliQmA3WAkNxG2AVrnvMKsdCd05g2xL050FzB3+/+/xHLKehtCw/3Kh0ajVc3fG
-	 s5IAtma9WgN5d7AD3TS9dKmvaxCiANBsDZJzTE9bKBA/HAzqzO5Kw9UKh+X0s2J1Wuvgn
-	 ciXjuQcWHEegFt5tVr0gjdFfhSLOlIewfn12Vm4vQVlLo3EuwJIMyzgxMiuGOOXIDtQ==
+	bh=BoRjjDmOgo5fkQVyI5RmfVkGSlbDfDR4zPeCF+En7eY=;
+	b=pj11yHTsrbTEiY+iytC9l4KmXd9Gaf80C7SpGlaAkTgzgvqBiu9rnY0H4zkeSh8R5yeX
+	 J9AyXeZUvMXp3h2ZyLk61o2vUqTW4jIYDhBFE2stfvryap0cJs+/UPHOipvXEPtcB1/in
+	 VUUyNHFY+5wNbVU7Bb0befh6Ax2dgidlv59NmIAIOd+5Ws0dqKqOU/DdJV3xGVn5oI0J2
+	 UAAzDdhgCpNIulHWWMUy8gKPWQIL7qUfmVxdLyIe2bv6qH1ccXLKBvLzu+y/GyuYFzT1z
+	 lJFQ26U5yCrUGYAs4obFFPF2ZWiMvsPRvWZtvyju5giRlo4rm8/hZDMGmJRkUTgsF6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eDejcHn6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lWDhICcX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62E6606A322;
-	Fri,  4 Dec 2026 12:38:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E47F606A322;
+	Fri,  4 Dec 2026 12:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eDejcHn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8871F000CE;
-	Fri,  4 Dec 2026 12:37:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lWDhICcX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D14521F000C2;
+	Fri,  4 Dec 2026 12:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387879;
-	bh=1zrJCq9B+HWzInYMkLiUKWYc9Z+iiO5Fl9OR0yw9jck=;
+	s=korg; t=1796387882;
+	bh=BoRjjDmOgo5fkQVyI5RmfVkGSlbDfDR4zPeCF+En7eY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eDejcHn6M1ihAnhEmWi7Ea8V7+F+dJUvhyRGcD0GAzE8Ekoa/OjBLCFesF2IygrEv
-	 0/W1h5AO6v90KzH+Hormj3BnURGdU3WlqUCuPyYIzlIkVMP7YsXaWPxKKiGXFT/TSL
-	 3Jh8EzcJ9eGSnG7kma1tBGouSH2pcVXVXGPFlUb8=
+	b=lWDhICcXMXeXmjGiKnmTsC4u+czdwXCXBYEbA8jcAuUQ2G1V+IEBpgEup6ul+U/O8
+	 VGbCbqIHs5uETSx7mP2JeJFq73qxUt5fy1fCuh104rn15//qh+Mbz11rWtSpRNHexS
+	 DjHS8CjNOgUuyAmkHqHWrPi6WPn43PzVv80R0KeA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>,
+	Zhu Ling <zhuling2709@phytium.com.cn>,
 	Thomas Gleixner <tglx@kernel.org>,
+	"Zenghui Yu (Huawei)" <zenghui.yu@linux.dev>,
 	Radu Rendec <radu@rendec.net>,
+	Marc Zyngier <maz@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0395/1059] irqchip/mst-intc: Validate the DT interrupt range
-Date: Fri,  4 Dec 2026 18:58:46 +0900
-Message-ID: <20261204100654.544471396@linuxfoundation.org>
+Subject: [PATCH 6.1 0396/1059] irqchip/gic: Fix UBSAN shift-out-of-bounds in GIC helpers
+Date: Fri,  4 Dec 2026 18:58:47 +0900
+Message-ID: <20261204100654.573843387@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,47 +71,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <hppiscas@163.com>
+From: Zhu Ling <zhuling2709@phytium.com.cn>
 
-[ Upstream commit 16f25d326e5d3b9fd51bc5e3916ecbffbca63e7b ]
+[ Upstream commit 13ce14ca41a35f5ee90b77ffa57da91ce6048a2d ]
 
-The driver takes an inclusive interrupt range from the device tree
-without checking its endpoints. A reversed range wraps the unsigned
-count calculation, and a range larger than MST_INTC_MAX_IRQS exceeds the
-controller capacity used by the driver.
+When running with UBSAN enabled, enabling a GPIO controller that uses a
+GIC interrupt as its parent triggers several shift-out-of-bounds warnings:
 
-Reject these ranges before calculating nr_irqs or creating the domain.
-Check the difference after ordering the endpoints so the validation
-itself cannot wrap.
+  shift-out-of-bounds in drivers/irqchip/irq-gic-common.c:50:21
+  left shift of 2 by 30 places cannot be represented in type 'int'
 
-The issue was found by our static-analysis tool.
+Similar reports are emitted from gic_poke_irq() and gic_peek_irq() in
+drivers/irqchip/irq-gic-v3.c. The corresponding GICv2 helpers use the
+same signed-shift pattern. These masks are generated by shifting signed
+integer constants, which invokes undefined behavior when bit 31 is
+selected.
 
-Fixes: ad4c938c92af ("irqchip/irq-mst: Add MStar interrupt controller support")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Use BIT() to generate the masks with an unsigned type and make their
+intent explicit.
+
+Fixes: f27ecacc54cc ("[ARM] Add support for ARM GIC")
+Fixes: 5c0c1f08abf0 ("ARM: 6150/1: gic: implement set_type")
+Fixes: 021f653791ad ("irqchip: gic-v3: Initial support for GICv3")
+Signed-off-by: Zhu Ling <zhuling2709@phytium.com.cn>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Assisted-by: gpt 5
+Reviewed-by: Zenghui Yu (Huawei) <zenghui.yu@linux.dev>
 Reviewed-by: Radu Rendec <radu@rendec.net>
-Link: https://patch.msgid.link/20260920034236.16229-1-hppiscas@163.com
-[ sashal: Kept the branch's kzalloc(sizeof(*cd), GFP_KERNEL) context line instead of upstream's kzalloc_obj(*cd), with the added range check otherwise identical. ]
+Acked-by: Marc Zyngier <maz@kernel.org>
+Link: https://lore.kernel.org/r/2fJDwUUYdEf2_eaRa041L9xkT8RkSWFeo7euOnqMbbPhUatLlEaAvGfB6sOspDmXaxO87Eh7bQLV9UolyjbMtZBT1wB2UGypjPOo0Z-RC0Q=@proton.me
+Link: https://patch.msgid.link/20260929031050.16988-1-zhuling2709@phytium.com.cn
+[ sashal: Replaced signed-shift masks with BIT() in irq-gic.c while keeping the existing gic_irq(d) accessor and layout instead of upstream's irqd_to_hwirq(d) context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/irqchip/irq-mst-intc.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/irqchip/irq-gic-common.c | 2 +-
+ drivers/irqchip/irq-gic-v3.c     | 4 ++--
+ drivers/irqchip/irq-gic.c        | 4 ++--
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/irqchip/irq-mst-intc.c b/drivers/irqchip/irq-mst-intc.c
-index f6133ae281556..e30c91ab4790f 100644
---- a/drivers/irqchip/irq-mst-intc.c
-+++ b/drivers/irqchip/irq-mst-intc.c
-@@ -259,6 +259,9 @@ static int __init mst_intc_of_init(struct device_node *dn,
- 	    of_property_read_u32_index(dn, "mstar,irqs-map-range", 1, &irq_end))
- 		return -EINVAL;
+diff --git a/drivers/irqchip/irq-gic-common.c b/drivers/irqchip/irq-gic-common.c
+index afd6a1841715a..2efbb880bbc46 100644
+--- a/drivers/irqchip/irq-gic-common.c
++++ b/drivers/irqchip/irq-gic-common.c
+@@ -47,7 +47,7 @@ void gic_enable_quirks(u32 iidr, const struct gic_quirk *quirks,
+ int gic_configure_irq(unsigned int irq, unsigned int type,
+ 		       void __iomem *base, void (*sync_access)(void))
+ {
+-	u32 confmask = 0x2 << ((irq % 16) * 2);
++	u32 confmask = BIT(((irq % 16) * 2) + 1);
+ 	u32 confoff = (irq / 16) * 4;
+ 	u32 val, oldval;
+ 	int ret = 0;
+diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+index 6ef0be2c0ab87..1a327db3d041c 100644
+--- a/drivers/irqchip/irq-gic-v3.c
++++ b/drivers/irqchip/irq-gic-v3.c
+@@ -382,7 +382,7 @@ static int gic_peek_irq(struct irq_data *d, u32 offset)
+ 	u32 index, mask;
  
-+	if (irq_end < irq_start || irq_end - irq_start >= MST_INTC_MAX_IRQS)
-+		return -EINVAL;
-+
- 	cd = kzalloc(sizeof(*cd), GFP_KERNEL);
- 	if (!cd)
- 		return -ENOMEM;
+ 	offset = convert_offset_index(d, offset, &index);
+-	mask = 1 << (index % 32);
++	mask = BIT(index % 32);
+ 
+ 	if (gic_irq_in_rdist(d))
+ 		base = gic_data_rdist_sgi_base();
+@@ -398,7 +398,7 @@ static void gic_poke_irq(struct irq_data *d, u32 offset)
+ 	u32 index, mask;
+ 
+ 	offset = convert_offset_index(d, offset, &index);
+-	mask = 1 << (index % 32);
++	mask = BIT(index % 32);
+ 
+ 	if (gic_irq_in_rdist(d))
+ 		base = gic_data_rdist_sgi_base();
+diff --git a/drivers/irqchip/irq-gic.c b/drivers/irqchip/irq-gic.c
+index 867b282fa95d4..6bed385d0810b 100644
+--- a/drivers/irqchip/irq-gic.c
++++ b/drivers/irqchip/irq-gic.c
+@@ -182,13 +182,13 @@ static inline bool cascading_gic_irq(struct irq_data *d)
+  */
+ static void gic_poke_irq(struct irq_data *d, u32 offset)
+ {
+-	u32 mask = 1 << (gic_irq(d) % 32);
++	u32 mask = BIT(gic_irq(d) % 32);
+ 	writel_relaxed(mask, gic_dist_base(d) + offset + (gic_irq(d) / 32) * 4);
+ }
+ 
+ static int gic_peek_irq(struct irq_data *d, u32 offset)
+ {
+-	u32 mask = 1 << (gic_irq(d) % 32);
++	u32 mask = BIT(gic_irq(d) % 32);
+ 	return !!(readl_relaxed(gic_dist_base(d) + offset + (gic_irq(d) / 32) * 4) & mask);
+ }
+ 
 -- 
 2.53.0
 
