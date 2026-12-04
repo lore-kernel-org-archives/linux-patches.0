@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385871;
-	b=Q2ETXnYcEv4pcK4N4udUypagdVCjpj4qm8KCp+vkpVFnvZWCC03Rjlv9Rcf4OaUgCDTm
-	 QLVGxVfcx9xOFItzEaC1sixP/G4+YoV3f1oqneyQKZAvYom0GexrAxvh5q9VNfC7jVsMD
-	 xfZc/ik2UaSRwudy8OHNapH6pLlc0DpPad6VO6uXnKbgT/Kv+qF2pXWegw/H6BZUsrUtG
-	 MnlqwaNMNgH90XR5z0jJ8fS7BOGs/F5k4jvBSOLsFmX5AFdy+457rIVXkCZjoJQlseJ1O
-	 H9Wm9FzJJ6fqjF3keEvMGM388wkTzMnLr897efxkXsWQeP103d6ZNXFybCkkCJBCiPA==
+	t=1796385873;
+	b=q5Puzn3ZtaiwqPZouub53k8+AM6ZO8HWHVhVbCvL1h9TJN3aQ0ER5aWeE7nhwGdsJWqJ
+	 wY9wLsqafMk9fsdJ0tezOe0BmvtZEKpol61zSgLIeECc6Z6ed3+QtBa0zdv4HT+8zJhSJ
+	 wKf59fHvmnVsFC5J0KuvR1DK2tGgAioZwfzCfiRHhA7jK3KavevjLoM/OBPm02u3iqGAd
+	 l9fZBQB5se0GmQu7s1nnEqrGYnKXB348+qviQk3nnkRbuRZ/9TjmKAaQdIyyIizbEsMPq
+	 wgmfFmxszzl0ncPARDZI7Z9L8aGnZR5AhxRoJqjzm69pR9I1HB5h0jVtGl/0UR9LU9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385873;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E85CAzywZtnSn0RQG34V3K7RUICwsiVrQX16SQqgZe4=;
-	b=CgPEx+OYvVRbtU1UI7khHjlSi4I3hAG1GxJMly9EKX/PlLDnYzg7G+eZSGfxy337Osmn
-	 p98s98vGOLX3o/2OBDz6DLeg5gzGYVhL4xEMiAuzVYZBFv5rnwrcgh0TPrjBp4icGsDpW
-	 rGfDb+P/UHoZuEAS2dP8SLtm7bu53y4a3pzen3j3Yn5JpeMw6RY+ig182oe5T/cHT1DNl
-	 o0OfSvt9WHoic84tdkE1rrz2Sr/PkDhXiE3P1pfiavdT9igx9XqVd4In5iqpdueZGbWvn
-	 QZDdz01S52d6UlrFO3tzOd6tkkmMrxillWlBOe+VC8mQoMvrPUJGCNnJmZDxwnivhWA==
+	bh=qDEykFMjJag+dnFS93+ft+V3aXrLsrCjCxOK6SHKif4=;
+	b=5tcm3r+ojgNYiV5G2s3vvt5LLIxfOea1DEyhj7TFIb5Y4cekDB6nAgL1b5mjQJa1ssa0
+	 e1flBN6OhwChH3NFlyGufLy5kr/vELm6IMl2GwJ0esYdJBIGStTf/cpLwl0ZDSthB2Zw6
+	 e8ro5aaEU9ElPU04nckfwZ4QE/b4wcW9WlL4ptjQnXvuf3aoLCZO1QZLyY3hMC+Mkj7Po
+	 i0+5lBWbuUKoK776e5sXz9uq4LoUmIDkM+RamPxPQljF8YjpzqcBf6UWvwZtAk0/UwThJ
+	 ARX6fCClOSEHm0ZtArbZT2Bf7TAc1IdFqGNhXD3C0r3Yc+EwaCsTbMH7kLJqL+qWj4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d20Al5PK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mU1IOrWf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1592606A32F;
-	Fri,  4 Dec 2026 12:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D01A606A32F;
+	Fri,  4 Dec 2026 12:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d20Al5PK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753191F000CE;
-	Fri,  4 Dec 2026 12:04:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mU1IOrWf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DCBB1F000C2;
+	Fri,  4 Dec 2026 12:04:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385870;
-	bh=E85CAzywZtnSn0RQG34V3K7RUICwsiVrQX16SQqgZe4=;
+	s=korg; t=1796385873;
+	bh=qDEykFMjJag+dnFS93+ft+V3aXrLsrCjCxOK6SHKif4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d20Al5PKeuTokUm3g7qbU3VLlnOLtepL2W21Fxbvj32QMpubnheiPMlW6F7KF998c
-	 HsmjBeNwVv7ccQWj9EORN/sqRqf9Hn+tKbpdUU7AzwfkhPPHDzmgCMvJVScCbyckje
-	 4DQBwoesXKbcqd93l68iv4VeHxKf8lt4p0zBS9N4=
+	b=mU1IOrWfORzAfVdIvpBOYxRsyw34eP5R3cYI1SlIhc5tfXkgiglZpNWg/mVugSf80
+	 Dug8cc4wC3KL9HdlCeKTYFjcbgDy3ve6EfTNj7DhjoK+A1Orl4TSSWeGMrbbJBVhJx
+	 5YEkpw5Z8+eCYlqS8dNpUDkWoRwU4QIjJDFy/ryY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Hyunwoo Kim <imv4bel@gmail.com>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0728/1167] tcp: Do not allow buggy transitions between ehash and lhash2.
-Date: Fri,  4 Dec 2026 19:02:35 +0900
-Message-ID: <20261204100721.036845374@linuxfoundation.org>
+Subject: [PATCH 6.6 0729/1167] tcp: Set unhashed_state in inet_twsk_hashdance_schedule().
+Date: Fri,  4 Dec 2026 19:02:36 +0900
+Message-ID: <20261204100721.062465592@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,117 +72,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 8cc3aef0cb198049805ecc061a2cc7b79b0ae43e ]
+[ Upstream commit 404381b4f1053a271a85679cc76a543b10ae043e ]
 
-The following state transitions have long been a playground for
-syzbot, and recently AI joined in, reporting a lot more bugs.
+inet_unhash() sets inet_csk(sk)->unhashed_state only when the
+socket is hashed because tcp_set_state(sk, TCP_CLOSE) could be
+called multiple times, e.g. tcp_abort() calls it directly and
+tcp_done_with_error().
 
-  * listen() + shutdown() + connect()
-  * connect() + connect(AF_UNSPEC) + listen()
+However, inet_twsk_hashdance_schedule() also unhashes a socket
+when replacing it with twsk, allowing the socket to bypass
+checks for inet_csk(sk)->unhashed_state.
 
-All the fix attempts would add more code to the fast path, which
-is not worth it.
+Let's update inet_csk(sk)->unhashed_state there as well.
 
-Instead of playing whack-a-mole with these edge-case bugs,
-let's disallow these transitions.
-
-Note that unhashed_state is placed in the 4-byte hole after
-icsk_pmtu_cookie.
-
-  $ pahole -C inet_connection_sock vmlinux
-  struct inet_connection_sock {
-  ...
-	__u32                      icsk_pmtu_cookie;     /*  1208     4 */
-	unsigned char              unhashed_state;       /*  1212     1 */
-
-	/* XXX 3 bytes hole, try to pack */
-
-Reported-by: Kyle Zeng <kylebot@openai.com>
-Closes: https://lore.kernel.org/netdev/20260731140512.566464-1-david.lee@trailofbits.com/
-Reported-by: Michal Luczaj <mhal@rbox.co>
-Closes: https://lore.kernel.org/netdev/20260803-sockmap-lookup-tcp-leak-v2-0-306e025bfe66@rbox.co/
-Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260824033331.1084971-1-imv4bel@gmail.com/
+Fixes: 8cc3aef0cb19 ("tcp: Do not allow buggy transitions between ehash and lhash2.")
+Reported-by: Daniel Zahka <daniel.zahka@gmail.com>
+Closes: https://lore.kernel.org/netdev/DLHLRA8GVI5B.2Q1IRQG5BVJNZ@gmail.com/
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260904033543.2635540-2-kuniyu@google.com
+Reviewed-by: Daniel Zahka <daniel.zahka@gmail.com>
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20260917191554.1600494-1-kuniyu@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Hyunwoo Kim: Check __inet_hash() for IPv4 and IPv6 on 6.6.y;
-  record the state after each locked unhashed check. ]
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+[ sashal: Kept the existing ehead declaration that this older inet_twsk_hashdance() still has, and applied the unhashed_state assignment and icsk/inet reordering around it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/inet_connection_sock.h |  1 +
- net/ipv4/inet_connection_sock.c    |  1 +
- net/ipv4/inet_hashtables.c         | 11 +++++++++++
- 3 files changed, 13 insertions(+)
+ net/ipv4/inet_timewait_sock.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/include/net/inet_connection_sock.h b/include/net/inet_connection_sock.h
-index 0a33e7cdcc8ba..96e29df15fe0c 100644
---- a/include/net/inet_connection_sock.h
-+++ b/include/net/inet_connection_sock.h
-@@ -102,6 +102,7 @@ struct inet_connection_sock {
- 	__u32                     icsk_rto_min;
- 	__u32                     icsk_delack_max;
- 	__u32			  icsk_pmtu_cookie;
-+	unsigned char		  unhashed_state;
- 	const struct tcp_congestion_ops *icsk_ca_ops;
- 	const struct inet_connection_sock_af_ops *icsk_af_ops;
- 	const struct tcp_ulp_ops  *icsk_ulp_ops;
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index eb4dddccf17e2..3959237da96b0 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1198,6 +1198,7 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
- 	if (newsk) {
- 		struct inet_connection_sock *newicsk = inet_csk(newsk);
- 
-+		newicsk->unhashed_state = 0;
- 		inet_sk_set_state(newsk, TCP_SYN_RECV);
- 		newicsk->icsk_bind_hash = NULL;
- 		newicsk->icsk_bind2_hash = NULL;
-diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-index f3430f96db0c3..1ca4a6cb27d61 100644
---- a/net/ipv4/inet_hashtables.c
-+++ b/net/ipv4/inet_hashtables.c
-@@ -748,6 +748,11 @@ int __inet_hash(struct sock *sk, struct sock *osk)
- 		return 0;
- 	}
- 	WARN_ON(!sk_unhashed(sk));
+diff --git a/net/ipv4/inet_timewait_sock.c b/net/ipv4/inet_timewait_sock.c
+index fff53144250c5..79d04f14e0edf 100644
+--- a/net/ipv4/inet_timewait_sock.c
++++ b/net/ipv4/inet_timewait_sock.c
+@@ -114,11 +114,13 @@ static void inet_twsk_add_bind2_node(struct inet_timewait_sock *tw,
+ void inet_twsk_hashdance(struct inet_timewait_sock *tw, struct sock *sk,
+ 			   struct inet_hashinfo *hashinfo)
+ {
+-	const struct inet_sock *inet = inet_sk(sk);
+-	const struct inet_connection_sock *icsk = inet_csk(sk);
+ 	struct inet_ehash_bucket *ehead = inet_ehash_bucket(hashinfo, sk->sk_hash);
+ 	spinlock_t *lock = inet_ehash_lockp(hashinfo, sk->sk_hash);
++	struct inet_connection_sock *icsk = inet_csk(sk);
+ 	struct inet_bind_hashbucket *bhead, *bhead2;
++	const struct inet_sock *inet = inet_sk(sk);
 +
-+	if (unlikely(inet_csk(sk)->unhashed_state &&
-+		     inet_csk(sk)->unhashed_state != TCP_LISTEN))
-+		return -EINVAL;
-+
- 	ilb2 = inet_lhash2_bucket_sk(hashinfo, sk);
++	icsk->unhashed_state = sk->sk_state;
  
- 	spin_lock(&ilb2->lock);
-@@ -801,6 +806,8 @@ void inet_unhash(struct sock *sk)
- 			return;
- 		}
- 
-+		inet_csk(sk)->unhashed_state = sk->sk_state;
-+
- 		if (rcu_access_pointer(sk->sk_reuseport_cb))
- 			reuseport_stop_listen_sock(sk);
- 
-@@ -815,6 +822,7 @@ void inet_unhash(struct sock *sk)
- 			spin_unlock_bh(lock);
- 			return;
- 		}
-+		inet_csk(sk)->unhashed_state = sk->sk_state;
- 		__sk_nulls_del_node_init_rcu(sk);
- 		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, -1);
- 		spin_unlock_bh(lock);
-@@ -1021,6 +1029,9 @@ int __inet_hash_connect(struct inet_timewait_death_row *death_row,
- 	int l3mdev;
- 	u32 index;
- 
-+	if (unlikely(inet_csk(sk)->unhashed_state == TCP_LISTEN))
-+		return -EINVAL;
-+
- 	if (port) {
- 		local_bh_disable();
- 		ret = check_established(death_row, sk, port, NULL);
+ 	/* Step 1: Put TW into bind hash. Original socket stays there too.
+ 	   Note, that any socket with inet->num != 0 MUST be bound in
 -- 
 2.53.0
 
