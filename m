@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389548;
-	b=MFbXWocqmkddYH1tDRhxHP+rJY8VyhOv/E+BXVK/Di1Vi9zCooNwnZ901h8vBi5vYxvt
-	 VOSMK/RzGDZ/ED0D+PlwfgcgH8+X5yol9yIWDCwMY+5uIHIKiX/JphnHBm3ClGVKbF1IU
-	 KR5WWC965AjLK7Ya3QwBQ2uyieC6DIdV8WicDIJee24j1EML0LLUYGQWxs3yqI20JGUgz
-	 IFLVtfgIuIiA5lhzFcynjdADFNJoZ3mmAytKWGk3J/xpTLt0iNlZcISYgZ3gAxQQyNDL9
-	 3rs8qkQzJkPyOar5fIsMpNIIMdl2DFqvzoDsgh8UN8WDjiAedF7oHQ6PXn0hskprNhg==
+	t=1796389551;
+	b=fWtDqr/LhT7ZKIfV+dZFKXu86qOWnINQ5x/lLKRP2e1UcHKyzgBcB5BK8F9D8vnyJEIT
+	 8yj12ZvzhTwcClJF7uZ7mn7b5QRXeXBrc0X2YlxmCTx4pABwgmbEnMMyr5TXBgCIQcgbt
+	 EzNB7nhi5nWQb1ksO0HqYhts9D1SxxPCkti51lO7nweWogfH7xeLqUjAWjPc1i+e3AJQ3
+	 rBpiPxGlW525aL6gE2PNTbEaihSgZYwCsa9QT8mvZpn85VZDqxyaidO086VhvS/VNOUhc
+	 y48ZddCbOTSzaAnAscpw8tJ76QNgeEI4Hc/qWJvO7h/B/DvF2awL1ZKBsBHbYyQlnFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389551;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u7s0a+Uuf9FXTemA0D5rLGPFSzsvSxWn0e8/m+O4q6Q=;
-	b=HTsZhHaF0PUWyqV1nhIwHBzENgfFLmlXBepkn2nTN1uEG+lAjI922qQbYHWm/aXz3fic
-	 psc0j541m87UADRpwYULYbz0ZPoQhZn54ogPneMgfijAPqsEWI/X12CL6d/ZLg3tD7VLS
-	 nAsmFTpAmE02iUPAEPKTiV+omG5P3r/R08WjJSsijhgn22DAjjJIuOgF+x2A2MzTkdBht
-	 txjo3t01HtDAiQ7c1zK51jtHwSE9OOmCbuLLypehniepWmGUPlLssH1jKd8eaVlKo1tZu
-	 ynXMSgsM1vTFZTWZEVAoOMAarXJedxF29hgtBL+y5kjK8QRWKV1DBpKeH4eFQyDwGNg==
+	bh=zeLorsFxpdFjAPWsSc6vvNrdkB8oD2dS6a4a0IhQCCg=;
+	b=G9JtOZF+x7fYyJTM6FsroweeyqQ6jdnF7GUZle+7u1RQqm9/nthridSF73yHOsTRkzP6
+	 i4eoLWQmuafnwibzzsRTZWSJOrgPNbv6cdbSJ62KGDV88DMAY3//3/r15BC3DG5Vk6H50
+	 iLGutwYjTrcD5PaokQ90/H7hMsi81xmZEfKUIpMk3yGkUSbeBKA5REFgcMNI5Crn00sTJ
+	 nTzz2Gh1MuZHOk6b1EYi/lmvjhmCwbFk3mDWXI8eUEu1p3RXhUDGA2veBT0Oz+Wp6IDlW
+	 DkcmgdM6392kdxy0FFV9D/TgNtZ4lNbVD0mnvZDNarjkXdR0q+VAdMHoHzNNzhjW2tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vJTzxaxa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wQG4HPX9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC964606A322;
-	Fri,  4 Dec 2026 13:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E933606A322;
+	Fri,  4 Dec 2026 13:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vJTzxaxa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3A2A1F000C2;
-	Fri,  4 Dec 2026 13:05:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wQG4HPX9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AEA81F000C2;
+	Fri,  4 Dec 2026 13:05:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389548;
-	bh=u7s0a+Uuf9FXTemA0D5rLGPFSzsvSxWn0e8/m+O4q6Q=;
+	s=korg; t=1796389550;
+	bh=zeLorsFxpdFjAPWsSc6vvNrdkB8oD2dS6a4a0IhQCCg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vJTzxaxaBx48bB/3tfoau5Zrr18EENwRqIc1jhOz7kgM3y5MeQ2EOZQ/K4qwUR5q9
-	 sYpu7mPHR5Bmj4JNaGwTk0wm1W4QQ3vXgMPcpjt9g8vR+N1dkVnwRi9UfLNA8KTy1n
-	 DN1PX4DiQ2zlEJBBoNBLOh3zRtGZtm8x89Yuye/0=
+	b=wQG4HPX9xIQwK2y0Yd6XIpJidPLE4YbLYcXkKPsuUXmhzlN/9lSICIsDUdl1/cxEb
+	 h1mOZh3gooaQzgzyXQWRi4ek+xqddjH+glKljo6qnsR/En12KvpcZyJZBfPLAfE/x8
+	 wHrWcNciURIOGW81ZRPWB1JIIMp7QhIKRRdqZolk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	koraynilay <koray.fra@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.1 1018/1059] smb: client: fix times assignments in cifs_posix_to_fattr()
-Date: Fri,  4 Dec 2026 19:09:09 +0900
-Message-ID: <20261204100710.346391171@linuxfoundation.org>
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 6.1 1036/1059] ALSA: firewire-lib: Abort the FCP transaction on a bus reset
+Date: Fri,  4 Dec 2026 19:09:27 +0900
+Message-ID: <20261204100710.799638892@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,110 +69,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: koraynilay <koray.fra@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit 8b456f136a76a29fee8d36934740cb7f7fb5c837 upstream.
+commit 5e8802bf480da76634a8ac929c29af7b7acde615 upstream.
 
-Currently cifs_posix_to_fattr() wrongly sets SMB's CreationTime to
-fattr->cf_ctime.
+When fcp_bus_reset() marks a transaction as STATE_BUS_RESET,
+fcp_avc_transaction() sleeps and resends the command, but leaves the
+state as it is. The response to the resent command is then ignored, and
+the next wait returns at once, so the loop keeps resending the command
+without a retry limit until sending fails.
 
-Fix this by setting fattr->cf_createtime to SMB's CreationTime and
-fattr->cf_ctime to SMB's ChangeTime, matching the behaviour of
-__dir_info_to_fattr().
+The AV/C Digital Interface Command Set General Specification 4.2 says
+that a target which detects a bus reset discards any AV/C transaction
+in progress without returning a response. So instead of resending, end
+the transaction on a bus reset and return -EAGAIN, so that the caller
+can start the sequence again. ERROR_DELAY_MS and <linux/delay.h> have no
+users left after this, so drop them.
 
-This patch also fixes a few related issues reported by sashiko on
-another patch (see Sashiko Link tag).
+Found with a static analysis tool and checked by hand.
 
-Reproducers for these bugs, with /tmp as the local filesystem folder
-exported as [test] in ksmbd.conf and /mnt as the smb folder mounted with
-mount -t cifs:
-
-  mount -t cifs //127.0.0.1/test /mnt -o username=ciao,password=c,posix
-
-Issue 1: ctime clobbered by CreationTime during readdir
-
-  mkdir -p /mnt/dir
-  touch /mnt/dir/file
-  sleep 4
-  chmod 644 /mnt/dir/file
-  stat -c "ctime and btime before readdir: %Z %W" /mnt/dir/file
-  ls -lc /mnt/dir > /dev/null
-  stat -c "ctime and btime after readdir:  %Z %W" /mnt/dir/file
-  stat -c "ctime and btime on disk:        %Z %W" /tmp/dir/file
-
-output before the fix, notice how ctime is the same as btime after the
-readdir, while it's 4 seconds ahead (because of the sleep 4) before the
-readdir (on disk timestamps are not touched):
-
-  ctime and btime before readdir: 1794842068 1794842064
-  ctime and btime after readdir:  1794842064 1794842064
-
-  ctime and btime on disk:        1794842068 1794842064
-
-output after the fix:
-
-  ctime and btime before readdir: 1794842908 1794842904
-  ctime and btime after readdir:  1794842908 1794842904
-
-  ctime and btime on disk:        1794842908 1794842904
-
-Issue 2: btime and ptime wiped out by readdir
-
-[ no reproducer as it only happens after the linked patch series is
-  applied, since it needs cifs_i->createtime = fattr->cf_createtime in
-  cifs_fattr_to_inode() ]
-
-Issue 3: in-memory inode aliasing (flock bypass on hardlink via readdir)
-
-  mkdir -p /mnt/dir1 /mnt/dir2
-  echo "test" > /mnt/dir1/h1
-  ln /mnt/dir1/h1 /mnt/dir2/h2
-  exec 3< /mnt/dir1/h1
-  flock -x -n 3 # get exclusive lock
-  ls /mnt/dir2 > /dev/null
-  exec 4< /mnt/dir2/h2
-  flock -x -n 4
-  if [ $? -eq 0 ];then
-  	echo "acquired: duplicate in-memory inode"
-  else
-  	echo "blocked: same inode"
-  fi
-
-output before the fix:
-
-  acquired: duplicate in-memory inode
-
-output after the fix:
-
-  blocked: same inode
-
-Fixes: 3d519bd1269f ("cifs: plumb smb2 POSIX dir enumeration")
+Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Fixes: 31ef9134eb52 ("ALSA: add LaCie FireWire Speakers/Griffin FireWave Surround driver")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261115180343.576773-1-koray.fra%40gmail.com?part=10
-Link: https://lore.kernel.org/all/20261115180343.576773-11-koray.fra@gmail.com/
-Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.7
-Signed-off-by: koraynilay <koray.fra@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261122-firewire-busreset-v2-1-e104d785c8a1@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/readdir.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/firewire/fcp.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/fs/smb/client/readdir.c
-+++ b/fs/smb/client/readdir.c
-@@ -244,9 +244,10 @@ cifs_posix_to_fattr(struct cifs_fattr *f
- 	fattr->cf_bytes = le64_to_cpu(info->AllocationSize);
- 	fattr->cf_eof = le64_to_cpu(info->EndOfFile);
+--- a/sound/firewire/fcp.c
++++ b/sound/firewire/fcp.c
+@@ -14,7 +14,6 @@
+ #include <linux/sched.h>
+ #include <linux/spinlock.h>
+ #include <linux/wait.h>
+-#include <linux/delay.h>
+ #include "fcp.h"
+ #include "lib.h"
+ #include "amdtp-stream.h"
+@@ -22,7 +21,6 @@
+ #define CTS_AVC 0x00
  
-+	fattr->cf_createtime = le64_to_cpu(info->CreationTime);
- 	fattr->cf_atime = cifs_NTtimeToUnix(info->LastAccessTime);
- 	fattr->cf_mtime = cifs_NTtimeToUnix(info->LastWriteTime);
--	fattr->cf_ctime = cifs_NTtimeToUnix(info->CreationTime);
-+	fattr->cf_ctime = cifs_NTtimeToUnix(info->ChangeTime);
+ #define ERROR_RETRIES	3
+-#define ERROR_DELAY_MS	5
+ #define FCP_TIMEOUT_MS	125
  
- 	fattr->cf_nlink = le32_to_cpu(info->HardLinks);
- 	fattr->cf_cifsattrs = le32_to_cpu(info->DosAttributes);
+ int avc_general_set_sig_fmt(struct fw_unit *unit, unsigned int rate,
+@@ -272,7 +270,8 @@ deferred:
+ 			ret = t.response_size;
+ 			break;
+ 		} else if (t.state == STATE_BUS_RESET) {
+-			msleep(ERROR_DELAY_MS);
++			ret = -EAGAIN;
++			break;
+ 		} else if (++tries >= ERROR_RETRIES) {
+ 			dev_err(&t.unit->device, "FCP command timed out\n");
+ 			ret = -EIO;
 
 
