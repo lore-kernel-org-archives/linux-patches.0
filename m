@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388031;
-	b=tXHCtGMciGtWzKS5h2XkH2gaLQDBqJ7zv7AwaWu3R6dBXPU/e6TaizVQAvdkeZsR6Oe+
-	 fzO81lUaOckO32rveKGiwG39Zq/sZK+/3OlnUSIXgISfXYgcpnhnMCYPMK9FJturubNJV
-	 pQ8UKkAYS5wjDhdwirIXqIN0oRevK1Jqdp5lFm92Aqi/xh2iqt6XIjRg3b7HysReRvUZ7
-	 CKWXcRHRglWnEPeE9djQ26tG5yzfIjxce3aI/Ci28GitcMVNh1r0MWgzXn6KTvlh4B/1R
-	 MB7M3WmZ0F+tbhh6afiAJbKUrpCAr1g6q3eOWbt4TSseiHIz+dDUMs6H9o54HouBNJg==
+	t=1796388036;
+	b=t0mJTtggPo+Jrv5W+aRNaJRpQMzx7svPyCZK1oENYFJ0zX9wiGmsv5ARr7F4W42dmEbd
+	 FXH+6YFKWGnor/CKKGpR0cs1QxqvnYN65GeYqJvBdCMv1zsYdJNS2TNC36zRXeFxkPh64
+	 anru0Gsg6FAEUnWkVUuaRRLrfp97xzXrJdOPsbgCvJ4TOYn+ryBbj/CoIpLkafZQrZ0o6
+	 oXEf3utizqDDluW9BP+P7LL7oMtVYHkTpsGqOT67qLOS2xHcREWGLjq4m5cb5HxyXXktY
+	 WKTC/KB2Vb0Kyr6w4JjZC8Mtw5tso3crtiZiEOjBLlkRl+0zxW6dJyWXm+yxX2QcgXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388036;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OHtJJsbzWP6bljTiGWvX/caFEwk7B1Etg4PxMFWnv6g=;
-	b=xE2dMJUsucytZKDtXVzgKEnL78YB3toa27AGH2glUqO6yTJnqHo1pV+uZ1WMk4IsADLE
-	 4K7Sw+eu7j/tA3vmlSP0JQNcpZ6PlVvYnvGomShG0WdcS/5Fp+wtoG6GyyYe/Hp2wpJdA
-	 vKzxTXdqpsQ/TLMUMU0Ns0Iv8rYOaG3X2+1UMURTScs9qV6zkCpa81NdAJT4ShDdFpkon
-	 U2XYZglE+HKV6Q+1/UL6HPmKc0qzbRAumIn5jzzqBhO2jU//PDrqLzj2we2sEbz2gWcPH
-	 RMvk6JiSlS8h/++i9RDePH5A29Y5lInyZ/uduYa5WxxLO5Y/D2+3cxrF90aJyv2PaKw==
+	bh=DDGZpzgNOucyimmNG/DA1s20s2PCnhyUq1uA0Dfegds=;
+	b=L27fulDMnQEq7O10E+tDfhINLqryWeCKj3JkBA2CusIKRCTNa8vHAlLlg/gnMCZ6t/Fn
+	 Z2NnF80tvkZdMAw3BFGIaVCzZgO8sgM6zP7qvoU8uKFU6U720F8ggcfPyURUhFHOilAi4
+	 sggZAf4+pixYu8f3xhoMLrja+svxuCyw0/NZVSacbUG2lkKU9WbILB9/yHEOpirzIUDBb
+	 CrBwCkTBUs70IPH00LtRaq+aiausqz/3J17qDN19jeubnd+SkctsjJOQZaIMplc49Knjv
+	 ulMvXB4U4ZBibb3WSacu8BiZ2Ckm/46s9Nt1yUnV40bzf7AyITvjHenJO3mZtUIjCkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LbbnCSxS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGNWhrky;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE46E606A32D;
-	Fri,  4 Dec 2026 12:40:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC86606A322;
+	Fri,  4 Dec 2026 12:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LbbnCSxS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26871F000C2;
-	Fri,  4 Dec 2026 12:40:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGNWhrky
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C493F1F000C2;
+	Fri,  4 Dec 2026 12:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388031;
-	bh=OHtJJsbzWP6bljTiGWvX/caFEwk7B1Etg4PxMFWnv6g=;
+	s=korg; t=1796388036;
+	bh=DDGZpzgNOucyimmNG/DA1s20s2PCnhyUq1uA0Dfegds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LbbnCSxSdKjL7NLs9Oqc/WXiHlwbH3gmv2iM/7fl3RYAQawYh80fnX9L2wbV9BEMJ
-	 IcNfF7iOxX2Se98U46yYmz/HJxzBCvhFplU8mquJkq0aBLoIH4BMv9ENLTsklBSSmH
-	 klLySVG+CsNcGpI4I8SPembtcHRlCLoe5/8Vi7vs=
+	b=FGNWhrkyIcE4lKeIe9itcPZ3GTvxBW6NBGe7kgEgdtFT6FhfjYPu8bkIJFLeI48yd
+	 ExHwHh3MlZBqBixqYEk3ndI/mFtZ8Y4SSuossSLrPHsZF5QruuKKkHh/r62SPA99y/
+	 dBsMai83pjNPw9yCuXqdcqC3y0w2m0Oh0P337MdE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0459/1059] tcp: avoid double destroy in tcp_abort() of an unaccepted child
-Date: Fri,  4 Dec 2026 18:59:50 +0900
-Message-ID: <20261204100656.165050808@linuxfoundation.org>
+Subject: [PATCH 6.1 0460/1059] apparmor: fix check SCTP bind, and connect permission checks
+Date: Fri,  4 Dec 2026 18:59:51 +0900
+Message-ID: <20261204100656.190878987@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,87 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: John Johansen <john.johansen@canonical.com>
 
-[ Upstream commit dbd62ad55a4c898f5a4c9edb20c0c062afb799df ]
+[ Upstream commit 7a82f9a06459ff1c37b5e97b204430442cc076e3 ]
 
-tcp_abort() checks for TCP_CLOSE while only owning the socket lock,
-then grabs the BH lock before calling tcp_done_with_error().
+SCTP mediation of bind is not being checked correctly because bind
+permission needs to be checked in the sctp_bind_connect() hook.
 
-For a child still sitting in a listener accept queue (which can be
-reached via SOCK_DESTROY or bpf_sock_destroy()), inet_csk_listen_stop()
-can run in this window: it only holds the child BH lock, and calls
-inet_child_forget(), which disconnects, orphans and destroys the child.
+Require for bind permissions when CTP_SET_PEER_PRIMARY_ADDR, and
+SCTP_SOCKOPT_BINDX_ADD are asked for.
 
-tcp_abort() then calls tcp_done_with_error() -> tcp_done(), which sees
-SOCK_DEAD and calls inet_csk_destroy_sock() a second time, leading to
-a double sock_put() and a use-after-free.
+The peer initialized ASCONF cases (SCTP_PARAM_ADD_IP and
+SCTP_PARAM_SET_PRIMARY) are processed in softirq context and are not
+mediated atm. SCTP_PRIMATEY_ADDR, and SCTP_SET_PEER_PRIMARY_ADDR only
+select among address already in the association.
 
-Recheck TCP_CLOSE after acquiring the BH lock, unless we just closed
-a listener ourselves, in which case tcp_done_with_error() must still
-run to report the error.
-
-Note that the WARN_ON(sock_owned_by_user(child)) in
-inet_csk_listen_stop() can still trigger in this window.
-
-Fixes: bac76cf89816 ("tcp: fix forever orphan socket caused by tcp_abort")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-[edumazet: recheck TCP_CLOSE under the BH lock instead of moving the test, smaller diff]
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261028160847.2170959-1-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Kept the unconditional release_sock() and returned ret at the end of tcp_abort(), since the has_current_bpf_ctx() guard is not in this tree. ]
+Fixes: 56974a6fcfef ("apparmor: add base infastructure for socket mediation")
+Signed-off-by: John Johansen <john.johansen@canonical.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ security/apparmor/lsm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 0d0cf7848d83b..19359e35bb8d2 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -4744,6 +4744,8 @@ EXPORT_SYMBOL_GPL(tcp_done);
- int tcp_abort(struct sock *sk, int err)
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index 65d09c76a0670..325dd91e3f4df 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -920,6 +920,11 @@ static int apparmor_sctp_bind_connect(struct sock *sk, int optname,
+ 				      struct sockaddr *address, int addrlen)
  {
- 	int state = inet_sk_state_load(sk);
-+	bool listener = false;
-+	int ret = 0;
- 
- 	if (state == TCP_NEW_SYN_RECV) {
- 		struct request_sock *req = inet_reqsk(sk);
-@@ -4775,20 +4777,30 @@ int tcp_abort(struct sock *sk, int err)
- 	if (sk->sk_state == TCP_LISTEN) {
- 		tcp_set_state(sk, TCP_CLOSE);
- 		inet_csk_listen_stop(sk);
-+		listener = true;
- 	}
- 
- 	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
- 	local_bh_disable();
- 	bh_lock_sock(sk);
- 
-+	/* An unaccepted child might have been closed by
-+	 * inet_csk_listen_stop() while we were not holding its BH lock.
-+	 */
-+	if (!listener && sk->sk_state == TCP_CLOSE) {
-+		ret = -ENOENT;
-+		goto out;
-+	}
-+
- 	if (tcp_need_reset(sk->sk_state))
- 		tcp_send_active_reset(sk, GFP_ATOMIC);
- 	tcp_done_with_error(sk, err);
- 
-+out:
- 	bh_unlock_sock(sk);
- 	local_bh_enable();
- 	release_sock(sk);
--	return 0;
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(tcp_abort);
- 
+ 	switch (optname) {
++	/* Bind checks */
++	case SCTP_SET_PEER_PRIMARY_ADDR:
++	case SCTP_SOCKOPT_BINDX_ADD:
++		return aa_sk_perm(OP_BIND, AA_MAY_BIND, sk);
++	/* Connect checks */
+ 	case SCTP_SOCKOPT_CONNECTX:
+ 	case SCTP_SENDMSG_CONNECT:
+ 		return aa_sk_perm(OP_CONNECT, AA_MAY_CONNECT, sk);
 -- 
 2.53.0
 
