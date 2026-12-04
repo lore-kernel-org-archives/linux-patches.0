@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384308;
-	b=BzL6hYEuGzjYiJgkXlsqYWeg3dyldEAdoduxCfscF8oKBJmVPVWb8LxQK8eVg+IERZwm
-	 vF/kR3D7FeMmVsOB5QOgJZdN6wXCKEIPI4jJ+wYCcyf54QYYIOKyjH9HmqA6GZyGhQo1a
-	 kXKdYrXvitEI3bQWtA8kr94jZISEwY76cnOgVjTLlTUo/ajWh41bnm6FDCNss14gXZpii
-	 Jk9IiYT1a4663YA2QpE/EHmahCZmm7qby8gcDs9+BgPPzxHNerqGwf8B3+I28NhkF2SVU
-	 Ca80cZd/3bdM/upUdIWurFPYj2fimYaS1Co4MA1fXagG0s9iwl4MsDtBI09iQn+YB7w==
+	t=1796384310;
+	b=NLZV2OWgeEUFtOSUqGOTo37Hjn3wwfJYnMks1nYmH3nDIQL0ShGzblxAGK73uJIBppiw
+	 696Eo/n/pj9ZIS8NZPF2GvslqEzAiI036oNQqQh8H0e8UBt+cGcOU7oHvmQPn5prHItiN
+	 FPRnr49Y8UGoZ9LlzFF0YIs8qraP26IXGA5RjlR+5EmIUWuyl2KitT19sHdOQOKio4mWe
+	 6D6TBsnT3JMvteBDjdWp/BZ36D2lrhwEYeWVxLGtgckIC28GSJ/s5AcZP0zEWr+htGzsA
+	 ZMNFM9OJnHa6FKwC89Ty3ejtCSrSeCO6X5PdICRnm/5aWt8W7NGIbLsPKpliSvkT2mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lejauQSPbeozUxdkvQ0ozAK/YQ/x8XaG/SHgBQTmzyQ=;
-	b=o0wQ3ZasEVnrCrX4WKMezaU0Q9inVeniBn80pB548Ukd8Z0IDV0gzb73rwaCr/AfKTZX
-	 fv78rO9izoNjT8zHxQQVLg5r4rFMQLxZRFjaCl4V6eodeYdwMB3Jqsex5woRHud1fElrm
-	 iyeFM+ai/q7CQrJ0kdoE+PxcoVQYvlPZsqjV57Sn52hYijB9GvYqPr7Yw321wGfPbh9YP
-	 iNVpg8pTcS8ZsWHnLwbw1Ho9UBNEgpBqPAypxRfUIJjw6n5yt3RcPIscxo3Y9dtgNcVWP
-	 7V3OMx2JeM/7LKUgnoU0pdM3yGQOgNDqKhRVJEkzhtzqTw59kkK4LIT08p6FaC82CGg==
+	bh=CjtOViFA2de+37NcrH0dWWsDoW93IxPwKMY6qdqylBw=;
+	b=Bav7u5iVDnXBezIcM8F4mQrPj8h3Z3Wq97wSRMDkdaAkzXvnBN+1l8CaNr9kptqQY1qb
+	 Ye6BCRT6N73Y/UQ/WPHOvNn25DReicNA2nuZ+n5124z+kslPvbE2GQFgGfNMNJJhKOoIa
+	 GPwNyU1xMab9Sacn+UWc+ZYBulm3ccwNMGw31ZTRTnDAO3lGtPbv5tBAz1rS6HZNCRd8d
+	 5IiwPacHa/XK0soQw1cY7l3Svs+n90k/342F1PB9Wg/fpTA6pkBhRLIVaZ/nL+S3qjfjo
+	 HUxb7qxk4SOhGDff3Y2/IsADEfGFM4+jSWVk13BzgaUO3xP/Gr8U71qRGmUXZUihDQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iqGgpXUV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G4bVUpNO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9F0606A322;
-	Fri,  4 Dec 2026 11:38:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC50C606A32C;
+	Fri,  4 Dec 2026 11:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iqGgpXUV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA171F000CE;
-	Fri,  4 Dec 2026 11:38:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G4bVUpNO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 374601F000CE;
+	Fri,  4 Dec 2026 11:38:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384308;
-	bh=lejauQSPbeozUxdkvQ0ozAK/YQ/x8XaG/SHgBQTmzyQ=;
+	s=korg; t=1796384310;
+	bh=CjtOViFA2de+37NcrH0dWWsDoW93IxPwKMY6qdqylBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iqGgpXUVmnWz/Dnh7FFoyHfq/gnSIx8q8f7cGn9A8bwM83AQPvc1jtwN52EX86Hiv
-	 LXFVAMU8PWOIE5pM7TsvkqapSLgOUTlM7BxY1SfX8OKU67TXpyC1OqByk+caJGXhUy
-	 RUtwVu/wGDDpvPkhdb5hGw3RfcMJQOQpHUc4xljQ=
+	b=G4bVUpNOz+zuKvxRaLvx15cmRBYxw7gx/aEhRAOaA/TQ5trMQS61HwEyAXkz/Xp9w
+	 IaWzh9aXppNxLA7UV0QMlquZ5cXMwnEN4k/Iy2U79e5jkFY1p8L+koB9Ya3iDsmn/C
+	 oud7gQ0/eg1PB5rrVW+jOYkRmi6wnrGoWMZ01PFc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Jia Jia <physicalmtea@gmail.com>,
+	Mike Christie <michael.christie@oracle.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0069/1167] bpf: Limit the SRH length in bpf_lwt_seg6_adjust_srh()
-Date: Fri,  4 Dec 2026 18:51:36 +0900
-Message-ID: <20261204100703.876969937@linuxfoundation.org>
+Subject: [PATCH 6.6 0096/1167] vhost-scsi: preserve event ordering
+Date: Fri,  4 Dec 2026 18:52:03 +0900
+Message-ID: <20261204100704.599088654@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,46 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Jia Jia <physicalmtea@gmail.com>
 
-[ Upstream commit ac159f39b252971141c49b68a27de0b637debfad ]
+[ Upstream commit a9a428115b7d8aa45e12e41899f90f60551bfa82 ]
 
-bpf_lwt_seg6_adjust_srh() lets an End.BPF prog change the size of the TLVs
-in the SRH. The helper keeps the SRH length in srh_state->hdrlen, in bytes
-and without the first 8 bytes. Later seg6_bpf_has_valid_srh() writes it to
-srh->hdrlen, an 8-bit field in units of 8 bytes. But srh_state->hdrlen has
-no upper limit, and the cast to u8 can truncate it. After that,
-seg6_validate_srh() gets the SRH length from srh->hdrlen, and thus it can
-accept the SRH. Then srh->hdrlen is too small, and a parser reads TLVs as
-the subsequent header.
+vhost_scsi_send_evt() uses llist_add(), so pending events are LIFO.
+vhost_scsi_complete_events() walks the detached list directly.
+This can deliver a later hotplug or hotunplug event before an earlier
+one.
 
-Return -EFAULT when the new srh_state->hdrlen is larger than 2040, the
-largest length that srh->hdrlen can hold. To replace a TLV in the largest
-SRH, a prog can no longer add bytes first. It must remove bytes first.
+Reverse the detached list before processing it.
+This keeps delivery in enqueue order.
 
-Fixes: fe94cc290f53 ("bpf: Add IPv6 Segment Routing helpers")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-19-alexei.starovoitov@gmail.com
+Fixes: a6c9af87363c ("tcm_vhost: Add hotplug/hotunplug support")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+Reviewed-by: Mike Christie <michael.christie@oracle.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20260915094244.7900-2-physicalmtea@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/vhost/scsi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 50078e5549d79..4b6b45da40400 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -6710,6 +6710,9 @@ BPF_CALL_3(bpf_lwt_seg6_adjust_srh, struct sk_buff *, skb, u32, offset,
- 		return -EFAULT;
- 	if (unlikely(len < 0 && (void *)((char *)ptr - len) > srh_end))
- 		return -EFAULT;
-+	/* The length field of the SRH has 8 bits, in units of 8 bytes. */
-+	if (unlikely(len > (U8_MAX << 3) - srh_state->hdrlen))
-+		return -EFAULT;
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 29ebb83b52ca8..48c1a2518466e 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -504,7 +504,7 @@ static void vhost_scsi_complete_events(struct vhost_scsi *vs, bool drop)
+ 	struct llist_node *llnode;
  
- 	if (len > 0) {
- 		ret = skb_cow_head(skb, len);
+ 	mutex_lock(&vq->mutex);
+-	llnode = llist_del_all(&vs->vs_event_list);
++	llnode = llist_reverse_order(llist_del_all(&vs->vs_event_list));
+ 	llist_for_each_entry_safe(evt, t, llnode, list) {
+ 		if (!drop)
+ 			vhost_scsi_do_evt_work(vs, evt);
 -- 
 2.53.0
 
