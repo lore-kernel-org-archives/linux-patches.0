@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382109;
-	b=1T4mwB+QIr/fE5v8Uz599pO6fUJLN+MbGB19zrjIB/yZH1DVyXHBKpnCdsQMMMUX9EJl
-	 SqD6hWgPUeBa+FY53e8Y1sXC9szNdbcIgprc3vedh2eL/ZUZ1n1eBcNK/3AFKA1Rouw/p
-	 l9Jdsf1WuYyhnJzsvKjRPUCmn2mlFvvHkOHLMurmnIdIeoQs7kKxZM5waTf/KgwczAInY
-	 cQAE0qvVZo6s7XUlb03wjT8HD8pfzcMiYXcPtlsdhJuRZvglNZ0uoEPweB1uqj5duYYK2
-	 9bmh9aUIOrWabISRkJ7QYbuRGHSiu8tfdeL+lA/m7Ptq6XRa1KY7JWjerKRfCVuV9nA==
+	t=1796382111;
+	b=Zdv98ZXtJ053uyAZuYZHfUpIWa2gnK78DYbFO4JPq4rZgQogNLTT1oX6ex0GfQ6Ry0QQ
+	 eWsApz2xgDSLGFPM/gDbyF6WzIyTbYl0kI8Uic4EzTZII3FRphe30qndYRlGIuOOZQaBT
+	 irNOQQWbsgknWZfE0i2tjPeDXRa2myrJggXKoCKmwb+aR1Zs19ojK4Qgq5OA02ok1WkYP
+	 138NL9TTt5T+R5q2G2ro62S6s+J/JAvYU0RWElrsS/HFhtXdX1kbZGxn2IQWprVw49TgL
+	 uUMY6Ka0LmBG5C4lUXJ9ORIy8mL77/OZKRBRzl3tUCiX4rUvUqadsGIaQTiELxD3MLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zUhL3KhIB2J8ZH1T828cI0DG/8opHIXry8Wnz8kGwjI=;
-	b=z58AGiDKIwKUwZretckU25X896A8w6A4ugAugHTJb2nWYEfRfHX6c+7cHXnKB0Fo8wpj
-	 a+wi9kb+9mlxJ2Fxzp4uv7s2tAMCJ0VWS4XYUkBYkniYK5nxNQj/g5UGYnXU5B6C9ghat
-	 ycR2jQmlf/bol0nfT6Zv1CwVUdCY2MiNmDo77kkL3ELh6XLPIghaKV6lnWXVEOP7mfCrS
-	 8bNQNS4xWbxEl7MATiE3Qj9EhzlvmZFZkjoBQar7/Sf2pDWyuIr1n3MXErpPm4oeIin0q
-	 DiHVhjuiyuab0LyF4LdzgoqMMdRde5Nv2yxwP+AjTL/fqOLyLF7hmkRLkUOqccFMZ4w==
+	bh=C3RcM7uwnwmsLhhk2768w7gCmoC8tFotuAOBKnKyQiw=;
+	b=pk/MXUiRDr8hxAUm6WK8B9c1CakmTFeaS7QsEhOjS5AwKp4sixFwNgRuJJpMIGPASL9K
+	 womohXaj6YQsZEKvz8IDn1BJr+0aHl8nBom9U0zSrDhr8AxtuSP4wi5kkuAm652P6cRe6
+	 N1vTzF2c5Xal2hqdZhy9NfGluwTrzz8l7OHm/3ieGYSBXL2aQeA7jvBYs4a04WhHoxbGV
+	 LW2i2qdzbbZ/azqtW6FXafTYCYz7YboQ1mOij6IBypoARc1MKf6yVwTF/sZyy3QjFQHYe
+	 A42WXKGZRgPzC5zPVW28X8eWDjngjb76Cczg2+RrAb6ldv7WCb8La4UtYgoFEiFtBDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n1jxI8OJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WYT5ZITO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB6D606A32C;
-	Fri,  4 Dec 2026 11:01:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C501606A32C;
+	Fri,  4 Dec 2026 11:01:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n1jxI8OJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639E91F000C2;
-	Fri,  4 Dec 2026 11:01:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WYT5ZITO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76061F000C2;
+	Fri,  4 Dec 2026 11:01:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382108;
-	bh=zUhL3KhIB2J8ZH1T828cI0DG/8opHIXry8Wnz8kGwjI=;
+	s=korg; t=1796382111;
+	bh=C3RcM7uwnwmsLhhk2768w7gCmoC8tFotuAOBKnKyQiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n1jxI8OJ1r25GtjE22rRhT5edSygHxCHxm4lezWx+2iWfcz0O0yxo2d9zjXBw30Zb
-	 CcPvqe60y1LYjQX1X+/hcb+rR8abUvdhBiTMtlFBH9mixHpsz6RyRmTCoFF53u/iZY
-	 KQMP/FdRDCgUXVvXpXt4c9hrG+e5O2NUldkQ3YP4=
+	b=WYT5ZITOTBIkQHC+O5IDwWF1wUNCrxyq2fY2k42n3GSgaxpEjH3uQuGHvbd141bEX
+	 KBuUKfC7cZG44KGku9NlXTye/15pJ0yyQP5iplWFBNwWXnG8ffxF28eB6MAOiESOa9
+	 8+j5vgzj+m5YXvBQs+LXWGzDTUTv2Cj2FiEusGxQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Marco Giunta <marco_giunta@outlook.it>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 311/703] bpf: Limit reads of variables of the kernel
-Date: Fri,  4 Dec 2026 19:03:30 +0900
-Message-ID: <20261204100636.055857556@linuxfoundation.org>
+Subject: [PATCH 6.18 276/703] ASoC: aw88166: fix backup restoring the RE value instead of saving it
+Date: Fri,  4 Dec 2026 19:02:55 +0900
+Message-ID: <20261204100635.119323699@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,84 +68,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Marco Giunta <marco_giunta@outlook.it>
 
-[ Upstream commit 419c69483a62c9b91654e9fa32e3782efea5dc7c ]
+[ Upstream commit b0d43948d45bef795e4769b88179ba598382bc4f ]
 
-ld_imm64 of a variable that is not a struct gives readable memory, so do
-bpf_per_cpu_ptr() and bpf_this_cpu_ptr(). Many variables hold addresses,
-and CAP_BPF is enough to read them. The size comes from BTF, and that
-can be BTF of the program. Loads from such memory are not probed.
+aw_dev_backup_sec_record() saves the VCALB and RE values so that
+aw_dev_backup_sec_recovery() can restore them later. However, it passes
+AW88166_RECOVERY_SEC_DATA for RE, so instead of reading ACR1/ACR2 it
+writes the stored value back to them.
 
-Ask for CAP_PERFMON, as for the access to a struct. Addresses of
-functions and of per-cpu variables can be loaded as before. Take BTF of
-the kernel and of modules only, libbpf passes no other.
+Pass AW88166_RECORD_SEC_DATA instead, as the vendor aw883xx driver does.
 
-Fixes: eaa6bcb71ef6 ("bpf: Introduce bpf_per_cpu_ptr()")
-Fixes: 541c3bad8dc5 ("bpf: Support BPF ksym variables in kernel modules")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-29-alexei.starovoitov@gmail.com
+Fixes: 94e412c28e61 ("ASoC: codecs: Add aw88166 amplifier driver")
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/SN6PR19MB230389321D29F0C88582B4F6FC452@SN6PR19MB2303.namprd19.prod.outlook.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c  |  8 ++++----
- kernel/bpf/verifier.c | 11 +++++++++++
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ sound/soc/codecs/aw88166.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 9057efcf73d01..d1cd4f301f05b 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2007,10 +2007,6 @@ bpf_base_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- 		return &bpf_spin_unlock_proto;
- 	case BPF_FUNC_jiffies64:
- 		return &bpf_jiffies64_proto;
--	case BPF_FUNC_per_cpu_ptr:
--		return &bpf_per_cpu_ptr_proto;
--	case BPF_FUNC_this_cpu_ptr:
--		return &bpf_this_cpu_ptr_proto;
- 	case BPF_FUNC_timer_init:
- 		return &bpf_timer_init_proto;
- 	case BPF_FUNC_timer_set_callback:
-@@ -2118,6 +2114,10 @@ bpf_base_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- 		return &bpf_get_branch_snapshot_proto;
- 	case BPF_FUNC_find_vma:
- 		return &bpf_find_vma_proto;
-+	case BPF_FUNC_per_cpu_ptr:
-+		return &bpf_per_cpu_ptr_proto;
-+	case BPF_FUNC_this_cpu_ptr:
-+		return &bpf_this_cpu_ptr_proto;
- 	default:
- 		return NULL;
- 	}
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 4d76394cbac1a..c21799fbaf341 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -20986,6 +20986,12 @@ static int __check_pseudo_btf_id(struct bpf_verifier_env *env,
- 		}
- 	}
+diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
+index fd488fcd214fb..d0806d25d3a5a 100644
+--- a/sound/soc/codecs/aw88166.c
++++ b/sound/soc/codecs/aw88166.c
+@@ -403,7 +403,7 @@ static int aw_dev_init_re_update(struct aw88166 *aw88166, int flag)
+ static void aw_dev_backup_sec_record(struct aw88166 *aw88166)
+ {
+ 	aw_dev_init_vcalb_update(aw88166, AW88166_RECORD_SEC_DATA);
+-	aw_dev_init_re_update(aw88166, AW88166_RECOVERY_SEC_DATA);
++	aw_dev_init_re_update(aw88166, AW88166_RECORD_SEC_DATA);
+ }
  
-+	if (!percpu && !env->allow_ptr_leaks) {
-+		verbose(env, "access to '%s' is allowed only to CAP_PERFMON and CAP_SYS_ADMIN\n",
-+			sym_name);
-+		return -EPERM;
-+	}
-+
- 	type = t->type;
- 	t = btf_type_skip_modifiers(btf, type, NULL);
- 	if (percpu) {
-@@ -21031,6 +21037,11 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 			verbose(env, "invalid module BTF object FD specified.\n");
- 			return -EINVAL;
- 		}
-+		if (!btf_is_kernel(btf)) {
-+			verbose(env, "BTF fd for ksym is not a kernel BTF\n");
-+			btf_put(btf);
-+			return -EINVAL;
-+		}
- 	} else {
- 		if (!btf_vmlinux) {
- 			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
+ static void aw_dev_backup_sec_recovery(struct aw88166 *aw88166)
 -- 
 2.53.0
 
