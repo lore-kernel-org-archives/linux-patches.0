@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385371;
-	b=3dY9H2Ds71d+2F+2tL/Tj1YZXrWBkgosDEuj2p6d7KVXIbCYPwD3n2FHHqLde7ZU3+sv
-	 AREusBquO29xcqUum6IX8P+POQ3Rf47yrYZUTWiV+ufelNvxMewgUj743SqX9W3vchL3s
-	 Rhxh2hLEBumOvt1V7XDXmvMVjfmLUxNbYfZAWAA3Qkdqx6VX2r/8k7pxhiaECDi1XjH5J
-	 glnwGunGmi08PPVswKEkiYcGq+//OSGK283bEU3VztHtl3ZuG3+dHFOPQDbGuCw6btJ0M
-	 1E3QeBgFjZWCauYfEher8U0hSC3ZjTCFhR5KT0CQbpKUpo4+WQkIjSCWpzTOS7AJ4Fg==
+	t=1796385373;
+	b=s4dbTjf7Y0zIFZXMITI6HeWNMcXZQsitxi0IBF3fUxY0OGl7CZaaIPjMz/XDBycFRfdh
+	 E36cEDbL/03iFA0TgNyoHo2Ph6uDcHDFU263r3qh2LR8btEdYniggTdE9sELO7HBF+jRE
+	 Zr/LHqk288e44QmCiZZRbKO5Dl3sISHS1ALKcgBYLlN7RYKpvfyRwhugkqnWnO+sMAvW6
+	 U6ez4VbGtUJ6vrm1hqnJzpJuuynBIcUMnHCS2JxT1e3yVUDI0e2XjE5WtbYGjIEx4yebM
+	 wel8rebTRz8FAPsjM8t3hTVe9ijtOWbxwToo2sOat4sNDzlOxqMceoG7ZKrKcTRraFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385373;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TcMWalzAFWauUg+9dWRAUpwZP+xXWSZFupffThUNHTo=;
-	b=CP+Vb/CEIFmRYMVNn/AhRg36rnycihTPgX00jy7G7ICiBkyDCRoGvgpTClLdze/MTAsf
-	 bXV5vVffaEBPdeT547ab9hPd3rEpzCUPQZA3PB19tVVzat5iOVBl6g5avIXn6Yj0xPuak
-	 U7t6bK9fVBcT9qwp6fD2xtzl7WiFEjgyl0f++X7TWJXFT8HasDe7U3IxLaWl9F18MkYhL
-	 1WoObyLCDDlpTkXD/2fEpHSf0jme5lXm3Hp+VfDW6v8URU1JC3OIln7mGz+V/JVP1KcLD
-	 S35CfVvCE3xP1aoF+wZDw3f8StEOolKo5YNGgmeBEVGNkUPjsKndJ+tFcd7orV8iMxw==
+	bh=RLJjESaTBOkKPOZlHlpDDtETZWOL6QRnBclDhOSFQRg=;
+	b=UNvQZ8/OuhXp0EzfX/7n/HzaIGCqMNwW8Epd4jlt/8O6FX0zAGvGmqfoi+rkea10093w
+	 Xy2mguztiN7toPISkVoxJ0CWdgeT/usliG0eCEnAo+FQHCzJfgkSbvS2a0yKYlo4t7kxA
+	 wq4qY/DigV+wW25un+tlhUiE53BjUSrfpFy2sUwk77pMsHOBAS7dFQ685hhwOlG0A7iqh
+	 01vtwRIgT/oqTy7ZpVdy0eljTs+54QGQRFkQlA9hGq9wPq0Sa/iWb3ZDOq4qV2t/Z6bAI
+	 hw6rYL1pJ97pjAQSI2PKJxhS6cTOn428C76S71IeAfBs1pIlt5JObryNxP5QSjHnUwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SR/mJ+f7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xkrfrNIS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494CC606A322;
-	Fri,  4 Dec 2026 11:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E53A606A322;
+	Fri,  4 Dec 2026 11:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SR/mJ+f7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0CBA1F000CE;
-	Fri,  4 Dec 2026 11:56:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xkrfrNIS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F59E1F000C2;
+	Fri,  4 Dec 2026 11:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385371;
-	bh=TcMWalzAFWauUg+9dWRAUpwZP+xXWSZFupffThUNHTo=;
+	s=korg; t=1796385373;
+	bh=RLJjESaTBOkKPOZlHlpDDtETZWOL6QRnBclDhOSFQRg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SR/mJ+f7no4D1fRBaHDRPVALxfIwvL73VUZN8d/NrLRhiz67YpbwYiR3GikQNxqqi
-	 OVtr6/7OT8mQ94MHFLIdtZzCzq9ftptKa4vbfREmHu5QXLG4DZkcOicg1vhbnYXhjT
-	 /1J5zo9hvQVlpKcbItJ02mQ1A96gmUGGIejj/2Gs=
+	b=xkrfrNISxlFCtDeaf9fa6cwzBAg8DXmOGnrRS3mRCJKTiN4KgWIEguzy3sRhWXdDm
+	 L+LklqOxcGZgeO604lEETS0hawIhe5Y4RsyngdO7ahtAA3iVbzl65szFKsURMqNVBQ
+	 wIQaeF/kjPIOFW4xc4e9gVMrciGR9Jncpeo02P5w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	"Sashiko (nipa)" <sashiko-bot@kernel.org>,
 	shaos <shawnq1@163.com>,
 	Victor Nogueira <victor@mojatatu.com>,
 	Jamal Hadi Salim <jhs@mojatatu.com>,
 	Simon Horman <horms@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 0528/1167] net/sched: act_ife: encode configured zero metadata values
-Date: Fri,  4 Dec 2026 18:59:15 +0900
-Message-ID: <20261204100715.807263204@linuxfoundation.org>
+Subject: [PATCH 6.6 0529/1167] net/sched: act_ife: require a full Ethernet header on egress
+Date: Fri,  4 Dec 2026 18:59:16 +0900
+Message-ID: <20261204100715.832187101@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,88 +73,105 @@ Content-Transfer-Encoding: 8bit
 
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-commit 7d02c07c738bf5c4b9a7d7ef498fbf465c446853 upstream.
+commit 11dbce09083473249c3843ff31bf8d8fa01bdeef upstream.
 
-Reported by shaos <shawnq1@163.com> with a reproducer for the 32-bit
-case, which was reproduced and verified in our test environment.
+This is a followup of commit 5b483f7791b0 ("net/sched: act_ife: Only
+operate on Ethernet frames") as reported by Sashiko.
+
+The finding was raised by both Sashiko providers (nipa and gemini)
+while reviewing the parent patchset. shaos <shawnq1@163.com>
+independently reported the same undersized-egress path with a
+reproducer, which was reproduced and verified in our test environment.
 
 The issue:
-ife_check_meta_u32() and ife_check_meta_u16() both reserve eight bytes
-of metadata for a configured value even when that value is zero, but the
-matching encoder returns without calling ife_tlv_meta_encode(). The
-encoder therefore writes neither the TLV header nor its value, while the
-enclosing IFE length still includes the reserved bytes, exposing stale
-skb headroom contents to the peer.
+On egress tcf_ife_is_eth_skb() only checks the device type; it does not
+check that the skb carries a full Ethernet header. For an Ethernet or
+loopback device it returns true even when the skb has no Ethernet
+header. tcf_ife_encode() then calls ife_encode(), which copies ETH_HLEN
+bytes from skb->data. A short skb therefore reads past its linear data
+and the copied bytes, including stale kernel memory, are emitted in the
+outer Ethernet header.
 
-The 32-bit helper has been present since the IFE action was introduced
-(v4.6); the 16-bit helper was added with the 16-bit metadata helpers used
-by the skbtcindex callback (v4.9). Both defects predate the oldest
-supported stable kernel (5.10), so they are fixed together in this patch.
-Each hunk keeps its own Fixes: tag for provenance.
+The parent commit fixed the reported ingress mac_len case but left the
+egress path without a length check.
 
-The fix:
-Encode any configured value, including zero; skip the TLV only when
-there is neither a configured nor a runtime value. The runtime fallback
-is unchanged.
+A total-length test is not sufficient: a non-GSO TUN skb can have a
+large total length while only a single byte sits in the linear area, so
+ife_encode() still reads past the linear header. Require instead that
+the Ethernet header the encoder copies is present in the linear part of
+the skb.
 
-A raw TCA_IFE_METALST netlink request is needed to express the
-configured zero: the IFE_META_SKBMARK attribute carries four zero
-payload bytes for the u32 helper, and IFE_META_TCINDEX two zero payload
-bytes for the 16-bit helper (not an absent or zero-length attribute).
-Stock tc cannot build these requests; "use mark 0x0" emits no mark
-attribute and "allow mark" emits a zero-length one.
+The Fix:
+On egress require pskb_may_pull(skb, ETH_HLEN) before encoding, which
+ensures the Ethernet header is present in the linear data ife_encode()
+copies from; the ingress mac_len check is unchanged. A short egress skb
+is now dropped instead of being encoded.
 
 Conditions to recreate the bug:
-CONFIG_NET_ACT_IFE=y, CONFIG_NET_IFE_SKBMARK=y,
-CONFIG_NET_IFE_SKBTCINDEX=y, CONFIG_NET_CLS_MATCHALL=y,
-CONFIG_NET_SCH_INGRESS=y, CONFIG_USER_NS=y, CONFIG_NET_NS=y,
-CONFIG_VETH=y. In a fresh user and network namespace create a veth pair
-and attach clsact to the egress side. Install a matchall filter whose
-ife encode action carries a zero skb mark (or a zero tcindex) in
-TCA_IFE_METALST. Send a frame through the veth and inspect the IFE
-metadata in the received frame. The metadata region is eight bytes but
-holds neither a valid TLV header nor a value; it exposes prior headroom
-contents. Setting the value to a nonzero one does not trigger the leak.
-The namespace needs CAP_NET_ADMIN; no additional privilege is required.
-With the fix the zero TLVs are 0001000800000000 (u32) and
-0005000600000000 (u16).
+CONFIG_NET_ACT_IFE=y, CONFIG_NET_CLS_MATCHALL=y, CONFIG_NET_SCH_INGRESS=y,
+CONFIG_TUN=y, CONFIG_NET_ACT_MIRRED=y. In two user and network
+namespaces (a victim and an attacker), open a TUN device in IFF_TUN mode
+and attach clsact to it and to lo. Redirect ingress traffic from the TUN
+device to lo egress with mirred, and install an ife encode action on lo
+egress:
 
-Fixes: ef6980b6becb ("introduce IFE action")
-Fixes: 6a5d58b67e20 ("net sched ife action: add 16 bit helpers")
+  tc qdisc add dev <tun> clsact
+  tc qdisc add dev lo clsact
+  tc filter add dev <tun> ingress matchall action mirred egress \
+      redirect dev lo
+  tc filter add dev lo egress matchall action ife encode use mark 1 \
+      action ok
+
+Send a TUN packet shorter than ETH_HLEN (a one-byte payload is enough)
+and receive the emitted frame on the other side. Without the fix the
+outer Ethernet header contains bytes copied past the short packet; with
+the fix the short skb is dropped. The attacker needs CAP_NET_ADMIN in
+its user namespace; no init-net privilege is required.
+
+The same path is reachable when the total length is large but the
+Ethernet header is not linear: write a non-GSO virtio header with
+hdr_len=1 followed by an 8192-byte packet so that only one byte stays
+linear. Without the fix the copied header reads past the linear data;
+with the fix the header is pulled into the linear area before the copy.
+
+Fixes: 295a6e06d21e ("net/sched: act_ife: Change to use ife module")
+Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
 Reported-by: shaos <shawnq1@163.com>
-Link: https://lore.kernel.org/netdev/20261022144739.61342-1-shawnq1@163.com/
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260821164031.32824-1-victor%40mojatatu.com
+Link: https://sashiko.dev/#/patchset/20260821164031.32824-1-victor@mojatatu.com
+Link: https://lore.kernel.org/netdev/20261022144736.61227-1-shawnq1@163.com/
 Cc: stable@vger.kernel.org
 Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/SER-NSBD.v3.r0.20261103064310-1@mojatatu.com
+Link: https://patch.msgid.link/SER-NSBD.v3.r0.20261103064310-2@mojatatu.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sched/act_ife.c |    6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ net/sched/act_ife.c |    7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 --- a/net/sched/act_ife.c
 +++ b/net/sched/act_ife.c
-@@ -50,8 +50,7 @@ int ife_encode_meta_u16(u16 metaval, voi
- 		edata = *(u16 *)mi->metaval;
- 	else if (metaval)
- 		edata = metaval;
--
--	if (!edata) /* will not encode */
-+	else
- 		return 0;
+@@ -871,13 +871,16 @@ drop:
+  * is an Ethernet header because the skb could've been redirected with mirred
+  * from a non-Ethernet device.
+  */
+-static bool tcf_ife_is_eth_skb(const struct sk_buff *skb)
++static bool tcf_ife_is_eth_skb(struct sk_buff *skb)
+ {
+ 	if (skb->dev->type != ARPHRD_ETHER &&
+ 	    skb->dev->type != ARPHRD_LOOPBACK)
+ 		return false;
  
- 	edata = htons(edata);
-@@ -94,8 +93,7 @@ int ife_encode_meta_u32(u32 metaval, voi
- 		edata = *(u32 *)mi->metaval;
- 	else if (metaval)
- 		edata = metaval;
--
--	if (!edata) /* will not encode */
-+	else
- 		return 0;
+-	return !skb_at_tc_ingress(skb) || skb->mac_len == ETH_HLEN;
++	if (skb_at_tc_ingress(skb))
++		return skb->mac_len == ETH_HLEN;
++
++	return pskb_may_pull(skb, ETH_HLEN);
+ }
  
- 	edata = htonl(edata);
+ TC_INDIRECT_SCOPE int tcf_ife_act(struct sk_buff *skb,
 
 
