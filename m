@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382817;
-	b=h3myFHSncuspwQqSifhWJJZP0tCvYpZFwCd3wEkdyzTOoahkDBRwrdcqZm2232teKwVq
-	 U+hOIvF4IoxOC0ww0La2ZJMq3TBCdgRmOc8B6yoxQyLKJ++8DzHtWUFvbGYy1ccUO/pNt
-	 /rM1yXs60nQHPE+C9i4coS28ow8SEhxjlXv0v8H2mP4JVkswnW1r7T1zU/NSlxIVnz6Hr
-	 BTiFTXNYoxMI2yyn3kS0W3pZevOSFXJzYBCnXPh/aMLXku8iVJTZTeB4Pg0ScECf/mv1N
-	 v0514jQgmHIFaOGCfVDweUpFa2mR04LFBJK+r0bn6xR/4mOiKRkpGZHL1Mat8seNbWg==
+	t=1796382821;
+	b=QywOhk76QoX0YmbjDeiBnXFKwmm58nWUC4RhhPc5SRxUAh4c30GWgLU7u/Sep6q2/Sc3
+	 0MnA9fkGzWZJ57/ct8DMVpM8Acf2MGjfZdVcMFHxoH7QePOqDDzVseU9FiQ3qdsTNJwt5
+	 WHnsXKF26HKqCBkoBYmdevLns+C+RUseIlzVB6z35QL0RiiWOcvxOSKxL69ctQp0ntJPa
+	 Q7olCFiaZ3uOt4Ys9SWe+ebMKh4UlY5yKj2mDtx9Fmrsu4OTrzW7Xp1okFXiM6HsKaDIe
+	 3kXnxhKsaBbtdWHlJCGozfghOVOnNxJkGgbA1f6CR1h+n1HHTwZzZ7ni/MugfoXBD0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382821;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xPjpNrAGnQ6UJbMOuwxx/LAWadEkxY/YM0jDmq3M/MA=;
-	b=UixT31mt33uETg7fxV4+KTLKQW8GzdizuajF58m7PbnrveIOxqRVj6ulSi8OuLfGgkVw
-	 x9J025BSUdZYXMOmtKQJQLCy2p6WpuyyFikMkVw678E0SqFApOB90fPUiZ4vYyK9nH7tu
-	 bIFjmfhWFeO87ngZBUpxeGNqwD3yOH86/33biHmkNi7Ox750QCMMk0W5BPRcEjMZ92O7c
-	 Y90d86sNUUAMmyO220RCt4e9QnQQVlg0YTsXJsjb8v35T5m2xBPhYGsAre4Y7Sl4PiYhr
-	 mBnzk4ij7lmynSkWXs7whUQvSOyJma//6FMN38tiQ48sA/1PqYjec0aPtTIlhT9FwnA==
+	bh=pQYIvO8btvwnckLc9ULctFFPCnd66fNmuG3vNKTzTL4=;
+	b=rCOHPGPpHPDdznA4bFNiLxuHFO8YxMdv6qXQtypVWzPwlRNKJULWCK5UMXodqJTG5J+x
+	 dHUk3IFTEuWgkVVOYyjdM7MToYd+oQTZptZlM1W1zf3WCwpBFTm8dYsHObAHNhjAXm7cU
+	 d2bGXksctm0F5Ctbv2Ygo8CCxpzmOBZ8spRtIyMMvIDLJZxPadt8QOBsDfEX7FOsp5817
+	 JNOlqVcNLyWQf84iMC1eZlcREvU5eIUzM4GB4zHE7dCqO5aW0bdmWwFfDaOSib8k0Hd2o
+	 GRDtaPPgpqUDGfvBn0jaI2GhTfhXdbJGpzeusbwtjZ6A0Ipsr7OBVr6PxywPctkEx+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4aNe0fn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zhL2Oz//";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BE0606A33F;
-	Fri,  4 Dec 2026 11:13:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4130606A684;
+	Fri,  4 Dec 2026 11:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4aNe0fn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A601F0092C;
-	Fri,  4 Dec 2026 11:13:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zhL2Oz//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59F561F00935;
+	Fri,  4 Dec 2026 11:13:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382817;
-	bh=xPjpNrAGnQ6UJbMOuwxx/LAWadEkxY/YM0jDmq3M/MA=;
+	s=korg; t=1796382821;
+	bh=pQYIvO8btvwnckLc9ULctFFPCnd66fNmuG3vNKTzTL4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I4aNe0fn10p/+FdQMWsvskEfDL7Qbtw+2DySpKIKlzSJ9m82U7zMX1o8PILQpqBLO
-	 aSto1nfNZxXY8qUuvpMGHtCMl+/2KaEtH4Bxvrb/xB0kdKt7kxh7YLPQMat04Witre
-	 BG/fAQKjPhO8JGcRn6K1lHDwVhIo1pcYQcE2D7A4=
+	b=zhL2Oz//9u1/CP+Qg6JXUCYH/WuIXr/HZzvHNo4AbL8acYsMd+UcbrlUZ2iK5bXZC
+	 uAhzKixQeAA4fW2VZSBRkGKQI70ejjenGnrXx0cV80EjBY4e2Uaf6fokMsDKqFIwQ1
+	 FJkexjHchOlejcvSp8fp15jfCify22jRFx5VPiWk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.18 584/703] tracing/osnoise: Dont start a kthread in timerlat user-space mode
-Date: Fri,  4 Dec 2026 19:08:03 +0900
-Message-ID: <20261204100643.291333032@linuxfoundation.org>
+	Jason Zhang <jdz@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 611/703] ipv6: Flush exception route while replacing nexthop.
+Date: Fri,  4 Dec 2026 19:08:30 +0900
+Message-ID: <20261204100644.025609952@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,91 +70,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-commit 5f855410554564ca05903979e6dab96e754d8773 upstream.
+[ Upstream commit 9401b428b5d4dfe1fd5752973fd02b4e9cd05536 ]
 
-In timerlat user-space mode (NO_OSNOISE_WORKLOAD) the workload is a user
-task reading timerlat_fd, so there is no per-CPU kernel thread to run.
-start_kthread() only checks for that in the osnoise branch:
+The following creates a cyclic reference between IPv6 route
+and nexthop:
 
-	if (timerlat_enabled()) {
-		snprintf(comm, 24, "timerlat/%d", cpu);
-		main = timerlat_main;
-	} else {
-		/* if no workload, just return */
-		if (!test_bit(OSN_WORKLOAD, &osnoise_options)) {
-			...
-			return 0;
-		}
-		...
-	}
+  1. create a nexthop A
+  2. create a nexthop group w/ A
+  3. create an IPv6 route with the nexthop group
+  4. create an exception route w/ A
+  5. replace A with a new nexthop B in the nexthop group
+  6. remove the IPv6 route
+  7. replace B with A in the nexthop group
+  8. remove the nexthop group
 
-start_per_cpu_kthreads() guards against this mode itself, but
-osnoise_hotplug_workfn() calls start_kthread() directly. Bringing a CPU
-online in user-space mode therefore starts a timerlat/N thread and sets
-its bit in kthread_cpumask while OSN_WORKLOAD is clear.
+Then, removing a device tied to the route gets stuck and
+triggers the splat below. [0]
 
-stop_kthread() uses that bit to decide what the recorded task is:
+At 5., fib6_nh_release_dsts() is called, but it does not
+flush exception routes, so the nexthop A continues to grab
+the IPv6 route reference.
 
-	if (cpumask_test_and_clear_cpu(cpu, &kthread_cpumask) &&
-	    !WARN_ON(!test_bit(OSN_WORKLOAD, &osnoise_options))) {
-		kthread_stop(kthread);
-	} else if (!WARN_ON(test_bit(OSN_WORKLOAD, &osnoise_options))) {
-		kill_pid(kthread->thread_pid, SIGKILL, 1);
-		put_task_struct(kthread);
-	}
+  nh_A->rt6i_exception_bucket[] -> rt6_ex->rt6i->from
 
-The bit is set but OSN_WORKLOAD is not, so the first WARN_ON() fires and
-the && short-circuits into the user-task branch. A running kernel thread
-is SIGKILLed and its task_struct is put without ever being stopped, so it
-keeps executing until it is freed underneath itself.
+At 6., fib6_purge_rt() calls rt6_flush_exceptions(), but it
+only purges exceptions tied to nexthop B.  Also, the route is
+unlinked from the nexthop group by list_del_init(&rt->nh_list).
 
-Any write to osnoise/options reaches this: osnoise_options_write() stops
-the per-CPU threads before applying the new value, so stop_kthread()
-still sees OSN_WORKLOAD clear. Re-writing the value that is already set
-triggers it just as well as changing it.
+  -> f6i->nh -> nhg->nh_entries[]
 
-  echo NO_OSNOISE_WORKLOAD > osnoise/options
-  echo timerlat > current_tracer
-  echo 0 > /sys/devices/system/cpu/cpu1/online
-  echo 1 > /sys/devices/system/cpu/cpu1/online
-  echo NO_OSNOISE_WORKLOAD > osnoise/options
+At 8., __remove_nexthop_fib() cannot find the IPv6 route, and
+remove_nexthop_group() calls list_del_init(&nhge->nh_list) to
+unlink the group from the nexthop A's nhe->grp_list.
 
-The offline/online pair is required, otherwise no kthread is recorded and
-no bit is set. Running this on 7.3-rc7 with KASAN gives a WARNING in
-stop_kthread() followed by a slab-use-after-free in update_se(); leaving
-out the hotplug step produces neither.
+  nhg->nh_entries[] -> nh_A -> ... -> f6i
 
-Keep the check in start_kthread(), where the related hotplug bug was
-fixed in 0bb0a5c12ecf, instead of adding another copy to the callback.
+Here, the nexthop A is reachable from net->nexthop.devhash[],
+but remove_nexthop_from_groups() cannot find the nexthop group,
+leaking the whole chain.
 
-Cc: stable@vger.kernel.org
-Fixes: e88ed227f639 ("tracing/timerlat: Add user-space interface")
-Link: https://patch.msgid.link/20261014081034.12702-1-chaosheng.qu.linux@gmail.com
-Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Let's call fib6_nh_flush_exceptions() in fib6_nh_release_dsts().
+
+[0]:
+unregister_netdevice: waiting for gre6 to become free. Usage count = 4
+ref_tracker: netdev@000000009652f190 has 1/3 users at
+     dst_alloc+0x14b/0x490
+     ip6_rt_cache_alloc+0x27b/0x670
+     __ip6_rt_update_pmtu+0x572/0x850
+     ip6_tnl_xmit+0x8c5/0x1b70
+     __gre6_xmit+0x7af/0xaa0
+     ip6gre_tunnel_xmit+0x685/0xdc0
+     dev_hard_start_xmit+0x204/0x5a0
+     __dev_queue_xmit+0xe8a/0x2550
+     ip6_finish_output+0x232/0x570
+     ip6_output+0x226/0x3b0
+     ip6_send_skb+0x133/0x250
+     rawv6_push_pending_frames+0x503/0x6f0
+     rawv6_sendmsg+0xdf0/0x1310
+     sock_sendmsg_nosec+0xde/0x130
+     __sys_sendto+0x27f/0x320
+     __x64_sys_sendto+0xd9/0xf0
+
+Fixes: 7bf4796dd099 ("nexthops: add support for replace")
+Reported-by: Jason Zhang <jdz@google.com>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261101064418.2055158-2-kuniyu@google.com
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_osnoise.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/ipv6/route.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/kernel/trace/trace_osnoise.c
-+++ b/kernel/trace/trace_osnoise.c
-@@ -1993,6 +1993,14 @@ static int start_kthread(unsigned int cp
- 		return 0;
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 013b9a52df7d9..f5917775009af 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -3694,9 +3694,10 @@ void fib6_nh_release(struct fib6_nh *fib6_nh)
+ {
+ 	struct rt6_exception_bucket *bucket;
  
- 	if (timerlat_enabled()) {
-+		/*
-+		 * In timerlat user-space mode the workload is the user task
-+		 * reading timerlat_fd, so there is no kernel thread to start.
-+		 * One started here would set its kthread_cpumask bit, which
-+		 * stop_kthread() reads as "osnoise workload kthread".
-+		 */
-+		if (!test_bit(OSN_WORKLOAD, &osnoise_options))
-+			return 0;
- 		snprintf(comm, 24, "timerlat/%d", cpu);
- 		main = timerlat_main;
- 	} else {
++	fib6_nh_release_dsts(fib6_nh);
++
+ 	rcu_read_lock();
+ 
+-	fib6_nh_flush_exceptions(fib6_nh, NULL);
+ 	bucket = fib6_nh_get_excptn_bucket(fib6_nh, NULL);
+ 	if (bucket) {
+ 		rcu_assign_pointer(fib6_nh->rt6i_exception_bucket, NULL);
+@@ -3705,7 +3706,6 @@ void fib6_nh_release(struct fib6_nh *fib6_nh)
+ 
+ 	rcu_read_unlock();
+ 
+-	fib6_nh_release_dsts(fib6_nh);
+ 	free_percpu(fib6_nh->rt6i_pcpu);
+ 
+ 	fib_nh_common_release(&fib6_nh->nh_common);
+@@ -3715,6 +3715,8 @@ void fib6_nh_release_dsts(struct fib6_nh *fib6_nh)
+ {
+ 	int cpu;
+ 
++	fib6_nh_flush_exceptions(fib6_nh, NULL);
++
+ 	if (!fib6_nh->rt6i_pcpu)
+ 		return;
+ 
+-- 
+2.53.0
+
 
 
