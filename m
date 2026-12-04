@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379788;
-	b=b6mSnBi8pso2jzxwS8RscHLHovliAjHh8bWTjM9gygPBci3qq8PQXdStSsZSd4xvaO40
-	 5kXG7Ymzs1jokdXXOKpxyZybyYaVTXLNtjf5JiSvWLgD6jy84lrvS1DdOldOGUKCrykuS
-	 5rEZuoLDW91ykGAdUB3CyQJlq/LvJXDznrBEfjDOLe5dzH0z1EyHehf1M8RcR74T6VGMf
-	 E0k1BU52CFZTs5AR/NdtG/mFlR8U3EUKnjh4lFfDk2UaZpOORBx30t6ThHN5nbNx5x3Wm
-	 BibOX0p8HWL1V0+qJP+9RefDGPbzQM+w2UTLeMllbYlvFIlN9NfTTeEtz45LV9viePg==
+	t=1796379791;
+	b=TkQiBEUagtFDsTcxW6MnCgAOHacOIaSCwqyq1qV2+bZBc6JaVNY1SiY4HCrBJA23auJr
+	 cwZJ7m+pdRbPXyylEzNUqDBeplBe4qU8GDfGn69OluTjTR+jnyvVT5maTEKnY6yafYFQn
+	 gnCiIXhBGoLPGnUmie1OKs56Ed2qTyKw7TFGLCNCRrCzd5ZfMAxP6GroXFrnoV2ovb5+0
+	 57Cn0IsuLa+hdo9NOTXpFV3BemYYJmsM4IXNfxxC0PIek36ml9pKBk/aRCB8JpL/HpUvp
+	 ypaKg/PAWJMT+3pPEhVVGiADCjAON2CCxKz0HZRzmhLMQ7uJkS8to+BEAU97KUkXQlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ljqo4HvLoGT7b+SPklYCPGmPm7W1gMrGzSZVZDrV9u8=;
-	b=U6Th9Pt6PXiWtnozkBULjVK1HvG9Xms1ADRCiYPytmrkDy93B6q11s1xRa/e+HEtj9AH
-	 zJ75RRokdIVxLkhGxJlpLxaO6P2T93dvJ66cUtxlTxBcjI7Lu3WwtEbTPgpIgvKOMvEcr
-	 ETXBFevGZs+FT+HMR5/pKVsYzCS4/1vQTU7tKEwboWs7RX3HL0uxiuZNe8qHTFNfFb0md
-	 nsqGm7mrm4Gv1x5ZqV6F6UEbEQ7r2U81GynXo0Fu6rvdaB7DiSCGiG4t3YK4TSh2TSRmZ
-	 0/iAP9eBfMT2OHKAJjSnbBiVI3JGLL6TH2KDQ4ky2zcZ7pwoABA69Rcqy7eX929N+Tw==
+	bh=YQ+zHA6Plk2F2O2F/NGBrlwccUG8ryzyqqKgKv4AD8w=;
+	b=2/GDHOZhtY13eZk5EjeuVjxOFgrK6rFzapECsEtoz7keYDdi9RjvY/oUKK+XzS40kTxX
+	 WN0t2Xz/djFSWHqZcLfoYqyW563Uy4ZfUnZuCzjpS6gqBOl6lMrLTocoYERmO4U/By0SE
+	 BFxXIpLyscX06LCukV/TZQmMSN2J0bSv5re6vbu0LCH7KdjoRxaCduNRo09C/MUGEjWg1
+	 Oq7W1apSWZP0A+xJws7FtkpnLOPRWhxa41FXqez8oHI22ENa5BhQwAfyS+5JVwB5dg7eE
+	 pOzXWvv5UY+YLOS1/H6MkwSsNJYSWxDxONktcoJA0Cyd+yhj8SziMQPD4HWQ0O/UChA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ibhu5mPh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1zjdVCw0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAB1606A322;
-	Fri,  4 Dec 2026 10:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD05606A322;
+	Fri,  4 Dec 2026 10:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ibhu5mPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3131F000C2;
-	Fri,  4 Dec 2026 10:23:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1zjdVCw0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E2F61F000CE;
+	Fri,  4 Dec 2026 10:23:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379788;
-	bh=ljqo4HvLoGT7b+SPklYCPGmPm7W1gMrGzSZVZDrV9u8=;
+	s=korg; t=1796379790;
+	bh=YQ+zHA6Plk2F2O2F/NGBrlwccUG8ryzyqqKgKv4AD8w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ibhu5mPh+Kr5bAPrvDSq/8Bk8/jOY7Qw5IF7FYnChyQEUM0jCPvHwGr6uZPw+HjmS
-	 gBz0sXgJL/uvMb5aojGjMdOaas/bzRkh3QCju9YH2hxnxZfx8Y5MefMed/Y9iqBtus
-	 1La3H3pMQne37GDJBIOlRuQeRfunYPHyuGbqdMS8=
+	b=1zjdVCw0nz4Ry+cc9ybyC7fEz/J3zi8mzegvG39quEMsyf+ZB8ly1aUah8cugljnO
+	 zahbVyAqj8WeHRUza9cbb2CeL+VcgX3TIMx6LCO7UcYTy1ItxFVS3HUB7znya8llER
+	 cxE5NWyUv6lsOTU/rUranaKWw3149VpU2mD1Og6o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yingjie Wang <x-professor@outlook.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 060/555] tcp: free saved_syn after an RCU grace period
-Date: Fri,  4 Dec 2026 19:01:43 +0900
-Message-ID: <20261204100608.980044558@linuxfoundation.org>
+Subject: [PATCH 6.12 061/555] cgroup/cpuset: Correctly set isolated_cpus when switching partition state
+Date: Fri,  4 Dec 2026 19:01:44 +0900
+Message-ID: <20261204100609.071946026@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,164 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yingjie Wang <x-professor@outlook.com>
+From: Waiman Long <longman@redhat.com>
 
-[ Upstream commit 2b9fd1a0abf0c1c7200be7a33cfeeca1c68089b6 ]
+[ Upstream commit 56681bc448a80bb2473026b41c44c133766bc38d ]
 
-tcp_reqsk_record_syn() allocates saved_syn separately from its request
-socket. bpf_sock_ops_get_syn() can load that pointer while processing a
-retransmitted SYN under RCU.
+When update_prstate() is called to switch the partition state from
+root to isolated or vice versa, the whole effective_xcpus is passed to
+isolated_cpus_update(). However, if there are child partitions present,
+some of the effective_xcpus are dedicated to those child partitions
+and their partition states will remain the same or get invalidated in
+the case of child root partition with isolated parent in the latter
+update_cpumasks_hier() call. In the latter case, their exclusive CPUs
+will be returned to their parent.
 
-There are two ownership transfers which can let another CPU reclaim the
-allocation while such a reader is still using it.
+Therefore isolated_cpus may be set incorrectly with child partitions
+underneath. Fix that by excluding their exclusive CPUs in computing
+the correct cpumask of exclusive CPUs used by that partition alone.
 
-First, tcp_move_syn() transfers req->saved_syn to a newly created child
-socket. The child can be closed and tcp_saved_syn_free() can reclaim the
-allocation before a reader of the old request finishes.
+Add new test cases into test_cpuset_prs.sh to test for such cases.
 
-Second, inet_reqsk_clone() shallow-copies request_sock during request
-migration. After reqsk_migrate_reset() clears the old request pointer, the
-migrated clone owns it. However, a reader which already loaded the pointer
-from the old request can still be using it when the clone is released.
-
-I found this through LLM-assisted concurrency fuzzing.
-
-Mark the request-socket saved_syn pointer as RCU protected and use RCU
-accessors for its reads and updates. Keep the full-socket pointer plain
-because all of its accesses hold the socket lock. Embed an rcu_head in
-struct saved_syn and use kfree_rcu() in both teardown paths. This lets a
-request-side reader which loaded the object before an ownership transfer
-finish.
-
-This follows commit e3f33b0a1d89 ("ipv4: free inet_opt and ireq_opt
-after an RCU grace period"), which fixed the same ownership-transfer
-pattern for IPv4 options.
-
-The issue was confirmed with KASAN on v7.3-16007-g36aad21d50d1 using
-temporary kernel instrumentation to widen the reader and request-migration
-window. KASAN reported a slab-use-after-free read in
-bpf_sock_ops_get_syn(), with the allocation freed by __reqsk_free() from
-reqsk_timer_handler(). The same explicit migration test completed without
-a report with deferred reclamation. A patched kernel without the delay
-instrumentation also completed a successful migration and seven saved-SYN
-reads without a KASAN report.
-
-Fixes: 0813a841566f ("bpf: tcp: Allow bpf prog to write and parse TCP header option")
-Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yingjie Wang <x-professor@outlook.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/38fa9f2cc476502e9b1c1fef09ebba1df5dd5901.1793795528.git.x-professor@outlook.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 11e5f407b64a ("cgroup/cpuset: Keep track of CPUs in isolated partitions")
+Cc: stable@vger.kernel.org # v6.8+
+Signed-off-by: Waiman Long <longman@redhat.com>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Tested-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: Adapted to the older helper names and control flow, with no housekeeping error path; test rows use :S+ for nested partitions, and the comment says child CPUs stay dedicated. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/tcp.h             | 6 +++---
- include/net/request_sock.h      | 3 ++-
- net/core/filter.c               | 2 +-
- net/ipv4/inet_connection_sock.c | 6 +++---
- net/ipv4/tcp_input.c            | 2 +-
- 5 files changed, 10 insertions(+), 9 deletions(-)
+ kernel/cgroup/cpuset.c                        | 19 ++++++++++++++++++-
+ .../selftests/cgroup/test_cpuset_prs.sh       |  7 +++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index ea54a107f307c..7272cb37b5be9 100644
---- a/include/linux/tcp.h
-+++ b/include/linux/tcp.h
-@@ -579,13 +579,13 @@ static inline void fastopen_queue_tune(struct sock *sk, int backlog)
- static inline void tcp_move_syn(struct tcp_sock *tp,
- 				struct request_sock *req)
- {
--	tp->saved_syn = req->saved_syn;
--	req->saved_syn = NULL;
-+	tp->saved_syn = unrcu_pointer(req->saved_syn);
-+	RCU_INIT_POINTER(req->saved_syn, NULL);
- }
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 7e7ef1469a4d3..a8024feac0bd6 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -2950,7 +2950,24 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 		/*
+ 		 * A change in load balance state only, no change in cpumasks.
+ 		 */
++		struct cgroup_subsys_state *css;
++		struct cpuset *child;
++
++		/*
++		 * Need to scan child partitions, if present, and exclude
++		 * their effective_xcpus from cs, as those CPUs remain
++		 * dedicated to the child partitions.
++		 */
+ 		new_xcpus_state = true;
++		cpumask_copy(tmpmask.new_cpus, cs->effective_xcpus);
++		rcu_read_lock();
++		cpuset_for_each_child(child, css, cs) {
++			if (!is_partition_valid(child))
++				continue;
++			cpumask_andnot(tmpmask.new_cpus, tmpmask.new_cpus,
++				       child->effective_xcpus);
++		}
++		rcu_read_unlock();
+ 	} else {
+ 		/*
+ 		 * Switching back to member is always allowed even if it
+@@ -2983,7 +3000,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 	if (!is_partition_valid(cs))
+ 		reset_partition_data(cs);
+ 	else if (new_xcpus_state)
+-		partition_xcpus_newstate(old_prs, new_prs, cs->effective_xcpus);
++		partition_xcpus_newstate(old_prs, new_prs, tmpmask.new_cpus);
+ 	spin_unlock_irq(&callback_lock);
+ 	update_unbound_workqueue_cpumask(new_xcpus_state);
  
- static inline void tcp_saved_syn_free(struct tcp_sock *tp)
- {
--	kfree(tp->saved_syn);
-+	kfree_rcu(tp->saved_syn, rcu);
- 	tp->saved_syn = NULL;
- }
+diff --git a/tools/testing/selftests/cgroup/test_cpuset_prs.sh b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
+index f52678bb2efee..c49228c603d96 100755
+--- a/tools/testing/selftests/cgroup/test_cpuset_prs.sh
++++ b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
+@@ -406,6 +406,13 @@ TEST_MATRIX=(
+ 	# affect cpuset.cpus.exclusive.effective.
+ 	" C1-4:X3:S+ C1:X3  .      .       .     C      .      .     0 A2:1-4|XA2:3"
  
-diff --git a/include/net/request_sock.h b/include/net/request_sock.h
-index 49e69b681ad10..ccdbce49f8897 100644
---- a/include/net/request_sock.h
-+++ b/include/net/request_sock.h
-@@ -44,6 +44,7 @@ struct request_sock_ops {
- int inet_rtx_syn_ack(const struct sock *parent, struct request_sock *req);
- 
- struct saved_syn {
-+	struct rcu_head rcu;
- 	u32 mac_hdrlen;
- 	u32 network_hdrlen;
- 	u32 tcp_hdrlen;
-@@ -73,7 +74,7 @@ struct request_sock {
- 	struct timer_list		rsk_timer;
- 	const struct request_sock_ops	*rsk_ops;
- 	struct sock			*sk;
--	struct saved_syn		*saved_syn;
-+	struct saved_syn __rcu		*saved_syn;
- 	u32				secid;
- 	u32				peer_secid;
- 	u32				timeout;
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 3b8ea2ba5c312..22ea8540f3114 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -5868,7 +5868,7 @@ static int bpf_sock_ops_get_syn(struct bpf_sock_ops_kern *bpf_sock,
- 			 * not be available.  It has to resort to
- 			 * saved_syn (if it is saved).
- 			 */
--			saved_syn = inet_reqsk(sk)->saved_syn;
-+			saved_syn = rcu_dereference(inet_reqsk(sk)->saved_syn);
- 		else
- 			saved_syn = tcp_sk(sk)->saved_syn;
- 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 71105b155f1d9..616df49bbde0d 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -920,7 +920,7 @@ reqsk_alloc_noprof(const struct request_sock_ops *ops, struct sock *sk_listener,
- 	req_to_sk(req)->sk_prot = sk_listener->sk_prot;
- 	sk_node_init(&req_to_sk(req)->sk_node);
- 	sk_tx_queue_clear(req_to_sk(req));
--	req->saved_syn = NULL;
-+	RCU_INIT_POINTER(req->saved_syn, NULL);
- 	req->syncookie = 0;
- 	req->timeout = 0;
- 	req->num_timeout = 0;
-@@ -962,7 +962,7 @@ void __reqsk_free(struct request_sock *req)
- 	req->rsk_ops->destructor(req);
- 	if (req->rsk_listener)
- 		sock_put(req->rsk_listener);
--	kfree(req->saved_syn);
-+	kfree_rcu(unrcu_pointer(req->saved_syn), rcu);
- 	kmem_cache_free(req->rsk_ops->slab, req);
- }
- EXPORT_SYMBOL_GPL(__reqsk_free);
-@@ -1034,7 +1034,7 @@ static void reqsk_queue_migrated(struct request_sock_queue *queue,
- 
- static void reqsk_migrate_reset(struct request_sock *req)
- {
--	req->saved_syn = NULL;
-+	RCU_INIT_POINTER(req->saved_syn, NULL);
- #if IS_ENABLED(CONFIG_IPV6)
- 	inet_rsk(req)->ipv6_opt = NULL;
- 	inet_rsk(req)->pktopts = NULL;
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 7784ef49037ba..1674d10a0c6a7 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -7219,7 +7219,7 @@ static void tcp_reqsk_record_syn(const struct sock *sk,
- 			saved_syn->network_hdrlen = skb_network_header_len(skb);
- 			saved_syn->tcp_hdrlen = tcp_hdrlen(skb);
- 			memcpy(saved_syn->data, base, len);
--			req->saved_syn = saved_syn;
-+			RCU_INIT_POINTER(req->saved_syn, saved_syn);
- 		}
- 	}
- }
++	# Switch PRS state (root <=> isolated) will properly update cpuset.cpus.isolated
++	# even if child partitions are present.
++	" C1-6:P1:S+ C3-6:P1:S+ C5-6:P2 .  .    P2      .      .     0 A1:1-2|A2:3-4|A3:5-6 \
++								       A1:P1|A2:P2|A3:P2 3-6"
++	" C1-6:P1:S+ C3-6:P2:S+ C5-6:P2 .  .    P1      .      .     0 A1:1-2|A2:3-4|A3:5-6 \
++								       A1:P1|A2:P1|A3:P2 5-6"
++
+ 	#  old-A1 old-A2 old-A3 old-B1 new-A1 new-A2 new-A3 new-B1 fail ECPUs Pstate ISOLCPUS
+ 	#  ------ ------ ------ ------ ------ ------ ------ ------ ---- ----- ------ --------
+ 	# Failure cases:
 -- 
 2.53.0
 
