@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387567;
-	b=J0sAPeaXnqqiTVvW33ay3UcszGbPv+3jngR9ntrttld+tDPX8x8d+YobSYePV8GijkqT
-	 kC/JC8y1p+hNAmGU7j59dUKphL9I/dMMOOwAR8pEmTHGodsVaJtlE9Wazk/ckR9UuR6wK
-	 VYeKGtqbhVDSshVmIw7dje0rq6Jzd/9Z6Ja3vi3OaCsA9s0pwM2D+qema/kGFpTB5EvbZ
-	 qaaxGnHVSNef6AkUE3XGs+793A/9iGeKu6rqHakQFwwgY+2ahD3HqFVW8fmrXvF7Ea9gA
-	 g/3yQfwKnlaI8U2JEjIE161l/ypJ53sZgu3C9Zxq9R0ivBDSMxONDP7I7ibtG0y5GZA==
+	t=1796387569;
+	b=yDFJ5/3B0jL0rEXib09139tJfGMUTJwGZHl1rcDKmK8ZGbOq9o839dXbcNXm6hAtFKvl
+	 yyU0jt/OG1eyBjpYbWqgqqTekQ97ac5aQDAo02XNCKGjFlBFo09UvECJ6ihqNh9lDpMvW
+	 EAc9f1C/g9uf3G1bU8R8CV8Fr/m/IkA713J1IQo0aMoSy7tL+yTyarfTru1piraEJlxKA
+	 oxTQQULqogaisnuz5R4VhssWHBvhnhUMef//GMfA19JxSoirNx544q36+RHw3XeBwIlQD
+	 9kPTRflvDbrKwTqDHUlU46Il1qMedWMhZBFQC+fGZyrykVH3MdSX8mrJbgjOHYzTecQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387569;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MCoJCWU1yhVWg9ManEKRjm1kaZYxTMY635A0DQazAaU=;
-	b=PMBu6jQWust9ro0pIBc2Smyan6oR8J8l/C13jFADazFGXmIK4BFGbVfEEv6BdyrcO+Uh
-	 JX0TX2M077x5U/MUhgDV+wQ7THpCFn7QkpaI9dIEhOtT6onHCd5KiBa18uGJb9vzg83IT
-	 rN1bvCF0gs7ks1SwrA7YlLN61usna9QlB/h0Slyz2VmQSMC22XDjWgWyr3sE7+fZP5t0W
-	 stkW3AVjwUNEk3fdDV5uYWHLwZEDdzyvN54no5JkeVvyNO9Dy5qN86Aapuj3JCfDSSzkO
-	 XML3Noze28MKo0uHIZi32UagnVxSJK93TToWvImPgav6JU9VShh3p1LsJsiUpqm7khQ==
+	bh=jWx5n3EYHkvusUkbk5fkhBCi7I71SoJIOVCGIMgNlyY=;
+	b=N1vj8fkXcbfbmwvBMDrG9jecjYJHPr4n9gIBNtXyjqCeJD4h9lAbsXxrIKgmUTnpymef
+	 otd21osik0PZPij4E2i9vzsZsLCq5dwXFnlH0wi6PklUs487DgRvmveP/ZFyANANyO9VI
+	 FcIfJVSZncFLAJ6/perPdfK/e7gY0D8iA/cgY0bwCUVnp0iWlpNsWSAjGgaozYAUegGHl
+	 GVCcKTC3T9JQgBoUHkj49oUlTQVaSnDkAhSBX0Bx72VQEdoWCFCKkxr77q8W3tNaZz3m4
+	 Jg2SgIw266zNswmo+XxvEkF3VBKk3gGEaRwfy0ZZ9DjoW3LTYBXeQLaVDM/VwSj1t8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cshxxhzs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mx03OWYd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8201606A32C;
-	Fri,  4 Dec 2026 12:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A237606A334;
+	Fri,  4 Dec 2026 12:32:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cshxxhzs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63CD71F000CE;
-	Fri,  4 Dec 2026 12:32:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mx03OWYd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A74031F000C2;
+	Fri,  4 Dec 2026 12:32:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387566;
-	bh=MCoJCWU1yhVWg9ManEKRjm1kaZYxTMY635A0DQazAaU=;
+	s=korg; t=1796387569;
+	bh=jWx5n3EYHkvusUkbk5fkhBCi7I71SoJIOVCGIMgNlyY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cshxxhzscHTMDm+Ywu7KhsEO5E4jiV7WpuSABV7DNcT929zGFt/z3Mg1GWE/bN3X2
-	 DLULs7EnAHJQtNM5Q9/pKcSAAQieXyMQBJQJ6GqrbVhgD1xKZrXxMEV0ruRF49LcYp
-	 +rv0wbh5Oy0AhaJUczWUrvrVP74WmWz5lXQv9Ox0=
+	b=Mx03OWYd/2B82kZKWj9Jk+F4RQESjotj+2H6/h+6z5E1j9K2KEkzK0khHsMr8NR+B
+	 CwkD7p7WF4NEqCSJWDnlDZxujWf6DHk5WHKW22LSzPupuHvI0dGSj1TuemDrRhpZ1U
+	 Z0XhbM+JsD+q9px7sBLrmBZ3iA6LP1zHVgLQIo2Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Hao Sun <sunhao.th@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0298/1059] bpf: Look at frame 0 when telling async callback entries apart
-Date: Fri,  4 Dec 2026 18:57:09 +0900
-Message-ID: <20261204100651.995468086@linuxfoundation.org>
+Subject: [PATCH 6.1 0299/1059] bpf: Fix uninit read for non-fetch atomics on partially spilled slots
+Date: Fri,  4 Dec 2026 18:57:10 +0900
+Message-ID: <20261204100652.019692954@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,73 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Puranjay Mohan <puranjay@kernel.org>
+From: Hao Sun <sunhao.th@gmail.com>
 
-[ Upstream commit e55220162aae99622d9e80d4700e51c13a6f2a16 ]
+[ Upstream commit 5a84b4424db8ae07f0ac682ab031c37a91dce50b ]
 
-push_async_cb() sets in_async_callback_fn and async_entry_cnt on the
-callback's own frame, which is frame 0 of the fresh state it starts, and
-setup_func_entry() copies neither, so a subprog called by the callback
-carries neither. Two places read them from the innermost frame instead.
+check_stack_read_fixed_off() skips partial spill checks for non-fetch
+atomics; the following prog can be loaded:
 
-is_state_visited() skips the infinite loop check when two states differ
-in async_entry_cnt, because seeing the same state on a second entry into
-an async callback is not a loop. A callback which re-arms itself and
-calls a subprog therefore compares the two entries at a loop inside that
-subprog, where the innermost frame is the subprog's and has no flag set,
-and the state is rejected:
+0: (b7) r1 = 1                        ; R1=1
+1: (63) *(u32 *)(r10 -8) = r1         ; R1=1 R10=fp0 fp-8=????1
+2: (db) lock *(u64 *)(r10 -8) += r1   ; R1=1 R10=fp0 fp-8=mmmmmmmm
+3: (79) r0 = *(u64 *)(r10 -8)         ; R0=scalar() R10=fp0 fp-8=mmmmmmmm
+4: (77) r0 >>= 32                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+5: (95) exit
 
-  infinite loop detected at insn 60
+When test run:
+	retval=4294967295
 
-push_callback_call() numbers a new entry as the caller's count plus one.
-When the callback re-arms itself from a subprog, the caller is that
-subprog's frame with a count of 0, so every entry is numbered 1, the
-check above never sees a difference, and a loop anywhere in such a
-callback is rejected the same way.
+Note fp-8 is ????1 at #1, yet it becomes fp-8=mmmmmmmm after the
+non-fetching atomic add at #2; hence the high 32 bits are leaked.
 
-Read the flag and the count from frame 0 in both places. A loop within a
-single entry still has a matching count and is still caught, and frame 0
-of a non-async state does not have the flag set, so nothing else changes.
+Fix by applying the partial load check; after the patch, the
+prog is rejected:
 
-The two other readers are already correct: check_return_code() reads
-frame[0], and the one in do_check() is reached only after an early return
-for curframe != 0.
+Verification failed: Memory Safety: Uninitialized stack read
 
-Fixes: bfc6bb74e4f1 ("bpf: Implement verifier support for validation of async callbacks.")
-Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260924162609.1746610-2-puranjay@kernel.org
+Reason:
+  This rejected read uses 8 bytes at stack offset -8, but byte 4 in that range is uninitialized on
+  this path. Programs loaded with CAP_PERFMON can be allowed to read uninitialized stack bytes, but
+  this program is being rejected without that allowance.
+
+At:
+  ...
+      0 | (b7) r1 = 1
+      1 | (63) *(u32 *)(r10 -8) = r1
+  >>> 2 | (db) lock *(u64 *)(r10 -8) += r1
+      3 | (79) r0 = *(u64 *)(r10 -8)
+      4 | (77) r0 >>= 32
+
+This affects CAP_BPF only.
+
+Fixes: 354e8f1970f8 ("bpf: Support <8-byte scalar spill and refill")
+Signed-off-by: Hao Sun <sunhao.th@gmail.com>
+Link: https://lore.kernel.org/bpf/20260924131342.934290-1-sunhao.th@gmail.com
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+[ sashal: Moved the early dst_regno < 0 return to the start of the aligned full-size fill branch and after the per-byte validity loop in the partial-fill branch, since this tree lacks upstream's narrow-fill structure. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/verifier.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ kernel/bpf/verifier.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index b79581a941cd9..dfc6475a9203e 100644
+index dfc6475a9203e..ba4ae75512294 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -6934,7 +6934,7 @@ static int __check_func_call(struct bpf_verifier_env *env, struct bpf_insn *insn
- 		if (!async_cb)
- 			return -EFAULT;
- 		callee = async_cb->frame[0];
--		callee->async_entry_cnt = caller->async_entry_cnt + 1;
-+		callee->async_entry_cnt = state->frame[0]->async_entry_cnt + 1;
+@@ -3541,10 +3541,11 @@ static int check_stack_read_fixed_off(struct bpf_verifier_env *env,
+ 			}
  
- 		/* Convert bpf_timer_set_callback() args into timer callback args */
- 		err = set_callee_state_cb(env, caller, callee, *insn_idx);
-@@ -12245,10 +12245,10 @@ static int is_state_visited(struct bpf_verifier_env *env, int insn_idx)
- 			goto next;
+ 			mark_reg_read(env, reg, reg->parent, REG_LIVE_READ64);
+-			if (dst_regno < 0)
+-				return 0;
  
- 		if (sl->state.branches) {
--			struct bpf_func_state *frame = sl->state.frame[sl->state.curframe];
-+			struct bpf_func_state *frame = sl->state.frame[0];
- 
- 			if (frame->in_async_callback_fn &&
--			    frame->async_entry_cnt != cur->frame[cur->curframe]->async_entry_cnt) {
-+			    frame->async_entry_cnt != cur->frame[0]->async_entry_cnt) {
- 				/* Different async_entry_cnt means that the verifier is
- 				 * processing another entry into async callback.
- 				 * Seeing the same state is not an indication of infinite
+ 			if (!(off % BPF_REG_SIZE) && size == spill_size) {
++				if (dst_regno < 0)
++					return 0;
++
+ 				/* The earlier check_reg_arg() has decided the
+ 				 * subreg_def for this insn.  Save it first.
+ 				 */
+@@ -3565,6 +3566,9 @@ static int check_stack_read_fixed_off(struct bpf_verifier_env *env,
+ 						off, i, size);
+ 					return -EACCES;
+ 				}
++				if (dst_regno < 0)
++					return 0;
++
+ 				mark_reg_unknown(env, state->regs, dst_regno);
+ 			}
+ 			state->regs[dst_regno].live |= REG_LIVE_WRITTEN;
 -- 
 2.53.0
 
