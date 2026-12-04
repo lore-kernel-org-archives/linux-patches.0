@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379282;
-	b=i4VAs+MQHzU3tk01x6ocLpKjR33kPoSk+kqoAXogaQJleGpnxd+FM1zG1JLswjB/didf
-	 8SxdUr04CXONrZRQOoIKp+ZFdvdIhX3hfnM6Glj0OZG5ptbZnus1N4n3BRvwfiTWvmIdO
-	 JO7dpFv3N76pPv7o9fCMzuutxnDExvKAwAXwWTXvDlLK/sGG1CGeKyski3ePAeyS0rP68
-	 rMCNvRy8ins7nUeCJEMyfrLrEGHuf6PNJx4KteR8q8rgBJ/PlL0SfCS7hKSFXwTlc+rkr
-	 V3QTrpGGTrmhpgwwmcGVXjA6/pa3zwj/djlnnvbGNZT8g5629cSqu+HrVCCP/4SMS9w==
+	t=1796379284;
+	b=qN93gmg3Ib+k14+LJ3rhp/zcJy8cuIpzy/rAnm2BQZHpjBw8q9ooIKHhtgA5KhlhWtGb
+	 zU3L8DDjBF0aBg0ZhoO7hImyqA48d1U33xhPb8CMSxVgZUNVtRki+MRQpsaBA7gYE0njG
+	 R4b6DmrLoLlXygn9OtmNZT6oLW8Aohph3kB5hoT7quhkNdcDbcsqsYVBU7QPs8ncZDuaf
+	 7F8zxFh+vR9Depk0ozjfcnJ+PFh/gbGJ4VuzKgt9jApb9/gSw51CBT4i+/XRe0AW1ofph
+	 nOL/28DlFQAAHZkMGiLj5xpST7KF7S7CJA4ZYbwfrK4/ycBUtO1hYIRa/bZdLUP3s4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hfPmKpvPaN5kaCbyKLIj1gbMfpVAC6B+n977fK3lXtY=;
-	b=44LiMVFiAxC5i8+pMukVxtXSZQyl/zXKiSZm4yuAQdc+obz5A5siImjPHLRzaCJdqBmR
-	 /f+Z25rC/KNoRtC+O1hCNXXppnRvj3ndvcVweEZM7pfpJljnTq5qNBFST2peDpMKbmggG
-	 jCxYzOkCTQ22i8fI8uCzrmgSvdJr9ytH2kahPufRYLDt9DtC5ntCW+dOPmMojwP2X6qwA
-	 7p1Hsud8Oh2J7eHXOq5jKfpCW318qc0NOAfmvz0GStnASQj7v7rREKIt1gqeESDHAMM3l
-	 KYdcR9i8/9h6yPTpj90NzQlhtIufQZYe5Dxlt9Kt6qIEsBvOLs0RBqkrZBrHxDB/Ulw==
+	bh=yRzoUzfvhZReAeykpK1Jz6E0zeNUA8958gEU668n9QU=;
+	b=WzlWcU06H9q1mfj7SLDk1KUSi3l26xXIEaBt81TfhVsnmlyyNq8nQzNPpGqzHk4sl+Gw
+	 vg3wsTMF9L4bnJGroimUFGxnPPfCnh0ZEm8odmdXpmCrnbN597aNUMG5ZdZNx2OPffHCO
+	 VmPN16ggkCJ+iafn+qvagX+gl9pQt/qNGLOah+xiCBqMmAlC4UxclanTtX6LiQVzSRHlb
+	 NBvr6cQy29EdE9ysVfI+bJCF58zT5ta1UAWbMhzjwOek9PVnNyEAx9dmipj5WCkDYEbio
+	 EgQYgeFq7WcawO7W1+hVV31Jp2jkBBfxScfo+4SsD6w10rQHeYI8POf+IVL16kCjw3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xx00jayP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q1IXq0xB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A56C606A322;
-	Fri,  4 Dec 2026 10:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50082606A32C;
+	Fri,  4 Dec 2026 10:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xx00jayP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711991F0092C;
-	Fri,  4 Dec 2026 10:14:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q1IXq0xB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99541F000CE;
+	Fri,  4 Dec 2026 10:14:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379281;
-	bh=hfPmKpvPaN5kaCbyKLIj1gbMfpVAC6B+n977fK3lXtY=;
+	s=korg; t=1796379284;
+	bh=yRzoUzfvhZReAeykpK1Jz6E0zeNUA8958gEU668n9QU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xx00jayP9eHriZOS4gp5Qga4LCdsm9UVe1ZlYVhLFIGIsXqossBEKUmFeES2GOvjq
-	 4f02rVgQvIo5ldoas93h5t6m1CJx/vhpofSeTZMtD8fKVeti5BkGdsflw+Qd9YiH01
-	 vLgzZ3EG5893/FE1gb9I5KY5T+WH3bqQsb4/FU6U=
+	b=q1IXq0xB/FL5EhjCUi0THj3vqErifAWaEVl1zlAIjHBKaTEP6OJiEIwmh2lJrmGSE
+	 8BPPxaL7HLmAnSp7XjO5CPcuXW3DdLBHv9B1SmgmjvG48q6hlViL7V89HiijstX/su
+	 DN96+NvSyp7v/dw4j6kZpEbBs0SwlWxmWtUNIPX4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Debarghya Kundu <debarghyak@google.com>,
-	Pin-yen Lin <treapking@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 017/742] gve: Fix backward stats when interface goes down or configuration is adjusted
-Date: Fri,  4 Dec 2026 18:58:01 +0900
-Message-ID: <20261204100635.498373577@linuxfoundation.org>
+Subject: [PATCH 7.3 018/742] buffer: Document mmb_mark_buffer_dirty()
+Date: Fri,  4 Dec 2026 18:58:02 +0900
+Message-ID: <20261204100635.524906764@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,249 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Debarghya Kundu <debarghyak@google.com>
+From: Matthew Wilcox (Oracle) <willy@infradead.org>
 
-[ Upstream commit 6752dfc316b94ce02998a79509df62a3aba51d1c ]
+[ Upstream commit 6c8b7651d06f635fe3d8789eda493eda3b4d13ef ]
 
-gve_get_base_stats() sets all the stats to 0, so the stats go backwards
-when interface goes down or configuration is adjusted.
-ndo_get_stats64 has the same problem, since gve_get_stats() only sums
-the live rings, which are freed when the interface goes down.
+Add kernel-doc for mmb_mark_buffer_dirty().
 
-This issue was discovered and actually triggered by the
-drivers/net/stats.py selftest (check_down test case). Bringing down the
-interface caused statistics counters to reset to 0, triggering selftest
-assertion failures because netdevice stats must not go backwards.
-
-Fix this by persisting baseline stats across queue teardown in
-gve_queues_mem_remove() and single-queue stop in gve_rx_queue_stop().
-The baseline is reported by both ndo_get_stats64 and
-gve_get_base_stats().
-
-Also report the live XDP TX ring counters in gve_get_base_stats(), as
-those rings are not exposed as netdev queues.
-
-This change was tested using the DQO RDA queue format.
-
-Cc: stable@vger.kernel.org
-Fixes: f5cedc84a30d ("gve: Add transmit and receive support")
-Fixes: 2e5e0932dff5 ("gve: add support for basic queue stats")
-Signed-off-by: Debarghya Kundu <debarghyak@google.com>
-Co-developed-by: Pin-yen Lin <treapking@google.com>
-Signed-off-by: Pin-yen Lin <treapking@google.com>
-Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Link: https://patch.msgid.link/20261109182036.2910559-3-hramamurthy@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>
+Link: https://patch.msgid.link/20260828205429.3678204-5-willy@infradead.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Stable-dep-of: d4fdde3257a5 ("fs: set I_METADATA_WRITEBACK in mmb_mark_buffer_dirty()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/google/gve/gve.h      |   7 ++
- drivers/net/ethernet/google/gve/gve_main.c | 125 +++++++++++++++++----
- 2 files changed, 110 insertions(+), 22 deletions(-)
+ fs/buffer.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index 59c7fb32fda76..5fe8653883526 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -797,6 +797,10 @@ struct gve_ptp {
- 	struct gve_priv *priv;
- };
- 
-+struct gve_ring_err_stats {
-+	u64 rx_alloc_fails;
-+};
-+
- struct gve_priv {
- 	struct net_device *dev;
- 	struct gve_tx_ring *tx; /* array of tx_cfg.num_queues */
-@@ -886,11 +890,14 @@ struct gve_priv {
- 	/* Protects the priv->tx/priv->rx arrays, the in-place rewrite of
- 	 * priv->rx[idx] and the queue counts against stats readers that do
- 	 * not hold the netdev instance lock.
-+	 * Also protects base_net_stats and base_ring_err_stats.
- 	 */
- 	spinlock_t stats_lock;
- 	unsigned long service_task_flags;
- 	unsigned long state_flags;
- 
-+	struct gve_ring_err_stats base_ring_err_stats;
-+	struct rtnl_link_stats64 base_net_stats;
- 	struct gve_stats_report *stats_report;
- 	u64 stats_report_len;
- 	dma_addr_t stats_report_bus; /* dma address for the stats report */
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 1bcc8318c9d9d..af56a5bcc4e2a 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -106,16 +106,44 @@ static netdev_tx_t gve_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 		return gve_tx_dqo(skb, dev);
- }
- 
--static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
-+static void gve_add_base_stats(struct gve_priv *priv,
-+			       struct rtnl_link_stats64 *s)
-+{
-+	struct rtnl_link_stats64 *base_stats = &priv->base_net_stats;
-+
-+	s->rx_packets += base_stats->rx_packets;
-+	s->rx_bytes += base_stats->rx_bytes;
-+	s->tx_packets += base_stats->tx_packets;
-+	s->tx_bytes += base_stats->tx_bytes;
-+}
-+
-+static void gve_add_tx_ring_range_stats(struct gve_priv *priv, int start_ring,
-+					int end_ring, u64 *packets, u64 *bytes)
-+{
-+	int ring;
-+
-+	for (ring = start_ring; ring < end_ring; ring++) {
-+		struct gve_tx_ring *tx = &priv->tx[ring];
-+		unsigned int start;
-+		u64 pkts, byts;
-+
-+		do {
-+			start = u64_stats_fetch_begin(&tx->statss);
-+			pkts = tx->pkt_done;
-+			byts = tx->bytes_done;
-+		} while (u64_stats_fetch_retry(&tx->statss, start));
-+		*packets += pkts;
-+		*bytes += byts;
-+	}
-+}
-+
-+static void gve_get_ring_stats(struct gve_priv *priv,
-+			       struct rtnl_link_stats64 *s)
- {
--	struct gve_priv *priv = netdev_priv(dev);
- 	unsigned int start;
- 	u64 packets, bytes;
--	int num_tx_queues;
- 	int ring;
- 
--	spin_lock_bh(&priv->stats_lock);
--	num_tx_queues = gve_num_tx_queues(priv);
- 	if (priv->rx) {
- 		for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
- 			do {
-@@ -129,19 +157,41 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
- 			s->rx_bytes += bytes;
- 		}
+diff --git a/fs/buffer.c b/fs/buffer.c
+index ed966fa73b1ba..30e7f2cc2386f 100644
+--- a/fs/buffer.c
++++ b/fs/buffer.c
+@@ -618,6 +618,14 @@ void write_boundary_block(struct block_device *bdev,
  	}
--	if (priv->tx) {
--		for (ring = 0; ring < num_tx_queues; ring++) {
--			do {
--				start =
--				  u64_stats_fetch_begin(&priv->tx[ring].statss);
--				packets = priv->tx[ring].pkt_done;
--				bytes = priv->tx[ring].bytes_done;
--			} while (u64_stats_fetch_retry(&priv->tx[ring].statss,
--						       start));
--			s->tx_packets += packets;
--			s->tx_bytes += bytes;
--		}
-+	if (priv->tx)
-+		gve_add_tx_ring_range_stats(priv, 0, gve_num_tx_queues(priv),
-+					    &s->tx_packets, &s->tx_bytes);
-+}
-+
-+static void gve_get_ring_err_stats(struct gve_priv *priv,
-+				   struct gve_ring_err_stats *err_stats)
-+{
-+	int ring;
-+
-+	if (!priv->rx)
-+		return;
-+
-+	for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
-+		struct gve_rx_ring *rx = &priv->rx[ring];
-+		unsigned int start;
-+		u64 rx_alloc_fails;
-+
-+		do {
-+			start = u64_stats_fetch_begin(&rx->statss);
-+			rx_alloc_fails = rx->rx_skb_alloc_fail +
-+					 rx->rx_buf_alloc_fail;
-+		} while (u64_stats_fetch_retry(&rx->statss, start));
-+
-+		err_stats->rx_alloc_fails += rx_alloc_fails;
- 	}
-+}
-+
-+static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
-+{
-+	struct gve_priv *priv = netdev_priv(dev);
-+
-+	spin_lock_bh(&priv->stats_lock);
-+	gve_get_ring_stats(priv, s);
-+	gve_add_base_stats(priv, s);
- 	spin_unlock_bh(&priv->stats_lock);
  }
  
-@@ -1390,6 +1440,9 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
- 	gve_get_curr_alloc_cfgs(priv, &tx_alloc_cfg, &rx_alloc_cfg);
- 
- 	spin_lock_bh(&priv->stats_lock);
-+	gve_get_ring_stats(priv, &priv->base_net_stats);
-+	gve_get_ring_err_stats(priv, &priv->base_ring_err_stats);
-+
- 	priv->tx = NULL;
- 	priv->rx = NULL;
- 	spin_unlock_bh(&priv->stats_lock);
-@@ -2679,9 +2732,19 @@ static int gve_rx_queue_stop(struct net_device *dev, void *per_q_mem, int idx)
- 
- 	gve_per_q_mem = (struct gve_rx_ring *)per_q_mem;
- 	spin_lock_bh(&priv->stats_lock);
-+	priv->base_net_stats.rx_packets += priv->rx[idx].rpackets;
-+	priv->base_net_stats.rx_bytes += priv->rx[idx].rbytes;
-+	priv->base_ring_err_stats.rx_alloc_fails +=
-+		priv->rx[idx].rx_skb_alloc_fail +
-+		priv->rx[idx].rx_buf_alloc_fail;
- 	*gve_per_q_mem = priv->rx[idx];
- 	memset(&priv->rx[idx], 0, sizeof(priv->rx[idx]));
- 	spin_unlock_bh(&priv->stats_lock);
-+
-+	gve_per_q_mem->rpackets = 0;
-+	gve_per_q_mem->rbytes = 0;
-+	gve_per_q_mem->rx_skb_alloc_fail = 0;
-+	gve_per_q_mem->rx_buf_alloc_fail = 0;
- 	return 0;
- }
- 
-@@ -2839,12 +2902,30 @@ static void gve_get_base_stats(struct net_device *dev,
- 			       struct netdev_queue_stats_rx *rx,
- 			       struct netdev_queue_stats_tx *tx)
++/**
++ * mmb_mark_buffer_dirty - Mark a metadata buffer dirty.
++ * @bh: The buffer to mark dirty.
++ * @mmb: The list of buffers to add the buffer to.
++ *
++ * Mark the buffer dirty and add it to the list if it is not already on
++ * a list.
++ */
+ void mmb_mark_buffer_dirty(struct buffer_head *bh,
+ 			   struct mapping_metadata_bhs *mmb)
  {
--	rx->packets = 0;
--	rx->bytes = 0;
--	rx->alloc_fail = 0;
-+	const struct gve_ring_err_stats *base_err_stats;
-+	const struct rtnl_link_stats64 *base_stats;
-+	struct gve_priv *priv;
- 
--	tx->packets = 0;
--	tx->bytes = 0;
-+	priv = netdev_priv(dev);
-+	base_stats = &priv->base_net_stats;
-+	base_err_stats = &priv->base_ring_err_stats;
-+
-+	spin_lock_bh(&priv->stats_lock);
-+	rx->packets = base_stats->rx_packets;
-+	rx->bytes = base_stats->rx_bytes;
-+	rx->alloc_fail = base_err_stats->rx_alloc_fails;
-+
-+	tx->packets = base_stats->tx_packets;
-+	tx->bytes = base_stats->tx_bytes;
-+	/* XDP TX rings are not exposed as netdev queues, so report their live
-+	 * counters here to keep the device totals consistent with
-+	 * ndo_get_stats64.
-+	 */
-+	if (priv->tx)
-+		gve_add_tx_ring_range_stats(priv, priv->tx_cfg.num_queues,
-+					    gve_num_tx_queues(priv),
-+					    &tx->packets, &tx->bytes);
-+	spin_unlock_bh(&priv->stats_lock);
- }
- 
- static const struct netdev_stat_ops gve_stat_ops = {
 -- 
 2.53.0
 
