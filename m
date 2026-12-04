@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384101;
-	b=CcR4nEsoTFnzevtiaAdKscv/h3MdjtNtAnBq+cnNq8fQceUYEa8IAAt330VhgsmJ9BNJ
-	 QptVZXplMk0uRvtKxNZlL2I7AhwN3E47MJkd3wECPKiz13VNawWekKbESh4NDjCJAGIFs
-	 tSkHszGumBTkpxucdjq7zmLdzMz1dm4rtWLIQTwG7OIvXN5M4cr7hon68Fl41nre00pD2
-	 74XClHt+ZDQce47h5U0TAOe7giJCWWvgz4qOYJSvvXJNLEqbugZvh9775SkUs9vOuLf32
-	 D14FecsoaueKl+JMCop+xNbqTSU4XLBlsX8nNgQZmziyfnO3EdccthKJ6meh05Sk45w==
+	t=1796384103;
+	b=MtQby/yyeG4o2W6gaYlA4gHw8moVy7DW4X8mbebOxjbb98JvzjSSQFStTuMtlV0d1/el
+	 daJb7eU3Yxr64sOgvR9/PB5gvSAqX9abXnJxWmSSF0ZEPX4uqqUCospn2S+igu6vIgQYj
+	 cSASHll6D6jYaoXkgRHDLKQQloxHd2EO7huTYdzC1iuSOrDbkrYCzXa7tIMr+3U59x+NB
+	 WcABSBTYLyeyDTmotl+1tlIpAWNQEkDrtm+NPm4LusDHoxOCIodTgGjow4zerHo5+BuM6
+	 nXTzAKMnJr5UZoAcFtLoc+Gxg+gslkHVsGwdySh9eYAHpoa5pcDAOQSzSqt9JKpefdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384103;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Uf8Be3gMBjG4tA2tQ5YJ09X3nk2HdWLadh5Yj/O4Nyg=;
-	b=ugk1r/Dg8liyILlHu3GtYAMNGHGKzo3kj5GgT+q7357zB6Xc7kef8mcgRZqlLLLoLCBK
-	 b9HNoY+p3qp1Prevocmn0S99I22Xd03NtUsBOrrAqyE+/FCyF3zawiidJXinBI9fzYrBB
-	 jGWeta/kQ0f0txKia9II331/xhGBwD0QJTVHMnEv6n7BgvpKY0Uk8tlKyn4HMLtIgjEeD
-	 wtHV443uAJBOOrvEYtcvo+E6r6CHZLfLFIChVZDLqut5g2ZQj46rb9ZwWv56nd441+/3t
-	 Ko5nRtEDtlUJryRRn5fQvr5ecjRGQx0O+4iZnLNKDBAHigUTkm4UVmsfUqKyZU/aUnQ==
+	bh=YqINkQM7iUl+mv7Xaz71qw8EvvCD0epxL/AMRgYud2c=;
+	b=pOFo2rVlkbyEHvobzYUepvMSK75VICrqodgWZfDfHUDmPKLYXOjrIpZsVF4E5jJ5lD6v
+	 W/YnycXSv7H7k/hTnhce0XyMvqJzAuleZlhjI9CnXdw/vVej+vfqwgybpdR+/lMNed0eG
+	 TDtzu97n84opx2kFC95J7t58IzCiEj7/fSUsUIACKNDfs2q+w9+YDOVDJtc+HCztpGZaz
+	 J+RAup1ySjJa6gy5rgBFrBt0gUnsZgGDkwt8ca5wXkGliQmykZNGk+lQ6lZdZ5O1mfUaD
+	 BdYRZCc1P1MH+FvIRH9xNhTTqDuh4ndJiRLOlS9OAGte85IiCx20brlNFZi9xcZWx+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L57DlwI+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8Iko0E8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0078D606A322;
-	Fri,  4 Dec 2026 11:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BAE606A322;
+	Fri,  4 Dec 2026 11:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L57DlwI+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BE661F000C2;
-	Fri,  4 Dec 2026 11:35:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8Iko0E8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27911F000CE;
+	Fri,  4 Dec 2026 11:35:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384100;
-	bh=Uf8Be3gMBjG4tA2tQ5YJ09X3nk2HdWLadh5Yj/O4Nyg=;
+	s=korg; t=1796384103;
+	bh=YqINkQM7iUl+mv7Xaz71qw8EvvCD0epxL/AMRgYud2c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L57DlwI+2SIOBG3tdXnn6Es8sWE1O/gCoP9gFd4Q0anhhr8eT4xiwgXCUOC8K3ro9
-	 l06zcxTn8t+xTq/DgngxRZOMqjMhNYrhveSBfSFbN029NL3125c3I2z1tYSJMgQpML
-	 UVUZq8G4qNUADeYTTkbD+zJyj9Zi+EAKzQ4Yzjm8=
+	b=D8Iko0E81phZ+lqM86CDECg6ZdWCVycQeuyWld0WVvS/EjfSWo1iJE6lgzjIoT4tJ
+	 snrkFork18ebxJU9CUQM5YlJpKJB/HdQ470Ab+DvbVGV5DIzQ6Hr67gmnOTA5eaggU
+	 kdwco0gUE1kJPH5h3bRkU0FuPAZ/k+FeWBYyBCGE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.12 495/555] tracing/user_events: Dont free an event that a dynamic event still references
-Date: Fri,  4 Dec 2026 19:08:58 +0900
-Message-ID: <20261204100627.868857730@linuxfoundation.org>
+	Weitao Wang <WeitaoWang-oc@zhaoxin.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Koichiro Den <den@valinux.co.jp>,
+	Thomas Gleixner <tglx@linutronix.de>
+Subject: [PATCH 6.12 460/555] x86/apic/msi: Fix MSI interrupt affinity configuration
+Date: Fri,  4 Dec 2026 19:08:23 +0900
+Message-ID: <20261204100626.908002523@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,63 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: WeitaoWang-oc <WeitaoWang-oc@zhaoxin.com>
 
-commit 0fbdc293697a5d72dc985e533eef5155a1b264cc upstream.
+commit 068d82afd070beb8ea32c8ee64d685af7d3f36e2 upstream.
 
-An eprobe takes a reference on the call of the event it attaches to,
-and kprobe, uprobe, fprobe and synth events all refuse to go away while
-trace_event_dyn_busy() says such a reference exists. user_events never
-checks it, so a user event can be freed under an eprobe:
+The two step update sequence in msi_set_affinity() is required for MSI
+interrupts which cannot be migrated atomically, i.e. devices which do not
+provide MSI masking.
 
-  echo 'u:test u32 a' >> dynamic_events
-  echo 'e:ep user_events/test a=$a' >> dynamic_events
-  echo '-:user_events/test u32 a' >> dynamic_events
-  echo '-:eprobes/ep' >> dynamic_events
+The MSI message update writes address and data registers separately, so such
+a device can raise an interrupt in between, which results in a message built
+from half updated state: a stray interrupt on a stale vector and a possibly
+lost device interrupt.
 
-The last write drops the reference on the freed call.
+The update sequence is selected by a per interrupt quirk flag, which is set
+for interrupts which cannot use reservation mode. Reservation mode is only
+enabled for maskable interrupts, i.e. devices which provide MSI-X or
+mask support, so the quirk flag is the inverse of the reservation mode
+bit.
 
-If the last fd of a non-persistent event closes while such a reference
-is held, the delayed destroy now fails. Mark the event persistent then,
-so it can still be deleted once the reference is gone instead of being
-leaked.
+The removal of the quirk flag replaced the flag check with a reservation mode
+check, but dropped the negation of the removed condition:
 
-Return -EBUSY from destroy_user_event() in that case.
+   - if (!irqd_msi_nomask_quirk(irqd) || ...)
+   + if (!irqd_can_reserve(irqd) || ...)
 
-Fixes: 7f5a08c79df3 ("user_events: Add minimal support for trace_event into ftrace")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261031212453.16116-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+As the quirk flag is the inverse of the reservation mode bit, the replacement
+inverted the condition and selects the wrong update path for every interrupt:
+non-maskable interrupts take the direct update path again, which reopens the
+race, while maskable interrupts needlessly go through the two step update.
+
+Restore the original condition so that the direct update path is selected when
+reservation mode is enabled, which also matches the comment above the check:
+direct update is possible when the MSI is maskable, which is the case when the
+reservation mode bit is set.
+
+  [ bp: Massage commit message. ]
+
+Fixes: b56ebe7c896d ("x86/apic/msi: Fix misconfigured non-maskable MSI quirk")
+Signed-off-by: Weitao Wang <WeitaoWang-oc@zhaoxin.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Koichiro Den <den@valinux.co.jp>
+Acked-by: Thomas Gleixner <tglx@linutronix.de>
+Cc: stable@vger.kernel.org # v6.1+
+Link: https://patch.msgid.link/20261016181016.3850-1-WeitaoWang-oc@zhaoxin.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_user.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ arch/x86/kernel/apic/msi.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -256,6 +256,11 @@ static void delayed_destroy_user_event(s
- 		 * attempt to delete it later.
- 		 */
- 		pr_warn("user_events: Unable to delete event\n");
-+		/*
-+		 * Keep it as persistent so it can be still deleted
-+		 * since nobody own this event
-+		 */
-+		user->reg_flags |= USER_EVENT_REG_PERSIST;
- 		refcount_set(&user->refcnt, 1);
- 	}
- out:
-@@ -1516,6 +1521,10 @@ static int destroy_user_event(struct use
- 
- 	lockdep_assert_held(&event_mutex);
- 
-+	/* If there is a reference to a dynamic event */
-+	if (trace_event_dyn_busy(&user->call))
-+		return -EBUSY;
-+
- 	/*
- 	 * Detach the fields before removing the call. Removing the event
- 	 * frees the field list memory (trace_destroy_fields() is run on
+--- a/arch/x86/kernel/apic/msi.c
++++ b/arch/x86/kernel/apic/msi.c
+@@ -62,7 +62,7 @@ msi_set_affinity(struct irq_data *irqd,
+ 	 * - The interrupt is not yet started up
+ 	 * - The new destination CPU is the same as the old destination CPU
+ 	 */
+-	if (!irqd_can_reserve(irqd) ||
++	if (irqd_can_reserve(irqd) ||
+ 	    cfg->vector == old_cfg.vector ||
+ 	    old_cfg.vector == MANAGED_IRQ_SHUTDOWN_VECTOR ||
+ 	    !irqd_is_started(irqd) ||
 
 
