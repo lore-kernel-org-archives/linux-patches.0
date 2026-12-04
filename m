@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385271;
-	b=lxSOUboLKyx0kQHp2SkKPHix+jNabg6lzevXslHnW7uUsoww/7WXEd+WIUAX2MKNEeMe
-	 yB6ph6r3F4R9eaGRBKo9+sMgS+r8IAkbGcO8aoFiOwihl4qzApmaB10m+DS/UaXSje/Zk
-	 +kbCgmtZwo3Sy/NJsuGeGHd9njJ8+6lRAcK+nk12QbhmmWEHASwDjc0nc61tmg/sK9h/x
-	 u3yUbn3Wl/OrpLCroYbrR0lQ8j2jsiy88rDBIVnXG6GfbkBgzsyLEPdz7a4+ZoqmsmWzu
-	 ckU5nr4txXNKF13VAlGp1LBVyFZllJoUZpc0wHId7ohZrIralwLB8ZtjtqXAqL25rMg==
+	t=1796385275;
+	b=tV6JsEpACy0rKZGUy+BOdP8Rrmx1P7vWT4r/fnLjqGV7MKSM+5P1lXwfVbJQZRm5xEw7
+	 1XASk/YUrNhPcw5ipfXHYFng/NOVsX3CM3prSQbV6CSgFxE09YvFJ7RwXz6LNvYJ/PtbB
+	 qnv0o1ofJYhkEJWHngvtRs4euwz8W1rFMcyXveyxzt8h/4y2pFM2uvn4K2yuBpEzxOmEB
+	 h0AScERICyQlS9mnl/xmLvTYJJdRp6QQ+vdnyffuOlCio+EX9Lx1mCAVfop33aYJE0CoD
+	 kSXFp6Grz4CUj+TuGtolyI5XnMmXt8ja8smT94/QnUPZGO0n/cDIm3RuyygiULGswnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JJp4PxhGBJCESyQlfirS/OYrOyl4010DAYOd+G2t1Fg=;
-	b=OLHnR9EzVKdF8OHcZ8kMJAvGGSZehVLm1xWvz8iauvRG4N0Vvnx6uoEhmKFqClmaD0a+
-	 9tt/TOKUDp4slVHv2SIJSDfoBwEaH0EtWLMZMdQbVNPUaHG5Hk2j/vut51zStqHRlWoHf
-	 R9yivany+9bICkdWQ2RlAheT+FGRaeTNeArtEmOF/zNOqYsrxcVmHUvC+cegTzfVhSnBY
-	 r5QNGE3+pkRDS6on8InG052Bf4xM+ilpPXHjYgSA/yMx0G4iDcTpvlqyFhscSYRW9LQkq
-	 xWTSuX//4dmvrnqEwDTQ0iy2390wq61HFbyuHPrCAF2E8FLmt144BeQNFfX6arZFGKw==
+	bh=ziQdoDDrbXOR3cWA66IyZV4SXmWAuDJ25X6eRABUbj4=;
+	b=SrId+9eS3hMAiN6nRDxRP97cvqfvsLVibniUSU5ne0Hn4xSy3FNaXkD2VtTl8UBxidrJ
+	 AfCKX00AxhNVTfTlGSfiFvChdCelMkFKoeOhg6yn/Q6qJ8hUbiHs8sEwKs4cbaYusjWT/
+	 X0quzbKAyzLMxFiNN6++hyoCGQptocATyoDl6HPNAZ5p135sZNmmGJ86Ke+u/B1sZBF55
+	 Gkdj9kButzpXG5EuLyMu3KOps/0fkTjSxGqwcmTB2PLx20ZCYque1wT/eO6KUCfHfZrwh
+	 5DzMA9ldONzaauiM5TGvbMdFpi+IsEJOvthOaDwW/Tw7twhROWjdRMgO0+kPw3oboMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MQ6wuFyw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LiuRKloj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 065ED606A322;
-	Fri,  4 Dec 2026 11:54:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75620606A322;
+	Fri,  4 Dec 2026 11:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MQ6wuFyw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 532CF1F00897;
-	Fri,  4 Dec 2026 11:54:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LiuRKloj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AC6B1F000CE;
+	Fri,  4 Dec 2026 11:54:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385270;
-	bh=JJp4PxhGBJCESyQlfirS/OYrOyl4010DAYOd+G2t1Fg=;
+	s=korg; t=1796385274;
+	bh=ziQdoDDrbXOR3cWA66IyZV4SXmWAuDJ25X6eRABUbj4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MQ6wuFywZt7Cp6UOxHqoL6bullvc6osymkRPPiRpte2/H5pSkk5LC4rp9xf77kg1B
-	 C+VzAYtzB7mql5zwp/xSUnrwG48UQlBbks6FnQ4W+5EH90JRIVAy8SyLrx4/ymM1BA
-	 c0ZpGoPZ7tMY2IkDu4Bnl/FO6IgVvi7sbO8vBpp8=
+	b=LiuRKlojJP+K3PmMTC9/6QLPsOSY+U0+5J46xmuYM7EuDJct5o6HMDbSNREisTQHY
+	 x9FSa/64HhxTG4Rh8BgQ7i3xr2nM2PlNcwkVds/tEqKTsRzmutPlnjEShKg7JV3y2i
+	 nKn9gEPrRqZe1k8glUJpzdxRfJnFu0ZiFeHtg+OE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.6 0486/1167] KEYS: Verify the key identity in __key_unlink_begin
-Date: Fri,  4 Dec 2026 18:58:33 +0900
-Message-ID: <20261204100714.719128771@linuxfoundation.org>
+	Zhiqi Zhang <zhiqizhangg@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.6 0487/1167] bootconfig: Allow keys with the maximum supported depth
+Date: Fri,  4 Dec 2026 18:58:34 +0900
+Message-ID: <20261204100714.745726684@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,62 +67,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
 
-commit 7a7f70ff7b26519c98b339a3e0cd9ee3c8d17f77 upstream.
+commit cab697164b47eecfa2f146024f5d661f99a1a1e7 upstream.
 
-When two keys have identical type and description, linking the second key
-replaces the first in a keyring. However, attempting to unlink the first
-key (no longer in the keyring) unlinks the second key.
+xbc_verify_tree() accepts keys with XBC_DEPTH_MAX (16) components,
+but xbc_node_compose_key_after() returns -ERANGE immediately after
+storing the sixteenth component. It rejects the key before discovering
+that there are no more ancestors to collect.
 
-This happens because __key_unlink_begin() calls assoc_array_delete() with
-&key->index_key, matching only on type and description rather than the
-key's identity.
+For example, a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p = value can be attached
+to an initrd successfully. However, bootconfig -l stops listing and
+prints "Failed to compose key -34". In the kernel, the same error
+propagates through copy_xbc_key_value_list() during its length probe,
+so proc_boot_config_init() returns before creating /proc/bootconfig.
 
-Example:
+Check the array capacity before storing the next component. This lets
+exactly XBC_DEPTH_MAX components be composed while retaining the check
+before any out-of-bounds store.
 
-  keyctl new_session >/dev/null
-  keyctl newring ring_a @s
-  keyctl newring ring_b @s
-  A=$(keyctl add user A ss %:ring_a)
-  B=$(keyctl add user A qq %:ring_b)
-  keyctl newring R @s
-  keyctl link $A %:R
-  keyctl link $B %:R
-  keyctl unlink $A %:R
-  keyctl show
+I found this issue while reviewing bootconfig's depth handling and used
+OpenAI Codex to verify the failure and develop the fix. I reviewed the
+change and wrote and ran the regression tests.
 
-Verify the key identity before unlinking, and return -ENOENT on mismatch,
-instead of unlinking the key with the wrong identity.
+Link: https://lore.kernel.org/all/20261104073742.21202-2-zhiqizhangg@gmail.com/
 
+Fixes: 76db5a27a827 ("bootconfig: Add Extra Boot Config support")
 Cc: stable@vger.kernel.org
-Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
-Reviewed-by: David Howells <dhowells@redhat.com>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Link: https://lore.kernel.org/r/20261020174325.2229448-4-jarkko@kernel.org
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/keyring.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ lib/bootconfig.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -1506,9 +1506,15 @@ static int __key_unlink_begin(struct key
- 			      struct assoc_array_edit **_edit)
- {
- 	struct assoc_array_edit *edit;
-+	const void *object;
+--- a/lib/bootconfig.c
++++ b/lib/bootconfig.c
+@@ -304,9 +304,9 @@ int __init xbc_node_compose_key_after(st
+ 		node = xbc_node_get_parent(node);
  
- 	BUG_ON(*_edit != NULL);
- 
-+	object = assoc_array_find(&keyring->keys, &keyring_assoc_array_ops,
-+				  &key->index_key);
-+	if (!object || keyring_ptr_to_key(object) != key)
-+		return -ENOENT;
-+
- 	edit = assoc_array_delete(&keyring->keys, &keyring_assoc_array_ops,
- 				  &key->index_key);
- 	if (IS_ERR(edit))
+ 	while (node && node != root) {
+-		keys[depth++] = xbc_node_index(node);
+ 		if (depth == XBC_DEPTH_MAX)
+ 			return -ERANGE;
++		keys[depth++] = xbc_node_index(node);
+ 		node = xbc_node_get_parent(node);
+ 	}
+ 	if (!node && root)
 
 
