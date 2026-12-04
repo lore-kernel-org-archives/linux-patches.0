@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388043;
-	b=3uU/Z25nwL/e8LhlP9Dl0RKUCYWb3n1dCYbHNSdpRk+si5NLlmv1UyohZb/sGqpYok68
-	 xmdND7gaQL6SEm2/PJDbA++W1bdp0HMrZVLsfXWqEKcgaBX/61y60xzNcW8cSLm5/Z4kf
-	 uwnma2geEUtZrFSVBz38Mah0+wAbXKahFhuhHH+0PAmbEDTnJ9n/xCqCtZEFm63w5cv4r
-	 ytMdqj0bGOOh+TUvjYYAWjoBVc3gNYyBOW0gXuBdJtdQgxbs4u5n/mKCpqGjS/Suu0Meq
-	 +Ap/50qbgYjLwLe6uB8doE81rElwJWrN4NBdSgOLuUqIC3EhNJ48ugpCyh8BHr/f9GA==
+	t=1796388046;
+	b=cSrzA4azsAVii49MOSJNJzjNquamAKF9dLTW2T3zRsRNKB9xk9Yh7O1mgw692FMelEbC
+	 Yn/hNgGSDAkmf0KW54W9TfuD60fIgN38wH5/0myepF/BgZ3ttUV5Zt1MuKQ/hfqZIEFGe
+	 t/fquJuUwTepAY2U0kZO0Rtvp5E8Ssn9IkB4CueajxC3gSYl2zze/41kRrJNWPtJw8djP
+	 xhKyIIfxNwRz5EhBEEx6VoiesU/CSEW1OF+puKbTsMGsQY4pd4V8RtDew3OwsIO1nJO0h
+	 MJxmt1KkbS9fs4tWFn/tqloXni91frJJIh+jqGRuHBsVChs4ituhawPHib5w+ZcZ5Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=INv84PD6i4eK89aa42FuW9hY7L+mOE65E2RmMfVElw0=;
-	b=Sgz9cS4tK3Tb8CK81s1GjDwWKZh+3iF0+jdQJcCMEO13zWAR7v5We09n+trAy8xsEqd2
-	 wzBZaotfov9JUDBeOGg7Kzc0yGg8GO0GtXeUON/k0LRgBQku4g8OhsjerzweB4drmEdo7
-	 NqYe5ilsSx4aJ9eSGk2TIOwjefXbqG+n74ae5hd8ybSFmjz9Or0Gu8aQ+Myj6LQyU9AKa
-	 p+lKkYONtCESWcPxskD6NL89Ibsk0DXgSqMDPqghvmVcGQy0JSKNDhfivCh4K0B4DXCzS
-	 ebKqInf3wOiedHNhmktVTdzKqPjJ0Xr/zQ11OfNYy7qb0bPGEWwvN6jMz+6niDauKvQ==
+	bh=UYwqrvQ5+6vlolq3uBys6RQWi+Q+jarUE3btVZhvClY=;
+	b=fvgMm6dMaKu1KxNq64kL9JaDdXODi8XGfmKce1JuyaODu3kZWJR/0i0ykvwHH6dHYKAN
+	 us4Bdm3Gp+gGnM6RnWIIeAzG4drRWcyut5aaeGe1jZdmBsdaEfETQLufJw4lJ0K64e6xK
+	 cegsb4C9oeVwQf8H637VZxbI4kNADs2WQNOQ9EVBCNGk7ugK39svlzqUt57BUEMzUEa3M
+	 6Mfx+TdnemBmsfJNrRlC2XGqXAEuF7H/dvmGTr85y3gTMrjZedMLGzcM9bBsUFoGOv12w
+	 N2cnxTc9r5vV6KsLP1bIDXxux/u0YFY730g8hCHOwMd7mBZndETP4L7PPjfiWM5ILMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P7H1myE9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VSMrXKm/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A61606A330;
-	Fri,  4 Dec 2026 12:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DE6606A32D;
+	Fri,  4 Dec 2026 12:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P7H1myE9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4BC1F0092C;
-	Fri,  4 Dec 2026 12:40:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VSMrXKm/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654C11F000C2;
+	Fri,  4 Dec 2026 12:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388043;
-	bh=INv84PD6i4eK89aa42FuW9hY7L+mOE65E2RmMfVElw0=;
+	s=korg; t=1796388045;
+	bh=UYwqrvQ5+6vlolq3uBys6RQWi+Q+jarUE3btVZhvClY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P7H1myE9g5UcmDhT4Xyu8+o31jb1mfc4zDhcp91kJ8r3pJCc8qL1t5iMTejhoBXej
-	 JWPNnfm0M44LF7TfeYtujcMWEfcWMLX/jywdfX1RMytmVwRh9InWx7HZFfmt5nQr5l
-	 UZbotPf+ZjyxjA4cFNNSOyg2Cgagua1bE0K/LHfg=
+	b=VSMrXKm/+mbUHszb5DnQYpWXNHNQi44QnkbpqAlJSfdHHqzvSYw7ttCfDOB9x0nEN
+	 NvmQq4ubGsgvGVhNtMomD8knyYxacspeMpDgKW08KY3e4XJRxTUatWIn8/3OEP9kAc
+	 e3utYH2yRwilX9YM5uDcf5x1UnDGaBV/0qEtyWk8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Pauli Virtanen <pav@iki.fi>,
+	Eulgyu Kim <eulgyukim@snu.ac.kr>,
+	Jaeyoung Chung <jjy600901@snu.ac.kr>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0463/1059] PM: runtime: Only queue an idle check for RPM-linked suppliers (part 2)
-Date: Fri,  4 Dec 2026 18:59:54 +0900
-Message-ID: <20261204100656.262579442@linuxfoundation.org>
+Subject: [PATCH 6.1 0464/1059] Bluetooth: L2CAP: take chan->lock for l2cap_chan_add/ready/del
+Date: Fri,  4 Dec 2026 18:59:55 +0900
+Message-ID: <20261204100656.286201933@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,41 +70,125 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Brian Norris <briannorris@chromium.org>
+From: Pauli Virtanen <pav@iki.fi>
 
-[ Upstream commit bd56424ce808fb1f92a4dc5bdeedc45b85c5d6cd ]
+[ Upstream commit 385c0829e09e7a6380ae67998ac6ef6f4dfd5303 ]
 
-Commit be5755f023e7 ("PM: runtime: Only queue an idle check for
-RPM-linked suppliers") was incomplete. There are two other cases where
-we perform idle checks on non-DL_FLAG_PM_RUNTIME suppliers -- in
-pm_runtime_set_suspended(), and in cases where we failed to resume
-suppliers.
+chan->lock must be held for __l2cap_chan_add as eg. calls to
+l2cap_chan_close assume chan->conn writes are guarded by it.
 
-Fixes: be5755f023e7 ("PM: runtime: Only queue an idle check for RPM-linked suppliers")
-Fixes: 5244f5e2d801 ("PM: runtime: Defer suspending suppliers")
-Signed-off-by: Brian Norris <briannorris@chromium.org>
-Link: https://patch.msgid.link/20261103141442.v2.1.If69ddc515c2e9fd4338441e87688b9d690d2ef36@changeid
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: Replaced device_link_test(link, DL_FLAG_PM_RUNTIME) with a direct link->flags & DL_FLAG_PM_RUNTIME test, since device_link_test() doesn't exist in this tree. ]
+It must be held for l2cap_chan_del() due to
+l2cap_sock.c:l2cap_chan_conn, l2cap_monitor_timeout, etc.
+
+Similarly it should be held for l2cap_ops::ready (assumed in 6lowpan.c).
+Also teardown usually has chan->lock held, it should always have it held
+to have the same locking context.
+
+The lock is not correctly held by l2cap_core in several places.
+
+Add the missing locks for l2cap_chan_del/add/ready(), except in
+l2cap_ecred_rsp_defer() which needs separate fix as it needs lock
+nesting.
+
+Fixes: 6fef032af009 ("Bluetooth: L2CAP: Fix use-after-free in l2cap_sock_new_connection_cb()")
+Signed-off-by: Pauli Virtanen <pav@iki.fi>
+Reported-by: Eulgyu Kim <eulgyukim@snu.ac.kr>
+Reported-by: Jaeyoung Chung <jjy600901@snu.ac.kr>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Used conn->chan_lock instead of upstream's conn->lock in l2cap_chan_add() when adding the chan->lock take/release around __l2cap_chan_add(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/base/power/runtime.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/net/bluetooth/l2cap.h |  3 ++-
+ net/bluetooth/l2cap_core.c    | 15 +++++++++++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index 24348c597b218..ce9703b93fdf6 100644
---- a/drivers/base/power/runtime.c
-+++ b/drivers/base/power/runtime.c
-@@ -332,6 +332,9 @@ static void __rpm_put_suppliers(struct device *dev, bool try_to_suspend)
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index b317c89935e90..b15ab4ead3bc3 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -967,7 +967,8 @@ int l2cap_chan_check_security(struct l2cap_chan *chan, bool initiator);
+ void l2cap_chan_set_defaults(struct l2cap_chan *chan, struct l2cap_chan *pchan);
+ int l2cap_ertm_init(struct l2cap_chan *chan);
+ void l2cap_chan_add(struct l2cap_conn *conn, struct l2cap_chan *chan);
+-void __l2cap_chan_add(struct l2cap_conn *conn, struct l2cap_chan *chan);
++void __l2cap_chan_add(struct l2cap_conn *conn, struct l2cap_chan *chan)
++	__must_hold(&chan->lock);
+ typedef void (*l2cap_chan_func_t)(struct l2cap_chan *chan, void *data);
+ void l2cap_chan_list(struct l2cap_conn *conn, l2cap_chan_func_t func,
+ 		     void *data);
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index 86e229a593f83..c6231c630ad50 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -711,7 +711,9 @@ void __l2cap_chan_add(struct l2cap_conn *conn, struct l2cap_chan *chan)
+ void l2cap_chan_add(struct l2cap_conn *conn, struct l2cap_chan *chan)
+ {
+ 	mutex_lock(&conn->chan_lock);
++	l2cap_chan_lock(chan);
+ 	__l2cap_chan_add(conn, chan);
++	l2cap_chan_unlock(chan);
+ 	mutex_unlock(&conn->chan_lock);
+ }
  
- 	list_for_each_entry_rcu(link, &dev->links.suppliers, c_node,
- 				device_links_read_lock_held()) {
-+		if (!(link->flags & DL_FLAG_PM_RUNTIME))
-+			continue;
+@@ -4113,6 +4115,8 @@ static struct l2cap_chan *l2cap_new_connection(struct l2cap_conn *conn,
+ 	if (!chan)
+ 		return NULL;
+ 
++	l2cap_chan_lock(chan);
 +
- 		pm_runtime_release_supplier(link);
- 		if (try_to_suspend)
- 			pm_request_idle(link->supplier);
+ 	l2cap_chan_set_defaults(chan, pchan);
+ 	chan->ops = pchan->ops;
+ 
+@@ -4121,10 +4125,13 @@ static struct l2cap_chan *l2cap_new_connection(struct l2cap_conn *conn,
+ 	if (pchan->ops->new_connection &&
+ 	    pchan->ops->new_connection(pchan, chan) < 0) {
+ 		l2cap_chan_del(chan, 0);
++		l2cap_chan_unlock(chan);
+ 		l2cap_chan_put(chan);
+ 		return NULL;
+ 	}
+ 
++	l2cap_chan_unlock(chan);
++
+ 	return chan;
+ }
+ 
+@@ -5151,6 +5158,8 @@ static int l2cap_le_connect_req(struct l2cap_conn *conn,
+ 		goto response_unlock;
+ 	}
+ 
++	l2cap_chan_lock(chan);
++
+ 	bacpy(&chan->src, &conn->hcon->src);
+ 	bacpy(&chan->dst, &conn->hcon->dst);
+ 	chan->src_type = bdaddr_src_type(conn->hcon);
+@@ -5184,6 +5193,8 @@ static int l2cap_le_connect_req(struct l2cap_conn *conn,
+ 		result = L2CAP_CR_LE_SUCCESS;
+ 	}
+ 
++	l2cap_chan_unlock(chan);
++
+ response_unlock:
+ 	l2cap_chan_unlock(pchan);
+ 	mutex_unlock(&conn->chan_lock);
+@@ -5377,6 +5388,8 @@ static inline int l2cap_ecred_conn_req(struct l2cap_conn *conn,
+ 			continue;
+ 		}
+ 
++		l2cap_chan_lock(chan);
++
+ 		bacpy(&chan->src, &conn->hcon->src);
+ 		bacpy(&chan->dst, &conn->hcon->dst);
+ 		chan->src_type = bdaddr_src_type(conn->hcon);
+@@ -5409,6 +5422,8 @@ static inline int l2cap_ecred_conn_req(struct l2cap_conn *conn,
+ 		} else {
+ 			l2cap_chan_ready(chan);
+ 		}
++
++		l2cap_chan_unlock(chan);
+ 	}
+ 
+ unlock:
 -- 
 2.53.0
 
