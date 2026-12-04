@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384987;
-	b=sm6LpqrnP99pxs6KiiUPGecR+YbVzvuLFlW/gep1laRf5LJG2GdDsBjXOxlLcaWdy+7Y
-	 UJmZoeSuQbs5KOQj25eoYGMPI35QG4//YDaMUGa4j2pQJGUI3e52dCAJl2RgKhuFmAwF/
-	 jNMc4YtmJL99RHvO9vVy3CZ2L9/Aek+IHA9XW/ONG2LC9yBkouheoXtaGSL7gnqcberzO
-	 pXTiLLjdnP9hNIB+5pR6hsvOSG8g88iiPcb2Pw770CWkU1yP0Ql1A11jedaFyu0lxpiFV
-	 /WkIfKfcuKNWZYpdvCLnfrSZ8u6cgJc+iK5SNJqaVYIbWUpFPFxNn0Blwwr8t1AyVgQ==
+	t=1796384990;
+	b=gsXq0ulKEatlL/bAKY1N+39h0HCAXFRqUtvLu2nXgdCaXKeBHJU795Qe/8LOTxACTAqD
+	 ct2FlEYVJf8B+NgZltbG/hHkbhDFkp1+M9uWA61ltkremKZMnpOOfIS6Nbga7NSpumTiT
+	 Ri8DRtC1JyTb7qFTqSYLMf2BD+BJNHVH8yzRCEycNgh+izto1MbnIn38Z9ePNyKTpPO0+
+	 oOHDdjnPZ2fOp8+QW7qCIp7DBxm3SG3fBCp89jS9AbSsqQ2HL4VwHGYygQfxe4wIBKTnG
+	 0DDgjnZq8e0B10BQjcQH+LGCeqJOPUvAUqyFR5aOziB2iwFNiCrm5XqnavJIDQf5KUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OcDmCyn2TTMOW1lpEjMCBP9BkoMYHgJtujbBEKb1ZlY=;
-	b=O99gQYzoXDOKl4PMa5AoE0bJ8mtWi2Xg4yobjsTRvJkfgt9/DqeBrnJHxRgNFChoR1Z3
-	 fSDdeHSrrrNt7bYO1PQI7KqO80X7uM4+nKsH0kW3bZJiCFstk39Tt5AqN0cRmxteOwAGA
-	 IggF6T8dGx9foK2KJ5xWSbWPok+AwfhrTE7d/SWB2GabHDoL6W5KWKDzO4MD/uI8ruJxT
-	 nOy3DG4T9JNTRLT+z7kdV7n52Rn4gqukaP/0dpZEDwGLvCwDESuyMriztoLwktUZzZQND
-	 81yZ4ymAkkmPz/Es8LzWJBttlaEJnzVQDNqS23l8GVfEAxSaApwlzsgnACQh7wN3dAw==
+	bh=luH+MiNPO5ONirr5VrMBF/+woKdAN9JIOoXohbY6UwU=;
+	b=iaPfj1Y146HWIj8xJzUSlfnZrbXpiweH/Kh29wjer6sbzDCMrwRSXS7BjdyUQnFTtK1D
+	 H7UnpdQkcVzTX1ILxp0s9YtLw5aVIaIhU3jgXtaQRW0KS2K0B1dCMdQRQgBlwVlX907C4
+	 nPJva9PlMVPKD+p5bq5fA8gvnVAAbTLRygC4LlsoZvL/bPr3PruC6cZHUoYbxCW8fXsrZ
+	 z6v7MoNh9zEV3HaCr2Y7yfICgoc6BSy+fPd1+JBj7RMnKS9fvUHYeiee8yBquzF4jO68m
+	 juo78MKylNx2X65SMjoE19+vyGQqXavUjICNWL63KUQ5zR00qh0gQFl2c6+lxVChWiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uaaYI7Nj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XuBfJXF1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A88F606A32D;
-	Fri,  4 Dec 2026 11:49:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D855606A322;
+	Fri,  4 Dec 2026 11:49:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uaaYI7Nj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17C291F000CE;
-	Fri,  4 Dec 2026 11:49:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XuBfJXF1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608A11F000C2;
+	Fri,  4 Dec 2026 11:49:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384987;
-	bh=OcDmCyn2TTMOW1lpEjMCBP9BkoMYHgJtujbBEKb1ZlY=;
+	s=korg; t=1796384989;
+	bh=luH+MiNPO5ONirr5VrMBF/+woKdAN9JIOoXohbY6UwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uaaYI7NjwQjA+yweM1hYmBJKmatI/ORTzSypflyhzfzmuxftWZrufb7ARnCn2EZiP
-	 v/+ebvRc7OYG+yx3xec5Yox4BSGUbVdho104BD4OMMh1N1vveEG/mNdZvVqPhg1pyW
-	 kBeXTcYoERgJIRqy1vpXWObJHf1xU9IxrAL4NfDo=
+	b=XuBfJXF1A3iSEi8Eu3r7VlP+0p2jyeBxDcL8xY0Sv1GaCl0fG0ZkCcIhAsxLcubhB
+	 zYccYu/a4mWZCLSjsudmKOm6FXuqdkstVFq2I5Df64KNgcz4qQT49GBzLp8FlLSAfV
+	 28SYLmClhM4kvUMilGe4tMNhIieMDZMwgRMsSQ7A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Peter Xu <peterx@redhat.com>,
-	Lance Yang <lance.yang@linux.dev>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Li Ming <ming.li@zohomail.com>,
+	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0332/1167] mm/gup: honour FOLL_PIN in NOMMU __get_user_pages_locked()
-Date: Fri,  4 Dec 2026 18:55:59 +0900
-Message-ID: <20261204100710.650680258@linuxfoundation.org>
+Subject: [PATCH 6.6 0323/1167] cxl/hdm: Make switch decoder target parsing endian-safe
+Date: Fri,  4 Dec 2026 18:55:50 +0900
+Message-ID: <20261204100710.420553681@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,111 +69,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: Alison Schofield <alison.schofield@intel.com>
 
-[ Upstream commit da01399b90a73cd00b502f7903fa5acbfac4a103 ]
+[ Upstream commit 3f846646b3d3b5699139e686e1107d231a725860 ]
 
-The !CONFIG_MMU implementation of __get_user_pages_locked() takes a bare
-get_page() reference for each page regardless of foll_flags:
-	if (pages[i])
-		get_page(pages[i]);
+Switch decoder target IDs are stored one per byte, starting with
+target 0 in the least significant byte. The current code accesses
+those bytes in memory order, which only matches register order on
+little-endian hosts.
 
-This is reached from pin_user_pages*() with FOLL_PIN set.
-unpin_user_page() is shared between MMU and NOMMU configurations and
-unconditionally calls gup_put_folio(..., FOLL_PIN), which subtracts
-GUP_PIN_COUNTING_BIAS (1024) from the folio refcount.
+On big-endian hosts, the target IDs are reversed and the decoder is
+associated with the wrong downstream ports.
 
-This means that pin adds 1, and then unpin will subtract 1024.
+Place the register values in a byte array in little-endian order and
+index the target IDs from there, so the target mapping is independent
+of host endianness.
 
-If a user maps a page (refcount 1), registers it 1023 times as an
-io_uring fixed buffer (1023 pin_user_pages calls -> refcount 1024), then
-unregisters: the first unpin_user_page subtracts 1024, refcount hits 0,
-the page is freed and returned to the buddy allocator.  The remaining
-1022 unpins write into whatever was reallocated, and the user's VMA
-still maps the freed page (NOMMU has no MMU to invalidate it).
-Reallocating the page for an io_uring pbuf_ring then lets userspace
-corrupt the new owner's data through the stale mapping.
-
-Use try_grab_folio() which adds GUP_PIN_COUNTING_BIAS for FOLL_PIN and 1
-for FOLL_GET, mirroring the CONFIG_MMU path so pin and unpin are
-symmetric. Keep supporting the traditional behavior where users specify
-a pages array but don't set FOLL_GET.
-
-While at it, don't return NULL pointers in the page array,
-as this is really not expected for GUP users; instead, just fail and return
--EFAULT.
-
-[ david: support traditional behavior with no FOLL_GET, extend
-  description ]
-
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: John Hubbard <jhubbard@nvidia.com>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Reported-by: Anthropic
-Fixes: 3faa52c03f44 ("mm/gup: track FOLL_PIN pages")
-Assisted-by: gkh_clanker_t1000
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Tested-by: Lance Yang <lance.yang@linux.dev>
-Link: https://patch.msgid.link/20260921-nommu_gup_pin-v4-1-c410041cc479@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Kept unsigned long vm_flags; instead of upstream's vm_flags_t vm_flags; in the NOMMU __get_user_pages_locked() declarations context, since the vm_flags_t type is missing here. ]
+Fixes: d17d0540a0db ("cxl/core/hdm: Add CXL standard decoder enumeration to the core")
+Signed-off-by: Alison Schofield <alison.schofield@intel.com>
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+Link: https://patch.msgid.link/b0526825b3c3ffdb78837563e178d9aa27b6bbb8.1786143520.git.alison.schofield@intel.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/gup.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/cxl/core/hdm.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/mm/gup.c b/mm/gup.c
-index af2435cd73d66..05b0a06623dac 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -1716,6 +1716,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
- 	struct vm_area_struct *vma;
- 	bool must_unlock = false;
- 	unsigned long vm_flags;
-+	int ret, err = -EFAULT;
- 	long i;
+diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
+index 493c024eafc1a..f46e206724642 100644
+--- a/drivers/cxl/core/hdm.c
++++ b/drivers/cxl/core/hdm.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /* Copyright(c) 2022 Intel Corporation. All rights reserved. */
+ #include <linux/seq_file.h>
++#include <asm/unaligned.h>
+ #include <linux/device.h>
+ #include <linux/delay.h>
  
- 	if (!nr_pages)
-@@ -1732,6 +1733,10 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
- 		*locked = 1;
- 	}
+@@ -840,15 +841,12 @@ static int init_hdm_decoder(struct cxl_port *port, struct cxl_decoder *cxld,
+ 			    u64 *dpa_base, struct cxl_endpoint_dvsec_info *info)
+ {
+ 	struct cxl_endpoint_decoder *cxled = NULL;
++	u8 target_id[CXL_HDM_DECODER0_TL_TARGETS];
+ 	u64 size, base, skip, dpa_size, lo, hi;
+ 	bool committed;
+ 	u32 remainder;
+ 	int i, rc;
+ 	u32 ctrl;
+-	union {
+-		u64 value;
+-		unsigned char target_id[8];
+-	} target_list;
  
-+	/* See the MMU variant: support the traditional behavior. */
-+	if (pages && !(foll_flags & FOLL_PIN))
-+		foll_flags |= FOLL_GET;
-+
- 	/* calculate required read or write permissions.
- 	 * If FOLL_FORCE is set, we only require the "MAY" flags.
- 	 */
-@@ -1752,8 +1757,14 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
- 
- 		if (pages) {
- 			pages[i] = virt_to_page((void *)start);
--			if (pages[i])
--				get_page(pages[i]);
-+			if (!pages[i])
-+				break;
-+			ret = try_grab_folio(page_folio(pages[i]), 1, foll_flags);
-+			if (unlikely(ret)) {
-+				pages[i] = NULL;
-+				err = ret;
-+				break;
-+			}
+ 	if (should_emulate_decoders(info))
+ 		return cxl_setup_hdm_decoder_from_dvsec(port, cxld, dpa_base,
+@@ -957,11 +955,12 @@ static int init_hdm_decoder(struct cxl_port *port, struct cxl_decoder *cxld,
+ 			return -ENXIO;
  		}
  
- 		start = (start + PAGE_SIZE) & PAGE_MASK;
-@@ -1764,7 +1775,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
- 		*locked = 0;
+-		lo = readl(hdm + CXL_HDM_DECODER0_TL_LOW(which));
+-		hi = readl(hdm + CXL_HDM_DECODER0_TL_HIGH(which));
+-		target_list.value = (hi << 32) + lo;
++		put_unaligned_le32(readl(hdm + CXL_HDM_DECODER0_TL_LOW(which)),
++				   &target_id[0]);
++		put_unaligned_le32(readl(hdm + CXL_HDM_DECODER0_TL_HIGH(which)),
++				   &target_id[4]);
+ 		for (i = 0; i < cxld->interleave_ways; i++)
+-			target_map[i] = target_list.target_id[i];
++			target_map[i] = target_id[i];
+ 
+ 		return 0;
  	}
- 
--	return i ? : -EFAULT;
-+	return i ? : err;
- }
- #endif /* !CONFIG_MMU */
- 
 -- 
 2.53.0
 
