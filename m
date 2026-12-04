@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379461;
-	b=14zfS9olf7uBgfSxZ4tFezjMGRMs2fE05L6OnmTKeYCjBwjAsHNmjjC422CjTRurWZil
-	 fB/BuHGZ+cjPNhYrGFxOJJUkxOAASUASLkjm2fAIPYFKhOQHYPDAhrmjO3D9x/Sa8yUrc
-	 lMxsqVjEhzDe1rmnWtLZMmtFweYJ6+yZV857ffskXWaAdBf5rnG3MvzxgN17lYG55yEND
-	 RNZRrabCrAbWqmbpr1fIMcY0p9UOVqt+HkplpY4mm4BG/cG55IWPS6FZIC3drw7cqmeLk
-	 W2kuq8eJbXRA7xhkWYHk10u70JmF/hbBDJPLmvUUBL69GMnY63Y9yhtKlANBrHEJtFA==
+	t=1796379464;
+	b=Y8ASC/7MqWwOvFvvFthU5IVs9sSL79Cc6Op7M0RflIr5Sq1kBNJqKGBFoIxO3663XWRh
+	 5HOXILckmLXJFrGsaIoDmp90xrf4KCsjs/cgOxriZvgjq0D+tJ96G5ZCjtm022kCIWReh
+	 lcw6DKD37qJDlL/g56qrtkujsmgMxoN8j6PK8wkBohAIEt4FG9kwVCbjYdPRmoO0o0Cd4
+	 TMfBlF8Ly52BRMz6x7yx9Mdlr9O79uOOxi6dXC3Zo3Kjj7fUdyxnq5cMXANYxzHWR5Cgu
+	 qBpvRZnCfgWS0MYHgnHFbWT1weH03DdOegRNb0xwmyeEUU6KHix1MPoCCJiGtlpcrDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379464;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H4G7hKS6H70g4jkJMeGYNO0LiHQCawgPVFUNnQEWlmM=;
-	b=ZOR6EfC4IS3DlQNVLDIvLIkD4/Pd9C+e446Irib3Fidk4oYO27cmgxfAXublEczMERiw
-	 /46XyHnxvUvPr5TRs4fnPkfOY2mVnmOIQUBte4SvMRfcDck6jlz6JBDAefGnMpwdG572J
-	 SHk8zO8mTJH5AuT4RgUXIrMa3iIuIo54ctHXzHXwGcjqmMNKPFQBVdOIxXpoB4mqkhna3
-	 S7V+W7WrmTgEH0nvi7RA5jXV389CDL9H8q0P43cbRXSabvZ5FLbFkd/QrFYAbmLTSJePC
-	 rQ6cwJmHwMTdMJtwC0ZQUBtz5WBrQV0ldId4M/XCpNL8l0djVl5SKxQ/zvyaY2Tyh9w==
+	bh=GXlGcUAnORcLyYSaW4hwS0cW0P7XZs6fCxeaIR/oz6Q=;
+	b=EP4Zt1yK9aCMISFAsl/Ww8fhJFuOXzFtJCZPV+2FJQV5FOmMCkD89NFE9tfFdDGTqU9H
+	 oZsWcbwH5RucJKgnd970/pY39Oq3Qam7NHXlfRC5k+A64tjAlRAzTo0p12EjodbunVD4D
+	 ORsqtxxBbcBXN8k5dErLRJa2SjZlPCg1qF4eeGCwLXZ6WUzk/7fAWfPPFOqyGqYz2YzTV
+	 E1hpvbznQ8Gy6MS4zYAAzrSD3pmuwwoBTAicpTSmx1F4vwp+jzcvyMbN8oQ6g47KJ5cNO
+	 lhksF4O1/ZQPCxQ+b5XOYH8GA2i79kgq11v+GDZdCyFX6Zsa5LNcQuD2e2P2sXwwbxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=to6aR8y+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QnEYeYkf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7D2606A322;
-	Fri,  4 Dec 2026 10:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC28606A322;
+	Fri,  4 Dec 2026 10:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=to6aR8y+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 581061F000CE;
-	Fri,  4 Dec 2026 10:17:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QnEYeYkf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909B41F000CE;
+	Fri,  4 Dec 2026 10:17:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379461;
-	bh=H4G7hKS6H70g4jkJMeGYNO0LiHQCawgPVFUNnQEWlmM=;
+	s=korg; t=1796379464;
+	bh=GXlGcUAnORcLyYSaW4hwS0cW0P7XZs6fCxeaIR/oz6Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=to6aR8y+vYFLrtTFywAY3nT4WQzUsTLQMDhahahT+/1bnRZ1iD7mEYSKnkQdl6YBS
-	 DC4/35m+AdkB4WhNA9YB5ImqIxzWJRLEEojC7SjyFNcWyQQpGOMg/RSwHiIffHsAja
-	 7ycoX7qSYxOKJf6vMEzBwG9rXhlRRl65x4GcIkpM=
+	b=QnEYeYkfOWV8bjy2OPae3JxIgqqiIJgaJSPnhULxvuNdjCKCDnLQ9Uo9kFsVC6YsL
+	 1NHUiU1Jl5Ii3Kcb1gYAbhYV4wHXPvFM1eCAvud28c8EMHMKuxDy54KM8P6YNC7eTL
+	 w2Num6xCF9ckjOsLC7V+n9VE/LTo0wJWbqGwOms0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Davison <andy@dvsn.net>,
-	Takashi Iwai <tiwai@suse.de>,
+	Alexei Starovoitov <ast@kernel.org>,
+	KaFai Wan <kafai.wan@linux.dev>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Eduard Zingerman <eddyz87@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 020/555] ALSA: hda: Fix [codec] ID matching in patch files for IDs with bit 31 set
-Date: Fri,  4 Dec 2026 19:01:03 +0900
-Message-ID: <20261204100604.976013570@linuxfoundation.org>
+Subject: [PATCH 6.12 038/555] bpf: Introduce jit_required flag and remove bpf_prog_has_kfunc_call()
+Date: Fri,  4 Dec 2026 19:01:21 +0900
+Message-ID: <20261204100607.262185105@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,64 +71,146 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Davison <andy@dvsn.net>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
 
-[ Upstream commit fda103c1432f344e1cd548f346d157b1e67ee7c5 ]
+[ Upstream commit 9a6df65d5c6a9947ddab4e563e329720f44b8747 ]
 
-parse_codec_mode() reads the vendor and subsystem IDs of a patch file's
-[codec] line into an int, and skips the check when the value is zero or
-negative, as documented. An ID with bit 31 set, such as SigmaTel's
-0x8384xxxx or Intel's 0x8086xxxx, comes out negative, so it is taken as
-a wildcard and the section is applied to every codec instead of the one
-it names.
+Introduce a 'jit_required' bitfield flag in struct bpf_prog to track
+whether a BPF program strictly requires the JIT compiler to run. This
+prevents a dangerous runtime fallback to the interpreter for features
+that are only implemented in the JIT compiler.
 
-This was seen on an OpenPeak OpenFrame 2 with an IDT 92HD75B2X5
-(0x111d7608). A patch file written for the STAC9202 (0x83847632) in the
-related OpenFrame 1 was applied to it, swapping the headphone and
-speaker pin configurations, so auto-mute never muted the speaker.
+Currently, bpf_prog_has_kfunc_call() is used only for kernel function
+calls, replace the kfunc-specific helper with the new 'jit_required'
+flag. This makes it easy to support other JIT-only BPF features, such
+as inlined helpers.
 
-Read the IDs as long long, so real IDs are compared exactly. Values
-written as negative numbers (e.g. -1) still act as wildcards, as
-documented; a hex value such as 0xffffffff is now compared as written.
-
-Tested on 6.18.60 on an OpenFrame 2, with a rebuilt snd-hda-codec and
-the STAC9202 patch file: user_pin_configs stays empty for the IDT codec,
-and the headphone and line-out pins are assigned as the BIOS sets them.
-Not tested on a STAC9202 itself.
-
-The bug was tracked down and this fix written with an AI coding
-assistant (Claude Code, Claude Opus 5.5), which also ran the tests
-above. I have reviewed the change and the tests.
-
-Fixes: ef940b0403d4 ("ALSA: hda - Allow patching with any vendor/subsystem ids")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrew Davison <andy@dvsn.net>
-Link: https://patch.msgid.link/20261106175518.18629-1-andy@dvsn.net
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Suggested-by: KaFai Wan <kafai.wan@linux.dev>
+Suggested-by: Leon Hwang <leon.hwang@linux.dev>
+Acked-by: Leon Hwang <leon.hwang@linux.dev>
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
+[edit]
+  Adapt the bpf_fixup_call_args() change to fixup_call_args() in
+  kernel/bpf/verifier.c, and the __bpf_prog_select_runtime() change to
+  bpf_prog_select_runtime() in kernel/bpf/core.c.
+Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/hda_sysfs.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ include/linux/bpf.h   |  9 ++-------
+ kernel/bpf/core.c     |  7 ++-----
+ kernel/bpf/verifier.c | 12 ++++--------
+ 3 files changed, 8 insertions(+), 20 deletions(-)
 
-diff --git a/sound/pci/hda/hda_sysfs.c b/sound/pci/hda/hda_sysfs.c
-index c6081f3c1ccd8..47b29e163ac0c 100644
---- a/sound/pci/hda/hda_sysfs.c
-+++ b/sound/pci/hda/hda_sysfs.c
-@@ -520,11 +520,12 @@ static inline int strmatch(const char *a, const char *b)
- static void parse_codec_mode(char *buf, struct hda_bus *bus,
- 			     struct hda_codec **codecp)
- {
--	int vendorid, subid, caddr;
-+	long long vendorid, subid;
-+	int caddr;
- 	struct hda_codec *codec;
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 98f816a37d3be..f2df5c47bef74 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1587,8 +1587,9 @@ struct bpf_prog_aux {
  
- 	*codecp = NULL;
--	if (sscanf(buf, "%i %i %i", &vendorid, &subid, &caddr) == 3) {
-+	if (sscanf(buf, "%lli %lli %i", &vendorid, &subid, &caddr) == 3) {
- 		list_for_each_codec(codec, bus) {
- 			if ((vendorid <= 0 || codec->core.vendor_id == vendorid) &&
- 			    (subid <= 0 || codec->core.subsystem_id == subid) &&
+ struct bpf_prog {
+ 	u16			pages;		/* Number of allocated pages */
+-	u16			jited:1,	/* Is our filter JIT'ed? */
++	u32			jited:1,	/* Is our filter JIT'ed? */
+ 				jit_requested:1,/* archs need to JIT the prog */
++				jit_required:1, /* program strictly requires JIT compiler */
+ 				gpl_compatible:1, /* Is filter GPL compatible? */
+ 				cb_access:1,	/* Is control block accessed? */
+ 				dst_needed:1,	/* Do we need dst entry? */
+@@ -2694,7 +2695,6 @@ const struct bpf_func_proto *bpf_base_func_proto(enum bpf_func_id func_id,
+ 						 const struct bpf_prog *prog);
+ void bpf_task_storage_free(struct task_struct *task);
+ void bpf_cgrp_storage_free(struct cgroup *cgroup);
+-bool bpf_prog_has_kfunc_call(const struct bpf_prog *prog);
+ const struct btf_func_model *
+ bpf_jit_find_kfunc_model(const struct bpf_prog *prog,
+ 			 const struct bpf_insn *insn);
+@@ -2963,11 +2963,6 @@ static inline void bpf_task_storage_free(struct task_struct *task)
+ {
+ }
+ 
+-static inline bool bpf_prog_has_kfunc_call(const struct bpf_prog *prog)
+-{
+-	return false;
+-}
+-
+ static inline const struct btf_func_model *
+ bpf_jit_find_kfunc_model(const struct bpf_prog *prog,
+ 			 const struct bpf_insn *insn)
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index de2c0ffb30252..f94524481f27b 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -122,6 +122,7 @@ struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flag
+ 	fp->aux = aux;
+ 	fp->aux->prog = fp;
+ 	fp->jit_requested = ebpf_jit_enabled();
++	fp->jit_required = IS_ENABLED(CONFIG_BPF_JIT_ALWAYS_ON);
+ 	fp->blinding_requested = bpf_jit_blinding_enabled(fp);
+ #ifdef CONFIG_CGROUP_BPF
+ 	aux->cgroup_atype = CGROUP_BPF_ATTACH_TYPE_INVALID;
+@@ -2531,15 +2532,11 @@ struct bpf_prog *bpf_prog_select_runtime(struct bpf_prog *fp, int *err)
+ 	/* In case of BPF to BPF calls, verifier did all the prep
+ 	 * work with regards to JITing, etc.
+ 	 */
+-	bool jit_needed = false;
++	bool jit_needed = fp->jit_required;
+ 
+ 	if (fp->bpf_func)
+ 		goto finalize;
+ 
+-	if (IS_ENABLED(CONFIG_BPF_JIT_ALWAYS_ON) ||
+-	    bpf_prog_has_kfunc_call(fp))
+-		jit_needed = true;
+-
+ 	if (!bpf_prog_select_interpreter(fp))
+ 		jit_needed = true;
+ 
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index a5ffecbaa7bf9..f25dfaecb3732 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -2974,6 +2974,8 @@ static int add_kfunc_call(struct bpf_verifier_env *env, u32 func_id, s16 offset)
+ 		prog_aux->kfunc_tab = tab;
+ 	}
+ 
++	env->prog->jit_required = 1;
++
+ 	/* func_id == 0 is always invalid, but instead of returning an error, be
+ 	 * conservative and wait until the code elimination pass before returning
+ 	 * error, so that invalid calls that get pruned out can be in BPF programs
+@@ -3082,11 +3084,6 @@ static void sort_kfunc_descs_by_imm_off(struct bpf_prog *prog)
+ 	     kfunc_desc_cmp_by_imm_off, NULL);
+ }
+ 
+-bool bpf_prog_has_kfunc_call(const struct bpf_prog *prog)
+-{
+-	return !!prog->aux->kfunc_tab;
+-}
+-
+ const struct btf_func_model *
+ bpf_jit_find_kfunc_model(const struct bpf_prog *prog,
+ 			 const struct bpf_insn *insn)
+@@ -20970,7 +20967,6 @@ static int fixup_call_args(struct bpf_verifier_env *env)
+ #ifndef CONFIG_BPF_JIT_ALWAYS_ON
+ 	struct bpf_prog *prog = env->prog;
+ 	struct bpf_insn *insn = prog->insnsi;
+-	bool has_kfunc_call = bpf_prog_has_kfunc_call(prog);
+ 	int i, depth;
+ #endif
+ 	int err = 0;
+@@ -20984,8 +20980,8 @@ static int fixup_call_args(struct bpf_verifier_env *env)
+ 			return err;
+ 	}
+ #ifndef CONFIG_BPF_JIT_ALWAYS_ON
+-	if (has_kfunc_call) {
+-		verbose(env, "calling kernel functions are not allowed in non-JITed programs\n");
++	if (prog->jit_required) {
++		verbose(env, "program requires BPF JIT compiler but it is not available\n");
+ 		return -EINVAL;
+ 	}
+ 	if (env->subprog_cnt > 1 && env->prog->aux->tail_call_reachable) {
 -- 
 2.53.0
 
