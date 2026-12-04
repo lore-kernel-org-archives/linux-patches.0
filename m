@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388714;
-	b=JhRur5+dgJKcQkxeTVXIomh6RxuNcrcJ2eehr9TdPYFgqWsS9ifYxpRJVPGKjysr4L3v
-	 uqDP0GatU+UAmuacowetKvH4RxHv4mMUl/YMguofq3INm/6OuzEvfDlC3/2IILxNGU4sU
-	 eP/ws4Oy64GoPxSSjMwL5XV4mysz7DXomsG3Z/cM0ZiCFk5m+HnkSUSfBAOjLlDniCLLF
-	 kOHtZaZ/rKLcIaSOqUTovHxmPD13iTzOVguH7uQ/IvFvmXsziU7SOJajCMSLrn+trvlwx
-	 DQrGpLbA7eDhzIGSFQXx2oIXUBL8zGGX8IfaEK/NF2l2Ty6O3Bztdu9VvSSzKJA0Ynw==
+	t=1796388717;
+	b=PmoddgSDAnFNwI7OGlYViptyFhbs13PyNhe+R7WrEWvqy5I9C36rl0HpkC/IVH8964ME
+	 NYmcsOCgRFEh0t7xmf3bk84tV3CQmOTKYhskrxDJL6Hi/qLfsMAD6rUJ+8hmtLDUEY25s
+	 XhR6Sj/om/yhw92bTeQzN63tLUizJTvfPYX5dWs5xaNUqnjGJjBkO7JbSbM/e8nDQnwtR
+	 FrQdMKsJ40/uvXFA/p+kX9NNuzzG+YjbK8nEG647r7kwn1uQ/QF1dM60iBjRmhyEwAa23
+	 pTsJd9xO41y3n59mM0uPWows8x+HV4REtPJaTWWq2w4Iuk1aLhwkjOIQXE1/4Hzp0qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388717;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sXc953OsjoRGImy3CBXgIXqCCGxzv8abbQXWgAuLRDM=;
-	b=KaIEBC2d5q0NcVUlxS5vnvpKjBfrSefLsqoXAJp0dnuY95lGDRDoHeFlGGduRLz+DSGC
-	 2uFncTcHOlo8OszAHamyyrmSYJdLvHdAF8stIQxg32Lg3Nl2BYJWp5pLsEiOCsp74MfBC
-	 R79stJPWfyEg5f/FGObv79tYBdm/WV+7q7RT3G5tQ/R6YPK9euqt0s1CZCAiwbt2xZiiC
-	 oaJR2NtjoLqHAvx9WJCCKiNCSxccsajW+6HxOV+HYEw3UVFz5B6zC3ppsLiqgyaSQbzL/
-	 5ztiUy2NsR281yEj3yiMbBGYr1TDRlz9Rw4ITf6X7g/3FsQ7bACZybt8AvoLPEYhqtQ==
+	bh=RFy9WvwoNaQSzy7IFjB688gfnBWXpeNiJ0xc4Ukd17o=;
+	b=Jos2tqXxTvhWZ0q4yyHO88W8rkTZe0IJrJH9hFMg2/JjtDcguQOn2FtBEYVyYk3Gg3m1
+	 uV+VNhVtiNFOdp9+chtXTl/20ZOhLigG+c9qsCuG6TusYEfhGfcHkoj+IikB8qDw93WPP
+	 7CRQ2GqG6faFBHBjQ6nVbVBuemBGnUH/VJdvFdrUvBFw8hwHkk+nbQN/GkaD2mKDPkjuA
+	 hv5BGy/GbwOQcIyKKb2DvNb1+qDPMd8XfLw74JeXRVM2/DLZjnlK0/1AvbFRNp74R2SEp
+	 zNcvjdOnGxj1IPxyeK6TQ/zPWZfwaRf2hsrhxXQiCD0WF1bzOfkyuHuTh0VyXcdzVBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sss5NK9H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1BV+f0U3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D034F606A32C;
-	Fri,  4 Dec 2026 12:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788DC606A33C;
+	Fri,  4 Dec 2026 12:51:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sss5NK9H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1885B1F000C2;
-	Fri,  4 Dec 2026 12:51:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1BV+f0U3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0CDF1F0092C;
+	Fri,  4 Dec 2026 12:51:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388714;
-	bh=sXc953OsjoRGImy3CBXgIXqCCGxzv8abbQXWgAuLRDM=;
+	s=korg; t=1796388717;
+	bh=RFy9WvwoNaQSzy7IFjB688gfnBWXpeNiJ0xc4Ukd17o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sss5NK9HsyJGzCqZiMcEIQ4Kb+ND8Ddctt9lv2O1tzqN4WjJWyKydENjYQKvQ7Ern
-	 DA9WSO5KaqwSwU9KY1LlOq0OciFeEt6D1z/9r5cbiSFnU39v7w4JBObZfInXm8to/t
-	 7weCJYFgnohfKptrs8mRp1Y7vhXgG8lq5KvYSrDA=
+	b=1BV+f0U3Qgpx8VC1a0FYlIRtkMdIAebSrRCqiWGQI1+5O/DqGwXhaGDymJ26moTE5
+	 CmvmlpIbSFWYGIQWxqMS7Iyd/XyEHIMQaRaOgvrCaKjrfMn8uLmd+jAYNAC1I7dfDg
+	 COHAKZw9KcXnXP7OkakzAPoWd3TZq8jXm5rw1OtQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0726/1059] tracing/probes: Enable newly appended probe when target event is enabled
-Date: Fri,  4 Dec 2026 19:04:17 +0900
-Message-ID: <20261204100702.777139043@linuxfoundation.org>
+Subject: [PATCH 6.1 0727/1059] wifi: mac80211_hwsim: ignore non-generic netlink releases
+Date: Fri,  4 Dec 2026 19:04:18 +0900
+Message-ID: <20261204100702.802043619@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,134 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-[ Upstream commit 72d3a5cb0cd7335553549aaffecc683e3ecc0c43 ]
+[ Upstream commit 989f47c56e48d442d79497a25ed946d029c4dc53 ]
 
-Unlike kprobe events, fprobe and uprobe events only register their
-underlying probes when the trace event is enabled. When a new probe is
-appended to an existing multiprobe fprobe or uprobe event that is
-already enabled, the appended probe is linked into the event's probe
-list without being registered.
+Closing an unrelated netlink socket can remove mac80211_hwsim radios or
+clear the active wmediumd registration when its port ID matches a generic
+netlink socket.
 
-As a result, the newly appended probe never fires until the event is
-disabled and re-enabled. Moreover, disabling an fprobe event calls
-unregister_fprobe() on the unregistered fprobe, and opening or closing a
-perf event on an enabled uprobe event dereferences a NULL tu->uprobe in
-uprobe_apply().
+mac80211_hwsim_netlink_notify() handles every NETLINK_URELEASE event,
+but netlink port IDs are scoped by protocol. The notifier therefore treats
+a release from another protocol as a MAC80211_HWSIM socket release.
 
-Register and enable the newly appended fprobe or uprobe immediately when
-the target event is already enabled.
+Ignore release notifications unless they come from NETLINK_GENERIC.
 
-Link: https://lore.kernel.org/all/179455849798.403392.135678786198324285.stgit@devnote2/
+LLM assistance was used to find the bug and review.
 
-Fixes: 41af3cf587f4 ("tracing/uprobe: Add multi-probe per uprobe event support")
-Fixes: 2db832ec9090 ("tracing: fprobe-events: Register fprobe-events only when it is enabled")
+Fixes: 7882513bacb1 ("mac80211_hwsim driver support userspace frame tx/rx")
+Fixes: e9ed49bf4c2c ("mac80211-hwsim: Add support for HWSIM_ATTR_DESTROY_RADIO_ON_CLOSE")
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Adapted to the older uprobe API: the filter callback keeps its ctx argument, and trace_uprobe_enable() uses tu->inode with uprobe_register()/uprobe_register_refctr() instead of struct uprobe pointers. The fprobe hunks are dropped. ]
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261028141751.6728-2-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_uprobe.c | 71 +++++++++++++++++++++++--------------
- 1 file changed, 45 insertions(+), 26 deletions(-)
+ drivers/net/wireless/mac80211_hwsim.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
-index 4e50f405dc4d9..e7adb8d702612 100644
---- a/kernel/trace/trace_uprobe.c
-+++ b/kernel/trace/trace_uprobe.c
-@@ -442,6 +442,36 @@ static bool trace_uprobe_has_same_uprobe(struct trace_uprobe *orig,
- 	return false;
- }
- 
-+typedef bool (*filter_func_t)(struct uprobe_consumer *self,
-+				enum uprobe_filter_ctx ctx,
-+				struct mm_struct *mm);
-+
-+#ifdef CONFIG_PERF_EVENTS
-+static bool uprobe_perf_filter(struct uprobe_consumer *uc,
-+				enum uprobe_filter_ctx ctx, struct mm_struct *mm);
-+#else
-+#define uprobe_perf_filter NULL
-+#endif
-+
-+static int trace_uprobe_enable(struct trace_uprobe *tu, filter_func_t filter)
-+{
-+	int ret;
-+
-+	tu->consumer.filter = filter;
-+	tu->inode = d_real_inode(tu->path.dentry);
-+
-+	if (tu->ref_ctr_offset)
-+		ret = uprobe_register_refctr(tu->inode, tu->offset,
-+				tu->ref_ctr_offset, &tu->consumer);
-+	else
-+		ret = uprobe_register(tu->inode, tu->offset, &tu->consumer);
-+
-+	if (ret)
-+		tu->inode = NULL;
-+
-+	return ret;
-+}
-+
- static int append_trace_uprobe(struct trace_uprobe *tu, struct trace_uprobe *to)
+diff --git a/drivers/net/wireless/mac80211_hwsim.c b/drivers/net/wireless/mac80211_hwsim.c
+index 8ebc76cbb0d98..7b076fab1f1d1 100644
+--- a/drivers/net/wireless/mac80211_hwsim.c
++++ b/drivers/net/wireless/mac80211_hwsim.c
+@@ -5412,7 +5412,7 @@ static int mac80211_hwsim_netlink_notify(struct notifier_block *nb,
  {
- 	int ret;
-@@ -461,10 +491,22 @@ static int append_trace_uprobe(struct trace_uprobe *tu, struct trace_uprobe *to)
+ 	struct netlink_notify *notify = _notify;
  
- 	/* Append to existing event */
- 	ret = trace_probe_append(&tu->tp, &to->tp);
--	if (!ret)
--		dyn_event_add(&tu->devent, trace_probe_event_call(&tu->tp));
-+	if (ret)
-+		return ret;
+-	if (state != NETLINK_URELEASE)
++	if (state != NETLINK_URELEASE || notify->protocol != NETLINK_GENERIC)
+ 		return NOTIFY_DONE;
  
--	return ret;
-+	if (trace_probe_is_enabled(&tu->tp)) {
-+		ret = trace_uprobe_enable(tu,
-+			trace_probe_test_flag(&tu->tp, TP_FLAG_PROFILE) ?
-+			uprobe_perf_filter : NULL);
-+		if (ret) {
-+			trace_probe_unlink(&tu->tp);
-+			return ret;
-+		}
-+	}
-+
-+	dyn_event_add(&tu->devent, trace_probe_event_call(&tu->tp));
-+
-+	return 0;
- }
- 
- /*
-@@ -1076,29 +1118,6 @@ print_uprobe_event(struct trace_iterator *iter, int flags, struct trace_event *e
- 	return trace_handle_return(s);
- }
- 
--typedef bool (*filter_func_t)(struct uprobe_consumer *self,
--				enum uprobe_filter_ctx ctx,
--				struct mm_struct *mm);
--
--static int trace_uprobe_enable(struct trace_uprobe *tu, filter_func_t filter)
--{
--	int ret;
--
--	tu->consumer.filter = filter;
--	tu->inode = d_real_inode(tu->path.dentry);
--
--	if (tu->ref_ctr_offset)
--		ret = uprobe_register_refctr(tu->inode, tu->offset,
--				tu->ref_ctr_offset, &tu->consumer);
--	else
--		ret = uprobe_register(tu->inode, tu->offset, &tu->consumer);
--
--	if (ret)
--		tu->inode = NULL;
--
--	return ret;
--}
--
- static void __probe_event_disable(struct trace_probe *tp)
- {
- 	struct trace_uprobe *tu;
+ 	remove_user_radios(notify->portid);
 -- 
 2.53.0
 
