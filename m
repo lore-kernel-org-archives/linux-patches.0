@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379346;
-	b=BmPYefy4DpAhbQiq2tsEmTAniLmB9iZPSIWGSi1qMUR6CTr7uwYX1bekqzkuiBaKJU+W
-	 bu7a0MkM+328XsSPxr6b2VLckyKKweHEDSLxy2yYi5nRwdSAN+DkqEteRJiVPKWflbte1
-	 AzD9tOr5kzUJOH+czhWOUUDokPxrsOn4vT8WAxsMvu94ThxFAsqmhKeyjQeL/+/FT/68/
-	 kuHIeKTkd4M1kYDIaopeVSnM1SPPRPw96hJgt+pA+PRMbQ79mlQO+AU1xSHUGwmtRyxBG
-	 CzXSE4D4CHYH5Txhn2dQOpxnMjuRo6bYdMqBHCGzDqXYuldbTvLb7cBqUGH/Qki1KSQ==
+	t=1796379348;
+	b=00CU/a2yaAHSEoK39cPIkulw9j4gHjwF77OhgXhOLJt5NBKeaHqrhszmBc2fKHxOPEDG
+	 gmx3GXsGqVtqAm09EocodBkkqesjYq7juFRJ1zUTvDJr8spt7LZLwZ0AjCfNk3vingr7l
+	 fNZtykgfP4Ss8kACnbEhBytZJMK+5lsVVTyI9wZ38TuZaLJ0Z+MwAhADvl2dCM1S20pRy
+	 5Qt7xRtSG6idpz3r+qJAFRCmJsmfirUnlsjKVUmEE2NgvHUCnYv96y+cr/QQWe3+BN3oI
+	 3jSIzOiARLEIdZvY+YkDA5LRCW910o/gtLcPSP1zo+Bqdbl8LmizIaCV2gI/n30joEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BmslY+fz4L3SYtMD8dLnKkpTxes6hm9ahxsYujksqYU=;
-	b=tNf4C6Hnvp6nn27/Jj1hvqwHNiLXqC/ytoQd68BLFNGe6cOS/rNNvzYm+fz9CNnD9EEb
-	 4Dq7rgAgZh5m+dE4Odw0S6bqelrPCd+m/7y3eMQwJcyzEsWg+oE/7Jp+5Qhq2kWU9y5UP
-	 8KL1YjoDydvHkedGdtOlYPMujtCWU44BvE4J4N9Z3BikhvCryOYC4fKqH+eBNEkKbPK00
-	 0rjcIWf24tj0PHkPtDwl6+IbXIO1fS1c2mEJwRdlFUqcUGne2qD0pFy1YJmZ8js2R4w4O
-	 nMs8PwbLHOBRFcPEbJxoHCUr3o1e8zQD/jvyQ1XTxDEZyhw74/2r1fR06uxr/Mo3SEw==
+	bh=o4LY6wx7J5PjFg4oX3cIPrQLHFpXr1R/q7qXmfnBm3E=;
+	b=qeirnoRCMlUq6BQl37YD7xnGL3I4z7icsHH3cgjFVaZ97Dn0Ff+b3QqGOE/3dzynkvH2
+	 +0wBfSjX+8x2HQV+m6LblmC9RLL454k0MzMYem5sb/phUNWlAnfYcHxuAAmamykEv3NYK
+	 b6jqU0bw7sm8r5OA9rlsRmBnhiOtgb9rkarTpClDKdUmKOVLGulHurDIJbd9mSGq5MiKc
+	 C+sC4pSkoo3o8CaXTQx0Q/iF0Sw+bZy1KWoeWuS0EPGdzdG2NNFLPRelBzeask09vyAF8
+	 jVGJbqVQ/WYh3t1tUF01/ea2jmtz/j6SH0JO0ATpWUREcJEyu1t/A7HFfuqoslJmSeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VqtUdbw0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06IN3if8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66427606A32F;
-	Fri,  4 Dec 2026 10:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B08606A32C;
+	Fri,  4 Dec 2026 10:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VqtUdbw0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E2C1F000CE;
-	Fri,  4 Dec 2026 10:15:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06IN3if8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192C61F00931;
+	Fri,  4 Dec 2026 10:15:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379346;
-	bh=BmslY+fz4L3SYtMD8dLnKkpTxes6hm9ahxsYujksqYU=;
+	s=korg; t=1796379348;
+	bh=o4LY6wx7J5PjFg4oX3cIPrQLHFpXr1R/q7qXmfnBm3E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VqtUdbw0LmqvVgVIRKRnm3rlt36bhL0gIuNnUN+9uwH/uq07H0cv2FDe+pVgLYrWI
-	 9+l585sRT1uvqWXqxxz1qfNBGuqMhZXJ2WYUv4UwPN+n5GfJJhMWMtlB2NGw1EoEa3
-	 ITrrt2yH+iR/S8MFTtA7ybEDZegFgemS84DGlZB8=
+	b=06IN3if8qk8dTez1we+RFwRfxPfbUsRJJ0CMoImZDX1IBayrojMupppKt9sOcop6q
+	 uuFwursLlF170okWBIJEfzcdMkY+KpElwQ3RVMc61YlR39l1WT30RtCj5d0RMUlWrZ
+	 2G5et9aNmnKRocRLhPsnRlcEv+r+5ULiokE1sUdo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Debarghya Kundu <debarghyak@google.com>,
 	Pin-yen Lin <treapking@google.com>,
+	Joshua Washington <joshwash@google.com>,
+	Jordan Rhee <jordanrhee@google.com>,
 	Harshitha Ramamurthy <hramamurthy@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 022/703] gve: Fix race between stats query and queue reconfig
-Date: Fri,  4 Dec 2026 18:58:41 +0900
-Message-ID: <20261204100628.150225627@linuxfoundation.org>
+Subject: [PATCH 6.18 023/703] gve: Block invalid ring sizes when device options are 0
+Date: Fri,  4 Dec 2026 18:58:42 +0900
+Message-ID: <20261204100628.176823891@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -72,252 +73,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Pin-yen Lin <treapking@google.com>
 
-[ Upstream commit 7de69da15088ac2add08eb2b5f5c0a79fd461c1e ]
+[ Upstream commit edc9a730ad3c98662047a76db2d7f26ea4350b2e ]
 
-Fix a concurrency bug where network statistics queries race with queue
-reconfiguration or interface teardown, causing a Use-After-Free (UAF) or
-NULL pointer dereference.
-
-Currently, statistics queries access priv->tx and priv->rx without
-locking. When an interface is brought down or reconfigured,
-gve_queues_mem_remove() frees these arrays. A concurrent stats query
-can dereference freed queue structures and crash the kernel.
+On older device versions, minimum ring sizes in the device option are
+reported as 0. The driver imports these 0 values, allowing userspace
+(`ethtool -G`) to request invalidly small ring sizes.
 
 This issue was discovered and actually triggered by the
-drivers/net/stats.py selftest. When an interface was brought down,
-querying per-queue statistics via Netlink caused a kernel NULL pointer
-dereference in gve_get_rx_queue_stats():
+drivers/net/ring_reconfig.py selftest (ringparam test case). Halving the
+ring size down to 1 triggered a kernel NULL pointer dereference in
+gve_tx_alloc_rings_dqo():
 
-  BUG: kernel NULL pointer dereference, address: 00000000000000a0
-  RIP: 0010:gve_get_rx_queue_stats+0x17/0x50 [gve]
+  BUG: kernel NULL pointer dereference, address: 0000000000000002
+  RIP: 0010:gve_tx_alloc_rings_dqo+0x1c4/0x510 [gve]
   Call Trace:
    <TASK>
-   netdev_stat_queue_sum+0x11c/0x250
-   netdev_nl_stats_by_netdev+0x21b/0x2d0
-   netdev_nl_qstats_get_dumpit+0xd2/0x220
-   genl_dumpit+0x32/0x90
-   netlink_dump+0x1d2/0x450
-   __netlink_dump_start+0x1db/0x2a0
-   genl_family_rcv_msg_dumpit+0x9b/0x100
+   gve_queues_mem_alloc+0x29/0xa0 [gve]
+   gve_adjust_config+0x1b/0x140 [gve]
+   gve_set_ringparam+0x1f4/0x250 [gve]
+   ethnl_set_rings+0x260/0x440
    ...
 
-The per-queue stats callbacks run under the netdev instance lock, so
-this NULL dereference is not a race; it happens on any query while the
-interface is down.
-
-Additionally, concurrent stats queries during queue reconfiguration can
-race with gve_queues_mem_remove(), causing a Use-After-Free.
-This affects gve_get_stats(), which does not hold the instance lock.
-gve_handle_report_stats() also runs without it; it is stopped before
-queue teardown, but can still read priv->rx[idx] while the single-queue
-restart path rewrites it.
-
-Fix this by introducing stats_lock to serialize stats queries against
-queue teardown. In gve_queues_mem_remove(), queue pointers are set to
-NULL under stats_lock before freeing. Stats readers acquire the lock
-and verify pointers are non-NULL before reading counters.
-The per-queue stats callbacks already run under the instance lock, but
-take stats_lock as well for consistency.
-The single-queue restart path also rewrites priv->rx[idx] in place, so
-gve_rx_queue_stop() and gve_rx_queue_start() do those writes under
-stats_lock as well.
+Fix this by falling back to the driver's default minimum ring sizes
+(GVE_DEFAULT_MIN_RX_RING_SIZE and GVE_DEFAULT_MIN_TX_RING_SIZE) whenever
+the device option reports minimum ring sizes as 0.
+The device reports either both minimum ring sizes or neither, so a
+single fallback for both is sufficient.
 
 This change was tested using the DQO RDA queue format.
 
 Cc: stable@vger.kernel.org
-Fixes: f5cedc84a30d ("gve: Add transmit and receive support")
-Fixes: 2e5e0932dff5 ("gve: add support for basic queue stats")
-Co-developed-by: Debarghya Kundu <debarghyak@google.com>
-Signed-off-by: Debarghya Kundu <debarghyak@google.com>
+Fixes: ed4fb326947d ("gve: add support to read ring size ranges from the device")
 Signed-off-by: Pin-yen Lin <treapking@google.com>
+Reviewed-by: Joshua Washington <joshwash@google.com>
+Reviewed-by: Jordan Rhee <jordanrhee@google.com>
 Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Link: https://patch.msgid.link/20261109182036.2910559-2-hramamurthy@google.com
+Link: https://patch.msgid.link/20261109182036.2910559-4-hramamurthy@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adjusted context in gve_queues_start() and gve_queues_mem_remove() because this tree lacks the qpl, header-split and packet-buffer-size lines, so the unlock follows rx_desc_cnt. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/google/gve/gve.h      |  5 +++
- drivers/net/ethernet/google/gve/gve_main.c | 43 ++++++++++++++++++++--
- 2 files changed, 44 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/google/gve/gve_adminq.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index f0bc910dd6d44..2aecaf892d659 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -877,6 +877,11 @@ struct gve_priv {
- 	struct workqueue_struct *gve_wq;
- 	struct work_struct service_task;
- 	struct work_struct stats_report_task;
-+	/* Protects the priv->tx/priv->rx arrays, the in-place rewrite of
-+	 * priv->rx[idx] and the queue counts against stats readers that do
-+	 * not hold the netdev instance lock.
-+	 */
-+	spinlock_t stats_lock;
- 	unsigned long service_task_flags;
- 	unsigned long state_flags;
+diff --git a/drivers/net/ethernet/google/gve/gve_adminq.c b/drivers/net/ethernet/google/gve/gve_adminq.c
+index 367a9f0e89b5c..bcd9a340cefc2 100644
+--- a/drivers/net/ethernet/google/gve/gve_adminq.c
++++ b/drivers/net/ethernet/google/gve/gve_adminq.c
+@@ -189,7 +189,9 @@ void gve_parse_device_option(struct gve_priv *priv,
+ 		*dev_op_modify_ring = (void *)(option + 1);
  
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 9b1f8933813cb..66a3b526b5a6f 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -113,6 +113,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
- 	int num_tx_queues;
- 	int ring;
- 
-+	spin_lock_bh(&priv->stats_lock);
- 	num_tx_queues = gve_num_tx_queues(priv);
- 	if (priv->rx) {
- 		for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
-@@ -140,6 +141,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
- 			s->tx_bytes += bytes;
- 		}
- 	}
-+	spin_unlock_bh(&priv->stats_lock);
- }
- 
- static int gve_alloc_flow_rule_caches(struct gve_priv *priv)
-@@ -1343,9 +1345,13 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
- 	struct gve_rx_alloc_rings_cfg rx_alloc_cfg = {0};
- 
- 	gve_get_curr_alloc_cfgs(priv, &tx_alloc_cfg, &rx_alloc_cfg);
--	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
-+
-+	spin_lock_bh(&priv->stats_lock);
- 	priv->tx = NULL;
- 	priv->rx = NULL;
-+	spin_unlock_bh(&priv->stats_lock);
-+
-+	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
- }
- 
- /* The passed-in queue memory is stored into priv and the queues are made live.
-@@ -1359,6 +1365,7 @@ static int gve_queues_start(struct gve_priv *priv,
- 	int err;
- 
- 	/* Record new resources into priv */
-+	spin_lock_bh(&priv->stats_lock);
- 	priv->tx = tx_alloc_cfg->tx;
- 	priv->rx = rx_alloc_cfg->rx;
- 
-@@ -1368,10 +1375,11 @@ static int gve_queues_start(struct gve_priv *priv,
- 	priv->rx_cfg = *rx_alloc_cfg->qcfg_rx;
- 	priv->tx_desc_cnt = tx_alloc_cfg->ring_size;
- 	priv->rx_desc_cnt = rx_alloc_cfg->ring_size;
-+	gve_init_sync_stats(priv);
-+	spin_unlock_bh(&priv->stats_lock);
- 
- 	gve_tx_start_rings(priv, gve_num_tx_queues(priv));
- 	gve_rx_start_rings(priv, rx_alloc_cfg->qcfg_rx->num_queues);
--	gve_init_sync_stats(priv);
- 
- 	err = netif_set_real_num_tx_queues(dev, priv->tx_cfg.num_queues);
- 	if (err)
-@@ -2265,6 +2273,7 @@ void gve_handle_report_stats(struct gve_priv *priv)
- 	if (!gve_get_report_stats(priv))
- 		return;
- 
-+	spin_lock_bh(&priv->stats_lock);
- 	be64_add_cpu(&priv->stats_report->written_count, 1);
- 	/* tx stats */
- 	if (priv->tx) {
-@@ -2329,6 +2338,7 @@ void gve_handle_report_stats(struct gve_priv *priv)
- 			};
- 		}
- 	}
-+	spin_unlock_bh(&priv->stats_lock);
- }
- 
- /* Handle NIC status register changes, reset requests and report stats */
-@@ -2601,8 +2611,10 @@ static int gve_rx_queue_stop(struct net_device *dev, void *per_q_mem, int idx)
- 	gve_turnup_and_check_status(priv);
- 
- 	gve_per_q_mem = (struct gve_rx_ring *)per_q_mem;
-+	spin_lock_bh(&priv->stats_lock);
- 	*gve_per_q_mem = priv->rx[idx];
- 	memset(&priv->rx[idx], 0, sizeof(priv->rx[idx]));
-+	spin_unlock_bh(&priv->stats_lock);
- 	return 0;
- }
- 
-@@ -2656,7 +2668,9 @@ static int gve_rx_queue_start(struct net_device *dev,
- 		return -EAGAIN;
- 
- 	gve_per_q_mem = (struct gve_rx_ring *)per_q_mem;
-+	spin_lock_bh(&priv->stats_lock);
- 	priv->rx[idx] = *gve_per_q_mem;
-+	spin_unlock_bh(&priv->stats_lock);
- 
- 	/* Single-queue creation requires quiescence on all queues */
- 	gve_turndown(priv);
-@@ -2692,7 +2706,9 @@ static int gve_rx_queue_start(struct net_device *dev,
- 	 * which needs the rtnl lock, will not run till this func returns and
- 	 * its caller gives up the lock.
- 	 */
-+	spin_lock_bh(&priv->stats_lock);
- 	memset(&priv->rx[idx], 0, sizeof(priv->rx[idx]));
-+	spin_unlock_bh(&priv->stats_lock);
- 	return err;
- }
- 
-@@ -2708,9 +2724,15 @@ static void gve_get_rx_queue_stats(struct net_device *dev, int idx,
- 				   struct netdev_queue_stats_rx *rx_stats)
- {
- 	struct gve_priv *priv = netdev_priv(dev);
--	struct gve_rx_ring *rx = &priv->rx[idx];
-+	struct gve_rx_ring *rx;
- 	unsigned int start;
- 
-+	spin_lock_bh(&priv->stats_lock);
-+	if (!priv->rx)
-+		goto unlock;
-+
-+	rx = &priv->rx[idx];
-+
- 	do {
- 		start = u64_stats_fetch_begin(&rx->statss);
- 		rx_stats->packets = rx->rpackets;
-@@ -2718,20 +2740,32 @@ static void gve_get_rx_queue_stats(struct net_device *dev, int idx,
- 		rx_stats->alloc_fail = rx->rx_skb_alloc_fail +
- 				       rx->rx_buf_alloc_fail;
- 	} while (u64_stats_fetch_retry(&rx->statss, start));
-+
-+unlock:
-+	spin_unlock_bh(&priv->stats_lock);
- }
- 
- static void gve_get_tx_queue_stats(struct net_device *dev, int idx,
- 				   struct netdev_queue_stats_tx *tx_stats)
- {
- 	struct gve_priv *priv = netdev_priv(dev);
--	struct gve_tx_ring *tx = &priv->tx[idx];
-+	struct gve_tx_ring *tx;
- 	unsigned int start;
- 
-+	spin_lock_bh(&priv->stats_lock);
-+	if (!priv->tx)
-+		goto unlock;
-+
-+	tx = &priv->tx[idx];
-+
- 	do {
- 		start = u64_stats_fetch_begin(&tx->statss);
- 		tx_stats->packets = tx->pkt_done;
- 		tx_stats->bytes = tx->bytes_done;
- 	} while (u64_stats_fetch_retry(&tx->statss, start));
-+
-+unlock:
-+	spin_unlock_bh(&priv->stats_lock);
- }
- 
- static void gve_get_base_stats(struct net_device *dev,
-@@ -2848,6 +2882,7 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	}
- 	INIT_WORK(&priv->service_task, gve_service_task);
- 	INIT_WORK(&priv->stats_report_task, gve_stats_report_task);
-+	spin_lock_init(&priv->stats_lock);
- 	priv->tx_cfg.max_queues = max_tx_queues;
- 	priv->rx_cfg.max_queues = max_rx_queues;
- 
+ 		/* device has not provided min ring size */
+-		if (option_length == GVE_DEVICE_OPTION_NO_MIN_RING_SIZE)
++		if (option_length == GVE_DEVICE_OPTION_NO_MIN_RING_SIZE ||
++		    be16_to_cpu((*dev_op_modify_ring)->min_rx_ring_size) == 0 ||
++		    be16_to_cpu((*dev_op_modify_ring)->min_tx_ring_size) == 0)
+ 			priv->default_min_ring_size = true;
+ 		break;
+ 	case GVE_DEV_OPT_ID_FLOW_STEERING:
 -- 
 2.53.0
 
