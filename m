@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381644;
-	b=y1McuTntvseb2Rwicy96xFoWNoPzG0tmzE7p5/CI3/v3mme93rv5YjIN+sLvoDS5gc2j
-	 vym6O9p1pRQ3WVkyx24Y+goutj9pmQmtYPPOeuTwW69nz5QlSqLHE4OrrJMTGmxwLWDuq
-	 K9Cl36Kp4z5oraKO3nsApzFiNCnWCcOsEgCFQ+QYl0skOctau1MrpOCQ9jNpwSuxf2riP
-	 rZbAk653hvqF7DrahcQlDR+ZHB5AYfA9sjMAI2fO91zQy4H5evBkIVCEso2pONGoplDzO
-	 44g3mBzyBL03uyARbJbbT4Tq0hqICByjZfTZ0G/9GvZ5tne2/OBs49YW8HEE0eu+Dfw==
+	t=1796381646;
+	b=hHl/cgz+qHG7fe9y32LAUez5bYKSn9jivcpB3EsgD1WmJ3yYXEXWRRAQfiUOEOAGzM1f
+	 pK9FcMRQk1tx1xfgzI+a4Ck8933NJG9JdSADCLUWf0614uLEffDjYei7xY0vXwkgXQvWa
+	 YHAHYRaasxPtd2W1SnPYU00vVOCaEREgFTMD3W3Ms+jXhdl65PjNu+CDj/dPPRFcTx3b6
+	 ixTGzXk/70LmsKBnYX6rxmp406Vvk+8HcS3hN86DBsxctULZZiNtDnmLZ6mBqZRBGDvIO
+	 J2orN0jrMqQ1vXNS9qtBVYSYjFITY4CyYY1vgCQrjRPqmhMyq/THWi9ZE45keHy5nDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381646;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uJdHY/nSO1W2zOAsYadvCqQo2o4APGIlInIsTlzBZvI=;
-	b=p87UpPU1eUA6PX2zGqzWZOFK0d+3WJJw02+p3lmapdUvC2WdSDNoWsHKRDMhbSozJc2L
-	 tIZQ1WiPAJ3mpd/WOTzh+nz6fjX5jFWlLirZNUJce1s9r08We5s6utIeBalFrNo8+Na2j
-	 uSoMlIr+CF4RKAksn31q43KGrR3YZpqBuTewaxdo4wmrlZVnAUXoYtIYjzMcoOzIeaFz7
-	 S55uCmMp5PS4sTjKlvzy7fpmoRvWjYwxkb+WsgWSuTtGDoWf+ctBUGirsqWOQgEP9YVu0
-	 jodPfJtg3Y6TForKY04KWBVJtbrCQSaH7zyKYpruMzYNAFW0s0AXMu1YvR8PPNUjErA==
+	bh=X1iakzrsikjvUsqpanawaPwJsMqqcJgQoA8QsFUzX3U=;
+	b=0PtYGqoJi0DTUYbc9TTPuENSDC00PJOW+q2Q1+CmDkp7QSCpQTjEHnjZESe0wMy08HQM
+	 Hw2AOyGPbde2ahX3ZlWMSxPuhNgZeIIq2BC1UDTDs733aMzh/NIcYshGfDrsE52Eg7v+k
+	 ZIy1cz5wVZhN7OfxQwXBv9L82V1jcK2J4Mu3/OL2n5rFx6iPRzCkor6/ECLXim+sWh8e1
+	 1msPsGvRnfkp2YH8e6iWGU8DD7bpC6jInIE4zdLa6m75IjJ7ETqGH+6uGtgRSe8Ylnoz5
+	 7BYWfEgbVZzfcEzuuEGm+/XtrwunTZvYR+A/kkLle0ik7w8u+JerBiFiePXggkLikXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Nank/XYJ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wXw53Gds;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015AB606A33F;
-	Fri,  4 Dec 2026 10:54:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D55606A338;
+	Fri,  4 Dec 2026 10:54:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nank/XYJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72EC71F000C2;
-	Fri,  4 Dec 2026 10:54:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wXw53Gds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B39271F000CE;
+	Fri,  4 Dec 2026 10:54:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381643;
-	bh=uJdHY/nSO1W2zOAsYadvCqQo2o4APGIlInIsTlzBZvI=;
+	s=korg; t=1796381646;
+	bh=X1iakzrsikjvUsqpanawaPwJsMqqcJgQoA8QsFUzX3U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nank/XYJ8hPGsymlbRuGnouk5fKk968RKZg0WU5kvae9gdgrjC01C9rCLScZDNp8+
-	 4RgIbGVCLI1K4/044Zo1MGOWSA6Elvphtiuh34jU42Uct8ynZimxQhN2BBAmpXBh2v
-	 txjZ6Z989EYoCp6dczcA8kyEDgXr1IV8mIrjNdC4=
+	b=wXw53GdseqElxc4gHGYnJOZC4+F8yxUQRM6d7XdKXBczbAshsPgrtShbVDS6mPtLQ
+	 gxJnuGxSieVmzG2/gcfcWtv2/L7f7glNJnnMil0uHPcf20oMQMz6AQQMD9ZxThCx1X
+	 BPB3F1EtTu/1Mbm8CFcRxvLAXwgRRAV2bBBNgQfo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.18 113/703] tpm: Call cmd_ready/go_idle for each command transmission
-Date: Fri,  4 Dec 2026 19:00:12 +0900
-Message-ID: <20261204100630.814679359@linuxfoundation.org>
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 114/703] firmware: arm_scmi: Update ARM_SCMI_HAVE_TRANSPORT rationale
+Date: Fri,  4 Dec 2026 19:00:13 +0900
+Message-ID: <20261204100630.839779818@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,133 +68,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-commit 313acd594a799d6b4b3af937eaca7bf4a1803c4a upstream.
+[ Upstream commit e637b774416775d09540070ceecf972c59070d90 ]
 
-Some TPM implementations, particularly fTPM using the CRB interface,
-require the TPM to transition through idle and ready states for each
-command rather than once per session.
+Not enabling any transports no longer breaks the build.
 
-The current implementation calls cmd_ready once during tpm_chip_start()
-and go_idle once during tpm_chip_stop(). For fTPM, when multiple commands
-are sent without per-command idle transitions, subsequent commands timeout
-as the TPM is waiting for the transition.
-
-Fix this by calling cmd_ready before each command and go_idle on all exit
-paths in tpm_try_transmit(). For TPM implementations that don't require
-per-command transitions, the callbacks return immediately based on the
-start method.
-
-Remove the now-redundant per-session calls from tpm_chip_start() and
-tpm_chip_stop() along with their helpers.
-
-This resolves timeout errors during TPM initialization on systems where
-BIOS has already performed TPM startup.
-
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Link: https://lore.kernel.org/r/20260901213723.3017371-1-mario.limonciello@amd.com
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: c0397c85b53d0bc6 ("firmware: arm_scmi: Use WARN_ON() to check configured transports")
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Link: https://patch.msgid.link/48c4bed8036dcb55f554f513ce2ae61807c5677d.1790684637.git.geert+renesas@glider.be
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/char/tpm/tpm-chip.c      |   24 ------------------------
- drivers/char/tpm/tpm-interface.c |   22 ++++++++++++++++++++++
- 2 files changed, 22 insertions(+), 24 deletions(-)
+ drivers/firmware/arm_scmi/transports/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/char/tpm/tpm-chip.c
-+++ b/drivers/char/tpm/tpm-chip.c
-@@ -66,22 +66,6 @@ static void tpm_relinquish_locality(stru
- 	chip->locality = -1;
- }
+diff --git a/drivers/firmware/arm_scmi/transports/Kconfig b/drivers/firmware/arm_scmi/transports/Kconfig
+index 57eccf316e26b..66b10f511827c 100644
+--- a/drivers/firmware/arm_scmi/transports/Kconfig
++++ b/drivers/firmware/arm_scmi/transports/Kconfig
+@@ -5,7 +5,7 @@ config ARM_SCMI_HAVE_TRANSPORT
+ 	bool
+ 	help
+ 	  This declares whether at least one SCMI transport has been configured.
+-	  Used to trigger a build bug when trying to build SCMI without any
++	  Used to trigger a runtime warning when enabling SCMI without any
+ 	  configured transport.
  
--static int tpm_cmd_ready(struct tpm_chip *chip)
--{
--	if (!chip->ops->cmd_ready)
--		return 0;
--
--	return chip->ops->cmd_ready(chip);
--}
--
--static int tpm_go_idle(struct tpm_chip *chip)
--{
--	if (!chip->ops->go_idle)
--		return 0;
--
--	return chip->ops->go_idle(chip);
--}
--
- static void tpm_clk_enable(struct tpm_chip *chip)
- {
- 	if (chip->ops->clk_enable)
-@@ -116,13 +100,6 @@ int tpm_chip_start(struct tpm_chip *chip
- 		}
- 	}
- 
--	ret = tpm_cmd_ready(chip);
--	if (ret) {
--		tpm_relinquish_locality(chip);
--		tpm_clk_disable(chip);
--		return ret;
--	}
--
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(tpm_chip_start);
-@@ -137,7 +114,6 @@ EXPORT_SYMBOL_GPL(tpm_chip_start);
-  */
- void tpm_chip_stop(struct tpm_chip *chip)
- {
--	tpm_go_idle(chip);
- 	tpm_relinquish_locality(chip);
- 	tpm_clk_disable(chip);
- }
---- a/drivers/char/tpm/tpm-interface.c
-+++ b/drivers/char/tpm/tpm-interface.c
-@@ -19,6 +19,7 @@
-  * calls to msleep.
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/poll.h>
- #include <linux/slab.h>
- #include <linux/mutex.h>
-@@ -89,8 +90,17 @@ static bool tpm_transmit_completed(u8 st
- 	return status_masked == chip->ops->req_complete_val;
- }
- 
-+static void tpm_go_idle(struct tpm_chip *chip)
-+{
-+	if (chip->ops->go_idle)
-+		chip->ops->go_idle(chip);
-+}
-+
-+DEFINE_FREE(tpm_go_idle, struct tpm_chip *, if (_T) tpm_go_idle(_T))
-+
- static ssize_t tpm_try_transmit(struct tpm_chip *chip, void *buf, size_t bufsiz)
- {
-+	struct tpm_chip *chip_idle __free(tpm_go_idle) = NULL;
- 	struct tpm_header *header = buf;
- 	int rc;
- 	ssize_t len = 0;
-@@ -113,6 +123,18 @@ static ssize_t tpm_try_transmit(struct t
- 		return -E2BIG;
- 	}
- 
-+	if (chip->ops->cmd_ready) {
-+		rc = chip->ops->cmd_ready(chip);
-+		if (rc) {
-+			dev_err(&chip->dev,
-+				"%s: cmd_ready(): error %d\n", __func__, rc);
-+			return rc;
-+		}
-+	}
-+
-+	/* Ensure go_idle() is called on every exit path from here on. */
-+	chip_idle = chip;
-+
- 	rc = chip->ops->send(chip, buf, bufsiz, count);
- 	if (rc < 0) {
- 		if (rc != -EPIPE)
+ config ARM_SCMI_HAVE_SHMEM
+-- 
+2.53.0
+
 
 
