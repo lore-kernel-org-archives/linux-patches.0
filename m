@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389410;
-	b=DxXg90rUpaFuzRuWRV7DDNithPdDD1pMdwN2MOVAWmkcDxRX3fGbAaoXUeUzIXxq5Q3O
-	 FVhTtPDpoQl/ShBILiQzbPEqh0hxfs6qbpJg8uO8gADXsZXmCG/OYoE81nkjV/WrYgprK
-	 eWUQwIqDvYFU0DHpLg08XJ75f9IsNiDhKyUqGOXk9mUIipmporVKsSxGo5WSjoqVOaWxI
-	 T57Ju/SyF+EuUFkEEBkqD6eEOQvkf4RJcW48wR1HF7CPJVDKyk+jn2cSzOzyCXOf1NN6c
-	 SNVt67cJ1HBMcZxrQrA14DbMXYuvnfcSiK8kc37C0hz8xdcOwA/pIfPEnfB2CJnFAWw==
+	t=1796389412;
+	b=xOW25u8nLf5NY0ZdXmV9wEn0RboX7CxkmYALucf74nj0VzKa/KRL9HzoctNiwcLayKtL
+	 iN2BMkDze4BQyEpWgQG7vX1Ik2wV1V73AH/tqerI8Z3jbqZhacL3czbcRBnAK4jciw3+S
+	 dNpA0uBlFnr5Frp815jZjCp+GUxBKGp7ZOhhIJPsYjP/R5EtwR8zBaBwO9tZf9HImUkGs
+	 H2itbxoFXeLUPhg/TJsp5zMdxmrmP5mf2hXBrAfi5M1x/436HnDB232N1OTUV+1SUemgk
+	 2QwoKbijW+2lX/Nc4koHUAnKmiWlnV08KGWMlMZP9yUAfojf4rvB3tivZ5QCBU+e9qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389412;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hru1UhaPcP8iYaovTcmgKTX7R9xokrZsBHBYJ4cwApw=;
-	b=48TsrhJk96wNlnZUyspnz8kvWoNqqCPuEl9/Tdwl1zk8/qiyPHBJryrxbsmfbRWqE5eT
-	 MXNCXHH8tj9iBvWIbXC1+Lu392WV0kKFZVUjtJl7IGX0N3nuR4x60eYgVorMob7gHPO6g
-	 m2ZjgRS+hQeSvfwkXiCDToEKYUO4vxGxL8QSk8QYKA3i06nb04BdCv7ghM4VoNHOpJaUV
-	 ErwLLMUsqN2a+6G3eoU5WVoZsMvIJP4UINTflrMYVzxUnQV13rvYcQDf4NunxaBmcrzId
-	 hL3lC8rdlctgiOErfv4nysRE3SUKmJJNZ+1efZv2lO7P1OelOI+5dSpYhg5gXnY9dIw==
+	bh=va71wyjkb8DlMbcWSL2THhcpOo9soWcrs1ogsALeNkI=;
+	b=n9eeijjvaRso2cXaZ75/n5GIlVMpuG7+Yw4TQqlPZGTp8c0Jbqu0E+XZFYP/HWWAkCiF
+	 R0tX+K3cEmJir17lHHVpJgaih6GPq6uf3N9D66vfdiWVEDUMQ2ccBHd3oCcpeX3J2wfaw
+	 SmznRcFmpVx/4yr+8lKdkrn0E8Mc5qG9+NK49Vp/sXZ/G/GkCPSReRU5zk4JzlO+7xxU1
+	 RJm1dgiDk3ZFvdJfXxL8rAxJML2zNX1HARQJALNez9ZIJA/owzP5COr4gqjiblUNIN70l
+	 fX++mW6VQodqhWocsri0heTeZ0pbtgv3GQw49dXBlFvuwEB4mYgtUIYZe9q+zweVepw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=teJHV8jI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7lWzyc+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718DD606A322;
-	Fri,  4 Dec 2026 13:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE797606A322;
+	Fri,  4 Dec 2026 13:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=teJHV8jI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6377D1F00A07;
-	Fri,  4 Dec 2026 13:03:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7lWzyc+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 242411F0092C;
+	Fri,  4 Dec 2026 13:03:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389409;
-	bh=hru1UhaPcP8iYaovTcmgKTX7R9xokrZsBHBYJ4cwApw=;
+	s=korg; t=1796389412;
+	bh=va71wyjkb8DlMbcWSL2THhcpOo9soWcrs1ogsALeNkI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=teJHV8jIu7iBWit8YlZsIAv6XHXyN5d0WDKVzrKhOCoW0XyIDZEfDJ+lVGuJnCjOC
-	 TIRCypYzNNAC3rFvXbu4NMvozeHWFLwQdC+28qulG1ghlpz3FEHUrZ5ktWcyCgJSK0
-	 Txo/6J1B5SrWIiR3MJjt34G8h28TZlGG++FuxHZE=
+	b=C7lWzyc+ltobrB+Var3gr+Zwsn1LPBU3NoT4XAIoJAJH+xS3zmENEbv33ANK1Das4
+	 Xhhvx9Kg+/N7Vj+21n8Wsuf7W2m42k9oJfPR130RM86e+oBKtyotJuaWlO5tMl9u2Z
+	 saT+WBTiW2iMVT8hEtZnXGhn1LPFExJfzPvGJPi8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 6.1 0974/1059] RDMA/srpt: widen the indirect RDMA context counters
-Date: Fri,  4 Dec 2026 19:08:25 +0900
-Message-ID: <20261204100709.239962964@linuxfoundation.org>
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.1 0983/1059] parisc: Fix register corruption in 32-bit dynamic ftrace
+Date: Fri,  4 Dec 2026 19:08:34 +0900
+Message-ID: <20261204100709.467062209@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,65 +67,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-commit 013eb66a8ef25ef531bf41d79815948ab4938571 upstream.
+commit e9c14351f84f2ddf4aae2914979c0378bc14460a upstream.
 
-srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values
-stored in them is bounded by 255.
+The 32-bit dynamic ftrace trampoline allocates a 64-byte frame.
+ftrace_caller() saves %r26 at offset 20, which overlaps the third
+argument's spill slot for ftrace_function_trampoline().
 
-n_rw_ctx counts the INDIRECT descriptors a command carries, and the count
-guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus
-data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to
-zero, and srpt_release_cmd() frees the contexts only when it is non-zero,
-so every scatterlist and RDMA context the command allocated leaks.
+In the failing build, GCC spills org_sp_gr3 into that slot, overwriting
+saved %r26 with the original stack pointer. Tracing preempt_count_add()
+then passes that pointer as val and corrupts the preempt count.
 
-n_rdma is not a descriptor count at all. It is the sum of the
-rdma_rw_ctx_init() return values, which is the number of work requests
-each context needs, accumulated by ioctx->n_rdma += ret. A handful of
-descriptors for large transfers can pass 255 on their own, with no
-unusual descriptor count involved. A wrapped n_rdma is then handed to
-atomic_sub_return(ioctx->n_rdma, &ch->sq_wr_avail) and tested by
-WARN_ON(ioctx->n_rdma <= 0), so the send queue work request accounting
-drifts too.
+Allocate two frames on 32-bit, as 64-bit already does, and update the
+generated trampoline instruction to match.
 
-Make both counters int, the type the values they accumulate already have.
-
-Fixes: b99f8e4d7bcd ("IB/srpt: convert to the generic RDMA READ/WRITE API")
+Fixes: 6ca6366220ed ("parisc: add dynamic ftrace")
 Cc: stable@vger.kernel.org
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261025013748.3755639-4-yhlee@isslab.korea.ac.kr
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/ulp/srpt/ib_srpt.c |    2 +-
- drivers/infiniband/ulp/srpt/ib_srpt.h |    4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ arch/parisc/kernel/entry.S  |    4 ----
+ arch/parisc/kernel/ftrace.c |    2 +-
+ 2 files changed, 1 insertion(+), 5 deletions(-)
 
---- a/drivers/infiniband/ulp/srpt/ib_srpt.c
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -959,7 +959,7 @@ static int srpt_alloc_rw_ctxs(struct srp
- 	struct srpt_rdma_ch *ch = ioctx->ch;
- 	struct scatterlist *prev = NULL;
- 	unsigned prev_nents;
--	u8 n_rdma, n_rw_ctx;
-+	int n_rdma, n_rw_ctx;
- 	int ret, i;
+--- a/arch/parisc/kernel/entry.S
++++ b/arch/parisc/kernel/entry.S
+@@ -1927,11 +1927,7 @@ ENDPROC_CFI(mcount)
  
- 	if (nbufs == 1) {
---- a/drivers/infiniband/ulp/srpt/ib_srpt.h
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.h
-@@ -223,8 +223,8 @@ struct srpt_send_ioctx {
- 	struct ib_cqe		rdma_cqe;
- 	enum srpt_command_state	state;
- 	struct se_cmd		cmd;
--	u8			n_rdma;
--	u8			n_rw_ctx;
-+	int			n_rdma;
-+	int			n_rw_ctx;
- 	bool			queue_status_only;
- 	u8			sense_data[TRANSPORT_SENSE_BUFFER];
- };
+ #ifdef CONFIG_DYNAMIC_FTRACE
+ 
+-#ifdef CONFIG_64BIT
+ #define FTRACE_FRAME_SIZE (2*FRAME_SIZE)
+-#else
+-#define FTRACE_FRAME_SIZE FRAME_SIZE
+-#endif
+ ENTRY_CFI(ftrace_caller, caller,frame=FTRACE_FRAME_SIZE,CALLS,SAVE_RP,SAVE_SP)
+ ftrace_caller:
+ 	.global ftrace_caller
+--- a/arch/parisc/kernel/ftrace.c
++++ b/arch/parisc/kernel/ftrace.c
+@@ -146,7 +146,7 @@ int ftrace_make_call(struct dyn_ftrace *
+ #else
+ 	u32 ftrace_trampoline[] = {
+ 		(u32)addr,
+-		0x6fc10080, /* stw,ma r1,40(sp) */
++		0x6fc10100, /* stw,ma r1,80(sp) */
+ 		0x48213fd1, /* ldw -18(r1),r1 */
+ 		0xe820c002, /* bv,n r0(r1) */
+ 		0xe83f1fdf, /* b,l,n .-c,r1 */
 
 
