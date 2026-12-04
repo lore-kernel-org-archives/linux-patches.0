@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386194;
-	b=txaiG5aYBC43HKqI26qoP49EjL6WLkPUA0oIgnP9f3dfNeQwigY6IR3yl7+lUcsTik8f
-	 HwUo9EGrY5PfsiynZvmwBVjsLzvqHFpwQTLqLT/5jV4+YbLdnTLJzHmCqSxdts02vJTKa
-	 5mBsDS72y05j/Z01arEXXgLs5wF5VAvvLvSGkb6J8/wQ9caggOFBlqCrB/dwfNhY9XSjh
-	 Zps4AuyMCgfgUt/u7WG/rC6a0/xPSo4SvxtLO7UWvCqQN/tCmYWrjXrjkZX5T0loAxNY8
-	 TzVVHkgl+/iwB5znmuTLyL77N7sKxlLH4tDfT5sEQHOlfqSlLeNojLLo6bC42vUXMJA==
+	t=1796386197;
+	b=0dkL0g/IPigltql2AhKqP2LZxLuEj/0ELA4ksDJihzFwF8/02ruOUJaJlvTHYJdXlTg5
+	 /NQDIq0HFL1gEKdLv216+nznugFybewpnMAscicNB4oJBX9SzwfYEKcKKeYig8zsTaMxP
+	 AhqgZHwDqqaV/v8+KUqGAvQwLGn4HwpD58XolIX+jtzjfijKTGmA5FUP7+Ow3ZymAac7f
+	 aajcgHMi3hbI4sXgfIWE4p7FvCIk1ILmQKsCa439teJRpAt46xTrNiact0lIAa8V2Djrx
+	 OiqE3U0iXxw3g8Gkx1ZOAJoZ0u8Ttke0dPiVRA2ohUekFyGyJsEjvTi2fz6MOzqqEig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386197;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZyXvvq2ZYv0GqFtLu19YbYFqQPEX8oQHjzJfrY5Izvg=;
-	b=Ucq9nvrHZRJLiVmqmxQu5aBSP26qk23EjKx6Fr5NlV8WUuHEa7SuDR9RjMw+2+JUKe7+
-	 iXfPepQM9+oG+OPROFFS+2Ann8wXznaqXTaIzFR01gM3nGxg1fhXsOrRllR+xOo9XieIq
-	 vnBD0Taj4tKdWpvM1xBHO4r+yeSA61CLDyQ6f4Ce4ehz3ixNvA+xQqDHq2rUFnwYIpC8C
-	 OHocroKm+d1Ius4yUI9Y6QeHjTwTvn423hQ8M78VtOmwfUfDvvZchUx3gpxSQscl7GBZk
-	 63heyWyVqVmriuJRd96qiYS4iRIJfr3+OPyQKJCY83l/bZei2WNeYa33oeT39xhAZhQ==
+	bh=oagBKdXYH9tDwndmy/gd564AbojMV61MP7k2JhObhBU=;
+	b=XDT/O3KOAuprGlXReG/Izx3RHTszO/ct6oXTPZAGz4L4tcLEc/0ituRennIkwtMdzgw/
+	 gg5LsIJpoNA7jQiDxFzMGzTd/G7JmSB/1PnRrUnhoTsVhdhZAs9Em0frOuAW2Cv1/TiAc
+	 UoCd3QroJRU7k2GcFzy6ucit/YThAhZ0WV2cgTRgbC0D59BKtzW4BKtt4AROUomaBTgFm
+	 Cs91cpJg4wj551HpKDezTsNvm8uSDQZCjScRuZMcbc/dHMMgJgA5lpREYS945hsiZqcYQ
+	 C0Sbam8yX8rH9U9W6adZ271uFPsY8BsaAhiChUaE/9JhXZ95943bE35+UVHSN9xKYcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YQSFWCZr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nU8WBOFS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2DC606A322;
-	Fri,  4 Dec 2026 12:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1BD606A32C;
+	Fri,  4 Dec 2026 12:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YQSFWCZr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2E651F000CE;
-	Fri,  4 Dec 2026 12:09:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nU8WBOFS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F298A1F000CE;
+	Fri,  4 Dec 2026 12:09:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386194;
-	bh=ZyXvvq2ZYv0GqFtLu19YbYFqQPEX8oQHjzJfrY5Izvg=;
+	s=korg; t=1796386197;
+	bh=oagBKdXYH9tDwndmy/gd564AbojMV61MP7k2JhObhBU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YQSFWCZrBnwdOt2NTnPtgfPgQKeR5HvqQGRY96e9UjbaZS9NwLcqzwFPU5kJj/a6a
-	 NHuojrYbUGNIyYDPZEm9DHouCCutwU4PtIHhs7sITfZnGMou543UhINseFih395OCW
-	 8m6PQhLQj0hdEPXQRjzQHxTlu4PI68FqDcevaa2U=
+	b=nU8WBOFSMt0P/r3YafBhJarGhIyUTCrziVpPyXcRoJkVnWiZFSIpp5ZY1Rl1iEaAc
+	 cAFevvFcjBo1I1D1Hp0lBNv6HAsO1Z3NC7NVnv/DAMn/y1sSYc7AHjRCR84ioOrYLZ
+	 2OYd+5oKRBF5WxgU+bCQrl+xuogxmYcLdLe/JzgM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0866/1167] Bluetooth: hci_sync: Hold hdev->lock in hci_schedule_adv_instance_sync()
-Date: Fri,  4 Dec 2026 19:04:53 +0900
-Message-ID: <20261204100724.672698940@linuxfoundation.org>
+Subject: [PATCH 6.6 0867/1167] Bluetooth: hci_event: Fix not using key encryption size when its known
+Date: Fri,  4 Dec 2026 19:04:54 +0900
+Message-ID: <20261204100724.699566027@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,49 +69,200 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit c592dfe9637c65eeaff4c9f6fd869f39ad7ae472 ]
+[ Upstream commit c82b6357a5465a3222780ac5d3edcdfb02208cc3 ]
 
-The advertising instance returned by hci_find_adv_instance() was
-dereferenced without hdev->lock and could be freed concurrently.
+This fixes the regression introduced by 50c1241e6a8a ("Bluetooth: l2cap:
+Check encryption key size on incoming connection") introduced a check for
+l2cap_check_enc_key_size which checks for hcon->enc_key_size which may
+not be initialized if HCI_OP_READ_ENC_KEY_SIZE is still pending.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-616b1f8e-06ec-4634-a907-5eb4e82f66df
-Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
-Assisted-by: OpenCode:claude-fable-5.2
+If the key encryption size is known, due previously reading it using
+HCI_OP_READ_ENC_KEY_SIZE, then store it as part of link_key/smp_ltk
+structures so the next time the encryption is changed their values are
+used as conn->enc_key_size thus avoiding the racing against
+HCI_OP_READ_ENC_KEY_SIZE.
+
+Now that the enc_size is stored as part of key the information the code
+then attempts to check that there is no downgrade of security if
+HCI_OP_READ_ENC_KEY_SIZE returns a value smaller than what has been
+previously stored.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=220061
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=220063
+Fixes: 522e9ed157e3 ("Bluetooth: l2cap: Check encryption key size on incoming connection")
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Stable-dep-of: e428ab70fb33 ("Bluetooth: SMP: Serialize link key updates from smp_notify_keys()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ include/net/bluetooth/hci_core.h |  1 +
+ net/bluetooth/hci_conn.c         | 24 +++++++++++
+ net/bluetooth/hci_event.c        | 73 ++++++++++++++++++--------------
+ 3 files changed, 67 insertions(+), 31 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index c21a9ffc26e43..e9676b16124e0 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2139,9 +2139,13 @@ int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
- 	if (hdev->adv_instance_timeout)
- 		return -EBUSY;
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index 3d44f6bc6b3f3..4ac6f5547e6dd 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -1753,6 +1753,7 @@ struct hci_conn_params *hci_pend_le_action_lookup(struct list_head *list,
+ void hci_uuids_clear(struct hci_dev *hdev);
  
-+	hci_dev_lock(hdev);
+ void hci_link_keys_clear(struct hci_dev *hdev);
++u8 *hci_conn_key_enc_size(struct hci_conn *conn);
+ struct link_key *hci_find_link_key(struct hci_dev *hdev, bdaddr_t *bdaddr);
+ struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
+ 				  bdaddr_t *bdaddr, u8 *val, u8 type,
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 11066b6b84bfc..b7c0795064017 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -2972,3 +2972,27 @@ int hci_abort_conn(struct hci_conn *conn, u8 reason)
+ 		hci_conn_put(conn);
+ 	return (err == -EEXIST) ? 0 : err;
+ }
 +
- 	adv = hci_find_adv_instance(hdev, instance);
--	if (!adv)
-+	if (!adv) {
-+		hci_dev_unlock(hdev);
- 		return -ENOENT;
++u8 *hci_conn_key_enc_size(struct hci_conn *conn)
++{
++	if (conn->type == ACL_LINK) {
++		struct link_key *key;
++
++		key = hci_find_link_key(conn->hdev, &conn->dst);
++		if (!key)
++			return NULL;
++
++		return &key->pin_len;
++	} else if (conn->type == LE_LINK) {
++		struct smp_ltk *ltk;
++
++		ltk = hci_find_ltk(conn->hdev, &conn->dst, conn->dst_type,
++				   conn->role);
++		if (!ltk)
++			return NULL;
++
++		return &ltk->enc_size;
 +	}
++
++	return NULL;
++}
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 4bdf1199dbb16..ffb4a268cc25e 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -746,10 +746,17 @@ static u8 hci_cc_read_enc_key_size(struct hci_dev *hdev, void *data,
+ 			   handle);
+ 		conn->enc_key_size = 0;
+ 	} else {
++		u8 *key_enc_size = hci_conn_key_enc_size(conn);
++
+ 		conn->enc_key_size = rp->key_size;
+ 		status = 0;
  
- 	/* A zero timeout means unlimited advertising. As long as there is
- 	 * only one instance, duration should be ignored. We still set a timeout
-@@ -2171,6 +2175,8 @@ int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
- 					       msecs_to_jiffies(timeout * 1000));
+-		if (conn->enc_key_size < hdev->min_enc_key_size) {
++		/* Attempt to check if the key size is too small or if it has
++		 * been downgraded from the last time it was stored as part of
++		 * the link_key.
++		 */
++		if (conn->enc_key_size < hdev->min_enc_key_size ||
++		    (key_enc_size && conn->enc_key_size < *key_enc_size)) {
+ 			/* As slave role, the conn->state has been set to
+ 			 * BT_CONNECTED and l2cap conn req might not be received
+ 			 * yet, at this moment the l2cap layer almost does
+@@ -762,6 +769,10 @@ static u8 hci_cc_read_enc_key_size(struct hci_dev *hdev, void *data,
+ 			clear_bit(HCI_CONN_ENCRYPT, &conn->flags);
+ 			clear_bit(HCI_CONN_AES_CCM, &conn->flags);
+ 		}
++
++		/* Update the key encryption size with the connection one */
++		if (key_enc_size && *key_enc_size != conn->enc_key_size)
++			*key_enc_size = conn->enc_key_size;
  	}
  
-+	hci_dev_unlock(hdev);
+ 	hci_encrypt_cfm(conn, status);
+@@ -3066,6 +3077,34 @@ static void hci_inquiry_result_evt(struct hci_dev *hdev, void *edata,
+ 	hci_dev_unlock(hdev);
+ }
+ 
++static int hci_read_enc_key_size(struct hci_dev *hdev, struct hci_conn *conn)
++{
++	struct hci_cp_read_enc_key_size cp;
++	u8 *key_enc_size = hci_conn_key_enc_size(conn);
 +
- 	/* If we're just re-scheduling the same instance again then do not
- 	 * execute any HCI commands. This happens when a single instance is
- 	 * being advertised.
++	if (!read_key_size_capable(hdev)) {
++		conn->enc_key_size = HCI_LINK_KEY_SIZE;
++		return -EOPNOTSUPP;
++	}
++
++	bt_dev_dbg(hdev, "hcon %p", conn);
++
++	memset(&cp, 0, sizeof(cp));
++	cp.handle = cpu_to_le16(conn->handle);
++
++	/* If the key enc_size is already known, use it as conn->enc_key_size,
++	 * otherwise use hdev->min_enc_key_size so the likes of
++	 * l2cap_check_enc_key_size don't fail while waiting for
++	 * HCI_OP_READ_ENC_KEY_SIZE response.
++	 */
++	if (key_enc_size && *key_enc_size)
++		conn->enc_key_size = *key_enc_size;
++	else
++		conn->enc_key_size = hdev->min_enc_key_size;
++
++	return hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE, sizeof(cp), &cp);
++}
++
+ static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
+ 				  struct sk_buff *skb)
+ {
+@@ -3169,23 +3208,11 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
+ 		if (ev->encr_mode == 1 && !test_bit(HCI_CONN_ENCRYPT, &conn->flags) &&
+ 		    ev->link_type == ACL_LINK) {
+ 			struct link_key *key;
+-			struct hci_cp_read_enc_key_size cp;
+ 
+ 			key = hci_find_link_key(hdev, &ev->bdaddr);
+ 			if (key) {
+ 				set_bit(HCI_CONN_ENCRYPT, &conn->flags);
+-
+-				if (!read_key_size_capable(hdev)) {
+-					conn->enc_key_size = HCI_LINK_KEY_SIZE;
+-				} else {
+-					cp.handle = cpu_to_le16(conn->handle);
+-					if (hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE,
+-							 sizeof(cp), &cp)) {
+-						bt_dev_err(hdev, "sending read key size failed");
+-						conn->enc_key_size = HCI_LINK_KEY_SIZE;
+-					}
+-				}
+-
++				hci_read_enc_key_size(hdev, conn);
+ 				hci_encrypt_cfm(conn, ev->status);
+ 			}
+ 		}
+@@ -3625,24 +3652,8 @@ static void hci_encrypt_change_evt(struct hci_dev *hdev, void *data,
+ 
+ 	/* Try reading the encryption key size for encrypted ACL links */
+ 	if (!ev->status && ev->encrypt && conn->type == ACL_LINK) {
+-		struct hci_cp_read_enc_key_size cp;
+-
+-		/* Only send HCI_Read_Encryption_Key_Size if the
+-		 * controller really supports it. If it doesn't, assume
+-		 * the default size (16).
+-		 */
+-		if (!read_key_size_capable(hdev)) {
+-			conn->enc_key_size = HCI_LINK_KEY_SIZE;
+-			goto notify;
+-		}
+-
+-		cp.handle = cpu_to_le16(conn->handle);
+-		if (hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE,
+-				 sizeof(cp), &cp)) {
+-			bt_dev_err(hdev, "sending read key size failed");
+-			conn->enc_key_size = HCI_LINK_KEY_SIZE;
++		if (hci_read_enc_key_size(hdev, conn))
+ 			goto notify;
+-		}
+ 
+ 		goto unlock;
+ 	}
 -- 
 2.53.0
 
