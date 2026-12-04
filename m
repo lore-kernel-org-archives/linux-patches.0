@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382438;
-	b=Kk4UgmXLFBSUq22rG2KP3xS2Bwh2W0RCCQk37eu2NhwOkyu/TOYQOuQMJ8yj9S9v98o4
-	 4vJcXT28yaYiaavoB6OSUw18r5LaDX0e8FL4h0Pj/qnPrt99yvsTNghOejRABDdJYlQlA
-	 jdtK056BjWYavkY+f4x3gKwrRUzNh5UqMAIje12sv1y1u3s+9oWAVxpy+T4InydqPodIG
-	 qREmuSuywFFQdf5fZYYsG3+GfRypiADGaCZDQGzo5xVDokyA7qb2VwPEa+4im2Iot3YYK
-	 0kHfx5pX9co6c4jPVSwbXOHz0z27SQ30aJI/Tnkb/1YqxRFitqMI3o/n8cTI4oXTbfw==
+	t=1796382445;
+	b=wvV/fBiivSfXdRNWl0QnuKrfAkQ0Br+mhEbzIanZeGDpSUztZgw8Be7iQx45RbZ2ZBMP
+	 JJuSRrH3AFpYmH874ietTQ1Hzui29vE8Ghv3QXfDzefkmq6PH+e/A2F0HAdteEibY1UWc
+	 bpZhDYsjZmu2lAQdF/njfn34qZaLhmLEug77TLHhyw5iTFjoTUMShdkwxL1YbHgMEegEN
+	 B7fXMQvKX8pgGEmUavUdst7FDnx9YhoWvb36lA+DXa9i1Jv5ft8pdElCK0D8yQuBNdKRa
+	 TU4j4VmScsdbc6KLllh0STJKvw/0FJMUv1R7rFdCJAQjvDN4/oAekxaQcMuP7xySZ6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382445;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tpbbIKvkE9OOOgly8tLx5IBmfKVlXS8aJsudiMIHXmg=;
-	b=ndF3tMCKCN0GbntXgEESCXZZ648XRuV3GMmxWXy7ohgO68vbjaWhv87pGpV2H1Q9pePJ
-	 6hclPujtT3vS7nplSEzbyB+QgAPYfxHad08ktYbsHdvqhL40DBPUU6Kr0EOYcRCYJU1pa
-	 qrxBHi8/wtszK7v7AsbkmeEMO3LjohukNjaJEnzSIIomDheO6HiNKhjafTQJl2v/pYJCC
-	 ckeI20ImQylAM+W3fZZzG7MUpgF/cPJYDpCQVYot9lUg9pvMYBG/TLPET2nsAqLCC4y0j
-	 +lmC0gKSByaz0s6CEKAbX6S3h9jyXYM8X0gK4p5zHukZ1z/o1OkrqwANabJXfPpiUwQ==
+	bh=rNfkiHtblO+B9HPV3MjQx+OLSiz+M05I1YNiR+Wde1s=;
+	b=5r2+NY4Rj1Po6G+FjA5j8qDycRUfpueKBukvUNazwUkDlmJd4QioNGSEoVPALrl3QnJF
+	 0caexDdReaB4ivS+0ql35gWVQBbtpuM0UhVNBFA4mRumCL51tDRGUOsf6fTI0o5CE+EZA
+	 nf10eBVh8NLTrvv9QAEmpfzmU7TwoPp89hqCWvOLJVSBmJa6Q/qGM3+3CuCcNH1xNbavi
+	 Q/RwbtwdDeTr8vmEnxqcwFSTRV97W/OXIgpsMdnoZ+eVohtOTwssfMtOsriBDNX6gwSDo
+	 8nyOoTuBO7966tofuTnJJTpYz9VkWvQKsADBojHxMvbzKcn+zkhoHfaa+U/8MiQhRPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hjl/3IDy";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=109em0Gx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C673606A335;
-	Fri,  4 Dec 2026 11:07:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04683606A336;
+	Fri,  4 Dec 2026 11:07:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjl/3IDy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2DAB1F00897;
-	Fri,  4 Dec 2026 11:07:17 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=109em0Gx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745961F000C2;
+	Fri,  4 Dec 2026 11:07:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382438;
-	bh=tpbbIKvkE9OOOgly8tLx5IBmfKVlXS8aJsudiMIHXmg=;
+	s=korg; t=1796382444;
+	bh=rNfkiHtblO+B9HPV3MjQx+OLSiz+M05I1YNiR+Wde1s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hjl/3IDyedd7/Eyf28gnGjHnFk5v8fNC7GeYg5UVgpV500pWlENz/WnI6EBqX2iwo
-	 ZPvyXkmv6eDYeIu1UHGMdadcqcN8IVtJslsqK1vdOMfhLwQFccigsuMNfZ+aklUcYU
-	 lqb6JvbhvrB9pzuMwcYN70FLs34w5/A7sS2tPZSM=
+	b=109em0GxXk4haLZqUELkohk+MSKPGdMkgYUaR5c70zdpAEHOb2Y7eSZurnjeXMVMG
+	 lXeIZ5HSCYv4kXDyOp+f+5mnyv9+Eqjtypn/mwLYox+ylfvksy+iOM5SjoePLd+GGo
+	 s/GoNZwVsHslwKI8wFDONTwPgLIutGADp+rwy1h0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Szyprowski <m.szyprowski@samsung.com>
-Subject: [PATCH 6.18 412/703] dma: swiotlb: Properly tear down the default pool on exit
-Date: Fri,  4 Dec 2026 19:05:11 +0900
-Message-ID: <20261204100638.792985066@linuxfoundation.org>
+	Ziheng Wei <zihengw03@163.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 450/703] hwmon: (nct6775) Fix incorrect struct cast in beep callbacks
+Date: Fri,  4 Dec 2026 19:05:49 +0900
+Message-ID: <20261204100639.763440712@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -66,68 +67,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Ziheng Wei <zihengw03@163.com>
 
-commit 7d4a177d0d9bc0ca04caec9293ccb902a853cc47 upstream.
+commit 07571b42cf41d0e42fb890713340a8f0a3c03d56 upstream.
 
-With CONFIG_SWIOTLB_DYNAMIC enabled, the default memory pool is added to
-the io_tlb_default_mem.pools RCU list during initialization. When an IOMMU
-takes over DMA translation, swiotlb_exit() tears the default pool down and
-clears it with memset(), but leaves its node on the pools list. The list
-then contains a zeroed entry with a NULL next pointer, and any later walk
-of the list, for example mem_used() when reading the io_tlb_used debugfs
-file, dereferences an invalid pointer and crashes.
+On big-endian architectures, writing the in[1-*]_beep, fan[1-*]_beep
+and temp[1-*]_beep sysfs attributes in the nct6775 hardware monitoring
+driver always changes channel 0 due to an incorrect struct downcast in
+the beep store callbacks.
 
-swiotlb_exit() also leaves the io_tlb_default_mem fields that describe
-the pool. io_tlb_default_mem.nslabs and can_grow stay set, so
-is_swiotlb_allocated() and is_swiotlb_active() keep returning true, and
-swiotlb_find_slots() can schedule dynamic pool allocation after teardown.
-Without CONFIG_SWIOTLB_DYNAMIC, a later mapping can reach the zeroed
-defpool and hit BUG_ON(area_index >= pool->nareas). Before the pool data
-was split out of struct io_tlb_mem, swiotlb_exit() cleared the whole
-structure, including nslabs.
+The driver defines these sysfs attributes using SENSOR_TEMPLATE(),
+which initializes them as struct sensor_device_attribute (where the
+index is a 32-bit int). However, the sysfs store callbacks
+nct6775_store_beep() and store_temp_beep() incorrectly downcast the
+attribute to a struct sensor_device_attribute_2 (where the index is
+an 8-bit u8).
 
-Clear can_grow and cancel any pending dyn_alloc work, then remove the
-default pool from the list and subtract its slots from nslabs, and wait
-for an RCU grace period before clearing it, so that no reader can still
-see it. Without CONFIG_SWIOTLB_DYNAMIC, reset nslabs directly.
+Because both structs start with struct device_attribute,
+container_of() resolves to the same base address. On big-endian
+architectures, reading the 8-bit index field from the memory layout
+of a 32-bit int fetches the most significant byte (which is 0),
+rather than the intended channel number.
 
-As a result, with CONFIG_SWIOTLB_DYNAMIC swiotlb no longer silently keeps
-working through dynamic or transient pools after an IOMMU has turned it
-off, so for example dma-iommu bouncing for untrusted devices reports that
-bounce buffers are inactive, as it did before the dynamic pools support.
+This type mismatch causes all beep writes to change the beep setting
+of channel 0, regardless of which channel the user targeted.
 
-Fixes: 158dbe9c9a3d ("swiotlb: separate memory pool data from other allocator data")
-Fixes: 62708b2ba405 ("swiotlb: add a flag whether SWIOTLB is allowed to grow")
-Fixes: 1aaa736815eb ("swiotlb: allocate a new memory pool when existing pools are full")
-Closes: https://sashiko.dev/#/bug/linux-f75998aa-65ea-4596-9bb4-fa83773012a3
+Fix the type casts in the two store callbacks.
+
+Not runtime-tested: the only big-endian machine available to me (s390x
+under QEMU) cannot build the platform driver (no HAS_IOPORT).
+
+Fixes: 30846993047b ("hwmon: (nct6775) Add support for beep attributes")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261109170603.385791-1-m.szyprowski@samsung.com
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Link: https://patch.msgid.link/20261115080203.910033-2-zihengw03@163.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/dma/swiotlb.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/hwmon/nct6775-core.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -537,6 +537,17 @@ void __init swiotlb_exit(void)
- 		return;
- 
- 	pr_info("tearing down default memory pool\n");
-+#ifdef CONFIG_SWIOTLB_DYNAMIC
-+	io_tlb_default_mem.can_grow = false;
-+	cancel_work_sync(&io_tlb_default_mem.dyn_alloc);
-+	spin_lock(&io_tlb_default_mem.lock);
-+	list_del_rcu(&mem->node);
-+	io_tlb_default_mem.nslabs -= mem->nslabs;
-+	spin_unlock(&io_tlb_default_mem.lock);
-+	synchronize_rcu();
-+#else
-+	io_tlb_default_mem.nslabs = 0;
-+#endif
- 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
- 	tbl_size = PAGE_ALIGN(mem->end - mem->start);
- 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -1819,7 +1819,7 @@ EXPORT_SYMBOL_GPL(nct6775_show_beep);
+ ssize_t
+ nct6775_store_beep(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+ {
+-	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
+ 	struct nct6775_data *data = dev_get_drvdata(dev);
+ 	int nr = data->BEEP_BITS[sattr->index];
+ 	int regindex = nr >> 3;
+@@ -1873,7 +1873,7 @@ static ssize_t
+ store_temp_beep(struct device *dev, struct device_attribute *attr,
+ 		const char *buf, size_t count)
+ {
+-	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
+ 	struct nct6775_data *data = dev_get_drvdata(dev);
+ 	int nr, bit, regindex;
+ 	unsigned long val;
 
 
