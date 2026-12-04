@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385484;
-	b=ZeHW1wH5ACyjk04RdgfMnraC8Ou2MfgEGgrcl/QcnkEA5QUNbBRTwQbzOwPM+IpUsWct
-	 dDmuRZwdv+3daL8UMpG4lX71D/vhWGmuV05gLpxPgbnc3OQFeaWU9WEPs2SJ6OWCuFcDy
-	 ZA6+m+feccm3bCSWUbV8QnLVb9vpneEQDgh9c7nZnEj+rQ5AN3L8HfDkRm5S9Z48/hNa+
-	 hd+ZNx1F4Lqd4Z9920wxIBV6I0lnRZAdTjaoa2ofyK4uDG8oI0pSpqzRkzGec2624QjKa
-	 rUJuVyC56JZRXW++WE6mLx801NaizKG1qJYBFdoodzPmu0v6MRhjtKhrJp8c5gM0w0A==
+	t=1796385487;
+	b=EpYWlchKIcHWARssLpnHoPKIae3euiuAsfLlDfYXOZQkHapb2VstzHsZTyYdbhlBCdMO
+	 Y2/ZR6a+rIW+8uX5LwGJ7bcJgCE7XNVBamMNRDyos6iJNXAp8n0gunSKmBVacOex5gEjY
+	 mAwklnds/hwLPoZAwlTNe7U3y/Bp/TEm5BPnwta68UneMJmroNBvhR4+J9QcMJtWvuc7R
+	 PEOO3pPV+6Yza0qrL0QfclPgxzalyEuBbN0HYdrQs0uoXUIXsD0e/PIvmkGdaf79uFLm7
+	 fHY9qtTIG/lUhrsvSIZqo6JwH/JJFy7PIay60h9FTkwnlWPhEHQiuKWL8wzSCy0HxJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385487;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1qCTGPuRv6KeheZOrhZezC09xh9DslM9KSjYr9gY+sQ=;
-	b=HJfDNH8Y1PmOo1tqYTej3/HoK9mly2OUpf+rEs70/Kju61lojBy0pr2WbhTOFxAySrZr
-	 q78symDMkygpxYMEDuwWQgBDpJGXaONA5OGJOJZc4heBKnw7G4H3cWjJdiTmr7tLGgZEG
-	 gaXTBksfn3VfhPgsLE4Eb+xWdk9Zb+cnR9BISqsomJnQCJPhGCDmcrSKBfO77nLdwKfxR
-	 ExoGint7QRuz9LKyGCXbHnjchqw19WSDBTy2NO3GcXj3zRFzC5Ku+7j9gM3w1K7TS+9h4
-	 zEPxcGEFzlR8zfVJT9S4sU85JAlZMKEJWp9K7cdKZhC8srXahr9ApaA9X9/tu8DjaFQ==
+	bh=tEQGW316TzVkqJYkkHlZWBF+12rBfZPkmTqoK4D25k8=;
+	b=wH+i1NOnYHJFZlXkNxz0juldcVM5+6FD95zeYgkRkWxFI75LZciZyETEYH+cpyfVCK10
+	 SwRMMbCGpxrfsbHgg8oIcRwQH0iWxzwN1FiNI9e6IcSrnW2rv3ButBvQ+C70vP2LHOamu
+	 MplXFlvVgdEqIMEkniygdBv5qkREjTxc8zNcWCkmY4DBYeON1IIk5yglXzSZKYN4Fpf0o
+	 OMaMOzgo+yGhZcYEVWKfZFy2QuI77UUOzBgxIpfBgCjj6PNsVS8nrG3kL1kWrwaTYKKi3
+	 zTWUA40L9U9W7b+0VZjVyzGATdpVFfhVX/WDsmFkGEs3TUBQk/gb2ztvOQnvvsikfaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jy3psQDJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YpLcV7BI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261FD606A32D;
-	Fri,  4 Dec 2026 11:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07152606A68E;
+	Fri,  4 Dec 2026 11:58:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jy3psQDJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 368391F00897;
-	Fri,  4 Dec 2026 11:58:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YpLcV7BI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8D551F00A1C;
+	Fri,  4 Dec 2026 11:58:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385483;
-	bh=1qCTGPuRv6KeheZOrhZezC09xh9DslM9KSjYr9gY+sQ=;
+	s=korg; t=1796385486;
+	bh=tEQGW316TzVkqJYkkHlZWBF+12rBfZPkmTqoK4D25k8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jy3psQDJ5nfc4qzCIHoMG0ftl3Y0JNjGAYw3D4FlnWwyhIdycLczvF6sXcyZhM1Xp
-	 J4fIixryY/M9eYM/pQnjwn1Wsl4GdADARDZ3CAjRQ2zKeb42lLqaGzgpGFTtBTD6ch
-	 T2ZrI2irpiSkPKXvAS5yBnKOM45UwwswgqFLCl2o=
+	b=YpLcV7BItGWWJAD0fHbME4lnmQPpWhI5FFA9tCX/cRtjWoBVg9/h1XqEyEPqYRuyO
+	 ovq+q+eFhifBoN0bemjfMnJjbhEaxeE1AC1A9YkR0u8jRYApjnZUX4/L6ZFgqzPUKR
+	 ftvaNnpFhUzRTR2Bq43t0J/ukZLMqC1Vy2yVD13k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 6.6 0572/1167] tracing/eprobe: Disallow attaching eprobes to fprobe events
-Date: Fri,  4 Dec 2026 18:59:59 +0900
-Message-ID: <20261204100716.952209328@linuxfoundation.org>
+Subject: [PATCH 6.6 0573/1167] tracing/probes: Check enabled and busy state before unlinking sibling probes
+Date: Fri,  4 Dec 2026 19:00:00 +0900
+Message-ID: <20261204100716.977340927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,38 +68,131 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit 92d9fa0ed69e1f724feed908bd0a462a42df4b88 upstream.
+commit f1d9b7a3fe99b4228acdbab3c744c29f7ffe86ef upstream.
 
-Event probes (eprobes) are not allowed to attach to other dynamic probe
-events (kprobes, uprobes, and eprobes) to avoid recursive probe chains
-and lifecycle dependencies. However, when fprobe events were introduced,
-TRACE_EVENT_FL_FPROBE was omitted from the exclusion mask in
-find_and_get_event(), allowing eprobes to attach to fprobe and tprobe
-events.
+When a multiprobe event is enabled or referenced (for example, by an
+eprobe, trigger, or open tracefs file) and a user attempts to delete the
+event or one of its probes via dynamic_events, checking
+trace_probe_has_sibling() before the enabled and busy checks allows the
+first probe to be unlinked and freed while the event is still active,
+only returning -EBUSY on the last sibling probe. For uprobe events,
+unlinking and freeing an enabled sibling probe without unregistering its
+uprobe_consumer also causes a use-after-free.
 
-Exclude TRACE_EVENT_FL_FPROBE events in find_and_get_event().
+Ensure all four probe types (kprobe, fprobe, uprobe, and eprobe) verify
+that the event is neither enabled nor busy before unlinking any sibling
+probe.
 
-Link: https://lore.kernel.org/all/179455853457.403392.14549390017750529531.stgit@devnote2/
+Link: https://lore.kernel.org/all/179455848898.403392.17675270675769076596.stgit@devnote2/
 
+Fixes: ca89bc071d5e ("tracing/kprobe: Add multi-probe per event support")
+Fixes: 41af3cf587f4 ("tracing/uprobe: Add multi-probe per uprobe event support")
+Fixes: 7491e2c44278 ("tracing: Add a probe that attaches to trace events")
 Fixes: 334e5519c375 ("tracing/probes: Add fprobe events for tracing function entry and exit.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_eprobe.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ kernel/trace/trace_eprobe.c |   12 ++++++++----
+ kernel/trace/trace_fprobe.c |    8 ++++----
+ kernel/trace/trace_kprobe.c |    8 ++++----
+ kernel/trace/trace_uprobe.c |    8 ++++++--
+ 4 files changed, 22 insertions(+), 14 deletions(-)
 
 --- a/kernel/trace/trace_eprobe.c
 +++ b/kernel/trace/trace_eprobe.c
-@@ -761,7 +761,8 @@ find_and_get_event(const char *system, c
- 		    (TRACE_EVENT_FL_IGNORE_ENABLE |
- 		     TRACE_EVENT_FL_KPROBE |
- 		     TRACE_EVENT_FL_UPROBE |
--		     TRACE_EVENT_FL_EPROBE))
-+		     TRACE_EVENT_FL_EPROBE |
-+		     TRACE_EVENT_FL_FPROBE))
- 			continue;
- 		if (!tp_event->class->system ||
- 		    strcmp(system, tp_event->class->system))
+@@ -88,14 +88,18 @@ static int eprobe_dyn_event_show(struct
+ 
+ static int unregister_trace_eprobe(struct trace_eprobe *ep)
+ {
+-	/* If other probes are on the event, just unregister eprobe */
+-	if (trace_probe_has_sibling(&ep->tp))
+-		goto unreg;
+-
+ 	/* Enabled event can not be unregistered */
+ 	if (trace_probe_is_enabled(&ep->tp))
+ 		return -EBUSY;
+ 
++	/* If there's a reference to the dynamic event */
++	if (trace_event_dyn_busy(trace_probe_event_call(&ep->tp)))
++		return -EBUSY;
++
++	/* If other probes are on the event, just unregister eprobe */
++	if (trace_probe_has_sibling(&ep->tp))
++		goto unreg;
++
+ 	/* Will fail if probe is being used by ftrace or perf */
+ 	if (trace_probe_unregister_event_call(&ep->tp))
+ 		return -EBUSY;
+--- a/kernel/trace/trace_fprobe.c
++++ b/kernel/trace/trace_fprobe.c
+@@ -738,10 +738,6 @@ static void __unregister_trace_fprobe(st
+ /* Unregister a trace_probe and probe_event */
+ static int unregister_trace_fprobe(struct trace_fprobe *tf)
+ {
+-	/* If other probes are on the event, just unregister fprobe */
+-	if (trace_probe_has_sibling(&tf->tp))
+-		goto unreg;
+-
+ 	/* Enabled event can not be unregistered */
+ 	if (trace_probe_is_enabled(&tf->tp))
+ 		return -EBUSY;
+@@ -750,6 +746,10 @@ static int unregister_trace_fprobe(struc
+ 	if (trace_event_dyn_busy(trace_probe_event_call(&tf->tp)))
+ 		return -EBUSY;
+ 
++	/* If other probes are on the event, just unregister fprobe */
++	if (trace_probe_has_sibling(&tf->tp))
++		goto unreg;
++
+ 	/* Will fail if probe is being used by ftrace or perf */
+ 	if (unregister_fprobe_event(tf))
+ 		return -EBUSY;
+--- a/kernel/trace/trace_kprobe.c
++++ b/kernel/trace/trace_kprobe.c
+@@ -531,10 +531,6 @@ static void __unregister_trace_kprobe(st
+ /* Unregister a trace_probe and probe_event */
+ static int unregister_trace_kprobe(struct trace_kprobe *tk)
+ {
+-	/* If other probes are on the event, just unregister kprobe */
+-	if (trace_probe_has_sibling(&tk->tp))
+-		goto unreg;
+-
+ 	/* Enabled event can not be unregistered */
+ 	if (trace_probe_is_enabled(&tk->tp))
+ 		return -EBUSY;
+@@ -543,6 +539,10 @@ static int unregister_trace_kprobe(struc
+ 	if (trace_event_dyn_busy(trace_probe_event_call(&tk->tp)))
+ 		return -EBUSY;
+ 
++	/* If other probes are on the event, just unregister kprobe */
++	if (trace_probe_has_sibling(&tk->tp))
++		goto unreg;
++
+ 	/* Will fail if probe is being used by ftrace or perf */
+ 	if (unregister_kprobe_event(tk))
+ 		return -EBUSY;
+--- a/kernel/trace/trace_uprobe.c
++++ b/kernel/trace/trace_uprobe.c
+@@ -383,13 +383,17 @@ static int unregister_trace_uprobe(struc
+ {
+ 	int ret;
+ 
+-	if (trace_probe_has_sibling(&tu->tp))
+-		goto unreg;
++	/* Enabled event can not be unregistered */
++	if (trace_probe_is_enabled(&tu->tp))
++		return -EBUSY;
+ 
+ 	/* If there's a reference to the dynamic event */
+ 	if (trace_event_dyn_busy(trace_probe_event_call(&tu->tp)))
+ 		return -EBUSY;
+ 
++	if (trace_probe_has_sibling(&tu->tp))
++		goto unreg;
++
+ 	ret = unregister_uprobe_event(tu);
+ 	if (ret)
+ 		return ret;
 
 
