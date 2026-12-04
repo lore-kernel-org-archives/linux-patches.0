@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388621;
-	b=BejgyJIadQHfv+WtRQw//nhzHkiuO5k+ERbqF+hrocGKrs4Gw2p6HGtxqUPan9Zab5pS
-	 xYVCwHxTMcPy9Dm0RFFvJw6XUnWhKKsG5cAYLqGovbLmK8ID75VW8xpjW5zjKlWSm7fdE
-	 uQzIW/YXrZtMHzboby273lv03JUzBuafqVPqIqyeiG8k3rIT682GK6Y3BBEXhuEg4iS2R
-	 e449GEjBFmLr9VCf4uued5Bfn/IWoBk3fDyQHgt9rF6Kk7gpjGSycv6T3fOC03hAiaCHr
-	 vasdnf7tk8NorNDS4sXtVE2DR/ZJF4Fw5YZtgUtOWBOx5W14iL6AOsJE0AXZnuaqnaQ==
+	t=1796388623;
+	b=UahrZQ3eIVfBULdvhDg/vmXrRjcBhZzc75J0gUJd+uDm1eG1guTUwQ9ilIKb/K9oJ8xQ
+	 yzX0b8f3SbJCBfYp9rgQamAGbh6LdcYmlThjdo49cM9WHm2pwp+LTTiMCcIBz5cg7Zoj7
+	 HLjXz7Y3bOZ3H4k7ZZmmJNjCz6/ujP7P13EqL/h3ySqBnexDgqSyV9ma8HWrbq//346If
+	 b2Oki0SDPNzvyBGdgsPmIUaSMDoTu2mRvr4zSBUS1hkdJmVDv+MhpOt+fgLQGWk+pwX0V
+	 Qbd+V9jh3Dj/O/nrS2k8Xt4vJ5TMSNDI9ho2lEFja1sU47V/3shktfutbqxCNKRxONA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388623;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=prcGx+UotoB0qpd78UMNLVV9k/vReGjS2/eTdQiJ3+c=;
-	b=RoYa4DOvmqAnpijW+32oJ7bwbOesBdPua9MaBnvJ9UBlXImtT2albCPuIazqv2ZEzuLL
-	 VjlZc2qlvHPGvVFL3v3zIDtWuyYUbhHCRfXjKO0Q6LnPU0he8xa80bqNwTye9mNmuyzRQ
-	 Fee7bdnl3QoVYaQrqIPB+xxnyr0FmnZi6ibXRiInl5YkQlsEIDpvnyVbK9q83QYET7oEK
-	 cIsaU/PEaQJeTVzvpSUacjRLnR2ZdfaO7YzAfmDh2EJaUJlK51EerKdS6RP6+c7XVzFFO
-	 uM4qrZ3vl72M0mVSJxUn3jOV/AUQePNd9wUZighBZxh3aC3a3mvyyG22OyrmCsUJVig==
+	bh=ecgwwnZ8p8t8uMDgrk1Dpxv+z/mE1SeiRj9q5/K/RsY=;
+	b=PV6x3WJ3YYiIU5MUL0VVo8rxtbNyPohM/vGcY/IYi+mSpdPk4cKOjySB1uYG0CQ5NeJQ
+	 KCugrHXZBHXS6fOFN081ejj4nIiyXxFZBiArqY4Qf3ZXjkmsyqvhJSYWJNteJ2b28A6Vz
+	 Lzc7Q4bNgdOL0/9VaCCkWvbT27lxYucOoazP8QXWkR4oGPKJy5Soxw5SB7DYqxUqYtbwq
+	 SG5bpRphT5y+Dr6E6P9xGVwI1eiRvA5zbBBqHbCRQxcgRjRLOOmtywo5zr5d6Pj3vV8oG
+	 4LYjeoy68Php/2m+CaEFN+ky71yrwFb58xHzWgzBOpNuO8rcFfpCGNl0CQZfEeJ9ksg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oGqlErJP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RmJpb4NY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C873606A322;
-	Fri,  4 Dec 2026 12:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92EE6606A322;
+	Fri,  4 Dec 2026 12:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oGqlErJP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA09F1F00897;
-	Fri,  4 Dec 2026 12:50:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RmJpb4NY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 071951F000C2;
+	Fri,  4 Dec 2026 12:50:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388621;
-	bh=prcGx+UotoB0qpd78UMNLVV9k/vReGjS2/eTdQiJ3+c=;
+	s=korg; t=1796388623;
+	bh=ecgwwnZ8p8t8uMDgrk1Dpxv+z/mE1SeiRj9q5/K/RsY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oGqlErJP8tqX5DjpjwZVoOui3jNgXLlEIM8INp/sOSGOwerdRhg4B4XN0gkhuOHq6
-	 bVrXFTV7o3eg0mjKNc8tObOF8zzZAAi/lCizQQc/g57Y61WgiIbi5hYhj7PuRecAq4
-	 hRjdtCmD20O8YPNojfK+IInvpEWJP3S8PRDEoXDs=
+	b=RmJpb4NYmbgvVLSi2L5w8NzyS4D+GdS3kixsLYCzJewcE5O7CnU5NESu8CbvhMfwx
+	 OkCpZvndc7oijxUzE2n0oMp30UQxf4ackcV0HdGlKyI6Khd7qyxIN/aH5WUFOtevOa
+	 cnC5MrRcLLAuvAqJjZ5Y/377WSM/iutWMoCpLoNg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arnav Kapoor <kapoorarnav43@gmail.com>,
-	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Olivier Louvignes <olivier@mgcrea.io>,
+	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0691/1059] iio: imu: inv_mpu6050: fix swapped accel and gyro startup times
-Date: Fri,  4 Dec 2026 19:03:42 +0900
-Message-ID: <20261204100701.887071715@linuxfoundation.org>
+Subject: [PATCH 6.1 0692/1059] mmc: jz4740: Remove the host before resetting the controller
+Date: Fri,  4 Dec 2026 19:03:43 +0900
+Message-ID: <20261204100701.911542844@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,221 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
+From: Olivier Louvignes <olivier@mgcrea.io>
 
-commit 3a5e2ca34cadd9d5993064884aa5b9c4f6d71dff upstream.
+[ Upstream commit 6b8b1e8827837bf4cf1f87219038fddae9e81b0b ]
 
-struct inv_mpu6050_hw declares startup_time as { accel, gyro }, but
-every entry of hw_info[] initializes it positionally as
-{ *_GYRO_STARTUP_TIME, *_ACCEL_STARTUP_TIME }, so the two values are
-swapped for all chips.
+jz4740_mmc_remove() masks every interrupt and resets the controller
+before mmc_remove_host(), which removes the card and lets the card's
+driver send its last commands. Those commands then run on a controller
+that was just reset, and can wait out the driver's 5 s request timeout.
 
-inv_mpu6050_switch_engine() waits for startup_time.gyro after enabling
-the gyroscope, so it waits for the accelerometer startup time instead,
-e.g. 20 ms instead of 60 ms on MPU6050 and 20 ms instead of 100 ms on
-ICM20602, and the first gyroscope samples can be read before the sensor
-has settled. Enabling only the accelerometer waits longer than needed.
+With an SDIO card that cost 5 s on every unbind: on a HiBy R1 (Ingenic
+X1600, a BCM43430A1 driven by brcmfmac), the CMD52 that
+sdio_release_irq() sends from brcmfmac's remove waited 5.1 s. The
+command had finished (END_CMD_RES set in MSC_STAT), but MSC_IMASK read
+0xffffffff although the request had unmasked END_CMD_RES. MSC_STAT can
+still show IS_RESETTING after jz4740_mmc_reset() returns, so the reset
+most likely completed after that write and undid it.
 
-Use designated initializers, so each value is assigned to the member it
-is named after.
+Remove the host first, then quiesce the controller, as other host
+drivers do. On the R1, unbinding the Wi-Fi's MSC now takes 0.65 s.
 
-Fixes: e46a36d92da0 ("Add startup time for each chip using inv_mpu6050 driver")
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Acked-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
+Fixes: 61bfbdb85687 ("MMC: Add support for the controller on JZ4740 SoCs.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-[ This tree has no ICM20600, IAM20380, IAM20680HP or IAM20680HT entries;
-the 15 entries it has are converted the same way. ]
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+[ sashal: Adapted to the older API: the function returns int rather than void, and timer_delete_sync() is del_timer_sync(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/imu/inv_mpu6050/inv_mpu_core.c | 75 +++++++++++++++++-----
- 1 file changed, 60 insertions(+), 15 deletions(-)
+ drivers/mmc/host/jz4740_mmc.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c b/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
-index a9ea0e94dc7cd..991c6630e0f37 100644
---- a/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
-+++ b/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
-@@ -146,7 +146,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6050,
- 		.fifo_size = 1024,
- 		.temp = {INV_MPU6050_TEMP_OFFSET, INV_MPU6050_TEMP_SCALE},
--		.startup_time = {INV_MPU6050_GYRO_STARTUP_TIME, INV_MPU6050_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6050_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6050_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_MPU6500_WHOAMI_VALUE,
-@@ -155,7 +158,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 512,
- 		.temp = {INV_MPU6500_TEMP_OFFSET, INV_MPU6500_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_MPU6515_WHOAMI_VALUE,
-@@ -164,7 +170,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 512,
- 		.temp = {INV_MPU6500_TEMP_OFFSET, INV_MPU6500_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_MPU6880_WHOAMI_VALUE,
-@@ -173,7 +182,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 4096,
- 		.temp = {INV_MPU6500_TEMP_OFFSET, INV_MPU6500_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_MPU6000_WHOAMI_VALUE,
-@@ -182,7 +194,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6050,
- 		.fifo_size = 1024,
- 		.temp = {INV_MPU6050_TEMP_OFFSET, INV_MPU6050_TEMP_SCALE},
--		.startup_time = {INV_MPU6050_GYRO_STARTUP_TIME, INV_MPU6050_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6050_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6050_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_MPU9150_WHOAMI_VALUE,
-@@ -191,7 +206,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6050,
- 		.fifo_size = 1024,
- 		.temp = {INV_MPU6050_TEMP_OFFSET, INV_MPU6050_TEMP_SCALE},
--		.startup_time = {INV_MPU6050_GYRO_STARTUP_TIME, INV_MPU6050_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6050_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6050_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_MPU9250_WHOAMI_VALUE,
-@@ -200,7 +218,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 512,
- 		.temp = {INV_MPU6500_TEMP_OFFSET, INV_MPU6500_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_MPU9255_WHOAMI_VALUE,
-@@ -209,7 +230,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 512,
- 		.temp = {INV_MPU6500_TEMP_OFFSET, INV_MPU6500_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_ICM20608_WHOAMI_VALUE,
-@@ -218,7 +242,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 512,
- 		.temp = {INV_ICM20608_TEMP_OFFSET, INV_ICM20608_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_ICM20608D_WHOAMI_VALUE,
-@@ -227,7 +254,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 512,
- 		.temp = {INV_ICM20608_TEMP_OFFSET, INV_ICM20608_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_ICM20609_WHOAMI_VALUE,
-@@ -236,7 +266,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 4 * 1024,
- 		.temp = {INV_ICM20608_TEMP_OFFSET, INV_ICM20608_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_ICM20689_WHOAMI_VALUE,
-@@ -245,7 +278,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 4 * 1024,
- 		.temp = {INV_ICM20608_TEMP_OFFSET, INV_ICM20608_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_ICM20602_WHOAMI_VALUE,
-@@ -254,7 +290,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 1008,
- 		.temp = {INV_ICM20608_TEMP_OFFSET, INV_ICM20608_TEMP_SCALE},
--		.startup_time = {INV_ICM20602_GYRO_STARTUP_TIME, INV_ICM20602_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_ICM20602_ACCEL_STARTUP_TIME,
-+			.gyro = INV_ICM20602_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_ICM20690_WHOAMI_VALUE,
-@@ -263,7 +302,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 1024,
- 		.temp = {INV_ICM20608_TEMP_OFFSET, INV_ICM20608_TEMP_SCALE},
--		.startup_time = {INV_ICM20690_GYRO_STARTUP_TIME, INV_ICM20690_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_ICM20690_ACCEL_STARTUP_TIME,
-+			.gyro = INV_ICM20690_GYRO_STARTUP_TIME,
-+		},
- 	},
- 	{
- 		.whoami = INV_IAM20680_WHOAMI_VALUE,
-@@ -272,7 +314,10 @@ static const struct inv_mpu6050_hw hw_info[] = {
- 		.config = &chip_config_6500,
- 		.fifo_size = 512,
- 		.temp = {INV_ICM20608_TEMP_OFFSET, INV_ICM20608_TEMP_SCALE},
--		.startup_time = {INV_MPU6500_GYRO_STARTUP_TIME, INV_MPU6500_ACCEL_STARTUP_TIME},
-+		.startup_time = {
-+			.accel = INV_MPU6500_ACCEL_STARTUP_TIME,
-+			.gyro = INV_MPU6500_GYRO_STARTUP_TIME,
-+		},
- 	},
- };
+diff --git a/drivers/mmc/host/jz4740_mmc.c b/drivers/mmc/host/jz4740_mmc.c
+index eda1e2ddcaca8..a1fc48f17a9a1 100644
+--- a/drivers/mmc/host/jz4740_mmc.c
++++ b/drivers/mmc/host/jz4740_mmc.c
+@@ -1132,12 +1132,13 @@ static int jz4740_mmc_remove(struct platform_device *pdev)
+ {
+ 	struct jz4740_mmc_host *host = platform_get_drvdata(pdev);
  
++	/* The card's driver may still send commands as it goes */
++	mmc_remove_host(host->mmc);
++
+ 	del_timer_sync(&host->timeout_timer);
+ 	jz4740_mmc_set_irq_enabled(host, 0xff, false);
+ 	jz4740_mmc_reset(host);
+ 
+-	mmc_remove_host(host->mmc);
+-
+ 	free_irq(host->irq, host);
+ 
+ 	if (host->use_dma)
 -- 
 2.53.0
 
