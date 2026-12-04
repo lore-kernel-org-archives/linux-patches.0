@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385247;
-	b=LGLaX2kRxveku6aJJbaYO6xbvlXvAc2TxwZuS9hwlYWJ2VmXKDsgnxkyD51kiZSY/pon
-	 Hc3Kkm7nWe654pgmMlR5ikC8zFmUZGKlBor7NczYxoIW56g/Je1cFhgQocncGBpoKUF92
-	 nSYuwsbHGQLxj1H+adXv+eacIhpyMABhpHxF7bjjBVNGpL5VT+xZFgBr6jfuzfWPNaALB
-	 fsWlVVnztB2IySg8uIvbqqnvZgoAX/v4pXTxkaRTgNkG9CTBi7pjgPqLGih1GNrwtAcaT
-	 KdqkHvGan3pnoux15Jp0Tej/8ahDRCDicsZ7BCvBSbLzJBOpilduXoEwklnaeGd6NvA==
+	t=1796385250;
+	b=3F7r+X8aBlpemtpZpE0UuZa1voGRnyyENg+FnbDlxT/v0gE7umP2KPLgUhYex905MlYL
+	 i7pAdP+LrPfKqrGeJ8/mH4mu1yh0QjvtxK5SbjtfpuBuhQzofVTyY7SNVaH+4a5Thx8Jw
+	 0O4L8Cu3Hry9R3684MgKtNA5gjowdz1YrfLuKVoK4HJ+TR6+hy+vqO+5V7WK0/eGQySJw
+	 b02hvngDpHy6QRRSmE2GmwGMpGLoDZhm1dRUPY7gTxVGbtM721ZzC6v/VJRa+6vySmldY
+	 a2mcXPiO2H8EX2CACWMZKSykfvHEcEcnDNKyZ0WbDDGsQ9M3V2zJIxdNQSgze813E9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385250;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=05dluIYZI4JiCytyJ5sd53oSUZJYfkYUiCEOaS53xOk=;
-	b=sgDh0eYPxZyxv4ale+5oDVhQoqfyaUvjj8HpMAE1hm3qjXSc7323nPUMFJ4DVa8/X4i7
-	 tdniy4v9FZ6cdUkkhxqKEzBW67YnvvvCBpPquRmYlHKeg/+r98XJTK4CrQfrgF5UxRZkF
-	 7OIb9TWPJnYyeuAlJZmJldPn4yRaUGjUiu+ot9b1kXku7ovPaDZzJOmHIcDvgmkmlAKMN
-	 mOBjqTAA2YIX/GgIMr5buzjEKEFEy3+yHklH1te4jaS3JM/NxW0klhN6TQwR4O1h0cNCv
-	 xwCs2Fv4Ye+ONxS9O9jIm6RfYGPU11zzHWGK8VO/Exa4aXDBuQJ8halXI+p/8shtsDw==
+	bh=kXxM0EV9bD9optQqwFH+dRbcvmtnRhoBZEPSMd+Ttsw=;
+	b=QpIp3+fTfPZjgzxIfeLsQiP8UWERkyySPtGMsF0OKqsDVP9OWKLzrw/C9tzO8hMD9wXI
+	 JBUkDrc8yxwFsYCsBUR6/OqFlEG5BrH7egNZHG8+dg7a4V/IBGCX9s9ib18f6JtyiilU0
+	 AlUCSl6ob1WAq0A3xnwZu+W192IYda0YLavMZHfmcatlIvWcosRIIQL0qFAyrqWgDvIgt
+	 M9XRuwrPnjgloPP+lktkbrAYAlRDj3JoE27Tatosk0X9fqZ4E2+hXYEvGrqS6knBVM25X
+	 FcNhdzWQnZbw4Yd/EmlpPtCBGM2+65JvwXSY5yRdNdnF5eIP0T15pDLI2OBajOMYQOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EsirKCMl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FtmS4Fhj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57801606A680;
-	Fri,  4 Dec 2026 11:54:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F82606A335;
+	Fri,  4 Dec 2026 11:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EsirKCMl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DEFD1F00931;
-	Fri,  4 Dec 2026 11:54:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FtmS4Fhj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE8A1F000CE;
+	Fri,  4 Dec 2026 11:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385246;
-	bh=05dluIYZI4JiCytyJ5sd53oSUZJYfkYUiCEOaS53xOk=;
+	s=korg; t=1796385249;
+	bh=kXxM0EV9bD9optQqwFH+dRbcvmtnRhoBZEPSMd+Ttsw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EsirKCMlAd6NH1FleZ1/7aVr0HqsX78ryUaNzVgejPwpda8jo3mkM/1I05YO2AKNa
-	 Kzcl1/NGCitWTACdeXr9qT5ZWkzSAjBE/exMs4x16MoGG1ylDhuQxjHgPTU9DI67c2
-	 rniartwGVztw5+qtVjEo/Dgz+5lKVfxaZKDAE7s8=
+	b=FtmS4FhjNrIdbMS3/iUp2ktvBFOCsJonAKaUzuGBXlDwzfI6dmJKM8h3+w7ZLEQg+
+	 pqT/njJ3/RJPz+9LmvZcw8Q95n8yfO9JKtbibcdAl09+mubQnc6sPeQj76iNRfIrjf
+	 R3L/529aqHh73fHx8CIP7e3oOdHnnlZGO31feVJ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Chan <michael.chan@broadcom.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0478/1167] eth: bnxt: dont leak buffers when XDP agg buffer allocation fails
-Date: Fri,  4 Dec 2026 18:58:25 +0900
-Message-ID: <20261204100714.511111901@linuxfoundation.org>
+Subject: [PATCH 6.6 0479/1167] apparmor: fix check SCTP bind, and connect permission checks
+Date: Fri,  4 Dec 2026 18:58:26 +0900
+Message-ID: <20261204100714.536790641@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,82 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: John Johansen <john.johansen@canonical.com>
 
-[ Upstream commit 1b2f02fb4ba92d01603c8261c94be8d348de65b0 ]
+[ Upstream commit 7a82f9a06459ff1c37b5e97b204430442cc076e3 ]
 
-If a replacement agg buffer can't be allocated for a packet received
-with XDP attached, bnxt_rx_pkt() drops the packet without returning
-its head buffer to the ring. The head buffer leaks, and since rx_prod
-still advances, the device gets a BD with a stale DMA address which
-points at a buffer the driver no longer owns. When that BD completes
-the driver finds no buffer in the slot.
+SCTP mediation of bind is not being checked correctly because bind
+permission needs to be checked in the sctp_bind_connect() hook.
 
-The agg buffers consumed before the failing one have already been
-replaced on the agg ring, they are referenced only by the frags of
-the xdp_buff, which nobody frees. bnxt_xdp_buff_frags_free() would
-skip them since the frags flag is set only on success, so set it
-upfront.
+Require for bind permissions when CTP_SET_PEER_PRIMARY_ADDR, and
+SCTP_SOCKOPT_BINDX_ADD are asked for.
 
-Pointed out in LLM review of the first patch of the series.
-Tested on a BCM57504 at MTU 9000 with a frags-capable XDP_PASS
-program, receiving 8000B ICMPv6 echo requests (a head and two agg
-buffers each) while page_pool_alloc_netmems() called from
-bnxt_rx_agg_netmems_xdp() failed half of the time (bpftrace
-override()). 44.7k packets were dropped, the page pools' inflight
-count stayed flat and there were no KASAN or DEBUG_PAGEALLOC splats.
+The peer initialized ASCONF cases (SCTP_PARAM_ADD_IP and
+SCTP_PARAM_SET_PRIMARY) are processed in softirq context and are not
+mediated atm. SCTP_PRIMATEY_ADDR, and SCTP_SET_PEER_PRIMARY_ADDR only
+select among address already in the association.
 
-Fixes: 4c6c123c9af9 ("bnxt: adding bnxt_rx_agg_pages_xdp for aggregated xdp")
-Reviewed-by: Michael Chan <michael.chan@broadcom.com>
-Link: https://patch.msgid.link/20261027234940.1267225-4-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Replaced this tree's __bnxt_rx_agg_pages(), bnxt_rx_agg_pages_xdp() and plain struct xdp_buff xdp for the upstream netmem names and bnxt_xdp wrapper in the context lines. ]
+Fixes: 56974a6fcfef ("apparmor: add base infastructure for socket mediation")
+Signed-off-by: John Johansen <john.johansen@canonical.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ security/apparmor/lsm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 9751ddcf416c0..00df2b34ba742 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -1185,16 +1185,19 @@ static u32 bnxt_rx_agg_pages_xdp(struct bnxt *bp,
- 	struct skb_shared_info *shinfo = xdp_get_shared_info_from_buff(xdp);
- 	u32 total_frag_len = 0;
- 
--	if (!xdp_buff_has_frags(xdp))
-+	if (!xdp_buff_has_frags(xdp)) {
-+		xdp_buff_set_frags_flag(xdp);
- 		shinfo->nr_frags = 0;
-+	}
- 
- 	total_frag_len = __bnxt_rx_agg_pages(bp, cpr, shinfo,
- 					     idx, agg_bufs, tpa, xdp);
--	if (total_frag_len) {
--		xdp_buff_set_frags_flag(xdp);
--		shinfo->nr_frags = agg_bufs;
--		shinfo->xdp_frags_size = total_frag_len;
-+	if (!total_frag_len) {
-+		bnxt_xdp_buff_frags_free(cpr->bnapi->rx_ring, xdp);
-+		return 0;
- 	}
-+	shinfo->nr_frags = agg_bufs;
-+	shinfo->xdp_frags_size = total_frag_len;
- 	return total_frag_len;
- }
- 
-@@ -1967,8 +1970,10 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_cp_ring_info *cpr,
- 			u32 frag_len = bnxt_rx_agg_pages_xdp(bp, cpr, &xdp,
- 							     cp_cons, agg_bufs,
- 							     false);
--			if (!frag_len)
-+			if (!frag_len) {
-+				bnxt_reuse_rx_data(rxr, cons, data);
- 				goto oom_next_rx;
-+			}
- 
- 		}
- 		xdp_active = true;
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index d58250b56364c..e5fc437e01499 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -969,6 +969,11 @@ static int apparmor_sctp_bind_connect(struct sock *sk, int optname,
+ 				      struct sockaddr *address, int addrlen)
+ {
+ 	switch (optname) {
++	/* Bind checks */
++	case SCTP_SET_PEER_PRIMARY_ADDR:
++	case SCTP_SOCKOPT_BINDX_ADD:
++		return aa_sk_perm(OP_BIND, AA_MAY_BIND, sk);
++	/* Connect checks */
+ 	case SCTP_SOCKOPT_CONNECTX:
+ 	case SCTP_SENDMSG_CONNECT:
+ 		return aa_sk_perm(OP_CONNECT, AA_MAY_CONNECT, sk);
 -- 
 2.53.0
 
