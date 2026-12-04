@@ -1,52 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382500;
-	b=MpU3A8ME6Ebn7RUfYPP5ZyCyNln8koMvU6dyPL60zB4xE/EU0+2Utqoqv0IOO1OBLP18
-	 O7F9u+0+zks3NBNDyWEiO/ou51w7edpGH01w2PxDbMfCeYin5kN2oRhj0nLemr/S3jwjw
-	 AcqpFxVR0zOol5EWf2pPljDZRpnF0rnT89ffhNeN6K6vwma38Gx0EtoN9ugCEBTJrJZOa
-	 b6c4LtyEy8LBLuEKbwb2JtrIU0SftZ9JQkAeuYVsPVJDv+xCO+Ht21JrxhWfwKbS1D4kt
-	 g+PCm39n5XgkmEvMqNoz8YTwm7ZGdYK+UrIF4Jfmb/kWwbdNiUT8YQGJuN4OSpZ7lcQ==
+	t=1796382502;
+	b=NuJsDQ8iBOQSBwF7VtnjU6h6Bqt4RSjgR7iYifRSDYtBCcCJpmHqpZHqBjvK7j9BSQqR
+	 lQGIdO1ZmrDY6pxJ+oNKgaOXm/Y6Fi4BBeffinm/RDU42fCeoN+H1+N1e9mVZb/BWI5Nq
+	 WCKANR+pam+4VdXWtcE+6o2vE6oWg4MUroROgFsPOs/jG1J9pTbTz1xRQR98SIyqPduO5
+	 BpUNWaMr33ElkltjTWJ0uLG0FZ2y3U56R59RXk4gB3cSGXwFFrwOR7J1hgiWACwaEvd+q
+	 0ofJutWZp9w7KHVnWYGGdkllRfs8JxXHtOmX4kYsRGY9GC8UJSjuqQojYWQ6lAmAB1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mCGx60YW7Tizjw7ko9GXGAKRJ1wcJtjnRLh4iQ/f4Uk=;
-	b=jfJf0QnoOjovOjKfyibZv6Sln7FPDBHDwF4GNSpRsdpcHAm0hUPGXrBNSyP/HbiuilzC
-	 dQALUbn8dn2x+xbRwWVXccLVR8ETGo7ysQe2g98FYDcsoEG4UYHuNn8FQsrzqKYV13/2b
-	 SDx4AOyOtxjoVc/mVBg0OQk8SFL88IJfokNb6EWD85/Bj13DBElqD2ojsvEgGKWjZr8L2
-	 897wB5qyNWaQd+aAhueZkpo6mzARA/qdw4oHrwgBHsQG87vCRd3Fp4MRXa8bRGTjV9x+p
-	 ST25hFpVoUdAHp0ZGaSMoSrXtXpldsu0dfK/tkPGJ24JwXhQXJooFkQzEYOWB7a4Agw==
+	bh=OyELIJm28mVPKp+qs3BAES+risQ0mFWWsZ+e4iRE6Cs=;
+	b=kjRN2esSTENujT+Zsx5dxgyUmLYkt47NT24XxXZtGsqsINDY/mbOgp72AE9sjjZUtfzJ
+	 VMqDdJV9Y6Pl8GWWKUdmvVW12rZCqjp1sFZT+xkWrFD04IKmR1cH74IQHEZa6gYWtq2MR
+	 E+nXcNjYNfBLpoHxEXwQtAgPNFTEsQSrw+nWwF2/EAl7aRRJiYYuO7UmKg563NGONQ09M
+	 8uQ6iaXWoijvhd0O3CvixsxDGwX5u+hVEwiT3INUMQHdnJDGemK6dy9N02AF/pipTLP+x
+	 oCawulSIMgd12ZrFSv7dN0fbrvopAITPu+7Lt0fUoeeQ7Txs9908FnQKmDcQFmJn38Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vB8BIqKg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0l0CaiN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DEB606A690;
-	Fri,  4 Dec 2026 11:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36B4606A337;
+	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vB8BIqKg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3557A1F000CE;
-	Fri,  4 Dec 2026 11:08:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0l0CaiN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57FE81F000CE;
+	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382499;
-	bh=mCGx60YW7Tizjw7ko9GXGAKRJ1wcJtjnRLh4iQ/f4Uk=;
+	s=korg; t=1796382501;
+	bh=OyELIJm28mVPKp+qs3BAES+risQ0mFWWsZ+e4iRE6Cs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vB8BIqKgSdhmG3hBLVcGM06ti0u5Dg6KZGh5I39C58JAgNLCJcz6gSALsG03h6JW/
-	 zOQjDY1MU+lJDcfMdC4z6b4zorAjNcCinme0S1SiRoIdzeVvZhzPj4bDeG//6DGBuN
-	 jWNot+LappzeJ9eHs1b6guhfpg/Fue0RSPawQwl8=
+	b=o0l0CaiNwznACZckWPfX+59huraxgBUO+iZNp3NEvu95cufrW+xR3jsvi1JVXRbgs
+	 prRcYvKSrx7qyZvf3Q8tvtavwcY7tCDkeH1oytLXQ5xqjZt9vNaxr8YZ4Cnjm9oCgA
+	 3Z3ScAoNfvrJsvlmIW2VIYvGvTf201oVNYJTSaPk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gautam Menghani <gautam@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.18 480/703] KVM: PPC: Book3S HV: XICS: Update irq_type for cleanup to work
-Date: Fri,  4 Dec 2026 19:06:19 +0900
-Message-ID: <20261204100640.571218912@linuxfoundation.org>
+	Mani Tofigh <mt4022@columbia.edu>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Kairui Song <ryncsn@gmail.com>
+Subject: [PATCH 6.18 481/703] mm, swap: stop cluster list scans once swapoff clears SWP_WRITEOK
+Date: Fri,  4 Dec 2026 19:06:20 +0900
+Message-ID: <20261204100640.597907801@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,48 +76,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gautam Menghani <gautam@linux.ibm.com>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-commit b9d9a8741752c5b42c65b1c8dffba867889b74e5 upstream.
+commit 53a6f71c147a445a6c305513acaa25f2e01a44e9 upstream.
 
-In kvmppc_xive_connect_vcpu(), if any failures are encountered, the
-control flow jumps to the 'bail' label where kvmppc_xive_cleanup_vcpu()
-is called. This cleanup function exits prematurely since
-vcpu->arch.irq_type is set to KVMPPC_IRQ_DEFAULT at this point. This ends
-up resulting in wasted memory.
+SWP_WRITEOK is cleared under si->lock when swapoff starts so that no
+new swap entries are allocated from the device, and try_to_unuse()
+then waits for writeback of the folios that still use the device.
 
-Fix this by setting irq_type to KVMPPC_IRQ_XICS before vcpu configuration
-starts. This makes XICS initialization symmetrical to XIVE
-initialization done in kvmppc_xive_native_connect_vcpu().
+However, an order-0 allocation that chose the device can race with
+swapoff clearing the flag and then loop forever.  It takes a cluster
+from the fragment cluster list of a higher order with
+isolate_lock_cluster(), the allocation from that cluster fails because
+SWP_WRITEOK is clear, and relocate_cluster() puts the cluster back on
+the same list, so the loop keeps finding clusters on it.
 
-Fixes: 5af50993850a ("KVM: PPC: Book3S HV: Native usage of the XIVE interrupt controller")
-Cc: stable@vger.kernel.org # 4.12+
-Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261012082922.218799-3-gautam@linux.ibm.com
+The looping task is in reclaim, and it may have set writeback on a
+folio whose write has been queued but not yet submitted.  swapoff then
+waits for that folio, while the reclaiming task, stuck in the loop,
+never reaches the point where it submits the write:
+
+  CPU0 (reclaim)                          CPU1 (swapoff)
+  --------------                          --------------
+  shrink_folio_list()
+    pageout(F)
+      /* F under writeback,
+         write not submitted */
+    folio_alloc_swap(G)  /* order 0 */
+      swap_alloc_slow()
+                                          del_from_avail_list(si, true)
+                                            si->flags &= ~SWP_WRITEOK
+                                          try_to_unuse()
+                                            folio_wait_writeback(F)
+        cluster_alloc_swap_entry()
+          isolate_lock_cluster()
+          /* allocation fails:
+             !SWP_WRITEOK */
+          relocate_cluster()
+          /* repeats forever */
+    swap_write_submit()
+    /* never reached */
+
+This results in a soft lockup on CPU0 and a swapoff that never returns.
+
+isolate_lock_cluster() used to check SWP_WRITEOK under si->lock until
+commit 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap
+table") removed that check.  Restore the check.  Since swapoff clears
+the flag under the same lock, isolate_lock_cluster() then returns NULL,
+which ends the scan; the swap slot allocation for G fails, and reclaim
+goes on to submit the write of F.
+
+Given that this is a race, its reproducibility is non-deterministic.
+We reproduce it by using a non-rotational swap device that is not
+synchronous, with 64K mTHP enabled, where one CPU repeatedly pages out
+two 64K folios and a 4K page with madvise(MADV_PAGEOUT), while other
+CPUs run swapoff and swapon on the same device.  In my tests it
+triggers within 20s in each run, and with the fix applied, it runs for
+300s without any hang/kernel report.  This bug was found and
+reproduced deterministically using a deterministic hypervisor that is
+currently under development.
+
+Link: https://lore.kernel.org/20261026-swapoff-writeok-v1-1-4f4cd420aa33@columbia.edu
+Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap table")
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Kairui Song <kasong@tencent.com>
+Cc: Chris Li <chrisl@kernel.org>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: Tal Zussman <tz2294@columbia.edu>
+Cc: Kairui Song <ryncsn@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/kvm/book3s_xive.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/swapfile.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/arch/powerpc/kvm/book3s_xive.c
-+++ b/arch/powerpc/kvm/book3s_xive.c
-@@ -1938,6 +1938,7 @@ int kvmppc_xive_connect_vcpu(struct kvm_
- 	xc->vp_id = vp_id;
- 	xc->mfrr = 0xff;
- 	xc->valid = true;
-+	vcpu->arch.irq_type = KVMPPC_IRQ_XICS;
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -599,6 +599,10 @@ static struct swap_cluster_info *isolate
+ 	struct swap_cluster_info *ci, *found = NULL;
  
- 	r = xive_native_get_vp_info(xc->vp_id, &xc->vp_cam, &xc->vp_chip_id);
- 	if (r)
-@@ -2026,7 +2027,6 @@ bail:
- 		return r;
+ 	spin_lock(&si->lock);
++
++	if (unlikely(!(si->flags & SWP_WRITEOK)))
++		goto out;
++
+ 	list_for_each_entry(ci, list, list) {
+ 		if (!spin_trylock(&ci->lock))
+ 			continue;
+@@ -613,6 +617,7 @@ static struct swap_cluster_info *isolate
+ 		found = ci;
+ 		break;
  	}
++out:
+ 	spin_unlock(&si->lock);
  
--	vcpu->arch.irq_type = KVMPPC_IRQ_XICS;
- 	return 0;
- }
- 
+ 	if (found && !cluster_table_is_alloced(found)) {
 
 
