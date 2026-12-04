@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382244;
-	b=xK8/0sZOGKeE6o+U3PIdRkSgR8levPAfEQTgkACSNl25E4W+F0molwkbEaejwUFapdBN
-	 qXAuC4UoLEbaPK5hlpP5Fu55o2BarHawT4/hpptv6wO48UqJv8SYHYYfTUIzX/a7q3ase
-	 GB271mt89JnLGc0T3LxaU4IL8oBqPZr0E+4y/WeDWbr0Uep8EWJ6KJQnDp3O7LjyB2HgL
-	 0Up7uRbzMjlWvCZXm4VqhcM6WpF7NQ4GKM1errStDOF7JTWiTRxcwd2S7mAllADGshMOj
-	 Pe1MdM2itN0D1BMC5Q+H5kJZUAiTfINmRi1FtbKaJ2NgMvXZA/MShWvvD5s6Ah5Ef6Q==
+	t=1796382246;
+	b=BKlVYQeBj0Bjx6PMauKRW7K28Lq3lCSIz6ES7W0FHv8YCNIJY6s32hHpZ1LmbSwp6bBK
+	 pElKUDHRZZIjtuwAMwf7773rj7c5uTtqcEj40vhdHQ9E4o9DrVEXY9PAguhLO37g6FUYv
+	 3Rmh5YBsa9fjtGV+k4I1PRozVTPkJobvGFR48deteRaz/6EDCR3mLEAhyNmeQP2gPyuhx
+	 kYk5dRNJOygnyGRUtqKDXzNRJktb4G/Hnn5DSGUGW6l/lT7D2OkrWHT5+JB6esR5PSfj2
+	 ObwbztG/vN0mIYCprMIF033LvXauGgvEEQ9qQggf/c5nBi6DmHcfTFtK/WwOb8mjRVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1BTTl3f4qIFqotrO9ua6uVWHkJ2uxmQV0lOY3TYHUOo=;
-	b=ReTEb8PvwtB6DMQG5EyrmxdsgiS5wgbmAcZYRH/ohFXpXYnuV7Nak7+q8ii6NHxNYusQ
-	 eW7x3tGtPxAMS8ae3VhJsF1rBcfGlBDszEDxDGUZdO+LbcuBeyYEcmMqG9ih3vnPtw6lg
-	 oPDa8sWQIhomRWySQFTsQaGTz9ZFYNX2WyPWeAH13dxwp/tpDADJJRPHRr2ziQSdiXg2f
-	 WunfWtBnF3A4fArQrlMEx2jKJ5E2y6INmspPBmP4itsPIl3F8jMWQiQA+RO06IFmKqCrl
-	 eTcaEq1/IYDhxIm224R3TW1ud9MUgFzfYdhFBVM+Kvs+DiS8wHREj3+V14iGz3sxsUg==
+	bh=XhucPMeFC7eSOYbWgywf+UbL8AzQD3CrcTpNxfQbYtI=;
+	b=jslXwKJ1Ce6qrCRBu3/ISW6sR0wDejTDQrIl9Q14XcKKDBpMkFAlj/eZwFf/KV/cZTOw
+	 fv6qaoB0cbcNSfIm99KsQKH5cI+jAdgkzdHxCx6/UUPsJL1DmC+h27UK8CWUTDodXAx2r
+	 /1Jd3Aipihs1fknESrdIbLxIgLxwG5HD3ITJHtrgqwxHrnfeDY141gPT7TsECuLUd7jOO
+	 BbA2S0w8BsZQXQi0kM/ledTD2U6FNQiyNbL/r5fNuGwXH4iZFBKmLB9gdkGQm70scosmk
+	 tlOPiZALvBFibaA/pYsvfwVq4Vqe7vBtWWwVoaSaFs6uAyNhVbsC1LlHPp21iTtL09A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oCeOeCqC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oOlHpVqP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C66606A322;
-	Fri,  4 Dec 2026 11:04:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95024606A322;
+	Fri,  4 Dec 2026 11:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oCeOeCqC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A25F1F000C2;
-	Fri,  4 Dec 2026 11:04:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oOlHpVqP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08D6F1F000CE;
+	Fri,  4 Dec 2026 11:04:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382243;
-	bh=1BTTl3f4qIFqotrO9ua6uVWHkJ2uxmQV0lOY3TYHUOo=;
+	s=korg; t=1796382246;
+	bh=XhucPMeFC7eSOYbWgywf+UbL8AzQD3CrcTpNxfQbYtI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oCeOeCqCdRZNPr4cpHjr2Dwo5Z1Py3r+NyWttJbgCkXT7KDmey6ofHghRVbkWHFdY
-	 o6Pvqqe88kJFBizmkQ5B9j8khXtWdCltcaVFJVAWDbUeHIyk7jYwhdEBUFP+nRR11G
-	 L1HSrCwk36XM4EVWIZdSFq870shIQ+liW26HvNYs=
+	b=oOlHpVqPkLFN1xQVS5zjPNh1MuabfNlvmvQCLhrFtmWa1qE5PEQmilAmC+G57qABs
+	 JWX73PXzLJkEHCSmpG3x3Tl+K25TiE15FqWwgAubJ2KWuykbGK+IynJUiEnxkM7rqp
+	 Bw1gqlCLqb//rh10nqCwB6toockMg1+JKXGw6QP0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Iago Toral Quiroga <itoral@igalia.com>,
 	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 6.18 371/703] drm/vc4: Fix off-by-one in the shader record BO handle check
-Date: Fri,  4 Dec 2026 19:04:30 +0900
-Message-ID: <20261204100637.675185917@linuxfoundation.org>
+Subject: [PATCH 6.18 372/703] drm/vc4: Start shader code at varying offsets in its BO
+Date: Fri,  4 Dec 2026 19:04:31 +0900
+Message-ID: <20261204100637.700658133@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,34 +70,197 @@ Content-Transfer-Encoding: 8bit
 
 From: Maíra Canal <mcanal@igalia.com>
 
-commit 1fbbd14add401c70c178f0fa13016a3a53ef0de5 upstream.
+commit c0e1ed41ad86cf5230d64dc5f2c6d2e3aeb59937 upstream.
 
-validate_gl_shader_rec() accepts a shader BO handle equal to
-exec->bo_count, reading one entry past the end of exec->bo[] and
-using it as a GEM object.
+VC4 is affected by the HW erratum GFXH-16: the QPUs can get stuck in a
+loop where instruction cache loads are evicted before they are used.
 
-Reject handles that aren't below exec->bo_count.
+The QPUs of a slice share one instruction cache. Shader BOs are page
+aligned and the code always starts at offset 0, so instructions at the
+same position in different shaders end up mapping to the same cache sets.
+When the four QPUs of a slice run four different shaders, their fills
+evict each other, no instruction executes and the hangcheck resets the
+GPU.
+
+Place each shader's code at one of four offsets, 256 bytes apart, inside
+its BO, and add the offset when relocating the shader record. Shader code
+is position independent, as the validator only accepts relative branches.
+The offsets are tracked per client, so shaders a given client creates in
+sequence (which tend to run together) start in different sets.
+
+Notice that this approach makes the livelock unlikely, but not impossible.
+The next commit will address the remaining cases.
+
+On a Raspberry Pi 3 running the issue's reproducer, GPU resets went from
+dozens in an hour to none.
 
 Cc: stable@vger.kernel.org
-Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
+Fixes: 463873d57014 ("drm/vc4: Add an API for creating GPU shaders in GEM BOs.")
+Closes: https://gitlab.freedesktop.org/mesa/mesa/-/issues/16652
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-1-5b8adc2c84fe@igalia.com
+Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-3-5b8adc2c84fe@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_validate.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/vc4/vc4_bo.c               |   43 ++++++++++++++++++++++-------
+ drivers/gpu/drm/vc4/vc4_drv.h              |   10 ++++++
+ drivers/gpu/drm/vc4/vc4_validate.c         |    3 +-
+ drivers/gpu/drm/vc4/vc4_validate_shaders.c |    7 ++--
+ 4 files changed, 48 insertions(+), 15 deletions(-)
 
+--- a/drivers/gpu/drm/vc4/vc4_bo.c
++++ b/drivers/gpu/drm/vc4/vc4_bo.c
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include <linux/dma-buf.h>
++#include <linux/overflow.h>
+ 
+ #include <drm/drm_fourcc.h>
+ 
+@@ -837,6 +838,19 @@ int vc4_mmap_bo_ioctl(struct drm_device
+ 	return 0;
+ }
+ 
++/*
++ * QPUs sharing a slice's instruction cache can livelock evicting each
++ * other's fills. Considering that shader BOs are page aligned, any code
++ * at offset 0 maps every shader to the same cache sets. This makes a
++ * livelock more likely to happen due to GFXH-16.
++ *
++ * Start each shader at one of four offsets, cycled per client, to spread
++ * them across sets. The use of four different offsets is motivated by the
++ * number of QPUs per slice (4 QPUs).
++ */
++#define VC4_SHADER_OFFSET_STEP	256
++#define VC4_SHADER_OFFSET_NUM	4
++
+ int
+ vc4_create_shader_bo_ioctl(struct drm_device *dev, void *data,
+ 			   struct drm_file *file_priv)
+@@ -845,6 +859,7 @@ vc4_create_shader_bo_ioctl(struct drm_de
+ 	struct vc4_file *vc4file = file_priv->driver_priv;
+ 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	struct vc4_bo *bo = NULL;
++	u32 offset, size;
+ 	int ret;
+ 
+ 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
+@@ -866,29 +881,37 @@ vc4_create_shader_bo_ioctl(struct drm_de
+ 		return -EINVAL;
+ 	}
+ 
++	offset = ((u32)atomic_inc_return(&vc4file->shader_offset_idx) %
++		  VC4_SHADER_OFFSET_NUM) * VC4_SHADER_OFFSET_STEP;
++
++	if (check_add_overflow(offset, args->size, &size))
++		return -EINVAL;
++
+ 	ret = vc4_grab_bin_bo(vc4, vc4file);
+ 	if (ret)
+ 		return ret;
+ 
+-	bo = vc4_bo_create(dev, args->size, true, VC4_BO_TYPE_V3D_SHADER);
++	bo = vc4_bo_create(dev, size, true, VC4_BO_TYPE_V3D_SHADER);
+ 	if (IS_ERR(bo))
+ 		return PTR_ERR(bo);
+ 
+ 	bo->madv = VC4_MADV_WILLNEED;
++	bo->shader_offset = offset;
+ 
+-	if (copy_from_user(bo->base.vaddr,
+-			     (void __user *)(uintptr_t)args->data,
+-			     args->size)) {
++	/* Clear the memory around the code, which may come from the BO
++	 * cache.
++	 */
++	memset(bo->base.vaddr, 0, offset);
++	if (copy_from_user(bo->base.vaddr + offset,
++			   (void __user *)(uintptr_t)args->data,
++			   args->size)) {
+ 		ret = -EFAULT;
+ 		goto fail;
+ 	}
+-	/* Clear the rest of the memory from allocating from the BO
+-	 * cache.
+-	 */
+-	memset(bo->base.vaddr + args->size, 0,
+-	       bo->base.base.size - args->size);
++	memset(bo->base.vaddr + offset + args->size, 0,
++	       bo->base.base.size - offset - args->size);
+ 
+-	bo->validated_shader = vc4_validate_shader(&bo->base);
++	bo->validated_shader = vc4_validate_shader(&bo->base, offset);
+ 	if (!bo->validated_shader) {
+ 		ret = -EINVAL;
+ 		goto fail;
+--- a/drivers/gpu/drm/vc4/vc4_drv.h
++++ b/drivers/gpu/drm/vc4/vc4_drv.h
+@@ -265,6 +265,9 @@ struct vc4_bo {
+ 	 */
+ 	struct vc4_validated_shader_info *validated_shader;
+ 
++	/* Byte offset of the shader code in the BO. */
++	u32 shader_offset;
++
+ 	/* One of enum vc4_kernel_bo_type, or VC4_BO_TYPE_COUNT + i
+ 	 * for user-allocated labels.
+ 	 */
+@@ -802,6 +805,11 @@ struct vc4_file {
+ 	} perfmon;
+ 
+ 	bool bin_bo_used;
++
++	/* Counter picking the start offset of the next shader BO's code,
++	 * see vc4_create_shader_bo_ioctl().
++	 */
++	atomic_t shader_offset_idx;
+ };
+ 
+ static inline struct vc4_exec_info *
+@@ -1088,7 +1096,7 @@ bool vc4_check_tex_size(struct vc4_exec_
+ 
+ /* vc4_validate_shader.c */
+ struct vc4_validated_shader_info *
+-vc4_validate_shader(struct drm_gem_dma_object *shader_obj);
++vc4_validate_shader(struct drm_gem_dma_object *shader_obj, u32 offset);
+ 
+ /* vc4_perfmon.c */
+ void vc4_perfmon_get(struct vc4_perfmon *perfmon);
 --- a/drivers/gpu/drm/vc4/vc4_validate.c
 +++ b/drivers/gpu/drm/vc4/vc4_validate.c
-@@ -814,7 +814,7 @@ validate_gl_shader_rec(struct drm_device
- 	exec->shader_rec_size -= packet_size;
+@@ -853,7 +853,8 @@ validate_gl_shader_rec(struct drm_device
+ 		void *uniform_data_u;
+ 		uint32_t tex, uni;
  
- 	for (i = 0; i < shader_reloc_count; i++) {
--		if (src_handles[i] > exec->bo_count) {
-+		if (src_handles[i] >= exec->bo_count) {
- 			DRM_DEBUG("Shader handle %d too big\n", src_handles[i]);
- 			return -EINVAL;
- 		}
+-		*(uint32_t *)(pkt_v + o) = bo[i]->dma_addr + src_offset;
++		*(uint32_t *)(pkt_v + o) = bo[i]->dma_addr + src_offset +
++					   to_vc4_bo(&bo[i]->base)->shader_offset;
+ 
+ 		if (src_offset != 0) {
+ 			DRM_DEBUG("Shaders must be at offset 0 of "
+--- a/drivers/gpu/drm/vc4/vc4_validate_shaders.c
++++ b/drivers/gpu/drm/vc4/vc4_validate_shaders.c
+@@ -777,7 +777,7 @@ vc4_handle_branch_target(struct vc4_shad
+ }
+ 
+ struct vc4_validated_shader_info *
+-vc4_validate_shader(struct drm_gem_dma_object *shader_obj)
++vc4_validate_shader(struct drm_gem_dma_object *shader_obj, u32 offset)
+ {
+ 	struct vc4_dev *vc4 = to_vc4_dev(shader_obj->base.dev);
+ 	bool found_shader_end = false;
+@@ -791,8 +791,9 @@ vc4_validate_shader(struct drm_gem_dma_o
+ 		return NULL;
+ 
+ 	memset(&validation_state, 0, sizeof(validation_state));
+-	validation_state.shader = shader_obj->vaddr;
+-	validation_state.max_ip = shader_obj->base.size / sizeof(uint64_t);
++	validation_state.shader = shader_obj->vaddr + offset;
++	validation_state.max_ip = (shader_obj->base.size - offset) /
++				  sizeof(uint64_t);
+ 
+ 	reset_validation_state(&validation_state);
+ 
 
 
