@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389776;
-	b=uPbWqyvq5KrcY7kraf9XsHwcmIZEXIR53fHMiecEwHR5xARWt8jsweDhsV88p6o5JKvX
-	 S4/KCetrW4i9dt5VHrpMbc6Zk+6sLEPnAsp3gWlArg0w2lgtwVAxfwzyO98zEoRnAtp7E
-	 WCN+VQfUbg10g78ZyUtsxuxU7l3pykyj7+deBidpPkwdvA2sNVgDInyZuNT/miUwSg3BG
-	 qyxtdRZZfynXtY9pRuqgHTL13uENSbzZcWqa639Hm/+7a+K78hGYB27aLGRIDG2m8bPR6
-	 +SZxrKFALA4mlK3oLQSwgAej9dDphZnKT+BvM48wKPGllYYCyPqfYMsPFiCpkWiwRQA==
+	t=1796389902;
+	b=iY6q3ocoJN+2C9IQWMn0URBms5cp2hnyDq3h5TqpSqedQ50kL3LsSMnNKkROs22AHvJt
+	 Jsb4zZfAz0RJ0K/QN39q6SROiYU1pXhYp50Llv07e3HvjKOJ4YrA3fkQysxENxSHw3zg2
+	 fKFLgwpoWFFV09pmKBev8rYkgXH1JfNIj2OVQ4oqRWTwBmEerv4aBKgl3WEBcxf6Yb6df
+	 Gm34jJAX2BYchTmiYYnWTxOpiIyTfqXzINj/VxlprCRhX9wD1L3nEDjJ+HPxSWQA50QH+
+	 B0Xw9+ipYxppbj2hsBxBQrVgAtUI1cRYOPMxMpFlP2qumphvVpry4O+4QsPHUVCOT6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389776;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LTXgS543mUmz2dVbBKcBfq0vUAdRcAxsUpiCyg0+TIA=;
-	b=beCY90SQiG/+DQR3HgiePwjIZwiCCkKKuyLLrsJ4yPBjWwj79XTrLLAEIUBcWZHAxJ2k
-	 w2gAcTtib2L7e9bx4wM0GwqScp8X/QfOW3ZlPM+YcD6CkUYEe9JdY4+EgkEV1UhvgbOVZ
-	 q0z181U66cjI9CPz/A9EOMc6qt5CD63+i9LmNZKG6JU3xKCWQ3qZ0dgFqNeFNh3RCkM5W
-	 hd353VY+UIkN8GqwHWk+mk0MnDI6gtEvsX+6UVM5027PRBUaXcocyFfIT2RzGWLOw1A5a
-	 W1LNHl5n9IpfunkRVkHuLQTvdMGa3xu4dytnGv80mM1R8m1oEU0BlDTM9KzpNwvqRpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389902;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Qnxw1PHUi1qGeMBhqQliLhCMOlmWo/GRqlrHBmwMmw0=;
+	b=DUvXfx1p2ZJU5/N+tI7gVNK/ryC1CKM2WrVxohcBEQiJYnML/Ddp9tPI51qLLeTZRviJ
+	 +ZkjwUn5nbauZbfHUncJ/6N9wJvRfZlulFj3SDNAwsGWaopIf4+aFPezYQWGLgoJ4k5Gc
+	 HM0N8UllbJ5pJMpkaU6Bk5CQAs9fOHkzurNaOYoqRRAEdG9K5bTk0M4bfYRSGiVG3Rrdt
+	 YcQpKOCdRG2Ja9op+khMVDj40lT7V16AWqLgN/FN1UnI8sWltAgnzd0QtIwggJmZXm1Fb
+	 dShQXZtpXA3DhjlhFs6iGgO76/gOQmgqrgaQUWSc9G0r06w9Ktv0PXn5pS+ws7m8tzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PnquppnO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LqRYMw+D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E6E606A322;
-	Fri,  4 Dec 2026 13:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2F1606A322;
+	Fri,  4 Dec 2026 13:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PnquppnO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464731F000C2;
-	Fri,  4 Dec 2026 13:09:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LqRYMw+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00E91F00897;
+	Fri,  4 Dec 2026 13:11:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389776;
-	bh=LTXgS543mUmz2dVbBKcBfq0vUAdRcAxsUpiCyg0+TIA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PnquppnOjwUUZ8Q9VgGOzwce9pStjM4C6Sd2/xTGvxQUgeLe6V7mS4+t1ObcD+wbm
-	 PKM0PxEMHtWgPHVX7+OLOXUZhSR1qVGtWp5BmyF/VpqW2rM13CXQsoleevnCQWiKkR
-	 GnNsV0/BLGOUzVfpcrh7mAyb62mbZKkSb/RsK+QM=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0786/1059] phy: ti-pipe3: Fix clock leaks in init/exit error paths
-Date: Fri,  4 Dec 2026 19:05:17 +0900
-Message-ID: <20261204100704.391460966@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	s=korg; t=1796389902;
+	bh=Qnxw1PHUi1qGeMBhqQliLhCMOlmWo/GRqlrHBmwMmw0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LqRYMw+DTOZrGlSy4uE0IIuHWJDV6iNuLTP6tGmXRQk82S2IM4w0g+E/EjtJpfIgl
+	 i5VIn35cf219vb4e450EV9TAd8DEdbbD+r6fwDPTje546pvvx91NOwyHQmSivfw/VT
+	 SIBpOVVLdLKnFbtVVe+b03/bgczZgI1dWrwXT2PQ=
+Date: Fri, 4 Dec 2026 22:11:08 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>
+Cc: luiz.von.dentz@intel.com, patches@lists.linux.dev, sashal@kernel.org,
+	stable@vger.kernel.org, zijun.hu@oss.qualcomm.com
+Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO
+ Transport_Unit_Size for HCI data path
+Message-ID: <2026120441-autograph-licorice-229c@gregkh>
+References: <20261125143828.554045091@linuxfoundation.org>
+ <axFfOf7RbS51mN8S@x1.ze-it.at>
+ <2026120426-presume-haven-a398@gregkh>
+ <axKnnzy2ii8qTaFQ@x1.ze-it.at>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -63,75 +57,43 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axKnnzy2ii8qTaFQ@x1.ze-it.at>
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+On Fri, Dec 04, 2026 at 12:44:31PM +0100, Thomas Zeitlhofer wrote:
+> Hello Greg,
+> 
+> On Fri, Dec 04, 2026 at 04:37:38AM +0100, Greg KH wrote:
+> > On Thu, Dec 03, 2026 at 01:58:59PM +0100, Thomas Zeitlhofer wrote:
+> > > Hello,
+> > > 
+> > > this patch breaks the HSP/HFP profiles (regardless of MSBC or CVSD) for
+> > > Bluetooth headsets, at least with "8087:0a2b Intel Corp. Bluetooth
+> > > wireless interface".
+> > > 
+> > > A2DP works, but selecting HSP/HFP blocks audio completely, i.e. no audio
+> > > input/output from/to the headset. There is no related dmesg output, but
+> > > pipewire and wireplumber log:
+> > > 
+> > > wireplumber: pw.node: (bluez_input_internal.XX_XX_XX_XX_XX_XX.0-67) suspended -> error (Received error event)
+> > > wireplumber: pw.node: (bluez_output.XX_XX_XX_XX_XX_XX.1-68) running -> error (Received error event)
+> > > wireplumber: spa.bluez5: Failure in Bluetooth audio transport /org/bluez/hci0/dev_XX_XX_XX_XX_XX_XX/fd39
+> > > pipewire: pw.node: (bluez_input_internal.XX_XX_XX_XX_XX_XX.0-67) suspended -> error (Received error event)
+> > > pipewire: pw.node: (bluez_output.XX_XX_XX_XX_XX_XX.1-68) running -> error (Received error event)
+> > > 
+> > > Reverting this patch in v7.3.7 restores the HSP/HFP functionality, i.e.
+> > > input/output from/to the headset works as expected.
+> > 
+> > Does 7.4-rc5 also have this issue?
+> 
+> yes, same situation.
 
-------------------
+Great, we are bug compatible!
 
-From: Hongling Zeng <zenghongling@kylinos.cn>
+Please work with the developers to get it fixed in Linus's tree and then
+we can backport it to the stable releases.
 
-[ Upstream commit 2be6a65608a5e32b2be6f5da843b1f29f1091098 ]
+thanks,
 
-Two paths return without disabling the clocks that ti_pipe3_init()
-has just enabled, leaking clock enable references:
-
-1. In ti_pipe3_init(), when regmap_update_bits() fails for PCIe mode,
-   the function returns the error without calling
-   ti_pipe3_disable_clocks(). The clocks stay permanently enabled
-   since the PHY framework won't invoke the .exit callback on init
-   failure.
-
-2. In ti_pipe3_exit(), when the PHY is in SATA mode without
-   dpll_reset_syscon, the function returns 0 early to avoid powering
-   down the SATA DPLL (Errata i783), which also skips the
-   ti_pipe3_disable_clocks() at the end of the function. Every
-   init/exit cycle therefore leaks the clock enable reference taken
-   in ti_pipe3_init().
-
-Fix both by adding the missing ti_pipe3_disable_clocks() calls,
-consistent with how the DPLL program error path handles cleanup.
-
-Fixes: 234738ea3390 ("phy: ti-pipe3: move clk initialization to a separate function")
-Fixes: 0a0830feb2ad ("phy: ti-pipe3: fix suspend")
-Reported-by: Sashiko AI <sashiko@kernel.org>
-Closes: https://lore.kernel.org/all/20260518023657.41852C2BCB0@smtp.kernel.org/
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909122630.1313205-5-zenghongling@kylinos.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/phy/ti/phy-ti-pipe3.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
-index 690615ff5c804..d4dad818cdd51 100644
---- a/drivers/phy/ti/phy-ti-pipe3.c
-+++ b/drivers/phy/ti/phy-ti-pipe3.c
-@@ -518,6 +518,8 @@ static int ti_pipe3_init(struct phy *x)
- 		val = 0x96 << OMAP_CTRL_PCIE_PCS_DELAY_COUNT_SHIFT;
- 		ret = regmap_update_bits(phy->pcs_syscon, phy->pcie_pcs_reg,
- 					 PCIE_PCS_MASK, val);
-+		if (ret)
-+			ti_pipe3_disable_clocks(phy);
- 		return ret;
- 	}
- 
-@@ -555,8 +557,10 @@ static int ti_pipe3_exit(struct phy *x)
- 	/* If dpll_reset_syscon is not present we wont power down SATA DPLL
- 	 * due to Errata i783
- 	 */
--	if (phy->mode == PIPE3_MODE_SATA && !phy->dpll_reset_syscon)
-+	if (phy->mode == PIPE3_MODE_SATA && !phy->dpll_reset_syscon) {
-+		ti_pipe3_disable_clocks(phy);
- 		return 0;
-+	}
- 
- 	/* PCIe doesn't have internal DPLL */
- 	if (phy->mode != PIPE3_MODE_PCIE) {
--- 
-2.53.0
-
-
-
+greg k-h
