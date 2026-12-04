@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380339;
-	b=jdxk2I3MAOZ/kbIoVsgOmEnGnDCe0nOS1fRnYys+zgpWUAtc0VXeLOeMmsBRlHVtGmKt
-	 EhT7NTpMGyG82ALhy44lFf/MJ7h2zzN+QRtVdtYatwOKMDjeQcEidf+gyqQb0YZDt47Ee
-	 1PVhi4BZwUZ8ZUwEV0tR9o2pJeX0CPj7km7Z+n3l4OLyXNPdMB0wDZ4CV4jUl5p704sCU
-	 jACjlSr6AveCrcxbckGZvhGgdboHwiqVl0ZL0KOZcIWopB7/V68mhCEFgPpGQtnZ5FX4B
-	 UqAUzNfID0xkvnJF1mvld31tnLRf2BhdEE/lb5rHt8WQdExee1uA58mW8Wfza++WsLQ==
+	t=1796380342;
+	b=E70EoVcAu7KVwivM6ikio9kyNJr7nYp8OdYkamYlzA+wmHqu49Is2WdnBlWMg5DQw9aJ
+	 9TM9Gi9VMg68TTq1/n6gazyp0uhmqfwomLrThz3Hv445mcvu8n286cfpSUsGqPt54t2+o
+	 yfGfFIDmVNRbOH7XH+1WJa6FPZldva4l/DYNcxIApoTk72oOY2fYegR0zov/megRDXVZG
+	 y1YzLWRskJA5oSOVwofeJz0tHm+bPL/f6uyfDPUZ/8MxwejO9xPoUvI+5//kITAJa4f/E
+	 XSx6vEjVeWUdpSp8dHIWU+H2bkSjwjSVBylgmgVBXrZw9ISra0OQp6anJnQY+xddQ5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380342;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u/QftbvwMVbqFbreiCs08qpSQ1to7Kheuf2qqXh2HR4=;
-	b=Il7+fkSB16Ksg/96QCWV4PJMLD778RTz01A/e9qlTsDHr7YwXXTb2kiTOHWXwHtXw5J5
-	 FTZZDUjC0My3GnHct7gTCc4ybu6bl7YNY7G3FiFD3Zx0i/8Fs2jKJfZqqTiMjtk9QhtZ+
-	 UPiQEvTelAtvCEy9DCfaNTWUCrr/UPneeqvQMpBMTAyzkHqN+FcEoqaADPS4UtyY87VaM
-	 LkFWgbcbV4fSFElN933ePrVvHrKb+u5BLplyobonEwJaQ8IM0xkFZ00wHuwEZa37X2Ww0
-	 hcUMxiZnxIfpTX05de81+EMlAzxyLtPvy+1eA80TbDHLjHbgpLTlraDzVYDdEW5UKOg==
+	bh=eGX6I1FdsaCsCgVKn01ekALypdKie6YUsu7nz+iALRk=;
+	b=n5FLH4YAC/bbz3ugUU37bomNfPngzWkdPxUBwaDcIhGRglbGxJJ3O+O5tVuLP2Jye6OU
+	 vLz0HHuxnt0InVF99zhib1GwbpCaff2ANK3TaLgQ8qX6zfeQc/R/hiWDA7i2jXgMsxMCA
+	 ojUWhsL+E4XP9ZlDiCn3e7qc9pisHvo1rFBZqxiMfTPJo+XTuKstcjB4yzpVvhMApa3WF
+	 enFaU+VdgTx9Ys6WGMZIIgpzKUbYcWC1NAZbS/H9ftwJJGW4RGHnB55sa74rg2CfgKWvE
+	 LCd9EYw0osQ5G6RfJElST3J2DyQPBKzwXK3KieTL/84YQ3zEF3lFuwWM/iChiq1mcKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8ohwURB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EonGdLYt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C651A606A322;
-	Fri,  4 Dec 2026 10:32:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60377606A322;
+	Fri,  4 Dec 2026 10:32:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8ohwURB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EF501F000C2;
-	Fri,  4 Dec 2026 10:32:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EonGdLYt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF1D11F000C2;
+	Fri,  4 Dec 2026 10:32:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380339;
-	bh=u/QftbvwMVbqFbreiCs08qpSQ1to7Kheuf2qqXh2HR4=;
+	s=korg; t=1796380342;
+	bh=eGX6I1FdsaCsCgVKn01ekALypdKie6YUsu7nz+iALRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q8ohwURBSgy4n/9q6gRf1IPRLvJBxm+Zg7Pu7l6FJ0aBia7qFUMjyuvHPEC5uiIYt
-	 tfgg8lBgLd3RDN3/zDogp/SZwnirUUPgPVg4ol/AMtZMC0EeZ0Xd+lnxToLK+AcWN1
-	 aHgcVNqWIIHWGZsveQKFzcOiRCaPSgiduBGAz0xM=
+	b=EonGdLYt+UjyiAkkq4t0Sm1cmvM404u2CEO6LCumzSm2tS1RPUI9uklZvLqjTFfB+
+	 ZSw32PtrZf16Lv/bYImsKKu2YY7JrbwUwEP/A3YXQZVuGWC/dL9x+Vws+PlYEvKZkC
+	 vfW9P09lupBvjczFCBlAYIjgq3GMEp+2+C4Z3mTk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	"Jasmeet (Jazz) Bhatia" <jasmeet.bhatia.us@gmail.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 232/742] cgroup/rstat: disable preemption in css_rstat_updated()
-Date: Fri,  4 Dec 2026 19:01:36 +0900
-Message-ID: <20261204100641.234051826@linuxfoundation.org>
+Subject: [PATCH 7.3 233/742] x86/efi: Disregard the INITRD and MEMATTR config tables after kexec
+Date: Fri,  4 Dec 2026 19:01:37 +0900
+Message-ID: <20261204100641.258778124@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,44 +69,140 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-[ Upstream commit c99f50e4acf86bfbbe313d79f281d83be1763260 ]
+[ Upstream commit 6863183e8b65e833f8140e20d526282a725e040e ]
 
-BPF programs can call css_rstat_updated() with preemption enabled.
-The kfunc calls __css_rstat_updated(), which requires preemption to
-be disabled while it queues an rstat update. A cgroup iterator can
-hit the lockdep assertion on both RT and non-RT kernels. The
-cgroup_hierarchical_stats selftest can also hit it on PREEMPT_RT:
-spin_lock_irqsave() on trace_cgroup_path_lock leaves preemption and
-interrupts enabled there.
+When the EFI stub loads the initrd itself, it describes its location and
+size to the core kernel via a LINUX_EFI_INITRD_MEDIA_GUID configuration
+table, which is allocated from EFI loader data, just like the initrd.
+On x86, the stub passes the same information via boot_params as well,
+which takes precedence, but the core kernel will fall back to the INITRD
+config table if boot_params does not describe an initrd.
 
-Disable preemption in the BPF wrapper after validating the CPU and
-before calling __css_rstat_updated().
+The EFI configuration table array is passed on to kexec'd kernels as-is,
+and so a kexec'd kernel that is booted without an initrd will pick up
+the INITRD config table that was installed during the original boot, and
+use the initrd it describes, which no longer exists at that point.
 
-Fixes: 36df6e3dbd7e ("cgroup: make css_rstat_updated nmi safe")
-Reported-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Closes: https://lore.kernel.org/r/20251119111402.153727-1-jiayuan.chen@linux.dev/
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Commit 6e62d1c6f2c7 ("efi: Wipe INITRD config table from memory after
+consumption") mitigated this by wiping the base and size fields of the
+table once it has been consumed. However, the memory holding the table
+is released to the page allocator as well, and so it may have been
+reused by the time the kexec occurs, in which case the kexec'd kernel
+will interpret whatever happens to be stored there as the base and size
+of the initrd, e.g.,
+
+  [    0.000000] efi: ... INITRD=0x7c41cc18 ...
+  [    0.000000] RAMDISK: [mem 0x9090909090909090-0xd1e7d1e68aaeafff]
+  [    0.000000] Kernel panic - not syncing: Cannot find place for new RAMDISK of size 4708303772963442675
+
+Crash kernels will find the stale table as well, and wipe it again, i.e.,
+write to the memory of the crashed kernel that they are supposed to
+capture.
+
+Both kexec_file_load() and kexec-tools pass a SETUP_EFI setup_data entry
+to the next kernel when EFI is enabled, which the x86 EFI code already
+relies on to detect that it was booted via kexec. Such kernels are
+entered directly, bypassing the EFI stub, and so any INITRD config table
+they encounter is necessarily stale. So wire up
+efi_config_table_is_usable() for x86, and use it to disregard the INITRD
+config table when a SETUP_EFI setup_data entry is present.
+
+While at it, use the same mechanism to disregard the Memory Attributes
+table after kexec, which is currently achieved by overwriting its address
+in the firmware's config table array with EFI_INVALID_TABLE_ADDR in
+efi_reuse_config(). This only happens on 64-bit firmware, and only if
+the SETUP_EFI entry carries the address of an SMBIOS table, which
+kexec-tools does not provide on systems that only expose an SMBIOS3
+entry point. In that case, the kexec'd kernel will parse the table, which
+may be stale as well, given that EDK2 based firmware allocates it from
+EFI boot services data, which is released to the page allocator after
+boot too, e.g.,
+
+  [    0.000000] efi: memattr: Unexpected EFI Memory Attributes table version -1958647317
+
+Reviewed-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Tested-by: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
+Fixes: f4dc7fffa987 ("efi: libstub: unify initrd loading between architectures")
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/rstat.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/x86/platform/efi/efi.c    | 26 ++++++++++++++++++++++++++
+ arch/x86/platform/efi/quirks.c |  4 ----
+ include/linux/efi.h            |  3 +++
+ 3 files changed, 29 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
-index de816a43db9f0..d72fe721cea05 100644
---- a/kernel/cgroup/rstat.c
-+++ b/kernel/cgroup/rstat.c
-@@ -131,6 +131,7 @@ __bpf_kfunc void css_rstat_updated(struct cgroup_subsys_state *css, int cpu)
- 	if (unlikely(cpu < 0 || cpu >= nr_cpu_ids || !cpu_possible(cpu)))
- 		return;
- 
-+	guard(preempt)();
- 	__css_rstat_updated(css, cpu);
+diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
+index 0c39adb96b912..d74d44bf2605b 100644
+--- a/arch/x86/platform/efi/efi.c
++++ b/arch/x86/platform/efi/efi.c
+@@ -432,6 +432,32 @@ static int __init efi_systab_init(unsigned long phys)
+ 	return 0;
  }
  
++/*
++ * kexec passes the firmware's config table array on to the next kernel as-is,
++ * but some of the tables it describes must be disregarded when booting via
++ * kexec, which is indicated by the presence of a SETUP_EFI setup_data entry:
++ *
++ * - The INITRD table is installed by the EFI stub to describe the initrd that
++ *   it loaded. Both the table and the initrd are allocated from EFI loader
++ *   data, which is released to the page allocator once the kernel is up and
++ *   running, and so the table is stale by the time kexec boots the next kernel.
++ *
++ * - The Memory Attributes table may reside in EFI boot services data, which is
++ *   released to the page allocator as well. Even if it is still intact, the
++ *   sanity check in efi_memattr_init() may fail spuriously, given that only
++ *   the runtime regions of the EFI memory map are passed on via kexec. Applying
++ *   the permissions it describes is not critical, so just ignore it.
++ */
++bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
++					   unsigned long table)
++{
++	if (!efi_setup)
++		return true;
++
++	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
++	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
++}
++
+ static int __init efi_config_init(const efi_config_table_type_t *arch_tables)
+ {
+ 	void *config_tables;
+diff --git a/arch/x86/platform/efi/quirks.c b/arch/x86/platform/efi/quirks.c
+index 02c56a02eb9bc..d6d34dfa19e60 100644
+--- a/arch/x86/platform/efi/quirks.c
++++ b/arch/x86/platform/efi/quirks.c
+@@ -611,10 +611,6 @@ int __init efi_reuse_config(u64 tables, int nr_tables)
+ 		if (!efi_guidcmp(guid, SMBIOS_TABLE_GUID))
+ 			((efi_config_table_64_t *)p)->table = data->smbios;
+ 
+-		/* Do not bother to play with mem attr table across kexec */
+-		if (!efi_guidcmp(guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID))
+-			((efi_config_table_64_t *)p)->table = EFI_INVALID_TABLE_ADDR;
+-
+ 		p += sz;
+ 	}
+ 	early_memunmap(tablep, nr_tables * sz);
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index aa15ff88539bd..7cfe85e6b0b41 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -1321,10 +1321,13 @@ struct linux_efi_initrd {
+ #define EFI_SECRET_TABLE_HEADER_GUID	EFI_GUID(0x1e74f542, 0x71dd, 0x4d66,  0x96, 0x3e, 0xef, 0x42, 0x87, 0xff, 0x17, 0x3b)
+ 
+ bool xen_efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table);
++bool x86_efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table);
+ 
+ static __always_inline
+ bool efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table)
+ {
++	if (IS_ENABLED(CONFIG_X86) && !x86_efi_config_table_is_usable(guid, table))
++		return false;
+ 	if (!IS_ENABLED(CONFIG_XEN_EFI))
+ 		return true;
+ 	return xen_efi_config_table_is_usable(guid, table);
 -- 
 2.53.0
 
