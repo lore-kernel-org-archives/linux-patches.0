@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381865;
-	b=PWVJp0+zwlot1G522ELjQWerOe4eCIqyWSXHxJJaM7ZiIhLpP3O/6l0ONtJPCCq+ws+p
-	 PkIEEbX5BEf4WNm71mxSDji3YMi3eZY5YBUrldlAYJOH1JRXFHtfKSNiwU0e2hwBcKwv5
-	 Vi5p/gsTyGw03BKzuxWfg55nr4YIpVVvMbUJr+56yvpXZMV6GvMuyD9F5NoWWickk8I28
-	 WVkuhExO8aKZl9eMQhiw7cihecYosAghYBpZ18yZ0t93vgn6AY8LFPFwxbiO/zeein66h
-	 uH+dDzfTK2td2hMNNk0F/+zEszpxPXtvyjJ6ptm3XEHs2UjoR2O0bOHGAS9o8qw+mIA==
+	t=1796381867;
+	b=oGMhQdhFZtdf7b1SWUDdurbiR/wak69PwQsjoS1+RhdkHpwaljRI8aV74dRtviKXkpp3
+	 LM+02zn+xPauiHXfOgub+96hq+/gGGsDv6RiE7Acr2MgjUlTPwrtdz8eYL9WZEpp4bFdv
+	 dFN7PFmbHW6SobHkd9EonAVSkevRPah4nnqwBg41SEEPCZBUWNMP/2OT6p6VV0QYoUiDK
+	 fosec2tY3tL3+cB+HD6MNRND7zxh8B9pUhRTvdIb6Y1mRvHpuORXxjmsdHUy9qIIiuqMy
+	 F7NBzT+rY4C8EalFxEnmXnx61oImZcvR8hHQhmDEI8vDkhnyb0IL0oX0PrxZ9hNe3bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381867;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AvGHBwUSxO7yAQCgZoKae5dI4aFwtBB+qBwBdFZfa4o=;
-	b=ymkJsxS0IpH5QRjJVEPjSPeEwymQETCdQY3TzntnBVcJJJkRKOCDeVQq4uBrRUzQ3xmg
-	 OF7p4P+oBQo7VloCJzwBAIsrnhq2xemyy5oyAOxdJ9HfCHmBASDLkjPNZc6xCIfNzZZz8
-	 w2DE5UBd2HExTAtBPDDlm7WFhs27/niVb16Ceiy1ytxzFEciCJuuY3nn5noGmkkPgAx1L
-	 iFZSgKNVyGzpcbcrC2UUNVuYt+cPkyUVLYLWZaDLhE3KgztQcWAVWz8g3XCVT1meyKUsL
-	 9DyImbg0MVMugfDbQOBSlBBZ0ChC/nyhEnCFP9n9lIxh5vZ6durfsHuq1G2wQ9ANlJQ==
+	bh=rmrBNK44Z3KDal+k4Z1izxd1VTGZaGKQMF/7Xgt9xQ8=;
+	b=nfsu2fcqKq5C3pKdceZQXmOGcNexBs+Yk/8NJNAMuFi/WwXgbb/4VymZ+jA8XRZIzrNi
+	 npgF9u+ZQsrfTqso1tDldpUPG6zXG9VhZEz/E4HUtQVj/xTJrKAWsO4XPhdOqehjbRQ8f
+	 QwmWxFBbQi2taWwY1/7XQbF33wmkmDtVSpcE99kD2Xy0s5GCg7yjzbPbKZvCxu3V9ITsO
+	 y1RKc2m8itGfDwSyvmTuAQ3C8AKp3Jyl7SO2Q+14EzP31eYItWN32lVMt9Gs+TD6xNNOc
+	 EVkWHqfJgmu6iNLHpkGRrj7YNCB72yA+3n+pVhu7+K8M3lapjULBGA2jNHCHD6CqT6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ETnFoUfP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eKxumpPQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E610B606A32C;
-	Fri,  4 Dec 2026 10:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC80606A32C;
+	Fri,  4 Dec 2026 10:57:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ETnFoUfP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3AC1F00936;
-	Fri,  4 Dec 2026 10:57:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eKxumpPQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5BDD1F000CE;
+	Fri,  4 Dec 2026 10:57:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381864;
-	bh=AvGHBwUSxO7yAQCgZoKae5dI4aFwtBB+qBwBdFZfa4o=;
+	s=korg; t=1796381867;
+	bh=rmrBNK44Z3KDal+k4Z1izxd1VTGZaGKQMF/7Xgt9xQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ETnFoUfPT7hbLXE6+AMYmC/oqSFDeZhW/r2duVX3p7KSM4U3kklch2wHHw6mea9WB
-	 RDM/KDb3Bsc/cBV4kmK9vrdN8kwGh0jYxjtyzrcRnPNmO3JLFtCntRSPtp7hgBJeBd
-	 qKj4C43Xdq0iuvzpA+nU7026Zbb0qpHlTNw8ePnc=
+	b=eKxumpPQYoTvdmX5YSuyvzg/IWSRDQdc8THBKVAvW5uDHpcjRa+RJ0bd+cBMpiyzw
+	 M+hfAinyL9hdn79/kICB7iGWz3plE22V5Yl74QhvE/Wul290G6oH2oN1lUeLvli9Fo
+	 SXBhWlhAmi2HlzL+Wta0A3deuzNjMqV95eG0sdws=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mathias Krause <minipli@grsecurity.net>,
-	Even Xu <even.xu@intel.com>,
+	Changyul Lee <lcy8047@gmail.com>,
+	Sang-Hoon Choi <csh0052@gmail.com>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 207/703] HID: Intel-thc-hid: Fix REGMAP dependency
-Date: Fri,  4 Dec 2026 19:01:46 +0900
-Message-ID: <20261204100633.356105301@linuxfoundation.org>
+Subject: [PATCH 6.18 208/703] HID: nintendo: release the player ID when LED setup fails
+Date: Fri,  4 Dec 2026 19:01:47 +0900
+Message-ID: <20261204100633.381598429@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,36 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mathias Krause <minipli@grsecurity.net>
+From: Sang-Hoon Choi <csh0052@gmail.com>
 
-[ Upstream commit 914d46521de1bdd999fb4c6263172c13b2164218 ]
+[ Upstream commit 10bc1d627c297097cfdc099377f8a13efdfffd86 ]
 
-intel-thc-{dev,dma}.c make use of the regmap API and related data
-structures, breaking the build if CONFIG_REGMAP isn't set.
+joycon_leds_create() allocates a player ID before allocating the LED
+names and registering the LEDs. If one of those later steps fails,
+nintendo_hid_probe() jumps to err_io_stop and skips the ID cleanup.
+The failed probe leaves the allocated ID in nintendo_player_id_allocator.
 
-Fix that by forcibly enabling REGMAP when this driver gets build.
+Use err_ida for this failure, as the power supply and input setup error
+paths already do. If the ID allocation itself failed, player_id is
+U32_MAX and ida_free() leaves the allocator untouched.
 
-Fixes: 1b2d05384c29 ("HID: intel-thc-hid: Add basic THC driver skeleton")
-Signed-off-by: Mathias Krause <minipli@grsecurity.net>
-Reviewed-by: Even Xu <even.xu@intel.com>
+Fixes: 5307de63d71d ("HID: nintendo: use ida for LED player id")
+Reported-by: Changyul Lee <lcy8047@gmail.com>
+Assisted-by: LLM
+Signed-off-by: Sang-Hoon Choi <csh0052@gmail.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/intel-thc-hid/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/hid/hid-nintendo.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/hid/intel-thc-hid/Kconfig b/drivers/hid/intel-thc-hid/Kconfig
-index 9d74e53b8c62b..57a1e51cb512e 100644
---- a/drivers/hid/intel-thc-hid/Kconfig
-+++ b/drivers/hid/intel-thc-hid/Kconfig
-@@ -8,6 +8,7 @@ config INTEL_THC_HID
- 	tristate "Intel Touch Host Controller"
- 	depends on ACPI
- 	select SGL_ALLOC
-+	select REGMAP
- 	help
- 	  THC (Touch Host Controller) is the name of the IP block in PCH that
- 	  interfaces with Touch Devices (ex: touchscreen, touchpad etc.). It
+diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
+index 34642352b439d..e3db2e3531787 100644
+--- a/drivers/hid/hid-nintendo.c
++++ b/drivers/hid/hid-nintendo.c
+@@ -2698,7 +2698,7 @@ static int nintendo_hid_probe(struct hid_device *hdev,
+ 	ret = joycon_leds_create(ctlr);
+ 	if (ret) {
+ 		hid_err(hdev, "Failed to create leds; ret=%d\n", ret);
+-		goto err_io_stop;
++		goto err_ida;
+ 	}
+ 
+ 	/* Initialize the battery power supply */
 -- 
 2.53.0
 
