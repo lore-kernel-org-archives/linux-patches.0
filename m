@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384684;
-	b=W143d2Av+QTxl1BgOgEh/lnNAIuQsjAz8e59sbtWoiNjB1XmBZpqZ7qgYmFVYz1s8NOB
-	 tcs4htnglkgTHu8mQ6SGSlmNNalzjX75/XRRvuMgO8HfGcCPbkguSXFolzbTsM443H/ix
-	 9+GZS9Rj9n/wBIsPeETUHGCT95zGRrMMC6r0W4v7nvcLU2DJuWcC2Wfwu1iKlfCtoSvNT
-	 3Vb4ntTpwsGay3fIqdT62MQMZGnh52lk3Ny9oJaxc3jhg+n3xVvCYgapRwgt0CQP7MvCw
-	 lvSzpJWYL2ywp38VckFR58zrBQqO/+XU/3jy2mpSW0trPRnuT9ysaDI7iWxl6b/1QsA==
+	t=1796384687;
+	b=ceSiF8UMNlWBrXvR7YGHASk96Im/j21Z5YAulnQms3rwELD66KZc4H4Q0JMvmWJDqyb3
+	 Shvk6uELERiff9ouKsl1/hO5SyKvLbm8EO5IBxW7Aoz/pWwo2I1hXpfVsP8i0hkpFCb/Q
+	 z+lqDSeiCW5WIIrrX1tqyuaqlUI4Vk4Z+j/dLOrmCKjWP85+aWigRkFI7hwOg5phYyBYl
+	 bS2WxuZhN3d+DcxH0y0afau2VOfEPQqkbofSo/GlUb2qWqrmfRzLOGP4BJbgBcD95rOuv
+	 M97DU9JAQkGzQu3QzXAa/RRrI3bdoLRtoawnA3AehaRuhPzIT0jmJnMZ59ZLUsgtWPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384687;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=axxk1wBF6zGv1v7ShiRERlA5418YDr2KrONFoR1tWgc=;
-	b=18WwS8CHpogdMZR9HLiPug6Vuc1fTRyyW9MP9FYL5/FCPyVb6ObOZ8V8bvWc3NvnNSy3
-	 EDTHgn6N+6Den2eGWsuwKbHo1L3bgZpgblh/N/xhQURWU781kDrBFoLf0JKwEsXcPtJ7A
-	 UHPFS3wxDa8eljIMpzI9QqHkj/WR1JFBbnm4AJ5pWaPAPxAPckpBXy5S+OZQk577sLDT1
-	 WbLbbxN/RiM1vadGLNCh1b6NMciRsfPPHtKbdkMA+EmT2813KEhyS3LNKifTDYxxz30xL
-	 GmVVwBjBNceLdv4Dl3xVCnE//wkC9Mmz4oIUzREaQilMQCwuvRPGHDA/6B1S9BGkcvw==
+	bh=905r5BobOxE73rKYgJQ8KlTRhcrQfc3epyngKU8aFgo=;
+	b=wHyvwyPiMsM1/BEe1WLvVCQaL09u7afkwuweap1KXdh1lqFLVuXDO1LCX0JNuC0neyCH
+	 E/RXgKJ12wr7XSy5YSu6MFAtWIoQNMkPJ5tm+8rBUb4uOynjiWcYXkY+LnEu4i1hJIwI2
+	 VGFnpBT0CX6e0HK+/4TYseCxPjtupU1mGs4+VpNYNl2gH5YCwppXTbTBopezYITCMm06s
+	 JSodQutA18PM6REXyi3f7mld30EWW0lktwgw5Kr6Q2zk6zK16uZ49dElixfIzf0bdKRMR
+	 ejUbFEh3yOyYOIAtaq2sJIOQQ4vkeUXTjQUd3hQX49AwPB8oXg8/WLXtEXW/ptJ0zYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5B8mI5M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGhoam1r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970CF606A322;
-	Fri,  4 Dec 2026 11:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36834606A322;
+	Fri,  4 Dec 2026 11:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5B8mI5M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A611F0092C;
-	Fri,  4 Dec 2026 11:44:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGhoam1r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4670E1F000C2;
+	Fri,  4 Dec 2026 11:44:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384684;
-	bh=axxk1wBF6zGv1v7ShiRERlA5418YDr2KrONFoR1tWgc=;
+	s=korg; t=1796384686;
+	bh=905r5BobOxE73rKYgJQ8KlTRhcrQfc3epyngKU8aFgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J5B8mI5MqbO8bsTsbxU6njsRiI8TfK80Gz3wSt9mUMT5y/Ys7e5nJ6bi5IJFYJKSn
-	 qC2y+s6Mhpz0Ly698NBTDyBGVDPDuJFd49ABlubASDK+0YFzadu6BrHjQ3Wee8B4yi
-	 1bSZIXmNIfibAGt/K15muxXL2Z6iMdLAbyijvdnY=
+	b=PGhoam1rOr/B79Tcx4FlEtgTqLKjo5LablC/87is1GWTvuVshtZtdLL2dH12WJ26G
+	 8Dhash7w8bRqOcL6D5pu3L8U51lu4nnKeZDbEn3swF6PSnvpKkKkZ3ezCmjG84gqQ2
+	 SpCSt192nR9pO46sHNFx0SqNPLchkJ7/iWBqdfgM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	LiangCheng Wang <zaq14760@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0250/1167] ASoC: max98090: keep the MIC boost across mic input power-up
-Date: Fri,  4 Dec 2026 18:54:37 +0900
-Message-ID: <20261204100708.576813652@linuxfoundation.org>
+Subject: [PATCH 6.6 0251/1167] tcp: Drop any segments if DEFER_CONNECT is set.
+Date: Fri,  4 Dec 2026 18:54:38 +0900
+Message-ID: <20261204100708.602470364@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,100 +69,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: LiangCheng Wang <zaq14760@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 58d51fa6ff1d21e79c3c340bfb3155dfa3025ca3 ]
+[ Upstream commit 44809e49177992b15708a150437d9aebc5beea9c ]
 
-PA1EN/PA2EN select both the MIC1/MIC2 preamp enable and its gain
-(0 = off, 1 = 0 dB, 2 = +20 dB, 3 = +30 dB). "MICn Boost Volume" keeps
-the selected gain in max98090->pa1en/pa2en while the input is off, and
-max98090_micinput_event() writes it to the field when the "MICn Input"
-widget powers up.
+TCP Fast Open lets a client send data in its SYN. With
+TCP_FASTOPEN_CONNECT and a cached Fast Open cookie, which the server
+sent in the SYN-ACK of an earlier connection, the connection is set up
+in two steps:
 
-The event handler also reads the field back to keep the stored gain in
-sync ("Update for volatile"), but it does so on POST_PMU and POST_PMD.
-The widget drives PA1EN/PA2EN as a single enable bit, the low bit of
-the field, so at both points DAPM has just rewritten it:
+- connect() sends nothing, so that the SYN can carry the data of the
+  first write(). It only sets DEFER_CONNECT and inserts the socket into
+  the hash table in SYN_SENT.
+- The first write() calls tcp_connect(), which runs tcp_connect_init()
+  and sends the SYN.
 
-  - POST_PMU: DAPM has set the field to 1, so the read-back stores
-    0 dB and the handler then restores 0 dB.
-  - POST_PMD: DAPM has cleared the low bit, so a +30 dB (3) gain reads
-    back as +20 dB (2).
+A socket must not accept any segment before it has sent its SYN. But
+nothing on the receive path checks DEFER_CONNECT. So until the write(),
+the half-initialised socket processes segments like any socket in
+SYN_SENT, and a forged SYN is accepted.
 
-As a result every capture starts at 0 dB: a boost set while the input is
-powered down, e.g. restored by alsactl or an audio HAL at boot, never
-takes effect, and one changed during capture is lost at the next
-power-up.
+Similarly, ICMP with seq matching ISN is accepted in the state.
+Before commit 57889a8f6d49 ("tcp: initialize send sequence numbers
+before deferring TFO"), even seq 0 message was accepted.
 
-Read the field back on PRE_PMD instead, while it still holds the active
-gain, and only restore the stored gain on POST_PMU.
+Drop any segments if DEFER_CONNECT is set.
 
-Tested on i.MX95 with a MAX98090 headset mic on MIC1, running NXP's
-6.18.38 vendor kernel (max98090_micinput_event() is the same as in
-mainline): with MIC1 Boost Volume set to 2 (+30 dB) before capture,
-register 0x10 reads 0x20 (0 dB) during capture without this change and
-0x60 (+30 dB) with it, and a boost changed during capture is kept for
-the next capture.
-
-Fixes: 685e42154dcf ("ASoC: Replace max98090 Device Driver")
-Signed-off-by: LiangCheng Wang <zaq14760@gmail.com>
-Link: https://patch.msgid.link/20261111-max98090-mic-boost-v1-1-20b9bd8816db@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: 19f6d3f3c842 ("net/tcp-fastopen: Add new API support")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[kuniyu: revised DEFER_CONNECT tests and the commit message]
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261107235720.3129212-3-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/max98090.c | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ net/ipv4/tcp_input.c | 9 +++++++++
+ net/ipv4/tcp_ipv4.c  | 2 +-
+ net/ipv6/tcp_ipv6.c  | 2 +-
+ 3 files changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/max98090.c b/sound/soc/codecs/max98090.c
-index 9253707bccde9..8d5a8bfde13b9 100644
---- a/sound/soc/codecs/max98090.c
-+++ b/sound/soc/codecs/max98090.c
-@@ -743,14 +743,6 @@ static int max98090_micinput_event(struct snd_soc_dapm_widget *w,
- 	else
- 		val = (val & M98090_MIC_PA2EN_MASK) >> M98090_MIC_PA2EN_SHIFT;
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 4c4fd70f5e742..2efd492f40001 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -6711,6 +6711,15 @@ int tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+ 		goto discard;
  
--	if (val >= 1) {
--		if (w->reg == M98090_REG_MIC1_INPUT_LEVEL) {
--			max98090->pa1en = val - 1; /* Update for volatile */
--		} else {
--			max98090->pa2en = val - 1; /* Update for volatile */
--		}
--	}
--
- 	switch (event) {
- 	case SND_SOC_DAPM_POST_PMU:
- 		/* If turning on, set to most recently selected volume */
-@@ -759,6 +751,14 @@ static int max98090_micinput_event(struct snd_soc_dapm_widget *w,
- 		else
- 			val = max98090->pa2en + 1;
- 		break;
-+	case SND_SOC_DAPM_PRE_PMD:
-+		if (val >= 1) {
-+			if (w->reg == M98090_REG_MIC1_INPUT_LEVEL)
-+				max98090->pa1en = val - 1;
-+			else
-+				max98090->pa2en = val - 1;
+ 	case TCP_SYN_SENT:
++		/* We sent nothing yet, so no segment belongs to this connection.
++		 * Send no RST: it would be built from this socket, whose TCP-AO
++		 * keys are not set up either.
++		 */
++		if (unlikely(inet_test_bit(DEFER_CONNECT, sk))) {
++			SKB_DR_SET(reason, NOT_SPECIFIED);
++			goto discard;
 +		}
-+		return 0;
- 	case SND_SOC_DAPM_POST_PMD:
- 		/* If turning off, turn off */
- 		val = 0;
-@@ -1108,11 +1108,13 @@ static const struct snd_soc_dapm_widget max98090_dapm_widgets[] = {
++
+ 		tp->rx_opt.saw_tstamp = 0;
+ 		tcp_mstamp_refresh(tp);
+ 		queued = tcp_rcv_synsent_state_process(sk, skb, th);
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index a31c9e228cdc9..6eb0270275343 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -527,7 +527,7 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
+ 		if (!(type == ICMP_DEST_UNREACH && code == ICMP_FRAG_NEEDED))
+ 			__NET_INC_STATS(net, LINUX_MIB_LOCKDROPPEDICMPS);
+ 	}
+-	if (sk->sk_state == TCP_CLOSE)
++	if (sk->sk_state == TCP_CLOSE || inet_test_bit(DEFER_CONNECT, sk))
+ 		goto out;
  
- 	SND_SOC_DAPM_PGA_E("MIC1 Input", M98090_REG_MIC1_INPUT_LEVEL,
- 		M98090_MIC_PA1EN_SHIFT, 0, NULL, 0, max98090_micinput_event,
--		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_POST_PMD),
-+		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD |
-+		SND_SOC_DAPM_POST_PMD),
+ 	if (static_branch_unlikely(&ip4_min_ttl)) {
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 6c5d0d8c65f9e..5c7a992f291c1 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -413,7 +413,7 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
+ 	if (sock_owned_by_user(sk) && type != ICMPV6_PKT_TOOBIG)
+ 		__NET_INC_STATS(net, LINUX_MIB_LOCKDROPPEDICMPS);
  
- 	SND_SOC_DAPM_PGA_E("MIC2 Input", M98090_REG_MIC2_INPUT_LEVEL,
- 		M98090_MIC_PA2EN_SHIFT, 0, NULL, 0, max98090_micinput_event,
--		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_POST_PMD),
-+		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD |
-+		SND_SOC_DAPM_POST_PMD),
+-	if (sk->sk_state == TCP_CLOSE)
++	if (sk->sk_state == TCP_CLOSE || inet_test_bit(DEFER_CONNECT, sk))
+ 		goto out;
  
- 	SND_SOC_DAPM_MIXER("LINEA Mixer", SND_SOC_NOPM, 0, 0,
- 		&max98090_linea_mixer_controls[0],
+ 	if (static_branch_unlikely(&ip6_min_hopcount)) {
 -- 
 2.53.0
 
