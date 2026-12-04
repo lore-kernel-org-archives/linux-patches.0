@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381349;
-	b=aXVpBkmg9NHYl6s7pQz2ngIq/JSkDEvSNxmcc86RS83p7JYSiRKg81tgDP++0GkjM67Y
-	 /2ZAGuyScRV7sgui5n6/W0+877ryw4jIkYIguThbl5eOF83HXcn32Pj0fMnIRumC8Ri7U
-	 8CpOYMlUX6G3X0POrauhlHGlXcYcp1bWF2+A8vFkuB2JZLkNWPxusfx1a1bRcRhhND1fp
-	 H9ToKzXQefhnoUkp/SMpU2u3eNoovSldHMKmLSPJCkxa7yZ7bymCqXB/0fg4iONHiK0C8
-	 Q8+ZxKK5N+PLrmmb7KoSk6OoYAKbvmHLOJfpcE6Q9O5iCj+f9rFD/HA9QfAAHNM6tkg==
+	t=1796381351;
+	b=MSPd5RfLiJCfT6s5SmfAnq4RhU/doN5mqjhovbvM+NXnT1sXSNuEfYsPypj6CluLfCcj
+	 0tXMcHJsbL9OtXRrwU6d/Tqww6YPkaIIAsciYplOaFUnjwf6sHAWkKzQLMg45Ta4RNu46
+	 5xiGr5GI183KwJ+bJsvu8ryQofUHUU8/cRPpI6BkAoeYuqQezvRw+015+lMr5c9FOsx1b
+	 GQZiADisStHZgOob8+kR24NpgzeO7CN4cyTyoPmPJ9IgSaUGcwq0Ye2Fylw5LYnijrnQZ
+	 sI5CTJFPPOt8aD6/mkgtwy48GZXmG4xNjIvDq4mmV9v4WI28T4zKZgjAjNj0Xd8m1RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381351;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x7DGLN4DYe4TE2311R1TLQP6uG3Gba42SP6Owcwiu9Y=;
-	b=1x7Przv8tyk30mltJMywVK2Dv7XuOS2tIKZMsT8B1DpqztaTtZDNs8dG58d0+RPvnA49
-	 tTVyaCOX5mGm/ElkhiJfxW0ntI/0nbwImX+9lYXu8YlvzMvJkCHd5VBg8/s8vQ5OpGWHu
-	 v83Nk+0MiJE52UyzQEA7VQFelaVLLamyvy5Sp8bdFoooYKJ8O08CQKmDsqNDlL+1+2qIf
-	 z3izofs1LIu88CEvzONkvNIUEmP3PEYPhERmuF8FHnfKNiG4RkiqWug4y5Gxj7T+avjOY
-	 IHdoa1HG0f8sArRkAx2UWeqLDpQahRizALLM3neEDcCdKAxsn/UQGkQQdgzh4g1XJTg==
+	bh=OEWVBpzWqVZQEj0orAJ4ZvGaD1EFHMEfgYoRgKPmAW0=;
+	b=u4p7C88oU5w5TsqzGiHsiGkRQcSvPNmchk8fDTSaySaugBBxrGQy3VaDN+CYZ76SR1dk
+	 naOAz083ZeVkOfow5sQkltSLS4r6wgV4DGiPcjPmiOTr6mKNE2f+WRgBBlunMtIYk7OBs
+	 MuPSbCh456vLLix/8BuqRk37OubVdRSqq4HCBgleiJXuWfhNWNWjUSjgbIEt/xgUnnVWE
+	 KzRd4uyHcfpxNWfgvrVFNZ6gD+VJHxBTLLqsDD9/hT2CKESei7T1bGB0DcdkyDqA87Q3z
+	 0xrmA/KxsAq7D6lxsE/wjNs/ey2D7EQg5AkW5UEoURlpfSgw30YS19KlkB3kTsk7dqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dBwmPExT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IqEpHG1V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E4F606A330;
-	Fri,  4 Dec 2026 10:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEFBA606A322;
+	Fri,  4 Dec 2026 10:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dBwmPExT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB1E41F000C2;
-	Fri,  4 Dec 2026 10:49:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IqEpHG1V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 300AD1F000C2;
+	Fri,  4 Dec 2026 10:49:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381349;
-	bh=x7DGLN4DYe4TE2311R1TLQP6uG3Gba42SP6Owcwiu9Y=;
+	s=korg; t=1796381351;
+	bh=OEWVBpzWqVZQEj0orAJ4ZvGaD1EFHMEfgYoRgKPmAW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dBwmPExTdJ9q5+25XrBQAWgZEAgGm+tDrUmacB80XAbkD/cBpSAK5HmqOheyXcxT4
-	 /0vRHVI93qBUL1APmc7qRv1OxXmyeyIcLV+Kn8dw85AvsODS+YsNPz7pr1jqW1dc8/
-	 F5pB4/YYoBa5NDSo67tBmUmHqmJflYpS1ozK+mL4=
+	b=IqEpHG1V5I0PwSP9Q+u19m/peJrYXH1m1wnFsByQcn5527qvogJAo0h8cLI0g91rX
+	 /0J0lS7wZ27y2TuNW5ds4NwI5xQm5TE3E40gTV00mlnN44DFY6UMq1N/TTp6DZRsAZ
+	 +YbudEqeABQOWqTXewFugwB6KcmQZOVgM+w18GdY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 7.3 658/742] scsi: ufs: hwmon, debugfs: Propagate runtime PM resume errors
-Date: Fri,  4 Dec 2026 19:08:42 +0900
-Message-ID: <20261204100652.557782858@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	koraynilay <koray.fra@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 7.3 667/742] smb: client: fix times assignments in cifs_posix_to_fattr()
+Date: Fri,  4 Dec 2026 19:08:51 +0900
+Message-ID: <20261204100652.788287223@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,94 +69,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: koraynilay <koray.fra@gmail.com>
 
-commit 9eb89611d95914e47cec62826e4000396df0f953 upstream.
+commit 8b456f136a76a29fee8d36934740cb7f7fb5c837 upstream.
 
-ufs_hwmon_read(), ufs_hwmon_write(), and ufs_debugfs_get_user_access()
-resume the UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its
-return value. For example, for a hwmon temperature read:
+Currently cifs_posix_to_fattr() wrongly sets SMB's CreationTime to
+fattr->cf_ctime.
 
- 1. The W-LUN is runtime suspended.
- 2. User space reads temp1_input of the UFS hwmon device.
- 3. ufs_hwmon_read() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufs_hwmon_read() sends an attribute query UPIU while the W-LUN is
-    still suspended.
+Fix this by setting fattr->cf_createtime to SMB's CreationTime and
+fattr->cf_ctime to SMB's ChangeTime, matching the behaviour of
+__dir_info_to_fattr().
 
-ufs_hwmon_write() and the debugfs writers that use
-ufs_debugfs_get_user_access() (exception_event_mask and tx_eq_ctrl) follow
-the same sequence.
+This patch also fixes a few related issues reported by sashiko on
+another patch (see Sashiko Link tag).
 
-Convert all three call sites to ufshcd_rpm_resume_and_get() and release
-hba->host_sem before returning the error, ahead of __acquire(ufs_debugfs)
-in ufs_debugfs_get_user_access().
+Reproducers for these bugs, with /tmp as the local filesystem folder
+exported as [test] in ksmbd.conf and /mnt as the smb folder mounted with
+mount -t cifs:
 
-Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
-Fixes: e88e2d32200a ("scsi: ufs: core: Probe for temperature notification support")
-Fixes: adbabdcf0db0 ("scsi: ufs: core: Add support to retrain TX Equalization via debugfs")
-Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-6-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+  mount -t cifs //127.0.0.1/test /mnt -o username=ciao,password=c,posix
+
+Issue 1: ctime clobbered by CreationTime during readdir
+
+  mkdir -p /mnt/dir
+  touch /mnt/dir/file
+  sleep 4
+  chmod 644 /mnt/dir/file
+  stat -c "ctime and btime before readdir: %Z %W" /mnt/dir/file
+  ls -lc /mnt/dir > /dev/null
+  stat -c "ctime and btime after readdir:  %Z %W" /mnt/dir/file
+  stat -c "ctime and btime on disk:        %Z %W" /tmp/dir/file
+
+output before the fix, notice how ctime is the same as btime after the
+readdir, while it's 4 seconds ahead (because of the sleep 4) before the
+readdir (on disk timestamps are not touched):
+
+  ctime and btime before readdir: 1794842068 1794842064
+  ctime and btime after readdir:  1794842064 1794842064
+
+  ctime and btime on disk:        1794842068 1794842064
+
+output after the fix:
+
+  ctime and btime before readdir: 1794842908 1794842904
+  ctime and btime after readdir:  1794842908 1794842904
+
+  ctime and btime on disk:        1794842908 1794842904
+
+Issue 2: btime and ptime wiped out by readdir
+
+[ no reproducer as it only happens after the linked patch series is
+  applied, since it needs cifs_i->createtime = fattr->cf_createtime in
+  cifs_fattr_to_inode() ]
+
+Issue 3: in-memory inode aliasing (flock bypass on hardlink via readdir)
+
+  mkdir -p /mnt/dir1 /mnt/dir2
+  echo "test" > /mnt/dir1/h1
+  ln /mnt/dir1/h1 /mnt/dir2/h2
+  exec 3< /mnt/dir1/h1
+  flock -x -n 3 # get exclusive lock
+  ls /mnt/dir2 > /dev/null
+  exec 4< /mnt/dir2/h2
+  flock -x -n 4
+  if [ $? -eq 0 ];then
+  	echo "acquired: duplicate in-memory inode"
+  else
+  	echo "blocked: same inode"
+  fi
+
+output before the fix:
+
+  acquired: duplicate in-memory inode
+
+output after the fix:
+
+  blocked: same inode
+
+Fixes: 3d519bd1269f ("cifs: plumb smb2 POSIX dir enumeration")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261115180343.576773-1-koray.fra%40gmail.com?part=10
+Link: https://lore.kernel.org/all/20261115180343.576773-11-koray.fra@gmail.com/
+Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.7
+Signed-off-by: koraynilay <koray.fra@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ufs/core/ufs-debugfs.c |    8 +++++++-
- drivers/ufs/core/ufs-hwmon.c   |   12 ++++++++++--
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ fs/smb/client/readdir.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/ufs/core/ufs-debugfs.c
-+++ b/drivers/ufs/core/ufs-debugfs.c
-@@ -70,12 +70,18 @@ token_context_lock(ufs_debugfs);
- static int ufs_debugfs_get_user_access(struct ufs_hba *hba)
- 	__cond_acquires(0, ufs_debugfs)
- {
-+	int err;
-+
- 	down(&hba->host_sem);
- 	if (!ufshcd_is_user_access_allowed(hba)) {
- 		up(&hba->host_sem);
- 		return -EBUSY;
- 	}
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err) {
-+		up(&hba->host_sem);
-+		return err;
-+	}
- 	__acquire(ufs_debugfs);
- 	return 0;
- }
---- a/drivers/ufs/core/ufs-hwmon.c
-+++ b/drivers/ufs/core/ufs-hwmon.c
-@@ -61,7 +61,11 @@ static int ufs_hwmon_read(struct device
- 		return -EBUSY;
- 	}
+--- a/fs/smb/client/readdir.c
++++ b/fs/smb/client/readdir.c
+@@ -253,9 +253,10 @@ cifs_posix_to_fattr(struct cifs_fattr *f
+ 	fattr->cf_bytes = le64_to_cpu(info->AllocationSize);
+ 	fattr->cf_eof = le64_to_cpu(info->EndOfFile);
  
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err) {
-+		up(&hba->host_sem);
-+		return err;
-+	}
++	fattr->cf_createtime = le64_to_cpu(info->CreationTime);
+ 	fattr->cf_atime = cifs_NTtimeToUnix(info->LastAccessTime);
+ 	fattr->cf_mtime = cifs_NTtimeToUnix(info->LastWriteTime);
+-	fattr->cf_ctime = cifs_NTtimeToUnix(info->CreationTime);
++	fattr->cf_ctime = cifs_NTtimeToUnix(info->ChangeTime);
  
- 	switch (attr) {
- 	case hwmon_temp_enable:
-@@ -113,7 +117,11 @@ static int ufs_hwmon_write(struct device
- 		return -EBUSY;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err) {
-+		up(&hba->host_sem);
-+		return err;
-+	}
- 
- 	if (val == 1)
- 		err = ufshcd_update_ee_usr_mask(hba, MASK_EE_URGENT_TEMP, 0);
+ 	fattr->cf_nlink = le32_to_cpu(info->HardLinks);
+ 	fattr->cf_cifsattrs = le32_to_cpu(info->DosAttributes);
 
 
