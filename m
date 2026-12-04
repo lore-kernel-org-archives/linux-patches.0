@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387283;
-	b=wsTz50EyHs8N7lXHHmrRqH/ZascMt1tt9jkEGg2T1vAo+uQF44orPXdXIhFxQFlUC23N
-	 z4XZEh+xz31MgQKbmrkm9UiLRMKyxzwmGlJ0SX7crzjIcejgdxF9JVFeOvzuefxC341tm
-	 Evut8r4bl12jdzqFodEfNQhZnJ66l4G+a46oEOF75RYzZtNrlwcm4qJtE5/AfqVV0JgDh
-	 KTp2NJ7s1LlWjfG5uBEZpWN9/NmLePqQ8JSADfMavpayQ/LPDCZFvmi61W8/8gr3rnP5q
-	 5mxl8tbTtP2YHvSwP0/I8FNJ4a4o3xfz078DVq1vhrtjnZ5WlAW0b63ps4NjchhDN6g==
+	t=1796387285;
+	b=2WscZ3U1+5jvBoUL2HzYQwXg37N1POPpm+5ZeIyLzxbZeHr+FutoaxZX649/BSJk+Uok
+	 tsI3JbiKmXRtjIugiijSWDjki2udgG4nIb0puH74bsV8KTPt9pOx0uB4w2/ScoKgmRY1m
+	 ERhMEZg2R6i0EM8K0pVtnEYQP7xr7lW0Ez4qaITp9LPQ8lBwWSrXVNYFZ9ruiTKRJvz6P
+	 IhgPELH3ZxBxE0qMoWU2v7spS4+ikEhgblUzaYtgjxWfCYcT3QF2h/p0Cpk/UqmQaLyve
+	 goKtnSfEUNz7eiTNFLoAwY9M6iBGHbSiLFDPpAByBy/T8fAXECoj1E6NWAIAkNo4mZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387285;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FIIRZ8eC08KcJn1O+t78LeAMcZN+n4JlYpQkR4GKjXQ=;
-	b=I5GwS7SQNdQPQ5fgRnwNdoG7T+aTvggy0uM4dzMQK8yVg5fd7nxerxaYEppIaTemHrk0
-	 jdrF2WxRPEoXPbh4qgxnNGJgoYCobj5h0T1ull4+b2+LUJ7xB6iqSUDYvzkRNu2Ou/XKB
-	 iQOCQ6Kcvz7U+mbxZL4sOZIb6nmDnhFC5WSJ9yvckF3P/IUvYllVCKou+SgRKCYHB12Eo
-	 dz4kX5boiw8BORXC5pL6RPwMIKRx0yTq3hjPbNf7QfUEbP4RRYwF2abAnT3Vubwbl0dkI
-	 eTwaIcA3p2iv2jW0ji6WrE2S/Szqx0ns0BfSrRvBGo+QaV9Gn8WBBztM9TeIeNdVq5w==
+	bh=Wn8q2LhihTkDiMhqo6T03Y00UbqcSh+RAWHSwCq//p0=;
+	b=l3ba34Nbu7WDqPggJT7WkjIZBChJPgG/oS0CbwMDP5H6d+vREMzwA81FaO2yZ2dOdmGe
+	 g0k4veUAmeDPNhc/JwtRW3URJJWFUCkrD17fSPI+Mv08lOV03UF3L2kohLSyn5NH3dmlo
+	 A2bVrG+LP13VU/Lss0hKz0zptTEcpoAJBMbS2lFbrRHwxLbXFdOp3LOEH/upfSykr9cxS
+	 MScWPTC1jb4jWlRBazZvk4q8DsmEogGNGdx+3VZ50jT7eizFl1brg0E4UZ6GueRt1OSf0
+	 f1poCWxQPsF/S9kUrG0G9vkUgr7ZC3CEANLPVmdRx2V4DsjOcKFmgKIvcEKtgzdsT4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MJHBp1Ce;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u8xkGsaL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A4B606A32C;
-	Fri,  4 Dec 2026 12:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28863606A322;
+	Fri,  4 Dec 2026 12:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MJHBp1Ce
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4511F000CE;
-	Fri,  4 Dec 2026 12:28:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u8xkGsaL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DDF61F000C2;
+	Fri,  4 Dec 2026 12:28:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387282;
-	bh=FIIRZ8eC08KcJn1O+t78LeAMcZN+n4JlYpQkR4GKjXQ=;
+	s=korg; t=1796387285;
+	bh=Wn8q2LhihTkDiMhqo6T03Y00UbqcSh+RAWHSwCq//p0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MJHBp1Ce5ghvu2Gu5v+Nrft9MUs9nbzy9/6vIu74+MN4Ek02EdUK32hhjeANwFOam
-	 sHtzWlJ6UApNpfKvMX2iDzuWyP+XlTCkDPnZ2GNASOalFFDd3qm+uSGocX6ntC8C7T
-	 0jER5+LpFjeUJNorc6Epbgqb5Gk1aYHLFEsMTjfA=
+	b=u8xkGsaLFEAfVNM8eont1N8Rux4U6J3OrYFZIa2agSuLJk5flSyeJjrgfRTpEN9Qa
+	 I2rJCRnik5PWUyILO7jyQP7b3klm29NP0pPbjVaNRKpAsSXVGu22J5pzQ6phLbVPtU
+	 oIGWbohVOJU0YNbwBiKBDY65hna1hvKCpRvoKldU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0179/1059] ipvlan: make outbound skb headers writable
-Date: Fri,  4 Dec 2026 18:55:10 +0900
-Message-ID: <20261204100648.905927131@linuxfoundation.org>
+Subject: [PATCH 6.1 0180/1059] bonding: fix slave_cnt leak on XDP enslave failure
+Date: Fri,  4 Dec 2026 18:55:11 +0900
+Message-ID: <20261204100648.934920040@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,74 +68,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit a45dbf182137275f44ad7c8bc8acd23f7af6b2cf ]
+[ Upstream commit a978095699641d4f83a32b499a981c419c94abca ]
 
-In L3 and L3S modes, ipvlan_process_v4_outbound() and
-ipvlan_process_v6_outbound() hand the skb to ip_local_out() and
-ip6_local_out(). The IP output path assumes it owns the network header:
-__ip_local_out() rewrites tot_len and the header checksum, and
-transport-mode XFRM can memmove the network header into the headroom
-when xfrm_skb_check_space() finds enough room, without copying.
+bond_enslave() increments bond->slave_cnt before setting up XDP on the
+new slave. If that setup fails (slave has no XDP support, already has
+an XDP program, or dev_xdp_propagate() fails), the error path jumps to
+err_sysfs_del, which never decrements slave_cnt.
 
-The skb reaching ipvlan can have its header shared with another skb,
-for example after an AF_PACKET tap on the ipvlan device or a tc mirred
-mirror action. pskb_network_may_pull() only makes the header linear;
-it does not unshare an already linear head. The writes above then
-modify the other skb. If that skb is on the receive path and its IPv4
-header was already validated, IPv4 option processing can use the
-modified header, write past the linear data, and corrupt
-skb_shared_info.
+Each failed enslave therefore leaves slave_cnt one too high:
+- SIOCBONDINFOQUERY reports a wrong num_slaves,
+- balance-rr picks slave ids beyond the end of the slave list, so
+  bond_get_slave_by_id() falls back to the first usable slave and
+  transmit is skewed toward it.
 
-Use skb_cow_head() before taking header pointers and entering the local
-IP output path, like ip_forward() does with skb_cow() before it touches
-the header. Only checking skb_header_cloned() is enough here: skbs that
-TCP transmits are clones of the write-queue skb, whose header area has
-been released with __skb_header_release(). Their headers are private,
-so they are not copied, which avoids a reallocation for every TCP
-segment sent through an ipvlan slave.
+Reproducer:
 
-If the allocation fails, the existing error accounting and drop paths
-are used. L2 mode is unaffected.
+  ip link add bond0 type bond mode balance-rr
+  ip link set bond0 xdpdrv obj xdp_dummy.bpf.o sec xdp
+  for i in 0 1 2; do
+    ip link add d$i type dummy
+    ip link set d$i master bond0   # fails: Slave does not support XDP
+  done
 
-[edumazet: use skb_cow_head() instead of skb_unclone() to avoid
- copying every TCP segment, reword changelog]
+num_slaves read via SIOCBONDINFOQUERY is 3 before this patch, 0 after.
 
-Fixes: 2ad7bf363841 ("ipvlan: Initial check-in of the IPVLAN driver.")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Add an err_dec_slave_cnt label ahead of err_sysfs_del and use it from
+the three XDP failure paths, which are the only failures after the
+increment.
+
+Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
 Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261104113530.986664-1-edumazet@kernel.org
+Link: https://patch.msgid.link/20261104092851.688361-1-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ipvlan/ipvlan_core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/net/bonding/bond_main.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ipvlan/ipvlan_core.c b/drivers/net/ipvlan/ipvlan_core.c
-index bf57e4427eb4f..e22a43ac194ea 100644
---- a/drivers/net/ipvlan/ipvlan_core.c
-+++ b/drivers/net/ipvlan/ipvlan_core.c
-@@ -425,7 +425,8 @@ static noinline_for_stack int ipvlan_process_v4_outbound(struct sk_buff *skb)
- 		.flowi4_mark = skb->mark,
- 	};
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 635fec9e8cded..3944217d090f6 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -2320,7 +2320,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
+ 				     "Slave does not support XDP");
+ 			res = -EOPNOTSUPP;
+-			goto err_sysfs_del;
++			goto err_dec_slave_cnt;
+ 		}
+ 	} else if (bond->xdp_prog) {
+ 		struct netdev_bpf xdp = {
+@@ -2334,14 +2334,14 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
+ 				     "Slave has XDP program loaded, please unload before enslaving");
+ 			res = -EOPNOTSUPP;
+-			goto err_sysfs_del;
++			goto err_dec_slave_cnt;
+ 		}
  
--	if (!pskb_network_may_pull(skb, sizeof(struct iphdr)))
-+	if (!pskb_network_may_pull(skb, sizeof(struct iphdr)) ||
-+	    skb_cow_head(skb, 0))
- 		goto err;
+ 		res = slave_dev->netdev_ops->ndo_bpf(slave_dev, &xdp);
+ 		if (res < 0) {
+ 			/* ndo_bpf() sets extack error message */
+ 			slave_dbg(bond_dev, slave_dev, "Error %d calling ndo_bpf\n", res);
+-			goto err_sysfs_del;
++			goto err_dec_slave_cnt;
+ 		}
+ 		if (bond->xdp_prog)
+ 			bpf_prog_inc(bond->xdp_prog);
+@@ -2361,6 +2361,9 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 	return 0;
  
- 	ip4h = ip_hdr(skb);
-@@ -491,7 +492,8 @@ static int ipvlan_process_v6_outbound(struct sk_buff *skb)
- 	struct net_device *dev = skb->dev;
- 	int err, ret = NET_XMIT_DROP;
+ /* Undo stages on error */
++err_dec_slave_cnt:
++	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
++
+ err_sysfs_del:
+ 	bond_sysfs_slave_del(new_slave);
  
--	if (!pskb_network_may_pull(skb, sizeof(struct ipv6hdr))) {
-+	if (!pskb_network_may_pull(skb, sizeof(struct ipv6hdr)) ||
-+	    skb_cow_head(skb, 0)) {
- 		DEV_STATS_INC(dev, tx_errors);
- 		kfree_skb(skb);
- 		return ret;
 -- 
 2.53.0
 
