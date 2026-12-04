@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386372;
-	b=11RoA40ONrk8NmCCcuj8g9AQjNU54XP4DzcOw08XfExdneKy8M22PwqNC6ZhM/ZBc1Ag
-	 80yTHIuQkq5J7ElkDROaZsCjZMiMPwm3oopyRkGm/ZNrIqhKLgp5V3tMSRMztCWti0UGU
-	 SI7B8WViWxyJotxxiANmF0voJT6ngMnQvhlfENTbo2ruZmbqgLgP7DsbKWtmrP814Ocei
-	 Y9u+7Ivt93nwFdTBEmdgfwK4DgZGc76CtN4sH+XBksOAO/bp4XVuDqLZIGvcsN9Kjdtyo
-	 5z15hqTcddwDE1cPW0agrx5py20P8Cg85QG5Fg/Xb/O+qJp9VAehmQTCb6qJgHZzarg==
+	t=1796386374;
+	b=DLU54xQ3E6IYp3vmKbMJ/SapBgefvx1JRt/npwARQJsGo1Z7whQRNSCATp1bu+7vHsAw
+	 w2RYuqcbFObBZvljpNGvg6OojRZnuunri/1yQgRxoEVVHCeBbdXv6hdgLyoKQJ3fLM8F0
+	 tr+3PiIVg/GT5iwyVwd++4TAhd0kPDiPu/3yODmaAZqeg5ZKel9CnKEU9QdtMxKynhsW6
+	 b5lwO5fGuveJyFjT8Sccfwi+J7e87be291pSBYT5Rh/4JxKshkIXmpt07TBph+yDSX6nT
+	 6Dkn0bCE/Y6on0hyE+voATVVx7oealQvpbN2FOva4/Lw4GSs8oOx7U9jDk3oMKXlvhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386374;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9B4+JUIC3F/lhH7wW+Q5wlQ2r6L0rTBCOYk63LS0gCU=;
-	b=vYAtQJgMzp843fO3WYUNH0tyRMCNPLpw4gfETYqG4DTSrMcXo/vooX9MBSnY9i8XhKTv
-	 Dv+a0awB5Wuf+3HM8UXqgMZmBlk0LQFJ0F+eWFPmGCZDSOYjYgAcPBhrG7sLFVKwhnLnX
-	 zPwp26YK6Bm7BklimtYeglo/bAEQ7CalencJgD7d1hVKuTRC4dpsMX4Jo3vecHn4wiXim
-	 8iXn7Hije2uIaohH0BEDHqjH+LKRfSs1vH+7BsMWnUMhxNN0VP03/uTWo2ZqBPQvW47ym
-	 ThXk2PRytZD2FT5UtmvDnZ0xNgAh1XZsFa2l9MuApnXTtXJGw2eQOGaLT+/fORDo7Mw==
+	bh=OgTsC0IGEi6zCyW7aCKMSKqWMlpXNqcH/IHwQBjaob8=;
+	b=0vv0RoKSU8IbDHebZpdZbzsvHfE6XcNLTwE3c32ug4B1NUXlPPPazw1NG8YMzAI+KrAV
+	 zXkU0pS/uWRlB2OwrLI6SKjSwrT5+P3RO0DYZmCEdJbJaz6GpHt03KIEbO/ynRc7ihxhb
+	 9VJs3DNvlSzgZXGBzHSNeCMKM5BB4UJ01nDIH3nYzI0UECpnswnd+aPRJ6BUhdcZ+zgEd
+	 PBkzPXdNJrbRNrse6x6fdDHM0CAy0bSdMt4jyg8274A0/cHAjZ3Ps942l7g7wSOaxVax+
+	 gt19bKSRAb/lOPALkugQDjW9JJy5m/Q1E+LasOHXw0MX4cpJiSys0nriS9bsmL2+ztw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/QYr6kY";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CInbEslb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E581C606A330;
-	Fri,  4 Dec 2026 12:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6775C606A333;
+	Fri,  4 Dec 2026 12:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/QYr6kY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EF301F000C2;
-	Fri,  4 Dec 2026 12:12:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CInbEslb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613651F00933;
+	Fri,  4 Dec 2026 12:12:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386371;
-	bh=9B4+JUIC3F/lhH7wW+Q5wlQ2r6L0rTBCOYk63LS0gCU=;
+	s=korg; t=1796386373;
+	bh=OgTsC0IGEi6zCyW7aCKMSKqWMlpXNqcH/IHwQBjaob8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k/QYr6kY+g4KQlBWCb540pxvvLp2fhBeOMp4QySIl6pr/ySG90lkQOroeGK7fBvxn
-	 qj400lHNE1dWjs5htLkn51GiQoRzLqLmik+r+Urr3/MZ4LuTIGpWgkSJM2GmF0aoLi
-	 +BsBDT+QcpLtBP7zXfLZw3iwadVhCHnlvfeqIb58=
+	b=CInbEslb2nyrzjxNJxPnlpIIUezHT3EkhVWRgHSIi/R2ocGfwF0p6S8qfW4CY5YNp
+	 5Ufp4D+AsRzGODeGV6z0EGZ4kzCGqds7cXbUpP/vAnZj/ccJIPVnaN6TFHTvPqAzs9
+	 WAh5jlsZa2/X+U4p/60QGKw9U6spHsk0lRlRTSPg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Zhu Jun <zhujun2@cmss.chinamobile.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0897/1167] net: bcm4908_enet: unmap the buffer of a dropped RX frame
-Date: Fri,  4 Dec 2026 19:05:24 +0900
-Message-ID: <20261204100725.570645104@linuxfoundation.org>
+Subject: [PATCH 6.6 0933/1167] tools: gpio-hammer: Accept the maximum number of line offsets
+Date: Fri,  4 Dec 2026 19:06:00 +0900
+Message-ID: <20261204100726.495311084@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,40 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Zhu Jun <zhujun2@cmss.chinamobile.com>
 
-[ Upstream commit 1b48d619448c8425bd907722784f08e4e8fa4c5b ]
+[ Upstream commit 0b3f1876d6db7fad0391ce714b315269b0dd5758 ]
 
-When poll_rx() drops a frame (too short, or not in a single buffer),
-it frees the buffer without unmapping it first, so the memory goes
-back to the page allocator while still mapped for the device. Unmap it
-as the path for good frames does.
+The offset count is incremented for every -o option, but the final
+check rejects the maximum itself and reports one extra offset. Only
+reject counts above the maximum and report the actual count.
 
-Found by reading the code.
-
-Fixes: 4dc7f09b8bec ("net: broadcom: bcm4908_enet: fix RX path possible mem leak")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-5-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: d1ee7e1f5c91 ("tools: gpio-hammer: Avoid potential overflow in main")
+Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261120061827.98066-1-zhujun2@cmss.chinamobile.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/gpio/gpio-hammer.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index 831492f55c9c4..b98c2c59863c5 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -661,6 +661,8 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
+diff --git a/tools/gpio/gpio-hammer.c b/tools/gpio/gpio-hammer.c
+index 54fdf59dd320d..62d346b67d46e 100644
+--- a/tools/gpio/gpio-hammer.c
++++ b/tools/gpio/gpio-hammer.c
+@@ -159,10 +159,10 @@ int main(int argc, char **argv)
+ 		}
+ 	}
  
- 		if (len < ETH_ZLEN ||
- 		    (ctl & (DMA_CTL_STATUS_SOP | DMA_CTL_STATUS_EOP)) != (DMA_CTL_STATUS_SOP | DMA_CTL_STATUS_EOP)) {
-+			dma_unmap_single(dev, slot.dma_addr,
-+					 ENET_RX_BUF_DMA_SIZE, DMA_FROM_DEVICE);
- 			skb_free_frag(slot.buf);
- 			enet->netdev->stats.rx_dropped++;
- 			break;
+-	if (i >= GPIOHANDLES_MAX) {
++	if (i > GPIOHANDLES_MAX) {
+ 		fprintf(stderr,
+ 			"Only %d occurrences of '-o' are allowed, %d were found\n",
+-			GPIOHANDLES_MAX, i + 1);
++			GPIOHANDLES_MAX, i);
+ 		return -1;
+ 	}
+ 
 -- 
 2.53.0
 
