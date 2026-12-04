@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387392;
-	b=jprDf/UW5/HtlPkUOsV7ivmxFGdXVXjnppzm9cJKaRomafWJS0iIeaeznXV+n+F+BjHS
-	 xkILHQfbY7VE07Z8laIzpdrcWtdiIp0xRMc/1/rwAt1qrdXwgixoJ2YwNKJ54kcHq7x1x
-	 Lv1RjXXEMXzIIY66XDMF/danWJLsz/nGr89Axgjytf2kQtAPYUwoVCjh9pPcG6dUM7uVT
-	 DhGFCqms4a8sS/0zgU/hGDwunZnOfMImVY1q7kmCf+K/x8onkuzlHcDl08RjyYDkGlGPN
-	 wsuBimuN2mjjEjaSAjLNVIDXr+DagWrH8TLiqfIss+9grcuQ9lS0geGDjy8ZVopDiZA==
+	t=1796387395;
+	b=eT+/2Y26baoIlTtOK/ePn2yJNXEV/xDMHcj37kGicbfB3u9ebiU9BaFG5PChYi5tei/+
+	 /Ncs1TVBCtua3rFPcje7cBZelQFowMx8qSsVWLxoHoEVKnlQ2AWtnN/WMsfujwf7pMnHW
+	 pCZD+iaZYNvYEYUpM0oZnSmeNm0TR/XPmmYZ4w6bnJJOLZIO9+duh2/prXJvGchAN07r4
+	 fC5AuFpNMvJ6P6vPt0YPL5FbHFFFbenCHS5Sv6DtNrFtse2eu8P+2p4s08Y7dxk8s4Uit
+	 o3ICXCvdKTj1ByMR+snF+zpzafwaHvFJneraCy+KNiEhdCadIgaK5bwzQaoMLi+zoEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387395;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VUPi9kwwKvrVFBDW/fIbhPN+kLST3yjwYsjmvadv6Pk=;
-	b=Tj1/9BN4XlVDN9GjsMx8gfK9EuUPOivoUd2TYeEhoSfBGDx+JtfEGr4mdK33YaPHgGUt
-	 P44Xnf+wbByXlNZGoTJyYRQD0B/iuCZ7yniCnkHFz0rbHKwDYJRyJyiVFAirnXwQakD1t
-	 JRzv8LvBZ8ihwGpPFQSP4OwXCHzuWdxi1ODhpVia//CRSEbLWuWy3GLWl3+t3CjwaXVU3
-	 DTlOamBsfdPzrgDyRcAdGfRi2cryzMStT0oprS8jwSg3mORGspbX4iOJ1EmjUfi6/pKXS
-	 kWBeTfhQTJr2Yij6G/2bjIeZwa8N4gBN5IbPllKIkiO0rhwdCPZuCffLTE+yGMS6sHg==
+	bh=zFkaTjNTBCSHT6Y/GS0H3AdiirfMGbIZ3XVh+feeQWU=;
+	b=4O7UE9NvxKjZ9PovnVq0mpTRFaZ6M4aV7aL9rVOVI1xSVapvxGQjQN+sYFM91zG2jWHa
+	 M06xdMg/Gm7VR7bOQR4GeAxrU8ezZhCSu8AI+061dDVNYb1rbUv6cU7KfB8t65CKeFhBX
+	 SMyWLgR4XQidWfgTyKRaYayN1NQhJ0ql1dsU9HBmX7fSmbrlYc0hISmUbrGpvYl4Cb9x3
+	 WXDVcnkZ5CmVG54oxpLq4iGyDTf5d3OGKUbDmOTt3YLJwmuX0k03ChzsbDcOydgWwbaAH
+	 K5x/+oGJvzSHh1OGPGyDEAw8xogFxbuWBRFkT/22aZbduk3aM/W2LQEsuytHauiPuMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cicO8VXa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2lhtpM9Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A66606A322;
-	Fri,  4 Dec 2026 12:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A415606A322;
+	Fri,  4 Dec 2026 12:29:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cicO8VXa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6421F000CE;
-	Fri,  4 Dec 2026 12:29:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2lhtpM9Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C23D1F000CE;
+	Fri,  4 Dec 2026 12:29:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387391;
-	bh=VUPi9kwwKvrVFBDW/fIbhPN+kLST3yjwYsjmvadv6Pk=;
+	s=korg; t=1796387394;
+	bh=zFkaTjNTBCSHT6Y/GS0H3AdiirfMGbIZ3XVh+feeQWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cicO8VXaN+3kLjzrCxTM6TA6ykTEml0Dx4suRtRqKuCRej5FuADvBvp7eOKFX40i3
-	 KvFcbl7UBJ5B7OgOoAGXZJwFxfd/mCnE7vdgvRm2obacMy9fNUvzHMsYFJJE9pQiaU
-	 V2TqiTQe/BuEdjgETkCM9Q5qet/+7VCaqkzsyraw=
+	b=2lhtpM9QvxSVddVDZvN5fly0jEKo/1ZYn1i6QOmvk58NPohNTAqrjCQ3MNTiOb3nZ
+	 ujee3k4zSiSAU8ve56pBpDc5HHBcfnNN6lGPRyp9zOc9omMJTqESmAinQY8QYtXIei
+	 LwDsEZujDCKaUNJYp8mGfrFc+OB6Z48j+T7d6rcI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amir Goldstein <amir73il@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Daehyeon Ko <4ncienth@gmail.com>
-Subject: [PATCH 6.1 0224/1059] fs: make sure to call fsnotify_inoderemove() only once when inode is dead
-Date: Fri,  4 Dec 2026 18:55:55 +0900
-Message-ID: <20261204100650.077582515@linuxfoundation.org>
+	Balakrishnan Sambath <balakrishnan.s@microchip.com>,
+	Eugen Hristev <ehristev@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0225/1059] media: microchip-isc: disable histogram and flush AWB work on teardown
+Date: Fri,  4 Dec 2026 18:55:56 +0900
+Message-ID: <20261204100650.103119288@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,104 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Goldstein <amir73il@gmail.com>
+From: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 
-[ Upstream commit 669bb5af15d41a21359d00a441490f87a88eb52a ]
+[ Upstream commit 00d87c379915a3689b2488bd37f490875d79e20f ]
 
-Daehyeon reported a race wherein fsnotify_removeinode() can be called
-when inode still has a live alias.  This can lead to several undesired
-outcomes such as crashes in fsnotify code or avoidance of inode mark
-notifications.
+isc_stop_streaming() and the isc_start_streaming() error path dropped the
+runtime PM reference with the histogram still enabled. A HISDONE firing
+just before the stop, or a failed isc_update_profile() on the start path,
+can queue isc_awb_work(), which reads the histogram registers before
+taking its own PM reference and faults on the unclocked device.
 
-Check that inode is really "dead", meaning no nlink and no more aliases
-before calling fsnotify_inoderemove() for final cleanup of inode marks.
-Also do not allow open_by_handle() to add new aliases to a "dead" inode.
+Disable the histogram, synchronize the IRQ and flush the work before the
+device is left unclocked. isc_configure() is the one enabling the
+histogram and then calling isc_update_profile(), so do the cleanup in its
+own failure path; isc_stop_streaming() does the same on teardown.
+synchronize_irq() must come before cancel_work_sync(), so an in-flight
+handler cannot re-queue awb_work after it is cancelled.
 
-Ideally, we'd call fsnotify_inoderemove() once last inode reference is
-dropped to make things simpler. Alas fsnotify inode marks currently hold
-inode references and thus this doesn't work. Once we teach fsnotify to
-avoid holding inode references, these games with dead inodes can go as
-well.
-
-Reported-and-tested-by: Daehyeon Ko <4ncienth@gmail.com>
-Closes: https://lore.kernel.org/linux-fsdevel/20260827045007.3831259-1-4ncienth@gmail.com/
-CC: stable@vger.kernel.org
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260902164924.1333135-2-jack@suse.cz
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Moved the alias recheck from __d_obtain_alias() into __d_instantiate_anon() and adapted context lines to the older dcache (d_u.d_rcu, hlist_del_init of d_u.d_alias, no waiters). ]
+Fixes: 93d4a26c3dab ("[media] atmel-isc: add the isc pipeline function")
+Cc: stable@vger.kernel.org
+Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
+Reviewed-by: Eugen Hristev <ehristev@kernel.org>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/dcache.c | 27 ++++++++++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+ drivers/media/platform/atmel/atmel-isc-base.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/fs/dcache.c b/fs/dcache.c
-index a03646aff093d..5065c16af16d4 100644
---- a/fs/dcache.c
-+++ b/fs/dcache.c
-@@ -381,6 +381,17 @@ static void dentry_free(struct dentry *dentry)
- 		call_rcu(&dentry->d_u.d_rcu, __d_free);
+diff --git a/drivers/media/platform/atmel/atmel-isc-base.c b/drivers/media/platform/atmel/atmel-isc-base.c
+index 7ebd2f1cad9ae..db57077ecc31c 100644
+--- a/drivers/media/platform/atmel/atmel-isc-base.c
++++ b/drivers/media/platform/atmel/atmel-isc-base.c
+@@ -300,6 +300,7 @@ static int isc_configure(struct isc_device *isc)
+ 	struct regmap *regmap = isc->regmap;
+ 	u32 pfe_cfg0, dcfg, mask, pipeline;
+ 	struct isc_subdev_entity *subdev = isc->current_subdev;
++	int ret;
+ 
+ 	pfe_cfg0 = isc->config.sd_format->pfe_cfg0_bps;
+ 	pipeline = isc->config.bits_pipeline;
+@@ -332,7 +333,15 @@ static int isc_configure(struct isc_device *isc)
+ 		isc_set_histogram(isc, false);
+ 
+ 	/* Update profile */
+-	return isc_update_profile(isc);
++	ret = isc_update_profile(isc);
++	if (ret) {
++		/* flush the histogram work before the clocks are gated */
++		isc_set_histogram(isc, false);
++		synchronize_irq(isc->irq);
++		cancel_work_sync(&isc->awb_work);
++	}
++
++	return ret;
  }
  
-+/*
-+ * If inode is unlinked and doesn't have any aliases (i.e., all fds pointing to
-+ * it are closed), it is pretty much dead. Except that file handle lookup could
-+ * still revive it which causes issues to fsnotify. So once inode reaches this
-+ * state we make sure to block creating any new aliases.
-+ */
-+static bool inode_notify_dead(struct inode *inode)
-+{
-+	return !inode->i_nlink && hlist_empty(&inode->i_dentry);
-+}
+ static int isc_start_streaming(struct vb2_queue *vq, unsigned int count)
+@@ -423,9 +432,13 @@ static void isc_stop_streaming(struct vb2_queue *vq)
+ 	/* Disable DMA interrupt */
+ 	regmap_write(isc->regmap, ISC_INTDIS, ISC_INT_DDONE);
+ 
++	isc_set_histogram(isc, false);
 +
- /*
-  * Release the dentry's inode, using the filesystem
-  * d_iput() operation if defined.
-@@ -390,14 +401,16 @@ static void dentry_unlink_inode(struct dentry * dentry)
- 	__releases(dentry->d_inode->i_lock)
- {
- 	struct inode *inode = dentry->d_inode;
-+	bool notify_dead;
+ 	/* let a running IRQ handler finish before the clock is disabled */
+ 	synchronize_irq(isc->irq);
  
- 	raw_write_seqcount_begin(&dentry->d_seq);
- 	__d_clear_type_and_inode(dentry);
- 	hlist_del_init(&dentry->d_u.d_alias);
- 	raw_write_seqcount_end(&dentry->d_seq);
-+	notify_dead = inode_notify_dead(inode);
- 	spin_unlock(&dentry->d_lock);
- 	spin_unlock(&inode->i_lock);
--	if (!inode->i_nlink)
-+	if (notify_dead)
- 		fsnotify_inoderemove(inode);
- 	if (dentry->d_op && dentry->d_op->d_iput)
- 		dentry->d_op->d_iput(dentry, inode);
-@@ -2096,7 +2109,10 @@ static struct dentry *__d_instantiate_anon(struct dentry *dentry,
++	cancel_work_sync(&isc->awb_work);
++
+ 	pm_runtime_put_sync(isc->dev);
  
- 	security_d_instantiate(dentry, inode);
- 	spin_lock(&inode->i_lock);
--	res = __d_find_any_alias(inode);
-+	if (!inode_notify_dead(inode))
-+		res = __d_find_any_alias(inode);
-+	else
-+		res = ERR_PTR(-ESTALE);
- 	if (res) {
- 		spin_unlock(&inode->i_lock);
- 		dput(dentry);
-@@ -2143,7 +2159,12 @@ static struct dentry *__d_obtain_alias(struct inode *inode, bool disconnected)
- 	if (IS_ERR(inode))
- 		return ERR_CAST(inode);
- 
--	res = d_find_any_alias(inode);
-+	spin_lock(&inode->i_lock);
-+	if (!inode_notify_dead(inode))
-+		res = __d_find_any_alias(inode);	/* existing alias? */
-+	else
-+		res = ERR_PTR(-ESTALE);
-+	spin_unlock(&inode->i_lock);
- 	if (res)
- 		goto out_iput;
- 
+ 	/* Disable stream on the sub device */
 -- 
 2.53.0
 
