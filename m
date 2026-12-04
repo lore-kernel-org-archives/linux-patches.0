@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388217;
-	b=Fpl1xrqlrdWAL6Qk6FOl35pDV2Y2zCXauhqNFMIM+Z94byw5HC6N+iskzlW9fb00u5GF
-	 pzB/fyWvwmPXWj+Ecr2cBUc76mjPP1Xb+BQGxCM7vMyGzU32IPYxjoV8jTFHGkSnGY+29
-	 t4QajZKRu2/saYpv2uS/nlznXoNPUi94/zOlM8LkyPmdcC9JTgTAwhxbrXdNfKcFG+kRU
-	 Qz6s0JtjCkIP7Pt4lWmvLGVrg29n27qt8RpjBJm0CBKjMa5FN0uGMt9TUFOofefy1Czz3
-	 ivnMc4A55iES3hHvHg6umYar2vda/l95MQVmXKLlKNDtZE2IZxbsDLVBV2R4qaZ1dfA==
+	t=1796388220;
+	b=YFVZI/epLaXs/s5XYZEFJGPvr29zmGplBq4oKm/Gib79mKDyK7uL7vhWCbX46Z/XT0L6
+	 ICy/ZrJY9dUESHc35Ef9L+Ft9uMtgpPghGtKjcs/9f6PBQZLzjyMAaVcKEWUhpZAScKLu
+	 Zfpq4UA5UWNF4zLwvUO7tjCjE7l808WvDPeiBje5gneMDrDR9M+8VSzIhX21JTUPsX9Ld
+	 85P649vpBDfVW1hHjEy66JP9pKBnBNPJKWqYIZGMRMnnkQeGuSA5+BOgWFhN3EaH5tncm
+	 dkS2KUhdy4mqprk5kwzLR6secdpBPgdqbaq/V4IrTke+fpm1Vd7CKs4hfWY0BBE+TVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jI8U1wNahaGwCLxIfzs/u1hrrVkyJMfCnE8P+ooFlw8=;
-	b=1YbW/QT2Hk7imOo7eoUDvviynsAlPGZgA9LxxN5xoY6YJ5K9U3YdHGbASXqW7aGuHHnb
-	 0MSB/Oz9Cs5eiILmWbnmJQMuMR+XEJP69WhUm93SVaHF0DJoHO1l1Klu4o1GzcD+e81yQ
-	 KPUH4YljT7H6U3yKLQg7C7gfAD9LXdHRug9d5Aip2J7YYzTLvhqoJUpCwYjup8tUPFRwM
-	 j16GbtYb2V+tlZ4t3dpVWrAV5M2Ml6bw4q/voXtGLU7P1SsFaFuoj/NYx+sRmqRH2jn5Y
-	 KQ8PAJr072vo2FqkRtBBzfJjtAeVJr+5Xwks03mVLlAOjBvuZO406XcsPeL3P7umkJQ==
+	bh=V2WcNZkGUOCB/eeIePw/Zcmn2rJBq9P2437ERG/VVJ8=;
+	b=KAMnPFto+1gC+2KyRkzMJOYQX+ok4g4NpnzcfRI3SfABB/aI0LW0WruX+Nngl3nhXmNb
+	 glRqs6ICb3QsHgFUH1LdM6I9L4yhw27irCBOIqPIEornu9MJkGxuNh0tEUVKGPMxLHdli
+	 dPUxUpRBMiIQo1/lRfeSc8pxmWhZD7qO5C/NI1CcBQMq5rlKQ229I5oW/gx6m+bBg0Yr0
+	 TD2qGA7LaiZmvaB4qW5ywz96ysxVyGKWVkxeyYUS3jp7Evbjnemo0zJJuwKJP1FdXUxfw
+	 3590ld7SvrKdWyIW10zAhVhY5XxjWg6ES0YxHmiAik1leb9V+0ee1M/PfXL+OGmwVyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hevr4rAM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="DS/LQfDj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A42AB606A322;
-	Fri,  4 Dec 2026 12:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B40F606A322;
+	Fri,  4 Dec 2026 12:43:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hevr4rAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BEE71F000CE;
-	Fri,  4 Dec 2026 12:43:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DS/LQfDj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BCF61F000C2;
+	Fri,  4 Dec 2026 12:43:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388217;
-	bh=jI8U1wNahaGwCLxIfzs/u1hrrVkyJMfCnE8P+ooFlw8=;
+	s=korg; t=1796388220;
+	bh=V2WcNZkGUOCB/eeIePw/Zcmn2rJBq9P2437ERG/VVJ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hevr4rAMXUvxPqx3TU2hcDtfYPRDP3GC2/pH/xZcTRpu+iU98I3HrYA9QQ9IQsNol
-	 1BbKWBGyvV7X1EvjcHE+b9aYYyhSvrc4a9LvRmddP13Ec2u9hGjDKWtOELU1H8hLwv
-	 vXRNTzLbqq6pq02HcHX7VMbJ1ru/nQBHPnJZf2QU=
+	b=DS/LQfDjRJ0lfK7qMt5ZnMbGBg2i573Z/+dgEf1zYgaf29uIJwOssQjj5L8x+dZRt
+	 bqfwRog0x5Q1D6Gmw2GGetYyNuF+UcOCXjuEGGB9FA1qedn9upr7bZY8tm+rz+ysEC
+	 MuwoE2+hqkE0xXJVMem89fwTDOfOOgjlDvBHAs+s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rupesh Majhi <zoone.rupert@gmail.com>,
+	Pablo Mazzini <pmazzini@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.1 0528/1059] hwmon: (aht10) Fix update_interval overflow on 64-bit
-Date: Fri,  4 Dec 2026 19:00:59 +0900
-Message-ID: <20261204100657.898639722@linuxfoundation.org>
+Subject: [PATCH 6.1 0529/1059] hwmon: (sy7636a) fix negative temperatures
+Date: Fri,  4 Dec 2026 19:01:00 +0900
+Message-ID: <20261204100657.923076277@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,37 +67,32 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rupesh Majhi <zoone.rupert@gmail.com>
+From: Pablo Mazzini <pmazzini@gmail.com>
 
-commit b5c5b67e02406fb48acf57cf2c30a570230fd6aa upstream.
+commit fc8519fab34e162b0c29dacccf73031820878917 upstream.
 
-On 64-bit, update_interval writes are clamped to LONG_MAX ms, but
-ms_to_ktime() overflows above 9223372036854 ms and the interval wraps.
-LONG_MAX becomes -1 ms, so every read starts a new measurement and
-update_interval reads back -1.
+The thermistor readout is a signed 8-bit value in degrees Celsius.
 
-Clamp to INT_MAX like sht4x, so the limit is the same on all platforms.
-
-Fixes: 8c78f0dee437 ("hwmon: Add AHT10 Temperature and Humidity Sensor Driver")
+Fixes: de34a4053250 ("hwmon: sy7636a: Add temperature driver for sy7636a")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rupesh Majhi <zoone.rupert@gmail.com>
-Link: https://patch.msgid.link/20261108172651.220121-1-zoone.rupert@gmail.com
+Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+Link: https://patch.msgid.link/20261108093602.329554-3-pmazzini@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/aht10.c |    2 +-
+ drivers/hwmon/sy7636a-hwmon.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/hwmon/aht10.c
-+++ b/drivers/hwmon/aht10.c
-@@ -182,7 +182,7 @@ static int aht10_read_values(struct aht1
- static ssize_t aht10_interval_write(struct aht10_data *data,
- 				    long val)
- {
--	data->min_poll_interval = ms_to_ktime(clamp_val(val, 2000, LONG_MAX));
-+	data->min_poll_interval = ms_to_ktime(clamp_val(val, 2000, INT_MAX));
+--- a/drivers/hwmon/sy7636a-hwmon.c
++++ b/drivers/hwmon/sy7636a-hwmon.c
+@@ -29,7 +29,7 @@ static int sy7636a_read(struct device *d
+ 	if (ret)
+ 		return ret;
+ 
+-	*temp = reg_val * 1000;
++	*temp = (s8)reg_val * 1000;
+ 
  	return 0;
  }
- 
 
 
