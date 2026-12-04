@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388545;
-	b=ypbV5cXhx/AZhdMSOrF7Ypyammk0gnfYObmUeODVjhhky5feGjxc6lCePs9Hm1mpECXJ
-	 9jgV8pF8KPL33UIXHeJ6SvJAK9tv0hBsWlEcXNM+XP1Z2V4lKRfQ6wrjJb5QDwnihRm7r
-	 KnsUnuRBkiXMYPI1Zhd76BvFZlnOcvHtfZ0ROFjfzmxqkk8zG+I3oyKgkcd0lzlYmMZ1n
-	 pYdMtakZwbK1+A8oKmgM0iM+VQusyYZ32OrtVhK3lJ3js1CIjfDRbQApQCtT+oIZ3clLH
-	 E1j6nk9dYD9roPEfRwmyw/dcAalWqE+9uYhSqv82a9T/c3NC77d5d7PkVrXi6rkebuQ==
+	t=1796388547;
+	b=QYAqUEGCiXF9Afhj2WABBr4cLIvPB3MtLk0o6oO1CEgx7g0bnOXE0/78XcgypRPc28bH
+	 37KR89wCH7HBBgG5Q+Fnzo8+vrafAASYIkFi7uMS+xoQlkCmd1GI9/eTO00b3mwZtIeV8
+	 5iPe7Hq5A3ckLQT4F3B9ZvAyRVSd48xHz8hsyZ+iUo8tEU4Qa+SnCHy0ZhSJsE5dwWZYH
+	 Et2JtzXqb90QFg7rh4blvFhBoSiDcq8gQbYAm0/EZzugWuZo5lW/GxrKWqpr1v6MGD5pU
+	 V9zfdYcYCfx52WGYPUr5CqMJprwC+VkYRU9wg0vUH7nogV8zk5wEnH9QGofmtJET/lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388547;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ipz7pkmtMRJENrtez201DcCawLZkVh2VzIICUWZelfM=;
-	b=W003EyHazV+PROpqG62jXWX7xuaSXMgwTXZcXzhLTVABiEFjXnIShm3kd02vrqTm4M4F
-	 Z3HXby5xR+xO27DbD3/S6IbZ/aVGpqPrmBX1f2FXNGCWlCebpUxY/pgSQ7BuQ0Ixw0Kx6
-	 pAJ4x3Dcz9ABhkKcZEmMVyVtqLp5715yDgDgx9xv5AV0xzeSVD93TPIInxb7dDOakTqqW
-	 J7rpK1bV5Hy9QskN7VSy0sd55U+aOEjhlabItkViOB5rEXHcknV1XpZ+JahgB51zegRbT
-	 QT6Y+JQ4HYW33tPYlNsxXpMTbEUmpmFt4vb5GkJzI46dNWv2Ek/1J/pxuAPCFYlk8yg==
+	bh=eTcnewT1N0NXukECnOWpzRINPJz38p23Qi7aVcVKOSM=;
+	b=C/i2t+DOcZyFVZiGt8xFHpxfhDVVGPP2r4Wt8OUdLOv5neKRwOPnpWoOaJrG/LSQukRs
+	 1FmE2N2nOKhe/F6pFGCNUXcqc/s0WMv+uaNqPz52mriBwAzB+NT8pZZkoZjNaR+r7ldi/
+	 4TYnXX5vcUk453VyHi+dUUUTWESxMaATSiVPmSb4VZ12My88P2IF0VzzChQliDunwmh/Q
+	 AK0Ri2QlkJOu4LtXZJOj+GJt3hbPCpTrzZ6nJVOg0i9wnmbsWsYj2gpgzc9pQ7QNVEggC
+	 GHZdTHtkARVlYqcQtawn+nrNi2HN3KQ0qM4mDYT5BEZAF0y50prkRpRT/LaXbVh9VMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=znOS0FAA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgTeUjiY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241E6606A322;
-	Fri,  4 Dec 2026 12:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2158B606A322;
+	Fri,  4 Dec 2026 12:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=znOS0FAA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FF101F000C2;
-	Fri,  4 Dec 2026 12:49:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgTeUjiY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F0DF1F000C2;
+	Fri,  4 Dec 2026 12:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388544;
-	bh=ipz7pkmtMRJENrtez201DcCawLZkVh2VzIICUWZelfM=;
+	s=korg; t=1796388547;
+	bh=eTcnewT1N0NXukECnOWpzRINPJz38p23Qi7aVcVKOSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=znOS0FAAFZJu+iwuVL5NJo8vv9qx+VtRduNTU8NWSLc/J4Vk8EuV/+S61o4Sq9EBV
-	 wTcqmw7503ZsXXSyTxdLGNDDdtwArJA2KuIMXO4bu9zEPFMr/xr/BmH20piJHAxdKB
-	 bX2EWAgICioZKQ6Gc4xtaQUCksPokTIkbg/PPlK0=
+	b=PgTeUjiYUXdxsA2Kr1LpkSp09rvKSld+y19jtibvJ/0SqwvWUyK2CGFxSkrXCi7O9
+	 woRv82Knpp43m9cBA4kGcMObvZEd+DP3fRIBY5bqufBbIRHv4byk0nfSZz2KTeQuEJ
+	 Dra25xHtxZF5TaXE/pbkJdAvYMFJ5XSRMOzDhjnc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Zi Yan <ziy@nvidia.com>,
 	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0658/1059] mm, page_alloc: pass zone pointer to trace_reclaim_retry_zone
-Date: Fri,  4 Dec 2026 19:03:09 +0900
-Message-ID: <20261204100701.091084239@linuxfoundation.org>
+Subject: [PATCH 6.1 0659/1059] mm/page_alloc: snapshot the preferred zone against shrink rebuilds
+Date: Fri,  4 Dec 2026 19:03:10 +0900
+Message-ID: <20261204100701.115336797@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,87 +69,153 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Gregory Price (Meta) <gourry@gourry.net>
 
-[ Upstream commit 6c48b3ab4ee435c41c3395d31e8ec3dbccc3478c ]
+[ Upstream commit b3e3a760eb68449e2794ef68ab212173d9c3e8c7 ]
 
-should_reclaim_retry() walks a zonelist and passes the zoneref pointer
-to the reclaim_retry_zone tracepoint, which loads the zone from the
-entry again to find the node.
+get_page_from_freelist() and alloc_pages_bulk_noprof() reread
+ac->preferred_zoneref->zone at every use. Offlining a zone's last block
+rebuilds the zonelists in place, and the shrunk list's NULL terminator
+can land on the preferred slot mid-walk:
 
-Memory hotplug rebuilds the zonelists in place while allocations are
-under way. When a zone in front of the zoneref entry has become empty,
-the entries move up, and this one can be the end marker by the time the
-tracepoint looks at it. zonelist_node_idx() then dereferences a NULL
-zone. Short of that, the event can name another zone than the one its
-numbers belong to.
+  CPU 0                             CPU 1
+  get_page_from_freelist(GFP_KERNEL | __GFP_THISNODE)
+    zone = NORMAL (slot 1)
+                                    offline_pages()
+                                      build_all_zonelists()
+                                        [MOVABLE, NORMAL, NULL]
+                                        -> [NORMAL, NULL]
+    rmqueue(zonelist_zone(slot 1), zone)
+      zone_statistics(NULL, zone)
 
-Pass the zone pointer instead of the zoneref pointer.
+  BUG: kernel NULL pointer dereference, address: 0000000000000060
+  RIP: 0010:get_page_from_freelist+0x6a5/0x15f0
+  Call Trace:
+   __alloc_frozen_pages_noprof+0x125/0x330
 
-Fixes: d379f01de095 ("oom, trace: add oom detection tracepoints")
+Read the slot once. Zones are never freed, so a stale zone is safe, and
+a NULL slot fails the same way as walking off the end.
+
+Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Link: https://patch.msgid.link/20261101021340.2251928-7-gourry@gourry.net
 Acked-by: Zi Yan <ziy@nvidia.com>
-Link: https://patch.msgid.link/20261101021340.2251928-4-gourry@gourry.net
-Reviewed-by: Zi Yan <ziy@nvidia.com>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+[ sashal: Kept the existing no_fallback condition because defrag_mode is absent from this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/trace/events/oom.h | 8 ++++----
- mm/page_alloc.c            | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ mm/page_alloc.c | 31 +++++++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-diff --git a/include/trace/events/oom.h b/include/trace/events/oom.h
-index 8c834a0d22817..008c62cc078b1 100644
---- a/include/trace/events/oom.h
-+++ b/include/trace/events/oom.h
-@@ -33,7 +33,7 @@ TRACE_EVENT(oom_score_adj_update,
- 
- TRACE_EVENT(reclaim_retry_zone,
- 
--	TP_PROTO(struct zoneref *zoneref,
-+	TP_PROTO(struct zone *zone,
- 		int order,
- 		unsigned long reclaimable,
- 		unsigned long available,
-@@ -41,7 +41,7 @@ TRACE_EVENT(reclaim_retry_zone,
- 		int no_progress_loops,
- 		bool wmark_check),
- 
--	TP_ARGS(zoneref, order, reclaimable, available, min_wmark, no_progress_loops, wmark_check),
-+	TP_ARGS(zone, order, reclaimable, available, min_wmark, no_progress_loops, wmark_check),
- 
- 	TP_STRUCT__entry(
- 		__field(	int, node)
-@@ -55,8 +55,8 @@ TRACE_EVENT(reclaim_retry_zone,
- 	),
- 
- 	TP_fast_assign(
--		__entry->node = zonelist_node_idx(zoneref);
--		__entry->zone_idx = zonelist_zone_idx(zoneref);
-+		__entry->node = zone_to_nid(zone);
-+		__entry->zone_idx = zone_idx(zone);
- 		__entry->order = order;
- 		__entry->reclaimable = reclaimable;
- 		__entry->available = available;
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 5b5a64db3f3be..1db53951ff585 100644
+index 1db53951ff585..c3773efde5b60 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -5043,7 +5043,7 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
- 		 */
- 		wmark = __zone_watermark_ok(zone, order, min_wmark,
- 				ac->highest_zoneidx, alloc_flags, available);
--		trace_reclaim_retry_zone(z, order, reclaimable,
-+		trace_reclaim_retry_zone(zone, order, reclaimable,
- 				available, min_wmark, *no_progress_loops, wmark);
- 		if (wmark) {
- 			ret = true;
+@@ -4253,10 +4253,19 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ {
+ 	struct zoneref *z;
+ 	struct zone *zone;
++	struct zone *preferred_zone;
+ 	struct pglist_data *last_pgdat = NULL;
+ 	bool last_pgdat_dirty_ok = false;
+ 	bool no_fallback;
+ 
++	/*
++	 * A concurrent zonelist rebuild can NULL or replace this slot. Zones
++	 * are never freed, so reading it once keeps a usable zone.
++	 */
++	preferred_zone = zonelist_zone(ac->preferred_zoneref);
++	if (!preferred_zone)
++		return NULL;
++
+ retry:
+ 	/*
+ 	 * Scan zonelist, looking for a zone with enough free.
+@@ -4303,7 +4312,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 		}
+ 
+ 		if (no_fallback && nr_online_nodes > 1 &&
+-		    zone != zonelist_zone(ac->preferred_zoneref)) {
++		    zone != preferred_zone) {
+ 			int local_nid;
+ 
+ 			/*
+@@ -4311,7 +4320,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 			 * fragmenting fallbacks. Locality is more important
+ 			 * than fragmentation avoidance.
+ 			 */
+-			local_nid = zonelist_node_idx(ac->preferred_zoneref);
++			local_nid = zone_to_nid(preferred_zone);
+ 			if (zone_to_nid(zone) != local_nid) {
+ 				alloc_flags &= ~ALLOC_NOFRAGMENT;
+ 				goto retry;
+@@ -4340,7 +4349,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 				goto try_this_zone;
+ 
+ 			if (!node_reclaim_enabled() ||
+-			    !zone_allows_reclaim(zonelist_zone(ac->preferred_zoneref), zone))
++			    !zone_allows_reclaim(preferred_zone, zone))
+ 				continue;
+ 
+ 			ret = node_reclaim(zone->zone_pgdat, gfp_mask, order);
+@@ -4362,7 +4371,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 		}
+ 
+ try_this_zone:
+-		page = rmqueue(zonelist_zone(ac->preferred_zoneref), zone, order,
++		page = rmqueue(preferred_zone, zone, order,
+ 				gfp_mask, alloc_flags, ac->migratetype);
+ 		if (page) {
+ 			prep_new_page(page, order, gfp_mask, alloc_flags);
+@@ -5484,6 +5493,7 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
+ 	struct page *page;
+ 	unsigned long __maybe_unused UP_flags;
+ 	struct zone *zone;
++	struct zone *preferred_zone;
+ 	struct zoneref *z;
+ 	struct per_cpu_pages *pcp;
+ 	struct list_head *pcp_list;
+@@ -5534,6 +5544,11 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
+ 		goto out;
+ 	gfp = alloc_gfp;
+ 
++	/* Read once; see get_page_from_freelist(). */
++	preferred_zone = zonelist_zone(ac.preferred_zoneref);
++	if (!preferred_zone)
++		goto failed;
++
+ 	/* Find an allowed local zone that meets the low watermark. */
+ 	z = ac.preferred_zoneref;
+ 	for_next_zone_zonelist_nodemask(zone, z, ac.highest_zoneidx, ac.nodemask) {
+@@ -5544,14 +5559,14 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
+ 			continue;
+ 		}
+ 
+-		if (nr_online_nodes > 1 && zone != zonelist_zone(ac.preferred_zoneref) &&
+-		    zone_to_nid(zone) != zonelist_node_idx(ac.preferred_zoneref)) {
++		if (nr_online_nodes > 1 && zone != preferred_zone &&
++		    zone_to_nid(zone) != zone_to_nid(preferred_zone)) {
+ 			goto failed;
+ 		}
+ 
+ 		mark = wmark_pages(zone, alloc_flags & ALLOC_WMARK_MASK) + nr_pages;
+ 		if (zone_watermark_fast(zone, 0,  mark,
+-				zonelist_zone_idx(ac.preferred_zoneref),
++				zone_idx(preferred_zone),
+ 				alloc_flags, gfp)) {
+ 			break;
+ 		}
+@@ -5604,7 +5619,7 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
+ 	pcp_trylock_finish(UP_flags);
+ 
+ 	__count_zid_vm_events(PGALLOC, zone_idx(zone), nr_account);
+-	zone_statistics(zonelist_zone(ac.preferred_zoneref), zone, nr_account);
++	zone_statistics(preferred_zone, zone, nr_account);
+ 
+ out:
+ 	return nr_populated;
 -- 
 2.53.0
 
