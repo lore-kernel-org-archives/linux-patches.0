@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386016;
-	b=1pQ47VwF8x9ZBSOP4KqKwPoBAP5zVA2rjR2YdMZgLnpCt8LWSMyWSnF9u3z/QyPKmQq0
-	 86LA8HcJqIDDRgGrQffASVT1nUg2+PbmeJGZvlBB/kEIp1VW0Gc5Nhhokqr9KhxRN4hIs
-	 B1/F+eGuSaC9NWAXCaC66WQDBP4XnXZQQk2FFSLh8BxfynyQ0+B9TNtrjsREuXoCwsxoz
-	 M510avYGmHhLnWP2UNIFdLFsHgdSVNCPSoV761aX0TBtImdc1pQtzU6xt3hzwXpAVSgwz
-	 lr+C8+pXQKKIEX8FcXHE0oXCQCwjBjhQ7Lwvyl8vn7k1XHrftHbVThac5kQD9LgT1Mw==
+	t=1796386018;
+	b=0KTicKOyH2twJzMsMnh5jzKkrRsVEpBOiTUwDnywful+xscRhOKmg3blowCmCiY3lbpf
+	 qK0vDAH2+gxAElJaFbOYyt/dpxpfb5b4exAqbmmcCG/fTrcz5BPyg6xMWXci90SQ+5yB4
+	 /AG5q2gwJ7SPr4nr3tbB/NVNf6TRD0rCbCEwAGAf0kzpilJ9JTn66cnWSBtSsDcVn7Lmn
+	 F8UCgaS04nimCe4zwm9jMstKQOdemO2PfRGy9E4W4b589AlUj7WHFAcM4bZNo3Yw5oeTd
+	 tDrQGt/12d4tktRt/A9uXJ0TGpJ1N6Lvhwshja6Xnl150kgQj+2xCXK5DQOe/zpDe5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386018;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ePT88J7lrSDi/VvVTZWXdrwSVIcDsBTwB0bsjwgLQiA=;
-	b=eAskZIk/sLG+byBqO9hqFCUY6gNbXQLpy2DRuSAiCTV7hJk4+LXOaAlcgHpJWelSVjLT
-	 aU4AaXscwljXd83snEJGdEByYhcSZ/9BfTEdg0rAwdN3F6XZbnQ1bEia2/0NWKmyDo4Ux
-	 xKVFdDQJoDrwQG1Vd7JvxDpqogOPj+dwJaKVSvl5pTzMi+OF2ReZpCpz3z2+danpgy3vn
-	 4pqkc2CyfTb0uVbpZSb6J9ZEAdyrRReIM8T9dzA7teV9XfiOLHrLhhmVneNZaVNvwLj55
-	 p5H09ojSYi5WctunjDpMWzlRysPm3XhHxr9NRVVoge1NQDBPWq7V61+TC6F6IQTuzCQ==
+	bh=GVhAaMVkNSkvXSRKisNOkxo+blsoWMsUJAxgAoGrdiM=;
+	b=IvoUBkseqx42TGV1roRNOq6/PPU/d5DJI5F2HRNsSoykPcK/d3Cr0svDfEq0plgeYBbF
+	 KK0q3Hh6Ljx9W8wJL1If6wELO5JDCBeZz8W/+FbSmJvnss3lsOYvF8Rm4hgVwoL1u0KFL
+	 cfNEUXJY4bAjB+KfAhUXu20iWJrzl8S6nWCpwybF+l/UFRhciYPp/UKfi5hBSZ1GG/+nX
+	 rOglOUyWl8NqeolcP3FzzxFakHviUz/lRxS6RURAxowIAFXnujXjwcgPVus9KNh6Drwgp
+	 bsUPu4SBmsx2AXLB9EjG6BpPKNwfXu+jg2Fg/auJkck2XNbMbi9qss9qtwsNIxhR+IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xWruEjvH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UXUwYTLn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6774C606A322;
-	Fri,  4 Dec 2026 12:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D8F606A322;
+	Fri,  4 Dec 2026 12:06:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xWruEjvH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42271F000C2;
-	Fri,  4 Dec 2026 12:06:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UXUwYTLn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FAC1F000C2;
+	Fri,  4 Dec 2026 12:06:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386016;
-	bh=ePT88J7lrSDi/VvVTZWXdrwSVIcDsBTwB0bsjwgLQiA=;
+	s=korg; t=1796386018;
+	bh=GVhAaMVkNSkvXSRKisNOkxo+blsoWMsUJAxgAoGrdiM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xWruEjvHxruPbpnV3GXLOV2HoAzDcvUzEtk81bDt6OPtl2Fq2Kqg7vTTNZ8xh1gb3
-	 Oz0OvWJIkd1BpL2Y54q8LvlKzQx3c21vhRdLJhiVV75270Lc+K6wfCSBGTloDTTBA7
-	 mIpYWuOpKm6+n5fu8MqtniGSHsmZ26XDo8CSz020=
+	b=UXUwYTLnJr/IKAm+4SIeO6vy6tnEG7v6B3XRhaAI68L4qbCiJWmNhTneSBXFpL1U2
+	 yJVkypz4gnX7K7QzzxS20s16odf/qVZiLVra9xZm9+52d0dVAV6FulRiAf6YFEJpJ+
+	 A5tiNniLXDNlvLalbq2EM+5lQENWmH6Gm7614n6U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0790/1167] kprobes: Adopt guard() and scoped_guard()
-Date: Fri,  4 Dec 2026 19:03:37 +0900
-Message-ID: <20261204100722.699498790@linuxfoundation.org>
+Subject: [PATCH 6.6 0764/1167] iio: proximity: sx9360: fix sampling frequency write and available range
+Date: Fri,  4 Dec 2026 19:03:11 +0900
+Message-ID: <20261204100721.982065426@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,529 +68,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit 587e8e6d640bcf89a4bf29745a3c3fdfe8379ae0 ]
+commit d252425c1533bfacd5940faa3371af82196bff5b upstream.
 
-Use guard() or scoped_guard() for critical sections rather than
-discrete lock/unlock pairs.
+GNRL_CTRL1/2 hold the scan period in units of 8192 / FOSC, but
+sx9360_set_samp_freq() computes freq * 8192 / FOSC and mis-scales val2,
+which is in micro units. Any integer frequency then programs a period
+of 0, and fractional parts above ~0.26 Hz overflow the int, writing
+0x10 to GNRL_CTRL1 outside the SCANPERIOD field.
 
-Link: https://lore.kernel.org/all/173289887835.73724.608223217359025939.stgit@devnote2/
+Compute FOSC / (freq * 8192), rounded to the closest value, and reject
+frequencies outside the 1..2047 period range.
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Stable-dep-of: a553b499f22b ("kprobes: Validate re-registration earlier in register_kretprobe()")
+The available range doesn't match the limits in the comments next to it
+either: 4 MHz / 8192 is 488.28125 Hz, not 448.28125 Hz,
+4 MHz / (8192 * 2047) is 0.238535 Hz, and (max - min) / 2047 is
+0.238419 Hz. Use those values.
+
+Fixes: 1cdb4c47f7f5 ("iio:proximity:sx9360: Add sx9360 support")
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+[ sx9360_set_samp_freq() still uses mutex_lock()/mutex_unlock() here,
+not guard(); keep that and add the new checks before taking the lock. ]
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/kprobes.c | 205 ++++++++++++++++++++---------------------------
- 1 file changed, 89 insertions(+), 116 deletions(-)
+ drivers/iio/proximity/sx9360.c | 30 ++++++++++++++++++++++++------
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index f05688f3acc55..8eb092fa66a82 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -144,10 +144,9 @@ static int collect_garbage_slots(struct kprobe_insn_cache *c);
- kprobe_opcode_t *__get_insn_slot(struct kprobe_insn_cache *c)
+diff --git a/drivers/iio/proximity/sx9360.c b/drivers/iio/proximity/sx9360.c
+index 2c4e14a4fe9fb..55031cec72708 100644
+--- a/drivers/iio/proximity/sx9360.c
++++ b/drivers/iio/proximity/sx9360.c
+@@ -15,11 +15,13 @@
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
+ #include <linux/log2.h>
++#include <linux/math64.h>
+ #include <linux/mod_devicetable.h>
+ #include <linux/module.h>
+ #include <linux/pm.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/units.h>
+ 
+ #include <linux/iio/iio.h>
+ 
+@@ -45,6 +47,7 @@
+ #define SX9360_REG_GNRL_CTRL1_SCANPERIOD_MASK GENMASK(2, 0)
+ #define SX9360_REG_GNRL_CTRL2		0x12
+ #define SX9360_REG_GNRL_CTRL2_PERIOD_102MS	0x32
++#define SX9360_REG_GNRL_SCANPERIOD_MAX		GENMASK(10, 0)
+ #define SX9360_REG_GNRL_REG_2_PERIOD_MS(_r)	\
+ 	(((_r) * 8192) / (SX9360_FOSC_HZ / 1000))
+ #define SX9360_REG_GNRL_FREQ_2_REG(_f)  (((_f) * 8192) / SX9360_FOSC_HZ)
+@@ -184,9 +187,9 @@ static const struct {
+ 	int val;
+ 	int val2;
+ } sx9360_samp_freq_interval[] = {
+-	{ 0, 281250 },  /* 4MHz / (8192 * 2047) */
+-	{ 0, 281250 },
+-	{ 448, 281250 },  /* 4MHz / 8192 */
++	{ 0, 238535 },  /* 4MHz / (8192 * 2047) */
++	{ 0, 238419 },
++	{ 488, 281250 },  /* 4MHz / 8192 */
+ };
+ 
+ static const struct regmap_range sx9360_writable_reg_ranges[] = {
+@@ -387,11 +390,26 @@ static int sx9360_read_avail(struct iio_dev *indio_dev,
+ static int sx9360_set_samp_freq(struct sx_common_data *data,
+ 				int val, int val2)
  {
- 	struct kprobe_insn_page *kip;
--	kprobe_opcode_t *slot = NULL;
- 
- 	/* Since the slot array is not protected by rcu, we need a mutex */
--	mutex_lock(&c->mutex);
-+	guard(mutex)(&c->mutex);
-  retry:
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(kip, &c->pages, list) {
-@@ -158,9 +157,8 @@ kprobe_opcode_t *__get_insn_slot(struct kprobe_insn_cache *c)
- 				if (kip->slot_used[i] == SLOT_CLEAN) {
- 					kip->slot_used[i] = SLOT_USED;
- 					kip->nused++;
--					slot = kip->insns + (i * c->insn_size);
- 					rcu_read_unlock();
--					goto out;
-+					return kip->insns + (i * c->insn_size);
- 				}
- 			}
- 			/* kip->nused is broken. Fix it. */
-@@ -177,12 +175,12 @@ kprobe_opcode_t *__get_insn_slot(struct kprobe_insn_cache *c)
- 	/* All out of space.  Need to allocate a new page. */
- 	kip = kmalloc(KPROBE_INSN_PAGE_SIZE(slots_per_page(c)), GFP_KERNEL);
- 	if (!kip)
--		goto out;
-+		return NULL;
- 
- 	kip->insns = c->alloc();
- 	if (!kip->insns) {
- 		kfree(kip);
--		goto out;
-+		return NULL;
- 	}
- 	INIT_LIST_HEAD(&kip->list);
- 	memset(kip->slot_used, SLOT_CLEAN, slots_per_page(c));
-@@ -191,14 +189,12 @@ kprobe_opcode_t *__get_insn_slot(struct kprobe_insn_cache *c)
- 	kip->ngarbage = 0;
- 	kip->cache = c;
- 	list_add_rcu(&kip->list, &c->pages);
--	slot = kip->insns;
- 
- 	/* Record the perf ksymbol register event after adding the page */
- 	perf_event_ksymbol(PERF_RECORD_KSYMBOL_TYPE_OOL, (unsigned long)kip->insns,
- 			   PAGE_SIZE, false, c->sym);
--out:
--	mutex_unlock(&c->mutex);
--	return slot;
-+
-+	return kip->insns;
- }
- 
- /* Return true if all garbages are collected, otherwise false. */
-@@ -259,7 +255,7 @@ void __free_insn_slot(struct kprobe_insn_cache *c,
- 	struct kprobe_insn_page *kip;
- 	long idx;
- 
--	mutex_lock(&c->mutex);
-+	guard(mutex)(&c->mutex);
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(kip, &c->pages, list) {
- 		idx = ((long)slot - (long)kip->insns) /
-@@ -285,7 +281,6 @@ void __free_insn_slot(struct kprobe_insn_cache *c,
- 			collect_one_slot(kip, idx);
- 		}
- 	}
--	mutex_unlock(&c->mutex);
- }
- 
- /*
-@@ -643,10 +638,9 @@ static void kprobe_optimizer(struct work_struct *work)
- 	mutex_unlock(&kprobe_mutex);
- }
- 
--/* Wait for completing optimization and unoptimization */
--void wait_for_kprobe_optimizer(void)
-+static void wait_for_kprobe_optimizer_locked(void)
- {
--	mutex_lock(&kprobe_mutex);
-+	lockdep_assert_held(&kprobe_mutex);
- 
- 	while (!list_empty(&optimizing_list) || !list_empty(&unoptimizing_list)) {
- 		mutex_unlock(&kprobe_mutex);
-@@ -658,8 +652,14 @@ void wait_for_kprobe_optimizer(void)
- 
- 		mutex_lock(&kprobe_mutex);
- 	}
-+}
- 
--	mutex_unlock(&kprobe_mutex);
-+/* Wait for completing optimization and unoptimization */
-+void wait_for_kprobe_optimizer(void)
-+{
-+	guard(mutex)(&kprobe_mutex);
-+
-+	wait_for_kprobe_optimizer_locked();
- }
- 
- bool optprobe_queued_unopt(struct optimized_kprobe *op)
-@@ -889,10 +889,10 @@ static void optimize_all_kprobes(void)
- 	struct kprobe *p;
- 	unsigned int i;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 	/* If optimization is already allowed, just return. */
- 	if (kprobes_allow_optimization)
--		goto out;
-+		return;
- 
- 	cpus_read_lock();
- 	kprobes_allow_optimization = true;
-@@ -904,8 +904,6 @@ static void optimize_all_kprobes(void)
- 	}
- 	cpus_read_unlock();
- 	pr_info("kprobe jump-optimization is enabled. All kprobes are optimized if possible.\n");
--out:
--	mutex_unlock(&kprobe_mutex);
- }
- 
- #ifdef CONFIG_SYSCTL
-@@ -915,12 +913,10 @@ static void unoptimize_all_kprobes(void)
- 	struct kprobe *p;
- 	unsigned int i;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 	/* If optimization is already prohibited, just return. */
--	if (!kprobes_allow_optimization) {
--		mutex_unlock(&kprobe_mutex);
-+	if (!kprobes_allow_optimization)
- 		return;
--	}
- 
- 	cpus_read_lock();
- 	kprobes_allow_optimization = false;
-@@ -932,10 +928,8 @@ static void unoptimize_all_kprobes(void)
- 		}
- 	}
- 	cpus_read_unlock();
--	mutex_unlock(&kprobe_mutex);
--
- 	/* Wait for unoptimizing completion. */
--	wait_for_kprobe_optimizer();
-+	wait_for_kprobe_optimizer_locked();
- 	pr_info("kprobe jump-optimization is disabled. All kprobes are based on software breakpoint.\n");
- }
- 
-@@ -947,7 +941,7 @@ static int proc_kprobes_optimization_handler(struct ctl_table *table,
- {
- 	int ret;
- 
--	mutex_lock(&kprobe_sysctl_mutex);
-+	guard(mutex)(&kprobe_sysctl_mutex);
- 	sysctl_kprobes_optimization = kprobes_allow_optimization ? 1 : 0;
- 	ret = proc_dointvec_minmax(table, write, buffer, length, ppos);
- 
-@@ -955,7 +949,6 @@ static int proc_kprobes_optimization_handler(struct ctl_table *table,
- 		optimize_all_kprobes();
- 	else
- 		unoptimize_all_kprobes();
--	mutex_unlock(&kprobe_sysctl_mutex);
- 
- 	return ret;
- }
-@@ -1031,7 +1024,8 @@ static void __disarm_kprobe(struct kprobe *p, bool reopt)
- #define __arm_kprobe(p)				arch_arm_kprobe(p)
- #define __disarm_kprobe(p, o)			arch_disarm_kprobe(p)
- #define kprobe_disarmed(p)			kprobe_disabled(p)
--#define wait_for_kprobe_optimizer()		do {} while (0)
-+#define wait_for_kprobe_optimizer_locked()			\
-+	lockdep_assert_held(&kprobe_mutex)
- 
- static int reuse_unused_kprobe(struct kprobe *ap)
- {
-@@ -1502,6 +1496,7 @@ _kprobe_addr(kprobe_opcode_t *addr, const char *symbol_name,
- static kprobe_opcode_t *kprobe_addr(struct kprobe *p)
- {
- 	bool on_func_entry;
-+
- 	return _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
- }
- 
-@@ -1536,14 +1531,12 @@ static struct kprobe *__get_valid_kprobe(struct kprobe *p)
-  */
- static inline int warn_kprobe_rereg(struct kprobe *p)
- {
--	int ret = 0;
-+	guard(mutex)(&kprobe_mutex);
- 
--	mutex_lock(&kprobe_mutex);
- 	if (WARN_ON_ONCE(__get_valid_kprobe(p)))
--		ret = -EINVAL;
--	mutex_unlock(&kprobe_mutex);
-+		return -EINVAL;
- 
--	return ret;
-+	return 0;
- }
- 
- static int check_ftrace_location(struct kprobe *p)
-@@ -1631,44 +1624,17 @@ static int check_kprobe_address_safe(struct kprobe *p,
- 	return ret;
- }
- 
--int register_kprobe(struct kprobe *p)
-+static int __register_kprobe(struct kprobe *p)
- {
- 	int ret;
- 	struct kprobe *old_p;
--	struct module *probed_mod;
--	kprobe_opcode_t *addr;
--	bool on_func_entry;
--
--	/* Adjust probe address from symbol */
--	addr = _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
--	if (IS_ERR(addr))
--		return PTR_ERR(addr);
--	p->addr = addr;
--
--	ret = warn_kprobe_rereg(p);
--	if (ret)
--		return ret;
- 
--	/* User can pass only KPROBE_FLAG_DISABLED to register_kprobe */
--	p->flags &= KPROBE_FLAG_DISABLED;
--	p->nmissed = 0;
--	INIT_LIST_HEAD(&p->list);
--
--	ret = check_kprobe_address_safe(p, &probed_mod);
--	if (ret)
--		return ret;
--
--	mutex_lock(&kprobe_mutex);
--
--	if (on_func_entry)
--		p->flags |= KPROBE_FLAG_ON_FUNC_ENTRY;
-+	guard(mutex)(&kprobe_mutex);
- 
- 	old_p = get_kprobe(p->addr);
--	if (old_p) {
-+	if (old_p)
- 		/* Since this may unoptimize 'old_p', locking 'text_mutex'. */
--		ret = register_aggr_kprobe(old_p, p);
--		goto out;
--	}
-+		return register_aggr_kprobe(old_p, p);
- 
- 	cpus_read_lock();
- 	/* Prevent text modification */
-@@ -1677,7 +1643,7 @@ int register_kprobe(struct kprobe *p)
- 	mutex_unlock(&text_mutex);
- 	cpus_read_unlock();
- 	if (ret)
--		goto out;
-+		return ret;
- 
- 	INIT_HLIST_NODE(&p->hlist);
- 	hlist_add_head_rcu(&p->hlist,
-@@ -1688,14 +1654,43 @@ int register_kprobe(struct kprobe *p)
- 		if (ret) {
- 			hlist_del_rcu(&p->hlist);
- 			synchronize_rcu();
--			goto out;
- 		}
- 	}
- 
- 	/* Try to optimize kprobe */
- 	try_to_optimize_kprobe(p);
--out:
--	mutex_unlock(&kprobe_mutex);
-+	return 0;
-+}
-+
-+int register_kprobe(struct kprobe *p)
-+{
+-	int ret, reg;
++	unsigned int period_ticks;
++	u64 freq_uHz;
+ 	__be16 buf;
 +	int ret;
-+	struct module *probed_mod;
-+	kprobe_opcode_t *addr;
-+	bool on_func_entry;
 +
-+	/* Canonicalize probe address from symbol */
-+	addr = _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
-+	if (IS_ERR(addr))
-+		return PTR_ERR(addr);
-+	p->addr = addr;
-+
-+	ret = warn_kprobe_rereg(p);
-+	if (ret)
-+		return ret;
-+
-+	/* User can pass only KPROBE_FLAG_DISABLED to register_kprobe */
-+	p->flags &= KPROBE_FLAG_DISABLED;
-+	if (on_func_entry)
-+		p->flags |= KPROBE_FLAG_ON_FUNC_ENTRY;
-+	p->nmissed = 0;
-+	INIT_LIST_HEAD(&p->list);
-+
-+	ret = check_kprobe_address_safe(p, &probed_mod);
-+	if (ret)
-+		return ret;
-+
-+	ret = __register_kprobe(p);
- 
- 	if (probed_mod)
- 		module_put(probed_mod);
-@@ -1870,12 +1865,11 @@ void unregister_kprobes(struct kprobe **kps, int num)
- 
- 	if (num <= 0)
- 		return;
--	mutex_lock(&kprobe_mutex);
--	for (i = 0; i < num; i++)
--		if (__unregister_kprobe_top(kps[i]) < 0)
--			kps[i]->addr = NULL;
--	mutex_unlock(&kprobe_mutex);
--
-+	scoped_guard(mutex, &kprobe_mutex) {
-+		for (i = 0; i < num; i++)
-+			if (__unregister_kprobe_top(kps[i]) < 0)
-+				kps[i]->addr = NULL;
-+	}
- 	synchronize_rcu();
- 	for (i = 0; i < num; i++)
- 		if (kps[i]->addr)
-@@ -2327,8 +2321,9 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
- 
- 	if (num <= 0)
- 		return;
--	mutex_lock(&kprobe_mutex);
- 	for (i = 0; i < num; i++) {
-+		guard(mutex)(&kprobe_mutex);
-+
- 		if (__unregister_kprobe_top(&rps[i]->kp) < 0)
- 			rps[i]->kp.addr = NULL;
- #ifdef CONFIG_KRETPROBE_ON_RETHOOK
-@@ -2337,7 +2332,6 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
- 		rcu_assign_pointer(rps[i]->rph->rp, NULL);
- #endif
- 	}
--	mutex_unlock(&kprobe_mutex);
- 
- 	synchronize_rcu();
- 	for (i = 0; i < num; i++) {
-@@ -2418,18 +2412,14 @@ static void kill_kprobe(struct kprobe *p)
- /* Disable one kprobe */
- int disable_kprobe(struct kprobe *kp)
- {
--	int ret = 0;
- 	struct kprobe *p;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* Disable this kprobe */
- 	p = __disable_kprobe(kp);
--	if (IS_ERR(p))
--		ret = PTR_ERR(p);
- 
--	mutex_unlock(&kprobe_mutex);
--	return ret;
-+	return IS_ERR(p) ? PTR_ERR(p) : 0;
- }
- EXPORT_SYMBOL_GPL(disable_kprobe);
- 
-@@ -2439,20 +2429,16 @@ int enable_kprobe(struct kprobe *kp)
- 	int ret = 0;
- 	struct kprobe *p;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* Check whether specified probe is valid. */
- 	p = __get_valid_kprobe(kp);
--	if (unlikely(p == NULL)) {
--		ret = -EINVAL;
--		goto out;
--	}
-+	if (unlikely(p == NULL))
++	if (val < 0 || val2 < 0)
 +		return -EINVAL;
- 
--	if (kprobe_gone(kp)) {
-+	if (kprobe_gone(kp))
- 		/* This kprobe has gone, we couldn't enable it. */
--		ret = -EINVAL;
--		goto out;
--	}
++
++	freq_uHz = (u64)val * MICROHZ_PER_HZ + val2;
++	if (!freq_uHz)
 +		return -EINVAL;
- 
- 	if (p != kp)
- 		kp->flags &= ~KPROBE_FLAG_DISABLED;
-@@ -2466,8 +2452,6 @@ int enable_kprobe(struct kprobe *kp)
- 				kp->flags |= KPROBE_FLAG_DISABLED;
- 		}
- 	}
--out:
--	mutex_unlock(&kprobe_mutex);
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(enable_kprobe);
-@@ -2654,11 +2638,11 @@ static int kprobes_module_callback(struct notifier_block *nb,
- 	unsigned int i;
- 	int checkcore = (val == MODULE_STATE_GOING);
- 
--	if (val == MODULE_STATE_COMING) {
--		mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
 +
-+	if (val == MODULE_STATE_COMING)
- 		add_module_kprobe_blacklist(mod);
--		mutex_unlock(&kprobe_mutex);
--	}
++	/* The register holds the scan period in ticks of 8192 FOSC cycles. */
++	period_ticks = DIV64_U64_ROUND_CLOSEST((u64)SX9360_FOSC_HZ * MICROHZ_PER_HZ,
++					       freq_uHz * 8192);
++	if (!period_ticks || period_ticks > SX9360_REG_GNRL_SCANPERIOD_MAX)
++		return -EINVAL;
 +
- 	if (val != MODULE_STATE_GOING && val != MODULE_STATE_LIVE)
- 		return NOTIFY_DONE;
++	buf = cpu_to_be16(period_ticks);
  
-@@ -2668,7 +2652,6 @@ static int kprobes_module_callback(struct notifier_block *nb,
- 	 * notified, only '.init.text' section would be freed. We need to
- 	 * disable kprobes which have been inserted in the sections.
- 	 */
--	mutex_lock(&kprobe_mutex);
- 	for (i = 0; i < KPROBE_TABLE_SIZE; i++) {
- 		head = &kprobe_table[i];
- 		hlist_for_each_entry(p, head, hlist)
-@@ -2691,7 +2674,6 @@ static int kprobes_module_callback(struct notifier_block *nb,
- 	}
- 	if (val == MODULE_STATE_GOING)
- 		remove_module_kprobe_blacklist(mod);
--	mutex_unlock(&kprobe_mutex);
- 	return NOTIFY_DONE;
- }
+-	reg = val * 8192 / SX9360_FOSC_HZ + val2 * 8192 / (SX9360_FOSC_MHZ);
+-	buf = cpu_to_be16(reg);
+ 	mutex_lock(&data->mutex);
  
-@@ -2708,7 +2690,7 @@ void kprobe_free_init_mem(void)
- 	struct kprobe *p;
- 	int i;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* Kill all kprobes on initmem because the target code has been freed. */
- 	for (i = 0; i < KPROBE_TABLE_SIZE; i++) {
-@@ -2718,8 +2700,6 @@ void kprobe_free_init_mem(void)
- 				kill_kprobe(p);
- 		}
- 	}
--
--	mutex_unlock(&kprobe_mutex);
- }
- 
- static int __init init_kprobes(void)
-@@ -2915,11 +2895,11 @@ static int arm_all_kprobes(void)
- 	unsigned int i, total = 0, errors = 0;
- 	int err, ret = 0;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* If kprobes are armed, just return */
- 	if (!kprobes_all_disarmed)
--		goto already_enabled;
-+		return 0;
- 
- 	/*
- 	 * optimize_kprobe() called by arm_kprobe() checks
-@@ -2949,8 +2929,6 @@ static int arm_all_kprobes(void)
- 	else
- 		pr_info("Kprobes globally enabled\n");
- 
--already_enabled:
--	mutex_unlock(&kprobe_mutex);
- 	return ret;
- }
- 
-@@ -2961,13 +2939,11 @@ static int disarm_all_kprobes(void)
- 	unsigned int i, total = 0, errors = 0;
- 	int err, ret = 0;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* If kprobes are already disarmed, just return */
--	if (kprobes_all_disarmed) {
--		mutex_unlock(&kprobe_mutex);
-+	if (kprobes_all_disarmed)
- 		return 0;
--	}
- 
- 	kprobes_all_disarmed = true;
- 
-@@ -2992,11 +2968,8 @@ static int disarm_all_kprobes(void)
- 	else
- 		pr_info("Kprobes globally disabled\n");
- 
--	mutex_unlock(&kprobe_mutex);
--
- 	/* Wait for disarming all kprobes by optimizer */
--	wait_for_kprobe_optimizer();
--
-+	wait_for_kprobe_optimizer_locked();
- 	return ret;
- }
- 
+ 	ret = regmap_bulk_write(data->regmap, SX9360_REG_GNRL_CTRL1, &buf,
 -- 
 2.53.0
 
