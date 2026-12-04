@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385511;
-	b=NLrpicIHLsKx+bINxrtpwb+alYQDhvE42nPHruAY4yk+yHobtA3+PnEuw548N4HEnKng
-	 nDg/kO7Mie/6uq80BGGk+J2Rj1yVUDmsAIb87bw9zPN17fp3Lv/WY0JYWemIloRhd1ECx
-	 CB5Hq7DLp6n9OzHI55Cj4OH1EZsUnxuaQ8dIMdFv6iF/99qPRBxZT0l5BD3KlrewXcGZ4
-	 ePfhPtBoXc3Up6rSwOeSV/ux3mM8WZdByz8XP8nFyNrbi9zI7CKKDMZeT0AgvEX3XemyL
-	 wJM+NmKrLROjzVj4DDEa9sxKjwuK8LFSa4SJeNq7oP/E3xhqxRaed2WbEzU7FGCYkpg==
+	t=1796385514;
+	b=SlYmWJi+fsYrI/o0xjHng5F9hrDTcHNvL5pPpYMjOHPMQ/+OHJUVo/I/nI6A6SAF3FJ/
+	 OPk2q6JLb0hX7MfXUU6AGwQWcvcUUo6dfK++AQsOjuDglhgJbyU7EJC+di+cCLTj2JdQs
+	 SZB866Y7rXTyycrFtmf/9SveM3KKigfcmx3PLpr1bzT/rsFqSKi4YoNiJbT5JOz8WwuJr
+	 nbyad0mbCK+yewM8pJ9wgg/yaVVF4qS1vSUWpDSD7eCYWgfrI0z7F14s4eWMYrF1UvBiY
+	 k5r/eCT8qOTNMhzsWnxLYDoMeL9FrubazDLs8+du5SNPTguX2qMiTLSPjShOqebjKRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385514;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3vi3c53Ao7L/TwqLmq5eUx12EMN0ooaV5YRZWNAkPCw=;
-	b=4NCVw1uwCiLIhSgSPL99pIswHOVHv+a5fSY7ESRrX+jB5nZLfIsxequyIIFyG4W6Tigp
-	 wMC+3zrCPl+/jpW4/CsDD+Fu0iT8R1PxIa/0wMxLTg0apVUk48yuJF3HrE9Fi9ZvfK3lu
-	 LRehkwCp1RvjXwvPh0GWb/oQYxmup/7dY4IcZ0MfTCHTffWtBx/xeKRYcUntCIrfrZFP2
-	 ztgrZxyk0N70JoDQqcKE7+4bnDFpv4Kiljl4/3alME92LchvmMrlTlI4iPP4T75O0Jm2F
-	 njyyhB327HonnZW8/LgsNj3DPfqH/vAmAb5rB1Hc+cQ7wpFRK5bFSQridDW5yzQGdAA==
+	bh=sfEb+g/lZ4NBfLylZlttZQPb9h3s/CWpWlwXjPDvd/g=;
+	b=Uke+ku0oQekYpmd4hC2V+CSLbXCAFbGYsFDLzAD8hbNTDJLVWnJOq+z5NuqZcbmTpfMk
+	 xQNS00ry42ordIuURiFeAZ85jQa3g/tRo+RxcrE2/rqJWJtwMUWkehGSnKboV4NgZsqyo
+	 IUp5NTriEtDt+kw0WuPt/fXvIaa39WEXP0UIa33f7xf4mQkVokE0XRCQSDv5DHbcDhmlZ
+	 uo88X056hvdeFwxw62WJmBhafloa/RMF0poojAGU3N5CUJR9gCysn9chVCx+82+pnstQB
+	 pwzBTY1r7CZl752UcFCyARsVMyIq5fKmVRP9xKjaZZ4vWgLrWFTuMFlgAnJU65LYkKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j27qHJP+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4u2SbSv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8DC606A32C;
-	Fri,  4 Dec 2026 11:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C4F606A68D;
+	Fri,  4 Dec 2026 11:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j27qHJP+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CB91F00A0A;
-	Fri,  4 Dec 2026 11:58:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4u2SbSv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842F91F00A2A;
+	Fri,  4 Dec 2026 11:58:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385511;
-	bh=3vi3c53Ao7L/TwqLmq5eUx12EMN0ooaV5YRZWNAkPCw=;
+	s=korg; t=1796385514;
+	bh=sfEb+g/lZ4NBfLylZlttZQPb9h3s/CWpWlwXjPDvd/g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j27qHJP+HxcgyTga1Wa90RSQiXhHOhpysXkcms68gZ1xp7p07HJR12zUXNigG9Fgh
-	 Bqv2QbT66HdIHw0G3xntGKvW1PD+Bnj9+l9vDOkn2qrSZnR2EgB4IOwVXEvhG4L+vh
-	 IkAWBTniUqI/O4MMTYVN+SrEWncF1eVCraIuuM2U=
+	b=L4u2SbSv/MoxhXfo/2TS7vZGD87ktKTRVTL9S6QeA5EKvvgjVuZRkNyu1ylpz37xf
+	 50uxX1m2FVJ5vltoUNKCfykA9Ms85F057ZMYhvXrjY6NnfKFzezHCflZ0OLvBFof1y
+	 b0hgwJYM/efE10w5axnKrRX1rpbyz0KDxyZlo7gA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.6 0581/1167] wifi: mac80211: recheck the IBSS station limit before insertion
-Date: Fri,  4 Dec 2026 19:00:08 +0900
-Message-ID: <20261204100717.183445002@linuxfoundation.org>
+	Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.6 0546/1167] software node: only let the owner release a managed node
+Date: Fri,  4 Dec 2026 18:59:33 +0900
+Message-ID: <20261204100716.277560560@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,49 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit f7670bcdf650b37551a9c5d084521f877d939f11 upstream.
+commit f8623ce596492d2e96ca57eeec992938d3d79f00 upstream.
 
-Frames from successive unknown IBSS peers can make the deferred worker
-install more than 128 stations.
+device_create_managed_software_node() creates a node whose lifetime is
+tied to the device it was created for. software_node_notify_remove() is
+called for every device that has the node as its fwnode (primary OR
+secondary) and, if the node is managed, unconditionally detaches it from
+that device and drops the creation reference.
 
-The receive path checks local->num_sta before allocating each station,
-but pending stations are not included in that count. Several allocations
-can therefore pass before the worker inserts any of them, and the worker
-then drains the list without rechecking the limit.
+This breaks when the node is shared with another device. Example: the
+i2c-designware copies the parent's fwnode to the adapter's struct device.
+When the adapter is deleted, it releases the reference that belongs to
+the owner and the latter ends up with a dangling pointer.
 
-Recheck the installed-station limit in the worker under the wiphy mutex
-and free entries that no longer fit.
+Record the device's "manager" and only perform the actual release when
+notify is called for that "owner" device.
 
-LLM assistance was used to find the bug and review.
+Note that it was never the intention that managed software nodes would
+be shared, but descendants reusing ancestor firmware nodes is not
+uncommon and such use is hard to predict when allocating software nodes.
 
-Fixes: 8bf11d8d0811 ("mac80211: delay IBSS station insertion")
+Reported-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
+Closes: https://lore.kernel.org/all/20261009164241.923756-2-balasubramani.vivekanandan@intel.com/
+Fixes: 151f6ff78cdf ("software node: Provide replacement for device_add_properties()")
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 0f485f88656a ("drm/xe/i2c: use device_create_managed_software_node()")
+Reviewed-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
+Tested-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Link: https://patch.msgid.link/20261028142235.15428-2-enderaoelyther@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20261102-swnode-only-owner-release-v1-1-ee4c9022a629@oss.qualcomm.com
+[ johan: drop temporary variable; skip clearing owner field;
+         mention reuse not intended in commit message ]
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac80211/ibss.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/base/swnode.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/net/mac80211/ibss.c
-+++ b/net/mac80211/ibss.c
-@@ -1699,8 +1699,12 @@ void ieee80211_ibss_work(struct ieee8021
- 		list_del(&sta->list);
- 		spin_unlock_bh(&ifibss->incomplete_lock);
+--- a/drivers/base/swnode.c
++++ b/drivers/base/swnode.c
+@@ -18,6 +18,8 @@ struct swnode {
+ 	struct fwnode_handle fwnode;
+ 	const struct software_node *node;
+ 	int id;
++	/* Device the managed node's lifetime is tied to. */
++	struct device *owner;
  
--		ieee80211_ibss_finish_sta(sta);
--		rcu_read_unlock();
-+		if (sdata->local->num_sta >= IEEE80211_IBSS_MAX_STA_ENTRIES) {
-+			sta_info_free(sdata->local, sta);
-+		} else {
-+			ieee80211_ibss_finish_sta(sta);
-+			rcu_read_unlock();
-+		}
- 		spin_lock_bh(&ifibss->incomplete_lock);
+ 	/* hierarchy */
+ 	struct ida child_ids;
+@@ -26,7 +28,6 @@ struct swnode {
+ 	struct swnode *parent;
+ 
+ 	unsigned int allocated:1;
+-	unsigned int managed:1;
+ };
+ 
+ static DEFINE_IDA(swnode_root_ids);
+@@ -1049,7 +1050,7 @@ int device_create_managed_software_node(
+ 	if (IS_ERR(fwnode))
+ 		return PTR_ERR(fwnode);
+ 
+-	to_swnode(fwnode)->managed = true;
++	to_swnode(fwnode)->owner = dev;
+ 	set_secondary_fwnode(dev, fwnode);
+ 
+ 	if (device_is_registered(dev))
+@@ -1093,7 +1094,7 @@ void software_node_notify_remove(struct
+ 	sysfs_remove_link(&dev->kobj, "software_node");
+ 	kobject_put(&swnode->kobj);
+ 
+-	if (swnode->managed) {
++	if (swnode->owner == dev) {
+ 		set_secondary_fwnode(dev, NULL);
+ 		kobject_put(&swnode->kobj);
  	}
- 	spin_unlock_bh(&ifibss->incomplete_lock);
 
 
