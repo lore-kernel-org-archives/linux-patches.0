@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388501;
-	b=y21KuYynJnp8NjdDI4xxuvIewct89L4wbH1C8pDS1aI81vI57C3S7r1dVZ2fR0kzc6BU
-	 xuquXnkgj+BIFw3gHAu6WvR3fmSZYF5NYHnNDLE4ZSxpnR81H76/i7HYWwNKrtELd2EnE
-	 Gn13VZzfuKM1M9rZTpu0UpaR+A6l+8jSrpH8yjy3fb5iHwLEqwz8Rrzz4Wl4hl2BAfcXj
-	 raMLVRjWzKwpPTkFmleYgJCYm7osxqH0B/GlPYtuL7uK47tv6G5r+kTS9UaGqYginRw5w
-	 seh2mCbT8kCQIhot1Ho1vcvOMS3J8ixN3du3i0mz5MD4fuwZGrTD7147gHtN+5JctIA==
+	t=1796388502;
+	b=CBW2BQh+CQc2yaYCVVss49s7x9TZ2ci03nQRg0Nyvwz9LmxbWyg12nv/cNcbJu6wzqia
+	 atFl/eBZSp2NFqx7SaTN3jUmKTZ2tJYkGTMgjqn39qfwWG/aHHMYc3aNiL9/gpMc4bIA5
+	 1HoadVdEVnACF53jCtyNyDB/Xm3VX2uYyEAjkySxAPXinSCH3Yzspd/6zer8XjU63PxE9
+	 8p1Ewd49jxdbJEJ0K6rLCSCZuO5kKhs3kqfoUiSyjlew/6r/rrRfh6SQe6iBnsSZ23bMg
+	 Ue/lYb7MW1dZ5lJiybMePk29pkMDpc3rmbnELsXbi7KvJGYIprc2kPnQs4n+qmti6dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3RORIZrK5TnsrPI9K2hMa+wNIifxTHA2D5Q6Z3nl/Bs=;
-	b=vnf5+mOvyMUzi2tv2ieCT7zvnLFNuNL2q1u7fYIZXit5goLapydwvY+kpiv5O5Xj/hqi
-	 /GD3tw6wShSS/pNdfuYnpL0cE8ZU6DcR1gw9bAtxRFsCBEY/jGRbpU9VGiguZEam2zCaQ
-	 EPshknurzklDCa0XWnVPOryltDWidHGU9gA8cnt/cSmcrP/IWV0sYsYxZIP4LJyxXItpi
-	 mdAuO+hrFTVXqTjU3eoav7lg/58tMwrn78nGNhIwTmRGoKqSKElxDcXa9eEs1XvReYvCy
-	 3Fj/j4cn6eyaIb/fdK0dvtDkV9A3rRksaKL/XYRkT7ab4Thel5bX/b/DxVMfXm/n0OA==
+	bh=wOF1eZdy+H5DUWWi6lyX11mkrA7mKbD5kUBf2lczkN4=;
+	b=NnDQbxpca3zOV6ePgRco34wQhchGXz7HB4rgIhk6HO7Hpbt9BHHKfP2OxJjQyUhuZ6zZ
+	 AprUGa4PEhQHo1YIeROeNNJAQh0es0n4ecw5Sgrb9Lqo9SmETTRZPutWmJG15hv5R52II
+	 yrX2Ux6XupwJM7D7FOPz6TJgrx92dOdJLaVNEJCVh4Dr+MFklakXsDnS9rHGECFIaSYOJ
+	 +qGDbWkn9I0R+LWBRRjU8hgpqbO0AlJUsKbpLcLWjSJZIyBpNMIhErE2rr3o75JNs+v4n
+	 Wl96QreSdtpjr84XwGhPtWxqirhdCyUdIDCvcHjgGeG5S1D037N6dOmFj6vdtWc7yAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uP3GYziL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=udPAobPQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E400B606A683;
-	Fri,  4 Dec 2026 12:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD43A606A681;
+	Fri,  4 Dec 2026 12:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uP3GYziL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24CD31F000CE;
-	Fri,  4 Dec 2026 12:48:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=udPAobPQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59F041F000C2;
+	Fri,  4 Dec 2026 12:48:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388500;
-	bh=3RORIZrK5TnsrPI9K2hMa+wNIifxTHA2D5Q6Z3nl/Bs=;
+	s=korg; t=1796388502;
+	bh=wOF1eZdy+H5DUWWi6lyX11mkrA7mKbD5kUBf2lczkN4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uP3GYziL57aHnzN74FjNOXIKk52mLhaDiJStHnDcPR5HrSV9gNGfwNVj0111ibvZU
-	 vjZam+R6nW8i/VjHoe6mMFBqLUhjQGKRW2huHC/bdZSOqfGv6V21qD6I1fLeOpcSVJ
-	 PhOnOfzYHd72BMCZSVBCa8ILJ4wClfcxeIGu/UWY=
+	b=udPAobPQYkhmEMA5S4R77+tWr3oA1pRdD4c6iLkrRXCPIDjOSa+AYILQ2XbXmvxhG
+	 +hy3GGzuU+q5dg95DhOex/7Oek0jCTqJZCNzWlNUMwzsCYYeFelHO8P57N0aekTMDO
+	 20E/HDmsvn2gezkaQ74m9rtGFV6hiATbgeI9UuyQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.1 0641/1059] iio: trigger: free the trigger ID after device_del()
-Date: Fri,  4 Dec 2026 19:02:52 +0900
-Message-ID: <20261204100700.677642485@linuxfoundation.org>
+Subject: [PATCH 6.1 0642/1059] iio: trigger: Return an error when the trigger has no free irq
+Date: Fri,  4 Dec 2026 19:02:53 +0900
+Message-ID: <20261204100700.701891797@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,45 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-commit d32bf759801e6df23038dc834622a122ec76a4dd upstream.
+commit dff701806ab6252f6a0fccba880c47cd09602625 upstream.
 
-iio_trigger_unregister() returns the trigger ID to iio_trigger_ida
-before device_del() removes the "trigger<N>" device. A trigger
-registered in between can get the same ID, and its device_add() fails:
+iio_trigger_attach_poll_func() prints an error when all
+CONFIG_IIO_CONSUMERS_PER_TRIGGER irqs of the trigger are in use, but
+returns 0. The buffer of the extra consumer is enabled without a poll
+function.
 
-  sysfs: cannot create duplicate filename '/bus/iio/devices/trigger0'
+Disabling that buffer calls clear_bit() with a negative bit number and
+drops a module reference for the second time. On arm and arm64 the
+clear_bit() goes about 512 MB past the pool bitmap. That is an oops if
+the address is not mapped, and a bit cleared in unrelated memory if it
+is.
 
-For example, adding a sysfs trigger while an hrtimer trigger is being
-removed through configfs, or the other way around, hits this because the
-two paths do not share a lock.
+Return the error from iio_trigger_get_irq().
 
-Free the ID after device_del(), as the error path of
-iio_trigger_register() already does, and drop the "Possible issue in
-here" comment.
-
-Fixes: 1637db44413e ("Staging: IIO: Trigger support added to core.")
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
+Fixes: 995438233579 ("iio: Fix error handling in iio_trigger_attach_poll_func")
 Cc: stable@vger.kernel.org
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/industrialio-trigger.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/iio/industrialio-trigger.c |    1 +
+ 1 file changed, 1 insertion(+)
 
 --- a/drivers/iio/industrialio-trigger.c
 +++ b/drivers/iio/industrialio-trigger.c
-@@ -106,9 +106,8 @@ void iio_trigger_unregister(struct iio_t
- 	list_del(&trig_info->list);
- 	mutex_unlock(&iio_trigger_list_lock);
- 
--	ida_free(&iio_trigger_ida, trig_info->id);
--	/* Possible issue in here */
- 	device_del(&trig_info->dev);
-+	ida_free(&iio_trigger_ida, trig_info->id);
- }
- EXPORT_SYMBOL(iio_trigger_unregister);
+@@ -286,6 +286,7 @@ int iio_trigger_attach_poll_func(struct
+ 	if (pf->irq < 0) {
+ 		pr_err("Could not find an available irq for trigger %s, CONFIG_IIO_CONSUMERS_PER_TRIGGER=%d limit might be exceeded\n",
+ 			trig->name, CONFIG_IIO_CONSUMERS_PER_TRIGGER);
++		ret = pf->irq;
+ 		goto out_put_module;
+ 	}
  
 
 
