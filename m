@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380834;
-	b=AnfyOl5UmM1Cg5Unt6lXcnU2oJnhuYU71fcAzQ1SfEqy3ROJf60HbmTVtG9knUcDGskR
-	 kIN7jdg2bwqN8PNaNi7FGTQ5kzecf1z9ZqoJAo6vM9HnDctcRIHOKRmGc9jSQyzOtS+Kf
-	 eNHp0wKRqYIpVswsqxn/OXYJrGOrR4+knNH2M4HnHJn3A66sn9D/1ZLP7bZ4+JVLEYTTV
-	 /ipNsGI1mXCQG6m0zl/+92LIWonIbc/eowNYCiF3EcxJEWudHoXEolfdA1r7yWimavm5/
-	 8+Ee3UCNEGyHf8gyHGNghTr+pmdSjvDI2zpHQD+5LGO8QI50GzaubKa4q5Zv6H8O9tA==
+	t=1796380837;
+	b=q1sMXzoimeQ3FJa6HOc1KgJD8uYuNqZYFwyXaEgL3WvWLVB6TAKnOsgfk2H54DOe6WY0
+	 StjytX4ykkwmv8xY9qbEAPQJbFWN1SEcwJTtaKb29yYWanXdT82zUxn1zsXq9LwlkLQqM
+	 GJEwx5R7Yoj8CzJmdhz7nNSHCxI3HNTN5ifSXSxe2uhE4+lAPC8fqWJprhvomJjo6dYCE
+	 +4hpbgAUDrrGBQ7Chgnq2ZY1eDLRzhKQzE18Yo/SJ9l27HK+fLz7upUes0E0trt/CQh8u
+	 nRPdtWJFnl10mBa4KK1H5ahAnvyR5rHmysiABhvQGp71/6L7nulhiqAcx/rAaSauFtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380837;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7zQlfqNIrraVuIzfz21JPThZ8PUMJkdpcqkOFInbomQ=;
-	b=RoAswEohlynYJltu4jYHCIRT6BCfYXqZ0lROv3PmlwJcIo6fx8RBlZDCmKlNVGyKLdsr
-	 Q53goS87VbhAEQr8pUSPSbZl3bdHhfgZFi6WI8nbk111IpwS6d5cYkhuKRwk/P5zcGEnV
-	 4wpa5nE+gOq+Wp0cnmDMPQGe9AWLF/Jaz2IwNMoHhl3hCxzJPYp1ArRMnbd5+ncOvsal6
-	 Yah2VIPD9lvVGiNHUmTJXhv1XpySCzbpg+1qdMslPCWVjsxBSsubjJbW5+ZsA0j15gmbE
-	 rTDcyWSVu4v2Rt2lu23ak12KMdtjNGFnVpFhqAqz384cpoenNJSh7nDFu/C/8ktf//A==
+	bh=MdZJGUPEK0+JtMZwdl5raJAMqzvi+ncI5EurHGkAFgA=;
+	b=Djdcsta/2KnLgru0/Gawrd7tN0Ey6z0OAbxYSdOTprbKsexEEfbiFRKQNVnzgeUHslfO
+	 AMsEAYAlh+ddMYF4hXjhLAf2UccOZ2KXlhR2PVjBSRVf1jQ75jgt7hVbLY+pM+PpFm6Yv
+	 dRkkbZCVnlW+SwBmjbIaInrHSFMvuMh1upUWi55DCKQR2E1QSztYslqHEpKKnmCp2r5+i
+	 kLfO27ccJbhm/xe7kpHhjq/5+8MK/0AeOVDSteuQ4JdfsD8TCKvYXK6iymDRXO2wqqEoG
+	 BoPdOj/ShezspgZm4Sst0/2XLCK/X2G3YBE/uuktLIWugtZND+p1NpUMrPIlFUCujaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bV6EcY3P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JP0d3WZt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7134606A322;
-	Fri,  4 Dec 2026 10:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31589606A322;
+	Fri,  4 Dec 2026 10:40:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bV6EcY3P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 554F31F000C2;
-	Fri,  4 Dec 2026 10:40:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JP0d3WZt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4261F000C2;
+	Fri,  4 Dec 2026 10:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380834;
-	bh=7zQlfqNIrraVuIzfz21JPThZ8PUMJkdpcqkOFInbomQ=;
+	s=korg; t=1796380837;
+	bh=MdZJGUPEK0+JtMZwdl5raJAMqzvi+ncI5EurHGkAFgA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bV6EcY3PdDclWDggI2YIr14mVN732YYDabpAlcVpvKCHI4c9g1GoGAwTp+CUn11P6
-	 khJ11fehmg5b53pVJw6ZHIUZmA7mvG53Zg1+q8ahEiGITExCokJz/ZhpqUDIxQBaeC
-	 tyvZJRiMwe2rYEk7R9ny72iLvyHiTN2T5NOVChss=
+	b=JP0d3WZtVnEzhLH5l7EVfZ4ZoLs570aWJjttrIxmMZwTBI7sUHiRuI2Cb9vmBKvfV
+	 p7F3XzUcIm4/6JB6Tu5mgX626VYAQoYSVzEGB1n5Vjo0nAkCsrsONmG5oTVzBtBLqM
+	 LZfBNdBEABEu75GAJqArCkyVo7/wmz7mRzGh7x8o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Iago Toral Quiroga <itoral@igalia.com>,
 	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 7.3 403/742] drm/vc4: Drop BO usecnt before releasing the old FB
-Date: Fri,  4 Dec 2026 19:04:27 +0900
-Message-ID: <20261204100645.799536364@linuxfoundation.org>
+Subject: [PATCH 7.3 404/742] drm/vc4: Fix off-by-one in the shader record BO handle check
+Date: Fri,  4 Dec 2026 19:04:28 +0900
+Message-ID: <20261204100645.827105240@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,145 +70,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Maíra Canal <mcanal@igalia.com>
 
-commit 43b85636ea0d33152bf16816b7601e785723596d upstream.
+commit 1fbbd14add401c70c178f0fa13016a3a53ef0de5 upstream.
 
-The async page flip completion drops the old FB reference before
-decrementing its BO usecnt. If that was the last reference, the BO is
-already freed or recycled into the BO cache when vc4_bo_dec_usecnt()
-runs, leading to a use-after-free or a refcount underflow. For example,
-while running glmark2-es2-drm in the Raspberry Pi 3, the following
-warning appears:
+validate_gl_shader_rec() accepts a shader BO handle equal to
+exec->bo_count, reading one entry past the end of exec->bo[] and
+using it as a GEM object.
 
-[  459.078834] ------------[ cut here ]------------
-[  459.078855] refcount_t: underflow; use-after-free.
-[  459.078952] WARNING: lib/refcount.c:96 at refcount_dec_not_one+0xa0/0xa8, CPU#0: swapper/0/0
-<snip>
-[  459.079316] Call trace:
-[  459.079323]  refcount_dec_not_one+0xa0/0xa8 (P)
-[  459.079335]  vc4_bo_dec_usecnt+0x30/0x118 [vc4]
-[  459.079371]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
-[  459.079395]  dma_fence_signal_timestamp_locked+0xb0/0x12c
-[  459.079408]  dma_fence_signal+0x3c/0x6c
-[  459.079416]  vc4_irq_render_job_done+0x24/0xbc [vc4]
-[  459.079440]  vc4_irq+0x120/0x138 [vc4]
-
-This could happen when userspace removes the old FB and closes its GEM
-handle while the flip is still pending.
-
-Decrement the BO usecnt before releasing the old FB reference. Do this
-by unifying the two fence callbacks and only decrementing the BO usecnt
-in VC4_GEN_4.
+Reject handles that aren't below exec->bo_count.
 
 Cc: stable@vger.kernel.org
-Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-flip callback")
+Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
+Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-1-5b8adc2c84fe@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_crtc.c |   60 ++++++++++++++---------------------------
- 1 file changed, 21 insertions(+), 39 deletions(-)
+ drivers/gpu/drm/vc4/vc4_validate.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/vc4/vc4_crtc.c
-+++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -895,6 +895,7 @@ vc4_async_page_flip_complete(struct vc4_
- {
- 	struct drm_crtc *crtc = flip_state->crtc;
- 	struct drm_device *dev = crtc->dev;
-+	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct drm_plane *plane = crtc->primary;
+--- a/drivers/gpu/drm/vc4/vc4_validate.c
++++ b/drivers/gpu/drm/vc4/vc4_validate.c
+@@ -815,7 +815,7 @@ validate_gl_shader_rec(struct drm_device
+ 	exec->shader_rec_size -= packet_size;
  
- 	vc4_plane_async_set_fb(plane, flip_state->fb);
-@@ -909,39 +910,27 @@ vc4_async_page_flip_complete(struct vc4_
- 	drm_crtc_vblank_put(crtc);
- 	drm_framebuffer_put(flip_state->fb);
- 
--	if (flip_state->old_fb)
--		drm_framebuffer_put(flip_state->old_fb);
--
--	kfree(flip_state);
--}
-+	if (flip_state->old_fb) {
-+		/*
-+		 * Decrement the BO usecnt in order to keep the inc/dec
-+		 * calls balanced when the planes are updated through
-+		 * the async update path.
-+		 *
-+		 * FIXME: we should move to generic async-page-flip when
-+		 * it's available, so that we can get rid of this
-+		 * hand-made cleanup_fb() logic.
-+		 */
-+		if (vc4->gen == VC4_GEN_4) {
-+			struct drm_gem_dma_object *dma_bo =
-+				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
- 
--static void vc4_async_page_flip_complete_with_cleanup(struct dma_fence *fence,
--						      struct dma_fence_cb *cb)
--{
--	struct vc4_async_flip_state *flip_state =
--		container_of(cb, struct vc4_async_flip_state, cb);
--	struct vc4_bo *bo = NULL;
-+			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
-+		}
- 
--	if (flip_state->old_fb) {
--		struct drm_gem_dma_object *dma_bo =
--			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
--		bo = to_vc4_bo(&dma_bo->base);
-+		drm_framebuffer_put(flip_state->old_fb);
- 	}
- 
--	vc4_async_page_flip_complete(flip_state);
--	dma_fence_put(fence);
--
--	/*
--	 * Decrement the BO usecnt in order to keep the inc/dec
--	 * calls balanced when the planes are updated through
--	 * the async update path.
--	 *
--	 * FIXME: we should move to generic async-page-flip when
--	 * it's available, so that we can get rid of this
--	 * hand-made cleanup_fb() logic.
--	 */
--	if (bo)
--		vc4_bo_dec_usecnt(bo);
-+	kfree(flip_state);
- }
- 
- static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
-@@ -959,30 +948,23 @@ static int vc4_async_set_fence_cb(struct
- {
- 	struct drm_framebuffer *fb = flip_state->fb;
- 	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
--	dma_fence_func_t async_page_flip_complete_function;
--	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct dma_fence *fence;
- 	int ret;
- 
--	if (vc4->gen == VC4_GEN_4)
--		async_page_flip_complete_function = vc4_async_page_flip_complete_with_cleanup;
--	else
--		async_page_flip_complete_function = vc4_async_page_flip_fence_complete;
--
- 	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ, &fence);
- 	if (ret)
- 		return ret;
- 
- 	/* If there's no fence, complete the page flip immediately */
- 	if (!fence) {
--		async_page_flip_complete_function(fence, &flip_state->cb);
-+		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
- 		return 0;
- 	}
- 
- 	/* If the fence has already been completed, complete the page flip */
- 	if (dma_fence_add_callback(fence, &flip_state->cb,
--				   async_page_flip_complete_function))
--		async_page_flip_complete_function(fence, &flip_state->cb);
-+				   vc4_async_page_flip_fence_complete))
-+		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
- 
- 	return 0;
- }
+ 	for (i = 0; i < shader_reloc_count; i++) {
+-		if (src_handles[i] > exec->bo_count) {
++		if (src_handles[i] >= exec->bo_count) {
+ 			DRM_DEBUG("Shader handle %d too big\n", src_handles[i]);
+ 			return -EINVAL;
+ 		}
 
 
