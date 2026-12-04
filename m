@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388732;
-	b=pYj5ghPyy53MxmjuJ0MTIMoW4xbpMwI7UKBy0mrcm7XHuPSCR40e2y7k+F/TeqQZ5lEp
-	 u8a1ILr/hCO8ED2cPkI5HAOZ4yX4GWRX85U4W5kossK72cR5h6RoTMZBuVK8OpNDhAqas
-	 xpJpiaAeMpwxZpNiJQUTM4ApaqrZXGSQobzzwSa9c1Z6Vk8EBX4hAbtsyPoGeQriV1NuE
-	 MGMpV7AEeNAS5A3yNvOgkrXYw4JFthH8k2kMlgXgMvHAJSbTpRzvyVOvR95QzkUBw2z58
-	 1gQ249JOjApLxhVEOS/QC7h3Tn6JA3jsrrdllaON9Hkn9gge29dSDK0xIE431TCTMgA==
+	t=1796388735;
+	b=XTfrqT65RU8GkUxQnTcUA9dyMY2ULT7/KoDnBG/UYjt5biKQtsy+dpBLVK02J7qU6b0m
+	 SeoJBb5S4H0cDIx77jEXXWcc9Q+ibPxJ/YIHw5sT9NVk9f2BjHX0zhlXIqP1UqHem4Ykz
+	 cQKf5mX8fDzWdFY0qe3ehikm7a2Mf47zOkHrh91cpUuubO4N65UuDZxWNgpv4erM3mByR
+	 6Ajl+ihJW90lEitcKDhxvD2k1AoclGhE5V4TfsWOe0BjltdMK+Gz06A1oJl4Rd+ecIBQ4
+	 u8ocRV7KyAnk4YNWBm4zp8sYWlCEbkpm2p0yBavd62FZGUPzMxOhMj0nIxlpRlKuz3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nh1SNN9V1xWKzY9JoND1BdXMB0JTyLNtEVbSNdd1phU=;
-	b=TbpXzwqVsMog8wjNvJryjrNtPTtEnELeKZ8XwGPMOsdoMK+mD1NQxBHbfhddQMvT+48p
-	 jzTvLYTVwM6FM0pTAWzyI3WVnfG8AZHTsu3I8J3bGVq1PB1a8JFjOu1HG58g8zwowAiF5
-	 LVKV5PqCqzlRsz2exGB9DHvGXSMPe6yzIeP7iefexcjr+wnKSEDf1zd0hmEx7jBRRU/sp
-	 EbNQLtAIBuxjOtXhVzwdQ73HY1w8WKzWE0Gy52A/yCxxEfWeNQO5gvtWz0eCG/7DqxAsR
-	 v2hzfPN1R4jFQwDwY7hfTnRVZ6KqN51rC/yOzGiWMk3byEMe+pP58CQ+lWAFGtUGKAA==
+	bh=EJae+Q+PKxsS1CDBC52hw2Gl8THeDNaqIbQTbbtSxTE=;
+	b=CzVzq5fvDRHa5zy1KWmkood/YvwwXuDfj3Gn6x92v7EXOlFK4wYpQ0RiW538qfc5EKpr
+	 VravWi3FKd4+MPROiEErZcSGYvreUwF9cR71uuE18mUHnBKH/fx3TLTeeyifijGqFDMy5
+	 cdU5N8jBqP5b0YKgWSB1aibsDlHSShlFYRG2g1CGYRWmwxDDHbNxUaPnIWbLLbX052VXw
+	 HF8OYnP4c1L1/5VbPYu3mIA4J2olCUGfEC3xt5PmwhbY7aSWdtB7jF9LB329ZrXm1oxfA
+	 S+ecdtEo9VF19KdSANS6ipBWaoytYC0C+QLLLRiMN1fhX8izspscqAOa3KGPyhgyMLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWbK2sWE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FJoNfgxM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CFB606A32D;
-	Fri,  4 Dec 2026 12:52:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09711606A32C;
+	Fri,  4 Dec 2026 12:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWbK2sWE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F3C11F000CE;
-	Fri,  4 Dec 2026 12:52:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FJoNfgxM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08411F000CE;
+	Fri,  4 Dec 2026 12:52:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388731;
-	bh=nh1SNN9V1xWKzY9JoND1BdXMB0JTyLNtEVbSNdd1phU=;
+	s=korg; t=1796388734;
+	bh=EJae+Q+PKxsS1CDBC52hw2Gl8THeDNaqIbQTbbtSxTE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zWbK2sWE8I7I+2/rafvnHzQIk7fnaH0/9XjQXzfm63NROywlyOfQ+lzjKmYNGFUcF
-	 idaajL8/fPDDXJIzHH7aFABw8f08vD2ymfHNLUqHgb+ooEVWTSIACA3Z/een1AHAIU
-	 8J40KNtjojVbiaTvHK7n771YcF7xU5XfK9w0smU8=
+	b=FJoNfgxMyvYUjNxdGnBdu8h8hsfurKexzq7e/SYx4dCrvVYiDh23OVM+PrJF3m5ff
+	 fB/xClOgWju/YYq7Sixyq4lyAieyfe0k2NOEr7/+XGC0TiXez4/cELKzXP1aXZaQc+
+	 BqDWE2EGffXlZAXtNlOq3A2n9/JucQ5QXCBWSlvI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0732/1059] gpio: mvebu: fix sleeping-while-atomic in mvebu_gpio_level_irq_mask()
-Date: Fri,  4 Dec 2026 19:04:23 +0900
-Message-ID: <20261204100702.932632443@linuxfoundation.org>
+Subject: [PATCH 6.1 0733/1059] mtd: core: avoid double-free of OTP NVMEM device
+Date: Fri,  4 Dec 2026 19:04:24 +0900
+Message-ID: <20261204100702.958386450@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,47 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 42269cdb3d3b46ba6e80f31d0e00d0bdcff1d8d4 ]
+[ Upstream commit 26300879cd8e4612dce66bb8f6ff7cd35fcf3e59 ]
 
-mvebu_gpio_write_level_mask() is called with a raw spinlock taken but
-the underlying regmap uses a standard spinlock which can sleep on
-RT_PREEMPT kernels. Add the .use_raw_spinlock attribute to the
-appropriate regmap config.
+If factory OTP setup fails after the user OTP NVMEM device has been
+registered, mtd_otp_nvmem_add() unregisters the user device but leaves
+mtd->otp_user_nvmem set. On an error, the caller unregisters it again.
+For -EOPNOTSUPP, registration continues and normal teardown unregisters
+it again.
 
-Cc: stable@vger.kernel.org
-Fixes: 2233bf7a92e7 ("gpio: mvebu: switch to regmap for register access")
-Fixes: 4d305c227312 ("gpio: mvebu: name regmaps to fix debugfs collisions")
-Closes: https://sashiko.dev/#/bug/linux-6bee0c4f-384c-494c-868e-07c420195d13
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261109-gpio-mvebu-sleeping-while-atomic-v2-1-41f070421e70@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Clear mtd->otp_user_nvmem after unregistering it.
+
+Fixes: e0489f6e221f ("mtd: core: fix error path for nvmem provider")
+Fixes: fe0b8213c012 ("mtd: core: Don't fail mtd_otp_nvmem_add() if OTP is unsupported")
+Assisted-by: Codex:gpt-5.6-sol
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+[ sashal: Context differs because this tree lacks the -EOPNOTSUPP handling, so the err: block ends in a plain "return err;" and the added NULL assignment sits before it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/mtd/mtdcore.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 8e893aef83d56..399eece49235e 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -607,6 +607,7 @@ static const struct regmap_config mvebu_gpio_regmap_config = {
- 	.reg_bits = 32,
- 	.reg_stride = 4,
- 	.val_bits = 32,
-+	.use_raw_spinlock = true,
- };
+diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
+index 544ae46d95c25..93280c55381fa 100644
+--- a/drivers/mtd/mtdcore.c
++++ b/drivers/mtd/mtdcore.c
+@@ -1004,6 +1004,7 @@ static int mtd_otp_nvmem_add(struct mtd_info *mtd)
  
- static const struct regmap_config mvebu_gpio_percpu_regmap_config = {
-@@ -614,6 +615,7 @@ static const struct regmap_config mvebu_gpio_percpu_regmap_config = {
- 	.reg_bits = 32,
- 	.reg_stride = 4,
- 	.val_bits = 32,
-+	.use_raw_spinlock = true,
- };
+ err:
+ 	nvmem_unregister(mtd->otp_user_nvmem);
++	mtd->otp_user_nvmem = NULL;
+ 	return err;
+ }
  
- static const struct regmap_config mvebu_pwm_regmap_config = {
 -- 
 2.53.0
 
