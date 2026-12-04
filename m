@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388701;
-	b=npjU+nKy4AIzc02BiWAyRTEk74dIQLktlvFQXui94LjaSNWWzfZTFxUvsMsIKDbtHK8c
-	 BSaN4RuZCIJ73LRygcou980uF5ggcYuRcEpFOPF0q1vegAEpOQm1pQ5f50c+FRsvojM6H
-	 /f+EgHMCf2LpMi+pxfCGf+Nkshbsw0RU1xV+123ck/LaY0yQqXaeOWhA94WCbNERanWhq
-	 AKF5uoN7Km12cm8r6V6o+9/4IiVJQGj4fHCLN7ehNiCrC9CcgAayBhqMjK3k+Yo06fwwb
-	 ZP5CsRSZ+mry5vB+upsc94TjUFtxjPitmluExT9wkC8Htt24i1yZEZgJzXGK9r50iQg==
+	t=1796388703;
+	b=yUyT3CcCRwNtvSz5O9LcWISsOtATgVcZQF/Ea36MbHy2Fvsg+FXWY2WkZW/yl7ahKdwU
+	 w0ZRPToog1QnyVkB+L6cu3DBobzEpg4qL8A1qAP5z28Kyt95oKhDMK4IYzI3Jg5ZL+vsM
+	 DixrAR8uggC1ehgc/sWNpSqCQlo+32kUbFCpAS1bf/PQPFc1KqvtHNHG7WDELOpx+IPzv
+	 8Rl3hSWVY5B/YJLz0JUw4eewYTFK+qmunyROhjRMj6sw2ydl+Q6I98DcvDUS6Wo/JKDtu
+	 YrUXxA7UgoGswgrkegrNE3H5l2TmdrjHH/HOxzquqkx7GiBm34S7+tkESood4PNRTgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388703;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mrgFo8uVW0Jy+MWZ/K86homD0G75OOz83k0c65doANc=;
-	b=xieFz40nYAMUrX55XSjFaGEXEmdBHb8oKKDG1GbiRznz3MsjLt2QIRSIQc0ziQs/EJvh
-	 rdV6yNytuSECZGlNvx5z+OJWmKgwYpHAKkjEWEvf1zNypZritrogtcbOKzWCzGPWSOWJv
-	 zTc0ZqKFZ9ux/1SmLM6WrpPIFcaVdqZspeynMjwbBkUoDIVgvsoXRU+bQwxBCxR3fYqwc
-	 qQmHmPzdGpnD9Vu+e3aSQFguhrQEjKUcS0ZacBi3bjBt0P9wO7xlu+jiNrfsuzbJZd6n9
-	 WKdFEL1oqBZi5yLJ/+CUOrjZ4+7zZ8+f0J/2nZM/nU6iUTcC20dMIcWDM2UCQwYYsZQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=H9U9bvf3t1Q9FU5Q3U7Z9KJMKxMTsv6ANLdWI1TchaY=;
+	b=OKzJhHew8aRtSNGKauHdLY73Lkzktk8DO1D3SFJSPl08/JNsYmYrR8vygYhUPC7Z5Fsy
+	 aJ5E6H5vLihHUQuLylnOiXtCNS640MWKOi3xzkLv/NQMhxe80poPUvFe1lq0YTATyfym9
+	 BVV1nFoTCIURoZhPE7PZkUc0yeJcHkOIFLVpSLM/+r95zJAhZdmKTGEUfkyo+LzNHoXNe
+	 cKDyB5z5TEwZy6GdBlapXPLPwL8af+8Shp2JfSTPLUbAQErzri42V6I6mEKI/zudRVP9y
+	 IlSaNRiHwwRkKrs/KFFqsqpNkMzI3vphR0jQo5aN/u/7/YYJnKsM/ASfp8i9yWtX+WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aPq0jp++;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Auwvh8MF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51747606A683;
-	Fri,  4 Dec 2026 12:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7156606A334;
+	Fri,  4 Dec 2026 12:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aPq0jp++
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBFDE1F00A06;
-	Fri,  4 Dec 2026 12:51:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Auwvh8MF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13AB41F00A0C;
+	Fri,  4 Dec 2026 12:51:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388701;
-	bh=mrgFo8uVW0Jy+MWZ/K86homD0G75OOz83k0c65doANc=;
+	s=korg; t=1796388703;
+	bh=H9U9bvf3t1Q9FU5Q3U7Z9KJMKxMTsv6ANLdWI1TchaY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aPq0jp++OUNS/zjtK6jB31HKJdYNCCQ+ld6VHLEtKvoLBANgswXdm3TcJgVVPU7ZQ
-	 26lEZ+aykwxnQKyFdkMisjcl2Mktg0RkYukD1zI/dAItIdM2wOmfUdxqq4732Mk6bz
-	 Ypn7TdZkVloWCe9nq+lHb8eRD2rPWGGnK4nHBU80=
+	b=Auwvh8MFxtey5xIMHC8Xn4uzIGtemRfpQRcCFHoxYNgqrOb+JCYM3NDjBxc7xbAP0
+	 YtbF7c7KuR+3A94PlN5EEvEA+9xTXJLN14Sqlmz3YlyYIhNN4IWSrA99+fbBh11g+Y
+	 lNZVSOiqhjkPfUaUHSBTXhuG+NWaVybI+qQqnyz0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
-	Stefan Haberland <sth@linux.ibm.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0721/1059] s390/dasd: Re-initialize RCD buffer with "V1.0" before every start
-Date: Fri,  4 Dec 2026 19:04:12 +0900
-Message-ID: <20261204100702.650007646@linuxfoundation.org>
+Subject: [PATCH 6.1 0722/1059] sched/uclamp: Reject clamp values above SCHED_CAPACITY_SCALE
+Date: Fri,  4 Dec 2026 19:04:13 +0900
+Message-ID: <20261204100702.675924721@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -63,203 +65,170 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stefan Haberland <sth@linux.ibm.com>
+From: Andrea Parri <parri.andrea@gmail.com>
 
-[ Upstream commit 25cdc1f63227a1ea69a1ec823a8a860e33299169 ]
+[ Upstream commit 8127ec8458df29bd702db602473042ccb9e619b9 ]
 
-Under z/VM the Read Configuration Data (RCD) buffer has to start with
-EBCDIC "V1.0" to request the virtual device SNEQ that carries the
-minidisk UIT. The request and the response share the same buffer:
-CP evaluates the magic on the way out and the RCD data is written into
-the same buffer on the way back.
+sched_setattr() accepts sched_util_min and sched_util_max values that do
+not fit in uclamp_se::value. A single thread can do:
 
-The magic is only written when the request is built and again in
-read_conf_cb() when the original request fails.
+  sched_setattr(max = 800)		returns 0
+  sched_setattr(min = 0xfffffffe)	returns 0
+  sched_getattr()			min=2046 max=800
 
-Several restart paths do not run that callback:
- - ERP use the same buffer and if the same error occurs again,
-   the ERP restarts the existing ERP request;
-   if a different error occurs, it adds another ERP request.
-   Neither re-initializes the magic.
- - Terminated (timed out) ERP requests, killed requests and requests
-   requeued after the last path was gone are restarted without it.
- - dasd_sleep_on_immediately() overwrites cqr->callback, so read_conf_cb()
-   never ran for dasd_eckd_read_conf_immediately(), and its fastpath
-   retries in dasd_int_handler() do not call a callback either.
+which leaves the minimum above both SCHED_CAPACITY_SCALE and the task's own
+maximum.
 
-If such a restart succeeds, z/VM omits the virtual device SNEQ, the UID
-of that path is built without the UIT and the paths are reported as
-"Not all channel paths lead to the same device" although they lead to
-the same minidisk.
+The range check in uclamp_validate() relies on the + 1 wrapping -1, the
+reset value, to 0:
 
-Every start of a request, whatever path led to it, goes through
-dasd_start_IO(). Add an optional prepare_io function to the request
-that dasd_start_IO() calls before every start of the request and of
-its ERP requests, and use it to write the magic for RCD requests.
+	if (util_min + 1 > SCHED_CAPACITY_SCALE + 1)
 
-The ERP handling stays unchanged. read_conf_cb() is no longer needed
-and is removed, which also gets rid of its memset() that only cleared
-a single byte.
+That only works for an unsigned type. util_min and util_max are int and
+SCHED_CAPACITY_SCALE is a long, so every negative value passes the check,
+and so does INT_MAX, whose + 1 wraps.
 
-Fixes: 5915a873fcb1 ("[S390] dasd: re-initialize read_conf buffer for retries")
+uclamp_se_set() then truncates what got through to the 11 bits of
+uclamp_se::value, but computes the bucket from the full value. A minimum
+of 0xfffff800 is stored as 0 in the top bucket, where uclamp_rq_max_value()
+takes it for the highest active clamp once a higher value leaves the rq.
+The rq clamp falls below what the remaining tasks requested, and emptying
+their bucket trips the WARN_ON_ONCE() in uclamp_rq_dec_id(), without any
+privilege:
+
+  WARNING: kernel/sched/core.c:1862 at dequeue_task+0x2a3/0x2b0, CPU#0: repro/126
+  Call Trace:
+   __schedule+0x933/0x1320
+   schedule+0x36/0x100
+   do_nanosleep+0x61/0x190
+   hrtimer_nanosleep+0xb5/0x1d0
+
+Make util_min and util_max unsigned int, so that -1 is the only value that
+wraps. The pair check below is unaffected, since it skips -1 explicitly and
+anything else is at most SCHED_CAPACITY_SCALE by then.
+
+Requests that were only accepted because of this now fail with -EINVAL.
+
+The following program triggers the warning when run by any user outside
+a child cpu cgroup. With this applied, its 0xfffff800 request fails with
+-EINVAL and the warning no longer appears:
+
+  #define _GNU_SOURCE
+  #include <pthread.h>
+  #include <sched.h>
+  #include <stdint.h>
+  #include <sys/syscall.h>
+  #include <time.h>
+  #include <unistd.h>
+
+  struct attr {
+      uint32_t size, policy;
+      uint64_t flags;
+      int32_t nice;
+      uint32_t prio;
+      uint64_t runtime, deadline, period;
+      uint32_t util_min, util_max;
+  };
+
+  static volatile int stop;
+
+  static void set_min(uint32_t v)
+  {
+      /* KEEP_POLICY | KEEP_PARAMS | UTIL_CLAMP_MIN */
+      struct attr a = { .size = sizeof(a), .flags = 0x38, .util_min = v };
+
+      syscall(SYS_sched_setattr, 0, &a, 0);
+  }
+
+  static void burn(long us)
+  {
+      struct timespec s, n;
+
+      clock_gettime(CLOCK_MONOTONIC, &s);
+      do
+          clock_gettime(CLOCK_MONOTONIC, &n);
+      while ((n.tv_sec - s.tv_sec) * 1000000 +
+             (n.tv_nsec - s.tv_nsec) / 1000 < us);
+  }
+
+  static void *bogus(void *arg)
+  {
+      set_min(0xfffff800);
+      while (!stop)
+          burn(1000);
+      return arg;
+  }
+
+  static void *worker(void *arg)
+  {
+      long v = (long)arg;
+
+      set_min(v);
+      while (!stop) {
+          burn(v == 800 ? 300 : 1500);
+          usleep(100);
+      }
+      return arg;
+  }
+
+  int main(void)
+  {
+      pthread_t t[3];
+      cpu_set_t c;
+      int i;
+
+      CPU_ZERO(&c);
+      CPU_SET(0, &c);
+      sched_setaffinity(0, sizeof(c), &c);
+      pthread_create(&t[0], NULL, bogus, NULL);
+      usleep(50000);
+      pthread_create(&t[1], NULL, worker, (void *)500L);
+      pthread_create(&t[2], NULL, worker, (void *)800L);
+      sleep(15);
+      stop = 1;
+      for (i = 0; i < 3; i++)
+          pthread_join(t[i], NULL);
+      return 0;
+  }
+
+An LLM helped find the warning and write this patch and its tests.
+
+Fixes: 480a6ca2dc6e ("sched/uclamp: Allow to reset a task uclamp constraint value")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
 Cc: stable@vger.kernel.org
-Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
-Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
-Link: https://patch.msgid.link/20261112102608.1057852-3-sth@linux.ibm.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: adapted the address conversion to the old (__u8 *)((addr_t) ccw->cda) cast instead of dma32_to_virt(), and kept the old misspelled dasd_sleep_on_immediatly() name in context. ]
+Link: https://sashiko.dev/#/patchset/20261016062629.2102883-1-sh_def%40163.com
+Link: https://patch.msgid.link/20261102134831.243255-1-parri.andrea@gmail.com
+[ sashal: Applied the same uclamp_validate() change to its location in kernel/sched/core.c instead of kernel/sched/syscalls.c, with context adjusted accordingly. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/block/dasd.c      |  1 +
- drivers/s390/block/dasd_eckd.c | 52 ++++++++++++----------------------
- drivers/s390/block/dasd_int.h  | 15 ++++++++++
- 3 files changed, 34 insertions(+), 34 deletions(-)
+ kernel/sched/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/s390/block/dasd.c b/drivers/s390/block/dasd.c
-index 24a3169514a75..c11b0555c75d6 100644
---- a/drivers/s390/block/dasd.c
-+++ b/drivers/s390/block/dasd.c
-@@ -1390,6 +1390,7 @@ int dasd_start_IO(struct dasd_ccw_req *cqr)
- 		cqr->status = DASD_CQR_ERROR;
- 		return -EIO;
- 	}
-+	dasd_start_IO_prepare(cqr);
- 	cqr->startclk = get_tod_clock();
- 	cqr->starttime = jiffies;
- 	cqr->retries--;
-diff --git a/drivers/s390/block/dasd_eckd.c b/drivers/s390/block/dasd_eckd.c
-index 2179ff50fb1a2..25d6d92d5f93d 100644
---- a/drivers/s390/block/dasd_eckd.c
-+++ b/drivers/s390/block/dasd_eckd.c
-@@ -815,20 +815,29 @@ static int dasd_eckd_compare_path_uid(struct dasd_device *device,
- 	return memcmp(&device_uid, &path_uid, sizeof(struct dasd_uid));
- }
- 
-+/*
-+ * The RCD buffer has to start with EBCDIC "V1.0" to show support for
-+ * virtual device SNEQ. The RCD data is written into the same buffer, so
-+ * a failed attempt may already have overwritten the magic. Re-initialize
-+ * it before every start, including restarts by ERP requests.
-+ */
-+static void dasd_eckd_rcd_prepare_io(struct dasd_ccw_req *cqr)
-+{
-+	struct ccw1 *ccw = cqr->cpaddr;
-+	__u8 *rcd_buffer = (__u8 *)((addr_t) ccw->cda);
-+
-+	rcd_buffer[0] = 0xE5;
-+	rcd_buffer[1] = 0xF1;
-+	rcd_buffer[2] = 0x4B;
-+	rcd_buffer[3] = 0xF0;
-+}
-+
- static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
- 				   struct dasd_ccw_req *cqr,
- 				   __u8 *rcd_buffer,
- 				   __u8 lpm)
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 62ffcaa96685e..09dc321789b33 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -1856,8 +1856,8 @@ static int sysctl_sched_uclamp_handler(struct ctl_table *table, int write,
+ static int uclamp_validate(struct task_struct *p,
+ 			   const struct sched_attr *attr)
  {
- 	struct ccw1 *ccw;
--	/*
--	 * buffer has to start with EBCDIC "V1.0" to show
--	 * support for virtual device SNEQ
--	 */
--	rcd_buffer[0] = 0xE5;
--	rcd_buffer[1] = 0xF1;
--	rcd_buffer[2] = 0x4B;
--	rcd_buffer[3] = 0xF0;
+-	int util_min = p->uclamp_req[UCLAMP_MIN].value;
+-	int util_max = p->uclamp_req[UCLAMP_MAX].value;
++	unsigned int util_min = p->uclamp_req[UCLAMP_MIN].value;
++	unsigned int util_max = p->uclamp_req[UCLAMP_MAX].value;
  
- 	ccw = cqr->cpaddr;
- 	ccw->cmd_code = DASD_ECKD_CCW_RCD;
-@@ -845,33 +854,10 @@ static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
- 	cqr->retries = 256;
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
-+	cqr->prepare_io = dasd_eckd_rcd_prepare_io;
- 	set_bit(DASD_CQR_VERIFY_PATH, &cqr->flags);
- }
- 
--/*
-- * Wakeup helper for read_conf
-- * if the cqr is not done and needs some error recovery
-- * the buffer has to be re-initialized with the EBCDIC "V1.0"
-- * to show support for virtual device SNEQ
-- */
--static void read_conf_cb(struct dasd_ccw_req *cqr, void *data)
--{
--	struct ccw1 *ccw;
--	__u8 *rcd_buffer;
--
--	if (cqr->status !=  DASD_CQR_DONE) {
--		ccw = cqr->cpaddr;
--		rcd_buffer = (__u8 *)((addr_t) ccw->cda);
--		memset(rcd_buffer, 0, sizeof(*rcd_buffer));
--
--		rcd_buffer[0] = 0xE5;
--		rcd_buffer[1] = 0xF1;
--		rcd_buffer[2] = 0x4B;
--		rcd_buffer[3] = 0xF0;
--	}
--	dasd_wakeup_cb(cqr, data);
--}
--
- static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
- 					   struct dasd_ccw_req *cqr,
- 					   __u8 *rcd_buffer,
-@@ -891,7 +877,6 @@ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
- 	clear_bit(DASD_CQR_FLAGS_USE_ERP, &cqr->flags);
- 	set_bit(DASD_CQR_ALLOW_SLOCK, &cqr->flags);
- 	cqr->retries = 5;
--	cqr->callback = read_conf_cb;
- 	rc = dasd_sleep_on_immediatly(cqr);
- 	return rc;
- }
-@@ -929,7 +914,6 @@ static int dasd_eckd_read_conf_lpm(struct dasd_device *device,
- 		goto out_error;
- 	}
- 	dasd_eckd_fill_rcd_cqr(device, cqr, rcd_buf, lpm);
--	cqr->callback = read_conf_cb;
- 	ret = dasd_sleep_on(cqr);
- 	/*
- 	 * on success we update the user input parms
-diff --git a/drivers/s390/block/dasd_int.h b/drivers/s390/block/dasd_int.h
-index 7823e6c06e29c..8cb97d3ccb24e 100644
---- a/drivers/s390/block/dasd_int.h
-+++ b/drivers/s390/block/dasd_int.h
-@@ -176,6 +176,8 @@ struct dasd_ccw_req {
- 	void *data;			/* pointer to data area */
- 	struct irb irb;			/* device status in case of an error */
- 	struct dasd_ccw_req *refers;	/* ERP-chain queueing. */
-+	/* optional prepare function called before every start_io, must not sleep */
-+	void (*prepare_io)(struct dasd_ccw_req *cqr);
- 	void *function; 		/* originating ERP action */
- 	void *mem_chunk;
- 
-@@ -846,6 +848,19 @@ static inline void *dasd_get_callback_data(struct dasd_ccw_req *cqr)
- 	return cqr->callback_data;
- }
- 
-+/*
-+ * Walk down the ERP chain to the original CQR and call its
-+ * prepare_io function if set.
-+ */
-+static inline void dasd_start_IO_prepare(struct dasd_ccw_req *cqr)
-+{
-+	/* ERP requests use the prepare function of the original request */
-+	while (cqr->refers)
-+		cqr = cqr->refers;
-+	if (cqr->prepare_io)
-+		cqr->prepare_io(cqr);
-+}
-+
- /* externals in dasd.c */
- #define DASD_PROFILE_OFF	 0
- #define DASD_PROFILE_ON 	 1
+ 	if (attr->sched_flags & SCHED_FLAG_UTIL_CLAMP_MIN) {
+ 		util_min = attr->sched_util_min;
 -- 
 2.53.0
 
