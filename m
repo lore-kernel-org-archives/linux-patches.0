@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389313;
-	b=y04+51pheba70tZQoTdV6OuQLbbJLGVNFiNuK+JTYBOokkaPGxrr9AGg8P8xBzOcydC2
-	 9dIo0euswAsDpOEOMY0srelFPmce4XmkT2iB5da8InzJQwi95KLKj9PYNJMyob3i14nwx
-	 jp8DkBDR0Hgvn5qbwB+3lYnrnmkuJ32KbTyxES2q60u8KVt/g10C9k/FmYDG71Cv/XKdC
-	 5lWe1Tg/57296dQLV4RwB7PsrqWAEFOvBS5TuNXIE5/MbD4aFsc1OM8WKg2VM7LSDy6vw
-	 qpDwX5OzOUud4HnUI8GfuXzj7z6QS4OBaTo62krlACC9scBYCzg/uSbV2uF0FECgkZg==
+	t=1796389315;
+	b=lPqb+cnSoH44zYa7elakkhgDcjWrPSyQDcV7ozqw+g6sqKnmG3VuPg80WR7cFEH+GCvq
+	 P0D4l4O8nI1KURMhRiDzedPdLtnCP3VXN65IuE40asrFtF8QbD2LeVohTLPbbWrmFNxJx
+	 1+MwVTeT/WyUWgz/Es0S+WZ6ITakcTK1ZvxviBkgc/cj/hUji+U4FiIGfS07wUdj1tnJ4
+	 h1QAqXT9l3YmHWST0A9EMKmSBhFgNUn7jRWUAr+8SezW4PGO4QXQw31FPzIt1v6oEvl82
+	 vN47yq+hxEHqXa2jJVfuDHd0nnjIm3iE2fE7dl24MRCezN5W8rU6PX28RJW4338nGUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389315;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+N0TbuiItzryqPTwRQzD+OWERlv9jLgaQp7JJJZNDUo=;
-	b=g4J78+aod4qdvd7X7I7+thO2xB5BJXkWJNbLATBgCIqG8353jewiMUWw02JbK7fsEZH/
-	 Hm+acBsYshby0EwrKsQy4m1vJsbOXrEVfaBHqmRZm04EIS46x/lSF0hjLEB6W5Prrcfbz
-	 dvir2zGKPrCd71A/dDL4WOpDlUcOec+3OiNbqerAf6TnleWx50+M1UcVRVj9lA1t+Zlpc
-	 0EV1LrivF6QD9e6lwl3PWuKoeDYugPu2PfFdYWyrc6r588iTCW6LIdizJsiwppVv3pqsD
-	 gqvEVHCygHMQvyOoZLw8nuQqu6lfqRcN1LtxFX0LjQNac0fyjcxiMFDQ1FElsdG2Tjw==
+	bh=WFGYb88lgTcmF3NlhwOusWdQRYioXa6UJPF72evYKSY=;
+	b=zgCJbrWDf2JnxnW3Jk8SqkOlHJkLwl6KTCxN2TloWdz5YVi+9+ZZg7e3SAeZfOmiESYX
+	 GUgSdj8DcLW2D8thGSjPPDodLQD7WZBCq+I1Trg9e/tvKRHWjTGdfXv3ufYSTJd7aKq9o
+	 jnTvLkV6/wg1T6NLd58D1lwr2jG4PMfrHMxh5dz/X8/3M+6Zr42PkG4U/oXZvFIkRI9gi
+	 GLZ27AqVCZ2/fRYLXhlSSZIF3Q5aKeom1pInHwS/bHHawGiJgD8DU1hncrIE7vKxag0g/
+	 XO+QpmqjgAm9LsNcmuhMLB5DZkQlKW10+aj3+vi/qef6oeS2awAcl8qemMYzbPKTVnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2MS5Grrb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWM1ZaTP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3A5606A32C;
-	Fri,  4 Dec 2026 13:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56986606A322;
+	Fri,  4 Dec 2026 13:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2MS5Grrb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66A751F00897;
-	Fri,  4 Dec 2026 13:01:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWM1ZaTP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96CDC1F00931;
+	Fri,  4 Dec 2026 13:01:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389312;
-	bh=+N0TbuiItzryqPTwRQzD+OWERlv9jLgaQp7JJJZNDUo=;
+	s=korg; t=1796389315;
+	bh=WFGYb88lgTcmF3NlhwOusWdQRYioXa6UJPF72evYKSY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2MS5Grrbooad/3P7RbrxjGuK8RyQWmDzzc7rgtcHzlnWNKZBFYGUYJXQ3z3DeHr8z
-	 U42cxNUTCRcA9Sru0m4PJLNvUx9gYPiFUJidoLFYJy3E0WBdRFkLJwCeCwpNEjR0Tk
-	 6qNu2AsR+FSOYt9+E0Fz6ockEH+7M8X8aH5X2hs8=
+	b=fWM1ZaTP2dXsvK/WCd+q50UwtpsdTrBHifSLyMcxZmh8HyQzmZG1MnfV3rnbbBlFM
+	 6g1OjJAhsMq2Lqn6NuxZtBazlWsf/9mXE5Gs+gZcuqBIJw0Lx+YM8DUBsj14sbklhc
+	 kaNHhO0AeZY5jjtbfaiV+VLUdMQBa4yJRC/QtM4g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Sashiko <sashiko-bot@kernel.org>,
-	Anton Lundin <glance@ac2.se>,
+	Wayne Ho <wayneho219@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.1 0946/1059] hwmon: (nct6775) Fix tolerance bitmask when reading REG_FAN_MODE
-Date: Fri,  4 Dec 2026 19:07:57 +0900
-Message-ID: <20261204100708.527469591@linuxfoundation.org>
+Subject: [PATCH 6.1 0947/1059] hwmon: (sht3x) Fix overflow when writing alert limits
+Date: Fri,  4 Dec 2026 19:07:58 +0900
+Message-ID: <20261204100708.553213678@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,48 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: Wayne Ho <wayneho219@gmail.com>
 
-commit 39cd14ca605d1aa55a0ad26767014a88b5c39f20 upstream.
+commit e6872defbb2eb1dc61b3ea168ca13e1362efbd86 upstream.
 
-On NCT6775, bits 0..3 of REG_FAN_MODE hold the temperature or fan speed
-tolerance (tolerance_mask is 0x0f), whereas on NCT5525, NCT6106,
-NCT6116, NCT6126, and NCT6776+, only bits 0..2 hold the temperature
-tolerance or low 3 bits of speed tolerance (tolerance_mask is 0x07).
-However, nct6775_update_pwm() masks fanmodecfg with a hardcoded 0x0f.
+limit_write() encodes the limits with 32-bit arithmetic, which overflows
+for the largest accepted values:
 
-When bit 3 of REG_FAN_MODE is set on chips where tolerance_mask is 0x07,
-nct6775_update_pwm() includes bit 3 in temp_tolerance[0] and
-target_speed_tolerance, corrupting reported tolerance values and causing
-pwm_update_registers() to OR bit 3 back into REG_FAN_MODE.
+  (130000 + 45000) * 24543 = 4295025000 > U32_MAX
+  100000 * 42950           = 4295000000 > U32_MAX
 
-Mask fanmodecfg with data->tolerance_mask instead of 0x0f in
-nct6775_update_pwm().
+Writing 130000 to temp1_max therefore programs -45 degrees C, and
+writing 100000 to humidity1_max programs 0 %RH, so a limit set to its
+maximum makes the alert fire instead of never firing. Reading the
+attributes back returns the cached values, so this is not visible from
+sysfs.
 
-Fixes: cdcaeceb74ff ("hwmon: (nct6775) Add support for automatic fan control")
+Use 64-bit arithmetic and clamp each result to its field width. Even
+with 64-bit arithmetic, 130000 encodes to 0x200, which overflows the
+9-bit temperature field, and 100000 encodes to 0x10000, which is still 0
+after masking.
+
+Prepared with the help of an AI coding assistant (Claude); I reproduced
+the bug and tested the fix on hardware.
+
+Fixes: 7c84f7f80d6f ("hwmon: add support for Sensirion SHT3x sensors")
 Cc: stable@vger.kernel.org
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: Anton Lundin <glance@ac2.se>
+Closes: https://lore.kernel.org/linux-hwmon/20260725222229.EA69B1F000E9@smtp.kernel.org/
+Signed-off-by: Wayne Ho <wayneho219@gmail.com>
+Link: https://patch.msgid.link/20261113054857.97048-1-wayneho219@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/nct6775-core.c |    4 ++--
+ drivers/hwmon/sht3x.c |    4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/nct6775-core.c
-+++ b/drivers/hwmon/nct6775-core.c
-@@ -1417,10 +1417,10 @@ static int nct6775_update_pwm(struct dev
+--- a/drivers/hwmon/sht3x.c
++++ b/drivers/hwmon/sht3x.c
+@@ -362,8 +362,8 @@ static size_t limit_store(struct device
+ 	 * adapted for fixed point arithmetic and packed the same as
+ 	 * in limit_show()
+ 	 */
+-	raw = ((u32)(temperature + 45000) * 24543) >> (16 + 7);
+-	raw |= ((humidity * 42950) >> 16) & 0xfe00;
++	raw = min(((u64)(temperature + 45000) * 24543) >> (16 + 7), 0x1ff);
++	raw |= min(((u64)humidity * 42950) >> 16, 0xffff) & 0xfe00;
  
- 		if (!data->temp_tolerance[0][i] ||
- 		    data->pwm_enable[i] != speed_cruise)
--			data->temp_tolerance[0][i] = fanmodecfg & 0x0f;
-+			data->temp_tolerance[0][i] = fanmodecfg & data->tolerance_mask;
- 		if (!data->target_speed_tolerance[i] ||
- 		    data->pwm_enable[i] == speed_cruise) {
--			u8 t = fanmodecfg & 0x0f;
-+			u8 t = fanmodecfg & data->tolerance_mask;
- 
- 			if (data->REG_TOLERANCE_H) {
- 				err = nct6775_read_value(data, data->REG_TOLERANCE_H[i], &reg);
+ 	put_unaligned_be16(raw, position);
+ 	position += SHT3X_WORD_LEN;
 
 
