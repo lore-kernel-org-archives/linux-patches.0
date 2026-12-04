@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384456;
-	b=semMykfRUaakeCkOpqMiBeb2Lhiws3AMwyJJj0L0gBGMpaI3OLZZTQM8XIgKSkGSGtnv
-	 ItxU89mCU8UIIbMqIAMcPKpfF51JouaQ0iE5xPBgvGcU/15lpBadokstcvMMFD7qjBVhN
-	 Ctfv40DKw0cxoeiIJwjbr/VZDxicioJA0nZy2WmYTGj/sLiPF+bmd5NbkHL5a+jt5zI9Q
-	 eRIDA8INejRI8lfSAyDE3W05O+pH6zW6K2UE8jFNQh2SLnXK3URN8bbjJQFexF5qp9gA4
-	 hRTevmBkzV85u/Cdi9Liv1Vb7Hl8a3JUyGiE4F5ribOlDoRY/8+/Kc9Ljcf+mzqczVQ==
+	t=1796384459;
+	b=Rt5kudNMSpygX6PLaFM0FPXdy7aLs9NfIR8nlduLBLAH6sTBgnOA396E2i+SgKZ2g2Zb
+	 mX7ittetLqXE/lwDMZrsaNRWQkBI1JMvtI/GgfRHHULJ3OB2qpbnFcDmLLX/rkmNzepLH
+	 4EfoDtvSqgQ/mYxx4L/wPk/cSakocIEasaMVmX+twCqkMF0HHmc5avxxRE14PepJ8c51A
+	 nokP6I+3AK4qRHJeNcX1YyTqfSdMTrGfei5gG/BsvER5mE9BTwGjeowoC3zNnCGrDu7LI
+	 c27byjmQC5JarFiuDBMiI/z7ZFBAU8zql3PlAoHmDHt+5yRtq5+GOduOmpMwMlqGWVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B3bOwAEqo3OG9aVl0zYDhI1NFT7NRou9A7BuyBQ/t7w=;
-	b=tc7eCpeoEkuMCRr+jqaf7uyHyXWF128hcdyCCUiGK62MiJiCbj9wN0F4LKp2LBx1yzZM
-	 BKIVBsMusabG1mdBpM6F0Dt6yd4oDgzmXJKVp9iLwClcdibXZC1i35bhFcQocvd7M5aPi
-	 bpaHoQf/auQNJv6bOvA40w4hJtTQm6CLnS9Rq/thMan4rZk4T+WGxMBEIy9olcjQvgq/s
-	 emJ+ouvjPJWTiK/VYcRR2ay1FdpuJiwTBrgl2Z6ReI94zgwYvcQeb3uTV9cAPFuubMuSH
-	 BDYcwnAQpFVsuVPmi+f51LpSdfF53CVM34YlMPJ8TovzInBUVbIhCYxEYQf6PlFIPGg==
+	bh=bij4OhZf6lAC6PwPYpm96n2seSwCoUO/lgkB8i++l4Q=;
+	b=LWYkeU2EYWniil+35/6MA2iM9PpZYlFk5wxHp8/UFjJ8jKY9yLipEvPjUAo3YfcltGcW
+	 PBdh8+e7BT/10jjS7jL/rzodoDYXBHgRa/wnXnH/MoahkKYgM6eVn94aCh2oAGvdOtFpv
+	 2R2PGbuGbZwdgB+SWdY70lSkjCOJneTYsNKUJpoBxqK2BBexR99g5iETpaPz39ENEqOvI
+	 tM2mhyP+Y+wH4tR1TVjUTyoE9+yXB8na9vmRGekyq5pRe7qPIILr10XtJf9EqfK+WRpzo
+	 NglG/5J+2On4QvVHP/z4KDtdvWa4GbANsdTx/1h2GM3P9XtaMbC+A8cHZTAtXUkKhSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hFECM9ac;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cMrYoBou;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D992F606A322;
-	Fri,  4 Dec 2026 11:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 275CD606A32C;
+	Fri,  4 Dec 2026 11:40:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hFECM9ac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5171C1F000C2;
-	Fri,  4 Dec 2026 11:40:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cMrYoBou
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9423A1F000CE;
+	Fri,  4 Dec 2026 11:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384456;
-	bh=B3bOwAEqo3OG9aVl0zYDhI1NFT7NRou9A7BuyBQ/t7w=;
+	s=korg; t=1796384459;
+	bh=bij4OhZf6lAC6PwPYpm96n2seSwCoUO/lgkB8i++l4Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hFECM9acw9BONnoglGLy/Di33PvfC9QHjkW9kfW0ULiKlSFTuO1S8LyvEkuFDgkkl
-	 GLv7BngE4Jczp4pwdAUqTCkYWlxKu2Bxkzdhs4spgXSbOeTKemPfKzsvGn0bm/Dreu
-	 Z45lgYdwE7g3ZdX1giWF2I8SL5/Gx9+uRX7/HU+I=
+	b=cMrYoBou933eBdr8zy/WHj+9oIBVZ5bs+ox5fMfvB0ALBuixEl2RUAWrT313JJYtX
+	 xbUJYLuNLLhnVii9YQQW9iE1XF0e1k/hFXUlNmaqRbML8vBlliEek+zZgsDSVfyESW
+	 1tSmHFO0ze6iqcerkufpEgr9TxXor4Aww++1Qe+Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
+	Zijun Hu <zijun.hu@oss.qualcomm.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0159/1167] ASoC: wm_adsp: Prevent negative string length in wm_adsp_control_add()
-Date: Fri,  4 Dec 2026 18:53:06 +0900
-Message-ID: <20261204100706.224206962@linuxfoundation.org>
+Subject: [PATCH 6.6 0160/1167] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
+Date: Fri,  4 Dec 2026 18:53:07 +0900
+Message-ID: <20261204100706.249522702@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,54 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
+From: Zijun Hu <zijun.hu@oss.qualcomm.com>
 
-[ Upstream commit 4d07af76ca41cc1a03240cd3b5f44dc428856214 ]
+[ Upstream commit 3efdadae3a252b14ca1f62b16e31a9aa7c5d30cf ]
 
-Check that avail does not become < 1 in wm_adsp_control_add(). This
-prevents overflows during subsequent operations.
+Correct (Input|Output)_Transport_Unit_Size based on Core spec v6.3,
+Vol 4, Part E, 7.1.45:
 
-The main aim is to trap a negative value in avail, but a zero length
-would mean that the control ends up without a name, so 1 is the smallest
-valid value.
+  "The Host shall set the Input_Transport_Unit_Size and
+   Output_Transport_Unit_Size to be equal. For HCI Host transport
+   the Host shall set them to 0."
 
-Fixes: b7ede5af62ab6 ("ASoC: wm_adsp: Take prefix into account in control name length")
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261104133322.1085061-1-rf@opensource.cirrus.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: b2af264ad3af ("Bluetooth: Add support for HCI_Enhanced_Setup_Synchronous_Connection command")
+Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/wm_adsp.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/bluetooth/hci_conn.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/sound/soc/codecs/wm_adsp.c b/sound/soc/codecs/wm_adsp.c
-index 2da19de4800e2..7768f57c7191d 100644
---- a/sound/soc/codecs/wm_adsp.c
-+++ b/sound/soc/codecs/wm_adsp.c
-@@ -42,6 +42,9 @@
- #define adsp_dbg(_dsp, fmt, ...) \
- 	dev_dbg(_dsp->cs_dsp.dev, "%s: " fmt, _dsp->cs_dsp.name, ##__VA_ARGS__)
- 
-+#define adsp_warn_once(_dsp, fmt, ...) \
-+	dev_warn_once(_dsp->cs_dsp.dev, "%s: " fmt, _dsp->cs_dsp.name, ##__VA_ARGS__)
-+
- #define compr_err(_obj, fmt, ...) \
- 	adsp_err(_obj->dsp, "%s: " fmt, _obj->name ? _obj->name : "legacy", \
- 		 ##__VA_ARGS__)
-@@ -638,6 +641,13 @@ static int wm_adsp_control_add(struct cs_dsp_coeff_ctl *cs_ctl)
- 		if (dsp->component->name_prefix)
- 			avail -= strlen(dsp->component->name_prefix) + 1;
- 
-+		if (avail < 1) {
-+			adsp_warn_once(dsp,
-+				       "%.*s: ALSA prefix too long: control not created\n",
-+				       cs_ctl->subname_len, cs_ctl->subname);
-+			return -EINVAL;
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 987f780a5acd8..11066b6b84bfc 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -332,8 +332,10 @@ static int hci_enhanced_setup_sync(struct hci_dev *hdev, void *data)
+ 		cp.out_pcm_sample_payload_msb_pos = 0;
+ 		cp.in_data_path = conn->codec.data_path;
+ 		cp.out_data_path = conn->codec.data_path;
+-		cp.in_transport_unit_size = 1;
+-		cp.out_transport_unit_size = 1;
++		if (conn->codec.data_path) {
++			cp.in_transport_unit_size = 1;
++			cp.out_transport_unit_size = 1;
 +		}
-+
- 		/* Truncate the subname from the start if it is too long */
- 		if (cs_ctl->subname_len > avail)
- 			skip = cs_ctl->subname_len - avail;
+ 		break;
+ 
+ 	case BT_CODEC_TRANSPARENT:
+@@ -358,8 +360,10 @@ static int hci_enhanced_setup_sync(struct hci_dev *hdev, void *data)
+ 		cp.out_pcm_sample_payload_msb_pos = 0;
+ 		cp.in_data_path = conn->codec.data_path;
+ 		cp.out_data_path = conn->codec.data_path;
+-		cp.in_transport_unit_size = 1;
+-		cp.out_transport_unit_size = 1;
++		if (conn->codec.data_path) {
++			cp.in_transport_unit_size = 1;
++			cp.out_transport_unit_size = 1;
++		}
+ 		break;
+ 
+ 	case BT_CODEC_CVSD:
+@@ -389,8 +393,10 @@ static int hci_enhanced_setup_sync(struct hci_dev *hdev, void *data)
+ 		cp.out_pcm_sample_payload_msb_pos = 0;
+ 		cp.in_data_path = conn->codec.data_path;
+ 		cp.out_data_path = conn->codec.data_path;
+-		cp.in_transport_unit_size = 16;
+-		cp.out_transport_unit_size = 16;
++		if (conn->codec.data_path) {
++			cp.in_transport_unit_size = 16;
++			cp.out_transport_unit_size = 16;
++		}
+ 		break;
+ 	default:
+ 		goto unlock;
 -- 
 2.53.0
 
