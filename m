@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385223;
-	b=aqc0q3E8uxSEpPh1wLQVAAOly4OaakKpFbe8X7pGCA+eTBqOXgybCx91p7jtBPJB1N84
-	 zjPULtJzXrTV+b0RSVTXgkKHl1jw89Q7URCYC37BdoubyCVNpHnXQPHzbBpJb2oLW3A9f
-	 x1Kh4Dl5dN22GRdxnrzTjinGsn8SQR4l1SdJBWb0k53liw8cy2f3nF956HipUY4x2juQA
-	 fruWQqD4VpthCj7fdtb5pB8EvgjHwHxs1PLiWlUtS++FQOEIGlYoZ5zV4cnrJPgLcqDLX
-	 kI7HgAPYd1fPrO64wntOeK7tNrggi13M3kR2GTfL0iw7PqVNLq4eEl1sP/gz7zwC9Qg==
+	t=1796385225;
+	b=aGbKIfbZnGj/IGuoC2baCj1h5az+NtIbD2M11d2YxJJnQFa99G2aMtnksHm0BqmfVXJ2
+	 HKDhwJEoXVvzpEr+JKJ5LWaLdDE6NOf9MRhRNd9RiMQ7NuIOVikKvx+S9XbE9HcK3EIu1
+	 I0yIgIWYW7NTvsXm00N43rb+kNo1l96Czkr60Gtu9CtY8BfEt0+9NCOS5YMFGgXYGoEQy
+	 pRDcVX1dUobRNeO2D9SEGNC4Yt1FNpoDlXAWtd3jYLTCAKb0tNJOS4NOFe/07Z3fYAh5i
+	 +VspxUDT7bh7wtye9xOA6U/TzoY9WG0RvV7OabnJRuR3S+ntyMZE4D2WsmFQlf73eRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385225;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fDDLAjr1YOt+jbXrQQY2FVraNERJuTHHQyL3azg5NeA=;
-	b=l+TqKAooq9w+wrJCilg4ENfgtBBNt/Qv228h65UxsdvU3sT48jhoIVjsHuQhIIC8rr74
-	 dj7WYtf5tZKjShss7LmQKiJcadZAlobLExlL+A45XRlEsqYt67ji/MAOdObXX9CggMN64
-	 qfvD0PvuB/BoqUeHlFy7wRGqm5Qo0OvalDX+9NiNFVm5PY8eEMzvlFiNMwGFV5GI99WqC
-	 K+9iqKo5mb3GLYbSZEUoydOpsrxEmb57hpIgeDiitorsgqhY9uXUjws5A2hNLamQanCg3
-	 1H4r/Wtssn34WWW+4WOGbtEaIf73KKqjaMx/mqQH1ZsH7HrusNo6oskk4wmVss0wDpg==
+	bh=o6EAwlhBkA21Sa8FAGCe/nFhTNWy5iT5fWIQbYcT2AY=;
+	b=HzJXlYTD3++bEhAkoBjo/T87el+2wpy1KB/KuLrZcAruL9PLjLJnartTb9o9Qmpbb2q4
+	 icFKp40nruXtFxzZhV9i3MCU/QDe3FoHFFFrO8/O0o+LgTkxGSx+IxYfpcVZzxKcELE1r
+	 +S8ltKTt3OEN34KsCL12tUBDCi1VE6BLrVLAEwLUJBBYvs3dGB1kGTBaqPjuVrUY4aTrH
+	 S5cZ+eVNArEjt+N4W+bvLEyKbs/YpKEIJQHVBSfRpIQK52EOBbWGmMQPmgX8b/4mjObwi
+	 q4eV6RD723SciZkJMbdqgeCjp7Ytl8PiFcrkZ7ELfGar2Vfr8Y/qBgLFk8T6iNmNTCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eb+uR0zx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SskpE7qZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B497606A32C;
-	Fri,  4 Dec 2026 11:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FA4606A335;
+	Fri,  4 Dec 2026 11:53:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eb+uR0zx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 242C51F000CE;
-	Fri,  4 Dec 2026 11:53:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SskpE7qZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A5B1F000C2;
+	Fri,  4 Dec 2026 11:53:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385222;
-	bh=fDDLAjr1YOt+jbXrQQY2FVraNERJuTHHQyL3azg5NeA=;
+	s=korg; t=1796385225;
+	bh=o6EAwlhBkA21Sa8FAGCe/nFhTNWy5iT5fWIQbYcT2AY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Eb+uR0zxmvETEo8rEwuDv8wBvJBiJjrrxFO8BDOrCTeP4pUFm4qRqb97qbjQs+xB1
-	 68VJNLIp5R89k4I1arY9i/r2FGMh88xxoXNiFZZGsGBh0unstKiV5FO2L3wPuARsPS
-	 JqYerFKisqTZMAl6GW0Qvi5IwAa8viCUbbxskLtE=
+	b=SskpE7qZPL5QnIhsHv8tUF0pbQmYkStrvlEerA4yJLSwKrg0xSGWU4ThAwKh9Rw/D
+	 X5fdREJVn0wdZggyoMhq6UYw7pUWb0xNs3UD6KSz2OLipW49iYVjRTMUdrJJEs+kgO
+	 TMV8xfQAykW6sRfMNXXi6zX1pqqaWumvE2Hw0Eis=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Chuck Lever <cel@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0470/1167] block: dont enter reclaim under rq_qos_mutex
-Date: Fri,  4 Dec 2026 18:58:17 +0900
-Message-ID: <20261204100714.261557309@linuxfoundation.org>
+Subject: [PATCH 6.6 0471/1167] tls: Honor O_NONBLOCK in tls_sw_splice_read()
+Date: Fri,  4 Dec 2026 18:58:18 +0900
+Message-ID: <20261204100714.290688046@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,112 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Chuck Lever <cel@kernel.org>
 
-[ Upstream commit 045cbfc369f5929ed473f7c200dc2e8146569ce5 ]
+[ Upstream commit 78ded647d43e335891f981f68c5992a2e763cfcc ]
 
-ioc_qos_write() and the wbt_lat_usec writers take rq_qos_mutex with the
-queue frozen, blkcg_deactivate_policy() does the same with blkcg_mutex,
-so nothing holding either may wait for IO. blkg_conf_prep() got
-GFP_NOIO for the blkg in commit 5d726c4dbeed, but the
-radix_tree_preload() right after it, the policy init functions and the
-GFP_KERNEL fallback in blkcg_activate_policy() can still enter reclaim
-there. lockdep reports the cycle on the first write to io.max.
+tls_sw_splice_read() takes its blocking behavior from
+SPLICE_F_NONBLOCK alone. When splicing from a socket to a pipe,
+do_splice() sets that flag from the pipe's O_NONBLOCK, not the
+socket's. On a nonblocking socket, a splice(2) call without
+SPLICE_F_NONBLOCK therefore sleeps in tls_rx_rec_wait() until a
+record arrives. tcp_splice_read() instead reads sock->file->f_flags
+and returns -EAGAIN.
 
-Use GFP_NOIO for all of them.
+Polling first does not avoid the sleep once tls_sw_splice_read()
+consumes zero-length records, as it does after a later patch in this
+series. tls_sw_sock_is_readable() reports the socket readable while
+any record sits on rx_list, including a zero-length record that
+delivers no bytes to the pipe. For TLS 1.3 the strparser announces a
+record before decryption, when its plaintext length is still unknown,
+so the readiness test cannot screen such a record out. A splice that
+consumes the record and waits for the next stalls every connection
+an event loop multiplexes.
 
-Fixes: 9730763f4756 ("block: correct locking order for protecting blk-wbt parameters")
-Fixes: 5d726c4dbeed ("blk-cgroup: fix possible deadlock while configuring policy")
-Cc: Tejun Heo <tj@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Acked-by: Tejun Heo <tj@kernel.org>
-Link: https://patch.msgid.link/20261028164415.1262013-35-axboe@kernel.dk
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Dropped the blk_throtl_init() GFP_NOIO hunk as unneeded here, and converted kzalloc_obj() calls to kzalloc(sizeof(*x), GFP_NOIO). ]
+An LLM audit of the TLS read paths found this defect.
+
+Treat the socket's O_NONBLOCK as nonblocking too. A caller that
+sets O_NONBLOCK on the socket and splices without SPLICE_F_NONBLOCK
+now gets -EAGAIN where the splice blocked before. sendfile(2) from
+a TLS socket changes the same way, because do_sendfile() leaves the
+input file's O_NONBLOCK out of the splice flags. Both now behave as
+they do on a plain TCP socket.
+
+Fixes: c46234ebb4d1 ("tls: RX path for ktls")
+Signed-off-by: Chuck Lever <cel@kernel.org>
+Link: https://patch.msgid.link/20261027015215.605919-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Added a local bool nonblock as upstream does, but kept this tree's extra NULL psock argument in the tls_rx_rec_wait() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-cgroup.c    | 13 +++++++++----
- block/blk-iocost.c    |  5 +++--
- block/blk-iolatency.c |  3 ++-
- 3 files changed, 14 insertions(+), 7 deletions(-)
+ net/tls/tls_sw.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/block/blk-cgroup.c b/block/blk-cgroup.c
-index 98f2b3b968a3d..a660be846b091 100644
---- a/block/blk-cgroup.c
-+++ b/block/blk-cgroup.c
-@@ -891,7 +891,11 @@ int blkg_conf_prep(struct blkcg *blkcg, const struct blkcg_policy *pol,
- 			parent = blkcg_parent(parent);
- 		}
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index e4990ccbe8ba0..3014a5bbeabab 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -2299,10 +2299,14 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
+ 	struct tls_msg *tlm;
+ 	struct sk_buff *skb;
+ 	ssize_t copied = 0;
++	bool nonblock;
+ 	int chunk;
+ 	int err;
  
--		/* Drop locks to do new blkg allocation with GFP_KERNEL. */
-+		/*
-+		 * Drop the spinlock to allocate the new blkg. rq_qos_mutex and
-+		 * blkcg_mutex stay held, and both are taken with the queue
-+		 * frozen elsewhere: GFP_NOIO.
-+		 */
- 		spin_unlock_irq(&q->queue_lock);
+-	err = tls_rx_reader_lock(sk, ctx, flags & SPLICE_F_NONBLOCK);
++	nonblock = flags & SPLICE_F_NONBLOCK ||
++		   sock->file->f_flags & O_NONBLOCK;
++
++	err = tls_rx_reader_lock(sk, ctx, nonblock);
+ 	if (err < 0)
+ 		return err;
  
- 		new_blkg = blkg_alloc(pos, disk, GFP_NOIO);
-@@ -900,7 +904,7 @@ int blkg_conf_prep(struct blkcg *blkcg, const struct blkcg_policy *pol,
- 			goto fail_exit;
- 		}
+@@ -2316,8 +2320,7 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
+ 	} else {
+ 		struct tls_decrypt_arg darg;
  
--		if (radix_tree_preload(GFP_KERNEL)) {
-+		if (radix_tree_preload(GFP_NOIO)) {
- 			blkg_free(new_blkg);
- 			ret = -ENOMEM;
- 			goto fail_exit;
-@@ -1611,7 +1615,8 @@ int blkcg_activate_policy(struct gendisk *disk, const struct blkcg_policy *pol)
- 		if (!pd) {
- 			/*
- 			 * GFP_NOWAIT failed.  Free the existing one and
--			 * prealloc for @blkg w/ GFP_KERNEL.
-+			 * prealloc for @blkg w/ GFP_NOIO: blkcg_mutex is held,
-+			 * and a bio based queue has not been frozen above.
- 			 */
- 			if (pinned_blkg)
- 				blkg_put(pinned_blkg);
-@@ -1623,7 +1628,7 @@ int blkcg_activate_policy(struct gendisk *disk, const struct blkcg_policy *pol)
- 			if (pd_prealloc)
- 				pol->pd_free_fn(pd_prealloc);
- 			pd_prealloc = pol->pd_alloc_fn(disk, blkg->blkcg,
--						       GFP_KERNEL);
-+						       GFP_NOIO);
- 			if (pd_prealloc)
- 				goto retry;
- 			else
-diff --git a/block/blk-iocost.c b/block/blk-iocost.c
-index bea08873a080c..61741e76c66f5 100644
---- a/block/blk-iocost.c
-+++ b/block/blk-iocost.c
-@@ -2892,11 +2892,12 @@ static int blk_iocost_init(struct gendisk *disk)
- 	struct ioc *ioc;
- 	int i, cpu, ret;
- 
--	ioc = kzalloc(sizeof(*ioc), GFP_KERNEL);
-+	/* The caller holds rq_qos_mutex, which is taken with the queue frozen */
-+	ioc = kzalloc(sizeof(*ioc), GFP_NOIO);
- 	if (!ioc)
- 		return -ENOMEM;
- 
--	ioc->pcpu_stat = alloc_percpu(struct ioc_pcpu_stat);
-+	ioc->pcpu_stat = alloc_percpu_gfp(struct ioc_pcpu_stat, GFP_NOIO);
- 	if (!ioc->pcpu_stat) {
- 		kfree(ioc);
- 		return -ENOMEM;
-diff --git a/block/blk-iolatency.c b/block/blk-iolatency.c
-index 1fd2025ea8b6a..fa9ec4e5776b1 100644
---- a/block/blk-iolatency.c
-+++ b/block/blk-iolatency.c
-@@ -761,7 +761,8 @@ static int blk_iolatency_init(struct gendisk *disk)
- 	struct blk_iolatency *blkiolat;
- 	int ret;
- 
--	blkiolat = kzalloc(sizeof(*blkiolat), GFP_KERNEL);
-+	/* The caller holds rq_qos_mutex, which is taken with the queue frozen */
-+	blkiolat = kzalloc(sizeof(*blkiolat), GFP_NOIO);
- 	if (!blkiolat)
- 		return -ENOMEM;
+-		err = tls_rx_rec_wait(sk, NULL, flags & SPLICE_F_NONBLOCK,
+-				      true, false);
++		err = tls_rx_rec_wait(sk, NULL, nonblock, true, false);
+ 		if (err <= 0)
+ 			goto splice_read_end;
  
 -- 
 2.53.0
