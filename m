@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380745;
-	b=pyOunFrVXFDbIA1+pufOzIWZiagmXnVRPHBaVcYOlZfI+x3t0ZL5SYOrgAL5sH3RDqtm
-	 EmecbeWLoTYyh3H9nNAWqJWXuLXu4lLMkQMmwkk75Mf12ob1ugwaVmZ1ctgwKXJtoDu/0
-	 YnwlRjgxs40p0B02ErjsFBbi7SpOtr84KGAApwhEbG4Ru+kuNJfEaTLHxfbglVUJ0vpcj
-	 gcnsdHhDSMnHgz5RJ8b2gmT+jTkQrZYBEcIkr4VtbDKignaQVguxasOOSKZtxjeHut2wS
-	 RG5zdzFTDC98BI4Sb5Gk9DubtpeFT6W77EpipCCH2m1NVH4AwoYfqimxrDGTTHWS5oQ==
+	t=1796380747;
+	b=wii0zeDbxzSQC1jnpouPBQ+OFnbwb01VezixchsrcGh/z62mwvYcC7371QzyR4Ovvuh3
+	 NEBtuwrek/U5Jbnw2yCE3eOdnY77x10tz7mNHFO5U7TLm81aClF9LqhE6gwHTGw880C+D
+	 MPH5OkmF0oBn9yYFkhXFwzdq94XFPzn0g0QSqYf5FlKeMYw81xnY1JStGXufB1GSrJVNy
+	 J7OL4qhloVvRaaWYui3Gwg0TVS+0QrD9yYnojptj9jCW+I51/q5OsIXdyCdaVraCW1SFk
+	 7v/HSqZGznXbZ+KfyHa5fInJ17A+Izi4BomuUTyhp7N+RfIYDKPRwiSspFFmSEDjjXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380747;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ZH5YQZpZ/EjACiEdfOLNktkd0yrKWK3UV0ScIWbbOnk=;
-	b=KBpKMuBysbFxKourfplhH80vtzxqD3fASmtJt5EXSFdd3HxkjzTblr7EC2DCb5P8nQA9
-	 /ISQr5G1Q3Q4JrcVInvyeeFOihWgcOWHjJ3XkOolqdqIaD26z6jsozZ95eMuLuW2BuRoR
-	 85QYbDUbYIEg5U1t9KQ7Ys7RWQxs8siBLVOn7uz+OUsMNZAdUM2SzZWcfnwHrd+lyZbpz
-	 o8LZcyuuF9Fg2eX2WxXZk8vTKkOXkhmbO4YjvwAwj0DKB4ccmbwIuFNo4NaIXtNiSKcuS
-	 E23OSubMiAXCy+RA4lzB3iSy/ejlneRp+XZirr8jbv6UzwE+GAtePcuzOAupyZhpTkA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qGEhKkQ90n3b9jBAMHu0PEkOYK4yqcgiVmfN8urKfH8=;
+	b=5j2T5mY8jo4ZkAPn8vq3YfusxyyFOn9AB7vzQxa6K2BxqzL73XF38IoobjsHo85pYktZ
+	 TQkUksiJSlvgbjtEMBSwAyVOXcXe/y6gEuxPV9ztiDxdvu7yKAu9p5XNnNru49WZis/Rc
+	 QwGKpDF8yHzaIP+PiN3UzCOH/UbYNoB6syNMkPhTyMjeDkKxn/OMZ+2lYXjRq5QI2ECaf
+	 urk0tfwUTHf04KEBZ3g756+ujzlbiPFrMKUsZNvYKOfBZdyJB9X35vYPSp18OjP7hipbE
+	 0EhPZXMrJDM5aIxxLLKQSxwc5nZJ6JjwAuPGWEm7QuCCz1KJk49VnK18+xUiRnFMZ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rNyq4oH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5pr1Ucb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDAC606A322;
-	Fri,  4 Dec 2026 10:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA71606A322;
+	Fri,  4 Dec 2026 10:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rNyq4oH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95D371F000C2;
-	Fri,  4 Dec 2026 10:39:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5pr1Ucb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEB4F1F000CE;
+	Fri,  4 Dec 2026 10:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380745;
-	bh=ZH5YQZpZ/EjACiEdfOLNktkd0yrKWK3UV0ScIWbbOnk=;
+	s=korg; t=1796380747;
+	bh=qGEhKkQ90n3b9jBAMHu0PEkOYK4yqcgiVmfN8urKfH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2rNyq4oHW+n7/fGul+Sn5SH1D2e+FAabvp/owSoG6Oe7yxPCnj4JwTDUUac4Y1dRO
-	 MPUiX0wOkEzIL+udEC3ZAGq/4Z2Anel9lW0KjVuDXQ0CHDugF/2H4cv1yxLuH+84G/
-	 U8LTOB6WnRjzSfXyhhWuTeKd9z4bR4DjJnG5dkaM=
+	b=U5pr1UcbQIN7sEw2bY9a0Oh+tiilENUfIgI5c5xCN4DC/ooAUXTiY941mjEahawtK
+	 cBOfubi88JIC8Rigrc51CcUbpTSVwUN9jcqx/ZuhxGXDeyWkKETy+hDxNHtUW724Z6
+	 Xwhx6iTgbcIVtYpo3u6cW3DZv+E6qd8CasDE7b4A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 7.3 407/742] drm/vc4: Look up the async page flip fence before committing the flip
-Date: Fri,  4 Dec 2026 19:04:31 +0900
-Message-ID: <20261204100645.907752215@linuxfoundation.org>
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Subject: [PATCH 7.3 408/742] drm/vmwgfx: avoid underflow when stripping short GuestInfo replies
+Date: Fri,  4 Dec 2026 19:04:32 +0900
+Message-ID: <20261204100645.933979070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -61,105 +61,50 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-commit f9fc6da01a290609428d308033143f1d96ab658f upstream.
+commit 05ee42f3dd5484415fac587d0efb8fe846b74c2c upstream.
 
-vc4_async_page_flip_common() ignores dma_resv_get_singleton() failures.
-By then the plane state already points at the new framebuffer, so the
-flip is never completed. So, its state leaks, the vblank reference is
-never dropped and the event is never sent.
+vmw_host_get_guestinfo subtracts the two-byte reply prefix using
+max(reply_len - 2, (size_t)0). Since reply_len is unsigned, a one-byte
+reply wraps to SIZE_MAX instead of being clamped to zero. The subsequent
+copy can read past the host reply allocation.
 
-Look up the fence before changing any state, so the error can be properly
-returned to userspace.
+Theoretically malformed host reply can reach this path when the driver
+queries the GuestInfo parameter used to enable VKMS.
 
+Check the reply length before subtracting the prefix so short replies
+produce an empty payload and cannot cause an out-of-bounds read.
+
+Sashiko reported this while reviewing the i386 hypercall changes.
+
+Fixes: 89da76fde68d ("drm/vmwgfx: Add VMWare host messaging capability")
 Cc: stable@vger.kernel.org
-Fixes: d19e00ee06a9 ("drm/vc4: crtc: Fix out of order frames during asynchronous page flips")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-3-d33cbe99ed5d@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Link: https://patch.msgid.link/20261029215738.3010276-1-zack.rusin@broadcom.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_crtc.c |   27 ++++++++++++---------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_msg.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/vc4/vc4_crtc.c
-+++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -948,33 +948,22 @@ static void vc4_async_page_flip_fence_cb
- 	queue_work(vc4_crtc->async_flip_wq, &flip_state->work);
- }
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
+@@ -431,7 +431,7 @@ int vmw_host_get_guestinfo(const char *g
+ 		/* Remove reply code, which are the first 2 characters of
+ 		 * the reply
+ 		 */
+-		reply_len = max(reply_len - 2, (size_t) 0);
++		reply_len = reply_len > 2 ? reply_len - 2 : 0;
+ 		reply_len = min(reply_len, *length);
  
--static int vc4_async_set_fence_cb(struct drm_device *dev,
--				  struct vc4_async_flip_state *flip_state)
-+static void vc4_async_set_fence_cb(struct vc4_async_flip_state *flip_state)
- {
--	struct drm_framebuffer *fb = flip_state->fb;
--	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
- 	struct vc4_crtc *vc4_crtc = to_vc4_crtc(flip_state->crtc);
--	int ret;
- 
- 	INIT_WORK(&flip_state->work, vc4_async_page_flip_work);
- 
--	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
--				     &flip_state->fence);
--	if (ret)
--		return ret;
--
- 	if (flip_state->fence &&
- 	    !dma_fence_add_callback(flip_state->fence, &flip_state->cb,
- 				    vc4_async_page_flip_fence_cb))
--		return 0;
-+		return;
- 
- 	/* No fence or the fence has already signaled. Complete the flip
- 	 * immediately, after earlier queued flips.
- 	 */
- 	flush_workqueue(vc4_crtc->async_flip_wq);
- 	vc4_async_page_flip_work(&flip_state->work);
--
--	return 0;
- }
- 
- static int
-@@ -983,14 +972,22 @@ vc4_async_page_flip_common(struct drm_cr
- 			   struct drm_pending_vblank_event *event,
- 			   uint32_t flags)
- {
--	struct drm_device *dev = crtc->dev;
-+	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
- 	struct drm_plane *plane = crtc->primary;
- 	struct vc4_async_flip_state *flip_state;
-+	int ret;
- 
- 	flip_state = kzalloc_obj(*flip_state);
- 	if (!flip_state)
- 		return -ENOMEM;
- 
-+	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
-+				     &flip_state->fence);
-+	if (ret) {
-+		kfree(flip_state);
-+		return ret;
-+	}
-+
- 	drm_framebuffer_get(fb);
- 	flip_state->fb = fb;
- 	flip_state->crtc = crtc;
-@@ -1016,7 +1013,7 @@ vc4_async_page_flip_common(struct drm_cr
- 	 */
- 	drm_atomic_set_fb_for_plane(plane->state, fb);
- 
--	vc4_async_set_fence_cb(dev, flip_state);
-+	vc4_async_set_fence_cb(flip_state);
- 
- 	/* Driver takes ownership of state on successful async commit. */
- 	return 0;
+ 		if (reply_len > 0)
 
 
