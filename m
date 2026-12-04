@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387600;
-	b=JazSokua/SxWM9Qewa4zbUb/bUxKVa/Tjq/zpQgmdM79UgS5SpLM5WElwGrqGrI8t5Bb
-	 O5Q7FM9drUzfJ34xYD1P7pmjP/TJPqTwJz1F48CzDRNXaGrN9i46QwhI2QzFE+vipsLBf
-	 T+b8rLmftU/KWtZumS97DVIQ5Gbhi4sJYlDYi62fvbbpXHWtYklWrccgUSP/9+xtkaSXu
-	 iXad4hZt/lZcsnuNOW+dz82RAJCC5mB6RK8MqP9TCjjJdwur+zvOQCJZhd74tXZQyZB+V
-	 g8/198I20FTDJf8uDmIVRJuTNWu8U+Rb2to9TcENdbvtAKRXGsLR9auIw76+J7yx4SQ==
+	t=1796387602;
+	b=WMWPhznxSoqO22brfCN9bvPSTmhZfuLKB8swa/X0o2zKdHPLNL+3PBMMLXPo2/0AvCJz
+	 6m5PYp59+yV10B03voxVF1yu25w0j+GTTw3GJwXCgkganyJvYOeTwMutdvgoLv4EpOLpe
+	 cvP3f7Tp14+EPuZ8vk0Gq7Wqp9PY00gJUjY6NaECJmZ3EoiYMKmtNIoYVX/Q+HsO5/Da1
+	 QbVw3vWSzRVKpI1J8SOm5cCqmrKLplibr1yY2a685zwPmpsFKzhCidBbEJTfXKGdhPrAD
+	 5XoHQLhp5JJzv7NUG3uGhBjsLZztveblJqs9hq7hAgsFperV4xVdAuLWvLLLX/GpEqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387602;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NyC5YpXUsmN7gycw0UJi63WntiImpk1Z7JsRDyNgSQk=;
-	b=JdK/wnx9QrIfqpgE1YA/GK5A9/3A6jD+qjdAAUZerkkfs0yX8v7LIVk8G0Idr9YMJgtR
-	 QBwmNDEv4TMfkB8psG1finu8iVLzDE7JYhrYSiwJBQWkIDhhb7BAMOrpuAJQr/m17+6TW
-	 pxWNPKxMDc/cYLB54H8i5dD4o+keC4xqKnr5/1YgvV99B+P/TyL1T5fspfqYRsuDKCMFd
-	 PTE+RnW3C+KTjqE4vv6VHH1zyUBpBv8IeegKRqgh5c98EXUc4+HzAd+SHTXqvMsGh5kjP
-	 vIRjkb2tqmwPMrrc5OM8GxUKbnCdoJP1HfC0F+igfkewiSQw4DTJzhUj0kFBU4r6oIQ==
+	bh=IjuQvRShz2cTSWSeVSR10/D2HFJeCtpHhWqsi4zgzcQ=;
+	b=EktkxG4/x+YkpkKzOH+8QDehfZ+uuJJ6Xb2f6Gpm2lC3LNflQ9SNZZ8ibHs2jb/iKLom
+	 f5gZjEKjeK/kAe3n2W9hAOSJBtJMxb+1MCVDmqnkJyd+U/gA6HDDleV6KsflQ52/EReVp
+	 YnGOno5+bSU1PWlrQ14KBcXwJc64CX17UJ3qZ1ZbZiiOwbqhSO9sSn84fr4JtP2ZnJ9KI
+	 Z8whLnS7Y4IugNy/XbxIgFWtl4VOZAXK9a9bt6BAkr5I7BEMeorPSnFIwxwpyDq2y0tQb
+	 LyVhLEREsoFE5FgRyeUDiiRP0KxQ7Oyhg8wnDNtRK10NpvNajp9rDD1FuS7IU0pKdrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IoXRZSyY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uY5nBYpZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221BE606A32F;
-	Fri,  4 Dec 2026 12:33:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C96606A322;
+	Fri,  4 Dec 2026 12:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IoXRZSyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83DAA1F0092C;
-	Fri,  4 Dec 2026 12:33:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uY5nBYpZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C665F1F00897;
+	Fri,  4 Dec 2026 12:33:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387600;
-	bh=NyC5YpXUsmN7gycw0UJi63WntiImpk1Z7JsRDyNgSQk=;
+	s=korg; t=1796387602;
+	bh=IjuQvRShz2cTSWSeVSR10/D2HFJeCtpHhWqsi4zgzcQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IoXRZSyYiQFBdMKBNLzi4r6WFTILlORTnQmjM39yhVvbH6nVZ4iJr5q2wQV7RtS+D
-	 GKrcW6yibIIxwNiNFSJ4s+9HEBD982uV7RagspUndlGjaK914eVmqswwLnBFueJE1L
-	 5bNpEKoPNgpQnSPo3L3rVYAOUl5Hc69OMX8026Ao=
+	b=uY5nBYpZZJryhlyIYY4JvfRRW7deZgWWKlgBVYpfy/FrsSjx9tOcBU+9bLaj97QT8
+	 oKUyI1bBuvnfTetRCnoinEteltzWi9BjixWBwfWzseD71y4hYLJfLndcyUcnKf7dXR
+	 HGGmotpxaNk8DqA8dM23e8wYdXtbPpjtQHvQ7Jgc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Phil Sutter <phil@nwl.cc>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0311/1059] netfilter: nfnetlink: Fix for interrupted hook dumps
-Date: Fri,  4 Dec 2026 18:57:22 +0900
-Message-ID: <20261204100652.328446345@linuxfoundation.org>
+Subject: [PATCH 6.1 0312/1059] RDMA/mlx5: Set QP event handler before firmware QPC insertion
+Date: Fri,  4 Dec 2026 18:57:23 +0900
+Message-ID: <20261204100652.355548136@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,185 +68,154 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Phil Sutter <phil@nwl.cc>
+From: Yishai Hadas <yishaih@nvidia.com>
 
-[ Upstream commit d3950004ba90350bcdf414c5f804da277178564a ]
+[ Upstream commit 05a078c97eb0bb7158526dae414b853737692485 ]
 
-Handling of concurrent hook changes with a dump in progress was
-problematic in nfnl_hook_dump and entirely broken in nfnl_hook_dump_nat.
-Address all issues in a single patch to please the review LLM.
+Four QP creation paths assigned base->container_mibqp and
+base->mqp.event after the firmware create call that inserts the QP into
+dev->qp_table.tree. A firmware error EQE in that window reaches
+qp->event() with a NULL pointer.
 
-Introduce sequence numbers in struct netns_nf to replace pointer
-value-based modification detection which may fail due to memory buffer
-reuse. This also eliminates the need for most manual cb->seq updates and
-excessive array index value checks.
+Move both assignments before the firmware call.
 
-Since nat hook updates are protected by a different mutex than others,
-they have to bump their own sequence number. nfnl_hook_dump_nat
-therefore open-codes what nl_dump_check_consistent does but bumps
-cb->seq instead of setting NLM_F_DUMP_INTR flag.
+Also set ibqp.qp_num inside mlx5_qpc_create_qp() before
+create_resource_common() so an EQE arriving early does not observe
+qp_num==0.
 
-Dumps of many nat hooks was entirely broken since the array index was
-not (re)stored. Use cb->args[1] for that and make sure it is reset upon
-completion as the same dump may loop over multiple arrays of nat hooks.
+In addition, add a WARN_ON_ONCE(!qp->event) guard in
+rsc_event_notifier() as a safeguard for future regressions.
 
-In nfnl_hook_dump, don't signal NLM_F_DUMP_INTR if
-nfnl_hook_entries_head returns error: This is a permanent condition
-which does not change during a dump. It is already caught by
-nfnl_hook_dump_start though, so should not happen anyway.
-
-In general, access ops array pointer values using READ_ONCE since they
-are assigned to using WRITE_ONCE.
-
-Avoid setting NLM_F_DUMP_INTR flag in garbage memory by calling
-nl_dump_check_consistent only for non-empty skbs. If not a single
-netlink message was created, nfnetlink code will take care of setting
-the flag.
-
-Fixes: e2cf17d3774c ("netfilter: add new hook nfnl subsystem")
-Fixes: b010e2a4a9ac ("netfilter: nfnetlink_hook: Dump nat type chains")
-Signed-off-by: Phil Sutter <phil@nwl.cc>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: e126ba97dba9 ("mlx5: Add driver for Mellanox Connect-IB adapters")
+Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
+Link: https://patch.msgid.link/20260915140933.40580-14-yishaih@nvidia.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[ sashal: Dropped the upstream attrs argument and the go_back_n retry-mode context lines, which this tree lacks, while keeping the same early handler and qp_num assignments. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/netns/netfilter.h  |  1 +
- net/netfilter/core.c           | 17 ++++++++++++++++-
- net/netfilter/nfnetlink_hook.c | 19 +++++--------------
- 3 files changed, 22 insertions(+), 15 deletions(-)
+ drivers/infiniband/hw/mlx5/qp.c  | 22 ++++++++++------------
+ drivers/infiniband/hw/mlx5/qpc.c | 10 ++++++++++
+ 2 files changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/include/net/netns/netfilter.h b/include/net/netns/netfilter.h
-index 02bbdc577f8e2..a3dc9871de7b4 100644
---- a/include/net/netns/netfilter.h
-+++ b/include/net/netns/netfilter.h
-@@ -30,5 +30,6 @@ struct netns_nf {
- #if IS_ENABLED(CONFIG_NF_DEFRAG_IPV6)
- 	unsigned int defrag_ipv6_users;
- #endif
-+	unsigned int hook_base_seq;
- };
- #endif
-diff --git a/net/netfilter/core.c b/net/netfilter/core.c
-index 50490bae3623e..028e62d17482d 100644
---- a/net/netfilter/core.c
-+++ b/net/netfilter/core.c
-@@ -381,6 +381,15 @@ static void nf_static_key_dec(const struct nf_hook_ops *reg, int pf)
- #endif
- }
- 
-+static void bump_hook_base_seq(struct net *net)
-+{
-+	unsigned int base_seq = READ_ONCE(net->nf.hook_base_seq);
-+
-+	while (++base_seq == 0)
-+		;
-+	smp_store_release(&net->nf.hook_base_seq, base_seq);
-+}
-+
- static int __nf_register_net_hook(struct net *net, int pf,
- 				  const struct nf_hook_ops *reg)
- {
-@@ -425,6 +434,7 @@ static int __nf_register_net_hook(struct net *net, int pf,
- 	if (!IS_ERR(new_hooks)) {
- 		hooks_validate(new_hooks);
- 		rcu_assign_pointer(*pp, new_hooks);
-+		bump_hook_base_seq(net);
- 	}
- 
- 	mutex_unlock(&nf_hook_mutex);
-@@ -478,6 +488,7 @@ static void __nf_unregister_net_hook(struct net *net, int pf,
- {
- 	struct nf_hook_entries __rcu **pp;
- 	struct nf_hook_entries *p;
-+	bool found;
- 
- 	pp = nf_hook_entry_head(net, pf, reg->hooknum, reg->dev);
- 	if (!pp)
-@@ -491,7 +502,8 @@ static void __nf_unregister_net_hook(struct net *net, int pf,
- 		return;
- 	}
- 
--	if (nf_remove_net_hook(p, reg)) {
-+	found = nf_remove_net_hook(p, reg);
-+	if (found) {
- #ifdef CONFIG_NETFILTER_INGRESS
- 		if (nf_ingress_hook(reg, pf))
- 			net_dec_ingress_queue();
-@@ -506,6 +518,8 @@ static void __nf_unregister_net_hook(struct net *net, int pf,
- 	}
- 
- 	p = __nf_hook_entries_try_shrink(p, pp);
-+	if (found)
-+		bump_hook_base_seq(net);
- 	mutex_unlock(&nf_hook_mutex);
- 	if (!p)
- 		return;
-@@ -775,6 +789,7 @@ static int __net_init netfilter_net_init(struct net *net)
- 		return -ENOMEM;
- 	}
- #endif
-+	net->nf.hook_base_seq = 1;
- 
- 	return 0;
- }
-diff --git a/net/netfilter/nfnetlink_hook.c b/net/netfilter/nfnetlink_hook.c
-index 8120aadf6a0fe..ad17b39639402 100644
---- a/net/netfilter/nfnetlink_hook.c
-+++ b/net/netfilter/nfnetlink_hook.c
-@@ -53,7 +53,6 @@ static int nf_netlink_dump_start_rcu(struct sock *nlsk, struct sk_buff *skb,
- 
- struct nfnl_dump_hook_data {
- 	char devname[IFNAMSIZ];
--	unsigned long headv;
- 	u8 hook;
- };
- 
-@@ -256,30 +255,24 @@ static int nfnl_hook_dump(struct sk_buff *nlskb,
- 	unsigned int i = cb->args[0];
- 
- 	rcu_read_lock();
-+	cb->seq = smp_load_acquire(&net->nf.hook_base_seq);
- 
- 	e = nfnl_hook_entries_head(family, ctx->hook, net, ctx->devname);
--	if (!e)
-+	if (!e || IS_ERR(e))
- 		goto done;
- 
--	if (IS_ERR(e)) {
--		cb->seq++;
--		goto done;
--	}
--
--	if ((unsigned long)e != ctx->headv || i >= e->num_hook_entries)
--		cb->seq++;
--
- 	ops = nf_hook_entries_get_hook_ops(e);
- 
- 	for (; i < e->num_hook_entries; i++) {
--		err = nfnl_hook_dump_one(nlskb, ctx, ops[i], family,
-+		err = nfnl_hook_dump_one(nlskb, ctx, READ_ONCE(ops[i]), family,
- 					 cb->nlh->nlmsg_seq);
+diff --git a/drivers/infiniband/hw/mlx5/qp.c b/drivers/infiniband/hw/mlx5/qp.c
+index 37cedcdc63360..86674bf1175eb 100644
+--- a/drivers/infiniband/hw/mlx5/qp.c
++++ b/drivers/infiniband/hw/mlx5/qp.c
+@@ -1555,6 +1555,8 @@ static int create_raw_packet_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
  		if (err)
- 			break;
+ 			return err;
+ 
++		sq->base.container_mibqp = qp;
++		sq->base.mqp.event = mlx5_ib_qp_event;
+ 		err = create_raw_packet_qp_sq(dev, udata, sq, in, pd,
+ 					      to_mcq(init_attr->send_cq));
+ 		if (err)
+@@ -1566,9 +1568,6 @@ static int create_raw_packet_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
+ 			resp->sqn = sq->base.mqp.qpn;
+ 			resp->comp_mask |= MLX5_IB_CREATE_QP_RESP_MASK_SQN;
+ 		}
+-
+-		sq->base.container_mibqp = qp;
+-		sq->base.mqp.event = mlx5_ib_qp_event;
  	}
  
- done:
--	nl_dump_check_consistent(cb, nlmsg_hdr(nlskb));
-+	if (nlskb->len > 0)
-+		nl_dump_check_consistent(cb, nlmsg_hdr(nlskb));
- 	rcu_read_unlock();
- 	cb->args[0] = i;
- 	return nlskb->len;
-@@ -320,10 +313,8 @@ static int nfnl_hook_dump_start(struct netlink_callback *cb)
- 		return -ENOMEM;
+ 	if (qp->rq.wqe_cnt) {
+@@ -2014,13 +2013,13 @@ static int create_xrc_tgt_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
+ 	}
  
- 	strscpy(ctx->devname, name, sizeof(ctx->devname));
--	ctx->headv = (unsigned long)head;
- 	ctx->hook = hooknum;
+ 	base = &qp->trans_qp.base;
++	base->container_mibqp = qp;
++	base->mqp.event = mlx5_ib_qp_event;
+ 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
+ 	kvfree(in);
+ 	if (err)
+ 		return err;
  
--	cb->seq = 1;
- 	cb->data = ctx;
+-	base->container_mibqp = qp;
+-	base->mqp.event = mlx5_ib_qp_event;
+ 	if (MLX5_CAP_GEN(mdev, ece_support))
+ 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
  
- 	return 0;
+@@ -2158,14 +2157,14 @@ static int create_dci(struct mlx5_ib_dev *dev, struct ib_pd *pd,
+ 		qp->flags &= ~IB_QP_CREATE_PCI_WRITE_END_PADDING;
+ 	}
+ 
++	base->container_mibqp = qp;
++	base->mqp.event = mlx5_ib_qp_event;
+ 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
+ 
+ 	kvfree(in);
+ 	if (err)
+ 		goto err_create;
+ 
+-	base->container_mibqp = qp;
+-	base->mqp.event = mlx5_ib_qp_event;
+ 	if (MLX5_CAP_GEN(mdev, ece_support))
+ 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
+ 
+@@ -2354,6 +2353,8 @@ static int create_user_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
+ 		qp->flags &= ~IB_QP_CREATE_PCI_WRITE_END_PADDING;
+ 	}
+ 
++	base->container_mibqp = qp;
++	base->mqp.event = mlx5_ib_qp_event;
+ 	if (init_attr->qp_type == IB_QPT_RAW_PACKET ||
+ 	    qp->flags & IB_QP_CREATE_SOURCE_QPN) {
+ 		qp->raw_packet_qp.sq.ubuffer.buf_addr = ucmd->sq_buf_addr;
+@@ -2367,8 +2368,6 @@ static int create_user_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
+ 	if (err)
+ 		goto err_create;
+ 
+-	base->container_mibqp = qp;
+-	base->mqp.event = mlx5_ib_qp_event;
+ 	if (MLX5_CAP_GEN(mdev, ece_support))
+ 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
+ 
+@@ -2493,14 +2492,13 @@ static int create_kernel_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
+ 	if (qp->flags & IB_QP_CREATE_IPOIB_UD_LSO)
+ 		MLX5_SET(qpc, qpc, ulp_stateless_offload_mode, 1);
+ 
++	base->container_mibqp = qp;
++	base->mqp.event = mlx5_ib_qp_event;
+ 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
+ 	kvfree(in);
+ 	if (err)
+ 		goto err_create;
+ 
+-	base->container_mibqp = qp;
+-	base->mqp.event = mlx5_ib_qp_event;
+-
+ 	get_cqs(qp->type, attr->send_cq, attr->recv_cq,
+ 		&send_cq, &recv_cq);
+ 	spin_lock_irqsave(&dev->reset_flow_resource_lock, flags);
+diff --git a/drivers/infiniband/hw/mlx5/qpc.c b/drivers/infiniband/hw/mlx5/qpc.c
+index 4617eeb8ecffb..48923bfa78d20 100644
+--- a/drivers/infiniband/hw/mlx5/qpc.c
++++ b/drivers/infiniband/hw/mlx5/qpc.c
+@@ -136,6 +136,8 @@ static int rsc_event_notifier(struct notifier_block *nb,
+ 	case MLX5_RES_RQ:
+ 	case MLX5_RES_SQ:
+ 		qp = (struct mlx5_core_qp *)common;
++		if (WARN_ON_ONCE(!qp->event))
++			goto out;
+ 		qp->event(qp, event_type);
+ 		/* Need to put resource in event handler */
+ 		return NOTIFY_OK;
+@@ -266,6 +268,14 @@ int mlx5_qpc_create_qp(struct mlx5_ib_dev *dev, struct mlx5_core_qp *qp,
+ 
+ 	qp->uid = MLX5_GET(create_qp_in, in, uid);
+ 	qp->qpn = MLX5_GET(create_qp_out, out, qpn);
++	/* Set ibqp.qp_num before create_resource_common() inserts the QP into
++	 * the radix tree and makes it visible to EQE processing.  The
++	 * assignment in create_qp() happens only after this function returns,
++	 * leaving a window where an arriving EQE would observe qp_num == 0.
++	 * create_qp() still overrides this with 0/1 for QP0/QP1, and sets it
++	 * independently for DCT (which does not go through this function).
++	 */
++	to_mibqp(qp)->ibqp.qp_num = qp->qpn;
+ 
+ 	err = create_resource_common(dev, qp, MLX5_RES_QP);
+ 	if (err)
 -- 
 2.53.0
 
