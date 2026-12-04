@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380943;
-	b=x2lOV21TyRbdgdW8Wcl1hwJIE5d6pXINcsHo4QXvsIeY0QuLc3xYQYthZnNuF2v5nPGR
-	 /GMPtMg7nralpWaadDnqJEDDxzrTNRxA2TQCPFs2CO9NrihW/Owks/8XNinMqKUwWQ2nP
-	 +IeHkZkm63w+PNMkPsym8BhK42R6dOG+G4S2sT8OtKq6u7RpsImi9jsE1WHQqHAhMn+l/
-	 FGvvDpXWSKuPSruenxNmpXp11MB75MO0YQyaxjLhmGlESbHiJCyenRtejo0GdrpyQLoen
-	 HcM5J2dfS9LAJbUSVEw2NgtVHMp3oWj5SxMkDtfT1DF2ceWo0bjG/h9bXyq4rCGd5VA==
+	t=1796380945;
+	b=qGptfqqwVcD00rJ8bdLKDOtdbI0lAzzUrKzz7SJJ1fmPumRSW9iQ9/J3IqwvOaavvSjh
+	 IvSm5VvPoScoAP1SMBHuBnuA/pTZSIplJC41RKm4sjJ6POWoOH96YlSjid2b6f/NupOrc
+	 3lQw1iWvQr0sQeVAjQ6fDscXoFtPH2hoPqu+xqNV1GrN5w2EmW7Kh5AyGZPnvQ0FOGzZa
+	 yhkfzkRUOVlJndmi2JWqfhCF9YNhP4kq9E/dGK7GRgd4ofWRTs+xlsM209oKgC0SD5w54
+	 rZqWdIVfRBFsitUf6z8h4l03vzO36bfD6lT2vR2zArDxt3e2JFU4yYP7al5MowlAkKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SoKr41ScCG8V/eJT0PvIqVOGaOTrxZ+nB4lsOhFy1C8=;
-	b=wO999Lc7mNCh0dHSdXzSbbHL5e4nDsHa0nMWnlUKCT8IQOMKZCgAu7s5zj2ND3xf4uRk
-	 jelquIOKzPFXOX7JHXBGcXP758phG4vMVZV3EjjdiusTkLrMzUPhxZlB45ODHDUw13fRU
-	 sReGbBrk9cfsemaHcxUcEUXHOisZqTW1aDFIIV2ey1nRvID5Glpixepue85YjpqdiMhq8
-	 hkEMZPDKZHelZVT+4rKNafTMsGzaJ4pLWUbXwpuTg6NM9JWwZYrJQTSZAjbe9R7TVPaeR
-	 HGllTXqUuwH+Pu1Q0oUXHOTHAj+jZSJpIyH/6nrGp627/VvAPUxHYJgNqsYj8NhgM9w==
+	bh=0rjnAfeZRrzcfKfZKeHZu6ry+Q5TeqHfNf66k9w6b9A=;
+	b=LT7xwBUPjSBqlAcJPkQlHvsuI0HHiALvJCAHUb1UnN4okfM75L5sskYc+5u8UfaUf954
+	 pUypp9MC9Mx8HO8zhd9raWCqxlqK78d8ZX9LWcNFFXpdsjT7TEObfsvXjJEkCnarub5RX
+	 20LbQ+8uxSl1aC7NBOFnKxTTlj/M0nlsfKWuMn3rlV16kXrMC5paOvKkCdCXTJxfCr82K
+	 M9UDhd23MYTEXIlKIiRLoBYqklLQEURArgsRTAqXsLCSexMoQjImY/ME2DmSBa6N8juj3
+	 w78Cl++cIxsYtRpKjDQADEGAi4lTQDdgHHQ3JHtAizTWexrYNUVCaRQf/8dEnFF3rEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SzmX08VG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ip1Dpcb/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A2D606A680;
-	Fri,  4 Dec 2026 10:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49FE606A68E;
+	Fri,  4 Dec 2026 10:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SzmX08VG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA78D1F00933;
-	Fri,  4 Dec 2026 10:42:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ip1Dpcb/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B0A31F00897;
+	Fri,  4 Dec 2026 10:42:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380943;
-	bh=SoKr41ScCG8V/eJT0PvIqVOGaOTrxZ+nB4lsOhFy1C8=;
+	s=korg; t=1796380945;
+	bh=0rjnAfeZRrzcfKfZKeHZu6ry+Q5TeqHfNf66k9w6b9A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SzmX08VGhMxAlD06BGEw/szmc1LzqI1jD/V+uLIdauoI5p8/4FeUieX7+VlFGGC2W
-	 86uT7zG4F8fQUWtpnBPqXUndilpimUFfLFatXFatl1GnkNOj0DldYLeTeLgYLxKzo/
-	 no3JryNUIiuT0FRmf60s38qWgEIAizjs+TEThpzY=
+	b=ip1Dpcb/Bt39RbmJYjat9AoX1P6FeKmSPTZT3F3eTFoNnOLyke3deJCralF5Oqw1D
+	 xLXt05JNIpwLB7gCriY7K2VLi7fxi7LEvVwEm1Q+5LKe2Fr3//hp5pSXgWLUyUgowj
+	 SEALTiOjEGsD2NED3mcJRrS/Bm712xxanTUQbkXc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lianjie Wang <lian@is.s.u-tokyo.ac.jp>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 484/742] gpio: virtio: bound the line names block by its configured size
-Date: Fri,  4 Dec 2026 19:05:48 +0900
-Message-ID: <20261204100647.997486646@linuxfoundation.org>
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 7.3 493/742] iavf: fix ASQ command buffer leak on init failure
+Date: Fri,  4 Dec 2026 19:05:57 +0900
+Message-ID: <20261204100648.233744223@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,62 +70,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-commit 74aee8e06277df39ec10ed043bae0ed5b7a83864 upstream.
+commit 2a1f106379a90ce7ac63f96a57c241a4cf20a983 upstream.
 
-virtio_gpio_get_names() walks the line names that the device returns in
-a block of gpio_names_size bytes, which the driver ends with a NUL, and
-checks each name only after stepping past it. If the block holds fewer
-than ngpio names, the walk reaches the end of the block after the last
-name, and the next iteration starts strlen() at the byte after the
-allocation. With a block that holds one name for four lines, KASAN
-reports:
+iavf_alloc_adminq_asq_ring() allocates cmd_buf before the remaining ASQ
+resources. If iavf_alloc_asq_bufs() or iavf_config_asq_regs() fails, the
+unwind path elides cmd_buf while freeing the other allocations.
 
-  BUG: KASAN: slab-out-of-bounds in strlen+0x57/0x70
-  Read of size 1 at addr ffff8880026687c0 by task swapper/0/1
-  Call Trace:
-   strlen+0x57/0x70
-   virtio_gpio_probe+0xcb4/0xfc0
-   virtio_dev_probe+0xa7a/0xc50
-  Allocated by task 1:
-   devm_kmalloc+0x6e/0x280
-   virtio_gpio_probe+0xc06/0xfc0
-  The buggy address is located 0 bytes to the right of
-   allocated 64-byte region [ffff888002668780, ffff8880026687c0)
+The ASQ count is not set until initialization succeeds, so the shutdown
+path cannot reclaim the buffer. Free cmd_buf in the common unwind path.
 
-Check that a name starts inside the block before reading it.
-
-Fixes: 3a29355a22c0 ("gpio: Add virtio-gpio driver")
+Fixes: d358aa9a7a2d ("i40evf: init code and hardware support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Link: https://patch.msgid.link/20261104195632.1702765-1-lian@is.s.u-tokyo.ac.jp
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-6-anthony.l.nguyen@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-virtio.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/intel/iavf/iavf_adminq.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpio/gpio-virtio.c
-+++ b/drivers/gpio/gpio-virtio.c
-@@ -520,13 +520,13 @@ static const char **virtio_gpio_get_name
- 	gpio_names[gpio_names_size - 1] = '\0';
+--- a/drivers/net/ethernet/intel/iavf/iavf_adminq.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_adminq.c
+@@ -60,6 +60,7 @@ static enum iavf_status iavf_alloc_admin
+  **/
+ static void iavf_free_adminq_asq(struct iavf_hw *hw)
+ {
++	iavf_free_virt_mem(hw, &hw->aq.asq.cmd_buf);
+ 	iavf_free_dma_mem(hw, &hw->aq.asq.desc_buf);
+ }
  
- 	for (i = 0, str = gpio_names; i < ngpio; i++) {
--		names[i] = str;
--		str += strlen(str) + 1; /* zero-length strings are allowed */
--
--		if (str > gpio_names + gpio_names_size) {
-+		if (str >= gpio_names + gpio_names_size) {
- 			dev_err(dev, "gpio_names block is too short (%d)\n", i);
- 			return NULL;
- 		}
-+
-+		names[i] = str;
-+		str += strlen(str) + 1; /* zero-length strings are allowed */
- 	}
- 
- 	return names;
 
 
