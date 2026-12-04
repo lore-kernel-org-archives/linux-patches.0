@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379488;
-	b=YFYvGfCynf1ZwKJN3fD82AaJ+zPD2nE1TNzui/oRv7OF/zbOp0dMCQTmUVJw7ojOjNWH
-	 Zj7djQySxGHFErZN3VMCSJsACTmAf/aPLy1aBOfBFwYRZFlEPfkGex/Tme7hRzinCTrL4
-	 JI3oh9GR05LfxZaxuQIL2VDOpnc0CAZQZukFkj8XVSOjqQepEr1X+eMNsAniBrrlwrREd
-	 Kb2hoV+GVh4oE/wM4IPQ7UlMawKqhUKcbzuTE2pPb6iea8HagJft6jeVtAWDCkpEwmKTF
-	 jQtiT3KHJ4P7W5kYlpt7Q3Z2y+Cm8RSaZbGOGeP5OEaisT9YULK/GLYEJcB5iNPp36A==
+	t=1796379490;
+	b=cKIM1J7M7jQLqg+eDKnQ1t0HlRcjAl6kL9718eAVcTRi5Cz/oUhAoe96OjgeGTtF0iWn
+	 NhAD5NWz8+xvtT5EtcyvTrS/VluOgICOPE7yxcdaUE9m6n6BK6mpGKCFSYcipNjZslH4V
+	 gUBQ7hyCqVZNGmath2gqWM3rAESWxV2t0sEmv8UzqKwkUPMICxGDQID5sPmWT1Nsg0RTi
+	 47M2Tg1TkLlCmO3430PHjOk1vfgtdljEYWf4ZDPZ9Pcle3pZO4ijq8JytB05T3PtgTmvp
+	 KdogG4Zrr9TO88H+7o2wQY540jAWhoA25AiSmcwt9utaA2TGh+8gLpVlqlHvtvkAm9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379490;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UObHKKSiskq9PXAz1SWkRr+kUvvQblzapw/Zpbo58Aw=;
-	b=EDXFo/mAdxB7PuigrjaAXjV8YzguiEJ7OVThHwsSML4iScaCdmUPuQA/h9s6EzKsAvnL
-	 1F/UqJR4tHepC/Ec3uuqGzUV8z8NDG17FgsssMogRfDm1pVJkEDDG/4rV3uErRRZgPxc/
-	 worQb9kQXxmxIScG7Q6lHG8C56DVojdyxOxR5aSyG/tNbzp1FEjlGI9osBly2oLGqwVbV
-	 jJ8enxqPwcHz8yC3wWDMP+C3aOzGLbdsa0LTCG8gLeO1k4EgN/3XwV0Y5LYGZHAA1mntT
-	 gAZttnwngEwuNREtjC4zMeF3gueEJ/mk8jmjkC7odjf9CwQ6em7ZDPePzKa1PWe7siQ==
+	bh=CJQcGswVNpJ9qc/P8gEcWhw0nANNIdZ7El5hPhFqbgM=;
+	b=dhNoxYFnWnANnndOxeJB6dPTezmY2rUH+k2yw9Hl//Nk9z1BGfkzSAPje807D337cVP7
+	 rqJBfyyis+nlmixBUJRl125fyqqRhYk/IDpdK9sKSnA1+MQvPwvgvc537EJeLDOq9ies2
+	 knNyhPe9H3ZHaSASqZRv5eVTAnP3Dbm8d16i8KMad7E4j/AnXtNmYxAUOHHCUS/inFUlp
+	 tHDTv+fDyfgXVuZYl7Uj7tK5WwPSQ8bIFCkoKxAGegkqeHQBUh3N7nr/PhVA5B2mbsHwD
+	 JlS9ruuCZQvzUg+gPRW0ZQMLa2R0N+qoow5TNR4zshPGll7dQOixGgoLPl8BctXISZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOZHIsIF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u1dLHzrd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84123606A322;
-	Fri,  4 Dec 2026 10:18:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18A8606A336;
+	Fri,  4 Dec 2026 10:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOZHIsIF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0419F1F000CE;
-	Fri,  4 Dec 2026 10:18:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u1dLHzrd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39FCF1F00897;
+	Fri,  4 Dec 2026 10:18:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379488;
-	bh=UObHKKSiskq9PXAz1SWkRr+kUvvQblzapw/Zpbo58Aw=;
+	s=korg; t=1796379490;
+	bh=CJQcGswVNpJ9qc/P8gEcWhw0nANNIdZ7El5hPhFqbgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AOZHIsIFjgjrjkIyzZoLaOUQz/h17RiuiTrwCLUgFcUQe+Xwkg6gL8hDn9CIxjHcR
-	 483UMBtO1C4c5uVzyOdRxHpK/YvCgBpoWT+Z4kQw6zvLZSCSZJW0Y40qenbgefWgdk
-	 9QrCOvIjPDei5Ir7PUY8zgy3fubTv5Ob+DhzFxac=
+	b=u1dLHzrdC9MHSP5+VI3NWwuF0SgS+TjlzrawzpK93lPYXBnHGnPpl26bgxO6tFpMV
+	 6kntIFyMzIkIhxQcN8b6VYnMujEkqyRqAy+HmlQMtXniidI07wt/w4f4loGBNukdZk
+	 g5fG2595H2zR5rgz9q3Uh2CsuGZ5ZxIYogtZfS5c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	BoBppy <inkxiao12@gmail.com>,
+	Hui Peng <benquike@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0006/1167] bpf: Drop inet_conn_established from lsm sleepable hooks
-Date: Fri,  4 Dec 2026 18:50:33 +0900
-Message-ID: <20261204100702.216358924@linuxfoundation.org>
+Subject: [PATCH 6.6 0015/1167] udf: validate vat20->lengthHeader and VAT inode size in udf_load_vat()
+Date: Fri,  4 Dec 2026 18:50:42 +0900
+Message-ID: <20261204100702.444718409@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,37 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-The backport of commit beaf0e96b1da ("bpf: Drop task_to_inode and
-inet_conn_established from lsm sleepable hooks") to this tree removed
-only bpf_lsm_task_to_inode from sleepable_lsm_hooks.
-bpf_lsm_inet_conn_established is still listed there, although the hook
-is called from softirq context and cannot be used by sleepable LSM
-programs.
+From: Hui Peng <benquike@gmail.com>
 
-Remove it too, which completes the backport.
+[ Upstream commit 49f771d14578733a350c45e34e1bc6ad14f56952 ]
 
-Fixes: 26b380a3ca0b ("bpf: Drop task_to_inode and inet_conn_established from lsm sleepable hooks")
-Reported-by: BoBppy <inkxiao12@gmail.com>
+In udf_load_vat() (fs/udf/super.c), validate that vat20->lengthHeader is
+at least sizeof(struct virtualAllocationTable20) and does not exceed the
+mapped buffer or VAT inode size so computing the VAT table pointer and
+entry count cannot underflow or read out of bounds.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://patch.msgid.link/20260919222600.3793513-1-benquike@gmail.com
+Signed-off-by: Hui Peng <benquike@gmail.com>
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/bpf_lsm.c | 4 ----
- 1 file changed, 4 deletions(-)
+ fs/udf/super.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index 7904513373672..411622162659e 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -305,10 +305,6 @@ BTF_ID(func, bpf_lsm_file_lock)
- BTF_ID(func, bpf_lsm_file_open)
- BTF_ID(func, bpf_lsm_file_receive)
+diff --git a/fs/udf/super.c b/fs/udf/super.c
+index 9f2b319a754b5..3263b57d61fc6 100644
+--- a/fs/udf/super.c
++++ b/fs/udf/super.c
+@@ -1297,6 +1297,12 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
+ 			(sbi->s_vat_inode->i_size - 36) >> 2;
+ 	} else if (map->s_partition_type == UDF_VIRTUAL_MAP20) {
+ 		vati = UDF_I(sbi->s_vat_inode);
++		if (sbi->s_vat_inode->i_size <
++		    sizeof(struct virtualAllocationTable20)) {
++			udf_err(sb, "Too short VAT inode size %lld\n",
++				sbi->s_vat_inode->i_size);
++			return -EFSCORRUPTED;
++		}
+ 		if (vati->i_alloc_type != ICBTAG_FLAG_AD_IN_ICB) {
+ 			int err = 0;
  
--#ifdef CONFIG_SECURITY_NETWORK
--BTF_ID(func, bpf_lsm_inet_conn_established)
--#endif /* CONFIG_SECURITY_NETWORK */
--
- BTF_ID(func, bpf_lsm_inode_create)
- BTF_ID(func, bpf_lsm_inode_free_security)
- BTF_ID(func, bpf_lsm_inode_getattr)
+@@ -1314,8 +1320,12 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
+ 
+ 		map->s_type_specific.s_virtual.s_start_offset =
+ 			le16_to_cpu(vat20->lengthHeader);
+-		if (map->s_type_specific.s_virtual.s_start_offset
+-		    > sbi->s_vat_inode->i_size) {
++		if (map->s_type_specific.s_virtual.s_start_offset <
++				sizeof(struct virtualAllocationTable20) ||
++		    map->s_type_specific.s_virtual.s_start_offset >
++				sb->s_blocksize ||
++		    map->s_type_specific.s_virtual.s_start_offset >
++				sbi->s_vat_inode->i_size) {
+ 			udf_err(sb, "Corrupted VAT header length %u (VAT inode size %lld)\n",
+ 				map->s_type_specific.s_virtual.s_start_offset,
+ 				sbi->s_vat_inode->i_size);
 -- 
 2.53.0
 
