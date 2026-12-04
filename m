@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385014;
-	b=V+4Q0Z4A4kt2z7cyn5Euy1OuFvZK1A/JyXMm/RTOhRBiayA6nBuv/J1npnMPcgNRneui
-	 cTMvo4eovp5hBJsOLpriHeOpnbPxSdpgHZmz5s8yOmzp+V1EVIpLY78UT3nlNyWKsNZPw
-	 7Rhe+Q03iopnyEKGcX2SPDPrlAddmS0C5Mk8IVy2wU0seni49bChFkOgRNCpJiL85md9C
-	 /J9BaztKzMeP8btbF9qy6dm2DqfofbeA7nP7U1cGjBDlltZaX2gtl/Z1n792fVXSSQ7Nr
-	 mIJVnnztLyxh3w+/hS5x8VzVG4tvUh7KLC2p9tjk1qa9gQF0kwXWjuQT7WOz/BbGgdw==
+	t=1796385017;
+	b=RhOg6n0VAldtdQgDwBuPgcos8zhyGsRb1BG/Hg4mpjGFRMG2Ayvtx2o5XxkvRrS3E4Zv
+	 1KBDhLsO0Cooic6mgk5AkjlGSp/ssSDor1ZCjthI6JJIa22Fek3YoRFYccHTzYCt1EUqV
+	 AUnFhuszg0hx9IdYMzCuWZ0Lz7m/Ei5YlNX3qYKhcB8gSlrAQTi5pOMIGmG3bNEdDonKb
+	 xB2wpzbL1qQpNZ+VzORQRmvJC7fGDhsnL/PjlLuZ8vmjcL2rKzo+wEWI8ODV5NpYy+Nb/
+	 LtjU6CNBn4wRkesoEVwYKib82sxYKmwtCmjsVGN8NC/YM3dnKBIa+FABlhF21aT6AXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TxZ+XiXd46KE7dPtdbzuH1X7aTaguBrRRRdNFiTMldo=;
-	b=gIMp9yiufENKpoNEpCAapT5KPI++uBJEHSuJIeS87j1e1CBf6EMLxGLmu2KMCRBRbKPC
-	 qKjKAJBQ10z+YsMWPHEwAGFNYlOPq23/j1WGmFjfu1o3ATQkqGoKhX2Qw88DEPv4zuZdc
-	 riCHR8XHDcYvMyMqPW0rwnzfNhoNAsciG5gZHEZcBGhlkric+fl/B9bA1s4yHaWQPHxmR
-	 iCZkXykA6ad4gvqMrWssmbO6qxKR0rC0OonbP07xVt4AjghLaGvdNm8HOQrh4xVkEw2MZ
-	 1f+12LWRCekzKF+BkxVUUdUwDDxfAFzygTu5dtSzGuk0gFGKU1lAjw9JvcsR3rTqhXA==
+	bh=s/bFUn7/5EtaHAFLDaQcjYoRXX1g77K1x2aSgTxDzMQ=;
+	b=aiTSfoMEs1klktpbF5vDOOXGlZsBjadBCxbjIGP/ek9edc32UD8eGAJFA9WJAsN2pYES
+	 4y7FHrelW5h4dJSBLO3dCVE3aRbi4y2BQjuLB8h4BA2qdfflhlYo/yGrTMmmmMh4i0ZuS
+	 J1Ig+VxoM8V5UIZ29XgzNShfTO2tdiEhNjFaO0rNFjs/6mcokkMiVPSDPkdoTQ1bmMAct
+	 ciujM6frFUzzSwK0EjWhVkCaNdK1OukjUkCXPtIQY1Dsdl9CB4xoouh7EXlBRPsGfcUQO
+	 8oOxOEWuhvUh6AJCJgexCmCLoG6O1oHwWE0SZyYiX1y4x+rfRwY4MLC7s5OeDRht92w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iFgWzX90;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1GPhGZoo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40631606A332;
-	Fri,  4 Dec 2026 11:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06229606A339;
+	Fri,  4 Dec 2026 11:50:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iFgWzX90
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BCC81F00897;
-	Fri,  4 Dec 2026 11:50:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1GPhGZoo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2937A1F00936;
+	Fri,  4 Dec 2026 11:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385013;
-	bh=TxZ+XiXd46KE7dPtdbzuH1X7aTaguBrRRRdNFiTMldo=;
+	s=korg; t=1796385016;
+	bh=s/bFUn7/5EtaHAFLDaQcjYoRXX1g77K1x2aSgTxDzMQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iFgWzX902I79OPK5mVPrS9dhK78ar9+jd7R0MARWs/DNp9LCN4OwOhtgFxiaAAJFF
-	 tkjJqZC/JA0PEG+SdSic+3ZEAtXhULRYV5YGG3xebiyygZczN6cyOVWa61zDHp5TUn
-	 m0f+zFjCpvNtpw7CV1rlYFEi2VlOHyvv0CwtUs+0=
+	b=1GPhGZooHNl2nNqqLQMQPZyEN2q8zQxohkoHLctfcgghBNeJxpsYlr7+QEcCzcNMW
+	 3mvRlEFRMNFB18/q94mqYJzmscPWU+9IqenoO8Ut6FTPWEYFDUk/iat9b3lzicOU3v
+	 xiSMNO4uKgCUvV3SaziSD+cW2YrpDHGjAziJnIgQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0385/1167] ALSA: hda: Use linked list for jack table
-Date: Fri,  4 Dec 2026 18:56:52 +0900
-Message-ID: <20261204100712.048251174@linuxfoundation.org>
+Subject: [PATCH 6.6 0386/1167] ALSA: hda: Dont free card at probe error in vga_switcheroo handler
+Date: Fri,  4 Dec 2026 18:56:53 +0900
+Message-ID: <20261204100712.075035549@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,305 +70,116 @@ Content-Transfer-Encoding: 8bit
 
 From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 5676e013f16ac4b616d433af24647d0ce4b067aa ]
+[ Upstream commit 7e1ad3c55baa80399f1727dfd2303fa4d1558d9a ]
 
-So far we've used snd_array infrastructure for managing the
-hda_jack_tbl elements, but it turned out that this may lead to a UAF
-when a different order of destruction procedure is applied; namely,
-each hda_jack_tbl object creates a snd_jack object and sets the
-private_data pointing to the hda_jack_tbl, and private_free to release
-it.  It looks harmless, but since snd_array may reallocate the whole
-table at growing, the formerly referred jack pointer may become stale.
+The vga_switcheroo handler azx_vs_set_state() calls
+azx_probe_contine() for enabling the audio, and if an error happens
+during the probe, azx_probe_continue() releases its associated sound
+card object at the error path.  The card release procedure includes
+the call of vga_switcheroo_unregister_client(), and this triggers the
+vgasr_mutex lock again that had been already held by the caller
+(vga_switcheroo_process_delayed_switch()) -- leading to a deadlock.
 
-Fortunately, currently there is no call pattern that triggers this
-issue, so it's only hypothetical, but we should address it in anyway.
+(Moreover, the card release will cause a potential UAF at the error
+message in azx_vs_set_state() since the card object is already gone;
+this was the original report by Sashiko.)
 
-There are several ways to address this, and at this time, we rather
-redesign the hda_jack_tbl allocations: instead of snd_array(), do a
-normal kmalloc() + linked list.  There will be more kmalloc calls than
-the original code, but as the number of jacks are usually at most
-handful, it must not be a problem.  This change allows us the
-persistent jack pointer, so no stale pointer access can happen any
-longer.
+For avoiding the unneeded crash, it's better to avoid the card release
+in this error path, so we make azx_probe_continue() behaving
+conditionally.  In return, set hda->init_failed flag, so that any
+further (re-)attempts will be filtered after that point.
 
-This also fixes another reported issue about the stale jack pointer
-reference in snd_hda_jack_tbl_new(), too.
+The check of hda->init_failed is dropped from azx_vs_can_switch().
+It's because otherwise vga_switcheroo can't be switched to turn off
+GPU once when a probe error happens at the audio side.
 
-Fixes: 31ef22579302 ("ALSA: hda - Integrate input-jack stuff into kctl-jack")
+Fixes: 39173303c838 ("ALSA: hda: Free card instance properly at probe errors")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261007213728.155092-1-tiwai%40suse.de
+Link: https://patch.msgid.link/20261007223448.172443-1-tiwai@suse.de
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261007171057.7462-1-tiwai@suse.de
-[ sashal: Replaced kzalloc_obj(*jack) with kzalloc(sizeof(*jack), GFP_KERNEL), dropped the missing struct hda_codec_ops context line, and kept the older SOF wake_enable body with only the jacktbl_used rename. ]
+[ sashal: added a free_on_error parameter to azx_probe_continue() and updated azx_firmware_cb() to pass true, since this tree still has that third caller. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/sound/hda_codec.h       |  6 ++-
- sound/pci/hda/hda_codec.c       |  1 -
- sound/pci/hda/hda_jack.c        | 79 ++++++++++++++++++---------------
- sound/pci/hda/hda_jack.h        |  1 +
- sound/soc/sof/intel/hda-codec.c |  4 +-
- 5 files changed, 51 insertions(+), 40 deletions(-)
+ sound/pci/hda/hda_intel.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/include/sound/hda_codec.h b/include/sound/hda_codec.h
-index de9fdfe35447a..0a7d13ede7977 100644
---- a/include/sound/hda_codec.h
-+++ b/include/sound/hda_codec.h
-@@ -27,6 +27,7 @@ struct hda_beep;
- struct hda_codec;
- struct hda_pcm;
- struct hda_pcm_stream;
-+struct hda_jack_tbl;
+diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
+index abef69c82a645..6cf99154e528c 100644
+--- a/sound/pci/hda/hda_intel.c
++++ b/sound/pci/hda/hda_intel.c
+@@ -1178,7 +1178,7 @@ static const struct dev_pm_ops azx_pm = {
+ #endif /* CONFIG_PM */
  
- /*
-  * codec bus
-@@ -274,7 +275,8 @@ struct hda_codec {
- 				 struct hda_codec *codec, hda_nid_t nid);
  
- 	/* jack detection */
--	struct snd_array jacktbl;
-+	struct hda_jack_tbl *jacktbl, *jacktbl_last; /* linked list head/tail */
-+	int jacktbl_used; /* number of jacktbl elements */
- 	unsigned long jackpoll_interval; /* In jiffies. Zero means no poll, rely on unsol events */
- 	struct delayed_work jackpoll_work;
+-static int azx_probe_continue(struct azx *chip);
++static int azx_probe_continue(struct azx *chip, bool free_on_error);
  
-@@ -506,7 +508,7 @@ static inline void snd_hda_set_power_save(struct hda_bus *bus, int delay) {}
- 
- static inline bool hda_codec_need_resume(struct hda_codec *codec)
- {
--	return !codec->relaxed_resume && codec->jacktbl.used;
-+	return !codec->relaxed_resume && codec->jacktbl_used;
- }
- 
- /*
-diff --git a/sound/pci/hda/hda_codec.c b/sound/pci/hda/hda_codec.c
-index a267724f631bb..0895d428e4591 100644
---- a/sound/pci/hda/hda_codec.c
-+++ b/sound/pci/hda/hda_codec.c
-@@ -942,7 +942,6 @@ snd_hda_codec_device_init(struct hda_bus *bus, unsigned int codec_addr,
- 	snd_array_init(&codec->driver_pins, sizeof(struct hda_pincfg), 16);
- 	snd_array_init(&codec->cvt_setups, sizeof(struct hda_cvt_setup), 8);
- 	snd_array_init(&codec->spdif_out, sizeof(struct hda_spdif_out), 16);
--	snd_array_init(&codec->jacktbl, sizeof(struct hda_jack_tbl), 16);
- 	snd_array_init(&codec->verbs, sizeof(struct hda_verb *), 8);
- 	INIT_LIST_HEAD(&codec->conn_list);
- 	INIT_LIST_HEAD(&codec->pcm_list_head);
-diff --git a/sound/pci/hda/hda_jack.c b/sound/pci/hda/hda_jack.c
-index 8c25c7d81128b..1ff67f839ce43 100644
---- a/sound/pci/hda/hda_jack.c
-+++ b/sound/pci/hda/hda_jack.c
-@@ -70,12 +70,11 @@ static u32 read_pin_sense(struct hda_codec *codec, hda_nid_t nid, int dev_id)
- struct hda_jack_tbl *
- snd_hda_jack_tbl_get_mst(struct hda_codec *codec, hda_nid_t nid, int dev_id)
- {
--	struct hda_jack_tbl *jack = codec->jacktbl.list;
--	int i;
-+	struct hda_jack_tbl *jack;
- 
--	if (!nid || !jack)
-+	if (!nid)
- 		return NULL;
--	for (i = 0; i < codec->jacktbl.used; i++, jack++)
-+	for (jack = codec->jacktbl; jack; jack = jack->next)
- 		if (jack->nid == nid && jack->dev_id == dev_id)
- 			return jack;
- 	return NULL;
-@@ -92,12 +91,11 @@ struct hda_jack_tbl *
- snd_hda_jack_tbl_get_from_tag(struct hda_codec *codec,
- 			      unsigned char tag, int dev_id)
- {
--	struct hda_jack_tbl *jack = codec->jacktbl.list;
--	int i;
-+	struct hda_jack_tbl *jack;
- 
--	if (!tag || !jack)
-+	if (!tag)
- 		return NULL;
--	for (i = 0; i < codec->jacktbl.used; i++, jack++)
-+	for (jack = codec->jacktbl; jack; jack = jack->next)
- 		if (jack->tag == tag && jack->dev_id == dev_id)
- 			return jack;
- 	return NULL;
-@@ -107,12 +105,11 @@ EXPORT_SYMBOL_GPL(snd_hda_jack_tbl_get_from_tag);
- static struct hda_jack_tbl *
- any_jack_tbl_get_from_nid(struct hda_codec *codec, hda_nid_t nid)
- {
--	struct hda_jack_tbl *jack = codec->jacktbl.list;
--	int i;
-+	struct hda_jack_tbl *jack;
- 
--	if (!nid || !jack)
-+	if (!nid)
- 		return NULL;
--	for (i = 0; i < codec->jacktbl.used; i++, jack++)
-+	for (jack = codec->jacktbl; jack; jack = jack->next)
- 		if (jack->nid == nid)
- 			return jack;
- 	return NULL;
-@@ -136,12 +133,19 @@ snd_hda_jack_tbl_new(struct hda_codec *codec, hda_nid_t nid, int dev_id)
- 
- 	if (jack)
- 		return jack;
--	jack = snd_array_new(&codec->jacktbl);
-+	jack = kzalloc(sizeof(*jack), GFP_KERNEL);
- 	if (!jack)
- 		return NULL;
- 	jack->nid = nid;
- 	jack->dev_id = dev_id;
- 	jack->jack_dirty = 1;
-+	if (!codec->jacktbl)
-+		codec->jacktbl = jack;
-+	else
-+		codec->jacktbl_last->next = jack;
-+	codec->jacktbl_last = jack;
-+	codec->jacktbl_used++;
-+
- 	if (existing_nid_jack) {
- 		jack->tag = existing_nid_jack->tag;
- 
-@@ -152,7 +156,7 @@ snd_hda_jack_tbl_new(struct hda_codec *codec, hda_nid_t nid, int dev_id)
- 		 */
- 		jack->jack_detect = existing_nid_jack->jack_detect;
- 	} else {
--		jack->tag = codec->jacktbl.used;
-+		jack->tag = codec->jacktbl_used;
- 	}
- 
- 	return jack;
-@@ -160,10 +164,9 @@ snd_hda_jack_tbl_new(struct hda_codec *codec, hda_nid_t nid, int dev_id)
- 
- void snd_hda_jack_tbl_disconnect(struct hda_codec *codec)
- {
--	struct hda_jack_tbl *jack = codec->jacktbl.list;
--	int i;
-+	struct hda_jack_tbl *jack;
- 
--	for (i = 0; i < codec->jacktbl.used; i++, jack++) {
-+	for (jack = codec->jacktbl; jack; jack = jack->next) {
- 		if (!codec->bus->shutdown && jack->jack)
- 			snd_device_disconnect(codec->card, jack->jack);
- 	}
-@@ -171,22 +174,31 @@ void snd_hda_jack_tbl_disconnect(struct hda_codec *codec)
- 
- void snd_hda_jack_tbl_clear(struct hda_codec *codec)
- {
--	struct hda_jack_tbl *jack = codec->jacktbl.list;
--	int i;
-+	struct hda_jack_tbl *jack, *jack_next;
- 
--	for (i = 0; i < codec->jacktbl.used; i++, jack++) {
-+	for (jack = codec->jacktbl; jack; jack = jack_next) {
- 		struct hda_jack_callback *cb, *next;
- 
--		/* free jack instances manually when clearing/reconfiguring */
--		if (!codec->bus->shutdown && jack->jack)
--			snd_device_free(codec->card, jack->jack);
-+		jack_next = jack->next;
-+
-+		if (jack->jack) {
-+			/* fingers away from stale data */
-+			jack->jack->private_data = NULL;
-+			jack->jack->private_free = NULL;
-+			/* free jack instances manually when clearing/reconfiguring */
-+			if (!codec->bus->shutdown)
-+				snd_device_free(codec->card, jack->jack);
-+		}
- 
- 		for (cb = jack->callback; cb; cb = next) {
- 			next = cb->next;
- 			kfree(cb);
+ #ifdef SUPPORT_VGA_SWITCHEROO
+ static struct pci_dev *get_bound_vga(struct pci_dev *pci);
+@@ -1205,8 +1205,10 @@ static void azx_vs_set_state(struct pci_dev *pci,
+ 		if (!disabled) {
+ 			dev_info(chip->card->dev,
+ 				 "Start delayed initialization\n");
+-			if (azx_probe_continue(chip) < 0)
++			if (azx_probe_continue(chip, false) < 0) {
++				hda->init_failed = 1;
+ 				dev_err(chip->card->dev, "initialization error\n");
++			}
  		}
-+		kfree(jack);
+ 	} else {
+ 		dev_info(chip->card->dev, "%s via vga_switcheroo\n",
+@@ -1245,8 +1247,6 @@ static bool azx_vs_can_switch(struct pci_dev *pci)
+ 	struct hda_intel *hda = container_of(chip, struct hda_intel, chip);
+ 
+ 	wait_for_completion(&hda->probe_wait);
+-	if (hda->init_failed)
+-		return false;
+ 	if (chip->disabled || !hda->probe_continued)
+ 		return true;
+ 	if (snd_hda_lock_devices(&chip->bus))
+@@ -1740,7 +1740,7 @@ static void azx_check_snoop_available(struct azx *chip)
+ static void azx_probe_work(struct work_struct *work)
+ {
+ 	struct hda_intel *hda = container_of(work, struct hda_intel, probe_work.work);
+-	azx_probe_continue(&hda->chip);
++	azx_probe_continue(&hda->chip, true);
+ }
+ 
+ static int default_bdl_pos_adj(struct azx *chip)
+@@ -2059,7 +2059,7 @@ static void azx_firmware_cb(const struct firmware *fw, void *context)
+ 		dev_err(card->dev, "Cannot load firmware, continue without patching\n");
+ 	if (!chip->disabled) {
+ 		/* continue probing */
+-		azx_probe_continue(chip);
++		azx_probe_continue(chip, true);
  	}
--	snd_array_free(&codec->jacktbl);
-+
-+	codec->jacktbl = codec->jacktbl_last = NULL;
-+	codec->jacktbl_used = 0;
  }
- 
- #define get_jack_plug_state(sense) !!(sense & AC_PINSENSE_PRESENCE)
-@@ -232,10 +244,9 @@ static void jack_detect_update(struct hda_codec *codec,
-  */
- void snd_hda_jack_set_dirty_all(struct hda_codec *codec)
- {
--	struct hda_jack_tbl *jack = codec->jacktbl.list;
--	int i;
-+	struct hda_jack_tbl *jack;
- 
--	for (i = 0; i < codec->jacktbl.used; i++, jack++)
-+	for (jack = codec->jacktbl; jack; jack = jack->next)
- 		if (jack->nid)
- 			jack->jack_dirty = 1;
- }
-@@ -472,19 +483,17 @@ EXPORT_SYMBOL_GPL(snd_hda_jack_set_button_state);
- void snd_hda_jack_report_sync(struct hda_codec *codec)
- {
- 	struct hda_jack_tbl *jack;
--	int i, state;
-+	int state;
- 
- 	/* update all jacks at first */
--	jack = codec->jacktbl.list;
--	for (i = 0; i < codec->jacktbl.used; i++, jack++)
-+	for (jack = codec->jacktbl; jack; jack = jack->next)
- 		if (jack->nid)
- 			jack_detect_update(codec, jack);
- 
- 	/* report the updated jacks; it's done after updating all jacks
- 	 * to make sure that all gating jacks properly have been set
- 	 */
--	jack = codec->jacktbl.list;
--	for (i = 0; i < codec->jacktbl.used; i++, jack++)
-+	for (jack = codec->jacktbl; jack; jack = jack->next)
- 		if (jack->nid) {
- 			if (!jack->jack || jack->block_report)
- 				continue;
-@@ -752,10 +761,10 @@ EXPORT_SYMBOL_GPL(snd_hda_jack_unsol_event);
-  */
- void snd_hda_jack_poll_all(struct hda_codec *codec)
- {
--	struct hda_jack_tbl *jack = codec->jacktbl.list;
--	int i, changes = 0;
-+	struct hda_jack_tbl *jack;
-+	int changes = 0;
- 
--	for (i = 0; i < codec->jacktbl.used; i++, jack++) {
-+	for (jack = codec->jacktbl; jack; jack = jack->next) {
- 		unsigned int old_sense;
- 		if (!jack->nid || !jack->jack_dirty || jack->phantom_jack)
- 			continue;
-diff --git a/sound/pci/hda/hda_jack.h b/sound/pci/hda/hda_jack.h
-index ff7d289c034bf..26bfaae393568 100644
---- a/sound/pci/hda/hda_jack.h
-+++ b/sound/pci/hda/hda_jack.h
-@@ -44,6 +44,7 @@ struct hda_jack_tbl {
- 	int type;
- 	int button_state;
- 	struct snd_jack *jack;
-+	struct hda_jack_tbl *next;
+ #endif
+@@ -2305,7 +2305,7 @@ static const unsigned int azx_max_codecs[AZX_NUM_DRIVERS] = {
+ 	[AZX_DRIVER_TERA] = 1,
  };
  
- struct hda_jack_keymap {
-diff --git a/sound/soc/sof/intel/hda-codec.c b/sound/soc/sof/intel/hda-codec.c
-index 0bb9e547127ba..a33c00c093d14 100644
---- a/sound/soc/sof/intel/hda-codec.c
-+++ b/sound/soc/sof/intel/hda-codec.c
-@@ -84,7 +84,7 @@ void hda_codec_jack_wake_enable(struct snd_sof_dev *sdev, bool enable)
+-static int azx_probe_continue(struct azx *chip)
++static int azx_probe_continue(struct azx *chip, bool free_on_error)
+ {
+ 	struct hda_intel *hda = container_of(chip, struct hda_intel, chip);
+ 	struct hdac_bus *bus = azx_bus(chip);
+@@ -2416,10 +2416,12 @@ static int azx_probe_continue(struct azx *chip)
  
- 	if (enable) {
- 		list_for_each_codec(codec, hbus)
--			if (codec->jacktbl.used)
-+			if (codec->jacktbl_used)
- 				mask |= BIT(codec->core.addr);
+ out_free:
+ 	if (err < 0) {
+-		pci_set_drvdata(pci, NULL);
+ 		if (hda->vga_switcheroo_registered)
+ 			dev_warn(&pci->dev, "GPU sound probed, but not operational: please add a quirk to driver_denylist\n");
+-		snd_card_free(chip->card);
++		if (free_on_error) {
++			pci_set_drvdata(pci, NULL);
++			snd_card_free(chip->card);
++		}
+ 		return err;
  	}
  
-@@ -107,7 +107,7 @@ void hda_codec_jack_check(struct snd_sof_dev *sdev)
- 		 * Wake up all jack-detecting codecs regardless whether an event
- 		 * has been recorded in STATESTS
- 		 */
--		if (codec->jacktbl.used)
-+		if (codec->jacktbl_used)
- 			pm_request_resume(&codec->core.dev);
- }
- EXPORT_SYMBOL_NS_GPL(hda_codec_jack_check, SND_SOC_SOF_HDA_AUDIO_CODEC);
 -- 
 2.53.0
 
