@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379802;
-	b=0HEtjxzlBEnGwFS3qJ5thQTlWktFvECWzA2UZEPJTaxqA9hK5+7olMo5ht4VzivO3GHT
-	 bE4FiDi/8s9uojOjFo1+yFYBMMMNsN6bOq7aRXFgd/+QZuH7OWYKF/e/kk4/EiF1u0M/w
-	 YJqH1hkHdjeA6J/jYnFqJhbdL0B+d73/ti9ExImA0elUuwjb2Xq1/8MDnFgAGPOzTroWS
-	 C9kNXS95pYS2BRbJYwSisMpdUkXvuc1zoZwfuGAjMWs3Zcw2eQj5EOmjE7WbBl4bxtgjb
-	 ZpLfQX4A4PgcRm36xsUMsASfYwY36ItHE5OqspFEQZh9bwp4mTeehf0vAs/Lk9jVldg==
+	t=1796379804;
+	b=Qp4utTGqQNNOXo02kCw/pmpMwMkNw8iOsAf+2s0Quru0UC7Mzn3cGZtpo3lv5zvw8awi
+	 YUP3M+3qLwr1FFo74FP3rRJxqqePqd91hHLnaV4/Gw+TEy1r6hbAW9BqiwYaxswKr0fDW
+	 khXecy/vsTWUvo+O9sGNEtcM4eM73v0yz4PxNqEg6LSBBzVH9jMKF+qB+RoMB1PdAaga4
+	 xZpgHJ4plY6z/qK6f8KlCqObHTmoqT2vIUByUt7/V5/liF02XyUHf8IizdX+PHAmPKQOS
+	 dXde9OcCN4N/BAOl04dWZbXSQv4R5X7KOKtiSci9/kvSSNNGuhrTKNEUC5Yxl3jppuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=umxiElcD7yr37R/wfZwFITwdcZWfkPYjr2QwloEEIj0=;
-	b=nvUtzDpILBFE0G2X2AyZSO0GcFcHU65X+AlyYEUQ6JGT6+XZ8Z/aErHflAeTwMuFhKPU
-	 EAPnq5PDnuHIcxXZY5rQafbNizPW6BwHih9G8By8E3DHSbGeGtISs52GCYrxBCwqei4iz
-	 CHYYJWzy8KUc/cNMSpgGimBLuabmkDZOj8lGf3DwVp9lb5ZP71lCK/YXzpuk9QLga1wPc
-	 or+njrL7madvw0Fg3iLZCm+xWA3QSOdcWHtBzag0w2oNZHTqHJooZ9zRBeyXF0ElZVnwl
-	 yIV5WyAOtMJbHdr2BJVqCEu4r3nguhF9z5cJGPdIyJnBf2xiMOamRGbRJB0P8Zb2jtw==
+	bh=p4wLVp9P1IS4u8kNVRyIkoh24A9+fi1v/l6BOVHuMt4=;
+	b=T0zC8nIbzHFQyfvZ/X4zq7RtnYef7jBdzwIMKpOtwKbCYXK58OUrpOJa3e6G28LlpltP
+	 Awx5JJZJLTA3iqlTPQPzpf7e0gbU4GUgN1Ij+XHOMV5PB0Y3WSN1nkSAx+/XonS8hB7g6
+	 2/If9XBttwCS3LNheXvpEMTfOwXyL9ekDqjaSzZ4QxtDM7RwxnHN3rvZw1YMmq+suUWX2
+	 0fao5Nwts/TCMsHqsN8t/MaOeg6XVupSj4L7QjaybPnWUzk0/cNnIonzYfk6sWoarF0fX
+	 RIy1IZ5saVQJ1q5gpqbdk8o+FjPBSSYJnKsk9UrRSyfyq5yKybp/ghU9RFAo0ClUMZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1f6PvLtn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="u7BLfnT/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA3D606A322;
-	Fri,  4 Dec 2026 10:23:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2412606A322;
+	Fri,  4 Dec 2026 10:23:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1f6PvLtn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC3B01F000CE;
-	Fri,  4 Dec 2026 10:23:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u7BLfnT/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45BA61F00897;
+	Fri,  4 Dec 2026 10:23:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379802;
-	bh=umxiElcD7yr37R/wfZwFITwdcZWfkPYjr2QwloEEIj0=;
+	s=korg; t=1796379804;
+	bh=p4wLVp9P1IS4u8kNVRyIkoh24A9+fi1v/l6BOVHuMt4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1f6PvLtnjiryKC5bGIaVPTxOPJTQUUdUgI/owS7Y+a9Ee2dgfywdzA7yySehRtfjv
-	 aFhFar7tIi6FQFnmrIgNC18Bn72LyHt639pzzzt0Ove0r70LpRcb41nIkIeGhA++MA
-	 i0JcsArwzAAEyIJC9/9Xp/GGDX7oma1mCs1pWU8E=
+	b=u7BLfnT/BVDOUiZ4n/rTsGaGH/6SWwsxQp/HIlEqDkdqnYpwQRws6PDI253wCNhcD
+	 zKfpqwzoYP94AQAnO/+7yXAm3O5ZNcggYCbjTkAZnrfk3TFe9ZPiI8+58D5sdU523P
+	 7kkckqiTzZFxZ+Q8exqBLERtnsu0MeUGBVDEg7DA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Anton Lundin <glance@ac2.se>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 066/555] watchdog: rzv2h: Use pm_runtime_put_sync()
-Date: Fri,  4 Dec 2026 19:01:49 +0900
-Message-ID: <20261204100609.780244980@linuxfoundation.org>
+Subject: [PATCH 6.12 067/555] hwmon: (nct6775) Handle dual use registers
+Date: Fri,  4 Dec 2026 19:01:50 +0900
+Message-ID: <20261204100609.805710997@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,40 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+From: Anton Lundin <glance@ac2.se>
 
-[ Upstream commit ca800e625d18a9f5b19f94ab837ceb3fccdca22f ]
+[ Upstream commit ca1abdd1a9b9ce51713a18c8905bf10579533c3b ]
 
-pm_runtime_put() may trigger the idle check after pm_runtime_disable()
-is run as part of devm_pm_runtime_enable()'s cleanup action, leaving
-runtime PM active.
+The REG_TARGET register has different meaning, depending on if pwm is in
+thermal_cruise or speed_cruise.
 
-Use pm_runtime_put_sync() to ensure the idle check runs synchronously.
+This means we can't assume it's always word sized, so we need to handle
+it differently depending on which mode we're in.
 
-Fixes: f6febd0a30b6e ("watchdog: Add Watchdog Timer driver for RZ/V2H(P)")
+The code already does this, but the register was configured as word
+sized for the speed_cruise mode, which would do the wrong thing in
+thermal_cruise mode.
+
+Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
+Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
+Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Link: https://patch.msgid.link/20261001165201.763882-3-prabhakar.mahadev-lad.rj@bp.renesas.com
+Signed-off-by: Anton Lundin <glance@ac2.se>
+Link: https://patch.msgid.link/20261109082511.851377-2-glance@ac2.se
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Replaced pm_runtime_put() with pm_runtime_put_sync() only in rzv2h_wdt_stop(), dropping the RZ/T2H-only hunk and its context lines because that support is absent here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/rzv2h_wdt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hwmon/nct6775-core.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/watchdog/rzv2h_wdt.c b/drivers/watchdog/rzv2h_wdt.c
-index 2342e29962d23..1ad1c326084fb 100644
---- a/drivers/watchdog/rzv2h_wdt.c
-+++ b/drivers/watchdog/rzv2h_wdt.c
-@@ -140,7 +140,7 @@ static int rzv2h_wdt_stop(struct watchdog_device *wdev)
- 	if (ret)
- 		return ret;
- 
--	pm_runtime_put(wdev->parent);
-+	pm_runtime_put_sync(wdev->parent);
- 
- 	return 0;
- }
+diff --git a/drivers/hwmon/nct6775-core.c b/drivers/hwmon/nct6775-core.c
+index ce2cf1f229004..ed17b00433109 100644
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -1152,14 +1152,12 @@ bool nct6775_reg_is_word_sized(struct nct6775_data *data, u16 reg)
+ 	case nct6106:
+ 		return reg == 0x20 || reg == 0x22 || reg == 0x24 ||
+ 		  (reg >= 0x59 && reg < 0x69 && (reg & 1)) ||
+-		  reg == 0xe0 || reg == 0xe2 || reg == 0xe4 ||
+-		  reg == 0x111 || reg == 0x121 || reg == 0x131;
++		  reg == 0xe0 || reg == 0xe2 || reg == 0xe4;
+ 	case nct6116:
+ 		return reg == 0x20 || reg == 0x22 || reg == 0x24 ||
+ 		  reg == 0x26 || reg == 0x28 || reg == 0x59 || reg == 0x5b ||
+ 		  reg == 0xe0 || reg == 0xe2 || reg == 0xe4 || reg == 0xe6 ||
+-		  reg == 0xe8 || reg == 0x111 || reg == 0x121 || reg == 0x131 ||
+-		  reg == 0x191 || reg == 0x1a1;
++		  reg == 0xe8;
+ 	case nct6775:
+ 		return (((reg & 0xff00) == 0x100 ||
+ 		    (reg & 0xff00) == 0x200) &&
 -- 
 2.53.0
 
