@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384208;
-	b=IQO1N0SYkmetcX10XQkVaxz2hKYVDi+M/pglo+4KOISc12PkI2kKFZGbU6pq4FyxmCvx
-	 R4OS6jyjsgySfsQieiCjh5wxNFRYyNNWmpb2L9rNNoDgsnIVSZIdUBX0X8krI6g98wlZq
-	 h1v6k4REFW6bnBdRwDuFGUFmyyrH2F6edmVQK+o2qQvRS99vGiszdxRG7NYVoZNLas3zn
-	 jfhJX39zE2ZtZcgCl0zpWVTucly8eTThxyIK/31yuf0h4zzKDTYteJUDEUZ+VYrvQdu+h
-	 KSAQoF6+ZQeWrlwzAAyxS7eoeI+J3O09yTMIlw3hoqGIwnE8ZzvxOLNum7W73IwJfxg==
+	t=1796384210;
+	b=OZVgV4Ay4wlDThOMf+YC3xZsROxlThFbWiw1rYiQXgJMhwt5wNTmp3lhPgVKnDJfAMAD
+	 E4L3pai7CDU5zzSKadws/0ZHI6kqvE0v1aHOt75O+Z+JGPMTTkGNs6ln96eLUCrADhEQ4
+	 afzbI4EIhYo364n48IsljSHr9H/yTkPTVhkJ0yXyj+4BLoeH+yiFMUipqpRhWo2+Bj4rp
+	 5C/RLBGQRhAX+l09/HHoteEnqvAWVMd8KqkwOIiag4wHYCCR9SHcStXc8kPiwNFdEl6yA
+	 KV+sTH3xUs/wlrk6mXKusPNvmUdjImLgm9WRPAsmo09/qsIuIEQL+ZLDd9iIl+7gxZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384210;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f15LYYTd/NusMvNVdG3l7iHK+rtEejuLxao7nLOdKs8=;
-	b=UPyeXi6Za1Q/ejxVg2i7Gmq+0oPq5bIGQgSrioYcvr360aEFxfI6UqsDXjgCRLjVvCbo
-	 uW3ZJNwvLyHME9o+o6njgfww1Bw6hhKvq3HfcfXc92in64YGzHQhClGJEdVMjGcjVi4SW
-	 BLh7Vo7/WjU0Q5Aida4vWw12nwzhRjjeb2T8IFdoRVsA+nXRlgxMJFBBJ5PTcJvPxRUCK
-	 0PN6uDLgwg+ped8Fu9CkHQUuVMgW/zg5HyXGg7kyJrGd6xp/j0GZTwwDcIwXbaHjszAFx
-	 8MXVLlM2PvLavbxJHU1/efG8JxdLOSFfvIYVB+ApP+3oLDhX2Qpyk4lCtXaju4bacOA==
+	bh=nmm08f/+xUuecLYDjDLUyD46UvTkUtzBJiIv/ggF8BU=;
+	b=f7zp3sgYsA/m0ZLCZD0hVypwy3YBXHXwKn8OGI9qymKj1b3Tno+iYtzfJDUo+qrv1hLW
+	 ItVT9QDjl6y8s15cCK+iOnzjzzOgR1MtdsvTb2S9QXoZhjR3FDcQCka5VeiSVKYMAZMOH
+	 W0uE0uHeDDwledMB+FH+rEL/2+JIoCP+f6dxmn0Ab/A7Yh2XMPI/FEXU03hQWNi+aoMU1
+	 y2gVAizz1Vvfa2p8yeXRWXT6tmICk8ENSVFoXLlb90b732MNwM9hJrCs+hrmL/WCQpzzP
+	 i7qVKiRs+EStaYzKUQ5IBAqasxO5x9/JZrpZwOuTS1DCoShmwm9TGeHPna9L1dK4hlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PbzzAzb8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M77ah3D+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17CD606A322;
-	Fri,  4 Dec 2026 11:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139E8606A322;
+	Fri,  4 Dec 2026 11:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PbzzAzb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BDE21F000CE;
-	Fri,  4 Dec 2026 11:36:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M77ah3D+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819221F000C2;
+	Fri,  4 Dec 2026 11:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384207;
-	bh=f15LYYTd/NusMvNVdG3l7iHK+rtEejuLxao7nLOdKs8=;
+	s=korg; t=1796384209;
+	bh=nmm08f/+xUuecLYDjDLUyD46UvTkUtzBJiIv/ggF8BU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PbzzAzb8WewprdfBnsiOjsd0mgzju5F+/n64ybrVmsSvz0oFxoAHfI/bDYqtScZXk
-	 aYe1BZnQFmdaP3H/ARS+5+9sFHBd3gibdlNG7U5j2hvGXxMw89l/ArCvPJRCYs74/c
-	 shMRPxkYKjfG4O86GtjN83CMTfzOvSkq6vS8aBWs=
+	b=M77ah3D+aOceSpbZo+MvWZSmJedhnSy1j05bKdZeZ1EXdFiZRC1FYrigpafX1yO8X
+	 c6CcsN6tS6wRG5E5FbIep2hkwwb3uTVv/6KrTqHYOOYXUB89kVbN0OGZ7xv7VukKSB
+	 NhB77tZpc9SKJ+nB13j6a2QvfVrt1AEPRX5Jj3hE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 540/555] xfrm: interface: drop non-IP packets before pskb_inet_may_pull()
-Date: Fri,  4 Dec 2026 19:09:43 +0900
-Message-ID: <20261204100629.207309660@linuxfoundation.org>
+	stable@kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Chris J Arges <carges@cloudflare.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 541/555] net: prevent receive header offset overflow during decapsulation
+Date: Fri,  4 Dec 2026 19:09:44 +0900
+Message-ID: <20261204100629.247578691@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,71 +71,147 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shuai Liu <847807867@qq.com>
+From: Chris J Arges <carges@cloudflare.com>
 
-commit e509726660dd06ce107437aecf7c106c9d3fc1e7 upstream.
+[ Upstream commit b10c986f1769287270de248548476f6dc2275d59 ]
 
-AF_XDP sockets bound to an xfrm interface submit skbs with
-skb->protocol unset (0) and skb->network_header still 0 from the
-__alloc_skb() zero-initialization; skb_reserve() only moves data
-NET_SKB_PAD bytes into the headroom.
+Repeated decapsulation can leave skb->data far from skb->head while
+the remaining packet data is still valid. Since the skb header positions
+are 16-bit offsets, a later header update can truncate and make header
+access use unrelated bytes and eventually crash.
 
-Since commit 86de3a1118a16 ("xfrm: interface: validate the IP header
-on xmit"), xfrmi_xmit() calls pskb_inet_may_pull() unconditionally.
-For such a skb, pskb_inet_may_pull_reason() selects nhlen = 0 for the
-unknown protocol and pskb_may_pull_reason() receives
-len = skb_network_offset(skb) = network_header - data = -64, which as
-unsigned int exceeds INT_MAX and trips the
-DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason():
+Limit receive headroom to 32 KiB. This is well beyond the headroom of
+normal packets while allowing the networking stack to pull enough
+headers in a single pass without overflowing 16-bit header offsets.
 
-  WARNING: ./include/linux/skbuff.h:2856 at pskb_may_pull_reason [inline]
-  WARNING: ./include/linux/skbuff.h:3286 at pskb_network_may_pull_reason [inline]
-  WARNING: ./include/net/ip_tunnels.h:483 at pskb_inet_may_pull_reason [inline]
-  WARNING: ./include/net/ip_tunnels.h:488 at pskb_inet_may_pull [inline]
-  WARNING: ./include/net/ip_tunnels.h:488 at xfrmi_xmit+0x1844/0x1eb0
-    net/xfrm/xfrm_interface_core.c:534
-  RIP: 0010:pskb_may_pull_reason include/linux/skbuff.h:2856 [inline]
-  Call Trace:
-   __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:5164
-   __xsk_generic_xmit net/xdp/xsk.c:1288 [inline]
-   xsk_generic_xmit+0x27d8/0x47a0 net/xdp/xsk.c:1344
-   xsk_poll+0x326/0x670 net/xdp/xsk.c:1472
+Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check
+protects nested IPIP and GRE. FOU and GUE bypass receive core, so check
+their IPv4 and IPv6 resubmission paths too. Together, these checks
+prevent 16-bit header-offset truncation in cases of repeated
+decapsulation.
 
-The packet is dropped by the pull returning PKT_TOO_SMALL and hitting
-the default case afterwards anyway, so the only visible effect is the
-warning; reject unknown protocols before the pull to restore the
-pre-86de3a1118a16 behavior of dropping them silently via the switch
-default.
+Report these rejections with the SKB_RX_HEADROOM drop reason.
 
-Reported-by: syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=d29af9ef5c96a3f5e96c
-Fixes: 86de3a1118a16 ("xfrm: interface: validate the IP header on xmit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shuai Liu <847807867@qq.com>
-Acked-by: Steffen Klassert <steffen.klassert@secunet.com>
-Link: https://patch.msgid.link/tencent_46F20906773869221623F9FA26275C133107@qq.com
+Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
+Cc: stable@kernel.org
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Chris J Arges <carges@cloudflare.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261118-prevent_rx_header_offset_overflow-v1-1-92a5be55f994@cloudflare.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ carges: add drop_reason variable to dev.c and adjust dropreason-core.h ]
+Signed-off-by: Chris J Arges <carges@cloudflare.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_interface_core.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ include/linux/skbuff.h        | 1 +
+ include/net/dropreason-core.h | 6 ++++++
+ net/core/dev.c                | 7 ++++++-
+ net/ipv4/ip_input.c           | 6 ++++++
+ net/ipv6/ip6_input.c          | 4 ++++
+ 5 files changed, 23 insertions(+), 1 deletion(-)
 
---- a/net/xfrm/xfrm_interface_core.c
-+++ b/net/xfrm/xfrm_interface_core.c
-@@ -532,6 +532,14 @@ static netdev_tx_t xfrmi_xmit(struct sk_
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 7df799b751ceb..d1831da744815 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -267,6 +267,7 @@
+ 	SKB_WITH_OVERHEAD((PAGE_SIZE << (ORDER)) - (X))
+ #define SKB_MAX_HEAD(X)		(SKB_MAX_ORDER((X), 0))
+ #define SKB_MAX_ALLOC		(SKB_MAX_ORDER(0, 2))
++#define SKB_MAX_RX_HEADROOM	(U16_MAX / 2)
  
- 	memset(&fl, 0, sizeof(fl));
+ /* return minimum truesize of one skb containing X bytes of data */
+ #define SKB_TRUESIZE(X) ((X) +						\
+diff --git a/include/net/dropreason-core.h b/include/net/dropreason-core.h
+index 31e0cc1b64ff1..ac4bf047d7b92 100644
+--- a/include/net/dropreason-core.h
++++ b/include/net/dropreason-core.h
+@@ -106,6 +106,7 @@
+ 	FN(IP_TUNNEL_ECN)		\
+ 	FN(TUNNEL_TXINFO)		\
+ 	FN(LOCAL_MAC)			\
++	FN(SKB_RX_HEADROOM)		\
+ 	FNe(MAX)
  
-+	switch (skb->protocol) {
-+	case htons(ETH_P_IPV6):
-+	case htons(ETH_P_IP):
-+		break;
-+	default:
-+		goto tx_err;
+ /**
+@@ -488,6 +489,11 @@ enum skb_drop_reason {
+ 	 * the MAC address of the local netdev.
+ 	 */
+ 	SKB_DROP_REASON_LOCAL_MAC,
++	/**
++	 * @SKB_DROP_REASON_SKB_RX_HEADROOM: accumulated receive headroom
++	 * exceeds the header-offset budget.
++	 */
++	SKB_DROP_REASON_SKB_RX_HEADROOM,
+ 	/**
+ 	 * @SKB_DROP_REASON_MAX: the maximum of core drop reasons, which
+ 	 * shouldn't be used as a real 'reason' - only for tracing code gen
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 426f6d2e19524..1a9bd6a9eb454 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5661,6 +5661,7 @@ static inline int nf_ingress(struct sk_buff *skb, struct packet_type **pt_prev,
+ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 				    struct packet_type **ppt_prev)
+ {
++	enum skb_drop_reason drop_reason = SKB_DROP_REASON_UNHANDLED_PROTO;
+ 	struct packet_type *ptype, *pt_prev;
+ 	rx_handler_func_t *rx_handler;
+ 	struct sk_buff *skb = *pskb;
+@@ -5674,6 +5675,10 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 	trace_netif_receive_skb(skb);
+ 
+ 	orig_dev = skb->dev;
++	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
++		drop_reason = SKB_DROP_REASON_SKB_RX_HEADROOM;
++		goto drop;
 +	}
-+
- 	if (!pskb_inet_may_pull(skb))
- 		goto tx_err;
  
+ 	skb_reset_network_header(skb);
+ 	if (!skb_transport_header_was_set(skb))
+@@ -5851,7 +5856,7 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 			dev_core_stats_rx_dropped_inc(skb->dev);
+ 		else
+ 			dev_core_stats_rx_nohandler_inc(skb->dev);
+-		kfree_skb_reason(skb, SKB_DROP_REASON_UNHANDLED_PROTO);
++		kfree_skb_reason(skb, drop_reason);
+ 		/* Jamal, now you will not able to escape explaining
+ 		 * me how you were going to use this. :-)
+ 		 */
+diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
+index 9db51472c1e0f..29d7afaa1f583 100644
+--- a/net/ipv4/ip_input.c
++++ b/net/ipv4/ip_input.c
+@@ -205,6 +205,12 @@ void ip_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int protocol)
+ 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v4_rcv, udp_rcv,
+ 				      skb);
+ 		if (ret < 0) {
++			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
++				__IP_INC_STATS(net, IPSTATS_MIB_INDISCARDS);
++				kfree_skb_reason(skb,
++						 SKB_DROP_REASON_SKB_RX_HEADROOM);
++				return;
++			}
+ 			protocol = -ret;
+ 			goto resubmit;
+ 		}
+diff --git a/net/ipv6/ip6_input.c b/net/ipv6/ip6_input.c
+index 54fc4b0eb57ba..e6e71f6f60b28 100644
+--- a/net/ipv6/ip6_input.c
++++ b/net/ipv6/ip6_input.c
+@@ -438,6 +438,10 @@ void ip6_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int nexthdr,
+ 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v6_rcv, udpv6_rcv,
+ 				      skb);
+ 		if (ret > 0) {
++			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
++				SKB_DR_SET(reason, SKB_RX_HEADROOM);
++				goto discard;
++			}
+ 			if (ipprot->flags & INET6_PROTO_FINAL) {
+ 				/* Not an extension header, most likely UDP
+ 				 * encapsulation. Use return value as nexthdr
+-- 
+2.53.0
+
 
 
