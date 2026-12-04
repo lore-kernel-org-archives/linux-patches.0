@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382685;
-	b=H2azwiTQe+GuDt7O+ChumV+c1lksSiWu8K65baF7nW5Clo8PJwJzzugcCeRgsFkTZ7qn
-	 yqdRLIbm/jv5oXMLZ5PpZLa2xRYmfoCbWOcYCnfmuuyVmCyXkjifFdv8Am1YJoJmTS7iE
-	 xK8B6zZk4c66DM9K3Zl4S+XQ+xO3Rv+lynV+/D+vup/00Om96Q2MLP/l+AV93V0IkbXTr
-	 rzTXQgjfYVj28dagSfOS3OVynzO40a3hPfwp/sEGMlH3hCnXqz6koMKitFvD3/9IZXTY7
-	 mNb723NgVzCwKGtxj2SabmXNGpSB/Z85jybYjLs15S/+1Mumr7TgEQ8QWX37P8Mq39g==
+	t=1796382687;
+	b=n26Jpryo6HNxgb42bG6liV21R5j/4VNt8loVu/1D8t+6J5wNkrM+C0LAYRlyYgEuU8KJ
+	 sI5zjcz2kNjlkBezvaNt18Nllepb4auAJ/fGqSP6qSlCftnuA7pbJWYeSO5blKodoEPBr
+	 8pgIzh2QCWOHh7y4QkxdjmB9FxI6Aesh4WY7wUC6j8yFJJ/IFd+3p2YdaWwApRry0UP4F
+	 sIQ5OchcxKMJOazDuV4ub2UFeYpV64NFRo7hzMWpCoaXPm7P8d0+h0rMIOgQoqE4JXLNd
+	 ezO7QcTbztUjHviqSur0FNjMkFF5TjOh9qFA6I6BVe9L52c0ng2R50WeraNwp/qt+2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382687;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v+hZN6hSkBwPkYEa6ifJtlm4DMU4aXB18GkKdDrfnS0=;
-	b=c5pbucE5aWvizVcg0OxhY6nlRj04I5CPAdFRLVvJG7hR7J8+cGF3hKg1dZuKIu+iXO60
-	 qI6Vn7AshVZIN6+yAvGBz42iihf0BFmz9jCAoDPVSrzQvyYtodz1zfbh6QmvPGoEP2+1m
-	 S8QpvNLFZZADLH1IyRMRShBikn2SnZWgbvZSlkR8F8uG1MTuiEQ20Bw/QtF/ZVpFO1EHP
-	 HhsDr0fo3JgrMaNruuQgeABeqPtF2HU7Op1iKP4sZ7msCOZywe1Hioo93usJ4Vs4AwJyn
-	 3e0rtJg9jDQDQsszIUwa358WVCjMnF/VSSUKE6XsAaARS+KghyG+SPyQH5vaH+ZYy8g==
+	bh=KZGTrxTJzQpbi/E4GKd4wSRXJI/qsr9SgeMaE7KD6Ig=;
+	b=dVTY+sTD03XpAaPPle/fXqmIJCIqsXsv/RtmwLNCPhhruOXlvpdUdAL13AZ+PR1WInC3
+	 2Qtw9ISittSoH8VCM9dn2CaslsNQjiWpP9JKSK1UBcqV9Z/E2D0P1NJxjBmSMq/TBZ046
+	 wC4+8TKjGVM987nFekDPwmZJ0jwEYMppkXfMyAhk83f84827L9wZqzic6Zoaq6/pru146
+	 gr2Q2N8OUwrAY2dFtjLP4cRcejtt2pIR/sbu/TswZeVaDePPcPnCn7yyW9JfI1Wmg/h4Q
+	 lj3RGp9WksvKkek6WcU41BBLAGapfEoBQtceMY/XaZ/sMxahPG3w2Sox9klpxV2T8jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rUg1PulE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xGAp17nb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39036606A322;
-	Fri,  4 Dec 2026 11:11:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B25E606A322;
+	Fri,  4 Dec 2026 11:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rUg1PulE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1A21F000C2;
-	Fri,  4 Dec 2026 11:11:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xGAp17nb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 020091F0092C;
+	Fri,  4 Dec 2026 11:11:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382685;
-	bh=v+hZN6hSkBwPkYEa6ifJtlm4DMU4aXB18GkKdDrfnS0=;
+	s=korg; t=1796382687;
+	bh=KZGTrxTJzQpbi/E4GKd4wSRXJI/qsr9SgeMaE7KD6Ig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rUg1PulEfhZMdoIPbf/Z77E9sKZeij9OTTxKC9p5Ni67JR2fiTs6nZbCR1Ao/6rk+
-	 VkbdiElYu+5yOvPCNa1DdPYoxMCB08XQiAAlMqvjvxGsiQ7V3kttsB9+pe6CPh+fIM
-	 EUZ0371d/kLh7VwjmIJxLQ/7DHXbR+tdudT5FS/k=
+	b=xGAp17nbQlGYB6P+CbFaqbPTbr9fyYFXi4Nzc4iFmpfQSq79K2NlZgf8S5Fh56VHM
+	 cKqEzsIBpGM7FEACqch5d6v0JsbHX4TM7r7r/Xfcch2LpWaVtE2n5hW3J5kIRZPlwX
+	 vU5XDxEgyCJlL5FRDGr91cwhNE+DkEpAGIQOPVw0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Hannes Reinecke <hare@kernel.org>,
 	Christoph Hellwig <hch@lst.de>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 560/703] nvme-auth: use the parsed offset for the DH-CHAP key
-Date: Fri,  4 Dec 2026 19:07:39 +0900
-Message-ID: <20261204100642.673486606@linuxfoundation.org>
+Subject: [PATCH 6.18 561/703] nvme-loop: release the target request when SG setup fails
+Date: Fri,  4 Dec 2026 19:07:40 +0900
+Message-ID: <20261204100642.698913755@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,66 +70,38 @@ Content-Transfer-Encoding: 8bit
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit f7141618d5d0b51bc2a64961bab738a0fe57e83f upstream.
+commit f2937481c28033e10e8a29b8742a767e73c696df upstream.
 
-nvme_auth_parse_key() accepts the DH-HMAC-CHAP key with
+nvme_loop_queue_rq() calls nvmet_req_init(), which takes a reference on
+the submission queue percpu ref, pins the namespace and, for a
+reservation-enabled namespace, takes a per-controller PR reference.  If
+sg_alloc_table_chained() then fails under memory pressure, the function
+returns BLK_STS_RESOURCE without calling nvmet_req_uninit().  blk-mq
+retries the same request and nvmet_req_init() overwrites req->ns and
+req->pc_ref, leaking the queue, namespace and PR references taken by the
+failed attempt each time this happens.
 
-	if (sscanf(secret, "DHHC-1:%hhd:%*s:", &key_hash) != 1)
-		return -EINVAL;
+Release the request before returning BLK_STS_RESOURCE.
 
-and then skips a hardcoded ten characters:
-
-	key = nvme_auth_extract_key(secret + 10, key_hash);
-
-The ten characters assume that the hash identifier is exactly two
-characters long.  A string such as "DHHC-1:1:" still makes sscanf()
-return 1, and secret + 10 then points one byte past the NUL terminator
-of the buffer.  nvme_auth_extract_key() starts with
-strlen(secret), so it reads past the end of the allocation.  The sysfs
-dhchap_secret and dhchap_ctrl_secret stores only require seven
-characters and a "DHHC-1:" prefix, so a short value reaches this code
-(even though the nvme-fabrics option parser rejects secrets shorter than
-eleven characters).
-
-Use the %n conversion to obtain the real offset after the
-"DHHC-1:<hash>:" prefix and reject a string where the prefix is not
-complete.  This accepts both one and two character hash identifiers and
-never starts the key past the terminator.
-
-Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
+Fixes: 3a85a5de29ea ("nvme-loop: add a NVMe loopback host driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/common/auth.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/nvme/target/loop.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/nvme/common/auth.c
-+++ b/drivers/nvme/common/auth.c
-@@ -536,17 +536,19 @@ int nvme_auth_generate_key(const char *s
- {
- 	struct nvme_dhchap_key *key;
- 	u8 key_hash;
-+	int offset = 0;
+--- a/drivers/nvme/target/loop.c
++++ b/drivers/nvme/target/loop.c
+@@ -159,6 +159,7 @@ static blk_status_t nvme_loop_queue_rq(s
+ 				blk_rq_nr_phys_segments(req),
+ 				iod->sg_table.sgl, NVME_INLINE_SG_CNT)) {
+ 			nvme_cleanup_cmd(req);
++			nvmet_req_uninit(&iod->req);
+ 			return BLK_STS_RESOURCE;
+ 		}
  
- 	if (!secret) {
- 		*ret_key = NULL;
- 		return 0;
- 	}
- 
--	if (sscanf(secret, "DHHC-1:%hhd:%*s:", &key_hash) != 1)
-+	if (sscanf(secret, "DHHC-1:%hhd:%n", &key_hash, &offset) != 1 ||
-+	    !offset)
- 		return -EINVAL;
- 
- 	/* Pass in the secret without the 'DHHC-1:XX:' prefix */
--	key = nvme_auth_extract_key(secret + 10, key_hash);
-+	key = nvme_auth_extract_key(secret + offset, key_hash);
- 	if (IS_ERR(key)) {
- 		*ret_key = NULL;
- 		return PTR_ERR(key);
 
 
