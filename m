@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383151;
-	b=Awi8cK5qNgYp9l3R5g1jvJfRxzBv5lY1lzRq7Yz9ZlF1jyVOaheFQL3BG8JOLrwSrS2m
-	 j5Zj7kNsXMUyE0R37NVn3gUnTSq6HTBw46HcbHDWrIOWuAwDjHxyMyUDs20CiblkXffG7
-	 UtquHXPDEsAPGHhzuCvxVXuwnk7LZxhEjI9w5RYJi8FVd2Ic405U5cTB2sHo4KSo/kZ1P
-	 kaUcu/3ewPvee7g1xykjQI7NN3tYC4ekMvrgd0atMYfCND3uGR/pW/vifqnePIYdefFMW
-	 nbU8+oYmhjGMp2rUocls2Gub7IvdWBYj5GQEHV6Yqnv/yyiKu1Lp5KGFsfRjMTCg0aQ==
+	t=1796383155;
+	b=m8kg/FB/K3HAVnup2W5i9dENFqvHK7oVBfmbIRnvOunrvzPh7A4dtxfbwwIqcx4//42M
+	 mtnTTpv3GcAOJjZod3URVPmXQK8rUpvYELUhxR9dqBBO95yj2+jU7Vc4IwUMcbyJhX2N2
+	 4aKUjadPh8HVXH9mIa4j5W7OMFP9OJdMHbWnldZR7z91ef1OIGYCpzOIC3ya5E+hFO/LQ
+	 ujkTr1P+W4jM3ieWcVmn+aDS74EeKHxiVSNp/nH8wTPC3eM7dQdbv9T3fq2BlQC+7Kfg7
+	 UF6iy+jAK7LwrTlKr0tXZpyei4X+6jYTbpBMvcR+/B1tnT+YMDize1+GFh/W7CPNLKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383155;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2UOlKh0mDbOnw3F4fIsgWtBy/e4sg7s61R5ZzEQep+4=;
-	b=UWQBd4s8aEE++D6PflXwuDa9CLdPAonGHYm3nKQfO7ifdGXplQZCBjM7yKTx7nv2gSRw
-	 8aKfSPNYi7/R8iT6/jVIQ1v5EpbW1Js9IaGWbLbr6xVSpZGvdUO4Ee+ucAOzP4OTNpivS
-	 GxXYWCSyLQTwtISbcPFkZwL5Yxms6eHQLCccN5xWR5JPVo7cOxphk5YNGRzoecaqUwxdO
-	 L+pYh6UHQ1S2qeKHsvZWUlRuCLEosVwOkNaR6OXdfN2PGjeJXRdfCtwlJ+CBXkhxEkNrl
-	 UQUjszkkBnM6jHBfBPHXH5kLNFP1PuwqL6x+SxgW9fF9eALLOBeKnWLmFm7d2MhKb9A==
+	bh=NZQnyOQtgB6GRUkJepxN2r1j57Pbw2PBjWgG5WMmPd0=;
+	b=kVk2r4tQAD7ZROOTZn/P1nK9y8y7ayhhHIbsY7Ewl37F+PFTMAi18KqxKERZqAwM/n/m
+	 IfhiTsSRPlYf/XxZTeFx5ZQrSthEW6ekcjE5vyXG2mOId6M0vVZGLsX5/DKdGz0QM/MvX
+	 6ixhNz4aL3k5XGuYCzL2L/PEqzBjs962+pk6vvwxY4rSE7IGijVFtmADjMDk8pBxmqmYu
+	 78enGet8yljHNnlPi/lNCSmwA4AW4ienLt3OO4zZOU6fIJD1fD7fHEfQYdyISeUPdchzD
+	 o8MX9V4TEyCxLdKfPH4Urnqp5ITANepkDpRp22KBaFKf3gIytnA58ZItWhjCZ5T1wpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zjFCbjVC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cWnZ/0kF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F26606A32C;
-	Fri,  4 Dec 2026 11:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F68606A681;
+	Fri,  4 Dec 2026 11:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zjFCbjVC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8721F000C2;
-	Fri,  4 Dec 2026 11:19:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cWnZ/0kF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E59F1F0092C;
+	Fri,  4 Dec 2026 11:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383151;
-	bh=2UOlKh0mDbOnw3F4fIsgWtBy/e4sg7s61R5ZzEQep+4=;
+	s=korg; t=1796383155;
+	bh=NZQnyOQtgB6GRUkJepxN2r1j57Pbw2PBjWgG5WMmPd0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zjFCbjVC4CuvHZRTZ5jf5Yv1B35btthQXBRRlm2ftRY9/Vaus8oJcH0s8KHVarJMY
-	 T6D34B2Dn69zq74wZUCboNbVYRyZFDAZJncxHuydvs03hVEAbJOMyC8OWndQbDMb1L
-	 DD5enqBFPTu/ilHckFsV17kY5ePruDuJRvVopgvw=
+	b=cWnZ/0kFr4rJhaZ+XEVmeInEEhew5xT7bImIg+kky0nA/U/kykTWDvfekup/2bqLx
+	 bLehcH/0ahRsb44aB47cISFcCGGsctBVKxjgtmtqDJlTC1gMt3XgL60QF9cuuc/dbE
+	 2QAfvt/BhFyfe4iJ84JVBKrNNe0KWshg98vABarE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ming Hung Tsai <mtsai@redhat.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Claude Opus 5 <noreply@anthropic.com>
-Subject: [PATCH 6.12 105/555] dm: fix use-after-free when dm_get_device() widens the open mode
-Date: Fri,  4 Dec 2026 19:02:28 +0900
-Message-ID: <20261204100611.471902772@linuxfoundation.org>
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 088/555] kprobes: Use guard() for external locks
+Date: Fri,  4 Dec 2026 19:02:11 +0900
+Message-ID: <20261204100610.478962826@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,330 +67,343 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ming-Hung Tsai <mtsai@redhat.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit c834161ded1a141a58d5f03b24f6894291222c96 ]
+[ Upstream commit 54c79390119d24c1704202a64a997e1c99893b47 ]
 
-There's an UAF bug in dm_get_device(): when a table construction calls
-dm_get_device() on the same device twice with widen access mode (e.g.,
-read-only first then read-write), the second dm_get_device() calls
-upgrade_mode(), which reopens the device in upgraded mode, making
-previously returned dm_dev* a stale pointer.
+Use guard() for text_mutex, cpu_read_lock, and jump_label_lock in
+the kprobes.
 
-Fixing approaches:
-- Add per-mode views (dm_dev_ref) from a per-device dm_dev_internal to
-  multiple table_devices.
-- Keep reusing the dm_dev_ref when the requested mode is included, i.e.,
-  a read-only reference can reuse the read-write opened device within a
-  table.
-- Maintain a canonical block_device pointer in dm_dev_internal for
-  handling the DM_TABLE_DEPS ioctl.
+Link: https://lore.kernel.org/all/173371208663.480397.7535769878667655223.stgit@devnote2/
 
-Also tweak the way of mode sharing check in find_ref() to
-"(x & mask) == mask". The result stays the same to the previous
-upgrade_mode() guard "(x | mask) == x".
-
-Pros: keep the relationship between dm_dev_internal and table_device:
-one dm_dev_internal per device, regardless the mode, so the output of
-DMM_TABLE_DEPS ioctl unchanged.
-
-Cons: extra dm_dev_ref allocation.
-
-Note that now the table_device's count not necessarily mean the number
-tables referecing this <dev, mode> pair, since we're allowing multiple
-references within a table.
-
-Signed-off-by: Ming Hung Tsai <mtsai@redhat.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
-Fixes: 86f1152b117a ("dm: allow active and inactive tables to share dm_devs")
-Cc: stable@vger.kernel.org
-[ sashal: Adapted dm_get_device() and dm_put_device() to the older code, which takes devices_lock and exits through unlock_ret_r/unlock_ret labels instead of returning directly, with kmalloc_obj() context differences. ]
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Stable-dep-of: f60f98881b54 ("kprobes: Switch ftrace ops when adding probe with post_handler")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/md/dm-ioctl.c |   2 +-
- drivers/md/dm-table.c | 142 +++++++++++++++++++++++-------------------
- drivers/md/dm.c       |   2 +-
- drivers/md/dm.h       |  18 +++++-
- 4 files changed, 97 insertions(+), 67 deletions(-)
+ kernel/kprobes.c | 209 ++++++++++++++++++++---------------------------
+ 1 file changed, 90 insertions(+), 119 deletions(-)
 
-diff --git a/drivers/md/dm-ioctl.c b/drivers/md/dm-ioctl.c
-index bf547ffb9647e..671cac33b2563 100644
---- a/drivers/md/dm-ioctl.c
-+++ b/drivers/md/dm-ioctl.c
-@@ -1685,7 +1685,7 @@ static void retrieve_deps(struct dm_table *table,
- 	deps->count = count;
- 	count = 0;
- 	list_for_each_entry(dd, dm_table_get_devices(table), list)
--		deps->dev[count++] = huge_encode_dev(dd->dm_dev->bdev->bd_dev);
-+		deps->dev[count++] = huge_encode_dev(dd->bdev->bd_dev);
- 
- 	param->data_size = param->data_start + needed;
- 
-diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index 505f8a900ec9e..35eac563f016c 100644
---- a/drivers/md/dm-table.c
-+++ b/drivers/md/dm-table.c
-@@ -167,14 +167,16 @@ int dm_table_create(struct dm_table **result, blk_mode_t mode,
- 
- static void free_devices(struct list_head *devices, struct mapped_device *md)
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index 064f0866c9c90..743d34c1a3349 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -602,41 +602,38 @@ static void kick_kprobe_optimizer(void)
+ /* Kprobe jump optimizer */
+ static void kprobe_optimizer(struct work_struct *work)
  {
--	struct list_head *tmp, *next;
--
--	list_for_each_safe(tmp, next, devices) {
--		struct dm_dev_internal *dd =
--		    list_entry(tmp, struct dm_dev_internal, list);
--		DMWARN("%s: dm_table_destroy: dm_put_device call missing for %s",
--		       dm_device_name(md), dd->dm_dev->name);
--		dm_put_table_device(md, dd->dm_dev);
-+	struct dm_dev_internal *dd, *dd_next;
-+	struct dm_dev_ref *ref, *ref_next;
-+
-+	list_for_each_entry_safe(dd, dd_next, devices, list) {
-+		list_for_each_entry_safe(ref, ref_next, &dd->refs, list) {
-+			DMWARN("%s: dm_table_destroy: dm_put_device call missing for %s",
-+			       dm_device_name(md), ref->dm_dev->name);
-+			dm_put_table_device(md, ref->dm_dev);
-+			kfree(ref);
-+		}
- 		kfree(dd);
- 	}
- }
-@@ -220,12 +222,27 @@ static struct dm_dev_internal *find_device(struct list_head *l, dev_t dev)
- 	struct dm_dev_internal *dd;
+-	mutex_lock(&kprobe_mutex);
+-	cpus_read_lock();
+-	mutex_lock(&text_mutex);
++	guard(mutex)(&kprobe_mutex);
  
- 	list_for_each_entry(dd, l, list)
--		if (dd->dm_dev->bdev->bd_dev == dev)
-+		if (dd->bdev->bd_dev == dev)
- 			return dd;
+-	/*
+-	 * Step 1: Unoptimize kprobes and collect cleaned (unused and disarmed)
+-	 * kprobes before waiting for quiesence period.
+-	 */
+-	do_unoptimize_kprobes();
++	scoped_guard(cpus_read_lock) {
++		guard(mutex)(&text_mutex);
  
- 	return NULL;
- }
+-	/*
+-	 * Step 2: Wait for quiesence period to ensure all potentially
+-	 * preempted tasks to have normally scheduled. Because optprobe
+-	 * may modify multiple instructions, there is a chance that Nth
+-	 * instruction is preempted. In that case, such tasks can return
+-	 * to 2nd-Nth byte of jump instruction. This wait is for avoiding it.
+-	 * Note that on non-preemptive kernel, this is transparently converted
+-	 * to synchronoze_sched() to wait for all interrupts to have completed.
+-	 */
+-	synchronize_rcu_tasks();
++		/*
++		 * Step 1: Unoptimize kprobes and collect cleaned (unused and disarmed)
++		 * kprobes before waiting for quiesence period.
++		 */
++		do_unoptimize_kprobes();
  
-+/*
-+ * See if the device is already open with a mode that covers the
-+ * requested one.
-+ */
-+static struct dm_dev_ref *find_ref(struct dm_dev_internal *dd, blk_mode_t mode)
-+{
-+	struct dm_dev_ref *ref;
-+
-+	list_for_each_entry(ref, &dd->refs, list)
-+		if ((ref->dm_dev->mode & mode) == mode)
-+			return ref;
-+
-+	return NULL;
-+}
-+
- /*
-  * If possible, this checks an area of a destination device is invalid.
-  */
-@@ -305,31 +322,6 @@ static int device_area_is_invalid(struct dm_target *ti, struct dm_dev *dev,
- 	return 0;
- }
+-	/* Step 3: Optimize kprobes after quiesence period */
+-	do_optimize_kprobes();
++		/*
++		 * Step 2: Wait for quiesence period to ensure all potentially
++		 * preempted tasks to have normally scheduled. Because optprobe
++		 * may modify multiple instructions, there is a chance that Nth
++		 * instruction is preempted. In that case, such tasks can return
++		 * to 2nd-Nth byte of jump instruction. This wait is for avoiding it.
++		 * Note that on non-preemptive kernel, this is transparently converted
++		 * to synchronoze_sched() to wait for all interrupts to have completed.
++		 */
++		synchronize_rcu_tasks();
  
--/*
-- * This upgrades the mode on an already open dm_dev, being
-- * careful to leave things as they were if we fail to reopen the
-- * device and not to touch the existing bdev field in case
-- * it is accessed concurrently.
-- */
--static int upgrade_mode(struct dm_dev_internal *dd, blk_mode_t new_mode,
--			struct mapped_device *md)
--{
--	int r;
--	struct dm_dev *old_dev, *new_dev;
--
--	old_dev = dd->dm_dev;
--
--	r = dm_get_table_device(md, dd->dm_dev->bdev->bd_dev,
--				dd->dm_dev->mode | new_mode, &new_dev);
--	if (r)
--		return r;
--
--	dd->dm_dev = new_dev;
--	dm_put_table_device(md, old_dev);
--
--	return 0;
--}
--
- /*
-  * Note: the __ref annotation is because this function can call the __init
-  * marked early_lookup_bdev when called during early boot code from dm-init.c.
-@@ -362,7 +354,9 @@ EXPORT_SYMBOL(dm_devt_from_path);
+-	/* Step 4: Free cleaned kprobes after quiesence period */
+-	do_free_cleaned_kprobes();
++		/* Step 3: Optimize kprobes after quiesence period */
++		do_optimize_kprobes();
  
- /*
-  * Add a device to the list, or just increment the usage count if
-- * it's already present.
-+ * it's already present with a mode that covers the requested one.
-+ * Otherwise open the device again with the requested mode, so the
-+ * dm_devs returned earlier stay valid.
-  */
- int dm_get_device(struct dm_target *ti, const char *path, blk_mode_t mode,
- 		  struct dm_dev **result)
-@@ -370,6 +364,7 @@ int dm_get_device(struct dm_target *ti, const char *path, blk_mode_t mode,
- 	int r;
- 	dev_t dev;
- 	struct dm_dev_internal *dd;
-+	struct dm_dev_ref *ref;
- 	struct dm_table *t = ti->table;
- 
- 	BUG_ON(!t);
-@@ -384,34 +379,48 @@ int dm_get_device(struct dm_target *ti, const char *path, blk_mode_t mode,
- 	down_write(&t->devices_lock);
- 
- 	dd = find_device(&t->devices, dev);
--	if (!dd) {
--		dd = kmalloc(sizeof(*dd), GFP_KERNEL);
-+	if (dd) {
-+		ref = find_ref(dd, mode);
-+		if (ref) {
-+			refcount_inc(&ref->count);
-+			goto out;
-+		}
-+	} else {
-+		dd = kmalloc_obj(*dd);
- 		if (!dd) {
- 			r = -ENOMEM;
- 			goto unlock_ret_r;
- 		}
-+		INIT_LIST_HEAD(&dd->refs);
+-	mutex_unlock(&text_mutex);
+-	cpus_read_unlock();
++		/* Step 4: Free cleaned kprobes after quiesence period */
++		do_free_cleaned_kprobes();
 +	}
  
--		r = dm_get_table_device(t->md, dev, mode, &dd->dm_dev);
--		if (r) {
--			kfree(dd);
--			goto unlock_ret_r;
--		}
-+	ref = kmalloc_obj(*ref);
-+	if (!ref) {
-+		r = -ENOMEM;
-+		goto bad;
-+	}
+ 	/* Step 5: Kick optimizer again if needed */
+ 	if (!list_empty(&optimizing_list) || !list_empty(&unoptimizing_list))
+ 		kick_kprobe_optimizer();
+-
+-	mutex_unlock(&kprobe_mutex);
+ }
  
--		refcount_set(&dd->count, 1);
--		list_add(&dd->list, &t->devices);
+ static void wait_for_kprobe_optimizer_locked(void)
+@@ -859,29 +856,24 @@ static void try_to_optimize_kprobe(struct kprobe *p)
+ 		return;
+ 
+ 	/* For preparing optimization, jump_label_text_reserved() is called. */
+-	cpus_read_lock();
+-	jump_label_lock();
+-	mutex_lock(&text_mutex);
++	guard(cpus_read_lock)();
++	guard(jump_label_lock)();
++	guard(mutex)(&text_mutex);
+ 
+ 	ap = alloc_aggr_kprobe(p);
+ 	if (!ap)
 -		goto out;
-+	r = dm_get_table_device(t->md, dev, mode, &ref->dm_dev);
-+	if (r) {
-+		kfree(ref);
-+		goto bad;
-+	}
-+	refcount_set(&ref->count, 1);
++		return;
  
--	} else if (dd->dm_dev->mode != (mode | dd->dm_dev->mode)) {
--		r = upgrade_mode(dd, mode, t->md);
--		if (r)
--			goto unlock_ret_r;
-+	/* A device in the list always has at least one ref */
-+	if (list_empty(&dd->refs)) {
-+		dd->bdev = ref->dm_dev->bdev;
-+		list_add(&dd->list, &t->devices);
+ 	op = container_of(ap, struct optimized_kprobe, kp);
+ 	if (!arch_prepared_optinsn(&op->optinsn)) {
+ 		/* If failed to setup optimizing, fallback to kprobe. */
+ 		arch_remove_optimized_kprobe(op);
+ 		kfree(op);
+-		goto out;
++		return;
  	}
--	refcount_inc(&dd->count);
-+	list_add_tail(&ref->list, &dd->refs);
- out:
- 	up_write(&t->devices_lock);
--	*result = dd->dm_dev;
-+	*result = ref->dm_dev;
+ 
+ 	init_aggr_kprobe(ap, p);
+ 	optimize_kprobe(ap);	/* This just kicks optimizer thread. */
+-
+-out:
+-	mutex_unlock(&text_mutex);
+-	jump_label_unlock();
+-	cpus_read_unlock();
+ }
+ 
+ static void optimize_all_kprobes(void)
+@@ -1166,12 +1158,9 @@ static int arm_kprobe(struct kprobe *kp)
+ 	if (unlikely(kprobe_ftrace(kp)))
+ 		return arm_kprobe_ftrace(kp);
+ 
+-	cpus_read_lock();
+-	mutex_lock(&text_mutex);
++	guard(cpus_read_lock)();
++	guard(mutex)(&text_mutex);
+ 	__arm_kprobe(kp);
+-	mutex_unlock(&text_mutex);
+-	cpus_read_unlock();
+-
  	return 0;
+ }
  
-+bad:
-+	if (list_empty(&dd->refs))
-+		kfree(dd);
- unlock_ret_r:
- 	up_write(&t->devices_lock);
- 	return r;
-@@ -458,26 +467,31 @@ static int dm_set_device_limits(struct dm_target *ti, struct dm_dev *dev,
-  */
- void dm_put_device(struct dm_target *ti, struct dm_dev *d)
- {
--	int found = 0;
- 	struct dm_table *t = ti->table;
- 	struct list_head *devices = &t->devices;
- 	struct dm_dev_internal *dd;
-+	struct dm_dev_ref *ref;
+@@ -1180,12 +1169,9 @@ static int disarm_kprobe(struct kprobe *kp, bool reopt)
+ 	if (unlikely(kprobe_ftrace(kp)))
+ 		return disarm_kprobe_ftrace(kp);
  
- 	down_write(&t->devices_lock);
+-	cpus_read_lock();
+-	mutex_lock(&text_mutex);
++	guard(cpus_read_lock)();
++	guard(mutex)(&text_mutex);
+ 	__disarm_kprobe(kp, reopt);
+-	mutex_unlock(&text_mutex);
+-	cpus_read_unlock();
+-
+ 	return 0;
+ }
  
--	list_for_each_entry(dd, devices, list) {
--		if (dd->dm_dev == d) {
--			found = 1;
--			break;
--		}
--	}
--	if (!found) {
--		DMERR("%s: device %s not in table devices list",
--		      dm_device_name(t->md), d->name);
-+	list_for_each_entry(dd, devices, list)
-+		list_for_each_entry(ref, &dd->refs, list)
-+			if (ref->dm_dev == d)
-+				goto found;
+@@ -1302,62 +1288,55 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
+ 	int ret = 0;
+ 	struct kprobe *ap = orig_p;
+ 
+-	cpus_read_lock();
+-
+-	/* For preparing optimization, jump_label_text_reserved() is called */
+-	jump_label_lock();
+-	mutex_lock(&text_mutex);
+-
+-	if (!kprobe_aggrprobe(orig_p)) {
+-		/* If 'orig_p' is not an 'aggr_kprobe', create new one. */
+-		ap = alloc_aggr_kprobe(orig_p);
+-		if (!ap) {
+-			ret = -ENOMEM;
+-			goto out;
++	scoped_guard(cpus_read_lock) {
++		/* For preparing optimization, jump_label_text_reserved() is called */
++		guard(jump_label_lock)();
++		guard(mutex)(&text_mutex);
 +
-+	DMERR("%s: device %s not in table devices list",
-+	      dm_device_name(t->md), d->name);
-+	goto unlock_ret;
-+
-+found:
-+	if (!refcount_dec_and_test(&ref->count))
- 		goto unlock_ret;
--	}
--	if (refcount_dec_and_test(&dd->count)) {
--		dm_put_table_device(t->md, d);
-+
-+	dm_put_table_device(t->md, d);
-+	list_del(&ref->list);
-+	kfree(ref);
-+
-+	if (list_empty(&dd->refs)) {
- 		list_del(&dd->list);
- 		kfree(dd);
- 	}
-diff --git a/drivers/md/dm.c b/drivers/md/dm.c
-index 1df8a808d279e..11facf9a195cb 100644
---- a/drivers/md/dm.c
-+++ b/drivers/md/dm.c
-@@ -1611,7 +1611,7 @@ static void __send_empty_flush(struct clone_info *ci)
- 			 */
- 			clone = alloc_tio(ci, NULL, 0, &len, GFP_NOIO);
- 			atomic_add(1, &ci->io->io_count);
--			bio_set_dev(clone, dd->dm_dev->bdev);
-+			bio_set_dev(clone, dd->bdev);
- 			clone->bi_end_io = clone_endio;
- 			dm_submit_bio_remap(clone, NULL);
++		if (!kprobe_aggrprobe(orig_p)) {
++			/* If 'orig_p' is not an 'aggr_kprobe', create new one. */
++			ap = alloc_aggr_kprobe(orig_p);
++			if (!ap)
++				return -ENOMEM;
++			init_aggr_kprobe(ap, orig_p);
++		} else if (kprobe_unused(ap)) {
++			/* This probe is going to die. Rescue it */
++			ret = reuse_unused_kprobe(ap);
++			if (ret)
++				return ret;
  		}
-diff --git a/drivers/md/dm.h b/drivers/md/dm.h
-index 8887c1f65639d..8160a6993c85b 100644
---- a/drivers/md/dm.h
-+++ b/drivers/md/dm.h
-@@ -37,10 +37,26 @@
+-		init_aggr_kprobe(ap, orig_p);
+-	} else if (kprobe_unused(ap)) {
+-		/* This probe is going to die. Rescue it */
+-		ret = reuse_unused_kprobe(ap);
+-		if (ret)
+-			goto out;
+-	}
  
- /*
-  * List of devices that a metadevice uses and should open/close.
-+ * There is one dm_dev_internal per device. It holds one dm_dev_ref
-+ * for each mode that the targets opened the device with.
-  */
- struct dm_dev_internal {
- 	struct list_head list;
--	refcount_t count;
-+	struct block_device *bdev;
-+	struct list_head refs;
-+};
+-	if (kprobe_gone(ap)) {
+-		/*
+-		 * Attempting to insert new probe at the same location that
+-		 * had a probe in the module vaddr area which already
+-		 * freed. So, the instruction slot has already been
+-		 * released. We need a new slot for the new probe.
+-		 */
+-		ret = arch_prepare_kprobe(ap);
+-		if (ret)
++		if (kprobe_gone(ap)) {
+ 			/*
+-			 * Even if fail to allocate new slot, don't need to
+-			 * free the 'ap'. It will be used next time, or
+-			 * freed by unregister_kprobe().
++			 * Attempting to insert new probe at the same location that
++			 * had a probe in the module vaddr area which already
++			 * freed. So, the instruction slot has already been
++			 * released. We need a new slot for the new probe.
+ 			 */
+-			goto out;
++			ret = arch_prepare_kprobe(ap);
++			if (ret)
++				/*
++				 * Even if fail to allocate new slot, don't need to
++				 * free the 'ap'. It will be used next time, or
++				 * freed by unregister_kprobe().
++				 */
++				return ret;
+ 
+-		/* Prepare optimized instructions if possible. */
+-		prepare_optimized_kprobe(ap);
++			/* Prepare optimized instructions if possible. */
++			prepare_optimized_kprobe(ap);
+ 
+-		/*
+-		 * Clear gone flag to prevent allocating new slot again, and
+-		 * set disabled flag because it is not armed yet.
+-		 */
+-		ap->flags = (ap->flags & ~KPROBE_FLAG_GONE)
+-			    | KPROBE_FLAG_DISABLED;
+-	}
+-
+-	/* Copy the insn slot of 'p' to 'ap'. */
+-	copy_kprobe(ap, p);
+-	ret = add_new_kprobe(ap, p);
++			/*
++			 * Clear gone flag to prevent allocating new slot again, and
++			 * set disabled flag because it is not armed yet.
++			 */
++			ap->flags = (ap->flags & ~KPROBE_FLAG_GONE)
++					| KPROBE_FLAG_DISABLED;
++		}
+ 
+-out:
+-	mutex_unlock(&text_mutex);
+-	jump_label_unlock();
+-	cpus_read_unlock();
++		/* Copy the insn slot of 'p' to 'ap'. */
++		copy_kprobe(ap, p);
++		ret = add_new_kprobe(ap, p);
++	}
+ 
+ 	if (ret == 0 && kprobe_disabled(ap) && !kprobe_disabled(p)) {
+ 		ap->flags &= ~KPROBE_FLAG_DISABLED;
+@@ -1581,26 +1560,23 @@ static int check_kprobe_address_safe(struct kprobe *p,
+ 	ret = check_ftrace_location(p);
+ 	if (ret)
+ 		return ret;
+-	jump_label_lock();
 +
-+/*
-+ * One open of a device with one mode, shared by the targets of a table.
-+ * dm_get_device() reuses a dm_dev_ref whose mode covers the requested
-+ * mode, and adds a new one only when none does. So the dm_dev_refs of
-+ * a device have different modes, and a table holds each table_device
-+ * at most once. table_device->count is still the number of tables that
-+ * use the table_device.
-+ */
-+struct dm_dev_ref {
-+	struct list_head list;
-+	refcount_t count;	/* dm_get_device() calls that returned dm_dev */
- 	struct dm_dev *dm_dev;
- };
++	guard(jump_label_lock)();
  
+ 	/* Ensure the address is in a text area, and find a module if exists. */
+ 	*probed_mod = NULL;
+ 	if (!core_kernel_text((unsigned long) p->addr)) {
+ 		guard(preempt)();
+ 		*probed_mod = __module_text_address((unsigned long) p->addr);
+-		if (!(*probed_mod)) {
+-			ret = -EINVAL;
+-			goto out;
+-		}
++		if (!(*probed_mod))
++			return -EINVAL;
+ 
+ 		/*
+ 		 * We must hold a refcount of the probed module while updating
+ 		 * its code to prohibit unexpected unloading.
+ 		 */
+-		if (unlikely(!try_module_get(*probed_mod))) {
+-			ret = -ENOENT;
+-			goto out;
+-		}
++		if (unlikely(!try_module_get(*probed_mod)))
++			return -ENOENT;
+ 	}
+ 	/* Ensure it is not in reserved area. */
+ 	if (in_gate_area_no_mm((unsigned long) p->addr) ||
+@@ -1610,8 +1586,7 @@ static int check_kprobe_address_safe(struct kprobe *p,
+ 	    find_bug((unsigned long)p->addr) ||
+ 	    is_cfi_preamble_symbol((unsigned long)p->addr)) {
+ 		module_put(*probed_mod);
+-		ret = -EINVAL;
+-		goto out;
++		return -EINVAL;
+ 	}
+ 
+ 	/* Get module refcount and reject __init functions for loaded modules. */
+@@ -1623,14 +1598,11 @@ static int check_kprobe_address_safe(struct kprobe *p,
+ 		if (within_module_init((unsigned long)p->addr, *probed_mod) &&
+ 		    !module_is_coming(*probed_mod)) {
+ 			module_put(*probed_mod);
+-			ret = -ENOENT;
++			return -ENOENT;
+ 		}
+ 	}
+ 
+-out:
+-	jump_label_unlock();
+-
+-	return ret;
++	return 0;
+ }
+ 
+ static int __register_kprobe(struct kprobe *p)
+@@ -1645,14 +1617,13 @@ static int __register_kprobe(struct kprobe *p)
+ 		/* Since this may unoptimize 'old_p', locking 'text_mutex'. */
+ 		return register_aggr_kprobe(old_p, p);
+ 
+-	cpus_read_lock();
+-	/* Prevent text modification */
+-	mutex_lock(&text_mutex);
+-	ret = prepare_kprobe(p);
+-	mutex_unlock(&text_mutex);
+-	cpus_read_unlock();
+-	if (ret)
+-		return ret;
++	scoped_guard(cpus_read_lock) {
++		/* Prevent text modification */
++		guard(mutex)(&text_mutex);
++		ret = prepare_kprobe(p);
++		if (ret)
++			return ret;
++	}
+ 
+ 	INIT_HLIST_NODE(&p->hlist);
+ 	hlist_add_head_rcu(&p->hlist,
 -- 
 2.53.0
 
