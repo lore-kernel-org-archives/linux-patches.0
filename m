@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387326;
-	b=UTTTyBYWPob1+BR/lfX//L+uANNYkYEUnpPqIvt8k98Ll9hunaXD+S0rSikC5oumneCS
-	 rDluvEHXRnJiU6focjmWtE8/TJ/Me4+HvPjcme+X7IeVZ9Uh/MeZVEzsSYKNcuhSlnXRX
-	 q5undkz/cCSIq1fjqBqg5hGu3CYS/yeWNaPlRFU2kY2JhHWp1CWzedWk2Bkd/h8atrUr6
-	 d4ZQ2rvaA8AqSW9EKegjQ9940YpmZWQUVAhiMb8+os7+NirOkbRPU6+J4wVQldZ+GcCti
-	 Ff3n7e44vTa8MDttIRZTmzWMKZum4BOe/bDKGu40XNnKcAWPtGkSq/lC+86W9FqbTxw==
+	t=1796387328;
+	b=J3oM5FIUo68CDijTVTmhS+io5Hv9wxp47G7bUgn3RBK5KahCIlUMbbrlF6mB7yETbUcD
+	 AvjdxKp0Ar/eCU8a7yVJOjSJ/SQT96ii5AQZzrvbhagT2tFnyzqSkzb1fIN7xU23GKrx4
+	 RMBYwoP4ly+iuk+HH6OtPFu/PIQZcigKYq9whcbo9jZHwpv1zicS4PjCf+JVDKg/0B1gF
+	 z95gKjECdWB8FQ8pa7LsJckMAoO5l6xuKFVK+2qpnahCdoR6WUP9p+NUXWG45NuvIkmg2
+	 BhA8QAwrXcF7Sn/+NkRG9uQjh434DnD4HRsOxjshf6nMCVTCPyROIvX+EOWbn0YtA7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aUoYF479HpM3mXRYQcj1gNYNHRf8xjTLFETzBha0PF0=;
-	b=h+tMSSEGdH7is7djSmwnvxqHHXqTa7QFNR9Tt9sLx2Rr+XjnkVwMSX4RAAmJYfy7vk5U
-	 gz34i6vNfunDeGEF2UEhGsEDV45IKvOVi6KlksBRWnnLvcObxzWRz/SE6s5vQhzGVj9lN
-	 0y5xYpYvQI3iKNdbgHn88FJi1RtT2G8WW+0pWs2yS2DrQnYJhDZ0IaiSz+qWRU+tSDp97
-	 h0MRRQB8YY55kBQtWKbgufkswpTpo6WNvb4h8ObnIxgzC79Kiy5sf5wNpPWerCtmbrvQm
-	 EKmKyu3FSpdQJeogWoZC/WvVTnR2pcTlPnb87INqy4nCk4esjQnr7G66BlAvl1dfzFQ==
+	bh=9G25XkRSQ7UlazDTf+64JTRdGU/VpzObZSmzfS2oFno=;
+	b=GKrhRUjnDqmOoMiChw8mTuB50ihUs8nEpxx979Zi7ofrZw1+g6oYa+Hd22fgWCwqm1nA
+	 7M6iKV/2lGoyK8nLB42yqwQ/GZaEiRH1H+QLZLx9wjOibG7MGmGZdFBCdyhRof347quyo
+	 EixDdZYOOVV8xwiUDMAU9xnq8TUGLVu6oiBdB2jQsi9rnzPhbF7BTYpK00/UYsvTtG2p2
+	 EqkZpEH/D6uglUhaPG/xycH7SgwGM8PYhXa4rqqxMd8qxa17qog5urXgwL4Y9dsvt1P7U
+	 Ef9fTFlId4nzaEMFmIvPgvGl9k+m/UZn6EOy6IRmr/n/XMnngpG8U0Gcw/gkGuTcdqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jxGabgiI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U1AaU1vy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15ACF606A322;
-	Fri,  4 Dec 2026 12:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55FA7606A322;
+	Fri,  4 Dec 2026 12:28:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jxGabgiI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825421F00897;
-	Fri,  4 Dec 2026 12:28:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U1AaU1vy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35111F000C2;
+	Fri,  4 Dec 2026 12:28:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387325;
-	bh=aUoYF479HpM3mXRYQcj1gNYNHRf8xjTLFETzBha0PF0=;
+	s=korg; t=1796387328;
+	bh=9G25XkRSQ7UlazDTf+64JTRdGU/VpzObZSmzfS2oFno=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jxGabgiINcmG4pK589aFmEsTeUwTbKjg5nahmhrB9uNoKZWTaNnHFQ66PHRsk06YW
-	 H2nVXe5yoDFNTd+e74QEpr6xW22LXTzyJ0W9nn+e8rlGy4r6aGBkLDeJR6Fne8NkV/
-	 ZE1JX1ssg9OBniEIJTz4huVdAs/jIH19E+dOSx0s=
+	b=U1AaU1vyGkmvxAAKMmKYnuDMinjGCcPDhxssclQNUepA2TOn1DfmRsyceN/daLkDH
+	 UafLvLAZEQ1S9daH0XBW89kNtXqGR2o3edw4pFVr7os0CujNAbmRNEsE3+mQxSNlVH
+	 LtgKmmvw2T6/ifZZyvwBfGu4hpZYGjq1MwoM5+NY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Junyoung Jang <graypanda.inzag@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0199/1059] igmp: use the joined device when leaving a multicast group
-Date: Fri,  4 Dec 2026 18:55:30 +0900
-Message-ID: <20261204100649.439272588@linuxfoundation.org>
+Subject: [PATCH 6.1 0200/1059] tcp: Pass req->rsk_listener to inet_csk_reqsk_queue_drop() in tcp_check_req().
+Date: Fri,  4 Dec 2026 18:55:31 +0900
+Message-ID: <20261204100649.463858067@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,51 +68,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 19ec8416a76c08326fe5f814410a1b43046e63be ]
+[ Upstream commit a9782a6f2bbd0c444689725a710d8b21eab61bc5 ]
 
-When a socket joins a multicast group, the ifindex of the device is
-stored in the socket's membership entry. When leaving,
-ip_mc_leave_group() resolves the device again from the request. If the
-request only specifies an interface address and that address is not
-assigned to any device, no device is found. The membership is still
-matched by address and removed from the socket, but the group is not
-released on the device it was joined on.
+When connection migration happens in tcp_v[46]_rcv(), a new
+listener is passed to tcp_check_req().
 
-The group is then leaked on the device until the device is unregistered.
-An unprivileged user can trigger this by joining with an ifindex and a
-non-local address and leaving with the address only. It can also happen
-when a socket joins and leaves with the address only and the address is
-removed in between.
+When either of the following is true,
 
-Fix by resolving the device from the ifindex stored in the membership,
-like ip_mc_drop_socket() does.
+  * the new listener queue is full and
+    net.ipv4.tcp_abort_on_overflow is set
 
-Fixes: 4eba7bb1d72d ("ipv4: igmp: Allow removing groups from a removed interface")
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261109125312.2208874-1-graypanda.inzag@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+  * the packet has RST or (not stripped) SYN
+
+tcp_check_req() sends RST and calls inet_csk_reqsk_queue_drop().
+
+Here, the new listener is passed, and its qlen is decremented
+wrongly while reqsk is tied to the old listener.
+
+Once qlen underflows, inet_csk_reqsk_queue_is_full() always
+return true, and the new listener stops serving.
+
+Without the patch, this script times out while waiting for SYN+ACK
+since the new listener drops SYN, but with the patch, 3WHS completes.
+
+    0 `sysctl -q net.ipv4.tcp_migrate_req=1`
+   +0 `sysctl -q net.ipv4.tcp_syncookies=0`
+   +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
+   +0 setsockopt(3, SOL_SOCKET, SO_REUSEPORT, [1], 4) = 0
+   +0 bind(3, ..., ...) = 0
+   +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 4
+   +0 setsockopt(4, SOL_SOCKET, SO_REUSEPORT, [1], 4) = 0
+   +0 bind(4, ..., ...) = 0
+   +0 listen(4, 128) = 0
+   +0 < S 0:0(0) win 32792 <mss 1000>
+   +0 > S. 0:0(0) ack 1 <...>
+   +0 listen(3, 128) = 0
+   +0 close(4) = 0
+ +.01 < R 1:1(0) win 0
+   +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 5
+   +0 listen(5, 1) = 0
+ +.01 < S 0:0(0) win 32792 <mss 1000>
+   +0 > S. 0:0(0) ack 1 <...>
+   +0 < . 1:1(0) ack 1 win 32792
+   +0 fcntl(3, F_SETFL, O_RDWR|O_NONBLOCK) = 0
+   +0 accept(3, ..., ...) = 6
+
+Let's pass req->rsk_listener instead.
+
+Fixes: d4f2c86b2b7e ("tcp: Migrate TCP_NEW_SYN_RECV requests at receiving the final ACK.")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261111020304.1532064-2-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/igmp.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/ipv4/tcp_minisocks.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-index f2c4dc7e24ea6..59b4907ff70f4 100644
---- a/net/ipv4/igmp.c
-+++ b/net/ipv4/igmp.c
-@@ -2301,6 +2301,8 @@ int ip_mc_leave_group(struct sock *sk, struct ip_mreqn *imr)
- 				iml->multi.imr_address.s_addr)
- 			continue;
+diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
+index 0b1fa4cccaae2..0b0e40c3b9f9e 100644
+--- a/net/ipv4/tcp_minisocks.c
++++ b/net/ipv4/tcp_minisocks.c
+@@ -831,7 +831,7 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 		tcp_reset(sk, skb);
+ 	}
+ 	if (!fastopen) {
+-		bool unlinked = inet_csk_reqsk_queue_drop(sk, req);
++		bool unlinked = inet_csk_reqsk_queue_drop(req->rsk_listener, req);
  
-+		/* The drop request may not resolve to the joined device. */
-+		in_dev = inetdev_by_index(net, iml->multi.imr_ifindex);
- 		(void) ip_mc_leave_src(sk, iml, in_dev);
- 
- 		*imlp = iml->next_rcu;
+ 		if (unlinked)
+ 			__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
 -- 
 2.53.0
 
