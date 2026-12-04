@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386346;
-	b=tYIQeQXJ0J/TCyeczh6ft8ZJLTT0xAO8VYKBIqUOktiVmNGhstTLmdOzKe6AxVCfIZm4
-	 C4mK69VuNVE+RebcjceKHxunaK9gEMC3KiYzaj/bQ6q8bQGSGvb2X3rGpdmWVkHi05K0W
-	 sRx5isglpAg7SwZNsoxypxnF4Dnoi3FtyNk34crrZoZ9IaXYnQOS8KdUHVrHbrOM0EQK1
-	 lvwFonmHCW8scZm6A15T/ijktNS0JqrMb2cCdk1tUbO/5bkmZ3ls2JhyA9Lf9sI3eADBz
-	 n4qxGckLm/YiO5neAI6mgnPK6viDWChugUa3dCq0HggXqSd4QPX3f6VGG6LVtESwHZA==
+	t=1796386348;
+	b=1DsDWLVDK0qaBHjVYSUD6viTsgnyTlgROTHD87bSZE0rFgylm8NEPG8YMHIU/fB8P8kA
+	 edi+jMWTKwIZ6C4f/Lm0ZOurcgGoHfyx6/aHIjmajfOBOB6NYbjIxGmMf3CONmiVza59l
+	 BOFWR8T7JhYrpswAPCcJzacxCj8ITJ5TFSS9+RWJDRXvbG5hTIey2YZdH1Izj1ckCyTjG
+	 9HQMXzWrCyxnsbgfATOzLtmq9QPQHpBKHf86KyY6Z88Ws86Srr2Uf9enHPoftLkG00xEc
+	 jsd6QqPpzDpcphQwyZMbzmZM6DPX4r1CDiOiXd1DJCzWHw5Ieq5sg8/yH0xdr/g0wLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UliMQEjPeAOiqwUX4FQzO9x0EaB9u64brdbax6SM55A=;
-	b=0Za+z+SbyKlh1jawpry/jE30V7CMA0EDsKhicmXIq5IvXGKlelFSAKN2iZqli8mMCl90
-	 m6mUuwYWU8kvakiCy8Ez1k1C9StV607sKc3DytoMQ+5g3pplC/SA0WEJPo9X+Hueq98Jn
-	 eGKaiYVSvFArwWOsSwoom1C4CNR79CmvDyUCz6GwG/xeNioCsP3z/VDhkeRYRnUzog3oi
-	 Ids0h+w+UR1TYdVdFvGqPrI1CveM8LKqJxSyXDQfSIO6YtLTAq0sJ7+esOuU0T7GvEPmx
-	 sa0oW+zCe4TJPY4PCkQ+lD0I4pUoNAG0ZOTVyDA/3Exd9Z3XymeTZ0CLbOsgKLE/EAw==
+	bh=cO+UKyEJYgTp6bLTtmOVZWdlC9PEj5Z958L5mgaqHW4=;
+	b=UV7Jst2hTRfqUVO3nwc2VBjz1JjF9ZVrw71rCiWpI4c8wN5F0K0fil+g27IwRDsaJeHB
+	 ppXxK+huNbGOAGAzJrf/pMh9RCPqUTK8BuKufrrbuATaR3gTTX4vz74lUKeGpgLztPJUP
+	 /LECEhO7Giv6v727KsQGqc8xifYnuGw1jyAq6CAJg+E8oHc+YThnOuAvJMRN+KnVNjH1F
+	 DdG7SJYFGZditlAgr5y1+ipxvEE3M09U2th7JfYlz2us7TqfbwX/ZPfyLHmfiAxXd9E2o
+	 Qd7+uvUCXEuOC23/Ky9vv14ouoZrZKAvqrYjXZDV0tTdazoT6uz1gG7jLPKhltG1m9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l4hbbLNJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dJr9YiKA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C17B606A322;
-	Fri,  4 Dec 2026 12:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AAA4606A32C;
+	Fri,  4 Dec 2026 12:12:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l4hbbLNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D8C1F00939;
-	Fri,  4 Dec 2026 12:12:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dJr9YiKA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ADB21F000CE;
+	Fri,  4 Dec 2026 12:12:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386345;
-	bh=UliMQEjPeAOiqwUX4FQzO9x0EaB9u64brdbax6SM55A=;
+	s=korg; t=1796386348;
+	bh=cO+UKyEJYgTp6bLTtmOVZWdlC9PEj5Z958L5mgaqHW4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l4hbbLNJfmjnmTiWuUKI6A2e95ql5Dd3dlnaCHxSRHX/aPmq45yXTR4jbKHeJvr7I
-	 XgT0TKAaCcSMpeLUIukQCtXDI+NDNK+4rtqnvdl7PNeJTsGM+NzZPzRir4u33hRX3v
-	 KKoc+cJOMnYQaTMwtSvFm6funj5qmgT3bK/74T8M=
+	b=dJr9YiKAo0iA1XwvTCHp7Yg8xbN1WkDNKYqOnjldH2HatGvh2RfLJSjwPnfI35w7B
+	 2pTnPkqMG/oUriGaUZ00pOGdjOPqef2XSoGvms714qIzq6zwE9IsafEU9t/vvBK6+B
+	 dgM5FW7DPFAoglXLocUuwn0w+VZb7MMAE+fN8BWc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Peter Wang <peter.wang@mediatek.com>,
-	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Chris Lew <quic_clew@quicinc.com>,
+	Sarannya Sasikumar <quic_sarannya@quicinc.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0923/1167] scsi: ufs-mediatek: Restore the M-PHY power state when va09 disable fails
-Date: Fri,  4 Dec 2026 19:05:50 +0900
-Message-ID: <20261204100726.238613766@linuxfoundation.org>
+Subject: [PATCH 6.6 0924/1167] net: qrtr: ns: Ignore ENODEV failures in ns
+Date: Fri,  4 Dec 2026 19:05:51 +0900
+Message-ID: <20261204100726.265536857@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,72 +70,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+From: Chris Lew <quic_clew@quicinc.com>
 
-[ Upstream commit 71b5da0b45fb83b590f1ec3df5361c7754b0e113 ]
+[ Upstream commit 404dbd26322f50c8123bf5bff9a409356889035f ]
 
-In ufs_mtk_mphy_power_on(), the power-off path tears the M-PHY down in two
-steps before regulator_disable() is called: phy_power_off() puts the PHY
-PLL and its clocks down, and ufs_mtk_va09_pwr_ctrl() asks the firmware to
-drop the VA09 supply.  If regulator_disable() then fails, the M-PHY stays
-physically off while host->mphy_powered_on is left set, so the next
-power-on attempt bails out through the !(on ^ host->mphy_powered_on) check
-and never powers the M-PHY back up, leaving the UFS host with an unpowered
-PHY (I/O timeouts, controller lockups).
+Ignore the ENODEV failures returned by kernel_sendmsg(). These errors
+indicate that either the local port has been closed or the remote has
+gone down. Neither of these scenarios are fatal and will eventually be
+handled through packets that are later queued on the control port.
 
-Simply forcing mphy_powered_on to false would trade this for two more
-problems.  First, the regulator core drops the consumer enable count only
-after a successful disable, so the count stays at 1, the next power-on
-raises it to 2 and it never returns to zero: va09 is then never physically
-disabled and the devm-acquired regulator would hit WARN_ON(enable_count)
-again on release.  Second, when the power-off fails during
-ufs_mtk_suspend(), the error recovery in __ufshcd_wl_suspend() runs
-ufshcd_host_reset_and_restore() without powering the M-PHY back on, which
-would run against an unpowered PHY.  (Both points were raised by the
-Sashiko AI review of v2.)
-
-Since the va09 regulator stays enabled when its disable fails, restore the
-M-PHY power state instead: power the PHY back on through
-ufs_mtk_va09_pwr_ctrl() and phy_power_on() and leave mphy_powered_on set.
-The next power-off attempt then retries the full sequence and the enable
-count stays balanced.
-
-Found by code inspection while reviewing the va09 error paths of the
-driver; the failure has not been observed on real hardware.
-
-Suggested-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://lore.kernel.org/r/sashiko-outbox-220026@kernel.org
-Fixes: cf137b3ea49a ("scsi: ufs-mediatek: Support VA09 regulator operations")
-Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261119071611.117-3-laixiangwu@cmss.chinamobile.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Chris Lew <quic_clew@quicinc.com>
+Signed-off-by: Sarannya Sasikumar <quic_sarannya@quicinc.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://lore.kernel.org/r/20240612063156.1377210-1-quic_sarannya@quicinc.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Stable-dep-of: d5b89d55a322 ("net: qrtr: ns: keep notifying local servers after a failed send")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/host/ufs-mediatek.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/qrtr/ns.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-index 606e90ce8ca70..e7f5990ac70cc 100644
---- a/drivers/ufs/host/ufs-mediatek.c
-+++ b/drivers/ufs/host/ufs-mediatek.c
-@@ -445,6 +445,16 @@ static int ufs_mtk_mphy_power_on(struct ufs_hba *hba, bool on)
- 		if (ufs_mtk_is_va09_supported(hba)) {
- 			ufs_mtk_va09_pwr_ctrl(res, 0);
- 			ret = regulator_disable(host->reg_va09);
-+			if (ret) {
-+				/*
-+				 * The va09 regulator stays enabled, so
-+				 * bring the M-PHY back up to keep the
-+				 * software state in sync with the
-+				 * hardware.
-+				 */
-+				ufs_mtk_va09_pwr_ctrl(res, 1);
-+				phy_power_on(mphy);
-+			}
+diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
+index 90244ce7e95e7..e8e3ba1b3b823 100644
+--- a/net/qrtr/ns.c
++++ b/net/qrtr/ns.c
+@@ -159,8 +159,8 @@ static int service_announce_new(struct sockaddr_qrtr *dest,
+ 	return kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
+ }
+ 
+-static int service_announce_del(struct sockaddr_qrtr *dest,
+-				struct qrtr_server *srv)
++static void service_announce_del(struct sockaddr_qrtr *dest,
++				 struct qrtr_server *srv)
+ {
+ 	struct qrtr_ctrl_pkt pkt;
+ 	struct msghdr msg = { };
+@@ -184,10 +184,10 @@ static int service_announce_del(struct sockaddr_qrtr *dest,
+ 	msg.msg_namelen = sizeof(*dest);
+ 
+ 	ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
+-	if (ret < 0)
++	if (ret < 0 && ret != -ENODEV)
+ 		pr_err("failed to announce del service\n");
+ 
+-	return ret;
++	return;
+ }
+ 
+ static void lookup_notify(struct sockaddr_qrtr *to, struct qrtr_server *srv,
+@@ -215,7 +215,7 @@ static void lookup_notify(struct sockaddr_qrtr *to, struct qrtr_server *srv,
+ 	msg.msg_namelen = sizeof(*to);
+ 
+ 	ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
+-	if (ret < 0)
++	if (ret < 0 && ret != -ENODEV)
+ 		pr_err("failed to send lookup notification\n");
+ }
+ 
+@@ -234,6 +234,9 @@ static int announce_servers(struct sockaddr_qrtr *sq)
+ 	xa_for_each(&node->servers, index, srv) {
+ 		ret = service_announce_new(sq, srv);
+ 		if (ret < 0) {
++			if (ret == -ENODEV)
++				continue;
++
+ 			pr_err("failed to announce new service\n");
+ 			return ret;
  		}
- 	}
- out:
+@@ -408,7 +411,7 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
+ 		msg.msg_namelen = sizeof(sq);
+ 
+ 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
+-		if (ret < 0) {
++		if (ret < 0 && ret != -ENODEV) {
+ 			pr_err("failed to send bye cmd\n");
+ 			goto delete_node;
+ 		}
+@@ -492,7 +495,7 @@ static int ctrl_cmd_del_client(struct sockaddr_qrtr *from,
+ 		msg.msg_namelen = sizeof(sq);
+ 
+ 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
+-		if (ret < 0) {
++		if (ret < 0 && ret != -ENODEV) {
+ 			pr_err("failed to send del client cmd\n");
+ 			return ret;
+ 		}
 -- 
 2.53.0
 
