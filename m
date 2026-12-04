@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382689;
-	b=XXo72pbTtqvWByDa36Dd7EmmlJakS9CmFsbIlsVvBYkuk/pXUmMb48PlgQBpk5/aBF2C
-	 +8rbd75YVDYbD0JOqTuW5jy5KcO25Uz/uA3zu/z8r/xJEodgx1KjSpq2NZpHm8onX3K7/
-	 p/n7aTZ1oyctIBz1DoZRFrJjVUKKeI+u+kjwLXtRZvsvvzKFFlo7Z8mi9XB9v2PzKV/8m
-	 WfkkKdhQzVPVBkjfhEj1bE+I96s47LZR1KUet59tdSJbedo3xJ8062l+4SfP68Ae+o4I0
-	 /fluxUzKgACMwGPU2bDA4bygaGhOPMSE1r9M9UQnr4WTNzAgZSY3SAdXTz8W9aSMCbg==
+	t=1796382692;
+	b=MxNDzoIrGYWDig0AlgbpkSAI/Hz2F9rbxxIO7Yp/4zcpNRAnKxpyX0hxL20vjL+tcstE
+	 zmZWX2EWppBm7Wcg1qP65xba+2oQy6ijayyOB62PLHgGhXaC+SJauspphBR6932JQbUsd
+	 izZzgLR58WSqzTW+DcLseSPC6IoOo+qFCwAJy0EWx4JnMmHc5SewuHnYp1aV8dZUl9EEj
+	 drni0yyHGKnaF04m/XMpUMBSiq28Wz84EWAonZ2Qn/NoLtqMJQJmA6RVTI7p2XUI1DPrp
+	 zF1DdWwMW/oL3TVgTZP0qxVvaq6czqokUJ42yq0osBTvC8pH/t7NU1mxDjssluDXgUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382692;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lOtjkXhrkwfTza7mooQjbz/SzrCy7jG8RUoFNQd5JSY=;
-	b=jJw05SFevQE6Dt3NG2v4CX+ygGwNlxt5I7/F6OSQE7bCmZFzlMgXhwqWWWg1708KmQw/
-	 dWmzzg7flbDrzIFbwCf+QVifFS4UgTcMe1bpqZppSAbjXt3kzWlZWLmnjJuWZu/FwQOIW
-	 0kEFCftW/3QIbQtJP/PmAhpNn9bzgJsHdNj9V6pnd9bRSDMZmdgOd0a69PvyO/6+CFs4A
-	 a1bLf54pGnotcX0Zi/KSiKmNJaZ7Y8DkNYpzTl35Di6S7TAVHoHFRAO+2gcRdMw5nKDRt
-	 miP2X+6E6FMy5JRCUdQ8Jg/AR42YeIco7jsC+B7RMsp8WCb+I37DoAADThwpXFA7GVQ==
+	bh=eXfRLgKCGHJMxOPwm5DkxXN8349G27fDEjqpB8ea8o4=;
+	b=AchuUuTkXymZSP/YtCZuuDtJoeue8LXEb6Qmhv0yau593nGJ3v8r+V8H8QTt9x3jnIOY
+	 NMEtKDNIFoqOlN+gJLGoxgV39/l2hH5tfWI2kIx9AthPZqgtCkL3j/d48TjrsN8vMEV/l
+	 wJkhma4rASA03MvRZTAU5+Y/XEEEPOpNqESfhOpB8hXbug9LMD2F5sUnRiwIn6Fr2brgT
+	 FC37TRllTEd5l9X2yFJIl8v8WM8G/nHfpzcbuMqSQFhvkTZkQjBH9m3UhaqUhquBHi0em
+	 dHRohmEeunYAuPSlWoolaR7P0AzjLOWC7PmTskkTy1KHq8zm1Hxtn7mI6NPw0UOUtiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uBtoR+fi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BmJqPbTn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D2C606A322;
-	Fri,  4 Dec 2026 11:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29FD4606A322;
+	Fri,  4 Dec 2026 11:11:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uBtoR+fi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F9831F000C2;
-	Fri,  4 Dec 2026 11:11:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BmJqPbTn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A7C1F000CE;
+	Fri,  4 Dec 2026 11:11:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382689;
-	bh=lOtjkXhrkwfTza7mooQjbz/SzrCy7jG8RUoFNQd5JSY=;
+	s=korg; t=1796382692;
+	bh=eXfRLgKCGHJMxOPwm5DkxXN8349G27fDEjqpB8ea8o4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uBtoR+fig1rQKpORJc6FoX4nBz7P60IImexJPkrKmmhoF8iufC/iNgHzZl1NLH4ze
-	 PO2eXWMYwQHyLGPWhlUQMpt24qIebxw659T96xK8D9SETW8xXWj6aJoHOZq8xju3eT
-	 nUv+60RIRDzDTI1NxiK9xPJjJGxcRAQBKtW4EA0c=
+	b=BmJqPbTnXQdJlnpTuK8OCrIcVA2yTb3jVKuBNWyzT9PnxLxWaeikmk/H6EFinKbon
+	 NXxs8luoUKvBjJ8ajThonx8NfVScwkzIoDqab6Y3pm02Y/0960PGdVB50MRF5DGze9
+	 6NdVwKAftCoMT18BOSy37PdJRHeI8pYbQf8mrywY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Yingjie Wang <1075151112@qq.com>,
 	Christoph Hellwig <hch@lst.de>,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 562/703] nvme-tcp: require the R2T offset to match the data sent
-Date: Fri,  4 Dec 2026 19:07:41 +0900
-Message-ID: <20261204100642.725771341@linuxfoundation.org>
+Subject: [PATCH 6.18 563/703] nvme: avoid wrapping admin_timeout and io_timeout
+Date: Fri,  4 Dec 2026 19:07:42 +0900
+Message-ID: <20261204100642.752463275@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,39 +68,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Yingjie Wang <1075151112@qq.com>
 
-commit 347d50d92e25d4b9c50c5f5c1d8b727b9c88d12c upstream.
+commit 4a5aeebf1a00360bcc53c9e29fcd8d47aefa4c1d upstream.
 
-nvme_tcp_handle_r2t() rejects offsets below data_sent but accepts
-larger offsets.  The send iterator still points at data_sent, so the
-next H2CData PDU carries bytes from that position while advertising the
-larger offset.  A target that accepts the PDU can place the data at the
-wrong position; the Linux target rejects it and fails the connection.
+NVME_ADMIN_TIMEOUT and NVME_IO_TIMEOUT multiply the admin_timeout and
+io_timeout module parameters by HZ in unsigned int arithmetic, and
+nvme_fw_act_work() does the same through secs_to_jiffies(). The parameters
+accept any unsigned int, so values above UINT_MAX / HZ wrap. With HZ=1000,
+io_timeout=4294968 becomes 704 jiffies, and a controller created afterwards
+times out I/O after 0.7 seconds instead of about 49.7 days. On 32-bit
+systems, results above MAX_JIFFY_OFFSET are also unsafe relative delays and
+can be treated as already expired.
 
-Require the R2T offset to equal data_sent, rejecting the invalid request
-before transmitting data with a mismatched offset.
+These large values are used in practice. AWS documents
+nvme_core.io_timeout=4294967295 for EBS volumes and says Amazon Linux uses
+it by default. With HZ=1000, the current code happens to wrap this setting
+to 4294966296 jiffies, which still behaves as a long timeout on 64-bit
+systems.
 
-Fixes: 3f2304f8c6d6 ("nvme-tcp: add NVMe over TCP host driver")
+Add nvme_timeout_to_jiffies(), which caps the seconds value so that the
+result fits the u32 timeout fields and stays within MAX_JIFFY_OFFSET for
+32-bit timers, and use it for both macros and for the firmware
+activation wait. On 64-bit kernels every timeout that did not wrap is
+unchanged. Larger values saturate instead of being rejected so that the
+documented setting keeps a long timeout.
+
+Fixes: 8ae4e4477d8f ("nvme: update timeout module parameter type")
 Cc: stable@vger.kernel.org
+Signed-off-by: Yingjie Wang <1075151112@qq.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/tcp.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/host/core.c |    2 +-
+ drivers/nvme/host/nvme.h |   13 +++++++++++--
+ 2 files changed, 12 insertions(+), 3 deletions(-)
 
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -843,7 +843,7 @@ static int nvme_tcp_handle_r2t(struct nv
- 		return -EPROTO;
- 	}
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -4765,7 +4765,7 @@ static void nvme_fw_act_work(struct work
+ 	if (ctrl->mtfa)
+ 		fw_act_timeout = jiffies + msecs_to_jiffies(ctrl->mtfa * 100);
+ 	else
+-		fw_act_timeout = jiffies + secs_to_jiffies(admin_timeout);
++		fw_act_timeout = jiffies + NVME_ADMIN_TIMEOUT;
  
--	if (unlikely(r2t_offset < req->data_sent)) {
-+	if (unlikely(r2t_offset != req->data_sent)) {
- 		dev_err(queue->ctrl->ctrl.device,
- 			"req %d unexpected r2t offset %u (expected %zu)\n",
- 			rq->tag, r2t_offset, req->data_sent);
+ 	nvme_quiesce_io_queues(ctrl);
+ 	while (nvme_ctrl_pp_status(ctrl)) {
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -22,11 +22,20 @@
+ 
+ extern const struct pr_ops nvme_pr_ops;
+ 
++/* Seconds to jiffies, capped for the u32 timeouts and timer delays */
++static inline unsigned int nvme_timeout_to_jiffies(unsigned int timeout)
++{
++	unsigned long max_secs;
++
++	max_secs = min_t(unsigned long, UINT_MAX, MAX_JIFFY_OFFSET) / HZ;
++	return min_t(unsigned long, timeout, max_secs) * HZ;
++}
++
+ extern unsigned int nvme_io_timeout;
+-#define NVME_IO_TIMEOUT	(nvme_io_timeout * HZ)
++#define NVME_IO_TIMEOUT	nvme_timeout_to_jiffies(nvme_io_timeout)
+ 
+ extern unsigned int admin_timeout;
+-#define NVME_ADMIN_TIMEOUT	(admin_timeout * HZ)
++#define NVME_ADMIN_TIMEOUT	nvme_timeout_to_jiffies(admin_timeout)
+ 
+ #define NVME_DEFAULT_KATO	5
+ 
 
 
