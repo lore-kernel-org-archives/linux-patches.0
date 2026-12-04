@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386503;
-	b=nCMg3CNeFQdLZopq7IFcCjEeO38R0eMnUfqX+9vtVUc2PmWmTAiAWVCfsH08bu/japLI
-	 gGEKIs6MZyJF5nAcUCj9VvImj6/lE0YbMHabXwjgMGoqWeFc0pSGsuvyAid2JL8QHozx3
-	 SBOubVirvXYuJvcv7/dPLzX7kDmlNs7JEoabZaI27cqD4Vn5GuvvSeWkYojrtiEHAtkJP
-	 /YdhoKdM8FMpG6Obvo7f/t+iUFeiqVtt7zKnhMXYg9d83vK+gp8L8HaZVlDEDxBm1v/y9
-	 Axp4Z4XPU71LVgCKtG5y5DJK3v4B940DNov6Ra/axlyYRb88HjZvDqyij3AdvJIjVow==
+	t=1796386505;
+	b=hvc2PrFCTk1OIp3+iNm5zfMyli9dWbzrOhcmlrVGCq8YAM4LzLMosZ8Ns6YYTY0iek4C
+	 /ADtMH2ABz8zW9VER3kY9I23f7ZYZYzyNDOw4Fh00sua5SBWOjPifS3TfWgvpQgygJgjn
+	 b7Mh0LY04TCz07FZ8vEfJT0RthC8+J+SSqizFZ1W0kMSIZEvtGrlCDlVPgyw3/s7Exekq
+	 JEK7E4QouW9JLf8Bt1/1iaY4QQEsYkYJnbJGNgaMYPAmKKIu/KS9xohsI4Oxx5phyYkHQ
+	 /UYhI4yaY3RMPEZv5Xn+j1kNsaMXXM5gxf/srlgg2cANA4WZuIrA+M4lQztgCuDUPHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rNmoNeldsspcu88RTggh+pGFQ53OiuN+wGeRwrV2cew=;
-	b=Rvy8mQknb3d8ZQJWMxdaVNW1C+QtZMU1eDZvIw5l7fLhv59XFQj17reN2DLkbUadOngt
-	 yGTdpb5rb8A5PkzPHjoAWfiT535g34vCR+lKejgY1y7WIg0I6jJAJEIXNVHr3XGMfzNJi
-	 JPGBA+Pn/RImBXgdSWq0q5eFPrurYSKZ/dUls/rAp+9vmkqL1jw6k0W/v41mUFXWWOPo4
-	 GeieC04INrGCg/TTtHRICi6S9SahkcL5SqzqZJOM+Hc5bWVhCZwC7XETmTOPURYTnNyYt
-	 s08LNmqqrXqovc6kdPewDpZBNx0UZ2JzfMTIkTwIbxLBJX/JoHrvsJWBFGgdLVa8xxw==
+	bh=l3gBxzC4E2V11vwi8rYDTjAEU3XusNJppYtDDQKVhVI=;
+	b=gK5YX0ov6AJc2wXnQwl6OHplHAuHC43KF+MXJzzGQqJDKwHWbk2CrvRxZUXoV0tJ1B+Z
+	 BEfQIOHX4rMng6SeF0RT1mg76BHIv8oax7IksaOub/diSFldGORNh1vcwVJamIfvxufjk
+	 04r3cJ3O6PmvicCJRLJk4pUfXKSOoZkJpB+4Fe4gDnICLr84B9o/ulPDMAKHtj8HewK9I
+	 EaGykzsMgxuwZH5bFWC1q7N1WBpo9dCIBjTPqHP4WNwYQRuBOwrE97ZZS4uihYyAHNMpR
+	 EBJUJns80vsPjoV48ULOfIjc5zEgylUmGs1KkdOgCCeDKOa+sEhXf+g3z/t8RPx0FIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2LLtuj37;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BOPG/7KC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87983606A333;
-	Fri,  4 Dec 2026 12:15:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB8AC606A334;
+	Fri,  4 Dec 2026 12:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2LLtuj37
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CED51F000CE;
-	Fri,  4 Dec 2026 12:15:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BOPG/7KC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42F351F000C2;
+	Fri,  4 Dec 2026 12:15:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386503;
-	bh=rNmoNeldsspcu88RTggh+pGFQ53OiuN+wGeRwrV2cew=;
+	s=korg; t=1796386505;
+	bh=l3gBxzC4E2V11vwi8rYDTjAEU3XusNJppYtDDQKVhVI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2LLtuj3773R+20gYE0pXi7Zvo15yXL0aAjHego45oeUVqoChPGhrWkWWMoQWfIZOb
-	 kbELgAgO2T6FLkyqtfnwwJN3UvcHe+/ijjIUPGrZn2cVdaQdKTsZN73FW5zUQdMXL1
-	 DI06dOmVmA6llReF/M0Jp6s9qef3W+WL2sVwr0U0=
+	b=BOPG/7KCcQ/QxFRA8YAqo8+Zs4adqYm8ZCogaaCRotddF0WZ53uOOJI2kH8TD7Tl2
+	 FzoLaJQOow9XyJMGlmblD5Rdyzf+NZEYwh4uyy6TAwy6mBHfSV4GTS8RfBpfJ7IwrM
+	 b1PSt+GXfJfvD4CFbnvznxou2Ck5fkIZJZtMLLdk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrei Krautsou <an9949an@gmail.com>,
-	Kenneth Feng <kenneth.feng@amd.com>,
+	Leo Liu <leo.liu@amd.com>,
+	Ruijing Dong <ruijing.dong@amd.com>,
+	David Rosca <david.rosca@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.6 0991/1167] drm/amdgpu: enable MGCG/FGCG/PERF_CLK for GC 11.0.2
-Date: Fri,  4 Dec 2026 19:06:58 +0900
-Message-ID: <20261204100728.016423612@linuxfoundation.org>
+Subject: [PATCH 6.6 0992/1167] drm/amdgpu: Fix VCE buffer size check for DPB and input surface
+Date: Fri,  4 Dec 2026 19:06:59 +0900
+Message-ID: <20261204100728.042016715@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,65 +69,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrei Krautsou <an9949an@gmail.com>
+From: David Rosca <david.rosca@amd.com>
 
-commit 491aa2b083e18ef11d34f776bcb0e396a84f47e4 upstream.
+commit 87a841d8c0b711519fb76e2412bb293743f602bd upstream.
 
-GC 11.0.2 (Navi33) never got the GFX MGCG, FGCG and PERF_CLK clock
-gating flags. GC 11.0.0, 11.0.1 and 11.0.4 have all three, GC 11.0.3
-has MGCG. The gfx_v11_0 code behind these flags is shared by all
-GC 11 parts. Enable them for GC 11.0.2, same as for GC 11.0.0.
+In create command we get pitch and height for DPB, input surface
+pitch and height is in encode command.
+Fix the calculation to also consider different luma and chroma pitch.
 
-Without the flags the driver does not clear the override bits in
-RLC_CGTT_MGCG_OVERRIDE (0x000605e7 under load), so this gating stays
-off. On RX 7600S the GFX clock is limited by the GFX TDC limit
-(68 A), in Linux and in Windows. With the gating off each MHz costs
-more GFX current, so PMFW stops at a lower clock than in Windows.
-
-vkpeak fp32-scalar for 300 s, median after the first 60 s, GFX
-current is about 68 A (TDC limit) in all cases:
-
-                          gfxclk    VDDGFX   GFLOPS
-  current flags           2030 MHz  800 mV    8915
-  + MGCG                  2261 MHz  873 mV    9921
-  + MGCG, FGCG, PERF_CLK  2314 MHz  894 mV   10104
-  Windows 11, AMD driver            910 mV   10157-10186
-
-GFLOPS per MHz is the same, only the current per clock goes down.
-Windows shows other clock sensors, so there I compare GFLOPS only.
-With all three flags vkpeak is within 1% of Windows. MGCG gives most
-of the gain, FGCG and PERF_CLK add about 2% more.
-
-Tested on one laptop, ASUS TUF A16 FA617NS (RX 7600S, PMFW 82.97.0),
-Fedora kernel 7.2.11, Mesa 26.2.5, with the same flags set by a local
-debug patch. One 300 s vkpeak run for each setting and some gaming,
-no amdgpu errors in dmesg. Suspend/resume and long runs are not
-tested yet.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6082
-Signed-off-by: Andrei Krautsou <an9949an@gmail.com>
-Reviewed-by: Kenneth Feng <kenneth.feng@amd.com>
-Signed-off-by: Andrei Krautsou <an9949an@gmail.com>
+Acked-by: Leo Liu <leo.liu@amd.com>
+Reviewed-by: Ruijing Dong <ruijing.dong@amd.com>
+Signed-off-by: David Rosca <david.rosca@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 85e5015b7879c04f7b9aabc865cdf7bcdf3d7470)
+(cherry picked from commit 24c0be8ac3ef2eaa20f614b540e41382b5e97afc)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/soc21.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c |   35 +++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/soc21.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc21.c
-@@ -604,7 +604,10 @@ static int soc21_common_early_init(void
- 		adev->cg_flags =
- 			AMD_CG_SUPPORT_GFX_CGCG |
- 			AMD_CG_SUPPORT_GFX_CGLS |
-+			AMD_CG_SUPPORT_GFX_MGCG |
- 			AMD_CG_SUPPORT_REPEATER_FGCG |
-+			AMD_CG_SUPPORT_GFX_FGCG |
-+			AMD_CG_SUPPORT_GFX_PERF_CLK |
- 			AMD_CG_SUPPORT_VCN_MGCG |
- 			AMD_CG_SUPPORT_JPEG_MGCG |
- 			AMD_CG_SUPPORT_ATHUB_MGCG |
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+@@ -746,6 +746,7 @@ int amdgpu_vce_ring_parse_cs(struct amdg
+ 	uint32_t allocated = 0;
+ 	uint32_t tmp, handle = 0;
+ 	uint32_t dummy = 0xffffffff;
++	uint32_t luma_pitch, chroma_pitch, height;
+ 	uint32_t *size = &dummy;
+ 	unsigned int idx;
+ 	int i, r = 0;
+@@ -852,19 +853,19 @@ int amdgpu_vce_ring_parse_cs(struct amdg
+ 				goto out;
+ 			}
+ 
+-			uint32_t width, height;
+-			width = amdgpu_ib_get_value(ib, idx + 8);
+-			height = amdgpu_ib_get_value(ib, idx + 10);
+-
+-			if (width == 0 || height == 0 ||
+-			    width > 4096 || height > 2304) {
+-				DRM_ERROR("invalid VCE image size: %ux%u\n",
+-					  width, height);
++			luma_pitch = amdgpu_ib_get_value(ib, idx + 8);
++			chroma_pitch = amdgpu_ib_get_value(ib, idx + 9);
++			height = amdgpu_ib_get_value(ib, idx + 10); /* encRefYHeightInQw */
++
++			if (luma_pitch == 0 || chroma_pitch == 0 || height == 0 ||
++			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304 / 8) {
++				DRM_ERROR("invalid VCE ref image size: (%u %u)x%u\n",
++					  luma_pitch, chroma_pitch, height * 8);
+ 				r = -EINVAL;
+ 				goto out;
+ 			}
+ 
+-			*size = width * height * 8 * 3 / 2;
++			*size = luma_pitch * height * 8 + chroma_pitch * height * 8 / 2;
+ 
+ 			break;
+ 
+@@ -893,13 +894,25 @@ int amdgpu_vce_ring_parse_cs(struct amdg
+ 			break;
+ 
+ 		case 0x03000001: /* encode */
++			height = amdgpu_ib_get_value(ib, idx + 13);
++			luma_pitch = amdgpu_ib_get_value(ib, idx + 14);
++			chroma_pitch = amdgpu_ib_get_value(ib, idx + 15);
++
++			if (luma_pitch == 0 || chroma_pitch == 0 || height == 0 ||
++			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304) {
++				DRM_ERROR("invalid VCE image size: (%u %u)x%u\n",
++					  luma_pitch, chroma_pitch, height);
++				r = -EINVAL;
++				goto out;
++			}
++
+ 			r = amdgpu_vce_cs_reloc(p, ib, idx + 10, idx + 9,
+-						*size, 0);
++						luma_pitch * height, 0);
+ 			if (r)
+ 				goto out;
+ 
+ 			r = amdgpu_vce_cs_reloc(p, ib, idx + 12, idx + 11,
+-						*size / 3, 0);
++						chroma_pitch * height / 2, 0);
+ 			if (r)
+ 				goto out;
+ 			break;
 
 
