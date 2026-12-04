@@ -1,67 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381521;
-	b=RXrlOM/99cxAtOiPczb/O//he0QAX+yBZWay/Cv+8hnunFQ85MYuM/CLFxSOcNmHdymA
-	 vypPKY38w8d81QvBK7jikpJ9naIdabHHwME6bZeOgye+qt6Z7NzzQENI31DIop0XA+oOv
-	 jNPdX59cKaZzPrXIX+PmObjx7aIduOhZfQzCtRREvvUhKpEqBiZzILqatFkd+gAZZVFlY
-	 NH6nYtFcdWiy5a5YFnc7K831y6aoIUeKn9/b94eauKxTTu6SS1iFZC1IW+KE1kRHgUFZd
-	 cQQkR6Dm3J+v+4Z4GkPO/ReFoEasWP7DVmKlwhifGcxVePEsC0TsMaqx/CjaJvCXmSQ==
+	t=1796381523;
+	b=wRlaDIyYch8yTjb890QrIqp00VZ3GrlyLi6d7zlmkvM2Gqnz5Fkdj33YkQOYW9Hbhoeb
+	 hHPLFxDyN7QvxeG/xDquce+LZsMD/vnEyZ3gHe+6E2nITbqOz1iGXlcb4iwNyxOoz/xJZ
+	 Sxca2hovLgZgAzQC4XxFAFe9WzqUYZq42+Oha1/wSq9xcpYof8pw7LYdXKugS3h6rYR6F
+	 EGZOUDDkuV8rkFvbPA/09QnUt0NFP51CTtWiUEwFKGtZ0YN0RnvsEDOeoQlFsBVp1xIUO
+	 tgslSAQ54JBUDbM8vHhqtVteS7IDaOKFd1UAEKOA4YJn+gxOuqCUoeIGtv77+itiq1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=D/WF4qE4MjExLkH5ZYK1podLCG5emVlJNS69CZwvGkA=;
-	b=0fM/6HgLbtZThTvleHxGw1x9sWWJPw4jFbxNco+W+7ozuysJ/XTeuMokv3QaJnDa8rty
-	 JQsJjZKgbmD83+jWZe70WgOUwHLErhkFdjnNb4nVb4xZ8we2NY78ByreswHokV0DxYEy9
-	 BfwRgJv+sf01OgFFgOTw5XRyKh8mhwTqxivyYzguroWR1i8wIIW/X9qQXKK4tzZEGhK0o
-	 7rJvsQzFW0b1CYDLUcXlA7vviTygCxDnWzHQ6gKazbwi15G94nQexSb0NzXtehSa7MU8F
-	 YnEr91GFcL9gePmUEKtfAbrhOVznvQcL1LITVXOlAFoGXw/FRLDoj1Rm26aOjrkpw+g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gocsQW0e9FCeLz/P6ouY3xWdFAG2BrxAR6ncg99JZaI=;
+	b=0Hn42j7/TXNLsBCUEu5/6D5PRdKvrTQEVUZDEMHI7ZYQwWgtp9XI2bPgnFiHytqVwiHu
+	 hk9CvF8rR3z/TcFlcxsP/TFygPFt3OKCvDhnIbqr17Ltno1HJDKj8/f4wJbl8vGsARyrG
+	 nTJelRenTZwWFckMhKHboIGAeeJ1mII26hwu/C8QhgotFyyKDDjtytC+MonSIHromRpvY
+	 ZEw+W3eMkmWMfeSGLzhcpQkXohE5/8OLfxlzqyiMgfn3Uy24ISG30N93iOMBeB1N24MVM
+	 3AHCv4rEp70iZTA52xKfYptCfcw895BIG+lyFamUbIKqgelbyFu26ib2rz1XcVpdAVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="o49VNzm/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VvV6rfCW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC29606A33F;
-	Fri,  4 Dec 2026 10:52:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D2A606A683;
+	Fri,  4 Dec 2026 10:52:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o49VNzm/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5987C1F000C2;
-	Fri,  4 Dec 2026 10:52:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VvV6rfCW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58E01F000CE;
+	Fri,  4 Dec 2026 10:52:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381520;
-	bh=D/WF4qE4MjExLkH5ZYK1podLCG5emVlJNS69CZwvGkA=;
+	s=korg; t=1796381523;
+	bh=gocsQW0e9FCeLz/P6ouY3xWdFAG2BrxAR6ncg99JZaI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o49VNzm/0G3x7uNYjvAK0TnX6bQeTmEAVvh7KPt5OeGEO8QJaydcjF2chCOLh1D9a
-	 7uNdabvQNPmT0v7651YyPWU9w4ZI8cTTvSELs2s3w+VjvIz3zocT1zTBYC6mOBtsB2
-	 KQHh+bVrbE60eTEnqvh1jYcWYz0xPlD1O2xlrU3w=
+	b=VvV6rfCWA+1alxAJFFRobyqa+p8w0fN4hkhGh6rYU66qX3OMshjZcqurxDk4jSujY
+	 /XbXRxDS1jjDKsNcF/G1aHyKi9HW693KiFIkddawwJG6QspRNnZl0fmxSbYAIBtojx
+	 aCKT4GcQZUORzbGI1zOqYLPxe94wqe4eezEcJyI0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Dave Hansen <dave.hansen@intel.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 739/742] riscv/mm: fix hotplug page-table destructor handling
-Date: Fri,  4 Dec 2026 19:10:03 +0900
-Message-ID: <20261204100654.742770933@linuxfoundation.org>
+	Abhiraj Dutta <abhirajdutta7@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3 704/742] ALSA: hda/realtek: Fix duplicate LEDs on HP Spectre x360 16-f2xxx
+Date: Fri,  4 Dec 2026 19:09:28 +0900
+Message-ID: <20261204100653.756499408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -77,122 +61,64 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Muchun Song <muchun.song@linux.dev>
+From: Abhiraj Dutta <abhirajdutta7@gmail.com>
 
-[ Upstream commit 352fca06aa692848a9b95f43740b4939f495ca4b ]
+commit 0ad50746fc640b68c24454500a513c4fd6293d75 upstream.
 
-RISC-V uses the same memory-hotplug teardown code for linear-map and
-vmemmap page tables. Late linear-map allocations run page-table
-constructors, while vmemmap and early allocations may not.
+The EU0XXX fixup already sets up the mute and mic-mute LEDs, so chaining
+ALC245_FIXUP_HP_X360_MUTE_LEDS after it registers both LEDs twice
+(hda::mute_1 and hda::micmute_1 appear). Use the EU0XXX fixup directly.
 
-free_pte_table() unconditionally calls pagetable_dtor(), corrupting
-NR_PAGETABLE accounting for constructor-free tables. free_pmd_table()
-avoids that for vmemmap using is_vmemmap, but mapping type is not a
-reliable proxy for constructor state. In particular, it becomes invalid
-once runtime vmemmap tables use the normal pgalloc helpers.
+The original commit message also got the SSID wrong: under SOF the PCI
+SSID is 103c:891e, not 103c:0000.
 
-Introduce free_pgtable_page() to select free_reserved_page() for reserved
-pages and pagetable_free() otherwise. The latter runs the destructor only
-when PageTable() is set, handling both constructor-backed and
-constructor-free tables.
-
-Link: https://lore.kernel.org/20261023063428.3658761-3-songmuchun@bytedance.com
-Fixes: c75a74f4ba19 ("riscv: mm: Add memory hotplugging support")
-Signed-off-by: Muchun Song <muchun.song@linux.dev>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Dave Hansen <dave.hansen@intel.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Björn Töpel <bjorn@rivosinc.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: e30ec632e1f0 ("ALSA: hda/realtek: Add quirk for HP Spectre x360 2-in-1 Laptop 16-f2xxx")
+Cc: stable@vger.kernel.org
+Signed-off-by: Abhiraj Dutta <abhirajdutta7@gmail.com>
+Link: https://patch.msgid.link/20261123-hp-spectre-16-f2-led-fix-v1-1-a2a333dceeb5@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/riscv/mm/init.c |   27 ++++++++++++---------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ sound/hda/codecs/realtek/alc269.c |    9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
---- a/arch/riscv/mm/init.c
-+++ b/arch/riscv/mm/init.c
-@@ -1485,10 +1485,17 @@ struct execmem_info __init *execmem_arch
- #endif /* CONFIG_EXECMEM */
- 
- #ifdef CONFIG_MEMORY_HOTPLUG
-+static void __meminit free_pgtable_page(struct page *page)
-+{
-+	if (PageReserved(page))
-+		free_reserved_page(page);
-+	else
-+		pagetable_free(page_ptdesc(page));
-+}
-+
- static void __meminit free_pte_table(pte_t *pte_start, pmd_t *pmd)
- {
- 	struct page *page = pmd_page(*pmd);
--	struct ptdesc *ptdesc = page_ptdesc(page);
- 	pte_t *pte;
- 	int i;
- 
-@@ -1498,18 +1505,13 @@ static void __meminit free_pte_table(pte
- 			return;
- 	}
- 
--	pagetable_dtor(ptdesc);
--	if (PageReserved(page))
--		free_reserved_page(page);
--	else
--		pagetable_free(ptdesc);
-+	free_pgtable_page(page);
- 	pmd_clear(pmd);
- }
- 
--static void __meminit free_pmd_table(pmd_t *pmd_start, pud_t *pud, bool is_vmemmap)
-+static void __meminit free_pmd_table(pmd_t *pmd_start, pud_t *pud)
- {
- 	struct page *page = pud_page(*pud);
--	struct ptdesc *ptdesc = page_ptdesc(page);
- 	pmd_t *pmd;
- 	int i;
- 
-@@ -1519,12 +1521,7 @@ static void __meminit free_pmd_table(pmd
- 			return;
- 	}
- 
--	if (!is_vmemmap)
--		pagetable_dtor(ptdesc);
--	if (PageReserved(page))
--		free_reserved_page(page);
--	else
--		pagetable_free(ptdesc);
-+	free_pgtable_page(page);
- 	pud_clear(pud);
- }
- 
-@@ -1644,7 +1641,7 @@ static void __meminit remove_pud_mapping
- 		remove_pmd_mapping(pmd_base, addr, next, is_vmemmap, altmap);
- 
- 		if (pgtable_l4_enabled())
--			free_pmd_table(pmd_base, pudp, is_vmemmap);
-+			free_pmd_table(pmd_base, pudp);
- 	}
- }
- 
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4401,7 +4401,6 @@ enum {
+ 	ALC256_FIXUP_HEADPHONE_AMP_VOL,
+ 	ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX,
+ 	ALC245_FIXUP_HP_SPECTRE_X360_16_AA0XXX,
+-	ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX,
+ 	ALC245_FIXUP_HP_ZBOOK_FIREFLY_G12A,
+ 	ALC285_FIXUP_ASUS_GA403U,
+ 	ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC,
+@@ -7026,12 +7025,6 @@ static const struct hda_fixup alc269_fix
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc245_fixup_hp_spectre_x360_16_aa0xxx,
+ 	},
+-	[ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX] = {
+-		.type = HDA_FIXUP_FUNC,
+-		.v.func = alc245_fixup_hp_spectre_x360_eu0xxx,
+-		.chained = true,
+-		.chain_id = ALC245_FIXUP_HP_X360_MUTE_LEDS
+-	},
+ 	[ALC245_FIXUP_HP_ZBOOK_FIREFLY_G12A] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc245_fixup_hp_zbook_firefly_g12a,
+@@ -7655,7 +7648,7 @@ static const struct hda_quirk alc269_fix
+ 	SND_PCI_QUIRK(0x103c, 0x8902, "HP OMEN 16", ALC285_FIXUP_HP_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x890e, "HP 255 G8 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x8919, "HP Pavilion Aero Laptop 13-be0xxx", ALC287_FIXUP_HP_GPIO_LED),
+-	SND_PCI_QUIRK(0x103c, 0x891e, "HP Spectre x360 2-in-1 Laptop 16-f2xxx", ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX),
++	SND_PCI_QUIRK(0x103c, 0x891e, "HP Spectre x360 2-in-1 Laptop 16-f2xxx", ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX),
+ 	SND_PCI_QUIRK(0x103c, 0x896d, "HP ZBook Firefly 16 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x896e, "HP EliteBook x360 830 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8971, "HP EliteBook 830 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
 
 
