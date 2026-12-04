@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382258;
-	b=uTcixKfW3tKe/mDyG2HygDpmt0CSR485eobbjt33P8UwQuYvVr7qqgQ0z8O3Tl/mfGIv
-	 kb3Cf+bfd+Tw1135V/9AS+aIwlQQc3w+nJM3W05WGBQqcRHuUYzKPunXddTMVVx63XjH8
-	 UPhnkyBo2kGnZHpTEokamxj1jQoiPbWeiF9+GI9cmTUkQAXG9h2VIQbs9zb7um57UAD78
-	 CaBMHqKCrLkES+QP2JUqm0dt0D14/K/iCOHd0XyN+1BaWf2baYboM0qyZlCpRjv9Q5WFO
-	 oQ1O/RJ3IJLdVpoj3D1RWckgcVEoqP8Xpx3WGnT+rRsV84/EMM8qN1cvHNYAmLx0hYw==
+	t=1796382260;
+	b=OWUbyQ9eS6+aX0w58pq61HeG82WWicLBZ0AWlNI9j9DRCwL+MVlsim+QZARPQ2WawsxX
+	 IprzszrfLHF2zpZAUgNyOLwjWtm5Pil9NzCa2TbFhtAiSYadaDOweFCS6F4HYQjntYRi9
+	 7OXK5EFZ3yHu4icSKblcK/Y3Lq3NKk+EUERY5IUuSr/fkjO1b1GC6emZ3O++sc8nvrCwj
+	 hR7WPNP8lfXhZDDQ6kRW9XJe8AQX6lAgkITu7dE4Oq2OJjC4z7QgygEZsoXgvyPXa8oKK
+	 VFzuekWFTkq0r3/uUcB8NZ2deQEqqk39ZTLMgG+jJpzkVPwD0NExoDWw8iXZEMZKRig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382260;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tNqbZJIoJFsm64UsmTJghJCegoHDNLvRzXVrlG421K4=;
-	b=KQzagI10GRoPal92P2YPdB+XXHN88x4Mj7IjQYkpy0IRa3alA246b523N83io0bwHgnr
-	 SKCzekNErXvIGhEcApSYKNWgaC1B6skiNXswWPZRUwkCfBf7FU0zVxCybRTjqSfZrn6F1
-	 pd+WPJ1kutLsrXPKU1RBEhTXJgk7Y0dkKq8YfJYU34ViPk8HIkRFZM7h2Fz6LrRuMoRAp
-	 O5hwL+IvQcyCMvgtQCfnZHEmkpFUyGQXpsTk7LGdkAVtIYrnV+XOdCStrNc4QMmyfhCc7
-	 uKEg1Wvjxn3vf+vBqN6xGBZSaqOnYw4vDw4sLT0w1+l5lrlkF3LHPYKYn5vccnQ2Ixw==
+	bh=yxxu8ctC2QYiMTc/XD4YjHLbW6VlOa4BlIUh93l9HQI=;
+	b=p406V+Jkxq34iT1MeCJ7mzSzd9INjwhU53EA4FDZHzw1G7Zo5gBKj2OomgihkCivcy5O
+	 AmM/Po1Be3MIKMonxSWmnIgeyhv5fqU25j2RZ3ZzZ35z+7gQnZWF6mhSGJ01UKu9Inmt3
+	 Y8/2XYqK+oin2S1wQ8lC2CvDctgEIiFn3b67rAtuS68pLIPtgYn8Jjqc9RzQAvLV44oou
+	 cr5kB4VzN0kE1HzJL2nW/maOted8LJrOsZ/5vxyIOXJoaYrqLhh0LBiTdjdzXjt9raI8r
+	 KpoQipueGEwU5IFWDk05VFNWgQ5/bADufRUg6LAzy/wxnE/VtuO/zId1c/P7M8L6oqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Cp/LaU7F";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zvQ8cjv1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2071E606A322;
-	Fri,  4 Dec 2026 11:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C5D606A322;
+	Fri,  4 Dec 2026 11:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cp/LaU7F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C60A1F000CE;
-	Fri,  4 Dec 2026 11:04:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zvQ8cjv1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF2101F000CE;
+	Fri,  4 Dec 2026 11:04:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382258;
-	bh=tNqbZJIoJFsm64UsmTJghJCegoHDNLvRzXVrlG421K4=;
+	s=korg; t=1796382260;
+	bh=yxxu8ctC2QYiMTc/XD4YjHLbW6VlOa4BlIUh93l9HQI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cp/LaU7FOe3kzESTio0SHQvd9Qfn8H8YLQPWeBw4riNSDlzADri0xQ22n6Eyeb0KG
-	 CNr0S9tLXKHk3OSMezXor9+VbvCMOGKIogbYdLGIQAZ2zI4vmx++2jHZDJxCX53icY
-	 Ndcnwdja/MOQQQI/oZtYbe7+YR4r1y5iJBTXZYXc=
+	b=zvQ8cjv1+bV0s648xUdO/1Jx4TSdOMbc6xOBwxumWph1QcPAOcFvDZhqv1Nnzm0SG
+	 jZ3kR+8RJ2jt8x9Efb7P+S6a8NbWCJ3DtPNSNSTmrmEFCp+nfJln9yZQRnxg86oHUz
+	 GfltV9ARel5Bk2bWu8qyCPpD166iEd7+NVHm67c4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <finpiler@protonmail.com>,
+	Vladimir Popov <popov.nkv@gmail.com>,
 	Zack Rusin <zack.rusin@broadcom.com>
-Subject: [PATCH 6.18 377/703] drm/vmwgfx: Erase the detached resource entry on resource release
-Date: Fri,  4 Dec 2026 19:04:36 +0900
-Message-ID: <20261204100637.870364895@linuxfoundation.org>
+Subject: [PATCH 6.18 378/703] drm/vmwgfx: fix NULL pointer dereference in vmw_validation_bo_fence()
+Date: Fri,  4 Dec 2026 19:04:37 +0900
+Message-ID: <20261204100637.897474729@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,72 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaeyeong Lee <finpiler@protonmail.com>
+From: Vladimir Popov <popov.nkv@gmail.com>
 
-commit c4b134969ce350cdd4e726b5102b85b8a2d6fad5 upstream.
+commit 06f8a6708a98dff199ef7ea553b092efc38b4eab upstream.
 
-vmw_bo_add_detached_resource() stores a raw struct vmw_resource pointer in
-bo->detached_resources without taking a reference on the resource, and the
-only place that erases the entry again is vmw_resource_mob_attach(). A
-resource that is never validated, and therefore never attached to its
-backing mob, keeps its entry until the buffer object itself is destroyed.
+If vmw_execbuf_fence_commands() call fails in
+vmw_kms_helper_validation_finish(), it sets *p_fence = NULL. If
+ctx->bo_list is not empty, the caller, vmw_kms_helper_validation_finish(),
+passes the fence through a chain of functions to dma_fence_is_array(),
+which causes a NULL pointer dereference in dma_fence_is_array():
 
-vmw_resource_release() detaches the resource from the mob RB tree and drops
-its reference on the backing buffer object, but leaves the
-detached_resources entry in place. Userspace can hold an independent GEM
-handle on that buffer object, either because DRM_VMW_GB_SURFACE_CREATE
-returned one in rep.buffer_handle, or because DRM_VMW_GB_SURFACE_REF minted
-one with drm_gem_handle_create(). The buffer object then outlives the
-surface while still holding a pointer to freed memory.
+vmw_kms_helper_validation_finish() // pass NULL fence
+  vmw_validation_done()
+    vmw_validation_bo_fence()
+      ttm_eu_fence_buffer_objects() // pass NULL fence
+        dma_resv_add_fence()
+          dma_fence_is_container()
+            dma_fence_is_array() // NULL deref
 
-Any later surface lookup for that buffer object dereferences it:
+Fix this by adding a NULL check in vmw_validation_bo_fence(): if the fence
+is NULL, fall back to ttm_eu_backoff_reservation()to safely release
+the buffer object reservations without attempting to add a NULL fence to
+dma_resv. This is safe because when fence is NULL, vmw_fallback_wait()
+has already been called inside vmw_execbuf_fence_commands() to synchronize
+the GPU.
 
-  vmw_prime_handle_to_fd()
-    vmw_lookup_surface_handle_for_buffer()
-      vmw_lookup_user_surface_for_buffer()
-        vmw_bo_surface()
-          res->func->res_type		<-- use-after-free read
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
 
-vmw_bo_surface() walks detached_resources before the mob RB tree, so the
-stale entry is matched first. The kref_get_unless_zero() in
-vmw_lookup_user_surface_for_buffer() does not help here: it runs after
-the dereference, and struct vmw_user_surface is freed with kfree_rcu()
-on a slab that is not SLAB_TYPESAFE_BY_RCU, so the memory is handed out
-to unrelated allocations once the grace period elapses.
-
-A sequence that reaches this from userspace is to create a guest-backed
-surface with drm_vmw_surface_flag_create_buffer, never validate it,
-release it with DRM_VMW_UNREF_SURFACE, and then call
-DRM_IOCTL_PRIME_HANDLE_TO_FD on the buffer handle returned by the create
-ioctl. All of the ioctls involved are DRM_RENDER_ALLOW.
-
-Erase the entry next to the existing vmw_resource_mob_detach() call, so
-that a released resource is removed from both containers, mirroring what
-vmw_resource_mob_attach() does. The dumb buffer teardown path in
-vmw_bo_free() clears res->guest_memory_bo before dropping its surface
-reference, so it does not reach this code and is unaffected.
-
-Fixes: d6667f0ddf46 ("drm/vmwgfx: Fix handling of dumb buffers")
+Fixes: 038ecc503236 ("drm/vmwgfx: Add a validation module v2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <finpiler@protonmail.com>
+Signed-off-by: Vladimir Popov <popov.nkv@gmail.com>
 Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-[zack: rebased; dropped the v7.2-rc4 analysis note from the commit message]
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20260725143859.797134-1-finpiler@protonmail.com
+Link: https://patch.msgid.link/20260414105529.9883-1-popov.nkv@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_resource.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/vmwgfx/vmwgfx_validation.h |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_resource.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_resource.c
-@@ -138,6 +138,7 @@ static void vmw_resource_release(struct
- 		}
- 		res->guest_memory_dirty = false;
- 		vmw_resource_mob_detach(res);
-+		vmw_bo_del_detached_resource(res->guest_memory_bo, res);
- 		if (res->dirty)
- 			res->func->dirty_free(res);
- 		if (res->coherent)
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_validation.h
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_validation.h
+@@ -127,16 +127,23 @@ vmw_validation_bo_reserve(struct vmw_val
+  * vmw_validation_bo_fence - Unreserve and fence buffer objects registered
+  * with a validation context
+  * @ctx: The validation context
++ * @fence: Fence with which to fence all buffer objects taking part in the
++ * command submission.
+  *
+  * This function unreserves the buffer objects previously reserved using
+- * vmw_validation_bo_reserve, and fences them with a fence object.
++ * vmw_validation_bo_reserve, and fences them with a fence object if the
++ * given fence object is not NULL.
+  */
+ static inline void
+ vmw_validation_bo_fence(struct vmw_validation_context *ctx,
+ 			struct vmw_fence_obj *fence)
+ {
+-	ttm_eu_fence_buffer_objects(&ctx->ticket, &ctx->bo_list,
+-				    (void *) fence);
++	/* fence is able to be NULL if vmw_execbuf_fence_commands() fails */
++	if (fence)
++		ttm_eu_fence_buffer_objects(&ctx->ticket, &ctx->bo_list,
++					    (void *)fence);
++	else
++		ttm_eu_backoff_reservation(&ctx->ticket, &ctx->bo_list);
+ }
+ 
+ /**
 
 
