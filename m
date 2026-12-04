@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387397;
-	b=qKa0DU1pQdwO+NxJGcOxA69V6ro7MIOOF69Rs+mJwelZuN37HlgBqtiwVmGf2CkSO/To
-	 WxZgFirJk3S5cwuagwM87yrJ2uNviierpz8EU691/byk8wvWN5cSA08bOiUxcWbbu3n22
-	 3dxWKpBPeJdBIVMdGH7Qu6Cze0sTzKaPqOKAjZjY8c3m82IHRZv/gg7g6ZCfRrtYFoUhB
-	 kY5PQXjkn2i+zKvvcqKOBN50y6R13MlZ7Vw67trHio7WwFXir6mNWZg/xTELzCQKcb927
-	 YcJmNU8YyrKJl7quDTG7xrCi3FlKibgrDka84IuKTApFx7VD49NPiAWFLc6Mv0aQgIQ==
+	t=1796387400;
+	b=Vimum3a0rpJE2zSI4nBO/ssIjJz4qBuZSxxeMr4dT0XZrucNo6iNJ05GL4KV/JdOEtBL
+	 3vMi8WGhULG272cpvU/EsBosLK3nyWjzkDZd43BJZYk263u75aw7HoYXUXbN4MZuz145X
+	 dAfobFn1OVtebXoe9d9EdIftsHvBgIg8LHWLDH7fuHmZKlrt0JDTt7FW1uxprNP9/Qjuh
+	 l5H0D76TNmyVkZb/JZFB9UhhKaZB3m78JiX5Sov12Ee9xHm3cGJT0mocw8WnhCMaARcwJ
+	 1Szgd4f60eB1dDpf3KqsfQ65mODeZuw8ohQzamnD1WH8MKd96SE9a/dbenzW/N+Ru8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387400;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=elOx6XFNbuwwNTT4D6JYa8y2rRFnpV2RYYBXlXlqwbI=;
-	b=L8dR0HZ5HxTy+oHikBor6xh826HmY39nE4NRFCcljuNkQVm3OgpiiBXXfzZug0y50V1l
-	 AGo1wAr6iWMlTBcjpuWaLHP/WFLQVocjEtaqkIHWGGM0hrPDcTh7+nAH5F/3nB4nMDJ60
-	 C2kENXblSgwP9IciFYBOpTBcLLqgUTjDYiaZ5gq/Vi6T7jrOg+BX10+1WrPDeSot6s0j1
-	 DBkveTh/Ia6fIN4hoxf9JmeuMUwC9x1yXuKTTLLcBBtz0JMoxxHyYY+MccSFcGCp6zwgq
-	 phvvG1X5LW/HdOczZsOuWwLF/nftNLrH0WuRFLpUjwd3LP/DemeKHEY9UHg4WYytZ0w==
+	bh=wXWZe63LAhaL7oVUzmo3jbKQlpXXl8kcw8mGuPfsgzA=;
+	b=QtoaLIWwNDfykPdp9YUinZXR6LYLtgCYPN+EfYpAoYzXccHPuPVXb0Xj8Vdiba0OqgXf
+	 q983IXmHtVZMUeCQFydafQpf+o43bsDi7VwlJDO9Cm8bfGaLhcsaFyI30pLxYWJyVy4gc
+	 WpfzSqQXXjb+nhEZpCgy4TWftqNmpjHU8b0oecPnoZkCVBCqPogwVMeHFvSNY0Ku4iYBm
+	 unukbcmPTy530knui6dADba0MywnN4v6YGU2wO21hkv9QBEB7aNTrxErbosjYBFVap3cb
+	 hr4v227RnMLYSN2c9GGWFSzt0joJKwOkIltxQzs+VsZ+tSTRlruEIpJXUPaCzKOgW8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EIBvEcFE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SY7xUEq5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F76606A322;
-	Fri,  4 Dec 2026 12:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4452E606A322;
+	Fri,  4 Dec 2026 12:30:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EIBvEcFE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24071F000C2;
-	Fri,  4 Dec 2026 12:29:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SY7xUEq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 681DF1F000CE;
+	Fri,  4 Dec 2026 12:29:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387397;
-	bh=elOx6XFNbuwwNTT4D6JYa8y2rRFnpV2RYYBXlXlqwbI=;
+	s=korg; t=1796387399;
+	bh=wXWZe63LAhaL7oVUzmo3jbKQlpXXl8kcw8mGuPfsgzA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EIBvEcFE2f7q78xoR9zGYfz4lTPzA6GTDUeojd0JAna8AG320Gw1lirWYJfRLIH8H
-	 PNf5wcA3+nXYhiiCXjgGnywuopZOOnCq9gxhiRt+w8rrnF8GBG0mQX0rh+bMVkxjTc
-	 ZoIQoo5LyJcUXAcbURx8L80QkkxjEf/MoBeNBXAE=
+	b=SY7xUEq5Hc39gflAGYPu8QUCX5wqS/YVk00aomqyPE14FyPxYH+xMhNYp2fZuJw4h
+	 wJL3PLrs8wpZWB6szQJ8RQ3yB7JtMjWN/VjltrYozzo44/b/2ZupyGcgzYnSoVMKxj
+	 EvqHzl+qX+zli5a7N63DLgubGTrAbv5ab08G5BMc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0190/1059] udp: check frag_list IP family before using skb_segment_list()
-Date: Fri,  4 Dec 2026 18:55:21 +0900
-Message-ID: <20261204100649.200608799@linuxfoundation.org>
+Subject: [PATCH 6.1 0226/1059] crypto: omap-des - fix crypto engine cleanup
+Date: Fri,  4 Dec 2026 18:55:57 +0900
+Message-ID: <20261204100650.131135805@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,61 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Guangshuo Li <lgs201920130244@gmail.com>
 
-[ Upstream commit 22b7cb932c6a0f7566d41072be6956cb6c8af4e1 ]
+[ Upstream commit 5d69ed4cd4f9c68ff9a6ebb2e8a1079223a4ec6e ]
 
-UDP fraglist GRO uses SKB_GSO_UDP_L4 for both IPv4 and IPv6.
+omap_des_probe() allocates and starts a crypto engine, but the remove
+path does not call the matching crypto_engine_exit(). The probe failure
+path already performs this cleanup.
 
-__udp_gso_segment() reuses the frag_list skbs when the geometry of
-the head skb was not modified. skb_segment_list() keeps the network
-header of each frag_list skb as it was at GRO time and only adjusts
-the transport header offset.
+crypto_engine_alloc_init() creates a kthread worker for processing
+requests. Without crypto_engine_exit() during driver removal, the
+worker is left running after the device is removed.
 
-Nothing guarantees that the head skb still has the IP family of the
-frag_list skbs: helpers like skb_mpls_pop() let the caller choose
-the new protocol. In that case __udpv6_gso_segment_list_csum()
-handles the 20 byte IPv4 header of each frag_list skb as a struct
-ipv6hdr, and can write IPv6 addresses beyond its linear part.
+Call crypto_engine_exit() after unregistering the algorithms and before
+tearing down the remaining request handling resources. This stops the
+engine and destroys its worker.
 
-Check the IP version of the first frag_list skb. All skbs in the
-list belong to the same flow, so they share the same IP family.
-Use the skb_segment() fallback on a mismatch. Regular fraglist GRO
-traffic keeps the fast path.
+This issue was found by manual code inspection.
 
-Fixes: b936a9b8d4a5 ("net: ipv6: fix UDPv6 GSO segmentation with NAT")
-Fixes: c3df39ac9b0e ("udp: ipv4: manipulate network header of NATed UDP GRO fraglist")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-[edumazet: simplified the fix, rewrote the comment and the changelog]
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Fixes: f1b77aaca85a ("crypto: omap-des - Integrate with the crypto engine framework")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+[ sashal: Kept the branch's tasklet_kill(&dd->done_task) as context, since upstream's cancel_work_sync() and omap_des_unregister_algs() don't exist here, and added crypto_engine_exit() before it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/udp_offload.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/crypto/omap-des.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 1a920ade779f4..cf4f686d2fc3e 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -352,9 +352,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	}
+diff --git a/drivers/crypto/omap-des.c b/drivers/crypto/omap-des.c
+index f783769ea1107..b699b31072cfa 100644
+--- a/drivers/crypto/omap-des.c
++++ b/drivers/crypto/omap-des.c
+@@ -1100,6 +1100,8 @@ static int omap_des_remove(struct platform_device *pdev)
+ 			crypto_unregister_skcipher(
+ 					&dd->pdata->algs_info[i].algs_list[j]);
  
- 	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_FRAGLIST) {
--		 /* Detect modified geometry and pass those to skb_segment. */
-+		/* Detect modified geometry and pass those to skb_segment.
-+		 * SKB_GSO_UDP_L4 is used by both IPv4 and IPv6: also make sure
-+		 * the frag_list skbs still have the IP family we segment for,
-+		 * as their network headers are not rebuilt.
-+		 */
- 		if ((skb_pagelen(gso_skb) - sizeof(*uh) == skb_shinfo(gso_skb)->gso_size) &&
--		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY))
-+		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY) &&
-+		    ip_hdr(skb_shinfo(gso_skb)->frag_list)->version == (is_ipv6 ? 6 : 4))
- 			return __udp_gso_segment_list(gso_skb, features, is_ipv6);
- 
- 		ret = __skb_linearize(gso_skb);
++	crypto_engine_exit(dd->engine);
++
+ 	tasklet_kill(&dd->done_task);
+ 	omap_des_dma_cleanup(dd);
+ 	pm_runtime_disable(dd->dev);
 -- 
 2.53.0
 
