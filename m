@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379718;
-	b=PykpJYr/1130T9V0zSj3yAv9MVf3ncE3mBxeNR8Ck7EQc7mw9jKNWGVGacl/zwmlH/+s
-	 Yhs8DB+d4bhsT7EG22qi9mLikoIANov7W23aHOr2QfGLYTU57cYqFH2qN8kzsCi3FJ7rq
-	 HW9sR618yMz+pwX5ky6tZtNcKwXNUSNFqXnQQHyD3c4siCy44niQU+e5uRaKm0d2TpPQm
-	 B/eWwmQwOjC4Q5Rj5D14xG7dNGcv084pPBACVQzNOYqeRro1gxfTosxScuV7Mv10q6m6w
-	 oDi3DP6zvfQgr0dgdcxAN1KcFPT5Z/oUrLTDdMICXg2IpxI/3xlyA2ZANrz/5teC6Uw==
+	t=1796379720;
+	b=WbZH8vreLjbN6VeEHJICPF9fwyfbxdO9IHg4UyNdFbMg/AXWQfdUY4hlzg2K8YjwEh8U
+	 Q+pJkHpi8gT++pfM4ZiZ20QHmAzgOLszdPQdxEZKoazikdqKDp7qn/8B5SVEC5WBaC1eg
+	 bRWUzlaxIPkQPpCZrw8ee2SLHkzDgYPLooHLeAC2h2XDhBAXj9xX2/otWHz8GhELwATFj
+	 Rcx9MM+hUt9cCrir1vBaIkg2IpJh5j7jD3kI7Lbun1GZMzrUzptMcJZDfMohY9uvPVAHk
+	 aKxxxWMzIInZwM0O2kzODP7ZnVelIJOJ2eKb7xMPtIrwvwPU2TzYdWZ6FU1LLr67ibA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379720;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/ciVES0Jdx0PRT13EsWjRqxR4QotXAEBM3I/Dy6cqBc=;
-	b=VdVX2nqf6z3yfDQMqz5ot+Iv2VJ4r1axihXR/H0q6o9VnD4OjaFcqT2MrOr435bmFAm+
-	 dPPB8IabEsKMNdMtiaOBcJ+I0AI2UkndZbryHyvLTH/PBlzpKEpPAPXtlz/nbVR2Z26ol
-	 MXyvIPuk2+yMVnmJP+lBSgq+TImsuxs3paKYlkkjiTSCXpw1tocf7gq+tzf0X47l/KJCr
-	 gRgqp423G1y1SyRhRsVoBfh8zk0JC6T4poi9LtLk0+MpjlLoKjxBwqYX/8/CBDmGaHWeu
-	 LrFHcM8gvw6e+xODdxdWHHhp00iT6PCfRmIAP7X78cLQ6OjJRMyrNmQUa20XbRcJLNg==
+	bh=skAJDTYkNXMNaEyJqfYS9TuvHMErvxOUqnLeD0Y0BP4=;
+	b=jZGOQ9BXa0DWSZ9eQiADA8XlD+okZ78pq7eUcBcxJah4ZXDjf9/nArYz1eQQaoJ53PTn
+	 NIotOjaycNOgNJrSkaD26U0o/LwkJhZHT4aHoBcKRATrwW7aB3/Ounzx7QNy9N5MpkzDN
+	 MwVf7OjbT0S/h6uGoi3K8k5GBZGniNAComdVtZl+27oDu1pHsXOX/lfbsQSwTvSIBiwSV
+	 ++YD1LTOighxIj5aQ/YEiAZBhHdilGmgLbWRlnAG0FftfwHjIgO8HLzc5xiw9gbRRzHKw
+	 IjQY7inCdBIw5OIreNAiWLimS4Vx1h6dCQlw/TarajlaXFsOg7lepY8iscOhutzXDXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hVZaTlNF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tt91gLyx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D023606A322;
-	Fri,  4 Dec 2026 10:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3D1606A322;
+	Fri,  4 Dec 2026 10:22:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hVZaTlNF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A48A1F000CE;
-	Fri,  4 Dec 2026 10:21:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tt91gLyx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2E81F000CE;
+	Fri,  4 Dec 2026 10:21:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379718;
-	bh=/ciVES0Jdx0PRT13EsWjRqxR4QotXAEBM3I/Dy6cqBc=;
+	s=korg; t=1796379720;
+	bh=skAJDTYkNXMNaEyJqfYS9TuvHMErvxOUqnLeD0Y0BP4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hVZaTlNF369UqU1ZVR43LkzqrKvinIRZuinS5LmBWVJAmI4QzAp8BLOVbtBzjynBm
-	 7yAwtsQfjo5oiMQomkW2va4L+xMz7svVVE+l9m1aHpchlR5IAA43kUq+2oMIWi4PbF
-	 92EV1jEgVrDnucM3vw+GRUKkbRG9V/GlK8URU1Dw=
+	b=tt91gLyxffuIptQcdRqbulmH0oMlbJu/0KzTM/hsLyeNmbiXytwbg64MvsaCwET4a
+	 CiXGGoNMSHi4CNGwqfDmHzR6cqPZlP6K/jeIPSK4d7GuyUtQWWmINa0KQDpfOOD2C0
+	 lAeC4boJQO9/DPb8YV16RLOppcU5NPMOj/sKmZRc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haobin Wu <853555@gmail.com>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>,
-	Dominique Martinet <asmadeus@codewreck.org>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0040/1167] 9p: skip intermediate directory entry name copy in p9dirent_read()
-Date: Fri,  4 Dec 2026 18:51:07 +0900
-Message-ID: <20261204100703.096583966@linuxfoundation.org>
+Subject: [PATCH 6.6 0058/1167] ptp: drain virtual clock sysfs operations before unregistering children
+Date: Fri,  4 Dec 2026 18:51:25 +0900
+Message-ID: <20261204100703.592303045@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,106 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haobin Wu <853555@gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit 8bb0279930cc90975f03bad4d83282613e5f57fa ]
+[ Upstream commit 0e4a135aebc7686286d87e286499ce55e5bd5aad ]
 
-v9fs_dir_readdir_dotl() decodes each entry of a Rreaddir reply with
-p9dirent_read(), which parses it through p9pdu_readf("Qqbs"). The 's'
-conversion in p9pdu_vreadf() already allocates a NUL-terminated copy
-of the name from the wire buffer; p9dirent_read() then strscpy()s that
-copy into the fixed 256-byte p9_dirent::d_name and frees the original.
+Parent clock removal walks its virtual clocks before removing the
+n_vclocks sysfs attribute. The mutex taken by ptp_vclock_in_use() is
+released before that walk, so a concurrent sysfs deletion can pick the
+same child and unregister and free its ptp_vclock a second time. A
+reference held by the device iterator does not protect that separately
+allocated virtual clock.
 
-The wire format carries the name length in 16 bits, so a name longer
-than 255 bytes is valid on the wire and may well be valid on the
-server's filesystem, but it makes strscpy() return -E2BIG.
-v9fs_dir_readdir_dotl() turns that into -EIO and aborts getdents64(),
-so every entry after the long one disappears from the listing.
+Remove n_vclocks before walking the children. Removing the attribute
+prevents new stores and drains stores already running, without holding
+n_vclocks_mux across a callback that needs that mutex. Skip virtual
+clocks, which do not have this attribute.
 
-Drop the second copy: keep the string allocated by p9pdu_vreadf() in
-p9_dirent and let v9fs_dir_readdir_dotl(), its only user, free it once
-dir_emit() has consumed it. p9_dirent is a short-lived stack object, so
-the string's lifetime does not change.
+This race was found by code inspection of virtual-clock registration
+failure cleanup and parent removal.
 
-Note that the VFS only rejects names of PATH_MAX bytes or more in
-verify_dirent_name(), so after this change a name between NAME_MAX and
-PATH_MAX is returned by getdents64() even though any later lookup on it
-fails with -ENAMETOOLONG. The next patch skips such entries.
-
-Fixes: 7751bdb3a095 ("9p: readdir implementation for 9p2000.L")
-Closes: https://github.com/microsoft/WSL/issues/41192
-Signed-off-by: Haobin Wu <853555@gmail.com>
-Reviewed-by: Christian Schoenebeck <linux_oss@crudebyte.com>
-Message-ID: <20260918024851.51229-2-853555@gmail.com>
-Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
+Fixes: bfcbb76b0f59 ("ptp: unregister virtual clocks when unregistering physical clock.")
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-1-e705612541f1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/9p/vfs_dir.c         |  6 +++++-
- include/net/9p/client.h |  2 +-
- net/9p/protocol.c       | 12 ++----------
- 3 files changed, 8 insertions(+), 12 deletions(-)
+ drivers/ptp/ptp_clock.c   | 5 +++++
+ drivers/ptp/ptp_private.h | 1 +
+ drivers/ptp/ptp_sysfs.c   | 6 ++++++
+ 3 files changed, 12 insertions(+)
 
-diff --git a/fs/9p/vfs_dir.c b/fs/9p/vfs_dir.c
-index 323f85352f6a4..733ec42258bc6 100644
---- a/fs/9p/vfs_dir.c
-+++ b/fs/9p/vfs_dir.c
-@@ -196,8 +196,12 @@ static int v9fs_dir_readdir_dotl(struct file *file, struct dir_context *ctx)
- 			if (!dir_emit(ctx, curdirent.d_name,
- 				      strlen(curdirent.d_name),
- 				      QID2INO(&curdirent.qid),
--				      curdirent.d_type))
-+				      curdirent.d_type)) {
-+				kfree(curdirent.d_name);
- 				return 0;
-+			}
-+
-+			kfree(curdirent.d_name);
+diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
+index d252d018bfe77..d8e956b663c9a 100644
+--- a/drivers/ptp/ptp_clock.c
++++ b/drivers/ptp/ptp_clock.c
+@@ -373,6 +373,11 @@ static int unregister_vclock(struct device *dev, void *data)
  
- 			ctx->pos = curdirent.d_off;
- 			rdir->head += err;
-diff --git a/include/net/9p/client.h b/include/net/9p/client.h
-index 78ebcf782ce57..d0fc8046cbaa5 100644
---- a/include/net/9p/client.h
-+++ b/include/net/9p/client.h
-@@ -172,7 +172,7 @@ struct p9_dirent {
- 	struct p9_qid qid;
- 	u64 d_off;
- 	unsigned char d_type;
--	char d_name[256];
-+	char *d_name;
- };
- 
- struct iov_iter;
-diff --git a/net/9p/protocol.c b/net/9p/protocol.c
-index 0e6603b1ec906..0a97b4de243ab 100644
---- a/net/9p/protocol.c
-+++ b/net/9p/protocol.c
-@@ -771,7 +771,7 @@ int p9dirent_read(struct p9_client *clnt, char *buf, int len,
+ int ptp_clock_unregister(struct ptp_clock *ptp)
  {
- 	struct p9_fcall fake_pdu;
- 	int ret;
--	char *nameptr;
-+	char *nameptr = NULL;
- 
- 	fake_pdu.size = len;
- 	fake_pdu.capacity = len;
-@@ -786,15 +786,7 @@ int p9dirent_read(struct p9_client *clnt, char *buf, int len,
- 		return ret;
++	/*
++	 * Stop and drain virtual-clock creation and deletion before walking the
++	 * children. Do not hold n_vclocks_mux while waiting for sysfs callbacks.
++	 */
++	ptp_vclock_remove_sysfs(ptp);
+ 	if (ptp_vclock_in_use(ptp)) {
+ 		device_for_each_child(&ptp->dev, NULL, unregister_vclock);
  	}
+diff --git a/drivers/ptp/ptp_private.h b/drivers/ptp/ptp_private.h
+index d5bf50ee33d48..5f3697c61e2b7 100644
+--- a/drivers/ptp/ptp_private.h
++++ b/drivers/ptp/ptp_private.h
+@@ -158,6 +158,7 @@ extern const struct attribute_group *ptp_groups[];
  
--	ret = strscpy(dirent->d_name, nameptr, sizeof(dirent->d_name));
--	if (ret < 0) {
--		p9_debug(P9_DEBUG_ERROR,
--			 "On the wire dirent name too long: %s\n",
--			 nameptr);
--		kfree(nameptr);
--		return ret;
--	}
--	kfree(nameptr);
-+	dirent->d_name = nameptr;
+ int ptp_populate_pin_groups(struct ptp_clock *ptp);
+ void ptp_cleanup_pin_groups(struct ptp_clock *ptp);
++void ptp_vclock_remove_sysfs(struct ptp_clock *ptp);
  
- 	return fake_pdu.offset;
+ struct ptp_vclock *ptp_vclock_register(struct ptp_clock *pclock);
+ void ptp_vclock_unregister(struct ptp_vclock *vclock);
+diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
+index 02111e6d87a10..5f81b06ebebc5 100644
+--- a/drivers/ptp/ptp_sysfs.c
++++ b/drivers/ptp/ptp_sysfs.c
+@@ -261,6 +261,12 @@ static ssize_t n_vclocks_store(struct device *dev,
  }
+ static DEVICE_ATTR_RW(n_vclocks);
+ 
++void ptp_vclock_remove_sysfs(struct ptp_clock *ptp)
++{
++	if (!ptp->is_virtual_clock)
++		device_remove_file(&ptp->dev, &dev_attr_n_vclocks);
++}
++
+ static ssize_t max_vclocks_show(struct device *dev,
+ 				struct device_attribute *attr, char *page)
+ {
 -- 
 2.53.0
 
