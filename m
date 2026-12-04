@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385641;
-	b=VVk57C6vvpnj1wcPnNk3CAMnLBaZwg3qxkOp3CsMkogCPryVxH/aZ4x6SX89aaXgJRJV
-	 BCkRmReauQB+nBlHzUtXRNbO63Roc5zKfCZnvt6U2vK2JARUvnuDxyefANDTvpGn7WWVD
-	 h7sJiVooBCG05AJH+RrTsfw5JbLEksreSOdO8b5KDILsWUZrWqk6oLxmTXNXMVuDEa9Fp
-	 +HJySPYKKd2G1Dsf9uWBlHgqlDucVJrhjrr7SjHw6cLsYrUcy72V1ctDtmtZOo74yOVPU
-	 G4KRS8kAD5SAyA+LcRCwBjZ3XRd+/b2Y4xV+bzu/dEh1g/X6eeHfJVlRlU34bVZh0TQ==
+	t=1796385643;
+	b=LPpo5WB25BdDpV5LfzK5WI94tE+v2j1k9gGjaqb9TTxBfPvtOuq1NvcMCdlO2/cxUHno
+	 hBwP/5Se0TTKA3KUADNUud+HmxcR9vDhJmFOgt5BfjUs9J6iL60kwpCMWX0QF0zEZ0lsd
+	 rIPf2mTWTo8PH1t64XTkgrUxTfpiBu8yyvXtRvBb0lpYbrdrcVS5fTIE6nCKrP0Ry+UzT
+	 D+Pgvkg4N3L41ZkXQBRJstTWzHVJRvLlyhoBXpl6EYxSfP/rlhS477zf9SiMMjGrrR4LZ
+	 z7Um38LuuAAm2OhMGGFOYhMa5722nVo+0OH6wIiO14oTZwiXNUQkg7ujw5Ka7VdxNnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385643;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0q9gwxN3I2DkdO2SP6d6/ntqvQoSZjSz1QWrhda2o6w=;
-	b=NIevKkV5Krs7JcyPFrVkXx1iqdwKOVtu2ilxI8s2dHorvWgOMfOZ8T8kHnQeabgYgoj/
-	 G65wQKZabkwVv1c421sZbpLwB7a/9nXHbDhYNkRppTS/hTpF35kVdftKFxhPb84o8eYbx
-	 htT7YcGXo0Xq1gOgBali5gpTeH1Kfopk0rGhEVL+oh17pa7ssOCB1LKWHBZYW5XRWQu8G
-	 34jqW6Zd4EA5nkt8adzxHzjQ3FZOQ2BfqiBt7N4NeVcIl5BkTGnvkJyeotOibv7VsSkXs
-	 /oePwAjARvMGY07Je4nUCI63vlpg4ln+GO7sAOtPY6g5jMwS2Lf3tOItjdco261Rb9Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gaZytH52M87cwqBzq6UT+zNXyTBU5MC+hNfGYDf99RA=;
+	b=sVIpt3bsGtSPUE0B9xJ0qCWc9JtUOH97tNSQuuQhv2y2mDeTvtWrmNrPqz0VciX9X7wg
+	 YJU+a3JaICxwCs2VAASBEK5gzdi/ATc5n3qai5Cm3/ougzUAUxJJTESLbKPKimxRDFMQC
+	 iCfVV1dZJPfaQ8YFNZxB/hwktWPCKwQ0Ly9eFUzQDZ6+wBAUwuyryYQP0dJ3phEVu9cnm
+	 hAvABolbYmOb5n379n89pli3907CyBGo3UuAqRfIAf1lf2TQQ0EmCR5Ect04peGpd8pXV
+	 xaVMfEVLQxeTlQxI94inG7mqfgZtTeMbCVYFmLD/NJLVFVjx68HpbnZvCJTqZ1PUVqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cv0M82a+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgOWCBfF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F404606A32C;
-	Fri,  4 Dec 2026 12:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59241606A322;
+	Fri,  4 Dec 2026 12:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cv0M82a+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2BA1F0092C;
-	Fri,  4 Dec 2026 12:00:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgOWCBfF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87AC1F000C2;
+	Fri,  4 Dec 2026 12:00:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385641;
-	bh=0q9gwxN3I2DkdO2SP6d6/ntqvQoSZjSz1QWrhda2o6w=;
+	s=korg; t=1796385643;
+	bh=gaZytH52M87cwqBzq6UT+zNXyTBU5MC+hNfGYDf99RA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cv0M82a+1GOEmsAYf1XCOp9y8yymHSy6X6pLezK1+pwLPLBs6++T+iC7qXAo4YG2N
-	 RaJe0+K4dv5uqPhJdgZ3w0IPkA0UodXu8bt7XHV3tUB7r7RTXnhacjtT+BIT98Q0fO
-	 rV1P7R9Gdq3qC11LjRVrjfLlw7zJGTbMcZpELmZg=
+	b=fgOWCBfFIzEUwoJZ9CNwg7iqJ15J4WOdQV1rYNPY/7D7QjGGoDPQkYZ6fjzHIDk1G
+	 RCivI19NHOy4OEfLeSePcEZyJMWsYdnmNATTOw4kI0YjAzClARGs+G8/UK6MhELgGy
+	 +Y80FXSbARH23e9hImlksLNnmaQAkFLEnP+Xfky4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christian Brauner <brauner@kernel.org>,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
 	Amir Goldstein <amir73il@gmail.com>
-Subject: [PATCH 6.6 0590/1167] ovl: reject different lower idmaps on the same fs
-Date: Fri,  4 Dec 2026 19:00:17 +0900
-Message-ID: <20261204100717.420658051@linuxfoundation.org>
+Subject: [PATCH 6.6 0591/1167] ovl: report the requested redirect_dir mode in conflicting options
+Date: Fri,  4 Dec 2026 19:00:18 +0900
+Message-ID: <20261204100717.448133356@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -62,83 +60,161 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+From: Amir Goldstein <amir73il@gmail.com>
 
-commit 720f40c05b2785406121da0151543751204f2953 upstream.
+commit 248503755b3cab89742edcc3cfd53adbcf7bfec2 upstream.
 
-Overayfs mounted with index=on or nfs_export=on require file handle
-support from backing filesystems.
+Since the redirect_dir mode is stored as an enum, "off" is translated to
+"follow" or "nofollow" when parsing the option and redirect_dir=follow is
+translated to "on" for a non-upper mount, so the errors about options
+that conflict with an explicit redirect_dir= report a mode that the user
+did not request.
 
-Overlay file handles identify a backing filesystem, but not the lower
-mount used to decode it. If lower layers share a superblock and use
-different idmaps, a handle can decode through the wrong layer.
+Translate "off" when verifying the mount options instead of when parsing
+them and report the requested mode in those errors.
 
-Record the first idmap on a private lower clone for each backing
-filesystem. Fail if another clone has a different idmap. Comparing
-the private clones prevents mount_setattr() from changing the checked
-state. Distinct idmap objects are treated as ambiguous.
-
-Fixes: bc70682a497c ("ovl: support idmapped layers")
-Suggested-by: Christian Brauner <brauner@kernel.org>
-Link: Link: https://lore.kernel.org/all/20260925-server-hager-riskieren-06116eded213@brauner/
+Fixes: af5f2396b671 ("ovl: store enum redirect_mode in config instead of a string")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Signed-off-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/overlayfs/ovl_entry.h |    2 ++
- fs/overlayfs/super.c     |   23 +++++++++++++++++++++++
- 2 files changed, 25 insertions(+)
+ fs/overlayfs/overlayfs.h |   10 +++++++---
+ fs/overlayfs/params.c    |   43 ++++++++++++++++++++++++++++++-------------
+ 2 files changed, 37 insertions(+), 16 deletions(-)
 
---- a/fs/overlayfs/ovl_entry.h
-+++ b/fs/overlayfs/ovl_entry.h
-@@ -24,6 +24,8 @@ struct ovl_config {
- struct ovl_sb {
- 	struct super_block *sb;
- 	dev_t pseudo_dev;
-+	/* Idmap of the first lower layer on this fs */
-+	const struct mnt_idmap *lower_idmap;
- 	/* Unusable (conflicting) uuid */
- 	bool bad_uuid;
- 	/* Used as a lower layer (but maybe also as upper) */
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -1117,6 +1117,29 @@ static int ovl_get_layers(struct super_b
- 		}
+--- a/fs/overlayfs/overlayfs.h
++++ b/fs/overlayfs/overlayfs.h
+@@ -62,9 +62,13 @@ enum ovl_entry_flag {
+ };
  
- 		/*
-+		 * Lower file handles identify the lower fs, but not the layer,
-+		 * so with different idmaps on the same lower fs, index and
-+		 * nfs_export may decode a file handle through a layer with the
-+		 * wrong idmap.  Following copy up origin without index is only
-+		 * used for st_ino, which does not depend on the idmap.
-+		 */
-+		if (i < nr_merged_lower &&
-+		    (ofs->config.index || ofs->config.nfs_export)) {
-+			const struct mnt_idmap *idmap = mnt_idmap(mnt);
-+			struct ovl_sb *fs = &ofs->fs[fsid];
+ enum {
+-	OVL_REDIRECT_OFF,	/* "off" mode is never used. In effect	*/
+-	OVL_REDIRECT_FOLLOW,	/* ...it translates to either "follow"	*/
+-	OVL_REDIRECT_NOFOLLOW,	/* ...or "nofollow".			*/
++	/*
++	 * "off" mode is never used after mount options are verified. In effect
++	 * it translates to either "follow" or "nofollow".
++	 */
++	OVL_REDIRECT_OFF,
++	OVL_REDIRECT_FOLLOW,
++	OVL_REDIRECT_NOFOLLOW,
+ 	OVL_REDIRECT_ON,
+ };
+ 
+--- a/fs/overlayfs/params.c
++++ b/fs/overlayfs/params.c
+@@ -110,18 +110,28 @@ const struct constant_table ovl_paramete
+ 	{}
+ };
+ 
++static const char *ovl_redirect_mode_name(int redirect_mode)
++{
++	return ovl_parameter_redirect_dir[redirect_mode].name;
++}
 +
-+			if (!fs->lower_idmap) {
-+				fs->lower_idmap = idmap;
-+			} else if (fs->lower_idmap != idmap) {
-+				pr_err("lower layer '%pd2' conflicts with idmap of another lower layer on the same fs, mount with '-o index=off,nfs_export=off' to override.\n",
-+				       l->path.dentry);
-+				iput(trap);
-+				kern_unmount(mnt);
-+				return -EINVAL;
-+			}
-+		}
+ static const char *ovl_redirect_mode(struct ovl_config *config)
+ {
+-	return ovl_parameter_redirect_dir[config->redirect_mode].name;
++	return ovl_redirect_mode_name(config->redirect_mode);
+ }
+ 
+-static int ovl_redirect_mode_def(void)
++static int ovl_redirect_follow_mode(void)
+ {
+-	return ovl_redirect_dir_def	  ? OVL_REDIRECT_ON :
+-	       ovl_redirect_always_follow ? OVL_REDIRECT_FOLLOW :
++	return ovl_redirect_always_follow ? OVL_REDIRECT_FOLLOW :
+ 					    OVL_REDIRECT_NOFOLLOW;
+ }
+ 
++static int ovl_redirect_mode_def(void)
++{
++	return ovl_redirect_dir_def ? OVL_REDIRECT_ON :
++				      ovl_redirect_follow_mode();
++}
 +
-+		/*
- 		 * Make lower layers R/O.  That way fchmod/fchown on lower file
- 		 * will fail instead of modifying lower fs.
- 		 */
+ static const struct constant_table ovl_parameter_verity[] = {
+ 	{ "off",	OVL_VERITY_OFF     },
+ 	{ "on",		OVL_VERITY_ON      },
+@@ -566,11 +576,6 @@ static int ovl_parse_param(struct fs_con
+ 		break;
+ 	case Opt_redirect_dir:
+ 		config->redirect_mode = result.uint_32;
+-		if (config->redirect_mode == OVL_REDIRECT_OFF) {
+-			config->redirect_mode = ovl_redirect_always_follow ?
+-						OVL_REDIRECT_FOLLOW :
+-						OVL_REDIRECT_NOFOLLOW;
+-		}
+ 		ctx->set.redirect = true;
+ 		break;
+ 	case Opt_index:
+@@ -700,7 +705,13 @@ int ovl_init_fs_context(struct fs_contex
+ 	if (!ofs)
+ 		goto out_err;
+ 
+-	ofs->config.redirect_mode	= ovl_redirect_mode_def();
++	/*
++	 * The module default determines only if new redirects are created in
++	 * upper dir.  If they are not, the redirect follow mode will be
++	 * determined after parsing mount options.
++	 */
++	ofs->config.redirect_mode	= ovl_redirect_dir_def ?
++					  OVL_REDIRECT_ON : OVL_REDIRECT_OFF;
+ 	ofs->config.index		= ovl_index_def;
+ 	ofs->config.uuid		= ovl_uuid_def();
+ 	ofs->config.nfs_export		= ovl_nfs_export_def;
+@@ -757,6 +768,8 @@ int ovl_fs_params_verify(const struct ov
+ 			 struct ovl_config *config)
+ {
+ 	struct ovl_opt_set set = ctx->set;
++	/* The requested redirect_dir=, for reporting conflicts with it */
++	int redirect_opt = config->redirect_mode;
+ 
+ 	/* Workdir/index are useless in non-upper mount */
+ 	if (!config->upperdir) {
+@@ -795,6 +808,10 @@ int ovl_fs_params_verify(const struct ov
+ 		config->metacopy = true;
+ 	}
+ 
++	/* Resolve redirect_dir=off to the default redirect follow mode */
++	if (config->redirect_mode == OVL_REDIRECT_OFF)
++		config->redirect_mode = ovl_redirect_follow_mode();
++
+ 	/*
+ 	 * This is to make the logic below simpler.  It doesn't make any other
+ 	 * difference, since redirect_dir=on is only used for upper.
+@@ -806,7 +823,7 @@ int ovl_fs_params_verify(const struct ov
+ 	if (config->metacopy && config->redirect_mode != OVL_REDIRECT_ON) {
+ 		if (set.metacopy && set.redirect) {
+ 			pr_err("conflicting options: metacopy=on,redirect_dir=%s\n",
+-			       ovl_redirect_mode(config));
++			       ovl_redirect_mode_name(redirect_opt));
+ 			return -EINVAL;
+ 		}
+ 		if (config->verity_mode && set.redirect) {
+@@ -820,7 +837,7 @@ int ovl_fs_params_verify(const struct ov
+ 			 * in this conflict.
+ 			 */
+ 			pr_info("disabling metacopy due to redirect_dir=%s\n",
+-				ovl_redirect_mode(config));
++				ovl_redirect_mode_name(redirect_opt));
+ 			config->metacopy = false;
+ 		} else {
+ 			/* Automatically enable redirect otherwise. */
+@@ -887,7 +904,7 @@ int ovl_fs_params_verify(const struct ov
+ 		if (set.redirect &&
+ 		    config->redirect_mode != OVL_REDIRECT_NOFOLLOW) {
+ 			pr_err("conflicting options: userxattr,redirect_dir=%s\n",
+-			       ovl_redirect_mode(config));
++			       ovl_redirect_mode_name(redirect_opt));
+ 			return -EINVAL;
+ 		}
+ 		if (config->metacopy && set.metacopy) {
 
 
