@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385652;
-	b=dFiDJksXdQhiQ5bM+Zh+bHZ8vGm6KLam/E/ENQNUOYKPkDjT890eOv37zQVlcI6z1kkr
-	 3Sm6vrqF/mGohwEEx4Ci7rG0auqNn/CfciWdYAPMPXmCwRtilAA/RDkZLyYcQ2O3TpBpx
-	 U3AboS46zi1lC1abqNksQWzuhNvq0k1GgZXbZeSZaceIwebKg1dy0n/lk7qsVzGLw9RgE
-	 fpdRhSr1NwzsypOlsYo7rb4Cg5SB4Bix37zxZgtdU34SxqAs9ALPsUGQiz1nJYjYXbYIe
-	 ojDx0Jul3JorW/XAy70EfY8at4LYM0H4dH/AeO9kLwbiixPrRjINbXncLKF/SVyu75A==
+	t=1796385654;
+	b=pv/lGrsxD5ag+Cy+PClNY1pBjxnnD03ycq7uajn2qjGwrG4x6rP6XpbksVIkr6mwtOrK
+	 LL4KIqa2Xai1J7U68Y14/4FRT2y2P0sanUTfKGPiCRDMpzDWMDvw6UKihjxcjgivhNQXn
+	 DdLIgaUmZ7uVAzFswuaGsqXTEhE7HpVRF6rN+jpHmPJF6JrY7FWRwM1YfWlfbIxCbpR6H
+	 imFvAdpU2XsDQXFBTO4abaiYhvoq0+DEO/794G58YZDoxeI4UWi4cCHwIYHOfLjqLUTfd
+	 9IS246sWd1JHCRh2zgUF0PCZpVWrwJnUZEiK8/6D82PCEiJJrUQulwltpl2XGF71mbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385654;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VvVCEzXFInrzUCy3aOSdDIzbHGEd8xvFQBwhPmWS9BY=;
-	b=WOWYCeJFHXEqswecFOpf/UNHtah6LNWmaRIulv3MIP5zHOC+La8WJP0N00Zm9DgP5ZpW
-	 otq+FVA+CReDAUeQ7AJG8K3gYOk7zwO3cMmU8ng0ylXcT4St8A8WvBG2nZh6rzGdOwGeS
-	 5vdWHXbnYgSdFxyhcy7z0S4tfulH7pv90V2pGC57uLP5FAPoqf4FeLkhVYMHgFSGRHm3d
-	 Uislh1H8v5xylsB1zx2XOLyqcXTyubN6woSs31GdbrkvykCT5UiusukMMreUuo4yXeWR7
-	 65pzgDXv0gbboO5DlnGuOTSnJkOqKv95tNk55sGiuvTeeZ1kHa3DVY5FhbGQppyKjcA==
+	bh=2Z0NFIieueoejVWYehgZ6K8esdP6CLH2baXy/pfmtxc=;
+	b=UMsWozAZetMOxQcDj+KESvuFKPt4siEYknjzIm7A5qrjMPMG4Jto0b3rOswPk3Eb1ju5
+	 7QG6NFrtlcGWZtxZ9Ea5AN7xBtXc7sT7OQbWLOY9F+SFKF9sPUxUDXlL8/L7y87B3fWEu
+	 fNs8obZX/OUTMQ5cNGDHGlYTGvGupUa6r5T6ZhP+/BIUzRP6z5aUpDFPPeyCrk+5ccRTA
+	 gap9dJ34hwftFZ8C3tfDrMp6neMzkUa3M3U4uGj/+bV+zLjL9tcty9TkaPHzgBQ7NsMa2
+	 2ygGSwD5yUnCGiMeGtrz6n/RdL4Rzp8/kiN+2YTO0DCxKTloDBX9tYZ+R6+kgi9TSEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HTrDnhJ5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRoyLNy0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED45606A32C;
-	Fri,  4 Dec 2026 12:00:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85172606A32C;
+	Fri,  4 Dec 2026 12:00:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HTrDnhJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C0E1F00939;
-	Fri,  4 Dec 2026 12:00:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRoyLNy0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035951F000CE;
+	Fri,  4 Dec 2026 12:00:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385652;
-	bh=VvVCEzXFInrzUCy3aOSdDIzbHGEd8xvFQBwhPmWS9BY=;
+	s=korg; t=1796385654;
+	bh=2Z0NFIieueoejVWYehgZ6K8esdP6CLH2baXy/pfmtxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HTrDnhJ50uPgPrwqdq8fvRUmhfHtmvfj+E9cUMQVv0Vx9xhTctgZxmy9Ns6+vxbjZ
-	 bl2aqAIDBogcuqbyau41yIWSqaezjaycfve6IArhk8hHHi6sG2fuQfeHZKFo2vv2Xv
-	 z7Xsb7tyFXYHgs0C2SxWm49x/zmkm0KBSwOdHT/w=
+	b=RRoyLNy0NsKZavvQoWMivAOKOETi2Vn90bSpWze5dxEJlZZ0HcIrwcMLVSoujrVGD
+	 IHv/n60m9p1PunLouK8fiLIkL+I4/YvQcHsH0SuPN0jvVoIPhWLDgxI96hvlg+VzFA
+	 jjMO6Ef4hRNiKs6ps3ZecDlYYeViNJLNZEKPKmMM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.6 0585/1167] wifi: mac80211: bound pending OCB station allocations
-Date: Fri,  4 Dec 2026 19:00:12 +0900
-Message-ID: <20261204100717.288070049@linuxfoundation.org>
+	Guangshuo Li <lgs201920130244@gmail.com>
+Subject: [PATCH 6.6 0631/1167] misc: bcm-vk: fix DMA allocation memory leak
+Date: Fri,  4 Dec 2026 19:00:58 +0900
+Message-ID: <20261204100718.496030786@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,89 +66,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Guangshuo Li <lgs201920130244@gmail.com>
 
-commit ee1a5e92dba0a98cabe476c780e3af4f0ab88b27 upstream.
+commit a36b3db60466d44eefcc5c252ce927c043429922 upstream.
 
-Delaying the OCB station worker while frames arrive from new peers can
-retain an unbounded number of station allocations.
+bcm_vk_dma_alloc() leaks dma->pages and pinned user-page references
+when page pinning or coherent SG allocation fails. DMA mapping
+failures can also leave the SG list and earlier mappings unreleased,
+as bcm_vk_sg_alloc() skips the partially initialized slot.
 
-The receive-side limit counts installed stations, while new allocations
-wait on incomplete_stations until process context inserts them. The list
-lock does not cover the interval between allocation and list insertion.
+This issue was found by our static analysis tool under development.
 
-Reserve one of 128 pending slots per interface before allocation. Release
-the reservation on allocation failure, after the worker inserts or frees
-the station, and when leave frees the pending list.
-
-LLM assistance was used to find the bug and review.
-
-Fixes: 239281f803e2 ("mac80211: 802.11p OCB mode support")
+Fixes: 111d746bb476 ("misc: bcm-vk: add VK messaging support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Link: https://patch.msgid.link/20261028142302.16634-3-enderaoelyther@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+Link: https://patch.msgid.link/20261027150921.137189-1-lgs201920130244@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac80211/ieee80211_i.h |    2 ++
- net/mac80211/ocb.c         |   13 ++++++++++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ drivers/misc/bcm-vk/bcm_vk_sg.c |   43 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 7 deletions(-)
 
---- a/net/mac80211/ieee80211_i.h
-+++ b/net/mac80211/ieee80211_i.h
-@@ -606,6 +606,7 @@ struct ieee80211_if_ibss {
-  * @wrkq_flags: OCB deferred task action
-  * @incomplete_lock: delayed STA insertion lock
-  * @incomplete_stations: list of STAs waiting for delayed insertion
-+ * @incomplete_sta_count: pending entries and reserved allocations
-  * @joined: indication if the interface is connected to an OCB network
-  */
- struct ieee80211_if_ocb {
-@@ -614,6 +615,7 @@ struct ieee80211_if_ocb {
+--- a/drivers/misc/bcm-vk/bcm_vk_sg.c
++++ b/drivers/misc/bcm-vk/bcm_vk_sg.c
+@@ -80,7 +80,8 @@ static int bcm_vk_dma_alloc(struct devic
+ 		dma->nr_pages = (err >= 0) ? err : 0;
+ 		dev_err(dev, "get_user_pages_fast, err=%d [%d]\n",
+ 			err, dma->nr_pages);
+-		return err < 0 ? err : -EINVAL;
++		err = err < 0 ? err : -EINVAL;
++		goto err_pages;
+ 	}
  
- 	spinlock_t incomplete_lock;
- 	struct list_head incomplete_stations;
-+	atomic_t incomplete_sta_count;
- 
- 	bool joined;
- };
---- a/net/mac80211/ocb.c
-+++ b/net/mac80211/ocb.c
-@@ -72,9 +72,18 @@ void ieee80211_ocb_rx_no_sta(struct ieee
- 	scan_width = cfg80211_chandef_to_scan_width(&chanctx_conf->def);
- 	rcu_read_unlock();
- 
-+	if (!atomic_add_unless(&ifocb->incomplete_sta_count, 1,
-+			       IEEE80211_OCB_MAX_STA_ENTRIES)) {
-+		net_info_ratelimited("%s: No room for a new OCB STA entry %pM\n",
-+				     sdata->name, addr);
-+		return;
-+	}
-+
- 	sta = sta_info_alloc(sdata, addr, GFP_ATOMIC);
--	if (!sta)
-+	if (!sta) {
-+		atomic_dec(&ifocb->incomplete_sta_count);
- 		return;
+ 	/* Max size of sg list is 1 per mapped page + fields at start */
+@@ -92,8 +93,10 @@ static int bcm_vk_dma_alloc(struct devic
+ 					 dma->sglen,
+ 					 &dma->handle,
+ 					 GFP_KERNEL);
+-	if (!dma->sglist)
+-		return -ENOMEM;
++	if (!dma->sglist) {
++		err = -ENOMEM;
++		goto err_pages;
 +	}
  
- 	/* Add only mandatory rates for now */
- 	sband = local->hw.wiphy->bands[band];
-@@ -145,6 +154,7 @@ void ieee80211_ocb_work(struct ieee80211
- 			ieee80211_ocb_finish_sta(sta);
- 			rcu_read_unlock();
+ 	dma->sglist[SGLIST_NUM_SG] = 0;
+ 	dma->sglist[SGLIST_TOTALSIZE] = vkdata->size;
+@@ -110,8 +113,8 @@ static int bcm_vk_dma_alloc(struct devic
+ 			       dma->direction);
+ 	transfer_size = size;
+ 	if (unlikely(dma_mapping_error(dev, sg_addr))) {
+-		__free_page(dma->pages[0]);
+-		return -EIO;
++		err = -EIO;
++		goto err_sglist;
+ 	}
+ 
+ 	for (i = 1; i < dma->nr_pages; i++) {
+@@ -123,8 +126,8 @@ static int bcm_vk_dma_alloc(struct devic
+ 				    size,
+ 				    dma->direction);
+ 		if (unlikely(dma_mapping_error(dev, addr))) {
+-			__free_page(dma->pages[i]);
+-			return -EIO;
++			err = -EIO;
++			goto err_unmap;
  		}
-+		atomic_dec(&ifocb->incomplete_sta_count);
- 		spin_lock_bh(&ifocb->incomplete_lock);
- 	}
- 	spin_unlock_bh(&ifocb->incomplete_lock);
-@@ -227,6 +237,7 @@ int ieee80211_ocb_leave(struct ieee80211
- 		spin_unlock_bh(&ifocb->incomplete_lock);
  
- 		sta_info_free(local, sta);
-+		atomic_dec(&ifocb->incomplete_sta_count);
- 		spin_lock_bh(&ifocb->incomplete_lock);
- 	}
- 	spin_unlock_bh(&ifocb->incomplete_lock);
+ 		/*
+@@ -169,6 +172,32 @@ static int bcm_vk_dma_alloc(struct devic
+ #endif
+ 
+ 	return 0;
++
++err_unmap:
++	/*
++	 * Unmap completed SG entries and the in-progress DMA range,
++	 * which has not been written to the SG list yet.
++	 */
++	sgdata = (struct _vk_data *)&dma->sglist[SGLIST_VKDATA_START];
++	for (i = 0; i < dma->sglist[SGLIST_NUM_SG]; i++) {
++		size = sgdata[i].size;
++		addr = get_unaligned(&sgdata[i].address);
++		dma_unmap_page(dev, addr, size, dma->direction);
++	}
++	dma_unmap_page(dev, sg_addr, transfer_size, dma->direction);
++
++err_sglist:
++	dma_free_coherent(dev, dma->sglen, dma->sglist, dma->handle);
++
++err_pages:
++	for (i = 0; i < dma->nr_pages; i++)
++		put_page(dma->pages[i]);
++	kfree(dma->pages);
++	dma->pages = NULL;
++	dma->sglist = NULL;
++	dma->sglen = 0;
++	dma->nr_pages = 0;
++	return err;
+ }
+ 
+ int bcm_vk_sg_alloc(struct device *dev,
 
 
