@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385654;
-	b=pv/lGrsxD5ag+Cy+PClNY1pBjxnnD03ycq7uajn2qjGwrG4x6rP6XpbksVIkr6mwtOrK
-	 LL4KIqa2Xai1J7U68Y14/4FRT2y2P0sanUTfKGPiCRDMpzDWMDvw6UKihjxcjgivhNQXn
-	 DdLIgaUmZ7uVAzFswuaGsqXTEhE7HpVRF6rN+jpHmPJF6JrY7FWRwM1YfWlfbIxCbpR6H
-	 imFvAdpU2XsDQXFBTO4abaiYhvoq0+DEO/794G58YZDoxeI4UWi4cCHwIYHOfLjqLUTfd
-	 9IS246sWd1JHCRh2zgUF0PCZpVWrwJnUZEiK8/6D82PCEiJJrUQulwltpl2XGF71mbA==
+	t=1796385657;
+	b=mEsLQwNbeBMTKrp6ywNk/R33t1nom1o/dqkP8LmpFjngYY7A1WWPzMSglBh/H+BgglSG
+	 gqMEoS3r0pVmDILaExYPsYoapwr088qPCcqZuLQ/pYtRNbSI5oQEeG30XCTY/hQf/WIJb
+	 B4r3dolglPWCePgFao0iveCi2eWbUDOrKrMX877mbtSfNybSOOuGHt3T6d2TanZNDKA8p
+	 0n/JoOflLbz+FDPV9m6PT3izCa4iypqCl5f70ib8sODhvyLIroNvO/ldYtuSzXzNgdFDz
+	 IU08whIvldFPw4g4i+UpdGbL/c8ww5KbYCDQ3+85r2qypT6y4U4Aon1YEu2BXCfRTww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385657;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2Z0NFIieueoejVWYehgZ6K8esdP6CLH2baXy/pfmtxc=;
-	b=UMsWozAZetMOxQcDj+KESvuFKPt4siEYknjzIm7A5qrjMPMG4Jto0b3rOswPk3Eb1ju5
-	 7QG6NFrtlcGWZtxZ9Ea5AN7xBtXc7sT7OQbWLOY9F+SFKF9sPUxUDXlL8/L7y87B3fWEu
-	 fNs8obZX/OUTMQ5cNGDHGlYTGvGupUa6r5T6ZhP+/BIUzRP6z5aUpDFPPeyCrk+5ccRTA
-	 gap9dJ34hwftFZ8C3tfDrMp6neMzkUa3M3U4uGj/+bV+zLjL9tcty9TkaPHzgBQ7NsMa2
-	 2ygGSwD5yUnCGiMeGtrz6n/RdL4Rzp8/kiN+2YTO0DCxKTloDBX9tYZ+R6+kgi9TSEw==
+	bh=5pHmrpBxVBOcw5heaYkWHGROQ4RqFl4YsL9hRgMRyfg=;
+	b=frb3UmK6RbJmAcLXxu4yjzL1shGA/KSvwThX0YIvtIZiAEWmo49sUF9w9y7PADLeGKu/
+	 vgeokPzRgZ1pK/qLZcKibkKLvM3M7r2sU3bE5M3SDtGZRPtMyiNLYHppBJW5w8M+Tl5ne
+	 WmLWFtl7I553VOl+g54nqEvzng3uNggkGvn3tDxY92eSSpr5De7y7YVeG87h2b0qw9VUb
+	 XH72RVg6oA14Apg5jmigTbXN6jT/UBSyqcZ+lezbN0eVaw/pV9NUsojRe5pmfptL6w21S
+	 Z2qM83XLIAQBCKX+upMdyq9rgKQQ4/YOLXuKvJuTL6/wwyz2nXANRsZfcii5s/CXrzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRoyLNy0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=je4rMrdN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85172606A32C;
-	Fri,  4 Dec 2026 12:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00CB3606A322;
+	Fri,  4 Dec 2026 12:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRoyLNy0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035951F000CE;
-	Fri,  4 Dec 2026 12:00:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=je4rMrdN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DFB31F00931;
+	Fri,  4 Dec 2026 12:00:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385654;
-	bh=2Z0NFIieueoejVWYehgZ6K8esdP6CLH2baXy/pfmtxc=;
+	s=korg; t=1796385656;
+	bh=5pHmrpBxVBOcw5heaYkWHGROQ4RqFl4YsL9hRgMRyfg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RRoyLNy0NsKZavvQoWMivAOKOETi2Vn90bSpWze5dxEJlZZ0HcIrwcMLVSoujrVGD
-	 IHv/n60m9p1PunLouK8fiLIkL+I4/YvQcHsH0SuPN0jvVoIPhWLDgxI96hvlg+VzFA
-	 jjMO6Ef4hRNiKs6ps3ZecDlYYeViNJLNZEKPKmMM=
+	b=je4rMrdN2imVPk7AsJpEDqfqeFVKnRZ/zRK4hmX7cP1KelqOUa/xRSOxScV5ZXdkU
+	 9RtTBQvosnkDA04XvuX4tuOf0ZQhbcEXwRNIPFDLTsqPUM8vEGkHSm3KaQZd8Yc0dg
+	 o8BJg3hOQ/dDrEQ+TOXnEzIWh5n9SXfvUcl/4wps=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <lgs201920130244@gmail.com>
-Subject: [PATCH 6.6 0631/1167] misc: bcm-vk: fix DMA allocation memory leak
-Date: Fri,  4 Dec 2026 19:00:58 +0900
-Message-ID: <20261204100718.496030786@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.6 0640/1167] USB: serial: garmin_gps: fix deadlock on reset request
+Date: Fri,  4 Dec 2026 19:01:07 +0900
+Message-ID: <20261204100718.727705592@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -66,106 +67,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <lgs201920130244@gmail.com>
+From: Johan Hovold <johan@kernel.org>
 
-commit a36b3db60466d44eefcc5c252ce927c043429922 upstream.
+commit ab89a9dab02d9553eb0cc27fd3e4a4998acbc8e9 upstream.
 
-bcm_vk_dma_alloc() leaks dma->pages and pinned user-page references
-when page pinning or coherent SG allocation fails. DMA mapping
-failures can also leave the SG list and earlier mappings unreleased,
-as bcm_vk_sg_alloc() skips the partially initialized slot.
+The garmin_gps driver has a reset feature that is supposed to reset the
+device when writing a private reset request packet. The reset is however
+done synchronously from the write() callback (and without holding the
+required device lock) which leads to a deadlock in the line discipline
+when hanging up the port as part of disconnect.
 
-This issue was found by our static analysis tool under development.
+Switch to using the asynchronous reset interface while dropping the
+redundant and synchronous stopping of the interrupt urb (write()
+callbacks are supposed to be atomic and USB core, USB serial core and
+the driver itself will unlink and kill all URBs during disconnect).
 
-Fixes: 111d746bb476 ("misc: bcm-vk: add VK messaging support")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://lore.kernel.org/2026102733-prayer-drainer-56f3@gregkh
 Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-Link: https://patch.msgid.link/20261027150921.137189-1-lgs201920130244@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/bcm-vk/bcm_vk_sg.c |   43 +++++++++++++++++++++++++++++++++-------
- 1 file changed, 36 insertions(+), 7 deletions(-)
+ drivers/usb/serial/garmin_gps.c |   12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
---- a/drivers/misc/bcm-vk/bcm_vk_sg.c
-+++ b/drivers/misc/bcm-vk/bcm_vk_sg.c
-@@ -80,7 +80,8 @@ static int bcm_vk_dma_alloc(struct devic
- 		dma->nr_pages = (err >= 0) ? err : 0;
- 		dev_err(dev, "get_user_pages_fast, err=%d [%d]\n",
- 			err, dma->nr_pages);
--		return err < 0 ? err : -EINVAL;
-+		err = err < 0 ? err : -EINVAL;
-+		goto err_pages;
- 	}
+--- a/drivers/usb/serial/garmin_gps.c
++++ b/drivers/usb/serial/garmin_gps.c
+@@ -822,10 +822,9 @@ static void priv_status_resp(struct usb_
+  * Garmin specific driver functions
+  ******************************************************************************/
  
- 	/* Max size of sg list is 1 per mapped page + fields at start */
-@@ -92,8 +93,10 @@ static int bcm_vk_dma_alloc(struct devic
- 					 dma->sglen,
- 					 &dma->handle,
- 					 GFP_KERNEL);
--	if (!dma->sglist)
--		return -ENOMEM;
-+	if (!dma->sglist) {
-+		err = -ENOMEM;
-+		goto err_pages;
-+	}
+-static int process_resetdev_request(struct usb_serial_port *port)
++static void process_resetdev_request(struct usb_serial_port *port)
+ {
+ 	unsigned long flags;
+-	int status;
+ 	struct garmin_data *garmin_data_p = usb_get_serial_port_data(port);
  
- 	dma->sglist[SGLIST_NUM_SG] = 0;
- 	dma->sglist[SGLIST_TOTALSIZE] = vkdata->size;
-@@ -110,8 +113,8 @@ static int bcm_vk_dma_alloc(struct devic
- 			       dma->direction);
- 	transfer_size = size;
- 	if (unlikely(dma_mapping_error(dev, sg_addr))) {
--		__free_page(dma->pages[0]);
--		return -EIO;
-+		err = -EIO;
-+		goto err_sglist;
- 	}
+ 	spin_lock_irqsave(&garmin_data_p->lock, flags);
+@@ -834,13 +833,8 @@ static int process_resetdev_request(stru
+ 	garmin_data_p->serial_num = 0;
+ 	spin_unlock_irqrestore(&garmin_data_p->lock, flags);
  
- 	for (i = 1; i < dma->nr_pages; i++) {
-@@ -123,8 +126,8 @@ static int bcm_vk_dma_alloc(struct devic
- 				    size,
- 				    dma->direction);
- 		if (unlikely(dma_mapping_error(dev, addr))) {
--			__free_page(dma->pages[i]);
--			return -EIO;
-+			err = -EIO;
-+			goto err_unmap;
- 		}
- 
- 		/*
-@@ -169,6 +172,32 @@ static int bcm_vk_dma_alloc(struct devic
- #endif
- 
- 	return 0;
-+
-+err_unmap:
-+	/*
-+	 * Unmap completed SG entries and the in-progress DMA range,
-+	 * which has not been written to the SG list yet.
-+	 */
-+	sgdata = (struct _vk_data *)&dma->sglist[SGLIST_VKDATA_START];
-+	for (i = 0; i < dma->sglist[SGLIST_NUM_SG]; i++) {
-+		size = sgdata[i].size;
-+		addr = get_unaligned(&sgdata[i].address);
-+		dma_unmap_page(dev, addr, size, dma->direction);
-+	}
-+	dma_unmap_page(dev, sg_addr, transfer_size, dma->direction);
-+
-+err_sglist:
-+	dma_free_coherent(dev, dma->sglen, dma->sglist, dma->handle);
-+
-+err_pages:
-+	for (i = 0; i < dma->nr_pages; i++)
-+		put_page(dma->pages[i]);
-+	kfree(dma->pages);
-+	dma->pages = NULL;
-+	dma->sglist = NULL;
-+	dma->sglen = 0;
-+	dma->nr_pages = 0;
-+	return err;
+-	usb_kill_urb(port->interrupt_in_urb);
+-	dev_dbg(&port->dev, "%s - usb_reset_device\n", __func__);
+-	status = usb_reset_device(port->serial->dev);
+-	if (status)
+-		dev_dbg(&port->dev, "%s - usb_reset_device failed: %d\n",
+-			__func__, status);
+-	return status;
++	dev_dbg(&port->dev, "%s - usb_queue_reset_device\n", __func__);
++	usb_queue_reset_device(port->serial->interface);
  }
  
- int bcm_vk_sg_alloc(struct device *dev,
+ 
 
 
