@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382084;
-	b=CbObWiKfsWwR2y4b5NV0YH3PRZmqsrsaK4eAy98N5OcaxNKRVUgOOdRxk+WrQZqZwtlx
-	 o0HSinpjwXcENZnF9rLj3e8bFJ5fLesFBu34CEJ6Ub83aHxxLUdi3RqBaVCk84H5L5fTU
-	 /NgvFPIE9moNzE3bcERPnAtTdBr0xqNSTfl830RSdSOveY7MC2N31SqHym60JjrbTkbWa
-	 ps+vOlx1W8DPAoUXqDuY1JEEllPxxEBGJjmhdo3ew7NtaKOEA3Os7YFrQtc2IpbNhtc6R
-	 HGxAxAsHTmXNa8eTeD+Upabma2weJt4LjZIJI5cPFZReAxc7PF0XP7IkWzKeuERQWPA==
+	t=1796382086;
+	b=NSL9ZOI5/6UhY9aZHccPBIbfqaSLVKcO1UyBUfAFL4L4vDMTVcmZyB4j+PuTOCGrcQJG
+	 k2EyjrC5+t6GD2p57HTCbAxFHUKYDOCJ15BbH2ODiVFdSPq/pyZ9LPNGXqTIkRdxxgNPl
+	 eLqbeyJoC3dEQFTABpk3wJ4lMYwiMQAEtFpv6S5am8cvWqbTi/0lkRPFrDD5l81YiNfjz
+	 TLeXubmTMpJBqAPsB5t0C7crmq2w1hw5dpIkhLNhx6ZIQAh7PpdrnQQxG1nQhLsakBmTI
+	 trHY5bmlO7YrJP4zzxosZBOcRAhoRZy841V3aT6/hBfbuSqceZWBMwLF6z7N/EXIq/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382086;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=37XsgwdBZJLRjO5M/iF3kgzyaZDYMz8T2rZddqPj2QE=;
-	b=VgrRnWlghXye66xD2kw6c4yXHT+ANO4l11i9PJ9xJvZSduFST58L4XOmU9UAvN1t4XH4
-	 6nwHmC3LMTYFTOkkQy7RJ9ZqGQGMGUU06pnx/KtZbBtx2vKMHzbrYAPnoiwlTv2txROmY
-	 GV8HSePToxxlvqD7AFg64W5a+DVFoeN0aoGKJ5ypDlPp0asXyRxrT5QdvozqXQUX9TsJr
-	 bOMS2beUXrQ2SihmGB9DpvkBLq9MtQ/ZhX4Rd1FRUk1wPXZiypTzgKEe7W8z4W1RWmxWj
-	 1lBRDDYPMobYDbVSpW/8lZMX5c6S90mFWN2+Ky7tXeIx9memx/iGPkkg66jxqypEEaA==
+	bh=ARTGnNrSO4tFHHU9XCgcuV7kZBDf0Rybpra6iHcocfw=;
+	b=FcMOZSdjStkqoTd2uNYMJlXssgGHJWPYajY5VvodXYXiNAjrr7NiXAK0/a2dM2q/xgTQ
+	 g+oVYMAbD4O1Q4JGJWCsRGJrvSwkAJVRAGjRZAy9RQ/vW0TV8aJBxQ1IuUKuiJRAt8gVc
+	 otwmpaB6uA68ZovbpFzU3ufQDzg/aMNceymt55lmGD+CmQ1grlAEIYIiMoTqhLgFIBnLb
+	 u/HFdRIcEaayHxIj9a/8WRcsGEjxHFprrsl0+AMqJQEO4gB7FilyIsRbGelouOKJ0Ta/W
+	 xv8CcAE4R+q1HwBxcsDQOGaOsOX1LHCvMmobXVYRi3zKrA3IhFmfbU7wVnijMUF7zOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M97+u8PQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z28UyWxJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EC5606A322;
-	Fri,  4 Dec 2026 11:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EC2E606A32C;
+	Fri,  4 Dec 2026 11:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M97+u8PQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4CD1F00933;
-	Fri,  4 Dec 2026 11:01:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z28UyWxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A09491F000CE;
+	Fri,  4 Dec 2026 11:01:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382083;
-	bh=37XsgwdBZJLRjO5M/iF3kgzyaZDYMz8T2rZddqPj2QE=;
+	s=korg; t=1796382086;
+	bh=ARTGnNrSO4tFHHU9XCgcuV7kZBDf0Rybpra6iHcocfw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M97+u8PQ/+MBQvwJ0F5S2BdOXvL1FwjAxqxaG3cxwd2yZH4n0FAAf9BPzopNtjDM3
-	 tFaYz5I1L2yk2Os49WPF4aTNmW8lnlwZ4YrKJGIoAz1ZU1HroyGKSotO4oWbsPrMMG
-	 JPFAUg9M/tyGP3fLoUqpuUbG/PD6fAUrvQ0Qim7A=
+	b=z28UyWxJkd2dIbCPDaT4yOVWzSj1q0vJHTMfruUjse4WaR0RXzaeEJOYtE6zsAkj2
+	 iJn2eqfNua4SNYvorIMm2v8NS1kDpAU4ORVEnThrldPNOoMdZJ82s2JiiHOJGhq1xI
+	 fyGXoMjcm0B6JACq+YblHUy+R3LxYgb2n9u0ttMc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 301/703] bpf: Do not allow bpf_d_path() by an id of another BTF
-Date: Fri,  4 Dec 2026 19:03:20 +0900
-Message-ID: <20261204100635.785465009@linuxfoundation.org>
+Subject: [PATCH 6.18 275/703] ftrace: Fix lost recursion records in ftrace_record_recursion()
+Date: Fri,  4 Dec 2026 19:02:54 +0900
+Message-ID: <20261204100635.092479715@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,38 +68,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Andrea Parri <parri.andrea@gmail.com>
 
-[ Upstream commit 1139c7d8ffcd941d4860a75ef37eb1ffd15b4f87 ]
+[ Upstream commit 7792e21d0a6e2fa819209949e8ba957504bedcd4 ]
 
-For a program that is attached to a program attach_btf_id is an id in
-the BTF of the target. bpf_d_path_allowed() looks for it in a list of
-kernel functions, it can match by chance. Do not look at the list when
-there is a target program.
+cached_function is set to the current ip before the cmpxchg() that
+claims a slot in recursed_functions[]. When that cmpxchg() loses a
+race for the same slot, the code bumps index and retries via "goto
+again", but the retry immediately matches its own cached_function
+write and returns without ever reaching the bumped-index cmpxchg().
 
-Fixes: 6e22ab9da793 ("bpf: Add d_path helper")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-5-alexei.starovoitov@gmail.com
+Concretely, for two writers racing on the same index:
+
+  CPU 0 (ip = A)                    CPU 1 (ip = B)
+  --------------                    --------------
+                                     cmpxchg(&recursed_functions[index].ip,
+                                             0, B);      // succeeds
+  cached_function = A;
+  cmpxchg(&recursed_functions[index].ip,
+          0, A);
+    // fails, old == B
+  index++;
+  goto again;
+  if (A == cached_function)         // true: matches A's own store
+          return;                   // A is dropped, not retried
+
+Once dropped this way, cached_function stays set to A, so every later
+recursion of A also hits the fast path and returns before reaching the
+retry, until some unrelated ip overwrites the cache.
+
+Set cached_function only after the cmpxchg() has claimed the slot. The
+retry path then leaves the cache untouched and no longer matches its
+own store. When the cmpxchg() finds ip already present, the writer
+that installed it sets the cache.
+
+The bug was found with the help of an LLM.
+
+Link: https://patch.msgid.link/20261026182553.221141-1-parri.andrea@gmail.com
+Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/trace/trace_recursion_record.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 01a8b85c21857..dba382f34171b 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -946,6 +946,10 @@ BTF_SET_END(btf_allowlist_d_path)
+diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
+index a520b11afb0dd..800569b647178 100644
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -17,8 +17,8 @@ static struct recursed_functions recursed_functions[CONFIG_FTRACE_RECORD_RECURSI
+ static atomic_t nr_records;
  
- static bool bpf_d_path_allowed(const struct bpf_prog *prog)
- {
-+	/* attach_btf_id is a function of the target program */
-+	if (prog->aux->dst_prog)
-+		return false;
-+
- 	if (prog->type == BPF_PROG_TYPE_TRACING &&
- 	    prog->expected_attach_type == BPF_TRACE_ITER)
- 		return true;
+ /*
+- * Cache the last found function. Yes, updates to this is racey, but
+- * so is memory cache ;-)
++ * Cache the last function found in or added to recursed_functions[].
++ * Updates to this are racy, but this is only a best-effort cache.
+  */
+ static unsigned long cached_function;
+ 
+@@ -67,24 +67,25 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
+ 		}
+ 	}
+ 
+-	cached_function = ip;
+-
+ 	/*
+ 	 * We only want to add a function if it hasn't been added before.
+-	 * Add to the current location before incrementing the count.
+-	 * If it fails to add, then increment the index (save in i)
+-	 * and try again.
++	 * Claim the current slot before incrementing the count. If the slot
++	 * is occupied by another function, advance to the next slot and retry.
++	 *
++	 * Do not update cached_function until ip is known to be present;
++	 * otherwise the retry would match its own cache update.
+ 	 */
+ 	old = cmpxchg(&recursed_functions[index].ip, 0, ip);
+ 	if (old != 0) {
+ 		/* Did something else already added this for us? */
+ 		if (old == ip)
+ 			return;
+-		/* Try the next location (use i for the next index) */
++		/* Try the next location */
+ 		index++;
+ 		goto again;
+ 	}
+ 
++	cached_function = ip;
+ 	recursed_functions[index].parent_ip = parent_ip;
+ 
+ 	/*
 -- 
 2.53.0
 
