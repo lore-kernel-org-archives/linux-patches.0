@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389771;
-	b=eO+GiGDDaRCiZeXdWpfqDcThtwTb6bJ/8J5Vh3kblV2KAg5UqnyxOD8tPh/CURDm/hAB
-	 +KIe0vbA2fvfyLiyoegQKo3CoC9lDQz90nNgnbFBFW2+1adcPlf4CP6H3amMYNfsKHxhh
-	 XaybNXDp6ZcF23+jNe6M6GJrMWy2TGEjC/b78YXm+cv9CG6BA70PusTi5p4ElotmrXvSp
-	 rCgUIJuU7Fv/ScrE95eqr1MkPFMEZcWSlEdYwQDX2HHGh/bg1YRwQQSJxi22eWRV1EN2D
-	 ZkRfJwCeELNlK82P1sCbUBtr2iEzkZWq28CG0W/tZxFgMuTbrDzaXAFuaFey2UmcRCg==
+	t=1796389774;
+	b=QvRN7lCCzpDafCeuH3Bjwg/9GXqdkOmLuPrMhzjrJrIN6otVcVWfLH9yTRGYDvtFkQ5F
+	 ARm5TxpsbTP8X8wBPkALCTlnAePnMZ0hNoJqVI+W0hifzWhIEOPwUy9CjDPTTKUPSHcUG
+	 T36u6X7CE5mh8FARF8sX9tuMOWsDFj/QlJjIvyHgze7Gm1gm+U0xV2DfixxnhN/DfnqJl
+	 lrcRXsx9W1WbJ1tQFMD7LG/4N0tn/sEIp0aZwU9mVcB9oflH2wowdwf7PcJOke+E9e93Z
+	 xvWNG07juXnFRbnfbsmWd/Ozfp9x9EIfjS3zwzkvvtSAKGPl6MZBUKoDUT9xGi6Ho6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389774;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UjxWnKEJFXLcSEkuaAV5Lsq9LhAbJUKl3cIzTJV2mdo=;
-	b=V+6aKdcBYwwW2WzVLqPY//7HBdab6X6ZS5f4eW9dpqELfbnt4IZyKspZkpmnkjBhu667
-	 0fK25i25ES7s/irY+GUSQyzbYW8cbDZz85GKaS3PaPk47rM8Z34ul14OsC/hdTracyQF5
-	 uFzpOuQiex2RSLejz0xRC+We7HlXvT85OXPBwCr6E9jYlsDRsw+r7ZNy0ujH5Z74qOV5y
-	 Y/N6/S7kMyddrdtjva+ZxG39n+XfGQ7eOqegBYPQBSPk5xRY+23W4T8O2ZUg75RQf+voD
-	 P/pHKTW/e4MM7sJVgmpexnBj+Y1hdni5MMmLz17wvE3Tqm3ubZS/l0yn0GIWVkXQp0Q==
+	bh=+u+HqdA9A2asaCooitW+ca16sXYntL5Bomn40RVeToI=;
+	b=5tkbvhLaKyGtTaFySVR2Vd0seG9xt/f3W59WnM1WmEbgSghjVkWYBIE6nRPCJV7iJ+ks
+	 T6DoxKh02k4jSgQdZhGvsxx3m3LrEPD8ucmc8CIQA7ja66nE/issLNYZJtgcopgppmwwW
+	 +N9e62GUCN5xCNxwXTx2CDY8wdIfLlY36Nos0X6oQUFR2Arf8aAAcCEr3yJO6I1gH/cBN
+	 oLLNJgFRfrHMkAd5HA45Ly9LDxuAK8GRzuDaeLEH3DHOIyWvawG34nnJp/HPdiKUdLVZ2
+	 QDBWEsldYj4QOUzU9UM9NjIJadPW/DPomChPjBFaxeAtwzedP70xlFsGHviwZ10alCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GcdlpBXc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXOUPSWp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96EE606A322;
-	Fri,  4 Dec 2026 13:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1331B606A322;
+	Fri,  4 Dec 2026 13:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GcdlpBXc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FFD31F000C2;
-	Fri,  4 Dec 2026 13:09:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXOUPSWp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78B3B1F000C2;
+	Fri,  4 Dec 2026 13:09:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389771;
-	bh=UjxWnKEJFXLcSEkuaAV5Lsq9LhAbJUKl3cIzTJV2mdo=;
+	s=korg; t=1796389773;
+	bh=+u+HqdA9A2asaCooitW+ca16sXYntL5Bomn40RVeToI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GcdlpBXcBSj3zuzqE2hBBqKoQjyM8cql/XHwmuVE7vw9eUwQ/0i1pCoU7x6DQbyZM
-	 b02wvE0ScNnaGzoFM4GcbAOZlvFtrASNoKpNn8Nf+r99QmobccEXTUfwe/brxdOttV
-	 t2/XvXIPTWE8EBZ+O3OMrX4fuXw7fWoM9dk65IFI=
+	b=uXOUPSWpGG5SIF4waJtocyYylxXMC/+uWfVljYuPsOH0oMQVLKmH0Ua7Al0kxlm/+
+	 hoe00YZuHjnO8AVz9R0X602vFmGAPm9ocpH/xi65ga5SkRIGIERaoigEbgcNLoeqqg
+	 t2aio0OM4Nsxbxll0XqucX40vV/zm2DuJiYAXUDc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,12 +45,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Hongling Zeng <zenghongling@kylinos.cn>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0856/1167] phy: ti-pipe3: Fix ignored clock enable return value in init
-Date: Fri,  4 Dec 2026 19:04:43 +0900
-Message-ID: <20261204100724.414302593@linuxfoundation.org>
+Subject: [PATCH 6.1 0783/1059] phy: ti-pipe3: Fix ignored clock enable return value in init
+Date: Fri,  4 Dec 2026 19:05:14 +0900
+Message-ID: <20261204100704.303344175@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
@@ -103,7 +103,7 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
-index 8e94d2c6e266a..91604c96f2294 100644
+index 57e5bcfb6910f..e02030e8f8b9e 100644
 --- a/drivers/phy/ti/phy-ti-pipe3.c
 +++ b/drivers/phy/ti/phy-ti-pipe3.c
 @@ -498,9 +498,12 @@ static int ti_pipe3_init(struct phy *x)
