@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385378;
-	b=VVaQ+PuCDJzsvsEKlKHy/0lr54rI1R8wIbNUreBPLD4SuAQFNZEH4POWnKATeiON8KJV
-	 NN1MvymWrD7C0oYpkMuV6tcbBwy4398+AmYR3mNp4Fs5mVSKA2N/Wti+jkyHRd6KOaLMG
-	 p1OWO85uGClKEa0CTSeTCrIc4z1FN4LaL9SO7wmYbVRsT9J9XiNdi/0BodDkzkDrzi/Xx
-	 E9MaW0g0GyqY9ndUJEvzTlkuAZQ6cvmbdubGm0CqmgtCAmqmaMCZkdUPf+LXN0gmWai7z
-	 6d0QlyFdh66IBhJj76oyWU8gq7Giqs5yuJ98XKKsiz0OWK1NVMP1URdPFdoMZ7pQv4w==
+	t=1796385381;
+	b=VR2eyvb77HkgUyvyH2XYGazurGOu18gokjI7NZ/c1psJ85WoKz3ftOzjW1VurH1b/suR
+	 FsCc4SJEw7QBoRYxl1nPoYG9ZenuRzr08jiXUGM/A3LnN149V2PylE5diDOPtE1vmnAA8
+	 TI51e73UiRmR3OkpjWeaXXc2cw75Zt4YYK3JtMjkOIsi61uNPZTmkkuAoxOMPGvOdLhCl
+	 KIduBtXqqCjoSo2k2d8ScrbKqpaWLjmAT+jfe7tbDuaHUzMF3BlmrboXwde0n7uAJDofp
+	 UHLGknOd4I17HvE2jK2kdu15QCEeFoG72H145cWGWtONxWWZVrQDYPy7ezlTcrBtrWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385381;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HB8TBHlxhBJaMcL6Elxt5KxJte2gBdDwH9kylZU5QJc=;
-	b=l9zJx5T1bRu4ftyrlXng9v66VjmqwrRG26aEEYKfC1LgYK9p2YbvSFJZ3E4HUDFpT/tQ
-	 7TqYi0+g3JVHLLjvZqaniMC8FP9CDvMJQJof96f6afTo2KOKI47DxbC/6oMXekO599Hx+
-	 2aGfAZj2CTwqSINjRIBISp/YZ8q8LTTKT9NkKQHs/GMboI4Q4Il78RTUBjbU2aSbysc69
-	 BmdrdW7Vwbi4DOJdZzJJpezVrCGv94Pi2tMVTfg/XEoK4Z5bES2ZhhRhxNhmqbgdZPZ2f
-	 51XZ/jHGVFhLLUUKsH4crcYd0MPs6NydZrTKXy1VeVLyoWdETKuvOcqENE8MhdV/6+A==
+	bh=kTkq80P4yr8btV9xZKPAvL/BWTUkMXmdIxQ2ccUfMpQ=;
+	b=Kk+hZSoHX6BmuE3u/2YXYsLMddpC4SVWX1avljqSry/tYKh+ZSeiH3nfaZZt8DgP0nU0
+	 MD6wFClx5JdsGPewbxAGy4er1Ql7Pa27VRo24Fawv20fra2iKHL6dBq33Sze49Mx68Hh4
+	 z5ULPe9fsSIYFhdGQOTnyXGDtWNIk9b+bQZeh9KuBpW4X9KVXh/XeNdVo/YWcXWgcVkoT
+	 S3+JsBbRHRECZZu28r7c8vpujH8VR2It1lKyHIYWOtBEKl1Duf0c+NgNlMrqBnLHkYkNA
+	 BeQmJIEcphvAXNjYnG8cfKM+bJ7pVFKP3JF6I40/oPUSmm8QpnMITHoZ7xObENJVAWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ffOJxWZK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Adkeoobc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4183606A322;
-	Fri,  4 Dec 2026 11:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC16606A322;
+	Fri,  4 Dec 2026 11:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ffOJxWZK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7091F000C2;
-	Fri,  4 Dec 2026 11:56:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Adkeoobc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60FA31F00897;
+	Fri,  4 Dec 2026 11:56:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385378;
-	bh=HB8TBHlxhBJaMcL6Elxt5KxJte2gBdDwH9kylZU5QJc=;
+	s=korg; t=1796385380;
+	bh=kTkq80P4yr8btV9xZKPAvL/BWTUkMXmdIxQ2ccUfMpQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ffOJxWZKz0KlZPekvpHmUQeAy1se6a8Yy1HbxKUcIUxrlsLYgLShfHDFiul9RMY/I
-	 R6nO001qyb6rRjse/PKRh2Kaxn6GciAleM/pX+gWpItpDOR1DcHmGQoh0rS0ClCplv
-	 1mpqa7VZL4cCbLJwGvo9RPGtF6f1et6bQlFMUUbQ=
+	b=AdkeoobcR6VzMvuc1kJZtAaBHYgll6EzWx1547nsxoDUvk4zsHWRDo7RASdoFCjE+
+	 lZB4GuyOqIJOd0ZdZZipI84wPxdyFTumWZYEI3HOLRDBtxSX7DPWa4Q5Vt62agkXqv
+	 bs6KpliXHvZSwidnmcwtNzNNsCzfONmASZTR4FJc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Aaron Conole <aconole@redhat.com>,
-	Eelco Chaudron <echaudron@ovn.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 0531/1167] openvswitch: advance by the real header length in get_ipv6_ext_hdrs()
-Date: Fri,  4 Dec 2026 18:59:18 +0900
-Message-ID: <20261204100715.885720051@linuxfoundation.org>
+	Phat Dinh <phatdt1116@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>
+Subject: [PATCH 6.6 0532/1167] perf/core: Do not resurrect cpuctx->cgrp after last cgroup event exit
+Date: Fri,  4 Dec 2026 18:59:19 +0900
+Message-ID: <20261204100715.911563773@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,85 +67,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Phat Dinh <phatdt1116@gmail.com>
 
-commit dbce972650ed6348e3d3856e49308aa5603e02a7 upstream.
+commit 59f1398140869432c7171b9a2a279ca315467c4e upstream.
 
-get_ipv6_ext_hdrs() walks the IPv6 extension header chain to fill
-key->ipv6.exthdrs, but advances to the next header with ipv6_optlen()
-whatever the current header is.  That is only right for Hop-by-Hop,
-Destination Options and Routing headers:
+perf_cgroup_switch() relies on:
 
- - an Authentication Header is ((hdrlen + 2) << 2) bytes long
-   (ipv6_authlen()), so with hdrlen = 4 the walk skips 40 bytes instead
-   of 24 and reads the next "header" from the ICV and payload;
+    /*
+     * cpuctx->cgrp is set when the first cgroup event enabled,
+     * and is cleared when the last cgroup event disabled.
+     */
 
- - a Fragment header is always 8 bytes, and the byte read as hdrlen is
-   its Reserved field, which the sender controls and receivers ignore,
-   so a non-zero value makes the walk skip up to 2048 bytes and miss
-   the headers that follow;
+It computes the next task's cgroup, schedules out the CPU context and
+then assigns cpuctx->cgrp unconditionally:
 
- - in a non-first fragment nothing after the Fragment header is a
-   header at all, it is the middle of the fragmentable part, yet the
-   walk keeps parsing it as an extension header chain.
+    ctx_sched_out(&cpuctx->ctx, NULL, EVENT_ALL|EVENT_CGROUP);
+    /*
+     * must not be done before ctxswout due
+     * to update_cgrp_time_from_cpuctx() in
+     * ctx_sched_out()
+     */
+    cpuctx->cgrp = cgrp;
 
-In all cases the OFPIEH12_* bits stored in key->ipv6.exthdrs depend on
-bytes chosen by the sender rather than on the headers that are actually
-present: payload bytes that look like another AH or a Hop-by-Hop header
-add OFPIEH12_UNREP/OFPIEH12_UNSEQ, and real headers after a Fragment
-header can go unreported.  Flows that match on OVS_KEY_ATTR_IPV6_EXTHDRS
-then classify such packets wrongly.  There is no memory safety issue,
-skb_header_pointer() bounds every read.
+However, ctx_sched_out() can disable events itself. If a cgroup event
+has a pending disable from perf_event_disable_inatomic() (e.g. its
+PERF_EVENT_IOC_REFRESH limit ran out) that the irq_work has not
+handled yet, event_sched_out() consumes it inline:
 
-Advance by sizeof(struct frag_hdr) for Fragment headers and by
-ipv6_authlen() for AH, and stop at the Fragment header if its offset is
-non-zero, as ipv6_find_hdr() does.
+    if (event->pending_disable) {
+        event->pending_disable = 0;
+        perf_cgroup_event_disable(event, ctx);
+        state = PERF_EVENT_STATE_OFF;
+    }
 
-Fixes: 28a3f0601727 ("net: openvswitch: IPv6: Add IPv6 extension header support")
-Link: https://lore.kernel.org/all/178905555085.219967.6617611783437228045@kernel.org/
+If that was the last cgroup event, perf_cgroup_event_disable() clears
+cpuctx->cgrp:
+
+    if (--ctx->nr_cgroups)
+        return;
+
+    cpuctx->cgrp = NULL;
+
+and perf_cgroup_switch() then sets it again. cpuctx->cgrp is left
+non-NULL with ctx.nr_cgroups == 0, so the NULL check in
+perf_cgroup_switch() no longer catches it and the next switch trips:
+
+    WARN_ON_ONCE(cpuctx->ctx.nr_cgroups == 0);
+
+cpuctx->cgrp does not hold a reference on the cgroup. Once that cgroup
+is removed, the next ctx_sched_in() dereferences the stale pointer:
+
+  BUG: KASAN: slab-use-after-free in ctx_sched_in+0xb1f/0xfa0
+  Read of size 8 at addr ffff8881008972d0 by task swapper/3/0
+
+  Tainted: [W]=WARN
+  Call Trace:
+   <IRQ>
+   ctx_sched_in+0xb1f/0xfa0
+   perf_event_sched_in+0x1a/0x70
+   ctx_resched+0x32b/0xac0
+   __perf_install_in_context+0x475/0xab0
+   remote_function+0x105/0x200
+   __flush_smp_call_function_queue+0x179/0x8d0
+   __sysvec_call_function_single+0x1b/0x1c0
+   sysvec_call_function_single+0x66/0x80
+   </IRQ>
+   <TASK>
+   asm_sysvec_call_function_single+0x1a/0x20
+
+Only assign cpuctx->cgrp when cgroup events remain after the context
+has been scheduled out, so that it stays NULL as the invariant
+requires.
+
+Fixes: e19cd0b6fa59 ("perf/core: Always set cpuctx cgrp when enable cgroup event")
+Signed-off-by: Phat Dinh <phatdt1116@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Reviewed-by: Aaron Conole <aconole@redhat.com>
-Reviewed-by: Eelco Chaudron <echaudron@ovn.org>
-Link: https://patch.msgid.link/20261102-ovs-exthdrs-v2-1-21ceef6a243d@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://patch.msgid.link/20261106101642.494674-1-phatdt1116@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/openvswitch/flow.c |   19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ kernel/events/core.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/net/openvswitch/flow.c
-+++ b/net/openvswitch/flow.c
-@@ -374,11 +374,28 @@ static void get_ipv6_ext_hdrs(struct sk_
- 			return;
- 		}
- 
-+		if (next_type == IPPROTO_FRAGMENT) {
-+			struct frag_hdr _fh, *fh;
-+
-+			fh = skb_header_pointer(skb, start, sizeof(_fh), &_fh);
-+			if (!fh)
-+				break;
-+			/* Only the first fragment has the headers that follow. */
-+			if (fh->frag_off & htons(IP6_OFFSET))
-+				break;
-+			start += sizeof(_fh);
-+			next_type = fh->nexthdr;
-+			continue;
-+		}
-+
- 		hp = skb_header_pointer(skb, start, sizeof(_hdr), &_hdr);
- 		if (!hp)
- 			break;
-+		if (next_type == IPPROTO_AH)
-+			start += ipv6_authlen(hp);
-+		else
-+			start += ipv6_optlen(hp);
- 		next_type = hp->nexthdr;
--		start += ipv6_optlen(hp);
- 	}
- }
- 
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -893,8 +893,13 @@ static void perf_cgroup_switch(struct ta
+ 	 * must not be done before ctxswout due
+ 	 * to update_cgrp_time_from_cpuctx() in
+ 	 * ctx_sched_out()
++	 *
++	 * ctx_sched_out() can consume a pending disable and drop the last cgroup
++	 * event, which clear the cpuctx->cgrp. Cgroup tracking follow active cgroup
++	 * event, so do not resurrect it
+ 	 */
+-	cpuctx->cgrp = cgrp;
++	if (cpuctx->ctx.nr_cgroups)
++		cpuctx->cgrp = cgrp;
+ 	/*
+ 	 * set cgrp before ctxsw in to allow
+ 	 * perf_cgroup_set_timestamp() in ctx_sched_in()
 
 
