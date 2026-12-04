@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380971;
-	b=Mos5zzGGUIr6n0+vRLllNannF8Bq8222geZqyV/XqNPFGHKsfL05mJG/yWaNvC7SjHqk
-	 bQvK+RuibixIxAPrsJx9PJLNxbrytL4Zgo73A6zh5klpgmXWmzQdqZcPzEzYBtegwnSTI
-	 XS2CGT3oOcL5VsVtVpXC2xZKzP96BvQMoYehH4NZLisDghq6YzdsACMGjiHoPisn/LFJN
-	 mJLvEaHfrAlG+CUgdXiFDGOPMk3KCqaa+Y4YANz2powE0NkAXtX59GRpe35k6iLszD5vl
-	 HHQHnsd43wIaZVzWQEdHMAvL3ieQ7POKfnVaIJMN8UQWdiUI9DPXnkaDougnw3gj8eA==
+	t=1796380973;
+	b=jjVXhxtJnqwwnfXoRfvSI/ebpIUJUMTyZm0r7XGgF6P5Qg9xLwxBoWIBYhKZ8pxV+QNW
+	 fKWlRowIA0DSb2sz0QxINPO8qv10IhEnOBkvuPNXt73ex5aH3LgyVvzBn941eKhRbSvKc
+	 /EPzM5Aj5ws4cEZGRZFd3b523NK6lIYzh2JAwntG83L0I+257IKn1oCr3pyAvgio+pa28
+	 DxFRAcl+ZkWt+ToboA8ELa681I0Jjxf4Z2B9zFMo+sGuEBWpbj2P9i3IzWHrraHCIfJn9
+	 wzkUJxJPp1C2AmFK8Kt9vqmaaxF6C1GZq+I8UqjC9DZEaAd2Y39pU85Imp76gTM+rcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380973;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YSXmqX41leb50anDbqVAlFOntAWOPIRrLvv776aZQbE=;
-	b=Ba3wPXJhYDCaOwSqCTGF0Icy/cznHxYKYGenttmSPiwgJmEDRPPwYrK0CXMcIJfMti6M
-	 mPg130SQQYkmk8PVmB7mYI3ApTgcINPycrPKjIrYK2c3xtmby6/Wk2jmULdFRj50u1QwS
-	 PuRcIx+plaG6nHynHt9H6rYpvI7fvpQWbEJzphvLaSuixK5wWZjQk0ncKyC2uf8DrWcSg
-	 055pRGKpYUsW/ShY0IYkIDsFpksBYvnGmOvS/Zi+HSKqLCAfo3jNZvv+wvfSVtKO26+es
-	 Rx1rW0E2IDc3NLbaKE6t+CpM+N3u9sVdPS3AcI/vszbicBy9/Js3R0Lnvzqo30t/6Ew==
+	bh=4jyZwptyqt3xelmK7wt1ySrt2oUkvp+o+6QaM6g6HYY=;
+	b=Q+tHHg7cdrbWil86BbuAuwDs/VPX3wJqOXbYWVIKq60GIxHTC3nnlBVLYInRmNZoglvI
+	 xTrgdw08UP0ptDmBKM6c/UMtEo/VlUDwNIr1tk1IXMJ7w/qAFKVH8Wvyut/Uh9wXDTyaP
+	 UCYhojxzj1MLEkJjA5RsYdiP/f2CFGUT0D/gMMz1xX4U0CgKOQ83LPePimmOUAGqDYGXu
+	 h8mTVuLqtBD5AX75SFwPQumHdyCHObaDqCNWjyjwsWw+xEyQ5RliZ4bt+atRcokOR836w
+	 lxyZkqR0FLUvV0UApw1laHNmi5Uw1vb/BwYRmqXKSQdUc1Yowb2e/qvIdVXKPps1Q3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TBQxk5fU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y+Wekund;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D67E606A322;
-	Fri,  4 Dec 2026 10:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87059606A32C;
+	Fri,  4 Dec 2026 10:42:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TBQxk5fU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9736E1F00931;
-	Fri,  4 Dec 2026 10:42:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y+Wekund
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5311F000CE;
+	Fri,  4 Dec 2026 10:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380971;
-	bh=YSXmqX41leb50anDbqVAlFOntAWOPIRrLvv776aZQbE=;
+	s=korg; t=1796380973;
+	bh=4jyZwptyqt3xelmK7wt1ySrt2oUkvp+o+6QaM6g6HYY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TBQxk5fU3Y1KRWk6qY98/hbiVD9A4K+4J/zV6f/TEEGkuK5XUazW27vCEpO6SOQQr
-	 ++iiMf+PqDnKjgxBjo6Z0SfuyWdnRET0dbfOzpRueHOlv47nrUdLwuGG6iTMOtZKua
-	 iUABshGKlLn0O6vAYD4uwYjev+Ioh24lMtGT8BBs=
+	b=y+WekundVaCrFFpf1Hw4NZPO0W707hnBmLokHguXO9TCawzmtSQ0I01Y7UuVggrJ+
+	 WockkhvA/xvVEJm48Do+Td/S18IP4TRYjKixG+pFhMYI/uX6XROjHbGqR4K7xjs0li
+	 BkAvs8rEy6ZfyhTd4+zqn7u53LFvmgVZ6GuWGO1M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Ziheng Wei <zihengw03@163.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 503/742] hwmon: (w83791d) Fix incorrect struct cast in show_temp1() and store_temp1()
-Date: Fri,  4 Dec 2026 19:06:07 +0900
-Message-ID: <20261204100648.501744472@linuxfoundation.org>
+Subject: [PATCH 7.3 504/742] hwmon: (w83792d) Fix incorrect struct cast in show_temp1() and store_temp1()
+Date: Fri,  4 Dec 2026 19:06:08 +0900
+Message-ID: <20261204100648.529050682@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,17 +69,17 @@ Content-Transfer-Encoding: 8bit
 
 From: Ziheng Wei <zihengw03@163.com>
 
-commit fb47eb0528d275362b01423ceb956e3ce1f9d715 upstream.
+commit d4f7d626cc1a966dca930a5ba07e8c4739adceb0 upstream.
 
 On big-endian architectures, accessing the temp1_max and temp1_max_hyst
-sysfs attributes in the w83791d hardware monitoring driver uses a huge
+sysfs attributes in the w83792d hardware monitoring driver uses a huge
 out-of-bounds index, because show_temp1() and store_temp1() downcast the
 attribute to the wrong struct.
 
-The driver defines the temp1_* attributes with SENSOR_ATTR_2(), which
-initializes them as struct sensor_device_attribute_2 (where the index is
-an 8-bit u8). The temp1_input attribute has index 0, temp1_max has
-index 1 and temp1_max_hyst has index 2. However, show_temp1() and
+The driver defines the temp1_* attributes with SENSOR_DEVICE_ATTR_2(),
+which initializes them as struct sensor_device_attribute_2 (where the
+index is an 8-bit u8). The temp1_input attribute has index 0, temp1_max
+has index 1 and temp1_max_hyst has index 2. However, show_temp1() and
 store_temp1() downcast the attribute to struct sensor_device_attribute
 (where the index is a 32-bit int) and use it to index data->temp1[].
 
@@ -97,35 +97,35 @@ Confirmed on a big-endian s390x QEMU guest with the driver bound to an
 emulated chip: temp1_max and temp1_max_hyst read 0 instead of the
 register values. Not tested on real hardware.
 
-Fixes: 9873964d6eb2 ("[PATCH] HWMON: w83791d: New hardware monitoring driver for the Winbond W83791D")
+Fixes: 1f8dae31fe8d ("[PATCH] hwmon: w83792d use arrays of attributes")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
-Link: https://patch.msgid.link/20261115080203.910033-3-zihengw03@163.com
+Link: https://patch.msgid.link/20261115080203.910033-4-zihengw03@163.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/w83791d.c |    4 ++--
+ drivers/hwmon/w83792d.c |    4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/w83791d.c
-+++ b/drivers/hwmon/w83791d.c
-@@ -924,7 +924,7 @@ static struct sensor_device_attribute sd
- static ssize_t show_temp1(struct device *dev, struct device_attribute *devattr,
+--- a/drivers/hwmon/w83792d.c
++++ b/drivers/hwmon/w83792d.c
+@@ -487,7 +487,7 @@ store_fan_div(struct device *dev, struct
+ static ssize_t show_temp1(struct device *dev, struct device_attribute *attr,
  				char *buf)
  {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
-+	struct sensor_device_attribute_2 *attr = to_sensor_dev_attr_2(devattr);
- 	struct w83791d_data *data = w83791d_update_device(dev);
- 	return sprintf(buf, "%d\n", TEMP1_FROM_REG(data->temp1[attr->index]));
- }
-@@ -932,7 +932,7 @@ static ssize_t show_temp1(struct device
- static ssize_t store_temp1(struct device *dev, struct device_attribute *devattr,
+-	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
++	struct sensor_device_attribute_2 *sensor_attr = to_sensor_dev_attr_2(attr);
+ 	int nr = sensor_attr->index;
+ 	struct w83792d_data *data = w83792d_update_device(dev);
+ 	return sprintf(buf, "%d\n", TEMP1_FROM_REG(data->temp1[nr]));
+@@ -496,7 +496,7 @@ static ssize_t show_temp1(struct device
+ static ssize_t store_temp1(struct device *dev, struct device_attribute *attr,
  				const char *buf, size_t count)
  {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
-+	struct sensor_device_attribute_2 *attr = to_sensor_dev_attr_2(devattr);
+-	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
++	struct sensor_device_attribute_2 *sensor_attr = to_sensor_dev_attr_2(attr);
+ 	int nr = sensor_attr->index;
  	struct i2c_client *client = to_i2c_client(dev);
- 	struct w83791d_data *data = i2c_get_clientdata(client);
- 	int nr = attr->index;
+ 	struct w83792d_data *data = i2c_get_clientdata(client);
 
 
