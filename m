@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389274;
-	b=ivuAp/xcK7RzWMFkpO4J8q/omTNScYRB6lLBAr0Lq8Zoh443UEAvERxNk8ur4N/FPPMI
-	 Glafu0JrUMSDJgoXKia3TCVp4m2sfjytIs02T40F/l+QyOAVdP9UhHDK3B9ZjXECBd030
-	 95b287AT16OHl/LyMN5h8RsaZhkFOLEtmib+t+Ce8bmRXLVztocY1X0TOSikYcTdOxoR1
-	 eThkFbccKP35P3+yT8vaY+Uh2ogNJZ3ptrNmC18AVOiXUNgShqghQkOec7iRnCR7nZL2F
-	 kr5LwTKd1xTGc4aikPFuaAzTZSRdZHXwkp5aTWEOp4qFkmEOP2m+ojsvR6YKbVIuRZQ==
+	t=1796389278;
+	b=XeEccJ2jOm3FemluZVVTgbnyqUUg+ilgx1RkiBRVfblJGmUA3BbtxT+5UJHiSURj8Wdw
+	 tZHn9zRM2c98oNeFlAakbnQ2yzbDKwgwIVKYdOq9xALIvCewLQIs6yRJ0hMzIy45nlaEs
+	 CV9qciyKBCk7KHWvT/YwMKEO1iAvGDMIK8FzLhByAq87fGJHDH5OvlSJSmrtjR4E9a6Wq
+	 F9tkZhKy4a1/wf/cpiQzgATXx199Gq1dWdqwf4yOqlSh8E4FPuYjdlhS2nQ3LxQC1dBTG
+	 dzxllE3wvO4z5dXgxePglO8gOMhTHFYBwWXcoI56Sv/3xVwAmNmb71vZEhBWNTmvv0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389278;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kbvGCzznFEMXeqBj4wJ1iRhVYtqj3VZecEaZD6yYTuU=;
-	b=U071Wh5XGdoZgJH1Srq36p1vHDXvyGB2Ytie669aPKivScCCy69gjIuTlQxcnKYFvjP8
-	 UAhJ4HQg1PiqVdM7Ksph5EgK2ndj03tF68godK4srrmwuiEqUwdrQsbAVbOTX2dX3HdbM
-	 7gFPJH0pnYThpMkIGp/fh9UBWy1/xqsXBnpBRgr00XW0TqYxenAwd+Juwo8P1ZEoGfSvB
-	 BL4o9jN2glU7+ZHEz78cImn7/8wxqdZBmAR09EuWiuys9mYqKNgDlF/Upt9hw+KzcgW01
-	 Y9V3qLBm7FZpLQQwSQ6pJhpbLNPEAuUqZUSkurA67MMHvKJelehC+zAzHofnvuBYDmA==
+	bh=GaEFM1D6kZFH7KGpsi3297JsHz+sIx1hGXexxXbsv0o=;
+	b=0rVasDHVAWq8322J3A1kacUIbVXemcE+UQOm1khgo8nfwRC3eB9xAJCgmh3XhBL1+tVO
+	 F9oIZDJmOFSD6PXMlOf22GqXoF5e+ZeNTe6Z+sgQdVdVbTyLBexymp2dbO14uQ8nnkcZa
+	 QvJUnv2QXLoMIS9At0zj8JXzCIRiWh24mmVG2BJnAVp6Ja4aKJHI+0T6uCI1WeE+UnQ3K
+	 fSLjt8iNYJYptwXBTZYBJIWa2jw/C/1KK1Kcjck2/1tudMQd7bNp2rT1yvoo0gKb/Sre/
+	 KxtN0Bmyq6pj/Ft73cM8rkGDUkLysOW/NCIlldtAWz6WLuSCYAz8no3y8ZNnxtSVCcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vx2+uPXs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qYBqHxPo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EEB606A335;
-	Fri,  4 Dec 2026 13:01:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DE8606A68A;
+	Fri,  4 Dec 2026 13:01:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vx2+uPXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C5721F0092C;
-	Fri,  4 Dec 2026 13:01:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qYBqHxPo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6501F00931;
+	Fri,  4 Dec 2026 13:01:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389274;
-	bh=kbvGCzznFEMXeqBj4wJ1iRhVYtqj3VZecEaZD6yYTuU=;
+	s=korg; t=1796389277;
+	bh=GaEFM1D6kZFH7KGpsi3297JsHz+sIx1hGXexxXbsv0o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vx2+uPXsZjRL9EprU2LeGRwDzS2vpJDy7nNNsqEa2JqiLUOcJ/YpOFzDo2OPgA5Hj
-	 1EVMsPt0955CuYB8zUb54yYRJzOXcKZTuYd48UrUJPoOJKTnetnpv1PHl7bJOzJRZE
-	 +bxzQfk3t5AWuEmzvwOevixFIYOxpKo6bWK4+8qk=
+	b=qYBqHxPo/IxDaa8voGXqcVMlhc+MmPi2yAm2a3pqM9cKscL+TkdvfpN5kpa5BUJap
+	 WiPXKF9RNhDqt9Qinyd6G1FmuoztzpWU2hR9QXOUoJPBVsiJigBSP9VJQbqTVtgnld
+	 7ekE8JzxvTMqMH79bB6AMH/OTynLtdIzQVNzO4hg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shravya KN <shravya.k-n@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Sahaj Chaudhari <sahaj123.sc@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0891/1059] tg3: Fix heap overflow in unbuffered NVRAM write path
-Date: Fri,  4 Dec 2026 19:07:02 +0900
-Message-ID: <20261204100707.089923932@linuxfoundation.org>
+Subject: [PATCH 6.1 0892/1059] gpio: davinci: use controller-specific MMIO for BINTEN
+Date: Fri,  4 Dec 2026 19:07:03 +0900
+Message-ID: <20261204100707.114926992@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,83 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shravya KN <shravya.k-n@broadcom.com>
+From: Sahaj Chaudhari <sahaj123.sc@gmail.com>
 
-[ Upstream commit 0323a427052447e2c41c650fc98a6c04bf417e5d ]
+[ Upstream commit a142f1c5de4b9c03910cc304a26fbbdef69ca422 ]
 
-tg3_nvram_write_block_unbuffered() reads a whole NVRAM page into a
-buffer of pagesize bytes, copies the caller's data into it at page_off,
-and writes the page back.  The copy size was clamped to pagesize rather
-than to the room left in the page, pagesize - page_off, so a write at an
-offset that is not page aligned, as ETHTOOL_SEEPROM allows, copies past
-the end of the buffer and corrupts the kernel heap.
+The file-global gpio_base can be overwritten when probes for multiple
+DaVinci GPIO controllers overlap. The later IRQ setup can then write the
+BINTEN register of a different controller.
 
-Clamp size to pagesize - page_off.  Also advance buf by size on each
-iteration.  Without this, a write that spans more than one page
-programmed every page after the first with the data of the first page,
-and a write that did not start on a page boundary lost the tail of the
-data without reporting an error.
+Derive the BINTEN address from the current controller's mapped bank
+instead of shared global state.
 
-Reject an nvram_pagesize that is smaller than 4 or not a power of two.
-The page mask is pagesize - 1, which is only a valid mask for a power
-of two.  A page size of 0, which tg3_get_nvram_info() leaves unset for
-an unhandled flash vendor, also made the loop issue erase commands at
-address 0 forever with the rtnl and NVRAM locks held.  ethtool -E now
-fails with -EINVAL in these cases.
-
-This was found by an AI code review scan.  It has not been observed on
-hardware, but it can be reached with ethtool -E on devices with
-unbuffered flash.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Shravya KN <shravya.k-n@broadcom.com>
-Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261118105408.1076095-4-pavan.chebbi@broadcom.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 118150f22d6b ("gpio: davinci: move to platform device")
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Sahaj Chaudhari <sahaj123.sc@gmail.com>
+Link: https://patch.msgid.link/20261124121500.2cd5cbf30f89-2-sahaj123.sc@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/tg3.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-davinci.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-index 64338c55c751c..0c7d614aa0a54 100644
---- a/drivers/net/ethernet/broadcom/tg3.c
-+++ b/drivers/net/ethernet/broadcom/tg3.c
-@@ -56,6 +56,7 @@
- #include <linux/hwmon-sysfs.h>
- #include <linux/crc32poly.h>
- #include <linux/dmi.h>
-+#include <linux/log2.h>
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index 1e55f4eb0d992..8154371d67ef4 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -46,7 +46,6 @@ typedef struct irq_chip *(*gpio_get_irq_chip_cb_t)(unsigned int irq);
  
- #include <net/checksum.h>
- #include <net/ip.h>
-@@ -3379,6 +3380,9 @@ static int tg3_nvram_write_block_unbuffered(struct tg3 *tp, u32 offset, u32 len,
- 	u32 nvram_cmd;
- 	u8 *tmp;
+ #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
  
-+	if (pagesize < 4 || !is_power_of_2(pagesize))
-+		return -EINVAL;
-+
- 	tmp = kmalloc(pagesize, GFP_KERNEL);
- 	if (tmp == NULL)
- 		return -ENOMEM;
-@@ -3399,13 +3403,14 @@ static int tg3_nvram_write_block_unbuffered(struct tg3 *tp, u32 offset, u32 len,
- 			break;
+-static void __iomem *gpio_base;
+ static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
  
- 		page_off = offset & pagemask;
--		size = pagesize;
-+		size = pagesize - page_off;
- 		if (len < size)
- 			size = len;
+ struct davinci_gpio_irq_data {
+@@ -197,6 +196,7 @@ static int davinci_gpio_probe(struct platform_device *pdev)
+ 	struct davinci_gpio_controller *chips;
+ 	struct davinci_gpio_platform_data *pdata;
+ 	struct device *dev = &pdev->dev;
++	void __iomem *gpio_base;
  
- 		len -= size;
+ 	pdata = davinci_gpio_get_pdata(pdev);
+ 	if (!pdata) {
+@@ -625,7 +625,7 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
+ 	 * BINTEN -- per-bank interrupt enable. genirq would also let these
+ 	 * bits be set/cleared dynamically.
+ 	 */
+-	writel_relaxed(binten, gpio_base + BINTEN);
++	writel_relaxed(binten, chips->regs[0] - offset_array[0] + BINTEN);
  
- 		memcpy(tmp + page_off, buf, size);
-+		buf += size;
- 
- 		offset = offset + (pagesize - page_off);
- 
+ 	return 0;
+ }
 -- 
 2.53.0
 
