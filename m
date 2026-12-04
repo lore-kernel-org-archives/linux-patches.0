@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387173;
-	b=0arcpfkRGoWeCodU4ocOwdkQl4UoiHMT/oFmlvrS5koVyQNszFIewX46FalpK5KWFID1
-	 H6Q/rh8s+vGb7oh8IXEsUSRv3BOCoZlYEWSD5JYVr1a+q5CVoZjJqJUjwYNDOTi4P6Rit
-	 29oWxGlhJtTga6D+PgLjW+zdfqTSpdx3ruhGN/BuHvN80iwe1vmuKodoAxSEks2RPSkl+
-	 Xyy/uX+BJMxqmS70TJ+b+4ybLn4X+udJ7LenTxC6vsXlgQxrPH0Op/PwzKPHNXOKPGPmm
-	 LeF4sauKI9tYXYUCe1lnBcsfXlB/CxyglHUvjDaXDTepJgHTTWon1gERyeqTcb4bDOQ==
+	t=1796387176;
+	b=0Ufmge5wYrY3iYqL1ncJ8WzF0nWEw89ymxfD+bk1BoRigUIydcwZiHhim5gO9e8LM8H6
+	 FKj7TJMmF5+Y4U40JGtqAJm9HJDuQaI669AuaKYEySwkBnJww32CKyxbidmGovwbUUu01
+	 lSuqFFbyGXJrbB3ynybVdGEDcv/OJvW/FW8KV6Df5qwkS7IYYiD4UIqChgTKfahCVIDZX
+	 YBpXBkpqwIHbFjEJVVpkgxmfkzJgjRhyWRZDSW9KbPMN9/m6XnjO3zwDnRt4+YNpm9bfS
+	 GO82N1L9Xw5OHXECGtzsi91iprkZI3KFjqCarEUHgSiE+0QjMUUOe7XgZQHP+UbZRLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387176;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mvfUkUrB2kaBT7y3YUVT/LZ8A7n8xNe6HdscuoHm6s4=;
-	b=RheVzXQUqsBLTBuV2j1qzWezh4YFVwpypDJxmsAMyj5O6xTwnIbjP4yOClbieaTpTswh
-	 UjU2//qoKgkCt2wdP6VqffvTu/wgkRcqbwJsSh7q7xB5U8oNcO+XLcylqRgaf7DC88TGT
-	 xFKvFNwxx2ekSDqlANmwV8m1NNqGaFFi6rcLr6jLlw/yoLOeSv7V63FgqMz6+kEmb6005
-	 3ShbYGe4CL4MIyULIlgqAn+VeGT4Vd+HztA6tOhhgpFHqxKd0is8vg/q3PHvGmihQlQ4U
-	 rJSuncA8UmqNBidabVwkSoI8CISy9buDChojxrasBuFu03n9/IqTZDGGV2xaFU8V0pw==
+	bh=ij/gojwRCiQVncyI9PRbxI0ICNKlrchmlshow+sj79I=;
+	b=Cn22k6hiyadX/ipLPODFsF30ahaZs2Q9Enn9kEJsxQ4WQa9rB1e1MCenGGOA7pD+4L64
+	 U3bHTh+RQq4m/MV8Fd66DyWrJtn6+OJWCRupRoM5A737UQ3u274qaI1qsQ3Pw+hx2OWgp
+	 0Q2Vg6FM0Rv5g8LTZd4cg1ZdTay5jrYVtHMFRh/9K8jUHOucgl1sQlVSrhfrHsV3wGOTr
+	 LT1CljZz8epigSjBIkIew5+I1Awc0tPTW9oUbBP8yx6xPNx9oFBHf+KS0QqkepJ9l8Mbm
+	 LsjSCCyEClhK5wJrlKkyv1iAxy6AdWXFlb9wnXlChfsmgS1a2qUkttdU6XBR/+LOEMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DI+MTgbP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UPGN2UVr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9E0606A322;
-	Fri,  4 Dec 2026 12:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7E4606A322;
+	Fri,  4 Dec 2026 12:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DI+MTgbP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CC041F000C2;
-	Fri,  4 Dec 2026 12:26:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UPGN2UVr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9778C1F000CE;
+	Fri,  4 Dec 2026 12:26:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387173;
-	bh=mvfUkUrB2kaBT7y3YUVT/LZ8A7n8xNe6HdscuoHm6s4=;
+	s=korg; t=1796387176;
+	bh=ij/gojwRCiQVncyI9PRbxI0ICNKlrchmlshow+sj79I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DI+MTgbPco9Pp8fK4vUFT2AbZpL1/5umnVonSAGsb1+zU+FiWs70T995sKLzjyxRV
-	 ywfPd3lt42mnCCTOSDY1xcMZUDBAyxVspX/kCksH7HvEp8C0XryHXNFq89tS7m/TG2
-	 jMJjWcalQmf+hdrracuTFnFaOyu5JkVZwe5IiMW4=
+	b=UPGN2UVrl7sxNn1sXd2/Ps+nzps8nFjYo4Q4NXVjglcHVscRF45itQWRKkuiiog1s
+	 kTa6FqUg4LF6ZmSozJKQDpBtvTo+2sSlfTbegebfTJGNAlIcuPtXrf+qRLLtDV/kpm
+	 HYpCb92McZtkD3ar0zrc8JEOIaQCJBqpl8ZP/KZw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Laveesh Bansal <laveeshb@laveeshbansal.com>,
+	VEGA <vega@nebusec.ai>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
 	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0132/1059] netfilter: bridge: use DEBUG_NET_WARN_ON_ONCE in nf_ct_bridge_refrag()
-Date: Fri,  4 Dec 2026 18:54:23 +0900
-Message-ID: <20261204100647.640052144@linuxfoundation.org>
+Subject: [PATCH 6.1 0133/1059] netfilter: x_tables: check target name before accessing verdict
+Date: Fri,  4 Dec 2026 18:54:24 +0900
+Message-ID: <20261204100647.665310273@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,48 +69,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+From: Fernando Fernandez Mancera <fmancera@suse.de>
 
-[ Upstream commit 683ff28ab18accb25268741a724645eee839d41a ]
+[ Upstream commit 364b200285bb2cc518e3c5efe6591951c05b8e01 ]
 
-nf_ct_bridge_refrag() warns when skb->protocol is neither IPv4 nor IPv6.
-A vlan filtering bridge can get there with a vlan ethertype: if the
-protocol of the tag of a frame differs from the vlan_protocol of the
-bridge, br_allowed_ingress() moves the tag back into the packet after
-NF_BR_PRE_ROUTING, where bridge conntrack has already defragmented it.
+Non-standard targets may contain only struct xt_entry_target.
+mark_source_chains() nevertheless reads the target as an
+xt_standard_target before checking its name, potentially reading four
+bytes beyond a header-only target.
 
-Anyone who can send fragments into a port of such a bridge can trigger the
-warning, which takes the machine down with panic_on_warn. The packet is
-dropped either way, so only warn on kernels built with CONFIG_DEBUG_NET.
+Check that the target is standard before reading its verdict.
+Non-standard targets remain handled as fallthrough rules.
 
-This only avoids the warning. Such fragmented packets are still dropped.
-syzbot reported the warning. It keeps triggering on CONFIG_DEBUG_NET
-kernels until the vlan tag is handled, which is left for a follow-up:
+See the following KASAN trace:
 
-  https://syzkaller.appspot.com/bug?extid=a8ba738fe2db6b4bb27f
+BUG: KASAN: slab-out-of-bounds in translate_table+0x1660/0x1a40 [ip6_tables]
+Read of size 4 at addr ffff88800ed56ff8 by task rep/432
 
-Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
-Assisted-by: LLM
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
+Call Trace:
+ kasan_report+0xfa/0x120
+ translate_table+0x1660/0x1a40 [ip6_tables]
+ do_ip6t_set_ctl+0x667/0xa76 [ip6_tables]
+ nf_setsockopt+0x77/0xd0
+ do_sock_setsockopt+0x118/0x490
+ __sys_setsockopt+0xe4/0x160
+ __x64_sys_setsockopt+0xbd/0x190
+ do_syscall_64+0xde/0x4f0
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Allocated by task 432:
+ kasan_save_stack+0x2f/0x50
+ __kasan_kmalloc+0x7f/0x90
+ __kvmalloc_node_noprof+0x1b1/0x5c0
+ xt_alloc_table_info+0x3c/0xa0
+ do_ip6t_set_ctl+0x5ee/0xa76 [ip6_tables]
+ nf_setsockopt+0x77/0xd0
+ do_sock_setsockopt+0x118/0x490
+ __sys_setsockopt+0xe4/0x160
+ __x64_sys_setsockopt+0xbd/0x190
+ do_syscall_64+0xde/0x4f0
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: VEGA <vega@nebusec.ai>
+Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bridge/netfilter/nf_conntrack_bridge.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv4/netfilter/arp_tables.c | 5 +++--
+ net/ipv4/netfilter/ip_tables.c  | 5 +++--
+ net/ipv6/netfilter/ip6_tables.c | 5 +++--
+ 3 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/net/bridge/netfilter/nf_conntrack_bridge.c b/net/bridge/netfilter/nf_conntrack_bridge.c
-index 10b8134c22e40..e73477f5a83d2 100644
---- a/net/bridge/netfilter/nf_conntrack_bridge.c
-+++ b/net/bridge/netfilter/nf_conntrack_bridge.c
-@@ -359,7 +359,7 @@ nf_ct_bridge_refrag(struct sk_buff *skb, const struct nf_hook_state *state,
- 		nf_br_ip6_fragment(state->net, state->sk, skb, &data, output);
- 		break;
- 	default:
--		WARN_ON_ONCE(1);
-+		DEBUG_NET_WARN_ON_ONCE(1);
- 		return NF_DROP;
- 	}
+diff --git a/net/ipv4/netfilter/arp_tables.c b/net/ipv4/netfilter/arp_tables.c
+index eeb48265208a2..e3160018287de 100644
+--- a/net/ipv4/netfilter/arp_tables.c
++++ b/net/ipv4/netfilter/arp_tables.c
+@@ -372,11 +372,12 @@ static int mark_source_chains(const struct xt_table_info *newinfo,
+ 				e->counters.pcnt = pos;
+ 				pos += size;
+ 			} else {
+-				int newpos = t->verdict;
++				int newpos;
  
+ 				if (strcmp(t->target.u.user.name,
+ 					   XT_STANDARD_TARGET) == 0 &&
+-				    newpos >= 0) {
++				    t->verdict >= 0) {
++					newpos = t->verdict;
+ 					/* This a jump; chase it. */
+ 					if (!xt_find_jump_offset(offsets, newpos,
+ 								 newinfo->number))
+diff --git a/net/ipv4/netfilter/ip_tables.c b/net/ipv4/netfilter/ip_tables.c
+index 055d5e28a44f4..7b3652b3ab07c 100644
+--- a/net/ipv4/netfilter/ip_tables.c
++++ b/net/ipv4/netfilter/ip_tables.c
+@@ -424,11 +424,12 @@ mark_source_chains(const struct xt_table_info *newinfo,
+ 				e->counters.pcnt = pos;
+ 				pos += size;
+ 			} else {
+-				int newpos = t->verdict;
++				int newpos;
+ 
+ 				if (strcmp(t->target.u.user.name,
+ 					   XT_STANDARD_TARGET) == 0 &&
+-				    newpos >= 0) {
++				    t->verdict >= 0) {
++					newpos = t->verdict;
+ 					/* This a jump; chase it. */
+ 					if (!xt_find_jump_offset(offsets, newpos,
+ 								 newinfo->number))
+diff --git a/net/ipv6/netfilter/ip6_tables.c b/net/ipv6/netfilter/ip6_tables.c
+index ad559d4a877a3..92a4d934f5a36 100644
+--- a/net/ipv6/netfilter/ip6_tables.c
++++ b/net/ipv6/netfilter/ip6_tables.c
+@@ -442,11 +442,12 @@ mark_source_chains(const struct xt_table_info *newinfo,
+ 				e->counters.pcnt = pos;
+ 				pos += size;
+ 			} else {
+-				int newpos = t->verdict;
++				int newpos;
+ 
+ 				if (strcmp(t->target.u.user.name,
+ 					   XT_STANDARD_TARGET) == 0 &&
+-				    newpos >= 0) {
++				    t->verdict >= 0) {
++					newpos = t->verdict;
+ 					/* This a jump; chase it. */
+ 					if (!xt_find_jump_offset(offsets, newpos,
+ 								 newinfo->number))
 -- 
 2.53.0
 
