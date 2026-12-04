@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388890;
-	b=OQlMNoDQvGtI7mL7Llv7TtBpfpMb3tyB0O1IO7BwVMWl0nv0r/if3KVvbSgRykDzxJlo
-	 LLymYKelrJhA9r9C3XffmXB3A3RLFY5CiLx+Q+fPHAbC6dpXS6DE/oErK1HEZqW3BEU2u
-	 1/xZ93+Mf3VXajWg8+/gFRqVNSEn4JgnccEVT9GkQkXDAtyP9SaKHtP0ROJcT5dvgkjjA
-	 wWsoABqz52xUA3Pvv9lwpTOqNN0L91SIbU6/hIS4gkzlN20m0PATekTxplzfy+Rqcf5On
-	 93AgehRQqs4AxiIzHB6wF482TGNEvLIV0RDO82I9TDbH4TmGkr5ZWyGFCPFbasqcHHQ==
+	t=1796388892;
+	b=bKe1CiuKLMGYMyG8QmHBzU+Gj0w0nrnor61rNis74l45PbjaaNiI7zrzQMavcc99u4+W
+	 Tzzd5EKis27n92xJGDVZD8QJF3gU8ADoLwGq4apTv3sxdWqVsPHBvPSAq7sxHU3Og5OrT
+	 QaQdQcTOofjQFDEAZggLIiZ+0eJxeUpc8q0buBaFwcWdBEkJhDKuRBNP4TL+dKgyaKH0+
+	 tgQMgrMtBGy6eQdVp8Fg6wDBQh+MPWafBcfhbIVp4E7IQkY6d7Y+qon63T+5iVguB6HVX
+	 3wOAfCLDYD8PVD8c04pRxM302OVOifQf3lVQEdLwyKDn47DZP4bZWr9uJsH8Oxy66PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388892;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qwu73DAIEVrNSG0jTXUW2+umUpQmzqv+RIe+xg7yQjc=;
-	b=r6WRs0FLyFiINz+2As83FwlqbVMmZiGo6IwoIhfMxHBPpg/mbxSPTWFjcCVXjJGX0WXs
-	 E1SPftnZdWttZ+E+s2m5aOb87eGqjvFPiLc/SIHyYrOrsdKEKDq6lVMrOMSFjML/RzCvo
-	 QeYhqhhToWnq+qQe0mdyKuMudwJaXFt2x0a0zayUUr3wVZAyBQiIdWdTe5GoYb2bwEAb1
-	 HrOHcP54eOa6n4EsaK3/vvqHqF/Smdzln2VWjTpXZ8jq9G5vqKUj2qOJjPTw0mwn9cn8k
-	 gjHTzaVCD90RGT9jRN4s9pdhyZ5E5IL0aH57eOfQ8hK1+hhqSlxIoE1SsrzWT/b7mZg==
+	bh=vOGeTERfV8ecB6ShwmnYVqyu+FgUuf0VbPeqr5+Sr2A=;
+	b=YD98srldOwO32H1500Nz3g+lZ2F22pdSTVHn6CcC/ekEmuVZR5E/pQqI4e8XzHINciT8
+	 UNLWb1iHKXXO38iQioRr9GnQNL2wIs6S2tf5+l0rwCAL7rpRWrS1GKkfch/AsCqtUtJnU
+	 uCYecLMl/k5LQ/wBvx2QlGwJNWFfv55TgzGXhC8pyTqpvVF3NLrN5F8kGA6DZEAOoUeSu
+	 sLRSLvY5Onbk9XSX3WtjH2qRm19eXBgFvgHLLjQ86xXSNhBFQ9BOpmmC9etbBRwOCnzTH
+	 hltiMVb7U+rXI2bQUOjSY7Kom3VzpAZFnyZMKunayitJ9nqGztyQ7hM/4Vdkk09hexw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bqYFB2On;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EWhTou0l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B770606A33B;
-	Fri,  4 Dec 2026 12:54:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90241606A330;
+	Fri,  4 Dec 2026 12:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bqYFB2On
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA2A1F0092C;
-	Fri,  4 Dec 2026 12:54:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EWhTou0l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3AF71F00936;
+	Fri,  4 Dec 2026 12:54:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388889;
-	bh=qwu73DAIEVrNSG0jTXUW2+umUpQmzqv+RIe+xg7yQjc=;
+	s=korg; t=1796388892;
+	bh=vOGeTERfV8ecB6ShwmnYVqyu+FgUuf0VbPeqr5+Sr2A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bqYFB2OnsKgoI6+jEqnnE7w7M6KMCiRpsGlatA5lSwg17gQDrvHnz3UhOw0MSr+SE
-	 kUWFXeasm6X1TMGEkvZv9FXkN9CUWsu76l6CZDfH6H37uv36BJGVbGgP5BsjYBw6/g
-	 lhnrqOohXFO60cUBYA5QsRvngQoRVWLfsFSGd+X4=
+	b=EWhTou0lj78tYUBpw2o015NDMOrhlqeMWtCTjBAtG7xapvxEZakZebvdvKMv2gL4J
+	 iBf27cWLLUsjls3VImSuZ5ZG9eNGgzU2FOr4svWz36KwKQ6CakMv+i+lUAzcvMUep2
+	 Sm/8qkwGk8G9SqgN9GuQ8bR8bTR0BNx1gdFDzlcM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0788/1059] phy: rockchip: snps-pcie3: Raise the SRAM init timeout
-Date: Fri,  4 Dec 2026 19:05:19 +0900
-Message-ID: <20261204100704.443510148@linuxfoundation.org>
+Subject: [PATCH 6.1 0789/1059] Bluetooth: mgmt: Fix read_index_list() buffer overflow
+Date: Fri,  4 Dec 2026 19:05:20 +0900
+Message-ID: <20261204100704.468684823@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,73 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shawn Lin <shawn.lin@rock-chips.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 7c2a2268bd3ddf3b2c674ebb7557ae24c22309d7 ]
+[ Upstream commit cfdd650c5dabbd2f59a0e916aa8ef3f1965a3b4b ]
 
-The SRAM initialization of the PCIe3 PHY may take longer than the 500us
-currently allowed, especially on a slow power-up such as at low
-temperature. In that case the driver reports
+The first pass counts only configured controllers, but HCI_UNCONFIGURED
+can change before the second pass, which may then write more entries than
+were allocated. Size the buffer from the total number of controllers as
+read_unconf_index_list() already does.
 
-  lock failed 0x..., check input refclk and power supply
-
-even though the input refclk and power supply are fine.
-
-Raise the timeout to 20ms and use a named constant for it, applied to
-both the RK3568 and RK3588 paths.
-
-A non-zero sleep interval (1ms) is passed to the polling helpers so the
-CPU is yielded between reads. With sleep_us == 0 the helpers tight-loop,
-which would otherwise burn the CPU during the now much longer wait.
-
-Fixes: 2e9bffc4f713 ("phy: rockchip: Support PCIe v3")
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-Link: https://patch.msgid.link/20261102005129.3745527-1-shawn.lin@rock-chips.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-7841362e-9b8f-465f-aa22-e99c315231e2
+Fixes: 73d1df2a7a10 ("Bluetooth: Add support for Read Unconfigured Index List command")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/rockchip/phy-rockchip-snps-pcie3.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ net/bluetooth/mgmt.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-index c6aa6bc69e900..8c1da05de647e 100644
---- a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-+++ b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-@@ -17,6 +17,9 @@
- #include <linux/phy/phy.h>
- #include <linux/regmap.h>
- #include <linux/reset.h>
-+#include <linux/units.h>
-+
-+#define RK_PCIE_SRAM_INIT_TIMEOUT_US		(20 * USEC_PER_MSEC)
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 8bc08445b57ce..cc6d76b073abf 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -446,10 +446,8 @@ static int read_index_list(struct sock *sk, struct hci_dev *hdev, void *data,
+ 	read_lock(&hci_dev_list_lock);
  
- /* Register for RK3568 */
- #define GRF_PCIE30PHY_CON1			0x4
-@@ -119,7 +122,7 @@ static int rockchip_p3phy_rk3568_init(struct rockchip_p3phy_priv *priv)
- 	ret = regmap_read_poll_timeout(priv->phy_grf,
- 				       GRF_PCIE30PHY_STATUS0,
- 				       reg, SRAM_INIT_DONE(reg),
--				       0, 500);
-+				       1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
- 	if (ret)
- 		dev_err(&priv->phy->dev, "%s: lock failed 0x%x, check input refclk and power supply\n",
- 		       __func__, reg);
-@@ -166,11 +169,11 @@ static int rockchip_p3phy_rk3588_init(struct rockchip_p3phy_priv *priv)
- 	ret = regmap_read_poll_timeout(priv->phy_grf,
- 				       RK3588_PCIE3PHY_GRF_PHY0_STATUS1,
- 				       reg, RK3588_SRAM_INIT_DONE(reg),
--				       0, 500);
-+				       1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
- 	ret |= regmap_read_poll_timeout(priv->phy_grf,
- 					RK3588_PCIE3PHY_GRF_PHY1_STATUS1,
- 					reg, RK3588_SRAM_INIT_DONE(reg),
--					0, 500);
-+					1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
- 	if (ret)
- 		dev_err(&priv->phy->dev, "lock failed 0x%x, check input refclk and power supply\n",
- 			reg);
+ 	count = 0;
+-	list_for_each_entry(d, &hci_dev_list, list) {
+-		if (!hci_dev_test_flag(d, HCI_UNCONFIGURED))
+-			count++;
+-	}
++	list_for_each_entry(d, &hci_dev_list, list)
++		count++;
+ 
+ 	rp_len = sizeof(*rp) + (2 * count);
+ 	rp = kmalloc(rp_len, GFP_ATOMIC);
 -- 
 2.53.0
 
