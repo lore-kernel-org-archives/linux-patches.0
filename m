@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382067;
-	b=q/MpvoXscj04YIzrIdFOk6Q+WrjC8Za2gHOIdF5aFGJL8gzf1fgl0O4pN6VmvDG14MeB
-	 7bbx8nwB3alCTWlHlRchxUiKKOaz6cOVG4WeUD4oIEvF+yL0BJWxj5XH0hncG4ZOrrQkx
-	 1+V0Sd767pGUwca2g8EMQypUvgjBmXoWo3BCpuI1CfrA0Ft5c2IcNQlJ9jU6cuMvmzpDP
-	 6WLdHo1iCldqbCERMmHSukmDtqrHTxCGAe+cntWW3irYRscAcy8iZrNmf6/CqH6snnGqQ
-	 crPRhdl5cbaLmbElsE5DDVIHsduFVE6xrF5pth3Yf+fvmyc+46am7RldbsqhivBd83Q==
+	t=1796382070;
+	b=o+yroyW3DLSmSYjwhQkyHJGgimWP39bB4OfQMr3LNaSBso79rcEwnOY0C0PJpNFZqesF
+	 zUeOGGcpbpwhjomcGqSaXygyeawm4Pue80aM8Q7e1yqpB2op8HD6e+pO2DSuIlfvRnkIv
+	 TCMAp8iit9pjfJ5/AueIgYWR81nFYf4xMZyFvHOHblt4T5YAIo6cNOCrPRi+ROqDHiUqi
+	 SW7/+pVNyS7JE4kv93jY+bChP7YprpGpgMjsPUZeynl+j3DQx2PUs5WGuogIDORsATw65
+	 PhQUIFav7ROul0KfXqv659g+U7ZuL3AZojCOJu/2PydjnoiebuSBZSmI0/wNmXA17Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382070;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TKPMM1WaID6nCsPs16GH5b+/8Kh9bmtRfLPS7VEo9WY=;
-	b=GFyQLB7w7XyWVayF+MFtCgNU3t8jLzt0ABSpJj0L5qd5eKO7uXP/FA/1PRaB6sMVZpRI
-	 anEEkc8iCIC/tXPeGD7fRoD7ybAsz7KHI4N+K7RofgwqqPZg6hc4xWb7xmheH3N2hE3l8
-	 fsD/ay5wAsoRmJbxO1T0wbILb3eeer0R1wlmnYwWaF8h0H4sJtYhu0espiRRrVzHVczi1
-	 ehi+w5AxemEZmsKnbOe90xXaR7cBS3qC55nps2jRTvzztCeGEDdI9JRw6aakiPvrMKQT1
-	 0G6svQojs68fZP9E/LNqFYbpB0Ti2ZvPCMFQ4lef6SoPu1WdDlkaaJmPldQimIaveiQ==
+	bh=jde6lFF9cWq26IhxeH79vCxKEHc3iceJqNJZNsIG1lI=;
+	b=Hk1dGD5GGOjK9W35JzevOyb07l2F3L1HWlDPNtQZ3Vf+Cc7JjLt1dSL4oCB0iMjnKcwO
+	 hfNJ7xJoHizLUXLdTBlTmacds+FZZjQGCRxzwFdaaDTVzK+k1f0b3h40aumQ/FgWcCDvo
+	 UfeFhtpoj1D2reDRiAUj/J3LFT4U+/R62mjc8NCf8dpblQG96DQ77nFnSfoCVQjLg8RV7
+	 8noU7G9yWhhkl1j/dr6/R6G/J5cAGxOdmZpcfW7NfyA5tsX4A2grfVr880neF8FwpGbkL
+	 vxxBu50ngimIqXfaFLCxfrLZ7vsyJg1tw28C1m8Qn1ijkqRrh4A7t4Yj0Z7k5wxg57A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tCmjAC7T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SwxhfUSa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19EA606A32C;
-	Fri,  4 Dec 2026 11:01:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE78606A322;
+	Fri,  4 Dec 2026 11:01:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tCmjAC7T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F68F1F000CE;
-	Fri,  4 Dec 2026 11:01:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SwxhfUSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9331F000C2;
+	Fri,  4 Dec 2026 11:01:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382067;
-	bh=TKPMM1WaID6nCsPs16GH5b+/8Kh9bmtRfLPS7VEo9WY=;
+	s=korg; t=1796382070;
+	bh=jde6lFF9cWq26IhxeH79vCxKEHc3iceJqNJZNsIG1lI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tCmjAC7TcTwWhKLJME5ztSJv/sf7pp12tJakBWOLNTwiF7Mx1x1icclkOiaTlLO2a
-	 YbSCS7B1jul8tTl0UTd6ZUPrP/0kzJvdNT4K5WXifNdbFKgK9rhLGcT1I+GkRVFcAS
-	 UvYt9Ou0ywOv6AjlQICS/4zEPV/l1ihjU0BNaFTk=
+	b=SwxhfUSagqV16U4FweErFrVcu+gfnvwgwpqzYe/cMzN6U222h7b9SXnV9i+qj7LlQ
+	 poaIxcAvldCwErf6ZeMpO78nkyffeovTXKOq2K0yb9Op+L0R0qgTi9ZMOHVCgCRGaq
+	 MZJMhY/tdpPrQRQVFwct0agcCoWJL7+v8f8ORFSA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Kaitao Cheng <chengkaitao@kylinos.cn>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 294/703] bpf: net_sched: Defer bpf_kfree_skb() to irq_work with irqs off
-Date: Fri,  4 Dec 2026 19:03:13 +0900
-Message-ID: <20261204100635.608234847@linuxfoundation.org>
+Subject: [PATCH 6.18 295/703] bpf: clear list node owner and unlink before drop
+Date: Fri,  4 Dec 2026 19:03:14 +0900
+Message-ID: <20261204100635.633324072@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,146 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Kaitao Cheng <chengkaitao@kylinos.cn>
 
-[ Upstream commit 73f17a98ea707b505b75c45f1ad7535f8d060195 ]
+[ Upstream commit cfa6afa4b931aed08288454943e5077f114fd7f3 ]
 
-bpf_kfree_skb() is also the destructor of an skb kptr. A destructor runs
-wherever an object or a map value with such a field is freed. That can be
-with irqs off, for example:
+The issue only becomes exposed once bpf_list_del() is available: callers
+can pass an arbitrary bpf_list_head and bpf_list_node pair, including
+nodes that are not actually linked to the supplied head, or nodes that
+outlive their original head after refcount-based retention.  This was
+not practically reachable for callers restricted to pop-style helpers
+alone; bpf_list_del() widens the API surface.
 
- - bpf_list_add() drops the new node when @prev is not in the list, while
-   the program holds the bpf_spin_lock of the list, which keeps irqs off.
-   The drop frees a node that has no other reference, with its fields.
+A failure mode appears when bpf_list_head_free() runs while a program
+still holds an independent refcount on a node (for example via
+bpf_refcount_acquire()).  The list head value embedded in map memory can
+go away while the node object survives.  If node->owner is left pointing
+at the old head address until drop completes, that pointer becomes stale.
+If a new bpf_list_head is later allocated at the same address and the
+stale node is passed to bpf_list_del(), the owner comparison can succeed
+even though the node is not really linked to the new head, and
+list_del_init() will follow bogus next/prev pointers with the risk of
+memory corruption.
 
- - bpf_local_storage_map_free() frees the fields of each value under the
-   lock of its bucket, which bpf_selem_unlink_nofail() takes with
-   raw_res_spin_lock_irqsave(). A qdisc program can keep an skb in task
-   storage.
+When draining a bpf_list_head, mark each node owner with BPF_PTR_POISON
+under the map spinlock while moving it to a private drain list, then
+list_del_init() the node and clear owner to NULL before calling
+__bpf_obj_drop_impl().  Concurrent readers therefore never observe a
+node that appears linked to a head while its list_head is inconsistent,
+and surviving refcounted nodes never retain a stale non-NULL owner.
 
-The rq lock can be held as well. A program that shares a list with the
-qdisc program gets there:
-
-  prog                    drops the node with
-  ----------------------  ----------------------------------------
-  sched_ext ops.dispatch  bpf_obj_drop()
-  tp_btf/sched_switch     bpf_list_add(), @prev is not in the list
-
-The check from commit 94c8d1c21be4 ("bpf: Reject bpf_obj_drop() from
-tracing progs") catches neither.
-
-Currently bpf_kfree_skb() calls kfree_skb(), which is not made for that.
-The destructor of the skb may enable softirqs, take a lock that sleeps on
-PREEMPT_RT, or wake a task. sock_wfree() wakes the task that waits for
-the socket to become writable, and under the rq lock that deadlocks:
-
-  __schedule()                        holds rq lock, irqs are off
-    bpf_kfree_skb_dtor(skb)
-      kfree_skb(skb)
-        sock_wfree(skb)               a task polls the socket for write
-          __wake_up_common_lock()
-            try_to_wake_up()          the task belongs on this cpu
-              rq_lock(rq)             <- same rq
-
-dev_kfree_skb_any() does not solve it. With irqs off it leaves the skb to
-NET_TX_SOFTIRQ, and raising a softirq outside of an interrupt wakes
-ksoftirqd:
-
-  __schedule()                        holds rq lock, irqs are off
-    bpf_kfree_skb_dtor(skb)
-      dev_kfree_skb_irq_reason(skb)
-        raise_softirq_irqoff()        in_interrupt() == 0
-          wake_up_process(ksoftirqd)
-            ttwu_queue()              cpu == this_cpu
-              rq_lock(rq)             <- same rq
-
-With irqs on it is kfree_skb(), which on PREEMPT_RT must not run with
-preemption off either, as after bpf_preempt_disable():
-
-  bpf_kfree_skb(skb)                  preempt_count() == 1
-    sock_wfree(skb)                   a writer sleeps in sk_wq
-      __wake_up_common_lock()
-        spin_lock_irqsave(&wq_head->lock)
-
-Free the skb from an irq_work in these contexts, like
-bpf_async_refcount_put() does: with irqs off, and on PREEMPT_RT whenever
-the caller is not preemptible. The skb waits on a lock-less list, linked
-through skb->ll_node. A shared skb only loses the reference of the caller:
-as in dev_kfree_skb_irq_reason(), the last reference is the one that may
-link the skb.
-
-The irq_work frees the list with dev_kfree_skb_any(). Without PREEMPT_RT
-it runs in hard irq context, where dev_kfree_skb_any() leaves the skb to
-NET_TX_SOFTIRQ and wakes nobody. With PREEMPT_RT it runs in the irq_work
-thread, where dev_kfree_skb_any() is kfree_skb() and may sleep.
-
-Everywhere else bpf_kfree_skb() remains kfree_skb(). Qdisc_ops::enqueue
-and Qdisc_ops::dequeue run with irqs on, so a qdisc pays for the test of
-the irq flag and no more. NET_SCH_BPF cannot be a module, so no exit path
-has to wait for the irq_work.
-
-Fixes: 870c28588afa ("bpf: net_sched: Add basic bpf qdisc kfuncs")
+Signed-off-by: Kaitao Cheng <chengkaitao@kylinos.cn>
+Link: https://lore.kernel.org/r/20260521032306.97118-3-kaitao.cheng@linux.dev
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Link: https://patch.msgid.link/7a28c63f6b3d61442dbee1950f9a76d278a0f5be.1795550039.git.memxor@gmail.com
+Stable-dep-of: 81c6c8c608b6 ("bpf: Save irq flags on the stack when freeing a list head or rb root")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sched/bpf_qdisc.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ kernel/bpf/helpers.c | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/net/sched/bpf_qdisc.c b/net/sched/bpf_qdisc.c
-index e9bea9890777d..71a230c6fbc36 100644
---- a/net/sched/bpf_qdisc.c
-+++ b/net/sched/bpf_qdisc.c
-@@ -5,6 +5,7 @@
- #include <linux/bpf.h>
- #include <linux/btf.h>
- #include <linux/filter.h>
-+#include <linux/irq_work.h>
- #include <net/pkt_sched.h>
- #include <net/pkt_cls.h>
- 
-@@ -184,6 +185,19 @@ static int bpf_qdisc_gen_epilogue(struct bpf_insn *insn_buf, const struct bpf_pr
- 	return insn - insn_buf;
- }
- 
-+static LLIST_HEAD(bpf_skb_free_list);
-+
-+static void bpf_skb_free_irq_work(struct irq_work *work)
-+{
-+	struct llist_node *list = llist_del_all(&bpf_skb_free_list);
-+	struct sk_buff *skb, *next;
-+
-+	llist_for_each_entry_safe(skb, next, list, ll_node)
-+		dev_kfree_skb_any(skb);
-+}
-+
-+static DEFINE_IRQ_WORK(bpf_skb_free_work, bpf_skb_free_irq_work);
-+
- __bpf_kfunc_start_defs();
- 
- /* bpf_skb_get_hash - Get the flow hash of an skb.
-@@ -196,9 +210,22 @@ __bpf_kfunc u32 bpf_skb_get_hash(struct sk_buff *skb)
- 
- /* bpf_kfree_skb - Release an skb's reference and drop it immediately.
-  * @skb: The skb whose reference to be released and dropped.
-+ *
-+ * Also the destructor of an skb kptr, which runs wherever an object or a map
-+ * value with such a field is freed: under a bpf_spin_lock too, with irqs off.
-+ * rq lock can be held as well, so don't wake up ksoftirqd from here.
-  */
- __bpf_kfunc void bpf_kfree_skb(struct sk_buff *skb)
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 5271bc5178ea3..6b52c7f87efd2 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -2127,10 +2127,11 @@ EXPORT_SYMBOL_GPL(bpf_base_func_proto);
+ void bpf_list_head_free(const struct btf_field *field, void *list_head,
+ 			struct bpf_spin_lock *spin_lock)
  {
-+	if (irqs_disabled() ||
-+	    (IS_ENABLED(CONFIG_PREEMPT_RT) && !preemptible())) {
-+		/* Only the last reference may link the skb. */
-+		if (refcount_dec_not_one(&skb->users))
-+			return;
-+		llist_add(&skb->ll_node, &bpf_skb_free_list);
-+		irq_work_queue(&bpf_skb_free_work);
-+		return;
+-	struct list_head *head = list_head, *orig_head = list_head;
++	struct list_head *head = list_head, drain, *pos, *n;
+ 
+ 	BUILD_BUG_ON(sizeof(struct list_head) > sizeof(struct bpf_list_head));
+ 	BUILD_BUG_ON(__alignof__(struct list_head) > __alignof__(struct bpf_list_head));
++	INIT_LIST_HEAD(&drain);
+ 
+ 	/* Do the actual list draining outside the lock to not hold the lock for
+ 	 * too long, and also prevent deadlocks if tracing programs end up
+@@ -2141,20 +2142,30 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
+ 	__bpf_spin_lock_irqsave(spin_lock);
+ 	if (!head->next || list_empty(head))
+ 		goto unlock;
+-	head = head->next;
++	list_for_each_safe(pos, n, head) {
++		struct bpf_list_node_kern *node;
++
++		node = container_of(pos, struct bpf_list_node_kern, list_head);
++		WRITE_ONCE(node->owner, BPF_PTR_POISON);
++		list_move_tail(pos, &drain);
 +	}
- 	kfree_skb(skb);
+ unlock:
+-	INIT_LIST_HEAD(orig_head);
++	INIT_LIST_HEAD(head);
+ 	__bpf_spin_unlock_irqrestore(spin_lock);
+ 
+-	while (head != orig_head) {
+-		void *obj = head;
++	while (!list_empty(&drain)) {
++		struct bpf_list_node_kern *node;
+ 
+-		obj -= field->graph_root.node_offset;
+-		head = head->next;
++		pos = drain.next;
++		node = container_of(pos, struct bpf_list_node_kern, list_head);
++		list_del_init(pos);
++		/* Ensure __bpf_list_add() sees the node as unlinked. */
++		smp_store_release(&node->owner, NULL);
+ 		/* The contained type can also have resources, including a
+ 		 * bpf_list_head which needs to be freed.
+ 		 */
+-		__bpf_obj_drop_impl(obj, field->graph_root.value_rec, false);
++		__bpf_obj_drop_impl((char *)pos - field->graph_root.node_offset,
++				    field->graph_root.value_rec, false);
+ 	}
  }
  
 -- 
