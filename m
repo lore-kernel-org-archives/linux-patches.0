@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385004;
-	b=dKubTyN0SG7LzAJrfTqxTH1YgvKvlIxKSgvC7dKQKIRuDnYS/uA8fcn860GHNi3MoEoA
-	 P5r7HDBOyPXW+b3WGCjTDiCOY+jEgM7sMZW+P46UVedbo1dFuDX+NkD+GZne73Y7GCYmS
-	 Rput+BEmHdgDn0YoTjvVBVMmUGodNYib1BuVAcZDYtfy6MetxzhLr9eayfF4Z/gyvk/fR
-	 CAayI2urNeO3ODBTcq6K0BjO7EvSdjqIv0cX5zaYUwqTzdcWM25Ox/er0g5IA6uGEJrdq
-	 5tzyvlbJ+jb9EbpR645bDzeKUkHUfy0Ccx/3Xw/QjiML/mjxS+JRm9RObnDOTNenoJw==
+	t=1796385006;
+	b=SPGJ67dEfNn2AisLVonBIedJM/RuyTDjwQioBIbSRwdrMOmghV/ZM7yt8PqbkXEqHf2f
+	 73KUR7OAfQtfP+SwMH+/l3tO1YznGBenh8Cb8c1TQ6jnA/e6fqBZzhtN23gjjmuO61LNU
+	 /kuyTw6oZGLjecIDxxkU8ULmyb1HK/hI2vH1Q3bB7PcOOQ2e9ffxw89PcBES43hFiK8BO
+	 mVtQAukSzTshgYSODkVq+Q1UWkBv1vc6WN9x2iY5VdGfzoBLQ02gKKAvAQ+RAJ5S+B6Ue
+	 tBkMavsm9Bt0duRB2o6AMvvKXAa5/D7QJTbpB9gxmKjAh1fmYo/qRFPc2NGjicR9Sgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385006;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZulI4Dkm7guAbZKcif1JFYFT3fXvzoC/1HbG0JM2Rjs=;
-	b=AdXVj9JuQ4MisMS6VX4lir384yrfhOHvg8GMCYbThLR8AKTxJ8B49ESSQNmX8snSoOGM
-	 gfY7m4jVRQd6PPaTcEpVq+d+zIKB7nEwHglLaeNvsmgfO5DdGjRAug9pq2P5SimcdNX1B
-	 t8Inpm5nFnIu0fcCWGDgjwZ4olncFAwhHtD1hcDgg9rQ2cRSxWMTsCA0mzw7k6UvUPHqG
-	 7lbCA1V5P/Nos9UU/BalPBll3lYMD0Fet3rxW8tUd4eTF3eHw1Jsvhh4DI5F195P1y9jZ
-	 agvqLHsCBPm5r4wUDbyNC3Wjb1OIxMo0MFAY9LvOVe6Ckm0uw2n7t7GybYk3s1cUY3w==
+	bh=He503HVezFlzZsPSmDPO2Kyr+TyO10yWbTFlrZjDkyw=;
+	b=QjCM24i4SeXyGqj2hCxferZWx1+NTqi67AOY0KoBJQXQgjEe13Fbd03odwmfS3wg+hIV
+	 4EjNsUQ5el6wzWbNATat1egGIN3AmhRZzVGkGoz/KC6lpasAYbxIhFQGnyzTz/sDhGfF6
+	 KlVvdk/q79HcMbMKBAdz1mvwJTKoODT+bwr2pJ1NAyUnmI5PVZIsEzzMshbYIedufkod9
+	 K9hTBjwpXHj9J11RqLREZp0T9NmDjFF+Q5vsm3Ke+QYwNct2E2K2dsnvxiwy2VdUs0X6T
+	 n3mysYcQbF0IHwY1WmlOkBI4sAd+a2J+mnePT7SpqMSuwPe/BepQqrEB4NH9N6ANyoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1F42S8qZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kHH0Cunp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33705606A333;
-	Fri,  4 Dec 2026 11:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E28606A682;
+	Fri,  4 Dec 2026 11:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1F42S8qZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8909D1F000C2;
-	Fri,  4 Dec 2026 11:50:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kHH0Cunp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B28AF1F000C2;
+	Fri,  4 Dec 2026 11:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385003;
-	bh=ZulI4Dkm7guAbZKcif1JFYFT3fXvzoC/1HbG0JM2Rjs=;
+	s=korg; t=1796385006;
+	bh=He503HVezFlzZsPSmDPO2Kyr+TyO10yWbTFlrZjDkyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1F42S8qZa6CIelPk6uT22jWBd4wRw/F9IT4yEhwwmAy4sC7JfMR6R1dCDTrDSbqtU
-	 13CO2M16fN7cwGx9YKefVLHM2o0KvHu47kwxw3lXVFZQYNWTsVJNiOkMHkNALlI13M
-	 Mj8gZtqtFAnrU1N43741ZM84Fz+4RLA8g9cAPBS0=
+	b=kHH0Cunp16AbGwbkQZfIsaqeLOqKpeqs4HHRqIhEmVOf1yMG0ojsdpGo3EbtGJGvy
+	 V4rxs7nY/v55S19CmBINKcscwMq0M6UMYzgkMR63z983GKPG1HV3cmEmGp7lsUxq2W
+	 G4oC/ecvaMhHRtnayVQwNt7rTqjEFX/YaKCePghM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Melissa Wen <mwen@igalia.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Roman Li <roman.li@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Dmitry Morgun <d.morgun@ispras.ru>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0381/1167] drm/amd/display: copy function name into dcn_optc_lock_unlock_state trace event
-Date: Fri,  4 Dec 2026 18:56:48 +0900
-Message-ID: <20261204100711.927716710@linuxfoundation.org>
+Subject: [PATCH 6.6 0382/1167] fs/ntfs3: check return values in indx_delete_entry()
+Date: Fri,  4 Dec 2026 18:56:49 +0900
+Message-ID: <20261204100711.963008882@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,58 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Melissa Wen <mwen@igalia.com>
+From: Dmitry Morgun <d.morgun@ispras.ru>
 
-[ Upstream commit 624a5a158c2a49f07edba7f8653eeecca114921f ]
+[ Upstream commit 131f7d7abf0f10edc6ea6b032f8a3908bdb13ce8 ]
 
-Userspace trace tools that use libtraceevent to read binary buffer only
-see a kernel address when printing const char *. Use string macros in
-dcn_optc_lock_unlock_state to copy the function name into the trace
-event.
+When the index tree collapses down to an empty root,
+indx_delete_entry() calls attr_set_size() and ni_remove_attr() for
+both ATTR_ALLOC and ATTR_BITMAP, but their return values are
+overwritten by the following call without being checked.
 
-Fixes: f1943a51f0f9 ("drm/amd/display: Add events log to trace OPTC lock and unlock")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Melissa Wen <mwen@igalia.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Reviewed-by: Roman Li <roman.li@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-[ sashal: Changed __assign_str(function); to the two-argument __assign_str(function, function);, since this tree's macro takes a destination and a source. ]
+In most other call sites of these functions the return value is
+checked, so add the same checks here in case an error at this point
+is meaningful.
+
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
+
+Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
+Signed-off-by: Dmitry Morgun <d.morgun@ispras.ru>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+[ sashal: Added a trailing NULL argument to the attr_set_size() calls to match this tree's 9-argument signature with the extra ret parameter. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ fs/ntfs3/index.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h
-index 8b2f8c50eb934..4d471461b86cc 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_trace.h
-@@ -660,7 +660,7 @@ TRACE_EVENT(dcn_optc_lock_unlock_state,
- 	    TP_ARGS(optc_state, instance, lock, function, line),
+diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
+index 632e526187048..e32a6a0560e5c 100644
+--- a/fs/ntfs3/index.c
++++ b/fs/ntfs3/index.c
+@@ -2693,18 +2693,28 @@ int indx_delete_entry(struct ntfs_index *indx, struct ntfs_inode *ni,
  
- 	    TP_STRUCT__entry(
--			     __field(const char *, function)
-+			     __string(function, function)
- 			     __field(int, instance)
- 			     __field(bool, lock)
- 			     __field(int, line)
-@@ -678,7 +678,7 @@ TRACE_EVENT(dcn_optc_lock_unlock_state,
- 			     __field(int, vready_offset)
- 	    ),
- 	    TP_fast_assign(
--			   __entry->function = function;
-+			   __assign_str(function, function);
- 			   __entry->instance = instance;
- 			   __entry->lock = lock;
- 			   __entry->line = line;
-@@ -700,7 +700,7 @@ TRACE_EVENT(dcn_optc_lock_unlock_state,
- 		      "min_v_blank_interlace=%d vstartup_start=%d vupdate_offset=%d vupdate_width=%d "
- 		      "vready_offset=%d",
- 		      __entry->lock ? "Lock" : "Unlock",
--		      __entry->function,
-+		      __get_str(function),
- 		      __entry->line,
- 		      __entry->instance,
- 		      __entry->opp_count,
+ 		err = attr_set_size(ni, ATTR_ALLOC, in->name, in->name_len,
+ 				    &indx->alloc_run, 0, NULL, false, NULL);
++		if (err)
++			goto out;
++
+ 		if (in->name == I30_NAME)
+ 			i_size_write(&ni->vfs_inode, 0);
+ 
+ 		err = ni_remove_attr(ni, ATTR_ALLOC, in->name, in->name_len,
+ 				     false, NULL);
+ 		run_close(&indx->alloc_run);
++		if (err)
++			goto out;
+ 
+ 		err = attr_set_size(ni, ATTR_BITMAP, in->name, in->name_len,
+ 				    &indx->bitmap_run, 0, NULL, false, NULL);
++		if (err)
++			goto out;
++
+ 		err = ni_remove_attr(ni, ATTR_BITMAP, in->name, in->name_len,
+ 				     false, NULL);
+ 		run_close(&indx->bitmap_run);
++		if (err)
++			goto out;
+ 
+ 		root = indx_get_root(indx, ni, &attr, &mi);
+ 		if (!root) {
 -- 
 2.53.0
 
