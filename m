@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385941;
-	b=JbWWVzxTVaBpWCvZdrLfXK15bZ370Dto4QluDUz9JqlIRgAjpojoKHqaQxSAeyzzhzVe
-	 NZ9FdCq1mheJo9WxEdd6aU1AvMTPHx6AC7fOxNvV3+Ue18vyrWVCXciCKJDhN+ZgBXtIx
-	 eG7113t4BgVyjTucP96Djpb6Ie+WjgojYP9nQbSB0KcYb0uPeKHfmqKbLOdWXQStEYJ82
-	 iOoVrpiklKpuIm0StQwNqCpop8Z2nYZsqxEMkJvpNEhbbnAe1rTKAuMREJ7xHdCFqVOe7
-	 n/jTvlUuxNDCUdIGcgXGyecxg1VJF8/hYv+6Ke1NumWf1mDQoqRiWYJCwlNvtqHWehg==
+	t=1796385943;
+	b=rpnU7NoMB/a2/53s6gk4jQuXoiBwZMBR6XiUkEW1jKZHolYG4pBg0SPl+BtpEVBwYvya
+	 PeCwxKGeXML7K0hgnAgJSySWyuAsnLqxY40XAnZ6DFuWqUVxkZNa2q3jI644UPvWsZhAA
+	 xsjkrDfSnRglNTl5T7MEGM4ZDhueTh2bDOfFBWtZbcf+Buw1Yw6vE201ydI7B67O5BRpq
+	 7razXVy2C0hWFg3Eo5KUWGXyk5yfjmiaycqHfqnoZgJDz8p1Br+5YAE39Wyrg0FHBqPwg
+	 tDfvMP7fKqvAktLp4SIJpN/639X+ZYoyyUgfBek3Zixg1U2+JuOMCrRyCd1EsZG6YCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385943;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e/5Q6ORbpVGJ30RI+H/L45B/Fkeb9nVgSFd07c2KqaM=;
-	b=JiVfjLnST3WAm04HZTSth/CRefJeRdvYjLOh96s8su0ZgFtj4RVoLa43VAP7SRcROln1
-	 sT919C0flJz1f6cKPOLcHNQVoOcZIeRWzL9K36xxL3t33/4swmsKBB8un/HN9TW/XbGg0
-	 P5hZpO91Qtuh6OCEPqmsCWvwh838Gd8j3czYW5gIoS+LVJ2yVF8SPX/z2AdtUXSRU7xJ9
-	 V9c/H6PvRLER9yOQQ7vzwttEMN7x7dD3WlcRa2tFvER9sjITuDQgrs63tRpUNjLZ5E5Eg
-	 a5WS78VKSdfMhkRW/W9l4H3SpKC/ccfQ/oe/tNUKp4e5gJv/dfVlrFpKqTkEMrv17yw==
+	bh=w56nU5m/gBAhLljzyF93npTc3+kcc7K6KoNPU9unb4M=;
+	b=EbOnMpxngcCpQuS+1gwHpr4ZLiO9ab4xt0vFAPOCkDK5j2+nO7E4izkF215iEb3SMHGz
+	 rGQKy/FQM/Rd0BVzvLwqNMlpXhuQ9p3cXcw87PyL+VdiD1ZNAlGq6MSQx2I+YcK9q/Otb
+	 xmJ8F+XT0yRx2aRUTCgZ5bGyAAVgE/3lak+hAnOYMSk/m3jE80AuCOMcjdswklm2A+utv
+	 5wfVZazxkiLXY8QdQrLfhm2emAkBviJNIPefyw4hIXof7H/Ii4+NU4eeyl213/73q3wQr
+	 Aks5gaFpC/boZ6vZ396T/+MMQWMmWruNsELvuJHektnPrtrofPYNTYQl2BfvHV7GVCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BkSQIE/4";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J0p60DY3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2847B606A322;
-	Fri,  4 Dec 2026 12:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD968606A322;
+	Fri,  4 Dec 2026 12:05:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BkSQIE/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9D91F000C2;
-	Fri,  4 Dec 2026 12:05:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J0p60DY3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 363BB1F000CE;
+	Fri,  4 Dec 2026 12:05:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385941;
-	bh=e/5Q6ORbpVGJ30RI+H/L45B/Fkeb9nVgSFd07c2KqaM=;
+	s=korg; t=1796385943;
+	bh=w56nU5m/gBAhLljzyF93npTc3+kcc7K6KoNPU9unb4M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BkSQIE/4J7S31R4FT6Of/Cwwhi8W7zdL3HFYwcHWXdG6iNtS7zRvbDKlu+td5piT6
-	 aHjgbXdn2tPFAglrFcftLCjKGpfIVhMZngf+9etSxtZSf4TdlV3WYWw0LyYlPQXfRK
-	 1GAFgQVuitgGkZ4kTNBwjw7mG0rIyk6RbMqC4aL0=
+	b=J0p60DY3lA2S8y/xO0pmkJ+Q2Sxs2z1o1mhd16z8zoecFRmTdCw+aUSeI6DbWT2Xz
+	 LtuRR9re1bjK1rNM06aTWzQbNpnr/1n9nVB3lthtzxGmcTJQIgpIxvMIpxTLGq73pe
+	 aJiB1Z4R0LquiHB7U7cL6EjCEWZn6r/u/xcI19to=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Naman Gulati <namangulati@google.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0756/1167] net: wait for in-flight device unregistrations before netns dismantle
-Date: Fri,  4 Dec 2026 19:03:03 +0900
-Message-ID: <20261204100721.763766270@linuxfoundation.org>
+Subject: [PATCH 6.6 0721/1167] net/smc: fix link group ownership in handshake abort
+Date: Fri,  4 Dec 2026 19:02:28 +0900
+Message-ID: <20261204100720.855830617@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,160 +68,251 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-[ Upstream commit c164a431a646983275d0076ff5b0e4c326fbc10b ]
+[ Upstream commit e227b511582828c5a6513f70fc6a71211e5efbf0 ]
 
-A device can be unregistered by a context other than the cleanup_net()
-of its own netns, for instance a veth whose peer in another netns is
-deleted. If references on it are still held, it stays in
-netdev_wait_allrefs_any(), which rebroadcasts NETDEV_UNREGISTER every
-second.
+An aborted first-contact handshake can hang the handshake worker on the
+socket lock it already holds, reset the clcsock of a socket that has
+fallen back to TCP, or corrupt the alert-node lookup when the handshake
+retries with the same connection.
 
-Meanwhile its netns can be dismantled: default_device_exit_batch()
-only takes care of devices still listed in the netns, then pernet exit
-handlers free their state, and finally struct net is freed while the
-device still points to it.
+The abort leaves a connection registered in a link group that another
+context has already unlinked for termination: smc_conn_free() skips the
+unregister when lgr->list is empty, so the alert token and alert node
+stay in lgr->conns_all. If the handshake retries another device or SMC
+version, smc_conn_create() creates a second link group and
+smc_lgr_register_conn() inserts the same alert node into it: the token
+loop is skipped, rb_link_node() links a node that is still in the old
+tree into the new one, and a second sock_hold() is taken where only one
+sock_put() will follow. The old group's terminator then keeps returning
+that node from rb_first() and can kill a connection that now belongs to
+the new group.
 
-The rebroadcasts then run notifiers against torn down pernet state, or
-freed memory. Three instances were reported so far:
+smc_lgr_cleanup_early() also starts a second termination of the link
+group that is already being terminated, which takes lock_sock() on the
+socket the handshake worker holds; if the termination work wins the race
+instead, it later kills the freed connection and aborts the clcsock of a
+socket that has fallen back to TCP. Making the unregister unconditional
+also lets smc_conn_free() reach the delayed free work on a claimed link
+group, where the lockless freeing check can arm it after the owner has
+cancelled it.
 
- - netdev_genl_netdevice_event(): net->genl_sock is NULL [1]
- - nh_netdev_event(): net->nexthop.devhash is NULL [2]
- - nf_tables netdevice notifiers: use-after-free of the nftables
-   pernet storage [3]
+Always unregister the connection, claim a link group for termination
+once under lgr_lock, keep the link group alive across the abort, and arm
+the delayed free work only under the same lock and cancel it
+synchronously before the teardown. Drop an already freed connection in
+smc_conn_kill() without running the connection and socket teardown.
 
-but any notifier using dev_net(dev) is affected, as is
-netdev_wait_allrefs_any() itself (__rtnl_net_lock(dev_net(dev)) with
-CONFIG_DEBUG_NET_SMALL_RTNL=y).
-
-This was prevented by rtnl_lock_unregistering() until I removed it
-in commit 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()"),
-considering only the loopback dependency, and missing the notifiers one.
-
-Restore a per-netns counter of devices sitting in netdev_run_todo(),
-and make default_device_exit_batch() wait for it to reach zero, after
-it has unregistered all devices of the dying netns(es). At this point
-no new unregistration can be started for these netns.
-
-Unlike the old barrier, this only waits for devices of the netns being
-dismantled and runs after their own devices are gone.
-
-Tested on a KASAN kernel with a debug-only hack holding a reference
-on a veth device for 5 seconds after its unregistration: a nexthop
-on the veth in netns X, delete its peer from init_net, then delete X.
-Without this patch, the nexthop_flush_dev() null-ptr-deref from [2]
-triggers. With it, no splat; netns churn and dismantle of a netns
-whose own device is held still work.
-
-[1] https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
-[2] https://lore.kernel.org/netdev/20261105114707.3030737-1-bsdhenrymartin@gmail.com/
-[3] https://lore.kernel.org/netdev/20261105114817.3033625-1-bsdhenrymartin@gmail.com/
-
-Fixes: 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()")
+Fixes: 2a0674fffb6b ("net/smc: improve abnormal termination of link groups")
+Fixes: f9aab6f2ce57 ("net/smc: immediate freeing in smc_lgr_cleanup_early()")
 Cc: stable@vger.kernel.org
-Reported-by: syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
-Reported-by: Henry Martin <bsdhenrymartin@gmail.com>
-Closes: https://lore.kernel.org/netdev/20261105114707.3030737-1-bsdhenrymartin@gmail.com/
-Closes: https://lore.kernel.org/netdev/20261105114817.3033625-1-bsdhenrymartin@gmail.com/
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Naman Gulati <namangulati@google.com>
-Link: https://patch.msgid.link/20261105144543.1624238-1-edumazet@kernel.org
+Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Link: https://patch.msgid.link/20261106130457.1092203-1-mjambigi@linux.ibm.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Reused the existing per-netns dev_unreg_count instead of adding dev_unreg_pending, and dropped the rtnl_net_flush_workqueue() call, which doesn't exist here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/dev.c | 37 ++++++++++++++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 3 deletions(-)
+ net/smc/af_smc.c   | 11 ++++---
+ net/smc/smc_core.c | 78 +++++++++++++++++++++++++++++++++-------------
+ net/smc/smc_core.h |  6 ++--
+ 3 files changed, 65 insertions(+), 30 deletions(-)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 95beb4b402d0c..bc92801822a4c 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -9837,6 +9837,13 @@ static void net_set_todo(struct net_device *dev)
- 	atomic_inc(&dev_net(dev)->dev_unreg_count);
- }
- 
-+/* Paired with net_set_todo(). @net must not be used after this call. */
-+static void net_unreg_done(struct net *net)
-+{
-+	if (atomic_dec_and_test(&net->dev_unreg_count))
-+		wake_up(&netdev_unregistering_wq);
-+}
-+
- static netdev_features_t netdev_sync_upper_features(struct net_device *lower,
- 	struct net_device *upper, netdev_features_t features)
+diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+index 4ec0c999998f8..618c1a7b4c343 100644
+--- a/net/smc/af_smc.c
++++ b/net/smc/af_smc.c
+@@ -990,14 +990,15 @@ static void smc_conn_abort(struct smc_sock *smc, int local_first)
  {
-@@ -10695,6 +10702,7 @@ void netdev_run_todo(void)
- 		if (unlikely(dev->reg_state != NETREG_UNREGISTERING)) {
- 			netdev_WARN(dev, "run_todo but not unregistering\n");
- 			list_del(&dev->todo_list);
-+			net_unreg_done(dev_net(dev));
- 			continue;
- 		}
- 
-@@ -10705,8 +10713,11 @@ void netdev_run_todo(void)
- 	}
- 
- 	while (!list_empty(&list)) {
-+		struct net *net;
-+
- 		dev = netdev_wait_allrefs_any(&list);
- 		list_del(&dev->todo_list);
-+		net = dev_net(dev);
- 
- 		/* paranoia */
- 		BUG_ON(netdev_refcnt_read(dev) != 1);
-@@ -10721,11 +10732,10 @@ void netdev_run_todo(void)
- 		if (dev->needs_free_netdev)
- 			free_netdev(dev);
- 
--		if (atomic_dec_and_test(&dev_net(dev)->dev_unreg_count))
--			wake_up(&netdev_unregistering_wq);
+ 	struct smc_connection *conn = &smc->conn;
+ 	struct smc_link_group *lgr = conn->lgr;
+-	bool lgr_valid = false;
 -
- 		/* Free network device */
- 		kobject_put(&dev->dev.kobj);
-+
-+		net_unreg_done(net);
- 	}
- }
+-	if (smc_conn_lgr_valid(conn))
+-		lgr_valid = true;
++	bool lgr_valid = local_first && smc_conn_lgr_valid(conn);
  
-@@ -11913,6 +11923,17 @@ static void __net_exit default_device_exit_net(struct net *net)
- 	}
- }
- 
-+static bool __net_exit netns_dev_unreg_pending(const struct list_head *net_list)
-+{
-+	struct net *net;
-+
-+	list_for_each_entry(net, net_list, exit_list) {
-+		if (atomic_read(&net->dev_unreg_count))
-+			return true;
++	if (lgr_valid)
++		smc_lgr_hold(lgr);	/* lgr_put below */
+ 	smc_conn_free(conn);
+-	if (local_first && lgr_valid)
++	if (lgr_valid) {
+ 		smc_lgr_cleanup_early(lgr);
++		smc_lgr_put(lgr);
 +	}
-+	return false;
+ }
+ 
+ /* check if there is a rdma device available for this connection. */
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index 1c98071e4d3d7..896cc174e40e1 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -80,16 +80,21 @@ static void smc_ibdev_cnt_dec(struct smc_link *lnk)
+ 
+ static void smc_lgr_schedule_free_work(struct smc_link_group *lgr)
+ {
++	spinlock_t *lgr_lock;
++
+ 	/* client link group creation always follows the server link group
+ 	 * creation. For client use a somewhat higher removal delay time,
+ 	 * otherwise there is a risk of out-of-sync link groups.
+ 	 */
++	smc_lgr_list_head(lgr, &lgr_lock);
++	spin_lock_bh(lgr_lock);
+ 	if (!lgr->freeing) {
+ 		mod_delayed_work(system_wq, &lgr->free_work,
+ 				 (!lgr->is_smcd && lgr->role == SMC_CLNT) ?
+ 						SMC_LGR_FREE_DELAY_CLNT :
+ 						SMC_LGR_FREE_DELAY_SERV);
+ 	}
++	spin_unlock_bh(lgr_lock);
+ }
+ 
+ /* Register connection's alert token in our lookup structure.
+@@ -636,19 +641,34 @@ int smcd_nl_get_lgr(struct sk_buff *skb, struct netlink_callback *cb)
+ 	return skb->len;
+ }
+ 
+-void smc_lgr_cleanup_early(struct smc_link_group *lgr)
++/* Claim a link group for termination. Only one context can succeed: the
++ * lgr is removed from its list and marked freeing under lgr_lock.
++ * Returns false if @lgr is NULL or another context owns it.
++ */
++static bool smc_lgr_claim(struct smc_link_group *lgr)
+ {
+ 	spinlock_t *lgr_lock;
+ 
+ 	if (!lgr)
+-		return;
+-
++		return false;
+ 	smc_lgr_list_head(lgr, &lgr_lock);
+ 	spin_lock_bh(lgr_lock);
++	if (lgr->freeing || lgr->terminating || list_empty(&lgr->list)) {
++		spin_unlock_bh(lgr_lock);
++		return false;
++	}
+ 	/* do not use this link group for new connections */
+-	if (!list_empty(&lgr->list))
+-		list_del_init(&lgr->list);
++	list_del_init(&lgr->list);
++	lgr->freeing = 1;
+ 	spin_unlock_bh(lgr_lock);
++	return true;
 +}
 +
- static void __net_exit default_device_exit_batch(struct list_head *net_list)
- {
- 	/* At exit all network devices most be removed from a network
-@@ -11940,6 +11961,16 @@ static void __net_exit default_device_exit_batch(struct list_head *net_list)
- 	}
- 	unregister_netdevice_many(&dev_kill_list);
- 	rtnl_unlock();
-+
-+	/* Devices of these netns unregistered from another context
-+	 * (e.g. a veth whose peer was deleted) can still be waiting
-+	 * in netdev_run_todo() for their last references, while
-+	 * NETDEV_UNREGISTER is rebroadcast for them. Wait for them
-+	 * before pernet exit handlers tear down the state used by
-+	 * netdevice notifiers, and before the netns is freed.
-+	 * No new unregistration can start: all devices are unlisted.
-+	 */
-+	wait_event(netdev_unregistering_wq, !netns_dev_unreg_pending(net_list));
++/* The caller must keep @lgr alive for the duration of the call. */
++void smc_lgr_cleanup_early(struct smc_link_group *lgr)
++{
++	if (!smc_lgr_claim(lgr))
++		return;	/* another context owns the termination */
+ 	__smc_lgr_terminate(lgr, true);
  }
  
- static struct pernet_operations __net_initdata default_device_ops = {
+@@ -1209,10 +1229,12 @@ void smc_conn_free(struct smc_connection *conn)
+ 		if (current_work() != &conn->abort_work)
+ 			cancel_work_sync(&conn->abort_work);
+ 	}
+-	if (!list_empty(&lgr->list)) {
++	/* The handshake can retry another device or SMC version with this
++	 * connection, so it must never stay registered in an lgr it left.
++	 */
++	if (!list_empty(&lgr->list))
+ 		smc_buf_unuse(conn, lgr); /* allow buffer reuse */
+-		smc_lgr_unregister_conn(conn);
+-	}
++	smc_lgr_unregister_conn(conn);
+ 
+ 	if (!lgr->conns_num)
+ 		smc_lgr_schedule_free_work(lgr);
+@@ -1447,6 +1469,15 @@ static void smc_conn_kill(struct smc_connection *conn, bool soft)
+ {
+ 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
+ 
++	if (conn->freed) {
++		/* The connection was already freed, e.g. by a close or
++		 * a handshake that fell back to TCP. Do not abort a socket
++		 * that is no longer part of this link group.
++		 */
++		smc_lgr_unregister_conn(conn);
++		return;
++	}
++
+ 	if (conn->lgr->is_smcd && conn->lgr->peer_shutdown)
+ 		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
+ 	else
+@@ -1494,12 +1525,20 @@ static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
+ 	struct smc_connection *conn;
+ 	struct smc_sock *smc;
+ 	struct rb_node *node;
++	spinlock_t *lgr_lock;
+ 
+-	if (lgr->terminating)
++	smc_lgr_list_head(lgr, &lgr_lock);
++	spin_lock_bh(lgr_lock);
++	if (lgr->terminating) {
++		spin_unlock_bh(lgr_lock);
+ 		return;	/* lgr already terminating */
+-	/* cancel free_work sync, will terminate when lgr->freeing is set */
+-	cancel_delayed_work(&lgr->free_work);
++	}
+ 	lgr->terminating = 1;
++	spin_unlock_bh(lgr_lock);
++	/* The lgr is claimed, so no new free_work can be armed; wait for
++	 * one that is already queued or running.
++	 */
++	cancel_delayed_work_sync(&lgr->free_work);
+ 
+ 	/* kill remaining link group connections */
+ 	read_lock_bh(&lgr->conns_lock);
+@@ -1510,7 +1549,11 @@ static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
+ 		sock_hold(&smc->sk); /* sock_put below */
+ 		read_unlock_bh(&lgr->conns_lock);
+ 		lock_sock(&smc->sk);
+-		smc_conn_kill(conn, soft);
++		/* The connection may have been re-registered in another
++		 * link group by a retried handshake in the meantime.
++		 */
++		if (conn->lgr == lgr)
++			smc_conn_kill(conn, soft);
+ 		release_sock(&smc->sk);
+ 		sock_put(&smc->sk); /* sock_hold above */
+ 		read_lock_bh(&lgr->conns_lock);
+@@ -1524,17 +1567,8 @@ static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
+ /* unlink link group and schedule termination */
+ void smc_lgr_terminate_sched(struct smc_link_group *lgr)
+ {
+-	spinlock_t *lgr_lock;
+-
+-	smc_lgr_list_head(lgr, &lgr_lock);
+-	spin_lock_bh(lgr_lock);
+-	if (list_empty(&lgr->list) || lgr->terminating || lgr->freeing) {
+-		spin_unlock_bh(lgr_lock);
++	if (!smc_lgr_claim(lgr))
+ 		return;	/* lgr already terminating */
+-	}
+-	list_del_init(&lgr->list);
+-	lgr->freeing = 1;
+-	spin_unlock_bh(lgr_lock);
+ 	schedule_work(&lgr->terminate_work);
+ }
+ 
+diff --git a/net/smc/smc_core.h b/net/smc/smc_core.h
+index 3694949b243db..89eb7b52df317 100644
+--- a/net/smc/smc_core.h
++++ b/net/smc/smc_core.h
+@@ -286,9 +286,9 @@ struct smc_link_group {
+ 	struct delayed_work	free_work;	/* delayed freeing of an lgr */
+ 	struct work_struct	terminate_work;	/* abnormal lgr termination */
+ 	struct workqueue_struct	*tx_wq;		/* wq for conn. tx workers */
+-	u8			sync_err : 1;	/* lgr no longer fits to peer */
+-	u8			terminating : 1;/* lgr is terminating */
+-	u8			freeing : 1;	/* lgr is being freed */
++	u8			sync_err;	/* lgr no longer fits to peer */
++	u8			terminating;	/* lgr is terminating */
++	u8			freeing;	/* lgr is being freed */
+ 
+ 	refcount_t		refcnt;		/* lgr reference count */
+ 	bool			is_smcd;	/* SMC-R or SMC-D */
 -- 
 2.53.0
 
