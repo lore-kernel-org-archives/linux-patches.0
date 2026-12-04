@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384125;
-	b=b6jWmVXXMwjzMnN0ef+4rucFj5x+Wk8yPuvrgidbg+EaEW5IGR0Tw28232X/fZ1iAeDO
-	 UQg08bVSoWzdEcqN2I3UcWeW59gMjtNvm9r0TzMidNH9ykciCYb/EhDv1sDnbOOEJfQXK
-	 Ih5JjCyrgohBzTeLltGCga9ynRBlhEFDXmECqGQnhVkJayLzZlMTbQ4KHoemojDQWQrXr
-	 V9ykXOhQpJ2Sp/evN+CQRR/9PiztN8bzq71VugBKfmDawUFBu1FASk+LiH159suJ7kaip
-	 Dih+S4nWmpc8Hu/b7sDLjKwZFaA8ZhwXqR4fpdlUBJNMNbcL3gvimcNyT7X8tAvA2gw==
+	t=1796384128;
+	b=qEQ0+XMKg2purLqawunY4fKtrMZoCLpUYc2oTSaWQOgB+C4Zif+AGLDH0OKtLe0YCv8e
+	 LFqsgngFgmPPZ8InYSmkuT3grYG3LdmIJK/CQxgpFmVX07Mhkr2US/8HL0/OGV+7ibTFI
+	 tC2qFa+G0CYIKh+aiDATnBovVQshlf1hJ/DCr9V/QM9hUl3qbAsiGIQGQ65rflU9PUqsb
+	 j95sAe9xVD0jWbdInZ49es1OvKjnb+YbL13375/ZL1ZV7sBVBR6GHYEzZmay60UvwXc79
+	 LynqeOuXUVRQiUeQTgzDjDLgmvvhMEvGy7xCgjuY6LfsejAwnWVtEuBkrEs+lQgqXig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384128;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fk53e/m9Tch/RowNe9DYvv4svMvwVj/bKT7nXz/282s=;
-	b=B3ohnsALKwABsyDbACEKQ4asunmyawK8BSGLwgPK8tuDxeasqlZfhSuUTg7OG5kmCUQa
-	 kQqQGu2ogCJD+hGRO7DlcfuGZiZRKo9C62eA96BxfVztGYmoFIHdm/HxGhWi8d+EMPzG9
-	 XBltegzW/aOWV6bcay5Lk4Y4HvqtH11hBrM5FsUCC65AKAVMQ53nK0I6UE+Xnz1qAlRh7
-	 zJ2r2Hi8ie4DJIO3easpQ1xBQXE1bm56LHtT7Bw+4Y7bTbIwrbsoOcSiRRUg+GyV+mdsy
-	 wURtj9doF7jJxr1QiKR2gGm0Hex7JrA/LfqfAkjoV6RfF/w+LpiD4e698aRiFeiWWdg==
+	bh=w9EHN3vmY4avPLQmTS/l9C+0gqa2blIEhnwoMbkM07Y=;
+	b=lVkJ/KrgJQ3eSIKiqmNcy8VxGZON1wa34d9PP7L6YjuUWqfmNieKiP9WUfy+Cnr0PJro
+	 C0F8FP1WhLj33XAk2/zOzLe0KmxviLDffkqaW9gWulgf8vfw7EsU3oovLn3Ei9nDvpgGH
+	 rLUNuNcMZWbkYD5p1GurINET/3BvzdzPR4DCGRF0Qq6hcz9pb5jMthhk+M8cpLi32AoRR
+	 wbPIsIRocIy6qouXckCqckE3g2IdLnnpv93B/Lb74I/roPUqGs8j5Zfn3KsbU4lSI+HRO
+	 qm/bMeKxAVT1n6S+KUJMUAYCZP6gpde2LBVuBnSlhB2s4PxcQQR5NLvCTPBK8FL0jsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fDE+RMAh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hk6pnHzM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2080606A333;
-	Fri,  4 Dec 2026 11:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202CC606A322;
+	Fri,  4 Dec 2026 11:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fDE+RMAh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 602B41F000C2;
-	Fri,  4 Dec 2026 11:35:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hk6pnHzM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3391F00935;
+	Fri,  4 Dec 2026 11:35:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384125;
-	bh=Fk53e/m9Tch/RowNe9DYvv4svMvwVj/bKT7nXz/282s=;
+	s=korg; t=1796384128;
+	bh=w9EHN3vmY4avPLQmTS/l9C+0gqa2blIEhnwoMbkM07Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fDE+RMAhZ3Piog81ZgGA9zK4+XGkGOhW2xWBtC19GOKauYw4zwvN4pNGLBRmUp+78
-	 TEtpsc42NUSwiqEi9P678p3O2xjryLKh81TBuFZa+qHpF3Nra3zLtSnnU7EvBQaCL9
-	 5kERvU1LHAFCqoUFBPHXEno9qyogc0xrMt5LeKis=
+	b=Hk6pnHzMVSelWPJHoYCQcICKh3NLEQ+sb9zycCruYiIS7XhQpZVNApOikseaGYJr/
+	 KxssjqPdrSuWIJjAQAfQKsOey6Vc9aVt60WjL6yCx+wAenWGIfE7fnkzYHez5LjvHU
+	 o41FuQcAJCv1dUrvl7KS9L8rn1bk0BSYgw6foRCU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Stefano Brivio <sbrivio@redhat.com>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 456/555] udp: use skb_set_transport_header_careful() in __udp6_lib_err_encap()
-Date: Fri,  4 Dec 2026 19:08:19 +0900
-Message-ID: <20261204100626.760546146@linuxfoundation.org>
+	Beau Belgrave <beaub@linux.microsoft.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.12 501/555] tracing: Do not allow user events to add a system name
+Date: Fri,  4 Dec 2026 19:09:04 +0900
+Message-ID: <20261204100628.030813504@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,62 +67,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-commit 02f578b736f1524ed73ef879fb1cf1ba4a875aa4 upstream.
+commit 761a77e09577bc7e5fdaff1d11bbff3486a87bf9 upstream.
 
-skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
-reserved as the "not set" value. skb_set_transport_header() silently
-truncates an offset that does not fit.
+User events currently do not support the addition of a system name, but
+the parsing does not check to see if one is specified.
 
-__udp6_lib_err_encap() stores @offset, computed by icmpv6_notify() from
-the extension headers of the packet embedded in an ICMPv6 error. Should
-the value be truncated, the tunnel encap_err_lookup() and err_handler()
-callbacks would read the UDP header at the wrong place.
+A kprobe can add its own system name with the following command:
 
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
-(24576 bytes), so this needs a large skb->data - skb->head on top of it,
-for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain, since @offset is relative to
-the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
-this is hardening.
+ ~# echo 'p:mysystem/kprobe_event schedule a=%ax' >> dynamic_events
+ ~# ls events/mysystem
+ enable  filter  kprobe_event
 
-Use skb_set_transport_header_careful() and return an error if the
-offset can not be stored, in which case udpv6_err() ignores the
-ICMPv6 error. Do this before changing the network header, so that
-nothing has to be restored on failure.
+But if one tries to do the same with user events:
 
-Fixes: a36e185e8c85 ("udp: Handle ICMP errors for tunnels with same destination port on both endpoints")
+ ~# echo 'u:user_events/test u32 a' >> dynamic_events
+ ~# ls events/user_events
+ ls: reading directory 'events/user_events/': Invalid argument
+ enable  filter
+
+It corrupts the file system as the event added had a '/' in the name.
+
+Until user events support specifying system names, just return -EINVAL to
+prevent the corrupted file system from happening:
+
+ ~# echo 'u:user_events/test u32 a' >> dynamic_events
+ -bash: echo: write error: Invalid argument
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Stefano Brivio <sbrivio@redhat.com>
-Link: https://patch.msgid.link/20261113124625.4010206-6-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://patch.msgid.link/20261118122520.4a689710@gandalf.local.home
+Acked-by: Beau Belgrave <beaub@linux.microsoft.com>
+Fixes: 7f5a08c79df35 ("user_events: Add minimal support for trace_event into ftrace")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/udp.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ kernel/trace/trace_events_user.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/ipv6/udp.c
-+++ b/net/ipv6/udp.c
-@@ -576,12 +576,13 @@ static struct sock *__udp6_lib_err_encap
- 	network_offset = skb_network_offset(skb);
- 	transport_offset = skb_transport_offset(skb);
+--- a/kernel/trace/trace_events_user.c
++++ b/kernel/trace/trace_events_user.c
+@@ -1040,6 +1040,9 @@ static int user_event_parse_cmd(struct u
+ 	if (flags)
+ 		*flags++ = '\0';
  
-+	/* Transport header needs to point to the UDP header */
-+	if (unlikely(!skb_set_transport_header_careful(skb, offset)))
-+		return ERR_PTR(-EINVAL);
++	if (strstr(name, "/") != NULL)
++		return -EINVAL;
 +
- 	/* Network header needs to point to the outer IPv6 header inside ICMP */
- 	skb_reset_network_header(skb);
- 
--	/* Transport header needs to point to the UDP header */
--	skb_set_transport_header(skb, offset);
--
- 	if (sk) {
- 		up = udp_sk(sk);
+ 	return user_event_parse(group, name, args, flags, newuser, reg_flags);
+ }
  
 
 
