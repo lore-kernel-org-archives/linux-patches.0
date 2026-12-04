@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382992;
-	b=b81/k2T7YdUcvvnCETVMN5KzemdBwBHV9WKraJCrMlFtbNht0ktv/wyZ5UsOwL+HUuef
-	 M4+x36+lJMpRyN71oB6JIldmrMxSeNaDHE6aqUfYbNsV5JJbeoSIUGlAOCCWteqzHjVjh
-	 HEQ8j+2d7+j4Ev64THMheTlMqGEvVWTNmoGDAQOX9lWoBmqegF/CSyVZnNHuIs66s9ifc
-	 w0V4YWOtY8iQJTckStgiApkaSoafrweyHfLVvvxPYW/bsIJGQPOJrbgak4MoR/p1/COcs
-	 1d5Zq6jRGPpEqVhzl23ZeQPsjvuj+gE6rNSeWEfLeeLZdURj/vQmO9h3prtBsjhVWNw==
+	t=1796382995;
+	b=ZCKPTVxLbhku0NGjyC5+4CirBhdUqnumsSEbKVN6WS9Ku7kBq3WDzZHTHrYGPw8oGrlV
+	 mRbJSd8ANgXZltbKPWZ9jfA5H1n1JlLy/ndti18bQS5kzw/7+AJcA87amplMT8xFKCNUy
+	 W4kLslW9VNuow8pFeLdxjH5tsMDM6lE3OJIipA0g0nEaZMv1rfspEeyANi8vF+UC+MUc5
+	 7IasLABBq0s8kqZ947BGzc6EmnpiIkFDX2V8204utueTxztv75Oj7HDDFzDLaKC4cAIOQ
+	 kUmt4PN37SRUxTjnVi8Bb3oxewoxLTyZMwSwCdmIBwx84yF2yckVdmDKIboFkt3Uz1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382995;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QnMwIK6SVAcyAlTjn0tXvmnhQTaFdi+amynczn7miC0=;
-	b=EYUb+MQVZ2pb+hIWuGYzrNrgmDDrvdDHhe+LF6C7CHaV7/EM2pfJVYM7iwoOM4NFXj4R
-	 coq9cG4qJTDJrVnOQtn3/UplUhHvCY6gpv8DLUOZ3N274YIXb/jIpZ88ROfIOGqefob1s
-	 fsFt4kVC2cIVQewaJE1u2IKTDzmZmGeNYXbaKMNfDDxCzw4iR78UbhNNMUEqUvZgA+hAl
-	 XpZuoigIWUulRILQ1CuW8YmDPrI8NUoA0exbcXWsnefO3S9Vnv91F+mR6iW+euJGHTpRP
-	 kDYWVuFvB3ptqtALcWR5irc2cgbh/YrAUbS30s/wX6P3p0S8KNoeTrU5HbNaFAvIf2g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZTLIUVvnSEQJGBat1sJfp1nmgvrAoDdpImJI3UCqYiw=;
+	b=NT1Fcwb46FTogguQcXgeREIEvgpBCLzsGxiBU+uCueEtXZVUHRciRdaLwcOpNG2Dw4TN
+	 PATnyAijk2tu5onIL6yIrf996h8xhjVQdIYAgTOhZjlnJkVvAOS7qQ/Z5ero6iCPaibLE
+	 s/XAn/QY6Sgh+I8lEYWi+L1uRE8b6J8MjX54UWNoXZ8ma/zk9EkDnwl01kfS/C4sNyC8k
+	 TZMFzfTsKEVTsS/pB57xXL/QY1XeGh/zm6BbuXR4cDjdkvrZ+fgXSbW4XboGfwhoU3kcg
+	 ORm9YobvJbMwm2PaOXXsFsFhAeuiTsOJuVD9D2fyZeMYpz28QM/oDhi+EGheR4czo1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFZLTZRP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jw2Dw0bV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DFC606A322;
-	Fri,  4 Dec 2026 11:16:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F4C606A322;
+	Fri,  4 Dec 2026 11:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFZLTZRP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A531F000C2;
-	Fri,  4 Dec 2026 11:16:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jw2Dw0bV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CB251F000C2;
+	Fri,  4 Dec 2026 11:16:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382992;
-	bh=QnMwIK6SVAcyAlTjn0tXvmnhQTaFdi+amynczn7miC0=;
+	s=korg; t=1796382995;
+	bh=ZTLIUVvnSEQJGBat1sJfp1nmgvrAoDdpImJI3UCqYiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fFZLTZRPUpwO6qttvy7Ng889cjTUzznWmwkNFI1lQxgnqIQDjaRWrjA33zwNFm2s2
-	 ABeWukbmS8MvBbr8EW+T/dWbd0J6m5l7z0JEJ9vk6y+i0kDEfyBM79ql4vD75AZl3B
-	 NLDKIPCfmygYEPvUuCLq9We49jBuVcu4w1LnGdbs=
+	b=jw2Dw0bVs/yy1W0DyxOvY0lQzmwCovN9EELR7UGK8CM7fsvRcqxc4YOJ3TMq3ieTf
+	 r8plzBYz6/EsEB4guxXVcR2/iIM5OxQ+t0jD/7YmHupkBeAuouOOn7821oaqRHAmI9
+	 lXwSwngAaUARZk3Bu3qXTqxw0ww7tkNGsRq3fxF4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wayne Lin <Wayne.Lin@amd.com>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Tejas Upadhyay <tejas.upadhyay@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 682/703] drm/amd/display: Dont warn about vendor infoframe for non-infoframe sinks
-Date: Fri,  4 Dec 2026 19:09:41 +0900
-Message-ID: <20261204100645.963819709@linuxfoundation.org>
+Subject: [PATCH 6.18 683/703] drm/xe/xe3p_lpg: flush shrinker bo cachelines manually
+Date: Fri,  4 Dec 2026 19:09:42 +0900
+Message-ID: <20261204100645.992348925@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -63,69 +62,106 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Paul Menzel <pmenzel@molgen.mpg.de>
+From: Tejas Upadhyay <tejas.upadhyay@intel.com>
 
-[ Upstream commit 2b784f5e78694d4d852053b3eef3de3f0ff1d02e ]
+[ Upstream commit 4e7ebff69aed345f65f590a17b3119c0cb5eadde ]
 
-With an EIZO EV2781 connected over HDMI to an AMD Ryzen 3 2200G (Raven)
-on an MSI B350M MORTAR (MS-7A37), Linux logs at every boot since v6.16:
+XA, new pat_index introduced post xe3p_lpg, is memory shared between the
+CPU and GPU is treated differently from other GPU memory when the Media
+engine is power-gated.
 
-    amdgpu 0000:30:00.0: [drm] Failed to setup vendor infoframe on connector HDMI-A-1: -22
+XA is *always* flushed, like at the end-of-submssion (and maybe other
+places), just that internally as an optimisation hw doesn't need to make
+that a full flush (which will also include XA) when Media is
+off/powergated, since it doesn't need to worry about GT caches vs Media
+coherency, and only CPU vs GPU coherency, so can make that flush a
+targeted XA flush, since stuff tagged with XA now means it's shared with
+the CPU. The main implication is that we now need to somehow flush non-XA
+before freeing system memory pages, otherwise dirty cachelines could be
+flushed after the free (like if Media suddenly turns on and does a full
+flush)
 
-Commit 6027cbee1900 ("drm/amd/display: Add error check for avi and
-vendor infoframe setup function") started to log the return value of
-drm_hdmi_vendor_infoframe_from_display_mode(). With `frame` and `mode`
-being non-NULL, the helper only fails with -EINVAL, if the sink does
-not support HDMI infoframes, that means, if
-`connector->display_info.has_hdmi_infoframe` is false, and its
-kernel-doc says, that this error can be safely ignored.
-drm_parse_hdmi_vsdb_video() only sets `has_hdmi_infoframe`, if the HDMI
-VSDB has HDMI_Video_present set, and drm_parse_hdmi_forum_scds() sets
-it for sinks with an HF-SCDB. So an HDMI sink, whose VSDB lacks
-HDMI_Video_present, triggers the warning, although nothing failed.
+V4: Add comments for L2 flush path
+V3(Thomas/MattA/MattR): Restrict userptr with non-xa, then no need to
+                        flush manually
+V2(MattA): Expand commit description
 
-The EIZO EV2781 is such a sink. Its HDMI VSDB has a payload of only
-seven bytes (source physical address, Supports_AI, and a maximum TMDS
-clock of 250 MHz), so the byte with HDMI_Video_present is absent, and
-the EDID has no HF-SCDB:
-
-    67 03 0c 00 10 00 80 32
-
-Only warn, if the sink supports HDMI infoframes. The infoframe setup
-itself is unchanged.
-
-Fixes: 6027cbee1900 ("drm/amd/display: Add error check for avi and vendor infoframe setup function")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5025
-Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 2abfc667f622eb7132b139db2e175642713662f8)
-Cc: stable@vger.kernel.org
-[ sashal: adjusted the file location from amdgpu_dm_connector.c to amdgpu_dm.c, where this tree still defines the function; the hunk itself is otherwise identical. ]
+Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Link: https://patch.msgid.link/20260305121902.1892593-7-tejas.upadhyay@intel.com
+Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+Stable-dep-of: 9de430b6fbbd ("drm/xe: Don't abort the shrinker walk on -EBUSY")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_bo.c     |    7 ++++++-
+ drivers/gpu/drm/xe/xe_device.c |   23 +++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_device.h |    1 +
+ 3 files changed, 30 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -6683,7 +6683,8 @@ static void fill_stream_properties_from_
- 		err = drm_hdmi_vendor_infoframe_from_display_mode(&hv_frame,
- 								  (struct drm_connector *)connector,
- 								  mode_in);
--		if (err < 0)
-+		/* Sinks without HDMI infoframe support make it fail with -EINVAL. */
-+		if (err < 0 && info->has_hdmi_infoframe)
- 			drm_warn_once(connector->dev, "Failed to setup vendor infoframe on connector %s: %zd\n",
- 				      connector->name, err);
- 		timing_out->hdmi_vic = hv_frame.vic;
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -743,7 +743,12 @@ static int xe_bo_trigger_rebind(struct x
+ 
+ 		if (!xe_vm_in_fault_mode(vm)) {
+ 			drm_gpuvm_bo_evict(vm_bo, true);
+-			continue;
++			/*
++			 * L2 cache may not be flushed, so ensure that is done in
++			 * xe_vm_invalidate_vma() below
++			 */
++			if (!xe_device_is_l2_flush_optimized(xe))
++				continue;
+ 		}
+ 
+ 		if (!idle) {
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -1059,6 +1059,29 @@ static void tdf_request_sync(struct xe_d
+ 	}
+ }
+ 
++/**
++ * xe_device_is_l2_flush_optimized - if L2 flush is optimized by HW
++ * @xe: The device to check.
++ *
++ * Return: true if the HW device optimizing L2 flush, false otherwise.
++ */
++bool xe_device_is_l2_flush_optimized(struct xe_device *xe)
++{
++	/* XA is *always* flushed, like at the end-of-submssion (and maybe other
++	 * places), just that internally as an optimisation hw doesn't need to make
++	 * that a full flush (which will also include XA) when Media is
++	 * off/powergated, since it doesn't need to worry about GT caches vs Media
++	 * coherency, and only CPU vs GPU coherency, so can make that flush a
++	 * targeted XA flush, since stuff tagged with XA now means it's shared with
++	 * the CPU. The main implication is that we now need to somehow flush non-XA before
++	 * freeing system memory pages, otherwise dirty cachelines could be flushed after the free
++	 * (like if Media suddenly turns on and does a full flush)
++	 */
++	if (GRAPHICS_VER(xe) >= 35 && !IS_DGFX(xe))
++		return true;
++	return false;
++}
++
+ void xe_device_l2_flush(struct xe_device *xe)
+ {
+ 	struct xe_gt *gt;
+--- a/drivers/gpu/drm/xe/xe_device.h
++++ b/drivers/gpu/drm/xe/xe_device.h
+@@ -179,6 +179,7 @@ void xe_device_snapshot_print(struct xe_
+ u64 xe_device_canonicalize_addr(struct xe_device *xe, u64 address);
+ u64 xe_device_uncanonicalize_addr(struct xe_device *xe, u64 address);
+ 
++bool xe_device_is_l2_flush_optimized(struct xe_device *xe);
+ void xe_device_td_flush(struct xe_device *xe);
+ void xe_device_l2_flush(struct xe_device *xe);
+ 
 
 
