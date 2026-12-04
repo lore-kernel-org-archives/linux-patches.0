@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381181;
-	b=RyeHDIFG5jucCYxw+0h3An/6X5IZl361QuVA08MD5obC5kmWwn0GheoN8Maa3ZiJlL4E
-	 2f67eMCt0WfEEmYXys2YzAZjh5XdNs0L1m1pdVVTl76NpHq0rDDuy8JVpZfR4IjjMjBio
-	 TP+1cQfgAHNgEkv2nn/bgqq9t0OXcrbGAc1N8xN3eh3mVVv9kCzrQpG6NMjY9IJcYltks
-	 WLGM3vRlz35gZioav1vbo2DSRSkaBPhWqux3H5mopjBaaQ9V9x2g0kUNjzWhela480u58
-	 kMjhoX3bPMUFRLz1ziKohXyI723dlPjr4S/ZH89M+pj4KXNDIWKtLRw/uUwPONEYClw==
+	t=1796381184;
+	b=diELYOTB/RLz0T9Yx6zBUlExr/eGCh0pZiVYFALy9XyzwpEEiIZtQxZmCcN2dQcWMYLa
+	 ZxDNQ+OFkGmyDSl0iW2pz0J6Iy0ljR/+38IhChhILLUQ29/olpXgXbHT8Ms+mGwf42chk
+	 ckJPSWuShLQVg6M0V90YL3kjai/Gom1EW9DK0X/j2ppIm7vqMj+i95mw0J3SrWF+3w0TS
+	 yn9s69HCZZLoUIAnduCH7csdhwa3+qeuw0riwH+Y7bbRRao852emjnaF/SBfAFOlRrZ1W
+	 6KBI5HWteuaaNHe0CkCEzQ2F7lHCwlqvSRI80XeIwTwGG9Nfag7w9/GH2tQ8qteVQAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381184;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IX2B5OdWp1Qpyp1CxfXLnwi4a7ZaFNsPkmDE66WzbU4=;
-	b=tL/LFtxC/0SRqRsr4sLRQ6NbFL8m1MSj2GJ2VGI6e5lSGGBMpemxh8LXwh3eBymtOqdN
-	 yfT1pEwu0kBlySfOUd+VUK9dYgO5ixRpfILjycsLCeWcL9keF/zm6qVcJVoKFhmuMGATT
-	 Lyj1C5+YfmkVew8xWD9/qyg7YSh/GdZGqEnLxIGaHEHdXueCEKdjI+gOLUIjcdf8nKNAY
-	 kVdhsKrjY2sH0tUqqGoBV4BYgB71SryEPGP6qc4ZSIDDtj4nP/roShzXsrvyvOyw1Pil+
-	 7LSLziBeWtW3Hj+0Qokz4PsCWjuOBvbVNrHgreqo1f1xxVHu8AwqDvNYL+00jNCZOhw==
+	bh=SSsOzAWMj5JB0nM8FoabmotiXKfdijPNwVsxOe3gmc8=;
+	b=xWyxcioNrblOUsGzzgedDfUiRjtrxHIMsfPPGRQXXoDcSi2xJ+zAghAj/wKB4gXJPBy4
+	 DweyEXAK2rKjZfmRkSsWPZYarRpd/9B0vf5D6OmmliOZEJwN1RdYS9qWP0OKQ6yJVN5rU
+	 ju/uYfOD3SGtXZWUh/m40zlt8Q6hNaxqzkv2v/j4fdbG/n+nkbAY0Leiv23ntDF1u9RLO
+	 CzxUxLxDSBXmEpNEqxawe1EIi4NeXtXykDaQ+o+5gMF0Ts9S03xlxAxMrrlfg9zJkWujT
+	 adkph3MNj7dNzxrhk5ZjQPSc4mK0DCq++4Ul+6CNWu4XFYylkqonxO74ViJGb+2/XmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aAugrKmQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vG7akibd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E38606A32C;
-	Fri,  4 Dec 2026 10:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09151606A322;
+	Fri,  4 Dec 2026 10:46:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aAugrKmQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEB851F00937;
-	Fri,  4 Dec 2026 10:46:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vG7akibd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359AD1F000C2;
+	Fri,  4 Dec 2026 10:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381181;
-	bh=IX2B5OdWp1Qpyp1CxfXLnwi4a7ZaFNsPkmDE66WzbU4=;
+	s=korg; t=1796381183;
+	bh=SSsOzAWMj5JB0nM8FoabmotiXKfdijPNwVsxOe3gmc8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aAugrKmQ4cGPW4V8f32E13HVw7n8UaoCbakyGwcS71+gt1aT+w5F8MfNAzsTfzRK8
-	 Jv3h97YdMjTE9UO0+Q1U0fJfdJAQhS6BB7H2K7j04TNfalynLyf43EKspqNbgKFEOM
-	 FQZXd/S7RB3U/bB9Et1zzQz6+rTcAZ7315GDl4pk=
+	b=vG7akibdJcGvilu2idE3awsQuzzp2ydj9bzp4D7Kth+zA1qf9iFeuSkcE3bUEeIuX
+	 MbuOLFugapS2zXHxsYbOFuDSzqQ+mRgx9odqbXmYex02eQV4RQmzC0Fm7B1Q2Tg4rK
+	 7Chcr93ujXXlElM+cfy+ykA8o5e42Trn8nI2Tts8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yves Bieri <yves.bieri@theori.io>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 7.3 594/742] sctp: do not free a new asoc peeled off while sendmsg slept
-Date: Fri,  4 Dec 2026 19:07:38 +0900
-Message-ID: <20261204100650.902550405@linuxfoundation.org>
+	Eric Dumazet <edumazet@kernel.org>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 595/742] sctp: use skb_set_transport_header_careful() in sctp_v6_err()
+Date: Fri,  4 Dec 2026 19:07:39 +0900
+Message-ID: <20261204100650.930770246@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,94 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yves Bieri <yves.bieri@theori.io>
+From: Eric Dumazet <edumazet@kernel.org>
 
-commit f2540da93a113d3f0a70fd0961e00eb849ce8342 upstream.
+commit 13391f1a8c584e7c1addaea3fd47105d92cc724c upstream.
 
-When sctp_sendmsg() creates a new association and sending on it fails
-with anything but -ESRCH, it frees the association. The send can
-sleep in sctp_wait_for_sndbuf(), which releases the socket lock, and
-meanwhile another thread can peel the new association off to a new
-socket. The wait then returns -EPIPE, and sctp_sendmsg() frees an
-association that now belongs to the peeled-off socket, without holding
-that socket's lock.
+skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
+reserved as the "not set" value. skb_set_transport_header() silently
+truncates an offset that does not fit.
 
-If the peeled-off socket frees the association first, e.g. on close(),
-sctp_sendmsg() frees it a second time. Otherwise a syscall running
-concurrently on the peeled-off socket can use it after sctp_sendmsg()
-freed it. Both are reachable by an unprivileged user. The double free
-on net with KASAN:
+sctp_v6_err() stores @offset, computed by icmpv6_notify() from the
+extension headers of the packet embedded in an ICMPv6 error. Should
+the value be truncated, sctp_err_lookup() would read the SCTP header
+at the wrong place.
 
-  BUG: KASAN: double-free in sctp_tsnmap_free+0x5c/0x80
-   sctp_association_free+0x1eb/0x750
-   sctp_sendmsg+0x15ff/0x2020
-  Freed by task 836:
-   sctp_association_free+0x1eb/0x750
-   sctp_primitive_ABORT+0x85/0xe0
-   sctp_close+0x22a/0x8d0
+Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
+parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
+(24576 bytes), so this needs a large skb->data - skb->head on top of it,
+for instance after several nested decapsulations, each of them possibly
+pulling its own extension header chain, since @offset is relative to
+the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
+this is hardening.
 
-Commit dfcb9f4f99f1 ("sctp: deny peeloff operation on asocs with threads
-sleeping on it") fixed this double free by denying the peeloff.
-Commit cea0cc80a677 ("sctp: use the right sk after waking up from
-wait_buf sleep") replaced that check, and commit a0ff660058b8 ("sctp:
-return error if the asoc has been peeled off in sctp_wait_for_sndbuf")
-reverted it to return -EPIPE, without restoring the check.
+Use skb_set_transport_header_careful() and ignore the ICMPv6 error if
+the offset can not be stored. Do this before changing the network
+header, so that nothing has to be restored on failure.
 
-Fix this by holding a reference on the new association while sending
-on it, and by freeing it on error only if this socket still owns it.
-asoc->base.sk only changes in sctp_sock_migrate(), which runs with this
-socket locked, so the ownership check is stable. The reference keeps
-the check safe if the new owner frees the association meanwhile.
-Userspace still gets -EPIPE, and the association stays with the socket
-it was peeled off to.
-
-This was found by Xint Code, an AI code review agent, and reproduced as
-an unprivileged user on net with KASAN (trace above), without modifying
-the kernel or using error injection. With this patch the sender gets
--EPIPE and the association keeps working on the peeled-off socket.
-Without a peeloff, a failed send that created the association (EAGAIN,
-EINTR) still frees it, and a peer ABORT while the sender sleeps still
-frees it exactly once. The SCTP selftest sctp_vrf.sh passes. The
-reproducer is available on request.
-
-Fixes: a0ff660058b8 ("sctp: return error if the asoc has been peeled off in sctp_wait_for_sndbuf")
+Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yves Bieri <yves.bieri@theori.io>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261112172149.27355-1-yves.bieri@theori.io
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261113124625.4010206-5-edumazet@kernel.org
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/socket.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ net/sctp/ipv6.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -2063,6 +2063,11 @@ static int sctp_sendmsg(struct sock *sk,
- 
- 			asoc = transport->asoc;
- 			new = true;
-+			/* sctp_sendmsg_to_asoc() may release the socket lock,
-+			 * and the new asoc can be peeled off meanwhile.  Hold
-+			 * it, and free it on error only if sk still owns it.
-+			 */
-+			sctp_association_hold(asoc);
- 		}
- 
- 		if (!sctp_style(sk, TCP) && !(sflags & SCTP_ADDR_OVER))
-@@ -2084,8 +2089,11 @@ static int sctp_sendmsg(struct sock *sk,
- 
- 	/* Send msg to the asoc */
- 	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
--	if (err < 0 && err != -ESRCH && new)
--		sctp_association_free(asoc);
-+	if (new) {
-+		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
-+			sctp_association_free(asoc);
-+		sctp_association_put(asoc);
+--- a/net/sctp/ipv6.c
++++ b/net/sctp/ipv6.c
+@@ -170,8 +170,11 @@ static int sctp_v6_err(struct sk_buff *s
+ 	/* Fix up skb to look at the embedded net header. */
+ 	saveip	 = skb->network_header;
+ 	savesctp = skb->transport_header;
++	if (unlikely(!skb_set_transport_header_careful(skb, offset))) {
++		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev), ICMP6_MIB_INERRORS);
++		return -EINVAL;
 +	}
- 
- out_unlock:
- 	release_sock(sk);
+ 	skb_reset_network_header(skb);
+-	skb_set_transport_header(skb, offset);
+ 	sk = sctp_err_lookup(net, AF_INET6, skb, sctp_hdr(skb), &asoc, &transport);
+ 	/* Put back, the original pointers. */
+ 	skb->network_header   = saveip;
 
 
