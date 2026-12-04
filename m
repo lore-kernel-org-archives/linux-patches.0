@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385027;
-	b=UBQwRcAmEeKF3iMU7PLYwZ8zHXZRe/xxhLXYTE+N7UktThD/zutNbYc8aRUbQifiHxXj
-	 KdAGtPqNgLTdeYsym013pabydfnKveoLaIsQxNuBeMHDGtUyvv7BGNhIZ4CfsLCW6wEe7
-	 kgWHDS1ZtB/zhb3qgqQvnoZqF/QQzHwQ7WTc9ziKc0M4f2f6Ay484FzIHubBNX1JqLmbG
-	 p9Gvt3ANX81bwommO0d3UjQMwIbwILZNvcVeJtSmYGrxIBRdL29tCtbYxiP0x0PZVfJG+
-	 lXdWwRZva1zlBtsFcmZ8g0rzTthxDEdMUtAUuwQRdOe7StehYYjErZaYynXKRRDCgPQ==
+	t=1796385030;
+	b=ffkzgobPHcRZZThYFdNCFQur7LioRXULNEPDbqgaVGCNIL/qx3zDbtvjWFPwR0Q6h7VH
+	 CHf3APSb8911hQ0Vu7xFn8Vx2HLJsXptzQmf+iTs04PVNR5LFvpfGm9fwwNBKG8E9t8uA
+	 Ca5TsK8j5jlCgpfe3OLuT5UpdZuIebtGjPv5ZfmgjQvV0+l7V+6dbI4kAnEQgBiYstRvc
+	 RdZmAf4b7US9zscZ3/KIv8cAQi22L5Zp/61F2m3UjG6hkxP+xCqn5cGL7dX3XI347WXTL
+	 szgZKkEcwcCezMMNAnlGVYiO25sC0Xbn2AW3fuSq8pD20qViuKXVHhZJIPG6dsvDtxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KKaIaaLN+i9JSGnrjHtI6x4iF2bNAOJyhCTonPwTV/k=;
-	b=5rQuKNkAi5lVGi+U/GHhjmWJHoLoUX+H/gwA0SO1VOCU3rxlP3vkgl5SLiuhe9c0xxDx
-	 T7GebUGVPJHFC/oaUzaS8GhulHPrDs/yU4dlYG1SayiDxYUzMKhSYi8zXyGGLHs9GlA3V
-	 A+xf1Jn3Gqq7NBr1+fMaa4MvlJkTPEzP0gpe5FGbUXPvA5f3kSlEBw0q/13dHC2xSumen
-	 qvhAx+VMMBFGJNUgbA2eh3D3unnCKiSR1pb5kZyzijMVtY+m+0rVq6PyTY7udGXjgcxmi
-	 Y1RDmx+BAh6CB5GdxWtbsk08bToXVHHAa2a0AjhhTVyhbI0gwm51muyXcTwmaVFKRHA==
+	bh=O3zX5zR0kLatIeEn1rw7Zst1QkyWXNQ6oh4D9xpSj64=;
+	b=A8/anjH5ne9fZM1AjfgaEe8xi4IqXlNPOxYnKFNWLToMOU5rQDW1cZGSgz1gg9OTxO8H
+	 XnPwVPZNFD66TG9JPtEJDqDaJtrwaF38ODbZOjlvLvYLWiI4QQJQ81Yp/onUL+pCqq6jU
+	 NRRoa/g6uDqfIeqv72u3W563cz8562GJVKnFozBJH5YKMr8t3T/EWHD4wDvBd4ZsW5iFS
+	 7eFEeVW4bJAwuNkZscD+5vyDIyXlv/GXSnEZSVKCyu02a9SJO6rB8y50HbI1EOpQD4xDN
+	 DIHUGGgp0VhEkLhvuRrhA5dpSX6k6xeyVWXu+CxpGFYxJ6E7oFRb6y0vEtIlHyVWzHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ruw1cFKm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMHd8JFE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A07C606A322;
-	Fri,  4 Dec 2026 11:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC3B606A33A;
+	Fri,  4 Dec 2026 11:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ruw1cFKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB35F1F00A02;
-	Fri,  4 Dec 2026 11:50:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMHd8JFE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC871F00939;
+	Fri,  4 Dec 2026 11:50:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385027;
-	bh=KKaIaaLN+i9JSGnrjHtI6x4iF2bNAOJyhCTonPwTV/k=;
+	s=korg; t=1796385029;
+	bh=O3zX5zR0kLatIeEn1rw7Zst1QkyWXNQ6oh4D9xpSj64=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ruw1cFKm7gUoXtCMeBoLN2iiqyVGE0LAOPgrILaH6yyHxKP5PNaDDL6uux2xOt7Z/
-	 e3WCqQ6GDrXNHGzK7Y+vTNsnfbJOw4hNnxBztpNSH0xpdBzwHtugeVYBpRyiO8lEjl
-	 +i/Fr1knHmYy3useumHKd2xOKgWSOwNMivRAFQP0=
+	b=sMHd8JFEt+vqyswttP7VcmrFSg+ychUok+iu8d6lJbzG5Sar7mjgbqZBIp3ho1ELg
+	 l9c2gXOo3Vj4LTCuIvNpeMDDsI7qZkutwCE3Mc5oi2MN7TE8TTOoV7cLcZlg1/i8V/
+	 q7rDR116fjcrGrCW6MsBYSGBK33WePYZ4KEMQhJc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Berg <johannes.berg@intel.com>,
+	Leon Romanovsky <leonro@nvidia.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Tushar Dave <tdave@nvidia.com>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0389/1167] wifi: mac80211: limit injected HT/VHT MCSes
-Date: Fri,  4 Dec 2026 18:56:56 +0900
-Message-ID: <20261204100712.157686526@linuxfoundation.org>
+Subject: [PATCH 6.6 0390/1167] PCI/P2PDMA: Do not tear down the allocate attribute on registration failure
+Date: Fri,  4 Dec 2026 18:56:57 +0900
+Message-ID: <20261204100712.184414004@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,83 +71,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Leon Romanovsky <leonro@nvidia.com>
 
-[ Upstream commit 22d8e38161c722fe6e7ffb2a4c7fadab0f111271 ]
+[ Upstream commit 7c4d6505a1f8a1ebe8019b7f988ed494b696653b ]
 
-With radiotap injection the HT/VHT MCSes can be just
-about anything, but that can later get problematic.
+pci_p2pdma_add_resource() installs pci_p2pdma_unmap_mappings() as a devres
+action with the devres allocated p2p_pgmap as its data, and only then adds
+the range to the pool:
 
-Limit them to the rates the device reports, which is
-presumably going to be a subset of what mac80211 can
-do, except for HT MCS 32 which some devices report as
-supported, but then TX status can't deal with it.
+  error = devm_add_action_or_reset(&pdev->dev, pci_p2pdma_unmap_mappings,
+                                   p2p_pgmap);
+  if (error)
+          goto pages_free;
 
-If it's not supported just ignore the config.
+  p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
+  error = gen_pool_add_owner(p2pdma->pool, ...);
+  if (error)
+          goto pages_free;
 
-Assisted-by: LLM
-Fixes: dfdfc2beb0dd ("mac80211: Parse legacy and HT rate in injected frames")
-Fixes: 646e76bb5daf ("mac80211: parse VHT info in injected frames")
-Link: https://patch.msgid.link/20261005224950.68e210b8487a.I2ee0e4664c54cf31002eb9e4f5190fd05ff4130f@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-[ sashal: Dropped the antenna-reset and chandef/bandwidth context the tree lacks, and placed the new VHT helper before ieee80211_parse_tx_radiotap() instead of after ieee80211_rate_bw_usable(). ]
+The action removes the allocate attribute for the whole device, which tears
+down existing userspace mappings of every BAR already registered on it.
+Both failures here get that wrong, in opposite ways.
+
+devm_add_action_or_reset() runs the action when it cannot allocate its
+devres node, so an -ENOMEM while registering a second BAR unmaps the first
+one. Use devm_add_action() and let the error path unwind only what this
+call created.
+
+gen_pool_add_owner() allocates a chunk and can also fail with -ENOMEM.
+There the action is registered, and the error path frees p2p_pgmap with
+devm_kfree() while leaving the action pointing at it. On unbind devres
+runs the action and pci_p2pdma_unmap_mappings() dereferences
+p2p_pgmap->mem->owner->kobj, which is freed memory. Give that failure its
+own label and drop the action with devm_remove_action(), which removes it
+without running it.
+
+Fixes: 7e9c7ef83d78 ("PCI/P2PDMA: Allow userspace VMA allocations through sysfs")
+Fixes: f58ef9d1d135 ("PCI/P2PDMA: Separate the mmap() support from the core logic")
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Tested-by: Tushar Dave <tdave@nvidia.com>
+Reviewed-by: Logan Gunthorpe <logang@deltatee.com>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Link: https://patch.msgid.link/20260830-batch-p2p-fixes-v1-1-5044e8dfbe2e@nvidia.com
+[ sashal: Passes this tree's pdev as the devres data to devm_add_action() and devm_remove_action() instead of upstream's p2p_pgmap, because the unmap callback here takes pdev. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/tx.c | 33 ++++++++++++++++++++++++++++++---
- 1 file changed, 30 insertions(+), 3 deletions(-)
+ drivers/pci/p2pdma.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 9e9b5ad93be18..96ee7798a6b49 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -2144,6 +2144,27 @@ static bool ieee80211_validate_radiotap_len(struct sk_buff *skb)
- 	return true;
- }
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+index ffdf4360fdcf0..6527b86ee58a2 100644
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -331,8 +331,7 @@ int pci_p2pdma_add_resource(struct pci_dev *pdev, int bar, size_t size,
+ 		goto pgmap_free;
+ 	}
  
-+static bool
-+ieee80211_vht_tx_rate_supported(const struct ieee80211_sta_vht_cap *vht_cap,
-+				u8 mcs, u8 nss)
-+{
-+	u16 map = le16_to_cpu(vht_cap->vht_mcs.tx_mcs_map);
-+
-+	if (!vht_cap->vht_supported)
-+		return false;
-+
-+	switch ((map >> (2 * (nss - 1))) & 3) {
-+	case IEEE80211_VHT_MCS_SUPPORT_0_7:
-+		return mcs <= 7;
-+	case IEEE80211_VHT_MCS_SUPPORT_0_8:
-+		return mcs <= 8;
-+	case IEEE80211_VHT_MCS_SUPPORT_0_9:
-+		return mcs <= 9;
-+	default:
-+		return false;
-+	}
-+}
-+
- bool ieee80211_parse_tx_radiotap(struct sk_buff *skb,
- 				 struct net_device *dev)
- {
-@@ -2322,10 +2343,16 @@ bool ieee80211_parse_tx_radiotap(struct sk_buff *skb,
- 		}
+-	error = devm_add_action_or_reset(&pdev->dev, pci_p2pdma_unmap_mappings,
+-					 pdev);
++	error = devm_add_action(&pdev->dev, pci_p2pdma_unmap_mappings, pdev);
+ 	if (error)
+ 		goto pages_free;
  
- 		if (rate_flags & IEEE80211_TX_RC_MCS) {
--			info->control.rates[0].idx = rate;
-+			/* MCS 32 and up aren't handled, e.g. by TX status */
-+			if (sband && sband->ht_cap.ht_supported && rate < 32 &&
-+			    sband->ht_cap.mcs.rx_mask[rate / 8] & BIT(rate % 8))
-+				info->control.rates[0].idx = rate;
- 		} else if (rate_flags & IEEE80211_TX_RC_VHT_MCS) {
--			ieee80211_rate_set_vht(info->control.rates, vht_mcs,
--					       vht_nss);
-+			if (sband &&
-+			    ieee80211_vht_tx_rate_supported(&sband->vht_cap,
-+							    vht_mcs, vht_nss))
-+				ieee80211_rate_set_vht(info->control.rates,
-+						       vht_mcs, vht_nss);
- 		} else if (sband) {
- 			for (i = 0; i < sband->n_bitrates; i++) {
- 				if (rate * 5 != sband->bitrates[i].bitrate)
+@@ -342,13 +341,15 @@ int pci_p2pdma_add_resource(struct pci_dev *pdev, int bar, size_t size,
+ 			range_len(&pgmap->range), dev_to_node(&pdev->dev),
+ 			&pgmap->ref);
+ 	if (error)
+-		goto pages_free;
++		goto mappings_remove;
+ 
+ 	pci_info(pdev, "added peer-to-peer DMA memory %#llx-%#llx\n",
+ 		 pgmap->range.start, pgmap->range.end);
+ 
+ 	return 0;
+ 
++mappings_remove:
++	devm_remove_action(&pdev->dev, pci_p2pdma_unmap_mappings, pdev);
+ pages_free:
+ 	devm_memunmap_pages(&pdev->dev, pgmap);
+ pgmap_free:
 -- 
 2.53.0
 
