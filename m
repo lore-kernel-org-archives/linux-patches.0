@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380891;
-	b=SW90VsnDZIqIN8XyZa9hYiXGhcQCtCAOePpzqcVWzpHbSEo8lM5ln7o5ylRBHUPIXxQv
-	 jPGpiCD70WhrMTrKl7Iqvztw8gj6KBNdsd1pCFRXFVPKaQFXqRC6RWBiEdIhBXeJwkDJP
-	 HkCcm7HD/UFTmdxL/3QMmtyRh60bd6gZ2QWoWaZ/0nqHEdntjlH0KOH6PYdpIIDGBCdwx
-	 pgC+9fFPfoal6Phjx5fM7wdhQlNDVPL5gk72XNdiElWs1gQaaOHd6zMdQpIt/ljV44Fmo
-	 UTMuT1VXxzzV7oOQlB9DHMBWS417OuhJXQJ/0+z/JCpXMrXMPNACGzGnBIYKEfcnouw==
+	t=1796380893;
+	b=RzIVaH9AsvlK3kiaNH/Wz4+LTmrYh/SamDL+lzxGoE2HW0L3iEnnHCA1xwhrOesSSkN0
+	 Pol/HeKp1vlJnP4gNvZIWgcXAbklYWGa25FAAmTZV5va9JO4MzaKatJ9geO5M6wdfVoKe
+	 Kq01OxUA9T7VOSMwlfxCSQuzyFgXiSPyAMfbEMtBCIibKbhGeJ8tJd4pwNSvB1I96vYRi
+	 8yHfgzx0n2HogITGo25lAjdUwKpunRO70t8janYVdaii1mBZsaReg7e39cK4c/VQE5EXS
+	 eo+6COyP4O2RmyCR5MFOQQvWYnri9XTctgy8HmLoCPGu9VuMvP5MrLfDBXt/1FDkDdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380893;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=alRcYIS6aYKGur2pMOh8UPClCMz5VuB69e4NHAFIumM=;
-	b=qDzpsVslN5wbh3LNEJVy3T9+YGk4xZnOgpA5D1ODDmnupNmc/cti4+8KwMTdwdN05PTn
-	 kdZRBtcTL4d7RQ3MDr38DIV134QVOxAnSWu39mxkChcl34IdqYXXXnfgR/5gXY9f44gtn
-	 JjRKl5Jp/F62lh7OGb41algv3MJqT7Q3x2+jPuEfdPKNGO9GhOGgi2A7lSn/dpXZVYYUg
-	 uojLbJHdV1T9sQJ4vTvMzzWXhroTTerMEhQmB8C8CieAdg2mqQJuwzMbVlFZWPqnGkztq
-	 hr/TQvyydScM7/B9wUPoXdXgueV1DFEK/9LaHocvdryyoKCAFAqKInJ1yk+4eXEJ/3Q==
+	bh=trq1YdltHAU1uyvddGsSY2LlGIZvIHN1VeGpEFFlbi8=;
+	b=1MhWZYfWqIXxH1xkXxVPMhu/2xbzDOuhsT3yW9+dPAsyKKjd8b9tV7WsAbQwhKUx8jJ5
+	 NhSqu34Y4xV5BKnk4B/V4e+lotZaog574eNBF068aAzqg+WyKjQeN+0XUYpFY8OKqSmRe
+	 ckxgKQdENGXQmkq++leFxa3LfkbRCzsJzrf0MBKLN0RWh1mFVuMVc6IH0DCq+jz2AN+ph
+	 B+Ve6vzZP8NslTLbfFZQ5TLfQWyFr/jjEXLYkN7feXE6kdIJHBWEv+TSaNc8eyXA1GE3l
+	 zuf4Tdk3o9xRsml38dzdpYVIr01FX1ALCrGzT0EyeLZjFh/QzO0RBgEo2VrJDS7jN7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vl04AhP4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Grg3Ubcf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA796606A322;
-	Fri,  4 Dec 2026 10:41:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E651606A322;
+	Fri,  4 Dec 2026 10:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vl04AhP4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9061F000CE;
-	Fri,  4 Dec 2026 10:41:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Grg3Ubcf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F641F000C2;
+	Fri,  4 Dec 2026 10:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380890;
-	bh=alRcYIS6aYKGur2pMOh8UPClCMz5VuB69e4NHAFIumM=;
+	s=korg; t=1796380893;
+	bh=trq1YdltHAU1uyvddGsSY2LlGIZvIHN1VeGpEFFlbi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vl04AhP4bEHqpAD4xPFeBdx7fmXc9DdKE3g77sK41eySKvqJOnrZ8ySSEXxPov60a
-	 N3ffwOw8cJjDcIJqoS7n9oCD63+0jgkPeWKn6DlpzjlH4qHBviZIhT+DcdQfU4DLPo
-	 Bu5WgwEYDw/5ePICncvYV969mlVOuO/zjkv1KrxM=
+	b=Grg3Ubcf/8aQnm+vLXCM7QD+KzUmNEKuDyLRp8OEL+ZGnq+MQBHwVVFDomWI3HVPQ
+	 S4LCZz4lnTEffkkgXACQIpXlIwfJn488BRglfDa2QorRnJUKs6xSJ3EYjmqHXDp9Ob
+	 +Mlhvikb+f2myRg49wTlZoAzAVhvbtvYFvluKCLk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jianqiang Zou <jq.zou@outlook.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 7.3 468/742] fbdev: radeonfb: reject a zero pixclock in radeonfb_check_var()
-Date: Fri,  4 Dec 2026 19:05:32 +0900
-Message-ID: <20261204100647.587867983@linuxfoundation.org>
+	Justinien Bouron <jbouron@amazon.com>,
+	Gunnar Kudrjavets <gunnarku@amazon.com>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Subject: [PATCH 7.3 442/742] ata: libata-core: Add max sector quirk to INTEL SSDSCKKB240G8
+Date: Fri,  4 Dec 2026 19:05:06 +0900
+Message-ID: <20261204100646.896397960@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,62 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jianqiang Zou <jq.zou@outlook.com>
+From: Justinien Bouron <jbouron@amazon.com>
 
-commit b3f1631d362539cfe14571ccfd7db919ffbc08c7 upstream.
+commit a12cc63129380a5364e787d92b30a3257f66c250 upstream.
 
-radeonfb_set_par() derives the dot clock from the user supplied
-struct fb_var_screeninfo:
+INTEL SSDSCKKB240G8 with firmware version XC311102 runs into FPDMA
+timeout errors when queue/max_sectors_kb is set to
+BLK_DEF_MAX_SECTORS_CAP = 4096KiB / 8192 sectors. Similar to model
+SSDSC2KG480G8, the issue disappears when setting this max size to 8191
+sectors, thus apply the same quirk.
 
-	dotClock = 1000000000 / pixClock;
+Firmware version X5A1ME59 for SSDSCKKB240G8 is un-affected by this bug
+thus keep the quirk specific to firmware XC311102.
 
-where pixClock is copied from mode->pixclock.  A zero pixclock
-bypasses the existing validation and makes the kernel divide by zero
-in radeonfb_set_par().
-
-The driver does have a check for this: fb_validate_mode() returns
--EINVAL when pixclock is 0, but radeon_match_mode() only calls it when
-the output has no scaler and an EDID-derived mode database is
-available:
-
-	if (has_rmx == 0 && rinfo->mon1_modedb)
-		if (fb_validate_mode(...))
-			return -EINVAL;
-
-mon1_modedb is only filled in when an EDID is read, so when no
-EDID-derived mode database is available the validation is skipped and
-the invalid mode reaches radeonfb_set_par().
-
-Reject a zero pixclock in radeonfb_check_var() before matching the
-mode.  fb_set_var() calls it on the FBIOPUT_VSCREENINFO path before
-->fb_set_par(), so the invalid value is rejected before the mode is
-applied.  This is the same check other fbdev drivers use (i740fb,
-arkfb, s3fb).
-
-Reproduced on Linux 7.3.0 using a custom QEMU PCI stub device with
-vendor/device ID 1002:5955; no physical Radeon hardware was used.  A
-single FBIOPUT_VSCREENINFO with pixclock = 0 is enough to trigger the
-divide error.
-
-Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
+Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
+Signed-off-by: Justinien Bouron <jbouron@amazon.com>
+Reviewed-by: Gunnar Kudrjavets <gunnarku@amazon.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Helge Deller <deller@gmx.de>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20261116205430.44305-1-jbouron@amazon.com
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/aty/radeon_base.c |    3 +++
+ drivers/ata/libata-core.c |    3 +++
  1 file changed, 3 insertions(+)
 
---- a/drivers/video/fbdev/aty/radeon_base.c
-+++ b/drivers/video/fbdev/aty/radeon_base.c
-@@ -836,6 +836,9 @@ static int radeonfb_check_var (struct fb
-         int nom, den;
- 	unsigned int pitch;
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -4204,6 +4204,7 @@ static const struct ata_dev_quirk_value
+ 	{ "LITEON EP1-*",		NULL,		1024 },
+ 	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
+ 	{ "INTEL SSDSC2KG480G8",	"XCV10120",	8191 },
++	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
+ 	{ },
+ };
  
-+	if (!var->pixclock)
-+		return -EINVAL;
-+
- 	if (radeon_match_mode(rinfo, &v, var))
- 		return -EINVAL;
- 
+@@ -4474,6 +4475,8 @@ static const struct ata_dev_quirks_entry
+ 						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL*SSDSC2CT*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_NO_FUA },
++	{ "INTEL SSDSCKKB240G8", "XC311102",	ATA_QUIRK_ZERO_AFTER_TRIM |
++						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL*SSD*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+ 	{ "SSD*INTEL*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+ 	{ "Samsung*SSD*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
 
 
