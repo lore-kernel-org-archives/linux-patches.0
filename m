@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380337;
-	b=jUerfLYVU2g6VxpkXYqi6lSp8aJ0HShjWfigDNQLc9E9SBam4jz2N+jlw6o22SdPtIDH
-	 +SOD/+vmZHVBXIBYe/xiBy6ubgIx6TqA7ehkuPGQBftMKdEumHpa7h5J8rN6mMdNxljsW
-	 P6AYaRsc/yffj5U4+QhPVFVD1gbSdLev73tPlDBEyF9odUMLwfF2B6l2wrMWk3PdWEXLJ
-	 YF/+DmUhyfES8b5epV3kFgbj/AxU8m6tNcxAqCwYV/vvG8+liJeN4YxI8DP6tO/gVRgL0
-	 Gs3QCjIYdBjD7xmSVbXjMZjj4amQxMGum0VJyZcuvNMCPiuwB1aCeUOiJAAOsEBIkDw==
+	t=1796380339;
+	b=jdxk2I3MAOZ/kbIoVsgOmEnGnDCe0nOS1fRnYys+zgpWUAtc0VXeLOeMmsBRlHVtGmKt
+	 EhT7NTpMGyG82ALhy44lFf/MJ7h2zzN+QRtVdtYatwOKMDjeQcEidf+gyqQb0YZDt47Ee
+	 1PVhi4BZwUZ8ZUwEV0tR9o2pJeX0CPj7km7Z+n3l4OLyXNPdMB0wDZ4CV4jUl5p704sCU
+	 jACjlSr6AveCrcxbckGZvhGgdboHwiqVl0ZL0KOZcIWopB7/V68mhCEFgPpGQtnZ5FX4B
+	 UqAUzNfID0xkvnJF1mvld31tnLRf2BhdEE/lb5rHt8WQdExee1uA58mW8Wfza++WsLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S26d78IIILt5UfX80RuoyKTNwrl2tUCPto9jn83w0iM=;
-	b=fxTfuFLzzb3Hiwgz9EQQOpi8iuLEfifd6zaSN3mxRzadiGwHNNVhA1qrQj3GwH9mETAt
-	 Y5+HKp4+jUUBuWTNHIcWhkQN4nTkWS4Dbzvaj+ZTxtX2TY+/4AmFSS48TWfFLT1pLd0ML
-	 MNqpYEHtKgtjgx77VSf9Mk2FIzcepN4Gy//EILuutqoNcEJcybIApDhtnY3kco36AYpgX
-	 Znsdj1ZEa8jFX62Jd5tPouyt2LxKjwDFk4YBEza8EGovitcogqknGqo4p83ZTRplxh/hE
-	 6WmHBuZdqdNvggXgmqdueYP127yWXybTGHjko5AFSKfI/XpSmkRo6/Yp4WakIB00vHg==
+	bh=u/QftbvwMVbqFbreiCs08qpSQ1to7Kheuf2qqXh2HR4=;
+	b=Il7+fkSB16Ksg/96QCWV4PJMLD778RTz01A/e9qlTsDHr7YwXXTb2kiTOHWXwHtXw5J5
+	 FTZZDUjC0My3GnHct7gTCc4ybu6bl7YNY7G3FiFD3Zx0i/8Fs2jKJfZqqTiMjtk9QhtZ+
+	 UPiQEvTelAtvCEy9DCfaNTWUCrr/UPneeqvQMpBMTAyzkHqN+FcEoqaADPS4UtyY87VaM
+	 LkFWgbcbV4fSFElN933ePrVvHrKb+u5BLplyobonEwJaQ8IM0xkFZ00wHuwEZa37X2Ww0
+	 hcUMxiZnxIfpTX05de81+EMlAzxyLtPvy+1eA80TbDHLjHbgpLTlraDzVYDdEW5UKOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yWRsDtzM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8ohwURB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFD0606A32F;
-	Fri,  4 Dec 2026 10:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C651A606A322;
+	Fri,  4 Dec 2026 10:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yWRsDtzM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26E51F000C2;
-	Fri,  4 Dec 2026 10:32:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8ohwURB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EF501F000C2;
+	Fri,  4 Dec 2026 10:32:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380337;
-	bh=S26d78IIILt5UfX80RuoyKTNwrl2tUCPto9jn83w0iM=;
+	s=korg; t=1796380339;
+	bh=u/QftbvwMVbqFbreiCs08qpSQ1to7Kheuf2qqXh2HR4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yWRsDtzMHx6BMGjAo0na00FfA6IsBeT7DtU+CHTRc+XMi1mKPTI+AhWsKHAksMHZp
-	 jVxRvtW11Nv20d0PZAYF7NkgPPZLxQ/VDpB39eZoxGeo+5nbYryfmVt61ys8te7D5l
-	 rVvcYji7WTpdV13vlVtEWb+JJc3BFqoNcnYg4e0o=
+	b=q8ohwURBSgy4n/9q6gRf1IPRLvJBxm+Zg7Pu7l6FJ0aBia7qFUMjyuvHPEC5uiIYt
+	 tfgg8lBgLd3RDN3/zDogp/SZwnirUUPgPVg4ol/AMtZMC0EeZ0Xd+lnxToLK+AcWN1
+	 aHgcVNqWIIHWGZsveQKFzcOiRCaPSgiduBGAz0xM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Waiman Long <longman@redhat.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
 	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 231/742] tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
-Date: Fri,  4 Dec 2026 19:01:35 +0900
-Message-ID: <20261204100641.209380551@linuxfoundation.org>
+Subject: [PATCH 7.3 232/742] cgroup/rstat: disable preemption in css_rstat_updated()
+Date: Fri,  4 Dec 2026 19:01:36 +0900
+Message-ID: <20261204100641.234051826@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,125 +70,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Waiman Long <longman@redhat.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 884e88175b95a03ea9f4dc8c89acca5d5b33cbd2 ]
+[ Upstream commit c99f50e4acf86bfbbe313d79f281d83be1763260 ]
 
-When the nohz_full boot parameter is first set, the cpu list parameter is
-passed directly to tick_nohz_full_setup() to set up tick_nohz_full_mask
-cpumask. Then the HK_TYPE_KERNEL_NOISE cpumask will be set up as the
-inverse of given cpu list parameter. Some of the timer code and RCU
-uses tick_nohz_full_mask directly while other timer code, scheduler
-and other subsystems use the HK_TYPE_KERNEL_NOISE cpumask.
+BPF programs can call css_rstat_updated() with preemption enabled.
+The kfunc calls __css_rstat_updated(), which requires preemption to
+be disabled while it queues an rstat update. A cgroup iterator can
+hit the lockdep assertion on both RT and non-RT kernels. The
+cgroup_hierarchical_stats selftest can also hit it on PREEMPT_RT:
+spin_lock_irqsave() on trace_cgroup_path_lock leaves preemption and
+interrupts enabled there.
 
-With CONFIG_PM_SLEEP_SMP && !CONFIG_PM_SLEEP_SMP_NONZERO_CPU config
-options, the boot CPU will be cleared from tick_nohz_full_mask if set
-while the corresponding HK_TYPE_KERNEL_NOISE cpumask isn't touched.
-The nohz_full entry in kernel-parameters.txt does state that the boot
-CPU will be forced outside the range to maintain the timekeeping. So it
-makes sense that the HK_TYPE_KERNEL_NOISE should be modified accordingly.
+Disable preemption in the BPF wrapper after validating the CPU and
+before calling __css_rstat_updated().
 
-Fix this inconsistency problem by adding a new cpumask_set_cpu() init
-function to be called by tick_nohz_init() when the boot CPU is cleared
-from tick_nohz_full_mask.
-
-In the special case that "nohz_full=0" and CPU 0 is cleared in
-tick_nohz_init(), tick_nohz_full_running will be set to false. However,
-housekeeping_enabled(HK_TYPE_KERNEL_NOISE) will stil be true with
-housekeeping_cpumask(HK_TYPE_KERNEL_NOISE) equal to cpu_possible_mask.
-So some unneeded code paths will be activated, but no harm will be done
-other than wasting some CPU cycles.
-
-Another problem that needs further thought but is not handled in
-this patch is when arch_irq_work_has_interrupt() turns out to be
-false. When this happens, tick_nohz_full_mask will be cleared and
-tick_nohz_full_running will be set back to false in tick_nohz_init().
-
-PM_SLEEP_SMP_NONZERO_CPU depends on ARCH_SUSPEND_NONZERO_CPU which can
-only be set for the PowerPC architecture. Moreover CONFIG_PM_SLEEP_SMP is
-on by default, it means most kernels will not allow CPU 0 to be set in
-the tick_nohz_full_mask and hence should be set in HK_TYPE_KERNEL_NOISE
-cpumask.
-
-Fixes: 6f1982fedd59 ("sched/isolation: Handle the nohz_full= parameter")
-Signed-off-by: Waiman Long <longman@redhat.com>
-Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Acked-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
-Tested-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+Fixes: 36df6e3dbd7e ("cgroup: make css_rstat_updated nmi safe")
+Reported-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Closes: https://lore.kernel.org/r/20251119111402.153727-1-jiayuan.chen@linux.dev/
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/sched/isolation.h |  2 ++
- kernel/sched/isolation.c        | 11 +++++++++++
- kernel/time/tick-sched.c        |  6 ++++++
- 3 files changed, 19 insertions(+)
+ kernel/cgroup/rstat.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/linux/sched/isolation.h b/include/linux/sched/isolation.h
-index cf0fd03dd7a24..ae5109450ac92 100644
---- a/include/linux/sched/isolation.h
-+++ b/include/linux/sched/isolation.h
-@@ -44,6 +44,7 @@ extern bool housekeeping_enabled(enum hk_type type);
- extern void housekeeping_affine(struct task_struct *t, enum hk_type type);
- extern bool housekeeping_test_cpu(int cpu, enum hk_type type);
- extern int housekeeping_update(struct cpumask *isol_mask);
-+extern void __init housekeeping_set_cpu(int cpu, enum hk_type type);
- extern void __init housekeeping_init(void);
+diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
+index de816a43db9f0..d72fe721cea05 100644
+--- a/kernel/cgroup/rstat.c
++++ b/kernel/cgroup/rstat.c
+@@ -131,6 +131,7 @@ __bpf_kfunc void css_rstat_updated(struct cgroup_subsys_state *css, int cpu)
+ 	if (unlikely(cpu < 0 || cpu >= nr_cpu_ids || !cpu_possible(cpu)))
+ 		return;
  
- #else
-@@ -72,6 +73,7 @@ static inline bool housekeeping_test_cpu(int cpu, enum hk_type type)
++	guard(preempt)();
+ 	__css_rstat_updated(css, cpu);
  }
- 
- static inline int housekeeping_update(struct cpumask *isol_mask) { return 0; }
-+static inline void housekeeping_set_cpu(int cpu, enum hk_type type) { }
- static inline void housekeeping_init(void) { }
- #endif /* CONFIG_CPU_ISOLATION */
- 
-diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
-index 156025ef81b75..c0c8b8862cbdc 100644
---- a/kernel/sched/isolation.c
-+++ b/kernel/sched/isolation.c
-@@ -120,6 +120,17 @@ bool housekeeping_test_cpu(int cpu, enum hk_type type)
- }
- EXPORT_SYMBOL_GPL(housekeeping_test_cpu);
- 
-+void __init housekeeping_set_cpu(int cpu, enum hk_type type)
-+{
-+	/* Only CPU setting of HK_TYPE_KERNEL_NOISE is currently supported */
-+	if (type != HK_TYPE_KERNEL_NOISE)
-+		return;
-+
-+	if (static_branch_unlikely(&housekeeping_overridden) &&
-+	    READ_ONCE(housekeeping.flags) & BIT(type))
-+		cpumask_set_cpu(cpu, housekeeping_cpumask_dereference(type));
-+}
-+
- int housekeeping_update(struct cpumask *isol_mask)
- {
- 	struct cpumask *trial, *old = NULL;
-diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
-index 6546e196645f2..81180573a4c51 100644
---- a/kernel/time/tick-sched.c
-+++ b/kernel/time/tick-sched.c
-@@ -22,6 +22,7 @@
- #include <linux/sched/stat.h>
- #include <linux/sched/nohz.h>
- #include <linux/sched/loadavg.h>
-+#include <linux/sched/isolation.h>
- #include <linux/module.h>
- #include <linux/irq_work.h>
- #include <linux/posix-timers.h>
-@@ -683,6 +684,11 @@ void __init tick_nohz_init(void)
- 			pr_warn("NO_HZ: Clearing %d from nohz_full range "
- 				"for timekeeping\n", cpu);
- 			cpumask_clear_cpu(cpu, tick_nohz_full_mask);
-+			housekeeping_set_cpu(cpu, HK_TYPE_KERNEL_NOISE);
-+			if (cpumask_empty(tick_nohz_full_mask)) {
-+				tick_nohz_full_running = false;
-+				return;
-+			}
- 		}
- 	}
  
 -- 
 2.53.0
