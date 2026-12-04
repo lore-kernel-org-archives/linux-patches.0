@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387201;
-	b=xcp7vsZJohpDBwUtyDLlDGfT/sS1pOHWu+krqrfrFLJK+RuaBpG/VDcl7QBvKFofU9bK
-	 +O30gJAWcPfSsaN+/gy83tkqQKnsPPilk3zwvvB+MyHPVdf2hEzhfpz5DW3n1ChRtG2Hc
-	 e7qCzC/4HS3XYqr1CsI/GVXy7D0nAEiyKgGEX9VIYR7RlBkW6wRUtOfzMgdYrxgu3PLzA
-	 UJJfXviOjfmEAiGHdvkDV1Sp0qKf/Qzi0G8EYXS8PapdV+YqIw9iEroCRvJi4e/jHM3Kt
-	 U6xu8wyvs+JMheGdKeawcTizint8hGdi3o26dF5jB5xcBeOy/QJfyp/AupkszsbePfw==
+	t=1796387204;
+	b=gz1EAX/4f9QdSSDAh3VgB+7eHTbv+krizxeLl2odHPAgEBrcrt3T1NjFLRfIHRzCq4HX
+	 iF0BmrWl5Fv7J/COJd2BGkaAUdaUvPsh+IJLGo/ZGB5HEoKMfNSqX1hXVARrRKDp6WDSA
+	 3YBqxYLW5JyfOkE6xPRv8tVnJqeXuRFMCznMl7fCNnkB0RVi1xsMF72QQd3y0NFoQc6fM
+	 BA2mNbzNFvw7sPhDnBdqZhGzoTQg+0o9MrClObA11t0yA2gt26DTxIxzRI7KPZuXgv1F8
+	 Sjl3sIzTi9WmHk+5zosj2ht7VoAE+8506G1jO0jXeRfSmZ88kHHq3PyffOdCobI42uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387204;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uFu7orLdgkMPvD7q06rJ1LW1dn4NqvGTkeFZD5pZRbQ=;
-	b=3H8hQFSlJf2VGkJkAJ17Q5KApwdiMefG2EL771NzRWnrpeR05nrjV1NZCeUFh4wBbTyI
-	 qvsn+El6MPl0hrKDzhUAmPx0VkoCGa9LW1mw8D7fdZ3iEzpXJvVSqB9JwRY7xAfU90sy9
-	 PBFCwnWfbUGpRF2ePZROxF2ALcnIX7Z7rJ6Sih7B2G9qexs/1QH5yQ3B1IT335kKVQxGJ
-	 nVSB3LQYJ6OtdFWDJ+lXgUzM6b3ubECJSaJQC60rQOZEz2bQXXhy5Mt751qY899LGULAm
-	 7NBuN0YbfgoMze/hpvszDile/gOLL0Xnsxcnkf2umpk7Ff/ZM/YQ8CRTr+PzLBnzSig==
+	bh=J9bdc28c3YkUqmTmQsV2GYvtm6qYQhidAbNcCQepKqg=;
+	b=w6jFIwctDbUm6muyoATliQE16l0yoEFaXgZNsIhZAXmSV5r2Ygmcj6QRd0WvFAuRf+TZ
+	 Sogl1TM3qIZIryRGPKCex3swDVPd6quHLATheA/OFlmAlWafzNUek/bC32xkus7Qq2Ir6
+	 J+JyjySrXsiZZ4WAPNyqSqhZrwC8yL+m4ov9LqUqoFSb0z+huZ3JHadVCQ9ALjD4XWCIA
+	 +GZepRV2vssGJ+qa6i2fLs/gCb9YRexR47BVXDoIP4HOfC/9T3fpOCH4DK6aYK1sXE4iM
+	 sDjGBQRm5fjbHY+X/3Dx1KJ7hGPWXowApTMGcr8kbjH5reMXzIYfF7sC0sMGosXKPxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HZmzQz6N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oIcKa5fZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D53606A322;
-	Fri,  4 Dec 2026 12:26:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD92606A322;
+	Fri,  4 Dec 2026 12:26:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HZmzQz6N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4371F00897;
-	Fri,  4 Dec 2026 12:26:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oIcKa5fZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2B81F000C2;
+	Fri,  4 Dec 2026 12:26:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387201;
-	bh=uFu7orLdgkMPvD7q06rJ1LW1dn4NqvGTkeFZD5pZRbQ=;
+	s=korg; t=1796387203;
+	bh=J9bdc28c3YkUqmTmQsV2GYvtm6qYQhidAbNcCQepKqg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HZmzQz6NVOb1xOWvakIxS/yw+KZKtggQ0zXVbZNrYrCUmwPRp0mzRQI2LPRl6c0o4
-	 QIZmmAGu+nW/e/ekj16wzc99o974PtXvIJuc+Dc6bATRRHWJPTcVkCYUqzNGk/7Eh0
-	 b4rVJsaKWfGFy596bwmY15NeQI0jOdXVAAoYee9o=
+	b=oIcKa5fZGyt7rCJV55+inMFRdwi8GUgA7jXJVbrN6D0nD3WAM7LYcVwgfSlrjg1/I
+	 sauINzjzgD1m2XcGnFfbavEevy5Z8REGd305OuLqWA2WAGRpECVhmUHa7FI1Dd8z1Y
+	 kS/bI+5jb2zIHqgPTYUal9CtX8/5epKolP7EB/0I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,13 +44,14 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>,
-	Chris Mason <mason@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
 	Jens Axboe <axboe@kernel.dk>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0105/1059] nvmet-rdma: disconnect only established queues
-Date: Fri,  4 Dec 2026 18:53:56 +0900
-Message-ID: <20261204100646.920960238@linuxfoundation.org>
+Subject: [PATCH 6.1 0106/1059] nvmet-tcp: limit the connections accepted per work run
+Date: Fri,  4 Dec 2026 18:53:57 +0900
+Message-ID: <20261204100646.946812015@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,83 +73,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 000a9f4492abad6008682b55571ddc31941963e3 ]
+[ Upstream commit a029f1b2fb13e6ac6e1c2f27fba1d80b6e7cac51 ]
 
-Over iWARP, rdma_disconnect() sleeps in iw_cm_disconnect() until the
-ESTABLISHED event of the connection has been handled, and iw_cm handles
-all events of all connections one at a time on iw_cm_wq.
-nvmet_rdma_destroy_port_queues(), nvmet_rdma_remove_one() and
-nvmet_rdma_delete_ctrl() walk the queue list with
-nvmet_rdma_queue_mutex held and call rdma_disconnect() for each, while
-nvmet_rdma_cm_handler() takes the same mutex. If the walk sleeps on a
-queue whose ESTABLISHED is queued behind another queue's event, both
-are stuck and iWARP connection handling is dead until reboot. A peer
-sets that up by connecting in a loop, or over siw by asking for MPA
-peer-to-peer mode and then staying silent, which delays ESTABLISHED
-indefinitely.
+nvmet_tcp_accept_work() loops until there's nothing left to accept, and
+anyone opening and closing connections fast enough keeps it running
+indefinitely, since tearing down a dead connection takes long enough for
+more to arrive. Whoever flushes nvmet_wq waits for it: removing any
+other port of the target does in nvmet_port_release(), and so does
+unloading the rdma and fc modules.
 
-Only call rdma_disconnect() for a queue in NVMET_RDMA_Q_LIVE, which the
-handler sets when it gets ESTABLISHED. A queue that never got there is
-left to the release work: ib_drain_qp() moves the QP to the error
-state, which ends the connection, and rdma_destroy_id() tells the peer.
-Over IB and RoCE the skipped call did nothing more than that.
+Accept a bounded number of connections per run and requeue the work. A
+flush doesn't wait for work queued behind it.
 
-Fixes: f1d4ef7d8883 ("nvmet-rdma: register ib_client to not deadlock in device removal")
-Fixes: fcf73a804c7d ("nvmet-rdma: fix use-after-free when a port is removed")
+Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
 Cc: Christoph Hellwig <hch@lst.de>
 Cc: Sagi Grimberg <sagi@grimberg.me>
 Cc: Chaitanya Kulkarni <kch@nvidia.com>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/rdma.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/nvme/target/tcp.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
-index 87f1a4b6f4b9e..7e595b8dcdc75 100644
---- a/drivers/nvme/target/rdma.c
-+++ b/drivers/nvme/target/rdma.c
-@@ -1691,7 +1691,7 @@ static void nvmet_rdma_queue_established(struct nvmet_rdma_queue *queue)
+diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+index 608464d2f308b..e01eb43c7fbab 100644
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -43,6 +43,7 @@ MODULE_PARM_DESC(idle_poll_period_usecs,
+ #define NVMET_TCP_RECV_BUDGET		8
+ #define NVMET_TCP_SEND_BUDGET		8
+ #define NVMET_TCP_IO_WORK_BUDGET	64
++#define NVMET_TCP_ACCEPT_BUDGET		16
  
- static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
- {
--	bool disconnect = false;
-+	bool disconnect = false, live = false;
- 	unsigned long flags;
+ enum nvmet_tcp_send_state {
+ 	NVMET_TCP_SEND_DATA_PDU,
+@@ -1765,9 +1766,9 @@ static void nvmet_tcp_accept_work(struct work_struct *w)
+ 	struct nvmet_tcp_port *port =
+ 		container_of(w, struct nvmet_tcp_port, accept_work);
+ 	struct socket *newsock;
+-	int ret;
++	int ret, i;
  
- 	pr_debug("cm_id= %p queue->state= %d\n", queue->cm_id, queue->state);
-@@ -1710,6 +1710,7 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+-	while (true) {
++	for (i = 0; i < NVMET_TCP_ACCEPT_BUDGET; i++) {
+ 		ret = kernel_accept(port->sock, &newsock, O_NONBLOCK);
+ 		if (ret < 0) {
+ 			if (ret != -EAGAIN)
+@@ -1780,6 +1781,9 @@ static void nvmet_tcp_accept_work(struct work_struct *w)
+ 			sock_release(newsock);
  		}
- 		fallthrough;
- 	case NVMET_RDMA_Q_LIVE:
-+		live = queue->state == NVMET_RDMA_Q_LIVE;
- 		queue->state = NVMET_RDMA_Q_DISCONNECTING;
- 		disconnect = true;
- 		break;
-@@ -1719,7 +1720,17 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
- 	spin_unlock_irqrestore(&queue->state_lock, flags);
- 
- 	if (disconnect) {
--		rdma_disconnect(queue->cm_id);
-+		/*
-+		 * Over iWARP rdma_disconnect() sleeps until the CM has handled
-+		 * the ESTABLISHED event of this connection. The CM handles the
-+		 * events of all connections one at a time, and our handler
-+		 * takes nvmet_rdma_queue_mutex, which callers of this function
-+		 * hold. So a queue that has not seen the event is left to the
-+		 * release work: ib_drain_qp() moves the queue pair to the error
-+		 * state, which ends the connection.
-+		 */
-+		if (live)
-+			rdma_disconnect(queue->cm_id);
- 		queue_work(nvmet_wq, &queue->release_work);
  	}
++
++	/* There may be more. Come to an end for those who flush nvmet_wq. */
++	queue_work(nvmet_wq, &port->accept_work);
  }
+ 
+ static void nvmet_tcp_listen_data_ready(struct sock *sk)
 -- 
 2.53.0
 
