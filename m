@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379727;
-	b=oOHVLNXWk3krKOrzskIMlw2lRlc9CQJJ1g4jocD3jVczrY1kaRaLv1VHePRKPGu+vORk
-	 xfdtaI0kWIrBTu20vCDSATpLZIzexxMFPfiKOCE+LRM22pH2KzteVnEZGfaYVZYCz62za
-	 Yh0FEepZM4tSglZkLbXRa+NxQtIT7sRy5hthMnUECe72FD+wWSTO8bHzEphXUX1D6dKVy
-	 cE9ZKDl43N/bBJqntLfoheLMCgwjYLLRpWVf1XHhOgvAWsJRlES8aGYql8AmM/088ahYH
-	 WURYAkndGs+INstYMzt1p0AvUjviOIfBR2FwzCTyrZGcq/dQAqQAMqUWXfH3upn3twQ==
+	t=1796379729;
+	b=nCn41lzUVmBS84NK9UPxNZho1indiUoFjGbYFniZgklwWJkVrmsCd8/Mbdmk/kKgSr+W
+	 +zpvPyIFim+fk93CRTaDowgSWpk6qewIaAhgJ1txKn8Qy5OaYPvWSBGLGwqvf0ofDWqwm
+	 GM/hjSUjiQEwMm9UOfqD2QAv0JSFiA/d5oubEFULA/wLMZTEgKUKkO0+XF+dmSWDRUvN8
+	 9eTFYHXWTiTf7d+HpV+2meuip5A5f+NaC5QlLcnc+3QumXqeTKkiIZkAoll7/wlPNLuJF
+	 YQCrUM9aEx3ECHIm39xlhqp1BzkflbU1B6VephLYLJ8T8JCfAzMEXyRsBmhRj5bFiQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379729;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=snRRzVoLekjyTq/pQyrl7A3CbhTLb44lUklcr/RvoKc=;
-	b=TaPgujPfTZDDGSIG086bLGWZKSj5hjiZ91i1QR60S8t/niHEvS0fMZRhnvvDbPm6zCXx
-	 46NGpXReCDOUfHTzfJQ8snb69wZ8cc3kWOFxF7bswZVqXlZB83ljEkQAFJoHtjdDR623d
-	 +CdF9KqlckFp+RgpjmCZM6XT2WsVmdSfwyJ8J3cTF1vze6XUEf//v60GN9y776zw4gSwi
-	 Yy98isbjDzGt1MF0EYAwrQkEwHblQ2BiY1dLHVQApPWjtBZHI6Hh2TwtstyfOj84iLGJY
-	 cNipTyThqZ7muMkNtAL6TYl5WJix+qD11bSb4knd/V+XSReUb7Z1H8TCS2rwALKP59w==
+	bh=c2WBgpcIToZbYY2ZQyCJhLsWxc6KHNjYrMS93pALp08=;
+	b=eMKVzWb/NWG5dNr/+PXkauY7AymhV64wyfOkSb+ghZu+9O3VqKlYx4Gkkn4dhha/awlc
+	 9cxXJrOubBAsQJeEX1PWUhh93l1ZOmwjsa66+O9CEIWFYGky+GMHnwYMTQ0GKNyP9+O4R
+	 ZsgqLw5MaZIJTNnY4zoEuN4WeG0gnYJ1Kc2TufjGli1vg6zwfie2E2hAlVTpqw09yS1Bs
+	 ++vIGceoEFmW1zyHKqUG+tOn9PoAmsy0oYxc7y1qaMl5jw91MIRvAGf8kd4HPi1Ne9N0a
+	 Byd7UR0fX6dZmes9Yf5Nik0RZWekwjCtbgGB2qe72LshwIl4KqH53Xv30mVCDFOePPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CqToVZZp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aRHX4IeG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366BD606A322;
-	Fri,  4 Dec 2026 10:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A064606A322;
+	Fri,  4 Dec 2026 10:22:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CqToVZZp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F28E1F000CE;
-	Fri,  4 Dec 2026 10:22:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aRHX4IeG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4A551F000C2;
+	Fri,  4 Dec 2026 10:22:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379727;
-	bh=snRRzVoLekjyTq/pQyrl7A3CbhTLb44lUklcr/RvoKc=;
+	s=korg; t=1796379729;
+	bh=c2WBgpcIToZbYY2ZQyCJhLsWxc6KHNjYrMS93pALp08=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CqToVZZpp1TOG0a86ff0kEvO5NXdfR8sKxNloxkk+grlRpkw+d05XlTzPPIzHVohA
-	 YBuXTqhYI0WSpcu1lb8r7huHhTY8bGKI7GCAdUzoi67GtCYxLDiH1aR1gd10QRikGM
-	 ChRoRX+FhAhSjxMcMmAodtG97EaAb6qvkgJ/Bn8Q=
+	b=aRHX4IeGUsN2yRzMIZpQDAcbVUDABYpCgyJSMW7idFJ1P5q+BdvSsAdVEbpYMqnc7
+	 vkTPjJ1i13sSUtFsYOvNjwLqz4eQdkNi4HfYgp50j+YXtQ+vUsjSPy/PmHrVywqPE0
+	 ih+i/1hFJPsVzzZaD6hE7ga4548JiYCUU+7mnczA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Jia Jia <physicalmtea@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0061/1167] ptp: vclock: serialize extended samples with counter updates
-Date: Fri,  4 Dec 2026 18:51:28 +0900
-Message-ID: <20261204100703.671641369@linuxfoundation.org>
+Subject: [PATCH 6.6 0062/1167] scsi: target: Validate REGISTER AND MOVE TransportID length
+Date: Fri,  4 Dec 2026 18:51:29 +0900
+Message-ID: <20261204100703.697888165@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,96 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Jia Jia <physicalmtea@gmail.com>
 
-[ Upstream commit d3fcce5afe3bb62e8f7a2efb29e43da4fe4ae1f3 ]
+[ Upstream commit 5d5913710c81eed6fa275b6a24773059d9dbfdfa ]
 
-The extended and cross-timestamp callbacks sample the physical clock
-before taking the virtual clock mutex. A concurrent frequency adjustment
-can advance the timecounter and change its multiplier in between, so the
-older sample is converted using a different frequency than the one in
-effect when it was taken.
+REGISTER AND MOVE has a 24-byte parameter-list header followed by a
+TransportID.  A 24-byte parameter list with a zero TransportID length
+passes the existing tid_len + 24 check, then the handler reads buf[24] for
+the TransportID protocol identifier, one byte past the received parameter
+list.
 
-Take the mutex before sampling and keep it held through the conversion.
-Retain timecounter_cyc2time() and its existing conversion window. A PHC
-sample need not advance the counter: for example, e1000e explicitly
-allows non-monotonic SYSTIM readings. Treating a slightly older sample
-as a forward delta would instead advance virtual time by nearly a full
-counter wrap.
+A TransportID is at least 24 bytes.  Reject shorter TransportIDs and
+compare the declared length with the bytes following the header before
+reading buf[24].
 
-This race was found by code inspection of the virtual clock sampling
-paths.
+A malformed PR OUT sent through vhost-scsi triggered this read on a KASAN
+kernel.  The command is now rejected with INVALID PARAMETER LIST before
+buf[24] is accessed.
 
-Fixes: f0067ebfc42b ("ptp: add gettimex64() to virtual clocks.")
-Fixes: 21fad63084c2 ("ptp: add getcrosststamp() to virtual clocks.")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-4-e705612541f1@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+Link: https://patch.msgid.link/20261021094334.198599-1-physicalmtea@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ptp/ptp_vclock.c | 32 ++++++++++++++------------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+ drivers/target/target_core_pr.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
-index d112934351dc9..16c6eca5d2c16 100644
---- a/drivers/ptp/ptp_vclock.c
-+++ b/drivers/ptp/ptp_vclock.c
-@@ -115,20 +115,18 @@ static int ptp_vclock_gettimex(struct ptp_clock_info *ptp,
- 	struct ptp_clock *pptp = vclock->pclock;
- 	struct timespec64 pts;
- 	int err;
--	u64 ns;
--
--	err = pptp->info->getcyclesx64(pptp->info, &pts, sts);
--	if (err)
--		return err;
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 1e2dea10f5bb4..4402b650fbe1f 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -3219,10 +3219,11 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	transport_kunmap_data_sg(cmd);
+ 	buf = NULL;
  
- 	if (mutex_lock_interruptible(&vclock->lock))
- 		return -EINTR;
--	ns = timecounter_cyc2time(&vclock->tc, timespec64_to_ns(&pts));
--	mutex_unlock(&vclock->lock);
-+	err = pptp->info->getcyclesx64(pptp->info, &pts, sts);
-+	if (!err) {
-+		u64 ns = timecounter_cyc2time(&vclock->tc, timespec64_to_ns(&pts));
- 
--	*ts = ns_to_timespec64(ns);
-+		*ts = ns_to_timespec64(ns);
-+	}
-+	mutex_unlock(&vclock->lock);
- 
--	return 0;
-+	return err;
- }
- 
- static int ptp_vclock_settime(struct ptp_clock_info *ptp,
-@@ -154,20 +152,18 @@ static int ptp_vclock_getcrosststamp(struct ptp_clock_info *ptp,
- 	struct ptp_vclock *vclock = info_to_vclock(ptp);
- 	struct ptp_clock *pptp = vclock->pclock;
- 	int err;
--	u64 ns;
--
--	err = pptp->info->getcrosscycles(pptp->info, xtstamp);
--	if (err)
--		return err;
- 
- 	if (mutex_lock_interruptible(&vclock->lock))
- 		return -EINTR;
--	ns = timecounter_cyc2time(&vclock->tc, ktime_to_ns(xtstamp->device));
--	mutex_unlock(&vclock->lock);
-+	err = pptp->info->getcrosscycles(pptp->info, xtstamp);
-+	if (!err) {
-+		u64 ns = timecounter_cyc2time(&vclock->tc, ktime_to_ns(xtstamp->device));
- 
--	xtstamp->device = ns_to_ktime(ns);
-+		xtstamp->device = ns_to_ktime(ns);
-+	}
-+	mutex_unlock(&vclock->lock);
- 
--	return 0;
-+	return err;
- }
- 
- static long ptp_vclock_refresh(struct ptp_clock_info *ptp)
+-	if ((tid_len + 24) != cmd->data_length) {
+-		pr_err("SPC-3 PR: Illegal tid_len: %u + 24 byte header"
+-			" does not equal CDB data_length: %u\n", tid_len,
+-			cmd->data_length);
++	/* TransportID is at least 24 bytes. buf[24] is its first byte. */
++	if (tid_len < 24 ||
++	    tid_len != cmd->data_length - 24) {
++		pr_err("SPC-3 PR: Illegal tid_len: %u for data_length: %u\n",
++		       tid_len, cmd->data_length);
+ 		ret = TCM_INVALID_PARAMETER_LIST;
+ 		goto out_put_pr_reg;
+ 	}
 -- 
 2.53.0
 
