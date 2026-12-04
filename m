@@ -1,57 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389424;
-	b=UvDE1Dkjd5fWvxWEOwW/TJZwTkGaUBJr83jzMjoZY3wZ+qoYo8vUCO/QTVsLn899JT76
-	 IhMMUBdtY8B1KhkQ/fUBKD2ZL95bRY/Fzru42BmYTuoLr/2wgEp7u8Lnz+ZDZC87+3AIm
-	 W8nljqQ0puk3EfEgjUYiqkxf+T8piV8fJSDVdQYLMpfUrujwRRw9i8vOetqKOH36F8v6y
-	 8jFOqp7OnuEfJivNT05URsXaoQcX1mG7tynQaqrywSofh4ZgcUxP1bb6vBonKF4wfkHBj
-	 tOQdZefV447cjmBWY5Oh/Tjwq/4GiwB6432P1K/CL9Lja48dZJJSlWH/xJ4yRmVz+og==
+	t=1796389426;
+	b=GClvyP9ntcMmdtvSixcIHQYGDBmfT1Mt5nLPExyXcho1xzczrSXpo1ZwWJtSs2RMX+Lx
+	 KE8QMfCp6QheGOjDhWz9O0UNatgsfKNwp37ooo/F37QHhxKyk6VnfjegFAHSPQSZRly2e
+	 k66PfeGWceWPtL8p+YhTEQ9JnTDGmwCUR/+Ib3qG9kx7OH98y7IJu+6oOZa91GvwQHXY2
+	 lVhfeFnze931FdWJuEShuAPEV/alKca/rchh82oA8TvD110TiTlG5HrOinSn5dtmcoRX4
+	 YyrBB0YGqQAEqn5OV8ToY2cK7EPtlmUdt1hbVJqo2aWEKjUuLuato0IXIpAX4oTsSxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389426;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4HOhlo8mrQ/qhdCJvGhK7foiKcPdnu0bdHfFDCLyTvI=;
-	b=us87m5V+GbgThDjP5C1XRDQuCa/jgToAiSjHk4o6EDyx19c1TrEopy6hemNp9H1xPoq7
-	 4MceIxsGf/n9NIbo5Gr74f/y7WGBfbgh+wFf6uVvl5LmG5gAHH5IMOFEob/yw+7zDEdwf
-	 FAL28NH1QLGsp4P9q6sIxEcMJwMWULNi8BevnE3ecNnXOf83yc11P85CtLmot2xiW3fiZ
-	 IQ6mNkQcDuTxXWoIoRH2sQ/fpEQ5sPUlNONSB+I2U60TPUtiytU7EWBtVwJHgColJOjGS
-	 SHFkUfwSYaZ81u0eHo+PehCA2/B0b1OFI/RhDk4izRnir5LNlqV9a7F9eCxmLi+XmYQ==
+	bh=0Pk50wSTgddEz+b54Bedms8RfA9XzcSvZQWZf0g80Ow=;
+	b=DuGy3nsw6Dssa1SFAES1ZcNDjULrPVrsXf7pSXrieY6dbHsvJ7S97WebLYUg2HmzXyTI
+	 UOfJwKrlli1x74w1AiZSkHLyWHXt30G2n6M304O53yx47Q6oPpdzoVJKjNdiK1uczXGVv
+	 bfkpKGic+rgaGIaFnek02MApn4HvHSl/ZIFl7eQR8vAcuHnpYmJvVlmHwy6/1sPKw8UpZ
+	 pmMegCZw/nj3Cca3cp/QXbAbL6eZoc5GNkBlvDDoJXTuu7jUn6Q7xp7bSona0dBBAbpbB
+	 k73J59+xpAqilrvGvQ8g//PmdIZNluylBYP2htwt7G8MRrbMqNZi2FMVStCBW5BldQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iLoE8IsV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ioo6bqVg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34E8606A322;
-	Fri,  4 Dec 2026 13:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B135606A322;
+	Fri,  4 Dec 2026 13:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iLoE8IsV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E23901F00933;
-	Fri,  4 Dec 2026 13:03:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ioo6bqVg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4111F000C2;
+	Fri,  4 Dec 2026 13:03:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389423;
-	bh=4HOhlo8mrQ/qhdCJvGhK7foiKcPdnu0bdHfFDCLyTvI=;
+	s=korg; t=1796389426;
+	bh=0Pk50wSTgddEz+b54Bedms8RfA9XzcSvZQWZf0g80Ow=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iLoE8IsVQuA60WcMSX/jxHSBLlTBC+x6T90e7XldusL40rk9gWQSIAgLa0YPOHg54
-	 trltcPyxYEadD+QJAHCex9+EvFVnrB0cMhl6G9PjonvXMpV6bgSlTi32Tm09pH4t2A
-	 UDJMi+cRfCjF72TATgIRWPV7YLkK1RpcvpomDF10=
+	b=ioo6bqVgENy8SptNIboMp+GXl/ku9hAcvgVRGeVkzugBuy5LDbUZT3GZtwFpBDdpz
+	 Li6frW344OMi0MMDraqGES6AzsTc8UolI8/lKka4lx3ROzejAl4AoolSlZGBw++v5I
+	 ll51ebVRgtrEGnApX5hgDpgeflu1BOy86YRIlR9E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Jia-Ju Bai <baijiaju1990@gmail.com>,
-	jjzuming@gmail.com
-Subject: [PATCH 6.1 0987/1059] ocfs2: serialize inode journal access with shutdown
-Date: Fri,  4 Dec 2026 19:08:38 +0900
-Message-ID: <20261204100709.569371855@linuxfoundation.org>
+	Yves Bieri <yves.bieri@theori.io>,
+	Xin Long <lucien.xin@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.1 0988/1059] sctp: do not free a new asoc peeled off while sendmsg slept
+Date: Fri,  4 Dec 2026 19:08:39 +0900
+Message-ID: <20261204100709.593416257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,315 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Yves Bieri <yves.bieri@theori.io>
 
-commit f277230d002d03ed98b814b735f9d3d01b42020a upstream.
+commit f2540da93a113d3f0a70fd0961e00eb849ce8342 upstream.
 
-The downconvert thread can run inode cleanup until ocfs2_dlm_shutdown()
-stops it, but unmount shuts down the journal earlier. A final dentry
-post-unlock put can therefore enter ocfs2_clear_inode() while the journal
-is being destroyed.
+When sctp_sendmsg() creates a new association and sending on it fails
+with anything but -ESRCH, it frees the association. The send can
+sleep in sctp_wait_for_sndbuf(), which releases the socket lock, and
+meanwhile another thread can peel the new association off to a new
+socket. The wait then returns -EPIPE, and sctp_sendmsg() frees an
+association that now belongs to the peeled-off socket, without holding
+that socket's lock.
 
-ocfs2_ci_fully_checkpointed() loads osb->journal before taking
-trans_inc_lock. Journal shutdown neither takes that lock for removal
-nor waits for the downconvert thread before freeing the journal:
+If the peeled-off socket frees the association first, e.g. on close(),
+sctp_sendmsg() frees it a second time. Otherwise a syscall running
+concurrently on the peeled-off socket can use it after sctp_sendmsg()
+freed it. Both are reachable by an unprivileged user. The double free
+on net with KASAN:
 
-  Downconvert thread                    Unmount
-  ------------------                    -------
-  dentry post-unlock; final iput()
-    ocfs2_checkpoint_inode()
-      load osb->journal
-                                        ocfs2_journal_shutdown()
-                                          free journal; clear pointer
-      read the transaction ID
+  BUG: KASAN: double-free in sctp_tsnmap_free+0x5c/0x80
+   sctp_association_free+0x1eb/0x750
+   sctp_sendmsg+0x15ff/0x2020
+  Freed by task 836:
+   sctp_association_free+0x1eb/0x750
+   sctp_primitive_ABORT+0x85/0xe0
+   sctp_close+0x22a/0x8d0
 
-The checkpoint wait queue is embedded in that journal, and the final
-jbd2_journal_release_jbd_inode() also needs its JBD2 journal to remain
-alive for the whole call. Protecting only the pointer load would leave
-those longer uses unprotected.
+Commit dfcb9f4f99f1 ("sctp: deny peeloff operation on asocs with threads
+sleeping on it") fixed this double free by denying the peeloff.
+Commit cea0cc80a677 ("sctp: use the right sk after waking up from
+wait_buf sleep") replaced that check, and commit a0ff660058b8 ("sctp:
+return error if the asoc has been peeled off in sctp_wait_for_sndbuf")
+reverted it to return -EPIPE, without restoring the check.
 
-Read and clear osb->journal under trans_inc_lock when checking checkpoint
-progress. Treat a removed journal as checkpointed. Move checkpoint
-waiters to the existing mount-owned checkpoint_event and wake it after
-checkpoint progress and journal removal, so the queue outlives the
-journal. The commit thread also waits there and rechecks its condition
-when woken.
+Fix this by holding a reference on the new association while sending
+on it, and by freeing it on error only if this socket still owns it.
+asoc->base.sk only changes in sctp_sock_migrate(), which runs with this
+socket locked, so the ownership check is stable. The reference keeps
+the check safe if the new owner frees the association meanwhile.
+Userspace still gets -EPIPE, and the association stays with the socket
+it was peeled off to.
 
-Serialize the final JBD2 inode release against JBD2 destruction and the
-journal free with a mount-owned rw_semaphore. Take the write side only
-after stopping the commit thread, and drop it before the journal inode's
-final iput(), whose cleanup can take the read side. Inode cleanup holds
-the read side only around the JBD2 release, outside checkpoint waits and
-DLM lock teardown.
+This was found by Xint Code, an AI code review agent, and reproduced as
+an unprivileged user on net with KASAN (trace above), without modifying
+the kernel or using error injection. With this patch the sender gets
+-EPIPE and the association keeps working on the peeled-off socket.
+Without a peeloff, a failed send that created the association (EAGAIN,
+EINTR) still frees it, and a peer ABORT while the sender sleeps still
+frees it exactly once. The SCTP selftest sctp_vrf.sh passes. The
+reproducer is available on request.
 
-KASAN report as below:
-
-    Oops: general protection fault, probably for non-canonical address 0xdffffc000000000e: 0000 [#1] SMP KASAN NOPTI
-    KASAN: null-ptr-deref in range [0x0000000000000070-0x0000000000000077]
-    CPU: 0 UID: 0 PID: 587 Comm: ocfs2dc-33CAF04 Not tainted 7.3.0-rc4-next-20260921-pmb-ocfs2-functional-v1+ #1 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    RIP: 0010:ocfs2_clear_inode+0x8ae/0x1630
-    Code: fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 27 0c 00 00 49 8d 7d 70 48 8b 43 c8 48 ba 00 00 00 00 00 fc ff df 48 89 f9 48 c1 e9 03 <80> 3c 11 00 0f 85 f0 0b 00 00 49 3b 45 70 0f 88 62 03 00 00 e8 49
-    RSP: 0018:ffff888118d3f878 EFLAGS: 00010212
-    RAX: 0000000000000001 RBX: ffff88811a5edc60 RCX: 000000000000000e
-    RDX: dffffc0000000000 RSI: 0000000000000001 RDI: 0000000000000070
-    RBP: ffff888116134000 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff8965765f R11: 0000000000000001 R12: ffff88811a5ed400
-    R13: 0000000000000000 R14: ffff88811a5edbf8 R15: ffff88811a5ed408
-    FS:  0000000000000000(0000) GS:ffff8881fd4dc000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: 00007ff35b66f2c0 CR3: 00000001092ae005 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Call Trace:
-     <TASK>
-     ? __pfx_ocfs2_clear_inode+0x10/0x10
-     ? __pfx_ocfs2_inode_is_valid_to_delete+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __lock_acquire+0x5a3/0x2140
-     ocfs2_evict_inode+0x1ed/0x11e0
-     ? inode_wait_for_writeback+0x14c/0x330
-     ? __pfx_ocfs2_evict_inode+0x10/0x10
-     ? lock_acquire+0x190/0x300
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? find_held_lock+0x2b/0x80
-     ? evict+0x347/0x9f0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x290
-     ? _raw_spin_unlock+0x23/0x40
-     ? __pfx_ocfs2_evict_inode+0x10/0x10
-     evict+0x38b/0x9f0
-     ? __pfx_evict+0x10/0x10
-     ? lock_acquire+0x190/0x300
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x290
-     ? __pfx_inode_just_drop+0x10/0x10
-     iput+0x680/0xb80
-     ocfs2_dentry_lock_put+0xc2/0x110
-     ? __pfx_ocfs2_dentry_post_unlock+0x10/0x10
-     ocfs2_process_blocked_lock+0x1fb/0x420
-     ? __pfx_ocfs2_process_blocked_lock+0x10/0x10
-     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
-     ? lock_release+0xc8/0x290
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lockdep_hardirqs_on_prepare+0xeb/0x1a0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ocfs2_downconvert_thread+0x32b/0x780
-     ? do_raw_spin_lock+0x130/0x270
-     ? __pfx_ocfs2_downconvert_thread+0x10/0x10
-     ? __kthread_parkme+0xc1/0x220
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x290
-     ? __pfx_autoremove_wake_function+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __kthread_parkme+0x177/0x220
-     ? __pfx_ocfs2_downconvert_thread+0x10/0x10
-     kthread+0x351/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf70
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-    Modules linked in:
-    ---[ end trace 0000000000000000 ]---
-
-Link: https://lore.kernel.org/pm-ocfs2-objects-candidate-0004-v8-dbcb8f80b8df476084d6@gmail.com
-Fixes: da5e7c87827e ("ocfs2: cleanup journal init and shutdown")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Jia-Ju Bai <baijiaju1990@gmail.com>
-Cc: <jjzuming@gmail.com>
-Cc: <stable@vger.kernel.org>
+Fixes: a0ff660058b8 ("sctp: return error if the asoc has been peeled off in sctp_wait_for_sndbuf")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yves Bieri <yves.bieri@theori.io>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/20261112172149.27355-1-yves.bieri@theori.io
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- fs/ocfs2/inode.c   |   17 +++++++++--------
- fs/ocfs2/journal.c |   30 ++++++++++++++++++++++--------
- fs/ocfs2/journal.h |   17 +++++++++--------
- fs/ocfs2/ocfs2.h   |    1 +
- fs/ocfs2/super.c   |    1 +
- 5 files changed, 42 insertions(+), 24 deletions(-)
 ---
- fs/ocfs2/inode.c   |   17 +++++++++--------
- fs/ocfs2/journal.c |   30 ++++++++++++++++++++++--------
- fs/ocfs2/journal.h |   17 +++++++++--------
- fs/ocfs2/ocfs2.h   |    1 +
- fs/ocfs2/super.c   |    1 +
- 5 files changed, 42 insertions(+), 24 deletions(-)
+ net/sctp/socket.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
---- a/fs/ocfs2/inode.c
-+++ b/fs/ocfs2/inode.c
-@@ -1255,15 +1255,16 @@ static void ocfs2_clear_inode(struct ino
- 	oi->ip_blkno = 0ULL;
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -2061,6 +2061,11 @@ static int sctp_sendmsg(struct sock *sk,
  
- 	/*
--	 * ip_jinode is used to track txns against this inode. We ensure that
--	 * the journal is flushed before journal shutdown. Thus it is safe to
--	 * have inodes get cleaned up after journal shutdown.
-+	 * ip_jinode is used to track txns against this inode. The journal is
-+	 * flushed before it is shut down, so an inode cleaned up after that
-+	 * has nothing left to release. Hold the shutdown lock so a journal
-+	 * found here stays allocated until the release has finished.
- 	 */
--	if (!osb->journal)
--		return;
--
--	jbd2_journal_release_jbd_inode(osb->journal->j_journal,
--				       &oi->ip_jinode);
-+	down_read(&osb->journal_shutdown_sem);
-+	if (osb->journal)
-+		jbd2_journal_release_jbd_inode(osb->journal->j_journal,
-+					       &oi->ip_jinode);
-+	up_read(&osb->journal_shutdown_sem);
- }
+ 			asoc = transport->asoc;
+ 			new = true;
++			/* sctp_sendmsg_to_asoc() may release the socket lock,
++			 * and the new asoc can be peeled off meanwhile.  Hold
++			 * it, and free it on error only if sk still owns it.
++			 */
++			sctp_association_hold(asoc);
+ 		}
  
- void ocfs2_evict_inode(struct inode *inode)
---- a/fs/ocfs2/journal.c
-+++ b/fs/ocfs2/journal.c
-@@ -357,7 +357,7 @@ static int ocfs2_commit_cache(struct ocf
- 	trace_ocfs2_commit_cache_end(journal->j_trans_id, flushed);
+ 		if (!sctp_style(sk, TCP) && !(sflags & SCTP_ADDR_OVER))
+@@ -2082,8 +2087,11 @@ static int sctp_sendmsg(struct sock *sk,
  
- 	ocfs2_wake_downconvert_thread(osb);
--	wake_up(&journal->j_checkpointed);
-+	wake_up(&osb->checkpoint_event);
- finally:
- 	return status;
- }
-@@ -883,7 +883,6 @@ int ocfs2_journal_alloc(struct ocfs2_sup
- 
- 	atomic_set(&journal->j_num_trans, 0);
- 	init_rwsem(&journal->j_trans_barrier);
--	init_waitqueue_head(&journal->j_checkpointed);
- 	spin_lock_init(&journal->j_lock);
- 	journal->j_trans_id = 1UL;
- 	INIT_LIST_HEAD(&journal->j_la_cleanups);
-@@ -1044,12 +1043,14 @@ void ocfs2_journal_shutdown(struct ocfs2
- 
- 	journal = osb->journal;
- 	if (!journal)
--		goto done;
-+		return;
- 
- 	inode = journal->j_inode;
- 
--	if (journal->j_state != OCFS2_JOURNAL_LOADED)
--		goto done;
-+	if (journal->j_state != OCFS2_JOURNAL_LOADED) {
-+		down_write(&osb->journal_shutdown_sem);
-+		goto free;
+ 	/* Send msg to the asoc */
+ 	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
+-	if (err < 0 && err != -ESRCH && new)
+-		sctp_association_free(asoc);
++	if (new) {
++		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
++			sctp_association_free(asoc);
++		sctp_association_put(asoc);
 +	}
  
- 	/* need to inc inode use count - jbd2_journal_destroy will iput. */
- 	if (!igrab(inode))
-@@ -1085,6 +1086,12 @@ void ocfs2_journal_shutdown(struct ocfs2
- 			mlog_errno(status);
- 	}
- 
-+	/*
-+	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
-+	 * the journal is destroyed and freed.
-+	 */
-+	down_write(&osb->journal_shutdown_sem);
-+
- 	/* Shutdown the kernel journal system */
- 	if (!jbd2_journal_destroy(journal->j_journal) && !status) {
- 		/*
-@@ -1107,10 +1114,17 @@ void ocfs2_journal_shutdown(struct ocfs2
- 
- 	journal->j_state = OCFS2_JOURNAL_FREE;
- 
--done:
--	iput(inode);
--	kfree(journal);
-+free:
-+	/* Serialize the removal with ocfs2_ci_fully_checkpointed(). */
-+	spin_lock(&trans_inc_lock);
- 	osb->journal = NULL;
-+	spin_unlock(&trans_inc_lock);
-+	wake_up(&osb->checkpoint_event);
-+	kfree(journal);
-+	up_write(&osb->journal_shutdown_sem);
-+
-+	/* The journal inode's own cleanup takes the read side. */
-+	iput(inode);
- }
- 
- static void ocfs2_clear_journal_error(struct super_block *sb,
---- a/fs/ocfs2/journal.h
-+++ b/fs/ocfs2/journal.h
-@@ -54,7 +54,6 @@ struct ocfs2_journal {
- 	spinlock_t                j_lock;
- 	unsigned long             j_trans_id;
- 	struct rw_semaphore       j_trans_barrier;
--	wait_queue_head_t         j_checkpointed;
- 
- 	/* both fields protected by j_lock*/
- 	struct list_head          j_la_cleanups;
-@@ -91,11 +90,15 @@ static inline void ocfs2_set_ci_lock_tra
- static inline int ocfs2_ci_fully_checkpointed(struct ocfs2_caching_info *ci)
- {
- 	int ret;
--	struct ocfs2_journal *journal =
--		OCFS2_SB(ocfs2_metadata_cache_get_super(ci))->journal;
-+	struct ocfs2_super *osb =
-+		OCFS2_SB(ocfs2_metadata_cache_get_super(ci));
-+	struct ocfs2_journal *journal;
- 
- 	spin_lock(&trans_inc_lock);
--	ret = time_after(journal->j_trans_id, ci->ci_last_trans);
-+	journal = osb->journal;
-+	/* A NULL journal has already completed checkpointing. */
-+	ret = !journal ||
-+		time_after(journal->j_trans_id, ci->ci_last_trans);
- 	spin_unlock(&trans_inc_lock);
- 	return ret;
- }
-@@ -196,9 +199,6 @@ static inline void ocfs2_checkpoint_inod
- 	if (ocfs2_mount_local(osb))
- 		return;
- 
--	if (!osb->journal)
--		return;
--
- 	if (!ocfs2_ci_fully_checkpointed(INODE_CACHE(inode))) {
- 		/* WARNING: This only kicks off a single
- 		 * checkpoint. If someone races you and adds more
-@@ -208,7 +208,8 @@ static inline void ocfs2_checkpoint_inod
- 		 * OK. */
- 		ocfs2_start_checkpoint(osb);
- 
--		wait_event(osb->journal->j_checkpointed,
-+		/* The wait queue must outlive journal shutdown. */
-+		wait_event(osb->checkpoint_event,
- 			   ocfs2_ci_fully_checkpointed(INODE_CACHE(inode)));
- 	}
- }
---- a/fs/ocfs2/ocfs2.h
-+++ b/fs/ocfs2/ocfs2.h
-@@ -364,6 +364,7 @@ struct ocfs2_super
- 	enum ocfs2_recovery_state recovery_state;
- 	wait_queue_head_t checkpoint_event;
- 	struct ocfs2_journal *journal;
-+	struct rw_semaphore journal_shutdown_sem;
- 	unsigned long osb_commit_interval;
- 
- 	struct delayed_work		la_enable_wq;
---- a/fs/ocfs2/super.c
-+++ b/fs/ocfs2/super.c
-@@ -2096,6 +2096,7 @@ static int ocfs2_initialize_super(struct
- 	}
- 
- 	init_waitqueue_head(&osb->checkpoint_event);
-+	init_rwsem(&osb->journal_shutdown_sem);
- 
- 	osb->s_atime_quantum = OCFS2_DEFAULT_ATIME_QUANTUM;
- 
+ out_unlock:
+ 	release_sock(sk);
 
 
