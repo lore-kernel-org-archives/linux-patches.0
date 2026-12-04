@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388091;
-	b=w1Jq/otwpb6Y9AfvS/+VJVNP+PCbwA+s5bIpompOw5+bJHLAu/hmA23o5eb7l2Tk8UK4
-	 ywep4uyJEZXFTKo0zGJ9IR3QQtXE5qW99OxDHEpWZTaR3SRc7j5eqh/AgSkcKxLo7fTsV
-	 G6KYFwJGjqscB2QOCHJx3OiBws9kJj5a/XHzTxZQ+tVsn8dgb+9KQopiX/EKl7Cl0AFiL
-	 4bMDmMROPdqsqTuQmT6pwQhMkw9f2imoJhaVI8xGuwCWfhui6JeuCI2TJtoxu9936A88k
-	 KimYEq2zXEtROq1KeLwi5i1eDJL0+mexCv1sx2NHbIWfWnkrfvZKVi3z25yWFmOpfmw==
+	t=1796388094;
+	b=aZablRp80uCAG6zZhCuNNYbLZgig8VLIPpSlntyc9sYGK/zDt47lXIuUafwZ759EA6eA
+	 6RWRSG7zTdEUrDXI+yFofdrczUt2buDMb9YwO+kf+bZIZ1LmGD+SNg64IdAt22XXS5MIq
+	 Iab3jNgwoPD7Tj9LPqr3mwQGm8T6jbzGUpELVgo1iwATacs8RO+2ilutAdzJQZ4hEc60x
+	 dvDSpwAbFRTcmDpd+f0ia1ZG711a+EjI3/QJp58Ia9UB5TufWOqS7/IeSbAZd2kuml9oC
+	 Pm9qVnehRJPlXGzB5lBRE1+KjNFjBgMN8eYH5IXR1hKOAyr3xVG0tUCIaSYOwKgREkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388094;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I4sE+lf4KgaA61vg5tQtcqNMG6VBiBZ+idPVysZZVM0=;
-	b=1Rqn4fRmY0xWeEN0u1gJ+UVG39kLY6rSsUqf3Rp1OBChy/N9DFttuAe1J5Wydza5HeGd
-	 eHh886G7Scc9zoks8c0XzLPQ/WY7uJMuGNwKGYPo74YRCmLDmWRgu5Ei2eCu6H7qLlBkz
-	 i/z4JL/GeONz95u6NvXQIqhsPEbL8pmwhhBqhlxf0sHgD2LegySi7AWQbArDo9OXuBxG4
-	 ErPBUXgNCoNKJCWiBgWWQkx+WFpTchGHsARz+8t2aIMVbmBbIy/hBO7R6nLCYbGane4fa
-	 zgflKdF6opKNvVC0Hh4wiQIz44vQKYLiRTsn05QqmCgvSdJBBC8pCK2+lsk1X4VazKg==
+	bh=WJNnHO9sp/nBr1rH9jiLJylVzkJcTwman/5zk6pVp+Q=;
+	b=S9GXybRdvDaVRO5A+XScSPmoZlgfSvCOXbJcuoLPmbKFEjIC4VPKvYYo45o+LYhdZdJ6
+	 2Ux/E1gZsUqFo0foAaeodOFhUz68MjN564hK8DxevveSHlhiR4LftosmrNVjjlYrsA26D
+	 yHPIq0BFCu9b4prA7Rw8hP8cPtepaY7NQcj74wB53ThagrMu6Xs8v9uTkS53TxJrnUpYV
+	 DwFRVLQ3YU9ySsLvGv/3pvmbqskZkbMbFL9HsloDSKsoEhZDqPbCvE2PRofS3ruEHmgB8
+	 tJ2d50GI8+nF5d00IWOuW1vZmlyypXtxduW0B4PqkTv5NMpfDdXYt1JAGkCl5u6KsAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KOmevRS7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p6Jp9KIJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3CC4606A322;
-	Fri,  4 Dec 2026 12:41:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357DE606A32D;
+	Fri,  4 Dec 2026 12:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KOmevRS7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80CC1F000C2;
-	Fri,  4 Dec 2026 12:41:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p6Jp9KIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FA821F000CE;
+	Fri,  4 Dec 2026 12:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388091;
-	bh=I4sE+lf4KgaA61vg5tQtcqNMG6VBiBZ+idPVysZZVM0=;
+	s=korg; t=1796388094;
+	bh=WJNnHO9sp/nBr1rH9jiLJylVzkJcTwman/5zk6pVp+Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KOmevRS7uD848lxb/au84R9WJlXXPolZyDbKrBAGXDkkwY3+JEB8PUsYbXR/KehdN
-	 wNsCOb1NOKvj6jrH1qXnMYliQyvyK9O5TT3V3q4iLPDeYEbOLcx/UabI+foHEOWhW/
-	 X5tiIDVMrBnyvlcu7uicmP9ReiUilPVZUAvUvuco=
+	b=p6Jp9KIJ0Znk6k4Cg5ysdcSQAEI7iE6xL6zNSd+8LMzU2CIT58MxAvdUMeb8pcJax
+	 qzQLM7ESZ5xZJeREOu8E1pVMLmbpNzAd/Sxl2j0URoNck1upOlRNbr13EOaG0zS9F8
+	 EiUWr5zIgWSpkFpcr4pJ7JJISN4lalyRSwRjPBk4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.1 0479/1059] aio: dont let exit_aio() return before complete() is done
-Date: Fri,  4 Dec 2026 19:00:10 +0900
-Message-ID: <20261204100656.654089448@linuxfoundation.org>
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Zi Yan <ziy@nvidia.com>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Subject: [PATCH 6.1 0480/1059] mm/mmzone: read the zoneref slot once in zonelist_zone()
+Date: Fri,  4 Dec 2026 19:00:11 +0900
+Message-ID: <20261204100656.679449145@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,65 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Gregory Price (Meta) <gourry@gourry.net>
 
-commit ac4b449b39e605123c12ea10042cafc9b6f39603 upstream.
+commit 9c52ebe9c89d41c56fcb5d94efe9e539414175a9 upstream.
 
-exit_aio() kills all contexts in one go and waits for them with a
-single on-stack struct ctx_rq_wait. The count starts at table->nr, each
-killed context drops one count in free_ioctx_reqs() and exit_aio()
-subtracts the empty slots afterwards. Whoever drops the last count
-either calls complete() or, if it is exit_aio(), skips the wait.
+Memory hotplug rebuilds zonelists in place while allocations walk them,
+so a zoneref slot can change between two loads of it.
 
-With a full table skipped is zero and atomic_sub_and_test(0, ...) only
-tells us whether the count already hit zero. free_ioctx_reqs() runs from
-the percpu_ref RCU callback, so if exit_aio() is off the CPU long enough
-the last callback can have done its atomic_dec_and_test() but not yet
-called complete():
+zonelist_zone() loads the slot with a plain access.  The compiler may
+load it again later instead of keeping the zone it already read, so a
+caller can check one zone and then use another, or the NULL terminator.
 
-    free_ioctx_reqs()                    exit_aio()
-    atomic_dec_and_test() // 1 -> 0
-                                         atomic_sub_and_test(0) // true
-                                         kfree(table)
-                                         return
-    complete(&wait.comp)
+Use READ_ONCE().  Callers that take a zone from a slot and keep using
+it, such as get_page_from_freelist() with ac->preferred_zoneref, need
+that single load.
 
-complete() then locks and writes a completion on a stack frame that is
-gone. So hold an extra count for exit_aio() itself. Then the last count
-is always dropped by exit_aio() after it waited, or by a callback while
-exit_aio() waits for it. An unprivileged user gets there with four
-io_setup() calls and an exit without io_destroy().
-
-Reported-by: Kyle Zeng <kylebot@openai.com>
-Fixes: dc48e56d7616 ("aio: fix serial draining in exit_aio()")
+Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261030-work-aio-exit_aio-v1-1-83942022a4c4@kernel.org
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Link: https://patch.msgid.link/20261101021340.2251928-6-gourry@gourry.net
+Acked-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/aio.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/linux/mmzone.h |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/fs/aio.c
-+++ b/fs/aio.c
-@@ -919,7 +919,7 @@ void exit_aio(struct mm_struct *mm)
- 	if (!table)
- 		return;
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -1439,7 +1439,8 @@ extern struct zone *next_zone(struct zon
  
--	atomic_set(&wait.count, table->nr);
-+	atomic_set(&wait.count, table->nr + 1);
- 	init_completion(&wait.comp);
+ static inline struct zone *zonelist_zone(struct zoneref *zoneref)
+ {
+-	return zoneref->zone;
++	/* Memory hotplug rewrites zonelists in place. */
++	return READ_ONCE(zoneref->zone);
+ }
  
- 	skipped = 0;
-@@ -943,7 +943,7 @@ void exit_aio(struct mm_struct *mm)
- 		kill_ioctx(mm, ctx, &wait);
- 	}
- 
--	if (!atomic_sub_and_test(skipped, &wait.count)) {
-+	if (!atomic_sub_and_test(skipped + 1, &wait.count)) {
- 		/* Wait until all IO for the context are done. */
- 		wait_for_completion(&wait.comp);
- 	}
+ static inline int zonelist_zone_idx(struct zoneref *zoneref)
 
 
