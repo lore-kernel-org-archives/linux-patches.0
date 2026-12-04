@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380305;
-	b=rAwEom78Nq4ohMnVYxiVR5rO10fvrH5S6gqJ1VfShpQlddWTQuGeV2h3vAuXNQQ48FJa
-	 g4Roqbfua4zFJ3p1rpEYJ9BpQER8KrSA8EYBeJDnFY92eFDR/uWJlhOIhizv3xvfCxA1g
-	 EpcG9i48s534kMULyodZ+9nAo2kcXz/qUdI9ZLFg7A4jmfQiqRTwns7VGwVUGANa69a3x
-	 vcbtekaIKu/VhNlRZ4HwVbUl166woymdcQkBPRrPNcPgPVS1D+r5UTJc5QxJ1kOice3s/
-	 1l3wUvGfB2tq/wXafJUyeiaMS5bkf4UscUmG16NEebT602URvDXbKq1rKT7FK/H71VQ==
+	t=1796380308;
+	b=IB3YVeoKDTT8fKYj+6GZGd9UqpE9LU2Ed1PKHZSbj6g63pzyn8doDxl0xkkoQYjVlukh
+	 Z86yN7yxpT5ClEpQh+QjHZd/pHDHtTkz7GzkqXBFliLFXGnVIVxEKyPMIQ765JBEoaSyH
+	 LttFujtc8okvBcmpaGyyfNKe6EFqbKozVqZnfbV7uJk3x0XS33qJDOWsDVV0oMwse6nlW
+	 mp89ECpGMJTPVf3LZvwr/tQjqm4qY4ym8ldQUOioNPx+bxxq/DniSscfLBUGeejLwuCmL
+	 R1lCSIDzabKy+MmAxf/RJa9Wa6Uwo7LH2/+ydF8N/5w1Aqe8PAeAXmroYbhsHXK7MGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QewynkpKw13vaVC2o7f4+aT2UblvajX5Jv/ybALXWt0=;
-	b=OapetEzIg9zGImHzNfMsFW+10+TJDhXRqldVi9KcNHwsQ85oklInqM5aw2VKA6e3yC1u
-	 PO5y/H1VRGLdrWfaXnsBjFLDaUjrZvxeRrJrJ+YiGVcGs5fJf4jSszIH8PW0xb5yylHj3
-	 B8NacYU3HcDXfsi5CQknMY8ohsRJHA5RU1eyWrJf4griBczFx76cLHOGCpls4vSEznBUK
-	 xeW0/xo8lP35QKfw9a9v1JU7SAQihgoxXrGltGup1KxfwyyZ82z5xQ/PeSfbwqUNlprL/
-	 rTmblkLBtdp3VAWuxMUyj4AZmcKzJ7BV9q8NGZBA15bLhQURJ4L2bvzQzcc2qEkXCXw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NkvqufoyUpSlptvkjn+msNUfBu1cGXj57/jdEnJ8sEY=;
+	b=jXNafLVexu+Tn9Ru71c93zenBVI1f6Px9TpqSTLEPpwM/UPlMv+Y/RKzXO0cJNYtdGGS
+	 2BsZVKLvLDQcB5zXo5eGmIZtGvPQyZf8DZQns1jJ5+ApPQlL28BkBbmjTZt707UI7K/66
+	 OdoSd3cPqT7zrGWz++xlIBUAfYiytw6AhdwH8qLXSljF4s0O3kfaBQx19g37z+w4k6kQC
+	 wTMsnjpIPnKVr6gsabnEm2t4YbLnip0SGyQC4smN5YM4A/1c6kz5diNLwyMVVKtEpMpPY
+	 hfTmSCebl5o+GI7gIK3NwcGaoi+NIvQ/msI+XO7zFLxi1ZGOHiU1685ascEVAHr/CHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pPJC8cWv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Twl4C76X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7E9606A322;
-	Fri,  4 Dec 2026 10:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A313606A322;
+	Fri,  4 Dec 2026 10:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pPJC8cWv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59BDA1F000CE;
-	Fri,  4 Dec 2026 10:31:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Twl4C76X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56AD1F000CE;
+	Fri,  4 Dec 2026 10:31:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380305;
-	bh=QewynkpKw13vaVC2o7f4+aT2UblvajX5Jv/ybALXWt0=;
+	s=korg; t=1796380308;
+	bh=NkvqufoyUpSlptvkjn+msNUfBu1cGXj57/jdEnJ8sEY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pPJC8cWv6CfIlt/QeOzHNZpNWq2MZSx7vgk0MFT4ARa6+yy50Zd0lbsB62Anbt6bU
-	 gexvBz9QhV7zHKsDj/3TDRupqBluGMvInHQS4LWmBTYGsKmp6b4WuJcN+0JuDNg46K
-	 pW0Y1/OV/WfUFK1hHFPUrYhBPjnv6Uy5Zgvly7JY=
+	b=Twl4C76XwR/0Psoi5SvXfwP2rJXIP9HkLLWo+kq4fRYG3k/Qy1gwOM/I4AgrN+raV
+	 nRBwOV6Af5ZgmqTJXVkgvNLyOLHdMCb77zRx2KxxzoGgEXFL6W/AGEOuDs56DB3gXO
+	 18O/LY8uT90rglYl9vw8UxOSJPNSQunSTBUAs12Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Filipe Manana <fdmanana@suse.com>,
-	Boris Burkov <boris@bur.io>,
-	David Sterba <dsterba@suse.com>,
+	Dimitri Daskalakis <daskald@meta.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 215/742] btrfs: pre-flush reflink source before taking inode locks
-Date: Fri,  4 Dec 2026 19:01:19 +0900
-Message-ID: <20261204100640.790430531@linuxfoundation.org>
+Subject: [PATCH 7.3 180/742] eth: fbnic: skip freed Tx rings in fbnic_get_ts_stats()
+Date: Fri,  4 Dec 2026 19:00:44 +0900
+Message-ID: <20261204100639.863505364@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,117 +63,57 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Boris Burkov <boris@bur.io>
+From: Dimitri Daskalakis <daskald@meta.com>
 
-[ Upstream commit 220c44b1b90fbff746472cbb3dde778b02afbef9 ]
+[ Upstream commit 729f807b58f6ed646b81cf7fd7939b2271daa33f ]
 
-Consider the following sketch of a shell script:
+fbnic_stop() frees the NAPI vectors, which clears fbn->tx[] while
+num_tx_queues is left unchanged. fbnic_get_ts_stats() walks fbn->tx[]
+without checking for NULL, so asking for timestamping statistics while
+the interface is down dereferences a NULL ring.
 
-  dd if=/dev/urandom of=/mnt/src bs=1M count=4096
-  cp --reflink=always /mnt/src /mnt/dst &
-  sleep 0.1   # let the clone reach its flush
-  time dd if=/mnt/src of=/dev/null bs=4K count=1 iflag=direct
+This was found by AI and reproduced on HW.
 
-The current logic in reflink ensures the existence and stability of both
-the src and destination inode by locking them both and then flushing all
-dirty pages / ordered_extents under the inode lock. This blocks
-concurrent usage by even readers of the inode locks, like direct reads
-or seeks for the duration of writeback on the entirety of the two files.
+  # ip link set dev eth0 down; ethtool -I -T eth0
+  BUG: kernel NULL pointer dereference, address: 0000000000000050
+  RIP: 0010:fbnic_get_ts_stats+0x38/0x60
+  Call Trace:
+   tsinfo_prepare_data+0x82/0xb0
+   ethnl_default_doit+0x213/0x470
+   genl_family_rcv_msg_doit+0xdd/0x110
+   ...
 
-We observe this particular contention frequently in the Meta fleet.
-
-It is also a relatively common pattern to write the src file, then reflink
-it while it is still dirty, so that typical path naturally hits this
-contention. This workload motivates a relatively simple optimization:
-trigger the unavoidable src flushing outside the locked region.
-
-Therefore, do an optimistic btrfs_wait_ordered_range() without the locks
-while relying on the calls to btrfs_wait_ordered_range() under the
-locks in btrfs_remap_file_range_prep() to ensure correctness. In the
-worst case with concurrent writes while unlocked, we can end up doing
-the writeback twice, which I think is a reasonable price to pay to avoid
-victimizing innocent readers in a common case.
-
-With and without this patch, the above reproducer runs the reflink in
-the same ~0.5s on my system. Without the patch, the direct read blocks
-for basically the full duration of the reflink while with the patch it
-returns in a few milliseconds.
-
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Boris Burkov <boris@bur.io>
-Signed-off-by: David Sterba <dsterba@suse.com>
-Stable-dep-of: ad4bb983915d ("btrfs: fix race between concurrent sync direct IO writes")
+Fixes: 96f358f75d1a ("eth: fbnic: add ethtool timestamping statistics")
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261117215416.1901246-4-dimitri.daskalakis1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/reflink.c | 28 ++++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
-index d2a4101912bdb..24c0b226bc316 100644
---- a/fs/btrfs/reflink.c
-+++ b/fs/btrfs/reflink.c
-@@ -833,6 +833,17 @@ static noinline int btrfs_clone_files(struct file *file, struct file *file_src,
- 	return 0;
- }
- 
-+static u64 calc_remap_wb_len(struct btrfs_inode *src_inode, loff_t off, loff_t len,
-+			     unsigned int remap_flags)
-+{
-+	const u32 bs = src_inode->root->fs_info->sectorsize;
-+	const loff_t isize = i_size_read(&src_inode->vfs_inode);
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
+index cb4258bd20538..ae32b5d55d139 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
+@@ -1728,6 +1728,9 @@ static void fbnic_get_ts_stats(struct net_device *netdev,
+ 	ts_stats->lost = fbn->tx_stats.twq.ts_lost;
+ 	for (i = 0; i < fbn->num_tx_queues; i++) {
+ 		ring = fbn->tx[i];
++		if (!ring)
++			continue;
 +
-+	if (len == 0 && !(remap_flags & REMAP_FILE_DEDUP))
-+		return ALIGN(isize, bs) - ALIGN_DOWN(off, bs);
-+	return ALIGN(len, bs);
-+}
-+
- static int btrfs_remap_file_range_prep(struct file *file_in, loff_t pos_in,
- 				       struct file *file_out, loff_t pos_out,
- 				       loff_t *len, unsigned int remap_flags)
-@@ -876,10 +887,7 @@ static int btrfs_remap_file_range_prep(struct file *file_in, loff_t pos_in,
- 	 *    not for the ordered extents to complete. We need to wait for them
- 	 *    to complete so that new file extent items are in the fs tree.
- 	 */
--	if (*len == 0 && !(remap_flags & REMAP_FILE_DEDUP))
--		wb_len = ALIGN(inode_in->vfs_inode.i_size, bs) - ALIGN_DOWN(pos_in, bs);
--	else
--		wb_len = ALIGN(*len, bs);
-+	wb_len = calc_remap_wb_len(inode_in, pos_in, *len, remap_flags);
- 
- 	/*
- 	 * Workaround to make sure NOCOW buffered write reach disk as NOCOW.
-@@ -930,6 +938,7 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
- 	struct btrfs_inode *src_inode = BTRFS_I(file_inode(src_file));
- 	struct btrfs_inode *dst_inode = BTRFS_I(file_inode(dst_file));
- 	bool same_inode = dst_inode == src_inode;
-+	u64 wb_start, wb_len;
- 	int ret;
- 
- 	if (btrfs_is_shutdown(src_inode->root->fs_info))
-@@ -938,6 +947,17 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
- 	if (remap_flags & ~(REMAP_FILE_DEDUP | REMAP_FILE_ADVISORY))
- 		return -EINVAL;
- 
-+	/*
-+	 * Optimistically write out the src inode before taking locks.
-+	 * Consistency is properly ensured by the btrfs_wait_ordered_range()
-+	 * inside btrfs_remap_file_range_prep().
-+	 */
-+	wb_start = ALIGN_DOWN(off, src_inode->root->fs_info->sectorsize);
-+	wb_len = calc_remap_wb_len(src_inode, off, len, remap_flags);
-+	ret = btrfs_wait_ordered_range(src_inode, wb_start, wb_len);
-+	if (ret < 0)
-+		return ret;
-+
- 	if (same_inode) {
- 		btrfs_inode_lock(src_inode, BTRFS_ILOCK_MMAP);
- 	} else {
+ 		do {
+ 			start = u64_stats_fetch_begin(&ring->stats.syncp);
+ 			ts_packets = ring->stats.twq.ts_packets;
 -- 
 2.53.0
 
