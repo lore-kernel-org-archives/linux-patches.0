@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382156;
-	b=gCjPtMII06u3Vq1yyzUvySG5x0Oa6dNOeP2g18081E5N1tNIw/82o24hyu75BmxZE3li
-	 LcJZZ9SlGTNKShBWPslpvxu+z0rP+sGN36A05XCJEZDNt+u/505MD6nYnJ0s4Rj3coPWU
-	 zW+qCtTCD2Z8EbEt6IlYsGVfr1kiZNMgwSuRn2uRL3ybCaPk3QADFlmJSN3ZIo3f5CF2k
-	 6oMiVYXiqdLU/xPb6sq8zANZ77x7dUhOEPFXSDK9qDrUgcsEJH2z+O/mrk+pDg0pDDahf
-	 9style5IHH0VLfQX1nwsM+diQOhl+tcxQ3OpbFAfImdIG9eYl2wITuxJFeh3ApjwtLg==
+	t=1796382159;
+	b=Ij5FF3XrXkMXdntZfurFNduer88V0JxQpvPS4qqqJw8KDxvoujZmxlj8Izm8+/AkLQ51
+	 fV8nupwKw0IU+SqGn9PBq/0elqh+cbj+Uq0uVvBxoul/t7VHsUGamOYQNpIv2dttlVc1Z
+	 ZjGWs9sUkvD2h5uBIOW0e9JzN+wS6mfBD3avjOzMVL6vG6VYXhH5czPHlZSEYvO6kp0ic
+	 qjOKslxTPbk2Ds5ibx7HDqC/tkgD1d2rDTjX5fG47VKnzbCmMEeJ5aS7b8tREV0QI8HZ8
+	 9sbkYNHPgjmBmWiyOpb7otE+hZV1/Ns0mnHgTeIIwZcOkQp8/1kDjC2KJEvfvUitaXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382159;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JRdJ4pvNLbPoohFnK6sdo68RHPIctAgCMZYLbjzaByQ=;
-	b=oJ+Fr54WDild//gNlUxVHcAWCSidrq6QyVEHfd05CohCSX27Ra2v9nHhc05Gv8X+OR1z
-	 3eZC9695t/mEFzfht3KirIbJ7nSaovuedlxNLc6v30lJTpOwvB6Bgj0b+MNXCgzAP1ZUD
-	 bFKrcPtXI3nwpDyre0x7NaFN7xI/OTwTFbLdPZfzneZt4Pz6hZLPzFFHENHZP6EqE6Am4
-	 8mYsx/rk8Emv94SZXKLwEdZ2gw7rOOXz15KIhulrQI/MUWVozfms8gZmt83N+QyJvCUas
-	 pbhm5ncz9mBcIbjFKi0kPXp8WLah4V2h69NOZhZgAuLFq/22SzNYultoUvDGIZtBLFw==
+	bh=PabBByM4OlUVAPkrwOybIcChJTw9xafjs1485XIzOyM=;
+	b=wmyreU20xIpKPVWY2Q4z48cF/0YCrWNHmv2BBY7XLhSvekSLdcZ6zEc0ED+vZ/KkxvBG
+	 axBHdWhtymBmMB2Ro5r0fijPGSg2Q2eTBFvNeCm1/DaBsZFTPrhQQrwR96Ji/5l/+VaTV
+	 vpR2qfljlDtfRqcEFQjIxVjHEwU5yZHL07DwTPsc12k8uSlqHC0F6p8TxxfCWGAOfly2q
+	 sHKH0HFRGAlmYhL7eU/WIM2WlEd5Jh2wVsn2AHIlSBNgo4psEkOEIuVXCIZ42Cisil55r
+	 i673jG2qW1i6iiss+Ct9KxA3abr+Nr/tjic54EWEdsplacvXAyyET0qxsXtEzecIbug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KhjAs3sb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l8vqEIpX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF68606A32F;
-	Fri,  4 Dec 2026 11:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268E0606A32D;
+	Fri,  4 Dec 2026 11:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KhjAs3sb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40F091F00931;
-	Fri,  4 Dec 2026 11:02:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l8vqEIpX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90A7C1F00931;
+	Fri,  4 Dec 2026 11:02:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382156;
-	bh=JRdJ4pvNLbPoohFnK6sdo68RHPIctAgCMZYLbjzaByQ=;
+	s=korg; t=1796382159;
+	bh=PabBByM4OlUVAPkrwOybIcChJTw9xafjs1485XIzOyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KhjAs3sb2Xlm2q0eDXD09oPOsIH2lBvZjMj5UUtHOjDwgBCVpquCj4Y53q/8eb8NR
-	 J1533uMoUQHklpkVHQYp+g+ENk22c9NA8/nhZmkAZk55Qdmz+L+ak/avuWh63dggZv
-	 b/AadiOk+0Ye7i3jgDmPyZlSDHRxSNML8jqz+SAE=
+	b=l8vqEIpXJ87MXv7fSNLaczFWpniq4kjjUSL5xF6Cc8qcGU5kp8eInNM0QL8ynylwY
+	 uqZ/Img7+wb5Mmd8oQiZ12vWhA+t9XjToHyTYZPYWyCvFv6w6WCzvRAA83UI4oBaWX
+	 cACCJRs2Ugl6tomtUXd+A8N+xt16s/1FlPgP5W44=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Sechang Lim <rhkrqnwk98@gmail.com>,
 	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 334/703] bpf: Reject kernel threads in bpf_task_work_schedule()
-Date: Fri,  4 Dec 2026 19:03:53 +0900
-Message-ID: <20261204100636.671211399@linuxfoundation.org>
+Subject: [PATCH 6.18 335/703] bpf, sockmap: Clear the redirect target after the stream parser runs
+Date: Fri,  4 Dec 2026 19:03:54 +0900
+Message-ID: <20261204100636.696451808@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,50 +71,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Sechang Lim <rhkrqnwk98@gmail.com>
 
-[ Upstream commit 3c625090b46b0d683112465a07d95bf5ff71174f ]
+[ Upstream commit 14f6b10422d640695803c621687f790f6f3d2401 ]
 
-bpf_task_work_schedule_signal() on a kernel thread sets
-TIF_NOTIFY_SIGNAL, but the thread never returns to user space, so
-nothing clears it and signal_pending() stays true. Interruptible sleeps
-in the thread return immediately.
+A stream parser can call bpf_sk_redirect_{map,hash}(), which store the
+target socket in skb->_sk_redir. sk_psock_strp_parse() never clears it,
+and it shares storage with skb->_skb_refdst, so skb_dst_drop() later
+passes the socket to dst_release():
 
-For kthreadd this means spinning at 100% CPU. io_ring_exit_work() waits
-on ctx->ref_comp interruptibly, assuming a kworker gets no signals. If a
-prog running in that kworker schedules task work on current, the wait
-returns -ERESTARTSYS and the ctx is freed while ctx->refs is still
-switching to atomic:
+  KASAN: null-ptr-deref in range [0x0000000000000128-0x000000000000012f]
+  RIP: 0010:percpu_counter_add_batch+0x24/0x220
+  Call Trace:
+   dst_release.part.0+0xc9/0x180
+   skb_release_head_state+0x1cc/0x2f0
+   sk_skb_reason_drop+0xbc/0x420
+   strp_done+0xcf/0x150
+   sk_psock_destroy+0x85e/0xb10
 
-  WARNING: lib/percpu-refcount.c:114 at __percpu_ref_exit+0x77/0x110
-  Workqueue: iou_exit io_ring_exit_work
-  ...
-  BUG: KASAN: slab-use-after-free in rcu_cblist_dequeue+0xd3/0x120
+Drop the dst before the parser runs, as the verdict paths do, and clear
+the redirect after it. The parser's redirect was never used.
 
-The callback can't run before the thread exits anyway. Reject kernel
-threads with -EPERM, as bpf_send_signal() does.
-
-Fixes: 38aa7003e369 ("bpf: task work scheduling kfuncs")
+Fixes: e3526bb92a20 ("skmsg: Move sk_redir from TCP_SKB_CB to skb")
 Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261126053016.1145482-1-rhkrqnwk98@gmail.com
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261126101950.1682160-1-rhkrqnwk98@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/core/skmsg.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index d1cd4f301f05b..fe1082782962d 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -4228,6 +4228,9 @@ static int bpf_task_work_schedule(struct task_struct *task, struct bpf_task_work
- 
- 	BTF_TYPE_EMIT(struct bpf_task_work);
- 
-+	if (task->flags & PF_KTHREAD)
-+		return -EPERM;
-+
- 	prog = bpf_prog_inc_not_zero(aux->prog);
- 	if (IS_ERR(prog))
- 		return -EBADF;
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 9cc738b94209d..04cd168f919bb 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -1156,7 +1156,9 @@ static int sk_psock_strp_parse(struct strparser *strp, struct sk_buff *skb)
+ 	prog = READ_ONCE(psock->progs.stream_parser);
+ 	if (likely(prog)) {
+ 		skb->sk = psock->sk;
++		skb_dst_drop(skb);
+ 		ret = bpf_prog_run_pin_on_cpu(prog, skb);
++		skb_bpf_redirect_clear(skb);
+ 		skb->sk = NULL;
+ 	}
+ 	rcu_read_unlock();
 -- 
 2.53.0
 
