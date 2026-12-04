@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379688;
-	b=qIbEYuvt9pDL2EwZMxA/mT+XMIUjJy20kjzDiRch6pfKHQzAA9uCEYXs7MUBrlgjWfBy
-	 M8WWAGV2ATDy5931jWSLKQxjAyUhoBeMi15TctnDY34GdKxVOFSpj+ZWKUyEfrCCi8N1c
-	 QWlbQ6zSg/KXRH7TpkuRpxcA3JhIM0QdRcTMOhOOsMJqMqyVe3lVf41QzU8fq1IpoUJJZ
-	 ULbtS9+gIRATxZCuogYi/CDTHhfcaQpsXfctwcRorj6W+DPHhFOSw/YDRhTBHX7CvlsT6
-	 1QNsCkVUCWfZbj769tJIl1tVpup8g0KHkQVD5fnOc5mnw9Y6awkcmrtFVukGtgGxAGQ==
+	t=1796379690;
+	b=CCq+IV8fFOsVvSozh4ncMoB3vsuRFDMpDLm/xXUPzEDKG8psdsywgfD+6fo/xse4UupO
+	 4q1/dfCbAv0bCnY3e8w9hgw0ypfWieOF8JeGjCnFP3l8g3ObXTz8Y/ba21XkLDVSqc3TU
+	 JhSS7csrpNuWIkcJIdJO2IZbosOoq9g1z9CVAoezUBgM6IOP3LcJ0ka+SPtaJmTir6WVj
+	 J9FUYtEYtw70cZFmfBZEcXsQshp9yhAODVMukJZM7Jv9wlDNuKYbiQtQ/r0t5haB08LBN
+	 gP61lHUd4gww1hFFG4bTyLT4UyYls8rzL0IOH8brvlHRdynDeqriQqMf+8Q/wtshpUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379690;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RwbB2k/mr61heaUTyDNPG3hH+BHfEI5hJRccUlQz7OA=;
-	b=GuxeXbX12Lbqa18z4YLYWGSphNcUYzM1cqKNeRr89uVmjCARNLT4mP7J7sXO+9NBuvRo
-	 irW2qyFtnviPxju/JH0c/Gt2ZdglspZJI3+PmaoNcQCVfM+K9lF3TfnWcebK8ynS1ZSjy
-	 8V7rxk5zofmjkMbaqpNk6UshtcFhocGcID/glqJ/TLDTFxcjF+DarAgdN6IbYXy3RrRcP
-	 jRJXm7ZbDu8fC5kWZlUGIIKGqxgopRiwnHYSg5opaRkmxMBL3lLL3M4A25qUNaIplvXfF
-	 Kbj8T1x1SNtbrzadDOZ2C30ly+Qev/aNn1lQHpm+cMWTyDRxHm6mLJbu5AkDqboZroA==
+	bh=wiFzYZWGugXLzsFy+q1Tpjk4cScW+56bgl0BlCbJQN0=;
+	b=gWOhqlD/7Or8U8stXP7b67vFYbeICmuEWNBHt9QJcKnkhGh9J9hwRMAZJJzNfEyEzSJb
+	 mAIHgTRSZR99WPanUTUz2YNyfpHaB6XuBtbrfqE73pEk7W0Z62cHdhYL7iv83uKcqMZ+g
+	 bg0mR9yOH4aaM8u89s3R0Wc9OidXhi/osXQgDkIsollakzvbjvzXSWh+FWIIbw47rRgoa
+	 T+p+9Bz9cVroUtHbm/ztsOt3bt0G8slFrZgbmjM5zEp6s56ezATeXOhL8UHmnIBvWtPhE
+	 6MgEhjdp3twP1r/WfnTEblnDC1wIJQwtmuSPceW6+8FTosiF0rJssQAXXDBGmZNNoCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iKorSYyc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L6tWtUTs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A092606A322;
-	Fri,  4 Dec 2026 10:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F54E606A322;
+	Fri,  4 Dec 2026 10:21:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iKorSYyc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 988D91F00897;
-	Fri,  4 Dec 2026 10:21:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L6tWtUTs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA38C1F000C2;
+	Fri,  4 Dec 2026 10:21:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379688;
-	bh=RwbB2k/mr61heaUTyDNPG3hH+BHfEI5hJRccUlQz7OA=;
+	s=korg; t=1796379690;
+	bh=wiFzYZWGugXLzsFy+q1Tpjk4cScW+56bgl0BlCbJQN0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iKorSYycjrDqUohKKKRC0iQ6dgcHDwtHxkcf5up4aWRk7N4HN93+2J7CpgYmnV8I1
-	 +zo5u73rWecjh0PWJ5mlRhA9omlQ+r1WvUYiwL/65pdMUKkktVZ6EzsLzADi5UOkBr
-	 kOyZP9tNDr6223QWPvGIJTnqauIdnzvBARbHxCaQ=
+	b=L6tWtUTsEm3nbdV5LVAoS8E0IPQvsF7MJg/0Bo5YbErMrnz5pXDASP9TJJvIbJebc
+	 OAKnDLax/GgfkhFh52elZ/ZziYU110adzp/1/GnJxXhf4IJr68BBaJSw66/puVoEg4
+	 R0QoYFlKn+UBXCUeNKAfvFesOmR3rhCOkn8+dDHU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Feng Ning <feng@innora.ai>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0037/1167] staging: media: atomisp: use array3_size() for overflow-safe allocation
-Date: Fri,  4 Dec 2026 18:51:04 +0900
-Message-ID: <20261204100703.014493955@linuxfoundation.org>
+Subject: [PATCH 6.6 0034/1167] io_uring/sqpoll: do the return-to-userspace work in the SQPOLL thread
+Date: Fri,  4 Dec 2026 18:51:01 +0900
+Message-ID: <20261204100702.933551245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,185 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Feng Ning <feng@innora.ai>
+From: Shakeel Butt <shakeel.butt@linux.dev>
 
-commit d178c7ca8fefc28115d35b94c3b1f4d653e34182 upstream.
+Commit f013b695506491c5202a412a6568313549c81f50 upstream.
 
-Replace open-coded width * height * sizeof() multiplications with
-array3_size() to prevent integer overflow in buffer allocations.
+The SQPOLL thread never returns to userspace. io_sq_tw() runs its
+task_work, but the rest of resume_user_mode_work(), like memory.high
+reclaim and block cgroup throttling, only runs when the thread exits.
+So memory.high reclaim only happens inside a charge, with sqd->lock and
+ctx->uring_lock held, and not at all if the charges can't block.
 
-The atomisp driver computes DVS, morphing table, shading table and
-statistics buffer sizes using unchecked arithmetic.  When dimensions
-are attacker-controlled or simply large, the product can silently wrap,
-causing kvmalloc() to allocate an undersized buffer.
+This used to work. The loop called io_run_task_work(), which does this
+work since commit b5d3ae202fbf ("io_uring: handle TIF_NOTIFY_RESUME
+when checking for task_work"). Commit af5d68f8892f ("io_uring/sqpoll:
+manage task_work privately") replaced that call with io_sq_tw().
 
-array3_size() saturates to SIZE_MAX on overflow, so kvmalloc() returns
-NULL instead of succeeding with too few bytes.
+Call resume_user_mode_work() at the top of the loop when
+TIF_NOTIFY_RESUME is set, with sqd->lock dropped. It runs once per pass,
+so a pass that charges two or more batches still reclaims inside the
+charge, as before.
 
-Signed-off-by: Feng Ning <feng@innora.ai>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Tested in a VM with memory.high=64M and swap on zram. An SQPOLL ring
+reads 256M from /dev/zero into untouched memory, 64K at a time. Before,
+the thread made 337 calls to __mem_cgroup_handle_over_high(), all from
+inside the charge. After, it makes 704, all from the top of the loop.
+memory.peak stays at 64M. With 1M reads, 296 of its 385 calls still come
+from inside the charge. Both runs take about 50% longer, and the extra
+time is in the handler, which now runs more often. Without memory.high
+pressure, the test never calls resume_user_mode_work() and the times
+do not change. Lockdep showed no warnings, also with io_uring_register()
+racing for sqd->lock.
+
+Fixes: af5d68f8892f ("io_uring/sqpoll: manage task_work privately")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Link: https://patch.msgid.link/20261101022146.309201-1-shakeel.butt@linux.dev
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../media/atomisp/pci/sh_css_param_dvs.c      | 11 +++---
- .../media/atomisp/pci/sh_css_param_shading.c  |  4 ++-
- .../staging/media/atomisp/pci/sh_css_params.c | 35 +++++++++++--------
- 3 files changed, 31 insertions(+), 19 deletions(-)
+ io_uring/sqpoll.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/staging/media/atomisp/pci/sh_css_param_dvs.c b/drivers/staging/media/atomisp/pci/sh_css_param_dvs.c
-index 5174bc210ae17..f70dd99030e9e 100644
---- a/drivers/staging/media/atomisp/pci/sh_css_param_dvs.c
-+++ b/drivers/staging/media/atomisp/pci/sh_css_param_dvs.c
-@@ -13,6 +13,7 @@
-  * more details.
-  */
- 
-+#include <linux/overflow.h>
- #include "sh_css_param_dvs.h"
- #include <assert_support.h>
- #include <type_support.h>
-@@ -58,7 +59,7 @@ alloc_dvs_6axis_table(const struct ia_css_resolution *frame_res,
+diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
+index 3d0fbae80938a..263da37d45ee0 100644
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -318,6 +318,18 @@ static int io_sq_thread(void *data)
+ 			timeout = jiffies + sqd->sq_thread_idle;
  		}
  
- 		/* Generate Y buffers  */
--		dvs_config->xcoords_y = kvmalloc(width_y * height_y * sizeof(uint32_t),
-+		dvs_config->xcoords_y = kvmalloc(array3_size(width_y, height_y, sizeof(uint32_t)),
- 						 GFP_KERNEL);
- 		if (!dvs_config->xcoords_y) {
- 			IA_CSS_ERROR("out of memory");
-@@ -66,7 +67,7 @@ alloc_dvs_6axis_table(const struct ia_css_resolution *frame_res,
- 			goto exit;
- 		}
- 
--		dvs_config->ycoords_y = kvmalloc(width_y * height_y * sizeof(uint32_t),
-+		dvs_config->ycoords_y = kvmalloc(array3_size(width_y, height_y, sizeof(uint32_t)),
- 						 GFP_KERNEL);
- 		if (!dvs_config->ycoords_y) {
- 			IA_CSS_ERROR("out of memory");
-@@ -77,7 +78,8 @@ alloc_dvs_6axis_table(const struct ia_css_resolution *frame_res,
- 		/* Generate UV buffers  */
- 		IA_CSS_LOG("UV W %d H %d", width_uv, height_uv);
- 
--		dvs_config->xcoords_uv = kvmalloc(width_uv * height_uv * sizeof(uint32_t),
-+		dvs_config->xcoords_uv = kvmalloc(array3_size(width_uv, height_uv,
-+							      sizeof(uint32_t)),
- 						  GFP_KERNEL);
- 		if (!dvs_config->xcoords_uv) {
- 			IA_CSS_ERROR("out of memory");
-@@ -85,7 +87,8 @@ alloc_dvs_6axis_table(const struct ia_css_resolution *frame_res,
- 			goto exit;
- 		}
- 
--		dvs_config->ycoords_uv = kvmalloc(width_uv * height_uv * sizeof(uint32_t),
-+		dvs_config->ycoords_uv = kvmalloc(array3_size(width_uv, height_uv,
-+							      sizeof(uint32_t)),
- 						  GFP_KERNEL);
- 		if (!dvs_config->ycoords_uv) {
- 			IA_CSS_ERROR("out of memory");
-diff --git a/drivers/staging/media/atomisp/pci/sh_css_param_shading.c b/drivers/staging/media/atomisp/pci/sh_css_param_shading.c
-index 5b43cc6562690..0441d7f47a610 100644
---- a/drivers/staging/media/atomisp/pci/sh_css_param_shading.c
-+++ b/drivers/staging/media/atomisp/pci/sh_css_param_shading.c
-@@ -13,6 +13,7 @@
-  * more details.
-  */
- 
-+#include <linux/overflow.h>
- #include <linux/math.h>
- #include <linux/slab.h>
- 
-@@ -348,7 +349,8 @@ ia_css_shading_table_alloc(
- 	me->fraction_bits = 0;
- 	for (i = 0; i < IA_CSS_SC_NUM_COLORS; i++) {
- 		me->data[i] =
--		    kvmalloc(width * height * sizeof(*me->data[0]),
-+		    kvmalloc(array3_size(width, height,
-+					 sizeof(*me->data[0])),
- 			     GFP_KERNEL);
- 		if (!me->data[i]) {
- 			unsigned int j;
-diff --git a/drivers/staging/media/atomisp/pci/sh_css_params.c b/drivers/staging/media/atomisp/pci/sh_css_params.c
-index 760fe9bef2119..bd1d9e9a67209 100644
---- a/drivers/staging/media/atomisp/pci/sh_css_params.c
-+++ b/drivers/staging/media/atomisp/pci/sh_css_params.c
-@@ -13,6 +13,7 @@
-  * more details.
-  */
- 
-+#include <linux/overflow.h>
- #include "gdc_device.h"		/* gdc_lut_store(), ... */
- #include "isp.h"			/* ISP_VEC_ELEMBITS */
- #include "vamem.h"
-@@ -1390,11 +1391,11 @@ struct ia_css_morph_table *ia_css_morph_table_allocate(
- 	}
- 
- 	for (i = 0; i < IA_CSS_MORPH_TABLE_NUM_PLANES; i++) {
--		me->coordinates_x[i] = kvmalloc(height * width *
--						sizeof(*me->coordinates_x[i]),
-+		me->coordinates_x[i] = kvmalloc(array3_size(height, width,
-+							    sizeof(*me->coordinates_x[i])),
- 						GFP_KERNEL);
--		me->coordinates_y[i] = kvmalloc(height * width *
--						sizeof(*me->coordinates_y[i]),
-+		me->coordinates_y[i] = kvmalloc(array3_size(height, width,
-+							    sizeof(*me->coordinates_y[i])),
- 						GFP_KERNEL);
- 
- 		if ((!me->coordinates_x[i]) ||
-@@ -4178,13 +4179,17 @@ ia_css_dvs_statistics_allocate(const struct ia_css_dvs_grid_info *grid)
- 		goto err;
- 
- 	me->grid = *grid;
--	me->hor_proj = kvmalloc(grid->height * IA_CSS_DVS_NUM_COEF_TYPES *
--				sizeof(*me->hor_proj), GFP_KERNEL);
-+	me->hor_proj = kvmalloc(array3_size(grid->height,
-+					    IA_CSS_DVS_NUM_COEF_TYPES,
-+						sizeof(*me->hor_proj)),
-+				GFP_KERNEL);
- 	if (!me->hor_proj)
- 		goto err;
- 
--	me->ver_proj = kvmalloc(grid->width * IA_CSS_DVS_NUM_COEF_TYPES *
--				sizeof(*me->ver_proj), GFP_KERNEL);
-+	me->ver_proj = kvmalloc(array3_size(grid->width,
-+					    IA_CSS_DVS_NUM_COEF_TYPES,
-+						sizeof(*me->ver_proj)),
-+				GFP_KERNEL);
- 	if (!me->ver_proj)
- 		goto err;
- 
-@@ -4451,24 +4456,26 @@ ia_css_dvs2_6axis_config_allocate(const struct ia_css_stream *stream)
- 				    params->pipe_dvs_6axis_config[IA_CSS_PIPE_ID_VIDEO]->height_uv;
- 	IA_CSS_LOG("table Y: W %d H %d", width_y, height_y);
- 	IA_CSS_LOG("table UV: W %d H %d", width_uv, height_uv);
--	dvs_config->xcoords_y = kvmalloc(width_y * height_y * sizeof(uint32_t),
-+	dvs_config->xcoords_y = kvmalloc(array3_size(width_y, height_y,
-+						     sizeof(uint32_t)),
- 					 GFP_KERNEL);
- 	if (!dvs_config->xcoords_y)
- 		goto err;
- 
--	dvs_config->ycoords_y = kvmalloc(width_y * height_y * sizeof(uint32_t),
-+	dvs_config->ycoords_y = kvmalloc(array3_size(width_y, height_y,
-+						     sizeof(uint32_t)),
- 					 GFP_KERNEL);
- 	if (!dvs_config->ycoords_y)
- 		goto err;
- 
--	dvs_config->xcoords_uv = kvmalloc(width_uv * height_uv *
--					  sizeof(uint32_t),
-+	dvs_config->xcoords_uv = kvmalloc(array3_size(width_uv, height_uv,
-+						      sizeof(uint32_t)),
- 					  GFP_KERNEL);
- 	if (!dvs_config->xcoords_uv)
- 		goto err;
- 
--	dvs_config->ycoords_uv = kvmalloc(width_uv * height_uv *
--					  sizeof(uint32_t),
-+	dvs_config->ycoords_uv = kvmalloc(array3_size(width_uv, height_uv,
-+						      sizeof(uint32_t)),
- 					  GFP_KERNEL);
- 	if (!dvs_config->ycoords_uv)
- 		goto err;
++		/*
++		 * The SQPOLL thread never returns to userspace, so do the
++		 * return-to-userspace work, like memory.high reclaim, here.
++		 * It can sleep for a long time, so drop sqd->lock.
++		 */
++		if (test_thread_flag(TIF_NOTIFY_RESUME)) {
++			mutex_unlock(&sqd->lock);
++			resume_user_mode_work(NULL);
++			mutex_lock(&sqd->lock);
++			sqd->sq_cpu = raw_smp_processor_id();
++		}
++
+ 		cap_entries = !list_is_singular(&sqd->ctx_list);
+ 		list_for_each_entry(ctx, &sqd->ctx_list, sqd_list) {
+ 			int ret = __io_sq_thread(ctx, cap_entries);
 -- 
 2.53.0
 
