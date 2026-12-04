@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383527;
-	b=TYjBxWeySUnHwbLopb25DV928OitatfD7OhhRs/RjouLRMV1bAoiA3Mrc6q3SFvze6Gu
-	 04Edm7K+Gqy/g67o3XleWbb3lRzoTLW/Ey9f+b2kou7gDuWfSvUTr5ntyZ8hMvf40ukb2
-	 7I2Xz2zdiFnhrEMb633lJa7CdlClN3VgpB5sEot+s9c4oLsSqZppz+yKB5CIhD1MdAoDM
-	 DsN/lXkm0HzJQCgWYZd1fU/TNv11PYcoW8QauW7KuD9KqSfF2Dwp9+04NKc5ZasNofo6t
-	 cW5Y5WUT4sw/KQy5hHJlpWwTxTlsKW0sjlMMjHQaia2FHX08dn26Nyrf3lc5PUfd64w==
+	t=1796383530;
+	b=ThWUqwLJjrwYssHUlLU/68LboiXmg/8+FTPTERpvAtjQGSkjqT/ke+p8+45OJBnlam/x
+	 +d46L+LfYVLJhxCbgfPldm+QnxihmXys3T1ngk95kPmn7chvm+yAUkqqmhrlK4W5QBZjE
+	 tFaAfVIBafBRZV0u+061qxnnIUI/DedLfrde3v835d/QrBAZ7XSnaDBmiZLOXBEXyVGEN
+	 AL09j2myEA6BlovVBQZU3vWmkyS09GxUdB3Dx/kdDHZCnoMM86jmmucPNn4J+ogCplapS
+	 uIsVKlcVNM3407PB/qFBujT/itbkkheRLr71zrq4h/adSPzOfEMZ3YG5Y4ADcGBfzcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383530;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q34ssxB3D9vh8r6IdM8eDyqUKb30mr3DpbxXqoqClko=;
-	b=wm46ozt4yS3YZbSo2YNGE1uSGYX/oLcIUbYgC1L1Tqp8SZM6w2EKo2HXmklgOOMUskwp
-	 FV9xjwsKLc5/4vCCqn252vZM3XFHjKoVSCM6uA7vShzT86fX4rlq3b3aqMQ5hArx1QDrW
-	 udZOXm3M0x1/fFFffeA7zeVLkgxV35KaESGwxANzS1U+uFt+OGvRzV0Z/HJLSNH/aW7VI
-	 4/liywCDbAdMtf3cT+WEWKXhnlmEZUQiC3ENFRXQzu8uC2cpCkylElMiIsIuUSoHki5A7
-	 yU+rDhJdXWN6tZ/LhyjfQQO6nZ310oD7IhygpJmaORt1kAXQgzcZ0Vsh56VcR13kZDQ==
+	bh=Myvg7SRwk3vdUS1SudNqKx38T3lcY7befDm0a6GdG9s=;
+	b=Aat0C9OzlduxHiyKrIuDKlyQbBZQgQlvz5ZX9TouOqcKwRvxB3s5Q/JtiV9DAru5zd8w
+	 Mw2cgAo3k07gcvk+nvUtWKYpDkLvhh3yHpxWe0U6qjbWNV3jOf/Sy1RXnMRLhJdaAEqbM
+	 RnkSv9Yl9fLgkPuWpYSFTR0PDM9ulI/5+9TDyakElwq3dG/50kGWGaupvKkWdprCDXSQB
+	 h0gCCUEO1W4Cqe0Zp2i6DZH3jcsNcFBvS97uh2abkrndAB8H/zJox8hrh2Vu33mCqbQyy
+	 kFCVoyNjhTs0FJ6N4RnnE7KihBqtkeaZ43Pj9iuy/1tdd/9TJEErvmTpG2GkntHP/Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqgZi2+T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQT2Fn1l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFF0606A336;
-	Fri,  4 Dec 2026 11:25:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19577606A32F;
+	Fri,  4 Dec 2026 11:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqgZi2+T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EF61F000CE;
-	Fri,  4 Dec 2026 11:25:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQT2Fn1l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D4A1F00A0C;
+	Fri,  4 Dec 2026 11:25:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383527;
-	bh=q34ssxB3D9vh8r6IdM8eDyqUKb30mr3DpbxXqoqClko=;
+	s=korg; t=1796383529;
+	bh=Myvg7SRwk3vdUS1SudNqKx38T3lcY7befDm0a6GdG9s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DqgZi2+T3WZ898dtErcH/0l8MSQALuLGnAbLtASmtXqioXQfNdEbc3JbCeeN/cMrP
-	 r9yx4xAjamqyYmLh61Uyyh2WxRSanYMaHTjdYBh/rH2dNqdsfKDpG3AhkfOIQsYdFv
-	 BysODU54+ubS5Q+fepfApirU/EFT7ieNnTUG6WpY=
+	b=eQT2Fn1lQg9nKbvAAjfnYEVbvdsbMdt/FpAXTiU6uNFZuM69407C8Tc5gzUQXD5Xk
+	 jowlBr2zxUnDSW3kUUkduy62z/3qCVtCUUv0W0Bq6zxJe7X6tytb5XEI2++bWpFUmS
+	 /MkHMxJrNYR91lQMXAKZSrvl+L8w/bzD4epRJMx4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Qu Wenruo <wqu@suse.com>,
 	Filipe Manana <fdmanana@suse.com>,
-	Boris Burkov <boris@bur.io>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 259/555] btrfs: downgrade the reflink source inode lock for tree walking
-Date: Fri,  4 Dec 2026 19:05:02 +0900
-Message-ID: <20261204100618.987715654@linuxfoundation.org>
+Subject: [PATCH 6.12 260/555] btrfs: fix race between concurrent sync direct IO writes
+Date: Fri,  4 Dec 2026 19:05:03 +0900
+Message-ID: <20261204100619.020151009@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,79 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Boris Burkov <boris@bur.io>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit cf02c310d018c7e5363b80dfd68ffdf159f3c914 ]
+[ Upstream commit ad4bb983915d8588dc9dd3aeb60cf58aff574e3b ]
 
-When doing a reflink, we are not writing to the src inode or modifying
-it in any way, so it is counter-intuitive to have to lock it
-exclusively. This has the cost of blocking other shared lock users of
-the src file for the duration of any new writeback since the optimistic
-pre-flush and all the actual reflinking. So we would like to downgrade
-the lock to shared as much as possible.
+If we have a direct IO write within i_size, we lock the inode's VFS lock
+in shared mode, which allows for concurrent direct IO writes within
+different ranges of the file, which is an important optimization for many
+applications such as databases.
 
-There are two important gotchas to do with direct io that must be
-addressed to make this idea work.
+However if we have a sync direct IO write within i_size, it locks the
+inode in shared mode and then enters fsync through the call to the
+iomap_dio_complete() function from iomap using the shared lock. This
+means that if we have another concurrent direct IO write that locks the
+inode in shared mode and the fsync is in fast mode (the inode flag
+BTRFS_INODE_NEEDS_FULL_SYNC is not set), the fsync does not wait for
+the ordered extent created by the concurrent direct IO write to complete
+before logging its extent map. The fsync code relies on direct IO writes
+to create ordered extents and wait for their IO to finish while holding
+the inode's lock, while the fsync should hold the inode lock in exclusive
+mode. This means that this race can end up persisting a log tree with
+file extent items that point to extents that were not yet written when
+the log is synced.
 
-The first gotcha is that dio writes that come in under EOF try to take
-inode->i_rwsem shared, which would result in messed up views of the
-extents in the reflinked file. Therefore, add "being used as a reflink
-src" as another inode flag exception for the dio write shared tests that
-already exist to check for other dangerous conditions. In order to
-ensure that this flag is visible to the dio writer, reflink must first
-take i_rwsem exclusive, then set the flag, then downgrade to shared.
+Fix this by always taking the inode lock in exclusive mode if we have a
+sync write.
 
-The second is that dio reads increment inode->i_dio_count which blocks
-inode_dio_wait() in __generic_remap_file_range_prep(). Therefore, we
-must remain exclusive to dio reads through finishing the prep or risk
-starving the clone on a stream of dio readers. There is still O(extents)
-work in btrfs_clone() which can be done without holding the lock
-exclusive, so we should downgrade to shared and admit dio readers (and
-other shared lock users like lseek) after we are finished with
-inode_dio_wait().
+This issue was identified by Sashiko in the link below, which identifies
+two different races between direct IO writes and fsync. The race fixed
+here is the second case identified by Sashiko in the link below. The first
+race is already being fixed in a separate patch from Josef.
 
-By running concurrent clones and lseeks or dio reads on a src file with
-32k extents on a vm, I can demonstrate 100ms+ stalls on the readers
-without this patch and they go away entirely with the patch.
-
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Boris Burkov <boris@bur.io>
+Link: https://sashiko.dev/#/bug/linux-ee047626-2fa7-46d5-b543-861136993fc7
+Fixes: 939b656bc8ab ("btrfs: fix corruption after buffer fault in during direct IO append write")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
-Stable-dep-of: ad4bb983915d ("btrfs: fix race between concurrent sync direct IO writes")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/btrfs_inode.h |  6 ++++++
- fs/btrfs/direct-io.c   |  7 +++++++
- fs/btrfs/reflink.c     | 17 +++++++++++++++--
- 3 files changed, 28 insertions(+), 2 deletions(-)
+ fs/btrfs/direct-io.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-index 877f9fc54d97a..33a0fe1456d69 100644
---- a/fs/btrfs/btrfs_inode.h
-+++ b/fs/btrfs/btrfs_inode.h
-@@ -98,6 +98,12 @@ enum {
- 	 * range).
- 	 */
- 	BTRFS_INODE_COW_WRITE_ERROR,
-+	/*
-+	 * Set by reflink while it holds the source's VFS inode lock shared.
-+	 * Direct IO writes also take that lock shared; one that finds this bit
-+	 * set after acquiring it must retry with the exclusive lock.
-+	 */
-+	BTRFS_INODE_REFLINK_SRC,
- 	/*
- 	 * Indicate this is a directory that points to a subvolume for which
- 	 * there is no root reference item. That's a case like the following:
 diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index 3d6fabd67960c..68d553d477d5b 100644
+index 68d553d477d5b..29b9a95423e2d 100644
 --- a/fs/btrfs/direct-io.c
 +++ b/fs/btrfs/direct-io.c
-@@ -898,6 +898,13 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
+@@ -871,9 +871,13 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
+ 	 * If the write DIO is within EOF, use a shared lock and also only if
+ 	 * security bits will likely not be dropped by file_remove_privs() called
+ 	 * from btrfs_write_check(). Either will need to be rechecked after the
+-	 * lock was acquired.
++	 * lock was acquired. Also if this is a sync write we will need to fsync
++	 * and therefore we must lock in exclusive mode, otherwise we would race
++	 * with other concurrent DIO writes and the fsync would not wait for
++	 * their ordered extent to finish IO before logging the new extent maps.
+ 	 */
+-	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) && IS_NOSEC(inode))
++	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) &&
++	    IS_NOSEC(inode) && !iocb_is_dsync(iocb))
+ 		ilock_flags |= BTRFS_ILOCK_SHARED;
+ 
+ 	/*
+@@ -905,6 +909,13 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
  		goto relock;
  	}
  
-+	if ((ilock_flags & BTRFS_ILOCK_SHARED) &&
-+	    test_bit(BTRFS_INODE_REFLINK_SRC, &BTRFS_I(inode)->runtime_flags)) {
++	/* Sync writes must use exclusive locking, see the comment above. */
++	if ((ilock_flags & BTRFS_ILOCK_SHARED) && iocb_is_dsync(iocb)) {
 +		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
 +		ilock_flags &= ~BTRFS_ILOCK_SHARED;
 +		goto relock;
@@ -150,48 +144,6 @@ index 3d6fabd67960c..68d553d477d5b 100644
  	ret = generic_write_checks(iocb, from);
  	if (ret <= 0) {
  		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
-diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
-index 0eb68b7742e29..d189dcb61bc3f 100644
---- a/fs/btrfs/reflink.c
-+++ b/fs/btrfs/reflink.c
-@@ -928,6 +928,7 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
- 	struct btrfs_inode *dst_inode = BTRFS_I(file_inode(dst_file));
- 	bool same_inode = dst_inode == src_inode;
- 	u64 wb_start, wb_len;
-+	bool src_downgraded = false;
- 	int ret;
- 
- 	if (remap_flags & ~(REMAP_FILE_DEDUP | REMAP_FILE_ADVISORY))
-@@ -956,6 +957,12 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
- 	if (ret < 0 || len == 0)
- 		goto out_unlock;
- 
-+	if (!same_inode) {
-+		set_bit(BTRFS_INODE_REFLINK_SRC, &src_inode->runtime_flags);
-+		downgrade_write(&src_inode->vfs_inode.i_rwsem);
-+		src_downgraded = true;
-+	}
-+
- 	if (remap_flags & REMAP_FILE_DEDUP)
- 		ret = btrfs_extent_same(&src_inode->vfs_inode, off, len,
- 					&dst_inode->vfs_inode, destoff);
-@@ -967,8 +974,14 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
- 		btrfs_inode_unlock(src_inode, BTRFS_ILOCK_MMAP);
- 	} else {
- 		btrfs_double_mmap_unlock(src_inode, dst_inode);
--		unlock_two_nondirectories(&src_inode->vfs_inode,
--					  &dst_inode->vfs_inode);
-+		if (src_downgraded) {
-+			clear_bit(BTRFS_INODE_REFLINK_SRC, &src_inode->runtime_flags);
-+			inode_unlock_shared(&src_inode->vfs_inode);
-+			inode_unlock(&dst_inode->vfs_inode);
-+		} else {
-+			unlock_two_nondirectories(&src_inode->vfs_inode,
-+						  &dst_inode->vfs_inode);
-+		}
- 	}
- 
- 	/*
 -- 
 2.53.0
 
