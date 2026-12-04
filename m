@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385750;
-	b=jccq9W+GZ0iMV4vGr2zdyBUE2p/BjlNBnJkV81spqAYoY9NU2Jq7FWbzcXFpWBGjD0pK
-	 nxWUmNGE0JPozNUbgm7FZJ865/pMkN0iZ3EJnkKkBXoLncwEbaq+dY9nnM867sklDT9le
-	 RtwjWV9E6mQz6MzqcZy6g5WVHIVJs9QFUP2XZ5syHRZEDqJQScv52XPPBUWSzEXygFOqT
-	 tGWD/OkL3q9f2wGbn8JN5vkR1FlihxTpIlQ3X+DqAhThuxisRbbgDpP/c9tiz6pWGRGtU
-	 e4OHAUQzZ3Vh3tMcksNJgmiQABlLvI+QjfrYIyS91P9Csu9JmPptoJWFEsZrpB0JCMw==
+	t=1796385753;
+	b=E3AFckgak7+0kwuOJxbcLaHRObqy57kz8/70OGUx8dIKuBGHVOExcdCM6whjqt55MbXP
+	 vpD89Z2E0dn/JkYiztDkN4WkUUKfzDzMOctPrdYWyjLXVR8iaL2HN0MsobrY5zM+6IIjr
+	 uH/TVJHlEztPu5NHo4krz+XuCfDctr/gJz/klbiYBFw6qTdeKVhQV33WNU8A8Ju2c0+g7
+	 FsXjtr5Y0t99MxoArToLerzhqrAucDCDVVn0G3N1dkvcLn/kXvaRSF1jWxtCGMh+1xVF+
+	 jOCJ37kAQqD08qL4A2JVNSQgfNguaG04aV0xRIN9ipm/at2daIz4YFaPKeA/YfFJKaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385753;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QDJsdhbg5s4udq9LBy8KT1Yak5ep7g0/nXZLqVeovag=;
-	b=Lmu0RycIacRvfMQRZbaoUIIZIIqCy3yDJiQWHnrH8wzCCFh45B2m8Adq99ASdeIrkEFi
-	 YPvaa6UYOMqfRX2vNUyYX3sVOXm4xAzpnPstB61ki6rYZju5HqTUJ6wAhJexldNlrEAlQ
-	 XsVSFpATxf/tCe3pcGFQhPva9yWpfdONjnZcrUpiTJYocfXwqAqoGwedM8ofJqHSdsjXg
-	 ZMMmY0uiIPeE0rPMrgYCIwdJROiVO53LSt3i4nMCxaceTIHwOUcCPqC+46Ru5cnDBwkj9
-	 L5vZxbsDgFUS5FzYLy4WLNRsMzcFRR7YzXHtdKFgVdU7i8w/2S+v0dU9caHx26N8CiQ==
+	bh=REfjintDFLYHB7ChWjLkWHqrpYghPXEThU55589y5hA=;
+	b=JywQ8h7K34ur14vSQKNQgT3l/h+NNVfjanhf+fen8092Pm7CaekEeJyS4YKD1wrVl6JZ
+	 QTF+kF0SoIlVps0uuihLRSgvexoJB+zr8HD7nqt19q/jBj7pJlqthQUizcyKYqzmfDzQP
+	 2IlqSlJdiaP5pyxwPAgiEvJ2r30fSNg7fCNEXIgMrULUn7nE4AUIKihs0nMeJ7AS2VTv8
+	 5tQjUSb5kCkE//uus93DlWFCYyThfQFXxy7rT4Hnf++IfH3ICdo5LKGB40P7fSq2ypUvo
+	 UgPW7H1SEdgmCzjxL8xhZMwD9j+yOwZ9ZgKzTXEHS4aBz8R43IiHIjICF2ht0G4AhsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zoIH3RbS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WhJ7okqz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64065606A322;
-	Fri,  4 Dec 2026 12:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC5F606A332;
+	Fri,  4 Dec 2026 12:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zoIH3RbS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5D7C1F000CE;
-	Fri,  4 Dec 2026 12:02:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WhJ7okqz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68BB61F000C2;
+	Fri,  4 Dec 2026 12:02:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385750;
-	bh=QDJsdhbg5s4udq9LBy8KT1Yak5ep7g0/nXZLqVeovag=;
+	s=korg; t=1796385752;
+	bh=REfjintDFLYHB7ChWjLkWHqrpYghPXEThU55589y5hA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zoIH3RbSVR4Lzn22bc0vhjxTaGzZWZRT5QzCs9w3CGfdAildyFTsslyRAeQ9wi5Wn
-	 5q4Noa178TJqhpNFsVi2ftVFfaaxKyfMAIfkhlPUfQSH62cQkWMjf9KLrteKyvpsBT
-	 rcIf3k/ka5PLB8szcrh2qb0gIZyncH2v945JWCWQ=
+	b=WhJ7okqz6k6RBdV24ACHu58blP6IyVmXQld19ePRy+NYLnpL3aLfdzrcMy6OyxacF
+	 by3PrQ1uF4fXBGexFgvbCEeoC0BACRUxP/VAR5sIAIopqiHDXLALVYupUWSiM9B1Ja
+	 zdI5ZsLp/y04D7lJU2to33XLnK0S3EpKFH29ALb0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	McKenna Fan <blue_sun@tuta.io>,
-	Quinn Schive <quinnschive@hotmail.com>,
-	Bruno Filipe <bmilreu@gmail.com>,
-	Maciej Zonski <me@zonni.pl>,
-	Rishabh Jain <rishabh.jain1198@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 6.6 0639/1167] usb: pci-quirks: always assert xHCI OS ownership
-Date: Fri,  4 Dec 2026 19:01:06 +0900
-Message-ID: <20261204100718.702096064@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH 6.6 0630/1167] iio: hid-sensors: fix a division by zero
+Date: Fri,  4 Dec 2026 19:00:57 +0900
+Message-ID: <20261204100718.470174502@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,88 +69,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rishabh Jain <rishabh.jain1198@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 5550405351199fe78f4a3cd606c07f5ad7220e1b upstream.
+commit fd4c92bbd3a64556e81042ff8d30545b15a3b93a upstream.
 
-The xHCI ownership protocol requires the OS driver to assert the HC OS
-Owned semaphore before using the host controller, then wait for HC BIOS
-Owned to clear if firmware owns it.
+convert_to_vtf_format() divides the micro part of a value by
+10^(6 + exp).  The unit exponent of a HID field is a nibble and goes
+down to -8.  For -7 and -8 the argument of int_pow() is negative, which
+the unsigned parameter turns into a huge power of ten: 0 modulo 2^64.
+The division by it is a divide error.  The exponent comes from the report
+descriptor of the sensor hub, the value from a write to the hysteresis
+attribute of the IIO device.
 
-quirk_usb_handoff_xhci() currently asserts OS Owned only when BIOS Owned
-is already set. If firmware leaves BIOS Owned clear, Linux uses the xHC
-while both ownership semaphores remain clear.
+Multiply by 10^(-exp - 6) in these two cases.
 
-The timeout fallback also clears BIOS Owned using the original register
-value, which can clear OS Owned at the same time.
-
-On an AMD PROM21 xHCI controller (1022:43fc), this caused every S3
-resume to terminate Controller Restore State with USBSTS 0x401. Linux
-then reset the host controller, both root hubs and the USB Bluetooth
-adapter.
-
-The controller entered resume ready and halted with USBSTS 0x1.
-Endpoint state, 100 ms save/restore delays, scratchpads, the DCBAA,
-device contexts and command, event and transfer rings were verified not
-to cause the restore error.
-
-Across four S3 cycles, asserting only HC OS Owned changed USBLEGSUP from
-0x00000801 to 0x01000801 and eliminated the restore failure. Testing
-included the unmodified 7.1.8-ogc1.1.fc44.x86_64 distribution kernel
-using a test module that set the HC OS Owned semaphore. The same test
-was repeated after review with the same result. Clearing USBLEGCTLSTS
-was independently verified to be unnecessary.
-
-Always assert OS Owned for controllers using the standard xHCI handoff,
-and leave the existing TI/Renesas forced handoff unchanged. Keep OS
-Owned asserted after the standard handoff, including when forcing BIOS
-Owned clear after a timeout, to prevent firmware from reclaiming the
-controller during subsequent suspends.
-
-Fixes: 66d4eadd8d06 ("USB: xhci: BIOS handoff and HW initialization.")
-Cc: stable@vger.kernel.org
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Tested-by: McKenna Fan <blue_sun@tuta.io>
-Tested-by: Quinn Schive <quinnschive@hotmail.com>
-Tested-by: Bruno Filipe <bmilreu@gmail.com>
-Tested-by: Maciej Zonski <me@zonni.pl>
-Signed-off-by: Rishabh Jain <rishabh.jain1198@gmail.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261105175106.241182-4-mathias.nyman@linux.intel.com
+Fixes: 73c6768b710a ("iio: hid-sensors: Common attribute and trigger")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/pci-quirks.c |   13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ drivers/iio/common/hid-sensors/hid-sensor-attributes.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/host/pci-quirks.c
-+++ b/drivers/usb/host/pci-quirks.c
-@@ -1182,10 +1182,11 @@ static void quirk_usb_handoff_xhci(struc
- 			 && pdev->device == 0x0014)) {
- 		val = (val | XHCI_HC_OS_OWNED) & ~XHCI_HC_BIOS_OWNED;
- 		writel(val, base + ext_cap_offset);
--	}
--
--	/* If the BIOS owns the HC, signal that the OS wants it, and wait */
--	if (val & XHCI_HC_BIOS_OWNED) {
-+	} else {
-+		/*
-+		 * Perform the standard handoff and leave OS ownership set to
-+		 * keep the BIOS at bay during subsequent suspends.
-+		 */
- 		writel(val | XHCI_HC_OS_OWNED, base + ext_cap_offset);
- 
- 		/* Wait for 1 second with 10 microsecond polling interval */
-@@ -1197,7 +1198,9 @@ static void quirk_usb_handoff_xhci(struc
- 			dev_warn(&pdev->dev,
- 				 "xHCI BIOS handoff failed (BIOS bug ?) %08x\n",
- 				 val);
--			writel(val & ~XHCI_HC_BIOS_OWNED, base + ext_cap_offset);
-+			writel((val | XHCI_HC_OS_OWNED) &
-+			       ~XHCI_HC_BIOS_OWNED,
-+			       base + ext_cap_offset);
- 		}
- 	}
- 
+--- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
++++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
+@@ -137,7 +137,10 @@ static u32 convert_to_vtf_format(int siz
+ 	if (val1 < 0 || val2 < 0)
+ 		sign = -1;
+ 	exp = hid_sensor_convert_exponent(exp);
+-	if (exp < 0) {
++	if (exp < -6) {
++		value = abs(val1) * int_pow(10, -exp);
++		value += abs(val2) * int_pow(10, -exp - 6);
++	} else if (exp < 0) {
+ 		divisor = int_pow(10, 6 + exp);
+ 		value = abs(val1) * int_pow(10, -exp);
+ 		value += abs(val2) / divisor;
 
 
