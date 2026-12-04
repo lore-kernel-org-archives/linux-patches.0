@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387821;
-	b=gTTgeELUXGKHch1o8kF+opghZ5JrYwXQ0hXg0s6u0Yi9n+zMl6AV9HJmJgVk87+OJfyD
-	 Q83QGnfKPEl/S5TxWrKmROUS1jkbYz2WTpHgj7LBIs0Sz5gxfAfPlyMnbEyEBq1sYhvtb
-	 uUxvU0MGoTpz6XRLrUukaORuZuzGASDv3Qb4HS6/FC/AkblhZG8JnEV6UG2QjIo1LgmIC
-	 I5bMawUdx2LzofK0i1rnv2Rv0CWR4xyVrEqWw3K5+2DzOWCG15RtqK5CgRP8FgsmnOobr
-	 2aq5TG+ghOdN2JE5IwGqig35ML97aeEuJIAiMcrM5z6CZ+pfUkRtEjHwFVJP+0OJ4zA==
+	t=1796387824;
+	b=KkALZ8q9YNDieO8QYMog+5cN8Wdwco/0Zjz7rbBHE6mHAgovcwycj8Mg9HC2aYc7jCnB
+	 uRR/B4fmBfbAImzWNqjfrhPM3C7wFh5GnQ59XbSOFsP5ii7AdP2chjc/VXhb/oyVgFP3X
+	 dIn2TGlCWD1EQILQwFtJ3tn2Ng4u0gko7mD2h4lpirjsSvUNRToIVnPnn15iTrppUxewo
+	 wf/INRkWbjkG+H/EsIrHhh3qdJtVkpRmyj4g/h5Ivt7Fg0W6FFsAUxY9OSqRQ4ABs5cCS
+	 1I8swfwl/9FlmfoknG8ZiFU+WVLcHEQSYLas/rHXlBdtkhdldq6VRNm6FuRdaCUUOHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387824;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PAVbAsyX5tVIshVzOA29rRuJgrhMIHklBxXOvEG3IB4=;
-	b=OUA1hu2AQUWPHA4s54MNNqGIkfHcDM5gTkZ4Z+9QY5TdVW/yJYxOuHSG/D8lFgymPtXp
-	 9IbBl3Ec6+oXa/fnTk0xYZMkQ9S7W1XsqrhZtR7hA9PeXGaiIdV78fBaAx5TqPDO/+0WI
-	 skmzz+uz8BTPRnVeH8ZHVzdL8Zr5rmOKeYb8O+pI/zXHbEf3Zq82c9b3Pt9CaXBnfi2Yg
-	 eaYFEUv6K6zL9QXbuTnJrDtbFQG0L4fZQ9CUfFrzd10j2075tz8DT6VWCi4NHaw0n1p/d
-	 DVVidOUNt+APrnPgs14WCoFD3Q7xMqg5iN40zJAt6NCrWu40nGWrqiMNrPNiS6/FaQQ==
+	bh=4bmVWyAlJYoixPKOoBwGoBePH2u7pcFe5UkE3bw31hg=;
+	b=c9LuYAU0UG8Mlz4k8iZAinmSzvKlcbaD5Ky1E2be+HiBXZNmQ4ZlkHFH64siZuf1FNZO
+	 bSaivvNHnlncUqEa5SZNf0JHKXHyjmYidAXlI9vkskBy7yx78dekndAunk3qE3LdtkmaN
+	 Dh4hEH1LwoHKTyZMbNC4M+R+ZWmkqnDqE0bMu62uVqY0BJ/uxjKoz4llBkiXkcBx8uwNn
+	 RvB/1W1E7EEOx5uVm7PJ5B1HimOm41vzcfF36FPdVrthqMh+wAZSab25BjQ507iV1TKD7
+	 Nkve5CMeedQsi1jNuHovUeA3dJy8LAZoJW8PB36SdWcsyhLOMNPj70hXHS0OEFeGruQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfZoXHT2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v9YcA9+r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5EF606A322;
-	Fri,  4 Dec 2026 12:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C4D606A32C;
+	Fri,  4 Dec 2026 12:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfZoXHT2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5E91F000C2;
-	Fri,  4 Dec 2026 12:37:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v9YcA9+r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 622151F000C2;
+	Fri,  4 Dec 2026 12:37:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387821;
-	bh=PAVbAsyX5tVIshVzOA29rRuJgrhMIHklBxXOvEG3IB4=;
+	s=korg; t=1796387823;
+	bh=4bmVWyAlJYoixPKOoBwGoBePH2u7pcFe5UkE3bw31hg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vfZoXHT29xPWBUGt3P+UJuMv1HLdafHZPFfpMrwPO+6R3kFHq2NSbjdMptn5K5ADV
-	 jt4zrJXqwK0K37np2vzPuE3kChSqQ6IuHm/SvI1FqMBChgBKvcrEFi85C9ob2Ix4m2
-	 RW+7CJB3SsJOb9Oh0Wb85/BZiXcwQASwJ3sA6/n0=
+	b=v9YcA9+rnC0mQ7MduJVmCkxKOtOH4hA5H9p5xOTnRiNiWW0V2gCVp8HAEXWST+IO2
+	 Aiy25hTqkSPwFihFH7gxwJwXGjjiXGyhkuXHcuWYmX56xtZXjz50w+2hhaFYdkHJJ5
+	 RLQ8mvNWqGwj+EGshHVzGmYD1ySAq71lslWRtm5U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
 	Jassi Brar <jassisinghbrar@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0372/1059] mailbox: qcom-ipcc: Remove redundant mbox_controller_unregister() on probe failure
-Date: Fri,  4 Dec 2026 18:58:23 +0900
-Message-ID: <20261204100653.921524359@linuxfoundation.org>
+Subject: [PATCH 6.1 0373/1059] mailbox: arm_mhu_db: Remove redundant mbox_controller_unregister() on probe failure
+Date: Fri,  4 Dec 2026 18:58:24 +0900
+Message-ID: <20261204100653.947910863@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,50 +71,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
 
-[ Upstream commit da988ac6afe152f802140ccaa0ad5e8f675b8814 ]
+[ Upstream commit 8228ed61b6cbd6e79531c9ebfcad233c35eae562 ]
 
-qcom_ipcc_probe() registers the mailbox controller via
+mhu_db_probe() registers the mailbox controller via
 devm_mbox_controller_register(), which automatically calls
 mbox_controller_unregister() through devres when the device is removed
-or probe fails. If devm_request_irq() subsequently fails, the
-err_req_irq: label also manually calls mbox_controller_unregister(),
-resulting in a double call that corrupts the global mailbox controller
-list and causes a kernel panic.
+or probe fails. If devm_request_threaded_irq() subsequently fails in
+the channel setup loop, the error path also manually calls
+mbox_controller_unregister(), resulting in a double call that corrupts
+the global mailbox controller list and causes a kernel panic.
 
 Remove the redundant manual call and rely on devres for cleanup.
 
-Fixes: e9d50e4b4d04 ("mailbox: qcom-ipcc: Dynamic alloc for channel arrangement")
+Fixes: 7002ca237b21 ("mailbox: arm_mhu: Add ARM MHU doorbell driver")
 Signed-off-by: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
 Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
-[ sashal: Kept the existing braced dev_err() block in the IRQ failure path and only retargeted its goto to err_mbox, since the context differed from upstream's bare goto. ]
+[ sashal: Dropped the manual mbox_controller_unregister() call but kept the braces and dev_err() in the error block, since the dev_err() cleanup it depends on isn't present here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mailbox/qcom-ipcc.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/mailbox/arm_mhu_db.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
-index 7426fc5e02e4b..a9bc524719201 100644
---- a/drivers/mailbox/qcom-ipcc.c
-+++ b/drivers/mailbox/qcom-ipcc.c
-@@ -321,16 +321,13 @@ static int qcom_ipcc_probe(struct platform_device *pdev)
- 			       IRQF_NO_THREAD, name, ipcc);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "Failed to register the irq: %d\n", ret);
--		goto err_req_irq;
-+		goto err_mbox;
+diff --git a/drivers/mailbox/arm_mhu_db.c b/drivers/mailbox/arm_mhu_db.c
+index 27a510d469082..b6eeef867cbfc 100644
+--- a/drivers/mailbox/arm_mhu_db.c
++++ b/drivers/mailbox/arm_mhu_db.c
+@@ -319,7 +319,6 @@ static int mhu_db_probe(struct amba_device *adev, const struct amba_id *id)
+ 						IRQF_ONESHOT, "mhu_db_link", mhu);
+ 		if (err) {
+ 			dev_err(dev, "Can't claim IRQ %d\n", irq);
+-			mbox_controller_unregister(&mhu->mbox);
+ 			return err;
+ 		}
  	}
- 
- 	platform_set_drvdata(pdev, ipcc);
- 
- 	return 0;
- 
--err_req_irq:
--	if (ipcc->num_chans)
--		mbox_controller_unregister(&ipcc->mbox);
- err_mbox:
- 	irq_domain_remove(ipcc->irq_domain);
- 
 -- 
 2.53.0
 
