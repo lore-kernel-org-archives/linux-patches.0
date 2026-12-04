@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385957;
-	b=UjwpCLDO3sNar5cOBf5kA1H7XolU9nli8+5Z14mjZSQX6Ypx6kkdOZdpt+Z7HwW/RSD5
-	 nmtuM421d6HT4q01R/V7RA0PA1f0Eya7VDae9GH9CBlis1B6csTGh1by2IfnGnXp5rlZ4
-	 MB7r49/jGfVQq1wpqlfwNabTP+Lv9xImfwLL9Ray2uXVquBin04sQ7Cznt8HXu3c8I4l0
-	 vOC8JN7oTUlGww3+Gqr2MQnVZ8K/XTP4YOTfD2jxBnqQkl7/f1s7IoOJUTbd7ERpuGtyo
-	 DXhAbQyV1KY6BMuXFn5gWNb9Cys8SeBQtuHkSqawVXE8COGYz+aWHqi0H1Yt2EN20VA==
+	t=1796385959;
+	b=MIWcpfVXPHwoFStxEbAtm1v8gB7moiaGCGx10nJGz0Lj/clYDKuZ5E1hmZcqkXGBLZSy
+	 byrX1eoyiKg1voRm0F557CkKq+1LNJEh942KEGa0C3KaAvyf6l9CV4mJ9PNePKBUCWGnD
+	 8b5UNSAarQfCxXKfjY2hVTWe1lyRi7kHlcWNgrHP1O0/Vc2cQ/oS6mJoNZ68L05ofvT89
+	 RvwkYBm5mCSZG0e6E9bpUmyBKGN3N80ap3SvKh/MC9+m9sUHo0vWAsLGtiWURB789fCJh
+	 OKhQmakVxvtXLPBPJZx/IqWCYYINYchIuJt6MekDzLpSKbY0XsMG0H8tDtLQEsKtmNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385959;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t+xx35XNXVDDShtS5A1T4Z9tMbQxnrmg+LtQTi9ViXE=;
-	b=t/37FnjR65sVMRsFi+9GIduct34GH7K3jWMwXEmaYXB5w1wkYM0QbKOJBrJbvgJwp64s
-	 HUuo81ijgGkxsQzJAJDMtUIhxtu/lr8gKAiy/oWdeZ9untp0n+IwSA5Kei/GivjmpBcjk
-	 h94hpMocFz2S6WnqoK7dCL7mAucsBotSDk3TIz83Nfv6D0qDCd6eBvA6rqwZQZcwFgdh1
-	 BmifHU0xhvNUuIv6tRt+ywrJ/qpRqDKnLLtVvBY1r6xswnxvU9vRu16yLyLCA2m/o2sbK
-	 nkT+08qKDzm5jAhKwLX4c434ANvVXSpqIrFhQ+HZJkdtIVYce27p5rKXk1f2gaIrYyw==
+	bh=/vfXaA3HrJ4A7tdb4YB52K/5bOmY63ZpNF9Ipt2TZ/4=;
+	b=Xy1nnTCEwGFjDJnGr5W40fWMFPdo3gbHFjZyeRy25ElUuwbX9J2sNQd0Ig6EPjYc3P2o
+	 bxn5NUjEMbes8HvV+io/ZiawbRl/6vZQC4e90izWwjhaZT3EG2S/PKUY9T9M+MGUv17gT
+	 igdMAtEc1tq5w4Ual9Tn6a5Oqt4JB9VPCL8C4gSw0zOOA2kiFMTHeGjS5sMPLP/K2coMt
+	 LXjUQQc2djiPcsrWTySdd3sq5fitMXiwWmPpjghe28ZPlQjTS/kUbOwEU2dYRzHjIOY2W
+	 z+OmyWdOG+nEAHvl/N3RwyyWSVpFgbuINHgaH1sOzuZioh63HTlzEMbqi+MWCDh9K3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XCY1Jwln;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1W6UIXNV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A37606A32C;
-	Fri,  4 Dec 2026 12:05:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D148606A322;
+	Fri,  4 Dec 2026 12:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XCY1Jwln
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C3421F000C2;
-	Fri,  4 Dec 2026 12:05:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1W6UIXNV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E481F000CE;
+	Fri,  4 Dec 2026 12:05:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385957;
-	bh=t+xx35XNXVDDShtS5A1T4Z9tMbQxnrmg+LtQTi9ViXE=;
+	s=korg; t=1796385959;
+	bh=/vfXaA3HrJ4A7tdb4YB52K/5bOmY63ZpNF9Ipt2TZ/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XCY1JwlniuXx+zLiNGtUzYqquQ3YubSWqgfCozwGM/P56R3OhNPA9rM+srEv17HDp
-	 E6lZ9kNe/X+XnykFNJSuE+F4I++MaPhEOrezu//rx9XApyWPLiPKUyqIqQTkrJ1Lo7
-	 ljUM+/WKsE/e+HKxNKwlIkdg+lvXYPol3DpZJh58=
+	b=1W6UIXNVIv39q33cAJAEpeQjlETtDftSVLmSq9a6tlRwJlZqK75WhkKXoOlBZNlhO
+	 sHJNkbx+heHJaatT7/suBEuWGDmh5CiWe7RT6ExX66ZMdwg1ObiXGL6eXBRWMf/FmZ
+	 mO6dqxjFURrhi9H+nQ5Rnmw0Ju1vBq5QnokKlLag=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Kayra Cizmeci <kayracizmeci@gmail.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0723/1167] net: gro: do not undo remote checksum offload on merged packets
-Date: Fri,  4 Dec 2026 19:02:30 +0900
-Message-ID: <20261204100720.906465722@linuxfoundation.org>
+Subject: [PATCH 6.6 0724/1167] sched/core: Fix cpuset_mutex double unlock in __sched_setscheduler()
+Date: Fri,  4 Dec 2026 19:02:31 +0900
+Message-ID: <20261204100720.931089191@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,105 +73,169 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Andrea Parri <parri.andrea@gmail.com>
 
-[ Upstream commit c817ec1b06875b98460fbd19591be541bc3fa924 ]
+[ Upstream commit f7141257dd67d4936f906a6cfd1d0007721f6898 ]
 
-skb_gro_flush_final_remcsum() calls skb_gro_remcsum_cleanup() to undo
-the checksum adjustment done by skb_gro_remcsum_process() when the
-packet was not consumed by GRO.
+A sched_setattr() with SCHED_FLAG_KEEP_POLICY on a SCHED_DEADLINE task
+unlocks cpuset_mutex twice if the task's policy changes concurrently:
 
-When the inner handler merged the packet (NAPI_GRO_CB(skb)->same_flow
-is set), grc->offset can no longer be trusted:
+  WARNING: bad unlock balance detected!
+  7.4.0-rc1 #1 Not tainted
+  -------------------------------------
+  repro/126 is trying to release lock (cpuset_mutex) at:
+  [<ffffffff9a17cacc>] __sched_setscheduler+0x9cc/0xc40
+  but there are no more locks to release!
+  ...
+  Call Trace:
+   print_unlock_imbalance_bug.part.0+0xfb/0x110
+   lock_release+0x286/0x2e0
+   __mutex_unlock_slowpath+0x1a/0x400
+   __sched_setscheduler+0x9cc/0xc40
+   __x64_sys_sched_setattr+0xa3/0x1b0
+   do_syscall_64+0x106/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-- skb_gro_receive() either gives the frags or the head of the skb
-  to the held packet, or uses __skb_pull(skb, offset) before adding
-  the skb to the frag_list of the held packet.
+__sched_setscheduler() samples p->policy before taking any lock, and
+restarts from the recheck label if p->policy differs under the rq lock.
+The restart drops cpuset_mutex but leaves cpuset_locked set, so a pass
+that no longer needs the mutex still unlocks it on its way out:
 
-- skb_gro_receive_list() uses skb_pull(skb, skb_gro_offset(skb)).
+  CPU 1                                CPU 2
+  __sched_setscheduler(KEEP_POLICY)
+    policy = p->policy /* DEADLINE */
+                                       __sched_setscheduler(SCHED_OTHER)
+                                         p->policy = SCHED_OTHER
+    cpuset_locked = true
+    cpuset_lock()
+    rq = task_rq_lock(p)
+    oldpolicy != p->policy
+      cpuset_unlock()
+      goto recheck
+    /* no cpuset_lock() this time */
+    ...
+    if (cpuset_locked)
+      cpuset_unlock()
 
-grc->offset is relative to the original skb->data, so the 2-byte
-read-modify-write done by skb_gro_remcsum_cleanup() can land in
-the payload of a packet which now belongs to the GRO packet.
-pskb_may_pull() can also be called on this frag_list member.
+Without CONFIG_DEBUG_MUTEXES, or CONFIG_DEBUG_RT_MUTEXES on PREEMPT_RT,
+nothing warns. The second unlock still clears the owner field regardless
+of who holds the mutex, so another task can lose cpuset_mutex inside its
+critical section. Entering SCHED_DEADLINE needs CAP_SYS_NICE, but a
+racing caller that owns the task does not need it if it samples a policy
+other than SCHED_DEADLINE.
 
-With fraglist GRO, this can also be a use-after-free:
-pskb_may_pull(skb, skb_gro_offset(skb)) in skb_gro_receive_list()
-or udp_gro_receive_segment() releases the first page fragment if it
-only contains headers. NAPI_GRO_CB(skb)->frag0 and frag0_len are not
-updated, so skb_gro_remcsum_cleanup() takes the fast path and writes
-through frag0 into a page the skb no longer holds a reference on.
-The non merged case, where frag0 is used after this pull, is handled
-in the following patch.
+Clear cpuset_locked when dropping the mutex for the restart. This should be
+safe because the flag is only tested on the paths leaving the next pass,
+after that pass has set it again if it took the mutex.
 
-For skbs merged by skb_gro_receive(), the cleanup can be skipped:
-the skb is freed, or its headers are rebuilt from the head skb in
-skb_segment().
+The following program, run as root, reproduces the splat, which no longer
+appears with this applied. On PREEMPT_RT it crashes the kernel within
+seconds, which this also fixes:
 
-Fraglist members keep their own inner headers, as skb_segment_list()
-only copies the link-layer and tunnel headers from the head skb.
-Their checksum can not be right in all cases: a packet forwarded with
-its tunnel header needs the original value, while a VXLAN packet
-decapsulated locally needs the adjusted one, as vxlan_remcsum() only
-adjusts the head skb. Make skb_gro_receive_list() refuse packets with
-skb->remcsum_offload set, so that fraglist members never carry an
-adjusted checksum.
+  #define _GNU_SOURCE
+  #include <pthread.h>
+  #include <stdint.h>
+  #include <sys/syscall.h>
+  #include <unistd.h>
 
-This affects VXLAN (VXLAN_F_REMCSUM_NOPARTIAL) and GUE
-(FOU_F_REMCSUM_NOPARTIAL).
+  struct attr {
+      uint32_t size, policy;
+      uint64_t flags;
+      int32_t nice;
+      uint32_t prio;
+      uint64_t runtime, deadline, period;
+  };
 
-This was found while fixing a report from Taesoo Kim and Cen Zhang,
-who used LLM assisted code analysis and provided reproducers.
+  static volatile int stop;
+  static volatile pid_t target;
 
-Fixes: 26c4f7da3e41 ("net: Fix remcsum in GRO path to not change packet")
+  static void set(struct attr a)
+  {
+      a.size = sizeof(a);
+      syscall(SYS_sched_setattr, target, &a, 0);
+  }
+
+  static void *sleeper(void *arg)
+  {
+      target = syscall(SYS_gettid);
+      while (!stop)
+          usleep(1000);
+      return arg;
+  }
+
+  static void *switcher(void *arg)
+  {
+      while (!stop) {
+          /* SCHED_DEADLINE, 2us every 1s */
+          set((struct attr){ .policy = 6, .runtime = 2000,
+                             .deadline = 1000000000,
+                             .period = 1000000000 });
+          set((struct attr){ .policy = 0 }); /* SCHED_OTHER */
+      }
+      return arg;
+  }
+
+  static void *racer(void *arg)
+  {
+      /* KEEP_POLICY | KEEP_PARAMS */
+      while (!stop)
+          set((struct attr){ .flags = 0x18 });
+      return arg;
+  }
+
+  int main(void)
+  {
+      pthread_t t[5];
+      int i;
+
+      pthread_create(&t[0], NULL, sleeper, NULL);
+      while (!target)
+          usleep(100);
+      pthread_create(&t[1], NULL, switcher, NULL);
+      for (i = 2; i < 5; i++)
+          pthread_create(&t[i], NULL, racer, NULL);
+      sleep(30);
+      stop = 1;
+      for (i = 0; i < 5; i++)
+          pthread_join(t[i], NULL);
+      return 0;
+  }
+
+An LLM helped find the PREEMPT_RT crash and write this patch and its test.
+
+Fixes: 111cd11bbc54 ("sched/cpuset: Bring back cpuset_mutex")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Reviewed-by: Waiman Long <longman@redhat.com>
+Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261104151042.1157782-2-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: adjusted the placement of the remcsum_offload check in skb_gro_receive_list() because this tree lacks the pskb_may_pull() call that upstream has there (the pull is in the UDP caller). ]
+Link: https://sashiko.dev/#/patchset/20261016062629.2102883-1-sh_def%40163.com
+Link: https://patch.msgid.link/20261102134606.242743-1-parri.andrea@gmail.com
+[ sashal: Applied the same one-hunk change to __sched_setscheduler() in kernel/sched/core.c, since the upstream file for that function doesn't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/gro.h | 8 +++++++-
- net/core/gro.c    | 7 +++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ kernel/sched/core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/gro.h b/include/net/gro.h
-index 439aa18578f69..886e267528d26 100644
---- a/include/net/gro.h
-+++ b/include/net/gro.h
-@@ -352,7 +352,13 @@ static inline void skb_gro_remcsum_cleanup(struct sk_buff *skb,
- 	void *ptr;
- 	size_t plen = grc->offset + sizeof(u16);
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index ae06385109049..d777139c7a909 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -7810,8 +7810,10 @@ static int __sched_setscheduler(struct task_struct *p,
+ 	if (unlikely(oldpolicy != -1 && oldpolicy != p->policy)) {
+ 		policy = oldpolicy = -1;
+ 		task_rq_unlock(rq, p, &rf);
+-		if (cpuset_locked)
++		if (cpuset_locked) {
+ 			cpuset_unlock();
++			cpuset_locked = false;
++		}
+ 		goto recheck;
+ 	}
  
--	if (!grc->delta)
-+	/* Once merged, grc->offset can not be trusted: the frags or head
-+	 * of this skb now belong to the GRO packet, or skb->data was pulled
-+	 * past the headers before adding it to a frag_list.
-+	 * skb_gro_receive_list() does not merge packets with an adjusted
-+	 * checksum, other merged packets do not use their headers anymore.
-+	 */
-+	if (!grc->delta || NAPI_GRO_CB(skb)->same_flow)
- 		return;
- 
- 	ptr = skb_gro_header(skb, plen, grc->offset);
-diff --git a/net/core/gro.c b/net/core/gro.c
-index 755496f53415e..4a5822591a7de 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -244,6 +244,13 @@ int skb_gro_receive_list(struct sk_buff *p, struct sk_buff *skb)
- 		     NAPI_GRO_CB(skb)->flush))
- 		return -E2BIG;
- 
-+	/* Fraglist members keep their own headers. Their checksum can not
-+	 * be right both for a forwarded packet and for a decapsulated one,
-+	 * if remote checksum offload adjusted it.
-+	 */
-+	if (unlikely(skb->remcsum_offload))
-+		return -EINVAL;
-+
- 	if (NAPI_GRO_CB(p)->last == p)
- 		skb_shinfo(p)->frag_list = skb;
- 	else
 -- 
 2.53.0
 
