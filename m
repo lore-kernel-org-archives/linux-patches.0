@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384335;
-	b=xxcV6egLXdeTu0NxxF/XTr8vmzhkLdcZr4xvUgCoMsBYm1ER+DldYHcs1B+4NLgDycx6
-	 92peiZqud7blM1p1mwd+3cqtH73bW56M5OtU/EejyAJBhiLn0XYDoMnsccxFtYcc7Eic7
-	 J9u5Y60KWknPot2f9zYdTHbS5L/ISbiAeMxwm3D6yi07EVSkyHenkQNC84kK2Je6nXKY6
-	 G421H5Zd0S7DdeWKs333xkT/B39cihjXFuL+etITWAuW4E50pJeJUZcGJeURNfZqAtx7j
-	 l6Hr53i8agZOo1DTgLDY7hbj2isqVG24iCVDc/e6UMHpdexFrcCHLlbnsv00lyvYWig==
+	t=1796384338;
+	b=olIcMsXGxOmOz3bCNIjbX8jFUw1goxLaGDKlpAJJdrIxZ/e0I+IL34bCj+eUYtQT2DvG
+	 99xbB9NHfopXhuQY2VmrNjxAkNQn8E+lkJdL0vjmyBxHaGgv/7akkts+CwPh2rpTnqAlN
+	 TLkFrD1dx8Xfyllvpwz+wV0r2L8QCNGLM3gUAk/nrD2cP3hZ9recid/BPSOUZidFe03VQ
+	 KmS2xRhxeIgRhXE5wydsrxzMErzgb1uhU6GhxYQfak325FiBcXUEx8DWjKOHNCDYvRl2u
+	 6z8H+kyRRWSwqgSBFOQv6T1a02IHf7EE0IG3sEJXdUykVEqhZfRq0E1xQ1ntrA6uikw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384338;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YNbOlDNHbcvNLCqXfnHBTfMiv7WhEKULe0SAA6QeyW8=;
-	b=MY7+BAhJBjglVl0V3gIOlrr9HZm90AEnJaqJ5XIEUCbs8N83iX/vS1Tmvf2Rt7Ncprau
-	 7vDTkxFsWc6XSIKYtpBXoM4oYHPXpKNK1prnQWMkFQdSsIDJKiq97Yrg3Jk1tUeHn/V2K
-	 t2wS6uUvDs6whGH5VCtEodKmZiHP4fHQjxudnl/RridOn9ZnRbYraFTnrcmtsJlbDrPbA
-	 OFZqJcNZp9nXPUSab8PdTPLbGHThjE3fYkPB2FPhFKvg35m0esJaQelFjFsPQVtR9/F3k
-	 GDq5Y3qVsa0wHOys1q/Vw9kRWJW6xI8waM05XJSsmdM9/6Rfg8iaHeiXyY3VJYe+tSA==
+	bh=xmjsTmorRPT0EewMAva+JiKEejsnVgvdq7HYZLzF5Ko=;
+	b=QeUYVEiTuYoMRP/sxFpyKaWO1MpXfBDy9XJ8tBxcKSu3JcC+6WkTUWNhcczk/KsINj7F
+	 J3Yx5juJiH3AAzverFYj0K57i4h1hdw7z7+6L94CeP0c/xZ0n/uUZVGUKYeRUCunUus35
+	 lOLKgbAe0/iXf82GPJREejeVTWu8EkEeisHKTi9nJT4xGcCRGerZlpAZHrVx5Motgvj0N
+	 lccFKO7AjMEaDP/NQW3RQIqGi24Pzu1lgBnpUiqCUFGSpfTzErelpGudk8acpKaxc7NLF
+	 702rSfOATb6ZWmkp68rcnzHc0YOO8nvH8cZJMeGKH7zTXC1O7M5JzDIk+6Zm2nHGuEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AQrQudx6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uqXfkKIo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4EA606A32C;
-	Fri,  4 Dec 2026 11:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C54606A322;
+	Fri,  4 Dec 2026 11:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AQrQudx6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394381F00897;
-	Fri,  4 Dec 2026 11:38:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uqXfkKIo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2711F000C2;
+	Fri,  4 Dec 2026 11:38:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384335;
-	bh=YNbOlDNHbcvNLCqXfnHBTfMiv7WhEKULe0SAA6QeyW8=;
+	s=korg; t=1796384337;
+	bh=xmjsTmorRPT0EewMAva+JiKEejsnVgvdq7HYZLzF5Ko=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AQrQudx6RKeyraFqIq0y3GceKl+fcR53qlxMdO3ZDibD+7PXjJZ5lO5xTrwFmITo3
-	 3F0oz7mYM9AV4xOEpftQa0kVCOrjhLWUqy4enhumd4/s1Q07FHs0Rwot8ifJsV0Cj4
-	 GNAYrvPccAQR6GTKMT5X2wOyX9Fhva4AIRNfSk2Q=
+	b=uqXfkKIo4+zxeqo1iClMPB49ai7GZzg5xXVz5BWLad/Hbj273CuDLmSTMP5z0VR7F
+	 gZtHTTuvakwd1bQQWNr/dWnTpvoFURtQwtkfpdC4j/NxxW0t3OOPyvHBGV0GCwwZIv
+	 rktvSNx9IuOc9CgDd3W2dbJFudhAsvfPkRizm7v0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guillaume Nault <gnault@redhat.com>,
-	David Ahern <dsahern@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Xiang Mei <xmei5@asu.edu>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0074/1167] ipv4: Convert ip_route_input_noref() to dscp_t.
-Date: Fri,  4 Dec 2026 18:51:41 +0900
-Message-ID: <20261204100704.006706864@linuxfoundation.org>
+Subject: [PATCH 6.6 0075/1167] bpf: Reset skb->cb after an lwt prog pushes an IP header
+Date: Fri,  4 Dec 2026 18:51:42 +0900
+Message-ID: <20261204100704.033368411@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,206 +69,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guillaume Nault <gnault@redhat.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 66fb6386d358a04edd5c640e38b4a02b323b89d8 ]
+[ Upstream commit b3ad42f6183286ab376389a5d26edf7ee3bdba27 ]
 
-Pass a dscp_t variable to ip_route_input_noref(), instead of a plain
-u8, to prevent accidental setting of ECN bits in ->flowi4_tos.
+IPCB(skb)->opt holds the offsets from the network header to the IPv4
+options. But bpf_lwt_push_ip_encap() moves the network header and does not
+change IPCB(skb). Then ip_forward_options() and __ip_options_echo() use the
+old offsets on the pushed header. Thus the kernel corrupts the skb and the
+stack. If the family changes, the kernel also reads IP6CB(skb) as
+IPCB(skb), or the reverse. With CONFIG_IPV6_MIP6, it reads IPSKB_FORWARDED
+as frag_max_size and adds a needless fragment header.
 
-Callers of ip_route_input_noref() to consider are:
+Reset skb->cb after the prog. bpf_lwt_push_ip_encap() cannot do it, because
+bpf_prog_run_save_cb() can restore skb->cb. For IPv4 in IPv4, clear
+IPCB(skb)->opt as ip_tunnel_xmit() does. If the family changes, clear the
+cb of the new family but keep iif, because ip6_forward() gets the input
+device from it. Behind a VRF, skb->skb_iif is the VRF device and cannot
+replace iif. Do nothing for IPv6 in IPv6, as in seg6_do_srh_encap().
 
-  * arp_process() in net/ipv4/arp.c. This function sets the tos
-    parameter to 0, which is already a valid dscp_t value, so it
-    doesn't need to be adjusted for the new prototype.
+Do the reset in bpf_input() only after a push. Without a push,
+ip_forward_options() needs the offsets. Do it in bpf_xmit() before each
+reroute, because an lwt_xmit prog can also change the options. Thus after a
+reroute without a push, ip_options_fragment() leaves the options in all
+fragments, and ICMP errors echo none. After BPF_OK or BPF_REDIRECT the skb
+goes to a device, thus bpf_xmit() does no reset. The inner IPv4 checksum
+can still be wrong after ip_rcv_options() changes an option.
 
-  * ip_route_input(), which already has a dscp_t variable to pass as
-    parameter. We just need to remove the inet_dscp_to_dsfield()
-    conversion.
-
-  * ipvlan_l3_rcv(), bpf_lwt_input_reroute(), ip_expire(),
-    ip_rcv_finish_core(), xfrm4_rcv_encap_finish() and
-    xfrm4_rcv_encap(), which get the DSCP directly from IPv4 headers
-    and can simply use the ip4h_dscp() helper.
-
-While there, declare the IPv4 header pointers as const in
-ipvlan_l3_rcv() and bpf_lwt_input_reroute().
-Also, modify the declaration of ip_route_input_noref() in
-include/net/route.h so that it matches the prototype of its
-implementation in net/ipv4/route.c.
-
-Signed-off-by: Guillaume Nault <gnault@redhat.com>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Link: https://patch.msgid.link/a8a747bed452519c4d0cc06af32c7e7795d7b627.1727807926.git.gnault@redhat.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: b3ad42f61832 ("bpf: Reset skb->cb after an lwt prog pushes an IP header")
+Fixes: 52f278774e79 ("bpf: implement BPF_LWT_ENCAP_IP mode in bpf_lwt_push_encap")
+Reported-by: Xiang Mei <xmei5@asu.edu>
+Suggested-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101190535.1454146-23-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ipvlan/ipvlan_l3s.c | 6 ++++--
- include/net/route.h             | 7 +++----
- net/core/lwt_bpf.c              | 5 +++--
- net/ipv4/ip_fragment.c          | 4 ++--
- net/ipv4/ip_input.c             | 2 +-
- net/ipv4/route.c                | 6 +++---
- net/ipv4/xfrm4_input.c          | 2 +-
- net/ipv4/xfrm4_protocol.c       | 2 +-
- 8 files changed, 18 insertions(+), 16 deletions(-)
+ net/core/lwt_bpf.c | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/drivers/net/ipvlan/ipvlan_l3s.c b/drivers/net/ipvlan/ipvlan_l3s.c
-index ca35a50bb6405..7c017fe35522a 100644
---- a/drivers/net/ipvlan/ipvlan_l3s.c
-+++ b/drivers/net/ipvlan/ipvlan_l3s.c
-@@ -2,6 +2,8 @@
- /* Copyright (c) 2014 Mahesh Bandewar <maheshb@google.com>
-  */
- 
-+#include <net/ip.h>
-+
- #include "ipvlan.h"
- 
- static unsigned int ipvlan_netid __read_mostly;
-@@ -48,11 +50,11 @@ static struct sk_buff *ipvlan_l3_rcv(struct net_device *dev,
- 	switch (proto) {
- 	case AF_INET:
- 	{
--		struct iphdr *ip4h = ip_hdr(skb);
-+		const struct iphdr *ip4h = ip_hdr(skb);
- 		int err;
- 
- 		err = ip_route_input_noref(skb, ip4h->daddr, ip4h->saddr,
--					   ip4h->tos, sdev);
-+					   ip4h_dscp(ip4h), sdev);
- 		if (unlikely(err))
- 			goto out;
- 		break;
-diff --git a/include/net/route.h b/include/net/route.h
-index 7f37b8b96c920..9a634104b9bf9 100644
---- a/include/net/route.h
-+++ b/include/net/route.h
-@@ -187,8 +187,8 @@ static inline struct rtable *ip_route_output_gre(struct net *net, struct flowi4
- int ip_mc_validate_source(struct sk_buff *skb, __be32 daddr, __be32 saddr,
- 			  u8 tos, struct net_device *dev,
- 			  struct in_device *in_dev, u32 *itag);
--int ip_route_input_noref(struct sk_buff *skb, __be32 dst, __be32 src,
--			 u8 tos, struct net_device *devin);
-+int ip_route_input_noref(struct sk_buff *skb, __be32 daddr, __be32 saddr,
-+			 dscp_t dscp, struct net_device *dev);
- int ip_route_use_hint(struct sk_buff *skb, __be32 dst, __be32 src,
- 		      u8 tos, struct net_device *devin,
- 		      const struct sk_buff *hint);
-@@ -199,8 +199,7 @@ static inline int ip_route_input(struct sk_buff *skb, __be32 dst, __be32 src,
- 	int err;
- 
- 	rcu_read_lock();
--	err = ip_route_input_noref(skb, dst, src, inet_dscp_to_dsfield(dscp),
--				   devin);
-+	err = ip_route_input_noref(skb, dst, src, dscp, devin);
- 	if (!err) {
- 		skb_dst_force(skb);
- 		if (!skb_dst(skb))
 diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index 87a892c1a587b..ed5bafe584128 100644
+index ed5bafe584128..fde1b4a2f4aac 100644
 --- a/net/core/lwt_bpf.c
 +++ b/net/core/lwt_bpf.c
-@@ -10,6 +10,7 @@
- #include <linux/bpf.h>
- #include <net/lwtunnel.h>
- #include <net/gre.h>
-+#include <net/ip.h>
- #include <net/ip6_route.h>
- #include <net/ipv6_stubs.h>
- 
-@@ -89,12 +90,12 @@ static int bpf_lwt_input_reroute(struct sk_buff *skb)
- 
- 	if (skb->protocol == htons(ETH_P_IP)) {
- 		struct net_device *dev = skb_dst(skb)->dev;
--		struct iphdr *iph = ip_hdr(skb);
-+		const struct iphdr *iph = ip_hdr(skb);
- 
- 		dev_hold(dev);
- 		skb_dst_drop(skb);
- 		err = ip_route_input_noref(skb, iph->daddr, iph->saddr,
--					   iph->tos, dev);
-+					   ip4h_dscp(iph), dev);
- 		dev_put(dev);
- 	} else if (skb->protocol == htons(ETH_P_IPV6)) {
- 		skb_dst_drop(skb);
-diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 0dd8baacc0c89..e9f3dd9880d0f 100644
---- a/net/ipv4/ip_fragment.c
-+++ b/net/ipv4/ip_fragment.c
-@@ -168,8 +168,8 @@ static void ip_expire(struct timer_list *t)
- 
- 	/* skb has no dst, perform route lookup again */
- 	iph = ip_hdr(head);
--	err = ip_route_input_noref(head, iph->daddr, iph->saddr,
--					   iph->tos, head->dev);
-+	err = ip_route_input_noref(head, iph->daddr, iph->saddr, ip4h_dscp(iph),
-+				   head->dev);
- 	if (err)
- 		goto out;
- 
-diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
-index 5e9c8156656a7..94eaa6611772a 100644
---- a/net/ipv4/ip_input.c
-+++ b/net/ipv4/ip_input.c
-@@ -363,7 +363,7 @@ static int ip_rcv_finish_core(struct net *net, struct sock *sk,
- 	 */
- 	if (!skb_valid_dst(skb)) {
- 		err = ip_route_input_noref(skb, iph->daddr, iph->saddr,
--					   iph->tos, dev);
-+					   ip4h_dscp(iph), dev);
- 		if (unlikely(err))
- 			goto drop_error;
- 	} else {
-diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index d163ae06cf8c6..dc141635d4e0a 100644
---- a/net/ipv4/route.c
-+++ b/net/ipv4/route.c
-@@ -2544,14 +2544,14 @@ static int ip_route_input_rcu(struct sk_buff *skb, __be32 daddr, __be32 saddr,
+@@ -84,6 +84,32 @@ static int run_lwt_bpf(struct sk_buff *skb, struct bpf_lwt_prog *lwt,
+ 	return ret;
  }
  
- int ip_route_input_noref(struct sk_buff *skb, __be32 daddr, __be32 saddr,
--			 u8 tos, struct net_device *dev)
-+			 dscp_t dscp, struct net_device *dev)
++/*
++ * skb->cb still describes the IP header that was the first one before the
++ * prog ran. The option offsets in IPCB(skb)->opt are wrong for a pushed
++ * header, and a header of the other family needs the other layout. iif
++ * stays: behind a VRF skb->skb_iif is the L3 master and not the port.
++ * bpf_lwt_push_encap() cannot do this, because bpf_prog_run_save_cb() can
++ * restore skb->cb after the prog.
++ */
++static void bpf_lwt_reset_cb(struct sk_buff *skb, __be16 proto)
++{
++	int iif;
++
++	if (skb->protocol == proto) {
++		if (proto == htons(ETH_P_IP))
++			memset(&IPCB(skb)->opt, 0, sizeof(IPCB(skb)->opt));
++	} else if (skb->protocol == htons(ETH_P_IP)) {
++		iif = IP6CB(skb)->iif;
++		memset(IPCB(skb), 0, sizeof(*IPCB(skb)));
++		IPCB(skb)->iif = iif;
++	} else {
++		iif = IPCB(skb)->iif;
++		memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
++		IP6CB(skb)->iif = iif;
++	}
++}
++
+ static int bpf_lwt_input_reroute(struct sk_buff *skb)
  {
- 	struct fib_result res;
- 	int err;
+ 	int err = -EINVAL;
+@@ -116,6 +142,8 @@ static int bpf_lwt_input_reroute(struct sk_buff *skb)
+ static int bpf_input(struct sk_buff *skb)
+ {
+ 	struct dst_entry *dst = skb_dst(skb);
++	__be16 proto = skb->protocol;
++	unsigned int len = skb->len;
+ 	struct bpf_lwt *bpf;
+ 	int ret;
  
--	tos &= INET_DSCP_MASK;
- 	rcu_read_lock();
--	err = ip_route_input_rcu(skb, daddr, saddr, tos, dev, &res);
-+	err = ip_route_input_rcu(skb, daddr, saddr, inet_dscp_to_dsfield(dscp),
-+				 dev, &res);
- 	rcu_read_unlock();
- 
- 	return err;
-diff --git a/net/ipv4/xfrm4_input.c b/net/ipv4/xfrm4_input.c
-index 94fbcf4879fe6..c2f22d4f55fdf 100644
---- a/net/ipv4/xfrm4_input.c
-+++ b/net/ipv4/xfrm4_input.c
-@@ -31,7 +31,7 @@ static inline int xfrm4_rcv_encap_finish(struct net *net, struct sock *sk,
- 		const struct iphdr *iph = ip_hdr(skb);
- 
- 		if (ip_route_input_noref(skb, iph->daddr, iph->saddr,
--					 iph->tos, skb->dev))
-+					 ip4h_dscp(iph), skb->dev))
- 			goto drop;
+@@ -124,6 +152,9 @@ static int bpf_input(struct sk_buff *skb)
+ 		ret = run_lwt_bpf(skb, &bpf->in, dst, NO_REDIRECT);
+ 		if (ret < 0)
+ 			return ret;
++		/* An lwt_in prog can change the length only with a push. */
++		if (skb->len != len)
++			bpf_lwt_reset_cb(skb, proto);
+ 		if (ret == BPF_LWT_REROUTE)
+ 			return bpf_lwt_input_reroute(skb);
  	}
- 
-diff --git a/net/ipv4/xfrm4_protocol.c b/net/ipv4/xfrm4_protocol.c
-index b146ce88c5d0c..4ee624d8e66fc 100644
---- a/net/ipv4/xfrm4_protocol.c
-+++ b/net/ipv4/xfrm4_protocol.c
-@@ -76,7 +76,7 @@ int xfrm4_rcv_encap(struct sk_buff *skb, int nexthdr, __be32 spi,
- 		const struct iphdr *iph = ip_hdr(skb);
- 
- 		if (ip_route_input_noref(skb, iph->daddr, iph->saddr,
--					 iph->tos, skb->dev))
-+					 ip4h_dscp(iph), skb->dev))
- 			goto drop;
- 	}
- 
+@@ -303,6 +334,8 @@ static int bpf_xmit(struct sk_buff *skb)
+ 		case BPF_REDIRECT:
+ 			return LWTUNNEL_XMIT_DONE;
+ 		case BPF_LWT_REROUTE:
++			/* An lwt_xmit prog can also write to the options. */
++			bpf_lwt_reset_cb(skb, proto);
+ 			return bpf_lwt_xmit_reroute(skb);
+ 		default:
+ 			return ret;
 -- 
 2.53.0
 
