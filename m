@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388719;
-	b=dXedg888QDLMYt6pPObDJKXi2fnyqoH2kcmBSCWRz+u7UzeTH/vIOQBAPbBqQic8dtFh
-	 /jBjbRKxGBNAvgrfJ/JZHZRk9O5/PqyWbs+8i31f9dKOMZIhHcgtrL1U6vAYJaKlYJAMo
-	 SaXlKXJWsnzvlGztWPm14B8OrMdEknUdZTYjAnRadb05gQlgfChX0S4Tr3BoXgwjXfY6o
-	 OsF990FTWHxnOID2xzsWJD7+e1mpl9kt2kg4P8ZkHzvvWZHyN6u6kQmem1ZTrv7hgjBnM
-	 7PrhVUYDOO2aoLrElQ5YvrC8JHxJ4eTev+JDM1KhbcvbdoXUn1200mQTDEd88d7RIEg==
+	t=1796388722;
+	b=hTqSliycZCM7oaeK9DxhQuAq1GjaQN8tuvZAZpHQUM+NDnTxQ0GbCMBQdBLmckCGoC79
+	 tNEOvlOMu49kfn/xcgJXLD1E3ZxEiYx1oL57cgJeYQ2hldxfV6X0hl9YUhuD4OjPXHxSq
+	 gV7RW7P/ULkmd5sm1jOhKXbK2A4ETjuAUsagEUECPk4nL2gn7L001lf3OwFIVPWy3Km8g
+	 12jVefJ84QUYNRgzS3JKMoNMnf2FaTcWiFkDZ/nRDbTDt6aerqIMTFELcDbjdiKoZfqza
+	 sT/k8JDsrEnMShSzjo9E2ARd8Xhdq/F7DmPMUG8wXJ8MuMod4aLPFrAxcH2A5crHt3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388722;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z7lEAKW9L+Yo1MB5qe6EN0Kv4fUYK4+PlNfzooaSR8U=;
-	b=yc06208HwphG6q0Jbm3q4UpnsnF0SELK7jcKEzHM0Mo/T2qjO65k4Jkw4iRa/UpCvJrU
-	 jwnpTxjbLJ90FS0bk2LUFnwFXTpnBZJG7lQc5FJauSx4WVL1UQzJsSVUT84d1Fknxf9PV
-	 RFc98cST5IO3O/1feNljy6OkPI33K3HHkDsm0PNe/o4By95cvKqxugXmXGDOdwMduXf25
-	 8vEf4C2grUutzY6LfsoA4fatqB4JDmam0g7rKg66FAkFJI2ePtNI+Cz58rztWVap8YmNd
-	 9DCrfqvQnlo7fi7vJvLWhBLUZnADaXRFLo9lbguS4bV4kSRn6HNR/oKTwb+lHSuDl/g==
+	bh=nX8oDOa08hEj2XiVWxEvQ7dmcYIVi4iL3T2ncMT45iE=;
+	b=OOWQogzd5hqI/I7OkdW1nhoU3MLZjR2+a+gkokEhFTjfrDv8YmRaK2GmsvIJ3TpNp5sm
+	 ApVcXsnEs0ALLrqsCBz56Hv40yiRnz4pEM9MW80mvsmU0Jymylm17kVogIeyyAZvuekmK
+	 Dv5GwzIxyyFLjQU7rqDspJiGjfgxOosvspA4pe1D7QavO4VXvin7h5+Xs0ZwqhMlvmb8u
+	 7C/Afr0IfpvC6Chjl4DPgsK2TWQHjeiA9Naj1NfF3FJVfXSZHwNAE/6f0b9KKHjnVshtv
+	 6cIz4ikL73DRZBHLw5b+TNYPkem++VcR+JlUtfjEtAUshwIWXHXU72lAOHOYfTclfQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=obiccYzH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0uNHASMV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B364C606A687;
-	Fri,  4 Dec 2026 12:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13136606A32D;
+	Fri,  4 Dec 2026 12:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=obiccYzH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31B731F000CE;
-	Fri,  4 Dec 2026 12:51:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0uNHASMV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF251F00935;
+	Fri,  4 Dec 2026 12:52:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388719;
-	bh=Z7lEAKW9L+Yo1MB5qe6EN0Kv4fUYK4+PlNfzooaSR8U=;
+	s=korg; t=1796388721;
+	bh=nX8oDOa08hEj2XiVWxEvQ7dmcYIVi4iL3T2ncMT45iE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=obiccYzHtXYRH4o70nmJ8+Yb8IoflXOrdDkGL7GIRt+ImpTRoWKZedVNLNrfmyZ3d
-	 lomOPT7TyhagXiVAeugRiaFg+bMF+rPqy7FqWb5i5pmRMoXEakUpZAt4JRp+l0HsEM
-	 MmsIXtg5bu8NYG+iJynsiLJhQVz28VUXOMQJxDug=
+	b=0uNHASMVpB2MpHCu12NznWaLVclUzKxVOiZTLb3LP9hUlSGVp5h3dy55Uk6i2Wucm
+	 ode7TJD3GxRX7hMoRqrf4Qq80H9EUyHbs54vLz7nqQ8JWuXxgYw8dqyJLMniGq1qYC
+	 E5tZ2kJmqwoaAb2aomiCzEQnk2wZMKlg0/sTVkjA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0728/1059] tracing/probes: Fix user-space dereference string array store type
-Date: Fri,  4 Dec 2026 19:04:19 +0900
-Message-ID: <20261204100702.828213570@linuxfoundation.org>
+Subject: [PATCH 6.1 0729/1059] wifi: mac80211: drain link readers before stopping removed links
+Date: Fri,  4 Dec 2026 19:04:20 +0900
+Message-ID: <20261204100702.855159323@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,62 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-[ Upstream commit 2721573e6c6faaba2e31f352f2c02ec5f3ecf5e9 ]
+[ Upstream commit 745f5d04395dfc4c311f443c7c04ccb00c436984 ]
 
-When finalizing a string array argument (e.g. +0u(%reg):string[N]),
-finalize_fetch_insn() advances the instruction pointer to a new slot
-for the store operation before checking whether the preceding operation
-was FETCH_OP_UDEREF. As a result, user-space dereference string arrays
-with type "string" emit FETCH_OP_ST_STRING (kernel memory read) instead
-of FETCH_OP_ST_USTRING.
+Removing an MLO link can leave work queued on its link container after
+the container is freed.
 
-Check for FETCH_OP_UDEREF before advancing the instruction pointer.
+ieee80211_tear_down_links() stops each link before the RCU grace period.
+A reader that fetched the link earlier can therefore queue work after
+ieee80211_link_stop() has canceled it. ieee80211_request_smps() and
+ieee80211_csa_finish() can both reach this window.
 
-Link: https://lore.kernel.org/all/179455854396.403392.18073771811100192405.stgit@devnote2/
+Record each removed link while removing its keys and debugfs state. Wait
+for RCU readers, then stop the recorded links so cancellation includes
+work queued by those readers. Free the detached keys after the grace
+period as before.
 
-Fixes: e65f7ae7f4da ("tracing/probe: Support user-space dereference")
+LLM assistance was used to find the bug and review.
+
+Fixes: efe9c2bfd1a8 ("wifi: mac80211: isolate driver from inactive links")
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Adapted to older code: the string store logic sits inline in traceprobe_parse_probe_arg_body() rather than finalize_fetch_insn(), and the context uses FETCH_OP_DATA instead of FETCH_OP_IMMSTR. ]
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261028141708.5532-1-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[ sashal: Reordered the removed-link stop loop into two passes so the cancel runs after synchronize_rcu(); context differs because the older tree lacks ieee80211_link_debugfs_remove(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_probe.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ net/mac80211/link.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
-index f5df2a2d3681d..9fdd0cbf50143 100644
---- a/kernel/trace/trace_probe.c
-+++ b/kernel/trace/trace_probe.c
-@@ -679,6 +679,8 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
- 	ret = -EINVAL;
- 	/* Store operation */
- 	if (parg->type->is_string) {
-+		bool is_uderef;
+diff --git a/net/mac80211/link.c b/net/mac80211/link.c
+index abca9d627cfc2..271bbb05bfde9 100644
+--- a/net/mac80211/link.c
++++ b/net/mac80211/link.c
+@@ -80,6 +80,7 @@ struct link_container {
+ static void ieee80211_tear_down_links(struct ieee80211_sub_if_data *sdata,
+ 				      struct link_container **links, u16 mask)
+ {
++	struct ieee80211_link_data *stop[IEEE80211_MLD_MAX_NUM_LINKS] = {};
+ 	struct ieee80211_link_data *link;
+ 	LIST_HEAD(keys);
+ 	unsigned int link_id;
+@@ -93,11 +94,16 @@ static void ieee80211_tear_down_links(struct ieee80211_sub_if_data *sdata,
+ 		if (WARN_ON(!link))
+ 			continue;
+ 		ieee80211_remove_link_keys(link, &keys);
+-		ieee80211_link_stop(link);
++		stop[link_id] = link;
+ 	}
+ 
++	/* drain RCU readers before cancelling work they may queue */
+ 	synchronize_rcu();
+ 
++	for (link_id = 0; link_id < IEEE80211_MLD_MAX_NUM_LINKS; link_id++)
++		if (stop[link_id])
++			ieee80211_link_stop(stop[link_id]);
 +
- 		if (!strcmp(parg->type->name, "symstr")) {
- 			if (code->op != FETCH_OP_REG && code->op != FETCH_OP_STACK &&
- 			    code->op != FETCH_OP_RETVAL && code->op != FETCH_OP_ARG &&
-@@ -696,6 +698,8 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
- 				goto fail;
- 			}
- 		}
-+
-+		is_uderef = (code->op == FETCH_OP_UDEREF);
- 		if (!strcmp(parg->type->name, "symstr") ||
- 		    (code->op == FETCH_OP_IMM || code->op == FETCH_OP_COMM ||
- 		     code->op == FETCH_OP_DATA) || code->op == FETCH_OP_TP_ARG ||
-@@ -715,8 +719,7 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
- 			}
- 		}
- 		/* If op == DEREF, replace it with STRING */
--		if (!strcmp(parg->type->name, "ustring") ||
--		    code->op == FETCH_OP_UDEREF)
-+		if (!strcmp(parg->type->name, "ustring") || is_uderef)
- 			code->op = FETCH_OP_ST_USTRING;
- 		else if (!strcmp(parg->type->name, "symstr"))
- 			code->op = FETCH_OP_ST_SYMSTR;
+ 	ieee80211_free_key_list(sdata->local, &keys);
+ }
+ 
 -- 
 2.53.0
 
