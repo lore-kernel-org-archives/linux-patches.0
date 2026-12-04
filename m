@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383101;
-	b=WY1P8YUArIQrQOaVHgMTz17+45CPHm7AxwdAGSEOyzd7T9waWpp9txvWEimA4zSMIFuK
-	 LATI0ChoHs/apl0nP6eFcuUiGBdqCNumZUU544xcbai7sv2bWXSsDjGfSiY+W+qzXCNqM
-	 3i9O732XoTMVqLB3EbVF6mlkguve0RUe60VUsrzkkNlqiGBwqBaIpwpXi2sj3p4iNXQYz
-	 ZvMBiWT1RrcAVtE/MtZRoCytKGT7RjyodULrCbTR5tcDolB/96YfjW+GjnmANID5OlI47
-	 qug54FimS7vw1MboYt1uSzGMhM7GFW9wPIoaiArlWaTC85bjGOsXfoy06IdHdz1za1A==
+	t=1796383104;
+	b=3GN3CyEjK7OCFaxzEm0iiRwoYJyewViWmQSxhUP5vD/mkgExqfJpzPvilweyBaDx3p9j
+	 +D7jnbkekMLlDUGYQQtz8fHAhzU0PZ00pvlJf+DH0XSipcmQBwJIgbB2NeIfMaxYbWcIs
+	 Nn1CyiYMCkBKkMxTc2pFj2LAYgQi+xXDwzqwEWFVfRRAIKzzxJ/W8xOAJXQrMJmfZpeee
+	 iJZJaQPCysfHCTwZXPXdWxN6QqkxLg2KsQiJv5AkA8n7x0qcBVPN5IkyJ+6mIu04OfbOD
+	 G45jf9Eh7udh/lb9D0iD+9ZYyu16MmMSdxc1o+fA6E+7K6zQSJtrkuIty7oCtKL1ipg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383104;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y8wnba/ADz9QLAxsRjcPIcRovvn66CVFRfDeQQEOOY4=;
-	b=n3BFaYTLUk/KbyiM7JYE6eeZ9aDXkPEXe5O4R1CUEu7eBC6ew9KwVk/Gppj04rFgaHJm
-	 VjIIUAMUiQMwEpD/eTLQfvR4fjo22JsemQd/hq4OFHHSZXL9oS5LupCzEY5NHHDJeOrbS
-	 f6DNca2wvpCm1SNCChJ0IfaPIZC7Lu/iPhKENJVZqwp+ggWvsRCRlRRdrWM9tR9+w3OAg
-	 u1KPGE1Gi8XyHCWZrv/oF6z3Ub+I+xkgSOIXNCgmVvQwlnthzF/M/JMo006h5lnKEbp0R
-	 jkaBBD54TQKhf2ak1IDh6vdNN78YepBEVNXS91bXWFQILyZFKvAsSDjoqskZaJGrc3Q==
+	bh=5zUTQ6VpwbwX4mSWzV2eYqyStiUG4Xr0Yva3txfFUb8=;
+	b=2bOvP65QI2xnBfyvxSvmv9eirLbHIAs/KC1zQpx8JkWwmUi5GUmYjNcAKlAZ9uTWsgwM
+	 WGbuQqvO4s4wdQDsiDKBZFUrJKj85SQ/mAvNhjqQFXxmT0Q7alU7QcDH0JG609Ry/E8vd
+	 mWjeWKFxhp2Fo4lezqFDf7xeQY2XIc0wjQqF910r9vw4+03rw6k2H1MR332X3fdBB/tGO
+	 ehXRDso70KOsDjfmxh0DxxCa9AFBHTWExge+9GzRqXMaSM6cqaRITWy0a0HZRGy/nP1u6
+	 WjzuUBKA/X+xEQgmEkqGpJyr3Yv1QXkAYfKiIB+8e4dtO31HBznEnGYsNhZU+YqfxzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="j7scP1//";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QkZJFFqD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841A2606A322;
-	Fri,  4 Dec 2026 11:18:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F19606A32D;
+	Fri,  4 Dec 2026 11:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j7scP1//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AC01F000CE;
-	Fri,  4 Dec 2026 11:18:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QkZJFFqD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CC21F00935;
+	Fri,  4 Dec 2026 11:18:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383101;
-	bh=Y8wnba/ADz9QLAxsRjcPIcRovvn66CVFRfDeQQEOOY4=;
+	s=korg; t=1796383104;
+	bh=5zUTQ6VpwbwX4mSWzV2eYqyStiUG4Xr0Yva3txfFUb8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j7scP1//h4ggT2ti9VolSTMepat36l01TpM61GZdPszQjgOEW70ya1bFuWElaunSD
-	 9NMMOaqQNnT1Z5GDLkiBn2+FIwHte7KYbCaoBPs+pmGFWWE0w7T/uhX1aVA9Pgc/E8
-	 R8ud5JEh+vasRgu58DsHIQuThMCBeZ52Q4smZZk8=
+	b=QkZJFFqDm+4BQBHdQZkp8fGVFMdVM1qS2P1vZPTzjxvD1TaiC+AnSv27arDLsILRr
+	 +d4tT5niFozDyKa0s1FjuVd8nBIMKjsSst0Q+rYk0qpfFfE1Vm3vDsRK++XrVQy8CH
+	 WaZBtyibDHc2yPTTWbmEa7kM6Otc0Z8ipGPfxNWk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Bridges <icb@fastmail.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 071/555] ksmbd: skip metadata-only opens in sharing checks
-Date: Fri,  4 Dec 2026 19:01:54 +0900
-Message-ID: <20261204100609.987586429@linuxfoundation.org>
+Subject: [PATCH 6.12 072/555] wifi: mac80211_hwsim: ignore non-generic netlink releases
+Date: Fri,  4 Dec 2026 19:01:55 +0900
+Message-ID: <20261204100610.027295987@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,218 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Bridges <icb@fastmail.org>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-[ Upstream commit 81fefb6c635489e71e286d1465b6dd1d0a27ceec ]
+[ Upstream commit 989f47c56e48d442d79497a25ed946d029c4dc53 ]
 
-A READ_CONTROL open without sharing can block later reads, writes and
-deletes even though it holds no data, execute or delete access.
+Closing an unrelated netlink socket can remove mac80211_hwsim radios or
+clear the active wmediumd registration when its port ID matches a generic
+netlink socket.
 
-Keep the existing attribute-only exception. For other pairs, require
-both effective access masks to hold one of those rights. MS-FSA
-2.1.5.1.2 grants FILE_WRITE_DATA when an open overwrites a file or
-stream, or creates a named stream on an existing file. Use that granted
-access for sharing checks while keeping the requested access on the
-returned handle.
+mac80211_hwsim_netlink_notify() handles every NETLINK_URELEASE event,
+but netlink port IDs are scoped by protocol. The notifier therefore treats
+a release from another protocol as a MAC80211_HWSIM socket release.
 
-The Time Machine AFP_AfpInfo synthesis keeps its requested access.
-ksmbd implements FILE_SUPERSEDE by truncating the file, so count it as
-a write.
+Ignore release notifications unless they come from NETLINK_GENERIC.
 
-This also prevents an overwrite from truncating a file while another
-open that holds data, execute or delete access does not share writing.
+LLM assistance was used to find the bug and review.
 
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Fixes: 7882513bacb1 ("mac80211_hwsim driver support userspace frame tx/rx")
+Fixes: e9ed49bf4c2c ("mac80211-hwsim: Add support for HWSIM_ATTR_DESTROY_RADIO_ON_CLOSE")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Added the stream_created and implied_write handling to the 6.12 code, with adjusted context for missing later features, a non-const idmap pointer, and the existing unlock helper. ]
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261028141751.6728-2-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c    | 30 ++++++++++++++++++++++--------
- fs/smb/server/smb_common.c | 34 +++++++++++++++++++++++++++++++++-
- fs/smb/server/smb_common.h |  5 +++++
- fs/smb/server/vfs_cache.h  |  2 ++
- 4 files changed, 62 insertions(+), 9 deletions(-)
+ drivers/net/wireless/virtual/mac80211_hwsim.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 82d1225dd7e8f..d919dd0333624 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -2548,7 +2548,8 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, unsigned int buf_len,
- 
- static noinline int smb2_set_stream_name_xattr(const struct path *path,
- 					       struct ksmbd_file *fp,
--					       char *stream_name, int s_type)
-+					       char *stream_name, int s_type,
-+					       bool *created)
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim.c b/drivers/net/wireless/virtual/mac80211_hwsim.c
+index 71f07e1a2a972..9f70025fafcc8 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim.c
+@@ -6454,7 +6454,7 @@ static int mac80211_hwsim_netlink_notify(struct notifier_block *nb,
  {
- 	struct mnt_idmap *idmap = mnt_idmap(path->mnt);
- 	size_t xattr_stream_size;
-@@ -2586,6 +2587,8 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
- 	rc = ksmbd_vfs_setxattr(idmap, path, xattr_stream_name, NULL, 0, 0, false);
- 	if (rc < 0)
- 		pr_err("Failed to store XATTR stream name :%d\n", rc);
-+	else
-+		*created = true;
- 	return 0;
- }
+ 	struct netlink_notify *notify = _notify;
  
-@@ -3011,6 +3014,7 @@ int smb2_open(struct ksmbd_work *work)
- 	char *name = NULL;
- 	char *stream_name = NULL;
- 	bool file_present = false, created = false, already_permitted = false;
-+	bool stream_created = false;
- 	int share_ret, need_truncate = 0;
- 	u64 time;
- 	umode_t posix_mode = 0;
-@@ -3613,7 +3617,8 @@ int smb2_open(struct ksmbd_work *work)
- 		rc = smb2_set_stream_name_xattr(&path,
- 						fp,
- 						stream_name,
--						s_type);
-+						s_type,
-+						&stream_created);
- 		if (rc)
- 			goto err_out;
- 		file_info = FILE_CREATED;
-@@ -3621,10 +3626,22 @@ int smb2_open(struct ksmbd_work *work)
+-	if (state != NETLINK_URELEASE)
++	if (state != NETLINK_URELEASE || notify->protocol != NETLINK_GENERIC)
+ 		return NOTIFY_DONE;
  
- 	fp->attrib_only = !(req->DesiredAccess & ~(FILE_READ_ATTRIBUTES_LE |
- 			FILE_WRITE_ATTRIBUTES_LE | FILE_SYNCHRONIZE_LE));
-+	need_truncate = !S_ISDIR(file_inode(filp)->i_mode) &&
-+			open_flags & O_TRUNC && !fp->attrib_only && !stream_name;
-+	/*
-+	 * Count the FILE_WRITE_DATA that MS-FSA 2.1.5.1.2 grants an overwrite,
-+	 * supersede included, or a new named stream on an existing file.
-+	 * An attribute-only open of the file is not truncated, and the
-+	 * synthesized AFP_AfpInfo stream is not created by the client.
-+	 */
-+	fp->implied_write = need_truncate ||
-+			    (stream_name &&
-+			     (open_flags & O_TRUNC ||
-+			      (file_present && stream_created)));
- 
- 	/* fp should be searchable through ksmbd_inode.m_fp_list
--	 * after daccess, saccess, attrib_only, and stream are
--	 * initialized.
-+	 * after daccess, saccess, attrib_only, implied_write, and
-+	 * stream are initialized.
- 	 */
- 	down_write(&fp->f_ci->m_lock);
- 	list_add(&fp->node, &fp->f_ci->m_fp_list);
-@@ -3639,11 +3656,8 @@ int smb2_open(struct ksmbd_work *work)
- 	if (file_present || created)
- 		ksmbd_vfs_kern_path_unlock(&parent_path, &path);
- 
--	if (!S_ISDIR(file_inode(filp)->i_mode) && open_flags & O_TRUNC &&
--	    !fp->attrib_only && !stream_name) {
-+	if (need_truncate)
- 		smb_break_all_oplock(work, fp);
--		need_truncate = 1;
--	}
- 
- 	share_ret = ksmbd_smb_check_shared_mode(fp->filp, fp);
- 	if (!test_share_config_flag(work->tcon->share_conf, KSMBD_SHARE_FLAG_OPLOCKS) ||
-diff --git a/fs/smb/server/smb_common.c b/fs/smb/server/smb_common.c
-index a836b117f756f..870e4367da18f 100644
---- a/fs/smb/server/smb_common.c
-+++ b/fs/smb/server/smb_common.c
-@@ -664,10 +664,24 @@ static void smb_shared_mode_error(int error, struct ksmbd_file *prev_fp,
- 		    prev_fp->saccess, curr_fp->daccess);
- }
- 
-+/*
-+ * Sharing checks use fp->daccess plus the FILE_WRITE_DATA that MS-FSA
-+ * grants an open that overwrites data or creates a named stream.
-+ * fp->daccess keeps the open's own access.
-+ */
-+__le32 ksmbd_sharing_daccess(const struct ksmbd_file *fp)
-+{
-+	if (fp->implied_write)
-+		return fp->daccess | FILE_WRITE_DATA_LE;
-+	return fp->daccess;
-+}
-+
- int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
- {
- 	int rc = 0;
- 	struct ksmbd_file *prev_fp;
-+	__le32 curr_access = ksmbd_sharing_daccess(curr_fp);
-+	__le32 access;
- 
- 	/*
- 	 * Lookup fp in master fp list, and check desired access and
-@@ -688,6 +702,24 @@ int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
- 		if (prev_fp->attrib_only != curr_fp->attrib_only)
- 			continue;
- 
-+		/*
-+		 * MS-FSA checks sharing per stream, so a named stream open's
-+		 * implied write is not a write against the primary stream.
-+		 * It still decides whether the pair is checked.
-+		 */
-+		access = curr_access;
-+		if (ksmbd_stream_fd(curr_fp) && !ksmbd_stream_fd(prev_fp))
-+			access = curr_fp->daccess;
-+
-+		/*
-+		 * Two opens conflict only if both hold a right in
-+		 * FILE_SHARE_CHECKED_ACCESS_LE (MS-FSA 2.1.5.1.2.1 and
-+		 * 2.1.5.1.2.2)
-+		 */
-+		if (!(ksmbd_sharing_daccess(prev_fp) & FILE_SHARE_CHECKED_ACCESS_LE) ||
-+		    !(curr_access & FILE_SHARE_CHECKED_ACCESS_LE))
-+			continue;
-+
- 		if (!(prev_fp->saccess & FILE_SHARE_DELETE_LE) &&
- 		    curr_fp->daccess & FILE_DELETE_LE) {
- 			smb_shared_mode_error(SHARE_DELETE_ERROR,
-@@ -714,7 +746,7 @@ int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
- 		}
- 
- 		if (!(prev_fp->saccess & FILE_SHARE_WRITE_LE) &&
--		    curr_fp->daccess & (FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE)) {
-+		    access & (FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE)) {
- 			smb_shared_mode_error(SHARE_WRITE_ERROR,
- 					      prev_fp,
- 					      curr_fp);
-diff --git a/fs/smb/server/smb_common.h b/fs/smb/server/smb_common.h
-index 421e187982084..c958a3c37385c 100644
---- a/fs/smb/server/smb_common.h
-+++ b/fs/smb/server/smb_common.h
-@@ -110,6 +110,10 @@
- #define SMB_COM_NEGOTIATE		0x72
- #define SMB1_CLIENT_GUID_SIZE		(16)
- 
-+/* Rights that make an open take part in sharing checks */
-+#define FILE_SHARE_CHECKED_ACCESS_LE	(FILE_EXECUTE_LE | FILE_READ_DATA_LE | \
-+		FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE | FILE_DELETE_LE)
-+
- #define SMBFLG_RESPONSE 0x80	/* this PDU is a response from server */
- 
- #define SMBFLG2_IS_LONG_NAME	cpu_to_le16(0x40)
-@@ -337,6 +341,7 @@ int ksmbd_extract_shortname(struct ksmbd_conn *conn,
- 
- int ksmbd_smb_negotiate_common(struct ksmbd_work *work, unsigned int command);
- 
-+__le32 ksmbd_sharing_daccess(const struct ksmbd_file *fp);
- int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp);
- int __ksmbd_override_fsids(struct ksmbd_work *work,
- 			   struct ksmbd_share_config *share);
-diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-index c8f457bb41b34..060b758008ceb 100644
---- a/fs/smb/server/vfs_cache.h
-+++ b/fs/smb/server/vfs_cache.h
-@@ -104,6 +104,8 @@ struct ksmbd_file {
- 
- 	bool				is_nt_open;
- 	bool				attrib_only;
-+	/* writes data on open, see ksmbd_sharing_daccess() */
-+	bool				implied_write;
- 
- 	char				client_guid[16];
- 	char				create_guid[16];
+ 	remove_user_radios(notify->portid, hwsim_net_get_netgroup(notify->net));
 -- 
 2.53.0
 
