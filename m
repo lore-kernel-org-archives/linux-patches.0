@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385627;
-	b=346C3WSBBJFDo+DO7MsFGjL4jEgr4ciTBSHtjMnozome2zSc/0jtDJ5hQSQZy72jgjQA
-	 ARQDMNuw5esiv7/CEp1FihqVhyvwH+AlzXpOtyMYRqkLvGmgyh9CYm2EZ0p7thjYm/XF5
-	 7OKAkuhEwV0izgjHfjbkEVg6c+Egx6iyX/kiQPsmZfKYvfvN/Q8A8q1ZUTdwDabGB9MCA
-	 Rat07ykGHiz7bRV9b+ahprYZ/Ta7obQovztKWXkD2fXr4chnE5xYIXLfDkzlFXC7oZBKT
-	 p9zm5ePDcaIdjxFXWZa1uFXWhYfaDAaOdxIncSr4wvVGKOlq3EqxA74thlCh1xQ4SyA==
+	t=1796385629;
+	b=oPVnGu266EjQNID6osAxPnZTIJilm0gC9xz96GVc7IM/Zan7VINLxcGAk2xuIB3bWRz+
+	 OdgoE/0PTKRmdNF4S+N0quiEG/mvqSrWgjGdR6kQ/Yf6aq9PctvD3R62CZpipnwe8dOFv
+	 I82vyINemXsDf/LFdEMq9OCaGHP/kMsfEUkSs371Snx1Ugwa8EntSQR8FMDgZ10GT6B6S
+	 TWyPmKrjVpufU+X4Ffn7DjY4jKOPn0fi/5Aif7/FjtXutUYnmPoZuaaJNyr0jGQXGAvgS
+	 fGTOxrq8IYiPo12DbWNlYA9YKvZbWqXlgOw0j8dhXWhqqWGPMGYGk01Ugj+UKTHk10g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VEF/ytSyw/K8lVO6M+mg8HydcWHjP252/crWmrmp3FE=;
-	b=zhah5l3cDWEiWOLHSYWbvD7Hag3VcouRAH2b9vddsZmOnzjeOipsaePWnQieqY1ZOD3U
-	 YdlFM8WUrGXzMLRcMZnHhKt+K2hwQGvu/XTxIBTvWFtoeeuGfjK+mBFWcXIcwbncp8PD3
-	 v560+/w/ODrQayPeUv0rNhvWYgRwE4cLaoCLWioWUH/G6d6m059NqcpxL6Fi96dfr+Iju
-	 Y1DzO/yNr3czx2qf7Znb+r4E3j+087TrKDodm4pOMxzNl8kQyYhcyDmsywaxFesTP4H+t
-	 4qjHktjKdOEkLm8tzPik1GZJ412KHQYZu+QzuvOkRwYzAaqEJy+twBJBOIWAQlpa8Qw==
+	bh=3zoxSMxriDPAxv3tEQVbLgvyi//Z1yfKTOT7XgmLX0E=;
+	b=fqR1fs0o/DsDvXsP/5ptojuh4o3zrSlEGH8w0qqUuLLAWZu9ii9Nk4EgjOTxswozpqO7
+	 J6QsmZOJqmNVNT2GmBsGBDAewz99Bq3o9Bh3UwPoGzyl0UoE63qDmH0dqVAkTcmUVgOOa
+	 zzv8NR1tgYuBWAJK2YnA2Gb5uF4I9/qiQ8bQ5ICTbNDLLWGV813iMcmepjghtP/Br2RdB
+	 lXPoHJP6SWHAOOnBbJTLQU56aPa7weZ/wH5rWITqGbY6Ohv7Ph2sX6C4+GCrCCvKOzdAG
+	 61Z6fjC7LNe9LDB7W4ZKwzyKxlqhXEixtLhCcE0n/J6/ZyPoaVTVVb+FVXSKgXO+5Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YVjdimgS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t86ThZy3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D474606A32C;
-	Fri,  4 Dec 2026 12:00:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB06D606A322;
+	Fri,  4 Dec 2026 12:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YVjdimgS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7291F00897;
-	Fri,  4 Dec 2026 12:00:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t86ThZy3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E35821F000C2;
+	Fri,  4 Dec 2026 12:00:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385627;
-	bh=VEF/ytSyw/K8lVO6M+mg8HydcWHjP252/crWmrmp3FE=;
+	s=korg; t=1796385629;
+	bh=3zoxSMxriDPAxv3tEQVbLgvyi//Z1yfKTOT7XgmLX0E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YVjdimgSqPINT/SQYAavPDWDqdSOxMwQBwvy+gFGQKI74o9lhbcqEGUBYg/kCXf74
-	 BLt3B+LlG8iqHbrmR/WqD18qss36K5QKKXz+xI53AOWhJPDRVXrldaIlYUTS1y4heC
-	 IW8QSJjtMFgpsobYuDgHQ8SwDQS4t8CsaBzzthnQ=
+	b=t86ThZy3kq63STONkWSTl4UcjpRbIOa0b768YES2kcZ+PlOnR6rVAXDP0BtfA6ipU
+	 niW0ujZbgFlZmXZ7FcutysPMgpnU7rFu1+Q+6DoayobiPa8GIgzvlS6XaTpUfeU1LK
+	 nMSrQUVMpndZHmXGccqLTk0ahWqsShOsqiv80GKg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Amir Goldstein <amir73il@gmail.com>
-Subject: [PATCH 6.6 0589/1167] ovl: do not always clear absolute_redirect
-Date: Fri,  4 Dec 2026 19:00:16 +0900
-Message-ID: <20261204100717.395825186@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.6 0625/1167] comedi: addi_apci_1500: fix clearing of the gate enable
+Date: Fri,  4 Dec 2026 19:00:52 +0900
+Message-ID: <20261204100718.345079325@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,51 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Giuseppe Scrivano <giuseppe@scrivano.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 477449a7a5fd1b2fe973fe2978b0c921115a65f3 upstream.
+commit ade85ceef46892425a08f3ee52ca06729ee4922e upstream.
 
-ovl_check_redirect() clears d->absolute_redirect before it checks that
-the path element has a redirect xattr.  An element without one, such as
-an intermediate directory in a lower layer, then clears the flag set by
-the absolute redirect of a metacopy file found in a higher layer.  The
-lookup of the data in the data-only layers is not deferred any more and
-the lookup fails with -EIO:
+INSN_CONFIG_SET_GATE_SRC reads the mode register of the counter/timer,
+is meant to clear the External Gate Enable bit, sets it again if the
+external gate was asked for, and writes the register back.  The mask lacks
+its '~': all the bits but EGE are cleared instead.  So
 
-  # l2/f: metacopy, redirect "/dir/file"; l1/dir/ exists, no "file"
-  mount -t overlay none -o metacopy=on,redirect_dir=on,\
-        lowerdir+=l2,lowerdir+=l1,datadir+=data m
-  cat m/f   # Input/output error
+ - the external gate can be enabled but never be disabled again, and
+ - the instruction wipes the mode (continuous or single cycle, external
+   output, count and trigger enables, retrigger, duty cycle) which
+   INSN_CONFIG_SET_COUNTER_MODE has programmed: the timer silently falls
+   back to a single cycle pulse.
 
-Set d->absolute_redirect only when a redirect xattr was read.
+With the right mask, the instruction only changes the gate bit.  An
+application which sets the gate source after the counter mode now keeps
+the mode it has asked for.
 
-Fixes: 5436ab0a864e ("ovl: implement lookup in data-only layers")
-Closes: https://sashiko.dev/#/bug/linux-2cc24e0b-fbdc-4cf1-aded-cfd19c2918ee
-Cc: stable@vger.kernel.org
-Signed-off-by: Giuseppe Scrivano <giuseppe@scrivano.org>
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Fixes: a8c66b684efa ("staging: comedi: addi_apci_1500: rewrite the subdevice support functions")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-char-misc-comedi-v1-2-1899771ee15b@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/overlayfs/namei.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/comedi/drivers/addi_apci_1500.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/overlayfs/namei.c
-+++ b/fs/overlayfs/namei.c
-@@ -37,13 +37,12 @@ static int ovl_check_redirect(const stru
- 	char *buf;
- 	struct ovl_fs *ofs = OVL_FS(d->sb);
+--- a/drivers/comedi/drivers/addi_apci_1500.c
++++ b/drivers/comedi/drivers/addi_apci_1500.c
+@@ -696,7 +696,7 @@ static int apci1500_timer_insn_config(st
+ 			return -EINVAL;
  
--	d->absolute_redirect = false;
- 	buf = ovl_get_redirect_xattr(ofs, path, prelen + strlen(post));
- 	if (IS_ERR_OR_NULL(buf))
- 		return PTR_ERR(buf);
- 
--	if (buf[0] == '/') {
--		d->absolute_redirect = true;
-+	d->absolute_redirect = buf[0] == '/';
-+	if (d->absolute_redirect) {
- 		/*
- 		 * One of the ancestor path elements in an absolute path
- 		 * lookup in ovl_lookup_layer() could have been opaque and
+ 		val = z8536_read(dev, Z8536_CT_MODE_REG(chan));
+-		val &= Z8536_CT_MODE_EGE;
++		val &= ~Z8536_CT_MODE_EGE;
+ 		if (data[1] == 1)
+ 			val |= Z8536_CT_MODE_EGE;
+ 		else if (data[1] > 1)
 
 
