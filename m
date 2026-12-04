@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383633;
-	b=Fsl5b/kYEERqmKT6nZ01/TViKBNI4nAeKf04MCWyNDeM89YW9mwBLMsjraA+cksxTN43
-	 WlVsKde5CR89DvHHggt+bbEKqO2+0QGtmHOnm8niIYfQxRtIj8DRnhqEJ/QtJczuTw7rA
-	 l9UiMgLiY/9RJtihrlnAwd3qLxVUFS6T1yuyUSCkC6FFGhbvaDj+IdrgF7XycG0oTDOJx
-	 ZwSzkR/Ko2RfCqoKNDTWH6hAsCE6yIXQ/g6Pzh8jIwhyFjwsQchd1rForS+Xdi/X3nZvV
-	 eKluoOo9uw4Ynvt46ler+xVC8tULk0U3omQJlHEaHsxTjMOoVGtp2HTLwORS8DZqa/A==
+	t=1796383635;
+	b=vJ/q9AwglOIPlmUJGxOWce6K6/kPW+8eZaEOIvHWXbK9OE/GwbwAucPzNOxRZyN86iBQ
+	 BcVnep6anvvx+kHHcqQvSuc9OyvGt5Aq3VIUcjER4BEgdW0ch3P+rsbv7bqdKT9/ic122
+	 KbYSbsAY+9fSzlqHVGpLoRhxEJxFSulFDmI7IkDg0+WHflgv8tIf+gUGVM+1H2Y5HKd/4
+	 zCuQzbWNTHYV3UgkYHvbwzspyD3iq3mrSZWp/nJt0TjpeJnsAN+Xr2skN7sk/TPuUR8ko
+	 nlUGO7CbmlQ7/7NT7ny1Dbg8+M6A7r9p/MEAJw8ih6nZyyh+jnaFu/OjrlM974UvNBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JVUAdrlud4fxQ2wUO9D0kvJ5eLFjgAI+8TZ3aPLlpLU=;
-	b=CgsazILSMLwSClVYIc4cjDSCUfe+RTjdf5oqr9upkto3JUeparfRzM8VPhanIlpFt/Yd
-	 B/LwA2ggAR2GtPoUB4FyLJO8Cfdib0+ghNHzG/SdNFppciFLQyv2xz9ZBkJODheyRb4Th
-	 hzn7bjHJt/kaijzTEVl0/dqci87nGSqT0GpeA5XoGMp35uTaXBViS2f4Ko4VCvIW2MsxK
-	 IedrT89mRCiK1aCoLbRJgDGnggn9tfAfgj8oYIPBON/9f0F5HUhVepFhRARa1OyqOFu8e
-	 SvOada49G3HIDmsZmKG/QrU0/vY6SVx3IDjfLIiLtyfkDlbNr3242Nd0HKJpIwoQTYw==
+	bh=kCbtHUAe6kVwwd0fnQaNWfab4v3x0Y5vRXsnDsrtVCQ=;
+	b=XLf74i9dUsNzPMRx+TGfuuvtJSt/oexdShVjCg4xJKjRa2xmeX2zlf4fMmjJR8neOPFy
+	 SA4d+861CQudgNTTPSl13tmWhvYx2J/Xq290u8GEQbdzlHLwhpSqVgZy+nLvGybUFP4k/
+	 ed4JOe8kRF4OCRP7cA4bKOWPF7IjYru+qKF5zU90YaEoGWpUGKTMsXHS4U+tHm3kvAheT
+	 V8SSMSro2zZiKioxDdtiIqFvYUwNcyol4YXAckUwqxEF67kvYuytDxpAJnNgetJYiLKve
+	 3jTbyim2UkUyyhWbN2skY3LLo5FEj2phZzlYEi1Tw04CBTdY41xIstwTeJ7rXGeGlpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ue3Bn581;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLYrhnk8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262D3606A322;
-	Fri,  4 Dec 2026 11:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7150E606A322;
+	Fri,  4 Dec 2026 11:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ue3Bn581
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91AD51F000CE;
-	Fri,  4 Dec 2026 11:27:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLYrhnk8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9821F000C2;
+	Fri,  4 Dec 2026 11:27:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383633;
-	bh=JVUAdrlud4fxQ2wUO9D0kvJ5eLFjgAI+8TZ3aPLlpLU=;
+	s=korg; t=1796383635;
+	bh=kCbtHUAe6kVwwd0fnQaNWfab4v3x0Y5vRXsnDsrtVCQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ue3Bn581U11GWtqm2npq9Ey4Xw+4AuuukPhw1I3w3DL/1Yo24OSJTbZyQqe81CqT2
-	 hDXEYCvzBI3cCxbFomqweSvFyDGnzUPMXxwZWmv8byYStayJ84J/3fk9CgtaZd9hXl
-	 H61wW/nAZ2P0zVQzjM/mJl2vofntAbSdMuQX/5cI=
+	b=jLYrhnk8YLct/Z/H1EhNQmcz24uoJGBkuvPTMXQC+ktgAHxiy6z1KgVq1baHFaCj6
+	 pjPckTi6YKGGcSRnqjqjh2OJ0d1agC4pvPLCiBzR5alcYiK/oAUdpT/vm9qt52wy98
+	 iq1u5QGRLCwCKGkJUjliqiMNBelMsTPG8rmFnOOQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 305/555] bpf: Clear family and port of a short address for cgroup sockaddr hooks
-Date: Fri,  4 Dec 2026 19:05:48 +0900
-Message-ID: <20261204100621.021068687@linuxfoundation.org>
+Subject: [PATCH 6.12 306/555] bpf: Take a neighbour of the L3 master in bpf_redirect_neigh()
+Date: Fri,  4 Dec 2026 19:05:49 +0900
+Message-ID: <20261204100621.065916809@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,52 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 2abc088aae543fa97350df8b2dd5eedf622e380d ]
+[ Upstream commit c1b5decc73149f69db0b8d28ebcea204249e3b0b ]
 
-recvmsg() from a unix socket that has no name leaves the buffer of the
-address as it is, and that is on the stack of the kernel. The program
-reads user_family and user_port whatever the length is.
-bpf_sock_addr_set_sun_path() sends the family to user space.
+bpf_redirect_neigh() takes the neighbour from the route, the skb gets
+the device that the program has named. They are not always the same for
+IPv4, and the queue of a neighbour is purged with its own device only.
 
-Clear the bytes from the length up to 4. Write AF_UNIX next to the path
-in the kfunc.
+When a L3 master was named take a neighbour of that device, as IPv6
+does. Its driver drops the header and routes the packet, one entry does
+for all.
 
-Fixes: 859051dd165e ("bpf: Implement cgroup sockaddr hooks for unix sockets")
+Fixes: ba452c9e996d ("bpf: Fix bpf_redirect_neigh helper api to support supplying nexthop")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-42-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-43-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/cgroup.c | 4 ++++
- net/core/filter.c   | 1 +
- 2 files changed, 5 insertions(+)
+ net/core/filter.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
-index 03e31f1371715..4439957fe8827 100644
---- a/kernel/bpf/cgroup.c
-+++ b/kernel/bpf/cgroup.c
-@@ -1719,6 +1719,10 @@ int __cgroup_bpf_run_filter_sock_addr(struct sock *sk,
- 		ctx.uaddrlen = 0;
- 	} else {
- 		ctx.uaddrlen = *uaddrlen;
-+		/* Programs read the family and the port also of a short address. */
-+		if (ctx.uaddrlen < offsetofend(struct sockaddr_in, sin_port))
-+			memset((void *)uaddr + ctx.uaddrlen, 0,
-+			       offsetofend(struct sockaddr_in, sin_port) - ctx.uaddrlen);
- 	}
- 
- 	cgrp = sock_cgroup_ptr(&sk->sk_cgrp_data);
 diff --git a/net/core/filter.c b/net/core/filter.c
-index 1575424d4ca65..4efe10a2fea6b 100644
+index 4efe10a2fea6b..c2e26724a7548 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -12170,6 +12170,7 @@ __bpf_kfunc int bpf_sock_addr_set_sun_path(struct bpf_sock_addr_kern *sa_kern,
- 		return -EINVAL;
+@@ -2374,7 +2374,11 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
+ 	}
  
- 	un = (struct sockaddr_un *)sa_kern->uaddr;
-+	un->sun_family = AF_UNIX;
- 	memcpy(un->sun_path, sun_path, sun_path__sz);
- 	sa_kern->uaddrlen = offsetof(struct sockaddr_un, sun_path) + sun_path__sz;
+ 	rcu_read_lock();
+-	if (!nh) {
++	if (!nh && netif_is_l3_master(dev)) {
++		/* The route leads to another device, this one looks it up again */
++		skb_dst_drop(skb);
++		neigh = ip_neigh_gw4(dev, htonl(INADDR_ANY));
++	} else if (!nh) {
+ 		struct rtable *rt = skb_rtable(skb);
  
+ 		neigh = ip_neigh_for_gw(rt, skb, &is_v6gw);
 -- 
 2.53.0
 
