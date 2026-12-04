@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388038;
-	b=CFNGjige4qy84kSuNGPXKj1v0YeL4MIT8ON1v10jvoKr1dP3rfOgka53wy3ZDF+cWxHP
-	 Nb3ulp8+OfF9Z2txEpCDcObPbf47GdmWL4MHx94CfysRs7+qBHJ/gr9oE+Rek3q3Z52xa
-	 x18qb8Mi4j/W6Ksxh3+64kHr+fJMJ4BwMbj5tobZ1+FNruaMEMKaXoQasRzvVgyGMQMDL
-	 vs2cTXPxMogn/Khm+BWErkpeGkYcJpJ82IpZgGJz76MB28XTMLh27tyFc6KbkReX6dd9f
-	 05S5E2+x8KZdCtCz5BfLjjSRj/zyK2OTFYGr021LGCeyRE37phqvotPvcBFo2hGP4BA==
+	t=1796388041;
+	b=1PO1z10iZwq56b36CVX+mhGcL0c1ct7/cBwtRjlKbXr1C/3bVceNZyau+wDl63wgDUlp
+	 blqFqhpMm7z3w3DONik0ya+yRnKtG1LNn6eNChCjlW8WWHATu4Rox2EGfK0tduj3S1NOP
+	 cU4VM3uqFZKgujH0NS4isVVwTbYMPKzNkhWIe55LWsMfdCTjYCVRX6ekwCyCp1AAertoG
+	 6lO+V+Hb9xFaBaccKXvU1xbTxf1TSwLzSXnwzamPiIGIQmKHd+/VZhNgomMmYkjEoG/V9
+	 NZ5yiHjlIoILSpi8AGlf/f96eabtXDLz3earttb7Jz/VuyvnzET+aRBMpoGN8Edt7JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EWUIEh6DETIt5BNCQ/DcFSO+EiK3k1Rfr2cvZ4Tk8QI=;
-	b=x1XUIDAIa71O5hDAsHSlbLOr/TfI4fSFQ5ArHhvy4cbfzzc44qigk1C24t2hNTuQsc/d
-	 mNduw/pcCI3rhylhkfwT7sj6oC26FHSwjf5siqNSzYC2CnLMObfR/LXOaOg3SgHHSNySA
-	 WrWXJlfmeFYMEu9scQcKsxmnWXZkva2K1IXypWpjCeNZ+w/DthfQfIHsEf6FBi5EMberc
-	 vMzUkDFlU+D1zXmmOMAzs0fu6375iTMOasDhfYKQFxBDkc00TX2ddL4S7NTwCMDTnxEfB
-	 RNBJZi8H21r55J/CqRlOJ0W8G5VTTofioB/Z0hhAj6AJN1CnhBJF2ie7Val0EBi+Xjw==
+	bh=P3RKIYkYTxpCW5qBR6jkZBF65draTnD0CNssFQmlFU8=;
+	b=C0yzDkqg8EWRl+8SuSKecQxO8KfrFENmxOJGdM1htYuW9kmVpq97VKf2hDwbv4rUwA7m
+	 8cfoFkMaQxcIljMRGTKDcTJyRRxQCfU0SphZ85TmcqmzegGCdzWFfN5NrVYhV6iYH7ygh
+	 iz5vYmGR2RDI0vFAxQd98N7/G0kSYsNkiEtzkSE+kyH7FD9flORhNixyEFZwXi4RpNTVe
+	 UhcVRrfaE3GF4JSymSlT/pwYHeyMkSOSWGTo7SzpQJEE7CjKJdEpb685AIFZUSHLaeyUS
+	 Ue4OZv50MfXPj40aZWIfaKi8/XeZrGmphkc/19yzVsxDWoHIwsahw8wJ8OGDWN5AZ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z7dg6aLw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jcv0GVF2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813EA606A32C;
-	Fri,  4 Dec 2026 12:40:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BEB606A32F;
+	Fri,  4 Dec 2026 12:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z7dg6aLw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F274C1F000C2;
-	Fri,  4 Dec 2026 12:40:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jcv0GVF2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821421F000CE;
+	Fri,  4 Dec 2026 12:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388038;
-	bh=EWUIEh6DETIt5BNCQ/DcFSO+EiK3k1Rfr2cvZ4Tk8QI=;
+	s=korg; t=1796388041;
+	bh=P3RKIYkYTxpCW5qBR6jkZBF65draTnD0CNssFQmlFU8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z7dg6aLw8sseyDFYACOt6wxjnldV/gKr1tbl6eYqdPicdzGgkFvnbWyG1Mxu3I+Y8
-	 H+PGedZxfUpYWzJ/9nLNKrzLK4Y9H9uVbNoVIWf6EgSyxhuOTJLpJoMYI98V1MaJ8z
-	 uJ28jveF3TlHLSbnrAMkxjKJ71GB23tvxPMW50eI=
+	b=jcv0GVF2rB1GuNbIgH74vexRobdA7jnNFlwPen1V+Ti/A66wLZ0EwgwmBPPtw3RL8
+	 F/ZQpKO+taB/mnV9BcEYYdZdiwV9EWbwFWaP2GoY4j/FhIC4Hcd8Ap7mlfsZ20WxrA
+	 LFTB8eIDW2YuFXu5Xsri+TpesraxLvKrm8sNqgK0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	John Johansen <john.johansen@canonical.com>,
+	kernel test robot <lkp@intel.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0461/1059] apparmor: advertise that sctp is being mediated
-Date: Fri,  4 Dec 2026 18:59:52 +0900
-Message-ID: <20261204100656.215048439@linuxfoundation.org>
+Subject: [PATCH 6.1 0462/1059] kernfs: avoid READ_ONCE() on a kgid_t in kernfs_new_node()
+Date: Fri,  4 Dec 2026 18:59:53 +0900
+Message-ID: <20261204100656.238793422@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,32 +70,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: John Johansen <john.johansen@canonical.com>
+From: Shakeel Butt <shakeel.butt@linux.dev>
 
-[ Upstream commit 35b8ab3f36ac0fcd8fc910da0bed889b6c75c426 ]
+[ Upstream commit ef179363b04306dbc645c53207b9ad3516ebc75f ]
 
-Enable the test harness to detect that the kernel should be properly
-mediating sctp.
+kernfs_new_node() reads the parent's gid with READ_ONCE(attrs->ia_gid).
+That gid is a kgid_t, which is a struct.
 
-Fixes: 7a82f9a06459f ("apparmor: fix check SCTP bind, and connect permission checks")
-Signed-off-by: John Johansen <john.johansen@canonical.com>
+On SMP alpha, READ_ONCE() ends by casting the value it loaded back to
+the type of its argument. Here that is a cast from a struct to the same
+struct. GCC accepts that as an extension, but ISO C does not allow a
+cast to or from a struct type, so sparse warns:
+
+  fs/kernfs/dir.c:751:31: sparse: sparse: cast to non-scalar
+  fs/kernfs/dir.c:751:31: sparse: sparse: cast from non-scalar
+
+Read the gid_t inside the kgid_t instead, and wrap it back up with
+KGIDT_INIT(). This is still a single marked load of the same four bytes.
+
+There is no functional change. With GCC 12 for alpha (the config from
+the report) and GCC 14 for x86-64 (with and without KCSAN),
+fs/kernfs/dir.o has the same object code before and after this change.
+
+Fixes: 81bdc85b4c08 ("kernfs: fix up the unlocked attribute reads on the creation paths")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202610261608.vItiXCGW-lkp@intel.com/
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Acked-by: Tejun Heo <tj@kernel.org>
+Link: https://patch.msgid.link/20261027143247.3537239-1-shakeel.butt@linux.dev
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/apparmor/net.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/kernfs/dir.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/security/apparmor/net.c b/security/apparmor/net.c
-index a140d14eafdf3..b4351c94b9a54 100644
---- a/security/apparmor/net.c
-+++ b/security/apparmor/net.c
-@@ -22,6 +22,7 @@
- struct aa_sfs_entry aa_sfs_entry_network[] = {
- 	AA_SFS_FILE_STRING("af_mask",	AA_SFS_AF_MASK),
- 	AA_SFS_FILE_BOOLEAN("tcp-fast-open",		1),
-+	AA_SFS_FILE_BOOLEAN("sctp",		1),
- 	{ }
- };
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 0798f582149f1..7d422925fc8de 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -687,7 +687,7 @@ struct kernfs_node *kernfs_new_node(struct kernfs_node *parent,
+ 		struct kernfs_iattrs *attrs = READ_ONCE(parent->iattr);
  
+ 		if (attrs)
+-			gid = READ_ONCE(attrs->ia_gid);
++			gid = KGIDT_INIT(READ_ONCE(attrs->ia_gid.val));
+ 
+ 		if (flags & KERNFS_DIR)
+ 			mode |= S_ISGID;
 -- 
 2.53.0
 
