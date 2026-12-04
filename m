@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386682;
-	b=iP+i+Ew9/jSZpPh4y1eRlGi1O9UONk69SfCxAC6FwE6evvBphe9FHhK6OcSG4yXzxbHm
-	 JQiZjLf/ewKWR7BT6KOUfpfdBnq++DACmgpkqZ3DIbYNaPEx1BzKhzRCsZm9dV6lwB90E
-	 NJgRX3xr+v3h8OY350oOn8oPt5ZN1GhZcYCC/AdXeJfXTt1AytaYGLOMHviQaEeGsVXAs
-	 NLCmsvHQpsxbAhY5136V+DKIIDEHx/LBZBepFO1vntpHC0IDE15qTGIvoVTU+BiDbG2UG
-	 tX/vKNia1WlSbdbCbR5um862tDRlmWDjQU+dkF/K7b1AyvMjD2+2zfU3SRIAjWH1wxA==
+	t=1796386684;
+	b=RNp+k5YjzXc9i/E6PxkGH82zBWYAAwK+vVoPypDislZb91GC4j+zQVSX4LKfdm50M5DQ
+	 Ch2cQo46l6R3OQ78p6LWhjilv18IRIryUTE1D0kplnP6+JQxn+cDb2ngbNmoqc7PwH5z2
+	 raIaG7nku8iyoTIs0v/rpCvs7vqjLPUHvV+bFxsjMTreLbfxekRGEV0vrxfkgt3ZNMRUM
+	 P3YlgG67Pwgx74rm1+k+oddI1TcsPMSuvSRTm6m+xdOKwsuGCS+dj33gn7GdICGqrfEYC
+	 7nIV6w1x60jf8uoiWqrtYMdPa2LypPlyA1BkV6ZvgAjEIsIGJFn32P+SMsq8J1ytyow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386684;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LIujCSFNJsOtei386rNHBPFdkPIEkxmJI5U3258lb5g=;
-	b=k/1qCPOGI+zZUTPqaaVO45KlSukLJngRHx7yEP6/J3vjdcPAkD8q+bZ97Wx0YvE62rsX
-	 ja/7dXrjwW+SxCmO5tI7HAeUXbkExDQ/N3wzpJHI892Bq0kMobvUtwvfxislO8AKQtMfg
-	 VWmt3bQnUdT4SJB2iEKMTtp8HRL21HUuy1z6la9O7ZCOmPDJV0DzGzpgH9goFHFX2dj2W
-	 eZvEvNrUWiCJKUPB8KkQy9SsnJULRjfGL0cM86wlJnMC+iBlpLZ+/+NXPFvhVrxGBy3AE
-	 8vHXtxbN1XqYKWh2AbAV5gx1AflBr4JJKmpLfJ4aaapo8JiXUu3oh4l0eN63WObw3DQ==
+	bh=i6xpDcii3o9BkDyIbJF/qf4IHu6gRfrGhLXlmjhqqYI=;
+	b=rQjuZs1i7D9P8g5Q7IfBovNeQTZVmDriZ328WCE8tCZQyVXmlVsWP0/eCUxRN/7HS2Oi
+	 1BmkdYQR2x17fQpCJ9HstPTNeaaEQY9wsIcGMvz+hjdBxi6HePf0Bq79UkwVwqHijmBFx
+	 nd3MChBvdgas9chjpZutd1BaA8u39PZYJvHQjgTws06EWkwwbb0i41+hUpvP+K2c/rc++
+	 tYePS1Xt765ylfRIzckGE/B073U/fVtBZBbVw+cbFTcdhWGFikBrFeQ7Fa9ew2RSC6FHe
+	 xdJBo2VGtHPlnkOibOxpUxuiWWk15xD4KkGbbjTEnPnESrnawX/5gdCiUWV/a+u+pcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XpkxINKU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=es3N4rNE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4E7606A322;
-	Fri,  4 Dec 2026 12:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48F3606A322;
+	Fri,  4 Dec 2026 12:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XpkxINKU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034AE1F000C2;
-	Fri,  4 Dec 2026 12:18:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=es3N4rNE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4E71F000C2;
+	Fri,  4 Dec 2026 12:18:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386682;
-	bh=LIujCSFNJsOtei386rNHBPFdkPIEkxmJI5U3258lb5g=;
+	s=korg; t=1796386684;
+	bh=i6xpDcii3o9BkDyIbJF/qf4IHu6gRfrGhLXlmjhqqYI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XpkxINKUtuXJfRAG9xsTLtNo6rcNVIvPZAnIHFxyn/LMBg3jkk+xYGevW5B2LATQp
-	 3n+tumzqmWF/pC0I9n5AaMJcKDNSa7n6GipmdLnArMet8wLimoix7iVzdwkWcfIFyj
-	 PlzzBgAlkI6z+Ukq7ZX1WfN/pgwhxaXE0jX+BfZk=
+	b=es3N4rNEaetuRTG8mjxMN23njoeHpXD1O26brEIVURH3hipeDv//1McAvAgIfB76/
+	 eloX6d5EzhTjw7yKJJ0hxBIvAJRgGVfco7iBJHEH/GsMsL6TOB0qb1bywr8k/uWmq+
+	 AwjlqXHrVBHEMufT8AACB5V+EaYunmPIo8gWO640=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gautam Menghani <gautam@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.6 1066/1167] KVM: PPC: Book3S HV: XICS: Update irq_type for cleanup to work
-Date: Fri,  4 Dec 2026 19:08:13 +0900
-Message-ID: <20261204100729.965386536@linuxfoundation.org>
+	Aveline Noir <jm5905938@gmail.com>,
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
+Subject: [PATCH 6.6 1067/1167] mm/damon/core: reset watermark wait state on each iteration
+Date: Fri,  4 Dec 2026 19:08:14 +0900
+Message-ID: <20261204100729.990863140@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,48 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gautam Menghani <gautam@linux.ibm.com>
+From: Aveline Noir <jm5905938@gmail.com>
 
-commit b9d9a8741752c5b42c65b1c8dffba867889b74e5 upstream.
+commit 5fe092741502770107a0be7b3885ce55f7761f01 upstream.
 
-In kvmppc_xive_connect_vcpu(), if any failures are encountered, the
-control flow jumps to the 'bail' label where kvmppc_xive_cleanup_vcpu()
-is called. This cleanup function exits prematurely since
-vcpu->arch.irq_type is set to KVMPPC_IRQ_DEFAULT at this point. This ends
-up resulting in wasted memory.
+Patch series "mm/damon: fix watermark state, kunit pid leak and selftest
+fake pass".
 
-Fix this by setting irq_type to KVMPPC_IRQ_XICS before vcpu configuration
-starts. This makes XICS initialization symmetrical to XIVE
-initialization done in kvmppc_xive_native_connect_vcpu().
+Three hotfixes for core, kunit and selftest.  Fix kdamond deactivation
+from missed watermark reset with patch 1.  Fix pid leak in kunit test
+with patch 2.  Fix a selftest wrongly passing when it should skip, with
+patch 3.
 
-Fixes: 5af50993850a ("KVM: PPC: Book3S HV: Native usage of the XIVE interrupt controller")
-Cc: stable@vger.kernel.org # 4.12+
-Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261012082922.218799-3-gautam@linux.ibm.com
+Note for reviewers.  This series is a collection of fixes that were
+initially developed by different people.  Changelog is in each patch.
+
+
+This patch (of 3):
+
+Found while reviewing the DAMON source code that if an online commit
+removes all schemes while kdamond is waiting for watermark activation,
+the scheme loop becomes empty but min_wait_time keeps the previous
+positive value.  kdamond then keeps sleeping instead of resuming
+monitoring without schemes.
+
+The way to wake up the kdamond again without DAMON is bit complicated.
+Install a scheme having watermarks that can activate the kdamond again,
+and remove the scheme again.  Doable but cumbersome and complicated.
+
+Initialize min_wait_time and init_wait_time on each loop iteration so
+the wait is calculated from the current schemes and an empty scheme
+list resumes monitoring.
+
+Link: https://lore.kernel.org/20261102144627.88843-1-sj@kernel.org
+Link: https://lore.kernel.org/20261102144627.88843-2-sj@kernel.org
+Fixes: da87878010e5 ("mm/damon/sysfs: support online inputs update")
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
+Cc: <stable@vger.kernel.org> # 5.19.x
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/kvm/book3s_xive.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/damon/core.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/arch/powerpc/kvm/book3s_xive.c
-+++ b/arch/powerpc/kvm/book3s_xive.c
-@@ -1940,6 +1940,7 @@ int kvmppc_xive_connect_vcpu(struct kvm_
- 	xc->vp_id = vp_id;
- 	xc->mfrr = 0xff;
- 	xc->valid = true;
-+	vcpu->arch.irq_type = KVMPPC_IRQ_XICS;
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -1467,10 +1467,11 @@ static int kdamond_wait_activation(struc
+ {
+ 	struct damos *s;
+ 	unsigned long wait_time;
+-	unsigned long min_wait_time = 0;
+-	bool init_wait_time = false;
  
- 	r = xive_native_get_vp_info(xc->vp_id, &xc->vp_cam, &xc->vp_chip_id);
- 	if (r)
-@@ -2028,7 +2029,6 @@ bail:
- 		return r;
- 	}
- 
--	vcpu->arch.irq_type = KVMPPC_IRQ_XICS;
- 	return 0;
- }
- 
+ 	while (!kdamond_need_stop(ctx)) {
++		unsigned long min_wait_time = 0;
++		bool init_wait_time = false;
++
+ 		damon_for_each_scheme(s, ctx) {
+ 			wait_time = damos_wmark_wait_us(s);
+ 			if (!init_wait_time || wait_time < min_wait_time) {
 
 
