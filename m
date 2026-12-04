@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383771;
-	b=QxI6gic3qcUNMyKZS5Zo2FudC3DAi7VEGEf1ZC/Oew1CKjwz2INclbPj0P3b3a0JaOpr
-	 j4COkN8vrOW+IM//7M1hk2kOmuqcCTkWTA+B1jd89VzINyLPzAcPM5UamXlwu1qpdjTr6
-	 oD4zCrI3ZK5NfPs2wsfXqbxuNq0ncjVauccYoC+oa/PkBnzu0N9BlwBiSkCSdY6rYTDFP
-	 4AFSYyKg3F8OzAmjBX2Gpg5tfSD+/1FC0vYUam7bryIp4fgUHnzZ0pgem0LMmCCl0k5rV
-	 jMUaND2bM5/JawVDAbHSHkzommGwYca1ByznMDixOgvgzAd8MF3NIYs3e7rRqkkg+nw==
+	t=1796383774;
+	b=wiL8s9JM6kbRHq86nrBQODos0nITbAVUxN8cyPuM7wELeo/JbxStr/SDN7CZrqcDUuJq
+	 phyqLOBD8xLCudjZNn8Xrez0UH2L2RbfrYIINwqM9o7ara8/K/5na4ZFxLvGGS+9kKkLE
+	 Jc/7cvxvi0ipsJS0BY13pDr/UXe/KoWoKVGUI68kfJdMZ3UvUOHIIR+iOns/Po8YuI9Vw
+	 ZH3Wv7kyjgmjRNVwfwQ+OCk/eZ38nrW/T8QIENabh48XZDTYut73ozl9u/C6U8WifGPn3
+	 rAIQ3k2dZ2g90bTwCqSJXURqIIm0G1yS4a7rRXZONRyvvdF76V6o7UE1nTglAFqs/og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383774;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g5ppAr+DKUEEb9VFo0ElSdylo4UQZbQxp7uushMf+IY=;
-	b=y8TDi60uXZR/ofb3BuV0Dk68z0tuke0hK1cvGJyvo/daNk7IQaGGE2f7KZSgViuvIFYl
-	 qrU96AjmGMDCSUjjWq0ypcZGSeOMDQdaUDHk6ncnDNXWefWng70qMsTDH+tU6YBDdLpqv
-	 XDBmtBXOxwUdTX9iwq1uoxSxBlDQQFt30KZKP8JYWGlbbnOCuR9KThAYNum8Ix0aLldRg
-	 /JJT6hxxphMIUfHEgR12tCGDtXY1WriZBKhgrCrNr5wCO4FWnHvN3UGMH7cb0S/enRNF+
-	 9PeePX1cK95apXtd3ZddkGfIIUjIRAgLIbcBl7ED3PcxE4YaFIF3CrMTsFuWEspjwpA==
+	bh=PA5XwApEq5op7tDCK8w3qmGylfHTg3n8RaWLwG4Y+/M=;
+	b=y0E0+xxWJnjl83ndp+0W0JnCBHq9HMycLRNJpidWIokvaf7Y41n4NOdkIAixfRq/cdNQ
+	 H+wyqdnieKTKr0JBqexxfIILPrk2sr4RKyR2pNKPEufGSoCl+VeRupZ6ekMRYvAObqeli
+	 BwiIYQM5mshGZY3y5g3V+zwQmFLvYi10Htd7jNB5NfQZ8mCZxxZh9t8+pG97gV2KgMmPB
+	 8rD/4NgNY6uGINH3ZZASJJn02UkAh1qMJunEyaGdRhgj1oLxmI+8W1kGylgvFIu9j/RhI
+	 lJPPDs41XDzLCoXCKpL/MscGr49YGhWjI3W+x0bLWDmP73kJqngHAvbyXc4yRdLB9nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fhk0Zpwf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O963JqHE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795F0606A322;
-	Fri,  4 Dec 2026 11:29:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC7F606A322;
+	Fri,  4 Dec 2026 11:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fhk0Zpwf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E062D1F00897;
-	Fri,  4 Dec 2026 11:29:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O963JqHE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3BD1F00897;
+	Fri,  4 Dec 2026 11:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383771;
-	bh=g5ppAr+DKUEEb9VFo0ElSdylo4UQZbQxp7uushMf+IY=;
+	s=korg; t=1796383773;
+	bh=PA5XwApEq5op7tDCK8w3qmGylfHTg3n8RaWLwG4Y+/M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fhk0ZpwfiLBI1a/sTRoOGRJuW40IHip8oYnlxr8bbDqu+SqsRFbNwzCpFpb55l+un
-	 HE9L/O8yaMsmRN6esP3H44TbyShTWN+bINLIprdfkjuDfLNvZVCr8gZzlbBjeSmVj/
-	 4BPzCs/tA0NmVmw9K0Vtk4kwU97lWjcf0R2X4W5s=
+	b=O963JqHEEpVghfkBw31EUJw9/4GymYZzbYq9ML0EUkdpGCQWId3Lt1PXzC0dDt9mW
+	 a6uaQ7pjUmgVcWpgq6nzJb/OCZcmpApu6kBL1CKDtLEXC9SEcrDZzQTUJ70noC6XcB
+	 CQ48MqlAfKX8rSiqvbD2eGP2jwHLoSolpXgBxsPk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julius Bairaktaris <julius@bairaktaris.de>,
+	yzddMr6 <yzddmr6@gmail.com>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
 	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 6.12 360/555] ASoC: qcom: q6asm-dai: reject compress rings larger than the DMA buffer
-Date: Fri,  4 Dec 2026 19:06:43 +0900
-Message-ID: <20261204100623.579049018@linuxfoundation.org>
+Subject: [PATCH 6.12 361/555] ASoC: qcom: q6dsp-lpass-clocks: Set driver data before registering clocks
+Date: Fri,  4 Dec 2026 19:06:44 +0900
+Message-ID: <20261204100623.626882997@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,43 +68,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Julius Bairaktaris <julius@bairaktaris.de>
+From: yzddMr6 <yzddmr6@gmail.com>
 
-commit 4c15e549b7ad03183d10826da91e9ddc207a02cd upstream.
+commit bd6e011c8121c909daf51c78b56bb3bf7f467889 upstream.
 
-q6asm_dai_compr_open() allocates a fixed 8 MiB DMA buffer, but
-q6asm_dai_compr_set_params() takes the ring size from the fragment size
-and count that userspace passes to SNDRV_COMPRESS_SET_PARAMS without
-checking it against that buffer. The compress core checks the geometry
-against the runtime buffer only for drivers without a copy callback.
-q6asm_compr_copy() places each write() at the stream position modulo the
-ring size, so a ring larger than the DMA buffer lets write() copy user
-data past its end, and after SNDRV_COMPRESS_NEXT_TRACK the copy starts at
-the next multiple of the fragment size.
+The clk ops of the q6dsp clock controller look up struct q6dsp_cc with
+dev_get_drvdata(), but q6dsp_clock_dev_probe() sets the driver data only
+after it has registered the clocks and added the OF clock provider. A
+consumer that gets and prepares one of the clocks in between
+dereferences a NULL pointer.
 
-Reject a ring larger than the DMA buffer.
+fw_devlink does not keep consumers out of that window. The q6prm and
+q6afe clock controllers are described below the ADSP remoteproc node,
+and their devices are only created once the ADSP has booted and its
+GPR/APR services have come up, long after the remoteproc device has
+bound. fw_devlink therefore makes the remoteproc device the supplier of
+their consumers. A consumer such as the LPASS LPI pinctrl then just
+defers until of_clk_get() succeeds, and its retry from the deferred
+probe worker can run while the clock controller is still in its probe.
 
-Fixes: a08cd56a4524 ("ASoC: q6asm-dai: add support to copy callback")
+That happened once on a Xiaomi Pad 8 Pro (SM8750). While the LPI pinctrl
+probe registered its GPIO chip, gpiolib read a GPIO direction, which
+runtime resumed the device and prepared its q6prm vote clocks through
+pm_clk. The prepare op then faulted with a NULL pointer dereference at
+virtual address 0x350 (trimmed):
+
+  pc : clk_vote_q6dsp_block+0x24/0x58 [snd_q6dsp_common]
+  lr : clk_core_prepare+0x7c/0x298
+  Call trace:
+   clk_vote_q6dsp_block+0x24/0x58 [snd_q6dsp_common] (P)
+   clk_core_prepare+0x7c/0x298
+   clk_prepare+0x28/0x44
+   pm_clk_resume+0x10c/0x188
+   pm_generic_runtime_resume+0x2c/0x44
+   ...
+   __pm_runtime_resume+0x50/0x94
+   ...
+   lpi_gpio_get_direction+0x4c/0x8c [pinctrl_lpass_lpi]
+   gpiochip_add_data_with_key+0x7b0/0x10dc
+   devm_gpiochip_add_data_with_key+0x38/0x8c
+   lpi_pinctrl_probe+0x2b8/0x320 [pinctrl_lpass_lpi]
+   ...
+   deferred_probe_work_func+0x88/0xc0
+
+0x350 is the offset of desc in struct q6dsp_cc; the driver data pointer
+it was loaded from was NULL. The oops left the clk prepare_lock held,
+which blocks every later clk_prepare(), and the system did not finish
+booting.
+
+On mainline the window is short, but it includes a wait for prepare_lock
+in clk_core_reparent_orphans(), which of_clk_add_hw_provider() calls
+right after listing the provider. The kernel that hit this had
+out-of-tree changes to drivers/clk/clk.c that do more work at that
+point, which makes the window wider.
+
+Both q6afe-clocks and q6prm-clocks use q6dsp_clock_dev_probe(). Set the
+driver data before the first clock is registered.
+
+The oops was analysed and the fix written with the help of an AI coding
+assistant.
+
+Fixes: 9ab71ac37240 ("ASoC: qdsp6: q6afe-clocks: move audio-clocks to common file")
 Cc: stable@vger.kernel.org
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-Link: https://patch.msgid.link/20261111080624.244291-3-julius@bairaktaris.de
+Signed-off-by: yzddMr6 <yzddmr6@gmail.com>
+Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261115-upstream-q6dsp-clk-drvdata-v1-1-4d7dbea52e52@gmail.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/qcom/qdsp6/q6asm-dai.c |    3 +++
- 1 file changed, 3 insertions(+)
+ sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -885,6 +885,9 @@ static int q6asm_dai_compr_set_params(st
- 		return -EINVAL;
+--- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
++++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+@@ -146,6 +146,12 @@ int q6dsp_clock_dev_probe(struct platfor
+ 	cc->dev = dev;
+ 	q6dsp_clks = desc->clks;
+ 
++	/*
++	 * The clk ops look up cc through the driver data, so set it before
++	 * any of the clocks can be prepared.
++	 */
++	dev_set_drvdata(dev, cc);
++
+ 	for (i = 0; i < desc->num_clks; i++) {
+ 		unsigned int id = q6dsp_clks[i].clk_id;
+ 		struct clk_init_data init = {
+@@ -174,12 +180,6 @@ int q6dsp_clock_dev_probe(struct platfor
+ 			return ret;
  	}
  
-+	if (runtime->buffer_size > prtd->dma_buffer.bytes)
-+		return -EINVAL;
-+
- 	prtd->periods = runtime->fragments;
- 	prtd->pcm_count = runtime->fragment_size;
- 	prtd->pcm_size = runtime->fragments * runtime->fragment_size;
+-	ret = devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
+-	if (ret)
+-		return ret;
+-
+-	dev_set_drvdata(dev, cc);
+-
+-	return 0;
++	return devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
+ }
+ EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
 
 
