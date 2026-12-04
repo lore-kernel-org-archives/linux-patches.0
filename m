@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379736;
-	b=UfwsYh1ZI8DJe8Oh5uMRAzleAuBw2hzT/ydy6FRa7ta9Dpo9mFc1eJXdj5W2PMpdBrmk
-	 r3UC8FeTkkTn8qxzZuT1CoiaSIlYhEab1/aoEo7YynPdkt/K4xmEwH3FOEBuooelT8pi+
-	 t3GSMbDfEQGv5GLTW4IBpWxWwnR7c01saeIqNzcNgIIU84HFGEpj/ZXvCp8F7yHXUX+en
-	 mjV/U55S+54xZ0Sw6TRMcf1zUOiFmEocmres7OA3Aa5SUj/i1orT6/d3+NFgVpxTpRZEL
-	 q6rOgQVEgeO7CrraNfU1VnZvvyprUZMdjaSG8hH3R0eAzCVSj3zfTEGbtR1GHTGJ7/A==
+	t=1796379738;
+	b=lQMOWlXV3wOMTNY69Esle7pSQUf+aHnj7wMLWobmtNY+lcz/rD4nkSPulwwdyxgewyv8
+	 rwxylGA0Hb9M1kyOtUO9ucGWXNndOrsUqjAak+YWUkhvNrnNnjlluqAgN9V2T0cdg2vtW
+	 lM8TODiljuFXz/B2B+1p7u75SnNDdAS5zspCG9QFfdJ6ta5K6BLt1OAqTddgPAt193I16
+	 s57TiNY4vQJzrfsS+5NXEY6FNQwTfSQ7R8Mbzk0+p8+2puFUUrxCT5zWPQFCPtaDYf7Q+
+	 WuBLKxCPjUMrR+pYfPoix3vVgBTs0AbjqFZt35Ti5k3ACezo/Mx4/sllvouFLC4m3LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379738;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qCSHRaoQHjqZIN0Fy6Fg0rwwd15KwyXU/oddElsyMWI=;
-	b=U73feD46VCfNsYoIwlXM6EiFw30cxYeXfpFg54o3Hy0KWwcDSvzu6XiIwwlJaGmJOv+q
-	 e9xy2XJCZJiVIFNYkn2K37WRWDEay+DA7n3l8I8QOtQ5RPBcGXbCCsK/3kXDSs/mASVhE
-	 93TQDHezqivrU3irZIKu7YzwgXZkkU4tvgbS2OuSUWuFcEKT+HKu0bhsDnB+DTrQSqt5L
-	 7Q7GQNWt3dW/wdLDUqDvOWHL0tw5nFXw06eA5VDi9S4swRMXX1bEJliUpWF/4rgvG6USM
-	 /3qPG9ZjNqdGlQLgE/bzAbp4TIopwFSH09qXuTdOY/KagkYBGO+5NKU5hugIlH2CFuw==
+	bh=A/6Q4l27jRZNdcqjNKrrC96qeugNxpJ7tsQ3x3kIJ2U=;
+	b=RzG3aUcaOPkP4BF5ln06VhavWOdKWttsb4+xUOScgACb7pHDhyrcT5cbEVkANfsV8tvl
+	 24hplGAvklAKzBLQOd0XlP9rTxf8BC7Uv6fTQH1ZYvso57HNNdsl0twLG1dn1ptTFyFuQ
+	 L331tUta5xxo9Ky94tp024gFK8Dgbne4C/zZu/ZPHWjfa3EZiDLnlSW70+ZmDrZd3xsr7
+	 q/BgUi+c4K8o1tURDM0leL9wdrZf19YrKjzEOR4nvAIUDFOJnLBjMxH0cnP7jmsECzJCS
+	 k4kqdAwqgBuDv53kMOqSomHhWnwNgLT1f3RKguwx/LGbXue2OwApJtIssS2jU270PCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4tT2y5a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VcOMG8Hm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504E2606A322;
-	Fri,  4 Dec 2026 10:22:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82582606A322;
+	Fri,  4 Dec 2026 10:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4tT2y5a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D5E1F000C2;
-	Fri,  4 Dec 2026 10:22:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VcOMG8Hm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F11811F000CE;
+	Fri,  4 Dec 2026 10:22:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379736;
-	bh=qCSHRaoQHjqZIN0Fy6Fg0rwwd15KwyXU/oddElsyMWI=;
+	s=korg; t=1796379738;
+	bh=A/6Q4l27jRZNdcqjNKrrC96qeugNxpJ7tsQ3x3kIJ2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E4tT2y5aU4IE5aDR564yqogKOMW0rjstJgtOR+DQltn292qDhsqV8C4eYliTorEr/
-	 AhMnw2lTndy1kiVK8fM+x9K+U/f0DH27Whhn4Dopi3Tp7K2MMqfqbSFW7+aIgpfYcd
-	 fkAHdcFcCjaa1OV28QK1nvL7stathtX8Ibn59aog=
+	b=VcOMG8HmloK4EQj8eDZtnt0aUByDQfvwsUzrISWxkaM7fx2q7R8Zmcr/320dLVAQD
+	 A9HxNFnV1h6Gy2TnG4Jp9qJ30gVkpNTLQo6qJMACCk9b0uajzY7sSWt+gr4j8qPYJk
+	 KuOFU+oL8aIUwPTkz4FigCioVr+I1aIVe7gsbjvY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Giovanni Vignone <gio@octane.security>,
+	Shubham Antil <shubham@octane.security>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0065/1167] bpf: Require prog fd or capability for cgroup detach
-Date: Fri,  4 Dec 2026 18:51:32 +0900
-Message-ID: <20261204100703.775124467@linuxfoundation.org>
+Subject: [PATCH 6.6 0041/1167] xfrm: zero-initialise km_event in the replay-notify path
+Date: Fri,  4 Dec 2026 18:51:08 +0900
+Message-ID: <20261204100703.122919339@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,55 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Shubham Antil <shubham@octane.security>
 
-[ Upstream commit 2962329f7c86fc51c177d4049c0f15a95ebd270c ]
+[ Upstream commit e35a12dffd5da67b6ca12bd23eebdd0570592205 ]
 
-Since the commit below a cgroup prog detach does not require CAP_NET_ADMIN.
-The fd of the attached prog gives the permission instead. But the detach
-requires this fd only with BPF_F_ALLOW_MULTI. Without this flag a cgroup
-has only one prog per attach type. Then find_detach_entry() returns this
-prog and does not compare it with the prog of the caller. Thus the kernel
-detaches this prog for a caller with neither the fd nor a capability.
+xfrm_replay_notify(), xfrm_replay_notify_bmp() and
+xfrm_replay_notify_esn() declare a struct km_event on the stack and
+initialise only its .event and .data.aevent fields, leaving .seq and
+.portid uninitialised. build_aevent() then builds the XFRM_MSG_NEWAE
+message with those fields:
 
-Compare the two progs. If they are different, require CAP_NET_ADMIN or
-CAP_SYS_ADMIN in the initial user namespace. The error is -EPERM. A detach
-from tcx or netkit without a prog fd already requires these capabilities.
-With BPF_F_ALLOW_MULTI nothing changes.
+  nlmsg_put(skb, c->portid, c->seq, ...)
 
-Without these capabilities, a caller of bpf_prog_detach() of libbpf must
-now use bpf_prog_detach2() with the fd of the attached prog.
+so the netlink header of a replay event carries uninitialised stack
+values rather than defined ones. This was confirmed at runtime rather
+than by inspection alone: the .seq and .portid carried in that header
+hold values that nothing in the replay path assigns.
 
-Fixes: 2c78ee898d8f ("bpf: Implement CAP_BPF")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-14-alexei.starovoitov@gmail.com
+The request-driven paths set these header fields from the requester
+(xfrm_get_ae() / xfrm_new_ae()); only the kernel-originated replay path
+leaves them unset. Zero-initialise the event so the header fields are 0,
+the correct value for a kernel-originated notification.
+
+Fixes: f8cd54884e67 ("[IPSEC]: Sync series - core changes")
+Reported-by: Giovanni Vignone <gio@octane.security>
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Shubham Antil <shubham@octane.security>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/cgroup.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ net/xfrm/xfrm_replay.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
-index 433ecc6579b1a..1fb1831d102ac 100644
---- a/kernel/bpf/cgroup.c
-+++ b/kernel/bpf/cgroup.c
-@@ -954,9 +954,14 @@ static struct bpf_prog_list *find_detach_entry(struct hlist_head *progs,
- 			return ERR_PTR(-ENOENT);
+diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
+index 7f52bb2e14c13..ad54fe0b89ada 100644
+--- a/net/xfrm/xfrm_replay.c
++++ b/net/xfrm/xfrm_replay.c
+@@ -40,7 +40,7 @@ static void xfrm_replay_notify_esn(struct xfrm_state *x, int event);
  
- 		/* to maintain backward compatibility NONE and OVERRIDE cgroups
--		 * allow detaching with invalid FD (prog==NULL) in legacy mode
-+		 * allow detaching with invalid FD (prog==NULL) in legacy mode.
-+		 * Without the FD of the attached program the caller needs
-+		 * CAP_NET_ADMIN or CAP_SYS_ADMIN in the initial user namespace.
- 		 */
--		return hlist_entry(progs->first, typeof(*pl), node);
-+		pl = hlist_entry(progs->first, typeof(*pl), node);
-+		if (pl->prog != prog && !bpf_net_capable())
-+			return ERR_PTR(-EPERM);
-+		return pl;
- 	}
+ void xfrm_replay_notify(struct xfrm_state *x, int event)
+ {
+-	struct km_event c;
++	struct km_event c = {};
+ 	/* we send notify messages in case
+ 	 *  1. we updated on of the sequence numbers, and the seqno difference
+ 	 *     is at least x->replay_maxdiff, in this case we also update the
+@@ -304,7 +304,7 @@ static void xfrm_replay_advance_bmp(struct xfrm_state *x, __be32 net_seq)
  
- 	if (!prog && !link)
+ static void xfrm_replay_notify_bmp(struct xfrm_state *x, int event)
+ {
+-	struct km_event c;
++	struct km_event c = {};
+ 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
+ 	struct xfrm_replay_state_esn *preplay_esn = x->preplay_esn;
+ 
+@@ -356,7 +356,7 @@ static void xfrm_replay_notify_bmp(struct xfrm_state *x, int event)
+ static void xfrm_replay_notify_esn(struct xfrm_state *x, int event)
+ {
+ 	u32 seq_diff, oseq_diff;
+-	struct km_event c;
++	struct km_event c = {};
+ 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
+ 	struct xfrm_replay_state_esn *preplay_esn = x->preplay_esn;
+ 
 -- 
 2.53.0
 
