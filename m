@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383243;
-	b=TlE/2srYz6l/yjIZ9VTy0o3cqOQH4UT7VMyXb+FC5qjsZ5V0rZ0cYMJ6k7YEXcvHPKjL
-	 D/cqEAEU/IkQrTXAy4dXxQyxwppF46abgKMcmt9WN0RRyMVCJed0OumFzX2aY/qlNZLnn
-	 5iC5KYQ0yN4KxHl5mYq43euhqLUp4Mpp51ksskXTCKWvngol1mk1/7bs+NCYFQd4XsqoS
-	 yKSxuX2F0VzIgsRINQv5x3EQCvGhA2c8wGVi4KDJR6DGDuroh4H5GmecOq5dCi0QuCC8x
-	 Urh4BpsJO6+JW6jl1ZVmSlGy0i5zo+QGAE1vqOtiY/y7SwJE8dt6YuJ4qech25Z4+aQ==
+	t=1796383245;
+	b=yV+/xzVU54DComTxFvEf1AIXLDxDD2huaZawrobCtyNHMAD8+Z+xuE5qzBAavNbM8ISM
+	 //N5aZqiHBUnVgKFSXjkzb7MXmA703fr8eOoS1DK4Y/Na3m94Az75pQygyjD+StcgUd1O
+	 Fts2ESyig/6Qe7qamWnHaZSwYks/AVS8xzzqFtgjp/+rs+G5yfvCGbOjZbrlUYg4HJ/UE
+	 XrazKkjW+g4mVCxCBrr13fDxQhx1CFb/a6YsKuygLuQFF9MHLDPGOsNmgxjEMHNoRKZdQ
+	 Hcn+9pu/YhSQmhog4vZAGLSdtM6AJCzOGVF2hRmKISn9fqo72e9s12mpCNVYx5hu3tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383245;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3bbbsOcmKYNcZ0L67lOQGSQfaQ+ehTaIoOgAe+9AtCs=;
-	b=MqALE0kCNcuMjzzWmHWstbGRzxnOtZEo1UTRZ9yFuVE+tmNP5QNFfsirNOeQt3u8zUJ9
-	 ljKbfvt5KJp0DvyL0jWpukqRrkCWLt3YL3ANCn6VwLlE02Vs52Lt/Q8XB9AXDKkEayYiF
-	 IZQELYq+5fj6+aEkLBj4ewDFIy+lnZHUGLJ79NqZqjjTIfc4FnMHmYVTMISbonbSfFESd
-	 ofCGXOAA06H6bJmT3iuTshkoX7pOlKZCkAY0FN2NN4y8wco0zsV1Zr7L6t/iNzxp1hMLx
-	 gc7trfFDGgokUSwoT+HSJEsgQMIvCMfdmearYUwHse531+pzXaR/mNbQtF1udp1QqxA==
+	bh=CgJuc2dGiv6wBa7c61oHl8nPVmvlwsGowOFQRs6hc3k=;
+	b=nZTzbvXedcQZaZrlTvly35lMNf309U+25ib5kUaOOeGNJSWUrI1G5B9UKQ23IqthOOFc
+	 H8ctl64DGFO8YN+67BD+G7XiK7CUKZJ2fOkHHFHinmU3xbcPN+tDWPa98Rgtr6nuOnoz7
+	 TQY4lkQ3clz6SmPYYhkFD8YaON0c207tcdmqDoUMsKwXxcIQtmzaK10xAclT1pyIs0Qw+
+	 SYoO57PzO9miYVhLxNgAIDzJ+QuM/aKRPMQDwofjc/TT5JPX2Pl4SGX73At5lx+l7DqmA
+	 OXKf+kZNlG/M8hNqQsHF1ZtJIoqtoeVjk4Vm1FTI0BMQcLO6He95qGhD2/p9ITJleIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUl81sCN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cuGEa9Uy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035F3606A332;
-	Fri,  4 Dec 2026 11:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288A8606A330;
+	Fri,  4 Dec 2026 11:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUl81sCN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CAA41F000C2;
-	Fri,  4 Dec 2026 11:20:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cuGEa9Uy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7981F000C2;
+	Fri,  4 Dec 2026 11:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383242;
-	bh=3bbbsOcmKYNcZ0L67lOQGSQfaQ+ehTaIoOgAe+9AtCs=;
+	s=korg; t=1796383245;
+	bh=CgJuc2dGiv6wBa7c61oHl8nPVmvlwsGowOFQRs6hc3k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VUl81sCNhDEUTph4zqkFSoTAy5FhS5RM1HPOuhYVSLEq4+RycCQMfj1X8q84OwNZW
-	 Ze94MAVNOkjq6MENbSu4wuj2Jrm0my0UdqNJKQixpb5MWhOo2WuhHW3YsBU3NboS6T
-	 CZuM5r4JRgBmpdRWOo3BpvgzCAkQZ146rkCtiALY=
+	b=cuGEa9UycdPcJsTfNXm8SFhep1pN72wpa20IZcMjSq7UmZR2ETJafGWdMoj28Z24Z
+	 XH/SskxNLsO3hdmRJ5re6RXyClPJvxSn4UnOn2nONifNTSAZImnjOkXwndaIJI4sdc
+	 sd625eO3vAFUZqUusSCf5tp3y+Xac9lxuLdX4c20=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Marc Zyngier <maz@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
 	Sudeep Holla <sudeep.holla@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 144/555] firmware: arm_scmi: Update ARM_SCMI_HAVE_TRANSPORT rationale
-Date: Fri,  4 Dec 2026 19:03:07 +0900
-Message-ID: <20261204100613.388590619@linuxfoundation.org>
+Subject: [PATCH 6.12 145/555] firmware: smccc: Provide stubs for HAVE_ARM_SMCCC_DISCOVERY=n
+Date: Fri,  4 Dec 2026 19:03:08 +0900
+Message-ID: <20261204100613.475128977@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,34 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+From: Julian Braha <julianbraha@gmail.com>
 
-[ Upstream commit e637b774416775d09540070ceecf972c59070d90 ]
+[ Upstream commit 6cc03818814aa98c3584a346b82165f1b561f2b7 ]
 
-Not enabling any transports no longer breaks the build.
+Add fallbacks for callers to avoid needing #ifdef guards when
+HAVE_ARM_SMCCC_DISCOVERY is disabled (32-bit arm).
 
-Fixes: c0397c85b53d0bc6 ("firmware: arm_scmi: Use WARN_ON() to check configured transports")
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Link: https://patch.msgid.link/48c4bed8036dcb55f554f513ce2ae61807c5677d.1790684637.git.geert+renesas@glider.be
+Fixes: 35727af2b15d ("irqchip/gicv3: Workaround for NVIDIA erratum T241-FABRIC-4")
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Link: https://patch.msgid.link/20261020222817.1231643-2-julianbraha@gmail.com
 Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/arm_scmi/transports/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/arm-smccc.h | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/firmware/arm_scmi/transports/Kconfig b/drivers/firmware/arm_scmi/transports/Kconfig
-index 57eccf316e26b..66b10f511827c 100644
---- a/drivers/firmware/arm_scmi/transports/Kconfig
-+++ b/drivers/firmware/arm_scmi/transports/Kconfig
-@@ -5,7 +5,7 @@ config ARM_SCMI_HAVE_TRANSPORT
- 	bool
- 	help
- 	  This declares whether at least one SCMI transport has been configured.
--	  Used to trigger a build bug when trying to build SCMI without any
-+	  Used to trigger a runtime warning when enabling SCMI without any
- 	  configured transport.
+diff --git a/include/linux/arm-smccc.h b/include/linux/arm-smccc.h
+index 67f6fdf2e7cd8..df868fa0edbf3 100644
+--- a/include/linux/arm-smccc.h
++++ b/include/linux/arm-smccc.h
+@@ -293,6 +293,7 @@ enum arm_smccc_conduit {
+ 	SMCCC_CONDUIT_HVC,
+ };
  
- config ARM_SCMI_HAVE_SHMEM
++#ifdef CONFIG_HAVE_ARM_SMCCC_DISCOVERY
+ /**
+  * arm_smccc_1_1_get_conduit()
+  *
+@@ -332,6 +333,12 @@ s32 arm_smccc_get_soc_id_version(void);
+  * When ARM_SMCCC_ARCH_SOC_ID is not present, returns SMCCC_RET_NOT_SUPPORTED.
+  */
+ s32 arm_smccc_get_soc_id_revision(void);
++#else   /* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
++#define arm_smccc_1_1_get_conduit()	SMCCC_CONDUIT_NONE
++#define arm_smccc_get_version()		0
++#define arm_smccc_get_soc_id_version()	SMCCC_RET_NOT_SUPPORTED
++#define arm_smccc_get_soc_id_revision()	SMCCC_RET_NOT_SUPPORTED
++#endif	/* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
+ 
+ /**
+  * struct arm_smccc_res - Result from SMC/HVC call
 -- 
 2.53.0
 
