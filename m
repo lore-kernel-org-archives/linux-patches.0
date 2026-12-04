@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387721;
-	b=g/yYhbS4w0ERpOEand93mNQdk1udTIF7cqe5fSgSqUTbLvqLvP2E4lg9MxcT93Ty8Jj0
-	 YCbhWyB7/25zo9N92QFPRvHk/h11dSxlKy58CTT7DjGpJHxlvCR/JsM9vw6PY7p6MiIDQ
-	 uN0mlRw1DjwihSBMjBeme1azQ+WJp9wiz7VmElrX+Rz+xK+ProMKi6bowwq38RVoWi2mG
-	 fdOievhA5pt9OMPOqPlUl176eYFBOiLIFCypxVrjTv/3Pg5VCswVYyYR7IdQODqZokVFL
-	 iR8tPRxcCJ6spnVK8qv4MTP6uhpP6yyI6ImYYwOrJJdRu+EFFJ+jVUe8241/+1MZ6hg==
+	t=1796387724;
+	b=pTvwZtZccvY255hfIWHQ4DOBGlywTEoLdLa4raZYloX0Yp9i0QBbqS08z6ki4v7SWg8Z
+	 QQOT2FsJQJfQwXO1MclLgycyc7JZSoIAxT8add6dekRi/yY656Unf+PNovZOxwPl5vS/P
+	 w4QdKWz+c0h+cEUwY2ydflBbsICxWCILDs9VpH/YqUfTicgLUnBF2ZZMIqeq50g6LEYJ2
+	 QjBFSCYkKgN0bXMBRGcCpBV9Q4DySBQDEzJLycMW4a3wlhgrE3POaO1wLhU1PN2PEc/7E
+	 5yX2GjjTDL9+BzjXhrSrfrYSGo2Cjj+ikDUtO/rXXGXeoaWxD6Ut3k1u8YMQG3vW2oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387724;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ILei9wEDpAP2Jk1/BX3UXshpBtqHjSyYnVd4C8ifz7U=;
-	b=Z+nFWjkJk3CGyK2E5qRWe02P13b2rTMgso7U6TV2KE1jvPNxcL4LU2C/zbR4RGCZirRy
-	 rr1OftxUaFBtaq1d0rf/cRbwxQyGCQ0xQx/RP0QbVPQepYCqLRm4MuzpUsXwPZJ+Vs+Wn
-	 CGIrJg7I0QGXW3P4biY1iyfhozcNELyqA0kGqF3vW8QDbJk7UO4qiNzCXXa4iuf/hh4Tu
-	 8WDF0rr0z7do9NSZGIboeWwMl3nR2p+rgx0kQcRw589m9yvaERW456KT9p70Vz6wj46lN
-	 nT1dDUfP2nfeL55/Qn5KFWMvaiTx7RmntyGqvRszMlCRti7CLx/uCBag5bDGlG5KomQ==
+	bh=HQ2ZS3yG6bsdtjRYfj+njjIYYqt05LHMbIFduW4jgBo=;
+	b=wYSdsaLAD68DwvlKPxc3Q18i+lJt2w5pvmz5uvrVm1SXlWXWt8WMSgnrQzzYPLYlESER
+	 h55gOA9nKL41uK7VSWQWfkcaIQtvBWGChxJ4gJLx9k8ApQ+7dYS6ItC7pCKpQ3Y+Kh5cL
+	 7co76gwx8VfdWNI+ewh5Fq5w7R3KmiB2WWDJDyvCVFXyrVxON6WLQj63lA3HT2Tvvjn9o
+	 cTJI+//ThIT9X0mBr6JnKw8kfLRRBcDD4fhyRZfBsg+Y0IeYF63Pop4B9NCtOd0jw576Q
+	 P6DD5zNN8yHtnZWQj6kc80cM/LBO5lNzVVamGMIxcaObAK8vfSOC0D4P078qEWbNpwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v37vYHIu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="2iu/EuYd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863F2606A332;
-	Fri,  4 Dec 2026 12:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07423606A33E;
+	Fri,  4 Dec 2026 12:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v37vYHIu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99431F00934;
-	Fri,  4 Dec 2026 12:35:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2iu/EuYd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 374F01F00933;
+	Fri,  4 Dec 2026 12:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387721;
-	bh=ILei9wEDpAP2Jk1/BX3UXshpBtqHjSyYnVd4C8ifz7U=;
+	s=korg; t=1796387723;
+	bh=HQ2ZS3yG6bsdtjRYfj+njjIYYqt05LHMbIFduW4jgBo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v37vYHIuyKSKsABpDvb0WDE3qwKGaoUOzDuX7/aQ+YuZ30K4vwriE6VRuCA19G3sG
-	 GDvrdh3iI/d6ZjKZKEylSWabYOn6to9bbehFxKaLqcV9afWkbPWbeONpBfxBy1W2G5
-	 /WIzYvi27PgFKSI24b7YqYHkA9dcmjg2ugMOMdIQ=
+	b=2iu/EuYdIxZz6jHdCvAga5xdU9VNEmbz8x1ImclD7NHovWR9UyACZ4UiniVmqMFSz
+	 i87/9xYvGAG/ht/hyPp7hrvQVmCCxNgzXZ6fsW3AKErE1Fp4fO1uJc33iWTab4qiAn
+	 K6Jjp5MIPA4buWF2QSmnGxlX8L8iaCEpsr9vTQCQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
+	Simon Horman <horms@kernel.org>,
 	David Ahern <dsahern@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Hangbin Liu <liuhangbin@gmail.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0322/1059] seg6: factor out End lookup nexthop processing to a dedicated function
-Date: Fri,  4 Dec 2026 18:57:33 +0900
-Message-ID: <20261204100652.609659205@linuxfoundation.org>
+Subject: [PATCH 6.1 0323/1059] ipv6: sr: restruct ifdefines
+Date: Fri,  4 Dec 2026 18:57:34 +0900
+Message-ID: <20261204100652.635486424@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,65 +71,172 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
+From: Hangbin Liu <liuhangbin@gmail.com>
 
-[ Upstream commit 525c65ff5696f7ccd8335edde1d9964420707910 ]
+[ Upstream commit a79d8fe2ff8e78e549dc86cc853a61b029404871 ]
 
-The End nexthop lookup/input operations are moved into a new helper
-function named input_action_end_finish(). This avoids duplicating the
-code needed to compute the nexthop in the different flavors of the End
-behavior.
+There are too many ifdef in IPv6 segment routing code that may cause logic
+problems. like commit 160e9d275218 ("ipv6: sr: fix invalid unregister error
+path"). To avoid this, the init functions are redefined for both cases. The
+code could be more clear after all fidefs are removed.
 
-Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+Suggested-by: Simon Horman <horms@kernel.org>
+Suggested-by: David Ahern <dsahern@kernel.org>
+Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
+Reviewed-by: Sabrina Dubroca <sd@queasysnail.net>
 Reviewed-by: David Ahern <dsahern@kernel.org>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://lore.kernel.org/r/20240529040908.3472952-1-liuhangbin@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: f9cb4d296d81 ("seg6: fix HMAC validation when an extension header precedes the SRH")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/seg6_local.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ include/net/seg6.h      |  7 +++++++
+ include/net/seg6_hmac.h |  7 +++++++
+ net/ipv6/seg6.c         | 33 +++++----------------------------
+ 3 files changed, 19 insertions(+), 28 deletions(-)
 
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index d138ae182d0c2..5b1418f7c062c 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -381,6 +381,14 @@ static void seg6_next_csid_advance_arg(struct in6_addr *addr,
- 	memset(&addr->s6_addr[16 - fnc_octects], 0x00, fnc_octects);
- }
+diff --git a/include/net/seg6.h b/include/net/seg6.h
+index af668f17b3988..82b3fbbcbb935 100644
+--- a/include/net/seg6.h
++++ b/include/net/seg6.h
+@@ -52,10 +52,17 @@ static inline struct seg6_pernet_data *seg6_pernet(struct net *net)
  
-+static int input_action_end_finish(struct sk_buff *skb,
-+				   struct seg6_local_lwt *slwt)
-+{
-+	seg6_lookup_nexthop(skb, NULL, 0);
-+
-+	return dst_input(skb);
-+}
-+
- static int input_action_end_core(struct sk_buff *skb,
- 				 struct seg6_local_lwt *slwt)
+ extern int seg6_init(void);
+ extern void seg6_exit(void);
++#ifdef CONFIG_IPV6_SEG6_LWTUNNEL
+ extern int seg6_iptunnel_init(void);
+ extern void seg6_iptunnel_exit(void);
+ extern int seg6_local_init(void);
+ extern void seg6_local_exit(void);
++#else
++static inline int seg6_iptunnel_init(void) { return 0; }
++static inline void seg6_iptunnel_exit(void) {}
++static inline int seg6_local_init(void) { return 0; }
++static inline void seg6_local_exit(void) {}
++#endif
+ 
+ extern bool seg6_validate_srh(struct ipv6_sr_hdr *srh, int len, bool reduced);
+ extern struct ipv6_sr_hdr *seg6_get_srh(struct sk_buff *skb, int flags);
+diff --git a/include/net/seg6_hmac.h b/include/net/seg6_hmac.h
+index 2b5d2ee5613e8..24f733b3e3fe9 100644
+--- a/include/net/seg6_hmac.h
++++ b/include/net/seg6_hmac.h
+@@ -49,9 +49,16 @@ extern int seg6_hmac_info_del(struct net *net, u32 key);
+ extern int seg6_push_hmac(struct net *net, struct in6_addr *saddr,
+ 			  struct ipv6_sr_hdr *srh);
+ extern bool seg6_hmac_validate_skb(struct sk_buff *skb);
++#ifdef CONFIG_IPV6_SEG6_HMAC
+ extern int seg6_hmac_init(void);
+ extern void seg6_hmac_exit(void);
+ extern int seg6_hmac_net_init(struct net *net);
+ extern void seg6_hmac_net_exit(struct net *net);
++#else
++static inline int seg6_hmac_init(void) { return 0; }
++static inline void seg6_hmac_exit(void) {}
++static inline int seg6_hmac_net_init(struct net *net) { return 0; }
++static inline void seg6_hmac_net_exit(struct net *net) {}
++#endif
+ 
+ #endif
+diff --git a/net/ipv6/seg6.c b/net/ipv6/seg6.c
+index 203bff1a6556c..c175d6cb57897 100644
+--- a/net/ipv6/seg6.c
++++ b/net/ipv6/seg6.c
+@@ -21,9 +21,7 @@
+ #include <net/genetlink.h>
+ #include <linux/seg6.h>
+ #include <linux/seg6_genl.h>
+-#ifdef CONFIG_IPV6_SEG6_HMAC
+ #include <net/seg6_hmac.h>
+-#endif
+ 
+ bool seg6_validate_srh(struct ipv6_sr_hdr *srh, int len, bool reduced)
  {
-@@ -392,9 +400,7 @@ static int input_action_end_core(struct sk_buff *skb,
+@@ -440,13 +438,11 @@ static int __net_init seg6_net_init(struct net *net)
  
- 	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
+ 	net->ipv6.seg6_data = sdata;
  
--	seg6_lookup_nexthop(skb, NULL, 0);
--
--	return dst_input(skb);
-+	return input_action_end_finish(skb, slwt);
+-#ifdef CONFIG_IPV6_SEG6_HMAC
+ 	if (seg6_hmac_net_init(net)) {
+ 		kfree(rcu_dereference_raw(sdata->tun_src));
+ 		kfree(sdata);
+ 		return -ENOMEM;
+ 	}
+-#endif
  
- drop:
- 	kfree_skb(skb);
-@@ -412,9 +418,7 @@ static int end_next_csid_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- 	/* update DA */
- 	seg6_next_csid_advance_arg(daddr, finfo);
- 
--	seg6_lookup_nexthop(skb, NULL, 0);
--
--	return dst_input(skb);
-+	return input_action_end_finish(skb, slwt);
+ 	return 0;
  }
+@@ -455,9 +451,7 @@ static void __net_exit seg6_net_exit(struct net *net)
+ {
+ 	struct seg6_pernet_data *sdata = seg6_pernet(net);
  
- static bool seg6_next_csid_enabled(__u32 fops)
+-#ifdef CONFIG_IPV6_SEG6_HMAC
+ 	seg6_hmac_net_exit(net);
+-#endif
+ 
+ 	kfree(rcu_dereference_raw(sdata->tun_src));
+ 	kfree(sdata);
+@@ -523,41 +517,28 @@ int __init seg6_init(void)
+ 	if (err)
+ 		goto out_unregister_pernet;
+ 
+-#ifdef CONFIG_IPV6_SEG6_LWTUNNEL
+ 	err = seg6_iptunnel_init();
+ 	if (err)
+ 		goto out_unregister_genl;
+ 
+ 	err = seg6_local_init();
+-	if (err) {
+-		seg6_iptunnel_exit();
+-		goto out_unregister_genl;
+-	}
+-#endif
++	if (err)
++		goto out_unregister_iptun;
+ 
+-#ifdef CONFIG_IPV6_SEG6_HMAC
+ 	err = seg6_hmac_init();
+ 	if (err)
+-		goto out_unregister_iptun;
+-#endif
++		goto out_unregister_seg6;
+ 
+ 	pr_info("Segment Routing with IPv6\n");
+ 
+ out:
+ 	return err;
+-#ifdef CONFIG_IPV6_SEG6_HMAC
+-out_unregister_iptun:
+-#ifdef CONFIG_IPV6_SEG6_LWTUNNEL
++out_unregister_seg6:
+ 	seg6_local_exit();
++out_unregister_iptun:
+ 	seg6_iptunnel_exit();
+-#endif
+-#endif
+-#ifdef CONFIG_IPV6_SEG6_LWTUNNEL
+ out_unregister_genl:
+-#endif
+-#if IS_ENABLED(CONFIG_IPV6_SEG6_LWTUNNEL) || IS_ENABLED(CONFIG_IPV6_SEG6_HMAC)
+ 	genl_unregister_family(&seg6_genl_family);
+-#endif
+ out_unregister_pernet:
+ 	unregister_pernet_subsys(&ip6_segments_ops);
+ 	goto out;
+@@ -565,13 +546,9 @@ int __init seg6_init(void)
+ 
+ void seg6_exit(void)
+ {
+-#ifdef CONFIG_IPV6_SEG6_HMAC
+ 	seg6_hmac_exit();
+-#endif
+-#ifdef CONFIG_IPV6_SEG6_LWTUNNEL
+ 	seg6_local_exit();
+ 	seg6_iptunnel_exit();
+-#endif
+ 	genl_unregister_family(&seg6_genl_family);
+ 	unregister_pernet_subsys(&ip6_segments_ops);
+ }
 -- 
 2.53.0
 
