@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384769;
-	b=ZXHzJZi8U+VVgAezJcympul7wf8wOaZWPB4tAPRBFMiOJvcc7V65NlC9yOJDPinxFDGs
-	 tszs6uXXAlDjxze3UfZn5b41g1A2yW5bTmGX9gMIulvMgDD6eHtYupT8Bkf4Hzs04xuc7
-	 RhO19grHthbj19umAf2Wvm3MlCnvX7+VEM3jjD5ATm8SLL4uRokWk0YJZ3IryuGXXuSLH
-	 80Bk9ewzzYwYMZ0vYu7WCiOcPFICjwJ1aaZwEPiEXAC2Hn7J8n7Iq9BIO09yazoJv3Ohf
-	 N257St9SZ8UV/CC1mNDl3EXu3VukEaBUcoeJUpQV7Ep/8Sr/hE4C9va8GIz8ND7SHpQ==
+	t=1796384772;
+	b=SJgTcF6adOr/RaddIpbykVfjE98Lh6L/zS8JkeA+A/x3tp+AQoScBO7fnG4cvsRqqCnm
+	 ftsLMLqUNCMA/6AexRH3eYOBmEXeMOmVhfV3drc9x16XaFolGsUN2egd3HoIV6lP486J2
+	 9Y0ayzs7658DwXOyz34cKJg4oqifwDDLNeC80xtQEDbnnAIYwP1kz4cRO09ZXLk2pzM+8
+	 VtUWqBMfnRYCOv8ZuOeGPGUTZVRhz6cy30I4i4KrooJnyJTP4Hn7PguZAROdGd+esM7AD
+	 LIjWjU1k021Fz/UoVGEYBaFa/iQ/8TYeuNnYDDuEphpNBzxWQbsJKjXSsMcsQgvWtyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9yESZ114vtStqZodBh/C5TiZJbe6670vTpRiisRMN40=;
-	b=2s79RkJcnR1oTuPioac9wOI2fR3jfSR7HfSb8CunxTJxmOJ4sDGEqvbwBmcWHCXosJIE
-	 1Uf+nwmvm+e4xqji0bwAGdtB8Pm4HX2GfRIMlWrWwxr+ZqZ1EADjgeS6gn+8Wh7vDRDgn
-	 ARbnqG5reQlsEZSC43a0kYsr8nwjzvLwMUE+Tw7GFeiAxn5hu0wAvMVTNITH/xAx3JC5H
-	 eGLUwqgpWpr8CwE38h2sPTEGMaMCzahBAHFfl5FjUX408yhj69EVC2SgekxDn2j73hGij
-	 C8cdaDE5pd7Pn/lEP/BLdE+uo+708/Y7xTjT8wQSeaGswfzNnIdXfOoQlXT31PMMw0A==
+	bh=OgibqRp5g9psLVWQw0npIpMXBbapb9RonNDIZtO6VRY=;
+	b=EEi/jcCV2Q5DbP2cx3F3GV7yQ238vMtB/YgjKs37d/1KdCXtvo9XXStU61YC4OMLyC+o
+	 GkalPGHi2QU7rmDxaSc0NLy3stW/ABPIfjzCTz89+WlmSwR6V+Km+tufSknVfSd+CN8Ri
+	 OWb7XclKA/oXBVpz1FjOliLmny/TlNfD7SmRmMjy8MxHUT9jY3n+OS3VsVbO+RfMWj7H4
+	 q7Q8H0gOV7FoNSwQ7mUl1qZa88ZKAySWOWrDToylDtjwepz0xKfZvJrjYz+HIwP+T0iZ4
+	 5E+GHXm6qC+uGQt9BgjsBTx6Z3ZVtCswO0/E2Is+fOJIjJ0ffvjxNQhEWEVFmZD55dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F6pom8Qy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xjFlkxu1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2DC606A32F;
-	Fri,  4 Dec 2026 11:46:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 095FF606A335;
+	Fri,  4 Dec 2026 11:46:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F6pom8Qy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43B081F0092C;
-	Fri,  4 Dec 2026 11:46:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xjFlkxu1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ACC1F000CE;
+	Fri,  4 Dec 2026 11:46:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384769;
-	bh=9yESZ114vtStqZodBh/C5TiZJbe6670vTpRiisRMN40=;
+	s=korg; t=1796384771;
+	bh=OgibqRp5g9psLVWQw0npIpMXBbapb9RonNDIZtO6VRY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F6pom8Qyp3gZBhNN1Ue+WTsp8UIc26Uul6SQxOJb8XpFGnIMIbQzA0fA7Q4dGTHzC
-	 twlXcyd/jLwuD4JODCctPx6xpHueEF0mZQzkUTv0RgSe9YUaLmhhrBV26TVX54m7tn
-	 JTaBKuGGcHhLaLgxSZjMdjR1POuaf1ahvEoFN0os=
+	b=xjFlkxu1oL3AIB5Q8wDx3jY53J0bFLGK+TX8EcyXrmFhvVT62brN53nyv+b7KSb74
+	 +V2hdMNvgsKYb9JYr3nVKMjWuhxeJC5fT422zeSYfx5TzJRDHMjzM0KVGPq+mKXwVG
+	 Y/EKxrjDdoCFRkW8IcOUTTqIaeFj5sh3qpvZZmUU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Berg <johannes.berg@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0235/1167] wifi: mac80211: mesh: dont linearize SKBs unnecessarily
-Date: Fri,  4 Dec 2026 18:54:22 +0900
-Message-ID: <20261204100708.191406883@linuxfoundation.org>
+	Amir Goldstein <amir73il@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Daehyeon Ko <4ncienth@gmail.com>
+Subject: [PATCH 6.6 0280/1167] fs: make sure to call fsnotify_inoderemove() only once when inode is dead
+Date: Fri,  4 Dec 2026 18:55:07 +0900
+Message-ID: <20261204100709.343167487@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,48 +70,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Amir Goldstein <amir73il@gmail.com>
 
-[ Upstream commit 6a6db144d96352967623f38692dfc4b4fb814518 ]
+[ Upstream commit 669bb5af15d41a21359d00a441490f87a88eb52a ]
 
-If mesh fast-xmit cannot be used due to aggregation not
-being fully set up yet, there's no need to linearize the
-SKB. Avoid that, which addresses a stale pointer issue
-in the caller.
+Daehyeon reported a race wherein fsnotify_removeinode() can be called
+when inode still has a live alias.  This can lead to several undesired
+outcomes such as crashes in fsnotify code or avoidance of inode mark
+notifications.
 
-Change-Id: I6b93e6c7587faf8749f8366ed574ee2b79fd47a5
-Fixes: 8b0f5cb6bc7c ("wifi: mac80211: use mesh header cache to speed up mesh forwarding")
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Check that inode is really "dead", meaning no nlink and no more aliases
+before calling fsnotify_inoderemove() for final cleanup of inode marks.
+Also do not allow open_by_handle() to add new aliases to a "dead" inode.
+
+Ideally, we'd call fsnotify_inoderemove() once last inode reference is
+dropped to make things simpler. Alas fsnotify inode marks currently hold
+inode references and thus this doesn't work. Once we teach fsnotify to
+avoid holding inode references, these games with dead inodes can go as
+well.
+
+Reported-and-tested-by: Daehyeon Ko <4ncienth@gmail.com>
+Closes: https://lore.kernel.org/linux-fsdevel/20260827045007.3831259-1-4ncienth@gmail.com/
+CC: stable@vger.kernel.org
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260902164924.1333135-2-jack@suse.cz
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Adapted the recheck to the __d_instantiate_anon() helper present in this tree, with older d_u.d_alias and d_u.d_rcu field names and no waiters reset. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/rx.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ fs/dcache.c | 27 ++++++++++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
 
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index a58870b452720..30a32c8c8a564 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -2755,9 +2755,6 @@ ieee80211_rx_mesh_fast_forward(struct ieee80211_sub_if_data *sdata,
- 	if (!sta)
- 		return false;
+diff --git a/fs/dcache.c b/fs/dcache.c
+index c0d7ab8c5aab0..2a15d88527916 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -382,6 +382,17 @@ static void dentry_free(struct dentry *dentry)
+ 		call_rcu(&dentry->d_u.d_rcu, __d_free);
+ }
  
--	if (skb_linearize(skb))
--		return false;
--
- 	tid = skb->priority & IEEE80211_QOS_CTL_TAG1D_MASK;
- 	tid_tx = rcu_dereference(sta->ampdu_mlme.tid_tx[tid]);
- 	if (tid_tx) {
-@@ -2768,6 +2765,10 @@ ieee80211_rx_mesh_fast_forward(struct ieee80211_sub_if_data *sdata,
- 			tid_tx->last_tx = jiffies;
- 	}
- 
-+	/* this function must not fail after this */
-+	if (skb_linearize(skb))
-+		return false;
++/*
++ * If inode is unlinked and doesn't have any aliases (i.e., all fds pointing to
++ * it are closed), it is pretty much dead. Except that file handle lookup could
++ * still revive it which causes issues to fsnotify. So once inode reaches this
++ * state we make sure to block creating any new aliases.
++ */
++static bool inode_notify_dead(struct inode *inode)
++{
++	return !inode->i_nlink && hlist_empty(&inode->i_dentry);
++}
 +
- 	ieee80211_aggr_check(sdata, sta, skb);
+ /*
+  * Release the dentry's inode, using the filesystem
+  * d_iput() operation if defined.
+@@ -391,14 +402,16 @@ static void dentry_unlink_inode(struct dentry * dentry)
+ 	__releases(dentry->d_inode->i_lock)
+ {
+ 	struct inode *inode = dentry->d_inode;
++	bool notify_dead;
  
- 	if (ieee80211_get_8023_tunnel_proto(skb->data + hdrlen,
+ 	raw_write_seqcount_begin(&dentry->d_seq);
+ 	__d_clear_type_and_inode(dentry);
+ 	hlist_del_init(&dentry->d_u.d_alias);
+ 	raw_write_seqcount_end(&dentry->d_seq);
++	notify_dead = inode_notify_dead(inode);
+ 	spin_unlock(&dentry->d_lock);
+ 	spin_unlock(&inode->i_lock);
+-	if (!inode->i_nlink)
++	if (notify_dead)
+ 		fsnotify_inoderemove(inode);
+ 	if (dentry->d_op && dentry->d_op->d_iput)
+ 		dentry->d_op->d_iput(dentry, inode);
+@@ -2098,7 +2111,10 @@ static struct dentry *__d_instantiate_anon(struct dentry *dentry,
+ 
+ 	security_d_instantiate(dentry, inode);
+ 	spin_lock(&inode->i_lock);
+-	res = __d_find_any_alias(inode);
++	if (!inode_notify_dead(inode))
++		res = __d_find_any_alias(inode);	/* recheck under lock */
++	else
++		res = ERR_PTR(-ESTALE);
+ 	if (res) {
+ 		spin_unlock(&inode->i_lock);
+ 		dput(dentry);
+@@ -2145,7 +2161,12 @@ static struct dentry *__d_obtain_alias(struct inode *inode, bool disconnected)
+ 	if (IS_ERR(inode))
+ 		return ERR_CAST(inode);
+ 
+-	res = d_find_any_alias(inode);
++	spin_lock(&inode->i_lock);
++	if (!inode_notify_dead(inode))
++		res = __d_find_any_alias(inode);	/* existing alias? */
++	else
++		res = ERR_PTR(-ESTALE);
++	spin_unlock(&inode->i_lock);
+ 	if (res)
+ 		goto out_iput;
+ 
 -- 
 2.53.0
 
