@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379896;
-	b=HV6RUKB3xg5dhCJ5uSHTxh22LT1xIJkNN24R7+EUXZ9lW0d+KI837alLhvRuZNLUVuuP
-	 khHZdC0aYq7XqD8bGl0y0nEmBYmRd522KY1Oe/8+LRdoALYOR5JnD2/dq4FGQB9dN0YYr
-	 npQLghwytBuXCfOOTZjoJEZ+2fxoRIxgMMKqlnr//e3cu3h+guzYDQfI8fkhQaeUv13A6
-	 9vfrfpStFjTZABnV4OlceLBR9JXxzpP+3/5F/WC1T5L0d0Q3fUJelR5+58bcYnX+0lPdY
-	 txWT9MbWJNt41XoguZTxPEjDYbueOGxXYaJEzTZh2wa9mHd2nEsUHpXcdwogBmBBR4A==
+	t=1796379899;
+	b=DWhN0xuJZUSGtkUUujzC+vMY0mYnyB0y9niDU3gsE54E6Lrs/s1fpab/gMCw7FGC8fHp
+	 0uAMKJ/uYNhSdp6DJvcoqXuIqIDbYpGIw6y81pLYGbvL76jmWlvcDJd35LcI3PsxXlAdt
+	 Y5cvsoM1KbKe9B1jli8EchAx+jhohvx5C4z+sCkNp7IRh+XQXQMkGhOjDoZshXOFkmnak
+	 2hsDnBz0zAjsl7N9f8zZcpH0k4IT1JU07VciMhWp/KK8XZNfZ/ZsV6aCaeD2k+lx9Qx5s
+	 G89xrzXm5QCRXIHsXND7ETBV0iBytYBYIncjvQypudXeD6YeJxIYJsdTOYzX35mpPoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379899;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=heYjlx0NcY7L4EZVSmJQWugBXh9/wsqEmmMAWvwyRHQ=;
-	b=gjnWljdXc+p6PH8cc9K1L8LILujV8EdHx/bLrL+a2M9BVNox8RBr2d/ZydZvHmY4UoFO
-	 fAI+vhS8jXvP8o+MO2uYeSmqHpU2Y1yKGSyMFSMRTZKuf3ha3KwJWEcWxZEEY8SGeRAfw
-	 YmAGzvKg7Q/Kuw9NtIO8Z/pSfxngWv8Iz3RpCeMnLo8kv3QZBBV5QWlnJteTwqGUnXGPo
-	 nxoYMXWcS9KEvl36wDZsZRqxtDC8wc4RnXqOWuu42/gUeuMW3g+iZDns8WMneB9JHwCsC
-	 psMCb7zqpTDTzUGrEJlRrMIA3znbR1HL8MtDc7K0QNWiaSPdC0b+jLPvB+8tEUp6p+g==
+	bh=PI2So7UH9Ecg1rhdgC3uZOXF7S4csiKQaipU93DQi1s=;
+	b=b6aaDWZ9hV58EbF56u+xJ2BAns2wcXeVLpoWjpTAHlanhsHEB67dK+hE+DdsJX+Z8bjI
+	 Y7BiyTHf2Omuv84buzo9Hw0o0fCZXUteevS05zMIuAEuFHMHoRYwskZMJfxysLqczFXGW
+	 WYOD0IwDW7fTTJmSUjtRtFBlPq/ZiaBQ+RLoIbiMYwIkNSr7hlU9je78bIXn5rZ1QlSr+
+	 9qSj3c2IDmOUsYWy5QX+Rn0ARuTvURlTHw4xEsAwy50JCyT9zks1MbWsa/8eElu3PZiPV
+	 SaZZm8+uolgObz6WLXfLBUOhHGc5bt0qd6nWfIKSEcQ5AslCFvpyEPFNvewbK6L0Bkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IfV9qaqY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YQq6+E4K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8698606A32C;
-	Fri,  4 Dec 2026 10:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02659606A330;
+	Fri,  4 Dec 2026 10:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IfV9qaqY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4459E1F000CE;
-	Fri,  4 Dec 2026 10:24:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YQq6+E4K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E8851F000C2;
+	Fri,  4 Dec 2026 10:24:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379896;
-	bh=heYjlx0NcY7L4EZVSmJQWugBXh9/wsqEmmMAWvwyRHQ=;
+	s=korg; t=1796379898;
+	bh=PI2So7UH9Ecg1rhdgC3uZOXF7S4csiKQaipU93DQi1s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IfV9qaqYGUsTrsoplOils6RoUZndNNYlRENuQTtb14O8Pm7yDxsOqLXTwO3hSoUno
-	 0k66q2yxSOjWmklbYeQlDgEONhwIkPtKbt9hjbyODcHl80TcKnF9sVlDm/pOQAViIr
-	 urx4jXFgrpzkcUWNj0Gyc1K1Kuq85CN3G0BOvdtA=
+	b=YQq6+E4KR/m/odfHEu7ni3o58thJSkl/6PlH5GaINIkHvdu47uDb42ZkCbeHuqOzx
+	 h9BjAnRIDmkDOL9oOlni6IS1ZvefLAZeHx95Ea5sXeuLUr7gco+dI8JgPeEI7WQ9vH
+	 Wd7Mxs7gAL6brNcR90UYxcrWTXXGQBdUHSpKGTZQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 041/742] w1: w1_therm: lock the list of slaves for the bulk read
-Date: Fri,  4 Dec 2026 18:58:25 +0900
-Message-ID: <20261204100636.160909568@linuxfoundation.org>
+Subject: [PATCH 7.3 042/742] ipvs: read flags and seqs in master atomically
+Date: Fri,  4 Dec 2026 18:58:26 +0900
+Message-ID: <20261204100636.185641709@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,111 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit 1e46334d38e0217f5d255dc6fd63243593052f8e ]
+[ Upstream commit aa9afc79f57ba5ef4385aa85cfb7dd50d5c484f6 ]
 
-The callbacks of the file therm_bulk_read walk the list of the slaves of
-the master, trigger_bulk_read() three times and therm_bulk_read_show()
-once, without the list_mutex which protects it.  In the meantime the
-thread of the master may find out that a sensor has gone:
+After we fixed the double read of cp->flags in the master with
+commit 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
+Sashiko reports that we should also read the cp->flags and the seqs
+atomically. So if the SEQ_MASK is set, re-read the flags and the
+seqs under cp->lock to provide a snapshot when sending the sync
+message.
 
-  write to therm_bulk_read              w1_process()
-  trigger_bulk_read()                     w1_slave_detach()
-    list_for_each_entry(sl, ...)            w1_unref_slave()
-      bulk_read_slave(sl)                     list_del()
-                                              w1_therm_remove_slave()
-                                                kfree(sl->family_data)
-                                              kfree(sl)
-      SLAVE_CONVERT_TRIGGERED(sl) = 1
-
-The walk reads, and writes to, memory which has been freed, and follows
-the poisoned list pointers.
-
-Take list_mutex around each of the four walks.  No pointer to a slave is
-kept from one walk to the next.
-
-This could not be done as long as w1_unref_slave() held the mutex while
-it waited, in w1_therm_remove_slave(), for these very callbacks and for
-the readers of the sensor, who need the bus_mutex which
-trigger_bulk_read() holds around its second walk.  Now nothing is waited
-for with list_mutex held, and none of the other mutexes of the subsystem
-is taken under it, so it can be nested inside bus_mutex.
-
-Fixes: 57c76221d5af ("w1_therm: adding bulk read support to trigger multiple conversion on bus")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-8-d2e6bfafb6a4@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/w1/slaves/w1_therm.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/netfilter/ipvs/ip_vs_sync.c | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
-index fed45ad4e4e78..d8751b29f4205 100644
---- a/drivers/w1/slaves/w1_therm.c
-+++ b/drivers/w1/slaves/w1_therm.c
-@@ -1508,6 +1508,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 	 * and compute duration of conversion for these devices
- 	 * so we can apply a strong pullup if required
- 	 */
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl)) {
- 			int t_cur = conversion_time(sl);
-@@ -1519,6 +1520,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 					w1_strong_pullup));
- 		}
+diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
+index 1a30817fbbafe..05096de1cc956 100644
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -539,6 +539,7 @@ static int ip_vs_sync_conn_needed(struct netns_ipvs *ipvs,
+ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 			       int pkts)
+ {
++	struct ip_vs_sync_conn_options opts;
+ 	struct ip_vs_sync_mesg_v0 *m;
+ 	struct ip_vs_sync_conn_v0 *s;
+ 	struct ip_vs_sync_buff *buff;
+@@ -557,6 +558,14 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
+ 		return;
+ 
++	if (flags & IP_VS_CONN_F_SEQ_MASK) {
++		/* Take atomic snapshot of flags and seqs */
++		spin_lock_bh(&cp->lock);
++		flags = cp->flags;
++		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
++		spin_unlock_bh(&cp->lock);
++	}
++
+ 	spin_lock_bh(&ipvs->sync_buff_lock);
+ 	if (!(ipvs->sync_state & IP_VS_STATE_MASTER)) {
+ 		spin_unlock_bh(&ipvs->sync_buff_lock);
+@@ -604,7 +613,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 	if (seq_mask) {
+ 		struct ip_vs_sync_conn_options *opt =
+ 			(struct ip_vs_sync_conn_options *)&s[1];
+-		memcpy(opt, &cp->sync_conn_opt, sizeof(*opt));
++		memcpy(opt, &opts, sizeof(*opt));
  	}
-+	mutex_unlock(&dev_master->list_mutex);
  
- 	/*
- 	 * t_conv is the max conversion time required on the bus
-@@ -1545,11 +1547,13 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 			w1_write_8(dev_master, W1_CONVERT_TEMP);
+ 	m->nr_conns++;
+@@ -630,6 +639,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+  */
+ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ {
++	struct ip_vs_sync_conn_options opts;
+ 	struct ip_vs_sync_mesg *m;
+ 	union ip_vs_sync_conn *s;
+ 	struct ip_vs_sync_buff *buff;
+@@ -651,6 +661,13 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
+ 		goto control;
+ 	flags = READ_ONCE(cp->flags);
++	if (flags & IP_VS_CONN_F_SEQ_MASK) {
++		/* Take atomic snapshot of flags and seqs */
++		spin_lock_bh(&cp->lock);
++		flags = cp->flags;
++		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
++		spin_unlock_bh(&cp->lock);
++	}
  
- 			/* set a flag to instruct that converT pending */
-+			mutex_lock(&dev_master->list_mutex);
- 			list_for_each_entry(sl,
- 				&dev_master->slist, w1_slave_entry) {
- 				if (bulk_read_slave(sl))
- 					SLAVE_CONVERT_TRIGGERED(sl) = -1;
- 			}
-+			mutex_unlock(&dev_master->list_mutex);
- 
- 			if (strong_pullup) { /* some device need pullup */
- 				sleep_rem = msleep_interruptible(t_conv);
-@@ -1575,10 +1579,12 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 	mutex_unlock(&dev_master->bus_mutex);
- set_flag:
- 	/* set a flag to register convsersion is done */
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl))
- 			SLAVE_CONVERT_TRIGGERED(sl) = 1;
+ 	/* Sanity checks */
+ 	pe_name_len = 0;
+@@ -752,9 +769,9 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ 	if (seq_mask) {
+ 		*(p++) = IPVS_OPT_SEQ_DATA;
+ 		*(p++) = sizeof(struct ip_vs_sync_conn_options);
+-		hton_seq(&cp->in_seq, (struct ip_vs_seq *)p);
++		hton_seq(&opts.in_seq, (struct ip_vs_seq *)p);
+ 		p += sizeof(struct ip_vs_seq);
+-		hton_seq(&cp->out_seq, (struct ip_vs_seq *)p);
++		hton_seq(&opts.out_seq, (struct ip_vs_seq *)p);
+ 		p += sizeof(struct ip_vs_seq);
  	}
-+	mutex_unlock(&dev_master->list_mutex);
- error:
- 	return ret;
- }
-@@ -1943,6 +1949,7 @@ static ssize_t therm_bulk_read_show(struct device *device,
- 	struct w1_slave *sl = NULL;
- 	int ret = 0;
- 
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl)) {
- 			if (SLAVE_CONVERT_TRIGGERED(sl) == -1) {
-@@ -1955,6 +1962,7 @@ static ssize_t therm_bulk_read_show(struct device *device,
- 		}
- 	}
- show_result:
-+	mutex_unlock(&dev_master->list_mutex);
- 	return sprintf(buf, "%d\n", ret);
- }
- 
+ 	/* Handle pe data */
 -- 
 2.53.0
 
