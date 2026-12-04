@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384575;
-	b=G75TZKrnO5AhIgiBFd25VcKd0WP2IOqTwJVT3U/cfxg7UZ1gDDltIOhsaPH9v56wb7T1
-	 thCj/D+/0kg8S96zURgH68fn+knKaCg4cAVmHKir1e3Jn9lsZhpY2zyzpblOXrOXaCzOs
-	 WnpM1J4A5nSr4lSxTWiSEpwfm72vNJDpFz4y752EYqtz172sBt4oGDUr3rA70ad9/yV03
-	 rh+l6EjaUlMR1Kx3qXARuK1+XysMJOGjDjzC6iYCL104Xg9zUw66acbK8ieNtNzXOq519
-	 jFtktsE2Zwu87vBKqUEdbLcMzdkI+wHo6fS6iTTPb+f/NFNfePJVYYyFBS4dswWpw2g==
+	t=1796384578;
+	b=KIFMnCu1XuL24Xh/CFZ0nEF9758SUMxVTiWo0zmPEMXmlvgQWSPwFpnmxRx6Jx2AfIcr
+	 a1Sft5UndlaIQmHPiZ+DzSFZ0LtI7Icz/c/pWmZWY8zSHvayjJRNx8LzQC/Y7IU4rgBqc
+	 basd9XU+MREuLYGgtL2KiskFyu+WAfsaZ0KL6aBOrzRieDq+KkiT5LHe1PYXptcR298AE
+	 B4xrD0S1xOkFHpAquzrurmtSMrtUoOeKO8IaXNRI0qeEqgFVy+6b40igqTU3QFd3zHeOV
+	 oQR+dTv8ZokH8riz26Y/aqIR8xVwpnuxrLo6ravKOfnXhw3QbM7ZvJ1HP5/gDl0oSjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384578;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LV3GNQJi6yrlHCa9oDjbicICVYOa9HO577JLzSWlKAo=;
-	b=XGZLXhsJxo7ee/G0jy+lhpsfjSPwIhZiq3sNY1pQ50im2n3vbUijEQuIBmDm5aUn4sxK
-	 nSagKP3ajY0TWZFJRoMCdwzwRlv12d3D/jm53/OvHNaiqFXYYLw+ykUXPmFLGULeThHLd
-	 b1HNUAzK/DkPSJBeBfDICACeh0WOGPm5zKTpMPn/GDNqEwI+hvd0QsNoLFqg2ZpNVK6QA
-	 /7m6Kfv5ZGzUdXJNU7VrR/Fh3e4VBT+cb93cgLHIKUziAZ33C+eb3RbaekXfi6/Vnl1Xm
-	 MRN7YaRTntxPLgUxMP78gHaDbA6evBSXnTQza/XiNGUXX0Nq0HkiqAn/dkWizM4ndxg==
+	bh=Gl3Ocl1c1r7WAc9GvebyiTmhooyXAuhR0toJ8WWPZ/A=;
+	b=3/o3tZX9ZmZ/TZzh5U6lGeEQ2xerrMEcm773XQsMwrkr9vkyVik3Uqd24R+e2yXIdInz
+	 qQPOJAGYThFPLvzm+EDa44kpG5WG96EJVa2dAxFTfvZECNgrZWQ3zZT/abQfg9eR2HbGI
+	 F5pLj+5r3EV9tsQcJTIUAwLBdZ/fxrDSP8czVqxX3aAwdtHr6y3D25Bl2q4tGYZvDxA7Z
+	 r0xLFak08k8ZlagRzNYIpMPRo1+ac1WDwwv5uVqGHhstYLRbA4mxT2kMOGySXSGyM89L9
+	 1hBAjt26agp+frv1OTsbDD1kNHOLVv5s5dh3jGF61cpTBzGFUiubJ3Oy5kdrflM+5Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NX1Ky6JN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wGASzkIU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7854A606A336;
-	Fri,  4 Dec 2026 11:42:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FC8606A688;
+	Fri,  4 Dec 2026 11:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NX1Ky6JN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E690B1F000C2;
-	Fri,  4 Dec 2026 11:42:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wGASzkIU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E161F000C2;
+	Fri,  4 Dec 2026 11:42:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384575;
-	bh=LV3GNQJi6yrlHCa9oDjbicICVYOa9HO577JLzSWlKAo=;
+	s=korg; t=1796384577;
+	bh=Gl3Ocl1c1r7WAc9GvebyiTmhooyXAuhR0toJ8WWPZ/A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NX1Ky6JNXcwJc9FK5Cs5ArRDK4deOydtoJzweo1RppZbi/d+uo5kn06HQ2JRnUYjR
-	 PfcsZtj24aPboF84TCjh2Xo+k6rmhBW2m32+3vqkDrUgJcNa/wnDjMxTCD2x5FwKJ1
-	 6ZZbNm8+xGPmq0evqm/Q0KSr9empWMfJbBkSUqQ0=
+	b=wGASzkIUfPDfXmqraDgEfOL5fPeDD0On6NezfbaQXiuBioc3LSIpMsTS85mdn2Zn9
+	 VTLivrX/MwpoWwo8+vAaiSUQcccP0k2q3eXiTVTPA3Xc2C7Ug5KO6bydYYPhPyiDFa
+	 dJRuazqY7qj70z5ztgDTca5QHgrwyVzUZw3W9mBY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0209/1167] ata: libata-scsi: fix MODE SELECT field pointer for unsupported subpages
-Date: Fri,  4 Dec 2026 18:53:56 +0900
-Message-ID: <20261204100707.512054549@linuxfoundation.org>
+Subject: [PATCH 6.6 0210/1167] ata: libata-scsi: fix MODE SELECT field pointer for block descriptor length
+Date: Fri,  4 Dec 2026 18:53:57 +0900
+Message-ID: <20261204100707.538350135@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,50 +70,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit 2a4c61cf94d48ec8560473d4fd5383583ce8809c ]
+[ Upstream commit a3e52dcf0fbaa1a103accef3e8861cdc250ee5d6 ]
 
-When the mode page of a MODE SELECT parameter list has an unsupported
-SUBPAGE CODE, ata_scsi_mode_select_xlat() sets the FIELD POINTER of the
-INVALID FIELD IN PARAMETER LIST sense data to the SUBPAGE CODE byte of
-the mode page header (byte 1 of the page) if the SPF bit is set, and to
-the PAGE CODE byte (byte 0 of the page) otherwise.
+ata_scsi_mode_select_xlat() only accepts MODE SELECT parameter lists
+without block descriptors or with a single 8 byte block descriptor. For
+any other BLOCK DESCRIPTOR LENGTH, it terminates the command with
+INVALID FIELD IN PARAMETER LIST, and the FIELD POINTER should point at
+the BLOCK DESCRIPTOR LENGTH field, i.e. at byte 3 of the mode parameter
+header(6) or at byte 6 of the mode parameter header(10), as SPC requires
+the FIELD POINTER of a multiple-byte field to point at its first byte.
 
-However, the SPF bit is tested on p[0] after p has already been advanced
-past the mode page header, so the test reads bit 6 of the first byte of
-the mode page data instead. If the parameter list ends with the mode
-page header, it even reads the byte that follows the parameter list in
-buffer, which is not initialized when no data beyond the parameter list
-was transferred.
+However, the mode parameter header length and the BLOCK DESCRIPTOR
+LENGTH are added to the offset of the field, so the FIELD POINTER points
+3 or 6 bytes after the end of the block descriptors instead. For
+example, a MODE SELECT(10) with a BLOCK DESCRIPTOR LENGTH of 16 reports
+byte 30 instead of byte 6.
 
-The test is not needed anyway: spg can only be non-zero for a mode page
-in sub_page format, i.e. with the SPF bit set, and the field in error is
-the SUBPAGE CODE. Always set the FIELD POINTER to the SUBPAGE CODE byte,
-which follows the mode parameter header, the block descriptors and the
-PAGE CODE byte.
+Do not add the mode parameter header length and the BLOCK DESCRIPTOR
+LENGTH to the offset of the BLOCK DESCRIPTOR LENGTH field.
 
 Fixes: 7780081c1f04 ("libata-scsi: Set information sense field for invalid parameter")
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20261103205448.931471-14-cassel@kernel.org
+Link: https://lore.kernel.org/r/20261103205448.931471-15-cassel@kernel.org
 Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-scsi.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/ata/libata-scsi.c | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index ddfeaf6b7bcd4..b43fb3de1213d 100644
+index b43fb3de1213d..57e7d04b98bb0 100644
 --- a/drivers/ata/libata-scsi.c
 +++ b/drivers/ata/libata-scsi.c
-@@ -4030,8 +4030,7 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
- 				break;
- 			fallthrough;
- 		default:
--			fp = (p[0] & 0x40) ? 1 : 0;
--			fp += hdr_len + bd_len;
-+			fp = hdr_len + bd_len + 1;
- 			goto invalid_param;
- 		}
+@@ -3979,7 +3979,6 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+ 		goto invalid_param_len;
+ 	if (bd_len != 0 && bd_len != 8) {
+ 		fp = (six_byte) ? 3 : 6;
+-		fp += bd_len + hdr_len;
+ 		goto invalid_param;
  	}
+ 
 -- 
 2.53.0
 
