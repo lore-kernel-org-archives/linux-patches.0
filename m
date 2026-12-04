@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382214;
-	b=bghlw0vmuCrbmzKWOHS2q30eCr1c2GYSr7/ewf2EmUWbXd36jsCDCbI1wbMLU5Q9q9xj
-	 9OCv/ACc+QCeIIAoygLIxbM/PKB+QE7MOFOQBm0ldHm6ghx11llRRaJPS+OVt/uo/r6Bx
-	 B1rDb5XpbOarIPrwrKDX+neiVsW0NTLN9o1N8I+xI15R6DxZ4I8577vr9WKgy6C8Ww9W8
-	 S1SSSisSvSDohV8b47pV/y7iR3eoNj3qK+E7q98Ssu8k3bQzg2UVEngE4S7PkSBV5Kncn
-	 5C5o5ZQJG/OupgKOLQtzAdiM5wgk9+aXFk7P+FlqfJpHSvHUI6a0SW9aR70IQwcQu2w==
+	t=1796382216;
+	b=NC1PCkT0BsOh76WIzdUT+NpZ0Ye82NFBpNJydjE3pMsiRPL/nmJh2qlM3zWo5i+plWIv
+	 Qtz3/whE4FcFgG+kgpo78L0SjhzGES+L+K9tSRa799xKu0uI6m5iJZwd7dHpv2I++qdrV
+	 FBO2KwUR4W+WVYm+SmPKK6ZLne+y3NhG37d6mB/pBaWL/66kGOv3IGsU9681SvqpgfCmN
+	 Qvl1CqQvgipIl1ILY8Xo+L+BkdWjKr5zsZ7oYolI2tAxllNRD4eB+lnsbNm1GYS0M2Tsm
+	 ckTobDLvIQNb5OkoKLTJLSpt0t953FMRLllq1/7VTXZWWx/l3H0LC+Jr5pT4doy++aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UPvlTOpxR7nmYr3tzTnN7GovkunLaQvY96Uzfhyf1lU=;
-	b=nnPAva1qdIHg67rzb9k9RmPIT4mZmETJk2iMs6awdZc0hT2gyaroFbEdvV7ClROkENMM
-	 RLwPfAXeLWOnTEf0nLEC6QSCJoABOpCddVMQNQ/cQ2iU8QV5CwiEkCxREBWk5avEpgIDa
-	 W7zRrSyxw05YpM4p2+IOTbAZ9rpqfmbNYEHBep/9TlGmYt9YjnJaUduOzRLdaYMf2bE3M
-	 wJiBEZ7NYQfm8R2YWEeHKV8PoRABBDX/4l/vVsv3Fz1SeM84eevYhJbUwisW7oysMxmqC
-	 gkOQKJ6RECQT4C1q4MvdYlQybog8JBYRdTTwD7xzuttS6h150TcExEFF5nPD4XyG//Q==
+	bh=rAO/XkZqLV8UjH+DsQl74C0yuRijIXveoSDO6sSUfaE=;
+	b=dqvGgh/qGWeK8GWNPBFwF5GtfwPYX4JriU4kaf9FS2uxqQVjRyQ0MSQDGj2gx2AAzs1h
+	 rzsZIemfrhvRxIz5FMOdwE9kElXIaZh+azR6k9NQjPEjfSDOGXfgfJdtfvsybRezu/CSA
+	 RNyAULze8ZGWpTTQufQUoHI+bXi9ilwofzxtdiofwxkMGQJIR+mWdCvmjo+9C1JEphDYn
+	 SGBnpKywhoFd2uUVi9e9q5EvXQjE8SjTvIg8DkVjHQXxiiaFZ5pb1Be644BUOXO3aoWXv
+	 lyOBrZlAHArSdtl5nfBu5iA2Ebjt/TZwCGuziBRvYmZHlNAiCjI071bRYFS2XkNO/Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BuwLRxIS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2kvJmdP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B60B606A32C;
-	Fri,  4 Dec 2026 11:03:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49FE606A322;
+	Fri,  4 Dec 2026 11:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BuwLRxIS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53A11F000CE;
-	Fri,  4 Dec 2026 11:03:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2kvJmdP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214701F000C2;
+	Fri,  4 Dec 2026 11:03:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382214;
-	bh=UPvlTOpxR7nmYr3tzTnN7GovkunLaQvY96Uzfhyf1lU=;
+	s=korg; t=1796382216;
+	bh=rAO/XkZqLV8UjH+DsQl74C0yuRijIXveoSDO6sSUfaE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BuwLRxISoDrYf3YVK0huMcs6Xix3FPFJoVy2nNvzunMwv3nXQDaJYveT1uZmAkHRm
-	 NWy7FC2aoyKhmIEK/okg3Ygi0z9LEfnZFdXc9LoQSJ7xF4GdMwid9aST3JyTsVKSXD
-	 v3ys4BqCML+2Y6r+GNfAWahqAF/ni6z13nmJ8x4c=
+	b=i2kvJmdPuKh/XD0l1Kkve41a6H1JnuFijq9aMc99X3wdanza4LvtUesbw1wnUeb9H
+	 CmuE3v2TndW32jHmSCey+k28CnehNhN/ZaFmZj+/FtE7OO35xioLvHmrBf1Pu3PmxN
+	 8wvbvqpN3F6odNPDC1Ug47FW8T/FPk+q4GUXSNN0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 320/703] bpf: Keep the MAC header in bpf_skb_change_tail()
-Date: Fri,  4 Dec 2026 19:03:39 +0900
-Message-ID: <20261204100636.291958123@linuxfoundation.org>
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Asad Kamal <asad.kamal@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.18 356/703] drm/amdgpu: Allow cancelling a requested NPS mode
+Date: Fri,  4 Dec 2026 19:04:15 +0900
+Message-ID: <20261204100637.281599183@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,39 +68,153 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Lijo Lazar <lijo.lazar@amd.com>
 
-[ Upstream commit 28ffeb9cb9722f39854f11e5f0511a4a8c12d9fb ]
+commit 9284db9e6ebf300b754b406525576d4848ea96f5 upstream.
 
-The least length of the skb is the offset of the transport header when
-it's set, also when that is below the offset of the network header.
-Callers of tc programs count on a skb that is not shorter than mac_len.
+NPS mode change request doesn't allow to request the current mode. This
+causes an issue where a user stores a request and later wants to cancel
+the request by writing the current mode back. The pending request stays
+the same as before.
 
-Take the bigger one of the two offsets.
+Allow user to change the mode by comparing against the cached request.
+Writing the current mode back clears the pending request without asking
+for a reload.
 
-Fixes: 5293efe62df8 ("bpf: add bpf_skb_change_tail helper")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-44-alexei.starovoitov@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 012be6f22c01 ("drm/amdgpu: Add sysfs interfaces for NPS mode")
+Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
+Reviewed-by: Asad Kamal <asad.kamal@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 595b5879f1bf776a8c2d085253d3bff2d19dfb57)
+Cc: stable@vger.kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/filter.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c |   52 ++++++++++++++++++++++++--------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h |    4 ++
+ drivers/gpu/drm/amd/amdgpu/gmc_v9_0.c   |   13 ++++++++
+ 3 files changed, 56 insertions(+), 13 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index f34315dff06ca..1d8cedd4c4f24 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3903,7 +3903,7 @@ static u32 __bpf_skb_min_len(const struct sk_buff *skb)
- 	if (skb_transport_header_was_set(skb)) {
- 		offset = skb_transport_offset(skb);
- 		if (offset > 0)
--			min_len = offset;
-+			min_len = max_t(u32, min_len, offset);
- 	}
- 	return min_len;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
+@@ -1220,6 +1220,40 @@ static ssize_t available_memory_partitio
+ 	return size;
  }
--- 
-2.53.0
-
+ 
++void amdgpu_gmc_set_requested_nps_mode(struct amdgpu_device *adev,
++				       enum amdgpu_memory_partition mode)
++{
++	struct amdgpu_hive_info *hive;
++
++	/* If device is part of hive, all devices in the hive should request the
++	 * same mode. Hence store the requested mode in hive.
++	 */
++	hive = amdgpu_get_xgmi_hive(adev);
++	if (hive) {
++		atomic_set(&hive->requested_nps_mode, mode);
++		amdgpu_put_xgmi_hive(hive);
++	} else {
++		adev->gmc.requested_nps_mode = mode;
++	}
++}
++
++enum amdgpu_memory_partition
++amdgpu_gmc_get_requested_nps_mode(struct amdgpu_device *adev)
++{
++	struct amdgpu_hive_info *hive;
++	enum amdgpu_memory_partition mode;
++
++	hive = amdgpu_get_xgmi_hive(adev);
++	if (hive) {
++		mode = atomic_read(&hive->requested_nps_mode);
++		amdgpu_put_xgmi_hive(hive);
++	} else {
++		mode = adev->gmc.requested_nps_mode;
++	}
++
++	return mode;
++}
++
+ static ssize_t current_memory_partition_store(struct device *dev,
+ 					      struct device_attribute *attr,
+ 					      const char *buf, size_t count)
+@@ -1227,7 +1261,6 @@ static ssize_t current_memory_partition_
+ 	struct drm_device *ddev = dev_get_drvdata(dev);
+ 	struct amdgpu_device *adev = drm_to_adev(ddev);
+ 	enum amdgpu_memory_partition mode;
+-	struct amdgpu_hive_info *hive;
+ 	int i;
+ 
+ 	mode = UNKNOWN_MEMORY_PARTITION_MODE;
+@@ -1241,23 +1274,16 @@ static ssize_t current_memory_partition_
+ 	if (mode == UNKNOWN_MEMORY_PARTITION_MODE)
+ 		return -EINVAL;
+ 
+-	if (mode == adev->gmc.gmc_funcs->query_mem_partition_mode(adev)) {
++	if (mode == amdgpu_gmc_get_requested_nps_mode(adev)) {
+ 		dev_info(
+ 			adev->dev,
+-			"requested NPS mode is same as current NPS mode, skipping\n");
++			"requested NPS mode is same as current/already requested NPS mode, skipping\n");
+ 		return count;
+ 	}
+ 
+-	/* If device is part of hive, all devices in the hive should request the
+-	 * same mode. Hence store the requested mode in hive.
+-	 */
+-	hive = amdgpu_get_xgmi_hive(adev);
+-	if (hive) {
+-		atomic_set(&hive->requested_nps_mode, mode);
+-		amdgpu_put_xgmi_hive(hive);
+-	} else {
+-		adev->gmc.requested_nps_mode = mode;
+-	}
++	amdgpu_gmc_set_requested_nps_mode(adev, mode);
++	if (mode == amdgpu_gmc_query_memory_partition(adev))
++		return count;
+ 
+ 	dev_info(
+ 		adev->dev,
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h
+@@ -465,6 +465,10 @@ enum amdgpu_memory_partition
+ amdgpu_gmc_get_memory_partition(struct amdgpu_device *adev, u32 *supp_modes);
+ enum amdgpu_memory_partition
+ amdgpu_gmc_query_memory_partition(struct amdgpu_device *adev);
++void amdgpu_gmc_set_requested_nps_mode(struct amdgpu_device *adev,
++				       enum amdgpu_memory_partition mode);
++enum amdgpu_memory_partition
++amdgpu_gmc_get_requested_nps_mode(struct amdgpu_device *adev);
+ int amdgpu_gmc_init_mem_ranges(struct amdgpu_device *adev);
+ void amdgpu_gmc_init_sw_mem_ranges(struct amdgpu_device *adev,
+ 				   struct amdgpu_mem_partition_info *mem_ranges);
+--- a/drivers/gpu/drm/amd/amdgpu/gmc_v9_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gmc_v9_0.c
+@@ -1636,6 +1636,7 @@ static int gmc_v9_0_early_init(struct am
+ static int gmc_v9_0_late_init(struct amdgpu_ip_block *ip_block)
+ {
+ 	struct amdgpu_device *adev = ip_block->adev;
++	bool nps_switch_support;
+ 	int r;
+ 
+ 	r = amdgpu_gmc_allocate_vm_inv_eng(adev);
+@@ -1664,6 +1665,18 @@ static int gmc_v9_0_late_init(struct amd
+ 	if (r)
+ 		return r;
+ 
++	nps_switch_support = !adev->gmc.xgmi.connected_to_cpu &&
++			     (hweight32(adev->gmc.supported_nps_modes &
++					AMDGPU_ALL_NPS_MASK) > 1);
++	/* Initialize requested NPS mode to be the same as current mode */
++	if (nps_switch_support) {
++		enum amdgpu_memory_partition mode =
++			amdgpu_gmc_get_requested_nps_mode(adev);
++		if (mode == UNKNOWN_MEMORY_PARTITION_MODE)
++			amdgpu_gmc_set_requested_nps_mode(
++				adev, amdgpu_gmc_query_memory_partition(adev));
++	}
++
+ 	return amdgpu_irq_get(adev, &adev->gmc.vm_fault, 0);
+ }
+ 
 
 
