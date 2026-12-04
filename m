@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388813;
-	b=KrmfbVYcbgit6rQskQdEhQ5czS/ctfFpNEC9i+Bfb1xV8ba28f+9OQO5qjKV9f9hTLvO
-	 8yIckR29Y7sTmAzFTyaaj+NGac1IqMOXI6ePc0n2+TSz2G7PzANqBAs9XGr0CYBsV3PsX
-	 zryDbe1uAVcV+mzVGyaSip98qD3bsUD/MXeaSbYdXuLBeUAzJw/9dUp36rKTsAPD5+Dlo
-	 VGUUNJbmz1hX4gyOPFJC+DokRygR8qB7gLgp9GVlfiLFeR1KSYN+2F1pytYT40/xku58U
-	 MY/ZX08ckXa78CNEJa8Ikt36eyCevpuz6X6ET8D2R+EV4mgERTk3oQwUgZyuc5StFtg==
+	t=1796388818;
+	b=HLLsGZ2Ag4+Z/MbkLl5dTmrmM9rSEm9dBK2el9HJlAHgKCs9Wx2CMuTuTLnrGlAwZNdi
+	 f1oZv6Atzb+aBFXdX0eI1apHEMA3gAoYxZH1AcLnHNfNz/V5sVoJWlD1Q0tMMHAXLL0rk
+	 aaStmIJgXkVD7WCLQEu8Mf6BOL9oVXKydlOBW5a1zdFDvLNdIbaBI5UiCVd62nOEBemtY
+	 eTsPGXnBosVAWlJVl41AFNG5lD7cT8gTJ+kQP5gHwDhj2RKzLB9Ej2RezAVEbsfUeNlQV
+	 wD6k+EN5bZAA8pLg9w4c6HJWxtCVoli8tiA5lJTAeYao50mecPN9wXocMW2j0CAaiUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388818;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=phUfgOh0YooPq8IGQd0JNNPQpe+4fosWysAEFOnnTr8=;
-	b=xKd/1UNZYpdcxhZbwUqX1IGnBd1x0VjMUX/qapAX5kj3jdgwRxTDu9EFXFIN77Csg9M9
-	 hE70wU00SupHHjYZRPUAJXfJDQEScRblB+y4q+o3loy09EJAhguIXCKOqTA68GPWO+1qe
-	 /TJq1j0bGoKNK7Ax8A4+NFoGvPn/8TrC0/XspKAR/79TZR1eej0RgMZdpPs3mcfudyfZT
-	 mSNmy8H1H1UVTenhEkMOCElLPuD3cEaze2KRW2xX4xozK4T4stP44b52/TLLhTeQpEbn5
-	 KhOcFYiVIy8jDtIW9j/Rm64YLpkb6pSkjf4sIXuZBm9lEmLy5KNXdUAeBSsll1JmfVg==
+	bh=kRVf8FiYAc48Vi4bUjLTIQrOB83zbf5qOsX+C3IaUBQ=;
+	b=22fSbRSiY5LwBZo9mWR8bupfIxzQoS8X/5ANXApAFmpxYtQJOgzD/2Up/vmq2zmmElbH
+	 RNhwtnBjh9SVWHvMzJvsrNdbLL+CfGKcnvsHLtkDUgt4GD/3E1J5xvSwUAaKzuM11MRlC
+	 S5Yp6XygRrORDQU7mcv0gMh2ygnBvZp2/2j1uWkddFymTVoaVYvMadBFZc4k4gfXZTGLo
+	 vMh9X28+wWP9iWRB1hbqd0kffROOV10R7tnaHI3DMpLwF81guFkePCfdnA2ruqcJlnom6
+	 uQ9VQI1qYeqpc2CwohWndN7hTlbYhUC/KIY7L5b3NMUPsYtX7QDH2/08rtdMHohmORg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MJkJO64c;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwI92RF3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE164606A33F;
-	Fri,  4 Dec 2026 12:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82067606A32C;
+	Fri,  4 Dec 2026 12:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MJkJO64c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609A11F00A0A;
-	Fri,  4 Dec 2026 12:53:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwI92RF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990BE1F00935;
+	Fri,  4 Dec 2026 12:53:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388812;
-	bh=phUfgOh0YooPq8IGQd0JNNPQpe+4fosWysAEFOnnTr8=;
+	s=korg; t=1796388818;
+	bh=kRVf8FiYAc48Vi4bUjLTIQrOB83zbf5qOsX+C3IaUBQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MJkJO64c6A+daHTPHMUOKhSA/FELFGch/TuY+0jh4I3TejSLjkBeTyL49jE7gpqYL
-	 3SGOQgT59vDlIR3d4xclblkSVoiqnd2C4xH5lVDn8lr5WDtt3AMqRUct/WNgPNQdja
-	 RWn4f3ZuPJV/WfdrXOWKq26V+wFFzmX1xdYW/vYk=
+	b=GwI92RF30DCmxH2y5pYCurlbJKZ7TETKikDXt3oDoqQ67Xk/svsql+y5XWaO09Q6u
+	 akZ0R9Mij8TNM5MTLGtJv4GYhOWxW+WlfT/3Ao0+abtHNRwi2lD3bFbkta6G0NUdQv
+	 ATzjPKBUmTt2O0oed2Kcv2YDjb6dnKiGJ7IuLNbI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1288484b13bf6af3620d@syzkaller.appspotmail.com,
-	wuyuehong <wuyuehong@cmss.chinamobile.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
+	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0755/1059] dm snapshot: fix discard_granularity unit in snapshot_io_hints
-Date: Fri,  4 Dec 2026 19:04:46 +0900
-Message-ID: <20261204100703.564602459@linuxfoundation.org>
+Subject: [PATCH 6.1 0764/1059] iio: imu: inv_icm42600: fix parsing of all FIFO frames for odr change
+Date: Fri,  4 Dec 2026 19:04:55 +0900
+Message-ID: <20261204100703.800890717@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,67 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: wuyuehong <wuyuehong@cmss.chinamobile.com>
+From: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 
-[ Upstream commit d7216d7be2bbfdf3312695b6e41a4fc7c5e22902 ]
+[ Upstream commit 4a141623442888458d147f4e61fe47411c0e4e17 ]
 
-snapshot_io_hints() copies the snapshot store's chunk_size, which is
-in 512-byte sectors, into queue_limits.discard_granularity, which, like
-all other members of struct queue_limits, is in bytes.
+For getting all odr change events, we need to parse all FIFO frames
+in each iio device. Fix this correctly by sending effectively all
+frames to all iio devices.
 
-For snapshots with a chunk size smaller than 512 sectors, e.g. the
-16 KiB (32-sector) chunks created by the syzkaller reproducer, the
-resulting granularity is smaller than a single sector.  When
-dm_calculate_queue_limits() then stacks the target limits into the
-table limits:
+Previously only batches of frames containing a matching sensor event
+were sent to the corresponding iio device.
 
-	blk_stack_limits(limits, &ti_limits, 0)
-
-queue_limit_discard_alignment() truncates that granularity to zero
-sectors and sector_div() divides by zero:
-
-  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:queue_limit_discard_alignment block/blk-settings.c:645 [inline]
-  RIP: 0010:blk_stack_limits+0x1105/0x2d00 block/blk-settings.c:916
-  Call Trace:
-   dm_calculate_queue_limits+0x70c/0x1510 drivers/md/dm-table.c:1823
-   dm_setup_md_queue+0x199/0x4f0 drivers/md/dm.c:2618
-   table_load+0x4fd/0x8a0 drivers/md/dm-ioctl.c:1661
-
-The divide fault itself only became reachable when commit e924da7d6622
-("block: Drop granularity check in queue_limit_discard_alignment()")
-removed the check for a sub-sector granularity in v6.13.  Kernels
-before that returned a zero discard alignment instead of faulting, but
-they still advertised a granularity 512 times too small.
-
-Use the same chunk_size << SECTOR_SHIFT conversion that
-io_overlaps_chunk() already applies to turn chunk_size into bytes.
-
-Fixes: 2e6023850e17 ("dm snapshot: add optional discard support features")
-Reported-by: syzbot+1288484b13bf6af3620d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=1288484b13bf6af3620d
+Fixes: f670d4d34773 ("iio: imu: inv_icm42600: fix odr change not caught in certain cases")
 Cc: stable@vger.kernel.org
-Signed-off-by: wuyuehong <wuyuehong@cmss.chinamobile.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-[ sashal: adjusted context: kept the old max_discard_sectors line in place of upstream's max_hw_discard_sectors, since that rename is absent here; the discard_granularity change itself is identical. ]
+Signed-off-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/md/dm-snap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../imu/inv_icm42600/inv_icm42600_buffer.c    | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/md/dm-snap.c b/drivers/md/dm-snap.c
-index 1422dcde989a4..78c3dc10a826e 100644
---- a/drivers/md/dm-snap.c
-+++ b/drivers/md/dm-snap.c
-@@ -2428,7 +2428,7 @@ static void snapshot_io_hints(struct dm_target *ti, struct queue_limits *limits)
- 			snap = snap_src;
+diff --git a/drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c b/drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c
+index cb4520b184b01..9bb5fe639955e 100644
+--- a/drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c
++++ b/drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c
+@@ -531,22 +531,20 @@ int inv_icm42600_buffer_fifo_parse(struct inv_icm42600_state *st)
+ 		ts = iio_priv(st->indio_gyro);
+ 		inv_sensors_timestamp_interrupt(ts, st->fifo.watermark.eff_gyro,
+ 						st->timestamp.gyro);
+-		ret = inv_icm42600_gyro_parse_fifo(st->indio_gyro);
+-		if (ret)
+-			return ret;
+ 	}
  
- 		/* All discards are split on chunk_size boundary */
--		limits->discard_granularity = snap->store->chunk_size;
-+		limits->discard_granularity = snap->store->chunk_size << SECTOR_SHIFT;
- 		limits->max_discard_sectors = snap->store->chunk_size;
++	ret = inv_icm42600_gyro_parse_fifo(st->indio_gyro);
++	if (ret)
++		return ret;
++
+ 	/* handle accelerometer timestamp and FIFO data parsing */
+ 	if (st->fifo.nb.accel > 0) {
+ 		ts = iio_priv(st->indio_accel);
+ 		inv_sensors_timestamp_interrupt(ts, st->fifo.watermark.eff_accel,
+ 						st->timestamp.accel);
+-		ret = inv_icm42600_accel_parse_fifo(st->indio_accel);
+-		if (ret)
+-			return ret;
+ 	}
  
- 		up_read(&_origins_lock);
+-	return 0;
++	return inv_icm42600_accel_parse_fifo(st->indio_accel);
+ }
+ 
+ int inv_icm42600_buffer_hwfifo_flush(struct inv_icm42600_state *st,
+@@ -569,20 +567,18 @@ int inv_icm42600_buffer_hwfifo_flush(struct inv_icm42600_state *st,
+ 	if (st->fifo.nb.gyro > 0) {
+ 		ts = iio_priv(st->indio_gyro);
+ 		inv_sensors_timestamp_interrupt(ts, st->fifo.nb.gyro, gyro_ts);
+-		ret = inv_icm42600_gyro_parse_fifo(st->indio_gyro);
+-		if (ret)
+-			return ret;
+ 	}
+ 
++	ret = inv_icm42600_gyro_parse_fifo(st->indio_gyro);
++	if (ret)
++		return ret;
++
+ 	if (st->fifo.nb.accel > 0) {
+ 		ts = iio_priv(st->indio_accel);
+ 		inv_sensors_timestamp_interrupt(ts, st->fifo.nb.accel, accel_ts);
+-		ret = inv_icm42600_accel_parse_fifo(st->indio_accel);
+-		if (ret)
+-			return ret;
+ 	}
+ 
+-	return 0;
++	return inv_icm42600_accel_parse_fifo(st->indio_accel);
+ }
+ 
+ int inv_icm42600_buffer_init(struct inv_icm42600_state *st)
 -- 
 2.53.0
 
