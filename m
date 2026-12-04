@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379795;
-	b=C8D5pzIW/XvAR7IERSiPjtiyQQd22vb1qh0flazEXu8Ji/twlRbT8tCXTEzJMgh3/YgW
-	 gwwY/tUNHs1ST0sRLMbb5Hw1Rwlym8qiMBy+cBBtjKA/OeXS+mV91VJdP2ZCk6U0aln3E
-	 H6iTGn2armD+mx3mIztePgiV6TO4+IUTthlZ2pVLlyjUbxytL0bTpx98MIWCNqNNQILcS
-	 Ma32M+lduHSzyOk+ujOLRsnCsLU9+BcMWP0TpT48ZqD61A8ZUmHgxL7iYGlZ3FDRpMMRR
-	 ub3107O1qUtWzo+zIDdBKwFV0pzsJAI7/KwDywYuOtX4JhcdqBK+s98LbdBY/GZ63BA==
+	t=1796379797;
+	b=xCrWg6dKOr/IClCuXqm9Mn9Pjsjmhl9B5ujVj8X3I20AVkzllThUOUKdWT1nAg+apWKU
+	 oTNYvFff8sxzLMu+lIZhAwHNobuo5ZFcq8VIraFRx5+o9jC61NkCkTNBBnfTTGuETz0/p
+	 7mqv3HX1dfeKLqmvZjOb8vJK6Gs3LT6XI3+aRtKSGfAVJkJ2jUw17RVidUkUDJDZo9SLv
+	 vbVKcEHFJEDYs6il6as3LhdmP6g2BK3gSi/3G2xRR4hbDe60afa/vU1fZzuXVYvFDR6z2
+	 wVhwQse4NBLSJCFYvV9mzPczLS9xUU52D4XnbS0Ah0BeEyl+nnJpzxrqEE8hzXaKrZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379797;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rxpdopEyHTHfmXp9h9WPHXC/tBkvl+AxMWh/eXaaJn0=;
-	b=AfQQxWEY/OaQYPIQIt3QTPb09wz5eN4CCjJ6V14NiD1iYumn9R1N0sNopE38RlUuJQyt
-	 cZh9hMBRmGKTglHJsPl/zeAavGcinvKIzfiPxWeoFBOEWt6+84Ca+BxTu400md1Q3a134
-	 QQ35hG4U2EswXDkAPkjUrpmlKZ/nxDrTRbPaqf8dx+trGb7cNV/cqMyLMCzp1H3HfLbYj
-	 nmfkLrDc6wgfN+VjT6ZKhTiNh6jeYe1fAhurxQiETl04oD8nQ5Sagi7FL7Jw7dBmRMk18
-	 7KGbi9ZUenrhFe8S+Ws76rII0wyGa6+hfNzNS6/+igqiwhsupQ1TaCGQ1uTcMuZLXcg==
+	bh=VrtwqnotziBrfzS3RgFv+HYYGPmwhb4JCpPkIRNUeDY=;
+	b=nhUVPz+8bJ9aUAlJSqpKDks0/50uRwKwl2SWw0C267HKIAY/6+bEgFW3IeApiOztvyHW
+	 VA6/UHecIzOJpExqHJq4mjVAcFpKDSLzYhFuj4miqIZOZ+xA+PllWt8SJqsVdyFIMai7g
+	 fhy9cCiNHRewUnE0d449V4IfER+SJ8/rZ1SQxm3ig4phCDwBxhybn1emvg7Z6pEUXda6p
+	 XvSThECtDReAXiNYWuxVnxuVyhV2ipZwI6+UvcEDsUr7mRqdbrTJFqgolabsva8s6UI2f
+	 sUQgHzaD+eLTFi0oB+6AI4qrOwrXXMNesTnVWSDISk5cPdCx7WSYsRxrWD5ES6bknNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FV1ccCCJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCUfHYpi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8347B606A322;
-	Fri,  4 Dec 2026 10:23:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF6A606A32C;
+	Fri,  4 Dec 2026 10:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FV1ccCCJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002A91F000C2;
-	Fri,  4 Dec 2026 10:23:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCUfHYpi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6E51F00931;
+	Fri,  4 Dec 2026 10:23:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379795;
-	bh=rxpdopEyHTHfmXp9h9WPHXC/tBkvl+AxMWh/eXaaJn0=;
+	s=korg; t=1796379797;
+	bh=VrtwqnotziBrfzS3RgFv+HYYGPmwhb4JCpPkIRNUeDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FV1ccCCJJWY7FjaSG/pLhMscWLClHbm2NAffKhUUyDhGpfa3J2KiN3nsUacUgbN9f
-	 zj4ZGfruo65EecPTpd3491EZI+2Y7jm/vMv9x0pIbKoOpKIESqKTONgb8syvmSlYvH
-	 TpaqSfZrfvdgIanpAo0D7JrYqxLQaOPFkEZTSsNg=
+	b=FCUfHYpiQBNcJbWc2y50MPuUveqrTwjC7a086MmfDonaieS/4DYi9kH+3Ev0YP3C7
+	 8HJfegpQ5Q/is1hmf5Bi4zGw/XwEr4nFn3SFD+g4wDTts2q8Kb1fPKKKJBfVsMyMVI
+	 ervQdnnM8HOKyq6gohVdUvZMfgBN2uFLMP8tdS+A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+79883955da3a62652a80@syzkaller.appspotmail.com,
-	Uladzislau Zhauniarovich <uladzislau.zhauniarovich@gmail.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Tim Menninger <tmenninger@everpuredata.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 063/555] arm64: suspend: Only track cpuidle context for idle tasks
-Date: Fri,  4 Dec 2026 19:01:46 +0900
-Message-ID: <20261204100609.337710847@linuxfoundation.org>
+Subject: [PATCH 6.12 064/555] pNFS: avoid repeatedly cancelling I/O for the same lseg
+Date: Fri,  4 Dec 2026 19:01:47 +0900
+Message-ID: <20261204100609.458487632@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,108 +68,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Uladzislau Zhauniarovich <uladzislau.zhauniarovich@gmail.com>
+From: Tim Menninger <tmenninger@everpuredata.com>
 
-[ Upstream commit ad3fc05c7e65009355effeea06aa629a687acef2 ]
+[ Upstream commit 9e28836b480c66cca4c3d391177f5b3a50927f7d ]
 
-Commit 19235e472798 ("cpuidle, arm64: Fix the ARM64 cpuidle logic") moved
-the calls to ct_cpuidle_enter() and ct_cpuidle_exit() into cpu_suspend() so
-that arm64 cpuidle could keep RCU watching longer and manage context
-tracking internally. However, cpu_suspend() is called not only by cpuidle
-via psci_cpu_suspend_enter() (which runs in the context of the idle task),
-but also during system suspend via psci_system_suspend_enter() (which runs
-in the context of the task initiating suspend, such as a process writing to
-/sys/power/state).
+Commit b739a5bd9d9f ("NFSv4/flexfiles: Cancel I/O if the layout is
+recalled or revoked") added I/O cancellation when a layout segment is
+invalidated while outstanding references remain.
 
-When entering system suspend, current is a non-idle task. Calling
-ct_cpuidle_enter() invokes ct_kernel_exit() from kernel space (!user) on a
-non-idle task. With CONFIG_RCU_EQS_DEBUG enabled, this violates context
-tracking invariants and triggers a warning:
+The invalid segment stays on the layout's segment list until those
+references drain. Subsequent scans can find it again and repeatedly
+invoke the layout driver's cancel_io() callback. For flexfiles, this
+cancels matching RPC tasks and disconnects data server RPC clients.
+During RPC/RDMA data server recovery, repeated cancellation can cause a
+reconnect loop that consumes essentially all client CPU and prevents
+forward progress.
 
-WARNING: kernel/context_tracking.c:120 at ct_kernel_exit+0x1b4/0x1f4
-kernel/context_tracking.c:118
-Call trace:
- ct_kernel_exit+0x1b4/0x1f4 kernel/context_tracking.c:118
- ct_idle_enter+0x20/0x34 kernel/context_tracking.c:299
- ct_cpuidle_enter include/linux/cpuidle.h:134 [inline]
- cpu_suspend+0x264/0x474 arch/arm64/kernel/suspend.c:136
- psci_system_suspend_enter+0x4c/0x80 drivers/firmware/psci/psci.c:544
- suspend_enter kernel/power/suspend.c:468 [inline]
- suspend_devices_and_enter+0x88c/0xd0c kernel/power/suspend.c:533
- enter_state kernel/power/suspend.c:618 [inline]
- pm_suspend+0x498/0x698 kernel/power/suspend.c:644
- state_store+0x14c/0x1fc kernel/power/main.c:819
- kobj_attr_store+0x6c/0x90 lib/kobject.c:842
- sysfs_kf_write+0xe0/0x108 fs/sysfs/file.c:145
- kernfs_fop_write_iter+0x260/0x3b8 fs/kernfs/file.c:345
- vfs_write+0x51c/0xa0c fs/read_write.c:687
- ksys_write+0x12c/0x228 fs/read_write.c:739
+Record cancellation requests per mirror stripe in the flexfiles layout
+segment. Each stripe is cancelled at most once, regardless of how many
+times the invalid segment is encountered. A per-stripe bitmap rather
+than a single per-segment bit preserves the ability to cancel I/O to a
+different device after an earlier device-specific cancellation.
 
-A corresponding warning is subsequently triggered in ct_kernel_enter() via
-ct_cpuidle_exit() upon resume.
+Cancellation is best-effort. An RPC that has already passed the
+layout-validity check may not yet be visible to the cancellation
+scan. Such I/O retains its lseg reference and remains subject to
+the normal RPC completion and recovery paths. Suppress repeated
+cancellation and disconnect requests without changing the existing
+lseg lifetime and deferred layout-return accounting.
 
-Fix this by checking is_idle_task(current) in cpu_suspend() and only
-invoking ct_cpuidle_enter() and ct_cpuidle_exit() when executing in the
-context of an idle task.
+This reproduced on 6.8.0, 7.0.0, and 7.4.0-rc1. It was tested on
+7.4.0-rc1 with sustained pNFS/flexfiles I/O over RPC/RDMA while
+restarting the NFS service on a data server. Without it, repeated
+cancellation led to a reconnect loop and no workload recovery. With it,
+the client recovered after the data server returned.
 
-Fixes: 19235e472798 ("cpuidle, arm64: Fix the ARM64 cpuidle logic")
-Cc: <stable@vger.kernel.org>
-Assisted-by: Gemini:gemini-3.8-flash Gemini:gemini-3.1-pro-preview syzbot
-Reported-by: syzbot+79883955da3a62652a80@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=79883955da3a62652a80
-Link: https://syzkaller.appspot.com/ai_job?id=5359e16f-013b-4850-9cbc-ddfb3bac95e5
-Signed-off-by: Uladzislau Zhauniarovich <uladzislau.zhauniarovich@gmail.com>
-Tested-by: Uladzislau Zhauniarovich <uladzislau.zhauniarovich@gmail.com>
-Link: https://lore.kernel.org/r/3e92ccb0-2952-4317-af4c-45457c15efae@gmail.com
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Fixes: b739a5bd9d9f ("NFSv4/flexfiles: Cancel I/O if the layout is recalled or revoked")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ sashal: Adapted the cancelled-stripes bitmap to the single-stripe layout here: it is sized by mirror count and indexed by mirror idx, since there is no devid argument or per-stripe loop in cancel_io. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/kernel/suspend.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ fs/nfs/flexfilelayout/flexfilelayout.c | 11 +++++++++++
+ fs/nfs/flexfilelayout/flexfilelayout.h |  1 +
+ 2 files changed, 12 insertions(+)
 
-diff --git a/arch/arm64/kernel/suspend.c b/arch/arm64/kernel/suspend.c
-index c41724a40b756..cde0b8c19377e 100644
---- a/arch/arm64/kernel/suspend.c
-+++ b/arch/arm64/kernel/suspend.c
-@@ -5,6 +5,7 @@
- #include <linux/uaccess.h>
- #include <linux/pgtable.h>
- #include <linux/cpuidle.h>
-+#include <linux/sched.h>
- #include <asm/alternative.h>
- #include <asm/cacheflush.h>
- #include <asm/cpufeature.h>
-@@ -99,6 +100,7 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- 	int ret = 0;
- 	unsigned long flags;
- 	struct sleep_stack_data state;
-+	bool idle = is_idle_task(current);
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index 83e78513e2ef1..f5c297893fe56 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -11,6 +11,7 @@
+ #include <linux/nfs_mount.h>
+ #include <linux/nfs_page.h>
+ #include <linux/module.h>
++#include <linux/bitmap.h>
+ #include <linux/file.h>
+ #include <linux/sched/mm.h>
  
- 	/*
- 	 * Some portions of CPU state (e.g. PSTATE.{PAN,DIT}) are initialized
-@@ -133,7 +135,8 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- 	 */
- 	pause_graph_tracing();
- 
--	ct_cpuidle_enter();
-+	if (idle)
-+		ct_cpuidle_enter();
- 
- 	if (__cpu_suspend_enter(&state)) {
- 		/* Call the suspend finisher */
-@@ -149,9 +152,11 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- 		if (!ret)
- 			ret = -EOPNOTSUPP;
- 
--		ct_cpuidle_exit();
-+		if (idle)
-+			ct_cpuidle_exit();
- 	} else {
--		ct_cpuidle_exit();
-+		if (idle)
-+			ct_cpuidle_exit();
- 		__cpu_suspend_exit();
+@@ -300,6 +301,7 @@ static void _ff_layout_free_lseg(struct nfs4_ff_layout_segment *fls)
+ {
+ 	if (fls) {
+ 		ff_layout_free_mirror_array(fls);
++		bitmap_free(fls->cancelled_stripes);
+ 		kfree(fls);
  	}
+ }
+@@ -588,6 +590,12 @@ ff_layout_alloc_lseg(struct pnfs_layout_hdr *lh,
+ 		fls->mirror_array[i]->report_interval = be32_to_cpup(p);
+ 
+ out_sort_mirrors:
++	fls->cancelled_stripes = bitmap_zalloc(fls->mirror_array_cnt,
++					       gfp_flags);
++	if (!fls->cancelled_stripes) {
++		rc = -ENOMEM;
++		goto out_err_free;
++	}
+ 	ff_layout_sort_mirrors(fls);
+ 	ret = &fls->generic_hdr;
+ 	dprintk("<-- %s (success)\n", __func__);
+@@ -2254,6 +2262,9 @@ static void ff_layout_cancel_io(struct pnfs_layout_segment *lseg)
+ 
+ 	for (idx = 0; idx < flseg->mirror_array_cnt; idx++) {
+ 		mirror = flseg->mirror_array[idx];
++		/* Do not cancel a stripe again while this lseg drains. */
++		if (test_and_set_bit(idx, flseg->cancelled_stripes))
++			continue;
+ 		mirror_ds = mirror->dss[0].mirror_ds;
+ 		if (IS_ERR_OR_NULL(mirror_ds))
+ 			continue;
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.h b/fs/nfs/flexfilelayout/flexfilelayout.h
+index 1561e9ceab534..143c183cb19f2 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.h
++++ b/fs/nfs/flexfilelayout/flexfilelayout.h
+@@ -106,6 +106,7 @@ struct nfs4_ff_layout_segment {
+ 	u64				stripe_unit;
+ 	u32				flags;
+ 	u32				mirror_array_cnt;
++	unsigned long			*cancelled_stripes;
+ 	struct nfs4_ff_layout_mirror	*mirror_array[] __counted_by(mirror_array_cnt);
+ };
  
 -- 
 2.53.0
