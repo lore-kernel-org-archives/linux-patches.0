@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381150;
-	b=awZjSaEXf+WpsY78hTV1Mbg51F+QbeX4Q/wlcOj7cXWRmeb1GgfF6d8dyct63UTXVI5A
-	 8kUi00X57DNapJA/Nu62PNK7Jdl8eoJ8EZQialeVdOY0abPOsu2uZ+gfOg9lB0azhFTAi
-	 B3Bbocm/RlaO51ha1a4Fl51P3p5b7rghHH6FQL6d+TSF8vu3sfrxcyEBMTJyugYcFRG11
-	 bqsXH5QedLBcbkfmeaWeTUbnecVBPuYZYfLwdygPEOrogqYqKc4m6Yi2zTJuipiynJfcJ
-	 7rjlDKBbbCcmCW2FCpgbicHK05ieZk3bEQmg2Uv1y52jHAUAsGY1gtrAUlB+/jsUUbQ==
+	t=1796381152;
+	b=Jj7Bpz4bDlAK41jt97eej+laowDW9s3A7datarVXFnOmmWKGt6qUCD1S+lJA3nfPNgJk
+	 Xj2iMUTNI3R8LjTfM9PjT7PHS0aLlDtndnmbW/0F73BLY6XyHPt6hi38fesh4wz+7frLe
+	 zIFA4CzP/hnsUQv/Eu/GQiNdWckR0XsuTSDSVwzouIrBjwxZ1w5wbvVECI3oCjHMfu+Ti
+	 vY6Twz/srmfLU65wFcH2mQ5qPg0cg3HIYxQsKxCdlHKlFEQfgE+UaWP6yIoXai/eY1YKn
+	 lSkDBEHP/Vbu7HUUOFclQNDZKPVrxGWTppnZIkwSGXrl1vdm4T/oFOibqo0VtD7jJTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nuHgubQydYnIP9yTRWl+yog7S8XZ+eMTB4olWBAgSC0=;
-	b=vVGgPzehXI4uB4VeD60IlIg8Ylh//pyvfvSh3zyLlR8QOxkmQ8/kKGeVjbJvHhqqoZcl
-	 iWduOpxO4Y1czB0ShfuYDdAf41rxCfZgBfkTW0BSrbNhDXOJSUqhEY7ZIoY/Ym0P94Yk9
-	 YWz9aUVa1mzNxjQy5B/A/hLDC6Zs6d0btiikHeT56zZDCkD6uSGb9sjz3luCYHguxZooS
-	 DMTEfaEn8Z2Fz9y6qn2vcLNymyp7hDycYl+D6Baw3b6MSSnKHvRJkKHsVF54Fdjzph8QQ
-	 gWO3wOjHIpFjwbTR5eP1gJnUqn2wLpxem0H1F7zhOKb4oJuKg1+DeCONkG4ahDme65g==
+	bh=e6Pfm9oKG8ShfcDLD37aDUwoLJUcyXlMepiIDJ0Eqfs=;
+	b=nfeSVNtsAAWNQD/VurBjjGZu6+WjR/qYOsLZdfhTuy5jWYYJ9iAbJqL2aCtBSWurKZ2u
+	 EiDQbghsJHqGdadhQFVhAaJIbxk+Eq5dWLRuiNp/OQ0OgrSOhS/kZxwPeNjv08LrYW1L1
+	 0Qlte26gb0tDURwh4pOLUAzEat/fkDk86EjNkEcPBilDu/JIH6YooWEbdFO4bpjMLqVkl
+	 Xjb91sR7/ZyDfKRJF6GEL5eya6nub6vI+JaExw56ZvwdSoxv4425DbRqmBHeBIGdmMyng
+	 iQF03UisScd01JHeRI6r7q01CNNGXay7nmQchCMa2R7Qq6Jocz4hUoJi9zLJx59eoyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eG7JnLBW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GslCBD9n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2811D606A32C;
-	Fri,  4 Dec 2026 10:45:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346EA606A32D;
+	Fri,  4 Dec 2026 10:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eG7JnLBW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AF701F000C2;
-	Fri,  4 Dec 2026 10:45:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GslCBD9n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F841F000CE;
+	Fri,  4 Dec 2026 10:45:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381149;
-	bh=nuHgubQydYnIP9yTRWl+yog7S8XZ+eMTB4olWBAgSC0=;
+	s=korg; t=1796381152;
+	bh=e6Pfm9oKG8ShfcDLD37aDUwoLJUcyXlMepiIDJ0Eqfs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eG7JnLBWQIaXQwrAyYhQLb0Xik/MlSU7yabyvmjeHWnwu5XN5M5/lNRahMH/TYPeg
-	 57glxX9xBfZBTlhYYER+563sN8mssV/0InWxf65gUa7CpfwJbSIEg7HpN1IaZlJKKN
-	 zqrNmopPmM+3vc55mw2mqGico06FGhWZ0+4GNH/4=
+	b=GslCBD9naSDskB+df5myvU1W2GK/KnjPJTwHLS472cSZDh9drrW1QQ/xpPHqsmxTs
+	 1OJUUOdNt+jqF/EtFvz7yYf3fVec94mYDvJ+gO37j+8yCSbIW9MiA0uIj+u8WhkRWz
+	 DQ/h9jyvOqkk+247JkGDtqjeLXiH37cBx0DJUNSc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	Peder Bergan <peder.bergan@gmail.com>,
-	Gary Guo <gary@garyguo.net>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: [PATCH 7.3 581/742] rust: str: tie Formatter to its backing buffer
-Date: Fri,  4 Dec 2026 19:07:25 +0900
-Message-ID: <20261204100650.567014735@linuxfoundation.org>
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>
+Subject: [PATCH 7.3 582/742] s390/appldata: Fix error handling in appldata_generic_handler()
+Date: Fri,  4 Dec 2026 19:07:26 +0900
+Message-ID: <20261204100650.591862259@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,51 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peder Bergan <peder.bergan@gmail.com>
+From: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
 
-commit cf2212fd3053857f800cc22d903118d522131ca8 upstream.
+commit 0f01f3156f260a5fbce3b4017e1f1ff93cb29465 upstream.
 
-Formatter::new() returns a Formatter whose lifetime is independent of the
-borrow of its backing buffer. Safe code can therefore drop the buffer and
-then write through the formatter, causing a use-after-free.
+appldata_generic_handler() always returns 0 after starting or stopping
+monitor recording.
 
-Tie the buffer borrow to the formatter's lifetime so that the borrow
-checker rejects such callers and prevents overlapping mutable access.
+So "echo {0,1} > /proc/sys/appldata/{os,mem,net_sum}" returns success even
+when DIAG 0xDC failed. A failed start would keep ops->active as 0, so
+reading the sysctl later would correctly reflect this.
 
-Fixes: 87482d6d9104 ("rust: str: allow `str::Formatter` to format into `&mut [u8]`.")
+A failed stop would falsely set ops->active to 0 and decrement module
+refcount. This would allow the data gathering module to be removed, and
+the data buffer to be freed, while z/VM monitor service is still collecting
+data from that buffer.
+
+Fix this by returning -EIO when appldata_diag() failed, and only set
+ops->active to 0 and decrement module refcount when it succeeded on stop
+path.
+
 Cc: stable@vger.kernel.org
-Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1261
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
-Reviewed-by: Gary Guo <gary@garyguo.net>
-Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261117-formatter-lifetime-v2-1-e216d86ffb57@gmail.com
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+Signed-off-by: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- rust/kernel/str.rs |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/s390/appldata/appldata_base.c |   12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
---- a/rust/kernel/str.rs
-+++ b/rust/kernel/str.rs
-@@ -645,7 +645,7 @@ impl fmt::Write for RawFormatter {
- /// Fails if callers attempt to write more than will fit in the buffer.
- pub struct Formatter<'a>(RawFormatter, PhantomData<&'a mut ()>);
+--- a/arch/s390/appldata/appldata_base.c
++++ b/arch/s390/appldata/appldata_base.c
+@@ -318,21 +318,25 @@ appldata_generic_handler(const struct ct
+ 			pr_err("Starting the data collection for %s "
+ 			       "failed with rc=%d\n", ops->name, rc);
+ 			module_put(ops->owner);
++			rc = -EIO;
+ 		} else
+ 			ops->active = 1;
+ 	} else if (!active && (ops->active == 1)) {
+-		ops->active = 0;
+ 		rc = appldata_diag(ops->record_nr, APPLDATA_STOP_REC,
+ 				(unsigned long) ops->data, ops->size,
+ 				ops->mod_lvl);
+-		if (rc != 0)
++		if (rc != 0) {
+ 			pr_err("Stopping the data collection for %s "
+ 			       "failed with rc=%d\n", ops->name, rc);
+-		module_put(ops->owner);
++			rc = -EIO;
++		} else {
++			ops->active = 0;
++			module_put(ops->owner);
++		}
+ 	}
+ 	mutex_unlock(&appldata_ops_mutex);
+ 	module_put(ops->owner);
+-	return 0;
++	return rc;
+ }
  
--impl Formatter<'_> {
-+impl<'a> Formatter<'a> {
-     /// Creates a new instance of [`Formatter`] with the given buffer.
-     ///
-     /// # Safety
-@@ -658,7 +658,7 @@ impl Formatter<'_> {
-     }
- 
-     /// Create a new [`Self`] instance.
--    pub fn new(buffer: &mut [u8]) -> Self {
-+    pub fn new(buffer: &'a mut [u8]) -> Self {
-         // SAFETY: `buffer` is valid for writes for the entire length for
-         // the lifetime of `Self`.
-         unsafe { Formatter::from_buffer(buffer.as_mut_ptr(), buffer.len()) }
+ /*************************** /proc stuff <END> *******************************/
 
 
