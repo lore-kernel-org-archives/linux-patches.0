@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381097;
-	b=y2H0y1GoG+TVs8reOdHCaDU+30jimleOM1DbtzyKFIhn6OKComjmmwRzHGlLNEjZdZkm
-	 IjPfP7ZhANvjqYnxo1laXsNqDTciVFljMDIuXjOSoxs6R9NU3DvsjwTmPis3+A8+drrSb
-	 I7SHqUOuxRWOveW/dC/G6P74mtaVekiDQv7ui/mTnxno0ItSfpXhj+vGqilkRflsJ+7XQ
-	 3sLQS5fNaeWjxYZCpoFNl/BvjAhrrdBGW1WnEmGctQGttUZFLLMdi7yPmuBZc0YSCJbUm
-	 G+dbk7al83Z8cEFo8+3FeMqae6kFCX5VEhkpwiB1mUJzKHnFZGOZ+h4nOOVrcvevV7g==
+	t=1796381099;
+	b=PAZnSOGBLDoZXfFBY3+QBQPc3rLnheHenrOYcSgMBHlZdb61Rt8eQYjOYKBuxnr7p8Bo
+	 pc614PgY27Bi54PxrSRIGgcfmkvhi0x5OcZEuxSBQcAy6GEnBJ6xu2HnanX6SOwMdxfHj
+	 MCSuykor7OU4dkeEZkXQ24bO3XxXycal57/ay3+lAkoE33MDHz1fuTLxKc2Np2lyOZd/6
+	 DQXp+AtYAXauZO6sPBtNQy16wFPz2wdquJrtpYQz/5D28oRBb+oV+gb6H8kTV6lW0goIV
+	 TwBTg1bCQL3giHTXVntVhK9KVfDUy6NINwRYUKBN44fYQHIM+bg6AfGyx6JwLUlVIJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381099;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aEp4pRj7mr0TLj3YYhG9XSg6W5bbKANg39kmJQAVJaQ=;
-	b=dkCMvADIaNFlqwtX9LaIkbjrHTXR4wzsx5c1xBigv6Xh58QwV1RV/TXgvQKeuKUnDM2B
-	 UncpD/5gsxNVJ62JEPi/d0o4hC188yAgAgW2Tm0OkNaLXBfUrzNGVHw+MVAt5/oSTmMsc
-	 O2MU6pSTz7yth/eHeps+JM2lwaAuouR3mj2YCAruLw7yR8vdbd+EIdJrvFX/QNg6LgKjh
-	 wXggoqbJvZECUC81yz52LV0KKFOqj97ckJV7rBe62sYB1M3eYpWJ7g6GU/hoGkKTn1cKn
-	 EC3KQvUDQeIVpKMoLFrAyMEfK6SCUjuCBkNsDpstPGWjWpIGaZeAJUIfj4zAuKsrltg==
+	bh=+OfUAd6Zte9HffZbealBePrd5tZOQaSBJh7qZtJCC/k=;
+	b=2mfx6ILF73DXFx1EL8uOn9uEa+gtEd/AQabLETWpb9IjeTmbbU1c08ehO/r2z+Nmjjm8
+	 8x/mO4s48LLPj1aryWuEvSany46IUiXVuyy4kjTmUVyUCUHzJDu5fycTCtmgwNMdvHwen
+	 0QlerWKFaORtRzakjArClN4FglSEwdLoK49EE8ypDJPmmmsc1LPnj4nQKB9FhXnG9IXYP
+	 XHfhLW6ClAf9fb2Bmlxc0XfKWaLh/CPPdF42ix7B3gQo+wHG374VvH55qQ/pNyosKLlLw
+	 lVHp/zQMazf5r1muOGrrJKRDqpF7upkbLyZt/HMiPZM3PqePFkQlSBubh2J5nO5suUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvBKoL1l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="QLHsUw6/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27458606A322;
-	Fri,  4 Dec 2026 10:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B439606A322;
+	Fri,  4 Dec 2026 10:44:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvBKoL1l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96DBC1F000C2;
-	Fri,  4 Dec 2026 10:44:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QLHsUw6/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78AA1F000C2;
+	Fri,  4 Dec 2026 10:44:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381097;
-	bh=aEp4pRj7mr0TLj3YYhG9XSg6W5bbKANg39kmJQAVJaQ=;
+	s=korg; t=1796381099;
+	bh=+OfUAd6Zte9HffZbealBePrd5tZOQaSBJh7qZtJCC/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IvBKoL1l2QKDOVihSJ4fGfSSMZZkv+uTTBE56q45w39glslmqHWvIWIlkFpAgOw5T
-	 mqQ/i35rO20zc+0V3IN2p1jeTSudwAVbOeLISrAF4Ytuy8kXlmMBd80tLQYp+wlkSe
-	 nRdsHvU8A+4jm+B3Bh9JbPX/F/wJUNwz4n5GdPZg=
+	b=QLHsUw6/FG5XYmMBDhQauaiCtV7ufJ097CIt30v02PqJXVwXnbBjRqmh3cBdOlZzF
+	 AoBBvNAnQJOlNTvin2VfZmTqQJ3LWpJYicQyfMpvCx0UDeaBFsa9Q0ajymifuders/
+	 D6WWVzxwelJ79oINQVnlebO4mY8Lg/MnH3CxN1Js=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Gautam Menghani <gautam@linux.ibm.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	"Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>,
 	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 7.3 530/742] KVM: PPC: Book3S HV: Ensure that calls to idr_alloc are synchronized
-Date: Fri,  4 Dec 2026 19:06:34 +0900
-Message-ID: <20261204100649.250340675@linuxfoundation.org>
+Subject: [PATCH 7.3 557/742] PPC32: Fix hard_irq_disable to follow tracing and lockdep state
+Date: Fri,  4 Dec 2026 19:07:01 +0900
+Message-ID: <20261204100649.946886803@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,97 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gautam Menghani <gautam@linux.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
 
-commit d8c6ab0aeeca7cc2adfcf0ce1f796c6a86314ec0 upstream.
+commit 2672bdcc7857073722c4772831a24b14832ee88a upstream.
 
-Calls to idr_alloc() in __prealloc_nested() are not currently synchronized.
-According to the documentation [1], the caller should provide their own
-locking to prevent concurrent modifications to the idr to prevent bugs.
+On PPC32, the code for hard_irq_disable has diverged and it doesn't
+do lockdep/tracing anymore, leading to use of both local_irq_disable
+and hard_irq_disable on PPC32 to overcome those.
 
-__prealloc_nested() calls idr_alloc() with GFP_KERNEL which can
-sleep and mmu_lock is a spinlock. So idr_alloc() cannot be moved under
-mmu_lock. In such cases the idr Documentation says:
-    If you need to take a lock while allocating a new ID from the IDR,
-    you may need to pass a restrictive set of GFP flags, which can lead
-    to the IDR being unable to allocate memory.  To work around this,
-    you can call idr_preload() before taking the lock, and then
-    idr_preload_end() after the allocation.
+That is un-necessary, instead simply calling local_irq_disable is
+enough. It disables EE bit and does lockdep tracking.
 
-Hence preload the idr memory with idr_preload() before taking mmu_lock,
-which allows us to use idr_alloc(..., GFP_NOWAIT) under the spinlock.
+Subsequent patch uses this API in KVM code to avoid the warnings.
+Wider use of it is possible, but it will be taken subsequently.
 
-This also allows to kill __prealloc_nested() and __add_nested(), as they
-are not needed anymore with idr_preload().
-
-[1]: lib/idr.c
-
-Fixes: c0f00a18e2a8 ("KVM: PPC: Book3S HV Nested: Change nested guest lookup to use idr")
-Cc: stable@vger.kernel.org # 5.19+
-Co-developed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Cc: stable@vger.kernel.org # v7.2+
+Suggested-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+Reviewed-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
 Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261012082922.218799-2-gautam@linux.ibm.com
+Link: https://patch.msgid.link/20261118051419.783878-2-sshegde@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/kvm/book3s_hv_nested.c |   34 ++++++++++------------------------
- 1 file changed, 10 insertions(+), 24 deletions(-)
+ arch/powerpc/include/asm/hw_irq.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/arch/powerpc/kvm/book3s_hv_nested.c
-+++ b/arch/powerpc/kvm/book3s_hv_nested.c
-@@ -702,20 +702,6 @@ static struct kvm_nested_guest *__find_n
- 	return idr_find(&kvm->arch.kvm_nested_guest_idr, lpid);
+--- a/arch/powerpc/include/asm/hw_irq.h
++++ b/arch/powerpc/include/asm/hw_irq.h
+@@ -464,7 +464,7 @@ static inline bool arch_irqs_disabled(vo
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
  }
  
--static bool __prealloc_nested(struct kvm *kvm, int lpid)
--{
--	if (idr_alloc(&kvm->arch.kvm_nested_guest_idr,
--				NULL, lpid, lpid + 1, GFP_KERNEL) != lpid)
--		return false;
--	return true;
--}
--
--static void __add_nested(struct kvm *kvm, int lpid, struct kvm_nested_guest *gp)
--{
--	if (idr_replace(&kvm->arch.kvm_nested_guest_idr, gp, lpid))
--		WARN_ON(1);
--}
--
- static void __remove_nested(struct kvm *kvm, int lpid)
+-#define hard_irq_disable()		arch_local_irq_disable()
++#define hard_irq_disable()		local_irq_disable()
+ 
+ static inline bool regs_irqs_disabled(struct pt_regs *regs)
  {
- 	idr_remove(&kvm->arch.kvm_nested_guest_idr, lpid);
-@@ -862,21 +848,21 @@ struct kvm_nested_guest *kvmhv_get_neste
- 	if (!newgp)
- 		return NULL;
- 
--	if (!__prealloc_nested(kvm, l1_lpid)) {
--		kvmhv_release_nested(newgp);
--		return NULL;
--	}
--
-+	idr_preload(GFP_KERNEL);
- 	spin_lock(&kvm->mmu_lock);
- 	gp = __find_nested(kvm, l1_lpid);
- 	if (!gp) {
--		__add_nested(kvm, l1_lpid, newgp);
--		++newgp->refcnt;
--		gp = newgp;
--		newgp = NULL;
-+		if (idr_alloc(&kvm->arch.kvm_nested_guest_idr, newgp,
-+			      l1_lpid, l1_lpid + 1, GFP_NOWAIT) >= 0) {
-+			++newgp->refcnt;
-+			gp = newgp;
-+			newgp = NULL;
-+		}
- 	}
--	++gp->refcnt;
-+	if (gp)
-+		++gp->refcnt;
- 	spin_unlock(&kvm->mmu_lock);
-+	idr_preload_end();
- 
- 	if (newgp)
- 		kvmhv_release_nested(newgp);
 
 
