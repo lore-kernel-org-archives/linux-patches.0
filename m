@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387243;
-	b=1XKhv61+xipr+fFNdwX4MmkNfJNtmZNnSaoDloI8W6mGkRUO8ZX8ek0yVHBdLsRPRI/S
-	 HJXFqUxqx8P4fC/gKiQ3Os+fF3sQzAR/ef/ORZZINg+ai9thwSE6udyKY3Pl3hnqJ+ICj
-	 52xRr9N3hkvjLJjgSaB/C3kHVGVDl1mynXSBJ2CNkKoAKvzYRaY3ru/CSlD1NKvBSSx4Y
-	 SvQ/6fza5RyTfE6gv+sxdrERsqn0yFtAOXYf+N5YrZCZfcn8TMVmgQr8UHi/RAu8cYrm7
-	 IwMRbdj1W42p6TP2CmrZkGPRzQoVdNsLEKPppfPFfAc7RwoYktvukds7HcghuZKnWSw==
+	t=1796387246;
+	b=nMFg6opd/jriIhgfvP9btKK/fS68EG/6/XY8mWm8HKPlSSRj+KfHuj1UMiNXSVHjC7W2
+	 BOo3zMcx4HXfun60Yp50XHgfUYXJ5k+PNtKz3oFVqlgvtDkimBkut7HbS/Uue7EUzWIPA
+	 UXUuHd7oTHH57WYwiYiT1/lAYpuqREQCesqDR/9+W4saFAh1FDdpyaemd/Ar3WXLNLUVs
+	 /WlcVYKF1K49R63HO04WFgPVKNOd+Pvg+b8G7Oxd7zC2RvcEog54yad7PXaWpwCbeua18
+	 xMSiaXelBNh9IBsHRu6VLohnoJIsqlqjjSGwxku4lzHXAFtgaVAdwELwwx0CQ6l6swA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mj33xa4zvJzijaVNDfLtOqllOaO9aujkfGDeZUwz4VQ=;
-	b=l7Kqhj8GYtB/HQGv1jstZdIH+2YdQdgtqIzdzXFaHhgwkY/PvcjbtST0sW71qo6meBD1
-	 wYdQodMlUw3xRHmC133d4P8P++j7iGR3sD4hHDUFYfZXtw0pzDKLZKFm/B/Ko6B7SxX5s
-	 ZFYJfp0PoLzE7XermR27QCD7ljV0JuzfzXAhJySBP7k1rfBQFdTjBnZLBkEC3tJHsReWi
-	 sHBE425tH1Klcxcg2YY+MxAfXkLE6haw4Iegw3AVQ04cOyAOwE7F/gGjwpTR8SUReubAU
-	 pwUf5wNcKzXinQ/htRjk/jIehYpYVUBgCiMmsmA+WESlnhqWvD2pEfDrZwG0bh1Al7g==
+	bh=BAUFjZ/M0qsthhhc/OXFax2DArWuJ8z3AD7B3z+/zzs=;
+	b=nnyWXTt6tNBMBItZ2Zy6367QSG5QRQFkOUobslPG6F5K4GtcU5wUbtB4f1+MdNFY66cS
+	 0vOuS/nuXBGXtEWmS6nVlPW3KNSIpiZOtILTCnNTP/l+4huNLiSUzeW5JALCXRFAJR/tC
+	 AIiH8zFc+ew6qzkl/fD7+WR7v6t4rxnaQTkqcqQVWDGMBuHOQekwjqua/YQV2q/jAbbQ4
+	 dMp8zF8EyDRiMz0B3dpc8rFvvqBM+blO6cJvhX7NK0Wp0ozNRb+KYZInkfoUGyOp4yBzb
+	 P5LYieQxlZFrMoBaICXXClyGNsPgD6PL/ZX9m9hbITTzPsDN0OwdPhfo/wygJl0YHqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cf9xF1fX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddgEPXKy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F29606A32F;
-	Fri,  4 Dec 2026 12:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57749606A32D;
+	Fri,  4 Dec 2026 12:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cf9xF1fX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D93371F000C2;
-	Fri,  4 Dec 2026 12:27:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddgEPXKy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821D51F000C2;
+	Fri,  4 Dec 2026 12:27:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387243;
-	bh=Mj33xa4zvJzijaVNDfLtOqllOaO9aujkfGDeZUwz4VQ=;
+	s=korg; t=1796387245;
+	bh=BAUFjZ/M0qsthhhc/OXFax2DArWuJ8z3AD7B3z+/zzs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cf9xF1fXPZ/ic8wkUj1JcOFSKAZhsitaFqtc6t1ZMk2Gg1Me5peEyD5a4MTUNnqOa
-	 NID/slB2hWJuEHe01TiU1aVXcYf2RmCnQ7Fmn0LKagbh3QFGago4oqM2rA5BA9MWsC
-	 UHRHSO3vT5pwx+h4j1z7+s4eyDwo23zru1d6rSIw=
+	b=ddgEPXKyTsdQoUQYA54LC7hOgOk4QjTSLXfXlabL9G8LfIBbXoPKIiis/ZkgSv+7k
+	 DZKXOz1r+d0McgDMWX5+dzzXYGoY+II1Qeqpn1hfeyeYJnTKbyP+SeTHAHMIZ+Yu8R
+	 DfyxCQKdBLT8MMd4NekwGU0CXAO6rZLqSGLIVpbc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Avi Weiss <thnkslprpt@gmail.com>,
 	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0163/1059] NFSv4.1: retain MDS I/O until both thresholds are met
-Date: Fri,  4 Dec 2026 18:54:54 +0900
-Message-ID: <20261204100648.449409808@linuxfoundation.org>
+Subject: [PATCH 6.1 0164/1059] NFS: Fix inverted cross-directory rename check
+Date: Fri,  4 Dec 2026 18:54:55 +0900
+Message-ID: <20261204100648.477512820@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,40 +70,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit eab627dcd18a18a44a2cbee47df3058d3637ba0d ]
+[ Upstream commit b9d518902ff1969f93d2b4787951d98e50ab0181 ]
 
-When both size and I/O thresholds are configured,
-pnfs_within_mdsthreshold() uses size && io to decide whether to
-keep I/O on the MDS. Both variables indicate an unmet threshold,
-so reaching only one threshold returns false and may trigger
-pNFS layout acquisition while the other threshold remains unmet.
+nfs_rename_is_unsafe_cross_dir() returns false for cross-directory
+renames, causing nfs_rename() to skip nfs_sync_inode() even when
+filehandles may expire on rename. Same-directory renames may instead
+trigger unnecessary synchronization.
 
-Use logical OR instead of AND to stay with MDS I/O until both
-thresholds are met, as recommended by RFC 8881 Section 5.12.6.
-The new RFC contains the same threshold selection rule as RFC
-5661 which is referenced in function comment.
+Current condition directly contradicts the function name/comments.
 
-Fixes: d23d61c8d351 ("NFSv4.1 test the mdsthreshold hint parameters")
+Return false for same-directory renames so cross-directory renames
+reach the existing filehandle-volatility check. Keep the conservative
+fallback unchanged..
+
+Fixes: dcd21b609d4ab ("NFS: Avoid flushing data while holding directory locks in nfs_rename()")
 Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
 Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/pnfs.c | 2 +-
+ fs/nfs/dir.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index e188a2cfae419..9e1c50e0d6a53 100644
---- a/fs/nfs/pnfs.c
-+++ b/fs/nfs/pnfs.c
-@@ -1927,7 +1927,7 @@ static bool pnfs_within_mdsthreshold(struct nfs_open_context *ctx,
- 		break;
- 	}
- 	if (size_set && io_set) {
--		if (size && io)
-+		if (size || io)
- 			ret = true;
- 	} else if (size || io)
- 		ret = true;
+diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+index be793e10da830..330d747856d10 100644
+--- a/fs/nfs/dir.c
++++ b/fs/nfs/dir.c
+@@ -2635,7 +2635,7 @@ static bool nfs_rename_is_unsafe_cross_dir(struct dentry *old_dentry,
+ {
+ 	struct nfs_server *server = NFS_SB(old_dentry->d_sb);
+ 
+-	if (old_dentry->d_parent != new_dentry->d_parent)
++	if (old_dentry->d_parent == new_dentry->d_parent)
+ 		return false;
+ 	if (server->fh_expire_type & NFS_FH_RENAME_UNSAFE)
+ 		return !(server->fh_expire_type & NFS_FH_NOEXPIRE_WITH_OPEN);
 -- 
 2.53.0
 
