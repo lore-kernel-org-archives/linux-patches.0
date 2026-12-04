@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387190;
-	b=4IXhUsyHouVEzj8TqUS8+258xD/Vai68MWuNOp46PDic9IvVBm+fsL3jYzWFqXqI72rE
-	 gCEHKacKL8gylelIRt0MEraRABUFI9yR8EUqlnXmBrCUoEdY81M+lNu0Uzlb7JngSoTTP
-	 dEd+y5/u7p8cBfTezgJzfx/auCp1Zp2EJQ1qxsgGMzp5/juTC5qy2g23731S0Ld+7e+Zr
-	 h/qTE6tVk0JuY4OTRJh0fIkt6Cpo8vz/LbdxkX32PdL4H64+2qZ2Ch3xr4mjM4UDKQS+u
-	 OWeJIRVU3uR30XmJp7mVPJadblRPjjqo3UZiobyhhzke4xIrGcCPDdTr3td2weBbtEg==
+	t=1796387192;
+	b=F9hmNeYM5WDi3zFs7WQNtlsMQ7kaxyldhqL93EQefIVc02ob+XC8Lytc37gMWgymexuj
+	 peVdJ7nYXogSseiIk86XSylyXyUk1+rwFjqOgzbHHlKAeaG5AHLN+qPNhHK/txtk0Ap/I
+	 XA5CgY04x+H3wjkON6IFPyt0BdNEA1efDQN72QoMNwf4xA1nDKhfUj1q4iQsBMSCT4Uqb
+	 V8bthScppNNcgqPyhK8uhr0tKglZd4qwG8eFvn3j5hlIeh3ZP2GoIG2VHbyi27E38XHrr
+	 qD30/ljz2ip9sOs2rIxbhU8ex2lMD/xN19Y9IhZ+e5O3JawZDS+NqHzrqzs33S1gbSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387192;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6NEk8jGCMq30/4WHcHYjYlC8BqbZNB1JvMkWZWyYwYE=;
-	b=pa4ukmJuHKlIo8m3vMaQh4yCHFikDKMfDszuqsfbEFrexrzksz36cKgVBM1pxRmS3yDu
-	 +kuml6lRqV98pGxPDR5NWDHpaoPngR9fD+Jsnlcmdd31vTG4Y+E3A1I2IhuEiH4kxiqQ/
-	 CxtINEk4+iU/29qJ3462qxN1C1vRSGwWtWnTx4dVpo9wzbvwEycXJOJhrr8teiB68FY9g
-	 mkpdWH8Ej3Js+WmKXKpcuuMWopFAbWNM3FHVLbonNk/b5Wx7ptvLWtBquYYKBdrve16Wp
-	 1/RTKZ722Y/n0N/ek0bHlp3niFK79BrMMj0hWeGB+w4vWn4CFw4tlYztd40A96rWh4g==
+	bh=w3c4Pz5Lk+r5B9xpDGLoGRjey1ED1Gq+6BfQlAtJE6U=;
+	b=OVDQUypi2FsVZXbmeIzGYeIeclHT1UxxZfryui/Q17hbb9HIFodxqVoGjVntajiaVkCX
+	 EmY/g6csS4xTp6uyaPnsHJZmr3LiFlj8Wn7awtYCtHoXPXdlw3HeCXMnay1P0BTrzCzJa
+	 /YSIFYYg7OAkd8aW2AmXBUYElTAd/7//hWsNKznPSOilZX71k8mU2QnzFisqqs5hAsy8x
+	 xOewJmmUwkhmL1SLrSP6OaDsXecMta+2DN9XZXJABtJ7d6qptdBHUiSNqm9YmV2VKB6tN
+	 A9+riUD6GAsAKpptEYiMikTwP383z6w1tgYWgCHhZ4JF1WuBINOQm9a9Tpbnn0hMkDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RfivZujP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sse9fxQV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA394606A33D;
-	Fri,  4 Dec 2026 12:26:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5470C606A322;
+	Fri,  4 Dec 2026 12:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RfivZujP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698CC1F00A1C;
-	Fri,  4 Dec 2026 12:26:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sse9fxQV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57051F00931;
+	Fri,  4 Dec 2026 12:26:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387189;
-	bh=6NEk8jGCMq30/4WHcHYjYlC8BqbZNB1JvMkWZWyYwYE=;
+	s=korg; t=1796387192;
+	bh=w3c4Pz5Lk+r5B9xpDGLoGRjey1ED1Gq+6BfQlAtJE6U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RfivZujPd912Gbr+PbnhKHL4M3c7T+zWnotu2BPMPtkWj146NSPRn3RAe6thIo0PE
-	 DA9MzKR3/A2X0RNjPN5s82Q0BnzREDl1kXXZxkmxir9K4ax14qu4A7HpwmCqe2GqYY
-	 hGEgYdcY20w01m8aPv+b/hmJBqOhpKwHtejFg4Fs=
+	b=Sse9fxQVjju+g7Zt7ruIISlAoGBrTKH5jqBeToRRjKIdeJsHcQP8ily/tDD4vna8E
+	 K78taaYcQI8ZqAc0OZ3Qd3Yr/yTNljln0zhHijiIRkctUjZ09A8RM9aKqHYj97wIjv
+	 +5f0l6sO8b6CM9HCwxrBYZP389iMFR8frXjiY0xQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Alexander Goodkind <alex@goodkind.io>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0139/1059] MIPS: Alchemy: Save the Ethernet address before reusing PROM memory
-Date: Fri,  4 Dec 2026 18:54:30 +0900
-Message-ID: <20261204100647.821121800@linuxfoundation.org>
+Subject: [PATCH 6.1 0104/1059] net: ethernet: mediatek: preserve sibling PPE bindings
+Date: Fri,  4 Dec 2026 18:53:55 +0900
+Message-ID: <20261204100646.896687196@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,93 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Fainelli <f.fainelli@gmail.com>
+From: Alexander Goodkind <alex@goodkind.io>
 
-[ Upstream commit 792ac17faa0503448f3ef85b49f16456ac54ab84 ]
+[ Upstream commit 34cc22a9ce6ae0228dcd09a57df23aea62e22b04 ]
 
-Alchemy keeps pointers into the firmware environment and looks up ethaddr
-when initializing the Ethernet devices. By that point, memory allocation
-can have overwritten the environment, causing prom_getenv() to pass an
-invalid pointer to strchr() and panic during boot.
+__mtk_ppe_check_skb() clears entry->hash for flows bound to other
+hardware slots in the same software hash bucket. mtk_flow_offload_stats()
+then skips their hardware counter updates. L2 cleanup also frees sibling
+subflows without invalidating their hardware rules.
 
-On the MTX-1, the struct page layout change in 9ddb3c14afba reduces struct
-page from 40 to 32 bytes and exposes this unreserved firmware memory.
-Bisection and boot tests confirmed that the parent boots while the change
-reproduces the panic.
+Restrict both cleanup paths to entries assigned to the inspected slot.
 
-Parse the Ethernet address during prom_init(), before registering RAM
-with memblock, and keep the six bytes in kernel-owned init data. Return
-the saved address during device initialization, preserving the existing
-YAMON formats and command-line fallback without reserving a fixed
-low-memory region.
+Two UDP trials reproduced the counter failure on a GL-MT3000/MT7981
+running unmodified OpenWrt 25.12.5 with Linux 6.12.94:
 
-Fixes: b93ddc4f9156 ("mips: Reserve memory for the kernel image resources")
-Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+1. Start a UDP connection.
+2. Add a control connection in a different hash bucket.
+3. Add a connection in the first connection's hash bucket.
+
+AI code review of the original patch identified the cleanup problem
+in L2 subflows.
+
+Full ARM64 builds with allmodconfig and allyesconfig passed before
+and after the patch using GCC 14.2.0 and W=1, without new warnings.
+The builds used CONFIG_WERROR=n because the unmodified ARM64 kernel
+already emits warnings. Hardware testing has not run for this revision.
+
+Fixes: c4f033d9e03e ("net: ethernet: mtk_eth_soc: rework hardware flow table management")
+Fixes: 33fc42de3327 ("net: ethernet: mtk_eth_soc: support creating mac address based offload entries")
+Link: https://github.com/openwrt/openwrt/pull/26107
+Signed-off-by: Alexander Goodkind <alex@goodkind.io>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261030010517.45639-1-alex@goodkind.io
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/mips/alchemy/common/prom.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/mediatek/mtk_ppe.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/arch/mips/alchemy/common/prom.c b/arch/mips/alchemy/common/prom.c
-index b13d8adf3be47..11dc800f75663 100644
---- a/arch/mips/alchemy/common/prom.c
-+++ b/arch/mips/alchemy/common/prom.c
-@@ -45,6 +45,11 @@ int prom_argc;
- char **prom_argv;
- char **prom_envp;
+diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+index c64211e22ae70..baf9754999fd0 100644
+--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+@@ -645,8 +645,7 @@ void __mtk_ppe_check_skb(struct mtk_ppe *ppe, struct sk_buff *skb, u16 hash)
  
-+static char prom_ethaddr[6] __initdata;
-+static bool prom_ethaddr_valid __initdata;
-+
-+static void __init prom_init_ethernet_addr(void);
-+
- void __init prom_init_cmdline(void)
- {
- 	int i;
-@@ -94,6 +99,9 @@ void __init prom_init(void)
- 	if (!memsize_str || kstrtoul(memsize_str, 0, &memsize))
- 		memsize = SZ_64M; /* minimum memsize is 64MB RAM */
+ 	hlist_for_each_entry_safe(entry, n, head, list) {
+ 		if (entry->type == MTK_FLOW_TYPE_L2_SUBFLOW) {
+-			if (unlikely(FIELD_GET(MTK_FOE_IB1_STATE, hwe->ib1) ==
+-				     MTK_FOE_STATE_BIND))
++			if (entry->hash != hash)
+ 				continue;
  
-+	/* Save the MAC before the allocator can reuse the PROM environment. */
-+	prom_init_ethernet_addr();
-+
- 	memblock_add(0, memsize);
- }
+ 			entry->hash = 0xffff;
+@@ -655,7 +654,7 @@ void __mtk_ppe_check_skb(struct mtk_ppe *ppe, struct sk_buff *skb, u16 hash)
+ 		}
  
-@@ -124,7 +132,7 @@ static inline void str2eaddr(unsigned char *ea, unsigned char *str)
- 	}
- }
- 
--int __init prom_get_ethernet_addr(char *ethernet_addr)
-+static void __init prom_init_ethernet_addr(void)
- {
- 	char *ethaddr_str;
- 
-@@ -134,12 +142,21 @@ int __init prom_get_ethernet_addr(char *ethernet_addr)
- 		/* Check command line */
- 		ethaddr_str = strstr(arcs_cmdline, "ethaddr=");
- 		if (!ethaddr_str)
--			return -1;
-+			return;
- 
- 		ethaddr_str += strlen("ethaddr=");
- 	}
- 
--	str2eaddr(ethernet_addr, ethaddr_str);
-+	str2eaddr(prom_ethaddr, ethaddr_str);
-+	prom_ethaddr_valid = true;
-+}
-+
-+int __init prom_get_ethernet_addr(char *ethernet_addr)
-+{
-+	if (!prom_ethaddr_valid)
-+		return -1;
-+
-+	memcpy(ethernet_addr, prom_ethaddr, sizeof(prom_ethaddr));
- 
- 	return 0;
- }
+ 		if (found || !mtk_flow_entry_match(ppe->eth, entry, hwe)) {
+-			if (entry->hash != 0xffff)
++			if (entry->hash == hash)
+ 				entry->hash = 0xffff;
+ 			continue;
+ 		}
 -- 
 2.53.0
 
