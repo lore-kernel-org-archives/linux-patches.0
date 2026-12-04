@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380593;
-	b=jyE/hcFxy2P1i4n58jizUMZ672nVxiD1dPxmF3yDbmuFgp1dvPK09o7aenqahekLVcb4
-	 deO9uCiBJPu81zsGVkYxIBUONImfoesGTcE4nI5J6rFRFmgEfhnU3Cs45MWBnB61vQXMF
-	 c1FlRhEVjbU/QVcC9pH2X8F094VHlbo2eVP6cvj4d02c5YJeS7tF8qXjCmOn0Cw5m/i+D
-	 y4BVPwzCk3qPnPLpGNzacw2kBD18B2cQt45Gx0+M6ZpuqRmSgemrmCnwPgARysz+JzmTB
-	 SPTMhf+hDwez79wuXH0RKz4XD1avd3JbCKB3pIwB5siXXYezWk+8reQf7P8oys7E3UA==
+	t=1796380596;
+	b=O9iiTLKZmwp4MyRjhitklE9+6w8d8sfO2Ox2N7dGBbKB3wFWMNoKT29TK2fmQauULx5x
+	 ka4i7UFzyJQy4482Of8lr1RnMg4exJXjMRutqA+yfHKfeWwPzskuKscOO9LV7edph+Wdg
+	 BDk/uhDiSzTSXTTYWZvujBmsPif6IxWI1FWkGCaWFedYlZysNhIKNW26dATb6XzW8lUcg
+	 HxPp0NPNGxQe5RoFnewCeaU09NylLDsZl3DmLyj3YcS8UOa+2M7Bli5VmaPkcRU2GVjpg
+	 U0Z9KoIzgYvH2mr2WUF073RCZs08mdGoY8va4355Zd1eXcdW7IKPBQAyI34kPAF+XNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380596;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0dWeETmQ3qYYskuXH69Z0psziek3/WDAlRUYqoswtIk=;
-	b=fx9zFXRzKb94Oit0QynR3JzHV6oBdqCkvin4xQ9x16k1CwIjdJc9FPTc9nbv0n6PEVQ1
-	 qv1KnxHyj4IXrFRINwRDdqPXFc4h6sx6tGd9kLTZqmlMlFmqAHlnzkn0FNgnHFm5CwYje
-	 PsoUpyZgY35qUEfx+ZnigSRV8spha4J+d8nC1BJ5mGMIorFuprCHcrvgm47uw8OxTnyVc
-	 xhtYXS+dDEgO2PBnYNPGUOktLiY7YuFgbhcVYDRLNEhJ6/UKJsUCPdccjIX0Uvb4UaBi3
-	 JbGfsxN9FuoHK84OdigXP/J4X7y71kRqUOEcaZU8C1KUOKFSSypFgJnR5mbQAos6BbA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6j5GTz/f4D6S4eoZKeEqCCZ6Lag2ij4gR+5m6FRcL4A=;
+	b=0WJxThTgi1yM3UiERBYS0j2azZfuoQ1WxhJw6k61IBfGczNEjhqUcPKKCd6CkToEk8zh
+	 1HFFt+P+9bRL/8eMewWEsWNk51ic2xA2RVwcTb0mKud8txk4CgMYykbwQZL49GAx9UAIG
+	 kfBz4ZtNmT4I2CinaNZ/XuldI+R9dHoeiQbyUOB0TrSJmU2G82VMtZdenqRWSytUFXpzs
+	 suUW7AfzHx+iIsafYF62ZQwhq8RNCBGAX+yR/Noi6tyjoFRnKZmvuGib1/VuECVwba9wd
+	 UdQQw5hSVMh2a8Rm+xUIKWYuW1LIgs7HcACd5GCl6FBsZoCBH0/YDBgd7CILo0oNPwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F6RR1fbl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xpIUHPJr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E73606A686;
-	Fri,  4 Dec 2026 10:36:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B76606A336;
+	Fri,  4 Dec 2026 10:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F6RR1fbl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82321F000CE;
-	Fri,  4 Dec 2026 10:36:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xpIUHPJr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE361F000C2;
+	Fri,  4 Dec 2026 10:36:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380593;
-	bh=0dWeETmQ3qYYskuXH69Z0psziek3/WDAlRUYqoswtIk=;
+	s=korg; t=1796380595;
+	bh=6j5GTz/f4D6S4eoZKeEqCCZ6Lag2ij4gR+5m6FRcL4A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F6RR1fblVfg6WGBhJo/ggQGYJZzhhmAaLOaLx+r3XxV1oBZbHpMc6Xl849NXYUqR8
-	 kCnyAAIdWhQG9jzFikuNIkKGz+kSA3DpSuL6GP12+KDpS0sLbMRY0jdhnZL5SII6Sb
-	 4TXopIJhIhTzIJP34xBLHRt/XKYfi7QJwhNqdBGQ=
+	b=xpIUHPJr0AEupcz2c37+tRJgBBPWD5CyAC1jcat8IDASqOxvTvD0W7vKL0m5aBncl
+	 VJpkxnAFPKUuNWSNWnBvrMc4dMk9l7vBsJnRQjWuAnE4zLTbuSDymaoRpKxum0Vb7q
+	 HRajZNSPmu2NsuAJbqqsRtVo1DJGLdYvxYCN6Qos=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mika Kahola <mika.kahola@intel.com>,
-	Imre Deak <imre.deak@intel.com>,
+	Hanson Wang <hanson.wang@ugreen.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 7.3 340/742] drm/i915/dp_aux: Take the TypeC port lock after the PPS lock
-Date: Fri,  4 Dec 2026 19:03:24 +0900
-Message-ID: <20261204100644.084956300@linuxfoundation.org>
+Subject: [PATCH 7.3 341/742] drm/i915/dsb: Realign GOSUB only for QW slots 6 and 7
+Date: Fri,  4 Dec 2026 19:03:25 +0900
+Message-ID: <20261204100644.114157714@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,103 +62,76 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Imre Deak <imre.deak@intel.com>
+From: Hanson Wang <hanson.wang@ugreen.com>
 
-commit 5a3ffd06d47d3a7694288327855d6faff42ec3c0 upstream.
+commit 715f145f6204363a50853eb15719dc860db0bc01 upstream.
 
-An upcoming change will need to acquire a TypeC port link reference
-along with an AUX power domain reference when enabling PPS VDD for the
-port during an AUX transfer. Acquiring the link reference requires
-holding the TypeC port lock.
+intel_dsb_gosub_align() moves free_pos to the next cacheline
+unconditionally, but only clears the skipped bytes when at most two
+QW slots remain. Wa_16024917128 forbids GOSUB in slots 6 and 7 only.
+A larger gap is still executed. A Panther Lake DSB dump showed
+nonzero data in that gap, with the tail at 0x58 and GOSUB at 0x80.
 
-To allow the PPS VDD code to take this lock itself, acquire the TypeC
-port lock in the AUX transfer function only after locking PPS and
-enabling VDD.
+Advance free_pos only when the instruction would land in slot 6 or 7,
+and fill that gap with NOPs. Emit GOSUB in place for every other slot.
+intel_dsb_align_tail() still clears the rest of the cacheline.
 
-CC: stable@vger.kernel.org # 6.14+
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Signed-off-by: Imre Deak <imre.deak@intel.com>
-Link: https://patch.msgid.link/20261029113017.618286-2-imre.deak@intel.com
-(cherry picked from commit 86fabed8d8cf7db734a9a3f63af5f500cf0ed139)
+Update free_pos inside the existing gap check in intel_dsb_align_tail()
+as well, so the two helpers keep the same shape.
+
+Fixes: 2c41d62f6fb1 ("drm/i915/dsb: Implement intel_dsb_gosub()")
+Cc: stable@vger.kernel.org # v6.17+
+Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
+Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Link: https://patch.msgid.link/20261106102315.1361645-1-hanson.wang@ugreen.com
+(cherry picked from commit a2f5df6c5468b4f65e58c4125bba3f0e3cdc6aa1)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/display/intel_dp_aux.c |   39 +++++++++++++---------------
- 1 file changed, 19 insertions(+), 20 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dsb.c |   16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
---- a/drivers/gpu/drm/i915/display/intel_dp_aux.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux.c
-@@ -270,22 +270,6 @@ intel_dp_aux_xfer(struct intel_dp *intel
- 	for (i = 0; i < ARRAY_SIZE(ch_data); i++)
- 		ch_data[i] = intel_dp->aux_ch_data_reg(intel_dp, i);
+--- a/drivers/gpu/drm/i915/display/intel_dsb.c
++++ b/drivers/gpu/drm/i915/display/intel_dsb.c
+@@ -589,10 +589,10 @@ static void intel_dsb_align_tail(struct
+ 	tail = dsb->free_pos * 4;
+ 	aligned_tail = ALIGN(tail, CACHELINE_BYTES);
  
--	intel_digital_port_lock(encoder);
--	/*
--	 * Abort transfers on a disconnected port as required by
--	 * DP 1.4a link CTS 4.2.1.5, also avoiding the long AUX
--	 * timeouts that would otherwise happen.
--	 */
--	if (!intel_dp_is_edp(intel_dp) &&
--	    !intel_digital_port_connected_locked(&dig_port->base)) {
--		ret = -ENXIO;
--		goto out_unlock;
--	}
+-	if (aligned_tail > tail)
++	if (aligned_tail > tail) {
+ 		dsb_buffer_fill(dsb, dsb->free_pos, 0, aligned_tail - tail);
 -
--	aux_domain = intel_aux_power_domain(dig_port);
--
--	aux_wakeref = intel_display_power_get(display, aux_domain);
--
- 	/*
- 	 * The PPS state needs to be locked for:
- 	 * - eDP on all platforms, since AUX transfers on eDP need VDD power
-@@ -308,6 +292,21 @@ intel_dp_aux_xfer(struct intel_dp *intel
- 	 */
- 	vdd = intel_pps_vdd_on_unlocked(intel_dp);
- 
-+	intel_digital_port_lock(encoder);
-+	/*
-+	 * Abort transfers on a disconnected port as required by
-+	 * DP 1.4a link CTS 4.2.1.5, also avoiding the long AUX
-+	 * timeouts that would otherwise happen.
-+	 */
-+	if (!intel_dp_is_edp(intel_dp) &&
-+	    !intel_digital_port_connected_locked(&dig_port->base)) {
-+		ret = -ENXIO;
-+		goto out_unlock;
+-	dsb->free_pos = aligned_tail / 4;
++		dsb->free_pos = aligned_tail / 4;
 +	}
-+
-+	aux_domain = intel_aux_power_domain(dig_port);
-+	aux_wakeref = intel_display_power_get(display, aux_domain);
-+
- 	/*
- 	 * dp aux is extremely sensitive to irq latency, hence request the
- 	 * lowest possible wakeup latency and so prevent the cpu from going into
-@@ -453,16 +452,16 @@ done:
- out:
- 	cpu_latency_qos_update_request(&intel_dp->pm_qos, PM_QOS_DEFAULT_VALUE);
- 
-+	intel_display_power_put_async(display, aux_domain, aux_wakeref);
-+out_unlock:
-+	intel_digital_port_unlock(encoder);
-+
- 	if (vdd)
- 		intel_pps_vdd_off_unlocked(intel_dp, false);
- 
- 	if (pps_wakeref)
- 		intel_pps_unlock(intel_dp, pps_wakeref);
- 
--	intel_display_power_put_async(display, aux_domain, aux_wakeref);
--out_unlock:
--	intel_digital_port_unlock(encoder);
--
- 	return ret;
  }
  
+ static void intel_dsb_gosub_align(struct intel_dsb *dsb)
+@@ -607,11 +607,15 @@ static void intel_dsb_gosub_align(struct
+ 	/*
+ 	 * Wa_16024917128
+ 	 * "Ensure GOSUB is not placed in cacheline QW slot 6 or 7 (numbered 0-7)"
++	 *
++	 * Move to the next cacheline only for those two slots. The skipped
++	 * bytes stay in the programmed range, so fill them with NOPs. Any
++	 * other slot can take the GOSUB directly.
+ 	 */
+-	if (aligned_tail - tail <= 2 * 8)
++	if (aligned_tail - tail <= 2 * 8) {
+ 		dsb_buffer_fill(dsb, dsb->free_pos, 0, aligned_tail - tail);
+-
+-	dsb->free_pos = aligned_tail / 4;
++		dsb->free_pos = aligned_tail / 4;
++	}
+ }
+ 
+ void intel_dsb_gosub(struct intel_dsb *dsb,
 
 
