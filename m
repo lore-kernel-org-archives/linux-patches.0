@@ -1,57 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379486;
-	b=gnSXGp/CeSdFFVscyJKAa8d1k2rYSnj5m5gv+bKxbXE36dcBFd7r5Q8nu1y4GRauvmi6
-	 AQq0/utx+Oin3CqmnqOmD5QZXzJp6sjASi6CpZs19cjv6+ROl2VhPZxFAfSKLBhFGnLIS
-	 WuWnfS89RlDgCUpYB8gk/EMgcM6tjoQLOPq1+cyS5ovY8jaiu16DTAeyITvrXYXuH8lXV
-	 L5Ilk3jyWXdUBwTIxuKy/M0q0Uobs/ffN8vsBcmC3uBjUvbYIm2qDxHjESQfZqHfcE+U4
-	 qoIb8XTSHUz3s1oAwKq5wz5ksPh5/Pt1pyK1mBwchMDU+hnD68Di/hZW2HHhuhcRkXg==
+	t=1796379488;
+	b=YFYvGfCynf1ZwKJN3fD82AaJ+zPD2nE1TNzui/oRv7OF/zbOp0dMCQTmUVJw7ojOjNWH
+	 Zj7djQySxGHFErZN3VMCSJsACTmAf/aPLy1aBOfBFwYRZFlEPfkGex/Tme7hRzinCTrL4
+	 JI3oh9GR05LfxZaxuQIL2VDOpnc0CAZQZukFkj8XVSOjqQepEr1X+eMNsAniBrrlwrREd
+	 Kb2hoV+GVh4oE/wM4IPQ7UlMawKqhUKcbzuTE2pPb6iea8HagJft6jeVtAWDCkpEwmKTF
+	 jQtiT3KHJ4P7W5kYlpt7Q3Z2y+Cm8RSaZbGOGeP5OEaisT9YULK/GLYEJcB5iNPp36A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379488;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=06Uv1IMyuaDbGOKLUp/7QN93SYOywXEgnKFf3r67mT0=;
-	b=chaeUpYd2AiaSuWA2E5gG1Cegtb/YSG+qKPJLtAlR+eqsZ/NiD577jAr5iXc9G77n7Zs
-	 ppHYdoV4FqPrhT71ahKwMVjKQP4GSI1pbagbgK3ugV3NyBtU/LNX6wyZv/Xp0ZYITvZSb
-	 zyaXx0KcXSP5XFpub4P8Px7kf/n+oAqpSjZPodh8rmbg5oVograa55RLU009iQMUJIBAr
-	 qmzDL8oQn6fOYZolNIw6dJ/s4+VC6fHPEPUNka3HUkYXJtN2DpPhUfFdh1z8mFjQbZtv8
-	 HJ/oiPSoZ2Tvn13BAVquZ2ApXZg7+0OsvCRGgLcpsiD1F1YKlcoLEetI3/jOIKV5RvQ==
+	bh=UObHKKSiskq9PXAz1SWkRr+kUvvQblzapw/Zpbo58Aw=;
+	b=EDXFo/mAdxB7PuigrjaAXjV8YzguiEJ7OVThHwsSML4iScaCdmUPuQA/h9s6EzKsAvnL
+	 1F/UqJR4tHepC/Ec3uuqGzUV8z8NDG17FgsssMogRfDm1pVJkEDDG/4rV3uErRRZgPxc/
+	 worQb9kQXxmxIScG7Q6lHG8C56DVojdyxOxR5aSyG/tNbzp1FEjlGI9osBly2oLGqwVbV
+	 jJ8enxqPwcHz8yC3wWDMP+C3aOzGLbdsa0LTCG8gLeO1k4EgN/3XwV0Y5LYGZHAA1mntT
+	 gAZttnwngEwuNREtjC4zMeF3gueEJ/mk8jmjkC7odjf9CwQ6em7ZDPePzKa1PWe7siQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZ2Bhjcv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOZHIsIF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F822606A322;
-	Fri,  4 Dec 2026 10:18:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84123606A322;
+	Fri,  4 Dec 2026 10:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZ2Bhjcv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CF91F000C2;
-	Fri,  4 Dec 2026 10:18:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOZHIsIF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0419F1F000CE;
+	Fri,  4 Dec 2026 10:18:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379486;
-	bh=06Uv1IMyuaDbGOKLUp/7QN93SYOywXEgnKFf3r67mT0=;
+	s=korg; t=1796379488;
+	bh=UObHKKSiskq9PXAz1SWkRr+kUvvQblzapw/Zpbo58Aw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MZ2BhjcvTi7Wv8NKKEAvr+sy2KWRgq5HSi51BR++BQ7szC7fz8DpuBAIYZcN9L8+7
-	 PhbyvYwHe7TXJsyhUBxQUyG2Ry3TsLzKrFoSFVe41F/q0VRhvwmZM+1sn+rp7SSx+i
-	 rk2DBPhtkL7/mzwbSfTUOrnXrJCvoGpQvwHAKuUI=
+	b=AOZHIsIFjgjrjkIyzZoLaOUQz/h17RiuiTrwCLUgFcUQe+Xwkg6gL8hDn9CIxjHcR
+	 483UMBtO1C4c5uVzyOdRxHpK/YvCgBpoWT+Z4kQw6zvLZSCSZJW0Y40qenbgefWgdk
+	 9QrCOvIjPDei5Ir7PUY8zgy3fubTv5Ob+DhzFxac=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Pedro Falcato <pfalcato@suse.de>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	BoBppy <inkxiao12@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0003/1167] mm/khugepaged: preserve dirty bits when collapsing PTE-mapped THPs
-Date: Fri,  4 Dec 2026 18:50:30 +0900
-Message-ID: <20261204100702.141833581@linuxfoundation.org>
+Subject: [PATCH 6.6 0006/1167] bpf: Drop inet_conn_established from lsm sleepable hooks
+Date: Fri,  4 Dec 2026 18:50:33 +0900
+Message-ID: <20261204100702.216358924@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,65 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+The backport of commit beaf0e96b1da ("bpf: Drop task_to_inode and
+inet_conn_established from lsm sleepable hooks") to this tree removed
+only bpf_lsm_task_to_inode from sleepable_lsm_hooks.
+bpf_lsm_inet_conn_established is still listed there, although the hook
+is called from softirq context and cannot be used by sleepable LSM
+programs.
 
-[ Upstream commit fe2817e3d5ea347214342c9a5cd8bcbff20c0574 ]
+Remove it too, which completes the backport.
 
-try_collapse_pte_mapped_thp() clears PTEs without transferring their dirty
-bits to the folio. A shmem read fault can map a clean folio writable, so
-a later store only dirties the PTE. Losing that dirty bit allows reclaim
-to discard modified data.
-
-The assumption that regular files are read-only is also obsolete since
-commit 1b6444331bebb ("mm/khugepaged: enable clean pagecache folio collapse
-for writable files"). In any case, transferring PTE dirty bits to the folio
-when removing mappings (and while the folio is still mapped) is the right
-thing to do.
-
-Use get_and_clear_ptes() to collect the dirty bits and mark the folio
-dirty before unmapping it. Update the comment.
-
-This was reproduced with shmem using MADV_COLLAPSE followed by
-MADV_PAGEOUT.
-
-Fix generated by an LLM and sent by Chris Mason in private.
-
-Fixes: 27e1f8273113 ("khugepaged: enable collapse pmd for pte-mapped THP")
-Fixes: 1b6444331bebb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust comment; simplify description; cover file-thp as well ]
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Link: https://patch.msgid.link/20261031-fixes_core-v3-17-d6437171ecc3@kernel.org
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: adapted batched folio-based PTE handling to the existing per-PTE loop using ptep_get_and_clear() and set_page_dirty() ]
+Fixes: 26b380a3ca0b ("bpf: Drop task_to_inode and inet_conn_established from lsm sleepable hooks")
+Reported-by: BoBppy <inkxiao12@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/khugepaged.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ kernel/bpf/bpf_lsm.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 25fb56d4d13f9..76a1145d2f191 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1612,9 +1612,10 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 		/*
- 		 * Must clear entry, or a racing truncate may re-remove it.
- 		 * TLB flush can be left until pmdp_collapse_flush() does it.
--		 * PTE dirty? Shmem page is already dirty; file is read-only.
- 		 */
--		ptep_clear(mm, addr, pte);
-+		ptent = ptep_get_and_clear(mm, addr, pte);
-+		if (pte_dirty(ptent))
-+			set_page_dirty(page);
- 		page_remove_rmap(page, vma, false);
- 		nr_ptes++;
- 	}
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index 7904513373672..411622162659e 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -305,10 +305,6 @@ BTF_ID(func, bpf_lsm_file_lock)
+ BTF_ID(func, bpf_lsm_file_open)
+ BTF_ID(func, bpf_lsm_file_receive)
+ 
+-#ifdef CONFIG_SECURITY_NETWORK
+-BTF_ID(func, bpf_lsm_inet_conn_established)
+-#endif /* CONFIG_SECURITY_NETWORK */
+-
+ BTF_ID(func, bpf_lsm_inode_create)
+ BTF_ID(func, bpf_lsm_inode_free_security)
+ BTF_ID(func, bpf_lsm_inode_getattr)
 -- 
 2.53.0
 
