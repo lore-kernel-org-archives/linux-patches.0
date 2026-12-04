@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382395;
-	b=EHIYsSQtUBxb7U874av6x4911rzgZRb1gMkExcSe8MdO3AKfBX0aIsKG0ioeZQLBqTpY
-	 O9/NEjcdxcov51k1CRFjn2VvnkLzEiaR+uz5JoXOsYKcYWmgzINbQLobWQ+GJerbAu1a3
-	 B4f12ZXyQVSfDGJYaU8XgnjoF/1+kZXQWLbpjTo2Q1OOoN0v3vp3BGVaUDWCdjx1QdUEH
-	 XghbIoUZv2i8tNMdgTx/XrnOZhkQ+zIshFkKOjyC4iZ0qOtLcKhYsBlEzBCZcaRy1rvV3
-	 Rl7AjBilyhMJRe23mcPYShAtQHjcWiXMawZGs0Y9VqZe676nqb+9iw+nRu+1cXsXdag==
+	t=1796382397;
+	b=bdU+5wmVrGdMWXHXGFKcBamwirAzBNYF/0qHg/x5g/jGbL6zt/Q6fUym38pepqa3BxyM
+	 GaDUqpLgnwHWwZbIVhAtVldWyE93vD91GRxbmvfFtWWkj7nQ5QnSOmPjYZPlnEPdf322R
+	 s6MNvVbbwFnNnK8OSWF+4RNkRZnSYX8tRldg8Sf7XL7rzgK0nIlRJf3UOXDMQcWphCS1j
+	 tCQ0AmPN/EvDjonMpowkr4Ul+/I8EkkpnQGnVi3cphb96mINY+7o+W2W/MpnuDi34AQID
+	 wTSJPuz40v1HFUxHJ/TbWbEZjdLC9tWk8jbjtmH5hF42XTL6OV5110+82Mb0dOBed4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oZdC3iaLJW5JBI73JKluRu0mCxJCxlTVsmmnFFm5PYE=;
-	b=wB4StINbR1oLXWwUCwR7Wf/HSnxBVCWKP/UBw+er/JnqCaLNvFGWif7oLr9Govedledt
-	 lIyb+yhAcer+UllIMA4Z/vUNv61q29ea8MjAwr8xX+/UTGkDcuX3UmwMwtYZZMpicF/16
-	 E0jQ4vQK3aqACYOJ5+Z071ePIWNxJ5RXH6sU+RllTG6EZDa2rV8gs9vff6vSlcuGKuj66
-	 4AQEuJx8KLLh9ZPeBK1ejwlaTkrND7au7Ws5SyXDiyn+KMLoST+5GTJx6utGh0QxR1wnf
-	 2aIRU9amOKrbjsjIBz44+qTaR9Jb48jaoLTFHN8E0k1LjIgilHkyM+UWJ0pahfbR+5w==
+	bh=XKC/dJ6K7Y33nAOh9hpwYspQbVVVKvrVIMtZKjji8n0=;
+	b=13ggxwp1h/5e35TSKT8kwqhyNVMT9/D+fY0prvnBdpLXmivP6R7TjetC9lZH7Hb3svka
+	 F6WSLzrXvpGdon7lY3d1EPFGA5IOJduD63B65/AcWiOfc0osMIlvljGgwP3GdlIMPTwzz
+	 fOSBAuF4rqv+XfNeWHWQ2R70K5hsqsZWZLaAKlpaqOFU4zB4XZaXbhYJqiy3eKxCuS9tj
+	 akRsnQ2nInDTcOo+PYJhyBPKqy5pP+SQf8bo58VnG9mP8p9YQZuBdmK5WYINSBF/j/sWo
+	 bauQ/++vHidRezO2QEnDDKHikcTGO1pSpk8WtqMurARqyFm+yEyZFQPvTrx2ADyexBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dskvb9Mb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FAUvfjRv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F8B606A322;
-	Fri,  4 Dec 2026 11:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C192F606A322;
+	Fri,  4 Dec 2026 11:06:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dskvb9Mb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1DEC1F000CE;
-	Fri,  4 Dec 2026 11:06:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FAUvfjRv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBCF21F000CE;
+	Fri,  4 Dec 2026 11:06:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382395;
-	bh=oZdC3iaLJW5JBI73JKluRu0mCxJCxlTVsmmnFFm5PYE=;
+	s=korg; t=1796382397;
+	bh=XKC/dJ6K7Y33nAOh9hpwYspQbVVVKvrVIMtZKjji8n0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dskvb9Mb+PPuV/LiwPerC6U3/sUTFW5uyMH//ZY5avM9625L5i2M/J6E3q4nnBk9r
-	 oynf6Ll7HZhNV6LK6rkK2dLHGmwfZC1/RttGLIq0j/f4NqSFG0rE9DsnhAhErrzjy2
-	 wSusb8Xklk8U2x8caAN6TF2vTPoaCW/siv5KiiMM=
+	b=FAUvfjRv2s+GcgaXT57i0VSolDPCT21jOlsp5CnVvLJzpEcvPTHL7s9crGN0OSDiM
+	 0UraBCmp+hcEKhMgRrGY++Zqyp0cdvYi8vknZchgfGha9DDf/blQnreKvIvu0CzRp+
+	 1ezxFntikGxEMGqIk6RojvCupZ9Aowun3+ud4yfs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Thompson <davthompson@nvidia.com>,
+	Lianjie Wang <lian@is.s.u-tokyo.ac.jp>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 434/703] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
-Date: Fri,  4 Dec 2026 19:05:33 +0900
-Message-ID: <20261204100639.364203418@linuxfoundation.org>
+Subject: [PATCH 6.18 435/703] gpio: virtio: bound the line names block by its configured size
+Date: Fri,  4 Dec 2026 19:05:34 +0900
+Message-ID: <20261204100639.389675884@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,147 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Thompson <davthompson@nvidia.com>
+From: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
 
-commit f95bdff1d53471159e3c7112c5de4f6240772521 upstream.
+commit 74aee8e06277df39ec10ed043bae0ed5b7a83864 upstream.
 
-mlxbf2_gpio_lock_acquire() takes the generic GPIO chip lock with
-gpio_generic_chip_lock(), a plain raw_spin_lock() that leaves
-interrupts enabled. The same lock is also taken with the irqsave
-variant by the IRQ callbacks (irq_set_type, irq_enable, irq_disable),
-which run with the IRQ descriptor lock held.
+virtio_gpio_get_names() walks the line names that the device returns in
+a block of gpio_names_size bytes, which the driver ends with a NUL, and
+checks each name only after stepping past it. If the block holds fewer
+than ngpio names, the walk reaches the end of the block after the last
+name, and the next iteration starts strlen() at the byte after the
+allocation. With a block that holds one name for four lines, KASAN
+reports:
 
-This creates a possible deadlock that lockdep reports as an IRQ lock
-inversion:
+  BUG: KASAN: slab-out-of-bounds in strlen+0x57/0x70
+  Read of size 1 at addr ffff8880026687c0 by task swapper/0/1
+  Call Trace:
+   strlen+0x57/0x70
+   virtio_gpio_probe+0xcb4/0xfc0
+   virtio_dev_probe+0xa7a/0xc50
+  Allocated by task 1:
+   devm_kmalloc+0x6e/0x280
+   virtio_gpio_probe+0xc06/0xfc0
+  The buggy address is located 0 bytes to the right of
+   allocated 64-byte region [ffff888002668780, ffff8880026687c0)
 
-  CPU0                              CPU1
-  ----                              ----
-  lock(&chip->lock)                 lock(irq_desc->lock)
-  <GPIO interrupt>                  lock(&chip->lock)
-    lock(irq_desc->lock)
+Check that a name starts inside the block before reading it.
 
-If a GPIO interrupt arrives on CPU0 while it holds the chip lock during
-a direction change, the interrupt handler spins on the descriptor lock
-that CPU1 holds, while CPU1 spins on the chip lock held by CPU0.
-
-This was seen during probe of pwr-mlxbf. acpi_dev_gpio_irq_get() sets
-the pin to input through mlxbf2_gpio_direction_input(), and then
-irq_set_irq_type() runs with the descriptor lock held.
-
-Use the irqsave variant for the chip lock in mlxbf2_gpio_lock_acquire()
-and its release counterpart, and pass the saved flags from
-mlxbf2_gpio_direction_input() and mlxbf2_gpio_direction_output(). This
-matches the IRQ callbacks, so interrupts stay disabled for the whole
-ModeX update.
-
-Fixes: 2b725265cb08 ("gpio: mlxbf2: Introduce IRQ support")
+Fixes: 3a29355a22c0 ("gpio: Add virtio-gpio driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Thompson <davthompson@nvidia.com>
-Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
+Signed-off-by: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Link: https://patch.msgid.link/20261104195632.1702765-1-lian@is.s.u-tokyo.ac.jp
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-mlxbf2.c |   29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ drivers/gpio/gpio-virtio.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/gpio/gpio-mlxbf2.c
-+++ b/drivers/gpio/gpio-mlxbf2.c
-@@ -129,12 +129,20 @@ exit:
-  * Acquire the YU arm_gpio_lock to be able to change the direction
-  * mode. If the lock_active bit is already set, return an error.
-  */
--static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
-+static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs,
-+				    unsigned long *flags)
- {
- 	u32 arm_gpio_lock_val;
+--- a/drivers/gpio/gpio-virtio.c
++++ b/drivers/gpio/gpio-virtio.c
+@@ -513,13 +513,13 @@ static const char **virtio_gpio_get_name
+ 	gpio_names[gpio_names_size - 1] = '\0';
  
- 	mutex_lock(yu_arm_gpio_lock_param.lock);
--	gpio_generic_chip_lock(&gs->chip);
-+	/*
-+	 * Disable interrupts before taking the chip lock. The GPIO irq
-+	 * callbacks take this lock while holding the irq descriptor lock,
-+	 * and the irq handler takes the descriptor lock in hardirq context.
-+	 * A plain spin_lock() here lets lockdep report an inversion, and
-+	 * can deadlock if a GPIO interrupt arrives on this CPU.
-+	 */
-+	gpio_generic_chip_lock_irqsave(&gs->chip, *flags);
- 
- 	arm_gpio_lock_val = readl(yu_arm_gpio_lock_param.io);
- 
-@@ -142,7 +150,7 @@ static int mlxbf2_gpio_lock_acquire(stru
- 	 * When lock active bit[31] is set, ModeX is write enabled
- 	 */
- 	if (YU_LOCK_ACTIVE_BIT(arm_gpio_lock_val)) {
--		gpio_generic_chip_unlock(&gs->chip);
-+		gpio_generic_chip_unlock_irqrestore(&gs->chip, *flags);
- 		mutex_unlock(yu_arm_gpio_lock_param.lock);
- 		return -EINVAL;
+ 	for (i = 0, str = gpio_names; i < ngpio; i++) {
+-		names[i] = str;
+-		str += strlen(str) + 1; /* zero-length strings are allowed */
+-
+-		if (str > gpio_names + gpio_names_size) {
++		if (str >= gpio_names + gpio_names_size) {
+ 			dev_err(dev, "gpio_names block is too short (%d)\n", i);
+ 			return NULL;
+ 		}
++
++		names[i] = str;
++		str += strlen(str) + 1; /* zero-length strings are allowed */
  	}
-@@ -155,12 +163,13 @@ static int mlxbf2_gpio_lock_acquire(stru
- /*
-  * Release the YU arm_gpio_lock after changing the direction mode.
-  */
--static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs)
-+static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs,
-+				     unsigned long flags)
- 	__releases(&gs->chip.lock)
- 	__releases(yu_arm_gpio_lock_param.lock)
- {
- 	writel(YU_ARM_GPIO_LOCK_RELEASE, yu_arm_gpio_lock_param.io);
--	gpio_generic_chip_unlock(&gs->chip);
-+	gpio_generic_chip_unlock_irqrestore(&gs->chip, flags);
- 	mutex_unlock(yu_arm_gpio_lock_param.lock);
- }
  
-@@ -186,20 +195,21 @@ static int mlxbf2_gpio_direction_input(s
- 				       unsigned int offset)
- {
- 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
-+	unsigned long flags;
- 	int ret;
- 
- 	/*
- 	 * Although the arm_gpio_lock was set in the probe function, check again
- 	 * if it is still enabled to be able to write to the ModeX registers.
- 	 */
--	ret = mlxbf2_gpio_lock_acquire(gs);
-+	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
- 	if (ret < 0)
- 		return ret;
- 
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_CLEAR);
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
- 
--	mlxbf2_gpio_lock_release(gs);
-+	mlxbf2_gpio_lock_release(gs, flags);
- 
- 	return ret;
- }
-@@ -213,6 +223,7 @@ static int mlxbf2_gpio_direction_output(
- 					int value)
- {
- 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
-+	unsigned long flags;
- 	int ret = 0;
- 
- 	/*
-@@ -220,14 +231,14 @@ static int mlxbf2_gpio_direction_output(
- 	 * check again it is still enabled to be able to write to the
- 	 * ModeX registers.
- 	 */
--	ret = mlxbf2_gpio_lock_acquire(gs);
-+	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
- 	if (ret < 0)
- 		return ret;
- 
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_SET);
- 
--	mlxbf2_gpio_lock_release(gs);
-+	mlxbf2_gpio_lock_release(gs, flags);
- 
- 	return ret;
- }
+ 	return names;
 
 
