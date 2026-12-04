@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385885;
-	b=BnqhsMoZNUZ77OEAuTlzL96j+zVRhukfNsptd8+rIzm38n5cJgCgMeUHuZZcUJfJ9uqt
-	 f8Qr0TZmOcVDHlv/iuWYZxdOVyIXp3Hdp6sjhDSbJ7pd9xV3XO7+Bo85UOpts0t7yBSZc
-	 SzKkgXF6hROf+lOpBaXxrUmQFUCDHbkwUJIElqHw84XYuGUSlTPf15EVdg70dSCwGe+kc
-	 W5lNfw235cybKMlqTQ2KmH/9WAQ3HOGiP0eJcZOiJstV1g0jtt405i/kBjqL496jiXrp8
-	 cBBshB/vcrGK+zGKXYdVu+iLzwEL/okVif1kpCYeT/yhKzLwTwRQ029hyoVlc1RhOEg==
+	t=1796385888;
+	b=tGnTWBCkwcKDdruscTF+aPOkodrPLJ/5VwK+4AVadm4O32r9lgI6TVVYwAN3kh+oTsO1
+	 966h4PJeFgc8cvirH4pXZjGPhBppKwwCiZQedU3CIXTYDbsb+f83Z7iRH8dUybkOA/Rfx
+	 Sf6TF1oHEbwgeQ4mfpUWtFysrR1LlCj6WzKuTNkkz8FnK6CdS1sfDGFmlDI+ja5On6vX5
+	 6lRn6SMiNIcWnQ6VXEUv4UmWhzrGVPXmhmZ101NcEizjE3GkUzt5JuYyYXv65OzhSBMNx
+	 Ui4m3YGF2l8/IvP9Ues2tT47L0lqgusRsF/+Gn1uv/83InKBNxLrfT6NOOMv/4htRWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385888;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=scy8o/cUOE1e57EkS4sYilABCGiqpiKHPFje5Ijj9hM=;
-	b=RFGLeTCAD1So2qlhNm541wWZO/pzAUfmHFC0r+PMrwNKDqtRDtqEdqXUanQNgC/mzgmr
-	 2a7IW8xGW+N7cRj7qTTI8zpgpSZCDj6hGlZgj2HKIxsJEhKQww+KIukvJzhmbbZmTTG4y
-	 87PJtV6ApRwa3Ip9U/iUNet0QEPZ7r3Oo9IpuYkUAk1H/mYYuSneXzP2V5L3MEz7W2PEF
-	 P/1M4vU/5y/sbag6yOUMpV8yIqSXiuODgXnqZJ9L6TVNWhs2obtPdm6LGD4z09OfYa/Tj
-	 D/Dk/ie7QtEvV0S/2BNLF8vZZjhld+nLmYeIbAs//djQxxrjQ/6zCTKtAGiCD74hm6g==
+	bh=5x1rnWGzcuOKhUrX4R9jLNRNr3Qzfj0Xb2BdMIwAjPM=;
+	b=qJhn9nuW4ihhuBUgC14EnXl/u13jNtnWdflzkbwdwwA2RyuU1u5bI+/993OeOJd3fHKC
+	 CgC3BRiPB8wKEgweQoOSKenr+LjOgCoOuoja85VrERuZEdTqovhBY7Oi8SKM/QxrrT8pu
+	 gqP+oHICVO6BzGbV3ptGzMWbgW/r+Kb0//tap2DzqngZFA56k1fjk7bWG0tV+fCap6llv
+	 wtLdMLkwEQRpG78DcrEYdMR48QuvQCyp31w2WCQna8dTvensjKCsUTO/aeOgASBGKzfb9
+	 TZ4izToCzJpnZ6bwVi51CZAft49GdMPLhxnjaoazBt0/T3XMz8xFQ7H1Lj4yXN8MfIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qsjtMoUw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgKeRzRV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131FA606A32C;
-	Fri,  4 Dec 2026 12:04:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2A3606A33A;
+	Fri,  4 Dec 2026 12:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qsjtMoUw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41591F00897;
-	Fri,  4 Dec 2026 12:04:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgKeRzRV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3D21F000C2;
+	Fri,  4 Dec 2026 12:04:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385884;
-	bh=scy8o/cUOE1e57EkS4sYilABCGiqpiKHPFje5Ijj9hM=;
+	s=korg; t=1796385888;
+	bh=5x1rnWGzcuOKhUrX4R9jLNRNr3Qzfj0Xb2BdMIwAjPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qsjtMoUw5SWcK/p0oDjwZ4tFv8PUNDAmYGBlEqrqisKEj+Fd3Qjgys2JBT/eOjwiW
-	 2UP5X60gvthG18Ya0eZp2HjegCbk7mYlsDvlfUR5UZCKRrSbAb+5uhjLLBJC+B8EJt
-	 0YhkNUrHh6N7B4nyfwsEwUOfr7A+NBo7SBqL56sc=
+	b=lgKeRzRVMRN1UV8/WyqdZ0be8zJIuaT03bCbOZ7ALXbjdBnk4Vd6ZeLCWhVz3r0J9
+	 D5OTx18R57AQA7sCpxqcgsgzy2GEUk2Rv2Vo6I0P8+tDwFOpMh9KcFbjezE979zmvr
+	 HwRKrz8GS3H0rkMrSnagbxdD2dYW9I1a+Wh8PlAs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Olivier Louvignes <olivier@mgcrea.io>,
-	Ulf Hansson <ulfh@kernel.org>,
+	Andrew Davison <andy@dvsn.net>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0734/1167] mmc: jz4740: Remove the host before resetting the controller
-Date: Fri,  4 Dec 2026 19:02:41 +0900
-Message-ID: <20261204100721.190196030@linuxfoundation.org>
+Subject: [PATCH 6.6 0735/1167] ALSA: hda: Fix [codec] ID matching in patch files for IDs with bit 31 set
+Date: Fri,  4 Dec 2026 19:02:42 +0900
+Message-ID: <20261204100721.216562734@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,56 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Olivier Louvignes <olivier@mgcrea.io>
+From: Andrew Davison <andy@dvsn.net>
 
-[ Upstream commit 6b8b1e8827837bf4cf1f87219038fddae9e81b0b ]
+[ Upstream commit fda103c1432f344e1cd548f346d157b1e67ee7c5 ]
 
-jz4740_mmc_remove() masks every interrupt and resets the controller
-before mmc_remove_host(), which removes the card and lets the card's
-driver send its last commands. Those commands then run on a controller
-that was just reset, and can wait out the driver's 5 s request timeout.
+parse_codec_mode() reads the vendor and subsystem IDs of a patch file's
+[codec] line into an int, and skips the check when the value is zero or
+negative, as documented. An ID with bit 31 set, such as SigmaTel's
+0x8384xxxx or Intel's 0x8086xxxx, comes out negative, so it is taken as
+a wildcard and the section is applied to every codec instead of the one
+it names.
 
-With an SDIO card that cost 5 s on every unbind: on a HiBy R1 (Ingenic
-X1600, a BCM43430A1 driven by brcmfmac), the CMD52 that
-sdio_release_irq() sends from brcmfmac's remove waited 5.1 s. The
-command had finished (END_CMD_RES set in MSC_STAT), but MSC_IMASK read
-0xffffffff although the request had unmasked END_CMD_RES. MSC_STAT can
-still show IS_RESETTING after jz4740_mmc_reset() returns, so the reset
-most likely completed after that write and undid it.
+This was seen on an OpenPeak OpenFrame 2 with an IDT 92HD75B2X5
+(0x111d7608). A patch file written for the STAC9202 (0x83847632) in the
+related OpenFrame 1 was applied to it, swapping the headphone and
+speaker pin configurations, so auto-mute never muted the speaker.
 
-Remove the host first, then quiesce the controller, as other host
-drivers do. On the R1, unbinding the Wi-Fi's MSC now takes 0.65 s.
+Read the IDs as long long, so real IDs are compared exactly. Values
+written as negative numbers (e.g. -1) still act as wildcards, as
+documented; a hex value such as 0xffffffff is now compared as written.
 
-Fixes: 61bfbdb85687 ("MMC: Add support for the controller on JZ4740 SoCs.")
+Tested on 6.18.60 on an OpenFrame 2, with a rebuilt snd-hda-codec and
+the STAC9202 patch file: user_pin_configs stays empty for the IDT codec,
+and the headphone and line-out pins are assigned as the BIOS sets them.
+Not tested on a STAC9202 itself.
+
+The bug was tracked down and this fix written with an AI coding
+assistant (Claude Code, Claude Opus 5.5), which also ran the tests
+above. I have reviewed the change and the tests.
+
+Fixes: ef940b0403d4 ("ALSA: hda - Allow patching with any vendor/subsystem ids")
 Cc: stable@vger.kernel.org
-Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: changed timer_delete_sync() to del_timer_sync() for the older timer API ]
+Signed-off-by: Andrew Davison <andy@dvsn.net>
+Link: https://patch.msgid.link/20261106175518.18629-1-andy@dvsn.net
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/jz4740_mmc.c | 5 +++--
+ sound/pci/hda/hda_sysfs.c | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mmc/host/jz4740_mmc.c b/drivers/mmc/host/jz4740_mmc.c
-index f379ce5b582d4..46e5b3b16ccc3 100644
---- a/drivers/mmc/host/jz4740_mmc.c
-+++ b/drivers/mmc/host/jz4740_mmc.c
-@@ -1167,12 +1167,13 @@ static void jz4740_mmc_remove(struct platform_device *pdev)
+diff --git a/sound/pci/hda/hda_sysfs.c b/sound/pci/hda/hda_sysfs.c
+index bd3686d60555e..25fe3ac2c0389 100644
+--- a/sound/pci/hda/hda_sysfs.c
++++ b/sound/pci/hda/hda_sysfs.c
+@@ -522,11 +522,12 @@ static inline int strmatch(const char *a, const char *b)
+ static void parse_codec_mode(char *buf, struct hda_bus *bus,
+ 			     struct hda_codec **codecp)
  {
- 	struct jz4740_mmc_host *host = platform_get_drvdata(pdev);
+-	int vendorid, subid, caddr;
++	long long vendorid, subid;
++	int caddr;
+ 	struct hda_codec *codec;
  
-+	/* The card's driver may still send commands as it goes */
-+	mmc_remove_host(host->mmc);
-+
- 	del_timer_sync(&host->timeout_timer);
- 	jz4740_mmc_set_irq_enabled(host, 0xff, false);
- 	jz4740_mmc_reset(host);
- 
--	mmc_remove_host(host->mmc);
--
- 	free_irq(host->irq, host);
- 
- 	if (host->use_dma)
+ 	*codecp = NULL;
+-	if (sscanf(buf, "%i %i %i", &vendorid, &subid, &caddr) == 3) {
++	if (sscanf(buf, "%lli %lli %i", &vendorid, &subid, &caddr) == 3) {
+ 		list_for_each_codec(codec, bus) {
+ 			if ((vendorid <= 0 || codec->core.vendor_id == vendorid) &&
+ 			    (subid <= 0 || codec->core.subsystem_id == subid) &&
 -- 
 2.53.0
 
