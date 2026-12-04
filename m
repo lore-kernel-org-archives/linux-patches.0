@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383884;
-	b=kM/+uEk/ayxc1yhEcNU1AsKOd1j1yXcKUiteEE56Cr7deGZlqFSwmWq47A+mAnCSSWLI
-	 urO4Eu/O49uFyRyVIy02yxcast9W9iQNDOyFRz0JCk41FR4yalXvqFo6HOULxfQHae+m6
-	 UJkQg/TPqMOSpT4qk9amU28pDgZgVTr+yKj+oWAyPlbZmFsG/N6gY+VzUjxYcVAb01kWh
-	 FNDnGIh+VvsGShywGSH1jCD92QS+5197FxkVa7Pi7dcuH/I+IadeWE3RImviXHEDwy6dA
-	 q0mtCASym+hsTDs7RvY2zWSe51i170s4hwKKuDwHNDfeqZHmzMhdFj2SZsrWblI8eGw==
+	t=1796383887;
+	b=l8XF3OWMHFfZmi5SZAaoNinBukV4Iw2I7vIR5ksn1Bz09Ve740xnFk2xuug/7Pp3n7ip
+	 olRsHmEQkqtOXyyemagWzRSkb1xDEtS75x8l0dpW4cYSoYo9S2hYV7n4WIYuWXgjneYPk
+	 Sf6KeEMTAjGu/pNI+HojYMSYUyXB24EQOkCG+9sahbmRbAjLag0iuaoGWB7vuYZEl793S
+	 s73ejMibsaZAc4zx73aOxK0LXUgIxKIzvg9ziwBlBTq1Rb10GD35KySDBWFobGo5RbAtj
+	 H3uMfK3APFkdpKmQmN3OYjn/r8a2BT+mVJYHVv9AKWZuAbbjXS+XdqOYERxGwUr/WsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lca78t64j9vm8WaaSjYO3DePwq0zvnj73oH2wiUMLfw=;
-	b=CbXAEmE80233yOeI7O7lF3Mofp5iXgZ+1PeigQAD3x7NWkkkyN/xz+0nOZj6VoDOa3aw
-	 vzBefVFySYynrO+zZU3GKln1R6tvzFhnFzEwIca2MDQPHxp+x4l86ES988lPR2baUhm6V
-	 2KaGsEC/6t2rd3x4cHORa0nP1iKY9S7ANw16ohyUUGV4i7qSSGxCzpLJwnWs0jPpT9ROL
-	 YZ8i6MhpzYfTKWITya2KUWTZ9/gTfxG0LYKRPjGZ2ijvYy3E5HGBUOgxncBcS6TIJUZ7d
-	 662z09dHmBEGILoUd0zbcE1YLK2cZqo+rDnpuz/gdQwX9LSHMsKlQMk4O2P8JjT1rMw==
+	bh=4RWx8KdNoFXUdID4T8ZfvVUjhBmx5zWQCohOMB9cdNg=;
+	b=j4yBGXEiqe+VvXASVlz23T4WEgtLSIqbkLue9t/JV5toGa2EJuysPqjYjEWKVjUmDtRi
+	 f0GpcIgDyPJEobgfW52yoHeu/P6+F34Xo5Op3yPficqL6j+mxLxkuhVRaW+7cxGaerAf2
+	 eTbzB7g67+R0s3B9VaH7CtvsZ/4u17ySYgFN92d3965wx9V29ULUlYWvzNCfYCBTkWPcM
+	 nYpyY+zDC0W7PENMO9WmykQW1w3inKScCfkl4mAimBHO4izFCNZtHhpasd91KEIfNKseW
+	 UHMsnA2bP3QrHAyX6oaG5lCQ2diy5SGToJvP4Ri9vblnIA/9+ZhvKTXR0i9sSpIeyGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sDV8gF+q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZOrWVmD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2D3606A322;
-	Fri,  4 Dec 2026 11:31:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C4B606A32C;
+	Fri,  4 Dec 2026 11:31:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sDV8gF+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413211F000C2;
-	Fri,  4 Dec 2026 11:31:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZOrWVmD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83A731F00937;
+	Fri,  4 Dec 2026 11:31:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383884;
-	bh=lca78t64j9vm8WaaSjYO3DePwq0zvnj73oH2wiUMLfw=;
+	s=korg; t=1796383886;
+	bh=4RWx8KdNoFXUdID4T8ZfvVUjhBmx5zWQCohOMB9cdNg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sDV8gF+qetxZ2AkzbJXwsXbt118oQ1dratfc2oRfNSP4YvX/Hk4Rx/4oYjertYbdr
-	 QHk0gSyMizL5y/IPSOr9UczRdXzm3XN4WWd8mCdRbfyoGNy+376J6i+qzxiE/8Oq5i
-	 m6kF4WF0h6FNBjW4dS+UnXbBU+KZe75etHz0YkrU=
+	b=MZOrWVmDjqBWEYpZrkn/OgEp3zohDKl+56gx/OC/yXajtfZ2lnlGk2ceM12f2Ha5E
+	 WvhWF3N0G1oe35I2JgSM1LS9D/82RAp9KeV0QzVouhu7u3bj1WTsD3zx9Z3uxneXx+
+	 Zkao/lZvOX7K+tIi3EWvGNnIBITCMcI6sevszqoo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <lee@jaeyeong.cc>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 408/555] net/tls: serialize context removal in tls_device_down()
-Date: Fri,  4 Dec 2026 19:07:31 +0900
-Message-ID: <20261204100625.274589048@linuxfoundation.org>
+	"Steffen A. Mork" <linux-dev@morknet.de>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.12 373/555] fbdev: fm2fb: Fix iomem access
+Date: Fri,  4 Dec 2026 19:06:56 +0900
+Message-ID: <20261204100624.116535550@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,69 +67,32 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaeyeong Lee <lee@jaeyeong.cc>
+From: Steffen A. Mork <linux-dev@morknet.de>
 
-commit 81c8333141b9aa465d98bb4c035284556e699701 upstream.
+commit 7d4a8a804cd1a3bcaa1a9a38e87517ead3130ca1 upstream.
 
-tls_device_down() moves each context to tls_device_down_list while
-holding tls_device_lock. It then drops its reference and removes the
-context after releasing the lock.
+This driver has not been tested for at least twenty years. In the meantime,
+the frame buffer API has been updated. This patch addresses this issue and
+makes the driver functional again.
 
-tls_device_queue_ctx_destruction() removes contexts from the same list
-under tls_device_lock. If it removes an adjacent context while
-tls_device_down() is deleting its node, the two list updates can
-interleave. One update can then target a context freed by the other path,
-causing a use-after-free write.
-
-Drop the reference and remove the context in the existing
-tls_device_lock critical section. Keep tls_device_free_ctx() after
-releasing the lock.
-
-This issue was found with a static analysis tool.
-
-Fixes: f6336724a4d4 ("net/tls: Remove the context from the list in tls_device_down")
+Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
-Link: https://patch.msgid.link/20261112043209.102404-1-lee@jaeyeong.cc
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/tls/tls_device.c |   10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/video/fbdev/fm2fb.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1349,6 +1349,8 @@ static int tls_device_down(struct net_de
- 	spin_unlock_irqrestore(&tls_device_lock, flags);
+--- a/drivers/video/fbdev/fm2fb.c
++++ b/drivers/video/fbdev/fm2fb.c
+@@ -257,7 +257,7 @@ static int fm2fb_probe(struct zorro_dev
+ 	strcpy(fb_fix.id, is_fm ? "FrameMaster II" : "Rainbow II");
  
- 	list_for_each_entry_safe(ctx, tmp, &list, list)	{
-+		bool free_ctx;
-+
- 		/* Stop offloaded TX and switch to the fallback.
- 		 * tls_is_skb_tx_device_offloaded will return false.
- 		 */
-@@ -1386,17 +1388,19 @@ static int tls_device_down(struct net_de
- 		 */
- 		spin_lock_irqsave(&tls_device_lock, flags);
- 		list_move_tail(&ctx->list, &tls_device_down_list);
-+		/* Serialize the final removal with sk_destruct. */
-+		free_ctx = refcount_dec_and_test(&ctx->refcount);
-+		if (free_ctx)
-+			list_del(&ctx->list);
- 		spin_unlock_irqrestore(&tls_device_lock, flags);
- 
- 		/* Device contexts for RX and TX will be freed in on sk_destruct
- 		 * by tls_device_free_ctx. rx_conf and tx_conf stay in TLS_HW.
--		 * Now release the ref taken above.
- 		 */
--		if (refcount_dec_and_test(&ctx->refcount)) {
-+		if (free_ctx) {
- 			/* sk_destruct ran after tls_device_down took a ref, and
- 			 * it returned early. Complete the destruction here.
- 			 */
--			list_del(&ctx->list);
- 			tls_device_free_ctx(ctx);
- 		}
- 	}
+ 	/* make EBU color bars on display */
+-	ptr = (unsigned long *)fb_fix.smem_start;
++	ptr = (unsigned long *)info->screen_base;
+ 	for (y = 0; y < 576; y++) {
+ 		for (x = 0; x < 96; x++) *ptr++ = 0xffffff;/* white */
+ 		for (x = 0; x < 96; x++) *ptr++ = 0xffff00;/* yellow */
 
 
