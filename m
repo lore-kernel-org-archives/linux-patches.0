@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381345;
-	b=v5gOfJvHKuv9HG0RctxJouOvlGb4bsergQ2XNDKypenfLlprh9y61nX9hCPslBzJqI9M
-	 Q4wmZkNCxOCKlpev1NZQs8pEO6woVCNgUuKysFF9U6NI7AHTnX9IU08+4J3TUaquc7EqM
-	 auNu/b7Xs92cbt2bv0WpMQjEkUCExFLqT4k5pE4c9Iqe2ZXmpxzf2gZK6CEmPVVdcJAdU
-	 L3E+ru+TgJlGhbG47gerCZLoUQW7k3UyaXcAmNAI3uUiPWO0iqlJYlAaMVs20CbdbYMJo
-	 SoTBgeXf3JCPohi9o4d8e/phdtuvAWJcBOS1VPNnjoHpiyeLL9TKWMbrmEbPntxMJYg==
+	t=1796381347;
+	b=cGGckVxMWR84g0S0bKpa3gXgtVGQye9115WXXP4ZSr1TiGzGfSzGZ5Fx8yYFH7rQMuqr
+	 YeERgtEsgTUE0VOSJyZdazlcjc2iE2yIxAfRsoMZe1dWwpldbQyDZLsln/9G8975jNKGS
+	 qGlOAlFZhosliq4FS7WfFifYF378vTVBijOdg5Hh2uOV5hwTpX60rtEZmYJ7EsVH0V7Ns
+	 UCn3Sbfo5xD9ByPWu5b/PR33CrjlRLFrfQz91vuuGAiQ+ygDsCmAJ4aOD3GRV5UwNO9bC
+	 wYg4BZ1HJtRwaPO2y6IDqwnCLhs+mg9mkcimS5xpMrmoyc1AuoGahORHB48Z2PBBgpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381347;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ksSbHcaeCA117N3vUi/xlmivXos9Dzn356XbH6oKiww=;
-	b=OdhQdCuPPkOXv73fK3YSpgAat6v+kzxUB7ti5ZKo9dXCOXRRqjPg+Xe4nfcAmfR0uU3U
-	 CXYRIjE0f2jGazzexLRbL6WbF/HOkLXS6aV6mh/YgaJkcRsdlnIzAf9FcQHnOyVgvokd3
-	 QD3/foMwGlNOOMlSLb48dIV0pTERqJGkw+9AYxjthmsWObJxLqRLU2CNswfukvi+8SyFq
-	 58K3Qonv+jd8MbHfurSAJEekwpLsx7cFRHTIOIE7ihNVb41bHOPsQSe4+vJo+34+Bvt5K
-	 ECVs1SMVl9jai0MQcSU00eYjCpIlcFqZlfYNrziEC8avd2ao1Z8rHt8+BLRUWx9wNiw==
+	bh=jh6Xg13N8vhG+NMEYFbuuObytwYOoObKxv5P2eBby7w=;
+	b=cbJq+N0RKsctfZFuizi3W4U3m5Blf6B7lR7B/Td2j7ectZMDbQZZdmBi+pSEFDfvtRBw
+	 iG5mBViXaWX7BQckwubiXR51+zJzSoRKO8cxJLuaZIaLI3UfRfeEaIoV5XM6DnRVPFLYh
+	 BjKS4wm8lQycM1oROco+SKmBwCtAMst0oEhnJFMEJgxjv2EegZDhYQ+qkBCnrcD+S7b6q
+	 w9G+2Ur9TXX68V+uDLXPEA7oTZkZ/yJmHRvXBvElVO7wTN6a+c8n45PLIqPUJtmqYPAty
+	 MyXlUCCFcWICIdby/VT8MjZXv8/7X8IGH/ynVYTBQLWP02h4gqf5hepR7qBSQO+3Tqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=09wF7tRj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0KRYM01z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DB8606A32F;
-	Fri,  4 Dec 2026 10:49:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE27606A322;
+	Fri,  4 Dec 2026 10:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=09wF7tRj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 790E11F000CE;
-	Fri,  4 Dec 2026 10:49:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0KRYM01z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9C571F000C2;
+	Fri,  4 Dec 2026 10:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381344;
-	bh=ksSbHcaeCA117N3vUi/xlmivXos9Dzn356XbH6oKiww=;
+	s=korg; t=1796381347;
+	bh=jh6Xg13N8vhG+NMEYFbuuObytwYOoObKxv5P2eBby7w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=09wF7tRjMs7K87bXjpbqbC7CshaojhhOyyMTFQv33RR1ropYbocVx6A6I4aeSnGNx
-	 SMnK9C/jhcGwz1xPNVA55XLGg19PHtax9PaVix/BWtCTt1emDUMmrs/LEfVP1NH1dZ
-	 6NqX4lSzkHOAtnnJR5Y1JgGLqqQFDdyOCXqJaXkI=
+	b=0KRYM01zoPvyuZFL9l6NlB2o/huF1vjJ5uowRxNZORN+mL7+kyPXJqWJPTExBuSSy
+	 0m35BhmvkaPIOtLawFeuJs3bD3iIByDChx/DcrAwXErkkEbScb8PnfJ3YcYHiCXEb5
+	 XM5YlsF0aAnUJPO9nlXlA+0qMr2s1UtlW4vsAw8Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Wade <danjwade95@gmail.com>,
-	Xia Yan <yanxia@cmss.chinamobile.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 7.3 622/742] net: bridge: fix skb leak of reinjected link-local frames
-Date: Fri,  4 Dec 2026 19:08:06 +0900
-Message-ID: <20261204100651.630032243@linuxfoundation.org>
+	Adrian Schlegel <me@adrianschlegel.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Qiuxu Zhuo <qzhuo@nvidia.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	stable@kernel.org
+Subject: [PATCH 7.3 613/742] x86/mce: Do not treat cache hierarchy errors as memory errors
+Date: Fri,  4 Dec 2026 19:07:57 +0900
+Message-ID: <20261204100651.397381738@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,100 +72,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Wade <danjwade95@gmail.com>
+From: Adrian Schlegel <me@adrianschlegel.com>
 
-commit 98382d41f92f048cf3cbb7af415f48a722b19ebc upstream.
+commit 29b74cf57f432d60da2b79c827f1379125409611 upstream.
 
-br_handle_frame() passes the link-local frames it neither forwards nor
-delivers (01:80:c2:00:00:02 to 0d and 0f, unless set in the group
-forward mask) through NF_HOOK() at NF_BR_LOCAL_IN. Since commit
-3b2e2904deb3 ("net: bridge: fix per-port af_packet sockets") the okfn
-only learns the source and returns 1, which becomes RX_HANDLER_PASS.
+On Intel and Zhaoxin, mce_is_memory_error() also returns true for cache
+hierarchy errors. All callers expect it to report memory errors only.
 
-That commit sent the nf_queue case to RX_HANDLER_CONSUMED, which is
-right for the synchronous return, but the frame comes back: on
-reinjection nf_reinject() calls the okfn and ignores its return value,
-because every other okfn consumes the skb. This one no longer does, so
-nothing frees the frame. NFQA_CFG_F_FAIL_OPEN leaks it the same way
-with no verdict at all, when the queue or the listener's socket is full.
+The CEC uses it to count corrected DRAM errors. A corrected cache error only
+names the cache line that was affected, not a faulty DRAM page.  With a faulty
+CPU core, the CEC therefore soft-offlines healthy pages.  On an i9-9900K this
+caused about 500 soft-offline attempts per hour.
 
-Each frame leaks an skb, and one sent from a local socket keeps that
-socket charged, so neither it nor the network namespace holding it is
-freed. Bridge, rule and queue need only CAP_NET_ADMIN in a netns, so
-with user namespaces an unprivileged user can exhaust kernel memory.
+Report only memory controller errors on Intel and Zhaoxin, as is already done
+for AMD.
 
-nf_reinject() cannot free the skb on a 1 from the okfn, because other
-okfns return NET_RX_DROP, which is 1, after freeing it.
-
-Call nf_hook() instead of NF_HOOK() and do the learning and the
-RX_HANDLER_PASS return in br_handle_frame() on 1, as the 0x00 and 0x0e
-cases already do and as vrf_rcv_nfhook() does. The okfn then runs only
-for a reinjected frame, which br_handle_frame() has already reported
-consumed and cannot pass on the port, so it learns from the frame and
-frees it. These frames were not delivered before this change either.
-
-Also set *pskb before the new RX_HANDLER_PASS, as the other such
-returns do; skb_share_check() may have replaced the skb, and the commit
-above added that return without the assignment.
-
-Discovered by an AI code review agent and reproduced on unmodified
-mainline under KASAN: an unprivileged user in a new user and network
-namespace bridged a veth, queued link-local frames to an NFQUEUE
-listener that accepted every one, and leaked an skb per frame. With
-this patch the reinjected frames are freed and nothing leaks.
-
-Fixes: 3b2e2904deb3 ("net: bridge: fix per-port af_packet sockets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
-Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
-Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
-Link: https://patch.msgid.link/20261115130211.7724-1-danjwade95@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: fa92c5869426 ("x86, mce: Support memory error recovery for both UCNA and Deferred error in machine_check_poll")
+Signed-off-by: Adrian Schlegel <me@adrianschlegel.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
+Reviewed-by: Tony Luck <tony.luck@intel.com>
+Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
+Reviewed-by: Sohil Mehta <sohil.mehta@intel.com>
+Cc: <stable@kernel.org>
+Link: https://patch.msgid.link/20261012193305.38931-1-me@adrianschlegel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bridge/br_input.c |   18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ arch/x86/kernel/cpu/mce/core.c |   18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
---- a/net/bridge/br_input.c
-+++ b/net/bridge/br_input.c
-@@ -255,13 +255,18 @@ static void __br_handle_local_finish(str
- 		br_fdb_update(p->br, p, eth_hdr(skb)->h_source, vid, 0);
- }
- 
--/* note: already called with rcu_read_lock */
-+/* okfn of the link-local NF_BR_LOCAL_IN hook in br_handle_frame(). It is
-+ * only called when a queued frame is reinjected, after br_handle_frame()
-+ * returned RX_HANDLER_CONSUMED for it, so the frame can no longer be
-+ * passed up on the port and has to be freed here.
-+ * note: already called with rcu_read_lock
-+ */
- static int br_handle_local_finish(struct net *net, struct sock *sk, struct sk_buff *skb)
- {
- 	__br_handle_local_finish(skb);
-+	kfree_skb(skb);
- 
--	/* return 1 to signal the okfn() was called so it's ok to use the skb */
--	return 1;
-+	return 0;
- }
- 
- static int nf_hook_bridge_pre(struct sk_buff *skb, struct sk_buff **pskb)
-@@ -422,11 +427,14 @@ static rx_handler_result_t br_handle_fra
- 		/* The else clause should be hit when nf_hook():
- 		 *   - returns < 0 (drop/error)
- 		 *   - returns = 0 (stolen/nf_queue)
--		 * Thus return 1 from the okfn() to signal the skb is ok to pass
-+		 * On 1 the frame is passed on here. The okfn() only runs if a
-+		 * queued frame is reinjected later, and must consume it then.
+--- a/arch/x86/kernel/cpu/mce/core.c
++++ b/arch/x86/kernel/cpu/mce/core.c
+@@ -540,21 +540,13 @@ bool mce_is_memory_error(struct mce *m)
+ 	case X86_VENDOR_INTEL:
+ 	case X86_VENDOR_ZHAOXIN:
+ 		/*
+-		 * Intel SDM Volume 3B - 15.9.2 Compound Error Codes
++		 * Intel SDM Volume 3B "Compound Error Codes".
+ 		 *
+-		 * Bit 7 of the MCACOD field of IA32_MCi_STATUS is used for
+-		 * indicating a memory error. Bit 8 is used for indicating a
+-		 * cache hierarchy error. The combination of bit 2 and bit 3
+-		 * is used for indicating a `generic' cache hierarchy error
+-		 * But we can't just blindly check the above bits, because if
+-		 * bit 11 is set, then it is a bus/interconnect error - and
+-		 * either way the above bits just gives more detail on what
+-		 * bus/interconnect error happened. Note that bit 12 can be
+-		 * ignored, as it's the "filter" bit.
++		 * Memory controller errors have an MCACOD of 000F 0000 1MMM CCCC:
++		 * bit 7 set, bits 8-11 and 13-15 clear. Bit 12 is the "filter"
++		 * bit and is ignored.
  		 */
--		if (NF_HOOK(NFPROTO_BRIDGE, NF_BR_LOCAL_IN,
-+		if (nf_hook(NFPROTO_BRIDGE, NF_BR_LOCAL_IN,
- 			    dev_net(skb->dev), NULL, skb, skb->dev, NULL,
- 			    br_handle_local_finish) == 1) {
-+			*pskb = skb;
-+			__br_handle_local_finish(skb);
- 			return RX_HANDLER_PASS;
- 		} else {
- 			return RX_HANDLER_CONSUMED;
+-		return (m->status & 0xef80) == BIT(7) ||
+-		       (m->status & 0xef00) == BIT(8) ||
+-		       (m->status & 0xeffc) == 0xc;
++		return (m->status & 0xef80) == BIT(7);
+ 
+ 	default:
+ 		return false;
 
 
