@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385645;
-	b=XLAwdmqLKwQlaso2HYhdsR3Xzy12/2CILaUbWA86b9usLUAe6juzsSGKnp5EAzMjA8Bb
-	 4Jd9H3S4MspQbKiTvNYG6htr7qW9aDqmptPctFWeQmXROnpcCqOFrNmghqJJrS+R8xZl4
-	 WBx51oiRGvOjFgBrn/B9b3iIdB5poxpcVBLuByagJogsXkYRn6nnK2vMDO73vZCxM9m/c
-	 HoPGtETpAZN8JV8f+0EvmA/JtxB0vp0XB4D1M+me5viLoxiHXT1sg4KkFbnznl+OoQn1a
-	 nOf3Ba7qvaVSiO+TqzHpoNsmXcBMS8rY/WPn177jKq0aOB5Al38uCyqQ+czUMW8Aepg==
+	t=1796385648;
+	b=vlj3De0/0No/IogoJK1f1JBAJqfED1h2oknmvoVP2pGAm41xq4BWvk1OEK4tH8C4KGVt
+	 8T0N2s6QRC8djlGmI6hqDHuSYr9XBC18KsJJeVo2UIYnoHPv0gHLjHfrQjtjrDyzhc2TY
+	 gN8UKjDLa2/Qq91s30jmqZaA3SYgWeSm9bAHTlhzZ7uIcBrtQJFIftJgxfwwjZdAfrRgd
+	 z2XZM2QWNylKGyToJd7UXOZ3XxlDrL41QQgmZI8yuMDuMpeQpdGNTOOgg7kzm6laJMl0M
+	 DpjbVPbvG+4cQ2VzPg292fk8T5mGuUvruKL2Zn2z0vBCdbWL0V6q12Z83NaiEviwWmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385648;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CkMss4Kv4gpkiaIH3KVXe+5VAxw+pzXVNhcA935aj48=;
-	b=VMkGYyYjh8fmCkteEwJpb5+oeBZ6Kf404A92PMLlAMEimnZrXD2iveIilKROj+7QRxEi
-	 PWxfkxt6SKpaavHxgBakIpsIZpJrihXqhGPujEkMLIqhD42hGTVHu0IywdUls6T3sYmp2
-	 I3mFn6up3UqaQwhjsu9xaJrh+9Ek8bfyvFWft4PTThSF2JKgS8B8aMQVUp0EIZ+89UNwU
-	 kyruIdy8s2mxqMrsXqb6X3sFnCL9R9Pd7Pts2oxazpAHa3wWgXvqoKD5Kb4zRJNAdKn3Y
-	 Ffzv8HP7CAF/5gnfitAd5rgNgGhuMCCQwgfYHRkbB89X2F3jBv77PlKsHKtYnlRq0LQ==
+	bh=xyhamzBpWpxxwAoQQgCoBPM1GTNXq9uB62sdCxe7Wf0=;
+	b=gU8EZLhn74JLJfuYPQbA2hZcYvniKJ1thfHV4wJQjNrslgOvfjnZv5RqjP8BXw5MbkOr
+	 +tpHDGghgszdzuG9NxdUTxekshQ6fCM/JZQOKvrt+7vnlhOeVvcDKdDTpELz5v+tbzeJ9
+	 rBCszmZVQsfDERPdnaOldPlZbNIO3k0HWNcU84u0zfer+GKoTeMV44MrWQ1YdYp/gNsyQ
+	 Ilx7MKUP3526DELQjIQ1pAN4fhm9aUBpUYfqyVqTH9NBm6jiFsaDB49g1290TOWHeHmfP
+	 V9+R2EqBV5MzSvWRpE5eFOBcVEup4rGhKDDbhIMBRMLyBfFGsWuY0SD8Klg/S5SGX8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z5y+vROg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USIJ5NYN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EEB606A322;
-	Fri,  4 Dec 2026 12:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE12B606A322;
+	Fri,  4 Dec 2026 12:00:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z5y+vROg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D0E91F000CE;
-	Fri,  4 Dec 2026 12:00:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USIJ5NYN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678CE1F000CE;
+	Fri,  4 Dec 2026 12:00:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385645;
-	bh=CkMss4Kv4gpkiaIH3KVXe+5VAxw+pzXVNhcA935aj48=;
+	s=korg; t=1796385647;
+	bh=xyhamzBpWpxxwAoQQgCoBPM1GTNXq9uB62sdCxe7Wf0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=z5y+vROg8wjqjYBBnlR+RVf5/7g/kPM+f/QLrjtH5qbAa30p/Df5U5IMSG/EZUF7Z
-	 4ddBkKlVmfXGF2cU6ghqNjMyQ6Exq5rj/IS+YISGYQeIKL3L1dgYgNbcwXv5BhYRom
-	 irEIKeG69L1yYB4eLntkAEY4UUeeRYyFj/erHEu8=
+	b=USIJ5NYNe98jTDAkLPMKBFb9DHTmF5JYwZTxuGo+yPXajQGwTOCjQymY6YlbSjxfM
+	 q6ASWRzGl3GlynzthZZWEWJkoyFvb93cvuHgBIwv7onjle6HRFZ1Dk7aVlfiDU7MJ3
+	 LbOA173rmjGhjKPNDaSBTNuh53hPiG+7q6+uMG7I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Amir Goldstein <amir73il@gmail.com>
-Subject: [PATCH 6.6 0592/1167] ovl: return EIO if the lowerdata is missing
-Date: Fri,  4 Dec 2026 19:00:19 +0900
-Message-ID: <20261204100717.474082616@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.6 0593/1167] smb: client: bound invalid NTLMSSP signature diagnostic
+Date: Fri,  4 Dec 2026 19:00:20 +0900
+Message-ID: <20261204100717.501748721@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,48 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Giuseppe Scrivano <giuseppe@scrivano.org>
+From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 
-commit 0d5e729c515f4ae4eacc179dbcf350d9b499a161 upstream.
+commit 0584b02669c3e76188097174b4f25ed13723e94c upstream.
 
-The data of a metacopy file that redirects to a data-only layer is
-looked up when the file is opened, and the error of the lookup is
-returned as is.  If the data file is missing, open() fails with ENOENT
-even though the file is there and stat() works.
+The NTLMSSP Signature field is an eight-byte binary value and need not be
+NUL-terminated. decode_ntlmssp_challenge() prints it with %s on the
+signature-mismatch path, so the diagnostic can continue beyond the received
+blob until it encounters a zero byte.
 
-This can be an integrity problem when using composefs: a data file that
-is changed or has the wrong fs-verity digest is reported with EIO, but
-a missing one is not reported, the file just looks like it does not
-exist, e.g. a configuration file that overrides the defaults.
+KASAN reports:
 
-Return EIO as it is already done in ovl_lookup() when no lower data is
-found for a metacopy file.  ENOMEM is not changed.
+  BUG: KASAN: slab-out-of-bounds in string
+  Read of size 1
+  string
+  vsnprintf
+  _printk
+  decode_ntlmssp_challenge
 
-Fixes: 42dd69ae1af4 ("ovl: implement lazy lookup of lowerdata in data-only layers")
+Print the fixed-width field with the bounded hexadecimal format.
+
+The patched kernel reaches the invalid-signature path and returns -EINVAL
+without a KASAN report.
+
+Fixes: 0b3cc858003b ("[CIFS] NTLMSSP reenabled after move from connect.c to sess.c")
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Giuseppe Scrivano <giuseppe@scrivano.org>
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/overlayfs/namei.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/smb/client/sess.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/fs/overlayfs/namei.c
-+++ b/fs/overlayfs/namei.c
-@@ -991,6 +991,14 @@ out:
- out_err:
- 	pr_warn_ratelimited("lazy lowerdata lookup failed (%pd2, err=%i)\n",
- 			    dentry, err);
-+	/*
-+	 * The data of a metacopy file is missing or is not a regular file in
-+	 * the data-only layers: the layers are corrupted.  Do not return the
-+	 * error of the lookup (e.g. ENOENT) to the caller, it would make the
-+	 * file look like it does not exist.
-+	 */
-+	if (err != -ENOMEM)
-+		err = -EIO;
- 	goto out;
- }
+--- a/fs/smb/client/sess.c
++++ b/fs/smb/client/sess.c
+@@ -986,8 +986,8 @@ int decode_ntlmssp_challenge(char *bcc_p
+ 	}
  
+ 	if (memcmp(pblob->Signature, "NTLMSSP", 8)) {
+-		cifs_dbg(VFS, "blob signature incorrect %s\n",
+-			 pblob->Signature);
++		cifs_dbg(VFS, "%s: blob signature incorrect: %8phN\n",
++			 __func__, pblob->Signature);
+ 		return -EINVAL;
+ 	}
+ 	if (pblob->MessageType != NtLmChallenge) {
 
 
