@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380792;
-	b=ukW3ulxP6+AfNG95wVM+qWebg3UITcKnrd02YzkHix+/3BJ7pzfwmQ+IPQb5hbVxZxfn
-	 dQq4t3eXBBPx3EuDgDl14mw8g4tsLRLGD+LzCMAYP+uaJtggbq3//tWrxDKHY7A6bmDPO
-	 PnnJzn8ZXyk4Hwi6Rg4WuM1iG/+TO2O0KARbhZe/ZlCu8JIS8MFOIe4TodCfro9hawXyJ
-	 k44CbeAMRJnM+sdgQ/Kt+JZkvhNFxAltxwsAgRkYhtHQ89h4y4mrl7aZzcORm0OZI72je
-	 L5C0g4LS2ION/Op2O9VumH9r8U3vH/tuUhdnfXS5WYOiwlRpVdP8tmvoTsyEIinDSDg==
+	t=1796380795;
+	b=XJ+3Fk52AozoylVXAt4wLU1LvnsTrbNPY80gOpJ06Hu0Xk0t+c5NrOH2b7yRzH5Qly0S
+	 6trbOG2uP+C8bh5qX3YJmSeoeBU6h5hPNxbvYEaZf1H5SrOJNz7RVteeJn44yvCi01989
+	 5MOmv9paT1A1NrSE7xa8UyNkoUe0J8Xgec8GDUXG4xHNL7ma+xfyLYc13aUBkkGmheUGK
+	 lUJ0DVn1b1lX8qy/4TYqGjrIGIjmAg75oNuadm5hlRzIvPaYp/O7KO+PJx4oeA798632y
+	 f8/EAY3KVpBsKRwZxVDfoUrAkmH+QqjS4BXp6sld+YZjz2Jy2CxOIvdo24XPM2VmPag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380795;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uMQ/1ApzoAq6xC01yhsY/THHdja8301VZoeMREw0QI8=;
-	b=1LsYCEzw3gI221D0K6hZMtSEDoe4dbnp/rK/yJZnKNei3Q4f4bIV+rtmI9BqI09VsuGd
-	 VaVPMotEMd+ff3QFWWt0L69kZwgvqixgDAD6YsW+B2CMC8XOLuefan8fJ6eQPByCVWV17
-	 JqFx493YPUsYter4zOqGoNlNogjm3pnfoJRDJuKiMet5NSsUPVj8d56u788gJOlQvlu3C
-	 mNeIek+iBoMX53UKwkGcR6DAp1RBoCxikiH8HPqaIVH/hGriJjuowRkx5dOZpqWy4bQR+
-	 8Xo5ALuU7/dyfDWfb3EARYSPQRSnR2AKsWDbN+iX3ebGfZZmRCEVtID9xyXu28x03Dw==
+	bh=EHTDloIGHGzcuN612p2RsFdrHnftDojKHIphZQH26gY=;
+	b=cPc7NUWPfN7fPD67iZdlX57UBvl+Pva1a5WJnX1XbX9UGFYl04oYBYWvDf48VAVUxn4F
+	 Kl/J3BXFfljdevQBp4fx5oNcsgbeYDlRQa7Eq1S+ABmkqevsafRzm1/HTWUnVwFtFKsTd
+	 1tHEIDvTPVlpzcNd+z4n5iZ73sHwMgWuKtqW3GhQgb2N/WGycdhYfT3Sth8SYLR4hSMFY
+	 tSZ03h70mFuVQOTLpgJOv+yzzp4HcA1KhV1d/S+Ij03t0bpWg7oMuqBQyNJmHkZUVsbZ6
+	 hJVjP/AKB2p2xiscZUZUEgI62xa4ZgJRC0G4XUXXccjnz+WTj6GMbfOFfJM8AP/fiUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="F/eDN3to";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="pH4w1p/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C55E2606A322;
-	Fri,  4 Dec 2026 10:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFAE4606A322;
+	Fri,  4 Dec 2026 10:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F/eDN3to
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415401F000C2;
-	Fri,  4 Dec 2026 10:39:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pH4w1p/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CB811F000C2;
+	Fri,  4 Dec 2026 10:39:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380792;
-	bh=uMQ/1ApzoAq6xC01yhsY/THHdja8301VZoeMREw0QI8=;
+	s=korg; t=1796380794;
+	bh=EHTDloIGHGzcuN612p2RsFdrHnftDojKHIphZQH26gY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F/eDN3toEkKsZkO5IC5ENc2Q0SGPzOZRHFjlYtqF5eR90XqBSuAAwL749hNvxvPO/
-	 B9RznADHEu8AXDkkVoST9R6Xg8JtwsiA9l/IF5NJpNK53eZz9cNIhOVTg1J0OAWPCn
-	 mA6Y4/3kVVDDaRPEx/vpoVjOeKaMN4X99/t7Gm5k=
+	b=pH4w1p/o7eATquDtwQQAHuDo6a8QKdyJDyMld05Z7cztAdlulov4SXo8K31abilRH
+	 S7SCYqUeLX3Bw+0RiRFFrZKZpIThYiyOhJazRH6E0kzB8ZfkEl+aoiY2b25Jd6dvu5
+	 Se7n5ho5NLZgVhYgtEjXHbMlmK1kaGqe/yPnc+kA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Ye Weihua <yeweihua4@huawei.com>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 425/742] ALSA: hda/realtek: Fix regression on Lenovo Legion 16IRX9H
-Date: Fri,  4 Dec 2026 19:04:49 +0900
-Message-ID: <20261204100646.393671395@linuxfoundation.org>
+Subject: [PATCH 7.3 426/742] ALSA: pcm: oss: Restore params flag after failed reconfiguration
+Date: Fri,  4 Dec 2026 19:04:50 +0900
+Message-ID: <20261204100646.421898251@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -66,39 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Ye Weihua <yeweihua4@huawei.com>
 
-commit 0b4d69e8d2b53907ea8640bf7aa8543ae9e7a0c0 upstream.
+commit bc3d6817c5325e76578cdd75e9c08bdadc5f73c4 upstream.
 
-Lenovo Legion 16IRX9H has the very same PCI SSID (17aa:3842) as the
-recently added quirk for Lenovo Thinkpad X G2 IAH, but it needs a
-different qurik.  Although the quirk for Legion 16IRX9H is present,
-it's not applied because the PCI SSID 17aa:3842 matches at first and
-the new quirk for Thinkpad X G2 is taken instead.
+snd_pcm_runtime_buffer_set_silence() may fail with -EBUSY when a
+concurrent PCM transfer is accessing the buffer.  The error path
+releases runtime->oss.buffer and clears the plugins, but leaves
+runtime->oss.params cleared as well.  A subsequent small read/write
+then skips the reconfiguration and dereferences the released buffer:
 
-As a workaround, put the codec SSID matching (17aa:38cd) for Legion
-before the conflicting PCI SSID quirk entry.
+  Unable to handle kernel NULL pointer dereference at virtual address
+  0000000000000000
+  pc : __arch_copy_from_user+0x78/0x23c
+  lr : snd_pcm_oss_write+0x10c/0x340 [snd_pcm_oss]
 
-Fixes: f2293e7b2ddd ("ALSA: hda/realtek: Enable all four speaker amps on Lenovo ThinkBook X G2 IAH")
-Cc: <stable@vger.kernel.org>
-Closes: https://lore.kernel.org/CAFjFWEjt+DPJ_gM1uTBZ_NoV6-3mi57ArjZ_Qdah2DqY-GCD1w@mail.gmail.com
-Link: https://patch.msgid.link/20261118125024.1900126-1-tiwai@suse.de
+Restore runtime->oss.params on the error path so that the next OSS
+operation reconfigures and reallocates the buffer.
+
+Fixes: 47c27c9c9c72 ("ALSA: pcm: Improve the fix for race of buffer access at PCM OSS layer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
+Link: https://patch.msgid.link/20261116064850.3540576-1-yeweihua4@huawei.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/hda/codecs/realtek/alc269.c |    2 ++
- 1 file changed, 2 insertions(+)
+ sound/core/oss/pcm_oss.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8344,6 +8344,8 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x17aa, 0x3827, "Ideapad S740", ALC285_FIXUP_IDEAPAD_S740_COEF),
- 	SND_PCI_QUIRK(0x17aa, 0x3834, "Lenovo IdeaPad Slim 9i 14ITL5", ALC287_FIXUP_YOGA7_14ITL_SPEAKERS),
- 	SND_PCI_QUIRK(0x17aa, 0x383d, "Legion Y9000X 2019", ALC285_FIXUP_LEGION_Y9000X_SPEAKERS),
-+	/* Legion 16IRX9H shares PCI SSID 17aa:3842 with Thinkpad X G2 below */
-+	HDA_CODEC_QUIRK(0x17aa, 0x38cd, "Lenovo Legion 16IRX9H", ALC287_FIXUP_TAS2781_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x3842, "ThinkBook X G2 IAH", ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_4_THINKPAD),
- 	SND_PCI_QUIRK(0x17aa, 0x3843, "Lenovo Yoga 9i / Yoga Book 9i", ALC287_FIXUP_LENOVO_YOGA_BOOK_9I),
- 	/* Yoga Pro 7 14IMH9 shares PCI SSID 17aa:3847 with Legion 7 16ACHG6;
+--- a/sound/core/oss/pcm_oss.c
++++ b/sound/core/oss/pcm_oss.c
+@@ -1084,8 +1084,10 @@ static int snd_pcm_oss_change_params_loc
+ 
+ 	err = 0;
+ failure:
+-	if (err)
++	if (err) {
++		runtime->oss.params = 1;
+ 		snd_pcm_oss_release_buffers(substream);
++	}
+ 	kfree(sw_params);
+ 	kfree(params);
+ 	kfree(sparams);
 
 
