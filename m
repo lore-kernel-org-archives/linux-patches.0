@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385503;
-	b=PiaKgut3ajqKonB36CAH04NOL2wpxTHQEsu8NJ6+oNnocDmxImDyvrDqmZQ2aQGlQnK0
-	 71oU/1ldoiY20a/K5T3PnbzMqQUlSt+t4KAK5JIS3HIrwDb6fmqRa+NTGQNf2uvQc9s0w
-	 AJ4xXc89cdCG9PiBwR/0UGr8s4JGVqbU0qznbIfwuNAwrjMRf0dWXYP5FINCAMwr0BqR1
-	 oMdqezWCuNCpwZMdKFCfX5VHmK+nonROpOzDQ5043jTIu/4jefRJJ+64riXDG+kg41SA5
-	 e2X1q79IhqDgq/QMyU1ckvDPOW4pqo9vucNO7l/3qnAzSaerVESN686fbV+wqoVaD6A==
+	t=1796385506;
+	b=UuW4ZALGYHDr5MVO+sPfqMl7WLSu/+pFe/OXTg22Y0kl7AcOxeuKd/aMcEKB5WCLRtLQ
+	 P97FYRsuZR9UUcQk/S7Lw13q+e4m6s4abwmbgh+gb5zhh2FwRhSVRFCoIGqmqn5oFMj/W
+	 j53ARRmSchQF7Hm133ZvqUczsvdvxw1TG6LmuiCrJ5JFstYz/rcz7wHvmBLVAfm1XHwZo
+	 vMf/YjBmlQbgeBf8wVxeJbPYNWUYqeIxVvJctLLbP4mQJ91Zn0MkzGcrT7Ldr7tWvtjmZ
+	 ltkEXrlGfiRCN1V3PGop+4maoiADDGrUFr7hRVvJR12Ac44+ci4IOpFsh6HdTTNbTcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385506;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kuOr74dT3s2EbCADeDd7kIUs2EJ0DEPL6X74joVM++I=;
-	b=czbyGcoUbUO1/PVFUKX2YIXvCsMQxAmJS1xWTNPqD7z9+pKAsCrJbivLNxfi9Ek8CzGZ
-	 0ktA0dKAMrA260rhpnTAVFbDUxADK2fWfdOrF97AdAw42sFMQOGwT+rvclEieLEtQLBgI
-	 UxLCg7TqI5fMFeq/mTaZ29SHqwO9J+mtjQPjjTGQJVmTC4xQ9avxT91NL3ZSXDUYvhgUD
-	 UVjiVrYiPKQ6+xgK4vt6LZKw9qyfhH0/hp9HqNInQYNEtFcPVd6zwm/dQ/Mq1MrbemXlM
-	 0K+9GavR1bhDGFOUId1vd4NgP0I05P2ZrT8XXTsjbHQXIV9QYQhkMyCi/J8eSL+iadw==
+	bh=XL+6ChJGJDg34kSf+H5xYuJyz5bVQBus1wY16J3DoWg=;
+	b=D4clmbqaJ/SPItFXzKx5BkpiaGjFwGsM4Js6cKR9Nfh6vjGgqDUh7Ob6W4iqWfZp1vX7
+	 V6AQUI1zY/n07mlrBTy9T363EbP1CpyWb1VH2FT7euTt4ZoL8YaSHFpnZy6ijVUyUyma5
+	 2sXgb3TZnht2fyO8PPbwyrMBiqE5gzgZwvC28Sq8vPIQe56sYLSBGdGUq5LTvBYKhS3so
+	 DCNQCAqQbHgDjKiPkkEzneSpSyK8/Yvem0o1WI1ZfqmDCxQmzdpCAYJKEwPod//GJtg1S
+	 yvUVZgSyVyci2XaTc/Lq6usGRjhu/Mg4yabA2wo1DUvW4dUn2o7+6pqv7QUj23PpJEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c1mOg52b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EEbwN/zh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CFD606A322;
-	Fri,  4 Dec 2026 11:58:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7230606A330;
+	Fri,  4 Dec 2026 11:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c1mOg52b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF341F00A3F;
-	Fri,  4 Dec 2026 11:58:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EEbwN/zh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FA41F00A0E;
+	Fri,  4 Dec 2026 11:58:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385502;
-	bh=kuOr74dT3s2EbCADeDd7kIUs2EJ0DEPL6X74joVM++I=;
+	s=korg; t=1796385505;
+	bh=XL+6ChJGJDg34kSf+H5xYuJyz5bVQBus1wY16J3DoWg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c1mOg52bzAsGJeJWHle58Anv6xBW8zsWNO2gLL1mVXcw57VOiCUTe3QsjOHclG+vV
-	 rhLM0oXjRzBspe4KgUE669XJvU8iokpeV18XmXbQDUVHotdw4lhPjSdJoNDRmw+4Rx
-	 l+7bNCTgeXslofrOTd5/gKJfXiL6tNuR7N68RaXM=
+	b=EEbwN/zhlaCaScmEGsj5fGF00fu3LyQmYGgdDag+WTKbnlcc87yqf/BK7w05ILNN0
+	 L9HNtmBBMrMkcZfCqTo/Gx0TMo7S1doOOOx5N16Yl/+hQtrhT0aOXQc2HsSqXVUgxy
+	 zSpWb8T1hi30RtuuMM3fihB7hoVc6jMq3ysGXulY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Zhao Li <enderaoelyther@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.6 0578/1167] wifi: mac80211: fix use-after-free when MLO link setup is rolled back
-Date: Fri,  4 Dec 2026 19:00:05 +0900
-Message-ID: <20261204100717.107172604@linuxfoundation.org>
+Subject: [PATCH 6.6 0579/1167] wifi: mac80211: drain link readers before stopping removed links
+Date: Fri,  4 Dec 2026 19:00:06 +0900
+Message-ID: <20261204100717.133802305@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,44 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhao Li <enderaoelyther@gmail.com>
 
-commit a155ef2ef79531c139244289c5b8f15c05d16a0e upstream.
+commit 745f5d04395dfc4c311f443c7c04ccb00c436984 upstream.
 
-Rolling back an MLO link addition can free link containers while RCU
-readers still hold pointers to them. ieee80211_vif_update_links()
-publishes new links before checking for duplicate addresses and calling
-drv_change_vif_links(). If either fails, it restores the old pointers
-and frees the new containers without waiting for readers.
+Removing an MLO link can leave work queued on its link container after
+the container is freed.
 
-During a non-MLO to MLO transition, the published link 0 replaces the
-deflink, so existing link 0 users can acquire the new container. Readers
-such as ieee80211_csa_finish() and
-ieee80211_obss_color_collision_notify() can also queue work embedded in
-the link. If they queue after ieee80211_link_stop() cancels that work,
-it remains queued when the container is freed.
+ieee80211_tear_down_links() stops each link before the RCU grace period.
+A reader that fetched the link earlier can therefore queue work after
+ieee80211_link_stop() has canceled it. ieee80211_request_smps() and
+ieee80211_csa_finish() can both reach this window.
 
-Wait for RCU readers after restoring the old pointers and before
-stopping the new links, so their work is queued before it is cancelled.
+Record each removed link while removing its keys and debugfs state. Wait
+for RCU readers, then stop the recorded links so cancellation includes
+work queued by those readers. Free the detached keys after the grace
+period as before.
 
-Fixes: d3e2439b0f33 ("wifi: mac80211: fix link manipulation")
-Cc: stable@vger.kernel.org # 7.2.x
+LLM assistance was used to find the bug and review.
+
+Fixes: efe9c2bfd1a8 ("wifi: mac80211: isolate driver from inactive links")
+Cc: stable@vger.kernel.org
 Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Link: https://patch.msgid.link/20261026152654.80697-1-enderaoelyther@gmail.com
+Link: https://patch.msgid.link/20261028141708.5532-1-enderaoelyther@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac80211/link.c |    2 ++
- 1 file changed, 2 insertions(+)
+ net/mac80211/link.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 --- a/net/mac80211/link.c
 +++ b/net/mac80211/link.c
-@@ -282,6 +282,8 @@ static int ieee80211_vif_update_links(st
- 		memcpy(sdata->link, old_data, sizeof(old_data));
- 		memcpy(sdata->vif.link_conf, old, sizeof(old));
- 		ieee80211_set_vif_links_bitmaps(sdata, old_links, dormant_links);
-+		/* drain RCU readers before cancelling work they may queue */
-+		synchronize_rcu();
- 		for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
- 			ieee80211_link_debugfs_remove(&links[link_id]->data);
- 			ieee80211_link_stop(&links[link_id]->data);
+@@ -95,6 +95,7 @@ struct link_container {
+ static void ieee80211_tear_down_links(struct ieee80211_sub_if_data *sdata,
+ 				      struct link_container **links, u16 mask)
+ {
++	struct ieee80211_link_data *stop[IEEE80211_MLD_MAX_NUM_LINKS] = {};
+ 	struct ieee80211_link_data *link;
+ 	LIST_HEAD(keys);
+ 	unsigned int link_id;
+@@ -109,11 +110,16 @@ static void ieee80211_tear_down_links(st
+ 			continue;
+ 		ieee80211_remove_link_keys(link, &keys);
+ 		ieee80211_link_debugfs_remove(link);
+-		ieee80211_link_stop(link);
++		stop[link_id] = link;
+ 	}
+ 
++	/* drain RCU readers before cancelling work they may queue */
+ 	synchronize_rcu();
+ 
++	for (link_id = 0; link_id < IEEE80211_MLD_MAX_NUM_LINKS; link_id++)
++		if (stop[link_id])
++			ieee80211_link_stop(stop[link_id]);
++
+ 	ieee80211_free_key_list(sdata->local, &keys);
+ }
+ 
 
 
