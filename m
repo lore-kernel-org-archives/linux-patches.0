@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388634;
-	b=F3R10DHcKJJ+QfqsWPHObXdnF3rs7JhXNG7cpr/BHo0/Kmdx86P4hzDHZSqddSroeaHd
-	 2RewfV83C0uKbGNjg0UOfBb0gJ0Dp3VfLs39hB/0rcQTFJ10rPAdHMz2vkCcoOKKn0ihm
-	 wJzOuejXhmhEL/r84hz5Imu+lwrfjGjunY/BzARE0uQZO21EdhYG1igXua+fQ5hJXr3uB
-	 A9ZYDYTx5RW28TEKahiEwh8OfBzUOzUXuSdH3uZh26hxDu9WH+3in5aT25rlWc4nzbcYr
-	 mXQA8EvZjjfGxNkE4FjH0nbZeZmj1XthACAe/rCs/dsUdcXFzn/rd3FLKLL0tb0VghA==
+	t=1796388637;
+	b=BhPvPWuXsmbDnTyR4mQGVRmLOWoK2sLnQ2BavCbzogNJq6U2qj/v2DaZfLQo9OHvUWxH
+	 sYGdTh24CbogLXotyrkB36lf28MbEzZt1U3VvvKyFIbzWAnSzs9qfPZevyUzLjznS5iEU
+	 bj16CsS86C5sdfE9T21AO41kBXEwmr+Aua5A6INrRkVq6GcOaZRFlqmsv0YmhvuOUzyqS
+	 dcClvwaFPJMqPYc10MNevdf1IxNnnStAqj2JLa6TsVFPPKhcqk09fEsmHT9glXYS2MxzB
+	 znh7FOg5FiXlTVJSVDUN2WrSQuQ0ldUDxbhaZ1nQUpVYbTYX7rHaSY0ojt3rSGwdCuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388637;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MmskU13gV0MkIriEz3SOGOdWPG4BvH1Zc09kGjiS014=;
-	b=Kuu0nU034q47xg+kNunEuXDeTycZ/S6DkoAkoUo39xilMWuxRGS0ZCvUzKgWIEzdjDjS
-	 Jwfdiqk1nOwy3ja0LzVhoQujWI5C0oMSmH9/R7iCet6zimeWauNGCBwl/qAQvyp8SubXb
-	 D7c4WR4enbhQaK6GuusMRQ0NBuwde0lXy/0sZdubMTQnvzKAwvd7UHxxGa0OyzFxfkVYT
-	 1D+/HRWt5LLK20PyCHv0mWRWhJ5jHxpJt6vetT7t7hPi2DmQQuScz68yfQGTZnRVez6mg
-	 c9WBuKEDn3orKS/6JmIsjXItTjgj1mzhM2nkTP9Cw7kJXeoeZC4JChDJkNdYFwf7eow==
+	bh=o7etwfGUiXLaQkicNuub4+aYJha6p47pu0/26L+9c5A=;
+	b=X0zkQA5vTXerIRepXLmyQ2QfGP5a716OvhrWbybOjGgRTDEsIQR+xHZV5IiM6Rh0fpV8
+	 +xbKpAAjRexL9C2Al8J2v/eLz8kwL6Doi/HeMRb7XbkJ8tYCM9oM+5FuBjyPpMYakAb45
+	 QmMOoDRoDCWZwT4l87taUUUsCmsLCnqIT4cngFHCdGYAiCD9Mie5/NAhuJzxseCrDYA/W
+	 9cEldurMq6ao29ZY3BG56p+mUolN17OHdedQ/uQqTp0ScjNcDHMhp5bcGmwipImTDUcvQ
+	 SX5RzqAeAzU5pDsb4g6yFHQH1Nk4Aio8LkhW7lujlMtFVFhFlhIXRamyIvNnHP6qwJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dWRDN1ja;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TCRDVpi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA45606A322;
-	Fri,  4 Dec 2026 12:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05957606A322;
+	Fri,  4 Dec 2026 12:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dWRDN1ja
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A791F00A05;
-	Fri,  4 Dec 2026 12:50:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TCRDVpi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E661F00A05;
+	Fri,  4 Dec 2026 12:50:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388634;
-	bh=MmskU13gV0MkIriEz3SOGOdWPG4BvH1Zc09kGjiS014=;
+	s=korg; t=1796388636;
+	bh=o7etwfGUiXLaQkicNuub4+aYJha6p47pu0/26L+9c5A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dWRDN1jabB4KYplAMyaq5pTUSBRaf8rnaosGi/BfyDc8HfFOT2lq2Rx+5FEjX6nNU
-	 WYvK7tyK0dl68SVZFPAOwJY7vg3ohjRB/jEPkRzu5s3hIL6SYl0ZQIjs4/1T3tt6as
-	 ZMkP+58Q+XDclrCKtSa4aFCrl0+O419su0O4FH2s=
+	b=TCRDVpi5rxaGPVu7NMzObS2398NCP5YwVvE/nA+5s61TchZj4E0aGmSxHJIl8+IPJ
+	 g0PfmU1zILOiKEERBERGhYp31gRiivDBGp+Yw32debJM2uMjD/gVQrcrbltAHIaR/a
+	 tOjSwqOhtejTR1yz09etRr70Hqen0tqtLS+Z7/ns=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0696/1059] kprobes: Adopt guard() and scoped_guard()
-Date: Fri,  4 Dec 2026 19:03:47 +0900
-Message-ID: <20261204100702.008819565@linuxfoundation.org>
+Subject: [PATCH 6.1 0670/1059] net: gro: do not undo remote checksum offload on merged packets
+Date: Fri,  4 Dec 2026 19:03:21 +0900
+Message-ID: <20261204100701.381312223@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,529 +68,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 587e8e6d640bcf89a4bf29745a3c3fdfe8379ae0 ]
+[ Upstream commit c817ec1b06875b98460fbd19591be541bc3fa924 ]
 
-Use guard() or scoped_guard() for critical sections rather than
-discrete lock/unlock pairs.
+skb_gro_flush_final_remcsum() calls skb_gro_remcsum_cleanup() to undo
+the checksum adjustment done by skb_gro_remcsum_process() when the
+packet was not consumed by GRO.
 
-Link: https://lore.kernel.org/all/173289887835.73724.608223217359025939.stgit@devnote2/
+When the inner handler merged the packet (NAPI_GRO_CB(skb)->same_flow
+is set), grc->offset can no longer be trusted:
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Stable-dep-of: a553b499f22b ("kprobes: Validate re-registration earlier in register_kretprobe()")
+- skb_gro_receive() either gives the frags or the head of the skb
+  to the held packet, or uses __skb_pull(skb, offset) before adding
+  the skb to the frag_list of the held packet.
+
+- skb_gro_receive_list() uses skb_pull(skb, skb_gro_offset(skb)).
+
+grc->offset is relative to the original skb->data, so the 2-byte
+read-modify-write done by skb_gro_remcsum_cleanup() can land in
+the payload of a packet which now belongs to the GRO packet.
+pskb_may_pull() can also be called on this frag_list member.
+
+With fraglist GRO, this can also be a use-after-free:
+pskb_may_pull(skb, skb_gro_offset(skb)) in skb_gro_receive_list()
+or udp_gro_receive_segment() releases the first page fragment if it
+only contains headers. NAPI_GRO_CB(skb)->frag0 and frag0_len are not
+updated, so skb_gro_remcsum_cleanup() takes the fast path and writes
+through frag0 into a page the skb no longer holds a reference on.
+The non merged case, where frag0 is used after this pull, is handled
+in the following patch.
+
+For skbs merged by skb_gro_receive(), the cleanup can be skipped:
+the skb is freed, or its headers are rebuilt from the head skb in
+skb_segment().
+
+Fraglist members keep their own inner headers, as skb_segment_list()
+only copies the link-layer and tunnel headers from the head skb.
+Their checksum can not be right in all cases: a packet forwarded with
+its tunnel header needs the original value, while a VXLAN packet
+decapsulated locally needs the adjusted one, as vxlan_remcsum() only
+adjusts the head skb. Make skb_gro_receive_list() refuse packets with
+skb->remcsum_offload set, so that fraglist members never carry an
+adjusted checksum.
+
+This affects VXLAN (VXLAN_F_REMCSUM_NOPARTIAL) and GUE
+(FOU_F_REMCSUM_NOPARTIAL).
+
+This was found while fixing a report from Taesoo Kim and Cen Zhang,
+who used LLM assisted code analysis and provided reproducers.
+
+Fixes: 26c4f7da3e41 ("net: Fix remcsum in GRO path to not change packet")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261104151042.1157782-2-edumazet@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Dropped the early pskb_may_pull() check from the context in skb_gro_receive_list(); the hunk context here is the frag_list assignment instead. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/kprobes.c | 205 ++++++++++++++++++++---------------------------
- 1 file changed, 89 insertions(+), 116 deletions(-)
+ include/net/gro.h | 8 +++++++-
+ net/core/gro.c    | 7 +++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 58c04d6d1b375..7b3fe9307fb1a 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -144,10 +144,9 @@ static int collect_garbage_slots(struct kprobe_insn_cache *c);
- kprobe_opcode_t *__get_insn_slot(struct kprobe_insn_cache *c)
- {
- 	struct kprobe_insn_page *kip;
--	kprobe_opcode_t *slot = NULL;
+diff --git a/include/net/gro.h b/include/net/gro.h
+index cc12df2009978..09919434b0ca8 100644
+--- a/include/net/gro.h
++++ b/include/net/gro.h
+@@ -334,7 +334,13 @@ static inline void skb_gro_remcsum_cleanup(struct sk_buff *skb,
+ 	void *ptr;
+ 	size_t plen = grc->offset + sizeof(u16);
  
- 	/* Since the slot array is not protected by rcu, we need a mutex */
--	mutex_lock(&c->mutex);
-+	guard(mutex)(&c->mutex);
-  retry:
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(kip, &c->pages, list) {
-@@ -158,9 +157,8 @@ kprobe_opcode_t *__get_insn_slot(struct kprobe_insn_cache *c)
- 				if (kip->slot_used[i] == SLOT_CLEAN) {
- 					kip->slot_used[i] = SLOT_USED;
- 					kip->nused++;
--					slot = kip->insns + (i * c->insn_size);
- 					rcu_read_unlock();
--					goto out;
-+					return kip->insns + (i * c->insn_size);
- 				}
- 			}
- 			/* kip->nused is broken. Fix it. */
-@@ -177,12 +175,12 @@ kprobe_opcode_t *__get_insn_slot(struct kprobe_insn_cache *c)
- 	/* All out of space.  Need to allocate a new page. */
- 	kip = kmalloc(KPROBE_INSN_PAGE_SIZE(slots_per_page(c)), GFP_KERNEL);
- 	if (!kip)
--		goto out;
-+		return NULL;
- 
- 	kip->insns = c->alloc();
- 	if (!kip->insns) {
- 		kfree(kip);
--		goto out;
-+		return NULL;
- 	}
- 	INIT_LIST_HEAD(&kip->list);
- 	memset(kip->slot_used, SLOT_CLEAN, slots_per_page(c));
-@@ -191,14 +189,12 @@ kprobe_opcode_t *__get_insn_slot(struct kprobe_insn_cache *c)
- 	kip->ngarbage = 0;
- 	kip->cache = c;
- 	list_add_rcu(&kip->list, &c->pages);
--	slot = kip->insns;
- 
- 	/* Record the perf ksymbol register event after adding the page */
- 	perf_event_ksymbol(PERF_RECORD_KSYMBOL_TYPE_OOL, (unsigned long)kip->insns,
- 			   PAGE_SIZE, false, c->sym);
--out:
--	mutex_unlock(&c->mutex);
--	return slot;
-+
-+	return kip->insns;
- }
- 
- /* Return true if all garbages are collected, otherwise false. */
-@@ -259,7 +255,7 @@ void __free_insn_slot(struct kprobe_insn_cache *c,
- 	struct kprobe_insn_page *kip;
- 	long idx;
- 
--	mutex_lock(&c->mutex);
-+	guard(mutex)(&c->mutex);
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(kip, &c->pages, list) {
- 		idx = ((long)slot - (long)kip->insns) /
-@@ -285,7 +281,6 @@ void __free_insn_slot(struct kprobe_insn_cache *c,
- 			collect_one_slot(kip, idx);
- 		}
- 	}
--	mutex_unlock(&c->mutex);
- }
- 
- /*
-@@ -643,10 +638,9 @@ static void kprobe_optimizer(struct work_struct *work)
- 	mutex_unlock(&kprobe_mutex);
- }
- 
--/* Wait for completing optimization and unoptimization */
--void wait_for_kprobe_optimizer(void)
-+static void wait_for_kprobe_optimizer_locked(void)
- {
--	mutex_lock(&kprobe_mutex);
-+	lockdep_assert_held(&kprobe_mutex);
- 
- 	while (!list_empty(&optimizing_list) || !list_empty(&unoptimizing_list)) {
- 		mutex_unlock(&kprobe_mutex);
-@@ -658,8 +652,14 @@ void wait_for_kprobe_optimizer(void)
- 
- 		mutex_lock(&kprobe_mutex);
- 	}
-+}
- 
--	mutex_unlock(&kprobe_mutex);
-+/* Wait for completing optimization and unoptimization */
-+void wait_for_kprobe_optimizer(void)
-+{
-+	guard(mutex)(&kprobe_mutex);
-+
-+	wait_for_kprobe_optimizer_locked();
- }
- 
- bool optprobe_queued_unopt(struct optimized_kprobe *op)
-@@ -889,10 +889,10 @@ static void optimize_all_kprobes(void)
- 	struct kprobe *p;
- 	unsigned int i;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 	/* If optimization is already allowed, just return. */
- 	if (kprobes_allow_optimization)
--		goto out;
-+		return;
- 
- 	cpus_read_lock();
- 	kprobes_allow_optimization = true;
-@@ -904,8 +904,6 @@ static void optimize_all_kprobes(void)
- 	}
- 	cpus_read_unlock();
- 	pr_info("kprobe jump-optimization is enabled. All kprobes are optimized if possible.\n");
--out:
--	mutex_unlock(&kprobe_mutex);
- }
- 
- #ifdef CONFIG_SYSCTL
-@@ -915,12 +913,10 @@ static void unoptimize_all_kprobes(void)
- 	struct kprobe *p;
- 	unsigned int i;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 	/* If optimization is already prohibited, just return. */
--	if (!kprobes_allow_optimization) {
--		mutex_unlock(&kprobe_mutex);
-+	if (!kprobes_allow_optimization)
+-	if (!grc->delta)
++	/* Once merged, grc->offset can not be trusted: the frags or head
++	 * of this skb now belong to the GRO packet, or skb->data was pulled
++	 * past the headers before adding it to a frag_list.
++	 * skb_gro_receive_list() does not merge packets with an adjusted
++	 * checksum, other merged packets do not use their headers anymore.
++	 */
++	if (!grc->delta || NAPI_GRO_CB(skb)->same_flow)
  		return;
--	}
  
- 	cpus_read_lock();
- 	kprobes_allow_optimization = false;
-@@ -932,10 +928,8 @@ static void unoptimize_all_kprobes(void)
- 		}
- 	}
- 	cpus_read_unlock();
--	mutex_unlock(&kprobe_mutex);
--
- 	/* Wait for unoptimizing completion. */
--	wait_for_kprobe_optimizer();
-+	wait_for_kprobe_optimizer_locked();
- 	pr_info("kprobe jump-optimization is disabled. All kprobes are based on software breakpoint.\n");
- }
+ 	ptr = skb_gro_header(skb, plen, grc->offset);
+diff --git a/net/core/gro.c b/net/core/gro.c
+index c71cb2ff960e4..c5656fe528aa2 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -307,6 +307,13 @@ int skb_gro_receive_list(struct sk_buff *p, struct sk_buff *skb)
+ 		     NAPI_GRO_CB(skb)->flush))
+ 		return -E2BIG;
  
-@@ -947,7 +941,7 @@ static int proc_kprobes_optimization_handler(struct ctl_table *table,
- {
- 	int ret;
- 
--	mutex_lock(&kprobe_sysctl_mutex);
-+	guard(mutex)(&kprobe_sysctl_mutex);
- 	sysctl_kprobes_optimization = kprobes_allow_optimization ? 1 : 0;
- 	ret = proc_dointvec_minmax(table, write, buffer, length, ppos);
- 
-@@ -955,7 +949,6 @@ static int proc_kprobes_optimization_handler(struct ctl_table *table,
- 		optimize_all_kprobes();
- 	else
- 		unoptimize_all_kprobes();
--	mutex_unlock(&kprobe_sysctl_mutex);
- 
- 	return ret;
- }
-@@ -1031,7 +1024,8 @@ static void __disarm_kprobe(struct kprobe *p, bool reopt)
- #define __arm_kprobe(p)				arch_arm_kprobe(p)
- #define __disarm_kprobe(p, o)			arch_disarm_kprobe(p)
- #define kprobe_disarmed(p)			kprobe_disabled(p)
--#define wait_for_kprobe_optimizer()		do {} while (0)
-+#define wait_for_kprobe_optimizer_locked()			\
-+	lockdep_assert_held(&kprobe_mutex)
- 
- static int reuse_unused_kprobe(struct kprobe *ap)
- {
-@@ -1492,6 +1486,7 @@ _kprobe_addr(kprobe_opcode_t *addr, const char *symbol_name,
- static kprobe_opcode_t *kprobe_addr(struct kprobe *p)
- {
- 	bool on_func_entry;
-+
- 	return _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
- }
- 
-@@ -1526,14 +1521,12 @@ static struct kprobe *__get_valid_kprobe(struct kprobe *p)
-  */
- static inline int warn_kprobe_rereg(struct kprobe *p)
- {
--	int ret = 0;
-+	guard(mutex)(&kprobe_mutex);
- 
--	mutex_lock(&kprobe_mutex);
- 	if (WARN_ON_ONCE(__get_valid_kprobe(p)))
--		ret = -EINVAL;
--	mutex_unlock(&kprobe_mutex);
++	/* Fraglist members keep their own headers. Their checksum can not
++	 * be right both for a forwarded packet and for a decapsulated one,
++	 * if remote checksum offload adjusted it.
++	 */
++	if (unlikely(skb->remcsum_offload))
 +		return -EINVAL;
- 
--	return ret;
-+	return 0;
- }
- 
- static int check_ftrace_location(struct kprobe *p)
-@@ -1621,44 +1614,17 @@ static int check_kprobe_address_safe(struct kprobe *p,
- 	return ret;
- }
- 
--int register_kprobe(struct kprobe *p)
-+static int __register_kprobe(struct kprobe *p)
- {
- 	int ret;
- 	struct kprobe *old_p;
--	struct module *probed_mod;
--	kprobe_opcode_t *addr;
--	bool on_func_entry;
--
--	/* Adjust probe address from symbol */
--	addr = _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
--	if (IS_ERR(addr))
--		return PTR_ERR(addr);
--	p->addr = addr;
--
--	ret = warn_kprobe_rereg(p);
--	if (ret)
--		return ret;
- 
--	/* User can pass only KPROBE_FLAG_DISABLED to register_kprobe */
--	p->flags &= KPROBE_FLAG_DISABLED;
--	p->nmissed = 0;
--	INIT_LIST_HEAD(&p->list);
--
--	ret = check_kprobe_address_safe(p, &probed_mod);
--	if (ret)
--		return ret;
--
--	mutex_lock(&kprobe_mutex);
--
--	if (on_func_entry)
--		p->flags |= KPROBE_FLAG_ON_FUNC_ENTRY;
-+	guard(mutex)(&kprobe_mutex);
- 
- 	old_p = get_kprobe(p->addr);
--	if (old_p) {
-+	if (old_p)
- 		/* Since this may unoptimize 'old_p', locking 'text_mutex'. */
--		ret = register_aggr_kprobe(old_p, p);
--		goto out;
--	}
-+		return register_aggr_kprobe(old_p, p);
- 
- 	cpus_read_lock();
- 	/* Prevent text modification */
-@@ -1667,7 +1633,7 @@ int register_kprobe(struct kprobe *p)
- 	mutex_unlock(&text_mutex);
- 	cpus_read_unlock();
- 	if (ret)
--		goto out;
-+		return ret;
- 
- 	INIT_HLIST_NODE(&p->hlist);
- 	hlist_add_head_rcu(&p->hlist,
-@@ -1678,14 +1644,43 @@ int register_kprobe(struct kprobe *p)
- 		if (ret) {
- 			hlist_del_rcu(&p->hlist);
- 			synchronize_rcu();
--			goto out;
- 		}
- 	}
- 
- 	/* Try to optimize kprobe */
- 	try_to_optimize_kprobe(p);
--out:
--	mutex_unlock(&kprobe_mutex);
-+	return 0;
-+}
 +
-+int register_kprobe(struct kprobe *p)
-+{
-+	int ret;
-+	struct module *probed_mod;
-+	kprobe_opcode_t *addr;
-+	bool on_func_entry;
-+
-+	/* Canonicalize probe address from symbol */
-+	addr = _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
-+	if (IS_ERR(addr))
-+		return PTR_ERR(addr);
-+	p->addr = addr;
-+
-+	ret = warn_kprobe_rereg(p);
-+	if (ret)
-+		return ret;
-+
-+	/* User can pass only KPROBE_FLAG_DISABLED to register_kprobe */
-+	p->flags &= KPROBE_FLAG_DISABLED;
-+	if (on_func_entry)
-+		p->flags |= KPROBE_FLAG_ON_FUNC_ENTRY;
-+	p->nmissed = 0;
-+	INIT_LIST_HEAD(&p->list);
-+
-+	ret = check_kprobe_address_safe(p, &probed_mod);
-+	if (ret)
-+		return ret;
-+
-+	ret = __register_kprobe(p);
- 
- 	if (probed_mod)
- 		module_put(probed_mod);
-@@ -1860,12 +1855,11 @@ void unregister_kprobes(struct kprobe **kps, int num)
- 
- 	if (num <= 0)
- 		return;
--	mutex_lock(&kprobe_mutex);
--	for (i = 0; i < num; i++)
--		if (__unregister_kprobe_top(kps[i]) < 0)
--			kps[i]->addr = NULL;
--	mutex_unlock(&kprobe_mutex);
--
-+	scoped_guard(mutex, &kprobe_mutex) {
-+		for (i = 0; i < num; i++)
-+			if (__unregister_kprobe_top(kps[i]) < 0)
-+				kps[i]->addr = NULL;
-+	}
- 	synchronize_rcu();
- 	for (i = 0; i < num; i++)
- 		if (kps[i]->addr)
-@@ -2318,8 +2312,9 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
- 
- 	if (num <= 0)
- 		return;
--	mutex_lock(&kprobe_mutex);
- 	for (i = 0; i < num; i++) {
-+		guard(mutex)(&kprobe_mutex);
-+
- 		if (__unregister_kprobe_top(&rps[i]->kp) < 0)
- 			rps[i]->kp.addr = NULL;
- #ifdef CONFIG_KRETPROBE_ON_RETHOOK
-@@ -2328,7 +2323,6 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
- 		rcu_assign_pointer(rps[i]->rph->rp, NULL);
- #endif
- 	}
--	mutex_unlock(&kprobe_mutex);
- 
- 	synchronize_rcu();
- 	for (i = 0; i < num; i++) {
-@@ -2409,18 +2403,14 @@ static void kill_kprobe(struct kprobe *p)
- /* Disable one kprobe */
- int disable_kprobe(struct kprobe *kp)
- {
--	int ret = 0;
- 	struct kprobe *p;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* Disable this kprobe */
- 	p = __disable_kprobe(kp);
--	if (IS_ERR(p))
--		ret = PTR_ERR(p);
- 
--	mutex_unlock(&kprobe_mutex);
--	return ret;
-+	return IS_ERR(p) ? PTR_ERR(p) : 0;
- }
- EXPORT_SYMBOL_GPL(disable_kprobe);
- 
-@@ -2430,20 +2420,16 @@ int enable_kprobe(struct kprobe *kp)
- 	int ret = 0;
- 	struct kprobe *p;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* Check whether specified probe is valid. */
- 	p = __get_valid_kprobe(kp);
--	if (unlikely(p == NULL)) {
--		ret = -EINVAL;
--		goto out;
--	}
-+	if (unlikely(p == NULL))
-+		return -EINVAL;
- 
--	if (kprobe_gone(kp)) {
-+	if (kprobe_gone(kp))
- 		/* This kprobe has gone, we couldn't enable it. */
--		ret = -EINVAL;
--		goto out;
--	}
-+		return -EINVAL;
- 
- 	if (p != kp)
- 		kp->flags &= ~KPROBE_FLAG_DISABLED;
-@@ -2457,8 +2443,6 @@ int enable_kprobe(struct kprobe *kp)
- 				kp->flags |= KPROBE_FLAG_DISABLED;
- 		}
- 	}
--out:
--	mutex_unlock(&kprobe_mutex);
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(enable_kprobe);
-@@ -2645,11 +2629,11 @@ static int kprobes_module_callback(struct notifier_block *nb,
- 	unsigned int i;
- 	int checkcore = (val == MODULE_STATE_GOING);
- 
--	if (val == MODULE_STATE_COMING) {
--		mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
-+
-+	if (val == MODULE_STATE_COMING)
- 		add_module_kprobe_blacklist(mod);
--		mutex_unlock(&kprobe_mutex);
--	}
-+
- 	if (val != MODULE_STATE_GOING && val != MODULE_STATE_LIVE)
- 		return NOTIFY_DONE;
- 
-@@ -2659,7 +2643,6 @@ static int kprobes_module_callback(struct notifier_block *nb,
- 	 * notified, only '.init.text' section would be freed. We need to
- 	 * disable kprobes which have been inserted in the sections.
- 	 */
--	mutex_lock(&kprobe_mutex);
- 	for (i = 0; i < KPROBE_TABLE_SIZE; i++) {
- 		head = &kprobe_table[i];
- 		hlist_for_each_entry(p, head, hlist)
-@@ -2682,7 +2665,6 @@ static int kprobes_module_callback(struct notifier_block *nb,
- 	}
- 	if (val == MODULE_STATE_GOING)
- 		remove_module_kprobe_blacklist(mod);
--	mutex_unlock(&kprobe_mutex);
- 	return NOTIFY_DONE;
- }
- 
-@@ -2699,7 +2681,7 @@ void kprobe_free_init_mem(void)
- 	struct kprobe *p;
- 	int i;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* Kill all kprobes on initmem because the target code has been freed. */
- 	for (i = 0; i < KPROBE_TABLE_SIZE; i++) {
-@@ -2709,8 +2691,6 @@ void kprobe_free_init_mem(void)
- 				kill_kprobe(p);
- 		}
- 	}
--
--	mutex_unlock(&kprobe_mutex);
- }
- 
- static int __init init_kprobes(void)
-@@ -2906,11 +2886,11 @@ static int arm_all_kprobes(void)
- 	unsigned int i, total = 0, errors = 0;
- 	int err, ret = 0;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* If kprobes are armed, just return */
- 	if (!kprobes_all_disarmed)
--		goto already_enabled;
-+		return 0;
- 
- 	/*
- 	 * optimize_kprobe() called by arm_kprobe() checks
-@@ -2940,8 +2920,6 @@ static int arm_all_kprobes(void)
+ 	if (NAPI_GRO_CB(p)->last == p)
+ 		skb_shinfo(p)->frag_list = skb;
  	else
- 		pr_info("Kprobes globally enabled\n");
- 
--already_enabled:
--	mutex_unlock(&kprobe_mutex);
- 	return ret;
- }
- 
-@@ -2952,13 +2930,11 @@ static int disarm_all_kprobes(void)
- 	unsigned int i, total = 0, errors = 0;
- 	int err, ret = 0;
- 
--	mutex_lock(&kprobe_mutex);
-+	guard(mutex)(&kprobe_mutex);
- 
- 	/* If kprobes are already disarmed, just return */
--	if (kprobes_all_disarmed) {
--		mutex_unlock(&kprobe_mutex);
-+	if (kprobes_all_disarmed)
- 		return 0;
--	}
- 
- 	kprobes_all_disarmed = true;
- 
-@@ -2983,11 +2959,8 @@ static int disarm_all_kprobes(void)
- 	else
- 		pr_info("Kprobes globally disabled\n");
- 
--	mutex_unlock(&kprobe_mutex);
--
- 	/* Wait for disarming all kprobes by optimizer */
--	wait_for_kprobe_optimizer();
--
-+	wait_for_kprobe_optimizer_locked();
- 	return ret;
- }
- 
 -- 
 2.53.0
 
