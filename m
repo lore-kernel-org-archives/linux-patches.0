@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384747;
-	b=T6IM+SDpvAbf4RiSiwgUoqjGHBwzMMZ9TbXE3eNeWFhCDhlfpMLwoacGDVOV/G2SfS88
-	 PkeC74Nem6gGgDhGq0XMwO9WFlznPw+0HjOBypMG/GKMXnONDIiFRaoxdCA2a/vDPQdaX
-	 G/5sXuumA6XwPEH8CZ5zKF0glAqV5wJCRcM2bje4YRHnVA4Wxzo6uSeJRlJTwJr1m/IeY
-	 +wkuXodXx1tjGj8TPj+bTT99s/odtYoGgvweT6vh19voCwnZC18VhjZuBgh5FAukf/yap
-	 uoG7N4aH0RR59vCzx3gzkQCkZtZbMTKLWw+19E3VA4HZ6JcQAuM6KpX1l6izKWURnxw==
+	t=1796384749;
+	b=KDApc5v3HolUSDU+DZEL2by4EKX1LdN7Fjgi1hW5oZulzF9chdSUCpmu7HrW8JFGllFk
+	 IJdI3Hivy7ucqTnzIU+Kl+MydIkq0EG1+igRatMT5EYcH5plRvfOt4KCR2zX2nDmRGR57
+	 bK5fM7EJLGeivanMT1zjiNs2egMNkTb8ogWvSftf370Gfh08IpNWFBw515fUwrHfv/nAJ
+	 jPPY0NtdBvTmcnvue4q+Y6jxdPNgk3WsR0smDTYkib0G6nJL3BcatEbcjHBoRpxMrLxvc
+	 To5wkN7tTc7xgwlEP/7eog/sua9Rw5DWe3+zlwM9jUBCpu09MQ48djLBquhnKiOOTfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384749;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i5p7zO9UID+gaA7kkKFPdfcWAb3Kcu1g+NYJj5YJ0EY=;
-	b=w29TDosOyeGFwEoHvkx/7B5zReLWfFdDcxvbtzpS8G1MnMBI6lzQCFAJbsOAkGueN/QS
-	 lvTND9SnTTcfczr6eKkUcGSWQQwa9QVHc3m1clBSerUYYpGWaGM9iT5iPnZHEgeEaJp0A
-	 pXd29iEGR11nlCuOuKyzccMwUZl+wMPs9Zethi6mtGQ4kTy5LFjmL6hFxuwFHadJUFQNM
-	 XOth225iKSRVOZ+0ORFVRSTBtTe9rWcUgN05lMGf3KAnFN1CIp/cg0NBk70YagTs0R38p
-	 a0scOOqLBdWTSfm7BVjrFn5zN0R8cBJd/M0xuq/xM/DUIDkRvwNSZnfN7e3vaOr/idA==
+	bh=Rmk8FVhEu+2YQYJDJse1+wN3hisJwFe4GuM7TDZhn/I=;
+	b=3PGPF0sfnc8FASm/bg0rDU+ZY7M6TXGWwv2VlJVeIX56Jikb1VNzvpQWg+mb6HC+bbQa
+	 ElMHjhaJDkTKx34/fTayN9iAtPQEzN9tsfKyE7vHnPaO2Jx6eWhiesa2/mRlxoKuFeYAT
+	 gZWaYDxmQB8/IpRe38sr42FQthhsMLyyv4Ms3MlibPVtbopVZ9x1Ivcbsn8ynN5XvcntG
+	 YFL33XHqovG50x36DeLNf2JrU6bMQXz380DBh3JBdqb8M07jY9IeTQmWdxclIJZ5Nq4fZ
+	 pC95jOqan5J50cV/FfDyh0TekmaA82gA0/qUo1/+7jNGDqdawMmpS4po+IXnTtzj7cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MfkA+Z1i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1TR6Ym5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDEF606A32D;
-	Fri,  4 Dec 2026 11:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E05606A322;
+	Fri,  4 Dec 2026 11:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MfkA+Z1i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666A21F000CE;
-	Fri,  4 Dec 2026 11:45:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1TR6Ym5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE6A91F000C2;
+	Fri,  4 Dec 2026 11:45:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384746;
-	bh=i5p7zO9UID+gaA7kkKFPdfcWAb3Kcu1g+NYJj5YJ0EY=;
+	s=korg; t=1796384749;
+	bh=Rmk8FVhEu+2YQYJDJse1+wN3hisJwFe4GuM7TDZhn/I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MfkA+Z1i/gz4aFk7vyKLAt5Lh//PYSx+q+CX6LiYt3t2MPIFNN3bLS6PQ4chRCObt
-	 InDlhxIvPOJPZsSMkyBOBY5OIrfyJ28bY/kgzlCimZHZVGSW7KGv92k8sTnxoVbA/6
-	 kWy/lSze8JwMbjvsIoNKgA5WL6GbToZC2FFlyqU4=
+	b=D1TR6Ym5e3+oHTmKnfkkoYSyKNcfrzigoB4OV8JefMEvQkLkWYOQzD31cYLupOF5E
+	 wqvctFHZo8yWTqcpmkhZ3TWU2P5sUgTwBcPyIPibXns0BgyOijp0piWhPt4liiaOfO
+	 nqsgIxmN83+WZgr/lRbJRGkI7colXMpbQ6DN5iFI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Abdifatah Suruur <suruurism@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0239/1167] net/mlx5: macsec: Dont remove fs_id when adding a rule fails
-Date: Fri,  4 Dec 2026 18:54:26 +0900
-Message-ID: <20261204100708.296156831@linuxfoundation.org>
+Subject: [PATCH 6.6 0275/1167] smb: client: reject short SESSION_SETUP responses
+Date: Fri,  4 Dec 2026 18:55:02 +0900
+Message-ID: <20261204100709.215930194@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,122 +69,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Abdifatah Suruur <suruurism@gmail.com>
 
-[ Upstream commit 5175da73dd128520ad6d704d7fe54926ee5f658b ]
+[ Upstream commit 4d8930afa3446041358a7db33e7b23a0bb9459b5 ]
 
-macsec_fs_tx_add_rule() and macsec_fs_rx_add_rule() clean up a failed
-rule with macsec_fs_{tx,rx}_del_rule(), which also calls
-macsec_fs_id_del(). The fs_id is never in the xarray at that point:
-macsec_fs_id_add() is the last step of adding a rule and removes its
-own entry when it fails.
+smb2_check_message() accepts frames shorter than struct smb2_pdu when
+the SMB2 status is non-zero, before the minimum-PDU check added by
+b4694f269e66d. A 64-byte STATUS_MORE_PROCESSING_REQUIRED SESSION_SETUP
+response is therefore accepted even though it cannot contain the
+SecurityBufferOffset and SecurityBufferLength fields.
 
-macsec_fs_id_del() then dereferences NULL, through macsec_device for
-the first SA of a MACsec netdev and through fs_id_found otherwise. On
-RX, the SAs of one SC share an fs_id, so a failure while adding another
-SA drops the reference that an existing SA holds.
+The parser then reads those fields from stale bytes left in the reused
+receive buffer by an earlier frame. With a long stale
+SecurityBufferLength, decode_ntlmssp_challenge() copies up to about
+64 KB from beyond the receive object and sends the data back to the
+server in the NTLMv2 AUTHENTICATE target info.
 
-Split the rule teardown from the fs_id removal and do only the teardown
-on the error paths.
+Reject short MPR SESSION_SETUP responses before the short-error path,
+and validate SecurityBufferOffset + SecurityBufferLength against the
+received response length before decoding the challenge.
 
-Fixes: d4ece08f4b1d ("net/mlx5: Maintain fs_id xarray per MACsec device inside macsec steering")
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261105003419.4016283-1-lcy8047@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+The ordering bypass is not new: the short-error early return predates
+b4694f269e66d, and the unvalidated SecurityBufferLength read predates
+the 2016 raw NTLMSSP split in 166cea4dc3a4, so all supported stable
+trees are affected. Reproduced on 6.6.87.2; the path is unchanged on
+mainline.
+
+Fixes: 5478f9ba9a34 ("CIFS: Add session setup/logoff capability for SMB2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Replaced the missing min-PDU-length table lookup with sizeof(struct smb2_sess_setup_rsp) and adapted the offset/length check in the rawntlmssp negotiate path to the tree's older code without boff or smb_EIO1. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/lib/macsec_fs.c        | 38 ++++++++++++-------
- 1 file changed, 24 insertions(+), 14 deletions(-)
+ fs/smb/client/smb2misc.c | 15 +++++++++++++++
+ fs/smb/client/smb2pdu.c  | 12 ++++++++++--
+ 2 files changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
-index 3d2473d9f3eac..41cf27867fa85 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
-@@ -768,13 +768,9 @@ static int macsec_fs_id_add(struct list_head *macsec_devices_list, u32 fs_id,
- 	return err;
- }
+diff --git a/fs/smb/client/smb2misc.c b/fs/smb/client/smb2misc.c
+index 23320b794b177..7be338ad755b1 100644
+--- a/fs/smb/client/smb2misc.c
++++ b/fs/smb/client/smb2misc.c
+@@ -193,6 +193,21 @@ smb2_check_message(char *buf, unsigned int len, struct TCP_Server_Info *server)
+ 		return 1;
+ 	}
  
--static void macsec_fs_tx_del_rule(struct mlx5_macsec_fs *macsec_fs,
--				  struct mlx5_macsec_tx_rule *tx_rule,
--				  void *macdev)
-+static void macsec_fs_tx_free_rule(struct mlx5_macsec_fs *macsec_fs,
-+				   struct mlx5_macsec_tx_rule *tx_rule)
- {
--	macsec_fs_id_del(&macsec_fs->macsec_devices_list, tx_rule->fs_id, macdev,
--			 &macsec_fs->sci_hash, true);
--
- 	if (tx_rule->rule) {
- 		mlx5_del_flow_rules(tx_rule->rule);
- 		tx_rule->rule = NULL;
-@@ -795,6 +791,15 @@ static void macsec_fs_tx_del_rule(struct mlx5_macsec_fs *macsec_fs,
- 	macsec_fs_tx_ft_put(macsec_fs);
- }
- 
-+static void macsec_fs_tx_del_rule(struct mlx5_macsec_fs *macsec_fs,
-+				  struct mlx5_macsec_tx_rule *tx_rule,
-+				  void *macdev)
-+{
-+	macsec_fs_id_del(&macsec_fs->macsec_devices_list, tx_rule->fs_id, macdev,
-+			 &macsec_fs->sci_hash, true);
-+	macsec_fs_tx_free_rule(macsec_fs, tx_rule);
-+}
++	/*
++	 * A SESSION_SETUP response that asks for more processing carries a
++	 * security blob and is parsed as a normal reply. Do not let the
++	 * short-error path below accept a frame that cannot hold the fixed
++	 * response fields.
++	 */
++	if (command == SMB2_SESSION_SETUP_HE &&
++	    shdr->Status == STATUS_MORE_PROCESSING_REQUIRED &&
++	    len < sizeof(struct smb2_sess_setup_rsp)) {
++		cifs_server_dbg(VFS,
++				"%s: session setup response too short: %u < %zu\n",
++				__func__, len, sizeof(struct smb2_sess_setup_rsp));
++		return 1;
++	}
 +
- #define MLX5_REFORMAT_PARAM_ADD_MACSEC_OFFSET_4_BYTES 1
+ 	if (len < pdu_size) {
+ 		if ((len >= hdr_size)
+ 		    && (shdr->Status != 0)) {
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index a93421b8c3828..24863ba8a0926 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -1764,6 +1764,8 @@ SMB2_sess_auth_rawntlmssp_negotiate(struct SMB2_sess_data *sess_data)
+ 	if (rc)
+ 		goto out;
  
- static union mlx5_macsec_rule *
-@@ -887,7 +892,7 @@ macsec_fs_tx_add_rule(struct mlx5_macsec_fs *macsec_fs,
- 	goto out_spec;
- 
- err:
--	macsec_fs_tx_del_rule(macsec_fs, tx_rule, macsec_ctx->secy->netdev);
-+	macsec_fs_tx_free_rule(macsec_fs, tx_rule);
- 	macsec_rule = NULL;
- out_spec:
- 	kvfree(spec);
-@@ -1652,15 +1657,11 @@ static void macsec_fs_rx_ft_put(struct mlx5_macsec_fs *macsec_fs)
- 	macsec_fs_rx_destroy(macsec_fs);
- }
- 
--static void macsec_fs_rx_del_rule(struct mlx5_macsec_fs *macsec_fs,
--				  struct mlx5_macsec_rx_rule *rx_rule,
--				  void *macdev, u32 fs_id)
-+static void macsec_fs_rx_free_rule(struct mlx5_macsec_fs *macsec_fs,
-+				   struct mlx5_macsec_rx_rule *rx_rule)
- {
- 	int i;
- 
--	macsec_fs_id_del(&macsec_fs->macsec_devices_list, fs_id, macdev,
--			 &macsec_fs->fs_id_hash, false);
--
- 	for (i = 0; i < RX_NUM_OF_RULES_PER_SA; ++i) {
- 		if (rx_rule->rule[i]) {
- 			mlx5_del_flow_rules(rx_rule->rule[i]);
-@@ -1678,6 +1679,15 @@ static void macsec_fs_rx_del_rule(struct mlx5_macsec_fs *macsec_fs,
- 	macsec_fs_rx_ft_put(macsec_fs);
- }
- 
-+static void macsec_fs_rx_del_rule(struct mlx5_macsec_fs *macsec_fs,
-+				  struct mlx5_macsec_rx_rule *rx_rule,
-+				  void *macdev, u32 fs_id)
-+{
-+	macsec_fs_id_del(&macsec_fs->macsec_devices_list, fs_id, macdev,
-+			 &macsec_fs->fs_id_hash, false);
-+	macsec_fs_rx_free_rule(macsec_fs, rx_rule);
-+}
++	u16 blen = le16_to_cpu(rsp->SecurityBufferLength);
 +
- static void macsec_fs_rx_setup_fte(struct mlx5_flow_spec *spec,
- 				   struct mlx5_flow_act *flow_act,
- 				   struct mlx5_macsec_rule_attrs *attrs,
-@@ -1837,7 +1847,7 @@ macsec_fs_rx_add_rule(struct mlx5_macsec_fs *macsec_fs,
- 	return macsec_rule;
+ 	if (offsetof(struct smb2_sess_setup_rsp, Buffer) !=
+ 			le16_to_cpu(rsp->SecurityBufferOffset)) {
+ 		cifs_dbg(VFS, "Invalid security buffer offset %d\n",
+@@ -1771,8 +1773,14 @@ SMB2_sess_auth_rawntlmssp_negotiate(struct SMB2_sess_data *sess_data)
+ 		rc = -EIO;
+ 		goto out;
+ 	}
+-	rc = decode_ntlmssp_challenge(rsp->Buffer,
+-			le16_to_cpu(rsp->SecurityBufferLength), ses);
++	if ((u32)le16_to_cpu(rsp->SecurityBufferOffset) + blen >
++	    sess_data->iov[0].iov_len) {
++		cifs_dbg(VFS, "%s: invalid security buffer length: %u\n",
++			 __func__, blen);
++		rc = -EINVAL;
++		goto out;
++	}
++	rc = decode_ntlmssp_challenge(rsp->Buffer, blen, ses);
+ 	if (rc)
+ 		goto out;
  
- err:
--	macsec_fs_rx_del_rule(macsec_fs, rx_rule, macsec_ctx->secy->netdev, fs_id);
-+	macsec_fs_rx_free_rule(macsec_fs, rx_rule);
- 	macsec_rule = NULL;
- out_spec:
- 	kvfree(spec);
 -- 
 2.53.0
 
