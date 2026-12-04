@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381333;
-	b=WW5j3aKNHg5drtYAentBEHurzS7nR33ec3IS4NR1XHJC0PaY0Jyi6dtOJzDSg5e5rp1S
-	 WDw+Q/VWsb9xDuPLHvGjddGv/hLmoGC9AzP09fALpUovMC8mUaF9+jBszng1Iow02Gn32
-	 uswpF/Ro1ft7Elytx4y2q05uCq2/gZspCCVtOsRQCwzFmq9gp/PhdnDC6Pt+MRCASzTh2
-	 OqBnGV1c3NK9+Q2Hs+sxPprbVMP0qR9I95u12wkGjzXhSwlSVR8uHndzTX1ycixLsmhxy
-	 ZCIk1NTOaTLmu7yH/TtdHowb2YwkzQN0C+snOEUNqft1Mdxra+VbbIjmnT4Qn6SMLZw==
+	t=1796381335;
+	b=I+E/QH6gB7di9LFFWdoP3CI4Tconx9RVgZhJnVbaCEVkaPKt/UJ+Fa2O18gcnQJGJfjD
+	 rzyZOt1vY9I4C0bAZMQ5APpk3yu0ZxHZUY2UjmMWQFvd1up5qMG3MfDxDKXtwzq/1COpZ
+	 f4UquWvYlgvhC6HG2NxDuV3K0PhTv8CjDRgLwfW3st1DJ16cjfP7WxHXCUR0A7QIcc8c5
+	 NlTRjO+eWN2LfXum4b9/LWlBY1rHYxEAsecbNBy87ltQFISGdnfH56r6cyC76JkuVSdSD
+	 Zkm5J1sA7spNrdL5Gp7ecV48d0VfCG48FCRaJC7vXUEkiQiY0CJ9TcRuBHXzdce/yLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4aEsAZMjSA9dk37ikN0ggxRhE83WQtvLKV3BWtzFI30=;
-	b=miVwaKXfLcEWP27YEUNKOX3cjSmSXoLb/LTl5Y4qYhQ4mVUznfG6oTjTafW2cMaA0rB6
-	 pFu/TKiDcWzvKxnX5FH7i1UMdQUfzLMd97+t8fmLyTArmT8EAEG+yCE5mdkQgjtT27zzt
-	 kQN55ZsSFozEkS0prOBPqPSAeoyIY1zhRY+0hxDtBd6AG3LfH8Jcdg6E94tBh9dDxuItM
-	 NWkZgCo1akihaYG7BfYtiKCUe84ZKZuGso1G17BweeJPcihjZtCql4llmlNj9ViDv1qoq
-	 IPwQ+d24JUPVI86U0Y3k5WdDedqZq9I2Tj+20PzGZAPPm2omVjVHXT1fStguQc4Ilkw==
+	bh=A2+ixfaDPEtv50C2itqppN4R6/lw2kZQTZVEK+9vol0=;
+	b=pITOONs4kb6jcmd+QzDrXk+4IiFB6cCuj4v1jxkknRU5bKcjgf7CJqCqjXpa7A6JE9HN
+	 cV419jYUcErfGu41B/3Rba4SkIEQIgopAhh6FEvRAp6ciah0P6d5jBiQz+Y9RDDUNpipT
+	 IjEM7CyH/INWIvVaJR3EWNIoj/Pnp8qsFYgyLspAiwy37v9nEw4UIAMArodrE7653g/O5
+	 wlZRh9xncga+eErJCsqb60+BiR4VyTt+8eVHkirHfyLOHtAOT25R5vnvfBQ/JGfiXOWVc
+	 GAMRtD8iHkj8vGosmswbOyQQc3XPY33Ui/gMOX2X5MN/1YTsGkhLRWRzMX/bntbQpDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kdToEn0X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bRnhf69H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD54606A32F;
-	Fri,  4 Dec 2026 10:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3746606A32F;
+	Fri,  4 Dec 2026 10:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kdToEn0X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9301F000C2;
-	Fri,  4 Dec 2026 10:48:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bRnhf69H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2DF1F000CE;
+	Fri,  4 Dec 2026 10:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381333;
-	bh=4aEsAZMjSA9dk37ikN0ggxRhE83WQtvLKV3BWtzFI30=;
+	s=korg; t=1796381335;
+	bh=A2+ixfaDPEtv50C2itqppN4R6/lw2kZQTZVEK+9vol0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kdToEn0XWmBDlZFZci4dokZEClXlzWrs8/zGN7U/SJXs3U98vSCzNfcl9HRErw5RU
-	 wWeCBgFFxuUqwqU8APGeGdYi3rRjI792nOqAy4hHnMWm1Zit7BM7nsUZWOFuqswOPY
-	 NSZaqfgM2bKIT31jdx9NNvhvEO3JnVHQDNUcjER0=
+	b=bRnhf69HTI2IRb/OnUvQu3YtiybiTWIeoQqRNnC+xPaqjxq5MS6q14z4zrIxcyOO7
+	 nxQoLrJXoSZxvR+LDetEXy+xQl6LbBLifZwOJylsypI29A82+kOVTzT/upT/I/jrzs
+	 7srXcWYpOMZ+MFfAqhveQum88zDuv5bwUmzsoKZI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Brian Norris <briannorris@chromium.org>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 7.3 656/742] scsi: ufs: core: Keep clock-gating hold on failed W-LUN runtime resume
-Date: Fri,  4 Dec 2026 19:08:40 +0900
-Message-ID: <20261204100652.505232661@linuxfoundation.org>
+	Daejun Park <daejun7.park@samsung.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>
+Subject: [PATCH 7.3 618/742] xfs: break layouts before swapping extents
+Date: Fri,  4 Dec 2026 19:08:02 +0900
+Message-ID: <20261204100651.524763559@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,60 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Daejun Park <daejun7.park@samsung.com>
 
-commit 6da1bc55c060bec3163b0e6077f3ac9641f8100c upstream.
+commit 0d8026c7ac0c79a8ebe2942a3c3114c06aced734 upstream.
 
-1. __ufshcd_wl_suspend() takes one ufshcd_hold() reference and sets
-   hba->clk_gating.is_suspended while the UFS device W-LUN enters
-   RPM_SUSPENDED.
+XFS_IOC_SWAPEXT does not break pNFS layouts. A client can keep writing
+to blocks that the swap moved to the temporary file. xfs_fsr frees
+those blocks when it closes that file. The writes then land in whatever
+reuses them.
 
-2. Since commit eef1d74bf88f ("PM: runtime: Only set runtime_error on
-   suspend callback failures"), a failed runtime resume (for example
-   START STOP UNIT completing with an error) leaves the W-LUN in
-   RPM_SUSPENDED with power.runtime_error == 0, while
-   __ufshcd_wl_resume() already clears hba->clk_gating.is_suspended and
-   calls ufshcd_release().
+Lock with xfs_ilock2_io_mmap(), as the exchange-range ioctls do.
 
-3. The next W-LUN runtime resume runs __ufshcd_wl_resume() again without
-   an intervening suspend and calls ufshcd_release() a second time,
-   dropping a reference it does not own and underflowing
-   hba->clk_gating.active_reqs on UFSHCD_CAP_CLK_GATING hosts.
-
-Keep hba->clk_gating.is_suspended and the suspend hold across a failed
-W-LUN runtime resume, so the hold stays paired with the W-LUN
-RPM_SUSPENDED state and the next successful resume releases it.
-
-Fixes: eef1d74bf88f ("PM: runtime: Only set runtime_error on suspend callback failures")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Brian Norris <briannorris@chromium.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040002.2100002-1-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Fixes: 781355c6e5ae ("xfs: recall pNFS layouts on conflicting access")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ufs/core/ufshcd.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ fs/xfs/xfs_bmap_util.c |   10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -10608,8 +10608,14 @@ vendor_suspend:
- out:
- 	if (ret)
- 		ufshcd_update_evt_hist(hba, UFS_EVT_WL_RES_ERR, (u32)ret);
--	hba->clk_gating.is_suspended = false;
--	ufshcd_release(hba);
-+	/*
-+	 * A failed runtime resume leaves the W-LUN RPM_SUSPENDED, so keep
-+	 * is_suspended and the suspend hold for the next resume.
-+	 */
-+	if (!ret || pm_op != UFS_RUNTIME_PM) {
-+		hba->clk_gating.is_suspended = false;
-+		ufshcd_release(hba);
-+	}
- 	hba->pm_op_in_progress = false;
- 	return ret;
- }
+--- a/fs/xfs/xfs_bmap_util.c
++++ b/fs/xfs/xfs_bmap_util.c
+@@ -1554,9 +1554,9 @@ xfs_swap_extents(
+ 	 * page cache safely. Once we have done this we can take the ilocks and
+ 	 * do the rest of the checks.
+ 	 */
+-	lock_two_nondirectories(VFS_I(ip), VFS_I(tip));
+-	filemap_invalidate_lock_two(VFS_I(ip)->i_mapping,
+-				    VFS_I(tip)->i_mapping);
++	error = xfs_ilock2_io_mmap(ip, tip);
++	if (error)
++		return error;
+ 
+ 	/* Verify that both files have the same format */
+ 	if ((VFS_I(ip)->i_mode & S_IFMT) != (VFS_I(tip)->i_mode & S_IFMT)) {
+@@ -1762,9 +1762,7 @@ out_unlock_ilock:
+ 	xfs_iunlock(ip, XFS_ILOCK_EXCL);
+ 	xfs_iunlock(tip, XFS_ILOCK_EXCL);
+ out_unlock:
+-	filemap_invalidate_unlock_two(VFS_I(ip)->i_mapping,
+-				      VFS_I(tip)->i_mapping);
+-	unlock_two_nondirectories(VFS_I(ip), VFS_I(tip));
++	xfs_iunlock2_io_mmap(ip, tip);
+ 	return error;
+ 
+ out_trans_cancel:
 
 
