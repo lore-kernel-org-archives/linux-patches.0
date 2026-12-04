@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388828;
-	b=P+JWwSgszx7rlEjAbBP0w5/Sdp3+ERUcnq/GNGdnshGBDVyVe82Rp7GWTzbIL67wD82N
-	 yI60dA/cQRK6WKnPO1BwUF6HUJq8uRdQEA2bFpMV3B7EWJv9FxeanDrcpM4aBvE0Xhg/5
-	 UGURu0ClevI0zbyTOyKoYaJx/SfiMimG0B1Gd+X02bzMjB+sHSaTk4tff1q75bMYSKEe0
-	 aFqSUYuMg6S4J0vG++r5bkJd9oPcTKoTMWH5LZuGzvfSSHiX+86X3ewJE5TI7YDWfDuMr
-	 U/GGmQ9f2fx2UTIoQSY3vmiPWD8piZ7rJr9kQsh7wLnoxfxoSabP0v6BSImVa+Dj1Yw==
+	t=1796388830;
+	b=FsDJt9SXZ9ymsNJacCmHkd2c0psDzP+xKD+h0tugLFu38gL6QGDaiqED4IUEJQ+uO0Ld
+	 S57Av8FPF+zblEUk6JfQ393StKD+i6L/u7FoJ0lerjzO5rx/X+ITzIhOunSyMnEyIL2RA
+	 cnAYnRDdjewShhr+AWY6JbLulBm4n/STa+PWoHX5LZDMNcS8nK5skawbqJjyfWAVTkOl3
+	 +JEnEca70Pm17y3xad05mIRy2VKRlyCg89kh7LPbmoxTsHZf04T8Enrl1g1iuI7w77kYA
+	 pePVqmyvjpDMVea1M9BHNuzXcFzoTL827fpABfBtwYsFiUkpC5yAEaXsCkHDfKsh23w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388830;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mDEX0hL4nux764dHb9Ol/TGBJM9lyetGoO3OXKdaJY8=;
-	b=UqoLV0/3guSkLP/4tayU67WTzep9yYY5L1eklMXMz8wkVCsbu/HqekU57Hc5E5t5Kk3H
-	 U1zuCKNwZmfblMTIriulsnVSFeDtoQKUWdl2Id+FPYmZEZV7elodg/gVOBZCC7jtGWBaU
-	 5gw7rQMMJrKTK4ERT3dEGKm+c4wVGGNbyf3Fl6kbvgvSxAkdsveY9Qz3a6YVzecKewnKJ
-	 Vmp1OGOtWWvR8hJ31NOJ9rVL2lrp8V4Ji/hZ4F9Mwe7Dq2OxNYA4twk11KZHMQVhDPhf1
-	 auAe9Xy3KzvPSwBbuBk5h1TMOxJVO/zkQLnEqiLeXwKE7S/YfWfwnv4rbApX519NNZQ==
+	bh=SnSMsCjjt8tKTHpWkefOdAcU+s4pK0zcNkh7EtzgaOc=;
+	b=NXyw0IOIPRX13pGcM6tolkodxBO1mBaYGBKcbxDrZdtEzPN8QEmKm3wzmADvCuOejd8f
+	 zEH5M7oFFsvauQDO3h3Lc6mRa4sXTPgxW16HCUYMWgxz/KbFh5GSNqaKT8fsP2Yr/t7YT
+	 ofzt+4uVbYDHwIBXu66ZU7CSqT51JinGZAPkONdvcwNq/mtmXYOa/07b1aaPJ9DD8OR3n
+	 eqCqPPH9IeVS2ISqvDcBjJ8hppP9m511OFWMkDgBuwgK7/KEfcXDWSWqV6ZpPX9b9PCw5
+	 K7cW3+w6ozKApfZtPlJV+U6xX7gyt7TZFhhS2xzmvi/A1cWc/JJGfgBWek7i9UNW9ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dc6lMZ2k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CzJKx0fg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70867606A32C;
-	Fri,  4 Dec 2026 12:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4494606A336;
+	Fri,  4 Dec 2026 12:53:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dc6lMZ2k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E4A11F00897;
-	Fri,  4 Dec 2026 12:53:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CzJKx0fg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B1F61F000CE;
+	Fri,  4 Dec 2026 12:53:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388828;
-	bh=mDEX0hL4nux764dHb9Ol/TGBJM9lyetGoO3OXKdaJY8=;
+	s=korg; t=1796388830;
+	bh=SnSMsCjjt8tKTHpWkefOdAcU+s4pK0zcNkh7EtzgaOc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dc6lMZ2kSt+dQjuxHbQSVe7GvtBxEuQaGHLtxc1QE/A10B/G0hMJLTQ1Xf9TMwkgU
-	 LUn6Snf/E3wEWz5dekaLVITz/jtnbGG/mTXvyx0lm4DHFgtVKtdN2C/3vHI4UGKz0y
-	 BZOCQkuU0ycxTbLf6zPetm3OSbos9j4YR9NgAPnk=
+	b=CzJKx0fgBmK1/cRJ1xYZaaf8IucQmGkmMVisFWgZztJVLdpmmsTDFfFd4ZdslfUhN
+	 meRlTerI0xcbf4RtDTkz08ypogxIQ19HICcMJSKcaKRNoVbYB5CH9T/YFRdLy2fAeD
+	 ahoc0wGDRF3xEEYri2+QGQYGGvVanrcMD+gnXlGs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Julian Anastasov <ja@ssi.bg>,
 	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0768/1059] ipvs: read flags and seqs in master atomically
-Date: Fri,  4 Dec 2026 19:04:59 +0900
-Message-ID: <20261204100703.901229257@linuxfoundation.org>
+Subject: [PATCH 6.1 0769/1059] ipvs: honor the overload state and do not enter it forever
+Date: Fri,  4 Dec 2026 19:05:00 +0900
+Message-ID: <20261204100703.927326070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,95 +70,231 @@ Content-Transfer-Encoding: 8bit
 
 From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit aa9afc79f57ba5ef4385aa85cfb7dd50d5c484f6 ]
+[ Upstream commit 567ca80d77baf4c9ab635865375956084c8bb52a ]
 
-After we fixed the double read of cp->flags in the master with
-commit 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
-Sashiko reports that we should also read the cp->flags and the seqs
-atomically. So if the SEQ_MASK is set, re-read the flags and the
-seqs under cp->lock to provide a snapshot when sending the sync
-message.
+Sashiko warns that we may enter the dest overload state forever
+if setting the u_threshold to 1 races with the ip_vs_unbind_dest()
+call for the last connection for dest. The problem is that we
+prefer ip_vs_unbind_dest() to avoid using locks while reading the
+threshold.
 
-Fixes: 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
+To avoid the race, add a smp_mb() in __ip_vs_dest_update_overload()
+that is paired with the atomic_fetch_dec() in ip_vs_unbind_dest()
+which allows to re-read the totalconns and to leave the overload
+state if we are below l_threshold_val.
+
+Also, remove the overload parameter from ip_vs_dest_update_overload()
+because we just need to know the current state while deciding
+which threshold ranges to use. This ip_vs_dest_is_overloaded() check
+can be in __ip_vs_dest_update_overload() instead.
+
+To avoid ip_vs_bind_dest() to enter lock just to initialize
+u_threshold_val to INT_MAX, do it in ip_vs_new_dest().
+
+The LBLC and LBLCR schedulers do not honor the global overload state
+for cached dests, so add a ip_vs_dest_is_overloaded() check for
+the situations where we may fallback from overloaded dest (LBLC and
+LBLCR) or when we hit a cached dest (LBLC).
+
+Also, move the ip_vs_dest_set_min() call in LBLCR after the
+ip_vs_dest_set_erase() call that removes the most-loaded
+server because due to races we may work with dest that is
+in process of removing, i.e. ip_vs_dest_set_min() and
+ip_vs_dest_set_max() may return same dest.
+
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261019150249.1879516-2-pablo%40netfilter.org
+Fixes: 3ba20137287f ("ipvs: fix more races around the overload flag")
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
 Signed-off-by: Julian Anastasov <ja@ssi.bg>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_sync.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ include/net/ip_vs.h              |  2 +-
+ net/netfilter/ipvs/ip_vs_conn.c  |  4 ++--
+ net/netfilter/ipvs/ip_vs_ctl.c   | 30 ++++++++++++++++++------------
+ net/netfilter/ipvs/ip_vs_lblc.c  |  8 +++++---
+ net/netfilter/ipvs/ip_vs_lblcr.c | 13 +++++++------
+ 5 files changed, 33 insertions(+), 24 deletions(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
-index 619bdec29aa6a..5a0bca1330a7e 100644
---- a/net/netfilter/ipvs/ip_vs_sync.c
-+++ b/net/netfilter/ipvs/ip_vs_sync.c
-@@ -540,6 +540,7 @@ static int ip_vs_sync_conn_needed(struct netns_ipvs *ipvs,
- static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
- 			       int pkts)
- {
-+	struct ip_vs_sync_conn_options opts;
- 	struct ip_vs_sync_mesg_v0 *m;
- 	struct ip_vs_sync_conn_v0 *s;
- 	struct ip_vs_sync_buff *buff;
-@@ -558,6 +559,14 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
- 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
- 		return;
+diff --git a/include/net/ip_vs.h b/include/net/ip_vs.h
+index 49e0dd79592a6..20206d033392f 100644
+--- a/include/net/ip_vs.h
++++ b/include/net/ip_vs.h
+@@ -1484,7 +1484,7 @@ static inline void ip_vs_dest_put_and_free(struct ip_vs_dest *dest)
+ 		kfree(dest);
+ }
  
-+	if (flags & IP_VS_CONN_F_SEQ_MASK) {
-+		/* Take atomic snapshot of flags and seqs */
-+		spin_lock_bh(&cp->lock);
-+		flags = cp->flags;
-+		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
-+		spin_unlock_bh(&cp->lock);
-+	}
-+
- 	spin_lock_bh(&ipvs->sync_buff_lock);
- 	if (!(ipvs->sync_state & IP_VS_STATE_MASTER)) {
- 		spin_unlock_bh(&ipvs->sync_buff_lock);
-@@ -605,7 +614,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
- 	if (seq_mask) {
- 		struct ip_vs_sync_conn_options *opt =
- 			(struct ip_vs_sync_conn_options *)&s[1];
--		memcpy(opt, &cp->sync_conn_opt, sizeof(*opt));
-+		memcpy(opt, &opts, sizeof(*opt));
- 	}
+-void ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload);
++void ip_vs_dest_update_overload(struct ip_vs_dest *dest);
  
- 	m->nr_conns++;
-@@ -631,6 +640,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ /* Check if dest is in overloaded state */
+ static inline bool ip_vs_dest_is_overloaded(const struct ip_vs_dest *dest)
+diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+index dd6daa9e5d377..1208153ad6dd3 100644
+--- a/net/netfilter/ipvs/ip_vs_conn.c
++++ b/net/netfilter/ipvs/ip_vs_conn.c
+@@ -634,7 +634,7 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
+ 			atomic_inc(&dest->activeconns);
+ 		tc = atomic_inc_return(&dest->totalconns);
+ 		if (tc >= READ_ONCE(dest->u_threshold_val))
+-			ip_vs_dest_update_overload(dest, true);
++			ip_vs_dest_update_overload(dest);
+ 	} else {
+ 		/* It is a persistent connection/template, so increase
+ 		   the persistent connection counter */
+@@ -727,7 +727,7 @@ static inline void ip_vs_unbind_dest(struct ip_vs_conn *cp)
+ 			atomic_dec(&dest->activeconns);
+ 		tc = atomic_fetch_dec(&dest->totalconns);
+ 		if (tc <= READ_ONCE(dest->l_threshold_val))
+-			ip_vs_dest_update_overload(dest, false);
++			ip_vs_dest_update_overload(dest);
+ 	} else {
+ 		/* It is a persistent connection/template, so decrease
+ 		   the persistent connection counter */
+diff --git a/net/netfilter/ipvs/ip_vs_ctl.c b/net/netfilter/ipvs/ip_vs_ctl.c
+index d66dc47d3d870..691f7a3b6fe26 100644
+--- a/net/netfilter/ipvs/ip_vs_ctl.c
++++ b/net/netfilter/ipvs/ip_vs_ctl.c
+@@ -864,12 +864,12 @@ ip_vs_zero_stats(struct ip_vs_stats *stats)
+ 	spin_unlock_bh(&stats->lock);
+ }
+ 
+-/* Update overload flag based on number of dest conns and lower/upper
++/* Update overload state based on number of dest conns and lower/upper
+  * connection thresholds:
+- * - conns reach u_threshold and exceed it: set the flag
+- * - conns go below l_threshold (or 75% of u_threshold): clear the flag
++ * - conns reach u_threshold and exceed it: set the overload state
++ * - conns go below l_threshold (or 75% of u_threshold): clear the state
   */
- void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+-static void __ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload)
++static void __ip_vs_dest_update_overload(struct ip_vs_dest *dest)
  {
-+	struct ip_vs_sync_conn_options opts;
- 	struct ip_vs_sync_mesg *m;
- 	union ip_vs_sync_conn *s;
- 	struct ip_vs_sync_buff *buff;
-@@ -652,6 +662,13 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
- 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
- 		goto control;
- 	flags = READ_ONCE(cp->flags);
-+	if (flags & IP_VS_CONN_F_SEQ_MASK) {
-+		/* Take atomic snapshot of flags and seqs */
-+		spin_lock_bh(&cp->lock);
-+		flags = cp->flags;
-+		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
-+		spin_unlock_bh(&cp->lock);
-+	}
- 
- 	/* Sanity checks */
- 	pe_name_len = 0;
-@@ -753,9 +770,9 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
- 	if (seq_mask) {
- 		*(p++) = IPVS_OPT_SEQ_DATA;
- 		*(p++) = sizeof(struct ip_vs_sync_conn_options);
--		hton_seq(&cp->in_seq, (struct ip_vs_seq *)p);
-+		hton_seq(&opts.in_seq, (struct ip_vs_seq *)p);
- 		p += sizeof(struct ip_vs_seq);
--		hton_seq(&cp->out_seq, (struct ip_vs_seq *)p);
-+		hton_seq(&opts.out_seq, (struct ip_vs_seq *)p);
- 		p += sizeof(struct ip_vs_seq);
+ 	int conns;
+ 	u32 l, u;
+@@ -880,10 +880,18 @@ static void __ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload)
+ 		/* Low threshold defaults to 75% of upper threshold */
+ 		l = READ_ONCE(dest->l_threshold) ? : (u - (u >> 2));
+ 		conns = atomic_read(&dest->totalconns);
+-		if (conns >= (overload ? l : u)) {
++		if (conns >= (ip_vs_dest_is_overloaded(dest) ? l : u)) {
+ 			WRITE_ONCE(dest->u_threshold_val, INT_MAX);
+ 			WRITE_ONCE(dest->l_threshold_val, l);
+-			return;
++			/* Commit thresholds before repeating the check,
++			 * it is paired with atomic_fetch_dec() in
++			 * ip_vs_unbind_dest() to avoid entering the
++			 * overload state forever.
++			 */
++			smp_mb();
++			conns = atomic_read(&dest->totalconns);
++			if (conns >= l)
++				return;
+ 		}
  	}
- 	/* Handle pe data */
+ 
+@@ -891,10 +899,10 @@ static void __ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload)
+ 	WRITE_ONCE(dest->l_threshold_val, 0);
+ }
+ 
+-void ip_vs_dest_update_overload(struct ip_vs_dest *dest, bool overload)
++void ip_vs_dest_update_overload(struct ip_vs_dest *dest)
+ {
+ 	spin_lock_bh(&dest->dst_lock);
+-	__ip_vs_dest_update_overload(dest, overload);
++	__ip_vs_dest_update_overload(dest);
+ 	spin_unlock_bh(&dest->dst_lock);
+ }
+ 
+@@ -966,13 +974,10 @@ __ip_vs_update_dest(struct ip_vs_service *svc, struct ip_vs_dest *dest,
+ 
+ 	if (READ_ONCE(dest->u_threshold) != udest->u_threshold ||
+ 	    READ_ONCE(dest->l_threshold) != udest->l_threshold) {
+-		bool overload;
+-
+ 		spin_lock_bh(&dest->dst_lock);
+ 		WRITE_ONCE(dest->u_threshold, udest->u_threshold);
+ 		WRITE_ONCE(dest->l_threshold, udest->l_threshold);
+-		overload = ip_vs_dest_is_overloaded(dest);
+-		__ip_vs_dest_update_overload(dest, overload);
++		__ip_vs_dest_update_overload(dest);
+ 		spin_unlock_bh(&dest->dst_lock);
+ 	}
+ 
+@@ -1043,6 +1048,7 @@ ip_vs_new_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
+ 		u64_stats_init(&ip_vs_dest_stats->syncp);
+ 	}
+ 
++	dest->u_threshold_val = INT_MAX;
+ 	dest->af = udest->af;
+ 	dest->protocol = svc->protocol;
+ 	dest->vaddr = svc->addr;
+diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
+index ab497413ab2a3..2683abed45020 100644
+--- a/net/netfilter/ipvs/ip_vs_lblc.c
++++ b/net/netfilter/ipvs/ip_vs_lblc.c
+@@ -468,10 +468,11 @@ is_overloaded(struct ip_vs_dest *dest, struct ip_vs_service *svc)
+ 		struct ip_vs_dest *d;
+ 
+ 		list_for_each_entry_rcu(d, &svc->destinations, n_list) {
+-			if (atomic_read(&d->activeconns)*2
+-			    < atomic_read(&d->weight)) {
++			if (ip_vs_dest_is_overloaded(d))
++				continue;
++			if (atomic_read(&d->activeconns) * 2 <
++			    atomic_read(&d->weight))
+ 				return 1;
+-			}
+ 		}
+ 	}
+ 	return 0;
+@@ -508,6 +509,7 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
+ 
+ 		dest = en->dest;
+ 		if ((dest->cflags & IP_VS_DEST_CF_AVAILABLE) &&
++		    !ip_vs_dest_is_overloaded(dest) &&
+ 		    atomic_read(&dest->weight) > 0 && !is_overloaded(dest, svc))
+ 			goto out;
+ 	}
+diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
+index 69e961163d3ab..9ce0d95cf6572 100644
+--- a/net/netfilter/ipvs/ip_vs_lblcr.c
++++ b/net/netfilter/ipvs/ip_vs_lblcr.c
+@@ -631,10 +631,11 @@ is_overloaded(struct ip_vs_dest *dest, struct ip_vs_service *svc)
+ 		struct ip_vs_dest *d;
+ 
+ 		list_for_each_entry_rcu(d, &svc->destinations, n_list) {
+-			if (atomic_read(&d->activeconns)*2
+-			    < atomic_read(&d->weight)) {
++			if (ip_vs_dest_is_overloaded(d))
++				continue;
++			if (atomic_read(&d->activeconns) * 2 <
++			    atomic_read(&d->weight))
+ 				return 1;
+-			}
+ 		}
+ 	}
+ 	return 0;
+@@ -659,9 +660,6 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
+ 	if (en) {
+ 		en->lastuse = jiffies;
+ 
+-		/* Get the least loaded destination */
+-		dest = ip_vs_dest_set_min(&en->set);
+-
+ 		/* More than one destination + enough time passed by, cleanup */
+ 		if (atomic_read(&en->set.size) > 1 &&
+ 		    time_after(jiffies, en->set.lastmod +
+@@ -677,6 +675,9 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
+ 			spin_unlock_bh(&svc->sched_lock);
+ 		}
+ 
++		/* Get the least loaded destination */
++		dest = ip_vs_dest_set_min(&en->set);
++
+ 		/* If the destination is not overloaded, use it */
+ 		if (dest && !is_overloaded(dest, svc))
+ 			goto out;
 -- 
 2.53.0
 
