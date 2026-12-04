@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381582;
-	b=odFBiiXMyKTiStjsQIePQHSlQF+fwcx1dr5DqNS+OQJBTqr2HrY7LjpvgcdtGdyduBo2
-	 /tOsPh9mVTJ882iN7P+GSHzzlO3YMAVJIhf0R9YjNKxSkHJQyGSZSN8teIo+FWSKT5U0j
-	 +nBXSU95TYKodvhz/OlLHLha22r0j7H7Hd/Gp/qo/8+NRwhVoRdogwc3tgj/uXhrQsRLv
-	 C5B+pFJINQWQzMQ7/LwSvZwfA/xiKAF/Db6Nx1HL1LJayscBWwe8O4SB9/ugKPmiUJAhL
-	 kGWi0r4upG3ftOkY+hpXVI1rmlYtcEvH/OJsItRV0APqcpBqwTFJ0WaOogw0ROoC3oA==
+	t=1796381584;
+	b=aee5OmpfMVG/lN7hmpKpCSRois9o3fZYNS3mrdRPz2WN9V5jNlEb8zkOi7CR4/++7qG1
+	 H3/0c5qVwBUbu9P3Lz7WOyl5Wb7kSZT6vVNQ12v5+xktBQW0WuiVvXKDGKPyirAQLOsbx
+	 ckfG1T3nwSQ/bxIbSHXz8ZhtYN8bRk703xcJuwaHswIBhYi2wfcRglPSDl/UMsY4rUoDT
+	 dAmNjtRx+Tfpbz43jdFdcIzJ5zC+aU44srumNz54KZHWq5KW/mB9A+RSuHDyyp/KpDhuj
+	 0dGDpIeuqsYTpRfPCOLsNTDCgmdADnuTFVckjySJmwwXhBiMK2DQGFU4FWCNvrZwAag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381584;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CT013TePqQCo2IEMDNbfKnXAua2qYi+ThqHQAq1sTeQ=;
-	b=ZcDt8uMXgXj7+xpszxb4GyJsYdycvjbtb+5rfQ4EklYh33yqwHSI/qp/jVt84GxHaLOI
-	 LlN3g1aQbn+th6R7g6VEz+TV9GQBVZ7qQAD0bWw+SoGS/hdvJAJdsEE0hyr6SMYSQdAzR
-	 WVBQ9Idjr/2jYRDfLu5viisdpCDSBu6hqdw6juFLlERH+caIoT3RGFX74pAthU3rdjLRJ
-	 IAy8He3wi68inqhy/9RoljU/0Xkm5wFxQkK9UIQRf0diSBW3SRjE3DJmayPXlwZ4FKR4U
-	 ppD0Glkx+ZDuQHoigABIRvbcHVx+Tt5+pF8kJG9qoh4Xma6YCPiZL9lyR4/D6eobwVQ==
+	bh=YUqpximJYBRL2BvW5TD/v78bNiSlW4Hlg4NJ0ALJhN4=;
+	b=XRJGsh07soKOA/rFv5WtqAjXW0/xpntgBM3udhTkaOK/gFF/BYl3hwzvHwUDvSixLpWf
+	 yOOc7UR89B2CVX8/AwVL2CfLVPGIEyUlDyki9v+q2AvScjSvwFZO8KLHphgtIvsnUMfGm
+	 uffSJ682uAkwULIQkEWjTMbPbPV0pDIDhyIGJoIBRf9sBv5PwSr/skSRwGJyETd5J9u+I
+	 IqZ/nKcVpycYAcG/V+9DtST3Pi80iE4F5ZTESC3dvyAS8WhzUQDnEzeFMWB2QvM75PX0m
+	 jul8rk6ZChO5vO51zEKT9ME/czoLRzbljI7q/bXfyASBFGGGKBYXnVLCGrWEHG5pjbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1pPP5Tqu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ixNVX7qc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A729606A322;
-	Fri,  4 Dec 2026 10:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7371B606A322;
+	Fri,  4 Dec 2026 10:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1pPP5Tqu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9733A1F000C2;
-	Fri,  4 Dec 2026 10:53:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ixNVX7qc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF471F00897;
+	Fri,  4 Dec 2026 10:53:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381582;
-	bh=CT013TePqQCo2IEMDNbfKnXAua2qYi+ThqHQAq1sTeQ=;
+	s=korg; t=1796381584;
+	bh=YUqpximJYBRL2BvW5TD/v78bNiSlW4Hlg4NJ0ALJhN4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1pPP5TquEum2BpK5CQJlXkp6Hpqy+RqKj7mDjljwYuFnutiPQEEKGSmlpQR4lJC06
-	 uC8x1KTnHYQmDQSUK5Yt29kVF0a3tCQ9heQ7lvRf8FHvnVuPlbW4VMhfTWB3vXdI9n
-	 b8/zrVLT54n8eXSbc/nInMo/Vu5JfW2UmucfYL3Y=
+	b=ixNVX7qc6AaEtprsut0HLjyR4dHLWBALv4ldTIIYMfL0ejUrPhYmb/b8IZrvu32LQ
+	 dKP7V/GYgv/OniaRccDFWMIGNrjfc7LgCoQCmUBm2adicKyHeXDVTY68SKopWkNBXb
+	 Vu36QjhPn3fi6AfHrLArNuJSftCdQul2zoPClFzs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
 	Amir Goldstein <amir73il@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 086/703] ovl: do not read the flags of a put upper dentry in lookup
-Date: Fri,  4 Dec 2026 18:59:45 +0900
-Message-ID: <20261204100630.022709816@linuxfoundation.org>
+Subject: [PATCH 6.18 087/703] ovl: fix leak of lowerdata redirect on ovl_get_inode() failure
+Date: Fri,  4 Dec 2026 18:59:46 +0900
+Message-ID: <20261204100630.051503137@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,56 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 From: Amir Goldstein <amir73il@gmail.com>
 
-[ Upstream commit 7031366be218f291592a7ad38bc34a7cd1459737 ]
+[ Upstream commit f1b7e5534854043077bb72afc8d87ad1e0b283e0 ]
 
-ovl_lookup_layers() passes ctx->upperdentry to ovl_get_inode(), which
-takes over the reference. If an overlay inode for the upper inode is
-already cached, as for a second hard link, ovl_get_inode() puts the
-dentry and returns the cached inode. ovl_lookup_layers() then passes
-the put dentry to ovl_dentry_init_reval(), which reads its d_flags.
+ovl_lookup_layers() moves d->redirect into oip.lowerdata_redirect and
+clears d->redirect before calling ovl_get_inode().  When ovl_get_inode()
+fails, it does not free oip.lowerdata_redirect, and ovl_lookup() frees
+the already cleared d->redirect, so the lowerdata redirect string is
+leaked.
 
-With a local upper fs the put dentry usually stays in the dcache, but
-with a FUSE upper whose entry has timed out, dput() kills it, so this
-is a use-after-free.
+Clear d->redirect only after ovl_get_inode() has succeeded, like
+d->upperredirect, so that ovl_lookup() frees it on failure.
 
-Fix this by taking the revalidate flags from the upper dentry of the
-overlay inode, which is the one that ovl_dentry_revalidate_common()
-revalidates.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-986db859-840c-479d-944c-b9c43b93377e
-Fixes: bccece1ead36 ("ovl: allow remote upper")
+Fixes: 2b21da920866 ("ovl: prepare to store lowerdata redirect for lazy lowerdata lookup")
+Closes: https://sashiko.dev/#/bug/linux-dabbd363-9c71-4915-af72-e2b5e75fa58e
 Cc: stable@vger.kernel.org
 Signed-off-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/overlayfs/namei.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ fs/overlayfs/namei.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
-index 0ec6b9b3c4baa..2c962a53cc59e 100644
+index 2c962a53cc59e..2903f17cfdf91 100644
 --- a/fs/overlayfs/namei.c
 +++ b/fs/overlayfs/namei.c
-@@ -1390,9 +1390,17 @@ static int ovl_lookup_layers(struct ovl_lookup_ctx *ctx, struct ovl_lookup_data
+@@ -1375,15 +1375,16 @@ static int ovl_lookup_layers(struct ovl_lookup_ctx *ctx, struct ovl_lookup_data
+ 		};
  
- 		if (metacopy_size > OVL_METACOPY_MIN_SIZE)
- 			ovl_set_flag(OVL_HAS_DIGEST, ctx->inode);
--	}
+ 		/* Store lowerdata redirect for lazy lookup */
+-		if (ctx->ctr > 1 && !d->is_dir && !ctx->stack[ctx->ctr - 1].dentry) {
++		if (ctx->ctr > 1 && !d->is_dir && !ctx->stack[ctx->ctr - 1].dentry)
+ 			oip.lowerdata_redirect = d->redirect;
+-			d->redirect = NULL;
+-		}
  
--	ovl_dentry_init_reval(dentry, ctx->upperdentry, OVL_I_E(ctx->inode));
-+		/*
-+		 * ovl_get_inode() puts ctx->upperdentry if it finds a cached
-+		 * inode, e.g. for another hard link, so use the upper dentry
-+		 * of the inode.
-+		 */
-+		ovl_dentry_init_reval(dentry, ovl_i_dentry_upper(inode),
-+				      OVL_I_E(inode));
-+	} else {
-+		ovl_dentry_init_reval(dentry, NULL, NULL);
-+	}
+ 		inode = ovl_get_inode(dentry->d_sb, &oip);
+ 		if (IS_ERR(inode))
+ 			return PTR_ERR(inode);
  
- 	return 0;
- }
++		if (oip.lowerdata_redirect)
++			d->redirect = NULL;
++
+ 		ctx->inode = inode;
+ 		if (ctx->upperdentry && !uppermetacopy)
+ 			ovl_set_flag(OVL_UPPERDATA, ctx->inode);
 -- 
 2.53.0
 
