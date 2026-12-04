@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379538;
-	b=h9IBs+CFC8es7kNMHiOAGXYdjzt/UAwWwanbZVvI8Y46W72sfM1HgkxbXQJ3uAUWyvol
-	 xxvr08Q5RIKAhHblbVPF3TpdYYpvo1AsZjj2zz77fKkf9O41BlyKaLkD+9zh3UBsDM56F
-	 O2i0eUxTqT6Y0Ut0YW7c4hfVdMCW0cA5Mbe5P7gT1UtZaVkiDa/XPpg3jeS5Nwp4XRG6b
-	 Js/Am9vWCK4SKwSHqkEDMGmO0/1YUFLoQdLLvsinBFbKLMo6LJ1yh+PEIYrv9Qa/dSb5c
-	 b79Mf6JbcE+v+tXYl+s+m+spTdDqOEKEvwjZLaX+ITbj2NjFD+/P8FgfqyvMnwC1uVw==
+	t=1796379540;
+	b=DTwQAF2mUIg/oTuM2a+ri0E+oAlNfWMIvPhEkhRQKaH531rMVM0D/9yaG62eHBqb0SM0
+	 NADbaaxdfTWxHxn+EZmAn2fE4P0KS+tD5WErgzb6iMhsOLQBieRn4IV3GgrUk1A6se9Eb
+	 h0ZwrExN6sEQAP42UYjWJ8VzmKZVXpbxu3tWLwhhmNW7Zq/ACunjJV+nBNctvsF6Imo30
+	 XqbIgBo79rumFLVkGyfSU8id8wrpvaEfXBIRNF5ByTyqtcMv7jWz7jWg5VctQHfVNUto+
+	 9ZOtXTiQhF2lhBqaT8AtkE1KqxHuSwF7xpmOAWp39ESpFW1Pmg7PpKCqoZi1IOmyzdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379540;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DwJkAx3RVyFvif2E21wLWzAWBN7DZEDit9sWEhU490Y=;
-	b=fm3EVGOUHqI40lS7AidbiL0vpiPbwTdH1euQHe9m1MaaMF10LM5mo635Qe/CX3ZAJsyy
-	 37BAId5y2ZAktQ0dV1+7RZJv/kQj32hBsv6kRDmg7fNAWqikrVvXkl8yngF6oPPgjjRtK
-	 QlsVFM6qxIHe6z40Q3sFNYAJzovffrUztq9fJ3+r2uUWiJiJy6toq38wR/DJ9+KenPAPD
-	 HYiFOv1F6tA94MOaea4LPr4eJbtADyc04/+R71gs8vhNlL8HUfDbDom1c4inyh5Dnd2pU
-	 e4VCc1s/ITXXsDoNQSkWvmh1/4Ibh9fVlb8k1HniAQkLuPiFMkx3yui/efNzVxMrJXw==
+	bh=Nu+qJPh+Ei90jAEkQE4na83Sv/2iIAAcLyrwnJTGWF0=;
+	b=icD6K3P5VzbG84OJD1nmdDug072dbK6YOS4tOLVGNCh8542dVZJ1Ks8vkgvkFh4SUBml
+	 V0TK9esJ9woGZhnx1hWCfo6igGE6GCC18rXP059X/P+WUT093HfjXVwNmiZVQRbmDksYe
+	 mR4S47wGOaF0YqP42vgmCn15GORhexxTtlkHWx7np5uIRl43+66VwdCdFPlxZbkcgNcuU
+	 8dIY2+i1CmQc/yxp87ZRldsj2b2r3QJJ9sk+YTfbZDNR2WF1g+VqMZv/MeE/qBky8GUjn
+	 BlE4QLw3s/TNYDqqMwvYF+H3rwHkNe/zFkx+L64sWVmcVH1G3N5mT5e48BLy6DlqN3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qa56Phd2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YtC/g6PN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86893606A322;
-	Fri,  4 Dec 2026 10:18:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18E0606A322;
+	Fri,  4 Dec 2026 10:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qa56Phd2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18501F000CE;
-	Fri,  4 Dec 2026 10:18:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YtC/g6PN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD4D1F000CE;
+	Fri,  4 Dec 2026 10:19:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379538;
-	bh=DwJkAx3RVyFvif2E21wLWzAWBN7DZEDit9sWEhU490Y=;
+	s=korg; t=1796379540;
+	bh=Nu+qJPh+Ei90jAEkQE4na83Sv/2iIAAcLyrwnJTGWF0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qa56Phd2vcjr6qXXUwqofbQvmqTauh/bFbwJHdgnERayQTWYMyYJ67rAQnhgm/OUg
-	 KAMJbVywGFS7OZxuWQepNsCWdOQUPzQbJ+fCOcy4dvDPk3zIhiN4zMF6ybQ0qq19Jl
-	 HdnVJUdmi8nZ2mw16krET7beiuY+W7/Hi+xCLKVU=
+	b=YtC/g6PN/rYaZuI1nNy0o5pUNA2Cy/6cjEz8Yt2i3etm2xVhg7M++9T26HZlQZEda
+	 rZmO62xog1lUeUmF/6z4c1cI2SwdMzca8dIppdzR9aKqYtM4y/b68prHLAJcqddHU9
+	 lR2Ga7FJHau8oNoSZQt4ogXJuqBq53nd2Xdf80Fg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zizhi Wo <wozizhi@huaweicloud.com>,
-	Jan Kara <jack@suse.cz>,
-	Christian Brauner <brauner@kernel.org>,
+	Nikolai Kalinin <nikolai@kalinidze.me>,
+	Vladimir Petrzhikovskii <vladimir@dfb.sh>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0011/1167] fs: aio: reject partial mremap to avoid Null-pointer-dereference error
-Date: Fri,  4 Dec 2026 18:50:38 +0900
-Message-ID: <20261204100702.341131534@linuxfoundation.org>
+Subject: [PATCH 6.6 0012/1167] virtio_net: check RX buffer length before DMA sync
+Date: Fri,  4 Dec 2026 18:50:39 +0900
+Message-ID: <20261204100702.366047091@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,96 +69,156 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zizhi Wo <wozizhi@huawei.com>
+From: Vladimir Petrzhikovskii <vladimir@dfb.sh>
 
-[ Upstream commit 3adf7ae18bf42601246031002287c103a27df307 ]
+[ Upstream commit 29dfa436bc488056a84ee423ba82336db453e2a6 ]
 
-[BUG]
-Recently, our internal syzkaller testing uncovered a null pointer
-dereference issue:
-BUG: kernel NULL pointer dereference, address: 0000000000000000
-...
-[   51.111664]  filemap_read_folio+0x25/0xe0
-[   51.112410]  filemap_fault+0xad7/0x1250
-[   51.113112]  __do_fault+0x4b/0x460
-[   51.113699]  do_pte_missing+0x5bc/0x1db0
-[   51.114250]  ? __pte_offset_map+0x23/0x170
-[   51.114822]  __handle_mm_fault+0x9f8/0x1680
-...
-Crash analysis showed the file involved was an AIO ring file. The
-phenomenon triggered is the same as the issue described in [1].
+An RX queue that uses the DMA API (rq->use_page_pool_dma, for example
+with VIRTIO_F_ACCESS_PLATFORM) syncs each received buffer with
+page_pool_dma_sync_for_cpu() using the length the device wrote to the
+used ring, and checks that length against the posted buffer only after
+the sync.
 
-[CAUSE]
-Consider the following scenario: userspace sets up an AIO context via
-io_setup(), which creates a VMA covering the entire ring buffer. Then
-userspace calls mremap() with the AIO ring address as the source, a smaller
-old_len (less than the full ring size), MREMAP_MAYMOVE set, and without
-MREMAP_DONTUNMAP. The kernel will relocate the requested portion to a new
-destination address.
+With SWIOTLB bouncing (swiotlb=force, or a confidential-computing
+guest), the sync copies from the shared bounce buffer into the guest's
+private page, so an oversized length also copies the bytes the device
+wrote past the posted buffer over the neighbouring page pool fragments.
+The later check drops the packet, but the copy has already happened. A
+malicious device, such as a host the confidential guest does not
+trust, can overwrite guest kernel memory next to an RX buffer with
+bytes it chooses, which is enough to take an unprivileged guest
+process to root.
 
-During this move, __split_vma() splits the original AIO ring VMA. The
-requested portion is unmapped from the source and re-established at the
-destination, while the remainder stays at the original source address as
-an orphan VMA. The aio_ring_mremap() callback fires on the new destination
-VMA, updating ctx->mmap_base to the destination address. But the callback
-is unaware that only a partial region was moved and that an orphan VMA
-still exists at the source:
+Check the length before the sync in the per-fragment loops.
+receive_buf() has to sync the header before the length check, because
+the mergeable error path reads num_buffers from it, so limit that sync
+to the posted length. A device that reports correct lengths sees no
+change.
 
-  source(AIO):
-  +-------------------+---------------------+
-  |  moved to dest    |  orphan VMA (AIO)   |
-  +-------------------+---------------------+
-  A                 A+partial_len        A+ctx->mmap_size
+The driver has synced with the device's length since
+commit 295525e29a5b ("virtio_net: merge dma operations when filling
+mergeable buffers"), at first in virtnet_rq_unmap(). Commit 24fbd3967f3f
+("virtio_net: add page_pool support for buffer allocation") moved the
+sync to the page_pool call sites that this patch changes, so the patch
+applies to v7.1 and later. Older kernels need a separate backport that
+limits the sync in virtnet_rq_unmap().
 
-  dest:
-  +-------------------+
-  |  moved VMA (AIO)  |
-  +-------------------+
-  B                 B+partial_len
+Found by an LLM code review agent auditing users of the DMA API; the
+fix and this changelog were also written with an LLM coding assistant
+and reviewed by us. Reproduced in QEMU with swiotlb=force and
+iommu_platform=on, a test-only device change that reports a used length
+64 bytes past the posted buffer and writes a marker there, and a guest
+kprobe module that reads the buffer after the sync: without this patch
+the marker reaches the guest page for small and mergeable buffers; with
+it the packets are dropped and counted in rx_length_errors. The
+virtio_net selftest basic_features.sh passes with and without mergeable
+buffers.
 
-Later, io_destroy() calls vm_munmap(ctx->mmap_base, ctx->mmap_size), which
-unmaps the destination. This not only fails to unmap the orphan VMA at the
-source, but also overshoots the destination VMA and may unmap unrelated
-mappings adjacent to it! After put_aio_ring_file() calls truncate_setsize()
-to remove all pages from the pagecache, any subsequent access to the orphan
-VMA triggers filemap_fault(), which calls a_ops->read_folio(). Since aio
-does not implement read_folio, this results in a NULL pointer dereference.
-
-[FIX]
-Note that expanding mremap (new_len > old_len) is already rejected because
-AIO ring VMAs are created with VM_DONTEXPAND. The only problematic case is
-a partial move where "old_len == new_len" but both are smaller than the
-full ring size.
-
-Fix this by checking in aio_ring_mremap() that the new VMA covers the
-entire ring. This ensures the AIO ring is always moved as a whole,
-preventing orphan VMAs and the subsequent crash.
-
-[1]: https://lore.kernel.org/all/20260413010814.548568-1-wozizhi@huawei.com/
-
-Signed-off-by: Zizhi Wo <wozizhi@huaweicloud.com>
-Link: https://patch.msgid.link/20260418060634.3713620-1-wozizhi@huaweicloud.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner <brauner@kernel.org>
+Fixes: 295525e29a5b ("virtio_net: merge dma operations when filling mergeable buffers")
+Cc: stable@vger.kernel.org
+Co-developed-by: Nikolai Kalinin <nikolai@kalinidze.me>
+Signed-off-by: Nikolai Kalinin <nikolai@kalinidze.me>
+Signed-off-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+Link: https://patch.msgid.link/20261110-b4-virtionet-rxlen-v2-1-6ec5aa0edf9f@dfb.sh
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ vladimir: 6.6.y has no page_pool RX buffers. A queue in premapped
+  mode (rq->do_dma) syncs small and mergeable RX buffers in
+  virtnet_rq_get_buf() with the length from the used ring, before any
+  length check. Limit that sync to the length of the posted buffer; the
+  existing checks then drop the packet. Tested with the reproducer
+  described above: without this patch the marker reaches the guest page
+  for small and mergeable buffers; with it the sync stops at the posted
+  length and the packets are counted in rx_length_errors. ]
+Signed-off-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/aio.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/virtio_net.c | 51 +++++++++++++++++++++++++++++++---------
+ 1 file changed, 40 insertions(+), 11 deletions(-)
 
-diff --git a/fs/aio.c b/fs/aio.c
-index 8a4d95a825678..a7309c2250138 100644
---- a/fs/aio.c
-+++ b/fs/aio.c
-@@ -369,7 +369,8 @@ static int aio_ring_mremap(struct vm_area_struct *vma)
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index b8a966f03ef65..acc6b5cdd7927 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -488,19 +488,32 @@ static unsigned int mergeable_ctx_to_truesize(void *mrg_ctx)
+ 	return (unsigned long)mrg_ctx & ((1 << MRG_CTX_HEADER_SHIFT) - 1);
+ }
  
- 		ctx = rcu_dereference(table->table[i]);
- 		if (ctx && ctx->aio_ring_file == file) {
--			if (!atomic_read(&ctx->dead)) {
-+			if (!atomic_read(&ctx->dead) &&
-+			    (ctx->mmap_size == (vma->vm_end - vma->vm_start))) {
- 				ctx->user_id = ctx->mmap_base = vma->vm_start;
- 				res = 0;
- 			}
+-static int check_mergeable_len(struct net_device *dev, void *mrg_ctx,
+-			       unsigned int len)
++/* Length of the mergeable buffer that add_recvbuf_mergeable() posted. */
++static unsigned int mergeable_ctx_to_buflen(void *mrg_ctx)
+ {
+-	unsigned int headroom, tailroom, room, truesize;
++	unsigned int headroom, tailroom, room;
+ 
+-	truesize = mergeable_ctx_to_truesize(mrg_ctx);
+ 	headroom = mergeable_ctx_to_headroom(mrg_ctx);
+ 	tailroom = headroom ? sizeof(struct skb_shared_info) : 0;
+ 	room = SKB_DATA_ALIGN(headroom + tailroom);
+ 
+-	if (len > truesize - room) {
+-		pr_debug("%s: rx error: len %u exceeds truesize %lu\n",
+-			 dev->name, len, (unsigned long)(truesize - room));
++	return mergeable_ctx_to_truesize(mrg_ctx) - room;
++}
++
++/* Length of the small buffer that add_recvbuf_small() posts. */
++static unsigned int small_buflen(const struct virtnet_info *vi)
++{
++	return vi->hdr_len + GOOD_PACKET_LEN;
++}
++
++static int check_mergeable_len(struct net_device *dev, void *mrg_ctx,
++			       unsigned int len)
++{
++	unsigned int buflen = mergeable_ctx_to_buflen(mrg_ctx);
++
++	if (len > buflen) {
++		pr_debug("%s: rx error: len %u exceeds buffer length %u\n",
++			 dev->name, len, buflen);
+ 		DEV_STATS_INC(dev, rx_length_errors);
+ 		return -1;
+ 	}
+@@ -654,11 +667,27 @@ static void virtnet_rq_unmap(struct receive_queue *rq, void *buf, u32 len)
+ 
+ static void *virtnet_rq_get_buf(struct receive_queue *rq, u32 *len, void **ctx)
+ {
++	struct virtnet_info *vi = rq->vq->vdev->priv;
++	void *buf_ctx;
++	u32 buflen;
+ 	void *buf;
+ 
+-	buf = virtqueue_get_buf_ctx(rq->vq, len, ctx);
+-	if (buf && rq->do_dma)
+-		virtnet_rq_unmap(rq, buf, *len);
++	if (!rq->do_dma)
++		return virtqueue_get_buf_ctx(rq->vq, len, ctx);
++
++	buf = virtqueue_get_buf_ctx(rq->vq, len, &buf_ctx);
++	if (!buf)
++		return NULL;
++
++	/* The device chooses *len. Sync only the buffer that was posted, so
++	 * that a larger *len cannot copy over the buffers next to it.
++	 */
++	buflen = vi->mergeable_rx_bufs ? mergeable_ctx_to_buflen(buf_ctx) :
++					 small_buflen(vi);
++	virtnet_rq_unmap(rq, buf, min(*len, buflen));
++
++	if (ctx)
++		*ctx = buf_ctx;
+ 
+ 	return buf;
+ }
+@@ -1914,7 +1943,7 @@ static int add_recvbuf_small(struct virtnet_info *vi, struct receive_queue *rq,
+ 
+ 	buf += VIRTNET_RX_PAD + xdp_headroom;
+ 
+-	virtnet_rq_init_one_sg(rq, buf, vi->hdr_len + GOOD_PACKET_LEN);
++	virtnet_rq_init_one_sg(rq, buf, small_buflen(vi));
+ 
+ 	err = virtqueue_add_inbuf_ctx(rq->vq, rq->sg, 1, buf, ctx, gfp);
+ 	if (err < 0) {
 -- 
 2.53.0
 
