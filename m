@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381322;
-	b=g2LJW66qzLfv94QBvyEMMLbFqcXtfwS4NbZ5zWW9iwaUHcjJ5VJWZROtlNXDDeDpF94a
-	 fl+Gn7rENjGhJb2GmLonP36cTzH72OpMozsjFJL2qa40xBadKaTmRkPqspVXrFqprsse6
-	 EhvKB+0945ZfxfTJj1sawUsp/vcQsJP8HGY7fJKU/gfge5dMxjHHVjQVZXO/h7iDZkl0e
-	 EhUjmlgHf8o2rlghRM+5ZdGpLp7KgBilOGqmvWas1dL9KSoYbZAqr/DNpwwrY0bm69ALg
-	 teSdJyXzO+FpzSGmwFKBKiZvVCvMlAP28on6l135mtS5aR3K4rgdb9ysFS+tzuqqEgQ==
+	t=1796381324;
+	b=5mTzrIi7rdcQNRPjmyrp2UeltkW9vHBJYy14ithODvTk17i46brwb7IGYFA5411IEM4t
+	 BXxVovWsV+DHyCVV3Ql+XiB/PYt1f+x5EBbNtkHLhH+3mAUrnzVK27GoGzhxMhfe4/gxc
+	 0ES8nWklSNlgGDpC2z7SkuF7O7hKjJLxUKcE3GK7/+3VvitLS07ghqqdqgnT3iDblCRLk
+	 bUbno6apbGv0ytK3W4NT16LY353roaKV32QLU2SBUlRSKQkSp8zJ+EwcGSK1e+0mdfgFh
+	 lMOTY3bPKrkP4Vh+aPcuGT6OtvQGPUvwpVPlZLMnENusGF6mzCcM4IMm5tHjtn1/9oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381324;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qvje8nJy8QFm3/9l2CdNHnE1W+jbwSKNcCcpgkQVmV8=;
-	b=DjuzEzCqNT99KqIM56ETeZNlWUhjZmXq+EO9/xge2Cb19+LkQKtbIx1l5qXen3t8W1Yq
-	 XcGA6Nbz49bxR4JHJIiEHI8fhEP73wpWzdV7f8LM+u3WzW0oRU0wTZGR6nthEBuglpbq+
-	 tb72R1I82ZtysmqlsuC+lH/csbVzndP3OnAXmHpB5tvm7g+5jBOJOyi5Svn6YOS6HrBG7
-	 nwWZKYKywhNCKZiIU2q5UNeHLNx1yFhYENwf3GUSOMlvGWoqyJnXSyBbAPtjgVm8FsX3Q
-	 G9JD9z6Q+hSAT7O+3pQbJEOeCa9mn1fPdV0mBfMmhBGkLnIe/DMO2gHWtE1/nbeJfYA==
+	bh=y11OVkVqOj5XrKzuNn8Z1x72GBKjvkrGJzrxr/uz7rg=;
+	b=vizD7I6nBTNszhfcwe9D5ay3liIgVuqaULcpyKYkkLSw4IcxG65hrPhkl8CbA0AO9zcY
+	 BvA9jHoclNDheNUT6+dwBggaW9chIrLSVenFHe0+BFRySFvlNMiNzW1J5uxA8rWIb/cEz
+	 WD4Jw4WmJcxjO9jS9OpxQ01gh5WrnfU4oLcITxl9lsrDJ4gPOnRQleVsPiZH6b9RZ/HlJ
+	 N9XDhHcE/Tc88iqbH9XSFhZ5elB34JC6ArFxBByS/IKkfWdu6HHNA8IN0cFQMKZro+Ifo
+	 aL5UmzY7S5VDVATbJYyZ6TYdGY8PkLqsYZmUuFqpQ++iPSyDGy+QKC0MW2Fj3fbG1mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2dWFQwFC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3z6much;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FBF606A322;
-	Fri,  4 Dec 2026 10:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87446606A332;
+	Fri,  4 Dec 2026 10:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2dWFQwFC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71E271F000C2;
-	Fri,  4 Dec 2026 10:48:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3z6much
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA6AA1F000C2;
+	Fri,  4 Dec 2026 10:48:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381321;
-	bh=qvje8nJy8QFm3/9l2CdNHnE1W+jbwSKNcCcpgkQVmV8=;
+	s=korg; t=1796381324;
+	bh=y11OVkVqOj5XrKzuNn8Z1x72GBKjvkrGJzrxr/uz7rg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2dWFQwFCMYgq7JUt5gS5m2oW5my5Ee4Bss3yOCAivMZEsg5NCPcpCA8JxivjwXm3Y
-	 u731OBIO0c/2taptxZc7RKPnLlib+dCioUwBWB7/L7LnovCauia+S2b55Q1Pbm3gyt
-	 axpZouG8W4AWrIdyy4L678+3tfe+BrKTuSNxg7bM=
+	b=A3z6muchvRCxNMjySf/j9s+bTbf1/zSJ7KCaotw8WUV7sqAeB8dzGhcxojLrkYemw
+	 Yxn4tYFJCPba3U2/jQU3DQ2fw79bNk3ltQqpZo7MSpi+Xp0OfDdv3X/xyZF/GrI+io
+	 SRkOEyEvg/TJVTyAJ8Gmg6d8H6/VnJHkAj3gSOE4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 7.3 652/742] scsi: target: Fix NULL pointer dereference in target_dev_alua_lu_gp_store()
-Date: Fri,  4 Dec 2026 19:08:36 +0900
-Message-ID: <20261204100652.406584870@linuxfoundation.org>
+	Ding Feng <dingf3ng@gmail.com>,
+	Damien Le Moal <dlemoal@kernel.org>
+Subject: [PATCH 7.3 617/742] zonefs: ignore RLIMIT_FSIZE above LLONG_MAX in zonefs_write_check_limits()
+Date: Fri,  4 Dec 2026 19:08:01 +0900
+Message-ID: <20261204100651.498960585@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,50 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Ding Feng <dingf3ng@gmail.com>
 
-commit fe5988e8708e1d42cb844bd9ac8f0a51388061fc upstream.
+commit fb5289b697c965581104bafdd875b969a1db3e79 upstream.
 
-Writing "NULL" to the alua_lu_gp attribute clears the ALUA LU group
-association of a device. The attribute can be written again after the
-association has already been cleared. In that case lu_gp_mem->lu_gp and
-lu_gp_new are both NULL, but the code still calls
-__core_alua_attach_lu_gp_mem(), which dereferences the NULL lu_gp pointer:
+zonefs_write_check_limits() follows generic_write_check_limits() and
+has the same problem: it stores rlimit(RLIMIT_FSIZE), an unsigned long,
+in a loff_t, so a soft limit between 2^63 and RLIM_INFINITY is negative
+and every write fails with -EFBIG and raises SIGXFSZ.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  ...
-  __core_alua_attach_lu_gp_mem
-  target_dev_alua_lu_gp_store
+Keep the limit unsigned and apply it only when it is at most LLONG_MAX,
+as the generic helper now does.
 
-Clearing an already cleared association is a no-op, so return early when
-there is no association left to clear.
-
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Fixes: ebfd68cd0c1e ("zonefs: Fix O_APPEND async write handling")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261026194955694FnXGoQ352dstLk5HPBqCG@zte.com.cn
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Assisted-by: Claude:claude-opus-5-5 Frama-C
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/target_core_configfs.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/zonefs/file.c |    9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
---- a/drivers/target/target_core_configfs.c
-+++ b/drivers/target/target_core_configfs.c
-@@ -2547,6 +2547,14 @@ static ssize_t target_dev_alua_lu_gp_sto
+--- a/fs/zonefs/file.c
++++ b/fs/zonefs/file.c
+@@ -407,15 +407,16 @@ static loff_t zonefs_write_check_limits(
+ {
+ 	struct inode *inode = file_inode(file);
+ 	struct zonefs_zone *z = zonefs_inode_zone(inode);
+-	loff_t limit = rlimit(RLIMIT_FSIZE);
++	u64 limit = rlimit(RLIMIT_FSIZE);
+ 	loff_t max_size = z->z_capacity;
  
- 	spin_lock(&lu_gp_mem->lu_gp_mem_lock);
- 	lu_gp = lu_gp_mem->lu_gp;
-+	if (!lu_gp && !lu_gp_new) {
-+		/*
-+		 * The LU group association has already been cleared, so
-+		 * there is nothing left to do.
-+		 */
-+		spin_unlock(&lu_gp_mem->lu_gp_mem_lock);
-+		return count;
-+	}
- 	if (lu_gp) {
- 		/*
- 		 * Clearing an existing lu_gp association, and replacing
+-	if (limit != RLIM_INFINITY) {
+-		if (pos >= limit) {
++	/* No file position reaches a limit above LLONG_MAX. */
++	if (limit != RLIM_INFINITY && limit <= LLONG_MAX) {
++		if (pos >= (loff_t)limit) {
+ 			send_sig(SIGXFSZ, current, 0);
+ 			return -EFBIG;
+ 		}
+-		count = min(count, limit - pos);
++		count = min(count, (loff_t)limit - pos);
+ 	}
+ 
+ 	if (!(file->f_flags & O_LARGEFILE))
 
 
