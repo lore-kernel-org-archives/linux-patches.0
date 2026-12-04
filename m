@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384443;
-	b=UWOmNUKxm1tkYkmEei4AIxxDCEn19zr8+DkuZt0mD3my9BYkGJRB4N2Kz/Dj7jtEMlgQ
-	 seLaItioRbFz/HQYrHBWhifZpN9L8mVLOtP4wOEXqSQOUmccQsGI++W+XCNcVTGs3BT6J
-	 7hjJOTfPnHxdhzyrt9eiZ/9N4KE+8Y+vWLjVHVUPvJunYIeeZigiVaB4QbGEa6vQVN6EG
-	 L5S/rh2nswZZ6a0M1d4oWpk7V+zif4LlgJMqLF6gNQ/boAN1fHUjL0Mo8g2zUR6k4auav
-	 IY5prXrwrSBhFoyI64dY/LauKugersCAnJLrdddp4zJnRZkCIl8uTzUn5tZUX2b98AA==
+	t=1796384445;
+	b=U7/zkiNQNLxS38zsAmIUul7KqVl1CWF9edP8DULyVF/OcY4eymwuzU9qt5qmF/1nx/z6
+	 GQR4F1vYcNnCRjK3WWb399/jsbJZ+IO0NRCOCxlJKFRLVCtuGmoIp3X/ZMLG7m6yiGVKS
+	 d8k8+6tGxRvWz+db1iuskCscf01TjWZP9cYnAhqHuxg9nJpojY99p/ir5JjUZyFrONM8V
+	 wUsG505LqOulixlZTR+6TGMSefJLt29HWEzKXnXvX9k0vijHpWGyGBUS8PPOHk1CFKlzx
+	 jyZ9H3j1mSgA+trl2jnIVcC4GHDCnc8j5oldfXXTUDoDiiHpudIMmf9R/6GHBQOgiPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384445;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FmmRaFpgnU/QC7hpZU1tGhs8/in1AXrW5nys9CO5SZE=;
-	b=JXJK0CBM8J6wkOjR6P05LRo3a4+b9Q9FwQIjSc0PUs0MLBkvRmCym36Q3GIHaOvhW0UZ
-	 vR6ZSs8a6fcxA/yxp7UG0eBJKOtgugFZKZ5074KNlMpH3phkfCzhok7jbDcw+r/sLtr+b
-	 7Zij7gJQ+i34urXCIY87lIxNa2BBmjtqKZ9hzY5iRHm0/7+Ojy1op0EgG4thibdOdAneX
-	 SGRxtuqw89wChdPmQkVrzIDN3tT+5wrq6x78QYvlJlx20zg81PZspTklF93BZ9W7EP4tp
-	 utJSgKG2M9c3l6pj08O9uB97SVaLBr5Sx6HYHN/8Z/gI36IdEJFiXBAPtng+uSgzgEw==
+	bh=/7JKuES6sSfSMHc16mf4/vTfXVhVyWqxLGlbQ3d0uHk=;
+	b=VshRTPQROkkSg7cEHUcpW6BpqhG+E7n/oSbbDjUaEgsFm9XXDhOJe+zsw/am9eW+H+Cy
+	 t5QQpixCWRW9wF9nN5dni9PCayIz3lU1s5kRct8YLTVGzUS4zdHOchtp4LXMeePoUl/Xt
+	 2g1XtsAH+79x2PpB0NMO4QpNIRjfPzEIzvHkx59BcHkYJ4rqe6iGO8Pm14j6tlK8+FiJJ
+	 ENOJwU2ZAvTD7Tm+cFg0kXOYhBbfxl+o8+HWdccZ7VxhPcPyFXrlfjs4xTSAO8mdvKLR8
+	 D3v6JsI6Z4HRxU1So8ze7T1bIwmQ6tvMl51p5c9iO3ip0CtxjvsSgT+yJ9jfoX8rwww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zd1JPtC8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="M90Om/B2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D1A606A322;
-	Fri,  4 Dec 2026 11:40:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F64606A322;
+	Fri,  4 Dec 2026 11:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zd1JPtC8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661FC1F000C2;
-	Fri,  4 Dec 2026 11:40:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M90Om/B2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE8B41F000CE;
+	Fri,  4 Dec 2026 11:40:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384442;
-	bh=FmmRaFpgnU/QC7hpZU1tGhs8/in1AXrW5nys9CO5SZE=;
+	s=korg; t=1796384445;
+	bh=/7JKuES6sSfSMHc16mf4/vTfXVhVyWqxLGlbQ3d0uHk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zd1JPtC8wUbFV0wdBp/LxdEgTJ1ooxe3B93pN88wJmr6bIFpkCe1iOyJNQTGEr+bb
-	 ItbcAz3d9Vuvl+u8dsU/pS7W8ZyFwElVxraUfB6gMqAzEMR8bcejDOm6J5QySbWiXb
-	 Y+2iCHw2ZCaoFGIWueoKcmkaNbdkk6V8i1K2fNiI=
+	b=M90Om/B2PKpk5rchbf7iytOw2t9nRuzW0FEg8srd3QHS89H9NW6PDBIL9JSgvURfv
+	 4/URSUEWuNDEnPvgE0HqVDIWNlkvPdH4Pw32qpfLQTJVX3TJv4zxapkO/cjzAgjdnN
+	 hKkSD5OpS3X9Fh5fZHWDwfiHhjCKobdhkZam5/dc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bryam Vargas <hexlabsecurity@proton.me>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0110/1167] net/iucv: take a private, writable frame before rewriting it in place
-Date: Fri,  4 Dec 2026 18:52:17 +0900
-Message-ID: <20261204100704.960144375@linuxfoundation.org>
+Subject: [PATCH 6.6 0111/1167] ASoC: meson: axg-fifo: request the irq with the clock enabled
+Date: Fri,  4 Dec 2026 18:52:18 +0900
+Message-ID: <20261204100704.987098153@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,62 +69,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+From: Jerome Brunet <jbrunet@baylibre.com>
 
-[ Upstream commit f38bce9af9e2a3cced7d303a1476f21c1f42bcb7 ]
+[ Upstream commit 82fa7bfab6b961a03d6575348334e0ec15fdc712 ]
 
-afiucv_hs_rcv() rewrites the frame in place -- EBCASC() on four name
-fields, then afiucv_swap_src_dest() swaps them and pushes an Ethernet
-header -- and can hand the same skb to dev_queue_xmit(), without making
-it private first, so a packet socket that also gets the frame reads the
-rewritten names. An ETH_P_ALL tap runs first and leaves af_iucv a
-cloned skb; a socket opened for ETH_P_AF_IUCV sits on a ptype_specific
-list, walked after ptype_base[], so deliver_skb() takes a reference and
-af_iucv runs on an skb that is shared but not cloned.
+The fifo irq handler accesses registers which need pclk, but the irq is
+requested before pclk is enabled on open and freed after it is disabled
+on close.
 
-Unshare, then cow, in that order: skb_cow() can reach
-pskb_expand_head(), which has BUG_ON(skb_shared()). skb_cow() tests
-skb_cloned(), which is what a rewrite of the data needs; skb_cow_head()
-tests only the header. Asking for ETH_HLEN also covers the unchecked
-push in afiucv_swap_src_dest(); on the ordinary path eth_type_trans()
-has already pulled that much, so it only compares.
+Request the irq after enabling pclk and masking the fifo irqs.
+Free it before disabling pclk.
 
-Fixes: 3881ac441f64 ("af_iucv: add HiperSockets transport")
-Closes: https://sashiko.dev/#/patchset/20260813-b4-disp-60433a46-v1-1-509e1200533e@proton.me?part=1
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261028-b4-disp-1edbbc34-v3-1-13495411f5b9@proton.me
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 6dc4fa179fb8 ("ASoC: meson: add axg fifo base driver")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-30e88a8a-f33a-40f0-92aa-9ea62c5b7299
+Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+Link: https://patch.msgid.link/20261030-asoc-axg-fifo-irq-clock-v1-1-f8c170ac8b0d@baylibre.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/iucv/af_iucv.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ sound/soc/meson/axg-fifo.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index c56bf6d96ac01..ae459478c1eca 100644
---- a/net/iucv/af_iucv.c
-+++ b/net/iucv/af_iucv.c
-@@ -2073,11 +2073,20 @@ static int afiucv_hs_rcv(struct sk_buff *skb, struct net_device *dev,
- 	int err = NET_RX_SUCCESS;
- 	char nullstring[8];
+diff --git a/sound/soc/meson/axg-fifo.c b/sound/soc/meson/axg-fifo.c
+index 5218e40aeb1bb..4a81aa3f384f0 100644
+--- a/sound/soc/meson/axg-fifo.c
++++ b/sound/soc/meson/axg-fifo.c
+@@ -244,17 +244,10 @@ int axg_fifo_pcm_open(struct snd_soc_component *component,
+ 	if (ret)
+ 		return ret;
  
-+	skb = skb_share_check(skb, GFP_ATOMIC);
-+	if (!skb)
-+		return NET_RX_SUCCESS;
-+
- 	if (!pskb_may_pull(skb, sizeof(*trans_hdr))) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
+-	/* Use the threaded irq handler only with non-atomic links */
+-	ret = request_threaded_irq(fifo->irq, NULL,
+-				   axg_fifo_pcm_irq_block,
+-				   IRQF_ONESHOT, dev_name(dev), ss);
+-	if (ret)
+-		return ret;
+-
+ 	/* Enable pclk to access registers and clock the fifo ip */
+ 	ret = clk_prepare_enable(fifo->pclk);
+ 	if (ret)
+-		goto free_irq;
++		return ret;
  
-+	if (skb_cow(skb, ETH_HLEN)) {
-+		kfree_skb(skb);
-+		return NET_RX_SUCCESS;
-+	}
+ 	/* Setup status2 so it reports the memory pointer */
+ 	regmap_update_bits(fifo->map, FIFO_CTRL1,
+@@ -271,17 +264,24 @@ int axg_fifo_pcm_open(struct snd_soc_component *component,
+ 	/* Clear any pending interrupt */
+ 	axg_fifo_ack_irq(fifo, FIFO_INT_MASK);
+ 
++	/* Use the threaded irq handler only with non-atomic links */
++	ret = request_threaded_irq(fifo->irq, NULL,
++				   axg_fifo_pcm_irq_block,
++				   IRQF_ONESHOT, dev_name(dev), ss);
++	if (ret)
++		goto free_clk;
 +
- 	trans_hdr = iucv_trans_hdr(skb);
- 	EBCASC(trans_hdr->destAppName, sizeof(trans_hdr->destAppName));
- 	EBCASC(trans_hdr->destUserID, sizeof(trans_hdr->destUserID));
+ 	/* Take memory arbitror out of reset */
+ 	ret = reset_control_deassert(fifo->arb);
+ 	if (ret)
+-		goto free_clk;
++		goto free_irq;
+ 
+ 	return 0;
+ 
+-free_clk:
+-	clk_disable_unprepare(fifo->pclk);
+ free_irq:
+ 	free_irq(fifo->irq, ss);
++free_clk:
++	clk_disable_unprepare(fifo->pclk);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(axg_fifo_pcm_open);
+@@ -295,12 +295,12 @@ int axg_fifo_pcm_close(struct snd_soc_component *component,
+ 	/* Put the memory arbitror back in reset */
+ 	ret = reset_control_assert(fifo->arb);
+ 
+-	/* Disable fifo ip and register access */
+-	clk_disable_unprepare(fifo->pclk);
+-
+ 	/* remove IRQ */
+ 	free_irq(fifo->irq, ss);
+ 
++	/* Disable fifo ip and register access */
++	clk_disable_unprepare(fifo->pclk);
++
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(axg_fifo_pcm_close);
 -- 
 2.53.0
 
