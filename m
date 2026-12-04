@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379375;
-	b=PCkz2HYTcjz4qTMYHbQ/2h0+DeiJ5XVjV6eBF2a8HqbuAJEw6qkzgC/SY7kuv5GfmUZu
-	 LNJq/peA4n4THKMnS5Xemuiw7WFUocOYpLmLQYSB212irC3gWykxk9/YtYW+/bQCKq2iH
-	 6q4U2lnYDFk8xyeC5DdCeaa8KQ6v5GbqWE6vgb8rvIEzCQ0B9tiMR4pUc6twUI67KyjZp
-	 qmCd6OL5uVLgJS58pxTuwV0OtbfGxM0bojrHS6F2wTvll68hVmgoRGMNcr5pGg0cUGQlx
-	 afDZBW33LzbSe2BUjU3S9hlTgTY4jR+HpsHWspdVnN0c3eG3Te1BUcR0Vfrn9M8HcBw==
+	t=1796379378;
+	b=xiFswNfRZpetNpNs3JZaG+Euxbti7A55LvLNLYaBVsaoXOI1PwdI67Fcx7A2ebJ8IiGW
+	 /dQ6IrC5iJ6unGNt0/kjwWef3DNgMsVPFWUVWE3L3Sco4tPRsUWm/DxnWAAwH5Se8Hmga
+	 vz5w2aZ5eUs8dXxhsgiVvEr2f48wemIvcbd5FH3p86xGc6UA02hjaO1Qb5jhO3/lkNqdj
+	 WnQbRkkW9cjW+NxYCmu/YFLXumOOiBqSZ6WEWJXQiZENhMdRn81/zVm/s1tgUeGhpdrXH
+	 CYkSYCYQQ49WZbQO92TcQ4Hcq9orakAbi+JhBcMAsU9hpjBHShguKZ41ubWF1dnHZwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379378;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L0qadfjR9xwT4rKlKjapprgl1OaSC/Lz/DOznEuSaIA=;
-	b=VGn9ReDr1uEg3EbiwQeSXDmir0/Y3fpoPpQyS5JMH2AW3usVbyD8gH4mfifuO3nyuDAT
-	 nIdPSSEYnGxyes2/i/oKnFpi36SsauqA4xcE9Lz9DkBFOlnWPSB4epsZWYBCyPIg8bOxI
-	 1fYUk8/XjcZ/lNPqT3TE6r3pq4+JUT5/MDi0xF5gxLWyd3cMl558ssnaTtEXxMNFo+uv8
-	 RhjUawMq8YdLbt4OSQZF0MlxY34+OtxVlLoLeDCIicX6bGaAMXm76p83PlAHrAWGiW0kV
-	 K1Ep+yTCx2PIis5INoIcYM56xHQ/7t6JykA5+7U253kxiVaS+bT3qGCwR+4r2kPKuIg==
+	bh=OTwWxzWYMvS2g7gXnI+GMZl41YKwQswUtbYyE1eN1lk=;
+	b=W0r5GtLidkd9XG+34ZGT/z6lE5TOjGiGINAbkt6WzorKyazFQOxiP28j2gIGyjVjIlrG
+	 nKPLnLtVh9O3Q938kCoUHI1k1GRpXfpXY3olL7mS57V8FSGuj4UCIKZ6O4rpW5d3+XjWi
+	 6SHidmzc3fbuZ+zPN1fXy5iYK4x1WBmgNY9KyoMiX0QmZBFTsqRqqsqKan10srC8PwQRD
+	 q8Dzq+GMCPp5W3CyABG7Y8NPHcyH3Cv+jpkmHfXbwYXO4Jcj8Y7W0wFBlDf2Bfwy2Tu25
+	 AsUCs+5cxii6ynvoS2CMQAqy9JD72hD0Uhm4V5nAkgpHt1MiXlKeyGqa+C8ueVVixKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="q/58V/DY";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V5TfFNBx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4247606A32C;
-	Fri,  4 Dec 2026 10:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C79606A32F;
+	Fri,  4 Dec 2026 10:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q/58V/DY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E9F31F000C2;
-	Fri,  4 Dec 2026 10:16:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V5TfFNBx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68CDC1F000C2;
+	Fri,  4 Dec 2026 10:16:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379375;
-	bh=L0qadfjR9xwT4rKlKjapprgl1OaSC/Lz/DOznEuSaIA=;
+	s=korg; t=1796379377;
+	bh=OTwWxzWYMvS2g7gXnI+GMZl41YKwQswUtbYyE1eN1lk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q/58V/DYuZbFSLJ268lc81T/uw7CwHwBy5EHNIB+hYIebMs6ni8dvmlhyM27gr2my
-	 s5y1R9inZMi6Hq2a79YWvLEsuH1ocKWx8r2A26r6HtKgcOdMLk4fRB/V0ZF6fmoutZ
-	 1+pqLtqzJ4SzsjBesbX125/JPwEl+0/LpZUVZckQ=
+	b=V5TfFNBxqC1hzgz0VAircDaPR+sUjV7pvwkiDX/OfbRqKMd+1fhz/BsAlaNB6VdrG
+	 aeDGXF0ud2o3qhYkMAaphJROqosQehPxfUh5xOurEfwnwf5ig+3L8X7UvCfYRWnl8j
+	 /8DbYwQ09hpUcdCe4VbSvwt2yCvufDeaaneYKzhw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Artem Dinaburg <artem@trailofbits.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 034/703] ipv6: Remove IPV6_ADDRFORM.
-Date: Fri,  4 Dec 2026 18:58:53 +0900
-Message-ID: <20261204100628.508249974@linuxfoundation.org>
+Subject: [PATCH 6.18 008/703] net: reject a negative TCP header offset in qdisc_pkt_len_segs_init()
+Date: Fri,  4 Dec 2026 18:58:27 +0900
+Message-ID: <20261204100627.763416229@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,266 +71,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 31c5ea8a3296e1486ac34bccea452bfe8c0bb1f9 ]
+[ Upstream commit 35d2d6e5ac0d22428b2a0216061f3330c095393c ]
 
-Recently, IPV6_ADDRFORM has received many AI-driven bug reports.
-Fixing them properly would needlessly churn the fast paths in TCP
-and UDP.
+qdisc_pkt_len_segs_init() stores skb_transport_offset(), or the inner
+offset, in the unsigned hdr_len. A header in front of skb->data gives a
+negative offset. For an offset a little below zero, pskb_may_pull() gets a
+small length and succeeds. Then a 64-bit kernel reads the TCP header far
+after the skb and can crash. Further below zero pskb_may_pull() fails.
 
-IPV6_ADDRFORM was initially introduced in RFC 2133 in 1997,
-but only two years later, it was removed from RFC 2553 in 1999.
+Commit 28a57fb2c5df ("net: iptunnel: fix stale transport header during
+tunnel decapsulation") fixed one source of such offsets. Other code that
+removes bytes from the front of a packet can leave the same stale header.
 
-In 2026, modern applications natively support dual-stack sockets;
-notably, systemd's socket activation does not use IPV6_ADDRFORM.
+Return SKB_DROP_REASON_SKB_BAD_GSO for a negative offset in the TCP branch.
+SKB_GSO_UDP_L4 and the other GSO types read no header and still get a wrong
+qdisc_pkt_len(). On a 64-bit kernel only packets that cause the read after
+the skb today get a new result. Then __dev_queue_xmit() drops them and
+returns -EINVAL, but sch_handle_ingress() ignores the result. Their content
+can be valid. Thus the code that leaves the header stale needs its own fix.
 
-Also, getsockopt(IPV6_ADDRFORM) can be replaced with SO_DOMAIN.
+Fixes: 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+CC: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261101194433.2637113-1-alexei.starovoitov@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-Let's remove IPV6_ADDRFORM.
-
-Later, we can remove sk->sk_prot_creator and revert commit
-c26c192c3d48 ("udp: properly deal with xfrm encap and ADDRFORM").
-
-Reported-by: Daehyeon Ko <4ncienth@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260902010408.1057857-1-4ncienth@gmail.com/
-Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260824033331.1084971-1-imv4bel@gmail.com/
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260904033543.2635540-3-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Hyunwoo Kim: Remove UDP-Lite handling from the IPV6_ADDRFORM
-  set/get branches on 6.18.y. ]
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+[ Backport to 6.18.y: in 6.18.y the function is qdisc_pkt_len_init()
+  and __dev_queue_xmit() is its only caller; sch_handle_ingress() does
+  not call it. The code change is identical to upstream. ]
+Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/net.h      |  2 +-
- net/core/sock.c          |  4 +-
- net/ipv4/af_inet.c       |  3 --
- net/ipv6/af_inet6.c      |  4 --
- net/ipv6/ipv6_sockglue.c | 95 ----------------------------------------
- 5 files changed, 2 insertions(+), 106 deletions(-)
+ net/core/dev.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/net.h b/include/linux/net.h
-index ec09620f40f70..e3b4c1af30917 100644
---- a/include/linux/net.h
-+++ b/include/linux/net.h
-@@ -122,7 +122,7 @@ struct socket {
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 40f3bb73c0ca3..c0aa4e8625b5d 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -4164,7 +4164,9 @@ static enum skb_drop_reason qdisc_pkt_len_init(struct sk_buff *skb)
+ 	if (likely(shinfo->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
+ 		const struct tcphdr *th;
  
- 	struct file		*file;
- 	struct sock		*sk;
--	const struct proto_ops	*ops; /* Might change with IPV6_ADDRFORM or MPTCP. */
-+	const struct proto_ops	*ops; /* Might change with MPTCP. */
+-		if (!pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
++		/* A header in front of skb->data gives a negative offset. */
++		if ((int)hdr_len < 0 ||
++		    !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
+ 			return SKB_DROP_REASON_SKB_BAD_GSO;
  
- 	struct socket_wq	wq;
- };
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 857790b478e97..ed625b8ac32ab 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -771,7 +771,7 @@ bool sk_mc_loop(const struct sock *sk)
- 	sk = sk_const_to_full_sk(sk);
- 	if (!sk)
- 		return true;
--	/* IPV6_ADDRFORM can change sk->sk_family under us. */
-+
- 	switch (READ_ONCE(sk->sk_family)) {
- 	case AF_INET:
- 		return inet_test_bit(MC_LOOP, sk);
-@@ -3901,7 +3901,6 @@ int sock_common_getsockopt(struct socket *sock, int level, int optname,
- {
- 	struct sock *sk = sock->sk;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	return READ_ONCE(sk->sk_prot)->getsockopt(sk, level, optname, optval, optlen);
- }
- EXPORT_SYMBOL(sock_common_getsockopt);
-@@ -3923,7 +3922,6 @@ int sock_common_setsockopt(struct socket *sock, int level, int optname,
- {
- 	struct sock *sk = sock->sk;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	return READ_ONCE(sk->sk_prot)->setsockopt(sk, level, optname, optval, optlen);
- }
- EXPORT_SYMBOL(sock_common_setsockopt);
-diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-index 72cb7d9aee910..a581289384795 100644
---- a/net/ipv4/af_inet.c
-+++ b/net/ipv4/af_inet.c
-@@ -577,7 +577,6 @@ int inet_dgram_connect(struct socket *sock, struct sockaddr *uaddr,
- 	if (addr_len < sizeof(uaddr->sa_family))
- 		return -EINVAL;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 
- 	if (uaddr->sa_family == AF_UNSPEC)
-@@ -778,7 +777,6 @@ int inet_accept(struct socket *sock, struct socket *newsock,
- {
- 	struct sock *sk1 = sock->sk, *sk2;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	arg->err = -EINVAL;
- 	sk2 = READ_ONCE(sk1->sk_prot)->accept(sk1, arg);
- 	if (!sk2)
-@@ -863,7 +861,6 @@ void inet_splice_eof(struct socket *sock)
- 	if (unlikely(inet_send_prepare(sk)))
- 		return;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	if (prot->splice_eof)
- 		prot->splice_eof(sock);
-diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
-index 1c45e1d15506c..6301428bb6c16 100644
---- a/net/ipv6/af_inet6.c
-+++ b/net/ipv6/af_inet6.c
-@@ -444,7 +444,6 @@ int inet6_bind_sk(struct sock *sk, struct sockaddr *uaddr, int addr_len)
- 	const struct proto *prot;
- 	int err = 0;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	/* If the socket has its own bind function then use it. */
- 	if (prot->bind)
-@@ -583,7 +582,6 @@ int inet6_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 	case SIOCSIFDSTADDR:
- 		return addrconf_set_dstaddr(net, argp);
- 	default:
--		/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 		prot = READ_ONCE(sk->sk_prot);
- 		if (!prot->ioctl)
- 			return -ENOIOCTLCMD;
-@@ -654,7 +652,6 @@ int inet6_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
- 	if (unlikely(inet_send_prepare(sk)))
- 		return -EAGAIN;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	return INDIRECT_CALL_2(prot->sendmsg, tcp_sendmsg, udpv6_sendmsg,
- 			       sk, msg, size);
-@@ -671,7 +668,6 @@ int inet6_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 	if (likely(!(flags & MSG_ERRQUEUE)))
- 		sock_rps_record_flow(sk);
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	return INDIRECT_CALL_2(prot->recvmsg, tcp_recvmsg, udpv6_recvmsg,
- 			       sk, msg, size, flags);
-diff --git a/net/ipv6/ipv6_sockglue.c b/net/ipv6/ipv6_sockglue.c
-index d784a8644ff20..f4a84817579e6 100644
---- a/net/ipv6/ipv6_sockglue.c
-+++ b/net/ipv6/ipv6_sockglue.c
-@@ -548,93 +548,7 @@ int do_ipv6_setsockopt(struct sock *sk, int level, int optname,
- 
- 	sockopt_lock_sock(sk);
- 
--	/* Another thread has converted the socket into IPv4 with
--	 * IPV6_ADDRFORM concurrently.
--	 */
--	if (unlikely(sk->sk_family != AF_INET6))
--		goto unlock;
--
- 	switch (optname) {
--
--	case IPV6_ADDRFORM:
--		if (optlen < sizeof(int))
--			goto e_inval;
--		if (val == PF_INET) {
--			if (sk->sk_type == SOCK_RAW)
--				break;
--
--			if (sk->sk_protocol == IPPROTO_UDP ||
--			    sk->sk_protocol == IPPROTO_UDPLITE) {
--				struct udp_sock *up = udp_sk(sk);
--				if (up->pending == AF_INET6) {
--					retv = -EBUSY;
--					break;
--				}
--			} else if (sk->sk_protocol == IPPROTO_TCP) {
--				if (sk->sk_prot != &tcpv6_prot) {
--					retv = -EBUSY;
--					break;
--				}
--			} else {
--				break;
--			}
--
--			if (sk->sk_state != TCP_ESTABLISHED) {
--				retv = -ENOTCONN;
--				break;
--			}
--
--			if (ipv6_only_sock(sk) ||
--			    !ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
--				retv = -EADDRNOTAVAIL;
--				break;
--			}
--
--			__ipv6_sock_mc_close(sk);
--			__ipv6_sock_ac_close(sk);
--
--			if (sk->sk_protocol == IPPROTO_TCP) {
--				struct inet_connection_sock *icsk = inet_csk(sk);
--
--				sock_prot_inuse_add(net, sk->sk_prot, -1);
--				sock_prot_inuse_add(net, &tcp_prot, 1);
--
--				/* Paired with READ_ONCE(sk->sk_prot) in inet6_stream_ops */
--				WRITE_ONCE(sk->sk_prot, &tcp_prot);
--				/* Paired with READ_ONCE() in tcp_(get|set)sockopt() */
--				WRITE_ONCE(icsk->icsk_af_ops, &ipv4_specific);
--				WRITE_ONCE(sk->sk_socket->ops, &inet_stream_ops);
--				WRITE_ONCE(sk->sk_family, PF_INET);
--				tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
--			} else {
--				struct proto *prot = &udp_prot;
--
--				if (sk->sk_protocol == IPPROTO_UDPLITE)
--					prot = &udplite_prot;
--
--				sock_prot_inuse_add(net, sk->sk_prot, -1);
--				sock_prot_inuse_add(net, prot, 1);
--
--				/* Paired with READ_ONCE(sk->sk_prot) in inet6_dgram_ops */
--				WRITE_ONCE(sk->sk_prot, prot);
--				WRITE_ONCE(sk->sk_socket->ops, &inet_dgram_ops);
--				WRITE_ONCE(sk->sk_family, PF_INET);
--			}
--
--			/* Disable all options not to allocate memory anymore,
--			 * but there is still a race.  See the lockless path
--			 * in udpv6_sendmsg() and ipv6_local_rxpmtu().
--			 */
--			np->rxopt.all = 0;
--
--			inet6_cleanup_sock(sk);
--
--			module_put(THIS_MODULE);
--			retv = 0;
--			break;
--		}
--		goto e_inval;
--
- 	case IPV6_V6ONLY:
- 		if (optlen < sizeof(int) ||
- 		    inet_sk(sk)->inet_num)
-@@ -1096,15 +1010,6 @@ int do_ipv6_getsockopt(struct sock *sk, int level, int optname,
- 	if (copy_from_sockptr(&len, optlen, sizeof(int)))
- 		return -EFAULT;
- 	switch (optname) {
--	case IPV6_ADDRFORM:
--		if (sk->sk_protocol != IPPROTO_UDP &&
--		    sk->sk_protocol != IPPROTO_UDPLITE &&
--		    sk->sk_protocol != IPPROTO_TCP)
--			return -ENOPROTOOPT;
--		if (sk->sk_state != TCP_ESTABLISHED)
--			return -ENOTCONN;
--		val = sk->sk_family;
--		break;
- 	case MCAST_MSFILTER:
- 		if (in_compat_syscall())
- 			return compat_ipv6_get_msfilter(sk, optval, optlen, len);
+ 		th = (const struct tcphdr *)(skb->data + hdr_len);
 -- 
 2.53.0
 
