@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385817;
-	b=1cfR5uz9tom8nzU4RUlTgZy+7jMgt4VZiqrQRzxjiaMcyKKbyRX9TIA5Huc3yfQZ2wkE
-	 SANkdLZnCl6g94JR3tWbhUJU1lUqIEqiEr8YclKrvfWvIsuXxM6AQsccCbG61DkgyGrKw
-	 pIrCnsk4QUeDURxAVrpO/RW7exorozWthZ7aX25u5+pC/XqY31TfeJ/FV2uDXEDZqVYcU
-	 8F2jXux/fzdaIPBy2Z4GsJ3czAXOPhF8A4GbTgF47wpm+tp137KkNvLSbToBzRb+3+hSx
-	 iVE99msUyeHMXWH2hSJsDiFro4k3TArKrTHS0JovEuO2Zf07GD+VjkgRJmIalTWhBOg==
+	t=1796385819;
+	b=OLLPI+FYRHCV98kilQ+ZhW24uDMtS4S+AGwBdkVOPi2l/rVq42R1izUOBJ7pZJ7DbCf3
+	 nyeS/pXCdDgvEMaFBgXnfeUO9J999wAKbw8Mk192CIooIPcgNkzNanmuHYtDEN0/a7Rqi
+	 P/sr/C/8Zh3peWzJYrDVHWz0joiwmGdeUvtCzWcL6RdV3luYp3uttIKPPlCuRylZ3Ns4Z
+	 uY6kmGSz5d8WxpuCqjAMRgROzfmpomwEIlbhH7sI+zDkqhneOozvvYszq8bfqNJT/wzzG
+	 oTo/yhqj/kSiW58MXjvTBK7B1SUgPhFdM6rXhMPGfexBdfaeqrpvB4xm3MJvhJTGJiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385819;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SyiQtHOSOD6dqKgiPdHAnwz93zXWX4jSSwl2KbjS2SQ=;
-	b=gXPyLKTk7MkFDsoJB19hbeSksJzuy/jhCUaBjZhcm7X6ycHCcHR/q7zJxM3p1Z3gdRTb
-	 +1L+Ce47ULfeV042K/nL6/3L7eTkO83xPVFFBqr3lYe0zmg6uUrLttpKQ17kS3sVfCOIk
-	 WtXnciycWjFrDJNtBWVOt3SzsrH/9DyMSnvpD7hmRK8SYV5DB4wKK+58VptJs8HJgxsQa
-	 h2l+CHON7IC/e+EeJQJvslfj9TzVf8phNswOpAA0nfgnEtQC9qxVAScO/9bhihjNkDA/h
-	 3FGJIN7JuoPWifqNP1OEEaWDII+g1nJaNFbVXVYKll7evRnosXwhaXDw5a3SYLWAU9Q==
+	bh=kJZrW1GOcUuvZZTZsGIbmR0EEGUebA2iU66eEn0pN7s=;
+	b=EfVyeE0pi7qGsx3mVLIfVSSvTqGZv3uODLR2tBIwHanbQvQGvup4EK074Rekq5fVjFgm
+	 ORa938dOhCuG7mBRC4yvURrKjSKt1RdxfGII43sM2AHV9Nr3Xp958hwIOnFGqYiwFcdcC
+	 4RDWjs7HsRe2odTda3YDZTU6ebyLTGArkLNARbFCGXGfRFzNC36dVlYLVNPgQWN1tanEg
+	 P+OZDRXGXUcRK5hiB/dENjakutnxxdo2MngMnHyUsdcVW/5EkuvqZjc/qfL5bUaFN54PS
+	 TVldLDtkfIsCH2TYKZzpWsn7sG8l1v73Tsq0Z1ok/QeCWYrT8cCG4LSijjr9MblTDzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O+NYVHo1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F4LVAg4Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28539606A330;
-	Fri,  4 Dec 2026 12:03:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34AA6606A337;
+	Fri,  4 Dec 2026 12:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O+NYVHo1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E966B1F0092C;
-	Fri,  4 Dec 2026 12:03:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F4LVAg4Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0E1F1F00934;
+	Fri,  4 Dec 2026 12:03:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385816;
-	bh=SyiQtHOSOD6dqKgiPdHAnwz93zXWX4jSSwl2KbjS2SQ=;
+	s=korg; t=1796385819;
+	bh=kJZrW1GOcUuvZZTZsGIbmR0EEGUebA2iU66eEn0pN7s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O+NYVHo19aepmYyfEFQlFeti7g5aB2U9q/CknHwP69wV//BexnpF4QL35iiIgJDXY
-	 9pWGH3txwL27OykgRpFinklhN7U0j0ih5p9IdmHvIrB5UHrp4NWLKOxDRsiZBGZVUV
-	 6dKspARurhHh5sCZ8ezEKol8in/CBrowMiVYJ6UE=
+	b=F4LVAg4ZgzOve1aFZtOpT24mXZS6xMpyIv6YE2n2RcXUgEbE9bfTFiuXo3lcz26tg
+	 h0jTig3hvZFax+tsY7MnwrNlLYPVRricnHKj1D74HFoBS64jc9MTvlTNvH6ycW3Dsz
+	 D4lI/nnu4C4F82TJmizE2RmIsG4/5au9eMVk1UIs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sandipan Das <sandipan.das@amd.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>
-Subject: [PATCH 6.6 0703/1167] perf/x86/amd/uncore: Avoid PMU registration if counters are unavailable
-Date: Fri,  4 Dec 2026 19:02:10 +0900
-Message-ID: <20261204100720.381043220@linuxfoundation.org>
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sean Rhodes <sean@starlabs.systems>
+Subject: [PATCH 6.6 0704/1167] Bluetooth: btintel: Check if controller is ISO capable on btintel_classify_pkt_type
+Date: Fri,  4 Dec 2026 19:02:11 +0900
+Message-ID: <20261204100720.406979614@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,91 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sandipan Das <sandipan.das@amd.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-commit f997e208b6c96858a2f6c0855debfbdb9b52f131 upstream.
+commit 6ec3185fbc3528f2284c347fb9bd8be6fa672ed4 upstream.
 
-X86_FEATURE_PERFCTR_NB and X86_FEATURE_PERFCTR_LLC are derived from
-CPUID leaf 0x80000001 ECX bits 24 and 28 respectively and denote the
-availability of DF and L3 counters. When these bits are not set, the
-corresponding PMUs have no counters and hence, should not be registered.
+Due to what seem to be a bug with variant version returned by some
+firmwares the code may set hdev->classify_pkt_type with
+btintel_classify_pkt_type when in fact the controller doesn't even
+support ISO channels feature but may use the handle range expected from
+a controllers that does causing the packets to be reclassified as ISO
+causing several bugs.
 
-Fixes: 07888daa056e ("perf/x86/amd/uncore: Move discovery and registration")
-Signed-off-by: Sandipan Das <sandipan.das@amd.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://lkml.kernel.org/r/20240626074404.1044230-1-sandipan.das@amd.com
+To fix the above btintel_classify_pkt_type will attempt to check if the
+controller really supports ISO channels and in case it doesn't don't
+reclassify even if the handle range is considered to be ISO, this is
+considered safer than trying to fix the specific controller/firmware
+version as that could change over time and causing similar problems in
+the future.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=219553
+Link: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2100565
+Link: https://github.com/StarLabsLtd/firmware/issues/180
+Fixes: f25b7fd36cc3 ("Bluetooth: Add vendor-specific packet classification for ISO data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Tested-by: Sean Rhodes <sean@starlabs.systems>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/events/amd/uncore.c |   22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ drivers/bluetooth/btintel.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/arch/x86/events/amd/uncore.c
-+++ b/arch/x86/events/amd/uncore.c
-@@ -634,17 +634,20 @@ int amd_uncore_df_ctx_init(struct amd_un
- {
- 	struct attribute **df_attr = amd_uncore_df_format_attr;
- 	struct amd_uncore_pmu *pmu;
-+	int num_counters;
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -2611,7 +2611,7 @@ static u8 btintel_classify_pkt_type(stru
+ 	 * Distinguish ISO data packets form ACL data packets
+ 	 * based on their connection handle value range.
+ 	 */
+-	if (hci_skb_pkt_type(skb) == HCI_ACLDATA_PKT) {
++	if (iso_capable(hdev) && hci_skb_pkt_type(skb) == HCI_ACLDATA_PKT) {
+ 		__u16 handle = __le16_to_cpu(hci_acl_hdr(skb)->handle);
  
- 	/* Run just once */
- 	if (uncore->init_done)
- 		return amd_uncore_ctx_init(uncore, cpu);
- 
-+	num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
-+	if (!num_counters)
-+		goto done;
-+
- 	/* No grouping, single instance for a system */
- 	uncore->pmus = kzalloc(sizeof(*uncore->pmus), GFP_KERNEL);
--	if (!uncore->pmus) {
--		uncore->num_pmus = 0;
-+	if (!uncore->pmus)
- 		goto done;
--	}
- 
- 	/*
- 	 * For Family 17h and above, the Northbridge counters are repurposed
-@@ -654,7 +657,7 @@ int amd_uncore_df_ctx_init(struct amd_un
- 	pmu = &uncore->pmus[0];
- 	strscpy(pmu->name, boot_cpu_data.x86 >= 0x17 ? "amd_df" : "amd_nb",
- 		sizeof(pmu->name));
--	pmu->num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
-+	pmu->num_counters = num_counters;
- 	pmu->msr_base = MSR_F15H_NB_PERF_CTL;
- 	pmu->rdpmc_base = RDPMC_BASE_NB;
- 
-@@ -763,17 +766,20 @@ int amd_uncore_l3_ctx_init(struct amd_un
- {
- 	struct attribute **l3_attr = amd_uncore_l3_format_attr;
- 	struct amd_uncore_pmu *pmu;
-+	int num_counters;
- 
- 	/* Run just once */
- 	if (uncore->init_done)
- 		return amd_uncore_ctx_init(uncore, cpu);
- 
-+	num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
-+	if (!num_counters)
-+		goto done;
-+
- 	/* No grouping, single instance for a system */
- 	uncore->pmus = kzalloc(sizeof(*uncore->pmus), GFP_KERNEL);
--	if (!uncore->pmus) {
--		uncore->num_pmus = 0;
-+	if (!uncore->pmus)
- 		goto done;
--	}
- 
- 	/*
- 	 * For Family 17h and above, L3 cache counters are available instead
-@@ -783,7 +789,7 @@ int amd_uncore_l3_ctx_init(struct amd_un
- 	pmu = &uncore->pmus[0];
- 	strscpy(pmu->name, boot_cpu_data.x86 >= 0x17 ? "amd_l3" : "amd_l2",
- 		sizeof(pmu->name));
--	pmu->num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
-+	pmu->num_counters = num_counters;
- 	pmu->msr_base = MSR_F16H_L2I_PERF_CTL;
- 	pmu->rdpmc_base = RDPMC_BASE_LLC;
- 
+ 		if (hci_handle(handle) >= BTINTEL_ISODATA_HANDLE_BASE)
 
 
