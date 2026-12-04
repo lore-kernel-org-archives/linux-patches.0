@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379816;
-	b=HoYEjkMoxUG88WZn9azHeQs6AeKYe/1hOsN/AZ6+25IPGUQcfz6Lou33fKkL/4PGC5AX
-	 L8mGsWwk4piuwhPVqU5kbycVLfnzT0d2p5SHOH/Ibe/aHpFpDyCtJ1oIyKbEiiBY/wKNQ
-	 JqLZ1dBAi0xp8dsOrYHTc2G+Fsp/MeQw/EOWFFSA2sB1+HqXV0Wsihr7q2G3wJXoDlQMJ
-	 cx+uHkmYmrsU3eXdvhMBYmzeQ6HJqTY12Veh16H2ak9kBUZzWWKyjz89RXmHUrVoyjOIG
-	 oB0sqKFnTYWxg2SSterSa0qWxY5meWukO/rEVSZ/7kuGAEj3Rq7BKG2T4ZZ7Bo/93Tw==
+	t=1796379818;
+	b=ch2g7vnMd+imLPCEbvr82FoScJyZNEbE2o80/GDDvLgmfM9jX7ZJSV+MVHFdyuXtXeql
+	 iH3leu2jL73HiCb7G7Dqx+pUsKBSLVDQgG1M00iDG0P6gH5C5XD95bFKR9hTbAYQl2jBv
+	 uDqnksZs91ig//ShI4+L21B3csZ29IoBDvfi/3ZUT8DMMzWYUiAh5kUIqB1BY2b3lUSFI
+	 ThJnccpX7l0n/UzugZ022LHbq/ioteOYsGPT7buze/3eejTxXAS4njPxOQMCNxCrQbzbm
+	 mOPL+XnE0vsmXe+5Ytl93MY3yLltYstQGxcUcBcOaKYnR4MWWdcRu4R+C+UNqA5WSBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379818;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5CKmeyxBUzBh+BFvMi0wPASfUZIXP71DkQtXiOn+HC8=;
-	b=XEWpZ/ESNczSNu57A06S+bGeUemNFlhS+9jnKmSVodcPJZBZ+8EPJ6OyaMi1FO+uvtaq
-	 grDXF1Rl4s7TVASaECr3ldQ3ABs18LR3nHCnX41iYUEYTuRScxeuGebkLTzW+j8hEfX0k
-	 4fz82f+Kgl5Tp4tfCD0y/z0pqMb2VazpOQQqW/liDXG9IdFWlby3+xYld00Uhh2hCNJed
-	 YM4mSNXpmFDkinV9bnMZ3bQsdhCvwAJFSFHfTT3nailipIIPRx7FJcS5ThpXFBdG8ZfVw
-	 VubgBkNxANSh11Jr4TYwxevkRsDftABcaI5eMaF1IXj3uW7dOXqyt9uZzFJbuvPSF8w==
+	bh=c5EKhE2feXvrz2kb0AeS7bfH+K5zA03QXTMQBAxhfQs=;
+	b=LFFW7FA+h/qRGsXD/TLVufYAAk0wZi0UENNWMvfGXG7TrtQ2dhPz+2KkttWNGMtLvEyn
+	 jn/trNCsMnrESg0UR4MICnLiX+hwEuXFsMUz4eQDHDOkfa3LGtU8cyjpDg47m/x2eyrVL
+	 eTsNhFZrA1wzcbO19EQQ6MrhzQjolphJYi5uKdmuY0+J4dxFt+zggC+ImgWV7Zz2df6Jz
+	 gYaesgrmoTILmebssxe9vT6YqOZqv5tz10z605rf+lvgze7s/rMWtXvS1onCUUO5BwHUp
+	 7wRlK+/WhwXsv/SU++HFzDy6ZOMuiQoGuHhAkPc4kZGHHMG9LeinbbYySS1povjai3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQG8sRgC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2E0Oj4w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82029606A322;
-	Fri,  4 Dec 2026 10:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0990606A322;
+	Fri,  4 Dec 2026 10:23:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQG8sRgC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE57A1F000C2;
-	Fri,  4 Dec 2026 10:23:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2E0Oj4w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BBB01F000CE;
+	Fri,  4 Dec 2026 10:23:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379816;
-	bh=5CKmeyxBUzBh+BFvMi0wPASfUZIXP71DkQtXiOn+HC8=;
+	s=korg; t=1796379818;
+	bh=c5EKhE2feXvrz2kb0AeS7bfH+K5zA03QXTMQBAxhfQs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bQG8sRgCM3G2harY0m0qMcRc7946aayMSahGQvXFLpe/nBMuIFnZ6VI9WKQWLgQS7
-	 AMMCPusEzlMLQXlECJ4yBjYGu31EF+NwfqM6vZAX6Gi50Jg8n6zcJn232zjMBPi27+
-	 5LNzTVJWEQfvRwt21xH9Br6OLkNagXdDGFigqKAE=
+	b=k2E0Oj4w5bF1JA3rzgvUoZGUOGF0qZbVTm99kdhwx28G1rwKDD6+vDs0t+8rZKRB6
+	 eYXbqA7/2XySeieXWJRVyUoZXjbusSewsqiV5FCF99nechGH4huWGL4CAMNNEYFkmO
+	 +lfT0ALRYRQ5fPdbYy7lkqCjm6KG0aZjOL9dKRF0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Naman Gulati <namangulati@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	stable@kernel.org,
+	Jiwoo Kim <arpe1618@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 047/555] net: wait for in-flight device unregistrations before netns dismantle
-Date: Fri,  4 Dec 2026 19:01:30 +0900
-Message-ID: <20261204100607.896950141@linuxfoundation.org>
+Subject: [PATCH 6.12 048/555] ksmbd: pin parent dentries in SMB2 CREATE ACL path
+Date: Fri,  4 Dec 2026 19:01:31 +0900
+Message-ID: <20261204100607.953575715@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -71,169 +69,142 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Jiwoo Kim <arpe1618@gmail.com>
 
-[ Upstream commit c164a431a646983275d0076ff5b0e4c326fbc10b ]
+[ Upstream commit 0383a66dabd7aa06237b9b24713c03656abeffe4 ]
 
-A device can be unregistered by a context other than the cleanup_net()
-of its own netns, for instance a veth whose peer in another netns is
-deleted. If references on it are still held, it stays in
-netdev_wait_allrefs_any(), which rebroadcasts NETDEV_UNREGISTER every
-second.
+smb2_open() and smb_inherit_dacl() read a child's d_parent without a
+dentry reference. A concurrent SMB request can move the child and
+remove the parent while CREATE uses its inode for permission, status,
+and ACL inheritance work. A remote SMB race with concurrent opener and
+mover connections on a writable KSMBD acl_xattr share triggered an
+8-byte slab-use-after-free read in get_cached_acl on tmpfs and ext4
+KASAN guests. With oops=panic, it also caused an Oops and kernel panic
+on an ext4 guest.
 
-Meanwhile its netns can be dismantled: default_device_exit_batch()
-only takes care of devices still listed in the netns, then pernet exit
-handlers free their state, and finally struct net is freed while the
-device still points to it.
+Take a parent dentry reference around each parent inode or ACL access
+in these paths and release it when the operation completes. Treat a
+negative parent dentry as -ENOENT for the affected operation.
 
-The rebroadcasts then run notifiers against torn down pernet state, or
-freed memory. Three instances were reported so far:
+On a tmpfs KASAN QEMU guest, two 3,000-round reproducer instances
+completed without a KASAN report or Oops; SMB remained reachable. On
+an ext4 non-KASAN QEMU guest with oops=panic, a 2,000-operation no-race
+control and two 5,000-round reproducer instances completed without an
+Oops or panic. An SMB health probe still succeeded.
 
- - netdev_genl_netdevice_event(): net->genl_sock is NULL [1]
- - nh_netdev_event(): net->nexthop.devhash is NULL [2]
- - nf_tables netdevice notifiers: use-after-free of the nftables
-   pernet storage [3]
+OpenAI Codex assisted with finding the bug, generating the SMB race
+reproducer, drafting this fix and changelog, and running the tests.
 
-but any notifier using dev_net(dev) is affected, as is
-netdev_wait_allrefs_any() itself (__rtnl_net_lock(dev_net(dev)) with
-CONFIG_DEBUG_NET_SMALL_RTNL=y).
-
-This was prevented by rtnl_lock_unregistering() until I removed it
-in commit 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()"),
-considering only the loopback dependency, and missing the notifiers one.
-
-Restore a per-netns counter of devices sitting in netdev_run_todo(),
-and make default_device_exit_batch() wait for it to reach zero, after
-it has unregistered all devices of the dying netns(es). At this point
-no new unregistration can be started for these netns.
-
-Unlike the old barrier, this only waits for devices of the netns being
-dismantled and runs after their own devices are gone.
-
-Tested on a KASAN kernel with a debug-only hack holding a reference
-on a veth device for 5 seconds after its unregistration: a nexthop
-on the veth in netns X, delete its peer from init_net, then delete X.
-Without this patch, the nexthop_flush_dev() null-ptr-deref from [2]
-triggers. With it, no splat; netns churn and dismantle of a netns
-whose own device is held still work.
-
-[1] https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
-[2] https://lore.kernel.org/netdev/20261105114707.3030737-1-bsdhenrymartin@gmail.com/
-[3] https://lore.kernel.org/netdev/20261105114817.3033625-1-bsdhenrymartin@gmail.com/
-
-Fixes: 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()")
-Cc: stable@vger.kernel.org
-Reported-by: syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
-Reported-by: Henry Martin <bsdhenrymartin@gmail.com>
-Closes: https://lore.kernel.org/netdev/20261105114707.3030737-1-bsdhenrymartin@gmail.com/
-Closes: https://lore.kernel.org/netdev/20261105114817.3033625-1-bsdhenrymartin@gmail.com/
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Naman Gulati <namangulati@google.com>
-Link: https://patch.msgid.link/20261105144543.1624238-1-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: adjusted context for a missing dev_mc_genid field in struct net, and moved the wait_event placement relative to the rtnl_net_flush_workqueue() call. ]
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Cc: stable@kernel.org
+Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Dropped the kunit/visibility.h include context and adapted const struct mnt_idmap *idmap to non-const struct mnt_idmap *idmap for the older tree's smbacl.c. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/net_namespace.h |  1 +
- net/core/dev.c              | 35 +++++++++++++++++++++++++++++++++++
- 2 files changed, 36 insertions(+)
+ fs/smb/server/smb2pdu.c | 39 +++++++++++++++++++++++++++++++--------
+ fs/smb/server/smbacl.c  |  9 ++++++++-
+ 2 files changed, 39 insertions(+), 9 deletions(-)
 
-diff --git a/include/net/net_namespace.h b/include/net/net_namespace.h
-index f659d1efcd3ce..7b53eb6c21798 100644
---- a/include/net/net_namespace.h
-+++ b/include/net/net_namespace.h
-@@ -68,6 +68,7 @@ struct net {
- 	spinlock_t		rules_mod_lock;
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 115960cc93994..82d1225dd7e8f 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -3442,16 +3442,32 @@ int smb2_open(struct ksmbd_work *work)
  
- 	unsigned int		dev_base_seq;	/* protected by rtnl_mutex */
-+	atomic_t		dev_unreg_pending; /* devices in netdev_run_todo() */
- 	u32			ifindex;
- 
- 	spinlock_t		nsid_lock;
-diff --git a/net/core/dev.c b/net/core/dev.c
-index bd1b0f10d9374..426f6d2e19524 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -10145,6 +10145,14 @@ atomic_t dev_unreg_count = ATOMIC_INIT(0);
- static void net_set_todo(struct net_device *dev)
- {
- 	list_add_tail(&dev->todo_list, &net_todo_list);
-+	atomic_inc(&dev_net(dev)->dev_unreg_pending);
-+}
+ 			if ((daccess & FILE_DELETE_LE) ||
+ 			    (req->CreateOptions & FILE_DELETE_ON_CLOSE_LE)) {
+-				rc = inode_permission(idmap,
+-						      d_inode(path.dentry->d_parent),
+-						      MAY_EXEC | MAY_WRITE);
++				struct dentry *parent = dget_parent(path.dentry);
++				struct inode *parent_inode = d_inode(parent);
 +
-+/* Paired with net_set_todo(). @net must not be used after this call. */
-+static void net_unreg_done(struct net *net)
-+{
-+	if (atomic_dec_and_test(&net->dev_unreg_pending))
-+		wake_up(&netdev_unregistering_wq);
- }
- 
- static netdev_features_t netdev_sync_upper_features(struct net_device *lower,
-@@ -11034,6 +11042,7 @@ void netdev_run_todo(void)
- 		if (unlikely(dev->reg_state != NETREG_UNREGISTERING)) {
- 			netdev_WARN(dev, "run_todo but not unregistering\n");
- 			list_del(&dev->todo_list);
-+			net_unreg_done(dev_net(dev));
- 			continue;
++				if (parent_inode)
++					rc = inode_permission(idmap, parent_inode,
++							      MAY_EXEC | MAY_WRITE);
++				else
++					rc = -ENOENT;
++				dput(parent);
+ 				if (rc)
+ 					goto err_out;
+ 			}
  		}
- 
-@@ -11043,8 +11052,11 @@ void netdev_run_todo(void)
- 
- 	cnt = 0;
- 	while (!list_empty(&list)) {
-+		struct net *net;
-+
- 		dev = netdev_wait_allrefs_any(&list);
- 		list_del(&dev->todo_list);
-+		net = dev_net(dev);
- 
- 		/* paranoia */
- 		BUG_ON(netdev_refcnt_read(dev) != 1);
-@@ -11063,6 +11075,8 @@ void netdev_run_todo(void)
- 
- 		/* Free network device */
- 		kobject_put(&dev->dev.kobj);
-+
-+		net_unreg_done(net);
  	}
- 	if (cnt && atomic_sub_and_test(cnt, &dev_unreg_count))
- 		wake_up(&netdev_unregistering_wq);
-@@ -12298,6 +12312,17 @@ static void __net_exit default_device_exit_net(struct net *net)
- 	}
- }
  
-+static bool __net_exit netns_dev_unreg_pending(const struct list_head *net_list)
-+{
-+	struct net *net;
+-	rc = ksmbd_query_inode_status(path.dentry->d_parent);
++	{
++		struct dentry *parent = dget_parent(path.dentry);
 +
-+	list_for_each_entry(net, net_list, exit_list) {
-+		if (atomic_read(&net->dev_unreg_pending))
-+			return true;
++		if (!d_inode(parent)) {
++			dput(parent);
++			rc = -ENOENT;
++			goto err_out;
++		}
++		rc = ksmbd_query_inode_status(parent);
++		dput(parent);
 +	}
-+	return false;
-+}
+ 	if (rc == KSMBD_INODE_STATUS_PENDING_DELETE) {
+ 		rc = -EBUSY;
+ 		goto err_out;
+@@ -3505,10 +3521,17 @@ int smb2_open(struct ksmbd_work *work)
+ 	if (created) {
+ 		int posix_acl_rc;
+ 		struct inode *inode = d_inode(path.dentry);
+-
+-		posix_acl_rc = ksmbd_vfs_inherit_posix_acl(idmap,
+-							   &path,
+-							   d_inode(path.dentry->d_parent));
++		struct inode *parent_inode;
++		struct dentry *parent;
 +
- static void __net_exit default_device_exit_batch(struct list_head *net_list)
- {
- 	/* At exit all network devices most be removed from a network
-@@ -12325,6 +12350,16 @@ static void __net_exit default_device_exit_batch(struct list_head *net_list)
- 	}
- 	unregister_netdevice_many(&dev_kill_list);
- 	rtnl_unlock();
-+
-+	/* Devices of these netns unregistered from another context
-+	 * (e.g. a veth whose peer was deleted) can still be waiting
-+	 * in netdev_run_todo() for their last references, while
-+	 * NETDEV_UNREGISTER is rebroadcast for them. Wait for them
-+	 * before pernet exit handlers tear down the state used by
-+	 * netdevice notifiers, and before the netns is freed.
-+	 * No new unregistration can start: all devices are unlisted.
-+	 */
-+	wait_event(netdev_unregistering_wq, !netns_dev_unreg_pending(net_list));
- }
++		parent = dget_parent(path.dentry);
++		parent_inode = d_inode(parent);
++		if (parent_inode)
++			posix_acl_rc = ksmbd_vfs_inherit_posix_acl(idmap, &path,
++								   parent_inode);
++		else
++			posix_acl_rc = -ENOENT;
++		dput(parent);
+ 		if (posix_acl_rc)
+ 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
  
- static struct pernet_operations __net_initdata default_device_ops = {
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 42a638d1d2b97..1bd816153e542 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/fs.h>
++#include <linux/dcache.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/mnt_idmapping.h>
+@@ -1200,7 +1201,7 @@ int smb_inherit_dacl(struct ksmbd_conn *conn,
+ 	struct smb_acl *parent_pdacl;
+ 	struct smb_ntsd *parent_pntsd = NULL;
+ 	struct smb_sid owner_sid, group_sid;
+-	struct dentry *parent = path->dentry->d_parent;
++	struct dentry *parent;
+ 	struct mnt_idmap *idmap = mnt_idmap(path->mnt);
+ 	int inherited_flags = 0, flags = 0, i, nt_size = 0, pdacl_size;
+ 	int rc = 0, pntsd_type, ppntsd_size, acl_len, aces_size;
+@@ -1210,8 +1211,14 @@ int smb_inherit_dacl(struct ksmbd_conn *conn,
+ 	char *aces_base;
+ 	bool is_dir = S_ISDIR(d_inode(path->dentry)->i_mode);
+ 
++	parent = dget_parent(path->dentry);
++	if (!d_inode(parent)) {
++		dput(parent);
++		return -ENOENT;
++	}
+ 	ppntsd_size = ksmbd_vfs_get_sd_xattr(conn, idmap,
+ 					    parent, &parent_pntsd);
++	dput(parent);
+ 	if (ppntsd_size <= 0)
+ 		return -ENOENT;
+ 
 -- 
 2.53.0
 
