@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380886;
-	b=qA0838a57Wd5ON2z6mlqU7ihpzAAV1shIrR/vUXTnnlmkhMEOVcOOJC9/PYo90s/EDJp
-	 YG3JPNmg46I+Ns1kL5AmUEAhikC5DdzSnkDP6FxfQZVfnoU4ZMTdLNnXa1WX3u0IHcl4Y
-	 NSaZvYl1h1tAKto9bPkP93V5NNL2E8MGZw1xdr2r2EQCyfY6F/yG8C/bualaWNRd2ZgR5
-	 QLYpw6I9NewxWupYxJ1VUHy4SdpJ2cOt146nVSbMQRpkCoczUGRw0sbQLrzTLzXHrL6dV
-	 sohb5VR4DW7NQ3lKnXFtSqCFIlkna1Sru3mfzkF7E4EhpsgCLAUILUB8aGHmB/4TJeQ==
+	t=1796380888;
+	b=vZytWgIsW3HRLito9dky/Q+gUhynvERU3IJ4zsk2+NrPgBQmEOgB8SllvMmIFtb3gEfj
+	 9EAybGjoERyceH6uAfc6steqBiSVz3Ix/wOfGnkiBJsf9sr6PR7KLNCnyzMNqBJ71rmmG
+	 liWYKU7JfnBumRmPWr0xwqR4nvUyPUX0svaKd7GQnTGPok5xORaIdoUZ73M5CaPVit3ub
+	 4yhzSIvy0hXM3Fn8uCgBLguzqnogt6mVcQ8/1iOVtTQxgcK3pzV8FHu8K8YCLSgAvSCvB
+	 7ybPLa1ZTlux/qsZVy+/xAuyAh/k6nlE+PtzimSE2P0XiHmvyiVtWDkoOjTkkD5Nqvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380888;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U78s0WV1y72fZtahZskuhtOL2hCjVAJ2ted/XKJlRCE=;
-	b=B2rEjfjY/RrPmEd3YSzGNkMEaXD1YZ5xRrGkq2hpEsh5Jmb/fooP/zUYM24Wzwe/FpVe
-	 ZFA9tMtDQzrbiNJCVaGKM4wwWGr7WVVTSjIVKlu7uhMi+53DDe8+DIZi1ZBROfWmbeCyY
-	 A0SSIIwugJz5J0sXARJlQ8cZ9TfC/2ioT0kxcnOeilTbKvfbOYqmPhBlphxgBVhlFcm0U
-	 eHBdFS66G6o+UXdJRmahUngcObri+V2SdsIwS4gIAXklewwoBIJIC2ui8OkNcviQ7zsdW
-	 gnhIpGiV0UoQgvBcp6SqdvPe4REd7XP40gKn4AZ/NyFewDYICO0nk7WUP3erweLJ1qw==
+	bh=bjafDMIQbFv/s+jkxsqyEywnLRDrmno8Bv0pRUtEBsI=;
+	b=WEj0yCrdT5F6LiUj+lFZ27Oh3fFElO9dQT92UO1UGwA3IUJ1l+P+XZbR/fyltjWYN6Ok
+	 WHg6CGkIyMI6JlK1Xc7Ji+V8vi/6QAZZaySeNS6MI5UJB5QnYS1sx1aXzVgOi1UuEhQ3Z
+	 P1ElV3fpyh3ITJrnz9GiaXv61dbi31XgET53fptmZ96GesJ318S2Li6TqUZX0vl0UjvAj
+	 v2egypwYOWqFBgCAf/mkcbVS+c1gq3AQTpeeqSHoByYK7QAr1fuwWuIzQadd73eThCFof
+	 1Xgi2G1DOaJTQ7jY+rWE+JPnK3pmdAhJ7IdSh96QPkt+ZJ4p/eIsltjcsjV2ZfCHtRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tsHEJ1L8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="PakQ+cX/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 618AE606A322;
-	Fri,  4 Dec 2026 10:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969FF606A322;
+	Fri,  4 Dec 2026 10:41:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tsHEJ1L8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C71E61F00935;
-	Fri,  4 Dec 2026 10:41:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PakQ+cX/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FEF1F000CE;
+	Fri,  4 Dec 2026 10:41:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380886;
-	bh=U78s0WV1y72fZtahZskuhtOL2hCjVAJ2ted/XKJlRCE=;
+	s=korg; t=1796380888;
+	bh=bjafDMIQbFv/s+jkxsqyEywnLRDrmno8Bv0pRUtEBsI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tsHEJ1L8Z3HLeRw0vtTui75IEY0Ypr7utdh4dwWXktuX6AmfaYu6rvDKrSf09lo5M
-	 YWyv5HL7Bcdi6ljjDhuq48OoMi2Abw41oSbaDXqPyLT8Np7r2zUG/j5NlEYPOSog70
-	 47CtGC+PMOaEBFOH7fWclSuiHxqMepE3NjWKvHeo=
+	b=PakQ+cX/hfmAKp+RVOTqQp0U3ltXbmRBIeCp3HNfGecDoj8xVBOSbY/L+kz7MudKN
+	 hbwyGxayK9gP1r7oBpTXHeAwYmdtl57TPtJg3vgrzy4rGZQEAFcovBXfqufAfdni8G
+	 qY4FJ0JSon1c5HNNZyKr3DXIiTTzT9Ltj8W+wZfM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Steffen A. Mork" <linux-dev@morknet.de>,
+	Tim Douglas <me@timdoug.com>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 7.3 466/742] fbdev: fm2fb: Fix iomem access
-Date: Fri,  4 Dec 2026 19:05:30 +0900
-Message-ID: <20261204100647.535299637@linuxfoundation.org>
+Subject: [PATCH 7.3 467/742] fbdev: macmodes: compare the pixel clock of each candidate mode
+Date: Fri,  4 Dec 2026 19:05:31 +0900
+Message-ID: <20261204100647.560631905@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,32 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Steffen A. Mork <linux-dev@morknet.de>
+From: Tim Douglas <me@timdoug.com>
 
-commit 7d4a8a804cd1a3bcaa1a9a38e87517ead3130ca1 upstream.
+commit 3e973ab62c86d620b2db9e90eb8fc3b065929e6e upstream.
 
-This driver has not been tested for at least twenty years. In the meantime,
-the frame buffer API has been updated. This patch addresses this issue and
-makes the driver functional again.
+In the second pass through the mode table in mac_var_to_vmode(),
+the requested pixel clock period was compared with the first mode's
+period at every step. The last mode at that resolution was therefore
+returned even when its period was too short. Compare against the
+current candidate's period.
 
-Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
+Tested on a Performa 6200CD using a kernel with local platform
+support. With video=valkyriefb:vmode:10 (800x600 at 60 Hz), the
+measured refresh rate was about 72 Hz before the fix and 60 Hz
+afterward. At 640x480, 67 Hz was also selected for a 60 Hz request
+before the fix.
+
+AI assistance was used to investigate the mode-table walk and draft
+the fix.
+
+Signed-off-by: Tim Douglas <me@timdoug.com>
+Fixes: d876c11a0fd4 ("fbdev: mac_var_to_mode() fix")
 Cc: stable@vger.kernel.org
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/fm2fb.c |    2 +-
+ drivers/video/fbdev/macmodes.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/video/fbdev/fm2fb.c
-+++ b/drivers/video/fbdev/fm2fb.c
-@@ -257,7 +257,7 @@ static int fm2fb_probe(struct zorro_dev
- 	strcpy(fb_fix.id, is_fm ? "FrameMaster II" : "Rainbow II");
+--- a/drivers/video/fbdev/macmodes.c
++++ b/drivers/video/fbdev/macmodes.c
+@@ -342,7 +342,7 @@ int mac_var_to_vmode(const struct fb_var
  
- 	/* make EBU color bars on display */
--	ptr = (unsigned long *)fb_fix.smem_start;
-+	ptr = (unsigned long *)info->screen_base;
- 	for (y = 0; y < 576; y++) {
- 		for (x = 0; x < 96; x++) *ptr++ = 0xffffff;/* white */
- 		for (x = 0; x < 96; x++) *ptr++ = 0xffff00;/* yellow */
+ 	    if (mode->xres != clk_mode->xres || mode->yres != clk_mode->yres)
+ 		break;
+-	    if (var->pixclock > mode->pixclock)
++	    if (var->pixclock > clk_mode->pixclock)
+ 	        break;
+ 	    if (mode->vmode != clk_mode->vmode)
+ 		continue;
 
 
