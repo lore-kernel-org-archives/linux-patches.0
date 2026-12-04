@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380085;
-	b=2i57qJMASXeSb+XQZyY9TjCf7OcC5o3zCPr0Lo1NRhviqhQCRcaNc3DkK+e5G9Z02KU5
-	 yjZtkWhnXQpRBEW9+aV4DZkTwM+q+j61Egx/y/8xCSXRfl6BZMoq8aFhbGDX5uiroyCro
-	 1W7MozwUoQHevyJrr0Ldjk44R27BS+g2eQ6Q6axbH0P3EEZevHmlQ7XXiHpsL58pV/jkN
-	 AVangxodzaJAoFUkkIE1hMj+3LIfoLaV416v1/pi6/MLLYjOieRKVBKCtcBpgrubJeYsw
-	 qUQRE/YykCkZtNHmz9NiswPBWOgrG8OWCT5uE8XBejWGOxVT0G0OAv6xc1iCiQnhhCg==
+	t=1796380088;
+	b=hpK4+pSVPAfgcXDATBp2Qy9O3yaS3a1VXJE7uJ0hBFCSE5XtetD+U+hoYyVGbKjyZkUc
+	 oiCaWhnEK/KB4ejFwAfNoIeGSeaFIwq+KzgokU30sRK/fkT81twos7xqXT5/JqHFtboAg
+	 U2RI6cTfVy0v5blpq1rx2DH/e8oChnEWTrJ5cwxlasBJm96S/DjrAUP1fLs+g+/vIBRl4
+	 ZpIjr1TafJjKIASQIj55Z94U9E9fgpiKxjj54ZpQhoCc7q2qs5/YksdaFYq60Auyr2RAn
+	 WEx3eRuyLShYOg2ia91TYO+hwc50MSBB59Uo158qbb2ZkABJxX0lHl6/ZW6NvhizMAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380088;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5SFc/N0S0HLX+DMoO5HcvW/ripKb2GujSs3mhlB3ugo=;
-	b=k9FqtZaHdT/bg8cqJgUx8gzhXh0K7eVxyr0iWEbhNQl8bDE2bRk24tWZel7BYbtP+PKP
-	 lCIc3kYOPcBuLW0NmC8gxv5Svud7byVWlRaINYZ//sx9sAv4my4zl/LgE4LMvmMrCz8uE
-	 npYnrL6SdgtbDWNZi6mCpsPnyR1Ysag0Uk2Ges/dzb57/vI3aSHiBJEo12qhtcBX4sMlq
-	 +NPjQ1BvBx807BrF7BVIU5mUVl8Mso+edXRgVe7qizdHKmr+AnXEmalDhbYZgNNDU/Y1x
-	 z/mQAxbYBdzkaqffEKE+U6UMM2EGtrgAQ9rFpEa9HiWTKwLRvUiTcfQPGqFzEhyQhtQ==
+	bh=ZHRKdtJWwzM+88IIl3g5N71epx8KkpIV1fzg27O+TOE=;
+	b=pKLJJWqK1I/E16G7O0K1pGW8oKaPxXPOXSCWgNoXs8TGwzDPMZyyv1jh6criXcSN9oX8
+	 mVL7AvyZOSwRxj9kb4YyY/LSQCLclt7nIR8dUfglKuYS1Mx2i4fmGhjWk3fePdhIIlDDv
+	 HBje+36oeTVQqR3O94GuKDjCwcjtKeza7xGKoYbrceq71eMGbdyDsmwjnmmtGpeeGGCQv
+	 6SOFF4lG26aG+wq63OAe8fXutyIE8bIL3KdjIXTPs9eEbO2S0DGPHZcoPARxjNyNFJ+IX
+	 vSNf6Gn3qHck6ZX4pPqx2TecCHRBMhzc8pRr2lhmivREOPQjM/19InM1yc8t8OHogkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oZJRd8IL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tg409YQd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B90606A69A;
-	Fri,  4 Dec 2026 10:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0496D606A693;
+	Fri,  4 Dec 2026 10:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oZJRd8IL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F6341F00897;
-	Fri,  4 Dec 2026 10:28:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tg409YQd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D2071F00939;
+	Fri,  4 Dec 2026 10:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380085;
-	bh=5SFc/N0S0HLX+DMoO5HcvW/ripKb2GujSs3mhlB3ugo=;
+	s=korg; t=1796380087;
+	bh=ZHRKdtJWwzM+88IIl3g5N71epx8KkpIV1fzg27O+TOE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oZJRd8ILYtLUGgogtoYvmbkKM8IBEGXsCwBijl/YHRnZ4fKJzppZsTVCGNHy7JdKB
-	 j5HzfPYF/B+UygkB0uU/7FdFdAlqWrK9lZY1AWV0fuRy5Y2cXNh3Ye7Z/htBy2h0kJ
-	 zjZ/28FT3Vw0dtSfGWsK9m534uUScKoJvccf32AY=
+	b=tg409YQdyxhxmD6kPMiB4zkomew9M6igu99DkcZ9BSv20QKs7fhPqNaExItuoK1bh
+	 3lqbtn9SfxGGhzARiL8E0xHitG3X0vf+7X9OD1OQl7xWfQpKXoVrGldxcF7digc99y
+	 qmpfg3FDr1cu7aHayF7jzc4Xh1AD1o+hl4/drXj4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 119/742] Bluetooth: L2CAP: Dont use uninitialized EFS in l2cap_parse_conf_rsp()
-Date: Fri,  4 Dec 2026 18:59:43 +0900
-Message-ID: <20261204100638.290129481@linuxfoundation.org>
+Subject: [PATCH 7.3 120/742] Bluetooth: mgmt: Fix mesh transmission locking and lifetime
+Date: Fri,  4 Dec 2026 18:59:44 +0900
+Message-ID: <20261204100638.315602839@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,51 +70,564 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit cb3251457da29ac1118f130bf45ac696421594a8 ]
+[ Upstream commit 1d7a527788584e4a88ccc532ed73bfdacd0b1e74 ]
 
-The local EFS values were copied from an on-stack struct even when the
-response carried no EFS option. Track whether it was received.
+The mesh_pending list is modified under hdev->lock by Mesh Send, but the
+cmd_sync callbacks and Mesh Send Cancel add/remove entries and touch
+hdev->adv_instances without it, which corrupts the list and the advertising
+instances. In addition the queued mesh_send_sync entry holds a raw pointer
+to the mesh_tx which a cancel of the transmission can free while the entry
+is running, leading to use-after-free.
+
+Fix this by:
+ - taking hdev->lock around every mesh_pending/adv_instances access in the
+   cmd_sync callbacks and Mesh Send Cancel, but never across HCI commands;
+ - queueing the cmd_sync entries with the transmission handle and looking
+   it up under the lock instead of passing the pointer;
+ - always sending the first transmission, tracked by HCI_MESH_SENDING which
+   is only cleared together with the removal of the transmission so Mesh
+   Send can't start another one in between, and making sure none is left
+   stranded if queueing fails;
+ - cancelling a transmission by dequeuing its entry, and the done entry if
+   it is the one in progress, stopping the done timer, which is queued
+   with hdev->lock held so a cancel can't miss it;
+ - not taking hdev->lock from callbacks invoked with -ECANCELED since
+   those run with the cmd_sync lock held, the transmission is removed by
+   whoever cancelled the entry;
+ - flushing the transmissions left, dequeuing the entries still queued for
+   them and clearing HCI_MESH_SENDING, when the controller is closed (also
+   when auto powered off) or the index is removed, as nothing is going to
+   send them and the stale entries would act on the ones started after
+   the controller is powered on again, and not accepting Mesh Send while
+   the controller is not powered so none can be left behind;
+ - not reporting the completion of a transmission that failed to be queued
+   by Mesh Send itself since userspace wasn't told about its handle;
+ - not reusing the handle of a transmission still pending when the handle
+   counter wraps around, now that it is what identifies a transmission.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-089f015e-6251-4fea-85ef-7d6761e8c457
-Fixes: 66af7aaf9edf ("Bluetooth: EFS: parse L2CAP config response")
+Link: https://sashiko.dev/#/bug/linux-4ab89465-fc27-4d91-a870-a8ed49b22e91
+Link: https://sashiko.dev/#/bug/linux-ab941894-dbe1-49da-8bac-c52efda6eaee
+Link: https://sashiko.dev/#/bug/linux-4016f774-7ac7-4b8a-916f-587ec9d597d4
+Fixes: b338d91703fa ("Bluetooth: Implement support for Mesh")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ include/net/bluetooth/hci_core.h |   1 +
+ net/bluetooth/hci_sync.c         |   5 +
+ net/bluetooth/mgmt.c             | 301 +++++++++++++++++++++++++------
+ net/bluetooth/mgmt_util.c        |  23 ++-
+ 4 files changed, 267 insertions(+), 63 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 59ae6ee4ff345..6eb919f943b49 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -3805,6 +3805,7 @@ static int l2cap_parse_conf_rsp(struct l2cap_chan *chan, void *rsp, int len,
- 	unsigned long val;
- 	struct l2cap_conf_rfc rfc = { .mode = L2CAP_MODE_BASIC };
- 	struct l2cap_conf_efs efs;
-+	bool remote_efs = false;
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index d8aa1f763f5b4..4d984ff3ba3a0 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -2469,6 +2469,7 @@ void mgmt_index_removed(struct hci_dev *hdev);
+ void mgmt_set_powered_failed(struct hci_dev *hdev, int err);
+ void mgmt_power_on(struct hci_dev *hdev, int err);
+ void __mgmt_power_off(struct hci_dev *hdev);
++void mgmt_mesh_flush(struct hci_dev *hdev);
+ void mgmt_new_link_key(struct hci_dev *hdev, struct link_key *key,
+ 		       bool persistent);
+ void mgmt_device_connected(struct hci_dev *hdev, struct hci_conn *conn,
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 970e16e64461f..012ee0b6cc01c 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5782,6 +5782,11 @@ int hci_dev_close_sync(struct hci_dev *hdev)
  
- 	BT_DBG("chan %p, rsp %p, len %d, req %p", chan, rsp, len, data);
+ 	auto_off = hci_dev_test_and_clear_flag(hdev, HCI_AUTO_OFF);
  
-@@ -3860,6 +3861,7 @@ static int l2cap_parse_conf_rsp(struct l2cap_chan *chan, void *rsp, int len,
- 			if (olen != sizeof(efs))
- 				break;
- 			memcpy(&efs, (void *)val, olen);
-+			remote_efs = true;
- 			if (chan->local_stype != L2CAP_SERV_NOTRAFIC &&
- 			    efs.stype != L2CAP_SERV_NOTRAFIC &&
- 			    efs.stype != chan->local_stype)
-@@ -3898,7 +3900,8 @@ static int l2cap_parse_conf_rsp(struct l2cap_chan *chan, void *rsp, int len,
- 				chan->ack_win = min_t(u16, chan->ack_win,
- 						      rfc.txwin_size);
++	/* Nothing is going to send the mesh transmissions left, whether or not
++	 * mgmt is told about the controller being powered off.
++	 */
++	mgmt_mesh_flush(hdev);
++
+ 	if (!auto_off && !hci_dev_test_flag(hdev, HCI_USER_CHANNEL) &&
+ 	    hci_dev_test_flag(hdev, HCI_MGMT))
+ 		__mgmt_power_off(hdev);
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index d7f54056d0918..83a1454b85b4d 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -1081,6 +1081,7 @@ static void discov_off(struct work_struct *work)
  
--			if (test_bit(FLAG_EFS_ENABLE, &chan->flags)) {
-+			if (remote_efs &&
-+			    test_bit(FLAG_EFS_ENABLE, &chan->flags)) {
- 				chan->local_msdu = le16_to_cpu(efs.msdu);
- 				chan->local_sdu_itime =
- 					le32_to_cpu(efs.sdu_itime);
+ static int send_settings_rsp(struct sock *sk, u16 opcode, struct hci_dev *hdev);
+ 
++/* This function requires the caller holds hdev->lock */
+ static void mesh_send_complete(struct hci_dev *hdev,
+ 			       struct mgmt_mesh_tx *mesh_tx, bool silent)
+ {
+@@ -1093,37 +1094,95 @@ static void mesh_send_complete(struct hci_dev *hdev,
+ 	mgmt_mesh_remove(mesh_tx);
+ }
+ 
+-static int mesh_send_done_sync(struct hci_dev *hdev, void *data)
++/* The cmd_sync entries identify the transmission by handle rather than by
++ * pointer since the mesh_tx can be removed while the entry is queued or
++ * running.
++ */
++#define MESH_TX_DATA(_handle)	((void *)(unsigned long)(_handle))
++#define MESH_TX_HANDLE(_data)	((u8)(unsigned long)(_data))
++
++static int mesh_send_sync(struct hci_dev *hdev, void *data);
++static void mesh_send_start_complete(struct hci_dev *hdev, void *data, int err);
++
++/* Start sending the first transmission unless one is already in progress,
++ * HCI_MESH_SENDING is set while the first transmission is being sent.
++ * Completion is not reported for @new, the handle of a transmission userspace
++ * wasn't told about yet.
++ *
++ * This function requires the caller holds hdev->lock.
++ */
++static void __mesh_next(struct hci_dev *hdev, u8 new)
+ {
+ 	struct mgmt_mesh_tx *mesh_tx;
++	int err;
+ 
+-	hci_dev_clear_flag(hdev, HCI_MESH_SENDING);
+-	if (list_empty(&hdev->adv_instances))
+-		hci_disable_advertising_sync(hdev);
+-	mesh_tx = mgmt_mesh_next(hdev, NULL);
+-
+-	if (mesh_tx)
+-		mesh_send_complete(hdev, mesh_tx, false);
++	while (!hci_dev_test_flag(hdev, HCI_MESH_SENDING)) {
++		mesh_tx = mgmt_mesh_next(hdev, NULL);
++		if (!mesh_tx)
++			return;
+ 
+-	return 0;
++		err = hci_cmd_sync_queue(hdev, mesh_send_sync,
++					 MESH_TX_DATA(mesh_tx->handle),
++					 mesh_send_start_complete);
++		if (err < 0)
++			mesh_send_complete(hdev, mesh_tx,
++					   mesh_tx->handle == new);
++		else
++			hci_dev_set_flag(hdev, HCI_MESH_SENDING);
++	}
+ }
+ 
+-static int mesh_send_sync(struct hci_dev *hdev, void *data);
+-static void mesh_send_start_complete(struct hci_dev *hdev, void *data, int err);
+ static void mesh_next(struct hci_dev *hdev, void *data, int err)
+ {
+-	struct mgmt_mesh_tx *mesh_tx = mgmt_mesh_next(hdev, NULL);
+-
+-	if (!mesh_tx)
++	/* The entry is being cancelled with the cmd_sync lock held, which
++	 * can't be taken before hdev->lock.
++	 */
++	if (err == -ECANCELED)
+ 		return;
+ 
+-	err = hci_cmd_sync_queue(hdev, mesh_send_sync, mesh_tx,
+-				 mesh_send_start_complete);
++	hci_dev_lock(hdev);
++	__mesh_next(hdev, 0);
++	hci_dev_unlock(hdev);
++}
+ 
+-	if (err < 0)
++static int mesh_send_done_sync(struct hci_dev *hdev, void *data)
++{
++	struct mgmt_mesh_tx *mesh_tx;
++	u8 handle;
++	bool disable;
++
++	hci_dev_lock(hdev);
++
++	mesh_tx = mgmt_mesh_next(hdev, NULL);
++	if (!mesh_tx || !hci_dev_test_flag(hdev, HCI_MESH_SENDING)) {
++		hci_dev_unlock(hdev);
++		return 0;
++	}
++
++	handle = mesh_tx->handle;
++	disable = list_empty(&hdev->adv_instances);
++
++	hci_dev_unlock(hdev);
++
++	if (disable)
++		hci_disable_advertising_sync(hdev);
++
++	hci_dev_lock(hdev);
++
++	/* The transmission can be cancelled meanwhile, in which case whoever
++	 * did so already moved on to the next one. HCI_MESH_SENDING is only
++	 * cleared with the transmission removed so Mesh Send doesn't start
++	 * another one in between.
++	 */
++	mesh_tx = mgmt_mesh_find(hdev, handle);
++	if (mesh_tx) {
+ 		mesh_send_complete(hdev, mesh_tx, false);
+-	else
+-		hci_dev_set_flag(hdev, HCI_MESH_SENDING);
++		hci_dev_clear_flag(hdev, HCI_MESH_SENDING);
++	}
++
++	hci_dev_unlock(hdev);
++
++	return 0;
+ }
+ 
+ static void mesh_send_done(struct work_struct *work)
+@@ -1137,6 +1196,33 @@ static void mesh_send_done(struct work_struct *work)
+ 	hci_cmd_sync_queue(hdev, mesh_send_done_sync, NULL, mesh_next);
+ }
+ 
++/* Nothing is going to send the transmissions left, e.g. when the controller
++ * is powered off.
++ *
++ * This function requires the caller holds hdev->lock.
++ */
++static void mesh_flush(struct hci_dev *hdev, bool silent)
++{
++	struct mgmt_mesh_tx *mesh_tx;
++
++	/* Stop the timer first, it checks HCI_MESH_SENDING without hdev->lock
++	 * so once it is clear and the work is not running anymore nothing can
++	 * queue mesh_send_done_sync behind the dequeue below.
++	 */
++	hci_dev_clear_flag(hdev, HCI_MESH_SENDING);
++	cancel_delayed_work_sync(&hdev->mesh_send_done);
++
++	/* Entries still queued would otherwise run after the controller is
++	 * powered on again and act on the transmissions started by then. The
++	 * destroy callbacks don't take hdev->lock when cancelled.
++	 */
++	hci_cmd_sync_dequeue(hdev, mesh_send_sync, NULL, NULL);
++	hci_cmd_sync_dequeue(hdev, mesh_send_done_sync, NULL, NULL);
++
++	while ((mesh_tx = mgmt_mesh_next(hdev, NULL)))
++		mesh_send_complete(hdev, mesh_tx, silent);
++}
++
+ static void mgmt_init_hdev(struct sock *sk, struct hci_dev *hdev)
+ {
+ 	if (hci_dev_test_flag(hdev, HCI_MGMT))
+@@ -2304,38 +2390,71 @@ static int set_mesh(struct sock *sk, struct hci_dev *hdev, void *data, u16 len)
+ 
+ static void mesh_send_start_complete(struct hci_dev *hdev, void *data, int err)
+ {
+-	struct mgmt_mesh_tx *mesh_tx = data;
+-	struct mgmt_cp_mesh_send *send = (void *)mesh_tx->param;
+-	unsigned long mesh_send_interval;
++	struct mgmt_mesh_tx *mesh_tx;
++	struct mgmt_cp_mesh_send *send;
+ 	u8 mgmt_err = mgmt_status(err);
+ 
++	/* The entry is being cancelled with the cmd_sync lock held, which
++	 * can't be taken before hdev->lock, so leave the removal of the
++	 * transmission, and HCI_MESH_SENDING, to whoever cancelled it or to
++	 * mgmt_power_off() if the controller is going down.
++	 */
++	if (err == -ECANCELED)
++		return;
++
++	hci_dev_lock(hdev);
++
++	/* Cancelled while the entry was running, whoever did so already moved
++	 * on to the next transmission.
++	 */
++	mesh_tx = mgmt_mesh_find(hdev, MESH_TX_HANDLE(data));
++	if (!mesh_tx) {
++		hci_dev_unlock(hdev);
++		return;
++	}
++
+ 	/* Report any errors here, but don't report completion */
+ 
+ 	if (mgmt_err) {
+-		hci_dev_clear_flag(hdev, HCI_MESH_SENDING);
+ 		/* Send Complete Error Code for handle */
+ 		mesh_send_complete(hdev, mesh_tx, false);
+-		if (err != -ECANCELED)
+-			mesh_next(hdev, NULL, 0);
++		hci_dev_clear_flag(hdev, HCI_MESH_SENDING);
++		__mesh_next(hdev, 0);
++		hci_dev_unlock(hdev);
+ 		return;
+ 	}
+ 
+-	mesh_send_interval = msecs_to_jiffies((send->cnt) * 25);
++	/* Queued with hdev->lock held so a cancel can't miss it */
++	send = (void *)mesh_tx->param;
+ 	queue_delayed_work(hdev->req_workqueue, &hdev->mesh_send_done,
+-			   mesh_send_interval);
++			   msecs_to_jiffies((send->cnt) * 25));
++
++	hci_dev_unlock(hdev);
+ }
+ 
+ static int mesh_send_sync(struct hci_dev *hdev, void *data)
+ {
+-	struct mgmt_mesh_tx *mesh_tx = data;
+-	struct mgmt_cp_mesh_send *send = (void *)mesh_tx->param;
++	struct mgmt_mesh_tx *mesh_tx;
++	struct mgmt_cp_mesh_send *send;
+ 	struct adv_info *adv, *next_instance;
+ 	u8 instance = hdev->le_num_of_adv_sets + 1;
+ 	u16 timeout, duration;
+ 	int err = 0;
+ 
+-	if (hdev->le_num_of_adv_sets <= hdev->adv_instance_cnt)
++	hci_dev_lock(hdev);
++
++	mesh_tx = mgmt_mesh_find(hdev, MESH_TX_HANDLE(data));
++	if (!mesh_tx) {
++		hci_dev_unlock(hdev);
++		return -ENOENT;
++	}
++
++	send = (void *)mesh_tx->param;
++
++	if (hdev->le_num_of_adv_sets <= hdev->adv_instance_cnt) {
++		hci_dev_unlock(hdev);
+ 		return MGMT_STATUS_BUSY;
++	}
+ 
+ 	timeout = 1000;
+ 	duration = send->cnt * INTERVAL_TO_MS(hdev->le_adv_max_interval);
+@@ -2373,6 +2492,8 @@ static int mesh_send_sync(struct hci_dev *hdev, void *data)
+ 		instance = 0;
+ 	}
+ 
++	hci_dev_unlock(hdev);
++
+ 	if (instance)
+ 		return hci_schedule_adv_instance_sync(hdev, instance, true);
+ 
+@@ -2416,37 +2537,80 @@ static int mesh_features(struct sock *sk, struct hci_dev *hdev,
+ 	return 0;
+ }
+ 
++/* Cancel a single transmission, the handle is looked up again after the
++ * entry has been dequeued since it may be gone or have completed meanwhile.
++ */
++static void mesh_cancel_tx(struct hci_dev *hdev, u8 handle)
++{
++	struct mgmt_mesh_tx *mesh_tx;
++	bool in_progress;
++
++	hci_cmd_sync_dequeue(hdev, mesh_send_sync, MESH_TX_DATA(handle), NULL);
++
++	hci_dev_lock(hdev);
++	mesh_tx = mgmt_mesh_find(hdev, handle);
++	in_progress = mesh_tx && hci_dev_test_flag(hdev, HCI_MESH_SENDING) &&
++		      mesh_tx == mgmt_mesh_next(hdev, NULL);
++	hci_dev_unlock(hdev);
++
++	/* The done timer may have fired already and be waiting to complete
++	 * the transmission in progress, which is being cancelled.
++	 */
++	if (in_progress)
++		hci_cmd_sync_dequeue(hdev, mesh_send_done_sync, NULL, NULL);
++
++	hci_dev_lock(hdev);
++
++	mesh_tx = mgmt_mesh_find(hdev, handle);
++	if (mesh_tx) {
++		/* If it is the transmission in progress make sure the timer
++		 * doesn't complete the next one in its place.
++		 */
++		if (hci_dev_test_flag(hdev, HCI_MESH_SENDING) &&
++		    mesh_tx == mgmt_mesh_next(hdev, NULL)) {
++			cancel_delayed_work(&hdev->mesh_send_done);
++			hci_dev_clear_flag(hdev, HCI_MESH_SENDING);
++		}
++
++		mesh_send_complete(hdev, mesh_tx, false);
++	}
++
++	hci_dev_unlock(hdev);
++}
++
+ static int send_cancel(struct hci_dev *hdev, void *data)
+ {
+ 	struct mgmt_pending_cmd *cmd = data;
+ 	struct mgmt_cp_mesh_send_cancel *cancel = (void *)cmd->param;
+ 	struct mgmt_mesh_tx *mesh_tx;
++	u8 handle;
+ 
+ 	if (!cancel->handle) {
+-		do {
++		for (;;) {
++			hci_dev_lock(hdev);
+ 			mesh_tx = mgmt_mesh_next(hdev, cmd->sk);
++			handle = mesh_tx ? mesh_tx->handle : 0;
++			hci_dev_unlock(hdev);
+ 
+-			if (mesh_tx) {
+-				if (!hci_cmd_sync_dequeue(hdev, mesh_send_sync,
+-							  mesh_tx, NULL))
+-					mesh_send_complete(hdev, mesh_tx, false);
+-			}
+-		} while (mesh_tx);
++			if (!mesh_tx)
++				break;
++
++			mesh_cancel_tx(hdev, handle);
++		}
+ 	} else {
++		hci_dev_lock(hdev);
+ 		mesh_tx = mgmt_mesh_find(hdev, cancel->handle);
++		handle = mesh_tx && mesh_tx->sk == cmd->sk ? mesh_tx->handle : 0;
++		hci_dev_unlock(hdev);
+ 
+-		if (mesh_tx && mesh_tx->sk == cmd->sk) {
+-			if (!hci_cmd_sync_dequeue(hdev, mesh_send_sync,
+-						  mesh_tx, NULL))
+-				mesh_send_complete(hdev, mesh_tx, false);
+-		}
++		if (handle)
++			mesh_cancel_tx(hdev, handle);
+ 	}
+ 
+ 	mgmt_cmd_complete(cmd->sk, hdev->id, MGMT_OP_MESH_SEND_CANCEL,
+ 			  0, NULL, 0);
+ 
+-	if (!hci_dev_test_flag(hdev, HCI_MESH_SENDING))
+-		mesh_next(hdev, NULL, 0);
++	mesh_next(hdev, NULL, 0);
+ 
+ 	return 0;
+ }
+@@ -2497,7 +2661,6 @@ static int mesh_send(struct sock *sk, struct hci_dev *hdev, void *data, u16 len)
+ 	struct mgmt_cp_mesh_send *send = data;
+ 	struct mgmt_rp_mesh_read_features rp;
+ 	u16 expected_len;
+-	bool sending;
+ 	int err = 0;
+ 
+ 	if (!lmp_le_capable(hdev) ||
+@@ -2519,6 +2682,15 @@ static int mesh_send(struct sock *sk, struct hci_dev *hdev, void *data, u16 len)
+ 
+ 	hci_dev_lock(hdev);
+ 
++	/* Transmissions are flushed when the controller is closed, which is
++	 * serialized with this by hdev->lock, so none can be left behind.
++	 */
++	if (!hdev_is_powered(hdev)) {
++		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_MESH_SEND,
++				      MGMT_STATUS_NOT_POWERED);
++		goto done;
++	}
++
+ 	memset(&rp, 0, sizeof(rp));
+ 	rp.max_handles = MESH_HANDLES_MAX;
+ 
+@@ -2530,27 +2702,27 @@ static int mesh_send(struct sock *sk, struct hci_dev *hdev, void *data, u16 len)
+ 		goto done;
+ 	}
+ 
+-	sending = hci_dev_test_flag(hdev, HCI_MESH_SENDING);
+ 	mesh_tx = mgmt_mesh_add(sk, hdev, send, len);
+-
+-	if (!mesh_tx)
++	if (!mesh_tx) {
+ 		err = -ENOMEM;
+-	else if (!sending)
+-		err = hci_cmd_sync_queue(hdev, mesh_send_sync, mesh_tx,
+-					 mesh_send_start_complete);
++	} else {
++		u8 handle = mesh_tx->handle;
++
++		/* The first transmission is the one queued, which may not be
++		 * the one just added.
++		 */
++		__mesh_next(hdev, handle);
++
++		/* Queueing failed, the transmission was removed */
++		if (!mgmt_mesh_find(hdev, handle))
++			err = -EIO;
++	}
+ 
+ 	if (err < 0) {
+ 		bt_dev_err(hdev, "Send Mesh Failed %d", err);
+ 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_MESH_SEND,
+ 				      MGMT_STATUS_FAILED);
+-
+-		if (mesh_tx) {
+-			if (sending)
+-				mgmt_mesh_remove(mesh_tx);
+-		}
+ 	} else {
+-		hci_dev_set_flag(hdev, HCI_MESH_SENDING);
+-
+ 		mgmt_cmd_complete(sk, hdev->id, MGMT_OP_MESH_SEND, 0,
+ 				  &mesh_tx->handle, 1);
+ 	}
+@@ -9914,7 +10086,8 @@ void mgmt_index_removed(struct hci_dev *hdev)
+ 	cancel_delayed_work_sync(&hdev->discov_off);
+ 	cancel_delayed_work_sync(&hdev->service_cache);
+ 	cancel_delayed_work_sync(&hdev->rpa_expired);
+-	cancel_delayed_work_sync(&hdev->mesh_send_done);
++
++	mesh_flush(hdev, true);
+ }
+ 
+ void mgmt_power_on(struct hci_dev *hdev, int err)
+@@ -9941,6 +10114,16 @@ void mgmt_power_on(struct hci_dev *hdev, int err)
+ 	hci_dev_unlock(hdev);
+ }
+ 
++/* This function requires the caller holds hdev->lock */
++void mgmt_mesh_flush(struct hci_dev *hdev)
++{
++	/* The mesh work is only initialized once mgmt is used */
++	if (!hci_dev_test_flag(hdev, HCI_MGMT))
++		return;
++
++	mesh_flush(hdev, false);
++}
++
+ void __mgmt_power_off(struct hci_dev *hdev)
+ {
+ 	struct cmd_lookup match = { NULL, hdev };
+diff --git a/net/bluetooth/mgmt_util.c b/net/bluetooth/mgmt_util.c
+index 6ea107c0e0543..d502e6b933e81 100644
+--- a/net/bluetooth/mgmt_util.c
++++ b/net/bluetooth/mgmt_util.c
+@@ -409,16 +409,31 @@ struct mgmt_mesh_tx *mgmt_mesh_add(struct sock *sk, struct hci_dev *hdev,
+ 				   void *data, u16 len)
+ {
+ 	struct mgmt_mesh_tx *mesh_tx;
++	u8 handle = hdev->mesh_send_ref;
++	int i;
++
++	/* The handle is all that identifies a transmission, so it must not be
++	 * in use by one still pending when the counter wraps around.
++	 */
++	for (i = 0; i < 255; i++) {
++		handle++;
++		if (!handle)
++			handle++;
++
++		if (!mgmt_mesh_find(hdev, handle))
++			break;
++	}
++
++	if (i == 255)
++		return NULL;
+ 
+ 	mesh_tx = kzalloc_obj(*mesh_tx);
+ 	if (!mesh_tx)
+ 		return NULL;
+ 
+-	hdev->mesh_send_ref++;
+-	if (!hdev->mesh_send_ref)
+-		hdev->mesh_send_ref++;
++	hdev->mesh_send_ref = handle;
+ 
+-	mesh_tx->handle = hdev->mesh_send_ref;
++	mesh_tx->handle = handle;
+ 	mesh_tx->index = hdev->id;
+ 	memcpy(mesh_tx->param, data, len);
+ 	mesh_tx->param_len = len;
 -- 
 2.53.0
 
