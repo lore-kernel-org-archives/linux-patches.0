@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384292;
-	b=etSs8JbyaoV/2K2PStFzssBHGWJP+Hk3VMkY/X7J7nHj+hI1unzLksS4uQqJdRiqpFYV
-	 5ZNtE1O8XnfYsYJgmPjHo+23NrD0ZsGBlCZ8D16zRQM3E/O2OdYXfZZ+RKKkdxjZ5q7aK
-	 9kpWkS+c7Z4gLAPNqL2wXKA2RX0ErYLRnZmSzm2uULBV1jyhqcvPF5NpHLXLET4VJLTGg
-	 K4Y0i210iYG8GGVnoFBos7GdJXYZN6zbfpX8mUqVry2gFN+T60wqvSKSwxt2RGJUqeQAx
-	 G20BaPm7ogt1CY4pn64eP+py4DHnGs62D2eJ08xsfN8Ev+6Yre+NhYG17wEBbJrAF0A==
+	t=1796384295;
+	b=FblY5CSzDupeM0MRMlKjwnqicamadnux9+qxFp89xUQAtqDylqpxv/DT1Whi/KYHKOk2
+	 gcfks6G5h4QXwPtHK9qbS2iTdScBSKndYQP+nWmygmG3T+FwKG00xAI2B95WfoZ0L/kiE
+	 bZpH/4cBcDPg0iVhcbr4CIBMwRxpFKlLW5StBF7X1/KF/vCHlsCjnRxdXMjlNX0/CxqRH
+	 CbNZqSGTuUI3UcOLRfvXOhciTY2UwdcNDqQP1bTLDUJRjiOowi0b9UQvDlq2HwBX3W4+o
+	 +RLZFilm2M/pHHOL7PZV/oaUGNOAUbW3J4qHYKgtRY/CcosTqL1IuoYNzLeHOl71vUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384295;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mgkQLqMKatMW8SpMyknBY24wifEjW1/pP4WANp9A4x8=;
-	b=RL1uRAZhLXKO0xHsJ4+gWbIHZxnralfoZC1AYP3SqJkN3pvm9f2Zpn8Ku8JLFAFYoO6L
-	 vko+cX5b1xr1xC9n5lQrdQ8DHSxMLPI9y089U2dNekLVU8Z/yKnG+muFe/seXu15S6yMO
-	 jW7VEb9/4vHZQkKN61ji9bK23g+90kLoDAo+SmPavCXPlftP07LM0TNehH6u0rhN+Pd3h
-	 QOLKdQpNpvWr6gsPgwCXXNOPUIzzkPdoZ/5Mk4nSr9Ng7U5CWOplVQz7d0RIyS8TN3742
-	 iNGfQ3k7KvJXIgQeX4nI0FphEOBIuUT7SN9EoA/iOi5hpDAGhfKWaqF705Xu55xapVg==
+	bh=2+f9odLCJK2TlPI3Aq8sgcvl0QGsP7Yqmt9oaLhcOFg=;
+	b=1jJ0PFP9YatmhVa4gFdQPKEdqEXKf1wT9jbTbZuL1nihdRp1IFRrfMl48kFMUCHsnF/m
+	 KHN0HE8Z/vHiipXgbZcjskWjzpzqLGQj0SkrONGcue/ot5hxnBNwo2AfSvpErq8HIEcB6
+	 DHQGgkjLhmMQbTVTU4rhbmXyM21rSVI8HSEUhFZ792guxRXtet4q0c1DFMSdml241tYK6
+	 hgqTX3Squ1syZUB+Re5EuYtvmL26KSn5xOKSEfsL4gwO7gClQeMvwbxT/hOgoxJ+sluZr
+	 0/FiGixtgEtGewAkUR1mDPLpSVQBjKLRzIHgZlKbyvdstQFOWGsZVXty8U8/WnLdYrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q4qyD9Ho;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=png4VV8a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A890F606A322;
-	Fri,  4 Dec 2026 11:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AC0606A32C;
+	Fri,  4 Dec 2026 11:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q4qyD9Ho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E10A1F000CE;
-	Fri,  4 Dec 2026 11:38:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=png4VV8a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621B11F000CE;
+	Fri,  4 Dec 2026 11:38:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384292;
-	bh=mgkQLqMKatMW8SpMyknBY24wifEjW1/pP4WANp9A4x8=;
+	s=korg; t=1796384294;
+	bh=2+f9odLCJK2TlPI3Aq8sgcvl0QGsP7Yqmt9oaLhcOFg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q4qyD9Ho//b+GTjhMLzVaWvYiiyco6DN40UYXyoFlrwbZzf3qquEFzEafU6XdgHpr
-	 OSgRUsAyOw5M6g63RbPddjQKvjsvT8EhVT3LKujc0B/+KXbebdEy3GVQwVyQjPq/CH
-	 U7iMIld6zwe1fxnkIIygPVjuxSiqMtlBO7VVqoLU=
+	b=png4VV8aQ2HKfAQhSy36G6mPrbSxu6nITCBvVadbkGXjIEqBs+1qRJAc1NAg56+XB
+	 wSlmZnWXacb4AnDoD869SRw8KbAVc5KPJO/3TJWYgtJIL+o+ADhwkxObQ57YSfSPZU
+	 1G7MC4wOhYF4usxIY9NyczUp3tf3BhMS4jIrf4EU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Vladimir Zapolskiy <vz@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0089/1167] net: lan966x: dont free XDP buffers in fdma tx clear with budget 0
-Date: Fri,  4 Dec 2026 18:51:56 +0900
-Message-ID: <20261204100704.414409814@linuxfoundation.org>
+Subject: [PATCH 6.6 0090/1167] drm/panel: visionox-r66451: Send the brightness value MSB first
+Date: Fri,  4 Dec 2026 18:51:57 +0900
+Message-ID: <20261204100704.441979062@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,57 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Machon <daniel.machon@microchip.com>
+From: Vladimir Zapolskiy <vz@kernel.org>
 
-[ Upstream commit 263a5514cb9535380734b5e300b298f82570eb57 ]
+[ Upstream commit 00fe6be187ffde738fdb71ea7deb671fc939e583 ]
 
-lan966x_fdma_tx_clear_buf() runs from the NAPI poll and frees the
-buffers of completed tx DCBs with napi_consume_skb(),
-page_pool_recycle_direct() and xdp_return_frame_bulk().
+The panel expects to get two bytes of the DCS Set Display Brightness
+command with the most significant byte first, and it uses the lower
+12 bits of the value, use mipi_dsi_dcs_set_display_brightness_large()
+to correct the programmed brightness values.
 
-netpoll calls the NAPI poll with a budget of 0 and hardirqs disabled.
-With a budget of 0, a driver cannot call any XDP or page pool API.
+Tested on the SM8350-HDK display card, the display brightness increases
+gradually with:
 
-Before this patch, the XDP_TX pages and ndo_xdp_xmit frames are freed
-regardless of the budget. With netconsole on the port that owns the
-FDMA NAPI, such a buffer is freed with hardirqs disabled, and
-__page_pool_put_page() warns via lockdep_assert_no_hardirq().
+  for v in $(seq 16 16 4095); do sleep 0.1; \
+    echo $v > /sys/class/backlight/ae94000.dsi.0/brightness; \
+  done
 
-Leave the XDP buffers of completed DCBs in place when the budget is 0,
-and free them in the next NAPI poll. napi_consume_skb() already handles
-a budget of 0, so skbs are still freed.
+while without the change the display is dark during all writes.
 
-Found by an AI code review agent. Reproduced on a lan9668 board with a
-modified kernel that runs the NAPI poll with a budget of 0 and hardirqs
-disabled. With the fix the warning is gone.
-
-Fixes: 19c6f534f636 ("net: lan966x: Add support for XDP_TX")
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261029-lan966x-fdma-tx-clear-budget-v1-1-38c52d7aab8c@microchip.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: a6dfab2738fc ("drm/panel: Add driver for Visionox r66451 panel")
+Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20261101212458.2431191-2-vz@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/panel/panel-visionox-r66451.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c b/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
-index a99feb266c36c..4bebf0c91f30b 100644
---- a/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
-+++ b/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
-@@ -416,6 +416,12 @@ static void lan966x_fdma_tx_clear_buf(struct lan966x *lan966x, int weight)
- 		if (!(db->status & FDMA_DCB_STATUS_DONE))
- 			continue;
+diff --git a/drivers/gpu/drm/panel/panel-visionox-r66451.c b/drivers/gpu/drm/panel/panel-visionox-r66451.c
+index 00fc28ad3d07b..5df24372d510c 100644
+--- a/drivers/gpu/drm/panel/panel-visionox-r66451.c
++++ b/drivers/gpu/drm/panel/panel-visionox-r66451.c
+@@ -270,7 +270,7 @@ static int visionox_r66451_bl_update_status(struct backlight_device *bl)
+ 	struct mipi_dsi_device *dsi = bl_get_data(bl);
+ 	u16 brightness = backlight_get_brightness(bl);
  
-+		/* XDP and page pool APIs can't be used with a budget of 0.
-+		 * Leave these buffers for the next NAPI poll.
-+		 */
-+		if (!weight && !dcb_buf->use_skb)
-+			continue;
-+
- 		dcb_buf->dev->stats.tx_packets++;
- 		dcb_buf->dev->stats.tx_bytes += dcb_buf->len;
+-	return mipi_dsi_dcs_set_display_brightness(dsi, brightness);
++	return mipi_dsi_dcs_set_display_brightness_large(dsi, brightness);
+ }
  
+ static const struct backlight_ops visionox_r66451_bl_ops = {
 -- 
 2.53.0
 
