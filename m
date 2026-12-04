@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381828;
-	b=Eb4WMjJDNho4oA0/1ibfj7BUFTjyQ4/DINslAcxvhikoMNcs4IpQb2h80wy6hvg7nVMQ
-	 KYHpCoAub6z2BFfv0bmHIDFGhpp9CW5kNExfBm13mgoTR4QiNLO9EM6JAm0F6anLmxf6F
-	 nhU1aD/oLDPpHtGeeEQG5P4Bmgy4+rwDIMMRDVXv3abyO1z/AQ7fg3F/XMCwPOl8/t8qH
-	 s7kQetmNELSRedaCcp0H1FC2K7Kp/TRCAFKS2k/emnZUKalm9S7y3e6HBYkDM04AvG/+u
-	 XB8m3LU9RY1Tzp0pTFP8cYoMClG9Ru2+glqDGTmKElgV6eikpsDQT+pGbBguEByEnOw==
+	t=1796381830;
+	b=uD1kpex9yS8ygU5IyPzagN8/13Uh2Z09kPueW/75nJN7UTPrfKq4GeEJvBoUBmc6iKAv
+	 NLgZq7pGrlAjCTAiZ8b46lSm7ocJwDHyfP/M4okq7iCX1Wp/avpHVuNtEYtes2I+96Erg
+	 sBvW4nteafHf6vdDjXR7mydzJNPn98yV3jXsmdcQe4LMJ7WtFkyPBQEd7QBkFemWCz00m
+	 FPngonGom9Voh8/gsitHvlS5O8JlmqGvsTlzuR/1eDe199LBj2MVyLBbHPUJ2OcGW8dJH
+	 j0jS4dGjberPVmqniDfRx3aFVRvqmS0PLJRedrUrwBvDzqu6uCCzDULIjjUTTL/MXyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381830;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DBYM8updvbOifPBPciVf8RX0U5mnaMJfpWKXRbi46Qw=;
-	b=xtz6RBpZu3rQ8lMp4Gd/HYqbpL57JSJiZXifQ8AMWiYOxCsGtFRGgUHN0Slzvu2WOHKR
-	 TPiER0Hf1frCgQDqfmKadOyJnfAR8enHf0spMThzJ7Yg2T0/i8Up8/sbqqaYeikLolLEZ
-	 drPLH8SbupcO5sAsQNwlF147XFC0U7j77ePLZNubtZnqaTDqfOjvpY/kzhaDCwO+HsspJ
-	 rUnKke7EWHeuFDI2u61fSQs/tkH9CNBSKfDGxO+xQPbziWqurDNv2jZ0cX8ba6vxKK0Ig
-	 DibsZyCCZYa+P/0dxY/LeXjYemFKr0nONOVVxYyAQ87in0SVJOhtqYS/FxSqCC5r3TA==
+	bh=7bOUtvFUnAekGRVv44eSrG9JOfN/4xTO1HmwQWywGlc=;
+	b=J2tdGcYWtR8cvyL+J7xWfrTDNJV2aglZVlXtmbjkNWPUP9nLjsNkOJ+AKJLVE3BR9U18
+	 rgWnrTQgck1AB7CXy5FEjNw8lwA4JHJCcIwoPYPsrRs6Da59LbpfvGa2EDxaT3XIStGKo
+	 W5FOL2hxTlxXF9GMuNgTOfEoOpnsNyeLgO6c8ZPRgjXcp0sgpgzZoMi05VD9MoDBxYqId
+	 xF7us1UrKMbPxaEy3pOucsBKX4Di8f8yjtB/H5cgs7/4G3NimA///oJFASxzdXTOQ0eO3
+	 nt5L0iiLfsdT6bXN8lrnD0iw9sYzR7UDH0SVukoylP8zp4EXE9epQxqHDOhGGy8uiKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fA2PJYVu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=loZZ37UG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59803606A322;
-	Fri,  4 Dec 2026 10:57:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7881606A32C;
+	Fri,  4 Dec 2026 10:57:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fA2PJYVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C7C1F000CE;
-	Fri,  4 Dec 2026 10:57:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=loZZ37UG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22C3B1F000CE;
+	Fri,  4 Dec 2026 10:57:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381828;
-	bh=DBYM8updvbOifPBPciVf8RX0U5mnaMJfpWKXRbi46Qw=;
+	s=korg; t=1796381830;
+	bh=7bOUtvFUnAekGRVv44eSrG9JOfN/4xTO1HmwQWywGlc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fA2PJYVua5uLGfG40d9pg+o84N2+3c1M5C0rlCOe4vuKn2THrGq5hTKZHMP8rw8Jr
-	 0PPuTkWDfAYsOpzEa4d8EE7yV04VxlcgoICSjssdwBjn1B12i4xkIcPz0PxjdoNeMu
-	 s0GAVRTVqSX/N+w8heA1c8cg5uV9+jNtDvaYpexU=
+	b=loZZ37UGjOIP5L1grRcoV5zbJoDun+u9QHZj/x9BuGmt8tH3edct4JUwpjzOXXnYR
+	 ja8Dw7/owURTe6ZA/cya8pUR7ardV6OSkzBdyjvFyUfuHFgkudjcRxiFeqrAaFUXN0
+	 miiuPxbCr9Cy43oBDx/1UNZKBjmmWYaIoofXztXQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 140/703] phy: ti: pipe3: Fix clock resource leak on probe errors
-Date: Fri,  4 Dec 2026 19:00:39 +0900
-Message-ID: <20261204100631.610758781@linuxfoundation.org>
+Subject: [PATCH 6.18 185/703] net: bcm4908_enet: release the TX ring on stop
+Date: Fri,  4 Dec 2026 19:01:24 +0900
+Message-ID: <20261204100632.787408266@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,75 +68,157 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hongling Zeng <zenghongling@kylinos.cn>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit 6dc01e3516d79cf4d690d892499a0bd08a14285b ]
+[ Upstream commit e2785f0ff0a210158933221e86ea5bd066992870 ]
 
-When devm_phy_create() or devm_of_phy_provider_register() fails,
-the refclk that was enabled earlier is not disabled, causing a
-resource leak.
+bcm4908_enet_stop() disables the TX DMA but leaves the ring as it is:
+the skbs that poll_tx() has not freed yet stay mapped and are never
+freed, and the descriptors the DMA has not sent yet keep
+DMA_CTL_STATUS_OWN. The skbs, the socket memory they hold and their
+mappings leak. The next open starts the indexes from 0 again over
+those descriptors, so the DMA may send stale frames from before the
+stop, and if the first descriptor still has OWN, start_xmit() stops
+the queue before it enables the DMA, with nothing left to wake it.
 
-Fix this by adding an error handling path to disable the clock
-when these functions fail.
+Wait for the TX DMA channel to stop, as is already done for RX, then
+unmap and free the skbs between read_idx and write_idx and leave the
+ring empty, so that nothing can free them a second time. If the
+channel does not stop in time, leave the skbs alone rather than free
+them while the DMA may still read them. Clear the TX descriptors when
+the ring is initialised. A descriptor that start_xmit() is about to
+use then never carries OWN, so drop the check that stopped the queue
+on one. The RX helper's timeout warning said TX; make it say RX.
 
-Fixes: 234738ea3390 ("phy: ti-pipe3: move clk initialization to a separate function")
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909122630.1313205-3-zenghongling@kylinos.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Found by reading the code; I have not seen these on the hardware.
+
+Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-4-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/ti/phy-ti-pipe3.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 55 ++++++++++++++++----
+ 1 file changed, 44 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
-index 0e3bc92187338..021657cbce481 100644
---- a/drivers/phy/ti/phy-ti-pipe3.c
-+++ b/drivers/phy/ti/phy-ti-pipe3.c
-@@ -834,21 +834,39 @@ static int ti_pipe3_probe(struct platform_device *pdev)
- 	 */
- 	if (phy->mode == PIPE3_MODE_SATA) {
- 		if (!IS_ERR(phy->refclk)) {
--			clk_prepare_enable(phy->refclk);
-+			ret = clk_prepare_enable(phy->refclk);
-+			if (ret) {
-+				dev_err(dev, "Failed to enable refclk %d\n", ret);
-+				goto err_pm_disable;
-+			}
- 			phy->sata_refclk_enabled = true;
- 		}
- 	}
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index 22ad0914ae46c..e9ed88ebd3f9f 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -7,6 +7,7 @@
+ #include <linux/etherdevice.h>
+ #include <linux/if_vlan.h>
+ #include <linux/interrupt.h>
++#include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_net.h>
+@@ -313,6 +314,11 @@ static void bcm4908_enet_dma_ring_init(struct bcm4908_enet *enet,
+ 	enet_write(enet, ring->st_ram_block + ENET_DMA_CH_STATE_RAM_BASE_DESC_PTR,
+ 		   (uint32_t)ring->dma_addr);
  
- 	generic_phy = devm_phy_create(dev, NULL, &ops);
--	if (IS_ERR(generic_phy))
--		return PTR_ERR(generic_phy);
-+	if (IS_ERR(generic_phy)) {
-+		ret = PTR_ERR(generic_phy);
-+		goto err_clk_disable;
-+	}
- 
- 	phy_set_drvdata(generic_phy, phy);
- 
- 	ti_pipe3_power_off(generic_phy);
- 
- 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
--	return PTR_ERR_OR_ZERO(phy_provider);
-+	if (IS_ERR(phy_provider)) {
-+		ret = PTR_ERR(phy_provider);
-+		goto err_clk_disable;
-+	}
++	/* A descriptor the stopped DMA never completed still carries OWN */
++	if (ring->is_tx)
++		memset(ring->buf_desc, 0,
++		       ring->length * sizeof(*ring->buf_desc));
 +
-+	return 0;
-+
-+err_clk_disable:
-+	if (phy->sata_refclk_enabled)
-+		clk_disable_unprepare(phy->refclk);
-+err_pm_disable:
-+	pm_runtime_disable(dev);
-+	return ret;
+ 	ring->read_idx = 0;
+ 	ring->write_idx = 0;
+ }
+@@ -362,10 +368,22 @@ static void bcm4908_enet_dma_tx_ring_enable(struct bcm4908_enet *enet,
+ 	enet_write(enet, ring->cfg_block + ENET_DMA_CH_CFG, ENET_DMA_CH_CFG_ENABLE);
  }
  
- static void ti_pipe3_remove(struct platform_device *pdev)
+-static void bcm4908_enet_dma_tx_ring_disable(struct bcm4908_enet *enet,
+-					     struct bcm4908_enet_dma_ring *ring)
++static int bcm4908_enet_dma_tx_ring_disable(struct bcm4908_enet *enet,
++					    struct bcm4908_enet_dma_ring *ring)
+ {
++	u32 tmp;
++	int err;
++
+ 	enet_write(enet, ring->cfg_block + ENET_DMA_CH_CFG, 0);
++
++	/* Wait for the channel to stop, as for RX, before freeing buffers */
++	err = read_poll_timeout(enet_read, tmp, !(tmp & ENET_DMA_CH_CFG_ENABLE),
++				10, 2000, false, enet,
++				ring->cfg_block + ENET_DMA_CH_CFG);
++	if (err)
++		dev_warn(enet->dev, "Timeout waiting for DMA TX stop\n");
++
++	return err;
+ }
+ 
+ static void bcm4908_enet_dma_rx_ring_enable(struct bcm4908_enet *enet,
+@@ -391,7 +409,7 @@ static void bcm4908_enet_dma_rx_ring_disable(struct bcm4908_enet *enet,
+ 		usleep_range(10, 30);
+ 	} while (!time_after_eq(jiffies, deadline));
+ 
+-	dev_warn(enet->dev, "Timeout waiting for DMA TX stop\n");
++	dev_warn(enet->dev, "Timeout waiting for DMA RX stop\n");
+ }
+ 
+ /***
+@@ -496,6 +514,25 @@ static int bcm4908_enet_open(struct net_device *netdev)
+ 	return 0;
+ }
+ 
++static void bcm4908_enet_tx_ring_clean(struct bcm4908_enet *enet)
++{
++	struct bcm4908_enet_dma_ring *tx_ring = &enet->tx_ring;
++	struct device *dev = enet->dev;
++	int i;
++
++	for (i = tx_ring->read_idx; i != tx_ring->write_idx;
++	     i = i == tx_ring->length - 1 ? 0 : i + 1) {
++		struct bcm4908_enet_dma_ring_slot *slot = &tx_ring->slots[i];
++
++		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_TO_DEVICE);
++		dev_kfree_skb_any(slot->skb);
++	}
++
++	/* Leave the ring empty, so that nothing frees these skbs again */
++	tx_ring->read_idx = 0;
++	tx_ring->write_idx = 0;
++}
++
+ static int bcm4908_enet_stop(struct net_device *netdev)
+ {
+ 	struct bcm4908_enet *enet = netdev_priv(netdev);
+@@ -509,8 +546,10 @@ static int bcm4908_enet_stop(struct net_device *netdev)
+ 	netdev_reset_queue(netdev);
+ 
+ 	bcm4908_enet_dma_rx_ring_disable(enet, &enet->rx_ring);
+-	bcm4908_enet_dma_tx_ring_disable(enet, &enet->tx_ring);
+ 
++	/* Leave the TX buffers alone if the channel may still read them */
++	if (!bcm4908_enet_dma_tx_ring_disable(enet, &enet->tx_ring))
++		bcm4908_enet_tx_ring_clean(enet);
+ 	bcm4908_enet_dma_uninit(enet);
+ 
+ 	free_irq(enet->irq_tx, enet);
+@@ -549,13 +588,6 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 	if (!netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1))
+ 		return NETDEV_TX_BUSY;
+ 
+-	/* Hardware removes OWN bit after sending data */
+-	buf_desc = &ring->buf_desc[ring->write_idx];
+-	if (unlikely(le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)) {
+-		netif_stop_queue(netdev);
+-		return NETDEV_TX_BUSY;
+-	}
+-
+ 	dma_addr = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
+ 	if (unlikely(dma_mapping_error(dev, dma_addr))) {
+ 		dev_kfree_skb_any(skb);
+@@ -563,6 +595,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 		return NETDEV_TX_OK;
+ 	}
+ 
++	buf_desc = &ring->buf_desc[ring->write_idx];
+ 	slot = &ring->slots[ring->write_idx];
+ 	slot->skb = skb;
+ 	slot->len = skb->len;
 -- 
 2.53.0
 
