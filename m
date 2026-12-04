@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387613;
-	b=vVQ17cYL3/nnoX88UMa+Bp1tk9LkNNu6swlQhC3pXLAgC3FCL5D9t22Ns1S1W55FgF/P
-	 vBBpy26UJn/9Rl3K6CILqsEyi95XTF8lN3OQ3rCvDLtbsp16d3PC6vItoOSUXrJDwfbBA
-	 TetOW8oHznWWKESz7I8ULtBgCoKeXnz9IgYnrfcWsZH1PVJ8s+eKTwZiVsA/eY/O0voRs
-	 SQs2RZvgTz3y2JPmPH+Kt1w+REgAzyOMLfPH+Dxgg617x7fNp4jma7ApM+MECqhPmq+db
-	 hwHykZp/xzaPJcN1IWZbEMnWD7BTpmsYDuunckm8xaElfhBvli83FPQ7yEbg0VTcpEw==
+	t=1796387616;
+	b=NMuT9wO9UgLXymKXyjoInvovzm8JJAZvh8v7RG7/QnxoXZdqSD0NhMxiyO0SOrnFVroh
+	 2/3OHZjBmkXja+k3v/ip0IcJuwTHO+eL6giMvzv+SLUZ9H57z46nEGr/jpDu/28pH4ALE
+	 tmHj9t4ov5pijVjHLv0XJj2FNmm8WkM87a+hfErngeLO2dxcbEALkK5DkN0TWnZkFcHdx
+	 MD/Dl3qaQ4BV5RdWnnZek+b5E8EOftF5UEF0ttTYJ2ifRHYaMmZD9SyNnjcvsW2G+w5Fj
+	 NyXAltyQAitjrJYd5SPVOW19K4IDSrTA0RHkfFfbTB0o7/jjF+sAEbNQRLNO5G1kOkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387616;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V8r/TaAV5137nO22zeNnRxk04z+M/zeIIXHAo76DX1A=;
-	b=CCRxqAn8bpCfh/D17cYFXQaJ0kmgrk6MXxnA4wl5FAquELpvAtFHz5TRgJzedbkNDvNZ
-	 W2azkIsQ4mwFccLexeTA9kKlxUjRIJSE5Wn/EU5rmuK4cdeuMXg9KilhXgazfA02GnaqT
-	 4BsZoFCR9aEp7a/Qq0on/RuSzwB9MUbm8eKILphebBx0F36z8G9Q9+e6sPhQEZSaHcYqi
-	 Tcy+duOhy66qzvOCl5K03ex3UBAynoiXUj+pm5Y1Zj733yn0kMaeofzssgF6mkQYuTIjo
-	 nrVIPKWPa7/j96bmNjLPuDQNP1Xo/yivfv/GJefApzovXJHYc0wmm9uryxQqtYPVoXw==
+	bh=1f5JOwIER/DI9R2JIWanPIxvLh+Oq/D56B10WhpqtLo=;
+	b=abqL3Fcc/vVLmUE4KoVCA0ubtN/wX+woHER+uwExjNOXjDVMcgqsWtBhAfjsc0TY/+TO
+	 auMjmVD6WnjdNNrm/EbuYzyX8U+kIbKIaB2GMK2dc7QptlnMXnwi+h7FJ0WrH1TGQcydY
+	 /9uxSlE8JWY34xDwMpQg/zsYDnL6yI1L9TMh+5AKtpDditvYM6icvooxVLZ/kuBHE2R30
+	 yF07N2cQ1+tZydP9pPG81YK5s0HrOq4ZhvDvX+xug9Mirs+iDIllZDLlvcF1sSYzEPfYq
+	 dlOO4G9MMboZqTDE0nPrQjrj+h5e+IKDqfDXdPW8eWMeK7/2Z6rVIv3sMrSV08r6wsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Y/X4Bm7n";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t5daE+rK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31C8606A322;
-	Fri,  4 Dec 2026 12:33:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA90606A32C;
+	Fri,  4 Dec 2026 12:33:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y/X4Bm7n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487351F00897;
-	Fri,  4 Dec 2026 12:33:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t5daE+rK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88AEB1F00933;
+	Fri,  4 Dec 2026 12:33:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387613;
-	bh=V8r/TaAV5137nO22zeNnRxk04z+M/zeIIXHAo76DX1A=;
+	s=korg; t=1796387616;
+	bh=1f5JOwIER/DI9R2JIWanPIxvLh+Oq/D56B10WhpqtLo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y/X4Bm7nTVgdMDThH2MLleiZnOBVgyCTh5uF/ldjCHvo3Ste8nOftK74LNRmFy+zv
-	 +YWWOwHZJDaPIp+9oPlN3wjkd6Fd5KHqeTQ/2Gcns40uuVSvX46O6vxSKDy7doauIO
-	 SkQprn64aucrVNIQ3cbd/avsxW/U225Y2fC314yE=
+	b=t5daE+rKm6bNcRMK2QU1e5VABf0kZHmzQaBUI5Bl41pfnMdIVhMVffwLFAz8azZgd
+	 eVEQd4R/QFHeDP83nH+6/OFiUVP13eBLa/bTlitmKKtfhJjYnpu8ffmcRR4YlgTxeO
+	 L0npxNQW3jELTF6CWq01Qfms8k13OdfLZJYj98K8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Venkat Rao Bagalkote <venkat88@linux.ibm.com>,
-	Mukesh Kumar Chaurasiya <mkchauras@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Li Ming <ming.li@zohomail.com>,
+	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0316/1059] powerpc/interrupt: Use early_radix_enabled() in NMI real-mode guard
-Date: Fri,  4 Dec 2026 18:57:27 +0900
-Message-ID: <20261204100652.455977084@linuxfoundation.org>
+Subject: [PATCH 6.1 0279/1059] cxl/hdm: Make switch decoder target parsing endian-safe
+Date: Fri,  4 Dec 2026 18:56:50 +0900
+Message-ID: <20261204100651.500226682@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,93 +69,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
+From: Alison Schofield <alison.schofield@intel.com>
 
-[ Upstream commit 644ffb02746690c0ebfe143e066f81c9bde2975e ]
+[ Upstream commit 3f846646b3d3b5699139e686e1107d231a725860 ]
 
-radix_enabled() uses a jump label which is only valid after
-setup_feature_keys() is called. Before that point, on a pSeries
-hash guest, early_check_vec5() clears MMU_FTR_TYPE_RADIX in
-cur_cpu_spec->mmu_features, but the jump label has not yet been patched,
-so radix_enabled() incorrectly returns true.
+Switch decoder target IDs are stored one per byte, starting with
+target 0 in the least significant byte. The current code accesses
+those bytes in memory order, which only matches register order on
+little-endian hosts.
 
-The dangerous usage window where it goes wrong in early_setup():
+On big-endian hosts, the target IDs are reversed and the decoder is
+associated with the wrong downstream ports.
 
-    early_setup:
-        configure_exceptions();
-        <exceptions can happen now, and handler enter/exit can be invoked>
-        <those could use radix_enabled(), which returns stale true>
-        setup_feature_keys();
-        <jump labels set up; post this it is safe to use radix_enabled()>
+Place the register values in a byte array in little-endian order and
+index the target IDs from there, so the target mapping is independent
+of host endianness.
 
-If an NMI occurs in this window, !radix_enabled() evaluates to false in
-DEFINE_INTERRUPT_HANDLER_NMI. The handler fails to skip NMI entry in real
-mode and attempts to access memory outside the Real Mode Area (RMA),
-hanging the boot.
-
-Since common interrupt wrappers do not have the context of early or late,
-using early_radix_enabled() is the safer option. It does a plain bitmask
-check against cur_cpu_spec->mmu_features and is correct at all times.
-
-Console logs from a pSeries HASH guest showing values across boot stages:
-
-[    0.000000] DEBUG: after early_init_devtree: early_radix_enabled=0 radix_enabled=1 (mismatch means NMI real-mode check is unsafe!)
-[    0.000000] DEBUG: after configure_exceptions (DANGEROUS WINDOW): early_radix_enabled=0 radix_enabled=1
-[    0.000000] DEBUG: after setup_feature_keys (jump labels initialized): early_radix_enabled=0 radix_enabled=0 (should now match!)
-[    0.057124] DEBUG: post secondary CPU bringup: early_radix_enabled=0 radix_enabled=0 (should match!)
-
-Console logs from a RADIX guest showing values across boot stages:
-
-[    0.000000] DEBUG: after early_init_devtree: early_radix_enabled=1 radix_enabled=1 (mismatch means NMI real-mode check is unsafe!)
-[    0.000000] DEBUG: after configure_exceptions (DANGEROUS WINDOW): early_radix_enabled=1 radix_enabled=1
-[    0.000000] DEBUG: after setup_feature_keys (jump labels initialized): early_radix_enabled=1 radix_enabled=1 (should now match!)
-[    0.057016] DEBUG: post secondary CPU bringup: early_radix_enabled=1 radix_enabled=1 (should match!)
-
-Add the missing #include <asm/mmu.h> in alphabetical order since
-early_radix_enabled() is declared there.
-
-Fixes: 8d0e21012743 ("powerpc/mce: Avoid nmi_enter/exit in real mode on pseries hash")
-Signed-off-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
-Reviewed-by: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260909123240.58786-1-venkat88@linux.ibm.com
-[ sashal: Applied the same !radix_enabled() to !early_radix_enabled() change in the inline functions interrupt_nmi_enter_prepare() and interrupt_nmi_exit_prepare(), since the DEFINE_INTERRUPT_HANDLER_NMI macro lacks the guard here. ]
+Fixes: d17d0540a0db ("cxl/core/hdm: Add CXL standard decoder enumeration to the core")
+Signed-off-by: Alison Schofield <alison.schofield@intel.com>
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+Link: https://patch.msgid.link/b0526825b3c3ffdb78837563e178d9aa27b6bbb8.1786143520.git.alison.schofield@intel.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/powerpc/include/asm/interrupt.h | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/cxl/core/hdm.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/powerpc/include/asm/interrupt.h b/arch/powerpc/include/asm/interrupt.h
-index 4999de47b4a38..b2517538bcaea 100644
---- a/arch/powerpc/include/asm/interrupt.h
-+++ b/arch/powerpc/include/asm/interrupt.h
-@@ -72,6 +72,7 @@
- #include <asm/firmware.h>
- #include <asm/ftrace.h>
- #include <asm/kprobes.h>
-+#include <asm/mmu.h>
- #include <asm/runlatch.h>
+diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
+index 689df3b86b026..c70a438d200e1 100644
+--- a/drivers/cxl/core/hdm.c
++++ b/drivers/cxl/core/hdm.c
+@@ -2,6 +2,7 @@
+ /* Copyright(c) 2022 Intel Corporation. All rights reserved. */
+ #include <linux/io-64-nonatomic-hi-lo.h>
+ #include <linux/seq_file.h>
++#include <asm/unaligned.h>
+ #include <linux/device.h>
+ #include <linux/delay.h>
  
- #ifdef CONFIG_PPC64
-@@ -345,7 +346,7 @@ static inline void interrupt_nmi_enter_prepare(struct pt_regs *regs, struct inte
- 	 */
- 	if (IS_ENABLED(CONFIG_PPC_BOOK3S_64) &&
- 	    firmware_has_feature(FW_FEATURE_LPAR) &&
--	    !radix_enabled())
-+	    !early_radix_enabled())
- 		return;
+@@ -715,15 +716,12 @@ static int init_hdm_decoder(struct cxl_port *port, struct cxl_decoder *cxld,
+ 			    u64 *dpa_base)
+ {
+ 	struct cxl_endpoint_decoder *cxled = NULL;
++	u8 target_id[CXL_HDM_DECODER0_TL_TARGETS];
+ 	u64 size, base, skip, dpa_size;
+ 	bool committed;
+ 	u32 remainder;
+ 	int i, rc;
+ 	u32 ctrl;
+-	union {
+-		u64 value;
+-		unsigned char target_id[8];
+-	} target_list;
  
- 	/*
-@@ -374,7 +375,7 @@ static inline void interrupt_nmi_exit_prepare(struct pt_regs *regs, struct inter
- 		nmi_exit();
- 	} else if (IS_ENABLED(CONFIG_PPC_BOOK3S_64) &&
- 		   firmware_has_feature(FW_FEATURE_LPAR) &&
--		   !radix_enabled()) {
-+		   !early_radix_enabled()) {
- 		// no nmi_exit for a pseries hash guest taking a real mode exception
- 	} else if (IS_ENABLED(CONFIG_KASAN)) {
- 		// no nmi_exit for KASAN in real mode
+ 	if (is_endpoint_decoder(&cxld->dev))
+ 		cxled = to_cxl_endpoint_decoder(&cxld->dev);
+@@ -803,10 +801,12 @@ static int init_hdm_decoder(struct cxl_port *port, struct cxl_decoder *cxld,
+ 			return -ENXIO;
+ 		}
+ 
+-		target_list.value =
+-			ioread64_hi_lo(hdm + CXL_HDM_DECODER0_TL_LOW(which));
++		put_unaligned_le32(readl(hdm + CXL_HDM_DECODER0_TL_LOW(which)),
++				   &target_id[0]);
++		put_unaligned_le32(readl(hdm + CXL_HDM_DECODER0_TL_HIGH(which)),
++				   &target_id[4]);
+ 		for (i = 0; i < cxld->interleave_ways; i++)
+-			target_map[i] = target_list.target_id[i];
++			target_map[i] = target_id[i];
+ 
+ 		return 0;
+ 	}
 -- 
 2.53.0
 
