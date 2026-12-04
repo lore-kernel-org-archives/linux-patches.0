@@ -1,52 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381518;
-	b=0ONC+09fK7sCOyGwfSty16NQtsYV6PvlpP0HLSN7gteP4LCQBiRdue4sep1Aj6cOX6ng
-	 bKqF9qilP7eb6cGnPDuoradENHmIy29txIy8oIDspT5t4dZwsQ16Y9pIiclQci7WVyU4s
-	 d2CMUZEcvxAnt2JYg6zW2QQiMACeRGwyHyfj2ALcWJxUtg8rEACcwuTP/58u49NFNDiuU
-	 NvgzyrAajdcJ3yQ0YOOlJAiec3vgJ9DmNA7NDya2UcS+gpLalDx3/Mk8L5ynGlyODT3wa
-	 hBh3VGZl/Qx7rWtOYIkw2mQiP8bjAkCBKFEKxDdClvZBhGC+EA2UH9sQCcwsnXsF8mw==
+	t=1796381521;
+	b=RXrlOM/99cxAtOiPczb/O//he0QAX+yBZWay/Cv+8hnunFQ85MYuM/CLFxSOcNmHdymA
+	 vypPKY38w8d81QvBK7jikpJ9naIdabHHwME6bZeOgye+qt6Z7NzzQENI31DIop0XA+oOv
+	 jNPdX59cKaZzPrXIX+PmObjx7aIduOhZfQzCtRREvvUhKpEqBiZzILqatFkd+gAZZVFlY
+	 NH6nYtFcdWiy5a5YFnc7K831y6aoIUeKn9/b94eauKxTTu6SS1iFZC1IW+KE1kRHgUFZd
+	 cQQkR6Dm3J+v+4Z4GkPO/ReFoEasWP7DVmKlwhifGcxVePEsC0TsMaqx/CjaJvCXmSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tNXy353Ny4gAGvMjRbGQkbtQ4gM2EZ9vLXlpWMJefX4=;
-	b=Mf9NtBW0W9osMi+uPDcG2CZ7hbNg1y8I8jVEoj5Hs/6t3OWD6zsFPlnCuTs0pdxxx9ZK
-	 kQ3s7olPM+Y0fDWCxQqS73FHUybx6K4iGqzbdKvWDBwdnv9Sh/EsZLqvlKdgRHtVpVkmZ
-	 jvDiWPs02qAlVUYYAuugRf4vkCQnyUwcYU6VMKsvc9DwSkb62Zt6/lGxtcAVd2qy+9k9h
-	 Vnv1zGX0RNDhsGeQKFJea0LcLwt7ZZ6sAiCfjCGlX51EoMuomDu3+X7S5VZsjvddQQxxi
-	 ymOIiFOnANl1xS48w2iFLyWaNzvNWZ5g+f2/EyCHxBK/Mps8M1fK5tI9qyFqc28e+zg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=D/WF4qE4MjExLkH5ZYK1podLCG5emVlJNS69CZwvGkA=;
+	b=0fM/6HgLbtZThTvleHxGw1x9sWWJPw4jFbxNco+W+7ozuysJ/XTeuMokv3QaJnDa8rty
+	 JQsJjZKgbmD83+jWZe70WgOUwHLErhkFdjnNb4nVb4xZ8we2NY78ByreswHokV0DxYEy9
+	 BfwRgJv+sf01OgFFgOTw5XRyKh8mhwTqxivyYzguroWR1i8wIIW/X9qQXKK4tzZEGhK0o
+	 7rJvsQzFW0b1CYDLUcXlA7vviTygCxDnWzHQ6gKazbwi15G94nQexSb0NzXtehSa7MU8F
+	 YnEr91GFcL9gePmUEKtfAbrhOVznvQcL1LITVXOlAFoGXw/FRLDoj1Rm26aOjrkpw+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQ+3AOlO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="o49VNzm/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCA4606A681;
-	Fri,  4 Dec 2026 10:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC29606A33F;
+	Fri,  4 Dec 2026 10:52:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQ+3AOlO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE6C21F000C2;
-	Fri,  4 Dec 2026 10:51:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o49VNzm/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5987C1F000C2;
+	Fri,  4 Dec 2026 10:52:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381518;
-	bh=tNXy353Ny4gAGvMjRbGQkbtQ4gM2EZ9vLXlpWMJefX4=;
+	s=korg; t=1796381520;
+	bh=D/WF4qE4MjExLkH5ZYK1podLCG5emVlJNS69CZwvGkA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rQ+3AOlO13EXSYRWPmdvRe///2vGMJJk9iawIUz86u38Jf7TLkX6GjXGXVauOd91+
-	 xdIcd6ljU3oHxY2S0gCokVb29T1ydDxDlWbzZEYDulmFvRG38aUndcZW1fnk7y0sLk
-	 WDvi59Y+2U4vMR24UOxYKu3GHkB0MZhc4pbzF2lc=
+	b=o49VNzm/0G3x7uNYjvAK0TnX6bQeTmEAVvh7KPt5OeGEO8QJaydcjF2chCOLh1D9a
+	 7uNdabvQNPmT0v7651YyPWU9w4ZI8cTTvSELs2s3w+VjvIz3zocT1zTBYC6mOBtsB2
+	 KQHh+bVrbE60eTEnqvh1jYcWYz0xPlD1O2xlrU3w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jisheng Zhang <jszhang@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Oscar Salvador <osalvador@suse.de>,
+	Dave Hansen <dave.hansen@intel.com>,
 	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Alistair Popple <apopple@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 738/742] riscv: convert pgtable_l4|l5_enabled to inline function
-Date: Fri,  4 Dec 2026 19:10:02 +0900
-Message-ID: <20261204100654.715504481@linuxfoundation.org>
+Subject: [PATCH 7.3 739/742] riscv/mm: fix hotplug page-table destructor handling
+Date: Fri,  4 Dec 2026 19:10:03 +0900
+Message-ID: <20261204100654.742770933@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,645 +77,122 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jisheng Zhang <jszhang@kernel.org>
+From: Muchun Song <muchun.song@linux.dev>
 
-[ Upstream commit 79113093e9dc3330a05cfd9b9bca1294bc8d2fa8 ]
+[ Upstream commit 352fca06aa692848a9b95f43740b4939f495ca4b ]
 
-This is the preparation of optimizing pgtable_l4|l5_enabled(). No
-functionality change.
+RISC-V uses the same memory-hotplug teardown code for linear-map and
+vmemmap page tables. Late linear-map allocations run page-table
+constructors, while vmemmap and early allocations may not.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-Link: https://patch.msgid.link/20261008150045.28905-3-jszhang@kernel.org
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
-Stable-dep-of: 352fca06aa69 ("riscv/mm: fix hotplug page-table destructor handling")
+free_pte_table() unconditionally calls pagetable_dtor(), corrupting
+NR_PAGETABLE accounting for constructor-free tables. free_pmd_table()
+avoids that for vmemmap using is_vmemmap, but mapping type is not a
+reliable proxy for constructor state. In particular, it becomes invalid
+once runtime vmemmap tables use the normal pgalloc helpers.
+
+Introduce free_pgtable_page() to select free_reserved_page() for reserved
+pages and pagetable_free() otherwise. The latter runs the destructor only
+when PageTable() is set, handling both constructor-backed and
+constructor-free tables.
+
+Link: https://lore.kernel.org/20261023063428.3658761-3-songmuchun@bytedance.com
+Fixes: c75a74f4ba19 ("riscv: mm: Add memory hotplugging support")
+Signed-off-by: Muchun Song <muchun.song@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Dave Hansen <dave.hansen@intel.com>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Björn Töpel <bjorn@rivosinc.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/riscv/include/asm/pgalloc.h    |   14 +++----
- arch/riscv/include/asm/pgtable-32.h |    4 +-
- arch/riscv/include/asm/pgtable-64.h |   50 ++++++++++++++++------------
- arch/riscv/include/asm/pgtable.h    |    4 +-
- arch/riscv/include/asm/vmalloc.h    |    5 +-
- arch/riscv/kernel/cpu.c             |    4 +-
- arch/riscv/mm/init.c                |   64 ++++++++++++++++++------------------
- arch/riscv/mm/kasan_init.c          |   20 +++++------
- arch/riscv/mm/pgtable.c             |    4 +-
- arch/riscv/mm/ptdump.c              |    4 +-
- 10 files changed, 91 insertions(+), 82 deletions(-)
+ arch/riscv/mm/init.c |   27 ++++++++++++---------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
---- a/arch/riscv/include/asm/pgalloc.h
-+++ b/arch/riscv/include/asm/pgalloc.h
-@@ -41,7 +41,7 @@ static inline void pud_populate(struct m
- 
- static inline void p4d_populate(struct mm_struct *mm, p4d_t *p4d, pud_t *pud)
- {
--	if (pgtable_l4_enabled) {
-+	if (pgtable_l4_enabled()) {
- 		unsigned long pfn = virt_to_pfn(pud);
- 
- 		set_p4d(p4d, __p4d((pfn << _PAGE_PFN_SHIFT) | _PAGE_TABLE));
-@@ -51,7 +51,7 @@ static inline void p4d_populate(struct m
- static inline void p4d_populate_safe(struct mm_struct *mm, p4d_t *p4d,
- 				     pud_t *pud)
- {
--	if (pgtable_l4_enabled) {
-+	if (pgtable_l4_enabled()) {
- 		unsigned long pfn = virt_to_pfn(pud);
- 
- 		set_p4d_safe(p4d,
-@@ -61,7 +61,7 @@ static inline void p4d_populate_safe(str
- 
- static inline void pgd_populate(struct mm_struct *mm, pgd_t *pgd, p4d_t *p4d)
- {
--	if (pgtable_l5_enabled) {
-+	if (pgtable_l5_enabled()) {
- 		unsigned long pfn = virt_to_pfn(p4d);
- 
- 		set_pgd(pgd, __pgd((pfn << _PAGE_PFN_SHIFT) | _PAGE_TABLE));
-@@ -71,7 +71,7 @@ static inline void pgd_populate(struct m
- static inline void pgd_populate_safe(struct mm_struct *mm, pgd_t *pgd,
- 				     p4d_t *p4d)
- {
--	if (pgtable_l5_enabled) {
-+	if (pgtable_l5_enabled()) {
- 		unsigned long pfn = virt_to_pfn(p4d);
- 
- 		set_pgd_safe(pgd,
-@@ -82,21 +82,21 @@ static inline void pgd_populate_safe(str
- #define pud_free pud_free
- static inline void pud_free(struct mm_struct *mm, pud_t *pud)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		__pud_free(mm, pud);
- }
- 
- static inline void __pud_free_tlb(struct mmu_gather *tlb, pud_t *pud,
- 				  unsigned long addr)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		tlb_remove_ptdesc(tlb, virt_to_ptdesc(pud));
- }
- 
- static inline void __p4d_free_tlb(struct mmu_gather *tlb, p4d_t *p4d,
- 				  unsigned long addr)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		tlb_remove_ptdesc(tlb, virt_to_ptdesc(p4d));
- }
- #endif /* __PAGETABLE_PMD_FOLDED */
---- a/arch/riscv/include/asm/pgtable-32.h
-+++ b/arch/riscv/include/asm/pgtable-32.h
-@@ -33,7 +33,7 @@
- 					  _PAGE_WRITE | _PAGE_EXEC |	\
- 					  _PAGE_USER | _PAGE_GLOBAL))
- 
--static const __maybe_unused int pgtable_l4_enabled;
--static const __maybe_unused int pgtable_l5_enabled;
-+static inline bool pgtable_l4_enabled(void) { return false; }
-+static inline bool pgtable_l5_enabled(void) { return false; }
- 
- #endif /* _ASM_RISCV_PGTABLE_32_H */
---- a/arch/riscv/include/asm/pgtable-64.h
-+++ b/arch/riscv/include/asm/pgtable-64.h
-@@ -10,14 +10,24 @@
- #include <linux/const.h>
- #include <asm/errata_list.h>
- 
--extern bool pgtable_l4_enabled;
--extern bool pgtable_l5_enabled;
-+extern bool _pgtable_l4_enabled;
-+extern bool _pgtable_l5_enabled;
-+
-+static __always_inline bool pgtable_l5_enabled(void)
-+{
-+	return _pgtable_l5_enabled;
-+}
-+
-+static __always_inline bool pgtable_l4_enabled(void)
-+{
-+	return _pgtable_l4_enabled;
-+}
- 
- #define PGDIR_SHIFT_L3  30
- #define PGDIR_SHIFT_L4  39
- #define PGDIR_SHIFT_L5  48
--#define PGDIR_SHIFT     (pgtable_l5_enabled ? PGDIR_SHIFT_L5 : \
--		(pgtable_l4_enabled ? PGDIR_SHIFT_L4 : PGDIR_SHIFT_L3))
-+#define PGDIR_SHIFT     (pgtable_l5_enabled() ? PGDIR_SHIFT_L5 : \
-+		(pgtable_l4_enabled() ? PGDIR_SHIFT_L4 : PGDIR_SHIFT_L3))
- /* Size of region mapped by a page global directory */
- #define PGDIR_SIZE      (_AC(1, UL) << PGDIR_SHIFT)
- #define PGDIR_MASK      (~(PGDIR_SIZE - 1))
-@@ -26,8 +36,8 @@ extern bool pgtable_l5_enabled;
- #define P4D_SHIFT_L3   30
- #define P4D_SHIFT_L4   39
- #define P4D_SHIFT_L5   39
--#define P4D_SHIFT      (pgtable_l5_enabled ? P4D_SHIFT_L5 : \
--		(pgtable_l4_enabled ? P4D_SHIFT_L4 : P4D_SHIFT_L3))
-+#define P4D_SHIFT      (pgtable_l5_enabled() ? P4D_SHIFT_L5 : \
-+		(pgtable_l4_enabled() ? P4D_SHIFT_L4 : P4D_SHIFT_L3))
- #define P4D_SIZE       (_AC(1, UL) << P4D_SHIFT)
- #define P4D_MASK       (~(P4D_SIZE - 1))
- 
-@@ -233,7 +243,7 @@ static inline struct page *pud_page(pud_
- #define mm_p4d_folded  mm_p4d_folded
- static inline bool mm_p4d_folded(struct mm_struct *mm)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		return false;
- 
- 	return true;
-@@ -242,7 +252,7 @@ static inline bool mm_p4d_folded(struct
- #define mm_pud_folded  mm_pud_folded
- static inline bool mm_pud_folded(struct mm_struct *mm)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		return false;
- 
- 	return true;
-@@ -275,7 +285,7 @@ static inline unsigned long _pmd_pfn(pmd
- 
- static inline void set_p4d(p4d_t *p4dp, p4d_t p4d)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		WRITE_ONCE(*p4dp, p4d);
- 	else
- 		set_pud((pud_t *)p4dp, (pud_t){ p4d_val(p4d) });
-@@ -283,7 +293,7 @@ static inline void set_p4d(p4d_t *p4dp,
- 
- static inline int p4d_none(p4d_t p4d)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		return (p4d_val(p4d) == 0);
- 
- 	return 0;
-@@ -291,7 +301,7 @@ static inline int p4d_none(p4d_t p4d)
- 
- static inline int p4d_present(p4d_t p4d)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		return (p4d_val(p4d) & _PAGE_PRESENT);
- 
- 	return 1;
-@@ -299,7 +309,7 @@ static inline int p4d_present(p4d_t p4d)
- 
- static inline int p4d_bad(p4d_t p4d)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		return !p4d_present(p4d);
- 
- 	return 0;
-@@ -307,7 +317,7 @@ static inline int p4d_bad(p4d_t p4d)
- 
- static inline void p4d_clear(p4d_t *p4d)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		set_p4d(p4d, __p4d(0));
- }
- 
-@@ -323,7 +333,7 @@ static inline unsigned long _p4d_pfn(p4d
- 
- static inline pud_t *p4d_pgtable(p4d_t p4d)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		return (pud_t *)pfn_to_virt(__page_val_to_pfn(p4d_val(p4d)));
- 
- 	return (pud_t *)pud_pgtable((pud_t) { p4d_val(p4d) });
-@@ -342,7 +352,7 @@ pud_t *pud_offset(p4d_t *p4d, unsigned l
- 
- static inline void set_pgd(pgd_t *pgdp, pgd_t pgd)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		WRITE_ONCE(*pgdp, pgd);
- 	else
- 		set_p4d((p4d_t *)pgdp, (p4d_t){ pgd_val(pgd) });
-@@ -350,7 +360,7 @@ static inline void set_pgd(pgd_t *pgdp,
- 
- static inline int pgd_none(pgd_t pgd)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		return (pgd_val(pgd) == 0);
- 
- 	return 0;
-@@ -358,7 +368,7 @@ static inline int pgd_none(pgd_t pgd)
- 
- static inline int pgd_present(pgd_t pgd)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		return (pgd_val(pgd) & _PAGE_PRESENT);
- 
- 	return 1;
-@@ -366,7 +376,7 @@ static inline int pgd_present(pgd_t pgd)
- 
- static inline int pgd_bad(pgd_t pgd)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		return !pgd_present(pgd);
- 
- 	return 0;
-@@ -374,13 +384,13 @@ static inline int pgd_bad(pgd_t pgd)
- 
- static inline void pgd_clear(pgd_t *pgd)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		set_pgd(pgd, __pgd(0));
- }
- 
- static inline p4d_t *pgd_pgtable(pgd_t pgd)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		return (p4d_t *)pfn_to_virt(__page_val_to_pfn(pgd_val(pgd)));
- 
- 	return (p4d_t *)p4d_pgtable((p4d_t) { pgd_val(pgd) });
---- a/arch/riscv/include/asm/pgtable.h
-+++ b/arch/riscv/include/asm/pgtable.h
-@@ -75,8 +75,8 @@
- #define VA_BITS_SV48 48
- #define VA_BITS_SV57 57
- 
--#define VA_BITS		(pgtable_l5_enabled ? \
--				VA_BITS_SV57 : (pgtable_l4_enabled ? VA_BITS_SV48 : VA_BITS_SV39))
-+#define VA_BITS		(pgtable_l5_enabled() ? \
-+				VA_BITS_SV57 : (pgtable_l4_enabled() ? VA_BITS_SV48 : VA_BITS_SV39))
- #else
- #define VA_BITS		VA_BITS_SV32
- #endif
---- a/arch/riscv/include/asm/vmalloc.h
-+++ b/arch/riscv/include/asm/vmalloc.h
-@@ -3,15 +3,14 @@
- #define _ASM_RISCV_VMALLOC_H
- 
- #ifdef CONFIG_HAVE_ARCH_HUGE_VMAP
--
--extern bool pgtable_l4_enabled, pgtable_l5_enabled;
-+#include <asm/pgtable.h>
- 
- #define IOREMAP_MAX_ORDER (PUD_SHIFT)
- 
- #define arch_vmap_pud_supported arch_vmap_pud_supported
- static inline bool arch_vmap_pud_supported(pgprot_t prot)
- {
--	return pgtable_l4_enabled || pgtable_l5_enabled;
-+	return pgtable_l4_enabled() || pgtable_l5_enabled();
- }
- 
- #define arch_vmap_pmd_supported arch_vmap_pmd_supported
---- a/arch/riscv/kernel/cpu.c
-+++ b/arch/riscv/kernel/cpu.c
-@@ -292,9 +292,9 @@ static void print_mmu(struct seq_file *f
- #if defined(CONFIG_32BIT)
- 	sv_type = "sv32";
- #elif defined(CONFIG_64BIT)
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		sv_type = "sv57";
--	else if (pgtable_l4_enabled)
-+	else if (pgtable_l4_enabled())
- 		sv_type = "sv48";
- 	else
- 		sv_type = "sv39";
 --- a/arch/riscv/mm/init.c
 +++ b/arch/riscv/mm/init.c
-@@ -52,10 +52,10 @@ u64 satp_mode __ro_after_init = SATP_MOD
- EXPORT_SYMBOL(satp_mode);
+@@ -1485,10 +1485,17 @@ struct execmem_info __init *execmem_arch
+ #endif /* CONFIG_EXECMEM */
  
- #ifdef CONFIG_64BIT
--bool pgtable_l4_enabled __ro_after_init = true;
--bool pgtable_l5_enabled __ro_after_init = true;
--EXPORT_SYMBOL(pgtable_l4_enabled);
--EXPORT_SYMBOL(pgtable_l5_enabled);
-+bool _pgtable_l4_enabled __ro_after_init = true;
-+bool _pgtable_l5_enabled __ro_after_init = true;
-+EXPORT_SYMBOL(_pgtable_l4_enabled);
-+EXPORT_SYMBOL(_pgtable_l5_enabled);
- #endif
- 
- phys_addr_t phys_ram_base __ro_after_init;
-@@ -652,23 +652,23 @@ static void __meminit create_p4d_mapping
- }
- 
- #define pgd_next_t		p4d_t
--#define alloc_pgd_next(__va)	(pgtable_l5_enabled ?			\
--		pt_ops.alloc_p4d(__va) : (pgtable_l4_enabled ?		\
-+#define alloc_pgd_next(__va)	(pgtable_l5_enabled() ?			\
-+		pt_ops.alloc_p4d(__va) : (pgtable_l4_enabled() ?	\
- 		pt_ops.alloc_pud(__va) : pt_ops.alloc_pmd(__va)))
--#define get_pgd_next_virt(__pa)	(pgtable_l5_enabled ?			\
--		pt_ops.get_p4d_virt(__pa) : (pgd_next_t *)(pgtable_l4_enabled ?	\
-+#define get_pgd_next_virt(__pa)	(pgtable_l5_enabled() ?			\
-+		pt_ops.get_p4d_virt(__pa) : (pgd_next_t *)(pgtable_l4_enabled() ? \
- 		pt_ops.get_pud_virt(__pa) : (pud_t *)pt_ops.get_pmd_virt(__pa)))
- #define create_pgd_next_mapping(__nextp, __va, __pa, __sz, __prot)	\
--				(pgtable_l5_enabled ?			\
-+				(pgtable_l5_enabled() ?			\
- 		create_p4d_mapping(__nextp, __va, __pa, __sz, __prot) : \
--				(pgtable_l4_enabled ?			\
-+				(pgtable_l4_enabled() ?			\
- 		create_pud_mapping((pud_t *)__nextp, __va, __pa, __sz, __prot) :	\
- 		create_pmd_mapping((pmd_t *)__nextp, __va, __pa, __sz, __prot)))
--#define fixmap_pgd_next		(pgtable_l5_enabled ?			\
--		(uintptr_t)fixmap_p4d : (pgtable_l4_enabled ?		\
-+#define fixmap_pgd_next		(pgtable_l5_enabled() ?			\
-+		(uintptr_t)fixmap_p4d : (pgtable_l4_enabled() ?		\
- 		(uintptr_t)fixmap_pud : (uintptr_t)fixmap_pmd))
--#define trampoline_pgd_next	(pgtable_l5_enabled ?			\
--		(uintptr_t)trampoline_p4d : (pgtable_l4_enabled ?	\
-+#define trampoline_pgd_next	(pgtable_l5_enabled() ?			\
-+		(uintptr_t)trampoline_p4d : (pgtable_l4_enabled() ?	\
- 		(uintptr_t)trampoline_pud : (uintptr_t)trampoline_pmd))
- #else
- #define pgd_next_t		pte_t
-@@ -713,11 +713,11 @@ static uintptr_t __meminit best_map_size
- 	if (debug_pagealloc_enabled())
- 		return PAGE_SIZE;
- 
--	if (pgtable_l5_enabled &&
-+	if (pgtable_l5_enabled() &&
- 	    !(pa & (P4D_SIZE - 1)) && !(va & (P4D_SIZE - 1)) && size >= P4D_SIZE)
- 		return P4D_SIZE;
- 
--	if (pgtable_l4_enabled &&
-+	if (pgtable_l4_enabled() &&
- 	    !(pa & (PUD_SIZE - 1)) && !(va & (PUD_SIZE - 1)) && size >= PUD_SIZE)
- 		return PUD_SIZE;
- 
-@@ -769,14 +769,14 @@ u64 __pi_set_satp_mode_from_fdt(uintptr_
- 
- static void __init disable_pgtable_l5(void)
+ #ifdef CONFIG_MEMORY_HOTPLUG
++static void __meminit free_pgtable_page(struct page *page)
++{
++	if (PageReserved(page))
++		free_reserved_page(page);
++	else
++		pagetable_free(page_ptdesc(page));
++}
++
+ static void __meminit free_pte_table(pte_t *pte_start, pmd_t *pmd)
  {
--	pgtable_l5_enabled = false;
-+	_pgtable_l5_enabled = false;
- 	kernel_map.page_offset = PAGE_OFFSET_L4;
- 	satp_mode = SATP_MODE_48;
+ 	struct page *page = pmd_page(*pmd);
+-	struct ptdesc *ptdesc = page_ptdesc(page);
+ 	pte_t *pte;
+ 	int i;
+ 
+@@ -1498,18 +1505,13 @@ static void __meminit free_pte_table(pte
+ 			return;
+ 	}
+ 
+-	pagetable_dtor(ptdesc);
+-	if (PageReserved(page))
+-		free_reserved_page(page);
+-	else
+-		pagetable_free(ptdesc);
++	free_pgtable_page(page);
+ 	pmd_clear(pmd);
  }
  
- static void __init disable_pgtable_l4(void)
+-static void __meminit free_pmd_table(pmd_t *pmd_start, pud_t *pud, bool is_vmemmap)
++static void __meminit free_pmd_table(pmd_t *pmd_start, pud_t *pud)
  {
--	pgtable_l4_enabled = false;
-+	_pgtable_l4_enabled = false;
- 	kernel_map.page_offset = PAGE_OFFSET_L3;
- 	satp_mode = SATP_MODE_39;
+ 	struct page *page = pud_page(*pud);
+-	struct ptdesc *ptdesc = page_ptdesc(page);
+ 	pmd_t *pmd;
+ 	int i;
+ 
+@@ -1519,12 +1521,7 @@ static void __meminit free_pmd_table(pmd
+ 			return;
+ 	}
+ 
+-	if (!is_vmemmap)
+-		pagetable_dtor(ptdesc);
+-	if (PageReserved(page))
+-		free_reserved_page(page);
+-	else
+-		pagetable_free(ptdesc);
++	free_pgtable_page(page);
+ 	pud_clear(pud);
  }
-@@ -867,7 +867,7 @@ retry:
  
- 	create_pgd_mapping(early_pg_dir,
- 			   set_satp_mode_pmd,
--			   pgtable_l5_enabled ?
-+			   pgtable_l5_enabled() ?
- 				(uintptr_t)early_p4d : (uintptr_t)early_pud,
- 			   PGDIR_SIZE, PAGE_TABLE);
- 
-@@ -879,7 +879,7 @@ retry:
- 	local_flush_tlb_all();
- 
- 	if (hw_satp != identity_satp) {
--		if (pgtable_l5_enabled) {
-+		if (pgtable_l5_enabled()) {
- 			disable_pgtable_l5();
- 			memset(early_pg_dir, 0, PAGE_SIZE);
- 			goto retry;
-@@ -1120,11 +1120,11 @@ asmlinkage void __init setup_vm(uintptr_
- 
- #ifndef __PAGETABLE_PMD_FOLDED
- 	/* Setup fixmap P4D and PUD */
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		create_p4d_mapping(fixmap_p4d, FIXADDR_START,
- 				   (uintptr_t)fixmap_pud, P4D_SIZE, PAGE_TABLE);
- 	/* Setup fixmap PUD and PMD */
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		create_pud_mapping(fixmap_pud, FIXADDR_START,
- 				   (uintptr_t)fixmap_pmd, PUD_SIZE, PAGE_TABLE);
- 	create_pmd_mapping(fixmap_pmd, FIXADDR_START,
-@@ -1132,10 +1132,10 @@ asmlinkage void __init setup_vm(uintptr_
- 	/* Setup trampoline PGD and PMD */
- 	create_pgd_mapping(trampoline_pg_dir, kernel_map.virt_addr,
- 			   trampoline_pgd_next, PGDIR_SIZE, PAGE_TABLE);
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		create_p4d_mapping(trampoline_p4d, kernel_map.virt_addr,
- 				   (uintptr_t)trampoline_pud, P4D_SIZE, PAGE_TABLE);
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		create_pud_mapping(trampoline_pud, kernel_map.virt_addr,
- 				   (uintptr_t)trampoline_pmd, PUD_SIZE, PAGE_TABLE);
- 	create_pmd_mapping(trampoline_pmd, kernel_map.virt_addr,
-@@ -1406,7 +1406,7 @@ static void __init preallocate_pgd_pages
- 		if (!p4d)
- 			goto failed;
- 
--		if (pgtable_l5_enabled)
-+		if (pgtable_l5_enabled())
- 			continue;
- 
- 		lvl = "pud";
-@@ -1414,7 +1414,7 @@ static void __init preallocate_pgd_pages
- 		if (!pud)
- 			goto failed;
- 
--		if (pgtable_l4_enabled)
-+		if (pgtable_l4_enabled())
- 			continue;
- 
- 		lvl = "pmd";
-@@ -1626,13 +1626,13 @@ static void __meminit remove_pud_mapping
- 
- 	for (; addr < end; addr = next) {
- 		next = pud_addr_end(addr, end);
--		pudp = pgtable_l4_enabled ? pud_base + pud_index(addr) : pud_base;
-+		pudp = pgtable_l4_enabled() ? pud_base + pud_index(addr) : pud_base;
- 		pud = pudp_get(pudp);
- 		if (!pud_present(pud))
- 			continue;
- 
- 		if (pud_leaf(pud)) {
--			if (pgtable_l4_enabled) {
-+			if (pgtable_l4_enabled()) {
- 				pud_clear(pudp);
- 				if (is_vmemmap)
- 					free_vmemmap_storage(pud_page(pud), PUD_SIZE, altmap);
-@@ -1643,7 +1643,7 @@ static void __meminit remove_pud_mapping
- 		pmd_base = pmd_offset(pudp, 0);
+@@ -1644,7 +1641,7 @@ static void __meminit remove_pud_mapping
  		remove_pmd_mapping(pmd_base, addr, next, is_vmemmap, altmap);
  
--		if (pgtable_l4_enabled)
-+		if (pgtable_l4_enabled())
- 			free_pmd_table(pmd_base, pudp, is_vmemmap);
+ 		if (pgtable_l4_enabled())
+-			free_pmd_table(pmd_base, pudp, is_vmemmap);
++			free_pmd_table(pmd_base, pudp);
  	}
  }
-@@ -1657,13 +1657,13 @@ static void __meminit remove_p4d_mapping
  
- 	for (; addr < end; addr = next) {
- 		next = p4d_addr_end(addr, end);
--		p4dp = pgtable_l5_enabled ? p4d_base + p4d_index(addr) : p4d_base;
-+		p4dp = pgtable_l5_enabled() ? p4d_base + p4d_index(addr) : p4d_base;
- 		p4d = p4dp_get(p4dp);
- 		if (!p4d_present(p4d))
- 			continue;
- 
- 		if (p4d_leaf(p4d)) {
--			if (pgtable_l5_enabled) {
-+			if (pgtable_l5_enabled()) {
- 				p4d_clear(p4dp);
- 				if (is_vmemmap)
- 					free_vmemmap_storage(p4d_page(p4d), P4D_SIZE, altmap);
-@@ -1674,7 +1674,7 @@ static void __meminit remove_p4d_mapping
- 		pud_base = pud_offset(p4dp, 0);
- 		remove_pud_mapping(pud_base, addr, next, is_vmemmap, altmap);
- 
--		if (pgtable_l5_enabled)
-+		if (pgtable_l5_enabled())
- 			free_pud_table(pud_base, p4dp);
- 	}
- }
---- a/arch/riscv/mm/kasan_init.c
-+++ b/arch/riscv/mm/kasan_init.c
-@@ -168,7 +168,7 @@ static void __init kasan_early_clear_pud
- 	pud_t *pudp, *base_pud;
- 	unsigned long next;
- 
--	if (!pgtable_l4_enabled) {
-+	if (!pgtable_l4_enabled()) {
- 		pudp = (pud_t *)p4dp;
- 	} else {
- 		base_pud = pt_ops.get_pud_virt(pfn_to_phys(_p4d_pfn(p4dp_get(p4dp))));
-@@ -193,7 +193,7 @@ static void __init kasan_early_clear_p4d
- 	p4d_t *p4dp, *base_p4d;
- 	unsigned long next;
- 
--	if (!pgtable_l5_enabled) {
-+	if (!pgtable_l5_enabled()) {
- 		p4dp = (p4d_t *)pgdp;
- 	} else {
- 		base_p4d = pt_ops.get_p4d_virt(pfn_to_phys(_pgd_pfn(pgdp_get(pgdp))));
-@@ -203,7 +203,7 @@ static void __init kasan_early_clear_p4d
- 	do {
- 		next = p4d_addr_end(vaddr, end);
- 
--		if (pgtable_l4_enabled && IS_ALIGNED(vaddr, P4D_SIZE) &&
-+		if (pgtable_l4_enabled() && IS_ALIGNED(vaddr, P4D_SIZE) &&
- 		    (next - vaddr) >= P4D_SIZE) {
- 			p4d_clear(p4dp);
- 			continue;
-@@ -221,7 +221,7 @@ static void __init kasan_early_clear_pgd
- 	do {
- 		next = pgd_addr_end(vaddr, end);
- 
--		if (pgtable_l5_enabled && IS_ALIGNED(vaddr, PGDIR_SIZE) &&
-+		if (pgtable_l5_enabled() && IS_ALIGNED(vaddr, PGDIR_SIZE) &&
- 		    (next - vaddr) >= PGDIR_SIZE) {
- 			pgd_clear(pgdp);
- 			continue;
-@@ -239,7 +239,7 @@ static void __init kasan_early_populate_
- 	phys_addr_t phys_addr;
- 	unsigned long next;
- 
--	if (!pgtable_l4_enabled) {
-+	if (!pgtable_l4_enabled()) {
- 		pudp = (pud_t *)p4dp;
- 	} else {
- 		base_pud = pt_ops.get_pud_virt(pfn_to_phys(_p4d_pfn(p4dp_get(p4dp))));
-@@ -277,7 +277,7 @@ static void __init kasan_early_populate_
- 	 * Note that this test is then completely equivalent to
- 	 * p4dp = p4d_offset(pgdp, vaddr)
- 	 */
--	if (!pgtable_l5_enabled) {
-+	if (!pgtable_l5_enabled()) {
- 		p4dp = (p4d_t *)pgdp;
- 	} else {
- 		base_p4d = pt_ops.get_p4d_virt(pfn_to_phys(_pgd_pfn(pgdp_get(pgdp))));
-@@ -336,7 +336,7 @@ asmlinkage void __init kasan_early_init(
- 				(__pa((uintptr_t)kasan_early_shadow_pte)),
- 				PAGE_TABLE));
- 
--	if (pgtable_l4_enabled) {
-+	if (pgtable_l4_enabled()) {
- 		for (i = 0; i < PTRS_PER_PUD; ++i)
- 			set_pud(kasan_early_shadow_pud + i,
- 				pfn_pud(PFN_DOWN
-@@ -344,7 +344,7 @@ asmlinkage void __init kasan_early_init(
- 					PAGE_TABLE));
- 	}
- 
--	if (pgtable_l5_enabled) {
-+	if (pgtable_l5_enabled()) {
- 		for (i = 0; i < PTRS_PER_P4D; ++i)
- 			set_p4d(kasan_early_shadow_p4d + i,
- 				pfn_p4d(PFN_DOWN
-@@ -461,7 +461,7 @@ static void __init create_tmp_mapping(vo
- 	memcpy(tmp_pg_dir, swapper_pg_dir, sizeof(pgd_t) * PTRS_PER_PGD);
- 
- 	/* Copy the last p4d since it is shared with the kernel mapping. */
--	if (pgtable_l5_enabled) {
-+	if (pgtable_l5_enabled()) {
- 		ptr = (p4d_t *)pgd_page_vaddr(pgdp_get(pgd_offset_k(KASAN_SHADOW_END)));
- 		memcpy(tmp_p4d, ptr, sizeof(p4d_t) * PTRS_PER_P4D);
- 		set_pgd(&tmp_pg_dir[pgd_index(KASAN_SHADOW_END)],
-@@ -472,7 +472,7 @@ static void __init create_tmp_mapping(vo
- 	}
- 
- 	/* Copy the last pud since it is shared with the kernel mapping. */
--	if (pgtable_l4_enabled) {
-+	if (pgtable_l4_enabled()) {
- 		ptr = (pud_t *)p4d_page_vaddr(p4dp_get(base_p4d + p4d_index(KASAN_SHADOW_END)));
- 		memcpy(tmp_pud, ptr, sizeof(pud_t) * PTRS_PER_PUD);
- 		set_p4d(&base_p4d[p4d_index(KASAN_SHADOW_END)],
---- a/arch/riscv/mm/pgtable.c
-+++ b/arch/riscv/mm/pgtable.c
-@@ -41,7 +41,7 @@ EXPORT_SYMBOL_GPL(ptep_test_and_clear_yo
- #ifdef CONFIG_64BIT
- pud_t *pud_offset(p4d_t *p4d, unsigned long address)
- {
--	if (pgtable_l4_enabled)
-+	if (pgtable_l4_enabled())
- 		return p4d_pgtable(p4dp_get(p4d)) + pud_index(address);
- 
- 	return (pud_t *)p4d;
-@@ -50,7 +50,7 @@ EXPORT_SYMBOL_GPL(pud_offset);
- 
- p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
- {
--	if (pgtable_l5_enabled)
-+	if (pgtable_l5_enabled())
- 		return pgd_pgtable(pgdp_get(pgd)) + p4d_index(address);
- 
- 	return (p4d_t *)pgd;
---- a/arch/riscv/mm/ptdump.c
-+++ b/arch/riscv/mm/ptdump.c
-@@ -446,8 +446,8 @@ static int __init ptdump_init(void)
- 
- 	kernel_ptd_info.base_addr = KERN_VIRT_START;
- 
--	pg_level[1].name = pgtable_l5_enabled ? "P4D" : "PGD";
--	pg_level[2].name = pgtable_l4_enabled ? "PUD" : "PGD";
-+	pg_level[1].name = pgtable_l5_enabled() ? "P4D" : "PGD";
-+	pg_level[2].name = pgtable_l4_enabled() ? "PUD" : "PGD";
- 
- 	for (i = 0; i < ARRAY_SIZE(pg_level); i++)
- 		for (j = 0; j < ARRAY_SIZE(pte_bits); j++)
 
 
