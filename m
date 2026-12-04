@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389579;
-	b=GWlHxNIL98prcylP3pV1YnMbuhhCbDiQDQz4WIJca2pB7g7xGRd0A0oIXoC8RAkGY/pS
-	 kk+asA740bSihCUOWrou/hHqZcwZapC0TsEh4YrNkoeOqiM8foyLZ+T8vpJRFQGiu8Ub0
-	 BLHzcwzLNlCDxUOPD/H3IdNwAMuyYScdk/lQNr/FCcVrbx5+nl6ibPBH+3Pjtk3bd9OWX
-	 sTHfL+H00fKHw03dDK1RMF5LMsTztcfxu7VcYCuB/hP2mpBlH7DrRk87B1pMtjIDBmlDz
-	 sZzqvUG747krEiWcW246TNvti6idksb1Z677qGs1Jb1NCB+EGvBBvG2ci+fC11ilWcQ==
+	t=1796389581;
+	b=4yBGH8UCj7WlrYII6izIc3ZEo/8VXgpInG4vaIBf1CG0FUC/PG/NcQohV/vyoIe40kPq
+	 Vv1bsl1r+sEpi11/FRB2BHuQTuWQGab6LPDgkNcbbzBoovvtOX0zBPY7p+KQLdH1r6vWY
+	 6KXEd2cTyj5HpVQnlswiomz5djagK14qf1HgHic1RXmVfnFs+L2kIOsQsFLAEYTeuLroe
+	 T5HiVw4jcC2ZIEu/7dES8XVd9E7VTZhM8QugdumVYIY2HY+1JpNruvf/95txfOfoToudV
+	 kNN01h6veR1SwXqAxccNCtv+Lb7vZv4mgI0kQXOVHBI9+Kwkw3LTXOxiwsbzfNsbkFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389581;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F9Zz9kPpVxW5kSt/I8rf+MscCmkworScXziFezXZkaI=;
-	b=z6zOPtDviYgTJ80/MKw2qO7Yycg3dG/714ffvJUp+Zv5w4N/d7tpzwLDnbfRTkJjlWiO
-	 t7bhHI7bfdKWKJa3q5Ed6Qv9uIRwLVYmg2TsdPki12Vs1+byAATTl0xAWk4VFJYqB/WQj
-	 nbXi4hkQeByE4e+61srSkFlRUSML8IbtDTD0V/V5RBkmnS/eKZ+sUHv3wcAgCjdIYRf/O
-	 rEpDXkXLMfFom54grVUoyTD/EDu9da0PxiGAHRqoiDSSV00DloR1ofV1OWfGDiklmNshC
-	 OiMBW1F+xK3/Kw5iI79ax6UgbebA94+VWexzQjIoinR8YUU1w9vkx6TazREy5lrLdMA==
+	bh=58/d6bI7TQLGd3BDvbvNbPxvLrQxp8184LfVEALc97c=;
+	b=x4vjpp8Ay9dTOtrq1jOWIfMEjDp3QLfDX7taozRbONqh3ya8fKEIHh7bfcknfxZmVofr
+	 e9lMqFhfwtGBOLlwGYFnfzFzg63kOIUoZN93byjPLEhfJURV/Yy0dLz7rm7TJ1BROUMsZ
+	 jWHHfgxhCE4F0A7u5MD51rCDhpixNCl2GrBg3927mV5cQQLeU6l9BctYBIyzIzttEh3NM
+	 FI1HSHZz1as2rUX3zay2JxpC1V81CIVhOJpj/GRBOqrw4L9G/UQULaZzKL3iq+DCXrt1g
+	 Zr7CIfPpXuwDGGDjTEKRA0JdweiQBT1oxQ3Jyk0YaMpRZZtpq4Rl2196/WHlcUJjAjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YN5/cgcK";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D65rEGb9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C23606A332;
-	Fri,  4 Dec 2026 13:06:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A382B606A32F;
+	Fri,  4 Dec 2026 13:06:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YN5/cgcK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49F31F00931;
-	Fri,  4 Dec 2026 13:06:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D65rEGb9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB341F000CE;
+	Fri,  4 Dec 2026 13:06:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389579;
-	bh=F9Zz9kPpVxW5kSt/I8rf+MscCmkworScXziFezXZkaI=;
+	s=korg; t=1796389581;
+	bh=58/d6bI7TQLGd3BDvbvNbPxvLrQxp8184LfVEALc97c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YN5/cgcKfA0DJS1HDw3lhG52a3hR0GMYeEHbprfbcSoVe3LAo4PgqrsR3wt6T+pZP
-	 c4QsLMf9D5vrwPJUTmSxkFuhP6lHd4R0Ol72skY32poQc9KetbQYzfWgfHOvAXi2y/
-	 ouiy18GNPLo1GjkXl8xAqERxDi9ChjNqYkK2b2jU=
+	b=D65rEGb9IDuurnzj6BJfe6ffRe4s2WepKgmG6ewEVzW7Fxw90rVtyqWxm3f5njDx4
+	 lxZNjoPRbexF4AgEjuveH95byrBEP8HV0FRA2UFmGqLokCfkLz5AQJcRB8+KQvWD3K
+	 T3FPWbb/QLM0IOwsZWjQwVw+TbaNoN+f9LhQRb1Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1 1046/1059] xfrm: interface: drop non-IP packets before pskb_inet_may_pull()
-Date: Fri,  4 Dec 2026 19:09:37 +0900
-Message-ID: <20261204100711.055079933@linuxfoundation.org>
+	Ada Smith <adasmithgt@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 1047/1059] fscrypt: Initialize ->ci_master_key before publication
+Date: Fri,  4 Dec 2026 19:09:38 +0900
+Message-ID: <20261204100711.080771860@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,71 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shuai Liu <847807867@qq.com>
+From: Eric Biggers <ebiggers@kernel.org>
 
-commit e509726660dd06ce107437aecf7c106c9d3fc1e7 upstream.
+commit 2de253924266eeedb798fb662173726c90b0cf04 upstream.
 
-AF_XDP sockets bound to an xfrm interface submit skbs with
-skb->protocol unset (0) and skb->network_header still 0 from the
-__alloc_skb() zero-initialization; skb_reserve() only moves data
-NET_SKB_PAD bytes into the headroom.
+fscrypt_prepare_setflags() assumes that if the key for an inode with a
+v2 encryption policy has been set up, then ->ci_master_key is non-NULL.
+This is a reasonable assumption, but it does not take into account the
+very short gap in fscrypt_setup_encryption_info() between the inode's
+fscrypt_inode_info being set and ->ci_master_key being initialized.
+Thus, a NULL pointer dereference was possible.
 
-Since commit 86de3a1118a16 ("xfrm: interface: validate the IP header
-on xmit"), xfrmi_xmit() calls pskb_inet_may_pull() unconditionally.
-For such a skb, pskb_inet_may_pull_reason() selects nhlen = 0 for the
-unknown protocol and pskb_may_pull_reason() receives
-len = skb_network_offset(skb) = network_header - data = -64, which as
-unsigned int exceeds INT_MAX and trips the
-DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason():
+Fix this by closing the gap: make fscrypt_setup_encryption_info()
+initialize ->ci_master_key before publication.  If it loses the cmpxchg
+race afterwards, set it back to NULL so that put_crypt_info() continues
+to have the same behavior.
 
-  WARNING: ./include/linux/skbuff.h:2856 at pskb_may_pull_reason [inline]
-  WARNING: ./include/linux/skbuff.h:3286 at pskb_network_may_pull_reason [inline]
-  WARNING: ./include/net/ip_tunnels.h:483 at pskb_inet_may_pull_reason [inline]
-  WARNING: ./include/net/ip_tunnels.h:488 at pskb_inet_may_pull [inline]
-  WARNING: ./include/net/ip_tunnels.h:488 at xfrmi_xmit+0x1844/0x1eb0
-    net/xfrm/xfrm_interface_core.c:534
-  RIP: 0010:pskb_may_pull_reason include/linux/skbuff.h:2856 [inline]
-  Call Trace:
-   __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:5164
-   __xsk_generic_xmit net/xdp/xsk.c:1288 [inline]
-   xsk_generic_xmit+0x27d8/0x47a0 net/xdp/xsk.c:1344
-   xsk_poll+0x326/0x670 net/xdp/xsk.c:1472
-
-The packet is dropped by the pull returning PKT_TOO_SMALL and hitting
-the default case afterwards anyway, so the only visible effect is the
-warning; reject unknown protocols before the pull to restore the
-pre-86de3a1118a16 behavior of dropping them silently via the switch
-default.
-
-Reported-by: syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=d29af9ef5c96a3f5e96c
-Fixes: 86de3a1118a16 ("xfrm: interface: validate the IP header on xmit")
+Fixes: b1c0ec3599f4 ("fscrypt: add FS_IOC_REMOVE_ENCRYPTION_KEY ioctl")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shuai Liu <847807867@qq.com>
-Acked-by: Steffen Klassert <steffen.klassert@secunet.com>
-Link: https://patch.msgid.link/tencent_46F20906773869221623F9FA26275C133107@qq.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Ada Smith <adasmithgt@gmail.com>
+Link: https://patch.msgid.link/20261110212011.35487-1-ebiggers@kernel.org
+[ Backport-note: resolved trivial conflict due to a comment change. ]
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_interface_core.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/crypto/keysetup.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
---- a/net/xfrm/xfrm_interface_core.c
-+++ b/net/xfrm/xfrm_interface_core.c
-@@ -524,6 +524,14 @@ static netdev_tx_t xfrmi_xmit(struct sk_
+diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
+index 94ad0024c5298..183d913e57f22 100644
+--- a/fs/crypto/keysetup.c
++++ b/fs/crypto/keysetup.c
+@@ -551,6 +551,13 @@ fscrypt_setup_encryption_info(struct inode *inode,
+ 	if (res)
+ 		goto out;
  
- 	memset(&fl, 0, sizeof(fl));
- 
-+	switch (skb->protocol) {
-+	case htons(ETH_P_IPV6):
-+	case htons(ETH_P_IP):
-+		break;
-+	default:
-+		goto tx_err;
-+	}
++	/*
++	 * Preemptively initialize ->ci_master_key, even though we don't know
++	 * whether we'll win the race below yet, because if we do win the race
++	 * then other tasks can see it right away and need ->ci_master_key.
++	 */
++	crypt_info->ci_master_key = mk;
 +
- 	if (!pskb_inet_may_pull(skb))
- 		goto tx_err;
- 
+ 	/*
+ 	 * For existing inodes, multiple tasks may race to set ->i_crypt_info.
+ 	 * So use cmpxchg_release().  This pairs with the smp_load_acquire() in
+@@ -563,7 +570,6 @@ fscrypt_setup_encryption_info(struct inode *inode,
+ 		 * Now link it into the master key's inode list.
+ 		 */
+ 		if (mk) {
+-			crypt_info->ci_master_key = mk;
+ 			refcount_inc(&mk->mk_active_refs);
+ 			spin_lock(&mk->mk_decrypted_inodes_lock);
+ 			list_add(&crypt_info->ci_master_key_link,
+@@ -571,6 +577,12 @@ fscrypt_setup_encryption_info(struct inode *inode,
+ 			spin_unlock(&mk->mk_decrypted_inodes_lock);
+ 		}
+ 		crypt_info = NULL;
++	} else {
++		/*
++		 * Lost the race, so we won't be taking an active reference to
++		 * the master key.  Clear ->ci_master_key accordingly.
++		 */
++		crypt_info->ci_master_key = NULL;
+ 	}
+ 	res = 0;
+ out:
+-- 
+2.53.0
+
 
 
