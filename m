@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384787;
-	b=j79ZjCNDeJeVA+D0FxE/QtkEskeZRHELhMbfjcDsfs+xj9gXPMce3aQcOvxbDmaXxMSe
-	 qBLBBMCNyjJ2a3belTC7VM+SezDSwquAZnA7KgpIPsDoPLrqRzZYOfTKX2eTltAtkT5YB
-	 0DLHlJYMnCQ27YGNxwTLbe9GO8dB5E2FU2zghkqq8f1w2vhpsMTT5u8IgSMXAecbp+ebO
-	 2TNz4rxdb+v/WGspFlePeNreXj24t8aYWoIGS8EyM08mHPPTlUamanWIAel232Se7+PKv
-	 XhkbpkxabKKzzG9plAJNVG69gA2L49V1mPGrgeSJICCZaL7fotZkQ8xo1pHTTz0Uwvw==
+	t=1796384789;
+	b=JE3n/FdHXWAxReQfGOd+diY1k4PJy+9IkwuGdyht4M0IOzzusI5w14DTi22V6E0dyfYk
+	 SWYgVW0uTM2qcwh/ev0V5Sr06I+wIT598QiXHzkHd3nLpACPPFpRimdscgfu4WWo45+S6
+	 /fD/IXRC7kA0ruhqIR2LYBH/+LAryIl75eeV9yLhRlyPbVuppbjIi4tRK7oH5CTRzyboH
+	 PIuXRa/lV7GLOJXM9J5ZqFpXXhlBJXacwmNBQnqNlNNQ3DhAJ26qPz/sCavB/8d4jlGj6
+	 V1yUXYSFQJzj+wWdXvpNagDG2tiqibmQ9HjF2lTQIWogIw+Trnc/08l+MU3cxMfwZ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384789;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LstbnaA+kQMZNCKXqIy3K7TL2eXbv4Tn9P2TiH8M9LE=;
-	b=wZ7qYEhp2PxYod8KNS1fv3hxNYDiJbAEP9vDKxQQD9hZm5buH6oOdkfvr/qtnWSysGaW
-	 PqVX+v/r64YXluCwXSje7irk0Ns9I2zdGhMfQClKwwIfLw8mBEEbIwM81MaaE4QGDVX4U
-	 MsAgbB052EKy03EzrnV0nH7yXs0dz1eliQJ/WqkfAOFjYTNgko9cgdaHNjeBMjTFAq+MZ
-	 fQSK9BNXeSU8/Q1ovWAstVU0q2MnB4PRCQwAoq1lhHk/3sAoxOgF4VURzuyqleRsjklSC
-	 +bhfcj+nOed6gnb2VI2Rx2AbVnCyKWUMvHjBJac+RM0APy3oc1+H7EwSjrOgJIDEMUQ==
+	bh=E/EXVuei6ie1Qz+XS4w8FKyGFOCfPJhy2ffplkRnozo=;
+	b=bt3QPbwM0vLpo0EBYJ0cnfxnm3O7Qq62sg1TjcI/vX/RjtXs3GPeUGg3pFF6ITbsiCa3
+	 IQ5/QnjlK2DQpz/K9TjWwSyR0/iFWdh2iKWq6FWstXWxZvYRf+gHEH2IDlVm2zIQN2uKq
+	 ASGR46bTylwGI8r6F0EMROG0fq56TdeJnevHK9J66mGiKK3VIA9DdIL4dTY4orOE43hTa
+	 4X6B2+ZCzz+R/ScBSD7Fj+Qem4O1hUpyct/okOSiXPdFoFi92nNnYzdPUq49p7rKxn4MW
+	 oUn6nt7ajZKxzx0zvLW1a1q8/8Y5dDy9w+t/s+UE7DLcqgihdtstdLc9hvbIc5FSUPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ykWD8uQ9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tIcyOqyH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B1E606A330;
-	Fri,  4 Dec 2026 11:46:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C806606A322;
+	Fri,  4 Dec 2026 11:46:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ykWD8uQ9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58CAF1F00933;
-	Fri,  4 Dec 2026 11:46:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tIcyOqyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D4D01F000C2;
+	Fri,  4 Dec 2026 11:46:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384786;
-	bh=LstbnaA+kQMZNCKXqIy3K7TL2eXbv4Tn9P2TiH8M9LE=;
+	s=korg; t=1796384789;
+	bh=E/EXVuei6ie1Qz+XS4w8FKyGFOCfPJhy2ffplkRnozo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ykWD8uQ9jfhcnz7kjpxIZNYl7fBI5hFJWQ8fg4aa4EpotV8nacYHiDMRfKTheRKlx
-	 VrIQ1vI0FQBTiaZqSP4lFFaES8Hm/83Z7PtaaCeK0z3P8a2CT8NCUT/6IbbtmHk5s7
-	 hIw8BQAv6sPaUrk6rebAWEu1R6dGo4Zvg4ROXX3c=
+	b=tIcyOqyHBa84WssYeU8hMxtMz7A2/7XfgcjvRgK0OxB/vwa4gawFOjgdgOpuwPP0b
+	 9aQjKuBkqkwgUHPEZIGtUyZdCcwOqBq4aPJVUVSz2SbMYA0gbDoKf+Sb0ayMc3/d5Y
+	 au19eTTMkBmwSlbe74HTFuD0EeOhOvayjR0L+s0U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cunhao Lu <1579567540@qq.com>,
-	stable@kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Josef Bacik <josef@toxicpanda.com>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Muhammad Usama Anjum <usama.anjum@arm.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0294/1167] can: skb: make echo skb freeing safe in any IRQ context
-Date: Fri,  4 Dec 2026 18:55:21 +0900
-Message-ID: <20261204100709.692614908@linuxfoundation.org>
+Subject: [PATCH 6.6 0295/1167] mm/userfaultfd: wake all waiters on unregister
+Date: Fri,  4 Dec 2026 18:55:22 +0900
+Message-ID: <20261204100709.718976789@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,99 +71,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cunhao Lu <1579567540@qq.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit d743071964920c92af598c87a9e6f4369263ee09 ]
+[ Upstream commit 3afb19d68cc5e7851fdb1069c8094af97bd80417 ]
 
-can_put_echo_skb() can be called with hardware interrupts disabled. Its
-direct drop paths use kfree_skb(), while can_create_echo_skb() uses
-kfree_skb() when cloning fails and consume_skb() after a successful clone.
-None of these helpers is safe in every IRQ context.
+UFFDIO_UNREGISTER only wakes pending faults if VM_UFFD_MISSING is set.
+Threads waiting on write-protect, minor or RWP faults can therefore remain
+asleep after unregistering a range that does not track missing faults.
 
-Use dev_kfree_skb_any() for all drop paths and dev_consume_skb_any() when
-consuming a successfully cloned skb. This preserves the respective skb drop
-and consumed semantics regardless of the caller IRQ context.
+Wake pending faults regardless of the registration mode so they can retry
+without an explicit UFFDIO_WAKE or closing the userfaultfd. This matches
+the existing behavior for missing faults, including removing unread fault
+messages for the woken waiters.
 
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Link: https://patch.msgid.link/tencent_E84809CF236D0137885E7E4E4D58340B3208@qq.com
-Cc: stable@kernel.org
-Fixes: ae64438be192 ("can: dev: fix skb drop check")
-Fixes: 0ae89beb283a ("can: add destructor for self generated skbs")
-Fixes: 3ccd4c6167d3 ("can: Unify droping of invalid tx skbs and netdev stats")
-Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
-[mkl: also convert can_dropped_invalid_skb(), can_dev_dropped_skb()]
-[mkl: add stable on Cc + add Fixes tags]
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Fix generated by an LLM and sent by Josef Bacik in private.
+
+Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+[ david: rebase; simplify description ]
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+Link: https://patch.msgid.link/20261031-fixes_core-v3-24-d6437171ecc3@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Replaced the unregister wake's ctx argument with vma->vm_userfaultfd_ctx.ctx, the VMA's own context, and the file path is fs/ instead of mm/. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/can/dev/skb.c | 6 +++---
- include/linux/can/dev.h   | 2 +-
- include/linux/can/skb.h   | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ fs/userfaultfd.c | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/can/dev/skb.c b/drivers/net/can/dev/skb.c
-index 4f5eec05db220..d4111394af247 100644
---- a/drivers/net/can/dev/skb.c
-+++ b/drivers/net/can/dev/skb.c
-@@ -61,7 +61,7 @@ int can_put_echo_skb(struct sk_buff *skb, struct net_device *dev,
- 	    (skb->protocol != htons(ETH_P_CAN) &&
- 	     skb->protocol != htons(ETH_P_CANFD) &&
- 	     skb->protocol != htons(ETH_P_CANXL))) {
--		kfree_skb(skb);
-+		dev_kfree_skb_any(skb);
- 		return 0;
- 	}
+diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
+index ba138f968526f..460eb3017b23c 100644
+--- a/fs/userfaultfd.c
++++ b/fs/userfaultfd.c
+@@ -1659,6 +1659,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
  
-@@ -87,7 +87,7 @@ int can_put_echo_skb(struct sk_buff *skb, struct net_device *dev,
- 	} else {
- 		/* locking problem with netif_stop_queue() ?? */
- 		netdev_err(dev, "%s: BUG! echo_skb %d is occupied!\n", __func__, idx);
--		kfree_skb(skb);
-+		dev_kfree_skb_any(skb);
- 		return -EBUSY;
- 	}
+ 	ret = 0;
+ 	for_each_vma_range(vmi, vma, end) {
++		struct userfaultfd_wake_range range;
++
+ 		cond_resched();
  
-@@ -369,7 +369,7 @@ bool can_dropped_invalid_skb(struct net_device *dev, struct sk_buff *skb)
- 	return false;
+ 		BUG_ON(!vma_can_userfault(vma, vma->vm_flags));
+@@ -1679,18 +1681,14 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
+ 		/* Prevent new userfaults from being queued after the wakeup. */
+ 		vma_start_write(vma);
  
- inval_skb:
--	kfree_skb(skb);
-+	dev_kfree_skb_any(skb);
- 	dev->stats.tx_dropped++;
- 	return true;
- }
-diff --git a/include/linux/can/dev.h b/include/linux/can/dev.h
-index 982ba245eb41c..e8b9c69563135 100644
---- a/include/linux/can/dev.h
-+++ b/include/linux/can/dev.h
-@@ -160,7 +160,7 @@ static inline bool can_dev_dropped_skb(struct net_device *dev, struct sk_buff *s
- 	if (priv->ctrlmode & CAN_CTRLMODE_LISTENONLY) {
- 		netdev_info_once(dev,
- 				 "interface in listen only mode, dropping skb\n");
--		kfree_skb(skb);
-+		dev_kfree_skb_any(skb);
- 		dev->stats.tx_dropped++;
- 		return true;
- 	}
-diff --git a/include/linux/can/skb.h b/include/linux/can/skb.h
-index 27d0ca115c6c1..1f0c3e8cde907 100644
---- a/include/linux/can/skb.h
-+++ b/include/linux/can/skb.h
-@@ -92,12 +92,12 @@ static inline struct sk_buff *can_create_echo_skb(struct sk_buff *skb)
+-		if (userfaultfd_missing(vma)) {
+-			/*
+-			 * Wake any concurrent pending userfault while
+-			 * we unregister, so they will not hang
+-			 * permanently and it avoids userland to call
+-			 * UFFDIO_WAKE explicitly.
+-			 */
+-			struct userfaultfd_wake_range range;
+-			range.start = start;
+-			range.len = vma_end - start;
+-			wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
+-		}
++		/*
++		 * Wake any concurrent pending userfault while we unregister,
++		 * so they will not hang permanently and it avoids userland to
++		 * call UFFDIO_WAKE explicitly.
++		 */
++		range.start = start;
++		range.len = vma_end - start;
++		wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
  
- 	nskb = skb_clone(skb, GFP_ATOMIC);
- 	if (unlikely(!nskb)) {
--		kfree_skb(skb);
-+		dev_kfree_skb_any(skb);
- 		return NULL;
- 	}
- 
- 	can_skb_set_owner(nskb, skb->sk);
--	consume_skb(skb);
-+	dev_consume_skb_any(skb);
- 	return nskb;
- }
- 
+ 		/* Reset ptes for the whole vma range if wr-protected */
+ 		if (userfaultfd_wp(vma))
 -- 
 2.53.0
 
