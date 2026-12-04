@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383215;
-	b=wSvLqNn6wfsfRvhN+5TALsp8FXLjz683rZQQoNTA79yQJzGbC0q6LCPlGlXAzMqaHF7a
-	 Mora9xI6odCSXobK2+qT6eWy+GlWskjSYp/saM2clFCi6I/QXOJI9kZQKPdMwxm4/JsgO
-	 snqbluedm7Rmb4XGXmgtIZpesob8kDk0IooWJiKoJEhGYLWeWL4mSG4uluHu+Yg2KU9m9
-	 EXx7rhT/I3TGsR/cTxuknzggTkB1vBnqw7+y0Ce676Lo7oL1M9hB3yO5eAbVESSFb4C7y
-	 kLnIZtkR2Nn3p0St9VDW9KXqgzC4cJ/JISEV1ayvHNOfWiVzzT3OdeUoiRXwA0t0FDA==
+	t=1796383217;
+	b=3uT8gAb6oSX442671IFyINIyNc2Mym86Zy1udC6mKrILWt6lwqshYFme5VlEKg9UEoHP
+	 2a3t9d0k5TMdFF1iuAW7gJIQ4C/JyDB59MCaz47WaJPXd460BfKannqjiEQ4pM3wUI3sj
+	 6YAS/X1aiEH0BE5gYP0G3JUhgIBOY/7zUceO8F6rzN5QIz/craXzWdoB5LiilpTQp37sW
+	 vPRsGU/iisPB51YcGMNLX5rkkEUOlbKGaxp0BQVDu8+V3I1rzNAB/ZoAUf6JX9Jygxdyj
+	 nQ5x18HmVHkVvKYcA4TpXr+540yR4mSG+9rT2/Vhpy0y0nVDXw14ZBcz8N46o4lXfqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383217;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=61gpUnY+SpBytg7ajX4IYj68qlcfbVliJXYnHzpaT6I=;
-	b=eOfXor9usA9ILVE9FcREmKYNnj1fxg6TgipZQPduk4oomJOuY03m4LbsfCIVtzmyhKzG
-	 ndMazWqDp1ZCrdRFW+uCvxyRhxDKYlaGW3CehTrj1mLChVQZ9yYNmrZSiDj9LsDBZrIFE
-	 aYT4PT7cuu0QzUEPDKuWIaxd2PszQ4Tx42p35e35wBlLHvKtCWNHm58ghSQxaiZEyK2zR
-	 MMWitUQeKsg35zJh2kcvu53GFERga+51jwlh39p6AsFWB3qjpIRvuScYhA3uXPXt5Dq0g
-	 9jUiGD+zjb1I1PIBCdAKOZOFTy3Sslfn6f13vHKbbRSPYLJhrFOLTgfuj+1w7c3kwOw==
+	bh=6rVQLdsJhrCOLxKeNYW0JwahQucyFdaNAOeRc0YAXrA=;
+	b=xk8xdKcujyiqKZzo56BzWMGV1tUKiSWJUa4qEZqfv322oz8Km02L3+CdcuRR7OTzliuk
+	 bWQ0kf/7tLbV/qNJG8xXcT4NPjKAbRbkDRMeANjSvsFfDgs2FFlsiFrOQndFMhM53C8/v
+	 oaz8iVuFuaidhu8Xtu4TALuX1XLeqJfz08TbrzHG5qsXMe3eVOurOxEYY0AGwC/oTpzOn
+	 SHTJg7MuouSyEwIy5FXr4RPN13vF9T/1jPnFGQQQ6D+inRGOhSb2bwxqVc/kcsCY15YUx
+	 Fp3y9utWLbs0fNJ581DgVJEFcZgBn+UlrAzgtumuBgNJYHQg7I/qrZJrQa1+BLtoHGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C8QsyEhC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dfN3/cCk";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98588606A335;
-	Fri,  4 Dec 2026 11:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC75606A32F;
+	Fri,  4 Dec 2026 11:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C8QsyEhC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9141F00933;
-	Fri,  4 Dec 2026 11:20:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dfN3/cCk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561FA1F000CE;
+	Fri,  4 Dec 2026 11:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383215;
-	bh=61gpUnY+SpBytg7ajX4IYj68qlcfbVliJXYnHzpaT6I=;
+	s=korg; t=1796383217;
+	bh=6rVQLdsJhrCOLxKeNYW0JwahQucyFdaNAOeRc0YAXrA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C8QsyEhC2f7QjqkCjxpmm9lnXRfsfQ9bPvblWqdSfSzwMTt0q7hjrxAZ/CODPgubL
-	 SUa/mnbJQ5i0J7ZeU/S3L+WNp87MizCS6juM0QVxigegCOZYjfvlFnL+uV9yErd1Bk
-	 U9qmPXioYuLMaq3rhOL8OSYTrYsOm2CkC+uET0Fs=
+	b=dfN3/cCkS4018AqTEAgMz/7befgAmBsHXFaoMEBId45QAIfRdbGTNgHfPHxv9B5Gl
+	 xldQxom/lRpGZspytimhAfUxq0o6/Lh+kkanPwqQbIxr4j9BPDb2JDB02y12AdV8yU
+	 qlMybqj8zEwLWWp3B7+lzV/ObvjaudBn48LCYBKM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christopher Hoover <ch@murgatroid.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Kuniyuki Iwashima <kuniyu@amazon.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 129/555] iio: humidity: hid-sensor-humidity: Use per-instance callbacks
-Date: Fri,  4 Dec 2026 19:02:52 +0900
-Message-ID: <20261204100612.707644894@linuxfoundation.org>
+Subject: [PATCH 6.12 091/555] socket: Print pf->create() when it does not clear sock->sk on failure.
+Date: Fri,  4 Dec 2026 19:02:14 +0900
+Message-ID: <20261204100610.639364918@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,71 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christopher Hoover <ch@murgatroid.com>
+From: Kuniyuki Iwashima <kuniyu@amazon.com>
 
-[ Upstream commit bbe4f3f668babc9443fc1f075695e43e17ca7976 ]
+[ Upstream commit 4bbd360a5084d8f890f814327e1d9fbb1f0f6fa1 ]
 
-hid-sensor-humidity keeps a single static struct
-hid_sensor_hub_callbacks for all instances and overwrites its pdev in
-every probe, so with two humidity sensors, input reports for one are
-delivered with the other's platform device, and a NULL dereference
-follows once that device is removed.  The same bug was found in
-hid-sensor-temperature, which shares this code.
+I suggested to put DEBUG_NET_WARN_ON_ONCE() in __sock_create() to
+catch possible use-after-free.
 
-Keep the callbacks in struct hid_humidity_state, as the other HID
-sensor drivers (accel, gyro, als, ...) do.
+But the warning itself was not useful because our interest is in
+the callee than the caller.
 
-Fixes: d7ed89d5aadf ("iio: hid: Add humidity sensor support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Christopher Hoover <ch@murgatroid.com>
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-[ sashal: Adapted the padding of the timestamp field from aligned_s64 to u64 __aligned(8), and fixed the continuation-line indentation of the sensor_hub_register_callback() argument. ]
+Let's define DEBUG_NET_WARN_ONCE() and print the name of pf->create()
+and the socket identifier.
+
+While at it, we enclose DEBUG_NET_WARN_ON_ONCE() in parentheses too
+to avoid a checkpatch error.
+
+Note that %pf or %pF were obsoleted and will be removed later as per
+comment in lib/vsprintf.c.
+
+Link: https://lore.kernel.org/netdev/202410231427.633734b3-lkp@intel.com/
+Signed-off-by: Kuniyuki Iwashima <kuniyu@amazon.com>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Link: https://patch.msgid.link/20241024201458.49412-1-kuniyu@amazon.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 82052e5b5ec3 ("netfilter: nf_dup: preserve guard across NFQUEUE reinjection")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/humidity/hid-sensor-humidity.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ include/net/net_debug.h | 4 +++-
+ net/socket.c            | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/humidity/hid-sensor-humidity.c b/drivers/iio/humidity/hid-sensor-humidity.c
-index bf6d2636a85e7..7c9ae77f33f49 100644
---- a/drivers/iio/humidity/hid-sensor-humidity.c
-+++ b/drivers/iio/humidity/hid-sensor-humidity.c
-@@ -16,6 +16,7 @@
- struct hid_humidity_state {
- 	struct hid_sensor_common common_attributes;
- 	struct hid_sensor_hub_attribute_info humidity_attr;
-+	struct hid_sensor_hub_callbacks callbacks;
- 	struct {
- 		s32 humidity_data;
- 		u64 timestamp __aligned(8);
-@@ -184,11 +185,6 @@ static int humidity_parse_report(struct platform_device *pdev,
- 	return ret;
- }
+diff --git a/include/net/net_debug.h b/include/net/net_debug.h
+index 4a79204c8d306..47f7a4a878b9f 100644
+--- a/include/net/net_debug.h
++++ b/include/net/net_debug.h
+@@ -149,9 +149,11 @@ do {								\
  
--static struct hid_sensor_hub_callbacks humidity_callbacks = {
--	.send_event = &humidity_proc_event,
--	.capture_sample = &humidity_capture_sample,
--};
--
- /* Function to initialize the processing for usage id */
- static int hid_humidity_probe(struct platform_device *pdev)
- {
-@@ -240,9 +236,13 @@ static int hid_humidity_probe(struct platform_device *pdev)
  
- 	platform_set_drvdata(pdev, indio_dev);
+ #if defined(CONFIG_DEBUG_NET)
+-#define DEBUG_NET_WARN_ON_ONCE(cond) (void)WARN_ON_ONCE(cond)
++#define DEBUG_NET_WARN_ON_ONCE(cond) ((void)WARN_ON_ONCE(cond))
++#define DEBUG_NET_WARN_ONCE(cond, format...) ((void)WARN_ONCE(cond, format))
+ #else
+ #define DEBUG_NET_WARN_ON_ONCE(cond) BUILD_BUG_ON_INVALID(cond)
++#define DEBUG_NET_WARN_ONCE(cond, format...) BUILD_BUG_ON_INVALID(cond)
+ #endif
  
--	humidity_callbacks.pdev = pdev;
-+	humid_st->callbacks = (struct hid_sensor_hub_callbacks) {
-+		.send_event = humidity_proc_event,
-+		.capture_sample = humidity_capture_sample,
-+		.pdev = pdev,
-+	};
- 	ret = sensor_hub_register_callback(hsdev, HID_USAGE_SENSOR_HUMIDITY,
--					&humidity_callbacks);
-+					&humid_st->callbacks);
- 	if (ret)
- 		goto error_remove_trigger;
+ #endif	/* _LINUX_NET_DEBUG_H */
+diff --git a/net/socket.c b/net/socket.c
+index b63029bfdee92..63d4acccb5f2c 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -1561,7 +1561,9 @@ int __sock_create(struct net *net, int family, int type, int protocol,
+ 		/* ->create should release the allocated sock->sk object on error
+ 		 * and make sure sock->sk is set to NULL to avoid use-after-free
+ 		 */
+-		DEBUG_NET_WARN_ON_ONCE(sock->sk);
++		DEBUG_NET_WARN_ONCE(sock->sk,
++				    "%ps must clear sock->sk on failure, family: %d, type: %d, protocol: %d\n",
++				    pf->create, family, type, protocol);
+ 		goto out_module_put;
+ 	}
  
 -- 
 2.53.0
