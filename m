@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386801;
-	b=kFDsMcbqzzIkzpd6DeUVAYuLRrz4rpIyIpm9axfJz0noPrFjiu8MbDnKkq7lOCw8Brvx
-	 cFakFdJToQ2ceab5H4ejZuvBhdZZgkRyX+BZWRHBdUNXB5L2hV/M19thouv/k9z+YcT/T
-	 Q1A8bqwv+L1B8sCTgS8DcjutnnJqhUYiUj4vkUD5dUaqyxorqHPWtbVul4TZiv+sMRG+m
-	 149nlQCw/0r57jinS72ktKY4zCNjCuNmgCJ5oeTrHWN8EobgxDVI4/TEueh1jNTWYtWKx
-	 wTJ6sG5/br0T6XZ6c1WhqMS4BwdMgJ50KSuP72qQaQDD+nLel5MdVVxVN9HqatPqulQ==
+	t=1796386803;
+	b=M2ad5ar2I2P1+sVGIt/XJBHXTx9/TxKroENjZ2cWw9UF1GXyIL8m6HfON/2brZVItdua
+	 VlwAHmqLbAeepobbyp9nzCmNMHaYZvRCWmg9NlL79XvKsnmuHv5gFF1g0OH/NYINCt3yL
+	 4bMg0ny/kx7B77Q0x4BbOHCTVYHHRO17njspP21Cf0LAPUU0/HZgS0jYSl88DBjbalGvs
+	 uMSzR1o7ufcGXt6lqrCQavK+lyS18zstcysASOc9AVWvSHaK2B/aNeHkre0rzNlb+WfGo
+	 nnje2aE6Z4wCcXUP0xAcQgXxJLFFPls9z2CYX66c01WpV0Qu3cG9XtDOvRr9374prYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386803;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UdbLHoKUAqe9nDKZfCyMbxqRYKT8mkvc+NDMrA9lE5M=;
-	b=HwHmdkc26phpO1FltYmAmRx8dCCdfxA5f8/7ccFEULKf0rSBt2AiOEVJ4jRNdqyoDw2E
-	 qomhU0+n3/6MnQBJ3dWd6bk4dVm5dcH3kDr/puj3qNb2sQodC2Y0ETYzfSfAMs8rLQsKl
-	 WXJduuXI+iNsuJbLy2h7CRkt4CfTmBhSqYpFvxDRu5irpMLsiZSEvgKREhIC1y0kYj82F
-	 w0CDvha9zbswpy5ByODHvqstvCkkmQmGrksQegUpkPdpoWZ5lNr0OGpxe3S7UI4WKn0IG
-	 kBI7WQBUxEDRE3hTMbdtzcAi/aQZCEO+dD1dAYVvCaILUEj3PXYE6jW06gN/xmY870Q==
+	bh=MQJ92OSz1Um1Wnb3xsDCkDNQ5N7rUBO/ZoH0RyNwRhU=;
+	b=cdzOMNS+gF7XTEC85TZMfsLp/aOtnmxHO6w46+vM0l5GWlFXBydVfBRNwWXvyJCGToZg
+	 GnaKX8Qa4OiubVq0+3HoUsNOrazseYdSdkaic6Sf27KwmwDmtOguOm5EiMwFD/cnWCAAE
+	 T6Z3C67zMG9NBwS/bz9DuFo1na2a5k6g+Z9WkTFIJ3IKYv7863fc1VUXZOGh448ctSoj5
+	 TzDjye9ZFokjMaXGdFe6ss7TEBy8pMkOzB4OxI7qKfgVrbVhsQKvghV/wlTqkQigRRi8M
+	 uiNQo0DmxtLEzhfDGJJczqWE69tmBzwDWOlWcaQA2Vd0ebYhlEXO/3N9Uqb7fGvhfOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CrJpd5jp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uWwmoogQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027FC606A322;
-	Fri,  4 Dec 2026 12:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A213606A322;
+	Fri,  4 Dec 2026 12:20:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CrJpd5jp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 923FF1F000C2;
-	Fri,  4 Dec 2026 12:20:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uWwmoogQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C289F1F000C2;
+	Fri,  4 Dec 2026 12:20:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386800;
-	bh=UdbLHoKUAqe9nDKZfCyMbxqRYKT8mkvc+NDMrA9lE5M=;
+	s=korg; t=1796386803;
+	bh=MQJ92OSz1Um1Wnb3xsDCkDNQ5N7rUBO/ZoH0RyNwRhU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CrJpd5jpPjE4ND7HkoO1HAOifT5lKtuV7Cky0I0UfDUSjLrM4btgNlPeBq2HH7L9u
-	 n1JsURO7St/1j7zyhNBqEws1o6zfb/wSgedN4CEEdx32nfMUx5rIUNSokFdUWj9L/q
-	 9+aSZ28zzjc9SeIuENoOVwdyprmlpq5ozwViTqog=
+	b=uWwmoogQL9jD5RvUTMDMa8MFITPvYBMND9hWJ3xzUaZmSmkeaT9RFX6I0HxOY2APK
+	 CdFukajFEcnYdhKVHA3M8FlrPZe+6PhZj5tFIw5jgErWuI6G4NU1m3NFLvvx9E1jxJ
+	 asuH4mpM+BbFHZmcYs7bSQRnx20EybXsoRF/Ki/U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Praneeth Balasubramanian <praneeth@ucsb.edu>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.6 1121/1167] scsi: target: iscsi: Check for existing sessions only after authentication
-Date: Fri,  4 Dec 2026 19:09:08 +0900
-Message-ID: <20261204100731.389890805@linuxfoundation.org>
+	koraynilay <koray.fra@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.6 1122/1167] smb: client: fix negative timestamps being read from smb
+Date: Fri,  4 Dec 2026 19:09:09 +0900
+Message-ID: <20261204100731.415198489@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,67 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Praneeth Balasubramanian <praneeth@ucsb.edu>
+From: koraynilay <koray.fra@gmail.com>
 
-commit 48d3b732e5ad3fffe74e033d9a3cf47ebaa314b0 upstream.
+commit 6a75ce0866bb1efe67947fc5536a476381d7a9d9 upstream.
 
-In the operational-negotiation path (CSG=1), iscsi_target_handle_csg_one()
-calls iscsi_target_check_for_existing_instances() before
-iscsi_conn_authenticated(). An initiator can therefore send a first Login
-PDU with CSG=1, TSIH=0 and no CHAP exchange, carrying the InitiatorName and
-ISID of an existing session. The target reinstates that session, which
-tears down the legitimate initiator's connection. Only afterwards does it
-reject the login with AUTH_FAILED.
+When reading a timestamp before epoch 0, cifs converts it from NT format
+to Unix format without normalizing it, leading to the nanoseconds field
+to be used as a negative number, which leads to a garbled stat command
+output.
 
-iscsi_check_for_session_reinstatement() matches on ISID, InitiatorName and
-SessionType only. The InitiatorName is not secret, and open-iscsi ISIDs are
-a fixed OUI followed by a small session counter. A remote peer with no
-credentials can thus repeatedly disconnect a CHAP-authenticated session and
-keep its I/O failing.
+This bug also violates a struct timespec64 invariant, as documented in
+the set_normalized_timespec64() kernel-doc:
+[...]
+ * Note: The tv_nsec part is always in the range of 0 <= tv_nsec <
+ * NSEC_PER_SEC.
+ * For negative values only the tv_sec field is negative !
+ */
 
-The comment above iscsi_target_check_for_existing_instances() already
-states the intended invariant:
+Reproducer, with /tmp as the local filesystem folder exported as [test]
+in ksmbd.conf and /mnt as the smb folder mounted with mount -t cifs:
 
-  NOTE: We check for existing sessions or connections AFTER the initiator
-  has been successfully authenticated in order to protect against faked
-  ISID/TSIH combinations.
+  mount -t cifs //127.0.0.1/test /mnt -o username=user,password=pass
+  touch -d "1969-07-20 20:17:40.123456789" /tmp/test.txt
+  stat -c "Server local (/tmp):   %y" /tmp/test.txt
+  stat -c "CIFS client  (/mnt):   %y" /mnt/test.txt --cached=never
+  smbclient //127.0.0.1/test -U user%pass -c "allinfo test.txt"
 
-The security-negotiation path (CSG=0) honours this, calling the check only
-once authentication completes. Move the CSG=1 call below the authentication
-check so both paths behave the same. When authentication is not required,
-iscsi_conn_authenticated() returns true and behaviour is unchanged.
+which prints (stat output is garbled because of negative value):
 
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
+  Server local (/tmp):   1969-07-20 20:17:40.123456789 +0000
+  CIFS client  (/mnt):   1969-07-20 20:17:41.()*+,--00 +0000
+  altname: TESTT~K6.TXT
+  [...]
+  access_time:    Sun Jul 20 20:17:40 1969 UTC
+  write_time:     Sun Jul 20 20:17:40 1969 UTC
+  [...]
+
+Fix this by using set_normalized_timespec64() in cifs_NTtimeToUnix().
+
+Fixes: 2ae83bf93882 ("[CIFS] Fix setting time before epoch (negative time values)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneeth@ucsb.edu>
-Link: https://patch.msgid.link/20261029205456.1211532-1-praneethb2002@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
+Signed-off-by: koraynilay <koray.fra@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/iscsi/iscsi_target_nego.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ fs/smb/client/netmisc.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -982,9 +982,6 @@ static int iscsi_target_handle_csg_one(s
- 		if (iscsi_target_check_first_request(conn, login) < 0)
- 			return -1;
- 
--	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
--		return -1;
--
- 	ret = iscsi_encode_text_output(
- 			PHASE_OPERATIONAL|PHASE_DECLARATIVE,
- 			SENDER_TARGET,
-@@ -1008,6 +1005,9 @@ static int iscsi_target_handle_csg_one(s
- 		return -1;
- 	}
- 
-+	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
-+		return -1;
-+
- 	if (!iscsi_check_negotiated_keys(conn->param_list))
- 		if ((login_req->flags & ISCSI_FLAG_LOGIN_NEXT_STAGE3) &&
- 		    (login_req->flags & ISCSI_FLAG_LOGIN_TRANSIT))
+--- a/fs/smb/client/netmisc.c
++++ b/fs/smb/client/netmisc.c
+@@ -942,8 +942,7 @@ cifs_NTtimeToUnix(__le64 ntutc)
+ 	if (t < 0) {
+ 		abs_t = -t;
+ 		ts.tv_nsec = (time64_t)(do_div(abs_t, 10000000) * 100);
+-		ts.tv_nsec = -ts.tv_nsec;
+-		ts.tv_sec = -abs_t;
++		set_normalized_timespec64(&ts, -abs_t, -ts.tv_nsec);
+ 	} else {
+ 		abs_t = t;
+ 		ts.tv_nsec = (time64_t)do_div(abs_t, 10000000) * 100;
 
 
