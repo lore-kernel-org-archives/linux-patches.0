@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381195;
-	b=WtDQEp2od9UpmsCJ5+OpJemXBY/HxLa0jBrPveonlIXzp8KUTI7SCClt2tgK3s93Aqrm
-	 1ly5tX3XrkofjtlkIGRQ/ghn/wvhnBGD2chK+CZS87CbsFgqzncknTAtlEMbI7wqpO1Et
-	 QD8z/Jz3DdBgpsCz+zl7+GzF+u9pEq3XirrtF/GvGEBZmhIfN7b8jEpmAJcgp18Zlp8ai
-	 YHJw18emxXCXiaknGHYM5LBwQ9lHmNkXEzV4hY6XAwHeOBLQ6IMtkz8mYJQ3cXI7G5KH7
-	 dSMprcRJXCC7TByWBN7BjnTDl4bJjhekbH1zGYllKG+Dicb6L5n7/GOKQ4NaNrwDJcg==
+	t=1796381197;
+	b=rI5Lk+3DOdRnbLZQF8y+WdwcN4kWTB8Lib610ptjhTAP1qHDMcCN31eMlHOte8G2qk5F
+	 l6QUJCV6Jm94DSJx9GyQM8octw+CBVilB57vTizT+lChxXhtAQSHOb2nH0N8ttme7Bv68
+	 JRemmRnQN1Lp0LsmmP8EO0tdyGbjbLIuL98DheY89L1hHbwt7nSHEDViNr5WLjFAD1b78
+	 pb44ZsbCXMRevbj6AaWtVE4VnjsCT399WoD5UOSC789/Vi7YVxKwgd0NJaJwQUeNQLsvl
+	 CKjPJ922uYIQ8r6er6qqk1qM82jjyKy4PXGvW9pHQNOj568yV6omQdm8ot85nim5yrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381197;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QGluqYh6wGAnin7R5InWAVYu+ZQuufiI36c2F2OfXTs=;
-	b=P6TdzgPJ7n2kwa2VBuno90HM4UzVexLxzrq5F58FG+QRjN2JkcgVuXsNVq/n1I9BjU1Y
-	 SyMlKXJ1PGIYcGzAfu52RtK27t1JlU4KpsPeUyQym9l29irHGSzM+sTQzeqHmJrF0q6IM
-	 7rqnGdFFPIpuF9zjywOp42QxHY80CabrYpJUk2qad/3Sdiuo1Fo+Spek8IosGGi24cVb1
-	 D79h/vXezEDbGD+nYNwW+14z0sO/DkVfMb7KK+LkPDvXCG7pmF2w1jXMYw1Vn8x5G8m+m
-	 hirvbMzbg+fww2ssN4LTYiFwNKtYM4otHlwnReKyyuVRvJ4Z4f5heotTEzaHuHao6hg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eIQQrMnBU3Rd39JrJnkx2R7W5WcDjFKMqP4hhI53zxE=;
+	b=VFjspwxl84WrqeWG0L9qEqMLFe1jbaA53lHW0Ua1gTS8AZbqIs3715CeiUHUQDGSf6KC
+	 WmcYhzff2+z9KZxAwuepJgCA7T7Kxl6YfI5evVZzhwg6khlwgyFQ1fT32i61FWGWO+QPN
+	 PwafEKYe1zhMQC7xzVAgHWmt8aNt8GEyy/Ekf9Ht7ky3pz99m95+K3ukycpdmrwjG24uP
+	 0dtNZcqm479uBbm6uZR1tXTzHLRClkGNEX+edPQj8ynww3lbB+CPOGSj6OZylTBZbrRMn
+	 /8wWru1lqzK8Ubfob6WVhlUsTBQH2lxN8S7YTUjNvY9VM8FPBwotFylRIXFMUo2t4IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P1VI7aDq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmjmZssi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950AC606A322;
-	Fri,  4 Dec 2026 10:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F46606A322;
+	Fri,  4 Dec 2026 10:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P1VI7aDq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B536C1F000C2;
-	Fri,  4 Dec 2026 10:46:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmjmZssi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 003C51F000C2;
+	Fri,  4 Dec 2026 10:46:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381195;
-	bh=QGluqYh6wGAnin7R5InWAVYu+ZQuufiI36c2F2OfXTs=;
+	s=korg; t=1796381197;
+	bh=eIQQrMnBU3Rd39JrJnkx2R7W5WcDjFKMqP4hhI53zxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P1VI7aDqoMNfLrLNApEiaRlZ5VSrjAXc5ZtHaqrgUGx+xA6mF/VPsCvKKVObRd226
-	 NNPuVZ15dKZzObqchPuFkT69brI/UveAD0ZRVe3P2y9r/oOy6Tks4J5dqy9rOfElUP
-	 IJWYo6FfzYi2i1aT3mytqxSexM9Kh3qg8FTL/Oow=
+	b=CmjmZssiRxgjn3/ezNQrzfu1IvZxQChL3jYbm8OBP1pXfmuc534yLi4QT26ostY+7
+	 K1KMsQz/hsSdf7RIQLWpydatfX12qtBTJp+Kjovylo+a73NbWFFO9JBUiiVwKQxg5N
+	 aTCM/WbND87uWMtEWjMw4C+xbPxFzJbzccipSJO4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Amit Machhiwal <amachhiw@linux.ibm.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 573/742] ring-buffer: Do not check si_mem_available() before deferred init completes
-Date: Fri,  4 Dec 2026 19:07:17 +0900
-Message-ID: <20261204100650.360194392@linuxfoundation.org>
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 7.3 600/742] tcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket
+Date: Fri,  4 Dec 2026 19:07:44 +0900
+Message-ID: <20261204100651.057341230@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,78 +63,107 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Amit Machhiwal <amachhiw@linux.ibm.com>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit abf7185109d3986c1f945641d2fb20e44527f7c6 upstream.
+commit f675070191f202010b010160b509a543dd232ae6 upstream.
 
-With CONFIG_DEFERRED_STRUCT_PAGE_INIT=y, only about one memory section
-per node is initialized early in boot (16 MiB on powerpc).  The rest is
-initialized on demand by deferred_grow_zone() when an allocation would
-otherwise fail, or later by page_alloc_init_late().
+When the port is in the FASTREUSEPORT_STRICT state, inet_csk_get_port()
+skips the bind conflict check if sk_reuseport_match() finds the new
+socket's address covered by the socket cached in tb->fast_*.
 
-Until then NR_FREE_PAGES can be close to zero, because early allocations
-(SLUB, vmalloc, ftrace records) use up the first section.
-si_mem_available() is derived from NR_FREE_PAGES, so it under-reports.
+This is only safe if both sockets match on everything
+inet_bind_conflict() reads. The cache misses some of it:
 
-__rb_allocate_pages() returns -ENOMEM when si_mem_available() is below
-the requested size.  This check wrongly fails the buffers allocated for
-the boot CPU in early_trace_init() and for secondary CPUs in smp_init(),
-both of which run before page_alloc_init_late().  The resulting boot log
-shows:
+- It does not record sk_bound_dev_if or sk_reuse.
+- It records the family and IPV6_V6ONLY but never compares them with
+  the new socket, so a cached v6only [::] (or 0.0.0.0) socket covers
+  a dual-stack [::] socket.
 
-  ERROR: Failed to allocate trace buffer
-  ERROR: tracer: failed to allocate ring buffer!
+As a result, an unprivileged user can bind and listen on a port that
+another user is listening on, for example a dual-stack [::] socket on
+top of a 0.0.0.0 listener:
 
-Skip the check until SYSTEM_FREEING_INITMEM on
-CONFIG_DEFERRED_STRUCT_PAGE_INIT kernels.  The allocation itself still
-fails if memory really is short.
+  victim:   bind(0.0.0.0:P), listen()
+  attacker: SO_REUSEPORT + IPV6_V6ONLY, bind([::]:P)   /* fills cache */
+  attacker: SO_REUSEPORT, bind([::]:P), listen()       /* should fail */
 
-This is the second half of the fix for the early boot crash reported on
-ppc64le KVM guests.  Commit b3b974008388 ("tracing: Do not initialize
-tracefs work if tracing is disabled") stopped the NULL pointer
-dereference in __find_event_file() that followed the failed allocation.
-This patch fixes the allocation failure itself.
+Only take the fast path when the new socket matches the cached one in
+family, IPV6_V6ONLY, bound device and SO_REUSEADDR. Identical
+SO_REUSEPORT listeners, the workload this cache was added for, still
+skip the scan (binding 16384 of them: 9.80 ms before, 9.86 ms after,
+5874 ms with the full check every time).
 
+Fixes: 637bc8bbe6c0 ("inet: reset tb->fastreuseport when adding a reuseport sk")
 Cc: stable@vger.kernel.org
-Fixes: 2a872fa4e9c8 ("ring-buffer: Check if memory is available before allocation")
-Link: https://patch.msgid.link/20261118183235.63310-1-amachhiw@linux.ibm.com
-Reported-by: Michal Suchánek <msuchanek@suse.de>
-Closes: https://lore.kernel.org/all/arYskzbiaNzBR9MD@kunlun.suse.cz/
-Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261111174704.24312-2-juanagusnicco@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/ring_buffer.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ include/net/inet_hashtables.h   |    2 ++
+ net/ipv4/inet_connection_sock.c |   15 ++++++++++++---
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -2463,8 +2463,17 @@ static int __rb_allocate_pages(struct ri
- 		 * memory. It may not be accurate. But we don't care, we just want
- 		 * to prevent doing any allocation when it is obvious that it is
- 		 * not going to succeed.
-+		 *
-+		 * With CONFIG_DEFERRED_STRUCT_PAGE_INIT, si_mem_available()
-+		 * will reflect the actual available memory only after
-+		 * SYSTEM_FREEING_INITMEM.
- 		 */
--		i = si_mem_available();
-+		if (IS_ENABLED(CONFIG_DEFERRED_STRUCT_PAGE_INIT) &&
-+		    unlikely(system_state < SYSTEM_FREEING_INITMEM))
-+			i = LONG_MAX;
-+		else
-+			i = si_mem_available();
-+
- 		if (i < (nr_pages << subbuf_order))
- 			return -ENOMEM;
- 
+--- a/include/net/inet_hashtables.h
++++ b/include/net/inet_hashtables.h
+@@ -87,6 +87,8 @@ struct inet_bind_bucket {
+ 	__be32			fast_rcv_saddr;
+ 	unsigned short		fast_sk_family;
+ 	bool			fast_ipv6_only;
++	unsigned char		fast_sk_reuse;
++	int			fast_bound_dev_if;
+ 	struct hlist_node	node;
+ 	struct hlist_head	bhash2;
+ 	struct rcu_head		rcu;
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -420,13 +420,18 @@ static inline int sk_reuseport_match(str
+ 		return 0;
+ 	if (!uid_eq(tb->fastuid, sk_uid(sk)))
+ 		return 0;
+-	/* We only need to check the rcv_saddr if this tb was once marked
++	/* We only need to check the fast_* fields if this tb was once marked
+ 	 * without fastreuseport and then was reset, as we can only know that
+-	 * the fast_*rcv_saddr doesn't have any conflicts with the socks on the
+-	 * owners list.
++	 * the socket they describe doesn't have any conflicts with the socks
++	 * on the owners list.
+ 	 */
+ 	if (tb->fastreuseport == FASTREUSEPORT_ANY)
+ 		return 1;
++	if (tb->fast_sk_family != sk->sk_family ||
++	    tb->fast_ipv6_only != ipv6_only_sock(sk) ||
++	    tb->fast_bound_dev_if != sk->sk_bound_dev_if ||
++	    tb->fast_sk_reuse != sk->sk_reuse)
++		return 0;
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	if (tb->fast_sk_family == AF_INET6)
+ 		return ipv6_rcv_saddr_equal(&tb->fast_v6_rcv_saddr,
+@@ -455,6 +460,8 @@ void inet_csk_update_fastreuse(const str
+ 			tb->fast_rcv_saddr = sk->sk_rcv_saddr;
+ 			tb->fast_ipv6_only = ipv6_only_sock(sk);
+ 			tb->fast_sk_family = sk->sk_family;
++			tb->fast_sk_reuse = sk->sk_reuse;
++			tb->fast_bound_dev_if = sk->sk_bound_dev_if;
+ #if IS_ENABLED(CONFIG_IPV6)
+ 			tb->fast_v6_rcv_saddr = sk->sk_v6_rcv_saddr;
+ #endif
+@@ -482,6 +489,8 @@ void inet_csk_update_fastreuse(const str
+ 				tb->fast_rcv_saddr = sk->sk_rcv_saddr;
+ 				tb->fast_ipv6_only = ipv6_only_sock(sk);
+ 				tb->fast_sk_family = sk->sk_family;
++				tb->fast_sk_reuse = sk->sk_reuse;
++				tb->fast_bound_dev_if = sk->sk_bound_dev_if;
+ #if IS_ENABLED(CONFIG_IPV6)
+ 				tb->fast_v6_rcv_saddr = sk->sk_v6_rcv_saddr;
+ #endif
 
 
