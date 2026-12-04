@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384619;
-	b=oivX2llROGid3RgVNU012s5IIPii6DD8Rb6ePPUCQ8w7rxDdjTui3PgmwvIIRiLLPLEh
-	 Sm3B9EWhAY6R2VGLamFQq/k4cJ7UHF7wB37wwh9pP+vJtlFZPXCFygANSIZ0O+exbO1+A
-	 8gPWpOvLT5ioo8F/CqIOGVB4z+ZxbU23D/il6xcPK99JieBHY+mwAmSu+4QBUojd9wAw6
-	 neqIJ/4XeUvQvxbfitdwhuv1i5A1J9L9846eibFas7VdzsuOKTL/91oO8aRq+uv1n57MK
-	 L3l9nDGLicuUrG104EjodfLvmZsEKY698NM7aEoARahi6dj+4/QxlwKkS9TAZ/YMCGg==
+	t=1796384622;
+	b=GikbuqrC1P5LxgQuUcQDxCORtMY6CgMn4HKxwHDsR1OxSf8KiYpSnC/WwzU6Vi0LFaXl
+	 ofWjCU58SpsYSDpRB2Ju3FtJsQpCR7d7mlQQ7CSddlKi3IgnFYmJhB5TYZ60aFatJxmK0
+	 K75Hrz578OWkO1S9KszUlwDei8LRD+wiw1UMtt771u8WIfwqgqm+a2NKsRQyQdBksWocV
+	 b/An7Jw/x+wlG2mKqriVQCvDS+wvDjgwqZ0nSLk+fekEotLciGcOyXwD6KNhF7P5HkhRp
+	 XrJ7dK4mlB/KbKb75v+qpuKrdP456RYbDjaHOH7NNlxmxL5z54x5E3wExJyKyrvHpFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384622;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r/mKC1/RKOn3fO/YwRWRrZ3zxuOtj5DSjP6Cwujsu8c=;
-	b=guW3c2apgsyI7ETdDQ99p1lv/etxR9TucASXrfp2Pr+KAyP44i6MavW51hUl8D93mE0i
-	 GNCHVBZhmVuQ5EaEM/mRBiVeMHVcYpH55dHWfWE8iXq9aFJJcxsAsT48a6XIJHPL68MpK
-	 jnu5Q2iWV8OP1K8m7szLgxK2zlRoPU8flNIcHn/wMis2LIhlfcQ2JMq+8UFWVE7wZeNYR
-	 SOPqFP7wwRI5iZQlelbIWCG7R+CKpHL0CIR01G3FYUlkn36tGaf+xxA3LYCiQtWS9Gg7i
-	 /bdPrLRvx1c+X6ncUiR9ObTA+YFTso+WVIHiwgAeYhI8+ISyCaAgpeO8VnvadIUVrKg==
+	bh=bVXLRLSdR8xbE1eysWLHudQWaCIJbIQp3eXWxiM88J8=;
+	b=4LUUfGr1Cy5BHGTsqvfUm8V2oJApPiu2ll8Tb+mPsuPk1Wl05W0deOqPM9ZIfGcZca7u
+	 kyGg9oY+ezZ4uVYMqtCHzpB4uWESCtXz4wxn1c2QHTiIGyI4N+DKzOJvOpZUuOLHUnzKZ
+	 C0gOiovj0MmkdrZnGl9HVOujo7snjPLN7mqokrN8/WTUX07I/oAKToQdt6dyEF0SBFfOy
+	 /OVJuhQ4kkYWB8wcg/28ipmTJbaCoXF4oYgcbodfKMxwdVK6zw6Txh59LS88+INiBjXcV
+	 lCmA/+QIhECNYeNhjdxfUIPJ2Sztwnjv48ewvzPn7r9Snb+mygL6NvN2f3ftRgOo3iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPD+qEXa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JNAYEN7h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4786606A322;
-	Fri,  4 Dec 2026 11:43:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B3E606A338;
+	Fri,  4 Dec 2026 11:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPD+qEXa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DBD71F00933;
-	Fri,  4 Dec 2026 11:43:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JNAYEN7h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F231F00934;
+	Fri,  4 Dec 2026 11:43:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384618;
-	bh=r/mKC1/RKOn3fO/YwRWRrZ3zxuOtj5DSjP6Cwujsu8c=;
+	s=korg; t=1796384621;
+	bh=bVXLRLSdR8xbE1eysWLHudQWaCIJbIQp3eXWxiM88J8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XPD+qEXanTWZyzIyjzLmg518kts6IrcG0dwwTFBGd6nsLh+o4UUxXEyfqL2ik/qnm
-	 Ke1bx8lyrSF315jm2dy8xUp61cRb4MZRj5M1bDivLFafNcHSc4OzVkS7umX9zTSeC4
-	 CQUp5Sx75k8J7ztbih+akKEy62/ankGqiX2ttu7Y=
+	b=JNAYEN7hdDHFTB1TVi+xBfjg1k1EXYKhPxFaft6Ypij/Gl/lIbQyCWIqKw+gegYev
+	 4NGCbQeoaU7xVJiN0KxC45zMIFHBk+sioS+U/oLHcOlmuphrlDjvJobkWjDHdl2p2J
+	 WaWPBKsEf+noue+LD3DK/1I7ixRroPClm1cB5Kqs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mike Christie <michael.christie@oracle.com>,
-	Ming Lei <ming.lei@redhat.com>,
+	Mark Korenberg <socketpair@gmail.com>,
+	Ming Lei <tom.leiming@gmail.com>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0224/1167] ublk: Limit dev_id/ub_number values
-Date: Fri,  4 Dec 2026 18:54:11 +0900
-Message-ID: <20261204100707.906578378@linuxfoundation.org>
+Subject: [PATCH 6.6 0225/1167] ublk: publish a new device by its id only once it is set up
+Date: Fri,  4 Dec 2026 18:54:12 +0900
+Message-ID: <20261204100707.931948420@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,61 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mike Christie <michael.christie@oracle.com>
+From: Mark Korenberg <socketpair@gmail.com>
 
-[ Upstream commit 56974c07f2c77d302fc311b0c6b95f45be76a3ae ]
+[ Upstream commit e5c463e5074a940c644d54d8fc29aba06709aab0 ]
 
-The dev_id/ub_number is used for the ublk dev's char device's minor
-number so it has to fit into MINORMASK. This patch adds checks to prevent
-userspace from passing a number that's too large and limits what can be
-allocated by the ublk_index_idr for the case where userspace has the
-kernel allocate the dev_id/ub_number.
+ADD_DEV stores the device in ublk_index_idr when it allocates the id,
+and control commands find it there as soon as ublk_add_chdev() has
+initialized its struct device, before the char device is added. If
+dev_set_name() or cdev_device_add() then fails, ublk_add_chdev() drops
+the initial reference to free the device. A DEL_DEV that found the
+device meanwhile waits for ublk_ctl_mutex, then calls ublk_remove():
+cdev_device_del() of a device that was never added, and a second put of
+the initial reference, which frees the device under the callers still
+holding references.
 
-Signed-off-by: Mike Christie <michael.christie@oracle.com>
-Reviewed-by: Ming Lei <ming.lei@redhat.com>
-Link: https://lore.kernel.org/r/20231012150600.6198-2-michael.christie@oracle.com
+Reserve the id with a NULL entry, which idr_find() and the idr iterators
+skip, and store the device once ublk_add_chdev() succeeded.
+
+Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
+Signed-off-by: Mark Korenberg <socketpair@gmail.com>
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20261105-ublk-del-gendisk-hang-v1-1-913a91a4314d@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Stable-dep-of: e5c463e5074a ("ublk: publish a new device by its id only once it is set up")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/ublk_drv.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/block/ublk_drv.c | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index ad1156e36d8aa..547492b56067a 100644
+index 547492b56067a..2c31ab722361d 100644
 --- a/drivers/block/ublk_drv.c
 +++ b/drivers/block/ublk_drv.c
-@@ -504,6 +504,7 @@ static DEFINE_MUTEX(ublk_ctl_mutex);
-  * It can be extended to one per-user limit in future or even controlled
-  * by cgroup.
-  */
-+#define UBLK_MAX_UBLKS UBLK_MINORS
- static unsigned int ublks_max = 64;
- static unsigned int ublks_added;	/* protected by ublk_ctl_mutex */
+@@ -2152,14 +2152,18 @@ static int ublk_alloc_dev_number(struct ublk_device *ub, int idx)
+ 	int i = idx;
+ 	int err;
  
-@@ -2158,7 +2159,8 @@ static int ublk_alloc_dev_number(struct ublk_device *ub, int idx)
++	/*
++	 * Only reserve the id: the device is published by
++	 * ublk_publish_dev_number() once it is fully set up.
++	 */
+ 	spin_lock(&ublk_idr_lock);
+ 	/* allocate id, if @id >= 0, we're requesting that specific id */
+ 	if (i >= 0) {
+-		err = idr_alloc(&ublk_index_idr, ub, i, i + 1, GFP_NOWAIT);
++		err = idr_alloc(&ublk_index_idr, NULL, i, i + 1, GFP_NOWAIT);
  		if (err == -ENOSPC)
  			err = -EEXIST;
  	} else {
--		err = idr_alloc(&ublk_index_idr, ub, 0, 0, GFP_NOWAIT);
-+		err = idr_alloc(&ublk_index_idr, ub, 0, UBLK_MAX_UBLKS,
-+				GFP_NOWAIT);
+-		err = idr_alloc(&ublk_index_idr, ub, 0, UBLK_MAX_UBLKS,
++		err = idr_alloc(&ublk_index_idr, NULL, 0, UBLK_MAX_UBLKS,
+ 				GFP_NOWAIT);
  	}
  	spin_unlock(&ublk_idr_lock);
+@@ -2170,6 +2174,19 @@ static int ublk_alloc_dev_number(struct ublk_device *ub, int idx)
+ 	return err;
+ }
  
-@@ -2450,6 +2452,12 @@ static int ublk_ctrl_add_dev(struct io_uring_cmd *cmd)
- 		return -EINVAL;
- 	}
- 
-+	if (header->dev_id != U32_MAX && header->dev_id >= UBLK_MAX_UBLKS) {
-+		pr_warn("%s: dev id is too large. Max supported is %d\n",
-+			__func__, UBLK_MAX_UBLKS - 1);
-+		return -EINVAL;
-+	}
++/*
++ * Make the device visible to control commands by its id. Before its char
++ * device is added, DEL_DEV could find it and remove a char device that was
++ * never added, and drop the reference that ublk_add_chdev() drops on
++ * failure.
++ */
++static void ublk_publish_dev_number(struct ublk_device *ub)
++{
++	spin_lock(&ublk_idr_lock);
++	WARN_ON_ONCE(idr_replace(&ublk_index_idr, ub, ub->ub_number) != NULL);
++	spin_unlock(&ublk_idr_lock);
++}
 +
- 	ublk_dump_dev_info(&info);
+ static void ublk_free_dev_number(struct ublk_device *ub)
+ {
+ 	spin_lock(&ublk_idr_lock);
+@@ -2542,6 +2559,8 @@ static int ublk_ctrl_add_dev(struct io_uring_cmd *cmd)
+ 	 * ublk_add_chdev() will cleanup everything if it fails.
+ 	 */
+ 	ret = ublk_add_chdev(ub);
++	if (!ret)
++		ublk_publish_dev_number(ub);
+ 	goto out_unlock;
  
- 	ret = mutex_lock_killable(&ublk_ctl_mutex);
+ out_free_tag_set:
 -- 
 2.53.0
 
