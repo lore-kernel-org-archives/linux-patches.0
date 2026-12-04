@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382734;
-	b=h6cto7B0slLEflyaMTo/9VcSUgn6CIhUPdowbnYUOqfZhNpwWnVOpvdOcIGtZ86wHkya
-	 p5/3vKl2NOLD1XchXQ6UR68Be0QaUbeufyEYqSGHV3FsB2QcGgVJjUNl5dMRVRz4S96uA
-	 XqQF6vPj/KuYGlXJnmoOsXHr5qVbQshoHqMkQjbGfbxbqoK7p6qTgYE9hqCr0V9Cqf1ma
-	 WmHsmaSJhFkDOHfXZIQFP++xadu+aivz86FZVCrQ9TBWQa2X5Nq5u5Pii04xlvr023hTB
-	 2GTOP7sruZ2VsFamTSyJJxJJthxfxwhekPuymBPe3swBMN0apeElsF3E76oEukq0VBQ==
+	t=1796382737;
+	b=XSRrLkF9UoflprSrgUWXd/aYhubzcQoTQj48aorboWWiHNPb9PeQF6Twp74Z1n4vloxb
+	 H+EiKDVgNSlfSZx6U/0Z/q8NYVHAb8wWSOJ20twwYfh10b4C67MxhkZKGXL2zklOJ5RZ9
+	 WPwpiE8XU4DA9XnHtQcSSdZ0joRboxVv5bXihBGkgS6OZqkam/pe/lT5Ex4ouupiMSs0C
+	 RsrlR0CB+OXTLEnngWtPFhc9vJHcv0hhKdURcGpUfbMj2Aq8OxkWjILvpjdCiUom0k/Hs
+	 v5fH+K5NuIcBYfuJpcHq7TGbu4eQcflMN+4z6RP+YTzh/VqNNHYqGPc9bjtXWzvtTBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382737;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UzzDIB2Wz7B3DAUmVqawH9ksBtw/2N4qMvl5aEcox/0=;
-	b=WVt8Fur8wSFHopl/1Ukl/tsRQx7j1ThGy635UlMnaFLvjg/u7ZOnfMJNbdEEwvezGMTx
-	 tZlflxIcUiy+FhKngxe73iMRKl2YsoLk+r5Azq95gkF2NqWCPsYK1VnwVAW2fIrPQ49hs
-	 RHsc2kYnDf3FT4j5QDkaLYpO3taBKErjpeNJd26gKTLaMDOEdyi7bhlbaA6oP7s8cR9Ow
-	 SQtN2AMaSVcHFX6WBSz3uXasQUuSEmMVtMPXrH34iqhBvgbYN7U3xE513WHSXQaojzfJd
-	 /CdUm2AfJGOwWc6lQeugGDmo3BV13wx9WcEvpnnhO0RoTMPUiVVKxnMLZ10vpnhm90Q==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3pohTbOwi0VzZAZz+2FT7hPI9kZnerB11kT5YMAVwHc=;
+	b=BdPVnuu5FnDU/1XHBvsZHpaJHXhLkUTVurs2b2T+MQHXHxKJN3cT6N8Cjb6ihkTyWq5c
+	 59MU9DViaWaM20pLJ+fYUFHCn2EJSHlTaR2iwCs4fUR3+gOdGScTIpGs5+ysOQ6yDqc7N
+	 FwkrzUCAdGa2RK1maR5ibDiwxwOBGojl0UDGfjzoRBWTJaQ1ghTrMQZUx22adP8zBq6I2
+	 QGgYYxjMfJr+43oD9EzklWf/9B3Dx11WdJEL/+NJc7ljUR4ar2DRzjkcFs9HRXhGemUFw
+	 jwapiFpBW1lh6nb05bEwNKYLWu0oLnIjzJTXyEdemp/WOIXJ/hAGy/MfgNLhVMjWw/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ulz958xn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rrcyf8vT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A2D60A2621;
-	Fri,  4 Dec 2026 11:12:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46BF606A33D;
+	Fri,  4 Dec 2026 11:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ulz958xn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4853D1F00A23;
-	Fri,  4 Dec 2026 11:12:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rrcyf8vT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D51F000CE;
+	Fri,  4 Dec 2026 11:12:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382734;
-	bh=UzzDIB2Wz7B3DAUmVqawH9ksBtw/2N4qMvl5aEcox/0=;
+	s=korg; t=1796382737;
+	bh=3pohTbOwi0VzZAZz+2FT7hPI9kZnerB11kT5YMAVwHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ulz958xnj368/9H1kSx3M5ZGU1VR322J97t/1/OC5gZWQdeBKNmiYgPrK3wf5QMdu
-	 LMJvqdrHHFx83MWsoVhy1c9U7eouHuUB4iLP7yX8hQCWj/f2wERfy+YCzEUGMeUMGi
-	 UM8XtEjxGi1EN1iycx6C04PyU6cJe2XSFV088Xk4=
+	b=Rrcyf8vTOj7BXfEx2iqgTYIXZoHfR/TGnmkaSCoRwkYaZL8WOF2Q8u0jPC/znGuN9
+	 PTBcODbQNDLgFFQqXp4yfZ0pxhmgCdS/wRTlbmDavo2wagsWtys1L2/Ig5rX6LnQes
+	 9HPq0ySCohRakyOKbSOQOHTjDOgv77wVu21Nbhsc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.18 579/703] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper
-Date: Fri,  4 Dec 2026 19:07:58 +0900
-Message-ID: <20261204100643.162885915@linuxfoundation.org>
+	Fredric Cover <fredric.cover.lkernel@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.18 580/703] smb: client: convert path_consumed to mount charset units
+Date: Fri,  4 Dec 2026 19:07:59 +0900
+Message-ID: <20261204100643.187851384@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -63,96 +61,147 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Fredric Cover <fredric.cover.lkernel@gmail.com>
 
-commit cbab12e5b4a7f49d5add4301de275351269cd431 upstream.
+commit 3a191eec3627acd558640cf4092e9e337aa15291 upstream.
 
-ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() resume the
-UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its return value.
+path_consumed in a DFS referral counts bytes of the canonical path,
+which is in the DFS cache charset (utf8). dfs_parse_target_referral()
+applies it as an offset into full_path, which is in the mount charset.
+When the mount charset is not utf8, each non-ASCII character in the
+consumed part that encodes longer in utf8 than in the mount charset
+makes the offset too large, so leading characters of the prefix path
+are dropped. For example, with iocharset=iso8859-1, mounting
+//srv/dfs/café é/sub yields the prefix "ub" instead of "sub" and the
+mount fails with -ENOENT. (A single accented character only worked
+because the offset happened to land after the delimiter.)
 
-For clkscale_enable:
+Translate the count in parse_dfs_target(), where both strings are
+available, by matching path components: count the delimiters in the
+consumed part of the canonical path and find the same position in the
+mount charset path. Delimiters are ASCII in both and are not affected
+by remapping. If the consumed bytes are identical in both strings,
+which is the case for utf8 mounts and ASCII-only prefixes using the
+default backslash delimiter, the value is used unchanged.
 
- 1. The W-LUN is runtime suspended and clock scaling is disabled.
- 2. User space writes 1 to clkscale_enable.
- 3. ufshcd_clkscale_enable_store() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufshcd_clkscale_enable_store() enables clock scaling and resumes
-    devfreq while the W-LUN is still suspended.
+This assumes the server reports PathConsumed on a component boundary;
+a translated value that ends mid-component is rounded up to the next
+boundary.
 
-For auto_hibern8:
+Tested against Samba on a KASAN kernel: with iocharset=iso8859-1, links
+with 0 to 3 accented characters followed by a tail, a two-level tail,
+an accented tail, a link in a subdirectory, and mapposix with an
+accented name; iso8859-15 and cp932 mounts; and iocharset=utf8
+controls. Not tested against Windows servers, with posixpaths, or with
+reserved characters under mapchars/mapposix.
 
- 1. The W-LUN starts a runtime suspend.
- 2. User space writes a new value to auto_hibern8.
- 3. ufshcd_auto_hibern8_update() sees that the W-LUN is not yet
-    suspended and calls ufshcd_rpm_get_sync().
- 4. ufshcd_rpm_get_sync() waits for the runtime suspend to finish and
-    then runs the W-LUN runtime resume.
- 5. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 6. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 7. ufshcd_auto_hibern8_update() writes REG_AUTO_HIBERNATE_IDLE_TIMER
-    while the W-LUN is still suspended.
-
-Add ufshcd_rpm_resume_and_get() wrapping pm_runtime_resume_and_get() so
-failed resumes drop the usage reference automatically, and return early in
-ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() when it
-fails.
-
-Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
+Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-3-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ufs/core/ufshcd-priv.h |    5 +++++
- drivers/ufs/core/ufshcd.c      |    7 +++++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ fs/smb/client/dfs.c |   77 +++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 74 insertions(+), 3 deletions(-)
 
---- a/drivers/ufs/core/ufshcd-priv.h
-+++ b/drivers/ufs/core/ufshcd-priv.h
-@@ -329,6 +329,11 @@ static inline int ufshcd_rpm_get_sync(st
- 	return pm_runtime_get_sync(&hba->ufs_device_wlun->sdev_gendev);
+--- a/fs/smb/client/dfs.c
++++ b/fs/smb/client/dfs.c
+@@ -85,16 +85,87 @@ static void set_root_smb_session(struct
+ 	ctx->dfs_root_ses = ses;
  }
  
-+static inline int ufshcd_rpm_resume_and_get(struct ufs_hba *hba)
++static bool dfs_is_delim(wchar_t c)
 +{
-+	return pm_runtime_resume_and_get(&hba->ufs_device_wlun->sdev_gendev);
++	return c == '/' || c == '\\';
 +}
 +
- static inline int ufshcd_rpm_get_if_active(struct ufs_hba *hba)
++/*
++ * @consumed counts bytes of the canonical (cache charset) path @cpath.
++ * Return the matching byte offset in @fpath, which holds the same path in
++ * the mount charset.  Offsets are matched by path component, since the
++ * delimiters are ASCII in every charset and survive remapping.
++ */
++static int dfs_consumed_to_local(const struct nls_table *nls,
++				 const char *cpath, const char *fpath,
++				 int consumed)
++{
++	size_t clen = strlen(cpath), flen = strlen(fpath), off = 0;
++	int ndelims = 0, seen = 0, i;
++	bool ends_on_delim;
++
++	if (consumed < 0)
++		return -EINVAL;
++
++	/* Identical bytes in both strings: units already agree */
++	if ((size_t)consumed <= min(clen, flen) &&
++	    !memcmp(cpath, fpath, consumed))
++		return consumed;
++
++	if ((size_t)consumed > clen)
++		consumed = clen;
++
++	for (i = 0; i < consumed; i++)
++		if (dfs_is_delim(cpath[i]))
++			ndelims++;
++	ends_on_delim = consumed && dfs_is_delim(cpath[consumed - 1]);
++
++	while (off < flen) {
++		wchar_t uni;
++		int len;
++
++		len = nls->char2uni((const unsigned char *)fpath + off,
++				    flen - off, &uni);
++		if (len <= 0) {
++			uni = (unsigned char)fpath[off];
++			len = 1;
++		}
++		if (dfs_is_delim(uni)) {
++			/* check if start of next component */
++			if (!ends_on_delim && seen == ndelims)
++				break;
++			seen++;
++			if (ends_on_delim && seen == ndelims) {
++				/* just past the last consumed delimiter */
++				off += len;
++				break;
++			}
++		}
++		off += len;
++	}
++	return off;
++}
++
+ static inline int parse_dfs_target(struct smb3_fs_context *ctx,
+ 				   struct dfs_ref_walk *rw,
+ 				   struct dfs_info3_param *tgt)
  {
- 	return pm_runtime_get_if_active(&hba->ufs_device_wlun->sdev_gendev);
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -1809,7 +1809,9 @@ static ssize_t ufshcd_clkscale_enable_st
- 	if (value == hba->clk_scaling.is_enabled)
- 		goto out;
+-	int rc;
+ 	const char *fpath = ref_walk_fpath(rw) + 1;
++	const char *cpath = ref_walk_path(rw) + 1;
++	int rc;
  
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err)
-+		goto out;
- 	ufshcd_hold(hba);
+ 	rc = ref_walk_get_tgt(rw, tgt);
+-	if (!rc)
+-		rc = dfs_parse_target_referral(fpath, tgt, ctx);
++	if (!rc) {
++		struct dfs_info3_param local = *tgt;
++		int off;
++
++		off = dfs_consumed_to_local(rw->mnt_ctx->cifs_sb->local_nls,
++					    cpath, fpath, tgt->path_consumed);
++		if (off < 0)
++			return off;
++		local.path_consumed = off;
++		rc = dfs_parse_target_referral(fpath, &local, ctx);
++	}
+ 	return rc;
+ }
  
- 	hba->clk_scaling.is_enabled = value;
-@@ -4582,7 +4584,8 @@ void ufshcd_auto_hibern8_update(struct u
- 
- 	WRITE_ONCE(hba->ahit, ahit);
- 	if (!pm_runtime_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
--		ufshcd_rpm_get_sync(hba);
-+		if (ufshcd_rpm_resume_and_get(hba))
-+			return;
- 		ufshcd_hold(hba);
- 		ufshcd_configure_auto_hibern8(hba);
- 		ufshcd_release(hba);
 
 
