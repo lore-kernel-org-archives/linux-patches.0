@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380602;
-	b=HbvHdF8i9k/mkkJBP+S+AXGEBio4ZNkmaYY2XwJwa283vq8cjMxFLv2rH5KhfvE1Mt1p
-	 pRzCZElbfW/WsIvgoKngHuK2g21s5nR9u5XSjdelLn0mmBLRESQxHHoSr4un9hhG/PrEf
-	 Z3cOoLF6GTVN/S6QIKLP4rb8P4tpebVYST/xEvgP3ViK1xhEADSB6tL+nBo5ihIe3Z9pG
-	 4KQLKNkeLSLcfKsr7z1cNKGTH7zcvpBYHLd2AVZU/ou+VvQEjWCUaK2K0Y2TQVbBGf6wQ
-	 zR4oYuxfoliwu660+pFdj+YC5VpAhjXGkOEd2j275ypQuJEYtUK4VN3XnfB+gwV8I8Q==
+	t=1796380605;
+	b=edTJi6RuxMfLKMSDLaneCASFTDNs+Pj+tTSj9IlZzvO95QG1qreQYHs1tfkts/MlaJ6J
+	 ZZdlbX2DTMWqDOvy3zAo4bXs/iSELfdX4sbLf0o2Ncv4+mayCnu7kSJzFZToGrE/HqxoD
+	 BpAiWJ2wvTd1qWdE4hXFux2j15odsOBzkpHkU86AaIw+SDmnbeDFkmDAAZCAlud6bS/YK
+	 nrvmsFTkRaw5/1LEOpVdNuztU73RKRBeRpdsHki4OT89YAuMm42sY8vQ72dyYY/sZnw5K
+	 pd1osOg55zgdqnqUn8OVfN+OQ6zkXIOn5J2NJQBUoQxOkkAOj7z1XbZgSNO3yxUw11Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380605;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sXAAenFfOIkWPoQymyt+jsQRsp0OYxFDcWLjqrvHKEY=;
-	b=l2BPS1dtZxM18t7GixpQBJVwMmVXy8o1uwcrd1xa41Yp46f6aErma9VwUGyUB/JWEJpQ
-	 jUMA7iwHbYEdka/AnHZvIs+xO8nng4TatTB9N/Dg4db7Gue1VNHnRJbAy0UfVC7D/We+Z
-	 bzLIoyQdZW4dkEl/XYm4s4qegnxoL/Zz63dOqKPu1t17Eh06HhovHTzmwQWH6Ix6l+IhE
-	 yxVQcGMzBceeZtiKCNMMtxnVqhB4zrPPzt8sEXCa9di0SiKpx98ZLmQ72mFL5yntGKnyc
-	 vCwxz8sXN5bAzK4wVwTqzzuzTVgyuK4YKaLp4U5kJME6rkh56+Q5RJVY2Xm5Z1qdiAw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tQeVfAV9vwTqr4xvaz3G/sxzyv1AOx1t6oYYd/o+9zA=;
+	b=DK1JyqUM9tpXUb2A8KY0BSpHkSrqjRvruI+kJfMFQsIbcdK4eGB2d2vkuDZlhumzB+Um
+	 q6rTtcCs1rP7ReQYV/weBosc78Pn6YtkAydpf2nLM+twqi3yBMnto+cF08oicNLfpZ+6I
+	 byL/tw4/bsywaDLwm144Y8qjQpMAFkRiBftFNIK0rBI+08sBogIo7I2GvqgI+jLydeIMG
+	 Eqst8f9/WszhJxURzRa7z1NizHnSHZOx/19CGMYRAx7L5JqSl/HpXiREyJkffs+dmfdS2
+	 7Gd0bjC9VQKQhXR/JCM0K6fr5t8eKIbOa9FFqsTiAaRF4+7FQKi/6rjeMdBnYfZBVwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Iam14BFv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXLSk78B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD77606A688;
-	Fri,  4 Dec 2026 10:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132AD606A681;
+	Fri,  4 Dec 2026 10:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Iam14BFv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0305F1F000C2;
-	Fri,  4 Dec 2026 10:36:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXLSk78B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C47F1F00897;
+	Fri,  4 Dec 2026 10:36:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380602;
-	bh=sXAAenFfOIkWPoQymyt+jsQRsp0OYxFDcWLjqrvHKEY=;
+	s=korg; t=1796380604;
+	bh=tQeVfAV9vwTqr4xvaz3G/sxzyv1AOx1t6oYYd/o+9zA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Iam14BFvWGCGueqJ1ndaA05+C9qhqhDo6rTNSbO4FRWJPLehPMPSSUhWPuEjXgRGQ
-	 WGyJqZ8mSLm2VkHYn1vYHQiAGohwxWhHnlL/CMOLFKz0EImtyF4SkLnHg6Rl0Gkj3F
-	 GpA3LeNVQf5rw6KlGKU9A5gCWOf3e7mlbS5MvEtc=
+	b=cXLSk78BIwrRIyl3JwQS0Kw5Syu5PnizBhCpJreS3tqQlZR+dpAOU+r5YJPlKCdjN
+	 yDGdaZyauba7DPSi6C8jSVPZcG2T8wLdyjbEZr2rHq7ZazMDaWVkoUomr6Tu/CfbK4
+	 wKTogIr8s3DJEXs8r3uM53nZd4wyqX2KuPlJCnBM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Ambica Pramod <ambica.pramod@intel.com>,
+	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
 	Mika Kahola <mika.kahola@intel.com>,
-	Imre Deak <imre.deak@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 7.3 344/742] drm/i915/pps: Reset PPS state after TypeC port init on resume
-Date: Fri,  4 Dec 2026 19:03:28 +0900
-Message-ID: <20261204100644.197142196@linuxfoundation.org>
+Subject: [PATCH 7.3 345/742] drm/i915/psr: Re-arm PSR after flush
+Date: Fri,  4 Dec 2026 19:03:29 +0900
+Message-ID: <20261204100644.224504583@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,50 +63,83 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Imre Deak <imre.deak@intel.com>
+From: Jouni Högander <jouni.hogander@intel.com>
 
-commit af8b4d4817678a255ee310dbca983193cc09a075 upstream.
+commit 4247f4e2c10eac8c17fc23c2db0e14911b1ba5ff upstream.
 
-Resetting the PPS state involves acquiring an AUX power domain
-reference. On TypeC ports, the AUX power domain depends on the TypeC
-mode of the port using the PPS.
+An ORIGIN_FLIP flush can clear the last busy frontbuffer bits without
+queuing the work that re-arms PSR.
 
-An upcoming change will set the port/PHY type to TypeC for eDP ports on
-PTL+ platforms with an eDP DDI mapped to a TypeC PHY. Prepare for this by
-resetting the PPS state on resume only after initializing the port's
-TypeC mode.
+Queue the re-arm work after each flush when PSR is inactive and no
+frontbuffers are busy.
 
-CC: stable@vger.kernel.org # 6.14+
+Move also pipe_frontbuffer_bits ==0 check to done right after pipe
+frontbuffer bits are figured out. Anyways nothing is currently done after
+in intel_psr_flush if the bits are 0.
+
+v2: Do not re-activate PSR on other pipe frontbuffer bits.
+
+Fixes: ef39826c12b4 ("drm/i915/display: Fix glitches when moving cursor with PSR2 selective fetch enabled")
+Cc: <stable@vger.kernel.org> # v5.16+
+Tested-by: Ambica Pramod <ambica.pramod@intel.com>
+Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
 Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Signed-off-by: Imre Deak <imre.deak@intel.com>
-Link: https://patch.msgid.link/20261029113017.618286-4-imre.deak@intel.com
-(cherry picked from commit 43eb42b332fe48ab8649bd5e4e0ef351473d8a4a)
+Link: https://patch.msgid.link/20261102100051.272137-3-jouni.hogander@intel.com
+(cherry picked from commit 731ed8af13bdead02924b39a8c01d5f60d6a2e68)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/display/intel_ddi.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/display/intel_psr.c |   16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
---- a/drivers/gpu/drm/i915/display/intel_ddi.c
-+++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-@@ -4688,10 +4688,10 @@ static void intel_ddi_encoder_reset(stru
- 	intel_dp->reset_link_params = true;
- 	intel_dp_invalidate_source_oui(intel_dp);
- 
--	intel_pps_encoder_reset(intel_dp);
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -3672,9 +3672,6 @@ static void _psr_flush_handle(struct int
+ 		 */
+ 		intel_psr_force_update(intel_dp);
+ 	}
 -
- 	if (intel_encoder_is_tc(&dig_port->base))
- 		intel_tc_port_init_mode(dig_port);
-+
-+	intel_pps_encoder_reset(intel_dp);
+-	if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
+-		queue_work(display->wq.unordered, &intel_dp->psr.work);
  }
  
- static int intel_ddi_encoder_late_register(struct drm_encoder *_encoder)
+ /**
+@@ -3707,6 +3704,10 @@ void intel_psr_flush(struct intel_displa
+ 
+ 		pipe_frontbuffer_bits &=
+ 			INTEL_FRONTBUFFER_ALL_MASK(intel_dp->psr.pipe);
++
++		if (pipe_frontbuffer_bits == 0)
++			goto unlock;
++
+ 		intel_dp->psr.busy_frontbuffer_bits &= ~pipe_frontbuffer_bits;
+ 
+ 		/*
+@@ -3721,13 +3722,14 @@ void intel_psr_flush(struct intel_displa
+ 			psr2_dc3co_flush_locked(intel_dp, frontbuffer_bits);
+ 
+ 		if (origin == ORIGIN_FLIP)
+-			goto unlock;
+-
+-		if (pipe_frontbuffer_bits == 0)
+-			goto unlock;
++			goto rearm;
+ 
+ 		/* By definition flush = invalidate + flush */
+ 		_psr_flush_handle(intel_dp);
++
++rearm:
++		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
++			queue_work(display->wq.unordered, &intel_dp->psr.work);
+ unlock:
+ 		mutex_unlock(&intel_dp->psr.lock);
+ 	}
 
 
