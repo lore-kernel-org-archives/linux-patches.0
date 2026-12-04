@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388245;
-	b=lMLXhQsBxADnLOdTWwn3AsCh/6Nf/AGFjoIAnyt9MgX6KnLRTDhMDgIISS6NxntL3RuR
-	 73kP6o/ft9M+Hq0phF8Vw5k1EQMnIp2NFEMDNEKyld8eNSBnZfHsobEefQ/0toJECkA9f
-	 HWz/q+EWJ3XStf13BhxdGEVZ1MDbW7ljcosIlZUVUB5PvNY2J9fZBVcyq67+3knksnYzW
-	 8NHNZ3UES+nzvwckQYE1U3a6pFzJWRotjtuxsQ/9ICH1GR0Vzxju00JfDaOdgGwvRlVgs
-	 abbGxNPlA8QynLrnS5lyMRy28F9djY74hV9m+jQ85MOmN7fYcIA1clalBB2Y9fEBD1g==
+	t=1796388248;
+	b=RsvTptHN4OC6O/VuoZzJnD6DQTO9hVQIFn+bKZgoFDFSSEJSL08sNduUzHrhrg2/ANLp
+	 DTeOkoFpyIOXB92hwVPX3pHzUHDmTSDFn9MlOCTNnWCikuwATfp97JUA2do9u1i2ssiZ6
+	 SG88K3hETeaXlO9RAesfsoXInS7xSpD+arfETEC4ADWfmnK4UP5tYDC1OrVKxn8qWEvlI
+	 v5le48B9nsKo2/WT7lTROnNIKD0JSJw76JoW40fTQ2LsAfhfrMLtA7KaEUm/zgLqOQszC
+	 R6IUVLEA18rtzEmINUW+ywMJ81K2ovGItyWaYw7kIpTPV6LkYwTDr4gfsmxHpbD+pNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388248;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ojPUCKggkgr6Eo2348Pr4kzgvZgwDgFCemHmfziIYqU=;
-	b=T1rsYq8gZKZnOVGcfZ6JhGISJDWgWAkfIUXgtxwFiewDOPOFHZKGNT4DlZyLD82Vym++
-	 OuR5U1FiDY/ZX3yn6fcdS++aQwmJ4oLjnLKFfvnG5nuFulvxeBtdgnOyq4uhjGLCa3+vo
-	 OlEy3RTLY/emhQGz5Gj0dETldRJX3fDt3R270mSjFnG43EAlFNXarGeZbXbKRm+vcLY91
-	 ShBEFMNvZjZHxskHFNBLejWQWHwArtoyBK42AS8gv7Cq2On0at/+W3TkIMHT4/BplikRh
-	 8ThktQCkVofqEtkicOj6UdjbJiHFxmWz8VzQxMEh7+ywhc85gqnaXErfY4Tlt3LFlWQ==
+	bh=8R8a25db6cpBU489SqV43q699azDwUg4SDFQ7yI9TfA=;
+	b=Km9twTgXbDbVFEmtY2lcZlU+NQouEY/nUAnob3aEkFa6DFyTfHL0eZZvxKAvdju7kEOB
+	 Ed16m7dN4d2Zg76HA9GXwP8FugfybU46ORS8HSZaRSKsOPr7JxOTnxWkWmG30xxjBXrnw
+	 4UMrnH5xd1k4qlEKwyHJP2BSkOiPAFYxSHHc9QKG6r8LmLVtVSwp4Rdxib5Cmqs9AxWEJ
+	 fvppleWmYp+1jFD70s4uMxI9lJnwfqOJhRl7k7ePnmeZdRIczRXSTCwCgBidafmCuhyON
+	 PMQ/SDy3CE9wIxmwV2X61huEpd8Do50E7U1vKOWM0EUe7ZIzAubHlQVNSzCurZvPc6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WF7eQn8t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XyN8NfuS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6EFD606A32C;
-	Fri,  4 Dec 2026 12:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041C5606A330;
+	Fri,  4 Dec 2026 12:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WF7eQn8t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8151F000C2;
-	Fri,  4 Dec 2026 12:44:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XyN8NfuS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71B681F000C2;
+	Fri,  4 Dec 2026 12:44:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388245;
-	bh=ojPUCKggkgr6Eo2348Pr4kzgvZgwDgFCemHmfziIYqU=;
+	s=korg; t=1796388247;
+	bh=8R8a25db6cpBU489SqV43q699azDwUg4SDFQ7yI9TfA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WF7eQn8t7LUCCUQJcR5ixFsLgYnqlO1hkyrM9KbmNR6BEBmZ28BXwhqKMubvLgjpN
-	 7hBI+Q6ZVGbSq6UtTerSTlJwwd8AqP9UvFOGuCwnn/Os5KV7Wophq6s18QUyD+oR4F
-	 lOrs6K7fgwO3rhrXSLLYOLsN7AR8Wzcw+OxZBS/k=
+	b=XyN8NfuS6IgVnB/AMkenmfmh11rcolGSW9qJDeAZgU3E0Q8PiYnuCP/N+U5tz5Yyi
+	 Uul2yMlS1BRh90tCq4b0RFqkZHpYVSNjnUTSCLnWsHrpgxDN7cVHXUiN+JTmCMudx0
+	 dk82WmaXsa46hr5IHOtSLmmyX6lQb/HW8u+onTSY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Xia Yan <yanxia@cmss.chinamobile.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Yingjie Wang <1075151112@qq.com>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0499/1059] ipv6: fix cached route reuse for control messages
-Date: Fri,  4 Dec 2026 19:00:30 +0900
-Message-ID: <20261204100657.170482904@linuxfoundation.org>
+Subject: [PATCH 6.1 0500/1059] ipv6: reject routes without an inet6_dev
+Date: Fri,  4 Dec 2026 19:00:31 +0900
+Message-ID: <20261204100657.198494719@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,67 +70,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xia Yan <yanxia@cmss.chinamobile.com>
+From: Yingjie Wang <1075151112@qq.com>
 
-commit f778e80b3daf5033fb996f45c2b5d0ce1e82c0a7 upstream.
+commit 08a1eb7a634f665718ebe74e0960e242f597135e upstream.
 
-A connected IPv6 UDP or ping socket can reuse its cached route when an
-SO_MARK cmsg requests another mark. A packet can then bypass a prohibit
-rule instead of failing with EACCES.
+ip6_route_output() and ip6_route_lookup() can return an error-free route
+whose rt6i_idev is NULL.  Lowering an external nexthop device's MTU below
+IPV6_MIN_MTU tears down its inet6_dev, while fib6_ifdown() leaves routes
+using nexthop objects in the FIB.
 
-ip6_sk_dst_lookup_flow() reads the cache even when connected is false.
-UDP clears connected after parsing IP or socket control messages. Ping
-always passes false.
+An unprivileged user with CAP_NET_ADMIN in a private user and network
+namespace can construct this state.  Consumers which treat a route without
+an error as usable can then dereference the NULL rt6i_idev.  This was
+reproduced as a KASAN NULL pointer dereference in ip6_tnl_xmit().
 
-Only read the cache when connected is true. Ordinary connected UDP
-sends keep using the cache. Ping sends do a fresh lookup.
+An audit of IPv6 route and tunnel users found this unchecked
+ip6_dst_idev() dereference.
 
-Found during code review of IPv6 UDP route caching. On UML, the same
-connected-socket selftest fails four IPv6 cases before the fix and
-passes all 54 with it.
+A similar missing inet6_dev check was fixed in commit 1b9b5323725e
+("netfilter: ip6t_rpfilter: reject routes without inet6_dev").  However,
+the route construction path still marks routes without an inet6_dev as
+successful, leaving every consumer responsible for the same check.
 
-Fixes: c6af0c227a22 ("ip: support SO_MARK cmsg")
-Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.1e0038bcc3ef8@gmail.com/
+Acquire the inet6_dev reference before initializing the destination.  If a
+non-reject route has no inet6_dev, initialize it as RTN_UNREACHABLE instead
+of a successful route.  Explicit reject routes keep their original type and
+error.  This establishes that ordinary error-free IPv6 routes have an
+inet6_dev while retaining the existing defensive checks at callers.
+
+The modified route object builds cleanly with W=1.  A full x86_64 KASAN
+bzImage build completes; it reports two pre-existing kernel-doc warnings
+outside this change.
+
+Tests:
+  - `make W=1 net/ipv6/route.o`
+  - full x86_64 KASAN `bzImage` build with `W=1`
+  - KASAN QEMU with an unprivileged user and network namespace: after
+    lowering the MTU, the stale route returned `No route to host`, a normal
+    route still resolved, and the collect_md trigger completed without
+    KASAN, oops, or panic
+  - `tools/testing/selftests/net/ip6_tunnel.sh` in the same KASAN QEMU
+
+Fixes: 5b98324ebe29 ("ipv6: Allow routes to use nexthop objects")
+Closes: https://lore.kernel.org/netdev/DMP4WRIOGMBX.3VW2KNLBGDZ0K@gmail.com/
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261109014400.9025-1-yanxia@cmss.chinamobile.com
+Signed-off-by: Yingjie Wang <1075151112@qq.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/tencent_91DA7FD8277B509C55906702D1E425FBC906@qq.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/ip6_output.c |   13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ net/ipv6/route.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -1278,7 +1278,7 @@ EXPORT_SYMBOL_GPL(ip6_dst_lookup_flow);
-  *	@sk: socket which provides the dst cache and route info
-  *	@fl6: flow to lookup
-  *	@final_dst: final destination address for ipsec lookup
-- *	@connected: whether @sk is connected or not
-+ *	@connected: whether the flow can use and update the socket dst cache
-  *
-  *	This function performs a route lookup on the given flow with the
-  *	possibility of using the cached route in the socket if it is valid.
-@@ -1295,11 +1295,14 @@ struct dst_entry *ip6_sk_dst_lookup_flow
- 					 const struct in6_addr *final_dst,
- 					 bool connected)
- {
--	struct dst_entry *dst = sk_dst_check(sk, inet6_sk(sk)->dst_cookie);
-+	struct dst_entry *dst;
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -1137,6 +1137,12 @@ static void ip6_rt_init_dst(struct rt6_i
+ 		return;
+ 	}
  
--	dst = ip6_sk_dst_check(sk, dst, fl6);
--	if (dst)
--		return dst;
-+	if (connected) {
-+		dst = sk_dst_check(sk, inet6_sk(sk)->dst_cookie);
-+		dst = ip6_sk_dst_check(sk, dst, fl6);
-+		if (dst)
-+			return dst;
++	/* addrconf_ifdown() removed inet6_dev. The device can't do IPv6. */
++	if (!rt->rt6i_idev) {
++		ip6_rt_init_dst_reject(rt, RTN_UNREACHABLE);
++		return;
 +	}
++
+ 	rt->dst.error = 0;
+ 	rt->dst.output = ip6_output;
  
- 	dst = ip6_dst_lookup_flow(sock_net(sk), sk, fl6, final_dst);
- 	if (connected && !IS_ERR(dst))
+@@ -1171,10 +1177,10 @@ static void ip6_rt_copy_init(struct rt6_
+ 	const struct net_device *dev = nh->fib_nh_dev;
+ 	struct fib6_info *f6i = res->f6i;
+ 
++	rt->rt6i_idev = dev ? in6_dev_get(dev) : NULL;
+ 	ip6_rt_init_dst(rt, res);
+ 
+ 	rt->rt6i_dst = f6i->fib6_dst;
+-	rt->rt6i_idev = dev ? in6_dev_get(dev) : NULL;
+ 	rt->rt6i_flags = res->fib6_flags;
+ 	if (nh->fib_nh_gw_family) {
+ 		rt->rt6i_gateway = nh->fib_nh_gw6;
 
 
