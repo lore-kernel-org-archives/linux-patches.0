@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388222;
-	b=HbpLyxfsSP1COA+J2fjABX8oKwvsaQ0ia++7TcU2Y3IvMHSUURV1Rd2m/7LHcevAYzLP
-	 fZKtxPrnaY7KH24HjnhT2c1FuFhP26zY6UWjUTTue4xpI+LERUPI22yI0C0mg5swuUnvN
-	 RnkSjKGMis2s6kWezGhpUP2cWgFEvDLhuoFb0xh6X0xS/rnW1QF3L9pTuy6N4jxxQUeUf
-	 VKIDIPgeZQRr/DHGDZWK7N2hDZS2h8gJOL+4RhPwKdFP+qH977x97NQZzrn279WIYz/8g
-	 G/ncxIyrQkFIKTPgPc9M4O27xFIz91nSwVRzuYXfMewxmwKXzcf3V+3+C71ezHBBy8w==
+	t=1796388224;
+	b=F+jcPzpCOCaNIjPaw9QK6M91fYdaQiqmavrKiuqcJnG3DLiSzVZvQVyhsRHVaJZbiPDy
+	 Zw2UNGSukiq1AqJFY5RUHfe07VC7t6stgWfIywwpEJOhJTTgcks1wPSXNeBfRhUhN/EeH
+	 EWItc9TLqnQA/R2JdwHzbcqkp5MCLaq4ROojlXWHUobl6CuXQkqm2p95TPI3xSQoZkiIE
+	 cqZLcTVLKgQjqLgpxKVJP6pdElqLGin/Bdxw3GRaSOnKIjQaTLfXDgTyQ8Din8fU/SzbS
+	 BB+zVTCuMEiezvNim9nFy1TXHY/4o8fS0cw+LOUQAi5RJ3t6/NbXIB4qZBHAwiNNpxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388224;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aC/0ePaIGWMOzOCJrhoNJVKS1+6oFXvXVHo24Cuwea8=;
-	b=X1L8/uvzaE82wUH0BuwPtSDl+PVW4xdJcowaBpdBJLm2xsfatCo8LuDdbbwiRn5t56Ul
-	 Wx6AblJIz4D60UbG8zY36anPkeY3HWWlDswyFTAKSChSLtSBMIkAFuPuWMRR/+Ak6QYJT
-	 52xysZF2p+PbRGas2GfLZClp9nL3NejiSXgKanquEv5yhIwam/rQSMV9+jy0y44wEG284
-	 ARs65iRt2do17SuK2CJlptZBLO29nMYuDZSf9UyvqxpHgKwVteDB3uKFclssxRGRV6Ug5
-	 CQ8RIY0Yz13ZuJzt1G9KavAWNXn+Q3SKfqna1a1QVD4wnGngC+Fyrm5mlr+nHxsRxFw==
+	bh=stQXXsyvX2uFWX0RnXS8UnzepdtfT7qoD6wJvYq3Tyo=;
+	b=dxkmUPkSwVC5a87C/olXOFocT+dJL2ocyoiBaSfGZEaOy/oYz6tDpSnDhDnDEAp5VKFu
+	 qFjnt/C82DM7Byke2uEHtCLkMHAlS7ZdVsZq+zUBI4UIORGAu9AWnZsvjZgFOqVHweFOX
+	 JIzY6R4X+WXDlWbVenLcwIlsfDkAk/a1q7k2YZK2pj7nIqFWWZx1dxQRgLxzMiU5/OZWS
+	 kgstLsNwc2aScg8s5zlcobjW/SN508piAQ5llUnKzE36KiVC/tZJWmNerzzqCZDgCNF/i
+	 hlZ6/wQ6kxjpzZnK0v4PbNJeZYwW1lENrriEm+IkkNA4Oezf+cNqXAMhXE9qm4Go+pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MGDiZHK9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmmZV4Ss;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C993606A322;
-	Fri,  4 Dec 2026 12:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6ADF606A322;
+	Fri,  4 Dec 2026 12:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MGDiZHK9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA1731F000CE;
-	Fri,  4 Dec 2026 12:43:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmmZV4Ss
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A72F1F000CE;
+	Fri,  4 Dec 2026 12:43:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388222;
-	bh=aC/0ePaIGWMOzOCJrhoNJVKS1+6oFXvXVHo24Cuwea8=;
+	s=korg; t=1796388224;
+	bh=stQXXsyvX2uFWX0RnXS8UnzepdtfT7qoD6wJvYq3Tyo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MGDiZHK9liGi6uwgiALc87AZXr5XIHL3vjwSzr1rdLSI4TPAvSttXfomzDfXAV2Gd
-	 1kfy3jEJ+BKzM217DwLXW6xPvYC9+kv92Dh92c2vhOGnsVPo4agZ+/zirdDhwukqxM
-	 Cv8+oGqsUYzgObCKCLl7EhZyTzRHkd929o61DKIM=
+	b=CmmZV4SsoVUA2ezJS1ov8ZK3Pjume+x+86jLUYi/vxuL0rpFynFxale+R2YhUmkqp
+	 Rjd7PmeHXld8UUDnBlKVKXGxgbljmAq2k24a9rAMH81bfHAqeYQQQCkIwVZ7KoLAvO
+	 czg8TguCS92lPd7UxyQbQOtV/LRK30ysKZ/S9WbI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
+	Stanislav Aleksandrov <lightofmysoul@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.1 0530/1059] hwmon: (scmi) Check channel config allocation
-Date: Fri,  4 Dec 2026 19:01:01 +0900
-Message-ID: <20261204100657.946757088@linuxfoundation.org>
+Subject: [PATCH 6.1 0531/1059] hwmon: (max31760) Fix the local temperature limit registers
+Date: Fri,  4 Dec 2026 19:01:02 +0900
+Message-ID: <20261204100657.970935167@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,64 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sudeep Holla <sudeep.holla@kernel.org>
+From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 
-commit a2996d892d0150d059d39c683d95d6fd7a37630a upstream.
+commit 028ed93145d9be88eee670088ef13482b5d36c1a upstream.
 
-scmi_hwmon_add_chan_info() can fail to allocate a channel's config
-array. Ignoring that error leaves a channel with a NULL config pointer
-in the hwmon chip info, which hwmon dereferences while registering the
-device.
+temp2_max and temp2_crit use each other's registers, so reading them
+shows the local limits swapped and writing temp2_max changes the
+overtemperature (SHDN) threshold.
 
-Check the helper's return value and abort probe on failure.
+Use the high limit (0x0C) for temp2_max and the overtemperature limit
+(0x08) for temp2_crit.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-d10ced6b-a6f0-403b-9619-f5a6573f9e7f
-Fixes: b23688aefb8b ("hwmon: add support for sensors exported via ARM SCMI")
+Fixes: 38b04ad02d0d ("drivers: hwmon: Add max31760 fan speed controller driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
-Link: https://patch.msgid.link/20261109151927.1672956-1-sudeep.holla@kernel.org
+Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Link: https://patch.msgid.link/20261108-max31760-fixes-v1-1-a61450463059@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/scmi-hwmon.c |   12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ drivers/hwmon/max31760.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/scmi-hwmon.c
-+++ b/drivers/hwmon/scmi-hwmon.c
-@@ -228,8 +228,8 @@ static int scmi_thermal_sensor_register(
+diff --git a/drivers/hwmon/max31760.c b/drivers/hwmon/max31760.c
+index d88c1eff9146..c16066f72c86 100644
+--- a/drivers/hwmon/max31760.c
++++ b/drivers/hwmon/max31760.c
+@@ -27,8 +27,8 @@
  
- static int scmi_hwmon_probe(struct scmi_device *sdev)
- {
--	int i, idx;
- 	u16 nr_sensors;
-+	int i, idx, ret;
- 	enum hwmon_sensor_types type;
- 	struct scmi_sensors *scmi_sensors;
- 	const struct scmi_sensor_info *sensor;
-@@ -297,8 +297,12 @@ static int scmi_hwmon_probe(struct scmi_
- 		if (!nr_count[type])
- 			continue;
+ #define REG_TACH(ch)		(0x52 + (ch) * 2)
+ #define REG_TEMP_INPUT(ch)	(0x56 + (ch) * 2)
+-#define REG_TEMP_MAX(ch)	(0x06 + (ch) * 2)
+-#define REG_TEMP_CRIT(ch)	(0x0A + (ch) * 2)
++#define REG_TEMP_MAX(ch)	((ch) ? 0x0C : 0x06)
++#define REG_TEMP_CRIT(ch)	((ch) ? 0x08 : 0x0A)
  
--		scmi_hwmon_add_chan_info(scmi_hwmon_chan, dev, nr_count[type],
--					 type, hwmon_attributes[type]);
-+		ret = scmi_hwmon_add_chan_info(scmi_hwmon_chan, dev,
-+					       nr_count[type], type,
-+					       hwmon_attributes[type]);
-+		if (ret)
-+			return ret;
-+
- 		*ptr_scmi_ci++ = scmi_hwmon_chan++;
- 
- 		scmi_sensors->info[type] =
-@@ -333,8 +337,6 @@ static int scmi_hwmon_probe(struct scmi_
- 		return PTR_ERR(hwdev);
- 
- 	for (i = 0; i < nr_count_temp; i++) {
--		int ret;
--
- 		sensor = *(scmi_sensors->info[hwmon_temp] + i);
- 		if (!sensor)
- 			continue;
+ #define TEMP11_FROM_REG(reg)	((reg) / 32 * 125)
+ #define TEMP11_TO_REG(val)	(DIV_ROUND_CLOSEST(clamp_val((val), -128000, \
+-- 
+2.56.1
+
 
 
