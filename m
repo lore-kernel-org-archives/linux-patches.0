@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388401;
-	b=UsoaO0jBeu30hs6D/UBgfy/89FdPjOPg7H1c7UboZyh1myy7iKjMDYQ6DmZZrz2YJVL6
-	 kVyCoulIa9ML3qV4KCoRwgHKK5R2yUlrtmcx1YYvXVvypbI62AK1E+FctauRdsT255AbR
-	 O8AP3OKMO7clskB9OzT9cNzaM0CSTSkrXvAeN9a2v1qh5Xkx6txQIOqJIFNTFIAag0UFJ
-	 ttDHgxslaZQYiKZkZW29aajsjj7uKLEScqCcMbw23T+WnFkgF9pp/ymS3oEk//rZx82XQ
-	 IS6PEWO3WkZXj7cDwtEo+vWo0QDYGl/co6u+c20SJStiwzQxCDa240PASKhHZyMnklQ==
+	t=1796388404;
+	b=tZeO+V5gYzjZVUB0l38CU/dzVvofhYxxBRQY0lXIMshP4NpYwdPrTMjAggTlHPIFRc2t
+	 i1w9a98VzdEVh3l8npVkl2YsmnKNyIRNi7Vk3LY+C5I71/ZGTz12R1wS/RTmOhBUS6JIn
+	 R117btozrQJcwl1q20MTTS6UYL4IjnV9nfWrw2SE3i6BpXcW01YstOuZJ9f5cVp98c/3/
+	 sYPFZVmwjdk4YS8R9Yr4vtPErqn/rOdGhokYu+NPiaWI+wWeKW/wBjwAe5TU+31vYbXmU
+	 Dha+OhivzJ0R5R26zJdtxYPZjKBXM3lDVtTu7QA0laaO76xu7q6KVg+z3C9hEKpS8aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388404;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bkLmR7KAF3eJtAawVpTNo7SdoN5VCdxpLSE4Nvc27Ng=;
-	b=HRocRiocEv4nsxz3AJaYSoizybopt/DNflD4gB3tTJ55KpTX6ZI591ymp/uUbJZuKbN8
-	 6FNcjcUFRqnKD4awpW0Ym5q8REKS5/ha5WrxHfKj6Vaji5rRLbCh8ug/RWNBXb3yp6y3t
-	 BONZ0sfHMXYwUCcTdDRgU6qNRVZjeW4sHNHG/ua34C3dVQdpv7M2XDXCrgqxvEIKq9ysK
-	 e+8SrWxGCVtcQeWP0Ts0l85yyoz7qixBxjvcFzIWHcZDyh0XwzDbX1fXLvfyaanJxNoOC
-	 U8ce7fVlh210GuMaSTtk+mvKM8YTv+ES5K5q8kg8nWCESP3ptXrUs3wRAElZvxKCY2w==
+	bh=rFnpodXJCR0M7UQW9OY6+Ibe/k9DlZbSIZ40IsASCpw=;
+	b=yV69XPcUccU9fwagXti7lOzyxSyrdORZYaEkRbV52U1JDqMdgd88x8Cs8A3X4n48Hg/U
+	 fWfCRHBWWiQJ1XoDphG1bCVa7LbukJleds/5/58EfbPks2FLvN4dO78KfwTSPXFp2zQAS
+	 bBi7XZpiBSbbSr3S4nbSrYk29+b8LQc7A6R3dDe6GE/m9ZqDn+e6BgGr95rXJMqUCJp2J
+	 LwO5gM/5eyLS/xHMFpYeWHHi6xFhqwDGrsE13QCylW3xQ8VbGiUBut6NrEKK886FPaKCa
+	 JV2gpPKsKTMHCtKGexXKExyRhLmgx5WRQlfQAIWNEMo1eqVEdgKWFwU22MOBg8Dh0nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1uw538nz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wn9d7at0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9097606A322;
-	Fri,  4 Dec 2026 12:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A1C606A322;
+	Fri,  4 Dec 2026 12:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1uw538nz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E801F000C2;
-	Fri,  4 Dec 2026 12:46:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wn9d7at0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EFE51F000C2;
+	Fri,  4 Dec 2026 12:46:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388401;
-	bh=bkLmR7KAF3eJtAawVpTNo7SdoN5VCdxpLSE4Nvc27Ng=;
+	s=korg; t=1796388404;
+	bh=rFnpodXJCR0M7UQW9OY6+Ibe/k9DlZbSIZ40IsASCpw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1uw538nzOfd5UufkWJYcHseA4YzJBesDNElD7BLDdWmzq6dqSYxUkR55DBofoiGQ6
-	 sCpd3KjvvXpgV2SeQTaytOlPKMK87AhfRxwfwbHLKlrH+oN5uQ15KBT2nZsmbS76VP
-	 ExlqkMDH7HxvYZuhT5qD0v3OEigIuhPMeAFgtpsU=
+	b=wn9d7at04DmSV+dxERsLdhPLqeG7xo4eHljJZErjyyYLyanMT7H3gHSsz7emtgmql
+	 PSdeYKHIlk8S9sXtKYXALjiQncn7jL18dqjZDeUP50ovFhWPyd+Spj+CJ9BJwjYvN/
+	 tpMRAlCgwd6PTCt404aBOkrEOAm+cOpThwY8BX6s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.1 0581/1059] comedi: ni_660x: dont poll without a DMA channel
-Date: Fri,  4 Dec 2026 19:01:52 +0900
-Message-ID: <20261204100659.208287132@linuxfoundation.org>
+	Sonali Pradhan <sonalipradhan@google.com>
+Subject: [PATCH 6.1 0599/1059] usb: gadget: f_midi: fix UAF race during IN request handling
+Date: Fri,  4 Dec 2026 19:02:10 +0900
+Message-ID: <20261204100659.647156417@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,46 +67,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Sonali Pradhan <sonalipradhan@google.com>
 
-commit 5a0c88567a5ebbe24ecb7828e200f63ed972718f upstream.
+commit 78a8d6537f1de34770e460edee360b556ef40427 upstream.
 
-A counter command owns a MITE DMA channel from ni_660x_cmd() to
-ni_660x_cancel(). A command does not only end by COMEDI_CANCEL: when the
-reader is too slow mite_sync_input_dma() sets COMEDI_CB_OVERFLOW, and
-counter errors set COMEDI_CB_ERROR, and comedi_handle_events() then calls
-->cancel() from the interrupt handler. That releases the channel and
-clears counter->mite_chan, but s->busy stays set until the owner has read
-the rest of the data and seen the end of the acquisition.
+f_midi_disable() drains and frees pre-allocated IN requests from
+in_req_fifo without holding midi->transmit_lock. If f_midi_transmit()
+runs concurrently on the workqueue, f_midi_do_transmit() can peek a
+request from in_req_fifo and write into its buffer while
+f_midi_disable() frees it, leading to a use-after-free.
 
-do_poll_ioctl() only looks at s->busy, so a COMEDI_POLL in that state
-ends in mite_sync_dma(NULL, s), which dereferences the channel.
+Additionally, when usb_ep_queue() fails in f_midi_do_transmit() (such
+as with -ESHUTDOWN when the endpoint is disabled concurrently), it
+resets req->length = 0 and returns active instead of the error code,
+causing the do-while loop in f_midi_transmit() to keep spinning under
+midi->transmit_lock until the substream is drained.
 
-Test the channel like ni_pcidio_poll() and ni_sync_ai_dma() do. The
-pointer only changes under dev->mutex, which the ioctl holds, or in the
-interrupt handler under interrupt_lock, which is taken here.
+Fix this by acquiring midi->transmit_lock in f_midi_disable() while
+releasing IN requests from in_req_fifo, and returning the error code
+from f_midi_do_transmit() when usb_ep_queue() fails so f_midi_transmit()
+aborts immediately and drops active substreams.
 
-Fixes: 894db1197347 ("Staging: Comedi: ni_600x: Added support for comedi_poll.")
+Fixes: e1e3d7ec5da3 ("usb: gadget: f_midi: pre-allocate IN requests")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-comedi-v1-3-1899771ee15b@linuxfoundation.org
+Signed-off-by: Sonali Pradhan <sonalipradhan@google.com>
+Link: https://patch.msgid.link/20261028074821.579450-1-sonalipradhan@google.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/comedi/drivers/ni_660x.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/function/f_midi.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/comedi/drivers/ni_660x.c
-+++ b/drivers/comedi/drivers/ni_660x.c
-@@ -459,7 +459,8 @@ static int ni_660x_input_poll(struct com
+--- a/drivers/usb/gadget/function/f_midi.c
++++ b/drivers/usb/gadget/function/f_midi.c
+@@ -419,6 +419,7 @@ static void f_midi_disable(struct usb_fu
+ 	struct f_midi *midi = func_to_midi(f);
+ 	struct usb_composite_dev *cdev = f->config->cdev;
+ 	struct usb_request *req = NULL;
++	unsigned long flags;
  
- 	/* lock to avoid race with comedi_poll */
- 	spin_lock_irqsave(&devpriv->interrupt_lock, flags);
--	mite_sync_dma(counter->mite_chan, s);
-+	if (counter->mite_chan)
-+		mite_sync_dma(counter->mite_chan, s);
- 	spin_unlock_irqrestore(&devpriv->interrupt_lock, flags);
- 	return comedi_buf_read_n_available(s);
+ 	DBG(cdev, "disable\n");
+ 
+@@ -430,8 +431,10 @@ static void f_midi_disable(struct usb_fu
+ 	usb_ep_disable(midi->out_ep);
+ 
+ 	/* release IN requests */
++	spin_lock_irqsave(&midi->transmit_lock, flags);
+ 	while (kfifo_get(&midi->in_req_fifo, &req))
+ 		free_ep_req(midi->in_ep, req);
++	spin_unlock_irqrestore(&midi->transmit_lock, flags);
+ 
+ 	f_midi_drop_out_substreams(midi);
  }
+@@ -660,6 +663,7 @@ static int f_midi_do_transmit(struct f_m
+ 		ERROR(midi, "%s failed to queue req: %d\n",
+ 		      midi->in_ep->name, err);
+ 		req->length = 0; /* Re-use request next time. */
++		return err;
+ 	} else {
+ 		/* Upon success, put request at the back of the queue. */
+ 		kfifo_skip(&midi->in_req_fifo);
 
 
