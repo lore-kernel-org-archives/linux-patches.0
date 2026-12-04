@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384980;
-	b=I1mEjzUypGubxhzyl0ENZM7G6eByf5QHumoMhwkwPbrMa2Yo9BsTuK5EQQzBpXhnbCo3
-	 vyzCiL8CDJFz8jEsgU0Xn1V3EU3Y9NEWX3aKAMOaj86CS5SEXuK0JdiwEt5z+ywdY3roQ
-	 8rJenI1ATvCUalRAr46rUxOHG7ExhSWP98gK0+UadVu1bufSSUzD5gP7WjPb+hZEYyjGu
-	 4iX73Dq820joNdCSWiNRcsOaQsZRq6ILnnekeO6hN09tHoQOIrme4vlUqWQD7oKXnNVdo
-	 5ZST11jOIsXyUgrjm5tbpt1kFNRyY+3RvJLH6arQ8QxHy1J1gH4LQbAMf2ryfBZCSmg==
+	t=1796384983;
+	b=egpOngr5bCAzY7sDnIhUM+phVANK944vAIMXIt8E6mbRueLuBuX+7ntyF+dHx4m0Exr/
+	 Zq24N6efwIeY4fMdVCCB5cQv+p5szXnhrMLSkAHoSvqbJhkMIGdIy93Ytm74FPLfM76ap
+	 7zYEoJzC6rm25iT9s3//jh5ipOM6rxoOLhre/UCbTY68hSNubH0uwr07bH1nJBZuSQ+eO
+	 HXYJxAoExQbyhvLgddohETV6P2AADle7znhwDQQS22n1BjOiBDP9xRrH7IAlWcwU2/2bY
+	 ou5As63a7mxGY5OK1EpWLXrVmhuQ1pJ74xNKe+2blUkuhLAdAUGr1dc7ELpuDzcRvDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384983;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1/ZmLXndyUiTE9aNOEJK+h5XwHNgya820erjn8MKFhY=;
-	b=VtBUuC7SIVISFDdwLgTlRK9yncotWTg0or9Y0o87nEJHz8Bgj/J2BRcZ4TCsfvPWprgM
-	 hrgCfzoX2bM4YDrribGUv2ntKoOzA7PtaQRgiCHKJjN9VbZpsUaU5oUk3EQA/Dn96L4FB
-	 loEwD+j/ZIRt6AYFrDIC7gdxdowOpTmX42Syc9ZkTos+e1glkaM1gOFqWxQmcCLjzPy8G
-	 /my1aJORT9zXYJGk3cHVXbBiRft+snk6MGXiyTHMNSDX9Zc1W3b/npsb904a8S9ZjB6se
-	 Al37abzhzcORZhNqnlf9aCZD27COifRq6RvpWKs1Z5JfGu4Lf1d8q3BGeSe1K8lEnWA==
+	bh=reo8bRJVgzsRb1lrw1LfGyFaii30MSaVopUKGAkcPAo=;
+	b=cHh4Ob2mfOr4wZZULHccNBcmrQ97qPPq+m7XCFIEDYwpDGg8fFLsYdxBBFdKo8+1Nqu7
+	 pKUG+xGwbtznTBAIC/w0BOC13xN8tDF7m7aMZqEnjJgsgQnJsx2BuV+xZRK/hc7KF+onM
+	 F04rGpSlrt0CPf5LmIMNxTGLsh6k+aw8iLf8+TeeLEYlR38PZ+h/Ibkf5xYjjNJwvahyx
+	 wTuoPliJYpGZV/hSEqz7NjDseKwSpX6c/68/aqDsN2A/PxV9mAdRp5gnAVsJobvkzITiv
+	 +b7uV32Y/Ntf5YxPA0D2UGYq5EJAF/g64OaB7h2Eyw19dWxDYjTOi7g2TyKPtx9yVTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yUmfUjjg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5sn8QmI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BCC606A330;
-	Fri,  4 Dec 2026 11:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2955606A68F;
+	Fri,  4 Dec 2026 11:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yUmfUjjg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E781F00A05;
-	Fri,  4 Dec 2026 11:49:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5sn8QmI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FEE81F00897;
+	Fri,  4 Dec 2026 11:49:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384979;
-	bh=1/ZmLXndyUiTE9aNOEJK+h5XwHNgya820erjn8MKFhY=;
+	s=korg; t=1796384982;
+	bh=reo8bRJVgzsRb1lrw1LfGyFaii30MSaVopUKGAkcPAo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yUmfUjjgaYcuZquWewCRxJYaJKPKQgx8LVTSaFeCqioiNhuZq0AsJA59yRYAO0Q73
-	 wfWUGERpqiL8n37FmC2zs1T0LtkbP1oei8NFoSusqRuoOVNyW/lMmV9NBIwSeohgRb
-	 1QX/+LKsc/GX/NTnuzqAtJ8VvPt1i9x2eCGnzC5Q=
+	b=I5sn8QmI+HnCrnuGqIa4QnXxBUeZ8nNE5Kr3Ejw9HJgw6b4nu5zXElFVHfQlbiWVk
+	 zM7hhEV9AItfE/8JJaGj/+jpAsOpqFBW40vDc05t5kuOD6Q880kq29emn1oWmWav+9
+	 z4QPbhyTZxPQAmnP3xYOucoIssGNl4VdhtSGySf4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guixin Liu <kanie@linux.alibaba.com>,
-	Richard Cheng <icheng@nvidia.com>,
-	Li Ming <ming.li@zohomail.com>,
-	Dave Jiang <dave.jiang@intel.com>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Quentin Monnet <qmo@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0329/1167] cxl/region: Unregister the pmem region when the bridge is unbound
-Date: Fri,  4 Dec 2026 18:55:56 +0900
-Message-ID: <20261204100710.574674685@linuxfoundation.org>
+Subject: [PATCH 6.6 0330/1167] bpftool: Compute map size of light skeletons at runtime
+Date: Fri,  4 Dec 2026 18:55:57 +0900
+Message-ID: <20261204100710.600409031@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,58 +69,193 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+From: Leon Hwang <leon.hwang@linux.dev>
 
-[ Upstream commit bb26797c08d408ea7e8d3625045f0fe28714a425 ]
+[ Upstream commit a885470df10b1c0dbc011177c19d3fd3bb8af2e9 ]
 
-Removing cxl_acpi unbinds the nvdimm bridge before the regions it
-serves. A region probe can therefore register its cxl_pmem_region and
-only then find the bridge unbound, which leaves the new device with
-nothing to remove it.
+bpftool rounds memory-mapped data map sizes to the host page size when
+generating a light skeleton. The generated code therefore uses a 64K
+mapping size when bpftool runs on a 64K-page host, even if the skeleton
+runs on a 4K-page target. The target rejects the oversized map mmap(),
+causing failure of loading the light skeleton.
 
-The orphan outlives the teardown and pins its region and its memdevs, so
-a later cxl_acpi bind renumbers the root port, ports, endpoints,
-decoders and the memdev.
+When try to run 64K-page selftests on 4K-page VM, the error message does
+not provide the reason about page size.
 
-Unregister the cxl_pmem_region when the bridge is unbound.
+ test_atomics:PASS:atomics skeleton open 0 nsec
+ test_atomics:FAIL:atomics skeleton load unexpected error: -12 (errno 22)
+ #15      atomics:FAIL
 
-Found by code inspection. Racing a cxl_region bind against a cxl_acpi
-unbind leaked a pmem_region device on 12 of 12 attempts, and none with
-this patch.
+Pass the original map value size and max entries to the generated code and
+round mmap size to the runtime page size in the user-space light
+skeleton helpers. This keeps generated light skeletons independent of the
+build host page size.
 
-Fixes: f17b558d6663 ("cxl/pmem: Refactor nvdimm device registration, delete the workqueue")
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Richard Cheng <icheng@nvidia.com>
-Reviewed-by: Li Ming <ming.li@zohomail.com>
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-Link: https://patch.msgid.link/20260831061120.200790-1-kanie@linux.alibaba.com
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
-[ sashal: Moved the fix from the split-out pmem region file into region.c and kept the existing device_lock()/device_unlock() calls instead of scoped_guard(). ]
+Fixes: d510296d331a ("bpftool: Use syscall/loader program in "prog load" and "gen skeleton" command.")
+Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Acked-by: Quentin Monnet <qmo@kernel.org>
+Link: https://lore.kernel.org/bpf/20260915161450.96249-1-leon.hwang@linux.dev
+[ sashal: Dropped upstream's PERCPU_ARRAY/skel_protect_map_data hunks and adapted the call sites to the older codegen format (no is_skel_data(), no __typeof__ cast, different include context). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cxl/core/region.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ tools/bpf/bpftool/gen.c       | 26 ++++++++----------------
+ tools/lib/bpf/skel_internal.h | 37 +++++++++++++++++++++++++----------
+ 2 files changed, 35 insertions(+), 28 deletions(-)
 
-diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-index 873ee24a34317..f93e5f03d60db 100644
---- a/drivers/cxl/core/region.c
-+++ b/drivers/cxl/core/region.c
-@@ -2872,11 +2872,13 @@ static int devm_cxl_add_pmem_region(struct cxl_region *cxlr)
- 		dev_name(dev));
+diff --git a/tools/bpf/bpftool/gen.c b/tools/bpf/bpftool/gen.c
+index 7a75da8bbbb08..bf010702ed8a9 100644
+--- a/tools/bpf/bpftool/gen.c
++++ b/tools/bpf/bpftool/gen.c
+@@ -467,16 +467,6 @@ static void print_hex(const char *data, int data_sz)
+ 	}
+ }
  
- 	device_lock(&cxl_nvb->dev);
--	if (cxl_nvb->dev.driver)
-+	if (cxl_nvb->dev.driver) {
- 		rc = devm_add_action_or_reset(&cxl_nvb->dev,
- 					      cxlr_pmem_unregister, cxlr_pmem);
--	else
-+	} else {
- 		rc = -ENXIO;
-+		cxlr_pmem_unregister(cxlr_pmem);
-+	}
- 	device_unlock(&cxl_nvb->dev);
+-static size_t bpf_map_mmap_sz(const struct bpf_map *map)
+-{
+-	long page_sz = sysconf(_SC_PAGE_SIZE);
+-	size_t map_sz;
+-
+-	map_sz = (size_t)roundup(bpf_map__value_size(map), 8) * bpf_map__max_entries(map);
+-	map_sz = roundup(map_sz, page_sz);
+-	return map_sz;
+-}
+-
+ /* Emit type size asserts for all top-level fields in memory-mapped internal maps. */
+ static void codegen_asserts(struct bpf_object *obj, const char *obj_name)
+ {
+@@ -654,8 +644,8 @@ static void codegen_destroy(struct bpf_object *obj, const char *obj_name)
+ 			continue;
+ 		if (bpf_map__is_internal(map) &&
+ 		    (bpf_map__map_flags(map) & BPF_F_MMAPABLE))
+-			printf("\tskel_free_map_data(skel->%1$s, skel->maps.%1$s.initial_value, %2$zu);\n",
+-			       ident, bpf_map_mmap_sz(map));
++			printf("\tskel_free_map_data(skel->%1$s, skel->maps.%1$s.initial_value, %2$u, %3$u);\n",
++			       ident, bpf_map__value_size(map), bpf_map__max_entries(map));
+ 		codegen("\
+ 			\n\
+ 				skel_closenz(skel->maps.%1$s.map_fd);	    \n\
+@@ -728,11 +718,11 @@ static int gen_trace(struct bpf_object *obj, const char *obj_name, const char *h
+ 		print_hex(mmap_data, mmap_size);
+ 		codegen("\
+ 		\n\
+-		\", %1$zd, %2$zd);					    \n\
+-			if (!skel->%3$s)				    \n\
++		\", %1$u, %2$u, %3$zd);				    \n\
++			if (!skel->%4$s)				    \n\
+ 				goto cleanup;				    \n\
+-			skel->maps.%3$s.initial_value = (__u64) (long) skel->%3$s;\n\
+-		", bpf_map_mmap_sz(map), mmap_size, ident);
++			skel->maps.%4$s.initial_value = (__u64) (long) skel->%4$s;\n\
++		", bpf_map__value_size(map), bpf_map__max_entries(map), mmap_size, ident);
+ 	}
+ 	codegen("\
+ 		\n\
+@@ -787,11 +777,11 @@ static int gen_trace(struct bpf_object *obj, const char *obj_name, const char *h
+ 		codegen("\
+ 		\n\
+ 			skel->%1$s = skel_finalize_map_data(&skel->maps.%1$s.initial_value,  \n\
+-							%2$zd, %3$s, skel->maps.%1$s.map_fd);\n\
++							%2$u, %3$u, %4$s, skel->maps.%1$s.map_fd);\n\
+ 			if (!skel->%1$s)				    \n\
+ 				return -ENOMEM;				    \n\
+ 			",
+-		       ident, bpf_map_mmap_sz(map), mmap_flags);
++		       ident, bpf_map__value_size(map), bpf_map__max_entries(map), mmap_flags);
+ 	}
+ 	codegen("\
+ 		\n\
+diff --git a/tools/lib/bpf/skel_internal.h b/tools/lib/bpf/skel_internal.h
+index 1e82ab06c3ebf..5aa1549257197 100644
+--- a/tools/lib/bpf/skel_internal.h
++++ b/tools/lib/bpf/skel_internal.h
+@@ -11,6 +11,7 @@
+ #include <linux/bpf.h>
+ #else
+ #include <unistd.h>
++#include <sys/param.h>
+ #include <sys/syscall.h>
+ #include <sys/mman.h>
+ #include <stdlib.h>
+@@ -121,7 +122,7 @@ static inline void skel_free(const void *p)
+  * either bpf_probe_read_kernel() or bpf_copy_from_user() from initial_value
+  * depending on bpf_loader_ctx->flags.
+  */
+-static inline void skel_free_map_data(void *p, __u64 addr, size_t sz)
++static inline void skel_free_map_data(void *p, __u64 addr, size_t val_sz, __u32 max_entries)
+ {
+ 	if (addr != ~0ULL)
+ 		kvfree(p);
+@@ -130,18 +131,20 @@ static inline void skel_free_map_data(void *p, __u64 addr, size_t sz)
+ 	 */
+ }
  
- 	if (rc)
+-static inline void *skel_prep_map_data(const void *val, size_t mmap_sz, size_t val_sz)
++static inline void *skel_prep_map_data(const void *val, size_t val_sz, __u32 max_entries,
++				       size_t data_sz)
+ {
+ 	void *addr;
+ 
+-	addr = kvmalloc(val_sz, GFP_KERNEL);
++	addr = kvmalloc(data_sz, GFP_KERNEL);
+ 	if (!addr)
+ 		return NULL;
+-	memcpy(addr, val, val_sz);
++	memcpy(addr, val, data_sz);
+ 	return addr;
+ }
+ 
+-static inline void *skel_finalize_map_data(__u64 *init_val, size_t mmap_sz, int flags, int fd)
++static inline void *skel_finalize_map_data(__u64 *init_val, size_t val_sz, __u32 max_entries,
++					   int flags, int fd)
+ {
+ 	struct bpf_map *map;
+ 	void *addr = NULL;
+@@ -176,25 +179,39 @@ static inline void skel_free(void *p)
+ 	free(p);
+ }
+ 
+-static inline void skel_free_map_data(void *p, __u64 addr, size_t sz)
++static inline size_t skel_map_mmap_sz(size_t val_sz, __u32 max_entries)
+ {
+-	munmap(p, sz);
++	const long page_sz = sysconf(_SC_PAGE_SIZE);
++	size_t mmap_sz;
++
++	mmap_sz = roundup(val_sz, 8) * max_entries;
++	mmap_sz = roundup(mmap_sz, page_sz);
++	return mmap_sz;
++}
++
++static inline void skel_free_map_data(void *p, __u64 addr, size_t val_sz, __u32 max_entries)
++{
++	munmap(p, skel_map_mmap_sz(val_sz, max_entries));
+ }
+ 
+-static inline void *skel_prep_map_data(const void *val, size_t mmap_sz, size_t val_sz)
++static inline void *skel_prep_map_data(const void *val, size_t val_sz, __u32 max_entries,
++				       size_t data_sz)
+ {
++	size_t mmap_sz = skel_map_mmap_sz(val_sz, max_entries);
+ 	void *addr;
+ 
+ 	addr = mmap(NULL, mmap_sz, PROT_READ | PROT_WRITE,
+ 		    MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+ 	if (addr == (void *) -1)
+ 		return NULL;
+-	memcpy(addr, val, val_sz);
++	memcpy(addr, val, data_sz);
+ 	return addr;
+ }
+ 
+-static inline void *skel_finalize_map_data(__u64 *init_val, size_t mmap_sz, int flags, int fd)
++static inline void *skel_finalize_map_data(__u64 *init_val, size_t val_sz, __u32 max_entries,
++					   int flags, int fd)
+ {
++	size_t mmap_sz = skel_map_mmap_sz(val_sz, max_entries);
+ 	void *addr;
+ 
+ 	addr = mmap((void *) (long) *init_val, mmap_sz, flags, MAP_SHARED | MAP_FIXED, fd, 0);
 -- 
 2.53.0
 
