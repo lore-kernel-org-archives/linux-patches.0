@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380397;
-	b=UitunjlBRX7Sk5/5Nz/BLZDt2HoZ1EUI0iIFx9/oH+JHJ760KBdLXAe8krTZ9/gEg22C
-	 zFrOBCLGgiH/RxX0xLR/bfJzsDezGJKAilshesguQGxcFShC8JhfFZndCq/s5rDOoBkcS
-	 7JeApH97opqeC9KNhS70bm/Yxaw0GRp6f0iyH2X4a41flJan1MO3Sf2poMgMC8XqG8sj3
-	 riSDBVn52lduBrtRh1RfS9hEJ0x2PW6HsSSSCmhwMNyx2dOSAejCqb9BOtzYJR5rIqdQ5
-	 Uyt8s2XE5u6Z+CKADPP+VHzFouCU1nXwXR9zOhOOIGiySHODrj+RuUamimhRHIAlIzA==
+	t=1796380399;
+	b=WhHYULMOrNmxIbhQdYMC7zlSeqiio8GhVvxlZR0xQXp5jRrnN4Zm4d7eVvxoNeURjwEx
+	 rCvTyCcLMda7+ymqm1ZPvJaUN/tsIAW7gVaEoM/evN2H+2bzJz3vF1HoQkZnTCWRiKgx2
+	 AgoASN0IQvpZDJ6tBAipCWuRHS9yqgLFQrgUhFAShhoANtBU5SYIU5b6K1/I1ahf2WdX7
+	 hbfY+L56WDLgd2mEH38xCZRkznFs3K156HFl9f1bE21avNNF5tlX2YcR6uSnjQKRNQKud
+	 THNjL6c6jXYpC/Zfbnd8FWk3WxjBztkh2oskmPM/M1PRpaXZ4IZgmKflWtE/n4c4euA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380399;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hEGo5jwLvdl/CV9Xk/036EDCQxoa/1dN44jRvZe2VcI=;
-	b=P11fbaAtXbnRhLud9deLPLIMniXD0POH3yzSItJsTZnlAURpbaQMjbmffO8TVHATImoB
-	 sKs1qpDmWaUmS645iZ0oQgSGhXbzOzelyXHZ/9KwBk7YsqhyLTjf712vpHNbPWovdOcs6
-	 rPwG2KhiMNVMa0ygaWHI1VD1pYYz+QvG6XadaLhmbhTqRTDAXLksebullcKKdSB8LtJp8
-	 Sf8q+ddnwQO7n1p3HN7OZk1slf2vOgFaXRz3hj0uYUi/Tx+1A1WIKZaaAiHGSUEeTDogm
-	 pFxc4kstNlftGWaVxNzwUnwJO2wzsH/Y9F/aiMh1aON5+QGbOSeya7bNsp9Ph14koAw==
+	bh=Xx+kPKTDC5FK4fp63kDbwbvlQFPy3v6RPMqEz5UrC90=;
+	b=DTEGmOTnqKI7qcQ6qT+PZQRTkbzw9LVu/CN5Raedt/LETH4y1Ehwc2NNwogoAOy0oNUV
+	 jlc2CIbU2EpS2RBti1d4fINsLmlcl55cMTWOGY/yy6LTpNgEOyRTl55ClxTv4mRWo1PM5
+	 e9+5U6DC6GpRdf3FcX7JK1ChQ9sFXVEGrDL506QBUZoxdxsThvaAj14yJrBj0pv0S7lcp
+	 sHGs/bMzxqhsgBEna0HT37PUfKyEOwIEv1CZJFLnlb+rL/hz4RNjUKqgO7vLrCJ6Dhsrk
+	 ykz1hXwOPkwnqHMCSr8ekQuO2pp/YX1nffuIu54ylCnFN3dZQknpNZGpocVHgsusBwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lT+pvv4T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="O/dxOzz4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B828606A32C;
-	Fri,  4 Dec 2026 10:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0B1606A32C;
+	Fri,  4 Dec 2026 10:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lT+pvv4T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F021F000C2;
-	Fri,  4 Dec 2026 10:33:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O/dxOzz4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A0C1F000C2;
+	Fri,  4 Dec 2026 10:33:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380397;
-	bh=hEGo5jwLvdl/CV9Xk/036EDCQxoa/1dN44jRvZe2VcI=;
+	s=korg; t=1796380399;
+	bh=Xx+kPKTDC5FK4fp63kDbwbvlQFPy3v6RPMqEz5UrC90=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lT+pvv4TfiCBVvrOGgZ3T0syhqcY6Mc66bVGO/X/8U2lKxgtvlHDDXAjysbaLDB6h
-	 eYH8SMafuZ+ZeMJUvYARcVPvqlaTjd4JUAAiIu6MAWvE70duNMlZoazsSVSttBEF0u
-	 jfwavppZeHGAhjxlx4xlPKDWv+t6tz6M3WfCWjT4=
+	b=O/dxOzz41AgxfIPgB0jfAEmdRQbc6ZDY1w9Z59woSxTfCLvMUeEJOYGDXkwiBrIir
+	 Z1baeFwGljUw9xdF/A2H6DWezMr3iuseyltdenpBWF2XzzH1sy9UxBZTf8sBWbRe/W
+	 UZjCKyKNRiSZQ1TbGF6DW3e81o+BKR1/zNF6ZVdE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wang Haoran <wanghr2026@mail.zgclab.edu.cn>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 254/742] net: bcmasp: avoid refcount drain on probe
-Date: Fri,  4 Dec 2026 19:01:58 +0900
-Message-ID: <20261204100641.807707571@linuxfoundation.org>
+Subject: [PATCH 7.3 255/742] net: bcmgenet: keep DIM from getting stuck after close or suspend
+Date: Fri,  4 Dec 2026 19:01:59 +0900
+Message-ID: <20261204100641.833006990@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,42 +69,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wang Haoran <wanghr2026@mail.zgclab.edu.cn>
+From: Nicolai Buchwitz <nb@tipi-net.de>
 
-[ Upstream commit 846a6d0982be30aaba5268aac14a0c557d70cc23 ]
+[ Upstream commit aa5a537ec43c13e4d2850468b0d88f97cce45dd3 ]
 
-bcmasp_probe() calls of_find_node_by_name(dev->of_node, "ethernet-ports"),
-which unconditionally drops the from-node reference the caller never held.
-Every probe or bind cycle that reaches the port scan, including ones that
-later fail with "No ports found", drains the asp node refcount by one. Once
-it hits zero, of_node_release() deadlocks in its error printk (%pOF on the
-parent while holding devtree_lock with IRQs off), so the machine freezes
-silently with nothing on the console.
+A close or WoL suspend cancels the pending profile work and can leave
+DIM in DIM_APPLY_NEW_PROFILE, where net_dim() does nothing. Adaptive
+coalescing then stays stuck after the next open or resume, and the
+profile index no longer matches the hardware. The poll also calls
+net_dim() after napi_complete_done(), so it can queue new work after
+napi_disable() has returned.
 
-Use of_get_child_by_name() which leaves the parent reference alone.
+Run net_dim() before completing NAPI and flush the work instead of
+cancelling it, so the pending profile gets applied. Also reset the DIM
+state on ring init and start from the default profile, which is what
+bcmgenet_init_rx_coalesce() programs.
 
-Fixes: 490cb412007d ("net: bcmasp: Add support for ASP2.0 Ethernet controller")
-Signed-off-by: Wang Haoran <wanghr2026@mail.zgclab.edu.cn>
-Link: https://patch.msgid.link/1795076102979-9-385853cc@mail.zgclab.edu.cn
+Fixes: 9f4ca05827a2 ("net: bcmgenet: Add support for adaptive RX coalescing")
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/asp2/bcmasp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/genet/bcmgenet.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/asp2/bcmasp.c b/drivers/net/ethernet/broadcom/asp2/bcmasp.c
-index f41a79529f100..eb3efbf8e35c5 100644
---- a/drivers/net/ethernet/broadcom/asp2/bcmasp.c
-+++ b/drivers/net/ethernet/broadcom/asp2/bcmasp.c
-@@ -1342,7 +1342,7 @@ static int bcmasp_probe(struct platform_device *pdev)
+diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+index f258997f20a9f..2ca5c0be178d3 100644
+--- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
++++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+@@ -2507,15 +2507,16 @@ static int bcmgenet_rx_poll(struct napi_struct *napi, int budget)
  
- 	bcmasp_init_wol(priv);
+ 	work_done = bcmgenet_desc_rx(ring, budget);
  
--	ports_node = of_find_node_by_name(dev->of_node, "ethernet-ports");
-+	ports_node = of_get_child_by_name(dev->of_node, "ethernet-ports");
- 	if (!ports_node) {
- 		dev_warn(dev, "No ports found\n");
- 		ret = -EINVAL;
+-	if (work_done < budget && napi_complete_done(napi, work_done))
+-		bcmgenet_rx_ring_int_enable(ring);
+-
++	/* net_dim() can queue work, so run it while NAPI is still owned */
+ 	if (ring->dim.use_dim) {
+ 		dim_update_sample(ring->dim.event_ctr, ring->dim.packets,
+ 				  ring->dim.bytes, &dim_sample);
+ 		net_dim(&ring->dim.dim, &dim_sample);
+ 	}
+ 
++	if (work_done < budget && napi_complete_done(napi, work_done))
++		bcmgenet_rx_ring_int_enable(ring);
++
+ 	return work_done;
+ }
+ 
+@@ -2707,8 +2708,11 @@ static void bcmgenet_init_dim(struct bcmgenet_rx_ring *ring,
+ {
+ 	struct bcmgenet_net_dim *dim = &ring->dim;
+ 
++	memset(&dim->dim, 0, sizeof(dim->dim));
+ 	INIT_WORK(&dim->dim.work, cb);
+ 	dim->dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
++	/* Match the profile bcmgenet_init_rx_coalesce() programs */
++	dim->dim.profile_ix = NET_DIM_DEF_PROFILE_EQE;
+ 	dim->event_ctr = 0;
+ 	dim->packets = 0;
+ 	dim->bytes = 0;
+@@ -3019,7 +3023,8 @@ static void bcmgenet_disable_rx_napi(struct bcmgenet_priv *priv)
+ 	for (i = 0; i <= priv->hw_params->rx_queues; ++i) {
+ 		ring = &priv->rx_rings[i];
+ 		napi_disable(&ring->napi);
+-		cancel_work_sync(&ring->dim.dim.work);
++		/* Cancelling would leave DIM stuck in DIM_APPLY_NEW_PROFILE */
++		flush_work(&ring->dim.dim.work);
+ 	}
+ }
+ 
 -- 
 2.53.0
 
