@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387408;
-	b=QqheBtjHu/4iKrV25nyD6nG2Vc5O182FWRMxMGJND/gB0xgrcE86OfMwaHRRPN7Z2Af8
-	 oS2yPkEgk3QZ329s611jpKBq/ayGqy9VjMiCUdDTtVXISikLPXfbqrU6XEF7c8b1u8Q6q
-	 GPn6Khts0GLo0iiCNvOWq5z2UcEy+qJ4kXE76ERqGk8NZ/eIPkgQl4ZIMKjKNhB4u/VZP
-	 m4SnSTHbTPleqmPGE4VhtT/5Ec8IrN6eP1D6OHHC4CojGSGkaeX4WM8Ph+mdv1LW2XsV0
-	 6NQbRJKHsF7R2V1eGq84Sfuvsw/YG86Tu5IhE5BUvoAub4b28tTnrNn3lNCDH/m2RuA==
+	t=1796387410;
+	b=sfILDQmpmQuc5etp8g/oSAYxZv19oC/Q5vIecxp+KWosq+4S4R+U/xif4W80Q+IstsVo
+	 rVv3h2Ey6I4oNCNneHLhp3tRmv589GN3IXVYIqNQLiUn2KII04UE8VtcT7b9aG416UF4/
+	 8AiqV2Q5WTe7xENFGRClJNtTlQU8p/XrhpxrWiNe73XBcs9QlituFM3wRcZuM3BfBGbRd
+	 IbXXotlNkp+u7Zi2f2TVUT9kPEjZLus7+q5MMZLQ8CllvduuDp5yz2My8eaVJMOTJ6UK/
+	 +FdRj732bOsmCNCA3VyVDX9TJ1Z7apkyx54ycZBKwyRWPQHPEDAlNnsM2rTCtMWcfPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387410;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=A/Oi63jJrykix9+if+Lz8Jr2bccl/EtD2FB6SWNrfCc=;
-	b=jj/Vlla8ZpJ8Bhlc30PXi9gE+8qVOfx2T31U3/2+P76qQ23rxSqYUWXkG0SmpIx6GpEI
-	 Rx4TcF5t852rByNaAnKKZD6HtMy/lnY5pFMj7A/coGG95NQi2eFaLsqjMAXI6y1hM0fZR
-	 QzMwelgiI74yPs8Iq2NMOED9oqBlqfxIrQogi1IgcY1jScRM6KnYZosELbe9ufc2BbMfq
-	 5l4ff/gRgTiDau7LgJ7fjqeG5J6d3X/X369Q+ESR+E/TqI5SzxeS4WecHcmkY3d6L8aCZ
-	 41hUX0VkPTa3miAN9JtpT6UHBsnqigdmjfxQmgnKmSuMrFWFtCqIav8zLsLgZlkIIlg==
+	bh=saYjuWlCOrj9xWvsdadTDvWhf9EeTf5e7sCGEqx3XC8=;
+	b=N0Zi1B5ezMP4sJYa1Kc780ouEMgOLt4ZMJ9bGGX1hU1+UR7DDRkrFu1ql9EP+Bf80rAs
+	 3CzB0BGrTCDnQpHhKhWMK2YpLC4qUCVZTt0fXavonacn0SEra8Jv6p+56d62ShrcLipU1
+	 TJdj1QSdGnZaS1xWMtWMnFmWFoxy/310ePGi3m7F+Sz9adu2mC/tLJBU1waRw3Meh8G9b
+	 CxOVMC9cLvK9+L/JMkFQizhiQROOrCJjUN/j97QX+Y4zaEdnl0lkj4YdT6fJpcQSs4JNR
+	 ovbEtPlWoKec3ID0DNzHW/n6ZO3R08FVDuOLyanFVLSlkVNaX+NC/REfXdd6bFMJmYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uIlplS+/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="T2i2se/3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169BB606A330;
-	Fri,  4 Dec 2026 12:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43843606A337;
+	Fri,  4 Dec 2026 12:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uIlplS+/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649DF1F00931;
-	Fri,  4 Dec 2026 12:30:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T2i2se/3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B5E1F00931;
+	Fri,  4 Dec 2026 12:30:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387407;
-	bh=A/Oi63jJrykix9+if+Lz8Jr2bccl/EtD2FB6SWNrfCc=;
+	s=korg; t=1796387410;
+	bh=saYjuWlCOrj9xWvsdadTDvWhf9EeTf5e7sCGEqx3XC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uIlplS+/pIW6FBUacmQFTT3Ciicjat5O+yQamVsoHODFhagQUvjQ+vUzbhXsS060V
-	 r1EYzIkXUTClbiZKa5OtBkkS3FxkoYN5Cz0Hnw3Ce2GBuAfKwRzG7mSiiixkLeKrhh
-	 PAgqJlML4jv33PLzn4w8AHn7e3uPl1/OxYq6W4Fg=
+	b=T2i2se/3db76QDLHipkoJ9Jctt92BOe6xs8CuNJHxCFyVczV/cPLkugIWlAAjbf3e
+	 nVrYx3sp2HtKAjNuccbQQ0QhHh+Ex028onAFxcnKSTPuZpGcE5uIB167jVA5RoBuPX
+	 ty9asoL1K8eAp9tmDd6mkMdnDIm2YeppfseHwrUQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Muchun Song <songmuchun@bytedance.com>,
-	Jeff Johnson <quic_jjohnson@quicinc.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Pengpeng Hou <hppiscas@163.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0229/1059] mm/page_counter: move calculating protection values to page_counter
-Date: Fri,  4 Dec 2026 18:56:00 +0900
-Message-ID: <20261204100650.207350667@linuxfoundation.org>
+Subject: [PATCH 6.1 0191/1059] drm/bridge: sii902x: validate I2S data lane values
+Date: Fri,  4 Dec 2026 18:55:22 +0900
+Message-ID: <20261204100649.225764413@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -74,404 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+From: Pengpeng Hou <hppiscas@163.com>
 
-[ Upstream commit a8585ac68621983587f1701b7567978fcbcd9573 ]
+[ Upstream commit 444b7116e7ef1fdb5f7db3bc1f74b20098d062d4 ]
 
-It's a lot of math, and there is nothing memcontrol specific about it.
-This makes it easier to use inside of the drm cgroup controller.
+The sil,i2s-data-lanes property reader bounds the number of entries, but
+does not bound each entry's value. Those values index the four-entry
+i2s_lane_id table when the audio FIFO sequence is built.
 
-[akpm@linux-foundation.org: fix kerneldoc, per Jeff Johnson]
-Link: https://lkml.kernel.org/r/20240703112510.36424-1-maarten.lankhorst@linux.intel.com
-Signed-off-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Acked-by: Roman Gushchin <roman.gushchin@linux.dev>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Muchun Song <songmuchun@bytedance.com>
-Cc: Jeff Johnson <quic_jjohnson@quicinc.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 7809ce47b056 ("mm/page_counter: avoid integer overflow in effective_protection()")
+Reject unsupported lane values before indexing that table. Report the
+property name and invalid value with dev_err_probe() so the diagnostic
+identifies the faulty configuration.
+
+The issue was found by our static-analysis tool.
+
+Fixes: ff5781634c41 ("drm/bridge: sii902x: Implement HDMI audio support")
+Assisted-by: gpt 5
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Link: https://patch.msgid.link/20260920034833.18874-1-hppiscas@163.com
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/page_counter.h |   4 +
- mm/memcontrol.c              | 154 +------------------------------
- mm/page_counter.c            | 173 +++++++++++++++++++++++++++++++++++
- 3 files changed, 180 insertions(+), 151 deletions(-)
+ drivers/gpu/drm/bridge/sii902x.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/page_counter.h b/include/linux/page_counter.h
-index c141ea9a95ef8..d44a250a55742 100644
---- a/include/linux/page_counter.h
-+++ b/include/linux/page_counter.h
-@@ -81,4 +81,8 @@ static inline void page_counter_reset_watermark(struct page_counter *counter)
- 	counter->watermark = page_counter_read(counter);
- }
+diff --git a/drivers/gpu/drm/bridge/sii902x.c b/drivers/gpu/drm/bridge/sii902x.c
+index 6359d6f53a1b6..f5a346db1a69d 100644
+--- a/drivers/gpu/drm/bridge/sii902x.c
++++ b/drivers/gpu/drm/bridge/sii902x.c
+@@ -819,9 +819,15 @@ static int sii902x_audio_codec_init(struct sii902x *sii902x,
+ 	}
+ 	codec_data.max_i2s_channels = 2 * num_lanes;
  
-+void page_counter_calculate_protection(struct page_counter *root,
-+				       struct page_counter *counter,
-+				       bool recursive_protection);
+-	for (i = 0; i < num_lanes; i++)
++	for (i = 0; i < num_lanes; i++) {
++		if (lanes[i] >= ARRAY_SIZE(i2s_lane_id))
++			return dev_err_probe(dev, -EINVAL,
++					     "invalid sil,i2s-data-lanes value %u\n",
++					     lanes[i]);
 +
- #endif /* _LINUX_PAGE_COUNTER_H */
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index b85e9cee6f22f..10c240d017790 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -6778,122 +6778,6 @@ struct cgroup_subsys memory_cgrp_subsys = {
- 	.early_init = 0,
- };
- 
--/*
-- * This function calculates an individual cgroup's effective
-- * protection which is derived from its own memory.min/low, its
-- * parent's and siblings' settings, as well as the actual memory
-- * distribution in the tree.
-- *
-- * The following rules apply to the effective protection values:
-- *
-- * 1. At the first level of reclaim, effective protection is equal to
-- *    the declared protection in memory.min and memory.low.
-- *
-- * 2. To enable safe delegation of the protection configuration, at
-- *    subsequent levels the effective protection is capped to the
-- *    parent's effective protection.
-- *
-- * 3. To make complex and dynamic subtrees easier to configure, the
-- *    user is allowed to overcommit the declared protection at a given
-- *    level. If that is the case, the parent's effective protection is
-- *    distributed to the children in proportion to how much protection
-- *    they have declared and how much of it they are utilizing.
-- *
-- *    This makes distribution proportional, but also work-conserving:
-- *    if one cgroup claims much more protection than it uses memory,
-- *    the unused remainder is available to its siblings.
-- *
-- * 4. Conversely, when the declared protection is undercommitted at a
-- *    given level, the distribution of the larger parental protection
-- *    budget is NOT proportional. A cgroup's protection from a sibling
-- *    is capped to its own memory.min/low setting.
-- *
-- * 5. However, to allow protecting recursive subtrees from each other
-- *    without having to declare each individual cgroup's fixed share
-- *    of the ancestor's claim to protection, any unutilized -
-- *    "floating" - protection from up the tree is distributed in
-- *    proportion to each cgroup's *usage*. This makes the protection
-- *    neutral wrt sibling cgroups and lets them compete freely over
-- *    the shared parental protection budget, but it protects the
-- *    subtree as a whole from neighboring subtrees.
-- *
-- * Note that 4. and 5. are not in conflict: 4. is about protecting
-- * against immediate siblings whereas 5. is about protecting against
-- * neighboring subtrees.
-- */
--static unsigned long effective_protection(unsigned long usage,
--					  unsigned long parent_usage,
--					  unsigned long setting,
--					  unsigned long parent_effective,
--					  unsigned long siblings_protected)
--{
--	unsigned long protected;
--	unsigned long ep;
--
--	protected = min(usage, setting);
--	/*
--	 * If all cgroups at this level combined claim and use more
--	 * protection than what the parent affords them, distribute
--	 * shares in proportion to utilization.
--	 *
--	 * We are using actual utilization rather than the statically
--	 * claimed protection in order to be work-conserving: claimed
--	 * but unused protection is available to siblings that would
--	 * otherwise get a smaller chunk than what they claimed.
--	 */
--	if (siblings_protected > parent_effective)
--		return protected * parent_effective / siblings_protected;
--
--	/*
--	 * Ok, utilized protection of all children is within what the
--	 * parent affords them, so we know whatever this child claims
--	 * and utilizes is effectively protected.
--	 *
--	 * If there is unprotected usage beyond this value, reclaim
--	 * will apply pressure in proportion to that amount.
--	 *
--	 * If there is unutilized protection, the cgroup will be fully
--	 * shielded from reclaim, but we do return a smaller value for
--	 * protection than what the group could enjoy in theory. This
--	 * is okay. With the overcommit distribution above, effective
--	 * protection is always dependent on how memory is actually
--	 * consumed among the siblings anyway.
--	 */
--	ep = protected;
--
--	/*
--	 * If the children aren't claiming (all of) the protection
--	 * afforded to them by the parent, distribute the remainder in
--	 * proportion to the (unprotected) memory of each cgroup. That
--	 * way, cgroups that aren't explicitly prioritized wrt each
--	 * other compete freely over the allowance, but they are
--	 * collectively protected from neighboring trees.
--	 *
--	 * We're using unprotected memory for the weight so that if
--	 * some cgroups DO claim explicit protection, we don't protect
--	 * the same bytes twice.
--	 *
--	 * Check both usage and parent_usage against the respective
--	 * protected values. One should imply the other, but they
--	 * aren't read atomically - make sure the division is sane.
--	 */
--	if (!(cgrp_dfl_root.flags & CGRP_ROOT_MEMORY_RECURSIVE_PROT))
--		return ep;
--	if (parent_effective > siblings_protected &&
--	    parent_usage > siblings_protected &&
--	    usage > protected) {
--		unsigned long unclaimed;
--
--		unclaimed = parent_effective - siblings_protected;
--		unclaimed *= usage - protected;
--		unclaimed /= parent_usage - siblings_protected;
--
--		ep += unclaimed;
--	}
--
--	return ep;
--}
--
- /**
-  * mem_cgroup_calculate_protection - check if memory consumption is in the normal range
-  * @root: the top ancestor of the sub-tree being checked
-@@ -6905,8 +6789,8 @@ static unsigned long effective_protection(unsigned long usage,
- void mem_cgroup_calculate_protection(struct mem_cgroup *root,
- 				     struct mem_cgroup *memcg)
- {
--	unsigned long usage, parent_usage;
--	struct mem_cgroup *parent;
-+	bool recursive_protection =
-+		cgrp_dfl_root.flags & CGRP_ROOT_MEMORY_RECURSIVE_PROT;
- 
- 	if (mem_cgroup_disabled())
- 		return;
-@@ -6914,39 +6798,7 @@ void mem_cgroup_calculate_protection(struct mem_cgroup *root,
- 	if (!root)
- 		root = root_mem_cgroup;
- 
--	/*
--	 * Effective values of the reclaim targets are ignored so they
--	 * can be stale. Have a look at mem_cgroup_protection for more
--	 * details.
--	 * TODO: calculation should be more robust so that we do not need
--	 * that special casing.
--	 */
--	if (memcg == root)
--		return;
--
--	usage = page_counter_read(&memcg->memory);
--	if (!usage)
--		return;
--
--	parent = parent_mem_cgroup(memcg);
--
--	if (parent == root) {
--		memcg->memory.emin = READ_ONCE(memcg->memory.min);
--		memcg->memory.elow = READ_ONCE(memcg->memory.low);
--		return;
--	}
--
--	parent_usage = page_counter_read(&parent->memory);
--
--	WRITE_ONCE(memcg->memory.emin, effective_protection(usage, parent_usage,
--			READ_ONCE(memcg->memory.min),
--			READ_ONCE(parent->memory.emin),
--			atomic_long_read(&parent->memory.children_min_usage)));
--
--	WRITE_ONCE(memcg->memory.elow, effective_protection(usage, parent_usage,
--			READ_ONCE(memcg->memory.low),
--			READ_ONCE(parent->memory.elow),
--			atomic_long_read(&parent->memory.children_low_usage)));
-+	page_counter_calculate_protection(&root->memory, &memcg->memory, recursive_protection);
- }
- 
- static int charge_memcg(struct folio *folio, struct mem_cgroup *memcg,
-diff --git a/mm/page_counter.c b/mm/page_counter.c
-index db20d6452b715..0153f5bb31611 100644
---- a/mm/page_counter.c
-+++ b/mm/page_counter.c
-@@ -262,3 +262,176 @@ int page_counter_memparse(const char *buf, const char *max,
- 
- 	return 0;
- }
-+
-+
-+/*
-+ * This function calculates an individual page counter's effective
-+ * protection which is derived from its own memory.min/low, its
-+ * parent's and siblings' settings, as well as the actual memory
-+ * distribution in the tree.
-+ *
-+ * The following rules apply to the effective protection values:
-+ *
-+ * 1. At the first level of reclaim, effective protection is equal to
-+ *    the declared protection in memory.min and memory.low.
-+ *
-+ * 2. To enable safe delegation of the protection configuration, at
-+ *    subsequent levels the effective protection is capped to the
-+ *    parent's effective protection.
-+ *
-+ * 3. To make complex and dynamic subtrees easier to configure, the
-+ *    user is allowed to overcommit the declared protection at a given
-+ *    level. If that is the case, the parent's effective protection is
-+ *    distributed to the children in proportion to how much protection
-+ *    they have declared and how much of it they are utilizing.
-+ *
-+ *    This makes distribution proportional, but also work-conserving:
-+ *    if one counter claims much more protection than it uses memory,
-+ *    the unused remainder is available to its siblings.
-+ *
-+ * 4. Conversely, when the declared protection is undercommitted at a
-+ *    given level, the distribution of the larger parental protection
-+ *    budget is NOT proportional. A counter's protection from a sibling
-+ *    is capped to its own memory.min/low setting.
-+ *
-+ * 5. However, to allow protecting recursive subtrees from each other
-+ *    without having to declare each individual counter's fixed share
-+ *    of the ancestor's claim to protection, any unutilized -
-+ *    "floating" - protection from up the tree is distributed in
-+ *    proportion to each counter's *usage*. This makes the protection
-+ *    neutral wrt sibling cgroups and lets them compete freely over
-+ *    the shared parental protection budget, but it protects the
-+ *    subtree as a whole from neighboring subtrees.
-+ *
-+ * Note that 4. and 5. are not in conflict: 4. is about protecting
-+ * against immediate siblings whereas 5. is about protecting against
-+ * neighboring subtrees.
-+ */
-+static unsigned long effective_protection(unsigned long usage,
-+					  unsigned long parent_usage,
-+					  unsigned long setting,
-+					  unsigned long parent_effective,
-+					  unsigned long siblings_protected,
-+					  bool recursive_protection)
-+{
-+	unsigned long protected;
-+	unsigned long ep;
-+
-+	protected = min(usage, setting);
-+	/*
-+	 * If all cgroups at this level combined claim and use more
-+	 * protection than what the parent affords them, distribute
-+	 * shares in proportion to utilization.
-+	 *
-+	 * We are using actual utilization rather than the statically
-+	 * claimed protection in order to be work-conserving: claimed
-+	 * but unused protection is available to siblings that would
-+	 * otherwise get a smaller chunk than what they claimed.
-+	 */
-+	if (siblings_protected > parent_effective)
-+		return protected * parent_effective / siblings_protected;
-+
-+	/*
-+	 * Ok, utilized protection of all children is within what the
-+	 * parent affords them, so we know whatever this child claims
-+	 * and utilizes is effectively protected.
-+	 *
-+	 * If there is unprotected usage beyond this value, reclaim
-+	 * will apply pressure in proportion to that amount.
-+	 *
-+	 * If there is unutilized protection, the cgroup will be fully
-+	 * shielded from reclaim, but we do return a smaller value for
-+	 * protection than what the group could enjoy in theory. This
-+	 * is okay. With the overcommit distribution above, effective
-+	 * protection is always dependent on how memory is actually
-+	 * consumed among the siblings anyway.
-+	 */
-+	ep = protected;
-+
-+	/*
-+	 * If the children aren't claiming (all of) the protection
-+	 * afforded to them by the parent, distribute the remainder in
-+	 * proportion to the (unprotected) memory of each cgroup. That
-+	 * way, cgroups that aren't explicitly prioritized wrt each
-+	 * other compete freely over the allowance, but they are
-+	 * collectively protected from neighboring trees.
-+	 *
-+	 * We're using unprotected memory for the weight so that if
-+	 * some cgroups DO claim explicit protection, we don't protect
-+	 * the same bytes twice.
-+	 *
-+	 * Check both usage and parent_usage against the respective
-+	 * protected values. One should imply the other, but they
-+	 * aren't read atomically - make sure the division is sane.
-+	 */
-+	if (!recursive_protection)
-+		return ep;
-+
-+	if (parent_effective > siblings_protected &&
-+	    parent_usage > siblings_protected &&
-+	    usage > protected) {
-+		unsigned long unclaimed;
-+
-+		unclaimed = parent_effective - siblings_protected;
-+		unclaimed *= usage - protected;
-+		unclaimed /= parent_usage - siblings_protected;
-+
-+		ep += unclaimed;
+ 		sii902x->audio.i2s_fifo_sequence[i] |= audio_fifo_id[i] |
+ 			i2s_lane_id[lanes[i]] |	SII902X_TPI_I2S_FIFO_ENABLE;
 +	}
-+
-+	return ep;
-+}
-+
-+
-+/**
-+ * page_counter_calculate_protection - check if memory consumption is in the normal range
-+ * @root: the top ancestor of the sub-tree being checked
-+ * @counter: the page_counter the counter to update
-+ * @recursive_protection: Whether to use memory_recursiveprot behavior.
-+ *
-+ * Calculates elow/emin thresholds for given page_counter.
-+ *
-+ * WARNING: This function is not stateless! It can only be used as part
-+ *          of a top-down tree iteration, not for isolated queries.
-+ */
-+void page_counter_calculate_protection(struct page_counter *root,
-+				       struct page_counter *counter,
-+				       bool recursive_protection)
-+{
-+	unsigned long usage, parent_usage;
-+	struct page_counter *parent = counter->parent;
-+
-+	/*
-+	 * Effective values of the reclaim targets are ignored so they
-+	 * can be stale. Have a look at mem_cgroup_protection for more
-+	 * details.
-+	 * TODO: calculation should be more robust so that we do not need
-+	 * that special casing.
-+	 */
-+	if (root == counter)
-+		return;
-+
-+	usage = page_counter_read(counter);
-+	if (!usage)
-+		return;
-+
-+	if (parent == root) {
-+		counter->emin = READ_ONCE(counter->min);
-+		counter->elow = READ_ONCE(counter->low);
-+		return;
-+	}
-+
-+	parent_usage = page_counter_read(parent);
-+
-+	WRITE_ONCE(counter->emin, effective_protection(usage, parent_usage,
-+			READ_ONCE(counter->min),
-+			READ_ONCE(parent->emin),
-+			atomic_long_read(&parent->children_min_usage),
-+			recursive_protection));
-+
-+	WRITE_ONCE(counter->elow, effective_protection(usage, parent_usage,
-+			READ_ONCE(counter->low),
-+			READ_ONCE(parent->elow),
-+			atomic_long_read(&parent->children_low_usage),
-+			recursive_protection));
-+}
+ 
+ 	sii902x->audio.mclk = devm_clk_get_optional(dev, "mclk");
+ 	if (IS_ERR(sii902x->audio.mclk)) {
 -- 
 2.53.0
 
