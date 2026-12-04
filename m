@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388099;
-	b=hcRDfB19NGFZXAY5CYT02J5W86lKycSFQzLl5WFpXPuF1LQpQNDCoob0bi4VRsFxP3IY
-	 fKYkYhyttIZZPcwHv+iLOfvQb5QrpG1R2EzaEKfm9mxHtWtS8wVjpm6R+J9XMSYvukmc1
-	 fx3Rril6VJHfustv2BscSJu9QQ8+sqo18gtZpryPJv+tSMm7wJ0c16VKklGkIO51r+bJd
-	 pRm4rZI3bpUXHsyMLfbmIu0rwDiR4Jm8kYgIO6rmaSgwLUUBs847nmrNluUACgH874tE5
-	 qbbHvxCEF3bJkqlrWrXZp3x8wrBGXeBuT6Y86gxZgyPNwjawaP/nEgKXHsVs97YbbtA==
+	t=1796388101;
+	b=JSoEeoPUKvm77wpRwEqprDzAsHOWHWktnOJu6gB8srFoC3imjW5KT30pL8TQRvEK4VeM
+	 GLgiAOJAPdPxNxZkTnx4VBBQ4BiBJKXsnBgj95b41BtQnOafGfdFud/v6yCs9+hi5Z6g9
+	 KiSsvODS2YNimbvoKgc4InVZaUoZ9kC+04mRBJyuEEjpEIo6qwMVZeY/x/29XxdqbIl7e
+	 JdcmyR8Y7VsgaC6SjYxdjKa0RiyXZH5HWahU+G0BoHU3DnlMN2Ouce9v6W1SJ64xu9eRg
+	 e28D0V7qX2OfIoasnMScEk2Z7hRXOisscq0s3lYza4XeG9siAuSsiTKRTUxED+4pdkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388101;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/8h5n61mkMs+3r2jrNRfMmBqHnRm7xIVOz/PKzfk+Dk=;
-	b=X4joWg/GYO0A+lfa/QskA4nSkpoQJreZBk27gxlvbwLL2Sz0b5v3s8L6gQlQg7YRddwi
-	 24CfHzLWMLK4fOrK7jYyJhwVHoKQQbb4GqkYx+jEWegDF9PyOui+a45tzxyaIPdYAwY2n
-	 pUPhuJUSEu2LqmcCfRt28zcEBs3Va4KvDzZH77mNSEdYtNzyX2kmSjUxIoixQnJekDMVn
-	 ndcbm022UJlJwLeWlQiSk/BGrgnxLKVZh8aoVGoOuKf6dL5SiEPF94dsgmfOFMS92QSiP
-	 FqvgGzgvUZFnjEJih2jdjoTdcyID/ttyPYr71M6nLnOAehfLbh7HHf6FNo/9ixYEOkQ==
+	bh=r3hyT99DHbO98Qu/MtT5efasvFeFPMTFlf+GXcj3ToE=;
+	b=RmAWBPeMA0HpGoxIgfE1m3pl2i+TwSahmLavt5KLcs5mk4Txs1vjClY9kFUqAIU4wHWV
+	 yGSsdZVPjtTSP5RXtS6XzLwBke1lN2sncwEoEES/bCW3zzCM2EV0lDPyD58ah2Xd6b0/X
+	 yianFNTqctbu7CaKxNndfj/fmYbhtFbykQFbXnwFuGuXDLy6qYa/IsO01ZPSq54SccplZ
+	 IHAOfjIMIGmFC3NbQtlRibKRDQbeQrnTapdfW1EToCrh1EiHPa1Jzv4UT0mebndrOhbzw
+	 uqBmORAdIXlgtFq6/crZmBv9QWmzMpA75D9ktH6G+wS1q4Tsxq4rgKwL3iXa+qTMr1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wSUAsHPg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dZk+wVlK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C52A606A322;
-	Fri,  4 Dec 2026 12:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2683606A322;
+	Fri,  4 Dec 2026 12:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wSUAsHPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC1281F000CE;
-	Fri,  4 Dec 2026 12:41:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dZk+wVlK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 293FF1F000C2;
+	Fri,  4 Dec 2026 12:41:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388099;
-	bh=/8h5n61mkMs+3r2jrNRfMmBqHnRm7xIVOz/PKzfk+Dk=;
+	s=korg; t=1796388101;
+	bh=r3hyT99DHbO98Qu/MtT5efasvFeFPMTFlf+GXcj3ToE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wSUAsHPg54ClPHDDBVq7n1Pk9dX1oqTiyLhXuH/YFXd7jo+WbFgsR+7XWYPu6Tsdp
-	 A06sTEnziVWkibSdCunkXB0ERUfgqjz/pI5kBSswDS5C9HmXC8iEPzHrCUs8lAyb5r
-	 l7AXeIHPpEJKK/aYe6E+UdoisCLsFcKFG1Ri59BQ=
+	b=dZk+wVlKBnjzrgwy8ek1hLKpWIaAP8Ep2q7GKEzHtu/57d7tAVEqeV/zXMxqR9xVr
+	 SThykZQf9sc552mZWmclsrWivfRMiFoIjnS9mFY8XtnN0IUTrEkN5wJfFOaaInRqkK
+	 XOngny8J/4sm8BXeyiH88j5ZNUxgydcyHfgPqcok=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Zi Yan <ziy@nvidia.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Subject: [PATCH 6.1 0482/1059] mm/page_alloc: keep the pagesets of an empty zone
-Date: Fri,  4 Dec 2026 19:00:13 +0900
-Message-ID: <20261204100656.730010098@linuxfoundation.org>
+	Zi Yan <ziy@nvidia.com>
+Subject: [PATCH 6.1 0483/1059] mm/page_alloc: detect zonelist rebuilds from memory hot-add
+Date: Fri,  4 Dec 2026 19:00:14 +0900
+Message-ID: <20261204100656.753972761@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,104 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Gregory Price (Meta) <gourry@gourry.net>
 
-commit 7bfcf81b1cb469bc016fa8e07939c0924b9ff8db upstream.
+commit e5db040c3d09c5d85dda70f736d4d1a6714b741e upstream.
 
-When the last memory of a zone goes offline, zone_pcp_reset() frees
-zone->per_cpu_pageset and zone->per_cpu_zonestats. Nothing waits for those
-who found the zone populated and still use the two pointers. They take
-neither the memory hotplug lock nor any other lock which offline_pages()
-holds, and some of them can sleep:
+The zonelist_update_seq retry was limited to CONFIG_MEMORY_HOTREMOVE,
+presumably because only hot-remove takes zones out of a zonelist.
 
-  CPU0 vmstat_update()                CPU1 offline_pages()
-  refresh_cpu_vm_stats()
-    for_each_populated_zone(zone)
-      pcp = zone->per_cpu_pageset
-      cond_resched()
-                                      adjust_present_page_count()
-                                      zone_pcp_reset(zone)
-                                        free_percpu(zone->per_cpu_pageset)
-      decay_pcp_high(zone, pcp)
-      __this_cpu_write(pcp->expire, 0)
+However, build_zonerefs_node() rewrites the zonelists in place, so
+onlining the first block of a zone shifts the entries that follow it
+in every zonelist containing that zone.  This can cause a spurious
+allocation failure for a __GFP_THISNODE caller.
 
-The same goes for drain_all_pages(NULL), which takes pcp->lock, for
-zone_pcp_update(), show_free_areas() and the readers and writers of the
-zonestats. If the per-cpu memory has got a new owner in the meantime, it
-is corrupted.
+For a node with only ZONE_NORMAL, onlining its first ZONE_MOVABLE block
+rewrites the node's ZONELIST_NOFALLBACK list as:
 
-The pagesets are only freed because setup_zone_pageset() would otherwise
-leak them when the zone gets memory again. Keep them instead and let
-setup_zone_pageset() and zone_pcp_init() use them again, like it is done
-with pgdat->per_cpu_nodestats. Their lists are empty, and their limits
-have been calculated for a zone without memory by the
-init_per_zone_wmark_min() of offline_pages(), which is what
-setup_zone_pageset() would come up with as well.
+  [NORMAL, NULL] -> [MOVABLE, NULL] -> [MOVABLE, NORMAL, NULL]
 
-Fixes: 340175b7d14d ("mm/hotplug: free zone->pageset when a zone becomes empty")
+A concurrent GFP_KERNEL | __GFP_THISNODE allocation can observe the
+intermediate list, skip ZONE_MOVABLE, and find no eligible zone. With
+CONFIG_MEMORY_HOTREMOVE=n, check_retry_zonelist() returns 0 and the
+allocation fails even though the node has free ZONE_NORMAL memory.
+
+Gate the sequence checks on CONFIG_MEMORY_HOTPLUG, which covers every
+configuration that rebuilds zonelists after boot.
+
+Fixes: 3d36424b3b58 ("mm/page_alloc: fix race condition between build_all_zonelists and page allocation")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Link: https://patch.msgid.link/20261101021340.2251928-3-gourry@gourry.net
-Reviewed-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261101021340.2251928-5-gourry@gourry.net
+Acked-by: Zi Yan <ziy@nvidia.com>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/page_alloc.c |   20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ mm/page_alloc.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -7233,6 +7233,10 @@ void __meminit setup_zone_pageset(struct
+@@ -4803,7 +4803,7 @@ static DEFINE_SEQLOCK(zonelist_update_se
+ 
+ static unsigned int zonelist_iter_begin(void)
  {
- 	int cpu;
+-	if (IS_ENABLED(CONFIG_MEMORY_HOTREMOVE))
++	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
+ 		return read_seqbegin(&zonelist_update_seq);
  
-+	/* The zone has been populated before, see zone_pcp_reset(). */
-+	if (zone->per_cpu_pageset != &boot_pageset)
-+		return;
-+
- 	/* Size may be 0 on !SMP && !NUMA */
- 	if (sizeof(struct per_cpu_zonestat) > 0)
- 		zone->per_cpu_zonestats = alloc_percpu(struct per_cpu_zonestat);
-@@ -7295,6 +7299,10 @@ void __init setup_per_cpu_pageset(void)
+ 	return 0;
+@@ -4811,7 +4811,7 @@ static unsigned int zonelist_iter_begin(
  
- static __meminit void zone_pcp_init(struct zone *zone)
+ static unsigned int check_retry_zonelist(unsigned int seq)
  {
-+	/* This initialization only needs to be done once */
-+	if (zone->per_cpu_pageset)
-+		return;
-+
- 	/*
- 	 * per cpu subsystem is not up at this point. The following code
- 	 * relies on the ability of the linker to provide the
-@@ -9540,6 +9548,12 @@ void zone_pcp_enable(struct zone *zone)
- 	mutex_unlock(&pcp_batch_high_lock);
- }
+-	if (IS_ENABLED(CONFIG_MEMORY_HOTREMOVE))
++	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
+ 		return read_seqretry(&zonelist_update_seq, seq);
  
-+/*
-+ * The zone has become empty. Its pagesets and zonestats are not freed: nothing
-+ * keeps somebody who found the zone populated, such as refresh_cpu_vm_stats()
-+ * or drain_all_pages(), from still using them. They are used again when the
-+ * zone gets memory again.
-+ */
- void zone_pcp_reset(struct zone *zone)
- {
- 	int cpu;
-@@ -9550,12 +9564,6 @@ void zone_pcp_reset(struct zone *zone)
- 			pzstats = per_cpu_ptr(zone->per_cpu_zonestats, cpu);
- 			drain_zonestat(zone, pzstats);
- 		}
--		free_percpu(zone->per_cpu_pageset);
--		zone->per_cpu_pageset = &boot_pageset;
--		if (zone->per_cpu_zonestats != &boot_zonestats) {
--			free_percpu(zone->per_cpu_zonestats);
--			zone->per_cpu_zonestats = &boot_zonestats;
--		}
- 	}
- }
- 
+ 	return seq;
 
 
