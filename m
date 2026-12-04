@@ -1,61 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386700;
-	b=cS0FfeiywqFUn3xfjWdyGHu530ss5uGQs6ZRyGcQldeVSxTI3bPmMoXKMB9iku1vOKG6
-	 fKdxqlEgx+KuGjKWBz/OHdmcYUyUiQKo0b0glULcnea7Rbgjfn/3l6Zq7tAOSUs627sQ/
-	 TUjBGKPM7NQETDBoy9yZ3rhj9JN1lAJbhN7CRoKWRkIOm+L6YqPkIssCcvTFvWQKLTq1f
-	 NhQ4PUbg1iSouCM1korzKczMwDw+2qNBcty0AjCLWS65zpZHOhKw3eCJky5aB4hBu8+XS
-	 A1Zf4iwEBKvr/HKXsM9zIGSMothme0wrJcngcwf5tgVNADGBUxoIVLySlQ8j3hofNVQ==
+	t=1796386702;
+	b=n5eGSQsN+9gUKPQeGM9pksJlixtJCMVd8Fh+dbwYrGjXRSjr8X8HgaOJGfeiStzBty8S
+	 85iaG8nmQlfEdjb1nMXV420rFw6D70ZpqU3OBTzPh4UWJ7EmR1AHX39UXCVWJ2IcQlKTU
+	 NNx1ijZyQlCGKJmQmDXXenrBavgpAqfItR1thQSr7PkTHV6RXzhMJ0LT0gYDFCXKz+XSY
+	 X7jBugf2f4ZnXxuPuhU6wk2ohjkwZFeTZmCkw4iTYfdJrwXvettXQy3eKJB5tLI2/Voqn
+	 oIvKZbOrDPGgJtM0JviVSo7250wcCr5vYxC0jsafKy64SIGSd4Innjx6L0kX199qUow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386702;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PulwZNppFnsLHtY9uInDH5z6Rdb8crr/HilTDAXcaqI=;
-	b=C0XLh5flDEu0ytwlTSZmw/A4yh61IqJ10LganPleapQq6v9JZUuFTi7at+4K9gBovEj4
-	 afKEg4GlYEAinf142RaSigL14Hv4p+nQ4kdd1bdisdthY5uea582iPosj2pqaMcbmdAMH
-	 IyMPZDStuv2oEouG4tfQZZeQYmQV1DDFjh1+D3QvlXIXfTu/fa6No47XhAXPzVJ33l6H0
-	 DLwWK6bLymRnXH915CsQ3V38SIAF87+Q309fx245GG0Nag5+UK4+slZSMYz34tufDedbf
-	 p1VLs9rYRAwzmzJKrC13fwleK9Xmw1GocYp7fqkhQ7j0QJNDXi+9qcFQsOpLSgkCodg==
+	bh=aN2AJX8iCeao234iUc9ZneW2YMjMJpvd+3rlwZfknO8=;
+	b=v6tPCmmlAuPneRT1yGT6k6UTrpipK3zydqyM5GyC1s8JJ3ei3aIkewkHvYeMrQhYvSC6
+	 3zO+MfQmFlSnXe9K+v3/Sb39g7KzpBLmQHiHWKzkMJEOfBk0IZuv/h978M5KeI4g9pr8G
+	 Ow1P+YoOCbAyHVU64oMuDFVcATTdybzi13GaR2oyL3PANLV0sMxlVcnBX5sp/BA1ce+ZA
+	 m6E7tE8uUPvIai5f6WSjL8FscpQRM549LrzuKRtw/dfn3xD/+KBju/OCDVHXI1wWbNBrC
+	 SQnWxoD6Mcd0npo9nqdnX/5Azed5fDxxwfYo791BUcqwbOVtmqwA/h0Y66fwB5Bcu6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zk5gIkwl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OVWnQu9p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F22606A322;
-	Fri,  4 Dec 2026 12:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7BA3606A322;
+	Fri,  4 Dec 2026 12:18:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zk5gIkwl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBB4A1F000CE;
-	Fri,  4 Dec 2026 12:18:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OVWnQu9p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3105F1F000C2;
+	Fri,  4 Dec 2026 12:18:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386700;
-	bh=PulwZNppFnsLHtY9uInDH5z6Rdb8crr/HilTDAXcaqI=;
+	s=korg; t=1796386702;
+	bh=aN2AJX8iCeao234iUc9ZneW2YMjMJpvd+3rlwZfknO8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zk5gIkwlvuM/HSXQm26fd4sBbmXVpyhIbyNovj225h0qjBU1gwiUkqxjh4Getshmx
-	 Uunj6cI5x467vmA/ig2PlVRDyVLqOkRqCiUssWm7WLUDNi0blM8kGHpX7by9AVrE7+
-	 O8idh9UWjpv5r1Fj9jFrivQPAzKFJ+eyky3TbUaI=
+	b=OVWnQu9paWa3cPtXjrckUYcxh/gPQw9K9mYgWXd5rLUqAQBEXRkO+JxwbJNIsxy5W
+	 AwV6un5QILbVW1Ivp6pBUfe0mXCr1Hd2bnsYCz8w6kFHZ2VmUcKaoeEMZ3sepZ0m7i
+	 gKZzsI/LwrOISnNoZNGpTiPRkENA+9ilbnfdksSE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ridong Chen <chenridong@xiaomi.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	"Garg, Shivank" <shivankg@amd.com>
-Subject: [PATCH 6.6 1069/1167] mm/migrate: move NR_FILE_THPS on cross-node migration
-Date: Fri,  4 Dec 2026 19:08:16 +0900
-Message-ID: <20261204100730.043380173@linuxfoundation.org>
+	Nathan Chancellor <nathan@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.6 1078/1167] powerpc/xmon: Avoid unsequenced accesses to tsk in show_task()
+Date: Fri,  4 Dec 2026 19:08:25 +0900
+Message-ID: <20261204100730.273699604@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -77,87 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ridong Chen <chenridong@xiaomi.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-commit a2108a958143de74b4e5ddca12b01f05ecd030f9 upstream.
+commit 9ea01307e6c824eb0b8934d95d52bbacae17887d upstream.
 
-When a page cache folio is migrated to another node,
-__folio_migrate_mapping() moves the per-node and per-memcg counters
-that are keyed off the folio's node: NR_FILE_PAGES, NR_SHMEM,
-NR_SHMEM_THPS, NR_SWAPCACHE and NR_FILE_DIRTY.  NR_FILE_THPS is not
-moved, although __filemap_add_folio() charges it to the source node and
-filemap_unaccount_folio() takes it off whatever node the folio lives on
-when it is removed.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in show_task(), which can
+break the build with CONFIG_PPC_WERROR=y / CONFIG_WERROR=y / W=e:
 
-Commit 0b52c420350e ("mm: fix shmem THP counters on migration") added
-the NR_SHMEM_THPS case but not its file-backed counterpart.  Now that
-ext4, xfs, btrfs and erofs can all have PMD-sized page cache folios,
-migrating them via NUMA balancing, mbind(), migratepages, demotion or
-memory offlining leaks FileHugePages on the source node and underflows
-it on the destination, in both /sys/devices/system/node/nodeN/meminfo
-and memory.numa_stat.  The global value is unaffected, which is why this
-went unnoticed.
+  arch/powerpc/xmon/xmon.c:3262:3: error: unsequenced accesses to volatile qualified 'tsk' [-Werror,-Wunsequenced]
+   3261 |         printf("%16px %16lx %16px %6d %6d %c %2d %s\n", tsk,
+        |                                                         ~~~
+   3262 |                 tsk->thread.ksp, tsk->thread.regs,
+        |                 ^
 
-Reproducer, on a 2-node QEMU guest with THP set to "always":
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
+function call is indeterminately sequenced, meaning any side effects in
+the arguments are unsequenced.
 
-  1. read a 256M ext4 file through a MADV_HUGEPAGE mapping while bound
-     to node 0, so its page cache is 128 PMD-sized folios on node 0;
-  2. move the mapping to node 1 with mbind(MPOL_MF_MOVE);
-  3. unmap the file and drop its page cache.
+tsk was made volatile in commit a2305e3de819 ("powerpc: mark local
+variables around longjmp as volatile") to ensure its value in
+show_tasks() was properly restored after returning from a potential
+longjmp(). Aside from that, the value is not being modified through
+other means, so rename the volatile parameter and add a local variable
+named tsk to hold its value throughout show_task(), clearing up the
+warning.
 
-nr_file_hugepages in /sys/devices/system/node/nodeN/vmstat after each
-step (in units of PMD-sized folios):
-
-                    without this patch     with this patch
-                     node0     node1       node0     node1
-  1. cached           128         0         128         0
-  2. migrated         128         0           0       128
-  3. dropped          128         0 (*)       0         0
-
-  (*) the counter has underflowed to -128; negative values read as 0.
-
-Without the patch the 128 folios stay accounted to node 0 forever, and
-every further round adds another 128.  The same happens to the per-memcg
-per-node counter: after step 3, memory.stat of the cgroup shows
-"file_thp 0", while memory.numa_stat still shows
-"file_thp N0=268435456 N1=0".  With the patch both are 0.
-
-Move NR_FILE_THPS together with NR_FILE_PAGES, using the same condition
-filemap_unaccount_folio() uses to take it off, so that THPs in the swap
-cache are left alone.
-
-Link: https://lore.kernel.org/20261025110209.4105994-1-ridong.chen@linux.dev
-Fixes: d68eccad3706 ("mm/filemap: Allow large folios to be added to the page cache")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: "Garg, Shivank" <shivankg@amd.com>
-Cc: <stable@vger.kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: a2305e3de819 ("powerpc: mark local variables around longjmp as volatile")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2199
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261115-xmon-wunsequenced-v1-1-42ae3fe45bf4@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/migrate.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ arch/powerpc/xmon/xmon.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -501,6 +501,10 @@ int folio_migrate_mapping(struct address
- 				__mod_lruvec_state(old_lruvec, NR_SHMEM_THPS, -nr);
- 				__mod_lruvec_state(new_lruvec, NR_SHMEM_THPS, nr);
- 			}
-+		} else if (!folio_test_swapbacked(folio) &&
-+			   folio_test_pmd_mappable(folio)) {
-+			mod_lruvec_state(old_lruvec, NR_FILE_THPS, -nr);
-+			mod_lruvec_state(new_lruvec, NR_FILE_THPS, nr);
- 		}
- #ifdef CONFIG_SWAP
- 		if (folio_test_swapcache(folio)) {
+--- a/arch/powerpc/xmon/xmon.c
++++ b/arch/powerpc/xmon/xmon.c
+@@ -3259,8 +3259,9 @@ memzcan(void)
+ 		printf("%.8lx\n", a - mskip);
+ }
+ 
+-static void show_task(struct task_struct *volatile tsk)
++static void show_task(struct task_struct *volatile vol_tsk)
+ {
++	struct task_struct *tsk = vol_tsk;
+ 	unsigned int p_state = READ_ONCE(tsk->__state);
+ 	char state;
+ 
 
 
