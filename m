@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383731;
-	b=cBGKNdL577e8gKZt8gROFogGhmPbU1xDjoexKQLVn9nS4yjE+rMhU0oROug35sreAk/R
-	 MghzWLZIlZeSnZokaRAZDt+Mobtw2w6eIwTkeWV7oBB2yCoDrqKT+TIP3g9P6HsVyx2G4
-	 NYbPtei2n5zkOkKtKGulCSKP5xA+a6e3+x9Q9hZDUmyNxAVGkI2ynN2XM1ZYW5On+71e1
-	 MHIYJq38Vv0Gp4kumNnWSAc0TOJ5VHehLvjZQBUwBqeQPVguahF1HMS/VQEpTLoVD34iI
-	 vZl/1Kl46pRV8O/f96p69YOKw81ccNKOBysAyjACsDhjD01uh9cn7QXc8Gjv2e1q/8A==
+	t=1796383734;
+	b=lsVhKYtnqxKV+RT8TMzFTJfHVYtNzWxwpWkCPOupKoRn2QyY0HcOVSTj4XXKfdZyiMvY
+	 96lsgOttGjiVHoz4/hx4RB2BzaW77Zvn9VenUwg0TuTajE5Hte4tawx8ltrTHAZoig//H
+	 +l+Tfo2XQUkEa6kDEZmrFn2NRgnAKfsyaz1SISaz/5vtpCo6DHs3uVfIjJukOV/cW0FO6
+	 HYj9VTmuHTOr5eh8DXuvFtMDWu2IRwTiMmFe0whexKIQPsoL8JyEkGnThAdUYdHi/+AEs
+	 x9bxeFmyNJovw+l7AHqOx2rAEwSDdfK2ioxgrH/yXrQbk1qciK7xYkEJvYZ9Bj85MRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383734;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8YyATcHkNmFH8h0DH9CBubvg8yJNEs7nT4GuusiaYqA=;
-	b=k53DXDs03B9CwvsgUK1E4RDpDNOtT6EzxpSKNcecQSRYV0FIl1VSoko9D9wVpKw+obYL
-	 GwPyXa/VwJCo64/UYVM7FjwbCdChiL12Km0efMYgDMDiU43vAqGcUF0wS1ll9FR1r6f4n
-	 qONDIPkY/QVvW0zaVm/lRSROsllxXC4P2oNPQzeBQVgr18HRoR8DfzOV4GGjI+DGj/lO5
-	 /Y1vvdF77xFBqizdMTyEyX2AVjI3wRcTJjt0aQLm+n28zQQzOgjppH4nAsP2Y2kG9m67+
-	 0EULkecpKRsSD+Qe+3iw3EbtLk2vXCTglZowlBPPwmGmxyI9s0l6eSAjQZ+jCniMoYg==
+	bh=2/XDH5KcBN7M9AtjL9cS8f4p5snYM6sJ9treOsN41rE=;
+	b=qn4atBR/HGCiPp16c7SSSsoYwDM5aTe8o8rMMCEJTKP8J2/9feb9/IXO3LvHNiZRkGGb
+	 SwE21kq8BuU05EOQQn0X4qNEX/hh2o1YFUQpb6m2aiGRC7l1xaeonCPE7/ZLvaoo3ONGL
+	 NOO0tD8b1UxXUCsS66OotaoXzKiN6pKcawSa40VwaPecAD1RHzYtDj91xYNNb3COEXvv0
+	 yQwH7UePzoKczVZc8pcgshJ2ayJGKUglRQm6asFSkb88ykGD+u+56lvvbVMaVH0e8cwIS
+	 jEzCIB+IdNCDnxb8Q0jPdJH9052Aj3c9ro59haV1B3xdW3RmVQjlw6CV/iY481IMQrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F2U6YcEt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a9ydHIJy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C59606A322;
-	Fri,  4 Dec 2026 11:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9BF8606A33F;
+	Fri,  4 Dec 2026 11:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F2U6YcEt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D001B1F000C2;
-	Fri,  4 Dec 2026 11:28:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a9ydHIJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93F241F000CE;
+	Fri,  4 Dec 2026 11:28:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383731;
-	bh=8YyATcHkNmFH8h0DH9CBubvg8yJNEs7nT4GuusiaYqA=;
+	s=korg; t=1796383734;
+	bh=2/XDH5KcBN7M9AtjL9cS8f4p5snYM6sJ9treOsN41rE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F2U6YcEtHTFIcfVZTMyDL4BVPHEL4s9b7vi+JUjkwE6slkln+FmVZ1ttbkbASOsR+
-	 +bYgbzzMTxMUGcongOQppruLO4b0SRENvIkCcdKdL/ZEvjvF6adQ0WqrEUsdQxFH3Z
-	 rCRew7oFjzjfCVI4hg8spT7wASPZFfiRzR0x1FbU=
+	b=a9ydHIJyLxUg6m0sY/fpQAffr7psj7UW1fjrzQUDPN1w3sQeEn1q6z7QnLGHsMvxT
+	 9dBk6pypvgXnk3dR1pJkXwitDKbZi6FOZC9Ggc5oe68AiCbVGqMWsbWXx/mM1ofyZl
+	 Tu18mGUeJFZjdJXP6ip0dATcUyF3elF+KCXxXvr0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>,
+	Jaeyeong Lee <finpiler@protonmail.com>,
 	Zack Rusin <zack.rusin@broadcom.com>
-Subject: [PATCH 6.12 346/555] drm/vmwgfx: do not hand the embedded sg_table to the PRIME core
-Date: Fri,  4 Dec 2026 19:06:29 +0900
-Message-ID: <20261204100623.183957584@linuxfoundation.org>
+Subject: [PATCH 6.12 347/555] drm/vmwgfx: Erase the detached resource entry on resource release
+Date: Fri,  4 Dec 2026 19:06:30 +0900
+Message-ID: <20261204100623.216307014@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,85 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: Jaeyeong Lee <finpiler@protonmail.com>
 
-commit 030e6d11d3e5eb7328f7a3e8177737a4b1c30654 upstream.
+commit c4b134969ce350cdd4e726b5102b85b8a2d6fad5 upstream.
 
-vmw_gem_object_get_sg_table() returns vmw_tt->vsgt.sgt when the buffer
-object has already been DMA mapped.  vmw_ttm_map_dma() sets that field
-to &vmw_tt->sgt, which is a member embedded inside the struct
-vmw_ttm_tt allocation and not a table of its own.
+vmw_bo_add_detached_resource() stores a raw struct vmw_resource pointer in
+bo->detached_resources without taking a reference on the resource, and the
+only place that erases the entry again is vmw_resource_mob_attach(). A
+resource that is never validated, and therefore never attached to its
+backing mob, keeps its entry until the buffer object itself is destroyed.
 
-The core owns whatever .get_sg_table returns.  drm_gem_map_dma_buf()
-takes the table and drm_gem_unmap_dma_buf() destroys it in full:
+vmw_resource_release() detaches the resource from the mob RB tree and drops
+its reference on the backing buffer object, but leaves the
+detached_resources entry in place. Userspace can hold an independent GEM
+handle on that buffer object, either because DRM_VMW_GB_SURFACE_CREATE
+returned one in rep.buffer_handle, or because DRM_VMW_GB_SURFACE_REF minted
+one with drm_gem_handle_create(). The buffer object then outlives the
+surface while still holding a pointer to freed memory.
 
-	dma_unmap_sgtable(attach->dev, sgt, dir, DMA_ATTR_SKIP_CPU_SYNC);
-	sg_free_table(sgt);
-	kfree(sgt);
+Any later surface lookup for that buffer object dereferences it:
 
-Both are ops of drm_gem_prime_dmabuf_ops, so the core ends up calling
-kfree() on &vmw_tt->sgt, which is not the start of an allocation.  The
-preceding sg_free_table() also destroys a scatterlist that vmwgfx still
-considers its own and frees again from vmw_ttm_unmap_dma().
+  vmw_prime_handle_to_fd()
+    vmw_lookup_surface_handle_for_buffer()
+      vmw_lookup_user_surface_for_buffer()
+        vmw_bo_surface()
+          res->func->res_type		<-- use-after-free read
 
-drm_gem_unmap_dma_buf() runs from dma_buf_detach(), including the
-importer's error path, so a failed import is enough to reach it:
-exporting a bound buffer with DRM_IOCTL_PRIME_HANDLE_TO_FD and
-importing it on a second DRM device with DRM_IOCTL_PRIME_FD_TO_HANDLE
-is sufficient.  Both ioctls are DRM_RENDER_ALLOW.
+vmw_bo_surface() walks detached_resources before the mob RB tree, so the
+stale entry is matched first. The kref_get_unless_zero() in
+vmw_lookup_user_surface_for_buffer() does not help here: it runs after
+the dereference, and struct vmw_user_surface is freed with kfree_rcu()
+on a slab that is not SLAB_TYPESAFE_BY_RCU, so the memory is handed out
+to unrelated allocations once the grace period elapses.
 
-Observed on 6.12.101 with KASAN, as uid 65534:
+A sequence that reaches this from userspace is to create a guest-backed
+surface with drm_vmw_surface_flag_create_buffer, never validate it,
+release it with DRM_VMW_UNREF_SURFACE, and then call
+DRM_IOCTL_PRIME_HANDLE_TO_FD on the buffer handle returned by the create
+ioctl. All of the ioctls involved are DRM_RENDER_ALLOW.
 
-  BUG: KASAN: invalid-free in drm_gem_unmap_dma_buf+0xb3/0xf0
-  Free of addr ffff888008290450 by task poc_mm04_sgtabl/321
-  CPU: 1 UID: 65534 PID: 321 Comm: poc_mm04_sgtabl Not tainted 6.12.101 #4
-   kasan_report_invalid_free+0x94/0xc0
-   check_slab_allocation+0x116/0x120
-   kfree+0x103/0x360
-   drm_gem_unmap_dma_buf+0xb3/0xf0
-   dma_buf_detach+0x165/0x510
-   drm_gem_prime_import_dev+0x33e/0x430
-  which belongs to the cache kmalloc-192 of size 192
-  The buggy address is located 80 bytes inside of
-   144-byte region [ffff888008290400, ffff888008290490)
+Erase the entry next to the existing vmw_resource_mob_detach() call, so
+that a released resource is removed from both containers, mirroring what
+vmw_resource_mob_attach() does. The dumb buffer teardown path in
+vmw_bo_free() clears res->guest_memory_bo before dropping its surface
+reference, so it does not reach this code and is unaffected.
 
-80 is offsetof(struct vmw_ttm_tt, sgt) and 144 is sizeof(struct
-vmw_ttm_tt), which identifies the freed pointer as the embedded member.
-
-Always return a table the core can own, as the other drivers do.
-Reusing the cached representation would require copying it into a
-freshly allocated sg_table, never returning the alias.
-
-Fixes: 8afa13a0583f ("drm/vmwgfx: Implement DRIVER_GEM")
+Fixes: d6667f0ddf46 ("drm/vmwgfx: Fix handling of dumb buffers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Signed-off-by: Jaeyeong Lee <finpiler@protonmail.com>
 Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
+[zack: rebased; dropped the v7.2-rc4 analysis note from the commit message]
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20260923122601.438892-1-qwe.aldo@gmail.com
+Link: https://patch.msgid.link/20260725143859.797134-1-finpiler@protonmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_gem.c |   11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_resource.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
-@@ -73,10 +73,13 @@ static struct sg_table *vmw_gem_object_g
- 	struct vmw_ttm_tt *vmw_tt =
- 		container_of(bo->ttm, struct vmw_ttm_tt, dma_ttm);
- 
--	if (vmw_tt->vsgt.sgt)
--		return vmw_tt->vsgt.sgt;
--
--	return drm_prime_pages_to_sg(obj->dev, vmw_tt->dma_ttm.pages, vmw_tt->dma_ttm.num_pages);
-+	/*
-+	 * Do not return &vmw_tt->sgt: the core owns what this returns and
-+	 * drm_gem_unmap_dma_buf() sg_free_table()s and kfree()s it, but that
-+	 * sg_table is embedded in the vmw_ttm_tt allocation.
-+	 */
-+	return drm_prime_pages_to_sg(obj->dev, vmw_tt->dma_ttm.pages,
-+				     vmw_tt->dma_ttm.num_pages);
- }
- 
- static int vmw_gem_vmap(struct drm_gem_object *obj, struct iosys_map *map)
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_resource.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_resource.c
+@@ -138,6 +138,7 @@ static void vmw_resource_release(struct
+ 		}
+ 		res->guest_memory_dirty = false;
+ 		vmw_resource_mob_detach(res);
++		vmw_bo_del_detached_resource(res->guest_memory_bo, res);
+ 		if (res->dirty)
+ 			res->func->dirty_free(res);
+ 		if (res->coherent)
 
 
