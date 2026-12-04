@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385165;
-	b=HhnM1+vmPmFYg5WWscirJM8VMwS+xw8msPy0F3Y3joOoYOwctW8YoYoAqQ9GpczXXyzM
-	 K0lNq9o5ZETRUSPhZGz00oCrtf0wVN3wFcgMsq0uFJM+Y6htl4/TqKB8ElDYW3tC/f+Lh
-	 iAuVHcHuJGRE3zRiLEALCus2dMfiChNulkR2nwezZl1sVA2ryjilvrPycO+qFPqQauEiM
-	 5JDIPXjHs7W+i8jSQwVzY2g9si3/XC+wZuAbC0edcA7ctaWVl2gYlcZTFFSmaQbCof1H3
-	 ssUs1mhoZogoHwQq6gCk19Yk/Y1lzjk9EjkGcVHo1wKLvN1JasmFcjMDOcAITXqrTAg==
+	t=1796385167;
+	b=0gLuDk6B+9GhuZmXcRJcUQqdJ9htVxTShPwLzVp+JTLCxbISvtAQJwvA7s4Y3zVDOQuJ
+	 8DyX4qjDj/y6W7b9ps74BdupvPhNiuNZQhX3DO+spdN/n8ELrTe3wKotvGemnOYGKtmua
+	 cx9Hi9Yu3XqxGZsuxIpHqM73ZPkzT/Wj2ELDMGjWuilZzOhbVqqP3t7Puzlk81pOWUgWt
+	 8mKVraIsouldPXQUKZ1VNt2G61xQzMOavcEz2dME85VUHWsOByM9S7NbC4RPliBzD9Tmx
+	 7QrttQZgFYdzp2SBEC0KDfH0n6Myq2HO0Qo+MuHgK2A08ZeW15osDUwTShXPY/1h30A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385167;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pgwBNvAcQNIC6ksvRj8pPw3frffdri58IdDNTrUf8wE=;
-	b=Q/rtak6UuTPAF20ndhPuqx1JQrWhUBm74zCauBl5k5DLGLzg3n28I/EIdiYdStc7Aq0O
-	 BGDppWG97oOoYE1CK7BB1hzk+Z5ipX4WGRtNyXrgoNk1012+csJww7LOaGgpqrh/1UFFx
-	 8oQFSFuW7/JFr+zb3tBXzarAvoKemxv+uA2r/36S7ryGUDBVhN3xBCXIlX4lxSGmBxQCH
-	 GnPe7CFLQ+iT9gimNZ/nmGtqbT/KFVel5BPH1hQCxBWk1uPefmDRNGgNuPsDEa4MlvyC3
-	 yLb+eRQiHPv84/1LFrjbsX+iMaVwrAUcV58hAJ9c0Au+3eKYPigQrrtHul4BXnp1kJg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0p8liSqL077EO2CGRFUq4s8xzHAAhRVde8lZTMnH6rU=;
+	b=Yat4CEdUeTXzzOtMJrQPcd3OTyeY1u6f4IrxBpA8wojeyyPSg/WEZm4MXCKRboxZLM+K
+	 vmMTS0TfK0i8iOAJblakC6WhOOk4IN+nNoBsG/uO+KqWvy7DsSUaLIH70LXI682WC1XzL
+	 lKDhkx8rHZvsVJ9Ot6QcKk7l9ISoVNzsbkkN9lV3+VbvrDzIgh86qqK2N5y0BYXskZe9g
+	 rgMc2r+/KjBgGt6aIHkeR7DR4fJsFzFOFYeVJEL44Vv6HmRbLkV3FrgV3wSteKsBKoyRD
+	 M8gT5pocH01J56PfzXUEcgkbj9dyktYBc3Gy6M0rYNJpj05xr6eVwhfI+DWJYGjNAcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jjNsuLx7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1QUG/wLE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D2B606A32C;
-	Fri,  4 Dec 2026 11:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526F4606A322;
+	Fri,  4 Dec 2026 11:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jjNsuLx7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE7F1F000C2;
-	Fri,  4 Dec 2026 11:52:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1QUG/wLE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD19E1F000C2;
+	Fri,  4 Dec 2026 11:52:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385164;
-	bh=pgwBNvAcQNIC6ksvRj8pPw3frffdri58IdDNTrUf8wE=;
+	s=korg; t=1796385167;
+	bh=0p8liSqL077EO2CGRFUq4s8xzHAAhRVde8lZTMnH6rU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jjNsuLx77gyG2NSymPjluFxvmSdvZ9l3LmQsZF734iSc8gJQ1Ee0P8BIHcNP5EY2C
-	 dG36VVCaAmi/i8IfrHngXj8uTQkOBaTPQ9q9ShtTPVcqzgrIlTflz3+U8cbez2P4aH
-	 iqWgX+NYtORDnmzPCqjjf2FvvpEdTDThaJQPMbdM=
+	b=1QUG/wLEAbd4ZsRsi25WQot3cQUMKM8EPlLYalXN1U0A2qoOeJvkDs7krvGOgwvHf
+	 i5dbbjUlUhOzfoRjriIrlHoSg/0fRKHKcd1EtCu2XD9FKh4LNYZep6/2yR2spR9/QP
+	 piX08BK/8ci+AR6HDqLQpSXL+yB71oR1L2NC6prQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Hilliard <james.hilliard1@gmail.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0444/1167] xsk: freeze deferred pool teardown without blocking unregister
-Date: Fri,  4 Dec 2026 18:57:51 +0900
-Message-ID: <20261204100713.582016162@linuxfoundation.org>
+Subject: [PATCH 6.6 0445/1167] net: bcmasp: fix network filter lookup and wake filter pair allocation
+Date: Fri,  4 Dec 2026 18:57:52 +0900
+Message-ID: <20261204100713.607058874@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -65,188 +62,233 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit fece8420e76fe53ee84f0439f18d026b4c7641da ]
+[ Upstream commit fa1459375794f14fb65039cd19c9398d759b491e ]
 
-Deferred pool destruction calls ndo_bpf() under RTNL. system_wq is
-not frozen during system sleep, so that callback can run after a
-device has suspended and gated its clocks. Use system_freezable_wq
-so running destruction finishes before device suspend and new work
-waits until process thaw.
+In bcmasp_netfilt_get_init(), when looking up an existing filter (!init)
+for a specified location, if the filter at loc was not claimed, the
+previous loop continued searching higher indices and could return an
+arbitrary unrelated filter belonging to the port. This caused flow get or
+delete operations on an empty rule location to return or delete an
+unintended filter.
 
-Keep assigned pools visible to NETDEV_UNREGISTER independently of
-the socket list. A released socket has already left that list, but
-its final pool put can queue destruction after workqueues freeze.
-A resume-time unregister would then wait for a device reference
-whose release cannot run until the resume completes.
+Fix this by checking only the requested location on lookup and rejecting
+RX_CLS_LOC_ANY when !init. In addition, harden wake filter allocation
+and release by ensuring wake filter pair searches stay on even boundaries
+where both entries are free, checking that loc + 1 is free for positioned
+wake filters, and validating parity and bounds on release.
 
-Track assigned pools per netdev with netdev operations locking and detach
-remaining pools after the notifier socket walk, including copy-mode pools.
-This also covers leased queues without scanning pools from unrelated
-devices or network namespaces. Remove the entry on assignment failure and
-normal teardown. The deferred worker still owns the pool and later observes
-the cleared device pointer, avoiding a second driver detach or put.
-
-The lifetime problem was identified by code inspection of the deferred
-release and system-sleep paths.
-
-Fixes: 1c1efc2af158 ("xsk: Create and free buffer pool independently from umem")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
-Acked-by: Stanislav Fomichev <sdf@fomichev.me>
-Link: https://patch.msgid.link/20261014-xsk-suspend-teardown-v4-1-27795582e4a3@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Replaced netdev ops locking calls with RTNL equivalents (ASSERT_RTNL() in the helpers, no lock/unlock pair), since this tree lacks netdev_lock_ops() and relies on RTNL. ]
+Fixes: c5d511c49587 ("net: bcmasp: Add support for wake on net filters")
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Link: https://patch.msgid.link/20261013204439.3494046-7-florian.fainelli@broadcom.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/netdevice.h   |  5 +++++
- include/net/xsk_buff_pool.h |  3 +++
- net/xdp/xsk.c               |  5 +++++
- net/xdp/xsk_buff_pool.c     | 44 ++++++++++++++++++++++++++++++++-----
- 4 files changed, 51 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/broadcom/asp2/bcmasp.c | 119 +++++++++++---------
+ 1 file changed, 68 insertions(+), 51 deletions(-)
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 61f1a64b72293..87f4e1f6e435a 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -2431,6 +2431,11 @@ struct net_device {
- 	/* protected by rtnl_lock */
- 	struct bpf_xdp_entity	xdp_state[__MAX_XDP_MODE];
- 
-+#ifdef CONFIG_XDP_SOCKETS
-+	/** @xsk_pools: assigned AF_XDP pools, ops protected */
-+	struct hlist_head	xsk_pools;
-+#endif
-+
- 	u8 dev_addr_shadow[MAX_ADDR_LEN];
- 	netdevice_tracker	linkwatch_dev_tracker;
- 	netdevice_tracker	watchdog_dev_tracker;
-diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index d3a109a79a1d6..67801913fdb27 100644
---- a/include/net/xsk_buff_pool.h
-+++ b/include/net/xsk_buff_pool.h
-@@ -47,6 +47,8 @@ struct xsk_buff_pool {
- 	struct device *dev;
- 	struct net_device *netdev;
- 	struct list_head xsk_tx_list;
-+	/* Assigned pools, including deferred releases; ops protected. */
-+	struct hlist_node dev_node;
- 	/* Protects modifications to the xsk_tx_list */
- 	spinlock_t xsk_tx_list_lock;
- 	refcount_t users;
-@@ -111,6 +113,7 @@ bool xp_put_pool(struct xsk_buff_pool *pool);
- void xp_clear_dev(struct xsk_buff_pool *pool);
- void xp_add_xsk(struct xsk_buff_pool *pool, struct xdp_sock *xs);
- void xp_del_xsk(struct xsk_buff_pool *pool, struct xdp_sock *xs);
-+void xp_clear_dev_all(struct net_device *dev);
- 
- /* AF_XDP, and XDP core. */
- void xp_free(struct xdp_buff_xsk *xskb);
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 95944ad2eaae6..6fa2320f751c7 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -1618,6 +1618,11 @@ static int xsk_notifier(struct notifier_block *this,
- 			mutex_unlock(&xs->mutex);
- 		}
- 		mutex_unlock(&net->xdp.lock);
-+		/*
-+		 * A released socket is no longer on xdp.list. Its pool can still
-+		 * hold a device reference on the frozen release workqueue.
-+		 */
-+		xp_clear_dev_all(dev);
- 		break;
- 	}
- 	return NOTIFY_DONE;
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index e4261004c2c9d..1395dc3f4640d 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -189,6 +189,11 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 	pool->cached_need_wakeup = XDP_WAKEUP_TX;
- 
- 	dev_hold(netdev);
-+	/*
-+	 * Socket removal precedes the final pool put. Keep the pool visible to
-+	 * NETDEV_UNREGISTER even while release work is waiting for process thaw.
-+	 */
-+	hlist_add_head(&pool->dev_node, &netdev->xsk_pools);
- 
- 	if (force_copy)
- 		/* For copy-mode, we are done. */
-@@ -244,6 +249,8 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 	if (err) {
- 		pool->umem->flags = umem_flags;
- 		xsk_clear_pool_at_qid(netdev, queue_id);
-+		hlist_del(&pool->dev_node);
-+		pool->netdev = NULL;
- 		dev_put(netdev);
- 	}
- 	return err;
-@@ -270,15 +277,36 @@ int xp_assign_dev_shared(struct xsk_buff_pool *pool, struct xdp_sock *umem_xs,
- 	return xp_assign_dev(pool, dev, queue_id, flags);
+diff --git a/drivers/net/ethernet/broadcom/asp2/bcmasp.c b/drivers/net/ethernet/broadcom/asp2/bcmasp.c
+index a419e71608872..d18e46b9d32d3 100644
+--- a/drivers/net/ethernet/broadcom/asp2/bcmasp.c
++++ b/drivers/net/ethernet/broadcom/asp2/bcmasp.c
+@@ -494,6 +494,13 @@ static int bcmasp_netfilt_wr_to_hw(struct bcmasp_priv *priv,
+ 	return 0;
  }
  
--void xp_clear_dev(struct xsk_buff_pool *pool)
-+static void __xp_clear_dev(struct xsk_buff_pool *pool)
++static bool bcmasp_netfilt_is_companion(struct bcmasp_priv *priv, int i)
++{
++	return i > 0 && (i % 2) &&
++	       priv->net_filters[i].wake_filter &&
++	       priv->net_filters[i - 1].wake_filter;
++}
++
+ void bcmasp_netfilt_suspend(struct bcmasp_intf *intf)
  {
--	if (!pool->netdev)
--		return;
-+	struct net_device *netdev = pool->netdev;
+ 	struct bcmasp_priv *priv = intf->parent;
+@@ -507,9 +514,7 @@ void bcmasp_netfilt_suspend(struct bcmasp_intf *intf)
+ 		    priv->net_filters[i].port != intf->port)
+ 			continue;
  
-+	ASSERT_RTNL();
- 	xp_disable_drv_zc(pool);
--	xsk_clear_pool_at_qid(pool->netdev, pool->queue_id);
--	dev_put(pool->netdev);
-+	xsk_clear_pool_at_qid(netdev, pool->queue_id);
-+	hlist_del(&pool->dev_node);
- 	pool->netdev = NULL;
-+	dev_put(netdev);
-+}
+-		if (i > 0 && (i % 2) &&
+-		    priv->net_filters[i].wake_filter &&
+-		    priv->net_filters[i - 1].wake_filter)
++		if (bcmasp_netfilt_is_companion(priv, i))
+ 			continue;
+ 
+ 		ret = bcmasp_netfilt_wr_to_hw(priv, &priv->net_filters[i]);
+@@ -539,9 +544,7 @@ int bcmasp_netfilt_get_all_active(struct bcmasp_intf *intf, u32 *rule_locs,
+ 		    priv->net_filters[i].port != intf->port)
+ 			continue;
+ 
+-		if (i > 0 && (i % 2) &&
+-		    priv->net_filters[i].wake_filter &&
+-		    priv->net_filters[i - 1].wake_filter)
++		if (bcmasp_netfilt_is_companion(priv, i))
+ 			continue;
+ 
+ 		if (j == *rule_cnt)
+@@ -566,9 +569,7 @@ int bcmasp_netfilt_get_active(struct bcmasp_intf *intf)
+ 			continue;
+ 
+ 		/* Skip over a wake filter pair */
+-		if (i > 0 && (i % 2) &&
+-		    priv->net_filters[i].wake_filter &&
+-		    priv->net_filters[i - 1].wake_filter)
++		if (bcmasp_netfilt_is_companion(priv, i))
+ 			continue;
+ 
+ 		cnt++;
+@@ -590,6 +591,9 @@ bool bcmasp_netfilt_check_dup(struct bcmasp_intf *intf,
+ 		    priv->net_filters[i].port != intf->port)
+ 			continue;
+ 
++		if (bcmasp_netfilt_is_companion(priv, i))
++			continue;
 +
-+void xp_clear_dev(struct xsk_buff_pool *pool)
-+{
-+	struct net_device *netdev = pool->netdev;
-+
-+	if (!netdev)
-+		return;
-+
-+	__xp_clear_dev(pool);
-+}
-+
-+void xp_clear_dev_all(struct net_device *dev)
-+{
-+	struct xsk_buff_pool *pool;
-+	struct hlist_node *next;
-+
-+	ASSERT_RTNL();
-+	hlist_for_each_entry_safe(pool, next, &dev->xsk_pools, dev_node)
-+		__xp_clear_dev(pool);
+ 		cur = &priv->net_filters[i].fs;
+ 
+ 		if (cur->flow_type != fs->flow_type ||
+@@ -642,7 +646,7 @@ bool bcmasp_netfilt_check_dup(struct bcmasp_intf *intf,
  }
  
- static void xp_release_deferred(struct work_struct *work)
-@@ -316,7 +344,11 @@ bool xp_put_pool(struct xsk_buff_pool *pool)
+ /* If no network filter found, return open filter.
+- * If no more open filters return NULL
++ * If no more open filters return error.
+  */
+ struct bcmasp_net_filter *bcmasp_netfilt_get_init(struct bcmasp_intf *intf,
+ 						  u32 loc, bool wake_filter,
+@@ -652,45 +656,55 @@ struct bcmasp_net_filter *bcmasp_netfilt_get_init(struct bcmasp_intf *intf,
+ 	struct bcmasp_priv *priv = intf->parent;
+ 	int i, open_index = -1;
  
- 	if (refcount_dec_and_test(&pool->users)) {
- 		INIT_WORK(&pool->work, xp_release_deferred);
--		schedule_work(&pool->work);
-+		/*
-+		 * Teardown calls ndo_bpf(), which may need powered hardware.
-+		 * RTNL alone does not exclude the device's system PM callbacks.
-+		 */
-+		queue_work(system_freezable_wq, &pool->work);
- 		return true;
+-	/* Check whether we exceed the filter table capacity */
++	if (!init) {
++		if (loc == RX_CLS_LOC_ANY || loc >= NUM_NET_FILTERS)
++			return ERR_PTR(-EINVAL);
++
++		if (priv->net_filters[loc].claimed &&
++		    priv->net_filters[loc].port == intf->port &&
++		    !bcmasp_netfilt_is_companion(priv, loc))
++			return &priv->net_filters[loc];
++
++		return ERR_PTR(-ENOENT);
++	}
++
+ 	if (loc != RX_CLS_LOC_ANY && loc >= NUM_NET_FILTERS)
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	/* If the filter location is busy (already claimed) and we are initializing
+ 	 * the filter (insertion), return a busy error code.
+ 	 */
+-	if (loc != RX_CLS_LOC_ANY && init && priv->net_filters[loc].claimed)
+-		return ERR_PTR(-EBUSY);
+-
+-	/* We need two filters for wake-up, so we cannot use an odd filter */
+-	if (wake_filter && loc != RX_CLS_LOC_ANY && (loc % 2))
+-		return ERR_PTR(-EINVAL);
+-
+-	/* Initialize the loop index based on the desired location or from 0 */
+-	i = loc == RX_CLS_LOC_ANY ? 0 : loc;
+-
+-	for ( ; i < NUM_NET_FILTERS; i++) {
+-		/* Found matching network filter */
+-		if (!init &&
+-		    priv->net_filters[i].claimed &&
+-		    priv->net_filters[i].hw_index == i &&
+-		    priv->net_filters[i].port == intf->port)
+-			return &priv->net_filters[i];
+-
+-		/* If we don't need a new filter or new filter already found */
+-		if (!init || open_index >= 0)
+-			continue;
+-
+-		/* Wake filter conslidates two filters to cover more bytes
+-		 * Wake filter is open if...
+-		 * 1. It is an even filter
+-		 * 2. The current and next filter is not claimed
+-		 */
+-		if (wake_filter && !(i % 2) && !priv->net_filters[i].claimed &&
+-		    !priv->net_filters[i + 1].claimed)
+-			open_index = i;
+-		else if (!priv->net_filters[i].claimed)
+-			open_index = i;
++	if (loc != RX_CLS_LOC_ANY) {
++		if (priv->net_filters[loc].claimed)
++			return ERR_PTR(-EBUSY);
++
++		/* We need two filters for wake-up, so we cannot use an odd filter */
++		if (wake_filter) {
++			if ((loc % 2) || loc + 1 >= NUM_NET_FILTERS)
++				return ERR_PTR(-EINVAL);
++			if (priv->net_filters[loc + 1].claimed)
++				return ERR_PTR(-EBUSY);
++		}
++		open_index = loc;
++	} else {
++		for (i = 0; i < NUM_NET_FILTERS; i++) {
++			/* Wake filter consolidates two filters to cover more bytes.
++			 * Wake filter is open if:
++			 * 1. It is an even filter
++			 * 2. The current and next filter is not claimed
++			 */
++			if (wake_filter) {
++				if (!(i % 2) && (i + 1 < NUM_NET_FILTERS) &&
++				    !priv->net_filters[i].claimed &&
++				    !priv->net_filters[i + 1].claimed) {
++					open_index = i;
++					break;
++				}
++			} else if (!priv->net_filters[i].claimed) {
++				open_index = i;
++				break;
++			}
++		}
  	}
  
+ 	if (open_index >= 0) {
+@@ -698,16 +712,18 @@ struct bcmasp_net_filter *bcmasp_netfilt_get_init(struct bcmasp_intf *intf,
+ 		nfilter->claimed = true;
+ 		nfilter->port = intf->port;
+ 		nfilter->hw_index = open_index;
+-	}
+ 
+-	if (wake_filter && open_index >= 0) {
+-		/* Claim next filter */
+-		priv->net_filters[open_index + 1].claimed = true;
+-		priv->net_filters[open_index + 1].wake_filter = true;
+-		nfilter->wake_filter = true;
++		if (wake_filter) {
++			/* Claim next filter */
++			priv->net_filters[open_index + 1].claimed = true;
++			priv->net_filters[open_index + 1].wake_filter = true;
++			priv->net_filters[open_index + 1].hw_index = open_index + 1;
++			priv->net_filters[open_index + 1].port = intf->port;
++			nfilter->wake_filter = true;
++		}
+ 	}
+ 
+-	return nfilter ? nfilter : ERR_PTR(-EINVAL);
++	return nfilter ? nfilter : ERR_PTR(-ENOSPC);
+ }
+ 
+ void bcmasp_netfilt_release(struct bcmasp_intf *intf,
+@@ -715,7 +731,8 @@ void bcmasp_netfilt_release(struct bcmasp_intf *intf,
+ {
+ 	struct bcmasp_priv *priv = intf->parent;
+ 
+-	if (nfilt->wake_filter) {
++	if (nfilt->wake_filter && !(nfilt->hw_index % 2) &&
++	    nfilt->hw_index + 1 < NUM_NET_FILTERS) {
+ 		memset(&priv->net_filters[nfilt->hw_index + 1], 0,
+ 		       sizeof(struct bcmasp_net_filter));
+ 	}
 -- 
 2.53.0
 
