@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387335;
-	b=W87NofDclajORVij7pWPwFgbNMp67l3u+d7jyqUKSCI4IMTQPqOH5EUhJaajwPXmGjc+
-	 6K5ad88VpA8SVc7Joj917CvxckIm1B7jl0GSSnPYl3lABUC7vgMduG1n1pvEbJRCftcHf
-	 oIf7spU1M/W3YTt+TRunf9dzoN+ZqGEjvFJjFYzum4OlJ3kC+HEdF0X+T16BOcRl/45vQ
-	 Mz6YinCh0jxO+9RbUT6mpmLx081T5xS4ra13rJe2ecyljI+jOgMeBkUfF4NG2Ps5zIRIZ
-	 IxTeMskPz5x3C7PgMEDPSqaojrq/YXAtqLbJxllUg6rqnixJl6xzOOsy44C/M5fo49A==
+	t=1796387337;
+	b=Ytrewh26ZXDXDjkX8F2TfA0+ycz2qWjep52awMkPog0U1bbcQ22hHCVsabl27Eer522d
+	 nIQQefWup9Qhu4A4dcPYLLG3Na8TrC1IxmLpjYQ7IM1Ktxfiz07Tdh1Bf2igSi5++KhPZ
+	 rDXQXcIxxdZrsXdP66pd0Af7rLSc2SjR3Dpyt1lVa2DC7dcV5oNnSXDHrEU/mUbTtZYhg
+	 Kivt19E52+d4uPvTIedeOHkeROvPh/BSv3egMj7y29YcrgY3ir3kubs9eGOE3U2tULlbe
+	 FIu/V37wDG4/t3T2IgioGPvdcSvbWkaBkkLIfpr98J+qtBpMjJXV8zAsu0fsm6/f4WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387337;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a3OUwsDBhUsOnI8K5+0+1rr5wCDxl8kwDULiEtRhe+Y=;
-	b=wRPT6h8bOKfYg/+YtI+h7nPWXOSmizbsh5EBAVHsUyii3gBCa4oKgDNzZYsShjvzqxLI
-	 1prAF1fHRgb4wxfTDkK3Qf69BQmAC/4VIwo4JFbCQ1l4vMOXFBVQbjqvRdv6E1DzmpjUd
-	 EWMplvCE2xYPIwyVv6x9DJ8KjWwCiCPmQDtOv3HzVnMKr6Lox6bCxguelEinW/HqQF/ck
-	 WmPP1cm85BRJznV1kA2t9Q8jmXRRLo9Od4aK/CzccsDElgpTZqgPBBZ6AprDec7rpoTWB
-	 +9KceKpAxkyNRiU+9fhr0lHemzA/K+YNa03zxiP8X5dq45LFyUea1YWVzr2sOaa8+NQ==
+	bh=5tJGdRqYsRtdvo+YtsmgtWcFrV5tQPdzWPPUn3hAnsk=;
+	b=btUx6XVvbBk+llX9n19BDekIloT7jzZ1IaX1aOP75B+d35WnGh39i7TGsvAUqGmJ6EeV
+	 Vfm/NS1qfdY7irA7nsaKehfDq6H7Pyirld0zFTQZ3L9o5Y7be7iZLmRYtvf60MMu27EId
+	 /VEvl6KYzk2I401KsyDjxGAAjifaRAAidI1YJGRpoCVnHxefDdNKm3AZb2ptNAzpUDT4K
+	 gBPJmiYOfTjvblhlfpjBrBjdIXNB6n4EwFYOAKy3amYojtLGJJin6wbdBLfWsQujy9Nit
+	 Hjy0EgM4Nd1Ppn6v5xjijO5kDqD1hde+StjiQ5gdR6M2EfC6iU9+TuIzLxGcvr6H2gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xtyMNdFj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wgN80E+f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3F3606A322;
-	Fri,  4 Dec 2026 12:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F439606A32C;
+	Fri,  4 Dec 2026 12:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xtyMNdFj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8101F000C2;
-	Fri,  4 Dec 2026 12:28:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wgN80E+f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07D361F00933;
+	Fri,  4 Dec 2026 12:28:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387335;
-	bh=a3OUwsDBhUsOnI8K5+0+1rr5wCDxl8kwDULiEtRhe+Y=;
+	s=korg; t=1796387337;
+	bh=5tJGdRqYsRtdvo+YtsmgtWcFrV5tQPdzWPPUn3hAnsk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xtyMNdFjGsURNCRZLJYZmK1A8bTcNvKEyHZf64wktsS5rD9W4CF65amrmxi6v6Zh/
-	 RgDh2vQ/u6ah5bONo5ktLFihtf/DiFLgeT8yuiaKBr6G/bawmEBYXZawlXxUFZGXPV
-	 eWoqwtgnkiLx3DDHCvejJH5ZNDfvIZnnivagXs5U=
+	b=wgN80E+fVmx9544MvAKnljlwUPdY8fidKh7UH2jGkng+nz4k5wTgQntfD49gvgojt
+	 0zT9T1UxZvahrrrg49UPNeootqp1E6Zyv5yHbgAH5DeUxZeeof3Nj2waKsXHfBKrwr
+	 Fug4VapRZIziJ9wripXjVECoLH+PooAz84UEr+IE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wenwen Fu <wenwfu@qti.qualcomm.com>,
+	Manuel Ebner <manuelebnerli@mailbox.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0203/1059] tracing: skip boot kprobe setup when no events were requested
-Date: Fri,  4 Dec 2026 18:55:34 +0900
-Message-ID: <20261204100649.538688070@linuxfoundation.org>
+Subject: [PATCH 6.1 0204/1059] docs, kprobes: Fix bracket
+Date: Fri,  4 Dec 2026 18:55:35 +0900
+Message-ID: <20261204100649.564718454@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,48 +69,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wenwen Fu <wenwfu@qti.qualcomm.com>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit 2388a673e9276de30c7e917fce50830e497d46cc ]
+[ Upstream commit b91a5c16996d089cd07ceaf33b5a621cb94c2c2f ]
 
-setup_boot_kprobe_events() calls enable_boot_kprobe_events() even when
-the kprobe_event= boot parameter was not supplied. That call takes
-event_mutex without any command-line probes to enable.
+Remove needless ')'
 
-Asynchronous eval-map updates also hold event_mutex. A normal boot can
-therefore wait in init_kprobe_trace() for this background work despite
-having no boot probes to set up.
+Link: https://lore.kernel.org/all/20261112085511.690900-2-manuelebnerli@mailbox.org/
 
-Return early when the boot-event buffer is empty. Keep the mutex
-protection in trace_event_update_all() and retain setup for explicit
-kprobe_event= parameters. Bootconfig handles its own probe enablement,
-and the existing trace_eval_sync() still waits for background work
-before init memory is freed.
-
-Link: https://lore.kernel.org/all/20261106021457.2648231-1-wenwfu@qti.qualcomm.com/
-
-Fixes: 970988e19eb0 ("tracing/kprobe: Add kprobe_event= boot parameter")
-Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
+Fixes: a1dac767622c ("kprobes.txt: standardize document format")
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_kprobe.c | 3 +++
- 1 file changed, 3 insertions(+)
+ Documentation/trace/kprobes.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index a87e9eb7f37b9..4dbc2d8bc69c8 100644
---- a/kernel/trace/trace_kprobe.c
-+++ b/kernel/trace/trace_kprobe.c
-@@ -1913,6 +1913,9 @@ static __init void setup_boot_kprobe_events(void)
- 	char *p, *cmd = kprobe_boot_events_buf;
- 	int ret;
+diff --git a/Documentation/trace/kprobes.rst b/Documentation/trace/kprobes.rst
+index fc7ce76eab655..7f61c2dc56913 100644
+--- a/Documentation/trace/kprobes.rst
++++ b/Documentation/trace/kprobes.rst
+@@ -31,7 +31,7 @@ can trap at almost any kernel code address [1]_, specifying a handler
+ routine to be invoked when the breakpoint is hit.
  
-+	if (!kprobe_boot_events_buf[0])
-+		return;
-+
- 	strreplace(kprobe_boot_events_buf, ',', ' ');
+ .. [1] some parts of the kernel code can not be trapped, see
+-       :ref:`kprobes_blacklist`)
++       :ref:`kprobes_blacklist`
  
- 	while (cmd && *cmd != '\0') {
+ There are currently two types of probes: kprobes, and kretprobes
+ (also called return probes).  A kprobe can be inserted on virtually
 -- 
 2.53.0
 
