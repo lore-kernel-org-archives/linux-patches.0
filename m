@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386591;
-	b=SLWYNw+hLbOhC/vj9fc4Rf3YwbA90KRCZh80ThMkUzcaQ9qZnaPVzXD9I8s2Y2bIukbO
-	 Y1VlfpHm4wjvsn2SJEyajBhKR+PGcPRGoC8D8YWTd5RBtC5SS/1SasQVDeKzXGDByhD93
-	 imWCZtG7S634d7hdOvCok99lu99OOpN5oT8/blgd/ISZkCx+0or6DbTKP9VUJ/1vY2ro1
-	 1EVB7Ds3E1JAo6qlK9/KSXDxSBuYWJpBvoye4r5Jf0Rlk0ZLT05q+oQ6M1mSFyfZES04M
-	 IiSCd/EKm8wxh0Ft4ExrHO9GCBjBi06X6pU8T9gGYv4jLMwPtqi65Yo7IDAKvEzwLTA==
+	t=1796386593;
+	b=26hFXbeHOC5FHWVdrVEQmeSHcjbLIBCc/syXZMlmDUQz/JCub7WF2v5Pn+QthWTqp6n9
+	 EDZGCOk3uOR1ZLNSpcaz39mGLcsBqkiGc+Lg+ig2k9KrTNG2LL/Oz7ORytLGSMxxUOuCb
+	 H2itvHov5lbqAHvf8s1363yN+0BOxSsGCafxd7lX+Q68PkhpI5+T+AcJq19BSyRMkatU6
+	 htVEBZ06ogleOBteC2To3R5GBz7wMGd99I/ZJqWUWFdLWThZ1huFbbbCFjGQY2+unuQ0F
+	 AVjsAqJY+JwKl4vGYUJaek2wwO0Qs4y6DYVgqM8gSniujmSVNWIOh7G4aCFkaT/Wx2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386593;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o4BRzkLJTE0NXxQNfClfQSawvSv+JN8FxtDS6j5zVLQ=;
-	b=dLX9aNEEfBncCPuW+QX/klLytVrzH3XCwXbTIlj8lENvcpu334r12j+XQaPU6ZL407bR
-	 Q/Z/RS/vDapUb8mpBfmxi9W1v1fTdXNHp0dMzd/vIiomlUXCSNt+SKc4xOK8wKOH0eERU
-	 vNp3txkFzE6yiE56PSybYfx3CZeXlTxcKVsX2/yhICU27vPb/43dxo2RCAXWOh73ugMzK
-	 L99vsdzeoiY4u6N0oOXDPelh8/LLvO9RMfHmHenfKWmN8sYonkJDs8da3JzEWlLYMfajl
-	 AQhyt6PzzfdY8h5GwpRetFS1+iCEjxnOBzgr0c9tvOUE19XZeoSO/atwLHxeW8hVUEw==
+	bh=/p1WZCs/KnQcA1uHw1auEcniyHMvMFlKwL/0AAvOkyE=;
+	b=G2eWvq01lPtxq1nZ8Nkc8lxwyNN3iZGCWy10LODDUEr2uHq36boD5NrtlVYAd2Qq8XE2
+	 AypoPXvjTE5RU+XtpQtTfBqZPyOdsb9T243kPp/yGhLrPWdZZ3+O56BcABv9OgZFLlWqJ
+	 +P8JhbwqPuVfWXjZBt/jRMNbBGSmuPs4hBEb3gXfvT+dAo15mvbGXuvtielroALL7SYWK
+	 253z/cFvnKUaYYIva/7zvWKz6iMyL/I8NwQkjnrmQYSeWun0cVmM9I8oNikuxGnUynVod
+	 +C8YK+Z1n8PRLXzsiKtV1yzGhWO/y7qo8I8+9XbCCyzAtxvcCsyfQfBgrYiruocNA7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SCk/Y6hp";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kZ/c86Nc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C952606A330;
-	Fri,  4 Dec 2026 12:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A784606A32C;
+	Fri,  4 Dec 2026 12:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SCk/Y6hp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E771F00934;
-	Fri,  4 Dec 2026 12:16:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kZ/c86Nc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADD241F00897;
+	Fri,  4 Dec 2026 12:16:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386590;
-	bh=o4BRzkLJTE0NXxQNfClfQSawvSv+JN8FxtDS6j5zVLQ=;
+	s=korg; t=1796386593;
+	bh=/p1WZCs/KnQcA1uHw1auEcniyHMvMFlKwL/0AAvOkyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SCk/Y6hpst7kzdpDlYglhB6/2L86Y47+eoKA6ajkVLAVhajPKyWYc6nas0EFLSr5H
-	 +HsY3nBGPVjLsPVw68AYDeEKJ6OLhIg3pOw1QI9k2DXwZV86T3JkytLzsDdNMNNf30
-	 P6fm2kE/63wLoREvZ6TFEiIVxdJhafCsPbMSK4lk=
+	b=kZ/c86NcM6PC33CoM7Eckl2xCicf2Z4vMyYKRUUkXZLRpy7hWOQKHduaEsHhPjSy4
+	 HZBQoPFztCGagTvyGj62Z46w2kUPw6saam4+DemSN89OgbNGnSR5bxU5DHMzL93gUp
+	 iPJS3FasX8/KStGjpG2wnDv9QwZpc5oTiVONHhwk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alex Deucher <alexander.deucher@amd.com>,
-	Joshua Horne <hornejd@etsu.edu>
-Subject: [PATCH 6.6 0988/1167] drm/amd/pm: send smu8 sclk level indices, not the level mask
-Date: Fri,  4 Dec 2026 19:06:55 +0900
-Message-ID: <20261204100727.936198486@linuxfoundation.org>
+	Wang Jiang <jiangwang@kylinos.cn>
+Subject: [PATCH 6.6 0989/1167] drm/amdgpu/gfx_v9_0: Add gfxoff quirk for Lenovo Picasso 318F
+Date: Fri,  4 Dec 2026 19:06:56 +0900
+Message-ID: <20261204100727.962494034@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,62 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joshua Horne <hornejd@etsu.edu>
+From: Wang Jiang <jiangwang@kylinos.cn>
 
-commit 535f6852652e3239c8688491ccd0ed4b6e09d14f upstream.
+commit 24916f2c98f86c90db617d0e828d930d7a35577e upstream.
 
-smu8_force_clock_level() passes the pp_dpm_sclk level mask straight to
-PPSMC_MSG_SetSclkSoftMin and PPSMC_MSG_SetSclkSoftMax, which take a
-level index, as the other smu8 callers do through smu8_get_sclk_level().
-In manual mode, "echo 0 > pp_dpm_sclk" thus selects level 1, "echo 2"
-selects level 4, and masks above the highest level index are out of
-range for the SMU, so e.g. "echo 3", "echo 7" or "echo 0 1 2 3 4 5 6 7"
-do not select the requested levels. The original single level version
-sent 1 << level and had the same problem.
+GFXOFF causes gfx ring timeout and desktop freeze on Lenovo 90NYA05DCD
+(Ryzen 5 3400G, Picasso). Add a quirk entry with ANY_REV marker to
+disable gfxoff for subsystem 17aa:318f regardless of chip revision.
 
-Send the lowest and highest level in the mask, as smu10 does, and reject
-levels above those the SMU has enabled, as smu10 and vega20 do.
-
-Fixes: d7341ef66870 ("drm/amd/powerplay: add some hwmgr functions for sysfs interface on Carrizo")
 Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
+Signed-off-by: Wang Jiang <jiangwang@kylinos.cn>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 8ff6b368360adb24ccf145047b0261dfae77f28a)
+(cherry picked from commit 32a647c3218d8bb5bf03f68784fbc405c1e5fbd3)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-@@ -1546,15 +1546,25 @@ static int smu8_get_dal_power_level(stru
- static int smu8_force_clock_level(struct pp_hwmgr *hwmgr,
- 		enum pp_clock_type type, uint32_t mask)
- {
-+	struct phm_clock_voltage_dependency_table *table =
-+				hwmgr->dyn_state.vddc_dependency_on_sclk;
-+	uint32_t low, high;
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
+@@ -1163,6 +1163,9 @@ struct amdgpu_gfxoff_quirk {
+ 	u8 revision;
+ };
+ 
++/* Match any chip revision in amdgpu_gfxoff_quirk.revision */
++#define AMDGPU_GFXOFF_QUIRK_ANY_REV	0xff
 +
- 	switch (type) {
- 	case PP_SCLK:
-+		/* the SMU takes level indices, not a mask of levels */
-+		low = mask ? (ffs(mask) - 1) : 0;
-+		high = mask ? (fls(mask) - 1) : 0;
-+		if (high >= min(table->count, smu8_get_max_sclk_level(hwmgr)))
-+			return -EINVAL;
-+
- 		smum_send_msg_to_smc_with_parameter(hwmgr,
- 				PPSMC_MSG_SetSclkSoftMin,
--				mask,
-+				low,
- 				NULL);
- 		smum_send_msg_to_smc_with_parameter(hwmgr,
- 				PPSMC_MSG_SetSclkSoftMax,
--				mask,
-+				high,
- 				NULL);
- 		break;
- 	default:
+ static const struct amdgpu_gfxoff_quirk amdgpu_gfxoff_quirk_list[] = {
+ 	/* https://bugzilla.kernel.org/show_bug.cgi?id=204689 */
+ 	{ 0x1002, 0x15dd, 0x1002, 0x15dd, 0xc8 },
+@@ -1172,6 +1175,7 @@ static const struct amdgpu_gfxoff_quirk
+ 	{ 0x1002, 0x15dd, 0x1002, 0x15dd, 0xc6 },
+ 	/* Apple MacBook Pro (15-inch, 2019) Radeon Pro Vega 20 4 GB */
+ 	{ 0x1002, 0x69af, 0x106b, 0x019a, 0xc0 },
++	{ 0x1002, 0x15d8, 0x17aa, 0x318f, AMDGPU_GFXOFF_QUIRK_ANY_REV },
+ 	/* https://bbs.openkylin.top/t/topic/171497 */
+ 	{ 0x1002, 0x15d8, 0x19e5, 0x3e14, 0xc2 },
+ 	/* HP 705G4 DM with R5 2400G */
+@@ -1188,7 +1192,8 @@ static bool gfx_v9_0_should_disable_gfxo
+ 		    pdev->device == p->chip_device &&
+ 		    pdev->subsystem_vendor == p->subsys_vendor &&
+ 		    pdev->subsystem_device == p->subsys_device &&
+-		    pdev->revision == p->revision) {
++		    (p->revision == AMDGPU_GFXOFF_QUIRK_ANY_REV ||
++		     pdev->revision == p->revision)) {
+ 			return true;
+ 		}
+ 		++p;
 
 
