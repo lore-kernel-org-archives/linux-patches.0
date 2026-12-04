@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387303;
-	b=HBDhwfqVwJxwkebWHO7/dlnubnqHGXBIdRZc4AtW+CnyUrhm7s9+ndF+dcX61M36hZQZ
-	 xt5oJoR/zBh4WGfLoCAUdwhd+SN3lSHGD2dSR8O8dWKWXld863DgDGBtKmmuG35LwBcoP
-	 5t0Ohs/Fl4PvlcSxi6YjRijE4ZBfnoinR8ftEsaq6zFc5jt661TkAzJw7A7OxaZ5B+ht6
-	 JUne9nqChj61qg1JNpYGq3Z8DaGnTX3wqUy7PEs4PGiOZbX3NVxCheNj9iR5m1Hx8rthN
-	 OoLSFs8PAx3ZRpVOSpA6lQKNuvU6dgbe0xmgNSIH5Zeje9DcRkPtADNlqki1FN+QGxw==
+	t=1796387305;
+	b=egXtNB8iTQYKC8NjugLCow1bZFRjK5/EZsYdKwxTEsDM0HX3/ChWTQL6OpyUTYQBsF7w
+	 OBzaM1MHdiZQ9cIDTXtE6agfaJCxxdPbzQmT/E6F5K8IcCSbz9hze4Ep+lpvYHcoSCJSf
+	 icAcsdAFvrzmso/+jee0OmbPzb438rFLNPDWgGyKy0nk0x0aEl0TAjOw2V1wNKI8I+oCc
+	 L/wnFDl7OiJdEm5hTBMSa8r8C/rwOxgVLmBRSGkbUan9WrfP4LMZ6JnjhP4BDdm8sUdN3
+	 ADNr0SG+9lLXO/H++ZTBn1/8zs1wjEYKM+MwAri8U67dmdztJIaj+4jnLVHMD8B+8Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387305;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y4LzRpvO2W+Pu9+HHkyntG2y4s+Jtvmav6cFg1p5BYg=;
-	b=yvkNPD+earnRF79Qd5fl+Mj/kkbJVQm9s5xvOdEW+RS8q04drFUwIYwEcUEOTADeh6j9
-	 2Lh75KweiEMq98X1inBbhb9WzHufQe5k4xyEe1t1k8rX5aQFq15R31gFDCARVP+5pXKMz
-	 PHwtvBRiAE7R3i5ANfG/hQXdKLsVpLUzrP1Nu/LKmHx0x8w5wQ0cJJKNEd3KsZwqQnKe/
-	 U+SM4cCsMFzEwn8tMpzCpZMsPiESMPm4yO2owLGx4rlSlIeoI6YJavw4AB2nMrIxazXge
-	 R5GX+lo50n6vWVgoxaeQAfmRtgtU5mpF1fcxpgdYQUR4vfg7HGUrv5sJrXSnGOtnn0w==
+	bh=NS2P0hhSNjZLJPt5tvEm3QdMu9MArcpJugmHBsHHsMA=;
+	b=iUEEPCu8VuFsdJeWlykSYq/WqZuykcRJe7kIUCnw4Wwu5dlEF50//ZmChLhh598EUaF8
+	 U/EXEGHo7GXoxsZlKjVDMMMkC6t2eE2JTPmP0xdkzfj+r8Q0NVSFucwcCyJibWHO/WZYa
+	 22fWN+MTs00/7iA3cDoqymW5yQpVrfzJ3FO2wYSVkF1ZJ63F4ilTlh0axu1eoqTVR+swV
+	 ELUjDAriD+6guOToGOBdo/BQhzHD5d+Fa2rxHnU065Y2EAws3xyr2Y+4cybwGVMudtiVM
+	 BakmEi/INkDxz40er7BHgtp2OR/7Aw1tHlbqR5o6l733pYUR108hsKlkWbgaLvXhTpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WLWJ0vvg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LpG6SJ46;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B931606A322;
-	Fri,  4 Dec 2026 12:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC180606A338;
+	Fri,  4 Dec 2026 12:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WLWJ0vvg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AD21F00897;
-	Fri,  4 Dec 2026 12:28:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LpG6SJ46
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2634F1F000C2;
+	Fri,  4 Dec 2026 12:28:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387303;
-	bh=y4LzRpvO2W+Pu9+HHkyntG2y4s+Jtvmav6cFg1p5BYg=;
+	s=korg; t=1796387305;
+	bh=NS2P0hhSNjZLJPt5tvEm3QdMu9MArcpJugmHBsHHsMA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WLWJ0vvgyXy/FW+5tgWLPtoenzerSVyCqMaRgSu+QSbcyZ+94iTRChL5wJ64Njb6M
-	 Av24kbLPLFJ8vq0LHbeCxMma/pryNjhTmnudZfPGS62GzApHuPpSDplMo2effSWifM
-	 YH3vH9zP3peYFXryDrlaqT6cyd7gonLOAogB1qUc=
+	b=LpG6SJ46CNikOjMcuO7ADmZYl2O7s/jpYkpF5a05nZu9AEX2drqJxNV/aMrv3unyh
+	 rfn6rzJ6sKqTS82LS0Yh3KlTILDBY53BKEDWe4uvQGsTL6XghWV2DgJBrwxWVO6uY8
+	 I9NU8jI/1TnDQO0K88xQQrAz7kCdlsJqBttSCuKo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Lifeng Zheng <zhenglifeng1@huawei.com>,
 	Viresh Kumar <viresh.kumar@linaro.org>,
+	Jie Zhan <zhanjie9@hisilicon.com>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0149/1059] cpufreq: Force sync policy boost with global boost on sysfs update
-Date: Fri,  4 Dec 2026 18:54:40 +0900
-Message-ID: <20261204100648.072559498@linuxfoundation.org>
+Subject: [PATCH 6.1 0150/1059] cpufreq: Return -EOPNOTSUPP if no policy supports boost
+Date: Fri,  4 Dec 2026 18:54:41 +0900
+Message-ID: <20261204100648.099365484@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,41 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Viresh Kumar <viresh.kumar@linaro.org>
+From: Lifeng Zheng <zhenglifeng1@huawei.com>
 
-[ Upstream commit 121baab7b88ed865532dadb7ef1aee6e2bea86f5 ]
+[ Upstream commit 77cf053b041fe13d1fdd2e572e16ee7776ff687d ]
 
-If the global boost flag is enabled and policy boost flag is disabled, a
-call to `cpufreq_boost_trigger_state(true)` must enable the policy's
-boost state.
+In cpufreq_boost_trigger_state(), if none of the the policies support
+boost, policy_set_boost() will not be called and this function will
+return 0.
 
-The current code misses that because of an optimization. Fix it.
+But it is better to return an error to indicate that the platform
+doesn't support boost.
 
-Suggested-by: Lifeng Zheng <zhenglifeng1@huawei.com>
-Reviewed-by: Lifeng Zheng <zhenglifeng1@huawei.com>
-Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
-Link: https://patch.msgid.link/852ff11c589e6300730d207baac195b2d9d8b95f.1745511526.git.viresh.kumar@linaro.org
+Signed-off-by: Lifeng Zheng <zhenglifeng1@huawei.com>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Reviewed-by: Jie Zhan <zhanjie9@hisilicon.com>
+[ rjw: Subject and changelog edits ]
+Link: https://patch.msgid.link/20251202072727.1368285-2-zhenglifeng1@huawei.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Stable-dep-of: 3d5720dff09f ("cpufreq: Serialize global boost updates")
+Stable-dep-of: a0cde2b601bc ("cpufreq: Preserve global boost state on failed updates")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/cpufreq/cpufreq.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2746,8 +2746,10 @@ int cpufreq_boost_trigger_state(int stat
+@@ -2744,7 +2744,7 @@ int cpufreq_boost_trigger_state(int stat
+ {
+ 	struct cpufreq_policy *policy;
  	unsigned long flags;
- 	int ret = 0;
+-	int ret = 0;
++	int ret = -EOPNOTSUPP;
  
--	if (cpufreq_driver->boost_enabled == state)
--		return 0;
-+	/*
-+	 * Don't compare 'cpufreq_driver->boost_enabled' with 'state' here to
-+	 * make sure all policies are in sync with global boost flag.
-+	 */
+ 	/*
+ 	 * Don't compare 'cpufreq_driver->boost_enabled' with 'state' here to
+@@ -2761,6 +2761,10 @@ int cpufreq_boost_trigger_state(int stat
+ 		if (ret)
+ 			goto err_reset_state;
+ 	}
++
++	if (ret)
++		goto err_reset_state;
++
+ 	cpus_read_unlock();
  
- 	write_lock_irqsave(&cpufreq_driver_lock, flags);
- 	cpufreq_driver->boost_enabled = state;
+ 	return 0;
 
 
