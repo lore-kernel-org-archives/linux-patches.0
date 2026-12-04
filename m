@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384560;
-	b=031+b7O3Tgy2oZb26R7gBYvxFYtA0NZkip3gviF40s6AKFMJ572OF6H57r3KgYjRG42o
-	 XEawBBhVYHey/k/UYs+b6LtRzZSH0QK5KxYBcX4QRgI2/dJfnRDv3sOouEnrFFWCUww0B
-	 xBQWlKn6VpHySimNQ8bs4SXSK6B/GieTjdJNkO/nAAvrSVxhXG+WBmdP/Q7WFcwE+8SkH
-	 d04Ine2gnSRORNZwMiqhvtEuQLQ8+4hA8tScmsXpI+J2inx4CaTcM0UeL2uL7fmtiJe2h
-	 1rP908GT6xfETot6EExByS7zK18LlhuyxmkFrTEhcz2qigv6xBGjg1UAeaLr/swtN8A==
+	t=1796384562;
+	b=1n/rBtIQHF78AkLOjqR9oJnteCJozgi3Ov0rmckjqHZ3zt60630vrtxeOBEHdUt+hzSL
+	 agQHSQK8KI881lWr3spWtNXAVy9IomWfp7W/ovCRsrVM3F/1EnSkXH6hwHLQhiJBA5tMx
+	 q/i2zxSqr4z/hZxkvyMogLfXvEpc9dDfUXIu4c8oc3jVyGpsVMDkM4YGP9CKWbtWwfQXm
+	 kiimhghckKXv89clQm87tG0OpMiLSJ1ZpUfSdBVVDJPsgPCZWWl+HmfgPVE2ocjq9k7xi
+	 Ij3rAVRt3+MzxuMFbufPUsJVsqer0b0O3sV7WKD7HeIx03hRoH8x+rbUi60F5b2SiDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384562;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1/O/wALj0IKRrDHtPE0aM6LhWfGkvPtK2/LJoGljLp4=;
-	b=GvWstckdKSHSN0eYMjZrVqeO0iLUeWMHvDeU3c/fmxC8bxA+mLUNIjFnInY4dNqP8IEC
-	 tlPlaTpgd/tTtxIv6j5GnlOOUB6HTS0yTO2MZQaCxA72Xv1NC+28bP4Q6YTjJIdg6nmYM
-	 yUBX9H5sp1WbH4JaUz06AF+iCOwXT5eJ3W0Dfxcr9mUJOkxvBEeKo8tNC5DAJwbRE1mCP
-	 PQlekc5hKhULN8t9ShDP7Xw2otTHY0RKq0LiznPhUDlbADit5zbUBgh9LCXFPcIBnaRAV
-	 D3vSliMX86uIfpRjf7YXm24Pj9u8pTYwDjxnjSIib7Wj78A5fTQL0q/Yhmh/rLLIeSw==
+	bh=DH/uDYmodBjHazPJYOZV9nZH8q31ODn7t0/ZrsxdBoU=;
+	b=jBorZct79Fr82mqnu+liyj1IThTu4nSR9Lqqoc0zoipsryUeWA4BJUt4xIAJv+tZh8IO
+	 0fPJceWfPGR4P7qn5ZYdXC3iK6H40AmRlRXK1OVJJoyI9BuhCNhJpeZ6x0hUjDYJLZIxQ
+	 FQljKqo3L6qmIGj72MGnLgwnFHQjGDDJ74KYD+AaL+VA3y9D8llY29mb8guFQYyfxZU7i
+	 uJciMcoRf3/noGWbDtLzCLDZe3GhdjyvzrfKRRl++ML+bem3wtppu9SIy3rfQB/jXoDFw
+	 bu3c70OlPHuX238P6X4IqBb0NX4KlFkCNdny5OwQoRG0zzh9bVyeDTXZFfHHkmsUcuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tFbOw7Ol;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="exuY/FGT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C67606A338;
-	Fri,  4 Dec 2026 11:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F219B606A32C;
+	Fri,  4 Dec 2026 11:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tFbOw7Ol
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8B81F00897;
-	Fri,  4 Dec 2026 11:42:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exuY/FGT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 684DD1F000C2;
+	Fri,  4 Dec 2026 11:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384559;
-	bh=1/O/wALj0IKRrDHtPE0aM6LhWfGkvPtK2/LJoGljLp4=;
+	s=korg; t=1796384561;
+	bh=DH/uDYmodBjHazPJYOZV9nZH8q31ODn7t0/ZrsxdBoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tFbOw7Ol3Ts4muXBknD9VJw+e4KftvemobSfoftYHRp4+eWKb84A96+S4N9oxoldo
-	 oysq/WT4frYM2qzpWCYe+cSi9GmLJEzEOJJNEaX+WDRGceVXJ9YLCjj5fOTYJef0Zk
-	 aDQ4B8zZ41n4yCHubxL1rJ1c2Z2fbLRdLMj+YnmE=
+	b=exuY/FGTGldMKdPYdpzblTYnZv8aIEJh1/MT1nJ+bjrEj3EdTCKR0n1IHJF1rzVuz
+	 qEx2CEbIr7ULQp8HU5kCPW0MLCLSzX7IdUqHGS/MSl66YDrifQQD6xh3ms7hgI83aE
+	 aKzdN1Lypt1a6dYmIbd144XYgfLnU9PZx1Pi/Ypk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Prathamesh Deshpande <prathameshdeshpande7@gmail.com>,
+	Or Har-Toov <ohartoov@nvidia.com>,
+	Maher Sanalla <msanalla@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0202/1167] net/mlx5e: IPoIB, Fix QPN lookup race
-Date: Fri,  4 Dec 2026 18:53:49 +0900
-Message-ID: <20261204100707.327526221@linuxfoundation.org>
+Subject: [PATCH 6.6 0203/1167] net/mlx5e: Add missing Ethernet multicast octets to vport_rx_bytes sum
+Date: Fri,  4 Dec 2026 18:53:50 +0900
+Message-ID: <20261204100707.353846775@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,126 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Prathamesh Deshpande <prathameshdeshpande7@gmail.com>
+From: Or Har-Toov <ohartoov@nvidia.com>
 
-[ Upstream commit 29066b0fc046a2965129a74325b98d9abb4647a9 ]
+[ Upstream commit 9c1adbe7fa6cbc02c25db2039532918acf846400 ]
 
-The parent RX completion path can load a QPN hash entry before
-mlx5i_pkey_del_qpn() unlinks and frees it, then dereference freed memory.
+mlx5e_rep_update_hw_counters() adds transmitted_eth_multicast.packets
+to vport_rx_packets but does not add transmitted_eth_multicast.octets
+to vport_rx_bytes. As a result, Ethernet multicast sent by a VF/SF is
+counted in its representor's rx_packets but not in rx_bytes.
 
-Use RCU hlist operations and defer freeing with kfree_rcu(). The existing
-RCU read-side section in mlx5e_napi_poll() covers the lookup. Keep ht_lock
-for writers and acquire it before looking up the entry to delete.
+Fix by adding transmitted_eth_multicast.octets to the vport_rx_bytes
+sum.
 
-Fixes: 7e7f4780c340 ("net/mlx5e: IPoIB, Use hash-table to map between QPN to child netdev")
-Signed-off-by: Prathamesh Deshpande <prathameshdeshpande7@gmail.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261031225749.14214-1-prathameshdeshpande7@gmail.com
+Fixes: 64b68e369649 ("net/mlx5: Refactor and expand rep vport stat group")
+Signed-off-by: Or Har-Toov <ohartoov@nvidia.com>
+Reviewed-by: Maher Sanalla <msanalla@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261101065833.282261-1-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/mellanox/mlx5/core/ipoib/ipoib.h |  2 +-
- .../mellanox/mlx5/core/ipoib/ipoib_vlan.c     | 26 +++++++++++--------
- 2 files changed, 16 insertions(+), 12 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_rep.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
-index f3f2af972020a..ffdbbae87fc14 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
-@@ -80,7 +80,7 @@ void mlx5i_pkey_qpn_ht_cleanup(struct net_device *netdev);
- int mlx5i_pkey_add_qpn(struct net_device *netdev, u32 qpn);
- int mlx5i_pkey_del_qpn(struct net_device *netdev, u32 qpn);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
+index 4e299fa313422..98a3225a51ebf 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
+@@ -221,6 +221,7 @@ static MLX5E_DECLARE_STATS_GRP_OP_UPDATE_STATS(vport_rep)
+ 		MLX5_GET_CTR(out, transmitted_ib_unicast.octets) +
+ 		MLX5_GET_CTR(out, transmitted_eth_unicast.octets) +
+ 		MLX5_GET_CTR(out, transmitted_ib_multicast.octets) +
++		MLX5_GET_CTR(out, transmitted_eth_multicast.octets) +
+ 		MLX5_GET_CTR(out, transmitted_eth_broadcast.octets);
  
--/* Get the net-device corresponding to the given underlay QPN */
-+/* Get the net-device for a QPN. Caller must hold rcu_read_lock(). */
- struct net_device *mlx5i_pkey_get_netdev(struct net_device *netdev, u32 qpn);
- 
- /* Shared ndo functions */
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-index 03e681297937f..fc77e38c43e1c 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-@@ -31,6 +31,7 @@
-  */
- 
- #include <linux/hash.h>
-+#include <linux/rculist.h>
- #include "ipoib.h"
- 
- #define MLX5I_MAX_LOG_PKEY_SUP 7
-@@ -39,11 +40,12 @@ struct qpn_to_netdev {
- 	struct net_device *netdev;
- 	struct hlist_node hlist;
- 	u32 underlay_qpn;
-+	struct rcu_head rcu;
- };
- 
- struct mlx5i_pkey_qpn_ht {
- 	struct hlist_head buckets[1 << MLX5I_MAX_LOG_PKEY_SUP];
--	spinlock_t ht_lock; /* Synchronise with NAPI */
-+	spinlock_t ht_lock; /* Serialize hash table updates */
- };
- 
- int mlx5i_pkey_qpn_ht_init(struct net_device *netdev)
-@@ -68,13 +70,14 @@ void mlx5i_pkey_qpn_ht_cleanup(struct net_device *netdev)
- 	kfree(ipriv->qpn_htbl);
- }
- 
--static struct qpn_to_netdev *mlx5i_find_qpn_to_netdev_node(struct hlist_head *buckets,
--							   u32 qpn)
-+static struct qpn_to_netdev *
-+mlx5i_find_qpn_to_netdev_node(struct mlx5i_pkey_qpn_ht *ht, u32 qpn)
- {
--	struct hlist_head *h = &buckets[hash_32(qpn, MLX5I_MAX_LOG_PKEY_SUP)];
-+	struct hlist_head *h = &ht->buckets[hash_32(qpn, MLX5I_MAX_LOG_PKEY_SUP)];
- 	struct qpn_to_netdev *node;
- 
--	hlist_for_each_entry(node, h, hlist) {
-+	hlist_for_each_entry_rcu(node, h, hlist,
-+				 lockdep_is_held(&ht->ht_lock)) {
- 		if (node->underlay_qpn == qpn)
- 			return node;
- 	}
-@@ -96,7 +99,7 @@ int mlx5i_pkey_add_qpn(struct net_device *netdev, u32 qpn)
- 	new_node->netdev = netdev;
- 	new_node->underlay_qpn = qpn;
- 	spin_lock_bh(&ht->ht_lock);
--	hlist_add_head(&new_node->hlist, &ht->buckets[key]);
-+	hlist_add_head_rcu(&new_node->hlist, &ht->buckets[key]);
- 	spin_unlock_bh(&ht->ht_lock);
- 
- 	return 0;
-@@ -109,16 +112,17 @@ int mlx5i_pkey_del_qpn(struct net_device *netdev, u32 qpn)
- 	struct mlx5i_pkey_qpn_ht *ht = ipriv->qpn_htbl;
- 	struct qpn_to_netdev *node;
- 
--	node = mlx5i_find_qpn_to_netdev_node(ht->buckets, qpn);
-+	spin_lock_bh(&ht->ht_lock);
-+	node = mlx5i_find_qpn_to_netdev_node(ht, qpn);
- 	if (!node) {
-+		spin_unlock_bh(&ht->ht_lock);
- 		mlx5_core_warn(epriv->mdev, "QPN to netdev delete from HT failed\n");
- 		return -EINVAL;
- 	}
- 
--	spin_lock_bh(&ht->ht_lock);
--	hlist_del_init(&node->hlist);
-+	hlist_del_rcu(&node->hlist);
- 	spin_unlock_bh(&ht->ht_lock);
--	kfree(node);
-+	kfree_rcu(node, rcu);
- 
- 	return 0;
- }
-@@ -128,7 +132,7 @@ struct net_device *mlx5i_pkey_get_netdev(struct net_device *netdev, u32 qpn)
- 	struct mlx5i_priv *ipriv = netdev_priv(netdev);
- 	struct qpn_to_netdev *node;
- 
--	node = mlx5i_find_qpn_to_netdev_node(ipriv->qpn_htbl->buckets, qpn);
-+	node = mlx5i_find_qpn_to_netdev_node(ipriv->qpn_htbl, qpn);
- 	if (!node)
- 		return NULL;
- 
+ 	rep_stats->vport_tx_bytes =
 -- 
 2.53.0
 
