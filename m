@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382147;
-	b=jNhYSGY1ImRRfyr8ifErkdWcv638lRrluwSYFfS2CDMzgvWeHwgDHKfae6VLlmRYqh0W
-	 //p2kKQ7bp8eNGI5SpiAXXRVim/AAVXlZ7cgLbA9DuY5yxm6ivoFYHnG1Xb1tlDrZ7d9v
-	 kcPG2RSkqaTaZEt50+z/WbjN7zjWJm76jSV3x6ke0j34rHef/21FoyLj8S0Xq/d4vdzvm
-	 siG6mK68WZ3rrgW96PZkyNqNhVXm03IXHfCpRq/TQr2muGaciUJF4x5qQzd4JBOR2vhT7
-	 TTj2Ja4E8NfHqj1uVydrriv8olcBq7PKs+YtpsV+w8aUwe6FPkbMuWKEVg3I5+R2wLQ==
+	t=1796382150;
+	b=2Y7e4rRsBDg3E2eoVFWkNM0lXAY2Mnr7J4e/shAwL0rS/ASJQg8vKW3YIBlCxhPSyymF
+	 01CktSyABCoHBWmgPID49Guf+GwiyhhTi7P8G9CxhxWzyEVFjQBlQ5wkaVrOz/bnBc5FE
+	 6unwaW8Y9kzpdllVrDOypxycVgxu2Uj8H8WXceyHK+UnwqsdFn5MwK67lOLaFicNlPBPI
+	 m9OjhE3Bn35UqMbJ4w1QH4FwXS7r46QcWsXtsKIhBRr6BBPnQQyxf1EQmi9gFL+z7ikOO
+	 klU2SxyBsd1Clq85Vgy6nBVBLQCr75mqaL7yFse0hPahCvNLw1Ity2r0/1/HlJGYu9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382150;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kzw+v5mESKNiMbLTvwUg3OgsxVbigUSk/kGGVSGbQ+E=;
-	b=V8aEP83FmhVOGcXeEn3NrZD2QleGIZ/6ioOFTLdnLCj6PCQ495G0N7tJzjn/NUYU5piW
-	 21wP4J+/9tmQ/QP4jVNLskXRju9Cbs7nsgddFxOcq3HjzRCb681F0WJCUCHzVI/g+02/H
-	 /GdFUpMgYeCcQdiAcrc1XCWsHLY1t2u8wEu6Qa/H/SiDLp+NSg5yrAjNXZhU3mkV3aY8X
-	 GaiCy3yxDJsJqnK/LDipoLLYlLU3N4JiPd1dBbjfPocGblB0Cqon/JKeueeSCKWF+h6Tm
-	 YkoymYUtQdc2LebGQlVV5zVj2LH/mEovg97HoqgoCEjNN2MGcK8UsjMIsekDjea2TuA==
+	bh=VkbXlHnV/f8JTPDOepGnUPZcU2oQXEnYWzegiZsFC8c=;
+	b=yun0CCfj4lnw2YIDPm2tIYHu1/O6FJZ60v5lzv2cPRV77/GrG1uBRJqqhf5qx67G588/
+	 FDJme3SC/lCvze9OfeNCPZ/TBKGOnWWUhNceUK61UhhRwJrVkH6YixAxrw4NIIJvmldwI
+	 VGG4cJAZZasCLUkyaumdJiRyTZc4879C3koKWSaiH8MdLqlN+d7+22ja2/sLGeSMpMbCq
+	 lcIS0TjAsazYJAKLhovN4PZdHPQvDBM6+n370ByzINRTsqTwBg/+QMA9i0xuni+LCBavk
+	 WY6kuikKnzgTnMoQMMBFTs0KNP0L6LOPWhi3K8KLHJL6WWNJs5WJP3wcjj8SUsGmqrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kyhrm07s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eo7XGs8E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B20CE606A322;
-	Fri,  4 Dec 2026 11:02:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD74606A33A;
+	Fri,  4 Dec 2026 11:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kyhrm07s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A261F00897;
-	Fri,  4 Dec 2026 11:02:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eo7XGs8E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683961F00897;
+	Fri,  4 Dec 2026 11:02:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382147;
-	bh=Kzw+v5mESKNiMbLTvwUg3OgsxVbigUSk/kGGVSGbQ+E=;
+	s=korg; t=1796382149;
+	bh=VkbXlHnV/f8JTPDOepGnUPZcU2oQXEnYWzegiZsFC8c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kyhrm07swv29koHvuJebtTV0zL9ec8j+fLQP1KZsHz3q2XZ77DyY+a9+bVe8hUHMF
-	 399DsDXstk7yq/xdAQtKP38iD7Nq+JrFZeq0qYa2QUf4U13fQ/pSY4TWsTyBsiL+j0
-	 V6yuKR2o1ejeSl/jTzfWFWlQVMXZ9kze1h2LH6Bo=
+	b=eo7XGs8ENUFJeuWpE2jrWbLOLj6zNvF0bqVadl7Q/FBNYXZcCcPX0TWqHp1YXm02+
+	 EmQwMuicccXmwJZNs5/RfcWOXUGlTVfNrTsFrciIe38XLZoA2z0srOgqFhfX6yrKYY
+	 XdGrjVjxF2ATULviThqzO6tqohLOY0pAZH8MIe2I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tengda Wu <wutengda@huaweicloud.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Sahaj Chaudhari <sahaj123.sc@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 330/703] perf: Fix sigtrap vs fast-switch
-Date: Fri,  4 Dec 2026 19:03:49 +0900
-Message-ID: <20261204100636.564275285@linuxfoundation.org>
+Subject: [PATCH 6.18 331/703] gpio: davinci: use controller-specific MMIO for BINTEN
+Date: Fri,  4 Dec 2026 19:03:50 +0900
+Message-ID: <20261204100636.592666977@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,62 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peter Zijlstra <peterz@infradead.org>
+From: Sahaj Chaudhari <sahaj123.sc@gmail.com>
 
-[ Upstream commit 34dc983cc1628dea5054baa8687477cbb8683e28 ]
+[ Upstream commit a142f1c5de4b9c03910cc304a26fbbdef69ca422 ]
 
-perf_sigtrap() contains:
+The file-global gpio_base can be overwritten when probes for multiple
+DaVinci GPIO controllers overlap. The later IRQ setup can then write the
+BINTEN register of a different controller.
 
-	WARN_ON_ONCE(event->ctx->task != current)
+Derive the BINTEN address from the current controller's mapped bank
+instead of shared global state.
 
-The warning assumes that an event's ctx->task always matches the task
-that ends up running the pending task_work. That assumption can be
-broken by the context fast-swap path.
-
-The failure sequence is:
-
-  1. A -> B switch, perf_event_context_sched_out() takes the fast path
-     and does WRITE_ONCE(ctx->task, next) / WRITE_ONCE(next_ctx->task, task).
-     An NMI then hits while the context is swapped, and
-     __perf_event_overflow() queues pending task_work on the *current*
-     task (A), even though the event now belongs to B's swapped-in
-     context view.
-
-  2. B -> A switch. Because A now has pending task_work,
-     nr_no_switch_fast is non-zero, so the slow path is taken and
-     ctx->task is *not* swapped back.
-
-  3. A returns to user mode, task_work runs perf_pending_task() ->
-     perf_sigtrap(), and event->ctx->task no longer equals current,
-     tripping the WARN_ON_ONCE().
-
-Therefore; the task_work_add() should in fact use event->ctx->task, rather than
-current. They are always the same, except in this narrow window between
-perf_event_task_sched_out() and switch_to().
-
-Fixes: c5d93d23a260 ("perf: Enqueue SIGTRAP always via task_work.")
-Reported-by: Tengda Wu <wutengda@huaweicloud.com>
-Tested-by: Tengda Wu <wutengda@huaweicloud.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261125161342.GP2669272%40noisy.programming.kicks-ass.net
+Fixes: 118150f22d6b ("gpio: davinci: move to platform device")
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Sahaj Chaudhari <sahaj123.sc@gmail.com>
+Link: https://patch.msgid.link/20261124121500.2cd5cbf30f89-2-sahaj123.sc@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpio/gpio-davinci.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 012934ddd9ccc..ff9752ff8ff82 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -10652,7 +10652,7 @@ static int __perf_event_overflow(struct perf_event *event,
- 		 * claim the pending_work before task_work_add() recurses.
- 		 */
- 		if (cmpxchg_local(&event->pending_work, 0, 1) == 0) {
--			if (!task_work_add(current, &event->pending_task, notify_mode)) {
-+			if (!task_work_add(event->ctx->task, &event->pending_task, notify_mode)) {
- 				event->pending_work = pending_id;
- 				local_inc(&event->ctx->nr_no_switch_fast);
- 				WARN_ON_ONCE(!atomic_long_inc_not_zero(&event->refcount));
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index 80b3b36cf703a..bf9bb081c595a 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -42,7 +42,6 @@ typedef struct irq_chip *(*gpio_get_irq_chip_cb_t)(unsigned int irq);
+ 
+ #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
+ 
+-static void __iomem *gpio_base;
+ static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
+ 
+ struct davinci_gpio_irq_data {
+@@ -151,6 +150,7 @@ static int davinci_gpio_probe(struct platform_device *pdev)
+ 	unsigned int ngpio, nbank, nirq, gpio_unbanked;
+ 	struct davinci_gpio_controller *chips;
+ 	struct device *dev = &pdev->dev;
++	void __iomem *gpio_base;
+ 
+ 	/*
+ 	 * The gpio banks conceptually expose a segmented bitmap,
+@@ -570,7 +570,7 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
+ 	 * BINTEN -- per-bank interrupt enable. genirq would also let these
+ 	 * bits be set/cleared dynamically.
+ 	 */
+-	writel_relaxed(binten, gpio_base + BINTEN);
++	writel_relaxed(binten, chips->regs[0] - offset_array[0] + BINTEN);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
