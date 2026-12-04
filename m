@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384691;
-	b=jxFszMWEeXnH7qBK+1REAJNNFM3hmxR2PcwxhW3PacPBAJ907mZQYwgR2hddZdfe4gWW
-	 ahxBcMFegW5RSvyeJgdJ+cfTINVCSccR9/zWrh/tw2VRzU4+Vt/aDsq4ppt3tnpYBuht/
-	 H7Pf7jociEN0IVWWI0zKJc8sMuLnAqx4AitoTXzipko3pf8gHJfytPzd2DNPUFRgXygvt
-	 jWs8LN+MfBCxbr+EAiiGbeSTzv0ybO1BI8EjVJKhU/qekmj0hq8Nxkts/61DP6DPSC4NT
-	 D6bwfUvulh0WmWi8nqH42nZPE53PrsA+pLRxHgxmN04hiAMuntbV0MJWDUDmOWR1/yA==
+	t=1796384698;
+	b=fcdby8zbzVH55zE0jyi/iI5t4O5mUCDvPgDip26PauN0gqnb7nGlRO7xD898/6sdBedD
+	 mT13fEDzeuI0JpesawC1Y/R5Xlurf/5b34X56vRhjjmtyJ11FztCNmhprmggDtYzpk5as
+	 P/4Ve2UpYLJmZUG8uSeZi+atLEynySObdXyH96nlm1OQW1NIxnEPpuSdXKk3MP9Y03mSn
+	 BNT8WP5I4UVc7pf2dzppx4jv8GmxXKJUhaHLJCOtwHjXagxPw9tFBxrtnHCybtk4cQ7/I
+	 bGI21aC7DYRZoRANVXR3NhTWZX6gygxICmmg2jfwaj3FvOecD5v6fvuy6j1MnKzB3Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384698;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PJqbTid6kyEfMGJMn6sLBsc8mwuebRZNA2lUJzdYfQw=;
-	b=H7b+Qp7aJ2HIuUKrKqpNi6tcj9iRRBd/vWFEwdoL7hK+hZDSGqItQr2dFGkZsfds7brE
-	 ILpCDi9jRGQ1dxiV5YTVXbKRjgmQ875HRwsp3wda/rM3BvDKk5j3kU0gYl5ACKCpEctdL
-	 7In9WZSqqK3P/4cn8ZoH13h7Lo+2Zve2X+WYuq9gARb6GYMvS5ihPIbk/3Ni9YdJHPzSZ
-	 9olMilwFqZEfzkjraajdHBSgBozcL5O763yax5ePLN7PUkMHF5eoQFdWMZIXTis0+zsUC
-	 FZFovC4RzRJAuIpmkA0mkHV3qphKtOFXByuRD72c9KnRV5Lnllwb50cYJhbk2ijLW3g==
+	bh=Mdzcf5u/EGTjTFETCV3Z6kYx7QnuZiO3ZtXyQlzPxQs=;
+	b=jqbAOHWBnReaAeQ4ynK0/uEtqbeSV9uz+x1c0HuWqkzeymaC3ZrkXT+GD1HaqJeoL8W9
+	 hmJpyFJ+xLqiF0BQj5GJSXiMyc+/QG9W4mrEVC9kXjnykCW5ac3JkSjPEugDNTkb2/JqQ
+	 NiwqAdjWMXq5JcQ/cG2i0bCGynsMmL78eYClhX9vPPtIdyoJhsVoeP3oCnw0GsyTs+CvK
+	 9BDRUMFjO5jUgBfzHDCMuJZnlcf0WEOXYehOEn9upjECFc6yyeGD7R9HqzESN0UgydJCY
+	 AE45TRGO7kI66gPAwvjlJnrO/ke888V0xPHXcHzK0VnSJuddmZEX7neSFB0v0Qr+SGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AAi3oixU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YmTBIc9R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD104606A32D;
-	Fri,  4 Dec 2026 11:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7468606A681;
+	Fri,  4 Dec 2026 11:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AAi3oixU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418501F000C2;
-	Fri,  4 Dec 2026 11:44:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YmTBIc9R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21EF41F000C2;
+	Fri,  4 Dec 2026 11:44:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384691;
-	bh=PJqbTid6kyEfMGJMn6sLBsc8mwuebRZNA2lUJzdYfQw=;
+	s=korg; t=1796384698;
+	bh=Mdzcf5u/EGTjTFETCV3Z6kYx7QnuZiO3ZtXyQlzPxQs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AAi3oixUeu/YPDWQJy3jihGv1qCxHzg/OmXHwV+qaIIrT+QYRlH53eAT4oxE/acam
-	 xjK8dak59SStSTStm8chES80PnRjPnbirhHD3ro1Ql7W3uLmMLg1hlOIIt2GeVlaTB
-	 Q5NQQUvOjduf7b5N2WxJMmy5MhFczKNUmOtoL7rE=
+	b=YmTBIc9RksGZ03FeKcTgTWWVgKX8jQmaai2NiHew8mgdUlfPYTw4KuXEEghPKAFsx
+	 gM+0zezphFV/N4muzIbJxSbIZCP60oq3ROayW6sHT72YzEB+pejNX/2hQD0OVcdfn3
+	 GH8HqyQfVesl61/CKfo2+eBwB7CJHUwoVrJ5A0dc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
+	syzbot+9ea34da5ca6100593c90@syzkaller.appspotmail.com,
+	Kalpesh Solanki <skalpesh942@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0253/1167] net: ena: Keep the RX buffer mapped if skb allocation fails
-Date: Fri,  4 Dec 2026 18:54:40 +0900
-Message-ID: <20261204100708.655078226@linuxfoundation.org>
+Subject: [PATCH 6.6 0255/1167] tun: disallow setting IEEE 802.15.4 and 6LoWPAN link types via TUNSETLINK
+Date: Fri,  4 Dec 2026 18:54:42 +0900
+Message-ID: <20261204100708.706767898@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,76 +70,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Breno Leitao <leitao@debian.org>
+From: Kalpesh Solanki <skalpesh942@gmail.com>
 
-[ Upstream commit 3e8e22a1007a6337ba2400b3ea87077947005c20 ]
+[ Upstream commit 968f2b94a5964b75d9c0da84523e42530c1891f0 ]
 
-We are seeing the following issue in production on arm64 EC2 hosts
-(m8g.metal-24xl, 64K pages, SMMUv3 in strict mode, 6.18 based kernel).
-Right after a global OOM, the SMMU reports F_TRANSLATION write faults
-from the ENA device, followed by a burst of:
+A userspace application can set the link type of a TUN/TAP interface
+to ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, or ARPHRD_6LOWPAN
+via ioctl(fd, TUNSETLINK, arg) because tun_get_addr_len() explicitly
+recognized these types.
 
-  WARNING: CPU: 48 PID: 1656834 at drivers/iommu/dma-iommu.c:1242 iommu_dma_unmap_phys+0xf4/0x108
-  Call trace:
-   iommu_dma_unmap_phys+0xf4/0x108 (P)
-   dma_unmap_phys+0x194/0x2a8
-   dma_unmap_page_attrs+0x1c/0x38
-   ena_io_poll+0x7bc/0x1790 [ena]
-   __napi_poll+0x54/0x220
-   net_rx_action+0x250/0x520
+However, TUN devices cannot function as genuine IEEE 802.15.4 or 6LoWPAN
+interfaces:
 
-ena_rx_skb() unmaps the RX buffer, or takes an extra page reference to
-reuse it, before napi_build_skb() allocates the skb. If the allocation
-fails, it returns NULL with rx_info->page still set. ena_clean_rx_irq()
-then puts the req_id back on the free list, and ena_alloc_rx_buffer()
-treats the buffer as still mapped and posts its old DMA address to the
-device again.
+1. They lack wpan_phy, channels, PAN IDs, and MLME operations, and tun
+   never initializes dev->ieee802154_ptr or dev->ml_priv. When an
+   unprivileged user creates a TUN interface in a user+net namespace,
+   changes its link type to ARPHRD_IEEE802154, and issues a netlink dump
+   request (such as IEEE802154_LLSEC_LIST_KEY),
+   ieee802154_llsec_dump_table() unconditionally dereferences
+   dev->ieee802154_ptr / ieee802154_mlme_ops(dev), triggering a supervisor
+   null-pointer dereference / general protection fault. Similar
+   dereferences occur across net/ieee802154/nl-phy.c (ieee802154_del_iface)
+   and net/ieee802154/socket.c.
 
-With the IOMMU in strict mode, the device then writes to an unmapped
-IOVA, and the next completion of that buffer unmaps it a second time.
-If the IOVA was handed to a new mapping in between, the device can
-write into that buffer instead. On the reuse path, the extra page
-reference is never dropped.
+2. Similarly, the 6LoWPAN subsystem assumes via lowpan_dev(dev) that
+   netdev_priv(dev) is struct lowpan_dev. On a TUN device, netdev_priv(dev)
+   is struct tun_struct. On netdev events (such as NETDEV_DOWN in
+   net/6lowpan/core.c:lowpan_device_event), it clears bits in
+   lowpan_dev(dev)->ctx.table flags, which corrupts private memory inside
+   tun_struct.
 
-Allocate the skb before touching rx_info, so that a failed allocation
-leaves the buffer mapped and unchanged for the refill.
+Rather than scattering checks across subsystems, fix the issue at the
+source: disallow setting ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, and
+ARPHRD_6LOWPAN via TUNSETLINK by returning -EINVAL. Cast arg to unsigned
+short in the comparison to prevent upper-bit truncation bypasses (e.g.
+arg = ARPHRD_IEEE802154 | 0x10000).
 
-Fixes: 9e5269a915a8 ("net: ena: use build_skb() in RX path")
-Fixes: f7d625adeb7b ("net: ena: Add dynamic recycling mechanism for rx buffers")
-Signed-off-by: Breno Leitao <leitao@debian.org>
-Link: https://patch.msgid.link/20261109-ena-rx-skb-alloc-fail-v1-1-aee2927cb51f@debian.org
+Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
+Reported-by: syzbot+9ea34da5ca6100593c90@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9ea34da5ca6100593c90
+Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261109083037.22337-1-skalpesh942@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/amazon/ena/ena_netdev.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/tun.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
-index 2242fb1f3e0d7..f3a8b2f432248 100644
---- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
-+++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
-@@ -1006,6 +1006,10 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
- 
- 	buf_len = SKB_DATA_ALIGN(len + buf_offset + tailroom);
- 
-+	skb = ena_alloc_skb(rx_ring, buf_addr, buf_len);
-+	if (unlikely(!skb))
-+		return NULL;
-+
- 	/* If XDP isn't loaded try to reuse part of the RX buffer */
- 	reuse_rx_buf_page = !is_xdp_loaded &&
- 			    ena_try_rx_buf_page_reuse(rx_info, buf_len, len, pkt_offset);
-@@ -1013,10 +1017,6 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
- 	if (!reuse_rx_buf_page)
- 		ena_unmap_rx_buff_attrs(rx_ring, rx_info, DMA_ATTR_SKIP_CPU_SYNC);
- 
--	skb = ena_alloc_skb(rx_ring, buf_addr, buf_len);
--	if (unlikely(!skb))
--		return NULL;
--
- 	/* Populate skb's linear part */
- 	skb_reserve(skb, buf_offset);
- 	skb_put(skb, len);
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index df752791ecabd..e81a97944d7c9 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3261,6 +3261,10 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 			netif_info(tun, drv, tun->dev,
+ 				   "Linktype set failed because interface is up\n");
+ 			ret = -EBUSY;
++		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
++			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
++			   (unsigned short)arg == ARPHRD_6LOWPAN) {
++			ret = -EINVAL;
+ 		} else {
+ 			ret = call_netdevice_notifiers(NETDEV_PRE_TYPE_CHANGE,
+ 						       tun->dev);
 -- 
 2.53.0
 
