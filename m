@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386286;
-	b=UfK25ooGPjsxjekHWVu3m3B4+EL7Jdb7Xk4o20v3gEwVmjpitOPuM05aKLsddwyX2QKf
-	 F+vl/wBIxZyZP2Rz7+xGbvZ/ulnDuCu4XDDvjYeCN4sSqAerAlZWtpuOrbNvYNFDV/09A
-	 /qs6oh0EFJaMfkAjUqtWkj/j/5x7L1Xvnptz1mVbeS9YYG1HpsmYWXFnnFqgPMIJ56ae4
-	 ccqafkqsObNJejed0iEiUDCXxwLGX1WbZXS9gwwwkZcyr4xlsvIfucARg4tcOi49Sf4ik
-	 Exkj1QL6pEkzD/2+ZznR2Y5kz1F8GP+emcDzCkwEBOLMCbgnuHGdILzaEgxzR4ozqJA==
+	t=1796386289;
+	b=wPpCd6yrKQXSgSOVxZDgilc6eyWJyj+B0oZJyEi4DhLWlXKBm6ajtomkOKKGwfeD9zwu
+	 T1R5QN7h335EBQMYgZfvAGoyFqt4l9lI7dyx2pkZKw85K6hj0DDNT+fl+DbNKJDP4c6e+
+	 g26Vgd95Rqu1cG7KdRu+KslPjEVL9o/0xL4ht2+c8QxPLWK0xKA5ES9uqggUugG1hHnTN
+	 O44QFKI/gk/O5witCEMrS3wAc89G8UjOLsZ+2FoZdr2dAUlMGvud3TSsLul3oCnRIgJkZ
+	 ZtOH57feyln/4Z2LD6yg/HS7exKvAn9URdWGgU6/SEE+qrA1BWi2D739NMoWzp7xkLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386289;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XBPJ3qVCfI2dqRiYo9amkOL7xMeqiNkCxTk9LXV7zQc=;
-	b=yCAERMrNwhGH5MzxokOdFzmFJ69NMmSgSflet4WxBh5RJ75nvBR6/cqDn02/ZoCu2v6v
-	 SLry6x8rgUBvvK9jPfWHZ+m/Zvh/ybWc0Ga/cTRhzxnrM/HUfeWmMG4wLR1mXYB5itT6k
-	 ykH9RrbJbHP2rQOb+dt2n5Wu7DD+TnONpyw/Cep1tKEj9ngKahPm4CezLwo1NIMqhGSY9
-	 RFQDRSOjGxZ+ZoWhn//EkRS0iGTJfMawZkSUlVJ5RCc/2o6ei3IK6VYYLsaD2bQOIqvvl
-	 y0eVWjWB8qr1ioq+D/MprJOeJrIhRVzaYdh9uzsa697r2qV0bfKZTNS+xoFObykukug==
+	bh=Mt9p6NdskmIoIhShMlECGqRJJypb2+KstWwBT89c0fw=;
+	b=cELAEYhHaAMJoSGnFFHL5YIEOThv2IhX3orpJyz19KY5OhX/wbIrzlQbYtQlHlbnpTRa
+	 YoqVXNaKlCd6G1C3UtM+3OwGOUckfgb2+XwKFE3VUkWDpSZakJVkzKpExd9nssEy5Aase
+	 KTjU9JLWfXF0+NCc8tcJ5tKSCm/W/mlZ11k4m7cQ7vlMlp6dXxLENEBkvkrBz4Z+SikhP
+	 nwx7vvS2e9enQGRe4y9RW0nhczKx+IhMOB9a/Q4E4Ixujn4029g4z1pyBa2kfxQnYFQ0G
+	 o0QtGTrHzMD4/OL7ieIC5nbhdKZFzUUlC0GGQH46c+ogyqyPswvVa9Pe7ZkY+FUBncw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=We7aUdRA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQh62CzU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBEE606A32F;
-	Fri,  4 Dec 2026 12:11:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4C3606A322;
+	Fri,  4 Dec 2026 12:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=We7aUdRA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B431F0093A;
-	Fri,  4 Dec 2026 12:11:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQh62CzU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A35C1F000CE;
+	Fri,  4 Dec 2026 12:11:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386286;
-	bh=XBPJ3qVCfI2dqRiYo9amkOL7xMeqiNkCxTk9LXV7zQc=;
+	s=korg; t=1796386288;
+	bh=Mt9p6NdskmIoIhShMlECGqRJJypb2+KstWwBT89c0fw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=We7aUdRAm14iE+wR+vmNXo6UHWDqyvSo3kHq0dUqLBjbDsCgM+ipeBcuRxaazWmFW
-	 8BH6571SnKvsGS9Vr7jee61EcJsutnPV2uET+08VwGEq4UMnGg/CcZCqcxh9enkS9e
-	 iY0iZh8hxDwiMkZ3C9lCRNSPymFqSfHAxg0ACwEk=
+	b=XQh62CzU2tKHbpmxtF/gVQWFfgiJ+yJMuAiDfHOoGiQ7ebk5/Z0gGfLOLRNmLYzUV
+	 3EFBTsJd4q7D1lVU2HxKUxxc2Urhy28NlPdsxd63SmAI2YNFfnHE2Ohl3s6DPr8C/+
+	 G2u953+eK3DFxMJH6UqcH1fxUBDSoYHSFdTvLkJg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	Vinod Koul <vkoul@kernel.org>,
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0858/1167] phy: ti-pipe3: Fix EPROBE_DEFER handling for clock resources
-Date: Fri,  4 Dec 2026 19:04:45 +0900
-Message-ID: <20261204100724.464436019@linuxfoundation.org>
+Subject: [PATCH 6.6 0849/1167] memory: tegra: Shut down Tegra210 EMC timers before teardown
+Date: Fri,  4 Dec 2026 19:04:36 +0900
+Message-ID: <20261204100724.235265482@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,83 +70,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hongling Zeng <zenghongling@kylinos.cn>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-[ Upstream commit aeb637c73631851de0965514151f7ff7bc13f940 ]
+[ Upstream commit c5f343c189aa30285e7c73dbf2f185720467794b ]
 
-ti_pipe3_get_clk() has two issues with -EPROBE_DEFER error handling:
+The training and refresh timers can outlive the EMC state on removal
+or probe failure after clock attachment, causing use-after-free.
 
-1. When devm_clk_get() for sysclk fails, the function returns -EINVAL
-   instead of propagating the actual error code. This masks -EPROBE_DEFER
-   to -EINVAL, breaking the probe deferral mechanism and causing permanent
-   driver initialization failure on systems with non-deterministic probe
-   ordering.
+Shut down both timers before detaching the clock provider and releasing
+the timing tables to wait for callbacks and prevent rearming. Initialize
+them before clock attachment, since set_rate() can start training.
 
-2. For SATA PHY refclk, the function ignores all errors to support older
-   DTBs missing the refclk property. However, this incorrectly ignores
-   -EPROBE_DEFER as well, causing the driver to proceed without waiting
-   for the clock provider to become available.
-
-Fix both issues:
-- Return PTR_ERR(phy->sys_clk) instead of -EINVAL to propagate all
-  error codes including -EPROBE_DEFER
-- Use devm_clk_get_optional() for SATA refclk to handle optional
-  clocks while propagating -EPROBE_DEFER and other errors
-
-Fixes: a70143bbef6b ("drivers: phy: usb3/pipe3: Adapt pipe3 driver to Generic PHY Framework")
-Fixes: 7f33912d2978 ("phy: ti-pipe3: Fix SATA across suspend/resume")
-Suggested-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909122630.1313205-4-zenghongling@kylinos.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Fixes: 10de21148f7d ("memory: tegra: Add EMC scaling support code for Tegra210")
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-47538f77-fb50-4a06-b49b-92dbee8b538b
+Link: https://patch.msgid.link/20261015002852.2159841-1-mhun512@gmail.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/ti/phy-ti-pipe3.c | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ drivers/memory/tegra/tegra210-emc-core.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
-index de0c045f655c0..b2eef24dcd798 100644
---- a/drivers/phy/ti/phy-ti-pipe3.c
-+++ b/drivers/phy/ti/phy-ti-pipe3.c
-@@ -608,14 +608,20 @@ static int ti_pipe3_get_clk(struct ti_pipe3 *phy)
- 	struct clk *clk;
- 	struct device *dev = phy->dev;
+diff --git a/drivers/memory/tegra/tegra210-emc-core.c b/drivers/memory/tegra/tegra210-emc-core.c
+index 3300bde47c137..ed304ea0386a0 100644
+--- a/drivers/memory/tegra/tegra210-emc-core.c
++++ b/drivers/memory/tegra/tegra210-emc-core.c
+@@ -1946,12 +1946,6 @@ static int tegra210_emc_probe(struct platform_device *pdev)
+ 			config->same_freq = true;
+ 	}
  
--	phy->refclk = devm_clk_get(dev, "refclk");
-+	/*
-+	 * refclk is optional for SATA PHY to support older DTBs, but
-+	 * required for other modes. Use devm_clk_get_optional() for SATA
-+	 * which returns NULL for -ENOENT, allowing us to propagate all
-+	 * other errors including -EPROBE_DEFER.
-+	 */
-+	if (phy->mode == PIPE3_MODE_SATA)
-+		phy->refclk = devm_clk_get_optional(dev, "refclk");
-+	else
-+		phy->refclk = devm_clk_get(dev, "refclk");
+-	err = tegra210_clk_emc_attach(emc->clk, &emc->provider);
+-	if (err < 0) {
+-		dev_err(&pdev->dev, "failed to attach to EMC clock: %d\n", err);
+-		goto release;
+-	}
+-
+ 	emc->clkchange_delay = 100;
+ 	emc->training_interval = 100;
+ 	dev_set_drvdata(emc->dev, emc);
+@@ -1963,6 +1957,12 @@ static int tegra210_emc_probe(struct platform_device *pdev)
+ 
+ 	timer_setup(&emc->training, tegra210_emc_train, 0);
+ 
++	err = tegra210_clk_emc_attach(emc->clk, &emc->provider);
++	if (err < 0) {
++		dev_err(&pdev->dev, "failed to attach to EMC clock: %d\n", err);
++		goto release;
++	}
 +
- 	if (IS_ERR(phy->refclk)) {
--		dev_err(dev, "unable to get refclk\n");
--		/* older DTBs have missing refclk in SATA PHY
--		 * so don't bail out in case of SATA PHY.
--		 */
--		if (phy->mode != PIPE3_MODE_SATA)
--			return PTR_ERR(phy->refclk);
-+		return dev_err_probe(dev, PTR_ERR(phy->refclk),
-+				"unable to get refclk\n");
- 	}
+ 	tegra210_emc_debugfs_init(emc);
  
- 	if (phy->mode != PIPE3_MODE_SATA) {
-@@ -631,8 +637,8 @@ static int ti_pipe3_get_clk(struct ti_pipe3 *phy)
- 	if (phy->mode != PIPE3_MODE_PCIE || phy->phy_power_syscon) {
- 		phy->sys_clk = devm_clk_get(dev, "sysclk");
- 		if (IS_ERR(phy->sys_clk)) {
--			dev_err(dev, "unable to get sysclk\n");
--			return -EINVAL;
-+			return dev_err_probe(dev, PTR_ERR(phy->sys_clk),
-+					"unable to get sysclk\n");
- 		}
- 	}
+ 	cd = devm_thermal_of_cooling_device_register(emc->dev, np, "emc", emc,
+@@ -1978,6 +1978,8 @@ static int tegra210_emc_probe(struct platform_device *pdev)
+ 
+ detach:
+ 	debugfs_remove_recursive(emc->debugfs.root);
++	timer_shutdown_sync(&emc->training);
++	timer_shutdown_sync(&emc->refresh_timer);
+ 	tegra210_clk_emc_detach(emc->clk);
+ release:
+ 	of_reserved_mem_device_release(emc->dev);
+@@ -1990,6 +1992,8 @@ static int tegra210_emc_remove(struct platform_device *pdev)
+ 	struct tegra210_emc *emc = platform_get_drvdata(pdev);
+ 
+ 	debugfs_remove_recursive(emc->debugfs.root);
++	timer_shutdown_sync(&emc->training);
++	timer_shutdown_sync(&emc->refresh_timer);
+ 	tegra210_clk_emc_detach(emc->clk);
+ 	of_reserved_mem_device_release(emc->dev);
  
 -- 
 2.53.0
