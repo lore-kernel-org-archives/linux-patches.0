@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385636;
-	b=jhZM/+Fk4d0cLGd8xmnfbaKd6hX74QZMxLk83l9tPTpXgW/L6x34tNKtd0UB7yAkP1ff
-	 64aCz5/GHqRyaEDjJdaSTZE2UnK7STkll3hzCQF0YZcj2DNBa4bAvp3t5h+uuyfn7S342
-	 ixyMutjfKiIPfiORTuOEl08/mUDMOlEi6B0OSF15H/F/AE56aVBwxIlQCf4Q/kq1voHGK
-	 5OHg2hcEDK2533isP3SgpYCBALTxkqsxPKFzRd9AVk9ABmqcOT0+cR/jKxuI80WU+DfXk
-	 +Y1KQYqWM5j61CQTKxqUXAlMpOo7hHF9IKxhz98r4OivBaAoE3+ovDYkkXO1EGxTb2Q==
+	t=1796385638;
+	b=bmENvJslFE3EL3tjDvMEU8S/sOq01sRw7wmT+cv1p2Yyj6FYWFxGIErUT+fN7wmWdM1N
+	 UMpKZXMJJvI3iReFnvjAiLB/MKqvC8tMrCSDmWv5D4aJun7COR3ysn+dEwB7UmPLTiAow
+	 MXwjbo0S7Yykrbf8/hNabE7ulERxlObkkE4+qjhXF4JDAfnoopVTm0bP26pyj2CyucAv9
+	 oKfdsJfa/n7q5+7lSDvx6ACycb40AOm+X49anEMsxWL16NcZYyC/D+YdoKA+lV9nphTTF
+	 tYCUm8bMIVJQjWPWXVtdEklwvmQe7d6/BgyLsRyrIbQseiK1TKR4DEQJ/Wl2m96xEMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nvafFZsAgpymnjsnJQ/G0v3sTweR32sLkmtGApfCtCo=;
-	b=NYYbm7NTMSIBtX6dl0bVDMdH5woIA6C+/c6vIQ+cZhFXSiYDsBOdk+BH6rUj9pbgnLxm
-	 MoK8tH9lk98k+1kpjcF0PYgYMz3TVM4GtRzwYg0RTAeLycAw4Zx1VyaLMFRaO5bC2dOAW
-	 GYWwnHrKNLbOKnl8PptuThFAZM9T6Apxu8WndSQskWOW9dEVgekGlezSN5zqtuarYxNjO
-	 3BqKgWv4kXpFie7UNmd8jm6V4a1PWrjDUn9PcZ3PYVR14KsN06oqjr1J5WGGsR0CrPAQ/
-	 E6QebPY0kS9VfZBkc/8oUCekR6UIFPtLY7Q4M6pW/ljrbcUlpRe6IisV5pIChFfT7Iw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kgnNf/rgnGLMhnEvl8y6+hpEA+0nYS9CMXuMLtRRmH8=;
+	b=BgyOf9EFhMYF2Sr22dtyOS0xaxRzva6g+ewwCSHI5N1hOMZZBlt0M63YVZj+/yyNoNwb
+	 jpumYLNMfcKeof6bNmvw7w2DXIV/bCr3Q8m5K9o/ONNn9hyJ1V+Idb90xI389HmUV0JXE
+	 /S5Z0hZKxh35J/T72ySgPLLdflJ0/J+locYhZhTwlvHW9dpxDT1VXjwBhotFdwxaztV3R
+	 RH2JGqlfG2kvLQoLfwDoI3Ua9rUlvd5bAiPfONHdQst1UbMf2HC3vFx93hJb28ZWhPd2F
+	 2fn56MHZRoNVD3abAakXjebO1xCgaVjN5TsIe0ju/i5eubx3N+0grMF9jyxU0CvrDlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hZyIFWxG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="jJipF5S/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A0C606A322;
-	Fri,  4 Dec 2026 12:00:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5EA6606A322;
+	Fri,  4 Dec 2026 12:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hZyIFWxG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFA241F000CE;
-	Fri,  4 Dec 2026 12:00:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jJipF5S/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2191A1F000C2;
+	Fri,  4 Dec 2026 12:00:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385636;
-	bh=nvafFZsAgpymnjsnJQ/G0v3sTweR32sLkmtGApfCtCo=;
+	s=korg; t=1796385638;
+	bh=kgnNf/rgnGLMhnEvl8y6+hpEA+0nYS9CMXuMLtRRmH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hZyIFWxGJgWAJR6isrCalE1RYg/8s89/o5XeN8RXeRgQoaigE7Z6KZfJdHqm9Kwmg
-	 fRZwNJr5YKmYAyl7k1WQ+jZg00HcviAFFfWoRtL+0YhoSl5NQjvkj+3/N+ZZOn2gGy
-	 VsOCxrCr2vLhwyzf0yYaHZafDhcrdoC7DxwAvneE=
+	b=jJipF5S/AT3aJ/PriYkQd7SnUaDU6Zbpld9bBvytGNtnp2VJgS/YgYs6txBNBV51N
+	 fQHDERJ+gpSTLDB0UNT9rloj6TA93Hb9c8ua0uRwnCC1A5tbL+43xNQy2qwQP62GcZ
+	 ERpdJblXe7JUw3ptj7lKoDdP2rgYXMQP6THIslJY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.6 0628/1167] comedi: vmk80xx: report failed transfers of the K8061
-Date: Fri,  4 Dec 2026 19:00:55 +0900
-Message-ID: <20261204100718.419670653@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH 6.6 0629/1167] iio: addac: ad74413r: fix the values of set_multiple
+Date: Fri,  4 Dec 2026 19:00:56 +0900
+Message-ID: <20261204100718.444287561@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -61,6 +63,7 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
@@ -69,92 +72,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 92fa93505576188acc22c5de1999db9a1c70c09b upstream.
+commit e6dfbd84b833ed595a5236b027357e917de28260 upstream.
 
-For the K8061 board vmk80xx_read_packet() and vmk80xx_write_packet() call
-vmk80xx_do_bulk_msg(), which ignores the result of its two bulk transfers,
-and return 0. After a timeout, a stall or an unplug the instruction
-handlers therefore go on and hand the old content of usb_rx_buf to user
-space as a fresh sample (analog and digital inputs, counters, PWM and
-output read-back), and writes to the outputs are reported as done.
+ad74413r_gpio_set_multiple() walks over the lines in the mask and looks up
+the new value of each with
 
-All callers check the result already, because the K8055 branch of the two
-functions returns that of usb_interrupt_msg(). Return the error of the
-bulk transfers as well, and don't wait for an answer to a command that
-could not be sent.
+	if (*bits & offset)
 
-Fixes: 985cafccbf9b ("Staging: Comedi: vmk80xx: Add k8061 support")
+offset is the number of the line, not a bit mask.  Line 0 is always driven
+low, line 1 gets the value meant for line 0, line 2 the one meant for line
+1, and line 3 is driven high if either of these two is.
+
+Test the bit which belongs to the line.
+
+Fixes: fea251b6a5db ("iio: addac: add AD74413R driver")
 Cc: stable <stable@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-comedi-v1-5-1899771ee15b@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Nuno Sá <nuno.sa@analog.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/comedi/drivers/vmk80xx.c |   25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ drivers/iio/addac/ad74413r.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/comedi/drivers/vmk80xx.c
-+++ b/drivers/comedi/drivers/vmk80xx.c
-@@ -151,7 +151,7 @@ struct vmk80xx_private {
- 	enum vmk80xx_model model;
- };
+--- a/drivers/iio/addac/ad74413r.c
++++ b/drivers/iio/addac/ad74413r.c
+@@ -312,7 +312,7 @@ static void ad74413r_gpio_set_multiple(s
+ 			return;
  
--static void vmk80xx_do_bulk_msg(struct comedi_device *dev)
-+static int vmk80xx_do_bulk_msg(struct comedi_device *dev)
- {
- 	struct vmk80xx_private *devpriv = dev->private;
- 	struct usb_device *usb = comedi_to_usb_dev(dev);
-@@ -161,6 +161,7 @@ static void vmk80xx_do_bulk_msg(struct c
- 	unsigned int rx_pipe;
- 	size_t tx_size;
- 	size_t rx_size;
-+	int ret;
+ 		real_mask |= BIT(real_offset);
+-		if (*bits & offset)
++		if (test_bit(offset, bits))
+ 			real_bits |= BIT(real_offset);
+ 	}
  
- 	tx_addr = devpriv->ep_tx->bEndpointAddress;
- 	rx_addr = devpriv->ep_rx->bEndpointAddress;
-@@ -169,11 +170,13 @@ static void vmk80xx_do_bulk_msg(struct c
- 	tx_size = usb_endpoint_maxp(devpriv->ep_tx);
- 	rx_size = usb_endpoint_maxp(devpriv->ep_rx);
- 
--	usb_bulk_msg(usb, tx_pipe, devpriv->usb_tx_buf, tx_size, NULL,
--		     PACKET_TIMEOUT);
-+	ret = usb_bulk_msg(usb, tx_pipe, devpriv->usb_tx_buf, tx_size, NULL,
-+			   PACKET_TIMEOUT);
-+	if (ret)
-+		return ret;
- 
--	usb_bulk_msg(usb, rx_pipe, devpriv->usb_rx_buf, rx_size, NULL,
--		     PACKET_TIMEOUT);
-+	return usb_bulk_msg(usb, rx_pipe, devpriv->usb_rx_buf, rx_size, NULL,
-+			    PACKET_TIMEOUT);
- }
- 
- static int vmk80xx_read_packet(struct comedi_device *dev)
-@@ -183,10 +186,8 @@ static int vmk80xx_read_packet(struct co
- 	struct usb_endpoint_descriptor *ep;
- 	unsigned int pipe;
- 
--	if (devpriv->model == VMK8061_MODEL) {
--		vmk80xx_do_bulk_msg(dev);
--		return 0;
--	}
-+	if (devpriv->model == VMK8061_MODEL)
-+		return vmk80xx_do_bulk_msg(dev);
- 
- 	ep = devpriv->ep_rx;
- 	pipe = usb_rcvintpipe(usb, ep->bEndpointAddress);
-@@ -204,10 +205,8 @@ static int vmk80xx_write_packet(struct c
- 
- 	devpriv->usb_tx_buf[0] = cmd;
- 
--	if (devpriv->model == VMK8061_MODEL) {
--		vmk80xx_do_bulk_msg(dev);
--		return 0;
--	}
-+	if (devpriv->model == VMK8061_MODEL)
-+		return vmk80xx_do_bulk_msg(dev);
- 
- 	ep = devpriv->ep_tx;
- 	pipe = usb_sndintpipe(usb, ep->bEndpointAddress);
 
 
