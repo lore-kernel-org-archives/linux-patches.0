@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382168;
-	b=qQ27S2KZ2M8wsyZ63qmAAg0RmxxNn5xwEiNtFAbEA9b5fVWBraMM1N/sxwMqJwT6yfU1
-	 PW9GwkBF08+ydsG+8oPSOynLJHYNH9fGeAGpb2p8zSIx80vCTRS0k+VkDzN/5KLV50m+t
-	 T27SiR6dECPXE/4mMDoPtIInJ7oa5nN1w1n+YDLVPTPxJv+x5D6bI3yPBXm+C1AYwtGEk
-	 jF1Bj7U7YITxaIlTPT63s6RiUGG2Cyoa00YyF0+Jgtj+MlqSjG2cloiv5ro2I9fjfnJoU
-	 ypJwPF9zR0by+Z0v/nvXxExgIYkLE4X+kmi+egxu9q9FfXMMsmpSENKfATA58ymKopg==
+	t=1796382170;
+	b=z0f2ZweLGA+R1hDCDdlJtWjVTHLtbYeFQYFESfVNZWPBdBIW+J8YQNIWUbgWrI0sSFhZ
+	 Gi8kpRtqYr/Eq2w463wT1gJCIDsx6D1YkQuQMDMYyb/MnMO0aFbGoohx6Rg45kbtUEzMT
+	 EUZSCkRquwAOA7/L/+iOsj0cm13/NuJDffKDle7h5VHnKcsJDZXFdfH3fRTharNJOrEnH
+	 xIhdl89Z3PPQonmksKaPhUHPohV/Ae892tx/1gXbcpua1DU3k/fZZxDYPg0kOZC7oj4zc
+	 PtKlfhbsIxzWG5uZP9HlR7TCweXh/VCnS6QzN0SlMVBCSOX6GTherNLM8/EVpXALxIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382170;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=68ijIVWCD3xHtSGaiS6gAiAsgQF1byswcE5GhAyKMjg=;
-	b=KUorz+6DEEb6PKj0+xcM0DqZAJpFNQkV10dG74wJlUnowziC4UTCfGzr85q9WXDjteoa
-	 fFzdfGwdDI4CWBvX6V8fo2Zr+hTWoM5cnT7HHDdharfOuaxHsg2MXKJsIbtNAniSfxZlv
-	 aq3jsjR+b/cozgvz4lkaDbRY4GouvO3W7oiWyRLYFFUdZgmG5nCrxAdILtfzuNBNIGP1H
-	 Ld1Ph8cUNGraSRtwwc2dtkAHZF08JNdmRGnu8cKm9xhuD46n39zG5MtG8DiHrv5Wumm1K
-	 072ib0z7M8YRMosPQ2wkQ6uSLTU8zCF+p/nKT0zw3BCXZz+LyNp8kW+uangxoLlgsYw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UiINLQilYkYas6Z9i7YM54MW+FxYLwLQzF5W59gxuF8=;
+	b=PVckXwXvwZD66AU6mR4Eb7k1Aqbalr0XfqOoyXcbtAHIpDCkp9KQF7KPsepYodGejJOA
+	 rwzTwzGNINjPQSfsWZ4nCqJjewLA7wA01CC7ixTWel33qSVW5ho7CTANCJxQVHhUAfy3a
+	 /5W3Q+4+t9Sk/+LWKXB6t4f9j5TXE8ptXZUP4aLLpFtQzzMKPGnzYd1aF6Y706DTqHLVS
+	 e89NqcsD9hCiMOwwuda2r+5l1U6UbiwS9GLLGdxo5WNYcTXLBA+idZ2E1nrahx/nCSQ5c
+	 5kObXZ9DjhiPWvlgxnXNHwz/BWffYBz7yGuueWxOBnUEKMnzIfOqF3S9LpKOiR4RmJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1/UyTDq1";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3CPTi8Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3637D606A322;
-	Fri,  4 Dec 2026 11:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD797606A322;
+	Fri,  4 Dec 2026 11:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1/UyTDq1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A52E71F000C2;
-	Fri,  4 Dec 2026 11:02:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3CPTi8Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3C11F000C2;
+	Fri,  4 Dec 2026 11:02:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382168;
-	bh=68ijIVWCD3xHtSGaiS6gAiAsgQF1byswcE5GhAyKMjg=;
+	s=korg; t=1796382170;
+	bh=UiINLQilYkYas6Z9i7YM54MW+FxYLwLQzF5W59gxuF8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1/UyTDq1Vr7AbWTKzS8m9LFZG5nCvHBcjV28z/c9t2UfTD46QI5xq5fma8cnnoybb
-	 n9mJMXr68qBpQY4viM2YlV+hsT1KIH2IN3LUbqCQQu5gi/98VKp7C5VqSkgGCLMJbb
-	 iJ3TlG5U1JedrBqQa27BLuBUXbgZwzauPYn4/52o=
+	b=A3CPTi8YNpXPHAPvSpb9/gNZH66WV+GK09ps8Chh6michEaVf9K5IOq+Ye5EfgO8k
+	 RHSJt4LLxTI56hyBcjQGdvjKbejGYxhFhZc0v1GeyyTlWsI9KPoJoF3wuyRkP9uZxu
+	 ME+INa6NSHXa4QiBYEAwsedt7u8z9aXUjjhst/1s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
 	Mika Kahola <mika.kahola@intel.com>,
+	Imre Deak <imre.deak@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 6.18 338/703] drm/i915/display: Flush the fbdev frontbuffer
-Date: Fri,  4 Dec 2026 19:03:57 +0900
-Message-ID: <20261204100636.775790047@linuxfoundation.org>
+Subject: [PATCH 6.18 339/703] drm/i915/dp_aux: Take the TypeC port lock after the PPS lock
+Date: Fri,  4 Dec 2026 19:03:58 +0900
+Message-ID: <20261204100636.803811821@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -63,86 +62,103 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jouni Högander <jouni.hogander@intel.com>
+From: Imre Deak <imre.deak@intel.com>
 
-commit f1f5942c3fdac3bb553d0019f60d11ca35f9b836 upstream.
+commit 5a3ffd06d47d3a7694288327855d6faff42ec3c0 upstream.
 
-fbdev invalidates on set_par, blank, pan_display and restore, but never
-flushes. On i915, unrelated rendering may clear the bits; Xe has no
-ORIGIN_CS invalidation, so PSR and FBC can remain disabled indefinitely.
+An upcoming change will need to acquire a TypeC port link reference
+along with an AUX power domain reference when enabling PPS VDD for the
+port during an AUX transfer. Acquiring the link reference requires
+holding the TypeC port lock.
 
-Flush after these operations; they are already complete.
+To allow the PPS VDD code to take this lock itself, acquire the TypeC
+port lock in the AUX transfer function only after locking PPS and
+enabling VDD.
 
-Fixes: 44e694958b95 ("drm/xe/display: Implement display support")
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: <stable@vger.kernel.org> # v6.8+
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
+CC: stable@vger.kernel.org # 6.14+
 Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261102100051.272137-5-jouni.hogander@intel.com
-(cherry picked from commit ab965cbc781e4f4f8f81e48d01e0a0d78c94d369)
+Signed-off-by: Imre Deak <imre.deak@intel.com>
+Link: https://patch.msgid.link/20261029113017.618286-2-imre.deak@intel.com
+(cherry picked from commit 86fabed8d8cf7db734a9a3f63af5f500cf0ed139)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/display/intel_fbdev.c |   13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp_aux.c |   39 +++++++++++++---------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
---- a/drivers/gpu/drm/i915/display/intel_fbdev.c
-+++ b/drivers/gpu/drm/i915/display/intel_fbdev.c
-@@ -76,9 +76,10 @@ static struct intel_frontbuffer *to_fron
- 	return ifbdev->fb->frontbuffer;
- }
+--- a/drivers/gpu/drm/i915/display/intel_dp_aux.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_aux.c
+@@ -256,22 +256,6 @@ intel_dp_aux_xfer(struct intel_dp *intel
+ 	for (i = 0; i < ARRAY_SIZE(ch_data); i++)
+ 		ch_data[i] = intel_dp->aux_ch_data_reg(intel_dp, i);
  
--static void intel_fbdev_invalidate(struct intel_fbdev *ifbdev)
-+/* The console operation has already completed, hence flush not invalidate. */
-+static void intel_fbdev_flush(struct intel_fbdev *ifbdev)
- {
--	intel_frontbuffer_invalidate(to_frontbuffer(ifbdev), ORIGIN_CPU);
-+	intel_frontbuffer_flush(to_frontbuffer(ifbdev), ORIGIN_CPU);
- }
+-	intel_digital_port_lock(encoder);
+-	/*
+-	 * Abort transfers on a disconnected port as required by
+-	 * DP 1.4a link CTS 4.2.1.5, also avoiding the long AUX
+-	 * timeouts that would otherwise happen.
+-	 */
+-	if (!intel_dp_is_edp(intel_dp) &&
+-	    !intel_digital_port_connected_locked(&dig_port->base)) {
+-		ret = -ENXIO;
+-		goto out_unlock;
+-	}
+-
+-	aux_domain = intel_aux_power_domain(dig_port);
+-
+-	aux_wakeref = intel_display_power_get(display, aux_domain);
+-
+ 	/*
+ 	 * The PPS state needs to be locked for:
+ 	 * - eDP on all platforms, since AUX transfers on eDP need VDD power
+@@ -294,6 +278,21 @@ intel_dp_aux_xfer(struct intel_dp *intel
+ 	 */
+ 	vdd = intel_pps_vdd_on_unlocked(intel_dp);
  
- FB_GEN_DEFAULT_DEFERRED_IOMEM_OPS(intel_fbdev,
-@@ -92,7 +93,7 @@ static int intel_fbdev_set_par(struct fb
++	intel_digital_port_lock(encoder);
++	/*
++	 * Abort transfers on a disconnected port as required by
++	 * DP 1.4a link CTS 4.2.1.5, also avoiding the long AUX
++	 * timeouts that would otherwise happen.
++	 */
++	if (!intel_dp_is_edp(intel_dp) &&
++	    !intel_digital_port_connected_locked(&dig_port->base)) {
++		ret = -ENXIO;
++		goto out_unlock;
++	}
++
++	aux_domain = intel_aux_power_domain(dig_port);
++	aux_wakeref = intel_display_power_get(display, aux_domain);
++
+ 	/*
+ 	 * dp aux is extremely sensitive to irq latency, hence request the
+ 	 * lowest possible wakeup latency and so prevent the cpu from going into
+@@ -439,16 +438,16 @@ done:
+ out:
+ 	cpu_latency_qos_update_request(&intel_dp->pm_qos, PM_QOS_DEFAULT_VALUE);
  
- 	ret = drm_fb_helper_set_par(info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
++	intel_display_power_put_async(display, aux_domain, aux_wakeref);
++out_unlock:
++	intel_digital_port_unlock(encoder);
++
+ 	if (vdd)
+ 		intel_pps_vdd_off_unlocked(intel_dp, false);
  
+ 	if (pps_wakeref)
+ 		intel_pps_unlock(intel_dp, pps_wakeref);
+ 
+-	intel_display_power_put_async(display, aux_domain, aux_wakeref);
+-out_unlock:
+-	intel_digital_port_unlock(encoder);
+-
  	return ret;
  }
-@@ -104,7 +105,7 @@ static int intel_fbdev_blank(int blank,
  
- 	ret = drm_fb_helper_blank(blank, info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
- 
- 	return ret;
- }
-@@ -117,7 +118,7 @@ static int intel_fbdev_pan_display(struc
- 
- 	ret = drm_fb_helper_pan_display(var, info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
- 
- 	return ret;
- }
-@@ -182,7 +183,7 @@ static void intelfb_restore(struct drm_f
- {
- 	struct intel_fbdev *ifbdev = to_intel_fbdev(fb_helper);
- 
--	intel_fbdev_invalidate(ifbdev);
-+	intel_fbdev_flush(ifbdev);
- }
- 
- static void intelfb_set_suspend(struct drm_fb_helper *fb_helper, bool suspend)
 
 
