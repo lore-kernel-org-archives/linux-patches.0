@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379915;
-	b=DeAcxRfhBL9qDeyc6KJNyYojpRMSEMyuPMcd7Osz/lPWewIwtanjZLmRqk1wcjajSs6R
-	 weeugkmWSOmroowjeKTe/xrvPFMv8hymhsZjtC9zOTXotu8QBXzlahwk0KwQ5XecEzGzJ
-	 hT2gau/trYtxE6GobCB6KbexNSA896FZEzagPdzXodjDrC/9fvKyUzQI7V2W69jIpllAu
-	 6rvGAgBpLlv9D1uqgcI4a6Yk7G8jVzXTEB00aWDVYk4i29CfK+sZKFOSQofGGF8dZWs0h
-	 pQtXgJsubbKUGPKW0quR9lAEiWWffxP1Klx8VfYT6y6ONN+kunFmhtVNULy5b75Jogw==
+	t=1796379918;
+	b=XkY9dptW883BuaQRxOamQOWinPQp0Mi2Ld0VQnF8q7K9sdOhKd6EOoO3tiY7CLWgaS0f
+	 fnFUAgDM3vxZRXyz5GqkB48uAs4eTOhtq5Ba/ScKkE22EXqqmKyTuhtF1zGONhraZex1T
+	 gcGF1F/mWuO1FUxGaslFG4LHhZCXwgJwpX4oDPzhvgawhNDv8Z4NdZU9i1SjiPUneIGu2
+	 etj9ZVxA41EywZTP12hjiNy3wQ6JlY4h7pI7jMi3nZpB2KxCEu4tQbcodZ9IAqGWrSmn6
+	 6OrFT5ev6074WlxlcacbvJbXHty9DL4g2CRs43gFViKloudnX3wgIZ7dBKs2M6nnSJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379918;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z+aYMeuWtjfSZsoWzaqDC3at3dSExCTE2z6jRd6zk7o=;
-	b=2FH3Y3jFG2vFH7AwSUG77aJiGgP9abyzupwC8/DIc40QeTrodDdqXqanDMcy8i4vzOwg
-	 dVNwbIxa7RV2e781JzzsKToCxm0YWarRg3/1vxGjAb0Dgd17V0yPiAxCz+7bq3XB+ns7n
-	 SfVyfd3k4s6D8dLqPY6K/g3dKhvlkbKhRdsNhnw1wkzF21vwh574sWIx/C1kupMLqsOKo
-	 U4RnRurGGivus7vq4SEZd5nrZHeRLs6Fn8uW/mt7IQRZEWzxJxLElbiQqXn6f5xWuwtD9
-	 pl+oqh4FIOX7Hs//gMZpD0SMtcGeDT+K79QalZmYUvNthiuc+QK3ba/o3u1LUk/vNCQ==
+	bh=glF3Mvras6CoqBuDaWKRJ4dETdDeme+ngayL4svc9wY=;
+	b=bl8jU9f3MQeIL2WdBmJKpy2kytQPV2bpujJxaEm70WxjldZhje1+Am9r4WF6pSA3I90m
+	 0cgupE4HbAdI4eK+TucvRvZ9Pk7rfzUH5XCRB3+uk72CwFH0gusLzX51oPZCU8PQpEorp
+	 iLp/CIMLvby5+cd/drm6gYgvU+B5mcogiER4hM3+jNu3Im2VQBAEQqQl3IWy3yd/RzSJd
+	 a0i/wG/GzoXLO/T12s0ZGHsC9gKtq5NPSkBsJVq9kGwpFpLrWrLb14I/i9AhiSr+diGIo
+	 tN028tGsPlIToxHn+4Bm8Iu6qlY41E926wiX8blEKcSs6rq0+UodMWuNQj+soFiR9rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=otXE+LA2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tNgIULR7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23D6606A322;
-	Fri,  4 Dec 2026 10:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0297A606A32C;
+	Fri,  4 Dec 2026 10:25:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=otXE+LA2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA9E1F000C2;
-	Fri,  4 Dec 2026 10:25:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tNgIULR7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195981F000C2;
+	Fri,  4 Dec 2026 10:25:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379914;
-	bh=Z+aYMeuWtjfSZsoWzaqDC3at3dSExCTE2z6jRd6zk7o=;
+	s=korg; t=1796379917;
+	bh=glF3Mvras6CoqBuDaWKRJ4dETdDeme+ngayL4svc9wY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=otXE+LA2fbfz3V2Jz5OqOvpSzY6mMcgCzK3yWo/pZgWqyWb0v9K3D1OQYFAWd3PvM
-	 g8wpRPJ4pa3jXamDtI4b/uPYFoHQcyxg0HJIgIjdyCAuR8yONB0fx+whzwSd0UzlVL
-	 dDwfvFKlsC8b2vUFDGh00BZYtxmyHtESIxHGk48s=
+	b=tNgIULR7GfcBhlqXl/rzpQmD+2b6coEDzeEIyRb1/tq/h2wE0S8kkQSewiO7Y3S5S
+	 eKlNboLee+YEvQmMxqRaHDg4cNISiudE4BM8AB5WI0EBn9yGGIFRQo+nJNN2nxLf53
+	 25GibbxzAONuCIMXNHeOwrI/UUNirrU1SxwGILQA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Subject: [PATCH 7.3 048/742] Revert "wifi: ath10k: Stop unanswered temperature reads"
-Date: Fri,  4 Dec 2026 18:58:32 +0900
-Message-ID: <20261204100636.343359699@linuxfoundation.org>
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 7.3 049/742] tpm: Call cmd_ready/go_idle for each command transmission
+Date: Fri,  4 Dec 2026 18:58:33 +0900
+Message-ID: <20261204100636.368344917@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -66,71 +67,133 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-commit b1ed5a45b994a6473ca1cf34f35a1bf87f1d8e2a upstream.
+commit 313acd594a799d6b4b3af937eaca7bf4a1803c4a upstream.
 
-As reported by Nicolas Escande [1] this will break some setups where
-temperature reporting is supported but there are occasional requests where
-there isn't a response. Revert this implementation where a single
-unreported temperature read at any time will stop all future requests.
+Some TPM implementations, particularly fTPM using the CRB interface,
+require the TPM to transition through idle and ready states for each
+command rather than once per session.
 
-Alternate solutions are being discussed.
+The current implementation calls cmd_ready once during tpm_chip_start()
+and go_idle once during tpm_chip_stop(). For fTPM, when multiple commands
+are sent without per-command idle transitions, subsequent commands timeout
+as the TPM is waiting for the transition.
 
-Link: https://lore.kernel.org/all/DMRPC2GCD51O.S4DMHZFDKRFG@gmail.com/ # [1]
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Fix this by calling cmd_ready before each command and go_idle on all exit
+paths in tpm_try_transmit(). For TPM implementations that don't require
+per-command transitions, the callbacks return immediately based on the
+start method.
+
+Remove the now-redundant per-session calls from tpm_chip_start() and
+tpm_chip_stop() along with their helpers.
+
+This resolves timeout errors during TPM initialization on systems where
+BIOS has already performed TPM startup.
+
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/20260901213723.3017371-1-mario.limonciello@amd.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/ath/ath10k/core.c    |    1 -
- drivers/net/wireless/ath/ath10k/thermal.c |    9 +--------
- drivers/net/wireless/ath/ath10k/thermal.h |    2 --
- 3 files changed, 1 insertion(+), 11 deletions(-)
+ drivers/char/tpm/tpm-chip.c      |   24 ------------------------
+ drivers/char/tpm/tpm-interface.c |   22 ++++++++++++++++++++++
+ 2 files changed, 22 insertions(+), 24 deletions(-)
 
---- a/drivers/net/wireless/ath/ath10k/core.c
-+++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -2985,7 +2985,6 @@ int ath10k_core_start(struct ath10k *ar,
- 	clear_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
+--- a/drivers/char/tpm/tpm-chip.c
++++ b/drivers/char/tpm/tpm-chip.c
+@@ -66,22 +66,6 @@ static void tpm_relinquish_locality(stru
+ 	chip->locality = -1;
+ }
  
- 	ar->running_fw = fw;
--	ar->thermal.broken = false;
- 
- 	if (!test_bit(ATH10K_FW_FEATURE_NON_BMI,
- 		      ar->running_fw->fw_file.fw_features)) {
---- a/drivers/net/wireless/ath/ath10k/thermal.c
-+++ b/drivers/net/wireless/ath/ath10k/thermal.c
-@@ -75,12 +75,6 @@ static ssize_t ath10k_thermal_show_temp(
- 		goto out;
+-static int tpm_cmd_ready(struct tpm_chip *chip)
+-{
+-	if (!chip->ops->cmd_ready)
+-		return 0;
+-
+-	return chip->ops->cmd_ready(chip);
+-}
+-
+-static int tpm_go_idle(struct tpm_chip *chip)
+-{
+-	if (!chip->ops->go_idle)
+-		return 0;
+-
+-	return chip->ops->go_idle(chip);
+-}
+-
+ static void tpm_clk_enable(struct tpm_chip *chip)
+ {
+ 	if (chip->ops->clk_enable)
+@@ -116,13 +100,6 @@ int tpm_chip_start(struct tpm_chip *chip
+ 		}
  	}
  
--	/* Don't stall every read on firmware that never answers */
--	if (ar->thermal.broken) {
--		ret = -EOPNOTSUPP;
--		goto out;
+-	ret = tpm_cmd_ready(chip);
+-	if (ret) {
+-		tpm_relinquish_locality(chip);
+-		tpm_clk_disable(chip);
+-		return ret;
 -	}
 -
- 	reinit_completion(&ar->thermal.wmi_sync);
- 	ret = ath10k_wmi_pdev_get_temperature(ar);
- 	if (ret) {
-@@ -96,8 +90,7 @@ static ssize_t ath10k_thermal_show_temp(
- 	time_left = wait_for_completion_timeout(&ar->thermal.wmi_sync,
- 						ATH10K_THERMAL_SYNC_TIMEOUT_HZ);
- 	if (!time_left) {
--		ath10k_warn(ar, "failed to synchronize thermal read, not asking again until the firmware restarts\n");
--		ar->thermal.broken = true;
-+		ath10k_warn(ar, "failed to synchronize thermal read\n");
- 		ret = -ETIMEDOUT;
- 		goto out;
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(tpm_chip_start);
+@@ -137,7 +114,6 @@ EXPORT_SYMBOL_GPL(tpm_chip_start);
+  */
+ void tpm_chip_stop(struct tpm_chip *chip)
+ {
+-	tpm_go_idle(chip);
+ 	tpm_relinquish_locality(chip);
+ 	tpm_clk_disable(chip);
+ }
+--- a/drivers/char/tpm/tpm-interface.c
++++ b/drivers/char/tpm/tpm-interface.c
+@@ -19,6 +19,7 @@
+  * calls to msleep.
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/poll.h>
+ #include <linux/slab.h>
+ #include <linux/mutex.h>
+@@ -89,8 +90,17 @@ static bool tpm_transmit_completed(u8 st
+ 	return status_masked == chip->ops->req_complete_val;
+ }
+ 
++static void tpm_go_idle(struct tpm_chip *chip)
++{
++	if (chip->ops->go_idle)
++		chip->ops->go_idle(chip);
++}
++
++DEFINE_FREE(tpm_go_idle, struct tpm_chip *, if (_T) tpm_go_idle(_T))
++
+ static ssize_t tpm_try_transmit(struct tpm_chip *chip, void *buf, size_t bufsiz)
+ {
++	struct tpm_chip *chip_idle __free(tpm_go_idle) = NULL;
+ 	struct tpm_header *header = buf;
+ 	int rc;
+ 	ssize_t len = 0;
+@@ -113,6 +123,18 @@ static ssize_t tpm_try_transmit(struct t
+ 		return -E2BIG;
  	}
---- a/drivers/net/wireless/ath/ath10k/thermal.h
-+++ b/drivers/net/wireless/ath/ath10k/thermal.h
-@@ -19,8 +19,6 @@ struct ath10k_thermal {
- 	/* protected by conf_mutex */
- 	u32 throttle_state;
- 	u32 quiet_period;
--	/* the running firmware did not answer a temperature request */
--	bool broken;
- 	/* temperature value in Celsius degree
- 	 * protected by data_lock
- 	 */
+ 
++	if (chip->ops->cmd_ready) {
++		rc = chip->ops->cmd_ready(chip);
++		if (rc) {
++			dev_err(&chip->dev,
++				"%s: cmd_ready(): error %d\n", __func__, rc);
++			return rc;
++		}
++	}
++
++	/* Ensure go_idle() is called on every exit path from here on. */
++	chip_idle = chip;
++
+ 	rc = chip->ops->send(chip, buf, bufsiz, count);
+ 	if (rc < 0) {
+ 		if (rc != -EPIPE)
 
 
