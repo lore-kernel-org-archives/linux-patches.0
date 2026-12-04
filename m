@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383530;
-	b=ThWUqwLJjrwYssHUlLU/68LboiXmg/8+FTPTERpvAtjQGSkjqT/ke+p8+45OJBnlam/x
-	 +d46L+LfYVLJhxCbgfPldm+QnxihmXys3T1ngk95kPmn7chvm+yAUkqqmhrlK4W5QBZjE
-	 tFaAfVIBafBRZV0u+061qxnnIUI/DedLfrde3v835d/QrBAZ7XSnaDBmiZLOXBEXyVGEN
-	 AL09j2myEA6BlovVBQZU3vWmkyS09GxUdB3Dx/kdDHZCnoMM86jmmucPNn4J+ogCplapS
-	 uIsVKlcVNM3407PB/qFBujT/itbkkheRLr71zrq4h/adSPzOfEMZ3YG5Y4ADcGBfzcQ==
+	t=1796383533;
+	b=RpMhYickpGbsLoqJ8LdbOXEqUBVXJCNyGsXlasMLDOpNxOYwcHGvCw/IgV/wq71ZhC/s
+	 ToBwvHHjPB/p/KlrvpRAqGD12kZOCdA1dWmacgfaL2ofJIEmTomZRlaUFxsbZL4dgU6cE
+	 RQjSflsMK550p/ppDuSZrPpDduy7mp5GQXutmhUd4ICdUOZUNE3gnRHQrW5QvCcHJocB5
+	 859mC4ZItHXRrhcz/C5K+Y9Za3l1FDukIla8VboJJxm4VS979zKjl7hT5uvpfjbRZdzsm
+	 Ru6naN0kQljmSbOkqusn3NJdH9eDtTqKu0SRCI6cU5ovMb39Lyqv6d7q+Ox5Q7iUbAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Myvg7SRwk3vdUS1SudNqKx38T3lcY7befDm0a6GdG9s=;
-	b=Aat0C9OzlduxHiyKrIuDKlyQbBZQgQlvz5ZX9TouOqcKwRvxB3s5Q/JtiV9DAru5zd8w
-	 Mw2cgAo3k07gcvk+nvUtWKYpDkLvhh3yHpxWe0U6qjbWNV3jOf/Sy1RXnMRLhJdaAEqbM
-	 RnkSv9Yl9fLgkPuWpYSFTR0PDM9ulI/5+9TDyakElwq3dG/50kGWGaupvKkWdprCDXSQB
-	 h0gCCUEO1W4Cqe0Zp2i6DZH3jcsNcFBvS97uh2abkrndAB8H/zJox8hrh2Vu33mCqbQyy
-	 kFCVoyNjhTs0FJ6N4RnnE7KihBqtkeaZ43Pj9iuy/1tdd/9TJEErvmTpG2GkntHP/Xw==
+	bh=Shxtv9eM0xLrD3DGzPIkSH/I5UOxfJkGR2kq0Vfqq+A=;
+	b=PSghJdkyVxhzLgvV6uisaCyt4iFf+2nsX/OBuzUmzg/v9qxpw5+5v+cCqGwJIBzIjJps
+	 AxsTlCbpRKDrN7p+NxRdcSE+VG5vyj4OljEbRTZ7Alq9ROppMzDa9m4y506cm6Tob7d5O
+	 ktK6B1Nllx6e62Ox65cfRolv523o6CFnOvHU9d9iZYFTHZjYOrTW8AQOtT1kXgVbEaaqW
+	 R1VQ+oywObnSf3P0ZuiJcbYNYzOjdaOj1MVQaKv7GqKBpZYrlb8cCu20CV9rIPT0X93RP
+	 AXr7wGZpVL66Kwgx6GcB1lfaB9f1iScQpjMo1BtGvmZ3EHR7jkuBRc3+q1LAwd3DQFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQT2Fn1l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wbetHO/L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19577606A32F;
-	Fri,  4 Dec 2026 11:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197B4606A322;
+	Fri,  4 Dec 2026 11:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQT2Fn1l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D4A1F00A0C;
-	Fri,  4 Dec 2026 11:25:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbetHO/L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F161F000CE;
+	Fri,  4 Dec 2026 11:25:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383529;
-	bh=Myvg7SRwk3vdUS1SudNqKx38T3lcY7befDm0a6GdG9s=;
+	s=korg; t=1796383532;
+	bh=Shxtv9eM0xLrD3DGzPIkSH/I5UOxfJkGR2kq0Vfqq+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eQT2Fn1lQg9nKbvAAjfnYEVbvdsbMdt/FpAXTiU6uNFZuM69407C8Tc5gzUQXD5Xk
-	 jowlBr2zxUnDSW3kUUkduy62z/3qCVtCUUv0W0Bq6zxJe7X6tytb5XEI2++bWpFUmS
-	 /MkHMxJrNYR91lQMXAKZSrvl+L8w/bzD4epRJMx4=
+	b=wbetHO/LHXgonfTVHE3YpgFgfT2JUHI6tHSTmmMCfat5bV8Pm9hYsWZgy6S9yfsb9
+	 1awNA4MXCIEAfPLNTghXAe70JIXS/Gmx928JmaQvpbn/keeZcg7gd8FXtiLk/XLIgn
+	 rS2eA84QPrZF5tczg+hmHyiixfyyCjIBh/GASIAg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 260/555] btrfs: fix race between concurrent sync direct IO writes
-Date: Fri,  4 Dec 2026 19:05:03 +0900
-Message-ID: <20261204100619.020151009@linuxfoundation.org>
+Subject: [PATCH 6.12 261/555] ASoC: SOF: control: reject out-of-range enum values
+Date: Fri,  4 Dec 2026 19:05:04 +0900
+Message-ID: <20261204100619.054045215@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,81 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit ad4bb983915d8588dc9dd3aeb60cf58aff574e3b ]
+[ Upstream commit 3092b9e481fedc413bf7acda9edc04b0bd8cb28a ]
 
-If we have a direct IO write within i_size, we lock the inode's VFS lock
-in shared mode, which allows for concurrent direct IO writes within
-different ranges of the file, which is an important optimization for many
-applications such as databases.
+snd_sof_enum_put() passes the item indexes from user space to the IPC
+enum_put() op unchecked, and the IPC3 and IPC4 ops store them as they
+are and send them to the DSP. With the IPC4 sof-hda-generic-2ch.tplg on
+a Tiger Lake laptop, "Dmic0 Capture TDFB angle set enum" has 13 items
+but accepts 13 and 0xffffffff, and reads them back. The ALSA mixer-test
+selftest reports this as a write_invalid failure.
 
-However if we have a sync direct IO write within i_size, it locks the
-inode in shared mode and then enters fsync through the call to the
-iomap_dio_complete() function from iomap using the shared lock. This
-means that if we have another concurrent direct IO write that locks the
-inode in shared mode and the fsync is in fast mode (the inode flag
-BTRFS_INODE_NEEDS_FULL_SYNC is not set), the fsync does not wait for
-the ordered extent created by the concurrent direct IO write to complete
-before logging its extent map. The fsync code relies on direct IO writes
-to create ordered extents and wait for their IO to finish while holding
-the inode's lock, while the fsync should hold the inode lock in exclusive
-mode. This means that this race can end up persisting a log tree with
-file extent items that point to extents that were not yet written when
-the log is synced.
+Reject indexes past the last item, as snd_soc_put_enum_double() does.
 
-Fix this by always taking the inode lock in exclusive mode if we have a
-sync write.
-
-This issue was identified by Sashiko in the link below, which identifies
-two different races between direct IO writes and fsync. The race fixed
-here is the second case identified by Sashiko in the link below. The first
-race is already being fixed in a separate patch from Josef.
-
-Link: https://sashiko.dev/#/bug/linux-ee047626-2fa7-46d5-b543-861136993fc7
-Fixes: 939b656bc8ab ("btrfs: fix corruption after buffer fault in during direct IO append write")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: c3078f539704 ("ASoC: SOF: Add Sound Open Firmware KControl support")
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Link: https://patch.msgid.link/20261118103129.113970-1-kapoorarnav43@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/direct-io.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ sound/soc/sof/control.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index 68d553d477d5b..29b9a95423e2d 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -871,9 +871,13 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 	 * If the write DIO is within EOF, use a shared lock and also only if
- 	 * security bits will likely not be dropped by file_remove_privs() called
- 	 * from btrfs_write_check(). Either will need to be rechecked after the
--	 * lock was acquired.
-+	 * lock was acquired. Also if this is a sync write we will need to fsync
-+	 * and therefore we must lock in exclusive mode, otherwise we would race
-+	 * with other concurrent DIO writes and the fsync would not wait for
-+	 * their ordered extent to finish IO before logging the new extent maps.
- 	 */
--	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) && IS_NOSEC(inode))
-+	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) &&
-+	    IS_NOSEC(inode) && !iocb_is_dsync(iocb))
- 		ilock_flags |= BTRFS_ILOCK_SHARED;
- 
- 	/*
-@@ -905,6 +909,13 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 		goto relock;
- 	}
- 
-+	/* Sync writes must use exclusive locking, see the comment above. */
-+	if ((ilock_flags & BTRFS_ILOCK_SHARED) && iocb_is_dsync(iocb)) {
-+		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
-+		ilock_flags &= ~BTRFS_ILOCK_SHARED;
-+		goto relock;
-+	}
+diff --git a/sound/soc/sof/control.c b/sound/soc/sof/control.c
+index 463d418e72001..0800e9ffd7256 100644
+--- a/sound/soc/sof/control.c
++++ b/sound/soc/sof/control.c
+@@ -120,6 +120,11 @@ int snd_sof_enum_put(struct snd_kcontrol *kcontrol,
+ 	struct snd_soc_component *scomp = scontrol->scomp;
+ 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
+ 	const struct sof_ipc_tplg_ops *tplg_ops = sof_ipc_get_ops(sdev, tplg);
++	unsigned int i;
 +
- 	ret = generic_write_checks(iocb, from);
- 	if (ret <= 0) {
- 		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
++	for (i = 0; i < scontrol->num_channels; i++)
++		if (ucontrol->value.enumerated.item[i] >= se->items)
++			return -EINVAL;
+ 
+ 	if (tplg_ops && tplg_ops->control && tplg_ops->control->enum_put)
+ 		return tplg_ops->control->enum_put(scontrol, ucontrol);
 -- 
 2.53.0
 
