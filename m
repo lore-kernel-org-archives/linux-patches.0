@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380664;
-	b=m9Yk3yyfqqv0WNKCmGm3a2QzEqUJjP/Jw/lcXUlIQw4dBv5V/nczyjsUP/ce36969fxy
-	 bgdMO4o+IjCfI7GtAj9Uoxuqp4nL50Rr690V/xrR4Eggj1ourcFuy76s+byHXf91t3EQN
-	 2IiDJZ8Bz10+QO9xK6Uz+aCnSrXztqJkz1yO9Bo/HW3jtXviVa3R6sZk31GcNDbPAmbmT
-	 g85lgEvABFTUA5VaB4Rs6BvMPUXJ4OfM9Jja9yFB6cKjCruUzPm7TH973pk53MQZYysjy
-	 Gh8I8w3QaARrlPx3/vlaMGGP0xSZRc2DioPUhPvftJAY5P3sDWC6IaBon/M2Jrc57nw==
+	t=1796380666;
+	b=mRAVLV+iTvVnbzRcbO/2y1E8F3NRQo6tj6Xeau0s4Y9N8nWa1sRiLUOiO38+SXStQYE2
+	 FUupO1miIky6HG3mhQJmXaQvnUd3vqP33krnQkbJFVhPfFPB8tZ5vYdGTWwmHUxlgQNgX
+	 0wIE9Iyty4B2rIAo9ePb/BWq4s8ZPEsqbISVy5iwVf1aUQ2As08pcVEMIAUj6B5nKvt5Y
+	 klXSXcz5M4O6rc9kYUWErzH+KfBqMmb3v3e2NiAs7xtt4cgzfcqfnC4zz3Cbr286gJIBf
+	 vE73KJITHMIy8gNPJgfk4H9elD1dP04ocWeWIK5w1tdE0mngMogNVrX/7nNoQhiszPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380666;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3vhytGYj29qJDKseyWb99yOrtiQUCydcIqcbXYIWkDE=;
-	b=3x4cXeek9b0fS1/rm0Et7s30QHSHx0Pfx8/jGr/SW4FK6yoBPV/td9iOKv3yumJoB/t0
-	 lJrdpfiWx7h97dFat/lbXDkyOuyXZAhgY+ucQIcnANStdfgO/QL2LKNv1I/A+I9UxE2eD
-	 GZ4uGBKVYz9tuV9Ed369nwfKY/Bh26Cygj5OCxutGzBhpXVEWNVECPyMs1dhPSE6AbtxI
-	 0NuhWtnnZM+0dOAITvj36FoXx75NxVmXalsZuLaQL8eB6Av5I/v7CDEnH29eIvxhKCBu/
-	 2P2bqIxngYCjEPTThvxg8V2HAp39BR5ECjRg78nFL2tFmj3BeYSNiBskOAf1Yl1DlMQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=arFA3cJDGhQ+j3i17QVJwBmi+JobCqEbfiaJqFdfciQ=;
+	b=tujjiKDCEw4a+BYXdyjOIwEaJie/Un3MxEPYHHXjA/H7tLDwxzBimKRSt0vxyli+blI8
+	 s88NbpUFGGKdrdGHsN+yfyN8VlIGQN/2+SQwhKJ3HUEOWp5PY6M/HhBYhRAcmyCh90sLx
+	 1QjncrgB8JsZs+SX3/pt1wJPcV39xyt2sXzRO1z2pmg16yfnUMT33Ac1I+3yA/bucibQL
+	 QkEYS4z0Xr5rPh5DaYOEsOtmJvwn8hAmHce3259Ne+OlNFbdjl+E6OueceM7jLWliq46Z
+	 CEtr2Zgj00oU9aKxbkN6118iG+E/qyml74Ab4tU9UEPpyK4cC5GDm+pqlyMs7WGbmXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=miI6xQqn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RD9Wrqm6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 892C8606A681;
-	Fri,  4 Dec 2026 10:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 892AC606A336;
+	Fri,  4 Dec 2026 10:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=miI6xQqn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07091F000CE;
-	Fri,  4 Dec 2026 10:37:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RD9Wrqm6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17C41F000CE;
+	Fri,  4 Dec 2026 10:37:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380664;
-	bh=3vhytGYj29qJDKseyWb99yOrtiQUCydcIqcbXYIWkDE=;
+	s=korg; t=1796380666;
+	bh=arFA3cJDGhQ+j3i17QVJwBmi+JobCqEbfiaJqFdfciQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=miI6xQqnkG/1ZRnodthmQTv/czWBQe9hqxbhKPk7OiTscOh6KvnwxPHZhOHlWfn+P
-	 /Hib5/7rwZh4Br2q/6FRPRwku5HFIremjt5o9BPAGX/cGyVK5z6ztqIa85YVR6LoTn
-	 HeDVRN9qHRKrnjxlS2CnVDLWB9Rda94ckqjioCak=
+	b=RD9Wrqm6K39aiU3PjGpLYYhvdPPP5krsxeDpKTuffk1cgSfEZg5bLsnWq6muZd4eB
+	 8ak9mKFxoPzPYUUjJ3dfOfYYiE33UhX3oqkMoraab8ogvBjFYCgkMPewWLRS7V468h
+	 Bn5XX1WvaWlD+gqqnMYfFsu9dbg1sJ7+aug/rV5w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ray Wu <ray.wu@amd.com>,
-	Hugo Sales <hugo@hsal.es>,
 	Wayne Lin <Wayne.Lin@amd.com>,
+	Adrian Betschart <adrian.betschart@cinemaone.ch>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 372/742] drm/amd/display: Add the AUX backlight minimum once on the custom curve
-Date: Fri,  4 Dec 2026 19:03:56 +0900
-Message-ID: <20261204100644.969817208@linuxfoundation.org>
+Subject: [PATCH 7.3 373/742] drm/amd/display: Apply the HDMI RGB range default only to HDMI signals
+Date: Fri,  4 Dec 2026 19:03:57 +0900
+Message-ID: <20261204100644.997528543@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,95 +62,400 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Hugo Sales <hugo@hsal.es>
+From: Adrian Betschart <adrian.betschart@cinemaone.ch>
 
-commit 988ab04d773ac089588ce17742f491e9ee8b1793 upstream.
+commit 6fd6e75162065c7ac9a4a7f3cf303574f0505d97 upstream.
 
-On an AUX backlight, convert_brightness_from_user() maps the user level
-through the ATIF custom brightness curve with
-convert_custom_brightness(), which rescales the result to
-user_min..user_max. convert_brightness_from_user() then rescales it
-again, from 0..user_max to user_min..user_max, so the minimum goes in
-twice. On the 1..512 nits AUX fallback range, a request for 0 gives
-1998 millinits instead of 1000
+Since d23f735d0eac, Broadcast RGB "Automatic" selects limited range on
+CTA modes when display_info.is_hdmi is set. That flag comes from an HDMI
+VSDB in the EDID and says nothing about the link, so a native
+DisplayPort monitor whose EDID carries an HDMI VSDB now gets limited
+range on CTA modes too. Monitors that ignore the DP range signal show
+grey blacks, where 7.2 sent full range.
 
-Rescale the curve's output to 0..user_max and leave the offset to the
-caller
+Require an HDMI signal as well, as the original commit intended. DP++
+passive adapters drive an HDMI signal and keep the HDMI behaviour;
+native DP, DP MST and active DP-to-HDMI converters get full range again.
 
-Fixes: 8dbd72cb7900 ("drm/amd/display: Export full brightness range to userspace")
-Reviewed-by: Ray Wu <ray.wu@amd.com>
-Signed-off-by: Hugo Sales <hugo@hsal.es>
+Reported and analysed by Andrés Rodríguez in the issue below.
+
+Fixes: d23f735d0eac ("drm/amd/display: Default HDMI RGB output to limited range on CTA modes")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6052
+Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Adrian Betschart <adrian.betschart@cinemaone.ch>
 Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Assisted-by: Claude Code:claude-opus-5-5
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 5f95ef2cfd208ca7efe446abfc9e3144dc5ce4fa)
-Cc: stable@vger.kernel.org
+(cherry picked from commit 39f37a2346410a33edf4af17a873ac96bb5244ce)
+Cc: stable@vger.kernel.org # 7.3
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c            |    9 ++----
- drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c |   14 +++++-----
- 2 files changed, 11 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c                      |   14 +
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c            |   16 +
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.h            |    3 
+ drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c |   90 +++++++---
+ 4 files changed, 89 insertions(+), 34 deletions(-)
 
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-@@ -113,10 +113,10 @@ static inline u32 scale_input_to_fw(int
- 	return DIV_ROUND_CLOSEST_ULL(input * AMDGPU_MAX_BL_LEVEL, max);
- }
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -5088,9 +5088,11 @@ static void amdgpu_dm_atomic_commit_tail
+ 		scaling_changed = is_scaling_state_different(dm_new_con_state,
+ 							     dm_old_con_state);
  
--/* Rescale from [0..AMDGPU_MAX_BL_LEVEL] to [min..max] */
--static inline u32 scale_fw_to_input(int min, int max, u64 input)
-+/* Rescale from [0..AMDGPU_MAX_BL_LEVEL] to [0..max] */
-+static inline u32 scale_fw_to_input(int max, u64 input)
+-		if ((new_con_state->hdmi.broadcast_rgb != old_con_state->hdmi.broadcast_rgb) &&
+-			(dm_old_crtc_state->stream->output_color_space !=
+-				amdgpu_dm_get_output_color_space(&dm_new_crtc_state->stream->timing, new_con_state)))
++		if (new_con_state->hdmi.broadcast_rgb != old_con_state->hdmi.broadcast_rgb &&
++		    dm_old_crtc_state->stream->output_color_space !=
++		    amdgpu_dm_get_output_color_space(&dm_new_crtc_state->stream->timing,
++						     new_con_state,
++						     dm_new_crtc_state->stream->signal))
+ 			output_color_space_changed = true;
+ 
+ 		abm_changed = dm_new_crtc_state->abm_level !=
+@@ -5112,8 +5114,10 @@ static void amdgpu_dm_atomic_commit_tail
+ 		}
+ 
+ 		if (output_color_space_changed) {
+-			dm_new_crtc_state->stream->output_color_space
+-				= amdgpu_dm_get_output_color_space(&dm_new_crtc_state->stream->timing, new_con_state);
++			dm_new_crtc_state->stream->output_color_space =
++				amdgpu_dm_get_output_color_space(&dm_new_crtc_state->stream->timing,
++								 new_con_state,
++								 dm_new_crtc_state->stream->signal);
+ 
+ 			stream_update.output_color_space = &dm_new_crtc_state->stream->output_color_space;
+ 		}
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -737,7 +737,8 @@ EXPORT_IF_KUNIT(get_aspect_ratio);
+  * With Broadcast RGB left at Automatic follow that default, as i915 does.
+  */
+ static bool rgb_output_is_limited_range(const struct dc_crtc_timing *dc_crtc_timing,
+-					const struct drm_connector_state *connector_state)
++					const struct drm_connector_state *connector_state,
++					enum signal_type signal)
  {
--	return min + DIV_ROUND_CLOSEST_ULL(input * (max - min), AMDGPU_MAX_BL_LEVEL);
-+	return DIV_ROUND_CLOSEST_ULL(input * max, AMDGPU_MAX_BL_LEVEL);
+ 	switch (connector_state->hdmi.broadcast_rgb) {
+ 	case DRM_HDMI_BROADCAST_RGB_FULL:
+@@ -745,14 +746,16 @@ static bool rgb_output_is_limited_range(
+ 	case DRM_HDMI_BROADCAST_RGB_LIMITED:
+ 		return true;
+ 	default:
+-		return connector_state->connector->display_info.is_hdmi &&
++		return dc_is_hdmi_signal(signal) &&
++		       connector_state->connector->display_info.is_hdmi &&
+ 		       dc_crtc_timing->vic > 1;
+ 	}
  }
  
- static u32 backlight_signal_to_luminance(const struct amdgpu_dm_backlight_caps *caps,
-@@ -242,8 +242,7 @@ void convert_custom_brightness(const str
- 						    (brightness - lower_signal),
- 						    upper_signal - lower_signal);
- scale:
--	*user_brightness = scale_fw_to_input(min, max,
--					     DIV_ROUND_CLOSEST(lum * brightness, 101));
-+	*user_brightness = scale_fw_to_input(max, DIV_ROUND_CLOSEST(lum * brightness, 101));
+ enum dc_color_space
+ amdgpu_dm_get_output_color_space(const struct dc_crtc_timing *dc_crtc_timing,
+-				 const struct drm_connector_state *connector_state)
++				 const struct drm_connector_state *connector_state,
++				 enum signal_type signal)
+ {
+ 	enum dc_color_space color_space = COLOR_SPACE_SRGB;
+ 
+@@ -775,7 +778,7 @@ amdgpu_dm_get_output_color_space(const s
+ 	case DRM_MODE_COLORIMETRY_BT2020_RGB:
+ 	case DRM_MODE_COLORIMETRY_BT2020_YCC:
+ 		if (dc_crtc_timing->pixel_encoding == PIXEL_ENCODING_RGB) {
+-			if (rgb_output_is_limited_range(dc_crtc_timing, connector_state))
++			if (rgb_output_is_limited_range(dc_crtc_timing, connector_state, signal))
+ 				color_space = COLOR_SPACE_2020_RGB_LIMITEDRANGE;
+ 			else
+ 				color_space = COLOR_SPACE_2020_RGB_FULLRANGE;
+@@ -787,7 +790,7 @@ amdgpu_dm_get_output_color_space(const s
+ 	default:
+ 		if (dc_crtc_timing->pixel_encoding == PIXEL_ENCODING_RGB) {
+ 			color_space = COLOR_SPACE_SRGB;
+-			if (rgb_output_is_limited_range(dc_crtc_timing, connector_state))
++			if (rgb_output_is_limited_range(dc_crtc_timing, connector_state, signal))
+ 				color_space = COLOR_SPACE_SRGB_LIMITED;
+ 		/*
+ 		 * 27030khz is the separation point between HDTV and SDTV
+@@ -981,7 +984,8 @@ STATIC_IFN_KUNIT void fill_stream_proper
+ 	if (is_hdmi_ep)
+ 		adjust_colour_depth_from_display_info(timing_out, info);
+ 
+-	stream->output_color_space = amdgpu_dm_get_output_color_space(timing_out, connector_state);
++	stream->output_color_space = amdgpu_dm_get_output_color_space(timing_out, connector_state,
++								      stream->signal);
+ 	stream->content_type = get_output_content_type(connector_state);
+ }
+ EXPORT_IF_KUNIT(fill_stream_properties_from_drm_display_mode);
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.h
+@@ -127,7 +127,8 @@ int amdgpu_dm_fill_hdr_info_packet(const
+ 
+ enum dc_color_space
+ amdgpu_dm_get_output_color_space(const struct dc_crtc_timing *dc_crtc_timing,
+-		       const struct drm_connector_state *connector_state);
++		       const struct drm_connector_state *connector_state,
++		       enum signal_type signal);
+ 
+ struct drm_display_mode *
+ amdgpu_dm_get_highest_refresh_rate_mode(struct amdgpu_dm_connector *aconnector,
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+@@ -416,7 +416,8 @@ static void dm_test_output_color_space_d
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_AUTO;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_SRGB);
  }
  
- EXPORT_IF_KUNIT(convert_custom_brightness);
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
-@@ -1104,10 +1104,10 @@ static void dm_test_custom_brightness_ex
+@@ -433,7 +434,8 @@ static void dm_test_output_color_space_d
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_LIMITED;
  
- 	/*
- 	 * Exact match: lum=50, brightness_scaled=128
--	 * result = scale_fw_to_input(min, max, DIV_ROUND_CLOSEST(50*128, 101))
--	 *        = scale_fw_to_input(0, 65535, DIV_ROUND_CLOSEST(6400, 101))
--	 *        = scale_fw_to_input(0, 65535, 63)
--	 *        = 0 + DIV_ROUND_CLOSEST(63 * 65535, 255) = 16191 (approx)
-+	 * result = scale_fw_to_input(max, DIV_ROUND_CLOSEST(50*128, 101))
-+	 *        = scale_fw_to_input(65535, DIV_ROUND_CLOSEST(6400, 101))
-+	 *        = scale_fw_to_input(65535, 63)
-+	 *        = DIV_ROUND_CLOSEST(63 * 65535, 255) = 16191 (approx)
- 	 */
- 	KUNIT_EXPECT_TRUE(test, brightness != 32896);
- 	KUNIT_EXPECT_TRUE(test, brightness < 32896);
-@@ -1150,9 +1150,9 @@ static void dm_test_custom_brightness_be
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_SRGB_LIMITED);
+ }
  
- 	/*
- 	 * Below first data point: lum = DIV_ROUND_CLOSEST(40 * 50, 100) = 20
--	 * Then: scale_fw_to_input(0, 65535, DIV_ROUND_CLOSEST(20 * 50, 101))
--	 *      = scale_fw_to_input(0, 65535, DIV_ROUND_CLOSEST(1000, 101))
--	 *      = scale_fw_to_input(0, 65535, 10)
-+	 * Then: scale_fw_to_input(65535, DIV_ROUND_CLOSEST(20 * 50, 101))
-+	 *      = scale_fw_to_input(65535, DIV_ROUND_CLOSEST(1000, 101))
-+	 *      = scale_fw_to_input(65535, 10)
- 	 * The output should be significantly less than input.
- 	 */
- 	KUNIT_EXPECT_TRUE(test, brightness < 12850);
+@@ -451,7 +453,8 @@ static void dm_test_output_color_space_d
+ 	timing.flags.Y_ONLY = 0;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_YCBCR709);
+ }
+ 
+@@ -470,7 +473,8 @@ static void dm_test_output_color_space_d
+ 	timing.flags.Y_ONLY = 1;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_YCBCR601_LIMITED);
+ }
+ 
+@@ -486,7 +490,8 @@ static void dm_test_output_color_space_b
+ 	timing.flags.Y_ONLY = 1;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT601_YCC;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_YCBCR601_LIMITED);
+ }
+ 
+@@ -502,7 +507,8 @@ static void dm_test_output_color_space_b
+ 	timing.flags.Y_ONLY = 0;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT601_YCC;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_YCBCR601);
+ }
+ 
+@@ -518,7 +524,8 @@ static void dm_test_output_color_space_b
+ 	timing.flags.Y_ONLY = 0;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT709_YCC;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_YCBCR709);
+ }
+ 
+@@ -534,7 +541,8 @@ static void dm_test_output_color_space_b
+ 	timing.flags.Y_ONLY = 1;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT709_YCC;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_YCBCR709_LIMITED);
+ }
+ 
+@@ -549,7 +557,8 @@ static void dm_test_output_color_space_o
+ 
+ 	state.colorspace = DRM_MODE_COLORIMETRY_OPRGB;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_ADOBERGB);
+ }
+ 
+@@ -567,7 +576,8 @@ static void dm_test_output_color_space_b
+ 	timing.pixel_encoding = PIXEL_ENCODING_RGB;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT2020_RGB;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_2020_RGB_FULLRANGE);
+ }
+ 
+@@ -584,7 +594,8 @@ static void dm_test_output_color_space_b
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT2020_RGB;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_LIMITED;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_2020_RGB_LIMITEDRANGE);
+ }
+ 
+@@ -605,7 +616,8 @@ static void dm_test_output_color_space_d
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_AUTO;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_SRGB_LIMITED);
+ }
+ 
+@@ -626,7 +638,8 @@ static void dm_test_output_color_space_d
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_AUTO;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_SRGB);
+ }
+ 
+@@ -646,7 +659,31 @@ static void dm_test_output_color_space_d
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_AUTO;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_DISPLAY_PORT),
++			(int)COLOR_SPACE_SRGB);
++}
++
++/**
++ * dm_test_output_color_space_default_rgb_auto_dp_hdmi_vsdb - Automatic on DP stays full range
++ * even when the EDID has an HDMI VSDB
++ * @test: The KUnit test context
++ */
++static void dm_test_output_color_space_default_rgb_auto_dp_hdmi_vsdb(struct kunit *test)
++{
++	struct dc_crtc_timing timing = {};
++	struct drm_connector_state state = {};
++	struct drm_connector *connector = kunit_kzalloc(test, sizeof(*connector), GFP_KERNEL);
++
++	connector->display_info.is_hdmi = true;
++	timing.pixel_encoding = PIXEL_ENCODING_RGB;
++	timing.vic = 118;
++	state.connector = connector;
++	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
++	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_AUTO;
++
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_DISPLAY_PORT),
+ 			(int)COLOR_SPACE_SRGB);
+ }
+ 
+@@ -667,7 +704,8 @@ static void dm_test_output_color_space_d
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_FULL;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_SRGB);
+ }
+ 
+@@ -688,7 +726,8 @@ static void dm_test_output_color_space_b
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT2020_RGB;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_AUTO;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_2020_RGB_LIMITEDRANGE);
+ }
+ 
+@@ -704,7 +743,8 @@ static void dm_test_output_color_space_b
+ 	timing.pixel_encoding = PIXEL_ENCODING_YCBCR422;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT2020_YCC;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_2020_YCBCR_LIMITED);
+ }
+ 
+@@ -723,7 +763,8 @@ static void dm_test_output_color_space_d
+ 	timing.flags.Y_ONLY = 1;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_YCBCR709_LIMITED);
+ }
+ 
+@@ -742,7 +783,8 @@ static void dm_test_output_color_space_d
+ 	timing.flags.Y_ONLY = 0;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_DEFAULT;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_YCBCR601);
+ }
+ 
+@@ -761,7 +803,8 @@ static void dm_test_output_color_space_b
+ 	timing.pixel_encoding = PIXEL_ENCODING_RGB;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT2020_YCC;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_2020_RGB_FULLRANGE);
+ }
+ 
+@@ -779,7 +822,8 @@ static void dm_test_output_color_space_b
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT2020_YCC;
+ 	state.hdmi.broadcast_rgb = DRM_HDMI_BROADCAST_RGB_LIMITED;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_2020_RGB_LIMITEDRANGE);
+ }
+ 
+@@ -796,7 +840,8 @@ static void dm_test_output_color_space_b
+ 	timing.pixel_encoding = PIXEL_ENCODING_YCBCR444;
+ 	state.colorspace = DRM_MODE_COLORIMETRY_BT2020_RGB;
+ 
+-	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state),
++	KUNIT_EXPECT_EQ(test, (int)amdgpu_dm_get_output_color_space(&timing, &state,
++								    SIGNAL_TYPE_HDMI_TYPE_A),
+ 			(int)COLOR_SPACE_2020_YCBCR_LIMITED);
+ }
+ 
+@@ -5613,6 +5658,7 @@ static struct kunit_case amdgpu_dm_conne
+ 	KUNIT_CASE(dm_test_output_color_space_default_rgb_auto_hdmi_cta),
+ 	KUNIT_CASE(dm_test_output_color_space_default_rgb_auto_hdmi_vga),
+ 	KUNIT_CASE(dm_test_output_color_space_default_rgb_auto_dp_cta),
++	KUNIT_CASE(dm_test_output_color_space_default_rgb_auto_dp_hdmi_vsdb),
+ 	KUNIT_CASE(dm_test_output_color_space_default_rgb_full_hdmi_cta),
+ 	KUNIT_CASE(dm_test_output_color_space_bt2020_rgb_auto_hdmi_cta),
+ 	KUNIT_CASE(dm_test_output_color_space_bt2020_ycc),
 
 
