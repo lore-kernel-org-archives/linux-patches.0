@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381623;
-	b=BIkmh5RJ+o7L0ASeYEkwiCtA97VveohscxShHuA/EaLClveV6KyLu1L/ZSzXN7ngXkg/
-	 cTJ0hXaOUq/83NBdQBzXRl1O9kSRl/+li4BVrCuEphHnnfOmPCkKaGEHOVP7MZu7hQMXT
-	 OOKIxYWAHFzitTS+iHMkHIoFuNl5lsFTsyvhwne/UsDn5J+cOVZtOHq7Brq9rzVQ/6Njq
-	 z3hGTdxlSvHMpiL7myAWdL6z4NYjNZUrd29thYNb8E73k/s7F0tR9MRVpr6qiD3YR7gtG
-	 l5vYr1BXFuRmY6/UQbEqgtsuCRoudOhuHRVHD5BOKtZu5AJEGE5ragZkrQL/EYI+BZA==
+	t=1796381625;
+	b=DUsM5EWv3tfMJ1T1pP+i73qHAoSwN6eS2iCwJu72yvAuGjHvzYwO9hN9CURwRBMr/bWn
+	 dFQqF/XncqVCwBbqRwC0jve9XfizgVHmaTa0fpRisZI1PTbGO/1YAosdBD3knvJ15mAkC
+	 fJLrnDAzeGOKtLfNhklScXdWSOA2pXBtTKj+Q/YPE1rSx3Qm9akToX5S332Sa0yXG/bOf
+	 nmdHcVxoTNTnovLjfxNIQNeUffDxWlgD2EYFxx3S/r9oa4tdD+d8t7OsS+SnTC/nuWmDZ
+	 x6yTOjSRtevum9we0rkbpSmHbig7bH7fgCc3/cVZH96fSuv9dOm4fmSH0qVirnxMvjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381625;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o77utZium+7sCmCHC256TPiXRyPCpNrD3dl5H4Gsa9M=;
-	b=XfyznxB422PSkJwffSV69k5EZYyObtCJy8SOmMxzd+aV4OypAY2yRWZCYewA2nlQ33PG
-	 pEsBgQMrA2yAo5oYAZ+enX/0I+PPKOqX1+1LbQ8auPzqF/0eOGvVmLbCy0VQ6fPMNhSlD
-	 rNmz/Q/Kv+5NTdWlEZmRWdUZfdGb7ONwXwjIlZgXgXzO2xYfZi9hw7Ah7nZ8pOdnASB8S
-	 H8S0ModEz7U1nkYSJ1ZbAzGNlQthuMSIScOGqv8VoN6ObTokbSWaK1W9QhQNWa2MZgmhh
-	 1HGvRvTcZNaZROLCddKWfkCRGViTWGaFT5d4LvKl9+y1lrTsz2w1950UpTsUxFm+EmA==
+	bh=VV4l/RqO/YS3iEY6w5hs2TkvdA6rX7g/RgH4p6+bL8I=;
+	b=cDSPjEeR0CMeSIYy15+/97m1NvLd9/ivbjyqTO8WQTuUMoDKGbCocxC8XMlj47URai0b
+	 HC+zSN0itN6PK82GQR9KuP5zVf8L3UVEBDOTRyzoxljMxE0VKsNZjlpOQrhIvzNKCNxcH
+	 B5h36suXFc27rbKVnuvZSG+xjdj+rJ9cruqJ2DOgEjHp2ToGuKqhhUj9cLwoDz9dHusNm
+	 YNab7Yi2X6QHiFdwGi1+O/iXshsoSg5zCg/DtF3zxvT5GH/KYXRlp9T5CNT9y+5xYgV1k
+	 zd36E99SFKjS0QLQTQvh6ZO+FB5b404c/WEuP1OYeoKGfB//f+rvBkRcXdmqPHUnflA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWxnw6dk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WT6Do7dy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49AFF606A322;
-	Fri,  4 Dec 2026 10:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA32A606A322;
+	Fri,  4 Dec 2026 10:53:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWxnw6dk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1A661F000C2;
-	Fri,  4 Dec 2026 10:53:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WT6Do7dy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34D3E1F000C2;
+	Fri,  4 Dec 2026 10:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381623;
-	bh=o77utZium+7sCmCHC256TPiXRyPCpNrD3dl5H4Gsa9M=;
+	s=korg; t=1796381625;
+	bh=VV4l/RqO/YS3iEY6w5hs2TkvdA6rX7g/RgH4p6+bL8I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TWxnw6dkC9ymE1VDk7VMkywU29jA0t2R+IWLNKV25Q+MkmzU1xukqO0/zPdrvcFIK
-	 DZV6zT9bT1ypDI4mTidXo3RmcVObolfOBcGV97ojghCCgNo5VigG5+ccnFHsTItnnq
-	 TH1B3NvqUsbnwhWrMJ0GXSAx1LKXsKqoIvyGiaaI=
+	b=WT6Do7dycWSqwMmt49Al11nbAfT0uqusyTlcTxAfz51xw0sPWSX90RI6QL7OMR+hr
+	 zOiGA+fj7XU9wzwdecZz8NfoLtvxaMdClyjKXXvxbSr4LKGV8y7MFVMwyY+HS0Q3di
+	 LlsnnZEQU0pG1KIUYvYcX/fR94C9KqA0LDjV/ZYA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Shi Hao <i.shihao.999@gmail.com>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 096/703] usb: dwc3: xilinx: re-assert resets on ZynqMP init error paths
-Date: Fri,  4 Dec 2026 18:59:55 +0900
-Message-ID: <20261204100630.300207964@linuxfoundation.org>
+Subject: [PATCH 6.18 105/703] iio: common: fix spelling mistakes in comments
+Date: Fri,  4 Dec 2026 19:00:04 +0900
+Message-ID: <20261204100630.580858667@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,174 +68,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+From: Shi Hao <i.shihao.999@gmail.com>
 
-[ Upstream commit f33f0dd2eb014bffda02ecfd182de3ddab058596 ]
+[ Upstream commit 96f46405219d9bf62d9fab76e055e3b6059b0bd5 ]
 
-If reset deassert or PHY setup fails partway through
-dwc3_xlnx_init_zynqmp(), re-assert the resets that were already
-released before unwinding the PHY.
+Fix spelling mistakes in comments.
 
-Only undo the reset cycle the function actually performed. The cycle is
-skipped when no usb3-phy is present, because asserting the core resets
-can break a USB3 configuration that is live but missing from the device
-tree, so the error path skips it for the same reason. Asserting an
-already asserted reset is harmless, so one block covers however far the
-deasserts progressed.
+- exepects -> expects
+- fuction -> function
+- theoritical -> theoretical
+- appopriate -> appropriate
+- iio -> IIO
 
-Save the ZynqMP reset handles in driver private data so later probe
-teardown can re-assert released resets.
-
-Fixes: 84770f028fab ("usb: dwc3: Add driver for Xilinx platforms")
-Cc: stable <stable@kernel.org>
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20260928120015.3152461-3-radhey.shyam.pandey@amd.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Shi Hao <i.shihao.999@gmail.com>
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Stable-dep-of: 3785dffc7c68 ("iio: inv_sensors: prevent timestamps going back in time in transitions")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/dwc3/dwc3-xilinx.c | 55 ++++++++++++++++++++++------------
- 1 file changed, 36 insertions(+), 19 deletions(-)
+ drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c   | 2 +-
+ drivers/iio/common/hid-sensors/hid-sensor-attributes.c | 2 +-
+ drivers/iio/common/inv_sensors/inv_sensors_timestamp.c | 4 ++--
+ drivers/iio/common/ms_sensors/ms_sensors_i2c.c         | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/dwc3/dwc3-xilinx.c b/drivers/usb/dwc3/dwc3-xilinx.c
-index 449c03223c7f3..7e25ccd42be4f 100644
---- a/drivers/usb/dwc3/dwc3-xilinx.c
-+++ b/drivers/usb/dwc3/dwc3-xilinx.c
-@@ -48,6 +48,9 @@ struct dwc3_xlnx {
- 	void __iomem			*regs;
- 	int				(*pltfm_init)(struct dwc3_xlnx *data);
- 	struct phy			*usb3_phy;
-+	struct reset_control		*usb_crst;
-+	struct reset_control		*usb_hibrst;
-+	struct reset_control		*usb_apbrst;
- };
+diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
+index 82cef4a124427..f34e2bbba2d1e 100644
+--- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
++++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
+@@ -106,7 +106,7 @@ static int cros_ec_sensors_read(struct iio_dev *indio_dev,
+ 		switch (st->core.type) {
+ 		case MOTIONSENSE_TYPE_ACCEL:
+ 			/*
+-			 * EC returns data in g, iio exepects m/s^2.
++			 * EC returns data in g, IIO expects m/s^2.
+ 			 * Do not use IIO_G_TO_M_S_2 to avoid precision loss.
+ 			 */
+ 			*val = div_s64(val64 * 980665, 10);
+diff --git a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
+index 2e3f3f41fdaaa..3fd661b1f42f6 100644
+--- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
++++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
+@@ -356,7 +356,7 @@ int hid_sensor_write_raw_hyst_rel_value(struct hid_sensor_common *st,
+ EXPORT_SYMBOL_NS(hid_sensor_write_raw_hyst_rel_value, "IIO_HID");
  
- static void dwc3_xlnx_mask_phy_rst(struct dwc3_xlnx *priv_data, bool mask)
-@@ -120,7 +123,6 @@ static int dwc3_xlnx_init_versal(struct dwc3_xlnx *priv_data)
- static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
- {
- 	struct device		*dev = priv_data->dev;
--	struct reset_control	*crst, *hibrst, *apbrst;
- 	struct gpio_desc	*reset_gpio;
- 	int			ret = 0;
- 
-@@ -132,25 +134,25 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
- 		goto err;
+ /*
+- * This fuction applies the unit exponent to the scale.
++ * This function applies the unit exponent to the scale.
+  * For example:
+  * 9.806650000 ->exp:2-> val0[980]val1[665000000]
+  * 9.000806000 ->exp:2-> val0[900]val1[80600000]
+diff --git a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
+index 97526ba87b934..e0b10366ed2bf 100644
+--- a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
++++ b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
+@@ -154,7 +154,7 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+ 		valid = inv_update_chip_period(ts, period);
  	}
  
--	crst = devm_reset_control_get_exclusive(dev, "usb_crst");
--	if (IS_ERR(crst)) {
--		ret = PTR_ERR(crst);
-+	priv_data->usb_crst = devm_reset_control_get_exclusive(dev, "usb_crst");
-+	if (IS_ERR(priv_data->usb_crst)) {
-+		ret = PTR_ERR(priv_data->usb_crst);
- 		dev_err_probe(dev, ret,
- 			      "failed to get core reset signal\n");
- 		goto err;
- 	}
+-	/* no previous data, compute theoritical value from interrupt */
++	/* no previous data, compute theoretical value from interrupt */
+ 	if (ts->timestamp == 0) {
+ 		/* elapsed time: sensor period * sensor samples number */
+ 		interval = (int64_t)ts->period * (int64_t)sample_nb;
+@@ -185,7 +185,7 @@ void inv_sensors_timestamp_apply_odr(struct inv_sensors_timestamp *ts,
  
--	hibrst = devm_reset_control_get_exclusive(dev, "usb_hibrst");
--	if (IS_ERR(hibrst)) {
--		ret = PTR_ERR(hibrst);
-+	priv_data->usb_hibrst = devm_reset_control_get_exclusive(dev, "usb_hibrst");
-+	if (IS_ERR(priv_data->usb_hibrst)) {
-+		ret = PTR_ERR(priv_data->usb_hibrst);
- 		dev_err_probe(dev, ret,
- 			      "failed to get hibernation reset signal\n");
- 		goto err;
- 	}
- 
--	apbrst = devm_reset_control_get_exclusive(dev, "usb_apbrst");
--	if (IS_ERR(apbrst)) {
--		ret = PTR_ERR(apbrst);
-+	priv_data->usb_apbrst = devm_reset_control_get_exclusive(dev, "usb_apbrst");
-+	if (IS_ERR(priv_data->usb_apbrst)) {
-+		ret = PTR_ERR(priv_data->usb_apbrst);
- 		dev_err_probe(dev, ret,
- 			      "failed to get APB reset signal\n");
- 		goto err;
-@@ -164,19 +166,19 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
- 	 * absent.
+ 	/*
+ 	 * After ODR change the time interval with the previous sample is
+-	 * undertermined (depends when the change occures). So we compute the
++	 * undertermined (depends when the change occurs). So we compute the
+ 	 * timestamp from the current interrupt using the new FIFO period, the
+ 	 * total number of samples and the current sample numero.
  	 */
- 	if (priv_data->usb3_phy) {
--		ret = reset_control_assert(crst);
-+		ret = reset_control_assert(priv_data->usb_crst);
- 		if (ret < 0) {
- 			dev_err(dev, "Failed to assert core reset\n");
- 			goto err;
- 		}
- 
--		ret = reset_control_assert(hibrst);
-+		ret = reset_control_assert(priv_data->usb_hibrst);
- 		if (ret < 0) {
- 			dev_err(dev, "Failed to assert hibernation reset\n");
- 			goto err;
- 		}
- 
--		ret = reset_control_assert(apbrst);
-+		ret = reset_control_assert(priv_data->usb_apbrst);
- 		if (ret < 0) {
- 			dev_err(dev, "Failed to assert APB reset\n");
- 			goto err;
-@@ -187,7 +189,7 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
- 	if (ret < 0)
- 		goto err;
- 
--	ret = reset_control_deassert(apbrst);
-+	ret = reset_control_deassert(priv_data->usb_apbrst);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to release APB reset\n");
- 		goto err_phy_exit;
-@@ -203,21 +205,21 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
- 		writel(PIPE_CLK_DESELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
- 	}
- 
--	ret = reset_control_deassert(crst);
-+	ret = reset_control_deassert(priv_data->usb_crst);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to release core reset\n");
--		goto err_phy_exit;
-+		goto err_reset_assert;
- 	}
- 
--	ret = reset_control_deassert(hibrst);
-+	ret = reset_control_deassert(priv_data->usb_hibrst);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to release hibernation reset\n");
--		goto err_phy_exit;
-+		goto err_reset_assert;
- 	}
- 
- 	ret = phy_power_on(priv_data->usb3_phy);
- 	if (ret < 0)
--		goto err_phy_exit;
-+		goto err_reset_assert;
- 
- 	/* ulpi reset via gpio-modepin or gpio-framework driver */
- 	reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-@@ -238,6 +240,21 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
- 
- err_phy_power_off:
- 	phy_power_off(priv_data->usb3_phy);
-+err_reset_assert:
-+	/*
-+	 * Undo only the reset cycle performed above.  That cycle is skipped
-+	 * when there is no usb3-phy.  The deasserts stay unconditional so a
-+	 * core the bootloader left in reset still comes up, but they are
-+	 * deliberately not paired with an assert here: resetting a USB3
-+	 * configuration that is live but missing from the device tree could
-+	 * break it.  Asserting an already asserted reset is harmless, so one
-+	 * block covers however far the cycle's deasserts got.
-+	 */
-+	if (priv_data->usb3_phy) {
-+		reset_control_assert(priv_data->usb_hibrst);
-+		reset_control_assert(priv_data->usb_crst);
-+		reset_control_assert(priv_data->usb_apbrst);
-+	}
- err_phy_exit:
- 	phy_exit(priv_data->usb3_phy);
- err:
+diff --git a/drivers/iio/common/ms_sensors/ms_sensors_i2c.c b/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
+index 5884708636818..1960a2ce82a8b 100644
+--- a/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
++++ b/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
+@@ -96,7 +96,7 @@ EXPORT_SYMBOL_NS(ms_sensors_read_prom_word, "IIO_MEAS_SPEC_SENSORS");
+  *
+  * Generic ADC conversion & read function for Measurement Specialties
+  * devices.
+- * The function will issue conversion command, sleep appopriate delay, and
++ * The function will issue conversion command, sleep appropriate delay, and
+  * issue command to read ADC.
+  *
+  * Return: 0 on success, negative errno otherwise.
 -- 
 2.53.0
 
