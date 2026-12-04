@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386032;
-	b=i8ZJ6IYOamUQ9GzCq14CEWy8xCfC+Nmx1dfKm8qgWdlBtUweDnebadTglZU9qzOGJFpw
-	 uC0JBRs4Lnm6dQG+fZa5comIC9w9LOROqyS962S+X4FHD0K4raETqwGkj+sGHgzbSGujz
-	 zcCSBLP18UfVi/zWnpSWK/yV+MLHMLGX5Ui1w5rc4EHEybGNyOcO4iDwVCJsWvKXusEwe
-	 JAAi6X6Dnhh8ffCusFAgt+Jy0ytr9UoR6k74cpkN80UW7ZBG2LfKy6/ukmtOgFKJAu70n
-	 EBCBFvTpssGNyvWFEmib2U3QksLBC/h6OQ9SWEHwjGfzETFWq93+DhKztjrSelxsDXA==
+	t=1796386034;
+	b=bhwIqKdig9h54JnK6XHXhMbELYbGrK17jNMNc7LSp3vLZG0uw4fm5DjYZgrkaZHTw6Ap
+	 a/UvzOjhAnGQ1WRzwFCW1uNvGFBWyh8LKnq6rMMBTWQuFCKadKrLVIBqDX9ie8fxt3EO7
+	 qYzEXoa2gvYh/vtcPyZLjqa17EM/4k+P7gMP3M5IvucltLjijEqtP7WXIAJV5teuTIp1E
+	 /SYdznuFEHWAAB+/G6J+gFV1i+1kgxqJTS0aX2FbJvThlvM2Nw1bJ+7EtXDlhpM7w3/zp
+	 Bk1aIeCfJwcAu59uEtJax3SBE8IrVGXvsZJNKGLbASVYp/kzzE41f18dSTiXzF7jP2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386034;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OM6co2CBBDmdhGM8XjX7qMd6UqkZ/QlHJKE+JkJvBpY=;
-	b=Ph0IOXvXv6AMpiWvMQcU4lxpaqstoWp6+do3TVtu9ZxyUTEUiIzFypdHNemXACHqGDjH
-	 xy2XameJEVwdOnuyxL6o/qFHhBp9dcBHJ9Fjjzt2Ub4uPynKytYTpUR/NWiH7TeE1b5Q4
-	 M/yduLIHxRhy8zAtD5qireApBqeb4Xvg3mMuyRgb+SZt0rU6JQY5U8ywvk3VsMiM/2UD7
-	 kY559Y0/NheoGCYBYe4uOAFF1KHjjEoOknhexydAyJQszk+zzTdd/KzkxG+NEhdN7uo4g
-	 kOUvKPQgY8M0K8wQ/XqZwAalAHNIKb76k6hbAuRfTWkM1gA3TqYQHM0DYNuKcN2yWuw==
+	bh=nKe/rr2zTmouwFy04vnvOF72T+wpnENtSGRaemhFuPg=;
+	b=3WFhfH1YUOD63jZ+4ni+nv6e8Fq/KkeCt0rnXoXtshyZw9UZx1aezdd0y4QO79JJyEQQ
+	 RG5n6JFCxMv1GXbEsIVfLpkLSfjeZX5x2eqcBUUFLXDI4zO/Mijpy+kna6oceU7kpLZeY
+	 aCsQaxGKCt96MQdu2SUUvWqh0X7K0hv2IIA6t3fIXWbFR6TqXYIG8pyk8pMDu+N/3/WpS
+	 BV2nH4aU7Gv9abuUNJn0AQSZA/+rcoMMvcjXcjVJ+tVnpbC2Hn/tCjhV64Knd/XwKz+br
+	 fZjcsTlWWkCIB8rsDkqsvaUsg8pVNYC1vtAoVtS9/x1WHPP20MIty7k6dasGyWDZ3eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=15L+4reD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="A3+//FdJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 344A1606A322;
-	Fri,  4 Dec 2026 12:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EAF1606A322;
+	Fri,  4 Dec 2026 12:07:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=15L+4reD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FEEB1F000C2;
-	Fri,  4 Dec 2026 12:07:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3+//FdJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD521F000C2;
+	Fri,  4 Dec 2026 12:07:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386032;
-	bh=OM6co2CBBDmdhGM8XjX7qMd6UqkZ/QlHJKE+JkJvBpY=;
+	s=korg; t=1796386034;
+	bh=nKe/rr2zTmouwFy04vnvOF72T+wpnENtSGRaemhFuPg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=15L+4reDNKavzqJiV/jLW94ToqUi32fzMc4FqFuI+bisZicPgf8JDfHoajhGDdQfj
-	 ifYK9iHRf2P0cMocKT+6xp79YmE/DNQpEyX+QGNYVjQYhCRxJ9t1YYpmgz8gUVd2IP
-	 8rVvrr0Axppu6i9a+V55dswoWhJsalTUfENJnGQo=
+	b=A3+//FdJDBgmiyiYs3jgdfTEAD7B6w30ao348D0mFY3KUOYMTiCuDB7Z6/uOA/cGW
+	 lTmjpPFSmNDcmGFjFZOso0rg7wEqEZjBwytAievVlqmQ4xxrDWfY/GyagjGUfiU9R6
+	 J1lARHK32APxAXPuHF1V+31uFESwm8K9qGRaAzJE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tim Menninger <tmenninger@everpuredata.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0796/1167] pNFS: avoid repeatedly cancelling I/O for the same lseg
-Date: Fri,  4 Dec 2026 19:03:43 +0900
-Message-ID: <20261204100722.858388393@linuxfoundation.org>
+Subject: [PATCH 6.6 0797/1167] cpufreq: Introduce policy->boost_supported flag
+Date: Fri,  4 Dec 2026 19:03:44 +0900
+Message-ID: <20261204100722.884605174@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,106 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tim Menninger <tmenninger@everpuredata.com>
+From: Viresh Kumar <viresh.kumar@linaro.org>
 
-[ Upstream commit 9e28836b480c66cca4c3d391177f5b3a50927f7d ]
+[ Upstream commit 1f7d1bab50e6ae517f8b6699e56d709d61ae13e5 ]
 
-Commit b739a5bd9d9f ("NFSv4/flexfiles: Cancel I/O if the layout is
-recalled or revoked") added I/O cancellation when a layout segment is
-invalidated while outstanding references remain.
+It is possible to have a scenario where not all cpufreq policies support
+boost frequencies. And letting sysfs (or other parts of the kernel)
+enable boost feature for that policy isn't correct.
 
-The invalid segment stays on the layout's segment list until those
-references drain. Subsequent scans can find it again and repeatedly
-invoke the layout driver's cancel_io() callback. For flexfiles, this
-cancels matching RPC tasks and disconnects data server RPC clients.
-During RPC/RDMA data server recovery, repeated cancellation can cause a
-reconnect loop that consumes essentially all client CPU and prevents
-forward progress.
+Add a new flag, boost_supported, which will be set to true by the
+cpufreq core only if the freq table contains valid boost frequencies.
 
-Record cancellation requests per mirror stripe in the flexfiles layout
-segment. Each stripe is cancelled at most once, regardless of how many
-times the invalid segment is encountered. A per-stripe bitmap rather
-than a single per-segment bit preserves the ability to cancel I/O to a
-different device after an earlier device-specific cancellation.
+Some cpufreq drivers though don't have boost frequencies in the
+freq-table, they can set this flag from their ->init() callbacks.
 
-Cancellation is best-effort. An RPC that has already passed the
-layout-validity check may not yet be visible to the cancellation
-scan. Such I/O retains its lseg reference and remains subject to
-the normal RPC completion and recovery paths. Suppress repeated
-cancellation and disconnect requests without changing the existing
-lseg lifetime and deferred layout-return accounting.
+Once all the drivers are updated to set the flag correctly, we can check
+it before enabling boost feature for a policy.
 
-This reproduced on 6.8.0, 7.0.0, and 7.4.0-rc1. It was tested on
-7.4.0-rc1 with sustained pNFS/flexfiles I/O over RPC/RDMA while
-restarting the NFS service on a data server. Without it, repeated
-cancellation led to a reconnect loop and no workload recovery. With it,
-the client recovered after the data server returned.
-
-Fixes: b739a5bd9d9f ("NFSv4/flexfiles: Cancel I/O if the layout is recalled or revoked")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-[ sashal: Adapted to a tree without striping or device-specific cancel: the bitmap has one bit per mirror (sized by mirror_array_cnt, indexed by idx) instead of per mirror stripe. ]
+Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+Stable-dep-of: 75120f31aed0 ("cpufreq: Fix updates of cached resolved frequency and index")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/flexfilelayout/flexfilelayout.c | 11 +++++++++++
- fs/nfs/flexfilelayout/flexfilelayout.h |  1 +
- 2 files changed, 12 insertions(+)
+ drivers/cpufreq/freq_table.c | 4 ++++
+ include/linux/cpufreq.h      | 3 +++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index c6bc831b95413..841b916f9515a 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.c
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -11,6 +11,7 @@
- #include <linux/nfs_mount.h>
- #include <linux/nfs_page.h>
- #include <linux/module.h>
-+#include <linux/bitmap.h>
- #include <linux/sched/mm.h>
+diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
+index 94de089b14539..14584d0ba8530 100644
+--- a/drivers/cpufreq/freq_table.c
++++ b/drivers/cpufreq/freq_table.c
+@@ -367,6 +367,10 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
+ 	if (ret)
+ 		return ret;
  
- #include <linux/sunrpc/metrics.h>
-@@ -267,6 +268,7 @@ static void _ff_layout_free_lseg(struct nfs4_ff_layout_segment *fls)
- {
- 	if (fls) {
- 		ff_layout_free_mirror_array(fls);
-+		bitmap_free(fls->cancelled_stripes);
- 		kfree(fls);
- 	}
++	/* Driver's may have set this field already */
++	if (policy_has_boost_freq(policy))
++		policy->boost_supported = true;
++
+ 	return set_freq_table_sorted(policy);
  }
-@@ -553,6 +555,12 @@ ff_layout_alloc_lseg(struct pnfs_layout_hdr *lh,
- 		fls->mirror_array[i]->report_interval = be32_to_cpup(p);
  
- out_sort_mirrors:
-+	fls->cancelled_stripes = bitmap_zalloc(fls->mirror_array_cnt,
-+					       gfp_flags);
-+	if (!fls->cancelled_stripes) {
-+		rc = -ENOMEM;
-+		goto out_err_free;
-+	}
- 	ff_layout_sort_mirrors(fls);
- 	ret = &fls->generic_hdr;
- 	dprintk("<-- %s (success)\n", __func__);
-@@ -2201,6 +2209,9 @@ static void ff_layout_cancel_io(struct pnfs_layout_segment *lseg)
+diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+index 0bcd173db3355..7a74140d7aa8a 100644
+--- a/include/linux/cpufreq.h
++++ b/include/linux/cpufreq.h
+@@ -147,6 +147,9 @@ struct cpufreq_policy {
+ 	/* Per policy boost enabled flag. */
+ 	bool			boost_enabled;
  
- 	for (idx = 0; idx < flseg->mirror_array_cnt; idx++) {
- 		mirror = flseg->mirror_array[idx];
-+		/* Do not cancel a stripe again while this lseg drains. */
-+		if (test_and_set_bit(idx, flseg->cancelled_stripes))
-+			continue;
- 		mirror_ds = mirror->mirror_ds;
- 		if (IS_ERR_OR_NULL(mirror_ds))
- 			continue;
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.h b/fs/nfs/flexfilelayout/flexfilelayout.h
-index 1d4294c6a7ec4..4757aa633d1ea 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.h
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.h
-@@ -99,6 +99,7 @@ struct nfs4_ff_layout_segment {
- 	u64				stripe_unit;
- 	u32				flags;
- 	u32				mirror_array_cnt;
-+	unsigned long			*cancelled_stripes;
- 	struct nfs4_ff_layout_mirror	*mirror_array[];
- };
++	/* Per policy boost supported flag. */
++	bool			boost_supported;
++
+ 	/* The policy has been suspended. */
+ 	bool			suspended;
  
 -- 
 2.53.0
