@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380843;
-	b=WKRKry5RS22sQ741XpdZkvD4E9IBaSScRQUf4REEmR6L1aX0J8qdj9f50QYMrPtiN5wu
-	 d1tpfPBBG1wiyYCwDdw2wmMKaUmuk47V1T/BOxi3aTvzRhyqzKpEdkg1mFpTh2/hfJMYk
-	 Gq5TWVbWTvKLK5vQy5bhwpz1mNbi7+Rn6lpBXrEhkh9WyyuYYG2dGUrcnlX0NaEkl/02I
-	 ORg+YAH0tdBPJFALhenvZXHl/RJLkkc2OYTFsqFMiqFJrU5U021mx3t6td5AthPohed4D
-	 b4j3u4TPXlglJdaX6Ek22hxxYhy21jCJBDUsdwtaY9txpbd0yT7mtYYNqUXigw9lhhg==
+	t=1796380846;
+	b=bSqa6pJHmzlJ4chO//9x3/6UHRtaX30T37OtPBEQ3kgVQrwWO7WDYhY0wEJlzDcjHYNS
+	 QqgY101Sscw5KeLSn1/9EqWz90AxHOilh6Y/x64b3eObzt5B0W3L/38N3jvcu7OQVnQ3K
+	 nVqfxgRzXhKPZYa9f3B8NjORe/Z5QfRJ1pNQvsnkFT1mPnpnDt2InnNq/rz3MhFj7/6X0
+	 //8CTRnEkAWMXZADM4GQqcNqzrscSDxkGSl9a9pJB0Sdmf6CpVAtKQO+yl+UWSAbYHeYD
+	 Dj0A+rHZqFWiaCH3Fr1yTTcF2l0LideVXK1obbGyF165vZswbLhIm6pmT/XuvgCicLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hcRnDZrSGx0+9yR5tPSbe5T81hIIHDMIwgkNEdlzRlI=;
-	b=5HurBB19U+aVfR8Lve90s9pHxtRVAFdSEfOFVHnNbxw5S2fqPPufNRC1Wv+8DVoEsIcG
-	 2UTTO/U89luHi0Ge6GGJ67qBV769S+H64zQEagVsYQc3vl6gTeLrK4VoWmF3KjSjqkJyB
-	 yH6CbKnVbLWfGGr/6L3yGB6hM886Vk/+5EWxKsetMwdM/+kJXDnOMOVTXg05ipv5W7GIx
-	 DOkQD/Ml1QWw8iAvj+s/+BhBSkg1LB/4105teqZT1n4oM6PqMZtIKY2lMZdJZkNAC/riv
-	 gbfvJYVEhXvN7WIPFhLdVsO3q4xG3yAo//Tg+pojzv0Ma72qttVzqsOktFfq99YNOlQ==
+	bh=TGGLKnUw/fPwICRo1lelxK8PG0ECsMTsLMSBciVp/qA=;
+	b=XswLVFXdSaj0FdeWy0Qmmsq4bFSsOtk5ejhkWWOkO+joyVLqcu5Fdq2JTx1VXW9V7IXh
+	 NKjwfGjGw1jTo9vV7pC+EXsdKqpkfaejG75axdypN37MOE51mFsLSqNSis3+/SChqvvw3
+	 zmCdJJf8OThyOLgC/osdm1aMc/XduPU2lXgFWJRwsshSeZJxFksisbr2scB1715A4MQ1e
+	 JDteZG5IkIWu9SF0yGJxGU5JXE9qEly9YPjqIFZkjZCespC2h+DsPoVliGotNbP4F3yzy
+	 0lz1DIsL7YH1c1v96cz5w+e2dFjDbYgGbe2z09IMbweB7J8Y+iKyn3HfjraNMI9Celg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n6G5YCIF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dkxAY3As;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D362B606A322;
-	Fri,  4 Dec 2026 10:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DC3606A322;
+	Fri,  4 Dec 2026 10:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n6G5YCIF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 554621F000C2;
-	Fri,  4 Dec 2026 10:40:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dkxAY3As
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86EDD1F000CE;
+	Fri,  4 Dec 2026 10:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380843;
-	bh=hcRnDZrSGx0+9yR5tPSbe5T81hIIHDMIwgkNEdlzRlI=;
+	s=korg; t=1796380845;
+	bh=TGGLKnUw/fPwICRo1lelxK8PG0ECsMTsLMSBciVp/qA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n6G5YCIFVAqx9hRZKryso/sctas4RPOV2HllHKvYJMQaqRP1psoPbV11bZoKYvxde
-	 j2plDdxIz18+VeAe4df9PJC/Ioou1BT4DxLA/2ppmq+z2nynImb51AIIGHV9mwrp/x
-	 IV+gJjlowIH6xWWXYCaoaEl03K2PPbRLtDqg/kU0=
+	b=dkxAY3AsNnWtXd1un4/jGRKePqsv+hNS8r0fHCD0ddsIqv5R1ptUuUajPsE2VOmjW
+	 R080Wzolb+sF0g5PCpI5UEPLF4klWRs/Lfl6hcufAbpvoZj5UpxK4m9yMWayKrkTzb
+	 a1vLSGhTPg6SoesyYStgQmHUjPqAaGhol3RkHtzs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	James Morris <jmorris@namei.org>,
-	John Johansen <john.johansen@canonical.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <serge@hallyn.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	"Serge Hallyn (AMD)" <sergeh@kernel.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Bart Van Assche <bvanassche@acm.org>,
 	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-Subject: [PATCH 7.3 449/742] capabilities: Check PR_SET_SECUREBITS with ns_capable()
-Date: Fri,  4 Dec 2026 19:05:13 +0900
-Message-ID: <20261204100647.083479873@linuxfoundation.org>
+Subject: [PATCH 7.3 450/742] clang-format: Fix formatting of guard()
+Date: Fri,  4 Dec 2026 19:05:14 +0900
+Message-ID: <20261204100647.114785352@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -79,96 +75,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Mickaël Salaün <mic@digikod.net>
 
-commit 2ff5a29db0f542226d5bd029459de9703fc2a2ae upstream.
+commit b2a9f2d43bbdf6dcf178e300c815816a4fe4447d upstream.
 
-PR_SET_SECUREBITS checks CAP_SETPCAP with cap_capable(), which skips the
-LSM capable hooks, so a task can change privileged securebits despite an
-LSM denial.
+The previous fix was overzealous and included guard() along with
+scoped_guard(), but only the later takes curly braces.
 
-Use ns_capable() instead, as PR_CAPBSET_DROP already does.  Move the
-check to a helper that only requires CAP_SETPCAP when needed, so that
-changes limited to the unprivileged securebits still do not reach the
-LSMs or set PF_SUPERPRIV.
+The original fix introduced this issue:
+-       guard(rcu)();
++       guard(rcu)
++               ();
 
-Cc: Christian Brauner <brauner@kernel.org>
+This is especially visible with security/landlock/*.[ch] which is fully
+formatted with clang-format.
+
+Cc: Andrew Morton <akpm@linux-foundation.org>
 Cc: Günther Noack <gnoack@google.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: John Johansen <john.johansen@canonical.com>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Matt Bobrowski <matt@bobrowski.net>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Serge Hallyn <serge@hallyn.com>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: Ingo Molnar <mingo@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: stable@vger.kernel.org
-Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
-Fixes: 3898b1b4ebff ("capabilities: implement per-process securebits")
-Link: https://patch.msgid.link/20261118145431.2551578-2-mic@digikod.net
+Fixes: 99df2a8eba34 ("clang-format: fix formatting of guard() and scoped_guard() statements")
+Closes: https://lore.kernel.org/r/20260702.Eibibi4the9j@digikod.net
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20260708105713.2073335-1-mic@digikod.net
 Signed-off-by: Mickaël Salaün <mic@digikod.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/commoncap.c |   45 +++++++++++++++++++++++----------------------
- 1 file changed, 23 insertions(+), 22 deletions(-)
+ .clang-format | 1 -
+ 1 file changed, 1 deletion(-)
 
---- a/security/commoncap.c
-+++ b/security/commoncap.c
-@@ -1283,6 +1283,26 @@ static int cap_prctl_drop(unsigned long
- 	return commit_creds(new);
- }
- 
-+/*
-+ * Doing anything with securebits requires privilege (go read about the
-+ * "sendmail capabilities bug"), except for unprivileged bits.  Indeed, the
-+ * SECURE_ALL_UNPRIVILEGED bits are not restrictions enforced by the kernel but
-+ * by user space on itself.  Only checking CAP_SETPCAP when it is needed keeps
-+ * LSMs from seeing (and logging) a capability check for unprivileged changes.
-+ */
-+static bool securebits_need_setpcap(unsigned long old, unsigned long new)
-+{
-+	const unsigned long unpriv_and_locks = SECURE_ALL_UNPRIVILEGED |
-+					       SECURE_ALL_UNPRIVILEGED << 1;
-+	const unsigned long changed = old ^ new;
-+
-+	/* For legacy reasons, a non-change requires privilege. */
-+	if (!changed)
-+		return true;
-+
-+	return changed & ~unpriv_and_locks;
-+}
-+
- /**
-  * cap_task_prctl - Implement process control functions for this security module
-  * @option: The process control function requested
-@@ -1346,28 +1366,9 @@ int cap_task_prctl(int option, unsigned
- 			/* cannot change a locked bit */
- 			return -EPERM;
- 
--		/*
--		 * Doing anything requires privilege (go read about the
--		 * "sendmail capabilities bug"), except for unprivileged bits.
--		 * Indeed, the SECURE_ALL_UNPRIVILEGED bits are not
--		 * restrictions enforced by the kernel but by user space on
--		 * itself.
--		 */
--		if (cap_capable(current_cred(), current_cred()->user_ns,
--				CAP_SETPCAP, CAP_OPT_NONE) != 0) {
--			const unsigned long unpriv_and_locks =
--				SECURE_ALL_UNPRIVILEGED |
--				SECURE_ALL_UNPRIVILEGED << 1;
--			const unsigned long changed = old->securebits ^ arg2;
--
--			/* For legacy reason, denies non-change. */
--			if (!changed)
--				return -EPERM;
--
--			/* Denies privileged changes. */
--			if (changed & ~unpriv_and_locks)
--				return -EPERM;
--		}
-+		if (securebits_need_setpcap(old->securebits, arg2) &&
-+		    !ns_capable(current_user_ns(), CAP_SETPCAP))
-+			return -EPERM;
- 
- 		new = prepare_creds();
- 		if (!new)
+diff --git a/.clang-format b/.clang-format
+index 395292ab2ac6..ce170c0af717 100644
+--- a/.clang-format
++++ b/.clang-format
+@@ -481,7 +481,6 @@ ForEachMacros:
+   - 'genradix_for_each'
+   - 'genradix_for_each_from'
+   - 'genradix_for_each_reverse'
+-  - 'guard'
+   - 'hash_for_each'
+   - 'hash_for_each_possible'
+   - 'hash_for_each_possible_rcu'
+-- 
+2.56.1
+
 
 
