@@ -1,57 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385838;
-	b=28SVQIbWjIzDfy7Yq9AHJ8rKdqqncLZ77AjdUfeGxYBbwPSSV8Ry7fxGV1S8QANc+Axv
-	 swZjV2SJZf6Ps9d4a0EqyvhJKIbnt4yP7OG0nG+bwo98/x87ma/ZZugf2QKlbtQE1pE7e
-	 WDYokhqio3mvUyvloBK2IdUIiSUjur/lImM1w1wN49YV4l6G29amDengtFYVP5qRY4BIv
-	 4QNPAntW6t2lWQAGBZE52MUEY/mwhJmfki+HDr5/V93t4CojMBDK2JkKVRkQhpfYWzg5j
-	 Gm+XMNu8pobCNqkpAU4Y0xEJM6j7qu3PZdx4ppHrbkxRVDttYMk5vznaHLbzxZzqCNw==
+	t=1796385840;
+	b=wJSzGYDyuwoScShnWQQglaHea1reQhXpZrBayjATGw9kcoAsv0bbiK/pIzy42lXOZpK0
+	 R1L9QwEIFOUhVde/+W2b/2ikjp5ffJyzl23sEfrlJcGlHD3tdHMmXiZiw6xiFZUDCbiEb
+	 C5DleJYtcj/1JV4KagfmLYB2AxrMsiL3R0vrnp4MzNgewi84kyu2hnzNWDYoidvUvZy1H
+	 mGO7B3bjiODt8H7lOxi5lNTci+76VzIzqYAaoHuzcYxh3P8RnuyXpv3eGssLO6anbvK5U
+	 8ldFvFnyFzZY/Zqy0aCuYJL5yE1ndy46K8iKKV5m2ky9fun4tc+YYYWssqIUbg7b7NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385840;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r38owpeFLyd8wTquNAMb7cMHpn7Q/L1jMsfFdoXCODU=;
-	b=3flWznKeSk1ncGVhu19S7Ci8S01pEAfZzURriAC+RAWR1f2Xj8USBIKc4nmUExM4lCAe
-	 ai3uD5D9pXyCJeVVRQ3ECoc9/JWZqd4yvZYlNnFJ/h43r8kF+QKNqpMttxQlbBcMXY0d9
-	 e42XZn06j2e7+yp3oyo+YK9LoXdV9WZLJtvmboZdFCUZ884/BaQv7p3suCl9p+yGZRBOg
-	 tM/pnfwEJ5ZklitJgO+Nn8KZNy5Kk3TpKp1faVCLpPDKHuuTatSXMuuezVKwSxhglZZqU
-	 Ck9u8z1jf8jZGEHHvw0hbnFF5VW+ri5b8rsBZR1BtVuPu5Lh7offdWCHrXjbUaXZqnQ==
+	bh=yyZ8/qS0d0lHROR7hEPZ9xbS60K0Vxezj9zEYqKULiU=;
+	b=a3+B1R/np31Dm8rtOVyuYzsWHdNFogApfC6mbTc6yXgcV53iAIlCWgmiYwms9+qJHytC
+	 w0ul8a6qI42GsfbUXlFievJH436bzXp98WkmZ29HVtR1lEMtz2BoiklHbxEjzAh6DBBiX
+	 ivPSdltKIWE/mWpydUCj0dtknFOmZT7fFPx7UZi01A4Y33eShAvQP31pWxuvBuG6qw73D
+	 RC3q0MFg5UT4oRv7C8h5hBAPkeQb10+I/h/1bBjGhaHI4MVW2uHG5RGIpM5VhODisxr6S
+	 4zxWqaa/t7ohX/IN7+H4NjhOyhPAe6LtYPDJ1tfH0R3qVjAiM967IPmM9CAaX+1GqWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bp8jjuZv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o88N6Ook;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949F4606A322;
-	Fri,  4 Dec 2026 12:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECAB606A322;
+	Fri,  4 Dec 2026 12:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bp8jjuZv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F551F000C2;
-	Fri,  4 Dec 2026 12:03:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o88N6Ook
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788781F000C2;
+	Fri,  4 Dec 2026 12:04:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385838;
-	bh=r38owpeFLyd8wTquNAMb7cMHpn7Q/L1jMsfFdoXCODU=;
+	s=korg; t=1796385840;
+	bh=yyZ8/qS0d0lHROR7hEPZ9xbS60K0Vxezj9zEYqKULiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bp8jjuZvtZ75oYKLtVuxvpPswSmAxS+3c4baVSRxQdFKG1O8FfxY86h4G4r0T+oOD
-	 fLQcWpWPexPG3Cueqjb5U5IxmWvYYcJlxrFyPsce0eEuKU5OeSBrzwTb0KxZ47eCzD
-	 /Ex1N5nTvWU2GV2XVrgNzgt6Ro9ANVzYoL0vdRhE=
+	b=o88N6OokfC/SawPkyMKua3PiijnjQjmkXeQlTCNnOy3gg5XkBrW0tpLMLlmsN12MB
+	 P47qLBkF7q4A/ffCXxNwRBMAWofSrLDh+C/GLjodqv/fkdZFlO6jLXFQLhmau9AGO4
+	 nlXTSRCkEU6IXxPvzBKUFcFZWzAt8hpS6AJOVsPY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Huey <khuey@kylehuey.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Luo Gengkun <luogengkun@huaweicloud.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0712/1167] perf/bpf: Remove unneeded uses_default_overflow_handler()
-Date: Fri,  4 Dec 2026 19:02:19 +0900
-Message-ID: <20261204100720.613970741@linuxfoundation.org>
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.6 0677/1167] USB: serial: io_edgeport: fix potential use-after-free on disconnect
+Date: Fri,  4 Dec 2026 19:01:44 +0900
+Message-ID: <20261204100719.691966034@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,131 +66,101 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Huey <me@kylehuey.com>
+From: Johan Hovold <johan@kernel.org>
 
-[ Upstream commit 76f6d58845829e5d6ef55532e67a323e7d30c26e ]
+commit 50613e6380db7a904ef15c60ed0c436baf308f0a upstream.
 
-Now that struct perf_event's orig_overflow_handler is gone, there's no need
-for the functions and macros to support looking past overflow_handler to
-orig_overflow_handler.
+The driver submits command URBs asynchronously but fails to stop them on
+disconnect, something which could lead to a use-after-free when
+accessing driver data in the completion handler after a port has been
+unbound.
 
-This patch is solely a refactoring and results in no behavior change.
+Add an URB anchor to track and kill outstanding command URBs on
+disconnect.
 
-Signed-off-by: Kyle Huey <khuey@kylehuey.com>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Acked-by: Will Deacon <will@kernel.org>
-Acked-by: Song Liu <song@kernel.org>
-Acked-by: Jiri Olsa <jolsa@kernel.org>
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/r/20240412015019.7060-6-khuey@kylehuey.com
-Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm/kernel/hw_breakpoint.c   |  8 ++++----
- arch/arm64/kernel/hw_breakpoint.c |  4 ++--
- include/linux/perf_event.h        | 17 +++--------------
- 3 files changed, 9 insertions(+), 20 deletions(-)
+ drivers/usb/serial/io_edgeport.c |   19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/arch/arm/kernel/hw_breakpoint.c b/arch/arm/kernel/hw_breakpoint.c
-index dc0fb7a813715..054e9199f30db 100644
---- a/arch/arm/kernel/hw_breakpoint.c
-+++ b/arch/arm/kernel/hw_breakpoint.c
-@@ -626,7 +626,7 @@ int hw_breakpoint_arch_parse(struct perf_event *bp,
- 	hw->address &= ~alignment_mask;
- 	hw->ctrl.len <<= offset;
+--- a/drivers/usb/serial/io_edgeport.c
++++ b/drivers/usb/serial/io_edgeport.c
+@@ -225,6 +225,7 @@ struct edgeport_serial {
+ 	__u8			rxStatusParam;			/* the receive status parameter */
+ 	__s16			rxBytesRemaining;		/* the number of port bytes left to read */
+ 	struct usb_serial	*serial;			/* loop back to the owner of this object */
++	struct usb_anchor	cmd_anchor;
+ };
  
--	if (uses_default_overflow_handler(bp)) {
-+	if (is_default_overflow_handler(bp)) {
- 		/*
- 		 * Mismatch breakpoints are required for single-stepping
- 		 * breakpoints.
-@@ -798,7 +798,7 @@ static void watchpoint_handler(unsigned long addr, unsigned int fsr,
- 		 * Otherwise, insert a temporary mismatch breakpoint so that
- 		 * we can single-step over the watchpoint trigger.
- 		 */
--		if (!uses_default_overflow_handler(wp))
-+		if (!is_default_overflow_handler(wp))
- 			continue;
- step:
- 		enable_single_step(wp, instruction_pointer(regs));
-@@ -811,7 +811,7 @@ static void watchpoint_handler(unsigned long addr, unsigned int fsr,
- 		info->trigger = addr;
- 		pr_debug("watchpoint fired: address = 0x%x\n", info->trigger);
- 		perf_bp_event(wp, regs);
--		if (uses_default_overflow_handler(wp))
-+		if (is_default_overflow_handler(wp))
- 			enable_single_step(wp, instruction_pointer(regs));
+ /* baud rate information */
+@@ -261,9 +262,6 @@ static const struct divisor_table_entry
+ 	{   230400,	1},
+ };
+ 
+-/* Number of outstanding Command Write Urbs */
+-static atomic_t CmdUrbs = ATOMIC_INIT(0);
+-
+ 
+ /* function prototypes */
+ 
+@@ -776,11 +774,6 @@ static void edge_bulk_out_cmd_callback(s
+ 	struct device *dev = &urb->dev->dev;
+ 	int status = urb->status;
+ 
+-	atomic_dec(&CmdUrbs);
+-	dev_dbg(dev, "%s - FREE URB %p (outstanding %d)\n", __func__, urb,
+-		atomic_read(&CmdUrbs));
+-
+-
+ 	/* clean up the transfer buffer */
+ 	kfree(urb->transfer_buffer);
+ 
+@@ -2127,24 +2120,21 @@ static int write_cmd_usb(struct edgeport
+ 	if (!urb)
+ 		return -ENOMEM;
+ 
+-	atomic_inc(&CmdUrbs);
+-	dev_dbg(dev, "%s - ALLOCATE URB %p (outstanding %d)\n",
+-		__func__, urb, atomic_read(&CmdUrbs));
+-
+ 	usb_fill_bulk_urb(urb, edge_serial->serial->dev,
+ 			usb_sndbulkpipe(edge_serial->serial->dev,
+ 					edge_serial->bulk_out_endpoint),
+ 			buffer, length, edge_bulk_out_cmd_callback, edge_port);
+ 
+ 	edge_port->commandPending = true;
++	usb_anchor_urb(urb, &edge_serial->cmd_anchor);
+ 	status = usb_submit_urb(urb, GFP_ATOMIC);
+ 
+ 	if (status) {
+ 		/* something went wrong */
+ 		dev_err(dev, "%s - usb_submit_urb(write command) failed, status = %d\n",
+ 			__func__, status);
++		usb_unanchor_urb(urb);
+ 		usb_free_urb(urb);
+-		atomic_dec(&CmdUrbs);
+ 		return status;
  	}
  
-@@ -886,7 +886,7 @@ static void breakpoint_handler(unsigned long unknown, struct pt_regs *regs)
- 			info->trigger = addr;
- 			pr_debug("breakpoint fired: address = 0x%x\n", addr);
- 			perf_bp_event(bp, regs);
--			if (uses_default_overflow_handler(bp))
-+			if (is_default_overflow_handler(bp))
- 				enable_single_step(bp, addr);
- 			goto unlock;
- 		}
-diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index c94dcffb7e83d..559bf7b5f0f09 100644
---- a/arch/arm64/kernel/hw_breakpoint.c
-+++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -663,7 +663,7 @@ static int breakpoint_handler(unsigned long unused, unsigned long esr,
- 		perf_bp_event(bp, regs);
+@@ -2696,6 +2686,7 @@ static int edge_startup(struct usb_seria
  
- 		/* Do we need to handle the stepping? */
--		if (uses_default_overflow_handler(bp))
-+		if (is_default_overflow_handler(bp))
- 			step = 1;
- unlock:
- 		rcu_read_unlock();
-@@ -742,7 +742,7 @@ static u64 get_distance_from_watchpoint(unsigned long addr, u64 val,
- static int watchpoint_report(struct perf_event *wp, unsigned long addr,
- 			     struct pt_regs *regs)
+ 	spin_lock_init(&edge_serial->es_lock);
+ 	edge_serial->serial = serial;
++	init_usb_anchor(&edge_serial->cmd_anchor);
+ 	usb_set_serial_data(serial, edge_serial);
+ 
+ 	/* get the name for the device from the device */
+@@ -2900,6 +2891,8 @@ static void edge_disconnect(struct usb_s
  {
--	int step = uses_default_overflow_handler(wp);
-+	int step = is_default_overflow_handler(wp);
- 	struct arch_hw_breakpoint *info = counter_arch_bp(wp);
+ 	struct edgeport_serial *edge_serial = usb_get_serial_data(serial);
  
- 	info->trigger = addr;
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index f3bf97c4877bf..43033a651bc0b 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1336,8 +1336,10 @@ extern int perf_event_output(struct perf_event *event,
- 			     struct pt_regs *regs);
- 
- static inline bool
--__is_default_overflow_handler(perf_overflow_handler_t overflow_handler)
-+is_default_overflow_handler(struct perf_event *event)
- {
-+	perf_overflow_handler_t overflow_handler = event->overflow_handler;
++	usb_kill_anchored_urbs(&edge_serial->cmd_anchor);
 +
- 	if (likely(overflow_handler == perf_event_output_forward))
- 		return true;
- 	if (unlikely(overflow_handler == perf_event_output_backward))
-@@ -1345,19 +1347,6 @@ __is_default_overflow_handler(perf_overflow_handler_t overflow_handler)
- 	return false;
- }
- 
--#define is_default_overflow_handler(event) \
--	__is_default_overflow_handler((event)->overflow_handler)
--
--#ifdef CONFIG_BPF_SYSCALL
--static inline bool uses_default_overflow_handler(struct perf_event *event)
--{
--	return is_default_overflow_handler(event);
--}
--#else
--#define uses_default_overflow_handler(event) \
--	is_default_overflow_handler(event)
--#endif
--
- extern void
- perf_event_header__init(struct perf_event_header *header,
- 			struct perf_sample_data *data,
--- 
-2.53.0
-
+ 	if (edge_serial->is_epic) {
+ 		usb_kill_urb(edge_serial->interrupt_read_urb);
+ 		usb_kill_urb(edge_serial->read_urb);
 
 
