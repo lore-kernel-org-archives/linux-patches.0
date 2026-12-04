@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383688;
-	b=wK5/flDlVkRiH5eQqdV5MWo8a5Y3d6zj9e78yNb189x3ZAo5zNYI60BB05o3yEQRt/cJ
-	 2r1d4PwwxB6uPz9N0GBE7Be7JiVY4zNcPlnQg4Ca5dF4KRK2c1wu9ZnY9B9Ahf+aiEyi0
-	 3CvZapglJshu6mjA3hE/MqCp/Zc1cdzdhfRZKC+4TboGMkjwlcr6vaC/UFmdKwSVdp/+g
-	 JBqmi5SBeHwD4tJDSuk5vbbz7us7mawLEunvDIk+etY34c6mpAs9kXqLr3M/b4Zxqdviq
-	 3Z43dYXknA2GQHpOGV4yyB1mLiERYuRuqLu+JMMcRagM+34uhmL358UyiEK1BK2sEwA==
+	t=1796383690;
+	b=KfKKPfvSamF4RFpVjwVVcKCBCmVZ4g9NK9P2cnoX4ksJPHU9TI3bM+MrHf+RzKFnFHDa
+	 Hn/j8M2Iinw+pUNLLHi29wv5AUd0TqANGlyux8R8CycRMXJL2RPypI3WXizx9g40HBAgi
+	 UWkjZqE6kGev216tjziQyPzJKz4trH2xONaCQGDI1gP/Ss9GLTZT0X/S73eSr1dedjEzD
+	 58jG4X86SDOxCDOyUrLFO8yh/Rn1nPgP/lfMz+K/8dbVgaJoUJuGX9pazuwzfQDIfIGiy
+	 xWE5pPdyqvplj+RSnEaqj1c6ByscfDd5x9K/XZAqqvcAZEjniqzDhTUJzUdWftQBfxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383690;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+HHUz6iVBjx2ba8+t3ekWrls5FLLiw0QGBS8DyoCIZM=;
-	b=rR0PqvCQ3s1viK/pWBVDfMZCyCB/QHrZv2CdjS0djMPUTu3bijJ9P25S4Qxa7D3Q1XAX
-	 hvtunRr+dkgwQHz3eg9rMnYGP9T0HLYpXsoRCMDHg1zkEjsnQ3CJ/7T5UiIz6/ltSml45
-	 Tb6X3yqosxpEMCK/PPph1IiwyFBV0binHd5h79MwrF7Cz9m9CIKirq2BXfzzmcAyGYDI4
-	 FEeblMyLV4t3/nkWwRrriOv5H8rcQvoi32FNZNDHGJQEvFJcCr4En+4XkeyEse7jrv3Vs
-	 RM6IqsbNXOyO0RmulSWq0qctuyErIHIfVYNdlaW04xVu3KudbdNY3dMxCIXpjVVATUw==
+	bh=831nLQ4TcBpbgKgZ5sA4kSRwAWaXbu3dM2R9S+yRIUE=;
+	b=zT6RJAALZD5Wkr3mWzgG0/N8YOPvc5dU/gUiUn6gPBS8xHfwoG4ikWqaCDwgDxmesLVu
+	 5GD+BdIgHJRQU7+0/fvVzvcyJxm1ZQgEFESOy/xjNsk+Gnhqv1ljsCpmRcvawSr1oXRhZ
+	 y5X8j664TBm/y6oV2suyIACA4QKkY5l6ZRcbVNEI8M/47+v2h2vbt7Z4xuJPpwDo2umPw
+	 VN/X+BjhaoywIM7+b2Mm/fLjIZxFRyfntAZO7tc3v+ZOEu133AjTv5qvVkkNoZq1zpg0W
+	 AaIy8zhDBE9YIAEP6r7vc6vEKApS5N/C1tCIiVFcSP0zBj9sAUPcc0rh6WLyh8Iv/0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cxvHX9J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rSO2TgNe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0FC606A322;
-	Fri,  4 Dec 2026 11:28:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2752606A322;
+	Fri,  4 Dec 2026 11:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cxvHX9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C344B1F00897;
-	Fri,  4 Dec 2026 11:28:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rSO2TgNe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 057DD1F000C2;
+	Fri,  4 Dec 2026 11:28:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383688;
-	bh=+HHUz6iVBjx2ba8+t3ekWrls5FLLiw0QGBS8DyoCIZM=;
+	s=korg; t=1796383690;
+	bh=831nLQ4TcBpbgKgZ5sA4kSRwAWaXbu3dM2R9S+yRIUE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0cxvHX9JWigKD2f2sn4I2LhL3ZRFeFwYM8HKK+i/2NmGQMJMayO3atTjaCn+d9cmH
-	 Ig11UFb7xk7hZXw4ecQJo+40OR3UTh/j843AYHqZh515tsiz0lZz/+0Z9mno05uiFv
-	 6RJVxI+FAL1FZbbv4WpQjWVe4vCMGLFSnReAgni8=
+	b=rSO2TgNevby2lmjQuTq3r/c0obKwKTGemXQB+sUMv5t1XzDfcIRFeV9LADzo1hjM9
+	 TKLYcC46Lpz4eK6Wv1HsIbSDaYvVNEwB3Slmi3qBOFWfTfYmap8K8tgikL5qHmffux
+	 LDWI5Xh/DRYYhkUXjrTXN9FrYCMrVDhRaGdRiqGc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaitao Cheng <chengkaitao@kylinos.cn>,
 	Alexei Starovoitov <ast@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 288/555] bpf: clear list node owner and unlink before drop
-Date: Fri,  4 Dec 2026 19:05:31 +0900
-Message-ID: <20261204100620.080727012@linuxfoundation.org>
+Subject: [PATCH 6.12 289/555] bpf: Save irq flags on the stack when freeing a list head or rb root
+Date: Fri,  4 Dec 2026 19:05:32 +0900
+Message-ID: <20261204100620.114390432@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,99 +68,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kaitao Cheng <chengkaitao@kylinos.cn>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit cfa6afa4b931aed08288454943e5077f114fd7f3 ]
+[ Upstream commit 81c6c8c608b6075846d3bd5b6f57958300a56eda ]
 
-The issue only becomes exposed once bpf_list_del() is available: callers
-can pass an arbitrary bpf_list_head and bpf_list_node pair, including
-nodes that are not actually linked to the supplied head, or nodes that
-outlive their original head after refcount-based retention.  This was
-not practically reachable for callers restricted to pop-style helpers
-alone; bpf_list_del() widens the API surface.
+bpf_spin_lock() saves the irq flags in the per-cpu variable irqsave_flags,
+and bpf_spin_unlock() restores them from there. One word per cpu is enough
+as long as a cpu takes no second bpf_spin_lock before it releases the
+first.
 
-A failure mode appears when bpf_list_head_free() runs while a program
-still holds an independent refcount on a node (for example via
-bpf_refcount_acquire()).  The list head value embedded in map memory can
-go away while the node object survives.  If node->owner is left pointing
-at the old head address until drop completes, that pointer becomes stale.
-If a new bpf_list_head is later allocated at the same address and the
-stale node is passed to bpf_list_del(), the owner comparison can succeed
-even though the node is not really linked to the new head, and
-list_del_init() will follow bogus next/prev pointers with the risk of
-memory corruption.
+bpf_list_head_free() and bpf_rb_root_free() take a second one. They lock
+the list or the tree that they free with __bpf_spin_lock_irqsave(), and
+they can run while a program holds a bpf_spin_lock of its own.
+bpf_list_add(), bpf_list_push_front(), bpf_list_push_back() and
+bpf_rbtree_add() drop the node when they fail. The drop frees a node that
+has no other reference, with its fields, and the node can have a list or a
+tree itself, like struct foo of the selftests' linked_list.h:
 
-When draining a bpf_list_head, mark each node owner with BPF_PTR_POISON
-under the map spinlock while moving it to a private drain list, then
-list_del_init() the node and clear owner to NULL before calling
-__bpf_obj_drop_impl().  Concurrent readers therefore never observe a
-node that appears linked to a head while its list_head is inconsistent,
-and surviving refcounted nodes never retain a stale non-NULL owner.
+  bpf_spin_lock(&glock)               irqsave_flags = on
+  bpf_list_add(&ghead, foo, prev)     prev is not in the list
+    bpf_list_head_free(&foo->head)
+      __bpf_spin_lock_irqsave()       irqsave_flags = off
+  bpf_spin_unlock(&glock)             restores off
 
-Signed-off-by: Kaitao Cheng <chengkaitao@kylinos.cn>
-Link: https://lore.kernel.org/r/20260521032306.97118-3-kaitao.cheng@linux.dev
+The program returns with irqs off.
+
+Keep the flags of the two functions in a local variable, and take the lock
+with __bpf_spin_lock(). Both functions unlock before they drop the nodes,
+so nothing else runs between the save and the restore.
+
+A failed add drops the node since the commit below. Until bpf_list_add()
+existed, an add failed only for a node that a list or a tree still owned,
+with a reference of its own, so the drop freed the node only in a race
+with the release of that reference. bpf_list_add() fails for any node when
+@prev is not in the list.
+
+Fixes: d2dcc67df910 ("bpf: Migrate bpf_rbtree_add and bpf_list_push_{front,back} to possibly fail")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Stable-dep-of: 81c6c8c608b6 ("bpf: Save irq flags on the stack when freeing a list head or rb root")
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Link: https://patch.msgid.link/178849392dfb8ddf82d7ba4259be6113349bdc2e.1795550092.git.memxor@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ kernel/bpf/helpers.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 7ae6acfc14d36..4614442745afd 100644
+index 4614442745afd..af00019b53880 100644
 --- a/kernel/bpf/helpers.c
 +++ b/kernel/bpf/helpers.c
-@@ -2076,10 +2076,11 @@ EXPORT_SYMBOL_GPL(bpf_base_func_proto);
- void bpf_list_head_free(const struct btf_field *field, void *list_head,
+@@ -2077,6 +2077,7 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
  			struct bpf_spin_lock *spin_lock)
  {
--	struct list_head *head = list_head, *orig_head = list_head;
-+	struct list_head *head = list_head, drain, *pos, *n;
+ 	struct list_head *head = list_head, drain, *pos, *n;
++	unsigned long flags;
  
  	BUILD_BUG_ON(sizeof(struct list_head) > sizeof(struct bpf_list_head));
  	BUILD_BUG_ON(__alignof__(struct list_head) > __alignof__(struct bpf_list_head));
-+	INIT_LIST_HEAD(&drain);
- 
- 	/* Do the actual list draining outside the lock to not hold the lock for
- 	 * too long, and also prevent deadlocks if tracing programs end up
-@@ -2090,20 +2091,30 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
- 	__bpf_spin_lock_irqsave(spin_lock);
+@@ -2088,7 +2089,8 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
+ 	 * section, and end up doing map ops that call bpf_list_head_free for
+ 	 * the same map value again.
+ 	 */
+-	__bpf_spin_lock_irqsave(spin_lock);
++	local_irq_save(flags);
++	__bpf_spin_lock(spin_lock);
  	if (!head->next || list_empty(head))
  		goto unlock;
--	head = head->next;
-+	list_for_each_safe(pos, n, head) {
-+		struct bpf_list_node_kern *node;
-+
-+		node = container_of(pos, struct bpf_list_node_kern, list_head);
-+		WRITE_ONCE(node->owner, BPF_PTR_POISON);
-+		list_move_tail(pos, &drain);
-+	}
- unlock:
--	INIT_LIST_HEAD(orig_head);
-+	INIT_LIST_HEAD(head);
- 	__bpf_spin_unlock_irqrestore(spin_lock);
- 
--	while (head != orig_head) {
--		void *obj = head;
-+	while (!list_empty(&drain)) {
-+		struct bpf_list_node_kern *node;
- 
--		obj -= field->graph_root.node_offset;
--		head = head->next;
-+		pos = drain.next;
-+		node = container_of(pos, struct bpf_list_node_kern, list_head);
-+		list_del_init(pos);
-+		/* Ensure __bpf_list_add() sees the node as unlinked. */
-+		smp_store_release(&node->owner, NULL);
- 		/* The contained type can also have resources, including a
- 		 * bpf_list_head which needs to be freed.
- 		 */
--		__bpf_obj_drop_impl(obj, field->graph_root.value_rec, false);
-+		__bpf_obj_drop_impl((char *)pos - field->graph_root.node_offset,
-+				    field->graph_root.value_rec, false);
+ 	list_for_each_safe(pos, n, head) {
+@@ -2100,7 +2102,8 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
  	}
- }
+ unlock:
+ 	INIT_LIST_HEAD(head);
+-	__bpf_spin_unlock_irqrestore(spin_lock);
++	__bpf_spin_unlock(spin_lock);
++	local_irq_restore(flags);
  
+ 	while (!list_empty(&drain)) {
+ 		struct bpf_list_node_kern *node;
+@@ -2137,19 +2140,22 @@ void bpf_rb_root_free(const struct btf_field *field, void *rb_root,
+ 	struct rb_root_cached orig_root, *root = rb_root;
+ 	struct bpf_rb_node_kern *node;
+ 	struct rb_node *pos, *n;
++	unsigned long flags;
+ 	void *obj;
+ 
+ 	BUILD_BUG_ON(sizeof(struct rb_root_cached) > sizeof(struct bpf_rb_root));
+ 	BUILD_BUG_ON(__alignof__(struct rb_root_cached) > __alignof__(struct bpf_rb_root));
+ 
+-	__bpf_spin_lock_irqsave(spin_lock);
++	local_irq_save(flags);
++	__bpf_spin_lock(spin_lock);
+ 	orig_root = *root;
+ 	bpf_rbtree_postorder_for_each_entry_safe(pos, n, &orig_root.rb_root) {
+ 		node = rb_entry(pos, struct bpf_rb_node_kern, rb_node);
+ 		WRITE_ONCE(node->owner, BPF_PTR_POISON);
+ 	}
+ 	*root = RB_ROOT_CACHED;
+-	__bpf_spin_unlock_irqrestore(spin_lock);
++	__bpf_spin_unlock(spin_lock);
++	local_irq_restore(flags);
+ 
+ 	bpf_rbtree_postorder_for_each_entry_safe(pos, n, &orig_root.rb_root) {
+ 		obj = pos;
 -- 
 2.53.0
 
