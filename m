@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386552;
-	b=V1/45/J5b9Tsn5CwOISEjiAJAgTiuHtVbHN5jXv2nmy8k2ytZN/VJQxIlLX5t56O8iq6
-	 40QMRrT6j7AkoW0wXfDovhKfxU4nZJT/pee8UMQuy5zVeAnmy+Hl0LNeKIQPkDAyMoMhc
-	 I1AoARJIaJmOspySaFDhE7PzQahWIKP9iV0JO10PsTVCsu7RjSzc7bjjmAHNGxLKxB1QL
-	 MUfW0RLcsukasI1d8b+DlwZESo8RtCIWfB65kpjQtNSvzFPxN5hWbqXoPzP889k7ERx8t
-	 RIcqRUXVmdRs5zT4tFMI+FEWdZQa6GBivWI6Qm1JVaq0ATr/VZCNEmLfQE30TYg6/tA==
+	t=1796386554;
+	b=XtUwj2VI2vU+glvV55z1NCzugatiKJQVFDt+ea7LkyqP7ScGD6Z0iwgyrtaayRspjeM3
+	 aK2M5S4SU8hPsBsehivKkHSYr1POukQ9Pfyoz9rMVpK+gVURe9tuXzi3scMa4SHTew3Ye
+	 QngrKqDAeNsB7K7UP1t2WSGBLT/GlNdRmKkdmlWyjxsqhob9pHld79kL2xxbbz71Qevin
+	 9gmmgjAomaMIFnouyFZSIiTrfSMwl/L9Oe2LRSfhTBkwMmoBR9A38YH7Zg+FKsHFsOtg/
+	 wTjq5NX7Hh2Vuh7CG4gBu/gVpB7JiDE58kVeubgBs+BJBX31Nko1rP6/dAh5gsV0XVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ttA/6xkEbyoWQodXcgaz0t/LvZT4YK2OcakAsDIeXT0=;
-	b=vQ5eipdXNCrCcXQFbvQNX4O2TKY9tuyY48cVotWcU+eaWU7WYCNyiuVZDtPYwM71yoqy
-	 hw7BtoDw+Q6i16zdx+Dz9UVDOAWMgYlwPQXrLIf/rwVuI4vzVyq3YxlSr5AncVJYXUR4o
-	 Zs7f6Bz8YIFZBZbLlWqtm0zOcxnuk44qA8alK1av1jQge6vuF5ndk5ky8kjNB+MjJxIrQ
-	 qHfyE4PA+hLpabAI4RfA7ySlJr3ncE5oXdfDL35sLDnPWcoQxoQ3ggY9bX3oJj05dDkVx
-	 xmucMbrQ9JnZGxeF5V1uH17gwuGgv4JbrVJXHVC/mD+eF8QhQnyW3C7yHRGiwfo3xaA==
+	bh=yoFp1lJjqLIB2WYxLR17Eu5ZzMXAlxh3rkhftFKhbPE=;
+	b=mYHbVrGcrE7r534DN26KBim1Wn2LAYKhi9yqDtU+YudZCp33XJO0mKBCD5qtjrnPecvg
+	 zxgQnbheEYuMMZmg2ML+I6451C0jjK4tKS81z1GJWtB5ggDKk82OQDWBy0UsE1dW+AKRF
+	 kSpD+x0CvBqKwOtqhgPm9yaQmrPl6Ony8h/blwPv3PfzVodnpkLTcs7U3J20NQ1Glt/uA
+	 xPLxWUMgMTMpwqK0313n95ZCdC4hnK6yL2lMhrs6tpHDwspRsU0GZPA5OW8mfrb33PROV
+	 Fw+ssdwfIhc0QZ7XJ1u+vwcqLp2GVlIlKugQIdXa9aPg8RGS6ERyYP+yE/2JC9yz4VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lp4oMxtg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KJfomHlB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05BEF606A322;
-	Fri,  4 Dec 2026 12:15:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E092606A336;
+	Fri,  4 Dec 2026 12:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lp4oMxtg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723F61F000CE;
-	Fri,  4 Dec 2026 12:15:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KJfomHlB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEAC31F00897;
+	Fri,  4 Dec 2026 12:15:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386551;
-	bh=ttA/6xkEbyoWQodXcgaz0t/LvZT4YK2OcakAsDIeXT0=;
+	s=korg; t=1796386554;
+	bh=yoFp1lJjqLIB2WYxLR17Eu5ZzMXAlxh3rkhftFKhbPE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lp4oMxtgL4HMeLwPTPB6QgTYQGkaa+5zsocI0m2asDiU2pTVydSzliszVjj8Vwvvh
-	 FEaSt41rV+6zQZ5GUTRxS75Zq01BlRW56OWsiaFzgYH1UvnQarrUmvAF23wYpoxifQ
-	 Ql757hqylyhb4wKyoeFciotRxiY4TCEn5bvi2zos=
+	b=KJfomHlBrivyaobiaklQE0iPfLWqgrs/Ex0n/ORkxh6NquZZrxt/TkIpLzlGiCbgX
+	 rYAuvbFUeXgTfg7zeh7BVgQCRQbtjkSd8bSMkGAYAy1k+b0PCpQB7BsusWglG3UKdq
+	 jTqf+RIlMPnRiUFzs8Enr4JI2zoIFwr1PCnw2Un4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marc Herrero <marcht@proton.me>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
 	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
 	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 6.6 1010/1167] ASoC: qcom: audioreach: only disconnect the route a mixer control owns
-Date: Fri,  4 Dec 2026 19:07:17 +0900
-Message-ID: <20261204100728.514468303@linuxfoundation.org>
+Subject: [PATCH 6.6 1011/1167] ASoC: qcom: q6apm-dai: reject compress rings larger than the DMA buffer
+Date: Fri,  4 Dec 2026 19:07:18 +0900
+Message-ID: <20261204100728.539398407@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,56 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marc Herrero <marcht@proton.me>
+From: Julius Bairaktaris <julius@bairaktaris.de>
 
-commit 562b2cc2aa88e039790248b5f1014c4850a7e528 upstream.
+commit 3857bc06e5a40c5ebb62917147375a811f010aa0 upstream.
 
-Each AudioReach virtual mixer route control ("<BE> Audio Mixer <FE>")
-connects a front-end stream graph to a back-end device graph by storing
-the source module in the device graph's audioreach_graph_info. Writing 0
-to any of these controls clears that link unconditionally, even when the
-device graph is connected to a different front end.
+q6apm_dai_compr_open() allocates a fixed 8 MiB DMA buffer, but
+q6apm_dai_compr_set_params() takes the ring size from the fragment size
+and count that userspace passes to SNDRV_COMPRESS_SET_PARAMS without
+checking it against that buffer. The compress core checks the geometry
+against the runtime buffer only for drivers without a copy callback.
+q6apm_compr_copy() places each write() at the stream position modulo the
+ring size, so a ring larger than the DMA buffer lets write() copy user
+data past its end, and after SNDRV_COMPRESS_NEXT_TRACK the copy starts at
+the next multiple of the fragment size.
 
-When two front ends can feed the same back end the result therefore
-depends on write order. On QCS6490 (Radxa Dragon Q6A):
+Reject a ring larger than the DMA buffer.
 
- - alsactl restore writes 'DISPLAY_PORT_RX_0 Audio Mixer MultiMedia2' = 1
-   and then 'DISPLAY_PORT_RX_0 Audio Mixer MultiMedia1' = 0, which leaves
-   DisplayPort disconnected although the saved state has it connected;
- - the UCM HDMI enable sequence writes
-   'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia2' = 0, which disconnects
-   MultiMedia1 from the headphones. A PCM started on MultiMedia1 after
-   that never advances (hw_ptr stays at 0).
-
-Make audioreach_connect_sub_graphs() only clear the link when it belongs
-to the control being cleared, using the same test as
-audioreach_is_vmixer_connected() does for get(). The DAPM mixer state is
-still updated for every write, so DAPM keeps tracking each route control
-as before.
-
-Fixes: e4977b91cff8 ("ASoC: qdsp6: audioreach: Simplify handing FE and BE graph connections")
+Fixes: c317d148a2b0 ("ASoC: q6dsp: q6apm-dai: Add mmap and copy compress DAI callbacks")
 Cc: stable@vger.kernel.org
-Signed-off-by: Marc Herrero <marcht@proton.me>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-2-ea89fb43316a@proton.me
+Link: https://patch.msgid.link/20261111080624.244291-2-julius@bairaktaris.de
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/qcom/qdsp6/topology.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ sound/soc/qcom/qdsp6/q6apm-dai.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/sound/soc/qcom/qdsp6/topology.c
-+++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -1066,7 +1066,9 @@ static void audioreach_connect_sub_graph
- 		info->dst_mod_inst_id = m2->module_instance_id;
- 		info->dst_mod_ip_port_id = 2;
+--- a/sound/soc/qcom/qdsp6/q6apm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
+@@ -658,6 +658,9 @@ static int q6apm_dai_compr_set_params(st
+ 	if (!pdata)
+ 		return -EINVAL;
  
--	} else {
-+	} else if (info->src_mod_inst_id == m1->module_instance_id &&
-+		   info->dst_mod_inst_id == m2->module_instance_id) {
-+		/* only drop the link this control made, not another FE's */
- 		info->src_mod_inst_id = 0;
- 		info->src_mod_op_port_id = 0;
- 		info->dst_mod_inst_id = 0;
++	if (runtime->buffer_size > prtd->dma_buffer.bytes)
++		return -EINVAL;
++
+ 	prtd->periods = runtime->fragments;
+ 	prtd->pcm_count = runtime->fragment_size;
+ 	prtd->pcm_size = runtime->fragments * runtime->fragment_size;
 
 
