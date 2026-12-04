@@ -1,60 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382417;
-	b=2UcwYnkUniqeED3o8TEJAIVvu9AGvTqSTfCzh6zvNZv0FTwz02tLYCtesK6E3OeIKcAH
-	 a8laVcWTXuSbcbgYMRE1QkfG1/Vw6k9/EvMrJboC8bN1sKA5Lw/UEMxcc4zVHLi9wS1aY
-	 /NFQscjDZ6MhsmtWG6vswuP3FKKAkKkNcdD8STBhAhsHtcG3FFbq5xIJQ7VM9JQahBc6F
-	 0dpOGcDazU5+zM9P+Po+97UB4y09IJTXmRh16NaqUMy9E/kHR9Cmt2YW3E9x3DmCFHroH
-	 93RYNZGMmONJ2bEARUPuhKJWJr+khn08x+d6DivVyrqAIcjf7bQx7Upgle87W2Zvgkw==
+	t=1796382420;
+	b=c3Tr733UOXI6CsBlnnFheANzCaC5HuYyj+BX1jBP/QD26T3h2VOiO7f1jGGUPpT02Rgs
+	 OWn7D8cEUZv9SD7xoxnM2hZp10lR3Ti+oAYEhlwV9Xy6nZ1MUaYB8cSSzH0m+pj1P6QR3
+	 ShcfpfUkTKgvILKmpBTWC7Ix13SqlzXohfTX4ImyQxd1wkfKRB1igSBc41Y4j8BEd+aqm
+	 tcAQM7GevlGkJxlkwMmXgBnQpu7OqCFgYmVc0Aa4YKJjqDlU6uDiOxxXVWjqytPyCrTOG
+	 9w9pf5gKosTUOwnwHX/7edqrJ77XtT2mhHdk98zmDkrhvEcCjN61B7FUoTf+26L/8rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382420;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0h4QU5CWxv5bEhpvX2nSrlKWvjdL++O/P+0a0Fa1eWo=;
-	b=O8nGVPzQ0ZnmyeWwaR4hQnRLoUIwFLt7tBGrEwLucCXjw7mQ+R7dWnJJi4LzsFgrpbkn
-	 putmOjD7bCFYNUhCm1m+frus5D0a5YQPnZY2J5mHIwrNz9GIJhdV0zSqe+zoVycSYvh9s
-	 0vuxlR4JcMpuCYNqBpQ4DlXGkjIhcIJdJM5VifwqAKeMSNWMHKLJrlCKjCFidM16kl3nM
-	 VFmZNBUvR8sedcUGslfaKcINLye4QCT53T+QZmKhCnxe7ojKCishva/9H3T6yKyy+iWZ/
-	 XYtQiNK+WhiB8LMcW39KVf3dqLqn/z5ijaJ1t94fvo0joEm7U3+sdSm6k+r8Wp9Wczg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2OZc+sDgjYXKarBEq5kNaOTYXQL9Jh6mL0z7mplCoFQ=;
+	b=Blmi566NBeS3QdJMwUqLA5MSnotYv+vR7zDloIOarbR+rYn7C7DrGoZ3+TnSxWTY4GCL
+	 XIWexvDRPPFbfcrrvFrJKpxbG0xWzHMQGtQiHO2ni3gTyIpMjqexxrbLz8YpF8B7f7Ffl
+	 7+uPI+PXqKzgjTyN/O9MdB88QCZ5k2OXeNEiHDsRayP8eGBxqaUoBMe9HOCb6TwMpe2fy
+	 eqYRen3KiZ1aGrON/qAQvwitGmPvvz6RakHRBO4kgZkJxkNajV1/O7fAwYCbe5aldWJxi
+	 6szcy/ZJmHFHS+zP4Xl0/eUuSNFyBpsP6HiSOcI5ltt7g/lO7MG7c4ozd1dK+K3K/Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q9Y+wKmU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mXkqaHEm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEABD606A32D;
-	Fri,  4 Dec 2026 11:06:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4148606A338;
+	Fri,  4 Dec 2026 11:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q9Y+wKmU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 366BA1F0092C;
-	Fri,  4 Dec 2026 11:06:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mXkqaHEm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7227C1F0092C;
+	Fri,  4 Dec 2026 11:06:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382417;
-	bh=0h4QU5CWxv5bEhpvX2nSrlKWvjdL++O/P+0a0Fa1eWo=;
+	s=korg; t=1796382419;
+	bh=2OZc+sDgjYXKarBEq5kNaOTYXQL9Jh6mL0z7mplCoFQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q9Y+wKmU8+cvLMydtS0XoDdLDrZnAWs8BG498urTO0IRf9E+b4zTa2HrMd9qoxNBx
-	 kJZhKhMkWayBwxc8vRYs9y60g6iMpjG11d+XjZREADeawZb3/zXbJF2jxV5rPXHdfZ
-	 99ffJtssf2BPSdeankq65QEU1fD4u/r44in9uS9w=
+	b=mXkqaHEmOBqhlimIjOWvddCNo0ta0GxYgJq2BtEiu2xWuYQZPAGF6rKSEaEtYdEko
+	 mXav8FY3cicaEzGL6crtIo4OGFVl4LgIVTmOBSsHcGPrA9yVKh4AGdHNPeYkDrtpX0
+	 XPBZuI36EPDTdCj2DVWVYyn+WRIGF4kl3Iyi848w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christian Brauner <brauner@kernel.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	James Morris <jmorris@namei.org>,
-	John Johansen <john.johansen@canonical.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <serge@hallyn.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	"Serge Hallyn (AMD)" <sergeh@kernel.org>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-Subject: [PATCH 6.18 408/703] capabilities: Check PR_SET_SECUREBITS with ns_capable()
-Date: Fri,  4 Dec 2026 19:05:07 +0900
-Message-ID: <20261204100638.685719645@linuxfoundation.org>
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.18 444/703] iavf: fix ASQ command buffer leak on init failure
+Date: Fri,  4 Dec 2026 19:05:43 +0900
+Message-ID: <20261204100639.614492654@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,105 +64,45 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Mickaël Salaün <mic@digikod.net>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-commit 2ff5a29db0f542226d5bd029459de9703fc2a2ae upstream.
+commit 2a1f106379a90ce7ac63f96a57c241a4cf20a983 upstream.
 
-PR_SET_SECUREBITS checks CAP_SETPCAP with cap_capable(), which skips the
-LSM capable hooks, so a task can change privileged securebits despite an
-LSM denial.
+iavf_alloc_adminq_asq_ring() allocates cmd_buf before the remaining ASQ
+resources. If iavf_alloc_asq_bufs() or iavf_config_asq_regs() fails, the
+unwind path elides cmd_buf while freeing the other allocations.
 
-Use ns_capable() instead, as PR_CAPBSET_DROP already does.  Move the
-check to a helper that only requires CAP_SETPCAP when needed, so that
-changes limited to the unprivileged securebits still do not reach the
-LSMs or set PF_SUPERPRIV.
+The ASQ count is not set until initialization succeeds, so the shutdown
+path cannot reclaim the buffer. Free cmd_buf in the common unwind path.
 
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Günther Noack <gnoack@google.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: John Johansen <john.johansen@canonical.com>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Matt Bobrowski <matt@bobrowski.net>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Serge Hallyn <serge@hallyn.com>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Fixes: d358aa9a7a2d ("i40evf: init code and hardware support")
 Cc: stable@vger.kernel.org
-Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
-Fixes: 3898b1b4ebff ("capabilities: implement per-process securebits")
-Link: https://patch.msgid.link/20261118145431.2551578-2-mic@digikod.net
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-6-anthony.l.nguyen@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/commoncap.c |   45 +++++++++++++++++++++++----------------------
- 1 file changed, 23 insertions(+), 22 deletions(-)
+ drivers/net/ethernet/intel/iavf/iavf_adminq.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/security/commoncap.c
-+++ b/security/commoncap.c
-@@ -1273,6 +1273,26 @@ static int cap_prctl_drop(unsigned long
- 	return commit_creds(new);
+--- a/drivers/net/ethernet/intel/iavf/iavf_adminq.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_adminq.c
+@@ -60,6 +60,7 @@ static enum iavf_status iavf_alloc_admin
+  **/
+ static void iavf_free_adminq_asq(struct iavf_hw *hw)
+ {
++	iavf_free_virt_mem(hw, &hw->aq.asq.cmd_buf);
+ 	iavf_free_dma_mem(hw, &hw->aq.asq.desc_buf);
  }
  
-+/*
-+ * Doing anything with securebits requires privilege (go read about the
-+ * "sendmail capabilities bug"), except for unprivileged bits.  Indeed, the
-+ * SECURE_ALL_UNPRIVILEGED bits are not restrictions enforced by the kernel but
-+ * by user space on itself.  Only checking CAP_SETPCAP when it is needed keeps
-+ * LSMs from seeing (and logging) a capability check for unprivileged changes.
-+ */
-+static bool securebits_need_setpcap(unsigned long old, unsigned long new)
-+{
-+	const unsigned long unpriv_and_locks = SECURE_ALL_UNPRIVILEGED |
-+					       SECURE_ALL_UNPRIVILEGED << 1;
-+	const unsigned long changed = old ^ new;
-+
-+	/* For legacy reasons, a non-change requires privilege. */
-+	if (!changed)
-+		return true;
-+
-+	return changed & ~unpriv_and_locks;
-+}
-+
- /**
-  * cap_task_prctl - Implement process control functions for this security module
-  * @option: The process control function requested
-@@ -1336,28 +1356,9 @@ int cap_task_prctl(int option, unsigned
- 			/* cannot change a locked bit */
- 			return -EPERM;
- 
--		/*
--		 * Doing anything requires privilege (go read about the
--		 * "sendmail capabilities bug"), except for unprivileged bits.
--		 * Indeed, the SECURE_ALL_UNPRIVILEGED bits are not
--		 * restrictions enforced by the kernel but by user space on
--		 * itself.
--		 */
--		if (cap_capable(current_cred(), current_cred()->user_ns,
--				CAP_SETPCAP, CAP_OPT_NONE) != 0) {
--			const unsigned long unpriv_and_locks =
--				SECURE_ALL_UNPRIVILEGED |
--				SECURE_ALL_UNPRIVILEGED << 1;
--			const unsigned long changed = old->securebits ^ arg2;
--
--			/* For legacy reason, denies non-change. */
--			if (!changed)
--				return -EPERM;
--
--			/* Denies privileged changes. */
--			if (changed & ~unpriv_and_locks)
--				return -EPERM;
--		}
-+		if (securebits_need_setpcap(old->securebits, arg2) &&
-+		    !ns_capable(current_user_ns(), CAP_SETPCAP))
-+			return -EPERM;
- 
- 		new = prepare_creds();
- 		if (!new)
 
 
