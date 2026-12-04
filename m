@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382008;
-	b=hV5pOB66Q2uCHO7r3HL327oQkn4o2J4j4p6URKtBdRpln+IwadqrJ0YA8okwfXQ+hNM2
-	 NQBYgnimDB7gsNyLPXjU+7voCiTR0CFBIpdKFRAnkOM65PFBzHrfG1TPU+Q5yXyKqBEwf
-	 rfzdhX0lZ+QzcyujaEAJUoQYBOpxwuY473yRWGfrDmcnErxXCHltLiWJqbGn1iOJ1UyiB
-	 R9f0nvgNEHnYpLEXQ/OmtE55Kx5jt/QMGWGcma+ZrXTAiwtw1ThLtgXKaSMwnga78MtF0
-	 cFOmcVa9DVFk9doK/ULbteqEC9yxvvROO3es9p2yIyVWSj/+oVChq3yaX/bsoQguwZw==
+	t=1796382011;
+	b=AHrTO+VbYKupJGDSzBlgh6CLY7hdPcxfkB1KY0k21LfjApPbIoMNpplXnW52fGF2Cb4p
+	 8oJ/dQG5/o+Bap5cWVr802aifoez3Qo/GlIgnfp0N68D2O7mhmEh6d/iOdFGCuTRJGPI4
+	 i4EzBHpI/I8muM7Zc9j5YrqHYPOnzS1n/8iRn34h3oWnizU5FsFIhrUIrLWU5jzeo0H6Z
+	 NjfHay3bDD6D/2IF2S2WZQDYjYclhgbhxXkfEKcw+W9Epj27MmjJwXKE2ovCgnBDvKX6f
+	 6mAFpsVbbQIw5LOgzQXUKbkBY3AHJlwmclFVOsdS2mAt0jGvPW4Jjk8PRaK6Qz3IlMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382011;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZZi4b+sAeMWWQQ1xergrw1X+/oggIuRA1u04GeAWD3Q=;
-	b=XGvH7p2e2MDsdKlKXS4+IOwmMTSUOazNT4PtQdEC2MJxP3xLIkBUPWla9Bp6VB5S6l+e
-	 /7RG5BWVW3gJRD+tSLKMKUpumOlqI8+y7vcXJkYUSSY2U0XXTKdLX5/To9/6P5pweL0Q3
-	 1j+DPsbQDA++f+df+Qh8LYkMPGyW9Vmg6js+6Vx2Al6riisvWQHoAVNkieIExik+l7h7W
-	 pL13TruS6Rqs4rWglrlwmgfs13Im1fjSfZf+fL0CrScLZlZ9E/x0RmWTPV9gHhl3c/RKz
-	 g5EY5VNAqWvNDKmB0ABrdFHumZmdxPGQgUeGg5oXmNSn+e7UThVU7VFUA0DWC4Dsh4w==
+	bh=MIyPCfJpQimBP7EVPBkUlfwe7voT2z15tAM2Yk7Bpng=;
+	b=P1KCHxW6gbH93/u/rBwmjSNPLz32fzyt+vaEGC5Xzu/uXeSDz9sXJsA6iYW3Wfoz24nD
+	 jubIYUbw+aHzfRgLms3m+NrUk2e6HIRc2Vo4gF4Mq/m5ePaeOGLwtK6HFJ05T0zWlPiz6
+	 pGALknVwMFLpXqC3CkjE9zmWCHRZcc3VcMSbkMn1lPzy0qjisrIX+sd1iJW1ofiE+UHlD
+	 kATwuYzk1Lc/RCbxHkh3AM4JDQ+E+aKeRWygXdBFdjisho2r0JQdSbuzynfexMI8aTXPB
+	 oNaTQFGmP33jl/Cp5KLlnzYEi6moRQ2kJVtmEtR0oFwyCCbSiYsDzCMDymi2nC0xbCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZVTab0RP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hBQOwLjj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F52606A689;
-	Fri,  4 Dec 2026 11:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E609C606A336;
+	Fri,  4 Dec 2026 11:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZVTab0RP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAAB81F00933;
-	Fri,  4 Dec 2026 11:00:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hBQOwLjj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9DD1F00897;
+	Fri,  4 Dec 2026 11:00:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382008;
-	bh=ZZi4b+sAeMWWQQ1xergrw1X+/oggIuRA1u04GeAWD3Q=;
+	s=korg; t=1796382010;
+	bh=MIyPCfJpQimBP7EVPBkUlfwe7voT2z15tAM2Yk7Bpng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZVTab0RPqpWdqGTi5txC+jeH2XXgEYhWg3/7C5ieYHTK1GHChMmGS4ZZROetib+bC
-	 QLFFHQHucSvik79SeX9q9mOvxmXBwGtQpg2iKtjjHlF0eqwazqg0PPUfzZMVpgiFUk
-	 Ks998YY+J8OHku9WNm+i4ODFCaX3VKUGs0CpNa7U=
+	b=hBQOwLjj1IQi8k3f+LT1nxaJOz9wO2FU2aPFuAE6n6XUzzgTyizji/QlIATHNb0bd
+	 VBkE3iJIIQFpqNGbzes+rtMqNKNPKYEjydCiWebDdOW43LG8HxlT4pjupNZJsnGcwG
+	 SDbpfFdgG/ypXsgfeHHKEUdp7sYBU+HxSrF13rw0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
+	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 267/703] cgroup/rstat: disable preemption in css_rstat_updated()
-Date: Fri,  4 Dec 2026 19:02:46 +0900
-Message-ID: <20261204100634.887797891@linuxfoundation.org>
+Subject: [PATCH 6.18 232/703] tools/bootconfig: Use the registered global tracing parameter names
+Date: Fri,  4 Dec 2026 19:02:11 +0900
+Message-ID: <20261204100633.992331570@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,44 +68,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 
-[ Upstream commit c99f50e4acf86bfbbe313d79f281d83be1763260 ]
+[ Upstream commit 51934668ca98f1b23c51ce4edea3c61018da342c ]
 
-BPF programs can call css_rstat_updated() with preemption enabled.
-The kfunc calls __css_rstat_updated(), which requires preemption to
-be disabled while it queues an rstat update. A cgroup iterator can
-hit the lockdep assertion on both RT and non-RT kernels. The
-cgroup_hierarchical_stats selftest can also hit it on PREEMPT_RT:
-spin_lock_irqsave() on trace_cgroup_path_lock leaves preemption and
-interrupts enabled there.
+The boot-time tracing guide lists four kernel.* keys that do not match
+the parameters registered by the tracing code. For example,
+ftrace2bconf.sh emits kernel.fgraph_max_depth, which bootconfig passes
+as fgraph_max_depth on the kernel command line. The function-graph
+tracer registers ftrace_graph_max_depth.
 
-Disable preemption in the BPF wrapper after validating the CPU and
-before calling __css_rstat_updated().
+Use the registered names in the guide and the exporter. Teach
+bconf2ftrace.sh to read those names, with the previous script keys as
+fallbacks so existing replay configurations still work.
 
-Fixes: 36df6e3dbd7e ("cgroup: make css_rstat_updated nmi safe")
-Reported-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Closes: https://lore.kernel.org/r/20251119111402.153727-1-jiayuan.chen@linux.dev/
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Link: https://lore.kernel.org/all/fecf6e33d4f7e2ddf031526e7a1abef27e28f754.1795307698.git.edumucelli@gmail.com/
+
+Fixes: 47781947947a ("Documentation: tracing: Add boot-time tracing document")
+Fixes: 7e66ef0046cc ("tools/bootconfig: Add a script to generate ftrace shell-command from bootconfig")
+Fixes: 2b86062a34a8 ("tools/bootconfig: Add a script to generates bootconfig from ftrace")
+Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/rstat.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/trace/boottime-trace.rst   |  8 ++++----
+ tools/bootconfig/scripts/bconf2ftrace.sh | 21 ++++++++++++++++-----
+ tools/bootconfig/scripts/ftrace2bconf.sh |  5 +++--
+ 3 files changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
-index de816a43db9f0..d72fe721cea05 100644
---- a/kernel/cgroup/rstat.c
-+++ b/kernel/cgroup/rstat.c
-@@ -131,6 +131,7 @@ __bpf_kfunc void css_rstat_updated(struct cgroup_subsys_state *css, int cpu)
- 	if (unlikely(cpu < 0 || cpu >= nr_cpu_ids || !cpu_possible(cpu)))
- 		return;
+diff --git a/Documentation/trace/boottime-trace.rst b/Documentation/trace/boottime-trace.rst
+index 651f3a2c01de8..1bacbd13fb5f0 100644
+--- a/Documentation/trace/boottime-trace.rst
++++ b/Documentation/trace/boottime-trace.rst
+@@ -36,20 +36,20 @@ these options are passed as a part of kernel legacy command line.
+ kernel.tp_printk
+    Output trace-event data on printk buffer too.
  
-+	guard(preempt)();
- 	__css_rstat_updated(css, cpu);
+-kernel.dump_on_oops [= MODE]
++kernel.ftrace_dump_on_oops [= MODE]
+    Dump ftrace on Oops. If MODE = 1 or omitted, dump trace buffer
+    on all CPUs. If MODE = 2, dump a buffer on a CPU which kicks Oops.
+ 
+ kernel.traceoff_on_warning
+    Stop tracing if WARN_ON() occurs.
+ 
+-kernel.fgraph_max_depth = MAX_DEPTH
++kernel.ftrace_graph_max_depth = MAX_DEPTH
+    Set MAX_DEPTH to maximum depth of fgraph tracer.
+ 
+-kernel.fgraph_filters = FILTER[, FILTER2...]
++kernel.ftrace_graph_filter = FILTER[, FILTER2...]
+    Add fgraph tracing function filters.
+ 
+-kernel.fgraph_notraces = FILTER[, FILTER2...]
++kernel.ftrace_graph_notrace = FILTER[, FILTER2...]
+    Add fgraph non-tracing function filters.
+ 
+ 
+diff --git a/tools/bootconfig/scripts/bconf2ftrace.sh b/tools/bootconfig/scripts/bconf2ftrace.sh
+index 850c2073433e1..ba29f7411f62a 100755
+--- a/tools/bootconfig/scripts/bconf2ftrace.sh
++++ b/tools/bootconfig/scripts/bconf2ftrace.sh
+@@ -275,15 +275,26 @@ setup_instance() { # [instance]
  }
  
+ # ftrace global configs (kernel.*)
+-if xbc_has_key "kernel.dump_on_oops"; then
+-	dump_mode=`xbc_get_val "kernel.dump_on_oops" 1`
++# Prefer the kernel parameter names and accept the old script keys as fallbacks.
++dump_key=kernel.ftrace_dump_on_oops
++xbc_has_key "$dump_key" || dump_key=kernel.dump_on_oops
++if xbc_has_key "$dump_key"; then
++	dump_mode=`xbc_get_val "$dump_key" 1`
+ 	[ "$dump_mode" ] && dump_mode=`eval echo $dump_mode` || dump_mode=1
+ 	run_cmd "echo \"$dump_mode\" > /proc/sys/kernel/ftrace_dump_on_oops"
+ fi
+ 
+-set_value_of kernel.fgraph_max_depth $TRACEFS/max_graph_depth
+-set_array_of kernel.fgraph_filters $TRACEFS/set_graph_function
+-set_array_of kernel.fgraph_notraces $TRACEFS/set_graph_notrace
++graph_depth_key=kernel.ftrace_graph_max_depth
++xbc_has_key "$graph_depth_key" || graph_depth_key=kernel.fgraph_max_depth
++set_value_of "$graph_depth_key" $TRACEFS/max_graph_depth
++
++graph_filter_key=kernel.ftrace_graph_filter
++xbc_has_key "$graph_filter_key" || graph_filter_key=kernel.fgraph_filters
++set_array_of "$graph_filter_key" $TRACEFS/set_graph_function
++
++graph_notrace_key=kernel.ftrace_graph_notrace
++xbc_has_key "$graph_notrace_key" || graph_notrace_key=kernel.fgraph_notraces
++set_array_of "$graph_notrace_key" $TRACEFS/set_graph_notrace
+ 
+ # Per-instance/per-event configs
+ if ! xbc_has_branch "ftrace" ; then
+diff --git a/tools/bootconfig/scripts/ftrace2bconf.sh b/tools/bootconfig/scripts/ftrace2bconf.sh
+index 1603801cf1264..564a3085525f3 100755
+--- a/tools/bootconfig/scripts/ftrace2bconf.sh
++++ b/tools/bootconfig/scripts/ftrace2bconf.sh
+@@ -46,10 +46,11 @@ emit_kv() { # key =|+= value
+ 
+ global_options() {
+ 	val=`cat $TRACEFS/max_graph_depth`
+-	[ $val != 0 ] && emit_kv kernel.fgraph_max_depth = $val
++	[ $val != 0 ] && emit_kv kernel.ftrace_graph_max_depth = $val
+ 	if grep -qv "^#" $TRACEFS/set_graph_function $TRACEFS/set_graph_notrace ; then
+ 		cat 1>&2 << EOF
+-# WARN: kernel.fgraph_filters and kernel.fgraph_notrace are not supported, since the wild card expression was expanded and lost from memory.
++# WARN: Cannot export kernel.ftrace_graph_filter and kernel.ftrace_graph_notrace.
++# Only the expanded function list is available.
+ EOF
+ 	fi
+ }
 -- 
 2.53.0
 
