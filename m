@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380282;
-	b=QC0OrTzDOeowDBTD6jMCRF3Rbgea9BIy/94Y5lXYbcv/LV65XUXWJj6/8FoBjqATKi1e
-	 MGWIVj3XlyJC49wpQeaJF6IAu5GYA2quull/d6xYzDclEwTUYrwHV0FbQFcirwu+FrHfD
-	 v07J4fmxqZNjazXVUavtxjLf/7bw8GImK0Jh6srSBi9viLxI6+wW+NBlTT/Ges+laEDZ4
-	 d+OXUD7I99b6/kYq0xO+r3uG9O1+ZFfsgx/LYZVlKYpc9TKWD2B3m7MuuIlBPFhuLYZ35
-	 S9BzKngmb51HfTVsrezqPfXMfRFNZACTBuB/LxJ66hnzQr7xeIGwM6/WixhaU6SHThw==
+	t=1796380285;
+	b=O3Ns2aqY1+fcWwSC9PR76Szdo8iAQ98RTjTDbJzr5zdlK0+lpFWRj8rbJselTdZ8on6T
+	 4VPFvDZ+UQuaDCh941ETVjt6Q//gsfvxg980/3MGVL+J7rfMqNItGoEQCYQI7Kl21Jtw4
+	 iy7us0pM1hj/qBDdchSBEv2G2xyUQRSfvgZUFQrHuyMtkIOjlpcKJHEZzoCTreRHjjvNP
+	 KfoXFbxkaNFqa/RS36ov4Kcsv4MSDk/bicsbuM7p2gFR+v9WUWX3kUHfYjlt+Jn377I6H
+	 upty+fxf2s+/Jg2MSg9ggp6ajU/ycRSpdySvbricij2U7+UcdyQILz/WzWYMmKYENiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380285;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Jgr+CZTKMRXS+K8HYwFmMukim12BrBr4xsgKJCyy+WA=;
-	b=YDDW3G9SAntkiFLgbtlI4rldfUrP+OtmJK+nGlSIcTE/PADetC4siDVaOdulhpLsVsfr
-	 F51m/63hy65lmExo36d0gkFvScZzDP9TU4DOl3F1KDXCRPBWkzdXY5GobRKtoVlOLrMf0
-	 wUXRfGaSVXtCB3Yr/jd4qjHNCmk4HDd/qdiAbuvKarmCgjuo3cv6OCYnv6J34rutSHuzp
-	 p4hnhhirP/jbsevyHCQJw/RhIFTJNOysyechQBWGe0xWjKAzFjw1pRHaB5gqTNGweuwGy
-	 eoXK+kOIElNWtmOtRKaNktzGYcreY91lgsSbVSv+Uu7D0wDUvYusHDiucQ6b2GOWN1A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pPBXFKEAeVf9zwfcOBuWd63eWvz9Nc7pIQcRsujm4M8=;
+	b=eCXx5eLReuX+ichQcQDhA1DSGhbrRPAUh6Y1RaPlrG1RK1bTMuwiAX7E9xRwJsva+mtf
+	 q4nl9ITvaYhmkRCwwzJ6Hncc1MZvzlfEB59/nyGoO2WKarrCBxloOFJbQfs3uQgCaWmQh
+	 4ItjkBNSx0mRZIjPNSyBkqXRR5ZrpAlVHCQP/Z59+QGtmh3Hyz4gIzU/3IymILTGyGvsk
+	 NeDa2v9E8fnshR8aYAWszSlwpSqr6zkvZOwDCd1DlzaqPDi+RFj43XuTS5TYrooSBA4xN
+	 LMLQh/wjC/39BEx+iOP8ra2iSu3eZ9MNIBoglwtC2s6uO8NVh/W9tIkhYhGS+zGDBEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MU+B1XGE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ASAMXEZQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA75606A33F;
-	Fri,  4 Dec 2026 10:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A73606A333;
+	Fri,  4 Dec 2026 10:31:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MU+B1XGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C58B1F00A0C;
-	Fri,  4 Dec 2026 10:31:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ASAMXEZQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838E11F000CE;
+	Fri,  4 Dec 2026 10:31:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380282;
-	bh=Jgr+CZTKMRXS+K8HYwFmMukim12BrBr4xsgKJCyy+WA=;
+	s=korg; t=1796380285;
+	bh=pPBXFKEAeVf9zwfcOBuWd63eWvz9Nc7pIQcRsujm4M8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MU+B1XGEud0Z17xHYj2gdXvfyt9K0718sSelo1uwDZRSBmeET9/JLN6sn9MvUPj7B
-	 ojISSoUlGq66sRZYR6fXeA8m2TICH2cUeHOssS09yJvb4WypSUBlRb+YlCyu4syUpe
-	 xJfS2pMQ7b8fKE1GNr+EU098QSXmUjHaT8s7CxaQ=
+	b=ASAMXEZQcDgWKaSvafZvBTHRzHryx3XbHxKB8wIBVdSpE/hCpR1KsTv+QxmtT9TF0
+	 nDWQ2I+5qAMC8VLK0iQ69oEx5SPchVRK1T1tdV+O+Pan2siNuW1T8LHO6JK6SiLKtA
+	 hO493J4OVUi4kHJxEF9bh8wvCN/aNP2e9cyED1VM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dimitri Daskalakis <daskald@meta.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 179/742] eth: fbnic: skip disabled Tx rings when setting the queue NAPI
-Date: Fri,  4 Dec 2026 19:00:43 +0900
-Message-ID: <20261204100639.837653733@linuxfoundation.org>
+Subject: [PATCH 7.3 206/742] btrfs: fix a race between reflink and compressed writes
+Date: Fri,  4 Dec 2026 19:01:10 +0900
+Message-ID: <20261204100640.555360904@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,66 +64,318 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Dimitri Daskalakis <daskald@meta.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 561175f45a23527d2853e2b745d40bf963e87dce ]
+[ Upstream commit 3b112e8542862db4a92978385e0b9d3fb8064e7a ]
 
-When Rx and Tx channels are not combined, each Rx vector gets a Tx
-triad whose sub0 is disabled with a q_idx of 0. fbnic_set_netif_napi()
-and fbnic_reset_netif_napi() don't skip it, so every Rx vector
-associates Tx queue 0 with its own NAPI, and the netlink queue info
-reports the wrong NAPI for Tx queue 0.
+[BUG]
+There is a bug report with a reproducer that can lead to transaction
+abort. The reproducer requires either large folios or page size larger
+than block size and compression:
 
-This bug was found by AI and verified on HW.
+ BTRFS info (device dm-2): use zstd compression, level 3
+ ------------[ cut here ]------------
+ WARNING: fs/btrfs/extent_map.c:443 at btrfs_unpin_extent_cache+0x12a/0x1a0 [btrfs], CPU#0: kworker/u41:1/1073
+ CPU: 0 UID: 0 PID: 1073 Comm: kworker/u41:1 Tainted: G        W   E       7.3.0-rc7-custom+ #111 PREEMPT(full)  181cfbec4e757bdd6c595e90a917484279074a92
+ Workqueue: btrfs-endio-write btrfs_work_helper [btrfs]
+ RIP: 0010:btrfs_unpin_extent_cache+0x12a/0x1a0 [btrfs]
+ Call Trace:
+  <TASK>
+  btrfs_finish_one_ordered+0x8f9/0xce0 [btrfs 78b39de6ff5f8aabf4d2477512804f86456deeca]
+  btrfs_work_helper+0xc5/0x3a0 [btrfs 78b39de6ff5f8aabf4d2477512804f86456deeca]
+  process_scheduled_works+0x20b/0x480
+  worker_thread+0x1f7/0x2f0
+  kthread+0x101/0x130
+  ret_from_fork+0xd9/0x250
+  ret_from_fork_asm+0x11/0x20
+  </TASK>
+ ---[ end trace 0000000000000000 ]---
+ BTRFS warning (device dm-2): found extent map for inode 257 (root 5) with unexpected start offset 8192 when unpinning extent range [4096, 12288), generation 12
+ ------------[ cut here ]------------
+ WARNING: fs/btrfs/inode.c:3321 at btrfs_finish_one_ordered+0xc4b/0xce0 [btrfs], CPU#0: kworker/u41:1/1073
+ CPU: 0 UID: 0 PID: 1073 Comm: kworker/u41:1 Tainted: G        W   E       7.3.0-rc7-custom+ #111 PREEMPT(full)  181cfbec4e757bdd6c595e90a917484279074a92
+ Workqueue: btrfs-endio-write btrfs_work_helper [btrfs]
+ RIP: 0010:btrfs_finish_one_ordered+0xc4b/0xce0 [btrfs]
+ Call Trace:
+  <TASK>
+  btrfs_work_helper+0xc5/0x3a0 [btrfs 78b39de6ff5f8aabf4d2477512804f86456deeca]
+  process_scheduled_works+0x20b/0x480
+  worker_thread+0x1f7/0x2f0
+  kthread+0x101/0x130
+  ret_from_fork+0xd9/0x250
+  ret_from_fork_asm+0x11/0x20
+  </TASK>
+ ---[ end trace 0000000000000000 ]---
+ BTRFS error (device dm-2 state A): Transaction 12 aborted (-EUCLEAN)
+ BTRFS: error (device dm-2 state A) in btrfs_finish_one_ordered:3321: errno=-117 Filesystem corrupted
 
-Reproduced with "ethtool -L eth0 combined 0 rx 34 tx 34", and reading
-the NAPI IDs with "ynl --family netdev --dump queue-get":
+[CAUSE]
 
-  before: tx 0 napi-id 580, tx 1 napi-id 514, rx 33 napi-id 580
-                       ^^^ rx 33's NAPI, not vector 0's
-  after:  tx 0 napi-id 513, tx 1 napi-id 514, rx 33 napi-id 580
+There is a race between compressed write and regular write inside the
+same folio, that can lead to incorrect PAGECACHE_TAG_DIRTY tag to be
+cleared too early.
 
-Fixes: cf4facfb132a ("eth: fbnic: Add support for XDP queues")
-Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261117215416.1901246-3-dimitri.daskalakis1@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+In this example, we have a large folio containing 8 pages (4K page size,
+4K block size), with the following layout:
+
+  0        8K        16K        24K        32K
+      |//////////|          |///|
+
+Where [4K, 12K) is dirty, and [20K, 24K) is also dirty.
+
+        Writeback                 |        Compression worker
+----------------------------------+------------------------------------
+writepage_delalloc()              |
+|- run_delalloc_compressed()      |
+|  |  Queueing [4K, 12K) for      |
+|  |  compression.                |
+|  \- btrfs_queue_work()          |
+|                                 | compress_file_range()
+|                                 | |- extent_range_clear_dirty_for_io()
+|                                 |    \- btrfs_folio_clamp_clear_dirty()
+|                                 |       Now range [4K, 12K) is no longer
+|                                 |       dirty, but also without an OE.
+\- run_delalloc_cow()             |
+   |  For the [20K, 24K)          |
+   \- submit_one_sector()         |
+      |- btrfs_folio_clear_dirty()|
+      |  Since [20K, 24K) is the  |
+      |  last dirty block, the    |
+      |  folio is no longer dirty |
+      |                           |
+      |- btrfs_folio_set_writeback()
+         Since the folio is no    |
+	 longer dirty, the        |
+	 PAGECACHE_TAG_DIRTY tag  |
+	 is also cleared.         |
+
+The above race will lead to a 32K folio that contains [4K, 12K) range
+that is still under compression (and should still be counted dirty), but
+without an OE.
+
+Then later in the reflink:
+
+        Reflink                   |        Compression worker
+----------------------------------+------------------------------------
+btrfs_clone_files()               |
+|  Which is to replace [4K, 8K)   |
+|                                 |
+|- btrfs_wait_ordered_range()     |
+|  |- btrfs_fdatawrite_range()    |
+|  |  Nothing to do, since no     |
+|  |  DIRTY tag for the folio     |
+|  |                              |
+|  |- filemap_fdatawait_range()   |
+|  |  The [20K, 24K) finished,    |
+|  |  So no WRITEBACK tag         |
+|  |                              |
+|  \- lookup OE                   |
+|     No OE is created for range  |
+|     [4K, 12K)                   |
+|                                 |
+|                                 | submit_compressed_extents
+|                                 | \- submit_one_async_extent
+|                                 |    \- btrfs_alloc_ordered_extent()
+|                                 |       OE for [4K, 12K) created, but
+|                                 |       it's too late.
+\- btrfs_clone()                  |
+   Replace file extents for range |
+   [4K, 8K), which will conflict  |
+   with the new compressed range  |
+   [4K, 12K)                      |
+                                  | end_bbio_data_write([4k, 12K))
+				  | \- btrfs_finish_ordered()
+				  |
+				  |
+				  | finish_ordered_fn()
+				  | \- btrfs_finish_one_ordered()
+                                  |    \- btrfs_unpin_extent_cache()
+                                  |       em start 8K != 4K
+                                          return -EUCLEAN, transaction aborted
+
+[FIX]
+Do not clear the folio dirty early during compress_file_range().
+
+The premature clearing is done through extent_range_clear_dirty_for_io(),
+so remove the folio dirty clearing completely from it.
+
+And since what's left is only checking the folio write protection,
+rename the function to extent_range_check_write_protected() instead, and
+slightly clean it up, so it doesn't need to return an int.
+
+Finally since the range is still dirty now, all run_delalloc_cow()
+callers pass @pages_dirty = true, we can remove that parameter along other
+involved functions.
+
+Fixes: 1d2fbb7f1f9e ("btrfs: allow compression even if the range is not page aligned")
+Reported-by: Breno Leitao <leitao@debian.org>
+Link: https://lore.kernel.org/linux-btrfs/ause7k_HjzUWT3D-@gmail.com/
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Tested-by: Breno Leitao <leitao@debian.org>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/meta/fbnic/fbnic_txrx.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/btrfs/extent_io.c |  5 ++---
+ fs/btrfs/extent_io.h |  3 +--
+ fs/btrfs/inode.c     | 44 ++++++++++++++------------------------------
+ 3 files changed, 17 insertions(+), 35 deletions(-)
 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-index 4d78d5423d608..e5072085cdb71 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-@@ -2144,6 +2144,9 @@ static void fbnic_set_netif_napi(struct fbnic_napi_vector *nv)
- 	for (i = 0; i < nv->txt_count; i++) {
- 		struct fbnic_q_triad *qt = &nv->qt[i];
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index fe4c87dc61ba8..3fa57c4165b95 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -2888,8 +2888,7 @@ static int extent_write_cache_pages(struct address_space *mapping,
+  * locked.
+  */
+ void extent_write_locked_range(struct inode *inode, const struct folio *locked_folio,
+-			       u64 start, u64 end, struct writeback_control *wbc,
+-			       bool pages_dirty)
++			       u64 start, u64 end, struct writeback_control *wbc)
+ {
+ 	bool found_error = false;
+ 	int ret = 0;
+@@ -2932,7 +2931,7 @@ void extent_write_locked_range(struct inode *inode, const struct folio *locked_f
+ 		cur_len = cur_end + 1 - cur;
  
-+		if (qt->sub0.flags & FBNIC_RING_F_DISABLED)
-+			continue;
-+
- 		netif_queue_set_napi(nv->napi.dev, qt->sub0.q_idx,
- 				     NETDEV_QUEUE_TYPE_TX, &nv->napi);
- 	}
-@@ -2165,6 +2168,9 @@ static void fbnic_reset_netif_napi(struct fbnic_napi_vector *nv)
- 	for (i = 0; i < nv->txt_count; i++) {
- 		struct fbnic_q_triad *qt = &nv->qt[i];
+ 		ASSERT(folio_test_locked(folio));
+-		if (pages_dirty && folio != locked_folio)
++		if (folio != locked_folio)
+ 			ASSERT(folio_test_dirty(folio));
  
-+		if (qt->sub0.flags & FBNIC_RING_F_DISABLED)
-+			continue;
+ 		/*
+diff --git a/fs/btrfs/extent_io.h b/fs/btrfs/extent_io.h
+index d8dd2ae9ff9a8..c55b37cb24b70 100644
+--- a/fs/btrfs/extent_io.h
++++ b/fs/btrfs/extent_io.h
+@@ -280,8 +280,7 @@ void btrfs_check_folio_write_protected(struct folio *folio);
+ static inline void btrfs_check_folio_write_protected(struct folio *folio) { }
+ #endif
+ void extent_write_locked_range(struct inode *inode, const struct folio *locked_folio,
+-			       u64 start, u64 end, struct writeback_control *wbc,
+-			       bool pages_dirty);
++			       u64 start, u64 end, struct writeback_control *wbc);
+ int btrfs_writepages(struct address_space *mapping, struct writeback_control *wbc);
+ int btree_writepages(struct address_space *mapping, struct writeback_control *wbc);
+ void btrfs_btree_wait_writeback_range(struct btrfs_fs_info *fs_info, u64 start, u64 end);
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 019e25f34416a..e73f3197e426c 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -120,8 +120,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback);
+ 
+ static noinline int run_delalloc_cow(struct btrfs_inode *inode,
+ 				     struct folio *locked_folio, u64 start,
+-				     u64 end, struct writeback_control *wbc,
+-				     bool pages_dirty);
++				     u64 end, struct writeback_control *wbc);
+ 
+ static int data_reloc_print_warning_inode(u64 inum, u64 offset, u64 num_bytes,
+ 					  u64 root, void *warn_ctx)
+@@ -773,33 +772,29 @@ static inline void inode_should_defrag(struct btrfs_inode *inode,
+ 		btrfs_add_inode_defrag(inode, small_write);
+ }
+ 
+-static int extent_range_clear_dirty_for_io(struct btrfs_inode *inode, u64 start, u64 end)
++static void extent_range_check_write_protected(struct btrfs_inode *inode, u64 start, u64 end)
+ {
+ 	pgoff_t index = start >> PAGE_SHIFT;
+ 	const pgoff_t end_index = end >> PAGE_SHIFT;
+ 	struct folio *folio;
+-	int ret = 0;
 +
- 		netif_queue_set_napi(nv->napi.dev, qt->sub0.q_idx,
- 				     NETDEV_QUEUE_TYPE_TX, NULL);
++	if (!IS_ENABLED(CONFIG_BTRFS_DEBUG))
++		return;
+ 
+ 	while (index <= end_index) {
+ 		folio = filemap_get_folio(inode->vfs_inode.i_mapping, index);
++		/* Compression should have all involved folios still locked. */
+ 		if (IS_ERR(folio)) {
+-			if (!ret)
+-				ret = PTR_ERR(folio);
++			DEBUG_WARN(
++"missing a folio inside the compression range, index %lu start %llu end %llu",
++				   index, start, end);
+ 			index++;
+ 			continue;
+ 		}
+-		/*
+-		 * We are about to compress the folio, so it must not be mmap
+-		 * writeable or we could corrupt the data as we attempt to
+-		 * compress it.
+-		 */
+ 		btrfs_check_folio_write_protected(folio);
+-		btrfs_folio_clamp_clear_dirty(inode->root->fs_info, folio, start,
+-					      end + 1 - start);
+ 		index = folio_next_index(folio);
+ 		folio_put(folio);
  	}
+-	return ret;
+ }
+ 
+ static struct folio *compressed_bio_last_folio(struct compressed_bio *cb)
+@@ -886,16 +881,7 @@ static void compress_file_range(struct btrfs_work *work)
+ 
+ 	inode_should_defrag(inode, start, end, end - start + 1, SZ_16K);
+ 
+-	ret = extent_range_clear_dirty_for_io(inode, start, end);
+-
+-	/*
+-	 * All the folios should have been locked thus no failure.
+-	 *
+-	 * And even if some folios are missing, btrfs_compress_bio()
+-	 * would handle them correctly, so here just do an ASSERT() check for
+-	 * early logic errors.
+-	 */
+-	ASSERT(ret == 0);
++	extent_range_check_write_protected(inode, start, end);
+ 
+ 	/*
+ 	 * We need to save i_size before now because it could change in between
+@@ -1011,8 +997,7 @@ static void submit_uncompressed_range(struct btrfs_inode *inode,
+ 	};
+ 
+ 	wbc_attach_fdatawrite_inode(&wbc, &inode->vfs_inode);
+-	ret = run_delalloc_cow(inode, locked_folio, start, end,
+-			       &wbc, false);
++	ret = run_delalloc_cow(inode, locked_folio, start, end, &wbc);
+ 	wbc_detach_inode(&wbc);
+ 	if (ret < 0) {
+ 		if (locked_folio)
+@@ -1657,8 +1642,7 @@ static bool run_delalloc_compressed(struct btrfs_inode *inode,
+  */
+ static noinline int run_delalloc_cow(struct btrfs_inode *inode,
+ 				     struct folio *locked_folio, u64 start,
+-				     u64 end, struct writeback_control *wbc,
+-				     bool pages_dirty)
++				     u64 end, struct writeback_control *wbc)
+ {
+ 	u64 done_offset = end;
+ 	int ret;
+@@ -1669,7 +1653,7 @@ static noinline int run_delalloc_cow(struct btrfs_inode *inode,
+ 		if (ret)
+ 			return ret;
+ 		extent_write_locked_range(&inode->vfs_inode, locked_folio,
+-					  start, done_offset, wbc, pages_dirty);
++					  start, done_offset, wbc);
+ 		start = done_offset + 1;
+ 	}
+ 
+@@ -2451,7 +2435,7 @@ int btrfs_run_delalloc_range(struct btrfs_inode *inode, struct folio *locked_fol
+ 		return 1;
+ 
+ 	if (zoned)
+-		return run_delalloc_cow(inode, locked_folio, start, end, wbc, true);
++		return run_delalloc_cow(inode, locked_folio, start, end, wbc);
+ 	else
+ 		return cow_file_range(inode, locked_folio, start, end, NULL, 0);
+ }
 -- 
 2.53.0
 
