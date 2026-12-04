@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380756;
-	b=jbnTdlO4oZdunjZBYImvnso5NcSfdpMD28cjBn7yKpswL66v0ymSMHlfvY0V3cQiseqM
-	 2qjJyd7/GIyFwWsXIWE3lM7QnaM/M2fY4ZYf5NQB95ej6aR0iFFnrlV1RQ7tSwmBbrOZ0
-	 u/o4UNElMtHI0rgseQbVA5+u4o3RNWD44NYzTnONjmBUGducDTymVh3mThCen7K2cs5P2
-	 ecYZSO5tGkTeZOcepwVOcIS9Lg8PMpJIr2FhilJcR6NVyDKAPKi3QNweVLHoGwga68Smq
-	 o72S9OXidTiVYj/5zI6RrZYni6bF4yD1/aAzzOyCdKwmnJZUgbtde+6JKrEQJsCHp7A==
+	t=1796380758;
+	b=JHhY27H4iV46PGnwwBBmPC33aOKrQ4gfnRKcfpeiHfKzqBl67o3BTC/VmDCF2tmiG+M7
+	 f29Ibv/+bptnEghvhwSX+kWbPAbEOrQK3SaD8HY/PxM74aGg3AqoBDzmXd35LIk3JHVTo
+	 8Vgys4UbA06UQ3FU6bWrs3oTd3llMHRrxIIx4GVzqrOBJhqT/nAXDOW+fbfYzs+ELznRw
+	 ayFyYwoPc+SRfAEA4hS862xwkoI9vLozHzhz6C2PxhMfwgZuvNqeKqlDvGFERtwP//4oE
+	 2y9iVkLP+9s6vzJgKm9taXhR3S9JADrFUBIFMPMpV93naJ0UWKuVPjvYt51I5oUbf/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QlXtdANZw/8FHjg+/PqPGfFJzGYuIhZQbGyQLDycgYM=;
-	b=emEKZIU57gBXn2rjWiVMOtecMjCcU3VXQ1KolPkmSarp26y2fe/5LNGYQzK9546lscXD
-	 aySD3vPdLOqevifBkv0+QNoFP2leTxXHlZRBALqRypRp3lofJVrcntddbzWtasoCywaSN
-	 3fxz6yFnHlj48RcB5k9TBU4aBD5cNSvWgrSVQj8LoJcmT0Wzeither0yusx4sMhIqSVhS
-	 ++cAPpbEc1qE2yzpUXzs9Wr9BMNdk5fJN91o1XZ+u8ZvFoJBCQh1zp5uK8UVB1ZO8qsuf
-	 m9ltquTL9IODsvY1pw7aKkrvIc9WqvVBvowAo9QQQ5id3parDrK3+2iI+sgai6uSYYw==
+	bh=85nttat+l7HGWUK76rsAid1SPuYE3zIhWOazAPiDRLA=;
+	b=wc64LIxH7zmd/4N+SerIubToqynfeC3kYRWgbg0WztwCfuGQZUoNPv3jvDFukDAptVOY
+	 Kmbs8oJnwlJzbzWjAlzqAfRrVYghWWCBBEUzltnwybbEUWyGCshZUztUKFe/PHA6sSFA2
+	 HJHVCOYWuGrKe3BejpAwlv1ipId0KIXsmGWMYpAhWl8+Pj7LQn8DTL8yg19mcu/JXODoE
+	 yK82lNXQQHtitWap6FRgbL0iREIbbquCPEKLLMoUUmN2sxKEwZvpFngM7tL84800ZcxaH
+	 JljFPOc1PEyG3Fr4H8JIdDhEmNmOWrwwE5FV4QoOpMcoLo2RuInhPt8LXa4bPwO2lHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SrWg4B7t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q344F4lf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 715D8606A322;
-	Fri,  4 Dec 2026 10:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18CE606A322;
+	Fri,  4 Dec 2026 10:39:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SrWg4B7t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFB021F000CE;
-	Fri,  4 Dec 2026 10:39:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q344F4lf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5CB1F00897;
+	Fri,  4 Dec 2026 10:39:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380756;
-	bh=QlXtdANZw/8FHjg+/PqPGfFJzGYuIhZQbGyQLDycgYM=;
+	s=korg; t=1796380758;
+	bh=85nttat+l7HGWUK76rsAid1SPuYE3zIhWOazAPiDRLA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SrWg4B7tq2/i7lJYd+lw2bwbDeCYFQKoo03wg2qwDVc6dAgjU7iGAn2xPdQ+gsvjP
-	 0mt65MAqgO/IHAURMxYjhSWj/Rfl//0KyoSmAp6yJJv6Uyvw3joiAw8XLSENwbPJUI
-	 c56A2P/KS/l3RuTLCM0vJ/VZjdK0zoKQ3GKJ/C7o=
+	b=q344F4lfQuq5mftEN5PHDzIkWUnaPP3mdKCMNsME5In1C8M2Bwc6kqir/6+0UN1vh
+	 h1wuIyZemyOFjKHIng0c5pqHyC/IWTckqsVwcenDQIofqtHnAehQMv5SU9BE7am0pV
+	 DcwMSxHGyvPQzy2r/V45K6sNjs5v1gyKAAnXfqDs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vladimir Popov <popov.nkv@gmail.com>,
+	Tomas M <tomas@slax.org>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
+	fausten <yunfeng.li.nb@gmail.com>,
 	Zack Rusin <zack.rusin@broadcom.com>
-Subject: [PATCH 7.3 412/742] drm/vmwgfx: fix NULL pointer dereference in vmw_validation_bo_fence()
-Date: Fri,  4 Dec 2026 19:04:36 +0900
-Message-ID: <20261204100646.045724434@linuxfoundation.org>
+Subject: [PATCH 7.3 413/742] drm/vmwgfx: include legacy hotspots in GB-only cursor images
+Date: Fri,  4 Dec 2026 19:04:37 +0900
+Message-ID: <20261204100646.073491172@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,72 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vladimir Popov <popov.nkv@gmail.com>
+From: Tomas M <tomas@slax.org>
 
-commit 06f8a6708a98dff199ef7ea553b092efc38b4eab upstream.
+commit c116d38c3ad3ccdc1153ee7713c0eafd62b1c235 upstream.
 
-If vmw_execbuf_fence_commands() call fails in
-vmw_kms_helper_validation_finish(), it sets *p_fence = NULL. If
-ctx->bo_list is not empty, the caller, vmw_kms_helper_validation_finish(),
-passes the fence through a chain of functions to dma_fence_is_array(),
-which causes a NULL pointer dereference in dma_fence_is_array():
+The guest-backed cursor path without cursor MOB support defines the image
+using only the hotspot from the plane state. Its position calculation
+also includes the legacy hotspot supplied through DRM_VMW_CURSOR_BYPASS.
 
-vmw_kms_helper_validation_finish() // pass NULL fence
-  vmw_validation_done()
-    vmw_validation_bo_fence()
-      ttm_eu_fence_buffer_objects() // pass NULL fence
-        dma_resv_add_fence()
-          dma_fence_is_container()
-            dma_fence_is_array() // NULL deref
+Xorg's xf86-video-vmware driver supplies its hotspot through that ioctl
+and loads the image with drmModeSetCursor(), which does not set a plane
+hotspot. The mismatched image and position hotspots displace the visible
+cursor by the legacy offset.
 
-Fix this by adding a NULL check in vmw_validation_bo_fence(): if the fence
-is NULL, fall back to ttm_eu_backoff_reservation()to safely release
-the buffer object reservations without attempting to add a NULL fence to
-dma_resv. This is safe because when fence is NULL, vmw_fallback_wait()
-has already been called inside vmw_execbuf_fence_commands() to synchronize
-the GPU.
+Use the combined hotspot for both the GB-only image command and cursor
+position, matching the legacy and MOB image paths.
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Fixes: 038ecc503236 ("drm/vmwgfx: Add a validation module v2")
+Fixes: eef295a85082 ("drm/vmwgfx: Restore Guest-Backed only cursor plane support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Popov <popov.nkv@gmail.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
+Assisted-by: LLM
+Signed-off-by: Tomas M <tomas@slax.org>
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Tested-by: fausten <yunfeng.li.nb@gmail.com>
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20260414105529.9883-1-popov.nkv@gmail.com
+Link: https://patch.msgid.link/20261027211729.646988-4-zack.rusin@broadcom.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_validation.h |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_validation.h
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_validation.h
-@@ -127,16 +127,23 @@ vmw_validation_bo_reserve(struct vmw_val
-  * vmw_validation_bo_fence - Unreserve and fence buffer objects registered
-  * with a validation context
-  * @ctx: The validation context
-+ * @fence: Fence with which to fence all buffer objects taking part in the
-+ * command submission.
-  *
-  * This function unreserves the buffer objects previously reserved using
-- * vmw_validation_bo_reserve, and fences them with a fence object.
-+ * vmw_validation_bo_reserve, and fences them with a fence object if the
-+ * given fence object is not NULL.
-  */
- static inline void
- vmw_validation_bo_fence(struct vmw_validation_context *ctx,
- 			struct vmw_fence_obj *fence)
- {
--	ttm_eu_fence_buffer_objects(&ctx->ticket, &ctx->bo_list,
--				    (void *) fence);
-+	/* fence is able to be NULL if vmw_execbuf_fence_commands() fails */
-+	if (fence)
-+		ttm_eu_fence_buffer_objects(&ctx->ticket, &ctx->bo_list,
-+					    (void *)fence);
-+	else
-+		ttm_eu_backoff_reservation(&ctx->ticket, &ctx->bo_list);
- }
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
+@@ -815,6 +815,10 @@ vmw_cursor_plane_atomic_update(struct dr
+ 		return;
+ 	}
  
- /**
++	/* Include legacy Xorg cursor-bypass offsets in the image and position. */
++	hotspot_x = vps->cursor.legacy.hotspot_x + new_state->hotspot_x;
++	hotspot_y = vps->cursor.legacy.hotspot_y + new_state->hotspot_y;
++
+ 	switch (vps->cursor.update_type) {
+ 	case VMW_CURSOR_UPDATE_LEGACY:
+ 		vmw_cursor_plane_update_legacy(dev_priv, vps);
+@@ -828,8 +832,7 @@ vmw_cursor_plane_atomic_update(struct dr
+ 			vmw_send_define_cursor_cmd(dev_priv, bo->map.virtual,
+ 						   vps->base.crtc_w,
+ 						   vps->base.crtc_h,
+-						   vps->base.hotspot_x,
+-						   vps->base.hotspot_y);
++						   hotspot_x, hotspot_y);
+ 		break;
+ 	case VMW_CURSOR_UPDATE_NONE:
+ 		/* do nothing */
+@@ -842,9 +845,6 @@ vmw_cursor_plane_atomic_update(struct dr
+ 	cursor_x = new_state->crtc_x + du->set_gui_x;
+ 	cursor_y = new_state->crtc_y + du->set_gui_y;
+ 
+-	hotspot_x = vps->cursor.legacy.hotspot_x + new_state->hotspot_x;
+-	hotspot_y = vps->cursor.legacy.hotspot_y + new_state->hotspot_y;
+-
+ 	vmw_cursor_update_position(dev_priv, true, cursor_x + hotspot_x,
+ 				   cursor_y + hotspot_y);
+ }
 
 
