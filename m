@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384733;
-	b=XOEDc7XVtahWn6jGZtyTg9ZDaB2/DXHewMRbOJKV4DmEEvKEgihu59WHOW5v8U1XZDrv
-	 9tnZrz0Da649zsjJBvrKIdYceELUVfQ96hh15mOUl+yu3Ir4IB0r3BIUPA27lsTAKIFQ1
-	 t7sax9zSBOBOiJNIL2DWXJOmfwmFTsDVvHWsUKFJkJx4WIFOysP/xxyvQTLFSnlWw87m7
-	 uTnVe2MmM/kjY9xCzWqROfywyIUPbw8T59SjCg5d9bhcEoP+rVGM1kXvwa84eyv6Jw00m
-	 /cNuXOMzkdvFW3vySmvmttMPJkQGgUSVb6gqvIpTgtnZchX762EwrTZn77s99Or8emg==
+	t=1796384735;
+	b=EvGl/p/EjeynfoiQzsAKo8AGN1srRDu1sb8pZb7zoNN8xBQs05NghM8oM2nCgiwF0RhE
+	 kIszPPBIDG23C3yhB3FX3D8+87fNu+xTIXRhkraehcGTelDdq2msJ/wHZ33VMM+DHNPiM
+	 D2/gWA946j7+UpcTSQOFHLdi2UG6BYj8BWugonUgM+Q7tKXleHltyFormxMs8dRjctxCP
+	 rqr7r6g3x76CXyh0RrBGlQiqX/PRC+zWUqgwfw8Rul7a55vkpHBU4AcAo6OCCgT8A5qnC
+	 /BJrdhAGwH/U5VWkwIRubw8lXy4fNJmaTatEPGTZ9AOIY0n2lNm0vJ6js6659jMPCww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4E9hg+/9VL9tJDMWWeZAWVs1/5c15xWrk+S6/2egj4o=;
-	b=XiCjD9lswgb7mqS7GIHVCuE4WYDWKr5Wp+3VY2pmae6CvnTMCuQbXxp4FCXCURKys/db
-	 PimHd2D3GhPBCwiaHTH9T2nWOHy8AfCrPDFPO2FOmHyxqA1otCdqljx9OJiUxafBz8wp+
-	 InbeM4BgOjQ4Xr44lJhzunJxiF3O5+dS7+au9Cykk8aRo3HOKmLFFFoq3G2jQuZI/ni+W
-	 TyOaBBW2x2CLP6aqf4dZdUIgWXPVcOWbWI9DvZ+93DfRqKRKeqUJA+UlmTUNxUHkHQWwC
-	 4n+JYnETFq5iJi9Hw2UAbXIQmEHqEwqv5458+cePTt/c3qarUZ6mYiV5nW9WbeIRYGw==
+	bh=97h7jsvsTJfK36DLY3nbvccbuUXtmoLgqQfpqLhlT9s=;
+	b=pdoeAA486GT7GhOOKWUNKYm7MT5SWDhLfwuD6nxoL6DXvIgpSDOE/qbphsL4wJrKxsX1
+	 /k3DtJwWOpJcRORsms9cym9m+3clnER0sdkDrgoCnNsbINK/u3TY7M2S7reUS8qnqFIni
+	 kej/bhAba0/u9xnJcPNiUEPi8i+Uz9VoOShzk5fe+fEERSx7VhTUwhkdoxhJRi+8AemBD
+	 IoOw6VEfW+4zQcOS1v22XWleyiEG+vm5FKtEGZjhV65aXqUrLnct7nRVMK65zjze1H6KS
+	 OIAH8y62a5zkMRbwpfH7jSZQdWN+41Qd2PZUOJEezDq5a/4YmKzaAA1sFz0/o/Nmw2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rBKNnOxN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USAi+4Cb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEC2606A322;
-	Fri,  4 Dec 2026 11:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF603606A322;
+	Fri,  4 Dec 2026 11:45:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rBKNnOxN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996B01F000C2;
-	Fri,  4 Dec 2026 11:45:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USAi+4Cb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05301F000CE;
+	Fri,  4 Dec 2026 11:45:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384733;
-	bh=4E9hg+/9VL9tJDMWWeZAWVs1/5c15xWrk+S6/2egj4o=;
+	s=korg; t=1796384735;
+	bh=97h7jsvsTJfK36DLY3nbvccbuUXtmoLgqQfpqLhlT9s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rBKNnOxNgtFEoCDTfBUsx5o0TgE1umFLTbjyM7r9WzuqYYAjrIl2aNSXuBsuzoakG
-	 44q+YN0xM78k24LJRMncppaek58FaYg0fLxBWakvXPyB6tz0YDPV4shqt/cz7ReoXn
-	 YGq1jNLNf/kMTQXqIS2mNL0J4IuiFdbOvJWbWdfo=
+	b=USAi+4CbPAWCngHa3U8KQF/TDasJRwHYBhq2Dq0n0kM7EqzB5C8LvbBm9/XPE0+z0
+	 ylLlHJumdU1MBbWuOLNdAMZPUiaJyfXYBS34Bv46wDv7ADSAB1VVI2N/K7peYfHL3E
+	 YZwP7CogK0pmuZrnXzKSIvPw5wWRDvfZEnyksmos=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jan Beulich <jbeulich@suse.com>,
-	Juergen Gross <jgross@suse.com>,
+	Oleg Nesterov <oleg@redhat.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0269/1167] Xen/gnttab: improve error handling in gnttab_dma_{alloc,free}_pages()
-Date: Fri,  4 Dec 2026 18:54:56 +0900
-Message-ID: <20261204100709.065599653@linuxfoundation.org>
+Subject: [PATCH 6.6 0270/1167] coredump: prevent TIF_NOTIFY_SIGNAL from interrupting coredumps
+Date: Fri,  4 Dec 2026 18:54:57 +0900
+Message-ID: <20261204100709.091355591@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,78 +68,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jan Beulich <jbeulich@suse.com>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9 ]
+[ Upstream commit a58d647acfdc62561f3570d114025b3bf38ae41b ]
 
-Both decrease-reservation and populate-physmap can succeed partially. For
-the former this may be pretty unlikely, but clearly the latter can hit
-both out-of-memory conditions in the hypervisor or denial because of the
-allocation exceeding the domain's allowance (there's no interaction with
-the balloon driver here either).
+TIF_NOTIFY_SIGNAL is used to kick a task in uninterruptible sleep to
+return to userspace and run task work and then go back to sleep. This
+mechanism works well but breaks coredumps. dump_interrupted() only
+allows fatal signals to interrupt a coredump and the whole regular write
+path going to actual filesystems is impervious to TIF_NOTIFY_SIGNAL as
+well.
 
-In gnttab_dma_free_pages() we simply can't give back to the system what
-hasn't been re-filled with backing memory. For gnttab_dma_alloc_pages()
-both parts of the overall region need dealing with differently.
+However, both the usermodehelper pipe and the coredump socket will bail
+early on TIF_NOTIFY_SIGNAL. This affects the following codepaths:
 
-While no present caller of gnttab_dma_free_pages() checks its return
-value, also don't use -EFAULT there: It really is an out-of-memory
-condition. (In gnttab_dma_alloc_pages() -EFAULT doesn't look quite right
-either, but I couldn't think of a clearly better error code there.)
+- coredump_sock_recv() -> unix_stream_read_generic()
+  The request/ack handshake is abandoned before any coredump data is
+  sent.
 
-Fixes: 9bdc7304f536 ("xen/grant-table: Allow allocating buffers suitable for DMA")
-Signed-off-by: Jan Beulich <jbeulich@suse.com>
-Reviewed-by: Jan Beulich <jbeulich@suse.com>
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Message-ID: <20261110095605.369848-3-jgross@suse.com>
+- anon_pipe_write() returning -ERESTARTSYS
+  Once the pipe is full this truncates the coredump.
+
+- unix_stream_sendmsg() returning -ERESTARTSYS
+  Once the send buffer is full this truncates the coredump.
+
+- coredump_sock_wait() -> __kernel_read()
+  This reports a failure that didn't happen.
+
+- wait_for_dump_helpers() -> wait_event_interruptible()
+  This stops waiting for the coredump helpers.
+
+Such truncation is entirely invisible to userspace and all uapi bits
+still indicate that a successful coredump happened. A crashing process
+with a bunch of file backed mappings and io_uring thrown in loses most
+of the coredump data. If the NT_FILE note goes past PAGE_SIZE mappings
+it's gonzo.
+
+TIF_NOTIFY_SIGNAL is sent by io_uring for the common case. And it uses
+poll without sleeping so a completion callback runs task_work_add() from
+interrupt context against the task that submitted the request. This is
+the task that is running the coredump. Since that task hasn't set
+work_exited (it hasn't exited yet after all) TIF_NOTIFY_SIGNAL keeps
+reappearing.
+
+A coredumping task doesn't return to userspace. The task work is run at
+exit. So interrupting it doesn't buy anything and just loses the
+coredump which is quite valuable.
+
+Note that this isn't specific to io_uring. There's also
+klp_send_signals(), bpf_task_work_schedule_signal(), landlock's tsync
+and then  technically, kthread_stop() and the printk kunit test set the
+bit raw.
+
+Link: https://patch.msgid.link/20260824-work-tif_notify_signal-v2-2-6609e42b3157@kernel.org
+Fixes: 12db8b690010 ("entry: Add support for TIF_NOTIFY_SIGNAL")
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Moved the guard to the top of do_coredump() (before any goto) instead of after coredump_wait(), since the monolithic function has gotos that would otherwise bypass it under clang. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/xen/grant-table.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ fs/coredump.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
-index 6678a38870517..4193f0f0b7a95 100644
---- a/drivers/xen/grant-table.c
-+++ b/drivers/xen/grant-table.c
-@@ -1098,6 +1098,24 @@ int gnttab_dma_alloc_pages(struct gnttab_dma_alloc_args *args)
- 	ret = xenmem_reservation_decrease(args->nr_pages, args->frames);
- 	if (ret != args->nr_pages) {
- 		pr_debug("Failed to decrease reservation for DMA buffer\n");
-+		if (ret >= 0) {
-+			/* Free the part where decrease didn't work. */
-+			size_t done = ret << PAGE_SHIFT;
+diff --git a/fs/coredump.c b/fs/coredump.c
+index 326b30421eec3..b6e9e7913bb31 100644
+--- a/fs/coredump.c
++++ b/fs/coredump.c
+@@ -615,6 +615,9 @@ void do_coredump(const kernel_siginfo_t *siginfo)
+ 		.cpu = raw_smp_processor_id(),
+ 	};
+ 
++	/* Task work must not cut the dump short, see signal_pending(). */
++	guard(no_notify_signal)();
 +
-+			if (args->coherent)
-+				dma_free_coherent(args->dev, size - done,
-+						  args->vaddr + done,
-+						  args->dev_bus_addr + done);
-+			else
-+				dma_free_wc(args->dev, size - done,
-+					    args->vaddr + done,
-+					    args->dev_bus_addr + done);
-+
-+			if (!ret) /* Nothing else to do? */
-+				return -EFAULT;
-+
-+			args->nr_pages = ret;
-+		}
- 		ret = -EFAULT;
- 		goto fail;
- 	}
-@@ -1131,7 +1149,12 @@ int gnttab_dma_free_pages(struct gnttab_dma_alloc_args *args)
- 	ret = xenmem_reservation_increase(args->nr_pages, args->frames);
- 	if (ret != args->nr_pages) {
- 		pr_debug("Failed to increase reservation for DMA buffer\n");
--		ret = -EFAULT;
-+		/* Can only free what has been re-filled. */
-+		if (!ret)
-+			return -ENOMEM;
-+		if (ret > 0)
-+			args->nr_pages = ret;
-+		ret = -ENOMEM;
- 	} else {
- 		ret = 0;
- 	}
+ 	audit_core_dumps(siginfo->si_signo);
+ 
+ 	binfmt = mm->binfmt;
 -- 
 2.53.0
 
