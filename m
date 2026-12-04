@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380820;
-	b=0Ut1I+rYlnfaK3s6djoQJzwofJdiRIRvt/bds68HodBub85P21eFeOkumFb0GJkEak3y
-	 mHWd9BIpBDjVCGYOuILHnQXw3lj5UYb8iyPV/p3UTwY+f7FyeViTz8lAAgiyiWDPTZjW4
-	 5yc7viKAouXUk3XcOPUTiHyvnXHKTOG5WSdS87XbXygSLZN/Ia8y3qyzvBie0T3lTU0At
-	 1zzMwuK/ipcrBLCqEDSdNmoBtI4+kPaQqTH1XAJ6DNP+Ywn6RBUJyEDr8lCZNS+EymK+n
-	 emACUgDurbcp/ThGiFCOYEKRKU6W1MXZmVTRqkpzWs4J5Y4r6VBr8GIF1dC9BIkb0vA==
+	t=1796380823;
+	b=qV5KI0d/1bJVcp5tmJTVXlO1wW6WyYcnYtYOLwalUuwGQGhrLrg4ofL12D5hCB4UF6YO
+	 nSANqPhLHFn5S9yIlDqUWsnPq76NsjA7JR4CNx5y6Q0/qPo63VClcFN1oHkRR64oyhGZH
+	 4RfhsgwKVFvqtZx9sHZ4f8W0krw9Bg3lf/Khmae/4k/fk+AiqPQ9wsMHWDQN58SlCsB7H
+	 6EBl5dDV9eVa8h6vLh0KgOPZuodvpMUCM2VuqiFVXr81BzHG+NjlEP4vQevermoTvHmZD
+	 j17DsJb4lQFPPET3/qKOI0f/o3xJqIG79c1Q4+NpmQDFBZoGKw68frReZbMj7tbiC8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380823;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aQLzy8hjcrOt81EOV/xN6vipAz2bSdyLpvIoT45eoV4=;
-	b=owDpTS0mckEE86+TMLE9HwrkvBaD10P8xcgzlewXBHO3aOJjfxp1tMWg6AfNX3PjSXQr
-	 PMOkgSbp5O+FkrWfOLSyK/okAwj/55Iimilmh2pJfO0VO8fgcsx/tZkZIQH3zGGxOlSSH
-	 HCrNc5uDZFQs2ilp5Z1WaTz8y5jG3bCBfhFlyhORzmi3UKpsXTwqfbp0D+SC2I7pb9GpL
-	 hMwYoJ8r5c+ZKBUgKXVyxmyr2ELSVPdiKg4wfbkcuZZV5QDlpzoocfE9BHuy+ryhcUE19
-	 1/tIJ13lNuZpf5fP5bzeVpzlOVx8mGEElfCPF7YiFNAM4sTry3QySGlwgN7OwqoZ1cw==
+	bh=AVfnKyOkndycIJpKTGx8w0w5DdlvJCnDtu7noO9/afA=;
+	b=DFy1cKT7jy+ZhKM4plhFEFdnzW3H6GbDPJIaivjROJlLea3OOtnwESoBWFrEKq7c2T9l
+	 cHUWX1v+HLoewGvnAa8J2WCY7C/iPgzk+0eJ43YQ+HnovNMZ1aU0858KdpvgmoulBHwZR
+	 T5bJ2fdmjSdHxgsCIYLyHNnwnlmcqjT6n8LzeQfmNBm8naYIOgA8hHuTOHbnaCzVUgVSz
+	 sDqkbZx4q9vV2v0jzz/uQuOg/OPrIEzpdIVUhAS4zNPmnlfYM32QE357kOwE1KLMdtsUB
+	 lK0RSw4pA0pzP265PV0RZOEaaiZdSbfbx0OKepQ2FYuqaJ18xBeadOZ+bX+6BYl1lVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gndkSbzg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MOEGCl3U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504F5606A335;
-	Fri,  4 Dec 2026 10:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9972C606A322;
+	Fri,  4 Dec 2026 10:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gndkSbzg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF72B1F000CE;
-	Fri,  4 Dec 2026 10:40:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MOEGCl3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 129A71F000C2;
+	Fri,  4 Dec 2026 10:40:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380820;
-	bh=aQLzy8hjcrOt81EOV/xN6vipAz2bSdyLpvIoT45eoV4=;
+	s=korg; t=1796380823;
+	bh=AVfnKyOkndycIJpKTGx8w0w5DdlvJCnDtu7noO9/afA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gndkSbzgnzjbAAa+rSPSB6hRGepldhI4LaeI+SXJltBA8y7NqJ5NhxtAWiZ13LIsJ
-	 87urOKiN1EpgkgpXa2QPyvPrbmX7ORkdOKxn54MTtCO3o5+LZMQ6ErCDhzcGYG44Fo
-	 Fb/f7Vy8bFWymXXrXsGyT46y8ayhrvhbXqTgrzhs=
+	b=MOEGCl3U5QQxNw4fDnETKbv2dZOK/W2q11xJGamodf2ssnlOeCXMeZd9JKbWUrMB1
+	 T0A3lZIFw0lEBVQoj+FNwUe+8PvFb6M9wHjwwzBCeP2AsXD7LfJl5bAS1kfHKXGafw
+	 mLbigN2sQ15KWueUUmdYAE9W6alfn0jrml75oK00=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marc Herrero <marcht@proton.me>,
 	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Marc Herrero <marcht@proton.me>,
 	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 7.3 436/742] ASoC: qcom: audioreach: only disconnect the route a mixer control owns
-Date: Fri,  4 Dec 2026 19:05:00 +0900
-Message-ID: <20261204100646.692392290@linuxfoundation.org>
+Subject: [PATCH 7.3 437/742] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
+Date: Fri,  4 Dec 2026 19:05:01 +0900
+Message-ID: <20261204100646.717563525@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,54 +70,67 @@ Content-Transfer-Encoding: 8bit
 
 From: Marc Herrero <marcht@proton.me>
 
-commit 562b2cc2aa88e039790248b5f1014c4850a7e528 upstream.
+commit feb416ba626e95b12fc238587f8fee93cae66c9c upstream.
 
-Each AudioReach virtual mixer route control ("<BE> Audio Mixer <FE>")
-connects a front-end stream graph to a back-end device graph by storing
-the source module in the device graph's audioreach_graph_info. Writing 0
-to any of these controls clears that link unconditionally, even when the
-device graph is connected to a different front end.
+SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
+audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
+set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
+PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
+packed 3-byte words.
 
-When two front ends can feed the same back end the result therefore
-depends on write order. On QCS6490 (Radxa Dragon Q6A):
+q6apm-dai advertises S24_LE, so with a topology that allows it on a
+playback front end the DSP walks the buffer with the wrong stride. On
+QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
 
- - alsactl restore writes 'DISPLAY_PORT_RX_0 Audio Mixer MultiMedia2' = 1
-   and then 'DISPLAY_PORT_RX_0 Audio Mixer MultiMedia1' = 0, which leaves
-   DisplayPort disconnected although the saved state has it connected;
- - the UCM HDMI enable sequence writes
-   'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia2' = 0, which disconnects
-   MultiMedia1 from the headphones. A PCM started on MultiMedia1 after
-   that never advances (hw_ptr stays at 0).
+  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
+  q6apm-lpass-dais ...: Failed to start APM port 113
+  remoteproc remoteproc0: crash detected in adsp: type fatal error
 
-Make audioreach_connect_sub_graphs() only clear the link when it belongs
-to the control being cleared, using the same test as
-audioreach_is_vmixer_connected() does for get(). The DAPM mixer state is
-still updated for every write, so DAPM keeps tracking each route control
-as before.
+Use the container size (32) for 24-bit data and keep bit_width = 24,
+alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
+playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
+WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
+48, 96 and 192 kHz.
 
-Fixes: e4977b91cff8 ("ASoC: qdsp6: audioreach: Simplify handing FE and BE graph connections")
+The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
+sign-extended into the top byte, as alsa-lib's conversions do.
+
+Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Marc Herrero <marcht@proton.me>
 Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-2-ea89fb43316a@proton.me
+Signed-off-by: Marc Herrero <marcht@proton.me>
+Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/qcom/qdsp6/topology.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ sound/soc/qcom/qdsp6/audioreach.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/sound/soc/qcom/qdsp6/topology.c
-+++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -1240,7 +1240,9 @@ static void audioreach_connect_sub_graph
- 		info->dst_mod_inst_id = m2->module_instance_id;
- 		info->dst_mod_ip_port_id = 2;
- 
--	} else {
-+	} else if (info->src_mod_inst_id == m1->module_instance_id &&
-+		   info->dst_mod_inst_id == m2->module_instance_id) {
-+		/* only drop the link this control made, not another FE's */
- 		info->src_mod_inst_id = 0;
- 		info->src_mod_op_port_id = 0;
- 		info->dst_mod_inst_id = 0;
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -1212,7 +1212,12 @@ static int audioreach_pcm_set_media_form
+ 	media_cfg->interleaved = module->interleave_type;
+ 	media_cfg->num_channels = mcfg->num_channels;
+ 	media_cfg->q_factor = mcfg->bit_width - 1;
+-	media_cfg->bits_per_sample = mcfg->bit_width;
++	/*
++	 * bit_width is the number of valid bits in a sample, bits_per_sample
++	 * the size of the container it is stored in. S24_LE keeps 24 valid
++	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
++	 */
++	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
+ 	/* Convert the physical mapping to a logical mapping of the channels */
+ 	for (i = 0, j = 0; i < AR_PCM_MAX_NUM_CHANNEL && j < mcfg->num_channels; i++) {
+ 		if (!mcfg->channel_map[i])
+@@ -1304,7 +1309,8 @@ static int audioreach_shmem_set_media_fo
+ 		cfg->sample_rate = mcfg->sample_rate;
+ 		cfg->bit_width = mcfg->bit_width;
+ 		cfg->alignment = PCM_LSB_ALIGNED;
+-		cfg->bits_per_sample = mcfg->bit_width;
++		/* S24_LE: 24 valid bits in a 32-bit container, see above */
++		cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
+ 		cfg->q_factor = mcfg->bit_width - 1;
+ 		cfg->endianness = PCM_LITTLE_ENDIAN;
+ 		cfg->num_channels = mcfg->num_channels;
 
 
