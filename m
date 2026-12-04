@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381372;
-	b=isHfQl4KSDBi41vfVfDh6awkF9xPlz4fcNLWEfKIkkl8WSTEnv3IICFQUJQucrsewSO8
-	 Bn9oo5CXP5X6NrM+6PmHazJe3jXmfR1AXLylQMdYvzZ77K4DRyMTvyc/Wzgpf49t1iPcG
-	 +nOLqk3XO4jK32eQ4NdISVs45TvG1nWH78a6V7LtuvWLpOc/rAZnVbQGyCKX7CUvuxXY8
-	 q8cO6AkVIKa3QE6F/FDU2E2vLjbSPcyTQbTlAZruCOf+pO5AOzDtXfVpFqOKB09Ni+e4N
-	 sL41Dj/Cx5Ouswn2a6rolbTsptjHzDQYAio4xyC3nxq4YZ2/62XAe6lt2lF+FzWlUjg==
+	t=1796381374;
+	b=zCl+lJom6aglUHRTRp07i9pgmv9iC/dplWfg5pfQxAJ79bcQt8GK+MdzEMec/FJ29WFn
+	 FReSE2LoAFTJS3TVKAuDkaj2sJi3xurOQ1jeuwB82Q9ByqRqDG+K6XvX3Usqw2g3RzXp+
+	 dNYk6WKcGcpTwDDghEUx5EAA6g1r9RVmUtuDjI16f0wTDVvcAgnLSwmeIqWSR1TiqXWL+
+	 TsGFbZLifNtAkaEANTkIAzr1CXZ1GG9HQi8vSrL887Th2WNm43nlAmfXAyMeGMjT5TAWW
+	 6jJWHy+XjWf/8lumj8q2+4dTAQm8ppGzkzDJoL6FlKWryB81SrqIzEUY9V8FncA6Otw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381374;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bzU5Na03EwHT4JDReslJjsJnwJH51kOr/WbKEPqQ9Lg=;
-	b=HouJtSGDZ27DjoNHAUb1o2LF1kItpaCNCDgL/TG1Mq60otCBW0dIdIcvhVb2bPJkuP74
-	 bUYyTT/R9lanCgLfKuETtEtIINRvWl9vldfrnKdqauUHXSawNwizbSn1H/FLvTHokTaiQ
-	 mqGz5bOjI3EZJRX/ExqPqS+T9V1TEGqWGm1LBxUNNJijSX7vKPeNiXwIJtWRxBHM+5Yb+
-	 rLK/JYLHgNwCMlA2Ttsr4DSq11/qw3SujK41Qu9O4Or/l9cC/T/M6VCab947wi5DxZkIj
-	 c+e/EGUM+hKRcSfpf34d95LoA17zc/t4TB/V4gLeHoG7+zTbQFiezi+k8TUl14vUTUg==
+	bh=cHJNKok5zZr4hUi6r4Fnx9Vktwoi+13vJ4aW00P1MGM=;
+	b=MTIjAGLGBy888nntah27Dv1xLDuTjJic0q99FD1ehlIC5ej65tEm+2oS22Kx7QUtpWTO
+	 r5OcEijV4T2aR3FmusDEAJbcmTyPeCbpbloBIjtleZARSqDw3CRCDuL7zrHnSI8qK2nRJ
+	 22jduqihjmMBrKM1HSoxf5yij8UZfNfgfL56ECibmEyWskMFYGGdeziXILC2HVb8b0jqJ
+	 nsYZ63l/3UEyXF1310Zxq0jrSg43knxdtCOu8Mlfohz2Kcfujt+mKAU2DA2FtTgbIyJb+
+	 3EdOoY2JXityKn7KnvHvWnmrVoR8QKxkEK9rMxguFq2YrA0mDJ2YsIvEw1H6FJx/EIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oahEx2ps;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FYBbDEiU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D89606A32D;
-	Fri,  4 Dec 2026 10:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CB1606A322;
+	Fri,  4 Dec 2026 10:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oahEx2ps
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 857EB1F000CE;
-	Fri,  4 Dec 2026 10:49:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FYBbDEiU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98071F000CE;
+	Fri,  4 Dec 2026 10:49:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381372;
-	bh=bzU5Na03EwHT4JDReslJjsJnwJH51kOr/WbKEPqQ9Lg=;
+	s=korg; t=1796381374;
+	bh=cHJNKok5zZr4hUi6r4Fnx9Vktwoi+13vJ4aW00P1MGM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oahEx2pssjD4HNV7Ndhn5WVx/Wy67AUA89lLRMv3QIVJ5jOQxMrc0E1pyG3HfE8kj
-	 mEjtPBQqqJ0a9RKgFAQzpYrS/6KY2Jm/RQppeAv1xTVAq/HYTNf8n3k0jqRJxUvD9u
-	 hRjlboIdt1UVlY4Y3Ic67YTW6u+6iEjwFrBb0pr0=
+	b=FYBbDEiUaVtuf3eYoEzxMlBAhJR9TtfeaJJK+jE5re8Zomw/zA9xDN0SZ/Hx5sxPB
+	 8yUsKK0bqMpJChPhUAgk78S1rr7LVJoE2YqzdH3UukRoEf+3U730lsuWUb38/xw/19
+	 HV267v/99hs5ufWK08JVnsLqsWS5E6cmJtwf0XkU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaewon Jung <jaewon8868@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 676/742] tracing: Avoid undefined shifts for zero histogram map size
-Date: Fri,  4 Dec 2026 19:09:00 +0900
-Message-ID: <20261204100653.020727428@linuxfoundation.org>
+	Stanley Jhu <stanleyjhu@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Peter Wang <peter.wang@mediatek.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 7.3 659/742] scsi: ufs: sysfs: Propagate runtime PM resume errors
+Date: Fri,  4 Dec 2026 19:08:43 +0900
+Message-ID: <20261204100652.584680084@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,47 +69,217 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaewon Jung <jaewon8868@gmail.com>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-commit cae7fb0d853eff05c70b08ef9e7ecb18867f8945 upstream.
+commit 93891d1c486efcef2267c32e6e73ca2fd243704e upstream.
 
-Reject size=0 before calling roundup_pow_of_two().
+All 14 ufshcd_rpm_get_sync() callers in ufs-sysfs.c resume the UFS device
+W-LUN and ignore the return value. For example, for a UFS descriptor read:
 
-include/linux/log2.h documents roundup_pow_of_two() as:
+ 1. The W-LUN is runtime suspended.
+ 2. User space reads a UFS descriptor attribute in sysfs.
+ 3. ufs_sysfs_read_desc_param() calls ufshcd_rpm_get_sync().
+ 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 6. ufs_sysfs_read_desc_param() sends a query UPIU while the W-LUN is
+    still suspended.
 
-  - the result is undefined when n == 0
+The other sysfs callers follow the same sequence. They send other query
+UPIUs, or read a host register in ufshcd_read_hci_reg().
 
-With CONFIG_UBSAN_SHIFT=y, a size=0 histogram trigger reports:
+Switch all 14 sysfs callers to ufshcd_rpm_resume_and_get() and return the
+error after releasing any held buffer and hba->host_sem.
 
-  UBSAN: shift-out-of-bounds in include/linux/log2.h
-  shift exponent 64 is too large for 64-bit type 'long unsigned int'
-
-Tested on x86_64 QEMU: size=0 is rejected without UBSAN warnings,
-and the histogram modifier and parser tests pass.
-
-Fixes: 7ef224d1d0e3 ("tracing: Add 'hist' event trigger command")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261028074610.2212374-1-jaewon8868@gmail.com
-Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Fixes: aef80fd1da32 ("scsi: ufs: sysfs: Resume the proper SCSI device")
+Fixes: b9d104465a6c ("scsi: ufs: Prepare to add HCI capabilities sysfs")
+Fixes: 600edc6620a4 ("scsi: ufs: sysfs: Make max_number_of_rtt read-write")
+Fixes: 6c4148ce7cc1 ("scsi: ufs: wb: Add explicit flush sysfs attribute")
+Fixes: 500d4b742e0c ("scsi: ufs: core: Add WB buffer resize support")
+Fixes: ae7795a8c258 ("scsi: ufs: core: Add HID support")
+Fixes: 1fd2e77b8897 ("scsi: ufs: core: Add device level exception support")
+Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261029040003.2100003-4-stanleyjhu@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_hist.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/ufs/core/ufs-sysfs.c |   67 ++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 53 insertions(+), 14 deletions(-)
 
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -1430,6 +1430,11 @@ static int parse_map_size(char *str)
- 	if (ret)
- 		goto out;
+--- a/drivers/ufs/core/ufs-sysfs.c
++++ b/drivers/ufs/core/ufs-sysfs.c
+@@ -250,13 +250,19 @@ EXPORT_SYMBOL_GPL(ufshcd_us_to_ahit);
  
-+	if (!size) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
+ static int ufshcd_read_hci_reg(struct ufs_hba *hba, u32 *val, unsigned int reg)
+ {
++	int ret;
 +
- 	map_bits = ilog2(roundup_pow_of_two(size));
- 	if (map_bits < TRACING_MAP_BITS_MIN ||
- 	    map_bits > TRACING_MAP_BITS_MAX)
+ 	down(&hba->host_sem);
+ 	if (!ufshcd_is_user_access_allowed(hba)) {
+ 		up(&hba->host_sem);
+ 		return -EBUSY;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret) {
++		up(&hba->host_sem);
++		return ret;
++	}
+ 	ufshcd_hold(hba);
+ 	*val = ufshcd_readl(hba, reg);
+ 	ufshcd_release(hba);
+@@ -350,7 +356,9 @@ static ssize_t wb_on_store(struct device
+ 		goto out;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	res = ufshcd_rpm_resume_and_get(hba);
++	if (res)
++		goto out;
+ 	res = ufshcd_wb_toggle(hba, wb_enable);
+ 	ufshcd_rpm_put_sync(hba);
+ out:
+@@ -421,7 +429,9 @@ static ssize_t enable_wb_buf_flush_store
+ 		goto out;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	res = ufshcd_rpm_resume_and_get(hba);
++	if (res)
++		goto out;
+ 	res = ufshcd_wb_toggle_buf_flush(hba, enable_wb_buf_flush);
+ 	ufshcd_rpm_put_sync(hba);
+ 
+@@ -490,7 +500,9 @@ static ssize_t wb_resize_enable_store(st
+ 		goto out;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	res = ufshcd_rpm_resume_and_get(hba);
++	if (res)
++		goto out;
+ 	res = ufshcd_wb_set_resize_en(hba, mode);
+ 	ufshcd_rpm_put_sync(hba);
+ 
+@@ -598,7 +610,9 @@ static ssize_t device_lvl_exception_id_s
+ 	if (hba->dev_info.wspecversion < 0x410)
+ 		return -EOPNOTSUPP;
+ 
+-	ufshcd_rpm_get_sync(hba);
++	err = ufshcd_rpm_resume_and_get(hba);
++	if (err)
++		return err;
+ 	err = ufshcd_query_attr_qword(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+ 				      QUERY_ATTR_IDN_DEV_LVL_EXCEPTION_ID,
+ 				      0, 0, &exception_id);
+@@ -1101,7 +1115,9 @@ static ssize_t ufs_sysfs_read_desc_param
+ 		goto out;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret)
++		goto out;
+ 	ret = ufshcd_read_desc_param(hba, desc_id, desc_index,
+ 				param_offset, desc_buf, param_size);
+ 	ufshcd_rpm_put_sync(hba);
+@@ -1482,7 +1498,12 @@ static ssize_t _name##_show(struct devic
+ 		up(&hba->host_sem);					\
+ 		return -ENOMEM;						\
+ 	}								\
+-	ufshcd_rpm_get_sync(hba);					\
++	ret = ufshcd_rpm_resume_and_get(hba);				\
++	if (ret) {							\
++		kfree(desc_buf);					\
++		up(&hba->host_sem);					\
++		return ret;						\
++	}								\
+ 	ret = ufshcd_query_descriptor_retry(hba,			\
+ 		UPIU_QUERY_OPCODE_READ_DESC, QUERY_DESC_IDN_DEVICE,	\
+ 		0, 0, desc_buf, &desc_len);				\
+@@ -1548,7 +1569,9 @@ static ssize_t _name##_show(struct devic
+ 	}								\
+ 	if (ufshcd_is_wb_flags(QUERY_FLAG_IDN##_uname))			\
+ 		index = ufshcd_wb_get_query_index(hba);			\
+-	ufshcd_rpm_get_sync(hba);					\
++	ret = ufshcd_rpm_resume_and_get(hba);				\
++	if (ret)							\
++		goto out;						\
+ 	ret = ufshcd_query_flag(hba, UPIU_QUERY_OPCODE_READ_FLAG,	\
+ 		QUERY_FLAG_IDN##_uname, index, &flag);			\
+ 	ufshcd_rpm_put_sync(hba);					\
+@@ -1608,7 +1631,9 @@ static ssize_t max_number_of_rtt_show(st
+ 		return -EBUSY;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret)
++		goto out;
+ 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+ 		QUERY_ATTR_IDN_MAX_NUM_OF_RTT, 0, 0, &rtt);
+ 	ufshcd_rpm_put_sync(hba);
+@@ -1648,7 +1673,9 @@ static ssize_t max_number_of_rtt_store(s
+ 		goto out;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret)
++		goto out;
+ 
+ 	memflags = memalloc_noio_save();
+ 	shost_for_each_device(sdev, hba->host)
+@@ -1700,7 +1727,11 @@ static int wb_read_resize_attrs(struct u
+ 	}
+ 
+ 	index = ufshcd_wb_get_query_index(hba);
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret) {
++		up(&hba->host_sem);
++		return ret;
++	}
+ 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+ 			idn, index, 0, attr_val);
+ 	ufshcd_rpm_put_sync(hba);
+@@ -1760,7 +1791,9 @@ static ssize_t _name##_show(struct devic
+ 	}								\
+ 	if (ufshcd_is_wb_attrs(QUERY_ATTR_IDN##_uname))			\
+ 		index = ufshcd_wb_get_query_index(hba);			\
+-	ufshcd_rpm_get_sync(hba);					\
++	ret = ufshcd_rpm_resume_and_get(hba);				\
++	if (ret)							\
++		goto out;						\
+ 	if (ufshcd_is_qword_attr(QUERY_ATTR_IDN##_uname))		\
+ 		ret = ufshcd_query_attr_qword(hba,			\
+ 			UPIU_QUERY_OPCODE_READ_ATTR,			\
+@@ -1848,7 +1881,11 @@ static int hid_query_attr(struct ufs_hba
+ 		return -EBUSY;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret) {
++		up(&hba->host_sem);
++		return ret;
++	}
+ 	ret = ufshcd_query_attr(hba, opcode, idn, 0, 0, attr_val);
+ 	ufshcd_rpm_put_sync(hba);
+ 
+@@ -2121,7 +2158,9 @@ static ssize_t dyn_cap_needed_attribute_
+ 		goto out;
+ 	}
+ 
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret)
++		goto out;
+ 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+ 		QUERY_ATTR_IDN_DYN_CAP_NEEDED, lun, 0, &value);
+ 	ufshcd_rpm_put_sync(hba);
 
 
