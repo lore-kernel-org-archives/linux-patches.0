@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388571;
-	b=eNgBAXPfd7rdXqxcNta9cetQ0N+dVmivJhixzlA+g6IamWLZwvzrtk4u4aa18UvfN+y6
-	 CyNgu83c9Skqru85s9bSuSRXYZYtpnHFnvjMSReSX9tejjT9DXfsWTmWLPfsaTr3jVRvR
-	 W6eyy24GM/IYFUXGbkxBIgcaUYIBNhgbqV/5GzpEuO+vJ865Wl6pOxNZ1wSx0YOIehxBZ
-	 RBgyAdx/FOcLoI8SAsVg0vC4WNpbAJVoS5/6RXrCrZb3eQu90QC/IQrhZwIQR2x6flxue
-	 yGYpSsIlBsJbo3CC9ahFWvnyi9EwfmM0/4vbu6woMlRqSkzx/TOe5/F1cC8CjTaA9Ww==
+	t=1796388573;
+	b=aXKL/O2DiPh7uRC7hzX7tjGaZodm10ZLdrbQS1MotgO1sSnnu0Pen3MnkJ2IuTI+HEOp
+	 /5twjESkMMaVHnnyfiH0Ik7I8SLazYFJwD5MNnl1Z14rwC//whtPwCUBZNsCb4oUoZ4xB
+	 OsFMLnDcvtlmrEIJ+HnxQ9Bx7LKMM03wjtruJ5gvuS/QDFrf6opl6ov1AbMjo0onwMwtF
+	 +rNT2GXi1GO9YE7FQ6j5woTect59O/G+oaKpfy49B8noorLXeVFmBKfvZd4cLYcOXHOOM
+	 0t7qQMPVoPsHCHKjarBcMIHyMqQgfTwyx6mlUZC3zUlZ51wYKn5x8oOYtLQq/J+t0vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388573;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wjZlJIorPkAGo9fRl15F30FnPkEBA3huwNjU4D1KdhY=;
-	b=Qk/8TWiwP2BtFkG++HBNWuTw7hp0/PgVYt+27eCkPGDHSM2okcg/xKHvU655w4M/ctfJ
-	 mYoIovTtaTQxrBZzOdDpKMo8nYMPT84qyFP1s34HR7cIm33CnaaoNMA5ob60iWk16wYBP
-	 yF33Du8jmDn+aBXVd9ARPD4ivrmrFMdvX7Un3bbXemTNlJzAWJQL/bfySDLCeJdwvmulo
-	 rfuWTPlqwZ/UhjKA87uxInMkYVOk14xDKtaHSYh3IohwfIMDyrhV9xH1T8sANoFZIH0Lm
-	 7df1QOvtmtnrhgzkI8QpIM5xWN3OaaxIwTR5Qnd3jKTezE1jHEBDFmClY8JssyaEivA==
+	bh=p6/FvErTIAdjxjroL8d+2R138Nl+L0M9thP3lzP2dVo=;
+	b=N3D+O1aGhpGcj9puzzLh10wvjkUja4EjPOoSFDhQGur5yneBserbGxDPBiXxYk1MIHvM
+	 ItT9YD7T4xIUMLfWbaQXjL1KyTVuU6iwZcbGOMRTKMmRChMlsWwrAho68K/+uAcQg8pp2
+	 /toQBOoEfj1hdUg2WKxEe9WvoplZqWwmRLT038m60amfR0z9B9BPMtiz8lKkpBMlbWAQa
+	 pByaVBv3TOrujDHXhpnUp2GTmGGVk/K+XwsuzMNzB2ToGww+dQgDN8ioKfusBp/y8DTWg
+	 iUsXW4EoGhMwQMSPCS8SYI0x0U9YgE/C6exlHyZdPFme5T9wyI1O2N0FewjG8IhaTTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hJ7vQvdg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4ptV+fU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B78E606A322;
-	Fri,  4 Dec 2026 12:49:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D348606A322;
+	Fri,  4 Dec 2026 12:49:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hJ7vQvdg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32EB1F000CE;
-	Fri,  4 Dec 2026 12:49:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4ptV+fU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECAA91F000C2;
+	Fri,  4 Dec 2026 12:49:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388571;
-	bh=wjZlJIorPkAGo9fRl15F30FnPkEBA3huwNjU4D1KdhY=;
+	s=korg; t=1796388573;
+	bh=p6/FvErTIAdjxjroL8d+2R138Nl+L0M9thP3lzP2dVo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hJ7vQvdg4FoKYuILO4zY6DxkmKvsyeJ36QaHFzTUI/CyzLC/PIMbOp1UDHwh0bai3
-	 R42x6fRVq01QLn9EMzx71ZETpHvuz5YcXnKpeNs4WVjWKtCXJieCr26Xp0bP3qAJON
-	 uCtpTd2hj8VG0t/CucLDYGkBL06fGGMR26JF5AI4=
+	b=I4ptV+fUqn3CxXSu5jsFCZbSC9rs6KubFTcEommUC3zqQd5YL0MoLN8sqYVVMwp2J
+	 w+0AR2agsE0pGTz6gxdC+vb2txw3eiqWgBse8DWfqyVe/UGT+uaPFvhCWfOtGgWZmC
+	 pFd6e8yzqT5n2nGHYOqsHDbm+C+r+9rAOJhFdQo8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nikhil Gautam <nikhilgtr@gmail.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Matt Ranostay <matt@ranostay.sg>,
+	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.1 0629/1059] iio: atlas-ezo: Fix humidity channel read support
-Date: Fri,  4 Dec 2026 19:02:40 +0900
-Message-ID: <20261204100700.386503720@linuxfoundation.org>
+Subject: [PATCH 6.1 0630/1059] iio: dac: mcp4725: Update the cached DAC value only on success
+Date: Fri,  4 Dec 2026 19:02:41 +0900
+Message-ID: <20261204100700.410507810@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,39 +67,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nikhil Gautam <nikhilgtr@gmail.com>
+From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-commit 0cb3fc8987038a26ac0f581bfa26b16daf6ca6a7 upstream.
+commit 098a4c37dc8815ea941866179220394e4d182c67 upstream.
 
-The atlas_ezo_read_raw() function rejects channels that are not of
-type IIO_CONCENTRATION, preventing the relative humidity channel
-from reading raw and scale values.
+mcp4725_write_raw() updates dac_value even if mcp4725_set_value() rejects
+the requested value or reports an I2C transfer error. After writing 1000,
+a rejected write of 4096 returns -EINVAL without an I2C transfer, but
+out_voltage0_raw reports 4096. A later powerdown exit sends 00 00 instead
+of the 03 e8 frame for the last successful value. The EEPROM store path
+uses the same cache.
 
-Remove the early channel type check to allow both concentration
-and relative humidity channels to reach the mask-specific handling.
+Return the setter error before updating dac_value. This keeps the last
+successful software value for readback, powerdown exit and EEPROM writes.
 
-Fixes: dc3ebfcaa51f ("iio: chemical: atlas-ezo-sensor: add humidity sensor support")
-Signed-off-by: Nikhil Gautam <nikhilgtr@gmail.com>
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Reviewed-by: Matt Ranostay <matt@ranostay.sg>
+Fixes: cf35ad61aca2 ("iio: add mcp4725 I2C DAC driver")
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/chemical/atlas-ezo-sensor.c |    3 ---
- 1 file changed, 3 deletions(-)
+ drivers/iio/dac/mcp4725.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/iio/chemical/atlas-ezo-sensor.c
-+++ b/drivers/iio/chemical/atlas-ezo-sensor.c
-@@ -117,9 +117,6 @@ static int atlas_ezo_read_raw(struct iio
- 	struct atlas_ezo_data *data = iio_priv(indio_dev);
- 	struct i2c_client *client = data->client;
- 
--	if (chan->type != IIO_CONCENTRATION)
--		return -EINVAL;
--
+--- a/drivers/iio/dac/mcp4725.c
++++ b/drivers/iio/dac/mcp4725.c
+@@ -354,6 +354,8 @@ static int mcp4725_write_raw(struct iio_
  	switch (mask) {
- 	case IIO_CHAN_INFO_RAW: {
- 		int ret;
+ 	case IIO_CHAN_INFO_RAW:
+ 		ret = mcp4725_set_value(indio_dev, val);
++		if (ret)
++			return ret;
+ 		data->dac_value = val;
+ 		break;
+ 	default:
 
 
