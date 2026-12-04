@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381929;
-	b=aUBUdEQyEq0YUs1DGP9lxTrsZ+ALIU5UPFi1G1KQHBi9Kj8Zi0krv5FFgdHjR5v2dGKJ
-	 OQJqOfAKKdbUHkka5wR3LgtRN4iYjEkL5pNppmsAxRceriRbz4GbTsc6U1IDsWBb8aBaF
-	 C6bGBYLA67m5vwOCUAxxyDq2UM2DduDsU8NgCzeTZ7z3kLlMu+Jz06P2B1+n9IOM5W25t
-	 GklG8q4a4tjeBH49z3DvSTscXeSImILJxnLHC1EX5KKHvbZDsJLVXeUx5LDFsonYoV5En
-	 3FnH1xy/YAhi/TnAfgq5sRuExVRHr+sXIjwv1vOly1eNt5/cwppCf4VeHSEIsryteeg==
+	t=1796381932;
+	b=Ih5MdzKxxG1lJ3+MTbNVC69SiyNqeo1BI/PZz05u6pRjuGVdBbwh5MO2QM2uplzG3tPF
+	 mSctISbuaDLSW8bsrJYPbo6DPPY9yMBDMdZ0oUU8tnekF5YLhKBrjhPi0jdu07KkreEVZ
+	 XXnyXrIpL8uLYQ0BoD8BZ+0ICqYx0LlhPqVtIygK2ejW1U6bRThgjbCbP3f1Dtrk37UrG
+	 nfk23/xsChyvGndZEkDCreoNwxA32ejn013hXkoCnl83Dg8eOsgDSv0PlYz+oVQxNTxaU
+	 tmhlctpnztFjshIQjSShIiUQbHmqVWrUKb5Js/0X1ELE1pXQHhEngzX0XlyZKBDyXMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381932;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gD1AWik4z/fsq1ZBGlFHxC0knWc/BpyfClsu8P7vBQQ=;
-	b=tg+66tPRt0qRA0wZ67EIKGLlf0gEIxp0CcLqyt6hhI7G5VNTvxGuRFkyAk9756JbjMP0
-	 rZLfgnpryvcsJlSAhG6vpAT3CS5Pc5+3KYNCiCkg6iKNP4HTaMCzfw/sgtwktODYfwbot
-	 cCyc6ACnn8TbFjM1y0yKOM7f5tZsMLcpb1QP23G+CtfSvFVc9APi6kyZTInLbNwPLmcjT
-	 QSmbVo9GHs/kmMEhmIbvqGWoh+0gH8Cja+BkPw08HPTE/HSb9fJ1Xe7WMd4sMTKA27DsV
-	 1hNqJ4qzwm6mw8dX0yLdKaLOhanhgTIufn4dOLzZQ2NdiyIbbN2DtN0AZ4+LgRAuSpg==
+	bh=7V7meWmx2Pdkezxw3LDuX7IURXPHd+5ERaWvFU0SvqY=;
+	b=GeHHD19IqL8t0IiAYq6KG2gHULqLL/I8hQ2909uBNGKWtKmJrvcoT8OQwkjXYnHDXzZi
+	 hUhqtbNI5hn3xsqnTGy5bYz+PKcteHg6ro7tyy/vYmNfnxcF0zNG7csSLGhS2IF/XCnhc
+	 ZEdquWvY7rw0WuP8zc/9pv3KS+cb2XbLpMPnyH+w0qFnlIOYAhgNqQF2uUDQVJmAB1zn0
+	 nG1r7ikNazs/Yr1j0lj7pXZAFCziemVZ0FKcd875DvzvJD9kb8/N+pDKGmIyJVyIg/zHw
+	 ijy+4F8BBo3nbUZWEmVlnVx/Qwq9jG64Ip5wZiaySEGHJrtQEpH2iaSj2ANIsPmiKrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HaBxpi1G;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HkrlHavr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A138606A322;
-	Fri,  4 Dec 2026 10:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E578C606A322;
+	Fri,  4 Dec 2026 10:58:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HaBxpi1G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1655E1F0092C;
-	Fri,  4 Dec 2026 10:58:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HkrlHavr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565A41F000CE;
+	Fri,  4 Dec 2026 10:58:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381929;
-	bh=gD1AWik4z/fsq1ZBGlFHxC0knWc/BpyfClsu8P7vBQQ=;
+	s=korg; t=1796381931;
+	bh=7V7meWmx2Pdkezxw3LDuX7IURXPHd+5ERaWvFU0SvqY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HaBxpi1G2T6+f+gronvsw30gMXzNB8OoNpMaUG3Sg4g5yZ8QGu/KZUCx9tBBrMzxN
-	 UvqIWauqHt9EVHh7nFZl/ItSlvs3PZdx2r6fj9vU3QycbvKyymM7HN3+eMkjYA/bDi
-	 jIPwOqGh8A42nPYS8azoFf78TqTkumreYYWQdPeg=
+	b=HkrlHavrUDTNaYKLwIQKYOcjr2DI4q+QhdyIQKcGixLVVsolrnYAAJDy2oIATCgWr
+	 DEmlam6Qpom4nGN7tyN02VcMLyI4Bwqv6jpL62pfokYTSY/lmNwsYa1ve3ryinpqtl
+	 k7ATCFeROXjhtRFruefvXEg49ZKoaFLH1tionhxY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thaison Phan <thaisonphan@google.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 193/703] tcp: accecn: initialize AccECN fields in syncookie path
-Date: Fri,  4 Dec 2026 19:01:32 +0900
-Message-ID: <20261204100632.990972692@linuxfoundation.org>
+Subject: [PATCH 6.18 184/703] net: bcm4908_enet: drop a TX frame whose DMA mapping failed
+Date: Fri,  4 Dec 2026 19:01:23 +0900
+Message-ID: <20261204100632.760578117@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,93 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Thaison Phan <thaisonphan@google.com>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit ce28b1a4d137842e428a578269c35d6c84109438 ]
+[ Upstream commit e1d4683fb4cb9d7f45a17c43a56ba2d26ab91ec6 ]
 
-cookie_tcp_reqsk_alloc() and bpf_sk_assign_tcp_reqsk() allocate struct
-request_sock without __GFP_ZERO, leaving saw_accecn_opt,
-accecn_fail_mode, syn_ect_rcv, and syn_ect_snt uninitialized. When
-accecn_ok is negotiated in cookie_{v4,v6}_check(),
-tcp_ecn_openreq_child() reads all four fields to initialize the child
-socket's AccECN state.
+When dma_map_single() fails, start_xmit() returns NETDEV_TX_BUSY with
+the queue still running, after it has already stored the skb in the
+slot. Documentation/networking/driver.rst treats NETDEV_TX_BUSY under
+normal circumstances as a hard error, and a driver that returns it must
+not keep any reference to the skb. Here the stack requeues the frame
+and retries it while the slot still points at it. Drop the frame
+instead: free the skb, count it as dropped and return NETDEV_TX_OK.
+Map the buffer before the slot is touched.
 
-In addition, because the temporary request_sock used to send a cookie
-SYN-ACK is immediately freed, treq->syn_ect_snt is lost. For AccECN
-connections where the listener marks ECT on the SYN-ACK, leaving
-syn_ect_snt as 0 causes tcp_accecn_third_ack() to see a mismatch between
-the expected Not-ECT and the peer's reflected ECT in the ACE field,
-erroneously flagging TCP_ACCECN_ACE_FAIL_RECV in accecn_fail_mode. Refer
-to Table 4 of RFC 9768 for more details.
+Found by reading the code.
 
-Initialize the AccECN fields in cookie_tcp_reqsk_init() to match
-tcp_openreq_init(). For kernel-generated cookies (!req->syncookie), set
-syn_ect_snt from the listener's TOS/tclass in cookie_{v4,v6}_check() to
-match tcp_{v4,v6}_send_synack(); for BPF custom syncookies
-(req->syncookie), leave syn_ect_snt at 0 (Not-ECT) since the SYN-ACK was
-built by the BPF program rather than the kernel and bpf_tcp_req_attrs
-does not report the SYN-ACK ECN codepoint.
-
-Found by AI-assisted code inspection comparing tcp_openreq_init() and
-cookie_tcp_reqsk_init() while investigating the cookie_v6_check()
-LOOPBACK4_IPV6 bug. Reproduced in a QEMU VM with tcp_syncookies=2,
-tcp_ecn=3, SLUB_RCU_DEBUG=y, and slub_debug=P, observing bogus
-tcpi_accecn_fail_mode and tcpi_accecn_opt_seen values in TCP_INFO on the
-accepted child socket (and tcpi_accecn_fail_mode=0x2 on ECT(0)
-listeners), and tested with packetdrill AccECN and syncookie selftests.
-
-Fixes: 3cae34274c79 ("tcp: accecn: AccECN negotiation")
-Fixes: b40671b5ee58 ("tcp: accecn: AccECN option failure handling")
-Signed-off-by: Thaison Phan <thaisonphan@google.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261118210933.2477423-3-thaisonphan@google.com
+Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-3-kudzo51@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/syncookies.c | 7 +++++++
- net/ipv6/syncookies.c | 3 +++
- 2 files changed, 10 insertions(+)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv4/syncookies.c b/net/ipv4/syncookies.c
-index 39dd078cd7034..9fb7e850430e9 100644
---- a/net/ipv4/syncookies.c
-+++ b/net/ipv4/syncookies.c
-@@ -288,6 +288,10 @@ static int cookie_tcp_reqsk_init(struct sock *sk, struct sk_buff *skb,
- 	treq->rcv_isn = ntohl(th->seq) - 1;
- 	treq->snt_isn = ntohl(th->ack_seq) - 1;
- 	treq->syn_tos = TCP_SKB_CB(skb)->ip_dsfield;
-+	treq->saw_accecn_opt = TCP_ACCECN_OPT_NOT_SEEN;
-+	treq->accecn_fail_mode = 0;
-+	treq->syn_ect_rcv = 0;
-+	treq->syn_ect_snt = 0;
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index 1d5327daabc14..22ad0914ae46c 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -537,6 +537,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 	struct bcm4908_enet_dma_ring_slot *slot;
+ 	struct device *dev = enet->dev;
+ 	struct bcm4908_enet_dma_ring_bd *buf_desc;
++	dma_addr_t dma_addr;
+ 	u32 tmp;
  
- #if IS_ENABLED(CONFIG_MPTCP)
- 	treq->is_mptcp = sk_is_mptcp(sk);
-@@ -502,6 +506,9 @@ struct sock *cookie_v4_check(struct sock *sk, struct sk_buff *skb)
- 		ireq->rcv_wscale = rcv_wscale;
- 	ireq->ecn_ok &= cookie_ecn_ok(net, &rt->dst);
- 	treq->accecn_ok = ireq->ecn_ok && cookie_accecn_ok(th);
-+	/* SYN-ACK was not sent by the kernel if req->syncookie is set. */
-+	if (!req->syncookie)
-+		treq->syn_ect_snt = READ_ONCE(inet_sk(sk)->tos) & INET_ECN_MASK;
+ 	/* Free transmitted skbs */
+@@ -555,12 +556,17 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 		return NETDEV_TX_BUSY;
+ 	}
  
- 	ret = tcp_get_cookie_sock(sk, skb, req, &rt->dst);
- 	/* ip_queue_xmit() depends on our flow being setup
-diff --git a/net/ipv6/syncookies.c b/net/ipv6/syncookies.c
-index e0758a6a6a8f7..f3c6ba3f8457d 100644
---- a/net/ipv6/syncookies.c
-+++ b/net/ipv6/syncookies.c
-@@ -274,6 +274,9 @@ struct sock *cookie_v6_check(struct sock *sk, struct sk_buff *skb)
- 		ireq->rcv_wscale = rcv_wscale;
- 	ireq->ecn_ok &= cookie_ecn_ok(net, dst);
- 	tcp_rsk(req)->accecn_ok = ireq->ecn_ok && cookie_accecn_ok(th);
-+	/* SYN-ACK was not sent by the kernel if req->syncookie is set. */
-+	if (!req->syncookie)
-+		tcp_rsk(req)->syn_ect_snt = READ_ONCE(np->tclass) & INET_ECN_MASK;
++	dma_addr = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
++	if (unlikely(dma_mapping_error(dev, dma_addr))) {
++		dev_kfree_skb_any(skb);
++		netdev->stats.tx_dropped++;
++		return NETDEV_TX_OK;
++	}
++
+ 	slot = &ring->slots[ring->write_idx];
+ 	slot->skb = skb;
+ 	slot->len = skb->len;
+-	slot->dma_addr = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
+-	if (unlikely(dma_mapping_error(dev, slot->dma_addr)))
+-		return NETDEV_TX_BUSY;
++	slot->dma_addr = dma_addr;
  
- 	ret = tcp_get_cookie_sock(sk, skb, req, dst);
- 	if (!ret) {
+ 	tmp = skb->len << DMA_CTL_LEN_DESC_BUFLENGTH_SHIFT;
+ 	tmp |= DMA_CTL_STATUS_OWN;
 -- 
 2.53.0
 
