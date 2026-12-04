@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383334;
-	b=AezPsCuGUCA8DhNydQUc1dN7X2Qd9h6maa/Ryf//CpuETZONYaHEh9wUXSbZ/Jz1zJln
-	 NCjNIUD/cTta1p6ZnssDi0pmp1dtGQsn2P0nQgVLgKNGhRhLjW+561THDMXrXl46vdYIs
-	 26n78gHo/hKFPJ2J3CzVldheanjG7p3h8w3OI0qjpcjXkhj327PoiMaVTl/eyFYN9hZz8
-	 7pQAHHXPB9L5mzsHDqKPa5VbPYv5sV9nt4PGZQYCpTntM0Ihl9A4+cYTjWGKW5XwxXRKy
-	 rKCtJ5XF8TWTc2640pfeLe4OSVG+F3y9iylIWNe2hH7isIKer8ew1TGvYo2Py6M+2Dw==
+	t=1796383337;
+	b=fio9rvaz3TvPJilocd7fAkYqKeK0Z1PIxn43ekT+EurZ//pCsYSz7w7oOOzJAYGv2w4n
+	 p8xt0aeTONtppSnNGs6PS32fJ6+nGFyMlZpNAq1GYwmJxqeD2slSlvTp5PaH+SBgFbZtm
+	 6IFGdOuutfn7iMubFBRn+mhFsS/XD2RYlDRTGPsIQI1E15He99Az4m9+2xwddX5KhZmLb
+	 6LlENBjQ6CCISuoqOrY9GJnYSv6iZePLMH1bJ6kk92R2jNYOh+yp59ezpiANbD1at+7sw
+	 BA2TvuwRPvjoYB2hKzwTgfR9bzgjxgpHHBZW7yAGKxutfkXbOTuM5aaqKvwzhaZXHug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383337;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PXluHkS208zB2NcYhp2n0/0dP2DwjTrRgd0qh66NE2g=;
-	b=oOE9bISWIyrUcd2NM6hzj0XMjffpz/kx9avw17Fw/DTo+9qYvfpQFOO2Ox0SRDAot1/U
-	 7O2LUH/1jwdhhbQfrRAOel7tQUgvSMUR28AUDrm1FiUHUQIDfo616PURtfA2imaib4ZdW
-	 s8WnNwmKRcX+5Re6hEqhjXo5We27x+hqa6vxpuqeLorVyVEYEgD7gxoHYJEyVL0XmAo1f
-	 bgKYyHATSeFlNxN6Eg76pGLt84IVTaBhIWqKPWZLbe9SFy0Vo61J2TVjHkF7nH7wrfiT/
-	 ncBiIwCXrF1S4UgDe3tjIZF7u5z/G7p1KLjI0vUOX37DkJku8zFH5U8YmzMBgDVa8/g==
+	bh=oPfax/t+LfGJaJZPboq6xs28N9TNkq3y40mNd13VuJY=;
+	b=ioy+gFP/7CsUUDZXXH8UvKRyLHUY9xgPmta4yIaETRvZdnFESeU5Wlg/If2VM4w51ZWM
+	 zHZdgKPpVDsBxhUj1QghaRIoV+Zbdbmbeh7L2HKooLa2hetD4z/1IXNHivMSpIpMkio0D
+	 9meG6yc+kU4ZDXL5vB8poFSYyr5ruxGps48rP6jILHEy48gNuOVSvdbJzYhJCv1jYI3V+
+	 fXbWwGZNQS/4+JvRG2AzrZJc5BRjs67fHfPVX5Q8vpUh6bBsvQrczt0ylh1LsFOoy2DdH
+	 YZvZfRsI2/KUhA2WK/BD+8Cv+ceg5vwoxznFbmW9WDLjitO1Ut07zZ0sU4F96YEC3yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2WocP4+7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vr7B9UqX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D28606A32C;
-	Fri,  4 Dec 2026 11:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55C5606A32D;
+	Fri,  4 Dec 2026 11:22:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2WocP4+7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22DA71F000CE;
-	Fri,  4 Dec 2026 11:22:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vr7B9UqX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F29E1F000CE;
+	Fri,  4 Dec 2026 11:22:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383334;
-	bh=PXluHkS208zB2NcYhp2n0/0dP2DwjTrRgd0qh66NE2g=;
+	s=korg; t=1796383336;
+	bh=oPfax/t+LfGJaJZPboq6xs28N9TNkq3y40mNd13VuJY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2WocP4+7ykrEuUVPhS6MRodgKEKvWQLQZk0Kfu7JsQyhRWAHvUrm37bRuHhaFRF1r
-	 itHW7pBfm5E/1MoIqqFjLpJcnL2R2CIF1v5Ewwz+tlcFRVWANbtTWHWvKHu0I5cd82
-	 vLkTzfb5gkzosupNFfQhUGOnQ6ieA+jgT+ge2+NY=
+	b=vr7B9UqXH/PG8ToZ5kyFj63f4ZQYkVh14rlevZGvvLQvhnQjV/DOqEbPzZ2d8pMnu
+	 snOq6CHqwpKJzbcvFGD99+j2B9ZBjZ3uPj+zvO7FNqABPzYhf6LIm9YmCupcNxJ6wO
+	 18QwgzYcpCkQJyMzZx7gvNPeRr5CMdLO9bATQM1U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 130/555] iio: proximity: hx9023s: Allocate trigger before requesting IRQ
-Date: Fri,  4 Dec 2026 19:02:53 +0900
-Message-ID: <20261204100612.738115427@linuxfoundation.org>
+Subject: [PATCH 6.12 176/555] Bluetooth: hci_event: Validate sent command length in LE Set Ext Adv Enable
+Date: Fri,  4 Dec 2026 19:03:39 +0900
+Message-ID: <20261204100614.897855166@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,68 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit bfa3b177d839bb303d0187335115b572a2644920 ]
+[ Upstream commit ad7c1f067df2772d73a3a34218a8f5db57ceb41c ]
 
-An IRQ handler that already read trigger_enabled can poll data->trig
-after buffer disable. Detaching the virtual IRQ does not join this
-physical IRQ, and trigger deselection can drop the consumer reference.
-Devres may then free the trigger before joining the handler.
+hci_cc_le_set_ext_adv_enable() read num_of_sets and the set entries from
+the last sent command without checking its length.
 
-Allocate the trigger before requesting the IRQ so devres joins the
-handler before dropping the allocation reference.
-
-This issue was identified as part of our ongoing research while
-reviewing kernel code.
-
-Fixes: 60df548277b7 ("iio: proximity: Add driver support for TYHX's HX9023S capacitive proximity sensor")
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-[ sashal: Kept this tree's existing dev_err_probe() error return on IRQ request failure instead of upstream's plain return ret, while moving the IRQ request after trigger allocation. ]
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-42bcc244-62e6-4295-802c-f9a512ca49a3
+Fixes: de181e887ac2 ("Bluetooth: Impmlement extended adv enable")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/proximity/hx9023s.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ net/bluetooth/hci_event.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/proximity/hx9023s.c b/drivers/iio/proximity/hx9023s.c
-index e780373af2d6e..b0905cfc06d2d 100644
---- a/drivers/iio/proximity/hx9023s.c
-+++ b/drivers/iio/proximity/hx9023s.c
-@@ -1053,14 +1053,6 @@ static int hx9023s_probe(struct i2c_client *client)
- 		return dev_err_probe(dev, ret, "regcache sync failed\n");
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 6c2717403d418..ba15618645c00 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -1622,14 +1622,16 @@ static u8 hci_cc_le_set_ext_adv_enable(struct hci_dev *hdev, void *data,
+ 	struct hci_cp_ext_adv_set *set;
+ 	struct adv_info *adv = NULL, *n;
+ 	struct hci_ev_status *rp = data;
++	size_t len;
  
- 	if (client->irq) {
--		ret = devm_request_threaded_irq(dev, client->irq,
--						hx9023s_irq_handler,
--						hx9023s_irq_thread_handler,
--						IRQF_ONESHOT,
--						"hx9023s_event", indio_dev);
--		if (ret)
--			return dev_err_probe(dev, ret, "irq request failed\n");
--
- 		data->trig = devm_iio_trigger_alloc(dev, "%s-dev%d",
- 						    indio_dev->name,
- 						    iio_device_id(indio_dev));
-@@ -1071,6 +1063,14 @@ static int hx9023s_probe(struct i2c_client *client)
- 		data->trig->ops = &hx9023s_trigger_ops;
- 		iio_trigger_set_drvdata(data->trig, indio_dev);
+ 	bt_dev_dbg(hdev, "status 0x%2.2x", rp->status);
  
-+		ret = devm_request_threaded_irq(dev, client->irq,
-+						hx9023s_irq_handler,
-+						hx9023s_irq_thread_handler,
-+						IRQF_ONESHOT,
-+						"hx9023s_event", indio_dev);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "irq request failed\n");
-+
- 		ret = devm_iio_trigger_register(dev, data->trig);
- 		if (ret)
- 			return dev_err_probe(dev, ret,
+ 	if (rp->status)
+ 		return rp->status;
+ 
+-	cp = hci_sent_cmd_data(hdev, HCI_OP_LE_SET_EXT_ADV_ENABLE);
+-	if (!cp)
++	cp = hci_sent_cmd_data_len(hdev, HCI_OP_LE_SET_EXT_ADV_ENABLE, &len);
++	if (!cp || len < sizeof(*cp) ||
++	    len < sizeof(*cp) + cp->num_of_sets * sizeof(*set))
+ 		return rp->status;
+ 
+ 	set = (void *)cp->data;
 -- 
 2.53.0
 
