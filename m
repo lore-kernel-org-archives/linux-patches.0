@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389774;
-	b=QvRN7lCCzpDafCeuH3Bjwg/9GXqdkOmLuPrMhzjrJrIN6otVcVWfLH9yTRGYDvtFkQ5F
-	 ARm5TxpsbTP8X8wBPkALCTlnAePnMZ0hNoJqVI+W0hifzWhIEOPwUy9CjDPTTKUPSHcUG
-	 T36u6X7CE5mh8FARF8sX9tuMOWsDFj/QlJjIvyHgze7Gm1gm+U0xV2DfixxnhN/DfnqJl
-	 lrcRXsx9W1WbJ1tQFMD7LG/4N0tn/sEIp0aZwU9mVcB9oflH2wowdwf7PcJOke+E9e93Z
-	 xvWNG07juXnFRbnfbsmWd/Ozfp9x9EIfjS3zwzkvvtSAKGPl6MZBUKoDUT9xGi6Ho6Q==
+	t=1796389776;
+	b=uPbWqyvq5KrcY7kraf9XsHwcmIZEXIR53fHMiecEwHR5xARWt8jsweDhsV88p6o5JKvX
+	 S4/KCetrW4i9dt5VHrpMbc6Zk+6sLEPnAsp3gWlArg0w2lgtwVAxfwzyO98zEoRnAtp7E
+	 WCN+VQfUbg10g78ZyUtsxuxU7l3pykyj7+deBidpPkwdvA2sNVgDInyZuNT/miUwSg3BG
+	 qyxtdRZZfynXtY9pRuqgHTL13uENSbzZcWqa639Hm/+7a+K78hGYB27aLGRIDG2m8bPR6
+	 +SZxrKFALA4mlK3oLQSwgAej9dDphZnKT+BvM48wKPGllYYCyPqfYMsPFiCpkWiwRQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389776;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+u+HqdA9A2asaCooitW+ca16sXYntL5Bomn40RVeToI=;
-	b=5tkbvhLaKyGtTaFySVR2Vd0seG9xt/f3W59WnM1WmEbgSghjVkWYBIE6nRPCJV7iJ+ks
-	 T6DoxKh02k4jSgQdZhGvsxx3m3LrEPD8ucmc8CIQA7ja66nE/issLNYZJtgcopgppmwwW
-	 +N9e62GUCN5xCNxwXTx2CDY8wdIfLlY36Nos0X6oQUFR2Arf8aAAcCEr3yJO6I1gH/cBN
-	 oLLNJgFRfrHMkAd5HA45Ly9LDxuAK8GRzuDaeLEH3DHOIyWvawG34nnJp/HPdiKUdLVZ2
-	 QDBWEsldYj4QOUzU9UM9NjIJadPW/DPomChPjBFaxeAtwzedP70xlFsGHviwZ10alCQ==
+	bh=LTXgS543mUmz2dVbBKcBfq0vUAdRcAxsUpiCyg0+TIA=;
+	b=beCY90SQiG/+DQR3HgiePwjIZwiCCkKKuyLLrsJ4yPBjWwj79XTrLLAEIUBcWZHAxJ2k
+	 w2gAcTtib2L7e9bx4wM0GwqScp8X/QfOW3ZlPM+YcD6CkUYEe9JdY4+EgkEV1UhvgbOVZ
+	 q0z181U66cjI9CPz/A9EOMc6qt5CD63+i9LmNZKG6JU3xKCWQ3qZ0dgFqNeFNh3RCkM5W
+	 hd353VY+UIkN8GqwHWk+mk0MnDI6gtEvsX+6UVM5027PRBUaXcocyFfIT2RzGWLOw1A5a
+	 W1LNHl5n9IpfunkRVkHuLQTvdMGa3xu4dytnGv80mM1R8m1oEU0BlDTM9KzpNwvqRpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXOUPSWp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PnquppnO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1331B606A322;
-	Fri,  4 Dec 2026 13:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E6E606A322;
+	Fri,  4 Dec 2026 13:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXOUPSWp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78B3B1F000C2;
-	Fri,  4 Dec 2026 13:09:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PnquppnO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464731F000C2;
+	Fri,  4 Dec 2026 13:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389773;
-	bh=+u+HqdA9A2asaCooitW+ca16sXYntL5Bomn40RVeToI=;
+	s=korg; t=1796389776;
+	bh=LTXgS543mUmz2dVbBKcBfq0vUAdRcAxsUpiCyg0+TIA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uXOUPSWpGG5SIF4waJtocyYylxXMC/+uWfVljYuPsOH0oMQVLKmH0Ua7Al0kxlm/+
-	 hoe00YZuHjnO8AVz9R0X602vFmGAPm9ocpH/xi65ga5SkRIGIERaoigEbgcNLoeqqg
-	 t2aio0OM4Nsxbxll0XqucX40vV/zm2DuJiYAXUDc=
+	b=PnquppnOjwUUZ8Q9VgGOzwce9pStjM4C6Sd2/xTGvxQUgeLe6V7mS4+t1ObcD+wbm
+	 PKM0PxEMHtWgPHVX7+OLOXUZhSR1qVGtWp5BmyF/VpqW2rM13CXQsoleevnCQWiKkR
+	 GnNsV0/BLGOUzVfpcrh7mAyb62mbZKkSb/RsK+QM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Hongling Zeng <zenghongling@kylinos.cn>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0783/1059] phy: ti-pipe3: Fix ignored clock enable return value in init
-Date: Fri,  4 Dec 2026 19:05:14 +0900
-Message-ID: <20261204100704.303344175@linuxfoundation.org>
+Subject: [PATCH 6.1 0786/1059] phy: ti-pipe3: Fix clock leaks in init/exit error paths
+Date: Fri,  4 Dec 2026 19:05:17 +0900
+Message-ID: <20261204100704.391460966@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,56 +71,65 @@ Content-Transfer-Encoding: 8bit
 
 From: Hongling Zeng <zenghongling@kylinos.cn>
 
-[ Upstream commit 64207b5bc6be7db5e75ba9b7eb271dbda30834e5 ]
+[ Upstream commit 2be6a65608a5e32b2be6f5da843b1f29f1091098 ]
 
-ti_pipe3_init() ignores the return value of ti_pipe3_enable_clocks(),
-which can lead to:
+Two paths return without disabling the clocks that ti_pipe3_init()
+has just enabled, leaking clock enable references:
 
-1. Unclocked hardware access if clock enable fails
-2. Unbalanced clock disables in error paths
+1. In ti_pipe3_init(), when regmap_update_bits() fails for PCIe mode,
+   the function returns the error without calling
+   ti_pipe3_disable_clocks(). The clocks stay permanently enabled
+   since the PHY framework won't invoke the .exit callback on init
+   failure.
 
-ti_pipe3_enable_clocks() returns an error code when clock enable fails
-and rolls back any partially enabled clocks. If we ignore this error
-and continue, we access hardware without proper clocking, which can
-cause bus errors.
+2. In ti_pipe3_exit(), when the PHY is in SATA mode without
+   dpll_reset_syscon, the function returns 0 early to avoid powering
+   down the SATA DPLL (Errata i783), which also skips the
+   ti_pipe3_disable_clocks() at the end of the function. Every
+   init/exit cycle therefore leaks the clock enable reference taken
+   in ti_pipe3_init().
 
-Additionally, if we reach error paths later in the function and call
-ti_pipe3_disable_clocks(), we'll be disabling already-disabled clocks,
-causing unbalanced disable warnings.
-
-Fix this by checking the return value of ti_pipe3_enable_clocks()
-and returning early if it fails.
+Fix both by adding the missing ti_pipe3_disable_clocks() calls,
+consistent with how the DPLL program error path handles cleanup.
 
 Fixes: 234738ea3390 ("phy: ti-pipe3: move clk initialization to a separate function")
+Fixes: 0a0830feb2ad ("phy: ti-pipe3: fix suspend")
 Reported-by: Sashiko AI <sashiko@kernel.org>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Closes: https://lore.kernel.org/all/20260518023657.41852C2BCB0@smtp.kernel.org/
 Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Link: https://patch.msgid.link/20260909122630.1313205-2-zenghongling@kylinos.cn
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260909122630.1313205-5-zenghongling@kylinos.cn
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/ti/phy-ti-pipe3.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/phy/ti/phy-ti-pipe3.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
-index 57e5bcfb6910f..e02030e8f8b9e 100644
+index 690615ff5c804..d4dad818cdd51 100644
 --- a/drivers/phy/ti/phy-ti-pipe3.c
 +++ b/drivers/phy/ti/phy-ti-pipe3.c
-@@ -498,9 +498,12 @@ static int ti_pipe3_init(struct phy *x)
- {
- 	struct ti_pipe3 *phy = phy_get_drvdata(x);
- 	u32 val;
--	int ret = 0;
-+	int ret;
-+
-+	ret = ti_pipe3_enable_clocks(phy);
-+	if (ret)
-+		return ret;
+@@ -518,6 +518,8 @@ static int ti_pipe3_init(struct phy *x)
+ 		val = 0x96 << OMAP_CTRL_PCIE_PCS_DELAY_COUNT_SHIFT;
+ 		ret = regmap_update_bits(phy->pcs_syscon, phy->pcie_pcs_reg,
+ 					 PCIE_PCS_MASK, val);
++		if (ret)
++			ti_pipe3_disable_clocks(phy);
+ 		return ret;
+ 	}
  
--	ti_pipe3_enable_clocks(phy);
- 	/*
- 	 * Set pcie_pcs register to 0x96 for proper functioning of phy
- 	 * as recommended in AM572x TRM SPRUHZ6, section 18.5.2.2, table
+@@ -555,8 +557,10 @@ static int ti_pipe3_exit(struct phy *x)
+ 	/* If dpll_reset_syscon is not present we wont power down SATA DPLL
+ 	 * due to Errata i783
+ 	 */
+-	if (phy->mode == PIPE3_MODE_SATA && !phy->dpll_reset_syscon)
++	if (phy->mode == PIPE3_MODE_SATA && !phy->dpll_reset_syscon) {
++		ti_pipe3_disable_clocks(phy);
+ 		return 0;
++	}
+ 
+ 	/* PCIe doesn't have internal DPLL */
+ 	if (phy->mode != PIPE3_MODE_PCIE) {
 -- 
 2.53.0
 
