@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386574;
-	b=dYpmiuxNt5WY72NEHRDb+FjmoedET7m4NTkhJvfBR+hSkhxRCKdq0iBIsLzjm/Qt2esJ
-	 D8uv+s+BmlD23Om/EQYt7pVOIGFtJmxFeIQH350djwwrrsfd4Bfw5I0Iyk8VSt4MzxJhL
-	 d1quKmBTJ54knTWG547a37qRyN0/McEnzQnda9y5A1CxAzSBO0GTE6fEjFeVNpMLMk0vx
-	 KclpWZIdXvNlThvacCGVxkbC0ZvfNebL0X4ZyLrAcGM/vitDxMsc4q/Q0gW2jL8q6CTfO
-	 c7htI+7bgYEGbMwTOLD0aAQ8ssqf5HrRaynIjV19sQfIO2WktdJL3Tli24ln+UWBI/A==
+	t=1796386577;
+	b=V6d6pXuZxTEkrkabB+SWxj9WcwzIjfG4edWSSLIMHKOmgXgi2DViYKFQ9/2ILUeAGY7u
+	 FTspUuPjHyYYtBaKt+thaV7boCJFo7NPEzB4IrPOmCcXYPN2NhE08maUo/LQBAVGvBsv0
+	 nyqduqlBoVOWG0d4C020EWDmHI6TkLhW/b6ha48aZpjdgKH9BkKKZWNIjSpqQtZe5Uoeg
+	 IjwI3QBgZpbb/yF0Ao6OmcSbg3LfVVKJyFSAo0PT/DkAFLPzXQjcGHS3QjzqKpbuACv9G
+	 jL7Q1P8sDqV50nmvZYCX0EdNZq1MkDGN1FudDEu6kCCP2UHTMqwyul52k4ZmacSwYAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386577;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Adjf+fmC0XMtPeVlyGEsUJnTNQoCFfGzHZwKzMqnr6k=;
-	b=e7t19NfplbKpoWcGE5ufPws7mxFrLsUEXuTfpnX1kjxVox6Z+m6i48I2MP9p7/WiYdfd
-	 anvCWANnrlMlXegD7LnHSdW6wKt/uV2Js6Dbcm0Qy1ZQ7iJGvFBuwtB3H3jtwhBFqQt3c
-	 b8BuJX181rVLodzw8PuJyhKJSA2XAZprZKacFEVMaxNZ/UkA6UM7S4QAkGSGg10LdgDOy
-	 Q/RwSGcAQADibC2FpTdBpv3NGsNdZV+6JxGqWaxbZLrzzBYMRAmd7/lsL4qn4fKljbkaq
-	 Nzi9eHMPHmKz4EjRq7lzcyFSV4O2jEEn4z8gZQXUGX1nuGUU8a/1QQFnY61EmRY0+Mg==
+	bh=F2b9cKYVjad8Z3i1nqt3M6A070vTaXvgS370hCvcUHg=;
+	b=jzC6OsmUQhr5JtDi9jXTGCfsGdfwSOP2vzhCYewzUNpI0GelfYO2y7bcuL7YU9qw0v4m
+	 andmTqggXILVbdAu7wRgthZZrsTn6OeAThaUjTlZm52FfWZxx25ZdCOMMaG/+yVagUr0g
+	 5/HwUrSnp+GIHVNabRxcq6VBTZnDu31mH9L9Jg7g9KIKoZ3/AXUtDgghkR2BgIoCdWfv5
+	 B3dFevo8YD2yB4qb03i5JBkRc+kq2YqxPGzkRDpyD29n6SooZGvPQj4/zeRJ8bzqtym3p
+	 zr4soqb++I0NOVdWqLHXqxZn+1uUrQ9l3t2Z9G02OuI3Kx+tanwSV/oN1v7+UwYxTxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="QdQvo/iq";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CNHSHYb/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E31606A322;
-	Fri,  4 Dec 2026 12:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BAF606A322;
+	Fri,  4 Dec 2026 12:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QdQvo/iq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C4F1F00939;
-	Fri,  4 Dec 2026 12:16:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CNHSHYb/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589931F000C2;
+	Fri,  4 Dec 2026 12:16:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386574;
-	bh=Adjf+fmC0XMtPeVlyGEsUJnTNQoCFfGzHZwKzMqnr6k=;
+	s=korg; t=1796386576;
+	bh=F2b9cKYVjad8Z3i1nqt3M6A070vTaXvgS370hCvcUHg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QdQvo/iqkRHXuXw7RMk4E0vIz6jKmnLOsZRTqBomW7vxkbqLI5wGOVeBVoEubACs1
-	 Utw2xOln3Zb8HRC8L+7ncy+o0GzAQQqE+hhAlWvPpeGvsF6+SgZehHtz2E9ZGKLqob
-	 Y+oOMuRiACNWlnePTDdk4Ra2oeb/IPW+Yb6a9VGU=
+	b=CNHSHYb/ueib09uRZxJX5U8nq976KBAr3hFtJLLLoL3PHq4tGAOj0i99DL5Qe7myS
+	 OtdomUypZjaPOUf6+v/3GavFjHzVpFseKZcQNEecpI62aiLfXtfxzvu15sxwQKdI3a
+	 x2GidVm8GyoIU/84nYngv1TXsTK23XLRas2Mnsus=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	John Williams <porschemad911@gmail.com>,
-	Shigeaki Asai <y-asai.0816@docomonet.jp>,
-	Neil Armstrong <neil.armstrong@linaro.org>
-Subject: [PATCH 6.6 0984/1167] drm/meson: encoder_dsi: load ENCL gamma table while ENCL is disabled
-Date: Fri,  4 Dec 2026 19:06:51 +0900
-Message-ID: <20261204100727.830307910@linuxfoundation.org>
+	Marek Szyprowski <m.szyprowski@samsung.com>
+Subject: [PATCH 6.6 1020/1167] dma-coherent: serialize reserved memory pool initialization
+Date: Fri,  4 Dec 2026 19:07:27 +0900
+Message-ID: <20261204100728.776029249@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,64 +66,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-commit 0cb7f6d9e4b1d0a411b628ccf78695ad41c66570 upstream.
+commit 494f40ffabcdc8d9fa4012b2c972690f25a0a40f upstream.
 
-meson_encoder_dsi_atomic_enable() programmed the ENCL gamma LUT right
-after meson_venc_mipi_dsi_mode_set(), i.e. while the ENCL timing
-generator was already running (ENCL_VIDEO_EN=1). Writing the LUT
-during active video stalls the hardware: L_GAMMA_CNTL_PORT
-WR_RDY/ADR_RDY deassert and the ENCL line counter (ENCL_INFO_READ)
-freezes, so every remaining write times out (~8s total at boot) and
-the panel ends up with a corrupted gamma table (wrong colors).
+Multiple devices can share the same "shared-dma-pool" reserved memory
+region, in which case the dma_coherent_mem structure is created by the
+first device attached to it and stored in rmem->priv. To avoid the
+potential race, serialize the check and initialization of rmem->priv
+with a mutex.
 
-Instrumented boots on the ODROID-GO Ultra (S922X) show:
-
-  failing:  start: VIDEO_EN=1 INFO 0000001a->002d0000 GAMMA_CNTL=00000030
-            stall: INFO 002d0000->002d0000 GAMMA_CNTL=00000000
-            (VID_CLK_CNTL2 / VIID_CLK_CNTL / VIID_CLK_DIV unchanged,
-             i.e. the ENCL clock is still running)
-  fixed:    start: VIDEO_EN=0 INFO 00000000->00000000 GAMMA_CNTL=00000030
-            no stall, no timeout
-
-Whether it failed depended only on timing, which is why enabling
-lock debugging (LOCKDEP etc.) appeared to "fix" it most of the time.
-It happens regardless of the bootloader (mainline or Hardkernel vendor
-U-Boot).
-
-The function already writes ENCL_VIDEO_EN=0 right afterwards before
-re-enabling the encoder, so simply move meson_encl_load_gamma() after
-that write. This matches the order used by the vendor U-Boot's own LCD
-driver, which never times out.
-
-Tested on the ODROID-GO Ultra with mainline U-Boot: 5 cold boots +
-3 warm reboots, no timeouts, correct colors, LOCKDEP disabled.
-
-Fixes: 42dcf15f901c ("drm/meson: add DSI encoder")
+Fixes: 7bfa5ab6fa1b ("drivers: dma-coherent: add initialization from device tree")
 Cc: stable@vger.kernel.org
-Tested-by: John Williams <porschemad911@gmail.com>
-Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20261004-meson-gamma-v1-1-6347558e2bb3@docomonet.jp
+Link: https://lore.kernel.org/r/20261026095423.966856-2-m.szyprowski@samsung.com
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/meson/meson_encoder_dsi.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/dma/coherent.c |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/meson/meson_encoder_dsi.c
-+++ b/drivers/gpu/drm/meson/meson_encoder_dsi.c
-@@ -66,9 +66,9 @@ static void meson_encoder_dsi_atomic_ena
- 	/* ENCL clock setup is handled by CCF */
+--- a/kernel/dma/coherent.c
++++ b/kernel/dma/coherent.c
+@@ -7,6 +7,7 @@
+ #include <linux/slab.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/dma-direct.h>
+ #include <linux/dma-map-ops.h>
  
- 	meson_venc_mipi_dsi_mode_set(priv, &crtc_state->adjusted_mode);
--	meson_encl_load_gamma(priv);
+@@ -333,10 +334,18 @@ int dma_init_global_coherent(phys_addr_t
+ static struct reserved_mem *dma_reserved_default_memory __initdata;
+ #endif
  
- 	writel_relaxed(0, priv->io_base + _REG(ENCL_VIDEO_EN));
-+	meson_encl_load_gamma(priv);
++static DEFINE_MUTEX(rmem_dma_mutex);
++
+ static int rmem_dma_device_init(struct reserved_mem *rmem, struct device *dev)
+ {
+-	struct dma_coherent_mem *mem = rmem->priv;
++	struct dma_coherent_mem *mem;
  
- 	writel_bits_relaxed(ENCL_VIDEO_MODE_ADV_VFIFO_EN, ENCL_VIDEO_MODE_ADV_VFIFO_EN,
- 			    priv->io_base + _REG(ENCL_VIDEO_MODE_ADV));
++	/*
++	 * Multiple devices can share the same pool and may be probed
++	 * concurrently, so serialize the initialization of rmem->priv.
++	 */
++	guard(mutex)(&rmem_dma_mutex);
++	mem = rmem->priv;
+ 	if (!mem) {
+ 		mem = dma_init_coherent_memory(rmem->base, rmem->base,
+ 					       rmem->size, true);
 
 
