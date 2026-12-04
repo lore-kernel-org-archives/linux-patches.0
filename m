@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379468;
-	b=khOY+mDpaWCM/IthzAe9vSCmxYnw/8+A6XHp0AGL5IE6Zx+HkOae0nXDiWF0/XS+ttyy
-	 nSunlppiWHqEuUe2Bd/Nw3F+Vm6ZMxlD3dbljaXXBFo6OCQ5QY82eviyLmCoqrtiPXx0D
-	 87jciRey9cWv8RYhMaunOND3OE/Ev/1quvlSijUZRMvTpch17BE8ZY1FmbrSKji+zvrni
-	 TjAUSk/jZkbeB6aYlE9KPRJ4GLpTXxz0vcqBzA9epIQ47lFFV1kXPQq0EyolBwrPul/OV
-	 KPF/r7Jw4vOaTU9hdh3xbYSl/yGxW9+xiYOGdmSIusN7rmW+UfUDHY2pvWcDbhutX+g==
+	t=1796379470;
+	b=jnhLmOF1UICbLOIquJUkCkLpks5BazlPks3jtuirFl4qoj84SnpJ3rwwy+PEb6SDU4MA
+	 MU96senskuyZhfelBDZcGdCNhZQ+kWhB7MQB5DuMVwmhRWfK9P//QLG3cPN8g5G2byNMW
+	 HYZKkk6eGgUmrwEODc0X041yKdIYTaft2e9Xe8+qXRPjQz6cFtyMt8MRHUZ8mvvi0jDxB
+	 IvZOPGm12zIn5V7Zig1QoTr1jBdNdEEahzZReD4eClvkSkNAxqehSkfMdGzkg+/sBYWyU
+	 o3wV5hpKZF3n7puvjOvGTiLFbqnVQc9JSlqiqLdlXdA6VIK13hCH4fpRvcwuXsZZHYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379470;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kPNMvfoc0c3lREwE7BBbUym9Epz5Ti0g4o9TK1xvy4s=;
-	b=tNzUaXnVhm9qnck8OZONPIphQR6qrzJwHT1r5eATLKoxW5jQ/s2MyQD02RXggUsoJ4gn
-	 2u9GhJa7v8Cg/YPYe+7gwVjjOceLthLJ3ehGjQNfQlF5Mbtet2XkKxot78CKUbfJQjj4v
-	 NUOYuehsVFBv0wOQzI/cUYNjVByJGHgTmFkQXzk5HNXkP8KoCz6oQupZoRKR0EyWjSeMv
-	 FpC+ZcfSlBZK3S1ctFdQGTPhxKu4WPJigMNDJhovOj5yPRIaUQGRfgmSVICoI3cRbWShM
-	 wQ3BOoLFHPWbGzG+bKBR2NZuwNFLOeW3WFfpvNSfHOJEyqu2tCACUl/EjDa9DjPyvrg==
+	bh=QVgBLJLus5RNY2eDpXu/TZuvA9Mvx2j74+zD0Ud4hEw=;
+	b=kML16Q628i6cs0/kVMxdqgyID3DXZJKi9JzLet1IFnwbvN3s4T7FRLweMgt7JIm0pXec
+	 sj6HYRbKgqScLWCTOFhzdaGq2skYBXcW++lvQ1XjTAQ9IsM+ddgS+0iwnDBU37MjTImEM
+	 MHAzZnDQjKBXTD5nS1cFEZhAKIyxPMltrO1Pkj9lyyFjm6s7iKut4cnzB56HPs4w3lrVa
+	 DXXk37KWodZPqEnSDPIMjyw8x4aw6lztktC/5blY4nZdlk3WYnjD0clY2JPIrPxa1R5H9
+	 Zid1ie9t0t8oPH6umCPjV3J0+JzRiHbsfMKUigRAjR0cv6LlHvOu63wjvyJpadpTXEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gGnYDC6v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nKAdY2A6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BBA606A322;
-	Fri,  4 Dec 2026 10:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE28B606A322;
+	Fri,  4 Dec 2026 10:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gGnYDC6v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1792F1F000C2;
-	Fri,  4 Dec 2026 10:17:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nKAdY2A6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0EA1F000CE;
+	Fri,  4 Dec 2026 10:17:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379468;
-	bh=kPNMvfoc0c3lREwE7BBbUym9Epz5Ti0g4o9TK1xvy4s=;
+	s=korg; t=1796379470;
+	bh=QVgBLJLus5RNY2eDpXu/TZuvA9Mvx2j74+zD0Ud4hEw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gGnYDC6vP2HArtIR2tz+9x1XjxoUW+w8sq2LZW2npnU8VV5AgUdwKoqw5wUAuewEl
-	 BZDzJaXUyZrK3bbwl4KYuJC7KpZavHB5wQDHvGRQrxpcsALowUbTZeXzpNUt2ujpKp
-	 2uVfU6JEc8m37cGVoeKl8Cb+lQU4wgCU8vN6N2hU=
+	b=nKAdY2A6cn0N2lWsEjnlXGQLkx/y9C5cDAKBX1KAdjBbX11J41FcI2dBBp6rYQAQI
+	 Z7b0gyOncgQsmFRxakBCNDKM9+DMKFZNv6etTEFZnsosJGcoWnvNhZFw4LD2WtwbxX
+	 u9CXTFbqloI2P1A/WaCs7Mox0M0mU9kRiG+42dEM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Ulf Hansson <ulfh@kernel.org>,
+	Chen-Yu Tsai <wens@csie.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-sunxi@lists.linux.dev,
+	Huacai Chen <chenhuacai@loongson.cn>,
+	Binbin Zhou <zhoubinbin@loongson.cn>,
+	Ulf Hansson <ulf.hansson@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 022/555] mmc: omap: synchronize clock timer before disabling fclk
-Date: Fri,  4 Dec 2026 19:01:05 +0900
-Message-ID: <20261204100605.218382275@linuxfoundation.org>
+Subject: [PATCH 6.12 023/555] mmc: sunxi: Use devm_mmc_alloc_host() helper
+Date: Fri,  4 Dec 2026 19:01:06 +0900
+Message-ID: <20261204100605.370033918@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,56 +73,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+From: Binbin Zhou <zhoubinbin@loongson.cn>
 
-[ Upstream commit c931c51681e33b24bc8d65c6df35b70e1827daa2 ]
+[ Upstream commit 5a8af27596118f3e6a121059ac7ac8c299bee164 ]
 
-mmc_omap_select_slot() removes clk_timer with timer_delete() before
-switching slots and changing the functional clock state.  timer_delete()
-only removes a pending timer and does not wait for a callback that is
-already running.
+Use new function devm_mmc_alloc_host() to simplify the code.
 
-If mmc_omap_clk_timer() is already running, it can therefore call
-mmc_omap_fclk_enable() while the request or slot-switch path changes the
-same clock state.  During host removal, the same window can overlap the
-final clock shutdown.
-
-Use timer_delete_sync() so the callback has completed before slot switching
-or changing the functional clock state.  Keep the timer restartable for
-normal request handling.
-
-Fixes: 0807a9b5739a ("MMC: OMAP: Lazy clock shutdown")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Replaced del_timer(&host->clk_timer) with del_timer_sync(...) in two places, since this tree predates the timer_delete* rename. ]
+Cc: Chen-Yu Tsai <wens@csie.org>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>
+Cc: linux-sunxi@lists.linux.dev
+Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
+Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
+Link: https://lore.kernel.org/r/ee7726b1ea37084258a5d8cec67cad12473152c2.1748933789.git.zhoubinbin@loongson.cn
+Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Stable-dep-of: e35e360bd668 ("mmc: sunxi: fix clock and runtime PM leaks on probe failure")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/omap.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/mmc/host/sunxi-mmc.c | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/mmc/host/omap.c b/drivers/mmc/host/omap.c
-index ee0940d96febf..973e6ab1401cf 100644
---- a/drivers/mmc/host/omap.c
-+++ b/drivers/mmc/host/omap.c
-@@ -214,7 +214,7 @@ static void mmc_omap_select_slot(struct mmc_omap_slot *slot, int claimed)
- 	host->mmc = slot->mmc;
- 	spin_unlock_irqrestore(&host->slot_lock, flags);
- no_claim:
--	del_timer(&host->clk_timer);
-+	del_timer_sync(&host->clk_timer);
- 	if (host->current_slot != slot || !claimed)
- 		mmc_omap_fclk_offdelay(host->current_slot);
+diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
+index e0ab5fd635e6c..cc7c8594a6cac 100644
+--- a/drivers/mmc/host/sunxi-mmc.c
++++ b/drivers/mmc/host/sunxi-mmc.c
+@@ -1369,11 +1369,10 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 	struct mmc_host *mmc;
+ 	int ret;
  
-@@ -273,7 +273,7 @@ static void mmc_omap_release_slot(struct mmc_omap_slot *slot, int clk_enabled)
- 		/* Keeps clock running for at least 8 cycles on valid freq */
- 		mod_timer(&host->clk_timer, jiffies  + HZ/10);
- 	else {
--		del_timer(&host->clk_timer);
-+		del_timer_sync(&host->clk_timer);
- 		mmc_omap_fclk_offdelay(slot);
- 		mmc_omap_fclk_enable(host, 0);
+-	mmc = mmc_alloc_host(sizeof(struct sunxi_mmc_host), &pdev->dev);
+-	if (!mmc) {
+-		dev_err(&pdev->dev, "mmc alloc host failed\n");
+-		return -ENOMEM;
+-	}
++	mmc = devm_mmc_alloc_host(&pdev->dev, sizeof(*host));
++	if (!mmc)
++		return dev_err_probe(&pdev->dev, -ENOMEM,
++				     "mmc alloc host failed\n");
+ 	platform_set_drvdata(pdev, mmc);
+ 
+ 	host = mmc_priv(mmc);
+@@ -1383,15 +1382,13 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 
+ 	ret = sunxi_mmc_resource_request(host, pdev);
+ 	if (ret)
+-		goto error_free_host;
++		return ret;
+ 
+ 	host->sg_cpu = dma_alloc_coherent(&pdev->dev, PAGE_SIZE,
+ 					  &host->sg_dma, GFP_KERNEL);
+-	if (!host->sg_cpu) {
+-		dev_err(&pdev->dev, "Failed to allocate DMA descriptor mem\n");
+-		ret = -ENOMEM;
+-		goto error_free_host;
+-	}
++	if (!host->sg_cpu)
++		return dev_err_probe(&pdev->dev, -ENOMEM,
++				     "Failed to allocate DMA descriptor mem\n");
+ 
+ 	if (host->cfg->ccu_has_timings_switch) {
+ 		/*
+@@ -1481,8 +1478,6 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 
+ error_free_dma:
+ 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
+-error_free_host:
+-	mmc_free_host(mmc);
+ 	return ret;
+ }
+ 
+@@ -1498,7 +1493,6 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
+ 		sunxi_mmc_disable(host);
  	}
+ 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
+-	mmc_free_host(mmc);
+ }
+ 
+ #ifdef CONFIG_PM
 -- 
 2.53.0
 
