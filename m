@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379972;
-	b=hZD/bTIy3gubbA+PuR7fiNVfbMAFxz7tif1juwBMN0m5YSYi2IzGy7SIst+lfrIJKRvB
-	 hXNsTtCPFfJ+x2jW7SuXzvyyDquYSonTs0uOsEiYLaRMcOEVzskFC7IrEhB/g/9DqiFZi
-	 NrELdt0LPluC9IqgMVwMXeAK3RCTaGZrGoijT4XHzo7IoSNbY9zXjlR6T/zvZLQWK1K69
-	 sTF+O3YsaY5/y8YJYgAwaNPSl+0oX5NHHiMNjHips/mmK+Sc+M7Y5cXozx/TImEWTg5Ws
-	 UQKb5bBnOvqA3HVAbiLZJ3q6fyE3eQ2L9/AOPMlhgaV7X62M1UclR48iOsZvIynWjWQ==
+	t=1796379975;
+	b=w4ouotJp9PcPbX4fD5IZTN8fZej1Cj8tDn42QuYIkSpd+EwjUVGt+ZqNK9RCxno0tOuF
+	 ISkVReDmbm9qr5xLPFLKj3yR2loltD8L0eBky3CQ/nRRuEON7dAWXTYj4v4IXJG1j2W9M
+	 2V2DE3L+e1u8iFRrOJceApYVxdkpEOTMgW7R5R3nLLT+86DcpSIXJX8OmWc0LaEb1wsZQ
+	 JlOyGuQrCQf9fXRAXvBQmMXpubKWMHSXc6I/ENumtJnOTio3KCJuc94cj9TQKuAb0UWD7
+	 Tqe8GsVpkLybYm4Z87YOmUUb23MOzxZDl7kiUps/kbq+7Z7l2uYrRnI5dCauyA3/65g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379975;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FyyrBgu5woOfj40pVxu0OIDit07wHfA3L9VA203YfEw=;
-	b=0O8mm/UsbRz5IemhjyFkOWl6OXKE52rk/I/MX2rXFzXyr7jO7bmyNkBs2A5SO3/cYBvi
-	 htxNnkogZ4aosU2kWfunuPL9wmTRDNnjwCjHQBOzDTleKdU1Y0KEDHeyM9aDl+0ZYNH3K
-	 u9RFhFC1CROIrYYj4upy7xQKIUpXUVZpgEqvK9/CYNCqrJz0lqUi8OsJAM0zC9izSizSV
-	 aPT64Yq/9BQE28VlmS+vKc3vhumLwjBGh+SHV7r2bTIP8WIhumlTTXqcWSRDWfmgWThnF
-	 29EFyjKLg91sxbImyn+T8U0TYxFDQa/RZwTkwWrWsIWY7PvPLMNhcEDMBth/kZz30HA==
+	bh=KPIyVovzL21NQFY1ZDteWe4yxw16ydqel/vej/AnN1A=;
+	b=ogcYHDPUDrRohN6sH7dbFED7hELmnvxnEFLBd7o6LcGFa5Bxc6T9UNKM+imo4W2Fw/3B
+	 avnGzclNr5zejozwAjrR16Vus6x+vjmk7dfEKPd4yzNwSgmehW45BIiVVf7/8Ux5wvIQH
+	 qUPP3VK3PFCKeTLQKhxVf24QpgUIPpBnWTY8q8qmqlC7Mgb5XSjwjIqs1lB05SommuS1m
+	 T/K1R03fhqfeGDmgrZR0jde7N2Al9nKIjj2HAmFpVBhOC801rJm//CQelGonYslTAwxw8
+	 Q+3cbGf0lBkqaaDCNBHuCjMam2dcN2bxLbxGxA5gxGiIhr0YozZ4R4AnR0P088EbxOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqM8E30G;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YjGpe5hI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95280606A322;
-	Fri,  4 Dec 2026 10:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D87606A322;
+	Fri,  4 Dec 2026 10:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqM8E30G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28921F000C2;
-	Fri,  4 Dec 2026 10:26:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YjGpe5hI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592151F000C2;
+	Fri,  4 Dec 2026 10:26:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379972;
-	bh=FyyrBgu5woOfj40pVxu0OIDit07wHfA3L9VA203YfEw=;
+	s=korg; t=1796379974;
+	bh=KPIyVovzL21NQFY1ZDteWe4yxw16ydqel/vej/AnN1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DqM8E30GYUESSe0MpL1+XUtGCp12fUAf0c2JxDcJx+Ge2iaUmzVu2iISEu5I5/kRb
-	 MBFFGwccCAYww4htx0Q4okT1P6dXVZWYVL0+f2LVhPyX0V9fd1QIgoaarlJB2+7ske
-	 jOgAz59ys9t/oLcUWJv9V7fhQf70RQrlhGfGiKJk=
+	b=YjGpe5hIsPmVV7JvQQvrQX0yC5IKZSFOk/DAbTHC4zXi5S1jZ6+9A6Obz5GECzRAC
+	 u0rFtpufVwpfI0JqgVRE1qcSm7uI8MfB7+dV37FAk2SfAdZ6qbRtmbK7eY6bfsBvlX
+	 0N3sNHmp/AnYGrhwVsw9CtPkor5w8iMW4lMQBkC4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhengping Jiang <jiangzp@google.com>,
-	Benjamin Tissoires <bentiss@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 056/742] HID: vivaldi: avoid redundant feature report reads per usage
-Date: Fri,  4 Dec 2026 18:58:40 +0900
-Message-ID: <20261204100636.564310271@linuxfoundation.org>
+Subject: [PATCH 7.3 074/742] drm/msm/gem: Decrement loop idx if handle lookup fails
+Date: Fri,  4 Dec 2026 18:58:58 +0900
+Message-ID: <20261204100637.049879259@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,83 +68,34 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhengping Jiang <jiangzp@google.com>
+From: Rob Clark <robin.clark@oss.qualcomm.com>
 
-[ Upstream commit 720806515cb6921ab05caaa6f470f7054b56385e ]
+[ Upstream commit 31708945d3647ad29f91def9d40dafa149ac66f1 ]
 
-vivaldi_feature_mapping() is invoked by report_features() in ascending
-usage_index order for each usage in the top-row physical keymap field.
-Because fetching the feature report at usage_index == 0 already reads
-the entire report from hardware, calling hid_hw_raw_request() again for
-subsequent usages redundantly reads the same report N times (e.g., 12
-sequential BLE GATT reads taking ~2s on Vivaldi BLE keyboards).
+In the out_unlock unlock loop, we should skip the op which still has the
+gem handle instead of gem obj ptr.
 
-Bail out immediately when usage->usage_index != 0, fetch the feature
-report once at usage_index == 0, and iterate over all usages in the
-field to populate data->function_row_physmap[].
-
-Fixes: 33bbe04a15f2 ("HID: google: extract Vivaldi hid feature mapping for use in hid-hammer")
-Signed-off-by: Zhengping Jiang <jiangzp@google.com>
-Link: https://patch.msgid.link/20261015064223.1939367-1-jiangzp@google.com
-Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/765328/
+Message-ID: <20261102172001.508440-4-robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-vivaldi-common.c | 33 +++++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/msm/msm_gem_vma.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/hid/hid-vivaldi-common.c b/drivers/hid/hid-vivaldi-common.c
-index 1359a107e63bd..973393d093561 100644
---- a/drivers/hid/hid-vivaldi-common.c
-+++ b/drivers/hid/hid-vivaldi-common.c
-@@ -39,19 +39,11 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
- 	unsigned int offset;
- 	u32 report_len;
- 	int ret;
-+	int i;
- 
--	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP ||
--	    (usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL ||
--	    usage->usage_index >= field->report_count)
-+	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP || usage->usage_index)
- 		return;
- 
--	fn_key = usage->hid & HID_USAGE;
--	if (fn_key < MIN_FN_ROW_KEY || fn_key > MAX_FN_ROW_KEY)
--		return;
--
--	if (fn_key > data->num_function_row_keys)
--		data->num_function_row_keys = fn_key;
--
- 	u8 *buf __free(kfree) = hid_alloc_report_buf(report, GFP_KERNEL);
- 	if (!buf)
- 		return;
-@@ -74,9 +66,24 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
- 		return;
- 	}
- 
--	offset = field->report_offset + usage->usage_index * field->report_size;
--	data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
--		hid_field_extract(hdev, buf + 1, offset, field->report_size);
-+	for (i = 0; i < field->maxusage && i < field->report_count; i++) {
-+		usage = &field->usage[i];
-+
-+		if ((usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL)
-+			continue;
-+
-+		fn_key = usage->hid & HID_USAGE;
-+		if (fn_key < MIN_FN_ROW_KEY || fn_key > MAX_FN_ROW_KEY)
-+			continue;
-+
-+		if (fn_key > data->num_function_row_keys)
-+			data->num_function_row_keys = fn_key;
-+
-+		offset = field->report_offset + i * field->report_size;
-+		data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
-+			hid_field_extract(hdev, buf + 1, offset,
-+					  field->report_size);
-+	}
- }
- EXPORT_SYMBOL_GPL(vivaldi_feature_mapping);
+diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
+index 67de27c3ae550..f8892d78f37d2 100644
+--- a/drivers/gpu/drm/msm/msm_gem_vma.c
++++ b/drivers/gpu/drm/msm/msm_gem_vma.c
+@@ -1110,6 +1110,7 @@ vm_bind_job_lookup_ops(struct msm_vm_bind_job *job, struct drm_msm_vm_bind *args
+ 		obj = idr_find(&file->object_idr, op->handle);
+ 		if (!obj) {
+ 			ret = UERR(EINVAL, dev, "invalid handle %u at index %u\n", op->handle, i);
++			i--;
+ 			goto out_unlock;
+ 		}
  
 -- 
 2.53.0
