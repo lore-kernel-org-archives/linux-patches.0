@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386394;
-	b=y3IV0W3TALA1Byi9bqt2w4wC8NGXxCdQkDH3xQkpQWFc9dLo0W/1mDE3LGNBHwt+9ZnS
-	 GTswLPLIEViNuQl9g7gskZ/m5YUc7ZbYBdqKiZI6Gf6eNhC6679BUVlOzDc0xbqy33Ob/
-	 tAcvrXe+oQ20eYjIMVw9CJOHsrrOzZjXLlHwhY82wMQpLHi1xaORPkVHCpmrNOlmzVX2j
-	 gNIqsaT8aGOXBY1Z6fUIBqcYvXmV9oE59V3UmkP230ovMLdVPxa+SI2P41VzLM7K4vIDk
-	 WrWkDGJXOiUxlKIDRjHne0WfG7juQh2itK071tqCiiWMZi+n9rGflVTs644Ove+rdvg==
+	t=1796386397;
+	b=GM5IVncGqc0sv7tCRQnhOc/wCCs6WMfBs9Ev59rhllRTAi+1r60D4ixztUeomW9RcO5R
+	 6u0jJqNdSu9bppD3gBhCXBMfJyylPeYUoXgXmfQKnu3+8Qvm1wlab4KjNyNyK+KJXelVB
+	 jvaQfFgoQl4HUuKhdM42VAHbMcdel65DwVOM+vfRm0Q/UN2IBnmerqUuCDE0juVIXUXzx
+	 KDDawt6oBJJ9gpKkpQoqeTqAq9td56OZQ2BcFAKyjOfzjh5z7TUf/tvcFLlO0ttrlwphw
+	 V7QCeIs/hjGG5p2xHF0uCy3CZv09Cwck9+bQ202kfcYzz6Hyx4lXmJSlKMPu+MGd0AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FBe3PR8p539/nJ49OaBn3/rTLXGstRpFCroY+GkLaWI=;
-	b=C0gIUitwg11iWRnCv7sAVJNDYVM+m9A9CEdn5XId4yfetpto4kMyrTVUTjcJJ0KXRgiS
-	 V18djoxcT5DapFSO15s53IjXhaYSKNs2QtAQbrLShzTdMfRPGcGuZcJU+xvKgDefyXKbI
-	 +hD2CDt0x45G3U8bgMPnbnwV/smEJvfs2kiUmtwRpmoMw+d3P04DbBQem0yWZ+T7NlCL2
-	 ZdK8v+hRxvH+/lANTz6Y8wMY/3v7QyrycBv8HhHiieD1PbQ0J+whetOMj49WOjE8NQCNj
-	 rjCPx13xRkeEJocSX/VgrBf+A4VkoZ3o+HneIYp4sq8lP5YDhPFJ1yYtU/vc+k4zScg==
+	bh=hfQzWUmOQrPR5qJ3mvvXVmMj19qrgtuqK7qjgWJ00hI=;
+	b=IogVNZhqeUA5Z6XzJyEbskxW/q9Q+oXDcoTtqLDdeLvREUAaFdvU+Qy7L8VGohlCZYHS
+	 cT5hoJY8sPN6dpWoaoYmvUH8vn22KBesVOZoAnW2y/XSaIuTPanud0AYRfnjevjqeDxQd
+	 x4lDs7SwqPyPrGBkSSMSElU1LbjWTQ/b/EysIemB9TvPYT1r02D8quy2ZD73GWxBip0Fj
+	 wG34uvjmskqx62ydXfo0khsD77u2ObwKRQ8WHCl4yZbe7+85maAEmxZzCcHPTTlcwflKG
+	 ftY8OlnLcsq0Y0dnAHVxwotxkB2ukLC6d0Lfz/8/WAnVALJ3M6olUqVJQqSNS0waAjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pcy1iPKm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fq28zjLh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CD5606A32F;
-	Fri,  4 Dec 2026 12:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA90606A32C;
+	Fri,  4 Dec 2026 12:13:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pcy1iPKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA8831F000C2;
-	Fri,  4 Dec 2026 12:13:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fq28zjLh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243AE1F000C2;
+	Fri,  4 Dec 2026 12:13:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386394;
-	bh=FBe3PR8p539/nJ49OaBn3/rTLXGstRpFCroY+GkLaWI=;
+	s=korg; t=1796386396;
+	bh=hfQzWUmOQrPR5qJ3mvvXVmMj19qrgtuqK7qjgWJ00hI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pcy1iPKm/WJ0TBjaXqmjfQwVHqa0RNxFH2u+dYQ65Hzg5jI9o4//nc9lCu2CwBtw4
-	 yw5Gle+QAtOqrxlXj4Gn1Mli6vgvqSHiDBn8+YPYDTIilHnUSwGdq2oKigMyqyKhS5
-	 eWTEZgqKvxwkgISzQbWMASssjkZ90k9EdwN/QbkI=
+	b=fq28zjLhiGu7F/2GTpy2oDtaGG8gRjG9A0QB1GA4sSq7aoMAmPRztJkXIus51PFUz
+	 JyZz3yWWloB/p2Jg7n0RLnGrnig0KXPpe/0OklrZupU5Ty5yw1dNtl/DwJdv1KToE2
+	 5ufAgj2vnigzOJKRloV/tjSuuMu0BuLM/PF9PN6g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Artemii Mashanov <ralerrdirsardx@gmail.com>,
-	Potnuri Bharat Teja <bharat@chelsio.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Anastasia Eskova <anastasia.eskova@ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0893/1167] cxgb4: allocate the full ethtool filter location array
-Date: Fri,  4 Dec 2026 19:05:20 +0900
-Message-ID: <20261204100725.459787083@linuxfoundation.org>
+Subject: [PATCH 6.6 0937/1167] s390/cert_store: Only allow the kernel to create cert_store_key keys
+Date: Fri,  4 Dec 2026 19:06:04 +0900
+Message-ID: <20261204100726.599498973@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,46 +69,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Artemii Mashanov <ralerrdirsardx@gmail.com>
+From: Anastasia Eskova <anastasia.eskova@ibm.com>
 
-[ Upstream commit ad2c7240a3981fd5f0142b61ca913b02ab476ede ]
+[ Upstream commit 23a04cb4f2bdbfc87fc4e1c15450e7f8cfc9842a ]
 
-The ethtool filter location array stores nentries u32 values, but
-cxgb4_init_ethtool_filters() passes nentries to kvzalloc() as a byte
-count. The insertion and lookup paths allow indices below nentries,
-which can address memory beyond the requested allocation.
+Keys of type cert_store_key can be created by any user with add_key() in
+any keyring, as the key type has no vet_description() callback. The type
+is registered whenever CONFIG_CERT_STORE is enabled, even if the machine
+has no DIAG 320 support.
 
-Allocate nentries elements with kvcalloc() and the element size.
-The array remains compatible with the existing kvfree() calls.
+cert_store_key_describe() expects a description in the format created by
+get_key_description(), i.e. a 64 byte key name followed by the VCE index
+and the certificate store token. If a key with a shorter description is
+created, seq_puts() may read beyond the end of the description
+allocation. Reading /proc/keys may then disclose adjacent kernel heap
+memory to the user space. Also, a consumer which trusts keys by type can
+be fooled by keys that were not created from the certificate store.
 
-The size mismatch was found by reviewing the allocation, the array
-declaration and the indexed accesses in the filter handlers.
+Add a vet_description() callback which only accepts the task currently
+executing refresh_store(), which creates all valid keys of this type.
 
-Fixes: d915c299f1da ("cxgb4: add skeleton for ethtool n-tuple filters")
-Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
-Reviewed-by: Potnuri Bharat Teja <bharat@chelsio.com>
-Link: https://patch.msgid.link/20261117090608.33178-1-ralerrdirsardx@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Anastasia Eskova <anastasia.eskova@ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ arch/s390/kernel/cert_store.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-index b77897aa06c4f..64441342f01a8 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-@@ -2264,7 +2264,9 @@ int cxgb4_init_ethtool_filters(struct adapter *adap)
- 	eth_filter->nentries = nentries;
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index 67a55afeb6c13..3dcbc30a52508 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -44,6 +44,9 @@
+ static debug_info_t *cert_store_dbf;
+ static debug_info_t *cert_store_hexdump;
  
- 	for (i = 0; i < adap->params.nports; i++) {
--		eth_filter->port[i].loc_array = kvzalloc(nentries, GFP_KERNEL);
-+		eth_filter->port[i].loc_array =
-+			kvcalloc(nentries, sizeof(*eth_filter->port[i].loc_array),
-+				 GFP_KERNEL);
- 		if (!eth_filter->port[i].loc_array) {
- 			ret = -ENOMEM;
- 			goto free_eth_finfo;
++/* Task currently running refresh_store(). Written under cs_refresh_lock. */
++static struct task_struct *cs_refresh_task;
++
+ #define pr_dbf_msg(fmt, ...) \
+ 	debug_sprintf_event(cert_store_dbf, 3, fmt "\n", ## __VA_ARGS__)
+ 
+@@ -146,12 +149,24 @@ static void cert_store_key_describe(const struct key *key, struct seq_file *m)
+ 		seq_printf(m, ": %u", key->datalen);
+ }
+ 
++/*
++ * Only the kernel may create keys of this type. Accept the task which runs
++ * refresh_store(), as it cannot execute userspace during the refresh.
++ */
++static int cert_store_key_vet_description(const char *description)
++{
++	if (READ_ONCE(cs_refresh_task) != current)
++		return -EPERM;
++	return 0;
++}
++
+ /*
+  * Certificate store key type takes over properties of
+  * user key but cannot be updated.
+  */
+ static struct key_type key_type_cert_store_key = {
+ 	.name		= CERT_STORE_KEY_TYPE_NAME,
++	.vet_description = cert_store_key_vet_description,
+ 	.preparse	= user_preparse,
+ 	.free_preparse	= user_free_preparse,
+ 	.instantiate	= generic_key_instantiate,
+@@ -760,6 +775,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
+ 	if (rc)
+ 		return rc;
+ 
++	WRITE_ONCE(cs_refresh_task, current);
+ 	for (retries = 0; retries < DIAG_MAX_RETRIES; retries++) {
+ 		/* Request certificates from certificate store. */
+ 		rc = fill_cs_keyring();
+@@ -768,6 +784,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
+ 		if (rc != -EAGAIN)
+ 			break;
+ 	}
++	WRITE_ONCE(cs_refresh_task, NULL);
+ 	cs_status_val = rc;
+ 	mutex_unlock(&cs_refresh_lock);
+ 
 -- 
 2.53.0
 
