@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383612;
-	b=LrxYekvwU8bSp5hepZG/X8Jd2PpvnxGToLTmQ44m6zvbEL5eGDIaCBiuFvmLFdTCk3BU
-	 Jpa4+Y5wW7mdlVIuGFgi2SEYnOqod0n5cB8qvrZWWU/3DSZ+oLCE2C95XpG+VfGib5pqS
-	 CSAH5UXpDX7RLTlqB/YrJjr93QKRANPQibKf3ZCMsGAej5FFKLpBjVXKqygw2PaqdcmJb
-	 ueggdXbUW1EKn4sAGkypNDMnL6LSxuSjwTwxwOTvPseh1LSSCaHxNM17BR6FS/pIun0ae
-	 EEA+m3U7s+vRRfipEUlZkaKZ5lSsci1Up49M76BOUOn5O0h5akaiXt0oBNwljz/Hw/g==
+	t=1796383614;
+	b=0bzbpflJTS1n4cC9FhYurwyKSJ8tHRxeR2Uj8lKT8u7h+/t4C9PEQpyu9F2rEB1FFl9j
+	 FdQxyfz77QOFIJbmxHi5crnbk3cjkxp9IhlJ2FZlOEIRhBHXZ3jWoD9em2wDMoVnFZ4qv
+	 Pozf8Y08ngFrqhKzzS8ip+wXXpCTphsFmNaslOZgWD8mGsKj2RTf0oeBkiV0ZROO8ulYM
+	 gV3SFZYCA/ilyHcx/49JVN13ALx7SwsroCA2eLri3L6siVxKr5/bUZFsrahEoPQstCJgF
+	 nnHrOahJcvFDPO5d0GX5iM6bJSq5y6ga+4OGc7ERk5YZGQuDZhxYgINDV/glDLcbM5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383614;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DQLIGIAyFo2GsgtsU8ffkX6WK6AeccAzpUTob03iktA=;
-	b=OcQpgZA7GmGu0RUtB8e+LdaRPvzhFhK+9HDAUwlm4iqTFomocSvW/StWWAWfy1ty2DcS
-	 6xrKagFz1u8l2PyP98+g3Iw2t3FP8W2uu+F+fvXvpPNqcHW2ZXW8+S8qkkEGDCeipdnZ/
-	 4AT6PSzSSpVZeYgHaBAPwRIORYF6F50ZQ7HjgTwMpG7GDTL4JNUp4KR43GizNQCMVGu25
-	 gX442B8pYT4pYXmWKhYh15bkPvPJIsuvPyelMcYmxy7Id/Mie6BMyFXQq97Nhcuyp4QW1
-	 vBtuDOfh/u8WGlXwqwkoS9p2dXyY9SOBnYbrHFRxqt+GIaYL3ewpWcEnzxM2OX2SzZA==
+	bh=GWq+crXTdxEZuNDEZAPUKoKNdiJ3gngRzKsYPMuiHsY=;
+	b=hF9eVsQAanfjThBp9euzJ8CToEix2739P0CyNHPZjURPIef+FjgN4frBzuFYAf3qD6rF
+	 isHzANAzWURAl2xILyI/RbqcEde81Om3JolrAYgR8ZwNqMaSGmJ8OREFWmnimHQlnQOvc
+	 PliheIPkGVzkIQwkMs4eG8iN/zWmh8kV9QktBqelGvUActK5J+AsWjCO2Ne6sPP7E98oP
+	 MQAAkHwgAWSLM/yAwV4RYABWLHqG6ul7alRUK3lsJPSaOx2YZm1zA1RcelATLyLQwQ6Mg
+	 21iWCFaz5bm4iVxxoYuIgA/6+vNL270vViF9jWtiDoLH5KOoMRe+6ZHFviyemaDZsbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QFZNSX9Q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p7haMLyy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 823FA606A32D;
-	Fri,  4 Dec 2026 11:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF2C606A322;
+	Fri,  4 Dec 2026 11:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QFZNSX9Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8F71F000CE;
-	Fri,  4 Dec 2026 11:26:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p7haMLyy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 388431F000CE;
+	Fri,  4 Dec 2026 11:26:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383612;
-	bh=DQLIGIAyFo2GsgtsU8ffkX6WK6AeccAzpUTob03iktA=;
+	s=korg; t=1796383614;
+	bh=GWq+crXTdxEZuNDEZAPUKoKNdiJ3gngRzKsYPMuiHsY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QFZNSX9Q4BmCBCpJ5r0OllhJHNlXkxiLYSFoBuEJx8WGTAluulkT/zWvOAkXyLpYN
-	 M00FUPBX8tkcs6gDBn1ArWEDiAOu/ENqBEuv6q98bR5ExbEg1MXlqoE+pigKe591ve
-	 uapapf6J+I7OmYZYjj1m+EmGiFdSOnAnFeJ4JloM=
+	b=p7haMLyyi6IOl2uu13LbDeCOGiymKbpiKNQKvACBDHYYZUTcRCQ+kNxrghrmUC5YO
+	 2gIoZ1aV0vP6i2zC7O9xsoiuNG8+FjNitNp18yY4eaGsJxWyeMYjL53j3V6nlPyStV
+	 M8a2e5kB12MV2HuP9ZM3txcwgxsFpWFcO1/tRgZQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 297/555] bpf: Fix NULL dereference in XDP redirect from async callbacks
-Date: Fri,  4 Dec 2026 19:05:40 +0900
-Message-ID: <20261204100620.499844613@linuxfoundation.org>
+Subject: [PATCH 6.12 298/555] bpf: Fix reads past an enum in prints of BTF data
+Date: Fri,  4 Dec 2026 19:05:41 +0900
+Message-ID: <20261204100620.568711718@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,67 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit f28ed533106bc01aedba6ba47c0e1a1098c92092 ]
+[ Upstream commit 6c8d5a113c2341a9fc12a6550c0645d5cda0d56d ]
 
-bpf_redirect() and bpf_redirect_map() do not take the context, so the
-timer callback of an XDP program can call them. There is no
-current->bpf_net_context then:
+An enum has 1, 2, 4 or 8 bytes. It's read as int, enum64 as u64,
+whatever the size is. The file of a map in bpffs shows what is behind
+a key or a value that ends with a short enum.
 
-  KASAN: null-ptr-deref in range [0x0000000000000038-0x000000000000003f]
-  RIP: 0010:bpf_xdp_redirect+0x5b/0x170
+Read as many bytes as the type has. The check of a member of a struct
+with bitfields takes any enum for 4 bytes, so an enum of 8 bytes can
+stick out of it. Use the size there too.
 
-Return XDP_ABORTED, like the tc helpers return TC_ACT_SHOT. It is one
-more test and branch on a value that is loaded anyway.
+Short enums are printed by their names. BTF with an enum that sticks
+out of its struct is refused, compilers don't make it.
 
-Fixes: 401cb7dae813 ("net: Reference bpf_redirect_info via task_struct on PREEMPT_RT.")
+Fixes: 9eea98497951 ("bpf: fix BTF verification of enums")
+Fixes: 6089fb325cf7 ("bpf: Add btf enum64 support")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-17-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-24-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/filter.h | 5 +++--
- net/core/filter.c      | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ kernel/bpf/btf.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index b88a213bcbbe1..8aeb073792c39 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1740,13 +1740,14 @@ static __always_inline long __bpf_xdp_redirect_map(struct bpf_map *map, u64 inde
- 						   u64 flags, const u64 flag_mask,
- 						   void *lookup_elem(struct bpf_map *map, u32 key))
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index e152b4d9113f8..12354e9a66456 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -4317,7 +4317,7 @@ static int btf_enum_check_kflag_member(struct btf_verifier_env *env,
+ 			return -EINVAL;
+ 		}
+ 
+-		nr_bits = int_bitsize;
++		nr_bits = member_type->size * BITS_PER_BYTE;
+ 	} else if (nr_bits > int_bitsize) {
+ 		btf_verifier_log_member(env, struct_type, member,
+ 					"Invalid member bitfield_size");
+@@ -4400,12 +4400,30 @@ static void btf_enum_log(struct btf_verifier_env *env,
+ 	btf_verifier_log(env, "size=%u vlen=%u", t->size, btf_type_vlen(t));
+ }
+ 
++static s64 btf_enum_read(const struct btf_type *t, const void *data)
++{
++	bool sign = btf_type_kflag(t);
++
++	switch (t->size) {
++	case 1:
++		return sign ? *(s8 *)data : *(u8 *)data;
++	case 2:
++		return sign ? *(s16 *)data : *(u16 *)data;
++	case 4:
++		return sign ? (s64)*(s32 *)data : *(u32 *)data;
++	default:
++		return *(s64 *)data;
++	}
++}
++
+ static void btf_enum_show(const struct btf *btf, const struct btf_type *t,
+ 			  u32 type_id, void *data, u8 bits_offset,
+ 			  struct btf_show *show)
  {
--	struct bpf_redirect_info *ri = bpf_net_ctx_get_ri();
- 	const u64 action_mask = XDP_ABORTED | XDP_DROP | XDP_PASS | XDP_TX;
-+	struct bpf_redirect_info *ri;
+ 	const struct btf_enum *enums = btf_type_enum(t);
+ 	u32 i, nr_enums = btf_type_vlen(t);
++	/* Old compilers don't set the flag for negative values */
++	u32 mask = t->size < 4 ? BIT(t->size * BITS_PER_BYTE) - 1 : U32_MAX;
+ 	void *safe_data;
+ 	int v;
  
- 	/* Lower bits of the flags are used as return code on lookup failure */
--	if (unlikely(flags & ~(action_mask | flag_mask)))
-+	if (unlikely(!bpf_net_ctx_get() || flags & ~(action_mask | flag_mask)))
- 		return XDP_ABORTED;
+@@ -4413,10 +4431,10 @@ static void btf_enum_show(const struct btf *btf, const struct btf_type *t,
+ 	if (!safe_data)
+ 		return;
  
-+	ri = bpf_net_ctx_get_ri();
- 	ri->tgt_value = lookup_elem(map, index);
- 	if (unlikely(!ri->tgt_value) && !(flags & BPF_F_BROADCAST)) {
- 		/* If the lookup fails we want to clear out the state in the
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 22ea8540f3114..3d75bd7137477 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -4742,11 +4742,12 @@ int xdp_do_generic_redirect(struct net_device *dev, struct sk_buff *skb,
+-	v = *(int *)safe_data;
++	v = btf_enum_read(t, safe_data);
  
- BPF_CALL_2(bpf_xdp_redirect, u32, ifindex, u64, flags)
- {
--	struct bpf_redirect_info *ri = bpf_net_ctx_get_ri();
-+	struct bpf_redirect_info *ri;
+ 	for (i = 0; i < nr_enums; i++) {
+-		if (v != enums[i].val)
++		if ((v ^ enums[i].val) & mask)
+ 			continue;
  
--	if (unlikely(flags))
-+	if (unlikely(!bpf_net_ctx_get() || flags))
- 		return XDP_ABORTED;
+ 		btf_show_type_value(show, "%s",
+@@ -4516,7 +4534,7 @@ static void btf_enum64_show(const struct btf *btf, const struct btf_type *t,
+ 	if (!safe_data)
+ 		return;
  
-+	ri = bpf_net_ctx_get_ri();
- 	/* NB! Map type UNSPEC and map_id == INT_MAX (never generated
- 	 * by map_idr) is used for ifindex based XDP redirect.
- 	 */
+-	v = *(u64 *)safe_data;
++	v = btf_enum_read(t, safe_data);
+ 
+ 	for (i = 0; i < nr_enums; i++) {
+ 		if (v != btf_enum64_value(enums + i))
 -- 
 2.53.0
 
