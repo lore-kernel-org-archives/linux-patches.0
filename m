@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379508;
-	b=hBNlj37SaX3gOlNPWjaKnG6tei/KY62QfRlbb3aAxWcBEPavk7fa1BMpPHo8u3V8Wqx/
-	 5n6p81N/wyuQyHA0DlWKpxCvItNkbV1YG6YpIsQEgxnFAI08DIiYYKZoMSaXsZsong/yF
-	 tI58BBox1ez1yfD4COkb1DDwKebO4PobCnrFGrs3TmmQXXrY01P4Ovv3UI+h8rxfEtcpt
-	 r4ijva7ULKr35XnsOxDMKvlhFAcDngbwvwxk4geAD2g9TPQEdEJZmoiIYJJHwAVG4+pRh
-	 SAcipP7Xw5RrkjOVueTZspPIFkIlf+CWaaImOiqBW2F5Y3rtAtX6bGUueM2NTfEQ9NA==
+	t=1796379511;
+	b=na/JLNTzepuGzM5EpvGbO869bF1G9LIPt1khL1P6O2Rj2/1rReSBsYY4ayiRPGUqw7Sf
+	 T50Vde+zydAtZZIwwB2T/oOPaePrxBFd86WkcMAmqhdwj/FMssQLf9KNR/Q1JWMbBirmY
+	 aI+nXNNr5PrfgjovJT831Gk7I3YNYBT1DNGw2uQlUgWSynKvM0aW4vStF+c+VR+3543W8
+	 wnITutz29k8Fgt9BeMcO+HIYJidAAjtDISSS0mYpCctALqTJ1kooFfeQdJQiFk/HSNwOQ
+	 hmYHUVFwWLlChWGF0XZYJpkGy5xhHASP6dk+2zWDzSB+iiv3kFXcv7E/FSyc387DL7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fOA5A4HeZEdeQp5wUR8JgxklZG1mgkMM6+71FGPsk2o=;
-	b=2NLz25YUCv+CHYZn2BuFgp+Mm07o1HeWCwwPzsokl3GGdO7cSkPiqdLfSUNAH/jD/cvv
-	 9Z64gZLjaAy3NEyGpAAH33Eo8NigAWA3UjiU1q2XAVjiqSgD5NqOt6uKutY5YxKekfL0A
-	 WQrv2BKMJC8Awu+kCcjGPUCh6h/TX9ox739QRJIQI74hBVC40U0Ok1QbHgIADCcSqy+x4
-	 e5umCBBciCgHh0PdBZqtmZtJR+z4cG6FoNOyT6YRcQH9Z1C1zYqHYbvAwvGTAQ9uNnzOq
-	 EL1rkh+tHDuWPOfRrb8e7csDT7D/qU4QZXd8kSlPL/sUdsdbssvUiTjV0mFeBsHdPkQ==
+	bh=sb9CxIwxrXz9C0UFVZulI+eXCNTlJOxC64P6taEts0c=;
+	b=OLJnaDgle4P3KloCzqHTrYBjytuVlvkaXvICQtpuRvQwX1j/Uji2yW6gOxXsULhk3YSA
+	 6iI6s8fHiQ07Ad4Ykhn9QOSsOLsdWe57ubbNjfslbVbJD5QcMdcf/E4l2wDJFCdr7aOCd
+	 7VKkINMOAiZ0unt1oBVwRNTiaw1dqbAF1eNz5cl5TvWltjDXntJbRenLrft6+OOwKB7uq
+	 lszhkAYu4o2qZyqZ81tN73jjOuOKOFB+LMmr6yO9V0K9TtmcZd/G90+80tK0K/pHsQOyS
+	 AwxOWnoMzy/mQBIEswZCRXlWVmc8S857TiON026QwXLj4WSUUYxhUJoXKWk+79W1mqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rkCie9aO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SOyMXcjV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D887E606A322;
-	Fri,  4 Dec 2026 10:18:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A153606A322;
+	Fri,  4 Dec 2026 10:18:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rkCie9aO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 532821F000C2;
-	Fri,  4 Dec 2026 10:18:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SOyMXcjV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88FE21F000CE;
+	Fri,  4 Dec 2026 10:18:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379508;
-	bh=fOA5A4HeZEdeQp5wUR8JgxklZG1mgkMM6+71FGPsk2o=;
+	s=korg; t=1796379511;
+	bh=sb9CxIwxrXz9C0UFVZulI+eXCNTlJOxC64P6taEts0c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rkCie9aOB9ApRJ1mO0o/VkxjvskEK3wt1o2HBBQtGazNVJCUPDKphMsrE22goQPsv
-	 hj/v5D5oRWdXecfT0KXvFJtCHw17cDJOrbu2eP7e/BT41iOkd7gglKdgau66BfC5gH
-	 1PvUYm+jQ5vdeifOcQMLx3TWgGvHqCo5N3WHo/g8=
+	b=SOyMXcjVAXag3dKGLNCOwDS8MMI5woTTNlQuAYjoT2P4oyq2R+WR2V5QMcNu3jjMh
+	 QoQvOT0fMivmRRKbEVu8IdZg1Kdprw4F6hSJPcDZxhbACZLF05mv0Aa4w02nfWg3rN
+	 L3QiDDYwcOMTB+AzJiIz5JsyD7Wi99l3hFTBwtKQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0023/1167] io_uring/sqpoll: manage task_work privately
-Date: Fri,  4 Dec 2026 18:50:50 +0900
-Message-ID: <20261204100702.649930150@linuxfoundation.org>
+Subject: [PATCH 6.6 0024/1167] io_uring: wake SQPOLL task when task_work is added to an empty queue
+Date: Fri,  4 Dec 2026 18:50:51 +0900
+Message-ID: <20261204100702.675159068@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,241 +69,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Jens Axboe <axboe@kernel.dk>
 
-Commit af5d68f8892f8ee8f137648b79ceb2abc153a19b upstream.
+Commit 78f9b61bd8e5466f0e90823e64e3d87c41f6258c upstream.
 
-Decouple from task_work running, and cap the number of entries we process
-at the time. If we exceed that number, push remaining entries to a retry
-list that we'll process first next time.
+If there's no current work on the list, we still need to potentially
+wake the SQPOLL task if it is sleeping. This is ordered with the
+wait queue addition in sqpoll, which adds to the wait queue before
+checking for pending work items.
 
-We cap the number of entries to process at 8, which is fairly random.
-We just want to get enough per-ctx batching here, while not processing
-endlessly.
-
-Since we manually run PF_IO_WORKER related task_work anyway as the task
-never exits to userspace, with this we no longer need to add an actual
-task_work item to the per-process list.
-
+Fixes: af5d68f8892f ("io_uring/sqpoll: manage task_work privately")
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.6 runs normal task_work in LIFO order, so don't reverse the
-list in tctx_task_work_run(), and its trace_io_uring_task_work_run()
-still takes the 'loops' argument. Run the retry_list in io_sq_thread()
-before the IO_SQ_THREAD_EXITING marking that 6.6 has]
-
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 42 +++++++++++++++++++++++++++++++++---------
- io_uring/io_uring.h | 24 ++++++++++++++++++------
- io_uring/sqpoll.c   | 29 ++++++++++++++++++++++++++++-
- 3 files changed, 79 insertions(+), 16 deletions(-)
+ io_uring/io_uring.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index ddae460e06c05..3fd27002f4f7e 100644
+index 3fd27002f4f7e..895011a3d8ce3 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -1197,7 +1197,14 @@ static void ctx_flush_and_put(struct io_ring_ctx *ctx, struct io_tw_state *ts)
- 	percpu_ref_put(&ctx->refs);
- }
- 
--static void handle_tw_list(struct llist_node *node, unsigned int *count)
-+/*
-+ * Run queued task_work, returning the number of entries processed in *count.
-+ * If more entries than max_entries are available, stop processing once this
-+ * is reached and return the rest of the list.
-+ */
-+struct llist_node *io_handle_tw_list(struct llist_node *node,
-+				     unsigned int *count,
-+				     unsigned int max_entries)
- {
- 	struct io_ring_ctx *ctx = NULL;
- 	struct io_tw_state ts = { };
-@@ -1226,9 +1233,10 @@ static void handle_tw_list(struct llist_node *node, unsigned int *count)
- 			ctx = NULL;
- 			cond_resched();
- 		}
--	} while (node);
-+	} while (node && *count < max_entries);
- 
- 	ctx_flush_and_put(ctx, &ts);
-+	return node;
- }
- 
- /**
-@@ -1274,27 +1282,39 @@ static __cold void io_fallback_tw(struct io_uring_task *tctx, bool sync)
- 	}
- }
- 
--void tctx_task_work(struct callback_head *cb)
-+struct llist_node *tctx_task_work_run(struct io_uring_task *tctx,
-+				      unsigned int max_entries,
-+				      unsigned int *count)
- {
--	struct io_uring_task *tctx = container_of(cb, struct io_uring_task,
--						  task_work);
- 	struct llist_node *node;
--	unsigned int count = 0;
- 
- 	if (unlikely(current->flags & PF_EXITING)) {
- 		io_fallback_tw(tctx, true);
--		return;
-+		return NULL;
- 	}
- 
- 	node = llist_del_all(&tctx->task_list);
- 	if (node)
--		handle_tw_list(node, &count);
-+		node = io_handle_tw_list(node, count, max_entries);
- 
- 	/* relaxed read is enough as only the task itself sets ->in_cancel */
- 	if (unlikely(atomic_read(&tctx->in_cancel)))
- 		io_uring_drop_tctx_refs(current);
- 
--	trace_io_uring_task_work_run(tctx, count, 1);
-+	trace_io_uring_task_work_run(tctx, *count, 1);
-+	return node;
-+}
-+
-+void tctx_task_work(struct callback_head *cb)
-+{
-+	struct io_uring_task *tctx;
-+	struct llist_node *ret;
-+	unsigned int count = 0;
-+
-+	tctx = container_of(cb, struct io_uring_task, task_work);
-+	ret = tctx_task_work_run(tctx, UINT_MAX, &count);
-+	/* can't happen */
-+	WARN_ON_ONCE(ret);
- }
- 
- static void io_poll_wq_wake_rcu(struct rcu_head *rcu)
-@@ -1388,6 +1408,10 @@ static void io_req_normal_work_add(struct io_kiocb *req)
- 	if (ctx->flags & IORING_SETUP_TASKRUN_FLAG)
+@@ -1409,8 +1409,13 @@ static void io_req_normal_work_add(struct io_kiocb *req)
  		atomic_or(IORING_SQ_TASKRUN, &ctx->rings->sq_flags);
  
-+	/* SQPOLL doesn't need the task_work added, it'll run it itself */
-+	if (ctx->flags & IORING_SETUP_SQPOLL)
-+		return;
+ 	/* SQPOLL doesn't need the task_work added, it'll run it itself */
+-	if (ctx->flags & IORING_SETUP_SQPOLL)
++	if (ctx->flags & IORING_SETUP_SQPOLL) {
++		struct io_sq_data *sqd = ctx->sq_data;
 +
++		if (wq_has_sleeper(&sqd->wait))
++			wake_up(&sqd->wait);
+ 		return;
++	}
+ 
  	if (likely(!task_work_add(req->task, &tctx->task_work, ctx->notify_method)))
  		return;
- 
-diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
-index a3c97ffb4d146..0d749588ab21b 100644
---- a/io_uring/io_uring.h
-+++ b/io_uring/io_uring.h
-@@ -77,6 +77,8 @@ void io_req_task_queue(struct io_kiocb *req);
- void io_req_task_complete(struct io_kiocb *req, struct io_tw_state *ts);
- void io_req_task_queue_fail(struct io_kiocb *req, int ret);
- void io_req_task_submit(struct io_kiocb *req, struct io_tw_state *ts);
-+struct llist_node *io_handle_tw_list(struct llist_node *node, unsigned int *count, unsigned int max_entries);
-+struct llist_node *tctx_task_work_run(struct io_uring_task *tctx, unsigned int max_entries, unsigned int *count);
- void tctx_task_work(struct callback_head *cb);
- __cold void io_uring_cancel_generic(bool cancel_all, struct io_sq_data *sqd);
- int io_uring_alloc_task_context(struct task_struct *task,
-@@ -338,6 +340,8 @@ static inline unsigned int io_sqring_entries(struct io_ring_ctx *ctx)
- 
- static inline int io_run_task_work(void)
- {
-+	bool ret = false;
-+
- 	/*
- 	 * Always check-and-clear the task_work notification signal. With how
- 	 * signaling works for task_work, we can find it set with nothing to
-@@ -349,18 +353,26 @@ static inline int io_run_task_work(void)
- 	 * PF_IO_WORKER never returns to userspace, so check here if we have
- 	 * notify work that needs processing.
- 	 */
--	if (current->flags & PF_IO_WORKER &&
--	    test_thread_flag(TIF_NOTIFY_RESUME)) {
--		__set_current_state(TASK_RUNNING);
--		resume_user_mode_work(NULL);
-+	if (current->flags & PF_IO_WORKER) {
-+		if (test_thread_flag(TIF_NOTIFY_RESUME)) {
-+			__set_current_state(TASK_RUNNING);
-+			resume_user_mode_work(NULL);
-+		}
-+		if (current->io_uring) {
-+			unsigned int count = 0;
-+
-+			tctx_task_work_run(current->io_uring, UINT_MAX, &count);
-+			if (count)
-+				ret = true;
-+		}
- 	}
- 	if (task_work_pending(current)) {
- 		__set_current_state(TASK_RUNNING);
- 		task_work_run();
--		return 1;
-+		ret = true;
- 	}
- 
--	return 0;
-+	return ret;
- }
- 
- static inline bool io_task_work_pending(struct io_ring_ctx *ctx)
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index 75065de8d7d3c..716cb3cc7e2c0 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -19,6 +19,7 @@
- #include "sqpoll.h"
- 
- #define IORING_SQPOLL_CAP_ENTRIES_VALUE 8
-+#define IORING_TW_CAP_ENTRIES_VALUE	8
- 
- enum {
- 	IO_SQ_THREAD_SHOULD_STOP = 0,
-@@ -238,8 +239,31 @@ static bool io_sqd_handle_event(struct io_sq_data *sqd)
- 	return did_sig || test_bit(IO_SQ_THREAD_SHOULD_STOP, &sqd->state);
- }
- 
-+/*
-+ * Run task_work, processing the retry_list first. The retry_list holds
-+ * entries that we passed on in the previous run, if we had more task_work
-+ * than we were asked to process. Newly queued task_work isn't run until the
-+ * retry list has been fully processed.
-+ */
-+static unsigned int io_sq_tw(struct llist_node **retry_list, int max_entries)
-+{
-+	struct io_uring_task *tctx = current->io_uring;
-+	unsigned int count = 0;
-+
-+	if (*retry_list) {
-+		*retry_list = io_handle_tw_list(*retry_list, &count, max_entries);
-+		if (count >= max_entries)
-+			return count;
-+		max_entries -= count;
-+	}
-+
-+	*retry_list = tctx_task_work_run(tctx, max_entries, &count);
-+	return count;
-+}
-+
- static int io_sq_thread(void *data)
- {
-+	struct llist_node *retry_list = NULL;
- 	struct io_sq_data *sqd = data;
- 	struct io_ring_ctx *ctx;
- 	unsigned long timeout = 0;
-@@ -284,7 +308,7 @@ static int io_sq_thread(void *data)
- 			if (!sqt_spin && (ret > 0 || !wq_list_empty(&ctx->iopoll_list)))
- 				sqt_spin = true;
- 		}
--		if (io_run_task_work())
-+		if (io_sq_tw(&retry_list, IORING_TW_CAP_ENTRIES_VALUE))
- 			sqt_spin = true;
- 
- 		if (sqt_spin || !time_after(jiffies, timeout)) {
-@@ -346,6 +370,9 @@ static int io_sq_thread(void *data)
- 		timeout = jiffies + sqd->sq_thread_idle;
- 	}
- 
-+	if (retry_list)
-+		io_sq_tw(&retry_list, UINT_MAX);
-+
- 	/*
- 	 * Cancelation drops sqd->lock while it waits, and a ring could attach
- 	 * to a thread that is on its way out. A fatal signal doesn't set the
 -- 
 2.53.0
 
