@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387374;
-	b=HPtzg0g3SE7Gg5AVGDtiIWpL708DrSpNECw+hP6jF+AYilOLh/wJTPcJZuSIzoAyWkjL
-	 RqNALtnyXR9UG0hOEOUk8bLXTZ+WbQWVffa/twTONR6L152VHk/ySI56E3b0wEIInE7qw
-	 j1SxX9BhiXXsfspW1ERTmzJXiZO3R+x+AZZQjrI5xdkQg7omOJsVWgfTrSXxm2GLQEak3
-	 M/3qzV8cStyXeFWHd54WV9T6/T37WJf5Z0Dcu2fDdN/0Wz84h/0S8+1ZVN0lGTxlNZjvV
-	 No1gIOa30iAZ3r6iAbuwJpP7TrFxJOBiPL8LCvkbG85cQ0oOGbBIzruu7mW0LU6in1w==
+	t=1796387376;
+	b=3YGE/98l2J9+s8Jmf+u/t3tSX6LeCK2t6IkFf/1uYfD32NWeV4DcGAsXLUiPLhdfF1Gj
+	 knnzTz2BpJf+uvCKitWyv9Yq42+NcjqCpu+PgtFunmQ01Nkqlnx9VV27hoMV9jiiIXvTq
+	 gXx5ASw5baj3K42kubDHW6ez7WLyKZGXbACj1figE1gwdn68WJQsJm3O3WF4n+74nStM5
+	 vRL3aDev5AQu/28U+k1hmFOt/Da6k9YCQEP6OdvBpr8pjsiMBf5xzuCXGqNvgF6Xz6eN+
+	 wd6dNia86VaoIoiE4mA6rOetaB65m5Xli0wxOMcVDdw1bGJXgu7I/8pz6U+BAzJYlQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387376;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kCCLmv/jy2XxwQ4pNBVOP0y5aZZVh6ieUolx25coeqI=;
-	b=nNQ/FbXAL+fEwM1v1U1xsM0dWTF1yjQeqme7AuW2Tpp9Om8pjtu06+l/hlZJB6knOmTV
-	 6iC/XeYR0SWjgN/+iqcf6JMwm5YA9Crcef2l/TuT/rNvPzGny2oPGEdbH95vP/mS+C+/8
-	 ymPppYPEKCP+3VajZ46B2EV8GrKZERTo8OL3gNMQKS+YJ6Yuk5G3fhqhg6qKlLnLRW0Kt
-	 5JlGRiTvUu/Di+oPaaWBJuxCGMmo87uOuMqT+MADjKfzdZ25WTumR+jtmHZGriRGR1OH6
-	 wNT5LUTZ1cWTDw6/H+7FB23uxmc0/hGTUu9lEilFqDcY+tey4KoBZom5WP6hz4yrxSA==
+	bh=m46JEwtsEQduu6kQh3nmpWUkcBhLpVHZHrOMJiLIpx8=;
+	b=Xs4R8oU5RBp2x9n+/nzJ1ZS9tiwLX0RzouUAtCtkMXhmIGrk+rq1c/C3xRjLENKhFINe
+	 Vm8EFvPjR0+8hr+j8kUxZ/tJAYiZlNWY6pIFkbWTOdwuDU+6OdhdnTeyR5fi5YWxjoAyj
+	 YlJ4nbkdjPOcvrpb21QA3jeqzlX1sibGyDXFQRN0qStVXxHqtIphYkX99cWXlqkZDYPtE
+	 k9AKjlnxPK1v6JUHmI8d7sN4ToutaWEwFImWmjFfl8vd+JDUhz7p5gyCnPGDyyYmQTGcw
+	 44NEC/L9GIwTZKcqtE2iSd/Gwu4D30d4+Qh3LoVlWfa1i/M+g9iDlyAAsHrGg7ftIsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FndLjr7l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M9IL+G4w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6718C606A32C;
-	Fri,  4 Dec 2026 12:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6D3606A322;
+	Fri,  4 Dec 2026 12:29:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FndLjr7l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1576B1F000C2;
-	Fri,  4 Dec 2026 12:29:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M9IL+G4w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57AB1F000CE;
+	Fri,  4 Dec 2026 12:29:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387373;
-	bh=kCCLmv/jy2XxwQ4pNBVOP0y5aZZVh6ieUolx25coeqI=;
+	s=korg; t=1796387376;
+	bh=m46JEwtsEQduu6kQh3nmpWUkcBhLpVHZHrOMJiLIpx8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FndLjr7lF46tJfIMoa7g8Y/vt46XkjrKC/JeLFxzFm0V2ZU3PMf8h3jcWIKx+DCyo
-	 zduQhZD97CPi4BxiNNyRLOWUaM/iqZDXf1uyaWWtnVtYgQjukUkQNs/8TQk73C1ZMH
-	 4z6IaSeHBSrVferOpsJ4aV7YcXZbHiI7WwJ72gi8=
+	b=M9IL+G4wOI9yt2BRJXzHutVZQSpwHNFjSNkXYI4V9LTypLqwp25GPMZePqsTXiQ+R
+	 ZhOF6Q4X8EwN4RiyTTlYyWZk3jWsiuHXNTtqNqLfjhkmaT/lGfEwJpdf9TBJqkVJbw
+	 PXgOWB0v7+ip2iI2YENWeJPJlG6Fs14r8wZb98ts=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vernon Yang <yanglincheng@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Barry Song <baohua@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Zach OKeefe <zokeefe@google.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	David Howells <dhowells@redhat.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0217/1059] mm: khugepaged: fix folio is used after pte_unmap_unlock()
-Date: Fri,  4 Dec 2026 18:55:48 +0900
-Message-ID: <20261204100649.893850938@linuxfoundation.org>
+Subject: [PATCH 6.1 0218/1059] smb: client: reclaim credits for decrypted reads with no matching mid
+Date: Fri,  4 Dec 2026 18:55:49 +0900
+Message-ID: <20261204100649.918875696@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -75,128 +73,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vernon Yang <yanglincheng@kylinos.cn>
+From: Paulo Alcantara <pc@manguebit.org>
 
-[ Upstream commit ba2f1f92ddfabd340c9248fd2380104f717ee8b1 ]
+[ Upstream commit 78f73985846465a25a7bd1d89904053661f3ca92 ]
 
-After the page table lock has dropped, the folio can be freed
-concurrently.  The trace_mm_khugepaged_scan_pmd() is left with a dangling
-folio pointer.
+When a decrypted SMB2 READ response carries a MessageId that matches no
+outstanding request, both the inline receive_encrypted_read() and the
+offloaded smb2_decrypt_offload() paths drop the frame without accounting
+the credits the server granted in it.  The plaintext unknown-frame path in
+cifs_demultiplex_thread() already reclaims them with
+smb2_add_credits_from_hdr(), so encrypted reads leak credits that the
+plaintext path would not.
 
-So using the folio_pfn() before dropping the page table lock, closing
-use-after-free window.
+This also happens for legitimate frames - e.g. a reply that arrives after
+the client has timed out and dropped the mid - so over a long-lived
+connection the client's credit count drifts down and can eventually starve
+it of the ability to issue requests.  The frame is AEAD-authenticated, so
+the granted credits in the decrypted header come from the real server and
+are safe to apply.
 
-And other pre-existing bug, When the `for (i = 0; i < HPAGE_PMD_NR; i++)`
-iteration to terminate and the folio operation preceding is normal, but
-pfn will be incorrect.  so we really only trace the PFN if it really was
-problematic.
+Reclaim the credits from the decrypted header before dropping the frame,
+and export smb2_add_credits_from_hdr() so the SMB2 receive paths can use it.
 
-Link: https://lore.kernel.org/20260909025804.3233645-3-vernon2gm@gmail.com
-Fixes: 7d2eba0557c1 ("mm: add tracepoint for scanning pages")
-Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Zach O'Keefe <zokeefe@google.com>
-Cc: <stable@vger.kernel.org>
-[ sashal: Replaced upstream's folio_pfn(folio) with folio_pfn(page_folio(page)) at the shared-PTE exit, since folio isn't assigned yet there, and kept the older function names and the tracepoint's writable argument. ]
+Fixes: c42a6abe3012 ("CIFS: Add capability to decrypt big read responses")
+Fixes: 35cf94a39728 ("smb3: allow parallelizing decryption of reads")
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Reviewed-by: David Howells <dhowells@redhat.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: stable@vger.kernel.org
+[ sashal: Context lines in the cifsproto.h prototype hunk were adjusted, since the older tree still uses extern prototypes, while the logic changes match the original. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/trace/events/huge_memory.h | 6 +++---
- mm/khugepaged.c                    | 9 ++++++++-
- 2 files changed, 11 insertions(+), 4 deletions(-)
+ fs/smb/client/cifsproto.h | 1 +
+ fs/smb/client/connect.c   | 3 +--
+ fs/smb/client/smb2ops.c   | 6 ++++--
+ 3 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/include/trace/events/huge_memory.h b/include/trace/events/huge_memory.h
-index 23bd4c1f984e8..54a85638ab99f 100644
---- a/include/trace/events/huge_memory.h
-+++ b/include/trace/events/huge_memory.h
-@@ -53,10 +53,10 @@ SCAN_STATUS
- 
- TRACE_EVENT(mm_khugepaged_scan_pmd,
- 
--	TP_PROTO(struct mm_struct *mm, struct page *page, bool writable,
-+	TP_PROTO(struct mm_struct *mm, unsigned long pfn, bool writable,
- 		 int referenced, int none_or_zero, int status, int unmapped),
- 
--	TP_ARGS(mm, page, writable, referenced, none_or_zero, status, unmapped),
-+	TP_ARGS(mm, pfn, writable, referenced, none_or_zero, status, unmapped),
- 
- 	TP_STRUCT__entry(
- 		__field(struct mm_struct *, mm)
-@@ -70,7 +70,7 @@ TRACE_EVENT(mm_khugepaged_scan_pmd,
- 
- 	TP_fast_assign(
- 		__entry->mm = mm;
--		__entry->pfn = page ? page_to_pfn(page) : -1;
-+		__entry->pfn = pfn;
- 		__entry->writable = writable;
- 		__entry->referenced = referenced;
- 		__entry->none_or_zero = none_or_zero;
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index ba41de673bc15..fabbcf2d735d4 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1142,6 +1142,7 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
- 	int none_or_zero = 0, shared = 0;
- 	struct page *page = NULL;
- 	struct folio *folio = NULL;
-+	unsigned long failed_pfn = -1;
- 	unsigned long _address;
- 	spinlock_t *ptl;
- 	int node = NUMA_NO_NODE, unmapped = 0;
-@@ -1218,6 +1219,7 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
- 			if (cc->is_khugepaged &&
- 			    shared > khugepaged_max_ptes_shared) {
- 				result = SCAN_EXCEED_SHARED_PTE;
-+				failed_pfn = folio_pfn(page_folio(page));
- 				count_vm_event(THP_SCAN_EXCEED_SHARED_PTE);
- 				goto out_unmap;
- 			}
-@@ -1233,19 +1235,23 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
- 		node = folio_nid(folio);
- 		if (hpage_collapse_scan_abort(node, cc)) {
- 			result = SCAN_SCAN_ABORT;
-+			failed_pfn = folio_pfn(folio);
- 			goto out_unmap;
- 		}
- 		cc->node_load[node]++;
- 		if (!folio_test_lru(folio)) {
- 			result = SCAN_PAGE_LRU;
-+			failed_pfn = folio_pfn(folio);
- 			goto out_unmap;
- 		}
- 		if (folio_test_locked(folio)) {
- 			result = SCAN_PAGE_LOCK;
-+			failed_pfn = folio_pfn(folio);
- 			goto out_unmap;
- 		}
- 		if (!folio_test_anon(folio)) {
- 			result = SCAN_PAGE_ANON;
-+			failed_pfn = folio_pfn(folio);
- 			goto out_unmap;
- 		}
- 
-@@ -1268,6 +1274,7 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
- 		 */
- 		if (!is_refcount_suitable(&folio->page)) {
- 			result = SCAN_PAGE_COUNT;
-+			failed_pfn = folio_pfn(folio);
- 			goto out_unmap;
- 		}
- 
-@@ -1299,7 +1306,7 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
- 		*mmap_locked = false;
- 	}
- out:
--	trace_mm_khugepaged_scan_pmd(mm, &folio->page, writable, referenced,
-+	trace_mm_khugepaged_scan_pmd(mm, failed_pfn, writable, referenced,
- 				     none_or_zero, result, unmapped);
- 	return result;
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 8cfa504e6bd83..7f462ba39a93d 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -160,6 +160,7 @@ cifs_mark_tcp_ses_conns_for_reconnect(struct TCP_Server_Info *server,
+ 				      bool mark_smb_session);
+ extern int cifs_reconnect(struct TCP_Server_Info *server,
+ 			  bool mark_smb_session);
++void smb2_add_credits_from_hdr(char *buffer, struct TCP_Server_Info *server);
+ extern int checkSMB(char *buf, unsigned int len, struct TCP_Server_Info *srvr);
+ extern bool is_valid_oplock_break(char *, struct TCP_Server_Info *);
+ extern bool backup_cred(struct cifs_sb_info *);
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 7895f0f4831e6..df8634228cbad 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1163,8 +1163,7 @@ cifs_handle_standard(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 	return 0;
  }
+ 
+-static void
+-smb2_add_credits_from_hdr(char *buffer, struct TCP_Server_Info *server)
++void smb2_add_credits_from_hdr(char *buffer, struct TCP_Server_Info *server)
+ {
+ 	struct smb2_hdr *shdr = (struct smb2_hdr *)buffer;
+ 	int scredits, in_flight;
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 17a44992667c2..20a166e1a5b52 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -5113,9 +5113,10 @@ static void smb2_decrypt_offload(struct work_struct *work)
+ 
+ 	dw->server->lstrp = jiffies;
+ 	mid = smb2_find_dequeue_mid(dw->server, dw->buf);
+-	if (mid == NULL)
++	if (mid == NULL) {
+ 		cifs_dbg(FYI, "mid not found\n");
+-	else {
++		smb2_add_credits_from_hdr(dw->buf, dw->server);
++	} else {
+ 		mid->decrypted = true;
+ 		rc = handle_read_data(dw->server, mid, dw->buf,
+ 				      dw->server->vals->read_rsp_size,
+@@ -5245,6 +5246,7 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
+ 	*mid = smb2_find_mid(server, buf);
+ 	if (*mid == NULL) {
+ 		cifs_dbg(FYI, "mid not found\n");
++		smb2_add_credits_from_hdr(buf, server);
+ 		rc = -1;
+ 	} else {
+ 		cifs_dbg(FYI, "mid found\n");
 -- 
 2.53.0
 
