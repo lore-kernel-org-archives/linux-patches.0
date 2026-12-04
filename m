@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386172;
-	b=gZNTiThRaA4QBcu/Q8mUm3w12J0ptR7yvn4CSVgsbwz43rsSmwrQeF+GXBjd5cug8sMn
-	 O1HSLyhXIbJuOZ3xuK4M4MSsUg3/a7jgXXlCTJifKYVQKZqAdGGUi5vis8OCxBPELSgTW
-	 W7lyEn9EDZlAse3pMvjZcH24/agNna1qs7/xZg9zlufncog4pktEdwCz6FDjb0tkpHPVD
-	 wpnNUXQqooL63qUrY9JgmgzH5ljS5vN3wvT1OCi80vdMQzwBJ/o7IN6PsuYWIHM1SbMmu
-	 R8VRxXEOnZ1q+TyAX7rvv9cBo0bs8ZNIt9oYG2GXS/MwTz3pYeeiPivn9cNT8rw9RLw==
+	t=1796386178;
+	b=a+9wyOJI8Rr5oekmEkUXKDdtWBT8/bXvoxyY948ZRdlfVvPprJ0tcpoMQVDuWEE5Lfyu
+	 o8MfzNun3bDLsS3a7sIf/x+vGnA6BTTn9+Bj7jXTPtyVz5UASFVtZHnI1+BO0z5CjDp3V
+	 fs1IRolR2L82fpX5T9SL0QSQkPapcaBbwXPcEjoIu3z1hhn0jIYeXXE3dMB2bjdI1ojb9
+	 ctHvHPcJb40pGY+oRDHWaa2BIOczzaL5f5zjt4DQDweCcIx03simcbWLk5peko2hJ64fj
+	 NpD9bgn9O7F1EsL2LdsCtEnGSD04nra96jmoEYlSplhyd/qGO2tv3pnAJblNPenN91A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386178;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AoUvDYCoFxUFDw4pQ73y+GyKfSOf0BYmQembNXYBlX4=;
-	b=diFFaq+gmnmqVSvB37ZNvdOOvex+pcrMHBlwhLx/am1jUZb4mzQ2cORCFOfpzwnrJ9Iy
-	 9myZfYRs/qR7w8RqnZPel2WTy+zACeF/3j2iwqau8+tolKM7Cb4NNIqF+gJwa+rLmhWDK
-	 u0U/QUmXMf2rkNUZKazmnEVj91zt9F4eFJP3m+xVdV/jZGw/kSJhyqBx4YhJgLirPYOHj
-	 v+vTj6cM6FhmeLya6Bdp4GMaCKQ4lYHpJ69qspqgORuKSrU0JNH52tY+kxfsMMhg7BrZK
-	 28MShJkVVQA0HDt3+udBy1iMRNXXmdMzwJYv2Vwf5ThEFpYcMkEv9JAN6j6ePioKO6Q==
+	bh=tJ8HC7TIMujyGcsJ5h9/2Hcf6q10HIgmnLXqGEnh994=;
+	b=aa3sajsgVZ6PshA6MusgsC8rS6ddSxYVD650s5rSugUqwIfqeD3u+9VuVppzG+rVqJSb
+	 mo66P0pf4iboNapuYAtaYzVD7BfybBT1BeYxRkTpUNUrMY9mH3nyFT8oglG8CLXgx36+3
+	 0ww+fZAMua3AwUNKC6ZpAFYQS6wjP3nDq+rNsmbS0yVQ/8A9wiE7p2hCyAk1N84OvZux3
+	 yBqJcid94NEd42Pywx/5eu/gRGyNsOPvANv5LwuTD4ksyVRJlPseQBYk2eKYF8LOOsQQ8
+	 qaLIjJw2XozAfxh5FRn3wX7ECZf1f70kFlBRj1AnfsCbEY8FsS8CO54UWHvBMc4kHaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JCFO6vMN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="IrxidJ/g";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C40606A32D;
-	Fri,  4 Dec 2026 12:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B6B606A32D;
+	Fri,  4 Dec 2026 12:09:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JCFO6vMN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6121F000C2;
-	Fri,  4 Dec 2026 12:09:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IrxidJ/g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5971F000C2;
+	Fri,  4 Dec 2026 12:09:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386172;
-	bh=AoUvDYCoFxUFDw4pQ73y+GyKfSOf0BYmQembNXYBlX4=;
+	s=korg; t=1796386177;
+	bh=tJ8HC7TIMujyGcsJ5h9/2Hcf6q10HIgmnLXqGEnh994=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JCFO6vMNAHQ/TQ0EMZv/YYYdQD1pcB6TlQNqZO+lthsgHU0vI6QwH9bMC77KZqkpI
-	 ltrzwFlLSxGS+aznGqVUs8HFuG2i5Yk5U5l+kR+v8xYIVCR592juiH/YXwoWvTHWeB
-	 Av0Kc/dUncaWpeQzy+oDYhlVllOIQTvEM8bEgEeE=
+	b=IrxidJ/gr7gtHmzqdUn5ANNomXG+Bl7l7JuBYF1YtCOn27jgggro0UUsBakv02P41
+	 bKEfBECNUL1ORFnfwnoK4MTwmBRJuHVBNb5n0vwhsEcM58aBLlAXfTApAB04HH7582
+	 EjEWw5Zx4CY7OXRmxfUs9aoLqfD9Ct0TuzxoMrsI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuan Yao <yaoyuan@linux.alibaba.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Marc Zyngier <maz@kernel.org>,
+	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
+	Ian Bridges <icb@fastmail.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0850/1167] irqchip/gic-v4: Clear the domain and fwnode pointers after freeing them
-Date: Fri,  4 Dec 2026 19:04:37 +0900
-Message-ID: <20261204100724.262015288@linuxfoundation.org>
+Subject: [PATCH 6.6 0860/1167] ksmbd: sign the last response of a compound that ends early
+Date: Fri,  4 Dec 2026 19:04:47 +0900
+Message-ID: <20261204100724.516890419@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,87 +69,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fuad Tabba <fuad.tabba@linux.dev>
+From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 
-[ Upstream commit 861bebd1fac5f5a25c11e40aec3c3291542045d1 ]
+[ Upstream commit 3d322b98b56628ee69e4528a52cc1f445880fa17 ]
 
-The GICv4 allocation and teardown paths free their irq domains and
-fwnodes but leave the pointers set, and the allocation error paths test
-those pointers before removing them. struct its_vm and struct its_vpe
-are embedded in KVM's per-VM and per-vCPU state, so nothing re-zeroes
-them between two attempts, and an error path taken after an earlier one
-already freed the domain calls irq_domain_remove() on freed memory.
+is_chained_smb2_message() ends a compound early when the next command
+does not fit in the request, or its response would not fit in the
+response buffer. Since commit e2b76ab8b5c9 ("ksmbd: add support for
+read compound"), __handle_ksmbd_work() then signs ksmbd_resp_buf_curr(),
+which is_chained_smb2_message() only moves to the response of the
+command just processed when it chains to the next command or reaches
+the last one. On an early end it returns without moving it, so for a
+command after the first, the previous command's response was signed
+again, over the iovecs of both responses, and the response of this
+command was left unsigned. Neither signature verifies at the client.
 
-Reaching this takes two allocation failures, one to leave the stale
-pointer behind and one to send the next attempt down the error path.
+Handle an early end as the end of the compound: pad the response to 8
+bytes and make it the current one. smb2_allocate_rsp_buf() leaves room
+for that padding in the response buffer of a compound.
 
-Fixes: 7de5c0af9c7c ("irqchip/gic-v4: Add per-VM VPE domain creation")
-Fixes: 6d31b6ff985d ("irqchip/gic-v4.1: Add VSGI allocation/teardown")
-Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
-Link: https://patch.msgid.link/20260921072958.2918477-2-fuad.tabba@linux.dev
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Only a compound whose NextCommand points past the end of the message,
+or whose responses fill the response buffer, takes this path. Sashiko
+pointed it out in its review of an unrelated series.
+
+An AI assistant was used to draft the patch and as an independent
+reviewer.
+
+Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
+Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/irqchip/irq-gic-v4.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ fs/smb/server/smb2pdu.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/irqchip/irq-gic-v4.c b/drivers/irqchip/irq-gic-v4.c
-index 94d56a03b1757..2597f1404d0cb 100644
---- a/drivers/irqchip/irq-gic-v4.c
-+++ b/drivers/irqchip/irq-gic-v4.c
-@@ -146,10 +146,14 @@ static int its_alloc_vcpu_sgis(struct its_vpe *vpe, int idx)
- 	return 0;
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index e757741b0b62a..e8e259c2d66dd 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -468,22 +468,27 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
+ 		    get_rfc1002_len(work->request_buf)) {
+ 			pr_err("next command(%u) offset exceeds smb msg size\n",
+ 			       next_cmd);
+-			return false;
++			goto last_rsp;
+ 		}
  
- err:
--	if (vpe->sgi_domain)
-+	if (vpe->sgi_domain) {
- 		irq_domain_remove(vpe->sgi_domain);
--	if (vpe->fwnode)
-+		vpe->sgi_domain = NULL;
+ 		if ((u64)get_rfc1002_len(work->response_buf) + MAX_CIFS_SMALL_BUFFER_SIZE >
+ 		    work->response_sz) {
+ 			pr_err("next response offset exceeds response buffer size\n");
+-			return false;
++			goto last_rsp;
+ 		}
+ 
+ 		ksmbd_debug(SMB, "got SMB2 chained command\n");
+ 		init_chained_smb2_rsp(work);
+ 		return true;
+-	} else if (work->next_smb2_rcv_hdr_off) {
 +	}
-+	if (vpe->fwnode) {
- 		irq_domain_free_fwnode(vpe->fwnode);
-+		vpe->fwnode = NULL;
-+	}
- 	kfree(name);
- 	return -ENOMEM;
- }
-@@ -190,10 +194,14 @@ int its_alloc_vcpu_irqs(struct its_vm *vm)
- 	return 0;
- 
- err:
--	if (vm->domain)
-+	if (vm->domain) {
- 		irq_domain_remove(vm->domain);
--	if (vm->fwnode)
-+		vm->domain = NULL;
-+	}
-+	if (vm->fwnode) {
- 		irq_domain_free_fwnode(vm->fwnode);
-+		vm->fwnode = NULL;
-+	}
- 
- 	return -ENOMEM;
- }
-@@ -214,6 +222,8 @@ static void its_free_sgi_irqs(struct its_vm *vm)
- 		irq_domain_free_irqs(irq, 16);
- 		irq_domain_remove(vm->vpes[i]->sgi_domain);
- 		irq_domain_free_fwnode(vm->vpes[i]->fwnode);
-+		vm->vpes[i]->sgi_domain = NULL;
-+		vm->vpes[i]->fwnode = NULL;
- 	}
- }
- 
-@@ -223,6 +233,8 @@ void its_free_vcpu_irqs(struct its_vm *vm)
- 	irq_domain_free_irqs(vm->vpes[0]->irq, vm->nr_vpes);
- 	irq_domain_remove(vm->domain);
- 	irq_domain_free_fwnode(vm->fwnode);
-+	vm->domain = NULL;
-+	vm->fwnode = NULL;
- }
- 
- static int its_send_vpe_cmd(struct its_vpe *vpe, struct its_cmd_info *info)
++
++last_rsp:
++	if (work->next_smb2_rcv_hdr_off) {
+ 		/*
+-		 * This is last request in chained command,
+-		 * align response to 8 byte
++		 * This is the last response of a compound, also when the
++		 * compound ends early because the next command does not fit.
++		 * Align it to 8 bytes and make it the current response, which
++		 * is the one the caller signs.
+ 		 */
+ 		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
+ 		len = len - get_rfc1002_len(work->response_buf);
 -- 
 2.53.0
 
