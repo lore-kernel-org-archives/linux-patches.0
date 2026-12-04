@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383896;
-	b=k8KCTlPy0RUEtbdISdp3vd1dXfGM/43K7t+GM/K+qp4biAUJr+PgIMaOxgObpXeI/kMt
-	 wJ0rTm8JegfCvhJ1exNi1FOYuzoT4qNtzY5JdGBwvj4YpUpOlPCwbd3kC4+GgJwzPYGOT
-	 JWNGaUcUEDZqjnsmWJ55IHM8pLd8nryRSPPQtDRDNhOfofd3Vv9TJxTRTpAMGdOnbyFXj
-	 GmXLkS07bJT+7qtg/4ys5Awt/qzohJf4O5YNSrwvKPfpbI17V2aTlNo+ae1M7i/gbPqc0
-	 QCvNyaPP/xk98bjm1vcQTQ9GTkFSPwPrkliOSltrzS/vTsF1ABpjthsYgzVpD7cMHRQ==
+	t=1796383898;
+	b=Xy9nveadc5A2ujYgE398VdDpIVFT5ZDlkvbOkeDiicFacfxYlxHimmAuCxhUu6YLX7v3
+	 HuiwbmyTA7HSoH0/cuDCCWZ9alCReOzsouSU5oct4YjX/f7pAfRMZBp+cJhMnMMYGrymi
+	 QqZCjol44SUXBGN/RtUit94SjdQ4/GGt5yNrV2kt6rNT70Ty+wZeOfVXy0TpCUJmVHw8Y
+	 +tMzN5X8s1SN8yy50EOSPj39Op1/tvuygsX6H+DVlZR0juf3Wqdowy9T6ga69EKZhuYZv
+	 bP/7UvNp0t+4G6M5t3D3MFRfLN9GEffK12DcmtqficbEzOOPXmqVFfv/ebh7qZcPYRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383898;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bsBn69u86rhIaGuBsxoJ/jzd+RREdzu+UMmrpQKWOEQ=;
-	b=LwuWMP3d9VSKI/nvahlix6AwFvuBWi3E9WiKtU4rvHBlCH4a3Kz17QfKDUg8DM6mdA2o
-	 3Ibz9TzPnR3GlpsqfgHNkr+SNj/1paf0hJMW3U9jPdc9eEIr2T1lgubDn3ExLIccKPsi3
-	 n/qAfqBDO/CGaBv1BTha/+Hp6xrGQZuEyMxS4wNywkBR7fTYZCrC7s+3kIwoG3JCmdWsc
-	 qJdKsQ7UC9kpSp6BWNuXNZtut9bxgaAqidWD2q4piWfbSPifbFdbuhnQs7v7twUFFEXaP
-	 aEFQWxwdFT5Hb21VMRgwNnlmXuBY7jRBlswmfY1FXtFIzkzh9sQ5sbvB+Z4/a9WKytQ==
+	bh=yQefnX+S2xXLaxwtKuxzkuTvmlUcE3mRX3hfD2BUKZg=;
+	b=FWufwtY5mWbFh+WGouEyvVDk1UWxiteeO9uW11RVp2YXe+OoS0XISEOt40EKvAAGsSqd
+	 TT8Mm41KWCjdsJTcNLq24wtqIQrfcCoMEN09YyWTudtwC6NxwpKeNYuH0bpSakXRcm0+9
+	 jP5jqdF2nFfiG1vqjm9U6lym9n6myMBBroYlTs7rBLgAQQTj28VMUlc6mr9TgftsAsvPH
+	 hT3YmkWIb/EjVo/jwg7dohjxqVaRwvFyk2s4OHmxAsDfdoD6epqA5cP8AMqHvrKctHizN
+	 NwBOuRB1f8BYYYz4Eq2LUL1khf6r6FicIi7sJefafsF0AGMTbhFkTubTec1uQjteNwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=opbCNLoH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cWMMSuy8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1125C606A336;
-	Fri,  4 Dec 2026 11:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868AD60A2624;
+	Fri,  4 Dec 2026 11:31:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=opbCNLoH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8025E1F00AD9;
-	Fri,  4 Dec 2026 11:31:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cWMMSuy8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD7F81F00A07;
+	Fri,  4 Dec 2026 11:31:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383895;
-	bh=bsBn69u86rhIaGuBsxoJ/jzd+RREdzu+UMmrpQKWOEQ=;
+	s=korg; t=1796383898;
+	bh=yQefnX+S2xXLaxwtKuxzkuTvmlUcE3mRX3hfD2BUKZg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=opbCNLoH8+YnUurPNu59VtEu+ys3FtBEfzXhoLSUP3dfscJ2Sw7knbtPJ9ImIrXOh
-	 UFLGf3voZ8dxyyuUkCLZtsL2HfBKs/4LpUckTkrXksJx7l4nP0EMXk5rkNzPvi3DZH
-	 ZGcW3kcLLsXo+oFBfXUrSSJcOAEUGr0vNE0xLvkg=
+	b=cWMMSuy8xovEoAW7YLAL5wMFXpKZZfB4IJBpOfLywrWkvjfQH8yqKeSTxyYJIR6NB
+	 YUGJggDRLdL1qbUfvpGsUVkfKQMybaqf9tprwJj2UhMFES90bH2I4qD3nNzt0NP6Gh
+	 kYx2ayEOJgF7MsPQ5VgwjuVqKF6k0lYahwQtgjX4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julian Anastasov <ja@ssi.bg>,
-	Axel Mierczuk <axel.mierczuk@1password.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.12 412/555] ipvs: validate cport in received sync records
-Date: Fri,  4 Dec 2026 19:07:35 +0900
-Message-ID: <20261204100625.409569352@linuxfoundation.org>
+	Tim Douglas <me@timdoug.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.12 374/555] fbdev: macmodes: compare the pixel clock of each candidate mode
+Date: Fri,  4 Dec 2026 19:06:57 +0900
+Message-ID: <20261204100624.141354751@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,64 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Axel Mierczuk <axel.mierczuk@1password.com>
+From: Tim Douglas <me@timdoug.com>
 
-commit 1d1e8bc81f790a48cd643b1b1762de43334d4f14 upstream.
+commit 3e973ab62c86d620b2db9e90eb8fc3b065929e6e upstream.
 
-Local templates have cport 0 and IP_VS_CONN_F_NO_CPORT clear, so
-ip_vs_conn_in_get() cannot match them. A template received over the
-unauthenticated sync protocol with a nonzero cport can reach the
-protocol state machine. Before template state validation, this
-could cause out-of-bounds reads, crashes and kernel data leaks.
+In the second pass through the mode table in mac_var_to_vmode(),
+the requested pixel clock period was compared with the first mode's
+period at every step. The last mode at that resolution was therefore
+returned even when its period was too short. Compare against the
+current candidate's period.
 
-Ordinary records with cport 0 and IP_VS_CONN_F_NO_CPORT clear, or
-with a nonzero cport and IP_VS_CONN_F_NO_CPORT set, create connections
-that incoming lookups cannot match. The latter also keeps the
-cport-zero fallback in ip_vs_conn_in_get() enabled.
+Tested on a Performa 6200CD using a kernel with local platform
+support. With video=valkyriefb:vmode:10 (800x600 at 60 Hz), the
+measured refresh rate was about 72 Hz before the fix and 60 Hz
+afterward. At 640x480, 67 Hz was also selected for a 60 Hz request
+before the fix.
 
-Reject all three cases. Continue accepting ordinary connections with
-cport 0 and IP_VS_CONN_F_NO_CPORT. The companion commit f96e91748f63
-("ipvs: filter some flags received in the backup server") rejects
-template records carrying IP_VS_CONN_F_NO_CPORT.
+AI assistance was used to investigate the mode-table walk and draft
+the fix.
 
-Fixes: 87375ab47cd0 ("[IPVS]: ip_vs_ftp breaks connections using persistence")
+Signed-off-by: Tim Douglas <me@timdoug.com>
+Fixes: d876c11a0fd4 ("fbdev: mac_var_to_mode() fix")
 Cc: stable@vger.kernel.org
-Suggested-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
-Acked-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/ipvs/ip_vs_sync.c |   19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/video/fbdev/macmodes.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/netfilter/ipvs/ip_vs_sync.c
-+++ b/net/netfilter/ipvs/ip_vs_sync.c
-@@ -871,6 +871,25 @@ static void ip_vs_proc_conn(struct netns
- 	struct ip_vs_dest *dest;
- 	struct ip_vs_conn *cp;
+--- a/drivers/video/fbdev/macmodes.c
++++ b/drivers/video/fbdev/macmodes.c
+@@ -341,7 +341,7 @@ int mac_var_to_vmode(const struct fb_var
  
-+	/* Templates require cport 0. Ordinary connections require
-+	 * NO_CPORT exactly when cport is 0.
-+	 */
-+	if (flags & IP_VS_CONN_F_TEMPLATE) {
-+		if (param->cport) {
-+			IP_VS_DBG(2, "BACKUP, template with cport dropped\n");
-+			kfree(param->pe_data);
-+			return;
-+		}
-+	} else if (!param->cport && !(flags & IP_VS_CONN_F_NO_CPORT)) {
-+		IP_VS_DBG(2, "BACKUP, conn without cport dropped\n");
-+		kfree(param->pe_data);
-+		return;
-+	} else if (param->cport && (flags & IP_VS_CONN_F_NO_CPORT)) {
-+		IP_VS_DBG(2, "BACKUP, conn with cport and NO_CPORT dropped\n");
-+		kfree(param->pe_data);
-+		return;
-+	}
-+
- 	if (!(flags & IP_VS_CONN_F_TEMPLATE)) {
- 		cp = ip_vs_conn_in_get(param);
- 		if (cp && ((cp->dport != dport) ||
+ 	    if (mode->xres != clk_mode->xres || mode->yres != clk_mode->yres)
+ 		break;
+-	    if (var->pixclock > mode->pixclock)
++	    if (var->pixclock > clk_mode->pixclock)
+ 	        break;
+ 	    if (mode->vmode != clk_mode->vmode)
+ 		continue;
 
 
