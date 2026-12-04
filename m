@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388255;
-	b=yb0cyNNC6elrgjX/KizxPjJdSsxnLHLrUoi4NlrH1gHz11XVxOkfC/HhC7ctaRPVxZTG
-	 mY90/GlqhLyWzFFSh8BCpxF8ZhUNzFE62Xhn/q9XDwm1Y8Wo0TdVgtqfq5QTu5XuAarow
-	 TZA+qY/OfaBmKbeYnxyigD0LM/TWPQjIvVUtv9iNBIdg5loKptJUPuB4N8V7pW8rA+SF5
-	 +ij4O64vQZazFiW/VhNEIV00m3h6HWQZg0F4Wl0T2I2+NMHD5jguQYsaMmqxnwBmNpKZW
-	 BMPYGzxkZDe9OX9HfIFM2Jw3SQdHgN+FfSiSjpGiArs3LCgbGysUeV2XXUe7w0RLqnA==
+	t=1796388257;
+	b=WiYG3dR5BJdcNBjdTOiKGntoOxNPajW2u0EAqTa2KgveFmO4OkcmexFhmjBj01zOyJmC
+	 aIMQ1h5HGswHcMo8aMF52yVbVo9hzyv8fnQ+5BEklDQT3LUQ2SLjDNOnN48Dmz7ibi+/U
+	 XckF1hZmA7AUyezBZUp8gIBc54SSsdKbL+lvdyC0l1JmUuLk7pfp3SpiECIPCYcUoHybq
+	 7ZjoWLtR6XBuNfE8fNyQ685moa+hIynpxcQEwlSsIPgBPA3y8xAmxGFEmwE/2qkglFT/v
+	 okBPCR+lrj60dwKoi8zEQ/3O+JqZwMKIjD440TMx1tmvpye4hKVs645B1nST7l/wkuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388257;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vvY1+dsU0x2MN8jg/OOhs0aEVMko03XJbqwSHr+4RLM=;
-	b=Sgm45Oo773QG9Ltj1SCG1Fv7xmfKd5cEBp5WK6XtCiDsb0DNtb21mde7R5BVU+4gxRqq
-	 c5XcnSwisDRfrDatN6JWFWg3f759JR2PubLpAFDmVxudttmX+1FgytpBr2gg7zBY7i/Rt
-	 UDRqvDWzYKOxzgsIijaQbBh9cDDJc3rPPaxXjBPKRfuF832ZmDY2wtM9hris2kfzTRI7f
-	 BHTE8V04f2fjt8g8kgquFPWbEqojVXk2+Tf8laRS1XZIzgy58ydbpddMKLxW3Qvv9z4Of
-	 tsOpVb6oNs9fJRJ5Rb20HAmN7yg4dGsnAXVUtI1mX3Sq/cbECnh1Vh54NOyCDmWocFw==
+	bh=5pGTCE7ttRycIM2vOmPm7W0W1rVNjVz3hwxSX5Vun/U=;
+	b=UCcxv7PYP+gkt7tz5IBDGJF5QDGeqrWZvj7nWmUHdWn+NNq737fVX+i5tCNOoNuwSe2L
+	 YhrA/tLTQN0V0pAY9S32AQ5J8YJ9RiR5zoiQNhvf8BbR5jEu7gfw2uEYLu4YZPECa9L/e
+	 5Fq38lb3zKlmtEZg0MPxf92QfzP8C6KJScT1Udvs0Xr7BDknUdJuLS6gQ7SJVzrGCG4Ic
+	 0NFKmPm/HSXbKOakIPD4OuBHK9mLts/iwuoAuJ2wINTIOh8n2nU+T3p6EdrfYYUMyjwpa
+	 z388TQ5/B4sIBwLuwbIJh87JTwH8FNQAYbnqJSuCwyqTK0toocYbI+EZDAUQHbcb9Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NyGxNR7a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZjPDcRg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45E0606A322;
-	Fri,  4 Dec 2026 12:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AE0606A322;
+	Fri,  4 Dec 2026 12:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NyGxNR7a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA601F000CE;
-	Fri,  4 Dec 2026 12:44:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZjPDcRg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953AF1F00897;
+	Fri,  4 Dec 2026 12:44:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388254;
-	bh=vvY1+dsU0x2MN8jg/OOhs0aEVMko03XJbqwSHr+4RLM=;
+	s=korg; t=1796388257;
+	bh=5pGTCE7ttRycIM2vOmPm7W0W1rVNjVz3hwxSX5Vun/U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NyGxNR7aJ3+MmHZkT0r73uXzAD643kizYUzGTAzbthqAUEp6n08JjcK+Zxtl6PZoW
-	 MUsIskxd2bNxcACXrKtslWaFKrUOo/BDJmBQicQIuSSt5qCG7XhlZ1zW8hnYo6StXG
-	 RlXNt2qBtXtOq2HbUeTgaQyJiWOWq0RAonzE1EOo=
+	b=MZjPDcRgorPNkF8S2Q+/pvqzgo0E/W4EX7Ic4ZoJsoyedMWKY/yOpGz4d7WdO1pWJ
+	 O0K0KWGeUbE9+AJKGXnXbQVICoCN35clNHmbGIO0j/ESAjwBgsiiAGp8h80upWtpno
+	 j9rJo9xdYSE9jaRHRuv48BxjAQ8N7zBmQqIvtdjs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Xin Long <lucien.xin@gmail.com>,
-	Kyle Zeng <kylebot@openai.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0537/1059] sctp: avoid requeueing pending control chunks
-Date: Fri,  4 Dec 2026 19:01:08 +0900
-Message-ID: <20261204100658.117212234@linuxfoundation.org>
+	Zhao Li <enderaoelyther@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH 6.1 0546/1059] wifi: mac80211: recheck injected headers after removing FCS
+Date: Fri,  4 Dec 2026 19:01:17 +0900
+Message-ID: <20261204100658.341411541@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,76 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-commit 665b4149e91b781a71bce8637c3a4d7d64dba05f upstream.
+commit 339564c7ac50464695dfed847f89d118f4cc1dc5 upstream.
 
-The T4 and RE-CONFIG timeout handlers take a reference to their cached
-control chunk and submit it through SCTP_CMD_REPLY. A previous
-transmission can still be on the control outqueue when output is corked
-or suppressed, or when sctp_packet_transmit_chunk() could not append the
-chunk.
+Injecting a short frame with IEEE80211_RADIOTAP_F_FCS on a monitor
+interface can pass a truncated 802.11 header to transmit handlers.
 
-sctp_outq_tail() then adds the same list node a second time. Re-adding a
-non-tail entry can corrupt the list without being caught by the
-insertion-time list checks. A subsequent flush or association teardown
-can access an already freed chunk. The ASCONF path is reproducible by an
-unprivileged SCTP socket owner in a user/network namespace, with KASAN
-reporting a use-after-free in __sctp_outq_teardown().
+ieee80211_monitor_start_xmit() validates the linear 802.11 header before
+parsing radiotap. Radiotap parsing then removes the four-byte FCS without
+rechecking the remaining header length. Software encryption can subtract
+the larger header length and pass the resulting negative length as an
+unsigned size.
 
-Check sctp_chunk_pending() in both timeout handlers before taking the
-extra reference and issuing SCTP_CMD_REPLY. If the chunk is already
-linked, leave the existing entry for normal output processing. Keep
-the remaining timer and error-handling commands unchanged. This also
-covers RE-CONFIG retransmission after sctp_assoc_rm_peer() moves the
-request to another transport and starts its timer.
+Recheck the required linear header length after pulling the radiotap
+header and before handing the frame to the transmit path. Require at
+least addr1, which the transmit path reads even for extension frames
+whose header is shorter.
 
-The issue was found by an LLM.
+LLM assistance was used to find the bug and review.
 
-Fixes: 2e3216cd54b1 ("sctp: Follow security requirement of responding with 1 packet")
-Fixes: 7b9438de0cd4 ("sctp: add stream reconf timer")
-Cc: stable@kernel.org
-Suggested-by: Xin Long <lucien.xin@gmail.com>
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261107030532.32310-1-kylebot@openai.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: bddc0c411a45 ("mac80211: Fix NULL ptr deref for injected rate info")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261028142101.11994-1-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/sm_statefuns.c |   16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ net/mac80211/tx.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/net/sctp/sm_statefuns.c
-+++ b/net/sctp/sm_statefuns.c
-@@ -1121,9 +1121,11 @@ enum sctp_disposition sctp_sf_send_recon
- 		return SCTP_DISPOSITION_DELETE_TCB;
- 	}
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -2505,6 +2505,12 @@ netdev_tx_t ieee80211_monitor_start_xmit
+ 	/* remove the injection radiotap header */
+ 	skb_pull(skb, len_rthdr);
  
--	sctp_chunk_hold(asoc->strreset_chunk);
--	sctp_add_cmd_sf(commands, SCTP_CMD_REPLY,
--			SCTP_CHUNK(asoc->strreset_chunk));
-+	if (!sctp_chunk_pending(asoc->strreset_chunk)) {
-+		sctp_chunk_hold(asoc->strreset_chunk);
-+		sctp_add_cmd_sf(commands, SCTP_CMD_REPLY,
-+				SCTP_CHUNK(asoc->strreset_chunk));
-+	}
- 	sctp_add_cmd_sf(commands, SCTP_CMD_STRIKE, SCTP_TRANSPORT(transport));
++	/* FCS removal may have shortened the 802.11 header. */
++	hdrlen = max_t(int, hdrlen,
++		       offsetofend(struct ieee80211_hdr, addr1));
++	if (skb_headlen(skb) < hdrlen)
++		goto fail_rcu;
++
+ 	ieee80211_xmit(sdata, NULL, skb);
+ 	rcu_read_unlock();
  
- 	return SCTP_DISPOSITION_CONSUME;
-@@ -6193,9 +6195,11 @@ enum sctp_disposition sctp_sf_t4_timer_e
- 	 * chunk, it MUST be the same (including its serial number) as the last
- 	 * ASCONF sent.
- 	 */
--	sctp_chunk_hold(asoc->addip_last_asconf);
--	sctp_add_cmd_sf(commands, SCTP_CMD_REPLY,
--			SCTP_CHUNK(asoc->addip_last_asconf));
-+	if (!sctp_chunk_pending(asoc->addip_last_asconf)) {
-+		sctp_chunk_hold(asoc->addip_last_asconf);
-+		sctp_add_cmd_sf(commands, SCTP_CMD_REPLY,
-+				SCTP_CHUNK(asoc->addip_last_asconf));
-+	}
- 
- 	/* ADDIP 4.1 B5) Restart the T-4 RTO timer. Note that if a different
- 	 * destination is selected, then the RTO used will be that of the new
 
 
