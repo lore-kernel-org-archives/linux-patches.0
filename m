@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387028;
-	b=ue2cvlo6G45ieZx/AcErcrs3EqA4W4MsRyax28uRvBNtssIIGtOiTCJyUAOBi7KqpmmR
-	 01Hx+wBR9L08d8sRrdRZpwm6OYPyLGR/EVLjIVvrxWe06/VwfMJGHQSXOyNkHJQBnC/Gl
-	 x5e3nJCh/CtAwuv+67wpbRyJ+1cEwS3M6gqOVPk7t97KbGB1WeEXOU1CK4Hk27uI4dI7d
-	 dcX8gfmp+ItFuXfqQzk+4H8HLEwARuD66FtZ4KCdJz3D7WUus6sOM5FI0ZEwKJ4/3e7rD
-	 NcJlxlQHIkRtCQco4JeoZfUU91FVBVnRTcElNyV5eao5KwO2jSHR2edpM9LuuGGouFw==
+	t=1796387030;
+	b=K4V1JZoEC4A1ZXmTW5fwIUm3ex30DFbV5rQ8wl6Fr8bsi9FB+nO3jfS7Kf3p3Q6uCjVW
+	 /FfOIkrU5Zb9EM8hNPEyHm2pFE/fobjxpdXMPBJ7TxvPPeZJ1z6lQTNVOnzGsKBqlIfom
+	 SIv1kzVxTC8css4k+8nn4nTmKRNSl9fb0/i2zVP582ciy1vWNZEhPVBogRxZQC+tK7MJN
+	 1yEM68UD3tCJ0jltWWaoxXJzyWF/HaHeDcYySwHrtI+eAViMptYAkgvbFi0PcanDbqLzT
+	 fCEi1CVdH8EVOBNG2R0fu30xEoDvUyuUxrzez0CMR4/YESaGgkkrcHxn8naOfxjb8+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nNXGU+3KRqoT/RcrglOlTbs1ZXOl6QJa6tgfhEchf20=;
-	b=MDdQFuikF5Zo/XW+B9er87wyPIcaHyZSVtfZ1T36qRhSBf5Z7qqqWPN1SQojCzboYB6x
-	 GIr5LKBrqLB4/NfJn7Q+TGpDx3tThvMLm6pk3Vkwo3IKFV9k/Yyuxzc0TS+UOIn7hQ4G/
-	 Ih6eltDbTs0DrZS5NO6UHyOkdd7DFePR8PO+vT+KY4orXuR66MCIZi0lRHIFiB1G1KsZh
-	 5dw76ak5APpC6XuGuTTuLCjuLe4s+qs0QO4W0eC/jVs8zOA/IqgpzzONLIY9A2L8LYU2r
-	 xk7pbIUPvINd/5hER30wvTa4I9f6gslAC0JUMcoA5bDtBR2E28kB8w1aXHoi6PMfnSg==
+	bh=wz8mlc0+aPa+Op4l6Vjttx5Iw1dYwBUz0/3piOvOTs4=;
+	b=pHckw2aujGQVyiS/Riq/5OnI7Y0E/QGJ8M+I/xTdQZl2VnOdk5bRda8JdBoGGH90kYDW
+	 lGtOLuS11nQxrLSB4QIsfSkVY3+oU1QZMGazCXTZprD6Tq+uP8yy3LZzR9nV18QyStvta
+	 +OHmRVWKsojRbUuFVDJQ+3Q9bIxPEsDb0Kzzu2Gp3BVKQ2YDZLUFbGGp2B0IumpyDKC9N
+	 E4nBIlnuWKkvPk9tD03Qf6bKkG+0HQ14xvkNp0DayizC1EiOD5lRvAk5ade9lHGLbW4Wt
+	 Vd+hDs2ElNdgF6sNX1bft6c1F/zDXrX7esq7GtXQSP7L0fShdGb9pYGwhFH1Zv87oJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXWFgPMp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nKtcRBUf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E471606A32C;
-	Fri,  4 Dec 2026 12:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E0F606A32C;
+	Fri,  4 Dec 2026 12:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXWFgPMp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA53A1F000C2;
-	Fri,  4 Dec 2026 12:23:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nKtcRBUf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7011F000C2;
+	Fri,  4 Dec 2026 12:23:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387028;
-	bh=nNXGU+3KRqoT/RcrglOlTbs1ZXOl6QJa6tgfhEchf20=;
+	s=korg; t=1796387030;
+	bh=wz8mlc0+aPa+Op4l6Vjttx5Iw1dYwBUz0/3piOvOTs4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uXWFgPMpEcm5y6CzbjNqSYWRKi4mQML2ku9gi7wn+YtIOEn6MFDFhfq1NieY+jk6W
-	 f7l7kLlClbPYk7MQ5YbYZq64HFaRG09SOBqZeselWyIzUlwkkOL39ULK2zr6+QsU5Y
-	 tgSgWo9YcgO/EJR9tTscBl3dixV2HH8zjEdR61p8=
+	b=nKtcRBUf8t7UInR8PJGjSy4aAyXnvUcz4MtcujSnV2dzzwQ6ONc1ryd58/gv3tUXz
+	 hMJZQCbS+/79ma6wHr3/b6rLhBKFcQ0E2ZWdGTJDhDkdZu8R57pCpGakJXCYPvwITd
+	 jfIQUydpu4O5E0YEFQsFB8mA9hAI3whF7grIl4kM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,12 +44,11 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Alex Austin <alex.austin@amd.com>,
 	Alejandro Lucero <alucerop@amd.com>,
 	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Edward Cree <ecree.xilinx@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0066/1059] sfc: ptp: serialize host and MC synchronization transactions
-Date: Fri,  4 Dec 2026 18:53:17 +0900
-Message-ID: <20261204100645.799934525@linuxfoundation.org>
+Subject: [PATCH 6.1 0067/1059] sfc: ptp: avoid racing PPS timestamp updates
+Date: Fri,  4 Dec 2026 18:53:18 +0900
+Message-ID: <20261204100645.827401639@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,220 +72,129 @@ Content-Transfer-Encoding: 8bit
 
 From: Alex Austin <alex.austin@amd.com>
 
-[ Upstream commit f707347b33feebdd67633bccea52f96807c18d6e ]
+[ Upstream commit 23d23e6c6517d0fea4f64340a23e33c89f82c03c ]
 
-efx_ptp_synchronize() clears the MC-ready DMA flag before
-efx_mcdi_rpc_start() acquires the MCDI interface, and processes results
-into ptp->timeset[] after efx_mcdi_rpc_finish() has released it. The PPS
-worker and the hwtstamp enable path can therefore clobber each other's
-handshake flag and timesets.
+efx_ptp_pps_worker() can race with SIOCHWTSTAMP via
+efx_ptp_change_mode(). After the worker completes synchronization, the
+ioctl can start another synchronization and update host_time_pps while
+the worker copies it into the PPS event. This can report a partially
+updated timestamp. Serializing synchronization transactions alone does
+not protect this copy, which happens after phc_lock is released.
 
-Hold a PHC mutex across the whole transaction and over the clock
-operations, so efx_phc_settime() reads and adjusts atomically and
-current_adjfreq is consistently read and written under one lock. Also
-bail out when efx_mcdi_rpc_start() fails rather than finishing an RPC
-that was never acquired.
+Return the timestamp through the caller's own pps_event_time rather
+than the shared field in efx_ptp_data, so the worker reads storage no
+one else can write.
 
 Fixes: 7c236c43b838 ("sfc: Add support for IEEE-1588 PTP")
 Signed-off-by: Alex Austin <alex.austin@amd.com>
 Reviewed-by: Alejandro Lucero <alucerop@amd.com>
 Reviewed-by: Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
-Acked-by: Edward Cree <ecree.xilinx@gmail.com>
-Link: https://patch.msgid.link/20261026123023.3566549-3-alex.austin@amd.com
+Link: https://patch.msgid.link/20261026123023.3566549-4-alex.austin@amd.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/sfc/ptp.c | 81 +++++++++++++++++++++++-----------
- 1 file changed, 55 insertions(+), 26 deletions(-)
+ drivers/net/ethernet/sfc/ptp.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/net/ethernet/sfc/ptp.c b/drivers/net/ethernet/sfc/ptp.c
-index 3af6ed5de2ad2..3c257d4d16831 100644
+index 3c257d4d16831..c9ded92df5d74 100644
 --- a/drivers/net/ethernet/sfc/ptp.c
 +++ b/drivers/net/ethernet/sfc/ptp.c
-@@ -35,6 +35,7 @@
- #include <linux/time.h>
- #include <linux/ktime.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/pps_kernel.h>
- #include <linux/ptp_clock_kernel.h>
- #include "net_driver.h"
-@@ -268,6 +269,8 @@ struct efx_ptp_timeset {
+@@ -264,7 +264,6 @@ struct efx_ptp_timeset {
+  * @evt_frag_idx: Current fragment number
+  * @evt_code: Last event code
+  * @start: Address at which MC indicates ready for synchronisation
+- * @host_time_pps: Host time at last PPS
+  * @adjfreq_ppb_shift: Shift required to convert scaled parts-per-billion
   * frequency adjustment into a fixed point fractional nanosecond format.
   * @current_adjfreq: Current ppb adjustment.
-  * @phc_clock: Pointer to registered phc device (if primary function)
-+ * @phc_lock: Serializes PHC commands and synchronization, and protects
-+ *	      @current_adjfreq
-  * @phc_clock_info: Registration structure for phc device
-  * @pps_work: pps work task for handling pps events
-  * @pps_workwq: pps work queue
-@@ -331,6 +334,7 @@ struct efx_ptp_data {
+@@ -330,7 +329,6 @@ struct efx_ptp_data {
+ 	int evt_frag_idx;
+ 	int evt_code;
+ 	struct efx_buffer start;
+-	struct pps_event_time host_time_pps;
  	unsigned int adjfreq_ppb_shift;
  	s64 current_adjfreq;
  	struct ptp_clock *phc_clock;
-+	struct mutex phc_lock;
- 	struct ptp_clock_info phc_clock_info;
- 	struct work_struct pps_work;
- 	struct workqueue_struct *pps_workwq;
-@@ -1031,7 +1035,14 @@ efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
+@@ -935,7 +933,8 @@ static void efx_ptp_read_timeset(MCDI_DECLARE_STRUCT_PTR(data),
+ static int
+ efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
+ 		      size_t response_length,
+-		      const struct pps_event_time *last_time)
++		      const struct pps_event_time *last_time,
++		      struct pps_event_time *host_time_pps)
+ {
+ 	unsigned number_readings =
+ 		MCDI_VAR_ARRAY_LEN(response_length,
+@@ -1013,6 +1012,10 @@ efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
+ 			   "PTP bad synchronisation seconds\n");
+ 		return -EAGAIN;
+ 	}
++
++	if (!host_time_pps)
++		return 0;
++
+ 	delta.tv_sec = (last_sec - start_sec) & 1;
+ 	delta.tv_nsec =
+ 		last_time->ts_real.tv_nsec -
+@@ -1029,8 +1032,8 @@ efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
+ 	delta.tv_nsec += ktime_to_timespec64(mc_time).tv_nsec;
+ 
+ 	/* Set PPS timestamp to match NIC top of second */
+-	ptp->host_time_pps = *last_time;
+-	pps_sub_ts(&ptp->host_time_pps, delta);
++	*host_time_pps = *last_time;
++	pps_sub_ts(host_time_pps, delta);
+ 
  	return 0;
  }
- 
--/* Synchronize times between the host and the MC */
-+/* Synchronize times between the host and the MC.
-+ *
-+ * The MC serializes PTP requests, so MC_CMD_PTP_OP_ADJUST cannot be applied
-+ * while MC_CMD_PTP_OP_SYNCHRONIZE is collecting timesets. This holds across
-+ * functions of a controller, which share the clock but adjust it only through
-+ * the function that registered it, so a secondary function can capture here
-+ * without serializing against the primary.
-+ */
- static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings)
+@@ -1043,7 +1046,8 @@ efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
+  * the function that registered it, so a secondary function can capture here
+  * without serializing against the primary.
+  */
+-static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings)
++static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings,
++			       struct pps_event_time *host_time_pps)
  {
  	struct efx_ptp_data *ptp = efx->ptp_data;
-@@ -1050,11 +1061,14 @@ static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings)
- 	MCDI_SET_QWORD(synch_buf, PTP_IN_SYNCHRONIZE_START_ADDR,
- 		       ptp->start.dma_addr);
- 
-+	mutex_lock(&ptp->phc_lock);
-+
- 	/* Clear flag that signals MC ready */
- 	WRITE_ONCE(*start, 0);
- 	rc = efx_mcdi_rpc_start(efx, MC_CMD_PTP, synch_buf,
- 				MC_CMD_PTP_IN_SYNCHRONIZE_LEN);
--	EFX_WARN_ON_ONCE_PARANOID(rc);
-+	if (rc)
-+		goto out;
- 
- 	/* Wait for start from MCDI (or timeout) */
- 	timeout = jiffies + msecs_to_jiffies(MAX_SYNCHRONISE_WAIT_MS);
-@@ -1085,11 +1099,13 @@ static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings)
- 			++ptp->no_time_syncs;
- 	}
- 
-+out:
- 	/* Increment the bad syncs counter if the synchronize fails, whatever
- 	 * the reason.
- 	 */
- 	if (rc != 0)
- 		++ptp->bad_syncs;
-+	mutex_unlock(&ptp->phc_lock);
- 
- 	return rc;
- }
-@@ -1532,6 +1548,7 @@ int efx_ptp_probe(struct efx_nic *efx, struct efx_channel *channel)
- 	if (!efx->ptp_data)
- 		return -ENOMEM;
- 
-+	mutex_init(&ptp->phc_lock);
- 	ptp->efx = efx;
- 	ptp->channel = channel;
- 	ptp->rx_ts_inline = efx_nic_rev(efx) >= EFX_REV_HUNT_A0;
-@@ -1606,6 +1623,7 @@ int efx_ptp_probe(struct efx_nic *efx, struct efx_channel *channel)
- 	efx_nic_free_buffer(efx, &ptp->start);
- 
- fail1:
-+	mutex_destroy(&ptp->phc_lock);
- 	kfree(efx->ptp_data);
- 	efx->ptp_data = NULL;
- 
-@@ -1659,6 +1677,7 @@ void efx_ptp_remove(struct efx_nic *efx)
- 	destroy_workqueue(efx->ptp_data->workwq);
- 
- 	efx_nic_free_buffer(efx, &efx->ptp_data->start);
-+	mutex_destroy(&efx->ptp_data->phc_lock);
- 	kfree(efx->ptp_data);
- 	efx->ptp_data = NULL;
- }
-@@ -2163,23 +2182,23 @@ static int efx_phc_adjfine(struct ptp_clock_info *ptp, long scaled_ppm)
- 	MCDI_SET_QWORD(inadj, PTP_IN_ADJUST_FREQ, adjustment_ns);
- 	MCDI_SET_DWORD(inadj, PTP_IN_ADJUST_SECONDS, 0);
- 	MCDI_SET_DWORD(inadj, PTP_IN_ADJUST_NANOSECONDS, 0);
-+	mutex_lock(&ptp_data->phc_lock);
- 	rc = efx_mcdi_rpc(efx, MC_CMD_PTP, inadj, sizeof(inadj),
- 			  NULL, 0, NULL);
--	if (rc != 0)
--		return rc;
--
--	ptp_data->current_adjfreq = adjustment_ns;
--	return 0;
-+	if (!rc)
-+		ptp_data->current_adjfreq = adjustment_ns;
-+	mutex_unlock(&ptp_data->phc_lock);
-+	return rc;
- }
- 
--static int efx_phc_adjtime(struct ptp_clock_info *ptp, s64 delta)
-+static int _efx_phc_adjtime(struct efx_ptp_data *ptp_data, s64 delta)
-+	__must_hold(&ptp_data->phc_lock)
+ 	MCDI_DECLARE_BUF(synch_buf, MC_CMD_PTP_OUT_SYNCHRONIZE_LENMAX);
+@@ -1092,7 +1096,7 @@ static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings)
+ 				 &response_length);
+ 	if (rc == 0) {
+ 		rc = efx_ptp_process_times(efx, synch_buf, response_length,
+-					   &last_time);
++					   &last_time, host_time_pps);
+ 		if (rc == 0)
+ 			++ptp->good_syncs;
+ 		else
+@@ -1478,14 +1482,15 @@ static void efx_ptp_pps_worker(struct work_struct *work)
  {
--	u32 nic_major, nic_minor;
--	struct efx_ptp_data *ptp_data = container_of(ptp,
--						     struct efx_ptp_data,
--						     phc_clock_info);
--	struct efx_nic *efx = ptp_data->efx;
- 	MCDI_DECLARE_BUF(inbuf, MC_CMD_PTP_IN_ADJUST_LEN);
-+	struct efx_nic *efx = ptp_data->efx;
-+	u32 nic_major, nic_minor;
-+
-+	lockdep_assert_held(&ptp_data->phc_lock);
+ 	struct efx_ptp_data *ptp =
+ 		container_of(work, struct efx_ptp_data, pps_work);
++	struct pps_event_time host_time_pps = {};
+ 	struct efx_nic *efx = ptp->efx;
+ 	struct ptp_clock_event ptp_evt;
  
- 	efx->ptp_data->ns_to_nic_time(delta, &nic_major, &nic_minor);
+-	if (efx_ptp_synchronize(efx, PTP_SYNC_ATTEMPTS))
++	if (efx_ptp_synchronize(efx, PTP_SYNC_ATTEMPTS, &host_time_pps))
+ 		return;
  
-@@ -2192,6 +2211,18 @@ static int efx_phc_adjtime(struct ptp_clock_info *ptp, s64 delta)
- 			    NULL, 0, NULL);
+ 	ptp_evt.type = PTP_CLOCK_PPSUSR;
+-	ptp_evt.pps_times = ptp->host_time_pps;
++	ptp_evt.pps_times = host_time_pps;
+ 	ptp_clock_event(ptp->phc_clock, &ptp_evt);
  }
  
-+static int efx_phc_adjtime(struct ptp_clock_info *ptp, s64 delta)
-+{
-+	struct efx_ptp_data *ptp_data = container_of(ptp, struct efx_ptp_data,
-+						  phc_clock_info);
-+	int rc;
-+
-+	mutex_lock(&ptp_data->phc_lock);
-+	rc = _efx_phc_adjtime(ptp_data, delta);
-+	mutex_unlock(&ptp_data->phc_lock);
-+	return rc;
-+}
-+
- static int efx_phc_gettime(struct ptp_clock_info *ptp, struct timespec64 *ts)
- {
- 	struct efx_ptp_data *ptp_data = container_of(ptp,
-@@ -2223,23 +2254,21 @@ static int efx_phc_settime(struct ptp_clock_info *ptp,
- {
- 	/* Get the current NIC time, efx_phc_gettime.
- 	 * Subtract from the desired time to get the offset
--	 * call efx_phc_adjtime with the offset
-+	 * call _efx_phc_adjtime with the offset
- 	 */
-+	struct efx_ptp_data *ptp_data = container_of(ptp, struct efx_ptp_data,
-+						  phc_clock_info);
-+	struct timespec64 time_now, delta;
- 	int rc;
--	struct timespec64 time_now;
--	struct timespec64 delta;
- 
-+	mutex_lock(&ptp_data->phc_lock);
- 	rc = efx_phc_gettime(ptp, &time_now);
--	if (rc != 0)
--		return rc;
--
--	delta = timespec64_sub(*e_ts, time_now);
--
--	rc = efx_phc_adjtime(ptp, timespec64_to_ns(&delta));
--	if (rc != 0)
--		return rc;
--
--	return 0;
-+	if (!rc) {
-+		delta = timespec64_sub(*e_ts, time_now);
-+		rc = _efx_phc_adjtime(ptp_data, timespec64_to_ns(&delta));
-+	}
-+	mutex_unlock(&ptp_data->phc_lock);
-+	return rc;
- }
- 
- static int efx_phc_enable(struct ptp_clock_info *ptp,
+@@ -1847,7 +1852,8 @@ int efx_ptp_change_mode(struct efx_nic *efx, bool enable_wanted,
+ 				rc = efx_ptp_start(efx);
+ 			if (rc == 0) {
+ 				rc = efx_ptp_synchronize(efx,
+-							 PTP_SYNC_ATTEMPTS * 2);
++							 PTP_SYNC_ATTEMPTS * 2,
++							 NULL);
+ 				if (rc != 0)
+ 					efx_ptp_stop(efx);
+ 			}
 -- 
 2.53.0
 
