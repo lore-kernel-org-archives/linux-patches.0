@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379846;
-	b=XG7kM8Z9uJ8Kusd2pEfCwx/ekTGqjGE5a8itgUU4rxiDTHG4BPR1gWp9/dNDfCgYDmoz
-	 9X72VyU1RG2mvKUMiVsOqmO5+jw/iTAvNxYcnVji9C5O3H1bsANGarwK1ZIxpXSC4FBKp
-	 aR0VMl29SegYhYZHUKjlqgNYa9UTh3OR1NapyqDXcDOvsbiilhG5JFB61nrwPI/jEpTIH
-	 olzyUhhLbXQ7jcroKqpTm6eehWb2XjDgiAnNuOFPaWg7zqjkNQ0u+pP8PoIWMU1R4vw9X
-	 y1IfeXfsOZfn9lVAPCbsdZYSRhON+xg31NcJYS2L5Qaa7e9djlxfwejxALK85JgauWQ==
+	t=1796379848;
+	b=LzVA8joBfpoAPCnrkSjh72dkF6eZOwTdRKvtneag6HyxROTRIPnLNcFVeIJa77gFMO96
+	 920RiF2Mgq6u+R0fsIcWwHUK3eeCJlNQvm3Dq6N4okpW+qzwxpYp+O5iqAleVYu3LvRac
+	 Q5vCARzAQZGl22QFWmI7p0vl3B4PrCpPP5iEjz77JakHN8pweWprxjJk33DGt+egpyLfy
+	 03Jn9ZiX2NH5bgrzQgDnznl1E5u+Ry433gqLgPBG3fOfepKqW2o1A2Pasea7L70o+Lviv
+	 lx5a5feDzLMxqWEZlZOeWLR33+7kn1rYhfx81RKA/x73lbWsaHZF7KlvcykvNZN0Ttg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379848;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fQhrWbkdYqY25HerQ4XRrpHp44fQo79bj7mfEpnSgZA=;
-	b=oIWnNtDq489aBJzFls3Bqioht8JkmW3RW3tTRcvQRsTfTzlczdz54CF4d+1gcJP4CQ9d
-	 6/FvA99BMN6VIkE5alCxN2rkJZPDFmvT54tkBEMzwNtPPEpDK2Y22oK8+eDz/G+skvJpk
-	 BLHCybrkYn0Mlvs/AI6Vzct6Ly9C50LVt7IhzQ7+qRxSaZldY30glgRuIKmWmNu6byQV2
-	 6BO6T2LMtDzqBzMHeUsd5emwptoHKRPGrAPOg2j75A83un4vw5jt4lj6n8PEdzVImRVbG
-	 IJpV2mf7h4zPWPuoLgOEBRtQ/GMCCrL++QI3FkHFJw1x1kJKiy9B5pyUVjuGM4FPOKA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+hBgeC6u3ZWwY1U6rsUfq+1SMDRp99nWjlbEIZNGFqU=;
+	b=FUehrVgWIqouirafFmXaTestor77ATl+njhr1POcorJNZyoUo0H78mEcDhOE3Lh092NR
+	 pQRqnzeNifo/yTU6WzLtNB8H+oyAB6weDP/WYjieDB3AVn6fq7tWPBT9b1TMN+sq4TpAW
+	 9KLcM52D4cXHU7Ek65cWDfEYsnxrNoyFPkHN3eQhaO1O63wA5Za3Jhj+2HfPp6rIsUcaG
+	 j/KYCVNYrc6WXCehvAne6PoadEOL+hSLz6FJOKeFDVzAQkgXutHsK73Ko3HvdYcfyNKpy
+	 n+coisoQKSJyq3xhC5JAZelp3pTT3Iw9paeFg7QfAKgSJiYKVz+JYgHq6IffElO1fgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xbS53a0c;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LBXB7RYe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C951606A32C;
-	Fri,  4 Dec 2026 10:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FBD2606A32C;
+	Fri,  4 Dec 2026 10:24:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xbS53a0c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990BF1F000C2;
-	Fri,  4 Dec 2026 10:24:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LBXB7RYe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8FD21F000C2;
+	Fri,  4 Dec 2026 10:24:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379846;
-	bh=fQhrWbkdYqY25HerQ4XRrpHp44fQo79bj7mfEpnSgZA=;
+	s=korg; t=1796379848;
+	bh=+hBgeC6u3ZWwY1U6rsUfq+1SMDRp99nWjlbEIZNGFqU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xbS53a0cQfY6zGgpjTlrkXv7ipxOURAI31c/AG7Xpld6o16AqtYzP2Tn170SnK38o
-	 0NW1vJJ+nJ/VZDk0yVAO28sG7EXgz8DusygdB2ckk8lSAXOXzTdHIXF+8ZzR2UicAy
-	 7Fkg3O+8IHl8mXo1opRxIeecrUrZRpL9IyVF0Qjk=
+	b=LBXB7RYe9nZZUdap/Gpy0dfJxIZWzOIMzh/Ry8j/j34JaLbgE0IJhVZelHDydBLRf
+	 M31o5kpyDcThKKIrof+ziRwPiBKGRofFiwqTc9j90GsQkeL02Lk/pmZy9wC6i4GNOW
+	 FGI65vHVhJVuLXtwTU7j5mG9M99ds7/NoExE/mBQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
-	Stefan Haberland <sth@linux.ibm.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	syzbot+681e729b2cf0d4860042@syzkaller.appspotmail.com,
+	Seiji Nishikawa <snishika@redhat.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 055/703] s390/dasd: Re-initialize RCD buffer with "V1.0" before every start
-Date: Fri,  4 Dec 2026 18:59:14 +0900
-Message-ID: <20261204100629.129528398@linuxfoundation.org>
+Subject: [PATCH 6.18 056/703] sched/core: Do not touch SMT siblings that have not joined the core yet
+Date: Fri,  4 Dec 2026 18:59:15 +0900
+Message-ID: <20261204100629.165565659@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -63,203 +64,183 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stefan Haberland <sth@linux.ibm.com>
+From: Seiji Nishikawa <snishika@redhat.com>
 
-[ Upstream commit 25cdc1f63227a1ea69a1ec823a8a860e33299169 ]
+[ Upstream commit ec6f6731538e0d45872eb279fdeb477bed152d6f ]
 
-Under z/VM the Read Configuration Data (RCD) buffer has to start with
-EBCDIC "V1.0" to request the virtual device SNEQ that carries the
-minidisk UIT. The request and the response share the same buffer:
-CP evaluates the magic on the way out and the RCD data is written into
-the same buffer on the way back.
+When a CPU comes online, it is added to cpu_smt_mask() of its siblings
+before sched_core_cpu_starting() sets its rq->core to the core leader.
+For example, on x86, ap_starting() calls set_cpu_sibling_map() first,
+and calls notify_cpu_starting() after that. This order is intended.
 
-The magic is only written when the request is built and again in
-read_conf_cb() when the original request fails.
+Before sched_core_cpu_starting() runs, rq->core of the new CPU still
+points to its own rq. But rq->core_enabled of the new CPU is already
+set. __sched_core_flip() sets it for all possible CPUs, also for
+offline CPUs, and CPU offline does not clear it. So __rq_lockp() of the
+new CPU returns its own rq->__lock. It does not return the core wide
+lock.
 
-Several restart paths do not run that callback:
- - ERP use the same buffer and if the same error occurs again,
-   the ERP restarts the existing ERP request;
-   if a different error occurs, it adds another ERP request.
-   Neither re-initializes the magic.
- - Terminated (timed out) ERP requests, killed requests and requests
-   requeued after the last path was gone are restarted without it.
- - dasd_sleep_on_immediately() overwrites cqr->callback, so read_conf_cb()
-   never ran for dasd_eckd_read_conf_immediately(), and its fastpath
-   retries in dasd_int_handler() do not call a callback either.
+If a sibling CPU runs pick_next_task() for SCHED_CORE at this time, it
+checks all CPUs in cpu_smt_mask(). It calls update_rq_clock() and
+pick_task() for the rq of the new CPU. But it holds only its own core
+lock, not the lock of the new CPU. Then lockdep shows this warning in
+update_rq_clock().
 
-If such a restart succeeds, z/VM omits the virtual device SNEQ, the UID
-of that path is built without the UIT and the paths are reported as
-"Not all channel paths lead to the same device" although they lead to
-the same minidisk.
+  debug_locks && !(lock_is_held(&(__rq_lockp(rq))->dep_map) != 0)
+  WARNING: kernel/sched/sched.h:1666 at update_rq_clock+0x40a/0xd20 kernel/sched/core.c:875, CPU#0: syz-executor251/5712
+  Call Trace:
+   <TASK>
+   pick_next_task kernel/sched/core.c:6375 [inline]
+   __schedule+0x1c69/0x6920 kernel/sched/core.c:7199
+   preempt_schedule_irq+0x4e/0x90 kernel/sched/core.c:7606
 
-Every start of a request, whatever path led to it, goes through
-dasd_start_IO(). Add an optional prepare_io function to the request
-that dasd_start_IO() calls before every start of the request and of
-its ERP requests, and use it to write the magic for RCD requests.
+The next loops in pick_next_task() also change rq_i->core_pick of this
+rq, and can call resched_curr() for it, without its lock.
+resched_curr() has the same lockdep_assert_rq_held() check.
+__sched_core_account_forceidle() also checks all CPUs in the same mask.
 
-The ERP handling stays unchanged. read_conf_cb() is no longer needed
-and is removed, which also gets rid of its memset() that only cleared
-a single byte.
+CPU offline does not have this problem. remove_siblinginfo() and
+sched_core_cpu_dying() both run in take_cpu_down() under stop_machine.
+So no sibling CPU can be in pick_next_task() at that time.
 
-Fixes: 5915a873fcb1 ("[S390] dasd: re-initialize read_conf buffer for retries")
+Fix this. In these loops, skip a sibling CPU if its rq->core is
+different from our rq->core. At run time, rq->core of a CPU is changed
+by sched_core_cpu_starting(), sched_core_cpu_deactivate() and
+sched_core_cpu_dying(). The first two hold sched_core_lock(), and
+sched_core_lock() takes the rq locks of all CPUs in the SMT mask. The
+last one runs under stop_machine, as written above. So while we hold
+our core lock, the result of this check does not change. A CPU that is
+not in the core yet will pick its own tasks. The comment in the
+reschedule loop of pick_next_task() already expects this case.
+
+I tested this with the syzbot C reproducer in QEMU. The two vCPUs were
+SMT siblings (-smp 2,sockets=1,cores=1,threads=2). Without this patch,
+the warning came after about 100 seconds. Just before the warning, a
+debug print showed that the loop on CPU 0 saw CPU 1 with rq->core
+pointing to CPU 1 itself, and cpu_online() was false for CPU 1. With
+this patch, the same state still happened, but there was no warning
+in more than 2 hours.
+
+Fixes: 3c474b3239f1 ("sched: Fix Core-wide rq->lock for uninitialized CPUs")
+Closes: https://syzkaller.appspot.com/bug?extid=681e729b2cf0d4860042
+Reported-by: syzbot+681e729b2cf0d4860042@syzkaller.appspotmail.com
+Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
 Cc: stable@vger.kernel.org
-Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
-Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
-Link: https://patch.msgid.link/20261112102608.1057852-3-sth@linux.ibm.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Context-only conflict in the DASD header: the new helper was added without the neighbouring collision-detection helpers, which this tree lacks. ]
+Link: https://patch.msgid.link/20261104022004.3810619-1-snishika@redhat.com
+[ sashal: Dropped the local smt_mask and converted the loops to the new iterators, keeping this tree's existing max initialization and need_sync assignment because it lacks the restart label and annotation. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/block/dasd.c      |  1 +
- drivers/s390/block/dasd_eckd.c | 52 ++++++++++++----------------------
- drivers/s390/block/dasd_int.h  | 15 ++++++++++
- 3 files changed, 34 insertions(+), 34 deletions(-)
+ kernel/sched/core.c       |  8 +++-----
+ kernel/sched/core_sched.c |  3 +--
+ kernel/sched/sched.h      | 19 +++++++++++++++++++
+ 3 files changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/s390/block/dasd.c b/drivers/s390/block/dasd.c
-index f887b3657edd2..de1543bfdb544 100644
---- a/drivers/s390/block/dasd.c
-+++ b/drivers/s390/block/dasd.c
-@@ -1402,6 +1402,7 @@ int dasd_start_IO(struct dasd_ccw_req *cqr)
- 		cqr->status = DASD_CQR_ERROR;
- 		return -EIO;
- 	}
-+	dasd_start_IO_prepare(cqr);
- 	cqr->startclk = get_tod_clock();
- 	cqr->starttime = jiffies;
- 	cqr->retries--;
-diff --git a/drivers/s390/block/dasd_eckd.c b/drivers/s390/block/dasd_eckd.c
-index 499b09162a0ae..d60d787e17bf2 100644
---- a/drivers/s390/block/dasd_eckd.c
-+++ b/drivers/s390/block/dasd_eckd.c
-@@ -810,20 +810,29 @@ static int dasd_eckd_compare_path_uid(struct dasd_device *device,
- 	return memcmp(&device_uid, &path_uid, sizeof(struct dasd_uid));
- }
- 
-+/*
-+ * The RCD buffer has to start with EBCDIC "V1.0" to show support for
-+ * virtual device SNEQ. The RCD data is written into the same buffer, so
-+ * a failed attempt may already have overwritten the magic. Re-initialize
-+ * it before every start, including restarts by ERP requests.
-+ */
-+static void dasd_eckd_rcd_prepare_io(struct dasd_ccw_req *cqr)
-+{
-+	struct ccw1 *ccw = cqr->cpaddr;
-+	__u8 *rcd_buffer = dma32_to_virt(ccw->cda);
-+
-+	rcd_buffer[0] = 0xE5;
-+	rcd_buffer[1] = 0xF1;
-+	rcd_buffer[2] = 0x4B;
-+	rcd_buffer[3] = 0xF0;
-+}
-+
- static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
- 				   struct dasd_ccw_req *cqr,
- 				   __u8 *rcd_buffer,
- 				   __u8 lpm)
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 3b51a93ba609c..d11274908ffc2 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -6044,7 +6044,6 @@ static struct task_struct *
+ pick_next_task(struct rq *rq, struct rq_flags *rf)
  {
- 	struct ccw1 *ccw;
--	/*
--	 * buffer has to start with EBCDIC "V1.0" to show
--	 * support for virtual device SNEQ
--	 */
--	rcd_buffer[0] = 0xE5;
--	rcd_buffer[1] = 0xF1;
--	rcd_buffer[2] = 0x4B;
--	rcd_buffer[3] = 0xF0;
+ 	struct task_struct *next, *p, *max = NULL;
+-	const struct cpumask *smt_mask;
+ 	bool fi_before = false;
+ 	bool core_clock_updated = (rq == rq->core);
+ 	unsigned long cookie;
+@@ -6094,7 +6093,6 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
  
- 	ccw = cqr->cpaddr;
- 	ccw->cmd_code = DASD_ECKD_CCW_RCD;
-@@ -840,33 +849,10 @@ static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
- 	cqr->retries = 256;
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
-+	cqr->prepare_io = dasd_eckd_rcd_prepare_io;
- 	set_bit(DASD_CQR_VERIFY_PATH, &cqr->flags);
- }
+ 	prev_balance(rq, rf);
  
--/*
-- * Wakeup helper for read_conf
-- * if the cqr is not done and needs some error recovery
-- * the buffer has to be re-initialized with the EBCDIC "V1.0"
-- * to show support for virtual device SNEQ
-- */
--static void read_conf_cb(struct dasd_ccw_req *cqr, void *data)
--{
--	struct ccw1 *ccw;
--	__u8 *rcd_buffer;
--
--	if (cqr->status !=  DASD_CQR_DONE) {
--		ccw = cqr->cpaddr;
--		rcd_buffer = dma32_to_virt(ccw->cda);
--		memset(rcd_buffer, 0, sizeof(*rcd_buffer));
--
--		rcd_buffer[0] = 0xE5;
--		rcd_buffer[1] = 0xF1;
--		rcd_buffer[2] = 0x4B;
--		rcd_buffer[3] = 0xF0;
--	}
--	dasd_wakeup_cb(cqr, data);
--}
--
- static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
- 					   struct dasd_ccw_req *cqr,
- 					   __u8 *rcd_buffer,
-@@ -886,7 +872,6 @@ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
- 	clear_bit(DASD_CQR_FLAGS_USE_ERP, &cqr->flags);
- 	set_bit(DASD_CQR_ALLOW_SLOCK, &cqr->flags);
- 	cqr->retries = 5;
--	cqr->callback = read_conf_cb;
- 	rc = dasd_sleep_on_immediately(cqr);
- 	return rc;
- }
-@@ -924,7 +909,6 @@ static int dasd_eckd_read_conf_lpm(struct dasd_device *device,
- 		goto out_error;
+-	smt_mask = cpu_smt_mask(cpu);
+ 	need_sync = !!rq->core->core_cookie;
+ 
+ 	/* reset state */
+@@ -6150,7 +6148,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 	 *
+ 	 * Tie-break prio towards the current CPU
+ 	 */
+-	for_each_cpu_wrap(i, smt_mask, cpu) {
++	for_each_core_cpu_wrap(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 
+ 		/*
+@@ -6174,7 +6172,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 	 * For each thread: try and find a runnable task that matches @max or
+ 	 * force idle.
+ 	 */
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 		p = rq_i->core_pick;
+ 
+@@ -6220,7 +6218,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 	 * their task. This ensures there is no inter-sibling overlap between
+ 	 * non-matching user state.
+ 	 */
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 
+ 		/*
+diff --git a/kernel/sched/core_sched.c b/kernel/sched/core_sched.c
+index 9ede71ecba7f8..fb64cf180d1f6 100644
+--- a/kernel/sched/core_sched.c
++++ b/kernel/sched/core_sched.c
+@@ -241,7 +241,6 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
+ /* REQUIRES: rq->core's clock recently updated. */
+ void __sched_core_account_forceidle(struct rq *rq)
+ {
+-	const struct cpumask *smt_mask = cpu_smt_mask(cpu_of(rq));
+ 	u64 delta, now = rq_clock(rq->core);
+ 	struct rq *rq_i;
+ 	struct task_struct *p;
+@@ -273,7 +272,7 @@ void __sched_core_account_forceidle(struct rq *rq)
+ 		delta = div_u64(delta, rq->core->core_forceidle_occupation);
  	}
- 	dasd_eckd_fill_rcd_cqr(device, cqr, rcd_buf, lpm);
--	cqr->callback = read_conf_cb;
- 	ret = dasd_sleep_on(cqr);
- 	/*
- 	 * on success we update the user input parms
-diff --git a/drivers/s390/block/dasd_int.h b/drivers/s390/block/dasd_int.h
-index 99c2534216537..beba87a30e75b 100644
---- a/drivers/s390/block/dasd_int.h
-+++ b/drivers/s390/block/dasd_int.h
-@@ -147,6 +147,8 @@ struct dasd_ccw_req {
- 	void *data;			/* pointer to data area */
- 	struct irb irb;			/* device status in case of an error */
- 	struct dasd_ccw_req *refers;	/* ERP-chain queueing. */
-+	/* optional prepare function called before every start_io, must not sleep */
-+	void (*prepare_io)(struct dasd_ccw_req *cqr);
- 	void *function; 		/* originating ERP action */
- 	void *mem_chunk;
  
-@@ -815,6 +817,19 @@ static inline void *dasd_get_callback_data(struct dasd_ccw_req *cqr)
- 	return cqr->callback_data;
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 		p = rq_i->core_pick ?: rq_i->curr;
+ 
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index ad7b72317f0f2..ea470cc608d51 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -1430,6 +1430,25 @@ static inline raw_spinlock_t *__rq_lockp(struct rq *rq)
+ 	return &rq->__lock;
  }
  
 +/*
-+ * Walk down the ERP chain to the original CQR and call its
-+ * prepare_io function if set.
++ * A CPU coming online is set in cpu_smt_mask() before
++ * sched_core_cpu_starting() links its rq->core to the core leader.
++ * Until then it does not share the core-wide lock, so it must not be
++ * touched as part of the core.
 + */
-+static inline void dasd_start_IO_prepare(struct dasd_ccw_req *cqr)
++static inline bool sched_core_sibling(struct rq *rq, struct rq *rq_i)
 +{
-+	/* ERP requests use the prepare function of the original request */
-+	while (cqr->refers)
-+		cqr = cqr->refers;
-+	if (cqr->prepare_io)
-+		cqr->prepare_io(cqr);
++	return rq_i->core == rq->core;
 +}
 +
- /* externals in dasd.c */
- #define DASD_PROFILE_OFF	 0
- #define DASD_PROFILE_ON 	 1
++#define for_each_core_cpu(i, rq) \
++	for_each_cpu(i, cpu_smt_mask(rq->cpu)) \
++		if (sched_core_sibling(rq, cpu_rq(i)))
++
++#define for_each_core_cpu_wrap(i, rq) \
++	for_each_cpu_wrap(i, cpu_smt_mask(rq->cpu), rq->cpu) \
++		if (sched_core_sibling(rq, cpu_rq(i)))
++
+ extern bool
+ cfs_prio_less(const struct task_struct *a, const struct task_struct *b, bool fi);
+ 
 -- 
 2.53.0
 
