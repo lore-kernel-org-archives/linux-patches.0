@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386264;
-	b=0N34FIV/XFKUo62tx6K7rSq1KuRVF6L0T5Rt+OznH1W+cBGLmjppWKCfcB9vK4ZG5j5k
-	 fMEExpphhqs+GQqHkbuAH5NlgCZA6oAoSUDuSWx0yU+KqDzrbgrgAu55oOalaKVNOSJLq
-	 iCWFVTGaQ/xs8j4UZ3TW/3s4YsJtNtPUymmA4VWq3sK8xOp2bsfNe7/GtE4qSrciOG/Np
-	 3ODzH5BceFKM7lagt86J/yXgfJwStYbj0GHw5U38kgUymHCaQ/0uyAeVKpZfOvtYUkLo0
-	 Dol0ClCl33ImzMGx7nH8XAWQe6lmuqlzX8PxXKx60vVJ+dhiktJWnY7ZV6GSSfSXGEA==
+	t=1796386266;
+	b=OyrBQKTbN2Djkbq8+UnExZVweZE51k3WphVQqRDKfTb462abUiG7vXQ0THWPqUmzG/QK
+	 gg1keXSkuf19JOW2ZGHmDGXSux+1ypBOIahZYslXxCyHthTd9mjmycicMWymCUIdeJzpt
+	 yi9c9dweTOeG0pepZ4eVk41cOXqw51AC543pzmKKQ9Kiu8S8hojzAds3DZl96UdlbqxEA
+	 Se4LUqu/7Djj71X2lEdaXAsc/Nvw2NSGuOte7xHCTTf0tuVoDkiZ1G7j7NClx23IYthtl
+	 YIJsyJkFLv6NS1/oTakzEvIZLXzefEcCK0cS7DQoWRVpZ+zdjA43QKA/xZRPrugyLUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386266;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QYTPOnhy9oS43WpAMHUkW2zOfVQ8MJDmO7tMTRD+VEY=;
-	b=cGW26GaXQ9TFoQhWfkTvjUshS1LCGjXRJK1Vwie+5h+Xs/7W+OxGhECKGMGYl1aUUV/g
-	 DYfjYPTKjggq+vA8deXPZuDMv3WUPerTfZ1MtPfc3rFo8wQafaUkkovJrFbBeJk9GQ5LI
-	 wN3AlVK2rEQINEetKvgvggIYA1DFqQ9MsolZvDgV6+Q+983SMKx7rsm/rdyqYJIp3X9H8
-	 m69SYqieUdWAW8QgCiFZo38Ba5w81WhPf5G0cgai+2/RZuj07WvPqLoSxFz/QQm87s/+F
-	 c5wlzddM4Rlu++OZjV7dzFzuw+rqpeHCiSFjb/3wXvU4WrZDohDbkGwUElfCaIPmMZQ==
+	bh=aOUbdQZKpwBc8Xq5p1Am1NkH7otLSlodZbevqJ9/eM0=;
+	b=fUObK1DSk2yH3EcoPbvDEO+BfcMToyxzB+XT4kUreQ41Esl2ZkxD/g90JrN43imyNIn+
+	 Az3Dg86NESo+mRU1TZtqENfC3icPdHeMZXiwfXq+yWwDh2eIc99BoZazk3G4VjzhCMWmG
+	 EGidUAQlQIoOtOOhmhUDkxorSOBhH1qtmUTNLd9oOVILGCdMCByZYUGVC3av26qihdvi0
+	 r9UAAcYPPE7RrCDRyFxrB68Lo+3Uu8RpjPNTdgFnd6a14wGoDvDzUEjrknkoJR7Lw9nSi
+	 2r3Nu0qyRJ/vgcrybTRc+cke7/b9DhZPartzWxkh6H7nDpm48TjC40ixPzWUSN4pHhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BU5t6x2K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WntyBgKo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC01606A681;
-	Fri,  4 Dec 2026 12:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974A2606A684;
+	Fri,  4 Dec 2026 12:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BU5t6x2K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4891F00931;
-	Fri,  4 Dec 2026 12:11:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WntyBgKo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3651F00937;
+	Fri,  4 Dec 2026 12:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386263;
-	bh=QYTPOnhy9oS43WpAMHUkW2zOfVQ8MJDmO7tMTRD+VEY=;
+	s=korg; t=1796386266;
+	bh=aOUbdQZKpwBc8Xq5p1Am1NkH7otLSlodZbevqJ9/eM0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BU5t6x2KOTOiGWXbcHB5eFkwhfGjvUf6f9oKZELvL55owvbYPdrUYr2wvmUlI2udv
-	 hOYxlVqEAqFbOselXWe4s09BBIZe8XTGTacZWFlAEaRlm1crCmK7VO0stOjjNY94Nl
-	 uVhtFvxLAvKCbghWTpGFaF6RO/JnWPs4zBJi5574=
+	b=WntyBgKosBQH1TrELlfMRLvnJ/xwK6kr5fgWdBBiTrEZQ+uyyyMDY7gN2dkZwIYXf
+	 a1lN75veDA/kWiIGSOq5/2f8TQXi2iTGUcu7KAenZfBquHaCl3GwLaNLG7Y3dw+e3D
+	 sUSrPgb8gSZBTV8FKa9FVPuBqYwO16MFgyAsxmZo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Semyon Maryasin <simeon@maryasin.name>,
+	Joshua Crofts <crofts@kernel.org>,
+	Zhang Lixu <lixu.zhang@intel.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0889/1167] Bluetooth: hci_core: Dont fail removing a monitor unknown to the controller
-Date: Fri,  4 Dec 2026 19:05:16 +0900
-Message-ID: <20261204100725.343988950@linuxfoundation.org>
+Subject: [PATCH 6.6 0890/1167] HID: sensor-hub: Synchronize callback removal with raw events
+Date: Fri,  4 Dec 2026 19:05:17 +0900
+Message-ID: <20261204100725.373929789@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,44 +72,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit 8d3e5e6fe6d0be5634b28788abf5685d571b13a4 ]
+[ Upstream commit abe10ad9c5fd868553b1262df403d5aaea3eff64 ]
 
-hci_remove_adv_monitor() frees the monitor when the controller has no
-matching handle for it but still returned -ENOENT, so callers took it for
-a failure of a monitor that is gone, and hci_remove_all_adv_monitor()
-stopped at the first one leaving the others behind. Return success since
-the monitor was removed.
+Raw-event processing holds pdata->lock across callback lookup and
+invocation, and takes dyn_callback_lock during lookup. Removal must
+prevent both active callbacks and future lookups before client state can
+be released.
 
-Found by the sashiko.dev review of the previous revision of this series.
+Take pdata->lock before dyn_callback_lock, matching raw-event order,
+and unlink the callback while holding both locks. This ensures active
+raw-event callbacks have finished and prevents future lookups.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261117185737.3758255-1-luiz.dentz%40gmail.com
-Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+Reported-by: Semyon Maryasin <simeon@maryasin.name>
+Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
+Tested-by: Semyon Maryasin <simeon@maryasin.name>
+Tested-by: Zhang Lixu <lixu.zhang@intel.com>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/hid/hid-sensor-hub.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 69a4fdc7baf7a..7c0f7f2a392db 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -2042,7 +2042,10 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
- 	hci_free_adv_monitor(hdev, monitor);
- 	hci_dev_unlock(hdev);
+diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+index 316654294f25b..fd4597eeb104e 100644
+--- a/drivers/hid/hid-sensor-hub.c
++++ b/drivers/hid/hid-sensor-hub.c
+@@ -173,7 +173,9 @@ int sensor_hub_remove_callback(struct hid_sensor_hub_device *hsdev,
+ 	struct sensor_hub_data *pdata = hid_get_drvdata(hsdev->hdev);
+ 	unsigned long flags;
  
--	return status;
-+	/* The monitor is gone, not having been known by the controller is not
-+	 * an error for the caller.
-+	 */
-+	return status == -ENOENT ? 0 : status;
+-	spin_lock_irqsave(&pdata->dyn_callback_lock, flags);
++	/* Serialize callback removal with raw-event callback execution. */
++	spin_lock_irqsave(&pdata->lock, flags);
++	spin_lock(&pdata->dyn_callback_lock);
+ 	list_for_each_entry(callback, &pdata->dyn_callback_list, list)
+ 		if (callback->usage_id == usage_id &&
+ 						callback->hsdev == hsdev) {
+@@ -181,7 +183,8 @@ int sensor_hub_remove_callback(struct hid_sensor_hub_device *hsdev,
+ 			kfree(callback);
+ 			break;
+ 		}
+-	spin_unlock_irqrestore(&pdata->dyn_callback_lock, flags);
++	spin_unlock(&pdata->dyn_callback_lock);
++	spin_unlock_irqrestore(&pdata->lock, flags);
+ 
+ 	return 0;
  }
- 
- /* This function requires the caller holds hci_req_sync_lock */
 -- 
 2.53.0
 
