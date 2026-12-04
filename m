@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385233;
-	b=qcP4o7HJL4hjOXTasiBChmPaQo9YBdF1Q9tWHKX/amt4iMV+WP+8TK7rB8CeQxsTflXu
-	 KyfskZOGf+pn2pKOOmzNNGoG1Rrv10qIV0fLS2LxjVNGvyqwdc94sbt/IbHQ1nbOC1Sb0
-	 iCRhjf+AHMLvwAaGV/1Sbhdc/LEc/GPNo2yYLdJG2xWgOxxBhNEr5EH/HbhNJKzM0Ds2o
-	 TMLIG8V2YKvQIt6oo6F5ikqH3wC9D6MrAMTeS2P3l8CnP4N8BivxFnFXmk+YQpWse+PLN
-	 RdXvJioRLy4z2mjjr/yXhAzmy/kXQshlO8QZr5UYlu4QJWY8Dr69USqvR3TIFA+K9zA==
+	t=1796385236;
+	b=NXA5ey/ggE9qA6obYRAtjd835x1UlBuhZXpCRTiKLMCfL4F9NYjMXhR9Th2KfQF1BvY1
+	 QjxeiIBjTSQB61L4aeyPOMn4rbgSzSlA39oKyPqXB/vKblfYN11UN8P81GYCIkdLWaSOm
+	 /hqQ5rU8SV31HqtBV+TeRBogRRtqlWaTEEYj8z3gLyuhmxIYnF6hJpxOFJfOqiTYlhczj
+	 vgsE/MZlaBNxQ0bCBk4Ylon1ECRZO+qsYrtb2roP018/++XteWL9V8vliI+znkVfk6VkG
+	 3Z7/lr0QusmzTcti4NLfXE7kiETSwV1CetkRarlpH62lTfFeTWm6fbX599K3BUgtasA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385236;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qdwINneU0AIf3qijdIhnjLwFeOGNBGLFV5DJaJpLWd0=;
-	b=CMSpiaccuevCRh8nc3RxqnovL6WExSwCPhDcqdS0Km3JGCekjVpxf7KDePhLtRjmr4h8
-	 SyyQcjnxr4iM8A1Ywqi7t09Upe/NPGso4pKfyxxPF2uShXv00a3pG91tUgAbHCJ59XDms
-	 PeBYIQk4UjbZ1jpZiNRHzoeYmfVxQKjoF/G8v9XWApeAC25Sw2W4a0Dhz0L07ALK4FcVf
-	 TMUabOvXnA6lEjQeqm/x0ubTyBwgDeUMEQk3Iv0kHgktNWkmslbKlQyxsC76Dp4o/RMlb
-	 f7KjXP2Xp57EVwvuzTlYYZEAjNQihXR8uhwJLZbocKCH4MB051ojCWdEhWTzYEtfLOw==
+	bh=FwdGLeesJ9O8nmU/I4pNVQVVWWqy1SqTVzPUT4O5IK4=;
+	b=YxibhZ/QGrkoX+xtqcuBkTV8CR0ZNznc+79dXQPlm5HJD7WjK8o1PH1FRFokdydBQnNI
+	 4lWXyGSuicj0fkbvRUgpnxw7xbrEoqf6fEncAxK4i/K4UE63dcsa8JL2WNQ66J5Uk7w0x
+	 ghSIVjgYRTJYPllLhqOtnD7dyCqvFydO4UHe8UcMNyQqSN+GsMz1KsCgufooy7vIGfJm8
+	 xJC60tRgRCcwlpPzvq442JFqmP6S7oV6ZQL9pDGUjdDAI905LT5jkog4sRG/Ee4e8AdWO
+	 9tRje2Nwx9fy5+mqoLAscNPanqpf4qCWkAHLnecSexyXnDey5XEDzi+UWLRKujHHMBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q4Lp5lu3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pxCCDWNB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EAE606A322;
-	Fri,  4 Dec 2026 11:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402C4606A322;
+	Fri,  4 Dec 2026 11:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q4Lp5lu3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C40661F00934;
-	Fri,  4 Dec 2026 11:53:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pxCCDWNB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701DF1F00934;
+	Fri,  4 Dec 2026 11:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385233;
-	bh=qdwINneU0AIf3qijdIhnjLwFeOGNBGLFV5DJaJpLWd0=;
+	s=korg; t=1796385235;
+	bh=FwdGLeesJ9O8nmU/I4pNVQVVWWqy1SqTVzPUT4O5IK4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q4Lp5lu35e+xIzX3GTPzyOBn2I/Hi1NXG5H50RaGGqCGwxjus9JAG8TPvLiir1jfY
-	 UbJ4TmymVr/6g/gtnxRGDdyp8fwcAGoTjY2jXKYSE/Lum81d0Yr0GjEsFXIZfSse/e
-	 goNZ3VvjMlTbeQDglSnCjWmEmNnPfOJeRMkXPJIY=
+	b=pxCCDWNBU1RPW5dwIo/DNa2OJDJEuTgw5XVhBc2bRFXovhwvYL29UiNekjPSpEQ+0
+	 V9ZjlVWY6uUEFdo6+y9ZWh3pDzh/hVc5phsEM6KS5Q0j/Rb85tbkbwFEGiz69GqVgY
+	 DBW7iD2uxTqdfYSDs/lNpwplAHOqaxWrgF3icx44=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kunhai Dai <daikunhai@didiglobal.com>,
-	Tao Cui <cuitao@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
+	Xingyuan Mo <hdthky0@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0474/1167] blk-iocost: publish hweights as one atomic value
-Date: Fri,  4 Dec 2026 18:58:21 +0900
-Message-ID: <20261204100714.368289062@linuxfoundation.org>
+Subject: [PATCH 6.6 0457/1167] sctp: reject forged cookie peer_addr with unknown address family
+Date: Fri,  4 Dec 2026 18:58:04 +0900
+Message-ID: <20261204100713.919753951@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,292 +69,173 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kunhai Dai <daikunhai@didiglobal.com>
+From: Xingyuan Mo <hdthky0@gmail.com>
 
-[ Upstream commit 0150554a3f38e1850d5964102eb89a720c5fe789 ]
+[ Upstream commit 9802123ceca818aa69284c615114ca55b9cc94a1 ]
 
-current_hweight() publishes the cache generation and both weights with
-separate stores.  Refreshers running on different CPUs can interleave
-their stores and leave a new generation paired with weights from an older
-calculation.  The compiler can also reorder the generation store before
-the weight stores, so a reader that sees the new generation can accept
-stale weights.
+When cookie authentication is disabled, COOKIE-ECHO peer_addr is
+attacker-controlled. An invalid sa_family made sctp_get_af_specific()
+return NULL and crash in sctp_transport_init() on
+af_specific->sockaddr_len. Validate it with af->addr_valid() in
+sctp_unpack_cookie(), which also rejects a mismatched family, e.g.
+an AF_INET6 peer_addr on an IPv4 socket that would later crash in
+sctp_v6_get_dst() on inet6_sk(sk)->opt. Validate a copy of peer_addr,
+since addr_valid() rewrites a v4-mapped v6 address in place and the
+cookie still lives in the received skb, which is not guaranteed to
+be unshared. Store the validated copy in the new association and
+pass it to sctp_process_init() instead of the raw cookie, so a
+v4-mapped v6 address is normalised to AF_INET before the association
+and its primary transport are built from it.
 
-A stale weight is not only a reporting artifact.  It feeds the cost
-calculation and the donation logic, where an inconsistent combination can
-lead to a zero divisor in transfer_surpluses().
+For that, sctp_v6_addr_valid() has to return 0 for a non-v4-mapped
+address when it is called with a socket that is not PF_INET6, so that
+IPv6 addresses are never used on IPv4 sockets. The check is done after
+the v4-mapped handling, so v4-mapped addresses passed to an IPv4
+socket through the socket API keep being accepted. As addr_valid()
+now also checks sk_family and ipv6_only_sock, simplify the address
+handling in sctp_process_param() with it, as it additionally filters
+out non-unicast addresses. As a side effect, a v4-mapped address in
+an IPv6 address parameter is now normalised to AF_INET before the
+transport is created, matching what the socket API paths already do.
 
-In addition, the slow path rereads iocg->hweight_active/inuse after
-publishing them, so the value it returns can be the one written by another
-refresher instead of the locally computed one.
+Also add the missing !af check in sctp_process_init(), as
+sctp_get_af_specific(AF_INET6) returns NULL on CONFIG_IPV6=n builds.
 
-Pack the generation and both weights into a single atomic64_t and publish
-them with one atomic write.  Readers take one atomic snapshot and return
-the local values.  Weights are in [1, WEIGHT_ONE]; storing each minus one
-preserves the full range in 16 bits and leaves 32 bits for the generation.
+  BUG: KASAN: null-ptr-deref in sctp_transport_new+0xa7/0x350
+  Read of size 4 at addr 00000000000000b4 by task poc/682
+  Call Trace:
+   <IRQ>
+   sctp_transport_new+0xa7/0x350
+   sctp_assoc_add_peer+0x153/0x850
+   sctp_process_init+0xf9/0x1180
+   sctp_sf_do_5_1D_ce+0x464/0xbc0
+   sctp_do_sm+0x114/0x2990
+   sctp_endpoint_bh_rcv+0x280/0x430
+   sctp_inq_push+0xdd/0x100
+   sctp_rcv+0x17f5/0x1ae0
+   sctp4_rcv+0x2b/0x40
+   ip_protocol_deliver_rcu+0x25b/0x270
+   ip_local_deliver+0xd1/0xe0
+   </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-The two weight fields remain as the donation workspace used under
-ioc->lock.  Tracepoints decode the packed cache without refreshing it and
-iocost_monitor.py is updated accordingly.
-
-Developed with assistance from Claude Code (Anthropic): the assistant
-drafted the packed representation, the helpers and the tracepoint/monitor
-changes, and ran the checks listed below.  The author reviewed the result
-and remains responsible for it.
-
-Fixes: 7caa47151ab2 ("blkcg: implement blk-iocost")
-Signed-off-by: Kunhai Dai <daikunhai@didiglobal.com>
-Tested-by: Tao Cui <cuitao@kylinos.cn>
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
-Acked-by: Tejun Heo <tj@kernel.org>
-Link: https://patch.msgid.link/20261019125412.3123895-3-daikunhai@didiglobal.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Context adapted to older base: helpers placed after iocg_unlock(), kept the older iocg_activate() local declaration, and used the two-argument __assign_str() in the trace header. ]
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/20261019073747.178626-1-hdthky0@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: adjusted the sctp_unpack_cookie() local declarations to fit this tree's existing digest variable and ordering, adding only paddr and af; all other hunks apply unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-iocost.c             | 109 +++++++++++++++++++++++++++------
- include/trace/events/iocost.h  |   7 ++-
- tools/cgroup/iocost_monitor.py |   7 ++-
- 3 files changed, 99 insertions(+), 24 deletions(-)
+ net/sctp/ipv6.c          |  6 +++++-
+ net/sctp/sm_make_chunk.c | 24 +++++++++++++-----------
+ net/sctp/sm_statefuns.c  |  2 +-
+ 3 files changed, 19 insertions(+), 13 deletions(-)
 
-diff --git a/block/blk-iocost.c b/block/blk-iocost.c
-index 61741e76c66f5..41813da81b15d 100644
---- a/block/blk-iocost.c
-+++ b/block/blk-iocost.c
-@@ -173,6 +173,7 @@
+diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
+index 4f0647e60dae4..819930cc4207c 100644
+--- a/net/sctp/ipv6.c
++++ b/net/sctp/ipv6.c
+@@ -725,7 +725,8 @@ static int sctp_v6_available(union sctp_addr *addr, struct sctp_sock *sp)
+  * SCTP.
+  *
+  * Output:
+- * Return 0 - If the address is a non-unicast or an illegal address.
++ * Return 0 - If the address is a non-unicast or an illegal address,
++ *            or a non-v4-mapped address on a non-PF_INET6 socket.
+  * Return 1 - If the address is a unicast.
   */
+ static int sctp_v6_addr_valid(union sctp_addr *addr,
+@@ -749,6 +750,9 @@ static int sctp_v6_addr_valid(union sctp_addr *addr,
+ 	if (!(ret & IPV6_ADDR_UNICAST))
+ 		return 0;
  
- #include <linux/kernel.h>
-+#include <linux/bitfield.h>
- #include <linux/module.h>
- #include <linux/timer.h>
- #include <linux/time64.h>
-@@ -472,8 +473,8 @@ struct ioc_gq {
- 	 *
- 	 * When an idle cgroup becomes active its `active` goes from 0 to
- 	 * `weight`.  `inuse` is the surplus adjusted active weight.
--	 * `active` and `inuse` are used to calculate `hweight_active` and
--	 * `hweight_inuse`.
-+	 * `active` and `inuse` determine the hierarchical weights cached in
-+	 * `hweight_cache`.
- 	 *
- 	 * `last_inuse` remembers `inuse` while an iocg is idle to persist
- 	 * surplus adjustments.
-@@ -520,7 +521,9 @@ struct ioc_gq {
- 	u64				child_active_sum;
- 	u64				child_inuse_sum;
- 	u64				child_adjusted_sum;
--	int				hweight_gen;
-+	/* Generation in bits 63:32; active - 1 and inuse - 1 in 31:16/15:0. */
-+	atomic64_t			hweight_cache;
-+	/* Donation workspace, protected by ioc->lock. */
- 	u32				hweight_active;
- 	u32				hweight_inuse;
- 	u32				hweight_donating;
-@@ -747,6 +750,54 @@ static void iocg_unlock(struct ioc_gq *iocg, bool unlock_ioc, unsigned long *fla
- 	}
++	if (sp && sctp_opt2sk(sp)->sk_family != PF_INET6)
++		return 0;
++
+ 	return 1;
  }
  
-+/*
-+ * The hierarchical weights are in [1, WEIGHT_ONE] and the generation is a
-+ * 32-bit counter.  Pack generation and both weights into one 64-bit value so
-+ * that a reader or a refresher always observes a complete snapshot:
-+ *
-+ *   bits 63:32  generation
-+ *   bits 31:16  hweight_active - 1
-+ *   bits 15:0   hweight_inuse - 1
-+ */
-+#define HWEIGHT_GEN_MASK	GENMASK_ULL(63, 32)
-+#define HWEIGHT_ACTIVE_MASK	GENMASK_ULL(31, 16)
-+#define HWEIGHT_INUSE_MASK	GENMASK_ULL(15, 0)
-+
-+static inline u64 hweight_cache_pack(u32 gen, u32 active, u32 inuse)
-+{
-+	return FIELD_PREP(HWEIGHT_GEN_MASK, gen) |
-+	       FIELD_PREP(HWEIGHT_ACTIVE_MASK, active - 1) |
-+	       FIELD_PREP(HWEIGHT_INUSE_MASK, inuse - 1);
-+}
-+
-+static inline void hweight_cache_unpack(u64 cache, u32 *genp, u32 *activep,
-+					u32 *inusep)
-+{
-+	if (genp)
-+		*genp = FIELD_GET(HWEIGHT_GEN_MASK, cache);
-+	if (activep)
-+		*activep = FIELD_GET(HWEIGHT_ACTIVE_MASK, cache) + 1;
-+	if (inusep)
-+		*inusep = FIELD_GET(HWEIGHT_INUSE_MASK, cache) + 1;
-+}
-+
-+/* Decode the published weights without refreshing the cache. */
-+static inline void iocg_hweight_cache(struct ioc_gq *iocg, u32 *activep,
-+				      u32 *inusep)
-+{
-+	hweight_cache_unpack(atomic64_read(&iocg->hweight_cache), NULL,
-+			     activep, inusep);
-+}
-+
-+/* Decode the cached inuse weight; only used by tracepoints. */
-+static inline u32 iocg_hweight_cache_inuse(struct ioc_gq *iocg)
-+{
-+	u32 inuse;
-+
-+	iocg_hweight_cache(iocg, NULL, &inuse);
-+	return inuse;
-+}
-+
- #define CREATE_TRACE_POINTS
- #include <trace/events/iocost.h>
+diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
+index c1a5384eed75f..aec4c04793d9a 100644
+--- a/net/sctp/sm_make_chunk.c
++++ b/net/sctp/sm_make_chunk.c
+@@ -1759,8 +1759,10 @@ struct sctp_association *sctp_unpack_cookie(
+ 	struct sctp_cookie *bear_cookie;
+ 	__u8 *digest = ep->digest;
+ 	struct sctp_chunkhdr *ch;
++	union sctp_addr paddr;
+ 	enum sctp_scope scope;
+ 	unsigned int len, chlen;
++	struct sctp_af *af;
+ 	ktime_t kt;
  
-@@ -1174,12 +1225,15 @@ static void current_hweight(struct ioc_gq *iocg, u32 *hw_activep, u32 *hw_inusep
- {
- 	struct ioc *ioc = iocg->ioc;
- 	int lvl;
--	u32 hwa, hwi;
--	int ioc_gen;
-+	u32 hwa, hwi, ioc_gen, cache_gen;
-+	u64 cache;
-+
-+	ioc_gen = (u32)atomic_read(&ioc->hweight_gen);
- 
--	/* hot path - if uptodate, use cached */
--	ioc_gen = atomic_read(&ioc->hweight_gen);
--	if (ioc_gen == iocg->hweight_gen)
-+	/* hot path - if uptodate, use the cached snapshot */
-+	cache = atomic64_read(&iocg->hweight_cache);
-+	hweight_cache_unpack(cache, &cache_gen, &hwa, &hwi);
-+	if (cache_gen == ioc_gen)
- 		goto out;
- 
- 	/*
-@@ -1214,14 +1268,20 @@ static void current_hweight(struct ioc_gq *iocg, u32 *hw_activep, u32 *hw_inusep
- 		hwi = div64_u64((u64)hwi * inuse, inuse_sum);
+ 	/* Header size is static data prior to the actual cookie, including
+@@ -1880,6 +1882,11 @@ struct sctp_association *sctp_unpack_cookie(
+ 		goto fail;
  	}
  
--	iocg->hweight_active = max_t(u32, hwa, 1);
--	iocg->hweight_inuse = max_t(u32, hwi, 1);
--	iocg->hweight_gen = ioc_gen;
-+	hwa = max_t(u32, hwa, 1);
-+	hwi = max_t(u32, hwi, 1);
-+	/*
-+	 * Publish the generation and both weights as one atomic snapshot.
-+	 * A concurrent refresher may overwrite this with its own snapshot,
-+	 * but the generation travels with the weights so the next reader
-+	 * detects the mismatch and refreshes again.
-+	 */
-+	atomic64_set(&iocg->hweight_cache, hweight_cache_pack(ioc_gen, hwa, hwi));
- out:
- 	if (hw_activep)
--		*hw_activep = iocg->hweight_active;
-+		*hw_activep = hwa;
- 	if (hw_inusep)
--		*hw_inusep = iocg->hweight_inuse;
-+		*hw_inusep = hwi;
- }
++	paddr = bear_cookie->peer_addr;
++	af = sctp_get_af_specific(paddr.sa.sa_family);
++	if (!af || !af->addr_valid(&paddr, sctp_sk(ep->base.sk), NULL))
++		goto malformed;
++
+ 	/* Make a new base association.  */
+ 	scope = sctp_scope(sctp_source(chunk));
+ 	retval = sctp_association_new(ep, ep->base.sk, scope, gfp);
+@@ -1896,6 +1903,7 @@ struct sctp_association *sctp_unpack_cookie(
  
- /*
-@@ -1269,7 +1329,8 @@ static bool iocg_activate(struct ioc_gq *iocg, struct ioc_now *now)
- {
- 	struct ioc *ioc = iocg->ioc;
- 	u64 last_period, cur_period;
--	u64 vtime, vtarget;
-+	u64 vtime, vtarget, cache;
-+	u32 active, inuse;
- 	int i;
+ 	/* Populate the association from the cookie.  */
+ 	memcpy(&retval->c, bear_cookie, sizeof(*bear_cookie));
++	retval->c.peer_addr = paddr;
  
- 	/*
-@@ -1319,11 +1380,16 @@ static bool iocg_activate(struct ioc_gq *iocg, struct ioc_now *now)
- 	vtime = vtarget;
- 
- 	/*
--	 * Activate, propagate weight and start period timer if not
--	 * running.  Reset hweight_gen to avoid accidental match from
--	 * wrapping.
-+	 * Activate, propagate weight and start period timer if not running.
-+	 * Invalidate the cached generation to avoid an accidental match from
-+	 * wrapping.  Keep the last published weights so that the activation
-+	 * tracepoint can report them; the next current_hweight() recomputes.
+ 	if (sctp_assoc_set_bind_addr_from_cookie(retval, bear_cookie,
+ 						 GFP_ATOMIC) < 0) {
+@@ -2420,8 +2428,8 @@ int sctp_process_init(struct sctp_association *asoc, struct sctp_chunk *chunk,
+ 		    (param.p->type == SCTP_PARAM_IPV4_ADDRESS ||
+ 		     param.p->type == SCTP_PARAM_IPV6_ADDRESS)) {
+ 			af = sctp_get_af_specific(param_type2af(param.p->type));
+-			if (!af->from_addr_param(&addr, param.addr,
+-						 chunk->sctp_hdr->source, 0))
++			if (!af || !af->from_addr_param(&addr, param.addr,
++							chunk->sctp_hdr->source, 0))
+ 				continue;
+ 			if (sctp_cmp_addr_exact(sctp_source(chunk), &addr))
+ 				src_match = 1;
+@@ -2593,17 +2601,11 @@ static int sctp_process_param(struct sctp_association *asoc,
  	 */
--	iocg->hweight_gen = atomic_read(&ioc->hweight_gen) - 1;
-+	cache = atomic64_read(&iocg->hweight_cache);
-+	hweight_cache_unpack(cache, NULL, &active, &inuse);
-+	atomic64_set(&iocg->hweight_cache,
-+		     hweight_cache_pack((u32)(atomic_read(&ioc->hweight_gen) - 1),
-+					active, inuse));
- 	list_add(&iocg->active_list, &ioc->active_iocgs);
+ 	switch (param.p->type) {
+ 	case SCTP_PARAM_IPV6_ADDRESS:
+-		if (PF_INET6 != asoc->base.sk->sk_family)
+-			break;
+-		goto do_addr_param;
+-
+ 	case SCTP_PARAM_IPV4_ADDRESS:
+-		/* v4 addresses are not allowed on v6-only socket */
+-		if (ipv6_only_sock(asoc->base.sk))
+-			break;
+-do_addr_param:
+ 		af = sctp_get_af_specific(param_type2af(param.p->type));
+-		if (!af->from_addr_param(&addr, param.addr, htons(asoc->peer.port), 0))
++		if (!af || !af->from_addr_param(&addr, param.addr,
++						htons(asoc->peer.port), 0) ||
++		    !af->addr_valid(&addr, sctp_sk(asoc->base.sk), NULL))
+ 			break;
+ 		scope = sctp_scope(peer_addr);
+ 		if (sctp_in_scope(net, &addr, scope))
+diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+index 0b54e45f241c6..c5562d10d5657 100644
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -813,7 +813,7 @@ enum sctp_disposition sctp_sf_do_5_1D_ce(struct net *net,
+ 	 * effects--it is safe to run them here.
+ 	 */
+ 	if (!sctp_process_init(new_asoc, chunk,
+-			       &chunk->subh.cookie_hdr->c.peer_addr,
++			       &new_asoc->c.peer_addr,
+ 			       peer_init, GFP_ATOMIC))
+ 		goto nomem_init;
  
- 	propagate_weights(iocg, iocg->weight,
-@@ -2058,7 +2124,7 @@ static void transfer_surpluses(struct list_head *surpluses, struct ioc_now *now)
- 
- 		TRACE_IOCG_PATH(inuse_transfer, iocg, now,
- 				iocg->inuse, inuse,
--				iocg->hweight_inuse,
-+				iocg_hweight_cache_inuse(iocg),
- 				iocg->hweight_after_donation);
- 
- 		__propagate_weights(iocg, iocg->active, inuse, true, now);
-@@ -2373,7 +2439,7 @@ static void ioc_timer_fn(struct timer_list *timer)
- 				 */
- 				TRACE_IOCG_PATH(inuse_shortage, iocg, &now,
- 						iocg->inuse, iocg->active,
--						iocg->hweight_inuse, new_hwi);
-+						old_hwi, new_hwi);
- 
- 				__propagate_weights(iocg, iocg->active,
- 						    iocg->active, true, &now);
-@@ -3008,6 +3074,9 @@ static void ioc_pd_init(struct blkg_policy_data *pd)
- 	INIT_LIST_HEAD(&iocg->active_list);
- 	INIT_LIST_HEAD(&iocg->walk_list);
- 	INIT_LIST_HEAD(&iocg->surplus_list);
-+	atomic64_set(&iocg->hweight_cache,
-+		     hweight_cache_pack((u32)(atomic_read(&ioc->hweight_gen) - 1),
-+					WEIGHT_ONE, WEIGHT_ONE));
- 	iocg->hweight_active = WEIGHT_ONE;
- 	iocg->hweight_inuse = WEIGHT_ONE;
- 
-diff --git a/include/trace/events/iocost.h b/include/trace/events/iocost.h
-index af8bfed528fcb..d8ea3a560b4d2 100644
---- a/include/trace/events/iocost.h
-+++ b/include/trace/events/iocost.h
-@@ -34,6 +34,9 @@ DECLARE_EVENT_CLASS(iocost_iocg_state,
- 	),
- 
- 	TP_fast_assign(
-+		u32 hwa, hwi;
-+
-+		iocg_hweight_cache(iocg, &hwa, &hwi);
- 		__assign_str(devname, ioc_name(iocg->ioc));
- 		__assign_str(cgroup, path);
- 		__entry->now = now->now;
-@@ -44,8 +47,8 @@ DECLARE_EVENT_CLASS(iocost_iocg_state,
- 		__entry->vtime = vtime;
- 		__entry->weight = iocg->weight;
- 		__entry->inuse = iocg->inuse;
--		__entry->hweight_active = iocg->hweight_active;
--		__entry->hweight_inuse = iocg->hweight_inuse;
-+		__entry->hweight_active = hwa;
-+		__entry->hweight_inuse = hwi;
- 	),
- 
- 	TP_printk("[%s:%s] now=%llu:%llu vrate=%llu "
-diff --git a/tools/cgroup/iocost_monitor.py b/tools/cgroup/iocost_monitor.py
-index 933c750b319b7..c6df7ac7ddf41 100644
---- a/tools/cgroup/iocost_monitor.py
-+++ b/tools/cgroup/iocost_monitor.py
-@@ -149,8 +149,11 @@ class IocgStat:
-         self.weight = iocg.weight.value_() / WEIGHT_ONE
-         self.active = iocg.active.value_() / WEIGHT_ONE
-         self.inuse = iocg.inuse.value_() / WEIGHT_ONE
--        self.hwa_pct = iocg.hweight_active.value_() * 100 / WEIGHT_ONE
--        self.hwi_pct = iocg.hweight_inuse.value_() * 100 / WEIGHT_ONE
-+        hweight_cache = iocg.hweight_cache.counter.value_()
-+        hwa = ((hweight_cache >> 16) & (WEIGHT_ONE - 1)) + 1
-+        hwi = (hweight_cache & (WEIGHT_ONE - 1)) + 1
-+        self.hwa_pct = hwa * 100 / WEIGHT_ONE
-+        self.hwi_pct = hwi * 100 / WEIGHT_ONE
-         self.address = iocg.value_()
- 
-         vdone = iocg.done_vtime.counter.value_()
 -- 
 2.53.0
 
