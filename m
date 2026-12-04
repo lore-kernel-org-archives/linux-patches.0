@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383229;
-	b=bt/CNOJw9PqjllsMhyvTq/pTs+8NsatY0dxA6KSoOCfLOuFyqlCT8dG81EvZp1IfvI7r
-	 zcBz/DDftwAIBVW+q0p6ceC77CugRttHjwxv6JEcwIQV46h/SIK1LBsm3IdcRlfH/1lix
-	 f5YmweVwQmNiJ4VtTB0JkhiTY/VMzjRpdWCgDrlQ9Z4KCAuLOSRIMMt7OnclWuAJfXYdh
-	 Q4cbLeuN77DmtAKqd/u+cc5/+dWYZnmaVf2q05k3qs2ltQGJhj4qv44Y2sGr7DWX82unk
-	 b7Q6zq39mOn3bGrNCEVLJooKzCr+M45HzjvbckmtTHP9HRWyLxpIvDJCJFdWz/wFhcA==
+	t=1796383231;
+	b=I0YUqBpZVsToTZ33BT9LPDO+xDAC3kMB3renJnMPyYsgle5RRoMCYE//9dEoJaD+ndHx
+	 R8ONbwNmsp/9j23/PYW5rcU8hvrWEP4Bddj7+3MaoOWIbL+pFFilqXZbE5V+9Xhc/tiQB
+	 hfeN8EZ3EkgrMFiD4IHhnKONFqHaRulOLy3F3qI3fmBaHol+bohS/CFZdINBG4tw3j8VK
+	 imOcieOkDgKNahoi6YeN6h553eCCyFlmZM9PLOZ3DknzHx4/KKTuPU6SCVUH59cp/fr3J
+	 +pUIaIP0Rsj6YwWstioCQXGOpGrFRUivUsjp0CQ6GLteOgNQ/s8Kkc9trl0DQCqvGaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383231;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FlI9OXFGpX45FA3aCsTqWEdsqq3mEUZZKMOy1WFeRxE=;
-	b=DHwcZZV867Ofqt72R7FEqZ4rXjIwTKCZoFxE3gb+ZEE5dFBIl7bHIrDGENHv5n9tsqnt
-	 pENg9A35AQ79/RzN0HW7du/Qz5g37afI+i69uTLEzYw20y3xqXeXyHXj93d5C1FCnXtF5
-	 CvJGxUUry5jKKxBgWO6lXyyRpl0gBYslYnehZ16Xbw+D5xB0f7h+oFhIxwHSqWlqgXN7L
-	 tX4KXaeUNCc4ZVaDQkglzc7h2OEUhosvFVSmeWG6TvKCY7JRvuCNufbYFib8q7X3caSVF
-	 hVUw97R62qm2feOBdWhRf4v2tAXziYMSrVI8xJ9vLMxSS4ExlxhNyvXinIinoFABhxA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=u27i2v+MhwcDqkGCiGsu7e8sI6zKFypFoshXs3y+z5c=;
+	b=x08oslmRryjQhzWjWV7Ncz7XH8D5XwxMEndbVEI23w93NNvAibASlb8tcHqcLWU5NSE4
+	 0bB0QmpmqxioMARLGNJGzZ7NB3r70Ee/WGbpaV/patzK77KeiPjU8lGfxjAA1l5YkPaCp
+	 /NM+docBPU9/fddrSBkXgTpoVok6v4kUUsdVxG1nAlEWdbUd3yrzQtjJFtZ7eaZh9Ikqg
+	 UBrR0LmsVJwjFn/Rz+dzbBx3UoqvPl6k9P4Ho+L58TUFL2dAfQfn9CVWNFqSiAJaXOlRZ
+	 VszEPsvcTE4dT8Vfk6S/E9tystN5szxTYzcTsXLlI4c7OCMDmHrmOMofdp5uIcIyXAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fmm3OCFO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HcM56Wbj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EAB2606A32D;
-	Fri,  4 Dec 2026 11:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFA2606A322;
+	Fri,  4 Dec 2026 11:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fmm3OCFO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8D321F000C2;
-	Fri,  4 Dec 2026 11:20:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HcM56Wbj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A951F000C2;
+	Fri,  4 Dec 2026 11:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383229;
-	bh=FlI9OXFGpX45FA3aCsTqWEdsqq3mEUZZKMOy1WFeRxE=;
+	s=korg; t=1796383231;
+	bh=u27i2v+MhwcDqkGCiGsu7e8sI6zKFypFoshXs3y+z5c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fmm3OCFOkRFRhKG0uSJLDc1NSWslxso72eF+zFkzefvrvNusj1xEHZGp0iClpQTJS
-	 Dg4cYK9eRpZIgsemsEiApsJ4ehhXez+M8yCinfoXgn9mbWVlvsqpOwBxYSpNC9nJLe
-	 LNoJ/Gog24M+tDIbHB+gBa/A4m/XuZeMhC1zCDBM=
+	b=HcM56WbjNCp596QUsCiF9vGtcuuzJLkLvCNbbZDj86NuEQuKZgZzaXC0kzSiWv6k5
+	 /PeBBxv6eJ9Mzdu1rYT7d9z4Eb4SCOJqt3U15bPm/WGcSWCV39cTLIGCR99LoTF/p0
+	 UcuH9OK2p1hjRqglTTMMX2lWPiTujuoRn6Znb59k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 086/555] kprobes: Reduce preempt disable scope in check_kprobe_access_safe()
-Date: Fri,  4 Dec 2026 19:02:09 +0900
-Message-ID: <20261204100610.417996409@linuxfoundation.org>
+Subject: [PATCH 6.12 131/555] ipvs: read flags and seqs in master atomically
+Date: Fri,  4 Dec 2026 19:02:54 +0900
+Message-ID: <20261204100612.767531592@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -63,131 +62,103 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit 1703abb4dead917ec7e6d9ccb4c13632a6f0994d ]
+[ Upstream commit aa9afc79f57ba5ef4385aa85cfb7dd50d5c484f6 ]
 
-Commit a189d0350f387 ("kprobes: disable preempt for module_text_address() and kernel_text_address()")
-introduced a preempt_disable() region to protect against concurrent
-module unloading. However this region also includes the call to
-jump_label_text_reserved() which takes a long time;
-up to 400us, iterating over approx 6000 jump tables.
+After we fixed the double read of cp->flags in the master with
+commit 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
+Sashiko reports that we should also read the cp->flags and the seqs
+atomically. So if the SEQ_MASK is set, re-read the flags and the
+seqs under cp->lock to provide a snapshot when sending the sync
+message.
 
-The scope protected by preempt_disable() is largen than necessary.
-core_kernel_text() does not need to be protected as it does not interact
-with module code at all.
-Only the scope from __module_text_address() to try_module_get() needs to
-be protected.
-By limiting the critical section to __module_text_address() and
-try_module_get() the function responsible for the latency spike remains
-preemptible.
-
-This works fine even when !CONFIG_MODULES as in that case
-try_module_get() will always return true and that block can be optimized
-away.
-
-Limit the critical section to __module_text_address() and
-try_module_get(). Use guard(preempt)() for easier error handling.
-
-While at it also remove a spurious *probed_mod = NULL in an error
-path. On errors the output parameter is never inspected by the caller.
-Some error paths were clearing the parameters, some didn't.
-Align them for clarity.
-
-Link: https://lore.kernel.org/all/20241121-kprobes-preempt-v1-1-fd581ee7fcbb@linutronix.de/
-
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Stable-dep-of: f60f98881b54 ("kprobes: Switch ftrace ops when adding probe with post_handler")
+Fixes: 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/kprobes.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ net/netfilter/ipvs/ip_vs_sync.c | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index cfcfb7be5f519..064f0866c9c90 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -39,6 +39,7 @@
- #include <linux/static_call.h>
- #include <linux/perf_event.h>
- #include <linux/execmem.h>
-+#include <linux/cleanup.h>
+diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
+index 0036008fee65f..2f18c2b0b3e85 100644
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -540,6 +540,7 @@ static int ip_vs_sync_conn_needed(struct netns_ipvs *ipvs,
+ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 			       int pkts)
+ {
++	struct ip_vs_sync_conn_options opts;
+ 	struct ip_vs_sync_mesg_v0 *m;
+ 	struct ip_vs_sync_conn_v0 *s;
+ 	struct ip_vs_sync_buff *buff;
+@@ -558,6 +559,14 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
+ 		return;
  
- #include <asm/sections.h>
- #include <asm/cacheflush.h>
-@@ -1581,16 +1582,25 @@ static int check_kprobe_address_safe(struct kprobe *p,
- 	if (ret)
- 		return ret;
- 	jump_label_lock();
--	preempt_disable();
- 
- 	/* Ensure the address is in a text area, and find a module if exists. */
- 	*probed_mod = NULL;
- 	if (!core_kernel_text((unsigned long) p->addr)) {
-+		guard(preempt)();
- 		*probed_mod = __module_text_address((unsigned long) p->addr);
- 		if (!(*probed_mod)) {
- 			ret = -EINVAL;
- 			goto out;
- 		}
++	if (flags & IP_VS_CONN_F_SEQ_MASK) {
++		/* Take atomic snapshot of flags and seqs */
++		spin_lock_bh(&cp->lock);
++		flags = cp->flags;
++		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
++		spin_unlock_bh(&cp->lock);
++	}
 +
-+		/*
-+		 * We must hold a refcount of the probed module while updating
-+		 * its code to prohibit unexpected unloading.
-+		 */
-+		if (unlikely(!try_module_get(*probed_mod))) {
-+			ret = -ENOENT;
-+			goto out;
-+		}
- 	}
- 	/* Ensure it is not in reserved area. */
- 	if (in_gate_area_no_mm((unsigned long) p->addr) ||
-@@ -1599,21 +1609,13 @@ static int check_kprobe_address_safe(struct kprobe *p,
- 	    static_call_text_reserved(p->addr, p->addr) ||
- 	    find_bug((unsigned long)p->addr) ||
- 	    is_cfi_preamble_symbol((unsigned long)p->addr)) {
-+		module_put(*probed_mod);
- 		ret = -EINVAL;
- 		goto out;
+ 	spin_lock_bh(&ipvs->sync_buff_lock);
+ 	if (!(ipvs->sync_state & IP_VS_STATE_MASTER)) {
+ 		spin_unlock_bh(&ipvs->sync_buff_lock);
+@@ -605,7 +614,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+ 	if (seq_mask) {
+ 		struct ip_vs_sync_conn_options *opt =
+ 			(struct ip_vs_sync_conn_options *)&s[1];
+-		memcpy(opt, &cp->sync_conn_opt, sizeof(*opt));
++		memcpy(opt, &opts, sizeof(*opt));
  	}
  
- 	/* Get module refcount and reject __init functions for loaded modules. */
- 	if (IS_ENABLED(CONFIG_MODULES) && *probed_mod) {
--		/*
--		 * We must hold a refcount of the probed module while updating
--		 * its code to prohibit unexpected unloading.
--		 */
--		if (unlikely(!try_module_get(*probed_mod))) {
--			ret = -ENOENT;
--			goto out;
--		}
--
- 		/*
- 		 * If the module freed '.init.text', we couldn't insert
- 		 * kprobes in there.
-@@ -1621,13 +1623,11 @@ static int check_kprobe_address_safe(struct kprobe *p,
- 		if (within_module_init((unsigned long)p->addr, *probed_mod) &&
- 		    !module_is_coming(*probed_mod)) {
- 			module_put(*probed_mod);
--			*probed_mod = NULL;
- 			ret = -ENOENT;
- 		}
+ 	m->nr_conns++;
+@@ -631,6 +640,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
+  */
+ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ {
++	struct ip_vs_sync_conn_options opts;
+ 	struct ip_vs_sync_mesg *m;
+ 	union ip_vs_sync_conn *s;
+ 	struct ip_vs_sync_buff *buff;
+@@ -652,6 +662,13 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
+ 		goto control;
+ 	flags = READ_ONCE(cp->flags);
++	if (flags & IP_VS_CONN_F_SEQ_MASK) {
++		/* Take atomic snapshot of flags and seqs */
++		spin_lock_bh(&cp->lock);
++		flags = cp->flags;
++		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
++		spin_unlock_bh(&cp->lock);
++	}
+ 
+ 	/* Sanity checks */
+ 	pe_name_len = 0;
+@@ -753,9 +770,9 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ 	if (seq_mask) {
+ 		*(p++) = IPVS_OPT_SEQ_DATA;
+ 		*(p++) = sizeof(struct ip_vs_sync_conn_options);
+-		hton_seq(&cp->in_seq, (struct ip_vs_seq *)p);
++		hton_seq(&opts.in_seq, (struct ip_vs_seq *)p);
+ 		p += sizeof(struct ip_vs_seq);
+-		hton_seq(&cp->out_seq, (struct ip_vs_seq *)p);
++		hton_seq(&opts.out_seq, (struct ip_vs_seq *)p);
+ 		p += sizeof(struct ip_vs_seq);
  	}
- 
- out:
--	preempt_enable();
- 	jump_label_unlock();
- 
- 	return ret;
+ 	/* Handle pe data */
 -- 
 2.53.0
 
