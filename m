@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388178;
-	b=A6dtu37hwfSptU/ZvDP9o7sioXrvB3Xujt8U736JM3QHURunjqJLpoH70RO2Z6yo0g8K
-	 SeXhTB+mdrKIykudSrUHUb+ArJuVsPbx9oF9TyYIaLH0UkCeuOwZA0ZaJ6ojmR9Kzr9gR
-	 jnMkd+Ym4iD13lMYfFhUfWTajacWb3fnobkeNM1ZfaZXrTSbnPM4GgcqGiVJFL4KP6BoP
-	 ewRsYmnxDYHUrqBFkkWH7BsgiPKYvrfjfP9JmcfuDEuiZNwmhS1HoL3MGaW99+3NJ8PR5
-	 Fq9RUHfdUTpr1/UgqGyER2p1hR0BrtYTDow7/MR4hnYgviQ6gTw+90Di4/VLtfkUqJw==
+	t=1796388181;
+	b=PJoYIg70DRdyckiyL/rMtqPSXUINFqUjG1i6zgbRWTWtPxyAPT5odxt9ZDpCWTAv9f2t
+	 ewFldPyjW7TtNfQdOk4f+hVBfJu8B02LcH76Es1LwEEJcNWOAzph7U/wvBSbnr1x8dIRp
+	 UMJ0Zs6TboJg/pJuiqW/THArjjWr/sDtnXwhXfGwyThk1jVXUgYUiqsvk5AJ5/gjNJn2q
+	 96YSTYUyWvHhHPvTZpzrZazYPj0uwUstw9fgDYLZM4CNRTjvkOY0i29YOmCx4IXN2JwRy
+	 tFiuJ2lPSHXd6ouPd2R2xBqVBfhvKtpa262jeQfpg29sPLepzbB16rR7vllmoC/nxbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388181;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7Eu8H3FRRD9v20i3SW3gQ+Agzl8ecv0NEInFTymfPNE=;
-	b=YyKbPM4TKgYjwzmA1739FgLh7kSTLbteYqL898iYzfmHLoQRclZ+lFnO+LChglfF8ysp
-	 l1LFP80Q7cr+BakA0JPzXHcjQn/dTE9YGCsvCHcxW276jsTajhXijlxshSZvxip0T5J24
-	 yJo2ca173w6//WlfTKkwoB7sqqNAcjkxi+ZlpdtH1uNyOKmS6Om82+JusJadffzpzK68r
-	 fEwH1c/wlLBxq6OXl+QgTtcgJZ5Ooq8cZIraIzmA/oq9UzCEaxF51e8AqZmpCPb4pLlok
-	 QBSwpSb+x+PDt4S+fxvg2nZQGMdFKxOKeOx5FYfw34RAkvQDUlmvr1WkIlWxt82Sa/Q==
+	bh=dSJt6drydrlq3vGZl4AtfXuiKTI0ZFQerRRmxQjayj0=;
+	b=GbSIr6LFczrd9ywcdvyHq1S4EZ7HdjfA/d3tAaMzyyZNx/lOBxFWCq7CLgpN2pkagz2f
+	 2woxZNMDsHJNoFs+vYWncVm/w/GvxzUehIeAipoaVFb0+eq3g1SyiirTuaVqm8xqdzLAL
+	 PMKvngkiGQFfGG11IixLPg3kAG3RaZeoSjN+RKqhlUU/0P/UW+6l00sghmrje6jhxwJYN
+	 g/3cuuy9jvDmKSKLKwRBcMdqRypsPDQEwBVYFiL6w+fNFtdtFW3xZn4mAeeBe9haLFpUt
+	 GXDU8uZWyYsl/HfOIcRAM5OI3DSz2y+xcybbgJSizKIDSkk+wi3uSNB9xwweTqw9qJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IrPhR4Fd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2qA2aHMS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885CC606A322;
-	Fri,  4 Dec 2026 12:42:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC75606A322;
+	Fri,  4 Dec 2026 12:43:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IrPhR4Fd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F2A1F00897;
-	Fri,  4 Dec 2026 12:42:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2qA2aHMS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D57D1F000C2;
+	Fri,  4 Dec 2026 12:43:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388178;
-	bh=7Eu8H3FRRD9v20i3SW3gQ+Agzl8ecv0NEInFTymfPNE=;
+	s=korg; t=1796388180;
+	bh=dSJt6drydrlq3vGZl4AtfXuiKTI0ZFQerRRmxQjayj0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IrPhR4FduVAZ+uoxdDa/m0om+BJc4KiWxF/UD9MCqmRXi6vYLoZN7ZbFK2nMBNAvj
-	 iSh4S8E0ahaoO6ILE3fPNlRRIGSqma95cOIaf09qqUla/biPrxHwBzGBaDSSSGv6hF
-	 ENzbRDKzCYh9GXqKgdihzvg3Pnhg+SK+0OUjp07o=
+	b=2qA2aHMSzPXiyCQha5hmobhI+pbqD3ekVT5q+PO62RRm2bjmoN8Lrbn9VPnJhaqDf
+	 5C9pvCckx+QcyV6u2/vIboOaZqYvNaWxN4JER7xwdD2y7hD5rgHziQZri4fu4KqtRu
+	 muhQs2AdTTPxsOnyTTflQQ6zXbUm2jTRgoV4pPuk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyungjung Joo <jhj140711@gmail.com>,
-	HyeongJun An <sammiee5311@gmail.com>,
+	Cheng Yongkang <teel4res@gmail.com>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.1 0514/1059] fs/adfs: bound directory entry name length in adfs_fplus_getnext()
-Date: Fri,  4 Dec 2026 19:00:45 +0900
-Message-ID: <20261204100657.556048548@linuxfoundation.org>
+Subject: [PATCH 6.1 0515/1059] fs/proc: fix the write length returned by proc_sys_call_handler()
+Date: Fri,  4 Dec 2026 19:00:46 +0900
+Message-ID: <20261204100657.580499882@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,50 +67,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: HyeongJun An <sammiee5311@gmail.com>
+From: Cheng Yongkang <teel4res@gmail.com>
 
-commit ebf5025b0d989f95542fc9da899b7de2fec499f2 upstream.
+commit fbdc020ee1b82079102e493aaa7200de5f497a38 upstream.
 
-adfs_fplus_getnext() reads the per-entry name length bigdirobnamelen
-straight from the on-disk big directory and passes it to
-adfs_dir_copyfrom() as the copy length into obj->name[], a fixed
-ADFS_MAX_NAME_LEN (260) byte buffer.  adfs_dir_copyfrom() only bounds
-the copy against the number of directory buffers, not the size of the
-destination, so a crafted image with bigdirobnamelen larger than the
-buffer overflows the stack-allocated object_info::name that
-adfs_fplus_iterate() passes in.
+proc_sys_call_handler() reads the write length from iov_iter_count() and
+copies that many bytes from the iterator into kbuf.  A cgroup/sysctl BPF
+program can replace the new value through bpf_sysctl_set_new_value() and
+update count to the length of the replacement value.  The handler then
+returns that adjusted count as the number of bytes written, even though
+the iterator originally held a different number of bytes.
 
-adfs_object_fixup() may additionally append a four byte ",xyz" filetype
-suffix, so the accepted length must also leave room for that.
+If the replacement value is longer than the original input, ->write_iter()
+reports more bytes than the iterator held.  splice(2) passes that value to
+iter_file_splice_write(), which subtracts it from the pipe length and
+walks past the pipe head:
 
-The old-style directory parser (dir_f.c) already clamps names to
-ADFS_F_NAME_LEN, and adfs_fplus_validate_header() validates the header
-name fields, but the per-entry name length in the big directory format
-was never checked.  Reject over-long entries, using -EIO as elsewhere
-in this file for a corrupt big directory.
+  Splice Exceeded! ret=7 tot=1 left=0
+  Oops: general protection fault
+  RIP: 0010:iter_file_splice_write+0xb6f/0x1170
 
-Reported-by: Hyungjung Joo <jhj140711@gmail.com>
-Closes: https://lore.kernel.org/all/CAP_j_b9BqyQrk3D5nj6RSa=eGcs2HkRYsWc3WdXeXp9O3=z4nQ@mail.gmail.com/
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+The write path consumes at most the original iterator length in
+copy_from_iter_full() before the BPF hook runs.  Return the smaller of the
+adjusted and original counts on the write path, so an expanded BPF value
+cannot exceed the iterator while a handler that reports a shorter parsed
+length still produces a short write.  The read path keeps using the
+adjusted count for copy_to_iter().
+
+Fixes: 4e63acdff864 ("bpf: Introduce bpf_sysctl_{get,set}_new_value helpers")
 Cc: stable@vger.kernel.org
-Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
-Link: https://patch.msgid.link/20260715115231.1585166-1-sammiee5311@gmail.com
+Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+Link: https://patch.msgid.link/179328314073.648427.7892850166511253762@gmail.com
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/adfs/dir_fplus.c |    2 ++
- 1 file changed, 2 insertions(+)
+ fs/proc/proc_sysctl.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/fs/adfs/dir_fplus.c
-+++ b/fs/adfs/dir_fplus.c
-@@ -192,6 +192,8 @@ adfs_fplus_getnext(struct adfs_dir *dir,
- 	obj->indaddr  = le32_to_cpu(bde.bigdirindaddr);
- 	obj->attr     = le32_to_cpu(bde.bigdirattr);
- 	obj->name_len = le32_to_cpu(bde.bigdirobnamelen);
-+	if (obj->name_len > ADFS_MAX_NAME_LEN - 4)	/* leave room for ,xyz suffix */
-+		return -EIO;
+--- a/fs/proc/proc_sysctl.c
++++ b/fs/proc/proc_sysctl.c
+@@ -559,6 +559,8 @@ static ssize_t proc_sys_call_handler(str
+ 	struct ctl_table_header *head = grab_header(inode);
+ 	struct ctl_table *table = PROC_I(inode)->sysctl_entry;
+ 	size_t count = iov_iter_count(iter);
++	/* ->write_iter() must never report more than the iterator held */
++	size_t orig_count = count;
+ 	char *kbuf;
+ 	ssize_t error;
  
- 	offset = adfs_fplus_offset(h, le32_to_cpu(h->bigdirentries));
- 	offset += le32_to_cpu(bde.bigdirobnameptr);
+@@ -609,7 +611,8 @@ static ssize_t proc_sys_call_handler(str
+ 			goto out_free_buf;
+ 	}
+ 
+-	error = count;
++	/* the write path consumed at most the original iterator length */
++	error = write ? min(count, orig_count) : count;
+ out_free_buf:
+ 	kvfree(kbuf);
+ out:
 
 
