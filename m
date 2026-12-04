@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379768;
-	b=yNHNyZXTnF4DMH2knBBSdvciFFiCUotyrELybOzpi9w2LEm7+2qNbjkekuTGyepBu/04
-	 Cx1qiHFh4H5HzfUAqATqSCNe0LWFYhQZACZ2/9WNcIM4PqJpMJFKSb5zqTqFVBEmKvW4C
-	 4Ga+uDVTsbOY37yZQtcP2bQ5Ta8lg39GtslBj2BJPoPyGRpTT+A84p1eZ6Xyr83ZCkFzq
-	 kt6vffxtJT5R8+duzi18qlocOaVlasr15RYFbPTAH4Fng9HxYsD+1aS+qkETYyuxd8hxr
-	 UhOHIPC2hORSd2B2QuBTPP/t2MtFkE1ATl2xp6OnCtp++FnUN2Shk91hdFbyk+ZCYDQ==
+	t=1796379770;
+	b=xxD7/ollW24grqsbNMQzVgWjG6YmhTLVg+BLOgzGWaGBg0vf74bACnmwjXo9G1OHZm1v
+	 KYpKuNhMyUsjttModDYvLaejN45Vgg2fMJvAQb6T/OZaUYiAA3ZDo2ho0TUVQYCTokBTG
+	 pueneqEVw7p4FkFRIVLwMdO0z2Ge7yvZIws4y5f9Wai9AXO4JTcgHDUcYiXoQqydjiJyf
+	 k8uM60BGJ7Djf0o6zFEkGRug1pCRici/1541CZt/7eeHOBqV7K4bJ1q7BVYnjgZ3jaUry
+	 mqy/2y2DEMyliWJnlIpYr7dtO0VHH7clGcmDuhSy/spbVozpMp7twh07N4vqVrulEaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379770;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wPPrEYvSyjLHXeDvYsM0XZN1KaeiM+H+JlH/v0MXsaI=;
-	b=nafSdcM3YQf/6rSgOm5lHkA7av/c2suCI64qfFp9RcdabVh5vrlaC9BMOzF1f17Uwkqp
-	 PPzjQnpR+WxSuWCqO1/w/lc9blKWg3wpfviNbRxCFV4NQpk1Nx8MA/cOiqTRJADLHwB4F
-	 OyIh5WWZL4R6/Sfg2kKRthzIV+apTHNxTVX9gqwLG9pVxNDVKRCw/88Q0Q1CklJiaPXVn
-	 lJR6aWmxEwPmCdFCyCodfQHCmXBzFtAM18EgfJ9LDmmnGLHclvLRtuM+pNQwJBEUc+2iC
-	 u1JXWicngVbiMABEasqeqKeR40TAHIlL5tAUWPW2OF+A6qHP0uYj6PfxscZc8R8nlcA==
+	bh=Wxti/R72kQ2ul8x6roEkkDq0R84/tfuo06V8St5byFg=;
+	b=aKAhrX0uH9wOnoVjBE3KHlfOdSAZQmN8+EyUuIdvwhE3EH5PnlFMSjsBSCrQ0kKZx/Ev
+	 p522H+NCiiRGrA3hK4qgM7RB1oGCtfpg1ez82gn5Yc6AVm2TpD5skd+Y4tOEdnV0Bxqn+
+	 +AHl7MEx0TNCYPZAPtiswcG6PWvNrOWpysWZHyUhEuqjw+Std7n9nkDBSS615ogqEkjJA
+	 +/YneOdEzq+WxgHyn668BVlQJlK6/Xp5HMhJdc/Hqvoyp0qy8vsqvs6rMPBh0oNRzrwBO
+	 WBXiTodXuRODyCljitCjdY93iV0ZNTWeFGrqw9lIMymIeUvaKFouDFYSEKciWnWfUcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=No0e5zja;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lnBfMAvL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502A4606A322;
-	Fri,  4 Dec 2026 10:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68BA606A322;
+	Fri,  4 Dec 2026 10:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=No0e5zja
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C321F000CE;
-	Fri,  4 Dec 2026 10:22:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lnBfMAvL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ADA81F000CE;
+	Fri,  4 Dec 2026 10:22:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379768;
-	bh=wPPrEYvSyjLHXeDvYsM0XZN1KaeiM+H+JlH/v0MXsaI=;
+	s=korg; t=1796379770;
+	bh=Wxti/R72kQ2ul8x6roEkkDq0R84/tfuo06V8St5byFg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=No0e5zjaIDtWulePXlxJr97v1od3RhTukFbRvq+9ixh46Cbm6+NG/nNHvjoyd1LrO
-	 AnpEFcyDsbYL+DS0YlzE5P8hYL1iC7u0m+VHNTx+mJD4Bnh5aan66rLk3mpRKliYzx
-	 22H3Cp1n25yvH2vHU4RNHIJAjKt2Dg3q7bkwZLPo=
+	b=lnBfMAvLNOpaMFD5+8MqsiDEO20NQ3fdLW8YF9r9K00KA1Bjai8bc41WPRZoyTiju
+	 aC9nY/zI+va7Yhs8PmRqfTnZmthXGRpbMqZv91IxFq/gcUKGwSOIGKYIg8cngLWzBd
+	 /H3BtfwFmK6goEjxHw4fFx3ri40n+ZclO1j4Lbs4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 052/555] Bluetooth: btusb: fix use-after-free in force_poll_sync
-Date: Fri,  4 Dec 2026 19:01:35 +0900
-Message-ID: <20261204100608.341680896@linuxfoundation.org>
+Subject: [PATCH 6.12 053/555] tools/bootconfig: Close only opened braces in compact output
+Date: Fri,  4 Dec 2026 19:01:36 +0900
+Message-ID: <20261204100608.419013981@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,78 +68,135 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 
-[ Upstream commit 868c886f45f7c10dc888b94c6993352702a84d04 ]
+commit 26fa92f351d4993428268afebf6c60c987477af5 upstream.
 
-The force_poll_sync debugfs file uses the driver's struct btusb_data as
-its private data. The file is created under hdev->debugfs and is removed
-only when the HCI device is released, while btusb_disconnect() frees
-btusb_data unconditionally. The HCI device can outlive the driver data,
-for example when an HCI socket still references it, so reading or
-writing the already opened file then dereferences freed memory:
+A key may have both a value and subkeys. When it has only one subkey,
+xbc_show_compact_tree() can print that subkey using dotted notation
+without opening a brace. During backtracking, however, it treats the
+value node followed by a subkey as evidence that a brace was opened.
 
-  BUG: KASAN: slab-use-after-free in force_poll_sync_read+0x129/0x140
-  Read of size 1 at addr ffff88800cfb7038
-  ...
-  Freed by task ...:
-   kfree
-   btusb_disconnect
+For example, a.b=v, a.b.c=w and a.z=q are printed with the brace for a
+closed before z. Reading that output back changes a.z into the root key
+z, silently changing the configuration.
 
-Remove the debugfs file before the private data is freed.
-debugfs_remove() waits for callers that are already inside the file
-operations, and any later access fails with -EIO instead of reaching the
-driver, so the force_poll_sync file can no longer dereference btusb_data
-after it is gone.
+Check the key children when deciding whether to close a brace. Skip the
+value child, and account for a sole subkey that itself has both a value
+and subkeys, since that combination is not compacted. This follows the
+conditions used to open braces without keeping a depth-indexed array.
+Extend the mixed-value/subkey sample to cover the lost sibling.
 
-Fixes: 800fe5ec302e ("Bluetooth: btusb: Add support for queuing during polling interval")
+The stable test script only checks whether the good samples can
+be attached. Add the compact-output comparison for the extended
+mixed-value/subkey sample and add its expected output file.
+
+Link: https://lore.kernel.org/all/6ad67e4cda05238cd173c99e820a85de2c13f5fc.1794337724.git.edumucelli@gmail.com/
+
+Fixes: e5efaeb8a8f5 ("bootconfig: Support mixing a value and subkeys under a key")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/btusb.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ tools/bootconfig/main.c                       | 29 ++++++++++++++-----
+ .../samples/exp-good-mixed-kv1.bconf          |  7 +++++
+ tools/bootconfig/samples/good-mixed-kv1.bconf |  5 ++++
+ tools/bootconfig/test-bootconfig.sh           |  6 ++++
+ 4 files changed, 40 insertions(+), 7 deletions(-)
+ create mode 100644 tools/bootconfig/samples/exp-good-mixed-kv1.bconf
 
-diff --git a/drivers/bluetooth/btusb.c b/drivers/bluetooth/btusb.c
-index 6142546c387ee..48ae89803c4fd 100644
---- a/drivers/bluetooth/btusb.c
-+++ b/drivers/bluetooth/btusb.c
-@@ -995,6 +995,8 @@ struct btusb_data {
- 	int (*disconnect)(struct hci_dev *hdev);
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index 5ccdb9881b5a0..0c73eacd8c1e5 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -38,6 +38,23 @@ static int xbc_show_value(struct xbc_node *node, bool semicolon)
+ 	return i;
+ }
  
- 	int oob_wake_irq;   /* irq for out-of-band wake-on-bt */
++/* Match the conditions under which the compact formatter opens braces. */
++static bool xbc_node_needs_braces(struct xbc_node *node)
++{
++	struct xbc_node *child = xbc_node_get_child(node);
 +
-+	struct dentry *force_poll_sync_dentry;
- 	unsigned cmd_timeout_cnt;
- 
- 	struct qca_dump_info qca_dump;
-@@ -4231,8 +4233,9 @@ static int btusb_probe(struct usb_interface *intf,
- 
- 	usb_set_intfdata(intf, data);
- 
--	debugfs_create_file("force_poll_sync", 0644, hdev->debugfs, data,
--			    &force_poll_sync_fops);
-+	data->force_poll_sync_dentry =
-+		debugfs_create_file("force_poll_sync", 0644, hdev->debugfs,
-+				    data, &force_poll_sync_fops);
- 
- 	return 0;
- 
-@@ -4268,6 +4271,9 @@ static void btusb_disconnect(struct usb_interface *intf)
- 	if (!data)
- 		return;
- 
-+	debugfs_remove(data->force_poll_sync_dentry);
-+	data->force_poll_sync_dentry = NULL;
++	if (child && xbc_node_is_value(child))
++		child = xbc_node_get_next(child);
++	if (!child)
++		return false;
++	if (child->next)
++		return true;
 +
- 	hdev = data->hdev;
- 	usb_set_intfdata(data->intf, NULL);
++	/* A single subkey with both a value and subkeys is not compacted. */
++	child = xbc_node_get_child(child);
++	return child && xbc_node_is_value(child) && child->next;
++}
++
+ static void xbc_show_compact_tree(void)
+ {
+ 	struct xbc_node *node, *cnode = NULL, *vnode;
+@@ -98,14 +115,12 @@ static void xbc_show_compact_tree(void)
+ 			node = xbc_node_get_parent(node);
+ 			if (!node)
+ 				return;
+-			if (!xbc_node_get_child(node)->next)
++			if (!depth || !xbc_node_needs_braces(node))
+ 				continue;
+-			if (depth) {
+-				depth--;
+-				for (i = 0; i < depth; i++)
+-					printf("\t");
+-				printf("}\n");
+-			}
++			depth--;
++			for (i = 0; i < depth; i++)
++				printf("\t");
++			printf("}\n");
+ 		}
+ 		node = xbc_node_get_next(node);
+ 	}
+diff --git a/tools/bootconfig/samples/exp-good-mixed-kv1.bconf b/tools/bootconfig/samples/exp-good-mixed-kv1.bconf
+new file mode 100644
+index 0000000000000..0b8b2f59da31e
+--- /dev/null
++++ b/tools/bootconfig/samples/exp-good-mixed-kv1.bconf
+@@ -0,0 +1,7 @@
++key = "value";
++key.subkey = "another-value";
++a {
++	b = "v";
++	b.c = "w";
++	z = "q";
++}
+diff --git a/tools/bootconfig/samples/good-mixed-kv1.bconf b/tools/bootconfig/samples/good-mixed-kv1.bconf
+index 1761547dd05ca..35442ee62b751 100644
+--- a/tools/bootconfig/samples/good-mixed-kv1.bconf
++++ b/tools/bootconfig/samples/good-mixed-kv1.bconf
+@@ -1,3 +1,8 @@
+ # value -> subkey pattern
+ key = value
+ key.subkey = another-value
++
++# A valued parent with one subkey must not close its enclosing brace.
++a.b = v
++a.b.c = w
++a.z = q
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index be8d05833704d..42bac54e74b25 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -199,6 +199,12 @@ for i in samples/good-* ; do
+ done
  
+ 
++echo "Compact output keeps siblings under their parent"
++xpass $BOOTCONF -a samples/good-mixed-kv1.bconf $INITRD
++$BOOTCONF $INITRD > $OUTFILE
++xpass cmp samples/exp-good-mixed-kv1.bconf $OUTFILE
++
++
+ echo
+ echo "=== Summary ==="
+ echo "# of Passed: $(expr $NO - $NG - 1)"
 -- 
 2.53.0
 
