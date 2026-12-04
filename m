@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380386;
-	b=MNYAzp1FYHd+habvXCbqWNH4/IRy3IT/whwm8K4VJJJVBYhaqenSjOwXi726NfZDM3uM
-	 1q7m8x+bSqAXF1U80AELR8tSbOW9yQqnjE9U631LY5kTOmYkug+vyouy5tPTDiez5bQ9r
-	 qVEt2ANNEAVWdmVOxra5AuekUD+o8oz2+OPm+i2lk+fMEzlqRVlfvM5FWSf+fZ48dc7xW
-	 ZB1Jx21bVLnMjgSbWNNWZdfwh7gOL42Ku/FQB8PG9GsmJM6duheTysdkv0ozL3j96b2qK
-	 adXTB9Ce8qAgMiRW9H+OIeAvTXPmY1ius8RsCQeW5T8a1Liudd/kLex4RDWBjOgr1/g==
+	t=1796380388;
+	b=Afmu0nkWHrliY3II602M33v4t7aX3d2ky+HAuzVOj4zh9hlpxb3imoeP83rfEDrP3nxS
+	 HtGWir78ryVSfnXSuyivMZy+WwA4ZrLdeP6uek8ghMg10VhP5SqllH84T8adxqj9mpmW4
+	 JuGzFyGZXjWJ+SlHNCVkP0APAss2jmfgcXwltuJCnkmJ7SgDb91ZVCsaFmIR0jqBi/p/g
+	 155Rf3XT17pq+FEIILTJ/yRxFJuUwzI9nswuinMGLQrBM0/WsUYxy2EBxkjLoClmGG8Ge
+	 yeXoA1/R748f61hhXRxaIcaddW+radiBcVyQdTQ1T1GNo69gLFDSztDt6NUu7U+dSCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380388;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/kJYa8r0I/xYP3SonAC3OceERiKwcXi7pzjdPHwLRjQ=;
-	b=EWA34nIintKlDR+QQ4xJeW2y1yZfI8xjsqTAWVRZrNW4uah3OjzHkkhX01vnVnS7WQ7/
-	 wyajjSUN2bQjQoet876uaXkTbwzkNOMMv8rXQEmsd2HgRksuUZNKyJuSUZU6PrlGdAwww
-	 X8p81ENlW8DfwtSV2Op8Yjn4riWaTda9h1tF7EN+b7tXEM1wBIuRc/FXBJMuUQkKT0pbu
-	 nEiGKpCmEjg9l7H+GkOkxpMjLODOdDdwd4ELG9N9ewSxIir54g+d970qN8+07rulWFt2i
-	 TbmQhTQxODAqk250UWfvPdoKbLDfVQKjva1Z7Kb9TKaKRgruwe8FVrYzsSFWdWWWuMg==
+	bh=BDDnk5h6gclMnH4uxH4hxKodLpCYTDIwSD6wE8sFGhM=;
+	b=LWfRP4Iokwh4+AwU+fOXU7fe5Dmo98B+5mPLBYzh6SUykh3//9YZBkw9HfQMPQSuLgW1
+	 Fuq4ta5vdjta0rGAW6X8JUxorktReTnpRTCjMfNEkyJOBL9ZcIP2I5wYHehu4FKWD9A+a
+	 HVQpqpOlOfGqNudbz9twbDk1rvA+BzThWbuvXYuZJ3Tnoa25ApDhxdKsdmOyi4m+G1wNy
+	 fjh3gl/rN0D/TmYDmuv8Lq4XgvvqZYc4Y6FQbpNyTyrZIDZ0Xt/vRdOcoORZtzuuD45rY
+	 Cj3F3z6qf0QsVAb4EbXLvh0lQ81v3+Cb/rgevFCbtyQUjnWhcuXj4dB1h02cexydevA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nWqHITJ1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXtprde8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35348606A330;
-	Fri,  4 Dec 2026 10:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD08606A334;
+	Fri,  4 Dec 2026 10:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nWqHITJ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589E91F000CE;
-	Fri,  4 Dec 2026 10:33:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXtprde8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995F61F00897;
+	Fri,  4 Dec 2026 10:33:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380385;
-	bh=/kJYa8r0I/xYP3SonAC3OceERiKwcXi7pzjdPHwLRjQ=;
+	s=korg; t=1796380388;
+	bh=BDDnk5h6gclMnH4uxH4hxKodLpCYTDIwSD6wE8sFGhM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nWqHITJ1NLOoRGVl0zAKM5kXTkN+HFAtBwXnNUxzhtwkXx9uiqpCacoJ0iOrPpf0G
-	 Bl9BTSqjJa9HzocMgqvvnYzAvcFOeqZ06vTlsS3rcPseTN2VjqAhy6g+UJ6aRtjwzV
-	 pJMEMQVsOaaeXN8F46GchJIb47KKsYaecFmd+aGA=
+	b=TXtprde8LrTjZsJt5iE6qHw+fuYNEJhBjN702Fdss+U/Id64tNUEQXL/PVJtgeGK4
+	 3S+uXS7iKPhNot0qE8yXSL/TZnURd/Gfiy/+o2uA+eZEZoHzcBhiwhPUjjhJo6n9Z9
+	 0bjCEBUeNTT9kcaxyfG1SsqtZgPtn84T8R9Qctmw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 223/742] btrfs: fix blocking allocation for nowait encoded reads of inline extents
-Date: Fri,  4 Dec 2026 19:01:27 +0900
-Message-ID: <20261204100640.998387972@linuxfoundation.org>
+Subject: [PATCH 7.3 250/742] net: dsa: b53: clear stale state when creating an ARL entry
+Date: Fri,  4 Dec 2026 19:01:54 +0900
+Message-ID: <20261204100641.703205326@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,43 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit 85c98fd512bb3e2f326f1a1cac30f2fb0af30c6a ]
+[ Upstream commit c6f0992ff6c2c138ffb1b64f406a66d42615770b ]
 
-If we are doing a nowait encoded read of an inline extent, we are doing
-a GFP_NOFS allocation for the temporary buffer, which can block. We are
-also returning -ENOMEM on failure, which is wrong for a nowait context.
+When an ARL lookup does not find the requested MAC and VID, b53_arl_read()
+returns the first free bin index but leaves the entry populated with the
+last bin examined. The multicast add path then ORs the requested port into
+that unrelated entry's forwarding bitmap, potentially forwarding packets
+to ports which are not members of the multicast group.
 
-Fix this by using GFP_NOWAIT when we are in a nowait context and by
-returning -EAGAIN instead of -ENOMEM if the allocation fails.
+Clear the entry before creating a new one. Also return without writing
+anything when deleting an entry which is not present, instead of writing
+back stale bin contents. The return value for that case is unchanged (0).
 
-Fixes: 973a432637ed ("btrfs: don't sleep in btrfs_encoded_read() if IOCB_NOWAIT is set")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: 5d65b64a3d97 ("net: dsa: b53: Add support for MDB")
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/inode.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/dsa/b53/b53_common.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index e73f3197e426c..9cc5464d05fe8 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -9508,9 +9508,9 @@ static ssize_t btrfs_encoded_read_inline(
- 		ptr += iocb->ki_pos - extent_start;
- 	}
- 
--	tmp = kmalloc(count, GFP_NOFS);
-+	tmp = kmalloc(count, nowait ? GFP_NOWAIT : GFP_NOFS);
- 	if (!tmp)
--		return -ENOMEM;
-+		return nowait ? -EAGAIN : -ENOMEM;
- 
- 	read_extent_buffer(leaf, tmp, ptr, count);
- 	btrfs_release_path(path);
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index ca2ba8c157b70..cc42b2a4870ae 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -2055,9 +2055,13 @@ static int b53_arl_op(struct b53_device *dev, int op, int port,
+ 			addr, vid);
+ 		return is_valid ? ret : 0;
+ 	case -ENOENT:
++		if (!is_valid)
++			return 0;
++
+ 		/* We could not find a matching MAC, so reset to a new entry */
+ 		dev_dbg(dev->dev, "{%pM,%.4d} not found, using idx: %d\n",
+ 			addr, vid, idx);
++		memset(&ent, 0, sizeof(ent));
+ 		break;
+ 	default:
+ 		dev_dbg(dev->dev, "{%pM,%.4d} found, using idx: %d\n",
 -- 
 2.53.0
 
