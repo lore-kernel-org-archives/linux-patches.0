@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386356;
-	b=2zZorCjGjFbnoruMDT+ZWc2JrTbtpxEJkiyS0IokNSmHNVYLH2IRw+1CjbMVOOP/91tx
-	 vv1chNAPy3R6M03kFT8b8Ax34jjZhie0kL7Y5tRh0+b1dpc+KmkgMq3AYE7BDNuGODoMT
-	 Q+Zp1wLwwNvykZ9j6BV6vVEb0YMNmPzQkVvfwhMFxX00IqCG49AM1AVIA9E0lsinrCr3o
-	 mUhyRCMITSO33VP3m+OpaU2gMxlMhwWepgVmvQmvA/dom2yV/pdngfCS4wLydaJL2Q9V9
-	 WcJeDiYe/B+nEd4mjHtzXVk6IJubYzzErXYNWKeTQyfG/t/qKRjAoYOhMXDLw7TNXiw==
+	t=1796386358;
+	b=1hgwSemTgD5AFZ2OJVwcezvt22rqqK1TIE5xGCAWGPEf5zaIM0Gbpc26uIaPP+ovAEJK
+	 /o9NXgiNynaPlXoTL5JWO9MbuV9/zx4fnAAiCeWwvpRQOIqJ8sfb9zzsoh4ZYZofiM6BF
+	 mqwogUHYIGjA2VNOEmBVVR+/0lHihMf7cLKqU7b1VS6Uusfr4BTUYWJBNmd8gdJNiYu42
+	 VKyapVNvz80bzUrtwZlg9CeZrzlba8V3TZJ4OxOa2kO8lRp7RNjHJ8YUC8ZO6aH6qXRdP
+	 O+e35P7altEN4BJyAxx045tdXkI1vejCzc+l/yN2q7/vjxnxvOvdtqIffv9YMmSHLDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GBpS5SmBJzVH/SoFrkuowUkKwkcE0jer9vgg/cYLVnA=;
-	b=XDcHxg4SLp8eUOfoqZyZWbrNdMD4wtIODqxrBY6efOB6fkRK93dfzMbOFxnt8lLnjUj6
-	 juLrJOSKv+xe4ZaCokAcMsu9DFYxEA7l7M7mdbMMzWJk1AAWRVxsYtVYQkl8/l6YEp714
-	 FcdmqB84r9qSydPsaHHpQ4lKyrjLZq6z/zeuMHmLAHLESYFWg3c6mdiAHXui5A0CiAp4r
-	 M7+U4HZweBwZDEczDYxz6a6FdMObpPPF0ijQtMKvOjNnxjm9B9FRp3lswyJKmbq5i2EzU
-	 Ipcfpp1fCKpVtz7zwO083avdp2w+Y+GC0GAGSulwyB8DKfQm53xUjoCoj3BVabHRHuQ==
+	bh=RhMyK2FDQUVbTrmu885m85lGS81ORs5A8gJ3fXxMcKI=;
+	b=3uAXxKJeFAFc3MS3xI8r8CjP+yLEkp3hGSms/TDErP7CbDeZXfUY4Yin+X8D3Ng8BRIH
+	 0NpieonZays9zctsG+T+yVYrYv4qG52ISfW914jps/UkoMWQsHfukxeuvES9kEETBVLdy
+	 UrD1a/VwzPEiJpUng9muZ24jyRkQJrL2IdluzwXSXHDqfZkIs315SrZz8qEil8bzvOdgx
+	 FhNRtO7tFMsQx04WrHVU4Zo5jG/UrZJVehYSLj+2QqX/UjyKq/SPQ6uYP2Qade+ioC5CC
+	 WyuCLGXFJlQzZfOYu57xI6XjuZv8tDhHqwXWxDubwmhArsUjZOsgqdR9JKXj2QiFfIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="itqhWG/g";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOeacVmf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F93B606A336;
-	Fri,  4 Dec 2026 12:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A486D606A32C;
+	Fri,  4 Dec 2026 12:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=itqhWG/g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 318AE1F0092C;
-	Fri,  4 Dec 2026 12:12:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOeacVmf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22BE1F00936;
+	Fri,  4 Dec 2026 12:12:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386355;
-	bh=GBpS5SmBJzVH/SoFrkuowUkKwkcE0jer9vgg/cYLVnA=;
+	s=korg; t=1796386358;
+	bh=RhMyK2FDQUVbTrmu885m85lGS81ORs5A8gJ3fXxMcKI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=itqhWG/gAsJd/RzWbP5HkICy4MDBjcRn8J2uYqUuRtAtZm6lvDzRioyH5uUREI5bA
-	 s11tvjuxr/V9ewnq3mLbqFTIUU+s1sbEW1GueSA3iQXY+aYXnP1odJOI4CQI4VwMVe
-	 RUumd8mYTDgXPNkpwCTYr8t3zsSl5BlaUmIY01CQ=
+	b=WOeacVmfLBirizfL/0Mked5FV5s5/r+t1vuV9rKKGOPUDEtIK4s1WK3Pql+JZXkKR
+	 pcLf8Iy+3P2rbEFOYofuH28l1NZ9Q0KoPx6aZnwyfk1kfjL0NW5/xaA9Q9ksHKC4c5
+	 qvBjCAchVrKBxALnUjGzjFN5FPWc0VDMhamzP92g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
+	Uri Dar <udar@nvidia.com>,
+	Shay Drory <shayd@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0927/1167] net: do not run out of frags in alloc_skb_with_frags()
-Date: Fri,  4 Dec 2026 19:05:54 +0900
-Message-ID: <20261204100726.339765663@linuxfoundation.org>
+Subject: [PATCH 6.6 0928/1167] net/mlx5: E-Switch, skip vport change work for disabled vports
+Date: Fri,  4 Dec 2026 19:05:55 +0900
+Message-ID: <20261204100726.364790787@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,85 +71,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+From: Uri Dar <udar@nvidia.com>
 
-[ Upstream commit 5924465bb4e986eae6809c899ddaf38d3897f55d ]
+[ Upstream commit 890f23ba87a7ca1aba97c8320770a686e3b689fb ]
 
-alloc_skb_with_frags() can need more than MAX_SKB_FRAGS frags for a
-data_len that passed its size check, and then fails with -ENOBUFS:
+A vport change work can still be pending when its vport is disabled.
+For an SF, the vport is then freed in FW and the work's query fails
+with syndrome 0x29d722. A disabled vport has nothing to sync, so skip
+the work.
 
-- the tail is split into one frag per bit set in its page count;
-- after a failed high-order allocation, the order is lowered without
-  checking that the frags left can hold the rest.
-
-tun hits this with large GSO packets from a vhost-net guest.
-
-Use one larger page for the tail when splitting it would not fit. Only
-lower the order if the rest still fits, else retry the same order with
-direct reclaim. If that retry fails too, the allocation still fails.
-
-Found while prototyping >64K TSO in a virtio-net guest. Tested with that
-guest, page allocation fault injection and the KUnit test in patch 2.
-
-Fixes: 09c2c90705bb ("net: allow alloc_skb_with_frags() to allocate bigger packets")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261116115620.18151-2-yanhaishuang@cmss.chinamobile.com
+Fixes: d970812b91d0 ("net/mlx5: E-switch, Add eswitch helpers for SF vport")
+Signed-off-by: Uri Dar <udar@nvidia.com>
+Reviewed-by: Shay Drory <shayd@nvidia.com>
+Reviewed-by: Mark Bloch <mbloch@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261118165155.1946097-1-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c | 33 ++++++++++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index ba3ed28fea478..ef8e2c8fa028f 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6385,17 +6385,40 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
- 	while (data_len) {
- 		if (nr_frags == MAX_SKB_FRAGS)
- 			goto failure;
--		while (order && PAGE_ALIGN(data_len) < (PAGE_SIZE << order))
--			order--;
-+		if (order && PAGE_ALIGN(data_len) < (PAGE_SIZE << order)) {
-+			unsigned long pages = DIV_ROUND_UP(data_len, PAGE_SIZE);
-+
-+			/* If splitting the rest into smaller pages would need
-+			 * more frags than we have left, use one larger page.
-+			 */
-+			if (hweight_long(pages) > MAX_SKB_FRAGS - nr_frags)
-+				order = order_base_2(pages);
-+			else
-+				order = ilog2(pages);
-+		}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+index a096f7c031cd1..1e67c1cbdced0 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+@@ -758,7 +758,8 @@ static void esw_vport_change_handler(struct work_struct *work)
+ 	struct mlx5_eswitch *esw = vport->dev->priv.eswitch;
  
- 		if (order) {
- 			page = alloc_pages((gfp_mask & ~__GFP_DIRECT_RECLAIM) |
- 					   __GFP_COMP |
- 					   __GFP_NOWARN,
- 					   order);
--			if (!page) {
--				order--;
--				continue;
-+			if (unlikely(!page)) {
-+				unsigned int shift = PAGE_SHIFT + order - 1;
-+
-+				/* Can smaller pages hold the rest? */
-+				if (((data_len - 1) >> shift) + 1 <=
-+				    MAX_SKB_FRAGS - nr_frags) {
-+					order--;
-+					continue;
-+				}
-+				/* No, retry this order with direct reclaim. */
-+				if (!gfpflags_allow_blocking(gfp_mask))
-+					goto failure;
-+				page = alloc_pages(gfp_mask | __GFP_COMP |
-+						   __GFP_NOWARN | __GFP_NORETRY,
-+						   order);
-+				if (!page)
-+					goto failure;
- 			}
- 		} else {
- 			page = alloc_page(gfp_mask);
+ 	mutex_lock(&esw->state_lock);
+-	esw_vport_change_handle_locked(vport);
++	if (vport->enabled)
++		esw_vport_change_handle_locked(vport);
+ 	mutex_unlock(&esw->state_lock);
+ }
+ 
 -- 
 2.53.0
 
