@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387257;
-	b=So5wga/QPHhd7K7MYOs7xDXs79khJkBiHhrnGsp6OGNfcnEPzOuUJBmGNnu/gGvIxPQy
-	 N61HU8QwEs/T2FI/PsCz6SU4RaLjIepGbPNegCdnlqw5JXQMr0RtlNXaFHoRCDhoVRXxF
-	 qUVDYgfNDwzhq8yO7kUA7wYxJeZqDZFkcemVRgOtCXuxB3fO1QisVfdcAZz5mZN5gEL/B
-	 ATln59iQtM7LWtWMSQO8RyOw61A6NPArgOgZ69KoLbPETeEsOOSiwTr74nshOD4lISJ7t
-	 B6lzZBs69qcp+zf77s/0aFGXZ4o3eo0ZPsEmAcyDbq/+qTydOYu5XImeYQhNMLnseHw==
+	t=1796387259;
+	b=2xG/m6+eyClVmK2AK34xteHlMp0WbAA97PMTIHOeSJYNL1v9z7+rUq1HR+pHhzSWu/wj
+	 yJ3dU/Ha4OQrXii5gerlXkeYdrzAT2frOCUYU+74pyYo1JnIWd2MYFFeKGEJnfrW0DaLL
+	 WNI+PHN1fhbR/kjoq5RAsXwB6BJaQKmBnYMBMfRL8Iy0QLy+w3OfR8xmyYlIFBNdYrU2c
+	 e2i2J+bkRCnhiSg4jKw/3mt7qrTeFk+ww4AWteOYgo4gi7992Qju7acpIN1QkRuk439KX
+	 XDSlvELzfM19zFgS5Q+/0dxDqUfgIgGk2JCW6+gwhJ5tb1bVG7I3XaWKCjWh2Wi6F8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FQrF126kg4ADBnd3QX0X2UQVnW+qQVPginM8fjdPwDk=;
-	b=YwMWNDDz6hJpahKy4VpfkkGMF2jYT+5kDjTdnhUqGXozvVhh2oFfG+4GGgBokOB6ujvJ
-	 UW8eas/kKcb4aXiDpvrSv/XgcLfq+Rkmt0h/hqjhTRbAUFbwz1WsTHJFjyBGkelCID8co
-	 DUPCXaM/sIq/4Fi+phyWdgYjjYMlGK7nrIxU8lv8d8XSwzmPb+UhlaLIo974WbcxgYxGA
-	 J5kzZsuoJfA0mSfUigvYk2k4qAEaKNvZc9lhUtiIlm0W/UhMtDdkS/SwK3yqWZUZh4ON0
-	 jYXGNSdWM2G9f47/AmKZcRZTKI53/U3DksX0/vku5c3Fuc8r5u/JSpPN48vkslPgsDQ==
+	bh=S2eXvS7F/GAiVT9wTKOj53MgK7EnoLfMA/AiEfoQ5J4=;
+	b=5Dxu+vSLE6ZKbFLzV/YUwFnfHFtD3Y25eb6XBQ9aJERfIPi6mY0Y1qOLFPOukL/LegQO
+	 DQbrpZhgD4I4kT/73TaXj4L9qM7+PLoMAsUCOlFtka/o5KZGElKh0LgcJl3Co5kkxz4QB
+	 4hH/glFzO41zGdWweDAcm9cBxkD79gxo8svcZyGZdtG0pLVU1WScM9NIfJBuJFfW6XwBx
+	 IVuv6VgplxdHL5lzfa658o4ErtxETtofvKGZodGvloWhqwgfpT0+M4GN0aft9u8LYqDhE
+	 hfrk1VcK3mTqgwnTckNd/+Ly7WnepPq0IKwmOCsov1S5ToOWDr+wLFU6TbpDXrdO1Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wJBh3krF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MBP4LIoQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9706E606A32C;
-	Fri,  4 Dec 2026 12:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90EB606A322;
+	Fri,  4 Dec 2026 12:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wJBh3krF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 104421F000C2;
-	Fri,  4 Dec 2026 12:27:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MBP4LIoQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544E81F000C2;
+	Fri,  4 Dec 2026 12:27:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387257;
-	bh=FQrF126kg4ADBnd3QX0X2UQVnW+qQVPginM8fjdPwDk=;
+	s=korg; t=1796387259;
+	bh=S2eXvS7F/GAiVT9wTKOj53MgK7EnoLfMA/AiEfoQ5J4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wJBh3krFpQgh5MnVdzrx/vyb6T9zEBM11+4/7orkKHUIyGhQ6xkRQ6dPZXGbGvXne
-	 dlqQ/sl4+9KEaxsrUTu+O9dZ/ZhRBIHuWr9YViM7MzQfbQ5phLykwdOqySaUKqM6YX
-	 nNvsl/ZciFd1wy4Lw15xq3MRUTIhpgZJU1Bjvsuo=
+	b=MBP4LIoQx79Ge/brF0Dysf+T9zeLmlbasxlDeq9VRRTbKIUb/nlJsdzsL1gSWQ608
+	 LJF2RdVmxCwsFPKmXfkzsraZiqcimd+UEVhqJTNnqEAZNA55imsqMsHDnDwxQ7h8he
+	 yzJ6cSwpgFO+zbyBirFBOuV0CbNWyB37NZrf6P3Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Avi Weiss <thnkslprpt@gmail.com>,
 	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0169/1059] SUNRPC: preserve timeout policy when cloning clients
-Date: Fri,  4 Dec 2026 18:55:00 +0900
-Message-ID: <20261204100648.620494698@linuxfoundation.org>
+Subject: [PATCH 6.1 0170/1059] SUNRPC: Balance switch queue length on transport removal
+Date: Fri,  4 Dec 2026 18:55:01 +0900
+Message-ID: <20261204100648.646964379@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,38 +70,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 5b0ac1f82201c2ab2d9c31ed568cc782bac6a399 ]
+[ Upstream commit 8acd94f02a960c8936df25a7af9c02c8ea87064d ]
 
-rpc_clone_client() and rpc_clone_client_set_auth() leave the
-timeout argument unset, causing rpc_new_client() to use the
-transport defaults instead of the parent's configured
-timeout. This also affects pNFS data-server clients and
-changes their request timeout and initial RTT calculations.
+When call_connect_status() moves a task off a transport marked for
+removal, it decrements xprt->queuelen but leaves the switch's
+xps_queuelen unchanged. The stale count persists after the task
+finishes and skews multipath transport selection.
 
-Use the parent's cl_timeout when no timeout is specified.
-Preserve explicitly supplied timeout overrides.
+Decrement xps_queuelen alongside xprt->queuelen, matching the normal
+transport release path.
 
-Fixes: 1b63a75180c6 ("SUNRPC: Refactor rpc_clone_client()")
+Fixes: 6f081693e7b2 ("sunrpc: remove an offlined xprt using sysfs")
 Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
 Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sunrpc/clnt.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/sunrpc/clnt.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
-index 212e1a4705964..dac52a46c82e8 100644
+index dac52a46c82e8..d29960fde3f76 100644
 --- a/net/sunrpc/clnt.c
 +++ b/net/sunrpc/clnt.c
-@@ -648,6 +648,8 @@ static struct rpc_clnt *__rpc_clone_client(struct rpc_create_args *args,
- 	}
- 	args->servername = xprt->servername;
- 	args->nodename = clnt->cl_nodename;
-+	if (!args->timeout)
-+		args->timeout = clnt->cl_timeout;
+@@ -2213,6 +2213,7 @@ call_connect_status(struct rpc_task *task)
  
- 	new = rpc_new_client(args, xps, xprt, clnt);
- 	if (IS_ERR(new))
+ 				xprt_release(task);
+ 				value = atomic_long_dec_return(&xprt->queuelen);
++				atomic_long_dec(&xps->xps_queuelen);
+ 				if (value == 0)
+ 					rpc_xprt_switch_remove_xprt(xps, saved,
+ 								    true);
 -- 
 2.53.0
 
