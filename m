@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381680;
-	b=C39mY2l7exxzD2dNXvS/39mqz0oxQqHK3wHAKjmUuJAacv7zJkCxa7pKS7jYqGpDnVC/
-	 hAJCmL7B9TkWEyNucDHM2RD8duEphcoRLW3wkIkF++F3ro6qoB0BRH8K4xIYBo+a8Hmvj
-	 Ip8fwZ1FPWQHbvkRhUNAoH86ivBnL4tmafTapCGuNDFzyHQ8RO4jNhXLcl3wwJ/j5A3cw
-	 cayxaeVkhI0LNRxTz6C3PHqzrYcCwnURftOd+dHreHRUEEVJpc1UaRddF+6FPuIY7SMs9
-	 eTihvTu7JBxVTBYFGOoX+QPyItuZ8JSY5mf8Wz8lHfmq02GvELaoNV06JqJydUqf25w==
+	t=1796381683;
+	b=bhNCE0RlmHRVrDbLOopQoKSOZtpARSHWs0c8vR7tn42Q1KcEMq34pgyw0zpogKvbfHqs
+	 28kFXuZ7WQ1m+mClabJFnlggZxJs9JCIsxpFhBOw8FDDQ/gNZByYr8VQhE6nemuFpc7G2
+	 NO1kv3z80N2hyoeBLoIHx24Vop/tfTjDDBLRLXr0Iss79uyEmz20PYk+PH3C5IShLLaAY
+	 vBlXGPj3WZayAwJr/B4mP5BAnipP2E6evihJ8oqmLvpQjfUsZpc+EIOUv7YUknOvX2m5J
+	 BkgexmaQQef/hW2Sutl03o9fDomKV0A++KmPOqYHVYJGNPKqbYEYyaTeWEj9NGI71MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381683;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jj4nvSk47dXIN5ykqzSEEXEBdhI0tl4tgeECB8o/8mA=;
-	b=TfHAvTdDUCo3F2mR5ZPzfj8g2uE5DH3Qgb4bNH50ayZmhJsrB/5st4FnHQjDKwme9L4z
-	 ChunTOYZqh/jmJJuHoBTd6gpkc1e/6L1I7sggDxP7agFFm0FmaVQ0Qodmoh7v9xzzsPJs
-	 9mP6ltF+6j76UwNhaWRerFuq86+ckSJ4jVVj6vcsgvcBrp7rpcYNfN3e9MmL+F9cCYTm6
-	 aH+DiU0E/t6EIFS7a2RIAEpZB/NLER3OoVRLxSyM4tBwhQIbVMsrUUBdwm1je5QDTI648
-	 gaF212/tPMPrrnGk5Yo+xUtIYEdX3nLOGYtGhZbGQjs1bEa9gAsgd5RMsNiwKinWgVQ==
+	bh=7zM//91ksFhIPpSjysT5vCMs439pK/36jUH3av2whaA=;
+	b=i9Lj/1YeZ/WsU6PLd9GVRl9fnElPO0R134H8Baqk1fGbPpEmUVXGWyX5vBrSJlIOVID7
+	 vAUANY3rAeZNklB56DHRUbbZFaTDDMs94g6+y1LrMgBB0h6N4jsLF09q3NzG4Vl8O+bcZ
+	 adhdaluy8PBsS8H1xyYix9camPkSJcSM3/8zMGwwFP8H0TkUx3LaoaZcOVuJVAjHuCexw
+	 Rk82qXTMKwfYH7TF/0ZtfQ0f316ixjiJu+fhhXAbbaEjP+1t5rpTb6fkWUv3IsS3Qzm9p
+	 rCVUG9OyyxMPTZLgX8tQKnp2emnzmqCSGHHiueQUrS5o200RC6yS02Qo++1SbGa7UGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cwmXQvIv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ULPDajyR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46C4606A337;
-	Fri,  4 Dec 2026 10:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06397606A32D;
+	Fri,  4 Dec 2026 10:54:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cwmXQvIv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3003B1F00897;
-	Fri,  4 Dec 2026 10:54:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ULPDajyR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717BB1F000C2;
+	Fri,  4 Dec 2026 10:54:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381680;
-	bh=jj4nvSk47dXIN5ykqzSEEXEBdhI0tl4tgeECB8o/8mA=;
+	s=korg; t=1796381682;
+	bh=7zM//91ksFhIPpSjysT5vCMs439pK/36jUH3av2whaA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cwmXQvIvghGzaDTlOiHrWekO/ijRzWOu1PqIGjbGVHg5rGpq/8sTnzrDlQPggcSVe
-	 yFaG1jzY743T8hwLSmuLEqOVy9RnxipBy57XNMCmbT/QDrj0w+PLgTGDE13zlCzmbY
-	 nYyr3H/eVinABR29Ey5lwwrYSSbUQTCsglIyMghM=
+	b=ULPDajyRLi2IU4A27BodbCHH/Br33w6D6MMWAbjztKVBNSsJDnFk87ARdZxDCzADf
+	 ZRrBd+haMeOjt0tK+z3nNzEfQqG/zLhu157Hfeiwjznqd09kx/etMMjdgAb751albK
+	 5O4VkLiXC0J7VK7pjnr3C6JMsW3gR/g2cYhuyfEo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuan Yao <yaoyuan@linux.alibaba.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Marc Zyngier <maz@kernel.org>,
+	Kunihiko Hayashi <hayashi.kunihiko@socionext.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 127/703] irqchip/gic-v4: Unwind what its_alloc_vcpu_irqs() allocated on failure
-Date: Fri,  4 Dec 2026 19:00:26 +0900
-Message-ID: <20261204100631.176508545@linuxfoundation.org>
+Subject: [PATCH 6.18 128/703] reset: scmi: Set the device for the reset controller
+Date: Fri,  4 Dec 2026 19:00:27 +0900
+Message-ID: <20261204100631.202299074@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,76 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fuad Tabba <fuad.tabba@linux.dev>
+From: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
 
-[ Upstream commit fd86d69c951765e24e89a162c53dfe33a8aba976 ]
+[ Upstream commit e3e068a457cebe2e475535685c325d5ca305f44a ]
 
-A failure in the its_alloc_vcpu_sgis() loop leaves behind both the SGI
-domains created for the vPEs below the failing index and the vPE irqs
-allocated before the loop, since irq_domain_remove() frees neither. Each
-leaked vPE takes its ITS state with it, a vpe_id and an LPI pending
-table.
+SCMI reset driver does not set rcdev.dev when registering its reset
+controller.
 
-Free both from a second label before the existing unwind. With the
-freed pointers now cleared, its_free_sgi_irqs() can skip a vPE with no
-SGI domain and be reused there. The check has to precede the lookup:
-irq_find_mapping(NULL, 0) falls back to irq_default_domain, and the
-live irq it returns would then be freed.
+If rcdev.of_node is not available, the reset core tries to obtain
+the firmware node from rcdev.dev. However, rcdev.dev is also NULL,
+causing a NULL pointer dereference.
 
-Fixes: 6d31b6ff985d ("irqchip/gic-v4.1: Add VSGI allocation/teardown")
-Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
-Link: https://patch.msgid.link/20260921072958.2918477-3-fuad.tabba@linux.dev
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Set rcdev.dev to the SCMI device.
+
+Signed-off-by: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
+Reviewed-by: Sudeep Holla <sudeep.holla@kernel.org>
+Fixes: c8ae9c2da1cc ("reset: Add support for resets provided by SCMI")
+Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/irqchip/irq-gic-v4.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/reset/reset-scmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/irqchip/irq-gic-v4.c b/drivers/irqchip/irq-gic-v4.c
-index 754839e409f88..f707a3cb281aa 100644
---- a/drivers/irqchip/irq-gic-v4.c
-+++ b/drivers/irqchip/irq-gic-v4.c
-@@ -159,6 +159,8 @@ static int its_alloc_vcpu_sgis(struct its_vpe *vpe, int idx)
- 	return -ENOMEM;
- }
+diff --git a/drivers/reset/reset-scmi.c b/drivers/reset/reset-scmi.c
+index 4335811e0cfaa..0fdf593b09e24 100644
+--- a/drivers/reset/reset-scmi.c
++++ b/drivers/reset/reset-scmi.c
+@@ -107,6 +107,7 @@ static int scmi_reset_probe(struct scmi_device *sdev)
  
-+static void its_free_sgi_irqs(struct its_vm *vm);
-+
- int its_alloc_vcpu_irqs(struct its_vm *vm)
- {
- 	int vpe_base_irq, i;
-@@ -189,11 +191,14 @@ int its_alloc_vcpu_irqs(struct its_vm *vm)
- 		vm->vpes[i]->irq = vpe_base_irq + i;
- 		ret = its_alloc_vcpu_sgis(vm->vpes[i], i);
- 		if (ret)
--			goto err;
-+			goto err_free_irqs;
- 	}
- 
- 	return 0;
- 
-+err_free_irqs:
-+	its_free_sgi_irqs(vm);
-+	irq_domain_free_irqs(vpe_base_irq, vm->nr_vpes);
- err:
- 	if (vm->domain) {
- 		irq_domain_remove(vm->domain);
-@@ -215,8 +220,13 @@ static void its_free_sgi_irqs(struct its_vm *vm)
- 		return;
- 
- 	for (i = 0; i < vm->nr_vpes; i++) {
--		unsigned int irq = irq_find_mapping(vm->vpes[i]->sgi_domain, 0);
-+		unsigned int irq;
-+
-+		/* irq_find_mapping() falls back to the default domain on NULL. */
-+		if (!vm->vpes[i]->sgi_domain)
-+			continue;
- 
-+		irq = irq_find_mapping(vm->vpes[i]->sgi_domain, 0);
- 		if (WARN_ON(!irq))
- 			continue;
- 
+ 	data->rcdev.ops = &scmi_reset_ops;
+ 	data->rcdev.owner = THIS_MODULE;
++	data->rcdev.dev = dev;
+ 	data->rcdev.of_node = np;
+ 	data->rcdev.nr_resets = reset_ops->num_domains_get(ph);
+ 	data->ph = ph;
 -- 
 2.53.0
 
