@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382445;
-	b=wvV/fBiivSfXdRNWl0QnuKrfAkQ0Br+mhEbzIanZeGDpSUztZgw8Be7iQx45RbZ2ZBMP
-	 JJuSRrH3AFpYmH874ietTQ1Hzui29vE8Ghv3QXfDzefkmq6PH+e/A2F0HAdteEibY1UWc
-	 bpZhDYsjZmu2lAQdF/njfn34qZaLhmLEug77TLHhyw5iTFjoTUMShdkwxL1YbHgMEegEN
-	 B7fXMQvKX8pgGEmUavUdst7FDnx9YhoWvb36lA+DXa9i1Jv5ft8pdElCK0D8yQuBNdKRa
-	 TU4j4VmScsdbc6KLllh0STJKvw/0FJMUv1R7rFdCJAQjvDN4/oAekxaQcMuP7xySZ6g==
+	t=1796382447;
+	b=Ube+24ZELWZ/5FX3bAnIZ3dkhdSpTYhC6pbcFehro7um4NfNXWwDsSEXDA9e+Y/gHcl+
+	 q2cbK79gV4V75s7KXwCA4smYr2guMWFWlE4oJ1kmtlKHL/VSXcKLp+SBFkPRiqZL62sbj
+	 uHfbca998Knr7LszbgNer63u7urFM3TCvsMXRBkJS2SLhHCUdik4LYqjcvbHodqM9rrA3
+	 JQbgeAQy2LFouwN6QoYclILe+41mwJE4ZrMavafajtHmo2XHhXqGugj4Y5FcWsHSYEEqE
+	 9rsfD6C3hCqw4xVgIUg00uajc9EAHWKzisvCMsAWxkEtxru/9pg5JYZRPfQ/cvlO48w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382447;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rNfkiHtblO+B9HPV3MjQx+OLSiz+M05I1YNiR+Wde1s=;
-	b=5r2+NY4Rj1Po6G+FjA5j8qDycRUfpueKBukvUNazwUkDlmJd4QioNGSEoVPALrl3QnJF
-	 0caexDdReaB4ivS+0ql35gWVQBbtpuM0UhVNBFA4mRumCL51tDRGUOsf6fTI0o5CE+EZA
-	 nf10eBVh8NLTrvv9QAEmpfzmU7TwoPp89hqCWvOLJVSBmJa6Q/qGM3+3CuCcNH1xNbavi
-	 Q/RwbtwdDeTr8vmEnxqcwFSTRV97W/OXIgpsMdnoZ+eVohtOTwssfMtOsriBDNX6gwSDo
-	 8nyOoTuBO7966tofuTnJJTpYz9VkWvQKsADBojHxMvbzKcn+zkhoHfaa+U/8MiQhRPA==
+	bh=neMGswSEsQntFYv/b73FBGrhzy8GIZDwsd0hQAU40Ek=;
+	b=iZUjBc2bWX5hOdKpNv48/vLtP5dcWfH/49qIyRpC/m6k8m34zglvfGaCPgnDQ/qEdl/z
+	 ID3M89m3YdRRHqqkUYiJWGuNGxp8VNKwyg0f8a/vbZ0Tuc3qywzyTJV73Z/XyoTIKW9Q3
+	 c8h53I5f2kiYU4kMfrk4/LZcFMifX68CgSHbtxqcfb5FY565tXZJnvardMkF1ntXL4Jmw
+	 Cj1ZV1O4Jgv0kGdjzjLyMZ+trwDQNb6juc0R+ockkZAOOpBYn4K0XLysBNfnDlgbrD+SF
+	 5mpzwvpDg4wPuWTveNkTW2rDQcVc7NxwVnASa6pTPh9j16xPU6Uk9vQoklVITfV97Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=109em0Gx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xfNuZZaj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04683606A336;
-	Fri,  4 Dec 2026 11:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBB1606A330;
+	Fri,  4 Dec 2026 11:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=109em0Gx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745961F000C2;
-	Fri,  4 Dec 2026 11:07:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xfNuZZaj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFA8D1F00897;
+	Fri,  4 Dec 2026 11:07:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382444;
-	bh=rNfkiHtblO+B9HPV3MjQx+OLSiz+M05I1YNiR+Wde1s=;
+	s=korg; t=1796382447;
+	bh=neMGswSEsQntFYv/b73FBGrhzy8GIZDwsd0hQAU40Ek=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=109em0GxXk4haLZqUELkohk+MSKPGdMkgYUaR5c70zdpAEHOb2Y7eSZurnjeXMVMG
-	 lXeIZ5HSCYv4kXDyOp+f+5mnyv9+Eqjtypn/mwLYox+ylfvksy+iOM5SjoePLd+GGo
-	 s/GoNZwVsHslwKI8wFDONTwPgLIutGADp+rwy1h0=
+	b=xfNuZZajPyl43PyKrTLc2wQwRpQrri89bRya6dyo+myqWREp+6umd5SPNZipBzmC0
+	 bPjSB4b2P7eBMS9az/i+5dNevVTIFuUySqnUsw5K+r4k+XGZ37agZIZ5QL8QLk6J9R
+	 DY/vtsy1n4nFG6xDMvdP839lzm2RaENG+wm+ma4g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ziheng Wei <zihengw03@163.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 450/703] hwmon: (nct6775) Fix incorrect struct cast in beep callbacks
-Date: Fri,  4 Dec 2026 19:05:49 +0900
-Message-ID: <20261204100639.763440712@linuxfoundation.org>
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 6.18 459/703] Input: trackpoint - add new TP JYT_NDT device variant id 7
+Date: Fri,  4 Dec 2026 19:05:58 +0900
+Message-ID: <20261204100639.995518573@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,65 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ziheng Wei <zihengw03@163.com>
+From: Yuan Yao <yaoyuan0329os@gmail.com>
 
-commit 07571b42cf41d0e42fb890713340a8f0a3c03d56 upstream.
+commit ce8010f11f3ea62f8675e9bc921ee485aef82019 upstream.
 
-On big-endian architectures, writing the in[1-*]_beep, fan[1-*]_beep
-and temp[1-*]_beep sysfs attributes in the nct6775 hardware monitoring
-driver always changes channel 0 due to an incorrect struct downcast in
-the beep store callbacks.
+The new trackpoint variant id 7 is found on Lenovo Thinkpad X14
+Gen1 laptop(Product Name: 21XMA006CD), it belongs to JYT_NDT with
+confirmation from Vishnu Sankar in Lenovo. now it's incorrectly
+probed as Generic or Logitech PS/2 mouse.
 
-The driver defines these sysfs attributes using SENSOR_TEMPLATE(),
-which initializes them as struct sensor_device_attribute (where the
-index is a 32-bit int). However, the sysfs store callbacks
-nct6775_store_beep() and store_temp_beep() incorrectly downcast the
-attribute to a struct sensor_device_attribute_2 (where the index is
-an 8-bit u8).
+Add the variant id 7 to match the TP_READ_ID command return
+value, probe the device as trackpoint correctly.
 
-Because both structs start with struct device_attribute,
-container_of() resolves to the same base address. On big-endian
-architectures, reading the 8-bit index field from the memory layout
-of a 32-bit int fetches the most significant byte (which is 0),
-rather than the intended channel number.
+BEFORE:
+input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input63
 
-This type mismatch causes all beep writes to change the beep setting
-of channel 0, regardless of which channel the user targeted.
+AFTER:
+psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, buttons: 3/3
+input: TPPS/2 JYT_NDT TrackPoint as /devices/platform/i8042/serio1/input/input8
 
-Fix the type casts in the two store callbacks.
-
-Not runtime-tested: the only big-endian machine available to me (s390x
-under QEMU) cannot build the platform driver (no HAS_IOPORT).
-
-Fixes: 30846993047b ("hwmon: (nct6775) Add support for beep attributes")
+Signed-off-by: Yuan Yao <yaoyuan@linux.alibaba.com>
+Link: https://patch.msgid.link/20261113112202.10304-2-yaoyuan@linux.alibaba.com
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
-Link: https://patch.msgid.link/20261115080203.910033-2-zihengw03@163.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/nct6775-core.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/input/mouse/trackpoint.c |    2 ++
+ drivers/input/mouse/trackpoint.h |    1 +
+ 2 files changed, 3 insertions(+)
 
---- a/drivers/hwmon/nct6775-core.c
-+++ b/drivers/hwmon/nct6775-core.c
-@@ -1819,7 +1819,7 @@ EXPORT_SYMBOL_GPL(nct6775_show_beep);
- ssize_t
- nct6775_store_beep(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
- {
--	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
-+	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
- 	struct nct6775_data *data = dev_get_drvdata(dev);
- 	int nr = data->BEEP_BITS[sattr->index];
- 	int regindex = nr >> 3;
-@@ -1873,7 +1873,7 @@ static ssize_t
- store_temp_beep(struct device *dev, struct device_attribute *attr,
- 		const char *buf, size_t count)
- {
--	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
-+	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
- 	struct nct6775_data *data = dev_get_drvdata(dev);
- 	int nr, bit, regindex;
- 	unsigned long val;
+--- a/drivers/input/mouse/trackpoint.c
++++ b/drivers/input/mouse/trackpoint.c
+@@ -23,6 +23,7 @@ static const char * const trackpoint_var
+ 	[TP_VARIANT_NXP]		= "NXP",
+ 	[TP_VARIANT_JYT_SYNAPTICS]	= "JYT_Synaptics",
+ 	[TP_VARIANT_SYNAPTICS]		= "Synaptics",
++	[TP_VARIANT_JYT_NDT]		= "JYT_NDT"
+ };
+ 
+ /*
+@@ -283,6 +284,7 @@ static int trackpoint_start_protocol(str
+ 	case TP_VARIANT_ELAN:
+ 	case TP_VARIANT_NXP:
+ 	case TP_VARIANT_JYT_SYNAPTICS:
++	case TP_VARIANT_JYT_NDT:
+ 	case TP_VARIANT_SYNAPTICS:
+ 		if (variant_id)
+ 			*variant_id = param[0];
+--- a/drivers/input/mouse/trackpoint.h
++++ b/drivers/input/mouse/trackpoint.h
+@@ -30,6 +30,7 @@
+ #define TP_VARIANT_NXP			0x04
+ #define TP_VARIANT_JYT_SYNAPTICS	0x05
+ #define TP_VARIANT_SYNAPTICS		0x06
++#define TP_VARIANT_JYT_NDT		0x07
+ 
+ /*
+  * Commands
 
 
