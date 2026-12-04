@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381650;
-	b=rQMDe5QUy6CODucpDQEGo+AUERrS/jOpO2gisKHa6MCV7sNr3ld2/qCRI/c4EOZxURK3
-	 WN6piWm4v5PwYThpnrekUqz/C7ywO4aKLXt3kKxW1TKMmZXMve9qK+cywdmKFzz1U2oqI
-	 W9a2/gTZM4PKeaF81+6hnYA86er8JxvIQGDpiH3D+zC8+NvEvjHYzO94IWqY0qGfPpWmT
-	 AP4tHLgjnsubn+cG4DXb+g2rCiLEpQYAGjG85hzIwE/Cp2X3tyPNc382yCjd8gs6yqaHB
-	 LpSsOz7eEQNobwEgEO/zXcEnfQQj5narJK3G/6lV6d2v4LQpEPCgQk5cEOzYx9kHhWw==
+	t=1796381653;
+	b=RX5XCWe/gLtY4DWF6LGXul40FeKObewT9rF5JK55uDDlQr0VDcyqMzs1VKeQjVUxXykd
+	 1oQagRa9k2+36jz6Ra3O3li23EVsRa84NnzSRwEXMaj6dq8/l3QxJNi6xc9MzD/gB8VuG
+	 xGXzV6Cp8gmy3m25PwlGByiUVlO6cx5u/+Vaqxx1cNl+9TZX2qC2uwKOsbhj4SC4gC2jn
+	 twbJITLBLGjH6Mv8H96Z9M6OFGWNddhih1lRuUOTgq5Z08mlymRflvwkvGv+dPCvGNSPY
+	 PJFjuQm/gEfkXlrPgzdk7MycE/ZzH6hLwxEsN+As0sr58N96gFpA65M4/a2devk9aOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381653;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3OuKcukAJE9557n4G4/yLKEailSK38ZyDKxgZpR7lHM=;
-	b=0ti9CAnq4RhZAdt89JmayhdvWtmZ1g/q7ewDrOudjgA5xqGGojmmtTZlm+uOolYt+KCk
-	 3/MXegxtWm8F9dN602A/cpS+S1b21xwiH0KrAorZDgP4djU4i4p1VXmY6l/qOSAjDy/FO
-	 r80kRpTSe81CkSJDXq03QAlPDdlM0L2JSHfSK+whAzw3ojoEf32UClzO84nTS1qCYyHFi
-	 swNsCJg07OBMZolwdbKWiTMZ0qFwMa/dLBWx36Ur8iZOi2C+y+z0FTCfGeVOBuYrO0Dj5
-	 N6/v2cYokUVMtlyN3ujcxzhQyzS7rv4zVP0yKuC+eIiVS8+bsACr+5FoGaDA1OkwP6g==
+	bh=Dm37mrb2XYEjzo8qXjPlvIot+xO11BjKcErjv1vTV+Q=;
+	b=FjENneZJX+2P32H0p01FSS2JonzZGWj4njJ59+JVjDIlIMVCxVTtzczXMdBPzO/XabGb
+	 xhUAMwUnrXtfHCoISzEH61CF1KXiiSBRBpcgKYQI0mcEMUcnVbyygk7xwQ5SIWaP6Ygl1
+	 0GXSYB8954vWoG3dfo0NtLqvKWA6OhLUbO23+iijreZtmnFf7k5kI9oyzTIlRemUflJYv
+	 Tdb5dH8JjLIGPKMBqhD4wSgoxN0uuRVnq2g7B1rrTxbUOMZI+D+6XUZIDgyoJ/0hyHWDn
+	 uzLR2Z8YOmcez/7jUjalCmkHo5ICCYiz3X+Il3aoc1y5Bk7UiIphGCWNhKLbJKcQr/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=terxeHYj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKlDWpUC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDDF606A32F;
-	Fri,  4 Dec 2026 10:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A402606A322;
+	Fri,  4 Dec 2026 10:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=terxeHYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51EC21F00933;
-	Fri,  4 Dec 2026 10:54:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKlDWpUC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A29DF1F000CE;
+	Fri,  4 Dec 2026 10:54:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381650;
-	bh=3OuKcukAJE9557n4G4/yLKEailSK38ZyDKxgZpR7lHM=;
+	s=korg; t=1796381653;
+	bh=Dm37mrb2XYEjzo8qXjPlvIot+xO11BjKcErjv1vTV+Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=terxeHYjaqNwrAnmVUUJuxmbt9RLyn2AftIlVpJ4NgG4qIFQ0GGUasevFwbe5u1Fs
-	 xBBzt2yyZyDocWwTDWPu03cw0xiK0em4y3Mbs0rYvnOWtHYpXVXBpKH3G2umLIN2xS
-	 9Na2jk3WNbCMr4+ANOm0L7QD/1EYVyUbvtbKb+ns=
+	b=pKlDWpUCuzcBC9mAq7xjaim0PYfSphRt/5JGHS0tfuwMgcdrfCqWdxpdqMtHgansw
+	 PC7Y9VcGOsjY4bhG1jdznB5qTJYyJ3OvcATDhf4PcQ2vn7q+daLHAXlXK5h1OJhar0
+	 drU148H0+FEYiZTnIwdcQ/6tXMeimZgM9WMi33Gg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Cemin <dcemin@nvidia.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
 	Sudeep Holla <sudeep.holla@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 115/703] firmware: arm_ffa: Compare notify_id when looking up notifier callbacks
-Date: Fri,  4 Dec 2026 19:00:14 +0900
-Message-ID: <20261204100630.866863064@linuxfoundation.org>
+Subject: [PATCH 6.18 116/703] firmware: smccc: Provide stubs for HAVE_ARM_SMCCC_DISCOVERY=n
+Date: Fri,  4 Dec 2026 19:00:15 +0900
+Message-ID: <20261204100630.892667210@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,94 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Cemin <dcemin@nvidia.com>
+From: Julian Braha <julianbraha@gmail.com>
 
-[ Upstream commit 8ab2e426762d199ce8b799d029edafbfb981f5c6 ]
+[ Upstream commit 6cc03818814aa98c3584a346b82165f1b561f2b7 ]
 
-The notifier callbacks are kept in a hash table keyed by notification ID,
-but struct notifier_cb_info does not store the ID and none of the lookup
-helpers compare it. hash_for_each_possible() walks the whole bucket, so
-any two IDs that hash to the same bucket are treated as the same
-registration.
+Add fallbacks for callers to avoid needing #ifdef guards when
+HAVE_ARM_SMCCC_DISCOVERY is disabled (32-bit arm).
 
-With the 64-bucket table, hash_32() maps IDs 2 and 36 to the same
-bucket. A driver that requests notifications sequentially therefore
-fails at the 37th request:
-
-  ARM FF-A: Failed to register callback for 36 - -22
-
-because update_notifier_cb() finds the node registered for ID 2 and
-rejects the new registration as a duplicate. The same lookup is used on
-the delivery path, so a notification for a colliding ID can also be
-dispatched to the callback registered for the other ID.
-
-Store the notification ID in the node and compare it in all three
-lookup helpers.
-
-This was found on an arm64 laptop whose embedded controller partition
-declares 38 notifications: the EC driver failed to probe and every
-EC event (AC, battery, lid, hotkeys) was lost.
-
-Fixes: e0573444edbf ("firmware: arm_ffa: Add interfaces to request notification callbacks")
-Fixes: c10debfe7f02 ("firmware: arm_ffa: Add support for {un,}registration of framework notifications")
-Signed-off-by: David Cemin <dcemin@nvidia.com>
-Link: https://patch.msgid.link/20261020220902.611138-1-dcemin@nvidia.com
+Fixes: 35727af2b15d ("irqchip/gicv3: Workaround for NVIDIA erratum T241-FABRIC-4")
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Link: https://patch.msgid.link/20261020222817.1231643-2-julianbraha@gmail.com
 Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/arm_ffa/driver.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ include/linux/arm-smccc.h | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/firmware/arm_ffa/driver.c b/drivers/firmware/arm_ffa/driver.c
-index 1d0bd586da4d6..e7cc536bdef3a 100644
---- a/drivers/firmware/arm_ffa/driver.c
-+++ b/drivers/firmware/arm_ffa/driver.c
-@@ -1214,6 +1214,7 @@ struct notifier_cb_info {
- 	ffa_fwk_notifier_cb fwk_cb;
- 	ffa_notifier_cb cb;
- 	void *cb_data;
-+	u16 notify_id;
+diff --git a/include/linux/arm-smccc.h b/include/linux/arm-smccc.h
+index 976c5f8001ff2..c4551e9a5cf03 100644
+--- a/include/linux/arm-smccc.h
++++ b/include/linux/arm-smccc.h
+@@ -318,6 +318,7 @@ enum arm_smccc_conduit {
+ 	SMCCC_CONDUIT_HVC,
  };
  
- static int
-@@ -1293,7 +1294,8 @@ notifier_hnode_get_by_vmid(u16 notify_id, int vmid)
- 	struct notifier_cb_info *node;
++#ifdef CONFIG_HAVE_ARM_SMCCC_DISCOVERY
+ /**
+  * arm_smccc_1_1_get_conduit()
+  *
+@@ -357,6 +358,12 @@ s32 arm_smccc_get_soc_id_version(void);
+  * When ARM_SMCCC_ARCH_SOC_ID is not present, returns SMCCC_RET_NOT_SUPPORTED.
+  */
+ s32 arm_smccc_get_soc_id_revision(void);
++#else   /* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
++#define arm_smccc_1_1_get_conduit()	SMCCC_CONDUIT_NONE
++#define arm_smccc_get_version()		0
++#define arm_smccc_get_soc_id_version()	SMCCC_RET_NOT_SUPPORTED
++#define arm_smccc_get_soc_id_revision()	SMCCC_RET_NOT_SUPPORTED
++#endif	/* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
  
- 	hash_for_each_possible(drv_info->notifier_hash, node, hnode, notify_id)
--		if (node->fwk_cb && vmid == node->dev->vm_id)
-+		if (node->notify_id == notify_id && node->fwk_cb &&
-+		    vmid == node->dev->vm_id)
- 			return node;
+ #ifndef __ASSEMBLY__
  
- 	return NULL;
-@@ -1308,7 +1310,8 @@ notifier_hnode_get_by_vmid_uuid(u16 notify_id, int vmid, const uuid_t *uuid)
- 		return notifier_hnode_get_by_vmid(notify_id, vmid);
- 
- 	hash_for_each_possible(drv_info->notifier_hash, node, hnode, notify_id)
--		if (node->fwk_cb && vmid == node->dev->vm_id &&
-+		if (node->notify_id == notify_id && node->fwk_cb &&
-+		    vmid == node->dev->vm_id &&
- 		    uuid_equal(&node->dev->uuid, uuid))
- 			return node;
- 
-@@ -1321,7 +1324,8 @@ notifier_hnode_get_by_type(u16 notify_id, enum notify_type type)
- 	struct notifier_cb_info *node;
- 
- 	hash_for_each_possible(drv_info->notifier_hash, node, hnode, notify_id)
--		if (node->cb && type == ffa_notify_type_get(node->dev->vm_id))
-+		if (node->notify_id == notify_id && node->cb &&
-+		    type == ffa_notify_type_get(node->dev->vm_id))
- 			return node;
- 
- 	return NULL;
-@@ -1413,6 +1417,7 @@ static int __ffa_notify_request(struct ffa_device *dev, bool is_per_vcpu,
- 
- 	cb_info->dev = dev;
- 	cb_info->cb_data = cb_data;
-+	cb_info->notify_id = notify_id;
- 	if (is_framework)
- 		cb_info->fwk_cb = cb;
- 	else
 -- 
 2.53.0
 
