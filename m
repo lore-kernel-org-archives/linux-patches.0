@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386317;
-	b=CflEwCl6frtdGfEjN4uQHjtEiau6eS7IkRliZ09Qcfteyz05efXJaAkwsyhEfSHlwO1G
-	 lXYNWbLlJ4d5TXNsU/TB738NEIdy47ncjxb9eJiVeCOhw+N25Ez68zsZIe6wkmCbkf2mE
-	 0y4FKk8rstQmpcQ+iTIGSPQgKnLQoz+x143KCJl59g+DhUrMeubq8xmnbgfwIbU6jTdAZ
-	 ZhR+baBVbai8EncS7TB9Iz57S/MOX7RcrbHViFfbeumTpp9U12aY3CH6g18E75HzhDnc8
-	 nsuoWZc6eMOb1bWKylFRj7E64Jcx16di9szE5+F1nC4EPsTvItedTAsxZTZkbb8WGnA==
+	t=1796386319;
+	b=sE5W6v8yzkDK/Y59Chx68uKv9xkbMkhluFYulsQYl6CD2ypf7cz7IUDHn+TzzQzyuOJE
+	 nP8Afp4wZu4zw/d65YvJTxeq9b5i+A/H0RRvrm4RqZJiBYeO0ndN6ST9aIHCslO8syf0z
+	 eqplvGyU8FmEmgkgWmw6TamQynCK95ItTRJuYZF39PUw3K0CVucPQJx9XJlr7YthXJTKH
+	 o/bcT6zEvIRo1+Rf5slnTvgB+rJXcyHfh48LS/zO99HtZAqDqw2fUSaCzTaQwjWbQPOSx
+	 5tC+0hC/vbnoqHTqprcMeojwHsCft0wpXHMU93xws0VIwXYx4iymc+w+u1GDrvJYYQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1GxNwnP6qOUxkn99p4luByxjkFgeSv+xo5PBOp9Kvf0=;
-	b=Rk4vQ4dksB4rplJMaOY6srZwT9vy6WW52bQygIpZ+MR6k150UWPDX2RfVv/GRZqgz+pD
-	 MdKXmSJe1w5wztvO5/SXL0rwy0KDlGSoeJgb6TSY21j/0elhOzrfRCdYsFbnbUXaL9514
-	 U/fvCqVhyAcdgSAHDm8jYz55S+pWmyfB35bZpF/n4Op6dKuKyf+1qm6Q36U1+NC+ao5Hg
-	 dPiC765MXODxNtyHHGpxUUABeV+2CdB6bwbC4yZAM26z7CkXTPt4GGIoYjDUQwIu2P7Rf
-	 HhBVuBUkg89OUmEMaSqt3npdf62oNudHUtfmyL7GlMsoCSjj51tcbEVujvzuxIlwCVw==
+	bh=zfgMJH27wp3lAcvZETMjSbA8N6VMKJZIP5fyjHlgXWQ=;
+	b=eN3CYOo9LAh53cp6aFYqW1AYgaeRK9ombKmGUyX8RtbPW6JDplUciF0cXG6bKx8ObQhT
+	 bX8yNWfQTwjORB2lMeSA3M0Z5A+IOdupw085Wsz+Zo+W1e9klPxjgzHHpX7WdB887USiJ
+	 XSshWKe9M4VvIdEBVGi5I/suns36LAIdDIvuzUPAbMjvJaB+1fG/RKymyQHAlZ+QqYXld
+	 G7f5NUDtDGngiEe3qT0aOFOIkePSDJh/+Zl1Gmh7ZL8Y9S+89qP9U8UqSxUN8pT4JfCIo
+	 4VBfTGrsXMky/i/pLm5yBqgtCEJTrQTBBQEb9eUpZK/c19tynQylaxcBz8rrIIu2Qrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j1smhKKz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qDIUCvDi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B70606A32D;
-	Fri,  4 Dec 2026 12:11:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2636A606A322;
+	Fri,  4 Dec 2026 12:11:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j1smhKKz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72F551F00897;
-	Fri,  4 Dec 2026 12:11:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qDIUCvDi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99D5C1F000C2;
+	Fri,  4 Dec 2026 12:11:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386316;
-	bh=1GxNwnP6qOUxkn99p4luByxjkFgeSv+xo5PBOp9Kvf0=;
+	s=korg; t=1796386319;
+	bh=zfgMJH27wp3lAcvZETMjSbA8N6VMKJZIP5fyjHlgXWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j1smhKKzddrVY6B45lC/YGUUY/n8soX0iCSGGKGMJFSKib/qiDn9b5xVq3fJXYX9G
-	 McINDNCAfa74QLAic3OfM5wczRnUKFSSpvtrNnfmcxquTWCJcss9ZbnUOd2sJpxEAE
-	 bDAWd7Oo2oy1sAkBI5atA/6Vo/Ven3oAoRGXSIn4=
+	b=qDIUCvDizVbAyGiY/EIRjlZxBFm7AQTLOzsdi3cA68dH8b+SH9PBAzphSCJbl6lP7
+	 zhZ+pdwlVyW9K4rmbMwNLRgo3KKHCfq/e/omJHA+1Jjp9gwZxGXpHHDziq4mqY814d
+	 4LurgCHVWqt8+TZxTCi4273iWNXgd9lWLUXC8sNw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Thomas de Gruijter <thomasdegruijter@pm.me>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0895/1167] net: bcm4908_enet: drop a TX frame whose DMA mapping failed
-Date: Fri,  4 Dec 2026 19:05:22 +0900
-Message-ID: <20261204100725.515180141@linuxfoundation.org>
+Subject: [PATCH 6.6 0913/1167] Bluetooth: MSFT: Record the filter state on Command Disallowed
+Date: Fri,  4 Dec 2026 19:05:40 +0900
+Message-ID: <20261204100725.980098943@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,64 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Thomas de Gruijter <thomasdegruijter@pm.me>
 
-[ Upstream commit e1d4683fb4cb9d7f45a17c43a56ba2d26ab91ec6 ]
+[ Upstream commit 75d6b9d82c35d35dad9fdd783975be1edd32fe2f ]
 
-When dma_map_single() fails, start_xmit() returns NETDEV_TX_BUSY with
-the queue still running, after it has already stored the skb in the
-slot. Documentation/networking/driver.rst treats NETDEV_TX_BUSY under
-normal circumstances as a hard error, and a driver that returns it must
-not keep any reference to the skb. Here the stack requeues the frame
-and retries it while the slot still points at it. Drop the frame
-instead: free the skb, count it as dropped and return NETDEV_TX_OK.
-Map the buffer before the slot is touched.
+msft_le_set_advertisement_filter_enable_cb() treats status 0x0C (Command
+Disallowed) as success: a controller returns it when the advertisement
+filter is already in the requested state, and some controllers start
+with the filter enabled.
 
-Found by reading the code.
+Since commit 493ea69970e2 ("Bluetooth: Convert MSFT filter HCI cmd to
+hci_sync") the callback is passed the return value of
+__hci_cmd_sync_status() instead of the HCI status. That function reports
+Command Disallowed as -EBUSY, so the 0x0C branch is never taken and
+msft->filter_enabled keeps its old value whenever the filter was already
+in the requested state. msft_set_filter_enable() also always returns 0,
+hiding real errors from its callers.
 
-Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-3-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Pass the error code to the callback, treat -EBUSY as the filter already
+being in the requested state, and return real errors from
+msft_set_filter_enable(). Nothing reads msft->filter_enabled yet, but
+the next patch relies on it to decide when to change the filter state.
+
+The problem was found, with the help of an AI coding assistant
+(Claude Code with Claude Opus 5.5).
+
+Fixes: 493ea69970e2 ("Bluetooth: Convert MSFT filter HCI cmd to hci_sync")
+Signed-off-by: Thomas de Gruijter <thomasdegruijter@pm.me>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/bluetooth/msft.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index 92d2160d3e1fe..d6abdbabf5d05 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -537,6 +537,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 	struct bcm4908_enet_dma_ring_slot *slot;
- 	struct device *dev = enet->dev;
- 	struct bcm4908_enet_dma_ring_bd *buf_desc;
-+	dma_addr_t dma_addr;
- 	u32 tmp;
+diff --git a/net/bluetooth/msft.c b/net/bluetooth/msft.c
+index 9d960eddd9e11..445222db20a0d 100644
+--- a/net/bluetooth/msft.c
++++ b/net/bluetooth/msft.c
+@@ -1143,26 +1143,27 @@ __u64 msft_get_features(struct hci_dev *hdev)
  
- 	/* Free transmitted skbs */
-@@ -555,12 +556,17 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 		return NETDEV_TX_BUSY;
- 	}
+ static void msft_le_set_advertisement_filter_enable_cb(struct hci_dev *hdev,
+ 						       void *user_data,
+-						       u8 status)
++						       int err)
+ {
+ 	struct msft_cp_le_set_advertisement_filter_enable *cp = user_data;
+ 	struct msft_data *msft = hdev->msft_data;
  
-+	dma_addr = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
-+	if (unlikely(dma_mapping_error(dev, dma_addr))) {
-+		dev_kfree_skb_any(skb);
-+		netdev->stats.tx_dropped++;
-+		return NETDEV_TX_OK;
-+	}
-+
- 	slot = &ring->slots[ring->write_idx];
- 	slot->skb = skb;
- 	slot->len = skb->len;
--	slot->dma_addr = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
--	if (unlikely(dma_mapping_error(dev, slot->dma_addr)))
--		return NETDEV_TX_BUSY;
-+	slot->dma_addr = dma_addr;
+-	/* Error 0x0C would be returned if the filter enabled status is
++	/* Error 0x0C (Command Disallowed), which __hci_cmd_sync_status()
++	 * reports as -EBUSY, would be returned if the filter enabled status is
+ 	 * already set to whatever we were trying to set.
+ 	 * Although the default state should be disabled, some controller set
+ 	 * the initial value to enabled. Because there is no way to know the
+ 	 * actual initial value before sending this command, here we also treat
+ 	 * error 0x0C as success.
+ 	 */
+-	if (status != 0x00 && status != 0x0C)
++	if (err && err != -EBUSY)
+ 		return;
  
- 	tmp = skb->len << DMA_CTL_LEN_DESC_BUFLENGTH_SHIFT;
- 	tmp |= DMA_CTL_STATUS_OWN;
+ 	hci_dev_lock(hdev);
+ 
+ 	msft->filter_enabled = cp->enable;
+ 
+-	if (status == 0x0C)
++	if (err == -EBUSY)
+ 		bt_dev_warn(hdev, "MSFT filter_enable is already %s",
+ 			    cp->enable ? "on" : "off");
+ 
+@@ -1213,7 +1214,7 @@ int msft_set_filter_enable(struct hci_dev *hdev, bool enable)
+ 
+ 	msft_le_set_advertisement_filter_enable_cb(hdev, &cp, err);
+ 
+-	return 0;
++	return err == -EBUSY ? 0 : err;
+ }
+ 
+ bool msft_curve_validity(struct hci_dev *hdev)
 -- 
 2.53.0
 
