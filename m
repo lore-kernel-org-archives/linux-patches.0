@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382932;
-	b=jJRvfV7jRqCAHPNwzwWim4+VIJL6DT9n9x1Ue346cWUc7KugxPQb/2Jt3leLmn59EOF5
-	 TOGsae77TVleO5KEKE+Vu/2D3KyoIeGOr9nZswZadyeTGmtTrWtbmhtsMw2hzLex+eSSv
-	 jiSfSuPoe34x9bbnhvmvOfFOfqSKaWZ08AFF+aYsONSIQ3wMbP6UINqpIY0yBMdG4rRSC
-	 cUsZZR4viB8pPEg5euANiKHstBoszXhzknRReZo4uzSZmPCiOJ4Ce+Ie+Qc6CzOWlOWXQ
-	 1wEeQ7aXfggFcypzpsvhnlc/iyYUX1VfEtapQhsDJL4Y5OWa8IIDhuSC6gR6OtmTcCQ==
+	t=1796382935;
+	b=12g0B7q4I5GnTKkEMY5FOAlsYFKPazekVoQDmsP5c7MZQNnGp/1Ofw8QZb0kAOEC6vqX
+	 etlK78zht758wCMbfrcmzm7XlGjVulmWdD4IMkNsSMYBcFv7Tu4vSjA5n1+kgZkb4ywu0
+	 PXssn9CIfkzNH6vDzPwoXJsbAu0Sga7rHtp+V5dUBxMGk8lUO7EU+kJEcTuaaDdYh/1mL
+	 XQljtffkClT4p2cIpyS3+5cKvl+E5O+IV3fXSuXJs0qFEYGD2Jq6HLvE1FpqPcq1sY6kr
+	 lvZW5pI6dEH5N7SOIZDNdNo3ho7VrOiyRbse6IteI+i3m2fZUWO55llyiOzpKt4j5jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382935;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q/k2rQT4D+t1YKC+Di9NoVETSrQG8caDrS50rM7OD1E=;
-	b=joWYUzh0GRh1wmEhfnn0PnbWeHCdhDHWDv5HdaUp8PcDkfQjlrPSC2RzVqwpCzINERBF
-	 /jg3Ttx9yDbT2ihwnmNypTPv5utE2K+ATP5/aLpJ9LvPbnFIBXzOC4x4VF6XpqxbxqQh3
-	 aJYztyuKaWZF4bwj8dPqUVpcEbpa5m2Zb4+cvjPhukUcWmcZW6sXz/1vTdnYg+/MPqy+z
-	 4D5Sy1j+qNiSxdvpmGCaZS0wPEUK8RcswW80NxfVFzn2nq5ah7CE5z8NU5m3b2PWtqTL+
-	 c80+7bogf/4f8ZgnFIbpBAApcNOCBjCymC4D/QdYmNXXc0aJfBEdRyho5qasxm4U7Tg==
+	bh=pENKIs1EWEG6KwgaY64xh4Ziazzo6WpPVrX4AlWGP9o=;
+	b=3blTcSuZphByvE/PvYU6A1A6kAFRJRIweAATQiKRjWOJwqxdSdvcWsqaODGsUDmRfPaD
+	 PwBMr/G9FO+ZPMVtPCA0698tkqal5iCy2tLvVzLpsYgrX1y1DsIgKNDvQ18aVAr2UaTde
+	 nezSsK/wKsYg9JwpJZswKR3PCAUw/+3y8/kELqk8DPFIDfjlzh5e2iwKfB1jlHcA1cDi0
+	 bPyM6hmF5yRvvN9cQelTp82Ze2COYVyKpqwKRWP+SwYjHSp09z9NITAszKGLJXO6u9RJr
+	 JBbcf4Ze05R5/PYe92HrnX7dPxYBxERZkpQd8qB9bRjrJa5rzS7/3IRqf5k/iMncLCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DJT7rnvm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdiqKq2Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA3E3606A32C;
-	Fri,  4 Dec 2026 11:15:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956AB606A322;
+	Fri,  4 Dec 2026 11:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DJT7rnvm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33EA1F000C2;
-	Fri,  4 Dec 2026 11:15:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdiqKq2Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 817871F00934;
+	Fri,  4 Dec 2026 11:15:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382932;
-	bh=q/k2rQT4D+t1YKC+Di9NoVETSrQG8caDrS50rM7OD1E=;
+	s=korg; t=1796382935;
+	bh=pENKIs1EWEG6KwgaY64xh4Ziazzo6WpPVrX4AlWGP9o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DJT7rnvmgYt8Vn3n+L9AoVxo8IKoVU+d1GiKpi+l6/U9um5AGIu1ZKxdkBhJbPuST
-	 0Xhd+A+mENCCNv/fGaX+A3E/x2BuKSIbnsEyv/Ni4cNwI4icHlLbfav2lqFQ3A64ZA
-	 AVEFe4gTSTdGe7rWOzNPi8nPuYme3b4eCWYm5sG0=
+	b=sdiqKq2YLEKJXbrDkc9Ifwf/XI6GCU/jvnnC7UNdC2aCiTbjxymXJLPfrB6r7yrwa
+	 jxI8SyMIK1xPvHf6V/90o3nhYuQYM62SiM9kE0tzmCvZQb4NFGKSH305RIMhgcInNM
+	 scnMRMGjV+2xMiS0VKb37Fhn4wopUCNRQYhc/nyQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Abhiraj Dutta <abhirajdutta7@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.18 628/703] ALSA: hda/realtek: Add quirk for HP Spectre x360 2-in-1 Laptop 16-f2xxx
-Date: Fri,  4 Dec 2026 19:08:47 +0900
-Message-ID: <20261204100644.495740320@linuxfoundation.org>
+	Adam Kim <adamkim@microsoft.com>,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 655/703] smb: client: fix busy dentry and inode on unmount from late oplock break
+Date: Fri,  4 Dec 2026 19:09:14 +0900
+Message-ID: <20261204100645.206682522@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,66 +69,133 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Abhiraj Dutta <abhirajdutta7@gmail.com>
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-commit e30ec632e1f0e1fb92b3f0d727f5bc0c00ada6eb upstream.
+[ Upstream commit a10ec8dba77799a0460a4b3dfcac040ac452a325 ]
 
-The HP Spectre x360 16-f2xxx (SSID 103c:891e) has the same speaker
-problem as the 14-eu0xxx and 16-aa0xxx: the BIOS marks the treble
-speaker pin 0x14 as unconnected, so only the bass speakers on 0x17
-play. The mute and mic-mute LEDs don't work either.
+During unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq
+before waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O
+requests to finish their cleanup_work in cifs_free_request().
 
-Use the existing EU0XXX pin fixup and chain ALC245_FIXUP_HP_X360_MUTE_LEDS.
-The mute LED is on COEF 0x0b bits 2-3 and the mic-mute LED on GPIO2
-(active low), which is what that fixup already handles. Unlike the
-16-aa0xxx, the bass speaker amp works without toggling GPIO0, so the
-EU0XXX variant is enough.
+While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
+referenced by an in-flight request (req->cfile) still has cfile->count >= 1
+and remains on tcon->openFileList. If the SMB server sends a lease or
+oplock break for that file during this window, the demultiplex thread
+(cifsd) finds cfile on tcon->openFileList and calls
+cifs_queue_oplock_break(cfile), which takes a new reference on cfile and
+queues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was
+already flushed:
 
-Under SOF the PCI SSID on this machine reads as 103c:0000, so the entry
-is matched against the codec SSID.
+  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)
+  -----------------      ----------------       ------------------
+  cifs_kill_sb()
+  flush(cifsoplockd_wq)
+  flush(deferredclose_wq)
+  wait(outstanding_rreq)
+    [blocks: rreq == 1]
+                         SMB2 Lease Break
+                         finds cfile on list
+                         cifs_queue_oplock_break()
+                           queue(cifsoplockd_wq)
+                           cifsFileInfo_get(cfile)
+                           [cfile->count: 1 -> 2]
+                                                cifs_oplock_break()
+                                                  ihold(inode)
+                                                cifs_free_request()
+                                                  cifsFileInfo_put()
+                                                  [cfile->count: 2 -> 1]
+                                                  dec(outstanding_rreq)
+    [wakes: rreq == 0]
+  flush(serverclose_wq)
+  flush(fileinfo_put_wq)
+  kill_anon_super(sb)
+    -> generic_shutdown_super()
+       BUG: Dentry still in use (1)
+       VFS: Busy inodes after unmount!
 
-Tested on a 16-f2xxx: all four speakers play and both LEDs follow the
-mute state.
+Furthermore, cifs_oplock_break() itself holds the inode via ihold() after
+dropping cfile and may initiate writeback via filemap_fdatawrite(),
+spawning new netfs I/O requests.
 
+Fix this by counting queued oplock breaks in cifs_sb->outstanding_rreq
+from when cifs_queue_oplock_break() queues the work until
+cifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits
+for both in-flight I/O requests and any late oplock breaks to complete.
+
+Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
 Cc: stable@vger.kernel.org
-Signed-off-by: Abhiraj Dutta <abhirajdutta7@gmail.com>
-Link: https://patch.msgid.link/20261122-hp-spectre-16-f2-quirk-v1-1-2011ef8986fb@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reported-by: Adam Kim <adamkim@microsoft.com>
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: adjusted CIFS_SB(cfile->dentry) to CIFS_SB(cfile->dentry->d_sb) and added a local cifs_sb variable in cifs_oplock_break(), which lacks one in this tree. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/hda/codecs/realtek/alc269.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/smb/client/cifsfs.c |   10 +++++-----
+ fs/smb/client/file.c   |    3 +++
+ fs/smb/client/misc.c   |    6 +++++-
+ 3 files changed, 13 insertions(+), 6 deletions(-)
 
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4029,6 +4029,7 @@ enum {
- 	ALC256_FIXUP_HEADPHONE_AMP_VOL,
- 	ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX,
- 	ALC245_FIXUP_HP_SPECTRE_X360_16_AA0XXX,
-+	ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX,
- 	ALC245_FIXUP_HP_ZBOOK_FIREFLY_G12A,
- 	ALC285_FIXUP_ASUS_GA403U,
- 	ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC,
-@@ -6533,6 +6534,12 @@ static const struct hda_fixup alc269_fix
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc245_fixup_hp_spectre_x360_16_aa0xxx,
- 	},
-+	[ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc245_fixup_hp_spectre_x360_eu0xxx,
-+		.chained = true,
-+		.chain_id = ALC245_FIXUP_HP_X360_MUTE_LEDS
-+	},
- 	[ALC245_FIXUP_HP_ZBOOK_FIREFLY_G12A] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc245_fixup_hp_zbook_firefly_g12a,
-@@ -7007,6 +7014,7 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x103c, 0x8902, "HP OMEN 16", ALC285_FIXUP_HP_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x890e, "HP 255 G8 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x8919, "HP Pavilion Aero Laptop 13-be0xxx", ALC287_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x891e, "HP Spectre x360 2-in-1 Laptop 16-f2xxx", ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX),
- 	SND_PCI_QUIRK(0x103c, 0x896d, "HP ZBook Firefly 16 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x896e, "HP EliteBook x360 830 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8971, "HP EliteBook 830 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -344,11 +344,11 @@ static void cifs_kill_sb(struct super_bl
+ 		flush_workqueue(deferredclose_wq);
+ 
+ 		/*
+-		 * Wait for all in-flight netfs I/O requests to finish their
+-		 * cleanup_work so that any cifsFileInfo final puts they queue
+-		 * to fileinfo_put_wq/serverclose_wq have been queued, then
+-		 * drain the workqueue so the cfile dentry refs are dropped to
+-		 * avoid the busy dentry warning.
++		 * Wait for all in-flight netfs I/O requests and oplock breaks
++		 * to finish so that any cifsFileInfo final puts they queue to
++		 * fileinfo_put_wq/serverclose_wq have been queued, then drain
++		 * the workqueue so the cfile dentry refs are dropped to avoid
++		 * the busy dentry warning.
+ 		 */
+ 		wait_var_event(&cifs_sb->outstanding_rreq,
+ 			       !atomic_read(&cifs_sb->outstanding_rreq));
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -3340,6 +3340,7 @@ void cifs_oplock_break(struct work_struc
+ 						  oplock_break);
+ 	struct inode *inode = d_inode(cfile->dentry);
+ 	struct cifsInodeInfo *cinode = CIFS_I(inode);
++	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
+ 	struct cifs_tcon *tcon;
+ 	struct TCP_Server_Info *server;
+ 	struct tcon_link *tlink;
+@@ -3432,6 +3433,8 @@ oplock_break_ack:
+ out:
+ 	cifs_done_oplock_break(cinode);
+ 	iput(inode);
++	if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
++		wake_up_var(&cifs_sb->outstanding_rreq);
+ }
+ 
+ static int cifs_swap_activate(struct swap_info_struct *sis,
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -653,6 +653,8 @@ void cifs_put_writer(struct cifsInodeInf
+  */
+ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
+ {
++	struct cifs_sb_info *cifs_sb = CIFS_SB(cfile->dentry->d_sb);
++
+ 	/*
+ 	 * Bump the handle refcount now while we hold the
+ 	 * open_file_lock to enforce the validity of it for the oplock
+@@ -661,8 +663,10 @@ void cifs_queue_oplock_break(struct cifs
+ 	 *
+ 	 * Only take a reference if the work is actually queued.
+ 	 */
+-	if (queue_work(cifsoplockd_wq, &cfile->oplock_break))
++	if (queue_work(cifsoplockd_wq, &cfile->oplock_break)) {
+ 		cifsFileInfo_get(cfile);
++		atomic_inc(&cifs_sb->outstanding_rreq);
++	}
+ }
+ 
+ void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
 
 
