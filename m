@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389056;
-	b=q5D12q/9k0tGuUpAvgHeicC+7VYyTyfdihsNRyJMyNHgUSiLRic87Ib82rePMtuEZXLM
-	 GJ3c/PcCTbDP3dFAmk63GS6MyN9UkaSg5Bw0Kg/t8aKLZ5kcJBALLHhQk+KFn109mtcBi
-	 QuRvuWmvMQtryEchjNaeWStXI1Ea1R9wtmsaw8AV4rdSvyXWVS6zueeOudIFk+wVjXO7/
-	 bF/B4mpJ4vWcV/JVOX9kKscY85FN6MhytgZeje21s6WdiZXodN74h6H/VV53liOKjHIuA
-	 Dabt1wu6FPqoN8NzLsYhcCnDd2e1fgaClG6++9Ubo/ObHLFPnFsr7oSOWv4nO4SL4vA==
+	t=1796389061;
+	b=LBdyp64E8kf+aKe0x3ONwmSN8vk1ddOTWhnHeJN17ljeWlAe/Sz5C0IYKk8HX8N/O5Po
+	 AwHZgCFKNuXY/VQm5/vokGhELcUNaE7aOj/vQjKLkUbAJOat7mXmIiQ88BqqMZizw/0z2
+	 1aFR9LWt0RW6AQnTl1cWRMbJUJ6WKGgkZ59bkh+DPVM8M8tdVzCobY82+QpeMxE7Z6stH
+	 2eczP/764uavTPtKChYIa34QWYcZv3Zvz6UZ72QJ1eBRpQAAUzOScnT7bJ/el8rg7rL1i
+	 vFK+BAHBMYeDLqHH3SyVdLl2ZHNjiAlroXysmShLPdCAoRbfDoF+sWireldmMX2ix9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389061;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AJ4/E3KNHWKCswX/3w3MXg1fsbhoR/u3pWArlG/PYh0=;
-	b=vxjI2aJPBlOHN79OB07Eowlv/Js2R4YdT4eHeur5HDWd9Jw1W4Yh5iwYn7QQpE4upbDV
-	 dPYe5IOMmC1MuHawYugR4RD45Q/zQv0SYL2hvZG8FIzADBm8gUhKvxn3pvi8xBg7RD47o
-	 r+ezxx6oPxOTloqLdB53ADChkMrUHdRc7yunHQ0Q1IwvczhAzkXYbn469WyIaiLw8KCbx
-	 wPthwb3n2aFRfvmPCzZaOtwQi3FA4DdyVTBvoaSVja42Jsxm7uYOHyK/cojG988WVdIgl
-	 YHl5vhFVJBJkAxeAWgwCclzav1eCmnaz+feyGZwRx6Wyb7L3RVeFCdYR/l2juzfdoGg==
+	bh=hm/cxwsgufwNDCDXPA4aeL01TPB2ZSTPNKxeHZ5BS4c=;
+	b=q6TDEW5LwpDH8Gy2hvaAmstoRXhrIWFtkZ5folvJI9se7bhxCneVVk9fL2hSezMNXdEU
+	 Bkow2xZQ/IjusPGQS6FE9zttZZpZL1fPq+mMDKyfQJz9xRvNhLxROT2jqYP4rxbXtQ9me
+	 004yA38BabR6dLKHLeCKeobTw5fa9WFPBl1zEb+lYeG1EYMFBJaY6nO1hZ+VZzFkdG8t1
+	 4qj2tH8SIxr4iG3J0WhYhKCOae+c8kezIz99Y1h4tN2ABt1v9ZTJhRGXWUNtsnz0Fqmg7
+	 yy4iFVNrNwCosoVfq/YLEiYxs8304NmD8RwKJWxZU66CkgsKHmNJbYNNgp9Kk7PsWWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TyfRjtOR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uu45MJxc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579E4606A322;
-	Fri,  4 Dec 2026 12:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E53C606A33C;
+	Fri,  4 Dec 2026 12:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TyfRjtOR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC12B1F00934;
-	Fri,  4 Dec 2026 12:57:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uu45MJxc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9F441F0093B;
+	Fri,  4 Dec 2026 12:57:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389056;
-	bh=AJ4/E3KNHWKCswX/3w3MXg1fsbhoR/u3pWArlG/PYh0=;
+	s=korg; t=1796389061;
+	bh=hm/cxwsgufwNDCDXPA4aeL01TPB2ZSTPNKxeHZ5BS4c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TyfRjtORYXEp0BwVStnoLdTPfm91J7qy35yQYLvh5IpPA7CQUSMhpv0pws69XNjwa
-	 ykmzwzECXUajL03WBWT/PpV8LXaAuJ0bXGz+rYG6DprcWdSMXhMUomXY4e4tjWGICe
-	 nes/ZWxRbQK5lHC7YlxJonXPF7CM4x5cGBiM0DCw=
+	b=uu45MJxcjX6CDyjGjh8v2FWbhIbJ1iQd4ohy/LL+ODgX6xrcYTXoXU8LuqQttODdN
+	 XfsgFLQXT0bNzbq891RbYDLIiS1tnCzPNywnj/hlNMxd6UVkfrTua8Q2PxFMw0V3km
+	 MmdGqHA7raQVWhHCk1voSGVP7VHVr4VRcM62WVvw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Lew <quic_clew@quicinc.com>,
-	Sarannya Sasikumar <quic_sarannya@quicinc.com>,
-	Simon Horman <horms@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0843/1059] net: qrtr: ns: Ignore ENODEV failures in ns
-Date: Fri,  4 Dec 2026 19:06:14 +0900
-Message-ID: <20261204100705.871581451@linuxfoundation.org>
+Subject: [PATCH 6.1 0853/1059] tun: flush uc and mc addresses in TUNSETLINK
+Date: Fri,  4 Dec 2026 19:06:24 +0900
+Message-ID: <20261204100706.121830025@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,91 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Lew <quic_clew@quicinc.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 404dbd26322f50c8123bf5bff9a409356889035f ]
+[ Upstream commit 5677cf0e039b3cabf79d5aa10facbdb54aea93c6 ]
 
-Ignore the ENODEV failures returned by kernel_sendmsg(). These errors
-indicate that either the local port has been closed or the remote has
-gone down. Neither of these scenarios are fatal and will eventually be
-handled through packets that are later queued on the control port.
+TUNSETLINK changes dev->type and dev->addr_len, but leaves
+dev->uc and dev->mc untouched.
 
-Signed-off-by: Chris Lew <quic_clew@quicinc.com>
-Signed-off-by: Sarannya Sasikumar <quic_sarannya@quicinc.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://lore.kernel.org/r/20240612063156.1377210-1-quic_sarannya@quicinc.com
+Entries added with the old addr_len stay in lists and rb-trees
+that are now searched and dumped with the new addr_len.
+
+When addr_len grows (eg ARPHRD_NONE -> ARPHRD_IP6GRE), dumps like
+/proc/net/dev_mcast and RTM_GETMULTICAST expose bytes of
+netdev_hw_addr that were never initialized.
+
+bonding and team already call dev_uc_flush() and dev_mc_flush()
+between NETDEV_PRE_TYPE_CHANGE and the type change. Do the same
+in tun, but only when addr_len changes: if it does not, existing
+entries are still valid and there is no reason to drop them.
+
+Fixes: cca8ea3b05c9 ("net: tun: set tun->dev->addr_len during TUNSETLINK processing")
+Link: https://lore.kernel.org/netdev/20261116024056.1274402-1-bsdhenrymartin@gmail.com/
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261118125443.1137177-1-edumazet@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Stable-dep-of: d5b89d55a322 ("net: qrtr: ns: keep notifying local servers after a failed send")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/qrtr/ns.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ drivers/net/tun.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
-index 4df5f0a9b7419..60d2f6da24010 100644
---- a/net/qrtr/ns.c
-+++ b/net/qrtr/ns.c
-@@ -151,8 +151,8 @@ static int service_announce_new(struct sockaddr_qrtr *dest,
- 	return kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
- }
- 
--static int service_announce_del(struct sockaddr_qrtr *dest,
--				struct qrtr_server *srv)
-+static void service_announce_del(struct sockaddr_qrtr *dest,
-+				 struct qrtr_server *srv)
- {
- 	struct qrtr_ctrl_pkt pkt;
- 	struct msghdr msg = { };
-@@ -176,10 +176,10 @@ static int service_announce_del(struct sockaddr_qrtr *dest,
- 	msg.msg_namelen = sizeof(*dest);
- 
- 	ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--	if (ret < 0)
-+	if (ret < 0 && ret != -ENODEV)
- 		pr_err("failed to announce del service\n");
- 
--	return ret;
-+	return;
- }
- 
- static void lookup_notify(struct sockaddr_qrtr *to, struct qrtr_server *srv,
-@@ -207,7 +207,7 @@ static void lookup_notify(struct sockaddr_qrtr *to, struct qrtr_server *srv,
- 	msg.msg_namelen = sizeof(*to);
- 
- 	ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--	if (ret < 0)
-+	if (ret < 0 && ret != -ENODEV)
- 		pr_err("failed to send lookup notification\n");
- }
- 
-@@ -226,6 +226,9 @@ static int announce_servers(struct sockaddr_qrtr *sq)
- 	xa_for_each(&node->servers, index, srv) {
- 		ret = service_announce_new(sq, srv);
- 		if (ret < 0) {
-+			if (ret == -ENODEV)
-+				continue;
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index b03628642c2c2..bf6703191b295 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3255,6 +3255,8 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 			   (unsigned short)arg == ARPHRD_6LOWPAN) {
+ 			ret = -EINVAL;
+ 		} else {
++			unsigned char addr_len = tun_get_addr_len(arg);
 +
- 			pr_err("failed to announce new service\n");
- 			return ret;
- 		}
-@@ -400,7 +403,7 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
- 		msg.msg_namelen = sizeof(sq);
- 
- 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--		if (ret < 0) {
-+		if (ret < 0 && ret != -ENODEV) {
- 			pr_err("failed to send bye cmd\n");
- 			goto delete_node;
- 		}
-@@ -484,7 +487,7 @@ static int ctrl_cmd_del_client(struct sockaddr_qrtr *from,
- 		msg.msg_namelen = sizeof(sq);
- 
- 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--		if (ret < 0) {
-+		if (ret < 0 && ret != -ENODEV) {
- 			pr_err("failed to send del client cmd\n");
- 			return ret;
- 		}
+ 			ret = call_netdevice_notifiers(NETDEV_PRE_TYPE_CHANGE,
+ 						       tun->dev);
+ 			ret = notifier_to_errno(ret);
+@@ -3263,8 +3265,13 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 					   "Refused to change device type\n");
+ 				break;
+ 			}
++			/* Addresses were added with the old dev->addr_len. */
++			if (addr_len != tun->dev->addr_len) {
++				dev_uc_flush(tun->dev);
++				dev_mc_flush(tun->dev);
++			}
+ 			tun->dev->type = (int) arg;
+-			tun->dev->addr_len = tun_get_addr_len(tun->dev->type);
++			tun->dev->addr_len = addr_len;
+ 			netif_info(tun, drv, tun->dev, "linktype set to %d\n",
+ 				   tun->dev->type);
+ 			call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE,
 -- 
 2.53.0
 
