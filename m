@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382812;
-	b=kC6sOwo1ZUHOzG92NRFQKpUdEnBd3za9rgX8pmxdsSfcjOPDyaHFmOZjmXwrBhJtGUFP
-	 G6Zlk4LizgGMAC73i8XId3Euk2t3XoH+aiWpxTYZH2Jr4jJfqAJ/RmoCKOFq6iwd+skP4
-	 2d830jwZPT5+z+JMXAJei9Q7KFjq+Vv4U/ZVoG1EGhlx7RJCRqGqFeh/r2hd0Siy1AGuN
-	 I7fsAPU4fco2uRXg/kOX0DC2MBOWNYmAyWg/m2kYdQpvFEpCOwwIpnhMefqAne1EDw6pW
-	 0GjQ+y6XOaGHbYHgtAXvfPkGjeQy/y+uFUlE4h4uVML9zHmp1lxRBMzXFo8QXuqZIfg==
+	t=1796382815;
+	b=OeuXKdFDkMoF60iL5U87m4QLM83e4u9psKEgBz5GG7vhKxj1HH4NZov/fzmLCT6Zmk4I
+	 JxfNLYIhlqQQuz6zA85dgUNIK0WoPBJ1jO6IJx2cGNBfy5kVgo85geuGo6mgf2XVouhlX
+	 F+vjF8px0dW2htORlrC1WB5puxGFaeY05aPr0GhQEzArn7nLAOzzQTiiGBW8GS1HgPnX1
+	 jS4l+hhbTPsOeSR1IsLftJNC/kB0WoXsfb/C7w2MTBI+TOC9oAbFzvgAykdzXopkK9cQS
+	 TYUpgwwX9K0R+dd0FKXoV+6hU8M6CE1xiAjJnT7YnwhyGQj8XpSD2WzaLSHMhqNfHKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382815;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6zDQexoEgFBTnjeReP5htS8Y0yANohP4RE03Ueetj+Y=;
-	b=XO0Ri0a+O+pFLa8soZtgNayeVmbiTE5ZDQACJnj1JxIgpi4IDXSoiLoRE1oq2LWVW2g2
-	 qEzeCwik6JX1yXTabfRW+tEnkhPlNCelRUQHrhmFPGWU87cEdsMAivkdoCCfdoS3IigwG
-	 c/XvVbptvt+vuFag56LzPON20hcUW4HkHNdlu1MjlFQx2Z5omFcwMl/d+9TEKpGTX5dgj
-	 j2nebWwqunPxm8YWQf949hb9buaolXsKLI10X/56ebG+ab5VRj8POulP8UqJdWBhMi2vQ
-	 hMCLbsqta3XQxF7Jxcf7R8sWIksqIShN5NgXcCrEzuy6HaIrFpgkV6lRG0+iVAkQBXg==
+	bh=j70jOhOA8LsjC1leTInVvE2qjrVARVL25ayJYhu5bx0=;
+	b=1GjCGLJmUGGRIPJl5QH4bTM6n63zyDcaWZOHFlT1cyjtfRhcAOD+RwCfvJuwdg7PdkOA
+	 ZJjhILPoSoxOkxwli89Ig89ojKEelnyQsfAsjbZ7YMT29bxIjQ88pajNBWvbyulqMBHqi
+	 fl6DxcZ1AU7ulR6tYUku3Q1TLoS2k0F9D7pmz1Ymhzc1wzDnmNTZcs1c72gW7iZ+nuhaY
+	 emQXaVIwu+Jbwm6mO2jcq/T2QxEN2ixqkd5cIRjvT6z7KX+i1KBGBnQW5g8G5hXpCcrnz
+	 E5lj9jHcsC0NxTlgtt91DInwdspgzV7NlIs3SAYLmp2c3YrZxnFI1GDJwxDgEWlmxTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7rHOiVo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FNa05R81;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA161606A682;
-	Fri,  4 Dec 2026 11:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13685606A681;
+	Fri,  4 Dec 2026 11:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7rHOiVo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015811F00931;
-	Fri,  4 Dec 2026 11:13:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FNa05R81
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C351E1F000C2;
+	Fri,  4 Dec 2026 11:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382811;
-	bh=6zDQexoEgFBTnjeReP5htS8Y0yANohP4RE03Ueetj+Y=;
+	s=korg; t=1796382814;
+	bh=j70jOhOA8LsjC1leTInVvE2qjrVARVL25ayJYhu5bx0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I7rHOiVo2Q93erOWcvDU6bJpoNwJ8EuVJbLMqRoGJB3WDgm7q4pJksjbR8R2yscv/
-	 OZqOWPBUYin7TyYw4/eL2fTzlnDQtkTp+1UM+8vgsMAelYcHt5c5cIVyNDV6mOXIVX
-	 wMWe1m2TVlFeGHAL3nxG+YyPh2/1EDWOjSsz9460=
+	b=FNa05R81LpeGRrmC1yccfxD5zAGHc91/240GC51E4qg0fA9D9QlT2gF0Xk5AKMYVf
+	 ndjZihHWqdW+QtIEHJj4mp5dQ10KhDKW1DAz8lMVLMT6ppa1Py63J6J55krvBoTAyw
+	 mVJBdgVFBgvul5FAmaoET1opTectJTUtuChrTfP4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 609/703] mm/gup: limit pagecache folio refcount when grabbing references
-Date: Fri,  4 Dec 2026 19:08:28 +0900
-Message-ID: <20261204100643.974599862@linuxfoundation.org>
+Subject: [PATCH 6.18 610/703] ipv6: Remove FIB6_EXCEPTION_BUCKET_FLUSHED.
+Date: Fri,  4 Dec 2026 19:08:29 +0900
+Message-ID: <20261204100644.000504311@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,138 +69,143 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-commit 2d9bcd380585abc436f055fbb618b34f98882004 upstream.
+[ Upstream commit c66d93e68728cfb5f40b40d0f24129d7768faf43 ]
 
-Let's add __folio_ref_count_over_limit() checks in fast and slow GUP
-before acquiring additional references or pins.
+The FIB6_EXCEPTION_BUCKET_FLUSHED logic has been dead since added.
 
-Keep it simple and use the check for all folio types.
+Commit 0346ec2f080b ("ipv6: Prevent rt6_insert_exception() for
+dying fib6_info.") restored the original race protection in
+rt6_insert_exception() by reusing fib6_info.fib6_destroying.
 
-Also propagate try_grab_folio() errors when grabbing additional
-references in __get_user_pages() and in memfd_pin_folios(), so hitting
-the limit returns -ENOMEM instead of -EFAULT and -EINVAL, respectively.
+The flag now prevents two races for per-cpu and exception routes.
 
-Keep the existing invalid-refcount warnings.
+Let's remove FIB6_EXCEPTION_BUCKET_FLUSHED and set fib6_destroying
+in fib6_purge_rt().
 
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-5-ad3deef0bd23@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260926033355.3295550-1-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/mm.h | 11 +++++------
- mm/gup.c           | 32 +++++++++++++++++++++-----------
- 2 files changed, 26 insertions(+), 17 deletions(-)
+ net/ipv6/ip6_fib.c | 14 +++++++-------
+ net/ipv6/route.c   | 45 ---------------------------------------------
+ 2 files changed, 7 insertions(+), 52 deletions(-)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index e089fd3875f8e..d69c8e942eabf 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -1490,6 +1490,9 @@ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
-  * to pagecache folios (!hugetlb), either before acquiring references or
-  * afterwards with rollback if the operation is refused.
-  *
-+ * Also required when pinning folios without a dedicated pincount that use
-+ * GUP_PIN_COUNTING_BIAS.
-+ *
-  * Checking other folios does no harm.
-  *
-  * This check is an approximation; we leave some headroom such that concurrent
-@@ -2119,12 +2122,8 @@ static inline bool folio_maybe_dma_pinned(struct folio *folio)
- 		return atomic_read(&folio->_pincount) > 0;
+diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+index 0ec46c65ee0b5..5914d050252ba 100644
+--- a/net/ipv6/ip6_fib.c
++++ b/net/ipv6/ip6_fib.c
+@@ -1043,12 +1043,6 @@ static int fib6_nh_drop_pcpu_from(struct fib6_nh *nh, void *_arg)
  
- 	/*
--	 * folio_ref_count() is signed. If that refcount overflows, then
--	 * folio_ref_count() returns a negative value, and callers will avoid
--	 * further incrementing the refcount.
--	 *
--	 * Here, for that overflow case, use the sign bit to count a little
--	 * bit higher via unsigned math, and thus still get an accurate result.
-+	 * Use unsigned math so even an unexpected negative refcount is
-+	 * treated as possibly pinned.
- 	 */
- 	return ((unsigned int)folio_ref_count(folio)) >=
- 		GUP_PIN_COUNTING_BIAS;
-diff --git a/mm/gup.c b/mm/gup.c
-index f74fe4b17d017..72fc72115f3ef 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -74,10 +74,14 @@ static inline void sanity_check_pinned_pages(struct page **pages,
- static inline struct folio *try_get_folio(struct page *page, int refs)
+ static void fib6_drop_pcpu_from(struct fib6_info *f6i)
  {
- 	struct folio *folio;
-+	int ref_count;
- 
- retry:
- 	folio = page_folio(page);
--	if (WARN_ON_ONCE(folio_ref_count(folio) < 0))
-+	ref_count = folio_ref_count(folio);
-+	if (WARN_ON_ONCE(ref_count < 0))
-+		return NULL;
-+	if (unlikely(__folio_ref_count_over_limit(folio, ref_count)))
- 		return NULL;
- 	if (unlikely(!folio_ref_try_add(folio, refs)))
- 		return NULL;
-@@ -140,7 +144,13 @@ static void gup_put_folio(struct folio *folio, int refs, unsigned int flags)
- int __must_check try_grab_folio(struct folio *folio, int refs,
- 				unsigned int flags)
+-	/* Make sure rt6_make_pcpu_route() wont add other percpu routes
+-	 * while we are cleaning them here.
+-	 */
+-	f6i->fib6_destroying = 1;
+-	mb(); /* paired with the cmpxchg() in rt6_make_pcpu_route() */
+-
+ 	if (f6i->nh) {
+ 		rcu_read_lock();
+ 		nexthop_for_each_fib6_nh(f6i->nh, fib6_nh_drop_pcpu_from, f6i);
+@@ -1066,7 +1060,13 @@ static void fib6_purge_rt(struct fib6_info *rt, struct fib6_node *fn,
  {
--	if (WARN_ON_ONCE(folio_ref_count(folio) <= 0))
-+	const int ref_count = folio_ref_count(folio);
+ 	struct fib6_table *table = rt->fib6_table;
+ 
+-	/* Flush all cached dst in exception table */
++	/* Make sure rt6_make_pcpu_route() / rt6_insert_exception()
++	 * will not add other percpu / exception routes after cleaning
++	 * them up in __fib6_drop_pcpu_from() / rt6_flush_exceptions().
++	 */
++	rt->fib6_destroying = 1;
++	mb(); /* paired with the cmpxchg() in rt6_make_pcpu_route() */
 +
-+	if (WARN_ON_ONCE(ref_count <= 0))
-+		return -ENOMEM;
-+
-+	if ((flags & (FOLL_GET | FOLL_PIN)) &&
-+	    unlikely(__folio_ref_count_over_limit(folio, ref_count)))
- 		return -ENOMEM;
+ 	fib6_drop_pcpu_from(rt);
+ 	rt6_flush_exceptions(rt);
  
- 	if (unlikely(!(flags & FOLL_PCI_P2PDMA) && folio_is_pci_p2pdma(folio)))
-@@ -1482,17 +1492,17 @@ static long __get_user_pages(struct mm_struct *mm,
- 				struct folio *folio = page_folio(page);
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 9ea43498a1b3f..013b9a52df7d9 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -1674,13 +1674,6 @@ static unsigned int fib6_mtu(const struct fib6_result *res)
+ 	return mtu - lwtunnel_headroom(nh->fib_nh_lws, mtu);
+ }
  
- 				/*
--				 * Since we already hold refcount on the
--				 * large folio, this should never fail.
-+				 * Grabbing more references can fail once we
-+				 * hit folio refcount limits.
- 				 */
--				if (try_grab_folio(folio, page_increm - 1,
--						   gup_flags)) {
-+				ret = try_grab_folio(folio, page_increm - 1,
-+						     gup_flags);
-+				if (ret) {
- 					/*
--					 * Release the 1st page ref if the
--					 * folio is problematic, fail hard.
-+					 * Release the folio reference we
-+					 * already took.
- 					 */
- 					gup_put_folio(folio, 1, gup_flags);
--					ret = -EFAULT;
- 					goto out;
- 				}
- 			}
-@@ -3541,10 +3551,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 					break;
- 				}
+-#define FIB6_EXCEPTION_BUCKET_FLUSHED  0x1UL
+-
+-/* used when the flushed bit is not relevant, only access to the bucket
+- * (ie., all bucket users except rt6_insert_exception);
+- *
+- * called under rcu lock; sometimes called with rt6_exception_lock held
+- */
+ static
+ struct rt6_exception_bucket *fib6_nh_get_excptn_bucket(const struct fib6_nh *nh,
+ 						       spinlock_t *lock)
+@@ -1693,40 +1686,9 @@ struct rt6_exception_bucket *fib6_nh_get_excptn_bucket(const struct fib6_nh *nh,
+ 	else
+ 		bucket = rcu_dereference(nh->rt6i_exception_bucket);
  
--				if (try_grab_folio(folio, 1, FOLL_PIN)) {
-+				ret = try_grab_folio(folio, 1, FOLL_PIN);
-+				if (ret) {
- 					folio_unlock(folio);
- 					folio_batch_release(&fbatch);
--					ret = -EINVAL;
- 					goto err;
- 				}
+-	/* remove bucket flushed bit if set */
+-	if (bucket) {
+-		unsigned long p = (unsigned long)bucket;
+-
+-		p &= ~FIB6_EXCEPTION_BUCKET_FLUSHED;
+-		bucket = (struct rt6_exception_bucket *)p;
+-	}
+-
+ 	return bucket;
+ }
  
+-static bool fib6_nh_excptn_bucket_flushed(struct rt6_exception_bucket *bucket)
+-{
+-	unsigned long p = (unsigned long)bucket;
+-
+-	return !!(p & FIB6_EXCEPTION_BUCKET_FLUSHED);
+-}
+-
+-/* called with rt6_exception_lock held */
+-static void fib6_nh_excptn_bucket_set_flushed(struct fib6_nh *nh,
+-					      spinlock_t *lock)
+-{
+-	struct rt6_exception_bucket *bucket;
+-	unsigned long p;
+-
+-	bucket = rcu_dereference_protected(nh->rt6i_exception_bucket,
+-					   lockdep_is_held(lock));
+-
+-	p = (unsigned long)bucket;
+-	p |= FIB6_EXCEPTION_BUCKET_FLUSHED;
+-	bucket = (struct rt6_exception_bucket *)p;
+-	rcu_assign_pointer(nh->rt6i_exception_bucket, bucket);
+-}
+-
+ static int rt6_insert_exception(struct rt6_info *nrt,
+ 				const struct fib6_result *res)
+ {
+@@ -1756,9 +1718,6 @@ static int rt6_insert_exception(struct rt6_info *nrt,
+ 			goto out;
+ 		}
+ 		rcu_assign_pointer(nh->rt6i_exception_bucket, bucket);
+-	} else if (fib6_nh_excptn_bucket_flushed(bucket)) {
+-		err = -EINVAL;
+-		goto out;
+ 	}
+ 
+ #ifdef CONFIG_IPV6_SUBTREES
+@@ -1829,10 +1788,6 @@ static void fib6_nh_flush_exceptions(struct fib6_nh *nh, struct fib6_info *from)
+ 	if (!bucket)
+ 		goto out;
+ 
+-	/* Prevent rt6_insert_exception() to recreate the bucket list */
+-	if (!from)
+-		fib6_nh_excptn_bucket_set_flushed(nh, &rt6_exception_lock);
+-
+ 	for (i = 0; i < FIB6_EXCEPTION_BUCKET_SIZE; i++) {
+ 		hlist_for_each_entry_safe(rt6_ex, tmp, &bucket->chain, hlist) {
+ 			if (!from ||
 -- 
 2.53.0
 
