@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389133;
-	b=WDkVBbAUtTArR2EBMMBscfGLR4F2YrLcZ0c61uyF5BpuTB/2UDEcPTY+jpm20czPB8HC
-	 +Ol2WMOdHB6IiajGjM3ann6TmPD5SpdM0SUlpuEMJif+JI3/lr8nnxkowenAymMCZeEfb
-	 Z4rXqVAqD+1wBNJdX6pABWtJu21QcCL1tItBXPTZ76R8VeVZB/H7SCTte01lcESLjgIhD
-	 m6xtJlqVfGmL1mz8bfRWdkTHd3vmxYYgwQfvQAuS9L4nxo7+5CaYwJmbmrwjE8NpKGZ2R
-	 EYRx9dAM+gW7lXEK+jEB1yC5UPZAxDuV7H2fhERinih4dSWsoA/oiwxdtXIPMtMkLlg==
+	t=1796389136;
+	b=SWdAglh4kkkuPGmO+FgHQgwNXGHyCea8f4wvsSe/kA0/KhK8D8SMJO4Ejmmv7dZRf8xM
+	 MUC4JDGDdx2XEfmp+wjTeLlS5i2ra/AZQlA/6WsiKlUMQWjNdhEKf0Erel777gkFohqQT
+	 JTx3xnzyTv+dGcBHO/ug/2PtiGWqgcNFsY9zgobfbY2UbBS4BkFH0uh4SuQKqMqRuKfbb
+	 Hz+JwDtTquwA0ue7bjO+ZVyr4M8GleQpKURWCpDd1ca27FoPAok8mvRK31Gx6gL/4Uy37
+	 cFnhCIBewLusA/xb0m7+0WQUjmNHSc+3E94+VJtQd71SQcPQIyClaYBpJW+Z0xNo70g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JmHZw0LXWyyn1EC/BBMpmU2CBozv/Xjbbh4cNC7CUcc=;
-	b=HTYg5DzkyBJuEx1kkj3cIDatK8GdD86sMI54Bd9rNoVMjsehTfzSlL1VgqQ8k8Fg+98/
-	 W7HSA/ooJeJKDiJ5vpzI+SkLSvXxts4+6SVMVMI2U4noHTLgGQVYw5DFE1wWTrjLKqRyt
-	 GN/Kszb2pHtUSCURmoBG2PAMVFM8GodGnoEhyHm/Of3DRmmBQnqbvWAQ8E3m7bBDIPbbH
-	 1Nu4EaMtEtigGZ1MJesK0ljUqqQBINQpYTA+GmVnbe3sGkxGbLoxBKJbNAUQP7VWwHKlj
-	 q9yqTDoB8SGTpqBkjy5oX5bfR99NmO3TKHcMusHMQZ8pJV35ErUkltwIgbGgyjhwDYQ==
+	bh=/C633VMoM6uB4LNfR2X76EOiJTGA8cclbiuAtX4zIC8=;
+	b=E8Dov5+kzt8TJnWjzeo0WwctiBCOC9Ag9OE28eZIFLQT2ZP4mjfMyxgIfrKrGnR9EiLD
+	 2gCEKuQVo2Lzbrl7H8mOzBp+Ps3FFfeeRG7g+sjZib5POES4GLnl1hiGS5L5Gvw8odyKh
+	 ZQt/f0OzvHC4WrS0O3ol7BBb83DX7zRFj4BW3nf5U1PrIl4EmWDVBK4eX5OvmjCucXcWt
+	 ek8TyeQFuxxfNiicMDpU+ZrjrV1DIfki4AK4WkINKZRS9is3ZqQoFXANNMKxJAxyv2AFI
+	 6GQ9c2g2id/Q7RsuyDy3o+z+fNGywbQG7KaBzLd1lPE2+tqVjOATL2TX2qubZaXzmYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CfXDEgK+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fYMKMj4C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD58606A32C;
-	Fri,  4 Dec 2026 12:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873B1606A32C;
+	Fri,  4 Dec 2026 12:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CfXDEgK+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68661F00936;
-	Fri,  4 Dec 2026 12:58:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fYMKMj4C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 847931F00936;
+	Fri,  4 Dec 2026 12:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389133;
-	bh=JmHZw0LXWyyn1EC/BBMpmU2CBozv/Xjbbh4cNC7CUcc=;
+	s=korg; t=1796389136;
+	bh=/C633VMoM6uB4LNfR2X76EOiJTGA8cclbiuAtX4zIC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CfXDEgK+ql0hx9UmxEZVfyfGKibAxx7qnkBzv7xODOhhS/GXEZ16pexF6B3mwzPQO
-	 IplQ/J74Gy6G61HeOol8Mw/G90bSbUlmrduhWanOh2+mmO74e3YCe0pffcUejRTkAf
-	 IQXCQpnWiWcwvfwiN0QUwJznyh0fbwWstCSvfhwk=
+	b=fYMKMj4CDuHAkASrVWEgAqiJX6aUhyKr1YNziRaVIqtQHIF5KgoJxl9Cds9objz1Y
+	 25EEYqToGwGBMReNc/UbjKHbLA6cwxgc+NMJECwABmoFBBYsxGq7Ft/U+pBmWLgifn
+	 XjLsbxRCvvZR20zoCHY53AlzacTWhAIHigGMd9xo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Nicolai Buchwitz <nb@tipi-net.de>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0876/1059] net: bcmgenet: reset the Rx discard count with the ring
-Date: Fri,  4 Dec 2026 19:06:47 +0900
-Message-ID: <20261204100706.704391065@linuxfoundation.org>
+Subject: [PATCH 6.1 0877/1059] net: systemport: restart DIM from the default profile on start
+Date: Fri,  4 Dec 2026 19:06:48 +0900
+Message-ID: <20261204100706.731161607@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,37 +70,68 @@ Content-Transfer-Encoding: 8bit
 
 From: Nicolai Buchwitz <nb@tipi-net.de>
 
-[ Upstream commit e99faa3a16209ea5d0b83cc58b64785efd2d9045 ]
+[ Upstream commit 8e428e263fa4fd3a752db8d9e1e584307f446aae ]
 
-Ring init clears the hardware discard counter but not
-ring->old_discards. Discards after an ifdown and ifup or a resume are
-then missing from rx_missed. On a CM4, after an ifdown and ifup, 3666
-discards showed up as 0 in rx_missed.
+A close or suspend can cancel the pending profile work and leave DIM in
+DIM_APPLY_NEW_PROFILE, where net_dim() does nothing. Adaptive coalescing
+then stays stuck after the next open or resume. The poll also calls
+net_dim() after napi_complete_done(), so it can queue new work after
+napi_disable() has returned.
 
-Reset old_discards together with the ring.
+Run net_dim() before completing NAPI. Reset the DIM state on start and
+begin from the default profile, which is what
+bcm_sysport_init_rx_coalesce() programs.
 
-Fixes: d26ea6cc48da ("net: bcmgenet: collect Rx discarded packet count")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Fixes: b6e0e875421e ("net: systemport: Implement adaptive interrupt coalescing")
 Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/genet/bcmgenet.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/broadcom/bcmsysport.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 34ec41d900577..86ce09a0880d7 100644
---- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-+++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -2731,6 +2731,8 @@ static int bcmgenet_init_rx_ring(struct bcmgenet_priv *priv,
- 	ring->read_ptr = start_ptr;
- 	ring->cb_ptr = start_ptr;
- 	ring->end_ptr = end_ptr - 1;
-+	/* Zeroing RDMA_PROD_INDEX below also clears the discard counter */
-+	ring->old_discards = 0;
+diff --git a/drivers/net/ethernet/broadcom/bcmsysport.c b/drivers/net/ethernet/broadcom/bcmsysport.c
+index c9e6a3583f2aa..790050a93662e 100644
+--- a/drivers/net/ethernet/broadcom/bcmsysport.c
++++ b/drivers/net/ethernet/broadcom/bcmsysport.c
+@@ -1035,18 +1035,19 @@ static int bcm_sysport_poll(struct napi_struct *napi, int budget)
+ 	else
+ 		rdma_writel(priv, priv->rx_c_index << 16, RDMA_CONS_INDEX);
  
- 	ret = bcmgenet_alloc_rx_buffers(priv, ring);
- 	if (ret)
+-	if (work_done < budget) {
+-		napi_complete_done(napi, work_done);
+-		/* re-enable RX interrupts */
+-		intrl2_0_mask_clear(priv, INTRL2_0_RDMA_MBDONE);
+-	}
+-
++	/* net_dim() can queue work, so run it while NAPI is still owned */
+ 	if (priv->dim.use_dim) {
+ 		dim_update_sample(priv->dim.event_ctr, priv->dim.packets,
+ 				  priv->dim.bytes, &dim_sample);
+ 		net_dim(&priv->dim.dim, dim_sample);
+ 	}
+ 
++	if (work_done < budget) {
++		napi_complete_done(napi, work_done);
++		/* re-enable RX interrupts */
++		intrl2_0_mask_clear(priv, INTRL2_0_RDMA_MBDONE);
++	}
++
+ 	return work_done;
+ }
+ 
+@@ -1475,8 +1476,11 @@ static void bcm_sysport_init_dim(struct bcm_sysport_priv *priv,
+ {
+ 	struct bcm_sysport_net_dim *dim = &priv->dim;
+ 
++	memset(&dim->dim, 0, sizeof(dim->dim));
+ 	INIT_WORK(&dim->dim.work, cb);
+ 	dim->dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
++	/* Match the profile bcm_sysport_init_rx_coalesce() programs */
++	dim->dim.profile_ix = NET_DIM_DEF_PROFILE_EQE;
+ 	dim->event_ctr = 0;
+ 	dim->packets = 0;
+ 	dim->bytes = 0;
 -- 
 2.53.0
 
