@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387445;
-	b=DwT5pRwH8B3u5Nvm6TaHtOcMUaOMx7DyUCCaEwD5XDCEa6Pr6pBx1e5MVhVY1VmiNrVg
-	 OLoM21e3SGVmSpPdjRRRv6DxvH3zOLFRN2hVD2d5waxjf9HrTaAXAU7fS3eAqMHiMamvH
-	 NSsqQGsUfgeK4zqp86m4j3fZuUgbUPzWN8yz7CuBe0LyhAJImgW5midGvqAtFWcvUb/V/
-	 psRZIyQ1eNOco559BVvWXRBjrJIHqpsNWTrkzRyyh0eJQVmqfdU0jyIqIbXLqbk3YGQ2J
-	 dm4jx5d0bypa6NaqpeXNPyn6t4aWzoOocv+UicF6rUhtblNV1jILZkbcB3Ofki5gPcg==
+	t=1796387447;
+	b=0ySdt9jEZNHi12x8kDwo6n5W0vkZ39JwaOMzC21+nnwq6746McQaRKsHzNYJ8H0EPabs
+	 qWYKjRzOI3hrP0yllb2IFg9v5poOuVcQHqwv2y9aIBiDKQU/ZzhmTNduNaG2xobTgL5K+
+	 BOi/ho0qTeuoZxyGqy08RQ+gcboYVxU40M7RyccMl93a4tzuR/sorUjJ/9UsM02JLLLYs
+	 Yk8wt/0hA1NNE6Ip05awEZmxi4Feb5gYSS9OIkbZaUKMklPSwEe9QuhLJvPuxdeM1rcaL
+	 oLEyOeFztYTJqTTEufQIQ7DqjmDarznv+5mrYJhbHWAU0zVCZXql5fsX8fM08dpiQGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387447;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qxQVp+YTvQ2I1WlNjY6KqG1Qd1ytuuFIVeiz9x2aXXo=;
-	b=fqd/Q54VX25spGoy+LRjbjOFHFp08ynbSwz4w5Uh2asW2V8DTovy6wXLpLdU/E0ovBbR
-	 KxPKS7x0bPTJ2bnpfpKPoJ936/47rzXbTSN6vawqUPZzyCxFbI3Ve3WIoWiDKe+ckfv3n
-	 Szi8eZn//Jq8FyZfTlFeGL3lNgPMaHl1X4iAG6Nvz6QFnyzKhCM/IcecEnx6AaptssmBv
-	 obsTfhOqWA14WrdlDVHg9uHffzNNGB6GpgE7fnMmEBuZJrUopDTx2Qz6sN41sGUHDtESB
-	 B8eNvJo3gQLenHCOcgnlGFIBfV2occmoST0rybEWlqTrghiSjmncwgM6o7gOtQBf5hw==
+	bh=MOktdbGE3ww6m0Z7I61fIsO3WJVA0NulXy7EOnHP/yk=;
+	b=ZAu9ugkZz+VtGmLItaeIIfJ2Zy6KG+ucbMJKFK3Ih0K6+DkHmXcwWl5wyVhgfw22WBKe
+	 AHUGaK44sqCeTQUpTQAHS8BYBUCEL8HRmrqOK4BOSgi4u9+BUGpxCuECSFX6mqp8afmAg
+	 Wt7bk68+Iu1Yvz219Yr1QpCrFxhwXxS/nTNnMcFxRL3SE5Q5n7t0Sz9T4evvV+Bf3IwiF
+	 /WnKPWbbaOTXLAcBTDJf6vmKKyWyi1vMRVzNmbGa9HvmU/SWPNs4wlDNyc3TJKqLq3Gew
+	 NY9rSLzqKnbtJr0IqV+gHr7hPeKa8WW32l4HOfenTGEs742mNoDXaPtHsvvsfARlTtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OTSCJD92;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKMgncQK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF184606A32C;
-	Fri,  4 Dec 2026 12:30:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757A8606A32C;
+	Fri,  4 Dec 2026 12:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OTSCJD92
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 938D31F000CE;
-	Fri,  4 Dec 2026 12:30:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKMgncQK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06491F000C2;
+	Fri,  4 Dec 2026 12:30:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387445;
-	bh=qxQVp+YTvQ2I1WlNjY6KqG1Qd1ytuuFIVeiz9x2aXXo=;
+	s=korg; t=1796387447;
+	bh=MOktdbGE3ww6m0Z7I61fIsO3WJVA0NulXy7EOnHP/yk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OTSCJD92v8Cy9eRNwSkI6S6ULFXwMSAJZPfZqaZUiFbWqdA8XCZHcGRpt1QMr1SRT
-	 Pu1g1QZ+27gQmm8MO8VSkrO8WfGHKvG6Vb6114VHNwVpcjr/HHkf4FZKFCbZltaYUl
-	 R3GN2D234UWTrwpPM/vVxONO992626fRNo+bmoUY=
+	b=pKMgncQKuNm0SGd4ZbpeS/KCx0ndrlZIh/t6RwYyToPq3YKSjTW6fizQ9/ce3+d7R
+	 aNB7UjYTNY6ab5BTqTdTybIGUYvdb+xDpw+zb2bPohZrL2qThmvkmZw+h+9uzGa3i8
+	 AGFOzmW1w8XelXguSh0jPnpIYTjQw1g/mENbWuto=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
+	Darren Carreras <carrerasdarren@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0247/1059] inet: frags: bound the wmem charge of the socket completing a reassembly
-Date: Fri,  4 Dec 2026 18:56:18 +0900
-Message-ID: <20261204100650.672531338@linuxfoundation.org>
+Subject: [PATCH 6.1 0248/1059] libbpf: Avoid overflow in BTF.ext bounds check
+Date: Fri,  4 Dec 2026 18:56:19 +0900
+Message-ID: <20261204100650.697709765@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,265 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Darren Carreras <carrerasdarren@gmail.com>
 
-[ Upstream commit b71c101bbb9814d163c00234d43c41f0a17907d4 ]
+[ Upstream commit e40f61a31688898e7cf81e91074a42f805883e4d ]
 
-When a socket owned fragment completes a reassembly queue,
-inet_frag_reasm_prepare() and inet_frag_reasm_finish() charge the
-truesize of all other fragments to its sk_wmem_alloc. These fragments
-were orphaned when queued, and might have been sent by someone else,
-for instance padded TUN packets.
+A malformed BTF.ext subsection length in an ELF input can wrap the
+pointer addition used by btf_ext_parse_sec_info() on 32-bit builds. The
+wrapped pointer passes the bounds check and parsing then reads beyond the
+copied BTF.ext data.
 
-Commit 3ae20e4697eb ("inet: frags: limit the truesize of a reassembly
-queue") bounds this charge to INT_MAX / 2 per queue, but a socket can
-complete several queues while the reassembled skbs are still alive,
-for instance held in a qdisc. sk_wmem_alloc can then go past INT_MAX,
-refcount_add() saturates it with a WARN, and the socket is leaked.
+Ensure the header fits in the copied data, then validate the subsection
+offset and length with subtraction before forming its pointer.
 
-This is reachable from an unprivileged user/network namespace, by
-raising ipfrag_high_thresh.
-
-Refuse the reassembly if the charge would push sk_wmem_alloc above
-2 * sk_sndbuf, the bound ip_append_data() uses, plus 4MB of slack for
-fragments inflated by a refragmentation with a small MTU, and never
-above INT_MAX / 2. The cap matters for tun sockets, which use
-sk_sndbuf = INT_MAX, and whose skbs are still owned when act_ct or
-openvswitch reassemble them at ingress.
-
-Several queues can complete at the same time on different cpus for
-the same socket, so the charge is reserved with a cmpxchg() loop in
-inet_frag_reasm_prepare(), before it modifies the queue, and settled
-in inet_frag_reasm_finish(). Move the size checks of ip_frag_reasm(),
-ip6_frag_reasm() and nf_ct_frag6_reasm() before
-inet_frag_reasm_prepare(), using the first fragment which becomes the
-head, so that a successful inet_frag_reasm_prepare() is always followed
-by inet_frag_reasm_finish(). All callers already kill the queue when
-inet_frag_reasm_prepare() returns NULL.
-
-Found by code inspection (AI review), not reproduced.
-
-Fixes: 18685451fc4e ("inet: inet_defrag: prevent sk release while still in use")
-Reported-by: Paolo Abeni <pabeni@redhat.com>
-Closes: https://lore.kernel.org/netdev/24feda7d-ae49-45af-9596-2cc5f149f28e@redhat.com/
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261104122927.1033747-1-edumazet@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: adjusted the IPv6 payload_len expression to this branch's older form, using the first fragment's data minus network header instead of skb_network_offset(), in both reassembly paths. ]
+Fixes: ae4ab4b4117d ("btf: expose API to work with raw btf_ext data")
+Closes: https://issues.oss-fuzz.com/issues/477315119
+Signed-off-by: Darren Carreras <carrerasdarren@gmail.com>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/bpf/20260813-b4-libbpf-v6-send-20260813-v6-1-56be61c52758@gmail.com
+[ sashal: Moved the info pointer and comment below the new bounds check, and kept the older function name, with the comment placed on the declaration originally. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/inet_fragment.c                | 61 ++++++++++++++++++++++---
- net/ipv4/ip_fragment.c                  | 13 ++++--
- net/ipv6/netfilter/nf_conntrack_reasm.c | 14 ++++--
- net/ipv6/reassembly.c                   | 14 ++++--
- 4 files changed, 80 insertions(+), 22 deletions(-)
+ tools/lib/bpf/btf.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index ba1e851257002..b126b4a96f896 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -17,6 +17,7 @@
- #include <linux/rtnetlink.h>
- #include <linux/slab.h>
- #include <linux/rhashtable.h>
-+#include <linux/sizes.h>
- 
- #include <net/sock.h>
- #include <net/inet_frag.h>
-@@ -454,6 +455,43 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
- }
- EXPORT_SYMBOL(inet_frag_queue_insert);
- 
-+/* When a socket owned fragment completes a queue, the truesize of all
-+ * other fragments is charged to its sk_wmem_alloc, although they were
-+ * orphaned when queued and possibly sent by someone else.
-+ * Bound this like ip_append_data() bounds the memory a socket can
-+ * allocate (2 * sk_sndbuf), plus slack for fragments inflated by a
-+ * refragmentation using a small MTU. Otherwise, several reassembled skbs
-+ * alive at the same time can saturate sk_wmem_alloc, and leak the socket.
-+ *
-+ * Several queues can complete at the same time for the same socket,
-+ * and some sockets (tun) use sk_sndbuf = INT_MAX. The charge is reserved
-+ * with a cmpxchg() loop, a refcount_t has no helper for this.
-+ */
-+#define INET_FRAG_WMEM_SLACK	SZ_4M
-+
-+static bool inet_frag_wmem_reserve(struct sock *sk, unsigned int charge)
-+{
-+	u64 limit = 2ULL * READ_ONCE(sk->sk_sndbuf) + INET_FRAG_WMEM_SLACK;
-+	int old = refcount_read(&sk->sk_wmem_alloc);
-+
-+	limit = min_t(u64, limit, INET_FRAG_MAX_TRUESIZE);
-+	do {
-+		if (old <= 0 || (u64)old + charge > limit)
-+			return false;
-+	} while (!atomic_try_cmpxchg(&sk->sk_wmem_alloc.refs, &old,
-+				     old + charge));
-+
-+	return true;
-+}
-+
-+static void inet_frag_wmem_adjust(struct sock *sk, int delta)
-+{
-+	if (delta >= 0)
-+		refcount_add(delta, &sk->sk_wmem_alloc);
-+	else
-+		WARN_ON_ONCE(refcount_sub_and_test(-delta, &sk->sk_wmem_alloc));
-+}
-+
- void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
- 			      struct sk_buff *parent)
+diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+index df3f001dfeec7..8df51b51354eb 100644
+--- a/tools/lib/bpf/btf.c
++++ b/tools/lib/bpf/btf.c
+@@ -2657,9 +2657,8 @@ static int btf_ext_setup_info(struct btf_ext *btf_ext,
  {
-@@ -465,6 +503,11 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
- 	int delta;
+ 	const struct btf_ext_info_sec *sinfo;
+ 	struct btf_ext_info *ext_info;
+-	__u32 info_left, record_size;
++	__u32 data_left, info_left, record_size;
+ 	size_t sec_cnt = 0;
+-	/* The start of the info sec (including the __u32 record_size). */
+ 	void *info;
  
- 	if (sk && is_skb_wmem(skb)) {
-+		/* skb->truesize is already charged to sk, and is part of
-+		 * q->truesize. inet_frag_reasm_finish() settles the charge.
-+		 */
-+		if (!inet_frag_wmem_reserve(sk, q->truesize - skb->truesize))
-+			return NULL;
- 		/* TX: skb->sk might have been passed as argument to
- 		 * dst->output and must remain valid until tx completes.
- 		 *
-@@ -542,17 +585,18 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
- 
- out_restore_sk:
- 	if (orig_truesize) {
--		int ts_delta = head->truesize - orig_truesize;
--
- 		/* if this reassembled skb is fragmented later,
- 		 * fraglist skbs will get skb->sk assigned from head->sk,
- 		 * and each frag skb will be released via sock_wfree.
--		 *
--		 * Update sk_wmem_alloc.
- 		 */
- 		head->sk = sk;
- 		head->destructor = destructor;
--		refcount_add(ts_delta, &sk->sk_wmem_alloc);
-+		/* On failure, head stays in the queue and will be freed
-+		 * with the queue: only charge its truesize.
-+		 */
-+		if (!nextp)
-+			inet_frag_wmem_adjust(sk, (int)head->truesize -
-+						  (int)q->truesize);
+ 	if (ext_sec->len == 0)
+@@ -2671,15 +2670,20 @@ static int btf_ext_setup_info(struct btf_ext *btf_ext,
+ 		return -EINVAL;
  	}
  
- 	return nextp;
-@@ -563,7 +607,6 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q, struct sk_buff *head,
- 			    void *reasm_data, bool try_coalesce)
- {
- 	struct sock *sk = is_skb_wmem(head) ? head->sk : NULL;
--	const unsigned int head_truesize = head->truesize;
- 	struct sk_buff **nextp = reasm_data;
- 	struct rb_node *rbn;
- 	struct sk_buff *fp;
-@@ -628,8 +671,12 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q, struct sk_buff *head,
- 	head->tstamp = q->stamp;
- 	head->mono_delivery_time = q->mono_delivery_time;
+-	info = btf_ext->data + btf_ext->hdr->hdr_len + ext_sec->off;
+-	info_left = ext_sec->len;
++	if (btf_ext->hdr->hdr_len > btf_ext->data_size)
++		return -EINVAL;
  
-+	/* After inet_frag_reasm_prepare(), q->truesize is charged to sk.
-+	 * sum_truesize also includes what it added (skb_unclone() and
-+	 * frag_list clone).
-+	 */
- 	if (sk)
--		refcount_add(sum_truesize - head_truesize, &sk->sk_wmem_alloc);
-+		inet_frag_wmem_adjust(sk, sum_truesize - (int)q->truesize);
- }
- EXPORT_SYMBOL(inet_frag_reasm_finish);
- 
-diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index e50740dfe0092..b862c6eeedd9b 100644
---- a/net/ipv4/ip_fragment.c
-+++ b/net/ipv4/ip_fragment.c
-@@ -425,16 +425,19 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
- 		goto out_fail;
+-	if (btf_ext->data + btf_ext->data_size < info + ext_sec->len) {
++	data_left = btf_ext->data_size - btf_ext->hdr->hdr_len;
++	if (ext_sec->off > data_left || ext_sec->len > data_left - ext_sec->off) {
+ 		pr_debug("%s section (off:%u len:%u) is beyond the end of the ELF section .BTF.ext\n",
+ 			 ext_sec->desc, ext_sec->off, ext_sec->len);
+ 		return -EINVAL;
  	}
  
-+	/* Check the size on the first fragment, which will become the head:
-+	 * inet_frag_reasm_finish() must follow inet_frag_reasm_prepare().
-+	 */
-+	len = ip_hdrlen(skb_rb_first(&qp->q.rb_fragments)) + qp->q.len;
-+	err = -E2BIG;
-+	if (len > 65535)
-+		goto out_oversize;
++	/* The start of the info sec (including the __u32 record_size). */
++	info = btf_ext->data + btf_ext->hdr->hdr_len + ext_sec->off;
++	info_left = ext_sec->len;
 +
- 	/* Make the one we just received the head. */
- 	reasm_data = inet_frag_reasm_prepare(&qp->q, skb, prev_tail);
- 	if (!reasm_data)
- 		goto out_nomem;
- 
--	len = ip_hdrlen(skb) + qp->q.len;
--	err = -E2BIG;
--	if (len > 65535)
--		goto out_oversize;
--
- 	inet_frag_reasm_finish(&qp->q, skb, reasm_data,
- 			       ip_frag_coalesce_ok(qp));
- 
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 357e7b3768633..64f9696e7227c 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -327,11 +327,11 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 	if (unlikely(ecn == 0xff))
- 		goto err;
- 
--	reasm_data = inet_frag_reasm_prepare(&fq->q, skb, prev_tail);
--	if (!reasm_data)
--		goto err;
--
--	payload_len = ((skb->data - skb_network_header(skb)) -
-+	/* Check the size on the first fragment, which will become the head:
-+	 * inet_frag_reasm_finish() must follow inet_frag_reasm_prepare().
-+	 */
-+	payload_len = ((skb_rb_first(&fq->q.rb_fragments)->data -
-+			skb_network_header(skb_rb_first(&fq->q.rb_fragments))) -
- 		       sizeof(struct ipv6hdr) + fq->q.len -
- 		       sizeof(struct frag_hdr));
- 	if (payload_len > IPV6_MAXPLEN) {
-@@ -340,6 +340,10 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 		goto err;
- 	}
- 
-+	reasm_data = inet_frag_reasm_prepare(&fq->q, skb, prev_tail);
-+	if (!reasm_data)
-+		goto err;
-+
- 	/* We have to remove fragment header from datagram and to relocate
- 	 * header in order to calculate ICV correctly. */
- 	skb_network_header(skb)[fq->nhoffset] = skb_transport_header(skb)[0];
-diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index fc9babcd94517..ffcb36690ffdb 100644
---- a/net/ipv6/reassembly.c
-+++ b/net/ipv6/reassembly.c
-@@ -264,16 +264,20 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 	if (unlikely(ecn == 0xff))
- 		goto out_fail;
- 
--	reasm_data = inet_frag_reasm_prepare(&fq->q, skb, prev_tail);
--	if (!reasm_data)
--		goto out_oom;
--
--	payload_len = ((skb->data - skb_network_header(skb)) -
-+	/* Check the size on the first fragment, which will become the head:
-+	 * inet_frag_reasm_finish() must follow inet_frag_reasm_prepare().
-+	 */
-+	payload_len = ((skb_rb_first(&fq->q.rb_fragments)->data -
-+			skb_network_header(skb_rb_first(&fq->q.rb_fragments))) -
- 		       sizeof(struct ipv6hdr) + fq->q.len -
- 		       sizeof(struct frag_hdr));
- 	if (payload_len > IPV6_MAXPLEN)
- 		goto out_oversize;
- 
-+	reasm_data = inet_frag_reasm_prepare(&fq->q, skb, prev_tail);
-+	if (!reasm_data)
-+		goto out_oom;
-+
- 	/* We have to remove fragment header from datagram and to relocate
- 	 * header in order to calculate ICV correctly. */
- 	nhoff = fq->nhoffset;
+ 	/* At least a record size */
+ 	if (info_left < sizeof(__u32)) {
+ 		pr_debug(".BTF.ext %s record size not found\n", ext_sec->desc);
 -- 
 2.53.0
 
