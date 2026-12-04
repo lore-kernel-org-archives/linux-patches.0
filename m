@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389215;
-	b=Dln/SWdnnDElWdyGOuj3RHONWe42hixZlW0qaPykeraqaGFVQDDIR5jc03F71r+7KatE
-	 HKdqgWyStJkhT7iXXAyoY9qW0gEKQ1Uayx9zwHySEMuzTJaVZimQoGz1HbaiUP6iWgIjc
-	 wqb2deWd/5TgWw0jzoJPqNhBzDg2LQl8UB4+kwIe5s9edPtSsScYg4j7jXajxU2XKr72D
-	 OcxQIg9i4Ga7j6FHvqGVFZpHO9eDeJNYTZY7J+6FvDk4HK8f3KYjrvpISoqJaTpcvqmnt
-	 K+6IzWWc854zh/VkpI3Fr6eZo38LjBY7TvYe8/OE1aglSBmhbCNQCj1EMCCSl2h5oCQ==
+	t=1796389218;
+	b=uYl0kWOmgM7B9Mxz0ZuFu68vRi+B1/3je3SElmNcBxsEDAa0QV+8Mnc3HLzOiC1FPg+F
+	 CTp51WUzS1nywzJ70lYYxO1NQPl3V4FuWlTNcq6+kxwP2fBCVfhupuNwPnt6EmiyCAE/b
+	 Em4ewEJZviRl87299vKOpvFaZttDqJDlv0E+Modl4SiFVHWAHwK8u7BA45iOVaqs8iaQu
+	 aOZxNygptxcmxCkU+frJdoGSWlQexykmlKEzhgdf2dFy/btNUINvZ+zjkOJUGpVX6DESE
+	 b2OZ11A8XQ2uVE+ARpkE0iktPLIA3dGbV69Y0cgm/aCKZZWavojAIFOrCNYvVjwDfAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z5H3baxSQgOZ/52pgvY+FOQ7SvuHwty4gZRc5k28s6o=;
-	b=WJIBnGl0we+wEb1pHYZXXGdJBCsm/m4+rSVPPc2T1ct+nZHHtGad8rjKIcGgDjr6RQIK
-	 j0Hfva+Jxl9HJszQWJox+aajcSRMssKZj5a54g4hJ36Uid9nxgKrHtopQhtJ8kJSr+/vj
-	 mONhlpm3nXTJizJogucuL13gQac9MFAT8sR2bUjKDODuS9KgfQDoD4ymjHkkS1IdRvHDP
-	 ziKs9RtE6p0sy6xWeFMvJkUM/n0Qlg7GbRV6F0lXeJTULr58hUrVMzx71j+zVBVB3KlPR
-	 DEkjazLIcC4Qa6nqXzNl9jRHVun7QBdYbtwW8nMMa3Bxt/He2P9ezycIHEjIVHtioiw==
+	bh=NlRvHQf1E8AXTKdfH6k2X8oD0o7sqpXg0NUHaenk/Vs=;
+	b=GhBRdhVmR6OcjKsGHkrXFpcNF6lqBMSEwhTRJX0mEvnf2nsbFOu++Tt70aDO1eoEbnrv
+	 ZX+IU4aINaujZeYBl3nO+kJ+xev1UnARuROfnQ1xHGlQ9Af6nsI5OA5MozQDKQE1xMMUp
+	 aYfcKU0wI5gx2pPQm18c/9nDuktvQLD1Rj7/SzNdTm1ySXC8kmrm6MAj+0+0AbU+Mp1x7
+	 l83YvvH5y6P4TyzFgof6422H98JracB2TRKx5Zc+L4FWjLbBCTiPFKAj/8/hZvWs3JRom
+	 mcpN9V/FZwM/tUo7PHeaVuzNmkcWKDDYxSfFZdLk8TGKD1GzukVtg6nQjV1GctceFtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCRipCk8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LRKlgEXl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E1A606A32D;
-	Fri,  4 Dec 2026 13:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6497606A681;
+	Fri,  4 Dec 2026 13:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCRipCk8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BE341F000CE;
-	Fri,  4 Dec 2026 13:00:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LRKlgEXl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E851F00A02;
+	Fri,  4 Dec 2026 13:00:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389215;
-	bh=Z5H3baxSQgOZ/52pgvY+FOQ7SvuHwty4gZRc5k28s6o=;
+	s=korg; t=1796389217;
+	bh=NlRvHQf1E8AXTKdfH6k2X8oD0o7sqpXg0NUHaenk/Vs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zCRipCk80OM9vawHAvvCdjeVLo5mg669aGmAG5kXwZtrTEozst9Llc6lS2HVqla43
-	 NhE84sTFbAYzKWYMfXkt7DjhHDEk6YN3q/0DBcwtwpKoLBysI0QvoHI0TPjT/b3vKM
-	 dHnLVCUBLUDZzeiDXd3nfv21Q18S5cXZAnNUSjVM=
+	b=LRKlgEXlZ7dp/dTxGlW3ZSKEQMP4fscb8WIekCd9xDZyM1LwL9MknQGgIfaVIAvSK
+	 HGaYHfyEMYHFiyGYWS3dH5cqNbSjnQCaJp/ie5RZy7dpFAVHEnsJzG1xmEosK1pp9o
+	 qBVTAccvL2tYxZwZxhqY/GCQdBwt7g7AyBbyAYFw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Subject: [PATCH 6.1 0908/1059] drm/vmwgfx: avoid underflow when stripping short GuestInfo replies
-Date: Fri,  4 Dec 2026 19:07:19 +0900
-Message-ID: <20261204100707.538392124@linuxfoundation.org>
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>,
+	Zack Rusin <zack.rusin@broadcom.com>
+Subject: [PATCH 6.1 0909/1059] drm/vmwgfx: do not hand the embedded sg_table to the PRIME core
+Date: Fri,  4 Dec 2026 19:07:20 +0900
+Message-ID: <20261204100707.563939179@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,44 +67,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 
-commit 05ee42f3dd5484415fac587d0efb8fe846b74c2c upstream.
+commit 030e6d11d3e5eb7328f7a3e8177737a4b1c30654 upstream.
 
-vmw_host_get_guestinfo subtracts the two-byte reply prefix using
-max(reply_len - 2, (size_t)0). Since reply_len is unsigned, a one-byte
-reply wraps to SIZE_MAX instead of being clamped to zero. The subsequent
-copy can read past the host reply allocation.
+vmw_gem_object_get_sg_table() returns vmw_tt->vsgt.sgt when the buffer
+object has already been DMA mapped.  vmw_ttm_map_dma() sets that field
+to &vmw_tt->sgt, which is a member embedded inside the struct
+vmw_ttm_tt allocation and not a table of its own.
 
-Theoretically malformed host reply can reach this path when the driver
-queries the GuestInfo parameter used to enable VKMS.
+The core owns whatever .get_sg_table returns.  drm_gem_map_dma_buf()
+takes the table and drm_gem_unmap_dma_buf() destroys it in full:
 
-Check the reply length before subtracting the prefix so short replies
-produce an empty payload and cannot cause an out-of-bounds read.
+	dma_unmap_sgtable(attach->dev, sgt, dir, DMA_ATTR_SKIP_CPU_SYNC);
+	sg_free_table(sgt);
+	kfree(sgt);
 
-Sashiko reported this while reviewing the i386 hypercall changes.
+Both are ops of drm_gem_prime_dmabuf_ops, so the core ends up calling
+kfree() on &vmw_tt->sgt, which is not the start of an allocation.  The
+preceding sg_free_table() also destroys a scatterlist that vmwgfx still
+considers its own and frees again from vmw_ttm_unmap_dma().
 
-Fixes: 89da76fde68d ("drm/vmwgfx: Add VMWare host messaging capability")
+drm_gem_unmap_dma_buf() runs from dma_buf_detach(), including the
+importer's error path, so a failed import is enough to reach it:
+exporting a bound buffer with DRM_IOCTL_PRIME_HANDLE_TO_FD and
+importing it on a second DRM device with DRM_IOCTL_PRIME_FD_TO_HANDLE
+is sufficient.  Both ioctls are DRM_RENDER_ALLOW.
+
+Observed on 6.12.101 with KASAN, as uid 65534:
+
+  BUG: KASAN: invalid-free in drm_gem_unmap_dma_buf+0xb3/0xf0
+  Free of addr ffff888008290450 by task poc_mm04_sgtabl/321
+  CPU: 1 UID: 65534 PID: 321 Comm: poc_mm04_sgtabl Not tainted 6.12.101 #4
+   kasan_report_invalid_free+0x94/0xc0
+   check_slab_allocation+0x116/0x120
+   kfree+0x103/0x360
+   drm_gem_unmap_dma_buf+0xb3/0xf0
+   dma_buf_detach+0x165/0x510
+   drm_gem_prime_import_dev+0x33e/0x430
+  which belongs to the cache kmalloc-192 of size 192
+  The buggy address is located 80 bytes inside of
+   144-byte region [ffff888008290400, ffff888008290490)
+
+80 is offsetof(struct vmw_ttm_tt, sgt) and 144 is sizeof(struct
+vmw_ttm_tt), which identifies the freed pointer as the embedded member.
+
+Always return a table the core can own, as the other drivers do.
+Reusing the cached representation would require copying it into a
+freshly allocated sg_table, never returning the alias.
+
+Fixes: 8afa13a0583f ("drm/vmwgfx: Implement DRIVER_GEM")
 Cc: stable@vger.kernel.org
-Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
+Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Link: https://patch.msgid.link/20261029215738.3010276-1-zack.rusin@broadcom.com
+Link: https://patch.msgid.link/20260923122601.438892-1-qwe.aldo@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_msg.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_gem.c |   11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-@@ -457,7 +457,7 @@ int vmw_host_get_guestinfo(const char *g
- 		/* Remove reply code, which are the first 2 characters of
- 		 * the reply
- 		 */
--		reply_len = max(reply_len - 2, (size_t) 0);
-+		reply_len = reply_len > 2 ? reply_len - 2 : 0;
- 		reply_len = min(reply_len, *length);
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
+@@ -97,10 +97,13 @@ static struct sg_table *vmw_gem_object_g
+ 	struct vmw_ttm_tt *vmw_tt =
+ 		container_of(bo->ttm, struct vmw_ttm_tt, dma_ttm);
  
- 		if (reply_len > 0)
+-	if (vmw_tt->vsgt.sgt)
+-		return vmw_tt->vsgt.sgt;
+-
+-	return drm_prime_pages_to_sg(obj->dev, vmw_tt->dma_ttm.pages, vmw_tt->dma_ttm.num_pages);
++	/*
++	 * Do not return &vmw_tt->sgt: the core owns what this returns and
++	 * drm_gem_unmap_dma_buf() sg_free_table()s and kfree()s it, but that
++	 * sg_table is embedded in the vmw_ttm_tt allocation.
++	 */
++	return drm_prime_pages_to_sg(obj->dev, vmw_tt->dma_ttm.pages,
++				     vmw_tt->dma_ttm.num_pages);
+ }
+ 
+ 
 
 
