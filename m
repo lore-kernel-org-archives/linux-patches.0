@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381920;
-	b=Ige7lNJjfH4QNZO6DBRC4tTgbgr9vBGZ0AXqbSgCfOgeF1w3ut/iuXvpZoEtwt+WCsu6
-	 +R9AE6NDRQ4OV3od1iIhCuUsmcviq0zSVY4sTWsalHzcDSd/FencqEtudKJ1CbdNKbu41
-	 V1gM7B65rsEYKurUi89NnilGW3FQtdBhWrDzWeHQXeqggyh8v6pg4wdvFihgwC4ABEoX9
-	 2PN/U83TSEN47TB22fjKgT9bItrLA5rF1G/6XJ5LqrBAZfjwazehuAFEd0/51Unx3msra
-	 h0mjkJjrHLiU1TOIDvLdcRNi4i9m4qwBjM7q3yf9TQlKjBGt3gSitsTS7cLNeEvm6bg==
+	t=1796381922;
+	b=0zvBHLZOwHV2bDT0J9slyPEC+RiY4ZX5dp+UGf6H4aANuoj7PUEcNuixv4w3AF5uUY/1
+	 rnMnvSq7cQtIASSQ+cHnWB6/3xm8YgIBK2Sp3KkaBq1QfO69OBv4NQEWjKE8OldIgM+rH
+	 qCW8pjLCEsfrijhJJazW4jtJVoHsfnhFh5dRM2PIxUVBCIo7poIGi7ibVFwvkSjheOK17
+	 H7+gXAWSA5zrggN2eoVD6FSAeMvzsexAtqD0gO5gbhtpVxJ6qm+tYfq6uXDmiCWRFD2Dk
+	 CiHFooYlPN9IvWXalSAAxdqCX+8tMB8OAgoA3A9ycMkZIB3KY/i9Q2PGU+QDB7WWM6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381922;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GjvaoCQHDwkdMCaQCVQLj2pD1Nogg80bhZ0Nzx9UH7w=;
-	b=jGrID3P2wSvsyoZ3MCMBqCjXtS7tGTnfdRuh4FwFBdkU7voSsSP+zOsOVhJjMKqbAoL5
-	 IOxMM0k07n4LY5CWFqEsZ2FM2R4s/ReodyUJ1JUuWdXKyq3O8LDp2oTIQ/p73P6yDoRoP
-	 /ta42dGKczw1UjIJ2SIfvxivmQTVN/CbDTIf92NS+O2C05WC53C8Z9cBhmIXDAuQZdEg0
-	 M7U3pmAEzA+hRtrQr34KPLgcEY2fuHfNlQIl40AQ/s0SDOG1SZq74UGz4zpahTUFN4RuL
-	 OxmL6FyFvvCJTSQ6unSwcBrS+6Nelplo3cTObdpTg9gjaR+50B1Sjd6rLHfBE1Pqxmw==
+	bh=2dFbnVX+XPcn0Mm3T9C0gJnQPYNZz5RBxaiDx/LjGpg=;
+	b=a4Ln2rV5kDlxiulxkxqM+vH+wNgwc8Rf9mRXSCjxgDEHml0Fj7wn54bxyjG+O+clpvn1
+	 73eVNHUMTGwMuYhzH1TZlcE/pDMMO71S7WnaxbZeEeH82ryXYYQTBW+c4EkuNpqokyG8i
+	 pibaDqBGMOjC1ihK9s/7V3SqCnHzFMgOCkvKrvmNJYh2/5WQNPnkhUdBoFP4xWT+93SZD
+	 53e3ONM1jkYZq/ovnRTF2LVErFQXJkek2vOii3QieahQYKgWL0jrPNh9kQzl7saud0axF
+	 V/gGhVdWNLNxu4i0DjgZEMNzhv62UcWeJn+GkB3eEdW89H24FEZSN+D0oTW6rjizkaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gytJpGDz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFKrOXm8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F82E606A322;
-	Fri,  4 Dec 2026 10:58:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF7E606A322;
+	Fri,  4 Dec 2026 10:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gytJpGDz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026A21F000C2;
-	Fri,  4 Dec 2026 10:58:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFKrOXm8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507231F00897;
+	Fri,  4 Dec 2026 10:58:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381920;
-	bh=GjvaoCQHDwkdMCaQCVQLj2pD1Nogg80bhZ0Nzx9UH7w=;
+	s=korg; t=1796381922;
+	bh=2dFbnVX+XPcn0Mm3T9C0gJnQPYNZz5RBxaiDx/LjGpg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gytJpGDzjOG94yavBxji37tojKXs1F5aZ4VIWRMWU/bjiSPF/I0xp3xqOrRCT2YF/
-	 DuLGmuKVdy/Pf2bMU9mg/ind+CVCilGsHLJ0s0Hzk9kvq8Uglo5p+Pk+Uy4LjuK4l4
-	 z7gKZAiVdcHvykSEOZJmLXbgizY2az9ieGtDsyO4=
+	b=eFKrOXm8APE4o7DQ4d27G8knv6zkPmXeNOlDNuveFi5bduRh9AtRL+kJnes6gdLxG
+	 MIDckmeQn6b3EeJlThiH+Zawxxq/+KlRmty5w5SOn4DNsuhXzWUmP+6zSxTdMIc7Z+
+	 n+LCfekFyaUD3pwuDYzJjK7Wll2fU6r2nEFyJb90=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Terrence Adams <tadamsjr@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 189/703] net: bcm4908_enet: order the TX ring index accesses
-Date: Fri,  4 Dec 2026 19:01:28 +0900
-Message-ID: <20261204100632.887794006@linuxfoundation.org>
+Subject: [PATCH 6.18 190/703] scsi: pm8001: Offset hardware queue index for MSI-X pre-vector
+Date: Fri,  4 Dec 2026 19:01:29 +0900
+Message-ID: <20261204100632.914690350@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,102 +69,152 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Terrence Adams <tadamsjr@google.com>
 
-[ Upstream commit ebe31472ad0a08e19a31a6647b99c6b51f90026c ]
+[ Upstream commit 3ad578b22f7a34a2391ca8910dfc931b01cc94f6 ]
 
-Since the TX interrupt was added, poll_tx() runs in its own NAPI and
-does not take the TX queue lock, so it and start_xmit() share the TX
-ring with only the two indexes between them. Nothing orders the
-accesses around those indexes:
+When MSI-X interrupt vectors are configured in pm8001_setup_msix(), the
+driver requests vector affinity with .pre_vectors = 1 to reserve Vector 0
+for non-affinitized housekeeping interrupts.
 
-- poll_tx() reads write_idx, then the descriptor and the slot. On arm64
-  the later loads may be satisfied first, so poll_tx() may see the new
-  write_idx together with the previous lap's descriptor, which has no
-  OWN, and the previous lap's slot. It would then unmap and free a
-  frame the DMA has not sent yet, or free the old skb a second time.
-- poll_tx() publishes read_idx once it is done with the slots it
-  freed, but that store is not ordered after its loads from those
-  slots, so start_xmit() may refill a slot before poll_tx() has read
-  it.
+blk_mq_map_hw_queues() maps hardware queues (hwq 0 to nr_hw_queues - 1)
+with an offset of 1, mapping hwq 0 to Vector 1, hwq 1 to Vector 2, etc.
 
-Publish each index with smp_store_release() and read the other side's
-index with smp_load_acquire() before touching the slots. start_xmit()
-now publishes write_idx right after the descriptor, before the MMIO
-write that kicks the DMA rather than after it, which narrows the window
-in which the DMA can complete a frame that poll_tx() cannot see yet.
+However, pm80xx_chip_get_q_index() retrieves the queue index directly from
+blk_mq_unique_tag_to_hwq(tag) without adding 1 for the pre-vector
+offset. Consequently, commands on hwq 0 are issued with responseQueue 0
+(firing unmanaged Vector 0 on CPU 0), while hwq k fires Vector k (the CPU
+affinitized to hwq k-1).
 
-Sashiko's review of the previous version of this series pointed this
-out; I have not seen it on the hardware.
+This results in 100% of I/O completion interrupts being delivered to the
+wrong CPU core, causing heavy cross-CPU IPIs, cache line bouncing, and
+increased kernel and IRQ CPU processing overhead.
 
-Fixes: 12bb508bfe5a ("net: broadcom: bcm4908_enet: support TX interrupt")
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-8-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Define PM8001_PRE_VECTORS for the reserved housekeeping vector and use it
+consistently across MSI-X vector allocation, hardware queue setup and
+mapping, and queue index lookup. Update pm80xx_chip_get_q_index() to accept
+pm8001_ha and add PM8001_PRE_VECTORS to blk_mq_unique_tag_to_hwq() whenever
+multi-queue is enabled (number_of_intr > PM8001_PRE_VECTORS), routing
+completion interrupts to their affinitized CPU cores.
+
+Note that offsetting completions by PM8001_PRE_VECTORS routes the highest
+hardware queue to outbound queue max_q_num - 1, which pm80xx_chip_init()
+also programs as the fatal error interrupt vector.  As a result,
+process_oq() now reads MSGU_SCRATCH_PAD_1 (and MSGU_SCRATCH_PAD_RSVD_0 when
+no fatal error is reported) on every interrupt for that queue, matching the
+behavior before commit 42f22fe36d51 ("scsi: pm8001: Expose hardware queues
+for pm80xx").
+
+Fixes: 42f22fe36d51 ("scsi: pm8001: Expose hardware queues for pm80xx")
+Signed-off-by: Terrence Adams <tadamsjr@google.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20261118180344.1159617-1-tadamsjr@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 26 ++++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ drivers/scsi/pm8001/pm8001_defs.h |  1 +
+ drivers/scsi/pm8001/pm8001_init.c | 15 +++++++++------
+ drivers/scsi/pm8001/pm80xx_hwi.c  | 13 +++++++++----
+ 3 files changed, 19 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index 0ac778e40a8f1..d7e0be44d1210 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -566,7 +566,9 @@ static int bcm4908_enet_stop(struct net_device *netdev)
-  */
- static int bcm4908_enet_tx_free_descs(struct bcm4908_enet_dma_ring *ring)
- {
--	int free = READ_ONCE(ring->read_idx) - READ_ONCE(ring->write_idx) - 1;
-+	/* Pairs with smp_store_release() in bcm4908_enet_poll_tx() */
-+	int free = smp_load_acquire(&ring->read_idx) -
-+		   READ_ONCE(ring->write_idx) - 1;
+diff --git a/drivers/scsi/pm8001/pm8001_defs.h b/drivers/scsi/pm8001/pm8001_defs.h
+index a9605ca317f34..9b37a76d8b744 100644
+--- a/drivers/scsi/pm8001/pm8001_defs.h
++++ b/drivers/scsi/pm8001/pm8001_defs.h
+@@ -178,6 +178,7 @@ enum port_type {
+ #define	PM8001_MAX_INB_NUM	 64
+ #define	PM8001_MAX_OUTB_NUM	 64
+ #define	PM8001_CAN_QUEUE	 508	/* SCSI Queue depth */
++#define	PM8001_PRE_VECTORS	 1	/* non-affinitized housekeeping vector */
  
- 	return free < 0 ? free + ring->length : free;
- }
-@@ -619,12 +621,14 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 	dma_wmb();
- 	buf_desc->ctl = cpu_to_le32(tmp);
+ /* Inbound/Outbound queue size */
+ #define IOMB_SIZE_SPC		64
+diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm8001_init.c
+index 10649b306912d..cec6d573c95d2 100644
+--- a/drivers/scsi/pm8001/pm8001_init.c
++++ b/drivers/scsi/pm8001/pm8001_init.c
+@@ -104,8 +104,9 @@ static void pm8001_map_queues(struct Scsi_Host *shost)
+ 	struct pm8001_hba_info *pm8001_ha = sha->lldd_ha;
+ 	struct blk_mq_queue_map *qmap = &shost->tag_set.map[HCTX_TYPE_DEFAULT];
  
--	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
-+	/* Publish the slot and the descriptor before the index; pairs with
-+	 * smp_load_acquire() in bcm4908_enet_poll_tx()
-+	 */
-+	smp_store_release(&ring->write_idx,
-+			  ring->write_idx < ring->length - 1 ?
-+			  ring->write_idx + 1 : 0);
- 
--	if (ring->write_idx == ring->length - 1)
--		WRITE_ONCE(ring->write_idx, 0);
--	else
--		WRITE_ONCE(ring->write_idx, ring->write_idx + 1);
-+	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
- 
- 	/* poll_tx() wakes the queue once there is room again */
- 	netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1);
-@@ -718,7 +722,10 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
- 	unsigned int bytes = 0;
- 	int handled = 0;
- 
--	while (handled < weight && read_idx != READ_ONCE(tx_ring->write_idx)) {
-+	while (handled < weight) {
-+		/* Pairs with the release in bcm4908_enet_start_xmit() */
-+		if (read_idx == smp_load_acquire(&tx_ring->write_idx))
-+			break;
- 		buf_desc = &tx_ring->buf_desc[read_idx];
- 		if (le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)
- 			break;
-@@ -733,7 +740,10 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
- 		if (++read_idx == tx_ring->length)
- 			read_idx = 0;
+-	if (pm8001_ha->number_of_intr > 1) {
+-		blk_mq_map_hw_queues(qmap, &pm8001_ha->pdev->dev, 1);
++	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS) {
++		blk_mq_map_hw_queues(qmap, &pm8001_ha->pdev->dev,
++				     PM8001_PRE_VECTORS);
+ 		return;
  	}
--	WRITE_ONCE(tx_ring->read_idx, read_idx);
-+	/* Be done with the slots before start_xmit() may reuse them; pairs
-+	 * with smp_load_acquire() in bcm4908_enet_tx_free_descs()
-+	 */
-+	smp_store_release(&tx_ring->read_idx, read_idx);
  
- 	enet->netdev->stats.tx_packets += handled;
- 	enet->netdev->stats.tx_bytes += bytes;
+@@ -977,10 +978,11 @@ static u32 pm8001_setup_msix(struct pm8001_hba_info *pm8001_ha)
+ 		 * include in the affinity spreading.
+ 		 */
+ 		struct irq_affinity desc = {
+-			.pre_vectors = 1,
++			.pre_vectors = PM8001_PRE_VECTORS,
+ 		};
+ 		rc = pci_alloc_irq_vectors_affinity(
+-				pm8001_ha->pdev, 2, PM8001_MAX_MSIX_VEC,
++				pm8001_ha->pdev, PM8001_PRE_VECTORS + 1,
++				PM8001_MAX_MSIX_VEC,
+ 				PCI_IRQ_MSIX | PCI_IRQ_AFFINITY, &desc);
+ 	}
+ 
+@@ -1183,8 +1185,9 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
+ 
+ 	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
+ 
+-	if (pm8001_ha->number_of_intr > 1) {
+-		shost->nr_hw_queues = pm8001_ha->number_of_intr - 1;
++	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS) {
++		shost->nr_hw_queues = pm8001_ha->number_of_intr -
++				      PM8001_PRE_VECTORS;
+ 		/*
+ 		 * For now, ensure we're not sent too many commands by setting
+ 		 * host_tagset. This is also required if we start using request
+diff --git a/drivers/scsi/pm8001/pm80xx_hwi.c b/drivers/scsi/pm8001/pm80xx_hwi.c
+index ecbf3c32e948d..a82cf2a95d8ae 100644
+--- a/drivers/scsi/pm8001/pm80xx_hwi.c
++++ b/drivers/scsi/pm8001/pm80xx_hwi.c
+@@ -4326,14 +4326,19 @@ static int check_enc_sat_cmd(struct sas_task *task)
+ 	return ret;
+ }
+ 
+-static u32 pm80xx_chip_get_q_index(struct sas_task *task)
++static u32 pm80xx_chip_get_q_index(struct pm8001_hba_info *pm8001_ha,
++				   struct sas_task *task)
+ {
+ 	struct request *rq = sas_task_find_rq(task);
+ 
+ 	if (!rq)
+ 		return 0;
+ 
+-	return blk_mq_unique_tag_to_hwq(blk_mq_unique_tag(rq));
++	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS)
++		return blk_mq_unique_tag_to_hwq(blk_mq_unique_tag(rq)) +
++		       PM8001_PRE_VECTORS;
++
++	return 0;
+ }
+ 
+ /**
+@@ -4369,7 +4374,7 @@ static int pm80xx_chip_ssp_io_req(struct pm8001_hba_info *pm8001_ha,
+ 	ssp_cmd.ssp_iu.efb_prio_attr |= (task->ssp_task.task_attr & 7);
+ 	memcpy(ssp_cmd.ssp_iu.cdb, task->ssp_task.cmd->cmnd,
+ 		       task->ssp_task.cmd->cmd_len);
+-	q_index = pm80xx_chip_get_q_index(task);
++	q_index = pm80xx_chip_get_q_index(pm8001_ha, task);
+ 
+ 	/* Check if encryption is set */
+ 	if (pm8001_ha->chip->encrypt &&
+@@ -4508,7 +4513,7 @@ static int pm80xx_chip_sata_req(struct pm8001_hba_info *pm8001_ha,
+ 	u32 opc = OPC_INB_SATA_HOST_OPSTART;
+ 	memset(&sata_cmd, 0, sizeof(sata_cmd));
+ 
+-	q_index = pm80xx_chip_get_q_index(task);
++	q_index = pm80xx_chip_get_q_index(pm8001_ha, task);
+ 
+ 	if (task->data_dir == DMA_NONE && !task->ata_task.use_ncq) {
+ 		ATAP = 0x04; /* no data*/
 -- 
 2.53.0
 
