@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381432;
-	b=MjTHS91kKtTTY30hrjOmf3v9f8jY7G2t3tMyNAAtt079ei/5nG3fnxM6FN6Q3VOn9pMh
-	 qxcsVsUt8z8SDNZLqQgc/4pOodIbS6vWfy2PZ49/rhwu1bkm3ZnrvyODkE4pe/V4S0tkF
-	 xGl0JaezLGkGNRl5Y4E7hUwdt99x6DJDTMjChLsYTcfqZSwgqjehVOcypz8j/QstK4CoO
-	 QrUrQEmWAtwMRP/zHGSXuR2dgTWrveRcWJ5cBSOc+/33sVgMvRSh4Fjke3+k6miJ/gdNp
-	 NMESK1cQQvscL/SysmgiBxlwrsFTaI2fevlKKYBY+K6pSrjbdZGU/Fpce4fFHr108GQ==
+	t=1796381434;
+	b=D5wv4qV5VVeaSDvLvI1/gqvWOakflqPTtR1/98S9OFTzKHWqfsg811n9GpVspt03UeDI
+	 B6LcliUCPAzvM8KNVwKRCf2L3N+MOZqix4fCqVcN8ypaiARbPqamd7+xC4Gxqau1DnAzG
+	 TKfTh5Yq22+wvVyaCAcCG8AcB1jFpVKERiXiViAI1hvh1smXzQRr2gc5UDowkTX1mXgQY
+	 p9XMGSa+xOZL9j45nzZgfVXdScOA1q3TRZAJrnuwpbrl84Ba5XaFd5oqQaD8zHL63AA96
+	 CAQGPMGub7276TigOOuRka1Bj0bLV+IGCYKvA4fmEFHbhbiTLwOqSUz2Z834BGM6N/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GFzTZeQDmGxkiPQAeeM84w6T3bOtvELKglQEATfvWmw=;
-	b=faEJhygKCwJig2fy3sV+xhxd70EVMzOJ5KFH5xCk83AqZxpPEbFtlg1nGLLBxiv7qI2P
-	 4NwEcFebA3KhHSqIgnHKS97pT4MMN/l7tv2gcRJjdMMwAmySW39NKAWxv6DdrlZ0Ggeyk
-	 yLIGpKnQFgNWsJRj04VxvIMb5qUZ5t1KHpNnx9CnSoqo8v5Bl6VrdeerqNluqHjCsbuDj
-	 Xyf9b9TrdpMGVsaVxQGNVN/Dcqk09H6LyAhOBPhMxqP7zF9LP21dTdIK6bttYfcoJXNd5
-	 AstM2PerBN7otM2dBgRYWP2aiR80EREhrxkTJRgsR5JuVFfJTS/Z4VGDgRl0tAcopJw==
+	bh=yoxwgQAqhPNRUbooEpXQcn8wu0PN+fQX7Sw0bWlsuzk=;
+	b=QWrAE8YF0bo7ewrMwuyeLuzi4S3t79IbAoZAuEZLn5oIou5fvtX+zKYjI/kL1Dd8gjdt
+	 CS5h6KYgA/wZLZmspb2woWpma1Ngpt2nva/iVd2ROufohixQ9n86X5BufvCAZLVF4ZN7G
+	 BpjumxGi9/olb6la+zKqN+ojUStUI5CTbb76cLkDjoo6CSZe8RljvpqH1HYWugLgrKd/P
+	 CYhhgY/OPWEntYKY+HpKYTxygQw+nAp9otQVY2F5eWhoe5HVzFWSZfRYmTUoIm9asx7O1
+	 svqp4gy2YzSaG8lv8hsnxSHdfyI6SQHa1/Mn5HirP4EVs8+BJQStPc4bQOF8cVOJ65Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2KMnTha;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1j2Z55+6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED06B606A32C;
-	Fri,  4 Dec 2026 10:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384DF606A33C;
+	Fri,  4 Dec 2026 10:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2KMnTha
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663A01F000CE;
-	Fri,  4 Dec 2026 10:50:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1j2Z55+6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77901F000C2;
+	Fri,  4 Dec 2026 10:50:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381431;
-	bh=GFzTZeQDmGxkiPQAeeM84w6T3bOtvELKglQEATfvWmw=;
+	s=korg; t=1796381434;
+	bh=yoxwgQAqhPNRUbooEpXQcn8wu0PN+fQX7Sw0bWlsuzk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D2KMnThaIbS7B+UpmnPIqijok9PMHUZ16BMoZO1T7vDv9Em48nto2LCddFKtBOG7A
-	 5JMgS5oD9xe3s0YDjkMV+1pyy89GG+mqQ2F5PucHByCiYYXMJr/9mNJHT1X36g7T52
-	 NC1YAzM9+qIuzE5TCXJAJJXndhRIi+irGulFXGNw=
+	b=1j2Z55+6mqVjzfKl3UC1CiFGV1msVVYUi268iKXmpBfc12i2uyFVGxtQN5+lKR/dU
+	 5av9cPnsU+f9VN21gwgtOgvlfCDZhTI+3MlN7Je6mqaGyleO9PDd8G3xZVobus3VrW
+	 gxogoPyFZCF8NdKkyGI8Kk4Ge8X51ivqv0wzQtvE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 699/742] ALSA: pcm: oss: Refine slave hw_params after setting format
-Date: Fri,  4 Dec 2026 19:09:23 +0900
-Message-ID: <20261204100653.619240120@linuxfoundation.org>
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 7.3 662/742] smb: client: dont use read data that failed signature verification
+Date: Fri,  4 Dec 2026 19:08:46 +0900
+Message-ID: <20261204100652.661618368@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,77 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit ddea524e437eae0d5581482a90565b4c1e6d4b24 upstream.
+commit a1a0ef3ba8e802060bfc2b0ebf131a2cf98c3b71 upstream.
 
-Commit 93d7d38fa61d ("ALSA: aloop: add DSD formats") added DSD_U8 to
-the formats of snd-aloop. Before that, its narrowest format had 16 bits.
+When smb2_readv_callback() finds a bad signature, it sets the error in
+rdata->result but leaves rdata->got_bytes alone. Further down, a short
+read that reaches the remote EOF clears the error again:
 
-However, snd_pcm_oss_change_params_locked() sets the slave format with
-_snd_pcm_hw_param_set(), which does not refine the parameters, while
-the access, rate and channels before it are set with refining helpers.
-snd_pcm_oss_period_size() then reads a buffer size maximum that is
-still computed for the narrowest format, now DSD_U8, so the OSS period
-doubles. With the default U8 client format, the doubled period no
-longer fits in the format plugin, and snd_pcm_plugin_alloc() returns
--ENOMEM. As of now, an OSS program that asks snd-aloop for 8 channels
-at 192 kHz gets ENOMEM from SNDCTL_DSP_SPEED and from every later
-ioctl on the same file.
+    size_t trans = rdata->subreq.transferred + rdata->got_bytes;
+    if (trans < rdata->subreq.len &&
+        rdata->subreq.start + trans >= netfs_read_remote_i_size(inode)) {
+            rdata->result = 0;
 
-The issue can be reproduced with this program, where card 1 is
-snd-aloop:
+and got_bytes is then added to subreq.transferred. So the last part of a
+file, or all of a small one, is returned even though its signature is
+wrong.
 
-    #include <fcntl.h>
-    #include <stdio.h>
-    #include <sys/ioctl.h>
-    #include <sys/soundcard.h>
+Clearing got_bytes is not enough on its own. If the read starts at or
+past the cached remote size, for example because the file has grown on
+the server since the size was last fetched, the check above still
+matches and the error turns into EOF, or into a zero-filled tail when
+NETFS_SREQ_CLEAR_TAIL is set.
 
-    int main(void)
-    {
-            int fd = open("/dev/dsp1", O_WRONLY | O_NONBLOCK);
-            int ch = 8, rate = 192000, blk = 0;
+Clear got_bytes when the signature check fails, as the retry path in the
+same function already does, and only treat a short read as hitting the
+remote EOF when the read itself succeeded. That is what commit
+1da29f2c39b6 ("netfs, cifs: Fix handling of short DIO read") describes:
+"clear the error if a short read occurred without error and the read-to
+file position is now at the remote inode size".
 
-            ioctl(fd, SNDCTL_DSP_CHANNELS, &ch);
-            if (ioctl(fd, SNDCTL_DSP_SPEED, &rate) < 0)
-                    perror("SNDCTL_DSP_SPEED");
-            if (ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &blk) < 0)
-                    perror("SNDCTL_DSP_GETBLKSIZE");
-            printf("block size %d\n", blk);
-            return 0;
-    }
+Found with a static analysis tool and checked by hand.
 
-Before that commit, it prints "block size 65536". After that commit,
-the result is:
-
-    SNDCTL_DSP_SPEED: Cannot allocate memory
-    SNDCTL_DSP_GETBLKSIZE: Cannot allocate memory
-    block size 0
-
-This patch will set the format with snd_pcm_hw_param_set(), which
-refines the parameters, as is done for the channels just before.
-
-Fixes: 93d7d38fa61d ("ALSA: aloop: add DSD formats")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Link: https://patch.msgid.link/20261125181005.3683575-1-hengyul@cs.unc.edu
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: 1da29f2c39b6 ("netfs, cifs: Fix handling of short DIO read")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/oss/pcm_oss.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/smb/client/smb2pdu.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -921,7 +921,8 @@ static int snd_pcm_oss_change_params_loc
- 		goto failure;
- 	}
-  format_found:
--	err = _snd_pcm_hw_param_set(sparams, SNDRV_PCM_HW_PARAM_FORMAT, sformat, 0);
-+	err = snd_pcm_hw_param_set(substream, sparams,
-+				   SNDRV_PCM_HW_PARAM_FORMAT, sformat, 0);
- 	if (err < 0)
- 		goto failure;
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4800,6 +4800,8 @@ smb2_readv_callback(struct TCP_Server_In
+ 					      rc);
+ 				rdata->subreq.error = rc;
+ 				rdata->result = rc;
++				/* the data can't be trusted, don't count it */
++				rdata->got_bytes = 0;
  
+ 				if (is_replayable_error(rc)) {
+ 					trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_retry_needed);
+@@ -4879,9 +4881,8 @@ do_retry:
+ 			__set_bit(NETFS_SREQ_CLEAR_TAIL, &rdata->subreq.flags);
+ 	} else {
+ 		size_t trans = rdata->subreq.transferred + rdata->got_bytes;
+-		if (trans < rdata->subreq.len &&
++		if (!rdata->result && trans < rdata->subreq.len &&
+ 		    rdata->subreq.start + trans >= netfs_read_remote_i_size(inode)) {
+-			rdata->result = 0;
+ 			if (rdata->subreq.start + trans >= i_size_read(inode))
+ 				__set_bit(NETFS_SREQ_HIT_EOF, &rdata->subreq.flags);
+ 			else
 
 
