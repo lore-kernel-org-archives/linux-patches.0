@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379866;
-	b=MklIshCad1eraBNPO9t7+I744eUUaD5/ycM3GDQ0xA6HzoskCoKSLZhRPaU/uAjaJybU
-	 v3OEJ2NcS1AiwqJTxzHwrLO6+Yj9zSawcC3HTN/Za6jrLR4KpIHQ2uunJr4YiRcs/1xwF
-	 8zOrFCvPeuCK/cZsFnUBL2N/58h8mLMA6eU56ATB0D5uJLefQJIFFR0aP4uHyjMtLSJBW
-	 u462zJSwgbNwz7Mw4ZiH/jjwzEE/Xk/Z4gPCqeD8985RF9DNlOnBDDZGWmcNqOganDyPk
-	 kgaqr30hSmnEKC6fB94+5dSS2LbmhGj9nQCodZemsFC6c733CESeaQQPsYgVd+uoKHg==
+	t=1796379869;
+	b=xecLUWACPM6iSJlJnmt8E7NskuwNQvWwWZs5KcLCty0dwpIciQuzsib4vkRQ5CZ8Vzyw
+	 Xqa2H25/4EptyukKjDrmuDO9vpO61ZJLloCyRRnG5GPm0ep4b6gZyPXJobA4ib6LXWdjN
+	 o+chNOiEHL11GEuOrOkeUYAeDd5feX4bHnAwh7xh9kkkmY2FTaf6JW7vMCIiTuSmX/M6j
+	 SgwhHSt4rXYMom9e6wdNAwPLDalCX3zUvPVDbprd/oz8CQ3g4DOQSy8XCzXD8DmPzYmLK
+	 ReJ55DMcOt/QNHN0GGfbw11rRpn/VHnrz23d5rpyuonm26NY5T4aYV/BiLktpqHZZWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379869;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gj3oOuKfDUzysr8y7+RvWzkREApLthHpzMd4z9IEfwk=;
-	b=Y8J/naRf1KUQ/FEP+Hv5deQS+dCGa16GeM8myTQcOv0gcgAQqHgIQ3NtjTOAY7a2Eb8P
-	 DoX32DEdYbmgUuht35EeBTiF/a/g9Xa4abK/4FciOc+xKBsysWeVLskacSECQ/NfSDoLC
-	 galEj92qQeFspzBgBw1jmi1A2lDBNTBquik8GP2I9/5J91ayhInFZwsAmsyQRWJaVoHZ9
-	 FIACofiPP/1eqvVbxa83ZpyfQHwKMZwW3LuBdvLEteac6y/1+GnXQf9cuVU4qhUYuXnBu
-	 O83xGmOSktxLRtBqf7bM3KXK9BQAfgqFsvS031B3hjk15f+LrhppXxWDBTjcVeeblXA==
+	bh=B0JTz4kghDGsSMVDdSfU5z3KmIKIskhU5qzXlh68yVw=;
+	b=Xmqq40qt9xrIp6+5R9mwG11cYH5IzeG6aa6VxmYpCKD/C9BHe5OpxEjFTJkmL+0wkCb2
+	 N5H8WZrD7tVUjKaJSv/SZnXzOFLCDojN/46DT/oof6FJzNxkxvpiK6w3TwaIgtDSJf535
+	 +XWF/oqySQpVp/Rc747AD3wTPhZkHGtcBzu6rpsW1m7av4h2gVuBD/fxbSKdeQvVRnIoY
+	 G145Uw/H0mLzVTs2BcTC0tfAfOZdZuALS3zUCuj5lbQa8L3G6r00QxxS+ez8prD5fzQ/T
+	 E3peUVSHnOhR+V/R6anAdVuGdqOO5ANaAuBHKL7wuKNfU6gjh78NoV+OxP39SFWLzXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SdQkWNGh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ojQ5ya7F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACEB606A322;
-	Fri,  4 Dec 2026 10:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C58F606A32F;
+	Fri,  4 Dec 2026 10:24:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SdQkWNGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278961F000CE;
-	Fri,  4 Dec 2026 10:24:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ojQ5ya7F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A50A1F000CE;
+	Fri,  4 Dec 2026 10:24:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379866;
-	bh=Gj3oOuKfDUzysr8y7+RvWzkREApLthHpzMd4z9IEfwk=;
+	s=korg; t=1796379868;
+	bh=B0JTz4kghDGsSMVDdSfU5z3KmIKIskhU5qzXlh68yVw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SdQkWNGhEzwCRUd6gCk0gtpOt2jML02dxAxH6n8UawISycevqjMaG0eJkiI80Jz2N
-	 CgbKcSKGt0QGhGY7qDziarWWMdrTQGR8Q2KarbL04ot1OgDwd7rQ5DN7ZcEFadZEY5
-	 dLO1pR+DBEjk+gcxg5Nyxc+T1yCDP5sW8wxbst9o=
+	b=ojQ5ya7FmUfcuBYDnw5EcQC0y2qzZSuQEeqHqwf2ljTkyr7iOxwKHwoyUozr4Lbzh
+	 twB0hLavgLgjHlJVbZiPn9onnFZn9sIXTPss7AZqd1CJmlaNeZ5r5ckIrHM30lRQJd
+	 oPdefiRSxkyD8gQ96EH5CMaQyak2+FvLICZrz1Ic=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@google.com>,
+	Yingjie Wang <x-professor@outlook.com>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 042/703] tcp: move __reqsk_free() out of line
-Date: Fri,  4 Dec 2026 18:59:01 +0900
-Message-ID: <20261204100628.750266257@linuxfoundation.org>
+Subject: [PATCH 6.18 043/703] tcp: free saved_syn after an RCU grace period
+Date: Fri,  4 Dec 2026 18:59:02 +0900
+Message-ID: <20261204100628.780038706@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,91 +70,164 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Yingjie Wang <x-professor@outlook.com>
 
-[ Upstream commit 22c1264415ef0d4564dd74e3de66e1895d3f7bc0 ]
+[ Upstream commit 2b9fd1a0abf0c1c7200be7a33cfeeca1c68089b6 ]
 
-Inlining __reqsk_free() is overkill, let's reclaim 2 Kbytes of text.
+tcp_reqsk_record_syn() allocates saved_syn separately from its request
+socket. bpf_sock_ops_get_syn() can load that pointer while processing a
+retransmitted SYN under RCU.
 
-$ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
-add/remove: 2/4 grow/shrink: 2/14 up/down: 225/-2338 (-2113)
-Function                                     old     new   delta
-__reqsk_free                                   -     114    +114
-sock_edemux                                   18      82     +64
-inet_csk_listen_start                        233     264     +31
-__pfx___reqsk_free                             -      16     +16
-__pfx_reqsk_queue_alloc                       16       -     -16
-__pfx_reqsk_free                              16       -     -16
-reqsk_queue_alloc                             46       -     -46
-tcp_req_err                                  272     177     -95
-reqsk_fastopen_remove                        348     253     -95
-cookie_bpf_check                             157      62     -95
-cookie_tcp_reqsk_alloc                       387     290     -97
-cookie_v4_check                             1568    1465    -103
-reqsk_free                                   105       -    -105
-cookie_v6_check                             1519    1412    -107
-sock_gen_put                                 187      78    -109
-sock_pfree                                   212      82    -130
-tcp_try_fastopen                            1818    1683    -135
-tcp_v4_rcv                                  3478    3294    -184
-reqsk_put                                    306      90    -216
-tcp_get_cookie_sock                          551     318    -233
-tcp_v6_rcv                                  3404    3141    -263
-tcp_conn_request                            2677    2384    -293
-Total: Before=24887415, After=24885302, chg -0.01%
+There are two ownership transfers which can let another CPU reclaim the
+allocation while such a reader is still using it.
 
-Signed-off-by: Eric Dumazet <edumazet@google.com>
+First, tcp_move_syn() transfers req->saved_syn to a newly created child
+socket. The child can be closed and tcp_saved_syn_free() can reclaim the
+allocation before a reader of the old request finishes.
+
+Second, inet_reqsk_clone() shallow-copies request_sock during request
+migration. After reqsk_migrate_reset() clears the old request pointer, the
+migrated clone owns it. However, a reader which already loaded the pointer
+from the old request can still be using it when the clone is released.
+
+I found this through LLM-assisted concurrency fuzzing.
+
+Mark the request-socket saved_syn pointer as RCU protected and use RCU
+accessors for its reads and updates. Keep the full-socket pointer plain
+because all of its accesses hold the socket lock. Embed an rcu_head in
+struct saved_syn and use kfree_rcu() in both teardown paths. This lets a
+request-side reader which loaded the object before an ownership transfer
+finish.
+
+This follows commit e3f33b0a1d89 ("ipv4: free inet_opt and ireq_opt
+after an RCU grace period"), which fixed the same ownership-transfer
+pattern for IPv4 options.
+
+The issue was confirmed with KASAN on v7.3-16007-g36aad21d50d1 using
+temporary kernel instrumentation to widen the reader and request-migration
+window. KASAN reported a slab-use-after-free read in
+bpf_sock_ops_get_syn(), with the allocation freed by __reqsk_free() from
+reqsk_timer_handler(). The same explicit migration test completed without
+a report with deferred reclamation. A patched kernel without the delay
+instrumentation also completed a successful migration and seven saved-SYN
+reads without a KASAN report.
+
+Fixes: 0813a841566f ("bpf: tcp: Allow bpf prog to write and parse TCP header option")
+Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yingjie Wang <x-professor@outlook.com>
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260204055147.1682705-5-edumazet@google.com
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/38fa9f2cc476502e9b1c1fef09ebba1df5dd5901.1793795528.git.x-professor@outlook.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 2b9fd1a0abf0 ("tcp: free saved_syn after an RCU grace period")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/request_sock.h      |  9 +--------
- net/ipv4/inet_connection_sock.c | 10 ++++++++++
- 2 files changed, 11 insertions(+), 8 deletions(-)
+ include/linux/tcp.h             | 6 +++---
+ include/net/request_sock.h      | 3 ++-
+ net/core/filter.c               | 2 +-
+ net/ipv4/inet_connection_sock.c | 6 +++---
+ net/ipv4/tcp_input.c            | 2 +-
+ 5 files changed, 10 insertions(+), 9 deletions(-)
 
+diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+index 7cc2ddcd9bc0d..9796c101b22d2 100644
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -604,13 +604,13 @@ static inline void fastopen_queue_tune(struct sock *sk, int backlog)
+ static inline void tcp_move_syn(struct tcp_sock *tp,
+ 				struct request_sock *req)
+ {
+-	tp->saved_syn = req->saved_syn;
+-	req->saved_syn = NULL;
++	tp->saved_syn = unrcu_pointer(req->saved_syn);
++	RCU_INIT_POINTER(req->saved_syn, NULL);
+ }
+ 
+ static inline void tcp_saved_syn_free(struct tcp_sock *tp)
+ {
+-	kfree(tp->saved_syn);
++	kfree_rcu(tp->saved_syn, rcu);
+ 	tp->saved_syn = NULL;
+ }
+ 
 diff --git a/include/net/request_sock.h b/include/net/request_sock.h
-index cd4d4cf71d0d2..e5108d0b14d72 100644
+index e5108d0b14d72..8717559d028b9 100644
 --- a/include/net/request_sock.h
 +++ b/include/net/request_sock.h
-@@ -124,14 +124,7 @@ static inline struct sock *skb_steal_sock(struct sk_buff *skb,
- 	return sk;
- }
+@@ -40,6 +40,7 @@ struct request_sock_ops {
+ };
  
--static inline void __reqsk_free(struct request_sock *req)
--{
--	req->rsk_ops->destructor(req);
--	if (req->rsk_listener)
--		sock_put(req->rsk_listener);
--	kfree(req->saved_syn);
--	kmem_cache_free(req->rsk_ops->slab, req);
--}
-+void __reqsk_free(struct request_sock *req);
+ struct saved_syn {
++	struct rcu_head rcu;
+ 	u32 mac_hdrlen;
+ 	u32 network_hdrlen;
+ 	u32 tcp_hdrlen;
+@@ -69,7 +70,7 @@ struct request_sock {
+ 	struct timer_list		rsk_timer;
+ 	const struct request_sock_ops	*rsk_ops;
+ 	struct sock			*sk;
+-	struct saved_syn		*saved_syn;
++	struct saved_syn __rcu		*saved_syn;
+ 	u32				secid;
+ 	u32				peer_secid;
+ 	u32				timeout;
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 8b76dd1201038..ec8ce9faca0c5 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -5931,7 +5931,7 @@ static int bpf_sock_ops_get_syn(struct bpf_sock_ops_kern *bpf_sock,
+ 			 * not be available.  It has to resort to
+ 			 * saved_syn (if it is saved).
+ 			 */
+-			saved_syn = inet_reqsk(sk)->saved_syn;
++			saved_syn = rcu_dereference(inet_reqsk(sk)->saved_syn);
+ 		else
+ 			saved_syn = tcp_sk(sk)->saved_syn;
  
- static inline void reqsk_free(struct request_sock *req)
- {
 diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 1f75a4a94cad4..e70dd99c2f912 100644
+index e70dd99c2f912..5f2ddb5a4ad23 100644
 --- a/net/ipv4/inet_connection_sock.c
 +++ b/net/ipv4/inet_connection_sock.c
-@@ -934,6 +934,16 @@ struct request_sock *inet_reqsk_alloc(const struct request_sock_ops *ops,
+@@ -897,7 +897,7 @@ reqsk_alloc_noprof(const struct request_sock_ops *ops, struct sock *sk_listener,
+ 	req_to_sk(req)->sk_prot = sk_listener->sk_prot;
+ 	sk_node_init(&req_to_sk(req)->sk_node);
+ 	sk_tx_queue_clear(req_to_sk(req));
+-	req->saved_syn = NULL;
++	RCU_INIT_POINTER(req->saved_syn, NULL);
+ 	req->syncookie = 0;
+ 	req->timeout = 0;
+ 	req->num_timeout = 0;
+@@ -939,7 +939,7 @@ void __reqsk_free(struct request_sock *req)
+ 	req->rsk_ops->destructor(req);
+ 	if (req->rsk_listener)
+ 		sock_put(req->rsk_listener);
+-	kfree(req->saved_syn);
++	kfree_rcu(unrcu_pointer(req->saved_syn), rcu);
+ 	kmem_cache_free(req->rsk_ops->slab, req);
  }
- EXPORT_SYMBOL(inet_reqsk_alloc);
+ EXPORT_SYMBOL_GPL(__reqsk_free);
+@@ -1011,7 +1011,7 @@ static void reqsk_queue_migrated(struct request_sock_queue *queue,
  
-+void __reqsk_free(struct request_sock *req)
-+{
-+	req->rsk_ops->destructor(req);
-+	if (req->rsk_listener)
-+		sock_put(req->rsk_listener);
-+	kfree(req->saved_syn);
-+	kmem_cache_free(req->rsk_ops->slab, req);
-+}
-+EXPORT_SYMBOL_GPL(__reqsk_free);
-+
- static struct request_sock *inet_reqsk_clone(struct request_sock *req,
- 					     struct sock *sk)
+ static void reqsk_migrate_reset(struct request_sock *req)
  {
+-	req->saved_syn = NULL;
++	RCU_INIT_POINTER(req->saved_syn, NULL);
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	inet_rsk(req)->ipv6_opt = NULL;
+ 	inet_rsk(req)->pktopts = NULL;
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 41db56f936f06..ec956f96b77eb 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -7454,7 +7454,7 @@ static void tcp_reqsk_record_syn(const struct sock *sk,
+ 			saved_syn->network_hdrlen = skb_network_header_len(skb);
+ 			saved_syn->tcp_hdrlen = tcp_hdrlen(skb);
+ 			memcpy(saved_syn->data, base, len);
+-			req->saved_syn = saved_syn;
++			RCU_INIT_POINTER(req->saved_syn, saved_syn);
+ 		}
+ 	}
+ }
 -- 
 2.53.0
 
