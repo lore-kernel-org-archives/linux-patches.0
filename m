@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381625;
-	b=DUsM5EWv3tfMJ1T1pP+i73qHAoSwN6eS2iCwJu72yvAuGjHvzYwO9hN9CURwRBMr/bWn
-	 dFQqF/XncqVCwBbqRwC0jve9XfizgVHmaTa0fpRisZI1PTbGO/1YAosdBD3knvJ15mAkC
-	 fJLrnDAzeGOKtLfNhklScXdWSOA2pXBtTKj+Q/YPE1rSx3Qm9akToX5S332Sa0yXG/bOf
-	 nmdHcVxoTNTnovLjfxNIQNeUffDxWlgD2EYFxx3S/r9oa4tdD+d8t7OsS+SnTC/nuWmDZ
-	 x6yTOjSRtevum9we0rkbpSmHbig7bH7fgCc3/cVZH96fSuv9dOm4fmSH0qVirnxMvjA==
+	t=1796381628;
+	b=acFkIhZNev4idALorbptcLx+LwJJtk9rpAefYzu03zerXmkt7qGWZgQ9yi3JF4BLKIzI
+	 AJE/2pBpXo+8huIdlCDoWfYfgQ6RgALl+BnnNQrRMaZ2cSGTst4QO9jtnsckJUD2MkMcf
+	 pKKVODiryDv4doN9POjrZRGcn6lWa0B7x2VXLFQqkdP6Dfgd/uuRrtzSz99Zidl6h/wgJ
+	 Xh/zMeVYE0ozYxkTBsVbDqOykcQO5YzNJ6pQBoecZMSaHgb4fQpp8QLzemHuOZI6hP/2J
+	 wh8Zepl75c0WANXvJ8SFUOva9upON+pbIRrUgvWcCw6Et45Q1yew3E7TmaifzZxzAig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381628;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VV4l/RqO/YS3iEY6w5hs2TkvdA6rX7g/RgH4p6+bL8I=;
-	b=cDSPjEeR0CMeSIYy15+/97m1NvLd9/ivbjyqTO8WQTuUMoDKGbCocxC8XMlj47URai0b
-	 HC+zSN0itN6PK82GQR9KuP5zVf8L3UVEBDOTRyzoxljMxE0VKsNZjlpOQrhIvzNKCNxcH
-	 B5h36suXFc27rbKVnuvZSG+xjdj+rJ9cruqJ2DOgEjHp2ToGuKqhhUj9cLwoDz9dHusNm
-	 YNab7Yi2X6QHiFdwGi1+O/iXshsoSg5zCg/DtF3zxvT5GH/KYXRlp9T5CNT9y+5xYgV1k
-	 zd36E99SFKjS0QLQTQvh6ZO+FB5b404c/WEuP1OYeoKGfB//f+rvBkRcXdmqPHUnflA==
+	bh=20kPAlAfta7F4aWZQAZG6n8IFsmd3brplwn7WPb3Uhw=;
+	b=2sPKzAqHzqxDwWyYfkCDaGVoBDROtel903zhqLR+DWGjr0YohKreksOGx/svBwMYFRoL
+	 fOMcAUElfah07gqJaNiOPjRybfmNnEamRP+YnkIGoh7zJdjI9wAZyPszLhaGWD4bQR4C7
+	 vuccWsoboKLLDidCdVX8Y8OSjbsMOACr+HEzpaW1+De7qbw9fx7gWuOpK0TNTXoAX0x7d
+	 wCawho1U+yzKyVYgY3gLR0hjNiXu+R0ItRV/F4HoLd7elxxS6g7PRoScuvKInEkXwk50o
+	 XWqXVww+5aOdZ5E1YA39B3mxv3rXSxFIXD25+TSq1ZtYspkSFPYBi0NA1liDayiCGag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WT6Do7dy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y7ZI0TEY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA32A606A322;
-	Fri,  4 Dec 2026 10:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC2E606A32C;
+	Fri,  4 Dec 2026 10:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WT6Do7dy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34D3E1F000C2;
-	Fri,  4 Dec 2026 10:53:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y7ZI0TEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895B11F000C2;
+	Fri,  4 Dec 2026 10:53:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381625;
-	bh=VV4l/RqO/YS3iEY6w5hs2TkvdA6rX7g/RgH4p6+bL8I=;
+	s=korg; t=1796381628;
+	bh=20kPAlAfta7F4aWZQAZG6n8IFsmd3brplwn7WPb3Uhw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WT6Do7dycWSqwMmt49Al11nbAfT0uqusyTlcTxAfz51xw0sPWSX90RI6QL7OMR+hr
-	 zOiGA+fj7XU9wzwdecZz8NfoLtvxaMdClyjKXXvxbSr4LKGV8y7MFVMwyY+HS0Q3di
-	 LlsnnZEQU0pG1KIUYvYcX/fR94C9KqA0LDjV/ZYA=
+	b=Y7ZI0TEYgaySkpx7M2I0gdsEEG0dRa52UabdsOkWrOjcQpHx+Qsup9FKUVRhLfime
+	 aL6UMYqvUYhZ7IdUr1VPTN2IPeaQbOjie1XQul81/gOJiNLmIEj2alrgTInbBODzNx
+	 RuCEsRloNUev6/P5U2cxVMZrz7n//9MOS0iX0+EI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shi Hao <i.shihao.999@gmail.com>,
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 105/703] iio: common: fix spelling mistakes in comments
-Date: Fri,  4 Dec 2026 19:00:04 +0900
-Message-ID: <20261204100630.580858667@linuxfoundation.org>
+Subject: [PATCH 6.18 106/703] iio: inv_sensors: convert to kernel types
+Date: Fri,  4 Dec 2026 19:00:05 +0900
+Message-ID: <20261204100630.606632866@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,90 +69,235 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shi Hao <i.shihao.999@gmail.com>
+From: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 
-[ Upstream commit 96f46405219d9bf62d9fab76e055e3b6059b0bd5 ]
+[ Upstream commit 1330597c7480611334977ff66878fd40b411fa41 ]
 
-Fix spelling mistakes in comments.
+Convert standard types (u)intXX_t to kernel type u/sXX.
 
-- exepects -> expects
-- fuction -> function
-- theoritical -> theoretical
-- appopriate -> appropriate
-- iio -> IIO
-
-Signed-off-by: Shi Hao <i.shihao.999@gmail.com>
-Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Stable-dep-of: 3785dffc7c68 ("iio: inv_sensors: prevent timestamps going back in time in transitions")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c   | 2 +-
- drivers/iio/common/hid-sensors/hid-sensor-attributes.c | 2 +-
- drivers/iio/common/inv_sensors/inv_sensors_timestamp.c | 4 ++--
- drivers/iio/common/ms_sensors/ms_sensors_i2c.c         | 2 +-
- 4 files changed, 5 insertions(+), 5 deletions(-)
+ .../inv_sensors/inv_sensors_timestamp.c       | 48 +++++++++----------
+ .../linux/iio/common/inv_sensors_timestamp.h  | 34 ++++++-------
+ 2 files changed, 41 insertions(+), 41 deletions(-)
 
-diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-index 82cef4a124427..f34e2bbba2d1e 100644
---- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-+++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-@@ -106,7 +106,7 @@ static int cros_ec_sensors_read(struct iio_dev *indio_dev,
- 		switch (st->core.type) {
- 		case MOTIONSENSE_TYPE_ACCEL:
- 			/*
--			 * EC returns data in g, iio exepects m/s^2.
-+			 * EC returns data in g, IIO expects m/s^2.
- 			 * Do not use IIO_G_TO_M_S_2 to avoid precision loss.
- 			 */
- 			*val = div_s64(val64 * 980665, 10);
-diff --git a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-index 2e3f3f41fdaaa..3fd661b1f42f6 100644
---- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-+++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-@@ -356,7 +356,7 @@ int hid_sensor_write_raw_hyst_rel_value(struct hid_sensor_common *st,
- EXPORT_SYMBOL_NS(hid_sensor_write_raw_hyst_rel_value, "IIO_HID");
- 
- /*
-- * This fuction applies the unit exponent to the scale.
-+ * This function applies the unit exponent to the scale.
-  * For example:
-  * 9.806650000 ->exp:2-> val0[980]val1[665000000]
-  * 9.000806000 ->exp:2-> val0[900]val1[80600000]
 diff --git a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-index 97526ba87b934..e0b10366ed2bf 100644
+index e0b10366ed2bf..ecfd54ffe7e92 100644
 --- a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
 +++ b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-@@ -154,7 +154,7 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
- 		valid = inv_update_chip_period(ts, period);
- 	}
+@@ -19,9 +19,9 @@
+ 	(((_val) * (1000 + (_jitter))) / 1000)
  
--	/* no previous data, compute theoritical value from interrupt */
-+	/* no previous data, compute theoretical value from interrupt */
+ /* Add a new value inside an accumulator and update the estimate value */
+-static void inv_update_acc(struct inv_sensors_timestamp_acc *acc, uint32_t val)
++static void inv_update_acc(struct inv_sensors_timestamp_acc *acc, u32 val)
+ {
+-	uint64_t sum = 0;
++	u64 sum = 0;
+ 	size_t i;
+ 
+ 	acc->values[acc->idx++] = val;
+@@ -58,9 +58,9 @@ void inv_sensors_timestamp_init(struct inv_sensors_timestamp *ts,
+ EXPORT_SYMBOL_NS_GPL(inv_sensors_timestamp_init, "IIO_INV_SENSORS_TIMESTAMP");
+ 
+ int inv_sensors_timestamp_update_odr(struct inv_sensors_timestamp *ts,
+-				     uint32_t period, bool fifo)
++				     u32 period, bool fifo)
+ {
+-	uint32_t mult;
++	u32 mult;
+ 
+ 	/* when FIFO is on, prevent odr change if one is already pending */
+ 	if (fifo && ts->new_mult != 0)
+@@ -78,9 +78,9 @@ int inv_sensors_timestamp_update_odr(struct inv_sensors_timestamp *ts,
+ }
+ EXPORT_SYMBOL_NS_GPL(inv_sensors_timestamp_update_odr, "IIO_INV_SENSORS_TIMESTAMP");
+ 
+-static bool inv_validate_period(struct inv_sensors_timestamp *ts, uint32_t period)
++static bool inv_validate_period(struct inv_sensors_timestamp *ts, u32 period)
+ {
+-	uint32_t period_min, period_max;
++	u32 period_min, period_max;
+ 
+ 	/* check that period is acceptable */
+ 	period_min = ts->min_period * ts->mult;
+@@ -92,9 +92,9 @@ static bool inv_validate_period(struct inv_sensors_timestamp *ts, uint32_t perio
+ }
+ 
+ static bool inv_update_chip_period(struct inv_sensors_timestamp *ts,
+-				   uint32_t period)
++				   u32 period)
+ {
+-	uint32_t new_chip_period;
++	u32 new_chip_period;
+ 
+ 	if (!inv_validate_period(ts, period))
+ 		return false;
+@@ -109,19 +109,19 @@ static bool inv_update_chip_period(struct inv_sensors_timestamp *ts,
+ 
+ static void inv_align_timestamp_it(struct inv_sensors_timestamp *ts)
+ {
+-	const int64_t period_min = (int64_t)ts->min_period * ts->mult;
+-	const int64_t period_max = (int64_t)ts->max_period * ts->mult;
+-	int64_t add_max, sub_max;
+-	int64_t delta, jitter;
+-	int64_t adjust;
++	const s64 period_min = (s64)ts->min_period * ts->mult;
++	const s64 period_max = (s64)ts->max_period * ts->mult;
++	s64 add_max, sub_max;
++	s64 delta, jitter;
++	s64 adjust;
+ 
+ 	/* delta time between last sample and last interrupt */
+ 	delta = ts->it.lo - ts->timestamp;
+ 
+ 	/* adjust timestamp while respecting jitter */
+-	add_max = period_max - (int64_t)ts->period;
+-	sub_max = period_min - (int64_t)ts->period;
+-	jitter = INV_SENSORS_TIMESTAMP_JITTER((int64_t)ts->period, ts->chip.jitter);
++	add_max = period_max - (s64)ts->period;
++	sub_max = period_min - (s64)ts->period;
++	jitter = INV_SENSORS_TIMESTAMP_JITTER((s64)ts->period, ts->chip.jitter);
+ 	if (delta > jitter)
+ 		adjust = add_max;
+ 	else if (delta < -jitter)
+@@ -133,11 +133,11 @@ static void inv_align_timestamp_it(struct inv_sensors_timestamp *ts)
+ }
+ 
+ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+-				     size_t sample_nb, int64_t timestamp)
++				     size_t sample_nb, s64 timestamp)
+ {
+ 	struct inv_sensors_timestamp_interval *it;
+-	int64_t delta, interval;
+-	uint32_t period;
++	s64 delta, interval;
++	u32 period;
+ 	bool valid = false;
+ 
+ 	if (sample_nb == 0)
+@@ -157,7 +157,7 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+ 	/* no previous data, compute theoretical value from interrupt */
  	if (ts->timestamp == 0) {
  		/* elapsed time: sensor period * sensor samples number */
- 		interval = (int64_t)ts->period * (int64_t)sample_nb;
-@@ -185,7 +185,7 @@ void inv_sensors_timestamp_apply_odr(struct inv_sensors_timestamp *ts,
+-		interval = (int64_t)ts->period * (int64_t)sample_nb;
++		interval = (s64)ts->period * (s64)sample_nb;
+ 		ts->timestamp = it->up - interval;
+ 		return;
+ 	}
+@@ -169,11 +169,11 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+ EXPORT_SYMBOL_NS_GPL(inv_sensors_timestamp_interrupt, "IIO_INV_SENSORS_TIMESTAMP");
  
- 	/*
- 	 * After ODR change the time interval with the previous sample is
--	 * undertermined (depends when the change occures). So we compute the
-+	 * undertermined (depends when the change occurs). So we compute the
- 	 * timestamp from the current interrupt using the new FIFO period, the
- 	 * total number of samples and the current sample numero.
- 	 */
-diff --git a/drivers/iio/common/ms_sensors/ms_sensors_i2c.c b/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
-index 5884708636818..1960a2ce82a8b 100644
---- a/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
-+++ b/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
-@@ -96,7 +96,7 @@ EXPORT_SYMBOL_NS(ms_sensors_read_prom_word, "IIO_MEAS_SPEC_SENSORS");
-  *
-  * Generic ADC conversion & read function for Measurement Specialties
-  * devices.
-- * The function will issue conversion command, sleep appopriate delay, and
-+ * The function will issue conversion command, sleep appropriate delay, and
-  * issue command to read ADC.
-  *
-  * Return: 0 on success, negative errno otherwise.
+ void inv_sensors_timestamp_apply_odr(struct inv_sensors_timestamp *ts,
+-				     uint32_t fifo_period, size_t fifo_nb,
++				     u32 fifo_period, size_t fifo_nb,
+ 				     unsigned int fifo_no)
+ {
+-	int64_t interval;
+-	uint32_t fifo_mult;
++	s64 interval;
++	u32 fifo_mult;
+ 
+ 	if (ts->new_mult == 0)
+ 		return;
+@@ -194,7 +194,7 @@ void inv_sensors_timestamp_apply_odr(struct inv_sensors_timestamp *ts,
+ 		fifo_mult = fifo_period / ts->chip.clock_period;
+ 		fifo_period = fifo_mult * ts->chip_period.val;
+ 		/* computes time interval between interrupt and this sample */
+-		interval = (int64_t)(fifo_nb - fifo_no) * (int64_t)fifo_period;
++		interval = (s64)(fifo_nb - fifo_no) * (s64)fifo_period;
+ 		ts->timestamp = ts->it.up - interval;
+ 	}
+ }
+diff --git a/include/linux/iio/common/inv_sensors_timestamp.h b/include/linux/iio/common/inv_sensors_timestamp.h
+index 8d506f1e9df29..e4e720e6f4b72 100644
+--- a/include/linux/iio/common/inv_sensors_timestamp.h
++++ b/include/linux/iio/common/inv_sensors_timestamp.h
+@@ -13,9 +13,9 @@
+  * @init_period:	chip initial period at reset in ns
+  */
+ struct inv_sensors_timestamp_chip {
+-	uint32_t clock_period;
+-	uint32_t jitter;
+-	uint32_t init_period;
++	u32 clock_period;
++	u32 jitter;
++	u32 init_period;
+ };
+ 
+ /**
+@@ -24,8 +24,8 @@ struct inv_sensors_timestamp_chip {
+  * @up:	interval upper bound
+  */
+ struct inv_sensors_timestamp_interval {
+-	int64_t lo;
+-	int64_t up;
++	s64 lo;
++	s64 up;
+ };
+ 
+ /**
+@@ -35,9 +35,9 @@ struct inv_sensors_timestamp_interval {
+  * @values:	table of all measured values, use for computing the mean
+  */
+ struct inv_sensors_timestamp_acc {
+-	uint32_t val;
++	u32 val;
+ 	size_t idx;
+-	uint32_t values[32];
++	u32 values[32];
+ };
+ 
+ /**
+@@ -54,13 +54,13 @@ struct inv_sensors_timestamp_acc {
+  */
+ struct inv_sensors_timestamp {
+ 	struct inv_sensors_timestamp_chip chip;
+-	uint32_t min_period;
+-	uint32_t max_period;
++	u32 min_period;
++	u32 max_period;
+ 	struct inv_sensors_timestamp_interval it;
+-	int64_t timestamp;
+-	uint32_t mult;
+-	uint32_t new_mult;
+-	uint32_t period;
++	s64 timestamp;
++	u32 mult;
++	u32 new_mult;
++	u32 period;
+ 	struct inv_sensors_timestamp_acc chip_period;
+ };
+ 
+@@ -68,19 +68,19 @@ void inv_sensors_timestamp_init(struct inv_sensors_timestamp *ts,
+ 				const struct inv_sensors_timestamp_chip *chip);
+ 
+ int inv_sensors_timestamp_update_odr(struct inv_sensors_timestamp *ts,
+-				     uint32_t period, bool fifo);
++				     u32 period, bool fifo);
+ 
+ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+-				     size_t sample_nb, int64_t timestamp);
++				     size_t sample_nb, s64 timestamp);
+ 
+-static inline int64_t inv_sensors_timestamp_pop(struct inv_sensors_timestamp *ts)
++static inline s64 inv_sensors_timestamp_pop(struct inv_sensors_timestamp *ts)
+ {
+ 	ts->timestamp += ts->period;
+ 	return ts->timestamp;
+ }
+ 
+ void inv_sensors_timestamp_apply_odr(struct inv_sensors_timestamp *ts,
+-				     uint32_t fifo_period, size_t fifo_nb,
++				     u32 fifo_period, size_t fifo_nb,
+ 				     unsigned int fifo_no);
+ 
+ static inline void inv_sensors_timestamp_reset(struct inv_sensors_timestamp *ts)
 -- 
 2.53.0
 
