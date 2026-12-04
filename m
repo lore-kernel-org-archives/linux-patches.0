@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387010;
-	b=krV+yLxDEWXKvL9GGveI1LIzmW9P5d3LBOrcETuwCXhVMQHpOCvGw1LCH0klaBLpBXqb
-	 HRCL2JFJJA+fMsjX9/SeZsH3wSfVVTvwDSYYBhiDzVtDxL7gBL04OoWaIopiXo0b/ADZm
-	 qJSR0uve2JYOHHnXsR8B+FPrvOctik5PqZ8WOHyskSvHwR3arfwHtXIB4Xl2P7hlxvLbo
-	 JUGrykGpNzhgPkkfr0upPYwXLuPDL4Aex/IiZNDdJz0p0Oq8KI0tXH2A1H/ySmJDuN9rj
-	 SMbNi8Zybn+Bf4X01l/YWAWGHqh6KJoGZQBL7XlcfrTlopVOlaiw51FKzeOzfzmi0QQ==
+	t=1796387012;
+	b=katY/xxUyhUiMwOJ3joARx7R0g7X/E1LSLGt2QPkQBgBDIC2MxDHifkSbd4Zy9OjyYc3
+	 MEbztEVVoH9C8Toxc7Tg/Usi1Yh2a6myiY8/+o/uTXJdwqrYr/jid29sXJC/v0u/DKWv1
+	 gPEHeYfUDyoW9zVAgAMUe+naJ5d72i/ZbOJfbrVrDIsmuOJT06jGq+xm+lFWZDm3a4BMf
+	 wSp0Tke/IFGaejXox7RaNpRIxmzI+5SOOG3rmOiic4JyeCPVaK3O4Q4tobmQGy8B/vEtP
+	 27H6elgY9c2s0RIXJ52eg58RU8iXx3YibxwGJg3DhayYlke6ckQYkda2/nJ1l23AZmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387012;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JuuAFeFkTzuClT66CSMKEib/M+ldb2grjEsDaotGXN8=;
-	b=w+ffCfdfeK6L/PSxzhQAnlXhKtzWInDNE71I6tfMVsDshzWt+pAuj5FlbeRSnCLv09TK
-	 OXom3TP+gFwbAPU3zJua5KK0GtTc/BDrOlXS6xVnC7/8XXTfnM1G8436FoZWKEfvMhIQK
-	 S3QafbeEJPbyXrahYhAl5VDQywov577gLHnZf6lNCrimUYP/2Ges4qS7cUKODK5lvnC/K
-	 SWTkJjfJ98rDXtW+/wMbPTanOdsXmmFRz/UXY3936yj+TOff2MYgMCvx61peCpEGwOomN
-	 mNP2CKO3UUKeorRI+BjIITjAs9Kv0X+2a1sN+lrKqN26W75jz0pfzV/NklC0fq1v+5A==
+	bh=2iDLEzItoPpkGZbFZ5K2pXKlfBuv46x+AlLKzSCT1D4=;
+	b=ODneTLuTPNLxR7osaDIh6Ag+QZOM/8J3JgnMc28XlUNwB2XZXKtTm+i2wsLzsW3oZe3v
+	 t+hlblQXJZ3vB7mrIT+heOLEQR4KdASZq6fwRYCB66p4LrzBIieN+1Esal6oov8vnKs3W
+	 Cw6brnUUfGpKFISBacoXnsIRapOzfbEisRaR0/jLzc+9HPutKpSCFPcv7XG1WyzD1ugQx
+	 2wKtaPW7jLrkbvbyGMxQ9uXf/U+G3lV/A5HiaqmqiDFVyhqQBRjkSnc2FLPsaRFotkQLo
+	 Lh4OtIhNd7CXotcV9/P5aCaWR2twFGRyPfFLBX7A1g0OfvWdBk7SuCj+3JqWDJBJBLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJvaNqLS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YHHID83a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2449D606A322;
-	Fri,  4 Dec 2026 12:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CAF606A322;
+	Fri,  4 Dec 2026 12:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJvaNqLS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2181F000CE;
-	Fri,  4 Dec 2026 12:23:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YHHID83a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1D6A1F000C2;
+	Fri,  4 Dec 2026 12:23:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387009;
-	bh=JuuAFeFkTzuClT66CSMKEib/M+ldb2grjEsDaotGXN8=;
+	s=korg; t=1796387012;
+	bh=2iDLEzItoPpkGZbFZ5K2pXKlfBuv46x+AlLKzSCT1D4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uJvaNqLS1ddFZa0n46CKFsPuWovjLih4j97IgFDz4dNN0nq32V2pkTRpSqozG1229
-	 1h7QBcKf027IWS0kyA5ib2zgqqlFeKCzUXQEc1GeXGiKiHJ7hZOqYVEH1C4XQTx0p7
-	 qKRuDErxVxFCM20RE4xD9eTcdoVBWZX+l+nlrul4=
+	b=YHHID83a50yt8pNnRs0tahGlTBoePlS86pPsK4Gg4gUA8ja8gysSNfHZAHnbFj389
+	 l935g1qMyEfVWjqjSbwXNX7dtq7JDS4nh6PErR4UIHpPLidS8podmTowZn08Om67uA
+	 QLdHU9zMthQoiOoc5fs4qW/APCCw8+6h3pN7u1z4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Jia Jia <physicalmtea@gmail.com>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0094/1059] soreuseport: annotate data-races around reuse->socks[] and num_socks
-Date: Fri,  4 Dec 2026 18:53:45 +0900
-Message-ID: <20261204100646.550675944@linuxfoundation.org>
+Subject: [PATCH 6.1 0095/1059] vhost-scsi: validate event queue descriptor direction
+Date: Fri,  4 Dec 2026 18:53:46 +0900
+Message-ID: <20261204100646.577848001@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,115 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Linfeng Sun <linfeng.sun.dev@gmail.com>
 
-[ Upstream commit 213d491308b99d026514c93980cf8dd572226b1b ]
+[ Upstream commit 3d8c5b714c186d08c8fe8c8cfd1f9b89525ab067 ]
 
-reuseport_select_sock() and reuseport_migrate_sock() read
-reuse->num_socks and reuse->socks[] locklessly under RCU, while
-writers holding reuseport_lock can change them.
+vhost_get_vq_desc() returns the number of device readable (output) and
+device writable (input) iovec segments. A guest can submit an eventq
+descriptor chain that fills vq->iov with output segments, setting out
+to ARRAY_SIZE(vq->iov) and in to zero.
 
-Readers snapshot num_socks once, then index socks[] with it.
-Meanwhile, writers can perform several operations, storing into
-slots below the reader's stale count:
+When the host later queues a vhost-scsi event, vhost_scsi_do_evt_work()
+uses out as the index of the first input segment. This accesses one element
+beyond vq->iov and triggers an array-index-out-of-bounds report. With
+panic_on_warn enabled, the report panics the host.
 
-- __reuseport_detach_sock() moves the last socket into slot i.
-- __reuseport_add_sock() then writes the new socket at the
-  (now smaller) num_socks index.
-- reuseport_stop_listen_sock() calls __reuseport_detach_sock()
-  then __reuseport_add_closed_sock(), which writes slot
-  max_socks - num_closed_socks - 1. This can be the slot a reader
-  still considers part of the listener region when the array is full.
-- __reuseport_detach_closed_sock() can then rewrite that slot.
+The event queue accepts device writable buffers only. Reject chains that
+contain output segments or lack an input segment before using out as an
+index. The input check prevents the out-of-bounds access, while the output
+check validates the eventq descriptor direction.
 
-All pointers stored in socks[] remain valid for the RCU grace period,
-but without annotations the compiler is allowed to tear or reload
-these accesses. For instance, reuseport_select_sock_by_hash() could
-reload reuse->socks[i] between the sk_state/sk_incoming_cpu checks
-and the return, returning a socket that did not pass them.
+I found the descriptor direction issue myself, though the patch was
+written with AI assistance.  The out-of-bounds read with an
+output-only chain was separately reported by Jia Jia.
 
-Use WRITE_ONCE() for all socks[] stores done while the array is
-visible to readers, and for num_socks updates (readers already use
-READ_ONCE()). Use READ_ONCE() in the two lockless readers.
-
-Fixes: ef456144da8e ("soreuseport: define reuseport groups")
-Link: https://lore.kernel.org/netdev/20260902071900.395567-1-ruanjinjie@huawei.com/
-Cc: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261030120956.3026324-1-edumazet@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: a6c9af87363c ("tcm_vhost: Add hotplug/hotunplug support")
+Reported-by: Jia Jia <physicalmtea@gmail.com>
+Assisted-by: OpenAI-Codex:GPT-5
+Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
+Message-ID: <20261009-fix-arrary-index-out-of-bounds-in-vhost_scsi_complete_events-v2-1-1f7689a54735@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/sock_reuseport.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ drivers/vhost/scsi.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
-index 5a165286e4d8e..e7685956b09d7 100644
---- a/net/core/sock_reuseport.c
-+++ b/net/core/sock_reuseport.c
-@@ -124,10 +124,10 @@ static int reuseport_sock_index(struct sock *sk,
- static void __reuseport_add_sock(struct sock *sk,
- 				 struct sock_reuseport *reuse)
- {
--	reuse->socks[reuse->num_socks] = sk;
-+	WRITE_ONCE(reuse->socks[reuse->num_socks], sk);
- 	/* paired with smp_rmb() in reuseport_(select|migrate)_sock() */
- 	smp_wmb();
--	reuse->num_socks++;
-+	WRITE_ONCE(reuse->num_socks, reuse->num_socks + 1);
- 	reuseport_get_incoming_cpu(sk, reuse);
- }
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 8d33e694d318e..8974bb13f8e18 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -493,6 +493,16 @@ vhost_scsi_do_evt_work(struct vhost_scsi *vs, struct vhost_scsi_evt *evt)
+ 		return;
+ 	}
  
-@@ -139,8 +139,8 @@ static bool __reuseport_detach_sock(struct sock *sk,
- 	if (i == -1)
- 		return false;
- 
--	reuse->socks[i] = reuse->socks[reuse->num_socks - 1];
--	reuse->num_socks--;
-+	WRITE_ONCE(reuse->socks[i], reuse->socks[reuse->num_socks - 1]);
-+	WRITE_ONCE(reuse->num_socks, reuse->num_socks - 1);
- 	reuseport_put_incoming_cpu(sk, reuse);
- 
- 	return true;
-@@ -149,7 +149,7 @@ static bool __reuseport_detach_sock(struct sock *sk,
- static void __reuseport_add_closed_sock(struct sock *sk,
- 					struct sock_reuseport *reuse)
- {
--	reuse->socks[reuse->max_socks - reuse->num_closed_socks - 1] = sk;
-+	WRITE_ONCE(reuse->socks[reuse->max_socks - reuse->num_closed_socks - 1], sk);
- 	/* paired with READ_ONCE() in inet_csk_bind_conflict() */
- 	WRITE_ONCE(reuse->num_closed_socks, reuse->num_closed_socks + 1);
- 	reuseport_get_incoming_cpu(sk, reuse);
-@@ -163,7 +163,8 @@ static bool __reuseport_detach_closed_sock(struct sock *sk,
- 	if (i == -1)
- 		return false;
- 
--	reuse->socks[i] = reuse->socks[reuse->max_socks - reuse->num_closed_socks];
-+	WRITE_ONCE(reuse->socks[i],
-+		   reuse->socks[reuse->max_socks - reuse->num_closed_socks]);
- 	/* paired with READ_ONCE() in inet_csk_bind_conflict() */
- 	WRITE_ONCE(reuse->num_closed_socks, reuse->num_closed_socks - 1);
- 	reuseport_put_incoming_cpu(sk, reuse);
-@@ -522,7 +523,7 @@ static struct sock *run_bpf_filter(struct sock_reuseport *reuse, u16 socks,
- 	if (index >= socks)
- 		return NULL;
- 
--	return reuse->socks[index];
-+	return READ_ONCE(reuse->socks[index]);
- }
- 
- static struct sock *reuseport_select_sock_by_hash(struct sock_reuseport *reuse,
-@@ -533,7 +534,7 @@ static struct sock *reuseport_select_sock_by_hash(struct sock_reuseport *reuse,
- 
- 	i = j = reciprocal_scale(hash, num_socks);
- 	do {
--		struct sock *sk = reuse->socks[i];
-+		struct sock *sk = READ_ONCE(reuse->socks[i]);
- 
- 		if (sk->sk_state != TCP_ESTABLISHED) {
- 			/* Paired with WRITE_ONCE() in __reuseport_(get|put)_incoming_cpu(). */
++	/*
++	 * Eventq buffers are device-writable only. A nonzero in count
++	 * guarantees that out is within the bounds of vq->iov.
++	 */
++	if (unlikely(out || !in)) {
++		vq_err(vq, "Invalid event buffer: out %u, in %u\n", out, in);
++		vs->vs_events_missed = true;
++		return;
++	}
++
+ 	if ((vq->iov[out].iov_len != sizeof(struct virtio_scsi_event))) {
+ 		vq_err(vq, "Expecting virtio_scsi_event, got %zu bytes\n",
+ 				vq->iov[out].iov_len);
 -- 
 2.53.0
 
