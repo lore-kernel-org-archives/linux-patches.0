@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380417;
-	b=ELlbMvtiVS7js2kycAuOLdApM9S10UZwJJzwY9T9AEdIScIcqtuJKcTOxIeZwWjCpAw2
-	 zglE/Xae8nWrugSsyMio4n9YZD+sa6Ui0Uq5hwUIOdy/ad9OYRt6SuCzbT8dJ7LZwSUy0
-	 jCmTjnpuBV29lLAqS5oUnX8UVwA9TBz88BKTe6Jg4HHU8ilsN2qb5neGpaMz1Ci7LJ/fD
-	 udoyCsZ42xra/gwGZNf7GOUPCC/mgMYtuo7DcQjizQGJ/WViid7gAEaAPSCwB25ab9nfk
-	 nsnQUOKsEMaHVznhc6ZVnAimffXc82j0TvvA2IcuTKBHqSGo6fABtHWxRK6B/Ruyp2Q==
+	t=1796380420;
+	b=PTAc1LJxOeem5XMmQRbptkgfUzauAF0RxszOzD8Qj0C3xTwMAIlhDugkMAwN2vzXhb3Y
+	 E2onoYElJJ+uT+fGJQgP5tUmCxAgdfmdHE7yupzygN9nPNhJraM8Yg6pI8HC14OKND45v
+	 A/O6y5JpOxU/3amSiSj8bMcVdxExQQUB1w3Y4rk0RNn2gfkj0HUpRBv7VfgiaXFJJFQI5
+	 olQA2V5ATYEhcSn5syPoexRnsa4LQIqbrQY86ehTvOu8lhQTS7aTi1cVecy8O1Eq4qrnx
+	 44cc5F9At3Q8OvPhpZVNS9V613GIZIXC6RKX78xz+8DUa6YojS+E31kWwXuIntZfkeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380420;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N0TZEZoxYX6eD7Obg/hSc3gPvI9tQB5bOqP/SXXBfLI=;
-	b=jCpBQ+vjik9kVflnkKle5YZwmxEOYDdchgXBQGa6925aOVuhDg/zsD+jO/CmwhPBv4gE
-	 JacAkYcxazElyoDQ8SbaV86jpA3unIUWgAF1EV2lgXvCScT0dtFSFRjC6mCrF+WDFzG8d
-	 /kT9U6qcV5/lXd+HlwD4glS9c9J6vnJDVCIN0QlCDXkHaQrdyiC7XM1tLzHuQoCp9N92P
-	 NlLsxFLOXPHGCvejt9CxQnuWJ65BZMjhtXokrzAHkHTjP3SsUWk34rD27iXReO/duMnh5
-	 j5PuABiODLzOqKvpjd9uj8HMDi2lQFTYM1ncVeh2L4gcePJQVCpVr8QaWAGgrZyZsEg==
+	bh=ImohNT+nx1DXBtFyfeq6+oY74Ty01cXjxkmltcrbIyM=;
+	b=4mLTwn5GcsfYNck8+nwlwpGbDFE3szq2d2DalIGhrBJjlZRxTFEXQOxvOWZGzpYAUqRi
+	 Tf6tCVfIkuCFENV/kBjokXSRqMqY2Ou/plT8ZDUBG3776sLoi0zs3csMQaKRaD3BfENIc
+	 SAI/S33eRM6VTYQw8Kvf2EBOKy0jgVyu0eSdAtYutc33+nNzm1jKp8GkYO/eXJrU6JWHX
+	 FB5+NZcOI1LXb/lVg0bKnxMB3qb3tqfnfHzQaS6vOguYU56eYbSIbiA+E897CjLEL06Vk
+	 e3jW66pXaB6lVSlryEwbaY7Z92xQ4aXiqyNrSmsJ6JH66ZHlsrmy0SvbMzM/IZiGxJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BTEO0XjU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoxYDVMA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDFA0606A322;
-	Fri,  4 Dec 2026 10:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F476606A334;
+	Fri,  4 Dec 2026 10:33:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BTEO0XjU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5372C1F000C2;
-	Fri,  4 Dec 2026 10:33:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoxYDVMA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8A011F000C2;
+	Fri,  4 Dec 2026 10:33:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380417;
-	bh=N0TZEZoxYX6eD7Obg/hSc3gPvI9tQB5bOqP/SXXBfLI=;
+	s=korg; t=1796380420;
+	bh=ImohNT+nx1DXBtFyfeq6+oY74Ty01cXjxkmltcrbIyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BTEO0XjURjznEBdfjdxiAMYiDDElB2koXQzlkupHJGShrFd89OkdLSBo5bFnW5Buc
-	 VK3v/wzYNPGBdDs3Rczg07CFUuKxtxaDKBPcx6wiNfOPBZ5ydzvbcjThBsBZCsgKiu
-	 FWCZpLxLmpi85044Se2gkr7k56SWTZPmLlL4/zCk=
+	b=JoxYDVMALNVimKPClOWjHv7qI07W3U5XW8k+vv9eXrFUJ0OZbyn9pz45WjfPF3KZx
+	 fAjNw5gCGQK84+MHnDpPUIVzt/DtYf9PGORZVbdQRt6KiQCSLVjEBIMuN9wFoakjKU
+	 tAxDGp6mIjM5s0bm/iQNb/VtooThVk7xuGNzBOSI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 262/742] bpf: net_sched: Defer bpf_kfree_skb() to irq_work with irqs off
-Date: Fri,  4 Dec 2026 19:02:06 +0900
-Message-ID: <20261204100642.021716708@linuxfoundation.org>
+Subject: [PATCH 7.3 225/742] btrfs: fix delayed inode count leak after failure to delete inode ref
+Date: Fri,  4 Dec 2026 19:01:29 +0900
+Message-ID: <20261204100641.050199165@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,148 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 73f17a98ea707b505b75c45f1ad7535f8d060195 ]
+[ Upstream commit 3100f46985fd14148e79a0e79912180934ef7231 ]
 
-bpf_kfree_skb() is also the destructor of an skb kptr. A destructor runs
-wherever an object or a map value with such a field is freed. That can be
-with irqs off, for example:
+When updating a delayed inode, if we have an inode ref to delete (the flag
+BTRFS_DELAYED_NODE_DEL_IREF is set) and we fail the deletion of the inode
+ref item (if it's in another leaf), we abort the transaction and then
+never release the delayed count for the inode ref deletion (by calling
+btrfs_release_delayed_iref()), resulting in a permanent leak of the
+delayed inode.
 
- - bpf_list_add() drops the new node when @prev is not in the list, while
-   the program holds the bpf_spin_lock of the list, which keeps irqs off.
-   The drop frees a node that has no other reference, with its fields.
+Fix this by jumping to the 'out' label instead and removing the now no
+longer necessary 'err_out' label.
 
- - bpf_local_storage_map_free() frees the fields of each value under the
-   lock of its bucket, which bpf_selem_unlink_nofail() takes with
-   raw_res_spin_lock_irqsave(). A qdisc program can keep an skb in task
-   storage.
-
-The rq lock can be held as well. A program that shares a list with the
-qdisc program gets there:
-
-  prog                    drops the node with
-  ----------------------  ----------------------------------------
-  sched_ext ops.dispatch  bpf_obj_drop()
-  tp_btf/sched_switch     bpf_list_add(), @prev is not in the list
-
-The check from commit 94c8d1c21be4 ("bpf: Reject bpf_obj_drop() from
-tracing progs") catches neither.
-
-Currently bpf_kfree_skb() calls kfree_skb(), which is not made for that.
-The destructor of the skb may enable softirqs, take a lock that sleeps on
-PREEMPT_RT, or wake a task. sock_wfree() wakes the task that waits for
-the socket to become writable, and under the rq lock that deadlocks:
-
-  __schedule()                        holds rq lock, irqs are off
-    bpf_kfree_skb_dtor(skb)
-      kfree_skb(skb)
-        sock_wfree(skb)               a task polls the socket for write
-          __wake_up_common_lock()
-            try_to_wake_up()          the task belongs on this cpu
-              rq_lock(rq)             <- same rq
-
-dev_kfree_skb_any() does not solve it. With irqs off it leaves the skb to
-NET_TX_SOFTIRQ, and raising a softirq outside of an interrupt wakes
-ksoftirqd:
-
-  __schedule()                        holds rq lock, irqs are off
-    bpf_kfree_skb_dtor(skb)
-      dev_kfree_skb_irq_reason(skb)
-        raise_softirq_irqoff()        in_interrupt() == 0
-          wake_up_process(ksoftirqd)
-            ttwu_queue()              cpu == this_cpu
-              rq_lock(rq)             <- same rq
-
-With irqs on it is kfree_skb(), which on PREEMPT_RT must not run with
-preemption off either, as after bpf_preempt_disable():
-
-  bpf_kfree_skb(skb)                  preempt_count() == 1
-    sock_wfree(skb)                   a writer sleeps in sk_wq
-      __wake_up_common_lock()
-        spin_lock_irqsave(&wq_head->lock)
-
-Free the skb from an irq_work in these contexts, like
-bpf_async_refcount_put() does: with irqs off, and on PREEMPT_RT whenever
-the caller is not preemptible. The skb waits on a lock-less list, linked
-through skb->ll_node. A shared skb only loses the reference of the caller:
-as in dev_kfree_skb_irq_reason(), the last reference is the one that may
-link the skb.
-
-The irq_work frees the list with dev_kfree_skb_any(). Without PREEMPT_RT
-it runs in hard irq context, where dev_kfree_skb_any() leaves the skb to
-NET_TX_SOFTIRQ and wakes nobody. With PREEMPT_RT it runs in the irq_work
-thread, where dev_kfree_skb_any() is kfree_skb() and may sleep.
-
-Everywhere else bpf_kfree_skb() remains kfree_skb(). Qdisc_ops::enqueue
-and Qdisc_ops::dequeue run with irqs on, so a qdisc pays for the test of
-the irq flag and no more. NET_SCH_BPF cannot be a module, so no exit path
-has to wait for the irq_work.
-
-Fixes: 870c28588afa ("bpf: net_sched: Add basic bpf qdisc kfuncs")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Link: https://patch.msgid.link/7a28c63f6b3d61442dbee1950f9a76d278a0f5be.1795550039.git.memxor@gmail.com
+Fixes: 67de11769bd5 ("Btrfs: introduce the delayed inode ref deletion for the single link inode")
+Link: https://sashiko.dev/#/bug/linux-3520c6eb-7928-477d-b369-9caff2b98d10
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sched/bpf_qdisc.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ fs/btrfs/delayed-inode.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/net/sched/bpf_qdisc.c b/net/sched/bpf_qdisc.c
-index 098ca02aed89c..9e249a87d6bee 100644
---- a/net/sched/bpf_qdisc.c
-+++ b/net/sched/bpf_qdisc.c
-@@ -5,6 +5,7 @@
- #include <linux/bpf.h>
- #include <linux/btf.h>
- #include <linux/filter.h>
-+#include <linux/irq_work.h>
- #include <net/pkt_sched.h>
- #include <net/pkt_cls.h>
- 
-@@ -184,6 +185,19 @@ static int bpf_qdisc_gen_epilogue(struct bpf_insn *insn_buf, const struct bpf_pr
- 	return insn - insn_buf;
- }
- 
-+static LLIST_HEAD(bpf_skb_free_list);
-+
-+static void bpf_skb_free_irq_work(struct irq_work *work)
-+{
-+	struct llist_node *list = llist_del_all(&bpf_skb_free_list);
-+	struct sk_buff *skb, *next;
-+
-+	llist_for_each_entry_safe(skb, next, list, ll_node)
-+		dev_kfree_skb_any(skb);
-+}
-+
-+static DEFINE_IRQ_WORK(bpf_skb_free_work, bpf_skb_free_irq_work);
-+
- __bpf_kfunc_start_defs();
- 
- /* bpf_skb_get_hash - Get the flow hash of an skb.
-@@ -196,9 +210,22 @@ __bpf_kfunc u32 bpf_skb_get_hash(struct sk_buff *skb)
- 
- /* bpf_kfree_skb - Release an skb's reference and drop it immediately.
-  * @skb: The skb whose reference to be released and dropped.
-+ *
-+ * Also the destructor of an skb kptr, which runs wherever an object or a map
-+ * value with such a field is freed: under a bpf_spin_lock too, with irqs off.
-+ * rq lock can be held as well, so don't wake up ksoftirqd from here.
-  */
- __bpf_kfunc void bpf_kfree_skb(struct sk_buff *skb)
- {
-+	if (irqs_disabled() ||
-+	    (IS_ENABLED(CONFIG_PREEMPT_RT) && !preemptible())) {
-+		/* Only the last reference may link the skb. */
-+		if (refcount_dec_not_one(&skb->users))
-+			return;
-+		llist_add(&skb->ll_node, &bpf_skb_free_list);
-+		irq_work_queue(&bpf_skb_free_work);
-+		return;
-+	}
- 	kfree_skb(skb);
- }
- 
+diff --git a/fs/btrfs/delayed-inode.c b/fs/btrfs/delayed-inode.c
+index db2ffab0941a6..3b9de1a79e16f 100644
+--- a/fs/btrfs/delayed-inode.c
++++ b/fs/btrfs/delayed-inode.c
+@@ -1053,7 +1053,7 @@ static int __btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
+ 		ret = btrfs_search_slot(trans, root, &key, path, -1, 1);
+ 		if (unlikely(ret < 0)) {
+ 			btrfs_abort_transaction(trans, ret);
+-			goto err_out;
++			goto out;
+ 		}
+ 		ASSERT(ret > 0);
+ 		ASSERT(path->slots[0] > 0);
+@@ -1081,7 +1081,6 @@ static int __btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
+ out:
+ 	btrfs_release_delayed_iref(node);
+ 	btrfs_release_path(path);
+-err_out:
+ 	btrfs_delayed_inode_release_metadata(fs_info, node, (ret < 0));
+ 	btrfs_release_delayed_inode(node);
+ 	return ret;
 -- 
 2.53.0
 
