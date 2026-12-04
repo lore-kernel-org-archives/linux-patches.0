@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382988;
-	b=c2KOfbBjc3rE5xZDquzBPSGeHMAtUztr0cFkLWHxy6gJLmUoNDi5pdVqIC3IzZkeG0T+
-	 G5fhGdyxp4qWu/a06CHph0fzPLeOUwNWW0/pTF2iGps7UqQ4GVzT5ulls8fC1mVjMFgMt
-	 mZv2r7cUAkj9UTfoMU+VhrHv1A/etvJUK5W7dubXANmRX7kVYL9g4oO9hhP3BfDlR3P/A
-	 Wapkgd1r0H/mVxYO07R4/EVs07XrBaUdZAvk38Jl25xAS30+NdFD7KTVqIkB+EV9u27qX
-	 pT7Yz8FWrCllCatg0ZxmLAqlnj/AT6BLQmKEQqvS1gAhCoYbb1BrFhnYvZLz8A+TrMA==
+	t=1796382990;
+	b=oMfKHccwT1HX5/xq/PIz1xbRAcZ1LL48C055mWvB6aSzQ/OQAtgWimVQvZrueIdN3V9Y
+	 +ZsgHahPQi06hVnwyYFYlyNJ+l1vwZonk83MApBFXBJafRhNIDvK3fERjvckrYi7hdnBv
+	 xHbsuOmxzsD7+XjhAs0RyjUM0o/pOA03S+riie2uIF9hCvDoRAHFv50FQsEDOXsdVM3+i
+	 a1XNtGUqELJHm9Rq4LOig3it6fYIJcBXgXcKJpuetxBEfxJVxB7cv6PY2zmLuHtZw1m0t
+	 uGVG194JcmPSyl7UH1QcK1ijfybKKQEtuLJUgZ3xusLSzN5/bmMtrnVM9kEjRKt0KAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xRNCKQYp1T7gRfTZPnnGN73xB3ez8PL9hXSgtmYD488=;
-	b=Ysc/8g+AvNsVngqp0gJaf7dkZpxh3Fbc1cDiUI5I0F50dKT6ZHjLtPAcfEs0oYyXf2/G
-	 ZdcdDLiRCngfYuposshwHwbyEwQIG787h3fPJ3Y/Y5wKFymWH+Ttnk5Vd8nSWLY4eZi+6
-	 5vuwM+xKBdQuRATtdVCpgBOZbrwyyq7akZa0m9pvW4c8UOVxIX2tMDAB3Sx3SsdMfgfn9
-	 +E3W6He5hvCCVUNaLy563SwgvrDgXyqUI+Wsy4osrYv55cmDbEFpUOdewaRPjeiy35S1J
-	 kSMr8mDlZVf1dztAUgC85pcwEMvoq8t9KjI+NrOzVq61A0bQAub31nZVDfG/z+cp76g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yJLZk6Z2h6/Y44hhLDI6A+Pwb7rkMPNdC9yzJSa6FGE=;
+	b=t84qTG/Fc/rOJio1J+zStPZwokx3vMF3IGAEBdk8TAyK+NjoMQgt0p/WITqDx8efuKpr
+	 cRk/1SVeV6V9B5takOoBvCRnPHoS6e3nbAo7M7Q8myPKuTpJwPVNSf+3QM/07wrJpswLj
+	 OjBej+E7DBYKBWJBtwFnmENso1SjrLuWDT8ip2wt8cN1IklXt4Zt7sbqqaZJovpx1D88B
+	 UD6RmKNDV0kZyoHAMXeFOn6Qllrl8Tw7ADs5xx7BKI0TzbcvnW/4zCYE5TeCqXugNQ+NA
+	 /5UQq3LRl5/nLzusrvZgl0+vUeT4Gd5xgxBLAMwEJDkPLSFgHqf6EpaAWS8HEiC6cUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qbNuj8N2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qspgnRzJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CC7606A322;
-	Fri,  4 Dec 2026 11:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 778A5606A32C;
+	Fri,  4 Dec 2026 11:16:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qbNuj8N2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E981F000C2;
-	Fri,  4 Dec 2026 11:16:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qspgnRzJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E15BE1F000C2;
+	Fri,  4 Dec 2026 11:16:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382988;
-	bh=xRNCKQYp1T7gRfTZPnnGN73xB3ez8PL9hXSgtmYD488=;
+	s=korg; t=1796382990;
+	bh=yJLZk6Z2h6/Y44hhLDI6A+Pwb7rkMPNdC9yzJSa6FGE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qbNuj8N2sqZFA4HesVa3HWv+8i/zsvk+9F+rMziworZF94fXmZa/d3HQrR67LcHlw
-	 HpSk81MeTHNCwi+Qd/KnbV5/p6y096xljT/tsVFfXBCxXqoNIezVTZ7am1obPmIBCd
-	 PKKuFrb2VjCkm1hgfA4xvTDx+yHg1sMjE3vjeV4I=
+	b=qspgnRzJqC0tq7cfAONyyqWaRMMe1z/WIecl6AHLyV03T1mJ2JZxlG2f7XY4qaM7c
+	 XQTxi6p3dEacGb9Yb/gb1nLO3iks92V6MdxfHgWeDWaMqmmd2yNmBXcPTocLNhLThl
+	 2lvOVkSB7s3Hg32SM3rhcdcdpMBTBIAxLMLKJ02E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Davey Hughes <davidralphhughes@gmail.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 680/703] drm/vc4: Look up the async page flip fence before committing the flip
-Date: Fri,  4 Dec 2026 19:09:39 +0900
-Message-ID: <20261204100645.908419923@linuxfoundation.org>
+Subject: [PATCH 6.18 681/703] drm/amd/display: Keep FreeSync flip timing across plane resets
+Date: Fri,  4 Dec 2026 19:09:40 +0900
+Message-ID: <20261204100645.936480967@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -62,106 +64,99 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Davey Hughes <davidralphhughes@gmail.com>
 
-[ Upstream commit f9fc6da01a290609428d308033143f1d96ab658f ]
+[ Upstream commit fff46a322847a54cf11d5af3d7fc7fa07bc71b29 ]
 
-vc4_async_page_flip_common() ignores dma_resv_get_singleton() failures.
-By then the plane state already points at the new framebuffer, so the
-flip is never completed. So, its state leaks, the vblank reference is
-never dropped and the event is never sent.
+dm_update_plane_state() replaces the DC plane with a newly allocated one
+whenever the plane is reset. The new plane's flip timing is zero, and
+mod_freesync_handle_preflip() runs before DC stores the new plane's
+first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
+itself as the last render time: the monotonic clock modulo about 71.6
+minutes.
 
-Look up the fence before changing any state, so the error can be properly
-returned to userspace.
+On a panel with below-the-range compensation (BTR), that engages BTR and
+pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
+panel). A panel without BTR (max refresh below twice the min) goes
+through the fixed refresh path instead and locks to its max refresh
+after six frames.
 
+It takes a reset on every flip to keep the panel there, and color
+management changes reset the plane. DRM sets color_mgmt_changed whenever
+a color property is given a different blob, even one with the same
+contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
+at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
+(current KWin master no longer does). Plane resets for CRTC color
+changes, added by
+commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
+changes"), and later for plane color properties and colorops, made this
+reachable on every flip.
+
+Copy the flip timing from the old DC plane into the new one when the
+plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
+the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
+for the previous commit, so the copy holds that commit's flip and does
+not race with DC writing it. This covers both the BTR and the fixed
+refresh path. A plane that is newly enabled or moved to another CRTC
+still starts without history.
+
+Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
 Cc: stable@vger.kernel.org
-Fixes: d19e00ee06a9 ("drm/vc4: crtc: Fix out of order frames during asynchronous page flips")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-3-d33cbe99ed5d@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+[ sashal: Kept this tree's struct drm_atomic_state signature instead of struct drm_atomic_commit, and adjusted the helper's neighbouring context lines to match the older function declarations and color-management check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_crtc.c |   27 ++++++++++++---------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |   22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
---- a/drivers/gpu/drm/vc4/vc4_crtc.c
-+++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -948,33 +948,22 @@ static void vc4_async_page_flip_fence_cb
- 	queue_work(vc4_crtc->async_flip_wq, &flip_state->work);
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -9837,6 +9837,25 @@ static void dm_arm_vblank_event_pre_prog
+ 		drm_crtc_vblank_get(&acrtc->base);
  }
  
--static int vc4_async_set_fence_cb(struct drm_device *dev,
--				  struct vc4_async_flip_state *flip_state)
-+static void vc4_async_set_fence_cb(struct vc4_async_flip_state *flip_state)
- {
--	struct drm_framebuffer *fb = flip_state->fb;
--	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
- 	struct vc4_crtc *vc4_crtc = to_vc4_crtc(flip_state->crtc);
--	int ret;
- 
- 	INIT_WORK(&flip_state->work, vc4_async_page_flip_work);
- 
--	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
--				     &flip_state->fence);
--	if (ret)
--		return ret;
--
- 	if (flip_state->fence &&
- 	    !dma_fence_add_callback(flip_state->fence, &flip_state->cb,
- 				    vc4_async_page_flip_fence_cb))
--		return 0;
-+		return;
- 
- 	/* No fence or the fence has already signaled. Complete the flip
- 	 * immediately, after earlier queued flips.
- 	 */
- 	flush_workqueue(vc4_crtc->async_flip_wq);
- 	vc4_async_page_flip_work(&flip_state->work);
--
--	return 0;
- }
- 
- static int
-@@ -983,14 +972,22 @@ vc4_async_page_flip_common(struct drm_cr
- 			   struct drm_pending_vblank_event *event,
- 			   uint32_t flags)
- {
--	struct drm_device *dev = crtc->dev;
-+	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
- 	struct drm_plane *plane = crtc->primary;
- 	struct vc4_async_flip_state *flip_state;
-+	int ret;
- 
- 	flip_state = kzalloc(sizeof(*flip_state), GFP_KERNEL);
- 	if (!flip_state)
- 		return -ENOMEM;
- 
-+	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
-+				     &flip_state->fence);
-+	if (ret) {
-+		kfree(flip_state);
-+		return ret;
-+	}
++/*
++ * FreeSync times each frame from the plane's previous flip, and a plane
++ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
++ * this at commit time, not in atomic check: by then the previous commit
++ * has finished writing it.
++ */
++static void
++dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
++			   struct drm_plane_state *old_plane_state,
++			   struct drm_plane_state *new_plane_state)
++{
++	struct dc_plane_state *old_dc_plane_state =
++		to_dm_plane_state(old_plane_state)->dc_state;
 +
- 	drm_framebuffer_get(fb);
- 	flip_state->fb = fb;
- 	flip_state->crtc = crtc;
-@@ -1016,7 +1013,7 @@ vc4_async_page_flip_common(struct drm_cr
- 	 */
- 	drm_atomic_set_fb_for_plane(plane->state, fb);
++	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
++	    old_plane_state->crtc == new_plane_state->crtc)
++		dc_plane_state->time = old_dc_plane_state->time;
++}
++
+ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 				    struct drm_device *dev,
+ 				    struct amdgpu_display_manager *dm,
+@@ -9936,6 +9955,9 @@ static void amdgpu_dm_commit_planes(stru
+ 		if (!dc_plane)
+ 			continue;
  
--	vc4_async_set_fence_cb(dev, flip_state);
-+	vc4_async_set_fence_cb(flip_state);
- 
- 	/* Driver takes ownership of state on successful async commit. */
- 	return 0;
++		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
++					   new_plane_state);
++
+ 		bundle->surface_updates[planes_count].surface = dc_plane;
+ 		if (new_pcrtc_state->color_mgmt_changed) {
+ 			bundle->surface_updates[planes_count].gamma = &dc_plane->gamma_correction;
 
 
