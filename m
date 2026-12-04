@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381805;
-	b=e+dpgicB88Z4a6UD5ZdipCpxKY0e2VhAmEiCGrRqZrp/nnSg8z6ykdzSGo4feUR1eqYD
-	 i+3Obs7TZAe6Y5d3g0v4Svc6JqjWZwv8ik0CfUFpweoT7uPL7PTXjNAJVa7Y+TqD4IBvg
-	 v7+wD6KEI2hORYcz2AWvgCAd81+B48ZpN9m0hTsNedztrBkgky7c5H1vOfuyiy1lEimWx
-	 DtdWkcp+0jnhxURUbuUF1kVMpIR8aj9QvHUCdB8S9tGNqp1SCWm6Tc1AXi28onlFjKPeb
-	 ApdL3alSLm3uqhpcMpcqy0S+g4EBPwzVwi86q5GQw9Vze1+LYFs9e8idOTtAx+GO4Gw==
+	t=1796381807;
+	b=r+hNeFHHHY03A80HubtGzZ72B6XO95ovBETi7Dcm1ZUKHmaoyzk8G2jMOfX6cmDuzaUO
+	 5gYI/JCpfhdomMBFmq0IPzyJNH7VbA1FlzqLskVFZCT+Ld1qDqmI3VaznijFmTIjJUWQ5
+	 ggj0Yjinfi8RDOUq/rBNsf8hf4om+HIBGYzRYCRiTRGVHzptHexUrzhTqCkfI2IFD4Eqt
+	 zwZxKDcH+MXrQy5erTbuuoelA9U/oBkNY3LjQOLtSlGFgM23AW7dKO7VcvIOW4q72p2Re
+	 V6AUibH8z3ttWjGD46eRt1M9VOyFTY2Q7u3lDFfWWJMj8RVP1TQjhZ1Z2ti62UFiNpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D8JVNRAWYdBgOeZpEmY0FxEBkvD57dqrtqg5LztENzQ=;
-	b=kQwfIIX8UiiObR+pB7zclBratgI/tpoAHnR/olnBoR0PGDcl2E08YVj+yqPDI7hY7aei
-	 HpI4wKbz8sgvhvlPn2qgjMixkrgx1MHatC2GCvlz8k2hI1TYSSA1/QMSbaKmE6alzIZNs
-	 4FWwG2HCdtbGSYuifUVCBX20pgA4DrvBrcUFnOlDF3aZ8jUSsifgTJZ2qTmN/xlkItmfr
-	 btq7Pngc1AY2pTj5POhtLVPtvP0tu4WJjkVvGq4tdPZQJu7JmEYJopAKV06vFv7a25uPV
-	 +Nvej+Y/1VAB+406IrKYTVmw5RVtswhogRO0KgG5y3ypomW2sSkjXkcxDyHbPVFqfng==
+	bh=1XTY3a+UmD2ZDA6vNLPCpkFylo8/5H49kDr652xTuls=;
+	b=g8o85fKyotrqNEm+xgEbZHES56Iu3KN+hY5Flt0XmQXDpo9+Z4tLZxF+rZMw5rr/19yK
+	 DQhZCmW64NP3Y6liwDfuez+ECuYXYVHPV/8317mGPYz66B54Ulf3Hj2ymVL8RKprqBGEJ
+	 UbXdVIl0MfQ38cvbLnnE4+xLbKmD+u5GxaYBAgMvePtangFf03Sl7xipNKew9r8PTHDkC
+	 ko2rHbiYR51S+y7un2pQJPVQqzyy9/LFvXPmS0essFkFs/8XTODG5Xcs8+/NwazzH0BD4
+	 dqZx8TnkfCc20DEQNGQB8MwnKicbFcbbktXm07HNBZDFhvToxO7z2mX6lcYNRXyEu0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lLCkL4vc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WbNwEv3c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B50D606A680;
-	Fri,  4 Dec 2026 10:56:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF376606A681;
+	Fri,  4 Dec 2026 10:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lLCkL4vc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3CC51F000CE;
-	Fri,  4 Dec 2026 10:56:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WbNwEv3c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AC411F000C2;
+	Fri,  4 Dec 2026 10:56:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381805;
-	bh=D8JVNRAWYdBgOeZpEmY0FxEBkvD57dqrtqg5LztENzQ=;
+	s=korg; t=1796381807;
+	bh=1XTY3a+UmD2ZDA6vNLPCpkFylo8/5H49kDr652xTuls=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lLCkL4vcRg4AtzdXrOH0WdpVtlZ7n66kXtnP3JW4ft3ajnP24oLgfTziUg9ReuDSr
-	 GBA0IEslHrZDyrHQeDW3u+0VMvBsgwFfzHbsY5unjHCsUxF9Ju+OOV6zJQZ5Gk/yGF
-	 lzgVBIehrVdnJjM9KE+c6dgGMM9Tf2fxSAH3oCjU=
+	b=WbNwEv3cmY8bcGd2ehx0hBVWo7vdRbURYRSTr1hePFalKSMjs73fV6G0Z155JrKfm
+	 7iew/EmTkPLayVIQHuYseHrzmsopG70bPfTxXWYPQVlfAwWAPymRnAfA1Ef+P3hD4u
+	 JaPlO2osZUO69AiuXRfdqHsALGIyObmhnTctSJfQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Chris Bainbridge <chris.bainbridge@gmail.com>
-Subject: [PATCH 6.18 144/703] wifi: iwlwifi: mvm: correctly check the API version
-Date: Fri,  4 Dec 2026 19:00:43 +0900
-Message-ID: <20261204100631.720984677@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 180/703] xsk: reject TX checksum requests that overflow skb->csum_start
+Date: Fri,  4 Dec 2026 19:01:19 +0900
+Message-ID: <20261204100632.656633037@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,54 +70,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Tianyi Gao <tianyi@cloudflare.com>
 
-[ Upstream commit 06cfbf21b33772266a03a580182b74233f41f2b2 ]
+[ Upstream commit 4fdfed6d0990c82ce3c268814ba1b2c6ad0ce49d ]
 
-The check for the firmware version for the reset handshake
-was wrong. mvm->fw->ucode_ver is the major number itself.
-No need to mask it with IWL_UCODE_MAJOR.
+xsk_skb_metadata() sets the u16 skb->csum_start to hr + csum_start. With
+64K pages, csum_start can be close to U16_MAX, so the sum can overflow.
+The checksum offset then becomes negative. With XDP_UMEM_TX_SW_CSUM,
+skb_checksum_help() triggers a warning. Without it, the device gets a
+CHECKSUM_PARTIAL skb with a negative offset.
 
-We could look at the major number from IWL_UCODE_TLV_FW_VERSION
-but we don't remember that number and looking at fw->ucode_ver
-is good enough.
+Reject this with -EINVAL. Use the limit of skb_partial_csum_set(), which
+also rejects U16_MAX, the "not set" value of transport_header. That
+helper cannot be used here, as the skb built for an IFF_TX_SKB_NO_LINEAR
+device has no linear data.
 
-Fixes: 0eaa1f245ac0 ("wifi: iwlwifi: mvm: don't support the reset handshake for old firmwares")
-Reported-and-tested-by: Chris Bainbridge <chris.bainbridge@gmail.com>
-Link: https://lore.kernel.org/linux-wireless/amzVtgQb2p-_nShU@debian.local/
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20261114193144.ab54bc9717fc.I8cda260e2ef7aedd790915a17cb6832010f82aa4@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-203545@kernel.org/
+Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
+Acked-by: Stanislav Fomichev <sdf@fomichev.me>
+Link: https://patch.msgid.link/20261116162834.30087-1-tianyi@cloudflare.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/intel/iwlwifi/mvm/ops.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ net/xdp/xsk.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
-index 3e7c620821069..0208fdb3b75ff 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
-@@ -1412,15 +1412,13 @@ iwl_op_mode_mvm_start(struct iwl_trans *trans, const struct iwl_rf_cfg *cfg,
- 		 sizeof(mvm->hw->wiphy->fw_version),
- 		 "%.31s", fw->fw_version);
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index 120453647cf4b..081695428431f 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -896,7 +896,8 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
+ 		csum_offset = READ_ONCE(meta->request.csum_offset);
  
--	trans->conf.fw_reset_handshake =
--		fw_has_capa(&mvm->fw->ucode_capa,
--			    IWL_UCODE_TLV_CAPA_FW_RESET_HANDSHAKE);
--
--	/* Those firmware versions claim to support the fw_reset_handshake
-+	/* Some firmware versions claim to support the fw_reset_handshake
- 	 * but they are buggy.
- 	 */
--	if (IWL_UCODE_MAJOR(mvm->fw->ucode_ver) <= 77)
--		trans->conf.fw_reset_handshake = false;
-+	trans->conf.fw_reset_handshake =
-+		fw_has_capa(&mvm->fw->ucode_capa,
-+			    IWL_UCODE_TLV_CAPA_FW_RESET_HANDSHAKE) &&
-+		mvm->fw->ucode_ver > 77;
+ 		if (unlikely(csum_start + csum_offset +
+-			     sizeof(__sum16) > desc->len))
++			     sizeof(__sum16) > desc->len ||
++			     hr + csum_start >= U16_MAX))
+ 			return -EINVAL;
  
- 	trans->conf.queue_alloc_cmd_ver =
- 		iwl_fw_lookup_cmd_ver(mvm->fw,
+ 		skb->csum_start = hr + csum_start;
 -- 
 2.53.0
 
