@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380347;
-	b=rIEtcvziKzciWeNVvjm6JQXHXcF3IDTVGP5JjM0Xx95vaXEIre1rUATY4lWdHobSy3IS
-	 po51bpMfs9/hBYe3tFZwW0Gi9hSnsoYD3JoRekvBzpK1FHN/QfOfLqRXV0QcYTHFusRRs
-	 Uxy4JevXQAAtdTnj+IqjgK1GuKMP7Y69oETbJ4Pps+YV0gvzeen8gJLv9FcvbuLWRRGxP
-	 10M+FnU45hVXlqxsnEyHLBCPRbOLhvexN49sO5ntmOi55jrdx4vNNgVLStZGWQlN3qrrE
-	 xbtdN7hz4DNtzLvyYA0xPetnwMZTBxgKeiDQ8EjnRjUekxEkCnqAx2agcAy5JgkRGXA==
+	t=1796380351;
+	b=CI1SvFbe/Qbs+D5s4B3GZksQUkKdSASqJ0uqgbbL9r5tulS5Y+5JyXEMjfgspTlGWxD5
+	 rwwKMNJSKEW3A2VNumF4PxaC3e4VZeas2kUka4ja5LI9af+V/JKVHwZQU83+fQFdeGJcI
+	 Sp1rP1urS1ew7OClsqsn0vNqxviMCkx5JO7MUZ7wYOsq6OJ5ZDwPnFDn1es+mlM6CjM9R
+	 hknVzYZzbmRrc/sfwfncdPaOBrwdUP9vGr2DazVwl/2VZ3JQCoGMFnb/+tes1+rJUObue
+	 pTV4Ht2U2VIT+fgc+Lw7X/1IxwOPSfjqzO637BWdOLx5PpXVF+Z9PJFIZDoT5jbkpfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380351;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CHYRV/mHrpGVpcGqjXOcfUt1fUhreliIgRUgITEdZpU=;
-	b=yJAfr8Iz2WGOtRRjfe7X5JHvx5eK5YXPg22hwJVB37MhIBDsDAqQJLNHUwpAWj391B04
-	 /mfx+MfWnlRYOepFgrPAleBntIE0bh29skB7xNCR1Ak3xsImiD9aNP/xm1FpJYy3gbjdu
-	 T0d/mBxXUdw5LMnA+Wq5ChBGIH/PDfnMNap1qEGVJh/k3buxacjtXOXifEFQq1k+lpbFF
-	 vbRn7pV+RbV18N0VC0/vpzfTxjxER4Q3WcpArI2+V9FdgC9QZDtvsNCBc949lTdZxrWVl
-	 dZxDjgCyyJfHrAg5gLk4YhRjs16JxozrO0wHvw64O9/fXr6RFcxz3EN09embXcFTHbQ==
+	bh=7SM4Zis+EMiCUbTn01iQnTVH5g/rdwaq5ThTSBfmid0=;
+	b=rlKo5OLWs8RMS8r3kWdpI77kigmcgY/vp8sUF2YHzGlCc+2TilRrzQINLLcgZaSh3N1N
+	 RBQLOfrCk3gQU/iz4/dUO315SQgLsSYiDfHycA+qnztK1q0Px/QGeMpLz4ht5yyXal3bn
+	 567Savm1mx984TLdaYKIFY0be3bywGe52gZmcwn3FiEUTDzr9nwyj9fHMg6ID++yK1Uo4
+	 eganasdVcV9zvomB2bKoppj2N6f3lDd+yPJ+jWY5+YBLNho0u+Pp3okpi+wcL+iyZ2cOh
+	 yJPBfwNQQRPYtZVGWPESSvalEySXYxI2m85XcBuM2m1Sf7vnWr09Sjje1CClXCsZZmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lyu4roWl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="i+o6vy/X";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92EC606A337;
-	Fri,  4 Dec 2026 10:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6194F606A33B;
+	Fri,  4 Dec 2026 10:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lyu4roWl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E8DC1F00A17;
-	Fri,  4 Dec 2026 10:32:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+o6vy/X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D19E21F00A2D;
+	Fri,  4 Dec 2026 10:32:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380346;
-	bh=CHYRV/mHrpGVpcGqjXOcfUt1fUhreliIgRUgITEdZpU=;
+	s=korg; t=1796380351;
+	bh=7SM4Zis+EMiCUbTn01iQnTVH5g/rdwaq5ThTSBfmid0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lyu4roWlHyXVS3uDEoTViNQ/+3706K7z/PnVYBn7VtBsnjzPce0FBDSQpD0SBFdv5
-	 17Gd23/+djU2OpS1wlBxsKjICyC/cCecpvypNDiXnqOh2c2wnl38rFpx5k3x+0x2BU
-	 gUpLaFLnKDMeuBNRRHx+JUGvnP22NWxD2+FM++f0=
+	b=i+o6vy/XRKvYIthxPGHwxZru9QW90zHakhQWrt5Of5FhGaPdWosY0eJaRAvJB5gds
+	 DQ8TqBdYNTRSE4WP2AuzTkOHzNNtWedXgp8JpVMF3T/4Da8BH4vtmDVH8faH6fE8kv
+	 rEwzxAIsWM/o9Ne7lxiewjzSBvoe4SWZ8ajpPrYg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Amelie Delaunay <amelie.delaunay@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 235/742] cpufreq: intel_pstate: Use dedicated lock in set_power_ctl_ee_state()
-Date: Fri,  4 Dec 2026 19:01:39 +0900
-Message-ID: <20261204100641.311553455@linuxfoundation.org>
+Subject: [PATCH 7.3 237/742] arm64: dts: st: add PSCI idle state to STM32MP25 CPU domains
+Date: Fri,  4 Dec 2026 19:01:41 +0900
+Message-ID: <20261204100641.365975712@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,92 +69,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-[ Upstream commit 569e1eb36b033f42a9c363ffe4bfbf50bdadae51 ]
+[ Upstream commit ab4ce1d0630f677032d7e20d27c80ecfbd9960cb ]
 
-Commit eee2a44e4e2b ("cpufreq: Improve suspend-resume synchronization")
-caused lockdep to complain about a possible circular locking dependency
-because intel_pstate_resume() is now called under cpus_read_lock, and it
-calls set_power_ctl_ee_state() that acquires intel_pstate_driver_lock
-which can be held around CPU hotplug locking.
+Define a PSCI CPU suspend state and reference it from both STM32MP25
+CPU power domains.
 
-Fortunately, this cannot lead to a real deadlock because
-intel_pstate_resume() does not run in parallel with the other holders
-of intel_pstate_driver_lock, but in fact set_power_ctl_ee_state() need
-not use that particular lock either.  Moreover, the original purpose of
-that lock is different, so using it in set_power_ctl_ee_state() is
-questionable.
+In OSI mode, PSCI power domains are initialized as off. The idle-state
+allows the CPU power-domain governor to manage them, avoiding probe
+stalls for devices that depend on the cluster power domain, including
+SDMMC1.
 
-Accordingly, introduce a dedicated mutex for protecting MSR_IA32_POWER_CTL
-updates and power_ctl_ee_state accesses and make set_power_ctl_ee_state()
-use it instead of intel_pstate_driver_lock.  Also take it directly in
-intel_pstate_resume() around the EE state restore.
-
-Fixes: eee2a44e4e2b ("cpufreq: Improve suspend-resume synchronization")
-Reported-by: "Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>
-Closes: https://lore.kernel.org/linux-pm/efcb1647-46fd-442a-bbda-283560d9df53@intel.com/
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Link: https://patch.msgid.link/2862244.mvXUDI8C0e@rafael.j.wysocki
+Fixes: 9c8d852dabbd ("arm64: dts: st: add power domain on stm32mp25")
+Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Tested-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
+Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
+Link: https://lore.kernel.org/r/20261119185544.v2.1.Ia5e0774883d237f5825b7090962b454294922558@changeid
+Signed-off-by: Alexandre Torgue <alexandre.torgue@foss.st.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/intel_pstate.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ arch/arm64/boot/dts/st/stm32mp251.dtsi | 14 ++++++++++++++
+ arch/arm64/boot/dts/st/stm32mp253.dtsi |  1 +
+ 2 files changed, 15 insertions(+)
 
-diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
-index d3650a6e37b54..05c0ba06e1e31 100644
---- a/drivers/cpufreq/intel_pstate.c
-+++ b/drivers/cpufreq/intel_pstate.c
-@@ -1351,13 +1351,14 @@ static void intel_pstate_hwp_offline(struct cpudata *cpu)
- /* Enable bit for Dynamic Efficiency Control (DEC) */
- #define POWER_CTL_DEC_ENABLE	27
- 
-+static DEFINE_MUTEX(power_ctl_update_lock);
- static int power_ctl_ee_state;
- 
--static void set_power_ctl_ee_state(bool input)
-+static void __set_power_ctl_ee_state(bool input)
- {
- 	u64 power_ctl;
- 
--	guard(mutex)(&intel_pstate_driver_lock);
-+	lockdep_assert_held(&power_ctl_update_lock);
- 
- 	rdmsrq(MSR_IA32_POWER_CTL, power_ctl);
- 	if (input) {
-@@ -1370,6 +1371,13 @@ static void set_power_ctl_ee_state(bool input)
- 	wrmsrq(MSR_IA32_POWER_CTL, power_ctl);
- }
- 
-+static void set_power_ctl_ee_state(bool input)
-+{
-+	guard(mutex)(&power_ctl_update_lock);
+diff --git a/arch/arm64/boot/dts/st/stm32mp251.dtsi b/arch/arm64/boot/dts/st/stm32mp251.dtsi
+index f81fd06f4be5e..539d190d4612f 100644
+--- a/arch/arm64/boot/dts/st/stm32mp251.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp251.dtsi
+@@ -25,6 +25,19 @@ cpu0: cpu@0 {
+ 			power-domains = <&CPU_PD0>;
+ 			power-domain-names = "psci";
+ 		};
 +
-+	__set_power_ctl_ee_state(input);
-+}
++		idle-states {
++			entry-method = "psci";
 +
- static void intel_pstate_hwp_enable(struct cpudata *cpudata);
++			cpu_sleep: cpu-sleep {
++				compatible = "arm,idle-state";
++				arm,psci-suspend-param = <0x00000002>;
++				local-timer-stop;
++				entry-latency-us = <150>;
++				exit-latency-us = <200>;
++				min-residency-us = <1000>;
++			};
++		};
+ 	};
  
- static void intel_pstate_hwp_reenable(struct cpudata *cpu)
-@@ -1398,11 +1406,13 @@ static int intel_pstate_resume(struct cpufreq_policy *policy)
+ 	arm-pmu {
+@@ -145,6 +158,7 @@ psci {
  
- 	pr_debug("CPU %d resuming\n", cpu->cpu);
+ 		CPU_PD0: power-domain-cpu0 {
+ 			#power-domain-cells = <0>;
++			domain-idle-states = <&cpu_sleep>;
+ 			power-domains = <&CLUSTER_PD>;
+ 		};
  
--	/* Only restore if the system default is changed */
--	if (power_ctl_ee_state == POWER_CTL_EE_ENABLE)
--		set_power_ctl_ee_state(true);
--	else if (power_ctl_ee_state == POWER_CTL_EE_DISABLE)
--		set_power_ctl_ee_state(false);
-+	scoped_guard(mutex, &power_ctl_update_lock) {
-+		/* Only restore if the system default has changed */
-+		if (power_ctl_ee_state == POWER_CTL_EE_ENABLE)
-+			__set_power_ctl_ee_state(true);
-+		else if (power_ctl_ee_state == POWER_CTL_EE_DISABLE)
-+			__set_power_ctl_ee_state(false);
-+	}
- 
- 	if (cpu->suspended && hwp_active) {
- 		mutex_lock(&intel_pstate_limits_lock);
+diff --git a/arch/arm64/boot/dts/st/stm32mp253.dtsi b/arch/arm64/boot/dts/st/stm32mp253.dtsi
+index eeceb086252bf..96483733d7a86 100644
+--- a/arch/arm64/boot/dts/st/stm32mp253.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp253.dtsi
+@@ -26,6 +26,7 @@ arm-pmu {
+ 	psci {
+ 		CPU_PD1: power-domain-cpu1 {
+ 			#power-domain-cells = <0>;
++			domain-idle-states = <&cpu_sleep>;
+ 			power-domains = <&CLUSTER_PD>;
+ 		};
+ 	};
 -- 
 2.53.0
 
