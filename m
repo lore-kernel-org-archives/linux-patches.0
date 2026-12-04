@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381186;
-	b=JTnqm6xCaEjsmcLZfWPDPOTEu2h4bnAphlIqm7/9hMUzcJBUhOxaghaR1PxIUJMAT2rF
-	 pramguN+YDnja4De9lbpaDXLBkUAC1E1MYw1fwDo/CS7Ec4fsbEagfsqekbMqKUN4rZgW
-	 P4YUOuAXsSR/bMp3mHJNe424+4x59gib/09edzdfSCfMLI1/SV0wiJpNgHZCWEDlC1ejx
-	 P/2tF9ERJRe/9mJCO6vNxJSrDGtsORov7/7dbeVRbM1F/liq6qEmdKp8CPnWBYaMzZxuJ
-	 L6tmJ4WoucfW7RatU2Q8cVt+FnXQ7vsV1sz3I5vHU7fCWgk+c2xiOgrHkBzjga8IW4w==
+	t=1796381188;
+	b=rlKVy0KG8gkacoGt/e/HhEZ8QoYlMBdRlvCXdTXd7uafFDmYWtS7cWrjRoy2nMG+vy0t
+	 QSAAx5vp4sjRSRrOrEK1+FHhfoIoGkuYrhiLkjaXvp89tM3Ol8f8Np+Mp0KPUTT6Et5Ij
+	 BZ8Qfab8U3Tp8TPebkcO0JxwdKFBhRvwW/euS2FLUHTu6sA1FC7RDuX6vXMqPqIvQNcOJ
+	 iLJz9y/fjSntj12oQNMJdgSHO6z1w0UUi3GbA3+Ll8LO9d7ooEecvLVdTkPB1+IKLDKcJ
+	 itgDXOkQUSpfzgK7vqZe2L/lxrpENqIILJErWEG59dKw0qzsMk64jMLh2+bk2DB1bSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381188;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=k8Kv9cp54JT31yIbMGpWVmB/v4yvWbREwfOaI0D6TwQ=;
-	b=n0ZTIASQ67nIG6bf7N1hoG7bMLMzaUb1xl/lRqynvk6qvKB5GZAPWeQMN7cwC8m/dxzE
-	 ivEUtXfQJmNpCZHsz/k+Iwd1BxA3azZXY4IsrLJUI4h+b3spgVtKPjEaJ7m7Ml1KRH4ZS
-	 +czbn90E6tCxaY5Fe48jtMuefKHi0OlP/QDRXib96up8G4W/WpoIhTkac84abKkV4oMyZ
-	 onv1YHL1CISWfeA7bSQbrwPwjDx7dG7OP/9P5pe517Xw2gkKAhWte66VvuF8nl7kixzcN
-	 tE5KFiYkXM1Kc71vXGB31GqySqp7n5D0CIwGjawjfxNAJiPpJhhuY5U/yjkqOGZUc/A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qpn42PTTaSg4WCV43ARl8GNWKjVkx5Iz35v87X6VKxk=;
+	b=3otEAxe61cSITVdLys2ZWToPFJMorW1mNYlxid42gC9Bd2GQRByiGCInuTlRabcFYmis
+	 5qHTTA8ekPUxoka6CjaJKmTl4U+vf7NQFpZkJCNThrVD54W1Uk/TNNQtJLy3SLYrd0IbY
+	 CAmuPylWrPK1cg5RTZG3oeYi3NnccK5DwtIFkOYzb5h5qC6vLbrqR9onz96qOVIC8X+cQ
+	 PL8UiVoNQ4vYpdbxRG3X8DSWMZNnDAOHcjdvw1PekMEsl9o7AsUZaEbU240ElmpuqODn4
+	 yR8yRCvZEYkr9/dqlwa+KkBI3r0GahdlW3jyVcDX8SGCT5xB03EqYilk/6b2HG8xrjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YBxIf2rJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uG45qkyY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F08F606A334;
-	Fri,  4 Dec 2026 10:46:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685E2606A33A;
+	Fri,  4 Dec 2026 10:46:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YBxIf2rJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A1A1F000CE;
-	Fri,  4 Dec 2026 10:46:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uG45qkyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00101F0093B;
+	Fri,  4 Dec 2026 10:46:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381185;
-	bh=k8Kv9cp54JT31yIbMGpWVmB/v4yvWbREwfOaI0D6TwQ=;
+	s=korg; t=1796381188;
+	bh=Qpn42PTTaSg4WCV43ARl8GNWKjVkx5Iz35v87X6VKxk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YBxIf2rJWwmtH50EJV6gRUq6FFsFJ/uDCYGS5UfGpQ/VnzhiFmMRK02zCr0OupXhJ
-	 uIPbn17NpSwn6mKR7nlpFQ3kRET7OMVlqNb13OYrKxjXoNjpiN8iKL8AShU7e/NZCk
-	 0dx7a7y259nrgiJ02s0uX9jnHZ+IO3xNciKXVrys=
+	b=uG45qkyYce4rrlMssy1RsMfB0nT929o6cEV/wfpJCWFazvFTJ2YZQiMjtPNLbQLn0
+	 uXkzJkVvr3KOuFS7UnAx9Hi6HVx2fE4EOgjMQB2+7uB2VrV5mxYsF84poGrWShTw/8
+	 wvZt7QLdO+mgzDURZQatB/ZjX/VBv3bL5tJPcyTc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Aveline Noir <jm5905938@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
-Subject: [PATCH 7.3 596/742] selftests/damon/sysfs_memcg_path_leak: define ksft_skip
-Date: Fri,  4 Dec 2026 19:07:40 +0900
-Message-ID: <20261204100650.955652345@linuxfoundation.org>
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+Subject: [PATCH 7.3 597/742] selftests/landlock: Test that layering does not break refer
+Date: Fri,  4 Dec 2026 19:07:41 +0900
+Message-ID: <20261204100650.981311628@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -64,61 +61,98 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: SJ Park <sj@kernel.org>
+From: Günther Noack <gnoack3000@gmail.com>
 
-commit c8c47f4072bdcff783cedd5a8565242a212af058 upstream.
+commit 047e27306d268d6972f8242b69f50e5814b09282 upstream.
 
-sysfs_memcg_path_leak test uses $ksft_skip without defining it.  As a
-result, the test is marked as passed while it was skipped, like below.
+Regression test to exercise that layered Landlock domains do not
+accidentally deny the LANDLOCK_ACCESS_FS_REFER access right.  This
+used to be the case when layering a non-filesystem ruleset with a
+filesystem-enforcing ruleset.  In that case, REFER operations that
+would have been allowed for the individual rulesets would get denied
+when layering the same rulesets.
 
-    $ ./sysfs_memcg_path_leak.sh
-    Run as root
-    $ echo $?
-    0
-
-Users who run the test could therefore wrongly believe the test was run
-and passed while it was skipped.
-
-Define the value at the beginning of the test.  After this patch, the
-exit code reflects the skip.
-
-    $ ./sysfs_memcg_path_leak.sh
-    Run as root
-    $ echo $?
-    4
-
-Link: https://lore.kernel.org/20261102144627.88843-4-sj@kernel.org
-Fixes: dfa3cf0bc018 ("selftets/damon: add a test for memcg_path leak")
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-a0456336-0608-4fec-ac22-0ee61d1d6a91
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Tested-by: Aveline Noir <jm5905938@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
-Cc: <stable@vger.kernel.org> # 6.17.x
+Link: https://github.com/landlock-lsm/linux/issues/67
+Link: https://github.com/landlock-lsm/go-landlock/issues/66
+Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
+Cc: stable@vger.kernel.org
+Signed-off-by: Günther Noack <gnoack3000@gmail.com>
+Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-3-02d7e42bcdfd@gmail.com
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/testing/selftests/damon/sysfs_memcg_path_leak.sh |    3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/landlock/fs_test.c |   54 +++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
---- a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
-+++ b/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
-@@ -1,6 +1,9 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0
+--- a/tools/testing/selftests/landlock/fs_test.c
++++ b/tools/testing/selftests/landlock/fs_test.c
+@@ -2620,6 +2620,60 @@ TEST_F_FORK(layout1, refer_denied_by_def
+ }
  
-+# Kselftest framework requirement - SKIP code is 4.
-+ksft_skip=4
+ /*
++ * Regression test for layered domains: The two enforced Landlock layers both do
++ * not restrict the tested "refer" operations on their own, so they should also
++ * not restrict them when they are layered, regardless of the layer order.
++ */
++static void test_layering_does_not_break_refer(
++	struct __test_metadata *const _metadata,
++	const struct landlock_ruleset_attr *const non_fs_attr,
++	const bool non_fs_first)
++{
++	ASSERT_EQ(0, unlink(file1_s1d2));
 +
- if [ $EUID -ne 0 ]
- then
- 	echo "Run as root"
++	if (non_fs_first)
++		drop_access_rights(_metadata, non_fs_attr);
++
++	enforce_fs(_metadata, LANDLOCK_ACCESS_FS_REFER, layer_dir_s1d1_refer);
++
++	if (!non_fs_first)
++		drop_access_rights(_metadata, non_fs_attr);
++
++	EXPECT_EQ(0, test_rename(file1_s1d1, file1_s1d2));
++	EXPECT_EQ(0, test_rename(file1_s1d2, file1_s1d1));
++	EXPECT_EQ(0, test_exchange(file2_s1d1, file2_s1d2));
++	EXPECT_EQ(0, test_exchange(file2_s1d2, file2_s1d1));
++}
++
++static const struct landlock_ruleset_attr net_attr = {
++	.handled_access_net = LANDLOCK_ACCESS_NET_BIND_TCP,
++};
++
++static const struct landlock_ruleset_attr scoped_attr = {
++	.scoped = LANDLOCK_SCOPE_SIGNAL,
++};
++
++TEST_F_FORK(layout1, layering_fs_then_net_does_not_break_refer)
++{
++	test_layering_does_not_break_refer(_metadata, &net_attr, false);
++}
++
++TEST_F_FORK(layout1, layering_net_then_fs_does_not_break_refer)
++{
++	test_layering_does_not_break_refer(_metadata, &net_attr, true);
++}
++
++TEST_F_FORK(layout1, layering_fs_then_scoped_does_not_break_refer)
++{
++	test_layering_does_not_break_refer(_metadata, &scoped_attr, false);
++}
++
++TEST_F_FORK(layout1, layering_scoped_then_fs_does_not_break_refer)
++{
++	test_layering_does_not_break_refer(_metadata, &scoped_attr, true);
++}
++
++/*
+  * Tests walking through a denied root mount.
+  */
+ TEST_F_FORK(layout1, refer_mount_root_deny)
 
 
