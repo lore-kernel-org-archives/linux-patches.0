@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385560;
-	b=2PBtBTmIYZD3B4LQTOeEG47unQW1ihuk43ZF227CTcS1iAmAuu0jqDXSMoi/FyX1TGuv
-	 d8Hj0+MGpoAgKMKF+lsk7EJiVi2p6BZ9i8TQLE5MH+uP8E2w4cMISCMkqjPPvHBz5ZQHJ
-	 iEt+a0UKAYSaB+bzZmHYuAnmUstG1/ki0q4Eakj1+juCMaeYcI+lbJXY/XfvOK+lLZjba
-	 WfxvMwQD6yBMxn2/YyD2zXZyBLZn6Y8p/HrDYUjBn0lRUObbHFxLYp6Djp/Xj+eEjRZ6B
-	 52hjZqEmo36nIP1POlX0enE0kTlM1XIZOvwyAX9+BVRQZPsIDlhY1/1PgTfEyXvBJdQ==
+	t=1796385563;
+	b=nZzxu/X99osNa9r7V7Rxt2yfxmxaq8ZU1rt6UwbtmMyS2vghsfgMSKatHwYy93r6BzbR
+	 +FRgn5Mky3ycbw1mHuZIXn4oywPocFhVPpx4whCba7X6SDAye1+wGogYOFGKLJLIh9JAc
+	 tqWHgZNfLkKLk9fH+YWmGKt0A9vOeUZ7QHSH3qsI/vCtdldOynZie4GNqao253JhpX+dc
+	 lV3OhBbpFBDsIx8wxLhPQojLxUVjR8/HJF1x9Sa2abrXWstHRRyjkeG8bcqLvEphkzFVC
+	 DtFopeAKXN3E4lRLJbYPb59+IhO3nEsM0E2tNZSS6NlhwJfJsN9PJ05U5qAsdjhwNKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385563;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q/lWzfE+fbPf36Pawitys/7G1BS5qMto6NdvvhB3txI=;
-	b=X02ZGy6AaxgeSwxNAvpYNfnLI/Z2BKiVcaaD8YcYeoO5swmQYCtbWhIgG2cUCqmsuUkX
-	 A65BuUtZje30NXyRWsk65118cAc3S08UbCqfBAwVF2EYxouKYWzjvX9af+hd5/ycvk8GC
-	 3c3wgOytrgjZa9Z2nt77l4Hsg64sUWkwyUQwPZIGmEQuJhoCqZyGOCJYLIRC2uULUKa6T
-	 B9klsIrh946KJRDlFSSHxcPlTMcJEH3SvlpZo6rQ0egSwd2Sfl+aig38OH+3xcOkpcg1U
-	 Nod/oY9stoFqh5r24KyxLmI/iFftbDAiYqj+zf6HLGNJO6zeoCZD1TK87H85y2zFuYg==
+	bh=3WVQDVv8mDBwHzjlbAclvD8ifd0s1zOO+vP+HjzGFdM=;
+	b=1iDoIokqMfT7EO+W7TChnBTrtzpEAOEVsyfja3gyuTfCfHvXMhjt3aHSL6iF9ld8SDwn
+	 2HA5gQlcovPLH31h/qWJ/wmeYYofrh5QCiAPAp4E4AaaWL0dwstpgkKiUBOflUv7RU9CT
+	 Z1+fu6IZPoQVonR7DEvlSvJE+Za4UX0NNl/Xa6dF5g936NlUjkw+JM96y0mR6BjvO1G6c
+	 r2S73cdpzU+Cxa3ZCPPu4wmR0AfLE//qMxu+hIbbhGeT1Mgy3DMIxr8wTxQbfTziCk+8d
+	 wdlh1r/7Xo/VZ5q0Oj1YFodN12SlHilkg06YZD4NQLtakJLPdQS73F/at4AWr62OM/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dXjgpa01;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pP8QOybF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983FC606A322;
-	Fri,  4 Dec 2026 11:59:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1135E606A322;
+	Fri,  4 Dec 2026 11:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dXjgpa01
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756AF1F000C2;
-	Fri,  4 Dec 2026 11:59:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pP8QOybF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 392841F000C2;
+	Fri,  4 Dec 2026 11:59:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385559;
-	bh=Q/lWzfE+fbPf36Pawitys/7G1BS5qMto6NdvvhB3txI=;
+	s=korg; t=1796385562;
+	bh=3WVQDVv8mDBwHzjlbAclvD8ifd0s1zOO+vP+HjzGFdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dXjgpa01NSscoAzWR8fLDnAz4BF+xvnj4ypz62Beq06QG2OZVZ+2572obbr6JLolN
-	 joxVyZgfN7Ex+RPhgbZ6+ol8ngEpCe0aoEo4ZOF8VB6jjGNLYDoel3zT+AOk8937gM
-	 zpjTCyYxQzqa7BqBZfG+OMxRrgesvJt8ZDDHoGyA=
+	b=pP8QOybFQS7j1Wsm0/kE58H7ozOVHH0CiU5oVpK38wNUH3bSog/0Aleio5ZLPIwua
+	 gEUXlYtVuSs1I+ejjgs5pHAo8smTTYR78iND9Z6geUfLzr42EBgg1fKDv1lmv3rxnz
+	 fIeWUxNuJIHOi1onWiXVqKDNEelYxVKHXOipB66Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	syzbot+a2626a25eb2595e3ec3c@syzkaller.appspotmail.com,
+	Edward Adam Davis <eadavis@sina.com>,
 	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.6 0601/1167] dm log userspace: drop the device reference on error
-Date: Fri,  4 Dec 2026 19:00:28 +0900
-Message-ID: <20261204100717.712165193@linuxfoundation.org>
+Subject: [PATCH 6.6 0602/1167] dm cache: reject kcopyd client destory if it setup failed
+Date: Fri,  4 Dec 2026 19:00:29 +0900
+Message-ID: <20261204100717.737560909@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,49 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: shao.mingyin@zte.com.cn <shao.mingyin@zte.com.cn>
+From: Edward Adam Davis <eadavis@sina.com>
 
-commit 0550d3b14e008b033b02cfce668008ec6addffe4 upstream.
+commit 8b97b168eb4d3affcf23d2980a0c3f35ed9262e2 upstream.
 
-userspace_ctr() takes a reference on the log device with
-dm_get_device().  When the integrated-flush workqueue allocation fails it
-jumps to the shared error path, which frees the log context without
-dropping that reference, so the device stays busy and cannot be removed.
+The value of cache->copier is -EINTR when failed to create a rescuer
+kthread for wq kcopyd, in cache_create(), the code jumps directly to
+__destroy(cache), it merely performs a simple check to see whether copier
+is NULL, potentially hitting:
 
-userspace_dtr() drops the reference correctly; do the same here.
+BUG: KASAN: null-ptr-deref in dm_kcopyd_client_destroy+0xae/0x480 drivers/md/dm-kcopyd.c:980
+Read of size 4 at addr 0000000000000174 by task syz.2.19/6560
+Call Trace:
+ dm_kcopyd_client_destroy+0xae/0x480 drivers/md/dm-kcopyd.c:980
+ __destroy+0x172/0x2f0 drivers/md/dm-cache-target.c:1973
+ cache_create drivers/md/dm-cache-target.c:2604 [inline]
+ cache_ctr+0x1674/0x2bf0 drivers/md/dm-cache-target.c:2649
+ dm_table_add_target+0x58d/0xc70 drivers/md/dm-table.c:749
+ populate_table drivers/md/dm-ioctl.c:1602 [inline]
+ table_load+0x325/0x8a0 drivers/md/dm-ioctl.c:1645
+ ctl_ioctl drivers/md/dm-ioctl.c:2221 [inline]
 
-Fixes: 5066a4df1f42 ("dm log userspace: allow mark requests to piggyback on flush requests")
+Set copier to NULL to avoid destroying a invalid kcopy client.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Fixes: c6b4fcbad044 ("dm: add cache target")
+Reported-by: syzbot+a2626a25eb2595e3ec3c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a2626a25eb2595e3ec3c
+Signed-off-by: Edward Adam Davis <eadavis@sina.com>
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-log-userspace-base.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/md/dm-cache-target.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/md/dm-log-userspace-base.c
-+++ b/drivers/md/dm-log-userspace-base.c
-@@ -294,9 +294,11 @@ static int userspace_ctr(struct dm_dirty
- 		}
- 		r = dm_get_device(ti, devices_rdata,
- 				  dm_table_get_mode(ti->table), &lc->log_dev);
--		if (r)
-+		if (r) {
- 			DMERR("Failed to register %s with device-mapper",
- 			      devices_rdata);
-+			goto out;
-+		}
+--- a/drivers/md/dm-cache-target.c
++++ b/drivers/md/dm-cache-target.c
+@@ -2554,6 +2554,7 @@ static int cache_create(struct cache_arg
+ 	if (IS_ERR(cache->copier)) {
+ 		*error = "could not create kcopyd client";
+ 		r = PTR_ERR(cache->copier);
++		cache->copier = NULL;
+ 		goto bad;
  	}
  
- 	if (lc->integrated_flush) {
-@@ -314,6 +316,8 @@ static int userspace_ctr(struct dm_dirty
- out:
- 	kfree(devices_rdata);
- 	if (r) {
-+		if (lc->log_dev)
-+			dm_put_device(lc->ti, lc->log_dev);
- 		mempool_exit(&lc->flush_entry_pool);
- 		kfree(lc);
- 		kfree(ctr_str);
 
 
