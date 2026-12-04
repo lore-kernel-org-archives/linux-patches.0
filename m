@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381129;
-	b=W13bEjdrS+LhFf5IXswXZ1dWcfWDMWEB22xANTak6mVr08X+AXhUDdetn8TkfGWF+TRS
-	 wXfIs66z8x6f6TCFZQ99bc9EmJtEN9oNdLuXXfFLuFPv2mADmh6lsUrJjVr1fcr8+UWdO
-	 E8r4FgYncsG7k25MUGYksg1viJ+BfPD8XGeEZolndIrTMySkMTNtcqPu3XzeSVPEol978
-	 3vHlvY8n1pk2JGBTYdCH6icFHrYxeTPbU5lWnTvcPu04LQLGdlu87Ys5IDPQMV4dLIFHI
-	 ouETuAkWK51XHPYruVXo63eJxHsjmwdteGyU/gVAzgGDBR5aZsYhi+IURZZQ4/hYnIg==
+	t=1796381132;
+	b=oEaYo49c84DAJmIXRqpnRChUhgDVtmRGG9uhS04hFFtbDHGpo8SsKjakCe5wa2AFFlbr
+	 VmOA+R6iq37m7RY+VmwH5l676yBw/9ws7AtD4Y9y4H10hB4TBK5F7vGfWXnO8aSOD7imr
+	 rcgfW7UwR/mLgC6PONnw4FkmagkRt2eFCVti6Tk09nW+glrtUnkkmoYXGmhEeXsfXmMss
+	 2q96m6s0QuagbxIAzALvoc/ZRZmmthB24SJXvw8VH0ChwLI7JxfEJry/zWem7/HEECXVr
+	 6w3Qp6pMPYgw2yVeIwGKbzzotHyaUEm6A4PEr35YGcQ+UBPbkO7lCmMbRuczDDHK+DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381132;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zgJAFNbMWsHfxOoxmLfq86apt+KTXaYJ4y3Zk5A1Mws=;
-	b=3u1HKyLnb48rP6GhxYpfCbVvv0SN/jUIchTp3KKve4L0eb1wcmD6AWEY7AlinlRDjdMG
-	 qyx5tItuObP+SqpJnCO0sNfN2b8VU48tgh9K+c/+HEl9pMfOJoKv7N8ruvB6uAXftNEVf
-	 QQUFSCCgWPH9MguzKz1m3XxLJLnkB5I8PVtqDpuSFQhyA0Q57KPeJe0z6nDS7o1x5/0GL
-	 UTtiJ68zO03rfM3vSLG+98OGkoV5dFD94Abf/gOePdef4LiWTiIW6zSLYmb8z+XqJ+M3I
-	 fFc/Fdx+NoCEgaK6nnKkklnkqmML6qSRPHBrdmhyyYQQ4uB40y1B7v6OgJ8s0S3QXUw==
+	bh=rl2565Kxf276umz2kF97uC8y2E8ioj1eYVBMS0zxwbs=;
+	b=RW9DO3cA5MYi7EQW58voDPYWPF8IpCy5bQ+Cr+9GkyXeyWogXwuuh9f7FtOFadR7aMaw
+	 pvjgrHaLpWlqYix+C0FdVRtqMfvCv7d2hqEzi+J8hcMdCO9kZhzNJeCgfGsCrIhKvHK9c
+	 XBBpLltTSGJba0Nc11TcmHGSF7A+5FueCnlHiaI8ELGKfvMFCaN+3m+Hrf/iS3+IqGGb4
+	 BXD8QiOpMJjqJBJfdMFjuYkkfpZ726vFkhHjMgkgl28pGEpBgGswLx9/MRwmsngRRmjns
+	 YQHnZV2+CqpZPvLBumPfar2rMXeLdWcz9dyBDwHJmYi0Z/UMFCGt+7CT2XXNwgIuZDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKo49b1P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1xd2daMO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1C9606A330;
-	Fri,  4 Dec 2026 10:45:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBBB606A32F;
+	Fri,  4 Dec 2026 10:45:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKo49b1P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240331F00897;
-	Fri,  4 Dec 2026 10:45:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1xd2daMO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67FAB1F000CE;
+	Fri,  4 Dec 2026 10:45:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381129;
-	bh=zgJAFNbMWsHfxOoxmLfq86apt+KTXaYJ4y3Zk5A1Mws=;
+	s=korg; t=1796381131;
+	bh=rl2565Kxf276umz2kF97uC8y2E8ioj1eYVBMS0zxwbs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kKo49b1PByIEfX3K+UoHKr4qWMM0sZgBws3d4n+YKRk5E4Q9ElUA+2kdpo8Ud3uJu
-	 lQaQjVGRmmCfIeanxQBdpg42to+VcLVGA9r8sHyHc79M04NV11Z78Z3Iftyu4r+M+P
-	 54LbQJT2QFsUqpwr8KE6cqoxKXQv14dNzDwHCG7Q=
+	b=1xd2daMOwFDjdJFWatzYdizFujsDnzn7yfIbhJJlaB+g382QqV1d1x99Xty5Vz/3e
+	 tCWf6Ma99FzuuuMulZGMIR7iVIulCqfupHTgKU/kMCwmMgi8EUIqPrX+zKMiw7401T
+	 apbt2h3PXeQKHBfUwIddo8eLJTsS1Gho4ATlUc98=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiale Yao <yaojiale02@163.com>,
+	Gautam Menghani <gautam@linux.ibm.com>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
 	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 7.3 569/742] powerpc/eeh: NUL-terminate force recovery input
-Date: Fri,  4 Dec 2026 19:07:13 +0900
-Message-ID: <20261204100650.258615423@linuxfoundation.org>
+Subject: [PATCH 7.3 532/742] KVM: PPC: Book3S HV: XICS: Avoid NULL ptr deref in kvmppc_xive_cleanup_vcpu()
+Date: Fri,  4 Dec 2026 19:06:36 +0900
+Message-ID: <20261204100649.308782723@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,44 +68,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit f294ebd827e7a2b831b1eef4aaf437f07b2c235e upstream.
+commit 7279692d70f3e399b3dd2d07ffa365e9f533761f upstream.
 
-eeh_force_recover_write() can fill its entire stack buffer from userspace
-and then pass the unterminated data to strncmp() and sscanf(). This can
-make the string helpers read beyond the buffer.
+In kvmppc_xive_connect_vcpu() if there is a failure before
+xc->vp_ipi_data is setup, it can result in a NULL pointer dereference in
+kvmppc_xive_cleanup_vcpu() when accessing the MMIO page in
+xive_vm_esb_load(). Fix this by adding a check before masking
+the VP IPI before accessing the MMIO pages.
 
-Reserve the last byte and initialize the buffer so every accepted input is
-NUL-terminated. Propagate copy errors before parsing as well.
-
-Fixes: 954bd99435b8 ("powerpc/eeh: Add eeh_force_recover to debugfs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Fixes: 5af50993850a ("KVM: PPC: Book3S HV: Native usage of the XIVE interrupt controller")
+Cc: stable@vger.kernel.org # 4.12+
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
 Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261029052948.2525048-1-yaojiale02@163.com
+Link: https://patch.msgid.link/20261012082922.218799-4-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/kernel/eeh.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/powerpc/kvm/book3s_xive.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/arch/powerpc/kernel/eeh.c
-+++ b/arch/powerpc/kernel/eeh.c
-@@ -1728,10 +1728,12 @@ static ssize_t eeh_force_recover_write(s
- 	struct pci_controller *hose;
- 	uint32_t phbid, pe_no;
- 	struct eeh_pe *pe;
--	char buf[20];
-+	char buf[20] = {};
- 	int ret;
+--- a/arch/powerpc/kvm/book3s_xive.c
++++ b/arch/powerpc/kvm/book3s_xive.c
+@@ -1818,7 +1818,8 @@ void kvmppc_xive_cleanup_vcpu(struct kvm
+ 	kvmppc_xive_disable_vcpu_interrupts(vcpu);
  
--	ret = simple_write_to_buffer(buf, sizeof(buf), ppos, user_buf, count);
-+	ret = simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count);
-+	if (ret < 0)
-+		return ret;
- 	if (!ret)
- 		return -EFAULT;
+ 	/* Mask the VP IPI */
+-	xive_vm_esb_load(&xc->vp_ipi_data, XIVE_ESB_SET_PQ_01);
++	if (xc->vp_ipi_data.eoi_mmio)
++		xive_vm_esb_load(&xc->vp_ipi_data, XIVE_ESB_SET_PQ_01);
  
+ 	/* Free escalations */
+ 	for (i = 0; i < KVMPPC_XIVE_Q_COUNT; i++) {
 
 
