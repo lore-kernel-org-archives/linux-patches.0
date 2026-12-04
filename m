@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386830;
-	b=ydbhByKQuYdc1Oqsv85WLxjE2enThqli1ATTMifjIFFRhbA4bqyi/42stEByNCu3xtZB
-	 4wFbhPzCO+c/P4TcZ+WSq7ALk5BmhAUE1SGLCHJizYshalRlLMfOoyRnJAy8jQ9bLo74M
-	 bF8csBFJdkq/MUSz3cgM0BSA8Rgz2c9mDyojNCFwYFPuNiidECFuVh7F+OmDhJhAU0b7X
-	 /eeZdQQZKDspcYzwONZ8qGXVOLYMn9jRA/s8DOiMXGkXLtnHGc6CMF2SojRT8mgK+lG/r
-	 UofI9RddC+SQyuJz7lHywTnbXWKNsKh1xJATJBLefo9kfKog6doq52xKo9tgkb4XXSQ==
+	t=1796386833;
+	b=U9DXqVtR6Y7x7kWd89A1/lgc4NuyEVX/1hovEv8127luPmwRc2j+2qACf3tzHSOpKM7u
+	 rTpt7lVeNhYanCHRDPm1W2QAM/fcSGPNx7/Y0VkY1VHYqIfy0VzqyrEyU05+2iFjWFgv7
+	 6ZIfkmG768rzk2zelf1kjQQZI5v3pFFL7hJWQ1tMZSGAWfla/eUHzAg34VumIyuXZMik5
+	 92ydRgmqCuWUo6Z7sMeDDP0/y1Dpg9rzKySmWW6hry8zdTLbbrpyPzgdatK/l6AlenFwe
+	 /kUZpLTbfT9mnKJStE9OFUlJbDlo5zDrRuMV6y6RWF0YcsCtq4I26Nk9WP5wTCi0ctw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XqkZQhrGt7fwO39orrMzX8BcUPdHEtrIrnhBxxcMEFE=;
-	b=43N69vtbnLMPHNttEJKOfjn3v5vT7AdIfQOi0fziXkhREhynEH5gPqx0cZeLsrgnSEJM
-	 piChKBZiltN6oTPLxZEzyyf58xs4x8XTPV59e/2vs6l/fyPxL3JNV/bD8wt9ReMUcPHo0
-	 kSyAiF3omCgSb8subFac9E4d1FEZch7c82rsNoGfFynYlY8zznuMP0etznM/za59WLnYv
-	 d61SSoFLBhEECtqs9tkNMYJ870a1n/etWxcbK5scPt2Wblds5Q57HJVsUEs2LC2Ta1fkE
-	 a2GI3ePJ2CACQy6JMc36bepG4+G0eSKD8uHgmGIFW1o6YmSR/7yDADVcZ28vZigEZ1Q==
+	bh=QqO2AXyev9O9CqOG9QhLRa93qgG6ujHzvBo3curuZ2c=;
+	b=qpzcXyfXO2cA3Fb2ae5kdSoYZQoQsGgyAd2RpF3uEbFLlw5BBQZrVdD71vHUP5ezTM1p
+	 l9UY2F7IXmjNn6MUsVX7dt2cuVtEOiob6r3JnNQpAmdkmOkJWMfXyk0KxY3jzysowp/ic
+	 TxVUxtHAvDqSuMBLnIGk+wB4KuAd0d9tbQw3v7g5km+EaFymwjGv609XuswLjK5o9UFij
+	 8PU8EQnDp5zn7uGhVWyy70PAGgTk+9l/4g9tRRloPWC6ZLI5dWBn0P0ZzP409DAtdRvhQ
+	 08ZV0UtDHiVDOto2/VLV2lM3gpEllq6FQo2Odc4pGU1IHnfDS+rcUERx3GK6+71k9FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p2rZ5YCO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WcXmitD4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02E7606A338;
-	Fri,  4 Dec 2026 12:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7BA606A688;
+	Fri,  4 Dec 2026 12:20:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p2rZ5YCO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B301F0092C;
-	Fri,  4 Dec 2026 12:20:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WcXmitD4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 693321F00A06;
+	Fri,  4 Dec 2026 12:20:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386830;
-	bh=XqkZQhrGt7fwO39orrMzX8BcUPdHEtrIrnhBxxcMEFE=;
+	s=korg; t=1796386832;
+	bh=QqO2AXyev9O9CqOG9QhLRa93qgG6ujHzvBo3curuZ2c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p2rZ5YCOznWkFm9haQHeirab33AYB5xzr750fNrWYt+HJBMoh3kalYI1ccE1uU8M8
-	 Wfek3r4BesJRZ2/5TUbt7qSd6gikyR/NJNyzxQiNbe2vMhNGJWoG3d9BTQV5jJXWfG
-	 R/ij7l03zHEfVluixXv9dSmXPNSpEGPu0e5ZNjYY=
+	b=WcXmitD4xx7EpK+Z/vrCC7HVE0Q9ZFdRj/tigKxT3npd+6FYqb6xTR+kpVUNU3RGj
+	 SWw7ycnKgO8wOz0uM+IhR4vgG6JSYzzmsh7Uvi7DbxQTwhQQr0Y7+IlHayCgCIdKJs
+	 OLQuXpGVgc6lcznV/Y6KHnMUVadmbhv2QKjsqMYo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	David Carlier <devnexen@gmail.com>
-Subject: [PATCH 6.6 1132/1167] tracing: Ignore .function on the function trace event
-Date: Fri,  4 Dec 2026 19:09:19 +0900
-Message-ID: <20261204100731.673238728@linuxfoundation.org>
+	Zhao Li <enderaoelyther@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Dickson Wu <dickson.wu@certik.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 1133/1167] wifi: mac80211: validate extension-frame layout before RX
+Date: Fri,  4 Dec 2026 19:09:20 +0900
+Message-ID: <20261204100731.700637043@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,41 +69,132 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-commit 56ce4ed6316cae9536ea891d6686b92f1d930c00 upstream.
+commit 57d503ce32eccfa7650065ca4c560f7e29a2e676 upstream.
 
-For the function event, parse_pred() handles the .function suffix
-before the ftrace_event_is_function() case, so "ip.function == schedule"
-builds a predicate with no regex. Setting it through perf then
-dereferences the NULL pred->regex in ftrace_function_set_filter_pred().
+Extension frames only have the extension header at the regular 802.11
+header offset. The generic RX path can still reach helpers and interface
+dispatch code that read regular header address fields before unsupported
+extension subtypes are dropped.
 
-The "ip" field of that event already takes a function name, so ignore
-the suffix there and let the function event case handle it.
+mac80211 currently only handles S1G beacon extension frames. Drop other
+extension subtypes before they can reach regular-header RX processing.
+For S1G beacons, linearize the SKB with the management-frame path and
+require the fixed S1G beacon header, including optional fixed fields
+indicated by frame control, before generic RX dispatch.
 
+Route S1G beacons through the station/default-link RX path without
+regular-header station lookup. Avoid regular-header address reads in the
+mac80211 RX paths that process S1G extension beacons, including
+accept-frame, duplicate-detection, address-copy, and MLO
+address-translation paths.
+
+Also make ieee80211_get_bssid() length-safe before returning the S1G
+source-address pointer.
+
+Fixes: 09a740ce352e ("mac80211: receive and process S1G beacons")
 Cc: stable@vger.kernel.org
-Fixes: cfb58e278c6a ("tracing/filters: Dynamically allocate filter_pred.regex")
-Link: https://patch.msgid.link/20261119080139.131834-1-devnexen@gmail.com
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20260611161943.91069-5-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[ adapted to 6.6.y: use the branch S1G beacon layouts for lengths ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events_filter.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/mac80211/rx.c   | 34 ++++++++++++++++++++++++++++++++--
+ net/mac80211/util.c |  3 +++
+ 2 files changed, 35 insertions(+), 2 deletions(-)
 
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1593,7 +1593,9 @@ static int parse_pred(const char *str, v
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index 30a32c8c8a564..9ebbcb54d1ca1 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -1416,6 +1416,9 @@ ieee80211_rx_h_check_dup(struct ieee80211_rx_data *rx)
+ 	if (status->flag & RX_FLAG_DUP_VALIDATED)
+ 		return RX_CONTINUE;
  
- 	/* See if the field is a kernel function name */
- 	if ((len = str_has_prefix(str + i, ".function"))) {
--		function = true;
-+		/* Ignore if event is already a function */
-+		if (!ftrace_event_is_function(call))
-+			function = true;
- 		i += len;
++	if (ieee80211_is_ext(hdr->frame_control))
++		return RX_CONTINUE;
++
+ 	/*
+ 	 * Drop duplicate 802.11 retransmissions
+ 	 * (IEEE 802.11-2012: 9.3.2.10 "Duplicate detection and recovery")
+@@ -4387,8 +4390,12 @@ static bool ieee80211_accept_frame(struct ieee80211_rx_data *rx)
+ 	struct ieee80211_hdr *hdr = (void *)skb->data;
+ 	struct ieee80211_rx_status *status = IEEE80211_SKB_RXCB(skb);
+ 	u8 *bssid = ieee80211_get_bssid(hdr, skb->len, sdata->vif.type);
+-	bool multicast = is_multicast_ether_addr(hdr->addr1) ||
+-			 ieee80211_is_s1g_beacon(hdr->frame_control);
++	bool multicast;
++
++	if (ieee80211_is_s1g_beacon(hdr->frame_control))
++		return sdata->vif.type == NL80211_IFTYPE_STATION && bssid;
++
++	multicast = is_multicast_ether_addr(hdr->addr1);
+ 
+ 	switch (sdata->vif.type) {
+ 	case NL80211_IFTYPE_STATION:
+@@ -5027,6 +5034,11 @@ static bool ieee80211_prepare_and_rx_handle(struct ieee80211_rx_data *rx,
+ 		hdr = (struct ieee80211_hdr *)rx->skb->data;
  	}
  
++	if (ieee80211_is_s1g_beacon(hdr->frame_control)) {
++		ieee80211_invoke_rx_handlers(rx);
++		return true;
++	}
++
+ 	if (unlikely(rx->sta && rx->sta->sta.mlo) &&
+ 	    is_unicast_ether_addr(hdr->addr1) &&
+ 	    !ieee80211_is_probe_resp(hdr->frame_control) &&
+@@ -5111,6 +5123,13 @@ static bool ieee80211_rx_for_interface(struct ieee80211_rx_data *rx,
+ 	struct sta_info *sta;
+ 	int link_id = -1;
+ 
++	if (ieee80211_is_s1g_beacon(hdr->frame_control)) {
++		if (!ieee80211_rx_data_set_sta(rx, NULL, -1))
++			return false;
++
++		return ieee80211_prepare_and_rx_handle(rx, skb, consume);
++	}
++
+ 	/*
+ 	 * Look up link station first, in case there's a
+ 	 * chance that they might have a link address that
+@@ -5170,6 +5189,17 @@ static void __ieee80211_rx_handle_packet(struct ieee80211_hw *hw,
+ 			err = -ENOBUFS;
+ 		else
+ 			err = skb_linearize(skb);
++	} else if (ieee80211_is_s1g_beacon(fc)) {
++		size_t s1g_hdr_len = ieee80211_is_s1g_short_beacon(fc) ?
++			offsetof(struct ieee80211_ext, u.s1g_short_beacon.variable) :
++			offsetof(struct ieee80211_ext, u.s1g_beacon.variable);
++
++		if (skb->len < s1g_hdr_len)
++			err = -ENOBUFS;
++		else
++			err = skb_linearize(skb);
++	} else if (ieee80211_is_ext(fc)) {
++		err = -EINVAL;
+ 	} else {
+ 		err = !pskb_may_pull(skb, ieee80211_hdrlen(fc));
+ 	}
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 28d2a7fafc315..246fdc1508cab 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -67,6 +67,9 @@ u8 *ieee80211_get_bssid(struct ieee80211_hdr *hdr, size_t len,
+ 	if (ieee80211_is_s1g_beacon(fc)) {
+ 		struct ieee80211_ext *ext = (void *) hdr;
+ 
++		if (len < offsetofend(struct ieee80211_ext, u.s1g_beacon.sa))
++			return NULL;
++
+ 		return ext->u.s1g_beacon.sa;
+ 	}
+ 
+-- 
+2.53.0
+
 
 
