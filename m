@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384163;
-	b=fqO6JUIq9RVRvcK5Ha8ywEpjv4KLXJxYXgNauyX4SRTJuXvwRH187LnDiiK4KiNTCJ0w
-	 zeo0FQGRjuCyJ0LHCQiO5oN8w27GpigyMGFrT9oiPVuv7/1Tr3fAiUysGHB7WxQxZIRvv
-	 byJyanM/22yPNgU8ETvTQCqidVusm+ysIU+MjrLJqPO1bYzauDRafOK1tvdHmeXUP/7L9
-	 vAO9loZt0OUJ24158WlAesuWUIbiFmMOU3aXAnLlmfM5Ioqn7NW9uLETi7r8bxUkKKujn
-	 SwNM4Q9zb9baSAeFLtFIhoB/AeF3JcXpDKiKY5PfwNSA8JILAa75jMoD2B5SKk56gJw==
+	t=1796384165;
+	b=YdZ+WUwpgKyeutbImaw8RxI48LVmP8JD9adft43DEGVpe3KkHsmPane2SCDV9SMTlrBv
+	 mT5iIs9lZGF7Rv6Gf1BXtiB4yZjdqhI4YLwpP55ONgoDcgTapDXbDtNddxFK+wrOOKuH9
+	 IGHk16kjEgfMONXh+3GQk2wcybwQuWFpkoW8ma4Fvx/3VdVYhxTiHOZ3WsLGO1Y0Dnuoi
+	 Hc8/rPAB7gKgLBvkyMeCO7MQD5AcC1L25A+yuKcHjcTEJNZMyFnh+/qAvQXYB7Obdh7yS
+	 nhI/fGS1BUZbfJNvrNAbTa97GVYGArgMxfNF3xkI6XGkj0OcDbZ5w2Ud6vDqf4yKdYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384165;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AMOZJtXW5X+l6WQMlHvDvz+74XjoKsRntF7BXQS2lq8=;
-	b=15ASvTZDu/+Og9vihvlWntFwSKvHNcStLShd+LnYciyb/kuDMJZ9r+8XKfWaZf4ezDGv
-	 EsSX8U5c1oSQGWPrRjKtDlQf0X1EQ4619xMYTQkFdG7IU/qV6TPDlhjZz7LXnZVYXkHeN
-	 WtYPz2ZVDQ0xx37Ty5kNNOtQYRevHvc9J19vkHsx/nZqqak4R8GOUGX3DaTyVErm9j2yx
-	 5YGCmyNs0S2uwEhLN39x+tISoKRDpmSvXKzfDuoYd04zdL4OQIi6ndo39TapNjMjiR+Ml
-	 bkXgbV5dvb4tyRzHe/LZrOQPIpqpCm67d5mAI8TbJgPc3d7KDDFDmMMUB82wa/Kv6Uw==
+	bh=5v4gETF/ALNEOoKFNPjMwaEbtR65WdB1vPTI3ZXmKUo=;
+	b=waOu1VRRLfkX/yQjVDcbIfmh6l02WICOX1Oy9KV6gloOmqBTRXAZpML6Y0uOHOVcv2TS
+	 GJMbNEIZf8T+T92j3Wysjco+xnj66ZBt28/noSRFIuqnoRF3P12N0q9JvM/9qATlsV8lQ
+	 dIo5p+ni/kE/1dI5wyzgMUxQQnHuhPDFKNhH//Mz2zwMgMY7B+3kCE5E/lFS0EzaXyAyG
+	 cpAw+lYImVWj1dO+Thb3wITrpLO4v/VxbA6gsCs0bX1DZvGuSHHx2XTIooqqotj3tBg6L
+	 gIAiqkNRxVrk7AC8yx+bXyCm7nBxdijfSJ5nP4rxmHDuxMdFrNfRDXyV+8wP0rlPexQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DSSYIpVO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WRFyLMt0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7898B606A32C;
-	Fri,  4 Dec 2026 11:36:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D987F606A322;
+	Fri,  4 Dec 2026 11:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DSSYIpVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6F41F000CE;
-	Fri,  4 Dec 2026 11:36:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WRFyLMt0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0712F1F0093B;
+	Fri,  4 Dec 2026 11:36:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384163;
-	bh=AMOZJtXW5X+l6WQMlHvDvz+74XjoKsRntF7BXQS2lq8=;
+	s=korg; t=1796384165;
+	bh=5v4gETF/ALNEOoKFNPjMwaEbtR65WdB1vPTI3ZXmKUo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DSSYIpVODXxVHMrXhpgiA0Q6Ti1Vlt880UADott3BpFVlTnYhYYkROJ3ShJQg8uf9
-	 7bIsOe7OD4yq+5KgkPfpIsdZc9nCnwPaOLPrhbxl8ZRVa9kP6oab/f0knXcvx0EZMU
-	 eeZQD4W/VRpkdoHtrpw+6DMIrLPi0GWANmydHFng=
+	b=WRFyLMt0hQ/MnDnrXIHdEgkFY/5ODuDOanHwATLlDZPXVt2XzRtIhmvjVBqjOi7KJ
+	 qnmyfK8uz9cO3D0vzpUzUOByX8/yj/sv+LjPd1tPgJHjOINduT5GhKhP1djgj+dy9/
+	 u24ivOTfSWXTw16qZo1L5z7d36IDx59CsH3N5WWc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Mark Brown <broonie@kernel.org>,
+	Po-Hao Huang <phhuang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 523/555] ASoC: SOF: Intel: lnl: Enable offload for UAOL link
-Date: Fri,  4 Dec 2026 19:09:26 +0900
-Message-ID: <20261204100628.662906272@linuxfoundation.org>
+Subject: [PATCH 6.12 524/555] wifi: rtw89: modify active scan rule for 6GHz band
+Date: Fri,  4 Dec 2026 19:09:27 +0900
+Message-ID: <20261204100628.691366627@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,96 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+From: Po-Hao Huang <phhuang@realtek.com>
 
-commit fdfbd9ff86a145f09978ab49305ed7acfad66a1d upstream.
+[ Upstream commit 0788bad5d012b164e5eabf5da206dea4fa67db1c ]
 
-The handling of UAOL (USB Audio Offload Link) is similar to SSP and DMIC,
-it is handled by the DSP firmware.
-Set the offload enable for it similar to SSP and DMIC.
+Remove the cancellation of active scan with specific SSID when receiving
+beacons/probe responses of that SSID. Per IEEE Std 802.11ax 26.17.2.3.3,
+only active scan of direct BSSID should be cancelled. Previously the
+cancellation causes hidden AP under same ESS couldn't be found.
 
-Cc: <stable@vger.kernel.org> # 6.12.x
-Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-Link: https://patch.msgid.link/20260520150639.25301-3-peter.ujfalusi@linux.intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ Peter: Adjusted to the int returning hdac_bus_eml_enable_offload() as
-  commit 978152b2cab5 ("ASoC: SOF: Intel: hda-mlink/lnl: Convert offload
-  enable functions to void") is not backported. The helper is renamed from
-  hdac_bus_offload_dmic_ssp() to hdac_bus_set_dsp_offload() to match
-  upstream, since it now also handles UAOL.
-  Firmware built with UAOL support reads the UAOL registers and crashes if
-  the host has not granted the DSP access to them. ]
+Signed-off-by: Po-Hao Huang <phhuang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260909070004.35353-5-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/sof/intel/lnl.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ drivers/net/wireless/realtek/rtw89/core.c | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/sound/soc/sof/intel/lnl.c b/sound/soc/sof/intel/lnl.c
-index 3d5a1f8b17e5c..0d5ab01d7555e 100644
---- a/sound/soc/sof/intel/lnl.c
-+++ b/sound/soc/sof/intel/lnl.c
-@@ -31,8 +31,8 @@ static const struct snd_sof_debugfs_map lnl_dsp_debugfs[] = {
- 	{"fw_regs", HDA_DSP_BAR,  MTL_SRAM_WINDOW_OFFSET(0), 0x1000, SOF_DEBUGFS_ACCESS_D0_ONLY},
- };
+diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
+index 12bb293fafd31..de28ee7b4adb0 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.c
++++ b/drivers/net/wireless/realtek/rtw89/core.c
+@@ -2022,7 +2022,6 @@ static void rtw89_core_cancel_6ghz_probe_tx(struct rtw89_dev *rtwdev,
+ 	struct ieee80211_mgmt *mgmt = (struct ieee80211_mgmt *)skb->data;
+ 	struct list_head *pkt_list = rtwdev->scan_info.pkt_list;
+ 	struct rtw89_pktofld_info *info;
+-	const u8 *ies = mgmt->u.beacon.variable, *ssid_ie;
+ 	bool queue_work = false;
  
--/* this helps allows the DSP to setup DMIC/SSP */
--static int hdac_bus_offload_dmic_ssp(struct hdac_bus *bus, bool enable)
-+/* Configure DSP offload for DMIC/SSP/UAOL */
-+static int hdac_bus_set_dsp_offload(struct hdac_bus *bus, bool enable)
- {
- 	int ret;
+ 	if (rx_status->band != NL80211_BAND_6GHZ)
+@@ -2033,21 +2032,10 @@ static void rtw89_core_cancel_6ghz_probe_tx(struct rtw89_dev *rtwdev,
+ 		return;
+ 	}
  
-@@ -46,6 +46,9 @@ static int hdac_bus_offload_dmic_ssp(struct hdac_bus *bus, bool enable)
- 	if (ret < 0)
- 		return ret;
+-	ssid_ie = cfg80211_find_ie(WLAN_EID_SSID, ies, skb->len);
+-
+ 	list_for_each_entry(info, &pkt_list[NL80211_BAND_6GHZ], list) {
+ 		if (ether_addr_equal(info->bssid, mgmt->bssid)) {
+ 			info->cancel = true;
+ 			queue_work = true;
+-			continue;
+-		}
+-
+-		if (!ssid_ie || ssid_ie[1] != info->ssid_len || info->ssid_len == 0)
+-			continue;
+-
+-		if (memcmp(&ssid_ie[2], info->ssid, info->ssid_len) == 0) {
+-			info->cancel = true;
+-			queue_work = true;
+ 		}
+ 	}
  
-+	hdac_bus_eml_enable_offload(bus, true,
-+				    AZX_REG_ML_LEPTR_ID_INTEL_UAOL, enable);
-+
- 	return 0;
- }
- 
-@@ -57,17 +60,17 @@ static int lnl_hda_dsp_probe(struct snd_sof_dev *sdev)
- 	if (ret < 0)
- 		return ret;
- 
--	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
-+	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
- }
- 
- static void lnl_hda_dsp_remove(struct snd_sof_dev *sdev)
- {
- 	int ret;
- 
--	ret = hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), false);
-+	ret = hdac_bus_set_dsp_offload(sof_to_bus(sdev), false);
- 	if (ret < 0)
- 		dev_warn(sdev->dev,
--			 "Failed to disable offload for DMIC/SSP: %d\n", ret);
-+			 "Failed to disable offload for DMIC/SSP/UAOL: %d\n", ret);
- 
- 	hda_dsp_remove(sdev);
- }
-@@ -80,7 +83,7 @@ static int lnl_hda_dsp_resume(struct snd_sof_dev *sdev)
- 	if (ret < 0)
- 		return ret;
- 
--	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
-+	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
- }
- 
- static int lnl_hda_dsp_runtime_resume(struct snd_sof_dev *sdev)
-@@ -91,7 +94,7 @@ static int lnl_hda_dsp_runtime_resume(struct snd_sof_dev *sdev)
- 	if (ret < 0)
- 		return ret;
- 
--	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
-+	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
- }
- 
- static int lnl_dsp_post_fw_run(struct snd_sof_dev *sdev)
 -- 
 2.53.0
 
