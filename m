@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385570;
-	b=EwcoByTBfbc1nFFpKchGbZi0Pofn23Em3gYJWkyamA1bb25OXDJlHwolpwnGPyQhjBTJ
-	 mlscNauR2Fx25h/vT33uWDnLU1GlXkTf4tzum2oEwCErDh744TP6SXIu3Lz139luFKUGK
-	 H8Xfbv7tzIlwvae858P7CG9jkfsTD093XrMYu7ElzcaP7neK0bqBw6fDkKdm05HuTnkH5
-	 1aqR/3Yf4fuldaDFv7cejtUsJwUwbft1cFrdt5b+Zo3lfgentwVJGsIAzYkT7a0cgJcFO
-	 3zhp3++ZViFCEsY39Ip9L46s9z6ly+gUKx1V2vMVSBBoXWJYB1jJUI/d9pVceaasA8w==
+	t=1796385573;
+	b=YATsnhydRBbRbSeFJE7ZcE5wJD6eMGv8fiNjguCEkSA3Q7VxiFjxntF9iWpGywI40ioX
+	 wkUzNe6Lff0BGcXPXX+D/Rh252/kTEpyeZgAh+YOM9pCbpoT5Y/DuqkSyRPS+yXeEjB0L
+	 Vq5lU7bmRuPWh58HvxxOY6AmonlV7+rpO72vkDYO9u5wNKo85WrHhpHZF6rZQBSHzQSkv
+	 7d6dPg3jZ/n/WFMJJgZwqPEBABZaDSM+EikJ8eqbu4deJGIml1QxU0VNsHD6Qj+vSy+sq
+	 crBFTW9WaSBZbtCVx7AJA+kWt+NPhU3HdX8TdY75/luWgRpN/Z1FezmIeaqJy0+CQlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385573;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qAHRA928YFjA/dhIzrMGpBgFZk4umPA00rxyXwViUsQ=;
-	b=MQGD46a1dvBQWqOLA9dnD8KumdKcTeYdk4i8uanV1cwTAzCOJyEhdu2Hqb27sglMYlNs
-	 xOuyLxhw5HzayGks+7Qq705j+vAQXsUzUVWZiYNkgf3kBoip9vJhNi+VPKc251k5g+8Gc
-	 oeRARVdjjr1zsQWfLUPX79Dldhp4eut5LZr2umldp9u9O1V6Uc0AW2XzgbUGSXswWNwyR
-	 rriGo2RZlEmVboFXlbyPpb6CMoG+jbdLmCcKZUe4zQ05Fx7c7FQgKp+UHvN2Y/G+4IRPq
-	 tKmLiZQHFMSVE6o61jwYuN+e8NJejbW36dYmASiSIE7+dy5MSrqHYRRojCJAYLLZNzw==
+	bh=Hw3dqrHjD14rqcUegFaeRc76ep3EJBFX/+sl5JvW0nU=;
+	b=4G9Ad/f4aUrUgG32o2qnB7ARHwUvcrkerfVEAz43xw07W6v9IJ2BIh2HLN4xKV0Y3UNg
+	 pNltxLCIIvAkBQmmelCejXEdwk7/C/bmxa2tO4U5W0XCjUGHbtSrOArfNzw11uR3ByKIO
+	 U5BU3kmd6snqpWU4lsxNELIpu/58XAVo+nIvIpiKcDbRxP2OLRtASb8PB56doIzTTwwDy
+	 lZ1qAeOjCLSdZ+cCVNi/4kF3kNY7G+ZwNczCxyh/DdAUYA5fW5JtUABXLPzZbSM9bxNPM
+	 DWkE9smmiGDd1nBVEFaYjAzFNk0EYbM3A8B24kXX1CH6X2HZSvgd5c7y45Z+LJnK/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TxZFpjcT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N45nLnnV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB8B606A32C;
-	Fri,  4 Dec 2026 11:59:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F622606A32C;
+	Fri,  4 Dec 2026 11:59:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TxZFpjcT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50A01F00936;
-	Fri,  4 Dec 2026 11:59:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N45nLnnV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 969E21F00A0C;
+	Fri,  4 Dec 2026 11:59:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385570;
-	bh=qAHRA928YFjA/dhIzrMGpBgFZk4umPA00rxyXwViUsQ=;
+	s=korg; t=1796385573;
+	bh=Hw3dqrHjD14rqcUegFaeRc76ep3EJBFX/+sl5JvW0nU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TxZFpjcTIex7206Lx6bnudGf+lOURXwuadPGbhE5SSwOe3xKBKw3jXGOOh3ZxyDz1
-	 6txtdpeu5lbpvD1UpiBY6vJbieWayZMMPJOauFa01CWlUbgcTOCZ1mwEkQoQUr5HYi
-	 pnPSPY6y06kaOU9CK2QURyde0b/Ono6/Rq+s3vps=
+	b=N45nLnnVpV+zr8xPe64D/TG9sYqoinN9VpsBx7wW7nog2XY9oq7zgKGvdAZQdqBx/
+	 6EsWXSReifsHfJRYeCml+lL62XyVRhuhreQ30pBXeN7jI1WhA08VFjiaeQpMnEA4mM
+	 29i/bxSMLboTY5En7rMBIvp/6Smrnu4mpXE3jRII=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cunhao Lu <1579567540@qq.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.6 0587/1167] gpio: rockchip: Fix debounce arithmetic for GPIO v2
-Date: Fri,  4 Dec 2026 19:00:14 +0900
-Message-ID: <20261204100717.340767193@linuxfoundation.org>
+	Yingjie Wang <x-professor@outlook.com>,
+	Mikulas Patocka <mpatocka@redhat.com>
+Subject: [PATCH 6.6 0605/1167] dm mpath: cap queue_if_no_path_timeout_secs
+Date: Fri,  4 Dec 2026 19:00:32 +0900
+Message-ID: <20261204100717.815443642@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,66 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cunhao Lu <1579567540@qq.com>
+From: Yingjie Wang <x-professor@outlook.com>
 
-commit 13467fd6998f5da4f5b4f172f1af3d9c48d5de8f upstream.
+commit ae5b40accbc06f93e6a513e0e9a07fd32b197e49 upstream.
 
-The debounce interval calculations use unsigned long operands. On 32-bit
-systems, the numerator used to calculate the maximum interval overflows
-before division, while multiplying the requested interval by the clock
-rate overflows before it is assigned to a u64. A zero debounce clock rate
-also causes division by zero.
+enable_nopath_timeout() arms the no-path timer with
+jiffies + queue_if_no_path_timeout_secs * HZ. The module parameter is an
+unbounded unsigned long, so the delay can exceed what mod_timer()
+handles: a delay above LONG_MAX is treated as already expired, and
+values above ULONG_MAX / HZ also wrap in the multiplication. The timer
+then clears queue_if_no_path right away, and I/O queued after the last
+path fails gets -EIO instead of waiting for the configured time.
 
-Use 64-bit arithmetic for both calculations and reject a zero clock rate
-before division.
+On x86-64 with HZ=1000, 9223372036854776 seconds failed a write after
+124 ms while one second less remained queued throughout a 4.2-second
+observation window. A value of 18446744073709552 seconds wrapped to 384
+jiffies and failed the write after 455 ms. On 32-bit kernels with
+HZ=1000 the delay passes LONG_MAX above 2147483 seconds, a little under
+25 days.
 
-At 32768 Hz, a 1 us request rounds to zero divider periods. Subtracting
-one then wraps the divider value to ULONG_MAX. Decrement only a nonzero
-rounded period count so that such requests use the smallest divider
-value.
+Cap the seconds value at the largest whole-second delay not exceeding
+MAX_JIFFY_OFFSET before multiplying by HZ. This prevents signed-delta
+overflow and multiplication wrap. The timer wheel's existing handling
+of very long delays is unchanged.
 
-Fixes: 3bcbd1a85b68 ("gpio/rockchip: support next version gpio controller")
+Fixes: be240ff5e402 ("dm mpath: Add timeout mechanism for queue_if_no_path")
 Cc: stable@vger.kernel.org
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Link: https://patch.msgid.link/20261023-fix-rockchip-gpio-v2-debounce-v1-1-f1141bd5b58f@qq.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-rockchip.c |   15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/md/dm-mpath.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/gpio/gpio-rockchip.c
-+++ b/drivers/gpio/gpio-rockchip.c
-@@ -192,20 +192,25 @@ static int rockchip_gpio_set_debounce(st
+--- a/drivers/md/dm-mpath.c
++++ b/drivers/md/dm-mpath.c
+@@ -802,7 +802,8 @@ static void queue_if_no_path_timeout_wor
+ static void enable_nopath_timeout(struct multipath *m)
  {
- 	struct rockchip_pin_bank *bank = gpiochip_get_data(gc);
- 	const struct rockchip_gpio_regs	*reg = bank->gpio_regs;
--	unsigned long flags, div_reg, freq, max_debounce;
-+	unsigned long flags, div_reg, freq;
- 	bool div_debounce_support;
- 	unsigned int cur_div_reg;
--	u64 div;
-+	u64 div, max_debounce;
+ 	unsigned long queue_if_no_path_timeout =
+-		READ_ONCE(queue_if_no_path_timeout_secs) * HZ;
++		min_t(unsigned long, READ_ONCE(queue_if_no_path_timeout_secs),
++		      MAX_JIFFY_OFFSET / HZ) * HZ;
  
- 	if (bank->gpio_type == GPIO_TYPE_V2 && !IS_ERR(bank->db_clk)) {
- 		div_debounce_support = true;
- 		freq = clk_get_rate(bank->db_clk);
--		max_debounce = (GENMASK(23, 0) + 1) * 2 * 1000000 / freq;
-+		if (!freq)
-+			return -EINVAL;
-+
-+		div = (u64)(GENMASK(23, 0) + 1) * 2 * USEC_PER_SEC;
-+		max_debounce = div64_u64(div, freq);
- 		if (debounce > max_debounce)
- 			return -EINVAL;
+ 	lockdep_assert_held(&m->lock);
  
--		div = debounce * freq;
--		div_reg = DIV_ROUND_CLOSEST_ULL(div, 2 * USEC_PER_SEC) - 1;
-+		div = (u64)debounce * freq;
-+		div_reg = DIV_ROUND_CLOSEST_ULL(div, 2 * USEC_PER_SEC);
-+		div_reg = div_reg ? div_reg - 1 : 0;
- 	} else {
- 		div_debounce_support = false;
- 	}
 
 
