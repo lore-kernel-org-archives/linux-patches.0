@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383562;
-	b=x/JvIhQdZZ/eN3LCH+1qt4eeFyxiL86Oi7qlWIvYukqe40+Bp6j5hCMp72SGTSPUJiLc
-	 AIzgBd3JHV6A5CyDRhJUKdT0RRaHheCJut7Q3QxvtmiDg5zDtSTm3wBd9+IDJ8JD1QYm1
-	 aey9I1cKjbgjGTiO/Gwnl8LsimlNHFeogCvZIWGPsz7lqU4Q8Gc8rIil1AFz9g2iyxm+3
-	 GaFMEsv3cJdbIIvOgSlAMyUVzlbH2GQ4LGi7XnEpkxVkV9nw2EuJqpLKP5GsqxmPmKo02
-	 OMNXJ9/QSG3cNTpIIi1HR99n0VE+pf7MCU8D45UYx2go27CwDMxhMaNEHK4mO/INr4Q==
+	t=1796383564;
+	b=TbNrU3uSQEPpwXQ1xwAxF63oRn8zlW4eItej+Nyx21efgYJFjr9EQQjNTqPvMCGsSv7U
+	 VFyPDTqTgTo43PkhX7OgVzZlnAHmTZXKK3fXTVK6f2zx1Tco18qiYIZYrbV5BOm1I9Y1Q
+	 26iQuqBpgnD3RPsZWHTrrga4n1FXzES7w2Kd/qFS/IOgfoMZeGSxO/WEQecQkMSwSyehE
+	 aOcu2+n675o4yrQ/XeTDJWOBls+qmjCbDcAIqrZsrJx3XQBLNYr0/wpn+hat3ynyhXp5r
+	 9mcfJrehcxBFs2ieS6ZFnEtwNdUnETiM7BFHkg0k8YMou5TFplLLpgKHI6AK2ijfzKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fCNYz2Ckjg5z1puvU+m8N4LeOlKErw7zmcUZul7Rvxc=;
-	b=CIElm5/z8cBxkvsHWqXo8UlCnMSWtsVhgAAK90m2chjfTzV+qyU8XFrFDpzJnN3aFGG+
-	 A4vDfhOb21YFhD25BkqjikldW6PKiAIXmk3BpmeQZIuWmo3/Fu+Vu5xllECN6gBrm8FGB
-	 OplG1xAG/QyMK6GD8zNkVuLEc5h+DjdA+bd9NTRJ0jYL5Rf60+VHZFSNcTRJHmKVb15+d
-	 +ZpKKfTABS64DFPl6Mq1BBfTB2NGjkONoWNhqO8I3Rej5ApeceUi1lSjTnNubokHqCZzt
-	 wH9qDJJ1sGy6fJnpFvVr6ctU+M63+JrCS/OkUekOfcw1PgcCt3Aj7+I9T1CJp8fvf8g==
+	bh=INww12i3Rk87eDBFwHu4Gpo8t+xIpgAwBwXBIwXvNs0=;
+	b=3oaWMP0qGU6a3+0X54R23E1upkXl5x94X8ypd9ean0pmxPwJfRpe7Dy85CmR+SP+lXWc
+	 cRrDhHa/R7PSsgqpiMzyIrkhmKCwlnTNgj6Ugsi5AwYAdD7b2QDrakw9q86ekGrBHPIIu
+	 /kJFsrDBk8hpHJllHIi5JkZazxGME2klBw7jhcyTsrbgEm1LMlKe34JYg6g63+P9rtMFy
+	 FdXPSV2fbNvgn6RtRufwsV5wZRhlVu1I3DW9sjZvNQ96D5tckha4A8/9pZJPSyvWuzZPn
+	 bZyWhaYrPjfbGLT7fC7AIGOgv8W12yNYwMk2VsKoH4qOIBRYN1xsSD8wdFW/i1vtWpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FJ5vmRIZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uKpHIUmx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51498606A322;
-	Fri,  4 Dec 2026 11:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6F0606A332;
+	Fri,  4 Dec 2026 11:26:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FJ5vmRIZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09F31F000CE;
-	Fri,  4 Dec 2026 11:26:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uKpHIUmx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075401F000C2;
+	Fri,  4 Dec 2026 11:26:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383562;
-	bh=fCNYz2Ckjg5z1puvU+m8N4LeOlKErw7zmcUZul7Rvxc=;
+	s=korg; t=1796383564;
+	bh=INww12i3Rk87eDBFwHu4Gpo8t+xIpgAwBwXBIwXvNs0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FJ5vmRIZhK4DLDn69T9U73lXRJ925UAYmMxMd506cz5UnMp1uLM9OCBYl9wpgGQKp
-	 9PFTNLhTeCE7KROGS6eTBRjWWt7h0wjy5ivoTgj/sGPdZ61YTYiqCxAX1bwdaFW/NB
-	 AQsXsDXK7yotBZDK7o7jMBitBk95A01xTKZ+bGiw=
+	b=uKpHIUmxXfMFW6jhrezZOiW8Wxo7MTS8w4fsvJN3gpyIK/knRGDj+sKy5EAZGus9g
+	 4vE2ZA4IZnnFDV84NoxYwezYCzB2/FeVGHUFXvfM4XtKrnDSebx4cmFbOOqI4Iz4b/
+	 qQUBpXYcs9eFl4tH63A9ADLN1nxtpaXq9W69QhcU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 272/555] ftrace: Fix lost recursion records in ftrace_record_recursion()
-Date: Fri,  4 Dec 2026 19:05:15 +0900
-Message-ID: <20261204100619.517906598@linuxfoundation.org>
+Subject: [PATCH 6.12 273/555] workqueue: Skip redundant unbound updates during CPU bringup
+Date: Fri,  4 Dec 2026 19:05:16 +0900
+Message-ID: <20261204100619.553355856@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,98 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Saurabh Sengar <ssengar@linux.microsoft.com>
 
-[ Upstream commit 7792e21d0a6e2fa819209949e8ba957504bedcd4 ]
+[ Upstream commit edf1066ba69c89c42c3007e4230c7b9cb13405a8 ]
 
-cached_function is set to the current ip before the cmpxchg() that
-claims a slot in recursed_functions[]. When that cmpxchg() loses a
-race for the same slot, the code bumps index and retries via "goto
-again", but the retry immediately matches its own cached_function
-write and returns without ever reaching the bumped-index cmpxchg().
+Before workqueue_init_topology(), all CPUs share the SYSTEM pod,
+which contains every possible CPU. The effective cpumask and the
+per-pod cpumask of an unbound workqueue are therefore identical,
+regardless of which CPUs are online.
 
-Concretely, for two writers racing on the same index:
+During this stage, workqueue_online_cpu() walks every possible CPU for
+every unbound workqueue each time a secondary CPU comes online. The
+pwq mappings cannot change yet, so this repeats redundant work that
+scales quadratically with CPU count.
 
-  CPU 0 (ip = A)                    CPU 1 (ip = B)
-  --------------                    --------------
-                                     cmpxchg(&recursed_functions[index].ip,
-                                             0, B);      // succeeds
-  cached_function = A;
-  cmpxchg(&recursed_functions[index].ip,
-          0, A);
-    // fails, old == B
-  index++;
-  goto again;
-  if (A == cached_function)         // true: matches A's own store
-          return;                   // A is dropped, not retried
+On a 640-vCPU Hyper-V VM, each of the 639 secondary CPU-online
+callbacks walks all 640 possible CPUs for each of the 8 unbound
+workqueues, giving 3,271,680 unbound_wq_update_pwq() calls that took
+about 975 ms in total.
 
-Once dropped this way, cached_function stays set to A, so every later
-recursion of A also hits the fast path and returns before reaching the
-retry, until some unrelated ip overwrites the cache.
+Skip these updates until workqueue_init_topology(). The pwq mappings
+already match the effective cpumask, and wq_update_node_max_active()
+does nothing before topology initialization. workqueue_init_topology()
+will apply the topology-specific mappings and node limits once ready.
 
-Set cached_function only after the cmpxchg() has claimed the slot. The
-retry path then leaves the cache untouched and no longer matches its
-own store. When the cmpxchg() finds ip already present, the writer
-that installed it sets the cache.
+Keep worker rebinding and restoration of unbound worker affinity before
+the guard. CPU hotplug after topology initialization is unchanged.
 
-The bug was found with the help of an LLM.
+On the same VM running a v7.3 kernel, smp_init() took 1054 ms with this
+change, compared to 2008 ms without it, a 47.5% reduction.
 
-Link: https://patch.msgid.link/20261026182553.221141-1-parri.andrea@gmail.com
-Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+                                 Before    After    Reduction
+  smp_init()                     2008 ms   1054 ms      47.5%
+
+Fixes: 84193c07105c ("workqueue: Generalize unbound CPU pods")
+Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_recursion_record.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ kernel/workqueue.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
-index a520b11afb0dd..800569b647178 100644
---- a/kernel/trace/trace_recursion_record.c
-+++ b/kernel/trace/trace_recursion_record.c
-@@ -17,8 +17,8 @@ static struct recursed_functions recursed_functions[CONFIG_FTRACE_RECORD_RECURSI
- static atomic_t nr_records;
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index f6dde83c9466f..9ac39907627e7 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -6714,6 +6714,14 @@ int workqueue_online_cpu(unsigned int cpu)
+ 		mutex_unlock(&wq_pool_attach_mutex);
+ 	}
  
- /*
-- * Cache the last found function. Yes, updates to this is racey, but
-- * so is memory cache ;-)
-+ * Cache the last function found in or added to recursed_functions[].
-+ * Updates to this are racy, but this is only a best-effort cache.
-  */
- static unsigned long cached_function;
- 
-@@ -67,24 +67,25 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
++	/*
++	 * Before topology initialization, the SYSTEM pod covers all possible
++	 * CPUs, so CPU onlining does not require updating pwq mappings.
++	 * wq_update_node_max_active() also returns early at this stage.
++	 */
++	if (!wq_topo_initialized)
++		goto out_unlock;
++
+ 	/* update pod affinity of unbound workqueues */
+ 	list_for_each_entry(wq, &workqueues, list) {
+ 		struct workqueue_attrs *attrs = wq->unbound_attrs;
+@@ -6731,6 +6739,7 @@ int workqueue_online_cpu(unsigned int cpu)
  		}
  	}
  
--	cached_function = ip;
--
- 	/*
- 	 * We only want to add a function if it hasn't been added before.
--	 * Add to the current location before incrementing the count.
--	 * If it fails to add, then increment the index (save in i)
--	 * and try again.
-+	 * Claim the current slot before incrementing the count. If the slot
-+	 * is occupied by another function, advance to the next slot and retry.
-+	 *
-+	 * Do not update cached_function until ip is known to be present;
-+	 * otherwise the retry would match its own cache update.
- 	 */
- 	old = cmpxchg(&recursed_functions[index].ip, 0, ip);
- 	if (old != 0) {
- 		/* Did something else already added this for us? */
- 		if (old == ip)
- 			return;
--		/* Try the next location (use i for the next index) */
-+		/* Try the next location */
- 		index++;
- 		goto again;
- 	}
- 
-+	cached_function = ip;
- 	recursed_functions[index].parent_ip = parent_ip;
- 
- 	/*
++out_unlock:
+ 	mutex_unlock(&wq_pool_mutex);
+ 	return 0;
+ }
 -- 
 2.53.0
 
