@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383908;
-	b=IlowtPbNLlFUqhAJUXH9pev+Pad8bI0qEMwULQCMkisw6eqSWRjYtWjXe/gK+u3Rwnlr
-	 eAu9tnL2Dt6pfYuEn0ZPVYRW5ow2p4QR+QmryQRMfu9yRWNPYLwdkJZrlck4vtuBKYjo2
-	 3KNJ/cx13fGnr6rf7Qw0h6Srk7PjCSjKt6pYYQVbGjd4J8bZ65ul1Osz/lgU+/TPUG9Sy
-	 17md+8l6Ln16VZUB9nWUnVfK0540+aWtXcF77l7AeMbjJ+hCtxRt1lpoKR/VINTdMZzRd
-	 hkIvWhY4rMcTcB8OGJaJSgD+vGBhtKJQTnR6q1SUTermGUHknkP9vx7DMO4wfWWbPKQ==
+	t=1796383910;
+	b=XTgwmNTyHw8a4q7LDsIc2D+HXrUE4RJB9aKx2MKGxbP9qR8tjWbVFRiG4cHFH4tRQAaD
+	 MBdJ7mPO7Tz9/g6X7Msle38WpWJQgJ5+3u6URRu7PHc/sry/etYdPOvVuK5lS7DfI4B5w
+	 cyvOyjMc5nvz4y83vy8SkPhFcJ9jYKMBMqFilYbKkbs4hxQJHpfPljABf5IhEjq6THmNd
+	 hIUYZ8jpttxyucoU/LTiRf5oiOjiqDu9jJpZvIp65+adxkrLbmfG3yECO0o3iQM83w8FR
+	 qTJ0cTj9aw1zRSaAc6a+B/pdzn61lIWgD4AMPAzSyr9P9/m4GnDyO6bKUMRiW+SZYaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383910;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zssKTHDtEb/DZPujwsI+Nu/tjrW/qPo3GC9zTGxW2uM=;
-	b=J5W0BRAbXYo4lfpNTWP4FNry6po/F/L/oNplng8jwA0GxAvtTtTyOr9CtQ9bRS+BEF3u
-	 p4pLoP2+zd7c39a9WMxB1yvcQ39OS8fy1oDulne1ROV4Jkj/3fFwZZOpf3Ipcb77tqzI0
-	 ojD/iVC9Yl36MNK+rVFeyMG3V/aaoGWlrVKQ4sw1AeFroD7+M+KLMUSd85z2TBG+DjZKX
-	 +gXDWbr45sDq84Zy1yuYT2aRkl2NEYxBNcDaQxHwAwcQ0M0lXm35i3055unKKN+1owtRE
-	 mC1JVyCwEyw0plcArZHDjluuofEbqqIQEf77ozdSjkUnwp83699mVVq7s5Gkt+lSDCg==
+	bh=AwWbEYCHbznmwyCk7cI6p8iAB1IoLNoa8pjta7cyvdU=;
+	b=OTz1NtR1sINrYV59/NY8snE+M9vn8szjlaAWmjSd6dEXFIjXHT4EC/dBhJfvT9s68f3w
+	 qyD38ALQFkY9295pxDxdzNqIYZu/H8soyW6bK5sXKlqwZ/Un/1MTR4HG7Pv1KXerhiHx6
+	 HECbK22gS7Mf39JBvYv2711W1i2TDYq5Dx/uDMnS2jbTXFRvvheaJMnM5IqVhuxdUdaxN
+	 eEu+CVJo+dfMUb0/+CwpbzIdar4uIyngjsagoHi1CgWAlmVDRppJjNfUKeZ3Err0wasAx
+	 E/+cYJVnqrHhOY+mULMLiHtsFBJfWQkVG/ZBmJDpq4RU1rfgxi9ECaFPlbdw4z+7DFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj3R3wVK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yollRJUw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E19860A2621;
-	Fri,  4 Dec 2026 11:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF2D60A6F6B;
+	Fri,  4 Dec 2026 11:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj3R3wVK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12C6C1F02EEF;
-	Fri,  4 Dec 2026 11:31:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yollRJUw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDCEC1F0182B;
+	Fri,  4 Dec 2026 11:31:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383907;
-	bh=zssKTHDtEb/DZPujwsI+Nu/tjrW/qPo3GC9zTGxW2uM=;
+	s=korg; t=1796383910;
+	bh=AwWbEYCHbznmwyCk7cI6p8iAB1IoLNoa8pjta7cyvdU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vj3R3wVK6bmQD5WHk4Sd0vAAnkFo6gn/hBS/D/EgmZ28QkGpb1bs/Qaovc63vrSmr
-	 Hxai+ZwJZvDI8kWBDX8487bxvVq0PGvUE2Hb5AoDFQH49KwqYITfogfcvxS1CbsBLz
-	 S8E4hZlY+hX3zpzGNTOH+ziedqlSpkF5cJlv9D3U=
+	b=yollRJUwGRyNWY/R0QDVbTcVOHYwo4y3UPT5fJgRjkwIgs0YM5mAebMPpCrOu/sgw
+	 N3cgePWuPDgV/cG/hNRqKi0QQtPVL8xxv/qdlmC1zQzckB4QsLNkLto1HVYZ5g5N13
+	 TBvfgRMXVKjorIK3hlfplncR/HC5j9/DqwxiGQts=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.12 378/555] fbdev: smscufx: keep the usb_device alive while ufx_data is in use
-Date: Fri,  4 Dec 2026 19:07:01 +0900
-Message-ID: <20261204100624.249192485@linuxfoundation.org>
+	Marek Szyprowski <m.szyprowski@samsung.com>
+Subject: [PATCH 6.12 369/555] dma: swiotlb: Properly tear down the default pool on exit
+Date: Fri,  4 Dec 2026 19:06:52 +0900
+Message-ID: <20261204100624.007772891@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,83 +66,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-commit e8645fe7419828fd95a90171149c565c1bb72911 upstream.
+commit 7d4a177d0d9bc0ca04caec9293ccb902a853cc47 upstream.
 
-ufx_usb_probe() stores the usb_device pointer in dev->udev without
-taking a reference, and ufx_usb_disconnect() does not wait for in-flight
-control transfers.  A mode set or blank request that runs while the
-device is being unplugged - through ufx_ops_set_par() or ufx_ops_blank()
-on an open /dev/fbN file - keeps issuing synchronous control messages for
-the whole ufx_set_vid_mode() sequence, including two msleep(1) delays in
-ufx_config_pix_clk().  Once the disconnect callback returns, the USB core
-may release the usb_device, and the next ufx_reg_write()/ufx_reg_read()
-dereferences dev->udev through __create_pipe():
+With CONFIG_SWIOTLB_DYNAMIC enabled, the default memory pool is added to
+the io_tlb_default_mem.pools RCU list during initialization. When an IOMMU
+takes over DMA translation, swiotlb_exit() tears the default pool down and
+clears it with memset(), but leaves its node on the pools list. The list
+then contains a zeroed entry with a NULL next pointer, and any later walk
+of the list, for example mem_used() when reading the io_tlb_used debugfs
+file, dereferences an invalid pointer and crashes.
 
-  general protection fault, probably for non-canonical address
-  0xdffffc0000000006: 0000 [#1] SMP
-  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
-  RIP: __create_pipe include/linux/usb.h:2031
-  Call Trace:
-   ufx_set_vid_mode
-   ufx_ops_set_par
-   fb_set_var
-   fb_set_var_from_user
-   store_rotate
+swiotlb_exit() also leaves the io_tlb_default_mem fields that describe
+the pool. io_tlb_default_mem.nslabs and can_grow stay set, so
+is_swiotlb_allocated() and is_swiotlb_active() keep returning true, and
+swiotlb_find_slots() can schedule dynamic pool allocation after teardown.
+Without CONFIG_SWIOTLB_DYNAMIC, a later mapping can reach the zeroed
+defpool and hit BUG_ON(area_index >= pool->nareas). Before the pool data
+was split out of struct io_tlb_mem, swiotlb_exit() cleared the whole
+structure, including nslabs.
 
-Take a reference to the usb_device in ufx_usb_probe() and drop it in
-ufx_free(), so dev->udev and dev->gdev stay valid until the last
-ufx_data user is gone.  The control transfers then fail with -ENODEV
-instead of dereferencing freed memory.
+Clear can_grow and cancel any pending dyn_alloc work, then remove the
+default pool from the list and subtract its slots from nslabs, and wait
+for an RCU grace period before clearing it, so that no reader can still
+see it. Without CONFIG_SWIOTLB_DYNAMIC, reset nslabs directly.
 
-Also return early from ufx_set_vid_mode() while the device is inactive,
-matching the other transmit paths.  That check alone is not enough,
-because it is not serialized against ufx_usb_disconnect() and the
-transfer sequence continues after it; it only avoids a long series of
-failing transfers.
+As a result, with CONFIG_SWIOTLB_DYNAMIC swiotlb no longer silently keeps
+working through dynamic or transient pools after an IOMMU has turned it
+off, so for example dma-iommu bouncing for untrusted devices reports that
+bounce buffers are inactive, as it did before the dynamic pools support.
 
-Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Fixes: 158dbe9c9a3d ("swiotlb: separate memory pool data from other allocator data")
+Fixes: 62708b2ba405 ("swiotlb: add a flag whether SWIOTLB is allowed to grow")
+Fixes: 1aaa736815eb ("swiotlb: allocate a new memory pool when existing pools are full")
+Closes: https://sashiko.dev/#/bug/linux-f75998aa-65ea-4596-9bb4-fa83773012a3
 Cc: stable@vger.kernel.org
-Signed-off-by: Helge Deller <deller@gmx.de>
+Link: https://lore.kernel.org/r/20261109170603.385791-1-m.szyprowski@samsung.com
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/smscufx.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ kernel/dma/swiotlb.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/drivers/video/fbdev/smscufx.c
-+++ b/drivers/video/fbdev/smscufx.c
-@@ -661,8 +661,12 @@ static int ufx_set_vid_mode(struct ufx_d
- 	u32 temp;
- 	u16 h_total, h_active, h_blank_start, h_blank_end, h_sync_start, h_sync_end;
- 	u16 v_total, v_active, v_blank_start, v_blank_end, v_sync_start, v_sync_end;
-+	int status;
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -537,6 +537,17 @@ void __init swiotlb_exit(void)
+ 		return;
  
--	int status = ufx_reg_write(dev, 0x8028, 0);
-+	if (!atomic_read(&dev->usb_active))
-+		return -ENODEV;
-+
-+	status = ufx_reg_write(dev, 0x8028, 0);
- 	check_warn_return(status, "ufx_set_vid_mode error disabling RGB pad");
- 
- 	status = ufx_reg_write(dev, 0x8024, 0);
-@@ -1067,6 +1071,7 @@ static void ufx_free(struct kref *kref)
- {
- 	struct ufx_data *dev = container_of(kref, struct ufx_data, kref);
- 
-+	usb_put_dev(dev->udev);
- 	kfree(dev);
- }
- 
-@@ -1610,6 +1615,8 @@ static int ufx_usb_probe(struct usb_inte
- 
- 	dev->udev = usbdev;
- 	dev->gdev = &usbdev->dev; /* our generic struct device * */
-+	/* keep the device alive until the last ufx_data user is gone */
-+	usb_get_dev(usbdev);
- 	usb_set_intfdata(interface, dev);
- 
- 	dev_dbg(dev->gdev, "%s %s - serial #%s\n",
+ 	pr_info("tearing down default memory pool\n");
++#ifdef CONFIG_SWIOTLB_DYNAMIC
++	io_tlb_default_mem.can_grow = false;
++	cancel_work_sync(&io_tlb_default_mem.dyn_alloc);
++	spin_lock(&io_tlb_default_mem.lock);
++	list_del_rcu(&mem->node);
++	io_tlb_default_mem.nslabs -= mem->nslabs;
++	spin_unlock(&io_tlb_default_mem.lock);
++	synchronize_rcu();
++#else
++	io_tlb_default_mem.nslabs = 0;
++#endif
+ 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
+ 	tbl_size = PAGE_ALIGN(mem->end - mem->start);
+ 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
 
 
