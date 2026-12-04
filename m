@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379894;
-	b=mhcML8O0U2X6cd28jgJyjhkJ2y20lQ5+qG0Tz4OE1TQ9uzTo880UfVFkeLk1ca9lu+Gw
-	 lxyDv9VtU28VonbHk/3HcYNQ/xbjCXwzTPyU1FJcbzwljDi0ZtpscMSZm1jBn5D5hgHFb
-	 xHKI6jfuDAIvpUmKYF6VoQp8ccw8UI8AyN7MhfLOHn1g0A5undT9RYYt4JzluvpdTC0ET
-	 HFbKvT2mQauB3zW7gcwqrsnsiyauV1GjNiZCBW+bB5N0+JtpqHN+ziQMOyL8qSEdaa83L
-	 131ne05k3YAVNhSZzNRFvP55aHGNKv4s1NWvjRGStMsmcZPJK7MMQKdyb8IfjVMyClQ==
+	t=1796379896;
+	b=HV6RUKB3xg5dhCJ5uSHTxh22LT1xIJkNN24R7+EUXZ9lW0d+KI837alLhvRuZNLUVuuP
+	 khHZdC0aYq7XqD8bGl0y0nEmBYmRd522KY1Oe/8+LRdoALYOR5JnD2/dq4FGQB9dN0YYr
+	 npQLghwytBuXCfOOTZjoJEZ+2fxoRIxgMMKqlnr//e3cu3h+guzYDQfI8fkhQaeUv13A6
+	 9vfrfpStFjTZABnV4OlceLBR9JXxzpP+3/5F/WC1T5L0d0Q3fUJelR5+58bcYnX+0lPdY
+	 txWT9MbWJNt41XoguZTxPEjDYbueOGxXYaJEzTZh2wa9mHd2nEsUHpXcdwogBmBBR4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379896;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ajIIOvHFio39z1JIKSjbxIQh9x8aqQXoYoD6WR2fvYw=;
-	b=VxYNYT+rBxp5Grl+kW53t6pgEbOm7jRxTjDJgOBZgxcZ5/jlkuHcsdIUhbwmu1Zd0S7h
-	 bw+2QiJPKcrHbq8+hB4yFkHbFo1USNU23e+fZp0SOvukKqD/WLQbaeDDTOUhjPONwpNOk
-	 KL1bst+KzjSTDl4F8rZQQKbZXDducdWvA6F2zAj3lG+WkUa3fiybves60Waev+2oPcRTN
-	 u5DLbZmMveur1r+l9ymrxDIogiBv/Gp6XQViOC6Fj2CA6j2ym+fTLWzB2iLaQvbnsFAgi
-	 ldVypeqjhF4Bn4UVsU9n8OgbftQpXj4KRXTQZnBxgUf/k0wb0CK402BVSrm/Hry4kbA==
+	bh=heYjlx0NcY7L4EZVSmJQWugBXh9/wsqEmmMAWvwyRHQ=;
+	b=gjnWljdXc+p6PH8cc9K1L8LILujV8EdHx/bLrL+a2M9BVNox8RBr2d/ZydZvHmY4UoFO
+	 fAI+vhS8jXvP8o+MO2uYeSmqHpU2Y1yKGSyMFSMRTZKuf3ha3KwJWEcWxZEEY8SGeRAfw
+	 YmAGzvKg7Q/Kuw9NtIO8Z/pSfxngWv8Iz3RpCeMnLo8kv3QZBBV5QWlnJteTwqGUnXGPo
+	 nxoYMXWcS9KEvl36wDZsZRqxtDC8wc4RnXqOWuu42/gUeuMW3g+iZDns8WMneB9JHwCsC
+	 psMCb7zqpTDTzUGrEJlRrMIA3znbR1HL8MtDc7K0QNWiaSPdC0b+jLPvB+8tEUp6p+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ltNPkEIC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IfV9qaqY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6EB606A322;
-	Fri,  4 Dec 2026 10:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8698606A32C;
+	Fri,  4 Dec 2026 10:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ltNPkEIC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0854B1F000C2;
-	Fri,  4 Dec 2026 10:24:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IfV9qaqY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4459E1F000CE;
+	Fri,  4 Dec 2026 10:24:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379894;
-	bh=ajIIOvHFio39z1JIKSjbxIQh9x8aqQXoYoD6WR2fvYw=;
+	s=korg; t=1796379896;
+	bh=heYjlx0NcY7L4EZVSmJQWugBXh9/wsqEmmMAWvwyRHQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ltNPkEICksRE4bcE5QIBKQjqbSSavv1YPL4sEA3p1mZwjlHiDx3H8Hc1WaLcJBh84
-	 PY4iS4gDSJluVBXdwOMKkDXSf4IlBD0StTiiO+e0fQapBdflNJre2n72JooLpmOFRO
-	 UVsq96ppYSjVCMr0zRAjIuaWUeiPgqPdB/Cen5sY=
+	b=IfV9qaqYGUsTrsoplOils6RoUZndNNYlRENuQTtb14O8Pm7yDxsOqLXTwO3hSoUno
+	 0k66q2yxSOjWmklbYeQlDgEONhwIkPtKbt9hjbyODcHl80TcKnF9sVlDm/pOQAViIr
+	 urx4jXFgrpzkcUWNj0Gyc1K1Kuq85CN3G0BOvdtA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paulo Alcantara <pc@manguebit.org>,
+	stable <stable@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 040/742] smb: client: dont replay handle reopens inside SMB2_open()
-Date: Fri,  4 Dec 2026 18:58:24 +0900
-Message-ID: <20261204100636.135118609@linuxfoundation.org>
+Subject: [PATCH 7.3 041/742] w1: w1_therm: lock the list of slaves for the bulk read
+Date: Fri,  4 Dec 2026 18:58:25 +0900
+Message-ID: <20261204100636.160909568@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,338 +69,109 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 9bd8ee0c16146a3d0a401b39dc4cb1a84144c956 ]
+[ Upstream commit 1e46334d38e0217f5d255dc6fd63243593052f8e ]
 
-cifs_reopen_file_retry() reopens a read's or write's handle with backoff,
-per the hard and retrans mount options, giving up on umount -f.  It calls
-cifs_reopen_file() -> SMB2_open(), which replays replayable errors on its
-own, also per hard and retrans.  So each reopen is retried at both
-layers: up to (retrans + 1)^2 opens on a soft mount, and, on a hard
-mount, forever inside SMB2_open() without ever returning to
-cifs_reopen_file_retry() to notice umount -f - a worker doing writeback
-then can't be stopped.
+The callbacks of the file therm_bulk_read walk the list of the slaves of
+the master, trigger_bulk_read() three times and therm_bulk_read_show()
+once, without the list_mutex which protects it.  In the meantime the
+thread of the master may find out that a sensor has gone:
 
-Have cifs_reopen_file_retry() tell SMB2_open() not to replay, so these
-reopens are bounded and stopped only by cifs_reopen_file_retry().  Other
-callers of cifs_reopen_file() keep SMB2_open()'s replay; SMB1 opens are
-unchanged.
+  write to therm_bulk_read              w1_process()
+  trigger_bulk_read()                     w1_slave_detach()
+    list_for_each_entry(sl, ...)            w1_unref_slave()
+      bulk_read_slave(sl)                     list_del()
+                                              w1_therm_remove_slave()
+                                                kfree(sl->family_data)
+                                              kfree(sl)
+      SLAVE_CONVERT_TRIGGERED(sl) = 1
 
-A reopen reconnects the durable handle or, if the server lost it, opens
-the file afresh.  Without SMB2_open()'s loop, a retry must open afresh
-again rather than reconnect, which the server would reject, and replay
-its last create, with the same GUID and access and keeping its access
-fallbacks, if that create may have been processed, or it leaks or loses
-a handle.  Track both on the open file under fh_mutex, so concurrent
-reopens agree: replay only after a create that SMB2_open() built and
-that failed with no answer from the server, or only a retryable one to
-its replay, and leave the state alone after an attempt that was
-interrupted or never built.
+The walk reads, and writes to, memory which has been freed, and follows
+the poisoned list pointers.
 
-SMB2_open()'s own loop retried a failed durable reconnect as a fresh open
-with a stale GUID, and smb2_open_file()'s retry without
-FILE_READ_ATTRIBUTES as a fresh open, skipping the relock; have both
-reissue the same create, only replay a create that was built, and don't
-leave SMB2_open()'s own replay state behind for the caller's next create.
+Take list_mutex around each of the four walks.  No pointer to a slave is
+kept from one walk to the next.
 
-Fixes: 69c3c023af25 ("cifs: Implement netfslib hooks")
-Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
-Fixes: 79520587fe42 ("cifs: update the same create_guid on replay")
-Fixes: e255612b5ed9 ("cifs: Add fallback for SMB2 CREATE without FILE_READ_ATTRIBUTES")
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Cc: stable@vger.kernel.org
+This could not be done as long as w1_unref_slave() held the mutex while
+it waited, in w1_therm_remove_slave(), for these very callbacks and for
+the readers of the sensor, who need the bus_mutex which
+trigger_bulk_read() holds around its second walk.  Now nothing is waited
+for with list_mutex held, and none of the other mutexes of the subsystem
+is taken under it, so it can be nested inside bus_mutex.
+
+Fixes: 57c76221d5af ("w1_therm: adding bulk read support to trigger multiple conversion on bus")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-8-d2e6bfafb6a4@linuxfoundation.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsglob.h |  5 +++++
- fs/smb/client/file.c     | 45 ++++++++++++++++++++++++++++++----------
- fs/smb/client/smb2file.c | 18 +++++++++++-----
- fs/smb/client/smb2pdu.c  | 45 +++++++++++++++++++++++++++++++++-------
- 4 files changed, 89 insertions(+), 24 deletions(-)
+ drivers/w1/slaves/w1_therm.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 219f991fe435a..db0e9fc14fb28 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1414,6 +1414,8 @@ struct cifs_open_parms {
- 	umode_t mode;
- 	bool reconnect:1;
- 	bool replay:1; /* indicates that this open is for a replay */
-+	bool no_replay:1; /* don't replay this open internally */
-+	bool pending:1; /* in/out: last built create had no answer */
- 	struct kvec *ea_cctx;
- 	__le32 lease_flags;
- };
-@@ -1466,6 +1468,9 @@ struct cifsFileInfo {
- 	spinlock_t file_info_lock; /* protects four flag/count fields above */
- 	struct mutex fh_mutex; /* prevents reopen race after dead ses*/
- 	unsigned int reopens;
-+	bool reopen_fresh; /* durable handle gone: reopen opens afresh */
-+	bool reopen_replay; /* reopen replays its last create */
-+	int reopen_access; /* desired access of that create */
- 	struct cifs_search_info srch_inf;
- 	struct work_struct oplock_break; /* work for oplock breaks */
- 	struct work_struct put; /* work for the final part of _put */
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index ac2fd53e27f2e..f2ab7618034e8 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -37,7 +37,11 @@
- #include "cached_dir.h"
- #include <trace/events/netfs.h>
- 
--static int cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush);
-+/* flags for cifs_reopen_file() */
-+#define CIFS_REOPEN_BOUND	BIT(0)	/* caller bounds the retries */
-+
-+static int cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush,
-+			    unsigned int flags);
- 
- bool cifs_io_stopped(struct cifs_io_subrequest *subreq)
- {
-@@ -176,7 +180,7 @@ static int cifs_reopen_file_retry(struct cifsFileInfo *cfile, bool can_flush,
- 			return -EIO;
- 		retrying = true;
- 		reconnects = cifs_ses_reconnects(ses);
--		rc = cifs_reopen_file(cfile, can_flush);
-+		rc = cifs_reopen_file(cfile, can_flush, CIFS_REOPEN_BOUND);
- 		if (!rc || is_interrupt_error(rc) ||
- 		    cifs_writeback_dying(&subreq->subreq))
- 			return rc;
-@@ -1564,7 +1568,7 @@ static bool reopen_aborted(struct cifs_tcon *tcon, int aborts)
- }
- 
- static int
--cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
-+cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush, unsigned int flags)
- {
- 	int rc = -EACCES;
- 	unsigned int xid;
-@@ -1582,6 +1586,7 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- 	struct cifs_open_parms oparms;
- 	int rdwr_for_fscache = 0;
- 	int aborts;
-+	bool fresh;
- 
- 	tcon = tlink_tcon(cfile->tlink);
- 	aborts = atomic_read(&tcon->umount_aborts);
-@@ -1655,6 +1660,10 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- 	if (cifs_fscache_enabled(inode) && (cfile->f_flags & O_ACCMODE) == O_WRONLY)
- 		rdwr_for_fscache = 1;
- 
-+	if (cfile->reopen_replay && rdwr_for_fscache == 1 &&
-+	    !(cfile->reopen_access & GENERIC_READ))
-+		rdwr_for_fscache = 2;
-+
- 	desired_access = cifs_convert_flags(cfile->f_flags, rdwr_for_fscache);
- 	create_options |= cifs_open_create_options(cfile->f_flags,
- 						   create_options);
-@@ -1663,15 +1672,20 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- 		server->ops->get_lease_key(inode, &cfile->fid);
- 
- retry_open:
-+	fresh = cfile->reopen_fresh;
- 	oparms = (struct cifs_open_parms) {
- 		.tcon = tcon,
- 		.cifs_sb = cifs_sb,
--		.desired_access = desired_access,
-+		.desired_access = cfile->reopen_replay ?
-+				  cfile->reopen_access : desired_access,
- 		.create_options = cifs_create_options(cifs_sb, create_options),
- 		.disposition = disposition,
- 		.path = full_path,
- 		.fid = &cfile->fid,
--		.reconnect = true,
-+		.reconnect = !fresh,
-+		.replay = cfile->reopen_replay,
-+		.pending = cfile->reopen_replay,
-+		.no_replay = !!(flags & CIFS_REOPEN_BOUND),
- 	};
+diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
+index fed45ad4e4e78..d8751b29f4205 100644
+--- a/drivers/w1/slaves/w1_therm.c
++++ b/drivers/w1/slaves/w1_therm.c
+@@ -1508,6 +1508,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
+ 	 * and compute duration of conversion for these devices
+ 	 * so we can apply a strong pullup if required
+ 	 */
++	mutex_lock(&dev_master->list_mutex);
+ 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
+ 		if (bulk_read_slave(sl)) {
+ 			int t_cur = conversion_time(sl);
+@@ -1519,6 +1520,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
+ 					w1_strong_pullup));
+ 		}
+ 	}
++	mutex_unlock(&dev_master->list_mutex);
  
  	/*
-@@ -1685,16 +1699,24 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- 		rc = -EHOSTDOWN;
- 	else
- 		rc = server->ops->open(xid, &oparms, &oplock, NULL);
--	if (rc == -ENOENT && oparms.reconnect == false) {
-+	if (rc == -ENOENT && !fresh && !oparms.reconnect && !oparms.pending) {
- 		/* durable handle timeout is expired - open the file again */
-+		fresh = true;
-+		oparms.desired_access = desired_access;
-+		oparms.replay = false;
- 		if (reopen_aborted(tcon, aborts))
- 			rc = -EHOSTDOWN;
- 		else
- 			rc = server->ops->open(xid, &oparms, &oplock, NULL);
--		/* indicate that we need to relock the file */
--		oparms.reconnect = true;
- 	}
--	if (rc == -EACCES && rdwr_for_fscache == 1) {
-+	cfile->reopen_fresh = rc && fresh;
-+	cfile->reopen_replay = rc && oparms.pending;
-+	if (cfile->reopen_replay)
-+		cfile->reopen_access = oparms.desired_access;
-+	/* indicate that we need to relock the file */
-+	if (fresh)
-+		oparms.reconnect = true;
-+	if (rc == -EACCES && rdwr_for_fscache == 1 && !oparms.pending) {
- 		desired_access = cifs_convert_flags(cfile->f_flags, 0);
- 		rdwr_for_fscache = 2;
- 		goto retry_open;
-@@ -1874,7 +1896,8 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
- 	spin_unlock(&tcon->open_file_lock);
+ 	 * t_conv is the max conversion time required on the bus
+@@ -1545,11 +1547,13 @@ static int trigger_bulk_read(struct w1_master *dev_master)
+ 			w1_write_8(dev_master, W1_CONVERT_TEMP);
  
- 	list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
--		if (cifs_reopen_file(open_file, false /* do not flush */))
-+		/* do not flush */
-+		if (cifs_reopen_file(open_file, false, 0))
- 			tcon->need_reopen_files = true;
- 		list_del_init(&open_file->rlist);
- 		cifsFileInfo_put(open_file);
-@@ -3104,7 +3127,7 @@ int __cifs_get_writable_file(struct cifsInodeInfo *cifs_inode,
- 			*ret_file = inv_file;
- 			return 0;
+ 			/* set a flag to instruct that converT pending */
++			mutex_lock(&dev_master->list_mutex);
+ 			list_for_each_entry(sl,
+ 				&dev_master->slist, w1_slave_entry) {
+ 				if (bulk_read_slave(sl))
+ 					SLAVE_CONVERT_TRIGGERED(sl) = -1;
+ 			}
++			mutex_unlock(&dev_master->list_mutex);
+ 
+ 			if (strong_pullup) { /* some device need pullup */
+ 				sleep_rem = msleep_interruptible(t_conv);
+@@ -1575,10 +1579,12 @@ static int trigger_bulk_read(struct w1_master *dev_master)
+ 	mutex_unlock(&dev_master->bus_mutex);
+ set_flag:
+ 	/* set a flag to register convsersion is done */
++	mutex_lock(&dev_master->list_mutex);
+ 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
+ 		if (bulk_read_slave(sl))
+ 			SLAVE_CONVERT_TRIGGERED(sl) = 1;
+ 	}
++	mutex_unlock(&dev_master->list_mutex);
+ error:
+ 	return ret;
+ }
+@@ -1943,6 +1949,7 @@ static ssize_t therm_bulk_read_show(struct device *device,
+ 	struct w1_slave *sl = NULL;
+ 	int ret = 0;
+ 
++	mutex_lock(&dev_master->list_mutex);
+ 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
+ 		if (bulk_read_slave(sl)) {
+ 			if (SLAVE_CONVERT_TRIGGERED(sl) == -1) {
+@@ -1955,6 +1962,7 @@ static ssize_t therm_bulk_read_show(struct device *device,
  		}
--		rc = cifs_reopen_file(inv_file, false);
-+		rc = cifs_reopen_file(inv_file, false, 0);
- 		if (!rc) {
- 			*ret_file = inv_file;
- 			return 0;
-diff --git a/fs/smb/client/smb2file.c b/fs/smb/client/smb2file.c
-index fb2fccbe86677..764cfd894ad09 100644
---- a/fs/smb/client/smb2file.c
-+++ b/fs/smb/client/smb2file.c
-@@ -175,6 +175,7 @@ int smb2_open_file(const unsigned int xid, struct cifs_open_parms *oparms,
- 	struct cifs_fid *fid = oparms->fid;
- 	struct network_resiliency_req nr_ioctl_req;
- 	bool retry_without_read_attributes = false;
-+	bool reconnect = oparms->reconnect;
- 
- 	smb2_path = cifs_convert_path_to_utf16(oparms->path, oparms->cifs_sb);
- 	if (smb2_path == NULL)
-@@ -186,23 +187,30 @@ int smb2_open_file(const unsigned int xid, struct cifs_open_parms *oparms,
- 	 * FILE_READ_ATTRIBUTES when not needed and prevent calling code path
- 	 * for retry_without_read_attributes.
- 	 */
--	if (!(oparms->desired_access & FILE_READ_ATTRIBUTES) &&
--	    !(oparms->desired_access & GENERIC_READ) &&
-+	if (!(oparms->desired_access & GENERIC_READ) &&
- 	    !(oparms->desired_access & GENERIC_EXECUTE) &&
- 	    !(oparms->desired_access & GENERIC_ALL) &&
- 	    !(oparms->desired_access & MAXIMUM_ALLOWED)) {
--		oparms->desired_access |= FILE_READ_ATTRIBUTES;
--		retry_without_read_attributes = true;
-+		if (oparms->replay) {
-+			retry_without_read_attributes =
-+				oparms->desired_access & FILE_READ_ATTRIBUTES;
-+		} else if (!(oparms->desired_access & FILE_READ_ATTRIBUTES)) {
-+			oparms->desired_access |= FILE_READ_ATTRIBUTES;
-+			retry_without_read_attributes = true;
-+		}
  	}
- 	smb2_oplock = SMB2_OPLOCK_LEVEL_BATCH;
- 
- 	rc = SMB2_open(xid, oparms, smb2_path, &smb2_oplock, data, NULL, &err_iov,
- 		       &err_buftype);
--	if (rc == -EACCES && retry_without_read_attributes) {
-+	if (rc == -EACCES && retry_without_read_attributes &&
-+	    !oparms->pending) {
- 		free_rsp_buf(err_buftype, err_iov.iov_base);
- 		memset(&err_iov, 0, sizeof(err_iov));
- 		err_buftype = CIFS_NO_BUFFER;
- 		oparms->desired_access &= ~FILE_READ_ATTRIBUTES;
-+		oparms->reconnect = reconnect;
-+		oparms->replay = false;
- 		rc = SMB2_open(xid, oparms, smb2_path, &smb2_oplock, data, NULL, &err_iov,
- 			       &err_buftype);
- 	}
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 679ab668051cb..4fd6fe8f6d742 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -3363,14 +3363,25 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
- 	struct smb2_file_all_info *file_info = buf ? &buf->fi : NULL;
-+	bool reconnect = oparms->reconnect;
-+	bool replay = oparms->replay;
-+	bool unanswered = replay;
-+	bool answered;
-+	bool sent;
- 
- replay_again:
- 	/* reinitialize for possible replay */
-+	answered = false;
-+	sent = false;
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
- 	server = cifs_pick_channel(ses);
--	oparms->replay = !!(retries);
-+	/* reissue the same create: a durable reconnect clears ->reconnect */
-+	oparms->reconnect = reconnect;
-+	/* with no_replay the caller owns oparms->replay */
-+	if (!oparms->no_replay)
-+		oparms->replay = unanswered;
- 
- 	cifs_dbg(FYI, "create/open\n");
- 	if (!ses || !server)
-@@ -3388,21 +3399,22 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 			    &rqst, oplock, oparms, path);
- 	if (rc)
- 		goto creat_exit;
-+	sent = true;
- 
- 	trace_smb3_open_enter(xid, tcon->tid, tcon->ses->Suid, oparms->path,
- 		oparms->create_options, oparms->desired_access);
- 
--	if (retries) {
--		/* Back-off before retry */
--		if (cur_sleep)
--			msleep(cur_sleep);
-+	/* Back-off before retry */
-+	if (cur_sleep)
-+		msleep(cur_sleep);
-+	if (oparms->replay)
- 		smb2_set_replay(server, &rqst);
--	}
- 
- 	rc = cifs_send_recv(xid, ses, server,
- 			    &rqst, &resp_buftype, flags,
- 			    &rsp_iov);
- 	rsp = (struct smb2_create_rsp *)rsp_iov.iov_base;
-+	answered = rsp;
- 
- 	if (rc != 0) {
- 		cifs_stats_fail_inc(tcon, SMB2_CREATE_HE);
-@@ -3459,10 +3471,27 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	SMB2_open_free(&rqst);
- 	free_rsp_buf(resp_buftype, rsp);
- 
--	if (is_replayable_error(rc) &&
--	    smb2_should_replay(tcon, &retries, &cur_sleep))
-+	if (sent) {
-+		if (!rc || (answered && (!oparms->replay ||
-+					 !is_replayable_error(rc))))
-+			unanswered = false;
-+		else if (!answered && !is_interrupt_error(rc))
-+			unanswered = true;
-+		oparms->pending = unanswered;
-+	}
-+
-+	if (!oparms->no_replay && is_replayable_error(rc) &&
-+	    smb2_should_replay(tcon, &retries, &cur_sleep)) {
-+		if (err_iov && answered && !rsp) {
-+			free_rsp_buf(*buftype, err_iov->iov_base);
-+			*err_iov = (struct kvec){};
-+			*buftype = CIFS_NO_BUFFER;
-+		}
- 		goto replay_again;
-+	}
- 
-+	if (!oparms->no_replay)
-+		oparms->replay = replay;
- 	return rc;
+ show_result:
++	mutex_unlock(&dev_master->list_mutex);
+ 	return sprintf(buf, "%d\n", ret);
  }
  
 -- 
