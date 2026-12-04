@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387602;
-	b=WMWPhznxSoqO22brfCN9bvPSTmhZfuLKB8swa/X0o2zKdHPLNL+3PBMMLXPo2/0AvCJz
-	 6m5PYp59+yV10B03voxVF1yu25w0j+GTTw3GJwXCgkganyJvYOeTwMutdvgoLv4EpOLpe
-	 cvP3f7Tp14+EPuZ8vk0Gq7Wqp9PY00gJUjY6NaECJmZ3EoiYMKmtNIoYVX/Q+HsO5/Da1
-	 QbVw3vWSzRVKpI1J8SOm5cCqmrKLplibr1yY2a685zwPmpsFKzhCidBbEJTfXKGdhPrAD
-	 5XoHQLhp5JJzv7NUG3uGhBjsLZztveblJqs9hq7hAgsFperV4xVdAuLWvLLLX/GpEqg==
+	t=1796387604;
+	b=aKAX5/Tuw1vly4pmuLsAUP3GtyLuackwg7SPua+MRDREM8/osU0ofylOoxfYUJVPSHWV
+	 iSv+LsuGpRglc1Gt1Hn+lLZ9nb6F2utsVuM75w6nQ4JUXp4+kyZx1T4uWojAfD7sLd3kY
+	 dP4FJL3gzazNjYhV8UjatX9QpoRDDOpSccc4Gs0iER4qOqejzudnzkkWwszv/4lCFf7pH
+	 LYgfr3oZHZzUUuWD8hWihbUeagC9WDCWWSyg87pzeq4pSoCTN+sAxHpC/6DJuUlMkqLAW
+	 yiK0NmPaOQMoDveN9FnneYBapNjgKUJqTpfMga9knSXnYbA9bJsxvJKUsop+62sYrCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387604;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IjuQvRShz2cTSWSeVSR10/D2HFJeCtpHhWqsi4zgzcQ=;
-	b=EktkxG4/x+YkpkKzOH+8QDehfZ+uuJJ6Xb2f6Gpm2lC3LNflQ9SNZZ8ibHs2jb/iKLom
-	 f5gZjEKjeK/kAe3n2W9hAOSJBtJMxb+1MCVDmqnkJyd+U/gA6HDDleV6KsflQ52/EReVp
-	 YnGOno5+bSU1PWlrQ14KBcXwJc64CX17UJ3qZ1ZbZiiOwbqhSO9sSn84fr4JtP2ZnJ9KI
-	 Z8whLnS7Y4IugNy/XbxIgFWtl4VOZAXK9a9bt6BAkr5I7BEMeorPSnFIwxwpyDq2y0tQb
-	 LyVhLEREsoFE5FgRyeUDiiRP0KxQ7Oyhg8wnDNtRK10NpvNajp9rDD1FuS7IU0pKdrw==
+	bh=Q/DeROTtZN/S9SKViYWTzcZPCZy21Uv4IOfAG5t3g40=;
+	b=WaPOXF73JRXxa3kn2AnQl/tzPZCf5UThG8h4pBeZuuPdKeM306680DR2UqgTVtIoL1Zy
+	 N5c8TuDspzrj2ELh1P8LB3tRMHsFsR+gcLwBjqaLrJJdoPAqDUnz/dhOmAhpSjBmCYpVc
+	 2J5QcSnCTHunuoeJPN7eElvDhDLm5+AdyH4lyhaK6aNtn5PiTvHJQ9gs2hLYhfyFr9LeT
+	 Wpw12maZwVsFD+KWeTPc9s252R7Ah2n6NtTsTkIpcGKwrbSXPxtKIQCGBgjwDQiLBOtxP
+	 Gen6NSYouyk4fbJyYRMR88FBn/szrtyTwAC3rnt8Kx7mfqqCMZ4wAYZO+20cKrjwYxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uY5nBYpZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=raiOJUJf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C96606A322;
-	Fri,  4 Dec 2026 12:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4AE606A32F;
+	Fri,  4 Dec 2026 12:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uY5nBYpZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C665F1F00897;
-	Fri,  4 Dec 2026 12:33:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=raiOJUJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1420B1F000CE;
+	Fri,  4 Dec 2026 12:33:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387602;
-	bh=IjuQvRShz2cTSWSeVSR10/D2HFJeCtpHhWqsi4zgzcQ=;
+	s=korg; t=1796387604;
+	bh=Q/DeROTtZN/S9SKViYWTzcZPCZy21Uv4IOfAG5t3g40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uY5nBYpZZJryhlyIYY4JvfRRW7deZgWWKlgBVYpfy/FrsSjx9tOcBU+9bLaj97QT8
-	 oKUyI1bBuvnfTetRCnoinEteltzWi9BjixWBwfWzseD71y4hYLJfLndcyUcnKf7dXR
-	 HGGmotpxaNk8DqA8dM23e8wYdXtbPpjtQHvQ7Jgc=
+	b=raiOJUJf5C1GayatzL9vv4HbsAsqXSCaSPbCEoVK34rtqfVAKSUDBq+ZZvHzrGU2h
+	 20rAOIoqzrxcGWN6olv9FZeDGqwnuIh2ffGOzOzecxbkrDyIb30UjQKmagKIPBAn2J
+	 qCJOqibUkJmHYcj8UmWKziq+uvOGHkMaq6u1005I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0312/1059] RDMA/mlx5: Set QP event handler before firmware QPC insertion
-Date: Fri,  4 Dec 2026 18:57:23 +0900
-Message-ID: <20261204100652.355548136@linuxfoundation.org>
+Subject: [PATCH 6.1 0313/1059] ASoC: mediatek: mt8192: Propagate errors in I2S DAI DAPM event handlers
+Date: Fri,  4 Dec 2026 18:57:24 +0900
+Message-ID: <20261204100652.381524547@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,154 +68,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yishai Hadas <yishaih@nvidia.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-[ Upstream commit 05a078c97eb0bb7158526dae414b853737692485 ]
+[ Upstream commit 49aeb628d10ef3d5694c39b7a3427d34bde06bb2 ]
 
-Four QP creation paths assigned base->container_mibqp and
-base->mqp.event after the firmware create call that inserts the QP into
-dev->qp_table.tree. A firmware error EQE in that window reaches
-qp->event() with a NULL pointer.
+Currently, DAPM event handlers in mt8192-dai-i2s.c ignore return values
+from mt8192_afe_gpio_request(), mt8192_apll1_enable(),
+mt8192_apll2_enable(), and mt8192_mck_enable(). If GPIO configuration or
+clock setup fails during DAPM events, the error is silently ignored.
 
-Move both assignments before the firmware call.
+Fix this by checking and propagating error codes properly in all I2S DAI
+DAPM event handlers.
 
-Also set ibqp.qp_num inside mlx5_qpc_create_qp() before
-create_resource_common() so an EQE arriving early does not observe
-qp_num==0.
-
-In addition, add a WARN_ON_ONCE(!qp->event) guard in
-rsc_event_notifier() as a safeguard for future regressions.
-
-Fixes: e126ba97dba9 ("mlx5: Add driver for Mellanox Connect-IB adapters")
-Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
-Link: https://patch.msgid.link/20260915140933.40580-14-yishaih@nvidia.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: Dropped the upstream attrs argument and the go_back_n retry-mode context lines, which this tree lacks, while keeping the same early handler and qp_num assignments. ]
+Fixes: 2c37b4ed730b ("ASoC: mediatek: mt8192: support i2s in platform driver")
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Link: https://patch.msgid.link/20260918133912.133799-15-phucduc.bui@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Kept the tree's strcmp(w->name, APLL1_W_NAME) condition in mtk_apll_event() instead of upstream's snd_soc_dapm_widget_name_cmp() helper, which isn't available here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/mlx5/qp.c  | 22 ++++++++++------------
- drivers/infiniband/hw/mlx5/qpc.c | 10 ++++++++++
- 2 files changed, 20 insertions(+), 12 deletions(-)
+ sound/soc/mediatek/mt8192/mt8192-dai-i2s.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/infiniband/hw/mlx5/qp.c b/drivers/infiniband/hw/mlx5/qp.c
-index 37cedcdc63360..86674bf1175eb 100644
---- a/drivers/infiniband/hw/mlx5/qp.c
-+++ b/drivers/infiniband/hw/mlx5/qp.c
-@@ -1555,6 +1555,8 @@ static int create_raw_packet_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
- 		if (err)
- 			return err;
+diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-i2s.c b/sound/soc/mediatek/mt8192/mt8192-dai-i2s.c
+index ea516d63d94dd..6cb9c193a1522 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-dai-i2s.c
++++ b/sound/soc/mediatek/mt8192/mt8192-dai-i2s.c
+@@ -586,6 +586,7 @@ static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
+ 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_afe_i2s_priv *i2s_priv;
++	int ret;
  
-+		sq->base.container_mibqp = qp;
-+		sq->base.mqp.event = mlx5_ib_qp_event;
- 		err = create_raw_packet_qp_sq(dev, udata, sq, in, pd,
- 					      to_mcq(init_attr->send_cq));
- 		if (err)
-@@ -1566,9 +1568,6 @@ static int create_raw_packet_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
- 			resp->sqn = sq->base.mqp.qpn;
- 			resp->comp_mask |= MLX5_IB_CREATE_QP_RESP_MASK_SQN;
- 		}
--
--		sq->base.container_mibqp = qp;
--		sq->base.mqp.event = mlx5_ib_qp_event;
+ 	i2s_priv = get_i2s_priv_by_name(afe, w->name);
+ 
+@@ -599,16 +600,17 @@ static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
+ 
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
+-		mt8192_afe_gpio_request(afe->dev, true, i2s_priv->id, 0);
++		ret = mt8192_afe_gpio_request(afe->dev, true, i2s_priv->id, 0);
+ 		break;
+ 	case SND_SOC_DAPM_POST_PMD:
+-		mt8192_afe_gpio_request(afe->dev, false, i2s_priv->id, 0);
++		ret = mt8192_afe_gpio_request(afe->dev, false, i2s_priv->id, 0);
+ 		break;
+ 	default:
++		ret = 0;
+ 		break;
  	}
  
- 	if (qp->rq.wqe_cnt) {
-@@ -2014,13 +2013,13 @@ static int create_xrc_tgt_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
- 	}
+-	return 0;
++	return ret;
+ }
  
- 	base = &qp->trans_qp.base;
-+	base->container_mibqp = qp;
-+	base->mqp.event = mlx5_ib_qp_event;
- 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
- 	kvfree(in);
- 	if (err)
- 		return err;
+ static int mtk_apll_event(struct snd_soc_dapm_widget *w,
+@@ -617,6 +619,7 @@ static int mtk_apll_event(struct snd_soc_dapm_widget *w,
+ {
+ 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
++	int ret;
  
--	base->container_mibqp = qp;
--	base->mqp.event = mlx5_ib_qp_event;
- 	if (MLX5_CAP_GEN(mdev, ece_support))
- 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
+ 	dev_dbg(cmpnt->dev, "%s(), name %s, event 0x%x\n",
+ 		__func__, w->name, event);
+@@ -624,9 +627,11 @@ static int mtk_apll_event(struct snd_soc_dapm_widget *w,
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
+ 		if (strcmp(w->name, APLL1_W_NAME) == 0)
+-			mt8192_apll1_enable(afe);
++			ret = mt8192_apll1_enable(afe);
+ 		else
+-			mt8192_apll2_enable(afe);
++			ret = mt8192_apll2_enable(afe);
++		if (ret)
++			return ret;
+ 		break;
+ 	case SND_SOC_DAPM_POST_PMD:
+ 		if (strcmp(w->name, APLL1_W_NAME) == 0)
+@@ -704,6 +709,7 @@ static int mtk_mclk_en_event(struct snd_soc_dapm_widget *w,
+ 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_afe_i2s_priv *i2s_priv;
++	int ret;
  
-@@ -2158,14 +2157,14 @@ static int create_dci(struct mlx5_ib_dev *dev, struct ib_pd *pd,
- 		qp->flags &= ~IB_QP_CREATE_PCI_WRITE_END_PADDING;
- 	}
+ 	dev_dbg(cmpnt->dev, "%s(), name %s, event 0x%x\n",
+ 		__func__, w->name, event);
+@@ -716,7 +722,9 @@ static int mtk_mclk_en_event(struct snd_soc_dapm_widget *w,
  
-+	base->container_mibqp = qp;
-+	base->mqp.event = mlx5_ib_qp_event;
- 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
- 
- 	kvfree(in);
- 	if (err)
- 		goto err_create;
- 
--	base->container_mibqp = qp;
--	base->mqp.event = mlx5_ib_qp_event;
- 	if (MLX5_CAP_GEN(mdev, ece_support))
- 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
- 
-@@ -2354,6 +2353,8 @@ static int create_user_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
- 		qp->flags &= ~IB_QP_CREATE_PCI_WRITE_END_PADDING;
- 	}
- 
-+	base->container_mibqp = qp;
-+	base->mqp.event = mlx5_ib_qp_event;
- 	if (init_attr->qp_type == IB_QPT_RAW_PACKET ||
- 	    qp->flags & IB_QP_CREATE_SOURCE_QPN) {
- 		qp->raw_packet_qp.sq.ubuffer.buf_addr = ucmd->sq_buf_addr;
-@@ -2367,8 +2368,6 @@ static int create_user_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
- 	if (err)
- 		goto err_create;
- 
--	base->container_mibqp = qp;
--	base->mqp.event = mlx5_ib_qp_event;
- 	if (MLX5_CAP_GEN(mdev, ece_support))
- 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
- 
-@@ -2493,14 +2492,13 @@ static int create_kernel_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
- 	if (qp->flags & IB_QP_CREATE_IPOIB_UD_LSO)
- 		MLX5_SET(qpc, qpc, ulp_stateless_offload_mode, 1);
- 
-+	base->container_mibqp = qp;
-+	base->mqp.event = mlx5_ib_qp_event;
- 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
- 	kvfree(in);
- 	if (err)
- 		goto err_create;
- 
--	base->container_mibqp = qp;
--	base->mqp.event = mlx5_ib_qp_event;
--
- 	get_cqs(qp->type, attr->send_cq, attr->recv_cq,
- 		&send_cq, &recv_cq);
- 	spin_lock_irqsave(&dev->reset_flow_resource_lock, flags);
-diff --git a/drivers/infiniband/hw/mlx5/qpc.c b/drivers/infiniband/hw/mlx5/qpc.c
-index 4617eeb8ecffb..48923bfa78d20 100644
---- a/drivers/infiniband/hw/mlx5/qpc.c
-+++ b/drivers/infiniband/hw/mlx5/qpc.c
-@@ -136,6 +136,8 @@ static int rsc_event_notifier(struct notifier_block *nb,
- 	case MLX5_RES_RQ:
- 	case MLX5_RES_SQ:
- 		qp = (struct mlx5_core_qp *)common;
-+		if (WARN_ON_ONCE(!qp->event))
-+			goto out;
- 		qp->event(qp, event_type);
- 		/* Need to put resource in event handler */
- 		return NOTIFY_OK;
-@@ -266,6 +268,14 @@ int mlx5_qpc_create_qp(struct mlx5_ib_dev *dev, struct mlx5_core_qp *qp,
- 
- 	qp->uid = MLX5_GET(create_qp_in, in, uid);
- 	qp->qpn = MLX5_GET(create_qp_out, out, qpn);
-+	/* Set ibqp.qp_num before create_resource_common() inserts the QP into
-+	 * the radix tree and makes it visible to EQE processing.  The
-+	 * assignment in create_qp() happens only after this function returns,
-+	 * leaving a window where an arriving EQE would observe qp_num == 0.
-+	 * create_qp() still overrides this with 0/1 for QP0/QP1, and sets it
-+	 * independently for DCT (which does not go through this function).
-+	 */
-+	to_mibqp(qp)->ibqp.qp_num = qp->qpn;
- 
- 	err = create_resource_common(dev, qp, MLX5_RES_QP);
- 	if (err)
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
+-		mt8192_mck_enable(afe, i2s_priv->mclk_id, i2s_priv->mclk_rate);
++		ret = mt8192_mck_enable(afe, i2s_priv->mclk_id, i2s_priv->mclk_rate);
++		if (ret)
++			return ret;
+ 		break;
+ 	case SND_SOC_DAPM_POST_PMD:
+ 		i2s_priv->mclk_rate = 0;
 -- 
 2.53.0
 
