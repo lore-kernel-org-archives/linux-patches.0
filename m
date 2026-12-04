@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380534;
-	b=YJxVluZ16BpkrojnLJWQUN1qZs+IDQ/4DsfczHziGEYbyQVbMeFnFs8VnTb0vNokxT+f
-	 5hFzGXx4d2mXf3ONa8KDSCyPHJgr9d08jvu+CX7oeO36oHV3EnN1Yl84qsoaY2TY/EFiG
-	 gPFr8Rw74z0ZvbAm/OWqMg+z/SX+xpUTajGADelSDIaWEcI6FlxaMBP7bq4Zz0Cy+UaW1
-	 Kv4uv/OyakPdAlrqVR+ELbWfWxFB3YHYG2/bvB4HKvEdto8I30ClczY9KEWc00npJhVAd
-	 I3cBIN2HArpJcZpavi0UHV3uPyrrmRccRyUZNnTgaOUkJkOuC7FLvo2RJ09zyjkR1vg==
+	t=1796380536;
+	b=PWtFA/+zHE9Bzf+dtFjsTJarEXorQpzuSCJR6JbcOB2N6ZuQKxyyJD1or1x0phRRXkXL
+	 cZ6mY3WqiNIsGF5g5kcX3zZ+3mZfhwbLlCVg0E6QuMMYgeVEdKU/JibnZmncbPJDW0AtE
+	 eVkXqEiM34lt1auNsh4twVrm5d4nwhf7VvfHL9BrERjiBBvfYMsyjv6OnmCqtMPHJsdq3
+	 DKZEbc187MS6BnRJbUbDh5MIdgQq/9+wOt2Qb3i18wlHinMu1JlNVLfM7ZOT9ovFHWhb8
+	 vAFk/rVbe/z2jnOteV8hPEoqf+BL3hVxlCcyRkIQZA+W3ylz8xJ+21qlXs3Wdu4rujg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380536;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AgM46GTMZYVTneNyxYnuOVfdB0rkb8wdrrqAyHhDsw0=;
-	b=OTEwbJ4XYvkP+1O010urOT3JxAlul+kHbLoKW3GqPqXXx+lwZVkaHyaIqacLa9ELqjp/
-	 MpjLxjbogCWNKFqwK5K2K5SHT4WsBgHYP6kcr7suN+BjkLbOCadRbzhQXjTbNhgSsl539
-	 maqqEF1M0Y7kLYPz0yn/3Fk6L0KTcRhO91T0sQfVSHFtjEqEV7S4/8Ad24zAzjlabuHgC
-	 AmfYIlKMsci2SlqhnA1IoEU8u2KVjMNyom0QyO7PxFho4S+mye7QdgEk77uWLtaV2Mqsa
-	 UeUl59zXQFzfnsmNsxxIP3IcZRA9mMyN7uVj41ed7v2pAiGvVy+Kwu/uxBYdeS4d3KA==
+	bh=x4JnMtuOpmcJeRUicEmOmErdfT6FLRb49GjooRN2fPo=;
+	b=KdqP8m/hPCIkf+uGKX63ez16t2Pr+x9rk1rUu20AjFRKFRBfU/aVMdq0A/j+ARAH6vrE
+	 N9F2XmC/9L671trfTFiegcbHi2EuGZpFr8ICXaqRXNGTDzhCXGtv4wXLbbKcoIAUmZ5wG
+	 glVX4OqNes2eg0lRLh3VWtLCXofapFsXbW/SSZ+QqBjShL+Q6Z2+tMieRRpJDVFbFjo7t
+	 7s0GrhUl6TrvUT8erZsjwKAu+Rh87/sptX2tUaIY2OoXJChM1XCFN+TwXJp2FHBfKmrt+
+	 adGahr7WTAt67c3fHuePsR49qoqGFuxx3Gr5bp9kcAptQ+wvzUb1JiMd6PtDbRpPGcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FLDx9ySK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gHHaWJwU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 597FC606A693;
-	Fri,  4 Dec 2026 10:35:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493BD606A687;
+	Fri,  4 Dec 2026 10:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FLDx9ySK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 934B21F000C2;
-	Fri,  4 Dec 2026 10:35:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gHHaWJwU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2941F000C2;
+	Fri,  4 Dec 2026 10:35:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380534;
-	bh=AgM46GTMZYVTneNyxYnuOVfdB0rkb8wdrrqAyHhDsw0=;
+	s=korg; t=1796380536;
+	bh=x4JnMtuOpmcJeRUicEmOmErdfT6FLRb49GjooRN2fPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FLDx9ySKxwiUWQ3aHhjcn98awfM4eJAtW9Lm3YNKM/IXh24GtMRsBUHpdS4uIOgfx
-	 IsYAtV7g1Ki0sN9gXnH677VT1QOwNOHMX7zY7FCeN5XeuxiEqr90DxIKxgNEgK9KdM
-	 uRDx+gCbtCf0XFcMkpscra2DDZf48mzfkqACyniI=
+	b=gHHaWJwUMJvvq9muRqQmqNVYBrhjubOKAHK6ilG7zdM1N8iM/1U+kMg4g9LyzvTBG
+	 ywMNWTonVF0uIrH9u6e8tt/+4JCeR+KxvnjVcOuF1g1GlLltbGWekhuYcgYATczenp
+	 OAruZhuWBiq8PC2rAN2Wis8gB+IlBHXDTu5delRE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Robert-Ionut Alexa <robert-ionut.alexa@nxp.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Sahaj Chaudhari <sahaj123.sc@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 308/742] net: dpaa2-eth: fix objtool warning and logic bug
-Date: Fri,  4 Dec 2026 19:02:52 +0900
-Message-ID: <20261204100643.213288532@linuxfoundation.org>
+Subject: [PATCH 7.3 317/742] gpio: davinci: use controller-specific MMIO for BINTEN
+Date: Fri,  4 Dec 2026 19:03:01 +0900
+Message-ID: <20261204100643.449192371@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -73,161 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Sahaj Chaudhari <sahaj123.sc@gmail.com>
 
-[ Upstream commit 25faec9ce61c01fb45abf812a222c5b43c3cd5c5 ]
+[ Upstream commit a142f1c5de4b9c03910cc304a26fbbdef69ca422 ]
 
-This commit came about because I locally had a build with COMPILE_TEST
-and various runtime hardening features (that don't make sense for a pure
-build test anyway) disabled - and objtool complained about some of the
-code as a result:
+The file-global gpio_base can be overwritten when probes for multiple
+DaVinci GPIO controllers overlap. The later IRQ setup can then write the
+BINTEN register of a different controller.
 
-   drivers/net/ethernet/freescale/dpaa2/fsl-dpaa2-eth.o: warning: objtool: dpaa2_eth_add_bufs+0x3f8: stack state mismatch: reg1[15]=-1+0 reg2[15]=-2-208
+Derive the BINTEN address from the current controller's mapped bank
+instead of shared global state.
 
-The reason seems to be that without the hardening features, objtool
-notices that gcc is doing really odd things with the 'page' variable,
-which is uninitialized in the path where 'ch->xsk_zc' is true.
-
-Now, this seems to be just objtool becoming confused about some ugly
-code, but that code is _also_ actively buggy in a different way, so
-let's just fix this all.
-
-What confuses objtool seems to be the stack slot for the uninitialized
-'page' variable - for the case where that variable isn't actually used.
-There is some shared error handling code that frees the previously
-allocated page or xsk buffers depending on previous state.
-
-That code is ugly and worth fixing: just free the page or buffers in the
-context where they are actually allocated, not at some common point
-where you have to wonder "which one is it I'm supposed to free again?".
-
-That gets rid of the objtool warning, because now gcc doesn't take messy
-and incomprehensible source code and turn it into messy and even more
-incomprehensible object code any more.  No more questionable stack
-frames with CFI information that blows objtool's little mind.
-
-But fixing that then makes a real bug more obvious: the freeing of the
-xsk buffers is buggy.  It frees the buffers that never got mapped:
-
-		for (; i < batch; i++)
-			xsk_buff_free(xdp_buffs[i]);
-
-and that looks sane enough: iterate over the unused part of the batch.
-
-But it's horrendously wrong, because it updates 'i'.
-
-And 'i' isn't some harmless little local loop counter.  It's the
-variable that is supposed to contain how many buffers have been
-successfully mapped.  So now that 'free the buffers we didn't map' loop
-ends up updating that counter, and after the loop 'i' will be the whole
-batch we allocated.
-
-So that loop first freed the buffers that failed to map, and then as a
-side effect said "all these buffers I just freed were successfully
-mapped" and they would be released to hardware.
-
-So objtool didn't actually find a real bug.  It just found code that was
-so ugly that it triggered a false positive.  And as is often the case
-with ugly code: people hadn't understood it either, and it was buggy.
-
-It's worth noting that the code is still ugly.  A variable name like 'i'
-is perfectly fine for some random anonymous loop iterator that is just
-that.  But when it has serious meaning outside the loop, you should give
-it a serious name that makes sense non-locally.
-
-This does not fix that kind of ugliness.  This is just the minimal fix
-for the objtool warning and the entirely incidental bug it then
-uncovered.  They had nothing in common except for the obfuscated C code
-contest entry.
-
-Fixes: 48276c08cf5d ("net: dpaa2-eth: AF_XDP RX zero copy support")
-Cc: Robert-Ionut Alexa <robert-ionut.alexa@nxp.com>
-Cc: Ioana Ciornei <ioana.ciornei@nxp.com>
-Cc: David S. Miller <davem@davemloft.net>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Fixes: 118150f22d6b ("gpio: davinci: move to platform device")
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Sahaj Chaudhari <sahaj123.sc@gmail.com>
+Link: https://patch.msgid.link/20261124121500.2cd5cbf30f89-2-sahaj123.sc@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/freescale/dpaa2/dpaa2-eth.c  | 28 ++++++++-----------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+ drivers/gpio/gpio-davinci.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-index 6f1046c9cc515..d81b014163fa3 100644
---- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-+++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-@@ -1681,11 +1681,9 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
- 	struct device *dev = priv->net_dev->dev.parent;
- 	u64 buf_array[DPAA2_ETH_BUFS_PER_CMD];
- 	struct dpaa2_eth_swa *swa;
--	struct page *page;
- 	dma_addr_t addr;
- 	int retries = 0;
- 	int i = 0, err;
--	u32 batch;
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index fc2b9bef7efc8..b482af43e998a 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -43,7 +43,6 @@ typedef struct irq_chip *(*gpio_get_irq_chip_cb_t)(unsigned int irq);
  
- 	/* Allocate buffers visible to WRIOP */
- 	if (!ch->xsk_zc) {
-@@ -1695,14 +1693,16 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
- 			 * the entire page except for a tailroom reserved for
- 			 * skb shared info
- 			 */
--			page = dev_alloc_pages(0);
-+			struct page *page = dev_alloc_pages(0);
- 			if (!page)
- 				goto err_alloc;
+ #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
  
- 			addr = dma_map_page(dev, page, 0, priv->rx_buf_size,
- 					    DMA_BIDIRECTIONAL);
--			if (unlikely(dma_mapping_error(dev, addr)))
--				goto err_map;
-+			if (unlikely(dma_mapping_error(dev, addr))) {
-+				__free_pages(page, 0);
-+				goto err_alloc;
-+			}
+-static void __iomem *gpio_base;
+ static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
  
- 			buf_array[i] = addr;
+ struct davinci_gpio_irq_data {
+@@ -168,6 +167,7 @@ static int davinci_gpio_probe(struct platform_device *pdev)
+ 	unsigned int ngpio, nbank, nirq, gpio_unbanked;
+ 	struct davinci_gpio_controller *chips;
+ 	struct device *dev = &pdev->dev;
++	void __iomem *gpio_base;
  
-@@ -1718,8 +1718,8 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
- 		 * of DPAA2_ETH_BUFS_PER_CMD. Bail out if the UMEM cannot
- 		 * provide enough buffers at the moment
- 		 */
--		batch = xsk_buff_alloc_batch(ch->xsk_pool, xdp_buffs,
--					     DPAA2_ETH_BUFS_PER_CMD);
-+		u32 batch = xsk_buff_alloc_batch(ch->xsk_pool, xdp_buffs,
-+						 DPAA2_ETH_BUFS_PER_CMD);
- 		if (!batch)
- 			goto err_alloc;
+ 	/*
+ 	 * The gpio banks conceptually expose a segmented bitmap,
+@@ -588,7 +588,7 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
+ 	 * BINTEN -- per-bank interrupt enable. genirq would also let these
+ 	 * bits be set/cleared dynamically.
+ 	 */
+-	writel_relaxed(binten, gpio_base + BINTEN);
++	writel_relaxed(binten, chips->regs[0] - offset_array[0] + BINTEN);
  
-@@ -1729,8 +1729,11 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
- 			swa->xsk.xdp_buff = xdp_buffs[i];
- 
- 			addr = xsk_buff_xdp_get_frame_dma(xdp_buffs[i]);
--			if (unlikely(dma_mapping_error(dev, addr)))
--				goto err_map;
-+			if (unlikely(dma_mapping_error(dev, addr))) {
-+				for (int j = i; j < batch; j++)
-+					xsk_buff_free(xdp_buffs[j]);
-+				goto err_alloc;
-+			}
- 
- 			buf_array[i] = addr;
- 
-@@ -1761,13 +1764,6 @@ static int dpaa2_eth_add_bufs(struct dpaa2_eth_priv *priv,
- 
- 	return i;
- 
--err_map:
--	if (!ch->xsk_zc) {
--		__free_pages(page, 0);
--	} else {
--		for (; i < batch; i++)
--			xsk_buff_free(xdp_buffs[i]);
--	}
- err_alloc:
- 	/* If we managed to allocate at least some buffers,
- 	 * release them to hardware
+ 	return 0;
+ }
 -- 
 2.53.0
 
