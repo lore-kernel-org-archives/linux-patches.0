@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383774;
-	b=wiL8s9JM6kbRHq86nrBQODos0nITbAVUxN8cyPuM7wELeo/JbxStr/SDN7CZrqcDUuJq
-	 phyqLOBD8xLCudjZNn8Xrez0UH2L2RbfrYIINwqM9o7ara8/K/5na4ZFxLvGGS+9kKkLE
-	 Jc/7cvxvi0ipsJS0BY13pDr/UXe/KoWoKVGUI68kfJdMZ3UvUOHIIR+iOns/Po8YuI9Vw
-	 ZH3Wv7kyjgmjRNVwfwQ+OCk/eZ38nrW/T8QIENabh48XZDTYut73ozl9u/C6U8WifGPn3
-	 rAIQ3k2dZ2g90bTwCqSJXURqIIm0G1yS4a7rRXZONRyvvdF76V6o7UE1nTglAFqs/og==
+	t=1796383776;
+	b=HTy9zdZbFLtOeU3Qn1NWkOmQszIv6AYwKHnPE181QgyozeBjKcT6Tl6HSBnuaA750ka+
+	 T1mrVI6aXocWWBXz1smzwuZ4rPkGRXNfhYIL61iECL/vee0x+raoDHZs7YMjBFhjFrumi
+	 zp/9+m49lR9GBPO7EvEvyz/3v1B8riD/Vn0QZfI5aScEfuPYjIDv/n1SNtRoww7SxFG5s
+	 lOn2ZoJwtUlmUYR2pyuV3+JIAx6QWTqMcBwHNbWN6muYBQuvG+47na4PtwCYDn6RmGDd6
+	 iHive/Na73DpTOTSJahlRDtnHny0gkj7DjSy/XOpILNK/dSYpyJml3CbSXcPToI/KfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383776;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PA5XwApEq5op7tDCK8w3qmGylfHTg3n8RaWLwG4Y+/M=;
-	b=y0E0+xxWJnjl83ndp+0W0JnCBHq9HMycLRNJpidWIokvaf7Y41n4NOdkIAixfRq/cdNQ
-	 H+wyqdnieKTKr0JBqexxfIILPrk2sr4RKyR2pNKPEufGSoCl+VeRupZ6ekMRYvAObqeli
-	 BwiIYQM5mshGZY3y5g3V+zwQmFLvYi10Htd7jNB5NfQZ8mCZxxZh9t8+pG97gV2KgMmPB
-	 8rD/4NgNY6uGINH3ZZASJJn02UkAh1qMJunEyaGdRhgj1oLxmI+8W1kGylgvFIu9j/RhI
-	 lJPPDs41XDzLCoXCKpL/MscGr49YGhWjI3W+x0bLWDmP73kJqngHAvbyXc4yRdLB9nQ==
+	bh=n/noK3+mBrgpyzi4IN/tw+0V4H0SinPMKtm9TBEsjXA=;
+	b=M0sgg96CfL5lwYCrUpV1k6MFvSozYlniukL/SP/UgqWqIXt9k1inRy4ook6ZlNsn1f3u
+	 +uPJw+evMYYRvzEbEuXO5CamWbh99RK7JsLR3PWtxU0OfZzezfXlyfBlRqDo1LxRGTAyv
+	 9EZan4bK0PCkvCUhGMDOuJSGYKA3krLPIGH/sZs1Q8U00zECHlFzj0zCdRmjGRd6v20bB
+	 Eho6FkwxxHQTIvYXkFbDbcZH6xOrhmgRdjLMt5wKAqqCu1Bxcx//jCp26bABqG3H0Cx07
+	 9vLD+YR7BDYOxYtRS5cLP0q8p9+4B+r/wALYc3yQ55wVP1SLJuLJkZY3ryys+PFMLcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O963JqHE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Wt1k1Ug;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC7F606A322;
-	Fri,  4 Dec 2026 11:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B87606A322;
+	Fri,  4 Dec 2026 11:29:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O963JqHE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3BD1F00897;
-	Fri,  4 Dec 2026 11:29:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Wt1k1Ug
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B51101F00935;
+	Fri,  4 Dec 2026 11:29:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383773;
-	bh=PA5XwApEq5op7tDCK8w3qmGylfHTg3n8RaWLwG4Y+/M=;
+	s=korg; t=1796383776;
+	bh=n/noK3+mBrgpyzi4IN/tw+0V4H0SinPMKtm9TBEsjXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O963JqHEEpVghfkBw31EUJw9/4GymYZzbYq9ML0EUkdpGCQWId3Lt1PXzC0dDt9mW
-	 a6uaQ7pjUmgVcWpgq6nzJb/OCZcmpApu6kBL1CKDtLEXC9SEcrDZzQTUJ70noC6XcB
-	 CQ48MqlAfKX8rSiqvbD2eGP2jwHLoSolpXgBxsPk=
+	b=0Wt1k1UgneEaZTWovwX5gYdyy2EutARR0x1gJbuC7uL2cq1TdswW6c2cRXOZIHWvh
+	 5YHX/0I89s65Qt3C/jCpALhZlPNtZsMfVK2Nr9DVRdZqvPXu0o7F1U4cpoTjJbNPNc
+	 A76fcUfZIt95kD17IfO63yfSYde2vQwDck+kWg2E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	yzddMr6 <yzddmr6@gmail.com>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Chen Yuxi <chenyuxi19@huawei.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
 	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 6.12 361/555] ASoC: qcom: q6dsp-lpass-clocks: Set driver data before registering clocks
-Date: Fri,  4 Dec 2026 19:06:44 +0900
-Message-ID: <20261204100623.626882997@linuxfoundation.org>
+Subject: [PATCH 6.12 362/555] ASoC: wm8962: Fix broken headset button caused by wrong guard constant
+Date: Fri,  4 Dec 2026 19:06:45 +0900
+Message-ID: <20261204100623.746021583@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,105 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: yzddMr6 <yzddmr6@gmail.com>
+From: Chen Yuxi <chenyuxi19@huawei.com>
 
-commit bd6e011c8121c909daf51c78b56bb3bf7f467889 upstream.
+commit fd3b0fc97ea72d027359e7603a1224703cec1864 upstream.
 
-The clk ops of the q6dsp clock controller look up struct q6dsp_cc with
-dev_get_drvdata(), but q6dsp_clock_dev_probe() sets the driver data only
-after it has registered the clocks and added the OF clock provider. A
-consumer that gets and prepares one of the clocks in between
-dereferences a NULL pointer.
+Commit e59075211902 ("ASoC: wm8962: Don't report a microphone if
+it's shorted to ground on plug") guards the mic short report by
+testing wm8962->mic_status against WM8962_MICDET_STS.  But mic_status
+stores the reported jack status, composed of SND_JACK_MICROPHONE and
+SND_JACK_BTN_0, which never has WM8962_MICDET_STS set.  The guard is
+therefore always true, so every mic short event reports nothing.
 
-fw_devlink does not keep consumers out of that window. The q6prm and
-q6afe clock controllers are described below the ADSP remoteproc node,
-and their devices are only created once the ADSP has booted and its
-GPR/APR services have come up, long after the remoteproc device has
-bound. fw_devlink therefore makes the remoteproc device the supplier of
-their consumers. A consumer such as the LPASS LPI pinctrl then just
-defers until of_clk_get() succeeds, and its retry from the deferred
-probe worker can run while the clock controller is still in its probe.
+Pressing the button on a TRRS headset shorts the mic pin to ground,
+which used to be reported as SND_JACK_BTN_0.  After that commit the
+button press is silently dropped, breaking the headset button on all
+wm8962 boards using the mic detect path.
 
-That happened once on a Xiaomi Pad 8 Pro (SM8750). While the LPI pinctrl
-probe registered its GPIO chip, gpiolib read a GPIO direction, which
-runtime resumed the device and prepared its q6prm vote clocks through
-pm_clk. The prepare op then faulted with a NULL pointer dereference at
-virtual address 0x350 (trimmed):
+Test mic_status against SND_JACK_MICROPHONE instead, restoring the
+intended behaviour: suppress the report only when no microphone was
+previously detected, i.e. a TRS plug in a TRRS socket.
 
-  pc : clk_vote_q6dsp_block+0x24/0x58 [snd_q6dsp_common]
-  lr : clk_core_prepare+0x7c/0x298
-  Call trace:
-   clk_vote_q6dsp_block+0x24/0x58 [snd_q6dsp_common] (P)
-   clk_core_prepare+0x7c/0x298
-   clk_prepare+0x28/0x44
-   pm_clk_resume+0x10c/0x188
-   pm_generic_runtime_resume+0x2c/0x44
-   ...
-   __pm_runtime_resume+0x50/0x94
-   ...
-   lpi_gpio_get_direction+0x4c/0x8c [pinctrl_lpass_lpi]
-   gpiochip_add_data_with_key+0x7b0/0x10dc
-   devm_gpiochip_add_data_with_key+0x38/0x8c
-   lpi_pinctrl_probe+0x2b8/0x320 [pinctrl_lpass_lpi]
-   ...
-   deferred_probe_work_func+0x88/0xc0
-
-0x350 is the offset of desc in struct q6dsp_cc; the driver data pointer
-it was loaded from was NULL. The oops left the clk prepare_lock held,
-which blocks every later clk_prepare(), and the system did not finish
-booting.
-
-On mainline the window is short, but it includes a wait for prepare_lock
-in clk_core_reparent_orphans(), which of_clk_add_hw_provider() calls
-right after listing the provider. The kernel that hit this had
-out-of-tree changes to drivers/clk/clk.c that do more work at that
-point, which makes the window wider.
-
-Both q6afe-clocks and q6prm-clocks use q6dsp_clock_dev_probe(). Set the
-driver data before the first clock is registered.
-
-The oops was analysed and the fix written with the help of an AI coding
-assistant.
-
-Fixes: 9ab71ac37240 ("ASoC: qdsp6: q6afe-clocks: move audio-clocks to common file")
+Fixes: e59075211902 ("ASoC: wm8962: Don't report a microphone if it's shorted to ground on plug")
 Cc: stable@vger.kernel.org
-Signed-off-by: yzddMr6 <yzddmr6@gmail.com>
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261115-upstream-q6dsp-clk-drvdata-v1-1-4d7dbea52e52@gmail.com
+Signed-off-by: Chen Yuxi <chenyuxi19@huawei.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Reviewed-by: Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>
+Link: https://patch.msgid.link/20261117070516.3861828-1-chenyuxi19@huawei.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ sound/soc/codecs/wm8962.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-+++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-@@ -146,6 +146,12 @@ int q6dsp_clock_dev_probe(struct platfor
- 	cc->dev = dev;
- 	q6dsp_clks = desc->clks;
- 
-+	/*
-+	 * The clk ops look up cc through the driver data, so set it before
-+	 * any of the clocks can be prepared.
-+	 */
-+	dev_set_drvdata(dev, cc);
-+
- 	for (i = 0; i < desc->num_clks; i++) {
- 		unsigned int id = q6dsp_clks[i].clk_id;
- 		struct clk_init_data init = {
-@@ -174,12 +180,6 @@ int q6dsp_clock_dev_probe(struct platfor
- 			return ret;
+--- a/sound/soc/codecs/wm8962.c
++++ b/sound/soc/codecs/wm8962.c
+@@ -3079,7 +3079,7 @@ static void wm8962_mic_work(struct work_
+ 		/* Don't report a microphone if it's shorted right after
+ 		 * plugging in, as this may be a TRS plug in a TRRS socket.
+ 		 */
+-		if (!(wm8962->mic_status & WM8962_MICDET_STS))
++		if (!(wm8962->mic_status & SND_JACK_MICROPHONE))
+ 			status = 0;
  	}
  
--	ret = devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
--	if (ret)
--		return ret;
--
--	dev_set_drvdata(dev, cc);
--
--	return 0;
-+	return devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
- }
- EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
 
 
