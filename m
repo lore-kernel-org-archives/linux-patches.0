@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387597;
-	b=sFKp4XJmwfiNNtCsnFf/LFKNpGezHsWK5KGw8TOKxPSXS0GewaG13GEdMQbjXYDehAx1
-	 dAc9Yr721WByeF4kuCj7SFXa13oWRRoA17uxoZ8zfJUw+NTTJT1Xz6ic0WVSAvW/F26uN
-	 fBkKqVntFSMlVvg0aQlCMG1uXVupErXbe17D6eqJL6JxJb3BdAB6UJbIMWLdVIlg5V9dc
-	 FvECbKnhYMB5gxjGiZmEk3Ph5+HJOPiGpotaGX7C7UQ4bvLhXizWdwqntckgCZLuSx249
-	 edp0OVKXq0V3QwhMACgu1h4IdpAdCCvo9hAdr9V4LCFbi0yYRr6n6Hq9jncw+pRj2Vg==
+	t=1796387600;
+	b=JazSokua/SxWM9Qewa4zbUb/bUxKVa/Tjq/zpQgmdM79UgS5SpLM5WElwGrqGrI8t5Bb
+	 O5Q7FM9drUzfJ34xYD1P7pmjP/TJPqTwJz1F48CzDRNXaGrN9i46QwhI2QzFE+vipsLBf
+	 T+b8rLmftU/KWtZumS97DVIQ5Gbhi4sJYlDYi62fvbbpXHWtYklWrccgUSP/9+xtkaSXu
+	 iXad4hZt/lZcsnuNOW+dz82RAJCC5mB6RK8MqP9TCjjJdwur+zvOQCJZhd74tXZQyZB+V
+	 g8/198I20FTDJf8uDmIVRJuTNWu8U+Rb2to9TcENdbvtAKRXGsLR9auIw76+J7yx4SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XBpDGqvy4fUM8ej5ZVLtZxYg3rR/FpmOj+dVkpH92zY=;
-	b=JQMggfITKUK/BHKm3ro0KfhG8h/f9Fj1qSWlzNWrx8bCFXvByr/9qzATmyaaU8ik25pM
-	 X2DkFRQfqsHGqsSXbsvaRtHCRf+FJSus/5h2pbmr2JDMelK5Rl4vOBaBFwQkkfddtkqA1
-	 jM4pKwGlJFU23kISDXFvvQ7sf7wp1Zf7EF40By0v+4HTgh32Ioew5e2WAAHrh9mpa3ocL
-	 W8lrZj1Nj+J8JKKVecUq5hyTjkiAE7TyJM2z9WX2dzn3CmOFhOvR/LCEc4l4vPP8Ru1E4
-	 b5jtnYFGXumVn84SvXuijJJUYJuj4TjGRnQCJHOrS76OaqhgRIsIoVHyQGRlj7RgJwg==
+	bh=NyC5YpXUsmN7gycw0UJi63WntiImpk1Z7JsRDyNgSQk=;
+	b=JdK/wnx9QrIfqpgE1YA/GK5A9/3A6jD+qjdAAUZerkkfs0yX8v7LIVk8G0Idr9YMJgtR
+	 QBwmNDEv4TMfkB8psG1finu8iVLzDE7JYhrYSiwJBQWkIDhhb7BAMOrpuAJQr/m17+6TW
+	 pxWNPKxMDc/cYLB54H8i5dD4o+keC4xqKnr5/1YgvV99B+P/TyL1T5fspfqYRsuDKCMFd
+	 PTE+RnW3C+KTjqE4vv6VHH1zyUBpBv8IeegKRqgh5c98EXUc4+HzAd+SHTXqvMsGh5kjP
+	 vIRjkb2tqmwPMrrc5OM8GxUKbnCdoJP1HfC0F+igfkewiSQw4DTJzhUj0kFBU4r6oIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HyiOEmi3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IoXRZSyY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B78606A322;
-	Fri,  4 Dec 2026 12:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221BE606A32F;
+	Fri,  4 Dec 2026 12:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HyiOEmi3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422E51F000CE;
-	Fri,  4 Dec 2026 12:33:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IoXRZSyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83DAA1F0092C;
+	Fri,  4 Dec 2026 12:33:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387597;
-	bh=XBpDGqvy4fUM8ej5ZVLtZxYg3rR/FpmOj+dVkpH92zY=;
+	s=korg; t=1796387600;
+	bh=NyC5YpXUsmN7gycw0UJi63WntiImpk1Z7JsRDyNgSQk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HyiOEmi30yvHjTD6QzebkCv+h+QKPVzuY8x69d2FmhbJoL8J++nc0fE90KnDHo3f7
-	 i2/i14hQejfTPYqCAv2MBRb/y5NuauorxlLwrH4+mWIRkI7F7xwIbhLHBQ0DFRZuA0
-	 rY8F7Q8l18nCfOqY63qXkqR3Mxd5D0xLKrpR32sg=
+	b=IoXRZSyYiQFBdMKBNLzi4r6WFTILlORTnQmjM39yhVvbH6nVZ4iJr5q2wQV7RtS+D
+	 GKrcW6yibIIxwNiNFSJ4s+9HEBD982uV7RagspUndlGjaK914eVmqswwLnBFueJE1L
+	 5bNpEKoPNgpQnSPo3L3rVYAOUl5Hc69OMX8026Ao=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shashank Mohan Jain <jain.sm@gmail.com>,
-	Yury Norov <ynorov@nvidia.com>,
+	Phil Sutter <phil@nwl.cc>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0310/1059] bitmap: bitmap_parselist(): dont wrap around on a huge group size
-Date: Fri,  4 Dec 2026 18:57:21 +0900
-Message-ID: <20261204100652.303468907@linuxfoundation.org>
+Subject: [PATCH 6.1 0311/1059] netfilter: nfnetlink: Fix for interrupted hook dumps
+Date: Fri,  4 Dec 2026 18:57:22 +0900
+Message-ID: <20261204100652.328446345@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,72 +68,185 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shashank Mohan Jain <jain.sm@gmail.com>
+From: Phil Sutter <phil@nwl.cc>
 
-[ Upstream commit d075c4dc0b3c8ed91a4f67ebdf3384aa59fd4fbb ]
+[ Upstream commit d3950004ba90350bcdf414c5f804da277178564a ]
 
-In the "range:used/group" form bitmap_set_region() walks the range with
+Handling of concurrent hook changes with a dump in progress was
+problematic in nfnl_hook_dump and entirely broken in nfnl_hook_dump_nat.
+Address all issues in a single patch to please the review LLM.
 
-	for (start = r->start; start <= r->end; start += r->group_len)
+Introduce sequence numbers in struct netns_nf to replace pointer
+value-based modification detection which may fail due to memory buffer
+reuse. This also eliminates the need for most manual cb->seq updates and
+excessive array index value checks.
 
-where all values are unsigned int.  bitmap_getnum() accepts any group
-size up to UINT_MAX, and bitmap_check_region() only requires it to be
-non-zero and at least the used size.  If start + group_len exceeds
-UINT_MAX, start wraps around to a small value that is still <= end, and
-bits below the start of the range get set:
+Since nat hook updates are protected by a different mutex than others,
+they have to bump their own sequence number. nfnl_hook_dump_nat
+therefore open-codes what nl_dump_check_consistent does but bumps
+cb->seq instead of setting NLM_F_DUMP_INTR flag.
 
-  "1-1:1/4294967295"    -> bits 0,1 (expected bit 1)
-  "15-15:1/4294967281"  -> bits 0,15 (expected bit 15)
+Dumps of many nat hooks was entirely broken since the array index was
+not (re)stored. Use cb->args[1] for that and make sure it is reset upon
+completion as the same dump may loop over multiple arrays of nat hooks.
 
-The loop still terminates, because start keeps decreasing until it
-wraps past zero again, but the resulting mask contains bits outside
-the requested range.
+In nfnl_hook_dump, don't signal NLM_F_DUMP_INTR if
+nfnl_hook_entries_head returns error: This is a permanent condition
+which does not change during a dump. It is already caught by
+nfnl_hook_dump_start though, so should not happen anyway.
 
-This needs a group size within 'start' of UINT_MAX, so it is unlikely
-to be hit by accident; all bits set stay below the end of the range,
-so there is no out-of-bounds write.
+In general, access ops array pointer values using READ_ONCE since they
+are assigned to using WRITE_ONCE.
 
-A group larger than the range simply means that the range contains a
-single group, so stop the walk when the next group would start beyond
-UINT_MAX.
+Avoid setting NLM_F_DUMP_INTR flag in garbage memory by calling
+nl_dump_check_consistent only for non-empty skbs. If not a single
+netlink message was created, nfnetlink code will take care of setting
+the flag.
 
-Fixes: 0a5ce0831d04 ("lib/bitmap.c: make bitmap_parselist() thread-safe and much faster")
-Assisted-by: LLM
-Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
-Signed-off-by: Yury Norov <ynorov@nvidia.com>
-[ sashal: Applied the change to lib/bitmap.c instead of lib/bitmap-str.c, which doesn't exist in this tree, and added #include <linux/overflow.h> there. ]
+Fixes: e2cf17d3774c ("netfilter: add new hook nfnl subsystem")
+Fixes: b010e2a4a9ac ("netfilter: nfnetlink_hook: Dump nat type chains")
+Signed-off-by: Phil Sutter <phil@nwl.cc>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/bitmap.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ include/net/netns/netfilter.h  |  1 +
+ net/netfilter/core.c           | 17 ++++++++++++++++-
+ net/netfilter/nfnetlink_hook.c | 19 +++++--------------
+ 3 files changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/lib/bitmap.c b/lib/bitmap.c
-index 9b41b17c96d32..96641893c9e1d 100644
---- a/lib/bitmap.c
-+++ b/lib/bitmap.c
-@@ -13,6 +13,7 @@
- #include <linux/export.h>
- #include <linux/kernel.h>
- #include <linux/mm.h>
-+#include <linux/overflow.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/thread_info.h>
-@@ -652,10 +653,12 @@ struct region {
- 
- static void bitmap_set_region(const struct region *r, unsigned long *bitmap)
- {
--	unsigned int start;
-+	unsigned int start = r->start;
- 
--	for (start = r->start; start <= r->end; start += r->group_len)
-+	do {
- 		bitmap_set(bitmap, start, min(r->end - start + 1, r->off));
-+	} while (!check_add_overflow(start, r->group_len, &start) &&
-+		 start <= r->end);
+diff --git a/include/net/netns/netfilter.h b/include/net/netns/netfilter.h
+index 02bbdc577f8e2..a3dc9871de7b4 100644
+--- a/include/net/netns/netfilter.h
++++ b/include/net/netns/netfilter.h
+@@ -30,5 +30,6 @@ struct netns_nf {
+ #if IS_ENABLED(CONFIG_NF_DEFRAG_IPV6)
+ 	unsigned int defrag_ipv6_users;
+ #endif
++	unsigned int hook_base_seq;
+ };
+ #endif
+diff --git a/net/netfilter/core.c b/net/netfilter/core.c
+index 50490bae3623e..028e62d17482d 100644
+--- a/net/netfilter/core.c
++++ b/net/netfilter/core.c
+@@ -381,6 +381,15 @@ static void nf_static_key_dec(const struct nf_hook_ops *reg, int pf)
+ #endif
  }
  
- static int bitmap_check_region(const struct region *r)
++static void bump_hook_base_seq(struct net *net)
++{
++	unsigned int base_seq = READ_ONCE(net->nf.hook_base_seq);
++
++	while (++base_seq == 0)
++		;
++	smp_store_release(&net->nf.hook_base_seq, base_seq);
++}
++
+ static int __nf_register_net_hook(struct net *net, int pf,
+ 				  const struct nf_hook_ops *reg)
+ {
+@@ -425,6 +434,7 @@ static int __nf_register_net_hook(struct net *net, int pf,
+ 	if (!IS_ERR(new_hooks)) {
+ 		hooks_validate(new_hooks);
+ 		rcu_assign_pointer(*pp, new_hooks);
++		bump_hook_base_seq(net);
+ 	}
+ 
+ 	mutex_unlock(&nf_hook_mutex);
+@@ -478,6 +488,7 @@ static void __nf_unregister_net_hook(struct net *net, int pf,
+ {
+ 	struct nf_hook_entries __rcu **pp;
+ 	struct nf_hook_entries *p;
++	bool found;
+ 
+ 	pp = nf_hook_entry_head(net, pf, reg->hooknum, reg->dev);
+ 	if (!pp)
+@@ -491,7 +502,8 @@ static void __nf_unregister_net_hook(struct net *net, int pf,
+ 		return;
+ 	}
+ 
+-	if (nf_remove_net_hook(p, reg)) {
++	found = nf_remove_net_hook(p, reg);
++	if (found) {
+ #ifdef CONFIG_NETFILTER_INGRESS
+ 		if (nf_ingress_hook(reg, pf))
+ 			net_dec_ingress_queue();
+@@ -506,6 +518,8 @@ static void __nf_unregister_net_hook(struct net *net, int pf,
+ 	}
+ 
+ 	p = __nf_hook_entries_try_shrink(p, pp);
++	if (found)
++		bump_hook_base_seq(net);
+ 	mutex_unlock(&nf_hook_mutex);
+ 	if (!p)
+ 		return;
+@@ -775,6 +789,7 @@ static int __net_init netfilter_net_init(struct net *net)
+ 		return -ENOMEM;
+ 	}
+ #endif
++	net->nf.hook_base_seq = 1;
+ 
+ 	return 0;
+ }
+diff --git a/net/netfilter/nfnetlink_hook.c b/net/netfilter/nfnetlink_hook.c
+index 8120aadf6a0fe..ad17b39639402 100644
+--- a/net/netfilter/nfnetlink_hook.c
++++ b/net/netfilter/nfnetlink_hook.c
+@@ -53,7 +53,6 @@ static int nf_netlink_dump_start_rcu(struct sock *nlsk, struct sk_buff *skb,
+ 
+ struct nfnl_dump_hook_data {
+ 	char devname[IFNAMSIZ];
+-	unsigned long headv;
+ 	u8 hook;
+ };
+ 
+@@ -256,30 +255,24 @@ static int nfnl_hook_dump(struct sk_buff *nlskb,
+ 	unsigned int i = cb->args[0];
+ 
+ 	rcu_read_lock();
++	cb->seq = smp_load_acquire(&net->nf.hook_base_seq);
+ 
+ 	e = nfnl_hook_entries_head(family, ctx->hook, net, ctx->devname);
+-	if (!e)
++	if (!e || IS_ERR(e))
+ 		goto done;
+ 
+-	if (IS_ERR(e)) {
+-		cb->seq++;
+-		goto done;
+-	}
+-
+-	if ((unsigned long)e != ctx->headv || i >= e->num_hook_entries)
+-		cb->seq++;
+-
+ 	ops = nf_hook_entries_get_hook_ops(e);
+ 
+ 	for (; i < e->num_hook_entries; i++) {
+-		err = nfnl_hook_dump_one(nlskb, ctx, ops[i], family,
++		err = nfnl_hook_dump_one(nlskb, ctx, READ_ONCE(ops[i]), family,
+ 					 cb->nlh->nlmsg_seq);
+ 		if (err)
+ 			break;
+ 	}
+ 
+ done:
+-	nl_dump_check_consistent(cb, nlmsg_hdr(nlskb));
++	if (nlskb->len > 0)
++		nl_dump_check_consistent(cb, nlmsg_hdr(nlskb));
+ 	rcu_read_unlock();
+ 	cb->args[0] = i;
+ 	return nlskb->len;
+@@ -320,10 +313,8 @@ static int nfnl_hook_dump_start(struct netlink_callback *cb)
+ 		return -ENOMEM;
+ 
+ 	strscpy(ctx->devname, name, sizeof(ctx->devname));
+-	ctx->headv = (unsigned long)head;
+ 	ctx->hook = hooknum;
+ 
+-	cb->seq = 1;
+ 	cb->data = ctx;
+ 
+ 	return 0;
 -- 
 2.53.0
 
