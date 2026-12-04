@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388024;
-	b=ruQA+WiOBQzuhRxasK4LYGv9bg2+bWQQukZvZ3aRVfkxBMloH4kayume8WcRqQlMPRAD
-	 Xl8ykeLZjytM+T2KjjQyjfUNDGat9JXxD/lxeBXR6lsmcRAvhL5F+THAFDvsUGE2J3Ved
-	 hcL2ZBJ1CHh1ZDgcTVL1Can7efZlfm/FjGVbsQImd69ITw8g+1jRqXjp/eZBXu8n9lhz1
-	 f3m7FHv+B54VHojGXlXCbs4dyQw5oGxHnRJ5LbOaXOstCvXWlbMk555tlPwigFTbdERJu
-	 t6vPI2JiaZf1BMANsYUp2P1R9kwnewE8ilSs7WqN8uKcdq9C9xnbIIAijWFGu7x9WzQ==
+	t=1796388026;
+	b=abBfm23xY5zCuBboyPkaWmv7fN5RPYYmuso3IvEZz2ft1sXCpr1P6sabQtobtViOs45Q
+	 56/NuB3k7ctxIY1/YY46XnMfKbtzUBXVJlVhEjADiAXew1iS5HPr+2OX8CZvkmx3pNpWg
+	 XQzVIthKos3P1nuzYulWTWCEInvdC1WurmGMCnuCJI7kcQLzcPHW940i5WrJYoJKOsVCl
+	 JlwhLe67dEPcUpoyXdGm0EA2bCe9qIVSMMa08osvfCSsrr+zTsfwzJwmMUiXBuSu51ZkP
+	 tW1zghcoNoRa55mA4JyILOIbxPN0c2Ah0k86uvR3hArcw7NGTXilXaZVe11iNBujY7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388026;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cmtdTKKOfUGeL1gt8GcttlMga3eR/IV3vjIE3R6beQw=;
-	b=ppmozUKIws9ypJremxRBvfFBb3TcHoUtPUUJwpPIENVOQ9ayqzrLGI0hcMtaHc26VImN
-	 foNXDVZTfRYhduBzqYqzx8dnaUlk/Tr0CSMRdqvgGlyJt94lSLcvHMleopI8nbYDwP5CX
-	 T+fBKbJ2okzPq5rFHV09C/98JMMSnmKUzseEZysLrCyTHc6ltV/JEACk8NOTsuQwyLTKf
-	 8c6Jt+SLb9rRqIR///LWu/YxtS643v990ntlK7cvDPkW1CMDx35YYq89EJlYkwqc2a1R2
-	 YiJLdM67HM26qdeX+TPCBHZzvRqycVStAwh7vJs7c6c5qmBYsradO6kZH4WUAP8G0bg==
+	bh=AoCE57YrW3zvfsdL0yTURgdBSe1QR7GZEQnbHVzMMTY=;
+	b=RBlUTIvL0BYh/cLN8opK31pzndpolfXSfZWdKn2qicxCBUXt5XsSN6jhVQWlJlB1Mkxl
+	 oy9e0u8tbqVhxsF45SK2iqTZqc/EM0MbBs9hrEjNzuK4yHnOZwn2Awvu3/xhpXLw29cC/
+	 2i9a5RPfuQAeSHFfPs8Mstv2RUAdtarScEUVcHGYy/REtb206AzYmnVy82BO+yqhFZMT5
+	 5EvDY8PNyvTCIfhgqm1Lc1JKg0blSiAjmJ+v8pX73MMe38USQgrBPrbOCO6D9ji+voxGt
+	 YdZKYdHh0qIjWNrd+RDLZqUr4+1XoRccV1q6by8HTwnnLTSixGFAsLSC6R0TCakY3oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8DryqQ5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FVovk19e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 545C2606A322;
-	Fri,  4 Dec 2026 12:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E49B606A322;
+	Fri,  4 Dec 2026 12:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8DryqQ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 783351F00936;
-	Fri,  4 Dec 2026 12:40:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FVovk19e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6F21F000C2;
+	Fri,  4 Dec 2026 12:40:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388023;
-	bh=cmtdTKKOfUGeL1gt8GcttlMga3eR/IV3vjIE3R6beQw=;
+	s=korg; t=1796388026;
+	bh=AoCE57YrW3zvfsdL0yTURgdBSe1QR7GZEQnbHVzMMTY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K8DryqQ5p6IBjvMjhe0f0p+LxjvXlbNGhnwfi4735BgA3AIMzVfoda+C4O+SYAOxk
-	 zNjg/aoeucf97dnPkwDd/MOk2Vu2hq6l5I+WdK5CWmUI1rFTw815rq6uJgv/cpcTZa
-	 v9NjbsezOQUwvnW2JSvkfy5fmkefrPSGwOrxR+jA=
+	b=FVovk19eUhKJRl7E4mf+3VJBUOVkqHiJS6+ndiHL2DKyxMuzDXy3n/Jsc082FbtZw
+	 Qepu7gNzM+usWhsosIXatW2n9pjf+An2J7ikOG93lqo+/Ykt08Fxf3ofEqFbPzgIZz
+	 ThUUqG1TTekxwjbl8YaKttHjYWrSp+5dogx036FA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Viktor Menshin <ripeeerr@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Chuck Lever <cel@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0405/1059] ALSA: hda/realtek: Fix hiss/crackle on Lenovo Xiaoxin 14 GT (17aa:3912)
-Date: Fri,  4 Dec 2026 18:58:56 +0900
-Message-ID: <20261204100654.828743866@linuxfoundation.org>
+Subject: [PATCH 6.1 0449/1059] tls: Honor O_NONBLOCK in tls_sw_splice_read()
+Date: Fri,  4 Dec 2026 18:59:40 +0900
+Message-ID: <20261204100655.927765744@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,124 +68,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Viktor Menshin <ripeeerr@gmail.com>
+From: Chuck Lever <cel@kernel.org>
 
-[ Upstream commit 2fc28b1186d6fce8b046e6118072cf3ca32f2960 ]
+[ Upstream commit 78ded647d43e335891f981f68c5992a2e763cfcc ]
 
-Commit 3a3e810e9108 ("ALSA: hda/realtek: Add quirk for Lenovo Xiaoxin
-14 GT") added a quirk mapping SSID 17aa:3912 to
-ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN, chosen by analogy with
-neighboring SSIDs (0x390d, 0x3911, 0x391a) without being verified on
-hardware, as noted in that commit's own message.
+tls_sw_splice_read() takes its blocking behavior from
+SPLICE_F_NONBLOCK alone. When splicing from a socket to a pipe,
+do_splice() sets that flag from the pipe's O_NONBLOCK, not the
+socket's. On a nonblocking socket, a splice(2) call without
+SPLICE_F_NONBLOCK therefore sleeps in tls_rx_rec_wait() until a
+record arrives. tcp_splice_read() instead reads sock->file->f_flags
+and returns -EAGAIN.
 
-I have since tested it on the actual hardware (Lenovo Xiaoxin Pro 14
-ASP10, same 17aa:3912 SSID) and confirmed it does not fix the reported
-issue. ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN only repoints pin 0x17
-and the preferred DAC pairs for the bass speaker; it does not touch
-the codec's vendor processing coefficients. The actual symptom -
-constant electrical hiss/crackle on both the headphone jack and the
-internal speakers, independent of volume - is unrelated to pin/DAC
-routing and is also present on stock Windows before the Realtek
-driver is installed, which points at those coefficients being left
-at their power-on default.
+Polling first does not avoid the sleep once tls_sw_splice_read()
+consumes zero-length records, as it does after a later patch in this
+series. tls_sw_sock_is_readable() reports the socket readable while
+any record sits on rx_list, including a zero-length record that
+delivers no bytes to the pipe. For TLS 1.3 the strparser announces a
+record before decryption, when its plaintext length is still unknown,
+so the readiness test cannot screen such a record out. A splice that
+consumes the record and waits for the next stalls every connection
+an event loop multiplexes.
 
-To find the correct values, I passed the physical HD Audio controller
-through to a Windows 10 VM (VFIO, with QEMU patched to log CORB verb
-traffic) and captured the coefficient writes the vendor Realtek driver
-performs at init. Replaying a single one of them on Linux via hda-verb
-reproducibly eliminates the headphone jack noise:
+An LLM audit of the TLS read paths found this defect.
 
-    hda-verb /dev/snd/hwC#D0 0x20 SET_COEF_INDEX 0x36
-    hda-verb /dev/snd/hwC#D0 0x20 SET_PROC_COEF  0x77d7
+Treat the socket's O_NONBLOCK as nonblocking too. A caller that
+sets O_NONBLOCK on the socket and splices without SPLICE_F_NONBLOCK
+now gets -EAGAIN where the splice blocked before. sendfile(2) from
+a TLS socket changes the same way, because do_sendfile() leaves the
+input file's O_NONBLOCK out of the splice flags. Both now behave as
+they do on a plain TCP socket.
 
-This has held up across reboots and kernel updates for several weeks
-(applied via a small systemd oneshot unit while testing).
-
-Add a dedicated fixup that performs this coefficient write and chains
-it with the existing ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN (which may
-still be relevant for the bass speaker pin wiring on this board), and
-point the 17aa:3912 quirk entry at it instead.
-
-Honesty note: this fixes the headphone jack. The internal speakers
-still have noise under certain conditions (notably worse on AC power)
-that I have not been able to isolate via coefficient-table replay;
-that part remains open. Sending what is verified to work rather than
-holding this back.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=221203
-Fixes: 3a3e810e9108 ("ALSA: hda/realtek: Add quirk for Lenovo Xiaoxin 14 GT")
-Signed-off-by: Viktor Menshin <ripeeerr@gmail.com>
-Link: https://patch.msgid.link/20261015132157.57198-1-ripeeerr@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: Added the new fixup, enum value and table entry by hand in the older file location, placing them next to existing neighbours since the upstream anchor functions and enums are missing. ]
+Fixes: c46234ebb4d1 ("tls: RX path for ktls")
+Signed-off-by: Chuck Lever <cel@kernel.org>
+Link: https://patch.msgid.link/20261027015215.605919-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Changed the tls_rx_rec_wait() call to the older (sk, psock, nonblock, released) signature, passing nonblock as the third argument in place of flags & SPLICE_F_NONBLOCK. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 31 ++++++++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ net/tls/tls_sw.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index d49a2c74d5af3..a78b23d922ea2 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -7207,6 +7207,28 @@ static void alc287_fixup_yoga9_14iap7_bass_spk_pin(struct hda_codec *codec,
- 	}
- }
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index 6354cb42cbe13..12dcafd4b6b5a 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -2353,10 +2353,14 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
+ 	struct tls_msg *tlm;
+ 	struct sk_buff *skb;
+ 	ssize_t copied = 0;
++	bool nonblock;
+ 	int chunk;
+ 	int err;
  
-+/*
-+ * The Lenovo Xiaoxin 14 GT (SSID 17aa:3912) uses the same bass-speaker
-+ * pin wiring as its 0x390d/0x3911/0x391a siblings, but on this board the
-+ * codec's vendor processing coefficients (node 0x20) are left at their
-+ * power-on default instead of being programmed the way the vendor
-+ * (Windows) driver programs them. That leaves audible hiss/crackle on
-+ * both the headphone jack and the internal speakers, independent of
-+ * volume, regardless of which pin/DAC routing is used.
-+ *
-+ * This single coefficient write was captured from the vendor driver's
-+ * own init sequence (via a VFIO pass-through of the physical codec to a
-+ * Windows VM) and confirmed to eliminate the headphone jack noise.
-+ */
-+static void alc287_fixup_lenovo_xiaoxin_14gt_hp_noise(struct hda_codec *codec,
-+						       const struct hda_fixup *fix, int action)
-+{
-+	if (action != HDA_FIXUP_ACT_INIT)
-+		return;
+-	err = tls_rx_reader_lock(sk, ctx, flags & SPLICE_F_NONBLOCK);
++	nonblock = flags & SPLICE_F_NONBLOCK ||
++		   sock->file->f_flags & O_NONBLOCK;
 +
-+	alc_write_coef_idx(codec, 0x36, 0x77d7);
-+}
-+
- static void alc295_fixup_dell_inspiron_top_speakers(struct hda_codec *codec,
- 					  const struct hda_fixup *fix, int action)
- {
-@@ -7547,6 +7569,7 @@ enum {
- 	ALC287_FIXUP_LEGION_16ITHG6,
- 	ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK,
- 	ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN,
-+	ALC287_FIXUP_LENOVO_XIAOXIN_14GT_HP_NOISE,
- 	ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS,
- 	ALC236_FIXUP_DELL_DUAL_CODECS,
- 	ALC287_FIXUP_CS35L41_I2C_2_THINKPAD_ACPI,
-@@ -9718,6 +9741,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK,
- 	},
-+	[ALC287_FIXUP_LENOVO_XIAOXIN_14GT_HP_NOISE] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc287_fixup_lenovo_xiaoxin_14gt_hp_noise,
-+		.chained = true,
-+		.chain_id = ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN,
-+	},
- 	[ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc295_fixup_dell_inspiron_top_speakers,
-@@ -10454,7 +10483,7 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x17aa, 0x3902, "Lenovo E50-80", ALC269_FIXUP_DMIC_THINKPAD_ACPI),
- 	SND_PCI_QUIRK(0x17aa, 0x390d, "Lenovo Yoga Pro 7 14ASP10", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
- 	SND_PCI_QUIRK(0x17aa, 0x3911, "Lenovo Yoga Pro 7 14IAH10", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
--	SND_PCI_QUIRK(0x17aa, 0x3912, "Lenovo Xiaoxin 14 GT", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
-+	SND_PCI_QUIRK(0x17aa, 0x3912, "Lenovo Xiaoxin 14 GT", ALC287_FIXUP_LENOVO_XIAOXIN_14GT_HP_NOISE),
- 	SND_PCI_QUIRK(0x17aa, 0x3913, "Lenovo 145", ALC236_FIXUP_LENOVO_INV_DMIC),
- 	SND_PCI_QUIRK(0x17aa, 0x3977, "IdeaPad S210", ALC283_FIXUP_INT_MIC),
- 	SND_PCI_QUIRK(0x17aa, 0x3978, "Lenovo B50-70", ALC269_FIXUP_DMIC_THINKPAD_ACPI),
++	err = tls_rx_reader_lock(sk, ctx, nonblock);
+ 	if (err < 0)
+ 		return err;
+ 
+@@ -2370,8 +2374,7 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
+ 	} else {
+ 		struct tls_decrypt_arg darg;
+ 
+-		err = tls_rx_rec_wait(sk, NULL, flags & SPLICE_F_NONBLOCK,
+-				      true);
++		err = tls_rx_rec_wait(sk, NULL, nonblock, true);
+ 		if (err <= 0)
+ 			goto splice_read_end;
+ 
 -- 
 2.53.0
 
