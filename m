@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389022;
-	b=TdKiYfN9biDnJHkPINJTWwrl2QNuHyhF1jUh/LrouuzjmhpAQsPV/BIcQyfCKPHHd2IK
-	 W8LRic2Qx0cvqdAJFFqQ/Q6PKWL1HNL0sT9RqWZX2ONBUaNu7OFC5PPtyrsJz9OAiiBjk
-	 O4f4+GlSB5TlJZixomfxT9ydOzZ45lTWDuH2Xa94/Xz3jxvC4LC6TTsOESuq9UiQ0lQDq
-	 M0eglkvEDdN8AfvaGxwIDUnsrUXy23pRoIHGHAt0qa/sMYcMHGT7BKMQq9JE05Wr2BXdj
-	 Qi817glB1fuxSxLuAV86upYnk+qEx/GplgRqJggdzo3i+p/B/qFPWRuxfITwwxFpsVA==
+	t=1796389024;
+	b=yZVDOwRknHwUQ2lZ6OvU67pzOh/XqH3/jrpArcOdTiSb46bYeXuk20Go+QlQeT6IkRm4
+	 bSfT2IvEthkGbDqbEfy5iJQl85LD5RvdHOQpARceA5zrM9nf59RyqS4ol1yESAmiC4NH1
+	 y2/R2KqL/0RXy+ab4zA0rbLfewED89rVpejMrR3rgvKMkuWiOO2ZZ261IcsqQGWFL2FC+
+	 uymx0zKx6poStYmknPHl1H+hnSOeKJNb7yk6mmxCDsDFXfSsCgELa2dnU+7BMZqluCyoJ
+	 jnGbV6NIMkW5+DvBH339SJHR7vGvOy7NVuBiq2SJxIlGiF6FMHzzbRTExM7tRPdiCag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389024;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qTSkMMn5tUgnjdXt6JT1TL7J3C+yemRlPi+u1A2k/fw=;
-	b=Pvu5+YtUg83gl+/Kz2IZ1ITrds0ybLrLf61HhWea/52H8gdbxXlmvdOpVvIDLoXqR62q
-	 Q0U3q1oMhePyhEiELNmcFzaxs5KfMuXGncLj/9S8wVRN2CcNkIQ6H4Zhuw5T55VDIuzoG
-	 dVpIqXvX/eFa13NwCPuZnWLQLGgSdGTnqvPEo4g7HGuTZgjaw4F3QQstYZ0qKNYwSmctm
-	 AbUP0wcWJyCO9TooxRNNzCJaOrOmNDLQc774FS1Wz/SJ9YRr1lHVFeiRLWcWw3XcPWfka
-	 AHbMP0lQw38MSpQtDXmLAFxmgfSzNFx5HuSwPMVUU4FPDJ1aSMF/IUIJstnyh4CQG2A==
+	bh=+YyWhjFJEmJMSszBEjLCFBu1FSU1d90WqhPIBa3P+Dg=;
+	b=conW+5RafBi50eqgoMqgAGYHsGoO8jXaCq76xapfrFgTbBi5ve0I0lMVy+tr38qU9BKA
+	 I30dky/lSYY7albyQPg06xlTZoWdK/DL2yD6IesPxU8c7EQQHqk54e9ucVZVJeSOmL7+5
+	 CstswuesNcjfna2h4RvIFiIvhAlKIL6ecTZgyViPN40qbDn30AMQMGs5EKhrk1uBVUR9I
+	 qz5ANTBEqBOzz6Z2v9ZQOJCDmdRMbQOtVdU5fRGK95nYFWJnmBKrdgx9UcpT/aqDUUA3E
+	 tZZ5vm8xud1pHIORua5UUYSK3NOL9axNKf1KXZRCgCAN7DIEanMpx3/ied+1RyKmUtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ES0lzA7d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZvo0UkO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B607606A322;
-	Fri,  4 Dec 2026 12:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88DA606A32C;
+	Fri,  4 Dec 2026 12:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ES0lzA7d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10C111F000CE;
-	Fri,  4 Dec 2026 12:57:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZvo0UkO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2665E1F000C2;
+	Fri,  4 Dec 2026 12:57:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389021;
-	bh=qTSkMMn5tUgnjdXt6JT1TL7J3C+yemRlPi+u1A2k/fw=;
+	s=korg; t=1796389024;
+	bh=+YyWhjFJEmJMSszBEjLCFBu1FSU1d90WqhPIBa3P+Dg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ES0lzA7dHntrTcVRyXa2L5M0530EMYaxmQzFdD1YvlOFEVvWXGtK0Rt4MrHEh6Fhc
-	 fQgIyKCqsl631Q9qS6Cj78Ho+3dPBi382vXyvl8vvkx2v6V2gFs1NNSD/+/W4GTrkn
-	 LcyiX7v+vcSC1U1x6E9ye9ID8S98ZgchGXkG2HXM=
+	b=MZvo0UkO+NGQdhkA/3vP4LIxrSJy8KI8BusCRV5sB3tQr5kNeL33piSwJgRxeV6iw
+	 1fPlwyMWoNprfq01/gdFrGtlcVsOZ1F3z4YZCPmrpETrSbzrDTWeJPuTn1HjqIo7r6
+	 B2VGsbKWA65Yvp4NE1XgKV+nYsobkN2nbMnZwMok=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0836/1059] net: phylink: provide phylink_pcs_config() and phylink_pcs_link_up()
-Date: Fri,  4 Dec 2026 19:06:07 +0900
-Message-ID: <20261204100705.683089918@linuxfoundation.org>
+Subject: [PATCH 6.1 0837/1059] net: phylink: add PCS negotiation mode
+Date: Fri,  4 Dec 2026 19:06:08 +0900
+Message-ID: <20261204100705.707817449@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,106 +70,333 @@ Content-Transfer-Encoding: 8bit
 
 From: Russell King (Oracle) <rmk+kernel@armlinux.org.uk>
 
-[ Upstream commit ae4899bb486f73e6d3d55a82b40482b2c5529a98 ]
+[ Upstream commit f99d471afa03f770149f1cc60a288b9a08285903 ]
 
-Add two helper functions for calling PCS methods. phylink_pcs_config()
-allows us to handle PCS configuration specifics in one location, rather
-than the two call sites. phylink_pcs_link_up() gives us consistency.
+PCS have to work out whether they should enable PCS negotiation by
+looking at the "mode" and "interface" arguments, and the Autoneg bit
+in the advertising mask.
+
+This leads to some complex logic, so lets pull that out into phylink
+and instead pass a "neg_mode" argument to the PCS configuration and
+link up methods, instead of the "mode" argument.
+
+In order to transition drivers, add a "neg_mode" flag to the phylink
+PCS structure to PCS can indicate whether they want to be passed the
+neg_mode or the old mode argument.
 
 Signed-off-by: Russell King (Oracle) <rmk+kernel@armlinux.org.uk>
-Link: https://lore.kernel.org/r/E1q1TzK-007Exd-Rs@rmk-PC.armlinux.org.uk
+Link: https://lore.kernel.org/r/E1qA8De-00EaFA-Ht@rmk-PC.armlinux.org.uk
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: fdb6fcabdbb8 ("net: marvell: prestera: disable port before changing its MAC mode")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/phy/phylink.c | 53 ++++++++++++++++++++++++---------------
- 1 file changed, 33 insertions(+), 20 deletions(-)
+ drivers/net/phy/phylink.c |  45 +++++++++++++----
+ include/linux/phylink.h   | 104 +++++++++++++++++++++++++++++++++++---
+ 2 files changed, 132 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index d1463f9cbd711..58ba9ee0d8448 100644
+index 58ba9ee0d8448..6ff68ddd1b9e3 100644
 --- a/drivers/net/phy/phylink.c
 +++ b/drivers/net/phy/phylink.c
-@@ -964,6 +964,25 @@ static void phylink_resolve_flow(struct phylink_link_state *state)
+@@ -71,6 +71,7 @@ struct phylink {
+ 	struct mutex state_mutex;
+ 	struct phylink_link_state phy_state;
+ 	struct work_struct resolve;
++	unsigned int pcs_neg_mode;
+ 
+ 	bool mac_link_dropped;
+ 	bool using_mac_select_pcs;
+@@ -964,23 +965,23 @@ static void phylink_resolve_flow(struct phylink_link_state *state)
  	}
  }
  
-+static int phylink_pcs_config(struct phylink_pcs *pcs, unsigned int mode,
-+			      const struct phylink_link_state *state,
-+			      bool permit_pause_to_mac)
-+{
-+	if (!pcs)
-+		return 0;
-+
-+	return pcs->ops->pcs_config(pcs, mode, state->interface,
-+				    state->advertising, permit_pause_to_mac);
-+}
-+
-+static void phylink_pcs_link_up(struct phylink_pcs *pcs, unsigned int mode,
-+				phy_interface_t interface, int speed,
-+				int duplex)
-+{
-+	if (pcs && pcs->ops->pcs_link_up)
-+		pcs->ops->pcs_link_up(pcs, mode, interface, speed, duplex);
-+}
-+
- static void phylink_pcs_poll_stop(struct phylink *pl)
+-static int phylink_pcs_config(struct phylink_pcs *pcs, unsigned int mode,
++static int phylink_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 			      const struct phylink_link_state *state,
+ 			      bool permit_pause_to_mac)
  {
- 	if (pl->cfg_link_an_mode == MLO_AN_INBAND)
-@@ -1046,18 +1065,15 @@ static void phylink_major_config(struct phylink *pl, bool restart,
+ 	if (!pcs)
+ 		return 0;
+ 
+-	return pcs->ops->pcs_config(pcs, mode, state->interface,
++	return pcs->ops->pcs_config(pcs, neg_mode, state->interface,
+ 				    state->advertising, permit_pause_to_mac);
+ }
+ 
+-static void phylink_pcs_link_up(struct phylink_pcs *pcs, unsigned int mode,
++static void phylink_pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 				phy_interface_t interface, int speed,
+ 				int duplex)
+ {
+ 	if (pcs && pcs->ops->pcs_link_up)
+-		pcs->ops->pcs_link_up(pcs, mode, interface, speed, duplex);
++		pcs->ops->pcs_link_up(pcs, neg_mode, interface, speed, duplex);
+ }
+ 
+ static void phylink_pcs_poll_stop(struct phylink *pl)
+@@ -1029,10 +1030,15 @@ static void phylink_major_config(struct phylink *pl, bool restart,
+ 	struct phylink_pcs *pcs = NULL;
+ 	bool pcs_changed = false;
+ 	unsigned int rate_kbd;
++	unsigned int neg_mode;
+ 	int err;
+ 
+ 	phylink_dbg(pl, "major config %s\n", phy_modes(state->interface));
+ 
++	pl->pcs_neg_mode = phylink_pcs_neg_mode(pl->cur_link_an_mode,
++						state->interface,
++						state->advertising);
++
+ 	if (pl->using_mac_select_pcs) {
+ 		pcs = pl->mac_ops->mac_select_pcs(pl->config, state->interface);
+ 		if (IS_ERR(pcs)) {
+@@ -1065,9 +1071,12 @@ static void phylink_major_config(struct phylink *pl, bool restart,
  
  	phylink_mac_config(pl, state);
  
--	if (pl->pcs) {
--		err = pl->pcs->ops->pcs_config(pl->pcs, pl->cur_link_an_mode,
--					       state->interface,
--					       state->advertising,
--					       !!(pl->link_config.pause &
--						  MLO_PAUSE_AN));
--		if (err < 0)
--			phylink_err(pl, "pcs_config failed: %pe\n",
--				    ERR_PTR(err));
--		if (err > 0)
--			restart = true;
--	}
-+	err = phylink_pcs_config(pl->pcs, pl->cur_link_an_mode, state,
-+				 !!(pl->link_config.pause &
-+				    MLO_PAUSE_AN));
-+	if (err < 0)
-+		phylink_err(pl, "pcs_config failed: %pe\n",
-+			    ERR_PTR(err));
-+	else if (err > 0)
-+		restart = true;
+-	err = phylink_pcs_config(pl->pcs, pl->cur_link_an_mode, state,
+-				 !!(pl->link_config.pause &
+-				    MLO_PAUSE_AN));
++	neg_mode = pl->cur_link_an_mode;
++	if (pl->pcs && pl->pcs->neg_mode)
++		neg_mode = pl->pcs_neg_mode;
 +
- 	if (restart)
- 		phylink_mac_pcs_an_restart(pl);
++	err = phylink_pcs_config(pl->pcs, neg_mode, state,
++				 !!(pl->link_config.pause & MLO_PAUSE_AN));
+ 	if (err < 0)
+ 		phylink_err(pl, "pcs_config failed: %pe\n",
+ 			    ERR_PTR(err));
+@@ -1102,6 +1111,7 @@ static void phylink_major_config(struct phylink *pl, bool restart,
+  */
+ static int phylink_change_inband_advert(struct phylink *pl)
+ {
++	unsigned int neg_mode;
+ 	int ret;
  
-@@ -1108,11 +1124,9 @@ static int phylink_change_inband_advert(struct phylink *pl)
+ 	if (test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state))
+@@ -1120,12 +1130,20 @@ static int phylink_change_inband_advert(struct phylink *pl)
+ 		    __ETHTOOL_LINK_MODE_MASK_NBITS, pl->link_config.advertising,
+ 		    pl->link_config.pause);
+ 
++	/* Recompute the PCS neg mode */
++	pl->pcs_neg_mode = phylink_pcs_neg_mode(pl->cur_link_an_mode,
++					pl->link_config.interface,
++					pl->link_config.advertising);
++
++	neg_mode = pl->cur_link_an_mode;
++	if (pl->pcs->neg_mode)
++		neg_mode = pl->pcs_neg_mode;
++
+ 	/* Modern PCS-based method; update the advert at the PCS, and
  	 * restart negotiation if the pcs_config() helper indicates that
  	 * the programmed advertisement has changed.
  	 */
--	ret = pl->pcs->ops->pcs_config(pl->pcs, pl->cur_link_an_mode,
--				       pl->link_config.interface,
--				       pl->link_config.advertising,
--				       !!(pl->link_config.pause &
--					  MLO_PAUSE_AN));
-+	ret = phylink_pcs_config(pl->pcs, pl->cur_link_an_mode,
-+				 &pl->link_config,
-+				 !!(pl->link_config.pause & MLO_PAUSE_AN));
+-	ret = phylink_pcs_config(pl->pcs, pl->cur_link_an_mode,
+-				 &pl->link_config,
++	ret = phylink_pcs_config(pl->pcs, neg_mode, &pl->link_config,
+ 				 !!(pl->link_config.pause & MLO_PAUSE_AN));
  	if (ret < 0)
  		return ret;
+@@ -1227,6 +1245,7 @@ static void phylink_link_up(struct phylink *pl,
+ 			    struct phylink_link_state link_state)
+ {
+ 	struct net_device *ndev = pl->netdev;
++	unsigned int neg_mode;
+ 	int speed, duplex;
+ 	bool rx_pause;
  
-@@ -1243,9 +1257,8 @@ static void phylink_link_up(struct phylink *pl,
+@@ -1257,8 +1276,12 @@ static void phylink_link_up(struct phylink *pl,
  
  	pl->cur_interface = link_state.interface;
  
--	if (pl->pcs && pl->pcs->ops->pcs_link_up)
--		pl->pcs->ops->pcs_link_up(pl->pcs, pl->cur_link_an_mode,
--					  pl->cur_interface, speed, duplex);
-+	phylink_pcs_link_up(pl->pcs, pl->cur_link_an_mode, pl->cur_interface,
-+			    speed, duplex);
+-	phylink_pcs_link_up(pl->pcs, pl->cur_link_an_mode, pl->cur_interface,
+-			    speed, duplex);
++	neg_mode = pl->cur_link_an_mode;
++	if (pl->pcs && pl->pcs->neg_mode)
++		neg_mode = pl->pcs_neg_mode;
++
++	phylink_pcs_link_up(pl->pcs, neg_mode, pl->cur_interface, speed,
++			    duplex);
  
  	pl->mac_ops->mac_link_up(pl->config, pl->phydev, pl->cur_link_an_mode,
  				 pl->cur_interface, speed, duplex,
+diff --git a/include/linux/phylink.h b/include/linux/phylink.h
+index 6d62c9ea2e040..033ac86fcd46c 100644
+--- a/include/linux/phylink.h
++++ b/include/linux/phylink.h
+@@ -21,6 +21,24 @@ enum {
+ 	MLO_AN_FIXED,	/* Fixed-link mode */
+ 	MLO_AN_INBAND,	/* In-band protocol */
+ 
++	/* PCS "negotiation" mode.
++	 *  PHYLINK_PCS_NEG_NONE - protocol has no inband capability
++	 *  PHYLINK_PCS_NEG_OUTBAND - some out of band or fixed link setting
++	 *  PHYLINK_PCS_NEG_INBAND_DISABLED - inband mode disabled, e.g.
++	 *				      1000base-X with autoneg off
++	 *  PHYLINK_PCS_NEG_INBAND_ENABLED - inband mode enabled
++	 * Additionally, this can be tested using bitmasks:
++	 *  PHYLINK_PCS_NEG_INBAND - inband mode selected
++	 *  PHYLINK_PCS_NEG_ENABLED - negotiation mode enabled
++	 */
++	PHYLINK_PCS_NEG_NONE = 0,
++	PHYLINK_PCS_NEG_ENABLED = BIT(4),
++	PHYLINK_PCS_NEG_OUTBAND = BIT(5),
++	PHYLINK_PCS_NEG_INBAND = BIT(6),
++	PHYLINK_PCS_NEG_INBAND_DISABLED = PHYLINK_PCS_NEG_INBAND,
++	PHYLINK_PCS_NEG_INBAND_ENABLED = PHYLINK_PCS_NEG_INBAND |
++					 PHYLINK_PCS_NEG_ENABLED,
++
+ 	/* MAC_SYM_PAUSE and MAC_ASYM_PAUSE are used when configuring our
+ 	 * autonegotiation advertisement. They correspond to the PAUSE and
+ 	 * ASM_DIR bits defined by 802.3, respectively.
+@@ -79,6 +97,70 @@ static inline bool phylink_autoneg_inband(unsigned int mode)
+ 	return mode == MLO_AN_INBAND;
+ }
+ 
++/**
++ * phylink_pcs_neg_mode() - helper to determine PCS inband mode
++ * @mode: one of %MLO_AN_FIXED, %MLO_AN_PHY, %MLO_AN_INBAND.
++ * @interface: interface mode to be used
++ * @advertising: adertisement ethtool link mode mask
++ *
++ * Determines the negotiation mode to be used by the PCS, and returns
++ * one of:
++ * %PHYLINK_PCS_NEG_NONE: interface mode does not support inband
++ * %PHYLINK_PCS_NEG_OUTBAND: an out of band mode (e.g. reading the PHY)
++ *   will be used.
++ * %PHYLINK_PCS_NEG_INBAND_DISABLED: inband mode selected but autoneg disabled
++ * %PHYLINK_PCS_NEG_INBAND_ENABLED: inband mode selected and autoneg enabled
++ *
++ * Note: this is for cases where the PCS itself is involved in negotiation
++ * (e.g. Clause 37, SGMII and similar) not Clause 73.
++ */
++static inline unsigned int phylink_pcs_neg_mode(unsigned int mode,
++						phy_interface_t interface,
++						const unsigned long *advertising)
++{
++	unsigned int neg_mode;
++
++	switch (interface) {
++	case PHY_INTERFACE_MODE_SGMII:
++	case PHY_INTERFACE_MODE_QSGMII:
++	case PHY_INTERFACE_MODE_QUSGMII:
++	case PHY_INTERFACE_MODE_USXGMII:
++		/* These protocols are designed for use with a PHY which
++		 * communicates its negotiation result back to the MAC via
++		 * inband communication. Note: there exist PHYs that run
++		 * with SGMII but do not send the inband data.
++		 */
++		if (!phylink_autoneg_inband(mode))
++			neg_mode = PHYLINK_PCS_NEG_OUTBAND;
++		else
++			neg_mode = PHYLINK_PCS_NEG_INBAND_ENABLED;
++		break;
++
++	case PHY_INTERFACE_MODE_1000BASEX:
++	case PHY_INTERFACE_MODE_2500BASEX:
++		/* 1000base-X is designed for use media-side for Fibre
++		 * connections, and thus the Autoneg bit needs to be
++		 * taken into account. We also do this for 2500base-X
++		 * as well, but drivers may not support this, so may
++		 * need to override this.
++		 */
++		if (!phylink_autoneg_inband(mode))
++			neg_mode = PHYLINK_PCS_NEG_OUTBAND;
++		else if (linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
++					   advertising))
++			neg_mode = PHYLINK_PCS_NEG_INBAND_ENABLED;
++		else
++			neg_mode = PHYLINK_PCS_NEG_INBAND_DISABLED;
++		break;
++
++	default:
++		neg_mode = PHYLINK_PCS_NEG_NONE;
++		break;
++	}
++
++	return neg_mode;
++}
++
+ /**
+  * struct phylink_link_state - link state structure
+  * @advertising: ethtool bitmask containing advertised link modes
+@@ -433,6 +515,7 @@ struct phylink_pcs_ops;
+ /**
+  * struct phylink_pcs - PHYLINK PCS instance
+  * @ops: a pointer to the &struct phylink_pcs_ops structure
++ * @neg_mode: provide PCS neg mode via "mode" argument
+  * @poll: poll the PCS for link changes
+  *
+  * This structure is designed to be embedded within the PCS private data,
+@@ -440,6 +523,7 @@ struct phylink_pcs_ops;
+  */
+ struct phylink_pcs {
+ 	const struct phylink_pcs_ops *ops;
++	bool neg_mode;
+ 	bool poll;
+ };
+ 
+@@ -457,12 +541,12 @@ struct phylink_pcs_ops {
+ 			    const struct phylink_link_state *state);
+ 	void (*pcs_get_state)(struct phylink_pcs *pcs,
+ 			      struct phylink_link_state *state);
+-	int (*pcs_config)(struct phylink_pcs *pcs, unsigned int mode,
++	int (*pcs_config)(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 			  phy_interface_t interface,
+ 			  const unsigned long *advertising,
+ 			  bool permit_pause_to_mac);
+ 	void (*pcs_an_restart)(struct phylink_pcs *pcs);
+-	void (*pcs_link_up)(struct phylink_pcs *pcs, unsigned int mode,
++	void (*pcs_link_up)(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 			    phy_interface_t interface, int speed, int duplex);
+ };
+ 
+@@ -505,7 +589,7 @@ void pcs_get_state(struct phylink_pcs *pcs,
+ /**
+  * pcs_config() - Configure the PCS mode and advertisement
+  * @pcs: a pointer to a &struct phylink_pcs.
+- * @mode: one of %MLO_AN_FIXED, %MLO_AN_PHY, %MLO_AN_INBAND.
++ * @neg_mode: link negotiation mode (see below)
+  * @interface: interface mode to be used
+  * @advertising: adertisement ethtool link mode mask
+  * @permit_pause_to_mac: permit forwarding pause resolution to MAC
+@@ -523,8 +607,12 @@ void pcs_get_state(struct phylink_pcs *pcs,
+  * For 1000BASE-X, the advertisement should be programmed into the PCS.
+  *
+  * For most 10GBASE-R, there is no advertisement.
++ *
++ * The %neg_mode argument should be tested via the phylink_mode_*() family of
++ * functions, or for PCS that set pcs->neg_mode true, should be tested
++ * against the %PHYLINK_PCS_NEG_* definitions.
+  */
+-int pcs_config(struct phylink_pcs *pcs, unsigned int mode,
++int pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 	       phy_interface_t interface, const unsigned long *advertising,
+ 	       bool permit_pause_to_mac);
+ 
+@@ -540,7 +628,7 @@ void pcs_an_restart(struct phylink_pcs *pcs);
+ /**
+  * pcs_link_up() - program the PCS for the resolved link configuration
+  * @pcs: a pointer to a &struct phylink_pcs.
+- * @mode: link autonegotiation mode
++ * @neg_mode: link negotiation mode (see below)
+  * @interface: link &typedef phy_interface_t mode
+  * @speed: link speed
+  * @duplex: link duplex
+@@ -549,8 +637,12 @@ void pcs_an_restart(struct phylink_pcs *pcs);
+  * the resolved link parameters. For example, a PCS operating in SGMII
+  * mode without in-band AN needs to be manually configured for the link
+  * and duplex setting. Otherwise, this should be a no-op.
++ *
++ * The %mode argument should be tested via the phylink_mode_*() family of
++ * functions, or for PCS that set pcs->neg_mode true, should be tested
++ * against the %PHYLINK_PCS_NEG_* definitions.
+  */
+-void pcs_link_up(struct phylink_pcs *pcs, unsigned int mode,
++void pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 		 phy_interface_t interface, int speed, int duplex);
+ #endif
+ 
 -- 
 2.53.0
 
