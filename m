@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384295;
-	b=FblY5CSzDupeM0MRMlKjwnqicamadnux9+qxFp89xUQAtqDylqpxv/DT1Whi/KYHKOk2
-	 gcfks6G5h4QXwPtHK9qbS2iTdScBSKndYQP+nWmygmG3T+FwKG00xAI2B95WfoZ0L/kiE
-	 bZpH/4cBcDPg0iVhcbr4CIBMwRxpFKlLW5StBF7X1/KF/vCHlsCjnRxdXMjlNX0/CxqRH
-	 CbNZqSGTuUI3UcOLRfvXOhciTY2UwdcNDqQP1bTLDUJRjiOowi0b9UQvDlq2HwBX3W4+o
-	 +RLZFilm2M/pHHOL7PZV/oaUGNOAUbW3J4qHYKgtRY/CcosTqL1IuoYNzLeHOl71vUQ==
+	t=1796384297;
+	b=MSFfLQLL2WLWCmiQ6xvTyMr24DBnWdnCowjc0Z3xoWY5wJt1GotlwBt5U4RmsOSZv/xE
+	 PY5n8lALZOc6czba1GLBPR870I+v9deohMWd2IBQUzsHBL1BMr0jHThDEUaxkBQ8cp/n1
+	 deI7FPH9WxuF35ShdjWyRUwMokYzk6Q1JzwhnAEzrN+XLk2lgavKq5oPPt0GaN9mN/Jf2
+	 1LlpaoZ8/lt1TGEpeRrnfKI1K8J9VdHgIUTUvE0z7TviRGsBqe1h3CKt8j3qwEWqSNEM4
+	 VMhPuWQ+98e/1gl6qroEOhUBpgLDjNNrvH4TBI4o6pncy2W52zEDFWli/5yphO3HP4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384297;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2+f9odLCJK2TlPI3Aq8sgcvl0QGsP7Yqmt9oaLhcOFg=;
-	b=1jJ0PFP9YatmhVa4gFdQPKEdqEXKf1wT9jbTbZuL1nihdRp1IFRrfMl48kFMUCHsnF/m
-	 KHN0HE8Z/vHiipXgbZcjskWjzpzqLGQj0SkrONGcue/ot5hxnBNwo2AfSvpErq8HIEcB6
-	 DHQGgkjLhmMQbTVTU4rhbmXyM21rSVI8HSEUhFZ792guxRXtet4q0c1DFMSdml241tYK6
-	 hgqTX3Squ1syZUB+Re5EuYtvmL26KSn5xOKSEfsL4gwO7gClQeMvwbxT/hOgoxJ+sluZr
-	 0/FiGixtgEtGewAkUR1mDPLpSVQBjKLRzIHgZlKbyvdstQFOWGsZVXty8U8/WnLdYrA==
+	bh=tmRfcIUT2k+huGxGAmrpdmwPb9IAd/ikrbdHRuKKlKU=;
+	b=vTRL4dwQ/xt5NaY22Kr0G41+rf5W/Ll81vsf1y4b/vmrfun6KLKe7gNeRF6VRrSYkJuc
+	 yNX4/aCIL36B+G/6zGc9xV2w+6DSwVUMcpahBhw+tYCXpI7KB42HRjzO8jnx/NAnWL4At
+	 Dtis+aNL+SYTeYKCtp4umN3xo9Mgx6iU/IlWB8JIzfqzq18KJ/D/Gn+L1d6QU8hfV9a9B
+	 W+FkxpzfyWkzbZrhWOoBB1SndwQxYiodzLIlL0X/c6gJPUp+GZuXIDKsNgMOxvmqxJzwd
+	 5tlabNtM2Ha/Ni7yXYmM40gQg9REInDACzi8IgwDy4ZEWcbKH4N63aqD6QxEG9otRzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=png4VV8a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Pa/Qs23w";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AC0606A32C;
-	Fri,  4 Dec 2026 11:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0DB606A322;
+	Fri,  4 Dec 2026 11:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=png4VV8a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621B11F000CE;
-	Fri,  4 Dec 2026 11:38:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pa/Qs23w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98C071F000C2;
+	Fri,  4 Dec 2026 11:38:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384294;
-	bh=2+f9odLCJK2TlPI3Aq8sgcvl0QGsP7Yqmt9oaLhcOFg=;
+	s=korg; t=1796384297;
+	bh=tmRfcIUT2k+huGxGAmrpdmwPb9IAd/ikrbdHRuKKlKU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=png4VV8aQ2HKfAQhSy36G6mPrbSxu6nITCBvVadbkGXjIEqBs+1qRJAc1NAg56+XB
-	 wSlmZnWXacb4AnDoD869SRw8KbAVc5KPJO/3TJWYgtJIL+o+ADhwkxObQ57YSfSPZU
-	 1G7MC4wOhYF4usxIY9NyczUp3tf3BhMS4jIrf4EU=
+	b=Pa/Qs23wfO3kyKiaBY4DYJ+rmAXcSq4rF1DsY5xKmavFdMijoji0lYuUYwBSwjIha
+	 PoQreOxVgkujuv5aEgv6JtGuG1NsP33yPplzvpt+cf7L143thSH/4VO/uD7iEbJ1pg
+	 XQZ64T2sXR4lEXD55VXMlxK94LKzJ6VgC4FbbXsE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Vladimir Zapolskiy <vz@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0090/1167] drm/panel: visionox-r66451: Send the brightness value MSB first
-Date: Fri,  4 Dec 2026 18:51:57 +0900
-Message-ID: <20261204100704.441979062@linuxfoundation.org>
+Subject: [PATCH 6.6 0091/1167] drm/panel: visionox-r66451: Wait longer after the panel reset
+Date: Fri,  4 Dec 2026 18:51:58 +0900
+Message-ID: <20261204100704.467889293@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,45 +70,38 @@ Content-Transfer-Encoding: 8bit
 
 From: Vladimir Zapolskiy <vz@kernel.org>
 
-[ Upstream commit 00fe6be187ffde738fdb71ea7deb671fc939e583 ]
+[ Upstream commit b4b2778d5e175b166e4a27e5df5d61da468ad004 ]
 
-The panel expects to get two bytes of the DCS Set Display Brightness
-command with the most significant byte first, and it uses the lower
-12 bits of the value, use mipi_dsi_dcs_set_display_brightness_large()
-to correct the programmed brightness values.
-
-Tested on the SM8350-HDK display card, the display brightness increases
-gradually with:
-
-  for v in $(seq 16 16 4095); do sleep 0.1; \
-    echo $v > /sys/class/backlight/ae94000.dsi.0/brightness; \
-  done
-
-while without the change the display is dark during all writes.
+The initialization sequence is sent 10ms after the panel reset is
+deasserted, however on the SM8350-HDK display card the panel does not
+answer a DCS read at that time, as a result the panel initialization
+commands are lost, and the panel does not exit sleep mode and the display
+stays black. With the first command sent about 15ms after the reset
+the panel comes up reliably, so wait 20ms after deasserting the reset.
 
 Fixes: a6dfab2738fc ("drm/panel: Add driver for Visionox r66451 panel")
 Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20261101212458.2431191-2-vz@kernel.org
+Link: https://patch.msgid.link/20261101212458.2431191-3-vz@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/gpu/drm/panel/panel-visionox-r66451.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/panel/panel-visionox-r66451.c b/drivers/gpu/drm/panel/panel-visionox-r66451.c
-index 00fc28ad3d07b..5df24372d510c 100644
+index 5df24372d510c..9f1900d6c8587 100644
 --- a/drivers/gpu/drm/panel/panel-visionox-r66451.c
 +++ b/drivers/gpu/drm/panel/panel-visionox-r66451.c
-@@ -270,7 +270,7 @@ static int visionox_r66451_bl_update_status(struct backlight_device *bl)
- 	struct mipi_dsi_device *dsi = bl_get_data(bl);
- 	u16 brightness = backlight_get_brightness(bl);
- 
--	return mipi_dsi_dcs_set_display_brightness(dsi, brightness);
-+	return mipi_dsi_dcs_set_display_brightness_large(dsi, brightness);
+@@ -37,7 +37,7 @@ static void visionox_r66451_reset(struct visionox_r66451 *ctx)
+ 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+ 	usleep_range(10000, 10100);
+ 	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
+-	usleep_range(10000, 10100);
++	usleep_range(20000, 21000);
  }
  
- static const struct backlight_ops visionox_r66451_bl_ops = {
+ static int visionox_r66451_on(struct visionox_r66451 *ctx)
 -- 
 2.53.0
 
