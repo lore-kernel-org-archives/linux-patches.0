@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384735;
-	b=EvGl/p/EjeynfoiQzsAKo8AGN1srRDu1sb8pZb7zoNN8xBQs05NghM8oM2nCgiwF0RhE
-	 kIszPPBIDG23C3yhB3FX3D8+87fNu+xTIXRhkraehcGTelDdq2msJ/wHZ33VMM+DHNPiM
-	 D2/gWA946j7+UpcTSQOFHLdi2UG6BYj8BWugonUgM+Q7tKXleHltyFormxMs8dRjctxCP
-	 rqr7r6g3x76CXyh0RrBGlQiqX/PRC+zWUqgwfw8Rul7a55vkpHBU4AcAo6OCCgT8A5qnC
-	 /BJrdhAGwH/U5VWkwIRubw8lXy4fNJmaTatEPGTZ9AOIY0n2lNm0vJ6js6659jMPCww==
+	t=1796384737;
+	b=O7B6OIck7Zqmfkq8eHBPWLq3jTzxq5UMICoEKeSGyfBq7AiUDTnXDafRDNU5eLXKiOz0
+	 TMldEcG9AMVcYqoM7AJ3OqB8EJ2WeG34yLOTaVjSVRu9SeMFXmEKzSXEf2XXvLHhML5hV
+	 vnSgLer6bCI7bCmjwIdS7PFK/dsHOKFM9dkF7UVrq+8TluTjxWySpyslzjmT28xsEKt9y
+	 AdRsjQ9euOeb0WPduN9ECTnrIFZzv5ygbXeoKYIhNn8hRtbS24HXLSIL3+YXo7h28pmPB
+	 +K7QCCYC/FhwfNLh/EbEiQKwYL+5Oi3lpKCuKPz6KfgH/EnVHsALHS2PDCoE9ioikuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384737;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=97h7jsvsTJfK36DLY3nbvccbuUXtmoLgqQfpqLhlT9s=;
-	b=pdoeAA486GT7GhOOKWUNKYm7MT5SWDhLfwuD6nxoL6DXvIgpSDOE/qbphsL4wJrKxsX1
-	 /k3DtJwWOpJcRORsms9cym9m+3clnER0sdkDrgoCnNsbINK/u3TY7M2S7reUS8qnqFIni
-	 kej/bhAba0/u9xnJcPNiUEPi8i+Uz9VoOShzk5fe+fEERSx7VhTUwhkdoxhJRi+8AemBD
-	 IoOw6VEfW+4zQcOS1v22XWleyiEG+vm5FKtEGZjhV65aXqUrLnct7nRVMK65zjze1H6KS
-	 OIAH8y62a5zkMRbwpfH7jSZQdWN+41Qd2PZUOJEezDq5a/4YmKzaAA1sFz0/o/Nmw2Q==
+	bh=bjXwbROxBIAO8hEmZPzb/IsCAVmtvUQzPiVBVgVlbM4=;
+	b=djkdQ9jJtRFH/YyscATleTfA/Z57TB5nVNjMEUxv8OaoeKeRlMlbEf9HVJAMxzIY519z
+	 eL/mcPK5dZe6LOk/3bAZlRXOSiS8K1Gv2kMkWUfcGvq2GnpMFfTJlen4NP68/cekmus+3
+	 AboUC49x/3fZPFxcB2ec+5YaIBW/+GVEwbn/p9uzTXL6+mmsFQJKzjhf27Wn6SrzCGWRp
+	 JUtnlukxDCCd6as0iLKRGyddDxHAMZDi2m6f3I78fw3vk/r5W4YvCbx5jZtpj547YBTj4
+	 XL99tBu1uHonVZhldlhhyViBABghHOWpr5kq2JzNNyb2p+MzQ+Ad5SebqAu/UGAb5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USAi+4Cb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S0AAdVqC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF603606A322;
-	Fri,  4 Dec 2026 11:45:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C202A606A322;
+	Fri,  4 Dec 2026 11:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USAi+4Cb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05301F000CE;
-	Fri,  4 Dec 2026 11:45:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S0AAdVqC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3748A1F000C2;
+	Fri,  4 Dec 2026 11:45:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384735;
-	bh=97h7jsvsTJfK36DLY3nbvccbuUXtmoLgqQfpqLhlT9s=;
+	s=korg; t=1796384737;
+	bh=bjXwbROxBIAO8hEmZPzb/IsCAVmtvUQzPiVBVgVlbM4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=USAi+4CbPAWCngHa3U8KQF/TDasJRwHYBhq2Dq0n0kM7EqzB5C8LvbBm9/XPE0+z0
-	 ylLlHJumdU1MBbWuOLNdAMZPUiaJyfXYBS34Bv46wDv7ADSAB1VVI2N/K7peYfHL3E
-	 YZwP7CogK0pmuZrnXzKSIvPw5wWRDvfZEnyksmos=
+	b=S0AAdVqCmS3suEx45iICPMNHh8D0ALVLTTEGPSl7dA+/wxiu9lSdaK2HtxmZhakox
+	 f9HzpapmKHSIyaVshRZAXVGJZGMHtAO6u7xoR8/MuaUDugsNSxSWBYtBbrwF6wsjX0
+	 uBHY5UVNSy70oOp+CFxeoJ9wH3vtWpT2s9PYHQBw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Oleg Nesterov <oleg@redhat.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Aamir Ahmed <elb12345@hotmail.co.uk>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0270/1167] coredump: prevent TIF_NOTIFY_SIGNAL from interrupting coredumps
-Date: Fri,  4 Dec 2026 18:54:57 +0900
-Message-ID: <20261204100709.091355591@linuxfoundation.org>
+Subject: [PATCH 6.6 0271/1167] ksmbd: deny access for an empty DACL instead of granting the request
+Date: Fri,  4 Dec 2026 18:54:58 +0900
+Message-ID: <20261204100709.115925884@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,83 +68,109 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Aamir Ahmed <elb12345@hotmail.co.uk>
 
-[ Upstream commit a58d647acfdc62561f3570d114025b3bf38ae41b ]
+[ Upstream commit de0cffef897c1c232ed973f89928cd6c93d0b1e3 ]
 
-TIF_NOTIFY_SIGNAL is used to kick a task in uninterruptible sleep to
-return to userspace and run task work and then go back to sleep. This
-mechanism works well but breaks coredumps. dump_interrupted() only
-allows fatal signals to interrupt a coredump and the whole regular write
-path going to actual filesystems is impervious to TIF_NOTIFY_SIGNAL as
-well.
+smb_check_perm_dacl() returns the access mask it computes to the SMB2
+CREATE handler, which uses it as the granted access for the open. For a
+security descriptor whose DACL is present but contains no ACEs, the
+function is supposed to deny access: an empty (non-NULL) DACL grants no
+access to anyone except the object owner's implicit READ_CONTROL and
+WRITE_DAC (MS-DTYP 2.4.5).
 
-However, both the usermodehelper pipe and the coredump socket will bail
-early on TIF_NOTIFY_SIGNAL. This affects the following codepaths:
+The empty-DACL branch only denies when both
 
-- coredump_sock_recv() -> unix_stream_read_generic()
-  The request/ack handshake is abandoned before any coredump data is
-  sent.
+  - the DACL has no trailing bytes (pdacl_size == sizeof(struct smb_acl)),
+    and
+  - the request contains bits beyond READ_CONTROL / WRITE_DAC.
 
-- anon_pipe_write() returning -ERESTARTSYS
-  Once the pipe is full this truncates the coredump.
+In every other case it takes the shared "goto err_out" with rc still 0,
+which returns success without modifying *pdaccess, so the caller grants
+the full requested access. Three problems follow:
 
-- unix_stream_sendmsg() returning -ERESTARTSYS
-  Once the send buffer is full this truncates the coredump.
+  - The READ_CONTROL / WRITE_DAC carve-out models the owner's implicit
+    rights, but the check runs before is_owner is computed, so those
+    rights are handed to *every* caller, not just the owner. For
+    READ_CONTROL the SMB2 CREATE path does not fall back to
+    inode_permission(), so any user can read the security descriptor of
+    an object whose empty DACL is meant to deny them.
 
-- coredump_sock_wait() -> __kernel_read()
-  This reports a failure that didn't happen.
+  - A request of exactly READ_CONTROL and/or WRITE_DAC is granted to any
+    caller. WRITE_DAC lets the handle rewrite the DACL.
 
-- wait_for_dump_helpers() -> wait_event_interruptible()
-  This stops waiting for the coredump helpers.
+  - A DACL that declares zero ACEs but carries trailing bytes
+    (pdacl_size > sizeof(struct smb_acl)) skips the deny entirely and is
+    granted whatever was requested.
 
-Such truncation is entirely invisible to userspace and all uapi bits
-still indicate that a successful coredump happened. A crashing process
-with a bunch of file backed mappings and io_uring thrown in loses most
-of the coredump data. If the NT_FILE note goes past PAGE_SIZE mappings
-it's gonzo.
+On shares where the NT ACL is the authoritative access control -- e.g.
+"force user" shares, where every client maps to one POSIX identity so
+POSIX cannot distinguish users -- this is an access-control bypass.
 
-TIF_NOTIFY_SIGNAL is sent by io_uring for the common case. And it uses
-poll without sleeping so a completion callback runs task_work_add() from
-interrupt context against the task that submitted the request. This is
-the task that is running the coredump. Since that task hasn't set
-work_exited (it hasn't exited yet after all) TIF_NOTIFY_SIGNAL keeps
-reappearing.
+Compute is_owner before the empty-DACL branch and deny access from an
+empty DACL unless the caller is the owner requesting no more than
+READ_CONTROL / WRITE_DAC.
 
-A coredumping task doesn't return to userspace. The task work is run at
-exit. So interrupting it doesn't buy anything and just loses the
-coredump which is quite valuable.
-
-Note that this isn't specific to io_uring. There's also
-klp_send_signals(), bpf_task_work_schedule_signal(), landlock's tsync
-and then  technically, kthread_stop() and the printk kunit test set the
-bit raw.
-
-Link: https://patch.msgid.link/20260824-work-tif_notify_signal-v2-2-6609e42b3157@kernel.org
-Fixes: 12db8b690010 ("entry: Add support for TIF_NOTIFY_SIGNAL")
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Cc: stable@vger.kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Moved the guard to the top of do_coredump() (before any goto) instead of after coredump_wait(), since the monolithic function has gotos that would otherwise bypass it under clang. ]
+Assisted-by: LLM
+Signed-off-by: Aamir Ahmed <elb12345@hotmail.co.uk>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Moved the sid/is_owner/vfsuid setup ahead of the empty-DACL check and added the is_owner and vfsuid declarations, since the older context lacked them. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/coredump.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/smb/server/smbacl.c | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/fs/coredump.c b/fs/coredump.c
-index 326b30421eec3..b6e9e7913bb31 100644
---- a/fs/coredump.c
-+++ b/fs/coredump.c
-@@ -615,6 +615,9 @@ void do_coredump(const kernel_siginfo_t *siginfo)
- 		.cpu = raw_smp_processor_id(),
- 	};
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 6147322bb4b0d..0fe46d3dd9f81 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -1469,6 +1469,8 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	struct posix_acl_entry *pa_entry;
+ 	unsigned int sid_type = SIDOWNER;
+ 	unsigned short ace_size;
++	bool is_owner;
++	vfsuid_t vfsuid;
  
-+	/* Task work must not cut the dump short, see signal_pending(). */
-+	guard(no_notify_signal)();
+ 	ksmbd_debug(SMB, "check permission using windows acl\n");
+ 	pntsd_size = ksmbd_vfs_get_sd_xattr(conn, idmap,
+@@ -1489,19 +1491,27 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	if (pdacl_size > acl_size || pdacl_size < sizeof(struct smb_acl))
+ 		goto err_out;
+ 
++	if (!uid)
++		sid_type = SIDUNIX_USER;
++	id_to_sid(uid, sid_type, &sid);
++	vfsuid = i_uid_into_vfsuid(idmap, d_inode(path->dentry));
++	is_owner = uid == from_kuid(&init_user_ns, vfsuid_into_kuid(vfsuid));
 +
- 	audit_core_dumps(siginfo->si_signo);
+ 	if (!pdacl->num_aces) {
+-		if (!(pdacl_size - sizeof(struct smb_acl)) &&
+-		    *pdaccess & ~(FILE_READ_CONTROL_LE | FILE_WRITE_DAC_LE)) {
++		/*
++		 * An empty (present, zero-ACE) DACL grants no access to
++		 * anyone except the object owner's implicit READ_CONTROL
++		 * and WRITE_DAC (MS-DTYP 2.4.5). Deny every other caller,
++		 * deny the owner any access beyond those two bits, and do
++		 * not let trailing bytes after a zero-ACE DACL become an
++		 * implicit grant.
++		 */
++		if (!is_owner ||
++		    (*pdaccess & ~(FILE_READ_CONTROL_LE | FILE_WRITE_DAC_LE)))
+ 			rc = -EACCES;
+-			goto err_out;
+-		}
+ 		goto err_out;
+ 	}
  
- 	binfmt = mm->binfmt;
+-	if (!uid)
+-		sid_type = SIDUNIX_USER;
+-	id_to_sid(uid, sid_type, &sid);
+-
+ 	if (*pdaccess & FILE_MAXIMAL_ACCESS_LE) {
+ 		access_bits = READ_CONTROL | WRITE_DAC | FILE_READ_ATTRIBUTES |
+ 			DELETE;
 -- 
 2.53.0
 
