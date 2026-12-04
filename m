@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382488;
-	b=bhTJ/jpl15YB/JsBUSHFU7LfiLPyFej8C5TE7DIXRRHdGSNs/c+UWgWA4qGspVk0SHmM
-	 dRzfHqkau0xRAMoG9viGnzHL7Kx3gvyeyqDPPoyriR6QgHu/g+1YB0iB8bgIZIFEWXAZw
-	 FRMu09Zp+M3XP4rOKsDjyRo14tR5bTVtRTtPGRGhKMg5VUP/ethzGBUACwo3izi3dlpt3
-	 jJiDm+fug8EugUHUodK3S32+yO08aCJOm7Gzerrw6I36wdDvbJ+N3KUHAwk9pWoXinnjg
-	 +eZr2uFeUi6HF2zaqwOqNY/I/IIty2HixFWgE50KYWZSdKlTlFFEftgtlhr41jNCU2w==
+	t=1796382490;
+	b=ZIBIXn6Kqci7PTYv6OzwjCQQFDMJJ/m3J4NuSJr8W5kLumDNu+j1SFMLj/jVJawZfAE1
+	 bLe25CD7/UL5/6RaS3W6ojVW5NtHspAQnOcZ2z/Diwp5iELaQHnhoajLh+hTpTm8IKHSL
+	 lsta0ZrKOK3JQuvMGJBk8OUTl534ZjV4L5f7hBPX3zYVYLhFYoSoTbCZLhImCL2P+PFpm
+	 V72/yVFrcZ8UCwx96T8CkwENNmDI0ls7CjzxlnsUcWZSd53Zi/UM3MeUIvwWgima6lRY5
+	 FYXJ31cWUariDJNSUwJZUe/CEssldUvlFMkvJ+SYpUdSklqnSQ3jtZoA9bZtmPpmsdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382490;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n1S34pIRGjkfTMNAayO0imukfPPIQl3JzW4CxKnhWaM=;
-	b=czzsNfYLijpMvkKujFhSp6wywwHohzdYXg2WdqW8GesSaquSUjCJHe45xl5vng17xyJK
-	 /RdW6QlP89TkVxodBkzR7GMJEMfi8TAoTLwdsQQfyx0dBzB7n75giYlx2nS/xTd/slV+G
-	 Uc6qgu9xcT/rlnH4WdlsLQwlQo40GZE3gycdLXC2BQdyWiMCwDzcCPEVnZTTPd0rsiwfW
-	 E6N2y+NM16jOnxyU4+sGrqaCaFvH9ByZkKrxhyiSIdMxlWX+TwBiwL9yMFDvQ6bHr6HUG
-	 oXUfp6Nib6d6M8P3Eaiq4/E4hhCu7+H4z8H9bE2sDe0285PeTRmvE89uzz7d8INgE+w==
+	bh=SELRXF3zzH26aY+WrPeraHrucwXSlgmLrHLbDhS3AjI=;
+	b=hbBpVTKk5nYBnAoNDNqE8udvNz+V6n3Fdx4Z9si1igXdFzMyAP4qcH9HOPR3cWiSsarj
+	 Lnn0R/h/VoDG9rg7rGjsMWcEynRDpP71TTTIhjyfu4cBzNmiabIfnDylDT+oomiAsHJLo
+	 HWNxSI0VtPRV6PD2CnRvYM8Oh4SsdoS+o1Rx0aT+JLIRJMfA26ch7ZjH1Rna0i/G8iNyk
+	 qHNUdP//NWL3TzWrzKoedDBGTb3gHyIkZ9ILMVDpx8E14joL24/3aeENr8qlI/65dm5MZ
+	 WVOKuA30wwcLn4P8UJzAsoPecLHmfAcWkxtw2CfhiT/PRpwCFIme2RdK/pCHzH6GdMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6abDReS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yPqS/0PQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832A9606A336;
-	Fri,  4 Dec 2026 11:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81A6606A32C;
+	Fri,  4 Dec 2026 11:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6abDReS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF36C1F000CE;
-	Fri,  4 Dec 2026 11:08:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPqS/0PQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 347641F00931;
+	Fri,  4 Dec 2026 11:08:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382488;
-	bh=n1S34pIRGjkfTMNAayO0imukfPPIQl3JzW4CxKnhWaM=;
+	s=korg; t=1796382490;
+	bh=SELRXF3zzH26aY+WrPeraHrucwXSlgmLrHLbDhS3AjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H6abDReSuHhWb26lxmjcfUzPKMRV94UOQAONtRbA9JTwHL+upRK0g89dNgdcRLuxK
-	 LrN4oaIFt3AFQG8Rc1PbrSgkuqSS6xzOY9NgG6yqpfrCw4jxxxs3FqQ1dKO/3Z/Hkt
-	 DIfzBrKaoM8BfugCIjc58GactB7wDd32yb/PG1sI=
+	b=yPqS/0PQ0dEMMZ7un+Wgm/0CBUSQCB9RO+S8QJz9ImirbZXPreQhwLilTEjCunrpI
+	 +ve/rpxJsxkxwHdnF1bRTbKlC9GOnjzz2IMpRVFPMKGolFp7gn60wbYTkaR9eai1pU
+	 PSsxPj2+kt9RfPvViphgYcopwrCKkzkWA+XZ3RLM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amit Machhiwal <amachhiw@linux.ibm.com>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Gautam Menghani <gautam@linux.ibm.com>,
 	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.18 476/703] KVM: PPC: Book3S HV: Disable preemption around host-side HPT lock users
-Date: Fri,  4 Dec 2026 19:06:15 +0900
-Message-ID: <20261204100640.464247890@linuxfoundation.org>
+Subject: [PATCH 6.18 477/703] KVM: PPC: Book3S HV: Ensure that calls to idr_alloc are synchronized
+Date: Fri,  4 Dec 2026 19:06:16 +0900
+Message-ID: <20261204100640.490539049@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,187 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amit Machhiwal <amachhiw@linux.ibm.com>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit 4e6e66ecf62185828f731914000a6b0baff355db upstream.
+commit d8c6ab0aeeca7cc2adfcf0ce1f796c6a86314ec0 upstream.
 
-A previous change ("KVM: PPC: Book3S HV: Add preempt_disable() around
-virtual-mode HPTE bit-lock users") at [1] added preempt_disable() around
-guest vCPU HPT hcalls and page fault handlers executed in virtual mode.
-This ensures vCPU threads cannot be preempted while holding
-HPTE_V_HVLOCK or the reverse-map lock.
+Calls to idr_alloc() in __prealloc_nested() are not currently synchronized.
+According to the documentation [1], the caller should provide their own
+locking to prevent concurrent modifications to the idr to prevent bugs.
 
-However, several host-side virtual-mode paths in book3s_64_mmu_hv.c also
-acquire HPTE_V_HVLOCK and lock_rmap() in process context with preemption
-enabled.  Specifically, kvm_unmap_rmapp() and kvm_age_rmapp() take both
-locks during MMU notifier callbacks and memslot flushes, while
-resize_hpt_rehash_hpte() acquires HPTE_V_HVLOCK during HPT resizing.  If
-a host thread is preempted while holding either bit-lock, any guest vCPU
-thread scheduled on the same CPU spinning for the same lock with
-preemption disabled will never yield, resulting in a permanent CPU hang.
+__prealloc_nested() calls idr_alloc() with GFP_KERNEL which can
+sleep and mmu_lock is a spinlock. So idr_alloc() cannot be moved under
+mmu_lock. In such cases the idr Documentation says:
+    If you need to take a lock while allocating a new ID from the IDR,
+    you may need to pass a restrictive set of GFP flags, which can lead
+    to the IDR being unable to allocate memory.  To work around this,
+    you can call idr_preload() before taking the lock, and then
+    idr_preload_end() after the allocation.
 
-Fix this by disabling preemption across these host-side critical
-sections.
+Hence preload the idr memory with idr_preload() before taking mmu_lock,
+which allows us to use idr_alloc(..., GFP_NOWAIT) under the spinlock.
 
-For kvm_unmap_rmapp() and kvm_age_rmapp(), place preempt_disable()
-before lock_rmap() so that both the rmap chain lock and the subsequent
-HPTE_V_HVLOCK bit-lock are held under a single non-preemptible window.
-To preserve the ABBA lock ordering between the two locks, re-enable
-preemption after dropping the rmap lock on any retry or early-exit path
-before spinning on cpu_relax(), allowing the lock holder to be
-scheduled.
+This also allows to kill __prealloc_nested() and __add_nested(), as they
+are not needed anymore with idr_preload().
 
-For kvm_htab_write(), the HPT migration restore path, replace the direct
-calls to kvmppc_do_h_remove() with kvmppc_virtmode_do_h_remove(), a thin
-wrapper that brackets kvmppc_do_h_remove() with preempt_disable() and
-preempt_enable(), mirroring the existing kvmppc_virtmode_do_h_enter()
-helper.
+[1]: lib/idr.c
 
-For resize_hpt_rehash_hpte(), place preempt_disable() before the
-try_lock_hpte() spin loop and preempt_enable() after unlock_hpte() at
-the function exit.
-
-[1] https://git.kernel.org/powerpc/c/abbbe5ff83e7c9ed3a4d61b73011f1df7bf87907
-
-Fixes: 6165d5dd99db ("KVM: PPC: Book3S HV: add virtual mode handlers for HPT hcalls and page faults")
-Cc: stable@vger.kernel.org # v5.14+
-Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Fixes: c0f00a18e2a8 ("KVM: PPC: Book3S HV Nested: Change nested guest lookup to use idr")
+Cc: stable@vger.kernel.org # 5.19+
+Co-developed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
 Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261014185215.71832-1-amachhiw@linux.ibm.com
+Link: https://patch.msgid.link/20261012082922.218799-2-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/kvm/book3s_64_mmu_hv.c |   33 +++++++++++++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+ arch/powerpc/kvm/book3s_hv_nested.c |   34 ++++++++++------------------------
+ 1 file changed, 10 insertions(+), 24 deletions(-)
 
---- a/arch/powerpc/kvm/book3s_64_mmu_hv.c
-+++ b/arch/powerpc/kvm/book3s_64_mmu_hv.c
-@@ -47,6 +47,9 @@
- static long kvmppc_virtmode_do_h_enter(struct kvm *kvm, unsigned long flags,
- 				long pte_index, unsigned long pteh,
- 				unsigned long ptel, unsigned long *pte_idx_ret);
-+static void kvmppc_virtmode_do_h_remove(struct kvm *kvm, unsigned long flags,
-+				unsigned long pte_index, unsigned long avpn,
-+				unsigned long *hpret);
- 
- struct kvm_resize_hpt {
- 	/* These fields read-only after init */
-@@ -308,6 +311,22 @@ static long kvmppc_virtmode_do_h_enter(s
- 
+--- a/arch/powerpc/kvm/book3s_hv_nested.c
++++ b/arch/powerpc/kvm/book3s_hv_nested.c
+@@ -702,20 +702,6 @@ static struct kvm_nested_guest *__find_n
+ 	return idr_find(&kvm->arch.kvm_nested_guest_idr, lpid);
  }
  
-+/*
-+ * Virtual-mode H_REMOVE. kvmppc_do_h_remove() is also called from real mode,
-+ * where preempt_disable() is not usable, so the guard stays here. The function
-+ * spins on HPTE_V_HVLOCK and then lock_rmap() (via remove_revmap_chain());
-+ * preemption must be disabled across both bit-locks so that spinning callers
-+ * holding preempt_disable() can make forward progress.
-+ */
-+static void kvmppc_virtmode_do_h_remove(struct kvm *kvm, unsigned long flags,
-+				unsigned long pte_index, unsigned long avpn,
-+				unsigned long *hpret)
-+{
-+	preempt_disable();
-+	kvmppc_do_h_remove(kvm, flags, pte_index, avpn, hpret);
-+	preempt_enable();
-+}
-+
- static struct kvmppc_slb *kvmppc_mmu_book3s_hv_find_slbe(struct kvm_vcpu *vcpu,
- 							 gva_t eaddr)
+-static bool __prealloc_nested(struct kvm *kvm, int lpid)
+-{
+-	if (idr_alloc(&kvm->arch.kvm_nested_guest_idr,
+-				NULL, lpid, lpid + 1, GFP_KERNEL) != lpid)
+-		return false;
+-	return true;
+-}
+-
+-static void __add_nested(struct kvm *kvm, int lpid, struct kvm_nested_guest *gp)
+-{
+-	if (idr_replace(&kvm->arch.kvm_nested_guest_idr, gp, lpid))
+-		WARN_ON(1);
+-}
+-
+ static void __remove_nested(struct kvm *kvm, int lpid)
  {
-@@ -810,9 +829,11 @@ static void kvm_unmap_rmapp(struct kvm *
+ 	idr_remove(&kvm->arch.kvm_nested_guest_idr, lpid);
+@@ -862,21 +848,21 @@ struct kvm_nested_guest *kvmhv_get_neste
+ 	if (!newgp)
+ 		return NULL;
  
- 	rmapp = &memslot->arch.rmap[gfn - memslot->base_gfn];
- 	for (;;) {
-+		preempt_disable();
- 		lock_rmap(rmapp);
- 		if (!(*rmapp & KVMPPC_RMAP_PRESENT)) {
- 			unlock_rmap(rmapp);
-+			preempt_enable();
- 			break;
- 		}
- 
-@@ -826,6 +847,7 @@ static void kvm_unmap_rmapp(struct kvm *
- 		if (!try_lock_hpte(hptep, HPTE_V_HVLOCK)) {
- 			/* unlock rmap before spinning on the HPTE lock */
- 			unlock_rmap(rmapp);
-+			preempt_enable();
- 			while (be64_to_cpu(hptep[0]) & HPTE_V_HVLOCK)
- 				cpu_relax();
- 			continue;
-@@ -834,6 +856,7 @@ static void kvm_unmap_rmapp(struct kvm *
- 		kvmppc_unmap_hpte(kvm, i, memslot, rmapp, gfn);
- 		unlock_rmap(rmapp);
- 		__unlock_hpte(hptep, be64_to_cpu(hptep[0]));
-+		preempt_enable();
+-	if (!__prealloc_nested(kvm, l1_lpid)) {
+-		kvmhv_release_nested(newgp);
+-		return NULL;
+-	}
+-
++	idr_preload(GFP_KERNEL);
+ 	spin_lock(&kvm->mmu_lock);
+ 	gp = __find_nested(kvm, l1_lpid);
+ 	if (!gp) {
+-		__add_nested(kvm, l1_lpid, newgp);
+-		++newgp->refcnt;
+-		gp = newgp;
+-		newgp = NULL;
++		if (idr_alloc(&kvm->arch.kvm_nested_guest_idr, newgp,
++			      l1_lpid, l1_lpid + 1, GFP_NOWAIT) >= 0) {
++			++newgp->refcnt;
++			gp = newgp;
++			newgp = NULL;
++		}
  	}
- }
+-	++gp->refcnt;
++	if (gp)
++		++gp->refcnt;
+ 	spin_unlock(&kvm->mmu_lock);
++	idr_preload_end();
  
-@@ -890,6 +913,7 @@ static bool kvm_age_rmapp(struct kvm *kv
- 
- 	rmapp = &memslot->arch.rmap[gfn - memslot->base_gfn];
-  retry:
-+	preempt_disable();
- 	lock_rmap(rmapp);
- 	if (*rmapp & KVMPPC_RMAP_REFERENCED) {
- 		*rmapp &= ~KVMPPC_RMAP_REFERENCED;
-@@ -897,6 +921,7 @@ static bool kvm_age_rmapp(struct kvm *kv
- 	}
- 	if (!(*rmapp & KVMPPC_RMAP_PRESENT)) {
- 		unlock_rmap(rmapp);
-+		preempt_enable();
- 		return ret;
- 	}
- 
-@@ -912,6 +937,7 @@ static bool kvm_age_rmapp(struct kvm *kv
- 		if (!try_lock_hpte(hptep, HPTE_V_HVLOCK)) {
- 			/* unlock rmap before spinning on the HPTE lock */
- 			unlock_rmap(rmapp);
-+			preempt_enable();
- 			while (be64_to_cpu(hptep[0]) & HPTE_V_HVLOCK)
- 				cpu_relax();
- 			goto retry;
-@@ -931,6 +957,7 @@ static bool kvm_age_rmapp(struct kvm *kv
- 	} while ((i = j) != head);
- 
- 	unlock_rmap(rmapp);
-+	preempt_enable();
- 	return ret;
- }
- 
-@@ -1219,6 +1246,7 @@ static unsigned long resize_hpt_rehash_h
- 	if (!(vpte & HPTE_V_VALID) && !(vpte & HPTE_V_ABSENT))
- 		return 0; /* nothing to do */
- 
-+	preempt_disable();
- 	while (!try_lock_hpte(hptep, HPTE_V_HVLOCK))
- 		cpu_relax();
- 
-@@ -1346,6 +1374,7 @@ static unsigned long resize_hpt_rehash_h
- 
- out:
- 	unlock_hpte(hptep, vpte);
-+	preempt_enable();
- 	return ret;
- }
- 
-@@ -1868,7 +1897,7 @@ static ssize_t kvm_htab_write(struct fil
- 			nb += HPTE_SIZE;
- 
- 			if (be64_to_cpu(hptp[0]) & (HPTE_V_VALID | HPTE_V_ABSENT))
--				kvmppc_do_h_remove(kvm, 0, i, 0, tmp);
-+				kvmppc_virtmode_do_h_remove(kvm, 0, i, 0, tmp);
- 			err = -EIO;
- 			ret = kvmppc_virtmode_do_h_enter(kvm, H_EXACT, i, v, r,
- 							 tmp);
-@@ -1897,7 +1926,7 @@ static ssize_t kvm_htab_write(struct fil
- 
- 		for (j = 0; j < hdr.n_invalid; ++j) {
- 			if (be64_to_cpu(hptp[0]) & (HPTE_V_VALID | HPTE_V_ABSENT))
--				kvmppc_do_h_remove(kvm, 0, i, 0, tmp);
-+				kvmppc_virtmode_do_h_remove(kvm, 0, i, 0, tmp);
- 			++i;
- 			hptp += 2;
- 		}
+ 	if (newgp)
+ 		kvmhv_release_nested(newgp);
 
 
