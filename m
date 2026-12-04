@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385680;
-	b=AMwOc+DbTrp7aN+yWYMCk9QpkXNXoyq335y2ni/5fVY7JtbniOW2GUJlP/CW0ssg+/Pu
-	 pHn3MUughPFVVCNuTRaRAuEiDF5sbemi/3j2W/y1+S598vVf7RJ0JQ8kW1C0e4Nn5fSre
-	 hTujxGHfi2PAiD7mGAPoJKzUvXwC4haK/mTLD4UxxLUukj034tdV6/NXZkUflcNMN9Hxb
-	 3LJ1vX6vxPTlVccVALYKb2KzsruC4Qp/vG/895LYELSm4Zn7wW9tLl5Kzeq3/E+n+mk41
-	 XHVoyib14fuUqehEtVmD7kjs6poqhE2yPED9AJCPc+PcWoVwE+qy9owxibDSM+B4bWQ==
+	t=1796385683;
+	b=HwYx52/amquzJBJUob9ZwQaMX1r8NkX2HhuZPR7y4sRZ04E1hdzq6i3cK4oEDsU5R/53
+	 3g377dD1vFZ3nG0H9vbChqXGZ7M2Vzdq4ZOsF2ln8DuWjIMb2wU1px783ugg4yKmle9Em
+	 omKv3wTIIxdYilAXOajsd4E8odVAdev4jpCFWriTrUDwnaVXUQH9cmPKx4uDjeEDVS8Fn
+	 EkIUbk5swK5Ti/cosMPTQvMvj26UnB9Y2DL4jwnZHsl41iIAvw9zTgahzFgVso2EogsNB
+	 ZCtRZP/nqqY28edGnqXA9fh6U1QpvunAGtiz/Vmxg/7MvdeSgEogt+7trxxaesGKa9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385683;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=auoCganDpMENhhkSYZmLK+cACWCiXDpGCWY6Awk/iXw=;
-	b=Ra5AZtq82KJKzPURmg5D2rAz1Fx6BSTcBXMj6gBcXwIagbLgBR7jgeY1y23uaXmto/Hg
-	 J++6qhTpyfC9VqLkecXlAyMML7AL0/UuVDC7WrZcujnRl9zNG+2FokTkIpme2yM6HkMPX
-	 CnSukdNq8Bg7N9UqDptD8Vc83EpyBN6X2UhsToKAoo4FrBiSVEQNBHnXCU4dbRIuLXaXi
-	 qMN3Dvp2ckJUssbIRVn2kHfkTZERd76VwN5z2oOHLEFzIO7MUwyCQwMBIDfv0HkgQHosz
-	 Vx7TDqC+Own/GCwpKw01VE4U/us9uANqNNupEF6NOPZz80P/RX1N2Wt/x3Smgtpmztg==
+	bh=AMyZ6XdQbsD+cBPZ4SuEk9jReiYwHH0CtuAdB24eySQ=;
+	b=zSlnuag+0G9L95BCko6lLA+5N2xe+XFJBUkah5dvldIU/8Bcvx24KdQwjvA8AMQ6K9AW
+	 UlvSeb+9s9+oV/QgTWHd+Nugr/7wbwc7OcXJ6hJVvQQJbjyuWsoAffBbLElsTnKCdVGpP
+	 pPVcjkH/lGoI8BA7mwyADmKadBP4TNZoC88PnMBGLsRNpsQjiTRLue0Ws38ltS9lRi9WQ
+	 EVvZCIw7BD0sJIZhSRS2UYAaB2DpyA0pDC+KK0z25J0CwfE+WoDyqj+r4d/Pw5l4+jWI8
+	 GITr/wHk4sfy2YGjbSUOlzvcGwyBtmCBD9tzhQNJ1sHV8G+qZ9H45OTAcSyjR1wjoZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="A2Zt/6Ly";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lw9J0mX3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1DA606A322;
-	Fri,  4 Dec 2026 12:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FD2606A322;
+	Fri,  4 Dec 2026 12:01:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A2Zt/6Ly
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146091F00934;
-	Fri,  4 Dec 2026 12:01:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lw9J0mX3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630E11F000C2;
+	Fri,  4 Dec 2026 12:01:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385680;
-	bh=auoCganDpMENhhkSYZmLK+cACWCiXDpGCWY6Awk/iXw=;
+	s=korg; t=1796385682;
+	bh=AMyZ6XdQbsD+cBPZ4SuEk9jReiYwHH0CtuAdB24eySQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A2Zt/6LyUOgHhQkIXpVOMoAIGp3o36vZcNBwF52p9/v8mTtws1RqQwTydmsaGooMd
-	 6DoMq3vef31k74HD1iXvnXDlvxyB4TIn34QtOPu0wHvn5mxo/hX/G3QgZB5Ly49F+t
-	 zV9T/OBEX5WU0VAwsdKgZW+d7BbN9aOdNGiHB3zE=
+	b=Lw9J0mX3lFVbUQvF6jkVE5I0G65pgFrRBvT/DmBwmxyyrQz3dGSqmT+8m8l3TuDaZ
+	 qy5z/Ho8uXFBdchvN2d2wjUeWtdbkm68DBVO1Pq/K3hSPsncmHID5M8gMjF0XlANlE
+	 RooltVuYw+lHi/QpjzhbxA4EVI/47wjQt49k26IQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Jiale Yao <yaojiale02@163.com>
-Subject: [PATCH 6.6 0632/1167] misc: ibmvmc: initialize HMC state before device registration
-Date: Fri,  4 Dec 2026 19:00:59 +0900
-Message-ID: <20261204100718.521161201@linuxfoundation.org>
+	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
+	Vladyslav Tymoshchuk <tvlad744@gmail.com>,
+	Leonardo Costa <leonardo.costa@toradex.com>,
+	Hiago De Franco <hiago.franco@toradex.com>
+Subject: [PATCH 6.6 0650/1167] usb: gadget: f_ncm: restart the TX timer if the TX freelist is empty
+Date: Fri,  4 Dec 2026 19:01:17 +0900
+Message-ID: <20261204100718.987170097@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,58 +70,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
 
-commit 2022f170e5655c40b93ed98629f7d0adb98cea49 upstream.
+commit 78585f90feb3bbaf3b1c642294c8c47e451dc3cf upstream.
 
-misc_register() exposes the IBM VMC device before the HMC state and
-spinlocks are initialized. A userspace operation racing module
-initialization can therefore access an HMC through an uninitialized
-spinlock.
+ncm_wrap_ntb() aggregates datagrams into a pending NTB, which is sent
+either when it becomes full, or after 300us since the NTB was started,
+using ndo_start_xmit() (eth_start_xmit()).
 
-Initialize all HMC state before registering the misc device.
+ndo_start_xmit() returns NETDEV_TX_BUSY when the TX freelist is empty.
 
-Fixes: 0eca353e7ae7 ("misc: IBM Virtual Management Channel Driver (VMC)")
+For regular packets this is fine since the networking core will requeue
+them, but for timer-flushed packets there is no logic to handle this
+situation, and HRTIMER_NORESTART is returned from ncm_tx_timeout()
+without checking eth_start_xmit()'s return value.
+
+Under sustained TX saturation the request freelist is empty most of the
+time. Since the timer is never restarted, small packets keep getting
+accumulated into the NTB, until either TX_MAX_NUM_DPE packets are stored
+or NTB_DEFAULT_IN_SIZE is reached, which is an unknown amount of time.
+
+Check the return value of ndo_start_xmit() and restart the timer after
+another 300us.
+
 Cc: stable <stable@kernel.org>
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
-Link: https://patch.msgid.link/20261028044828.96177-5-yaojiale02@163.com
+Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
+Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+Tested-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Tested-by: Leonardo Costa <leonardo.costa@toradex.com>
+Reported-by: Hiago De Franco <hiago.franco@toradex.com>
+Closes: https://lore.kernel.org/all/20231204183751.64202-1-hiagofranco@gmail.com/
+Link: https://patch.msgid.link/20260817192638.437798-1-cosmin-gabriel.tanislav.xa@renesas.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/ibmvmc.c |   16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/usb/gadget/function/f_ncm.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/drivers/misc/ibmvmc.c
-+++ b/drivers/misc/ibmvmc.c
-@@ -2367,14 +2367,6 @@ static int __init ibmvmc_module_init(voi
- 	ibmvmc.state = ibmvmc_state_initial;
- 	pr_info("ibmvmc: version %s\n", IBMVMC_DRIVER_VERSION);
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -1138,6 +1138,7 @@ static enum hrtimer_restart ncm_tx_timeo
+ {
+ 	struct f_ncm *ncm = container_of(data, struct f_ncm, task_timer);
+ 	struct net_device *netdev = READ_ONCE(ncm->netdev);
++	netdev_tx_t ret;
  
--	rc = misc_register(&ibmvmc_miscdev);
--	if (rc) {
--		pr_err("ibmvmc: misc registration failed\n");
--		goto misc_register_failed;
--	}
--	pr_info("ibmvmc: node %d:%d\n", MISC_MAJOR,
--		ibmvmc_miscdev.minor);
--
- 	/* Initialize data structures */
- 	memset(hmcs, 0, sizeof(struct ibmvmc_hmc) * MAX_HMCS);
- 	for (i = 0; i < MAX_HMCS; i++) {
-@@ -2384,6 +2376,14 @@ static int __init ibmvmc_module_init(voi
- 			hmcs[i].queue_outbound_msgs[j] = VMC_INVALID_BUFFER_ID;
+ 	if (netdev) {
+ 		/* XXX This allowance of a NULL skb argument to ndo_start_xmit
+@@ -1148,7 +1149,11 @@ static enum hrtimer_restart ncm_tx_timeo
+ 		 *
+ 		 * This will call directly into u_ether's eth_start_xmit()
+ 		 */
+-		netdev->netdev_ops->ndo_start_xmit(NULL, netdev);
++		ret = netdev->netdev_ops->ndo_start_xmit(NULL, netdev);
++		if (ret == NETDEV_TX_BUSY) {
++			hrtimer_forward_now(data, TX_TIMEOUT_NSECS);
++			return HRTIMER_RESTART;
++		}
  	}
- 
-+	rc = misc_register(&ibmvmc_miscdev);
-+	if (rc) {
-+		pr_err("ibmvmc: misc registration failed\n");
-+		goto misc_register_failed;
-+	}
-+	pr_info("ibmvmc: node %d:%d\n", MISC_MAJOR,
-+		ibmvmc_miscdev.minor);
-+
- 	/* Sanity check module parms */
- 	ibmvmc_scrub_module_parms();
- 
+ 	return HRTIMER_NORESTART;
+ }
 
 
