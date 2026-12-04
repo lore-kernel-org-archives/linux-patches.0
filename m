@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387527;
-	b=QYK2L4r3PpbxSXvTAbU8Ks3t8jHVvTZqJMO6UxX5vRdc2+e03VTlcbqnH8hWydq5vLlc
-	 I23jo+XtoF11hrRYyfQOBNZTUj0QwpGCS8L6SUaDPboEDIwAH5bJ3wO+G5EoVFhkYWgTi
-	 EzERL1U9PrpdjEgTwaAL2IFBEpd/FQjRZCB9j1uB4atNWEGlNiZFdDnWHnHss6Q4p43Ww
-	 rYh3wN7bK3ZqvWm4G7uqzFYSn/JSdBze5wfAPo6L62JWzwVDFwPMmusNe0MBANoImY1rW
-	 Ab9TH32Qf0TQ5vsy2h4Sj0gCHhrjANAFVmcD1Nk4mqATpPQS+Y2fgHXVRDch13nhCsw==
+	t=1796387529;
+	b=sMDcykyU+pE09o1+lhfsVUkOt7E5qrqdoWSlONNjzlIw6YZ/4EIQGN7Qy6pBkhCjcSGE
+	 Yc0wr6hCw36De7dEsWPOIGkUEKjytZTeZlVoItjGA5telJP6VtooAYaWwCQ+AeAs2fMH6
+	 UYBT5zHDx9YnJFQmvI/BKm3AKfd2Zw1tH3CuC2C+7P2wfhjShZsOEAZcpyYJRcLFPgfCp
+	 BgyNjX0wMiMIqd96gN27i9FJTEySJ04Y9xJzFmPg8RACPskO4tIbknWjHT4dgqH3xcpPI
+	 o4VP87TP2k2wuPWwlZ02P3D5YD+wSXigeh/B/Hff/b7WU4Urm5ruDWZHPsC+/RyMPgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387529;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5UNtOI7wYgfvPFjwuNSm4oucIuHjZodutU2t3CgjN9s=;
-	b=Us41dElsxfFqFMxW+fxXqSl7pbB23vzO8ibzVsCB7AKzWZ7IgjKyWggqppT57tyU50Hc
-	 L/FZAw5UxZV6iBzZHviFGcnVRVfOF65Ut+CuXggMhpjyUAqcBbghpb4hlkkGwT5b1v69m
-	 0U29o2Jb1Y1TQsqWZbTsj0Aie7NSMhkGu/dSTQNR4HRd9gPJOFVkIpsb91Mbc6CHIuQOp
-	 xJy1qfIDv9nHcD0y9E23zzCua8BrQwtVJgzyWPOZ6bchSzR65cV0F4d0Cp0zPgr7jMYy7
-	 XOJIMnYPYtxIEtj3ac8QGEeg361vYYRym1nCYCbTlk7NqELYGNJwHxPzstyd7AFqLMw==
+	bh=23mBxmMmqrQbohfKhkpnAys3ufYeafSq29VWv3Gc7dc=;
+	b=MAVSByzNxcTcbGid3eLz9cwAu5DvPQohk/gKV5kzOMSnXzUL81fdBUaYfMiSm34YLUPS
+	 hTkz3TEUwWOZEKd8DxFHdpZf+/Bk9MS5poSh7YDrU67KmQi1ctYcqHeyK+juIjHx6yb3q
+	 n2HWbWiIsfTCCfeSkfW7VG+0g711X0sDvTdS2sB5+y8KQmWabghl7h3e9F72CIT1mj/YA
+	 1Ed8Jv1/YtVhRhjhp+DqL4nlklmL9Z2+dOz6oAa7cVi1dS4+W53NgS7q3Va8qxlX+EyJK
+	 fyxTVGw6g03Zr/IlD6rPvgTJ+xKZwKzLLVjlKX9LjOZMg/Rm+VkTa4lk6XqaTZ2ipyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=snJEPrgR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8peTxQX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C6E606A32C;
-	Fri,  4 Dec 2026 12:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB900606A32C;
+	Fri,  4 Dec 2026 12:32:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=snJEPrgR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCBC1F000C2;
-	Fri,  4 Dec 2026 12:32:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8peTxQX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249F21F00897;
+	Fri,  4 Dec 2026 12:32:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387527;
-	bh=5UNtOI7wYgfvPFjwuNSm4oucIuHjZodutU2t3CgjN9s=;
+	s=korg; t=1796387529;
+	bh=23mBxmMmqrQbohfKhkpnAys3ufYeafSq29VWv3Gc7dc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=snJEPrgRdnmCs9EB8Wn+gxIkFaXnywMiC+xFhptds82AfGu64tAamfiLpT25yAn+o
-	 ssLJ0ZPhAkwqgBquqs0l8qe1VnBAXDcTFKHw2xzJuMAQsMIvLaR7AKrcojieAxCBeE
-	 /9d0sy8q+bfk3AyGHmpIQDy829qq8vKT9735GG8s=
+	b=A8peTxQXxAPj/tu3FzDL25IkHI1ytJyqRkUAaJF8AkfPm+PyJsX7Bdl29V6UjoXdG
+	 irLqN/4yoPVl48JrdBKXTMZGM1ukzBp69Yj860NWhnZWGeJIDkmPF/TZW0fQl0Vr0z
+	 SH7svq0bFzqqA8Ng+BfUuGZrpFJzuxrCu4OIXez8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Mahe Tardy <mahe.tardy@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0275/1059] libbpf: fix log level propagation for light skeleton loaders
-Date: Fri,  4 Dec 2026 18:56:46 +0900
-Message-ID: <20261204100651.397457571@linuxfoundation.org>
+Subject: [PATCH 6.1 0284/1059] kernfs: dont repeat or skip an entry when readdir resumes
+Date: Fri,  4 Dec 2026 18:56:55 +0900
+Message-ID: <20261204100651.629943075@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,55 +69,132 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mahe Tardy <mahe.tardy@gmail.com>
+From: Shakeel Butt <shakeel.butt@linux.dev>
 
-[ Upstream commit e18e82ba9ed53f60acce5f9995ee357a9f7ab91d ]
+[ Upstream commit 5ebcb578adeec7407dd501108ab2f423ca8e3e55 ]
 
-bpftool's -d option is documented to enable bpf_trace_printk() messages
-from the generated syscall loader when used with -L as specified in
-commit d510296d331a ("bpftool: Use syscall/loader program in "prog load"
-and "gen skeleton" command.")
+readdir keeps its place as a name hash in ctx->pos and pins the entry in
+file->private_data.  If that entry is gone when the listing comes back,
+kernfs_dir_pos() searches the rbtree for the hash and keeps whatever
+node the descent stopped on.  That is the entry before or after the
+missing one, depending on the shape of the tree.
 
-However commit b59e4ce8bcaa ("bpftool: Switch bpf_object__load_xattr()
-to bpf_object__load()") changed bpftool to use bpf_object__load() which
-call the internal bpf_object_load with extra_log_level to 0 instead of
-bpf_object__load_xattr with the user request log_level.
+Landing before it repeats an entry the previous getdents(2) call already
+reported.  Landing after it, kernfs_dir_next_pos() calls rb_next() and
+steps over an unreported entry.
 
-All the plumbing was still there to generate the bpf_trace_printk()
-instructions from the generator but was now unreachable because
-bpf_gen__init() was called with extra_log_level to 0, leaving
-gen->log_level at 0.
+With children A(10), B(20), C(30):
 
-This uses the obj->log_level field introduced in commit e0e3ea888c69
-("libbpf: Allow passing user log setting through bpf_object_open_opts")
-set from reading verifier_logs in do_skeleton(). This preserves both
-object-level and explicit load-time logging settings.
+  report A, ctx->pos = 10
+                                    A removed
+  kernfs_dir_next_pos(10, A)
+    A is gone, the search for 10 stops at B
+    rb_next(B) -> C, so B is never reported
 
-Fixes: b59e4ce8bcaa ("bpftool: Switch bpf_object__load_xattr() to bpf_object__load()")
-Acked-by: Daniel Borkmann <daniel@iogearbox.net>
-Signed-off-by: Mahe Tardy <mahe.tardy@gmail.com>
-Link: https://lore.kernel.org/r/20260907170536.9996-1-mahe.tardy@gmail.com
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-[ sashal: Context lines differ: this tree's bpf_object_load() has a brace-less if (obj->gen_loader) with no else if (!is_native_endianness(obj)) branch, so the same change was applied by hand. ]
+Only the repeat happens today, between two getdents(2) calls.  The skip
+needs the pinned entry to go away inside one call, which the next patch
+allows when it drops kernfs_rwsem around dir_emit().
+
+Before the commit 4e4d6d860b93 the descent kept a node only on the way
+left, which is a search for the first entry at or after the hash.  That
+commit moved the assignment to the top of the loop, where it runs on
+right turns too.  Restore that search, and step forward only when the
+pinned entry is still there rather than when the hash matches, since two
+entries in one directory can share a hash.
+
+While here, kernfs_dir_next_pos() called the hash @ino.  It is never an
+inode number, so name it @hash.
+
+Fixes: 4e4d6d860b93 ("sysfs: Add s_hash to sysfs_dirent and order directory entries by hash")
+Acked-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Link: https://patch.msgid.link/20260911182815.1992483-2-shakeel.butt@linux.dev
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Adapted to the older tree's plain void *ns and direct pos->parent and pos->name accesses, since it has no ns_common, RCU parent or RCU name. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/lib/bpf/libbpf.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/kernfs/dir.c | 38 ++++++++++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 39315efbba6d2..5b2621ac0326e 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -7700,7 +7700,8 @@ static int bpf_object_load(struct bpf_object *obj, int extra_log_level, const ch
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index c01d900f09de1..0798f582149f1 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -1774,27 +1774,42 @@ static int kernfs_dir_fop_release(struct inode *inode, struct file *filp)
+ 	return 0;
+ }
+ 
++/*
++ * Find where a listing left off.  @resumed says whether @pos is still that
++ * entry; if not, the first entry at or after @hash is returned instead.
++ */
+ static struct kernfs_node *kernfs_dir_pos(const void *ns,
+-	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
++	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
++	bool *resumed)
+ {
++	if (resumed)
++		*resumed = false;
+ 	if (pos) {
+ 		int valid = kernfs_active(pos) &&
+ 			pos->parent == parent && hash == pos->hash;
+ 		kernfs_put(pos);
+ 		if (!valid)
+ 			pos = NULL;
++		else if (resumed)
++			*resumed = true;
  	}
+ 	if (!pos && (hash > 1) && (hash < INT_MAX)) {
+ 		struct rb_node *node = parent->dir.children.rb_node;
++
++		/*
++		 * Keep a node only on the way left, so the search ends on the
++		 * first entry at or after @hash.  The empty name sorts before
++		 * every entry sharing the hash, so it lands on the first.
++		 */
+ 		while (node) {
+-			pos = rb_to_kn(node);
++			struct kernfs_node *kn = rb_to_kn(node);
  
- 	if (obj->gen_loader)
--		bpf_gen__init(obj->gen_loader, extra_log_level, obj->nr_programs, obj->nr_maps);
-+		bpf_gen__init(obj->gen_loader, obj->log_level | extra_log_level,
-+			      obj->nr_programs, obj->nr_maps);
+-			if (hash < pos->hash)
++			if (kernfs_name_compare(hash, "", ns, kn) < 0) {
++				pos = kn;
+ 				node = node->rb_left;
+-			else if (hash > pos->hash)
++			} else {
+ 				node = node->rb_right;
+-			else
+-				break;
++			}
+ 		}
+ 	}
+ 	/* Skip over entries which are dying/dead or in the wrong namespace */
+@@ -1809,10 +1824,13 @@ static struct kernfs_node *kernfs_dir_pos(const void *ns,
+ }
  
- 	err = bpf_object__probe_loading(obj);
- 	err = err ? : bpf_object__load_vmlinux_btf(obj, false);
+ static struct kernfs_node *kernfs_dir_next_pos(const void *ns,
+-	struct kernfs_node *parent, ino_t ino, struct kernfs_node *pos)
++	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
+ {
+-	pos = kernfs_dir_pos(ns, parent, ino, pos);
+-	if (pos) {
++	bool resumed;
++
++	pos = kernfs_dir_pos(ns, parent, hash, pos, &resumed);
++	/* Step over @pos only if it survived; two entries can share a hash. */
++	if (pos && resumed) {
+ 		do {
+ 			struct rb_node *node = rb_next(&pos->rb);
+ 			if (!node)
+@@ -1841,7 +1859,7 @@ static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
+ 	if (kernfs_ns_enabled(parent))
+ 		ns = kernfs_info(dentry->d_sb)->ns;
+ 
+-	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos);
++	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos, NULL);
+ 	     pos;
+ 	     pos = kernfs_dir_next_pos(ns, parent, ctx->pos, pos)) {
+ 		const char *name = pos->name;
 -- 
 2.53.0
 
