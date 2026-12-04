@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385668;
-	b=z4z2JQ+PovBsNLGu53hePElW/lqyAGBYfwGR/tLLSQjsH4bBqylYMiN7pGA/Norb1Ink
-	 sWCfKFYr51XWzviLGO8U1j5Ch8YX+q5+3ioq7XecFf0BoHnl5tBVtD+7zZDx+FA5IqfIB
-	 peRRQtBConBVs59B08A4w9wRw8MVRZMN8+lfflp6T2sWoDv4YqZ32OuoNXwuqeeP8zPCs
-	 eHeNT49UElFHJXBHFi2kzratqvMURpV9LmfDFNgO0p6Sy37zfTw7BXIhQx5mskg9C3cU6
-	 TBwEi4tbY2Iy1eNtovlxvEyzEeuLT0tqidijfigG7xsLuffsOlQhbcwWFqHQJJ5yETA==
+	t=1796385670;
+	b=rKptk7EE2ThlBYcI1Vdj5gazaWFl+7tG7lQvFkK6Tb7H4C1AdW9kc756uvq1HYyLI+Cl
+	 V4j29rM5J/Gi+0qlXGH++FQ3F5+pNdwkl+hbJBErWjy0wnod+bpUl79tsVxYthVPyq9wJ
+	 ddGZeE89pCXSRjWVRj8RiVSZpNB4Ghi73ccoxqQ+8o22hm1bJ7c3VFhS5OZJ7gF1hWHqk
+	 YiYbWpgG7cbuf0eRReHuGwDFI1UUAjPmCO6sx5RHzHW0Gxh/PWap9VP7VWEy7O2w6laOB
+	 jQzZZPAZH2NwSZcUvFTRWe+8/8+XWDUVHetG/Jc42AnQe+EhyPricU2LymMBE/Q13Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385670;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zrT68hSf2muwmSmp0QRxihs1abobviKwMZ8re20aHBk=;
-	b=nDNyivAo9lbM+4e0U8ow4zsmaQO8JEPtWfmJCwUeLjUM2GcQhh4agzWojjpEOrv+S2VC
-	 yxJ2x7fIySquEiX2rEiuKFhO3CekIPRzNvJpbfcwxzgW7330QOyvGzTx9g69EniY1d38V
-	 W48MKaeGvQTrpoEdyE7b3xhyGiIo1xyWEa3p/KR8Y52Q2dWbRU4xfIyxBbTuwuUpyeh//
-	 KcIFPRWPLW1D/wbkdiFmwtjZhnf9Sl/fN9lJ14wE5Tzy2jCdCcWEV1XGXoqU8nJwpQxZi
-	 8tdEdDYbAN457myqXtqyk+rZLfMxUj+Q/C/cCVu4b2qj0R+MuSFQEmRk3C7Ur5gh/mw==
+	bh=hYfN6AmjVDQoRhfSzvDC0HGSQnVbyRiyKJKhqYNMn/o=;
+	b=xYCDrnM69K+AiJcSgG4iMtFmtRr19kIBFqdZmvtoTc5tOypq2j0wf8xvWujn1APZh9TF
+	 MqC2FWnx5Sc4DZfx8EU48mON8XPZfkn7w7TWp3wS2dTRnGPPT2L+mKUrV5Tn9wmtCopCL
+	 a0UbO9+ltPtjN9+9M+0WUhMq1mobWdEMeAThJE7DYqf2WVyVyjOWNvkMVMkSmMe+mkA5N
+	 m1tmSNnAQkEW4AuYV4jQc4JhfxeGiSOdP3RmnX9QETddsz6FKMnpqiTnf2Omnra1qfrvt
+	 Wvr7fFAJ/oJcFnf3VOOEqNmuS0oVPTvkhWfw5HuqDnAKjvZzUe0wfSe5hARdvRhK8jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="b/6YKL4A";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bYyjXdn/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D48606A32C;
-	Fri,  4 Dec 2026 12:01:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9FC606A322;
+	Fri,  4 Dec 2026 12:01:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b/6YKL4A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85C871F000C2;
-	Fri,  4 Dec 2026 12:01:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bYyjXdn/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F811F000CE;
+	Fri,  4 Dec 2026 12:01:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385667;
-	bh=zrT68hSf2muwmSmp0QRxihs1abobviKwMZ8re20aHBk=;
+	s=korg; t=1796385670;
+	bh=hYfN6AmjVDQoRhfSzvDC0HGSQnVbyRiyKJKhqYNMn/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b/6YKL4A2oiucQ+PSHjYw2e/tqobqtTTkDIRWn2aiIQsA0UQ7VkA5IhGQerBkpKJQ
-	 atO/RQDR6GEjM+E1PKEwq4GZNCuBjiiW2M6EvN69W7pr/DgkAoQ5hDZQOc8g9Y7dnj
-	 cC5Y49B6OP6cxq9uKQjOMBZwLbhGcSXSHs1t6QFw=
+	b=bYyjXdn/rIjYN+xRck4s3dYD2prD6BK4xQ5phY/DwVr5GuCKVu8lwJFHXZ0PJ0sIU
+	 1YehJuOB4CRsJA+imACXDk1gbhal/4ESF+hftCyWCrU34vr808Og38xS7xCtpCjQ2m
+	 cT6lbDXHlzjl7zoOCuC0mj2SCKM2KY+YyQ+5Im/s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 6.6 0645/1167] usb: usbtest: prevent divide by zero in simple_io() with zero length
-Date: Fri,  4 Dec 2026 19:01:12 +0900
-Message-ID: <20261204100718.858957624@linuxfoundation.org>
+	Uttkarsh Aggarwal <uttkarsh.aggarwal@oss.qualcomm.com>,
+	Peter Chen <peter.chen@oss.qualcomm.com>,
+	Heikki Krogerus <heikki.krogeurs@linuc.intel.com>
+Subject: [PATCH 6.6 0646/1167] usb: typec: ucsi: Set ucsi->connector before enabling notifications
+Date: Fri,  4 Dec 2026 19:01:13 +0900
+Message-ID: <20261204100718.885529827@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,58 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Uttkarsh Aggarwal <uttkarsh.aggarwal@oss.qualcomm.com>
 
-commit fdaca138694111153f96c7d76877734b9dbf0e01 upstream.
+commit 5b4b83c2ffe8740f6f3e54ea4d4962a62c063ef1 upstream.
 
-A divide error oops was observed in simple_io():
+In ucsi_init(), ucsi->connector is assigned only after the
+UCSI_SET_NOTIFICATION_ENABLE command completes. But once that command
+is sent, the PPM is free to raise a connector change notification at
+any time, which is handled through:
 
-	usbtest 1-1:1.0: TEST 3:  write/1 0..0 bytes 16307 times
-	Oops: divide error: 0000 [#1] SMP KASAN
-	RIP: 0010:simple_io+0x2c4/0x540 drivers/usb/misc/usbtest.c:497
+    ucsi_notify_common() -> ucsi_connector_change()
 
-The variable-length tests (test 3 and test 4) compute the next URB
-size with "len %= max", where max is the original
-urb->transfer_buffer_length. However, when a zero-length transfer is
-requested (param->length == 0), simple_alloc_urb() still returns a valid
-URB with transfer_buffer_length set to 0. On the first vary update,
-"len %= max" divides by zero and the kernel oopses.
+ucsi_connector_change() indexes into ucsi->connector to get the
+connector and schedule its work item. If this notification arrives
+before ucsi_init() reaches the "ucsi->connector = connector;" line,
+ucsi->connector is still NULL and the driver crashes dereferencing it.
 
-Commit 564e69893c63 ("USB: usbtest: prevent a divide by zero bug") added
-the equivalent zero check to alloc_sglist(), which covers the
-scatterlist tests (test 7/8), but the single-URB variable-length path in
-simple_io() was left unprotected.
+Fix this by setting ucsi->connector right after the connectors are
+registered, before notifications are enabled, so it is always valid
+by the time a connector change event can be delivered. Also clear
+ucsi->connector in the err_unregister path so it isn't left pointing
+at freed memory if a later step in ucsi_init() fails.
 
-Fix this by returning -EINVAL early from simple_io() when vary is
-requested but max is zero, so the divide by zero never occurs.
-Zero-length transfers without vary remain valid for the other callers of
-simple_io().
-
+Fixes: 0482c34ec6f8 ("usb: ucsi: Fix ucsi->connector race")
 Cc: stable <stable@kernel.org>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Reviewed-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20261016072750.34256-1-25031212351@stu.xidian.edu.cn
+Signed-off-by: Uttkarsh Aggarwal <uttkarsh.aggarwal@oss.qualcomm.com>
+Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
+Reviewed-by: Heikki Krogerus <heikki.krogeurs@linuc.intel.com>
+Link: https://patch.msgid.link/20260929092939.1806907-1-uttkarsh.aggarwal@oss.qualcomm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/misc/usbtest.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/typec/ucsi/ucsi.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/misc/usbtest.c
-+++ b/drivers/usb/misc/usbtest.c
-@@ -466,6 +466,9 @@ static int simple_io(
- 	int			retval = 0;
- 	unsigned long		expire;
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1528,6 +1528,14 @@ static int ucsi_init(struct ucsi *ucsi)
+ 			goto err_unregister;
+ 	}
  
-+	if (vary && !max)
-+		return -EINVAL;
++	/*
++	 * Set ucsi->connector before enabling notifications. A connector
++	 * change event can be handled as soon as the notifications are
++	 * enabled below, and ucsi_connector_change() indexes into
++	 * ucsi->connector, so it must not be NULL at that point.
++	 */
++	ucsi->connector = connector;
 +
- 	urb->context = &completion;
- 	while (retval == 0 && iterations-- > 0) {
- 		init_completion(&completion);
+ 	/* Enable all supported notifications */
+ 	ntfy = ucsi_get_supported_notifications(ucsi);
+ 	command = UCSI_SET_NOTIFICATION_ENABLE | ntfy;
+@@ -1535,7 +1543,6 @@ static int ucsi_init(struct ucsi *ucsi)
+ 	if (ret < 0)
+ 		goto err_unregister;
+ 
+-	ucsi->connector = connector;
+ 	ucsi->ntfy = ntfy;
+ 
+ 	mutex_lock(&ucsi->ppm_lock);
+@@ -1549,6 +1556,7 @@ static int ucsi_init(struct ucsi *ucsi)
+ 	return 0;
+ 
+ err_unregister:
++	ucsi->connector = NULL;
+ 	for (con = connector; con->port; con++)
+ 		ucsi_unregister_port(con);
+ 	for (i = 0; i < ucsi->cap.num_connectors; i++)
 
 
