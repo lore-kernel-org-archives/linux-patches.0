@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380823;
-	b=qV5KI0d/1bJVcp5tmJTVXlO1wW6WyYcnYtYOLwalUuwGQGhrLrg4ofL12D5hCB4UF6YO
-	 nSANqPhLHFn5S9yIlDqUWsnPq76NsjA7JR4CNx5y6Q0/qPo63VClcFN1oHkRR64oyhGZH
-	 4RfhsgwKVFvqtZx9sHZ4f8W0krw9Bg3lf/Khmae/4k/fk+AiqPQ9wsMHWDQN58SlCsB7H
-	 6EBl5dDV9eVa8h6vLh0KgOPZuodvpMUCM2VuqiFVXr81BzHG+NjlEP4vQevermoTvHmZD
-	 j17DsJb4lQFPPET3/qKOI0f/o3xJqIG79c1Q4+NpmQDFBZoGKw68frReZbMj7tbiC8A==
+	t=1796380826;
+	b=d/r1KgflzFSXGURfalEUJzPuA2UmRFKr2U8fRK57ZEhgozJjvPpE9ihMdQGItsSJwVyy
+	 sBzPGKVIjejEstZ+fTrkZX3Cwd8+tOFEsQTv6Nb4ytqdsu9BxgDpGDAKiZ4RmIbKxI0B4
+	 E2/jA+7CRI+1MKHUyJz7dV/gISO1TFo/PJc0iyb0EYBCEjDaYJno4dt+VivVyghVumFhm
+	 U1hoQVEpCzirr2Lci5Qbam9wH8NLFr+FQ/TTpXBlwR665JFRz+6N570nXzxDrqV8mkSX3
+	 /cHknsAt2CSsdK6gr43uIIEZaEJfiu34Ehv1ThapM1Pqm6nztUfDWkP8iVF4w8j0IOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380826;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AVfnKyOkndycIJpKTGx8w0w5DdlvJCnDtu7noO9/afA=;
-	b=DFy1cKT7jy+ZhKM4plhFEFdnzW3H6GbDPJIaivjROJlLea3OOtnwESoBWFrEKq7c2T9l
-	 cHUWX1v+HLoewGvnAa8J2WCY7C/iPgzk+0eJ43YQ+HnovNMZ1aU0858KdpvgmoulBHwZR
-	 T5bJ2fdmjSdHxgsCIYLyHNnwnlmcqjT6n8LzeQfmNBm8naYIOgA8hHuTOHbnaCzVUgVSz
-	 sDqkbZx4q9vV2v0jzz/uQuOg/OPrIEzpdIVUhAS4zNPmnlfYM32QE357kOwE1KLMdtsUB
-	 lK0RSw4pA0pzP265PV0RZOEaaiZdSbfbx0OKepQ2FYuqaJ18xBeadOZ+bX+6BYl1lVQ==
+	bh=FoPQ312xew9dLFwm0s5eOpWcnnnudTXPKzJ8kzgjRPA=;
+	b=BwKK3HYLGNV2lH7bnDgv0tH6JnSNME9LB97QlSXCFQsWpxgpZwwARWm+eF7YP8dQ28Tn
+	 AVUZfDwNQk06RXyTCSaGRBuvSk5MQbECLHlKrQXyrcbsYCHLutmZj6TZDdxwaMgdHAp0Q
+	 nMsct0rFfam1ntH3nSL3xz/zHJrlx9oRNltVB2ZHdwGAQvyNqDQF1wWCxJAFqr5UKACH/
+	 Hse1wzIhMQbOzuOwRKGdPwr246YmkxArgH1QurvKnzYxKW1M8l1IT81ItAogsYGU0vEOF
+	 tjTiHl2M74TXIFI0uB0AuU4ITSFZ1q3+rVy5xCcKczlF+ZyBY0ylW1YnNkBxd+ciPog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MOEGCl3U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yOPTBcoQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9972C606A322;
-	Fri,  4 Dec 2026 10:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFCBE606A322;
+	Fri,  4 Dec 2026 10:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MOEGCl3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 129A71F000C2;
-	Fri,  4 Dec 2026 10:40:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yOPTBcoQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659381F000CE;
+	Fri,  4 Dec 2026 10:40:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380823;
-	bh=AVfnKyOkndycIJpKTGx8w0w5DdlvJCnDtu7noO9/afA=;
+	s=korg; t=1796380825;
+	bh=FoPQ312xew9dLFwm0s5eOpWcnnnudTXPKzJ8kzgjRPA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MOEGCl3U5QQxNw4fDnETKbv2dZOK/W2q11xJGamodf2ssnlOeCXMeZd9JKbWUrMB1
-	 T0A3lZIFw0lEBVQoj+FNwUe+8PvFb6M9wHjwwzBCeP2AsXD7LfJl5bAS1kfHKXGafw
-	 mLbigN2sQ15KWueUUmdYAE9W6alfn0jrml75oK00=
+	b=yOPTBcoQ6DfTqQ0PjGIUjZXgMLrlSR1n7/84KOME8DC73ukYbKPMGrSAmtMYaEASh
+	 Na+NVErblZogVYXBsObbDft2bocNuEoEiImP/G/jS1H7llP8XA1/eI/WGU4QWFsHnR
+	 FODEAZW8GVZntyo29+FsmkzeMTrFJRCjAJzx7r9s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Julius Bairaktaris <julius@bairaktaris.de>,
 	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Marc Herrero <marcht@proton.me>,
 	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 7.3 437/742] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
-Date: Fri,  4 Dec 2026 19:05:01 +0900
-Message-ID: <20261204100646.717563525@linuxfoundation.org>
+Subject: [PATCH 7.3 438/742] ASoC: qcom: q6apm-dai: reject compress rings larger than the DMA buffer
+Date: Fri,  4 Dec 2026 19:05:02 +0900
+Message-ID: <20261204100646.746861250@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,69 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marc Herrero <marcht@proton.me>
+From: Julius Bairaktaris <julius@bairaktaris.de>
 
-commit feb416ba626e95b12fc238587f8fee93cae66c9c upstream.
+commit 3857bc06e5a40c5ebb62917147375a811f010aa0 upstream.
 
-SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
-audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
-set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
-PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
-packed 3-byte words.
+q6apm_dai_compr_open() allocates a fixed 8 MiB DMA buffer, but
+q6apm_dai_compr_set_params() takes the ring size from the fragment size
+and count that userspace passes to SNDRV_COMPRESS_SET_PARAMS without
+checking it against that buffer. The compress core checks the geometry
+against the runtime buffer only for drivers without a copy callback.
+q6apm_compr_copy() places each write() at the stream position modulo the
+ring size, so a ring larger than the DMA buffer lets write() copy user
+data past its end, and after SNDRV_COMPRESS_NEXT_TRACK the copy starts at
+the next multiple of the fragment size.
 
-q6apm-dai advertises S24_LE, so with a topology that allows it on a
-playback front end the DSP walks the buffer with the wrong stride. On
-QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
+Reject a ring larger than the DMA buffer.
 
-  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
-  q6apm-lpass-dais ...: Failed to start APM port 113
-  remoteproc remoteproc0: crash detected in adsp: type fatal error
-
-Use the container size (32) for 24-bit data and keep bit_width = 24,
-alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
-playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
-WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
-48, 96 and 192 kHz.
-
-The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
-sign-extended into the top byte, as alsa-lib's conversions do.
-
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
+Fixes: c317d148a2b0 ("ASoC: q6dsp: q6apm-dai: Add mmap and copy compress DAI callbacks")
 Cc: stable@vger.kernel.org
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Marc Herrero <marcht@proton.me>
-Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
+Link: https://patch.msgid.link/20261111080624.244291-2-julius@bairaktaris.de
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/qcom/qdsp6/audioreach.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ sound/soc/qcom/qdsp6/q6apm-dai.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1212,7 +1212,12 @@ static int audioreach_pcm_set_media_form
- 	media_cfg->interleaved = module->interleave_type;
- 	media_cfg->num_channels = mcfg->num_channels;
- 	media_cfg->q_factor = mcfg->bit_width - 1;
--	media_cfg->bits_per_sample = mcfg->bit_width;
-+	/*
-+	 * bit_width is the number of valid bits in a sample, bits_per_sample
-+	 * the size of the container it is stored in. S24_LE keeps 24 valid
-+	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
-+	 */
-+	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 	/* Convert the physical mapping to a logical mapping of the channels */
- 	for (i = 0, j = 0; i < AR_PCM_MAX_NUM_CHANNEL && j < mcfg->num_channels; i++) {
- 		if (!mcfg->channel_map[i])
-@@ -1304,7 +1309,8 @@ static int audioreach_shmem_set_media_fo
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
--		cfg->bits_per_sample = mcfg->bit_width;
-+		/* S24_LE: 24 valid bits in a 32-bit container, see above */
-+		cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 		cfg->q_factor = mcfg->bit_width - 1;
- 		cfg->endianness = PCM_LITTLE_ENDIAN;
- 		cfg->num_channels = mcfg->num_channels;
+--- a/sound/soc/qcom/qdsp6/q6apm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
+@@ -827,6 +827,9 @@ static int q6apm_dai_compr_set_params(st
+ 	if (!pdata)
+ 		return -EINVAL;
+ 
++	if (runtime->buffer_size > prtd->dma_buffer.bytes)
++		return -EINVAL;
++
+ 	prtd->periods = runtime->fragments;
+ 	prtd->pcm_count = runtime->fragment_size;
+ 	prtd->pcm_size = runtime->fragments * runtime->fragment_size;
 
 
