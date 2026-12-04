@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385939;
-	b=4TdWkp37hwIymXreBHGHW/f0uj67hnegZjb1YQAG3hBQArQ8cWMnCXdP7x9vml4Dft79
-	 bLn7FSeGw14OXjX+YhxMCsGBuuzx89LvtqpXYIiyYLQnNebow0dmID9WfcoHAtQCvU02/
-	 dZdZX3Gl3plOsADQW3wUmMPrbVo/YNa5D8eOk5fvLoggOB4oqGHdHB60lHA3DLvd6nw4q
-	 faPjM2CMqsx+kgSrItvw0DW7axl9+byoWdMFfTUpFrEQRbqA+zkMZgQxLI+hywtXAHRfV
-	 +3p6/YSkKa2RzY8tJvUWJJUI00zpnBzFfbZyde13bQ3MsQS8xMwjh5oYxz7vdfAJdWw==
+	t=1796385941;
+	b=JbWWVzxTVaBpWCvZdrLfXK15bZ370Dto4QluDUz9JqlIRgAjpojoKHqaQxSAeyzzhzVe
+	 NZ9FdCq1mheJo9WxEdd6aU1AvMTPHx6AC7fOxNvV3+Ue18vyrWVCXciCKJDhN+ZgBXtIx
+	 eG7113t4BgVyjTucP96Djpb6Ie+WjgojYP9nQbSB0KcYb0uPeKHfmqKbLOdWXQStEYJ82
+	 iOoVrpiklKpuIm0StQwNqCpop8Z2nYZsqxEMkJvpNEhbbnAe1rTKAuMREJ7xHdCFqVOe7
+	 n/jTvlUuxNDCUdIGcgXGyecxg1VJF8/hYv+6Ke1NumWf1mDQoqRiWYJCwlNvtqHWehg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385941;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f1BBFR7H/0aQSx7+JgpodkJORdac6fYAmsI4vCLx/7k=;
-	b=JMUNkyfjuMLrTO7hbAuLJ4rq8Ip7Ssq7wV4uaMlGR2sR6lvazPvswae5S98l+3Dvnz2s
-	 qQjpeDcRbdXw2O5xuAs4+tkl8GFld/SWD0MdwNFuTt8oLlia+zGSW6EIddvt4fY6fM7op
-	 S7OjCGFk0ZAOrSDftzA3piZQ7SGBbeFJWbSpIqzkSoJUp/FBwDQYCzY8icHS5NAnbKQx/
-	 Pd+HlNn9yokSU8caybu1VVZYD9c7nMVvpeXMKtw8+07BAa6D1EWGYliNlq0cuMGTyBXR1
-	 l1vGezisNKHjaOwT6AgQQTIvix1dznMAjovxl+QWojKg1U1quICfkfZdr5+QmsPS+EQ==
+	bh=e/5Q6ORbpVGJ30RI+H/L45B/Fkeb9nVgSFd07c2KqaM=;
+	b=JiVfjLnST3WAm04HZTSth/CRefJeRdvYjLOh96s8su0ZgFtj4RVoLa43VAP7SRcROln1
+	 sT919C0flJz1f6cKPOLcHNQVoOcZIeRWzL9K36xxL3t33/4swmsKBB8un/HN9TW/XbGg0
+	 P5hZpO91Qtuh6OCEPqmsCWvwh838Gd8j3czYW5gIoS+LVJ2yVF8SPX/z2AdtUXSRU7xJ9
+	 V9c/H6PvRLER9yOQQ7vzwttEMN7x7dD3WlcRa2tFvER9sjITuDQgrs63tRpUNjLZ5E5Eg
+	 a5WS78VKSdfMhkRW/W9l4H3SpKC/ccfQ/oe/tNUKp4e5gJv/dfVlrFpKqTkEMrv17yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EzyQGsuG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BkSQIE/4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C96F606A322;
-	Fri,  4 Dec 2026 12:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2847B606A322;
+	Fri,  4 Dec 2026 12:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EzyQGsuG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650691F000CE;
-	Fri,  4 Dec 2026 12:05:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BkSQIE/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9D91F000C2;
+	Fri,  4 Dec 2026 12:05:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385938;
-	bh=f1BBFR7H/0aQSx7+JgpodkJORdac6fYAmsI4vCLx/7k=;
+	s=korg; t=1796385941;
+	bh=e/5Q6ORbpVGJ30RI+H/L45B/Fkeb9nVgSFd07c2KqaM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EzyQGsuG6le9BjcCgTbRs66B7u04UfPNm0ojRbxEaqzSXwKZyc1eO+VGJoPPYZKj5
-	 ioEdU3S7Ncurv4RlLeOHIcpOtZDRR/qH8DM2F71aO7s8cNuz4rFaE9TOn4wcXZQxDS
-	 KqcVZ+7ReT4mQxPqX9WB4MuJwOC1k5jKyWjvTVeU=
+	b=BkSQIE/4J7S31R4FT6Of/Cwwhi8W7zdL3HFYwcHWXdG6iNtS7zRvbDKlu+td5piT6
+	 aHjgbXdn2tPFAglrFcftLCjKGpfIVhMZngf+9etSxtZSf4TdlV3WYWw0LyYlPQXfRK
+	 1GAFgQVuitgGkZ4kTNBwjw7mG0rIyk6RbMqC4aL0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chuck Lever <cel@kernel.org>,
-	Tim Menninger <tmenninger@everpuredata.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com,
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Naman Gulati <namangulati@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0755/1167] xprtrdma: serialize unmap_sync with xprt_disconnect
-Date: Fri,  4 Dec 2026 19:03:02 +0900
-Message-ID: <20261204100721.735396490@linuxfoundation.org>
+Subject: [PATCH 6.6 0756/1167] net: wait for in-flight device unregistrations before netns dismantle
+Date: Fri,  4 Dec 2026 19:03:03 +0900
+Message-ID: <20261204100721.763766270@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,337 +71,160 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tim Menninger <tmenninger@everpuredata.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 1fa415883c37b02ff17acdd7977ed591d3d389ee ]
+[ Upstream commit c164a431a646983275d0076ff5b0e4c326fbc10b ]
 
-frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits
-for the matching CQE. This can race with rpcrdma_xprt_disconnect():
+A device can be unregistered by a context other than the cleanup_net()
+of its own netns, for instance a veth whose peer in another netns is
+deleted. If references on it are still held, it stays in
+netdev_wait_allrefs_any(), which rebroadcasts NETDEV_UNREGISTER every
+second.
 
-    1. frwr_unmap_sync() samples r_xprt->rx_ep
-    2. rpcrdma_xprt_disconnect() drains the QP
-    3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain
-    4. No CQE arrives, so wait_for_completion() blocks indefinitely
+Meanwhile its netns can be dismantled: default_device_exit_batch()
+only takes care of devices still listed in the netns, then pernet exit
+handlers free their state, and finally struct net is freed while the
+device still points to it.
 
-The hung task appears in the rpciod workqueue:
+The rebroadcasts then run notifiers against torn down pernet state, or
+freed memory. Three instances were reported so far:
 
-Workqueue: rpciod rpc_async_schedule [sunrpc]
-    wait_for_completion()
-    frwr_unmap_sync()
-    xprt_rdma_free()
-    xprt_release()
+ - netdev_genl_netdevice_event(): net->genl_sock is NULL [1]
+ - nh_netdev_event(): net->nexthop.devhash is NULL [2]
+ - nf_tables netdevice notifiers: use-after-free of the nftables
+   pernet storage [3]
 
-Serialize synchronous MR invalidation against QP teardown with
-rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds
-and submits the LOCAL_INV chain. Disconnect holds the write side across
-QP drain and resource teardown. Drop the read side before waiting so
-disconnect can drain the submitted Work Requests and deliver their CQEs.
+but any notifier using dev_net(dev) is affected, as is
+netdev_wait_allrefs_any() itself (__rtnl_net_lock(dev_net(dev)) with
+CONFIG_DEBUG_NET_SMALL_RTNL=y).
 
-Disconnect can reset a request while frwr_unmap_sync() waits for the
-read side. Recheck rl_registered after acquiring the rwsem and return
-without posting if the request has already been reset.
+This was prevented by rtnl_lock_unregistering() until I removed it
+in commit 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()"),
+considering only the loopback dependency, and missing the notifiers one.
 
-Move the synchronous invalidation completion from the final MR to the
-request, whose lifetime covers xprt_rdma_free(). This allows disconnect
-to destroy MRs after draining the QP while frwr_unmap_sync() is still
-waiting. On a post failure, call rpcrdma_force_disconnect() before
-dropping the read side so the endpoint is not dereferenced after
-disconnect can run.
+Restore a per-netns counter of devices sitting in netdev_run_todo(),
+and make default_device_exit_batch() wait for it to reach zero, after
+it has unregistered all devices of the dying netns(es). At this point
+no new unregistration can be started for these netns.
 
-frwr_unmap_async() runs inline from Receive completion processing.
-rpcrdma_xprt_drain() drains the Receive Queue before the Send Queue, so
-asynchronous LOCAL_INV Work Requests are submitted before Send Queue
-drain. frwr_unmap_sync(), however, runs from xprt_rdma_free() after the
-transport send lock has been released, so it is not ordered against
-disconnect.
+Unlike the old barrier, this only waits for devices of the netns being
+dismantled and runs after their own devices are gone.
 
-Tested on v7.4-rc1 under pNFS load with repeated data server restarts
-to provoke rapid QP disconnect/reconnect cycling. Without the fix, a
-hung task in frwr_unmap_sync() reproduced twice in six attempts. With
-the fix, no hang occurred across 200 cycles.
+Tested on a KASAN kernel with a debug-only hack holding a reference
+on a veth device for 5 seconds after its unregistration: a nexthop
+on the veth in netns X, delete its peer from init_net, then delete X.
+Without this patch, the nexthop_flush_dev() null-ptr-deref from [2]
+triggers. With it, no splat; netns churn and dismantle of a netns
+whose own device is held still work.
 
-Also observed on v6.8 and v6.18.34.
+[1] https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
+[2] https://lore.kernel.org/netdev/20261105114707.3030737-1-bsdhenrymartin@gmail.com/
+[3] https://lore.kernel.org/netdev/20261105114817.3033625-1-bsdhenrymartin@gmail.com/
 
-Fixes: e28ce90083f0 ("xprtrdma: kmalloc rpcrdma_ep separate from rpcrdma_xprt")
+Fixes: 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:opus-4-7
-Reviewed-by: Chuck Lever <cel@kernel.org>
-Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Reported-by: syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
+Reported-by: Henry Martin <bsdhenrymartin@gmail.com>
+Closes: https://lore.kernel.org/netdev/20261105114707.3030737-1-bsdhenrymartin@gmail.com/
+Closes: https://lore.kernel.org/netdev/20261105114817.3033625-1-bsdhenrymartin@gmail.com/
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Naman Gulati <namangulati@google.com>
+Link: https://patch.msgid.link/20261105144543.1624238-1-edumazet@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Reused the existing per-netns dev_unreg_count instead of adding dev_unreg_pending, and dropped the rtnl_net_flush_workqueue() call, which doesn't exist here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sunrpc/xprtrdma/frwr_ops.c  | 89 ++++++++++++++++++++-------------
- net/sunrpc/xprtrdma/transport.c |  2 +
- net/sunrpc/xprtrdma/verbs.c     | 16 ++++--
- net/sunrpc/xprtrdma/xprt_rdma.h | 10 +++-
- 4 files changed, 78 insertions(+), 39 deletions(-)
+ net/core/dev.c | 37 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 3 deletions(-)
 
-diff --git a/net/sunrpc/xprtrdma/frwr_ops.c b/net/sunrpc/xprtrdma/frwr_ops.c
-index a0d49580dcb87..b2db79f479296 100644
---- a/net/sunrpc/xprtrdma/frwr_ops.c
-+++ b/net/sunrpc/xprtrdma/frwr_ops.c
-@@ -27,13 +27,17 @@
- 
- /* Transport recovery
-  *
-- * frwr_map and frwr_unmap_* cannot run at the same time the transport
-- * connect worker is running. The connect worker holds the transport
-- * send lock, just as ->send_request does. This prevents frwr_map and
-- * the connect worker from running concurrently. When a connection is
-- * closed, the Receive completion queue is drained before the allowing
-- * the connect worker to get control. This prevents frwr_unmap and the
-- * connect worker from running concurrently.
-+ * frwr_map() is serialized with the connect worker by the transport
-+ * send lock.
-+ *
-+ * frwr_unmap_async() runs from Receive completion processing.
-+ * rpcrdma_xprt_drain() drains the Receive Queue before the Send Queue,
-+ * so asynchronous LOCAL_INV Work Requests are submitted before Send
-+ * Queue drain.
-+ *
-+ * frwr_unmap_sync() runs after the transport send lock is released.
-+ * rx_unmap_rwsem orders its LOCAL_INV submission before disconnect
-+ * drains the QP.
-  *
-  * When the underlying transport disconnects, MRs that are in flight
-  * are flushed and are likely unusable. Thus all MRs are destroyed.
-@@ -139,7 +143,6 @@ int frwr_mr_init(struct rpcrdma_xprt *r_xprt, struct rpcrdma_mr *mr)
- 	mr->mr_ibmr = frmr;
- 	mr->mr_device = NULL;
- 	INIT_LIST_HEAD(&mr->mr_list);
--	init_completion(&mr->mr_linv_done);
- 	frwr_cid_init(ep, mr);
- 
- 	sg_init_table(sg, depth);
-@@ -468,40 +471,60 @@ static void frwr_wc_localinv(struct ib_cq *cq, struct ib_wc *wc)
-  * @cq: completion queue
-  * @wc: WCE for a completed LocalInv WR
-  *
-- * Awaken anyone waiting for an MR to finish being fenced.
-+ * Wake frwr_unmap_sync() after the final LOCAL_INV completion.
-  */
- static void frwr_wc_localinv_wake(struct ib_cq *cq, struct ib_wc *wc)
- {
- 	struct ib_cqe *cqe = wc->wr_cqe;
- 	struct rpcrdma_mr *mr = container_of(cqe, struct rpcrdma_mr, mr_cqe);
-+	struct rpcrdma_req *req = mr->mr_req;
- 
- 	/* WARNING: Only wr_cqe and status are reliable at this point */
- 	trace_xprtrdma_wc_li_wake(wc, &mr->mr_cid);
- 	frwr_mr_done(wc, mr);
--	complete(&mr->mr_linv_done);
-+	complete(&req->rl_linv_done);
- 
- 	rpcrdma_flush_disconnect(cq->cq_context, wc);
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 95beb4b402d0c..bc92801822a4c 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -9837,6 +9837,13 @@ static void net_set_todo(struct net_device *dev)
+ 	atomic_inc(&dev_net(dev)->dev_unreg_count);
  }
  
- /**
-- * frwr_unmap_sync - invalidate memory regions that were registered for @req
-+ * frwr_unmap_sync - synchronously invalidate MRs registered for @req
-  * @r_xprt: controlling transport instance
-- * @req: rpcrdma_req with a non-empty list of MRs to process
-+ * @req: request whose registered MRs are to be invalidated
-  *
-- * Sleeps until it is safe for the host CPU to access the previously mapped
-- * memory regions. This guarantees that registered MRs are properly fenced
-- * from the server before the RPC consumer accesses the data in them. It
-- * also ensures proper Send flow control: waking the next RPC waits until
-- * this RPC has relinquished all its Send Queue entries.
-+ * If @req still owns registered MRs after synchronizing with transport
-+ * disconnect, post a chain of LOCAL_INV Work Requests and wait for the
-+ * final completion. On successful completion, this fences the mapped
-+ * regions from remote access and preserves Send Queue flow control.
-+ *
-+ * A concurrent disconnect can reset @req while this function waits for
-+ * the read side. In that case the MRs have already been released and no
-+ * LOCAL_INV Work Requests are posted.
-+ *
-+ * Context: Process context. Takes and releases
-+ *	    @r_xprt->rx_unmap_rwsem for read. May sleep.
-  */
- void frwr_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
- {
- 	struct ib_send_wr *first, **prev, *last;
--	struct rpcrdma_ep *ep = r_xprt->rx_ep;
- 	const struct ib_send_wr *bad_wr;
-+	struct rpcrdma_ep *ep;
- 	struct rpcrdma_mr *mr;
- 	int rc;
- 
-+	/* serialize against rpcrdma_xprt_disconnect() */
-+	down_read(&r_xprt->rx_unmap_rwsem);
++/* Paired with net_set_todo(). @net must not be used after this call. */
++static void net_unreg_done(struct net *net)
++{
++	if (atomic_dec_and_test(&net->dev_unreg_count))
++		wake_up(&netdev_unregistering_wq);
++}
 +
-+	/*
-+	 * Disconnect can reset this request while we wait for the read side.
-+	 * Recheck rl_registered in case rx_ep now refers to a new connection.
-+	 */
-+	ep = r_xprt->rx_ep;
-+	if (!ep || list_empty(&req->rl_registered)) {
-+		up_read(&r_xprt->rx_unmap_rwsem);
-+		return;
+ static netdev_features_t netdev_sync_upper_features(struct net_device *lower,
+ 	struct net_device *upper, netdev_features_t features)
+ {
+@@ -10695,6 +10702,7 @@ void netdev_run_todo(void)
+ 		if (unlikely(dev->reg_state != NETREG_UNREGISTERING)) {
+ 			netdev_WARN(dev, "run_todo but not unregistering\n");
+ 			list_del(&dev->todo_list);
++			net_unreg_done(dev_net(dev));
+ 			continue;
+ 		}
+ 
+@@ -10705,8 +10713,11 @@ void netdev_run_todo(void)
+ 	}
+ 
+ 	while (!list_empty(&list)) {
++		struct net *net;
++
+ 		dev = netdev_wait_allrefs_any(&list);
+ 		list_del(&dev->todo_list);
++		net = dev_net(dev);
+ 
+ 		/* paranoia */
+ 		BUG_ON(netdev_refcnt_read(dev) != 1);
+@@ -10721,11 +10732,10 @@ void netdev_run_todo(void)
+ 		if (dev->needs_free_netdev)
+ 			free_netdev(dev);
+ 
+-		if (atomic_dec_and_test(&dev_net(dev)->dev_unreg_count))
+-			wake_up(&netdev_unregistering_wq);
+-
+ 		/* Free network device */
+ 		kobject_put(&dev->dev.kobj);
++
++		net_unreg_done(net);
+ 	}
+ }
+ 
+@@ -11913,6 +11923,17 @@ static void __net_exit default_device_exit_net(struct net *net)
+ 	}
+ }
+ 
++static bool __net_exit netns_dev_unreg_pending(const struct list_head *net_list)
++{
++	struct net *net;
++
++	list_for_each_entry(net, net_list, exit_list) {
++		if (atomic_read(&net->dev_unreg_count))
++			return true;
 +	}
++	return false;
++}
 +
- 	/* ORDER: Invalidate all of the MRs first
- 	 *
- 	 * Chain the LOCAL_INV Work Requests and post them with
-@@ -528,37 +551,35 @@ void frwr_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
- 		prev = &last->next;
- 	} while ((mr = rpcrdma_mr_pop(&req->rl_registered)));
- 
--	mr = container_of(last, struct rpcrdma_mr, mr_invwr);
--
- 	/* Strong send queue ordering guarantees that when the
- 	 * last WR in the chain completes, all WRs in the chain
- 	 * are complete.
- 	 */
- 	last->wr_cqe->done = frwr_wc_localinv_wake;
--	reinit_completion(&mr->mr_linv_done);
-+	reinit_completion(&req->rl_linv_done);
- 
--	/* Transport disconnect drains the receive CQ before it
--	 * replaces the QP. The RPC reply handler won't call us
--	 * unless re_id->qp is a valid pointer.
-+	/*
-+	 * The read side prevents disconnect from draining this QP until the
-+	 * LOCAL_INV chain has been submitted.
- 	 */
- 	bad_wr = NULL;
- 	rc = ib_post_send(ep->re_id->qp, first, &bad_wr);
-+	if (rc) {
-+		/* On error, the MRs get destroyed once the QP has drained. */
-+		trace_xprtrdma_post_linv_err(req, rc);
-+
-+		/* Force a connection loss to ensure complete recovery.
-+		 */
-+		rpcrdma_force_disconnect(ep);
-+	}
-+	up_read(&r_xprt->rx_unmap_rwsem);
- 
- 	/* The final LOCAL_INV WR in the chain is supposed to
- 	 * do the wake. If it was never posted, the wake will
- 	 * not happen, so don't wait in that case.
- 	 */
- 	if (bad_wr != first)
--		wait_for_completion(&mr->mr_linv_done);
--	if (!rc)
--		return;
--
--	/* On error, the MRs get destroyed once the QP has drained. */
--	trace_xprtrdma_post_linv_err(req, rc);
--
--	/* Force a connection loss to ensure complete recovery.
--	 */
--	rpcrdma_force_disconnect(ep);
-+		wait_for_completion(&req->rl_linv_done);
- }
- 
- /**
-diff --git a/net/sunrpc/xprtrdma/transport.c b/net/sunrpc/xprtrdma/transport.c
-index 9f46c80dba6e8..9003cec764d28 100644
---- a/net/sunrpc/xprtrdma/transport.c
-+++ b/net/sunrpc/xprtrdma/transport.c
-@@ -365,6 +365,8 @@ xprt_setup_rdma(struct xprt_create *args)
- 	INIT_DELAYED_WORK(&new_xprt->rx_connect_worker,
- 			  xprt_rdma_connect_worker);
- 
-+	init_rwsem(&new_xprt->rx_unmap_rwsem);
-+
- 	xprt->max_payload = RPCRDMA_MAX_DATA_SEGS << PAGE_SHIFT;
- 
- 	return xprt;
-diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
-index 81ed76504da02..056c3c7f6efe8 100644
---- a/net/sunrpc/xprtrdma/verbs.c
-+++ b/net/sunrpc/xprtrdma/verbs.c
-@@ -568,20 +568,24 @@ int rpcrdma_xprt_connect(struct rpcrdma_xprt *r_xprt)
-  * rpcrdma_xprt_disconnect - Disconnect underlying transport
-  * @r_xprt: controlling transport instance
-  *
-- * Caller serializes. Either the transport send lock is held,
-- * or we're being called to destroy the transport.
-+ * Context: Caller serializes. Either the transport send lock is held,
-+ *	    or the transport is being destroyed. Takes and releases
-+ *	    @r_xprt->rx_unmap_rwsem for write. May sleep.
-  *
-  * On return, @r_xprt is completely divested of all hardware
-  * resources and prepared for the next ->connect operation.
-  */
- void rpcrdma_xprt_disconnect(struct rpcrdma_xprt *r_xprt)
+ static void __net_exit default_device_exit_batch(struct list_head *net_list)
  {
--	struct rpcrdma_ep *ep = r_xprt->rx_ep;
-+	struct rpcrdma_ep *ep;
- 	struct rdma_cm_id *id;
- 	int rc;
- 
-+	down_write(&r_xprt->rx_unmap_rwsem);
+ 	/* At exit all network devices most be removed from a network
+@@ -11940,6 +11961,16 @@ static void __net_exit default_device_exit_batch(struct list_head *net_list)
+ 	}
+ 	unregister_netdevice_many(&dev_kill_list);
+ 	rtnl_unlock();
 +
-+	ep = r_xprt->rx_ep;
- 	if (!ep)
--		return;
-+		goto out_unlock;
- 
- 	/* Prevent teardown-generated events from requesting another close. */
- 	atomic_xchg(&ep->re_force_disconnect, 1);
-@@ -600,6 +604,9 @@ void rpcrdma_xprt_disconnect(struct rpcrdma_xprt *r_xprt)
- 		rdma_destroy_id(id);
- 
- 	r_xprt->rx_ep = NULL;
-+
-+out_unlock:
-+	up_write(&r_xprt->rx_unmap_rwsem);
++	/* Devices of these netns unregistered from another context
++	 * (e.g. a veth whose peer was deleted) can still be waiting
++	 * in netdev_run_todo() for their last references, while
++	 * NETDEV_UNREGISTER is rebroadcast for them. Wait for them
++	 * before pernet exit handlers tear down the state used by
++	 * netdevice notifiers, and before the netns is freed.
++	 * No new unregistration can start: all devices are unlisted.
++	 */
++	wait_event(netdev_unregistering_wq, !netns_dev_unreg_pending(net_list));
  }
  
- /* Fixed-size circular FIFO queue. This implementation is wait-free and
-@@ -908,6 +915,7 @@ struct rpcrdma_req *rpcrdma_req_create(struct rpcrdma_xprt *r_xprt,
- 
- 	INIT_LIST_HEAD(&req->rl_free_mrs);
- 	INIT_LIST_HEAD(&req->rl_registered);
-+	init_completion(&req->rl_linv_done);
- 	spin_lock(&buffer->rb_lock);
- 	list_add(&req->rl_all, &buffer->rb_allreqs);
- 	spin_unlock(&buffer->rb_lock);
-diff --git a/net/sunrpc/xprtrdma/xprt_rdma.h b/net/sunrpc/xprtrdma/xprt_rdma.h
-index c78734e93c717..b54e3d208b88c 100644
---- a/net/sunrpc/xprtrdma/xprt_rdma.h
-+++ b/net/sunrpc/xprtrdma/xprt_rdma.h
-@@ -46,6 +46,7 @@
- #include <linux/spinlock.h> 		/* spinlock_t, etc */
- #include <linux/atomic.h>		/* atomic_t, etc */
- #include <linux/kref.h>			/* struct kref */
-+#include <linux/rwsem.h>		/* struct rw_semaphore */
- #include <linux/workqueue.h>		/* struct work_struct */
- #include <linux/llist.h>
- 
-@@ -246,7 +247,6 @@ struct rpcrdma_mr {
- 	int			mr_nents;
- 	enum dma_data_direction	mr_dir;
- 	struct ib_cqe		mr_cqe;
--	struct completion	mr_linv_done;
- 	union {
- 		struct ib_reg_wr	mr_regwr;
- 		struct ib_send_wr	mr_invwr;
-@@ -329,6 +329,7 @@ struct rpcrdma_req {
- 	struct list_head	rl_free_mrs;
- 	struct list_head	rl_registered;
- 	struct rpcrdma_mr_seg	rl_segments[RPCRDMA_MAX_SEGS];
-+	struct completion	rl_linv_done;
- };
- 
- static inline struct rpcrdma_req *
-@@ -430,6 +431,13 @@ struct rpcrdma_xprt {
- 	struct delayed_work	rx_connect_worker;
- 	struct rpc_timeout	rx_timeout;
- 	struct rpcrdma_stats	rx_stats;
-+
-+	/*
-+	 * Orders frwr_unmap_sync()'s LOCAL_INV submission ahead of the
-+	 * QP drain. Disconnect holds the write side across the drain
-+	 * and resource teardown.
-+	 */
-+	struct rw_semaphore	rx_unmap_rwsem;
- };
- 
- #define rpcx_to_rdmax(x) container_of(x, struct rpcrdma_xprt, rx_xprt)
+ static struct pernet_operations __net_initdata default_device_ops = {
 -- 
 2.53.0
 
