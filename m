@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380248;
-	b=bi2P8EKfkkCwUBZXYFxaDMc1REJiouC1oZjZW7iAFU6iHIYddryEZ1LnHxfsGsQEnWOV
-	 2McnPdWSXbPIGIcfa9UOuoMnFR1c/zCLHLLdzzXMCTr0VEr3ufFP+DdVbqjKtRkGRVvc9
-	 Z+DpBYYwwJN/fGZXcpGBbIKirkg1Mac9CudB3OccdKksekN+tn3g1mg9tW+WWHuSt9geu
-	 hmwJbSB7QKWyX6//EZ4LEU4YkYBl+LL5LA6TXDfEEMmvCDTO+i5xC5WDQXycAew6soXve
-	 Ee1lJSb3gE5k+G/atWVi2CFNp8gzaCoWx0Z4KqKImZKK2ERUB7CYPk/ua7/NuESBHkA==
+	t=1796380250;
+	b=rVOZRl22eweDhRAbFGZKFTozTULBwKX5xtq9QuG5/F6YUqV4TyTk7I0uTdb0jN2JCa5A
+	 gekdUtpnK4FvOuZh7RUNrGAtXMwhV37PWbgfr4a6xSdhODAa8a/xDTanLxg8G+5tMepPw
+	 Ku39JAclmditgBG29YgWqGK0OK1FTVaFkBTfO2axJnuNpv6k+paIuA1N9IrOqs2yFxUEk
+	 s0B51ZSh7xBp42g/wBclhzvku2SniGTsGeF85K566gg61F+HF99caASvkYBakvfOMiYhe
+	 cS5CDe8sW+EpkAefpOrwfeNNdDABcapgPrBfvVzqbH9EyMSeyTeYGiXThSpQYcaSDTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380250;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4iwmonM3jp7MDgIdBedGFkxuixvHKwLmZ3EaoII5Ul4=;
-	b=K0XPQ5g7g/KbEkaL+dWJfoTv3+jnKCYEOyn4n4ct1ycPXavB4MzRVPcHgGsLZJ7/Grv0
-	 wc95w5PpaP/IHyRPU/mrz/fx4T6kFN+PH2S1zqU9JMLd2Fbwjtsi54PsO6mVaNVuviH7P
-	 L7Gt0fDBNSF/pZZf+G1aFNWEjuw9tZk0UP3vQpktT30NdOnnvvvNp5iI7LOJWKVkKZLSq
-	 Q7xnBbufiohLBy1OyaImqrdCSQUOPz73AZxdVaptxwUpvV9l5kNbpWHJmaHEMcpv53Ifo
-	 WxXjK54Wwf8yLyqOzieh9DyaWF/KZwO9ui9pWT7wjKMtRuLRZzVxMOudzn9XmdKwk9A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=de8OoEvw4ZWM0XrKefHAXB8UJXgSrLuuYwSXwgZQ9SY=;
+	b=B/eYrTfLaNxQGur4tzA4IZP5suDsnonCcGAdVPjBqgLysEU8j6ypkG+NsGOTwYR4dQWn
+	 S+P6VptKJHTDW1Alyr4fkWTkLpssdpAvqwEvX9Qpj+c8c+01Y5IocjGWOaibiEH3NsyR6
+	 kHAmUBbDiycobiWwX8ov79ABJfUX0IUOkEFmw7PsMKdoFXasccvEL/FcpDC8NLtPL1R7r
+	 I2pygqaXDGbznWZe4yZLbi5sNq5We+VhoRW4M1m7kJXQxSINHspU2caaE+I1ZneeEGulp
+	 o7gjZyCKTNBiCo9Ta6AE/YZs7DNZaB6hr4hC+dWPYkGFAJzotqmM4SIAEmOCe/E4q/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pBfyc6zg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="U/4uumxs";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE14606A322;
-	Fri,  4 Dec 2026 10:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BDE606A32F;
+	Fri,  4 Dec 2026 10:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pBfyc6zg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A2F1F00935;
-	Fri,  4 Dec 2026 10:30:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U/4uumxs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056B71F00897;
+	Fri,  4 Dec 2026 10:30:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380248;
-	bh=4iwmonM3jp7MDgIdBedGFkxuixvHKwLmZ3EaoII5Ul4=;
+	s=korg; t=1796380250;
+	bh=de8OoEvw4ZWM0XrKefHAXB8UJXgSrLuuYwSXwgZQ9SY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pBfyc6zgdY7RAa2r9NGH7V9dfJ7nd8s5mJGnQbiOs4pcFt/p579zKVcpnPeJgPraZ
-	 e5rm3YlIegzk5jJleuRHAz31uJWLTMXqeoANGEMzxycg92/vmTI2RsGHo9k01UUt2A
-	 +JKNpgJiXTuZXFU2xn5r68v7wD2yAzDO8YTNklWo=
+	b=U/4uumxslUS5clbNC3ra+Q79+dmBqn1f+JCtWAvX3dSccNnMYhjab5fr2gR85S83Q
+	 9Cpye09RwNiD6vDngKbUVn+zhmkkfPT/0T8gBP8IFrsaOSPTnq5sb4L/8B9da0ZU2G
+	 X+llzsfghYi66FKcGsMjxfK/osWB/uo6sHudtLus=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Dave Airlie <airlied@redhat.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Marco Elver <elver@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 192/742] ttm/pool: Dont leak LRU list on shutdown
-Date: Fri,  4 Dec 2026 19:00:56 +0900
-Message-ID: <20261204100640.181248846@linuxfoundation.org>
+Subject: [PATCH 7.3 193/742] bit_spinlock: Fix the __bitlock() macro definition
+Date: Fri,  4 Dec 2026 19:00:57 +0900
+Message-ID: <20261204100640.206533087@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,45 +64,46 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ian Forbes <ian.forbes@broadcom.com>
+From: Bart Van Assche <bvanassche@acm.org>
 
-[ Upstream commit 5ffdc8f8361387a1b11553e5c95cd589c67a51f2 ]
+[ Upstream commit af1a4ab4bf3bcb969ad5ee9e7fca1d23703adf32 ]
 
-TTM pool was changed from a regular list to an lru list in the
-referenced fixes commit. list_lru_init allocates state and it needs to
-be freed unlike a simple list.
+Surround the 'bitnum' argument and the entire __bitlock() macro expansion
+with parentheses because 'bitnum' could be an expression that includes an
+operator with a lower precedence than the addition operator (e.g. the
+exclusive-or operator) and to prevent operator precedence issues in
+callers.
 
-Found using the igt@core_hotunplug and kmemleak.
-
-Fixes: 444e2a19d7fd ("ttm/pool: port to list_lru. (v2)")
-Signed-off-by: Ian Forbes <ian.forbes@broadcom.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20260527202018.1223912-1-ian.forbes@broadcom.com
+Fixes: eb7d96a13bf4 ("bit_spinlock: Support Clang's context analysis")
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Acked-by: Marco Elver <elver@google.com>
+Link: https://patch.msgid.link/38cdec9322fa710f84c018e0b318894c6234c411.1795043161.git.bvanassche@acm.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 1 +
- 1 file changed, 1 insertion(+)
+ include/linux/bit_spinlock.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 1bf37023fed66..0076594b00683 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -421,6 +421,7 @@ static void ttm_pool_type_fini(struct ttm_pool_type *pt)
+diff --git a/include/linux/bit_spinlock.h b/include/linux/bit_spinlock.h
+index 7869a6e59b6a6..c31d4f4d09ee4 100644
+--- a/include/linux/bit_spinlock.h
++++ b/include/linux/bit_spinlock.h
+@@ -17,7 +17,7 @@
+  * static analysis can use.
+  */
+ context_lock_struct(__context_bitlock) { };
+-#define __bitlock(bitnum, addr) (struct __context_bitlock *)(bitnum + (addr))
++#define __bitlock(bitnum, addr) ((struct __context_bitlock *)((bitnum) + (addr)))
  
- 	list_lru_walk(&pt->pages, pool_move_to_dispose_list, &dispose, LONG_MAX);
- 	ttm_pool_dispose_list(pt, &dispose);
-+	list_lru_destroy(&pt->pages);
- }
- 
- /* Return the pool_type to use for the given caching and order */
+ /*
+  *  bit-based spin_lock()
 -- 
 2.53.0
 
