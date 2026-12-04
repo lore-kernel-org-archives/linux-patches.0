@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383144;
-	b=nJF5y4DIZoxFVmzltBu7oU21CrP2A49XKa7uwoE3i4kwg3LLtqrhdus8+T2ixd1kIJ9Z
-	 erhi0gZ711sxoXh8GSS9tqigw49rtDDoLI19rNe3NCSTlgpxKyucmbH68gIsCxalYnAsG
-	 Zch0d7iUQAG9uS0RvC1fJW6bPWBJZqZsoCIlM+n0e7ckfxbCY9uQUhcPPxPa+dNxBQyMM
-	 EERA7B25DR4CdEhAONATpCRXTIrYECtFv1obHJLd10s9W2FleXho6V7c6pRJjUdAuKKCC
-	 bXnFcbrNr2Ry+0OJafty7P5uPl9h0Dcz0PF/RluY1PxnCgTFV5hBAQ/K2DAaCPWt/5Q==
+	t=1796383146;
+	b=bcZQGitriH/2Dz2mV/iqtI1ezQgpS7CYqld2pdLa9/FaW0m/AEeo/aS+yqLaukTqKtzh
+	 sEJ+Ihg8nqOQ93UtMvoA18tAxwExE3m4NGRuMB1zQ25sv9W/CxXxplA/o7fHV7UBLpJmq
+	 b/ekHvazL96jK3dIx2wSzC6LTwGD2p2HriykpGKzqbJQlccn117tB9opw5/m4YfQueF1K
+	 mhn6KzHovbiq9+W4smQRXp77wdBW/y851goekWzChajn4eXgfRCglE6x+evAQvhxp6qh1
+	 XJrjTlc/rF32KAzSZZLQCcuGXQc2KRpx6cBLj0t4LFBLT10aMSJo47t/QHV7ZDw1vgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383146;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FdklYo9Siy3pgQGQLpNYbguwiRYDMsN6mk8P3Zrv/FU=;
-	b=YgIcva7q5Ey4kSuZqYzcJWHC/lcA7HNI5rNRpUVK/WiXCcYtXEa2lBMP41VXwC0RV6+4
-	 HJodemzsPUAdUX4iAU8scyoB15UD3Bkk7FmHLsCbQJeclbYG9oyZkDe9fwp20f+IsIMBo
-	 RBiTn5L2zfRQDTumIo6zUNVTp4eLdnJnJIt5hpVN+QTfA5o5xO37WYR+iW/XFfQNOdOlT
-	 MXUu89RAZ1Of20CYRn9Dd9+nJPT/KwjOCYH1BvCls2CdwCYlbvMXHv3hnOutXgTJ0PG3k
-	 IhfWv8tVGtK4kO2kHNORoptvH+TF7ztaK8Ner9WDjfn1tn9wOlGGNIzyUTYWh5gS6Sw==
+	bh=W3iRpjIWWAHzEj6iE85kAjt/RPY6OoLg+KlypcORq6g=;
+	b=SKwnfYYb+HfupMPyhTHMu18FCcFTFXUZgqIJpXymMMuPiuyUgpb3wpBxtIckyliCqbxG
+	 s1ljdWgrkF4p8p4aZTV+Rr9wM3F3sbI7hqiuCE6QU68+uGWxulgf5nOKhpyFscq6RaNCQ
+	 klZwFiPUJ0KzWvh6JgJ8yOXMGPbLdR3uLl4sMTdjX23DQ1jt8pk9d/hlWAHA3gEefZrfe
+	 oUBHxL3FgIOtX0v6VSM+1dbhKhTsZSr6JAXs0bkbl6BKhhflOJPm4sMhCxuaV0AXZ2Z4u
+	 nupkaSsTWVymc4FgpQ8CFUGM7sCGmRbLnzHaPe2tAZlFNMq+1iAWIpKJ0oDgRqka74w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jgExwKt2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cQNOLc7I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56950606A337;
-	Fri,  4 Dec 2026 11:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F77F606A33C;
+	Fri,  4 Dec 2026 11:19:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jgExwKt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F071F00897;
-	Fri,  4 Dec 2026 11:19:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cQNOLc7I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08F31F000C2;
+	Fri,  4 Dec 2026 11:19:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383144;
-	bh=FdklYo9Siy3pgQGQLpNYbguwiRYDMsN6mk8P3Zrv/FU=;
+	s=korg; t=1796383146;
+	bh=W3iRpjIWWAHzEj6iE85kAjt/RPY6OoLg+KlypcORq6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jgExwKt2RuE/5Ro+4hIAmOPSDqVtuDqLl71e5bCKADIzsfg/5EFuMawiUGgHsiKmA
-	 HwmMU5KJE8w38/RbEN5G+qxBvn/cOoz3fyBvfhMVGB5L1NuUR4AiLA6dwyGlVfrL17
-	 eVcEegj5J1Iy1yCJHMXL/2fiKrwDXmaFO1l0+RPs=
+	b=cQNOLc7IFE/SU5IrdFMShSmyGEZgfPdMTggfZ4cWXpyUzbmF4UK+q8UBBi5hiZ5Zw
+	 o3TNF+dchGIUfYXKG+3Ns53AqmQJAesryEARal2YgcKJRibMvkKl9+3/ZAnx3qxX6v
+	 hym+wCdFylyYGGTQe01fFSvs0hy1wCarSzi0Qny0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dan Carpenter <dan.carpenter@linaro.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Steve French <stfrench@microsoft.com>,
+	liuyong <pkfxxxing@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 102/555] smb/client: Prevent error pointer dereference
-Date: Fri,  4 Dec 2026 19:02:25 +0900
-Message-ID: <20261204100611.305882999@linuxfoundation.org>
+Subject: [PATCH 6.12 103/555] smb: client: validate descriptor headers before query result allocation
+Date: Fri,  4 Dec 2026 19:02:26 +0900
+Message-ID: <20261204100611.345240613@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,47 +69,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dan Carpenter <dan.carpenter@linaro.org>
+From: liuyong <pkfxxxing@gmail.com>
 
-[ Upstream commit 7a2158b73c36903e8822dae5442c27d6d0e1014b ]
+[ Upstream commit ffb59029c0d52bf76fdd2678f5d6fd13e26220dd ]
 
-The cifs_sb_tlink() function can return error pointers, but this code
-dereferences it before checking for error pointers.  Re-order the code
-to fix that.
+query_info() uses the server's returned length instead of the caller's
+minimum when a dynamic result is requested. A zero-length ACL response
+can therefore return ZERO_SIZE_PTR to id_mode_to_cifs_acl(), whose
+ownership-change path reads dacloffset before checking the header size.
+A KASAN-enabled test shows a read at address 0x20 and a kernel Oops.
 
-Fixes: 0f9b6b045bb2 ("fs/smb/client: implement chmod() for SMB3 POSIX Extensions")
-Signed-off-by: Dan Carpenter <dan.carpenter@linaro.org>
-Reviewed-by: Bharath SM <bharathsm@microsoft.com>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-Stable-dep-of: ffb59029c0d5 ("smb: client: validate descriptor headers before query result allocation")
+Validate the returned range and the caller's minimum before allocating
+the dynamic result. Keep the reported length zero if validation fails.
+
+Use the security descriptor header size as the minimum in SMB2_query_acl().
+DACL-only and SACL-only xattr queries do not require owner and group SIDs,
+so enforcing MIN_SEC_DESC_LEN would reject short descriptors that these
+queries could previously return. The rewrite paths validate the required
+owner/group SIDs and DACL separately before using their contents.
+
+These issues were discovered and fixed by Qihoo 360's Tulongfeng
+multi-agent system.
+
+Fixes: 9ee2afe5207b ("cifs: prevent copying past input buffer boundaries")
+Cc: stable@vger.kernel.org
+Signed-off-by: liuyong <pkfxxxing@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsacl.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/smb/client/cifsacl.h | 14 --------------
+ fs/smb/client/smb2pdu.c | 11 ++++++++++-
+ 2 files changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index eace735190c63..49ef75c4d35a5 100644
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -1734,14 +1734,16 @@ id_mode_to_cifs_acl(struct inode *inode, const char *path, __u64 *pnmode,
- 	struct smb_ntsd *pntsd = NULL; /* acl obtained from server */
- 	struct smb_ntsd *pnntsd = NULL; /* modified acl to be sent to server */
- 	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
--	struct tcon_link *tlink = cifs_sb_tlink(cifs_sb);
-+	struct tcon_link *tlink;
- 	struct smb_version_operations *ops;
- 	bool mode_from_sid, id_from_sid;
--	bool posix = tlink_tcon(tlink)->posix_extensions;
- 	const u32 info = 0;
-+	bool posix;
+diff --git a/fs/smb/client/cifsacl.h b/fs/smb/client/cifsacl.h
+index 31b51a8fc2561..ebc1b7c08c6ad 100644
+--- a/fs/smb/client/cifsacl.h
++++ b/fs/smb/client/cifsacl.h
+@@ -93,18 +93,4 @@ struct owner_group_sids {
+ 	struct owner_sid group;
+ } __packed;
  
-+	tlink = cifs_sb_tlink(cifs_sb);
- 	if (IS_ERR(tlink))
- 		return PTR_ERR(tlink);
-+	posix = tlink_tcon(tlink)->posix_extensions;
+-/*
+- * Minimum security identifier can be one for system defined Users
+- * and Groups such as NULL SID and World or Built-in accounts such
+- * as Administrator and Guest and consists of
+- * Revision + Num (Sub)Auths + Authority + Domain (one Subauthority)
+- */
+-#define MIN_SID_LEN  (1 + 1 + 6 + 4) /* in bytes */
+-
+-/*
+- * Minimum security descriptor can be one without any SACL and DACL and can
+- * consist of revision, type, and two sids of minimum size for owner and group
+- */
+-#define MIN_SEC_DESC_LEN  (sizeof(struct smb_ntsd) + (2 * MIN_SID_LEN))
+-
+ #endif /* _CIFSACL_H */
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index a92226e3e6e9b..8bbeaa106287c 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -3931,6 +3931,14 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
+ 				ses->Suid, info_class, (__u32)info_type);
  
- 	ops = tlink_tcon(tlink)->ses->server->ops;
+ 	if (dlen) {
++		rc = smb2_validate_iov(le16_to_cpu(rsp->OutputBufferOffset),
++				       le32_to_cpu(rsp->OutputBufferLength),
++				       &rsp_iov, min_len);
++		if (rc) {
++			*dlen = 0;
++			goto qinf_exit;
++		}
++
+ 		*dlen = le32_to_cpu(rsp->OutputBufferLength);
+ 		if (!*data) {
+ 			*data = kmalloc(*dlen, GFP_KERNEL);
+@@ -4004,7 +4012,8 @@ SMB2_query_acl(const unsigned int xid, struct cifs_tcon *tcon,
  
+ 	return query_info(xid, tcon, persistent_fid, volatile_fid,
+ 			  0, SMB2_O_INFO_SECURITY, additional_info,
+-			  SMB2_MAX_BUFFER_SIZE, MIN_SEC_DESC_LEN, data, plen);
++			  SMB2_MAX_BUFFER_SIZE, sizeof(struct smb_ntsd),
++			  data, plen);
+ }
+ 
+ int
 -- 
 2.53.0
 
