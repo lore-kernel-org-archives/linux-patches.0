@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385862;
-	b=dbYgsD9VabbX92vhwF1dT4LN9eo8qTaMpKwoC5qKHDN389SEMxZxh5o1d2juTvrUzC+C
-	 /9Hm8f8LdvPXlii4bj0hDSNngftvGeb9a10ObnavtRbSfRNDstDHn2VQdOkeXu3li0Gs2
-	 EuWlWeVFVB0aMqW8DxHa41K1MoFY1U0v/EBgb3KSYkxV6KsxBK3Gqt0M0cN3KO58dQOj5
-	 zHj5JzrwPGm+8XCs4PNEuRY67T29QbIyhQ6osqAF2TEKzi1vLeHNo6AmnSA/00A3Ok48j
-	 wQtq2w63E8z+Nh9SN1rNGWLdI/WT7f1fpvP5fCxEsPnlnnOhn8BGrGoH+snaoX5RwrQ==
+	t=1796385864;
+	b=hOeIxdO0qtqFmHfzV5UgNYsk7NWzmFuRtlRMw6dvUO6zLvFG62wR57VDa6v80/88SrRb
+	 avd4b6lDbLtj/RBCAk2Wm+iIFYunowxsOagPuyxTJPgnSWHCIgReA3hJLkblMwaTh0zst
+	 W0DP9HIK7ZUj9vdo5NOIdkBuDIUYn5YBhZW66OX6LfTprs54ADBioEvlPSpp/KzcYAkpt
+	 dS4oCRujjPxqjknTma31QPSuGon6jXkcz4rCG3JuMVqbC3g7EGumyd9wCoaVnMpn1va4B
+	 WNlY5e3zyDO80U8zhr23PrXf/Q4+ouJAsma33IKiEzg6qh4HUBk1TwoT6kGzXBYp8xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VkLXn8EdUHKXZIn4CUKW0E3uSzGR4hShYwpcEXOvmEI=;
-	b=cC1IONwYPY/t9YljUrO3ztpM7jI42kvJLXhn/MgCEf4XelAVC0cSvdlysUfplUzFdcfd
-	 gdyxt/cYSBvfGUisv8ys430rxDrpjHc6e7x9x1iOBLoi05nvu/BrRvTUa4M4sJXtBgEkl
-	 bZmm9aoKancRoJgCR3VZCLNaGTg6TG/viDdS4EY54PvBrp0KkBAMIppfwBESE99evu9D8
-	 S0xWd2WIUMhhJBO2CgavcpZqDYHK3ykgOMVYE523ZGu1hGICSILCNoe6phDzg7kN7MHS1
-	 BC11AKnMo0Fln4rYWVPALA8H810xBUQX4fRqNXvGRxoZyJxXb7wEUyaW1PgVDBmw7VA==
+	bh=HbrhzTQ/0u1sJonvQuJhXC3tk3/TtX1/0X2RWM5QCN4=;
+	b=0PjXHA1phYNtXUPgdgrQKJYUjcnKilXmXwziDZVtwVRToRH/ps4OfoOtOq+O624irvU3
+	 CnftlqHi9hkI89P0Kfr8I5rlq5omALE6v77xIAqmySB3Wvvd5mAdFtvmI6w7uhJ8unYhN
+	 FWiMtL+mGmGrVQuaZ93aNCr4La0ji8n9oG9mWUmkJLjifKlFwJKa7ebCeO7SpQtuPU6Je
+	 F7RqchFc05Dsb64w35Dnszyi/mZrnuJZlIpdNMwOewD5z9O3A8OYJjX7fW7ckSJiDvmRM
+	 s1AJ8agBcEGWcVMkVNdArzyCyXODhsOFd8WIPT4VoaipAwylENsawmvKsAMuN6Lzu3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GXH61PIo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X8pcXec0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F2C606A322;
-	Fri,  4 Dec 2026 12:04:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C80E606A332;
+	Fri,  4 Dec 2026 12:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GXH61PIo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99EC21F000C2;
-	Fri,  4 Dec 2026 12:04:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X8pcXec0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC6C31F000C2;
+	Fri,  4 Dec 2026 12:04:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385862;
-	bh=VkLXn8EdUHKXZIn4CUKW0E3uSzGR4hShYwpcEXOvmEI=;
+	s=korg; t=1796385864;
+	bh=HbrhzTQ/0u1sJonvQuJhXC3tk3/TtX1/0X2RWM5QCN4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GXH61PIopDvV/U840xawqYBxgtHu5Xuo7+mht7M+tORnhZI707xEyyZ4zJFTlMl0j
-	 7JNANVNr/9YAHKuTTbfGXenyhQEBnpvgmMqktXTdPgI0jg/zGIBbKLTXIOUfI+hF2R
-	 kKUq5Ibj1eeB9jkvpW/a+xu8Wahs+YwHgXD1ArGs=
+	b=X8pcXec0kx3n7v5yd68pskbm5GHaYthcVlqfCxdStdqGJU57A/cdeqYg7qlGbvVAE
+	 5kBD7owwjaVQ+OWqzs/FX/kbWiv0uM61pxiqUP8np0DJbp7sKD+icu37RVDKjkmzzC
+	 duy8x+WQYMS8Dhp+ZMcHJdf5jKGeiywsCyqxskhA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nikhil Gautam <nikhilgtr@gmail.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Matt Ranostay <matt@ranostay.sg>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.6 0682/1167] iio: atlas-ezo: Fix humidity channel read support
-Date: Fri,  4 Dec 2026 19:01:49 +0900
-Message-ID: <20261204100719.827601095@linuxfoundation.org>
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.6 0673/1167] USB: serial: io_edgeport: fix potential close() use-after-free
+Date: Fri,  4 Dec 2026 19:01:40 +0900
+Message-ID: <20261204100719.589407576@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,39 +66,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nikhil Gautam <nikhilgtr@gmail.com>
+From: Johan Hovold <johan@kernel.org>
 
-commit 0cb3fc8987038a26ac0f581bfa26b16daf6ca6a7 upstream.
+commit 839ff5fa30995c40cd5fba15fd976ad63416738a upstream.
 
-The atlas_ezo_read_raw() function rejects channels that are not of
-type IIO_CONCENTRATION, preventing the relative humidity channel
-from reading raw and scale values.
+Add the missing open check on write() and locking when updating the port
+status during close() to prevent a racing interrupt completion handler
+from trying to submit more data for the port while its write URB and
+FIFO are being deallocated.
 
-Remove the early channel type check to allow both concentration
-and relative humidity channels to reach the mask-specific handling.
+This issue was flagged by Sashiko when reviewing a related fix.
 
-Fixes: dc3ebfcaa51f ("iio: chemical: atlas-ezo-sensor: add humidity sensor support")
-Signed-off-by: Nikhil Gautam <nikhilgtr@gmail.com>
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Reviewed-by: Matt Ranostay <matt@ranostay.sg>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Link: https://sashiko.dev/#/patchset/20260714101316.823942-1-shpark061104%40gmail.com?part=1
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/chemical/atlas-ezo-sensor.c |    3 ---
- 1 file changed, 3 deletions(-)
+ drivers/usb/serial/io_edgeport.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/drivers/iio/chemical/atlas-ezo-sensor.c
-+++ b/drivers/iio/chemical/atlas-ezo-sensor.c
-@@ -117,9 +117,6 @@ static int atlas_ezo_read_raw(struct iio
- 	struct atlas_ezo_data *data = iio_priv(indio_dev);
- 	struct i2c_client *client = data->client;
+--- a/drivers/usb/serial/io_edgeport.c
++++ b/drivers/usb/serial/io_edgeport.c
+@@ -1085,7 +1085,9 @@ static void edge_close(struct usb_serial
  
--	if (chan->type != IIO_CONCENTRATION)
--		return -EINVAL;
--
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW: {
- 		int ret;
+ 	/* port->close = true; */
+ 	edge_port->closePending = false;
++	spin_lock_irq(&edge_port->ep_lock);
+ 	edge_port->open = false;
++	spin_unlock_irq(&edge_port->ep_lock);
+ 	edge_port->openPending = false;
+ 
+ 	usb_kill_urb(edge_port->write_urb);
+@@ -1127,6 +1129,12 @@ static int edge_write(struct tty_struct
+ 
+ 	spin_lock_irqsave(&edge_port->ep_lock, flags);
+ 
++	/* avoid accessing freed fifo if tty_wakeup() races with close() */
++	if (!edge_port->open) {
++		spin_unlock_irqrestore(&edge_port->ep_lock, flags);
++		return 0;
++	}
++
+ 	/* calculate number of bytes to put in fifo */
+ 	copySize = min((unsigned int)count,
+ 				(edge_port->txCredits - fifo->count));
 
 
