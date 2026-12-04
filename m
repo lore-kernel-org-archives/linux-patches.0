@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385388;
-	b=pVs6Tiwm9wHgZw1hYLra5+G3y3ihVWmwH5h0h6WWe529D2BJ6mQR998PNLc6GJO+l1bK
-	 XmpLBpEInOLQo5Pgy09MVvR9eTF6cEqGNQVbbUrqj2JqY6bWzo2iDswD2fH2Z0Nv0IUuM
-	 9lxK+KvVKgrzOaGL9Qp2kig4N2PQcVoOQy01vgQ9TBhqhsBMZbvqX6H+sgLGQW11YG4bx
-	 yzsyHcq1QQd0p+p6Wcjrw5g606/6yCBL3QD921c+XTvynKwfqtO2wfgSAu7fWvQvnsnf2
-	 fwa1lNhT7cJzkSpgN3qALQJ2heAjQcy7iJ7lNjx44bwXSaL/PK71up/2Jxs5JFjPErA==
+	t=1796385390;
+	b=WOhhPGc+BO1yG3DKPIbgsj+mnf8EHJ6gyNyur1X+f8dv4+tPHN8ETEkEWdqCEK3TXYll
+	 C5hE56IZDa+Pg4o0kKpl0ihCTcSgGVPeTOWShiVGMg58RPgrgy3ouL/v05snuBQd792FY
+	 zl2c619i/TxqN13f2u7Mq2TL6f+5fkiWDmDpFlF3drHw7AZffdvDDdzPNwYvqfwynEjud
+	 PLOEihR63m8xxocZRFYnkF1f4xy5P0FAvqO4wH//yEmXA5m2kuPQXUBIiYuv4rOEsn4Rd
+	 o2jen0L60aJFSsx4Cj796Td0+6713gNQtlTaPguPRGoGbY70+rY+Kuit1Oo4vygdZGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385390;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hLdoLM/PJnspTuw2gRAAbY2OqmiulJBBOGC4o2YctgA=;
-	b=VszlXabv/hcGZgdqzHffAXty+/qtoX5mektgUnZeEYWjdiRhqZyj7w3bVq39tfKZJi0V
-	 /iasXLJFsvwIusDbLTTz9y5QA+qr/YLJQbmF3qXy+fXVHsb1ZZHIMRqNEuNA+g5fwVOJu
-	 WEwSovDUxclZuT5UBe9+ni+m6YvV+k82tzd7L951SY1OBcvc7Fdb14kr0xCXFbZrRfAgK
-	 aM2It1SHcjwTfX+VkC1Li+1+KrPSHIg9H6PSlduDjLkxAsAGN/75ouqN3OzzBL+BvkjqU
-	 m/1YjRQDG92T7qayoGUhD6OS40PVgjtnPW8MA7YUB3hY1tjdyxsNjMs1tef+3Uzajag==
+	bh=0drdp/ykgStkwKQulk+qYW841gzFIXUtEcTzTRKkTGA=;
+	b=YIrEs+ELXFg9mW9JsS0aqCGVTAn/EhaPyOL6e1T/WOB3aXaJ077geKQfspFw4Hpw44XU
+	 GsUbEZm/kakbU0IL5U/mMlfKIq6i/xjWJv45QpsNo+2GfDcazUKRXWCQ4O5y8zEHQenJa
+	 8aL0rgqnNDpcJPQIoUJ24Y+c+xY0wiq95d1G5uEvHPx8SIdtIHKdlF6xJtwzLlhMqr0h9
+	 S60D1qku+ASbPFTUZwAn5kkyWI2Z0ixpzaIJU3OOh7EkS1hDpUZ9x01oZdM8iuMNE8Aze
+	 WcjZNK/2hGLJqGgxlv4RQNSbstfzr7xvQ28j6BJlk/1KYQnjddn0YgGdY6uPHlA26ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Ke/d/ICt";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDgaGGnT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DE0606A322;
-	Fri,  4 Dec 2026 11:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B47606A322;
+	Fri,  4 Dec 2026 11:56:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ke/d/ICt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BBC11F000C2;
-	Fri,  4 Dec 2026 11:56:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDgaGGnT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6C01F000CE;
+	Fri,  4 Dec 2026 11:56:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385388;
-	bh=hLdoLM/PJnspTuw2gRAAbY2OqmiulJBBOGC4o2YctgA=;
+	s=korg; t=1796385390;
+	bh=0drdp/ykgStkwKQulk+qYW841gzFIXUtEcTzTRKkTGA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ke/d/ICtMbL8mljxsXimvlafslavMDfQ0x4Fi9esj6KAN6e9nXLeNvjr5WwlBd8eO
-	 fexrt0px/E8AG0jAaB0kAm0PKuJ6jB++qFiwI1uwsjcsFNS/61QbaTOMDzhLYOX6hj
-	 Y1aySf9DJ1W3fDjbYk51ydDtIE6fbc5VEjAT8Aic=
+	b=dDgaGGnTmXmVOd9jeYIBl2Ld1P21e+ZoEG6RtPIKSOKmS3JYcz/5X4QQX/g+FTKaB
+	 LOQSS3jXY/GwUAN/cF9ZTx6pIzDLBN2Ii0FsdTT46uOePL4DdKAuxrGpbyZDLDLZMy
+	 t4ik7X/WgChpbv3Q78Ztrjk7SJr7yoXEGcN505OY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Zhao Li <enderaoelyther@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.6 0535/1167] Bluetooth: hci_qca: fix use-after-free in ibs debugfs files
-Date: Fri,  4 Dec 2026 18:59:22 +0900
-Message-ID: <20261204100715.988925487@linuxfoundation.org>
+Subject: [PATCH 6.6 0536/1167] Bluetooth: L2CAP: Keep recvmsg from resuming a closed channel
+Date: Fri,  4 Dec 2026 18:59:23 +0900
+Message-ID: <20261204100716.014528463@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,62 +67,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-commit eeca795cec6d9c6c193c2c1bd0cb26cde44f9fc3 upstream.
+commit 1f2ac56137c51be0601e18a163d817e02a15913f upstream.
 
-qca_debugfs_init() creates an "ibs" directory under hdev->debugfs and
-stores pointers to fields of struct qca_data in the debugfs files.
-qca_close() frees qca_data without removing that directory, while
-hdev->debugfs is only removed when the HCI device is released. The HCI
-device can outlive the driver data, for example when an HCI socket still
-references it, so reading or writing one of the ibs files then
-dereferences freed memory.
+Reading buffered ERTM data after ACL link loss can clear local busy and
+send a supervisory frame after l2cap_conn_del() has destroyed the HCI
+channel, which oopses on a NULL pointer in hci_send_acl(). The socket still
+owns its L2CAP channel, so its lifetime does not protect the underlying HCI
+channel.
 
-Store the directory dentry in struct qca_data and remove the directory
-with debugfs_remove_recursive() before qca_data is freed.
-debugfs_remove() waits for callers that are already inside the file
-operations, and any later access fails with -EIO instead of reaching the
-debugfs helpers. This covers the two writable files as well.
+Require BT_CONNECTED before clearing local busy in recvmsg. The socket lock
+already held here serializes this check and send with teardown, which
+closes the socket before the HCI channel is destroyed. Continue to allow
+buffered data to be read after disconnection.
 
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261102113654.8724-1-25031212351%40stu.xidian.edu.cn
-Fixes: 0ff252c1976d ("Bluetooth: hciuart: Add support QCA chipset for UART")
-Cc: stable@vger.kernel.org
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+AI assistance was used.
+
+Fixes: 61aa4f5b9f43 ("Bluetooth: Use the transmit state machine for busy state changes")
+Cc: stable@vger.kernel.org # needs adjustments for 5.15
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/bluetooth/hci_qca.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ net/bluetooth/l2cap_sock.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -159,6 +159,7 @@ struct qca_data {
- 	struct delayed_work ctrl_memdump_timeout;
- 	struct qca_memdump_info *qca_memdump;
- 	unsigned long flags;
-+	struct dentry *debugfs_ibs_dir;
- 	struct completion drop_ev_comp;
- 	wait_queue_head_t suspend_wait_q;
- 	enum qca_memdump_states memdump_state;
-@@ -650,6 +651,7 @@ static void qca_debugfs_init(struct hci_
- 		return;
+--- a/net/bluetooth/l2cap_sock.c
++++ b/net/bluetooth/l2cap_sock.c
+@@ -1273,7 +1273,8 @@ static int l2cap_sock_recvmsg(struct soc
+ 	 * available.  This avoids resending large numbers of
+ 	 * frames.
+ 	 */
+-	if (test_bit(CONN_LOCAL_BUSY, &pi->chan->conn_state) &&
++	if (sk->sk_state == BT_CONNECTED &&
++	    test_bit(CONN_LOCAL_BUSY, &pi->chan->conn_state) &&
+ 	    atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf >> 1)
+ 		l2cap_chan_busy(pi->chan, 0);
  
- 	ibs_dir = debugfs_create_dir("ibs", hdev->debugfs);
-+	qca->debugfs_ibs_dir = ibs_dir;
- 
- 	/* read only */
- 	mode = 0444;
-@@ -725,6 +727,9 @@ static int qca_close(struct hci_uart *hu
- 
- 	hu->priv = NULL;
- 
-+	debugfs_remove_recursive(qca->debugfs_ibs_dir);
-+	qca->debugfs_ibs_dir = NULL;
-+
- 	kfree(qca);
- 
- 	return 0;
 
 
