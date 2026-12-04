@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384385;
-	b=JiFzrNSfxyZmbNMuhuutu55e8chvHyQbCm1vzmkb3nnGzl35i5f6Y8BF+rMP5yiZ7qvB
-	 UbXGIkMXNlDdVYNGl1z4zw/JLlt0f4RVlbUcdBzx/a310UaMrDB6ZAmYMixm5o+bgqF09
-	 cCluWDTeg3n3iqNydKB/NxRM4Zto3y+K8YiGGajBeFNODwgozmcFLYkpTvqcATN3nmwYc
-	 jOEzVzwxFhz5vCBvPYNyhtmmpsSHo/nxbgcKNbmN4s70Ib/V8sakncDgwlbh9ynXxthCt
-	 WhzI1Vuoc78Cp9xOMCUuOdt0PeGlE3IucBk3Gm5GXj1lKHVqmxkTXun7ORYlHrAMfQQ==
+	t=1796384388;
+	b=cv6EFQOou7NEJmLKfXEnItzjuHUGE9PQccugk6KE3KKxudv0TFLIYuO/zgCnHZtUVEce
+	 llaV5pmX58QDZSQnOUnhw9vzZKyU+Ztlg5agp2YQgNW1SXuHa1p0mrwE5eIhG20EfWkBW
+	 O1gh0U3BWQ5Qi2nbPpSBIL8M0miIL1PFdUxbUkX9EWd5VKI5zTtZ3hLXx/cBuscCdfAKe
+	 O09EPKXehdCLXFbgN8pxxZToTB6AAPzCMoVZhrinsmgQ7Krg+ba9qYJ6n0jWZ2vaAbmL2
+	 r/9XcqxyRJNQ+kCefuODFmKm+gexAhCrs4yjb/brrpQ++YrkWXAIHhERLn9VWfuHdKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384388;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Re7rPyVr/leY8TLnSmql4kxqBcLOB9u1gS2MmsDmB9U=;
-	b=lVn3X7FXVMDj5VIx5sB0eIgRq+rDZCPDBS6b6NREcOIkATObpPjp2oM/FNiUrzLVOeYT
-	 +fTKxeJB4kKh+r9So5ozNERY9695a34j8IT/3n6bQnmnqvZCxP6B33EWpwk4Frkr7aWMX
-	 IYxjcrYqykquFKXAF+TvwSzKxOvW78+D+ZUB/+M5ErE0fzpufX7umtzwVRHRYtSpRKNSM
-	 EHIyD5Nfsg92GwXEYutBhLgKhtZVR1XoY2l7BojtATcgOM7sNczq91dNFOhD6r8UWKtrz
-	 WIV59FOE5gSZNB/Q3RUL2A65OPU98HClzEdoyuai1Sql7h2EIRRYjFJx86uqDtF0WxA==
+	bh=MZUNJkwW37co7hybg+Iw6N8XidsL3d8qBOQSiIlX9A0=;
+	b=cNHICp9LlS2ZXCebqeAkUfyprcBmcQQhjYuPYjjGM6VXfWu/iDPBcwwRYafE3PHd1amd
+	 J8KgLVf3JZw+vMxxgrXnMRso5wK9K5BxMPqGrYaRhnrcMw9oU0R3oYymkkayebG7ZlXk8
+	 9PUgYSzDo0ctiBFuMHfVtbjVweZGNFn0iNZemJc79e5q9wfB3+WMD7HcLdEfNOA9Ejzrm
+	 1NiUuIQyw63I+rRGw/F+fxmG4091aWQ+G3CXKr6PMLtO0gv6AY/UWiADLG+OB1SGsTMb3
+	 38Jbft8kWIbUJMKu8TBhssrE0r7MOHHmr7RCa7yCazbPAn9lUB0u/jS6TEehJT2PmAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AEd9NF5e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ZVD/pq5v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A195B606A322;
-	Fri,  4 Dec 2026 11:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A04B606A322;
+	Fri,  4 Dec 2026 11:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AEd9NF5e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B747C1F000C2;
-	Fri,  4 Dec 2026 11:39:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZVD/pq5v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 564C01F000CE;
+	Fri,  4 Dec 2026 11:39:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384385;
-	bh=Re7rPyVr/leY8TLnSmql4kxqBcLOB9u1gS2MmsDmB9U=;
+	s=korg; t=1796384387;
+	bh=MZUNJkwW37co7hybg+Iw6N8XidsL3d8qBOQSiIlX9A0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AEd9NF5ecgqUgxL/yzxf6tPp9VxN01K5bNeN1oCsGCzBDiBTMlkCjRPOozPWKx2a1
-	 BYqD+CKT1+DvMSrOM+qsnXq/BhRv22Z3tdp0qgBMFn5gd6RTivEk2YUxktoNSpnE9l
-	 rVIGm4ltvcdzKqetSEl59ekCfVLbqfiMRjEDn38w=
+	b=ZVD/pq5vtCYnvniLgX+ptj30h1CCy6rOqMzJNXIM09SdI5kVnURDGP+A9b56Ylmsr
+	 mjrEvkLukzeqp51jwl9cspwxkpMqgxNF/G37U2FaGMtPUwqrG6uqGM/zzRS03Okiax
+	 KghQcwncF5sac2GYNjO3PVMViXOmS57NXMOEXh1g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Aaditya Kansal <aadityakansal390@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Steve French <stfrench@microsoft.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0127/1167] Bluetooth: validate retained LE Set CIG Parameters command length
-Date: Fri,  4 Dec 2026 18:52:34 +0900
-Message-ID: <20261204100705.392890175@linuxfoundation.org>
+Subject: [PATCH 6.6 0128/1167] ksmbd: implement error handling for STATUS_INFO_LENGTH_MISMATCH in smb server
+Date: Fri,  4 Dec 2026 18:52:35 +0900
+Message-ID: <20261204100705.418156893@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,61 +69,129 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
+From: Aaditya Kansal <aadityakansal390@gmail.com>
 
-[ Upstream commit ed4d302af778b9e2ead28134a2196c09a4ad248a ]
+[ Upstream commit e4442b2e95baf0901830c924d0a197b100aca970 ]
 
-hci_cc_le_set_cig_params() validates the controller response but not the
-parameters of the previously sent command.  A short command can claim a
-large num_cis without containing the corresponding cis[] array.  A
-complete successful response then makes the handler read beyond the
-command skb while looking up each CIS ID.
+Add STATUS_INFO_LENGTH_MISMATCH mapping to EMSGSIZE.
+Currently, STATUS_INFO_LENGTH_MISMATCH has no mapping to any error code,
+making it difficult to distinguish between invalid parameters and length
+mismatch.
 
-KASAN reports:
+Map STATUS_INFO_LENGTH_MISMATCH to EMSGSIZE while keeping the EINVAL for
+invalid parameters. Although the buf_len check only checks for buf_size
+being less than required, there was no error code for lower buf_size.
+Hence, EMSGSIZE is used.
 
-  BUG: KASAN: slab-out-of-bounds in hci_cc_le_set_cig_params
-  Read of size 1
-  hci_cc_le_set_cig_params
-  hci_cmd_complete_evt
-  hci_event_packet
-
-Obtain the retained parameter length and require both the fixed header and
-the complete CIS array before using the command data.
-
-The reproducer no longer triggers a KASAN report with this change.
-
-Fixes: 71e9588435c3 ("Bluetooth: ISO: use correct CIS order in Set CIG Parameters event")
-Closes: https://lore.kernel.org/linux-bluetooth/179317463153.87610.8996555110609321376@stu.pku.edu.cn/
-Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Aaditya Kansal <aadityakansal390@gmail.com>
+Acked-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Stable-dep-of: e49296d51ccb ("ksmbd: require NUL-terminated EA names")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_event.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ fs/smb/server/smb2pdu.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index e8b504959bd5f..2407ff299f8e9 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -3809,13 +3809,16 @@ static u8 hci_cc_le_set_cig_params(struct hci_dev *hdev, void *data,
- 	struct hci_conn *conn;
- 	u8 status = rp->status;
- 	bool pending = false;
-+	size_t len;
- 	int i;
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 7794a35ba3552..d9491573fc845 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -6686,7 +6686,6 @@ static int set_file_mode_info(struct ksmbd_file *fp,
+  * @share:	ksmbd_share_config pointer
+  *
+  * Return:	0 on success, otherwise error
+- * TODO: need to implement an error handling for STATUS_INFO_LENGTH_MISMATCH
+  */
+ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 			      struct smb2_set_info_req *req,
+@@ -6699,14 +6698,14 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_BASIC_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_basic_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
  
- 	bt_dev_dbg(hdev, "status 0x%2.2x", rp->status);
+ 		return set_file_basic_info(fp, (struct smb2_file_basic_info *)buffer, share);
+ 	}
+ 	case FILE_ALLOCATION_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_alloc_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
  
--	cp = hci_sent_cmd_data(hdev, HCI_OP_LE_SET_CIG_PARAMS);
-+	cp = hci_sent_cmd_data_len(hdev, HCI_OP_LE_SET_CIG_PARAMS, &len);
- 	if (!rp->status &&
--	    (!cp || rp->num_handles != cp->num_cis ||
-+	    (!cp || len < sizeof(*cp) ||
-+	     len < struct_size(cp, cis, cp->num_cis) ||
-+	     rp->num_handles != cp->num_cis ||
- 	     rp->cig_id != cp->cig_id ||
- 	     skb->len < array_size(rp->num_handles, sizeof(*rp->handle)))) {
- 		bt_dev_err(hdev, "unexpected Set CIG Parameters response data");
+ 		return set_file_allocation_info(work, fp,
+ 						(struct smb2_file_alloc_info *)buffer);
+@@ -6714,7 +6713,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_END_OF_FILE_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_eof_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_end_of_file_info(work, fp,
+ 					    (struct smb2_file_eof_info *)buffer);
+@@ -6722,7 +6721,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_RENAME_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_rename_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_rename_info(work, fp,
+ 				       (struct smb2_file_rename_info *)buffer,
+@@ -6733,7 +6732,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 		struct smb2_file_link_info *file_info;
+ 
+ 		if (buf_len < sizeof(struct smb2_file_link_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		file_info = (struct smb2_file_link_info *)buffer;
+ 		if (file_info->ReplaceIfExists && !(fp->daccess & FILE_DELETE_LE)) {
+@@ -6748,7 +6747,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_DISPOSITION_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_disposition_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_file_disposition_info(work, fp,
+ 						 (struct smb2_file_disposition_info *)buffer);
+@@ -6762,7 +6761,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 		}
+ 
+ 		if (buf_len < sizeof(struct smb2_ea_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return smb2_set_ea((struct smb2_ea_info *)buffer,
+ 				   buf_len, &fp->filp->f_path, true);
+@@ -6770,14 +6769,14 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_POSITION_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_pos_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_file_position_info(fp, (struct smb2_file_pos_info *)buffer);
+ 	}
+ 	case FILE_MODE_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_mode_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_file_mode_info(fp, (struct smb2_file_mode_info *)buffer);
+ 	}
+@@ -6885,6 +6884,8 @@ int smb2_set_info(struct ksmbd_work *work)
+ 		rsp->hdr.Status = STATUS_ACCESS_DENIED;
+ 	else if (rc == -EINVAL)
+ 		rsp->hdr.Status = STATUS_INVALID_PARAMETER;
++	else if (rc == -EMSGSIZE)
++		rsp->hdr.Status = STATUS_INFO_LENGTH_MISMATCH;
+ 	else if (rc == -ESHARE)
+ 		rsp->hdr.Status = STATUS_SHARING_VIOLATION;
+ 	else if (rc == -ENOENT)
 -- 
 2.53.0
 
