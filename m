@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384680;
-	b=NPDMBhKVVbXG9y9DsHtHCLvZUk7GxyYK5qJpxW0Z8PY/vDqmem+Z/7RuChiu5QJ2gAF1
-	 bpPav6k24MgcRyHzPbkZT3bjgysVbqzfFgYfm623zpGWRo2C8bl/eWFWmyEXLrz3/Evyj
-	 333E0Y2CD0LPya+NIa97ivEgsrktpocTMjrK/v0aTgEaJWJI7U8d6aIiDPLiFME+ICo2x
-	 QbEIOlx8TOgUEBM1HtJUkCXt8p5WKp6Mcyt7GvmfYCtefvg18GifDDCm9X/X6awEEmGVU
-	 Z0HsVDQJ2bLS0bcK/Ae56LjOJJZAdaIpig3bmrbbOXTLg7ZpQ9fXJnCFQKN1yWHWegg==
+	t=1796384682;
+	b=h7B3K8qdmy+v+7GzQIjsTEw/dp+fMmcaCfvFU2IJ8pTnnwN3boe4TWnmNO3kOZyDAx1B
+	 W1/FkpCZfzPmeafzycPLv34se/rgiR9lUxvo80l3JzwyqTAf3VIXGJCpaimpE4SDwtwO4
+	 RBv4NFAxhzzKbDL4AAPfYQAHCB3KKJvqwFw16wg+a8AGiBPN4zYHbfl7J6zO/fxGNSs5c
+	 WnWa/rAO75kg/AVhS8FLk9EFlNYk3GwvUVnB/CccDe7sEGZeBN5Wx3GV84wghyCrccVXs
+	 cTNj/Ta4fWBwosm1VRpJGPBUU/T6bOo/h3akaXV8QjgDJkNrnjbXHYyJ/1qhLe8koew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=T64NaihKjHMkj858U/4LAazCxvsR8zUtQj8hyj4Au/g=;
-	b=lPO627QmXX2ffRHTw0sPe0D++DbzLM4NY2gRAy5X1il6bBgkKJu9qnOl1bAozDlSXLqb
-	 qDlNdE4xR+WQJpe8VEafpKYm8Ckht+uQ9x3xCzUak1K/XO2C9+4Y7zMXCb5yQ/SwzrU2t
-	 feCvfC+alC3W2M2Ilzg82gvPZFmaNdhfW+acNjgPbsiNHfgY9REK/t47M4C2eSjtwDe63
-	 my47jNVqT8GKYLBPQUgd5SU5Uh0FsbWg0P1+5zyETxlaSCspRJHJ34qINuUBWdTC/iQNj
-	 J+eqN1pliQaDem+8GemzBMBOhE9I7+pHE8NAWy9jjZLqnSu4i8xGpBBoBPVcYX3FoPA==
+	bh=sbxpbohBQPU+P4DWATSRlJz3yOoKHJd0989pnNnTq0Q=;
+	b=CDxINV15Xy8Rq1Qt5lIs8hoeGmP8EX3SVEklvWgAyx/eKk9XVAOgYgTbpvrmD1HxJooW
+	 BTGwDHIbQp0Y8QrzIcI7yU+U3aS/zA0mkxeZ7SYJNuA+KzYyTIYbpJJGoL1G9GrJeLRYW
+	 0YZp5/+RVs9DgNVILu09pCj44RQRvPL74jE6lz66PnqVzoYqV9IR2sDp0he8xp0CM0NNm
+	 V0eqbiH9vospH0fWypB4v+QZ6z0xx8PcpVZqPkb3LIJToO/pBmer3L+JQ81OXvD53v697
+	 eMy/r5U6t5/h6WI8ymlEfU84FVfQAP8GTRsiQw5AijfM8a0/CY30ozlJkmFaalaYV/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zVPjkyv8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kkrVU6sJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002A8606A322;
-	Fri,  4 Dec 2026 11:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34C7606A322;
+	Fri,  4 Dec 2026 11:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zVPjkyv8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22EC81F000CE;
-	Fri,  4 Dec 2026 11:44:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kkrVU6sJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DB301F000C2;
+	Fri,  4 Dec 2026 11:44:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384679;
-	bh=T64NaihKjHMkj858U/4LAazCxvsR8zUtQj8hyj4Au/g=;
+	s=korg; t=1796384681;
+	bh=sbxpbohBQPU+P4DWATSRlJz3yOoKHJd0989pnNnTq0Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zVPjkyv8tNOLKw3b+0AxmobWV+EnUXAxDxZn/1sPQyi98UqBPc8K2alYExozItTgF
-	 IwGB72wl67kwBOsKD63ncZcxesrsJfHw3ZgYuKjdKbaDPOyJHR5rH416V67dr6GLc5
-	 K8xEZfi9OMFnaD32YeAyWWV+05CZmypvIX9Gf8UY=
+	b=kkrVU6sJ0+VgEzHS4p3s07qJSH2uoF6ap2Ckyt0O/qJZ5mdNXcV5ADzXqQuF2v5Dg
+	 e5tYAHoGEt2w2uZRd42d08K6CcVXHbWC6Xd77Hy96E3p8NxYt04Hq8vleQ1BkthI1U
+	 peA/6Dc05wdcW3xT35mDqlgkQ3TO97CiAlKGAmHk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Kavitha Daula <kavi@edera.dev>,
+	Juergen Gross <jgross@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0248/1167] drm/bridge: sii902x: validate I2S data lane values
-Date: Fri,  4 Dec 2026 18:54:35 +0900
-Message-ID: <20261204100708.526619830@linuxfoundation.org>
+Subject: [PATCH 6.6 0249/1167] xen/grant-table: annotate on-stack work in gnttab_unmap_refs_sync()
+Date: Fri,  4 Dec 2026 18:54:36 +0900
+Message-ID: <20261204100708.552173286@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,52 +68,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <hppiscas@163.com>
+From: Kavitha Daula <kavi@edera.dev>
 
-[ Upstream commit 444b7116e7ef1fdb5f7db3bc1f74b20098d062d4 ]
+[ Upstream commit 704f812cdab8bbf30987653c1c76c0d2c1e135e7 ]
 
-The sil,i2s-data-lanes property reader bounds the number of entries, but
-does not bound each entry's value. Those values index the four-entry
-i2s_lane_id table when the audio FIFO sequence is built.
+Both callers of gnttab_unmap_refs_sync(), free_persistent_gnts() and
+xen_blkbk_unmap_purged_grants() in blkback, keep their struct
+gntab_unmap_queue_data on the stack. gnttab_unmap_refs_async() sets up
+the delayed work inside it with INIT_DELAYED_WORK(), so with
+CONFIG_DEBUG_OBJECTS_WORK and CONFIG_DEBUG_OBJECTS_TIMERS every
+persistent grant teardown warns twice, once for the work and once for
+its timer:
 
-Reject unsupported lane values before indexing that table. Report the
-property name and invalid value with dev_err_probe() so the diagnostic
-identifies the faulty configuration.
+  [  104.366085] ODEBUG: object ffffc9004020fad8 is on stack ffffc9004020c000, but NOT annotated.
+  [  104.371551] WARNING: CPU: 1 PID: 48 at lib/debugobjects.c:672 lookup_object_or_alloc.part.0+0x12b/0x1f0
+  Call Trace:
+   <TASK>
+   __debug_object_init+0xfe/0x1a0
+   debug_object_init+0x38/0x50
+   __init_work+0x28/0x30
+   gnttab_unmap_refs_async+0x18/0xa0
+   gnttab_unmap_refs_sync+0x61/0x90
+   free_persistent_gnts+0x179/0x280
+   xen_blkbk_free_caches+0x16/0x30
+   xen_blkif_disconnect+0xfa/0x2d0
+   frontend_changed+0x90/0x680
+   xenbus_otherend_changed+0x80/0xb0
+   frontend_changed+0x14/0x20
+   xenwatch_thread+0x96/0x1a0
+   kthread+0x11d/0x250
+   ret_from_fork+0x29f/0x2d0
+   ret_from_fork_asm+0x1a/0x30
+   </TASK>
 
-The issue was found by our static-analysis tool.
+gnttab_unmap_refs_sync() waits for the unmap to complete before it
+returns, so the work never outlives the caller's frame. Initialise it
+with INIT_DELAYED_WORK_ONSTACK() when the item is on the stack and
+destroy it before returning. The function is exported, so an item that
+is not on the stack keeps INIT_DELAYED_WORK().
 
-Fixes: ff5781634c41 ("drm/bridge: sii902x: Implement HDMI audio support")
-Assisted-by: gpt 5
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Link: https://patch.msgid.link/20260920034833.18874-1-hppiscas@163.com
-Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Fixes: b44166cd46e2 ("xen/grant: introduce func gnttab_unmap_refs_sync()")
+Signed-off-by: Kavitha Daula <kavi@edera.dev>
+Reviewed-by: Juergen Gross <jgross@suse.com>
+Signed-off-by: Juergen Gross <jgross@suse.com>
+Message-ID: <20261105000137.82224-1-kavithadaula@Kavithas-MacBook-Pro.local>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/bridge/sii902x.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/xen/grant-table.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/bridge/sii902x.c b/drivers/gpu/drm/bridge/sii902x.c
-index 4560ae9cbce15..d72ceeaeae287 100644
---- a/drivers/gpu/drm/bridge/sii902x.c
-+++ b/drivers/gpu/drm/bridge/sii902x.c
-@@ -859,9 +859,15 @@ static int sii902x_audio_codec_init(struct sii902x *sii902x,
- 	}
- 	codec_data.max_i2s_channels = 2 * num_lanes;
+diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
+index 35659bf707468..6678a38870517 100644
+--- a/drivers/xen/grant-table.c
++++ b/drivers/xen/grant-table.c
+@@ -38,6 +38,7 @@
+ #include <linux/sched.h>
+ #include <linux/mm.h>
+ #include <linux/slab.h>
++#include <linux/sched/task_stack.h>
+ #include <linux/vmalloc.h>
+ #include <linux/uaccess.h>
+ #include <linux/io.h>
+@@ -1362,12 +1363,21 @@ static void unmap_refs_callback(int result,
+ int gnttab_unmap_refs_sync(struct gntab_unmap_queue_data *item)
+ {
+ 	struct unmap_refs_callback_data data;
++	bool on_stack = object_is_on_stack(item);
  
--	for (i = 0; i < num_lanes; i++)
-+	for (i = 0; i < num_lanes; i++) {
-+		if (lanes[i] >= ARRAY_SIZE(i2s_lane_id))
-+			return dev_err_probe(dev, -EINVAL,
-+					     "invalid sil,i2s-data-lanes value %u\n",
-+					     lanes[i]);
-+
- 		sii902x->audio.i2s_fifo_sequence[i] |= audio_fifo_id[i] |
- 			i2s_lane_id[lanes[i]] |	SII902X_TPI_I2S_FIFO_ENABLE;
-+	}
+ 	init_completion(&data.completion);
+ 	item->data = &data;
+ 	item->done = &unmap_refs_callback;
+-	gnttab_unmap_refs_async(item);
++	/* blkback keeps @item, and so its retry work, on the stack. */
++	if (on_stack)
++		INIT_DELAYED_WORK_ONSTACK(&item->gnttab_work, gnttab_unmap_work);
++	else
++		INIT_DELAYED_WORK(&item->gnttab_work, gnttab_unmap_work);
++	item->age = 0;
++	__gnttab_unmap_refs_async(item);
+ 	wait_for_completion(&data.completion);
++	if (on_stack)
++		destroy_delayed_work_on_stack(&item->gnttab_work);
  
- 	sii902x->audio.mclk = devm_clk_get_optional(dev, "mclk");
- 	if (IS_ERR(sii902x->audio.mclk)) {
+ 	return data.result;
+ }
 -- 
 2.53.0
 
