@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388598;
-	b=WOA+TUnUkikfKD17tOXxtP43AowLyVfDwnH4bsrsFOOJjvjQmVQkTmyCZFdXycSBteJe
-	 VKCfnp/lqZRbUW9b9SKGn6l1v3dlq4rFBlV7p0/zZDQ2GfiZik6Rsri3fZV3wgU9hAbrX
-	 EeAlSKsWjoFhVVuYo20q7Qu1p7uqahGoKsvo4wtjMU7e4GF9y7TQdP8QAu681uClT4OBU
-	 ftLVRVgGItTcE5tws4dFY8HUtq+NQohybBrdqJXpGnBo/5rFQpnuujv59QUG4iVdcZ/XD
-	 BTVOauNNeTX8xm5flH3ZybXzdDlkFktL27jR2RdzaCX5RCOP4IUef5UTohGzDaTxv3w==
+	t=1796388600;
+	b=ooMfWHN9Dk3H5yINh5HAq+QpctkeosroK/vggdIotyxrG4INJgB+e05EkKZwCObjWrtw
+	 6aBcks73AtJpXBKjRLUZ0QP67+Wpjj66lmxCs3kWjKJQO/zNA5aDWWEI5SEpqy/QwyMhN
+	 8JdWLaYPsIVTUiNnzR2eXTPor5ke/+mcWgTVVxeczFV1Xe3efoy7OOwTR/UYADDoL5IKF
+	 xEMGjBuIxCrUUtgEo29LH9tyVIXfmfqeXUgiuCU6FcnxXHI1LFMvIdhGUNgUvIsFlOdnU
+	 eUkxwR1yKfpxabdRa2+qI0bzjz09SQDFlxcQp+XieKyBoFhiPS3Ro1eE5dakfx8ObOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q7K+hAAtBMrjKBSh8VeUHmBm9SsHijy56n2iB+pP9Hw=;
-	b=k2LObEYEpilUw/juwVpW/rTjsOIvBhEqVuvb86sOWbOdusnoSet/w0NCir3vZCtqO6LK
-	 F/gRP+gdREIWkmaqpFRz0K/ZaHrL4Dg4Zdbr7ifSIwruR35T/OJehT7DCwxaB2fqOaLS6
-	 s+HKdgB9epwTyl+sJ+0jUZrT1Z8rMEvgMQk3DSMQprAEVApuOa7lqSiW7MnDSTHK9qSyP
-	 argtiLwSgjDSB2wSUGK/+yqKw9vBZIgD4wtJYbhkvWCXcnzsSt5uBsJg6dvqy6cEgb/WF
-	 n6joxt6PkNGZKMuHsOifrKGOHAtIn9V/iW5M2ENk3aVrfSpAmE2Ym8UiSVqCQ+1ApSA==
+	bh=h30o4POnlBKYmB7h3RFvzLlup/rJieb58ojPnOhFgYI=;
+	b=EkE/3ACfwFxI+RkEJ7y+4m+rAL+a6eHO9zOzaWLk/zsZmKAW/jYQEhInIdn4OT3RPl71
+	 kwml8LQgwbRInefsr9JsaaR07DLdHDOWkW88aj04CCnOwKxW3GFDHJR7WozwYe1VSdB1r
+	 pVdhTscK2KX5Z0NtUGJNGggty0vH6+QBzXzk2vj0LsS1x7h1NjsIvjeJJjVnGGQIw9Mjp
+	 qhbX/0byFVRIX/v8PGWPJnqP34Z/+v+Z8H2HewIFHMPXsbhzFQ0i1shM4upGMTpG8SJjT
+	 o9zYTTa9OCuyNuJQ9OSIpsCdeSr4aNdBwFcQCAsFNOMW99hpagYFdGiKrWuDl92Pe5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lIy5DoBw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3+ks3BF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B451606A322;
-	Fri,  4 Dec 2026 12:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A21B606A322;
+	Fri,  4 Dec 2026 12:50:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lIy5DoBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755FF1F000CE;
-	Fri,  4 Dec 2026 12:49:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3+ks3BF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1FA91F000CE;
+	Fri,  4 Dec 2026 12:49:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388597;
-	bh=Q7K+hAAtBMrjKBSh8VeUHmBm9SsHijy56n2iB+pP9Hw=;
+	s=korg; t=1796388600;
+	bh=h30o4POnlBKYmB7h3RFvzLlup/rJieb58ojPnOhFgYI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lIy5DoBwjvmVGFyq6BtiPPgnt7x5PGMm9pNyDv0+LerH4x8kVmkttSRAZxBUsoSBS
-	 CWNRzRv11CEwSruFhZWtVwadVv8HkbXMUlfRBZmAE+/mUCDVLRQ5de6SeGESJZigOD
-	 GhHhsEBQmxaxkzlUXavTdXYGzaikAkDDedsTsoWw=
+	b=S3+ks3BFRbkfLKLaeMfzBFrhLSo9N6sEFSIW7E7WayWcqhIHSUg7ZxqVtX6fphrur
+	 kwp1T2T4Lij99Dv0/xfuGfMBDJOTfeFHbcPZfIltmybWzGFs4Lf4m+eGxFud5EIlJR
+	 I8Xlzr5vsAkAzLSzzpZanSMfLNh4UAHHsAyOiTwM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0682/1059] serial: sh-sci: Check that the DMA cookie is valid
-Date: Fri,  4 Dec 2026 19:03:33 +0900
-Message-ID: <20261204100701.671981589@linuxfoundation.org>
+Subject: [PATCH 6.1 0683/1059] Bluetooth: btusb: fix use-after-free in force_poll_sync
+Date: Fri,  4 Dec 2026 19:03:34 +0900
+Message-ID: <20261204100701.695796431@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,48 +70,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-[ Upstream commit c3ca8a0aac832fe8047608bb2ae2cca314c6d717 ]
+[ Upstream commit 868c886f45f7c10dc888b94c6993352702a84d04 ]
 
-The driver updates struct sci_port::tx_cookie to zero right before the TX
-work is scheduled, or to -EINVAL when DMA is disabled.
-dma_async_is_complete(), called through dma_cookie_status() (and possibly
-through dmaengine_tx_status()), considers cookies valid only if they have
-values greater than or equal to 1.
+The force_poll_sync debugfs file uses the driver's struct btusb_data as
+its private data. The file is created under hdev->debugfs and is removed
+only when the HCI device is released, while btusb_disconnect() frees
+btusb_data unconditionally. The HCI device can outlive the driver data,
+for example when an HCI socket still references it, so reading or
+writing the already opened file then dereferences freed memory:
 
-Passing zero or -EINVAL to dmaengine_tx_status() before any TX DMA
-transfer has started leads to an incorrect TX status being reported, as the
-cookie is invalid for the DMA subsystem. This may cause long wait times
-when the serial device is opened for configuration before any TX activity
-has occurred.
+  BUG: KASAN: slab-use-after-free in force_poll_sync_read+0x129/0x140
+  Read of size 1 at addr ffff88800cfb7038
+  ...
+  Freed by task ...:
+   kfree
+   btusb_disconnect
 
-Check that the TX cookie is valid before passing it to
-dmaengine_tx_status().
+Remove the debugfs file before the private data is freed.
+debugfs_remove() waits for callers that are already inside the file
+operations, and any later access fails with -EIO instead of reaching the
+driver, so the force_poll_sync file can no longer dereference btusb_data
+after it is gone.
 
-Fixes: 7cc0e0a43a91 ("serial: sh-sci: Check if TX data was written to device in .tx_empty()")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Link: https://patch.msgid.link/20251217135759.402015-1-claudiu.beznea.uj@bp.renesas.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 800fe5ec302e ("Bluetooth: btusb: Add support for queuing during polling interval")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tty/serial/sh-sci.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/bluetooth/btusb.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index 3c84c0580a9ce..4800682ba9fcc 100644
---- a/drivers/tty/serial/sh-sci.c
-+++ b/drivers/tty/serial/sh-sci.c
-@@ -1700,7 +1700,7 @@ static void sci_dma_check_tx_occurred(struct sci_port *s)
- 	struct dma_tx_state state;
- 	enum dma_status status;
+diff --git a/drivers/bluetooth/btusb.c b/drivers/bluetooth/btusb.c
+index 9f91b7521a0e6..223b4477e7cdb 100644
+--- a/drivers/bluetooth/btusb.c
++++ b/drivers/bluetooth/btusb.c
+@@ -854,6 +854,8 @@ struct btusb_data {
+ 	int (*setup_on_usb)(struct hci_dev *hdev);
  
--	if (!s->chan_tx)
-+	if (!s->chan_tx || s->cookie_tx <= 0)
+ 	int oob_wake_irq;   /* irq for out-of-band wake-on-bt */
++
++	struct dentry *force_poll_sync_dentry;
+ 	unsigned cmd_timeout_cnt;
+ };
+ 
+@@ -4260,8 +4262,9 @@ static int btusb_probe(struct usb_interface *intf,
+ 
+ 	usb_set_intfdata(intf, data);
+ 
+-	debugfs_create_file("force_poll_sync", 0644, hdev->debugfs, data,
+-			    &force_poll_sync_fops);
++	data->force_poll_sync_dentry =
++		debugfs_create_file("force_poll_sync", 0644, hdev->debugfs,
++				    data, &force_poll_sync_fops);
+ 
+ 	return 0;
+ 
+@@ -4297,6 +4300,9 @@ static void btusb_disconnect(struct usb_interface *intf)
+ 	if (!data)
  		return;
  
- 	status = dmaengine_tx_status(s->chan_tx, s->cookie_tx, &state);
++	debugfs_remove(data->force_poll_sync_dentry);
++	data->force_poll_sync_dentry = NULL;
++
+ 	hdev = data->hdev;
+ 	usb_set_intfdata(data->intf, NULL);
+ 
 -- 
 2.53.0
 
