@@ -1,53 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387522;
-	b=BfhkqqHOSHt7KJ/rTzW0BP8yHR0B9IElujVbiMSAeqJhSIkTEDUU0doIzOzN/PsevtOy
-	 mHk772Ot/wzRMn8e+N6KAd7VgJ2vBTynyX0UmZ9C4mm3BlvGLXqGYpfZ6HAMeg30S9Has
-	 5tdkBmM+Mk6oqSsB5Kx7lIUQDlM05HQsdTas/PRe1/gKM7Q4nLF/ixyCogMp7wBhy+qWj
-	 RvpSYNm+NfMekuM1ST9CRal6I4h0xOpNYoXlqtaxIw/EtsQzUmbvQWYTp9szja92BaF+N
-	 5L39dWP3EgIrLWR9PAZn03Sk/jaT+Pp7S9pWk+sS9CYf+m01BI14zV1ZL3LMMZrcUvQ==
+	t=1796387524;
+	b=BgWtyaUYdImLC6PZH+yap4iDOHA90/2TWEqYFfjIBlexhdYwTFtOEAR+z4qvnrAa8O5H
+	 IokT5wohQTszqSaahMB/5Qnx5+bLUgNcTVQXk/q2uwCpp7VWqAgJABCrd2Ub+pd2wmq14
+	 nd0ILzJL2tHHVIqBRAS4mkigfPO5Iql2NkRJ6HRqx9PnV60sEDq+5n1bi9Vvpgo8l2fv4
+	 vQoKbMrLbNtq6wr7GiV4tJpuGmCriqlJ7WXkv8rbJM+e4A/Bc2TumopMh1wS8B2lCpRGA
+	 C3+tMp4TWzkqA34LJhnWUj3LvDOzLA6+KJcJ3+SfXhcsgJzxu2QRpJbu5ZfkDCgLnLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387524;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=91Q2EpySp4GwwxEPfDx6HvL7MFIZ/2OmO/71zV28rrM=;
-	b=T3rYZ0gQ0Z8MdrU3m0kYrrxFCIxCT9y6vAlkPzW8TJ9JeULPosJwYFhDyHkPxXEOC9Yi
-	 BaKs/SCKl19D7ZM8Xyl3Vna3pTFpFv1E0VxmGhYBLQ7rDOSSZ76kFOHosTQ9SohHxFCh0
-	 E0m40+oVIpneOm3b6x8luAE30HvkYIkOua44/ryurQafHOSSCcCstXAirRrN54JQiO3Re
-	 VVHILBmfclUaa+qrrNOuBvs9wjE+WX15f+Kwdfy5oUamj3YIbRNjG45m+nt2+W8P5O56s
-	 tpJ6pYGrmN/Yp/Zgpeb3OUFjdD/xK7JtLW6yewGl1MYJ2mrCCSON90K4laSKpu3Cwtw==
+	bh=NOnkWVXR6EcWk4QytSToLK5V18mktRqsT1fAEI1BjS4=;
+	b=fRMLBskejFkumKkB3Vkt3sGRKdisLA16YQmHB/dw+jXM5Wh16rapxRSzm6lckxWU71Mk
+	 OSmSxbUfT4eN2yhZ+nxzd6xRFShM4tdqRsfV4Mfznw93yGj+IKzdVCGOANNwKxBHjN2Xb
+	 lSrX4AJ+4KxD1yfm6j9aPr5ooZ+ci9j3ujQugvDcDQARd9YhxSNGw6VFtLjOgk9kBuCTj
+	 2RB459EpkcloDQurpxNjgZ1OSE0B1vE4N8CM7ilK6vrjZGkSYeLreamnVJUydtV0ZDmD+
+	 xVJV8ya3v+ONaoVSx6WDPFhnp6+nYqVEuRHTjn2k8nTbN9PjaUkZ+Uo4wlQ6eJzkLdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BiDhPO4D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YHoEEGi/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759F8606A322;
-	Fri,  4 Dec 2026 12:32:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1ACD606A32C;
+	Fri,  4 Dec 2026 12:32:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BiDhPO4D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2DB91F00897;
-	Fri,  4 Dec 2026 12:32:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YHoEEGi/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DADC1F000C2;
+	Fri,  4 Dec 2026 12:32:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387522;
-	bh=91Q2EpySp4GwwxEPfDx6HvL7MFIZ/2OmO/71zV28rrM=;
+	s=korg; t=1796387524;
+	bh=NOnkWVXR6EcWk4QytSToLK5V18mktRqsT1fAEI1BjS4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BiDhPO4DCh6PATZTI52KSKBdBqw7hhlrNA9wFUE2CXUmWghFTOlMx0McczeRu+QTl
-	 WDpVEeXHfHYYLNNCu74/V6HfJY+k66hKhwcveP9m/ehk4W8wxSQzDGoAnQFfeDi16b
-	 jq3mjRlkUw4swmXwa/ViRD0OsCRrfHqpNa9hnUaI=
+	b=YHoEEGi/pxdTT6kynbz6kStiLaKvodzs+w1bB7xGZhhb8GS3W8xhEHVmzXbY9bNek
+	 KmLSd5Hf3gYtudx8xPIAmoCpRlqtCJtGOFNZhK/b2sPKHejGBN35X8UkvDyGXf4ji6
+	 CKDY3p2qSxZIvakpsZaENfXph3Ql2TCxHjZLK6Po=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daejun Park <daejun7.park@samsung.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>,
+	Barry Song <baohua@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Ridong Chen <chenridong@xiaomi.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Chris Down <chris@chrisdown.name>,
+	David Hildenbrand <david@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Wei Xu <weixugc@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Yu Zhao <yuzhao@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0239/1059] xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks
-Date: Fri,  4 Dec 2026 18:56:10 +0900
-Message-ID: <20261204100650.464813353@linuxfoundation.org>
+Subject: [PATCH 6.1 0230/1059] mm/page_counter: avoid integer overflow in effective_protection()
+Date: Fri,  4 Dec 2026 18:56:01 +0900
+Message-ID: <20261204100650.232911094@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,131 +83,118 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daejun Park <daejun7.park@samsung.com>
+From: Ridong Chen <chenridong@xiaomi.com>
 
-[ Upstream commit bcf0b7f18ad11e1d410e82ffef678705eff0a317 ]
+[ Upstream commit 7809ce47b05671e1fa6d74bead892d6ad6c1403b ]
 
-A client can commit a hole in a LAYOUTCOMMIT, because nfsd does not
-check the extents against its layouts. xfs_iomap_write_unwritten() then
-allocates written blocks there. A large hole overruns the block
-reservation and shuts XFS down. A small one exposes stale data.
+Patch series "mm/mglru: fix ineffective memory protection for non-kswapd
+reclaim", v4.
 
-Refuse such a range with -EIO, using XFS_BMAPI_CONVERT_ONLY.
+For MGLRU, memory.min/low is not honored during non-kswapd global reclaim
+(global direct reclaim and root-level memory.reclaim), because these paths
+shrink memcgs using stale protection (emin/elow).
 
-Link: https://lore.kernel.org/r/20261014130834.GB15773@lst.de
-Fixes: 527851124d10 ("xfs: implement pNFS export operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Carlos Maiolino <cem@kernel.org>
-[ sashal: Applied the xfs_ioend.c hunk to the equivalent xfs_iomap_write_unwritten() call in xfs_end_ioend() in xfs_aops.c, since xfs_ioend.c doesn't exist here, passing the new final argument 0. ]
+Patch 2 is the actual fix.  Patch 1 is a prerequisite: an integer overflow
+in effective_protection(), spotted by the sashiko review tool, which patch
+2's new caller would also be exposed to.
+
+This patch (of 2):
+
+effective_protection() scales a parent's protection by a ratio of page
+counts, e.g.  for recursive protection:
+
+	(parent_effective - siblings_protected) * (usage - protected)
+		/ (parent_usage - siblings_protected)
+
+The multiply is done at unsigned long width before dividing.  On systems
+with >= 16TB RAM the product can exceed 2^64 and wrap, giving a bogus
+protection value and silently breaking memory.min/low enforcement.
+
+Use mul_u64_u64_div_u64() to multiply in a 128-bit intermediate.  Because
+usage and parent_usage are not read atomically (a child is charged before
+its parent), usage - protected can briefly exceed the divisor, making the
+quotient overflow 64 bits and trap (#DE on x86).  Cap it so the ratio
+stays <= 1.
+
+Reported by the sashiko review tool [1].
+
+Link: https://lore.kernel.org/20260907025445.1836238-1-ridong.chen@linux.dev
+Link: https://lore.kernel.org/20260907025445.1836238-2-ridong.chen@linux.dev
+Link: https://sashiko.dev/#/patchset/20260826133054.88529-1-ridong.chen@linux.dev?part=1 [1]
+Fixes: bc50bcc6e00b ("mm: memcontrol: clean up and document effective low/min calculations")
+Fixes: 8a931f801340 ("mm: memcontrol: recursive memory.low protection")
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Assisted-by: Claude:claude-opus-4-8
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Chris Down <chris@chrisdown.name>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/xfs/xfs_aops.c  |  2 +-
- fs/xfs/xfs_file.c  |  2 +-
- fs/xfs/xfs_iomap.c | 20 +++++++++++++++++---
- fs/xfs/xfs_iomap.h |  3 ++-
- fs/xfs/xfs_pnfs.c  |  9 ++++++++-
- 5 files changed, 29 insertions(+), 7 deletions(-)
+ mm/page_counter.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
-index 50a7f2745514b..44823f6bb21a2 100644
---- a/fs/xfs/xfs_aops.c
-+++ b/fs/xfs/xfs_aops.c
-@@ -126,7 +126,7 @@ xfs_end_ioend(
- 	if (ioend->io_flags & IOMAP_F_SHARED)
- 		error = xfs_reflink_end_cow(ip, offset, size);
- 	else if (ioend->io_type == IOMAP_UNWRITTEN)
--		error = xfs_iomap_write_unwritten(ip, offset, size, false);
-+		error = xfs_iomap_write_unwritten(ip, offset, size, false, 0);
- 
- 	if (!error && xfs_ioend_is_append(ioend))
- 		error = xfs_setfilesize(ip, ioend->io_offset, ioend->io_size);
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index 3c910e36da69b..e4c6c4d80defa 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -498,7 +498,7 @@ xfs_dio_write_end_io(
- 	 * they are converted.
+diff --git a/mm/page_counter.c b/mm/page_counter.c
+index 0153f5bb31611..34f2a3ac1f32d 100644
+--- a/mm/page_counter.c
++++ b/mm/page_counter.c
+@@ -8,6 +8,7 @@
+ #include <linux/page_counter.h>
+ #include <linux/atomic.h>
+ #include <linux/kernel.h>
++#include <linux/math64.h>
+ #include <linux/string.h>
+ #include <linux/sched.h>
+ #include <linux/bug.h>
+@@ -329,7 +330,8 @@ static unsigned long effective_protection(unsigned long usage,
+ 	 * otherwise get a smaller chunk than what they claimed.
  	 */
- 	if (flags & IOMAP_DIO_UNWRITTEN) {
--		error = xfs_iomap_write_unwritten(ip, offset, size, true);
-+		error = xfs_iomap_write_unwritten(ip, offset, size, true, 0);
- 		goto out;
- 	}
+ 	if (siblings_protected > parent_effective)
+-		return protected * parent_effective / siblings_protected;
++		return mul_u64_u64_div_u64(protected, parent_effective,
++					   siblings_protected);
  
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index f2542bac50c35..deaf6a774b4b6 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -540,7 +540,8 @@ xfs_iomap_write_unwritten(
- 	xfs_inode_t	*ip,
- 	xfs_off_t	offset,
- 	xfs_off_t	count,
--	bool		update_isize)
-+	bool		update_isize,
-+	uint32_t	bmapi_flags)
- {
- 	xfs_mount_t	*mp = ip->i_mount;
- 	xfs_fileoff_t	offset_fsb;
-@@ -605,8 +606,21 @@ xfs_iomap_write_unwritten(
- 		 */
- 		nimaps = 1;
- 		error = xfs_bmapi_write(tp, ip, offset_fsb, count_fsb,
--					XFS_BMAPI_CONVERT, resblks, &imap,
--					&nimaps);
-+					XFS_BMAPI_CONVERT | bmapi_flags,
-+					resblks, &imap, &nimaps);
-+		if (error == -ENOSR && (bmapi_flags & XFS_BMAPI_CONVERT_ONLY)) {
-+			/*
-+			 * Nothing was mapped: the rest of the range starts
-+			 * with a hole or a delalloc extent. Nothing was
-+			 * changed either, but xfs_iext_count_extend() may
-+			 * have logged the inode, and cancelling a dirty
-+			 * transaction shuts the filesystem down. Commit it,
-+			 * as xfs_alloc_file_space() does on -ENOSR.
-+			 */
-+			error = xfs_trans_commit(tp);
-+			xfs_iunlock(ip, XFS_ILOCK_EXCL);
-+			return error ? error : -EIO;
-+		}
- 		if (error)
- 			goto error_on_bmapi_transaction;
+ 	/*
+ 	 * Ok, utilized protection of all children is within what the
+@@ -370,13 +372,20 @@ static unsigned long effective_protection(unsigned long usage,
+ 	if (parent_effective > siblings_protected &&
+ 	    parent_usage > siblings_protected &&
+ 	    usage > protected) {
+-		unsigned long unclaimed;
++		unsigned long parent_unclaimed, parent_unprotected, unprotected;
  
-diff --git a/fs/xfs/xfs_iomap.h b/fs/xfs/xfs_iomap.h
-index 4da13440bae9b..eb70f1653776a 100644
---- a/fs/xfs/xfs_iomap.h
-+++ b/fs/xfs/xfs_iomap.h
-@@ -14,7 +14,8 @@ struct xfs_bmbt_irec;
- int xfs_iomap_write_direct(struct xfs_inode *ip, xfs_fileoff_t offset_fsb,
- 		xfs_fileoff_t count_fsb, unsigned int flags,
- 		struct xfs_bmbt_irec *imap, u64 *sequence);
--int xfs_iomap_write_unwritten(struct xfs_inode *, xfs_off_t, xfs_off_t, bool);
-+int xfs_iomap_write_unwritten(struct xfs_inode *ip, xfs_off_t offset,
-+		xfs_off_t count, bool update_isize, uint32_t bmapi_flags);
- xfs_fileoff_t xfs_iomap_eof_align_last_fsb(struct xfs_inode *ip,
- 		xfs_fileoff_t end_fsb);
+-		unclaimed = parent_effective - siblings_protected;
+-		unclaimed *= usage - protected;
+-		unclaimed /= parent_usage - siblings_protected;
++		parent_unclaimed = parent_effective - siblings_protected;
++		parent_unprotected = parent_usage - siblings_protected;
  
-diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
-index c51d29ef450d5..52c2ccda7465a 100644
---- a/fs/xfs/xfs_pnfs.c
-+++ b/fs/xfs/xfs_pnfs.c
-@@ -315,7 +315,14 @@ xfs_fs_commit_blocks(
- 					(end - 1) >> PAGE_SHIFT);
- 		WARN_ON_ONCE(error);
- 
--		error = xfs_iomap_write_unwritten(ip, start, length, false);
+-		ep += unclaimed;
 +		/*
-+		 * A client may only write to blocks that a layout handed out,
-+		 * and xfs_fs_map_blocks() allocates blocks for any hole in a
-+		 * write layout, so refuse to allocate blocks for a hole or a
-+		 * delalloc extent in the committed range.
++		 * The usages aren't read atomically, so a child can transiently
++		 * appear to use more than its parent, making the ratio exceed 1
++		 * and the quotient overflow 64 bits (#DE on x86).  Cap it.
 +		 */
-+		error = xfs_iomap_write_unwritten(ip, start, length, false,
-+				XFS_BMAPI_CONVERT_ONLY);
- 		if (error)
- 			goto out_drop_iolock;
++		unprotected = min(usage - protected, parent_unprotected);
++
++		ep += mul_u64_u64_div_u64(parent_unclaimed, unprotected,
++					  parent_unprotected);
  	}
+ 
+ 	return ep;
 -- 
 2.53.0
 
