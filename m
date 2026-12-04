@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384380;
-	b=Wyy53LtLqvyB1tC8lG8VkIPmjdpNQpw2URaK8Uo6GfPQWdVjpS+ZynkF8pKC0pu8Rfta
-	 KCJKZcPZs0FcrIEqP8nsuvq79K2XqphFXPTpvAou5YHmdygBY3xvyt2fYi6xF3wVluKXJ
-	 Uhy9WV/VAA9PSpRE9W3XUd1J1ENPF8Ud7k7oUZ1jiEHlvm6vLiCdGPEdDC4ry2qPGe8EM
-	 +15HhA9eZlleIb/h/5DHJDG0VT/LY+XzI7xOzd7ps6d2OhoEWX5yAYGsYzGSGwhDagw89
-	 aHVgQ+BSLQ5fvY/H3nZtRvN7e3+tHlEuJPbj6eA9unC1eTX5B0DkcrpWrCVXs2f04uw==
+	t=1796384383;
+	b=NKaUOur7PyjxTJ5hJyOC8K3iispQDI9LhRsqXsHUmzY77xmKwLBk+oGu/t8a/M610DvM
+	 mmbIKknxJrkl/dSDICDKI/EOwtwENdQia079Fa+iYFxhygMpgR5eymdhxoOvqVYfPSuQx
+	 /2+5EsJXG6uSJaxDArSfaHypEX8Nb3xoy98Mqo44PXXMvCvjztq+tohBDQBmmtZLVChD7
+	 BfyAWJ4wmBJjdTOR1uodco00JQdnP0mM5BH1jKyDiDhNp17jMoNY6tBApVMGsoGttuAhS
+	 Hgs0xa+w20khwiDcD4mOzLmyFVr8c0IbtHKBJMy8lFdd+PoEqLzYXErqNFcBoevWh+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384383;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GpsYCXSpWC9Z1bxdhJKJFEiefax/dw/PgypS08bNrwE=;
-	b=auWc+tOfQr5GqHgWaekNvPVId4HbgiATSjDYUMzA5a+XgsPnQ3d2IJ5o/L3iSfPbI4ZK
-	 iGQgdHO7rUdYN2h0POb0IWcaMoyNbZzv15GEBtMRt8A7pJxYUKTx/UwWsdn2QYnwQZ6Dn
-	 GJ6fSHtjerhr4T+zpV80oozj/GXe0jB6OQftBptEjvJUccIqgt+SiILUEpiYfsLHW2k4M
-	 JJ2o7hpwuFye01dWhHbz97s354SISnuBhSb5oW6fNRGQrjewAdfauS5kxxYv1CISjcC/y
-	 c20XjdyQYNGiI5XlvaEwbZrNAwMq2DNEb/ZYotPBaRLx5OfYpYVV4Yu4fcQ3l5bvoOg==
+	bh=hi2SYaxv+QWtjGEsEhCTPFWGBN5ELeBcBMPwp45G6vw=;
+	b=ZUh1KgTLLU8na2R7KeHcJzUNm8i3WoA9IYed/xfJaoWNLNqaa/YV+y4bc/5MvJqjpULi
+	 975A9cLnTz1v23P368J/QnOQgl7qzUK4EuYH7LinzFuewQ4SAQxEc1rMO49DLPFEwc0Oa
+	 8he/V9jHg9luO7EM8PCDElIaCUOGkKMAYm8DjrJS2xvd96ccfghMn0NTxHP7Mcay7iEIP
+	 QxKihiTjGeKJQTvlVM57Ort+DXIJ4V3I4Hk1I3cNvvYf88WLr/M23+JFIYuq48LOKiGpL
+	 2DKaSk8X/G42SeZP0EcXkOr7zBmQ9Q4neVj56+qjIlOrd8Iu+Piwf+kLJoLY6ocD2IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f9gWSbZx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OeKIJuqE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B78606A32D;
-	Fri,  4 Dec 2026 11:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F402C606A322;
+	Fri,  4 Dec 2026 11:39:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f9gWSbZx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69EFB1F000CE;
-	Fri,  4 Dec 2026 11:39:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OeKIJuqE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13CD71F000C2;
+	Fri,  4 Dec 2026 11:39:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384379;
-	bh=GpsYCXSpWC9Z1bxdhJKJFEiefax/dw/PgypS08bNrwE=;
+	s=korg; t=1796384382;
+	bh=hi2SYaxv+QWtjGEsEhCTPFWGBN5ELeBcBMPwp45G6vw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f9gWSbZx5obzv6gCRDnb3WqwwSahpAgigkBewXYJ7BD2RPAnY8a59UAylmYdkb7AZ
-	 +QVH3e1j3uUIsfKufscf3sYXE0PtbTG25IfffovDXwl3z13xvGfximWtyii4n/MU6r
-	 JdvkDJMaRFJAdQnLgAEg9TV0WOBHXbv+ARDo0nA4=
+	b=OeKIJuqECB+xw/AZjuHw3MVtHx5W9rtL6HMIv5P2ToQzJnIOJIIomgGJzXURzHwFz
+	 8WSqTbf7wiAMnav4JobKO+A4XbgbChZIjgl7Bv43i35PLUl9m7lueeh9EgbUGSZqKe
+	 dEHtV8YXFSYw5F2g1gI2e/iF3LF1DOlS92Ozkcg4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
+	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0125/1167] Bluetooth: hci_core: Initialize advertising RPA work only once
-Date: Fri,  4 Dec 2026 18:52:32 +0900
-Message-ID: <20261204100705.342689388@linuxfoundation.org>
+Subject: [PATCH 6.6 0126/1167] Bluetooth: validate retained LE Create CIS command length
+Date: Fri,  4 Dec 2026 18:52:33 +0900
+Message-ID: <20261204100705.367415396@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,93 +68,130 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 
-[ Upstream commit a7c5c18b7cc30dcd2a9ae5a0fb38378d3998417e ]
+[ Upstream commit 1eb52f35fc8fb06ab7f2973fff29cba81f96b947 ]
 
-hci_add_adv_instance() also updates existing instances and calls
-INIT_DELAYED_WORK() on their rpa_expired_cb every time, even when the
-work is pending or running. cancel_delayed_work_sync() then no longer
-finds the work, so hci_remove_adv_instance() can free the instance
-under it:
+hci_cs_le_create_cis() retrieves the parameters of the previously sent
+command without their length.  It then trusts num_cis and walks the
+flexible cis[] array when a controller reports a failed command.
 
-  hdev->workqueue                 MGMT_OP_ADD_EXT_ADV_PARAMS
-  adv_instance_rpa_expired()
-                                  hci_dev_lock(hdev)
-                                  hci_add_adv_instance()
-                                    INIT_DELAYED_WORK()
-                                  mgmt_pending_new() fails
-                                  hci_remove_adv_instance()
-                                    cancel_delayed_work_sync()
-                                      returns without waiting
-                                    kfree(adv)
-                                  hci_dev_unlock(hdev)
-    adv->rpa_expired = true
+A five-byte HCI command containing only num_cis can therefore make the
+handler read beyond the command skb.  KASAN reports:
 
-The work has been initialized on every update since it was added.
-Initialize it only when the instance is allocated.
+  BUG: KASAN: slab-out-of-bounds in hci_cs_le_create_cis
+  Read of size 2
+  hci_cs_le_create_cis
+  hci_cmd_status_evt
+  hci_event_packet
 
-KASAN report as below:
+Add a length-returning saved-command helper and require the fixed header
+and complete CIS array before walking it.
 
-    BUG: KASAN: slab-use-after-free in adv_instance_rpa_expired+0x139/0x160
-    Write of size 1 at addr ffff888108d84b2e by task kworker/u17:0/504
+The reproducer no longer triggers a KASAN report with this change.
 
-    Workqueue: hci0 adv_instance_rpa_expired
-    Call Trace:
-     adv_instance_rpa_expired+0x139/0x160
-
-    Allocated by task 560:
-     hci_add_adv_instance+0x68d/0x9d0
-     add_ext_adv_params+0x4d4/0xb60
-     hci_sock_sendmsg+0x128b/0x22e0
-
-    Freed by task 594:
-     kfree+0x307/0x580
-     hci_remove_adv_instance+0x230/0x540
-     add_ext_adv_params+0xa43/0xb60
-     hci_sock_sendmsg+0x128b/0x22e0
-
-    Last potentially related work creation:
-     insert_work+0x37/0x210
-     __queue_work+0xaba/0x1270
-     call_timer_fn+0x171/0x500
-
-    The buggy address belongs to the object at ffff888108d84800
-     which belongs to the cache kmalloc-1k of size 1024
-    The buggy address is located 814 bytes inside of
-     freed 1024-byte region [ffff888108d84800, ffff888108d84c00)
-
-Fixes: a73c046a2869 ("Bluetooth: Implement Set ADV set random address")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Fixes: 26afbd826ee3 ("Bluetooth: Add initial implementation of CIS connections")
+Closes: https://lore.kernel.org/linux-bluetooth/179317462624.87574.6271582002629080499@stu.pku.edu.cn/
+Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ include/net/bluetooth/hci_core.h |  2 ++
+ net/bluetooth/hci_core.c         | 18 ++++++++++++++----
+ net/bluetooth/hci_event.c        |  7 ++++++-
+ 3 files changed, 22 insertions(+), 5 deletions(-)
 
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index b13687023a0f2..9599656b33b11 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -2208,6 +2208,8 @@ void hci_send_sco(struct hci_conn *conn, struct sk_buff *skb);
+ void hci_send_iso(struct hci_conn *conn, struct sk_buff *skb);
+ 
+ void *hci_sent_cmd_data(struct hci_dev *hdev, __u16 opcode);
++void *hci_sent_cmd_data_len(struct hci_dev *hdev, __u16 opcode,
++			    size_t *len);
+ void *hci_recv_event_data(struct hci_dev *hdev, __u8 event);
+ 
+ u32 hci_conn_get_phy(struct hci_conn *conn);
 diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index d5aeede6c623f..eaceb86b5c3cd 100644
+index eaceb86b5c3cd..4c2289103ff92 100644
 --- a/net/bluetooth/hci_core.c
 +++ b/net/bluetooth/hci_core.c
-@@ -1719,6 +1719,9 @@ struct adv_info *hci_add_adv_instance(struct hci_dev *hdev, u8 instance,
- 		if (!adv)
- 			return ERR_PTR(-ENOMEM);
+@@ -3142,7 +3142,8 @@ int __hci_cmd_send(struct hci_dev *hdev, u16 opcode, u32 plen,
+ EXPORT_SYMBOL(__hci_cmd_send);
  
-+		INIT_DELAYED_WORK(&adv->rpa_expired_cb,
-+				  adv_instance_rpa_expired);
+ /* Get data from the previously sent command */
+-static void *hci_cmd_data(struct sk_buff *skb, __u16 opcode)
++static void *hci_cmd_data(struct sk_buff *skb, __u16 opcode,
++			  size_t *len)
+ {
+ 	struct hci_command_hdr *hdr;
+ 
+@@ -3154,23 +3155,32 @@ static void *hci_cmd_data(struct sk_buff *skb, __u16 opcode)
+ 	if (hdr->opcode != cpu_to_le16(opcode))
+ 		return NULL;
+ 
++	if (len)
++		*len = skb->len - HCI_COMMAND_HDR_SIZE;
 +
- 		adv->pending = true;
- 		adv->instance = instance;
- 		list_add(&adv->list, &hdev->adv_instances);
-@@ -1746,8 +1749,6 @@ struct adv_info *hci_add_adv_instance(struct hci_dev *hdev, u8 instance,
- 	else
- 		adv->duration = duration;
+ 	return skb->data + HCI_COMMAND_HDR_SIZE;
+ }
  
--	INIT_DELAYED_WORK(&adv->rpa_expired_cb, adv_instance_rpa_expired);
--
- 	BT_DBG("%s for %dMR", hdev->name, instance);
+ /* Get data from the previously sent command */
+-void *hci_sent_cmd_data(struct hci_dev *hdev, __u16 opcode)
++void *hci_sent_cmd_data_len(struct hci_dev *hdev, __u16 opcode, size_t *len)
+ {
+ 	void *data;
  
- 	return adv;
+ 	/* Check if opcode matches last sent command */
+-	data = hci_cmd_data(hdev->sent_cmd, opcode);
++	data = hci_cmd_data(hdev->sent_cmd, opcode, len);
+ 	if (!data)
+ 		/* Check if opcode matches last request */
+-		data = hci_cmd_data(hdev->req_skb, opcode);
++		data = hci_cmd_data(hdev->req_skb, opcode, len);
+ 
+ 	return data;
+ }
+ 
++/* Get data from the previously sent command */
++void *hci_sent_cmd_data(struct hci_dev *hdev, __u16 opcode)
++{
++	return hci_sent_cmd_data_len(hdev, opcode, NULL);
++}
++
+ /* Get data from last received event */
+ void *hci_recv_event_data(struct hci_dev *hdev, __u8 event)
+ {
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 33e513f033c26..e8b504959bd5f 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -4259,6 +4259,7 @@ static void hci_cs_le_create_cis(struct hci_dev *hdev, u8 status)
+ {
+ 	struct hci_cp_le_create_cis *cp;
+ 	bool pending = false;
++	size_t len;
+ 	int i;
+ 
+ 	bt_dev_dbg(hdev, "status 0x%2.2x", status);
+@@ -4266,10 +4267,14 @@ static void hci_cs_le_create_cis(struct hci_dev *hdev, u8 status)
+ 	if (!status)
+ 		return;
+ 
+-	cp = hci_sent_cmd_data(hdev, HCI_OP_LE_CREATE_CIS);
++	cp = hci_sent_cmd_data_len(hdev, HCI_OP_LE_CREATE_CIS, &len);
+ 	if (!cp)
+ 		return;
+ 
++	if (len < sizeof(*cp) ||
++	    len < struct_size(cp, cis, cp->num_cis))
++		return;
++
+ 	hci_dev_lock(hdev);
+ 
+ 	/* Remove connection if command failed */
 -- 
 2.53.0
 
