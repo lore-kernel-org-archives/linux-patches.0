@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386410;
-	b=R5Mglugm+5KC8P4dxCzIRpnr/3exJHlNtbjV/7pEnF4pgUOgtEnH3QOwomQXV6UrdJMT
-	 RuuK206Z3ZCOI7Z/aG5g9zNYpYwPhxjRgMbvm6ZStXPBe11/pSoXSZLTN0R3JGRKcdsi+
-	 DjwO2WfZjNSvf9sCSH4xGRbulERTqjwad+aaYLES3Ao+MIUcYgP7g53gbA5mRZpEjOqOT
-	 tajN0RgenRRd4tVK+wxF8LV5LXjdKVZ/pmZCfIcQvGaPl6KzULIDOpVMHV6pU9o1jxgS1
-	 fLv6r9sU+qgzSZKHGqDUqAt9R9wPdi8rj6wRMvpI3br1G/9mITuONU1e9dPRhHsED/A==
+	t=1796386412;
+	b=ccSbJsk9PMlj9vxwgumahcL0qwzkIFMaSm4Ml/EFabA8e3hibNWyD5uG8zr5KEe0r7hS
+	 hwQVoB50FaZ4oUUVjh0M/oSYBIZdDffWbvpd6OxW/zoYwsdCulOrAGUDd/HWy6cJZVrPF
+	 zR2oTCOXZfJs91EUmSrA53x6a+1J21sL3wlZUneOYpS44e1TyBTrKUgisFqNbYqIg+Jy3
+	 Tne60KXAhMwzXKvmQd5klNxT1x60iARaAEUrz5d48XlcUtnaJz4lez7ZevBzj+MOAf3DE
+	 I0749TdG3bd+mS72FzEcBggXhirKh8+TE7crsWQehOEXXg5bo0uuisT18aqYCoKFD4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386412;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vY8RhQ4X/SOs1N7jMs7AI/G+jX523Cex0vDPuO7Ejkk=;
-	b=g7SxXLoQ5lz8id68ot5NGO4zD4gHwMWEtRF+Yn1J7zW3iMZr2ouDuG/GptXpTeNI6W2P
-	 bzdPhi0PMrIomXL/GgwRG9ngqRpszoNvD7Z8rEyguVxZGLIhdj/7WAWKgrOR+fZxjGYIk
-	 Y2xMO9r/SPWMzp1yYah8FKb7DkROkQSWfTt0+CSaL8nrbAiorEzDMuGZ0OfCc/TOyTsC1
-	 XRv337YRgJKIyZJCdAOkMDXOKI/as6EKqqZ6n7cwjFSrkOpjm5Gvjr4PVByp2rQ8gTnnu
-	 EoaBMiOitN6RYS7kcUDx7+EmUS+RhFkV1jUBOLxa4wov0QDP9HFJHu3efkOOQmvWUCg==
+	bh=tGhOiO4iH0usPwDNg/WFYrzSrdmDAupmKVpbjJW2ufk=;
+	b=UBu845CBraptV2dBWMyCHWAq32/dAmEWyM30oPv2/caP6faWs/SlFLFUjbD8F3hYX8rr
+	 5w+KC1Drq6rGSd/yhJiPVg766S1entSbC26npiqR+FNGHXQED5shU808EXdjFbNZOCCoh
+	 r91Z9VJWKur8Z67BWnFcKu+u27jdt/cNN7vS3zAKAUezLDdNvFQ4sRfNq0HnrLeeJ4eUE
+	 moEJ8duxM40/dzddbvUvMDTlv2sUxi3hzqRpv3pfnIid7p7t6lGtUYvB1DaWx+9EuPCpE
+	 ZlLIvbzyg2ssLAfNq2v0CbpeIa6EXnDFq9/y5HtM7wK8k86ZMjOWqpwTEq3EtjqOcJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x0e1iGva;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R57Fplup;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0E5606A32C;
-	Fri,  4 Dec 2026 12:13:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCD6606A322;
+	Fri,  4 Dec 2026 12:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x0e1iGva
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB6D1F000C2;
-	Fri,  4 Dec 2026 12:13:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R57Fplup
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F5A1F00897;
+	Fri,  4 Dec 2026 12:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386410;
-	bh=vY8RhQ4X/SOs1N7jMs7AI/G+jX523Cex0vDPuO7Ejkk=;
+	s=korg; t=1796386412;
+	bh=tGhOiO4iH0usPwDNg/WFYrzSrdmDAupmKVpbjJW2ufk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x0e1iGvaNQ0guTqdKrbo3vXN0v6QH9egjKeyn/rFPdhSetNNW3b4OEoz2J4hcHoR8
-	 7lNmg56goYJexjOYpLKBel+Be1wjG2PQ74cay49JoWPFWk20T5tQHS9SYgqTWTToaT
-	 JFb1uj9GdRvBNn0jdMU1rAVPI11RO6hoy1quEspA=
+	b=R57FplupvvHQRiYuK0FZ3aPtP6OaG+5NkMBlQTQdpfboizpGX+8IvBKCFQxR/A4nw
+	 pX0d3Z7v+B908hi/ACrGeebNKxA4oQmYwxJVssbNgdfYjhXxXb6ZxlIrJ6LltUcsTC
+	 Mt9sKPNoSlxout6yu9Te7AuzximlzKLhad2KKXbw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0951/1167] ftrace: Fix lost recursion records in ftrace_record_recursion()
-Date: Fri,  4 Dec 2026 19:06:18 +0900
-Message-ID: <20261204100726.958357560@linuxfoundation.org>
+Subject: [PATCH 6.6 0952/1167] net: dsa: b53: initialize the jumbo frame size register offset
+Date: Fri,  4 Dec 2026 19:06:19 +0900
+Message-ID: <20261204100726.984272631@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,98 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit 7792e21d0a6e2fa819209949e8ba957504bedcd4 ]
+[ Upstream commit 5d30a02245c375a9c5e557b1b7476710c4a94a2d ]
 
-cached_function is set to the current ip before the cmpxchg() that
-claims a slot in recursed_functions[]. When that cmpxchg() loses a
-race for the same slot, the code bumps index and retries via "goto
-again", but the retry immediately matches its own cached_function
-write and returns without ever reaching the bumped-index cmpxchg().
+The chip data specifies both the jumbo port mask and frame size register
+offsets, but b53_switch_init() only copies the former into the device.
+Since the device is zero-initialized, b53_set_jumbo() writes the frame
+size to offset zero instead of the chip-specific size register at 0x05
+or 0x08.
 
-Concretely, for two writers racing on the same index:
+Copy jumbo_size_reg from the chip data along with jumbo_pm_reg so frame
+size updates reach the intended register.
 
-  CPU 0 (ip = A)                    CPU 1 (ip = B)
-  --------------                    --------------
-                                     cmpxchg(&recursed_functions[index].ip,
-                                             0, B);      // succeeds
-  cached_function = A;
-  cmpxchg(&recursed_functions[index].ip,
-          0, A);
-    // fails, old == B
-  index++;
-  goto again;
-  if (A == cached_function)         // true: matches A's own store
-          return;                   // A is dropped, not retried
-
-Once dropped this way, cached_function stays set to A, so every later
-recursion of A also hits the fast path and returns before reaching the
-retry, until some unrelated ip overwrites the cache.
-
-Set cached_function only after the cmpxchg() has claimed the slot. The
-retry path then leaves the cache untouched and no longer matches its
-own store. When the cmpxchg() finds ip already present, the writer
-that installed it sets the cache.
-
-The bug was found with the help of an LLM.
-
-Link: https://patch.msgid.link/20261026182553.221141-1-parri.andrea@gmail.com
-Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Fixes: 967dd82ffc52 ("net: dsa: b53: Add support for Broadcom RoboSwitch")
+Reviewed-by: Jonas Gorski <jonas.gorski@gmail.com>
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_recursion_record.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ drivers/net/dsa/b53/b53_common.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
-index a520b11afb0dd..800569b647178 100644
---- a/kernel/trace/trace_recursion_record.c
-+++ b/kernel/trace/trace_recursion_record.c
-@@ -17,8 +17,8 @@ static struct recursed_functions recursed_functions[CONFIG_FTRACE_RECORD_RECURSI
- static atomic_t nr_records;
- 
- /*
-- * Cache the last found function. Yes, updates to this is racey, but
-- * so is memory cache ;-)
-+ * Cache the last function found in or added to recursed_functions[].
-+ * Updates to this are racy, but this is only a best-effort cache.
-  */
- static unsigned long cached_function;
- 
-@@ -67,24 +67,25 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
- 		}
- 	}
- 
--	cached_function = ip;
--
- 	/*
- 	 * We only want to add a function if it hasn't been added before.
--	 * Add to the current location before incrementing the count.
--	 * If it fails to add, then increment the index (save in i)
--	 * and try again.
-+	 * Claim the current slot before incrementing the count. If the slot
-+	 * is occupied by another function, advance to the next slot and retry.
-+	 *
-+	 * Do not update cached_function until ip is known to be present;
-+	 * otherwise the retry would match its own cache update.
- 	 */
- 	old = cmpxchg(&recursed_functions[index].ip, 0, ip);
- 	if (old != 0) {
- 		/* Did something else already added this for us? */
- 		if (old == ip)
- 			return;
--		/* Try the next location (use i for the next index) */
-+		/* Try the next location */
- 		index++;
- 		goto again;
- 	}
- 
-+	cached_function = ip;
- 	recursed_functions[index].parent_ip = parent_ip;
- 
- 	/*
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index 6cb080712df80..48d51616e8314 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -2775,6 +2775,7 @@ static int b53_switch_init(struct b53_device *dev)
+ 			dev->vta_regs[1] = chip->vta_regs[1];
+ 			dev->vta_regs[2] = chip->vta_regs[2];
+ 			dev->jumbo_pm_reg = chip->jumbo_pm_reg;
++			dev->jumbo_size_reg = chip->jumbo_size_reg;
+ 			dev->imp_port = chip->imp_port;
+ 			dev->num_vlans = chip->vlans;
+ 			dev->num_arl_bins = chip->arl_bins;
 -- 
 2.53.0
 
