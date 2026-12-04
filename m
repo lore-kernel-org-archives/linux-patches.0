@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388614;
-	b=2ee3/RyPmmaShD0Uv2iXgNIJVig7MUCXm85SVDV4mPQ9l+DKWIRhz1WKix4aYfKe1vJ/
-	 e5NggKmCiOM1SFFoACzOZDQZWy9OnYfJiuptZgq44qtV75Sp5tOrtpU7OuFqtVaNRqgYX
-	 yoc3IxouF1kXr8yGl15ebqmz05A7XiASPmbDXV5xMeOx0z53Bh7DrK0GeoIkypDihqBnw
-	 Tf0cMqAuPCa15T/Vlm6iYEnaN1+1S7PhSnaG+i5QFFSc+9pl+tLSE+jnvY58JPc0SKqb4
-	 kYy+a+BzZPUnWalXVgw6I7b/1vx167eoPkJvLB13ZP9ZFgnWfTVJOOulCpPuUDBUVtA==
+	t=1796388617;
+	b=bFFrrSw5lXeKXPBwKdJ4felcMazpLVnJXunEsp45u7Pb3n2AyVfQQIlHRG72UhWRAbpU
+	 qC3zu66N4NkmSRP+uHt5r7TCZeUXG7Om21c/dSgCYuLBNGwduudUegXrvocR+AnURB1tU
+	 Z5dQsXZ4laUVT3EUs3yVm2C/fviC9eDZC+vb7PK0bENeF6d7Tl6f8snHdcj4yMz2vLiuv
+	 +1auCTCU2PurnWCAsDEv3bRfKpsmbX8DR/fT1by8b9YnG+jON+oJwa6lcEfLXqOrWSDCZ
+	 kS7cYvjFmFMUr3rSVRUTOVhYtANnk0/OHrKCQM6+8CQt30urfxwkXrDR1IOYnfrJxsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388617;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=T5iWPx3dw5IiCbYlcyuG6Gq7GHUNh/jGudyo5TodWm0=;
-	b=MQb9kApR1LaHQt/Kxt3o/ZmLTDeUEBGCtpjQQMMW5uQVROJdvntpJ/gw4/csms10W/RB
-	 FvFWnTYpviSTQVMv4UJ/1iH6h+HyvWjUuzvdcthCI0XiGO9t3dM0eUyJLCGvEh0GrjeYm
-	 D/PDBf4pDMS6PHqvi6uhHFfBA74JwhGfIrmBdvt2RBXxVriOeh8M9Z1OxWUmkZuaSQxR5
-	 5FeIJCL0ICge9q9idsF172h5ftMRFie6GJgihWDzbowutJHiqMYo+Bew5oBzfySZV47T9
-	 iwgJ6Ag0JS/44i9kTCIMA2ga4epUlJZnnSMQq1Qw2b/Xj83tt1stsDC/GPF8W7S9FKg==
+	bh=Ek+hzqt/n+stJLeEfniBOwvB2OLKvVJFtfweQqwfPBw=;
+	b=s3LOYpZPVgMOnadQd9klh51uiupqQcAqM8rTdT9WBsSnaTQmwmm+WK9ONnFZopQI5DlE
+	 Er43cPFqCNYOqR+t4O2Bd5z0e6QjjQ/K4NVbsurUnXqNckcQNVVOT91G+ZYO96xE0V3kS
+	 aINPV1BmUML7TXk9xZl6svdS04Xr1tFGTa/ZruAfLioHRBY8QWu47qclNyLcEinODV9w1
+	 DFxauVbEvexSXkKfbKBK3dUn7XgjXdqzlOQD1cmasGQfP7kQc5KWlMVjW0GMBKUJQd7V6
+	 V0t7Yj/gyx+RtZiiRutS1c630ddnTyCcPz10p44eneJ7+HNr662nG3sg2LEAMgY7JPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IjsF8Uso;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rCphodm6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920DA606A322;
-	Fri,  4 Dec 2026 12:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2346C606A322;
+	Fri,  4 Dec 2026 12:50:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IjsF8Uso
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07F761F000C2;
-	Fri,  4 Dec 2026 12:50:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rCphodm6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EC3C1F00897;
+	Fri,  4 Dec 2026 12:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388614;
-	bh=T5iWPx3dw5IiCbYlcyuG6Gq7GHUNh/jGudyo5TodWm0=;
+	s=korg; t=1796388616;
+	bh=Ek+hzqt/n+stJLeEfniBOwvB2OLKvVJFtfweQqwfPBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IjsF8Usoz+ywwSog/TlJskWuYiLn3PiLxDqWzJdvl5Jai1aWX72boq+MMXC6MoQna
-	 q+tFeIfp1rchFp2H6vLWocRA48hkgeQMayxSO/3E0xtphNvIrkl4udu+rqqLLsGVuZ
-	 IU9spWR5Rxpf/hFwHMfOTJYxEpuWRGTyb6o/LGo8=
+	b=rCphodm6WUqGGDXkMpZK/uh3MUsCKiiBpDtKKVYXx2udWxLp9qHujNFMPT156vbUR
+	 nzKdx7mjUTYH6RlsdlU1j91ZA92XdMwCeS439S7K5G7kk36lVX1SgsNz5wwSpTXAGZ
+	 aeOlF9aO3K9V53X2DppyenwEf6QtdKEV93CgymGo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	kernel test robot <lkp@intel.com>,
 	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0688/1059] iio: proximity: sx9360: fix sampling frequency write and available range
-Date: Fri,  4 Dec 2026 19:03:39 +0900
-Message-ID: <20261204100701.816690713@linuxfoundation.org>
+Subject: [PATCH 6.1 0689/1059] iio: common: scmi_sensors: fix truncating 64-bit divisions
+Date: Fri,  4 Dec 2026 19:03:40 +0900
+Message-ID: <20261204100701.840297022@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,103 +72,124 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-commit d252425c1533bfacd5940faa3371af82196bff5b upstream.
+commit 043ececf147863fbd253687aa0b9edcac358a711 upstream.
 
-GNRL_CTRL1/2 hold the scan period in units of 8192 / FOSC, but
-sx9360_set_samp_freq() computes freq * 8192 / FOSC and mis-scales val2,
-which is in micro units. Any integer frequency then programs a period
-of 0, and fractional parts above ~0.26 Hz overflow the int, writing
-0x10 to GNRL_CTRL1 outside the SCANPERIOD field.
+do_div() divides a 64-bit dividend by a 32-bit divisor: the divisor is
+stored in a uint32_t on all architectures. The driver passes 64-bit
+divisors to it in several places, so they are silently truncated:
 
-Compute FOSC / (freq * 8192), rounded to the closest value, and reject
-frequencies outside the 1..2047 period range.
+- scmi_iio_set_odr_val() divides by uHz, which exceeds 32 bits for
+  sampling frequencies above ~4294 Hz.
+- convert_ns_to_freq() divides by interval_ns, which exceeds 32 bits
+  for update intervals of ~4.29 s and above. If its low 32 bits happen
+  to be zero, this is a division by zero.
+- scmi_iio_get_odr_val(), scmi_iio_convert_interval_to_ns(),
+  scmi_iio_sensor_update_cb() and scmi_iio_get_raw_available() divide
+  by int_pow(10, n), which returns u64 and exceeds 32 bits for n >= 10.
+  The SCMI exponent fields allow values down to -16.
 
-The available range doesn't match the limits in the comments next to it
-either: 4 MHz / 8192 is 488.28125 Hz, not 448.28125 Hz,
-4 MHz / (8192 * 2047) is 0.238535 Hz, and (max - min) / 2047 is
-0.238419 Hz. Use those values.
+Truncation results in wrong sampling frequency, timestamp and
+raw_available values being reported to userspace.
 
-Fixes: 1cdb4c47f7f5 ("iio:proximity:sx9360: Add sx9360 support")
+Use div64_u64() and div64_u64_rem(), which take a 64-bit divisor.
+
+Fixes: f774117c96f9 ("iio/scmi: Adding support for IIO SCMI Based Sensors")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202606040245.XfmRpBhA-lkp@intel.com/
 Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-[ sx9360_set_samp_freq() still uses mutex_lock()/mutex_unlock() here,
-not guard(); keep that and add the new checks before taking the lock. ]
+[ Use NSEC_PER_SEC instead of HZ_PER_GHZ, which this tree's units.h
+doesn't have (same value, and what the old code used); resolve context
+conflicts (const_ilog2() timestamp scale, scnprintf()). ]
 Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/proximity/sx9360.c | 30 ++++++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+ drivers/iio/common/scmi_sensors/scmi_iio.c | 27 +++++++++++-----------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/iio/proximity/sx9360.c b/drivers/iio/proximity/sx9360.c
-index 7fa2213d23baf..91b184b8c6baf 100644
---- a/drivers/iio/proximity/sx9360.c
-+++ b/drivers/iio/proximity/sx9360.c
-@@ -15,11 +15,13 @@
- #include <linux/interrupt.h>
+diff --git a/drivers/iio/common/scmi_sensors/scmi_iio.c b/drivers/iio/common/scmi_sensors/scmi_iio.c
+index 54ccf19ab2bb1..43cef5f97f2cb 100644
+--- a/drivers/iio/common/scmi_sensors/scmi_iio.c
++++ b/drivers/iio/common/scmi_sensors/scmi_iio.c
+@@ -14,6 +14,7 @@
+ #include <linux/iio/sysfs.h>
  #include <linux/kernel.h>
- #include <linux/log2.h>
+ #include <linux/kthread.h>
 +#include <linux/math64.h>
- #include <linux/mod_devicetable.h>
  #include <linux/module.h>
- #include <linux/pm.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
-+#include <linux/units.h>
+ #include <linux/scmi_protocol.h>
+ #include <linux/time.h>
+@@ -68,8 +69,7 @@ static int scmi_iio_sensor_update_cb(struct notifier_block *nb,
+ 		tstamp_scale = sensor->sensor_info->tstamp_scale +
+ 			       const_ilog2(NSEC_PER_SEC) / const_ilog2(10);
+ 		if (tstamp_scale < 0) {
+-			do_div(time, int_pow(10, abs(tstamp_scale)));
+-			time_ns = time;
++			time_ns = div64_u64(time, int_pow(10, abs(tstamp_scale)));
+ 		} else {
+ 			time_ns = time * int_pow(10, tstamp_scale);
+ 		}
+@@ -160,7 +160,7 @@ static int scmi_iio_set_odr_val(struct iio_dev *iio_dev, int val, int val2)
+ 	mult = scnprintf(buf, sizeof(buf), "%llu", sf) - 1;
  
- #include <linux/iio/iio.h>
+ 	sec = int_pow(10, mult) * MICROHZ_PER_HZ;
+-	do_div(sec, uHz);
++	sec = div64_u64(sec, uHz);
+ 	if (sec == 0) {
+ 		dev_err(&iio_dev->dev,
+ 			"Trying to set invalid sensor update value for sensor %s",
+@@ -234,13 +234,10 @@ static int scmi_iio_read_avail(struct iio_dev *iio_dev,
  
-@@ -45,6 +47,7 @@
- #define SX9360_REG_GNRL_CTRL1_SCANPERIOD_MASK GENMASK(2, 0)
- #define SX9360_REG_GNRL_CTRL2		0x12
- #define SX9360_REG_GNRL_CTRL2_PERIOD_102MS	0x32
-+#define SX9360_REG_GNRL_SCANPERIOD_MAX		GENMASK(10, 0)
- #define SX9360_REG_GNRL_REG_2_PERIOD_MS(_r)	\
- 	(((_r) * 8192) / (SX9360_FOSC_HZ / 1000))
- #define SX9360_REG_GNRL_FREQ_2_REG(_f)  (((_f) * 8192) / SX9360_FOSC_HZ)
-@@ -184,9 +187,9 @@ static const struct {
- 	int val;
- 	int val2;
- } sx9360_samp_freq_interval[] = {
--	{ 0, 281250 },  /* 4MHz / (8192 * 2047) */
--	{ 0, 281250 },
--	{ 448, 281250 },  /* 4MHz / 8192 */
-+	{ 0, 238535 },  /* 4MHz / (8192 * 2047) */
-+	{ 0, 238419 },
-+	{ 488, 281250 },  /* 4MHz / 8192 */
- };
- 
- static const struct regmap_range sx9360_writable_reg_ranges[] = {
-@@ -387,11 +390,26 @@ static int sx9360_read_avail(struct iio_dev *indio_dev,
- static int sx9360_set_samp_freq(struct sx_common_data *data,
- 				int val, int val2)
+ static void convert_ns_to_freq(u64 interval_ns, u64 *hz, u64 *uhz)
  {
--	int ret, reg;
-+	unsigned int period_ticks;
-+	u64 freq_uHz;
- 	__be16 buf;
-+	int ret;
-+
-+	if (val < 0 || val2 < 0)
-+		return -EINVAL;
-+
-+	freq_uHz = (u64)val * MICROHZ_PER_HZ + val2;
-+	if (!freq_uHz)
-+		return -EINVAL;
-+
-+	/* The register holds the scan period in ticks of 8192 FOSC cycles. */
-+	period_ticks = DIV64_U64_ROUND_CLOSEST((u64)SX9360_FOSC_HZ * MICROHZ_PER_HZ,
-+					       freq_uHz * 8192);
-+	if (!period_ticks || period_ticks > SX9360_REG_GNRL_SCANPERIOD_MAX)
-+		return -EINVAL;
-+
-+	buf = cpu_to_be16(period_ticks);
+-	u64 rem, freq;
++	u64 rem;
  
--	reg = val * 8192 / SX9360_FOSC_HZ + val2 * 8192 / (SX9360_FOSC_MHZ);
--	buf = cpu_to_be16(reg);
- 	mutex_lock(&data->mutex);
+-	freq = NSEC_PER_SEC;
+-	rem = do_div(freq, interval_ns);
+-	*hz = freq;
+-	*uhz = rem * 1000000UL;
+-	do_div(*uhz, interval_ns);
++	*hz = div64_u64_rem(NSEC_PER_SEC, interval_ns, &rem);
++	*uhz = div64_u64(rem * MICROHZ_PER_HZ, interval_ns);
+ }
  
- 	ret = regmap_bulk_write(data->regmap, SX9360_REG_GNRL_CTRL1, &buf,
+ static int scmi_iio_get_odr_val(struct iio_dev *iio_dev, int *val, int *val2)
+@@ -266,7 +263,8 @@ static int scmi_iio_get_odr_val(struct iio_dev *iio_dev, int *val, int *val2)
+ 	mult = SCMI_SENS_CFG_GET_UPDATE_EXP(sensor_config);
+ 	if (mult < 0) {
+ 		sensor_interval_mult = int_pow(10, abs(mult));
+-		do_div(sensor_update_interval, sensor_interval_mult);
++		sensor_update_interval = div64_u64(sensor_update_interval,
++						   sensor_interval_mult);
+ 	} else {
+ 		sensor_interval_mult = int_pow(10, mult);
+ 		sensor_update_interval =
+@@ -393,9 +391,9 @@ static ssize_t scmi_iio_get_raw_available(struct iio_dev *iio_dev,
+ 		 */
+ 		exponent = exponent - scale;
+ 		if (exponent < 0) {
+-			rem = do_div(resolution,
+-				     int_pow(10, abs(exponent))
+-				     );
++			resolution = div64_u64_rem(resolution,
++						   int_pow(10, abs(exponent)),
++						   &rem);
+ 			len = scnprintf(buf, PAGE_SIZE,
+ 					"[%lld %llu.%llu %lld]\n", min_range,
+ 					resolution, rem, max_range);
+@@ -500,7 +498,8 @@ static u64 scmi_iio_convert_interval_to_ns(u32 val)
+ 	mult = SCMI_SENS_INTVL_GET_EXP(val);
+ 	if (mult < 0) {
+ 		sensor_interval_mult = int_pow(10, abs(mult));
+-		do_div(sensor_update_interval, sensor_interval_mult);
++		sensor_update_interval = div64_u64(sensor_update_interval,
++						   sensor_interval_mult);
+ 	} else {
+ 		sensor_interval_mult = int_pow(10, mult);
+ 		sensor_update_interval =
 -- 
 2.53.0
 
