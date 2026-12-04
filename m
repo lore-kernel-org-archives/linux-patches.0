@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379823;
-	b=gSrhXbSAdJWdz/86O+oXLiM4o2+LRIzl1ZHbi+RvVQQqt9yv+E55TW765ZUjUnoQFAZD
-	 OGIrANKqRDVNUuV2CRkN1StwooqzDeDZ5FOzTHx/mZEbd1SfdiC3aIaJMCPGW/IIun5XH
-	 cujTdd/1bb5LjYDc0O7fDCvPJfB3q2gMRkEiUfNc0KVd2GN6kfq+G90C1RD66MgUtGqwI
-	 nMc0xy6/5MNi/jDeszsLQxxLWYpi3KQcZF4HKfLi/vo9LIrIiGnu/bb1P2br8e7Lf7Krm
-	 3x9Qym7P6zhKd7E9v98pXl6dRzyCyOf8E7JdyIg8uhWqynuF5EQZwMAkd89PxhUBr/Q==
+	t=1796379825;
+	b=kCIoB1Ttw+bHSGiwpvkIv2oHYxdI3N2HCXG38u1obh8UI46CewRD0mStEI+vSuEIZqr6
+	 SbX1LEsRCdPs4TxjwCazlkH8xqZgeFEGldweoESmsqlwLWiaGluBImhBOlw9QIF/m9kaY
+	 KLivCVh5GfPK8oeVfDrzUBTPhI7QqjnWFgwlU9jk0GMpgVA2BSvVd+v2w3pSH5Z3Duio2
+	 hVF+TuPZY1ims+r6kIZYPlhM7PUShPv+yrRQhVovyL5mnulvlAcIyNpFAISm6jRK6waT+
+	 VI+5q+j8G1hv0XACT1m3aQycPBK8PjDgIUOQGxv77WMIVOYi3cgDh26jFmjGvVXGDdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379825;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l28dwjv0/lhW9rkehDayxJznph1Hv25s/QGhyAFnqFY=;
-	b=CSyoVzQHnayJCYOW4YR8EJlVUCrDRdl/jCv9tmrM3JJJb0XOcUfYuLvkX6tC+KKfPlrX
-	 8sauPf7GXPBGn6kLqQHM5Xsx2SQro0PF9mj1ynLB6ruw6ClORRdy1UNPTUVrsOKamQR+z
-	 YylGKYcwmTPW/khefqaEEIvtlWztOg+YAk6dfG/vrFfl2ZPPWH8ZbGBWDsawFvP2SS46q
-	 AcDyUZ+goR3+U4mKPZugWp9GOIDDGvZAcIeUFnjdvazsxmJV1HTvyjgXptFIUyOBjINc8
-	 uqoYrfUst2ze1axRXnAN9tjFaRpuM0Wt86Uq8q8f4SXTX4ICAvfq7BgqYJS2ssMotrA==
+	bh=4ugl8A2GRwRE8PkPSwsXkzu7IjVtFoixCdKJHGyj5BU=;
+	b=Vw7uFi+i+zz+P+NwKqMeUom2NqPNhGZX44uNfXn1gufVyXBxgAwoiU9104CAclrN89id
+	 /k8oyzXNeReV2ygZdHjkLpNasg707C74u2dgSvsMTMkSy+PUOrgvO7EPUqF4MmP2Kgknm
+	 lS6b8DPmoFkeaf2TW1QoAZ6GRBRafg4UBobz6s44/3MeKXutEdimvbmTIuG72oKEdIDyE
+	 BwPE6KOofAG6aD/mv49tkwZ5gFS7q2nQ0s8Q5XcDr0bOszHAo3ZDU9M7tEKh0Z2jHEH66
+	 DIZiRox3DuT1CZCoahVE+xKikLxccYHuMr+iIgPmjbqEnWfEZrjpSmr/r3q8TJ9iwSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C0KdDZ5X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0syrEPE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA7D606A322;
-	Fri,  4 Dec 2026 10:23:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0949606A32C;
+	Fri,  4 Dec 2026 10:23:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C0KdDZ5X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC1091F000CE;
-	Fri,  4 Dec 2026 10:23:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0syrEPE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256D91F000C2;
+	Fri,  4 Dec 2026 10:23:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379823;
-	bh=l28dwjv0/lhW9rkehDayxJznph1Hv25s/QGhyAFnqFY=;
+	s=korg; t=1796379825;
+	bh=4ugl8A2GRwRE8PkPSwsXkzu7IjVtFoixCdKJHGyj5BU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C0KdDZ5X6Q14IoYSQo/zCrm+j77FDGiYRMBUz5N0xpmGQCwD6KcpwG9VQy2E4JfJC
-	 sidYYuZodA+ZQXK1K0yZnaFszxtM/DD9fb3+mQH/fzvms7ifd+YPLS/FcKDDh4ihrO
-	 bUKacUzef5e1oA/IKRds636l3aVzfnXNoV6xb3HA=
+	b=o0syrEPEXA6NwPUqlhWmgb7BnxX1IIVhiBTreGT9Y8AwNafjraK3y3fidTj0rr4Ps
+	 YcoF5j5Di0DjEz2UXsr4rLbpRmQh1dBmUj/HWHs46dkx+/Ot600lk413Bj9UJjUcgY
+	 Zd0jF2l5IBAHqRtDxzzqQqAvyC12lZRQlmfNTk9k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 040/555] bpf: Disallow interpreter fallback for arena-related insns
-Date: Fri,  4 Dec 2026 19:01:23 +0900
-Message-ID: <20261204100607.463535211@linuxfoundation.org>
+Subject: [PATCH 6.18 037/703] kprobes: Switch ftrace ops when adding probe with post_handler
+Date: Fri,  4 Dec 2026 18:58:56 +0900
+Message-ID: <20261204100628.592317270@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
-References: <20261204100603.988357525@linuxfoundation.org>
+In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
+References: <20261204100627.522266145@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -64,54 +63,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Leon Hwang <leon.hwang@linux.dev>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 34746b5a84ec37c0ea2bf6808c65c5ed8790eb51 ]
+[ Upstream commit f60f98881b54b0cf36b61f41c91fbd93b76a2d9c ]
 
-Since the interpreter does not support the arena-related insns,
-interpreter fallback should not be allowed for these insns in
-core.c::__bpf_prog_select_runtime().
+When an ftrace-based kprobe is registered without a post_handler, it is
+armed using kprobe_ftrace_ops. If a second probe with a post_handler is
+subsequently registered at the same address, register_aggr_kprobe() sets
+ap->post_handler to aggr_post_handler, but leaves the probe armed using
+kprobe_ftrace_ops.
 
-Currently, when the interpreter executes the arena ST/LDX/STX insns,
-it would hit the BUG_ON() in ___bpf_prog_run() at run time.
+When the probe is later disarmed or disabled, disarm_kprobe_ftrace()
+checks whether p->post_handler is non-NULL and attempts to disarm from
+kprobe_ipmodify_ops. This fails with -ENOENT, decrements
+kprobe_ipmodify_enabled below zero, leaves the probe armed on
+kprobe_ftrace_ops, and aborts unregistration, leading to a use-after-free
+if the probe module is unloaded.
 
-[    2.579196] BPF interpreter: unknown opcode a2 (imm: 0x0)
-[    2.579998] ------------[ cut here ]------------
-[    2.580652] kernel BUG at kernel/bpf/core.c:2349!
-[    2.581314] Oops: invalid opcode: 0000 [#1] SMP PTI
+Switch the armed probe from kprobe_ftrace_ops to kprobe_ipmodify_ops in
+register_aggr_kprobe() outside of text_mutex and cpus_read_lock to avoid
+lockdep and deadlock issues when modifying ftrace code. Defer adding the
+new probe onto ap->list until the ftrace ops switch completes so that the
+new probe's handlers are not published prematurely while ap is still on
+kprobe_ftrace_ops, and mark ap disabled if rollback re-arming fails.
+Also restore ftrace ops registration and counter if ftrace_set_filter_ip()
+fails in __disarm_kprobe_ftrace().
 
-Set jit_required as true when arena map is used in the prog to disallow
-interpreter fallback for arena-related insns.
+Link: https://lore.kernel.org/all/179440641120.328088.15542754095040659094.stgit@devnote2/
 
-Fixes: 6082b6c328b5 ("bpf: Recognize addr_space_cast instruction in the verifier.")
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
-Link: https://lore.kernel.org/bpf/20260715141122.15783-2-leon.hwang@linux.dev
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-[edit]
-  Apply the check_map_prog_compatibility() change in
-  resolve_pseudo_ldimm64(), where this branch handles arena maps.
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+Fixes: 5dd7caf0bdc5 ("kprobes: Skip clearing aggrprobe's post_handler in kprobe-on-ftrace case")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/verifier.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/kprobes.c | 55 +++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 45 insertions(+), 10 deletions(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 4b1d89ec02a8f..bcfc23ff3c57a 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -19841,6 +19841,7 @@ static int resolve_pseudo_ldimm64(struct bpf_verifier_env *env)
- 					return -EOPNOTSUPP;
- 				}
- 				env->prog->aux->arena = (void *)map;
-+				env->prog->jit_required = true;
- 				if (!bpf_arena_get_user_vm_start(env->prog->aux->arena)) {
- 					verbose(env, "arena's user address must be set via map_extra or mmap()\n");
- 					return -EINVAL;
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index a180911d31d58..9b4447879a2ef 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -1120,9 +1120,14 @@ static int __disarm_kprobe_ftrace(struct kprobe *p, struct ftrace_ops *ops,
+ 	(*cnt)--;
+ 
+ 	ret = ftrace_set_filter_ip(ops, (unsigned long)p->addr, 1, 0);
+-	WARN_ONCE(ret < 0, "Failed to disarm kprobe-ftrace at %pS (error %d)\n",
+-		  p->addr, ret);
+-	return ret;
++	if (WARN_ONCE(ret < 0, "Failed to disarm kprobe-ftrace at %pS (error %d)\n",
++		      p->addr, ret)) {
++		if (*cnt == 0)
++			register_ftrace_function(ops);
++		(*cnt)++;
++		return ret;
++	}
++	return 0;
+ }
+ 
+ static int disarm_kprobe_ftrace(struct kprobe *p)
+@@ -1251,16 +1256,12 @@ void kprobe_busy_end(void)
+ }
+ 
+ /* Add the new probe to 'ap->list'. */
+-static int add_new_kprobe(struct kprobe *ap, struct kprobe *p)
++static void add_new_kprobe(struct kprobe *ap, struct kprobe *p)
+ {
+ 	if (p->post_handler)
+ 		unoptimize_kprobe(ap, true);	/* Fall back to normal kprobe */
+ 
+ 	list_add_rcu(&p->list, &ap->list);
+-	if (p->post_handler && !ap->post_handler)
+-		ap->post_handler = aggr_post_handler;
+-
+-	return 0;
+ }
+ 
+ /*
+@@ -1293,6 +1294,8 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
+ {
+ 	int ret = 0;
+ 	struct kprobe *ap = orig_p;
++	bool reset_post_handler = false;
++	bool ftrace_switch_ops = false;
+ 
+ 	scoped_guard(cpus_read_lock) {
+ 		/* For preparing optimization, jump_label_text_reserved() is called */
+@@ -1339,18 +1342,50 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
+ 					| KPROBE_FLAG_DISABLED;
+ 		}
+ 
++		if (p->post_handler && !ap->post_handler) {
++			reset_post_handler = true;
++			if (kprobe_ftrace(ap) && !kprobes_all_disarmed &&
++			    !kprobe_disabled(ap))
++				ftrace_switch_ops = true;
++			else
++				ap->post_handler = aggr_post_handler;
++		}
++
+ 		/* Copy the insn slot of 'p' to 'ap'. */
+ 		copy_kprobe(ap, p);
+-		ret = add_new_kprobe(ap, p);
++		if (!ftrace_switch_ops)
++			add_new_kprobe(ap, p);
++	}
++
++	if (ftrace_switch_ops) {
++		/*
++		 * Must switch ftrace ops outside of text_mutex and cpus_read_lock
++		 * to prevent deadlocks when ftrace code modification acquires text_mutex.
++		 */
++		ret = disarm_kprobe_ftrace(ap);
++		if (ret)
++			return ret;
++
++		ap->post_handler = aggr_post_handler;
++		ret = arm_kprobe_ftrace(ap);
++		if (ret) {
++			ap->post_handler = NULL;
++			if (arm_kprobe_ftrace(ap))
++				ap->flags |= KPROBE_FLAG_DISABLED;
++			return ret;
++		}
++		add_new_kprobe(ap, p);
+ 	}
+ 
+-	if (ret == 0 && kprobe_disabled(ap) && !kprobe_disabled(p)) {
++	if (kprobe_disabled(ap) && !kprobe_disabled(p)) {
+ 		ap->flags &= ~KPROBE_FLAG_DISABLED;
+ 		if (!kprobes_all_disarmed) {
+ 			/* Arm the breakpoint again. */
+ 			ret = arm_kprobe(ap);
+ 			if (ret) {
+ 				ap->flags |= KPROBE_FLAG_DISABLED;
++				if (reset_post_handler)
++					ap->post_handler = NULL;
+ 				list_del_rcu(&p->list);
+ 				synchronize_rcu();
+ 			}
 -- 
 2.53.0
 
