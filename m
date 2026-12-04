@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383578;
-	b=Uyd1dzM7BaDpNWUZP7+pQYWVf+mNH467BtB0dxpbSSl5HtdNJbu+Hv1bhZVER8vSS6fa
-	 /8x3pcedeRfs5L1rdqGhDz2nHCTQcRUDXadAdSgpgjQ1UevfwfNr+zvK7TiPblUld8G1W
-	 fsoWIabYXUE1fjPwqBiDX33KjdAjNc7XkVPSwpdHpACrV/cZFzUis3K1ol3/HMTyV4Vl5
-	 Wv5geFIGwfqZr9svkb5ZNuZ9oc60/nsC1m6wb2X5iJrrlNvvDGjxQTPqMy2gRWYg8OLDr
-	 hAK2H4zU+z1fu7NmMEVh2k0FQ2lmHxoRn8bW6Xuw9c3w8ShD+u6tUioiDi8A4aW7SQg==
+	t=1796383580;
+	b=et/NxI8UAAM0cf9IGdWbawiQQiuEe9Yg/etZB1zKyzbwyrxcgd2LO45oONiG/8KcWWHx
+	 wAgupsE6cv2vR+M/VmAJjVVJI2CF33SlPF9Z65qt48IaByOwKxSQP42cFPKPtR7mTYN2a
+	 XoBQZBEiDjMIB9dL4IpU/PZeHujK8kTsa2drC1qPohnEhfa/0RF9xmj+R75B/s1mDfk1e
+	 EVdGv2aq5rtgkRn7em2gYcJ6OZDtW2zbLLvma7d3qTj7xpaNYn9mNh+q/l2pHN2npFTek
+	 VeNBQJj5vlUTEn9Q1gnPHbo0qcIfTrsTglG5t4euODrczB4zSyO8uA+YBg81AFmrt9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383580;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9kZZvNQuKYFgf2NHX1DkL8WBShajffC5batMO2u2OgQ=;
-	b=PZKFhUE8IXSkr2Gpyp9T1+cI+kUXhwVlReZvS/RojVeF1gLBepzp8pUg58C6DHzNDwYg
-	 g9gLDwepKs3r8w8O5jWtaXKzQQZ+1WgOg2A9EodYjx1JYuKOZNyTLhGX0GwrirjsvXxwO
-	 r4AS7iqYEKZI3F3gucD6U/RiaLqKYXR0XmmRBvOlZ9tTK6yjk4bofziJXqFTTrHlNcc5Y
-	 6/0riwK3v1273cAHMpNeBSP3KQUUMoLb7RnSIHtGcQzzlK6KN4AhGP5XMgcjC7NLZSu+7
-	 w8z8w3lNw1maOc+9DAp2kL6hndRlpm7a+uFimxl1MNzwA8ab62nROdz7h2UR0YZcnsg==
+	bh=uO1ckGQTVA2+yH/6KQ3xzCwZnd1iL+OaBKWeAKy8xsA=;
+	b=KYcTK35oxXf3Zd0ClIgkJQgGOOuSihoPLVOI4QI/7eKjrQKcmxJpobxccRiVxZxKHJxb
+	 xVrYrJxTTkJK6LCzcQ/TkhymfW/Iliq8Et6lxN7x7ergKEpcuZ1gpxBQgdDy2YxjGlcER
+	 SFMajJHCBOVy77u67J+xhHrsCCUtN/NjRMt9c6orOguOHTRP60hN11hNab1KKCeZqj2Lt
+	 wbDzC+5c3GrEGRlnLUqCBa0loZ8GztTUNHGw2xy2b5jATKpBP2QcK8C0wEFGOUnIN81tr
+	 A7Z9ylNpN/OtpklOwJ0xMtOeKGD9ca3DCSZGxHKq04lhv/8GXPesTlzknNKjg8pmShA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VAaD0rjg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Al9dwLXr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324AF606A322;
-	Fri,  4 Dec 2026 11:26:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76709606A32C;
+	Fri,  4 Dec 2026 11:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VAaD0rjg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43231F000C2;
-	Fri,  4 Dec 2026 11:26:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Al9dwLXr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE151F000C2;
+	Fri,  4 Dec 2026 11:26:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383578;
-	bh=9kZZvNQuKYFgf2NHX1DkL8WBShajffC5batMO2u2OgQ=;
+	s=korg; t=1796383580;
+	bh=uO1ckGQTVA2+yH/6KQ3xzCwZnd1iL+OaBKWeAKy8xsA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VAaD0rjg6HdcjrCivvAj3fGWFz1RkYVZVD+aOoQu0G9A08ef0IA1b27Ir5QDnu90/
-	 nWpF+xDdx2lKSVaaYzcDnVEqQRprphDVurUOlLpKQHx8W6RRP2cE1ctKCf6GAyVm9W
-	 yNwY4RRg8Os7jLWw0UFWJ1jaPsIzJk5RsNV98Efs=
+	b=Al9dwLXrGtIB93A/X7kJXsX8Ey3N4Oo1E384FSMu1Xs1ficRJNeoKn3s0i+nLVqlM
+	 iQoNFc5ayeeWkFye+2HPVzHQ5roganZFJqry+lsK81HZHARCRd4qe4M0uT/Nq5ixft
+	 mO5JInsGVmax0shztvFzsLS6Z+pZyLKhk7Ao/o4A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Joseph Telaak <joseph@telaak.dev>,
+	Wang Haoran <wanghr2026@mail.zgclab.edu.cn>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 278/555] net: dsa: b53: fix mirror destination and source state tracking
-Date: Fri,  4 Dec 2026 19:05:21 +0900
-Message-ID: <20261204100619.729497044@linuxfoundation.org>
+Subject: [PATCH 6.12 279/555] net: bcmasp: avoid refcount drain on probe
+Date: Fri,  4 Dec 2026 19:05:22 +0900
+Message-ID: <20261204100619.763181394@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,300 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Fainelli <florian.fainelli@broadcom.com>
+From: Wang Haoran <wanghr2026@mail.zgclab.edu.cn>
 
-[ Upstream commit 320bc9b8e2bc8a5fc75537082529b534ace633e3 ]
+[ Upstream commit 846a6d0982be30aaba5268aac14a0c557d70cc23 ]
 
-The mirror capture control register selects one destination for all
-ingress and egress sources. Adding a rule for another destination
-currently redirects existing rules. Multiple matchall filters can also
-share one source bit, but deleting any one of them clears that bit and
-can disable mirroring while other filters still need it.
+bcmasp_probe() calls of_find_node_by_name(dev->of_node, "ethernet-ports"),
+which unconditionally drops the from-node reference the caller never held.
+Every probe or bind cycle that reaches the port scan, including ones that
+later fail with "No ports found", drains the asp node refcount by one. Once
+it hits zero, of_node_release() deadlocks in its error printk (%pOF on the
+parent while holding devtree_lock with IRQs off), so the machine freezes
+silently with nothing on the console.
 
-Reject a different destination while either source mask is occupied, and
-reference count each port's ingress and egress source bit under RTNL.
-Program a source on its first reference and clear it on its last one.
-Check every mirror register access and record a first reference only
-after programming succeeds. Select the destination before enabling the
-source, and log deletion failures because the callback returns no error.
-Use the source masks to retain the destination after a failed source
-deletion and allow a new destination after a failed capture-control clear.
+Use of_get_child_by_name() which leaves the parent reference alone.
 
-Not all supported switches receive a hardware reset during setup, so
-clear stale capture and source registers before accepting mirror rules.
-Introduce b53_mirror_init() together with its b53 and bcm_sf2 setup
-callers. Rebuild active sources and their destination from the reference
-counts when setup runs again, preserving rules across bcm_sf2 resume.
-Propagate initialization failures instead of accepting stale state.
-
-This depends on "net: dsa: b53: fix mirror port encoding on BCM5325 and
-BCM5365" for the chip-specific source and capture-port helpers.
-
-Fixes: ed3af5fd08eb ("net: dsa: b53: Add support for port mirroring")
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Tested-by: Joseph Telaak <joseph@telaak.dev>
+Fixes: 490cb412007d ("net: bcmasp: Add support for ASP2.0 Ethernet controller")
+Signed-off-by: Wang Haoran <wanghr2026@mail.zgclab.edu.cn>
+Link: https://patch.msgid.link/1795076102979-9-385853cc@mail.zgclab.edu.cn
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/dsa/b53/b53_common.c | 168 ++++++++++++++++++++++++-------
- drivers/net/dsa/b53/b53_priv.h   |   4 +
- drivers/net/dsa/bcm_sf2.c        |   4 +
- 3 files changed, 140 insertions(+), 36 deletions(-)
+ drivers/net/ethernet/broadcom/asp2/bcmasp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index c2cb5ca65ccc3..12b8d4e98819f 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -1287,6 +1287,10 @@ static int b53_setup(struct dsa_switch *ds)
- 		return ret;
- 	}
+diff --git a/drivers/net/ethernet/broadcom/asp2/bcmasp.c b/drivers/net/ethernet/broadcom/asp2/bcmasp.c
+index 35a35aa0ad69b..3c9c7d1d2ca77 100644
+--- a/drivers/net/ethernet/broadcom/asp2/bcmasp.c
++++ b/drivers/net/ethernet/broadcom/asp2/bcmasp.c
+@@ -1347,7 +1347,7 @@ static int bcmasp_probe(struct platform_device *pdev)
  
-+	ret = b53_mirror_init(ds);
-+	if (ret)
-+		return ret;
-+
- 	/* setup default vlan for filtering mode */
- 	pvid = b53_default_pvid(dev);
- 	vl = &dev->vlans[pvid];
-@@ -2420,27 +2424,103 @@ static u16 b53_mirror_capture_port(struct b53_device *dev, int port)
- 	return port;
- }
+ 	bcmasp_init_wol(priv);
  
-+int b53_mirror_init(struct dsa_switch *ds)
-+{
-+	struct b53_device *dev = ds->priv;
-+	u16 ingress = 0, egress = 0, cap_ctl = 0;
-+	unsigned int port;
-+	int ret;
-+
-+	/* A switch reset may leave the previous mirror configuration intact. */
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL, 0);
-+	if (ret)
-+		return ret;
-+
-+	/* DSA retains matchall filters across suspend and resume. */
-+	for (port = 0; port < dev->num_ports; port++) {
-+		if (dev->ports[port].mirror_count[true])
-+			ingress |= b53_mirror_port_mask(dev, port);
-+		if (dev->ports[port].mirror_count[false])
-+			egress |= b53_mirror_port_mask(dev, port);
-+	}
-+
-+	if (!(ingress | egress))
-+		return 0;
-+
-+	cap_ctl = MIRROR_EN | b53_mirror_capture_port(dev, dev->mirror_port);
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, cap_ctl);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL, ingress);
-+	if (ret)
-+		return ret;
-+
-+	return b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL, egress);
-+}
-+EXPORT_SYMBOL(b53_mirror_init);
-+
- int b53_mirror_add(struct dsa_switch *ds, int port,
- 		   struct dsa_mall_mirror_tc_entry *mirror, bool ingress,
- 		   struct netlink_ext_ack *extack)
- {
- 	struct b53_device *dev = ds->priv;
--	u16 reg, loc;
-+	unsigned int *mirror_count = &dev->ports[port].mirror_count[ingress];
-+	u16 reg, other_reg, loc, other_loc, cap_ctl;
-+	u16 cap_mask = b53_mirror_capture_port_mask(dev);
-+	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
-+	int ret;
- 
--	if (ingress)
--		loc = B53_IG_MIR_CTL;
--	else
--		loc = B53_EG_MIR_CTL;
-+	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
-+	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
- 
--	b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
--	reg |= b53_mirror_port_mask(dev, port);
--	b53_write16(dev, B53_MGMT_PAGE, loc, reg);
-+	ret = b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
-+	if (ret)
-+		return ret;
- 
--	b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &reg);
--	reg &= ~b53_mirror_capture_port_mask(dev);
--	reg |= b53_mirror_capture_port(dev, mirror->to_local_port);
--	reg |= MIRROR_EN;
--	b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, reg);
-+	ret = b53_read16(dev, B53_MGMT_PAGE, other_loc, &other_reg);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &cap_ctl);
-+	if (ret)
-+		return ret;
-+
-+	if (((reg | other_reg) & MIRROR_MASK) &&
-+	    (cap_ctl & cap_mask) != cap_port) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Only one mirroring destination is supported");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (*mirror_count) {
-+		(*mirror_count)++;
-+		return 0;
-+	}
-+
-+	/* Select the destination before enabling the new source. */
-+	cap_ctl &= ~cap_mask;
-+	cap_ctl |= cap_port;
-+	cap_ctl |= MIRROR_EN;
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, cap_ctl);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, loc,
-+			  reg | b53_mirror_port_mask(dev, port));
-+	if (ret)
-+		return ret;
-+
-+	(*mirror_count)++;
-+	dev->mirror_port = mirror->to_local_port;
- 
- 	return 0;
- }
-@@ -2450,38 +2530,54 @@ void b53_mirror_del(struct dsa_switch *ds, int port,
- 		    struct dsa_mall_mirror_tc_entry *mirror)
- {
- 	struct b53_device *dev = ds->priv;
--	bool loc_disable = false, other_loc_disable = false;
--	u16 reg, loc;
-+	unsigned int *mirror_count =
-+		&dev->ports[port].mirror_count[mirror->ingress];
-+	u16 reg, other_reg, loc, other_loc;
-+	int ret;
- 
--	if (mirror->ingress)
--		loc = B53_IG_MIR_CTL;
--	else
--		loc = B53_EG_MIR_CTL;
-+	if (!*mirror_count)
-+		return;
-+
-+	if (--(*mirror_count))
-+		return;
-+
-+	loc = mirror->ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
-+	other_loc = mirror->ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
- 
- 	/* Update the desired ingress/egress register */
--	b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
-+	ret = b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
-+	if (ret)
-+		goto err;
-+
- 	reg &= ~b53_mirror_port_mask(dev, port);
--	if (!(reg & MIRROR_MASK))
--		loc_disable = true;
--	b53_write16(dev, B53_MGMT_PAGE, loc, reg);
-+	ret = b53_write16(dev, B53_MGMT_PAGE, loc, reg);
-+	if (ret)
-+		goto err;
- 
- 	/* Now look at the other one to know if we can disable mirroring
- 	 * entirely
- 	 */
--	if (mirror->ingress)
--		b53_read16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL, &reg);
--	else
--		b53_read16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL, &reg);
--	if (!(reg & MIRROR_MASK))
--		other_loc_disable = true;
-+	ret = b53_read16(dev, B53_MGMT_PAGE, other_loc, &other_reg);
-+	if (ret)
-+		goto err;
- 
--	b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &reg);
--	/* Both no longer have ports, let's disable mirroring */
--	if (loc_disable && other_loc_disable) {
--		reg &= ~MIRROR_EN;
--		reg &= ~b53_mirror_capture_port_mask(dev);
--	}
--	b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, reg);
-+	if ((reg | other_reg) & MIRROR_MASK)
-+		return;
-+
-+	ret = b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &reg);
-+	if (ret)
-+		goto err;
-+
-+	reg &= ~(MIRROR_EN | b53_mirror_capture_port_mask(dev));
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, reg);
-+	if (ret)
-+		goto err;
-+
-+	return;
-+
-+err:
-+	dev_err(dev->dev, "Failed to delete mirror rule for port %d: %d\n",
-+		port, ret);
- }
- EXPORT_SYMBOL(b53_mirror_del);
- 
-diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index f981537bc0a1b..ccd1928490846 100644
---- a/drivers/net/dsa/b53/b53_priv.h
-+++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -94,6 +94,8 @@ struct b53_pcs {
- #define B53_N_PCS	2
- 
- struct b53_port {
-+	/* References to each egress/ingress mirror source mask bit. */
-+	unsigned int mirror_count[2];
- 	u16		vlan_ctl_mask;
- 	u16		pvid;
- 	struct ethtool_keee eee;
-@@ -143,6 +145,7 @@ struct b53_device {
- 
- 	/* run time configuration */
- 	bool enable_jumbo;
-+	unsigned int mirror_port;
- 
- 	unsigned int num_vlans;
- 	struct b53_vlan *vlans;
-@@ -376,6 +379,7 @@ int b53_mdb_add(struct dsa_switch *ds, int port,
- int b53_mdb_del(struct dsa_switch *ds, int port,
- 		const struct switchdev_obj_port_mdb *mdb,
- 		struct dsa_db db);
-+int b53_mirror_init(struct dsa_switch *ds);
- int b53_mirror_add(struct dsa_switch *ds, int port,
- 		   struct dsa_mall_mirror_tc_entry *mirror, bool ingress,
- 		   struct netlink_ext_ack *extack);
-diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
-index 99b44e20c6fee..729feaf036e1b 100644
---- a/drivers/net/dsa/bcm_sf2.c
-+++ b/drivers/net/dsa/bcm_sf2.c
-@@ -1061,6 +1061,10 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
- 	unsigned int port;
- 	int ret;
- 
-+	ret = b53_mirror_init(ds);
-+	if (ret)
-+		return ret;
-+
- 	/* Enable all valid ports and disable those unused */
- 	for (port = 0; port < priv->hw_params.num_ports; port++) {
- 		/* IMP port receives special treatment */
+-	ports_node = of_find_node_by_name(dev->of_node, "ethernet-ports");
++	ports_node = of_get_child_by_name(dev->of_node, "ethernet-ports");
+ 	if (!ports_node) {
+ 		dev_warn(dev, "No ports found\n");
+ 		ret = -EINVAL;
 -- 
 2.53.0
 
