@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384884;
-	b=YSU7MnGdqe1vRWRXy7ts+rEi+AaY1QhDR8RLcBeLgAbIPGEXBf2eMXdyZw9VtBSaT0Gm
-	 EAbJJBJ0O9V3CEpY3M4WqWHubHiCO07PiQpornwDPBtYJCKNuAKjlC8Ni+Q7hSP3Zxvdi
-	 6678yxHzbxlkFqONRMUeYpGG6gf+qCi5zobjS1GdvQ38NC0GP/LjJKtGfF29u/vyQDqEy
-	 GiTrsz51+V9aaNvvncaMsXIkVzyHyZnWmm99kVGvAcy1hsD9DX4mIx3V/h+4V9twl79uB
-	 HW+s/syKEunLFNzWgj+9Vc7pHS5HJZpjJIjuXwhe2+8H0DmnC7k5bxMptlY2AwKjZ3g==
+	t=1796384886;
+	b=JV2Hh8Uc1D2n9ssJSHKey4BcsRCXP0f3hI3XUgT5w4/Jhz6+IiW91oVoxs9NP47Fnz0V
+	 b859ME2KVNpB+Yzzsz5LOqQTY7iE1nf+v+g6d8fffmhMdEPLam51g6odOwxg8T5psl1ey
+	 ha505RVIMr0I2FE9cz1PNPeIhsbZ5NIyryo7naOwCgbjDNE3VLExCIybzdafw1CY50rjr
+	 VATilKgj08mRLlUnZjkJtzOXgrAXo0loShSe0nPCDk78VygB2r329a80Iufp/6Go6+AQl
+	 VUM0anbYoZJ6H83w1TYJKOdTipyZi5Bon5vTim4CUIQ7FaoDyooGLcee3w35yCf7SZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384886;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rdc/b6ynkFYcun/YTzLSqBsKnT+oPVJ2Ik29NNMRmao=;
-	b=kdtLy6Dx9bAQlMcO2p/e9G+6Y8ViQSTsDq1gV5RDfGVYxZqnEfujwNtIaTzL6nuKEprt
-	 WXAz+e3NUoAKfQUYPPrgEzTash8wnYmumy/AmiNcy2/o/kkMD6G3B64qbRpy7uVJOOqyH
-	 43YuCar7Fjczhhbgu1mA8PRpuQ8fNW7FJhzGeWHlH5S/O/wz8JFnp4E5u8/31eey59X7d
-	 dm99CQOSJyTAojOGGUk8sX2UbgPN19NhSNNPHxEv6GD4F+18dyzaqN3AB42hh06IJD6gJ
-	 25PUxL9UUoNms1Xrzhu2Rc7sy8bTa9Qfqv8yKjfgvpbMg/P8Ttr2htK1UcDlSXnuYsg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iyGBCXaqk3z+eSocIA0lMnc3qiY+V/MyrrtE5VeIFsI=;
+	b=L/apuYz2fp1+ntmurzAqvvSqMRwl9pfxDfbTvWXTatttPSyG8+ZF2U2xIGdakIpFItUQ
+	 FwaJyXJ3ecAUKZdJH58KKefXfEAsf/WErs6ceer5ehBUiixYTG3Bjh3V/ahM9t2h/b7q/
+	 p2glkpdFVkH4d6tEONnf3YkJDTfsOPq/Rs/WvIPZdAl5d+BEhADelK5CfEi4eZfnHbDCs
+	 bkjBUGSaH/DkUHNuAzSfDUM22r02RN+56WKnrC09/h6cFU1eXAigpuvB8hvH1ia04hqWb
+	 kUziztZFEzCOxUHdo6VOHZOE6uPBeMyoH8zF2CF6JPAgB3dadCFQGZMf/7skvl2X9+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h7cONJZS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h3XQEwTn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F66606A322;
-	Fri,  4 Dec 2026 11:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22F4606A322;
+	Fri,  4 Dec 2026 11:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h7cONJZS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6B401F000CE;
-	Fri,  4 Dec 2026 11:48:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h3XQEwTn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 199FD1F00897;
+	Fri,  4 Dec 2026 11:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384884;
-	bh=rdc/b6ynkFYcun/YTzLSqBsKnT+oPVJ2Ik29NNMRmao=;
+	s=korg; t=1796384886;
+	bh=iyGBCXaqk3z+eSocIA0lMnc3qiY+V/MyrrtE5VeIFsI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h7cONJZSyZ9Xf2rx1mS2k5gnswHkTJ28jNSDZaJyTx+K4nh6cn4t/rCQSA1wOzkmQ
-	 pEllhMk0y9doJ1c38g0p6+K+XIoXjb2HtANxOWsifNDhGni1Jli7CP3fzkbM2MeVV2
-	 1jjxppXmgq/WjPz8IQp1VIR6Qj6qxY6YNaKmzMbQ=
+	b=h3XQEwTnNAPNo/YTTnra3MeqnPj+3SPUFdQRpY5Dd7oC7mAFBsLR5+eFL+lpeHIkU
+	 N9+ItSTS9BLxvpi5+e7ZaOvvE9bNw5mdxU7O3WtxdXrGghpLKFXqYGY7O2UEzOXV8D
+	 XWCpqlNuZ1CWwQv5tAMQT4frmYwtAaMza8KhO1VM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ahsan Atta <ahsan.atta@intel.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0335/1167] crypto: qat - hold cfg->lock when accessing config sections
-Date: Fri,  4 Dec 2026 18:56:02 +0900
-Message-ID: <20261204100710.725185193@linuxfoundation.org>
+Subject: [PATCH 6.6 0336/1167] serial: txx9: Drop noop probe function and dangerous remove callback
+Date: Fri,  4 Dec 2026 18:56:03 +0900
+Message-ID: <20261204100710.750488648@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,167 +64,132 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ahsan Atta <ahsan.atta@intel.com>
+From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
 
-[ Upstream commit cb3a1364fed9ea7b063e3ae026177a145abb5940 ]
+[ Upstream commit 22c6a6ac74c2434735638e7ef1101597ae263aec ]
 
-adf_cfg_sec_find() walks the per-device section list without holding
-cfg->lock, and the returned section pointer is used later under the
-lock. A concurrent section deletion under cfg->lock
-(adf_cfg_del_all_except() on device down, or adf_cfg_dev_remove() on
-removal) can free the section first, leading to a use-after-free.
+The only platform device that can be bound to the driver is allocated by
+the driver itself. That device doesn't have platdata, so the probe
+function only consists of a loop that is never run and thus can be
+dropped without loss of functionality.
 
-The debugfs dev_cfg reader has the same problem: qat_dev_cfg_show()
-walks both the section list and each section's param_head under the
-global qat_cfg_read_lock mutex, not the per-device cfg->lock used by the
-add and delete paths, so the two do not serialise. Updating an existing
-key frees the old key_val under cfg->lock, so even a config write
-concurrent with an open dev_cfg read can free an entry mid-walk, a wider
-window than section deletion alone.
+The remove function then should better not undo things that were not
+done in the first place. That happens because serial_txx9_init() calls
+serial_txx9_register_ports() with the created platform device and so
+up->dev == &dev->dev evaluates to true and uart_remove_one_port() is
+called twice for each port.
 
-Take cfg->lock around the section lookup in adf_cfg_add_key_value_param()
-and around the lookup and insert in adf_cfg_section_add(), and use
-down_read()/up_read(&cfg->lock) in the debugfs start/stop callbacks.
-Remove the now-unused qat_cfg_read_lock.
+So let serial_txx9_exit() undo exactly what serial_txx9_init() does and
+remove the useless respectively wrong functions.
 
-While here, return -ENOENT rather than -EFAULT when the section is not
-found; EFAULT (bad userspace address) is not meaningful for this case.
-
-Fixes: d8cba25d2c68 ("crypto: qat - Intel(R) QAT driver framework")
-Signed-off-by: Ahsan Atta <ahsan.atta@intel.com>
-Reviewed-by: Giovanni Cabiddu <giovanni.cabiddu@intel.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
-[ sashal: Context adjusted for missing kzalloc_obj() helper, keeping the older kzalloc(sizeof(*sec), GFP_KERNEL) allocation in adf_cfg_section_add(). ]
+Fixes: 0970769aceb9 ("[SERIAL] serial_txx9 driver update")
+Reviewed-by: Atsushi Nemoto <anemo@mba.ocn.ne.jp>
+Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+Link: https://patch.msgid.link/cd4fce2cef14907ebe4713c147f8896924380e44.1786697789.git.u.kleine-koenig@baylibre.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Adjusted for the older API where the deleted serial_txx9_remove() returns int instead of void; all added code matches upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/crypto/intel/qat/qat_common/adf_cfg.c | 49 +++++++++++--------
- 1 file changed, 29 insertions(+), 20 deletions(-)
+ drivers/tty/serial/serial_txx9.c | 56 ++------------------------------
+ 1 file changed, 3 insertions(+), 53 deletions(-)
 
-diff --git a/drivers/crypto/intel/qat/qat_common/adf_cfg.c b/drivers/crypto/intel/qat/qat_common/adf_cfg.c
-index 2cf102ad4ca82..5d0b66f8dab1b 100644
---- a/drivers/crypto/intel/qat/qat_common/adf_cfg.c
-+++ b/drivers/crypto/intel/qat/qat_common/adf_cfg.c
-@@ -1,6 +1,5 @@
- // SPDX-License-Identifier: (BSD-3-Clause OR GPL-2.0-only)
- /* Copyright(c) 2014 - 2020 Intel Corporation */
--#include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/list.h>
- #include <linux/seq_file.h>
-@@ -8,13 +7,11 @@
- #include "adf_cfg.h"
- #include "adf_common_drv.h"
+diff --git a/drivers/tty/serial/serial_txx9.c b/drivers/tty/serial/serial_txx9.c
+index be08fb6f749c8..0c7267d78545e 100644
+--- a/drivers/tty/serial/serial_txx9.c
++++ b/drivers/tty/serial/serial_txx9.c
+@@ -1008,7 +1008,8 @@ static void serial_txx9_unregister_port(int line)
+ 	struct uart_port *uart = &serial_txx9_ports[line];
  
--static DEFINE_MUTEX(qat_cfg_read_lock);
--
- static void *qat_dev_cfg_start(struct seq_file *sfile, loff_t *pos)
- {
- 	struct adf_cfg_device_data *dev_cfg = sfile->private;
- 
--	mutex_lock(&qat_cfg_read_lock);
-+	down_read(&dev_cfg->lock);
- 	return seq_list_start(&dev_cfg->sec_list, *pos);
+ 	mutex_lock(&serial_txx9_mutex);
+-	uart_remove_one_port(&serial_txx9_reg, uart);
++	if (uart->iobase || uart->mapbase)
++		uart_remove_one_port(&serial_txx9_reg, uart);
+ 	uart->flags = 0;
+ 	uart->type = PORT_UNKNOWN;
+ 	uart->iobase = 0;
+@@ -1018,53 +1019,6 @@ static void serial_txx9_unregister_port(int line)
+ 	mutex_unlock(&serial_txx9_mutex);
  }
  
-@@ -42,7 +39,9 @@ static void *qat_dev_cfg_next(struct seq_file *sfile, void *v, loff_t *pos)
- 
- static void qat_dev_cfg_stop(struct seq_file *sfile, void *v)
- {
--	mutex_unlock(&qat_cfg_read_lock);
-+	struct adf_cfg_device_data *dev_cfg = sfile->private;
-+
-+	up_read(&dev_cfg->lock);
- }
- 
- static const struct seq_operations qat_dev_cfg_sops = {
-@@ -252,13 +251,10 @@ int adf_cfg_add_key_value_param(struct adf_accel_dev *accel_dev,
- 				enum adf_cfg_val_type type)
- {
- 	struct adf_cfg_device_data *cfg = accel_dev->cfg;
-+	struct adf_cfg_section *section;
- 	struct adf_cfg_key_val *key_val;
--	struct adf_cfg_section *section = adf_cfg_sec_find(accel_dev,
--							   section_name);
- 	char temp_val[ADF_CFG_MAX_VAL_LEN_IN_BYTES];
+-/*
+- * Register a set of serial devices attached to a platform device.
+- */
+-static int serial_txx9_probe(struct platform_device *dev)
+-{
+-	struct uart_port *p = dev_get_platdata(&dev->dev);
+-	struct uart_port port;
+-	int ret, i;
 -
--	if (!section)
--		return -EFAULT;
-+	int ret = 0;
+-	memset(&port, 0, sizeof(struct uart_port));
+-	for (i = 0; p && p->uartclk != 0; p++, i++) {
+-		port.iobase	= p->iobase;
+-		port.membase	= p->membase;
+-		port.irq	= p->irq;
+-		port.uartclk	= p->uartclk;
+-		port.iotype	= p->iotype;
+-		port.flags	= p->flags;
+-		port.mapbase	= p->mapbase;
+-		port.dev	= &dev->dev;
+-		port.has_sysrq	= IS_ENABLED(CONFIG_SERIAL_TXX9_CONSOLE);
+-		ret = serial_txx9_register_port(&port);
+-		if (ret < 0) {
+-			dev_err(&dev->dev, "unable to register port at index %d "
+-				"(IO%lx MEM%llx IRQ%d): %d\n", i,
+-				p->iobase, (unsigned long long)p->mapbase,
+-				p->irq, ret);
+-		}
+-	}
+-	return 0;
+-}
+-
+-/*
+- * Remove serial ports registered against a platform device.
+- */
+-static int serial_txx9_remove(struct platform_device *dev)
+-{
+-	int i;
+-
+-	for (i = 0; i < UART_NR; i++) {
+-		struct uart_port *up = &serial_txx9_ports[i];
+-
+-		if (up->dev == &dev->dev)
+-			serial_txx9_unregister_port(i);
+-	}
+-	return 0;
+-}
+-
+ #ifdef CONFIG_PM
+ static int serial_txx9_suspend(struct platform_device *dev, pm_message_t state)
+ {
+@@ -1096,8 +1050,6 @@ static int serial_txx9_resume(struct platform_device *dev)
+ #endif
  
- 	key_val = kzalloc(sizeof(*key_val), GFP_KERNEL);
- 	if (!key_val)
-@@ -291,20 +287,28 @@ int adf_cfg_add_key_value_param(struct adf_accel_dev *accel_dev,
- 	 *    anything (the newly created key_val is freed).
- 	 */
- 	down_write(&cfg->lock);
-+
-+	section = adf_cfg_sec_find(accel_dev, section_name);
-+	if (!section) {
-+		kfree(key_val);
-+		ret = -ENOENT;
-+		goto unlock;
-+	}
-+
- 	if (!adf_cfg_key_val_get(accel_dev, section_name, key, temp_val)) {
- 		if (strncmp(temp_val, key_val->val, sizeof(temp_val))) {
- 			adf_cfg_keyval_remove(key, section);
- 		} else {
- 			kfree(key_val);
--			goto out;
-+			goto unlock;
- 		}
+ static struct platform_driver serial_txx9_plat_driver = {
+-	.probe		= serial_txx9_probe,
+-	.remove		= serial_txx9_remove,
+ #ifdef CONFIG_PM
+ 	.suspend	= serial_txx9_suspend,
+ 	.resume		= serial_txx9_resume,
+@@ -1251,9 +1203,7 @@ static void __exit serial_txx9_exit(void)
+ 	platform_driver_unregister(&serial_txx9_plat_driver);
+ 	platform_device_unregister(serial_txx9_plat_devs);
+ 	for (i = 0; i < UART_NR; i++) {
+-		struct uart_port *up = &serial_txx9_ports[i];
+-		if (up->iobase || up->mapbase)
+-			uart_remove_one_port(&serial_txx9_reg, up);
++		serial_txx9_unregister_port(i);
  	}
  
- 	adf_cfg_keyval_add(key_val, section);
- 
--out:
-+unlock:
- 	up_write(&cfg->lock);
--	return 0;
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(adf_cfg_add_key_value_param);
- 
-@@ -322,21 +326,26 @@ EXPORT_SYMBOL_GPL(adf_cfg_add_key_value_param);
- int adf_cfg_section_add(struct adf_accel_dev *accel_dev, const char *name)
- {
- 	struct adf_cfg_device_data *cfg = accel_dev->cfg;
--	struct adf_cfg_section *sec = adf_cfg_sec_find(accel_dev, name);
-+	struct adf_cfg_section *sec;
-+	int ret = 0;
- 
--	if (sec)
--		return 0;
-+	down_write(&cfg->lock);
-+
-+	if (adf_cfg_sec_find(accel_dev, name))
-+		goto unlock;
- 
- 	sec = kzalloc(sizeof(*sec), GFP_KERNEL);
--	if (!sec)
--		return -ENOMEM;
-+	if (!sec) {
-+		ret = -ENOMEM;
-+		goto unlock;
-+	}
- 
- 	strscpy(sec->name, name, sizeof(sec->name));
- 	INIT_LIST_HEAD(&sec->param_head);
--	down_write(&cfg->lock);
- 	list_add_tail(&sec->list, &cfg->sec_list);
-+unlock:
- 	up_write(&cfg->lock);
--	return 0;
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(adf_cfg_section_add);
- 
+ 	uart_unregister_driver(&serial_txx9_reg);
 -- 
 2.53.0
 
