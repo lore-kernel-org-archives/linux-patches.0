@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381434;
-	b=D5wv4qV5VVeaSDvLvI1/gqvWOakflqPTtR1/98S9OFTzKHWqfsg811n9GpVspt03UeDI
-	 B6LcliUCPAzvM8KNVwKRCf2L3N+MOZqix4fCqVcN8ypaiARbPqamd7+xC4Gxqau1DnAzG
-	 TKfTh5Yq22+wvVyaCAcCG8AcB1jFpVKERiXiViAI1hvh1smXzQRr2gc5UDowkTX1mXgQY
-	 p9XMGSa+xOZL9j45nzZgfVXdScOA1q3TRZAJrnuwpbrl84Ba5XaFd5oqQaD8zHL63AA96
-	 CAQGPMGub7276TigOOuRka1Bj0bLV+IGCYKvA4fmEFHbhbiTLwOqSUz2Z834BGM6N/A==
+	t=1796381436;
+	b=3Tf5NH2ge27qo2zsjM3GkdUsDCGE98vg+gPLhyVSy2PzPxe5KdOVTT4jcRBgR29tv0c5
+	 UC7Eu0XKpFTsigHxdZFt4UXbGRz9RJ20nGjM2m0/lXjTJVjLQOB2syEC0rb4HbIoXrF/N
+	 xEJ5o3FKH5/79XFx4CHRKoPFU2vOyiS3tonWAPArhCSbuSWBgMrZ1UZyY/zKHFcgPotjq
+	 UeibMIen/qQf3TA8wEeq2E2MwwBJIRsUmDZGRBEnAO3WnZAQhYqT45YoXfqclcyHIj7F/
+	 U9aZD3yB+qbZDU8DS0Ens+t/FlNmS31zAXADi37frFXJxi36KI4VON6DnRphyf3gA8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yoxwgQAqhPNRUbooEpXQcn8wu0PN+fQX7Sw0bWlsuzk=;
-	b=QWrAE8YF0bo7ewrMwuyeLuzi4S3t79IbAoZAuEZLn5oIou5fvtX+zKYjI/kL1Dd8gjdt
-	 CS5h6KYgA/wZLZmspb2woWpma1Ngpt2nva/iVd2ROufohixQ9n86X5BufvCAZLVF4ZN7G
-	 BpjumxGi9/olb6la+zKqN+ojUStUI5CTbb76cLkDjoo6CSZe8RljvpqH1HYWugLgrKd/P
-	 CYhhgY/OPWEntYKY+HpKYTxygQw+nAp9otQVY2F5eWhoe5HVzFWSZfRYmTUoIm9asx7O1
-	 svqp4gy2YzSaG8lv8hsnxSHdfyI6SQHa1/Mn5HirP4EVs8+BJQStPc4bQOF8cVOJ65Q==
+	bh=gW+Q7Mz7cAyPrHA0EmldTztZMjX7b0zQQJbdBMWG+GE=;
+	b=N0kCa5+2+bCsZbnT8akTWsgQDqzaeZzPk6mky7wUm/88skWTKNQOJz5qLYduVZ4QxqLt
+	 vApmAFbXVIVLX4AnxaJDfYM+5COfJPIPkGakasH4DLdO4W2ez7iqieljjLctoS9vc+2K1
+	 wKTTjA7yn1qov1WdahnywQl1/FEEkpUmeQVBbTzk/u5XeLiFj2UPTOUiEN0HwXS975Few
+	 1HbI6u0wruCGNeh+yEs905LMOMf9TJLuKCIE+zm0cHWaQ+gqbygXKeNXGWLgZ4UMAcXeu
+	 SZPp/UrcdRtpiT8j5fua/XnjfE5C1Qn3ICVZ1dxt01KfkLUPTBOi1TZ9jfJIYD8qJSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1j2Z55+6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XRFnzY7G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384DF606A33C;
-	Fri,  4 Dec 2026 10:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ECE0606A330;
+	Fri,  4 Dec 2026 10:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1j2Z55+6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77901F000C2;
-	Fri,  4 Dec 2026 10:50:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XRFnzY7G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC3181F00897;
+	Fri,  4 Dec 2026 10:50:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381434;
-	bh=yoxwgQAqhPNRUbooEpXQcn8wu0PN+fQX7Sw0bWlsuzk=;
+	s=korg; t=1796381436;
+	bh=gW+Q7Mz7cAyPrHA0EmldTztZMjX7b0zQQJbdBMWG+GE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1j2Z55+6mqVjzfKl3UC1CiFGV1msVVYUi268iKXmpBfc12i2uyFVGxtQN5+lKR/dU
-	 5av9cPnsU+f9VN21gwgtOgvlfCDZhTI+3MlN7Je6mqaGyleO9PDd8G3xZVobus3VrW
-	 gxogoPyFZCF8NdKkyGI8Kk4Ge8X51ivqv0wzQtvE=
+	b=XRFnzY7GdhdPn2bc4LqvoH57Eu5mpETZTaMzpTSU/Sx3AYYCK/e1DpdeH9cPQQge7
+	 EE+/LqSnw2HpAZWJN//RQEr3Duez3hZ5s4rlAVKFet4cSdflcflnrcCIsos7n8ZRWH
+	 vzeZPIDpm0TpwMGAri4HM/IpMmQ8wymaV3LG5TjY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>,
 	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
 	Suyuan Wang <stevewong@hust.edu.cn>,
 	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 7.3 662/742] smb: client: dont use read data that failed signature verification
-Date: Fri,  4 Dec 2026 19:08:46 +0900
-Message-ID: <20261204100652.661618368@linuxfoundation.org>
+Subject: [PATCH 7.3 663/742] smb: client: fail SMB2 responses with a bad signature
+Date: Fri,  4 Dec 2026 19:08:47 +0900
+Message-ID: <20261204100652.686639979@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,37 +71,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit a1a0ef3ba8e802060bfc2b0ebf131a2cf98c3b71 upstream.
+commit 2a5bd7a2bbb787483cd69ecf099e2b591e3633b2 upstream.
 
-When smb2_readv_callback() finds a bad signature, it sets the error in
-rdata->result but leaves rdata->got_bytes alone. Further down, a short
-read that reaches the remote EOF clears the error again:
+smb2_check_receive() checks the response signature when signing is on,
+but a failed check is only logged:
 
-    size_t trans = rdata->subreq.transferred + rdata->got_bytes;
-    if (trans < rdata->subreq.len &&
-        rdata->subreq.start + trans >= netfs_read_remote_i_size(inode)) {
-            rdata->result = 0;
+    rc = smb2_verify_signature(&rqst, server);
+    if (rc)
+            cifs_server_dbg(VFS, "SMB signature verification returned ...",
+                            rc);
+    ...
+    return map_smb2_to_linux_error(mid->resp_buf, log_error);
 
-and got_bytes is then added to subreq.transferred. So the last part of a
-file, or all of a small one, is returned even though its signature is
-wrong.
+The status from the response is returned as usual, and the caller goes
+on to use a response whose signature is wrong. This is the path for
+synchronous and compound requests and for smb2_writev_callback(). On a
+signed but unencrypted connection, anyone who can modify the traffic
+can change e.g. a directory listing or file attributes, and the client
+accepts it.
 
-Clearing got_bytes is not enough on its own. If the read starts at or
-past the cached remote size, for example because the file has grown on
-the server since the size was last fetched, the check above still
-matches and the error turns into EOF, or into a zero-filled tail when
-NETFS_SREQ_CLEAR_TAIL is set.
+Return the verification error instead. That alone is not enough for
+compound_send_recv(), which still hands the response buffer to the
+caller after check_receive() fails. smb2_compound_op() then maps the
+status from that buffer again and copies the payload out, and other
+callers look at the buffer on error too, e.g. smb2_open_file() parses
+a symlink target out of a STATUS_STOPPED_ON_SYMLINK response. So also
+mark the mid MID_RESPONSE_MALFORMED, and have compound_send_recv() handle
+it like a mid in a bad state: mark the earlier mids cancelled, so that a
+CREATE which did succeed gets its handle closed, and don't pass any
+response on.
 
-Clear got_bytes when the signature check fails, as the retry path in the
-same function already does, and only treat a short read as hitting the
-remote EOF when the read itself succeeded. That is what commit
-1da29f2c39b6 ("netfs, cifs: Fix handling of short DIO read") describes:
-"clear the error if a short read occurred without error and the read-to
-file position is now at the remote inode size".
+Unlike the SMB1 fix in commit dc96f01d54cc ("smb: client: terminate
+session upon failed client required signing"), don't reconnect: this
+runs in the thread that sent the request, and only cifsd should call
+cifs_reconnect(). And fail the request whichever side required signing,
+since a response with a bad signature can't be trusted either way.
 
 Found with a static analysis tool and checked by hand.
 
-Fixes: 1da29f2c39b6 ("netfs, cifs: Fix handling of short DIO read")
+Reported-by: Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>
+Closes: https://lore.kernel.org/linux-cifs/SN4PR22MB28883DAF57E0B4D4BFB1C22AEEC42@SN4PR22MB2888.namprd22.prod.outlook.com/
+Fixes: 3c1bf7e48e9e ("CIFS: Enable signing in SMB2")
 Cc: stable@vger.kernel.org
 Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
 Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
@@ -108,30 +119,40 @@ Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/smb2pdu.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/smb/client/smb2transport.c |    7 +++++--
+ fs/smb/client/transport.c     |    5 +++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -4800,6 +4800,8 @@ smb2_readv_callback(struct TCP_Server_In
- 					      rc);
- 				rdata->subreq.error = rc;
- 				rdata->result = rc;
-+				/* the data can't be trusted, don't count it */
-+				rdata->got_bytes = 0;
+--- a/fs/smb/client/smb2transport.c
++++ b/fs/smb/client/smb2transport.c
+@@ -712,9 +712,12 @@ smb2_check_receive(struct mid_q_entry *m
+ 		int rc;
  
- 				if (is_replayable_error(rc)) {
- 					trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_retry_needed);
-@@ -4879,9 +4881,8 @@ do_retry:
- 			__set_bit(NETFS_SREQ_CLEAR_TAIL, &rdata->subreq.flags);
- 	} else {
- 		size_t trans = rdata->subreq.transferred + rdata->got_bytes;
--		if (trans < rdata->subreq.len &&
-+		if (!rdata->result && trans < rdata->subreq.len &&
- 		    rdata->subreq.start + trans >= netfs_read_remote_i_size(inode)) {
--			rdata->result = 0;
- 			if (rdata->subreq.start + trans >= i_size_read(inode))
- 				__set_bit(NETFS_SREQ_HIT_EOF, &rdata->subreq.flags);
- 			else
+ 		rc = smb2_verify_signature(&rqst, server);
+-		if (rc)
++		if (rc) {
+ 			cifs_server_dbg(VFS, "SMB signature verification returned error = %d\n",
+-				 rc);
++					rc);
++			mid->mid_state = MID_RESPONSE_MALFORMED;
++			return rc;
++		}
+ 	}
+ 
+ 	return map_smb2_to_linux_error(mid->resp_buf, log_error);
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -1082,6 +1082,11 @@ compound_send_recv(const unsigned int xi
+ 
+ 		rc = server->ops->check_receive(mid[i], server,
+ 						flags & CIFS_LOG_ERROR);
++		if (mid[i]->mid_state != MID_RESPONSE_READY) {
++			cifs_mark_compound_mids_cancelled(mid, i);
++			num_processed = 0;
++			goto out;
++		}
+ 		num_processed = i + 1;
+ 	}
+ 
 
 
