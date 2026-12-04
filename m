@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384649;
-	b=R+vEg2Tx9cziKwSAPXuBEq37Ow2xr+dSF6+Muu9DMIZ78ABUGN7zqgIg6XaKmDFn11S9
-	 lhX3P0zUjOT5F8jaVuIaU60szC1JQ97uBQDwl2vZxk7xu6ShxGeZgsXVJv4Fh2zopWmeg
-	 /t8za50Goq7j6VFTN0bQ9gpTGUgGK9m4FogqLrhmjnKgeOpXReL2Npm5bFOgAq7kZ2kQ3
-	 Xjx3qP98CtzSgDBuOMkRHPpxIxMIpDjo5ixnPTuVbAyaYxXrIGYQRX26oGpZCTCa+9fqY
-	 t82qFcXSWHKtE1fMZri2MXgtkpmo1kzSk22zr7UZXJSNjPb9daaiUsehZbmxHL6flLQ==
+	t=1796384652;
+	b=mco/2qL+Cq2uNL4ZagPNozVRDdfsgbMR4kMoq2WL/hlt+wxa5igTKOXmv+CXnbYy5qRP
+	 DSyC5ombeTMbQt3mRt9MwpWO5wxUEOBYohbMCyHfR9CTI69nrP3pIV+FfVeOPvNQgqHAv
+	 5bTL9eci212Hr67eliEwMNRJy+2P/ewnHxxhvtkxr5KGsHdLWzfBkpfEZMk7uYuS8i0v1
+	 06ogc2YdPNF9qCcsAZ17ihdEb2kfz/ilBXlPCzYXeani3uE21O6sSdz9BB+6xNTgYUokj
+	 IymN+0rwL46IzYQGe0hkTTKX+LBKUK1oB3O+7cJezmr/6S148L+qKYavHtO/VCKBERw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gtuKWptYqK9aP6D7IwLQGmH9gKgQ21NTHs8bxXDzfUE=;
-	b=UUWVfCQ3FnPal9jjfY85WrSqDwZuBfn+vx+hztUlkaFWIzRvxj5TynuSIRu3MoICfbZp
-	 1+fL5BO/fwVIaG4HPW8AkXpThH4A1wGPGGjZ54+R9YWm3mdxKeCfYuZXZkBsA4LBxIUbf
-	 jYSbTv7v2/+OoBvo7eorpACCQfX0O5I85/7IYqWuJvhgZwUAYFFemVYt6jJHXUEi4MIvx
-	 sIZQ+cMtLzBBQH9lg2nhcdNGFcb/BN8E09pG+MZhIzd+fMvUJhg8EOQT5EnfGXi7SEMt+
-	 W7yXTTxtk/1WK0vEAM70to07k/0K7AmzLpmMn6X3XHynE+O55BJpe5OqyzRCjNNDbog==
+	bh=9W7MYsBJ5BXip20AEWTJG4AMXdZCUZaZotkiRCZYVCY=;
+	b=Tgzvj6MqlkthHMF+dJRjU+bdnuONo1zzhLEL/EepBVD+iHQKbUg2RgaHFlapJp9SRMsC
+	 9t+zFWpEkl7Y6lcrY6DSfV2TM3UXpHqn6i+FN4nFmNVJkaXKVgTASuLh0Va+RvF2c70vQ
+	 2C8lOgf0MkqxvXwJGOsSuBgwj+sFxZEe9LO5Dl09rXMr2aa+PhY+RbDOinUg2g8l47XSA
+	 VmZirzVFwOqZ+ALyLsvuJyn0hxhbTEYAy3yIy9qv8R4yWqnghHYExyRLyT5gfk1CGV8ko
+	 nWFh+mEwJ43keLZF1Q31KzgiMptb/BPCrQwLMoSYtz3Px63iF5Ky1EKKtuCJPLnbo8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jBoyW0IA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQiYBuJh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2319606A333;
-	Fri,  4 Dec 2026 11:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E15D606A322;
+	Fri,  4 Dec 2026 11:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jBoyW0IA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5621F00934;
-	Fri,  4 Dec 2026 11:44:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQiYBuJh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9971F00931;
+	Fri,  4 Dec 2026 11:44:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384649;
-	bh=gtuKWptYqK9aP6D7IwLQGmH9gKgQ21NTHs8bxXDzfUE=;
+	s=korg; t=1796384651;
+	bh=9W7MYsBJ5BXip20AEWTJG4AMXdZCUZaZotkiRCZYVCY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jBoyW0IAmjX51XiMJcA7hsJpIL4afUFRX7Fuq+9s8bsdcPXeYOZQD1IwdpInDEFMt
-	 qKz/MGVgRO4XrWyefNDtUQEDFwGDw+SRT2LTgtQy2E+Jr+EvodUAHMP9g2ZOKvg/ft
-	 A824VYHgXlRLK1oOG/TrrHd9xZ4v7/lSuR9rIw58=
+	b=iQiYBuJhGNt1ClP47+QonXyn9cUWiGDEnQYoGXk9Dtg1zQbWpJxmloa9G14SAQ9DB
+	 /he/A2e2qif8dA+kma9ZSRlcsb1OSGhVo+0kbKbCPAQywZSafvra9cZfsfuMO0y1vZ
+	 mFwxrZaDma3nN14A10JXR1ZrbMjr/jPqHUbuEyfc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Dhruva Gole <d-gole@ti.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0234/1167] ipvlan: make outbound skb headers writable
-Date: Fri,  4 Dec 2026 18:54:21 +0900
-Message-ID: <20261204100708.163632331@linuxfoundation.org>
+Subject: [PATCH 6.6 0197/1167] cpufreq: make cpufreq_boost_enabled() return bool
+Date: Fri,  4 Dec 2026 18:53:44 +0900
+Message-ID: <20261204100707.195861199@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,74 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Dhruva Gole <d-gole@ti.com>
 
-[ Upstream commit a45dbf182137275f44ad7c8bc8acd23f7af6b2cf ]
+[ Upstream commit 43c0226c9ba56ffebdef9a858dbcf6eb0d376291 ]
 
-In L3 and L3S modes, ipvlan_process_v4_outbound() and
-ipvlan_process_v6_outbound() hand the skb to ip_local_out() and
-ip6_local_out(). The IP output path assumes it owns the network header:
-__ip_local_out() rewrites tot_len and the header checksum, and
-transport-mode XFRM can memmove the network header into the headroom
-when xfrm_skb_check_space() finds enough room, without copying.
+Since this function is supposed to return boost_enabled which is anyway
+a bool type make sure that it's return value is also marked as bool.
+This helps maintain better consistency in data types being used.
 
-The skb reaching ipvlan can have its header shared with another skb,
-for example after an AF_PACKET tap on the ipvlan device or a tc mirred
-mirror action. pskb_network_may_pull() only makes the header linear;
-it does not unshare an already linear head. The writes above then
-modify the other skb. If that skb is on the receive path and its IPv4
-header was already validated, IPv4 option processing can use the
-modified header, write past the linear data, and corrupt
-skb_shared_info.
-
-Use skb_cow_head() before taking header pointers and entering the local
-IP output path, like ip_forward() does with skb_cow() before it touches
-the header. Only checking skb_header_cloned() is enough here: skbs that
-TCP transmits are clones of the write-queue skb, whose header area has
-been released with __skb_header_release(). Their headers are private,
-so they are not copied, which avoids a reallocation for every TCP
-segment sent through an ipvlan slave.
-
-If the allocation fails, the existing error accounting and drop paths
-are used. L2 mode is unaffected.
-
-[edumazet: use skb_cow_head() instead of skb_unclone() to avoid
- copying every TCP segment, reword changelog]
-
-Fixes: 2ad7bf363841 ("ipvlan: Initial check-in of the IPVLAN driver.")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261104113530.986664-1-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Dhruva Gole <d-gole@ti.com>
+Reviewed-by: Mario Limonciello <mario.limonciello@amd.com>
+Link: https://patch.msgid.link/20240627060117.1809477-1-d-gole@ti.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Stable-dep-of: 3d5720dff09f ("cpufreq: Serialize global boost updates")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ipvlan/ipvlan_core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/cpufreq/cpufreq.c | 2 +-
+ include/linux/cpufreq.h   | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ipvlan/ipvlan_core.c b/drivers/net/ipvlan/ipvlan_core.c
-index 268ea41a17d52..fea77f2855e8c 100644
---- a/drivers/net/ipvlan/ipvlan_core.c
-+++ b/drivers/net/ipvlan/ipvlan_core.c
-@@ -425,7 +425,8 @@ static noinline_for_stack int ipvlan_process_v4_outbound(struct sk_buff *skb)
- 		.flowi4_mark = skb->mark,
- 	};
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 7dfd152e802f3..fb4c02a6893bb 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2869,7 +2869,7 @@ int cpufreq_enable_boost_support(void)
+ }
+ EXPORT_SYMBOL_GPL(cpufreq_enable_boost_support);
  
--	if (!pskb_network_may_pull(skb, sizeof(struct iphdr)))
-+	if (!pskb_network_may_pull(skb, sizeof(struct iphdr)) ||
-+	    skb_cow_head(skb, 0))
- 		goto err;
+-int cpufreq_boost_enabled(void)
++bool cpufreq_boost_enabled(void)
+ {
+ 	return cpufreq_driver->boost_enabled;
+ }
+diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+index 445b68efe49fe..afb7e1ef705dd 100644
+--- a/include/linux/cpufreq.h
++++ b/include/linux/cpufreq.h
+@@ -799,7 +799,7 @@ ssize_t cpufreq_show_cpus(const struct cpumask *mask, char *buf);
  
- 	ip4h = ip_hdr(skb);
-@@ -491,7 +492,8 @@ static int ipvlan_process_v6_outbound(struct sk_buff *skb)
- 	struct net_device *dev = skb->dev;
- 	int err, ret = NET_XMIT_DROP;
+ #ifdef CONFIG_CPU_FREQ
+ int cpufreq_boost_trigger_state(int state);
+-int cpufreq_boost_enabled(void);
++bool cpufreq_boost_enabled(void);
+ int cpufreq_enable_boost_support(void);
+ bool policy_has_boost_freq(struct cpufreq_policy *policy);
  
--	if (!pskb_network_may_pull(skb, sizeof(struct ipv6hdr))) {
-+	if (!pskb_network_may_pull(skb, sizeof(struct ipv6hdr)) ||
-+	    skb_cow_head(skb, 0)) {
- 		DEV_STATS_INC(dev, tx_errors);
- 		kfree_skb(skb);
- 		return ret;
+@@ -1200,9 +1200,9 @@ static inline int cpufreq_boost_trigger_state(int state)
+ {
+ 	return 0;
+ }
+-static inline int cpufreq_boost_enabled(void)
++static inline bool cpufreq_boost_enabled(void)
+ {
+-	return 0;
++	return false;
+ }
+ 
+ static inline int cpufreq_enable_boost_support(void)
 -- 
 2.53.0
 
