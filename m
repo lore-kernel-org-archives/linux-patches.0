@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387296;
-	b=HlDfasI0PHezbxjOQ/qLZU3l7hQrVpMoktMySDG3irMdQlGTtx8/ohxiqW8HEUgRjijS
-	 vHnSR4MjQuAkHSNmS144wW9cVDq6tRBBWtTz+weMgHorS4uj7mItMmaLkkKTSmxzvCU8n
-	 cHgFNaU23xFho0npntiXEYCxUxMMq+YAErCABudFsQAgNJf1nqK+TfYmiH1xIPrFhFE7p
-	 SWgI+SwZ7JaBaBV+SUY33rd51uau3gtI1whZodAAa9InCEaHipxiHz6QpesEPrX0vF3pI
-	 JM/J/Jn/ZsJ+jfrQGHFcg26cvSBk0o18IPq6esJItrJVmCEVApVJmpMIelET5QfR43Q==
+	t=1796387299;
+	b=zckrR3zf8mN3Y8vAhzYhziq9qO4LZZMCSqdSG4p3egOQ/XQ+Zja99QzF2P9rukpe5LxP
+	 UQBEXVhQFyo5fEUouCPgALLdrYTUuZ7puM/sYzK7RDFEd/cT//D0waNc1Ns4iTHz09RNb
+	 sH341O8N6EV5BWOnziogOBrWWvu0aqEiagRoKq7JUWrOz6xY8XZwtNfwXRMDsoDQ/Vmdn
+	 cSAXqhRbIXYbENyoHRFuMis3jaGbfRwULD5nxKg5eX4EH3ZGUjA+tkOkSnIIb/13126l0
+	 II1Jui4mXYOnhoJO+vYTVHrJyxWnzeYEBYvPAEXLZXR/hiOXLWfnVAOdYNpIgVZ9/6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tEzycQMuuior1ZUvxbVjSOyWdkPGOzbx8oA4LIK3RvQ=;
-	b=jzONIw1DT3G2AiKxqdhQ0EBzw3GPn3fyNO1LJD9kdNwUblbOqBQVlrUKWuyRCxGyE1N1
-	 5Fz9eQbRcxLH5EH4kg4mpwI156BoYVj5vi9ncn573J3AgX90kI1VlZUatYXx4+NG9QyWF
-	 oxyv9onOCX2QUoEaShMp7EuWW9kff9rFCPV267aiMYfh5j73OwAdpOyenHdIuhBuEiuAj
-	 lFGR2KT/p238Ia1PPJXyYGCVVGU5CGbgj8IR9WmnPu0LubNQMWkIRpa7iPOYDdjbfhrx3
-	 jbzXPNa1uZnvAp1VDcLEH/SHNiWGu9zWKBwCzFxNLcc2LsQCHtobsTodr+J4dOFz/6A==
+	bh=HUFaTmFwEaXuMV2VVf6ZD2byu7ggaQrgRMbBGE4HBtE=;
+	b=U3xAo7PA+VGg4OgrSs9A4GryBUX9/gHE/wSKH2bhsmOFcKo9bsrhXL6+rS6cyEA47FjV
+	 Bn8Nn/PLkITOdpts5lnZNSY0H43hr5IQE2HRXWAcOWurqTokITH5wceOBIYL2AtdH44GN
+	 l8cu80bHIXImsW2YSKPzbz6vlZEEoL0da1L/D/semEzexAJoOlbZZkdpeRZP4PJzy/A/E
+	 ohk6Lb4a5toRf+AcNHo3Va/OKsqooXd0FESut7wHA6Q4Msr49Qmiz958yScpki4h3JBEx
+	 DOCSjSRAPQK6CW2CXP7o0M/kN/5cb1jJ5jLuxaO28WWKN4p9h/F04AnrfuRnmbUzApw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mB+biIut;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V88yLB8k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929A8606A322;
-	Fri,  4 Dec 2026 12:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF23606A322;
+	Fri,  4 Dec 2026 12:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mB+biIut
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2BA1F000C2;
-	Fri,  4 Dec 2026 12:28:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V88yLB8k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5C21F000C2;
+	Fri,  4 Dec 2026 12:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387296;
-	bh=tEzycQMuuior1ZUvxbVjSOyWdkPGOzbx8oA4LIK3RvQ=;
+	s=korg; t=1796387298;
+	bh=HUFaTmFwEaXuMV2VVf6ZD2byu7ggaQrgRMbBGE4HBtE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mB+biIutITdXoAKHeu3icELZrYssAnpdn+yU3afU7u1yWFftToJS22LTTo/g7wTgr
-	 WTl1xuAUeJStCf6vTu7ObLvJoBx6dK8vEssHwnYoj+N1GZ+/7SdgUDz4T2g2RipDFa
-	 4ub8QHmWaegU/kjWqO4mbtdgEo3ss6t7MZFKFVOw=
+	b=V88yLB8klfZzqoyaIlyqi1ggv2/c9moLP2fHDi0SfRl+5NP6YUsEGZO1qNg03K2m/
+	 2tycqCZKI8w/V4YTiWW4KlsxCqHz4TjlN0HyWxye1KDj3+Uct2i+z7rUaHY+UiAGoX
+	 N5yr2uw8NeIChuTxJviEsOTF94/KwPr5908f7i+E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
 	Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0184/1059] fou: gue: check IP version of held packets for direct IP encapsulation
-Date: Fri,  4 Dec 2026 18:55:15 +0900
-Message-ID: <20261204100649.046685356@linuxfoundation.org>
+Subject: [PATCH 6.1 0185/1059] udp: do not use a cross-family sk_rx_dst in early demux
+Date: Fri,  4 Dec 2026 18:55:16 +0900
+Message-ID: <20261204100649.073190174@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,57 +71,86 @@ Content-Transfer-Encoding: 8bit
 
 From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit c59f004734a2a7c0e427011db13aca524e781498 ]
+[ Upstream commit 5636e67320563be743d47706ef4914078c27edb2 ]
 
-For GUE version 0, gue_gro_receive() compares the base GUE header and
-its optional fields with every held packet. For GUE version 1 (direct
-IP encapsulation), it skips this comparison and selects the next GRO
-handler only from the IP version of the incoming packet.
+A dual-stack UDP socket connected to a v4-mapped address can receive
+both IPv4 packets and IPv6 packets using v4-mapped addresses:
+ip6_rcv_core() no longer rejects a v4-mapped source since commit
+dcc32f4f183a ("ipv6: weaken the v4mapped source check"), which kept
+that check only in tcp_v6_conn_request(). ipv6_portaddr_hash() hashes
+v4-mapped addresses like IPv4 ones, so both early demux handlers find
+the socket, and both __udp4_lib_rcv() and __udp6_lib_rcv() store their
+input dst in the same sk->sk_rx_dst.
 
-A held version 0 GUE packet from the same outer flow therefore stays
-eligible. For example, a GUE/IPv4/UDP packet can be aggregated with a
-direct IPv4/TCP packet, and inet_gro_receive() then parses the held
-packet's GUE header as an IPv4 header.
+udp_v6_early_demux() validates the cached dst with dst_check(), but
+ipv4_dst_check() ignores the cookie, so an IPv4 dst gets attached to
+an IPv6 skb. ip6_rcv_finish_core() then skips the route lookup and
+ip_local_deliver() parses the IPv6 header as an IPv4 one: the IPv6
+next header and hop limit are read as a fragment offset, and the IPv4
+protocol is taken from a source address byte.
 
-Clear same_flow for held packets whose first nibble does not match the
-incoming IP version. A valid version 0 GUE header always has a first
-nibble between 0 and 3, so this also separates the two GUE formats.
-The reverse case is already handled: the version 0 path compares the
-whole base GUE header, including the version bits.
+The reverse direction looks possible too: per-cpu dsts of IPv6 routes
+using nexthop objects have rt->sernum set, and ip6_dst_check() then
+ignores the cookie, so udp_v4_early_demux() can attach an IPv6 dst to
+an IPv4 skb.
 
-Fixes: c1e48af7960e ("gue: Implement direction IP encapsulation")
-Reported-by: Kyle Zeng <kylebot@openai.com>
+Kyle Zeng reported that such a packet can reach XFRM input still
+holding the prefetched, non refcounted, socket set by early demux,
+which can then outlive its RCU grace period.
+
+Only use the cached dst if its family matches the packet. Otherwise
+fall back to a regular route lookup.
+
+TCP does not have the same problem: sk_ehashfn() hashes a v4-mapped
+socket with inet_ehashfn(), while IPv6 lookups use inet6_ehashfn(),
+so IPv6 packets do not normally find a v4-mapped TCP socket.
+
+Fixes: 5425077d73e0 ("net: ipv6: Add early demux handler for UDP unicast")
+Fixes: c9f2c1ae123a ("udp6: fix socket leak on early demux")
 Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261106195615.2498766-1-edumazet@kernel.org
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261106110135.2161204-1-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/fou_core.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ net/ipv4/udp.c | 5 ++++-
+ net/ipv6/udp.c | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/fou_core.c b/net/ipv4/fou_core.c
-index a28084603ba8f..3c42ebed7a963 100644
---- a/net/ipv4/fou_core.c
-+++ b/net/ipv4/fou_core.c
-@@ -365,6 +365,18 @@ static struct sk_buff *gue_gro_receive(struct sock *sk,
- 		default:
- 			goto out;
- 		}
-+
-+		/* Match the encapsulation format and IP version. */
-+		list_for_each_entry(p, head, list) {
-+			const struct iphdr *iph2;
-+
-+			if (!NAPI_GRO_CB(p)->same_flow)
-+				continue;
-+
-+			iph2 = (const struct iphdr *)(p->data + off);
-+			if (iph2->version != ((struct iphdr *)guehdr)->version)
-+				NAPI_GRO_CB(p)->same_flow = 0;
-+		}
- 		goto next_proto;
- 	default:
- 		goto out;
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index 3c41aed3788c0..7777568c612b9 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -2686,8 +2686,11 @@ int udp_v4_early_demux(struct sk_buff *skb)
+ 	skb->destructor = sock_efree;
+ 	dst = rcu_dereference(sk->sk_rx_dst);
+ 
+-	if (dst)
++	/* A dual-stack socket can cache an IPv6 dst. */
++	if (dst && dst->ops->family == AF_INET)
+ 		dst = dst_check(dst, 0);
++	else
++		dst = NULL;
+ 	if (dst) {
+ 		u32 itag = 0;
+ 
+diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
+index d335e4ff35cb3..565a0fc8f7cc1 100644
+--- a/net/ipv6/udp.c
++++ b/net/ipv6/udp.c
+@@ -1188,8 +1188,11 @@ void udp_v6_early_demux(struct sk_buff *skb)
+ 	skb->destructor = sock_efree;
+ 	dst = rcu_dereference(sk->sk_rx_dst);
+ 
+-	if (dst)
++	/* A dual-stack socket can cache an IPv4 dst. */
++	if (dst && dst->ops->family == AF_INET6)
+ 		dst = dst_check(dst, sk->sk_rx_dst_cookie);
++	else
++		dst = NULL;
+ 	if (dst) {
+ 		/* set noref for now.
+ 		 * any place which wants to hold dst has to call
 -- 
 2.53.0
 
