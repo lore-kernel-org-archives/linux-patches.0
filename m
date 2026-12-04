@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380271;
-	b=2pbIZRaYAtEcKNkswqAK82U27wiaNTZWP0vuUVpOHQXOeF1xHZyPT+goWDIhpOrcCYKN
-	 kTOtbLUAA8ZlGHzD+ZU1chvH3maBD7fgCfayR00Ws8FuvYFXZNiUrVqDK2Saex6wOsHrW
-	 zjpUMif9oOZ5ImME1C+JGk1kiwQYs0Co0s+lww6Ru9JYJyt5QcdBAXYfOH27kpX/nQ7Ai
-	 5tKoJRZQPS6sw8UWXuYAxDQH6+RrpQg2NQaUqqbXj2lp4ICpIP7pXhHUSCq54Pc3ivZEL
-	 pOORaORqBwsJNykjLXDS8fyPVOx/MmakvCw0k6KWF4SoPc9Undqt9qUmCjcZKLTCeeQ==
+	t=1796380274;
+	b=r2UnXnQeX7ELojfUBIefhFDIwN4dzb+GEY6O+BXOTIcbWB83UPh1LaARe2GrlaNigod/
+	 nonQU1GCXPLrxD6QLiit4dWC/JsX9p9GmNZ4UjTKZtn3K51KfzHrO1mEb2ezoW45pewoQ
+	 CXiCVOO1WahV/JCYACK5RC+WJJKgLa2KeBnERZ36eBdoTw5G5zfYZLJF3I8J4A9zrzYpN
+	 ZNvrWyiinfM7vPSakLbMWoyZ9tlra57jmVM/5XK1Sk+WBoIC4kzE+l6V7aJmnEtx/JDt4
+	 KLKxjk2I0afeBFYYVed5/LllAV4pNsrBKvy5uQQrmqxzm+LN3zSZSkl9MiSirBHSFrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380274;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NHvYqQBmgryvhSoKghTc0X2GWXL/t9V65Xo3V1T3WN4=;
-	b=LovoC5zIR+xBUA+upBg2M/e5DFg4/xGLBy5ish2LKnVPY6NZx7laA287hoqNdyclW7sH
-	 0cGHceFMB3yedVNYVI8JVUotzGRLQciPZPDjlAYdWTTvZfDfJ9sxhmgQw+yeXg7MbePK5
-	 Ft29ERLIrMrNeMpqTH9nQzPzmVmgQuaLH7p/2N+EprulhOnN/hdgUyjw5WZuZeByiddo9
-	 4cen/LAxrBkQstSVkf4D8S1RccJQMMm8u1abxHQcnWz4CLD63/G/mTgWq+XbMlfA4zDnn
-	 sMkZTiePFLxHMtOH+hn/+UE3SPnTgBPBoJIAVZwXWo/0PHEuhadPyFLwK9sLI2yMbiw==
+	bh=XVy3ZVfyoS6TzX7Y6Yr9VrnAa//w2SDbA1EtIm237hY=;
+	b=IbHV1ZUz3dWU5wtTQBflFoTj3JFMnF2jAEn8SUJTZuJwBTVw0JSH1+0H9inxdlLWi13Y
+	 4UqLMBC3ODzR4iLm6S8Gq4NplR1rikj4FPPgwyrBIm8XPhGZcWLGQySSM+SeZv4WVvnVY
+	 R34XIJsQxh7k9KMbHn11xxU7+gepjx4k/BPfqapJKSbCGaQUM5RlSXjyfGzN4Q3jQ6ZqL
+	 gOIlUMnFhDIxaWK199o0AJu2D7H0ckYOfxkCSCfMvc/PpzKzisDmAO+fWb2ruWanDkDUF
+	 5KOZw+Zl6D34ikOoshU0rnpBEXkAqS4fZ8GpwJXX+ZJicPwF4OtIHzAP+7xib7QKP0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XbH8kkLs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rVaKdVDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C26606A330;
-	Fri,  4 Dec 2026 10:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E717D606A32D;
+	Fri,  4 Dec 2026 10:31:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XbH8kkLs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B144C1F000C2;
-	Fri,  4 Dec 2026 10:31:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rVaKdVDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1681F1F000C2;
+	Fri,  4 Dec 2026 10:31:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380271;
-	bh=NHvYqQBmgryvhSoKghTc0X2GWXL/t9V65Xo3V1T3WN4=;
+	s=korg; t=1796380273;
+	bh=XVy3ZVfyoS6TzX7Y6Yr9VrnAa//w2SDbA1EtIm237hY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XbH8kkLsVbN0xT04XUUqTJbJKtSmicSc/4gPCKE1dlWJdlp3TqwThOWZQuMHMN+Ot
-	 uM6rtIiRMogdxmRevkzPiBfng6on584A5OZVuGpCLZzomgE6R2D0+OfDvXrdD8utq8
-	 9VAUye9Aj6eGy9CcLqn4JPQ0yemylcBwb/keh8ns=
+	b=rVaKdVDAvhv/KaQ6EJk9i95J3qbWGwM4m0nDWCYYtybtS5L35/ZpsgNQNMmsve2Eo
+	 BfbWoOlEXoP4hfvybS0+CvZnPyqgR/G67pDM3BaWgdcLg6zFvBNDzqsVaJLCpBtqiA
+	 v8S7pLMv/+0Yf8TWSvecBkC29DYH9O90K8uWDWck=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jim Cromie <jim.cromie@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 201/742] chardev: GPIO common access methods: repair non-kernel-doc comment
-Date: Fri,  4 Dec 2026 19:01:05 +0900
-Message-ID: <20261204100640.425606186@linuxfoundation.org>
+Subject: [PATCH 7.3 202/742] tun: flush uc and mc addresses in TUNSETLINK
+Date: Fri,  4 Dec 2026 19:01:06 +0900
+Message-ID: <20261204100640.452096651@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,42 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit d4dc896fa2bdfd7d1a78911598a0fa3e3c831d92 ]
+[ Upstream commit 5677cf0e039b3cabf79d5aa10facbdb54aea93c6 ]
 
-Change a "/**" non-kernel-doc comment to a plain C comment "/*"
-to avoid 21 warnings like these:
+TUNSETLINK changes dev->type and dev->addr_len, but leaves
+dev->uc and dev->mc untouched.
 
-Warning: ./include/linux/nsc_gpio.h:2 Cannot find identifier on line:
-   nsc_gpio.c
-Warning: ./include/linux/nsc_gpio.h:4 Cannot find identifier on line:
-   National Semiconductor GPIO common access methods.
-Warning: ./include/linux/nsc_gpio.h:6 Cannot find identifier on line:
-   struct nsc_gpio_ops abstracts the low-level access
+Entries added with the old addr_len stay in lists and rb-trees
+that are now searched and dumped with the new addr_len.
 
-Fixes: fe3a168a2ce1 ("[PATCH] chardev: GPIO for SCx200 & PC-8736x: add gpio-ops vtable")
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Acked-by: Jim Cromie <jim.cromie@gmail.com>
-Acked-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261123004501.1771603-1-rdunlap@infradead.org
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+When addr_len grows (eg ARPHRD_NONE -> ARPHRD_IP6GRE), dumps like
+/proc/net/dev_mcast and RTM_GETMULTICAST expose bytes of
+netdev_hw_addr that were never initialized.
+
+bonding and team already call dev_uc_flush() and dev_mc_flush()
+between NETDEV_PRE_TYPE_CHANGE and the type change. Do the same
+in tun, but only when addr_len changes: if it does not, existing
+entries are still valid and there is no reason to drop them.
+
+Fixes: cca8ea3b05c9 ("net: tun: set tun->dev->addr_len during TUNSETLINK processing")
+Link: https://lore.kernel.org/netdev/20261116024056.1274402-1-bsdhenrymartin@gmail.com/
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261118125443.1137177-1-edumazet@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/nsc_gpio.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/tun.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/nsc_gpio.h b/include/linux/nsc_gpio.h
-index d7a04a6e3783a..342ce97975e8a 100644
---- a/include/linux/nsc_gpio.h
-+++ b/include/linux/nsc_gpio.h
-@@ -1,5 +1,5 @@
- /* SPDX-License-Identifier: GPL-2.0 */
--/**
-+/*
-    nsc_gpio.c
- 
-    National Semiconductor GPIO common access methods.
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index 970788939ac54..8fa495a2787ae 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3383,6 +3383,8 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 			   (unsigned short)arg == ARPHRD_6LOWPAN) {
+ 			ret = -EINVAL;
+ 		} else {
++			unsigned char addr_len = tun_get_addr_len(arg);
++
+ 			ret = call_netdevice_notifiers(NETDEV_PRE_TYPE_CHANGE,
+ 						       tun->dev);
+ 			ret = notifier_to_errno(ret);
+@@ -3391,8 +3393,13 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 					   "Refused to change device type\n");
+ 				break;
+ 			}
++			/* Addresses were added with the old dev->addr_len. */
++			if (addr_len != tun->dev->addr_len) {
++				dev_uc_flush(tun->dev);
++				dev_mc_flush(tun->dev);
++			}
+ 			tun->dev->type = (int) arg;
+-			tun->dev->addr_len = tun_get_addr_len(tun->dev->type);
++			tun->dev->addr_len = addr_len;
+ 			netif_info(tun, drv, tun->dev, "linktype set to %d\n",
+ 				   tun->dev->type);
+ 			call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE,
 -- 
 2.53.0
 
