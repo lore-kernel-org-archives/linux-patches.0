@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379864;
-	b=wRhnSvqfFWYxG+ytUxXWyas12i4DJQ4iQHOsh69CniY7VusUg6n59hAKUnjnGNeOWnPK
-	 AEUE2pQFvzF6felzmMlH/JSmrMhtdUtNxtcJPznfSq//Cn0hF9dhtL/xTuqgIQmKKyFXQ
-	 aZU4XSvupI2V9HGEgORatGS2A5q1F0AeHf2EVnF/9nOJpMrNqf1W3FWA6jNyBnQM8X9dC
-	 yrYEMYEqcj2nKoI/2Conj/kwxSbuPILDfU+UZ2ivcP77fMcaoxrO80184T7E4nHzBMk7m
-	 tgkifjdllnCmSJhaqK+8SsoQi96wr4szOn+ymTZltFMisABrIM57hTKSawd3ZKx5Y5w==
+	t=1796379866;
+	b=MklIshCad1eraBNPO9t7+I744eUUaD5/ycM3GDQ0xA6HzoskCoKSLZhRPaU/uAjaJybU
+	 v3OEJ2NcS1AiwqJTxzHwrLO6+Yj9zSawcC3HTN/Za6jrLR4KpIHQ2uunJr4YiRcs/1xwF
+	 8zOrFCvPeuCK/cZsFnUBL2N/58h8mLMA6eU56ATB0D5uJLefQJIFFR0aP4uHyjMtLSJBW
+	 u462zJSwgbNwz7Mw4ZiH/jjwzEE/Xk/Z4gPCqeD8985RF9DNlOnBDDZGWmcNqOganDyPk
+	 kgaqr30hSmnEKC6fB94+5dSS2LbmhGj9nQCodZemsFC6c733CESeaQQPsYgVd+uoKHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eOzQZC5hDqg6PSf695O8aSS/vfVgmIgvBU+CM3gO6N8=;
-	b=xojzR012DCaeQYSHe1GD2VE46bfBbFPt6t2ap7RwZfDbezzd6XLz/Rmzf8utGfpCEzi9
-	 kEb7MZBI9AvMH8yXr2zAKTo2o2B/45fhEj6I+Pihy+3NxsTIJCRzVK+Ii+mVLa7QNj6HI
-	 iFufPPMyBfEaj4+d//6i6aufiGW5YSR2zbc0q9jETPlRy5eiR6Ybw0+9Meqp3qdpX1ANs
-	 JG+RTiOOqjZPYgFnzylBoXBFlfKoLDuRJNJcw1Gf5nln/kjSuFdvndoD93pqgqrlJS2bP
-	 UICGUNoe0pTtAtWZotRqXjGNZ58q/efQyQM1/x/N953/vnc8CYh0d//KgoFG/bkb5pw==
+	bh=Gj3oOuKfDUzysr8y7+RvWzkREApLthHpzMd4z9IEfwk=;
+	b=Y8J/naRf1KUQ/FEP+Hv5deQS+dCGa16GeM8myTQcOv0gcgAQqHgIQ3NtjTOAY7a2Eb8P
+	 DoX32DEdYbmgUuht35EeBTiF/a/g9Xa4abK/4FciOc+xKBsysWeVLskacSECQ/NfSDoLC
+	 galEj92qQeFspzBgBw1jmi1A2lDBNTBquik8GP2I9/5J91ayhInFZwsAmsyQRWJaVoHZ9
+	 FIACofiPP/1eqvVbxa83ZpyfQHwKMZwW3LuBdvLEteac6y/1+GnXQf9cuVU4qhUYuXnBu
+	 O83xGmOSktxLRtBqf7bM3KXK9BQAfgqFsvS031B3hjk15f+LrhppXxWDBTjcVeeblXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2QAAJohq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SdQkWNGh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710CD606A322;
-	Fri,  4 Dec 2026 10:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACEB606A322;
+	Fri,  4 Dec 2026 10:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2QAAJohq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFB391F000C2;
-	Fri,  4 Dec 2026 10:24:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SdQkWNGh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278961F000CE;
+	Fri,  4 Dec 2026 10:24:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379864;
-	bh=eOzQZC5hDqg6PSf695O8aSS/vfVgmIgvBU+CM3gO6N8=;
+	s=korg; t=1796379866;
+	bh=Gj3oOuKfDUzysr8y7+RvWzkREApLthHpzMd4z9IEfwk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2QAAJohqf7t7VuBl+dee0BcFeFi9PEP8PzvWlPv8x+RdaCF0YT1NlA1+QchbtRf0y
-	 iRJJRcKfHQAWeupv/Y6gDNzLtByUUdJB2P45FXYgfLSoP7YLBqzb0PpIhj1KLyqPLF
-	 Q8PNd/MjDKgmaXEQ1aM9WSspACSq3viLJ3cW2L3Y=
+	b=SdQkWNGhEzwCRUd6gCk0gtpOt2jML02dxAxH6n8UawISycevqjMaG0eJkiI80Jz2N
+	 CgbKcSKGt0QGhGY7qDziarWWMdrTQGR8Q2KarbL04ot1OgDwd7rQ5DN7ZcEFadZEY5
+	 dLO1pR+DBEjk+gcxg5Nyxc+T1yCDP5sW8wxbst9o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <quwenruo.btrfs@gmx.com>,
-	Cheng Yongkang <teel4res@gmail.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 041/703] btrfs: reject refs=0 subvolume without DEAD in SUBVOL_SYNC_WAIT
-Date: Fri,  4 Dec 2026 18:59:00 +0900
-Message-ID: <20261204100628.706343377@linuxfoundation.org>
+Subject: [PATCH 6.18 042/703] tcp: move __reqsk_free() out of line
+Date: Fri,  4 Dec 2026 18:59:01 +0900
+Message-ID: <20261204100628.750266257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,58 +69,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cheng Yongkang <teel4res@gmail.com>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit 9a58e56e70f610e29b53821e9c706600e529cca3 ]
+[ Upstream commit 22c1264415ef0d4564dd74e3de66e1895d3f7bc0 ]
 
-btrfs_ioctl_subvol_sync() assumes that a cached root with zero
-references has BTRFS_ROOT_SUBVOL_DEAD set, and asserts that before
-waiting for the cleaner. Two states break the assumption:
+Inlining __reqsk_free() is overkill, let's reclaim 2 Kbytes of text.
 
-- A corrupt ROOT_ITEM with zero references and a matching orphan item,
-  on a writable filesystem.
-- A failed subvolume deletion. btrfs_delete_subvolume() zeroes the
-  root references, aborts the transaction, which forces the filesystem
-  read-only, and then clears DEAD again. No on-disk metadata is
-  corrupted in this case.
+$ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
+add/remove: 2/4 grow/shrink: 2/14 up/down: 225/-2338 (-2113)
+Function                                     old     new   delta
+__reqsk_free                                   -     114    +114
+sock_edemux                                   18      82     +64
+inet_csk_listen_start                        233     264     +31
+__pfx___reqsk_free                             -      16     +16
+__pfx_reqsk_queue_alloc                       16       -     -16
+__pfx_reqsk_free                              16       -     -16
+reqsk_queue_alloc                             46       -     -46
+tcp_req_err                                  272     177     -95
+reqsk_fastopen_remove                        348     253     -95
+cookie_bpf_check                             157      62     -95
+cookie_tcp_reqsk_alloc                       387     290     -97
+cookie_v4_check                             1568    1465    -103
+reqsk_free                                   105       -    -105
+cookie_v6_check                             1519    1412    -107
+sock_gen_put                                 187      78    -109
+sock_pfree                                   212      82    -130
+tcp_try_fastopen                            1818    1683    -135
+tcp_v4_rcv                                  3478    3294    -184
+reqsk_put                                    306      90    -216
+tcp_get_cookie_sock                          551     318    -233
+tcp_v6_rcv                                  3404    3141    -263
+tcp_conn_request                            2677    2384    -293
+Total: Before=24887415, After=24885302, chg -0.01%
 
-With CONFIG_BTRFS_ASSERT=y, both reach a BUG().
-
-Change the ASSERT() into a proper rejection to avoid triggering a BUG().
-
-Fixes: 6c83d153ed86 ("btrfs: add new ioctl to wait for cleaned subvolumes")
-CC: stable@vger.kernel.org
-Suggested-by: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Link: https://lore.kernel.org/linux-btrfs/dd97efe9-91ec-495b-b698-acff1447421c@gmx.com/
-Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-[ Rework the commit message, drop the ad-hoc RW check. ]
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: The removed ASSERT() is the older one-line form, since this tree does not have the ASSERT() message conversion. ]
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260204055147.1682705-5-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 2b9fd1a0abf0 ("tcp: free saved_syn after an RCU grace period")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/ioctl.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ include/net/request_sock.h      |  9 +--------
+ net/ipv4/inet_connection_sock.c | 10 ++++++++++
+ 2 files changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index 84305ed0dc70e..2bf61cf1fd6bb 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -5224,7 +5224,12 @@ static int btrfs_ioctl_subvol_sync(struct btrfs_fs_info *fs_info, void __user *a
- 			return -ENOENT;
+diff --git a/include/net/request_sock.h b/include/net/request_sock.h
+index cd4d4cf71d0d2..e5108d0b14d72 100644
+--- a/include/net/request_sock.h
++++ b/include/net/request_sock.h
+@@ -124,14 +124,7 @@ static inline struct sock *skb_steal_sock(struct sk_buff *skb,
+ 	return sk;
+ }
  
- 		wait_for_deletion = true;
--		ASSERT(root_flags & BTRFS_ROOT_SUBVOL_DEAD);
-+		if (unlikely(!(root_flags & BTRFS_ROOT_SUBVOL_DEAD))) {
-+			btrfs_err(fs_info,
-+				  "subvol %llu has refs 0 without DEAD flag",
-+				  args.subvolid);
-+			return -EUCLEAN;
-+		}
- 		sched_ret = schedule_timeout_interruptible(HZ);
- 		/* Early wake up or error. */
- 		if (sched_ret != 0)
+-static inline void __reqsk_free(struct request_sock *req)
+-{
+-	req->rsk_ops->destructor(req);
+-	if (req->rsk_listener)
+-		sock_put(req->rsk_listener);
+-	kfree(req->saved_syn);
+-	kmem_cache_free(req->rsk_ops->slab, req);
+-}
++void __reqsk_free(struct request_sock *req);
+ 
+ static inline void reqsk_free(struct request_sock *req)
+ {
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 1f75a4a94cad4..e70dd99c2f912 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -934,6 +934,16 @@ struct request_sock *inet_reqsk_alloc(const struct request_sock_ops *ops,
+ }
+ EXPORT_SYMBOL(inet_reqsk_alloc);
+ 
++void __reqsk_free(struct request_sock *req)
++{
++	req->rsk_ops->destructor(req);
++	if (req->rsk_listener)
++		sock_put(req->rsk_listener);
++	kfree(req->saved_syn);
++	kmem_cache_free(req->rsk_ops->slab, req);
++}
++EXPORT_SYMBOL_GPL(__reqsk_free);
++
+ static struct request_sock *inet_reqsk_clone(struct request_sock *req,
+ 					     struct sock *sk)
+ {
 -- 
 2.53.0
 
