@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385073;
-	b=ZBtNS51dGpr/Nd9HCbzt0fwrsfuu/C8BIQFQP8Cqvi6pkJEhJAADp+O0J90SEGoT7QCQ
-	 WOHZh1CscdvKu2rNvj/fI0Su2uRHjBOrR0o0BjTCLfzN5AJEBV1TyFMtcPOtLqAG4q6mJ
-	 B5anXMLRSzt7MqM9hqjieZdqafYAXdkSkWfGiU9H6bLd+/idPD584SsJweHgBU74fFhzg
-	 9npORW5HaO1dHl4AZDwNC/tifsqvrLcswuJxupvx1jzmWyxd5tPXn8mHKpawB8sj+57+o
-	 0qJIa+CCPQMMZJvetMLoqG1KOhe/iqnJRoKDDJelCjDEkq8E5TsQVsiI5PnixJDnvDQ==
+	t=1796385076;
+	b=w8I/3u1SQb9+WM3F2sJ8qxkHVFYbsusCOdDZv2KJ6s929B0+E+iKKxoYGrFvtopKXj9X
+	 NqjAL2YT36UhQ+liKuo0d2Od9mN1n4/Jt4qzYPYWML7NRfRVkY9851kQYtyrDr2POcEtq
+	 tZq3diOAcmNZua/s66uXBsmJl7R43B+gbSpkjUIxTx2QStwvM/hig/bhXqF0sYatIRFZI
+	 jX0h+vFlD5xDiE4u+6Dqqp6918MLx0HXUsRbZ9rOgSBJcJtFnkb8ue8Rs767sLCq5qLr/
+	 HaFbukPu9GGkhY4i7LF2duXy6v5nvegPHj6HA+37fY3hMJyzgNoy7shZG0zPfsfmAOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1bm6a7jsYRtlSSn5cZJcgv5qEfiYou3gsTj74uYrRLE=;
-	b=5oiuLwD4ugsEjrtfWPokk2EZRUHO0eAT+61IyuKXPpDovj3GM9f0Ev8lqdWMzYGvwnaq
-	 YXrDlh51m2AILiKOn8H+XUsqG3RslkSOeLeSVYS4MGYrLRgjhtbO/9FPdQMipzld7I/xy
-	 xezuSDvjL7j58WtBaBfNttV0eApWsucNdvmnO2G4kwu++DI1kTOxJ4ziCLW47nFXbgk08
-	 OZvK57Yo8jt8XvXKjqp0jUDGUz9QDLU2M2ikPzSaxkeHPthiR067oXYlLDUq6MC2SvmBX
-	 SrDYw0Aaqmt6oun8Yc2EwzcUeLzD8HcQYyhMQZV0IL9aHYwb3TZD5Bnb+tJcClBbR5g==
+	bh=UfBZY897NKywgK6goqstoGOprOWspO11SJ9No6OjqmA=;
+	b=WgHM9tqd3arhy7We8NEHENywEKGPtM9DlMxsh5/JO2ZydPY+R0MeR9n4PFrKXAFat+jC
+	 EqCN2cwlYyTTot7GVeIacF6Lz2tm3CSMGnn3oA9xHug9cwh/hR5vAj5UuhuLUQm0gDXci
+	 tm1YeJG7AJoWb6rPstTkZmu9rN32o5u2oELeCillcVB+QccbJBf59LRjJ4gcduvf9Whwx
+	 kE85iYomD1//9ciQlNFBYYH8Cib9xYhe//M8xXQrI3UTsH4aRKhrsYEAH6ZOPM3bNT54n
+	 jnhFehUu/+7OWoAhOo/mBabaYOnbI5oamnuE8afqNYqgHJ0ftMksJnptOOxLv/ZDmvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQOnMkC5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D6HFpstS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32FB606A322;
-	Fri,  4 Dec 2026 11:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6058B606A322;
+	Fri,  4 Dec 2026 11:51:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQOnMkC5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3990C1F000C2;
-	Fri,  4 Dec 2026 11:51:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D6HFpstS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A781F000C2;
+	Fri,  4 Dec 2026 11:51:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385073;
-	bh=1bm6a7jsYRtlSSn5cZJcgv5qEfiYou3gsTj74uYrRLE=;
+	s=korg; t=1796385076;
+	bh=UfBZY897NKywgK6goqstoGOprOWspO11SJ9No6OjqmA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iQOnMkC5I326KaUxvaEYtvknU/M7+60hIfQ58cYezRLqtUmBIB78s3/YFYFTTrSyf
-	 l8PlQQx+A7yf3oOJSvv4IL6Ef86ZjO7lweHMAvet/ZYuZtDSN7y8mWiYxES64Vtn0F
-	 y8O4t8o/3tvHvtnlhdHXhpYxYTb2QuoOcXPmMY2Y=
+	b=D6HFpstSrr4RC3CY5VC3AY5vJxnMrtb/2q3DyXfGTzwUgVuOSiigt/aKIk0Wcqvx9
+	 G4vtWBbQxUROJ8ph34VGey11t6Co2ioYthHwU92PMv0/lPJzAmjytld07uWSmU0fQZ
+	 poRwW4qwfvnTXQIUAsHXSQ4Uj7QtfXPc995lNIcQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Roman Demidov <roman.demidov.nn@gmail.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Remi Bernon <rbernon@codeweavers.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0371/1167] drm/msm/a6xx: check pm_runtime_resume_and_get during resume
-Date: Fri,  4 Dec 2026 18:56:38 +0900
-Message-ID: <20261204100711.657519046@linuxfoundation.org>
+Subject: [PATCH 6.6 0407/1167] perf symbol: Fix symbol loading from libbfd
+Date: Fri,  4 Dec 2026 18:57:14 +0900
+Message-ID: <20261204100712.624692324@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,91 +71,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Roman Demidov <roman.demidov.nn@gmail.com>
+From: Namhyung Kim <namhyung@kernel.org>
 
-[ Upstream commit e2f57c576f14f96449cfee840860cb9707501d23 ]
+[ Upstream commit f814d9e6cdbef6413a72d6dd6d5e4e79e815cf44 ]
 
-The return values of pm_runtime_resume_and_get() calls in a6xx_pm_resume()
-are not checked, which can lead to hardware access on suspended devices
-and PM reference underflows.
+The dso__load() should return a positive number (number of symbols
+loaded) when it succeded to load symbols.  But dso__load_bfd_symbols()
+only returns 0 and it's hard to check if it actually loaded symbols or
+not.  Let's return the value of dso__has_symbol() and check it in
+dso__load() so that it can return 1 for success.
 
-Fix this by checking the return value of each pm_runtime_resume_and_get()
-call and properly unwinding the previously acquired resources on failure.
-
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Fixes: 5a903a44a984 ("drm/msm/a6xx: Introduce GMU wrapper support")
-Signed-off-by: Roman Demidov <roman.demidov.nn@gmail.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757106/
-Message-ID: <20260929142103.81854-2-roman.demidov.nn@gmail.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-[ sashal: Dropped the clk_bulk_prepare_enable() block and the a6xx_llc_activate() call from the context, since a6xx_pm_resume() in this tree has neither, and kept the rest of the fix. ]
+Closes: https://lore.kernel.org/r/sashiko-outbox-162540@kernel.org
+Fixes: eac9a4342e5447ca ("perf symbols: Try reading the symbol table with libbfd")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reviewed-by: Ian Rogers <irogers@google.com>
+Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Cc: Remi Bernon <rbernon@codeweavers.com>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+[ sashal: Moved the libbfd hunk into symbol.c (where dso__load_bfd_symbols() still lives) and used direct struct dso field access instead of accessor helpers in the context lines. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gpu.c | 33 +++++++++++++++------------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+ tools/perf/tests/pe-file-parsing.c | 2 +-
+ tools/perf/util/symbol.c           | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-index fe223823deae8..e5b490104fbf9 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-@@ -1946,36 +1946,41 @@ static int a6xx_pm_resume(struct msm_gpu *gpu)
- 	opp = dev_pm_opp_find_freq_ceil(&gpu->pdev->dev, &freq);
- 	if (IS_ERR(opp)) {
- 		ret = PTR_ERR(opp);
--		goto err_set_opp;
-+		goto err_unlock;
- 	}
+diff --git a/tools/perf/tests/pe-file-parsing.c b/tools/perf/tests/pe-file-parsing.c
+index fff58b220c07b..69060aa1a62a1 100644
+--- a/tools/perf/tests/pe-file-parsing.c
++++ b/tools/perf/tests/pe-file-parsing.c
+@@ -59,7 +59,7 @@ static int run_dir(const char *d)
+ 	TEST_ASSERT_VAL("Failed to get dso", dso);
  
- 	/* Set the core clock and bus bw, having VDD scaling in mind */
- 	dev_pm_opp_set_opp(&gpu->pdev->dev, opp);
- 	dev_pm_opp_put(opp);
+ 	ret = dso__load_bfd_symbols(dso, debugfile);
+-	TEST_ASSERT_VAL("Failed to load symbols", ret == 0);
++	TEST_ASSERT_VAL("Failed to load symbols", ret > 0);
  
--	pm_runtime_resume_and_get(gmu->dev);
--	pm_runtime_resume_and_get(gmu->gxpd);
-+	ret = pm_runtime_resume_and_get(gmu->dev);
-+	if (ret < 0)
-+		goto err_opp_clear;
-+	ret = pm_runtime_resume_and_get(gmu->gxpd);
-+	if (ret < 0)
-+		goto err_put_dev;
+ 	dso__sort_by_name(dso);
+ 	sym = dso__find_symbol_by_name(dso, "main", &idx);
+diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
+index 18556b7a76563..11afce318f89e 100644
+--- a/tools/perf/util/symbol.c
++++ b/tools/perf/util/symbol.c
+@@ -1646,7 +1646,7 @@ int dso__load_bfd_symbols(struct dso *dso, const char *debugfile)
+ 	symbols__fixup_duplicate(&dso->symbols);
+ 	dso->adjust_symbols = 1;
  
- 	ret = clk_bulk_prepare_enable(gpu->nr_clocks, gpu->grp_clks);
- 	if (ret)
--		goto err_bulk_clk;
-+		goto err_put_gxpd;
+-	err = 0;
++	err = dso__has_symbols(dso);
+ out_free:
+ 	free(symbols);
+ out_close:
+@@ -1866,8 +1866,8 @@ int dso__load(struct dso *dso, struct map *map)
+ 		if (nsexit)
+ 			nsinfo__mountns_enter(dso->nsinfo, &nsc);
  
- 	if (adreno_is_a619_holi(adreno_gpu))
- 		a6xx_sptprac_enable(gmu);
- 
--	/* If anything goes south, tear the GPU down piece by piece.. */
--	if (ret) {
--err_bulk_clk:
--		pm_runtime_put(gmu->gxpd);
--		pm_runtime_put(gmu->dev);
--		dev_pm_opp_set_opp(&gpu->pdev->dev, NULL);
--	}
--err_set_opp:
- 	mutex_unlock(&a6xx_gpu->gmu.lock);
-+	msm_devfreq_resume(gpu);
- 
--	if (!ret)
--		msm_devfreq_resume(gpu);
-+	return 0;
- 
-+	/* If anything goes south, tear the GPU down piece by piece.. */
-+err_put_gxpd:
-+	pm_runtime_put(gmu->gxpd);
-+err_put_dev:
-+	pm_runtime_put(gmu->dev);
-+err_opp_clear:
-+	dev_pm_opp_set_opp(&gpu->pdev->dev, NULL);
-+err_unlock:
-+	mutex_unlock(&a6xx_gpu->gmu.lock);
- 	return ret;
- }
+-		if (bfdrc == 0) {
+-			ret = 0;
++		if (bfdrc > 0) {
++			ret = 1;
+ 			break;
+ 		}
  
 -- 
 2.53.0
