@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384712;
-	b=wNuTECBtnINgwAoHvO8sZN9oU6QSZ/lCj71KF+Lw9tthUPf2P3BtOPBLHK5w8ZfAge7G
-	 J1ycyk+7ZrQ6+nE0am4pPxEy6ux3DSdb9Uc05IPdSlOCfyxR4SnJAY0c0/xc+zMjtCUs0
-	 nRJnsESw7vmD7Pj0Hh2N7/UeLzWkb2ZtiezBqJvEcIDqJAGTXs4TA+kIn4bsE29KjIeXv
-	 ktDOsFXrm27hdrtVdEw21djIWwh3WXMtp2Bqvk31zQ3ubUNylUZhiM3WIwC+oQJwytP3E
-	 BhQqG+IJBvlL9TzQirZo/16do35swXfhjo3rnCH2YX/bgeg3BokK+0VaejXy9Jj9++A==
+	t=1796384714;
+	b=SbOdXi9ORFqnTk2no6d4vl+nkl1Qu6Drxna+D2oRb2uG9enxMLjeihhD98+SCnSGzKwB
+	 i62qdeB9+3L+T1NALD3oZoKW4/p9Yt097pzo5j50RtbI5nLaqbTDdabpY6kpP7mDk/+VB
+	 Gt8h5G36f32AJfvcwMolbtHDf6PCL5cyBA2Z1ZjfGwn6/yrzm6C6XP3JSff1R2zzeeWGU
+	 aXx3DhKKmKctSJRHxYQwSzNLjFn8RRykbJVVcnUsBT2ZOjewGjPAWEl5wKQd7HRMDLbTf
+	 SQmTlA21nfSD7galCmHGhjC4fvZ0+FGsnTsk79RGndG7H0iLtQBfD1T6zwH5+gJ330g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384714;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u6hpix6V/qPcVjujU5s1EQEOzf3CKT4EsdTA+dicboQ=;
-	b=lm4tyPBQBwTIfyv4zkbC23mE1IcB+TfyHziE0SZGbe9uH+aQ3Y4SWr4JNhcyLwdMbBIB
-	 cDdHQUFGxnrAkE5xpStbvEXvznkJ5V2uCJI7cHybz1JL3Gd1mldyJFmPW1azYXiaq8fm9
-	 g76VCgotuS2L21Q/pEmHVGyslZA/4cmKPSbfVqPhOpLxDZicsjuqKB1ua2EkV+lILDx35
-	 QK5zGcEmvphnQfv8xRDuKBxazQzEUHRW9Srwxwb5TCygDP6wPLTclC+IeWQeVRttVCHYV
-	 MXGDkwX1/1MHB25PDpJ1JXCz1FobAhicJ6Q/to2qi/oanRcoEQGcvWRDtc9hY9WWp/w==
+	bh=cFJr+tamLnKYGvf1/v/A1bRWx2tngad29MGsJKTbcZM=;
+	b=UFcMgTlQQIiDeXd1noLw01ExlJlwmFFihwhctL/WafGaW/rTRKAUjcgVdij2O34ocMDf
+	 URdQaJ+VW03UaIcOlcjvZ83k6DmbzIiPYc0QDDlkhzDtS0iTRd7VFxpf/Cbap89ihf14O
+	 n4XYJWKKHSDwXEtmZxgtGcAEjb0Sc+jbbAknoNoON2XaPC6S+x4wO8RgYo0Fh0VgRs8NB
+	 GR6muGat9N+nNkcEDDYZ0PP6j2zBWg5PBhVSVt1Bk9iOEzoWRzjj2bPSrXlFjSz1prJU7
+	 F2VMxwP29hBhyMiuB5YtwYpYN6lYsrVkPRA2THvesm2s+78No9SM1ZU6pJYKhT81k3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qxEqXyoD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LlFHB621;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E284606A339;
-	Fri,  4 Dec 2026 11:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A5F606A335;
+	Fri,  4 Dec 2026 11:45:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qxEqXyoD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0E61F000C2;
-	Fri,  4 Dec 2026 11:45:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LlFHB621
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05AA71F000CE;
+	Fri,  4 Dec 2026 11:45:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384712;
-	bh=u6hpix6V/qPcVjujU5s1EQEOzf3CKT4EsdTA+dicboQ=;
+	s=korg; t=1796384714;
+	bh=cFJr+tamLnKYGvf1/v/A1bRWx2tngad29MGsJKTbcZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qxEqXyoDRkmxXs2zt2Qbl5NSw89dQZXfCP/sk6aAegIw2ZIcGcozCMBr2hMl7/hIN
-	 DdGxroqf6nj+v4zMCL2/I+eepj2vdL4lNytcKfyyd/ciOJGbmuPSYRdwTCVXIEGQJh
-	 Zrieps9esmu2Eq9ABb5MpG1Uelt+pM8y2Lr18llI=
+	b=LlFHB621js7WN/2UjqMO72/0zeamWomBLF+zx8ln+gpGPnKYwjYalzJfuVeNsTitB
+	 AYWTfIS5cXjZ2lka05ZOGE+hTS6+PRnVgvOOEVfthMKgEnC/CFDDuMg5oVHk0jxe51
+	 ocPCdZeqhL5W+jnBEwswSHAwxXIFDiLHkClnKw4g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1994e2ecf323ed90f255@syzkaller.appspotmail.com,
-	Jiahao Xu <xujiahao@cmss.chinamobile.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Leon Romanovsky <leonro@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0261/1167] net: usb: cdc_ncm: dont underflow the NDP room check
-Date: Fri,  4 Dec 2026 18:54:48 +0900
-Message-ID: <20261204100708.859930530@linuxfoundation.org>
+Subject: [PATCH 6.6 0262/1167] net/mlx5e: IPsec, dont match upper proto selectors in crypto offload TX
+Date: Fri,  4 Dec 2026 18:54:49 +0900
+Message-ID: <20261204100708.884144452@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,87 +70,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiahao Xu <xujiahao@cmss.chinamobile.com>
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-[ Upstream commit b507828c7b6135ff7a4b69eba6e33502b4839fb9 ]
+[ Upstream commit 5ed47bd79cebee8429d06c6640aac7ac7c4805ca ]
 
-cdc_ncm_ndp16() and cdc_ncm_ndp32() verify that the new NDP and the
-datagram fit into the NTB with an unsigned subtraction:
+The mentioned commit introduced support for upper protocol selectors
+(protocol & ports) to mlx5 IPsec offload. In crypto offload mode this
+causes offloaded TX SAs to stop matching traffic.
 
-	if ((ctx->tx_curr_size - skb->len - reserve) < ctx->max_ndp_size)
-		return NULL;
+In tx_add_rule(), setup_fte_upper_proto_match() is called for all
+offload types and programs a match on the upper protocol (TCP/UDP) and
+ports. For crypto offload, setup_fte_esp() is then called and sets
+ip_protocol to ESP. The resulting rule requires both ESP as the IP
+protocol and TCP/UDP ports, which no packet can satisfy, so TX crypto
+offload silently stops working for such SAs.
 
-Nothing guarantees that skb->len plus the reserve stays below
-tx_curr_size, and when it does not the subtraction wraps around to a
-huge value, the check passes, and the skb_put_zero() of max_ndp_size
-bytes that follows overruns the NTB:
+In crypto offload mode the stack builds the ESP packet and the HW only
+encrypts it, so the SA rule should only match on the SPI. Move the
+setup_fte_upper_proto_match() call under the XFRM_DEV_OFFLOAD_PACKET
+case, where the rule matches the plaintext packet and upper protocol
+selectors apply.
 
-  skbuff: skb_over_panic: text:ffff80000db33558 len:428 put:172
-  head:ffff0000c2c66100 tail:0x1ac end:0x140
-  kernel BUG at net/core/skbuff.c:200
-  skb_put_zero include/linux/skbuff.h:2595 [inline]
-  cdc_ncm_ndp16 drivers/net/usb/cdc_ncm.c:1132 [inline]
-  cdc_ncm_fill_tx_frame+0xdf0/0x30e0 drivers/net/usb/cdc_ncm.c:1309
+The other three callers are unaffected: rx_add_rule_sa_selector() is
+already only invoked for packet offload, and tx_add_policy() /
+rx_add_policy() are only reachable in packet offload mode, since xfrm
+policy offload is exclusively of type XFRM_DEV_OFFLOAD_PACKET.
 
-Here tx_curr_size is 0x140 = 320, skb->len is already 256 and the
-skb_put_zero() wants another 172 bytes.
-
-Two device controlled settings make this reachable:
-
-  - dwNtbOutMaxSize = 320 caps tx_max at 320.  The lower bound computed
-    in cdc_ncm_check_tx_max() is max_datagram_size + max_ndp_size + the
-    NTH header, but cdc_ncm_setup() clamps tx_max before
-    cdc_ncm_set_dgram_size() runs, so max_datagram_size is still 0 and
-    the bound is only max_ndp_size + the NTH header.  It does not
-    reserve room for one datagram plus one NDP.
-
-  - wNdpOutAlignment = 256 is accepted by cdc_ncm_fix_modulus() as long
-    as it is smaller than tx_max, and cdc_ncm_align_tail() then pads the
-    12 byte NTH header up to 256 bytes right before this check.
-
-An NDP can also be added to an NTB that already holds datagrams through
-cdc_mbim_tx_fixup(), which uses a different signature per MBIM session.
-On plain cdc_ncm the chain lookup in cdc_ncm_ndp16() returns the
-existing NDP for the single signature, so there the create path is
-normally reached for the first datagram of each NTB.
-
-Rewrite the test as an addition, which cannot underflow and gives the
-same answer whenever the original subtraction did not wrap.
-
-Fixes: c78b7c586657 ("net: cdc_ncm: refactoring for tx multiplexing")
-Fixes: 0fa81b304a79 ("cdc_ncm: Implement the 32-bit version of NCM Transfer Block")
-Reported-by: syzbot+1994e2ecf323ed90f255@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=1994e2ecf323ed90f255
-Signed-off-by: Jiahao Xu <xujiahao@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261111124156.637661-1-xujiahao@cmss.chinamobile.com
+Fixes: a7385187a386 ("net/mlx5e: IPsec, support upper protocol selector field offload")
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Reviewed-by: Leon Romanovsky <leonro@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261111081337.3129580-1-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/usb/cdc_ncm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/usb/cdc_ncm.c b/drivers/net/usb/cdc_ncm.c
-index e69c76cf3d667..d0deafb934383 100644
---- a/drivers/net/usb/cdc_ncm.c
-+++ b/drivers/net/usb/cdc_ncm.c
-@@ -1125,7 +1125,7 @@ static struct usb_cdc_ncm_ndp16 *cdc_ncm_ndp16(struct cdc_ncm_ctx *ctx, struct s
- 		cdc_ncm_align_tail(skb, ctx->tx_ndp_modulus, 0, ctx->tx_curr_size);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+index 3f188a834cdda..27865213f3475 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+@@ -1443,7 +1443,6 @@ static int tx_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 	}
  
- 	/* verify that there is room for the NDP and the datagram (reserve) */
--	if ((ctx->tx_curr_size - skb->len - reserve) < ctx->max_ndp_size)
-+	if (skb->len + reserve + ctx->max_ndp_size > ctx->tx_curr_size)
- 		return NULL;
+ 	setup_fte_no_frags(spec);
+-	setup_fte_upper_proto_match(spec, &attrs->upspec);
  
- 	/* link to it */
-@@ -1180,7 +1180,7 @@ static struct usb_cdc_ncm_ndp32 *cdc_ncm_ndp32(struct cdc_ncm_ctx *ctx, struct s
- 		cdc_ncm_align_tail(skb, ctx->tx_ndp_modulus, 0, ctx->tx_curr_size);
- 
- 	/* verify that there is room for the NDP and the datagram (reserve) */
--	if ((ctx->tx_curr_size - skb->len - reserve) < ctx->max_ndp_size)
-+	if (skb->len + reserve + ctx->max_ndp_size > ctx->tx_curr_size)
- 		return NULL;
- 
- 	/* link to it */
+ 	switch (attrs->type) {
+ 	case XFRM_DEV_OFFLOAD_CRYPTO:
+@@ -1456,6 +1455,7 @@ static int tx_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 		setup_fte_reg_a(spec);
+ 		break;
+ 	case XFRM_DEV_OFFLOAD_PACKET:
++		setup_fte_upper_proto_match(spec, &attrs->upspec);
+ 		setup_fte_reg_c4(spec, attrs->reqid);
+ 		err = setup_pkt_reformat(ipsec, attrs, &flow_act);
+ 		if (err)
 -- 
 2.53.0
 
