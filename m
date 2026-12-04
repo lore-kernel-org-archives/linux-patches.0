@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387578;
-	b=B/pYiFwmdWESR5NxD73Aef/kWl+7dngFc5BmGq0SbBiFq/JmEMMDYDcifIKaQt/5a+k2
-	 AZ2UbFhX/dgz/xMzd98ioWBOzLZmBQ9++3J7bIdi4N++Ck5d8X4ubqyDzuPAFcIPGjEQv
-	 0c7EziEOD4xfaIFzGvWRLRYFBlkPaN+oXOqa8TrbKadiKXqjV8PHi2AAy6PoZ/GHRDihL
-	 5eRP/U5I9XuRKwqphP3rKy87+cLxJxNghYx6wWJUfZ5j95wbRigwYdNgbDVN/wOAW6A39
-	 6jjSmQR3qZvuLnqurlqOkOSZHSVQvKcwb+QNKtGedwYmEopVyf4ieEnIkq6Gj3dS/zA==
+	t=1796387581;
+	b=rQ5beyHMp3QnxyR5Kd8RRjHZQPKtcuXmABlSMj6slJj9ax/H9kNQ2RuFjzUO2VV7IHFQ
+	 TGRAPYqSVsMLIzyEYWBu5P1Vfg4APGqYHj4KJWILnt2ElHzWgfQEIiKS0Mumd44MKHJgs
+	 0ez0o1xHMm+/IUvT42yO34jMmhW9Sp3yFW3nAimsbPhRLI1PdtqAh2LnjDs9RuWizCjsH
+	 e0IffyzPPHlrTuu+3PYYLeqEhe7Vlt75gWj08+JRz2zpocuplYWfkBwVq18CDh0fEf9T7
+	 G3umo2ZsJdj02MtO9cZZTfAeHJndPDeaItSy5e4cHjaipRors2ZPI1ig+SoCDlxNqhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387581;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3T7lvDtESeQoHCtv138tHyVTFuey0V9kkzuSAwXlls0=;
-	b=qujAiszT31AZ+BeJ8AHn3/K92cUHWQSbV/u8Mple4TOQUCyJi3TJe//x+++fIytGtRP+
-	 nyvDAa/lHD0c7Qg/i9XEb+ePOF5qtyp8Bxhgs4gC1BdWXjX9O9thGahinpIVGLUIAvZgx
-	 n8BT7jcxgRUz1pLn4HZ7vkC1YJdocJd4+6fXxBuVaaf4/MmgO4rJEyDT9q89ZlSQMOH3p
-	 XSy/WIZYEwVgX6GY+9W8IkH4lWFBdg4tg9dkh7xhRsu1d55e2s82jNZqCHjiitITY3kl4
-	 mZiGnZdkmcmo541JLPqAb+HYTBPmEfvBacRU76LhRx9SAEgUwP+dUu5dE7b3ccGbs2g==
+	bh=p9czwNlsF4oORt5kXcYZ1ssarYOXHO1e7WTBL1p7EgU=;
+	b=NLFuaj2ifzN3aCrsMtF+np2FpH96FZqVaigLW3UBH5wg1bIn34/H5gawRmsMi3Rd4P/O
+	 8F3MQxohBjmM0vStzVwJToRqAANJJX+2fCDr90Qcq+L1Wd6yQrzLy+7lmPmDy412bTHgZ
+	 dcY0UFfcK3Bc9UVRInhGp/zg9AhJRLiHxl6VEQ3gH6VkzH9UdbW5+FkwSBdjIrK82FRKh
+	 yI+Y4zpd1kAiBVpajC2KHqCRhve4vsos4Fhb1fPknrw7oHmBEPwkWwJu/wOHczRTa3ZLx
+	 zq0G9/gehqZnqwvXTKgdBN/D+niHUv+2hbxzPZ85ykt6SUbYKyahYbl8jxRWzki8Ppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2PVbfcGy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wnajzoq4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49283606A322;
-	Fri,  4 Dec 2026 12:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B57F606A322;
+	Fri,  4 Dec 2026 12:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2PVbfcGy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46BE1F000C2;
-	Fri,  4 Dec 2026 12:32:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wnajzoq4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B831F00897;
+	Fri,  4 Dec 2026 12:33:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387578;
-	bh=3T7lvDtESeQoHCtv138tHyVTFuey0V9kkzuSAwXlls0=;
+	s=korg; t=1796387581;
+	bh=p9czwNlsF4oORt5kXcYZ1ssarYOXHO1e7WTBL1p7EgU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2PVbfcGyl2agJbHjhpmFQwwpSsLID6SJFXRQ93E7ANTVA4YZkguGQYDnw65iJ4A/z
-	 QrKcAjPZTgUV1E/RivvdBMGcKZ8CLlVuHXL/ot8GbIivjxmXkliZo/e5+a6jsISnCY
-	 E8eGakjFB77Y0iLiz50wmIZqphiMMSuV0MZaCsCQ=
+	b=Wnajzoq4zONVVk4dpZjkYzHcDZ5XL9metKMJzJcIMUAN5e/xZjkbJrMOlINThiElw
+	 qfuXMT0RfDp0yeD8b6RVXUonCE5hJgGLRa7pTl1pXHzbmhlARVNLdoM1k4assIVzXD
+	 cJ1I2iZh6DKJj5p1b/VPmaVyJAvCcAWCDBk61vXw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Huisong Li <lihuisong@huawei.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Michael Walle <mwalle@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0303/1059] ACPI: PCC: Free channel on OpRegion deactivation
-Date: Fri,  4 Dec 2026 18:57:14 +0900
-Message-ID: <20261204100652.121533704@linuxfoundation.org>
+Subject: [PATCH 6.1 0277/1059] mtd: spi-nor: spansion: Remove s25fs256s0
+Date: Fri,  4 Dec 2026 18:56:48 +0900
+Message-ID: <20261204100651.449613215@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,57 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sudeep Holla <sudeep.holla@kernel.org>
+From: Takahiro Kuwano <takahiro.kuwano@infineon.com>
 
-[ Upstream commit fa9c7ee692988edddc1da74bc5257d53dd3c7130 ]
+[ Upstream commit f917d9edf54c3dd578efc231b8fbcd35744f99cd ]
 
-ACPICA calls the address space setup callback with
-ACPI_REGION_DEACTIVATE when a PCC OperationRegion is torn down.
+The Spansion ID table lists s25fs256s0 and s25fs256s1 as variants
+distinguished by id[4] (0x00 for 256 KB sectors and 0x01 for 64 KB
+sectors), following an incorrect statement in the datasheet.
 
-The PCC setup callback currently allocates a fresh pcc_data and requests
-the mailbox channel before looking at the function argument. If ACPICA
-deactivates a region, this can leave the existing region context and
-mailbox channel unreleased, and may also request a channel during
-teardown.
+The sector size of s25fs256s is configurable between 256 KB and 64 KB.
+The factory default is 64 KB, and id[4] is always 0x01 regardless of the
+configured sector size. Remove the invalid s25fs256s0 entry from the ID
+table.
 
-Handle ACPI_REGION_DEACTIVATE before allocation. Free the PCC mailbox
-channel, release the region context and clear the context pointer.
-
-Fixes: 77e2a04745ff ("ACPI: PCC: Implement OperationRegion handler for the PCC Type 3 subtype")
-Reviewed-by: Huisong Li <lihuisong@huawei.com>
-Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
-Link: https://patch.msgid.link/20260922144302.3847593-4-sudeep.holla@kernel.org
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: Replaced kzalloc_obj(*data) with this branch's kzalloc(sizeof(*data), GFP_KERNEL) in the context line, since the kzalloc_obj() helper is missing here. ]
+Fixes: 075fd6dff24a ("mtd: spi-nor: spansion: Differentiate between s25fl256s and s25fs256s")
+Signed-off-by: Takahiro Kuwano <takahiro.kuwano@infineon.com>
+Signed-off-by: Michael Walle <mwalle@kernel.org>
+[ sashal: Removed the s25fs256s0 entry using the older INFO6 macro form in place of the upstream SNOR_ID struct block, since the hunk context didn't match. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/acpi/acpi_pcc.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/mtd/spi-nor/spansion.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/drivers/acpi/acpi_pcc.c b/drivers/acpi/acpi_pcc.c
-index 683924a708ba0..04bb232603965 100644
---- a/drivers/acpi/acpi_pcc.c
-+++ b/drivers/acpi/acpi_pcc.c
-@@ -55,6 +55,19 @@ acpi_pcc_address_space_setup(acpi_handle region_handle, u32 function,
- 	struct pcc_mbox_chan *pcc_chan;
- 	acpi_status ret;
- 
-+	if (function == ACPI_REGION_DEACTIVATE) {
-+		data = *region_context;
-+		if (data) {
-+			pcc_mbox_free_channel(data->pcc_chan);
-+			kfree(data);
-+			*region_context = NULL;
-+		}
-+		return AE_OK;
-+	}
-+
-+	if (function != ACPI_REGION_ACTIVATE)
-+		return AE_BAD_PARAMETER;
-+
- 	data = kzalloc(sizeof(*data), GFP_KERNEL);
- 	if (!data)
- 		return AE_NO_MEMORY;
+diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
+index cd2d6a95d66e1..ffee510d4b2e4 100644
+--- a/drivers/mtd/spi-nor/spansion.c
++++ b/drivers/mtd/spi-nor/spansion.c
+@@ -452,10 +452,6 @@ static const struct flash_info spansion_nor_parts[] = {
+ 		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
+ 		MFR_FLAGS(USE_CLSR)
+ 		.fixups = &s25fs_s_nor_fixups, },
+-	{ "s25fs256s0", INFO6(0x010219, 0x4d0081, 256 * 1024, 128)
+-		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
+-		MFR_FLAGS(USE_CLSR)
+-	},
+ 	{ "s25fs256s1", INFO6(0x010219, 0x4d0181, 64 * 1024, 512)
+ 		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
+ 		MFR_FLAGS(USE_CLSR)
 -- 
 2.53.0
 
