@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381381;
-	b=zapw+tqefGSx+BZIp9Tl/sNWOjfpyWCCPiMjdOglkHRv+TkM0M3r6SSEGTmCcQTu5mwn
-	 3R6CYYPEVXaZ3l/GrHMdxVV2S/x2EKcjSgaRg+CqZDJnY6z6wjzOVZJ/UVsDb8X6TKF7I
-	 d2X6yWLULtQrxs2wBbTyRowxYeXnq3vkYGZ8tyuyurFW+dzyjzLAm2KtzrYOZvl4CBOOJ
-	 el7Kfp7lGZASarqAbkJ50WasYpL0k5I//RL0sSo7fLHIyYGip15Ph9SPqm+JK2R7Ji4Mc
-	 vn98yTDRut/r6oklsI/NBxxORg1MJXf0deAdOhvVi1fHvt3yAaVeHpKmBq7M246W5ew==
+	t=1796381383;
+	b=PaJs/QeR3iUlCtqhh+K+iOoFkmvhna8MgbF2QtE+yxqZEVxmS0bz/wg8ic5SPYD+RJMS
+	 gWUjgps83CLboZWEcRMHVeSXrOCFuhzxWv2nMtFvay63gyk0eMX3I9+R2ox0ITZk4tL/V
+	 STf5V7Ui3n7qCgT4/5KMIyy6YWQLZg2Ct8lB4L87RMmIavPyDuAKRLwABfA/i4pCKWwt7
+	 1ZcZGfWX1lRtcnjGA4yUzcWS2XvGYhluC1JriJVTFRDszXsYaBBgR7BFSyc+Hm9KfHX00
+	 klul1NLCp4lLnYJAX6CI8M9fVIM/1vfj1QtAkDNS+Jzre3z+b9ljLJxTR0WOlZ9GmMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381383;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ejq0raOw0xZ8Z4LKWRBckl8QLCfavhFevrlsTyznIdE=;
-	b=3Rp5Ts8SOaGYfiV2b1oteuuAlaOFNQRl+uGmoUcw8qMWqxaKJC1yKOQV7x1Zt5npfGGE
-	 9Ewzb4s7xYvHGr0UbJmpdCG+LH+aiglnUinJWCmULdpCz3fut5Wmb3Thpyv2u3dMuq/Rq
-	 Uql32rerJ1qFGxbOgNCC/0Mtbbp+qnVI8HBQfHGk0UqAEMXPoW8sgybjIVxYPUx3OB+hI
-	 djHLRn/Cn+WJZN7y4sHtt50iRcqsvKVBpEKA5fKHamJGwXCKDVbYmLIyYXVsN2H1/IvPY
-	 d2Uda1GkPG27pgMWal4BstRAojp5jIbjWCq7DrqwfoYohcNQ2O/qif/b3LiHhAsXLOA==
+	bh=uafH0QKLjD/1ZgIN6IIjKlHz47CNpX9t0LrGKuSQfsg=;
+	b=uqy2tREEef26qS8CNZOiS1uVXQcPE6zTls5/yZnSBSKxCffLi/kRS9hV6qLYN0Jr9Pol
+	 iO3z5Y0pYpVMVNyzNLxrIvVLtP1dWCzSwH82KWDakm9mtSCiiexsgR7xqgg7UXAzPysIY
+	 oW6t3+UXywmKVJ6pIN0hVM2KR56KSUCfw3RgkQzW/6ke1DrkT5ppQQ1gY1D4vZgpm//6/
+	 JxBQf8vplDd7TQIAcLbJcmbCW6TpETyLLmi4NWLBasyASiu/mpjsTDLdkmKEIFeY/9jVv
+	 L8J2K92VkOpBm1zgl1gLvj10XcAKgZQj0YSUE3KBziNhzA2IYBFBUYfilcwtLNNMl6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YO6y2NKJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V4HCHZQV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB56606A330;
-	Fri,  4 Dec 2026 10:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74963606A32D;
+	Fri,  4 Dec 2026 10:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YO6y2NKJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CF441F000C2;
-	Fri,  4 Dec 2026 10:49:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V4HCHZQV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5F991F000C2;
+	Fri,  4 Dec 2026 10:49:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381381;
-	bh=Ejq0raOw0xZ8Z4LKWRBckl8QLCfavhFevrlsTyznIdE=;
+	s=korg; t=1796381383;
+	bh=uafH0QKLjD/1ZgIN6IIjKlHz47CNpX9t0LrGKuSQfsg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YO6y2NKJTut4khhzIJ1+BFF7J7Nxbwb/IA8rk7rCIYlJzOoKpjJW4a2Ndhvubk1Fw
-	 9QW9qGwuNhKVkSEY33pwsFzKIzybpjnHl7PZpJQ1i1dbQmKkzpFueya8UzrLXoAKWM
-	 Fp/0155Ree/gBmIEAF++zZFKlpd7jldWH1UHiRbY=
+	b=V4HCHZQVWFn0qILrE31JtvxyV4RZ2bABmHQGp+Vteggnu7HxyTTicOn68g3QNqJGp
+	 Doyjy5cjCnnbF1hdjWsU84PVhdV22fBqhtQX2IKmVE5LokK350HmZBjsrgQIzH9+ZJ
+	 Rc35ghVKYea+LzSi3StTHwCZJTEjuBIlfBA5//hQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 679/742] tracing: Free tracer resources on instance creation failure
-Date: Fri,  4 Dec 2026 19:09:03 +0900
-Message-ID: <20261204100653.095183210@linuxfoundation.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	David Carlier <devnexen@gmail.com>
+Subject: [PATCH 7.3 680/742] tracing: Ignore .function on the function trace event
+Date: Fri,  4 Dec 2026 19:09:04 +0900
+Message-ID: <20261204100653.121226065@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,77 +67,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+From: David Carlier <devnexen@gmail.com>
 
-commit a20691808762d48ae38191cf856878e4c901b553 upstream.
+commit 56ce4ed6316cae9536ea891d6686b92f1d930c00 upstream.
 
-Creating a tracefs instance can allocate private tracer nodes, copied
-flags and option arrays before trace_array_create_dir() returns. If a
-later allocation fails, trace_array_create_systems() frees the trace_array
-without releasing those private allocations. The failed instance is never
-registered, so normal removal cannot reclaim them.
+For the function event, parse_pred() handles the .function suffix
+before the ftrace_event_is_function() case, so "ip.function == schedule"
+builds a predicate with no regex. Setting it through perf then
+dereferences the NULL pred->regex in ftrace_function_set_filter_pred().
 
-Free the tracer nodes and option arrays when trace_array_create_dir()
-fails, then continue through the existing trace_array cleanup. Share the
-option array cleanup with normal instance removal. Earlier failures still
-use out_free_tr because the tracer list is not yet initialized there.
+The "ip" field of that event already takes a function name, so ignore
+the suffix there and let the function event case handle it.
 
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261029173127.387835-1-pocj8ur4in@gmail.com
-Fixes: 428add559b69 ("tracing: Have tracer option be instance specific")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Fixes: cfb58e278c6a ("tracing/filters: Dynamically allocate filter_pred.regex")
+Link: https://patch.msgid.link/20261119080139.131834-1-devnexen@gmail.com
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.c |   17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ kernel/trace/trace_events_filter.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -1456,6 +1456,13 @@ static void free_tracers(struct trace_ar
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1722,7 +1722,9 @@ static int parse_pred(const char *str, v
+ 
+ 	/* See if the field is a kernel function name */
+ 	if ((len = str_has_prefix(str + i, ".function"))) {
+-		function = true;
++		/* Ignore if event is already a function */
++		if (!ftrace_event_is_function(call))
++			function = true;
+ 		i += len;
  	}
- }
  
-+static void free_tracer_options(struct trace_array *tr)
-+{
-+	for (int i = 0; i < tr->nr_topts; i++)
-+		kfree(tr->topts[i].topts);
-+	kfree(tr->topts);
-+}
-+
- /**
-  * register_tracer - register a tracer with the ftrace system.
-  * @type: the plugin for the tracer
-@@ -8764,7 +8771,7 @@ trace_array_create_systems(const char *n
- 	if (trace_instance_dir) {
- 		ret = trace_array_create_dir(tr);
- 		if (ret)
--			goto out_free_tr;
-+			goto out_free_tracers;
- 	} else
- 		__trace_early_add_events(tr);
- 
-@@ -8774,6 +8781,9 @@ trace_array_create_systems(const char *n
- 
- 	return tr;
- 
-+ out_free_tracers:
-+	free_tracers(tr);
-+	free_tracer_options(tr);
-  out_free_tr:
- 	ftrace_free_ftrace_ops(tr);
- 	free_trace_buffers(tr);
-@@ -8927,10 +8937,7 @@ static int __remove_instance(struct trac
- 	if (tr->flags & TRACE_ARRAY_FL_VMALLOC)
- 		vfree((void *)tr->range_addr_start);
- 
--	for (i = 0; i < tr->nr_topts; i++) {
--		kfree(tr->topts[i].topts);
--	}
--	kfree(tr->topts);
-+	free_tracer_options(tr);
- 
- 	free_cpumask_var(tr->pipe_cpumask);
- 	free_cpumask_var(tr->tracing_cpumask);
 
 
