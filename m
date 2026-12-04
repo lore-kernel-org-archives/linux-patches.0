@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382732;
-	b=cK00VCteoJIbnIEAkkZUUEilI6K3ukoT2EBLNwINBBpU5/8GxFP0bc/gKpJYWpdk9OpJ
-	 tX9KoKdZEcjtju3jCUUAockQbYa26kCvDS460SRjPRL4fcv9fe+aTJApHp4oZiU9Kc7b5
-	 zzvXUpiOq++IU1ds67QqaE16k8fwLmyKpIrCgC335SJWwhCM/htwCw0z7hYy4RWlfWqSQ
-	 APze9v7K5tiOpcLquXx+8iCdCiYJhvwxwmszVuFjyrFrzMAJjz3+FA9PDFXBFZov5TTRa
-	 j3FOawY451qOtQ/d9tkC530ivywU8CQ4gxDmZ0rRxH9SH+Zxoq5lwF8vLtugKSZqTkg==
+	t=1796382734;
+	b=h6cto7B0slLEflyaMTo/9VcSUgn6CIhUPdowbnYUOqfZhNpwWnVOpvdOcIGtZ86wHkya
+	 p5/3vKl2NOLD1XchXQ6UR68Be0QaUbeufyEYqSGHV3FsB2QcGgVJjUNl5dMRVRz4S96uA
+	 XqQF6vPj/KuYGlXJnmoOsXHr5qVbQshoHqMkQjbGfbxbqoK7p6qTgYE9hqCr0V9Cqf1ma
+	 WmHsmaSJhFkDOHfXZIQFP++xadu+aivz86FZVCrQ9TBWQa2X5Nq5u5Pii04xlvr023hTB
+	 2GTOP7sruZ2VsFamTSyJJxJJthxfxwhekPuymBPe3swBMN0apeElsF3E76oEukq0VBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382734;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SxCt+H/usFWwmLAMHA1pCuO2ntr1HseuB8pL62l7p/0=;
-	b=Yw5FDMrXagGnEy5kFaOeWQUbQBFM0z+BSfdH95ilISTR2GIkOryy5DQO22QIloR5S2pt
-	 8hkmaUPvAlMvFXSvWpekptuEo5ZVhmD6FDyyVF41DAVsJUyxz0SgX2csrrGz5auQGLw38
-	 k5szG9S/ZrA76fOJ0ldzgk81xZfdSlROULVpNV0pLUGeYUUENq2f2XLDj+zVOUzhbtfmR
-	 tLgPp78S9ioNftLP+5eMMNDf2ZzOsufYue/PX9Vc/kcDRTqt3P+TBTmzKLO37hl1HqROw
-	 pRG/y9UhKMmhPn1LUsP1Z8DUR2c7GXQiz2zVwzSNeMLD5mQc9PCQadqIXgfJ2UA9h7A==
+	bh=UzzDIB2Wz7B3DAUmVqawH9ksBtw/2N4qMvl5aEcox/0=;
+	b=WVt8Fur8wSFHopl/1Ukl/tsRQx7j1ThGy635UlMnaFLvjg/u7ZOnfMJNbdEEwvezGMTx
+	 tZlflxIcUiy+FhKngxe73iMRKl2YsoLk+r5Azq95gkF2NqWCPsYK1VnwVAW2fIrPQ49hs
+	 RHsc2kYnDf3FT4j5QDkaLYpO3taBKErjpeNJd26gKTLaMDOEdyi7bhlbaA6oP7s8cR9Ow
+	 SQtN2AMaSVcHFX6WBSz3uXasQUuSEmMVtMPXrH34iqhBvgbYN7U3xE513WHSXQaojzfJd
+	 /CdUm2AfJGOwWc6lQeugGDmo3BV13wx9WcEvpnnhO0RoTMPUiVVKxnMLZ10vpnhm90Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o+LTVewl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ulz958xn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AB3606A32C;
-	Fri,  4 Dec 2026 11:12:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A2D60A2621;
+	Fri,  4 Dec 2026 11:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o+LTVewl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C731F000C2;
-	Fri,  4 Dec 2026 11:12:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ulz958xn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4853D1F00A23;
+	Fri,  4 Dec 2026 11:12:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382731;
-	bh=SxCt+H/usFWwmLAMHA1pCuO2ntr1HseuB8pL62l7p/0=;
+	s=korg; t=1796382734;
+	bh=UzzDIB2Wz7B3DAUmVqawH9ksBtw/2N4qMvl5aEcox/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o+LTVewly6CcBgHeSTkMmLvxomrpy5khedipFgYsp19RjJEjysmhuzdmP0TWQDkeB
-	 sm4Dbe4E55cgq+9PFeLuFslB3CDOSaxfU4WnJcwK+NFwkgpBeEPTk4Y889BKGiPSBb
-	 j6n+Hk8UxSqHHbNlrfX3pLZ8xXvSPUZh+I/2WTns=
+	b=Ulz958xnj368/9H1kSx3M5ZGU1VR322J97t/1/OC5gZWQdeBKNmiYgPrK3wf5QMdu
+	 LMJvqdrHHFx83MWsoVhy1c9U7eouHuUB4iLP7yX8hQCWj/f2wERfy+YCzEUGMeUMGi
+	 UM8XtEjxGi1EN1iycx6C04PyU6cJe2XSFV088Xk4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Bart Van Assche <bvanassche@acm.org>,
 	Peter Wang <peter.wang@mediatek.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.18 578/703] scsi: ufs: bsg: Abort ufs_bsg_request() when runtime resume fails
-Date: Fri,  4 Dec 2026 19:07:57 +0900
-Message-ID: <20261204100643.137785913@linuxfoundation.org>
+Subject: [PATCH 6.18 579/703] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper
+Date: Fri,  4 Dec 2026 19:07:58 +0900
+Message-ID: <20261204100643.162885915@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,47 +71,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Stanley Jhu <stanleyjhu@google.com>
 
-commit 2b8541edf7c43f0294c45d2e687bbc1288292f4e upstream.
+commit cbab12e5b4a7f49d5add4301de275351269cd431 upstream.
 
-ufs_bsg_request() resumes the UFS device W-LUN with ufshcd_rpm_get_sync()
-and ignores its return value:
+ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() resume the
+UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its return value.
 
- 1. The W-LUN is runtime suspended.
- 2. User space submits a BSG request.
- 3. ufs_bsg_request() calls ufshcd_rpm_get_sync().
+For clkscale_enable:
+
+ 1. The W-LUN is runtime suspended and clock scaling is disabled.
+ 2. User space writes 1 to clkscale_enable.
+ 3. ufshcd_clkscale_enable_store() calls ufshcd_rpm_get_sync().
  4. The W-LUN runtime resume fails and the W-LUN stays suspended.
  5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufs_bsg_request() dispatches the BSG command while the W-LUN is
-    still suspended.
+ 6. ufshcd_clkscale_enable_store() enables clock scaling and resumes
+    devfreq while the W-LUN is still suspended.
 
-Use ufshcd_rpm_resume_and_get() and jump to out_complete on error so the
-BSG job is completed via bsg_job_done() with the failure code without
-dropping an unacquired runtime PM reference.
+For auto_hibern8:
+
+ 1. The W-LUN starts a runtime suspend.
+ 2. User space writes a new value to auto_hibern8.
+ 3. ufshcd_auto_hibern8_update() sees that the W-LUN is not yet
+    suspended and calls ufshcd_rpm_get_sync().
+ 4. ufshcd_rpm_get_sync() waits for the runtime suspend to finish and
+    then runs the W-LUN runtime resume.
+ 5. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 6. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 7. ufshcd_auto_hibern8_update() writes REG_AUTO_HIBERNATE_IDLE_TIMER
+    while the W-LUN is still suspended.
+
+Add ufshcd_rpm_resume_and_get() wrapping pm_runtime_resume_and_get() so
+failed resumes drop the usage reference automatically, and return early in
+ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() when it
+fails.
 
 Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
-Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
+Cc: stable@vger.kernel.org
 Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-5-stanleyjhu@google.com
+Link: https://patch.msgid.link/20261029040003.2100003-3-stanleyjhu@google.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ufs/core/ufs_bsg.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/ufs/core/ufshcd-priv.h |    5 +++++
+ drivers/ufs/core/ufshcd.c      |    7 +++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
---- a/drivers/ufs/core/ufs_bsg.c
-+++ b/drivers/ufs/core/ufs_bsg.c
-@@ -152,7 +152,9 @@ static int ufs_bsg_request(struct bsg_jo
- 		goto out_complete;
- 	}
+--- a/drivers/ufs/core/ufshcd-priv.h
++++ b/drivers/ufs/core/ufshcd-priv.h
+@@ -329,6 +329,11 @@ static inline int ufshcd_rpm_get_sync(st
+ 	return pm_runtime_get_sync(&hba->ufs_device_wlun->sdev_gendev);
+ }
+ 
++static inline int ufshcd_rpm_resume_and_get(struct ufs_hba *hba)
++{
++	return pm_runtime_resume_and_get(&hba->ufs_device_wlun->sdev_gendev);
++}
++
+ static inline int ufshcd_rpm_get_if_active(struct ufs_hba *hba)
+ {
+ 	return pm_runtime_get_if_active(&hba->ufs_device_wlun->sdev_gendev);
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -1809,7 +1809,9 @@ static ssize_t ufshcd_clkscale_enable_st
+ 	if (value == hba->clk_scaling.is_enabled)
+ 		goto out;
  
 -	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out_complete;
++	err = ufshcd_rpm_resume_and_get(hba);
++	if (err)
++		goto out;
+ 	ufshcd_hold(hba);
  
- 	msgcode = bsg_request->msgcode;
- 	switch (msgcode) {
+ 	hba->clk_scaling.is_enabled = value;
+@@ -4582,7 +4584,8 @@ void ufshcd_auto_hibern8_update(struct u
+ 
+ 	WRITE_ONCE(hba->ahit, ahit);
+ 	if (!pm_runtime_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
+-		ufshcd_rpm_get_sync(hba);
++		if (ufshcd_rpm_resume_and_get(hba))
++			return;
+ 		ufshcd_hold(hba);
+ 		ufshcd_configure_auto_hibern8(hba);
+ 		ufshcd_release(hba);
 
 
