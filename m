@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386583;
-	b=DnSCI/oSH/Y4ntYv5K6ASFTL2ES9Saq6vBt5ZrY7vB0dhYrS+zsalgbu2tEpVUjrVyU4
-	 lmWXhfKKhHK9DM3ti02GDpIgLY+ZhKKKHVSYHTjODBOkoPVB6uXqMDAKSpy2Wnri3emv8
-	 r4qYKqz2TJ27O97S2SYKdhqVn/5jnr1EjAym7V/LK/BLoO1ZW/mLj9JRygN49kPxlw9Jb
-	 AjWrD9JBP2vf2A4yPtHtmpu3UafLTt6cTnHYY/j6HssQFXJfSNMUIuIgG8D1zbvBHVCfB
-	 mxBpwHiR2bJQB2q5HiKoelPY9OdFkR1s8WXcLnawR9/BCzRutyD75GXsU3e/lyHgWmw==
+	t=1796386591;
+	b=SLWYNw+hLbOhC/vj9fc4Rf3YwbA90KRCZh80ThMkUzcaQ9qZnaPVzXD9I8s2Y2bIukbO
+	 Y1VlfpHm4wjvsn2SJEyajBhKR+PGcPRGoC8D8YWTd5RBtC5SS/1SasQVDeKzXGDByhD93
+	 imWCZtG7S634d7hdOvCok99lu99OOpN5oT8/blgd/ISZkCx+0or6DbTKP9VUJ/1vY2ro1
+	 1EVB7Ds3E1JAo6qlK9/KSXDxSBuYWJpBvoye4r5Jf0Rlk0ZLT05q+oQ6M1mSFyfZES04M
+	 IiSCd/EKm8wxh0Ft4ExrHO9GCBjBi06X6pU8T9gGYv4jLMwPtqi65Yo7IDAKvEzwLTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386591;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=od1avYlxQxtR0sUj7mg5xSOzF7x7iprJI2LnFy8kyS4=;
-	b=wLw60Rb3dQuf8eDs661Vb0N/rwDvIroI4nLrldSTW0A0FNUvR/dIuSbl/DPOGo5z/E/j
-	 DnOdQvE6R22lEhDSI7h1uUNEhYxzp3RVr8rZ73GuwjjctJeRmGe5ogqGJf4wCWECiMpvS
-	 ZsB02v1DnSCMpbYj8bER0zYCgiZhbCstdzph8hVA9mJ98v2TLPYoAdDQ5JR2zuAlcQ9EQ
-	 U793C8acJnGo9i0ElmThzPS54plkmHosdt3j3urThOOc85K3r2dG5wIEtAiTB4qU8rG23
-	 tT7EwadSFq+YfikS2MzLU4mwKEMAuFliESL43mS8s96GAHMK1EsLKHY+ijpyf5br//g==
+	bh=o4BRzkLJTE0NXxQNfClfQSawvSv+JN8FxtDS6j5zVLQ=;
+	b=dLX9aNEEfBncCPuW+QX/klLytVrzH3XCwXbTIlj8lENvcpu334r12j+XQaPU6ZL407bR
+	 Q/Z/RS/vDapUb8mpBfmxi9W1v1fTdXNHp0dMzd/vIiomlUXCSNt+SKc4xOK8wKOH0eERU
+	 vNp3txkFzE6yiE56PSybYfx3CZeXlTxcKVsX2/yhICU27vPb/43dxo2RCAXWOh73ugMzK
+	 L99vsdzeoiY4u6N0oOXDPelh8/LLvO9RMfHmHenfKWmN8sYonkJDs8da3JzEWlLYMfajl
+	 AQhyt6PzzfdY8h5GwpRetFS1+iCEjxnOBzgr0c9tvOUE19XZeoSO/atwLHxeW8hVUEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OnXWuHDT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SCk/Y6hp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70C4606A322;
-	Fri,  4 Dec 2026 12:16:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C952606A330;
+	Fri,  4 Dec 2026 12:16:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OnXWuHDT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0471F00897;
-	Fri,  4 Dec 2026 12:16:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SCk/Y6hp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E771F00934;
+	Fri,  4 Dec 2026 12:16:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386583;
-	bh=od1avYlxQxtR0sUj7mg5xSOzF7x7iprJI2LnFy8kyS4=;
+	s=korg; t=1796386590;
+	bh=o4BRzkLJTE0NXxQNfClfQSawvSv+JN8FxtDS6j5zVLQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OnXWuHDTHLV8T2XYw/goe/AUhZ28YZJeFjd6R6PU7GNugDIJJbDCTHkzL/uv6fhlX
-	 jkYgiGUjavKFywfGIZO4OkhBxo+sHJWvSP/szElq0/xmPVdoJ4+EYmSxIJxYZWu/Lj
-	 DmlsE37XNqUpBBoTY53CTZPQEav51h6xdI2XwzzQ=
+	b=SCk/Y6hpst7kzdpDlYglhB6/2L86Y47+eoKA6ajkVLAVhajPKyWYc6nas0EFLSr5H
+	 +HsY3nBGPVjLsPVw68AYDeEKJ6OLhIg3pOw1QI9k2DXwZV86T3JkytLzsDdNMNNf30
+	 P6fm2kE/63wLoREvZ6TFEiIVxdJhafCsPbMSK4lk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
-	Thomas Andersen <phomes@gmail.com>,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 6.6 0985/1167] drm/nouveau: do not return early from a synchronous VM_BIND
-Date: Fri,  4 Dec 2026 19:06:52 +0900
-Message-ID: <20261204100727.856311668@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Joshua Horne <hornejd@etsu.edu>
+Subject: [PATCH 6.6 0988/1167] drm/amd/pm: send smu8 sclk level indices, not the level mask
+Date: Fri,  4 Dec 2026 19:06:55 +0900
+Message-ID: <20261204100727.936198486@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,44 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+From: Joshua Horne <hornejd@etsu.edu>
 
-commit b1939b201353d803f09a8eb07aa69e44f8441701 upstream.
+commit 535f6852652e3239c8688491ccd0ed4b6e09d14f upstream.
 
-A synchronous VM_BIND waits for its job with an interruptible wait and
-ignores the result. On a signal the ioctl returns 0 while the job is
-still queued. Userspace can then use the new mappings before the page
-tables are written, and the channel can take an MMU fault.
+smu8_force_clock_level() passes the pp_dpm_sclk level mask straight to
+PPSMC_MSG_SetSclkSoftMin and PPSMC_MSG_SetSclkSoftMax, which take a
+level index, as the other smu8 callers do through smu8_get_sclk_level().
+In manual mode, "echo 0 > pp_dpm_sclk" thus selects level 1, "echo 2"
+selects level 4, and masks above the highest level index are out of
+range for the SMU, so e.g. "echo 3", "echo 7" or "echo 0 1 2 3 4 5 6 7"
+do not select the requested levels. The original single level version
+sent 1 << level and had the same problem.
 
-Wait uninterruptibly. A synchronous job takes no syncobjs, so only the
-jobs queued before it on the same scheduler can delay it.
+Send the lowest and highest level in the mask, as smu10 does, and reject
+levels above those the SMU has enabled, as smu10 and vega20 do.
 
-Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
+Fixes: d7341ef66870 ("drm/amd/powerplay: add some hwmgr functions for sysfs interface on Carrizo")
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Joshua Horne <hornejd@etsu.edu>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 8ff6b368360adb24ccf145047b0261dfae77f28a)
 Cc: stable@vger.kernel.org
-Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-Tested-by: Thomas Andersen <phomes@gmail.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20261117214352.337961-2-mohamedahmedegypt2001@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/nouveau_sched.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/nouveau/nouveau_sched.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_sched.c
-@@ -329,7 +329,11 @@ nouveau_job_submit(struct nouveau_job *j
- 	mutex_unlock(&entity->mutex);
- 
- 	if (done_fence) {
--		dma_fence_wait(done_fence, true);
-+		/* The job is queued and its VA space changes are applied. It
-+		 * can neither be restarted nor reported as failed, so wait
-+		 * until it has run.
-+		 */
-+		dma_fence_wait(done_fence, false);
- 		dma_fence_put(done_fence);
- 	}
- 
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+@@ -1546,15 +1546,25 @@ static int smu8_get_dal_power_level(stru
+ static int smu8_force_clock_level(struct pp_hwmgr *hwmgr,
+ 		enum pp_clock_type type, uint32_t mask)
+ {
++	struct phm_clock_voltage_dependency_table *table =
++				hwmgr->dyn_state.vddc_dependency_on_sclk;
++	uint32_t low, high;
++
+ 	switch (type) {
+ 	case PP_SCLK:
++		/* the SMU takes level indices, not a mask of levels */
++		low = mask ? (ffs(mask) - 1) : 0;
++		high = mask ? (fls(mask) - 1) : 0;
++		if (high >= min(table->count, smu8_get_max_sclk_level(hwmgr)))
++			return -EINVAL;
++
+ 		smum_send_msg_to_smc_with_parameter(hwmgr,
+ 				PPSMC_MSG_SetSclkSoftMin,
+-				mask,
++				low,
+ 				NULL);
+ 		smum_send_msg_to_smc_with_parameter(hwmgr,
+ 				PPSMC_MSG_SetSclkSoftMax,
+-				mask,
++				high,
+ 				NULL);
+ 		break;
+ 	default:
 
 
