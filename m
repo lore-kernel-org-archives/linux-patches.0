@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379378;
-	b=xiFswNfRZpetNpNs3JZaG+Euxbti7A55LvLNLYaBVsaoXOI1PwdI67Fcx7A2ebJ8IiGW
-	 /dQ6IrC5iJ6unGNt0/kjwWef3DNgMsVPFWUVWE3L3Sco4tPRsUWm/DxnWAAwH5Se8Hmga
-	 vz5w2aZ5eUs8dXxhsgiVvEr2f48wemIvcbd5FH3p86xGc6UA02hjaO1Qb5jhO3/lkNqdj
-	 WnQbRkkW9cjW+NxYCmu/YFLXumOOiBqSZ6WEWJXQiZENhMdRn81/zVm/s1tgUeGhpdrXH
-	 CYkSYCYQQ49WZbQO92TcQ4Hcq9orakAbi+JhBcMAsU9hpjBHShguKZ41ubWF1dnHZwQ==
+	t=1796379380;
+	b=HiPNboWZeXRie+nct90bfVInXGdXd1UjNAwXtf5bv9TAgNB3H6uCZXp6pLdzxN9P0WB3
+	 1Juhby+64m7w+UnQDv/5qgLeknoB3+onhDFAFwxkwwfHKLoI7sqfB1n0+pKcZQY1xYAWJ
+	 LvGNu047vmN02lfK100Iesp1k0T2QTyUxH81PIqMPsJBbAlEnqmLBY63hQmJMpwXeCm7W
+	 u3SVe5ZC70V0S5NKUbjzFaOt8ARCanYbEN+AjXXl+bncFu4SMbzYfxfeFi2xAfyDNFP7J
+	 LWpNYSNMx4cWwx3ZXDl93J9SxE8ukemM8tnGfQge+zGbEjUgzYYVqN9lMzgwINiiHkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379380;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OTwWxzWYMvS2g7gXnI+GMZl41YKwQswUtbYyE1eN1lk=;
-	b=W0r5GtLidkd9XG+34ZGT/z6lE5TOjGiGINAbkt6WzorKyazFQOxiP28j2gIGyjVjIlrG
-	 nKPLnLtVh9O3Q938kCoUHI1k1GRpXfpXY3olL7mS57V8FSGuj4UCIKZ6O4rpW5d3+XjWi
-	 6SHidmzc3fbuZ+zPN1fXy5iYK4x1WBmgNY9KyoMiX0QmZBFTsqRqqsqKan10srC8PwQRD
-	 q8Dzq+GMCPp5W3CyABG7Y8NPHcyH3Cv+jpkmHfXbwYXO4Jcj8Y7W0wFBlDf2Bfwy2Tu25
-	 AsUCs+5cxii6ynvoS2CMQAqy9JD72hD0Uhm4V5nAkgpHt1MiXlKeyGqa+C8ueVVixKw==
+	bh=9IEjYukMxqJns6VwtLJKgvBAFOE1tyJaDANzKcD6Rcc=;
+	b=puzG/FafSFaBoPhBmCoplRM+Dq0vBfn9lh4nVsdktaF2BS1iyxELeQdhWh1pH0ZOmOqR
+	 Bp5oBlM1pl/2YsWgHho5v2vFQgnl3+jwu7rdyD377TR9Q/ubowkus0aCXTJpNeyK7IDL0
+	 NjIP81m5vMP+6flKAupMYI45b6Bbel/BcKkwDIFViRx6Z0LQ5SJ6sKoLkOMNT/dNa8zcg
+	 c3cexJ95xPNqqWmPmeAVV5WfyvjleVO36Ql4zxGlvaw+KDw4juHzrxGXf+IsXtoxivhVT
+	 HfwBY4US2SSEnfZShpThcV/bfsx9UVVsTKq6uskb4WEoBpJbT14XbiTXbTBRlGymUNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V5TfFNBx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gLzLUcAX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C79606A32F;
-	Fri,  4 Dec 2026 10:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E854606A335;
+	Fri,  4 Dec 2026 10:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V5TfFNBx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68CDC1F000C2;
-	Fri,  4 Dec 2026 10:16:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gLzLUcAX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90641F000C2;
+	Fri,  4 Dec 2026 10:16:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379377;
-	bh=OTwWxzWYMvS2g7gXnI+GMZl41YKwQswUtbYyE1eN1lk=;
+	s=korg; t=1796379380;
+	bh=9IEjYukMxqJns6VwtLJKgvBAFOE1tyJaDANzKcD6Rcc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V5TfFNBxqC1hzgz0VAircDaPR+sUjV7pvwkiDX/OfbRqKMd+1fhz/BsAlaNB6VdrG
-	 aeDGXF0ud2o3qhYkMAaphJROqosQehPxfUh5xOurEfwnwf5ig+3L8X7UvCfYRWnl8j
-	 /8DbYwQ09hpUcdCe4VbSvwt2yCvufDeaaneYKzhw=
+	b=gLzLUcAXlzXi4UgSVaOWIcKj5DMPZ5qeJGve+Ml86t2cPQwJYtzb49wQNMlNzQZ7S
+	 RaWzKGy1WK9GogJ/6GiN3G5SGyul1a1V4ADzHWk78GzTR9w3ASMmcGaEaKPcAfFaRC
+	 jOKGKsCVeneHb3M5h8j90d1CeOXtOLlDphVOSD5s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Artem Dinaburg <artem@trailofbits.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Kuba Piecuch <jpiecuch@google.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 008/703] net: reject a negative TCP header offset in qdisc_pkt_len_segs_init()
-Date: Fri,  4 Dec 2026 18:58:27 +0900
-Message-ID: <20261204100627.763416229@linuxfoundation.org>
+Subject: [PATCH 6.18 035/703] sched_ext: Read exit_kind before flushing in scx_flush_disable_work()
+Date: Fri,  4 Dec 2026 18:58:54 +0900
+Message-ID: <20261204100628.535389518@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,59 +70,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Kuba Piecuch <jpiecuch@google.com>
 
-[ Upstream commit 35d2d6e5ac0d22428b2a0216061f3330c095393c ]
+[ Upstream commit 3133107d98057595c0af39ff907c852134926912 ]
 
-qdisc_pkt_len_segs_init() stores skb_transport_offset(), or the inner
-offset, in the unsigned hdr_len. A header in front of skb->data gives a
-negative offset. For an offset a little below zero, pskb_may_pull() gets a
-small length and succeeds. Then a 64-bit kernel reads the TCP header far
-after the skb and can crash. Further below zero pskb_may_pull() fails.
+scx_disable_workfn() sets exit_kind to SCX_EXIT_DONE before it tears the
+scheduler down. scx_flush_disable_work() reads exit_kind after syncing
+disable_irq_work and flushing disable_work, so it can observe DONE from
+a disable_work that was queued after its flush and return while the
+teardown is still running:
 
-Commit 28a57fb2c5df ("net: iptunnel: fix stale transport header during
-tunnel decapsulation") fixed one source of such offsets. Other code that
-removes bytes from the front of a packet can leave the same stale header.
+  CPU A                          CPU B
+  -----                          -----
+  scx_vexit()
+    scx_claim_exit() -> true
+                                 bpf_struct_ops_map_link_detach()
+                                   bpf_scx_unreg()
+                                     scx_disable()
+                                       scx_claim_exit() -> false
+                                     scx_flush_disable_work()
+                                       irq_work_sync()      // not queued
+                                       kthread_flush_work() // not queued
+    irq_work_queue()
+  scx_disable_irq_workfn()
+    kthread_queue_work()
+  scx_disable_workfn()
+    exit_kind = SCX_EXIT_DONE
+    scx_root_disable()
+                                       atomic_read() -> SCX_EXIT_DONE
+                                   bpf_map_put()
 
-Return SKB_DROP_REASON_SKB_BAD_GSO for a negative offset in the TCP branch.
-SKB_GSO_UDP_L4 and the other GSO types read no header and still get a wrong
-qdisc_pkt_len(). On a 64-bit kernel only packets that cause the read after
-the skb today get a new result. Then __dev_queue_xmit() drops them and
-returns -EINVAL, but sch_handle_ingress() ignores the result. Their content
-can be valid. Thus the code that leaves the header stale needs its own fix.
+Once bpf_scx_unreg() returns, its caller drops the struct_ops map
+reference, and the struct_ops trampolines can be freed while
+scx_root_disable() is still running and can still call into the BPF
+scheduler, e.g. ops.exit().
 
-Fixes: 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-CC: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261101194433.2637113-1-alexei.starovoitov@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Read exit_kind before syncing and flushing, with acquire ordering paired
+with the atomic_try_cmpxchg() in scx_disable_workfn(). DONE is only set
+from disable_work, so once it is observed, the following
+kthread_flush_work() sees the queued work and waits for the teardown to
+finish.
 
-[ Backport to 6.18.y: in 6.18.y the function is qdisc_pkt_len_init()
-  and __dev_queue_xmit() is its only caller; sch_handle_ingress() does
-  not call it. The code change is identical to upstream. ]
-Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
+This patch was created with the help of an AI coding assistant.
+
+Fixes: d99f7a32f09d ("sched_ext: Fix scx_flush_disable_work() UAF race")
+Cc: stable@vger.kernel.org # v7.1+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-195908@kernel.org/
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ jpiecuch: applied kernel/sched/ext/ext.c hunk to kernel/sched/ext.c;
+  kept error_irq_work instead of disable_irq_work. ]
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/dev.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/sched/ext.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 40f3bb73c0ca3..c0aa4e8625b5d 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -4164,7 +4164,9 @@ static enum skb_drop_reason qdisc_pkt_len_init(struct sk_buff *skb)
- 	if (likely(shinfo->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
- 		const struct tcphdr *th;
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index b3a6d60709403..64a68d698b823 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -4247,10 +4247,17 @@ static void scx_flush_disable_work(struct scx_sched *sch)
+ {
+ 	int kind;
  
--		if (!pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
-+		/* A header in front of skb->data gives a negative offset. */
-+		if ((int)hdr_len < 0 ||
-+		    !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
- 			return SKB_DROP_REASON_SKB_BAD_GSO;
++	/*
++	 * scx_disable_workfn() sets SCX_EXIT_DONE before tearing down. Read
++	 * exit_kind with acquire ordering (paired with atomic_try_cmpxchg() in
++	 * scx_disable_workfn()) before syncing and flushing so that, once DONE
++	 * is seen, the following flush observes the queued work and waits for
++	 * the teardown to finish.
++	 */
+ 	do {
++		kind = atomic_read_acquire(&sch->exit_kind);
+ 		irq_work_sync(&sch->error_irq_work);
+ 		kthread_flush_work(&sch->disable_work);
+-		kind = atomic_read(&sch->exit_kind);
+ 	} while (kind != SCX_EXIT_NONE && kind != SCX_EXIT_DONE);
+ }
  
- 		th = (const struct tcphdr *)(skb->data + hdr_len);
 -- 
 2.53.0
 
