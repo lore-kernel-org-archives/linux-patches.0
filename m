@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389148;
-	b=sTbLUHBmgXfG8xh3bMCXIdUXQw0HPwQhQwQLAOLmTIivKyFkmR9m5WO1NKDqedRtOkWx
-	 K+ZvmoFDl5K35ezoDD0saQloIhfXUPs6QNoYorMYXFw4yY67kXMb6dQDt3wzMcZpvwGCk
-	 Si4+iwmORm102/QPlX8ckaFErXLJQQCVCYDht74MyZC3bevtTGG2y9f4bqh/oQADTU0am
-	 7KxCfYzMovnWD4OR/vfox/bgIoyzry3l0nU62s5lV2Q3HHtTWMXBlO9KbX2RkYG7xctzg
-	 lozjQICFbfa24OUpfsIRaG4GOjsAU7JCs9cs6WReqgvE55FqG+LvLkyv4gElBxguEsA==
+	t=1796389151;
+	b=voG1MrpRyEHHGNRWraphnd94obkgrlCgppeFWDfO0KIg8ch4Rw+htyBu1xGUktzQqr6E
+	 62lTUyJFxuSSnjMFT/oQ1w7OTlJvW08cEU9qhWWUexbuFMscQycrck+mJsukkfC2uvRNy
+	 U8QxWEaOPCGnj+ZMDiHqHXb8NvMYkjqqp2zY1VhgeQzyQezhHy3ycGsIljo3gd+Su1TsW
+	 uZKVvKD4fkaauTz0Oo6C8gbyXSntElHHGO4UlsIdQdCaWd60uIztnfCpjZYzlhsfgfPjB
+	 y5179Puc6tCXXAdUmGltwNP2ThQeEL+hVb1jUp19b4qSDtnjcOw9bdS++yNFiRp8eGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389151;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SfcNr3H1rUmImLBhaCU8cdWE2f1s8bqVy65rBwhlc6M=;
-	b=K63pm60xEeLSVh69caRyjX/AmdbcTLg95W+16M6+LsihJILKpVdh9M90nBUTVJjEwIyx
-	 m66LPi+PBciYxZeZw6RD5RkhjJjnYBvuBBfK0p1vmDvVV+00u4zJ94fXrD28f+l6sdK9c
-	 i2ky54KrGvqYxUeq+G0m8CO0P0OlmGCbU8oe/VTo8NkIB0T5FHRP56I9c4Z0kznk82SBA
-	 7Jww7QLhjcvI9UWxR6YTeSxgFgsVfXtU7E4CpnbACZW/kg4uAfeq4WiMxo7S69tNBZZQK
-	 kjpxLpK71e8hi+fKz8ceCo+wT7Nu438C6OTut1Gst2fzdm/mTeCeFRIXrPFHQ++8Tfg==
+	bh=6V64T76gHsEeelaPFP21IF7355XVIHjYRCH9F5nYQ8U=;
+	b=D5LOlIw+NG3jJQ3DZM5uK1yFK9geiJO2lRm1o0TGObdRuqqU/uK9x7Oxi7tIivsCLuZS
+	 /QgeU3YC3quYxcxVb+iBs2U3UThdTuxCh4k5hme+PHr48MEOF3sFDYSbIIoUNbvddYbzC
+	 O0cKTjD1tVH41thGz3h2YW5He4yFYCs/ttt6xLy4Q4oQlSumIdp+xYKWlVc9xfjSSfaLl
+	 rI6m4NUvzblcWOHRbMWtSbP7fmb08kmWewEApKUFUE9TM2CJS7IGzXtLYJ5Z5C93ObU5s
+	 lNpDjAw3DmaETZGSwl9bf0DQWLDcOfG8j9CKFh0kj+YbsgCBo4r6hKctitkl/y0CEtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rMLPqfqw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNma3cKI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650DC606A32C;
-	Fri,  4 Dec 2026 12:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932D8606A322;
+	Fri,  4 Dec 2026 12:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rMLPqfqw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4DD1F000C2;
-	Fri,  4 Dec 2026 12:59:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNma3cKI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEF551F000CE;
+	Fri,  4 Dec 2026 12:59:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389148;
-	bh=SfcNr3H1rUmImLBhaCU8cdWE2f1s8bqVy65rBwhlc6M=;
+	s=korg; t=1796389151;
+	bh=6V64T76gHsEeelaPFP21IF7355XVIHjYRCH9F5nYQ8U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rMLPqfqwsJi6s7zxxNyqPLTW7eKWj2iDHkftNzL5dtMjgKooOnexCB7xcNE//1Qrs
-	 HOJUNVfbSqJnRNgAT+LQEfuoWAQgZ6z52FTSaDPTrzp5/1DWc9t0XVYIoe3Gzu1rhG
-	 Mvj8mM/QQWGUjOuI0Bj074dutrg1SFmbY3crJ2bg=
+	b=wNma3cKILbA9I1pWvGtsgk7FqADwznVFbJeQQf8LkmaxxNUQCk+RPGcxIJVVi0jXg
+	 nVV+X7/GWOP0p6aPAJSGT/VCw6v+0sr5wMx8OROvs0o1QzSnsDkSlokNqfdIe5Ha+F
+	 lmfcD1Ss5PfOuE01HJSuAHgPYmIIHufaogzpRHUY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Uri Dar <udar@nvidia.com>,
+	Shay Drory <shayd@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0881/1059] bpf: Add the symbol of a prog before its id
-Date: Fri,  4 Dec 2026 19:06:52 +0900
-Message-ID: <20261204100706.833563842@linuxfoundation.org>
+Subject: [PATCH 6.1 0846/1059] net/mlx5: E-Switch, skip vport change work for disabled vports
+Date: Fri,  4 Dec 2026 19:06:17 +0900
+Message-ID: <20261204100705.945019812@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,50 +71,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Uri Dar <udar@nvidia.com>
 
-[ Upstream commit f7a40c2de8d4abdea6d1e21122b447b593e28bd9 ]
+[ Upstream commit 890f23ba87a7ca1aba97c8320770a686e3b689fb ]
 
-A prog can be taken by its id and run before bpf_prog_kallsyms_add().
-bpf_throw() does not find the main prog and oopses:
+A vport change work can still be pending when its vport is disabled.
+For an SF, the vport is then freed in FW and the work's query fails
+with syndrome 0x29d722. A disabled vport has nothing to sync, so skip
+the work.
 
-  KASAN: null-ptr-deref in range [0x0000000000000568-0x000000000000056f]
-  RIP: 0010:bpf_throw+0x129/0x220
-
-The exception table is found by the same symbol.
-
-Add the symbol first. bpf_prog_free() removes it when there is no id.
-
-Fixes: 3dec541b2e63 ("bpf: Add support for BTF pointers to x86 JIT")
-Fixes: f18b03fabaa9 ("bpf: Implement BPF exceptions")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-15-alexei.starovoitov@gmail.com
+Fixes: d970812b91d0 ("net/mlx5: E-switch, Add eswitch helpers for SF vport")
+Signed-off-by: Uri Dar <udar@nvidia.com>
+Reviewed-by: Shay Drory <shayd@nvidia.com>
+Reviewed-by: Mark Bloch <mbloch@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261118165155.1946097-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/syscall.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 2aa15b0aa0c0e..4d1a3523105ef 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -2657,6 +2657,9 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr)
- 	if (err < 0)
- 		goto free_used_maps;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+index 67cdf8cb48866..a2fa02ca6ceab 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+@@ -738,7 +738,8 @@ static void esw_vport_change_handler(struct work_struct *work)
+ 	struct mlx5_eswitch *esw = vport->dev->priv.eswitch;
  
-+	/* bpf_throw() and faults look for the symbol. The prog can run once it has the id. */
-+	bpf_prog_kallsyms_add(prog);
-+
- 	err = bpf_prog_alloc_id(prog);
- 	if (err)
- 		goto free_used_maps;
-@@ -2675,7 +2678,6 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr)
- 	 * Also, any failure handling from this point onwards must
- 	 * be using bpf_prog_put() given the program is exposed.
- 	 */
--	bpf_prog_kallsyms_add(prog);
- 	perf_event_bpf_event(prog, PERF_BPF_EVENT_PROG_LOAD, 0);
- 	bpf_audit_prog(prog, BPF_AUDIT_LOAD);
+ 	mutex_lock(&esw->state_lock);
+-	esw_vport_change_handle_locked(vport);
++	if (vport->enabled)
++		esw_vport_change_handle_locked(vport);
+ 	mutex_unlock(&esw->state_lock);
+ }
  
 -- 
 2.53.0
