@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384930;
-	b=V4hg9E5987zpiCaLZiUffquJMuLIeFNraVGCj2H/ZAuu9D1QeBESV3OCnTisdphnR0oR
-	 4btX0pTBxJQQ7s6rrBPIbbH8UZ59ozRVSkf+8QOGvdxOLhrIIlk7uttaFoeyL5J1cur0V
-	 G+yE6A/mO6/h0c+QSA9VHhSsvyJ/rbW2Uc+KcmnrfDf/g1vrgAUdLab3Z1UmL2s4Fudy0
-	 TKxCLvGek81HMiy2HoDPRKi/k3+PpdM+FO9F3mAkt6l9yxifMC2qU3Lnrq9bYB6ZuuyFp
-	 k0BfgBSrNO+D7oyV+ogoRA44A3EIlZrsu1+7DDaTtNdgxIFpfX8fi4lyatLaRCd1QRg==
+	t=1796384932;
+	b=Wxfb5zmN+EMnbPlW781ccwEhm2Ll0T9CFM9IJZ7gt5GclHBEjqnqJ6tekz4pu0lVMHdt
+	 3eSfgzMfz0MyV+wqMZ2hceWxmwxscl+t80l+/Y84d5wy4Bfz53b/PPBVkh15PBKSVgHXe
+	 y2zEXf8mbJ7kFUqu2bOC4SL22xbloyQ90v6rE9eN0yczQBsuxjAmbECqryXrrfDSJsG0e
+	 24FPEu7qFLEg4yriHmgqCC8PhhCQ4TDHL2QuXx98iAXtuRcQO9kkU13YKEQjE70nasSZF
+	 mdRXdrJ6OSnIyCXBdoe1yano5zkTatqsPqr7gm4fImfKDL4HIfM77bqTia6diihKQWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384932;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ibGC9DTbuy78dPxBpeVb85XR9gjCy+SOgSMsBDtwX8I=;
-	b=ysWyrhlptL5/ItuLhkHjIC0VO4Kp95bsuRhvUjBF6IMO2/A3ozPELKMF6PMLERysezE4
-	 vRtT0DYKMBEne5zsGnb1Y8smA24QeQ5aAiFKRL8TJTKfem13zcVyHEYQjzhlZmW/T8V+I
-	 fTY28BbJJ+DXCUalB5heotA8CJEHF/gwOainC1YKy9cKRYL9vDYLKLPy27Y3G1Nfd0BnM
-	 mUftd+g9kY6sPALqB6cAfp4Pw9BkHx3LDWun8fShwqigqc/zLnsw5DrnkEKAEkqDeJoYO
-	 88sobYINqbtSlnZR1rmZ6fbhG31KBqhtTH2Zy1LuX/TtOZyoRocfq6eXllcEmscDXAA==
+	bh=OuPaT3h+LgzWCSeFIiZKKK/m/wcTAxkMdAcAKiWHjTE=;
+	b=Ha4o3m4U99SCwHFqylaPObMAfp9mNd8ybp9ZxsRRXPVVMjqlayx/cy3ZSpB/QJ3leAvh
+	 Dbr4K/XBh/eO4EYOzMFW707XtQ7RiQ+6ghzVATrfgpYFH6Q7ld9UmNUrK3g2RrK5rTMqU
+	 DOIuz7INGUXqPIxdDkjkegd3BsqtnsbIMKKiL2/g/Sq0boOODN8FL2/LsHwkjTKLx1bBh
+	 3Gnom5n7UvN6m0uXSElpbggMC+F1ReTW9B31KBbuOTRB3bWPe25a5CEWJtTrR+Z4rBmP/
+	 wmioKgS3Q9/Dnk5MI2pJppYRVShaIAooeLtxFtWMJt+22HL79oZANtqD+ksRchQCFFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b2zcjkXB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aPi0U5/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D9E606A322;
-	Fri,  4 Dec 2026 11:48:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322E3606A32F;
+	Fri,  4 Dec 2026 11:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b2zcjkXB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3E11F000C2;
-	Fri,  4 Dec 2026 11:48:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aPi0U5/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993431F00934;
+	Fri,  4 Dec 2026 11:48:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384929;
-	bh=ibGC9DTbuy78dPxBpeVb85XR9gjCy+SOgSMsBDtwX8I=;
+	s=korg; t=1796384932;
+	bh=OuPaT3h+LgzWCSeFIiZKKK/m/wcTAxkMdAcAKiWHjTE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b2zcjkXBgSpyCYvoaIjDofetYmwwpMZzz3djR826efjm6X1+FFZTsC6O/Dxtj136B
-	 QENqqN33bCw9vzd7G7UV+wtcbZdTKO7FUtUAalxMBgE8NlhL1b7GJ9IWO5IPzslJgm
-	 9Gvy8Sol4u4bsq2Krnmpz25d+WP1VdMNC6DK0ORg=
+	b=aPi0U5/om3oapTURaN6tdsDPWIJDGEuhMb+XpbFV2LZDD97qHyRxuEb+u2jBmjbRy
+	 kRYIBCO2Bx8baq2TiyrXnWwfr0qu+PX9JBrFhiYL0zaKiyhX3gznzXGrsvxusYA3tX
+	 rlGp1/Zsl/Pnf6cURi1/MTNdi/tchp78T01/W3NY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0352/1167] perf test code-reading: Fix duplicate kernel maps and machine leak
-Date: Fri,  4 Dec 2026 18:56:19 +0900
-Message-ID: <20261204100711.161238040@linuxfoundation.org>
+Subject: [PATCH 6.6 0326/1167] ASoC: rt1015: make control calibration failures observable
+Date: Fri,  4 Dec 2026 18:55:53 +0900
+Message-ID: <20261204100710.495309108@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,70 +68,156 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 58bf7b7af359d4c6f1af29fd8d2067bbcff1d8c7 ]
+[ Upstream commit 98fe8aab04cec6fcadeb10a757235225d550be36 ]
 
-In do_test_code_reading(), machine__new_host(&host_env) already calls
-machine__create_kernel_maps(machine). Calling
-machine__create_kernel_maps(machine) a second time immediately
-afterwards duplicates all kernel module maps in machine->kmaps, causing
-dso__load_kcore()'s module validation (do_validate_kcore_modules()) to
-fail and fall back to /proc/kallsyms.
+The bypass-boost control runs a hardware calibration while bypassing the
+register cache. It ignores every register access and cache restore
+failure, then publishes both the requested mode and calibration
+completion.
 
-Furthermore, when try_kcore is true and !have_kcore, returning
-TEST_CODE_READING_NO_KCORE directly bypasses out_err, leaking the entire
-struct machine, its kernel/module maps and DSOs, all kallsyms symbols,
-and host_env.
+Return failures from the complete calibration sequence, always restore
+normal cache operation and unlock DAPM, and only publish the control
+state after the calibration and final mode write both succeed. The mixer
+control callback is an effective error consumer, independent of deferred
+component resume.
 
-Remove the redundant machine__create_kernel_maps() call, check for
-!machine after machine__new_host(), and jump to out_err when returning
-TEST_CODE_READING_NO_KCORE.
-
-Fixes: 0fd4008ed755c52d ("perf test: Use machine__new_host in mmap thread code reading test")
-Assisted-by: Antigravity:gemini-3.1-pro
-Signed-off-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-[ sashal: Dropped the host_env/perf_env__init() setup since this tree's machine__new_host() takes no arguments, keeping the manual machine->env = &perf_env placed after the new NULL check. ]
+Fixes: da145172b236 ("ASoC: rt1015: Fix DC calibration on bypass boost mode")
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260830142118.36668-1-pengpeng@iscas.ac.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Adapted context to this tree's DAPM and component lookup APIs (&component->dapm, snd_soc_kcontrol_component()), while the added and removed lines match upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/code-reading.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ sound/soc/codecs/rt1015.c | 81 +++++++++++++++++++++++++++++++--------
+ 1 file changed, 65 insertions(+), 16 deletions(-)
 
-diff --git a/tools/perf/tests/code-reading.c b/tools/perf/tests/code-reading.c
-index ff249555ca57a..dd5f668d86d63 100644
---- a/tools/perf/tests/code-reading.c
-+++ b/tools/perf/tests/code-reading.c
-@@ -579,13 +579,11 @@ static int do_test_code_reading(bool try_kcore)
- 	pid = getpid();
+diff --git a/sound/soc/codecs/rt1015.c b/sound/soc/codecs/rt1015.c
+index 99ec0f9a83626..4cc03dfa59e4b 100644
+--- a/sound/soc/codecs/rt1015.c
++++ b/sound/soc/codecs/rt1015.c
+@@ -491,34 +491,71 @@ static int rt1015_bypass_boost_get(struct snd_kcontrol *kcontrol,
+ 	return 0;
+ }
  
- 	machine = machine__new_host();
--	machine->env = &perf_env;
--
--	ret = machine__create_kernel_maps(machine);
--	if (ret < 0) {
--		pr_debug("machine__create_kernel_maps failed\n");
-+	if (!machine) {
-+		pr_debug("machine__new_host failed\n");
- 		goto out_err;
+-static void rt1015_calibrate(struct rt1015_priv *rt1015)
++static int rt1015_calibrate(struct rt1015_priv *rt1015)
+ {
+ 	struct snd_soc_component *component = rt1015->component;
+ 	struct regmap *regmap = rt1015->regmap;
++	int ret, sync_ret;
+ 
+ 	snd_soc_dapm_mutex_lock(&component->dapm);
+ 	regcache_cache_bypass(regmap, true);
+ 
+-	regmap_write(regmap, RT1015_CLK_DET, 0x0000);
+-	regmap_write(regmap, RT1015_PWR4, 0x00B2);
+-	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x0009);
++	ret = regmap_write(regmap, RT1015_CLK_DET, 0x0000);
++	if (ret)
++		goto restore_cache;
++
++	ret = regmap_write(regmap, RT1015_PWR4, 0x00B2);
++	if (ret)
++		goto restore_cache;
++
++	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x0009);
++	if (ret)
++		goto restore_cache;
++
+ 	msleep(100);
+-	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000A);
++	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000A);
++	if (ret)
++		goto restore_cache;
++
+ 	msleep(100);
+-	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000C);
++	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000C);
++	if (ret)
++		goto restore_cache;
++
+ 	msleep(100);
+-	regmap_write(regmap, RT1015_CLSD_INTERNAL8, 0x2028);
+-	regmap_write(regmap, RT1015_CLSD_INTERNAL9, 0x0140);
+-	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000D);
++	ret = regmap_write(regmap, RT1015_CLSD_INTERNAL8, 0x2028);
++	if (ret)
++		goto restore_cache;
++
++	ret = regmap_write(regmap, RT1015_CLSD_INTERNAL9, 0x0140);
++	if (ret)
++		goto restore_cache;
++
++	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x000D);
++	if (ret)
++		goto restore_cache;
++
+ 	msleep(300);
+-	regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x0008);
+-	regmap_write(regmap, RT1015_SYS_RST1, 0x05F5);
+-	regmap_write(regmap, RT1015_CLK_DET, 0x8000);
++	ret = regmap_write(regmap, RT1015_PWR_STATE_CTRL, 0x0008);
++	if (ret)
++		goto restore_cache;
++
++	ret = regmap_write(regmap, RT1015_SYS_RST1, 0x05F5);
++	if (ret)
++		goto restore_cache;
++
++	ret = regmap_write(regmap, RT1015_CLK_DET, 0x8000);
++
++restore_cache:
+ 
+ 	regcache_cache_bypass(regmap, false);
+ 	regcache_mark_dirty(regmap);
+-	regcache_sync(regmap);
++	sync_ret = regcache_sync(regmap);
++	if (!ret)
++		ret = sync_ret;
+ 	snd_soc_dapm_mutex_unlock(&component->dapm);
++
++	return ret;
+ }
+ 
+ static int rt1015_bypass_boost_put(struct snd_kcontrol *kcontrol,
+@@ -528,6 +565,8 @@ static int rt1015_bypass_boost_put(struct snd_kcontrol *kcontrol,
+ 		snd_soc_kcontrol_component(kcontrol);
+ 	struct rt1015_priv *rt1015 =
+ 		snd_soc_component_get_drvdata(component);
++	int bypass_boost = rt1015->bypass_boost;
++	int ret;
+ 
+ 	if (rt1015->dac_is_used) {
+ 		dev_err(component->dev, "DAC is being used!\n");
+@@ -537,13 +576,23 @@ static int rt1015_bypass_boost_put(struct snd_kcontrol *kcontrol,
+ 	rt1015->bypass_boost = ucontrol->value.integer.value[0];
+ 	if (rt1015->bypass_boost == RT1015_Bypass_Boost &&
+ 			!rt1015->cali_done) {
+-		rt1015_calibrate(rt1015);
+-		rt1015->cali_done = 1;
++		ret = rt1015_calibrate(rt1015);
++		if (ret)
++			goto restore_boost;
++
++		ret = regmap_write(rt1015->regmap, RT1015_MONO_DYNA_CTRL,
++				   0x0010);
++		if (ret)
++			goto restore_boost;
+ 
+-		regmap_write(rt1015->regmap, RT1015_MONO_DYNA_CTRL, 0x0010);
++		rt1015->cali_done = 1;
  	}
-+	machine->env = &perf_env;
  
- 	/* Force the use of kallsyms instead of vmlinux to try kcore */
- 	if (try_kcore)
-@@ -603,8 +601,10 @@ static int do_test_code_reading(bool try_kcore)
- 	have_kcore = dso__is_kcore(dso);
+ 	return 0;
++
++restore_boost:
++	rt1015->bypass_boost = bypass_boost;
++	return ret;
+ }
  
- 	/* 2nd time through we just try kcore */
--	if (try_kcore && !have_kcore)
--		return TEST_CODE_READING_NO_KCORE;
-+	if (try_kcore && !have_kcore) {
-+		err = TEST_CODE_READING_NO_KCORE;
-+		goto out_err;
-+	}
- 
- 	/* No point getting kernel events if there is no kernel object */
- 	if (!have_vmlinux && !have_kcore)
+ static const struct snd_kcontrol_new rt1015_snd_controls[] = {
 -- 
 2.53.0
 
