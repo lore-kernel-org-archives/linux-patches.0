@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379906;
-	b=c6Hk8O8Tkv/euUAkMaYcPi0ocktTsovtkg83F1Kgp56jmYaxJA3KUtMTUuqnXMnVuTBB
-	 UpPUbhR4wOLL+vkEGjqMvCHSKpDJogP1xwuB26Gun3cUoRv7JRoOYGhzBObukABmz+BGX
-	 6gcxxKc+Efs5pvQ1xtqQKqwQXdy2MVkVnNgno9K9Ao2e/eCT17eZhGB+vUMGlIWfi39dc
-	 yPnR4m/SIEvlZMq/f9MHwZQY1uFFKwc7wcvJd9s/AOYsIxWwrhFsWBUFEhM5/Ege5HLC7
-	 S2vRiv4g2f1IYC2y3kvwEGv/8OgYXWodxjG9H3ZGLPbwhECh+rL7cOzWWgL4VE+94kg==
+	t=1796379908;
+	b=jKZ9pnxVDJlVUkfnJIDTpF3uzbc73G6/4E9W+Mb1/wJ1cLERR49KgzTHE0HBwpR3BIsn
+	 Ewvg+ogLOyVYumNdM+dNzBl66tL8iHxjenBU8yi9eA6owBHLIvAbjpAbJa5LMgS3qkkrk
+	 pYNdrjQqhL8a2PqxjGwjURdg/Lky7mYxm2WmE7Bx52De56Cppdxk9t7sZVnZjUw4VLXZu
+	 b4dmQFuMxeL2BViOJBRAl2sBNayZPpWgXWJYzLzi395J1Dr3PUH+1p9P1vOAuURIGzvMU
+	 kDmNh/+WAbLYeQ0MGyKRcXk14iaimsyvNjjumaRwJV/Be3OFtl/VXd5soPlDof5b1Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379908;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=frSlP7huWwbwgWPRKPeKmTz12YRT/7w2UBJdEARoGBU=;
-	b=gpV4tgd6N9lZN9Spih+gZC74+9MHH4RSsmJ/P0pa5cxzjGYqisl03njDn/kZ5ddM6NYj
-	 a+x0vxXH5MBjsQHZQd0WjlhU289BzkWqy7Zs67nBhbB9JNOlMwCjflMgzb5DbC2YH3iJX
-	 PFWZv45u+xpIL/tSWVSLH2ufnSyRNWSAOyny1Bsi1KEUavKd3ChSnW/salwQfJSY1Aoaa
-	 uL0qVFb2eieRvcsjqRj4QYtbpfemxixyrGL0GrgHe0HLVikkznfIhjT9ccXHuzL8hBenD
-	 lC+os0UHTYyP43Zn2s+KarNBBnjorNLclu7ScVXqE4g10ZthzIvi9QzU18P0x434enQ==
+	bh=g68NfUcyE5sr3Od9tIDNS6tMhjHDe5WG8emlhBRbyuE=;
+	b=YbsjibWOmVK8d6YZKrHOxDfnF23wYO3IXAVf6QGl0uOqatNAFZaSwwMBlEkuovklHTEe
+	 ehXfx8JxV8JOy0kobF4viS4U57YFQsEMxCns5EhU2TzeREFwOeFMhZRitPWRoHk81Vnri
+	 rvnvfmxg37ES+eciUoVpNoAvdRk10a/BePtE1t4j1h/kqx+NG9TZc767f+zLfASpIIeHc
+	 u+k02TmkNb1pokDj6O1SPH4v+0PnkSMG2nB3y2tmZSiiBUQMQIaH3Nnjyc1QzXGqXPCUk
+	 SXCL2Yyp8eS95VSeHQEzUBs9tHdEIqA8DykaL3wp/AJxJX5skEnjcLjqdfCB/cjKU9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YzHVp6lP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N0MMdCRV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2830F606A322;
-	Fri,  4 Dec 2026 10:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650CE606A322;
+	Fri,  4 Dec 2026 10:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YzHVp6lP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B2101F00931;
-	Fri,  4 Dec 2026 10:25:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N0MMdCRV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9142D1F000C2;
+	Fri,  4 Dec 2026 10:25:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379905;
-	bh=frSlP7huWwbwgWPRKPeKmTz12YRT/7w2UBJdEARoGBU=;
+	s=korg; t=1796379908;
+	bh=g68NfUcyE5sr3Od9tIDNS6tMhjHDe5WG8emlhBRbyuE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YzHVp6lPQWb32Wrxz9j9VKR3+hwCtJnLG7QKFCnMlPYoThWgMktyuscexpibvrTOU
-	 8i4iVT5TqLMwWy0TBqDPnJXTJlMYPYCQ1ARXlcx+uCmnoiV6nIA9ZrHj3tv3qWkf8p
-	 QvtcX2JTPWSFU6y+3Ao37FSdf10T9DFpgpjmBRQY=
+	b=N0MMdCRVrpG74L6slIlSJN5o7EKOFBcuBbgqNKMCyDx1tAxDQhL4lHocYKJXm5ekX
+	 a94yJlLYV9wxd+eYTYRSYjrrbwffqu2CTF/eAU1/7XjJ4i/Md48womhn3NVXiM+pZ6
+	 rWGc/V1V4m4MKa8so4zB77d79qIxHeYv0hg5ALm0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zain Aboobacker <zainaboobacker33@gmail.com>,
+	stable <stable@kernel.org>,
+	Yiyu Zhou <yiyu@yiyuzhou.io>,
+	Dennis Wissel <dennis@dsine.de>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 045/742] usb: xhci: fix typos in comments
-Date: Fri,  4 Dec 2026 18:58:29 +0900
-Message-ID: <20261204100636.263494747@linuxfoundation.org>
+Subject: [PATCH 7.3 046/742] xhci: give back TDs and clean up ep0 after disconnect
+Date: Fri,  4 Dec 2026 18:58:30 +0900
+Message-ID: <20261204100636.290515864@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,158 +70,219 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zain Aboobacker <zainaboobacker33@gmail.com>
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
 
-[ Upstream commit d7458590f585aea58f24047195f163adc6ecb045 ]
+[ Upstream commit 6895dbdc19d927a2872bd4f111e1911874d5dce4 ]
 
-Fix various spelling mistakes in comments found by codespell.
+Fix a regression in v7.3 introduced by the commits in the Fixes tags.
+Those patches avoid endpoint recovery and rapid state changes after
+the root port link is lost.
 
-Assisted-by: Claude:claude-opus-5-5 codespell
-Signed-off-by: Zain Aboobacker <zainaboobacker33@gmail.com>
+This caused a regression in device enumeration.
+
+It turns out that a subset of USB HID devices briefly disconnect during
+enumeration. USB core manages to resuscitate these devices without
+reallocating them, and thus continue using the same udev, xhci vdev and
+default control endpoint (ep0) of the device.
+xhci didn't give back or clean up halted TDs behind disconnected ports
+as it assumed that the disconnect cancels all URBs, and drops and frees
+all endpoints.
+
+This is not the case, so cancel and give back TDs on halted endpoint
+behind disconnected ports, make sure ep0 is cleared and in a proper state
+to continue working even after a link error or disconnect is detected.
+Also prevent new URBs until device is reset.
+
+One issue related to the TDs not being given back was seen on a PFU
+HHKB Professional HYBRID Type-S keyboard (04fe:0021).
+It drops off the bus about 300 ms after its first enumeration, while
+usbhid is still probing its third interface. The probe runs in hub_wq,
+so the disconnect is not handled until the probe returns.
+On a root port the HID descriptor request and its four retries in
+hid_get_class_descriptor() each wait for the full 5 second
+USB_CTRL_GET_TIMEOUT:
+
+  [57685.006036] usb 3-2: new full-speed USB device number 24 using xhci_hcd
+  ...
+  [57685.291304] hid-generic 0003:04FE:0021.0017: input,hidraw1: USB HID v1.11 Keyboard [PFU Limited HHKB-Hybrid] on usb-0000:00:14.0-2/input1
+  [57711.221083] usbhid 3-2:1.2: can't add hid device: -110
+  [57711.221613] usbhid 3-2:1.2: probe with driver usbhid failed with error -110
+  [57711.221842] usb 3-2: USB disconnect, device number 24
+
+[mn: merge EP_DROP_PENDING and link_inactive checks in xhci_urb_enqueue(),
+ return TDs and clean up ep0 on disconnect, rewrite commit message]
+
+Fixes: 042aad8d0db6 ("xhci: prevent endpoint recovery after roothub disconnect")
+Fixes: 7e0ef4332ed9 ("xhci: avoid xHC endpoint changes after disconnect or link error.")
+Cc: stable <stable@kernel.org>
+Closes: https://lore.kernel.org/all/20261010071811.20483-1-yiyu@yiyuzhou.io/
+Closes: https://lore.kernel.org/linux-usb/4MjB9K-2SoiA85WbI9iEig@dsine.de/
+Tested-by: Yiyu Zhou <yiyu@yiyuzhou.io>
+Tested-by: Dennis Wissel <dennis@dsine.de>
+Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
+Co-developed-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261009151624.618967-4-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20261029204324.658845-2-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Stable-dep-of: 6895dbdc19d9 ("xhci: give back TDs and clean up ep0 after disconnect")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/host/xhci-ring.c | 14 +++++++-------
- drivers/usb/host/xhci.c      | 14 +++++++-------
- 2 files changed, 14 insertions(+), 14 deletions(-)
+ drivers/usb/host/xhci-ring.c | 73 ++++++++++++++++++++++++++++++------
+ drivers/usb/host/xhci.c      | 13 ++++---
+ 2 files changed, 69 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index fffd901b59e7f..aedb2af01e2f7 100644
+index aedb2af01e2f7..2a8585581aa8a 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -243,7 +243,7 @@ static void inc_enq_past_link(struct xhci_hcd *xhci, struct xhci_ring *ring, u32
- 		 * fixed in the 0.96 specification errata, but we have to assume that all 0.95
- 		 * xHCI hardware can't handle the chain bit being cleared on a link TRB.
- 		 *
--		 * On 0.95 and some 0.96 HCs the chain bit is set once at segment initalization
-+		 * On 0.95 and some 0.96 HCs the chain bit is set once at segment initialization
- 		 * and never changed here. On all others, modify it as requested by the caller.
- 		 */
- 		if (!xhci_link_chain_quirk(xhci, ring->type)) {
-@@ -661,7 +661,7 @@ struct xhci_ring *xhci_triad_to_transfer_ring(struct xhci_hcd *xhci,
-  * Get the hw dequeue pointer xHC stopped on, either directly from the
-  * endpoint context, or if streams are in use from the stream context.
-  * The returned hw_dequeue contains the lowest four bits with cycle state
-- * and possbile stream context type.
-+ * and possible stream context type.
-  */
- static u64 xhci_get_hw_deq(struct xhci_hcd *xhci, struct xhci_virt_device *vdev,
- 			   unsigned int ep_index, unsigned int stream_id)
-@@ -989,7 +989,7 @@ static int xhci_handle_halted_endpoint(struct xhci_hcd *xhci,
- 	int err;
+@@ -65,6 +65,7 @@
+ static int queue_command(struct xhci_hcd *xhci, struct xhci_command *cmd,
+ 			 u32 field1, u32 field2,
+ 			 u32 field3, u32 field4, bool command_must_succeed);
++static void xhci_kill_endpoint_urbs(struct xhci_hcd *xhci, int slot_id, int ep_index);
  
- 	/*
--	 * Avoid resetting endpoint if link is inactive or device disonnected.
-+	 * Avoid resetting endpoint if link is inactive or device disconnected.
- 	 * Can cause host hang.
- 	 * Device will be reset to recover an inactive link, so don't do anything
- 	 */
-@@ -1384,7 +1384,7 @@ static void xhci_kill_endpoint_urbs(struct xhci_hcd *xhci,
-  * held for the URBs to finish during device disconnect, blocking host remove.
-  *
-  * Call with xhci->lock held.
-- * lock is relased and re-acquired while giving back urb.
-+ * lock is released and re-acquired while giving back urb.
-  */
- void xhci_hc_died(struct xhci_hcd *xhci)
- {
-@@ -1969,7 +1969,7 @@ static void handle_device_notification(struct xhci_hcd *xhci,
+ /*
+  * Returns zero if the TRB isn't in this segment, otherwise it returns the DMA
+@@ -955,6 +956,24 @@ static void xhci_giveback_invalidated_tds(struct xhci_hcd *xhci, struct xhci_vir
+ 	}
  }
  
- /*
-- * Quirk hanlder for errata seen on Cavium ThunderX2 processor XHCI
-+ * Quirk handler for errata seen on Cavium ThunderX2 processor XHCI
-  * Controller.
-  * As per ThunderX2errata-129 USB 2 device may come up as USB 1
-  * If a connection to a USB 1 device is followed by another connection
-@@ -3087,7 +3087,7 @@ static void xhci_clear_interrupt_pending(struct xhci_interrupter *ir)
++static void xhci_cancel_ring_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep,
++				 struct xhci_ring *ring, int td_status)
++{
++	struct xhci_td *tmp_td;
++	struct xhci_td *td;
++
++	/* Add all TDs on ring to cancelled td list */
++	list_for_each_entry_safe(td, tmp_td, &ring->td_list, td_list) {
++		if (list_empty(&td->cancelled_td_list)) {
++			list_add_tail(&td->cancelled_td_list,
++				      &ep->cancelled_td_list);
++			td->cancel_status = TD_DIRTY;
++			if (!td->status)
++				td->status = td_status;
++		}
++	}
++}
++
+ static int xhci_reset_halted_ep(struct xhci_hcd *xhci, unsigned int slot_id,
+ 				unsigned int ep_index, enum xhci_ep_reset_type reset_type)
+ {
+@@ -986,25 +1005,53 @@ static int xhci_handle_halted_endpoint(struct xhci_hcd *xhci,
+ {
+ 	struct xhci_port *rhub_port = ep->vdev->rhub_port;
+ 	unsigned int slot_id = ep->vdev->slot_id;
++	bool disconnected = false;
++	struct xhci_ring *ring;
+ 	int err;
  
- /*
-  * Handle all OS-owned events on an interrupter event ring. It may drop
-- * and reaquire xhci->lock between event processing.
-+ * and reacquire xhci->lock between event processing.
-  */
- static int xhci_handle_events(struct xhci_hcd *xhci, struct xhci_interrupter *ir,
- 			      bool skip_events)
-@@ -3798,7 +3798,7 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
- 		/*
- 		 * If next available TRB is the Link TRB in the ring segment then
- 		 * enqueue a No Op TRB, this can prevent the Setup and Data Stage
--		 * TRB to be breaked by the Link TRB.
-+		 * TRB to be broken by the Link TRB.
- 		 */
- 		if (last_trb_on_seg(ep_ring->enq_seg, ep_ring->enqueue + 1)) {
- 			field = TRB_TYPE(TRB_TR_NOOP) | ep_ring->cycle_state;
+-	/*
+-	 * Avoid resetting endpoint if link is inactive or device disconnected.
+-	 * Can cause host hang.
+-	 * Device will be reset to recover an inactive link, so don't do anything
+-	 */
++	/* link is inactive or device disconnected */
+ 	if (rhub_port->link_inactive || !rhub_port->connected) {
+ 		ep->ep_state |= EP_DROP_PENDING;
+-		return -ENODEV;
++		disconnected = true;
++		if (!td && ep->ep_index != 0) {
++			xhci_kill_endpoint_urbs(xhci, slot_id, ep->ep_index);
++			return -ENODEV;
++		}
+ 	}
+ 
+-	/* add td to cancelled list and let reset ep handler take care of it */
+-	if (reset_type == EP_HARD_RESET) {
+-		ep->ep_state |= EP_HARD_CLEAR_TOGGLE;
++	/* Add halted td to cancelled list and let reset ep handler take care of it */
++	if (reset_type == EP_HARD_RESET || disconnected) {
+ 		if (td && list_empty(&td->cancelled_td_list)) {
+ 			list_add_tail(&td->cancelled_td_list, &ep->cancelled_td_list);
+ 			td->cancel_status = TD_HALTED;
++			if (disconnected && !td->status)
++				td->status = -EPROTO;
++		}
++	}
++
++	/*
++	 * Avoid resetting non-ep0 endpoints if link is inactive or device
++	 * disconnected. Can cause host hang.
++	 * Endpoints other than ep0 won't restart before the device is reset or
++	 * the endpoint is dropped, so cancel all TDs, and give back non-ep0 TDs
++	 * now instead of letting them time out. Ep0 can survive a short device
++	 * disconnect during enumeration so reset ep0 normally and clean it up.
++	 */
++	if (disconnected) {
++		ring = td ? xhci_urb_to_transfer_ring(xhci, td->urb) : ep->ring;
++		xhci_cancel_ring_tds(xhci, ep, ring, -ESHUTDOWN);
++		if (ep->ep_index != 0) {
++			xhci_dbg(xhci, "Not resetting ep %u slot %u after disconnect\n",
++				 ep->ep_index, slot_id);
++
++			xhci_process_cancelled_tds(xhci, ep);
++			xhci_kill_endpoint_urbs(xhci, slot_id, ep->ep_index);
++			return -ENODEV;
+ 		}
++		/* hard-reset a halted disconnected ep0 */
++		xhci_dbg(xhci, "Reset and clean up ep0 slot %u after disconnect\n",
++			 slot_id);
++		reset_type = EP_HARD_RESET;
+ 	}
+ 
+ 	if (ep->ep_state & EP_HALTED) {
+@@ -1013,6 +1060,9 @@ static int xhci_handle_halted_endpoint(struct xhci_hcd *xhci,
+ 		return 0;
+ 	}
+ 
++	if (reset_type == EP_HARD_RESET)
++		ep->ep_state |= EP_HARD_CLEAR_TOGGLE;
++
+ 	err = xhci_reset_halted_ep(xhci, slot_id, ep->ep_index, reset_type);
+ 	if (err)
+ 		return err;
+@@ -1063,8 +1113,9 @@ static int xhci_invalidate_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt
+ 			continue;
+ 		}
+ 
+-		/* device disconnected or link error, ep will be dropped */
+-		if (ep->ep_state & EP_DROP_PENDING) {
++		/* device disconnected or link error, non-ep0 endpoints will be dropped */
++		if (ep->ep_state & EP_DROP_PENDING && ep->ep_index != 0) {
++			td_to_noop(xhci, ep, td, false);
+ 			td->cancel_status = TD_CLEARED;
+ 			continue;
+ 		}
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index ec9ae4e15b5b8..d6dc696b385ac 100644
+index d6dc696b385ac..c5000b82b1078 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -406,7 +406,7 @@ static void compliance_mode_recovery(struct timer_list *t)
-  * The quirk creates a timer that polls every 2 seconds the link state of
-  * each host controller's port and recovers it by issuing a Warm reset
-  * if Compliance mode is detected, otherwise the port will become "dead" (no
-- * device connections or disconnections will be detected anymore). Becasue no
-+ * device connections or disconnections will be detected anymore). Because no
-  * status event is generated when entering compliance mode (per xhci spec),
-  * this quirk is needed on systems that have the failing hardware installed.
-  */
-@@ -796,7 +796,7 @@ static void xhci_save_registers(struct xhci_hcd *xhci)
- 	xhci->s3.config_reg = readl(&xhci->op_regs->config_reg);
+@@ -1666,12 +1666,6 @@ static int xhci_urb_enqueue(struct usb_hcd *hcd, struct urb *urb, gfp_t mem_flag
+ 		goto free_priv;
+ 	}
  
- 	/* save both primary and all secondary interrupters */
--	/* fixme, shold we lock  to prevent race with remove secondary interrupter? */
-+	/* fixme, should we lock  to prevent race with remove secondary interrupter? */
- 	for (i = 0; i < xhci->max_interrupters; i++) {
- 		ir = xhci->interrupters[i];
- 		if (!ir)
-@@ -2047,7 +2047,7 @@ int xhci_add_endpoint(struct usb_hcd *hcd, struct usb_device *udev,
+-	if (xhci->devs[slot_id]->rhub_port->link_inactive) {
+-		xhci_dbg(xhci, "Can't queue urb, port error, link inactive\n");
+-		ret = -ENODEV;
+-		goto free_priv;
+-	}
+-
+ 	if (xhci->xhc_state & XHCI_STATE_DYING) {
+ 		xhci_dbg(xhci, "Ep 0x%x: URB %p submitted for non-responsive xHCI host.\n",
+ 			 urb->ep->desc.bEndpointAddress, urb);
+@@ -1681,6 +1675,13 @@ static int xhci_urb_enqueue(struct usb_hcd *hcd, struct urb *urb, gfp_t mem_flag
  
- 	/*
- 	 * Configuration and alternate setting changes must be done in
--	 * process context, not interrupt context (or so documenation
-+	 * process context, not interrupt context (or so documentation
- 	 * for usb_set_interface() and usb_set_configuration() claim).
- 	 */
- 	if (xhci_endpoint_init(xhci, virt_dev, udev, ep, GFP_NOIO) < 0) {
-@@ -3303,7 +3303,7 @@ static void xhci_endpoint_disable(struct usb_hcd *hcd,
-  * state. For software that wishes to reset the data toggle or sequence number
-  * of an endpoint that isn't in the halted state this function will issue a
-  * configure endpoint command with the Drop and Add bits set for the target
-- * endpoint. Refer to the additional note in xhci spcification section 4.6.8.
-+ * endpoint. Refer to the additional note in xhci specification section 4.6.8.
-  *
-  * vdev may be lost due to xHC restore error and re-initialization during S3/S4
-  * resume. A new vdev will be allocated later by xhci_discover_or_reset_device()
-@@ -4297,7 +4297,7 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
- 		pm_runtime_get_noresume(hcd->self.controller);
+ 	ep_state = &xhci->devs[slot_id]->eps[ep_index].ep_state;
  
- 	/* Is this a LS or FS device under a HS hub? */
--	/* Hub or peripherial? */
-+	/* Hub or peripheral? */
- 	return 1;
- 
- disable_slot:
-@@ -4516,7 +4516,7 @@ static int xhci_enable_device(struct usb_hcd *hcd, struct usb_device *udev)
- 
- /*
-  * Transfer the port index into real index in the HW port status
-- * registers. Caculate offset between the port's PORTSC register
-+ * registers. Calculate offset between the port's PORTSC register
-  * and port status base. Divide the number of per port register
-  * to get the real index. The raw port number bases 1.
-  */
-@@ -5398,7 +5398,7 @@ static void xhci_hcd_init_usb3_data(struct xhci_hcd *xhci, struct usb_hcd *hcd)
- 	/*
- 	 * Early xHCI 1.1 spec did not mention USB 3.1 capable hosts
- 	 * should return 0x31 for sbrn, or that the minor revision
--	 * is a two digit BCD containig minor and sub-minor numbers.
-+	 * is a two digit BCD containing minor and sub-minor numbers.
- 	 * This was later clarified in xHCI 1.2.
- 	 *
- 	 * Some USB 3.1 capable hosts therefore have sbrn 0x30, and
++	if (xhci->devs[slot_id]->rhub_port->link_inactive ||
++	    *ep_state & EP_DROP_PENDING) {
++		xhci_dbg(xhci, "Can't queue urb, port disconnect or link inactive\n");
++		ret = -ENODEV;
++		goto free_priv;
++	}
++
+ 	if (*ep_state & (EP_GETTING_STREAMS | EP_GETTING_NO_STREAMS)) {
+ 		xhci_warn(xhci, "WARN: Can't enqueue URB, ep in streams transition state %x\n",
+ 			  *ep_state);
 -- 
 2.53.0
 
