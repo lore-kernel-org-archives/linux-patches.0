@@ -1,70 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384872;
-	b=MzRf/30spmyZhi2tz5NmHgd0O0onD6ZtVcadAK+hTQUhyCZu3XzI4sgwbHKLIbwz6vyp
-	 PSonjm4ffbSxNwm2gCrK8teNGR4hF7GzyTKGahl/MXAaKeCH4a9PSalF+VwiW+ry3ki6b
-	 sbRkIa3NBZIn2qieaYI7S4BS9XmKuAw4wAl4QJn1AaDj3fNijhFx/GTGuxGIAK45d/G9J
-	 MISmJu07xguUfJhp9PAfyRS+0Q8rSLF9Yvhc5nHZyV9qs0T21e95RzmnE9V8GTZZFQIqF
-	 GBoYOUU5XmT7eX3L4Zf6zuXrZHyrS7NbskTskgqzFlv3RmEsquX7IsQgpnc617KCRpw==
+	t=1796384875;
+	b=ulRCnMDVpZN6+y9D0X/03Do1jaPja3DYNh3UbL5Z9VPhfQ/XEl0DKboX375OJWi2XQ5A
+	 KsIE14DBEzo8uBZfqkrVNBrjQC4IGi2wtKcreL1vqIbBeK8zyodOi5DP25BIGtwyi/SG+
+	 EZXKT6JeAaH5UFiDAjy5LVunwW6DhltPKeUAA2yesrAogaTzk3YPGRvYlPNmCIW8/G4ev
+	 UUXHzI+wD2xBX5/p5Nt4dJWJWgs6Y1L1J19OVxrkISpEJO/xBt/K+adxOyyNFeHQhlBCX
+	 B6YORPJoekazgVZkZ9toFN3Rzk323xmKUt9dYTEpikecmvBRf6j7EdLpEqaif+VO55w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384875;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f3rsbYrx2hVWE9+YAuZp6gtPNoQkDU4e+sBavyejRN8=;
-	b=GW8mUXc9LxhQcqTyrR/qYQEloR0kFonh/dp2YKAM/JJ3veIzZHQYtUDouya+skE46wY+
-	 SL3TlopprToMcrir4FGeU+2V7zDSPuxA0t42Orh5iIUfuC665aLiWrHOkVIVJYByrJ/8P
-	 QwruT7cJXPKRLV8Z8VdToHMsc0fqMUaPrljs/h1I8ZBmkjxnaWSjh1502BHaUwkJJS+pv
-	 GlBexw2+BaEENf+lGksdOTSNcQRvUDAZN4BeOJVqVwLJAZePOLvPYE9G4ZXjonkBYT5xh
-	 rqaFxCnDL8UKx7Na2Jew2fNb/1K5PWHPWj0eUNub/nhw/QqkiscYfm+eCvElXccuXIQ==
+	bh=Ige0D1QEeB/y33zq5e4Ef6ZotHQjmNCY7P4OSd/SKQc=;
+	b=3OO2FCI9LEPxLDpl5SbOXy/7ELK4v7WQI00OEM4hMBXCuHwXKsg/eDjx7nAk5FDg7l/c
+	 zQSpGgrJhHPZ3xr4KoKwt51cfbI5eCzCPNdYLZ3ZcD6rs21l5PA+0NzhEjutIo/CjC+Hu
+	 JgV5aOVOB2pibVCgSRztr3ieqAFzdv32IQgKzyk9YK1MdoCzMgduprToDE+LKUAFkRAdE
+	 9JVAvri4ba1uKVe6UroHcIE5YRjG135rg/RxccxPVPqPkYD46WJhj5zVZONygJRFU089L
+	 zET3UxE5PahGF8uCPIX1H16fdL/lUiQnsw5aY+fNtd6uQX7E2EA94pufktNS79y6vAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=soiAD9yz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VwQR1c4Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D200606A322;
-	Fri,  4 Dec 2026 11:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A770606A322;
+	Fri,  4 Dec 2026 11:47:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=soiAD9yz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6641F00931;
-	Fri,  4 Dec 2026 11:47:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VwQR1c4Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38A821F00897;
+	Fri,  4 Dec 2026 11:47:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384871;
-	bh=f3rsbYrx2hVWE9+YAuZp6gtPNoQkDU4e+sBavyejRN8=;
+	s=korg; t=1796384874;
+	bh=Ige0D1QEeB/y33zq5e4Ef6ZotHQjmNCY7P4OSd/SKQc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=soiAD9yzPK7TXLCsWam9Ti+ihi72etpID9fdwvyXQFI+nolPT5pe1aXkc+O3cccRk
-	 7d9FBljCzen2K7rnESmaivUWJ/48FhYMWxnDSjXt766kGlJ5sHQW8/eH3qOWRXtvGM
-	 b6o4p4k0qOcwwjMJGKhuGJB323wsGVfqQup4YiyE=
+	b=VwQR1c4Q/JesPmnQLWUDzq9tePWPQAGtz4oZYC1j7Bj1BB10gneOlYBSdU9d2ydt6
+	 eu1EvtHIBp2C21NgAxhJh1WLOe1A5wSuhN5Q7BmW4L0I0/k5nAHpiXtALGfucdQf/M
+	 BKcanVDF94qiGdN+aYa0gfW2rAwmKmDieIpI17qs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Lance Yang <lance.yang@linux.dev>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Oscar Salvador <osalvador@suse.de>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Adam Litke <agl@us.ibm.com>,
-	Mel Gorman <mgorman@techsingularity.net>,
-	Rik van Riel <riel@surriel.com>,
-	Peter Xu <peterx@redhat.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
+	sashiko-bot@kernel.org,
+	David Woodhouse <dwmw@amazon.co.uk>,
+	Paul Durrant <paul@xen.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0288/1167] mm/hugetlb: dont clear the resv_map of a VMA whose lock is held
-Date: Fri,  4 Dec 2026 18:55:15 +0900
-Message-ID: <20261204100709.542975059@linuxfoundation.org>
+Subject: [PATCH 6.6 0279/1167] KVM: x86/xen: Enforce 4-byte alignment of vcpu_info registration
+Date: Fri,  4 Dec 2026 18:55:06 +0900
+Message-ID: <20261204100709.318361129@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -86,98 +70,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-[ Upstream commit d42032c0fe3ca007986c1229128775af0340fbec ]
+[ Upstream commit eacdb76c5f04956035c5d7f7e1973028f30684a2 ]
 
-Since commit bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private
-VMAs") the lock of a private hugetlb VMA that owns a reservation is the
-rw_sema of its resv_map.  The hugetlb_vma_*lock*() helpers find it through
-vma->vm_private_data, anew for every lock and every unlock.
+Xen's map_guest_area() enforces that vcpu_info is aligned to
+sizeof(xen_ulong_t). KVM has no such check, allowing a guest to
+register vcpu_info at an arbitrary byte alignment.
 
-At the end of mremap() the old VMA has to let go of the resv_map, which
-now belongs to the new VMA: clear_vma_resv_huge_pages() stores NULL into
-vm_private_data.  mremap() holds mmap_lock for writing and has write
-locked the VMA, which keeps away everybody who comes through the mm.  It
-does not keep away those who find the VMA through the file.  For hole
-punch and truncation hugetlb_vmdelete_list() does
+Enforce unconditional 4-byte alignment regardless of the current
+shinfo mode. This is sufficient because subsequent commits ensure
+that all locked atomic operations on vcpu_info fields use at most
+32-bit accesses. Return -ENXIO on failure, matching Xen's
+map_guest_area() behaviour for unaligned requests.
 
-	hugetlb_vma_trylock_write(vma);		locks resv_map->rw_sema
-	unmap_hugepage_range(vma, ...);
-						vm_private_data = NULL
-	hugetlb_vma_unlock_write(vma);		no resv_map: does nothing
+Originally observed in review of an unrelated patch:
+https://lore.kernel.org/all/20260604193554.1BA311F00893@smtp.kernel.org/
 
-and the rw_sema stays write locked for ever:
-
-  WARNING: lock held when returning to user space!
-  mremap_punch/116 is leaving the kernel with locks still held!
-  locks held by mremap_punch/116: 1, last CPU#1:
-   #0: (&resv_map->rw_sema){+.+.}-{4:4}, at:
-                                       hugetlb_vmdelete_list+0x46/0x160
-
-The next fault in the new VMA sleeps in hugetlb_vma_lock_read(),
-uninterruptibly, and it holds its entry of hugetlb_fault_mutex_table[].
-That table is global, so a fault of any other process on a page that
-hashes to the same entry sleeps uninterruptibly as well.
-
-All those who take the lock of a private VMA without taking the mmap/vma
-lock are affected: rmap walks. So hold i_mmap_rwsem around the clearing
-of the resv_map.
-
-No change of behaviour, other than that mremap() of a hugetlb VMA takes
-i_mmap_rwsem once more.
-
-Original fix generated by an LLM and sent in private by Josef.
-
-[david: avoid local variable, move and refine comment, description cleanups+simplifications]
-Link: https://lore.kernel.org/20261015-urgent_fixes-v1-5-42796911043b@kernel.org
-Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Adam Litke <agl@us.ibm.com>
-Cc: Mel Gorman <mgorman@techsingularity.net>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: <stable@vger.kernel.org>
-[ sashal: Moved the hugetlb resv_map clearing lock into move_vma()'s direct clear_vma_resv_huge_pages() call, since fixup_hugetlb_reservations() doesn't exist here. ]
+Cc: stable@vger.kernel.org
+Fixes: 73e69a86347a ("KVM: x86/xen: register vcpu info")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://lore.kernel.org/all/20260604193554.1BA311F00893@smtp.kernel.org
+Assisted-by: Kiro:claude-opus-4.6-1m
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+Reviewed-by: Paul Durrant <paul@xen.org>
+Link: https://patch.msgid.link/20260831213632.81023-7-dwmw2@infradead.org
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ sashal: Dropped the HVA-variant hunk, which depends on a skipped pfncache feature, and applied the alignment check only to the GPA path, one indent level shallower since the if/else is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/mremap.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/x86/kvm/xen.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/mm/mremap.c b/mm/mremap.c
-index 19734461d39dc..29a56a72571ed 100644
---- a/mm/mremap.c
-+++ b/mm/mremap.c
-@@ -742,7 +742,14 @@ static unsigned long move_vma(struct vm_area_struct *vma,
- 	}
+diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+index 335e046c68365..9dad266350609 100644
+--- a/arch/x86/kvm/xen.c
++++ b/arch/x86/kvm/xen.c
+@@ -742,6 +742,10 @@ int kvm_xen_vcpu_set_attr(struct kvm_vcpu *vcpu, struct kvm_xen_vcpu_attr *data)
+ 			break;
+ 		}
  
- 	if (is_vm_hugetlb_page(vma)) {
-+		/*
-+		 * Rmap walks might still find this VMA and take the lock
-+		 * inside the reservation map for __vma_private_lock(). Don't clear
-+		 * the reservation map while that is possible.
-+		 */
-+		i_mmap_lock_write(vma->vm_file->f_mapping);
- 		clear_vma_resv_huge_pages(vma);
-+		i_mmap_unlock_write(vma->vm_file->f_mapping);
- 	}
- 
- 	/* Conceal VM_ACCOUNT so old reservation is not undone */
++		r = -ENXIO;
++		if (!IS_ALIGNED(data->u.gpa, sizeof(u32)))
++			break;
++
+ 		r = kvm_gpc_activate(&vcpu->arch.xen.vcpu_info_cache,
+ 				     data->u.gpa, sizeof(struct vcpu_info));
+ 		if (!r)
 -- 
 2.53.0
 
