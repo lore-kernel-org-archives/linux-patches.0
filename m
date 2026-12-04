@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385934;
-	b=I3f/j3v5u6x4Dn18qjoP1sEpkwXs73akUnpJZZWcxoKhF5jXMi62ILuAQvKX1hxMBFuc
-	 FMbPwgAOEyDFr3/ToBSLc3Du0mhCAxYySiAqEYrboIBN5CJ8T0mBKkTJQrLbtoWQ5RBHS
-	 iDPBN2aegFP0e+5tt4H0b3kkPhKc1vwtV2jOX9fNZ3LHfU23fzBaWGDMUHBExXDjo9LgU
-	 27SWW2dPzneJZ3MFkovDNXavKVMDbGL3bhTegK1ygb9Qs7IS82xUNnBee5K2J1S8VMzNy
-	 kWl0VRtEXsaui4I5u4XFoOxaEEc8sPUs0WudXgHSESIm51lZ8Fxwyx32LFC4HQlJ3+Q==
+	t=1796385937;
+	b=UKcqaKn5lZ9ZBQRsQ8IFygpZMYoj+VVmnO0nombnCtki6TiW+2WxbObqQWduXGByOZS8
+	 tZDhbUB8KYqK4vG2558aPT8WjUHd/x9UWcT2YvUEaPGkIv8Ub8Ry3ZalU5a8CHVjqdOLc
+	 vsDg+E7IvCXdd5FdoATqfQJax37n+iHqtVKFT/uxI4iTpuQhI2d1QBjROgAil6dEpeiGa
+	 9pxstdxXTF5mRyeuR2zT7V+MMQkQY9OrTrAgwHhR0t8W4YVB8seTUjY2soNnDvYjAGTeI
+	 CpkXVX0p8IATzgGI5QIatiPOHrpmixgYXQEaOv6ckQ2TzGKdcIC6DHWl1h51r1hW7Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385937;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ehfP0y7EIrXQXecOxPkYyFwX2dgN0/0absIQej42MVU=;
-	b=2aL0So/SDFUnDFRai4a82da4G9v1RTiGuveARTgXUA9K8GdfRmIcQIsP8tLOvEct2OOH
-	 vi+5KiJoGsOqzb5g1dvaR9zionrToP3fV/jOVkfooiL5wkvPdFgIE7FnZnSr2Fi0UeEb+
-	 eXrio/cbhPZ6wdFUxacejxQQ+G5q5h75ZrMLPEkncHQ1bA4+alqo16wCsPxxbHJImkM8H
-	 oLFKkH+Wqzj4DdYoPFXUm7MHyeOd/virYiuXdM7qfYmV+Y8aF4i/ePyjJ2md0osp4In+R
-	 I3UlcYxPIJPb+z5IcY6OJXYss0/Vl+G4D4v1V4Eq1Yj68jFnmLgrR196Ajz0si7X3iA==
+	bh=0fE7CrUIVUeaR0UeXS8LP+qw2b4uI1f7ETARQ4SMrZA=;
+	b=iQnlgf+BtbeZZHowLNwX61/gr39knPafhdaOc6KT3C9OLAjlKjQDo58jeOxed17JcFiy
+	 CFqPOUORxvLvvXx5VwKt0Bugrw8Xry+qGctpLcXJ1NDeNTutYblWnV4auu6wX5rC5+u6r
+	 3s9cuMaX0L78Qrug1BG1GbG78s2ZfmXDxvScDCD0E0yqeFwEKAZVivWbYAK9SmWY8gvmN
+	 xYQcAzt2KcbK/ioSCC1PGcxEF4Ib9ySWPC2iFvSvHLVNPbX4XXSxLk0HU7S8SAOcp70mW
+	 dRu5AnzeRxUHJ2OhMjrDJOjQInCSpKTKuB6giR8b0D94/FjAMsZc1NgvUAaqrwM6ytA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1pKDXdG7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OVl7orfj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CBF606A32C;
-	Fri,  4 Dec 2026 12:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08035606A322;
+	Fri,  4 Dec 2026 12:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1pKDXdG7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62801F00933;
-	Fri,  4 Dec 2026 12:05:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OVl7orfj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268BE1F000CE;
+	Fri,  4 Dec 2026 12:05:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385934;
-	bh=ehfP0y7EIrXQXecOxPkYyFwX2dgN0/0absIQej42MVU=;
+	s=korg; t=1796385936;
+	bh=0fE7CrUIVUeaR0UeXS8LP+qw2b4uI1f7ETARQ4SMrZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1pKDXdG755exaJ0qdeJLKts8E/2diuoyHR+lSGpLILd+eNPvojAgSxwrcOlxJejbm
-	 L31CNSI6P6Fg/ipv82sUpP3hxcDZn0fKDcl++4/AA7INLqTjc3EwNbfW4FNSa7ObDw
-	 +JvQO+M7gyH43NoaRJBd8FuwQgktZqnwbd70+u8c=
+	b=OVl7orfjHFaQai+YNdbKPKQrD6+W224GL4QcNxyNpHzGbg2HigL+LvrrtLQlCVegb
+	 dwh3nq4GRIR1XnnDURi1jhTtAqlaug1TSoNf7PPKv4ByvJAfG52OFf5SUfHlD39ia3
+	 Qwu7m4uWBuAhDlf/K+y1e2DU25a6EilvSIz7a0EM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Benjamin Coddington <bcodding@redhat.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <chuck.lever@oracle.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0753/1167] xfrm: Dont clobber inner headers when already set
-Date: Fri,  4 Dec 2026 19:03:00 +0900
-Message-ID: <20261204100721.682561901@linuxfoundation.org>
+Subject: [PATCH 6.6 0754/1167] nfsd: fix possible badness in FREE_STATEID
+Date: Fri,  4 Dec 2026 19:03:01 +0900
+Message-ID: <20261204100721.709560867@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,114 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Olga Kornievskaia <okorniev@redhat.com>
 
-[ Upstream commit fa90a3145c0340c3f624206a81637c542254ea1d ]
+[ Upstream commit c88c150a467fcb670a1608e2272beeee3e86df6e ]
 
-On VXLAN over IPsec egress, xfrm{4,6}_transport_output() blindly
-overwrite inner_transport_header (== the inner TCP header saved in VXLAN
-iptunnel_handle_offloads() -> skb_reset_inner_headers()) with the
-current transport_header (== the VXLAN outer UDP header set by
-udp_tunnel_xmit_skb()).
+When multiple FREE_STATEIDs are sent for the same delegation stateid,
+it can lead to a possible either use-after-free or counter refcount
+underflow errors.
 
-This was a latent bug, harmless until commit [1] added a doff validation
-check in qdisc_pkt_len_segs_init() for encapsulated GSO packets. With
-the wrong inner_transport_header set by xfrm, qdisc_pkt_len_segs_init()
-interprets inner_transport_header as a TCP header, reads doff=0 from the
-upper byte of the VNI and drops the packet with DROP_REASON_SKB_BAD_GSO.
+In nfsd4_free_stateid() under the client lock we find a delegation
+stateid, however the code drops the lock before calling nfs4_put_stid(),
+that allows another FREE_STATE to find the stateid again. The first one
+will proceed to then free the stateid which leads to either
+use-after-free or decrementing already zeroed counter.
 
-Besides the use in GSO to determine the header size of segmented
-packets, inner_transport_header might be used by drivers to set up
-inner checksum offloading by pointing the HW to the inner transport
-header. A quick browse through available drivers shows that mlx5 uses
-skb->csum_start specifically for this scenario, while others either
-don't support VXLAN over IPsec crypto offload (ixgbe) or the HW is
-capable of parsing the packets itself (nfp, Chelsio).
-
-But in all cases, it is more correct to let the inner_transport_header
-point to the innermost header instead of overwriting it in xfrm.
-
-So fix this by guarding all four inner header save sites in
-xfrm_output.c (xfrm{4,6}_transport_output, xfrm{4,6}_tunnel_encap_add)
-with a check for skb->inner_protocol. When inner_protocol is set, a
-tunnel layer (VXLAN, Geneve, GRE, etc.) has already saved the correct
-inner header offsets and they must not be overwritten. When
-inner_protocol is zero, no prior tunnel encapsulation exists and xfrm
-must save the inner headers itself. The tunnel mode checks are only
-added for completion, since they aren't strictly required, as
-xfrm_output() forces software GSO in tunnel mode before encap.
-
-This makes the previously added test pass:
- # ./tools/testing/selftests/drivers/net/hw/ipsec_vxlan.py
- TAP version 13
- 1..4
- ok 1 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v4_inner_v4
- ok 2 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v4_inner_v6
- ok 3 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v6_inner_v4
- ok 4 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v6_inner_v6
- # Totals: pass:4 fail:0 xfail:0 xpass:0 skip:0 error:0
-
-[1] commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
-Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Fixes: 3f29cc82a84c ("nfsd: split sc_status out of sc_type")
+Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
+Reviewed-by: Benjamin Coddington <bcodding@redhat.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_output.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ fs/nfsd/nfs4state.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-index 21aa65caf0c69..00d10debec080 100644
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -67,7 +67,9 @@ static int xfrm4_transport_output(struct xfrm_state *x, struct sk_buff *skb)
- 	struct iphdr *iph = ip_hdr(skb);
- 	int ihl = iph->ihl * 4;
- 
--	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
- 
- 	skb_set_network_header(skb, -x->props.header_len);
- 	skb->mac_header = skb->network_header +
-@@ -168,7 +170,9 @@ static int xfrm6_transport_output(struct xfrm_state *x, struct sk_buff *skb)
- 	int hdr_len;
- 
- 	iph = ipv6_hdr(skb);
--	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
- 
- 	hdr_len = xfrm6_hdr_offset(x, skb, &prevhdr);
- 	if (hdr_len < 0)
-@@ -277,8 +281,10 @@ static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct iphdr *top_iph;
- 	int flags;
- 
--	skb_set_inner_network_header(skb, skb_network_offset(skb));
--	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	if (!skb->inner_protocol) {
-+		skb_set_inner_network_header(skb, skb_network_offset(skb));
-+		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	}
- 
- 	skb_set_network_header(skb, -x->props.header_len);
- 	skb->mac_header = skb->network_header +
-@@ -322,8 +328,10 @@ static int xfrm6_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct ipv6hdr *top_iph;
- 	int dsfield;
- 
--	skb_set_inner_network_header(skb, skb_network_offset(skb));
--	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	if (!skb->inner_protocol) {
-+		skb_set_inner_network_header(skb, skb_network_offset(skb));
-+		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-+	}
- 
- 	skb_set_network_header(skb, -x->props.header_len);
- 	skb->mac_header = skb->network_header +
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 1087ce23d4997..73145f485995e 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -7037,6 +7037,7 @@ nfsd4_free_stateid(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	switch (s->sc_type) {
+ 	case SC_TYPE_DELEG:
+ 		if (s->sc_status & SC_STATUS_REVOKED) {
++			s->sc_status |= SC_STATUS_CLOSED;
+ 			spin_unlock(&s->sc_lock);
+ 			dp = delegstateid(s);
+ 			list_del_init(&dp->dl_recall_lru);
 -- 
 2.53.0
 
