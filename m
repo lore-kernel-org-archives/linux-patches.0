@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381031;
-	b=1SeYysJhCnXGj7Z6b/LuyyG5CF5okkjO4Ey9ZnJZNkDd5yp3XSXWodsBSU68jLMjnNkb
-	 D/js/6UF6PDs5FkWkq94+Mmd/ucAuw39iWGmRzcVJxcaYMrEucCYEIHmTj5xrdeRfp0Jl
-	 eizfoqABoDJT43kF3j6VXYyCadvQcoKAa06dR96EnE7hHS10zLLjeD5t0RSOykxqIji1X
-	 JDUntL/F8g9xqU0DarwYbPpCSqZjJaOOC/beFO8ugHEbnUrOx/DHd6XNsbH2o/ced2NLB
-	 bvI4N8lWtICdk6GwqX76G/C95T67TVFBEptXNh/CzOn7P+WCWjglo0rlbkIvIMR5b9A==
+	t=1796381033;
+	b=Y2IL7WYlAMSopRDKat9mIYIwNSjpQ9Lfy02ak7JhYvE77QWJF+fGoUVUut6SKt+KPfh4
+	 cfZRmwsBRvFc9Z68h5X8sOPlDK3pUzgJePFUFmZiK8wPxOLJe/vFfnc5QwkykXYfX2t6d
+	 /bBOPSTGDtS66x0abH8x9ww3G+LLVPv8hCgT7BCmMEcIrBTSY/z9iKFNmxYqMyoMcpzLj
+	 oNCs2ilrR0q3M0/8/RSz+RA5pBfhc3YRH9G7v41QtJEgNZucVgy0QtmeajJRGs7YQ60Ae
+	 U84jDM9xbEgKq7+X0uEzhmQ2kf+Qzlk406/mraOCsM6P+c6ypwxsBq//8v5SKP1CnqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381033;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oQfKZgX5FS88ny0bzpl48XLVpqEk3slS/J1iH0HsuKQ=;
-	b=b8/Ugf84qn2GPiQROoHF8qdrEthkr3bNurcYgTYWduaqIyHfB2Vn5OIESxqlAdHLd8FT
-	 frZXM1dieG4zOxA1BA4SxM3njpYTQ2yOh/c7OhziIFaMjew6rx0jebuMT10D4O/arlIuM
-	 /K0GIDsrRC0TFObbA+EdOn+HBq3tDOFbjYomN8U9daB+hxDqXjEKaDwTVfy12V4Zd9mez
-	 lTVCI9/SuxqUBM1rYEpWc2LsRrEGe/ZbGz1C0BJZQgDwvHNPTazPc5P++FRFebghNSKTn
-	 HAnAzkMsNu9owic/nbLho7uv+EjSuwJ3fk2/9ID+naSnFEmRYWaMqmIEwF/KyIsF4kA==
+	bh=LGkx/9rwu68ZVXcboLN6o7O9hy1v+D84kNf/JUBm3CQ=;
+	b=wnyCnm7afoMymN4D4dun5qfisoJL/KNOFx2GhJN49ZoNiUfAJkSKDAY6nKLoANqR4s0A
+	 vTFEZx9Y8DMT5EZ/HelA5yuuZQ35Y/vow/0+/uoYSkTeqUZRZxltbT+FNLGQeF/sk/4AA
+	 4q0qY3Im0o+cH+75SQA2EvPF3KiFdV9WO43zy+uTbGqRNCiLNwtAqH5EnzQ7Ro2Zw3CiQ
+	 02kA9lKfZ5FKa7Car9DUKC/ES/6zsOZtBDnpp758mkTfo+IW9h3IEVvwOvqfUialonxm4
+	 3pTUSHUPUKebb9gIsAn5pLvcA9OqEQjU05zvSRQMHtNJb9JjF/OBX2mwwSIHKxEe35A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D8/w4N3u";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3LLKyNr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A79606A339;
-	Fri,  4 Dec 2026 10:43:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C869A606A33A;
+	Fri,  4 Dec 2026 10:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8/w4N3u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA2031F00931;
-	Fri,  4 Dec 2026 10:43:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3LLKyNr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DD11F00936;
+	Fri,  4 Dec 2026 10:43:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381031;
-	bh=oQfKZgX5FS88ny0bzpl48XLVpqEk3slS/J1iH0HsuKQ=;
+	s=korg; t=1796381033;
+	bh=LGkx/9rwu68ZVXcboLN6o7O9hy1v+D84kNf/JUBm3CQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D8/w4N3uqWYfm/CdCJ9GUazZ1RZcxVLobf770Vp68oz+Mgljdo8oxeF8Q1S6bcDe2
-	 46dpydPcaHuo3vvv3QrRKLC2C5byyauXqCFB4rzLKR4D+wbeUnLaF4WSHF6qe26Y21
-	 gdVZ24XYPB1N/JXFhzopGbJQXgygAZekm296fjjQ=
+	b=J3LLKyNrVYhgz74VsmQ6cFXx4vggiiElXd40r4Doge0D1NUL2y4C9KnXK80VhYiGf
+	 VG5V6QFvBs5RMkUKzKiRFkTUcKvVRjxZLywDmbs9fYKlw1HiWbDGjbV2ZdA+/OTZJQ
+	 J8bBomeHGiigbIehQSZ/EDL8n0mLVjgW3JbalwAg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julian Anastasov <ja@ssi.bg>,
-	Axel Mierczuk <axel.mierczuk@1password.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 7.3 526/742] ipvs: validate cport in received sync records
-Date: Fri,  4 Dec 2026 19:06:30 +0900
-Message-ID: <20261204100649.142775729@linuxfoundation.org>
+	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Amaan Cheval <amaan.cheval@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 7.3 488/742] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias
+Date: Fri,  4 Dec 2026 19:05:52 +0900
+Message-ID: <20261204100648.099871929@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,64 +69,159 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Axel Mierczuk <axel.mierczuk@1password.com>
+From: Amaan Cheval <amaan.cheval@gmail.com>
 
-commit 1d1e8bc81f790a48cd643b1b1762de43334d4f14 upstream.
+commit 3946899dbeac2397fdd1727d74a3547d2b13caf3 upstream.
 
-Local templates have cport 0 and IP_VS_CONN_F_NO_CPORT clear, so
-ip_vs_conn_in_get() cannot match them. A template received over the
-unauthenticated sync protocol with a nonzero cport can reach the
-protocol state machine. Before template state validation, this
-could cause out-of-bounds reads, crashes and kernel data leaks.
+gve's GQI and DQO-QPL RX paths set every RX page's refcount to INT_MAX and
+hand references to the stack by decrementing page_info->pagecnt_bias, to
+avoid an atomic op per packet. This leaves no room for anyone else: while
+a fresh page's buffer sits in an skb its refcount is already INT_MAX, so a
+single get_page() from the stack overflows it to negative.
 
-Ordinary records with cport 0 and IP_VS_CONN_F_NO_CPORT clear, or
-with a nonzero cport and IP_VS_CONN_F_NO_CPORT set, create connections
-that incoming lookups cannot match. The latter also keeps the
-cport-zero fallback in ip_vs_conn_in_get() enabled.
+splice() of received TCP data into a pipe takes such a reference, and the
+onward splice into a socket then fails: skb_splice_from_iter() sees
+page_count() < 1, sendpage_ok() fails and the send returns -EIO (since
+commit 2e910b95329c ("net: Add a function to splice pages into an
+skbuff for MSG_SPLICE_PAGES")). tee() of the pipe fails with -EFAULT via
+try_get_page(). On GQI the reuse check gve_rx_can_recycle_buffer() also
+sees page_count() < pagecnt_bias, WARNs and calls gve_schedule_reset(),
+so a task that merely pins a fresh RX page (e.g. holds spliced data in
+an undrained tee() pipe) can reset the NIC.
 
-Reject all three cases. Continue accepting ordinary connections with
-cport 0 and IP_VS_CONN_F_NO_CPORT. The companion commit f96e91748f63
-("ipvs: filter some flags received in the backup server") rejects
-template records carrying IP_VS_CONN_F_NO_CPORT.
+Use USHRT_MAX in a u16, as igb, igc, ixgbe, i40e and hns3 do: the bias
+only has to make the per-packet atomic rare, so a small value keeps
+page_count() far below INT_MAX however many references the stack takes.
+Refill by adding a fixed batch and setting the bias to it, which keeps
+the rule `references = page_count() - bias` intact.
 
-Fixes: 87375ab47cd0 ("[IPVS]: ip_vs_ftp breaks connections using persistence")
+Refilling at 0 hands the driver's last reference to the consumer once
+every USHRT_MAX handoffs rather than once every INT_MAX, which is only
+safe because every consumer on these paths holds its reference until
+the driver has recycled the buffer. The previous patch keeps it that
+way by blocking XDP on DQO-QPL, so this one depends on it. Trees before
+6.17, without commit d8a8ca14c937 ("gve: add XDP_TX and XDP_REDIRECT
+support for DQ RDA"), still refuse XDP on every format but GQI-QPL in
+verify_xdp_configuration(), so there this patch stands alone.
+
+Reproduced on gVNIC in GQI-QPL mode (GCE n2-standard-8, 6.12) and in
+DQO-RDA mode (GCE c3-standard-8, 6.12, where DQO-RDA still uses the
+bias) with the help of relay.py -- a small splice(2) TCP proxy --
+relaying a download while the RX ring is refilled with fresh pages:
+
+  ethtool -G eth0 rx 512 && ethtool -G eth0 rx 1024   # fresh RX pages
+  ./relay.py $HOST 8080 &                             # splice()s both ways
+  for i in $(seq 200); do curl -so /dev/null \
+      --connect-to $HOST:80:127.0.0.1:8080 http://$HOST/file; done
+
+Most downloads failed with EIO before the fix (tee() with EFAULT) and
+all completed after it. relay.py is at the Link below.
+
+This bug was found and fixed with the help of an AI coding assistant
+(Claude Code) over an interactive session; it read the driver and
+splice/pipe code and ran the tests above.
+
+Link: https://github.com/amaanc/kernel-bias
+Fixes: 9b8dd5e5ea48 ("gve: DQO: Add RX path")
+Fixes: 58401b2a46e7 ("gve: Add rx buffer pagecnt bias")
+Fixes: 82fd151d38d9 ("gve: Reduce alloc and copy costs in the GQ rx path")
 Cc: stable@vger.kernel.org
-Suggested-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
-Acked-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Reviewed-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Tested-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
+Tested-by on v2:
+Link: https://patch.msgid.link/20261112091451.22969-3-amaan.cheval@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/ipvs/ip_vs_sync.c |   19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/net/ethernet/google/gve/gve.h                 |    2 +-
+ drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c |    4 ++--
+ drivers/net/ethernet/google/gve/gve_rx.c              |    8 ++++----
+ drivers/net/ethernet/google/gve/gve_utils.c           |   12 ++++--------
+ drivers/net/ethernet/google/gve/gve_utils.h           |    2 +-
+ 5 files changed, 12 insertions(+), 16 deletions(-)
 
---- a/net/netfilter/ipvs/ip_vs_sync.c
-+++ b/net/netfilter/ipvs/ip_vs_sync.c
-@@ -870,6 +870,25 @@ static void ip_vs_proc_conn(struct netns
- 	struct ip_vs_dest *dest;
- 	struct ip_vs_conn *cp;
+--- a/drivers/net/ethernet/google/gve/gve.h
++++ b/drivers/net/ethernet/google/gve/gve.h
+@@ -119,7 +119,7 @@ struct gve_rx_slot_page_info {
+ 	void *page_address;
+ 	u32 page_offset; /* offset to write to in page */
+ 	unsigned int buf_size;
+-	int pagecnt_bias; /* expected pagecnt if only the driver has a ref */
++	u16 pagecnt_bias; /* expected pagecnt if only the driver has a ref */
+ 	u16 pad; /* adjustment for rx padding */
+ 	u8 can_flip; /* tracks if the networking stack is using the page */
+ };
+--- a/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c
+@@ -149,8 +149,8 @@ int gve_alloc_qpl_page_dqo(struct gve_rx
+ 	buf_state->last_single_ref_offset = 0;
  
-+	/* Templates require cport 0. Ordinary connections require
-+	 * NO_CPORT exactly when cport is 0.
-+	 */
-+	if (flags & IP_VS_CONN_F_TEMPLATE) {
-+		if (param->cport) {
-+			IP_VS_DBG(2, "BACKUP, template with cport dropped\n");
-+			kfree(param->pe_data);
-+			return;
-+		}
-+	} else if (!param->cport && !(flags & IP_VS_CONN_F_NO_CPORT)) {
-+		IP_VS_DBG(2, "BACKUP, conn without cport dropped\n");
-+		kfree(param->pe_data);
-+		return;
-+	} else if (param->cport && (flags & IP_VS_CONN_F_NO_CPORT)) {
-+		IP_VS_DBG(2, "BACKUP, conn with cport and NO_CPORT dropped\n");
-+		kfree(param->pe_data);
-+		return;
-+	}
-+
- 	if (!(flags & IP_VS_CONN_F_TEMPLATE)) {
- 		cp = ip_vs_conn_in_get(param);
- 		if (cp && ((cp->dport != dport) ||
+ 	/* The page already has 1 ref. */
+-	page_ref_add(buf_state->page_info.page, INT_MAX - 1);
+-	buf_state->page_info.pagecnt_bias = INT_MAX;
++	page_ref_add(buf_state->page_info.page, USHRT_MAX - 1);
++	buf_state->page_info.pagecnt_bias = USHRT_MAX;
+ 
+ 	return 0;
+ }
+--- a/drivers/net/ethernet/google/gve/gve_rx.c
++++ b/drivers/net/ethernet/google/gve/gve_rx.c
+@@ -152,8 +152,8 @@ static void gve_setup_rx_buffer(struct g
+ 	page_info->buf_size = rx->packet_buffer_size;
+ 	*slot_addr = cpu_to_be64(addr);
+ 	/* The page already has 1 ref */
+-	page_ref_add(page, INT_MAX - 1);
+-	page_info->pagecnt_bias = INT_MAX;
++	page_ref_add(page, USHRT_MAX - 1);
++	page_info->pagecnt_bias = USHRT_MAX;
+ }
+ 
+ static int gve_rx_alloc_buffer(struct gve_priv *priv, struct device *dev,
+@@ -230,8 +230,8 @@ static int gve_rx_prefill_pages(struct g
+ 			rx->qpl_copy_pool[j].buf_size = rx->packet_buffer_size;
+ 
+ 			/* The page already has 1 ref. */
+-			page_ref_add(page, INT_MAX - 1);
+-			rx->qpl_copy_pool[j].pagecnt_bias = INT_MAX;
++			page_ref_add(page, USHRT_MAX - 1);
++			rx->qpl_copy_pool[j].pagecnt_bias = USHRT_MAX;
+ 		}
+ 	}
+ 
+--- a/drivers/net/ethernet/google/gve/gve_utils.c
++++ b/drivers/net/ethernet/google/gve/gve_utils.c
+@@ -93,15 +93,11 @@ void gve_dec_pagecnt_bias(struct gve_rx_
+ {
+ 	page_info->pagecnt_bias--;
+ 	if (page_info->pagecnt_bias == 0) {
+-		int pagecount = page_count(page_info->page);
+-
+-		/* If we have run out of bias - set it back up to INT_MAX
+-		 * minus the existing refs.
++		/* Out of bias: take another batch. USHRT_MAX keeps this rare
++		 * while leaving page_count() far below INT_MAX.
+ 		 */
+-		page_info->pagecnt_bias = INT_MAX - pagecount;
+-
+-		/* Set pagecount back up to max. */
+-		page_ref_add(page_info->page, INT_MAX - pagecount);
++		page_info->pagecnt_bias = USHRT_MAX;
++		page_ref_add(page_info->page, USHRT_MAX);
+ 	}
+ }
+ 
+--- a/drivers/net/ethernet/google/gve/gve_utils.h
++++ b/drivers/net/ethernet/google/gve/gve_utils.h
+@@ -25,7 +25,7 @@ struct sk_buff *gve_rx_copy_data(struct
+ struct sk_buff *gve_rx_copy(struct net_device *dev, struct napi_struct *napi,
+ 			    struct gve_rx_slot_page_info *page_info, u16 len);
+ 
+-/* Decrement pagecnt_bias. Set it back to INT_MAX if it reached zero. */
++/* Decrement pagecnt_bias. Top it up by USHRT_MAX if it reached zero. */
+ void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info);
+ 
+ void gve_add_napi(struct gve_priv *priv, int ntfy_idx,
 
 
