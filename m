@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387447;
-	b=0ySdt9jEZNHi12x8kDwo6n5W0vkZ39JwaOMzC21+nnwq6746McQaRKsHzNYJ8H0EPabs
-	 qWYKjRzOI3hrP0yllb2IFg9v5poOuVcQHqwv2y9aIBiDKQU/ZzhmTNduNaG2xobTgL5K+
-	 BOi/ho0qTeuoZxyGqy08RQ+gcboYVxU40M7RyccMl93a4tzuR/sorUjJ/9UsM02JLLLYs
-	 Yk8wt/0hA1NNE6Ip05awEZmxi4Feb5gYSS9OIkbZaUKMklPSwEe9QuhLJvPuxdeM1rcaL
-	 oLEyOeFztYTJqTTEufQIQ7DqjmDarznv+5mrYJhbHWAU0zVCZXql5fsX8fM08dpiQGw==
+	t=1796387450;
+	b=Rwar61VhQ/23tzBis+PjD4SOaD1xGBPIJy7w4c23cWmILmJkRcjX6Ndr2ZhNAaxTisPA
+	 92d30tsya0sZzRuQ2y+hHIq+vf/h/XuZfCtXM4YMQHd/OC4sKKMMLZGjCUEvF2W8pYdCF
+	 wt69gj/iGyapJSL0IjWVVVfS8BLi44upCIQDdplrPf+7+iYhiW0m879P5+56T7sPZhNFf
+	 XlJkCn777vAsRXuHihPL6oNG6x2eg0xcr9vYk3FJust5dsBXKekUAKz9SHCxD19/Cbsbd
+	 t2SqYPqf/tU2yGtbwO9I+/i7g6bJW0WrlCKtYKkK02CAq/uVeKYphbZEe1tb5RxiUcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387450;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MOktdbGE3ww6m0Z7I61fIsO3WJVA0NulXy7EOnHP/yk=;
-	b=ZAu9ugkZz+VtGmLItaeIIfJ2Zy6KG+ucbMJKFK3Ih0K6+DkHmXcwWl5wyVhgfw22WBKe
-	 AHUGaK44sqCeTQUpTQAHS8BYBUCEL8HRmrqOK4BOSgi4u9+BUGpxCuECSFX6mqp8afmAg
-	 Wt7bk68+Iu1Yvz219Yr1QpCrFxhwXxS/nTNnMcFxRL3SE5Q5n7t0Sz9T4evvV+Bf3IwiF
-	 /WnKPWbbaOTXLAcBTDJf6vmKKyWyi1vMRVzNmbGa9HvmU/SWPNs4wlDNyc3TJKqLq3Gew
-	 NY9rSLzqKnbtJr0IqV+gHr7hPeKa8WW32l4HOfenTGEs742mNoDXaPtHsvvsfARlTtA==
+	bh=RwpKkYPJO+QWiM1MY03ddMMxL2hF/vanxqC0SUDfRIc=;
+	b=QDHx8CK43wu1fH8P8/FPWWboygEL2BvliBx5XrLIVT/D84c/F4Fb9stAJBFzf2kB9DDo
+	 B8zZMwbfk0NmwxlL/s85UTx2rA299X3zSEYFo0BOJfsVLseN39XJ6unngRwvewUXBbvC6
+	 8krlIVCIGFIXiivZCxcxkO8llpkdOF16RnuT4nuom1/xpzMhCSWLAHqkO19Ebxyvfg8xd
+	 KfMLMN3rWTY+QC+ngVRHLbNV9+3hwSpopV7pjdWoQOIQPc6Emt0N15YIVrXGr9VGf6BrM
+	 OJQdT1Ux61MZZ+LtW4pFyVZU85xR/YfC5PUZBWuRzcB8f5Lhwgi+Iu9tcCxTgL4mWew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKMgncQK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JzmenYTy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757A8606A32C;
-	Fri,  4 Dec 2026 12:30:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A825606A32C;
+	Fri,  4 Dec 2026 12:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKMgncQK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06491F000C2;
-	Fri,  4 Dec 2026 12:30:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JzmenYTy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415F31F000C2;
+	Fri,  4 Dec 2026 12:30:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387447;
-	bh=MOktdbGE3ww6m0Z7I61fIsO3WJVA0NulXy7EOnHP/yk=;
+	s=korg; t=1796387449;
+	bh=RwpKkYPJO+QWiM1MY03ddMMxL2hF/vanxqC0SUDfRIc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pKMgncQKuNm0SGd4ZbpeS/KCx0ndrlZIh/t6RwYyToPq3YKSjTW6fizQ9/ce3+d7R
-	 aNB7UjYTNY6ab5BTqTdTybIGUYvdb+xDpw+zb2bPohZrL2qThmvkmZw+h+9uzGa3i8
-	 AGFOzmW1w8XelXguSh0jPnpIYTjQw1g/mENbWuto=
+	b=JzmenYTyjm8bE+ZpF1txaJRUQgp3hP9YuCBngHD204fYvO/zfX9ZPnktowwmAwbV9
+	 rVy7BozQJiOvsxvIB2FKyCJV85pswqQ6nETR8UDLpQEeLN+OHOi0dao7IBSUelPVAF
+	 Cge4JLnvSQX0JwnL4/ivHmp3Wu3yHVkrAF7fCNJ4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Darren Carreras <carrerasdarren@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
+	Tapio Reijonen <tapio.reijonen@vaisala.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0248/1059] libbpf: Avoid overflow in BTF.ext bounds check
-Date: Fri,  4 Dec 2026 18:56:19 +0900
-Message-ID: <20261204100650.697709765@linuxfoundation.org>
+Subject: [PATCH 6.1 0249/1059] gpio: pcf857x: implement get_direction()
+Date: Fri,  4 Dec 2026 18:56:20 +0900
+Message-ID: <20261204100650.721719469@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,68 +69,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Darren Carreras <carrerasdarren@gmail.com>
+From: Tapio Reijonen <tapio.reijonen@vaisala.com>
 
-[ Upstream commit e40f61a31688898e7cf81e91074a42f805883e4d ]
+[ Upstream commit ed14364ae8c310cc3f3f649ffcbc7f82befe1579 ]
 
-A malformed BTF.ext subsection length in an ELF input can wrap the
-pointer addition used by btf_ext_parse_sec_info() on 32-bit builds. The
-wrapped pointer passes the bounds check and parsing then reads beyond the
-copied BTF.ext data.
+The GPIO core warns (and taints the kernel) when a gpiochip lacks
+.get_direction() and a consumer queries a line's direction, for example
+via /sys/kernel/debug/gpio. pcf857x provided direction_input/output but
+no get_direction.
 
-Ensure the header fits in the copied data, then validate the subsection
-offset and length with subtraction before forming its pointer.
+These quasi-bidirectional expanders cannot report direction in hardware,
+and the 'out' software latch alone is ambiguous - a released (input)
+line and an output driven high both read back as a set bit. Track the
+direction explicitly in a 'dir' latch updated by the direction_input(),
+direction_output() and set_multiple() paths, and return it from
+get_direction(). Initialise it from the same reset state as 'out':
+released lines are inputs, lines flagged in the power-on latch are
+driven-low outputs.
 
-Fixes: ae4ab4b4117d ("btf: expose API to work with raw btf_ext data")
-Closes: https://issues.oss-fuzz.com/issues/477315119
-Signed-off-by: Darren Carreras <carrerasdarren@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20260813-b4-libbpf-v6-send-20260813-v6-1-56be61c52758@gmail.com
-[ sashal: Moved the info pointer and comment below the new bounds check, and kept the older function name, with the comment placed on the declaration originally. ]
+Fixes: 15fae37d9f5f ("gpiolib: pcf857x i2c gpio expander support")
+Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20260825-b4-gpio-pcf857x-get-direction-v1-1-de15996ae354@vaisala.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Omitted the pcf857x_set_multiple() hunk since this driver has no .set_multiple, and adapted context to older unsigned types and the pcf857x_probe() signature using id->driver_data. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/lib/bpf/btf.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ drivers/gpio/gpio-pcf857x.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-index df3f001dfeec7..8df51b51354eb 100644
---- a/tools/lib/bpf/btf.c
-+++ b/tools/lib/bpf/btf.c
-@@ -2657,9 +2657,8 @@ static int btf_ext_setup_info(struct btf_ext *btf_ext,
- {
- 	const struct btf_ext_info_sec *sinfo;
- 	struct btf_ext_info *ext_info;
--	__u32 info_left, record_size;
-+	__u32 data_left, info_left, record_size;
- 	size_t sec_cnt = 0;
--	/* The start of the info sec (including the __u32 record_size). */
- 	void *info;
+diff --git a/drivers/gpio/gpio-pcf857x.c b/drivers/gpio/gpio-pcf857x.c
+index e98ea47d72379..c6ad3b916bb8a 100644
+--- a/drivers/gpio/gpio-pcf857x.c
++++ b/drivers/gpio/gpio-pcf857x.c
+@@ -72,8 +72,9 @@ MODULE_DEVICE_TABLE(of, pcf857x_of_table);
+ struct pcf857x {
+ 	struct gpio_chip	chip;
+ 	struct i2c_client	*client;
+-	struct mutex		lock;		/* protect 'out' */
++	struct mutex		lock;		/* protect 'out' and 'dir' */
+ 	unsigned		out;		/* software latch */
++	unsigned		dir;		/* direction latch (1 = input) */
+ 	unsigned		status;		/* current status */
+ 	unsigned		irq_enabled;	/* enabled irqs */
  
- 	if (ext_sec->len == 0)
-@@ -2671,15 +2670,20 @@ static int btf_ext_setup_info(struct btf_ext *btf_ext,
- 		return -EINVAL;
- 	}
+@@ -126,12 +127,21 @@ static int pcf857x_input(struct gpio_chip *chip, unsigned offset)
  
--	info = btf_ext->data + btf_ext->hdr->hdr_len + ext_sec->off;
--	info_left = ext_sec->len;
-+	if (btf_ext->hdr->hdr_len > btf_ext->data_size)
-+		return -EINVAL;
+ 	mutex_lock(&gpio->lock);
+ 	gpio->out |= (1 << offset);
++	gpio->dir |= (1 << offset);
+ 	status = gpio->write(gpio->client, gpio->out);
+ 	mutex_unlock(&gpio->lock);
  
--	if (btf_ext->data + btf_ext->data_size < info + ext_sec->len) {
-+	data_left = btf_ext->data_size - btf_ext->hdr->hdr_len;
-+	if (ext_sec->off > data_left || ext_sec->len > data_left - ext_sec->off) {
- 		pr_debug("%s section (off:%u len:%u) is beyond the end of the ELF section .BTF.ext\n",
- 			 ext_sec->desc, ext_sec->off, ext_sec->len);
- 		return -EINVAL;
- 	}
+ 	return status;
+ }
  
-+	/* The start of the info sec (including the __u32 record_size). */
-+	info = btf_ext->data + btf_ext->hdr->hdr_len + ext_sec->off;
-+	info_left = ext_sec->len;
++static int pcf857x_get_direction(struct gpio_chip *chip, unsigned int offset)
++{
++	struct pcf857x *gpio = gpiochip_get_data(chip);
 +
- 	/* At least a record size */
- 	if (info_left < sizeof(__u32)) {
- 		pr_debug(".BTF.ext %s record size not found\n", ext_sec->desc);
++	return (gpio->dir & (1 << offset)) ? GPIO_LINE_DIRECTION_IN
++					   : GPIO_LINE_DIRECTION_OUT;
++}
++
+ static int pcf857x_get(struct gpio_chip *chip, unsigned offset)
+ {
+ 	struct pcf857x	*gpio = gpiochip_get_data(chip);
+@@ -152,6 +162,7 @@ static int pcf857x_output(struct gpio_chip *chip, unsigned offset, int value)
+ 		gpio->out |= bit;
+ 	else
+ 		gpio->out &= ~bit;
++	gpio->dir &= ~bit;
+ 	status = gpio->write(gpio->client, gpio->out);
+ 	mutex_unlock(&gpio->lock);
+ 
+@@ -278,6 +289,7 @@ static int pcf857x_probe(struct i2c_client *client,
+ 	gpio->chip.set			= pcf857x_set;
+ 	gpio->chip.direction_input	= pcf857x_input;
+ 	gpio->chip.direction_output	= pcf857x_output;
++	gpio->chip.get_direction	= pcf857x_get_direction;
+ 	gpio->chip.ngpio		= id->driver_data;
+ 
+ 	/* NOTE:  the OnSemi jlc1562b is also largely compatible with
+@@ -349,6 +361,7 @@ static int pcf857x_probe(struct i2c_client *client,
+ 	 * reset state.  Otherwise it flags pins to be driven low.
+ 	 */
+ 	gpio->out = ~n_latch;
++	gpio->dir = ~n_latch;
+ 	gpio->status = gpio->read(gpio->client);
+ 
+ 	/* Enable irqchip if we have an interrupt */
 -- 
 2.53.0
 
