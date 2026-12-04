@@ -1,56 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385849;
-	b=3y2zaa8m6Y/4LRf1KKtpsehDMgD9d1l/FgMB7xiOR0ek6wqILbEuwHNVQtwVZ12brNNh
-	 HVuH75t/4Kh7epRZy7xf+JwFGkVNJSgPZygw05c9hSdC5/Su0W5G5RmxyUnD7MZKOM4V3
-	 7//oCODOV3uQm5NsiU5fDWN6IT8JOMJYnePUanvnWlUFWYKfZlf7ufAwtN4WiZWEP0LkZ
-	 eLnS9FxU9Js6KSBoHxq1EOy0h9GtEYenClUxJEif1M3sMVXSW7LQeDCxJN3Wi5JLD0gCU
-	 VW3vuDkOAWZzm2+chGIHYPkAdoX0aFeaPH7BdYx7kRAeoK9AMmWXAfBNoSeCxhphViw==
+	t=1796385852;
+	b=Jap9Pot/rBmZoCC1AMuGEGyyf5GJ3XES64Is0LOUeOPz9GSOmWtk2Bljcqe5DlA5Iuuw
+	 82zuu4JXjQJrPqVVy99EP1yiCvPvyvpCnrWxnFi/x8pcyrA5BZnFZ9lcY00pomtWRbWSQ
+	 eu7j/yiCzzsrHGSLUKy8CnGRvk03niBq62sgznprLy0ujdroK1nK/XZSeAmm7CPHqK9oe
+	 3s2CKJDOXFjyxG1van5B7ZcyuI7C7JxVczaEDvMdxt4GhG95JCfw3NqR8lnkAlKiRW+VT
+	 zADRLhMSdwu96ejXq/CrAxycBxXXV9P80gyK9RRaZxmLYMrJLmexGC3Lz32ijlZW1kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385852;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kVPX2k8P5b3arRuZVhdXkDz5lDOVut0WX70+e2xSrjk=;
-	b=2z16XswiuIKs5ZNhuo2XHZ0iujeI+8Jy6GSNLQOztPENKsyqr3daurkfsSZAFr4rJ1yn
-	 te0cM14mQ4JXOeJERjZ6WeN2W7//sYvk0q1MUE8FpgERUPJufCan3txVAEyLIvvOal1YU
-	 JkSUNRVXDharkacZHdQ9eIAbQdNAjyZ4GE3eEWV/ggM0jHezTdbWZMSfdMJAifXq67F+D
-	 Nz8ffavuCQQI+aRiso00i77Bd/ivNaXVX3X+9TMUYmWcD1Oc09wlc12IiGe8tdfDSR//G
-	 gNeqDdBJLNNsweyXV3hb33x6lv8dlR2dHkqHRicNPqnPTcF1SC62CNFcVfMnBs8c5nA==
+	bh=RtogkDhuSs14lvgxaOepuWpeAE2s8os2u4RaXX7olfk=;
+	b=BZDmtwnnKaHOU6q6yogVhnTStyoZ9uKry0HVHxNw9HXvEQf9DiFF50O3umEcb0G9HmMo
+	 lS8SlbUFrPYPPh9aMxTquc4X+CcNEe/mgUO2TcxRXgkibxcQtO7oprQtFwp5Zjb6rB59I
+	 KZExXDFHT1j7ND9dKz9ZOwpB3JTKAS1FWcax0AnBJmXsm6qwuXyWabubJsbRGnaHbisfn
+	 qghFNxKAOWerwEkVx7xsbCdufFWV8r6X7AHtHXFe81pN0rO64cVRAowejbW3bGd8Bs2Nm
+	 BV1GyKy9X0fsTU/c6aAK58thNJiD7aLmi0MZTPi/F9MTNmL+wEV6lHqyhumTGjKo3kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o6kr+tyi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QzrzmDnA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0340606A335;
-	Fri,  4 Dec 2026 12:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AD8606A322;
+	Fri,  4 Dec 2026 12:04:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o6kr+tyi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 517EA1F00897;
-	Fri,  4 Dec 2026 12:04:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QzrzmDnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCC41F00897;
+	Fri,  4 Dec 2026 12:04:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385849;
-	bh=kVPX2k8P5b3arRuZVhdXkDz5lDOVut0WX70+e2xSrjk=;
+	s=korg; t=1796385852;
+	bh=RtogkDhuSs14lvgxaOepuWpeAE2s8os2u4RaXX7olfk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o6kr+tyirgrk3sMEXpY4zIYUjg8kVSDrqGBbFKBxAYmzdCmwKp34bXu01nxpmICIX
-	 mKcDNQGIr6xvL/Wmwyj9QkyZ+xOVA9r9U/5C3ZCnV52tP2AaJdy/vcldH0QlFrmgBO
-	 eXPm2W0joQ/OL7Gvu7ZF7VLKUTLLFwGmhvm2g4X4=
+	b=QzrzmDnAgnUAUq//ILARFJxBGuT0ErK3xqosVT+Mffx6IW0Nq934ZPiQGy1IcoMAd
+	 mwNAtssp9Y2oTPdAq3F7R25xkDm4T0wm7Ts204zis8KysgyU//+AUooKV7ibcyf8Zf
+	 2mTmHq63cY7i+sQz2P0lpd/d1MvGox4nUi/BNMWU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Huey <khuey@kylehuey.com>,
-	Andrii Nakryiko <andrii.nakryiko@gmail.com>,
-	Joe Damato <jdamato@fastly.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Luo Gengkun <luogengkun@huaweicloud.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0716/1167] perf/bpf: Dont call bpf_overflow_handler() for tracing events
-Date: Fri,  4 Dec 2026 19:02:23 +0900
-Message-ID: <20261204100720.721370864@linuxfoundation.org>
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.6 0678/1167] USB: serial: io_edgeport: serialise MCR accesses
+Date: Fri,  4 Dec 2026 19:01:45 +0900
+Message-ID: <20261204100719.718061408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,57 +66,123 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Huey <me@kylehuey.com>
+From: Johan Hovold <johan@kernel.org>
 
-[ Upstream commit 100bff23818eb61751ed05d64a7df36ce9728a4d ]
+commit 6e4629504d7e5a22dd26f3b262f0a0f80e3cad6a upstream.
 
-The regressing commit is new in 6.10. It assumed that anytime event->prog
-is set bpf_overflow_handler() should be invoked to execute the attached bpf
-program. This assumption is false for tracing events, and as a result the
-regressing commit broke bpftrace by invoking the bpf handler with garbage
-inputs on overflow.
+Add a mutex to serialise modem control register updates to prevent
+concurrent tasks from interfering with each other.
 
-Prior to the regression the overflow handlers formed a chain (of length 0,
-1, or 2) and perf_event_set_bpf_handler() (the !tracing case) added
-bpf_overflow_handler() to that chain, while perf_event_attach_bpf_prog()
-(the tracing case) did not. Both set event->prog. The chain of overflow
-handlers was replaced by a single overflow handler slot and a fixed call to
-bpf_overflow_handler() when appropriate. This modifies the condition there
-to check event->prog->type == BPF_PROG_TYPE_PERF_EVENT, restoring the
-previous behavior and fixing bpftrace.
+Note that the register updates are currently asynchronous so a task may
+read back a value which has not yet taken effect.
 
-Signed-off-by: Kyle Huey <khuey@kylehuey.com>
-Suggested-by: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Reported-by: Joe Damato <jdamato@fastly.com>
-Closes: https://lore.kernel.org/lkml/ZpFfocvyF3KHaSzF@LQ3V64L9R2/
-Fixes: f11f10bfa1ca ("perf/bpf: Call BPF handler directly, not through overflow machinery")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Tested-by: Joe Damato <jdamato@fastly.com> # bpftrace
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/r/20240813151727.28797-1-jdamato@fastly.com
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/serial/io_edgeport.c |   15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index fd71555ccc48b..f7eb5463f3dc9 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -9718,7 +9718,8 @@ static int __perf_event_overflow(struct perf_event *event,
+--- a/drivers/usb/serial/io_edgeport.c
++++ b/drivers/usb/serial/io_edgeport.c
+@@ -168,6 +168,7 @@ struct edgeport_port {
+ 	struct urb		*write_urb;		/* write URB for this port */
+ 	bool			write_in_progress;	/* 'true' while a write URB is outstanding */
+ 	spinlock_t		ep_lock;
++	struct mutex		mutex;
  
- 	ret = __perf_event_account_interrupt(event, throttle);
+ 	__u8			shadowLCR;		/* last LCR value received */
+ 	__u8			shadowMCR;		/* last MCR value received */
+@@ -877,7 +878,10 @@ static int edge_open(struct tty_struct *
+ 	spin_unlock_irq(&edge_port->ep_lock);
  
--	if (event->prog && !bpf_overflow_handler(event, data, regs))
-+	if (event->prog && event->prog->type == BPF_PROG_TYPE_PERF_EVENT &&
-+	    !bpf_overflow_handler(event, data, regs))
- 		return ret;
+ 	/* Must always set this bit to enable ints! */
++	mutex_lock(&edge_port->mutex);
+ 	edge_port->shadowMCR = MCR_MASTER_IE;
++	mutex_unlock(&edge_port->mutex);
++
+ 	edge_port->chaseResponsePending = false;
  
- 	/*
--- 
-2.53.0
-
+ 	/* send a open port command */
+@@ -1398,9 +1402,11 @@ static void edge_throttle(struct tty_str
+ 
+ 	/* if we are implementing RTS/CTS, toggle that line */
+ 	if (C_CRTSCTS(tty)) {
++		mutex_lock(&edge_port->mutex);
+ 		edge_port->shadowMCR &= ~MCR_RTS;
+ 		status = send_cmd_write_uart_register(edge_port, MCR,
+ 							edge_port->shadowMCR);
++		mutex_unlock(&edge_port->mutex);
+ 		if (status != 0)
+ 			return;
+ 	}
+@@ -1435,9 +1441,11 @@ static void edge_unthrottle(struct tty_s
+ 	}
+ 	/* if we are implementing RTS/CTS, toggle that line */
+ 	if (C_CRTSCTS(tty)) {
++		mutex_lock(&edge_port->mutex);
+ 		edge_port->shadowMCR |= MCR_RTS;
+ 		send_cmd_write_uart_register(edge_port, MCR,
+ 						edge_port->shadowMCR);
++		mutex_unlock(&edge_port->mutex);
+ 	}
+ }
+ 
+@@ -1478,6 +1486,7 @@ static int edge_tiocmset(struct tty_stru
+ 	struct edgeport_port *edge_port = usb_get_serial_port_data(port);
+ 	unsigned int mcr;
+ 
++	mutex_lock(&edge_port->mutex);
+ 	mcr = edge_port->shadowMCR;
+ 	if (set & TIOCM_RTS)
+ 		mcr |= MCR_RTS;
+@@ -1496,6 +1505,7 @@ static int edge_tiocmset(struct tty_stru
+ 	edge_port->shadowMCR = mcr;
+ 
+ 	send_cmd_write_uart_register(edge_port, MCR, edge_port->shadowMCR);
++	mutex_unlock(&edge_port->mutex);
+ 
+ 	return 0;
+ }
+@@ -1509,6 +1519,7 @@ static int edge_tiocmget(struct tty_stru
+ 	unsigned int mcr;
+ 
+ 	msr = edge_port->shadowMSR;
++	mutex_lock(&edge_port->mutex);
+ 	mcr = edge_port->shadowMCR;
+ 	result = ((mcr & MCR_DTR)	? TIOCM_DTR: 0)	  /* 0x002 */
+ 		  | ((mcr & MCR_RTS)	? TIOCM_RTS: 0)   /* 0x004 */
+@@ -1516,6 +1527,7 @@ static int edge_tiocmget(struct tty_stru
+ 		  | ((msr & EDGEPORT_MSR_CD)	? TIOCM_CAR: 0)   /* 0x040 */
+ 		  | ((msr & EDGEPORT_MSR_RI)	? TIOCM_RI:  0)   /* 0x080 */
+ 		  | ((msr & EDGEPORT_MSR_DSR)	? TIOCM_DSR: 0);  /* 0x100 */
++	mutex_unlock(&edge_port->mutex);
+ 
+ 	return result;
+ }
+@@ -2430,12 +2442,14 @@ static void edge_set_termios(struct tty_
+ 		return;
+ 
+ 	/* set up the MCR register and send it to the EdgePort */
++	mutex_lock(&edge_port->mutex);
+ 	edge_port->shadowMCR = MCR_MASTER_IE;
+ 	if (cflag & CBAUD)
+ 		edge_port->shadowMCR |= (MCR_DTR | MCR_RTS);
+ 
+ 	status = send_cmd_write_uart_register(edge_port, MCR,
+ 						edge_port->shadowMCR);
++	mutex_unlock(&edge_port->mutex);
+ 	if (status != 0)
+ 		return;
+ 
+@@ -2930,6 +2944,7 @@ static int edge_port_probe(struct usb_se
+ 		return -ENOMEM;
+ 
+ 	spin_lock_init(&edge_port->ep_lock);
++	mutex_init(&edge_port->mutex);
+ 
+ 	init_waitqueue_head(&edge_port->wait_open);
+ 	init_waitqueue_head(&edge_port->wait_chase);
 
 
