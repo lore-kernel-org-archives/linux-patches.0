@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379318;
-	b=qSshRIEzua+43l0uIzHnJvKDCPglWfrb8z2piMJ5iQlBCaFXXGOOgTtX+GqbC2u86urQ
-	 8hLYmVUA85YMNFin1B6yrfdyOC6iHDiTqPyuIxd1k1wHquqboP3yYf/oI6WJsGdZsOPoR
-	 yEiWSp16iAK5QJwzKnU4r50m2e0YNOMoPCNZ+a6MXHi3Vu6EhNFZ6Zv5KGQ4KbCX5Ug3S
-	 lTrhisN0G8rHKUJ5OzgC+nbEGhz7h5/4X4JzZqrGnMndCaTvXD6L+eVQS6ecxW7X6BGtG
-	 VfOCnTTqCrsD+RITMBZ1TrYhgEv8lJ44rEOqTe75EF/hDW4dopZ5XztnXVShCQ6q08A==
+	t=1796379321;
+	b=XC71Uu6o/OWagG1OQs21B4em2Umf9Hxw3/Z4Ak7amMPmAF42cpBPAuq1ZVQANXoJKTlh
+	 zuca6DeKn5+2wcTAh5abvbrzjbZwceyAila0eP6xJr8qmr45belJ1xP7kTbaNkYCJv/c9
+	 MzTutqV1yke2tIJTaf9uysr7tItxvlx8AtkLbzgPL3/FqR78a1Jpv4VwpzbMWlJtTEm4a
+	 5S9QyQ86FsXCc1wtjIGle5gSaslXbOdndE2+353xsSyvj9eb0VRhnXl0qUMfxQ4C2fDxq
+	 jimEf2QIWRO2tLqq41JnT0GS2uL4w1KX269BsJdhDTAv7bcpb8LR6Y5Se5LbWRioKeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=z3h0sVygQsp/yjCoARtwFOW9OXLV+jCgkHagWinW0HI=;
-	b=OFctDNfpWxcxQHExKn5T0nJxFY7AqC0RgsSflnoppGWeFuSfsToK/bwxAyvykLbTNyH4
-	 z5nUsrDiJ66QB50e2lA0Wx3TOoyTvqRffHBLylIRqpl65YCrNqZfFA3b/eUweqjPxm3ez
-	 QELmrfbyUJibI4o6hNNTxu7vuPh7t3gx4bLoCNnQjHxEstXcGwLrfoPsILpKv6agycaIe
-	 EONuoSIRI/Xp4Tm4OytkyFppyYnxA7hU1b5CFQxn8fZ7bIobklcnFjDNr2SNxfRt/3hh9
-	 ntmHJuWfma5LgarH5xyGAsDRvXj/W0xanYnQelg+MI/maf/1Wi2SqdGfcn1SMwLQ0qA==
+	bh=bM8FpUnoEzb71cOz7yeF7/MYMwsfyEMdAZkFSoGkUpU=;
+	b=qePXD9093tTW7QdX4db/UCkcLul3J4rU6qq4mBbBkdK4eGgZ80yBkBvObGw78SfokEgF
+	 fsDZxBqiJTCNHDQdfmh9CFY8Cs27ORkkaO1s7wawgk71B8iMr5N6u0B+89mTKrwVXYcCh
+	 xKsNH0P9PItuUUN6mUmv921qze32gXQiEqp5j0TLnEoZ250NenAiojh8rCgNfs1RJtEXG
+	 a11vqM+VbWvxSgJ2gaTdYGqJTC1rHFewfnAS2FUjafDB8dBPXSoTQ/ad7vYJ0k9P6TZob
+	 SbjpErZyMImU3CxKFpfbHovqM0l0a2eyjg3227Fp0jmYmjVPLpHOtdxcLsnlis5D1nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T97GGJWo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lD4XVwtZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB8E606A330;
-	Fri,  4 Dec 2026 10:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F04E606A330;
+	Fri,  4 Dec 2026 10:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T97GGJWo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 340EC1F000C2;
-	Fri,  4 Dec 2026 10:15:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lD4XVwtZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7953A1F000C2;
+	Fri,  4 Dec 2026 10:15:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379318;
-	bh=z3h0sVygQsp/yjCoARtwFOW9OXLV+jCgkHagWinW0HI=;
+	s=korg; t=1796379320;
+	bh=bM8FpUnoEzb71cOz7yeF7/MYMwsfyEMdAZkFSoGkUpU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T97GGJWo5SvetNTSLfvtJwPtYIGOyFSQHBND6qRv/n39DIjwR8eET4qGNoezNg2OG
-	 uCyXUxbLw1ZN1igGSDoJ34dxUtvyHsCk4nHsLCsryIa9t/UIwf0TJv0GTq3EbAkaDl
-	 BUDTIPLlzUwFeZbHuqLQh8hxwc65yQaDe6vjYjT4=
+	b=lD4XVwtZ7yUy+na792AbJ8aduCBksjoF2hIxwEhLUIda8swrGrUwSYeHygux+DKND
+	 ep5OIhm4sVRMAlv4chdGV6tmIMXzZ8L5GGEPw7y0TyVbTmTkkt0ZghfcsckdPx9/rg
+	 nbKg+Uc88HFRoRtnzoBakpGtnWkaiXaHJLEqcSA0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Debarghya Kundu <debarghyak@google.com>,
+	Pin-yen Lin <treapking@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 015/742] ipv6: Remove IPV6_ADDRFORM.
-Date: Fri,  4 Dec 2026 18:57:59 +0900
-Message-ID: <20261204100635.448101721@linuxfoundation.org>
+Subject: [PATCH 7.3 006/742] gve: Fix race between stats query and queue reconfig
+Date: Fri,  4 Dec 2026 18:57:50 +0900
+Message-ID: <20261204100635.210889173@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,256 +70,254 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Pin-yen Lin <treapking@google.com>
 
-[ Upstream commit 31c5ea8a3296e1486ac34bccea452bfe8c0bb1f9 ]
+[ Upstream commit 7de69da15088ac2add08eb2b5f5c0a79fd461c1e ]
 
-Recently, IPV6_ADDRFORM has received many AI-driven bug reports.
-Fixing them properly would needlessly churn the fast paths in TCP
-and UDP.
+Fix a concurrency bug where network statistics queries race with queue
+reconfiguration or interface teardown, causing a Use-After-Free (UAF) or
+NULL pointer dereference.
 
-IPV6_ADDRFORM was initially introduced in RFC 2133 in 1997,
-but only two years later, it was removed from RFC 2553 in 1999.
+Currently, statistics queries access priv->tx and priv->rx without
+locking. When an interface is brought down or reconfigured,
+gve_queues_mem_remove() frees these arrays. A concurrent stats query
+can dereference freed queue structures and crash the kernel.
 
-In 2026, modern applications natively support dual-stack sockets;
-notably, systemd's socket activation does not use IPV6_ADDRFORM.
+This issue was discovered and actually triggered by the
+drivers/net/stats.py selftest. When an interface was brought down,
+querying per-queue statistics via Netlink caused a kernel NULL pointer
+dereference in gve_get_rx_queue_stats():
 
-Also, getsockopt(IPV6_ADDRFORM) can be replaced with SO_DOMAIN.
+  BUG: kernel NULL pointer dereference, address: 00000000000000a0
+  RIP: 0010:gve_get_rx_queue_stats+0x17/0x50 [gve]
+  Call Trace:
+   <TASK>
+   netdev_stat_queue_sum+0x11c/0x250
+   netdev_nl_stats_by_netdev+0x21b/0x2d0
+   netdev_nl_qstats_get_dumpit+0xd2/0x220
+   genl_dumpit+0x32/0x90
+   netlink_dump+0x1d2/0x450
+   __netlink_dump_start+0x1db/0x2a0
+   genl_family_rcv_msg_dumpit+0x9b/0x100
+   ...
 
-Let's remove IPV6_ADDRFORM.
+The per-queue stats callbacks run under the netdev instance lock, so
+this NULL dereference is not a race; it happens on any query while the
+interface is down.
 
-Later, we can remove sk->sk_prot_creator and revert commit
-c26c192c3d48 ("udp: properly deal with xfrm encap and ADDRFORM").
+Additionally, concurrent stats queries during queue reconfiguration can
+race with gve_queues_mem_remove(), causing a Use-After-Free.
+This affects gve_get_stats(), which does not hold the instance lock.
+gve_handle_report_stats() also runs without it; it is stopped before
+queue teardown, but can still read priv->rx[idx] while the single-queue
+restart path rewrites it.
 
-Reported-by: Daehyeon Ko <4ncienth@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260902010408.1057857-1-4ncienth@gmail.com/
-Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260824033331.1084971-1-imv4bel@gmail.com/
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260904033543.2635540-3-kuniyu@google.com
+Fix this by introducing stats_lock to serialize stats queries against
+queue teardown. In gve_queues_mem_remove(), queue pointers are set to
+NULL under stats_lock before freeing. Stats readers acquire the lock
+and verify pointers are non-NULL before reading counters.
+The per-queue stats callbacks already run under the instance lock, but
+take stats_lock as well for consistency.
+The single-queue restart path also rewrites priv->rx[idx] in place, so
+gve_rx_queue_stop() and gve_rx_queue_start() do those writes under
+stats_lock as well.
+
+This change was tested using the DQO RDA queue format.
+
+Cc: stable@vger.kernel.org
+Fixes: f5cedc84a30d ("gve: Add transmit and receive support")
+Fixes: 2e5e0932dff5 ("gve: add support for basic queue stats")
+Co-developed-by: Debarghya Kundu <debarghyak@google.com>
+Signed-off-by: Debarghya Kundu <debarghyak@google.com>
+Signed-off-by: Pin-yen Lin <treapking@google.com>
+Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Link: https://patch.msgid.link/20261109182036.2910559-2-hramamurthy@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+[ sashal: Adjusted context in gve_queues_start() and gve_queues_mem_remove() because this tree sets the header-split and packet-buffer-size fields later in gve_queues_start(), so the unlock follows rx_pages_per_qpl. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/net.h      |  2 +-
- net/core/sock.c          |  4 +-
- net/ipv4/af_inet.c       |  3 --
- net/ipv6/af_inet6.c      |  4 --
- net/ipv6/ipv6_sockglue.c | 87 ----------------------------------------
- 5 files changed, 2 insertions(+), 98 deletions(-)
+ drivers/net/ethernet/google/gve/gve.h      |  5 +++
+ drivers/net/ethernet/google/gve/gve_main.c | 43 ++++++++++++++++++++--
+ 2 files changed, 44 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/net.h b/include/linux/net.h
-index 3d82966e2243b..470100ae71077 100644
---- a/include/linux/net.h
-+++ b/include/linux/net.h
-@@ -166,7 +166,7 @@ struct socket {
+diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
+index c280ff35ee771..59c7fb32fda76 100644
+--- a/drivers/net/ethernet/google/gve/gve.h
++++ b/drivers/net/ethernet/google/gve/gve.h
+@@ -883,6 +883,11 @@ struct gve_priv {
+ 	struct workqueue_struct *gve_wq;
+ 	struct work_struct service_task;
+ 	struct work_struct stats_report_task;
++	/* Protects the priv->tx/priv->rx arrays, the in-place rewrite of
++	 * priv->rx[idx] and the queue counts against stats readers that do
++	 * not hold the netdev instance lock.
++	 */
++	spinlock_t stats_lock;
+ 	unsigned long service_task_flags;
+ 	unsigned long state_flags;
  
- 	struct file		*file;
- 	struct sock		*sk;
--	const struct proto_ops	*ops; /* Might change with IPV6_ADDRFORM or MPTCP. */
-+	const struct proto_ops	*ops; /* Might change with MPTCP. */
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index a6c18e2431cc7..1bcc8318c9d9d 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -114,6 +114,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
+ 	int num_tx_queues;
+ 	int ring;
  
- 	struct socket_wq	wq;
- };
-diff --git a/net/core/sock.c b/net/core/sock.c
-index f93ae40ef6bd7..43d2b4545db6e 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -772,7 +772,7 @@ bool sk_mc_loop(const struct sock *sk)
- 	sk = sk_const_to_full_sk(sk);
- 	if (!sk)
- 		return true;
--	/* IPV6_ADDRFORM can change sk->sk_family under us. */
++	spin_lock_bh(&priv->stats_lock);
+ 	num_tx_queues = gve_num_tx_queues(priv);
+ 	if (priv->rx) {
+ 		for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
+@@ -141,6 +142,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
+ 			s->tx_bytes += bytes;
+ 		}
+ 	}
++	spin_unlock_bh(&priv->stats_lock);
+ }
+ 
+ static int gve_alloc_flow_rule_caches(struct gve_priv *priv)
+@@ -1386,9 +1388,13 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
+ 	struct gve_rx_alloc_rings_cfg rx_alloc_cfg = {0};
+ 
+ 	gve_get_curr_alloc_cfgs(priv, &tx_alloc_cfg, &rx_alloc_cfg);
+-	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
 +
- 	switch (READ_ONCE(sk->sk_family)) {
- 	case AF_INET:
- 		return inet_test_bit(MC_LOOP, sk);
-@@ -4023,7 +4023,6 @@ int sock_common_getsockopt(struct socket *sock, int level, int optname,
- {
- 	struct sock *sk = sock->sk;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	return READ_ONCE(sk->sk_prot)->getsockopt(sk, level, optname, optval, optlen);
++	spin_lock_bh(&priv->stats_lock);
+ 	priv->tx = NULL;
+ 	priv->rx = NULL;
++	spin_unlock_bh(&priv->stats_lock);
++
++	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
  }
- EXPORT_SYMBOL(sock_common_getsockopt);
-@@ -4045,7 +4044,6 @@ int sock_common_setsockopt(struct socket *sock, int level, int optname,
- {
- 	struct sock *sk = sock->sk;
  
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	return READ_ONCE(sk->sk_prot)->setsockopt(sk, level, optname, optval, optlen);
- }
- EXPORT_SYMBOL(sock_common_setsockopt);
-diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-index bc3bbb2366d81..09bf6e8aa058c 100644
---- a/net/ipv4/af_inet.c
-+++ b/net/ipv4/af_inet.c
-@@ -582,7 +582,6 @@ int inet_dgram_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
- 	if (addr_len < sizeof(uaddr->sa_family))
- 		return -EINVAL;
+ /* The passed-in queue memory is stored into priv and the queues are made live.
+@@ -1402,6 +1408,7 @@ static int gve_queues_start(struct gve_priv *priv,
+ 	int err;
  
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
+ 	/* Record new resources into priv */
++	spin_lock_bh(&priv->stats_lock);
+ 	priv->tx = tx_alloc_cfg->tx;
+ 	priv->rx = rx_alloc_cfg->rx;
  
- 	if (uaddr->sa_family == AF_UNSPEC)
-@@ -791,7 +790,6 @@ int inet_accept(struct socket *sock, struct socket *newsock,
- {
- 	struct sock *sk1 = sock->sk, *sk2;
+@@ -1413,10 +1420,11 @@ static int gve_queues_start(struct gve_priv *priv,
+ 	priv->rx_desc_cnt = rx_alloc_cfg->ring_size;
+ 	priv->tx_pages_per_qpl = tx_alloc_cfg->pages_per_qpl;
+ 	priv->rx_pages_per_qpl = rx_alloc_cfg->pages_per_qpl;
++	gve_init_sync_stats(priv);
++	spin_unlock_bh(&priv->stats_lock);
  
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	arg->err = -EINVAL;
- 	sk2 = READ_ONCE(sk1->sk_prot)->accept(sk1, arg);
- 	if (!sk2)
-@@ -877,7 +875,6 @@ void inet_splice_eof(struct socket *sock)
- 	if (unlikely(inet_send_prepare(sk)))
+ 	gve_tx_start_rings(priv, gve_num_tx_queues(priv));
+ 	gve_rx_start_rings(priv, rx_alloc_cfg->qcfg_rx->num_queues);
+-	gve_init_sync_stats(priv);
+ 
+ 	err = netif_set_real_num_tx_queues(dev, priv->tx_cfg.num_queues);
+ 	if (err)
+@@ -2296,6 +2304,7 @@ void gve_handle_report_stats(struct gve_priv *priv)
+ 	if (!gve_get_report_stats(priv))
  		return;
  
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	if (prot->splice_eof)
- 		prot->splice_eof(sock);
-diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
-index 282912a119999..f0efdc13baf4e 100644
---- a/net/ipv6/af_inet6.c
-+++ b/net/ipv6/af_inet6.c
-@@ -429,7 +429,6 @@ int inet6_bind_sk(struct sock *sk, struct sockaddr_unsized *uaddr, int addr_len)
- 	const struct proto *prot;
- 	int err = 0;
++	spin_lock_bh(&priv->stats_lock);
+ 	be64_add_cpu(&priv->stats_report->written_count, 1);
+ 	/* tx stats */
+ 	if (priv->tx) {
+@@ -2360,6 +2369,7 @@ void gve_handle_report_stats(struct gve_priv *priv)
+ 			};
+ 		}
+ 	}
++	spin_unlock_bh(&priv->stats_lock);
+ }
  
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	/* If the socket has its own bind function then use it. */
- 	if (prot->bind)
-@@ -567,7 +566,6 @@ int inet6_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 	case SIOCSIFDSTADDR:
- 		return addrconf_set_dstaddr(net, argp);
- 	default:
--		/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 		prot = READ_ONCE(sk->sk_prot);
- 		if (!prot->ioctl)
- 			return -ENOIOCTLCMD;
-@@ -636,7 +634,6 @@ int inet6_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
- 	if (unlikely(inet_send_prepare(sk)))
+ /* Handle NIC status register changes, reset requests and report stats */
+@@ -2668,8 +2678,10 @@ static int gve_rx_queue_stop(struct net_device *dev, void *per_q_mem, int idx)
+ 	gve_turnup_and_check_status(priv);
+ 
+ 	gve_per_q_mem = (struct gve_rx_ring *)per_q_mem;
++	spin_lock_bh(&priv->stats_lock);
+ 	*gve_per_q_mem = priv->rx[idx];
+ 	memset(&priv->rx[idx], 0, sizeof(priv->rx[idx]));
++	spin_unlock_bh(&priv->stats_lock);
+ 	return 0;
+ }
+ 
+@@ -2723,7 +2735,9 @@ static int gve_rx_queue_start(struct net_device *dev,
  		return -EAGAIN;
  
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	return INDIRECT_CALL_2(prot->sendmsg, tcp_sendmsg, udpv6_sendmsg,
- 			       sk, msg, size);
-@@ -651,7 +648,6 @@ int inet6_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 	if (likely(!(flags & MSG_ERRQUEUE)))
- 		sock_rps_record_flow(sk);
+ 	gve_per_q_mem = (struct gve_rx_ring *)per_q_mem;
++	spin_lock_bh(&priv->stats_lock);
+ 	priv->rx[idx] = *gve_per_q_mem;
++	spin_unlock_bh(&priv->stats_lock);
  
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	return INDIRECT_CALL_2(prot->recvmsg, tcp_recvmsg, udpv6_recvmsg,
- 			       sk, msg, size, flags);
-diff --git a/net/ipv6/ipv6_sockglue.c b/net/ipv6/ipv6_sockglue.c
-index b4c977434c2e0..1f68fb64a43ef 100644
---- a/net/ipv6/ipv6_sockglue.c
-+++ b/net/ipv6/ipv6_sockglue.c
-@@ -547,86 +547,7 @@ int do_ipv6_setsockopt(struct sock *sk, int level, int optname,
+ 	/* Single-queue creation requires quiescence on all queues */
+ 	gve_turndown(priv);
+@@ -2759,7 +2773,9 @@ static int gve_rx_queue_start(struct net_device *dev,
+ 	 * which needs the rtnl lock, will not run till this func returns and
+ 	 * its caller gives up the lock.
+ 	 */
++	spin_lock_bh(&priv->stats_lock);
+ 	memset(&priv->rx[idx], 0, sizeof(priv->rx[idx]));
++	spin_unlock_bh(&priv->stats_lock);
+ 	return err;
+ }
  
- 	sockopt_lock_sock(sk);
+@@ -2775,9 +2791,15 @@ static void gve_get_rx_queue_stats(struct net_device *dev, int idx,
+ 				   struct netdev_queue_stats_rx *rx_stats)
+ {
+ 	struct gve_priv *priv = netdev_priv(dev);
+-	struct gve_rx_ring *rx = &priv->rx[idx];
++	struct gve_rx_ring *rx;
+ 	unsigned int start;
  
--	/* Another thread has converted the socket into IPv4 with
--	 * IPV6_ADDRFORM concurrently.
--	 */
--	if (unlikely(sk->sk_family != AF_INET6))
--		goto unlock;
--
- 	switch (optname) {
--
--	case IPV6_ADDRFORM:
--		if (optlen < sizeof(int))
--			goto e_inval;
--		if (val == PF_INET) {
--			if (sk->sk_type == SOCK_RAW)
--				break;
--
--			if (sk->sk_protocol == IPPROTO_UDP) {
--				if (udp_sk(sk)->pending == AF_INET6) {
--					retv = -EBUSY;
--					break;
--				}
--			} else if (sk->sk_protocol == IPPROTO_TCP) {
--				if (sk->sk_prot != &tcpv6_prot) {
--					retv = -EBUSY;
--					break;
--				}
--			} else {
--				break;
--			}
--
--			if (sk->sk_state != TCP_ESTABLISHED) {
--				retv = -ENOTCONN;
--				break;
--			}
--
--			if (ipv6_only_sock(sk) ||
--			    !ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
--				retv = -EADDRNOTAVAIL;
--				break;
--			}
--
--			__ipv6_sock_mc_close(sk);
--			__ipv6_sock_ac_close(sk);
--
--			if (sk->sk_protocol == IPPROTO_TCP) {
--				struct inet_connection_sock *icsk = inet_csk(sk);
--
--				sock_prot_inuse_add(net, sk->sk_prot, -1);
--				sock_prot_inuse_add(net, &tcp_prot, 1);
--
--				/* Paired with READ_ONCE(sk->sk_prot) in inet6_stream_ops */
--				WRITE_ONCE(sk->sk_prot, &tcp_prot);
--				/* Paired with READ_ONCE() in tcp_(get|set)sockopt() */
--				WRITE_ONCE(icsk->icsk_af_ops, &ipv4_specific);
--				WRITE_ONCE(sk->sk_socket->ops, &inet_stream_ops);
--				WRITE_ONCE(sk->sk_family, PF_INET);
--				tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
--			} else {
--				sock_prot_inuse_add(net, sk->sk_prot, -1);
--				sock_prot_inuse_add(net, &udp_prot, 1);
--
--				/* Paired with READ_ONCE(sk->sk_prot) in inet6_dgram_ops */
--				WRITE_ONCE(sk->sk_prot, &udp_prot);
--				WRITE_ONCE(sk->sk_socket->ops, &inet_dgram_ops);
--				WRITE_ONCE(sk->sk_family, PF_INET);
--			}
--
--			/* Disable all options not to allocate memory anymore,
--			 * but there is still a race.  See the lockless path
--			 * in udpv6_sendmsg() and ipv6_local_rxpmtu().
--			 */
--			np->rxopt.all = 0;
--
--			inet6_cleanup_sock(sk);
--
--			module_put(THIS_MODULE);
--			retv = 0;
--			break;
--		}
--		goto e_inval;
--
- 	case IPV6_V6ONLY:
- 		if (optlen < sizeof(int) ||
- 		    inet_sk(sk)->inet_num)
-@@ -1088,14 +1009,6 @@ int do_ipv6_getsockopt(struct sock *sk, int level, int optname,
- 	if (copy_from_sockptr(&len, optlen, sizeof(int)))
- 		return -EFAULT;
- 	switch (optname) {
--	case IPV6_ADDRFORM:
--		if (sk->sk_protocol != IPPROTO_UDP &&
--		    sk->sk_protocol != IPPROTO_TCP)
--			return -ENOPROTOOPT;
--		if (sk->sk_state != TCP_ESTABLISHED)
--			return -ENOTCONN;
--		val = sk->sk_family;
--		break;
- 	case MCAST_MSFILTER:
- 		if (in_compat_syscall())
- 			return compat_ipv6_get_msfilter(sk, optval, optlen, len);
++	spin_lock_bh(&priv->stats_lock);
++	if (!priv->rx)
++		goto unlock;
++
++	rx = &priv->rx[idx];
++
+ 	do {
+ 		start = u64_stats_fetch_begin(&rx->statss);
+ 		rx_stats->packets = rx->rpackets;
+@@ -2785,20 +2807,32 @@ static void gve_get_rx_queue_stats(struct net_device *dev, int idx,
+ 		rx_stats->alloc_fail = rx->rx_skb_alloc_fail +
+ 				       rx->rx_buf_alloc_fail;
+ 	} while (u64_stats_fetch_retry(&rx->statss, start));
++
++unlock:
++	spin_unlock_bh(&priv->stats_lock);
+ }
+ 
+ static void gve_get_tx_queue_stats(struct net_device *dev, int idx,
+ 				   struct netdev_queue_stats_tx *tx_stats)
+ {
+ 	struct gve_priv *priv = netdev_priv(dev);
+-	struct gve_tx_ring *tx = &priv->tx[idx];
++	struct gve_tx_ring *tx;
+ 	unsigned int start;
+ 
++	spin_lock_bh(&priv->stats_lock);
++	if (!priv->tx)
++		goto unlock;
++
++	tx = &priv->tx[idx];
++
+ 	do {
+ 		start = u64_stats_fetch_begin(&tx->statss);
+ 		tx_stats->packets = tx->pkt_done;
+ 		tx_stats->bytes = tx->bytes_done;
+ 	} while (u64_stats_fetch_retry(&tx->statss, start));
++
++unlock:
++	spin_unlock_bh(&priv->stats_lock);
+ }
+ 
+ static void gve_get_base_stats(struct net_device *dev,
+@@ -2915,6 +2949,7 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	}
+ 	INIT_WORK(&priv->service_task, gve_service_task);
+ 	INIT_WORK(&priv->stats_report_task, gve_stats_report_task);
++	spin_lock_init(&priv->stats_lock);
+ 	priv->tx_cfg.max_queues = max_tx_queues;
+ 	priv->rx_cfg.max_queues = max_rx_queues;
+ 
 -- 
 2.53.0
 
