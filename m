@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383192;
-	b=y5J1cILWo/Pgec9P4fAu55YbYKapzDLCqcXiTXw/NNhx+zXgkghXY/2DUt0zjiXDt4Ku
-	 8jbg4fGZOnN6QAunreaNPfFAHcTiPFbEsslJX+9A+Ny2Wok+OQIM7IkHpS24nPP0Ev19p
-	 fFt7CT30Bm8KLaq6Fj2/K3Dnicf5vXekPEXHxIOZBdm6sCkFV2B21Q1jydBnqR6dw4WfP
-	 HIq4Nndc/p/K4+BDVk3hLj+ESRBTZDJmbCLhOyih1n+SjDVlJxoLbsn5uflS2EvB9vriV
-	 jG4TKXMODCxD0dx+sXg40XDDplca9K+j8RsAsRbuIZagh7uFRMqkV02Kc/avsOy+PQQ==
+	t=1796383195;
+	b=icP/foxBaGwfjLkyF40aif/j73eIDFjv1tlyTybrpQOS+VS3j46WWmJPCsUwRlpmNpQl
+	 ejC4ZZleWsTatKslkLyXk7NauYFNGCtbtIaODFH3ijm45+747pKnx8oQwl+0bUH+zRv47
+	 Yo20b9n0YDwrVUFYzEYFA9/L8rcw61L82pnIZigjSJGrV5BlVNtHXg7DEhSmS7RlNOeY5
+	 CNE7Oxu5iIcfCKb1H4k3qEehpQHLbXOntMMmlhB6BV7jqmL3DqiuEp76JZboH4L5eyDHQ
+	 mJ+roROKG5wq+CAQtAyk9MD5BScgjqMklXygDctfaAVOlCeihtDVf6TCcbRYtZRdVxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383195;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CCh9xbJh9zMq2mwXhwhzdwhlZy+V2vDhRVuMqluXGF8=;
-	b=cpwYG7fEDvLoi3KGXpZ6xRfJrh3e6HHA5oEaVMouLN17gAAliFxFbcjJ1nPujVF6A0KP
-	 VcVilYBEowbrTxmbUU9N16M+P7znHLmO0FjP7Rib5tjIHC2hTeM7lEIUxnWO5JYVg9H4P
-	 ryIVtQFI9Q+DtO2Cp6feDRDJ6ZfDJpMusPEFa3tzXfXx/S5APi44PqIsdaSNtkMwn/q4R
-	 bceO++VUeiF2SvXca4uwfj0qBAqXC+3h96IKwUnjRmslBVwE3Am9+TDNApy+fl2nSh631
-	 kJbquj+EP3Mb6ePZah1HBofaW8I20r7FgGy+RE3KmQMjg9WlG4/VimZX543WKdpOWWA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gfax1HPIKcw9+swBaQfdS7JI3P92oXJz7YuWbn27pxE=;
+	b=g7nTmjzYkpNhpeP3YDgBMq/2c6DNXgmN9M52QSofHbsmcmaRdtyq3SwCoRCgmau1Q3p3
+	 tO4n+WqGdwEF11T5OXSZpYZyfoJ4dtBxjGfpNBbqKoR2c7eNCzyStpHXU+W2sE7EBWJ3w
+	 3df3MyveOT8YAPHikxci0sqo5qvuvhhqRPXjhSDgEno9wNQhAv8pEnYqxZAF00JVRuyPU
+	 fcem0g6PON3M9IgmYFrce54ykHRxPFGaTZ4lV4VhhstASFQM/P04rIk1LLVIjxZ0PhW8S
+	 UiFvgt4LfiEc26M1eNkmW4P28GNVPT+67/ZoaBbauX46LXLVXlsLWB3pnTtHlaIWNqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="NAT7Rx/B";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aV/nPVbH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E164606A32C;
-	Fri,  4 Dec 2026 11:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA779606A32C;
+	Fri,  4 Dec 2026 11:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NAT7Rx/B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04F931F000CE;
-	Fri,  4 Dec 2026 11:19:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aV/nPVbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64D421F000C2;
+	Fri,  4 Dec 2026 11:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383192;
-	bh=CCh9xbJh9zMq2mwXhwhzdwhlZy+V2vDhRVuMqluXGF8=;
+	s=korg; t=1796383194;
+	bh=gfax1HPIKcw9+swBaQfdS7JI3P92oXJz7YuWbn27pxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NAT7Rx/B3qbpENwEOurbVvfGwPNee7r0MB/Tb+HdNjPBi74Ucdo6QxYNEqZiPDTKJ
-	 0pPvCjD+57uEiiK0ZfieFtf6ofju9fk1Zv/0T58ZJe8S04/2Ok9FNPiXvMI8vnl8GP
-	 PoOorcqTX16uMer4I+cTV/SVum44Nd2tX8U5CaeM=
+	b=aV/nPVbH0y3bZbpPsrx6M32WRyrhYNHQWhhlj44M9FU+Ai9TG6gHE6nlm9Vkfv13U
+	 F5AbTfS3NYYQgPdb6lBBHav0K6GGMhjVulF9cEN3rFMV7Z98d6i+roEFnnuOcP2RH+
+	 9gtrhjbLvtrJWLBboWFzuySH1UL12ccQQeApYBmk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
-	Johan Hovold <johan@kernel.org>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	John Ogness <john.ogness@linutronix.de>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>,
-	Josef Bacik <josef@toxicpanda.com>,
+	Francesco Orro <ncesco@interstellar.eu>,
+	Ihor Urazov <z0rc3r@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Huang Wei <huangwei@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 120/555] serial: core: respect runtime PM when sending x_char
-Date: Fri,  4 Dec 2026 19:02:43 +0900
-Message-ID: <20261204100612.446910053@linuxfoundation.org>
+Subject: [PATCH 6.12 121/555] usb: typec: ucsi: acpi: Assume UCSI 1.0 on HP ZBook 8 G2i 14
+Date: Fri,  4 Dec 2026 19:02:44 +0900
+Message-ID: <20261204100612.473320900@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,121 +65,124 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Ihor Urazov <z0rc3r@gmail.com>
 
-[ Upstream commit 84da8238f7bd3025fc16da32c4cd9992c95a783b ]
+[ Upstream commit 3ee1e1c3fca6fb5d0abbe0fc91539951ffa60aa7 ]
 
-__uart_start() calls the start_tx operation only if the port is runtime
-active.  Otherwise it asks for a resume, and
-serial_port_runtime_resume() starts the transmitter.
+The HP ZBook 8 G2i 14 (board 8ED9) exposes a working UCSI ACPI PPM, but
+its UCSI VERSION field reads zero until the first command completes.
+ucsi_register() rejects a zero version with -ENODEV, so no Type-C ports
+are registered.
 
-uart_send_xchar() calls start_tx at once, under the port lock, whatever
-the state of the device.  With 8250_omap, serial8250_start_tx() then
-calls pm_runtime_get_sync() for a suspended device: that sleeps, and
-omap8250_runtime_resume() takes the port lock again.  A tcflow(TCIOFF)
-on an idle port is enough, if autosuspend has been enabled.  It was
-allowed as long as that driver used pm_runtime_irq_safe().
+The firmware's _DSM READ function (2) is a stub. The mailbox VERSION
+field is written only by the EC response handler, after a command
+completes, after which it reads 0x0100 (UCSI 1.0). The mailbox is
+48 bytes with 16-byte MESSAGE_IN/MESSAGE_OUT fields, the UCSI 1.x
+layout, and _DSM function 5 is not implemented.
 
-Share the part of __uart_start() that deals with runtime PM.  A stopped
-transmission still does not hold up an XON or XOFF character.  Let a
-pending x_char count as work for serial_port_runtime_resume(), and keep
-the port from being suspended with it.
+Add a DMI-specific read_version for this board that substitutes the
+version the firmware itself reports, UCSI 1.0, only when VERSION reads
+zero. A non-zero firmware version is used as is.
 
-Fixes: 8700a7ea5519 ("serial: 8250_omap: Drop pm_runtime_irq_safe()")
+The same firmware defect on the HP ZBook Fury G1i 16 was discussed in
+"[RFC PATCH] usb: typec: ucsi: acpi: bootstrap PPM on HP systems with
+empty _DSM func 2" [1]. The defect was reported to HP as case
+5166176673.
+
+Tested on an HP ZBook 8 G2i 14 with BIOS Y70 01.02.08, from a fresh
+boot where VERSION reads zero: three connectors register, the PD
+contract and alternate modes of a Thunderbolt dock are reported, and
+its DisplayPort output stays up across the PPM reset in ucsi_init().
+Dock unplug/replug and s2idle suspend/resume update the connector
+state without errors.
+
+Link: https://lore.kernel.org/linux-usb/f3M_fpjtt8FxDqGKcA84vqXmRbKzCBfpCrIK4-jCWvIscER51zkD8qD8FYpz75qZw51rMDRSkUyYlrBvLvdM8CGRY2l8TFVvr4MC1LdTzbc=@interstellar.eu/ [1]
+Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
 Cc: stable <stable@kernel.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: Hugo Villeneuve <hvilleneuve@dimonoff.com>
-Cc: Johan Hovold <johan@kernel.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: John Ogness <john.ogness@linutronix.de>
-Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
-Cc: Tony Lindgren <tony.lindgren@linux.intel.com>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Cc: Francesco Orro <ncesco@interstellar.eu>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Ihor Urazov <z0rc3r@gmail.com>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Reviewed-by: Huang Wei <huangwei@kylinos.cn>
+Link: https://patch.msgid.link/20261026-ucsi-hp-zbook-8-g2i-v1-1-91002e9ef073@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://patch.msgid.link/20261027-tty-llm-v1-2-99b0202ae546@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Kept the tree's explicit uart_port_lock_irqsave/unlock_irqrestore calls in uart_send_xchar() instead of upstream's guard(uart_port_lock_irqsave), with the new uart_port_start_tx() call placed inside the lock. ]
+[ sashal: Dropped the .write_message_out line from ucsi_hp_ops because the older ops struct lacks that member, added the missing UCSI_VERSION_1_0 define to ucsi.h, and adjusted the insertion context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tty/serial/serial_core.c | 25 +++++++++++++++----------
- drivers/tty/serial/serial_port.c |  4 ++--
- 2 files changed, 17 insertions(+), 12 deletions(-)
+ drivers/usb/typec/ucsi/ucsi.h      |  1 +
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 34 ++++++++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+)
 
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index c9f32c39d6f2e..cc14b2a109d89 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -134,17 +134,11 @@ static void uart_stop(struct tty_struct *tty)
- 	uart_port_unlock_deref(port, flags);
- }
+diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
+index 120e5a5703854..d2489d64f0ad8 100644
+--- a/drivers/usb/typec/ucsi/ucsi.h
++++ b/drivers/usb/typec/ucsi/ucsi.h
+@@ -29,6 +29,7 @@ struct dentry;
+ #define UCSIv2_MESSAGE_OUT		272
  
--static void __uart_start(struct uart_state *state)
-+static void uart_port_start_tx(struct uart_port *port)
- {
--	struct uart_port *port = state->uart_port;
--	struct serial_port_device *port_dev;
-+	struct serial_port_device *port_dev = port->port_dev;
- 	int err;
+ /* UCSI versions */
++#define UCSI_VERSION_1_0	0x0100
+ #define UCSI_VERSION_1_1	0x0110
+ #define UCSI_VERSION_1_2	0x0120
+ #define UCSI_VERSION_2_0	0x0200
+diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+index 8c6793361b004..399a55c7d524e 100644
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -131,6 +131,33 @@ static const struct ucsi_operations ucsi_acer_ops = {
+ 	.async_control = ucsi_acpi_async_control
+ };
  
--	if (!port || port->flags & UPF_DEAD || uart_tx_stopped(port))
--		return;
--
--	port_dev = port->port_dev;
--
- 	/* Increment the runtime PM usage count for the active check below */
- 	err = pm_runtime_get(&port_dev->dev);
- 	if (err < 0 && err != -EINPROGRESS) {
-@@ -163,6 +157,16 @@ static void __uart_start(struct uart_state *state)
- 	pm_runtime_put_autosuspend(&port_dev->dev);
- }
- 
-+static void __uart_start(struct uart_state *state)
++static int ucsi_hp_read_version(struct ucsi *ucsi, u16 *version)
 +{
-+	struct uart_port *port = state->uart_port;
++	struct ucsi_acpi *ua = ucsi_get_drvdata(ucsi);
++	int ret;
 +
-+	if (!port || port->flags & UPF_DEAD || uart_tx_stopped(port))
-+		return;
++	ret = ucsi_acpi_read_version(ucsi, version);
++	if (ret)
++		return ret;
 +
-+	uart_port_start_tx(port);
++	/* Firmware fills in VERSION (1.0) only after the first command completes */
++	if (!*version) {
++		dev_warn(ua->dev, "UCSI version is zero, assuming 1.0\n");
++		*version = UCSI_VERSION_1_0;
++	}
++
++	return 0;
 +}
 +
- static void uart_start(struct tty_struct *tty)
++static const struct ucsi_operations ucsi_hp_ops = {
++	.read_version = ucsi_hp_read_version,
++	.read_cci = ucsi_acpi_read_cci,
++	.poll_cci = ucsi_acpi_poll_cci,
++	.read_message_in = ucsi_acpi_read_message_in,
++	.sync_control = ucsi_sync_control_common,
++	.async_control = ucsi_acpi_async_control
++};
++
+ static int ucsi_gram_read_message_in(struct ucsi *ucsi, void *val, size_t val_len)
  {
- 	struct uart_state *state = tty->driver_data;
-@@ -725,8 +729,9 @@ static void uart_send_xchar(struct tty_struct *tty, u8 ch)
- 	else {
- 		uart_port_lock_irqsave(port, &flags);
- 		port->x_char = ch;
--		if (ch)
--			port->ops->start_tx(port);
-+		/* It goes out even if the transmission is stopped */
-+		if (ch && !(port->flags & UPF_DEAD))
-+			uart_port_start_tx(port);
- 		uart_port_unlock_irqrestore(port, flags);
- 	}
- 	uart_port_deref(port);
-diff --git a/drivers/tty/serial/serial_port.c b/drivers/tty/serial/serial_port.c
-index 85285c56fabff..b873220862d2e 100644
---- a/drivers/tty/serial/serial_port.c
-+++ b/drivers/tty/serial/serial_port.c
-@@ -23,8 +23,8 @@
- /* Only considers pending TX for now. Caller must take care of locking */
- static int __serial_port_busy(struct uart_port *port)
- {
--	return !uart_tx_stopped(port) &&
--		!kfifo_is_empty(&port->state->port.xmit_fifo);
-+	return port->x_char || (!uart_tx_stopped(port) &&
-+		!kfifo_is_empty(&port->state->port.xmit_fifo));
- }
- 
- static int serial_port_runtime_resume(struct device *dev)
+ 	u16 bogus_change = UCSI_CONSTAT_POWER_LEVEL_CHANGE |
+@@ -191,6 +218,13 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 		},
+ 		.driver_data = (void *)&ucsi_acer_ops,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8ED9"),
++		},
++		.driver_data = (void *)&ucsi_hp_ops,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "LG Electronics"),
 -- 
 2.53.0
 
