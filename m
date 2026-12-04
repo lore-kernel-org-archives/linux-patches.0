@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381789;
-	b=FFKfsc8QTuWHLWz3JwaQTzmFXIDlTIAlu30wmfZVw+AJtNTx8irkfL+PGNsC2dGVQ0HU
-	 gpovwiAAvaqCmTr09wDDhJ8LAyxpTK7eXESFtmRcRPP90fa9seVbNDrQEwbQsU18w4I1b
-	 4p0LivmuikyrtwyrzEOQVkApZXkhkurq/O7Ndl6rj7ZKLe5/0A6pwPYJakDqDETbLusMf
-	 SCrnW0o46jmTEY3hjMlf3Ba9xv/sbZq6o6vx6Rji/WMJrvUX/TYu8rY/fEAUfhakNqqwy
-	 dNyJWHtpPVKFTSjGB4AbawgqCrTzZekPp9poSEFqVrhzi0vCKnelIDLwybs4V0TKx2Q==
+	t=1796381791;
+	b=vstA6MVev0K9Xpstf03scOFY7DbiVOE24VbxFm1jSGMyYimpTQyHPxf2xnEI3uso1sfW
+	 DbmbWYGh+RyAof3VkOedfEP/M/i+nGm0F+gwk3N2fHw5r95lo8Eyyc4j6uoVlb+g5dGYl
+	 dpV6DkTNFuhzLlnOg5RkV+YXloAYKEaOmBy4pO4Mxi4V3yUiKwUKIvnAnNML5N/hfYucn
+	 KSpIuJ7OPRLSQAo5++zkiMhY1g0QoDHti+FEJ7v1U7OYACZJbUBGrx70veaMmNqKuUgUY
+	 V/wY2kYDLN0mlSnrXoqearLXmx4SJGmMj5jJv3Oz63M9qroTRpMWCpw5dkoCI+ksILw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tbOykfqwVo9KpSX5X6Z05NEO+igUR9LFwjMFijqD9b8=;
-	b=zFlUl++VbL5w3YqDtm8lD1IOMoJvOR0urAxiAT3bPkGv9ZOklGkIPvDuDt4V2yR87A38
-	 iLMBGyAVgmTQsZuLvf8ubD4dV1l5XKkIeDGnTRWD6umf8fzO3WklFrabTsos70fYmeLkl
-	 HGn/Br1SFljACgjsnMQ+ue7Ct3NAO9VNptL6pkZqSQz+7qFHOFTHDlM2xDtU8rOR5m2QO
-	 EtIuZUFABmyj849r2oI4lQUtdeQjza/zd9WLlMfVsPD084MCCScsqp/GxqSOzBsmoqIBK
-	 6aOTI+HPhRE7bnxHWtwarkHaat9ZkQ1NBU+8FNfNaVyrKhAeUUPvOtKAW0zERQ2xe5g==
+	bh=87S8587Ip+tqTpwZe2RzIOi1bIp4c/WeR/wi3TAScyc=;
+	b=suT5RyRCI3xl4439pkab5qg9TWRkEXYyijI2FqB3Bm1c0s1N2anQA0q2GHqoictYEgjx
+	 LBkaMIlElPpUdF7GUsfWFkxWxhSkCLFszeN6JX7upqGKSpqVp9XAn0IQQkuy4Cx1f6+E1
+	 Kuf+h4PkcMfeS+Xguv7NOqRrqWpwi3pdZ9+yznV+3lVnSAu9wb/KAiQAp6KgqsekV8gnh
+	 G0iUxb/wN7lOxVwqkvXxhqBZiAZmMaIGOIXG7zMqiknCvTLlnTYubFFlxPD3WF0xukI6f
+	 9apCNdpNZ0x408ELOJqPLSc/IYUU13QV42BJynCtRHMe4TP2pnQz18Ny02l36tzlMcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nnSIMJuW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nSTd0tuF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B4D606A32C;
-	Fri,  4 Dec 2026 10:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABF9606A322;
+	Fri,  4 Dec 2026 10:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nnSIMJuW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA1231F0093A;
-	Fri,  4 Dec 2026 10:56:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nSTd0tuF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31CF91F000CE;
+	Fri,  4 Dec 2026 10:56:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381789;
-	bh=tbOykfqwVo9KpSX5X6Z05NEO+igUR9LFwjMFijqD9b8=;
+	s=korg; t=1796381791;
+	bh=87S8587Ip+tqTpwZe2RzIOi1bIp4c/WeR/wi3TAScyc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nnSIMJuW41w7nSTnWYk4Mi3AEpfFoVkfkKVY9SKu+wJXHRgtm2vStKNUOHdVv8V40
-	 +PgYRVrrtCGOtL2HZMqHRuwIFdHRE23KzEvWGrpeenZts3A5UufAKI7nL//KS11AU5
-	 Ojj61Cyl5oMdNUw1TvHHiEZxqVu4Ph60iRSKDU68=
+	b=nSTd0tuFhF3Vjs1+JFzyAgsLQlZ2yu864moXS6bLRc7/5doOFVPvac1doF7DpFgVi
+	 vaGLCvZnchCMVKM8lY0mKA4PrUfSMI01Mx60p6gJcjlEqBSZ1JJ5LmPmgi9Ilw7MqP
+	 FB/iP9XwikzcVHGk4znr1lWHMCJK4ApgvbDe2E4c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 173/703] Bluetooth: hci_core: Hold hdev->lock when removing advertisement monitors
-Date: Fri,  4 Dec 2026 19:01:12 +0900
-Message-ID: <20261204100632.478649234@linuxfoundation.org>
+Subject: [PATCH 6.18 174/703] Bluetooth: MSFT: Free the response of the monitor commands
+Date: Fri,  4 Dec 2026 19:01:13 +0900
+Message-ID: <20261204100632.505945231@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,64 +70,109 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 7f08b6ef44fa17f1a5ad3926663ddb5abe6ff68a ]
+[ Upstream commit 775eca0c3df2f0272f21ebc8c812ad010fd47243 ]
 
-hci_remove_single_adv_monitor() and hci_remove_all_adv_monitor() only
-require hci_req_sync_lock, yet they look up and free monitors, modifying
-hdev->adv_monitors_idr and adv_monitors_cnt, which Read Advertisement
-Monitor Features iterates under hdev->lock. Take hdev->lock around the
-IDR accesses and the freeing, but not across the HCI commands sent to the
-controller.
+msft_add_monitor_sync() and msft_remove_monitor_sync() send the MSFT
+command with __hci_cmd_sync() and pass the returned skb to the callbacks,
+which only parse it, so it is never freed. Free it once the callback
+returns.
+
+While at it initialize the RSSI fields of the handle data when it is
+created instead of after the command completed, so they are never exposed
+uninitialized, and do the lookup of the handle map in
+msft_remove_monitor_sync() with hdev->lock held.
+
+Found by the sashiko.dev review of the previous revision of this series.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-8b358899-5ac9-4687-af16-58420a4d9bba
+Link: https://sashiko.dev/#/patchset/20261117185737.3758255-1-luiz.dentz%40gmail.com
+Fixes: b747a83690c8 ("Bluetooth: hci_sync: Refactor add Adv Monitor")
 Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_core.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ net/bluetooth/msft.c | 32 +++++++++++++++-----------------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 5c5cee7ea9ae6..03ff64db62861 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -2064,7 +2064,10 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
- 	if (status == -ENOENT)
- 		bt_dev_warn(hdev, "Removing monitor with no matching handle %d",
- 			    monitor->handle);
-+
+diff --git a/net/bluetooth/msft.c b/net/bluetooth/msft.c
+index 14b761e944f81..da6de53d12637 100644
+--- a/net/bluetooth/msft.c
++++ b/net/bluetooth/msft.c
+@@ -297,6 +297,10 @@ static int msft_le_monitor_advertisement_cb(struct hci_dev *hdev, u16 opcode,
+ 	handle_data->mgmt_handle = monitor->handle;
+ 	handle_data->msft_handle = rp->handle;
+ 	handle_data->cond_type   = MSFT_MONITOR_ADVERTISEMENT_TYPE_PATTERN;
++	handle_data->rssi_high	= monitor->rssi.high_threshold;
++	handle_data->rssi_low	= monitor->rssi.low_threshold;
++	handle_data->rssi_low_interval	  = (u8)monitor->rssi.low_threshold_timeout;
++	handle_data->rssi_sampling_period = monitor->rssi.sampling_period;
+ 	INIT_LIST_HEAD(&handle_data->list);
+ 	list_add(&handle_data->list, &msft->handle_map);
+ 
+@@ -438,23 +442,30 @@ static int msft_remove_monitor_sync(struct hci_dev *hdev,
+ 	struct msft_cp_le_cancel_monitor_advertisement cp;
+ 	struct msft_monitor_advertisement_handle_data *handle_data;
+ 	struct sk_buff *skb;
++	int err;
+ 
 +	hci_dev_lock(hdev);
- 	hci_free_adv_monitor(hdev, monitor);
+ 	handle_data = msft_find_handle_data(hdev, monitor->handle, true);
++	if (handle_data)
++		cp.handle = handle_data->msft_handle;
 +	hci_dev_unlock(hdev);
  
- 	return status;
+ 	/* If no matched handle, just remove without telling controller */
+ 	if (!handle_data)
+ 		return -ENOENT;
+ 
+ 	cp.sub_opcode = MSFT_OP_LE_CANCEL_MONITOR_ADVERTISEMENT;
+-	cp.handle = handle_data->msft_handle;
+ 
+ 	skb = __hci_cmd_sync(hdev, hdev->msft_opcode, sizeof(cp), &cp,
+ 			     HCI_CMD_TIMEOUT);
+ 	if (IS_ERR(skb))
+ 		return PTR_ERR(skb);
+ 
+-	return msft_le_cancel_monitor_advertisement_cb(hdev, hdev->msft_opcode,
+-						       monitor, skb);
++	err = msft_le_cancel_monitor_advertisement_cb(hdev, hdev->msft_opcode,
++						      monitor, skb);
++	kfree_skb(skb);
++
++	return err;
  }
-@@ -2072,7 +2075,11 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
+ 
  /* This function requires the caller holds hci_req_sync_lock */
- int hci_remove_single_adv_monitor(struct hci_dev *hdev, u16 handle)
+@@ -519,7 +530,6 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
  {
--	struct adv_monitor *monitor = idr_find(&hdev->adv_monitors_idr, handle);
-+	struct adv_monitor *monitor;
-+
-+	hci_dev_lock(hdev);
-+	monitor = idr_find(&hdev->adv_monitors_idr, handle);
-+	hci_dev_unlock(hdev);
+ 	struct msft_cp_le_monitor_advertisement *cp;
+ 	struct msft_le_monitor_advertisement_pattern_data *pattern_data;
+-	struct msft_monitor_advertisement_handle_data *handle_data;
+ 	struct msft_le_monitor_advertisement_pattern *pattern;
+ 	struct adv_pattern *entry;
+ 	size_t total_size = sizeof(*cp) + sizeof(*pattern_data);
+@@ -571,19 +581,7 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
  
- 	if (!monitor)
- 		return -EINVAL;
-@@ -2088,7 +2095,10 @@ int hci_remove_all_adv_monitor(struct hci_dev *hdev)
- 	int status = 0;
+ 	err = msft_le_monitor_advertisement_cb(hdev, hdev->msft_opcode,
+ 					       monitor, skb);
+-	if (err)
+-		goto out_free;
+-
+-	handle_data = msft_find_handle_data(hdev, monitor->handle, true);
+-	if (!handle_data) {
+-		err = -ENODATA;
+-		goto out_free;
+-	}
+-
+-	handle_data->rssi_high	= cp->rssi_high;
+-	handle_data->rssi_low	= cp->rssi_low;
+-	handle_data->rssi_low_interval	  = cp->rssi_low_interval;
+-	handle_data->rssi_sampling_period = cp->rssi_sampling_period;
++	kfree_skb(skb);
  
- 	while (1) {
-+		hci_dev_lock(hdev);
- 		monitor = idr_get_next(&hdev->adv_monitors_idr, &idr_next_id);
-+		hci_dev_unlock(hdev);
-+
- 		if (!monitor)
- 			break;
- 
+ out_free:
+ 	kfree(cp);
 -- 
 2.53.0
 
