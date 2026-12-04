@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383663;
-	b=OJ86nRv+Ec5zYuxAVIQzq5Usw7uN5Sw8r0R4bUK8ZAyceQKkvAQK36hN9TJrLfulVaEC
-	 XtKGifq2R6CX5WWAsUG2DdRDE+rjaBzTYmL0DBcWGgLJDboxJNo2U1c5ao6EKvH6zelOH
-	 ZyqSwzTBWZaJq059rBtQzaomBB9r5+tLkTv3fgQFI/NvjrWW4BoR99iswowpnNmLZ8KsA
-	 nwuJmQG1UKmQMBrLi+xm3TYuNxqhLNp9Po5EJn6YM49RW7BxdAqaHSHePFfxbUdSXd+EQ
-	 kwHfTUkEcEL2QmRMWxeVLOlf8xZTQDi7JECIETOAeZja20ILMUY+50kr8Y4Yvw2+p/w==
+	t=1796383665;
+	b=rMNiLUMAAiNW2QmqyYSbygU5IfCralrE34m3PDgbj0gQK948h7lRSg/qgXSoRM/2nZk0
+	 ++1FrFw2TXh+mPo+AYmQrqiNryta7s2tIck0djhEUtp5T4MUIH1qNucO7mj5rLJcCv2Xi
+	 eRm4lJZDkGauUuOdiHQSjdVdDElkom7S0Glj/21YV11/UMgG/mn7R7I1yc2zBafD4DrXi
+	 qghc+Hqbc9Phh1o1UPjFwpFENnanWK4+NXB6U3hRLMgFiLaSiSY2AtxuKCnJclbpdy7m7
+	 KZWBN5XTc6Jcvb332SGALP5/TmjlyVJnx2HWdEWVbXt7eC+N22WGQOhf/0GknHZzHSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383665;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iBKbDbhQvwU4dNBLoJiNkVHY/Kj1mPTDp4HRTMDrIuo=;
-	b=omjTgDdKwLdDO8Gjmar+DCjAbGzbRdv210I9X48O+TXFnf9244C5fF9mE6dhM8gqLRT7
-	 0pOebZVnJBOXtRb4tehTpPSK9diqH3wvl2ZM32EQ73tjFRw+xHElb0TgcRW0NAosawxy4
-	 P+gw0ZseYtVp2swTrpi856e/AzP6rhT8qViYmDXdImEr9O/hx6osloohuZ28aJNl6atu6
-	 hEEMt9JsNM5BA/3tA5GucvjuFdXPOXjjopSLidOZ7lGv3oVNGTKIniDrvU+LhNDdlI+qE
-	 9Uj7R87ncmLkSF2gbSYW2tJu03Ul7US2CB+/18rgJSR1gdVrydMWLqrEbG9bSBISrPw==
+	bh=Rs3Ga1m6Sj/bnitLr10yl0lKuxqh6pfGDonk91KTar0=;
+	b=Sm9Qt8UyB9vYsPU9ddrEhw4MQZpbRh6HOj+XYfr2T+iVWNXgFJsvTs7AetKBLjmf4IZ9
+	 cEJ1d241G+/INVftX/kh9LrdAKbvIGnsymTY8NguhS3ShScEeY5li4cUvD6BtWxU2u9EL
+	 kR0aUgdVHqYbSwT+4ouMW0hRfUxbC09xMPpcJJo5zEjL08S8ixNf0NWBUeYERTQtdy/Io
+	 TQlruWTMQktde2g8B6RzeVBJOSRorNQokvkrB1afqa3gNwY1fBvOnBff0p5CEsRjWCAqQ
+	 dmr4msTdpkK4hVUnJSDvaYRDKMGlevWlmj/pG3/ryAdGEL6Rk1uqFmDjIVzwEPdiBYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zChuXh0b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ybGHU3j8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6160E606A322;
-	Fri,  4 Dec 2026 11:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDBE606A322;
+	Fri,  4 Dec 2026 11:27:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zChuXh0b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9345F1F000C2;
-	Fri,  4 Dec 2026 11:27:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ybGHU3j8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9A181F000CE;
+	Fri,  4 Dec 2026 11:27:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383663;
-	bh=iBKbDbhQvwU4dNBLoJiNkVHY/Kj1mPTDp4HRTMDrIuo=;
+	s=korg; t=1796383665;
+	bh=Rs3Ga1m6Sj/bnitLr10yl0lKuxqh6pfGDonk91KTar0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zChuXh0bk3lAPTVFYpwCf2odV8+BCtLFXzOD2IAfEdLxE0CwrMpVZzZcYLauXEmW6
-	 lafFleCLWTVvIzP+KhucZKI1hF8O8DqktboFP4wAU6wfWiMcvGYg7IK3IvG9Tdqv6s
-	 qoSO8KTzBPoGCg0ka02uvR7oH222WNGwaYcStxG8=
+	b=ybGHU3j8AycbdT41ARN1Y5pHZ/qz4Ih12VudodqoDO5uHp3gu7a//iaSy85V/0HP8
+	 jqQwUxRyJEfiAUHLM5OvJrJ0PmLDYxKAaNe8N2CvsVzVTOBVundSdYz66wksF7XkAA
+	 j2oTrLzyHqbgoCZ2YZgYZcnpn8huqZV07GzFQ3X0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linus Walleij <linusw@kernel.org>,
-	Sahaj Chaudhari <sahaj123.sc@gmail.com>,
+	Rosen Penev <rosenp@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 317/555] gpio: davinci: use controller-specific MMIO for BINTEN
-Date: Fri,  4 Dec 2026 19:06:00 +0900
-Message-ID: <20261204100621.631324393@linuxfoundation.org>
+Subject: [PATCH 6.12 318/555] gpio: mvebu: validate ngpios before use
+Date: Fri,  4 Dec 2026 19:06:01 +0900
+Message-ID: <20261204100621.678826859@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,56 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sahaj Chaudhari <sahaj123.sc@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit a142f1c5de4b9c03910cc304a26fbbdef69ca422 ]
+[ Upstream commit 62a41997c1553b723a7a333c0246d0646ebd2c95 ]
 
-The file-global gpio_base can be overwritten when probes for multiple
-DaVinci GPIO controllers overlap. The later IRQ setup can then write the
-BINTEN register of a different controller.
+If ngpios is read as 0 from device tree, it is passed via
+irq_alloc_domain_generic_chips() as irqs_per_chip, which leads to a
+division by zero in DIV_ROUND_UP(d->revmap_size, irqs_per_chip).
+Reject ngpios == 0 early.
 
-Derive the BINTEN address from the current controller's mapped bank
-instead of shared global state.
+Also reject higher than 32, which is the limit.
 
-Fixes: 118150f22d6b ("gpio: davinci: move to platform device")
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Sahaj Chaudhari <sahaj123.sc@gmail.com>
-Link: https://patch.msgid.link/20261124121500.2cd5cbf30f89-2-sahaj123.sc@gmail.com
+Fixes: fefe7b0923459 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261126002650.603321-1-rosenp@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-davinci.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
-index 1a09e394f41ba..5137b6fcc6403 100644
---- a/drivers/gpio/gpio-davinci.c
-+++ b/drivers/gpio/gpio-davinci.c
-@@ -42,7 +42,6 @@ typedef struct irq_chip *(*gpio_get_irq_chip_cb_t)(unsigned int irq);
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 4b482d116d04c..7a76f62a51ea6 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1191,6 +1191,9 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 		return -ENODEV;
+ 	}
  
- #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
- 
--static void __iomem *gpio_base;
- static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
- 
- struct davinci_gpio_irq_data {
-@@ -158,6 +157,7 @@ static int davinci_gpio_probe(struct platform_device *pdev)
- 	unsigned int ngpio, nbank, nirq, gpio_unbanked;
- 	struct davinci_gpio_controller *chips;
- 	struct device *dev = &pdev->dev;
-+	void __iomem *gpio_base;
- 
- 	/*
- 	 * The gpio banks conceptually expose a segmented bitmap,
-@@ -570,7 +570,7 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
- 	 * BINTEN -- per-bank interrupt enable. genirq would also let these
- 	 * bits be set/cleared dynamically.
- 	 */
--	writel_relaxed(binten, gpio_base + BINTEN);
-+	writel_relaxed(binten, chips->regs[0] - offset_array[0] + BINTEN);
- 
- 	return 0;
- }
++	if (ngpios == 0 || ngpios > MVEBU_MAX_GPIO_PER_BANK)
++		return dev_err_probe(&pdev->dev, -EINVAL, "ngpios must be between 1 and 32\n");
++
+ 	id = of_alias_get_id(pdev->dev.of_node, "gpio");
+ 	if (id < 0) {
+ 		dev_err(&pdev->dev, "Couldn't get OF id\n");
 -- 
 2.53.0
 
