@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381004;
-	b=2VGrtthB7Mlb4gFVlCPqxvSFpcK1hTmFFHyvGz3iBRu3Db+tPEpkwg1MbZ2mvjuuUJsR
-	 XTh9apOtL4Q3g8XSZFO+tGoVc7LdB+S1Of7lpdLbCOvoJLOc9hxjnZkQr/lnAyf5jovOV
-	 1WEhGsXMAwG0nH7KL5Jnhlc1TyUxW9UDoz7UN2G63NGfmYdGS4lWFvHLRj2fgLyXRmP+O
-	 4zGO9zr9CA+R3EZpdRpRYn6DcSt6XU/c4owmTBO3cvI971auKPdS8ypCukJ9FMHpaIC54
-	 VCFwyvaBGFRloKyXWOKq3vJQNAYwJ77F7Zm7d4um+EQUx6OsxTB+RDlAr1+JYIOOtMw==
+	t=1796381006;
+	b=ek4tOGJqa8CLZ8N7eoCxgjh3xNMEpBOamdJLwrcoQakXpMgbnHxQJIo6UQBrx68A1xsn
+	 yBc8MrhnL17XsXPB87OfUreQFfscRyFnuqMs5pp15gcd+zoE5TSDulcQiVvfbhRrb81Dz
+	 N6jU0bLyjzb120Fy2uWsP++rDN3y6RAthWXvtag/ZWoEcObVVGpgzrn0SZL2tPhHORGNh
+	 vRqt8Uphc4UUjdqQOinzwEsAwsSxFxYnxkRhAB6zllEaLg16QI1148kpJvERVRI7c1kkk
+	 V4dv+xFEWbYipd56SoENHoi41WezgkNwoFh8RX0F8nC8hm4cGRLpuyBvXidvMxTDtLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381006;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JXmQf3ReZPX0kq0zrk2bhLJlU7GyDQtS271vZiupn9Y=;
-	b=v0bqA3Zd/TopCmqPVVHkJJJuQnGwSbUSSbNAlfmfKNyZFW09Q2riaThtCEyEJz8PsFlj
-	 CyIc4QvgMwydoUNNn6/uPuPBVo0laZbRPN53HEqMd2WVFXJQHTsKrChCJXeXAkqG2ILix
-	 aeX7kHtaYOF6foapFtgwXgCmIrOmZWY/7Sbw9fXcg8JZTJlKfiZ2XvqOlhOUoSw+TqufD
-	 qiK6oicSrcv6rrfDgwvUzePNBGhe1vILZh75qzrGfaGkEa0kIKwDnsEPYjZMOeJSua4ff
-	 dsowsac4XzlzGfurmm4k4hK9nAmgW6fl+jA+pUqwin7QCYisevVYDyfqKfjWyVyaFtQ==
+	bh=zgccoY+6LIkeMGkT0RUn7Bu44uJmdVbeyKAymlH2/bY=;
+	b=GSlrEMuz5tBAzFwr3uDH8SFYj33pRruVR/RKnfftDwV3Pa77/jixUK1cL/G0vNtJpJYA
+	 4QfprafpB0Qz7YgFuhZSVqYVdBbE7Keg9pyCUyKqF0wEjxOr9yzahPnhIrkY0ngiSpKY7
+	 cQGSbUdnQiwxO1R+I/IcW0c2ZEx9gLs2Y7Ynx75+4gIKtu/5RSnBTWQAKvRWqY8R4bLJK
+	 clN9HVTcUMn4IH7GzlNGOEtYDhSDKTAm3z5FXkPZiv9E/QrEdEhj0PBdYS0AjzcQ2hnSd
+	 2/9x99ClO68ZpRszIV5DnJo+5DjdxNEDDf62zOg/kdomKvDV8OUl4FLwkWvpGI1QiiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zsl5nsI1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Br7QDAyI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0831F606A32C;
-	Fri,  4 Dec 2026 10:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5632B606A32F;
+	Fri,  4 Dec 2026 10:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zsl5nsI1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793471F00934;
-	Fri,  4 Dec 2026 10:43:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Br7QDAyI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEAB61F0092C;
+	Fri,  4 Dec 2026 10:43:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381003;
-	bh=JXmQf3ReZPX0kq0zrk2bhLJlU7GyDQtS271vZiupn9Y=;
+	s=korg; t=1796381006;
+	bh=zgccoY+6LIkeMGkT0RUn7Bu44uJmdVbeyKAymlH2/bY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zsl5nsI1PPIX43LlH4j6Q4oXU0PfDdPp3lsUPoDomT1ITKU0/3CQE8TfTnibepEin
-	 +/6o4Z3ACuTUiGK0j6e/5+jxLgb57tddyJ1d5fn9+D8fPXdlZQR9Lt5iS1WHWRCfag
-	 KwWRurNQo2TSR2hj2Q/xdlzzPf4yg8i/ZBdrubQM=
+	b=Br7QDAyIILT8LNvbFCoGDNbAURI1B9viYX/1obo9z6P+7634vhGzpfyE/xBv1OmI1
+	 2by3NtH5gvViMY9Pl9j7XxrD2rBumyYLf9TMwaw32fiZsfRfcLhokU4sa++gjRuZQr
+	 qcwTFx9Bpd2Lq6GadIuJiTCYE+EIQnwVaWJgokYw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Thomas Huth <thuth@redhat.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 7.3 515/742] lib/crc: Dont include <linux/types.h> in NEON intrinsics code
-Date: Fri,  4 Dec 2026 19:06:19 +0900
-Message-ID: <20261204100648.834534497@linuxfoundation.org>
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 7.3 516/742] mac802154: llsec: reject secured frames with security level 0
+Date: Fri,  4 Dec 2026 19:06:20 +0900
+Message-ID: <20261204100648.862747977@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,67 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-commit ff049836f05f5e46f702858a7cb949998e85a310 upstream.
+commit 3e8c853c959e9637ed66ae1e55e0d3bb97372cc5 upstream.
 
-The kernel's definitions of uint64_t and int64_t in <linux/types.h> are based
-on [unsigned] long long, whereas the ones provided by <stdint.h>, which is
-included by <arm_neon.h>, are based on [unsigned] long on arm64. On 32-bit ARM,
-a similar mismatch exists for intptr_t.
+mac802154_llsec_decrypt() handles every received frame that has the
+Security Enabled bit set.  The security level is taken from the
+auxiliary security header of the frame and is not required to be
+non-zero.  The only check that looks at level 0 rejects the frame only
+if level 0 is not allowed by the matching seclevel entry, the entry has
+device_override set and the device is not seclevel_exempt:
 
-Including both into the same compilation unit currently only works because
-asm/neon-intrinsics.h overrides the predefined macros that the compiler's
-freestanding <stdint.h> uses to define these types. In order to be able to get
-rid of those overrides, stop including <linux/types.h> into the CRC64 NEON
-intrinsics code.
+	if (!(seclevel.sec_levels & BIT(hdr.sec.level)) &&
+	    (hdr.sec.level == 0 && seclevel.device_override &&
+	     !dev->dev.seclevel_exempt)) {
 
-Instead, use <stddef.h> for the definition of size_t, and rely on
-<asm/neon-intrinsics.h> to provide the u8 and u64 types used in the prototype
-of crc64_nvme_neon(), which is shared with code that does include
-<linux/types.h>. Use uint64_t for the arrays of constants that are passed to
-vld1q_u64(), so that they match its prototype regardless of how uint64_t is
-defined.
+Otherwise the frame reaches llsec_do_decrypt(), which sends every level
+other than IEEE802154_SCF_SECLEVEL_ENC to llsec_do_decrypt_auth().
+There ieee802154_sechdr_authtag_len() returns 0 for level 0 and
 
-No change in generated code.
+	req = aead_request_alloc(llsec_tfm_by_len(key, authlen), GFP_ATOMIC);
 
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Reviewed-by: Thomas Huth <thuth@redhat.com>
-Tested-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+looks for a transform with an authentication tag size of 0.  The key
+only has transforms for tag sizes 4, 8 and 16, so llsec_tfm_by_len()
+runs into its BUG().
+
+The frame is not authenticated at that point.  A station in radio range
+can crash a node that has llsec enabled if it sends a frame that matches
+a configured key entry and a device table entry (source address, key id
+mode and key id are sent in the clear and can be observed), uses a frame
+type that has a seclevel entry and carries a frame counter that is not
+lower than the stored one.  No key material is needed.  The frame
+counter of that device is also updated before the BUG() is reached.
+
+A frame with the Security Enabled bit set and security level 0 carries
+no protection and cannot be processed by the incoming security
+procedure.  Reject it before any key or device state is looked up.  The
+transmit side already leaves such frames alone in
+mac802154_llsec_encrypt().
+
+Found by LLM-assisted source review.
+
+Fixes: 4c14a2fb5d14 ("mac802154: add llsec decryption method")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://patch.msgid.link/20261110-llsec-seclevel-none-v1-1-06ef143e467f@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- lib/crc/crc64-neon.c |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ net/mac802154/llsec.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/lib/crc/crc64-neon.c
-+++ b/lib/crc/crc64-neon.c
-@@ -3,7 +3,7 @@
-  * Accelerated CRC64 (NVMe) using ARM NEON C intrinsics
-  */
+--- a/net/mac802154/llsec.c
++++ b/net/mac802154/llsec.c
+@@ -1019,6 +1019,8 @@ int mac802154_llsec_decrypt(struct mac80
+ 		return 0;
+ 	if (hdr.fc.version == 0)
+ 		return -EINVAL;
++	if (hdr.sec.level == IEEE802154_SCF_SECLEVEL_NONE)
++		return -EINVAL;
  
--#include <linux/types.h>
-+#include <stddef.h>
- #include <asm/neon-intrinsics.h>
- 
- #include "crc64-neon.h"
-@@ -11,11 +11,11 @@
- u64 crc64_nvme_neon(u64 crc, const u8 *p, size_t len);
- 
- /* x^191 mod G, x^127 mod G */
--static const u64 fold_consts_val[2] = { 0xeadc41fd2ba3d420ULL,
--					0x21e9761e252621acULL };
-+static const uint64_t fold_consts_val[2] = { 0xeadc41fd2ba3d420ULL,
-+					     0x21e9761e252621acULL };
- /* floor(x^127 / G), (G - x^64) / x */
--static const u64 bconsts_val[2] = { 0x27ecfa329aef9f77ULL,
--				    0x34d926535897936aULL };
-+static const uint64_t bconsts_val[2] = { 0x27ecfa329aef9f77ULL,
-+					 0x34d926535897936aULL };
- 
- u64 crc64_nvme_neon(u64 crc, const u8 *p, size_t len)
- {
+ 	read_lock_bh(&sec->lock);
+ 	if (!sec->params.enabled) {
 
 
