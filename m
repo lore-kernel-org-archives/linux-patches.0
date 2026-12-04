@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381545;
-	b=YdWjZQBSwFwuvwg7C1Ggcwzq/xuZ3gslyTU7zPt7S45KWLSGedT9ePeFw7buPJ3JJSlI
-	 WULrmMTER2lgk6dcBvusVfuE8ZxjqnzSttmeeQwAi1/zHJP2yQTG/cW8GR+XjK7iFza7L
-	 NSWqiILB1ot2ajwxTZ2k3JSUjzFvfdL9Fh45msB5Gs12Hc/xpuntmQUk7BCOksrFfV5xC
-	 GkZ1wDebwBh038dBeGmgEb07MX/FhzT5QXF5a8gRdeOgBhw1b5X6kujudZ2K1FkoGcJYX
-	 K93u+yJ1QID1toApYHwXaQjzyM3ZIVjgIhLXG691BViNnfvG2Pi24L98/Y1DoKxzqTw==
+	t=1796381547;
+	b=ZvgFYfAGcIvGK9vbtonR6qhd4qoi4zxK7i9yRcEZAZ+HvARnJqS+bdjbK489jF79M3cZ
+	 b3cKagYUKSZrScm5tqlot2HuTTqmgiNscmQkvlrCy76oHk592WOhFr8JqBE97GY1UzI2b
+	 HlmkTHxa0YFnYiYNCUXD642e+wksRgF3gwPsHADIRchLhBVmKiirdDu6UZYrzrRp5d9Fx
+	 1uxxzrjlXoaLUKFH1l2aXXj7D3qv2ZaQg5AbLYxD+8ixxnyftYszvzryQqKc59Tv0Uiqq
+	 pKLvfW4jgc09yLnJRnRomzWPt9QaoI089/+zDT12+teAhLqTNRE2ubePtq3ckyp0l3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381547;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QSGbb52nXy7DKGlWaAyx22Nx8lkRoC38WbRJBGwVQGI=;
-	b=5VkCmJ00ELJDthBZzIlit/43NI7ZMy5kGoNRApD/QhpjY8LQUVrae8bfsOJBkEiZcXPf
-	 HQJNv8gNeuOhOLTQGz5Lv7K9tSQSGBfvWIFalEznMPhHc5dfQL0uBS2E0I11aQ87IkcFs
-	 E7F4dsCBFhph0/XROVX/tszxcjXM//oNmXK5m2rnAqU3N1ymLcAYqjoE0avl937CLUdon
-	 yKKzJm3PGK1sf7uNiJ1o1TY5e67B6aAqa37wE4Pu0+B2SnunXfjEEYNE1mJve13GauHMc
-	 aj2NFwAq7B/BiMPOYJIHhP6rLuhR68QTfkALdmGZdLiJnVa+TIYQqRz1CxNYMPbFDHg==
+	bh=B3cY4Ba6VXdabpG5Xdu7ZAWFnNi6+rvFGGGa6XxFKAc=;
+	b=I5Z8jjBXLD4Fs1Xivq1gARM8oeqSh7NHO7tPC1yIAZIzgyPRDe7VlzzSLfz5NW4dHhNR
+	 bDtP9W7VFik9Q94IJD83OgMOmvB2e4q6iUsrT4ECh7ynTZeMbvmzXZV8TyiZS84AoOqn1
+	 MENoj+vBu8Tvnn54PDnIIohpqodkO29dxubk/wdWnkpi9ewlhMVQMsIYWPBYr/+EmSGXq
+	 7swJqBPBqapMhzd10w5siZBxjjyD30GD+Ylbq8B9vJUlTlrq/ionk7DoqLMW4Vj9bl5X5
+	 /SHmHJZHO2M7csF6I32r19FAxnazP3g+usHiawMuo0hWKzrzvbdNLDP1YQ7+FYTPmug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OgyZhBes;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaNoFxBL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4775606A682;
-	Fri,  4 Dec 2026 10:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B97606A322;
+	Fri,  4 Dec 2026 10:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OgyZhBes
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4DF1F000CE;
-	Fri,  4 Dec 2026 10:52:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaNoFxBL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547621F000C2;
+	Fri,  4 Dec 2026 10:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381545;
-	bh=QSGbb52nXy7DKGlWaAyx22Nx8lkRoC38WbRJBGwVQGI=;
+	s=korg; t=1796381547;
+	bh=B3cY4Ba6VXdabpG5Xdu7ZAWFnNi6+rvFGGGa6XxFKAc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OgyZhBesQNFrMan/8OYUxyoEUTXvQ+JVCqlZTQ31PinJn94b2yLMCLDU8WxaXlThq
-	 Tt6MYuQbSCViiPdXTtGIomJbzH6rKVK90FjZIFiSRyF94fEY6y+wr7A3C6q+uejxZN
-	 kY2DVHKlDmVbCHeupKZCdkN6WU3AyiGUZINpPgjs=
+	b=SaNoFxBLmEh9hntZhMm6zRqI9pHOqCSayLwNe4i15q3wP8kUHb8zxLielmnwW+768
+	 csIIP6iT35YEsroRJpEqc1ow8MfHU5RRziB4g/o+DLBELpsglRImrPG548oCNGUuXK
+	 B0dQjTNhZWOJr37pO4FaH9cKorvynmY+IfLxn2hI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 063/703] mm/page_alloc: retry allocations that raced with a zonelist rebuild
-Date: Fri,  4 Dec 2026 18:59:22 +0900
-Message-ID: <20261204100629.373998184@linuxfoundation.org>
+Subject: [PATCH 6.18 072/703] Bluetooth: L2CAP: Only accept LE responses to outstanding requests
+Date: Fri,  4 Dec 2026 18:59:31 +0900
+Message-ID: <20261204100629.639377916@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,184 +68,207 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gregory Price (Meta) <gourry@gourry.net>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-[ Upstream commit bcfc8286f0cd5a74c827d502f9f1ad408d7eff30 ]
+[ Upstream commit f50b32aa233d4687af2d241ddcb572da969e8989 ]
 
-Onlining the first block of a zone rebuilds every zonelist in place,
-shifting the slots after the new zone.  The iterator approves a slot,
-then the allocator loads the zone from it, so a GFP_KERNEL request can
-land in ZONE_MOVABLE and a nodemask request on a node outside its mask:
+The LE and ECRED response handlers match channels by identifier without
+checking whether they sent the request. An incoming channel stores the
+identifier chosen by the peer, so an unsolicited response can bypass
+deferred setup, delete an established channel, or leave an unaccepted
+socket and channel allocated after l2cap_chan_del().
 
-  CPU 0                             CPU 1
-  prepare_alloc_pages()
-    first_zones_zonelist(nodemask {1})
-      slot 0 (NORMAL1) approved
-                                    online_pages()
-                                      build_all_zonelists()
-                                        [NORMAL1, NORMAL2, ...]
-                                        -> [MOVABLE1, NORMAL1, ...]
-  get_page_from_freelist()
-    zone = zonelist_zone(slot 0)    /* MOVABLE1 */
-    allocates from MOVABLE1
+Extend the BR/EDR lookup from commit a518b9a9ef6e ("Bluetooth: L2CAP:
+Only accept connection responses to outstanding requests") to LE.
+Require the matching connect-request flag and add a reconfigure-request
+flag. Check reconfigure identifiers under the channel lock, since
+BT_RCVMTU can replace a request without the connection lock. Match all
+members of a rejected ECRED request, which share one identifier.
 
-zonelist_update_seq detects the rebuild, but only the slowpath's failure
-exits check it.
+A reconfigure request can outlive close(). Complete it even in
+BT_DISCONN, and call the close callback after deletion to release an
+orphaned socket. Otherwise deletion cancels the timer and removes the
+channel before the disconnect response or the channel timeout can close
+it.
 
-Check it whenever an allocation succeeds too, and if it changed, free
-the page and retry, as the memcg charge failure path does.  Eligible
-pages are dropped as well: zonelists only change when memory comes or
-goes, and a retry is simpler than rechecking the page.
+AI assistance was used.
 
-Freeing the page does not undo a block the allocation claimed.  A
-GFP_KERNEL request that lands in a fresh ZONE_MOVABLE converts a free
-block to MIGRATE_UNMOVABLE, which stays until the zone's movable free
-list runs out and a movable allocation takes it back.
-
-The fast and bulk paths read the seqlock's raw seqcount without waiting:
-an ALLOC_NOLOCK caller can be an NMI that interrupted the writer, and on
-PREEMPT_RT the seqlock accessor takes the spinlock.  A sample taken
-mid-write costs a retry, or NULL under ALLOC_NOLOCK.
-check_retry_zonelist() returns 0 when compiled out, so a backport
-without the hot-add change stays harmless.
-
-Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Link: https://patch.msgid.link/20261101021340.2251928-9-gourry@gourry.net
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-[ sashal: Added a matching zonelist-cookie check to the separate nolock allocation function (freeing with the trylock flag and returning NULL), and used the non-nolock free flag in the regular path. ]
+Fixes: f1496dee9cbd ("Bluetooth: Add initial code for LE L2CAP Connect Request")
+Fixes: 71fb419724fa ("Bluetooth: Fix handling of L2CAP Command Reject over LE")
+Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
+Cc: <stable@vger.kernel.org> # 5.7.x: a518b9a9ef6e: Bluetooth: L2CAP: Only accept connection responses to outstanding requests
+Cc: <stable@vger.kernel.org> # 5.7.x
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Dropped the __must_hold(&conn->lock) annotations and lockdep_assert_held() calls, and adjusted context in the l2cap_chan_lock and hold lines, because the older tree lacks them. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 39 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 38 insertions(+), 1 deletion(-)
+ include/net/bluetooth/l2cap.h |  1 +
+ net/bluetooth/l2cap_core.c    | 78 +++++++++++++++++------------------
+ 2 files changed, 40 insertions(+), 39 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 7c10d42e31d8f..2039fe1abfe15 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -4450,12 +4450,25 @@ static unsigned int zonelist_iter_begin(void)
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index d56db97d45c5d..89b8af8d3e0a7 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -752,6 +752,7 @@ enum {
+ 	FLAG_DEFER_SETUP,
+ 	FLAG_LE_CONN_REQ_SENT,
+ 	FLAG_ECRED_CONN_REQ_SENT,
++	FLAG_ECRED_RECONF_REQ_SENT,
+ 	FLAG_PENDING_SECURITY,
+ 	FLAG_HOLD_HCI_CONN,
+ 	FLAG_DEL,
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index eef49a65084b4..d03a20b87287b 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -149,23 +149,12 @@ static struct l2cap_chan *l2cap_get_chan_by_dcid(struct l2cap_conn *conn,
+ 	return c;
+ }
+ 
+-static struct l2cap_chan *__l2cap_get_chan_by_ident(struct l2cap_conn *conn,
+-						    u8 ident)
+-{
+-	struct l2cap_chan *c;
+-
+-	list_for_each_entry(c, &conn->chan_l, list) {
+-		if (c->ident == ident)
+-			return c;
+-	}
+-	return NULL;
+-}
+-
+ /* Our connection request has been sent and is still outstanding */
+ static bool l2cap_chan_connect_pending(struct l2cap_chan *chan)
+ {
+ 	return chan->state == BT_CONNECT &&
+-	       test_bit(CONF_CONNECT_PEND, &chan->conf_state);
++	       (test_bit(CONF_CONNECT_PEND, &chan->conf_state) ||
++		test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags));
+ }
+ 
+ /* Other channels may hold the same ident for a response they still have
+@@ -177,7 +166,7 @@ static struct l2cap_chan *__l2cap_get_connect_chan_by_ident(struct l2cap_conn *c
+ 	struct l2cap_chan *c;
+ 
+ 	list_for_each_entry(c, &conn->chan_l, list) {
+-		if (c->ident == ident && l2cap_chan_connect_pending(c))
++		if (l2cap_chan_connect_pending(c) && c->ident == ident)
+ 			return c;
+ 	}
+ 	return NULL;
+@@ -4919,7 +4908,7 @@ static int l2cap_le_connect_rsp(struct l2cap_conn *conn,
+ 	BT_DBG("dcid 0x%4.4x mtu %u mps %u credits %u result 0x%2.2x",
+ 	       dcid, mtu, mps, credits, result);
+ 
+-	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
++	chan = __l2cap_get_connect_chan_by_ident(conn, cmd->ident);
+ 	if (!chan)
+ 		return -EBADSLT;
+ 
+@@ -5454,9 +5443,10 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
+ 		struct l2cap_chan *orig;
+ 		u16 dcid;
+ 
+-		if (chan->ident != cmd->ident ||
++		if (chan->state != BT_CONNECT ||
+ 		    chan->mode != L2CAP_MODE_EXT_FLOWCTL ||
+-		    chan->state == BT_CONNECTED)
++		    !test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags) ||
++		    chan->ident != cmd->ident)
+ 			continue;
+ 
+ 		l2cap_chan_hold(chan);
+@@ -5671,23 +5661,24 @@ static inline int l2cap_ecred_reconf_rsp(struct l2cap_conn *conn,
+ 
+ 	BT_DBG("result 0x%4.4x", result);
+ 
+-	if (!result) {
+-		list_for_each_entry(chan, &conn->chan_l, list) {
+-			if (chan->ident == cmd->ident)
+-				chan->ident = 0;
+-		}
+-		return 0;
+-	}
+-
+ 	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
+-		if (chan->ident != cmd->ident)
++		/* Reconfiguration updates ident with only chan->lock held. */
++		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
+ 			continue;
+ 
+ 		if (!l2cap_chan_hold_unless_zero(chan))
+ 			continue;
+ 		l2cap_chan_lock(chan);
+ 
+-		l2cap_chan_del(chan, ECONNRESET);
++		if (chan->ident == cmd->ident &&
++		    test_and_clear_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags)) {
++			if (result) {
++				l2cap_chan_del(chan, ECONNRESET);
++				chan->ops->close(chan);
++			} else {
++				chan->ident = 0;
++			}
++		}
+ 
+ 		l2cap_chan_unlock(chan);
+ 		l2cap_chan_put(chan);
+@@ -5701,25 +5692,33 @@ static inline int l2cap_le_command_rej(struct l2cap_conn *conn,
+ 				       u8 *data)
+ {
+ 	struct l2cap_cmd_rej_unk *rej = (struct l2cap_cmd_rej_unk *) data;
+-	struct l2cap_chan *chan;
++	struct l2cap_chan *chan, *tmp;
+ 
+ 	if (cmd_len < sizeof(*rej))
+ 		return -EPROTO;
+ 
+-	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
+-	if (!chan)
+-		goto done;
++	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
++		/* Reconfiguration updates ident with only chan->lock held. */
++		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
++			continue;
+ 
+-	chan = l2cap_chan_hold_unless_zero(chan);
+-	if (!chan)
+-		goto done;
++		if (!l2cap_chan_hold_unless_zero(chan))
++			continue;
+ 
+-	l2cap_chan_lock(chan);
+-	l2cap_chan_del(chan, ECONNREFUSED);
+-	l2cap_chan_unlock(chan);
+-	l2cap_chan_put(chan);
++		l2cap_chan_lock(chan);
++		if (chan->ident == cmd->ident &&
++		    ((chan->state == BT_CONNECT &&
++		      (test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags) ||
++		       test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags))) ||
++		     test_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags))) {
++			l2cap_chan_del(chan, ECONNREFUSED);
++			chan->ops->close(chan);
++		}
++
++		l2cap_chan_unlock(chan);
++		l2cap_chan_put(chan);
++	}
+ 
+-done:
  	return 0;
  }
  
-+/*
-+ * Never wait for the writer, which an ALLOC_NOLOCK caller in NMI may have
-+ * interrupted. Read the raw seqcount: on PREEMPT_RT the seqlock accessor takes
-+ * the spinlock while a write is in progress.
-+ */
-+static unsigned int zonelist_iter_sample(void)
-+{
-+	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
-+		return raw_seqcount_begin(&zonelist_update_seq.seqcount.seqcount);
-+
-+	return 0;
-+}
-+
- static unsigned int check_retry_zonelist(unsigned int seq)
- {
- 	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
- 		return read_seqretry(&zonelist_update_seq, seq);
+@@ -7558,6 +7557,7 @@ static void l2cap_ecred_reconfigure(struct l2cap_chan *chan)
+ 	pdu->scid[0] = cpu_to_le16(chan->scid);
  
--	return seq;
-+	return 0;
- }
+ 	chan->ident = l2cap_get_ident(conn);
++	set_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags);
  
- /* Perform direct synchronous page reclaim */
-@@ -5124,6 +5137,12 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- 	warn_alloc(gfp_mask, ac->nodemask,
- 			"page allocation failure: order:%u", order);
- got_pg:
-+	/* A rebuild during the walk may have handed out an ineligible zone. */
-+	if (page && check_retry_zonelist(zonelist_iter_cookie)) {
-+		__free_frozen_pages(page, order, FPI_NONE);
-+		page = NULL;
-+		goto restart;
-+	}
- 	return page;
- }
- 
-@@ -5205,6 +5224,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	struct alloc_context ac;
- 	gfp_t alloc_gfp;
- 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
-+	unsigned int zonelist_iter_cookie;
- 	int nr_populated = 0, nr_account = 0;
- 
- 	/*
-@@ -5245,6 +5265,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
- 	gfp &= gfp_allowed_mask;
- 	alloc_gfp = gfp;
-+	zonelist_iter_cookie = zonelist_iter_sample();
- 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &alloc_gfp, &alloc_flags))
- 		goto out;
- 	gfp = alloc_gfp;
-@@ -5295,6 +5316,10 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	if (unlikely(!zone))
- 		goto failed;
- 
-+	/* The zone was chosen from a zonelist that a rebuild may have changed. */
-+	if (unlikely(check_retry_zonelist(zonelist_iter_cookie)))
-+		goto failed;
-+
- 	/* spin_trylock may fail due to a parallel drain or IRQ reentrancy. */
- 	pcp_trylock_prepare(UP_flags);
- 	pcp = pcp_spin_trylock(zone->per_cpu_pageset);
-@@ -5358,6 +5383,7 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
- 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
- 	gfp_t alloc_gfp; /* The gfp_t that was actually used for allocation */
- 	struct alloc_context ac = { };
-+	unsigned int zonelist_iter_cookie;
- 
- 	/*
- 	 * There are several places where we assume that the order value is sane
-@@ -5376,6 +5402,7 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
- 	 */
- 	gfp = current_gfp_context(gfp);
- 	alloc_gfp = gfp;
-+	zonelist_iter_cookie = zonelist_iter_sample();
- 	if (!prepare_alloc_pages(gfp, order, preferred_nid, nodemask, &ac,
- 			&alloc_gfp, &alloc_flags))
- 		return NULL;
-@@ -5389,6 +5416,10 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
- 
- 	/* First allocation attempt */
- 	page = get_page_from_freelist(alloc_gfp, order, alloc_flags, &ac);
-+	if (likely(page) && unlikely(check_retry_zonelist(zonelist_iter_cookie))) {
-+		__free_frozen_pages(page, order, FPI_NONE);
-+		page = NULL;
-+	}
- 	if (likely(page))
- 		goto out;
- 
-@@ -7789,6 +7820,7 @@ struct page *alloc_frozen_pages_nolock_noprof(gfp_t gfp_flags, int nid, unsigned
- 			| gfp_flags;
- 	unsigned int alloc_flags = ALLOC_TRYLOCK;
- 	struct alloc_context ac = { };
-+	unsigned int zonelist_iter_cookie;
- 	struct page *page;
- 
- 	VM_WARN_ON_ONCE(gfp_flags & ~__GFP_ACCOUNT);
-@@ -7820,6 +7852,7 @@ struct page *alloc_frozen_pages_nolock_noprof(gfp_t gfp_flags, int nid, unsigned
- 	if (nid == NUMA_NO_NODE)
- 		nid = numa_node_id();
- 
-+	zonelist_iter_cookie = zonelist_iter_sample();
- 	prepare_alloc_pages(alloc_gfp, order, nid, NULL, &ac,
- 			    &alloc_gfp, &alloc_flags);
- 
-@@ -7828,6 +7861,10 @@ struct page *alloc_frozen_pages_nolock_noprof(gfp_t gfp_flags, int nid, unsigned
- 	 * If it's empty attempt to spin_trylock zone->lock.
- 	 */
- 	page = get_page_from_freelist(alloc_gfp, order, alloc_flags, &ac);
-+	if (page && unlikely(check_retry_zonelist(zonelist_iter_cookie))) {
-+		__free_frozen_pages(page, order, FPI_TRYLOCK);
-+		page = NULL;
-+	}
- 
- 	/* Unlike regular alloc_pages() there is no __alloc_pages_slowpath(). */
- 
+ 	l2cap_send_cmd(conn, chan->ident, L2CAP_ECRED_RECONF_REQ,
+ 		       struct_size(pdu, scid, 1), pdu);
 -- 
 2.53.0
 
