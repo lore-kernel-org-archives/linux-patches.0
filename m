@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381819;
-	b=pXyQtSVJuvqpDMh4lQ6xjbX7dvccm+Ml/M2zgg+a/d1RDeBt8hYYj8NL2QE8PXb2RCoz
-	 UgwoTPAsZoZtBoUu/gsTXbsWtLmOldlf6K35dbAvaYGTJl15dI3PXjlmMVLoTEwMW12mT
-	 SD7a484cdzVrCwZZNHjV9Lv5/Xr1Gao4lnEBQ7FDHDDLFOqmOJ4VmtjePFeazBjGUnBXv
-	 40cgc2SQmCoLGnimwrhzWWAFA+MXbD/K/lNPUpVQXmrsM16nfM6Vh+4M8hmiRuns8DtWq
-	 HmRsOl/p7QJvoRSKlY9/+U9bmxqhTHLuEjq2lvHGcUFf+Du+OU53MSyVJFIxWoh5xzA==
+	t=1796381821;
+	b=hMLG/U/WK1uDf8dymnPo2WpMuOSE+e051zIbz2cr4NKn2ZhY1wRye45ejsBv4kB7LvSq
+	 pzWvFbyGYT5+0AZp1tYVRF+th2/Y9nKSJsktddUsd7QcngsWdj9L1v+GN8vB8JXkGuUqV
+	 CF7HD3ay3pHPwPyL/CLliC+HXI8NWOlbUvcBKsrd2vAqxceDllj8cu5aA3PFJr18ZPDM2
+	 cJsBY+c4eDQl24d8cT2vy1Yyp94RRqccCPtciN+WY11/saf/a0xYKydwql9U/IAdH5SmU
+	 9+k8xliasI9HawaeexuBjL7Ob9Bv2XQIIGFzEml5CGs8g+PJqjnehAtB58qorg7T7sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381821;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YQxfgovk4/c9qWrLTKq15lHBYApodsnsCvN5gZEHfe8=;
-	b=QJXOVB0/YNJv2GVdzCevte+R53N4/oC1knuCIKxbjP5yxWDepv854r4gg7ytg/MvpJhu
-	 adCy9R33qa0LF2OoRXJ6YUwHAWiPaun1tEso0RS2n+ojk67wrKdqPNBPx+1FhLzeWjEC8
-	 jVCkwf3r5OKCO7oeMxmoHllZ++C48nZMlaCiNde+m9G4PU24Z31tklWN2je2OiYIxNJZu
-	 Kg4B0i+oaCDn0nqGf2VkUOYlmzpCpydDyCBHckwy+FIz0IfcBd+OzUpg/gMHnCf8KMICd
-	 LLjs+D1R0ZDqmBaf2AquoWE4koCKRnTZ4hE73NAqBrWUxCZt7bUTjaGWtK83YK9hEkA==
+	bh=PISDHsU9jx9x+rWYi3NggVpNdCvRAqmByqrB6D6+1i0=;
+	b=U/EYynE2stt1J+TkIYKxICOnHblEhcinMdGuHMck7ShV7Q5Cl7jVUuF95hAPPSu5iFu+
+	 LElyW7RfO4PtPk7B0SfKIBnpcixqNOqAWkK1ndTCkhj/vkBhPRAqkhZbJPv83gqCG9xWN
+	 kTrNeYiq2kpJdZnS5AqeQvjRavuaNH1m3e+ITJ32iTJmOwqP1zPsOQ5GgtJID/YaAF1Kk
+	 CH5WRrq0E5+UqzSQg23haDk6jlB0LmZ9fF5ZPk1Ex2hlJwIBgYwOoLDoYjsRyDGpB66I7
+	 upPMHP03VyUad/sXG6x29stH1yeAe3UFJNStLQSkEk0daG23GTI7mQ1jgvpP0NIi7qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d2UWg+WO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2DLbIvNg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADF7606A322;
-	Fri,  4 Dec 2026 10:56:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5E3606A322;
+	Fri,  4 Dec 2026 10:57:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d2UWg+WO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B07621F00931;
-	Fri,  4 Dec 2026 10:56:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2DLbIvNg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 064CF1F000CE;
+	Fri,  4 Dec 2026 10:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381819;
-	bh=YQxfgovk4/c9qWrLTKq15lHBYApodsnsCvN5gZEHfe8=;
+	s=korg; t=1796381821;
+	bh=PISDHsU9jx9x+rWYi3NggVpNdCvRAqmByqrB6D6+1i0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d2UWg+WOG8KRHYJJhR8sDonxDO01v2nGwLllaCRj9jlEN7dQ8AJ1WDhkOmxovMb7Q
-	 n1d1NwMyxwuhnReBE4DlIgqMt4EylKmvXcR6DJWrrvZKuidCrMcKpCS7L1AbrSxSZ2
-	 ZqsZoNDu12OGUZ7OXtvD00RiQqew6P1PJXZpUMSY=
+	b=2DLbIvNgb8EcX84/Z+eEwRtf+YMEeGeVhL7og40HJ/wTDrvmxWzGHzvnwqYT06sav
+	 TN0dJjRvwh4MOs64nvP2jCJ5JYIipt11vlWQQf/bWRivqBILWMXLKgpwZbMreaIFs6
+	 crNmzRAjGC849GJEtdtZPxagIhU10Z4fCisisy/g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Laurence Oberman <loberman@redhat.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 146/703] scsi: ch: Remove the minor from ch_index_idr after device_destroy()
-Date: Fri,  4 Dec 2026 19:00:45 +0900
-Message-ID: <20261204100631.776772747@linuxfoundation.org>
+Subject: [PATCH 6.18 147/703] phy: rockchip: snps-pcie3: Raise the SRAM init timeout
+Date: Fri,  4 Dec 2026 19:00:46 +0900
+Message-ID: <20261204100631.804733719@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,55 +70,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
 
-[ Upstream commit 9f9e0b1e5399045982788a954d3461de894e40c7 ]
+[ Upstream commit 7c2a2268bd3ddf3b2c674ebb7557ae24c22309d7 ]
 
-ch_remove() removes the minor from ch_index_idr before device_destroy()
-removes the "sch<N>" device. A changer probed in between can get the same
-minor, and its device_create() fails:
+The SRAM initialization of the PCIe3 PHY may take longer than the 500us
+currently allowed, especially on a slow power-up such as at low
+temperature. In that case the driver reports
 
-  sysfs: cannot create duplicate filename '/class/scsi_changer/sch0'
-  ...
-  ch 1:0:0:0: ch0: device_create failed
+  lock failed 0x..., check input refclk and power supply
 
-The new changer is then not attached.
+even though the input refclk and power supply are fine.
 
-Replace the IDR entry with NULL instead, so that ch_open() still fails with
--ENXIO for the changer being removed, and remove the minor after
-device_destroy().
+Raise the timeout to 20ms and use a named constant for it, applied to
+both the RK3568 and RK3588 paths.
 
-Fixes: da707c54c342 ("[SCSI] ch: fix device minor number management bug")
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Link: https://patch.msgid.link/20261109160651.986356-1-lcy8047@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+A non-zero sleep interval (1ms) is passed to the polling helpers so the
+CPU is yielded between reads. With sleep_us == 0 the helpers tight-loop,
+which would otherwise burn the CPU during the now much longer wait.
+
+Fixes: 2e9bffc4f713 ("phy: rockchip: Support PCIe v3")
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+Link: https://patch.msgid.link/20261102005129.3745527-1-shawn.lin@rock-chips.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/ch.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/phy/rockchip/phy-rockchip-snps-pcie3.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/ch.c b/drivers/scsi/ch.c
-index 95bbcc497de9c..711d02353ae7b 100644
---- a/drivers/scsi/ch.c
-+++ b/drivers/scsi/ch.c
-@@ -960,11 +960,15 @@ static int ch_remove(struct device *dev)
- 	scsi_changer *ch = dev_get_drvdata(dev);
- 
- 	spin_lock(&ch_index_lock);
--	idr_remove(&ch_index_idr, ch->minor);
-+	idr_replace(&ch_index_idr, NULL, ch->minor);
- 	dev_set_drvdata(dev, NULL);
- 	spin_unlock(&ch_index_lock);
- 
- 	device_destroy(&ch_sysfs_class, MKDEV(SCSI_CHANGER_MAJOR, ch->minor));
+diff --git a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+index 4e8ffd173096a..ce7d8db2a7c5f 100644
+--- a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
++++ b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+@@ -18,6 +18,9 @@
+ #include <linux/platform_device.h>
+ #include <linux/regmap.h>
+ #include <linux/reset.h>
++#include <linux/units.h>
 +
-+	spin_lock(&ch_index_lock);
-+	idr_remove(&ch_index_idr, ch->minor);
-+	spin_unlock(&ch_index_lock);
- 	scsi_device_put(ch->device);
- 	kref_put(&ch->ref, ch_destroy);
- 	return 0;
++#define RK_PCIE_SRAM_INIT_TIMEOUT_US		(20 * USEC_PER_MSEC)
+ 
+ /* Register for RK3568 */
+ #define GRF_PCIE30PHY_CON1			0x4
+@@ -127,7 +130,7 @@ static int rockchip_p3phy_rk3568_init(struct rockchip_p3phy_priv *priv)
+ 	ret = regmap_read_poll_timeout(priv->phy_grf,
+ 				       GRF_PCIE30PHY_STATUS0,
+ 				       reg, SRAM_INIT_DONE(reg),
+-				       0, 500);
++				       1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
+ 	if (ret)
+ 		dev_err(&priv->phy->dev, "%s: lock failed 0x%x, check input refclk and power supply\n",
+ 		       __func__, reg);
+@@ -187,11 +190,11 @@ static int rockchip_p3phy_rk3588_init(struct rockchip_p3phy_priv *priv)
+ 	ret = regmap_read_poll_timeout(priv->phy_grf,
+ 				       RK3588_PCIE3PHY_GRF_PHY0_STATUS1,
+ 				       reg, RK3588_SRAM_INIT_DONE(reg),
+-				       0, 500);
++				       1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
+ 	ret |= regmap_read_poll_timeout(priv->phy_grf,
+ 					RK3588_PCIE3PHY_GRF_PHY1_STATUS1,
+ 					reg, RK3588_SRAM_INIT_DONE(reg),
+-					0, 500);
++					1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
+ 	if (ret)
+ 		dev_err(&priv->phy->dev, "lock failed 0x%x, check input refclk and power supply\n",
+ 			reg);
 -- 
 2.53.0
 
