@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386878;
-	b=3iC5mwnX448ea6mHVsKCUoduz44NDqeSqOxg05krpw1rSQx3LWm+zVuUZe3n+M6VUOzj
-	 H5T9hRgBS61t4y4JH/zvGjSzRTJH1M50yEP6uNJtTQ4pOLt0KHy8WrT5aQmr9vuGGeECs
-	 y9yM7CT35Pc3uHzZv3ZH+Q86TG1rRdFhfVnhB2vwOip46o/GofPxeMSaffGG4pmbDqW4f
-	 ZzunYHh6m8WZBcYT/yw75yN6oYCk1N6K/bWoacAHYJh9L5UqlU6qZnYIUmRH9s2fw4Stt
-	 8TEyjTkIk3qwX09LjZ0Nw6hr55wZ/Uhzu4IdUr+2LBtIzRWSBfq8jl8obDMqlQnHTSQ==
+	t=1796386881;
+	b=kJ21OgbP8b+ivpsWLp7Vzm0x2atqtU7g+X0lJTx9J5xH0UEQ9EbPHKpjau18kB0/tPeV
+	 k9R/OWFKiCoE6oiYELxlZ1qFZYp2wdD8a3LklSqsmR21UpckkLcuaqJhUNUrrOT7tGHN9
+	 QxeSXn5Qg2sof1N3a774FCH5kEgsz8mBIzBPABM54m4PAf5cfOyyniP9XiiAIZC0OvaMe
+	 lNWjInb/sDo1UkQ14reZalwmeIe1UQuEM+esVFFhQyaMogx1ij/vaSu5TAeCNAZHAjl9j
+	 1hGtHUgKEDaE4/JLCpsSd6DrOlBihS40iGAACaiwjXvBMZMXTP52PXFutcjEcIc5xmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386881;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uJhkdWTCaqZjaPpuMhS8EZUjxt5pq1ICZWrhDeuXEPU=;
-	b=DbZqMW/uKKaNEo9HfOY/OSRDwGh0JE6an5AcMdSkcl4t0nUKrV2r/9L9HFjlADPI+D8i
-	 MfyodW9HdC8DDcyNZOuvVAABCWZOyVk4+x/vpwBke/mb+B3Gzu7PToEGb31hVrDLRKaA1
-	 JgSj7CEhdKsg/ccqxlEh0KrclQkY6N8IC2iWKcC8t6CZj91XX0HOBGdIg9mT6RZYYX9iT
-	 KFBdA/Bgw7vp1XRYjCzXXWmak4V4KoA2fkyOeLQ1oksq5Z0Tj/UnZGvxedQx66w4PQ9Nv
-	 Cj2k1oRhBqiTKaGj38WfAwn63EM2v95KI6AvkS1hJG0a2u7qgXA6j2RxSPtR9M4j0Bw==
+	bh=c5uxIRZ8mZCH1sCFvAW/FinnydLWir3IJ43LNvhmunQ=;
+	b=nIm6wICwXvvpHhLG9+bTQrFvEw5N7otF96Zyxohingv1yp6OCPLzx4aZQC3aI/FkYxf7
+	 TVCzQp0V62xczYw2nDB1Yn/wDN5tFjNh6xlO04ge9SrtHboe5FtBl5OspCnUag1TZuEE6
+	 R/+kpcBNXx3IAlZMzfQJqvwl3YzBETqAmxDd7WEJLDII4qoJjy4JEs0OzVz0JI5iAsQad
+	 0u51Lr+dVclqBfMnS1GxgQ6kv04ya6XGFq83rQ3a/XXdBXB4u8Eg5IZWnk0kM++wlkna2
+	 Z2nU87lkBgiuTY1u+sV0OFQpS+MePUpEmU5yPZG6+ztmexuEXnrGnk4+vQFTRN+MndQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qsnXXHOV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=juIzUwrD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC68606A32C;
-	Fri,  4 Dec 2026 12:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B07606A322;
+	Fri,  4 Dec 2026 12:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qsnXXHOV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4CFF1F00931;
-	Fri,  4 Dec 2026 12:21:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=juIzUwrD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701281F000CE;
+	Fri,  4 Dec 2026 12:21:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386878;
-	bh=uJhkdWTCaqZjaPpuMhS8EZUjxt5pq1ICZWrhDeuXEPU=;
+	s=korg; t=1796386880;
+	bh=c5uxIRZ8mZCH1sCFvAW/FinnydLWir3IJ43LNvhmunQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qsnXXHOVmc7OoRDFPz/KiSxeJL9lMdvvD8YDHU1jkPevszjhZBVG/X6FBLM8tGTdx
-	 wpSVndOMCFRzssLpzNEj6H8vI2QM1v3oy13ZWWGFN3cFAHSldRz50PmsAKQ/PRN7Ht
-	 6maKrwZxjIgXU70hYOV1Fp406Nqf/TcOYStNWyq0=
+	b=juIzUwrD++5Ai7uCCk2ocPZmXX4grlG57+pON30leObeUc7c5bcu0IBex4E0S+9Aw
+	 cBAaA5sW+gADK4T3x1LWYFUcS9JuhBF/gx0NZl49141Gc1/Yw4KOSUAcyJbk7Q+9Ot
+	 qaIfBa7c5vjlFUtPTAn/ocnUwOmJVHbqfQRRPVNs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.6 1115/1167] nvmet: handle short reads and writes in the file backend
-Date: Fri,  4 Dec 2026 19:09:02 +0900
-Message-ID: <20261204100731.233827129@linuxfoundation.org>
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Guicai Ma <maguicai@kylinos.cn>
+Subject: [PATCH 6.6 1151/1167] KEYS: Fix crash on big_key read
+Date: Fri,  4 Dec 2026 19:09:38 +0900
+Message-ID: <20261204100732.167315136@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,57 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-commit 1738de07a79b9abdcffe03571c442033b80e7fed upstream.
+commit 1bcff832c48d83c5132662bec83bda37f566d8a2 upstream.
 
-When the file backend falls back to its bvec mempool, large requests
-are submitted in synchronous chunks.  A short completion advances the
-file position by the full chunk length and is eventually overwritten
-with the total request length.  The target reports success for an
-incomplete write or returns unread buffer contents as valid data.
+big_key_update() reserves quota with the raw payload length and then
+destroys the old payload before instantiating the new one.  For a payload
+of N < 16 bytes that reserve releases 16-N bytes, so the reserve of 16
+done by generic_key_instantiate() charges them again and can fail with
+-EDQUOT once the payload is already destroyed.  big_key_destroy() keeps
+payload->length but clears path and data, so the key stays positive with
+a stale length that KEYCTL_READ and KEYCTL_REVOKE then follow:
 
-The common completion path has another short-I/O case: a zero-byte
-return, such as a read at EOF after the backing file is truncated, is
-passed to errno_to_nvme_status() and becomes success.
+kernel BUG at fs/open.c:1145!
+Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+RIP: 0010:dentry_open+0x7b/0x90
+ big_key_read+0x141/0x280
 
-Stop at any incomplete chunk and convert nonnegative short completions
-to -EIO in both paths.  Preserve negative errors and full completions.
+Instantiate the new payload first and destroy the old one only on success;
+a positive key's reservation is already 16 bytes, so it cannot fail.
 
-Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
-Fixes: c6aa3542e010 ("nvmet: add error log support for file backend")
+This issue was discovered by Tencent CodeBuddy Security.
+
 Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Fixes: b6f61c314649 ("keys: Implement update for the big_key type")
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Link: https://lore.kernel.org/r/20261124025759.39344-1-bsdhenrymartin@gmail.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/io-cmd-file.c |    7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ security/keys/big_key.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
---- a/drivers/nvme/target/io-cmd-file.c
-+++ b/drivers/nvme/target/io-cmd-file.c
-@@ -113,7 +113,7 @@ static void nvmet_file_io_done(struct ki
- 	}
+--- a/security/keys/big_key.c
++++ b/security/keys/big_key.c
+@@ -193,16 +193,24 @@ void big_key_destroy(struct key *key)
+  */
+ int big_key_update(struct key *key, struct key_preparsed_payload *prep)
+ {
++	struct big_key_payload old = { };
++	bool positive = key_is_positive(key);
+ 	int ret;
  
- 	if (unlikely(ret != req->transfer_len))
--		status = errno_to_nvme_status(req, ret);
-+		status = errno_to_nvme_status(req, ret < 0 ? ret : -EIO);
- 	nvmet_req_complete(req, status);
+-	ret = key_payload_reserve(key, prep->datalen);
++	if (positive)
++		old = *to_big_key_payload(key->payload);
++
++	ret = generic_key_instantiate(key, prep);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	if (key_is_positive(key))
+-		big_key_destroy(key);
++	if (positive) {
++		if (old.length > BIG_KEY_FILE_THRESHOLD)
++			path_put(&old.path);
++		kfree_sensitive(old.data);
++	}
+ 
+-	return generic_key_instantiate(key, prep);
++	return 0;
  }
  
-@@ -150,8 +150,11 @@ static bool nvmet_file_execute_io(struct
- 		if (unlikely(is_sync) &&
- 		    (nr_bvec - 1 == 0 || bv_cnt == NVMET_MAX_MPOOL_BVEC)) {
- 			ret = nvmet_file_submit_bvec(req, pos, bv_cnt, len, 0);
--			if (ret < 0)
-+			if (ret != len) {
-+				if (ret >= 0)
-+					ret = -EIO;
- 				goto complete;
-+			}
- 
- 			pos += len;
- 			bv_cnt = 0;
+ /*
 
 
