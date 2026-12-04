@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385088;
-	b=RzP2I5nJlGNJEHUl982IhmDCwrdtNdr+rxIiVmumT7DXhZ4aUD7PQ1ys6OiWWiOqlGOa
-	 pnaoqr4pTuvqkvHPPBQ0EvCRCdBvSuOayJ6m1eBOYyuFVn/h6dcVVOdT8Y69OcFh6WLz/
-	 hkMBBltSgPiWGHQrtcMMmlIrjOtaWHQv9/VHNd0zDN9kSwS84S/oQ5TzAVjtBTa3ShYkg
-	 cf0z9ZfZr4udaRAo9aClxj2HF4lXa98ufqpg/uH64f86FNFpCOGUPS4qmdrr9HNkKVtGI
-	 l5BIsj2AacPpOUuRhtM8ZiNxs+xFYiYx/uWP7dP5exNU1u4QIlaNMEWFNECOBJLj1hw==
+	t=1796385091;
+	b=kPiRjCeU9F2tIjm5ErKG0ilSlV9iCkpAR7oh2uIXy51HJWwuwzOXsemjgB8Fz2C7Y5vF
+	 DVt/bZo/q/PfsJ2sudWjrOyzK4vYFsHVvy4wI/r6lnlbIOGMOiLEWHUReYxA2Hw7VfRtP
+	 0L4FLpCighXHXxaBIZjQQ5qP21BU//NaQOY41Ymfkd3bt9AlRt2O62uyR4PUv6aIb6U2F
+	 n6zVrorOhyAKS5TiUoyxCC7+X66kC0bvbY+BGByC5S7IutTD91HhCJ8cx0zWTvWMRwCN3
+	 kjxPixhLhbXQjH4/XSgVg+sfUHnUY9nHSUEZQad3VIA5kuxVvXDEQccE6+L68W+u8yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385091;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lE3HONDI/g0rzJg4lyDVRR9jFeFC36Xoe15kDcIWsDI=;
-	b=hhIKIP6dQy0oTAJCKMyabJxzOPgspPXwisbpKmqjKrSovQF6uk8SGQWWnEDsLqiVWFMR
-	 qXEc7bPedgRSdAY/Dr7LnMY45gcZ10WQRbDaeQ1Cc6yXF2WsZPb+jAMi8q3AV791iYURH
-	 ftNAmILWcBp1usk9tpJV4ov8uFQjXZLQM/4SsGw53qPeJzyf8Eb/NGr2RbL6V8MmiM5DG
-	 VcdRqiKSGOhSAj8KHFvrOXS3GBc2bU7Faj8Pj77Igk9zGL7vJyQ72CNW7kjHUsEbPYi20
-	 XzW1wE52/roWLaoBHauZoP4RKUVWxm2JhQ1cwwl8L724iTqOqYbpRX1Rna22LfGOpeA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uJiHTM69/SRV86QrJ6zjEqAKpoU98AckGPb/mQsc+TU=;
+	b=UbCo47i+IgUBOgnIltC7cGK+H5bBCienNGKB0aUHSUAJ6i34mUpyG/TxqVJ0lqtaggoe
+	 MMfKzS3nS50682YwBqweq7lea0bHEKkdyRgFeDMypIqJB1mqLFneT3HFdPs+yTOZBh8fu
+	 nBOnzUAnMdfoFtGkw2ONF9nF2EFdLOw4HndXQO7qJEFD73mxrhEAR/engjZVpiqe28/Lv
+	 kku9mf0W3w9OSkJ+S38AbK2Jg5M0HFK5wCNjnHp80qAo26W+ulEUTQUPc/ZE0zWisYMll
+	 z4ysHVu7690I4n8w7bzCcXxgGwY9hY9jkpFWHjlFeLSSU4QIdTUSQh5JLUpb7yFoJvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rpL7I9Hv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0UhOUgZD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20712606A322;
-	Fri,  4 Dec 2026 11:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B915606A32C;
+	Fri,  4 Dec 2026 11:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rpL7I9Hv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7C71F000CE;
-	Fri,  4 Dec 2026 11:51:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0UhOUgZD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B4CA1F0092C;
+	Fri,  4 Dec 2026 11:51:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385088;
-	bh=lE3HONDI/g0rzJg4lyDVRR9jFeFC36Xoe15kDcIWsDI=;
+	s=korg; t=1796385090;
+	bh=uJiHTM69/SRV86QrJ6zjEqAKpoU98AckGPb/mQsc+TU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rpL7I9HvcCV4l7oGc6s2EWFMiRPvQHjYgbx3QMT4nvJE4lsz3TCl4czzo2F/W9LCB
-	 oHizbrD3iea/qVc+GcNu254U+DxU2O9jGjcElQfCbOdR9f2eFEdM5SlmNdVDQ9Zloz
-	 folqFicOXxyqxHFPOT2RO+L1H94VzLxDXW4/zDGA=
+	b=0UhOUgZDVLOxx6vPqkgEycSJFVJugLpzhsizBMu6N6EkcYCwgTQ2Gl5dmcGCa7r/z
+	 gntCYmyvkl3CNC6GedRAV0XMpjjwEOgXkRlWlDJh2fGEdzHtHtcjPOdoju2BGkN2M/
+	 XiXiOj6uDNEDmEAm5IHaxYzyfEoBfmsb5RqSO0yo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linus Walleij <linusw@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Wilson Felipe Pereira <wfelipe@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0373/1167] dmaengine: ste_dma40: Recover coalesced cyclic callbacks
-Date: Fri,  4 Dec 2026 18:56:40 +0900
-Message-ID: <20261204100711.713651730@linuxfoundation.org>
+Subject: [PATCH 6.6 0374/1167] selftests/cgroup: test_zswap: fix implicit unsigned promotion bug in test_no_kmem_bypass
+Date: Fri,  4 Dec 2026 18:56:41 +0900
+Message-ID: <20261204100711.738928534@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,180 +68,72 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Linus Walleij <linusw@kernel.org>
+From: Wilson Felipe Pereira <wfelipe@google.com>
 
-[ Upstream commit db28400d92cd97005065dad230b8a5d72ab121cb ]
+[ Upstream commit 0567c7eaefd7ea1b26d76c46964f9a1d92120d7d ]
 
-DMA40 has one terminal-count status bit per channel, so cyclic period
-interrupts can coalesce.
+In test_no_kmem_bypass(), delta (stored_pages * page_size - zswapped) is
+checked against stored_pages * page_size / 4 to verify that the pages
+pushed to zswap belong to the test memory cgroup.
 
-Use the memory-side pointer displacement to queue the minimum observable
-number of callbacks. If sampling fails, queue one callback and invalidate
-the saved position; the next successful sample resynchronizes without
-recounting it.
+Due to slight stat update timing differences, delta can evaluate to a
+small negative number (e.g.  -5MB out of 1GB).  Because delta is declared
+as a signed int and stored_pages is an unsigned size_t, C's usual
+arithmetic conversions implicitly promote a negative delta to a large
+unsigned 64-bit integer, causing `delta < stored_pages * page_size / 4` to
+falsely evaluate to 0 and fail the test.
 
-The pointer is modulo the cyclic buffer: a displacement of d periods can
-mean d plus n complete iterations of the buffer. Report d, so the driver
-could have missed n iterations of the buffer; DMA40 has no counter to
-recover them. For an unchanged pointer, report one callback rather than
-risk a spurious full-buffer burst.
+Fix this by declaring zswapped and delta as signed long long and comparing
+against a signed threshold, ensuring negative deltas correctly evaluate to
+true.
 
-This condition has not been seen in practice and is only a product of
-review comments that the buffer can miss interrupts.
-
-The preceding cyclic-residue fix ensures that every cyclic period fits in
-one LLI, so each boundary corresponds to one client callback.
-
-Fixes: 0c842b551063 ("dma40: cyclic xfer support")
-Assisted-by: LLM
-Signed-off-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260927-dma40-fixes-v7-3-89f595e8851d@kernel.org
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Link: https://lore.kernel.org/20260828033741.2184560-3-wfelipe@google.com
+Fixes: a549f9f31561a ("selftests: cgroup: add test_zswap with no kmem bypass test")
+Signed-off-by: Wilson Felipe Pereira <wfelipe@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Michal Koutný <mkoutny@suse.com>
+Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Tejun Heo <tj@kernel.org>
+[ sashal: Replaced the missing page_size variable with the literal 4096 in the delta and max_delta calculations, since this tree has no such variable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/ste_dma40.c | 69 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 68 insertions(+), 1 deletion(-)
+ tools/testing/selftests/cgroup/test_zswap.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 9e13b97fbc86e..b645d83d0306b 100644
---- a/drivers/dma/ste_dma40.c
-+++ b/drivers/dma/ste_dma40.c
-@@ -376,11 +376,14 @@ struct d40_lli_pool {
-  * @cyclic_dma_addr: Start address of the cyclic buffer.
-  * @cyclic_buf_len: Length of the cyclic buffer.
-  * @cyclic_residue: Last valid cyclic residue sample.
-+ * @cyclic_period_len: Length of one cyclic period.
-+ * @cyclic_callback_pos: Position after the callbacks already queued.
-  * @txd: DMA engine struct. Used for among other things for communication
-  * during a transfer.
-  * @node: List entry.
-  * @is_in_client_list: true if the client owns this descriptor.
-  * @cyclic: true if this is a cyclic job
-+ * @cyclic_callback_pos_valid: Whether cyclic_callback_pos is reliable.
-  *
-  * This descriptor is used for both logical and physical transfers.
-  */
-@@ -397,12 +400,15 @@ struct d40_desc {
- 	dma_addr_t			 cyclic_dma_addr;
- 	size_t				 cyclic_buf_len;
- 	size_t				 cyclic_residue;
-+	size_t				 cyclic_period_len;
-+	size_t				 cyclic_callback_pos;
- 
- 	struct dma_async_tx_descriptor	 txd;
- 	struct list_head		 node;
- 
- 	bool				 is_in_client_list;
- 	bool				 cyclic;
-+	bool				 cyclic_callback_pos_valid;
- };
- 
- /**
-@@ -1481,6 +1487,61 @@ static bool d40_cyclic_offset(struct d40_chan *d40c, struct d40_desc *d40d,
- 	return false;
- }
- 
-+static unsigned int d40_cyclic_periods_elapsed(struct d40_chan *d40c,
-+					       struct d40_desc *d40d)
-+{
-+	size_t current_pos;
-+	size_t delta;
-+	size_t offset;
-+	unsigned int periods;
+diff --git a/tools/testing/selftests/cgroup/test_zswap.c b/tools/testing/selftests/cgroup/test_zswap.c
+index 6927b4a06dee6..b8bac796ff57e 100644
+--- a/tools/testing/selftests/cgroup/test_zswap.c
++++ b/tools/testing/selftests/cgroup/test_zswap.c
+@@ -212,11 +212,14 @@ static int test_no_kmem_bypass(const char *root)
+ 			break;
+ 		/* If memory was pushed to zswap, verify it belongs to memcg */
+ 		if (stored_pages > stored_pages_threshold) {
+-			int zswapped = cg_read_key_long(test_group, "memory.stat", "zswapped ");
+-			int delta = stored_pages * 4096 - zswapped;
+-			int result_ok = delta < stored_pages * 4096 / 4;
+-
+-			ret = result_ok ? KSFT_PASS : KSFT_FAIL;
++			long zswapped = cg_read_key_long(
++				test_group, "memory.stat", "zswapped ");
++			long long delta =
++				(long long)stored_pages * 4096 - zswapped;
++			long long max_delta =
++				(long long)stored_pages * 4096 / 4;
 +
-+	if (!d40d->cyclic_period_len)
-+		return 1;
-+
-+	if (!d40_cyclic_offset(d40c, d40d, &offset)) {
-+		d40d->cyclic_callback_pos_valid = false;
-+		return 1;
-+	}
-+
-+	current_pos = rounddown(offset, d40d->cyclic_period_len);
-+	if (!d40_residue(d40c) && current_pos != offset)
-+		current_pos += d40d->cyclic_period_len;
-+	if (current_pos == d40d->cyclic_buf_len)
-+		current_pos = 0;
-+
-+	if (!d40d->cyclic_callback_pos_valid) {
-+		/*
-+		 * The previous interrupt was reported without a pointer
-+		 * sample. Resynchronize without using the stale position,
-+		 * which would count that callback again.
-+		 */
-+		d40d->cyclic_callback_pos = current_pos;
-+		d40d->cyclic_callback_pos_valid = true;
-+		return 1;
-+	}
-+
-+	/*
-+	 * The pointer wraps with the cyclic buffer, so its displacement is
-+	 * only the minimum number of elapsed periods. Complete buffer laps
-+	 * are not observable.
-+	 */
-+	delta = (current_pos + d40d->cyclic_buf_len -
-+		 d40d->cyclic_callback_pos) % d40d->cyclic_buf_len;
-+	periods = delta / d40d->cyclic_period_len;
-+	if (!periods) {
-+		/*
-+		 * The TC status is a single latched bit. An unchanged pointer
-+		 * cannot distinguish a complete lap from a repeated interrupt,
-+		 * so do not amplify it into a buffer's worth of callbacks.
-+		 */
-+		periods = 1;
-+	}
-+
-+	d40d->cyclic_callback_pos = current_pos;
-+
-+	return periods;
-+}
-+
- static bool d40_tx_is_linked(struct d40_chan *d40c)
- {
- 	bool is_link;
-@@ -1628,6 +1689,7 @@ static struct d40_desc *d40_queue_start(struct d40_chan *d40c)
- static void dma_tc_handle(struct d40_chan *d40c)
- {
- 	struct d40_desc *d40d;
-+	unsigned int callbacks = 1;
- 
- 	/* Get first active entry from list */
- 	d40d = d40_first_active_get(d40c);
-@@ -1652,6 +1714,8 @@ static void dma_tc_handle(struct d40_chan *d40c)
- 			if (d40d->lli_current == d40d->lli_len)
- 				d40d->lli_current = 0;
- 		}
-+
-+		callbacks = d40_cyclic_periods_elapsed(d40c, d40d);
- 	} else {
- 		d40_lcla_free_all(d40c, d40d);
- 
-@@ -1672,7 +1736,7 @@ static void dma_tc_handle(struct d40_chan *d40c)
++			ret = (delta < max_delta) ? KSFT_PASS : KSFT_FAIL;
+ 			break;
  		}
  	}
- 
--	d40c->pending_tx++;
-+	d40c->pending_tx += callbacks;
- 	tasklet_schedule(&d40c->tasklet);
- 
- }
-@@ -2746,6 +2810,9 @@ dma40_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t dma_addr,
- 		desc->cyclic_dma_addr = buf_addr;
- 		desc->cyclic_buf_len = buf_len;
- 		desc->cyclic_residue = buf_len;
-+		desc->cyclic_period_len = period_len;
-+		desc->cyclic_callback_pos = 0;
-+		desc->cyclic_callback_pos_valid = true;
- 	}
- 
- 	kfree(sg);
 -- 
 2.53.0
 
