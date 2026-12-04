@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385832;
-	b=BWxfFy04a/q2eqph4h42K1wk9jB1y5lM+KVWJN/Oepf8/AiG1VFJaKctx2XV0wDbkWBz
-	 TQyda6CCBxqA5c4C9BeiTm1ru6H02wxTQozs6GB58UPX748zyw6I/vs/+Ei5SC4ovPbpT
-	 WeVp4vij44UvJI8ZCRAz8VtZdoEYULAswOFRaWNHRO2nSumm6fmjrgn3hOV0fk5AXJ1Wh
-	 6JXss8HifY5ttrGpzERdBsNT+kb8v2W7u/7sVFDqcf7vjARdVC9ATh++LJdUiHlo903/A
-	 T7EgQmb5oi87u5YQlN5yCIUKoshNrgwEFmkMbWN3gdn5e+IUBMzc1QFCS/ERoFHpvlA==
+	t=1796385834;
+	b=paJc7+XzUOt+hsCxLGiJsdMOUkiNTEN00iVCxYn+TfEQLQ655sffycjMLAKDp0Mce5jY
+	 o7y/oWsmnwrmqGAr0AoOlcpA3T4hO3O8NfYE2X5hn/DT/kXhqv7Q9dKWG6xkxUuZZei/S
+	 Lm3pz9SpSGOI3jQX+4xJku2j0fo1+WQvqBWInXGVZtipv8rvzUJkI444DuUY75EKhgFzE
+	 j/5Dq2U6fpcBjP93hJczdZpYhH98NnNpychjmoQ1Y+zj0p0rASZt7u5NIRIRsRDzxVosh
+	 5KtGM+P+7QKygXfrZGbWFvgSr8x67BIAns0G7qzx9nhSXNLQrYUHN0cxDVS8xwaW4Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385834;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0Exo9CM9fsfhoPeAgpFCOgNtfy7OlfVvSlW2uUZ8wyU=;
-	b=Onp6a9jUJFY22aTVfezwr+uoYQWHNrH2HPL7sQ96blG8fnFdYl/xsNA/whV1CmwOe5k4
-	 Lwcln0ZUf9fkQrZ6kRL9NwvnREqaZ6i7cqjy3jXrXb0mxrH4HtZXsvj0xVs4GCkRl+QbE
-	 qeOjLq+9u3gEnOGwGmNVMJLZzO+i02nwsotf2vBYIGokXA4zrMTdtqYT6n1y/LmXL26TY
-	 JOkCg+5Xp4qYz7RAU8tdYm63VWemLqht/eJpmj88FKGn+j9cka1EHlqf3Fh55/R57rCBv
-	 k8uSOgT09LBybVJTUf/RT3meflqzIcC0Vd3dPo/MzYUzFrXjbGXr4WlKf4Ui084kg/g==
+	bh=e9GSQdOYImOwwvh50dsyymkNdmz1y9nBcGru6meLGZ8=;
+	b=phUnuiXFWbSXvFxS9EjjIV4QLwqtcPmyFUM12ZGborxTh/VJdmLydzqMcgB4VPzgv19Y
+	 HyOVHS2mMH6zYofUk0529IVppbsCe0QA9H05Uf2CIW4fVnccDtqTjSQOoPa3UPBjn3bwe
+	 KS0TZJe/+GDVGjIRabd6d0lua+rXRV/GMHMCblniQR8TJJyJX5MvaetuKNEOHO9EHFak/
+	 m9j/4C9nNDbhw2DQ/OPtZqfiHdCLYpoLSe0WcfgyhoKLca0aJNVPe/lm6Z7A8r4AEIBMM
+	 sRT7/i1Xilmaflfa2Xyf7WKuso4BE/qsz5ZVouRAnBwxYUMG8jSNzOnXnqt/ZH/Falw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sbPumrFX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OMwLUA1D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91C4606A32C;
-	Fri,  4 Dec 2026 12:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6350E606A330;
+	Fri,  4 Dec 2026 12:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sbPumrFX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D6E51F000C2;
-	Fri,  4 Dec 2026 12:03:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OMwLUA1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C981F000CE;
+	Fri,  4 Dec 2026 12:03:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385831;
-	bh=0Exo9CM9fsfhoPeAgpFCOgNtfy7OlfVvSlW2uUZ8wyU=;
+	s=korg; t=1796385833;
+	bh=e9GSQdOYImOwwvh50dsyymkNdmz1y9nBcGru6meLGZ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sbPumrFXJZ0mmglUfJNo+Piq1Zb4y2NWQinMI/dj/FIqneDkTR53FO07990Wff/nZ
-	 Zm1uyMAME1OGJ95LbFlcfaOVdFcHLvqy8l4tHc1pVJ+dIFe8clfjqqw9cuuN/DtJDr
-	 +BYDKvnlzwLcO8MNFJpGxoeYlz/fXUz05KWG8f/0=
+	b=OMwLUA1Djw1SAUoxeABmKJaSyaGtaR3P0Wqb8DryGbsTd0OmlJ1X+QhGS1LM9ezoO
+	 qYlYN72xXydKOeoz80xJ7T9BSwYl+xIXokoVqwDvBvQT7HN/LWqCTYOU1yFfiYEjw+
+	 M4pP3H+tmJrCtgPYseJ5w/iCl/WEfrRA1BFxSCQw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Huey <khuey@kylehuey.com>,
 	Ingo Molnar <mingo@kernel.org>,
+	Kyle Huey <khuey@kylehuey.com>,
 	Luo Gengkun <luogengkun@huaweicloud.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0709/1167] perf/bpf: Create bpf_overflow_handler() stub for !CONFIG_BPF_SYSCALL
-Date: Fri,  4 Dec 2026 19:02:16 +0900
-Message-ID: <20261204100720.535293824@linuxfoundation.org>
+Subject: [PATCH 6.6 0710/1167] perf/bpf: Remove #ifdef CONFIG_BPF_SYSCALL from struct perf_event members
+Date: Fri,  4 Dec 2026 19:02:17 +0900
+Message-ID: <20261204100720.561467796@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,37 +71,38 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyle Huey <me@kylehuey.com>
 
-[ Upstream commit 924d934393f98fa6a41d6ea27352faf79c2bbaf6 ]
+[ Upstream commit 14e40a9578b70cc5323e55f61292a7e021f6037c ]
 
 This will allow __perf_event_overflow() (which is independent of
-CONFIG_BPF_SYSCALL) to call bpf_overflow_handler().
+CONFIG_BPF_SYSCALL) to use struct perf_event's prog to decide whether to
+call bpf_overflow_handler().
 
+Suggested-by: Ingo Molnar <mingo@kernel.org>
 Signed-off-by: Kyle Huey <khuey@kylehuey.com>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Link: https://lore.kernel.org/r/20240412015019.7060-3-khuey@kylehuey.com
+Link: https://lore.kernel.org/r/20240412015019.7060-4-khuey@kylehuey.com
 Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ include/linux/perf_event.h | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index d87843e368c16..047c0eaf18464 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -9684,6 +9684,12 @@ static void perf_event_free_bpf_handler(struct perf_event *event)
- 	bpf_prog_put(prog);
- }
- #else
-+static void bpf_overflow_handler(struct perf_event *event,
-+				 struct perf_sample_data *data,
-+				 struct pt_regs *regs)
-+{
-+}
-+
- static int perf_event_set_bpf_handler(struct perf_event *event,
- 				      struct bpf_prog *prog,
- 				      u64 bpf_cookie)
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index 1a0df11dddc14..b504d7eec86fd 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -809,11 +809,9 @@ struct perf_event {
+ 	u64				(*clock)(void);
+ 	perf_overflow_handler_t		overflow_handler;
+ 	void				*overflow_handler_context;
+-#ifdef CONFIG_BPF_SYSCALL
+ 	perf_overflow_handler_t		orig_overflow_handler;
+ 	struct bpf_prog			*prog;
+ 	u64				bpf_cookie;
+-#endif
+ 
+ #ifdef CONFIG_EVENT_TRACING
+ 	struct trace_event_call		*tp_event;
 -- 
 2.53.0
 
