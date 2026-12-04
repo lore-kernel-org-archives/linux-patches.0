@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388404;
-	b=tZeO+V5gYzjZVUB0l38CU/dzVvofhYxxBRQY0lXIMshP4NpYwdPrTMjAggTlHPIFRc2t
-	 i1w9a98VzdEVh3l8npVkl2YsmnKNyIRNi7Vk3LY+C5I71/ZGTz12R1wS/RTmOhBUS6JIn
-	 R117btozrQJcwl1q20MTTS6UYL4IjnV9nfWrw2SE3i6BpXcW01YstOuZJ9f5cVp98c/3/
-	 sYPFZVmwjdk4YS8R9Yr4vtPErqn/rOdGhokYu+NPiaWI+wWeKW/wBjwAe5TU+31vYbXmU
-	 Dha+OhivzJ0R5R26zJdtxYPZjKBXM3lDVtTu7QA0laaO76xu7q6KVg+z3C9hEKpS8aw==
+	t=1796388406;
+	b=lV2TkWPbPCd4AX636KZyT+CCWosx8bn8qJwQurEiURTbOgXDDqmYWJ4kZzL9mP1MTina
+	 kuPXs4cWxkfWND3Y7lwYO8NCwqPVb1mjoQ4wIAQb1p3Re3WTVyKb1/QO6xvzAayiKjrlD
+	 NF8dWzOBFnOjeDt5ZwkkzOQpX0eZY7YgE+Q83ZD2PNVqVFk1/Wakid2Wf0+E9wkjXDci4
+	 /gJV+C6NLRtTtiaCs4WwqB98ZpSiWfm1aDMFANL+NR4UOQOMDOwj4Je/tBN32N6Sn8U4X
+	 SqpY1bXQinhtYlt5mhHM9H/4cEZt6O1YTkzpjGqO7lFJcCQ5etEiHzJybDZvDxNiaoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rFnpodXJCR0M7UQW9OY6+Ibe/k9DlZbSIZ40IsASCpw=;
-	b=yV69XPcUccU9fwagXti7lOzyxSyrdORZYaEkRbV52U1JDqMdgd88x8Cs8A3X4n48Hg/U
-	 fWfCRHBWWiQJ1XoDphG1bCVa7LbukJleds/5/58EfbPks2FLvN4dO78KfwTSPXFp2zQAS
-	 bBi7XZpiBSbbSr3S4nbSrYk29+b8LQc7A6R3dDe6GE/m9ZqDn+e6BgGr95rXJMqUCJp2J
-	 LwO5gM/5eyLS/xHMFpYeWHHi6xFhqwDGrsE13QCylW3xQ8VbGiUBut6NrEKK886FPaKCa
-	 JV2gpPKsKTMHCtKGexXKExyRhLmgx5WRQlfQAIWNEMo1eqVEdgKWFwU22MOBg8Dh0nQ==
+	bh=hLFwJUrMK/pS5c5VSZHmfJB4zkz9dn2HSLHMvc6Hhzk=;
+	b=PnWRB4PdqaiAEmIV4rnKzx1ipMt3vgkkVEuD14QNwhIL778c6e8n1fIZwZxHQGRdyKv5
+	 ABxxp86XXRiMsaOrzKmwQ3vsOEvhHdh1PRvfLiGxnLNAvtc3NcObJsQ52XnwPZIjjiPFu
+	 ZSHXYJ9eBYzMHn3Rl6ArLhT0JYOApF3zpVdvuVENn/E/R8A8VbpkQligPvtWNxWq2ESFB
+	 YB7PIlp5LSlCUYovyKHU/qsiDQPTO1nxFO3QS3gpC4FK4uegT9IQg7E3toWa1rIiHiIdk
+	 svfknwNrVBiUOun5zlVmyDKaOXU4KV8WkwJxGmV12PE4dMcYy351JWteHWnQJn5L56Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wn9d7at0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DkyvQR70;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A1C606A322;
-	Fri,  4 Dec 2026 12:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D093606A322;
+	Fri,  4 Dec 2026 12:46:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wn9d7at0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EFE51F000C2;
-	Fri,  4 Dec 2026 12:46:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DkyvQR70
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192D41F000C2;
+	Fri,  4 Dec 2026 12:46:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388404;
-	bh=rFnpodXJCR0M7UQW9OY6+Ibe/k9DlZbSIZ40IsASCpw=;
+	s=korg; t=1796388406;
+	bh=hLFwJUrMK/pS5c5VSZHmfJB4zkz9dn2HSLHMvc6Hhzk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wn9d7at04DmSV+dxERsLdhPLqeG7xo4eHljJZErjyyYLyanMT7H3gHSsz7emtgmql
-	 PSdeYKHIlk8S9sXtKYXALjiQncn7jL18dqjZDeUP50ovFhWPyd+Spj+CJ9BJwjYvN/
-	 tpMRAlCgwd6PTCt404aBOkrEOAm+cOpThwY8BX6s=
+	b=DkyvQR70Rt1ZLBhcqW/oGmWlyyMNJZkvTbhz/8Puvg+Nk1OJdzPZSAsZtYuWLSl8U
+	 7+Pa/Zu8sNFnmRTWgUSMizU1L/B07xvjAiByOWVjcMjlEi1tiwba3RUuX+w83hjX33
+	 8jKp22l0ptAIUfkOoUtwBrsHzDtvXGKuv/NwGUWU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Sonali Pradhan <sonalipradhan@google.com>
-Subject: [PATCH 6.1 0599/1059] usb: gadget: f_midi: fix UAF race during IN request handling
-Date: Fri,  4 Dec 2026 19:02:10 +0900
-Message-ID: <20261204100659.647156417@linuxfoundation.org>
+	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
+	Vladyslav Tymoshchuk <tvlad744@gmail.com>,
+	Leonardo Costa <leonardo.costa@toradex.com>,
+	Hiago De Franco <hiago.franco@toradex.com>
+Subject: [PATCH 6.1 0600/1059] usb: gadget: f_ncm: restart the TX timer if the TX freelist is empty
+Date: Fri,  4 Dec 2026 19:02:11 +0900
+Message-ID: <20261204100659.670909644@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,65 +70,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sonali Pradhan <sonalipradhan@google.com>
+From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
 
-commit 78a8d6537f1de34770e460edee360b556ef40427 upstream.
+commit 78585f90feb3bbaf3b1c642294c8c47e451dc3cf upstream.
 
-f_midi_disable() drains and frees pre-allocated IN requests from
-in_req_fifo without holding midi->transmit_lock. If f_midi_transmit()
-runs concurrently on the workqueue, f_midi_do_transmit() can peek a
-request from in_req_fifo and write into its buffer while
-f_midi_disable() frees it, leading to a use-after-free.
+ncm_wrap_ntb() aggregates datagrams into a pending NTB, which is sent
+either when it becomes full, or after 300us since the NTB was started,
+using ndo_start_xmit() (eth_start_xmit()).
 
-Additionally, when usb_ep_queue() fails in f_midi_do_transmit() (such
-as with -ESHUTDOWN when the endpoint is disabled concurrently), it
-resets req->length = 0 and returns active instead of the error code,
-causing the do-while loop in f_midi_transmit() to keep spinning under
-midi->transmit_lock until the substream is drained.
+ndo_start_xmit() returns NETDEV_TX_BUSY when the TX freelist is empty.
 
-Fix this by acquiring midi->transmit_lock in f_midi_disable() while
-releasing IN requests from in_req_fifo, and returning the error code
-from f_midi_do_transmit() when usb_ep_queue() fails so f_midi_transmit()
-aborts immediately and drops active substreams.
+For regular packets this is fine since the networking core will requeue
+them, but for timer-flushed packets there is no logic to handle this
+situation, and HRTIMER_NORESTART is returned from ncm_tx_timeout()
+without checking eth_start_xmit()'s return value.
 
-Fixes: e1e3d7ec5da3 ("usb: gadget: f_midi: pre-allocate IN requests")
+Under sustained TX saturation the request freelist is empty most of the
+time. Since the timer is never restarted, small packets keep getting
+accumulated into the NTB, until either TX_MAX_NUM_DPE packets are stored
+or NTB_DEFAULT_IN_SIZE is reached, which is an unknown amount of time.
+
+Check the return value of ndo_start_xmit() and restart the timer after
+another 300us.
+
 Cc: stable <stable@kernel.org>
-Signed-off-by: Sonali Pradhan <sonalipradhan@google.com>
-Link: https://patch.msgid.link/20261028074821.579450-1-sonalipradhan@google.com
+Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
+Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+Tested-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Tested-by: Leonardo Costa <leonardo.costa@toradex.com>
+Reported-by: Hiago De Franco <hiago.franco@toradex.com>
+Closes: https://lore.kernel.org/all/20231204183751.64202-1-hiagofranco@gmail.com/
+Link: https://patch.msgid.link/20260817192638.437798-1-cosmin-gabriel.tanislav.xa@renesas.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_midi.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/usb/gadget/function/f_ncm.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/gadget/function/f_midi.c
-+++ b/drivers/usb/gadget/function/f_midi.c
-@@ -419,6 +419,7 @@ static void f_midi_disable(struct usb_fu
- 	struct f_midi *midi = func_to_midi(f);
- 	struct usb_composite_dev *cdev = f->config->cdev;
- 	struct usb_request *req = NULL;
-+	unsigned long flags;
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -1153,6 +1153,7 @@ static enum hrtimer_restart ncm_tx_timeo
+ {
+ 	struct f_ncm *ncm = container_of(data, struct f_ncm, task_timer);
+ 	struct net_device *netdev = READ_ONCE(ncm->netdev);
++	netdev_tx_t ret;
  
- 	DBG(cdev, "disable\n");
- 
-@@ -430,8 +431,10 @@ static void f_midi_disable(struct usb_fu
- 	usb_ep_disable(midi->out_ep);
- 
- 	/* release IN requests */
-+	spin_lock_irqsave(&midi->transmit_lock, flags);
- 	while (kfifo_get(&midi->in_req_fifo, &req))
- 		free_ep_req(midi->in_ep, req);
-+	spin_unlock_irqrestore(&midi->transmit_lock, flags);
- 
- 	f_midi_drop_out_substreams(midi);
+ 	if (netdev) {
+ 		/* XXX This allowance of a NULL skb argument to ndo_start_xmit
+@@ -1163,7 +1164,11 @@ static enum hrtimer_restart ncm_tx_timeo
+ 		 *
+ 		 * This will call directly into u_ether's eth_start_xmit()
+ 		 */
+-		netdev->netdev_ops->ndo_start_xmit(NULL, netdev);
++		ret = netdev->netdev_ops->ndo_start_xmit(NULL, netdev);
++		if (ret == NETDEV_TX_BUSY) {
++			hrtimer_forward_now(data, TX_TIMEOUT_NSECS);
++			return HRTIMER_RESTART;
++		}
+ 	}
+ 	return HRTIMER_NORESTART;
  }
-@@ -660,6 +663,7 @@ static int f_midi_do_transmit(struct f_m
- 		ERROR(midi, "%s failed to queue req: %d\n",
- 		      midi->in_ep->name, err);
- 		req->length = 0; /* Re-use request next time. */
-+		return err;
- 	} else {
- 		/* Upon success, put request at the back of the queue. */
- 		kfifo_skip(&midi->in_req_fifo);
 
 
