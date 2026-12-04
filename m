@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384953;
-	b=QksXV0vSExSaZc3GpDPSh1pD4pz4XYJWiBG3BD/o85JiQGXl7BgQ90anDxgDzs50zY+/
-	 pnNujqghdb7DQyZplQCWN5XgxwN284j1A9/07U+pyI8sZjF48PQ+rkUEHa06RK8DEdbq8
-	 1hNe8eBmNrhtH5loNJ/68ldjOz4ylM7bF1KgOZk6BNsB1jk04IYUQxgY1MRuRaCxiiOcv
-	 DaxBMqFHuFo3meL9fZshC09kxMP1CIRI2tzak2kRZ5q2n9yv/8uTUGJducXqJtEwzPQ5k
-	 DGtw6is3dT6hiSEOqVY3LueB9yeKPrXegWpIN8Ea1mV1Q49MaMqfT8lggMjUr9VUsqA==
+	t=1796384955;
+	b=BOTpeBsCAzpqx0Mr2YcF4Z6BNMYcrzlpY8eaGBrdQTOf+V80lTrSOqzG9k9G70IxVJyI
+	 mfjRTNQlhO7msO700vAds0oUEuliu9VutmivHm5VLuw1A2bfZFl1qAQhTp1n+vm6OLsAw
+	 5lonYQ+4MGW0QNISzQONN/9iJYtpXcmgNSsPmJ75KIHYNyE+6LjtgUPBgFksVKf6lxBqw
+	 PiypcNjTNBE4QkPTRrhJk3fkBVvbIxZ6+vHCEGiZ4cgH5q56uxMb2p0ZEsPclQlJdF5Dy
+	 39BrOtVic4X4xaHdS4EqmDS6w6VoP4w5frFUhmMhUvBRS536vbnbptGLnrQAUVu5BfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384955;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4H96oNK05HPDqGMFcHSZDV+GLRl/SceIS9CMfb9cXRM=;
-	b=PoXmTQnVyfvshzp/sfRCfeYhKfG6zw2I9FNP72qSvZpqlWjC2Nh+0YzuEFItJtRixLV8
-	 16q0R27Jiy0Aq1WqY+Ldut86Frp6/aOTgF0mnJ2anPGdTgrRpGEqsGdwoxmgo5Et/DlV1
-	 h0xLQCQ9viGsg+QeeM+Zr3eU+4N4vPIr6OWX5WGfLIHU5eE6FiPHvselMcM6lfo7pOSqu
-	 GeOaEyD7sFIUuZ5amc+xFmTJ9fSVl/BIaOkK9skT7v1v+Ki/kk60ItFaSg/Rf0dLA2kc5
-	 ZHVtzt0hkGazw0IMUbkACHVzb6jywTeCnPejQSVcxA2AIdjmmYCQylegMlgxTgiJEqQ==
+	bh=uPlU3qYSKQYNMgVnMSHSCdEThSHouLA4lErOtc2KLMo=;
+	b=p5VgSa+kvCmZf9GaDVcHwFtEoH38Ot/KoGCwEcvYrzJBH/kL7aKR9fz6alMFrf2/amFj
+	 DxWAoGUYjElOD9IRvqx1VOw+u70tDlIdL6Q/blUag78QIjxk6F0u8RECXwY2OBPRhCgBR
+	 gtWBzDZhSogdupdR98UiQGzGDhGzRSiytHecdbPuiBm6fZNXiREK3br7GetjsAMGnzRNJ
+	 b5vMp51sl6IIDrTTbEqJu+e9f6SwDvC8BD7Pjzp2TZyGnU8q3DoYwGG7+JeMpjOlLCpAe
+	 xpl43xKlo+Xjet9AByWRMyErMcVC4kLoEdSQokdqYFLZ+KeA8CDc2NNH6pj+2CG9LpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kFjA/4x+";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a+kYHmBD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E53606A32D;
-	Fri,  4 Dec 2026 11:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE1C6606A322;
+	Fri,  4 Dec 2026 11:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kFjA/4x+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27A551F00A0A;
-	Fri,  4 Dec 2026 11:49:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a+kYHmBD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE421F0092C;
+	Fri,  4 Dec 2026 11:49:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384952;
-	bh=4H96oNK05HPDqGMFcHSZDV+GLRl/SceIS9CMfb9cXRM=;
+	s=korg; t=1796384955;
+	bh=uPlU3qYSKQYNMgVnMSHSCdEThSHouLA4lErOtc2KLMo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kFjA/4x+z22jGpDasTiFpKTIks7TK3QsYzj0pvxvnYCcSVDT/HIiwo0pWfIFteCEu
-	 ubt2HK7sYbbWzUAE7Qz0yimTvugY3UOqjlcP2MSVrA+1z+1KDDuq/Lz/wOWqNcZn0f
-	 eXhiT7Ikwa8GAOm3qIxWOAF/jDi26nk/m4IIZmdg=
+	b=a+kYHmBDB/1/1P4bUaJ1b6Oih/FoFTRB/7URX8DKQLGgegQtzdDoDFyQv022KqGYj
+	 J88c5siURcytu6lNXmMZa8u2jvGlTTkX3lQ/n0JEKaFVpjxVcd1wM6obLTBWqkYfO4
+	 vrixTRNzPpSN838Ng/fPcBRBcN+kT2ivw4PjgRdE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Will Deacon <will@kernel.org>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Yuan Chen <chenyuan@kylinos.cn>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0360/1167] iommu/arm-smmu-v3: Ensure L2 tables are visible before L1 ptrs
-Date: Fri,  4 Dec 2026 18:56:27 +0900
-Message-ID: <20261204100711.360666391@linuxfoundation.org>
+Subject: [PATCH 6.6 0361/1167] bpf: Roll back freplace link state when bpf_arch_text_poke() fails
+Date: Fri,  4 Dec 2026 18:56:28 +0900
+Message-ID: <20261204100711.385123680@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,64 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mostafa Saleh <smostafa@google.com>
+From: Yuan Chen <chenyuan@kylinos.cn>
 
-[ Upstream commit 84366fb547ed987c4857311da0e5127d95bf97e6 ]
+[ Upstream commit 5ec398d9ec8fe13f8058af9a2e5f5e8f46e0a35a ]
 
-Commit 6fabce53f6b9 ("iommu/arm-smmu-v3: Add a missing dma_wmb() for hitless STE update")
-adds a dma_wmb() to arm_smmu_write_entry() to make sure stream tables
-and context descriptors are observed first.
+A freplace attach claims the target prog by bumping
+tgt_prog->aux->freplace_link_cnt and setting tr->extension_prog.
+bpf_arch_text_poke() then makes the extension take effect.  If the
+poke fails, the claims are never released: the attach unwinds
+through bpf_link_cleanup(), which clears link->prog, so
+bpf_trampoline_unlink_prog() never runs.
 
-However, STE L1 table descriptors are configured directly
-via WRITE_ONCE(), where before that they were zeroed with memset()
-inside dma_direct_alloc() then written to abort in via memset() also
-in arm_smmu_init_initial_stes() without a barrier in both cases which
-means that the SMMUv3 can observe the allocated table before the
-written descriptors causing it to fetch random data.
+Drop the link count under ext_mutex on the error path, and set
+tr->extension_prog only after the poke succeeded.  The count is
+still bumped before the poke: it blocks prog_array updates while
+the entry is patched.
 
-Similarly in arm_smmu_write_cd_l1_desc() where the L1 CD is written
-after dma_alloc_coherent() with no barriers.
-
-Add dma_wmb() in both cases.
-
-Fixes: 48ec83bcbcf5 ("iommu/arm-smmu: Add initial driver support for ARM SMMUv3 devices")
-Reported-by: Sashiko <>
-Reviewed-by: Nicolin Chen <nicolinc@nvidia.com>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Signed-off-by: Mostafa Saleh <smostafa@google.com>
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
-Tested-by: Nicolin Chen <nicolinc@nvidia.com>
-Signed-off-by: Will Deacon <will@kernel.org>
-[ sashal: Adapted the two helpers to the older __le64 *dst signatures and desc->span, adding dma_wmb() before each WRITE_ONCE(*dst, ...) in place of upstream's struct-based context. ]
+Fixes: d6083f040d5d ("bpf: Prevent tailcall infinite loop caused by freplace")
+Fixes: be8704ff07d2 ("bpf: Introduce dynamic program extensions")
+Suggested-by: Leon Hwang <leon.hwang@linux.dev>
+Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Leon Hwang <leon.hwang@linux.dev>
+Link: https://patch.msgid.link/20260928091121.219333-1-chenyuan_fl@163.com
+[ sashal: adapted to older API: link->link.prog and four-argument bpf_arch_text_poke() without BPF_MOD_NOP, with the surrounding context kept as is. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ kernel/bpf/trampoline.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-index 2c5e61786b368..b9b1703a0132c 100644
---- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-+++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-@@ -1033,6 +1033,9 @@ static void arm_smmu_write_cd_l1_desc(__le64 *dst,
- 	u64 val = (l1_desc->l2ptr_dma & CTXDESC_L1_DESC_L2PTR_MASK) |
- 		  CTXDESC_L1_DESC_V;
- 
-+	/* Ensure the zero-cleared L2 table is fully visible. */
-+	dma_wmb();
-+
- 	/* See comment in arm_smmu_write_ctx_desc() */
- 	WRITE_ONCE(*dst, cpu_to_le64(val));
- }
-@@ -1248,6 +1251,9 @@ arm_smmu_write_strtab_l1_desc(__le64 *dst, struct arm_smmu_strtab_l1_desc *desc)
- 	val |= FIELD_PREP(STRTAB_L1_DESC_SPAN, desc->span);
- 	val |= desc->l2ptr_dma & STRTAB_L1_DESC_L2PTR_MASK;
- 
-+	/* Ensure the new L2 table is fully visible. */
-+	dma_wmb();
-+
- 	/* See comment in arm_smmu_write_ctx_desc() */
- 	WRITE_ONCE(*dst, cpu_to_le64(val));
- }
+diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
+index 7747708f13a63..64972e44af6dc 100644
+--- a/kernel/bpf/trampoline.c
++++ b/kernel/bpf/trampoline.c
+@@ -559,9 +559,16 @@ static int __bpf_trampoline_link_prog(struct bpf_tramp_link *link,
+ 		err = bpf_freplace_link_tgt_prog(tgt_prog);
+ 		if (err)
+ 			return err;
++		err = bpf_arch_text_poke(tr->func.addr, BPF_MOD_JUMP, NULL,
++					 link->link.prog->bpf_func);
++		if (err) {
++			/* Undo the claim from bpf_freplace_link_tgt_prog(). */
++			guard(mutex)(&tgt_prog->aux->ext_mutex);
++			tgt_prog->aux->freplace_link_cnt--;
++			return err;
++		}
+ 		tr->extension_prog = link->link.prog;
+-		return bpf_arch_text_poke(tr->func.addr, BPF_MOD_JUMP, NULL,
+-					  link->link.prog->bpf_func);
++		return 0;
+ 	}
+ 	if (cnt >= BPF_MAX_TRAMP_LINKS)
+ 		return -E2BIG;
 -- 
 2.53.0
 
