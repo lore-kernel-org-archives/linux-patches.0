@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379430;
-	b=Xs6BGzZE6Y3JYCMzrnsW9aa4J4L6b8V2XQlLHhL7O0Bhs/zEfnUYgcsgPUwn0nR3GH93
-	 723cJzI9a6IchyNHuxJzPZAgYYcUDbQQ15CU5dl0OFUZXqZfaMD7Uymta5uy2bQ4pLmeK
-	 4zlb1mBWQMRbFmQ2k7y7RcS0lvjzXqPvSmD9spdNs//p1wU7Ci+5F5pWwHx7Uunm3GtiN
-	 vajhAG9FGz8IcRvTCpJWgof6gp/COGMcyd6Q3B1wXZEGICsZJKxCu8I7MRuAEwAcZyRuP
-	 46itPlurN9gpwHRpwVdEgmFIc5/BPsIwWJn8VYfrCRd9zsbx6k2jOkzL7xT5EIzlrRg==
+	t=1796379431;
+	b=4NK1E20SsZoYMQMfijDyI5gK8PS5mnBDQZxskYckc9ozGa+QB+TFEqXZvwYzcE549Uwy
+	 J92RR+oBd31IHzdB16mkh5ylZvR3u6/eZCnl7m343Wp8nEZP2WvCtqh+D5FCPuMOrMv4X
+	 sgiWXgd0OVs0Mx0Pfa79tf/JEvG6TbwfGZ4cDJ6dCuLYLezdkbCnQW2E1VBqXMRQr4cwQ
+	 4zAxb5+0qFePcJHY5f5MadFPhFcL3vWrJbDYF/SCsTnWicf7sB539MzcrpnMN3eGQqK3h
+	 v2HJN52kllE56zIM9xVeNzLzpRcLbInp0xpydWyNA18QA5ROVqlWgPhVWROdM47VZkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DQLigVWwEym2j4l9ffHdEFTfqkkQ8FKM5Zg4sQ6bpOg=;
-	b=kLc/Ar42fVp6sKg6dhAZ4CnGkvVj79Qs7KvG/MWAnTMq86eGFz8tpBwHU+xUJ5dkqmoU
-	 vTZRQ7rIg3QK9UjfRGFtZJ08IB8qagRGPUs2QfBtKW+WdGy1DH8jn9D5ICZvUEyasa1ui
-	 B2Xi1RC/BYh40s+R8NC8STejAHQLHTLyGpAH7SnY4zrvxU4qMKeevR6Eo1O22nFOnHA1w
-	 ce1WUDtAsvCXfckA2/bweZNfkIY7FMiNPvB73pDnw0fS4pDTh1apXWSFSWWc8n7rd7t9p
-	 3tpMZz+DczQR2Ks9anyd54NKSsT+IJvmLkba+hQjmKdyDwLGteRFPACQTfxViKp6aSQ==
+	bh=y2tF/2ZnpPt5zMaF7vJnpzpjepPeA8Z7S6xrmCU+7Is=;
+	b=AtGYCCHISXhRqGsl4TWotCtASn2j0e5/QzvZ6Q42mHXPz2ugR8+trpzWDKXiK72JMhAO
+	 EX2speZdsqdeGfGLXZOehj6diXEExTyeHfpQvNsholI1VgPEUBW7adpLS8DTK8d0b7kMN
+	 fxmyREqxVvfHKhoH12K+pfd+dYASuIUUAtvPQ7xrLcFeTL9ckAvnfus+71e+jxITXg54f
+	 hjW8LOzidoXMyvreUkEK4ZakciNs8FeQSPReL7tJmRe4JfHdbpT8ioR3g8m/8IEuKTUiN
+	 q1i3tv2n6eUUaTVbGOJ2n8oMUk8ArzL9lE/yy/3F1w5cxGBrbEymqot68+ygE22/jsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1iBE0TGp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kxy06e0L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E1A606A322;
-	Fri,  4 Dec 2026 10:17:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D735B606A322;
+	Fri,  4 Dec 2026 10:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1iBE0TGp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208981F000C2;
-	Fri,  4 Dec 2026 10:17:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kxy06e0L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C9E1F000CE;
+	Fri,  4 Dec 2026 10:17:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379429;
-	bh=DQLigVWwEym2j4l9ffHdEFTfqkkQ8FKM5Zg4sQ6bpOg=;
+	s=korg; t=1796379431;
+	bh=y2tF/2ZnpPt5zMaF7vJnpzpjepPeA8Z7S6xrmCU+7Is=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1iBE0TGpbPP1BaSF4aPek8KR6YWkYjEcGk5zGCFHlt9OveTLr5HGIRuuH025VQH6y
-	 Xq62/bCz7MHSkm6AkEAspeGG1MP8gcZ2XqlwyVLC4mZBvwmelShDXPzgo0F7Prf0Z6
-	 fjBjnWSLxgqQXfJcaHYzOVubocGGyEqZvw0bYBLs=
+	b=kxy06e0LIvJ2Q0r9iXPNCpqAwpxk2rOy+GhNs3zf0/8P45OexuM07JGSZERU6vkFT
+	 e/RwUX6cDgQO8OinZSDLP0pBrYa3YGApiHNvNiRaWnNc93TX0doCDJovKbP24hkJEb
+	 Se+EZBGn4GgbV+4mfA6+wlAZ/TTEGpagkjZqg+Go=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Taesoo Kim <tsgatesv@gmail.com>,
-	Cen Zhang <cenzhang@linux.microsoft.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	"Denis V. Lunev" <den@openvz.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 013/555] net: gro: invalidate frag0 after a pull
-Date: Fri,  4 Dec 2026 19:00:56 +0900
-Message-ID: <20261204100604.455555463@linuxfoundation.org>
+Subject: [PATCH 6.12 004/555] virtio_balloon: factor out virtballoon_quiesce()
+Date: Fri,  4 Dec 2026 19:00:47 +0900
+Message-ID: <20261204100604.130935228@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,193 +70,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Denis V. Lunev <den@openvz.org>
 
-[ Upstream commit 98d949a15ff9d3fffaa6983223178374aab92db6 ]
+commit 29536a923a9412812eb3e378258019b54538a220 upstream.
 
-Since commit bd56a29c7a4e ("net: gro: change skb_gro_network_header()"),
-skb_gro_header_slow() no longer invalidates NAPI_GRO_CB(skb)->frag0
-after pskb_may_pull(). skb_gro_may_pull() keeps comparing against the
-frag0_len value set in skb_gro_reset_offset(), assuming that after a
-slow pull, all later accesses are beyond frag0_len.
+virtballoon_remove() stops all of the balloon's asynchronous work (the
+free page reporting worker, the inflate/deflate and stats workers, the
+OOM notifier and the free page shrinker) before tearing the device
+down. A following change needs the same teardown from a .shutdown
+handler, so move it into a virtballoon_quiesce() helper.
 
-This is not true:
+No functional change.
 
-- udp4_gro_receive() and udp6_gro_receive() read the network header
-  with skb_gro_network_header() after udp_gro_udphdr() pulled the
-  UDP header.
-
-- vxlan_gro_receive() calls skb_gro_remcsum_cleanup() at a lower
-  offset after the inner handlers pulled their headers.
-
-- skb_gro_remcsum_process() can pull beyond the inner Ethernet header
-  before eth_gro_receive() reads it.
-
-- napi_frags_skb() calls __skb_pull(skb, ETH_HLEN) after a slow pull,
-  so frag0 still points to the Ethernet header.
-
-If the pull consumed the first page fragment, __skb_pull_tail() released
-it. If the head had to grow, pskb_expand_head() freed the old one.
-These reads, and the 2-byte write in skb_gro_remcsum_cleanup(), then
-access memory the skb no longer holds a reference on.
-
-esp4_gro_receive(), esp6_gro_receive(), skb_gro_receive_list() and
-udp_gro_receive_segment() also pull directly and never invalidated
-frag0.
-
-Add skb_gro_frag0_invalidate(), which only clears frag0_len, and call
-it before each of these pulls. This is a single store in the slow path,
-and frag0 stays non NULL, so skb_gro_network_header() does not need
-a NULL test.
-
-frag0 must be invalidated even if the pull fails: __pskb_pull_tail()
-can return NULL after pskb_expand_head() freed the old head, for
-instance if a frag_list member has to be cloned or pulled.
-
-As frag0 is now invalidated before a pull that can fail,
-gro_try_pull_from_frag0() can see an skb whose linear part does not
-cover skb_gro_offset() while frag0 still points to the start of the
-packet, for instance after skb_gro_remcsum_cleanup() pulled a shorter
-length. Copying from frag0 would then corrupt the headers: only use
-frag0 while frag0_len is not zero, and use pskb_may_pull() otherwise.
-If this pull fails, for instance after a failed pskb_pull() in
-esp4_gro_receive(), do not hold the packet: later GRO lookups and
-gro_complete() handlers expect its headers in the linear part.
-
-This was found by Taesoo Kim and Cen Zhang, using LLM assisted code
-analysis, and confirmed with reproducers.
-
-Fixes: bd56a29c7a4e ("net: gro: change skb_gro_network_header()")
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Cc: stable@vger.kernel.org
-Reported-by: Taesoo Kim <tsgatesv@gmail.com>
-Reported-by: Cen Zhang <cenzhang@linux.microsoft.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261104151042.1157782-3-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Denis V. Lunev <den@openvz.org>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20260624140846.2616797-3-den@openvz.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/gro.h       | 10 ++++++++++
- net/core/gro.c          | 20 ++++++++++++++++----
- net/ipv4/esp4_offload.c |  1 +
- net/ipv4/udp_offload.c  |  1 +
- net/ipv6/esp6_offload.c |  1 +
- 5 files changed, 29 insertions(+), 4 deletions(-)
+ drivers/virtio/virtio_balloon.c | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/include/net/gro.h b/include/net/gro.h
-index 8cb718eae5b32..33768091ccf7f 100644
---- a/include/net/gro.h
-+++ b/include/net/gro.h
-@@ -163,9 +163,19 @@ static inline bool skb_gro_may_pull(const struct sk_buff *skb,
- 	return likely(hlen <= NAPI_GRO_CB(skb)->frag0_len);
+diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
+index 5a093d8786b7f..a3b6e38752ab9 100644
+--- a/drivers/virtio/virtio_balloon.c
++++ b/drivers/virtio/virtio_balloon.c
+@@ -1120,26 +1120,39 @@ static void remove_common(struct virtio_balloon *vb)
+ 	vb->vdev->config->del_vqs(vb->vdev);
  }
  
-+/* A pull can release the page fragment frag0 points to, or reallocate
-+ * skb->head, even if it fails. Call this before the pull, to make sure later
-+ * skb_gro_header() and skb_gro_network_header() calls no longer use frag0.
+-static void virtballoon_remove(struct virtio_device *vdev)
++/*
++ * Stop all asynchronous balloon work. The device must still be alive so that
++ * in-flight requests can drain via the host before it is reset or freed.
 + */
-+static inline void skb_gro_frag0_invalidate(struct sk_buff *skb)
-+{
-+	NAPI_GRO_CB(skb)->frag0_len = 0;
++static void virtballoon_quiesce(struct virtio_balloon *vb)
+ {
+-	struct virtio_balloon *vb = vdev->priv;
++	struct virtio_device *vdev = vb->vdev;
+ 
+-	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_REPORTING))
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_REPORTING))
+ 		page_reporting_unregister(&vb->pr_dev_info);
+-	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
+ 		unregister_oom_notifier(&vb->oom_nb);
+-	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		virtio_balloon_unregister_shrinker(vb);
++
+ 	spin_lock_irq(&vb->stop_update_lock);
+ 	vb->stop_update = true;
+ 	spin_unlock_irq(&vb->stop_update_lock);
+ 	cancel_work_sync(&vb->update_balloon_size_work);
+ 	cancel_work_sync(&vb->update_balloon_stats_work);
+ 
+-	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT)) {
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		cancel_work_sync(&vb->report_free_page_work);
 +}
 +
- static inline void *skb_gro_header_slow(struct sk_buff *skb, unsigned int hlen,
- 					unsigned int offset)
- {
-+	skb_gro_frag0_invalidate(skb);
- 	if (!pskb_may_pull(skb, hlen))
- 		return NULL;
- 
-diff --git a/net/core/gro.c b/net/core/gro.c
-index 3cf9855991efe..f85b9c4c3fbd7 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -249,6 +249,7 @@ int skb_gro_receive_list(struct sk_buff *p, struct sk_buff *skb)
- 	if (unlikely(skb->remcsum_offload))
- 		return -EINVAL;
- 
-+	skb_gro_frag0_invalidate(skb);
- 	if (!pskb_may_pull(skb, skb_gro_offset(skb))) {
- 		NAPI_GRO_CB(skb)->flush = 1;
- 		return -ENOMEM;
-@@ -463,12 +464,19 @@ static void gro_pull_from_frag0(struct sk_buff *skb, int grow)
- 	}
- }
- 
--static void gro_try_pull_from_frag0(struct sk_buff *skb)
-+static bool gro_try_pull_from_frag0(struct sk_buff *skb)
- {
- 	int grow = skb_gro_offset(skb) - skb_headlen(skb);
- 
--	if (grow > 0)
-+	if (grow <= 0)
-+		return true;
++static void virtballoon_remove(struct virtio_device *vdev)
++{
++	struct virtio_balloon *vb = vdev->priv;
 +
-+	/* frag0 can only be used if no pull happened. */
-+	if (likely(NAPI_GRO_CB(skb)->frag0_len)) {
- 		gro_pull_from_frag0(skb, grow);
-+		return true;
-+	}
-+	return pskb_may_pull(skb, skb_gro_offset(skb));
- }
- 
- static void gro_flush_oldest(struct napi_struct *napi, struct list_head *head)
-@@ -569,13 +577,17 @@ static enum gro_result dev_gro_receive(struct napi_struct *napi, struct sk_buff
- 	if (NAPI_GRO_CB(skb)->flush)
- 		goto normal;
- 
-+	/* Must be called before setting NAPI_GRO_CB(skb)->{age|last}.
-+	 * A held packet must have its headers in the linear part.
-+	 */
-+	if (unlikely(!gro_try_pull_from_frag0(skb)))
-+		goto normal;
++	virtballoon_quiesce(vb);
 +
- 	if (unlikely(gro_list->count >= MAX_GRO_SKBS))
- 		gro_flush_oldest(napi, &gro_list->list);
- 	else
- 		gro_list->count++;
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		destroy_workqueue(vb->balloon_wq);
+-	}
  
--	/* Must be called before setting NAPI_GRO_CB(skb)->{age|last} */
--	gro_try_pull_from_frag0(skb);
- 	NAPI_GRO_CB(skb)->age = jiffies;
- 	NAPI_GRO_CB(skb)->last = skb;
- 	if (!skb_is_gso(skb))
-diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
-index abd77162f5e75..2309468cfc3d4 100644
---- a/net/ipv4/esp4_offload.c
-+++ b/net/ipv4/esp4_offload.c
-@@ -37,6 +37,7 @@ static struct sk_buff *esp4_gro_receive(struct list_head *head,
- 	__be32 seq;
- 	__be32 spi;
- 
-+	skb_gro_frag0_invalidate(skb);
- 	if (!pskb_pull(skb, offset))
- 		return NULL;
- 
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 24f2cd86bbb5b..7df56d85ccacb 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -603,6 +603,7 @@ static struct sk_buff *udp_gro_receive_segment(struct list_head *head,
- 			pp = p;
- 		} else {
- 			if (NAPI_GRO_CB(skb)->is_flist) {
-+				skb_gro_frag0_invalidate(skb);
- 				if (!pskb_may_pull(skb, skb_gro_offset(skb))) {
- 					NAPI_GRO_CB(skb)->flush = 1;
- 					return NULL;
-diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
-index 22895521a57d0..ca947cb94fb78 100644
---- a/net/ipv6/esp6_offload.c
-+++ b/net/ipv6/esp6_offload.c
-@@ -64,6 +64,7 @@ static struct sk_buff *esp6_gro_receive(struct list_head *head,
- 	if (NAPI_GRO_CB(skb)->proto == IPPROTO_UDP)
- 		encap_type = UDP_ENCAP_ESPINUDP;
- 
-+	skb_gro_frag0_invalidate(skb);
- 	if (!pskb_pull(skb, offset))
- 		return NULL;
- 
+ 	remove_common(vb);
+ 	kfree(vb);
 -- 
 2.53.0
 
