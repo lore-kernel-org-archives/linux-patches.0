@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387287;
-	b=xJmac1vWMz/GJNmP2Oxz4lt/TKIpFmXzSYYIKo/wjwwcP3ve9QFMXK63oD8NcYutFoss
-	 VZ3OlUCUyxCSrvEqi9guucMg/+DhmBdm8Pls5FnKMgqoC/QOH89vakvFTDGs93GkXUNQU
-	 Sx13M9F5XmqBvASlAifTnmm93swK2sGyu+qSWoq2hm2NsRlYn4sL1zkJdFZUOFFQRMVKX
-	 ZE9mHW4cvlwYiPyxJLuzADhxoTU0ZD8wCprs5oQ4EaxN4/rIqEih2uoILnN6Q1KrQyGZi
-	 dXjypC5bzxLPlR1nbEXCRFDaYuBqhbFNT9GeI5er77xmRmvko6cEMTneGaGL7UkEyoQ==
+	t=1796387289;
+	b=XbSbkn37mKzzmFD6BsZJaS4vqG8yJp3kXiooh6cgymxTCQtjKJD7Ip7MzjilZtlpvrxW
+	 LuTM/cFW6fpIE/5TXpve1pT+Co/NzZKwJUyB4F8C/F+zk+6YU1lYOEJiDbSCA0TxXbeud
+	 1owm2ualrw9mS2mjabetxCdHE31JQ6Bc/9LEIkpuLwZntRpDNO3NHCLlkZjCkzcXqOAlY
+	 LTfv81q9NvUGdfFn8UjZMDVPsomQk5EPfM7uYb3rdGSpyGxHquygTfT08f/mNXh1FguNa
+	 SFha1oPgOKTHt6dsDXwDE+Pw+yQE7xi47ycAv0qfGrNhnPxc/bOJEFB2yZg5/p7rQ5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387289;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8FKIFefpGMB0+KJOZ5v0sxlCf4wtCozOCDmU9mNMHYQ=;
-	b=G9opKRcVhbIPo2uTO0gQhYJ8T/L7LLLlQmb+OaQu4FIoKEPNjpFMVliwEj3+gD6EWpK2
-	 hDTU9GKvdT0HYW8nQWMfOJNbdRJgDkCQLLTIYKsQIpjC8vFiR5DBicL9+cwlyUVlt0nBP
-	 jwwKEebP4VJPynLus4eCB703ZI/SNerc471WNhFpAWE88JUkF5mKOy/ZfqTGgPnVQHM9F
-	 Gz5bY6rTyEK0Dj5dKcAwWhX5Qj09EYOIW1X+r2aJ4fpYkDRhE03AK1ZCCR0Djtl3in5Tw
-	 Ap764q+RhYLF2vRYt9+Zia//3sMESARimqcXAXnl4f9ZqAmjj58cqs/yNSrbbnvpVZA==
+	bh=yWwuKKVOzRyMSisrKbO/HH+yC8aJoesDUPnJ8gBZuzc=;
+	b=ZGNFYoOj+3B4ivWPvX1ZCC7nXK39UI3Rk/CSZFOIbR3AhvZaWMCF15BXDR06FAe238NQ
+	 QqUw83EV3PlxGEUDqRYdJmwL7WVbzdQvS5SDlussRdEm6g8QwbEJ5OF7A8IJn8kaNheFC
+	 Pa7feCMXUH9pkIYzXY+LIGPKOF9/hXvkgmNA5Kdnq0Shz6yxsJDMaXuCIxtCU6CMFoFYg
+	 IstIwmPr2UWVPnPeZ7zWS6Bx9Eumj/P6irLss+FaLkR5oLBqO6dO4qsK8rER4YRyZayyz
+	 duJFlQchwnTgFkcm+IX7SQuVnDE2KF7WIopHTs/iYOl2G1FKMYi5v4AiuzNJbbtDXbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FA1KI7DN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ayTi/SHB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9FE2606A322;
-	Fri,  4 Dec 2026 12:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6867606A322;
+	Fri,  4 Dec 2026 12:28:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FA1KI7DN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E972D1F000C2;
-	Fri,  4 Dec 2026 12:28:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ayTi/SHB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCA91F000CE;
+	Fri,  4 Dec 2026 12:28:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387287;
-	bh=8FKIFefpGMB0+KJOZ5v0sxlCf4wtCozOCDmU9mNMHYQ=;
+	s=korg; t=1796387289;
+	bh=yWwuKKVOzRyMSisrKbO/HH+yC8aJoesDUPnJ8gBZuzc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FA1KI7DNB8E98aHnohIJZZllnoGQOjasJTU/JP/RoJuio72AcQ7vl23O0hyq4VuDE
-	 Wo5LX3z3ytJAQc0QJpI5/tyk5Uy+o3rmbUHTCUGNWH2sy9jz4HKb4QmYoplNocG8HX
-	 kPBOx0pzU7rCUpwsseHfL9lNMRgsCCrQWNLZPDyg=
+	b=ayTi/SHBcMoQjMYQb4SJGfCB3c6mXzvT7O59fot4SslabFoYhJyM0nM9tlgFveKQ6
+	 ATSeAVGC8qXaEFp6uSv2jIzkvBGHzMQ99LyNFxUKoyOZfKyjZtBqmonSgCruuiuDGU
+	 LxWwnuMrhHbxL42AuNv24XHre/4/WAtFTl0W65fw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Umang Pokhriyal <umangpokhriyall@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Chase Hiltz <me@chasehil.tz>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0181/1059] tun: delete the flow entries of the moved queue on detach
-Date: Fri,  4 Dec 2026 18:55:12 +0900
-Message-ID: <20261204100648.966923094@linuxfoundation.org>
+Subject: [PATCH 6.1 0182/1059] ipv4: route: dont blackhole in-use routes when retiring fnhe routes
+Date: Fri,  4 Dec 2026 18:55:13 +0900
+Message-ID: <20261204100648.994008457@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,53 +70,101 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Umang Pokhriyal <umangpokhriyall@gmail.com>
+From: Chase Hiltz <me@chasehil.tz>
 
-[ Upstream commit 4cc0a3f897074cea28dae38f1cd9bb230dae5d86 ]
+[ Upstream commit ae89f2724db1afa96a1f1b661174fc41ae1e88fa ]
 
-When a queue is detached, __tun_detach() moves the last queue into the
-freed slot and decrements tun->numqueues. The flow entries that point at
-the old index of the moved queue, now tun->numqueues, are meant to be
-deleted, but the call passes tun->numqueues + 1, an index that never
-exists, so nothing is deleted.
+When a route cached in a nexthop exception (fnhe) is replaced or
+flushed, rt_bind_exception() and fnhe_flush_routes() call
+dst_dev_put() on it. That sets dst->dev to blackhole_netdev and
+dst->input/output to dst_discard*(), but other CPUs can still be
+using the route, e.g. as a noref dst taken from the fnhe under RCU.
+Packets that reach dst_input() or dst_output() after that are dropped.
 
-Until those entries are refreshed by a write on their flow or age out,
-tun_automq_select_queue() returns an index past the last queue, and
-netdev_core_pick_tx() sends every such flow to queue 0 and warns:
+If dst_dev_put() runs after a forwarded packet has entered ip_output(),
+ip_skb_dst_mtu() in __ip_finish_output() can return the MTU of
+blackhole_netdev (68), and ip_fragment() can then drop a DF packet and
+send ICMP_FRAG_NEEDED with mtu 68 to its source.
 
-  tapq0 selects TX queue 3, but real number of TX queues is 3
+Commit 5018c59607a5 ("ipv4: fix race condition between route lookup and
+invalidation") fixed the same race in rt_cache_route() by putting the
+old route on the uncached list instead of calling dst_dev_put(). Do the
+same for routes retired from an fnhe. rt_flush_dev() still moves them
+to blackhole_netdev when their device is unregistered.
 
-Found with an LLM while testing how a VMM detaches tap queues when a
-guest lowers its virtio-net queue pairs. With four queues, 30 flows
-learned on queue 3 and queue 1 detached, all 30 went to queue 0 with the
-warning; with this patch they are spread by hash and no warning is
-printed (3 runs each, in a guest booted on net).
+fnhe routes are also retired on fnhe expiry (ip_del_fnhe()) and
+eviction (fnhe_remove_oldest()). Those paths don't bump rt_genid, so
+without the obsolete marking ipv4_dst_check() could still accept the
+route. Keep marking retired routes DST_OBSOLETE_DEAD, as dst_dev_put()
+did, so that users that cached them, such as sockets, look up again.
 
-Pass tun->numqueues.
+In a netns reproducer that forwards IPv4 traffic over an ip6tnl device,
+with an fnhe for the destination, while the FIB keeps changing, this
+patch stops the mtu 68 ICMPs and the drops.
 
-Fixes: 96442e42429e ("tuntap: choose the txq based on rxq")
-Signed-off-by: Umang Pokhriyal <umangpokhriyall@gmail.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261104174240.138491-1-umangpokhriyall@gmail.com
+Fixes: 95c47f9cf5e0 ("ipv4: call dst_dev_put() properly")
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Chase Hiltz <me@chasehil.tz>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261105182640.2999521-1-me@chasehil.tz
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv4/route.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 1b4700feed4db..22f35e92f5424 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -671,7 +671,7 @@ static void __tun_detach(struct tun_file *tfile, bool clean)
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index fa2d3f4490a6d..dacdbd150fba5 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -583,6 +583,17 @@ static void ip_rt_build_flow_key(struct flowi4 *fl4, const struct sock *sk,
+ 
+ static DEFINE_SPINLOCK(fnhe_lock);
+ 
++/* Other CPUs may still be using @rt, so don't dst_dev_put() it.
++ * rt_flush_dev() handles it if its device is unregistered.
++ * Marking it dead makes ipv4_dst_check() fail for users that cached it.
++ */
++static void fnhe_retire_route(struct rtable *rt)
++{
++	WRITE_ONCE(rt->dst.obsolete, DST_OBSOLETE_DEAD);
++	rt_add_uncached_list(rt);
++	dst_release(&rt->dst);
++}
++
+ static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
+ {
+ 	struct rtable *rt;
+@@ -590,14 +601,12 @@ static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
+ 	rt = rcu_dereference(fnhe->fnhe_rth_input);
+ 	if (rt) {
+ 		RCU_INIT_POINTER(fnhe->fnhe_rth_input, NULL);
+-		dst_dev_put(&rt->dst);
+-		dst_release(&rt->dst);
++		fnhe_retire_route(rt);
+ 	}
+ 	rt = rcu_dereference(fnhe->fnhe_rth_output);
+ 	if (rt) {
+ 		RCU_INIT_POINTER(fnhe->fnhe_rth_output, NULL);
+-		dst_dev_put(&rt->dst);
+-		dst_release(&rt->dst);
++		fnhe_retire_route(rt);
+ 	}
+ }
+ 
+@@ -1510,10 +1519,8 @@ static bool rt_bind_exception(struct rtable *rt, struct fib_nh_exception *fnhe,
+ 		if (do_cache) {
+ 			dst_hold(&rt->dst);
+ 			rcu_assign_pointer(*porig, rt);
+-			if (orig) {
+-				dst_dev_put(&orig->dst);
+-				dst_release(&orig->dst);
+-			}
++			if (orig)
++				fnhe_retire_route(orig);
+ 			ret = true;
  		}
  
- 		synchronize_net();
--		tun_flow_delete_by_queue(tun, tun->numqueues + 1);
-+		tun_flow_delete_by_queue(tun, tun->numqueues);
- 		/* Drop read queue */
- 		tun_queue_purge(tfile);
- 		tun_set_real_num_queues(tun);
 -- 
 2.53.0
 
