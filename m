@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386261;
-	b=JRC8ZKoLEXsj9rpf6XP8cDa0BYnexS2LgZQ4u6gJaQwf4BWcAd62Yip2y0cFUwg0dgVl
-	 RvbbEFUmqH0qeQovCzXSSXgoCy27pe/NZVx0zEDcZ8pTF8EEmxp2rpnvpv5eCIMrr+eSi
-	 Jl1z8iA5obquOLwVrOCyhVQ6pWvJrAZVPWTtXbzF6Fk7u//SVriZzABc1ZoS/G6D4Msq9
-	 mlPTEZMqnUcF0gPhDtDm4S83Q2cMZjCF1Y649rFweKsqA7+ukgfXDa4I3vLs4XncbwrED
-	 0D5RGhSQnVG1/O9jRzTF15S1HV4WeEsagT33Cfk3vdFEGe1y50QGyTjtLTjqwy+nhrg==
+	t=1796386264;
+	b=0N34FIV/XFKUo62tx6K7rSq1KuRVF6L0T5Rt+OznH1W+cBGLmjppWKCfcB9vK4ZG5j5k
+	 fMEExpphhqs+GQqHkbuAH5NlgCZA6oAoSUDuSWx0yU+KqDzrbgrgAu55oOalaKVNOSJLq
+	 iCWFVTGaQ/xs8j4UZ3TW/3s4YsJtNtPUymmA4VWq3sK8xOp2bsfNe7/GtE4qSrciOG/Np
+	 3ODzH5BceFKM7lagt86J/yXgfJwStYbj0GHw5U38kgUymHCaQ/0uyAeVKpZfOvtYUkLo0
+	 Dol0ClCl33ImzMGx7nH8XAWQe6lmuqlzX8PxXKx60vVJ+dhiktJWnY7ZV6GSSfSXGEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jAdQ4dbw+NlQ8ZpFU6o6oqshvAigK+oE/6aAY27wo4Q=;
-	b=XOGtjQzMqmZiGbN6D75nG6mXoAA+LzOqZhK43wvqtSzjGLLimf4kZhN+Sk5OieF564Yt
-	 Ly9ll9tV09juXxzKeVpKmAaUbMyLJz4wA+b/ooOKARQrvWpp/OlBZfFFxlvK0BlrdCXpC
-	 CALuVu2eWwB6H0G5v4CcgkbX8m5Kx/a4Mgmu7BtPreH0El7oUvSo+/4dGZAFqMRjcai2x
-	 kjWOMisCD9IsUMaQqV6gbZy6rAPYMBKag518VjCxeoK23nisJvRdO/+MK+WX0Xjh9EwkD
-	 Cf56PHnI2jCTh3qdpopu6v3HVsqtkPqssb2fKDqEKiEv3lD8eF1HiMz2P+TKoAuks7Q==
+	bh=QYTPOnhy9oS43WpAMHUkW2zOfVQ8MJDmO7tMTRD+VEY=;
+	b=cGW26GaXQ9TFoQhWfkTvjUshS1LCGjXRJK1Vwie+5h+Xs/7W+OxGhECKGMGYl1aUUV/g
+	 DYfjYPTKjggq+vA8deXPZuDMv3WUPerTfZ1MtPfc3rFo8wQafaUkkovJrFbBeJk9GQ5LI
+	 wN3AlVK2rEQINEetKvgvggIYA1DFqQ9MsolZvDgV6+Q+983SMKx7rsm/rdyqYJIp3X9H8
+	 m69SYqieUdWAW8QgCiFZo38Ba5w81WhPf5G0cgai+2/RZuj07WvPqLoSxFz/QQm87s/+F
+	 c5wlzddM4Rlu++OZjV7dzFzuw+rqpeHCiSFjb/3wXvU4WrZDohDbkGwUElfCaIPmMZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q0B9yUE8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BU5t6x2K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132CC606A322;
-	Fri,  4 Dec 2026 12:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC01606A681;
+	Fri,  4 Dec 2026 12:11:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q0B9yUE8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85EBB1F00931;
-	Fri,  4 Dec 2026 12:11:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BU5t6x2K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4891F00931;
+	Fri,  4 Dec 2026 12:11:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386260;
-	bh=jAdQ4dbw+NlQ8ZpFU6o6oqshvAigK+oE/6aAY27wo4Q=;
+	s=korg; t=1796386263;
+	bh=QYTPOnhy9oS43WpAMHUkW2zOfVQ8MJDmO7tMTRD+VEY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q0B9yUE8l7G5AfdyOV/rpOWm7GIvuzOkNPDJ82BGOvAzNNdKEWno4tGzvFdFl7n8n
-	 kpp5IE85vgZ3PG64Uhv/hDSicI8TbmLIftMYYITVW1SHl7BOtQU22PSNAdqQioN2kz
-	 y9AaYev19Z7NvhzHd2c9EjmplmS0HP5quDED79yc=
+	b=BU5t6x2KOTOiGWXbcHB5eFkwhfGjvUf6f9oKZELvL55owvbYPdrUYr2wvmUlI2udv
+	 hOYxlVqEAqFbOselXWe4s09BBIZe8XTGTacZWFlAEaRlm1crCmK7VO0stOjjNY94Nl
+	 uVhtFvxLAvKCbghWTpGFaF6RO/JnWPs4zBJi5574=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Colton Lewis <coltonlewis@google.com>,
-	Marc Zyngier <maz@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0853/1167] irqchip/gic-v4: Use a separate lockdep class for vPE doorbell IRQs
-Date: Fri,  4 Dec 2026 19:04:40 +0900
-Message-ID: <20261204100724.335747380@linuxfoundation.org>
+Subject: [PATCH 6.6 0889/1167] Bluetooth: hci_core: Dont fail removing a monitor unknown to the controller
+Date: Fri,  4 Dec 2026 19:05:16 +0900
+Message-ID: <20261204100725.343988950@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,91 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Colton Lewis <coltonlewis@google.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 7100185bdc1162eb2eca1dd20a036314e27f1561 ]
+[ Upstream commit 8d3e5e6fe6d0be5634b28788abf5685d571b13a4 ]
 
-By default, init_desc() assigns the shared irq_desc_lock_class lockdep
-key to desc->lock for every struct irq_desc. Device drivers that
-register an IRQ affinity notifier establish a lock dependency chain of
-&irq_desc_lock_class --> &pool->lock --> &p->pi_lock --> &rq->__lock
-when irq_set_affinity_locked() calls schedule_work() while holding
-desc->lock.
+hci_remove_adv_monitor() frees the monitor when the controller has no
+matching handle for it but still returned -ENOENT, so callers took it for
+a failure of a monitor that is gone, and hci_remove_all_adv_monitor()
+stopped at the first one leaving the others behind. Return success since
+the monitor was removed.
 
-On GICv4 systems, scheduling out a KVM vCPU calls kvm_sched_out() ->
-kvm_arch_vcpu_put() -> vgic_v3_put() -> vgic_v4_put() ->
-its_make_vpe_non_resident() -> irq_set_vcpu_affinity() while holding the
-scheduler runqueue lock (&rq->__lock). Acquiring the vPE doorbell IRQ's
-desc->lock establishes &rq->__lock --> &irq_desc_lock_class, triggering
-a lockdep circular locking splat:
+Found by the sashiko.dev review of the previous revision of this series.
 
-  WARNING: possible circular locking dependency detected
-  ------------------------------------------------------
-  VCPU-0/109705 is trying to acquire lock:
-  ffff0001e41e4cc8 (&irq_desc_lock_class){-.-.}-{2:2}, at: __irq_get_desc_lock+0x5c/0xb0
-
-  but task is already holding lock:
-  ffff00dad15fd260 (&rq->__lock){-.-.}-{2:2}, at: __schedule+0x23c/0x1850
-
-  which lock already depends on the new lock.
-
-  Chain exists of:
-    &irq_desc_lock_class --> &p->pi_lock --> &rq->__lock
-
-   Possible unsafe locking scenario:
-
-         CPU0                    CPU1
-         ----                    ----
-    lock(&rq->__lock);
-                                 lock(&p->pi_lock);
-                                 lock(&rq->__lock);
-    lock(&irq_desc_lock_class);
-
-GICv4 vPE doorbell IRQs are internal to KVM and GICv4, set
-IRQ_NO_BALANCING, and never register an affinity notifier or queue work
-under desc->lock. However, under forced IRQ threading (threadirqs or
-CONFIG_PREEMPT_RT), request_irq() creates an IRQ thread for the doorbell
-handler, causing irq_set_affinity() -> irq_set_thread_affinity() in
-vgic_v4_load() to call wake_up_process() under desc->lock and establish
-a real desc->lock --> &p->pi_lock --> &rq->__lock dependency on the vPE
-doorbell IRQ itself.
-
-Mark vPE doorbell IRQs with irq_set_nothread() so they are never
-force-threaded, and assign them a dedicated lockdep class in
-its_alloc_vcpu_irqs() via irq_set_lockdep_class().
-
-Fixes: 8e01d9a396e6 ("KVM: arm64: vgic-v4: Move the GICv4 residency flow to be driven by vcpu_load/put")
-Signed-off-by: Colton Lewis <coltonlewis@google.com>
-Link: https://patch.msgid.link/20261027180610.2840837-1-coltonlewis@google.com
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261117185737.3758255-1-luiz.dentz%40gmail.com
+Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/irqchip/irq-gic-v4.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/bluetooth/hci_core.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/irqchip/irq-gic-v4.c b/drivers/irqchip/irq-gic-v4.c
-index b6821e734579f..b52f1b6160c16 100644
---- a/drivers/irqchip/irq-gic-v4.c
-+++ b/drivers/irqchip/irq-gic-v4.c
-@@ -162,6 +162,8 @@ static void its_free_sgi_irqs(struct its_vm *vm);
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 69a4fdc7baf7a..7c0f7f2a392db 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -2042,7 +2042,10 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
+ 	hci_free_adv_monitor(hdev, monitor);
+ 	hci_dev_unlock(hdev);
  
- int its_alloc_vcpu_irqs(struct its_vm *vm)
- {
-+	static struct lock_class_key vpe_irq_lock_class;
-+	static struct lock_class_key vpe_irq_request_class;
- 	int vpe_base_irq, i;
+-	return status;
++	/* The monitor is gone, not having been known by the controller is not
++	 * an error for the caller.
++	 */
++	return status == -ENOENT ? 0 : status;
+ }
  
- 	vm->fwnode = irq_domain_alloc_named_id_fwnode("GICv4-vpe",
-@@ -188,6 +190,9 @@ int its_alloc_vcpu_irqs(struct its_vm *vm)
- 	for (i = 0; i < vm->nr_vpes; i++) {
- 		int ret;
- 		vm->vpes[i]->irq = vpe_base_irq + i;
-+		irq_set_lockdep_class(vm->vpes[i]->irq, &vpe_irq_lock_class,
-+				      &vpe_irq_request_class);
-+		irq_set_nothread(vm->vpes[i]->irq);
- 		ret = its_alloc_vcpu_sgis(vm->vpes[i], i);
- 		if (ret)
- 			goto err_free_irqs;
+ /* This function requires the caller holds hci_req_sync_lock */
 -- 
 2.53.0
 
