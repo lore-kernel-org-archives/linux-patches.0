@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384053;
-	b=KCOdF9TOgAw+V6SpghQzzwNLzx9UJuL89efhnOofzY1t2CFgR3ffFdOCu7SsaoxDur32
-	 R0ha5jWoxGuaB/9zs2xt3cQtJiOUW6NvrN8AwoIQ5T8koPQ25xdkwEBeiZZZqmD7TeQ3v
-	 JcjLLTMAZzA046JdPUIvhg4mMk3oa3UrGIP6u8x9NX3cIZeDakc3Y9vWlSmJadFl95Q7V
-	 yOihl5q54hxjsCw25Qm8Xxk1pkpLt4F4HbPtUzdkjIuqNIMJD4e2KpJd/uyjEKs/1+ij5
-	 UOLEAoL+cSoTKTK3glpsV22VKXz713AzEyuq5rNro79YzvG5ToacWZA8Z9+Pabamvuw==
+	t=1796384055;
+	b=MREDmqitoFmK6ECVWmcohlWYWMT51TczfsQK4YucDhp8agivgoePAaiD6tDCXNmYRLaM
+	 v13ORrkdaKsfOxHrLgwx2tUDQpxrm2DdsaTpqzmoKx3XsZl1r2B24FaP8WMZzJFmoZe3b
+	 2QTXYKBxPSXnHq6D77uFTuJv7r8rqjs6LcGiLqWFLNdGrUze/wshZhXmC1w0BUaqHHuHS
+	 0atsSczfbWfj7W/bf9vGFZwXMaaJSwkl83JwOf6urtZU64guKRggElRTZKp3kbGq6tg4r
+	 jwsnklyHwrMhVYLmUtfspM8OyJcvy4jyBeumGG+F9Vcc0399Ej/UxluHJuMjizr+eSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384055;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QbpDJSVm8Xd6eIHaBItdsT95y2b96tiAgLesEhrtca4=;
-	b=nHpzt3D79pD6mvRMKRips3zI1Yu4VVgggR1h/pZ9TdwBj015ya61VFkxnPxtxxInlJlN
-	 7IAKq9/BlpHlEOlisWBkM2XxJqpPltU8HHmE5w3Z1FSX5eEtD4tqljaP0bxovLxamFppF
-	 BTOgsPMWj8VntoZU8wnbO2aSrNAbjZaIertpuQsPYmW0F8NNvx32FPq/hZ4kcFXHdqPL4
-	 a7FhrVwfINVarE5xSMFBAVqNNhwLpsJBRbD2WKggLYBh0hUdUQ2YdN8Wv+rzHWauSdsX8
-	 TIRsKNZDru/J0BfMg5Flspy4GIBrDVPyiH4PgTVwhqoIL2QOG9qvWOl032USaTn5Cqw==
+	bh=pZxht5v/RPL8+jPHT4iF5+XRD/9516kGK2bjvUj7XWA=;
+	b=SR/g9NucqbjE7o+y4MEN+Lwft7BmYJu2WpDlAbM7RCYbq7ea2WkyuG4T9RNqfa7fBiz+
+	 i6EuMsx18jyE7ESk7y+vZkV7v7+1BRoYSPQIkOHWSd3UELvf9hPF7Vv1KL6Ux3YZlJ5bq
+	 NlFfkuLKO/9Tys8AUcFULIeg1tdyqvj37EGGTsnQnvrG3u3eN4oH8JaSOSEb/ikGbuCHw
+	 QlyEqM0ukSV9wdU0WTqWcheWpfep08G58Sd/w6jHF4sKK2Zg/JdQyGLKTWRt5O8cD3b0a
+	 QeefusG7yhk7M9nebQHFpUQJ8+8sct1AhewsjI9dZvSIVDNCHi5K/R/9XSf/nWuM2qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPGFDtfv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fEHtTUmX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED0D606A336;
-	Fri,  4 Dec 2026 11:34:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7F1606A32C;
+	Fri,  4 Dec 2026 11:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPGFDtfv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC5F61F00931;
-	Fri,  4 Dec 2026 11:34:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fEHtTUmX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A7E51F000C2;
+	Fri,  4 Dec 2026 11:34:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384053;
-	bh=QbpDJSVm8Xd6eIHaBItdsT95y2b96tiAgLesEhrtca4=;
+	s=korg; t=1796384055;
+	bh=pZxht5v/RPL8+jPHT4iF5+XRD/9516kGK2bjvUj7XWA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GPGFDtfvKdrNZgGzOToueGlMfyq+Lwatt30VnEld0RoWfs2sY9g/sRTfYlVY9NXbe
-	 Ii2m1BJqMjEytknqJMXpfN+jgBuxcdn+PSBAcBpDNALT4/jhNqmkeVukrYVoTNzgOk
-	 bCYcxtTyef4x1eCz5tF5a3xF7VSrxhGBNLYbyE8E=
+	b=fEHtTUmX1m0Edq2oJAWz49mjSw/paV3c3DMhx41N39/kEawP2QSTDR8g6WY73ZNt/
+	 u5QP5oJvSRCqLyVYfl89a6R/zuAlhNmV5KLqS5HdspgIR5mgTnKzc9xN9j209mTX2G
+	 5ZeKXQluY/wa8mzSWsBCrj0oUSUaL/lugnwl14j8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 6.12 458/555] virtiofs: fix use-after-free of fs->tag on device removal
-Date: Fri,  4 Dec 2026 19:08:21 +0900
-Message-ID: <20261204100626.852601879@linuxfoundation.org>
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Hannes Reinecke <hare@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.12 476/555] nvme-auth: use the parsed offset for the DH-CHAP key
+Date: Fri,  4 Dec 2026 19:08:39 +0900
+Message-ID: <20261204100627.354516615@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,93 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 6df984631391616dafd9b989a3505d93ca4fd235 upstream.
+commit f7141618d5d0b51bc2a64961bab738a0fe57e83f upstream.
 
-The virtio_fs object is refcounted via its kobject, so a mount can keep it
-alive well beyond the lifetime of the virtio device binding.  The tag
-string, however, was allocated with devm_kmalloc() and is therefore freed
-by devres_release_all() as soon as the device is unbound, i.e. right after
-virtio_fs_remove() returns (see device_unbind_cleanup() in
-drivers/base/dd.c).
+nvme_auth_parse_key() accepts the DH-HMAC-CHAP key with
 
-virtio_fs_get_tree() looks up the instance, takes a kobject reference and
-then drops virtio_fs_mutex before doing the sleepable part of the mount
-(allocations, fuse_conn_init(), sget_fc()).  A concurrent device removal
-can complete in that window:
+	if (sscanf(secret, "DHHC-1:%hhd:%*s:", &key_hash) != 1)
+		return -EINVAL;
 
-  CPU 0 (mount)                         CPU 1 (remove)
-  -------------                         --------------
-  virtio_fs_get_tree()
-    virtio_fs_find_instance()
-    // reference taken, mutex dropped
-                                        virtio_fs_remove()
-                                          list_del_init(&fs->list);
-                                        // driver core unbinds device
-                                        // devres frees fs->tag
-  virtio_fs_fill_super()
-    mutex_lock(&virtio_fs_mutex);
-    if (list_empty(&fs->list))
-            pr_info(... fs->tag);   <-- use-after-free
+and then skips a hardcoded ten characters:
 
-The virtio_fs object itself is still valid here, only its tag has been
-freed behind its back.
+	key = nvme_auth_extract_key(secret + 10, key_hash);
 
-Fix the lifetime mismatch at the source: allocate the tag with kmalloc()
-and free it from virtio_fs_ktype_release(), so that it lives exactly as
-long as the object embedding it.  All probe error paths already drop the
-final kobject reference, so they are covered.  Merely dropping the tag
-from the error message would paper over this instance while leaving a
-devres pointer embedded in an object that routinely outlives its device.
+The ten characters assume that the hash identifier is exactly two
+characters long.  A string such as "DHHC-1:1:" still makes sscanf()
+return 1, and secret + 10 then points one byte past the NUL terminator
+of the buffer.  nvme_auth_extract_key() starts with
+strlen(secret), so it reads past the end of the allocation.  The sysfs
+dhchap_secret and dhchap_ctrl_secret stores only require seven
+characters and a "DHHC-1:" prefix, so a short value reaches this code
+(even though the nvme-fabrics option parser rejects secrets shorter than
+eleven characters).
 
-The other readers of fs->tag are unaffected: tag_show() is fenced off by
-the kobject_del() in virtio_fs_remove(), the automatic KOBJ_REMOVE uevent
-is emitted from __kobject_del() while the device is still bound, and both
-virtio_fs_add_instance() and virtio_fs_find_instance() only walk instances
-still on virtio_fs_instances.
+Use the %n conversion to obtain the real offset after the
+"DHHC-1:<hash>:" prefix and reject a string where the prefix is not
+complete.  This accepts both one and two character hash identifiers and
+never starts the key past the terminator.
 
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
-Cc: <stable@vger.kernel.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-0328b3a1-043b-468e-8425-6a613d91b5ef
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/virtio_fs.c |    9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/nvme/common/auth.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -191,6 +191,7 @@ static void virtio_fs_ktype_release(stru
+--- a/drivers/nvme/common/auth.c
++++ b/drivers/nvme/common/auth.c
+@@ -450,17 +450,19 @@ int nvme_auth_generate_key(u8 *secret, s
  {
- 	struct virtio_fs *vfs = container_of(kobj, struct virtio_fs, kobj);
+ 	struct nvme_dhchap_key *key;
+ 	u8 key_hash;
++	int offset = 0;
  
-+	kfree(vfs->tag);
- 	kfree(vfs->mq_map);
- 	kfree(vfs->vqs);
- 	kfree(vfs);
-@@ -487,7 +488,11 @@ static void virtio_fs_free_devs(struct v
+ 	if (!secret) {
+ 		*ret_key = NULL;
+ 		return 0;
  	}
- }
  
--/* Read filesystem name from virtio config into fs->tag (must kfree()). */
-+/*
-+ * Read filesystem name from virtio config into fs->tag.  Freed by
-+ * virtio_fs_ktype_release() so that it stays valid for as long as the
-+ * virtio_fs object itself, which may outlive the virtio device.
-+ */
- static int virtio_fs_read_tag(struct virtio_device *vdev, struct virtio_fs *fs)
- {
- 	char tag_buf[sizeof_field(struct virtio_fs_config, tag)];
-@@ -503,7 +508,7 @@ static int virtio_fs_read_tag(struct vir
- 		end = &tag_buf[sizeof(tag_buf)];
+-	if (sscanf(secret, "DHHC-1:%hhd:%*s:", &key_hash) != 1)
++	if (sscanf(secret, "DHHC-1:%hhd:%n", &key_hash, &offset) != 1 ||
++	    !offset)
+ 		return -EINVAL;
  
- 	len = end - tag_buf;
--	fs->tag = devm_kmalloc(&vdev->dev, len + 1, GFP_KERNEL);
-+	fs->tag = kmalloc(len + 1, GFP_KERNEL);
- 	if (!fs->tag)
- 		return -ENOMEM;
- 	memcpy(fs->tag, tag_buf, len);
+ 	/* Pass in the secret without the 'DHHC-1:XX:' prefix */
+-	key = nvme_auth_extract_key(secret + 10, key_hash);
++	key = nvme_auth_extract_key(secret + offset, key_hash);
+ 	if (IS_ERR(key)) {
+ 		*ret_key = NULL;
+ 		return PTR_ERR(key);
 
 
