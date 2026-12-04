@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383107;
-	b=ebCHrNIRgm3Vmba3y8D6tN6pbgSdm3xLlaWlilClhCXEaxt+39VJ+oVp8UKpnBmq1CZe
-	 p2w8ELO5yQju3xn82NeuZh17sih2jhtkxsckHutHkH8bqF1lldgQ+rgLsNY/vPHlO466p
-	 NZEXIro6NoHMXbDc5oUrj/5fC+GEUkq8SLsgF3pENRmodokVkJwo6FxHY5xIKr79mbCzM
-	 XvFRWTBncZC0PH7C1gHXwDAMD1gnOZqJWCDu7SM8dwyblMx+kwDpgTQ5ADPIHtVfhTy5c
-	 BzzT7yd5UArN+oPikvC6obcUaAM7olY08eIggMfVpmo2qQQQJFvZG5YSUsEClzDdxRw==
+	t=1796383109;
+	b=nHLMh7blHpJUXXCeDN4y10gMpH0sYnQf9lo98XobXok9005R4m0FB3t3JAFM087E/tNb
+	 gb2VTLVa9UMoyhWxmplr1HZp9c3lY0dJ99CCf7Wz5bTbTuocWLpraeiTKsphHGaEsh8B7
+	 SBAG72vhY6++pLLNAFw71HTKcXHMexNEEWC9MC0wUXGJd7yTbLe1XfA2SOyLWncPbqSNW
+	 H10ue1OqprtzM4MHwShnVDrRDCap7ZUd4FmOzJtc2RrKsA/4lZpKnJP/dXdK+79xwBMgH
+	 g6PWZjb0Uakrck77j14zVqnntrabL5T0h6NUBuuOdB1k8jwD3z0YIJoC60TYGr7y4Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383109;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j6CgvIT+YQNAVhgfQiRnMECZRet3qFD2XOTTo8smiPg=;
-	b=Vcm3KSoDu8mQM1guvasWG5tyu7QuM7an9t1t3Upjj5Cas1MZkoZJMDjNyToXuEHhBNlp
-	 Olz+4vtClkkkcd9uYeYip1ulI8tbMqsVy7UtvDKx/efnFv4vr4GmnezzLoRznTVcxAUzm
-	 dZBATXz/gsv5XgqVYqFsuqW5Fpj+3Yr8k5PKZvrfj6PZzm6UdUfuCWkXJcztjbeFFOCuO
-	 AFmAe5EUjpUcrsstV2ICtfh6nHASSLyySqXm55FEbTDVaUkJRRIXm9dORCS98HX7tV9xP
-	 qHhYD9+iEo/Hmch7ofjDDszDDOpYS0EU2WpRn48FTfwOHcqJqBWNSQ/qRNPQ1rKx51Q==
+	bh=Rbr6VgOZAXoo/XuHDEPDkDX8iBGsiFTcDBJUQMiHlng=;
+	b=30BAwL5fj9mw1D4CujaRSkDhPsriP/dh1HUI5oq8iRx9PQ+i/1V019japQr6FzralZKF
+	 VNWTIV69sZfNEOfqUq9eBA7bzLtax84R5B1hERtDquwbOYFC5E6r+3+33a0Ii/DCrQjSS
+	 3A0Pui3p3M1Ughw/XnfqZIFa34ROblwNpHgO8QBN3huiMXoyF3VF6LpkiZ8iXjvK++Dk5
+	 KHqCwstmcct3mjjoIhuVNgoIkiYwAwi0+H7d7XMM4q6nmegFkxXDslh6bgLLhHeg3xvRx
+	 pCcdlUDtpQyAs5nXaj872zLXU0C/5EMtKTpjNbikc0aSgNgebABHr3xXRjLhVRrxVeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fVaF/SpP";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cgkVhCQs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4734606A32C;
-	Fri,  4 Dec 2026 11:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4042606A32D;
+	Fri,  4 Dec 2026 11:18:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fVaF/SpP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477A61F000C2;
-	Fri,  4 Dec 2026 11:18:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cgkVhCQs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC94A1F000CE;
+	Fri,  4 Dec 2026 11:18:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383106;
-	bh=j6CgvIT+YQNAVhgfQiRnMECZRet3qFD2XOTTo8smiPg=;
+	s=korg; t=1796383109;
+	bh=Rbr6VgOZAXoo/XuHDEPDkDX8iBGsiFTcDBJUQMiHlng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fVaF/SpPsF+mAv4aqlMkjvAEj/i38EH0WytW8kS869MUg6tgVlQmlHehNmQafc0sc
-	 D0LhCAk8jLPN5UYOKuGLudWUQSa/GPgLqc97Qloz0tvcmWLbDTBmPqJk3vqVTc0kcl
-	 X+UP72dm1rTRAEYu5uFw1nGDhcQMfq25PSjgSszw=
+	b=cgkVhCQs8qInT3hgskiFqVyQKaRgoRB5v6EjmT1foJDC4HDxQBxvALvkA3SKLzdH0
+	 anCV+A9cf9Gq5kz7DFPQnOWDepHPG0fk8zioqXRSPVuMRly+HN6KtEoG+tfm0pJBNU
+	 oBFcrfhCgvXT5lM2LVg/xKOYEK8bWEvapbOWnatY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 073/555] gpio: mvebu: name regmaps to fix debugfs collisions
-Date: Fri,  4 Dec 2026 19:01:56 +0900
-Message-ID: <20261204100610.058333310@linuxfoundation.org>
+Subject: [PATCH 6.12 074/555] gpio: mvebu: fix sleeping-while-atomic in mvebu_gpio_level_irq_mask()
+Date: Fri,  4 Dec 2026 19:01:57 +0900
+Message-ID: <20261204100610.085113245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,79 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-[ Upstream commit 4d305c2273123119c27d6e4c822215e650c451e3 ]
+[ Upstream commit 42269cdb3d3b46ba6e80f31d0e00d0bdcff1d8d4 ]
 
-Each marvell,armada-370-gpio node provides both 'gpio' and 'pwm'
-register windows, and the driver creates one regmap per window on the
-same platform device.  The shared regmap_config was unnamed, so both
-maps defaulted their debugfs directory to dev_name(), e.g.
+mvebu_gpio_write_level_mask() is called with a raw spinlock taken but
+the underlying regmap uses a standard spinlock which can sleep on
+RT_PREEMPT kernels. Add the .use_raw_spinlock attribute to the
+appropriate regmap config.
 
-  debugfs: 'f1018100.gpio' already exists in 'regmap'
-
-because the PWM regmap (and on Armada XP the per-CPU regmap) claimed
-the same directory as the GPIO regmap.
-
-Give each regmap a distinct .name so the debugfs directories become
-'<dev>.gpio', '<dev>.percpu' and '<dev>.pwm'.  This only affects
-debugfs naming; register access is unchanged.
-
-Assisted-by: opencode:big-pickle
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Cc: stable@vger.kernel.org
+Fixes: 2233bf7a92e7 ("gpio: mvebu: switch to regmap for register access")
+Fixes: 4d305c227312 ("gpio: mvebu: name regmaps to fix debugfs collisions")
+Closes: https://sashiko.dev/#/bug/linux-6bee0c4f-384c-494c-868e-07c420195d13
 Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260905004334.177074-1-rosenp@gmail.com
+Link: https://patch.msgid.link/20261109-gpio-mvebu-sleeping-while-atomic-v2-1-41f070421e70@oss.qualcomm.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Stable-dep-of: 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-atomic in mvebu_gpio_level_irq_mask()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 933a335af8c5b..14023051eebe1 100644
+index 14023051eebe1..4b482d116d04c 100644
 --- a/drivers/gpio/gpio-mvebu.c
 +++ b/drivers/gpio/gpio-mvebu.c
-@@ -603,6 +603,21 @@ static void mvebu_gpio_irq_handler(struct irq_desc *desc)
- }
- 
- static const struct regmap_config mvebu_gpio_regmap_config = {
-+	.name = "gpio",
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+};
-+
-+static const struct regmap_config mvebu_gpio_percpu_regmap_config = {
-+	.name = "percpu",
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+};
-+
-+static const struct regmap_config mvebu_pwm_regmap_config = {
-+	.name = "pwm",
+@@ -607,6 +607,7 @@ static const struct regmap_config mvebu_gpio_regmap_config = {
  	.reg_bits = 32,
  	.reg_stride = 4,
  	.val_bits = 32,
-@@ -845,7 +860,7 @@ static int mvebu_pwm_probe(struct platform_device *pdev,
- 			return PTR_ERR(base);
++	.use_raw_spinlock = true,
+ };
  
- 		mvpwm->regs = devm_regmap_init_mmio(&pdev->dev, base,
--						    &mvebu_gpio_regmap_config);
-+						    &mvebu_pwm_regmap_config);
- 		if (IS_ERR(mvpwm->regs))
- 			return PTR_ERR(mvpwm->regs);
+ static const struct regmap_config mvebu_gpio_percpu_regmap_config = {
+@@ -614,6 +615,7 @@ static const struct regmap_config mvebu_gpio_percpu_regmap_config = {
+ 	.reg_bits = 32,
+ 	.reg_stride = 4,
+ 	.val_bits = 32,
++	.use_raw_spinlock = true,
+ };
  
-@@ -1112,7 +1127,7 @@ static int mvebu_gpio_probe_raw(struct platform_device *pdev,
- 
- 		mvchip->percpu_regs =
- 			devm_regmap_init_mmio(&pdev->dev, base,
--					      &mvebu_gpio_regmap_config);
-+					      &mvebu_gpio_percpu_regmap_config);
- 		if (IS_ERR(mvchip->percpu_regs))
- 			return PTR_ERR(mvchip->percpu_regs);
- 	}
+ static const struct regmap_config mvebu_pwm_regmap_config = {
 -- 
 2.53.0
 
