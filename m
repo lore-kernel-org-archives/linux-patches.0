@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379443;
-	b=5MhF4qNAddeO/hritOUz3zWdIAgGLyt0bCMJSh9MA1KEuonmCNtTQCflc6B+MgeptG7q
-	 cDqLsXWaviFDYDGkJnux/SooCRjTamEjTjO9+OWuGHq6llLcz1EzabsaJr37f13PB9QxE
-	 aZBj6a7nzcaUrwJnf6VcWS0w83S3/Sh9eFnJzLyt/uxEJyhi22bJaAHmFsX/T8K+XNBjv
-	 dxrTdEZWIlks1tmR71GXCzr/Ql7nBiapMtlr+RjZb8nEWaCba/XZslwVIwvp/60yV0wxA
-	 Ol8OA+sO4EeoXAFlCLrecIfhcs1fJ291JhqdEH1rCkxXvKi7/+k5jUIAjoDiDoqQ/BQ==
+	t=1796379445;
+	b=Mwayb+zfTa8eIXxG0xx9LXMUheucxcLexCiEL6RhlCNKfTSrNbPhEzQl6BshThhB2vbb
+	 jMgjPGNcjjc8C9x9kPZMAKZW0FuJlOULFSklHvcFxRTm/GVL3tjqMsNRJEv7PieyM74yI
+	 7QcJS2iYPE7rvgx04ihnbZ7liO/0EbPZLmcQOiBzx4yIiZVX6PR5lPrDg0VGPoB/l+Uj8
+	 e5VkPY24GuoYowQF6F1bPEqeVcC2LUXq1hMuVLpqz5N9wyffu/MIroIkvmd6czP6ilOei
+	 SLRaniuZlNQZD0lDns0D3GegqRqb4ZXgVym0n+0TFHdLQ3j501L+gBa+Q9/swN/Lkrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379445;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/i9GGvCzK/cS5fST1DEI2h/AXF9ab4SN3Ja8GJtGEF4=;
-	b=hMzW3UXsxnUGQfKhaRcC+RuDYgux6sCbL8Sidd5+nqqAbk4NDSwQg3II5sudClFaVSIe
-	 Qix41w3ESqDZdClAvjjYTYF7VdDh45yWsBsgJLquMvOpzZcF7q+kzNHmnYEHeVaJQXAfm
-	 bn/09s8WyL1RkwwZxttNMcN7u3kgjir+N9VVa1DjYxgeYnBe1EKZ2Xw7Vlv8K5HYwLDvM
-	 162YCM8f/8yQh+o4HXtbPHj1/iudJU+ZrpqwTGm4rW22Md2uwykUUT3iyVsHSC0tHcPuL
-	 Ll0qvh/4uM+6YB90IHQ8txVJExYvfvXXH0XGhPedc1P2E1oj9MEe689LT44d9JgiCLQ==
+	bh=zV+zyI7qmEEhryKEg2gpDPgsrIxeXQNiPZfChP2hqP8=;
+	b=X9G0XcW5D7LMtBaYfxlyrJP27UWV9+5o+doDynyTorIZsya0sPOtN4uovPABL0U9in8V
+	 tuxDiYl66cgUqrcYUV990elMuuYVrif5Idixci8qbhi5D2wi8owTshCHEfiWIK3sx22Of
+	 DbH9700LrL0PqgJfIGKJ5IIjKC9IU+HURDmpsVACxVB3RPmoUPHmuGeA2bFTIynHUawrr
+	 bTLBodQG62Kz78WsDr7/VGyN59qS3c+7PB/YPneUgyMFEsIvJREifrJWCOKejHkx2AFu6
+	 xyUDHhmZF8MXPZn2EGziassw4nv7/GF6F+wNg9Lsui/YGSKk5lFjs+gUEgMGa118cWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WWEdDx5o;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zNOQNFJv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAD3606A322;
-	Fri,  4 Dec 2026 10:17:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D599C606A322;
+	Fri,  4 Dec 2026 10:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WWEdDx5o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85FA1F000CE;
-	Fri,  4 Dec 2026 10:17:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zNOQNFJv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EC1E1F000C2;
+	Fri,  4 Dec 2026 10:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379443;
-	bh=/i9GGvCzK/cS5fST1DEI2h/AXF9ab4SN3Ja8GJtGEF4=;
+	s=korg; t=1796379445;
+	bh=zV+zyI7qmEEhryKEg2gpDPgsrIxeXQNiPZfChP2hqP8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WWEdDx5oL2LSjZ4EBro1nT4OnBF9CGKWRGw9JsMv4KgUn8kkLPk0A/lu0XG6CK9SP
-	 uhvVgdlWYsR6bvzvQ3g0KkoC6f8PJM1tvsonpaUH0oNwol1SpJu+XYRB72iW5Nmnjt
-	 kMNf48PUQfxjRiepiavpirRtcaxjoxqYaU2yiOOY=
+	b=zNOQNFJvzeMzExNfwMR4TNrgfjC4VU36/X+cS8DM3dXKNOY4wDPYoy8sHcaEx+EKz
+	 6SluGP7d9mdfVbZrkQqR6V8mp7pvJTdlPvRO62XLGbIbXrGx8G3vTZTgBiImFSpDYv
+	 C18EGxP4a0ae+iMHGu4tdbdeWf+efFBHo9Du0dac=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chen Ni <nichen@iscas.ac.cn>,
+	Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
 	Guenter Roeck <linux@roeck-us.net>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 031/555] watchdog: npcm: Remove unnecessary NULL check before clk_prepare_enable/clk_disable_unprepare
-Date: Fri,  4 Dec 2026 19:01:14 +0900
-Message-ID: <20261204100606.317334449@linuxfoundation.org>
+Subject: [PATCH 6.12 032/555] watchdog: npcm: fix clock prepare leak when setting timeout on a running watchdog
+Date: Fri,  4 Dec 2026 19:01:15 +0900
+Message-ID: <20261204100606.446199966@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,58 +68,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chen Ni <nichen@iscas.ac.cn>
+From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
 
-[ Upstream commit ad3746700ae238a96a9a4244d02a2e8eb00f157e ]
+[ Upstream commit 57c7cbe21acc77291ec0fbdd4bd72aa259cf4986 ]
 
-clk_prepare_enable() and clk_disable_unprepare() already checked
-NULL clock parameter.Remove unneeded NULL check for clk here.
+npcm_wdt_start() unconditionally prepares and enables the watchdog
+clock, and npcm_wdt_stop() is the only place that disables it.
+npcm_wdt_set_timeout() calls npcm_wdt_start() again whenever the
+watchdog is already active, so every WDIOC_SETTIMEOUT ioctl issued
+while the watchdog is running takes one extra clock prepare/enable
+reference that is never dropped.
 
-Signed-off-by: Chen Ni <nichen@iscas.ac.cn>
-Reviewed-by: Guenter Roeck <linux@roeck-us.net>
-Link: https://lore.kernel.org/r/20250313084420.2481763-1-nichen@iscas.ac.cn
+Split the register programming out of npcm_wdt_start() into a
+__npcm_wdt_start() helper that assumes the clock is already running,
+and call the helper from npcm_wdt_set_timeout() instead; only the
+watchdog .start callback (and the restart path, which intentionally
+keeps the clock) now acquires the clock.
+
+Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261109071004.1506-1-zhaofeng2@cmss.chinamobile.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Wim Van Sebroeck <wim@linux-watchdog.org>
-Stable-dep-of: 57c7cbe21acc ("watchdog: npcm: fix clock prepare leak when setting timeout on a running watchdog")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/npcm_wdt.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ drivers/watchdog/npcm_wdt.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/watchdog/npcm_wdt.c b/drivers/watchdog/npcm_wdt.c
-index a5dd1c2301374..e62ea054bc618 100644
+index e62ea054bc618..aff1ea1e6b62d 100644
 --- a/drivers/watchdog/npcm_wdt.c
 +++ b/drivers/watchdog/npcm_wdt.c
-@@ -68,8 +68,7 @@ static int npcm_wdt_start(struct watchdog_device *wdd)
+@@ -63,13 +63,11 @@ static int npcm_wdt_ping(struct watchdog_device *wdd)
+ 	return 0;
+ }
+ 
+-static int npcm_wdt_start(struct watchdog_device *wdd)
++static void __npcm_wdt_start(struct watchdog_device *wdd)
+ {
  	struct npcm_wdt *wdt = to_npcm_wdt(wdd);
  	u32 val;
  
--	if (wdt->clk)
--		clk_prepare_enable(wdt->clk);
-+	clk_prepare_enable(wdt->clk);
- 
+-	clk_prepare_enable(wdt->clk);
+-
  	if (wdd->timeout < 2)
  		val = 0x800;
-@@ -105,8 +104,7 @@ static int npcm_wdt_stop(struct watchdog_device *wdd)
+ 	else if (wdd->timeout < 3)
+@@ -94,6 +92,15 @@ static int npcm_wdt_start(struct watchdog_device *wdd)
+ 	val |= NPCM_WTRE | NPCM_WTE | NPCM_WTR | NPCM_WTIE;
  
- 	writel(0, wdt->reg);
- 
--	if (wdt->clk)
--		clk_disable_unprepare(wdt->clk);
-+	clk_disable_unprepare(wdt->clk);
+ 	writel(val, wdt->reg);
++}
++
++static int npcm_wdt_start(struct watchdog_device *wdd)
++{
++	struct npcm_wdt *wdt = to_npcm_wdt(wdd);
++
++	clk_prepare_enable(wdt->clk);
++
++	__npcm_wdt_start(wdd);
  
  	return 0;
  }
-@@ -156,8 +154,7 @@ static int npcm_wdt_restart(struct watchdog_device *wdd,
- 	struct npcm_wdt *wdt = to_npcm_wdt(wdd);
+@@ -134,7 +141,7 @@ static int npcm_wdt_set_timeout(struct watchdog_device *wdd,
+ 		wdd->timeout = 2750;
  
- 	/* For reset, we start the WDT clock and leave it running. */
--	if (wdt->clk)
--		clk_prepare_enable(wdt->clk);
-+	clk_prepare_enable(wdt->clk);
+ 	if (watchdog_active(wdd))
+-		npcm_wdt_start(wdd);
++		__npcm_wdt_start(wdd);
  
- 	writel(NPCM_WTR | NPCM_WTRE | NPCM_WTE, wdt->reg);
- 	udelay(1000);
+ 	return 0;
+ }
 -- 
 2.53.0
 
