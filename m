@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386956;
-	b=292F2hVC2Vbf4QOFYDPJ3woeUGO8iMOFLegvy+3ijrWsHMX4uAQ/oZbHOwjSMfrY8Why
-	 xAptmuy1N+KS0hH0z7HDlp/Xt+9ZiCA8UA8z7ZVaAbBVi5XMlojxTWecMcw+F3ToDn8Jt
-	 MpdGSqpBoxCbziPErxHLYLtBHNb39FjHYRefCjVgpWt7DuzvJp2aCEQowZRHimWNxa0yB
-	 8UH0pKFwwuaoz94dPN/fc+K9j698MJw5t97lSwSu6jquA91YSZPv1ZhXdPu5MwMyzWkn6
-	 T5dPPxOGKAjePBHpJ8eKJK/Ud/qKjaRqKK6ldSON2HcRZv3D2v4eDv2TqkKYRhgUalw==
+	t=1796386959;
+	b=1LHKHYdq9V4TGr4tHXUQaxy86ORDFutkGDZ43br4KjRrFB7W6+uiFY8JsvXD6xMC3GMC
+	 eCCViP0hJ8jG5itf49ghgNnhgaxBkWP5OiZUsheWNDH9ERcBgXiXZi3do3cDgmTbjuYhr
+	 ZTKLjaEBF21OC6+kSZHZr1tqXIK8P+pxmDCcHPSqRPw0zwefACzqS82RUs346frv/fxCH
+	 ewzI36DBAqE2oiQckF2sRah2jPlmglQkdpfn15WFXizS66txZ/iDjKhlD1XyWCJLd2SWZ
+	 yOn/AgIK8YdX0WzidTH5ZF9GWyBLvEsUjd9zzxbYUQz2Ukiu7bOq5wn5ZcC3UEYg9nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386959;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YX7/UMzbD964GNDaIWaJUZ300UpW0ndGK/K5UdOXah8=;
-	b=QLY+wrxNUAJLpBzlmk5Z6ICV8aJViX0j3aDeh/1dtsh7h7L2D4DoiODtirvXd3PH391S
-	 MhoAptKY+EQ+uO229iMRYmFsK7QoOIDgbOGCWYZR2eNgJPWhkhe0FDoUIneLn/3QY3XTD
-	 kPxlxQDFqoi9QJmxOnKE0dD2RX0p4u7HtINrDYGDm6OJyXRrFOBy1XdZ4jfBvfdK9Rg26
-	 gpKDjhht9OP0F5b12GLShMt538843XRPr+6Hqah+GX6QP+a4bUJh8ckBATyUJ3Vz+3yZv
-	 g3roaxt6Ib07+czH5Ek+sjq5oUfLBJbwASiD/DKsGvo6aR8hOe5wfOLSnxuvAW5593g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=veNCskEzOovSuQsHtueZ3Y/VKu5Tmv2Kq02HNSJBrKQ=;
+	b=zOJrrDB79kcyAe6t8l1KbqWDBgGlKSrQ+c2WhFLrJCpUyH4JDA6FFeWZDdo+T/vucoeQ
+	 D+M35gin70GogkDs2XQzmDXqxTvURwV74P+vbh503FEQ6kSoUDmKDWCVdR3DWVbQdKDKF
+	 /QHyy1x8ZCmUJK5qzNYXO2bkxuMztPvL0Q9Fj/cYREAIrGOpchhYSO3NZCZYuTAS3TwAr
+	 nkWwjhbt/H0T/KhiQTYyCtfLSVjdDvRX3PnGB0BBlg/jVR0reukXKbQctceM9vYyf7rUA
+	 igKRa95KV4AR5E0uORhKUahtzcYZT9JwKhCZkbScesbOGFi2GvtfFsLL0fpExRPwFZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F3vxMU4e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=US6sGlYN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA27606A322;
-	Fri,  4 Dec 2026 12:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508A9606A322;
+	Fri,  4 Dec 2026 12:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F3vxMU4e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC18B1F00937;
-	Fri,  4 Dec 2026 12:22:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=US6sGlYN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F8C1F000CE;
+	Fri,  4 Dec 2026 12:22:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386956;
-	bh=YX7/UMzbD964GNDaIWaJUZ300UpW0ndGK/K5UdOXah8=;
+	s=korg; t=1796386959;
+	bh=veNCskEzOovSuQsHtueZ3Y/VKu5Tmv2Kq02HNSJBrKQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F3vxMU4eEdkaTJ3j5q8dyfwRLRqmhcvcEIsi9HuEDTY3fwxEm6rJ69UVfJbiJTMhG
-	 i0kgudm3pSgPzTAAhTxvIkR111znpBvztpwep5vDppP6wDRoTo7SAUr7rkQ92SM+1H
-	 JZMuCxMP+Ao19UxiAo7kiEVnhjB7Y21wfNTfjQc0=
+	b=US6sGlYN+3djiOcyZyO/U7P18WazNrFDlY+KzB5IwhBnscW8/EVN1deEbdoZbaz9Z
+	 +iFtKBwgeUQffLi3uUOCIu+paNryDSc77Wd5kf8z657Htv9QF/kUJ6k6bDCdtZ1jtD
+	 J27s/xPWHQvZPzNw+Ym9QCl6kXkK3h0ZnyzXjMJc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
+	Linus Walleij <linus.walleij@linaro.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0074/1059] net: sparx5/lan969x: release the in-flight slot of a stale TX skb
-Date: Fri,  4 Dec 2026 18:53:25 +0900
-Message-ID: <20261204100646.016440806@linuxfoundation.org>
+Subject: [PATCH 6.1 0075/1059] gpio: mpc8xxx: Convert to platform remove callback returning void
+Date: Fri,  4 Dec 2026 18:53:26 +0900
+Message-ID: <20261204100646.044484927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -63,99 +63,70 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Daniel Machon <daniel.machon@microchip.com>
+From: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
 
-[ Upstream commit 873363ac591a1774aa3ced84f7ea3d93a3eb9b07 ]
+[ Upstream commit 7a222f57d856c30433e5a526fc1bcc42fc8d92b1 ]
 
-sparx5_ptp_txtstamp_request() counts every two step TX skb waiting for
-its timestamp in sparx5->ptp_skbs, and refuses new ones once
-SPARX5_MAX_PTP_ID are in flight. sparx5_ptp_txtstamp_old_release()
-frees the skbs that have waited longer than SPARX5_PTP_TIMEOUT.
+The .remove() callback for a platform driver returns an int which makes
+many driver authors wrongly assume it's possible to do error handling by
+returning an error code. However the value returned is ignored (apart
+from emitting a warning) and this typically results in resource leaks.
 
-Before this patch, old_release() does not decrement ptp_skbs, so every
-skb whose timestamp never arrives, for example because the switch
-discarded the frame, keeps its slot forever. Once SPARX5_MAX_PTP_ID
-slots are lost, two step frames fail to transmit on every port of the
-switch.
+To improve here there is a quest to make the remove callback return
+void. In the first step of this quest all drivers are converted to
+.remove_new(), which already returns void. Eventually after all drivers
+are converted, .remove_new() will be renamed to .remove().
 
-Return the number of released skbs from old_release() and subtract it
-from ptp_skbs in txtstamp_request(), under the ptp_ts_id_lock it already
-takes.
+Trivially convert this driver from always returning zero in the remove
+callback to the void returning variant.
 
-This fixes the accounting only. A port's stale skbs are still aged out
-only when that port sends a two step frame, so a port that stops sending
-them keeps its stale skbs, and their slots, until it sends one again.
-That behaviour is unchanged by this patch.
-
-Found by an AI code review agent. Reproduced on a lan9696 board with a
-modified kernel that drops the TX timestamps of two step frames, after
-which two step timestamping stopped working on the port. With the fix,
-timestamping keeps working on that board and on a sparx5 PCB135 board.
-
-Fixes: 70dfe25cd866 ("net: sparx5: Update extraction/injection for timestamping")
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261029-sparx5-ptp-stale-tx-slot-v1-1-ec15f391bbb7@microchip.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
+Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+Stable-dep-of: 9e4b35c95fed ("gpio: mpc8xxx: Fix potential use-after-free of IRQ domain")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/gpio/gpio-mpc8xxx.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-index 9c602f19d43b0..943ad6028449a 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-@@ -202,9 +202,10 @@ static void sparx5_ptp_classify(struct sparx5_port *port, struct sk_buff *skb,
- 	*rew_op = IFH_REW_OP_TWO_STEP_PTP;
+diff --git a/drivers/gpio/gpio-mpc8xxx.c b/drivers/gpio/gpio-mpc8xxx.c
+index 3eb08cd1fdc08..5a91044f86f2c 100644
+--- a/drivers/gpio/gpio-mpc8xxx.c
++++ b/drivers/gpio/gpio-mpc8xxx.c
+@@ -418,7 +418,7 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 	return ret;
  }
  
--static void sparx5_ptp_txtstamp_old_release(struct sparx5_port *port)
-+static unsigned int sparx5_ptp_txtstamp_old_release(struct sparx5_port *port)
+-static int mpc8xxx_remove(struct platform_device *pdev)
++static void mpc8xxx_remove(struct platform_device *pdev)
  {
- 	struct sk_buff *skb, *skb_tmp;
-+	unsigned int purged = 0;
- 	unsigned long flags;
+ 	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
  
- 	spin_lock_irqsave(&port->tx_skbs.lock, flags);
-@@ -215,8 +216,11 @@ static void sparx5_ptp_txtstamp_old_release(struct sparx5_port *port)
- 
- 		__skb_unlink(skb, &port->tx_skbs);
- 		dev_kfree_skb_any(skb);
-+		purged++;
+@@ -426,8 +426,6 @@ static int mpc8xxx_remove(struct platform_device *pdev)
+ 		irq_set_chained_handler_and_data(mpc8xxx_gc->irqn, NULL, NULL);
+ 		irq_domain_remove(mpc8xxx_gc->irq);
  	}
- 	spin_unlock_irqrestore(&port->tx_skbs.lock, flags);
-+
-+	return purged;
+-
+-	return 0;
  }
  
- int sparx5_ptp_txtstamp_request(struct sparx5_port *port,
-@@ -224,6 +228,7 @@ int sparx5_ptp_txtstamp_request(struct sparx5_port *port,
- {
- 	struct sparx5 *sparx5 = port->sparx5;
- 	u8 rew_op, pdu_type, pdu_w16_offset;
-+	unsigned int purged;
- 	unsigned long flags;
+ #ifdef CONFIG_ACPI
+@@ -440,7 +438,7 @@ MODULE_DEVICE_TABLE(acpi, gpio_acpi_ids);
  
- 	sparx5_ptp_classify(port, skb, &rew_op, &pdu_type, &pdu_w16_offset);
-@@ -234,9 +239,10 @@ int sparx5_ptp_txtstamp_request(struct sparx5_port *port,
- 	if (rew_op != IFH_REW_OP_TWO_STEP_PTP)
- 		return 0;
- 
--	sparx5_ptp_txtstamp_old_release(port);
-+	purged = sparx5_ptp_txtstamp_old_release(port);
- 
- 	spin_lock_irqsave(&sparx5->ptp_ts_id_lock, flags);
-+	sparx5->ptp_skbs -= purged;
- 	if (sparx5->ptp_skbs == SPARX5_MAX_PTP_ID) {
- 		spin_unlock_irqrestore(&sparx5->ptp_ts_id_lock, flags);
- 		return -EBUSY;
+ static struct platform_driver mpc8xxx_plat_driver = {
+ 	.probe		= mpc8xxx_probe,
+-	.remove		= mpc8xxx_remove,
++	.remove_new	= mpc8xxx_remove,
+ 	.driver		= {
+ 		.name = "gpio-mpc8xxx",
+ 		.of_match_table	= mpc8xxx_gpio_ids,
 -- 
 2.53.0
 
