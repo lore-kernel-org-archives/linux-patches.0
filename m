@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379590;
-	b=2oDwtZJizPMA9i+V/yQ/mrU3YMf2tiEI/OFBVAw2//LCXR9X4LlAn10k/qMTHXXCzOwf
-	 QZRUNy0tzAv/QpFmV8nVXJirRLxequ1J8dRNZRzsCtcP8PhU24AyYDVGrWhjleLRAQnvw
-	 f3JAXaoCASQCWMDW2fjilm0+d2JE/f14ZdhhZZ3i3LSVtAKU78/+ytwoa9VOAcJAbeShe
-	 R3vTa2jSTb594daInGn2Tq756GwIfd3aaCMs1iFEWHN40/Vw6QVCURYl2BcG0m7n44j2g
-	 tNc9kAtO4rjHd83zQflF3NBDilIJZRj+yG3QNvw5Wnae/pgls5g9LcEtpRn6dj+hhLQ==
+	t=1796379593;
+	b=rBdT/cbkDeNERRLPwf4UpCvdcM94yPeYcVh2NfZ9OzhuK9YghjSHekJqf3MkyEMChx+B
+	 rqe+0PLAJQhQr2uBS3SiGXtqSLRzFu6z+ndXSulR/mhdUNxGogQg7ekO8M78NGH+aw4PU
+	 VVOPkgHIt8Pubvd1gJOh3436N27+2XBZfXmsMAOFKQEHRJ0Kc2BYeF4szYBbTWx0bfTCe
+	 Zsa6xaTGQfYxzvdD4+zsxWWgzqsZBGRM2z+W3ABddNN1e8qAAsS40IDqm9457i07Wui+8
+	 BQ2dU49MnB+Nbo6fJ7yRHQc39FKOhc0v4+BFM1oE4HGJtdhAhvv3ER1NADwl8RkkHqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379593;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LGZqx7RLTeXsO9cQS/UiuOSUFjF3K5T0bDNsQln23rQ=;
-	b=vMyxUPJZb6gbwJCY79p1sgSeDtWT87DqHdEwFzP0jjNUavCQ8jryx4lnzsyWaKXPkzVf
-	 iSMUqw3dM1j2t6xj7hRb9UOC5r/gcpn+XYWnpSmyXcr/QEuDqj/W3a/2c5QL1WbbL/ce1
-	 unO9FPjxOVmjceROtB0QymeWVPyGj8+hd+57ngcKZ7xHtdQI4CVQVdo1SlF54EP2rwJaf
-	 VPzPPKa125XHdEb1Kq6/YuEk5FN2qaciTDmYvUE7dfi8BOP8PfGPvjCpVA5rs5Fx+dKdS
-	 quGnBI5NPgcElTTmBHSqStKTeq0AJQ3e3+yeZRdu6B1mC0Q/l41SJoWIMN4LhCJGNQg==
+	bh=rEvZnPoSqp56PvVh2f0tB6Obs6I/nPtlzUx6TiFFxMc=;
+	b=D6E7my5lTITQH3KrqgSe0eRh7bV02tt6G0OoFzMVwEXWsGY51S9awycugkUSuhOJqNd3
+	 mzuLtt6DaMnXah9VxWtjATfzVzPH7wFyUneoC3a8ROuwqHwdTkMX/Y3VWvzFGQXiOgSDa
+	 WK+qQNZSz8sqS36twcbyRDp8ejQb5SoMmOOr4gsCF3FE+HPul9TXoZ/6Lcx7Jo8ShKAcY
+	 d/Asg8nxG9ApL8URLbUdamJl+McvSxVG9PMIENg/HIrnQkeBOAd32ynVa/JNJtmy8Qooo
+	 jarC6D7nYPxDwJJQnh2zsfYqOkaa3Fk3UrpIQ89acAx3PpwRVD+x1Ym8xHeC9WpvlYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n9nRoaCa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c04IYP8h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B55606A68F;
-	Fri,  4 Dec 2026 10:19:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD97606A6BD;
+	Fri,  4 Dec 2026 10:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n9nRoaCa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349851F00931;
-	Fri,  4 Dec 2026 10:19:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c04IYP8h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786BB1F00A0C;
+	Fri,  4 Dec 2026 10:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379590;
-	bh=LGZqx7RLTeXsO9cQS/UiuOSUFjF3K5T0bDNsQln23rQ=;
+	s=korg; t=1796379593;
+	bh=rEvZnPoSqp56PvVh2f0tB6Obs6I/nPtlzUx6TiFFxMc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n9nRoaCaNxxpe1HRzwfJeVGjhI+eouGQ5FD5PIbtnKVIWVMdDFuzMZoez5SvgSWjw
-	 oUz7PVPXXt4CTDHQX3VrZqyD5kSV3+LS/f/0+NNTXOyQiUSwLhMkTrntxhEB4Hiuhg
-	 oNqHkgQCaa/Q+HX2SaYe7nxqAmOZRMNxUAYaDbQw=
+	b=c04IYP8hjYLgQ/YQJH+bZJKkYMEGHgF6q5HgAuZEiNHKoA7zuVNrPLljl3b5tqbJC
+	 2qRNaXqJfCZiRAE6OHGMFPiaApdX+9pOnRdZFTMRbsgi/lLpaZ0kbDWUtRFyP/xHuX
+	 Fp1oa814PhCqQ3pGIX5QXecUbmK97hPrRODA2iIM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Hildenbrand <david@redhat.com>,
-	Peter Xu <peterx@redhat.com>,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Hugh Dickins <hughd@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Vlastimil Babka <vbabka@suse.cz>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Mason <mason@kernel.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Muhammad Usama Anjum <usama.anjum@arm.com>,
 	Lance Yang <lance.yang@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0013/1059] mm/ksm: simplify break_ksm() to not rely on VM_FAULT_WRITE
-Date: Fri,  4 Dec 2026 18:52:24 +0900
-Message-ID: <20261204100644.359347255@linuxfoundation.org>
+Subject: [PATCH 6.1 0004/1059] mm/khugepaged: preserve dirty bits when collapsing PTE-mapped THPs
+Date: Fri,  4 Dec 2026 18:52:15 +0900
+Message-ID: <20261204100644.109424149@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -77,97 +73,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand <david@redhat.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 58f595c6659198e1ad0ed431a408ddd79b21e579 ]
+[ Upstream commit fe2817e3d5ea347214342c9a5cd8bcbff20c0574 ]
 
-Now that GUP no longer requires VM_FAULT_WRITE, break_ksm() is the sole
-remaining user of VM_FAULT_WRITE.  As we also want to stop triggering a
-fake write fault and instead use FAULT_FLAG_UNSHARE -- similar to
-GUP-triggered unsharing when taking a R/O pin on a shared anonymous page
-(including KSM pages), let's stop relying on VM_FAULT_WRITE.
+try_collapse_pte_mapped_thp() clears PTEs without transferring their dirty
+bits to the folio. A shmem read fault can map a clean folio writable, so
+a later store only dirties the PTE. Losing that dirty bit allows reclaim
+to discard modified data.
 
-Let's rework break_ksm() to not rely on the return value of
-handle_mm_fault() anymore to figure out whether COW-breaking was
-successful.  Simply perform another follow_page() lookup to verify the
-result.
+The assumption that regular files are read-only is also obsolete since
+commit 1b6444331bebb ("mm/khugepaged: enable clean pagecache folio collapse
+for writable files"). In any case, transferring PTE dirty bits to the folio
+when removing mappings (and while the folio is still mapped) is the right
+thing to do.
 
-While this makes break_ksm() slightly less efficient, we can simplify
-handle_mm_fault() a little and easily switch to FAULT_FLAG_UNSHARE without
-introducing similar KSM-specific behavior for FAULT_FLAG_UNSHARE.
+Use get_and_clear_ptes() to collect the dirty bits and mark the folio
+dirty before unmapping it. Update the comment.
 
-In my setup (AMD Ryzen 9 3900X), running the KSM selftest to test unmerge
-performance on 2 GiB (taskset 0x8 ./ksm_tests -D -s 2048), this results in
-a performance degradation of ~4% -- 5% (old: ~5250 MiB/s, new: ~5010
-MiB/s).
+This was reproduced with shmem using MADV_COLLAPSE followed by
+MADV_PAGEOUT.
 
-I don't think that we particularly care about that performance drop when
-unmerging.  If it ever turns out to be an actual performance issue, we can
-think about a better alternative for FAULT_FLAG_UNSHARE -- let's just keep
-it simple for now.
+Fix generated by an LLM and sent by Chris Mason in private.
 
-Link: https://lkml.kernel.org/r/20221021101141.84170-3-david@redhat.com
-Signed-off-by: David Hildenbrand <david@redhat.com>
-Acked-by: Peter Xu <peterx@redhat.com>
-Cc: Andrea Arcangeli <aarcange@redhat.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>
-Cc: John Hubbard <jhubbard@nvidia.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Vlastimil Babka <vbabka@suse.cz>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-
-Signed-off-by: Lance Yang <lance.yang@linux.dev>
+Fixes: 27e1f8273113 ("khugepaged: enable collapse pmd for pte-mapped THP")
+Fixes: 1b6444331bebb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: adjust comment; simplify description; cover file-thp as well ]
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+Link: https://patch.msgid.link/20261031-fixes_core-v3-17-d6437171ecc3@kernel.org
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: adapted batched PTE and folio handling to the existing per-PTE loop using ptep_get_and_clear() and set_page_dirty() ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/ksm.c | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ mm/khugepaged.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/mm/ksm.c b/mm/ksm.c
-index 22b991218f403..b35485868d5b8 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -442,26 +442,27 @@ static int break_ksm(struct vm_area_struct *vma, unsigned long addr)
- 	vm_fault_t ret = 0;
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index c9ee735a2b1d9..ba41de673bc15 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1562,12 +1562,16 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 	for (i = 0, addr = haddr, pte = start_pte;
+ 	     i < HPAGE_PMD_NR; i++, addr += PAGE_SIZE, pte++) {
+ 		struct page *page;
++		pte_t ptent;
  
- 	do {
-+		bool ksm_page = false;
-+
- 		cond_resched();
- 		page = follow_page(vma, addr,
- 				FOLL_GET | FOLL_MIGRATION | FOLL_REMOTE);
- 		if (IS_ERR_OR_NULL(page))
- 			break;
- 		if (PageKsm(page))
--			ret = handle_mm_fault(vma, addr,
--					      FAULT_FLAG_WRITE | FAULT_FLAG_REMOTE,
--					      NULL);
--		else
--			ret = VM_FAULT_WRITE;
-+			ksm_page = true;
- 		put_page(page);
--	} while (!(ret & (VM_FAULT_WRITE | VM_FAULT_SIGBUS | VM_FAULT_SIGSEGV | VM_FAULT_OOM)));
-+
-+		if (!ksm_page)
-+			return 0;
-+		ret = handle_mm_fault(vma, addr,
-+				      FAULT_FLAG_WRITE | FAULT_FLAG_REMOTE,
-+				      NULL);
-+	} while (!(ret & (VM_FAULT_SIGBUS | VM_FAULT_SIGSEGV | VM_FAULT_OOM)));
- 	/*
--	 * We must loop because handle_mm_fault() may back out if there's
--	 * any difficulty e.g. if pte accessed bit gets updated concurrently.
--	 *
--	 * VM_FAULT_WRITE is what we have been hoping for: it indicates that
--	 * COW has been broken, even if the vma does not permit VM_WRITE;
--	 * but note that a concurrent fault might break PageKsm for us.
-+	 * We must loop until we no longer find a KSM page because
-+	 * handle_mm_fault() may back out if there's any difficulty e.g. if
-+	 * pte accessed bit gets updated concurrently.
- 	 *
- 	 * VM_FAULT_SIGBUS could occur if we race with truncation of the
- 	 * backing file, which also invalidates anonymous pages: that's
+ 		if (pte_none(*pte))
+ 			continue;
+ 		page = vm_normal_page(vma, addr, *pte);
+ 		if (WARN_ON_ONCE(page && is_zone_device_page(page)))
+ 			goto abort;
++		ptent = ptep_get_and_clear(mm, addr, pte);
++		if (pte_dirty(ptent))
++			set_page_dirty(hpage);
+ 		page_remove_rmap(page, vma, false);
+ 	}
+ 
 -- 
 2.53.0
 
