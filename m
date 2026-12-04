@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380815;
-	b=w+8ZP5XLltscGbCo0X74BcYRguav/61ls0poUXpIImvWA5MHRdL2RCMSvhxcKQAuwbEg
-	 w/ze43NlkwhpIhSTR6qFjOiN5BmOYUl/nxbIpE3EDU+pBqANvD8gaSegLqBtcbx/rTEXh
-	 KePJPeKDZfcg8jTjQVau6O57lwNU/aF6gVlI8ufydjctXkuRUre/TNV+89JJTCOJKYRSN
-	 oYWQMcie1y+vBdlvcyuZPjJeee5X4hHkW84xjVNUS2v3RIEA5KVGkLDgV+6Jz9/oeZ/5H
-	 0fiuQHQ4NeienTO+kx2PhBTUEtqq5UE9MJaA68EHounN4eLMxyNhlMddSidZvmmttFg==
+	t=1796380818;
+	b=jqvjC+skcndIHbs7H5zxxnCudiy/2ms52gItyCvo72yVBt6Lh/Pztn88imtl2e8G3+po
+	 cPpbFQDvEJgJSVDheebol3ikyuTq5rohZnTtXPgXJvxbWH59bg1umlpKoCXiGoYosgRyP
+	 56H4dMfv8g4X4OIdsDeDLn/6GzkZW7/+L7LLOjW+pGiPbnmL+lCsncuE+vXjzpGpp38+f
+	 UJHPVpKRaYrbeKPBFdwdmLAW78mvvAffiIvmzYhHW7dK4mnFrK/VISJzSbdawMvohQZdS
+	 w3Bs/j+Vz87+VNIu14OjBHCWdI0oh9f6A2yM8eZVaee88LXW85OZ1I+0bqc7+rdSxHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380818;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=50x5gdlE4t+0uXxsjl/qLemISdEGMTCAlO/DVLaYHg8=;
-	b=ql6xvlfN2ZUnXpVPZB4oCTeiaq/uyBbn6A6TlxHk+lPcPBi+06E+V7Yf+r+4yMkvqJZp
-	 9GoNcl9uJVRPqADzXlDoxM0oyeJWZPQYXqvtgN2IM6y/bkCa8HowxqaigNhhWt5LO741O
-	 4ILe9B16HoLAfDlEn2hBSVS36aflSClhftw0Zq+xPCIgFdmRG0qF6DzmQbAsVdNHZzgk1
-	 aEMNtSHjbFhqzRoN3ksqclPnp3MVPzFPyep/gax/jULlHi/SrbD6Zibl4fr4XyjGtYV0o
-	 OpX2cSpBQr/000W3JOy2Xxc+PapkMQJsw7pwTbqkqfHzNKaVeeF1KLBUUYIrQcJCGYQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HAGmdNSAGwTpItRYidBTArfS9UL/fZo/EFrgF02vAmQ=;
+	b=qpJEHsanE+dhUw2ecEmuu/9wyxzqcZrw3+JSdnHMw/hv3OgsbVFhbW/gmoEmGnS5cb/G
+	 Gask50aDEZAXP42rdSThtGXj+8iugnf+JRmXMLhBDwpxac0kbV6rvYspE9i0qN5nXm2cG
+	 qPgnTC2f/gmz8Z0VSxqe9qatkdgg0mfvtM75T84CL+7CDLo291ncLm3pGUsQ9cnguTDvE
+	 h8qLDeWn1Bq5eJopdBSoxRATC2uUrbsDBVmH8UhDAnoXq/gd3YI84xqPWtFsTvuzq4ijf
+	 +wU4Vo89UdN82cflgDU6x/am7P1gUS7fJb0Q3qcLgyXl2PnSTJYyvjg9GyJcs1yHoZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jm4o4JAs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TzBLumGu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFDC8606A32D;
-	Fri,  4 Dec 2026 10:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A60606A32C;
+	Fri,  4 Dec 2026 10:40:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jm4o4JAs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A0C51F00897;
-	Fri,  4 Dec 2026 10:40:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TzBLumGu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A9E1F00A05;
+	Fri,  4 Dec 2026 10:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380815;
-	bh=50x5gdlE4t+0uXxsjl/qLemISdEGMTCAlO/DVLaYHg8=;
+	s=korg; t=1796380817;
+	bh=HAGmdNSAGwTpItRYidBTArfS9UL/fZo/EFrgF02vAmQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jm4o4JAsm09w1+hBNBM15mtp7oFnJd3vKP8gUa3LlwugcgjO3ShUUDEmwST8Rzdsa
-	 NP8SkD3j4VuW+IlqODRQHBMcnrv3lacInJaY5LbI20NTn2XweDNFfkkj6dfJirjaxk
-	 1xS/eMqbn6y2z089ND1BO7SEUgFqJl7+1eg0hzy4=
+	b=TzBLumGuf61xc18LNYBYQjWq4pbkAM8xUd/uHW2gk+eutdUeU7Ax3g7jvmUUy2VjG
+	 B/ey1JdEZin5ZmmefJwWuFzsS0GgN7KJfscA5JOJJTg2nn9Pv2IA+WQG+GkmB7W7kg
+	 YiFUUiJDqu2LLlhlu5K1i49pzBg8SXzQC4L7Gv6c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	Wentao Liang <vulab@iscas.ac.cn>
-Subject: [PATCH 7.3 399/742] drm/vc4: Fix firmware reference leak in vc4_hvs_bind()
-Date: Fri,  4 Dec 2026 19:04:23 +0900
-Message-ID: <20261204100645.693969909@linuxfoundation.org>
+	"Nicholas E. Andrade" <sdnick484@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 7.3 435/742] ASoC: amd: acp: fix PDM ring buffer address on ACP7.x resume
+Date: Fri,  4 Dec 2026 19:04:59 +0900
+Message-ID: <20261204100646.662109458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -61,74 +61,72 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Nicholas E. Andrade <sdnick484@gmail.com>
 
-commit af200e91c7b996177aa90981b2f0e794b085d43a upstream.
+commit a3d8527ed469a31aeeb02c5e52ed89de410e46e6 upstream.
 
-The firmware reference taken via rpi_firmware_get() is leaked when
-either of the devm_clk_get() calls for the core or display clocks
-fails, as both error paths return without releasing it.
+On ACP7.x the DMIC ring buffer lives at ACP7x_DMIC_MEM_WINDOW_START,
+and acp_dmic_prepare() programs ACP_WOV_RX_RINGBUFADDR accordingly.
+The system resume path (acp70_pcm_resume() -> restore_acp_pdm_params()
+-> set_acp_pdm_ring_buffer()) however still uses the pre-ACP7.x
+calculation, stream->reg_offset + MEM_WINDOW_START (0x6080000).
 
-Fix it by moving the firmware lookup below the clock lookups, so that
-the reference is taken right before the firmware property is read and
-released immediately afterwards.  The rpi_firmware_find_node() call
-moves with it: the device node reference it returns would otherwise be
-leaked by those same error paths.
+That window is not backed by the PTEs config_acp_dma() writes for the
+DMIC stream (scratch offset 0x6000, i.e. window 0x4C00000), so after
+resume the ATU translates DMIC DMA through uninitialised SRAM and the
+ACP writes to random IOVAs. With the IOMMU enabled, a capture stream
+held open across s2idle produces a continuous stream of faults until
+it is closed, and captures nothing useful:
 
-The candidate was found by our static analysis tooling, and this change
-was prepared with assistance from DeepSeek-V4.1-Flash and GPT-6.1-Sol.
+  snd_acp_pci 0000:c4:00.5: AMD-Vi: Event logged [IO_PAGE_FAULT
+  domain=0x0018 address=0x1ddeee9942398e20 flags=0x0030]
 
-Fixes: 2a001ca00ad5 ("drm/vc4: hdmi: Rework hdmi_enable_4kp60 detection code")
+Commit 3ee257aba1d5 ("ASoC: amd: acp: Audio is not resuming after
+s0ix") fixed the same problem for the I2S restore path in
+set_acp_i2s_dma_fifo() but left the PDM path unchanged. Select the
+ACP7.x window there too, matching acp_dmic_prepare().
+
+Tested on a Lenovo ThinkPad P14s Gen 6 AMD (ACP rev 0x71, kernel
+7.3.1) by holding
+  arecord -D hw:CARD=acppdmmach,DEV=0 -f S32_LE -r 48000 -c 2
+open across s2idle: before the fix, IO_PAGE_FAULTs after every resume
+and no audio; after, no faults and audio captured correctly after
+resume.
+
+The bug was diagnosed and the fix drafted with the help of an AI
+coding assistant (Claude); the analysis, change and testing were
+reviewed and verified by the submitter on the hardware above.
+
+Fixes: f6f7d25b1103 ("ASoC: amd: acp: Add pte configuration for ACP7.0 platform")
 Cc: stable@vger.kernel.org
-Suggested-by: Maíra Canal <mcanal@igalia.com>
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20261106092016.2282805-1-vulab@iscas.ac.cn
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+
+Signed-off-by: Nicholas E. Andrade <sdnick484@gmail.com>
+Link: https://patch.msgid.link/20261109-for-next-v1-1-54a06f391bda@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_hvs.c |   18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ sound/soc/amd/acp/acp-legacy-common.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/vc4/vc4_hvs.c
-+++ b/drivers/gpu/drm/vc4/vc4_hvs.c
-@@ -1677,15 +1677,6 @@ static int vc4_hvs_bind(struct device *d
- 		struct device_node *node;
- 		unsigned int max_rate;
+--- a/sound/soc/amd/acp/acp-legacy-common.c
++++ b/sound/soc/amd/acp/acp-legacy-common.c
+@@ -154,7 +154,10 @@ static void set_acp_pdm_ring_buffer(stru
  
--		node = rpi_firmware_find_node();
--		if (!node)
--			return -EINVAL;
--
--		firmware = rpi_firmware_get(node);
--		of_node_put(node);
--		if (!firmware)
--			return -EPROBE_DEFER;
--
- 		hvs->core_clk = devm_clk_get(&pdev->dev,
- 					     (vc4->gen >= VC4_GEN_6_C) ? "core" : NULL);
- 		if (IS_ERR(hvs->core_clk)) {
-@@ -1700,6 +1691,15 @@ static int vc4_hvs_bind(struct device *d
- 			return PTR_ERR(hvs->disp_clk);
- 		}
+ 	period_bytes = frames_to_bytes(runtime, runtime->period_size);
+ 	pdm_size = frames_to_bytes(runtime, runtime->buffer_size);
+-	physical_addr = stream->reg_offset + MEM_WINDOW_START;
++	if (chip->acp_rev >= ACP70_PCI_ID)
++		physical_addr = ACP7x_DMIC_MEM_WINDOW_START;
++	else
++		physical_addr = stream->reg_offset + MEM_WINDOW_START;
  
-+		node = rpi_firmware_find_node();
-+		if (!node)
-+			return -EINVAL;
-+
-+		firmware = rpi_firmware_get(node);
-+		of_node_put(node);
-+		if (!firmware)
-+			return -EPROBE_DEFER;
-+
- 		max_rate = rpi_firmware_clk_get_max_rate(firmware,
- 							 RPI_FIRMWARE_CORE_CLK_ID);
- 		rpi_firmware_put(firmware);
+ 	/* Init ACP PDM Ring buffer */
+ 	writel(physical_addr, chip->base + ACP_WOV_RX_RINGBUFADDR);
 
 
