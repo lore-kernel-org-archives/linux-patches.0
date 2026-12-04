@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384562;
-	b=1n/rBtIQHF78AkLOjqR9oJnteCJozgi3Ov0rmckjqHZ3zt60630vrtxeOBEHdUt+hzSL
-	 agQHSQK8KI881lWr3spWtNXAVy9IomWfp7W/ovCRsrVM3F/1EnSkXH6hwHLQhiJBA5tMx
-	 q/i2zxSqr4z/hZxkvyMogLfXvEpc9dDfUXIu4c8oc3jVyGpsVMDkM4YGP9CKWbtWwfQXm
-	 kiimhghckKXv89clQm87tG0OpMiLSJ1ZpUfSdBVVDJPsgPCZWWl+HmfgPVE2ocjq9k7xi
-	 Ij3rAVRt3+MzxuMFbufPUsJVsqer0b0O3sV7WKD7HeIx03hRoH8x+rbUi60F5b2SiDA==
+	t=1796384564;
+	b=4rfJ3+s4o3gSsSsv4X5MhlC6jeYeZl3yZFYeekMQeSm8dhCsrBtIF42DmDeqkfmkxajZ
+	 ssKlfFjPHFd1Cf1U3p4r+IOf1s6ggRrD6j3ppfYOfRlTwT6oowL1AZ/fTnQDcK2oAi875
+	 cOnzNkTMuxy8/HbsCVZD4ySoBIfEUrSp3iK12ga+BvBmqbtXTc/oZJYoIbywBTADHlO63
+	 oCU2ZMC1ZlDTTYqewc74pdPby0teEuFKfk1iJJl+tOMzoGwmN1bRuFmnMciq4rkwMmgKD
+	 NXnqedgaVLkVmlS6T/rBEtdECxWkaTL+IryT8a1rCHBLbdSIZD+2sFOt9nY4/CHhGYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DH/uDYmodBjHazPJYOZV9nZH8q31ODn7t0/ZrsxdBoU=;
-	b=jBorZct79Fr82mqnu+liyj1IThTu4nSR9Lqqoc0zoipsryUeWA4BJUt4xIAJv+tZh8IO
-	 0fPJceWfPGR4P7qn5ZYdXC3iK6H40AmRlRXK1OVJJoyI9BuhCNhJpeZ6x0hUjDYJLZIxQ
-	 FQljKqo3L6qmIGj72MGnLgwnFHQjGDDJ74KYD+AaL+VA3y9D8llY29mb8guFQYyfxZU7i
-	 uJciMcoRf3/noGWbDtLzCLDZe3GhdjyvzrfKRRl++ML+bem3wtppu9SIy3rfQB/jXoDFw
-	 bu3c70OlPHuX238P6X4IqBb0NX4KlFkCNdny5OwQoRG0zzh9bVyeDTXZFfHHkmsUcuA==
+	bh=vujU2q7dG1MwSk/ELAtvxaHVQtpSsgIZUDJwf+D7kWE=;
+	b=YNH+S6OD+16dFybRtJ94dHiBehyOnjDrXjUmTiEFD9uIJiKRhyA504ch5BBkI1ZB/rSC
+	 XsUn7HCRutm2GcpDAO+7VXgDSju/psx9FzBWoWKkZid+NQfe7dCRAS0jjR0DXU8GC3JWi
+	 aTwIqSHUTE4KoWNTnKiUActZ5KdhCnJ4V7JmY5w9JYvAMuA1pYg65DKa7lZkWfYKKS18M
+	 oqZSilBYlZeNbaesHAsAsiTZ8DykpQYLx2YheuoMWvyYfltqpyNgjqaRjIwilIXRg1o/W
+	 dwXkmz/ZzMkuZLhDBZaSu/DnajGbWufa1I5tzieLnTxiHurN8hy/f8QQDbWXmTQJLnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="exuY/FGT";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="rQE/nL0H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F219B606A32C;
-	Fri,  4 Dec 2026 11:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C95606A32F;
+	Fri,  4 Dec 2026 11:42:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exuY/FGT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 684DD1F000C2;
-	Fri,  4 Dec 2026 11:42:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQE/nL0H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4E461F000CE;
+	Fri,  4 Dec 2026 11:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384561;
-	bh=DH/uDYmodBjHazPJYOZV9nZH8q31ODn7t0/ZrsxdBoU=;
+	s=korg; t=1796384564;
+	bh=vujU2q7dG1MwSk/ELAtvxaHVQtpSsgIZUDJwf+D7kWE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=exuY/FGTGldMKdPYdpzblTYnZv8aIEJh1/MT1nJ+bjrEj3EdTCKR0n1IHJF1rzVuz
-	 qEx2CEbIr7ULQp8HU5kCPW0MLCLSzX7IdUqHGS/MSl66YDrifQQD6xh3ms7hgI83aE
-	 aKzdN1Lypt1a6dYmIbd144XYgfLnU9PZx1Pi/Ypk=
+	b=rQE/nL0H3TMUPh/u45vXCjmODNzc0FPVE8HMkwsMNmO5w9w6Nz27D3cL1XpXHKfq1
+	 4gceS/uqrHFj32hPum9XsBkbAgcIlnHfvortuwt/O7oWrhMfqIoVZ6ivH7MMncvXHe
+	 pqyGoJT6jzuWkJMRq4qj8acUwCMPzE2CxXPBOGhw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Or Har-Toov <ohartoov@nvidia.com>,
-	Maher Sanalla <msanalla@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0203/1167] net/mlx5e: Add missing Ethernet multicast octets to vport_rx_bytes sum
-Date: Fri,  4 Dec 2026 18:53:50 +0900
-Message-ID: <20261204100707.353846775@linuxfoundation.org>
+Subject: [PATCH 6.6 0204/1167] calipso: do not charge request socket options to the listener
+Date: Fri,  4 Dec 2026 18:53:51 +0900
+Message-ID: <20261204100707.380866636@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,41 +71,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Or Har-Toov <ohartoov@nvidia.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 9c1adbe7fa6cbc02c25db2039532918acf846400 ]
+[ Upstream commit b4a2cc6d748d3056a25812dcf5f5377a59afd02f ]
 
-mlx5e_rep_update_hw_counters() adds transmitted_eth_multicast.packets
-to vport_rx_packets but does not add transmitted_eth_multicast.octets
-to vport_rx_bytes. As a result, Ethernet multicast sent by a VF/SF is
-counted in its representor's rx_packets but not in rx_bytes.
+calipso_req_setattr() and calipso_req_delattr() allocate ireq->ipv6_opt
+with ipv6_renew_options(), which charges the listener sk_omem_alloc
+through sock_kmalloc().
 
-Fix by adding transmitted_eth_multicast.octets to the vport_rx_bytes
-sum.
+tcp_v6_reqsk_destructor() frees ireq->ipv6_opt without uncharging it,
+so each request socket leaks its options size from the listener
+budget. Once sysctl_optmem_max is reached, sock_kmalloc() fails,
+calipso_req_setattr() returns -ENOBUFS, and tcp_v6_route_req() drops
+all subsequent SYN packets. __sk_destruct() also reports an optmem
+leakage when the listener is destroyed.
 
-Fixes: 64b68e369649 ("net/mlx5: Refactor and expand rep vport stat group")
-Signed-off-by: Or Har-Toov <ohartoov@nvidia.com>
-Reviewed-by: Maher Sanalla <msanalla@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261101065833.282261-1-tariqt@nvidia.com
+Uncharging in tcp_v6_reqsk_destructor() would not be correct: after a
+migration, req->rsk_listener is no longer the socket that was charged.
+
+These options belong to the request socket, there is no reason to
+charge them to the listener. Change ipv6_renew_options() to use
+kmalloc() when its sk argument is NULL, and use this from
+calipso_req_setattr() and calipso_req_delattr(),
+like cipso_v4_req_setattr() which uses kzalloc().
+
+Note:
+
+After this patch, calipso_req_setattr() and calipso_req_delattr()
+no longer need the listener. Commit 10876da918fa ("calipso: Fix
+null-ptr-deref in calipso_req_{set,del}attr().") could be reverted
+in net-next (also removing the then unused sk variables), so that
+CALIPSO works with SYN cookies.
+
+Fixes: e1adea927080 ("calipso: Allow request sockets to be relabelled by the lsm.")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179378292255.488856.6917577451813010963@kernel.org/
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Cc: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Acked-by: Paul Moore <paul@paul-moore.com>
+Link: https://patch.msgid.link/20261104150318.1156620-1-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_rep.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/ipv6/calipso.c | 12 ++++--------
+ net/ipv6/exthdrs.c |  5 +++--
+ 2 files changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-index 4e299fa313422..98a3225a51ebf 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-@@ -221,6 +221,7 @@ static MLX5E_DECLARE_STATS_GRP_OP_UPDATE_STATS(vport_rep)
- 		MLX5_GET_CTR(out, transmitted_ib_unicast.octets) +
- 		MLX5_GET_CTR(out, transmitted_eth_unicast.octets) +
- 		MLX5_GET_CTR(out, transmitted_ib_multicast.octets) +
-+		MLX5_GET_CTR(out, transmitted_eth_multicast.octets) +
- 		MLX5_GET_CTR(out, transmitted_eth_broadcast.octets);
+diff --git a/net/ipv6/calipso.c b/net/ipv6/calipso.c
+index 60f921edbc71b..3a994a0331805 100644
+--- a/net/ipv6/calipso.c
++++ b/net/ipv6/calipso.c
+@@ -1223,7 +1223,7 @@ static int calipso_req_setattr(struct request_sock *req,
+ 	if (IS_ERR(new))
+ 		return PTR_ERR(new);
  
- 	rep_stats->vport_tx_bytes =
+-	txopts = ipv6_renew_options(sk, req_inet->ipv6_opt, IPV6_HOPOPTS, new);
++	txopts = ipv6_renew_options(NULL, req_inet->ipv6_opt, IPV6_HOPOPTS, new);
+ 
+ 	kfree(new);
+ 
+@@ -1231,10 +1231,8 @@ static int calipso_req_setattr(struct request_sock *req,
+ 		return PTR_ERR(txopts);
+ 
+ 	txopts = xchg(&req_inet->ipv6_opt, txopts);
+-	if (txopts) {
+-		atomic_sub(txopts->tot_len, &sk->sk_omem_alloc);
++	if (txopts)
+ 		txopt_put(txopts);
+-	}
+ 
+ 	return 0;
+ }
+@@ -1264,14 +1262,12 @@ static void calipso_req_delattr(struct request_sock *req)
+ 	if (calipso_opt_del(req_inet->ipv6_opt->hopopt, &new))
+ 		return; /* Nothing to do */
+ 
+-	txopts = ipv6_renew_options(sk, req_inet->ipv6_opt, IPV6_HOPOPTS, new);
++	txopts = ipv6_renew_options(NULL, req_inet->ipv6_opt, IPV6_HOPOPTS, new);
+ 
+ 	if (!IS_ERR(txopts)) {
+ 		txopts = xchg(&req_inet->ipv6_opt, txopts);
+-		if (txopts) {
+-			atomic_sub(txopts->tot_len, &sk->sk_omem_alloc);
++		if (txopts)
+ 			txopt_put(txopts);
+-		}
+ 	}
+ 	kfree(new);
+ }
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index 0f9d8119b34c6..7b679c8fa3650 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -1286,7 +1286,7 @@ static void ipv6_renew_option(int renewtype,
+  * not copied into the new set of options.
+  *
+  * The new set of options is allocated from the socket option memory
+- * buffer of @sk.
++ * buffer of @sk, or with kmalloc() if @sk is NULL.
+  */
+ struct ipv6_txoptions *
+ ipv6_renew_options(struct sock *sk, struct ipv6_txoptions *opt,
+@@ -1314,7 +1314,8 @@ ipv6_renew_options(struct sock *sk, struct ipv6_txoptions *opt,
+ 		return NULL;
+ 
+ 	tot_len += sizeof(*opt2);
+-	opt2 = sock_kmalloc(sk, tot_len, GFP_ATOMIC);
++	opt2 = sk ? sock_kmalloc(sk, tot_len, GFP_ATOMIC) :
++		    kmalloc(tot_len, GFP_ATOMIC);
+ 	if (!opt2)
+ 		return ERR_PTR(-ENOBUFS);
+ 
 -- 
 2.53.0
 
