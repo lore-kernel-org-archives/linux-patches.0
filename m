@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380694;
-	b=178Ka1YhheHFWeyjABOH45O1EqjejhvcCf8WNbgnHnEFGLpN/Sd7XEaDiRSaZUyuZfIL
-	 VPb6GQLNtack6T0fAk/jsKjs8TcSuiMUGJGH9h9l/c5VUsRFMhGe7/trAl8XuO+dySDaD
-	 UrF6WinTJS8Opt+5RkJHL9lAXw+knvmzNO6mHFCLNlFjOpdKvjaLqrNI6BjgcmigR9+A2
-	 eKZXTK7z07zBbdue7C+hP/tp+pWwiUcu9ZlNowX/qPr2PLCP2PUKJch9bTXGTxDnyLBbY
-	 qSqr6LL9UEcUkV4vchtgu1f/U+X9pyTYOLZx9l6tSI6vIPOU9BUdOHOYJXumXhmQiKg==
+	t=1796380696;
+	b=TCeZxxYhKodhqdRRUkDm8vlO9fN44Q5ZXUfrHXJ/9iBNZbtdSd/3tkcyz5SvaJEikuI8
+	 s9PiBIWVmH91jRgtBDXQXVVkkEE8vw2x/5nXCauH005vMO/p27BMjrQdQid/New+UjbI/
+	 +CeOrmCIjbAmd7a7IkKlogojoNp578aW7mF4FDkpNuK7nyMDbfJId8JNUqBkzsp0T/Zad
+	 2nHndlqHPckh+anl1l1dsLwhsV6fNtOz09KgMvFoPVexYOwcrVL9Ba4PJxgFl890T0ybB
+	 2ouZWQLs/FM0Mn0+yJoqHAoysmd1ROMYmPBbeyV9UBiPei1UeQX/BSqFr/2PuLkssxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=s904NmCZDfD1c2HO76luj4GXj6wC0ohQrpxN+uYcI3I=;
-	b=luYI9xNY8UfxPloB97d5SvlfjIbTSklcegckQtviHEK9gSXPqBSfnbwJhmNgiNqAZCc+
-	 2ZQtp1MBmbLejz1+nQB42tRdRbTwM0fnGcjfhfd9xoXtOiiQugFmRDgx/wN/rp6Knouiw
-	 OT8sWM20bbfjc0cF7Hrk0IGEDZ0wPYlWEzgdxbFHUmVu1PPVHn46mcfbzZKQ5mnsjvktx
-	 mM9Pv5ZIcY0clZx62ESezBT0alx+bPz6E7w7ffpt8wieNgcNVT20bJNjRWPN+xFsZc09E
-	 TJz1dPUv0JKdhmb6sOuN49s33TVw0eM9yFQNpPjs/kF2dfnewU677ZnChE6n4GqDVBA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=glyXiWBnHPkeVS0q6S1X1lPSY0LyZIdBK3DwZhDn0es=;
+	b=h84DRdSuzW90yTzTeohf56YC3pJWu/Jin139rUpJnP5YrkiQQuwKIKcuUsedJV9lTfr4
+	 j/Ap+xAOsxup01UlZc6d7dt5Ubt0LBVRGppJSTLQ5485slDeXuvjf7dhwviRBeb1vkt/u
+	 ytv3zJm3duV5lNU0IxgVSm32txd5fYCjycC8DgE4mGwUspt49oFVuP/LQIsO83nwbp/RI
+	 XiqXTWNnBXEjpb0XU7wYHQVwFNQKU8lJxVXuacvb2VjT3ZdADU/7XmuIeyZlDjOYT+4SX
+	 AlpR8kiA2yGOturv4U0IcSn18Aywiaq0YlwsCJiHhr6OFIEnhsn3VJS8EQ5UBfxoF2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GHp8YLYr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hh3lIZeC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDA4606A322;
-	Fri,  4 Dec 2026 10:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7853606A322;
+	Fri,  4 Dec 2026 10:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GHp8YLYr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2CDB1F000C2;
-	Fri,  4 Dec 2026 10:38:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hh3lIZeC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FADC1F000C2;
+	Fri,  4 Dec 2026 10:38:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380694;
-	bh=s904NmCZDfD1c2HO76luj4GXj6wC0ohQrpxN+uYcI3I=;
+	s=korg; t=1796380696;
+	bh=glyXiWBnHPkeVS0q6S1X1lPSY0LyZIdBK3DwZhDn0es=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GHp8YLYrd8QchVgHSRfxaeXPROUyysPqiPKhO8taF83v+DXX294/BEYQr36SWt6jl
-	 afgZ7qxCmBOlakGb6EuRqDiMOyMfiuO+VxqcVvVD/OO5f0XG/QPQBKwiTr5Neli/wZ
-	 Ln8oTC0UL2RFXJA8JnUBuiyh97bNcFa5b8EeQXWc=
+	b=Hh3lIZeCq653MVGl/Y5NCcAs/6I1QMg1PXXzax66QPM2sUNYhMTsX1hAif7zcsor5
+	 jx4G+RM6dUCMfTqgxt18uLmLxNLmffPNYaASjEEMXK8uFQElM/hckQCySW7Y7MGuiW
+	 e27/X/X0dBYqHC37K/7P2EBF2zHOKtRtY6qFhzjQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrei Krautsou <an9949an@gmail.com>,
-	Kenneth Feng <kenneth.feng@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 383/742] drm/amdgpu: enable MGCG/FGCG/PERF_CLK for GC 11.0.2
-Date: Fri,  4 Dec 2026 19:04:07 +0900
-Message-ID: <20261204100645.259378511@linuxfoundation.org>
+Subject: [PATCH 7.3 384/742] drm/amdgpu: fix TLB invalidation fence handling v4
+Date: Fri,  4 Dec 2026 19:04:08 +0900
+Message-ID: <20261204100645.287623421@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,71 +62,279 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Andrei Krautsou <an9949an@gmail.com>
+From: Christian König <christian.koenig@amd.com>
 
-commit 491aa2b083e18ef11d34f776bcb0e396a84f47e4 upstream.
+commit 566ed98e48be75a76eea34745815a51ba36687a8 upstream.
 
-GC 11.0.2 (Navi33) never got the GFX MGCG, FGCG and PERF_CLK clock
-gating flags. GC 11.0.0, 11.0.1 and 11.0.4 have all three, GC 11.0.3
-has MGCG. The gfx_v11_0 code behind these flags is shared by all
-GC 11 parts. Enable them for GC 11.0.2, same as for GC 11.0.0.
+After each unmap it might be necessary to invalidate the TLB to flush out
+VM changes to the HW and make it visible to executing work.
 
-Without the flags the driver does not clear the override bits in
-RLC_CGTT_MGCG_OVERRIDE (0x000605e7 under load), so this gating stays
-off. On RX 7600S the GFX clock is limited by the GFX TDC limit
-(68 A), in Linux and in Windows. With the gating off each MHz costs
-more GFX current, so PMFW stops at a lower clock than in Windows.
+We tracked that as part of the vm->last_update fence, but as pointed out
+by David it can be that this is overwritten by PDE updates when we have a
+combined unmap/map operation.
 
-vkpeak fp32-scalar for 300 s, median after the first 60 s, GFX
-current is about 68 A (TDC limit) in all cases:
+In that case userspace doesn't correctly wait for the TLB invalidation to
+finish leading to all kind of problems (sq_int, page faults etc...).
 
-                          gfxclk    VDDGFX   GFLOPS
-  current flags           2030 MHz  800 mV    8915
-  + MGCG                  2261 MHz  873 mV    9921
-  + MGCG, FGCG, PERF_CLK  2314 MHz  894 mV   10104
-  Windows 11, AMD driver            910 mV   10157-10186
+v2: fix ref leaking and error handling as pointed out by AI
+v3: fix inverted ! pointed out by Benjamin
+v4: fix || / && pointed out by Benjamin
 
-GFLOPS per MHz is the same, only the current per clock goes down.
-Windows shows other clock sensors, so there I compare GFLOPS only.
-With all three flags vkpeak is within 1% of Windows. MGCG gives most
-of the gain, FGCG and PERF_CLK add about 2% more.
-
-Tested on one laptop, ASUS TUF A16 FA617NS (RX 7600S, PMFW 82.97.0),
-Fedora kernel 7.2.11, Mesa 26.2.5, with the same flags set by a local
-debug patch. One 300 s vkpeak run for each setting and some gaming,
-no amdgpu errors in dmesg. Suspend/resume and long runs are not
-tested yet.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6082
-Signed-off-by: Andrei Krautsou <an9949an@gmail.com>
-Reviewed-by: Kenneth Feng <kenneth.feng@amd.com>
-Signed-off-by: Andrei Krautsou <an9949an@gmail.com>
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 85e5015b7879c04f7b9aabc865cdf7bcdf3d7470)
+(cherry picked from commit 892f46c7ae70969dbe0e0b88b5864df6f5582b98)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/soc21.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c          |   32 ++++++++++--------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           |   39 +++++++++++------------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h           |   13 ++++---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c |   22 ++++++++++--
+ 4 files changed, 60 insertions(+), 46 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/soc21.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc21.c
-@@ -599,7 +599,10 @@ static int soc21_common_early_init(struc
- 		adev->cg_flags =
- 			AMD_CG_SUPPORT_GFX_CGCG |
- 			AMD_CG_SUPPORT_GFX_CGLS |
-+			AMD_CG_SUPPORT_GFX_MGCG |
- 			AMD_CG_SUPPORT_REPEATER_FGCG |
-+			AMD_CG_SUPPORT_GFX_FGCG |
-+			AMD_CG_SUPPORT_GFX_PERF_CLK |
- 			AMD_CG_SUPPORT_VCN_MGCG |
- 			AMD_CG_SUPPORT_JPEG_MGCG |
- 			AMD_CG_SUPPORT_ATHUB_MGCG |
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -801,8 +801,10 @@ amdgpu_gem_va_update_vm(struct amdgpu_de
+ 
+ 	/* Always update PDEs after we touched the mappings. */
+ 	r = amdgpu_vm_update_pdes(adev, vm, false);
+-	if (r)
+-		goto error;
++
++error:
++	if (r && r != -ERESTARTSYS)
++		DRM_ERROR("Couldn't update BO_VA (%d)\n", r);
+ 
+ 	if ((operation == AMDGPU_VA_OP_MAP ||
+ 	     operation == AMDGPU_VA_OP_REPLACE) &&
+@@ -811,27 +813,27 @@ amdgpu_gem_va_update_vm(struct amdgpu_de
+ 		/*
+ 		 * For MAP/REPLACE of non per-VM BOs we need to sync to both the
+ 		 * bo_va->last_pt_update and vm->last_update or otherwise we
+-		 * potentially miss the PDE updates.
++		 * potentially miss the PDE updates or TLB invalidation.
+ 		 */
+ 		fence = dma_fence_unwrap_merge(vm->last_update,
++					       vm->last_tlb_inv,
+ 					       bo_va->last_pt_update);
+-		if (!fence) {
+-			/* As fallback in OOM situations */
+-			dma_fence_wait(vm->last_update, false);
++		if (!fence)
+ 			dma_fence_wait(bo_va->last_pt_update, false);
+-			fence = dma_fence_get_stub();
+-		}
++
+ 	} else {
+-		fence = dma_fence_get(vm->last_update);
++		fence = dma_fence_unwrap_merge(vm->last_update,
++					       vm->last_tlb_inv);
+ 	}
+ 
+-	return fence;
+-
+-error:
+-	if (r && r != -ERESTARTSYS)
+-		DRM_ERROR("Couldn't update BO_VA (%d)\n", r);
++	if (!fence) {
++		/* As fallback in OOM situations */
++		dma_fence_wait(vm->last_update, false);
++		dma_fence_wait(vm->last_tlb_inv, false);
++		fence = dma_fence_get_stub();
++	}
+ 
+-	return dma_fence_get(vm->last_update);
++	return fence;
+ }
+ 
+ int amdgpu_gem_va_ioctl(struct drm_device *dev, void *data,
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -1083,21 +1083,16 @@ static void amdgpu_vm_tlb_seq_cb(struct
+  */
+ static void
+ amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
+-		    struct dma_fence **fence,
++		    struct dma_fence *fence,
+ 		    struct amdgpu_vm_tlb_seq_struct *tlb_cb)
+ {
+ 	struct amdgpu_vm *vm = params->vm;
+ 
+ 	tlb_cb->vm = vm;
+-	if (!fence || !*fence) {
+-		amdgpu_vm_tlb_seq_cb(NULL, &tlb_cb->cb);
+-		return;
+-	}
+-
+-	if (!dma_fence_add_callback(*fence, &tlb_cb->cb,
+-				    amdgpu_vm_tlb_seq_cb)) {
+-		dma_fence_put(vm->last_tlb_flush);
+-		vm->last_tlb_flush = dma_fence_get(*fence);
++	if (fence && !dma_fence_add_callback(fence, &tlb_cb->cb,
++					     amdgpu_vm_tlb_seq_cb)) {
++		dma_fence_put(vm->last_seq_flush);
++		vm->last_seq_flush = dma_fence_get(fence);
+ 	} else {
+ 		amdgpu_vm_tlb_seq_cb(NULL, &tlb_cb->cb);
+ 	}
+@@ -1107,11 +1102,12 @@ amdgpu_vm_tlb_flush(struct amdgpu_vm_upd
+ 	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
+ 	 */
+ 	if (!params->unlocked && vm->need_tlb_fence) {
+-		amdgpu_vm_tlb_fence_create(params->adev, vm, fence);
++		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
++					   &vm->last_tlb_inv);
+ 
+ 		/* Makes sure no PD/PT is freed before the flush */
+-		dma_resv_add_fence(vm->root.bo->tbo.base.resv, *fence,
+-				   DMA_RESV_USAGE_BOOKKEEP);
++		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
++				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
+ 	}
+ }
+ 
+@@ -1260,7 +1256,7 @@ int amdgpu_vm_update_range(struct amdgpu
+ 		goto error_free;
+ 
+ 	if (params.needs_flush) {
+-		amdgpu_vm_tlb_flush(&params, fence, tlb_cb);
++		amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
+ 		tlb_cb = NULL;
+ 	}
+ 
+@@ -2647,7 +2643,8 @@ int amdgpu_vm_init(struct amdgpu_device
+ 
+ 	vm->last_update = dma_fence_get_stub();
+ 	vm->last_unlocked = dma_fence_get_stub();
+-	vm->last_tlb_flush = dma_fence_get_stub();
++	vm->last_seq_flush = dma_fence_get_stub();
++	vm->last_tlb_inv = dma_fence_get_stub();
+ 	vm->generation = amdgpu_vm_generation(adev, NULL);
+ 
+ 	mutex_init(&vm->eviction_lock);
+@@ -2691,7 +2688,8 @@ error_free_root:
+ 
+ error_free_delayed:
+ 	dma_fence_put(vm->last_update);
+-	dma_fence_put(vm->last_tlb_flush);
++	dma_fence_put(vm->last_seq_flush);
++	dma_fence_put(vm->last_tlb_inv);
+ 	dma_fence_put(vm->last_unlocked);
+ 	ttm_lru_bulk_move_fini(&adev->mman.bdev, &vm->lru_bulk_move);
+ 	amdgpu_vm_fini_entities(vm);
+@@ -2791,11 +2789,12 @@ void amdgpu_vm_fini(struct amdgpu_device
+ 	amdgpu_bo_reserve(root, true);
+ 	dma_fence_wait(vm->last_unlocked, false);
+ 	dma_fence_put(vm->last_unlocked);
+-	dma_fence_wait(vm->last_tlb_flush, false);
++	dma_fence_wait(vm->last_seq_flush, false);
+ 	/* Make sure that all fence callbacks have completed */
+-	dma_fence_lock_irqsave(vm->last_tlb_flush, flags);
+-	dma_fence_unlock_irqrestore(vm->last_tlb_flush, flags);
+-	dma_fence_put(vm->last_tlb_flush);
++	dma_fence_lock_irqsave(vm->last_seq_flush, flags);
++	dma_fence_unlock_irqrestore(vm->last_seq_flush, flags);
++	dma_fence_put(vm->last_seq_flush);
++	dma_fence_put(vm->last_tlb_inv);
+ 
+ 	list_for_each_entry_safe(mapping, tmp, &vm->freed, list) {
+ 		if (mapping->flags & AMDGPU_VM_PAGE_PRT && prt_fini_needed) {
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+@@ -401,11 +401,12 @@ struct amdgpu_vm {
+ 	struct drm_sched_entity	immediate;
+ 	struct drm_sched_entity	delayed;
+ 
+-	/* Last finished delayed update */
++	/* Last TLB seq/fence */
+ 	atomic64_t		tlb_seq;
+-	struct dma_fence	*last_tlb_flush;
++	struct dma_fence	*last_seq_flush;
+ 	atomic64_t		kfd_last_flushed_seq;
+ 	uint64_t		tlb_fence_context;
++	struct dma_fence	*last_tlb_inv;
+ 
+ 	/* How many times we had to re-generate the page tables */
+ 	uint64_t		generation;
+@@ -642,7 +643,7 @@ static inline uint64_t amdgpu_vm_tlb_seq
+ 	 * sure that the dma_fence structure isn't freed up.
+ 	 */
+ 	rcu_read_lock();
+-	lock = dma_fence_spinlock(vm->last_tlb_flush);
++	lock = dma_fence_spinlock(vm->last_seq_flush);
+ 	rcu_read_unlock();
+ 
+ 	spin_lock_irqsave(lock, flags);
+@@ -683,9 +684,9 @@ void amdgpu_vm_update_fault_cache(struct
+ 				  uint32_t status,
+ 				  unsigned int vmhub);
+ void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
+-				 struct amdgpu_vm *vm,
+-				 struct dma_fence **fence);
+-
++				struct amdgpu_vm *vm,
++				struct dma_fence *dep,
++				struct dma_fence **fence);
+ void amdgpu_vm_print_task_info(struct amdgpu_device *adev,
+ 			       struct amdgpu_task_info *task_info);
+ 
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
+@@ -75,7 +75,19 @@ static const struct dma_fence_ops amdgpu
+ 	.get_timeline_name = amdgpu_tlb_fence_get_timeline_name
+ };
+ 
+-void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev, struct amdgpu_vm *vm,
++/**
++ * amdgpu_vm_tlb_fence_create - create a TLB invalidation fence
++ * @adev: the amdgpu device
++ * @vm: the vm to use
++ * @dep: the dependency to wait for
++ * @fence: the resulting fence
++ *
++ * Creates a TLB invalidation fence which signals when all the VMIDs assigned to
++ * the PASID of the VM are invalidated.
++ */
++void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
++				struct amdgpu_vm *vm,
++				struct dma_fence *dep,
+ 				struct dma_fence **fence)
+ {
+ 	struct amdgpu_tlb_fence *f;
+@@ -86,16 +98,15 @@ void amdgpu_vm_tlb_fence_create(struct a
+ 		 * We can't fail since the PDEs and PTEs are already updated, so
+ 		 * just block for the dependency and execute the TLB flush
+ 		 */
+-		if (*fence)
+-			dma_fence_wait(*fence, false);
++		if (dep)
++			dma_fence_wait(dep, false);
+ 
+ 		amdgpu_gmc_flush_gpu_tlb_pasid(adev, vm->pasid, 2, true, 0);
+-		*fence = dma_fence_get_stub();
+ 		return;
+ 	}
+ 
+ 	f->adev = adev;
+-	f->dependency = *fence;
++	f->dependency = dma_fence_get(dep);
+ 	f->pasid = vm->pasid;
+ 	INIT_WORK(&f->work, amdgpu_tlb_fence_work);
+ 	spin_lock_init(&f->lock);
+@@ -107,5 +118,6 @@ void amdgpu_vm_tlb_fence_create(struct a
+ 	dma_fence_get(&f->base);
+ 	schedule_work(&f->work);
+ 
++	dma_fence_put(*fence);
+ 	*fence = &f->base;
+ }
 
 
