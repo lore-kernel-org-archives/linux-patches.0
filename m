@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379878;
-	b=vJuwVjYZGh5FNlLwBCDjsEfczUC5gdrZpu8VUxdbSgteTZhMxUFxW1ESp136HkgXrSyG
-	 fdyi+enYYG4OBVnVpQfCinvTbXpFhufjgoXmGIW/9SmK4bUWbeiKt4VqHoi8ijjSO3lpT
-	 6qFUtPqXAerDNNbQ0dNKS3xhVpL0mbojmwbLebZWXguAGD6gOWuYDxKwmWjg0DOJdvAGY
-	 nhFs3govylflTIw78xQ+uwbxDfJRMyGV1xPUYKuj9prA204+r8fg6ZTe87gNKO8YkSiXF
-	 VcZcFi8205Np0OpMvDcruJf5D9beRHTr1nUrYw5OFRHROCdX4fkdik99tSkyHRTEU+w==
+	t=1796379880;
+	b=NbJ2uxAlRoAVzKQ9x/IM+11xJGP8o/bKifHIDhkyHshMY04VkLfZqOK3+faIQwD9yeEX
+	 ar93irVQA50INn2dF2CqrHguM1iDkRDaYvYP9DfBl43VZNu9taX80+r1YpGRVR0BBgRI4
+	 gqG1SZQb+iAE0mU7Scsi5l77SCVMjzmKxL5ueiM4yfqM2uNfW31bIfpBrV5cUF/1dqRIG
+	 yG1jYFj0YuHGi6u3X2lez50Jui1zivI+k5qrc8PVNpKbCtK3KCT59+uZw89GtNHbNgWPk
+	 ry8XSR9/Z1txLSSHss2QLnd2xTwHekLecaVAsYhJiyoqmvDzoI0fULNC4Jcl/I4j4jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379880;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IXIjOUcYYOA9zD6dpVA6t1TUV/KBSitr16pUWBZbpxU=;
-	b=ARwn2TdwlWBbsmwuswzDRksVGnPrrz+K9fUMKXImYuURAmvmp2qCEYQ4xsVs28XCCJq5
-	 30zNHPCr4zcyBpiIf9oGq7pYjqlK9yqPTb8I2xrlWZEWtXIVkPzQyj0LErGDerofe7JZc
-	 Q1yY1RiEZG2BFm7RMcS92Dzxrv0C7ou2uP5OrrJX3thN5aInkbnwy7uE2nP4VbmnkDTp3
-	 tO+LmCxcrPMo7puEgSyyskvtOAPptQwXv96rEI/A6YfwnDRNcDSv/Ec5gzlfMV2PA0ThO
-	 7hvZyIj9NquSJ7XelDQCZCF1UPiiDq3ixQOm9GDgfKZWqz26BiQQJLh8VWlJDICzLJw==
+	bh=TotDokJzlo07RojGbwZisnqdgPzaPu/JVrL1uQT8f6c=;
+	b=bCLrQBIhbN0lSBnNW9/bREGBN4/lJ0npU1z9vPe+Vtfg48qB63gkSBiaXAjgPrEG4Art
+	 PR30EFMefb6jm6Nl46A43HwCG8TIMrHOiN7qY48ejNKI53JC9wnGcEq6KWXyG0irmpQF/
+	 BLkC7UStnxDdkFk4XfVZGTUhAve2MolLeF8z0/v0iQcmAeqEnuJ3Ehjtoe7kZDjLTKhxn
+	 rNOB9sESHUo+fkMDsmaa+jpq/cjE0rpIXiJKDPcXDSf5BMXGZTZD2mg7WWyuwje/3QcFQ
+	 Jye0uP6Wp55JUGySeEbXzHMB8xsj4XZWIUFqWMYMJ3psdRURULc3w3AH5PFEoQX9ccA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wUccqZ/g";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FV0jc0DV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822EE606A322;
-	Fri,  4 Dec 2026 10:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD3C606A322;
+	Fri,  4 Dec 2026 10:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wUccqZ/g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9C671F00897;
-	Fri,  4 Dec 2026 10:24:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FV0jc0DV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442BF1F0092C;
+	Fri,  4 Dec 2026 10:24:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379878;
-	bh=IXIjOUcYYOA9zD6dpVA6t1TUV/KBSitr16pUWBZbpxU=;
+	s=korg; t=1796379880;
+	bh=TotDokJzlo07RojGbwZisnqdgPzaPu/JVrL1uQT8f6c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wUccqZ/ggoPsm8vDqGz9D1yEQyXQ0AZ850k2i6gECGGm3V+CAQ7oOnYF11O5o/Jlz
-	 tdfBlFcaYNcsTNltqwrvp/JLpc+WtMFMLHc66+c0RMMezUpkPkg3AGSC1JsFTwAaab
-	 0MDq4aSW8mt5EXBgpGCpNEQYgSRzfINcM68AaVko=
+	b=FV0jc0DVZ6aEeneMVwOOF+mqM3WvtdiIMl9nsgCMBAe1qwi4o76x7oBjP8xmItDXV
+	 1KLzJR9TvKShBhNi7j+gXK2jVeab84pwDka0GU+cnFIXIuCRLzAElcMVypHzL2MwDi
+	 /sOuuSztqdungqrSSFX+ATCkwT57pCri4x8nX33k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Lifeng Zheng <zhenglifeng1@huawei.com>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 047/703] cpufreq: Avoid redundant target() calls for unchanged limits
-Date: Fri,  4 Dec 2026 18:59:06 +0900
-Message-ID: <20261204100628.902124389@linuxfoundation.org>
+Subject: [PATCH 6.18 038/703] KEYS: Expand key->{datalen,quotalen} to unsigned int
+Date: Fri,  4 Dec 2026 18:58:57 +0900
+Message-ID: <20261204100628.619353119@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,104 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Viresh Kumar <viresh.kumar@linaro.org>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit 9801be8bef65dbcbc40c1a9c2f03d70ed67a5d30 ]
+[ Upstream commit 4a65eaf146f0d10ebaa88cfaef9c3b24f93766d9 ]
 
-Drivers setting CPUFREQ_NEED_UPDATE_LIMITS expect target() to be
-invoked even if the target frequency remains unchanged, so they can
-update their internal policy limits state.
+In key_alloc() and key_payload_reserve(), key->quotalen and key->datalen
+can receive values larger than USHRT_MAX.
 
-Currently the core invokes target() unconditionally whenever the
-requested frequency matches policy->cur for such drivers, even if
-policy->min and policy->max haven't changed since the previous update.
+Example:
 
-Track pending policy limit updates explicitly and skip redundant
-target() invocations when neither the target frequency nor the
-effective limits changed.
+  keyctl new_session >/dev/null
+  owner=$(keyctl newring owner @s)
+  keeper=$(keyctl newring keeper @s)
 
-Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
-Reviewed-by: Lifeng Zheng <zhenglifeng1@huawei.com>
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Link: https://patch.msgid.link/d0107c364b709abca21acf88072220bc05478594.1779423281.git.viresh.kumar@linaro.org
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Stable-dep-of: 342d3a73c5db ("cpufreq: Force passing target frequency to driver during resume")
+  for ((i=0; i<16384; i++)); do
+      key=$(keyctl add user "k$i" x "$keeper")
+      keyctl link "$key" "$owner"
+  done
+
+  awk -v uid="$(id -u):" '$1 == uid {print $NF}' /proc/key-users
+  keyctl clear "$owner"
+  awk -v uid="$(id -u):" '$1 == uid {print $NF}' /proc/key-users
+
+Because key->datalen wraps around 65535, the quota refunded upon clearing
+is truncated, causing quota bytes to leak in /proc/key-users.
+
+Change the types of key->datalen and key->quotalen from unsigned short to
+unsigned int so that they can carry the full payload length without
+truncation.
+
+Cc: stable@vger.kernel.org
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reviewed-by: David Howells <dhowells@redhat.com>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Link: https://lore.kernel.org/r/20261020174325.2229448-2-jarkko@kernel.org
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+[ sashal: Dropped the context lines using the smb_EIO1/smb_EIO2 helpers, which don't exist here, keeping plain -EIO, and applied only the %hu to %u change in the cifs_dbg strings. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 31 ++++++++++++++++++++++---------
- include/linux/cpufreq.h   |  3 +++
- 2 files changed, 25 insertions(+), 9 deletions(-)
+ fs/smb/client/cifsacl.c | 6 +++---
+ include/linux/key.h     | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 962faa2463db6..94f611512cfc8 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -2407,9 +2407,13 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
- 	 * exactly same freq is called again and so we can save on few function
- 	 * calls.
+diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+index 9dcda4c244c3b..f14ca1cbd31f1 100644
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -319,7 +319,7 @@ id_to_sid(unsigned int cid, uint sidtype, struct smb_sid *ssid)
+ 		goto out_revert_creds;
+ 	} else if (sidkey->datalen < CIFS_SID_BASE_SIZE) {
+ 		rc = -EIO;
+-		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu)\n",
++		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u)\n",
+ 			 __func__, sidkey->datalen);
+ 		goto invalidate_key;
+ 	}
+@@ -336,7 +336,7 @@ id_to_sid(unsigned int cid, uint sidtype, struct smb_sid *ssid)
+ 	ksid_size = CIFS_SID_BASE_SIZE + (ksid->num_subauth * sizeof(__le32));
+ 	if (ksid_size > sidkey->datalen) {
+ 		rc = -EIO;
+-		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu, ksid_size=%u)\n",
++		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u, ksid_size=%u)\n",
+ 			 __func__, sidkey->datalen, ksid_size);
+ 		goto invalidate_key;
+ 	}
+@@ -430,7 +430,7 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
  	 */
--	if (target_freq == policy->cur &&
--	    !(cpufreq_driver->flags & CPUFREQ_NEED_UPDATE_LIMITS))
--		return 0;
-+	if (target_freq == policy->cur) {
-+		if (!(cpufreq_driver->flags & CPUFREQ_NEED_UPDATE_LIMITS) ||
-+		    !policy->update_limits)
-+			return 0;
-+
-+		policy->update_limits = false;
-+	}
- 
- 	if (cpufreq_driver->target) {
- 		/*
-@@ -2669,6 +2673,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- {
- 	struct cpufreq_policy_data new_data;
- 	struct cpufreq_governor *old_gov;
-+	unsigned int freq;
- 	int ret;
- 
- 	memcpy(&new_data.cpuinfo, &policy->cpuinfo, sizeof(policy->cpuinfo));
-@@ -2701,12 +2706,20 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 	 * compiler optimizations around them because they may be accessed
- 	 * concurrently by cpufreq_driver_resolve_freq() during the update.
- 	 */
--	WRITE_ONCE(policy->max, __resolve_freq(policy, new_data.max,
--					       new_data.min, new_data.max,
--					       CPUFREQ_RELATION_H));
--	new_data.min = __resolve_freq(policy, new_data.min, new_data.min,
--				      new_data.max, CPUFREQ_RELATION_L);
--	WRITE_ONCE(policy->min, new_data.min > policy->max ? policy->max : new_data.min);
-+	freq = __resolve_freq(policy, new_data.max, new_data.min, new_data.max,
-+			      CPUFREQ_RELATION_H);
-+	if (freq != policy->max) {
-+		WRITE_ONCE(policy->max, freq);
-+		policy->update_limits = true;
-+	}
-+
-+	freq = __resolve_freq(policy, new_data.min, new_data.min, new_data.max,
-+			      CPUFREQ_RELATION_L);
-+	freq = min(freq, policy->max);
-+	if (freq != policy->min) {
-+		WRITE_ONCE(policy->min, freq);
-+		policy->update_limits = true;
-+	}
- 
- 	trace_cpu_frequency_limits(policy);
- 
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index 69034172a7558..fa5d92d408a8c 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -145,6 +145,9 @@ struct cpufreq_policy {
- 	/* Per policy boost supported flag. */
- 	bool			boost_supported;
- 
-+	/* Pending policy->min/max update for the driver */
-+	bool			update_limits;
-+
- 	/* The policy has been suspended. */
- 	bool			suspended;
- 
+ 	BUILD_BUG_ON(sizeof(uid_t) != sizeof(gid_t));
+ 	if (sidkey->datalen != sizeof(uid_t)) {
+-		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu)\n",
++		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u)\n",
+ 			 __func__, sidkey->datalen);
+ 		key_invalidate(sidkey);
+ 		goto out_key_put;
+diff --git a/include/linux/key.h b/include/linux/key.h
+index 77efb30bb73cf..3b8af14fb3239 100644
+--- a/include/linux/key.h
++++ b/include/linux/key.h
+@@ -219,8 +219,8 @@ struct key {
+ 	kuid_t			uid;
+ 	kgid_t			gid;
+ 	key_perm_t		perm;		/* access permissions */
+-	unsigned short		quotalen;	/* length added to quota */
+-	unsigned short		datalen;	/* payload data length
++	unsigned int		quotalen;	/* length added to quota */
++	unsigned int		datalen;	/* payload data length
+ 						 * - may not match RCU dereferenced payload
+ 						 * - payload should contain own length
+ 						 */
 -- 
 2.53.0
 
