@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381653;
-	b=RX5XCWe/gLtY4DWF6LGXul40FeKObewT9rF5JK55uDDlQr0VDcyqMzs1VKeQjVUxXykd
-	 1oQagRa9k2+36jz6Ra3O3li23EVsRa84NnzSRwEXMaj6dq8/l3QxJNi6xc9MzD/gB8VuG
-	 xGXzV6Cp8gmy3m25PwlGByiUVlO6cx5u/+Vaqxx1cNl+9TZX2qC2uwKOsbhj4SC4gC2jn
-	 twbJITLBLGjH6Mv8H96Z9M6OFGWNddhih1lRuUOTgq5Z08mlymRflvwkvGv+dPCvGNSPY
-	 PJFjuQm/gEfkXlrPgzdk7MycE/ZzH6hLwxEsN+As0sr58N96gFpA65M4/a2devk9aOA==
+	t=1796381655;
+	b=SrornZetDw5pm6eViu6pMktjXaos+Afv4LiV+cL7xEyTHQL5g02fofoJ3NI4ETqT5Jrp
+	 FJ0Y0W5W6lZE2/+xTYYagjii5GRjR3NjhxjFzNiw/22yZW/v0moduhy6kIFowBUSzr7Ae
+	 u7I9K7pmM9wBhG+mCOIV/FVlosNLWJ8gKhevXUa3fm+9eazqwf6bIwLLQxq8UCETD4R+u
+	 eeCeTxn68hzwKqzdkjriOpga9N6iYgC3CVU+SgVeNMt+iJV5Onj9Y4ZtT0iVS29Gtlgfm
+	 ZymLBbvX6XFcup4xRah9JkiOru0OTHcd/LEzU0CaiaCjC+tX3aqrYyeVC+Wu5zmf/7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381655;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dm37mrb2XYEjzo8qXjPlvIot+xO11BjKcErjv1vTV+Q=;
-	b=FjENneZJX+2P32H0p01FSS2JonzZGWj4njJ59+JVjDIlIMVCxVTtzczXMdBPzO/XabGb
-	 xhUAMwUnrXtfHCoISzEH61CF1KXiiSBRBpcgKYQI0mcEMUcnVbyygk7xwQ5SIWaP6Ygl1
-	 0GXSYB8954vWoG3dfo0NtLqvKWA6OhLUbO23+iijreZtmnFf7k5kI9oyzTIlRemUflJYv
-	 Tdb5dH8JjLIGPKMBqhD4wSgoxN0uuRVnq2g7B1rrTxbUOMZI+D+6XUZIDgyoJ/0hyHWDn
-	 uzLR2Z8YOmcez/7jUjalCmkHo5ICCYiz3X+Il3aoc1y5Bk7UiIphGCWNhKLbJKcQr/g==
+	bh=iw7E9JKNTnAtptjxvh30jioKAy+GNIOEdTMl/hF1exg=;
+	b=0A0vw+dKq4yohgSMKFzhPdDsl3r/gb4W/k7fx8cn/UugOfXRQXfxcijLA97gk1/6cMP6
+	 1FPjB0VVT+ka6V3WkM++f6AQN4I+H/QzycmBPat6Ab8lmc1dLbQ2fpUPuU/RKzdM5e4K5
+	 Xp8BhpJcj2tXGXs6IsckIydGGlTQaII5oNyFY3mPYXgROfcmo1YYFTM0QvVtM6FYQ8kbl
+	 I1xzmWLqNWeCWTfPED/c4ZYO1LKukOjKWSsf4QMm7a9SYhCI/2GModbjphtJWcA8krb5f
+	 dv4erO+T0Lnn73ySTwhRL+tyAlbn75VR89Nsi9FbCYzNFT5LTgSxCEEAT+3aBEIJgtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKlDWpUC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kbw87hFc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A402606A322;
-	Fri,  4 Dec 2026 10:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8610C606A32C;
+	Fri,  4 Dec 2026 10:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKlDWpUC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A29DF1F000CE;
-	Fri,  4 Dec 2026 10:54:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kbw87hFc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D671F000C2;
+	Fri,  4 Dec 2026 10:54:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381653;
-	bh=Dm37mrb2XYEjzo8qXjPlvIot+xO11BjKcErjv1vTV+Q=;
+	s=korg; t=1796381655;
+	bh=iw7E9JKNTnAtptjxvh30jioKAy+GNIOEdTMl/hF1exg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pKlDWpUCuzcBC9mAq7xjaim0PYfSphRt/5JGHS0tfuwMgcdrfCqWdxpdqMtHgansw
-	 PC7Y9VcGOsjY4bhG1jdznB5qTJYyJ3OvcATDhf4PcQ2vn7q+daLHAXlXK5h1OJhar0
-	 drU148H0+FEYiZTnIwdcQ/6tXMeimZgM9WMi33Gg=
+	b=Kbw87hFccPnOGQdIVHWg6MPbMTlRJBWZ4ARL6HJkMyl9Ca+59T9nola1YYUYv45o3
+	 8/hWjgaTke3eCnkMLEQUZSOr1hVtuMxfxYWTccBzfAzsj3dTQHTIrJhFlkF6+Pdaf6
+	 FXLVBvAX6TVQ8UgV4XqIElW3bLQ9YLN4w6iV8PYs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
 	Julian Braha <julianbraha@gmail.com>,
 	Sudeep Holla <sudeep.holla@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 116/703] firmware: smccc: Provide stubs for HAVE_ARM_SMCCC_DISCOVERY=n
-Date: Fri,  4 Dec 2026 19:00:15 +0900
-Message-ID: <20261204100630.892667210@linuxfoundation.org>
+Subject: [PATCH 6.18 117/703] irqchip/gic-v3: Select HAVE_ARM_SMCCC_DISCOVERY only on arm64
+Date: Fri,  4 Dec 2026 19:00:16 +0900
+Message-ID: <20261204100630.916049358@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,47 +72,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Julian Braha <julianbraha@gmail.com>
 
-[ Upstream commit 6cc03818814aa98c3584a346b82165f1b561f2b7 ]
+[ Upstream commit 40b097fdfd00516ba9a568ccc10e9f166358ddca ]
 
-Add fallbacks for callers to avoid needing #ifdef guards when
-HAVE_ARM_SMCCC_DISCOVERY is disabled (32-bit arm).
+ARM_PSCI_FW is always enabled for arm64, and the GICv3 driver only
+uses HAVE_ARM_SMCCC_DISCOVERY to identify the NVIDIA T241, which is
+arm64 anyway.
+
+For ARM_GIC_V3, let's only select HAVE_ARM_SMCCC_DISCOVERY on arm64.
 
 Fixes: 35727af2b15d ("irqchip/gicv3: Workaround for NVIDIA erratum T241-FABRIC-4")
 Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
 Reviewed-by: Marc Zyngier <maz@kernel.org>
-Link: https://patch.msgid.link/20261020222817.1231643-2-julianbraha@gmail.com
+Acked-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Link: https://patch.msgid.link/20261020222817.1231643-3-julianbraha@gmail.com
 Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/arm-smccc.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/irqchip/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/arm-smccc.h b/include/linux/arm-smccc.h
-index 976c5f8001ff2..c4551e9a5cf03 100644
---- a/include/linux/arm-smccc.h
-+++ b/include/linux/arm-smccc.h
-@@ -318,6 +318,7 @@ enum arm_smccc_conduit {
- 	SMCCC_CONDUIT_HVC,
- };
+diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+index a61c6dc63c29c..eb09bb04b1750 100644
+--- a/drivers/irqchip/Kconfig
++++ b/drivers/irqchip/Kconfig
+@@ -38,7 +38,7 @@ config ARM_GIC_V3
+ 	select IRQ_DOMAIN_HIERARCHY
+ 	select PARTITION_PERCPU
+ 	select GENERIC_IRQ_EFFECTIVE_AFF_MASK if SMP
+-	select HAVE_ARM_SMCCC_DISCOVERY
++	select HAVE_ARM_SMCCC_DISCOVERY if ARM64
+ 	select IRQ_MSI_IOMMU
  
-+#ifdef CONFIG_HAVE_ARM_SMCCC_DISCOVERY
- /**
-  * arm_smccc_1_1_get_conduit()
-  *
-@@ -357,6 +358,12 @@ s32 arm_smccc_get_soc_id_version(void);
-  * When ARM_SMCCC_ARCH_SOC_ID is not present, returns SMCCC_RET_NOT_SUPPORTED.
-  */
- s32 arm_smccc_get_soc_id_revision(void);
-+#else   /* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
-+#define arm_smccc_1_1_get_conduit()	SMCCC_CONDUIT_NONE
-+#define arm_smccc_get_version()		0
-+#define arm_smccc_get_soc_id_version()	SMCCC_RET_NOT_SUPPORTED
-+#define arm_smccc_get_soc_id_revision()	SMCCC_RET_NOT_SUPPORTED
-+#endif	/* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
- 
- #ifndef __ASSEMBLY__
- 
+ config ARM_GIC_ITS_PARENT
 -- 
 2.53.0
 
