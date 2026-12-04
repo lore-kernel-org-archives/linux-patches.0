@@ -1,66 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382300;
-	b=DvjHrPKr8xwqBjkkJs3KG6H1cqCK2nw7BCfKeFA6pjvkjsc9gsP2PpAIeom2fcNCLaA0
-	 0UwXL5brroRBRJOyzKXJSx9uBUBfEoahpJIPu/XJgyLoUryabS2NvfyLXpN9OpV7Wqsa7
-	 oPJjqdTst2yqJ6Ds86VNVn2eusdXr7BqTZFnUSFMotPxa0bDacy9fgD9wZ80kGLKYOvPf
-	 EtF2rq5RbDfbka6I1iyTgY/ZfZP41ZcgL2PQyZKbb/w4s0p+jtZXUBGP7qd3N1ecaTAFe
-	 FHG0xjFPBH/BUisL91Kv6/X/5jTydFRosECujOFyoeU4w2gF+/t6RvhonCr+UEZQ5IQ==
+	t=1796382302;
+	b=O0Q5K8HN9yeIzFIfGvOlD0O9Nmf6WIqoFEJtaJrI59jreWTbk5/2E86gk99RUZtwa2lY
+	 sURej2hvu7H0sv+sOX8TCUsSKZMSXMsk3BW3dl187Tegg/lNkIySKn3K67S7DHnqcQRbB
+	 iB9HnN67osVta5hVKwltHfUYzY27Smqki6QqME8hQ+duyl+SR6BWAytnfY8M5Hl16NdOC
+	 PftieqOB2yQ2jpFkwfom1cgK3BDOMPMsHzeXX8svglrX0lrP2vhjlXdYVv0FCxkeOFSsh
+	 1PAa9TkSakgDlsoVi/IWTUDfMmh7x4143el8yeeQwf86H845O+/PWCfIKqgj8WBdMVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382302;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T9pRwZ9cIh3n1eUO+TDirMYfeoEOqJt4E+tsVCRDsVY=;
-	b=bxdnRkT+r02cikksqUGnyu1OlDB6PXHRQL1ALozfhiHJuZMGdUPlYIInHu18sygyJ8S1
-	 HmG791JWEO+wgB3LGPsT6fcis+RxhEiANXXJWUzzu+q09wXgeNx0jTHEMPMd/BuJMGfVN
-	 U/MskCh4yf8HOK98THcKykX/9TsUFvVWs9uQXNCzrV5XMeYEtskom3bMB3xWoaF/8F1g/
-	 Fdb+DHRV8kOcwjQaQH47sODaxbIqBRB4RYPXikSfCPo7vrQcgiwSmObN/tvLBrL8rcjJJ
-	 Ezbx7VneEp2qHvRLRcypTR4JyvX/SYTze7Kz5mo1+/xqFMA+E1vd+aFfOIkXci333WQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CmRzEw6Wy0W0q9s3nG04Uc9FaPKkirxn3uWWZvRyV04=;
+	b=ntRwmvNf4ZJtqO6pWZMWUie1g7F93+AKxV1U9CNf5sfzl5KnSpaSTphBY8fCyNi9I0Jq
+	 PF9BwjJkEgpN9y7MCAsZMFyhKfqQglFkht7K/MtS/q7GVaexxE8lTTFaWtzq+AR1MilDB
+	 rsMHdFmKfQ+5g0076oQ/lYzPb2o0NpLIhJlnw5O+C1CQ6LTyXIcd5TfS58WJg/q++6VwZ
+	 Rjcy/LhPGbtV26FLxpCgWkF4pkx4NuWJPWzxOhRQ04UUMkcXb3d2gYNwUJ+dEbnIf+KKK
+	 bMsxuLqRnytdTQfx2NYHkgFc/5qZBRO8w+FEX9Vyv6plWM9Y7JDVPeYW2mKzvTML01A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BOX/+pI9";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VRwY0DTT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17191606A322;
-	Fri,  4 Dec 2026 11:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DA5606A32C;
+	Fri,  4 Dec 2026 11:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BOX/+pI9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28B161F000C2;
-	Fri,  4 Dec 2026 11:04:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VRwY0DTT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2FB1F000CE;
+	Fri,  4 Dec 2026 11:05:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382299;
-	bh=T9pRwZ9cIh3n1eUO+TDirMYfeoEOqJt4E+tsVCRDsVY=;
+	s=korg; t=1796382302;
+	bh=CmRzEw6Wy0W0q9s3nG04Uc9FaPKkirxn3uWWZvRyV04=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BOX/+pI92fqh2q35L3yLNBumlxNd88bCZNiTErcO8b/gifYevHWJLXvLJu7+xO6yP
-	 HOZ1LrFB3gnbJSfZ1BIs1kMxID2or81O7iFEGq7h2MWCWZ5Tw94nlbIbWbvTD08jul
-	 kr94azNWDURBFtRFyDP8jNo43wXG7Vyhuk4AGIB4=
+	b=VRwY0DTTigrjnU9f1DbJLDJaflGHpqzoG2pS2fvujDP3NMHVKRnzQm646cAu9XbhA
+	 m7pNjpvgJkmMuw0IgLHFExD0xs1cCNLj9oqolJCnEIatHafU9bnyoPF4NV3Wtsufi6
+	 rWi2tl/2Lu1S3aTQyVnINAk+GjR8KapxehwERRwg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Dave Hansen <dave.hansen@intel.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Alistair Popple <apopple@nvidia.com>
-Subject: [PATCH 6.18 393/703] arm64/mm: fix destructor for unconstructed hotplug page tables
-Date: Fri,  4 Dec 2026 19:04:52 +0900
-Message-ID: <20261204100638.290074697@linuxfoundation.org>
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>
+Subject: [PATCH 6.18 394/703] arm64: cpufeature: Remove Neoverse-V3/AE from the BBML3 allow list
+Date: Fri,  4 Dec 2026 19:04:53 +0900
+Message-ID: <20261204100638.315325286@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -76,69 +61,73 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Muchun Song <muchun.song@linux.dev>
+From: Ryan Roberts <ryan.roberts@arm.com>
 
-commit 26601a6c80c52c5336cd02b3379710077aeafc4a upstream.
+commit 4f9280c8db69bc807c6c6c616f1b9853ca9144c7 upstream.
 
-Commit c594b83457cc ("arm64: mm: call pagetable dtor when freeing
-hot-removed page tables") made free_hotplug_pgtable_page()
-unconditionally run the page-table destructor. This matches page tables
-allocated by the arm64 mapping code, which runs the corresponding
-constructors.
+Neoverse-V3 and Neoverse-V3AE erratum 3053180 can cause a load or store
+to livelock when mapping size changes without break-before-make or when
+contiguous hints are programmed inconsistently.
 
-However, arm64 also uses the generic sparse-vmemmap population code.
-Runtime intermediate page tables allocated by that code do not run a
-page-table constructor. Freeing one during memory hot-remove therefore
-runs a destructor without a matching constructor and corrupts
-NR_PAGETABLE accounting.
+The erratum was previously reported as fixed in r0p2. On that basis,
+commit 5aa4b625762e ("arm64: Add BBM Level 2 cpu feature") allowed
+Neoverse-V3 from r0p2, and commit 8fca3852e33d ("arm64: cpufeature: add
+Neoverse-V3AE to BBML2 allow list") did the same for Neoverse-V3AE.
 
-Free intermediate page-table pages through pagetable_free(). It runs the
-destructor only for constructor-backed pages and then releases the page
-through the page-table freeing path.
+The updated SDENs, MP168 v11 for Neoverse-V3 and MP172 v12 for
+Neoverse-V3AE, dated 9 June 2026, list r0p0, r0p1 and r0p2 as affected
+and the erratum as open. There is no fixed revision on which to base
+either allow-list entry.
 
-Link: https://lore.kernel.org/20261023063428.3658761-5-songmuchun@bytedance.com
-Fixes: c594b83457cc ("arm64: mm: call pagetable dtor when freeing hot-removed page tables")
-Signed-off-by: Muchun Song <muchun.song@linux.dev>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Dave Hansen <dave.hansen@intel.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Björn Töpel <bjorn@rivosinc.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: <stable@vger.kernel.org>
+Remove both entries so these CPUs observe break-before-make, and record
+the workaround in the silicon errata registry.
+
+Fixes: 5aa4b625762e ("arm64: Add BBM Level 2 cpu feature")
+Fixes: 8fca3852e33d ("arm64: cpufeature: add Neoverse-V3AE to BBML2 allow list")
+Cc: stable@vger.kernel.org
+Link: https://support.arm.com/documentation/109231/11-0/?lang=en
+Link: https://support.arm.com/documentation/109704/12-0/?lang=en
+Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/mm/mmu.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ Documentation/arch/arm64/silicon-errata.rst |    4 ++++
+ arch/arm64/kernel/cpufeature.c              |    2 --
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -1459,8 +1459,7 @@ static void free_hotplug_page_range(stru
- 
- static void free_hotplug_pgtable_page(struct page *page)
- {
--	pagetable_dtor(page_ptdesc(page));
--	free_hotplug_page_range(page, PAGE_SIZE, NULL);
-+	pagetable_free(page_ptdesc(page));
- }
- 
- static bool pgtable_range_aligned(unsigned long start, unsigned long end,
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -238,10 +238,14 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V2     | #4193787        | ARM64_ERRATUM_4118414       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Neoverse-V3     | #3053180        | N/A                         |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V3     | #3312417        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V3     | #4193784        | ARM64_ERRATUM_4118414       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Neoverse-V3AE   | #3053180        | N/A                         |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V3AE   | #3312417        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V3AE   | #4193784        | ARM64_ERRATUM_4118414       |
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2140,8 +2140,6 @@ bool cpu_supports_bbml2_noabort(void)
+ 	 */
+ 	static const struct midr_range supports_bbml2_noabort_list[] = {
+ 		MIDR_REV_RANGE(MIDR_CORTEX_X4, 0, 3, 0xf),
+-		MIDR_REV_RANGE(MIDR_NEOVERSE_V3, 0, 2, 0xf),
+-		MIDR_REV_RANGE(MIDR_NEOVERSE_V3AE, 0, 2, 0xf),
+ 		MIDR_ALL_VERSIONS(MIDR_NVIDIA_OLYMPUS),
+ 		MIDR_ALL_VERSIONS(MIDR_AMPERE1),
+ 		MIDR_ALL_VERSIONS(MIDR_AMPERE1A),
 
 
