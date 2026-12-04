@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385927;
-	b=YWodQk2PVoX1rKT00leIcK5jWpuHOB2LCTseli/8e9QEKkPMTprxtE7EBPqfltoIEEdp
-	 fzOvJ4E1WjQJHxbSZcHbuBg23M2pSFjeB/5ey6wyWNQQmdp2lzo8HOMMIYy2nmiWY9Q3f
-	 Nxa0RHUARqFkE6BfuHP8qoXnyS6255IgIEKYcfgdkdDeqwp4BE69/Co7FovCFBwf6wEVV
-	 kxwpfGMLpO3TkrrbD4OSXwrH/V/EL3L9zv/7S+Cph/XF+3U7+QVjWhEsFPJDEdyW5tnS4
-	 BtKURyKvIaiPwwepzWnck5FGFduPM3zxbV9GKSG6S6yCIJ3Ek/vBzsICZqkAxMJEl0Q==
+	t=1796385930;
+	b=Sh/fnmRqbxAzorIb1/HlX6Fyy5mtxdnk9qDoZNxidKG+lNwZtxwacn9f3sRxCUfXT/Ca
+	 Uanc7AGb/kE+mY5rJcmogW70wOBUenPizOguyVpdTBqNh57EFtiljalUTRxpwDxIoSivf
+	 VCpRoTxCda1fwLyHfcvBPygcG3g1PCa7/iFZlSTqTH0YqPus8nbseq9qaO/yxS4E8iGvP
+	 3dvnpdSRxSpNhWiWzAgElAKQl8K5EzEWQ0bBFrGbL34MIcCDlRbMf1QorNlocJ+g57tJP
+	 VJ3v1r/0fYJ2Qu9NegZxhHcVsLYd0ZLnyJz/DcPfzSrpxpw2VJv6M2UV29a7Cv/+49Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385930;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pI9MMsLEIsTbNueTRPHqURPWjmElMpqaOuVDYzHrdDY=;
-	b=uccgVCe6BBNGp6GhTZBuofM27+Kyxi3ejqU3/1nKjTt4xXPa89hSL9j1SNBZrPJrczDA
-	 +CSertojy2ocinpa7gkP42tueoYmxp53KMzX9J7edCGlR+RpQs5b/Mn9PZ6BAdKOGbmX7
-	 sDOis08S0ddiWOfUNCiEyKA/xP8xVi2hveLYFz0pPAOpYubIB02bqvfERBGksiWFuO0aq
-	 XAsu9hbNVjSwGGwF+ZTE40ySgMbXH+rC+UdOvTprhEFlgP2SzsJw1ktJiRd98yIuNazmi
-	 nessqS6HT8G+mpLF3Dh00461Q7l9M+HZldllhbpOt6nRSADkvI5vxPZUxAjYADRoo1A==
+	bh=qOpb+7hQHPXZ97biLIfY3r0NZDapt8+ptIQki0XLLX0=;
+	b=fTavXwxtnn8CLfJmJXPgTZji2jpavLQQA8v4BVM9/p6bQlNMKvb/+h7CXKuFxbsEExEL
+	 3mp0u79V8M7sBgSAPtvWUcpug8jrzxwvB7SZwZJD4n5qEjxkDPydy9Lo0lpllzp5TFrIj
+	 TJuObNgEbeYt8kBJuHGzs6I2wx4SeNVHOKLI+ic3AjMwvXMh3SKv6gZRZWiBkAx5RlG6Y
+	 2hJXdKvdHID8mxq2wlWW89rSNbDBHE96HMt3QiWEyZXfOG7EQzLNfubfMqCR/xCQFbq+y
+	 xU5kEVcMWjk0M/+kg4tmDMa/o7HtOH0wEUARkAHtqJi+pBljsHI8eTdWDLYhIprvEtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=is2tN7Vz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wo1HZLVH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2FE606A32F;
-	Fri,  4 Dec 2026 12:05:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12DD606A32D;
+	Fri,  4 Dec 2026 12:05:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=is2tN7Vz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26A611F000CE;
-	Fri,  4 Dec 2026 12:05:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wo1HZLVH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A7381F00897;
+	Fri,  4 Dec 2026 12:05:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385927;
-	bh=pI9MMsLEIsTbNueTRPHqURPWjmElMpqaOuVDYzHrdDY=;
+	s=korg; t=1796385929;
+	bh=qOpb+7hQHPXZ97biLIfY3r0NZDapt8+ptIQki0XLLX0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=is2tN7Vz6ykr4Cjbmdlm5nIIGUZOLiWkDG2wG/c+NaohAUWaPBO3pPge0U7eLi5kS
-	 cAoKNRAJagKsK6lodprmdJtM3EafxlVe+J4Fkn9JNImrGU+gVCbULpktrqhHLgV2o4
-	 E8+WxX8/j/yomVkUGvv7Xj0dEj+d5bcCpS6me2Uc=
+	b=wo1HZLVHhakMWZomiSrde0+0cXJ/0mrSS0FLwgbBxB/1vZ9gZ2rNiSHQEQ9iFCiYQ
+	 1JwzASP+b9xg3AewxUOg2oFD6y4fAuUE1qm0KjdCsAX61b1I4vSO9SmvRVXkHsXpxo
+	 /NuwF3PJgc8vWsFH8FyS7zjbmgXpfuCAFGKZ4bHE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0750/1167] tracing/probes: Fix missing BTF kind checks in char pointer/array helpers
-Date: Fri,  4 Dec 2026 19:02:57 +0900
-Message-ID: <20261204100721.604243481@linuxfoundation.org>
+Subject: [PATCH 6.6 0751/1167] tracing/probes: Fix user-space dereference string array store type
+Date: Fri,  4 Dec 2026 19:02:58 +0900
+Message-ID: <20261204100721.632076579@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,57 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit c1e2c63e65421068566db3dde44dfd4fe7adb46d ]
+[ Upstream commit 2721573e6c6faaba2e31f352f2c02ec5f3ecf5e9 ]
 
-In struct btf_type, the type ID and byte size share a union, and only
-BTF_KIND_INT types are followed by a 32-bit integer encoding word.
-Because btf_type_is_char_ptr() and btf_type_is_char_array() do not
-verify that the outer type is BTF_KIND_PTR or that the resolved element
-type is a non-NULL BTF_KIND_INT before inspecting it, non-pointer BTF
-types can have their byte size misinterpreted as a BTF type ID, and
-arrays of non-integer types read out-of-bounds or misinterpret trailing
-BTF metadata as BTF_INT_* encoding bits.
+When finalizing a string array argument (e.g. +0u(%reg):string[N]),
+finalize_fetch_insn() advances the instruction pointer to a new slot
+for the store operation before checking whether the preceding operation
+was FETCH_OP_UDEREF. As a result, user-space dereference string arrays
+with type "string" emit FETCH_OP_ST_STRING (kernel memory read) instead
+of FETCH_OP_ST_USTRING.
 
-Validate the BTF type kinds and NULL pointers before reading inner type
-metadata in both helpers.
+Check for FETCH_OP_UDEREF before advancing the instruction pointer.
 
-Link: https://lore.kernel.org/all/179455851632.403392.258264246782960594.stgit@devnote2/
+Link: https://lore.kernel.org/all/179455854396.403392.18073771811100192405.stgit@devnote2/
 
-Fixes: 27973e5c64b9 ("tracing/probes: Add string type check with BTF")
+Fixes: e65f7ae7f4da ("tracing/probe: Support user-space dereference")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Adapted btf_type_is_char_ptr/array hunks to the older code, which passes a &tid argument to btf_type_skip_modifiers() instead of NULL. ]
+[ sashal: Moved the store-op fix from finalize_fetch_insn() into the same inline block in traceprobe_parse_probe_arg_body(), and dropped a context comment that doesn't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_probe.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/trace/trace_probe.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
-index 4265518ce967c..1a0e03dc59c07 100644
+index 1a0e03dc59c07..3d49eaac0ac2e 100644
 --- a/kernel/trace/trace_probe.c
 +++ b/kernel/trace/trace_probe.c
-@@ -325,6 +325,9 @@ static bool btf_type_is_char_ptr(struct btf *btf, const struct btf_type *type)
- 	u32 intdata;
- 	s32 tid;
- 
-+	if (BTF_INFO_KIND(type->info) != BTF_KIND_PTR)
-+		return false;
+@@ -1392,6 +1392,8 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
+ 	ret = -EINVAL;
+ 	/* Store operation */
+ 	if (parg->type->is_string) {
++		bool is_uderef;
 +
- 	real_type = btf_type_skip_modifiers(btf, type->type, &tid);
- 	if (!real_type)
- 		return false;
-@@ -350,6 +353,11 @@ static bool btf_type_is_char_array(struct btf *btf, const struct btf_type *type)
- 	array = (const struct btf_array *)(type + 1);
- 
- 	real_type = btf_type_skip_modifiers(btf, array->type, &tid);
-+	if (!real_type)
-+		return false;
+ 		if (!strcmp(parg->type->name, "symstr")) {
+ 			if (code->op != FETCH_OP_REG && code->op != FETCH_OP_STACK &&
+ 			    code->op != FETCH_OP_RETVAL && code->op != FETCH_OP_ARG &&
+@@ -1409,6 +1411,8 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
+ 				goto fail;
+ 			}
+ 		}
 +
-+	if (BTF_INFO_KIND(real_type->info) != BTF_KIND_INT)
-+		return false;
- 
- 	intdata = btf_type_int(real_type);
- 	return !(BTF_INT_ENCODING(intdata) & BTF_INT_SIGNED)
++		is_uderef = (code->op == FETCH_OP_UDEREF);
+ 		if (!strcmp(parg->type->name, "symstr") ||
+ 		    (code->op == FETCH_OP_IMM || code->op == FETCH_OP_COMM ||
+ 		     code->op == FETCH_OP_DATA) || code->op == FETCH_OP_TP_ARG ||
+@@ -1428,8 +1432,7 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
+ 			}
+ 		}
+ 		/* If op == DEREF, replace it with STRING */
+-		if (!strcmp(parg->type->name, "ustring") ||
+-		    code->op == FETCH_OP_UDEREF)
++		if (!strcmp(parg->type->name, "ustring") || is_uderef)
+ 			code->op = FETCH_OP_ST_USTRING;
+ 		else if (!strcmp(parg->type->name, "symstr"))
+ 			code->op = FETCH_OP_ST_SYMSTR;
 -- 
 2.53.0
 
