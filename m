@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386482;
-	b=04KtvnkdtPZmNiNtuEf9lwxZU4oOaLt2ZkrrrANcoDcbdOA02xujK4cvAdSPaWGQILRY
-	 2HPL9zEch4FVHEufKDxNMnAdaIL3zCaZLszu3eSaa95pYzrh/aytPYpZIPeDzZKm2JLjO
-	 W4aPJXu1lcrz/KaMRQ9oki4xcSMm/wcre0oo7vGDFhGxtGp04H3B74IqEtzqen5iQYsII
-	 TOdtSfaAmHe5rPrhwUOTWhbQN/U5HMdmkMvCQUu8zbbhdUAWc0+jdb/y6pINH3XX/YM7R
-	 spI34BsnYyFB7ggYxM6DSfpQdzqd6CWGonAeRltcyB7xRWdiNmeGkFUlmW/s+g19dNg==
+	t=1796386485;
+	b=nWwkOuRvgFf08G5x7FL6BD/FbJzNdpQMO9spx/f33v0veHRappEa94QygqaLYpDqU3KV
+	 PN8aSqYKQSuwgKF4NttzI/TSXsUC3l73YKmq96VhoftSwp/D9A3R+IWBEQaXvXMyeOXRZ
+	 +1sERDp1wrsRyppeL1JknFBnRnr7B7wxGGPtzswL5iyU6BwehlVRP77JguryGHQm1NHAA
+	 DadhDBNSCITf0kMgBMojsGpR65Dyv2RQKIJaPZpSDGRh5rOwh+apS5/oiik/rjb0XopCn
+	 Z9RwI0YVSaEzUdSLy7Xtq8QL95NrbypgpUpt3ZCn9UjR6IPp0N+ovSATlt1CoE3qRgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ttciC8/KyeDMRMRSDBWzjwJYYoJbI+zMkkc9/ZOgvMY=;
-	b=hNVpy1OCzoiMoa8qNN8mCRibY+zx/lvHBm5d+AA84ZMgIc8ST2rqJPIEoevgFOAeclbD
-	 2czEECQNmKjSzYUr7DekFLKoLWQ1yt+nW8aY/RFgI9+FVJcZVV8AE6wf0LTuBM32u7bKK
-	 jmsH4nUZu4JCb2sHOZH384KmL2fRMRm0FIIK+zwYpqsSaZQ7WZfyJ2TDuoDv2d+SzskWk
-	 vNc6bniZ8FqBNP/RqsxDMojdwf+XfQnbMDyn/j2asyLktLoZVDiNywQ2zPpYMUZqs+8/N
-	 Dv5ymTs2jlByRO1rJ+gf2w5qxSoVhamCat3WernBj1180EqOVuQNGu7Gf9GpoIRwx1w==
+	bh=moxCfaYldc9npNJv1wGaJ5/cFGNQIPPxxOPFGNLfqx8=;
+	b=i3IeZmjW5aBb6Zw4NkEEyRRubTSGyglkcUQ2XVj2ORSjpDRzHARvLFpuQBHz6YDb8+GU
+	 i+pS/cz1Yu1pGSCxPd6PFXrCeu51CRnEroAuaTw1OR6y12WhjJG4ebc9qS7Vn2TYt10cU
+	 4awcoMee3C6c8TUv6JegJbPPwuXow/M9TJuDzEg9S7tkwJRYAW0DKT1DILZJbxSjcLjjG
+	 mDKE6blH5kMOUs6Y6K+HRvqx9dB47nBvJNoWLLu9qOu5Ts/LI7fID5jrQeXKpu2nrP544
+	 5rP7+W9MwB/SKgf91JB+iPgFw7VSf83+RpVoLaOm32bqbL4yE2UhNFxPHVDWNsZjmtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VhW/cYRY";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gnlK5SlP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA09606A322;
-	Fri,  4 Dec 2026 12:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BEA606A322;
+	Fri,  4 Dec 2026 12:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VhW/cYRY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FB41F00935;
-	Fri,  4 Dec 2026 12:14:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gnlK5SlP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8591C1F00935;
+	Fri,  4 Dec 2026 12:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386482;
-	bh=ttciC8/KyeDMRMRSDBWzjwJYYoJbI+zMkkc9/ZOgvMY=;
+	s=korg; t=1796386484;
+	bh=moxCfaYldc9npNJv1wGaJ5/cFGNQIPPxxOPFGNLfqx8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VhW/cYRYEZ9tO0XFBHBZbPf2TgOhi3tGEux7hnARt+FvKLuDzlt7iiZQuhveAG5DM
-	 GcRHqYNk3cLDxyhxJShJjh2M46zgS0nARrRTz01OyzJN3MOYkNYN5Wjrh+qDZs4SWb
-	 nfliLhMqljRtOpF6iS2hGBgZyWEVJQk2JoxPoUN4=
+	b=gnlK5SlPoarCsJvTSV7hxfobn9lXdrdWq61G8oN/SPRzdR1CrvkRmtkSLqC0Cl93q
+	 MxBihRzggQpyPC356pzUb1bVjvEzdb5MokJDJNKT2hWVdi+qNaLk1ybFhWnFoL+gun
+	 n4JsunW6wro8qYPkEUk5tM5fJfsLua2KabekV4Jg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Vacek <neelx@suse.com>,
-	Binbin Deng <18983559317@163.com>,
-	David Sterba <dsterba@suse.com>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0941/1167] btrfs: wait for a grace period before freeing a new device
-Date: Fri,  4 Dec 2026 19:06:08 +0900
-Message-ID: <20261204100726.704670706@linuxfoundation.org>
+Subject: [PATCH 6.6 0942/1167] ASoC: fsl_asrc: fix pair ownership on repeated or failed hw_params
+Date: Fri,  4 Dec 2026 19:06:09 +0900
+Message-ID: <20261204100726.728082369@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,89 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Binbin Deng <18983559317@163.com>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-[ Upstream commit 38c94b99f8743a5b9aab864a12ecf9a06d36aeb4 ]
+[ Upstream commit fbeac9352de6584bd5eb7c23d2f224339772c992 ]
 
-KASAN reports a slab-use-after-free in btrfs_statfs() walking
-fs_devices->devices. btrfs_init_new_device() publishes the new device
-with list_add_rcu() and can fail afterwards, for example with -ENOSPC
-in init_first_rw_device() when a user with CAP_SYS_ADMIN adds a device
-that is too small to a seeding filesystem mounted read-only. The error
-path removes the entry with list_del_rcu() and frees the object in
-btrfs_free_device() without waiting for a grace period, while
-btrfs_calc_avail_data_space() and btrfs_ioctl_fs_info() keep reading
-the device list under rcu_read_lock().
+hw_params() can be called again without hw_free() in between, and
+hw_free() is also called after a failed hw_params().
 
-BUG: KASAN: slab-use-after-free in btrfs_statfs+0x11af/0x14a0
-Read of size 8 at addr ffff8880096be858 by task poc/252
-Call Trace:
- <TASK>
- dump_stack_lvl+0x53/0x70
- print_report+0xd0/0x630
- ? __pfx__raw_spin_lock_irqsave+0x10/0x10
- ? filename_lookup+0x1a9/0x540
- ? btrfs_statfs+0x11af/0x14a0
- kasan_report+0xce/0x100
- ? btrfs_statfs+0x11af/0x14a0
- btrfs_statfs+0x11af/0x14a0
- statfs_by_dentry+0x117/0x1e0
- user_statfs+0xac/0x130
- ? __pfx_user_statfs+0x10/0x10
- __do_sys_statfs+0x80/0xe0
- ? __pfx___do_sys_statfs+0x10/0x10
- do_syscall_64+0xf9/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+fsl_asrc_request_pair() always takes a new pair, so a second hw_params()
+leaves the stream in two asrc->pair[] entries. Only one is released, and
+after close the other points to freed memory, which is dereferenced by
+fsl_asrc_isr() and fsl_asrc_m2m_suspend(). After a failed hw_params(),
+fsl_asrc_release_pair() releases a stale index that may belong to
+another running stream.
 
-Allocated by task 256:
- kasan_save_stack+0x33/0x60
- kasan_save_track+0x14/0x30
- __kasan_kmalloc+0x8f/0xa0
- __kmalloc_cache_noprof+0x158/0x370
- btrfs_alloc_device+0xad/0x3e0
- btrfs_init_new_device+0x3e8/0x36e0
- btrfs_ioctl+0x150d/0x6c20
- __x64_sys_ioctl+0x134/0x1c0
- do_syscall_64+0xf9/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Keep the owned pair and only update its channels when it is requested
+again, and ignore a pair the stream does not own on release.
 
-Freed by task 256:
- kasan_save_stack+0x33/0x60
- kasan_save_track+0x14/0x30
- kasan_save_free_info+0x3b/0x60
- __kasan_slab_free+0x43/0x70
- kfree+0x121/0x380
- btrfs_init_new_device+0x4a0/0x36e0
- btrfs_ioctl+0x150d/0x6c20
- __x64_sys_ioctl+0x134/0x1c0
- do_syscall_64+0xf9/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Fix by waiting for an RCU grace period after the device is removed
-from the list and before it is freed.Place the synchronize_rcu() after
-dropping the mutexes and before the `error_trans` label.
-
-Fixes: 1f78160ce1b1 ("Btrfs: using rcu lock in the reader side of devices list")
-Reviewed-by: Daniel Vacek <neelx@suse.com>
-Signed-off-by: Binbin Deng <18983559317@163.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: 3117bb3109dc ("ASoC: fsl_asrc: Add ASRC ASoC CPU DAI and platform drivers")
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
+Link: https://patch.msgid.link/20261116093751.138455-3-stefan.ghetu@nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/volumes.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/fsl/fsl_asrc.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 1c2df0e24350d..34c950ceb0860 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -3042,6 +3042,7 @@ int btrfs_init_new_device(struct btrfs_fs_info *fs_info, const char *device_path
- 		btrfs_rollback_sprout(fs_info, seed_devices);
- 	mutex_unlock(&fs_info->chunk_mutex);
- 	mutex_unlock(&fs_info->fs_devices->device_list_mutex);
-+	synchronize_rcu();
- error_trans:
- 	if (trans)
- 		btrfs_end_transaction(trans);
+diff --git a/sound/soc/fsl/fsl_asrc.c b/sound/soc/fsl/fsl_asrc.c
+index c6fc03e364a61..01e3bab9a5d88 100644
+--- a/sound/soc/fsl/fsl_asrc.c
++++ b/sound/soc/fsl/fsl_asrc.c
+@@ -210,6 +210,8 @@ static void fsl_asrc_sel_proc(int inrate, int outrate,
+  * It assigns pair by the order of A->C->B because allocation of pair B,
+  * within range [ANCA, ANCA+ANCB-1], depends on the channels of pair A
+  * while pair A and pair C are comparatively independent.
++ *
++ * If @pair already owns a pair, it is kept and only its channels are updated.
+  */
+ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
+ {
+@@ -221,6 +223,19 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
+ 
+ 	spin_lock_irqsave(&asrc->lock, lock_flags);
+ 
++	if (asrc->pair[pair->index] == pair) {
++		if (asrc->channel_avail + pair->channels < channels) {
++			dev_err(dev, "can't afford required channels: %d\n", channels);
++			return -EINVAL;
++		}
++
++		asrc->channel_avail += pair->channels;
++		asrc->channel_avail -= channels;
++		pair->channels = channels;
++
++		return 0;
++	}
++
+ 	for (i = ASRC_PAIR_A; i < ASRC_PAIR_MAX_NUM; i++) {
+ 		if (asrc->pair[i] != NULL)
+ 			continue;
+@@ -254,6 +269,7 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
+  * @pair: pair to release
+  *
+  * It clears the resource from asrc and releases the occupied channels.
++ * Nothing is done if @pair does not own a pair.
+  */
+ static void fsl_asrc_release_pair(struct fsl_asrc_pair *pair)
+ {
+@@ -261,6 +277,12 @@ static void fsl_asrc_release_pair(struct fsl_asrc_pair *pair)
+ 	enum asrc_pair_index index = pair->index;
+ 	unsigned long lock_flags;
+ 
++	/* Only the owner clears its entry, so it cannot change after this check */
++	scoped_guard(spinlock_irqsave, &asrc->lock) {
++		if (asrc->pair[index] != pair)
++			return;
++	}
++
+ 	/* Make sure the pair is disabled */
+ 	regmap_update_bits(asrc->regmap, REG_ASRCTR,
+ 			   ASRCTR_ASRCEi_MASK(index), 0);
 -- 
 2.53.0
 
