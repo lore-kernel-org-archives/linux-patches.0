@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386291;
-	b=T1NccwX/I9zXew+m1mTClPKsCQ/agdCw2Zd3jJTc2xAzER+RyI1q+SB7YanS76iWA9z4
-	 6qdvUz1kbQYI8sqFwR/w01bfxtJ3jrGOFdo8rnQxrFlbqaqN4MSlp4+OqcTLYqItYwKr4
-	 mqentzwf40KdSOVjRowi5bGpLOrg0sfYiMU3gBeFatdkXMSaXgNzSI7QwBkFAqKdu4W7x
-	 V8UYbJF8hMTv6nNEtTqJyrCd9zCDEizqg4q6vVqDk18F5dsFgYjadJ5NeEtjAH6x6QaT8
-	 hRyeNozU7tAwbHgy6fN4sxrjUfd/h6nesvooosAENoW8rFmbzozQG9meJFKKypmr04Q==
+	t=1796386293;
+	b=ifYXNEGAcCTeQAGQZ4J4rM2ZKM7G2GrnIB05gnIOrQT5cfrhmIOPS6+4JfPuraWLYnQ/
+	 C9UD140ITyU21/HgRtmmlVA6s2Q5N64iCu3XPgATX8beu9C4SqiEpBXl1Y5Zvnb0d85n6
+	 A9A/8CREO6sbDeUtLRBgecPNbx/295/G2hlaXRK0axf7/mGbSgbBTxaqhdgF8x/8+95aK
+	 El2vKdEvVD/IpVxViTVe+yL7/h8qG0uy2K3JIVFC37ifvOhxn2a+DNPMbAD3CByH7r4Ij
+	 ydVU7Y3EjvpC+2BibH9R2bgz/z2tWj3iDhMIXBYWjZMYF7FWjCasEND8GlL+gjKLXCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386293;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l9+81vsNCa5vQFlB32Zx7JFQ0i7UVVBghSNxIKXH9OQ=;
-	b=lCwe78Jt4P0VCSja/fDrDTj+gCPL8Ng+FWPlc/M66Mi23HR8viptoSWXqg4935yuTu5c
-	 razIuVfYwMP7oNuENhOtkkr8QRzXPCH14F3dvj1e/NB3GA4ID8SdDKZ0ufFZ1m+exJa06
-	 8E8TSBiiY0ySsLgXY+LX3sfud55VGS99PoJlzLYKq9ousGY2+UUKn41H8uMrC/KqyUT1q
-	 L3VskmrNGQO7sfmOwAL+b6hi581V7mvfJbIfTX/zdBR9aiFWJisr6RkrINBGLllH5NTWA
-	 txUmN4xP7mp2D38qoiDVuYG/sgVcsE058r7C174bQ7XnSjpy7bDxJPMby0vf05fQ57w==
+	bh=aIc4Pb543To6ZbEY9EoL88XMXymx3mcTayeiG9WQRcY=;
+	b=a6niZJWdq4PeTQKxen30FD0t2L5TKOfuczrY7kEgplb3v42TieUW6E8WxiQT/ekNdVsZ
+	 cdL7o7MtEq0YGjEBwiRygYJrXHLVh1LWWWCchX+moKqvZkPQE9TethLz0SeZLzrVFZIIb
+	 TNKyez2k+1g6/iqhEtl5leiQWRcyjJGM/9iWSUoAGIDz5G3/T2rsRZRq+WUv1e34xyVW5
+	 MdkOizDSGMwo/WSLz5cUY+TyDG/1FAQVRLP/xw6WkZMRaUYxrRmbGhH/FxkQqjGqIw5eG
+	 GRTeAcSJM1YrdT13KSlUtB8Mp/hkA02rKAqf4d3NUbv2JyAlIobbKB0RY4HnRuFmpzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mxxiNlxr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IuoJ9Mv4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA4D606A322;
-	Fri,  4 Dec 2026 12:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E40606A322;
+	Fri,  4 Dec 2026 12:11:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mxxiNlxr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801651F00935;
-	Fri,  4 Dec 2026 12:11:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IuoJ9Mv4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371131F00936;
+	Fri,  4 Dec 2026 12:11:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386290;
-	bh=l9+81vsNCa5vQFlB32Zx7JFQ0i7UVVBghSNxIKXH9OQ=;
+	s=korg; t=1796386293;
+	bh=aIc4Pb543To6ZbEY9EoL88XMXymx3mcTayeiG9WQRcY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mxxiNlxrAAgePkBhcyadDtOfxHa091Pasi3N6+vYVa1Ohspnrz+ZbJJuxZNnSUeI/
-	 iU3j09xIrku57kC5X5iL0CORTMekNJCBlrd1GezqCZ8N6qQt78B++CbYS+BYaoqE57
-	 g8WC4fEGR/tASb2xEqRqdd+SBjN5Hrtfd9aUNkm0=
+	b=IuoJ9Mv4MXsztO/q4eB/fJI+oHLxppEUdtS3UlBXgagzcc4Y6UOgqRch0Wvy99ekC
+	 9Qd2jW2w3grpno3EJng+4oERSuUoAjVxe8FR7l7f5Agkxhpo1ZsMxbR82tETg4TISF
+	 XLBN8sunJwJZWyVRA3nJlXGnZ8xWkGJeH/GrvKGE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Zhang Shurong <zhang_shurong@foxmail.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Frank Li <Frank.Li@nxp.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0894/1167] net: bcm4908_enet: fix the TX ring wrap
-Date: Fri,  4 Dec 2026 19:05:21 +0900
-Message-ID: <20261204100725.488191526@linuxfoundation.org>
+Subject: [PATCH 6.6 0903/1167] dmaengine: rcar-dmac: Fix PM usage counter imbalance
+Date: Fri,  4 Dec 2026 19:05:30 +0900
+Message-ID: <20261204100725.724195828@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,181 +72,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Zhang Shurong <zhang_shurong@foxmail.com>
 
-[ Upstream commit 4f8b1a7cf7548ebefae959486c3acc33799d1116 ]
+[ Upstream commit d3c108c095712a3b7eab292ef7ea9a57ff5cd5d7 ]
 
-start_xmit() wraps write_idx at length - 1 and sets WRAP on the
-descriptor at length - 2, while poll_tx() wraps read_idx at length,
-and the free descriptor count is taken from length. With read_idx at 0
-and write_idx at length - 2 the count comes out as 2, the frame is
-queued and write_idx wraps to 0 == read_idx: a full ring looks empty.
-The following frames overwrite slots whose skbs were never unmapped
-or freed, their bytes stay in BQL, and the queue stops for good with
-nothing left to wake it.
+pm_runtime_get_sync will increment pm usage counter even it failed.
+Forgetting to putting operation will result in reference leak here. We
+fix it by replacing it with pm_runtime_resume_and_get to keep usage
+counter balanced.
 
-On a TP-Link Archer AX6000 this stopped everything the CPU sent to the
-switch under sustained TX load (about 1.3 Gbit/s through the switch's
-CPU port): tx_packets froze, nothing was logged, and BQL showed about
-185 KB in flight against a limit of about 10 KB.
-
-The same mismatch also lets poll_tx() step onto slot length - 1, which
-start_xmit() never fills: once per lap it completes that slot,
-unmapping address 0 with length 0 and counting a packet that was never
-sent. That one is from reading the code.
-
-Use every descriptor, with WRAP on the last one, wrap both indexes at
-length and keep one descriptor free, so that read_idx == write_idx can
-only mean an empty ring. Stop and wake the queue with the
-netdev_queues.h helpers: start_xmit() stops it when the ring is full,
-also when it finds the ring full on entry, and poll_tx() wakes it once
-there is room again.
-
-Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-2-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 87244fe5abdf ("dmaengine: rcar-dmac: Add Renesas R-Car Gen2 DMA Controller (DMAC) driver")
+Signed-off-by: Zhang Shurong <zhang_shurong@foxmail.com>
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Link: https://patch.msgid.link/20261012123020.11320-6-wsa+renesas@sang-engineering.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 57 ++++++++++++--------
- 1 file changed, 35 insertions(+), 22 deletions(-)
+ drivers/dma/sh/rcar-dmac.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index 33d86683af505..92d2160d3e1fe 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -13,6 +13,7 @@
- #include <linux/platform_device.h>
- #include <linux/slab.h>
- #include <linux/string.h>
-+#include <net/netdev_queues.h>
+diff --git a/drivers/dma/sh/rcar-dmac.c b/drivers/dma/sh/rcar-dmac.c
+index 641d689d17ff1..046920ed514e4 100644
+--- a/drivers/dma/sh/rcar-dmac.c
++++ b/drivers/dma/sh/rcar-dmac.c
+@@ -1068,7 +1068,7 @@ static int rcar_dmac_alloc_chan_resources(struct dma_chan *chan)
+ 	if (ret < 0)
+ 		return -ENOMEM;
  
- #include "bcm4908_enet.h"
- #include "unimac.h"
-@@ -518,30 +519,34 @@ static int bcm4908_enet_stop(struct net_device *netdev)
- 	return 0;
+-	return pm_runtime_get_sync(chan->device->dev);
++	return pm_runtime_resume_and_get(chan->device->dev);
  }
  
-+/* One descriptor always stays unused, so read_idx == write_idx can only
-+ * mean an empty ring
-+ */
-+static int bcm4908_enet_tx_free_descs(struct bcm4908_enet_dma_ring *ring)
-+{
-+	int free = READ_ONCE(ring->read_idx) - READ_ONCE(ring->write_idx) - 1;
-+
-+	return free < 0 ? free + ring->length : free;
-+}
-+
- static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_device *netdev)
- {
-+	struct netdev_queue *txq = netdev_get_tx_queue(netdev, 0);
- 	struct bcm4908_enet *enet = netdev_priv(netdev);
- 	struct bcm4908_enet_dma_ring *ring = &enet->tx_ring;
- 	struct bcm4908_enet_dma_ring_slot *slot;
- 	struct device *dev = enet->dev;
- 	struct bcm4908_enet_dma_ring_bd *buf_desc;
--	int free_buf_descs;
- 	u32 tmp;
- 
- 	/* Free transmitted skbs */
- 	if (enet->irq_tx < 0 &&
--	    !(le32_to_cpu(ring->buf_desc[ring->read_idx].ctl) & DMA_CTL_STATUS_OWN))
-+	    !(le32_to_cpu(ring->buf_desc[READ_ONCE(ring->read_idx)].ctl) &
-+	      DMA_CTL_STATUS_OWN))
- 		napi_schedule(&enet->tx_ring.napi);
- 
--	/* Don't use the last empty buf descriptor */
--	if (ring->read_idx <= ring->write_idx)
--		free_buf_descs = ring->read_idx - ring->write_idx + ring->length;
--	else
--		free_buf_descs = ring->read_idx - ring->write_idx;
--	if (free_buf_descs < 2) {
--		netif_stop_queue(netdev);
-+	if (!netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1))
- 		return NETDEV_TX_BUSY;
--	}
- 
- 	/* Hardware removes OWN bit after sending data */
- 	buf_desc = &ring->buf_desc[ring->write_idx];
-@@ -562,7 +567,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 	tmp |= DMA_CTL_STATUS_SOP;
- 	tmp |= DMA_CTL_STATUS_EOP;
- 	tmp |= DMA_CTL_STATUS_APPEND_CRC;
--	if (ring->write_idx + 1 == ring->length - 1)
-+	if (ring->write_idx == ring->length - 1)
- 		tmp |= DMA_CTL_STATUS_WRAP;
- 
- 	netdev_sent_queue(enet->netdev, skb->len);
-@@ -572,8 +577,13 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 
- 	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
- 
--	if (++ring->write_idx == ring->length - 1)
--		ring->write_idx = 0;
-+	if (ring->write_idx == ring->length - 1)
-+		WRITE_ONCE(ring->write_idx, 0);
-+	else
-+		WRITE_ONCE(ring->write_idx, ring->write_idx + 1);
-+
-+	/* poll_tx() wakes the queue once there is room again */
-+	netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1);
- 
- 	return NETDEV_TX_OK;
- }
-@@ -652,17 +662,19 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
- {
- 	struct bcm4908_enet_dma_ring *tx_ring = container_of(napi, struct bcm4908_enet_dma_ring, napi);
- 	struct bcm4908_enet *enet = container_of(tx_ring, struct bcm4908_enet, tx_ring);
-+	struct netdev_queue *txq = netdev_get_tx_queue(enet->netdev, 0);
- 	struct bcm4908_enet_dma_ring_bd *buf_desc;
- 	struct bcm4908_enet_dma_ring_slot *slot;
- 	struct device *dev = enet->dev;
-+	int read_idx = tx_ring->read_idx;
- 	unsigned int bytes = 0;
- 	int handled = 0;
- 
--	while (handled < weight && tx_ring->read_idx != tx_ring->write_idx) {
--		buf_desc = &tx_ring->buf_desc[tx_ring->read_idx];
-+	while (handled < weight && read_idx != READ_ONCE(tx_ring->write_idx)) {
-+		buf_desc = &tx_ring->buf_desc[read_idx];
- 		if (le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)
- 			break;
--		slot = &tx_ring->slots[tx_ring->read_idx];
-+		slot = &tx_ring->slots[read_idx];
- 
- 		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_TO_DEVICE);
- 		dev_kfree_skb(slot->skb);
-@@ -670,22 +682,23 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
- 		handled++;
- 		bytes += slot->len;
- 
--		if (++tx_ring->read_idx == tx_ring->length)
--			tx_ring->read_idx = 0;
-+		if (++read_idx == tx_ring->length)
-+			read_idx = 0;
- 	}
-+	WRITE_ONCE(tx_ring->read_idx, read_idx);
- 
--	netdev_completed_queue(enet->netdev, handled, bytes);
- 	enet->netdev->stats.tx_packets += handled;
- 	enet->netdev->stats.tx_bytes += bytes;
- 
-+	/* Reports to BQL, and wakes the queue if start_xmit() stopped it */
-+	netif_txq_completed_wake(txq, handled, bytes,
-+				 bcm4908_enet_tx_free_descs(tx_ring), 1);
-+
- 	if (handled < weight) {
- 		napi_complete_done(napi, handled);
- 		bcm4908_enet_dma_ring_intrs_on(enet, tx_ring);
- 	}
- 
--	if (netif_queue_stopped(enet->netdev))
--		netif_wake_queue(enet->netdev);
--
- 	return handled;
- }
- 
+ static void rcar_dmac_free_chan_resources(struct dma_chan *chan)
 -- 
 2.53.0
 
