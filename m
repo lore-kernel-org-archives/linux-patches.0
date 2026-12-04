@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385481;
-	b=svsA3eJHr62Ag4HxowRH2RLNrBL8PjXutiOSLLFCuZD2S2/+BAIaAobQPwh7edAR3LgT
-	 2n7ENWDPIk2mV6i10T8HXnxhYYLgKbvMuhjaY7bK8Ha9rwrwEJbYpJ88DFtAUYQJqJZ7Z
-	 Pk/OdenxAR7UGjx00EDZfZjwFhgx1YXSAxpra2gsfzbnqBgq42/UzyN9zRQ79vz+EAqEw
-	 57dxRy65JUZBgDmD4IMjYgmIG8cbkGq1fsSqKNkvYcrKoRU72TXw401dmgX79f2D73Zoj
-	 7l2q3NeU0ykY82iCdKw+W7E3xVcbpE4fCmdUDGbp/jlDSXsEpGuKtLDT1GYMoABuMjQ==
+	t=1796385484;
+	b=ZeHW1wH5ACyjk04RdgfMnraC8Ou2MfgEGgrcl/QcnkEA5QUNbBRTwQbzOwPM+IpUsWct
+	 dDmuRZwdv+3daL8UMpG4lX71D/vhWGmuV05gLpxPgbnc3OQFeaWU9WEPs2SJ6OWCuFcDy
+	 ZA6+m+feccm3bCSWUbV8QnLVb9vpneEQDgh9c7nZnEj+rQ5AN3L8HfDkRm5S9Z48/hNa+
+	 hd+ZNx1F4Lqd4Z9920wxIBV6I0lnRZAdTjaoa2ofyK4uDG8oI0pSpqzRkzGec2624QjKa
+	 rUJuVyC56JZRXW++WE6mLx801NaizKG1qJYBFdoodzPmu0v6MRhjtKhrJp8c5gM0w0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Pz9m8Kjt5YH60QyRfoXAUMu/MA/cinNkv1bLMSQwu8w=;
-	b=c82sVwTGUj4r/b3SutswfmglycoB3yqaaQPwzePdUR1qpYzHG2GBtvUqjLdhe99xJqJs
-	 n25A6yTHoSK4rQ0QtsI3nYYfjSw0gfMxhxZjfhQsoIlQCnK4rnE7IBr8xdy1v3LYDi1Vx
-	 Bq+ya5lo1z8wFB+9NqzFreM/igO4tX7s3LrLxBKJMSidFwzBYvr30ZRdG+m6SobbZ3Z30
-	 KUCDXgzNAuZc1BpgkPaeTajYpQ6a62wkMlLtZLJpfzU/cwxm5Oj4LhEYG1KttRgbfXZZN
-	 x0DlQWB+FkwjiF6prDNa8r7nGa4DbLokRATcoJEYh+HFPjPl3cVeEcWL5w+Eqva5lxg==
+	bh=1qCTGPuRv6KeheZOrhZezC09xh9DslM9KSjYr9gY+sQ=;
+	b=HJfDNH8Y1PmOo1tqYTej3/HoK9mly2OUpf+rEs70/Kju61lojBy0pr2WbhTOFxAySrZr
+	 q78symDMkygpxYMEDuwWQgBDpJGXaONA5OGJOJZc4heBKnw7G4H3cWjJdiTmr7tLGgZEG
+	 gaXTBksfn3VfhPgsLE4Eb+xWdk9Zb+cnR9BISqsomJnQCJPhGCDmcrSKBfO77nLdwKfxR
+	 ExoGint7QRuz9LKyGCXbHnjchqw19WSDBTy2NO3GcXj3zRFzC5Ku+7j9gM3w1K7TS+9h4
+	 zEPxcGEFzlR8zfVJT9S4sU85JAlZMKEJWp9K7cdKZhC8srXahr9ApaA9X9/tu8DjaFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yZkK1uvv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jy3psQDJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2388E606A68D;
-	Fri,  4 Dec 2026 11:58:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261FD606A32D;
+	Fri,  4 Dec 2026 11:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yZkK1uvv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9020F1F00A12;
-	Fri,  4 Dec 2026 11:58:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jy3psQDJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 368391F00897;
+	Fri,  4 Dec 2026 11:58:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385480;
-	bh=Pz9m8Kjt5YH60QyRfoXAUMu/MA/cinNkv1bLMSQwu8w=;
+	s=korg; t=1796385483;
+	bh=1qCTGPuRv6KeheZOrhZezC09xh9DslM9KSjYr9gY+sQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yZkK1uvvzLgkkKL8ns6lGuCJ20Wh92a9gTexFRMZnT3e4RwNNF2GRPslLPbBeNyMi
-	 8o3O9csHag5Js+OTB8FhRuK9D7YXM5W2ks/LAG9nh4vXPlEvdXedApxNnYWFEhZWhQ
-	 rKeBsXtCcwmG5bINI7XPqH0ff0m5OcXSbH4iGScE=
+	b=Jy3psQDJ5nfc4qzCIHoMG0ftl3Y0JNjGAYw3D4FlnWwyhIdycLczvF6sXcyZhM1Xp
+	 J4fIixryY/M9eYM/pQnjwn1Wsl4GdADARDZ3CAjRQ2zKeb42lLqaGzgpGFTtBTD6ch
+	 T2ZrI2irpiSkPKXvAS5yBnKOM45UwwswgqFLCl2o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Christian Loehle <christian.loehle@arm.com>
-Subject: [PATCH 6.6 0545/1167] cpufreq: Cache post-resolution target frequency in __resolve_freq()
-Date: Fri,  4 Dec 2026 18:59:32 +0900
-Message-ID: <20261204100716.252728947@linuxfoundation.org>
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.6 0572/1167] tracing/eprobe: Disallow attaching eprobes to fprobe events
+Date: Fri,  4 Dec 2026 18:59:59 +0900
+Message-ID: <20261204100716.952209328@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,45 +66,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit 166207cac45191637c47a457a5c16ca6b6773a16 upstream.
+commit 92d9fa0ed69e1f724feed908bd0a462a42df4b88 upstream.
 
-get_next_freq() in the schedutil governor returns the resolved
-frequency from cpufreq_driver_resolve_freq(), and that resolved value
-is then passed to cpufreq_driver_fast_switch().  The only reader of
-cached_target_freq, acpi_cpufreq_fast_switch(), compares it with the
-post-resolution target frequency, but it holds the pre-resolution
-clamped frequency, so any request that falls between table entries
-misses the cache and falls back to a table scan.
+Event probes (eprobes) are not allowed to attach to other dynamic probe
+events (kprobes, uprobes, and eprobes) to avoid recursive probe chains
+and lifecycle dependencies. However, when fprobe events were introduced,
+TRACE_EVENT_FL_FPROBE was omitted from the exclusion mask in
+find_and_get_event(), allowing eprobes to attach to fprobe and tprobe
+events.
 
-Address this by making __resolve_freq() store the post-resolution
-frequency in cached_target_freq.
+Exclude TRACE_EVENT_FL_FPROBE events in find_and_get_event().
 
-Fixes: e3c062360870 ("cpufreq: add cpufreq_driver_resolve_freq()")
-Cc: All applicable <stable@vger.kernel.org>
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
-Tested-by: Christian Loehle <christian.loehle@arm.com>
-Link: https://patch.msgid.link/14161745.uLZWGnKmhe@rafael.j.wysocki
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Link: https://lore.kernel.org/all/179455853457.403392.14549390017750529531.stgit@devnote2/
+
+Fixes: 334e5519c375 ("tracing/probes: Add fprobe events for tracing function entry and exit.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/cpufreq/cpufreq.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/trace/trace_eprobe.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -548,8 +548,8 @@ static unsigned int __resolve_freq(struc
- 
- 	idx = cpufreq_frequency_table_target(policy, target_freq, min, max, relation);
- 	policy->cached_resolved_idx = idx;
--	policy->cached_target_freq = target_freq;
--	return policy->freq_table[idx].frequency;
-+	policy->cached_target_freq = policy->freq_table[idx].frequency;
-+	return policy->cached_target_freq;
- }
- 
- /**
+--- a/kernel/trace/trace_eprobe.c
++++ b/kernel/trace/trace_eprobe.c
+@@ -761,7 +761,8 @@ find_and_get_event(const char *system, c
+ 		    (TRACE_EVENT_FL_IGNORE_ENABLE |
+ 		     TRACE_EVENT_FL_KPROBE |
+ 		     TRACE_EVENT_FL_UPROBE |
+-		     TRACE_EVENT_FL_EPROBE))
++		     TRACE_EVENT_FL_EPROBE |
++		     TRACE_EVENT_FL_FPROBE))
+ 			continue;
+ 		if (!tp_event->class->system ||
+ 		    strcmp(system, tp_event->class->system))
 
 
