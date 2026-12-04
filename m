@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384121;
-	b=GVvFKNDRs3TNJ9qJmpokSinnUuycP+ce3EtgShTi5XXCgJO5DS05MHFp7PmSVtr4VfJb
-	 sNAr4EvPMsPoI1RKf7QUY75xxxbzZqO3r81VTY10C/r41pePSEyoDuKEgMZV4+uxVJtTl
-	 u+F6oh9kHTUdcORt1qSmpNX2zR4uGCoiytIJJWdls/dDqLwgkHd7RU9HdbRpYUa5grt5i
-	 hLF/N+aj7jPV0/G2+UCa4z9wzWI4mqYysYIWDvPgR38MOO1He4JFOb89Z0De/HNjPrhbj
-	 dxuN3QBfRC+hSZX5vMSZXw06FfdzHnWt2nNXSlXu2KxR9KtV4OegHMOXjZC/IYJRsFg==
+	t=1796384123;
+	b=KZxY2RPVtROCEIksVk90MeH3dllogtE11UZKofn6mqXpw89ScqpRO5wpOTxI8CK2om/R
+	 xGj7faKyjNvKMtl9o9LRqC2+a5Qn9igbPfl/ysqyU3pt+m86DbmDdosFLuvzwkZ1RUQU7
+	 Uz8soin1bt9Nv29+U0/9sAIs137o+TioT7B7LMrF/WLjvx5IB/ohLiOyfrqIG0eUKa0Hy
+	 S7JteHgmQJrzyHptbdekgwM+ox7XMT1GIeirJWXRbskjcOIbbkLw2FOjQbpqo3VneX3yS
+	 ujEGFNw0lFo7U5GtJ/Fu6iEJPfkr11jFac06nimq8/dMjopntryVHtgWwWOrF4ck3Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384123;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yJK+fUa2ZVh2seHXYsg5kviF+sRxdiN9/2K4ljFhjXQ=;
-	b=VBva1FoxblYn1GHpJY5uD8zdyDhiJr3Q6CtyV2N6sNEGzB3sxrsoi913j1IFDEMFcuPy
-	 XxP3bKmR1nut/1vZl2if4Lj1U9sSnOXF702uo1x/hvTx+jE7VA4SVy9peXDZ+y5TRBu8P
-	 a+NktPxLfsHb551DwmG/hcptgIcfdYWnS/i5d0mzspE88NBI5HqM4Fwt3eKkaCZ1BKQOu
-	 fz9lGVk3QuJaLKwb/j8Bj/JEesjhEPByeiZawwKk0nZSb47yp54x756dlW/SKrHtcEjAu
-	 tBZZyvC5QGQO8ipbsN+wGI8d9ya4G45mfXZzsEbmlMsddgDySn5ysJpPRtjVeIKFuIg==
+	bh=Pxujpq0f+aOUlD2egNJOh3sbPQ+ATP9u06RDbWrszaA=;
+	b=zKhS7sKg/FWOIeg/gGuTrJPLPH1PKqKkCvEveS5wbkYhgeqezXxokddKqWGrT3vhfzqt
+	 rkqx/dweK3jrI15L2kdDpopa3Gq4oP7O7INHRmyZ0H1ZkLb12xafcmgK5Ezk+EmNlZKOy
+	 zbS/djxDxyB8eDxr/MFhZAx3pwxsc+FKC5peKWd+Az4oBa4SwFCCAMHMFhiLp5FmkThZT
+	 /LjoCZvjpg3d6EPg/Lh/IMgLGqJf9aWmIfL4NHQDPpguWEiR3r+gZTbzY+CmmwjjuR7ux
+	 VQXwxi4ANsMZMCigwUQO7SnQ5niB398aoGvVXL6kPg0b/ak7mz+Vq9Bf09BaG8xMYzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BiRJdfvD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qXtnTePD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA90606A322;
-	Fri,  4 Dec 2026 11:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09C0606A322;
+	Fri,  4 Dec 2026 11:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BiRJdfvD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7DF71F000C2;
-	Fri,  4 Dec 2026 11:35:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qXtnTePD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14EB41F000C2;
+	Fri,  4 Dec 2026 11:35:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384121;
-	bh=yJK+fUa2ZVh2seHXYsg5kviF+sRxdiN9/2K4ljFhjXQ=;
+	s=korg; t=1796384123;
+	bh=Pxujpq0f+aOUlD2egNJOh3sbPQ+ATP9u06RDbWrszaA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BiRJdfvDW0d5X6NNOZhfXr08XRHRWXRMOjaujDV7Jza6Q98Wm7Hq7afdRg7mFWPvL
-	 EDfzi6aPFsKIVcHws8zQrtfof/AP94yx0vfas4Jr5ehJ3+TXG1TsItz+rrWXPfwGDT
-	 p8UTPYqC75hyG6xXlQz8RiEZnzE+vQEpWTHXX1Mk=
+	b=qXtnTePDrVYwTkMje4RMTjBYpl/4dvVbOartk5fq37/Ju7NP8VyXd3ABk+rKZfUOw
+	 pTUJhr2/ZbSrjETqmAr+asYBul1AHnHbz1MU1mlAr8Dyh2/puTFU8m2GV7CzYZ3cq/
+	 ojv6N9hC9CXgaxCYdBDKOxdEp8CuRqAz05oakGCs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daejun Park <daejun7.park@samsung.com>,
+	Christian Andres Saide <csaide@meta.com>,
+	Rik van Riel <riel@surriel.com>,
 	Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cmaiolino@redhat.com>,
 	Carlos Maiolino <cem@kernel.org>
-Subject: [PATCH 6.12 464/555] xfs: break layouts before swapping extents
-Date: Fri,  4 Dec 2026 19:08:27 +0900
-Message-ID: <20261204100627.017710622@linuxfoundation.org>
+Subject: [PATCH 6.12 465/555] xfs: keep successful near rt allocations
+Date: Fri,  4 Dec 2026 19:08:28 +0900
+Message-ID: <20261204100627.044923554@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,52 +70,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daejun Park <daejun7.park@samsung.com>
+From: Rik van Riel <riel@surriel.com>
 
-commit 0d8026c7ac0c79a8ebe2942a3c3114c06aced734 upstream.
+commit f9bfe5af596a5ef6fc745c30bda41f9a109ed16d upstream.
 
-XFS_IOC_SWAPEXT does not break pNFS layouts. A client can keep writing
-to blocks that the swap moved to the temporary file. xfs_fsr frees
-those blocks when it closes that file. The writes then land in whatever
-reuses them.
+XFS realtime allocations first attempt to allocate space near where
+other parts of a file already are. If that allocation succeeds, it
+does not have to do a global search for free space.
 
-Lock with xfs_ilock2_io_mmap(), as the exchange-range ioctls do.
+Unfortunately, a code cleanup a while ago causes xfs_rtallocate_rtg
+to unconditionally do the global search, even when the search for a
+nearby extent has succeeded.
 
-Fixes: 781355c6e5ae ("xfs: recall pNFS layouts on conflicting access")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Fix it by running the global search only when the near search did
+not find available space.
+
+Found by noticing higher kernel CPU use and examining the profile.
+
+Fixes: fd048a1bb391d ("xfs: rework the rtalloc fallback handling")
+Cc: stable@vger.kernel.org # v6.12
+Reported-by: Christian Andres Saide <csaide@meta.com>
+Signed-off-by: Rik van Riel <riel@surriel.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
 Signed-off-by: Carlos Maiolino <cem@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/xfs/xfs_bmap_util.c |   10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ fs/xfs/xfs_rtalloc.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/fs/xfs/xfs_bmap_util.c
-+++ b/fs/xfs/xfs_bmap_util.c
-@@ -1514,9 +1514,9 @@ xfs_swap_extents(
- 	 * page cache safely. Once we have done this we can take the ilocks and
- 	 * do the rest of the checks.
- 	 */
--	lock_two_nondirectories(VFS_I(ip), VFS_I(tip));
--	filemap_invalidate_lock_two(VFS_I(ip)->i_mapping,
--				    VFS_I(tip)->i_mapping);
-+	error = xfs_ilock2_io_mmap(ip, tip);
-+	if (error)
-+		return error;
+--- a/fs/xfs/xfs_rtalloc.c
++++ b/fs/xfs/xfs_rtalloc.c
+@@ -1310,10 +1310,14 @@ xfs_rtallocate(
+ 		if (error == -ENOSPC) {
+ 			xfs_rtbuf_cache_relse(&args);
+ 			error = 0;
++			start = 0;
+ 		}
+ 	}
  
- 	/* Verify that both files have the same format */
- 	if ((VFS_I(ip)->i_mode & S_IFMT) != (VFS_I(tip)->i_mode & S_IFMT)) {
-@@ -1710,9 +1710,7 @@ out_unlock_ilock:
- 	xfs_iunlock(ip, XFS_ILOCK_EXCL);
- 	xfs_iunlock(tip, XFS_ILOCK_EXCL);
- out_unlock:
--	filemap_invalidate_unlock_two(VFS_I(ip)->i_mapping,
--				      VFS_I(tip)->i_mapping);
--	unlock_two_nondirectories(VFS_I(ip), VFS_I(tip));
-+	xfs_iunlock2_io_mmap(ip, tip);
- 	return error;
- 
- out_trans_cancel:
+-	if (!error) {
++	/*
++	 * Global search, runs when the near search did not find space.
++	 */
++	if (!error && !start) {
+ 		error = xfs_rtallocate_extent_size(&args, minlen, maxlen, &len,
+ 				prod, &rtx);
+ 	}
 
 
