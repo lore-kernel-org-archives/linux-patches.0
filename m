@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385261;
-	b=j2qgIR5l6C/Vk8nnMF4DkPhJPRwRJr+om9sI5BaHb1ovVfeasDANQVsbg5UzHj1X8uK1
-	 Fy8f14/x7V2GriOlBG5MnBJXvAYM6vkM0lWNQglldTBWxG4xifC47D/EQMB9HV/saoqnK
-	 WpS49cdv29MctXSTfoIXILBxs4EL4QV8annzKgvItG9u+oTloSDTdulix7Emf+KEv4kcE
-	 jtQ3DJdrOUafrbJdAUx27hXlEi9FIYoFa6FkRblfmqiiqcMOBq9jcq5HmPHoQwl9JDbBV
-	 DOcAUv4Vz8KkpaLkby4WB8GIdzgd8t4kvyDFi6H1W+IhszEVSzzMQViG9RLSGQXfytw==
+	t=1796385264;
+	b=eGhvDlxWggjDXtHi5ufkjaq0+Co6CX75umedpaWjUbH1urWVqKen2kePtew3+2RIDT08
+	 ASa9bPjOVgvrYUOhhj4lAIToNQgV3vk3NPWsnHz2Z1c9y6gItH++a7a9tqEkGCSn9KfHU
+	 HhAXnh2GGeBxy7lJi8o3j1GSIDopLNJyGqerMTZ8aXEv96YYJ6jYL5xJiiCf8GVHaKafs
+	 liu7xTF8JYKTXtQQJ8tVzzNHIUYJrWvdB/C5gfeK3HkmGFqnc1cbRk04auvhCbXGOBd3F
+	 k9KQC2MviYLcRrlBfYaLOAwVaTyPlAgwhNShuRWE/bbFVGUUtGggfZfpU8c75JBZihA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5+h1HuA0vuZrterwEzLv2kPpNmYdodNJRouqyqZhzKA=;
-	b=rOsG2jF+NEfEiV8INXoeEU59mCUrchKXpRL/8a+2DWYDPHhXSqdbGgT7LciDa+p8QLhn
-	 xdELj6+s91A2lO2C6GfZZDtCwNIKYWT6d40OPLkb63csoL6OxUdwtKEiPgRiAECoL2Bn1
-	 TldeaxXM/DXm03sTCRUEW4PChJVTjt6LdUP0O1XX8oiWUaVUlzXSbXMQeYmdqH97Vm/YX
-	 29egutfBPCRoLrUJxzpuBS22GUL5oEm7b9UQ+o0T73J324V/GDjZTZ6AEUZxm6fR9ky3S
-	 n05x+dE6DsPBYPTNeo7vAACHKutzVfhkdeZfmjXpT7H2XgKetsQwh2WGpbygGnFvKDw==
+	bh=/SnA6LWc+V73n1joXLXp0vBKvg0VwnEDe5A6lnYIEDQ=;
+	b=dOQB6mAWFEJE4BnXcoey2wleEOZ5bGZPiR61+FBUKb+m+lxebYAM4gvUrqo1xbPH0LDc
+	 twzlDuqo5jVb9+Fyo3h5uBPEyv7rktzqu0joklXTS1oon++Kh+z/nfCGbTPzIb/CnXNnY
+	 Tan9D645LTPL7vU/m6GPQlKF9CSBzUB1GaR0ketTfdMurSrbhaSzFYteZxYnDQNhwnI7o
+	 NnmyuaFdR9Fluh5/5Klk7h4WW8/YoKK56tL0sYJyamcQu77Q0ty04r142Fl3DB5gYALlX
+	 e0rrb68lh1Seu/CKERXLkw4NG/n4+tf0AR/Q/SrweEqqa7oqtTI2inAamVKNvxMpEBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="h/jvoMt9";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ebCmIq5+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694AD606A684;
-	Fri,  4 Dec 2026 11:54:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F257F606A322;
+	Fri,  4 Dec 2026 11:54:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h/jvoMt9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96B11F000C2;
-	Fri,  4 Dec 2026 11:54:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ebCmIq5+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2AC1F000C2;
+	Fri,  4 Dec 2026 11:54:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385261;
-	bh=5+h1HuA0vuZrterwEzLv2kPpNmYdodNJRouqyqZhzKA=;
+	s=korg; t=1796385263;
+	bh=/SnA6LWc+V73n1joXLXp0vBKvg0VwnEDe5A6lnYIEDQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h/jvoMt9fyn5e7cvqJyixV/L9/Ogsz5Y8womogvZ61KaPMvlbmjrCmy/tZOH9Ozld
-	 cp5cxP6iUfxNMHd+Dw1Vl+g+AxnNE5FcqjMelSdCmg+iWt0vaihGt9RyjfenXmtHeZ
-	 m/MVWhIGlmG6alctK6QENDgAL1TVs1F7pxXWpVTc=
+	b=ebCmIq5+avkY6lmneDe6rOI0Nqa6F1iLJEu2s2LelRx1HHqsxsrY/TFsnSMMiK8sy
+	 6vkZEbJXHOmy9xvUsD9nFkQqGS8TZL+o6lHZohx/ZwW7gFzzYDOJQ1lds3xjNX9jyn
+	 h+RBrKvV4rWYTjCSqraPlMBJsQWHdicNGI8EmDoM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikhail Malyshev <mike.malyshev@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0483/1167] io_uring/io-wq: apply the current cpuset to new workers
-Date: Fri,  4 Dec 2026 18:58:30 +0900
-Message-ID: <20261204100714.639992521@linuxfoundation.org>
+	David Carlier <devnexen@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.6 0484/1167] tracing/eprobe: Install the trigger for every instance that enables the eprobe
+Date: Fri,  4 Dec 2026 18:58:31 +0900
+Message-ID: <20261204100714.665092861@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,124 +67,133 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mikhail Malyshev <mike.malyshev@gmail.com>
+From: David Carlier <devnexen@gmail.com>
 
-[ Upstream commit 0659e44ce739ecd856164c75a5325b7959a2921d ]
+commit be94710b1f6ba1bea33e73129c110af80e999b2d upstream.
 
-Since commit 84eacf177faa ("io_uring/io-wq: inherit cpuset of cgroup in
-io worker"), io_wq_create() copies the cpuset of the creating task into
-wq->cpu_mask, and io_init_new_worker() gives each new worker that copy.
-A cpuset change, or a move of the task to another cgroup, updates the
-workers that exist but not the copy, so workers started later run on
-the CPUs the cgroup had when the io-wq was created, which may since
-have been given to other tasks. Workers come and go for the life of the
-io-wq, and a worker that cpuset moved is also retired at its next idle
-timeout and replaced on the old CPUs.
+The eprobe trigger lives in the instance of the enabling file, but it is
+only added when the eprobe is first enabled and only removed when the
+last file goes away. A second instance then records nothing, and the
+first instance's trigger is left behind once the eprobe is disabled
+there, so the eprobe can be deleted while that trigger still uses it.
 
-Keep wq->cpu_mask for the affinity of the io-wq itself, all CPUs or the
-mask set with IORING_REGISTER_IOWQ_AFF, and intersect it with the cpuset
-of the worker when the worker starts, falling back to the cpuset if the
-two do not intersect, as __set_cpus_allowed_ptr() does. Use the same
-mask in the idle exit test, and go back to all CPUs when the registered
-affinity is removed.
+Add and remove the trigger for each file. The file is never NULL here,
+so warn if it is and drop the dead perf paths.
 
-Fixes: 84eacf177faa ("io_uring/io-wq: inherit cpuset of cgroup in io worker")
+Link: https://lore.kernel.org/all/20261107101233.151434-1-devnexen@gmail.com/
+
+Fixes: 7491e2c44278 ("tracing: Add a probe that attaches to trace events")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
-Link: https://patch.msgid.link/20261111162705.1150983-1-mike.malyshev@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/io-wq.c | 44 +++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 39 insertions(+), 5 deletions(-)
+ kernel/trace/trace_eprobe.c |   58 ++++++++++++++------------------------------
+ 1 file changed, 19 insertions(+), 39 deletions(-)
 
-diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
-index 1a5f6ef2dbe19..ee0506b8de424 100644
---- a/io_uring/io-wq.c
-+++ b/io_uring/io-wq.c
-@@ -685,6 +685,34 @@ static bool io_worker_retire(struct io_wq *wq, struct io_wq_acct *acct,
- 	return false;
+--- a/kernel/trace/trace_eprobe.c
++++ b/kernel/trace/trace_eprobe.c
+@@ -647,37 +647,32 @@ static int enable_trace_eprobe(struct tr
+ {
+ 	struct trace_probe *tp;
+ 	struct trace_eprobe *ep;
+-	bool enabled;
+ 	int ret = 0;
+ 	int cnt = 0;
+ 
++	if (WARN_ON_ONCE(!file))
++		return -EINVAL;
++
+ 	tp = trace_probe_primary_from_call(call);
+ 	if (WARN_ON_ONCE(!tp))
+ 		return -ENODEV;
+-	enabled = trace_probe_is_enabled(tp);
+ 
+ 	/* This also changes "enabled" state */
+-	if (file) {
+-		ret = trace_probe_add_file(tp, file);
+-		if (ret)
+-			return ret;
+-	} else
+-		trace_probe_set_flag(tp, TP_FLAG_PROFILE);
+-
+-	if (enabled)
+-		return 0;
++	ret = trace_probe_add_file(tp, file);
++	if (ret)
++		return ret;
+ 
++	/* The trigger lives in the instance of the file, add it for each file */
+ 	for_each_trace_eprobe_tp(ep, tp) {
+ 		ret = enable_eprobe(ep, file);
+ 		if (ret)
+ 			break;
+-		enabled = true;
+ 		cnt++;
+ 	}
+ 
+ 	if (ret) {
+ 		/* Failed to enable one of them. Roll back all */
+-		if (enabled) {
++		if (cnt) {
+ 			/*
+ 			 * It's a bug if one failed for something other than memory
+ 			 * not being available but another eprobe succeeded.
+@@ -690,10 +685,7 @@ static int enable_trace_eprobe(struct tr
+ 					break;
+ 			}
+ 		}
+-		if (file)
+-			trace_probe_remove_file(tp, file);
+-		else
+-			trace_probe_clear_flag(tp, TP_FLAG_PROFILE);
++		trace_probe_remove_file(tp, file);
+ 	}
+ 
+ 	return ret;
+@@ -705,33 +697,21 @@ static int disable_trace_eprobe(struct t
+ 	struct trace_probe *tp;
+ 	struct trace_eprobe *ep;
+ 
++	if (WARN_ON_ONCE(!file))
++		return -EINVAL;
++
+ 	tp = trace_probe_primary_from_call(call);
+ 	if (WARN_ON_ONCE(!tp))
+ 		return -ENODEV;
+ 
+-	if (file) {
+-		if (!trace_probe_get_file_link(tp, file))
+-			return -ENOENT;
+-		if (!trace_probe_has_single_file(tp))
+-			goto out;
+-		trace_probe_clear_flag(tp, TP_FLAG_TRACE);
+-	} else
+-		trace_probe_clear_flag(tp, TP_FLAG_PROFILE);
+-
+-	if (!trace_probe_is_enabled(tp)) {
+-		for_each_trace_eprobe_tp(ep, tp)
+-			disable_eprobe(ep, file->tr);
+-	}
++	if (!trace_probe_get_file_link(tp, file))
++		return -ENOENT;
+ 
+- out:
+-	if (file)
+-		/*
+-		 * Synchronization is done in below function. For perf event,
+-		 * file == NULL and perf_trace_event_unreg() calls
+-		 * tracepoint_synchronize_unregister() to ensure synchronize
+-		 * event. We don't need to care about it.
+-		 */
+-		trace_probe_remove_file(tp, file);
++	for_each_trace_eprobe_tp(ep, tp)
++		disable_eprobe(ep, file->tr);
++
++	/* Synchronization is done in below function. */
++	trace_probe_remove_file(tp, file);
+ 
+ 	return 0;
  }
- 
-+/*
-+ * The CPUs a worker of @wq runs on: those of the io-wq affinity that the
-+ * worker's cpuset allows, or the cpuset if they have none in common, as the
-+ * scheduler does with a task's requested affinity when its cpuset changes.
-+ * Read the cpuset each time: it can change while the io-wq exists.
-+ */
-+static void io_wq_worker_cpus(struct io_wq *wq, struct task_struct *tsk,
-+			      struct cpumask *cpus)
-+{
-+	cpuset_cpus_allowed(tsk, cpus);
-+	if (cpumask_intersects(cpus, wq->cpu_mask))
-+		cpumask_and(cpus, cpus, wq->cpu_mask);
-+}
-+
-+/* Is the current worker on a CPU that a new worker would not get? */
-+static bool io_wq_worker_off_cpus(struct io_wq *wq)
-+{
-+	cpumask_var_t cpus;
-+	bool off;
-+
-+	if (!alloc_cpumask_var(&cpus, GFP_KERNEL))
-+		return false;
-+	io_wq_worker_cpus(wq, current, cpus);
-+	off = !cpumask_test_cpu(raw_smp_processor_id(), cpus);
-+	free_cpumask_var(cpus);
-+	return off;
-+}
-+
- static int io_wq_worker(void *data)
- {
- 	struct io_worker *worker = data;
-@@ -746,8 +774,7 @@ static int io_wq_worker(void *data)
- 		}
- 		if (!ret) {
- 			last_timeout = true;
--			exit_mask = !cpumask_test_cpu(raw_smp_processor_id(),
--							wq->cpu_mask);
-+			exit_mask = io_wq_worker_off_cpus(wq);
- 		}
- 	}
- 
-@@ -797,9 +824,16 @@ void io_wq_worker_sleeping(struct task_struct *tsk)
- static void io_init_new_worker(struct io_wq *wq, struct io_worker *worker,
- 			       struct task_struct *tsk)
- {
-+	cpumask_var_t cpus;
-+
- 	tsk->worker_private = worker;
- 	worker->task = tsk;
--	set_cpus_allowed_ptr(tsk, wq->cpu_mask);
-+	/* Without a mask, the worker keeps its creator's CPUs. */
-+	if (alloc_cpumask_var(&cpus, GFP_KERNEL)) {
-+		io_wq_worker_cpus(wq, tsk, cpus);
-+		set_cpus_allowed_ptr(tsk, cpus);
-+		free_cpumask_var(cpus);
-+	}
- 
- 	raw_spin_lock(&wq->lock);
- 	hlist_nulls_add_head_rcu(&worker->nulls_node, &wq->free_list);
-@@ -1267,7 +1301,7 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
- 
- 	if (!alloc_cpumask_var(&wq->cpu_mask, GFP_KERNEL))
- 		goto err;
--	cpuset_cpus_allowed(data->task, wq->cpu_mask);
-+	cpumask_copy(wq->cpu_mask, cpu_possible_mask);
- 	wq->acct[IO_WQ_ACCT_BOUND].max_workers = bounded;
- 	wq->acct[IO_WQ_ACCT_UNBOUND].max_workers =
- 				task_rlimit(current, RLIMIT_NPROC);
-@@ -1451,7 +1485,7 @@ int io_wq_cpu_affinity(struct io_uring_task *tctx, cpumask_var_t mask)
- 		else
- 			ret = -EINVAL;
- 	} else {
--		cpumask_copy(tctx->io_wq->cpu_mask, allowed_mask);
-+		cpumask_copy(tctx->io_wq->cpu_mask, cpu_possible_mask);
- 	}
- 	rcu_read_unlock();
- 
--- 
-2.53.0
-
 
 
