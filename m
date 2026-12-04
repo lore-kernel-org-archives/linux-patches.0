@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381484;
-	b=e83fBqf6Aj36ITCWGjwiKCPC6uFUh3tKDB9X+2oGI11vlIQO49zDcbSbbjMrYV82ce0D
-	 2TRECMncpny0G8lX5R3m+yPP5PNAwDkRunhbUOk7y2AxCsd/Q2ZI9N1UbW+hU1fzf1KKz
-	 y4VxuLHtIiRXBFUCFiUUvSD/3BCh7HabT1VxvcscOgqmmRRu6O9EgVIL5NbzExZIwTvIS
-	 C2wiemNgHWR9Rqw583Ebt5dj4WIeuTQhWvIsXjjbzK0nXb5w5ZYm/0PuD3Kq5cs0g85vH
-	 9OleyYKP4HnJ0aeTXv71Dk549vNty+ga6/YTll3ZSbF3GDZ1nbQ2f6n/CrfG3xCnEPg==
+	t=1796381486;
+	b=K/wFqswKsWI0zD2s/aAj/kuuZl+kuuQU1POy4d4TuKAhLJGExIjUtCglRuTTR804LjB2
+	 eDORgJWEy19bMcN6dRKkp5schQ/a2ZJhy3oEQPcra3WKHP1SUwtBfJyQ6yPS0XeL0yrsc
+	 Meh0TY/amPczIrt5p6a4WPOrobpuore/GKe32PoLVzozRFji7/DdzeB1ZngAhTsz6Ce9y
+	 8zQkNUjxnYFTPyQPC+fIbgdWSYRrGH2Dyq1iXY3OWZKG+bmH/Fo6fgBwEdeBwuMBXcE6X
+	 lwv7SBfuY+qKDmVuyPhUno7rvnDzbiIVeGHtFIDvEiAdZI6WVCaLSxrYbIxpOwkWSZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381486;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uiYiKHcvsL+WwvyNAMgqGWonlA00xWOe9DAPxL/irDA=;
-	b=rAWn418lHZzkQEljMfkFvhGttzC8HUBimCGW7juLNlNI4KCj9ZH7MaZsBPfZXqXJUD+x
-	 /a2+y0j2Qk8NXgdH315Sy00ZDsYo0CnmZXdMTLWCZxWHS1vs+VckRWFrWyzKkl/ouKyHU
-	 l2WRW9MQ5x9JeDHwoG1EEi1KQbY58mGts1jsCc8FzGRwgDzd1bneW9ZF2BN9ymhE8echZ
-	 g0IeYNXPg+FF2ifQx6s1SpUDeCDax6nL4DmyOIB6/612cItT4OJ/UDiSUAlVWncsTl4EC
-	 rCZ6RKOP8KuUwuQZD47KcbQCE2VKsJb/7+Z7gFssaR7f3FWbdgrbv3XpWZm2kbS0DpA==
+	bh=j2zIwk75GMJE9IJvurBXLJvaNOi8orJnebKRrL+O5EU=;
+	b=OdfJXEo1p8Q/zJ3ruVzkOSHYg1Hp1YpFnoX6hOjJzFxJYgdz+992ZoLNL/Mw4WRiNc+D
+	 oj7lT05rQNHJabgGEPm5wdPFJ+AONruEdMVxYHOqY1wdjCuDIzVLpIDelK7JrF+7tCDcl
+	 Tvj2BPeMCXNxEktqe4/mds+jPLZxsqYDMbQ3D8IT4IBpGvzhX0Y8TUiSCsoBaUE+7lmD/
+	 7rBPV2TSDDRQPGmPN3vpjoEQLpwle7dNCmhdAoWKkabDSE2/DsUzu90yUQd2Vfr/u6fcD
+	 P4aAhWzP/3QD4uWD/6V4BrL9HrNeknS80kHYQhOyHjsOYnnAJXiyoyEADwGRyNXsKxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HoxLTwBb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U7fDFIhX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A57606A330;
-	Fri,  4 Dec 2026 10:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2FE606A32C;
+	Fri,  4 Dec 2026 10:51:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HoxLTwBb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985741F00897;
-	Fri,  4 Dec 2026 10:51:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U7fDFIhX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53F11F00897;
+	Fri,  4 Dec 2026 10:51:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381484;
-	bh=uiYiKHcvsL+WwvyNAMgqGWonlA00xWOe9DAPxL/irDA=;
+	s=korg; t=1796381486;
+	bh=j2zIwk75GMJE9IJvurBXLJvaNOi8orJnebKRrL+O5EU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HoxLTwBbQ9B3C0dAtXWXF/r5FbJpFBQpc7NYTf2W0TZ169yRH4QWjN8KJpQ5aMgdt
-	 sdNOlRby9NaTjVyWlV5/qQM8PwVIm/P3hTiiEefdy+uW0ocH2+kZ5s26yJNvJLThMY
-	 KcrKx+acyKU4wiRbbPVmYmwqyggovfG5wPpyY9v8=
+	b=U7fDFIhX5PaK+NoOHpm7shz/fGyFiTIZuZj7qo6iO7jM363UZeo1diogrj85LkcpD
+	 co+yHet6Sxi9+rdslkLxMFfMFMEX7nmClni04QbK5IVjKxo4ypm3hlvCgdfgJImCha
+	 36aUt8hxl8wYf/5LEFBzIJ6OLa+CnkQpjccqWYWQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Paul E. McKenney" <paulmck@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Yi Lai <yi1.lai@intel.com>,
 	Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 724/742] gpiolib: wait for pending label frees before cleaning up desc_srcu
-Date: Fri,  4 Dec 2026 19:09:48 +0900
-Message-ID: <20261204100654.313942312@linuxfoundation.org>
+Subject: [PATCH 7.3 725/742] gpiolib: free the label of lines released after their chip was removed
+Date: Fri,  4 Dec 2026 19:09:49 +0900
+Message-ID: <20261204100654.343078007@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -73,57 +71,66 @@ Content-Transfer-Encoding: 8bit
 
 From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 
-[ Upstream commit c901e8fddd3a23353bb12c9d93b9a5fc482ac8f5 ]
+[ Upstream commit 4bc5e234e10866ebaad01ce11ed08f64333dcac0 ]
 
-desc_set_label() frees the old label with call_srcu() on
-gdev->desc_srcu, and gpiodev_release() calls synchronize_srcu() before
-cleanup_srcu_struct(). synchronize_srcu() waits for a grace period, not
-for queued callbacks. Once the srcu_struct uses per-CPU callback lists,
-a label freed by gpiochip_free_hogs() can still be pending, and
-cleanup_srcu_struct() warns:
+gpiod_free_commit() drops the consumer label only while the chip is
+still there. A line that user space keeps requested across
+gpiochip_remove() is released when gdev->chip is already NULL, and its
+label leaks:
 
-  WARNING: kernel/rcu/srcutree.c:706 at cleanup_srcu_struct+0x239/0x330, CPU#0: init/1
-  Call Trace:
-   gpiodev_release
-   device_release
-   kobject_put
-   devres_release_all
-   device_release_driver_internal
-   platform_device_unregister
-   gpio_sim_device_deactivate
+  unreferenced object (size 32):
+    comm "gpio-hold"
+    backtrace (crc 7ff222d9):
+      desc_set_label
+      gpiod_request_commit
+      gpiod_request
+      linereq_create
+      gpio_ioctl
 
-Use srcu_barrier(), which waits for them.
+Clear the label before the chip check. The ->free() callback, the flags
+update and the line state notification need the chip and stay under it.
 
-Reproduced with a hogged gpio-sim line, setting the chip live and back
-on a 4-CPU guest with srcutree.convert_to_big=1: it warns within 60
-cycles; with this change, 1000 cycles pass.
+Reproduced with gpio-sim: request a line, set the chip's "live"
+attribute to 0, then close the request. kmemleak reports up to 30 such
+objects after 30 cycles; with this change, none after 100.
 
-Fixes: a86d27693066 ("gpiolib: fix the speed of descriptor label setting with SRCU")
+Fixes: 35b545332b80 ("gpio: remove gpio_lock")
 Cc: stable@vger.kernel.org
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Tested-by: Yi Lai <yi1.lai@intel.com>
 Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-1-aambrozewicz@nvidia.com
+Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-2-aambrozewicz@nvidia.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpio/gpiolib.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index ef71c353e724e..4b0e7d066497b 100644
+index 4b0e7d066497b..67d68806310ee 100644
 --- a/drivers/gpio/gpiolib.c
 +++ b/drivers/gpio/gpiolib.c
-@@ -898,7 +898,7 @@ static void gpiodev_release(struct device *dev)
- 	struct gpio_device *gdev = to_gpio_device(dev);
+@@ -2686,7 +2686,12 @@ void gpiod_free_commit(struct gpio_desc *desc)
  
- 	/* Call pending kfree()s for descriptor labels. */
--	synchronize_srcu(&gdev->desc_srcu);
-+	srcu_barrier(&gdev->desc_srcu);
- 	cleanup_srcu_struct(&gdev->desc_srcu);
+ 	flags = READ_ONCE(desc->flags);
  
- 	if (gdev->line_state_wq)
+-	if (guard.gc && test_bit(GPIOD_FLAG_REQUESTED, &flags)) {
++	if (guard.gc && !test_bit(GPIOD_FLAG_REQUESTED, &flags))
++		return;
++
++	desc_set_label(desc, NULL);
++
++	if (guard.gc) {
+ 		if (guard.gc->free)
+ 			guard.gc->free(guard.gc, gpiod_hwgpio(desc));
+ 
+@@ -2696,7 +2701,6 @@ void gpiod_free_commit(struct gpio_desc *desc)
+ #ifdef CONFIG_OF_DYNAMIC
+ 		WRITE_ONCE(desc->hog, NULL);
+ #endif
+-		desc_set_label(desc, NULL);
+ 		set_mask_bits(&desc->flags,
+ 			      BIT(GPIOD_FLAG_ACTIVE_LOW) |
+ 			      BIT(GPIOD_FLAG_REQUESTED) |
 -- 
 2.53.0
 
