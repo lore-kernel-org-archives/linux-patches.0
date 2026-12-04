@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381113;
-	b=OybVT4Iz+tT9JsownK2FkTV2STPiNM7S/YD9UFz9RWKDbnIxJDiqmM/A3gR6A3PhOSUq
-	 YcwkUtMzarmojAvSESs6T7rvxoom0YEsrelCQlX3ZQ5pcjfTpuqVjnPwmmPGROz/5g+PA
-	 Mvh+wwFKAg82HesZ7pnFO8E+fkms7q12i7P5SHhp0paHSvzekzl2xdokt/NH0mlLG6G8b
-	 Gonz6C50cMob20tt2s9CIC1jczfObaMLCLyXlMByPTNLb48qDJfMuhoAfLDD+344xngHw
-	 GA5mB1ZUmOYd/uuBw4JegNebKrXh91gq88XGPgOdBY31whQdt5lVG3VoF9TG/I5wVHA==
+	t=1796381116;
+	b=j7kep4G2rhmXA6d4C0OuyPGqdy8TRCFTPjENEu8+0l2DXa09yZyLACrf7zh/TbTGzuZM
+	 a/FLZdt9ySh0D2C/6Wci7qfcqSV9flQL8pELPAWBrinbsN6py5Hm2eguYBWkTCKJYyxAT
+	 5Vwz7HPYfbh1FoAmZRN23h5xx7Q1gHQ1jFSAoufZgGGMHiGkYldm78p8NdYn9GULqsgvZ
+	 MNt0KOBj8aWnbkmO3kvZKCevhdeltXLzjPF4JkKjdjVOecESy6CcNI29njWx6W4Zf+Z0y
+	 FaxDhhcONWsE5Kc6hwAulxxPlg+1bLIyweAbF4OhUxlephefl/TUDibTYxbkVH8CTPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381116;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oYEm74mk89NEkt9PXnuuAe5VSXCXOfCQQAfd3CoHWb0=;
-	b=T9+BZKnkqEGi2kuJ5Nln0bzEjgfQMGI5QL/j7hqhFuTey+wTd7rt8DXVNOBq6yQo9GH6
-	 x371EQV5UeBzsMrT5SNK/FGHhan0Q686qcWfyGlUJZ/Q5BLVepIWRDqQVGTlX9LP184cr
-	 0kXUMdlnJt0Ui1jj+KVRjoLiwZuZSBI1FrRSICmdJC2jxRIVBT+/ac3cgdbyU9exKgC5h
-	 r+lb1evTZtWD+NX6rKvdlCHNNXhVVAWK2nLREywy9Kmo8z46HwheB/b12tkHXZMukeDZ+
-	 PtdYNZY9NzDlResmfUyuAr8ASEK+EcQ/HZLO3wvWGvRyqXTXhmywkfoA/yBf8DlbAmA==
+	bh=E1TTmnhpTumvhIHs9+Gwl4RdxLV3c1/OKFavFhns3mY=;
+	b=ZPRtMSK5O049oKKS6OLnl2ieaAQePZtYkGl/2JAsn4ex4n7xZRH/P/kYuy8n83ev+Fl+
+	 KfXO/DKZ31y1PxiqnbISQ292f4PwAwpO985ms94CaQlgnwFpPkqSb4X2HnEJjQSLcuZ1q
+	 FeO0w0BCvyt5Gb3VheXonHP35B9nsKK36mDmpJ8YnWTmw1LxG9lzhLHhePSXH8JB+L68f
+	 NxIrl+zqKTMWiSiR6QOub8LfG447bhdzpHOrMT8Iohhp8bdlhvUSYmRyOiJGgASO2iX11
+	 8o2bRJb3nHOeXeLFGHJeahvrQbLOxxl8N/i+6whUvrWXlCLU0mgzvmoI1hpHV0qRZeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8IeuFT2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GsQbwg1X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55111606A33C;
-	Fri,  4 Dec 2026 10:45:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20682606A33F;
+	Fri,  4 Dec 2026 10:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8IeuFT2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF0971F00933;
-	Fri,  4 Dec 2026 10:45:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GsQbwg1X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404231F00A09;
+	Fri,  4 Dec 2026 10:45:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381113;
-	bh=oYEm74mk89NEkt9PXnuuAe5VSXCXOfCQQAfd3CoHWb0=;
+	s=korg; t=1796381115;
+	bh=E1TTmnhpTumvhIHs9+Gwl4RdxLV3c1/OKFavFhns3mY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m8IeuFT2yvakIec1t77P1kjxe66GhCm5+GNstZWjiKHYXVHIAS28TOMOwFD5Kuy8H
-	 IpxCd6lGaVYwwPhFCC4ULjQNRlMtPC1dpJUJZHnzNnBGYqmGiG2hZznEdDYyhdcjdL
-	 +jDmTjgaSuENWG6iSnv/Z4+BmAbHHaLFmBoTlzB0=
+	b=GsQbwg1XxungtYqPANSsw+DfQ/og/BYsb7vplWFTuIXjcGWo1XQpAm5cUIFfcR81C
+	 9NcXGgHJUY6DFpPYnfFkMj0zp0TJBdT2ASMlZKbDDhf+kzK4v+Mrkt4NBuY6kEypwU
+	 5xDzGVxZ1HqipxotyDLIoKVNA274OYa48jtQBQ0s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <lee@jaeyeong.cc>,
-	Jack Wang <jinpu.wang@cloud.ionos.com>,
+	Deep Shah <deepshah146@gmail.com>,
 	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 7.3 563/742] RDMA/rtrs: Register client event handler after capability check
-Date: Fri,  4 Dec 2026 19:07:07 +0900
-Message-ID: <20261204100650.102633973@linuxfoundation.org>
+Subject: [PATCH 7.3 564/742] RDMA/siw: Fix use-after-free in siw_mem_id2obj()
+Date: Fri,  4 Dec 2026 19:07:08 +0900
+Message-ID: <20261204100650.131472119@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,65 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaeyeong Lee <lee@jaeyeong.cc>
+From: Deep Shah <deepshah146@gmail.com>
 
-commit 90d95fbc1bcc8464f6d8c6891c62bad4c0dc2d58 upstream.
+commit a70672b9b3ac7d8945f67cd199c1bb680d5d5f64 upstream.
 
-rtrs_clt_ib_dev_init() registers dev->event_handler before checking
-IB_DEVICE_MEM_MGT_EXTENSIONS. If the device does not provide that
-capability, init returns -ENOTSUPP and rtrs_ib_dev_find_or_add() frees
-dev through out_free_pd without calling the deinit callback. The embedded
-event handler therefore remains on the IB device's list after its storage
-has been freed.
+siw_mem_id2obj() finds a siw_mem with xa_load() under rcu_read_lock()
+and then takes a reference with kref_get_unless_zero(). This is only
+safe if the object stays allocated until RCU readers are done with it.
+siw_free_mem() frees it with kfree() as soon as the last reference is
+dropped, so a lookup that races with the final put reads freed memory.
 
-A later IB event walks the dangling list entry and accesses freed memory.
-The issue was found by static analysis. A focused out-of-tree test module
-on an x86_64 QEMU/KASAN kernel temporarily cleared only
-IB_DEVICE_MEM_MGT_EXTENSIONS on a SIW device, exercised the real
-rtrs_clt_ib_dev_init() callback through rtrs_ib_dev_find_or_add(), restored
-the capabilities, and dispatched IB_EVENT_DEVICE_FATAL. KASAN reported
-an 8-byte slab-use-after-free read in ib_dispatch_event_clients(), with
-both the allocation and free originating in rtrs_ib_dev_find_or_add().
+This happens when an MR is deregistered while an incoming RDMA WRITE
+looks up its STag:
 
-Move the capability check before event handler registration. The check is
-a prerequisite for successful client initialization. Registration cannot
-fail and init returns success immediately afterwards, so every installed
-handler is now owned by a successfully initialized device and is removed
-by the existing deinit callback.
+  BUG: KASAN: slab-use-after-free in siw_mem_id2obj+0xe5/0x310
+  Read of size 4 at addr ff110001042aed88 by task repro-rcu2/90
+  Call Trace:
+   <IRQ>
+   siw_mem_id2obj+0xe5/0x310
+   siw_proc_write+0x282/0x430
+   siw_tcp_rx_data+0x12e/0xbf0
+   __tcp_read_sock+0x12c/0x440
+   siw_qp_llp_data_ready+0x147/0x260
+  Allocated by task 89:
+   siw_mr_add_mem+0xb2/0x2a0
+   siw_reg_user_mr+0x19f/0x380
+   ib_uverbs_reg_mr+0x2a7/0x4c0
+  Freed by task 89:
+   kfree+0x301/0x530
+   siw_dereg_mr+0x31/0x50
+   ib_dereg_mr_user+0xb9/0x200
 
-Fixes: 667db86bcbe8 ("RDMA/rtrs: Register ib event handler")
+Free siw_mem with kfree_rcu(). A lookup that loses the race then sees
+a zero refcount and fails. The umem or PBL is still released at the
+last put, since a failed lookup never touches it.
+
+Fixes: 2251334dcac9 ("rdma/siw: application buffer management")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
-Link: https://patch.msgid.link/179378222423.73361.3247716499619173751@jaeyeong.cc
-Acked-by: Jack Wang <jinpu.wang@cloud.ionos.com>
+Signed-off-by: Deep Shah <deepshah146@gmail.com>
+Link: https://patch.msgid.link/20261102064437.23976-1-deepshah146@gmail.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/ulp/rtrs/rtrs-clt.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/infiniband/sw/siw/siw.h     |    1 +
+ drivers/infiniband/sw/siw/siw_mem.c |    2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/infiniband/ulp/rtrs/rtrs-clt.c
-+++ b/drivers/infiniband/ulp/rtrs/rtrs-clt.c
-@@ -3186,16 +3186,16 @@ void rtrs_clt_ib_event_handler(struct ib
+--- a/drivers/infiniband/sw/siw/siw.h
++++ b/drivers/infiniband/sw/siw/siw.h
+@@ -157,6 +157,7 @@ struct siw_mem {
+ 		void *mem_obj;
+ 	};
+ 	struct ib_pd *pd;
++	struct rcu_head rcu;
+ };
  
- static int rtrs_clt_ib_dev_init(struct rtrs_ib_dev *dev)
- {
--	INIT_IB_EVENT_HANDLER(&dev->event_handler, dev->ib_dev,
--			      rtrs_clt_ib_event_handler);
--	ib_register_event_handler(&dev->event_handler);
--
- 	if (!(dev->ib_dev->attrs.device_cap_flags &
- 	      IB_DEVICE_MEM_MGT_EXTENSIONS)) {
- 		pr_err("Memory registrations not supported.\n");
- 		return -ENOTSUPP;
+ struct siw_mr {
+--- a/drivers/infiniband/sw/siw/siw_mem.c
++++ b/drivers/infiniband/sw/siw/siw_mem.c
+@@ -115,7 +115,7 @@ void siw_free_mem(struct kref *ref)
+ 		else
+ 			kfree(mem->pbl);
  	}
- 
-+	INIT_IB_EVENT_HANDLER(&dev->event_handler, dev->ib_dev,
-+			      rtrs_clt_ib_event_handler);
-+	ib_register_event_handler(&dev->event_handler);
-+
- 	return 0;
+-	kfree(mem);
++	kfree_rcu(mem, rcu);
  }
  
+ /*
 
 
