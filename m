@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385725;
-	b=vZ8UbeLf0ljPQxPSBuMtl6s1TSCNJUD/0Zpk2WZdDFjN3ML1Ck/nIL/0YGowZpsO4W9O
-	 U0Tx2Iu5VeRJNcFDqD4yAA9VULbZTvpd60N9Ek3IGRQxkbhg2haB1pYJb1kx2ShsEsvQy
-	 1YcdtIvk4x9GbQXdSXvRttD6uefcrbVB5IK0kmj6wlXp7bj1axk1F+jBXmte7hoCVVO2A
-	 iF+tCLYg+vDhCDg0GLgFyNZga3gZDoxAvYD53N7DAVItL/ESd9mfY5XY34a2VGG6yHRs9
-	 wh/3WY32PRc92tjnp1ILMJ+Gees4v39K/BW5kk/50o56jbSvADdmkEFqIUY6pp2mdow==
+	t=1796385727;
+	b=eG6xdM8HRJXXoqNvEmBzwpuhYu/4R7Qh+U6PI+l2GgAiNKCDOZKwMpMmOBBeRSMtpuWA
+	 sl+9og/0C2q5zCIcARpesmjBSxCuxJIQdXrLg1Wii1TwKsBMxqJKhb00/kHqbZyrYskWU
+	 x6Npr5+Whgc1vKQr0xUheCD/eIWIwf3neFL9XwJEEfYqZ8/mJzZ8tjkx+jXWlm5A38BKk
+	 w8d/f0hIWLfXDU+wRoShf1hDPoH/MHgeQmuprtao4yBqJw6K5K/0RgnNKKbvh2DIcP1m2
+	 z5h6JP8nk4QvsqCeaZbv085fFzZti0l8kFXtFijppb+9QqpsESNZAtpLkqotA8A65iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385727;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IzaA/WKT/JCb5d5UFbql2g/S4vAqJFuDQ0sUODNnZ6s=;
-	b=C12VUjUbOct8/j2MVgbKzafMBThuQPknJhve7NCa3IbI3FiIua7ZwoWoWObmj8EhMgfM
-	 ncDZM1b6icZpFuzECqlTnpGE1uX8xi9oaTGwEJ/3aWsOagLCczyM/kKRvEFih1qZwZBTI
-	 V1jbouwr8RFwxHvG9JDsVkk5V6TleCuxlBiV2N/r9SoVTDcFplCasVfLR9D6c7PoOscjk
-	 w05AX/fbpwMYBZzxP+Vos87xcRDf7ssXM88qxZ190MpR6paCh5FJ4ioNVQwTndUPwTAkV
-	 abmHGNkQqSxs8YfaZLqGF/NW1Bndjg6CbWbNpxpZWFzKfFwGahHNcBixyUiTBYbP06w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bqamjx1Aq6ZAdIDfFXdtAH5JNnxcQHP02k2G2V8vESw=;
+	b=NDBXwZgGglaVK4qYSGvVQy5+EDH7bFgxBpN9IPt/RcuMXASgPs3qi7rQqN484c1uYZ5i
+	 wY0sPaHg5Ak6whtNe4L+7zol+H0d+u3qIz77bzyqwurD21JRQXz6tVOvxB3xh6gFOPWa7
+	 f5SeA4G1BXxRRRLYegpq5haWaCJDTQn17W1j7WKLW3uHjJVfdH02o7SZBsjABqqpNW/qb
+	 LVyRUYzL/RrPz/etmfgYz1cXMpvngtC8u/iwZdkVgOGEfZyGnJsHLSzk3b6PmgQ+6sZQ1
+	 5wHFgW8C+26/H8RXfDTx7BuzMhsALQJdR37gR3rwvVgZHDCbIj0dgEKTdT07G45ucrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UkhyF5KX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ao3KBteu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A617606A322;
-	Fri,  4 Dec 2026 12:02:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F13E606A322;
+	Fri,  4 Dec 2026 12:02:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UkhyF5KX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD5A1F000C2;
-	Fri,  4 Dec 2026 12:02:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ao3KBteu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A1AE1F000CE;
+	Fri,  4 Dec 2026 12:02:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385725;
-	bh=IzaA/WKT/JCb5d5UFbql2g/S4vAqJFuDQ0sUODNnZ6s=;
+	s=korg; t=1796385727;
+	bh=bqamjx1Aq6ZAdIDfFXdtAH5JNnxcQHP02k2G2V8vESw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UkhyF5KXh7JF0BghO7KTSd8z72hL5E3LcdMgFgP1JekTP0zi5cJWrRjJfC0gghN8E
-	 5dgh3jofrM9DqsRXIwVIv5YZRuqWUs6jriyZGHh//RUipgGw/V2ui6NdS1JphTmAA1
-	 0zmHxQduyP6tt91C3p9pleNIY5RUeP/h3+YNHHVc=
+	b=ao3KBteuXftatF9ISGVaje1seZqj37QhW29jfW0dxn5HIUQaL4BsXSEnegbh04nSU
+	 atXFJ2llLvYOiUNozUmPyP2bTjIfNWdop1F0iKRYS2ex+MTbsrUA5OwwyDzFPeo8kh
+	 39QUVhoSJ/Xy1NnNXsQEexlCVWkNW1Fzp9z6816U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH 6.6 0667/1167] w1: w1_therm: leave the slaves of other families alone
-Date: Fri,  4 Dec 2026 19:01:34 +0900
-Message-ID: <20261204100719.429162621@linuxfoundation.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.6 0668/1167] drm/amdgpu: fix the error handling of amdgpu_vm_init_entities()
+Date: Fri,  4 Dec 2026 19:01:35 +0900
+Message-ID: <20261204100719.453804756@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -62,120 +62,70 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit c0eadd2e06e52563cae2b80491e56eb9712eb727 upstream.
+commit de0f2a6eabd019a3129025862bffca934a5d7180 upstream.
 
-The file therm_bulk_read belongs to the bus master.  Its callbacks walk
-all the slaves of the bus and look at sl->family_data as if every slave
-were a temperature sensor.  A 1-wire bus can carry other devices too:
+When initializing the immediate entity fails, amdgpu_vm_init_entities()
+destroys that entity which was never set up, and when initializing the
+delayed entity fails, it returns without destroying the immediate one.
 
-- The family data of a slave which is driven by another driver, such as
-  w1_ds2433, w1_ds250x, w1_ds28e04 or w1_ds28e17, is a structure of that
-  driver.  bulk_read_support() takes whatever is at the offset of
-  specific_functions for a pointer and dereferences it, and if the
-  result happens not to be 0, the callbacks write the state of the
-  conversion into that foreign structure.
+On navi48, with the allocation of the immediate entity's scheduler list
+failing through failslab while opening the render node:
 
-- For a slave without family data, which is the case for most of the
-  other drivers and for the default family, trigger_bulk_read() gives up
-  with -ENODEV.  A single serial number chip on the bus is enough to
-  make the bulk read unusable for all the sensors.
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000001: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:do_raw_spin_lock+0x7b/0x280
+   _raw_spin_lock+0x3c/0x50
+   drm_sched_rq_remove_entity+0x90/0x2a0 [gpu_sched]
+   drm_sched_entity_kill+0x86/0x5a0 [gpu_sched]
+   drm_sched_entity_fini+0x23/0x270 [gpu_sched]
+   drm_sched_entity_destroy+0x24/0x30 [gpu_sched]
+   amdgpu_vm_init_entities+0xc7/0x100 [amdgpu]
+   amdgpu_vm_init+0x5d1/0x1480 [amdgpu]
+   amdgpu_driver_open_kms+0x2b1/0xd10 [amdgpu]
 
-Only look at the slaves whose family is one of ours.  A bulk conversion
-now works on a bus with other devices.
+Only destroy the immediate entity once it exists and the delayed one
+failed.
 
-Fixes: 57c76221d5af ("w1_therm: adding bulk read support to trigger multiple conversion on bus")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-9-d2e6bfafb6a4@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 55bf196f60df ("drm/amdgpu: reset VM when an error is detected")
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 2f538f57501a71baeb7116ff7485f9a7025e4fb9)
+Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/w1/slaves/w1_therm.c |   37 +++++++++++++++++++++++--------------
- 1 file changed, 23 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c |   10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
---- a/drivers/w1/slaves/w1_therm.c
-+++ b/drivers/w1/slaves/w1_therm.c
-@@ -917,6 +917,19 @@ static inline bool bulk_read_support(str
- }
- 
- /**
-+ * bulk_read_slave() - check if a slave of the bus takes part in a bulk read
-+ * @sl: any slave on the list of the master
-+ *
-+ * The family data of the slaves of other families is none of our business.
-+ *
-+ * Return: true if it is one of our devices and supports bulk read
-+ */
-+static bool bulk_read_slave(struct w1_slave *sl)
-+{
-+	return device_family(sl) && sl->family_data && bulk_read_support(sl);
-+}
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -384,11 +384,15 @@ static int amdgpu_vm_init_entities(struc
+ 				  adev->vm_manager.vm_pte_scheds,
+ 				  adev->vm_manager.vm_pte_num_scheds, NULL);
+ 	if (r)
++		return r;
 +
-+/**
-  * conversion_time() - get the Tconv for the slave
-  * @sl: device to get the conversion time
-  *
-@@ -1507,9 +1520,7 @@ static int trigger_bulk_read(struct w1_m
- 	 * so we can apply a strong pullup if required
- 	 */
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
--		if (!sl->family_data)
--			goto error;
--		if (bulk_read_support(sl)) {
-+		if (bulk_read_slave(sl)) {
- 			int t_cur = conversion_time(sl);
++	r = drm_sched_entity_init(&vm->delayed, DRM_SCHED_PRIORITY_NORMAL,
++				  adev->vm_manager.vm_pte_scheds,
++				  adev->vm_manager.vm_pte_num_scheds, NULL);
++	if (r)
+ 		goto error;
  
- 			t_conv = max(t_cur, t_conv);
-@@ -1547,7 +1558,7 @@ static int trigger_bulk_read(struct w1_m
- 			/* set a flag to instruct that converT pending */
- 			list_for_each_entry(sl,
- 				&dev_master->slist, w1_slave_entry) {
--				if (bulk_read_support(sl))
-+				if (bulk_read_slave(sl))
- 					SLAVE_CONVERT_TRIGGERED(sl) = -1;
- 			}
+-	return drm_sched_entity_init(&vm->delayed, DRM_SCHED_PRIORITY_NORMAL,
+-				     adev->vm_manager.vm_pte_scheds,
+-				     adev->vm_manager.vm_pte_num_scheds, NULL);
++	return 0;
  
-@@ -1576,7 +1587,7 @@ mt_unlock:
- set_flag:
- 	/* set a flag to register convsersion is done */
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
--		if (bulk_read_support(sl))
-+		if (bulk_read_slave(sl))
- 			SLAVE_CONVERT_TRIGGERED(sl) = 1;
- 	}
  error:
-@@ -1944,16 +1955,14 @@ static ssize_t therm_bulk_read_show(stru
- 	int ret = 0;
- 
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
--		if (sl->family_data) {
--			if (bulk_read_support(sl)) {
--				if (SLAVE_CONVERT_TRIGGERED(sl) == -1) {
--					ret = -1;
--					goto show_result;
--				}
--				if (SLAVE_CONVERT_TRIGGERED(sl) == 1)
--					/* continue to check other slaves */
--					ret = 1;
-+		if (bulk_read_slave(sl)) {
-+			if (SLAVE_CONVERT_TRIGGERED(sl) == -1) {
-+				ret = -1;
-+				goto show_result;
- 			}
-+			if (SLAVE_CONVERT_TRIGGERED(sl) == 1)
-+				/* continue to check other slaves */
-+				ret = 1;
- 		}
- 	}
- show_result:
+ 	drm_sched_entity_destroy(&vm->immediate);
 
 
