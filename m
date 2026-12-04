@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379715;
-	b=xcY4T0YrZQARcvhmXiG4TZ7fNlN/f5noGZ7ctUtCg1Cio6MMQ0iDF1imrQJIHJE8m6Ig
-	 AcNLqIUbQFneqAF0CFVTNPJJOCdykIjR+yaaG5XewA0U1w062i9zkuaNtX6lJHjY7/Rhl
-	 nghQ6B4Gz4DkMiizRloXEFvRkin3HRo82A19BMyXyN36RPbMNmIQh8z7OEn9XOoOMDm3v
-	 WEBVvD7qkVpI7ybxT1ii+0ZohykbSWJ9n6kNe3+kaOUID8JAF98tjM1iHNoWx+I8lgOBu
-	 uqj5SC7JlR5+XMRrbeO5nSSlpV1VSanKALY5F7wuR7MqmudZQbKVIFA6Hr/i0F5UYjg==
+	t=1796379718;
+	b=PykpJYr/1130T9V0zSj3yAv9MVf3ncE3mBxeNR8Ck7EQc7mw9jKNWGVGacl/zwmlH/+s
+	 Yhs8DB+d4bhsT7EG22qi9mLikoIANov7W23aHOr2QfGLYTU57cYqFH2qN8kzsCi3FJ7rq
+	 HW9sR618yMz+pwX5ky6tZtNcKwXNUSNFqXnQQHyD3c4siCy44niQU+e5uRaKm0d2TpPQm
+	 B/eWwmQwOjC4Q5Rj5D14xG7dNGcv084pPBACVQzNOYqeRro1gxfTosxScuV7Mv10q6m6w
+	 oDi3DP6zvfQgr0dgdcxAN1KcFPT5Z/oUrLTDdMICXg2IpxI/3xlyA2ZANrz/5teC6Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7lnhfWmu0EGER29lpsCqSBZl1Sn5sZGFvUZq6K4XvW8=;
-	b=uZlj4qSvtGRTejge+YLv2iFFV55rt7+ZzpbPP1mtBFKJHwNmxR6LPtOFl5q+KLpHac8f
-	 ofuwEnOAnhK0VEZvCQh8/9C5Q09W7Choc04uN0BUJQJqoauOc3MNu1RM0dyua4W7v5Te/
-	 U9nTuDQmRl44fgVbFYoMt2DapAbhJrSXk8CjBRdPC8KmDN+IzTY9iodpehXKTLVjLZ2b4
-	 JlR2dKaBgjXzWOHMap6J2qNI3E1lYCF2a7WsKLwt3KwT2eH+IqXxKqpIZnYopjax9QDwU
-	 pyRjdAWmZpOdTLAIvUWqmdojGoc3jzYWle2s4rh5F3xXyOC+5MojNAe6ULL4N+UXbMw==
+	bh=/ciVES0Jdx0PRT13EsWjRqxR4QotXAEBM3I/Dy6cqBc=;
+	b=VdVX2nqf6z3yfDQMqz5ot+Iv2VJ4r1axihXR/H0q6o9VnD4OjaFcqT2MrOr435bmFAm+
+	 dPPB8IabEsKMNdMtiaOBcJ+I0AI2UkndZbryHyvLTH/PBlzpKEpPAPXtlz/nbVR2Z26ol
+	 MXyvIPuk2+yMVnmJP+lBSgq+TImsuxs3paKYlkkjiTSCXpw1tocf7gq+tzf0X47l/KJCr
+	 gRgqp423G1y1SyRhRsVoBfh8zk0JC6T4poi9LtLk0+MpjlLoKjxBwqYX/8/CBDmGaHWeu
+	 LrFHcM8gvw6e+xODdxdWHHhp00iT6PCfRmIAP7X78cLQ6OjJRMyrNmQUa20XbRcJLNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PamSV5Im;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hVZaTlNF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6184606A322;
-	Fri,  4 Dec 2026 10:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D023606A322;
+	Fri,  4 Dec 2026 10:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PamSV5Im
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8451F000CE;
-	Fri,  4 Dec 2026 10:21:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hVZaTlNF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A48A1F000CE;
+	Fri,  4 Dec 2026 10:21:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379715;
-	bh=7lnhfWmu0EGER29lpsCqSBZl1Sn5sZGFvUZq6K4XvW8=;
+	s=korg; t=1796379718;
+	bh=/ciVES0Jdx0PRT13EsWjRqxR4QotXAEBM3I/Dy6cqBc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PamSV5Ims1b9o3UurQxIoiHfaZALJFI1ruTSFGSzE6XmxjxwRHEWiL/VjVmM7ifRx
-	 1ZfhL4mQ2JcOoi8n+byFvlSPA9KpWtdTHEYf2EKKR0+EUrda18MVVI7moohXa0FNs2
-	 pReptkJ4YZixRIYcpn4l3sM3/0QR9TBnXZhweE3Q=
+	b=hVZaTlNF369UqU1ZVR43LkzqrKvinIRZuinS5LmBWVJAmI4QzAp8BLOVbtBzjynBm
+	 7yAwtsQfjo5oiMQomkW2va4L+xMz7svVVE+l9m1aHpchlR5IAA43kUq+2oMIWi4PbF
+	 92EV1jEgVrDnucM3vw+GRUKkbRG9V/GlK8URU1Dw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhi-Jun You <hujy652@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Haobin Wu <853555@gmail.com>,
+	Christian Schoenebeck <linux_oss@crudebyte.com>,
+	Dominique Martinet <asmadeus@codewreck.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0057/1167] net: ethernet: mtk_wed: setup WDMA_RING_TX(0) for non-DBDC MT7986
-Date: Fri,  4 Dec 2026 18:51:24 +0900
-Message-ID: <20261204100703.567005880@linuxfoundation.org>
+Subject: [PATCH 6.6 0040/1167] 9p: skip intermediate directory entry name copy in p9dirent_read()
+Date: Fri,  4 Dec 2026 18:51:07 +0900
+Message-ID: <20261204100703.096583966@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,56 +69,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhi-Jun You <hujy652@gmail.com>
+From: Haobin Wu <853555@gmail.com>
 
-[ Upstream commit dd6efae5529107cc8db277eaeaff5c5f15e6bc15 ]
+[ Upstream commit 8bb0279930cc90975f03bad4d83282613e5f57fa ]
 
-WDMA_RING_TX(0) is required to set MTK_WED_WDMA_RING_TX for WED RX
-but on a non-DBDC MT7986 it is never setup because idx is 1.
+v9fs_dir_readdir_dotl() decodes each entry of a Rreaddir reply with
+p9dirent_read(), which parses it through p9pdu_readf("Qqbs"). The 's'
+conversion in p9pdu_vreadf() already allocates a NUL-terminated copy
+of the name from the wire buffer; p9dirent_read() then strscpy()s that
+copy into the fixed 256-byte p9_dirent::d_name and frees the original.
 
-Setting MTK_WED_WDMA_RING_TX with WDMA_RING_TX(1) is not feasible because
-WED still tries to send through WDMA_RING_TX(0). This is verified with
-register dump.
+The wire format carries the name length in 16 bits, so a name longer
+than 255 bytes is valid on the wire and may well be valid on the
+server's filesystem, but it makes strscpy() return -E2BIG.
+v9fs_dir_readdir_dotl() turns that into -EIO and aborts getdents64(),
+so every entry after the long one disappears from the listing.
 
-Fix this by calling mtk_wed_wdma_tx_ring_setup if wed is v2 and
-rx_ring[0] is not allocated and reset tx_wdma[0] if it's already
-allocated also add error messages and bail when mtk_wed_start fails.
+Drop the second copy: keep the string allocated by p9pdu_vreadf() in
+p9_dirent and let v9fs_dir_readdir_dotl(), its only user, free it once
+dir_emit() has consumed it. p9_dirent is a short-lived stack object, so
+the string's lifetime does not change.
 
-Fixes: 4c5de09eb0d0 ("net: ethernet: mtk_wed: add configure wed wo support")
-Signed-off-by: Zhi-Jun You <hujy652@gmail.com>
-Link: https://patch.msgid.link/20261026-wedfix-v6-4-a52f6b15d2fc@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Note that the VFS only rejects names of PATH_MAX bytes or more in
+verify_dirent_name(), so after this change a name between NAME_MAX and
+PATH_MAX is returned by getdents64() even though any later lookup on it
+fails with -ENAMETOOLONG. The next patch skips such entries.
+
+Fixes: 7751bdb3a095 ("9p: readdir implementation for 9p2000.L")
+Closes: https://github.com/microsoft/WSL/issues/41192
+Signed-off-by: Haobin Wu <853555@gmail.com>
+Reviewed-by: Christian Schoenebeck <linux_oss@crudebyte.com>
+Message-ID: <20260918024851.51229-2-853555@gmail.com>
+Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mediatek/mtk_wed.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ fs/9p/vfs_dir.c         |  6 +++++-
+ include/net/9p/client.h |  2 +-
+ net/9p/protocol.c       | 12 ++----------
+ 3 files changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethernet/mediatek/mtk_wed.c
-index 6f1033705bbcf..2f59ad04357a6 100644
---- a/drivers/net/ethernet/mediatek/mtk_wed.c
-+++ b/drivers/net/ethernet/mediatek/mtk_wed.c
-@@ -1466,7 +1466,20 @@ mtk_wed_start(struct mtk_wed_device *dev, u32 irq_mask)
- 
- 	for (i = 0; i < ARRAY_SIZE(dev->rx_wdma); i++)
- 		if (!dev->rx_wdma[i].desc)
--			mtk_wed_wdma_rx_ring_setup(dev, i, 16, false);
-+			if (mtk_wed_wdma_rx_ring_setup(dev, i, 16, false)) {
-+				dev_err(dev->hw->dev, "wdma rx ring %d setup failed\n", i);
-+				return;
+diff --git a/fs/9p/vfs_dir.c b/fs/9p/vfs_dir.c
+index 323f85352f6a4..733ec42258bc6 100644
+--- a/fs/9p/vfs_dir.c
++++ b/fs/9p/vfs_dir.c
+@@ -196,8 +196,12 @@ static int v9fs_dir_readdir_dotl(struct file *file, struct dir_context *ctx)
+ 			if (!dir_emit(ctx, curdirent.d_name,
+ 				      strlen(curdirent.d_name),
+ 				      QID2INO(&curdirent.qid),
+-				      curdirent.d_type))
++				      curdirent.d_type)) {
++				kfree(curdirent.d_name);
+ 				return 0;
 +			}
 +
-+	/*
-+	 * non-DBDC MT7986 allocates only rx_ring[1] and tx_wdma[1] during setup
-+	 * but tx_wdma[0] is also needed for WED to function.
-+	 */
-+	if (mtk_wed_is_v2(dev->hw) && !dev->rx_ring[0].desc)
-+		if (mtk_wed_wdma_tx_ring_setup(dev, 0, MTK_WED_WDMA_RING_SIZE, !!dev->tx_wdma[0].desc)) {
-+			dev_err(dev->hw->dev, "wdma tx ring 0 setup failed\n");
-+			return;
-+		}
++			kfree(curdirent.d_name);
  
- 	mtk_wed_hw_init(dev);
- 	mtk_wed_configure_irq(dev, irq_mask);
+ 			ctx->pos = curdirent.d_off;
+ 			rdir->head += err;
+diff --git a/include/net/9p/client.h b/include/net/9p/client.h
+index 78ebcf782ce57..d0fc8046cbaa5 100644
+--- a/include/net/9p/client.h
++++ b/include/net/9p/client.h
+@@ -172,7 +172,7 @@ struct p9_dirent {
+ 	struct p9_qid qid;
+ 	u64 d_off;
+ 	unsigned char d_type;
+-	char d_name[256];
++	char *d_name;
+ };
+ 
+ struct iov_iter;
+diff --git a/net/9p/protocol.c b/net/9p/protocol.c
+index 0e6603b1ec906..0a97b4de243ab 100644
+--- a/net/9p/protocol.c
++++ b/net/9p/protocol.c
+@@ -771,7 +771,7 @@ int p9dirent_read(struct p9_client *clnt, char *buf, int len,
+ {
+ 	struct p9_fcall fake_pdu;
+ 	int ret;
+-	char *nameptr;
++	char *nameptr = NULL;
+ 
+ 	fake_pdu.size = len;
+ 	fake_pdu.capacity = len;
+@@ -786,15 +786,7 @@ int p9dirent_read(struct p9_client *clnt, char *buf, int len,
+ 		return ret;
+ 	}
+ 
+-	ret = strscpy(dirent->d_name, nameptr, sizeof(dirent->d_name));
+-	if (ret < 0) {
+-		p9_debug(P9_DEBUG_ERROR,
+-			 "On the wire dirent name too long: %s\n",
+-			 nameptr);
+-		kfree(nameptr);
+-		return ret;
+-	}
+-	kfree(nameptr);
++	dirent->d_name = nameptr;
+ 
+ 	return fake_pdu.offset;
+ }
 -- 
 2.53.0
 
