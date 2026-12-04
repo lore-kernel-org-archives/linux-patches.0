@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389485;
-	b=dFAiWlx6XJdY7hbA6Ra68IKcJmALOP9OvBpZpXxG6M3TdgjyX3F1neHHc9fmJ9DFrl6q
-	 quq6wWgpjFN8nNJet7y2DGaU2wA7dV/LZGgWE/GHOG75R9K7kKZOwjXV0FqVkYHifwzgq
-	 GHv6z5RfYCjeXfVH1UlFMVxrAeZO0SbIyhAtZtGKhVWDzqoFIwGMv9b4v0gfEAPqGJ7Uh
-	 jSntIyuQv2fhO5ShVqkMErPBlyaGLsrqKdgks7b8EB0uCJvFt7lqwqPAyq1ArC4+Xsijp
-	 Vf5sqhliCEYwfUoqeRxJAhijZFiST6Vyv2JeDLCQDdZHJ8JMlKvKmvAtKpugjOvgY3A==
+	t=1796389488;
+	b=hVpaY2B8KoJGouuRnq4CFg3DjC1bApbI//3jrrTfAfVcJf+hNKPyMwlONNilz0bv62Of
+	 PoNjKLpYf+HIjMdgHDFl0/FCooi30ry4qmmtSyQxNUIgQaRHfUJJdH2wuZ6KZCh/pyeB8
+	 v78jCjQCGpFx289INJM64Wfva+11wr2+WWZn2Ztyb5Ze+Ij4rwor5qyme+70LlZqb41dG
+	 V2t2dAy2bdUluu4iBx9tmArTgZnRqTWAvLF2D/3njbwG57MHpN/u4s6SR5n/c2o5zYhhv
+	 SH7rsIR4I0RyZoDx0O6dx3SfduqXC1WgAIBTE43twywK4YAiA5TVgVdhukrYTlXQj0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389488;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GAQUT0lVKcSFOoTWbUPGksX0O7qP1Aong0G3R27QtWY=;
-	b=g7oA9r9SyfckoJ5K8kjvR6+57C3UC1NeizOo9kJPDGwapPRNZvSNHD7OZdoZaQyG5iYO
-	 YMhSOcC3q09l/8SctHvTXya226YKgpQSF6iaP0V6T7X8/+BynHI32NqCZvdfx5tR6r/da
-	 4OyWH0s5jrqnOyPQ/+0zkZnp9VhtV79wW3FDrl7mqq0/S+iVS5y6KHpf34+Gx57aol7N0
-	 X+4KQ7O95waIY68pDICUH4B7KeIi5poPTH1wX98VyGbLnCTP0g7cOvO/OD+Beq/ujLjAX
-	 rA0MtupMWn4ljZuYMg7fQva1/u9zYjnRWcg0DaSaXyi7Lsm/O9ql5tUti0HcU+Qm/DA==
+	bh=JmdMiybGFr0SUe+5MxhOT9VGFaHNLiwK8J+jlkMJvkQ=;
+	b=vwCKV3xuCBGP+ox39m4I/Gqdrt0NBDb4uWPCO2SQnncRy960eyV0lsjW1wd9Um9YunUO
+	 Amp+ajIG3GEy3MifU3sSA0Gd9DP1WtAjPTMF2Kzh3h+XD5wIW0fNoqMJCHovJDK5I+RHR
+	 SW82IzU8rheXYbM92AGa9tj6TtQzsc1sqitcqQC55r2+fBTtvRs5NcSL7HYks6mmLmDQM
+	 rFYd2/dwiRLTEHyfMO6ToFHrD2YQ9xBFcNrMmJhF4b9vkQTNblmFdoLD/tJPBC76Gs1kx
+	 9BBESwixX9/+KjSSpbqQcLiO5M78+eoKp3s9rFBTYVeor+FV74qYy6zcGZMS5PWUURw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JM+NYEFk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pug1JwqV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B7C606A332;
-	Fri,  4 Dec 2026 13:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C63606A322;
+	Fri,  4 Dec 2026 13:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JM+NYEFk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 822BF1F000C2;
-	Fri,  4 Dec 2026 13:04:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pug1JwqV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAB0C1F000CE;
+	Fri,  4 Dec 2026 13:04:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389484;
-	bh=GAQUT0lVKcSFOoTWbUPGksX0O7qP1Aong0G3R27QtWY=;
+	s=korg; t=1796389488;
+	bh=JmdMiybGFr0SUe+5MxhOT9VGFaHNLiwK8J+jlkMJvkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JM+NYEFkp9AKMirHQ8hKtRNU4j8gzbHEgwaI9Mr2gJBwIxHEgsbf/gtAI3wEM2GsC
-	 B1ptfTWPUm8sAI+sC9x6I7mfQQ7KRcUhzlUsiFqyqj8EtSACL2/biFEokVWSckNtSL
-	 bCuebxIjR2ncF+X4JRPpsRt6eSUBcDNMbrBFKJs8=
+	b=Pug1JwqVvShqKpVlY+0WOtg0j9ABWzq6FrYO3pYiAxqkTiJWX8jqWMEI6wa8SSIAJ
+	 2Xy85LuHiU/LsZxq0Y8fbtz6VdS0i8U1Gh5SV0GoBXk8dJyZQziILDW5XzLDCwC4ea
+	 /9sSfBt3p6KTxLeImVjMi2P5oyHnY/sgK3vIZ/qc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
 	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.1 1008/1059] nvmet-fc: reject duplicate queue IDs on Create Connection
-Date: Fri,  4 Dec 2026 19:08:59 +0900
-Message-ID: <20261204100710.094616740@linuxfoundation.org>
+Subject: [PATCH 6.1 1009/1059] nvmet-tcp: only wait for in-capsule data for inline SGLs
+Date: Fri,  4 Dec 2026 19:09:00 +0900
+Message-ID: <20261204100710.119868187@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,59 +69,112 @@ Content-Transfer-Encoding: 8bit
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 153eac284ebf68be74993643e9b2fe2f9b2b1d88 upstream.
+commit 9dac3b1aa2a99e126a5504b7f5bc781c8b2771e0 upstream.
 
-nvmet_fc_alloc_target_queue() stores the new queue with
+nvmet-tcp decides whether to wait for in-capsule data using only the
+write direction and SGL length.  A write using a transport SGL can fit
+within inline_data_size without carrying any in-capsule data.  The
+response path then withholds its R2T, leaving the command stuck.
 
-	WARN_ON(assoc->queues[qid]);
-	assoc->queues[qid] = queue;
+If request initialization fails, the same length-only test both
+withholds the error response and attempts to drain inline data that
+will never arrive.  This can also consume the following PDU as data
+or a digest.
 
-The queue ID comes straight from the Create Connection LS and is only
-checked against NVMET_NR_QUEUES.  A remote initiator can send a second
-Create Connection for a queue ID that already exists, or send queue ID 0
-which was already created as the admin queue by Create Association.  The
-WARN fires and the old pointer is overwritten: the old queue's base
-reference is never put, so its workqueue, nvmet_sq and nvmet_cq are
-never released.  For the admin queue this also leaves the controller
-reference unreachable from nvmet_fc_delete_target_assoc(), so the
-controller and its subsystem reference leak permanently.
+Require an offset data-block SGL in both checks.  Share a helper that
+only uses command and port fields, as the completion callback can run
+before nvmet_req_init() has finished.
 
-Publish the queue with cmpxchg() and destroy the newly created queue if
-the slot is already taken, returning the normal queue allocation error
-to the initiator.  This keeps the existing error path and makes both
-duplicate and admin queue IDs fail cleanly.
-
-Fixes: c53432030d86 ("nvme-fabrics: Add target support for FC transport")
+Fixes: bdaf13279192 ("nvmet-tcp: fix a segmentation fault during io parsing error")
+Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
 Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/fc.c |   13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/nvme/target/tcp.c |   42 +++++++++++++++++++++++++++++-------------
+ 1 file changed, 29 insertions(+), 13 deletions(-)
 
---- a/drivers/nvme/target/fc.c
-+++ b/drivers/nvme/target/fc.c
-@@ -822,8 +822,17 @@ nvmet_fc_alloc_target_queue(struct nvmet
- 	if (ret)
- 		goto out_fail_iodlist;
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -205,6 +205,30 @@ static inline bool nvmet_tcp_has_inline_
+ 		!cmd->rbytes_done;
+ }
  
--	WARN_ON(assoc->queues[qid]);
--	assoc->queues[qid] = queue;
-+	/*
-+	 * Publish the queue only if the slot is still free.  A Create
-+	 * Connection may arrive twice for the same queue ID, or with the
-+	 * admin queue ID that was created by Create Association; replacing
-+	 * the old pointer would leak that queue and its controller
-+	 * reference forever.
-+	 */
-+	if (cmpxchg(&assoc->queues[qid], NULL, queue)) {
-+		nvmet_sq_destroy(&queue->nvme_sq);
-+		goto out_fail_iodlist;
-+	}
++/*
++ * Check whether the SGL of @cmd carries in-capsule data that the host
++ * will send right after the command PDU.  Only the offset form of the
++ * data block descriptor is in-capsule; a regular transport SGL is
++ * fetched through an R2T instead.
++ */
++static inline bool nvmet_tcp_sgl_is_inline(struct nvmet_tcp_cmd *cmd)
++{
++	struct nvme_sgl_desc *sgl = &cmd->req.cmd->common.dptr.sgl;
++	u32 len = le32_to_cpu(sgl->length);
++
++	if (sgl->type != ((NVME_SGL_FMT_DATA_DESC << 4) |
++			  NVME_SGL_FMT_OFFSET))
++		return false;
++
++	if (!nvme_is_write(cmd->req.cmd))
++		return false;
++
++	if (!len)
++		return false;
++
++	return len <= cmd->req.port->inline_data_size;
++}
++
+ static inline struct nvmet_tcp_cmd *
+ nvmet_tcp_get_cmd(struct nvmet_tcp_queue *queue)
+ {
+@@ -567,25 +591,19 @@ static void nvmet_tcp_queue_response(str
+ 	struct nvmet_tcp_queue	*queue = cmd->queue;
+ 	enum nvmet_tcp_recv_state queue_state;
+ 	struct nvmet_tcp_cmd *queue_cmd;
+-	struct nvme_sgl_desc *sgl;
+-	u32 len;
  
- 	return queue;
+ 	/* Pairs with store_release in nvmet_prepare_receive_pdu() */
+ 	queue_state = smp_load_acquire(&queue->rcv_state);
+ 	queue_cmd = READ_ONCE(queue->cmd);
  
+ 	if (unlikely(cmd == queue_cmd)) {
+-		sgl = &cmd->req.cmd->common.dptr.sgl;
+-		len = le32_to_cpu(sgl->length);
+-
+ 		/*
+-		 * Wait for inline data before processing the response.
+-		 * Avoid using helpers, this might happen before
+-		 * nvmet_req_init is completed.
++		 * Wait for in-capsule data before processing the response.
++		 * This can happen before nvmet_req_init() has completed, so
++		 * only look at the SGL descriptor itself.
+ 		 */
+ 		if (queue_state == NVMET_TCP_RECV_PDU &&
+-		    len && len <= cmd->req.port->inline_data_size &&
+-		    nvme_is_write(cmd->req.cmd))
++		    nvmet_tcp_sgl_is_inline(cmd))
+ 			return;
+ 	}
+ 
+@@ -952,7 +970,6 @@ static int nvmet_tcp_handle_icreq(struct
+ static int nvmet_tcp_handle_req_failure(struct nvmet_tcp_queue *queue,
+ 		struct nvmet_tcp_cmd *cmd, struct nvmet_req *req)
+ {
+-	size_t data_len = le32_to_cpu(req->cmd->common.dptr.sgl.length);
+ 	int ret;
+ 
+ 	/*
+@@ -962,8 +979,7 @@ static int nvmet_tcp_handle_req_failure(
+ 	 * otherwise we will need to prepare a buffer and receive the
+ 	 * stale data before continuing forward.
+ 	 */
+-	if (!nvme_is_write(cmd->req.cmd) || !data_len ||
+-	    data_len > cmd->req.port->inline_data_size) {
++	if (!nvmet_tcp_sgl_is_inline(cmd)) {
+ 		nvmet_prepare_receive_pdu(queue);
+ 		return 0;
+ 	}
 
 
