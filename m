@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381814;
-	b=z5IzCKwPBwh/XdjsHQYAz4QLeWeeGoOp/j3l9R1SqqRKKpG3hE08AKgrQfsgq+UTXpHH
-	 xj3G0aWDgXmnKY9omGotiCezSP+f+WsOQeQALKnXePVxVmjvcczgOjSbeWhd7tfuiWcCL
-	 7nga8eEzIm2qswqcmnYtOSTvTMouVdE6kv3FufxOyQ3/Ed+Zc8zUzR3got7fa09JTYsAi
-	 rslumNINNOJzgV+w9zlRNNDAGCr6JxeO1qm2DcGsbmVytGukszgjjobOSbX7hnOBZM05V
-	 iquQNN/gzatggjoTqojTbrfbWXnUAxEdj45xC7UTRQoJfcvzbPA2T9AjcWT9QKCuI0g==
+	t=1796381817;
+	b=iuSNXPvr3euNBPbiZogeQCETjLL/EuM/2es9bq/2otlY7kme7NRM+x5v5bWhTG6j7kJw
+	 XUCtOAaxkWFDlZKDdjhHDB0LzM4KycnCvo6reT1C60DkcJRFpTfRL3HRZApX/dqzyUc0A
+	 eGv9EqmOylkGtInCWer+cohNMp2SMTMIaDY/OMWO9Nvfumei1luXzqunH7rtjf3sLH2bs
+	 bTm/9/JaGzwj0NR2MVzOq1Vwx6auQt8+q9z2oJl8jIMAal3f2WRGfY+BMwjcZeDdsMN5w
+	 FkVDsaLzaMCo02NQ42JwrLkIev0nvf3ksYAxC9QyizH5ppMc6V6ncORQhC+gTBAzB6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381817;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CXpB35x5f54hz5OwpBCBnHQktllSZyHSOSemSfaRd14=;
-	b=JXQQbMS+p+Jb4PYRP1oVQOum+gZosZxkVthx9GUsICK8eg4CXXmCkilxHbeLE+pHfVsJ
-	 vvhJwomEhSimXvMywPyvN1QqIr1uYAZSacANP70PJgfspTkR/smwaL8EE5l6Cd/gHbEXJ
-	 OV78nBTis4wU8kVq/5QlB4uWNuz+FbBu2QD3XE1ONe0aK9Y6VSCbhdKLsYn9vJW4ZeJhP
-	 IfQVbzHY1ufLVbzVVQ1qdMfBVX/hKX1aOhgTYhOy87Cx5MQWOUTuNQnPG7l8eR/3jTFS+
-	 K+2FcBmYNG5sS+YOnGnCY8Phq0zKrr5kkwNH4hS0tHebX9vN5Yz2dXJXbINSFfCEa+Q==
+	bh=U/bdUFaCoAC5eF9OTAzudu5wkk0kocup0jeiSfPM4ms=;
+	b=GDvJe0DHnEG5PQ3F6LLSda1yvEOXu8kcaxTOjq4aIlwxuYFPFCB4mluscAnwj0ArxzyF
+	 /rn3VtPjl+lLRzFQ50E4tZrn7yr9C7bRB/FUQpDttBvVkQfZVVRGPU92DuzGCKlYz6o50
+	 ww9L9ovz1lc1ss1pEBbXoQZawoBhNPcENXHCdUOo+ODBuM9fvvtdoIOoYsHORWYJ90Lz2
+	 wpXiAettEgcYkdYfb9rc/M4DTUo+cThzQLrcmOr5fJtwgTSq+nzpt7FtGPTcfBc6Lz+us
+	 D16Kl15SNSBR+OZzCwH3yjyNsC2bQffJMCkEtUNL3Wi7zIVfvfFnJiWwVT/VxEqVIBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C6iWB6LO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eq99pVL3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBC3606A322;
-	Fri,  4 Dec 2026 10:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45C1606A322;
+	Fri,  4 Dec 2026 10:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C6iWB6LO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13B121F00933;
-	Fri,  4 Dec 2026 10:56:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eq99pVL3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0811F000C2;
+	Fri,  4 Dec 2026 10:56:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381814;
-	bh=CXpB35x5f54hz5OwpBCBnHQktllSZyHSOSemSfaRd14=;
+	s=korg; t=1796381816;
+	bh=U/bdUFaCoAC5eF9OTAzudu5wkk0kocup0jeiSfPM4ms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C6iWB6LOm6fwPJ0wOyVc+2Hk5Wi4xCZNVD26+3h51Im5G+/B9IyF8aZbikllmYxCC
-	 91iSmSRYLXcnFaTh9aFZ3oQcncIlQsnwIT9BeiG//FKx8XmGcd/XVMWHHRuCon57jc
-	 KAo5CLsRY3u/bSzCVzQ1fBFbEyfIfaOAPd+adAAM=
+	b=Eq99pVL3hZTh/kZkLNJjkOpfVn8tnwFwSDgufjwJ4yG/9bCOzWuUDgqLZyoYmNPBl
+	 FVxKcV0urvEZLEBhTaHbAx4gBZsvBW+LvAudRgFiNjqJbyAF4gMpCvVb+eOEpv99jA
+	 +c1CI22ZY6/YbABf9WUdn9Cyxs6YxWJg61ERHJeY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Kyle Mahlkuch <kmahlkuc@linux.ibm.com>,
+	Hannes Reinecke <hare@kernel.org>,
+	Paul Ely <pely@broadcom.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 183/703] net: bcm4908_enet: fix the TX ring wrap
-Date: Fri,  4 Dec 2026 19:01:22 +0900
-Message-ID: <20261204100632.734562244@linuxfoundation.org>
+Subject: [PATCH 6.18 145/703] scsi: lpfc: Fix race conditions in ELS retry handling
+Date: Fri,  4 Dec 2026 19:00:44 +0900
+Message-ID: <20261204100631.749124635@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,181 +70,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Kyle Mahlkuch <kmahlkuc@linux.ibm.com>
 
-[ Upstream commit 4f8b1a7cf7548ebefae959486c3acc33799d1116 ]
+[ Upstream commit 7470a1f2a84d68d177560b78388e640771b6b94a ]
 
-start_xmit() wraps write_idx at length - 1 and sets WRAP on the
-descriptor at length - 2, while poll_tx() wraps read_idx at length,
-and the free descriptor count is taken from length. With read_idx at 0
-and write_idx at length - 2 the count comes out as 2, the frame is
-queued and write_idx wraps to 0 == read_idx: a full ring looks empty.
-The following frames overwrite slots whose skbs were never unmapped
-or freed, their bytes stay in BQL, and the queue stops for good with
-nothing left to wake it.
+This patch addresses a race condition in the lpfc driver's ELS retry event
+handling that can lead to a use-after-free in the
+lpfc_cancel_retry_delay_tmo(), where the NLP_DELAY_TMO flag is cleared
+before acquiring the lock to check if the retry event is queued. This
+creates a window where the timer can be rescheduled and fire, causing both
+the cancel path and the worker thread to release the same reference,
+resulting in a double-put and use-after-free.
 
-On a TP-Link Archer AX6000 this stopped everything the CPU sent to the
-switch under sustained TX load (about 1.3 Gbit/s through the switch's
-CPU port): tx_packets froze, nothing was logged, and BQL showed about
-185 KB in flight against a limit of about 10 KB.
+Moved capture ndlp and clear evt_arg1 under hbalock while dequeuing
+LPFC_EVT_ELS_RETRY in lpfc_work_list_done().
 
-The same mismatch also lets poll_tx() step onto slot length - 1, which
-start_xmit() never fills: once per lap it completes that slot,
-unmapping address 0 with length 0 and counting a packet that was never
-sent. That one is from reading the code.
-
-Use every descriptor, with WRAP on the last one, wrap both indexes at
-length and keep one descriptor free, so that read_idx == write_idx can
-only mean an empty ring. Stop and wake the queue with the
-netdev_queues.h helpers: start_xmit() stops it when the ring is full,
-also when it finds the ring full on entry, and poll_tx() wakes it once
-there is room again.
-
-Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-2-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Kyle Mahlkuch <kmahlkuc@linux.ibm.com>
+Fixes: e47c9093531d ("[SCSI] lpfc 8.2.5 : Correct ndlp referencing issues")
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Paul Ely <pely@broadcom.com>
+Link: https://patch.msgid.link/dcea48dd-f76c-4bb0-9275-c12ef9bd78a2@linux.ibm.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 57 ++++++++++++--------
- 1 file changed, 35 insertions(+), 22 deletions(-)
+ drivers/scsi/lpfc/lpfc_els.c     | 29 +++++++++++++++++++++++------
+ drivers/scsi/lpfc/lpfc_hbadisc.c | 11 ++++++++++-
+ 2 files changed, 33 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index 203e8d0dd04b8..1d5327daabc14 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -13,6 +13,7 @@
- #include <linux/platform_device.h>
- #include <linux/slab.h>
- #include <linux/string.h>
-+#include <net/netdev_queues.h>
- 
- #include "bcm4908_enet.h"
- #include "unimac.h"
-@@ -518,30 +519,34 @@ static int bcm4908_enet_stop(struct net_device *netdev)
- 	return 0;
- }
- 
-+/* One descriptor always stays unused, so read_idx == write_idx can only
-+ * mean an empty ring
-+ */
-+static int bcm4908_enet_tx_free_descs(struct bcm4908_enet_dma_ring *ring)
-+{
-+	int free = READ_ONCE(ring->read_idx) - READ_ONCE(ring->write_idx) - 1;
-+
-+	return free < 0 ? free + ring->length : free;
-+}
-+
- static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_device *netdev)
+diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+index c08237f04bce2..7d16b3295d4fa 100644
+--- a/drivers/scsi/lpfc/lpfc_els.c
++++ b/drivers/scsi/lpfc/lpfc_els.c
+@@ -4351,18 +4351,35 @@ lpfc_issue_els_edc(struct lpfc_vport *vport, uint8_t retry)
+ void
+ lpfc_cancel_retry_delay_tmo(struct lpfc_vport *vport, struct lpfc_nodelist *nlp)
  {
-+	struct netdev_queue *txq = netdev_get_tx_queue(netdev, 0);
- 	struct bcm4908_enet *enet = netdev_priv(netdev);
- 	struct bcm4908_enet_dma_ring *ring = &enet->tx_ring;
- 	struct bcm4908_enet_dma_ring_slot *slot;
- 	struct device *dev = enet->dev;
- 	struct bcm4908_enet_dma_ring_bd *buf_desc;
--	int free_buf_descs;
- 	u32 tmp;
+-	struct lpfc_work_evt *evtp;
++	struct lpfc_hba *phba = vport->phba;
++	struct lpfc_work_evt *evtp = &nlp->els_retry_evt;
++	struct lpfc_nodelist *arg_ndlp = NULL;
++	unsigned long flags;
  
- 	/* Free transmitted skbs */
- 	if (enet->irq_tx < 0 &&
--	    !(le32_to_cpu(ring->buf_desc[ring->read_idx].ctl) & DMA_CTL_STATUS_OWN))
-+	    !(le32_to_cpu(ring->buf_desc[READ_ONCE(ring->read_idx)].ctl) &
-+	      DMA_CTL_STATUS_OWN))
- 		napi_schedule(&enet->tx_ring.napi);
- 
--	/* Don't use the last empty buf descriptor */
--	if (ring->read_idx <= ring->write_idx)
--		free_buf_descs = ring->read_idx - ring->write_idx + ring->length;
--	else
--		free_buf_descs = ring->read_idx - ring->write_idx;
--	if (free_buf_descs < 2) {
--		netif_stop_queue(netdev);
-+	if (!netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1))
- 		return NETDEV_TX_BUSY;
--	}
- 
- 	/* Hardware removes OWN bit after sending data */
- 	buf_desc = &ring->buf_desc[ring->write_idx];
-@@ -562,7 +567,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 	tmp |= DMA_CTL_STATUS_SOP;
- 	tmp |= DMA_CTL_STATUS_EOP;
- 	tmp |= DMA_CTL_STATUS_APPEND_CRC;
--	if (ring->write_idx + 1 == ring->length - 1)
-+	if (ring->write_idx == ring->length - 1)
- 		tmp |= DMA_CTL_STATUS_WRAP;
- 
- 	netdev_sent_queue(enet->netdev, skb->len);
-@@ -572,8 +577,13 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 
- 	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
- 
--	if (++ring->write_idx == ring->length - 1)
--		ring->write_idx = 0;
-+	if (ring->write_idx == ring->length - 1)
-+		WRITE_ONCE(ring->write_idx, 0);
-+	else
-+		WRITE_ONCE(ring->write_idx, ring->write_idx + 1);
+ 	if (!test_and_clear_bit(NLP_DELAY_TMO, &nlp->nlp_flag))
+ 		return;
+ 	timer_delete_sync(&nlp->nlp_delayfunc);
+ 	nlp->nlp_last_elscmd = 0;
+-	if (!list_empty(&nlp->els_retry_evt.evt_listp)) {
+-		list_del_init(&nlp->els_retry_evt.evt_listp);
+-		/* Decrement nlp reference count held for the delayed retry */
+-		evtp = &nlp->els_retry_evt;
+-		lpfc_nlp_put((struct lpfc_nodelist *)evtp->evt_arg1);
 +
-+	/* poll_tx() wakes the queue once there is room again */
-+	netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1);
- 
- 	return NETDEV_TX_OK;
- }
-@@ -652,17 +662,19 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
- {
- 	struct bcm4908_enet_dma_ring *tx_ring = container_of(napi, struct bcm4908_enet_dma_ring, napi);
- 	struct bcm4908_enet *enet = container_of(tx_ring, struct bcm4908_enet, tx_ring);
-+	struct netdev_queue *txq = netdev_get_tx_queue(enet->netdev, 0);
- 	struct bcm4908_enet_dma_ring_bd *buf_desc;
- 	struct bcm4908_enet_dma_ring_slot *slot;
- 	struct device *dev = enet->dev;
-+	int read_idx = tx_ring->read_idx;
- 	unsigned int bytes = 0;
- 	int handled = 0;
- 
--	while (handled < weight && tx_ring->read_idx != tx_ring->write_idx) {
--		buf_desc = &tx_ring->buf_desc[tx_ring->read_idx];
-+	while (handled < weight && read_idx != READ_ONCE(tx_ring->write_idx)) {
-+		buf_desc = &tx_ring->buf_desc[read_idx];
- 		if (le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)
- 			break;
--		slot = &tx_ring->slots[tx_ring->read_idx];
-+		slot = &tx_ring->slots[read_idx];
- 
- 		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_TO_DEVICE);
- 		dev_kfree_skb(slot->skb);
-@@ -670,22 +682,23 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
- 		handled++;
- 		bytes += slot->len;
- 
--		if (++tx_ring->read_idx == tx_ring->length)
--			tx_ring->read_idx = 0;
-+		if (++read_idx == tx_ring->length)
-+			read_idx = 0;
++	/*
++	 * If retry event is queued, remove it under lock and consume
++	 * its payload to prevent double-put. The event holds a reference
++	 * to the nodelist that must be released exactly once.
++	 */
++	spin_lock_irqsave(&phba->hbalock, flags);
++	if (!list_empty(&evtp->evt_listp)) {
++		list_del_init(&evtp->evt_listp);
++		/* Take local copy and clear to prevent reuse */
++		arg_ndlp = (struct lpfc_nodelist *)evtp->evt_arg1;
++		evtp->evt_arg1 = NULL;
++		smp_wmb(); /* Ensure NULL visible before unlock */
  	}
-+	WRITE_ONCE(tx_ring->read_idx, read_idx);
- 
--	netdev_completed_queue(enet->netdev, handled, bytes);
- 	enet->netdev->stats.tx_packets += handled;
- 	enet->netdev->stats.tx_bytes += bytes;
- 
-+	/* Reports to BQL, and wakes the queue if start_xmit() stopped it */
-+	netif_txq_completed_wake(txq, handled, bytes,
-+				 bcm4908_enet_tx_free_descs(tx_ring), 1);
++	spin_unlock_irqrestore(&phba->hbalock, flags);
 +
- 	if (handled < weight) {
- 		napi_complete_done(napi, handled);
- 		bcm4908_enet_dma_ring_intrs_on(enet, tx_ring);
- 	}
- 
--	if (netif_queue_stopped(enet->netdev))
--		netif_wake_queue(enet->netdev);
--
- 	return handled;
- }
- 
++	/* Drop the event-held reference outside the lock */
++	if (arg_ndlp)
++		lpfc_nlp_put(arg_ndlp);
++
+ 	if (test_and_clear_bit(NLP_NPR_2B_DISC, &nlp->nlp_flag)) {
+ 		if (vport->num_disc_nodes) {
+ 			if (vport->port_state < LPFC_VPORT_READY) {
+diff --git a/drivers/scsi/lpfc/lpfc_hbadisc.c b/drivers/scsi/lpfc/lpfc_hbadisc.c
+index 717ae56c8e4bd..fd01c2a0a4c0f 100644
+--- a/drivers/scsi/lpfc/lpfc_hbadisc.c
++++ b/drivers/scsi/lpfc/lpfc_hbadisc.c
+@@ -842,12 +842,21 @@ lpfc_work_list_done(struct lpfc_hba *phba)
+ 	while (!list_empty(&phba->work_list)) {
+ 		list_remove_head((&phba->work_list), evtp, typeof(*evtp),
+ 				 evt_listp);
++		/*
++		 * The ELS retry event can be requeued by lpfc_els_retry_delay()
++		 * as soon as hbalock is dropped. Consume the payload within the
++		 * hbalock to prevent reuse or double-put.
++		 */
++		if (evtp->evt == LPFC_EVT_ELS_RETRY) {
++			ndlp = (struct lpfc_nodelist *)(evtp->evt_arg1);
++			evtp->evt_arg1 = NULL;
++		}
+ 		spin_unlock_irq(&phba->hbalock);
+ 		hba_pci_err = test_bit(HBA_PCI_ERR, &phba->bit_flags);
+ 		free_evt = 1;
+ 		switch (evtp->evt) {
+ 		case LPFC_EVT_ELS_RETRY:
+-			ndlp = (struct lpfc_nodelist *) (evtp->evt_arg1);
++			/* ndlp was already captured under hbalock */
+ 			if (!hba_pci_err) {
+ 				lpfc_els_retry_delay_handler(ndlp);
+ 				free_evt = 0; /* evt is part of ndlp */
 -- 
 2.53.0
 
