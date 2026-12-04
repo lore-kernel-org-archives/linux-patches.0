@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387499;
-	b=erx7x6aV9g674rDPEQiB63OoEj++yNOSq3R6bXyDcE3f5uznHH2rTi9NRAI3qjA3SHJ9
-	 7r+iQJc8SFYwc76WvG+MmN/bZmypK6ppXAY521yIzQ+4jcjS6eVQjog7s93Q96eVj5mfF
-	 rJDdrmi/RnN/ydH//4DoS2dT+Asx+uR5BpJemHBJveULjcwDN2DBWuAtWtVeKuwmagp1g
-	 LSh+Qe5apK5s4zV2UsLeUJ7h1cHIM3IWvT2sVdZBAfSt7b92mXWUqP/he5d8qdUzuw+Rt
-	 xYFpegdcTZEnmVDHNbub7p7d50e5m44WgWEWgzarpz5EOZVppiaGjJIx7Sx5J/ZkM1g==
+	t=1796387501;
+	b=pg3IsHmPfFF/u3nYPUZIDCQcT0fzOI33Tgyvx+K4OGY+YXX7egx2wBqCV26dD/Zj4Hov
+	 MDW1W8DTjEMatZEgwKIWGf60WvWY2z3tWYbVD+sxQf6xbxvvNMpNTD9U4K13YLruQAuzs
+	 Ocrj8BHwNDBKpTlCA8k3VCS2xO0yEVYgPN09u8e7bqXV26eJqv798YgnRiSa2uQsxcXLQ
+	 Mt0XS1xzWtgzkvArOBHrNP813oDpl7rrC5Iu7ShBO1oXptH99LmtCbaiGBnLB6ssfCNvw
+	 lf5lmC0en/+yChRWszZJ6rudLTW7ZAf4jAybqClCrAYJxXgJgWmfMhtneHD/CGpP7lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387501;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iyEwy7yBupNS7EzRWewPOCxYHs1ATxqKwjFJymKVV5U=;
-	b=J+9ifsz55x1uCP72dmo8aM8OpG4l59tafaPZGvCwQ1THes6zO42IE5oaaiNfKWGd5yq5
-	 7YS6ffbbCRQ5cVVbEfcTRtry5vXLLo0R7+JlFl+PkCZainJa85h/+FHudyFXycOmYcXwC
-	 Oi5N6XNiCeydt5tNd9Y7imK0LUI6V1KRnZ2c+5Jcr59rzyr2Ct3LEJEtoCOns4gSeBE0X
-	 sI+7qBvw59OuswMVr9ho+3khEY4Cur+MiwIiEyNqk3WyFllW91qUQKG3H/RrIeHV5aYC6
-	 BDdPVnftjrVGTWO/5aQHO/4wPMigt9UKlrgME+yEGPm0AlX/u7C2jJf9nfZeUWczK2Q==
+	bh=q/W3Th3dQD+7ttO1Wl5+SlsfSKqZJoIUX1aHLHYdPWc=;
+	b=IVtbT3Eyy+2pX2bT0EHCikKJj3pF+e+vU9Dr0lXqIjfiI7nDBkZ6LrhDECF4bE5TiJAI
+	 wUk/r0BRPUsG3lePLGM8+DNRcOsdCgG2WE11BCkd5DBm0KzJ48iEFBidPtSixtDISFsa6
+	 8gJ/1/oWIb5rS6GfaCAZIhCitHlGruzX3fDie9X54RDL8FDT/kB6IvK1iQIRSQdsm5sbj
+	 iRN91nLQ8ny8QGcOpcXjhCwRPCNoySlgzs8c7a9UjSEEwo71hS/mna7uOcdPLzBO6V0oq
+	 zRXb7TNRa4VxZXuDEj9cd2fkLlO5haohQHQcXfw4dJff+Ms1WzWF+hmsCeE9keEtOYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zsF/Pbrj";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c+XEFlXz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E05606A32C;
-	Fri,  4 Dec 2026 12:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD06D606A334;
+	Fri,  4 Dec 2026 12:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zsF/Pbrj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A3C1F000C2;
-	Fri,  4 Dec 2026 12:31:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c+XEFlXz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0AE1F00933;
+	Fri,  4 Dec 2026 12:31:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387499;
-	bh=iyEwy7yBupNS7EzRWewPOCxYHs1ATxqKwjFJymKVV5U=;
+	s=korg; t=1796387501;
+	bh=q/W3Th3dQD+7ttO1Wl5+SlsfSKqZJoIUX1aHLHYdPWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zsF/PbrjHoHPPvyf12uuyCG5Fdaup5rkWgUNy1/dAufPTRP7D4w/O6Arl0OGX5n7p
-	 iLgXOepS7/xBsZOUlcRhegX71/Dhw9ULMYgvQTWwYZbkm5CEIdnwcNSGRP9XD8tP8f
-	 ln18FbQ7h3S/SIpRAcu9u2dgNxzrLxc33f714RWM=
+	b=c+XEFlXzAuE7ATWQm5TXAFf421MkNafW98ATs2tK1PBhbzs7upOUBIN/hD+baEwan
+	 /1zChRM3Mul6lPcQ04ZQzBY4CzqNzO1ikxkNEx8+O7oiwM1VzHAm85A7keufUn5zv8
+	 kPoaZa3kYhz5+UDZXre3mk59B2sg140d7nvWeiOc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Bean Huo <beanhuo@micron.com>,
+	Peter Wang <peter.wang@mediatek.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0269/1059] ACPI: glue: Carry out companion lookup under bus_type_sem
-Date: Fri,  4 Dec 2026 18:56:40 +0900
-Message-ID: <20261204100651.243142254@linuxfoundation.org>
+Subject: [PATCH 6.1 0234/1059] scsi: ufs: bsg: Complete the job on error
+Date: Fri,  4 Dec 2026 18:56:05 +0900
+Message-ID: <20261204100650.333450604@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,131 +71,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-[ Upstream commit c94619c8a5b5d3b980433d247ac87a2d1c827cb6 ]
+[ Upstream commit cc0ce3fe8fac073ecded4f32c8ee5b89da1397e8 ]
 
-When acpi_device_notify() looks up an ACPI companion for the given
-device, it invokes callbacks from struct acpi_bus_type() without
-synchronization which may lead to a use-after-free if the driver
-module containing those callbacks is unloaded at the same time.
+When ufs_bsg_request() fails, it returns a non-zero status without calling
+bsg_job_done(). bsg_queue_rq() then ends the request with BLK_STS_IOERR
+without running bsg_complete(), leaking the job's device reference and
+mapped scatterlists.
 
-Address this by holding bus_type_sem throughout the entire ACPI
-companion lookup and the execution of the .setup() callback in
-struct acpi_bus_type (if present) instead of dropping the semaphore
-(prematurely) after finding a matching struct acpi_bus_type.
+Always complete the job via bsg_job_done() and return 0, matching other BSG
+transports. Requests failing with a negative errno now return it from SG_IO
+with the 4-byte result in the reply, while positive status codes still
+return 0 from SG_IO with the reply header.
 
-For this purpose, rename acpi_get_bus_type() to acpi_companion_lookup(),
-make it return a struct acpi_device pointer, and move the relevant code
-from acpi_device_notify() to it.
-
-Also notice that the only case in which the .bind() callback from an
-ACPI scan handler may need to be invoked is when the given device is
-a platform one, so adjust acpi_device_notify() accordingly and drop
-the "done" label that is not used any more from it.
-
-Fixes: 2ef5236660b6 ("ACPI: glue: Look for ACPI bus type only if ACPI companion is not known")
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Link: https://patch.msgid.link/3089807.e9J7NaK4W3@rafael.j.wysocki
+Fixes: b13a3539eb2a ("scsi: ufs-bsg: complete ufs-bsg job only if no error")
+Cc: stable@vger.kernel.org
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Reviewed-by: Bean Huo <beanhuo@micron.com>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20261015001855.3450573-2-stanleyjhu@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ sashal: Replaced the RPMB-dependent reply_len ternary with sizeof(struct ufs_bsg_reply), used desc_buff instead of buff, and dropped the old unconditional reply_len assignment. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/acpi/glue.c | 61 +++++++++++++++++++++------------------------
- 1 file changed, 29 insertions(+), 32 deletions(-)
+ drivers/ufs/core/ufs_bsg.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/acpi/glue.c b/drivers/acpi/glue.c
-index c01ebf20a9318..e2a40847d24b6 100644
---- a/drivers/acpi/glue.c
-+++ b/drivers/acpi/glue.c
-@@ -59,19 +59,34 @@ int unregister_acpi_bus_type(struct acpi_bus_type *type)
- }
- EXPORT_SYMBOL_GPL(unregister_acpi_bus_type);
+diff --git a/drivers/ufs/core/ufs_bsg.c b/drivers/ufs/core/ufs_bsg.c
+index 89cb6825dd531..f09ebdfe711e7 100644
+--- a/drivers/ufs/core/ufs_bsg.c
++++ b/drivers/ufs/core/ufs_bsg.c
+@@ -163,12 +163,11 @@ static int ufs_bsg_request(struct bsg_job *job)
  
--static struct acpi_bus_type *acpi_get_bus_type(struct device *dev)
-+static struct acpi_device *acpi_companion_lookup(struct device *dev)
- {
--	struct acpi_bus_type *tmp, *ret = NULL;
-+	struct acpi_bus_type *type;
+ out:
+ 	bsg_reply->result = ret;
+-	job->reply_len = sizeof(struct ufs_bsg_reply);
+-	/* complete the job here only if no error */
+ 	if (ret == 0)
+-		bsg_job_done(job, ret, bsg_reply->reply_payload_rcv_len);
++		job->reply_len = sizeof(struct ufs_bsg_reply);
++	bsg_job_done(job, ret, bsg_reply->reply_payload_rcv_len);
  
--	down_read(&bus_type_sem);
--	list_for_each_entry(tmp, &bus_type_list, list) {
--		if (tmp->match(dev)) {
--			ret = tmp;
--			break;
-+	guard(rwsem_read)(&bus_type_sem);
-+
-+	list_for_each_entry(type, &bus_type_list, list) {
-+		struct acpi_device *adev;
-+
-+		if (!type->match(dev))
-+			continue;
-+
-+		adev = type->find_companion(dev);
-+		if (!adev) {
-+			dev_dbg(dev, "ACPI companion not found\n");
-+			return NULL;
- 		}
-+		if (acpi_bind_one(dev, adev)) {
-+			dev_dbg(dev, "Binding to ACPI companion failed\n");
-+			return NULL;
-+		}
-+		if (type->setup)
-+			type->setup(dev);
-+
-+		return adev;
- 	}
--	up_read(&bus_type_sem);
 -	return ret;
-+
-+	return NULL;
++	return 0;
  }
  
- #define FIND_CHILD_MIN_SCORE	1
-@@ -362,40 +377,22 @@ void acpi_device_notify(struct device *dev)
- 
- 	ret = acpi_bind_one(dev, NULL);
- 	if (ret) {
--		struct acpi_bus_type *type = acpi_get_bus_type(dev);
--
--		if (!type)
-+		adev = acpi_companion_lookup(dev);
-+		if (!adev)
- 			return;
--
--		adev = type->find_companion(dev);
--		if (!adev) {
--			dev_dbg(dev, "ACPI companion not found\n");
--			return;
--		}
--		ret = acpi_bind_one(dev, adev);
--		if (ret) {
--			dev_dbg(dev, "Binding to ACPI companion failed\n");
--			return;
--		}
--		if (type->setup) {
--			type->setup(dev);
--			goto done;
--		}
- 	} else {
- 		adev = ACPI_COMPANION(dev);
- 
- 		if (dev_is_pci(dev)) {
- 			pci_acpi_setup(dev, adev);
--			goto done;
- 		} else if (dev_is_platform(dev)) {
- 			acpi_configure_pmsi_domain(dev);
-+
-+			if (adev->handler && adev->handler->bind)
-+				adev->handler->bind(dev);
- 		}
- 	}
- 
--	if (adev->handler && adev->handler->bind)
--		adev->handler->bind(dev);
--
--done:
- 	dev_dbg(dev, "Bound to ACPI device %s\n", acpi_dev_name(adev));
- }
- 
+ /**
 -- 
 2.53.0
 
