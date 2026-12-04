@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382180;
-	b=R4xR308n/jBQPn0mG1CtsgQRsrNzLj8Vhg0y1cyN9aRQBMgoKVO3JzR8l4wwihu4No9f
-	 Ff1A+tGaZlsnG0pmYoF3rmCmR7xIWl0LzM0dDDlESMv1bca6IZLFSad25XWqkjfS5gweO
-	 lewyQceoEoOt4cB/cH1WmS/6MiVTIk4YfpvczTWaOIuDtOnemkw3L3F9fmBU6h1rGlZ+8
-	 0WSexYJet+G2uh3O9AxULp3tZ8CjgdfbhzpUS7RSoawYiHwkPwQ5EqV2/uEGF56qmuS3x
-	 c8O79f1vil1ufL38q/FtOCt/X6rS8pYq3h6ILZGlxGOGYb8OUqA1QrkdPI4AmZIG19Q==
+	t=1796382182;
+	b=zEZ1DoVupFz8k8Il0JO56nRIQ1v/FfVTQ0T70Lve9p2Ln77Fy+QKJjRhjoLWN5Ro8+m6
+	 M8y4rZxWyesCSZCIcWJ8zi21c0x1cE0EIllr7Z8F3s0GXchhv3JI1SrywkF62mH+qHCC4
+	 7MutnPHlJg+npn1lSgqHhH7oFluN9ElNp1Swr679dXKHizmiDxJm1Xs4wZvPNHBXuFg48
+	 WYItSJOPop6An2o0CaaN8Urg/GniqnpbqTsnTYK5QRMWMtzdmDh5FH2JRMf/CMrEJ7lnX
+	 Bj2STPIpLQuolZJK5p0X2ep4LglmPlbNkxO/BhgLX0TwYHS71J76XDaopTdoFLaeOLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382182;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HqhhsV3haJyG/o/S83hBOi0a2bvzrXc+zh0f8W+pR98=;
-	b=r+E8CBW3nTpdlmdNd27U7Zd6pbwZWFjmSKMEkj2AoFsrcV+Duoz9kFQxqradb/kmbVzG
-	 POoPiiVcQuJ90q8wCs2r04t0TmQbezGTHlldprfyiH42ZBPneGZYoZ2I8dAITX9g5S0BR
-	 le3NdNNeVmvLLXJIQEKdx0QLnvxhcWiuFGys61prd81ra7t2MQpedtQwdOzyKqAXyq5oK
-	 ZYM4m0D/3Rrz3vnCmsbW2mi4+Fk17HG6QlQQrMUx/Bm2QPlG1/+FKZGJ6SUkJ1anWljC0
-	 9r/aYMg6Vqs0k1PGjwHsbQwzPnPWK94OFNWJcqq42/t0fa5H66sNO+kO6ozKWNzqqQg==
+	bh=CG/DEcRfquc77YE8/44hhV5x9AbNq/4rGXzJN9CAL2I=;
+	b=WZ4yPzh3rH5Vb+887ZNcqvQQpW6f3zjVLP7nbJIPtw5nLANDl6IJMZY4DRGjZHkUa9d9
+	 CrXQJKu4vSisSWYXXjzaTORFZhLtX3cRmTcD11FwI74/6gTMlHtMkgl7A9e6aHU+3PSwo
+	 9WyZrVTA5k5K4JFyCDggYa2XcWZ2i3asH2MNn6u/n8E6DeSSY+yE6zY8YkaVeDt0Vc8Dz
+	 4tUaKJPmXyhKRUAHCcX66MJmlvPfSj2OCO0mvhzSNG/3ByLmWIemZV5+2gwFsfIZI8TbC
+	 jhXYVcNbnDJKF2puPaBjPr1wp+1gJ1c3Ir2v5eESY2dJUzesL6kZVqwYYhSiL2lZKzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ewQ14tYg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EYSVyqzg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21212606A322;
-	Fri,  4 Dec 2026 11:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E2F606A322;
+	Fri,  4 Dec 2026 11:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ewQ14tYg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ACB11F000C2;
-	Fri,  4 Dec 2026 11:02:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EYSVyqzg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11791F00897;
+	Fri,  4 Dec 2026 11:03:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382180;
-	bh=HqhhsV3haJyG/o/S83hBOi0a2bvzrXc+zh0f8W+pR98=;
+	s=korg; t=1796382182;
+	bh=CG/DEcRfquc77YE8/44hhV5x9AbNq/4rGXzJN9CAL2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ewQ14tYgm+tIodIihE799S0JjS8F58AKDLvWYyfwkcXP/ylhXJFWtjGOYnCiWqUiN
-	 bPl4ck3Err1ZFevmC0MwUo+k6zdVtc/sMyhDqi55kaQZJ2JrkG1G9hE0JyiGLohvEF
-	 AO4x/EX/7ScNOD73g10hy6p+wPwoosN4Vdlsdfzg=
+	b=EYSVyqzgCap5yMGKD4C7+XlaX2jQD40qEfCW578Gh9N1EdL9iOBrSdMSJ9OFz9ZNt
+	 mSTr9ISVht16JWRnVISZM2TFgs2mIoInHV0BGUNEji5RgkuUhQkbVcVnj2h68AHGsc
+	 1OlTzGia18mEHCkjzOKRQFfbCpKHSyrAHD4bOZlE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	John Williams <porschemad911@gmail.com>,
-	Shigeaki Asai <y-asai.0816@docomonet.jp>,
-	Neil Armstrong <neil.armstrong@linaro.org>
-Subject: [PATCH 6.18 343/703] drm/meson: encoder_dsi: load ENCL gamma table while ENCL is disabled
-Date: Fri,  4 Dec 2026 19:04:02 +0900
-Message-ID: <20261204100636.912316451@linuxfoundation.org>
+	Ruben Wauters <rubenru09@aol.com>,
+	Lyude Paul <lyude@redhat.com>,
+	Dave Airlie <airlied@redhat.com>
+Subject: [PATCH 6.18 344/703] drm/nouveau/disp: Set drm_mode_config_funcs.atomic_(check|commit) (attempt 2)
+Date: Fri,  4 Dec 2026 19:04:03 +0900
+Message-ID: <20261204100636.937385829@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,64 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
+From: Dave Airlie <airlied@redhat.com>
 
-commit 0cb7f6d9e4b1d0a411b628ccf78695ad41c66570 upstream.
+commit ed7fb901fce31588bd12ab95adc36ebcb51bc8ea upstream.
 
-meson_encoder_dsi_atomic_enable() programmed the ENCL gamma LUT right
-after meson_venc_mipi_dsi_mode_set(), i.e. while the ENCL timing
-generator was already running (ENCL_VIDEO_EN=1). Writing the LUT
-during active video stalls the hardware: L_GAMMA_CNTL_PORT
-WR_RDY/ADR_RDY deassert and the ENCL line counter (ENCL_INFO_READ)
-freezes, so every remaining write times out (~8s total at boot) and
-the panel ends up with a corrupted gamma table (wrong colors).
+commit 604826acb3f5 attempted to add these flags but
+commit 6c65db809796 reverted it due to it
+failing on hw from pre-atomic times.
 
-Instrumented boots on the ODROID-GO Ultra (S922X) show:
+So use a second set of functions.
 
-  failing:  start: VIDEO_EN=1 INFO 0000001a->002d0000 GAMMA_CNTL=00000030
-            stall: INFO 002d0000->002d0000 GAMMA_CNTL=00000000
-            (VID_CLK_CNTL2 / VIID_CLK_CNTL / VIID_CLK_DIV unchanged,
-             i.e. the ENCL clock is still running)
-  fixed:    start: VIDEO_EN=0 INFO 00000000->00000000 GAMMA_CNTL=00000030
-            no stall, no timeout
+original commit msg from Lyude:
+"Apparently we never actually filled these in, despite the fact that we do
+in fact technically support atomic modesetting.
 
-Whether it failed depended only on timing, which is why enabling
-lock debugging (LOCKDEP etc.) appeared to "fix" it most of the time.
-It happens regardless of the bootloader (mainline or Hardkernel vendor
-U-Boot).
+Since not having these filled in causes us to potentially forget to disable
+fbdev and friends during suspend/resume, let's fix it."
 
-The function already writes ENCL_VIDEO_EN=0 right afterwards before
-re-enabling the encoder, so simply move meson_encl_load_gamma() after
-that write. This matches the order used by the vendor U-Boot's own LCD
-driver, which never times out.
-
-Tested on the ODROID-GO Ultra with mainline U-Boot: 5 cold boots +
-3 warm reboots, no timeouts, correct colors, LOCKDEP disabled.
-
-Fixes: 42dcf15f901c ("drm/meson: add DSI encoder")
+Reported-by: Ruben Wauters <rubenru09@aol.com>
+Closes: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/517
+Fixes: 6c65db809796 ("Revert "drm/nouveau/disp: Set drm_mode_config_funcs.atomic_(check|commit)"")
 Cc: stable@vger.kernel.org
-Tested-by: John Williams <porschemad911@gmail.com>
-Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20261004-meson-gamma-v1-1-6347558e2bb3@docomonet.jp
+Reviewed-by: Lyude Paul <lyude@redhat.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+Link: https://patch.msgid.link/20261111-nouveau-atomic-fix-v1-1-118e65d3a2f5@redhat.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/meson/meson_encoder_dsi.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/nouveau_display.c |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/meson/meson_encoder_dsi.c
-+++ b/drivers/gpu/drm/meson/meson_encoder_dsi.c
-@@ -66,9 +66,9 @@ static void meson_encoder_dsi_atomic_ena
- 	/* ENCL clock setup is handled by CCF */
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -353,6 +353,11 @@ static const struct drm_mode_config_func
+ 	.fb_create = nouveau_user_framebuffer_create,
+ };
  
- 	meson_venc_mipi_dsi_mode_set(priv, &crtc_state->adjusted_mode);
--	meson_encl_load_gamma(priv);
++static const struct drm_mode_config_funcs nouveau_mode_config_funcs_atomic = {
++	.fb_create = nouveau_user_framebuffer_create,
++	.atomic_commit = drm_atomic_helper_commit,
++	.atomic_check = drm_atomic_helper_check,
++};
  
- 	writel_relaxed(0, priv->io_base + _REG(ENCL_VIDEO_EN));
-+	meson_encl_load_gamma(priv);
+ struct nouveau_drm_prop_enum_list {
+ 	u8 gen_mask;
+@@ -653,7 +658,11 @@ nouveau_display_create(struct drm_device
+ 	drm_mode_create_scaling_mode_property(dev);
+ 	drm_mode_create_dvi_i_properties(dev);
  
- 	writel_bits_relaxed(ENCL_VIDEO_MODE_ADV_VFIFO_EN, ENCL_VIDEO_MODE_ADV_VFIFO_EN,
- 			    priv->io_base + _REG(ENCL_VIDEO_MODE_ADV));
+-	dev->mode_config.funcs = &nouveau_mode_config_funcs;
++	/* this only gets set if the driver has the ATOMIC flag */
++	if (drm_drv_uses_atomic_modeset(dev))
++		dev->mode_config.funcs = &nouveau_mode_config_funcs_atomic;
++	else
++		dev->mode_config.funcs = &nouveau_mode_config_funcs;
+ 
+ 	dev->mode_config.min_width = 0;
+ 	dev->mode_config.min_height = 0;
 
 
