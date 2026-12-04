@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387518;
-	b=UVFp6K3Rin8vxsEU7TsUWSufGYaXuGXvjMY1Kn5k484zqz6KkVevxLZNfQYgRg1pkVdF
-	 I9FiO6xLrPMuZ34bDO0y4J+CEc4YsAzC2yzYBb8DB9BhMwy2s3TMKtwmbbejneOfV5quC
-	 A5XhS7SWop6EEXX8jVu79R9IB/FWFQWiA95zPi1c1/CUa1UE0jiOmnampbRKCRLg2qA+Q
-	 3bOS3Ox1isRG3HXaFjiuGw0wp97XbPLMu5IoHsE59SQm4JKbKWDwAZgiYClHv79+t+l8v
-	 n4JH4dEmNvFBe91OEB4YcU9FVWEZcYadf/Uu+Y6L0KJJLFAZbLELx8ZI8OKoL9VlzNg==
+	t=1796387520;
+	b=LwhK1nbxPbDt312jvRL2jrjnjQoXR1qeF7Q1hQb+kI2rL8WhxtxBBWFp+RePzbqVSsU1
+	 xW3UzLaL6pUy4Tps7OKMK6N2zixZmLkXMiM5SgDjq50OY55eDquNdu0A/tRHBVYeb5NbD
+	 0NCxufJsE5Fp3bB4xQS5jnHQ8R34Jnxih7APhhRjT4dsocvTamEtJHzXwx+xlFpcNa/T+
+	 D7ie2+F8tOEePkfqId62ofEjLvRUjfq8oHXoe7T7TIyBx5aJV7pSKR+RZ5DvbNLazxrCO
+	 incswifUQaEWPtZ2mfsuxifGQU3hxi1LvsYiOPrRQKE62+7KW4tnDPqgSSfCnehFAqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387520;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OuOIujAJUCQqIhjRHMjkpTN7SkKNDu9c1IRHJDTSUJU=;
-	b=k51MvmDz5lPeRQhIgcNhHAww678VftepRjp+SWBz4mMxU/MmTStB1uf5LErVTVE+rsGx
-	 4VJugMEw0kJjJgQTRXzJYlzow3wTbM0RQZqD2auWPJwmIpmipsriamA/rd2e4vJMQrAnx
-	 Ja1zwJIBCL3fYzywJEbHdrq+v+NehmgtBDr5f98pTOL7uo+ATXhK7UgI8KMbnJa96sGLw
-	 OdU8q1U/XWye6TKavO30FMoGirRQbrJW8YhHI5r4bwpL8WY1zHHtit2LaNMZHmxr23mm6
-	 8rDFtZPpfBXIfqZ7uqR7vPhiuv4g7H4RBZunBza+dCPZjpda0UDjUnIN8JZmC4/1OAA==
+	bh=Xd7JGqm1zxJJtPzYcKmRQcN/B/3dIjAdz4qEbOmGG0o=;
+	b=0PYyg3JIZj/JQXlKwOpXw8Mv+YJo8Zu/qWw1Bw2jMLFXkAL5GYXitCitO9bCjIe8p+2V
+	 QrTa/g6gBYqt3Xqt65Y98qGNi9lgfRVE9gYY9WzyAZcyfsxrwAa/dJ21Q7fLJHWz17WDj
+	 bPUvHtQngd26tTh4UCHjfydW3OFepjJg0+TE+gXKQqquzAbOmakmHTh8PK2YclNgXdTJC
+	 c7BflcWJKyf4/DDoBzwPhrY9xnKOGJ7npUo45ePhK6KMJJDiHQaiudN0Xrg2F251RJ0zu
+	 GKN//g8rutPzWmvz+41Ho8vLJQYe2x2fU8XJG2qlMSZUvbqNkI9Uvj0b1afUKQxjS0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vgXB5mHk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vitJSENC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09B1606A322;
-	Fri,  4 Dec 2026 12:31:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E50B606A322;
+	Fri,  4 Dec 2026 12:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vgXB5mHk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C7971F000CE;
-	Fri,  4 Dec 2026 12:31:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vitJSENC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E0D1F000CE;
+	Fri,  4 Dec 2026 12:31:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387517;
-	bh=OuOIujAJUCQqIhjRHMjkpTN7SkKNDu9c1IRHJDTSUJU=;
+	s=korg; t=1796387520;
+	bh=Xd7JGqm1zxJJtPzYcKmRQcN/B/3dIjAdz4qEbOmGG0o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vgXB5mHkIr//4XvM0SakdgdDEt7+eLt4NOMWd/Q9rG+sIW7HTgqGk2qznbRYT525L
-	 fnCrXy1kv98WU86C9rz5mNdPjbbl41yBHpfZwL+cQ2YvtbLkwZDKNvZTSbaYvpWX/z
-	 1+Pwpbk7CF10rPT2C+Rx+GWdntZS+2eXcnqq757w=
+	b=vitJSENC1GuSCvA23BYTWke7dOk9BT4BCC+4ymy3sUlZvgv1frQs7tpgjNL0A8+1n
+	 oCz8s67ENrLBb/BYFDwmfAPFr/RzSRogSN9SmB+i70N0IktKM7ggkDbHK/7nCVdR1n
+	 rKvU2/77sqLmalWIHOErodzrYCcGDiFJtVtA3WBU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	John Johansen <john.johansen@canonical.com>,
+	Daehyeon Ko <4ncienth@gmail.com>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0237/1059] apparmor: fix profile leak when a policy load fails
-Date: Fri,  4 Dec 2026 18:56:08 +0900
-Message-ID: <20261204100650.410494179@linuxfoundation.org>
+Subject: [PATCH 6.1 0238/1059] fs: dont fail __d_obtain_alias() for unlinked inodes
+Date: Fri,  4 Dec 2026 18:56:09 +0900
+Message-ID: <20261204100650.436865875@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,104 +70,126 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Georgia Garcia <georgia.garcia@canonical.com>
+From: Amir Goldstein <amir73il@gmail.com>
 
-[ Upstream commit ce94927fa4173fcc1eca27bdc65a140064c8f1e6 ]
+[ Upstream commit a522dd871024a0f065bfa7638afdb929607f58fc ]
 
-The error paths of aa_replace_profiles() and aa_unpack() do not break
-the refcount cycle between label and proxy. They just aa_put_profile()
-the new profiles, which drops the label refcount from 2 to 1, and the
-proxy keeps the profile alive. Every failed atomic policy load
-(e.g. "profile can not be replaced", or a later profile in the blob
-failing to unpack) leaks every new profile in the set, along with its
-proxy, rules and its loaddata reference.
+Commit 669bb5af15d4 ("fs: make sure to call fsnotify_inoderemove() only
+once when inode is dead") did two things. It made dentry_unlink_inode()
+call fsnotify_inoderemove() only once the inode has neither links nor
+aliases left. And it made __d_obtain_alias() fail with -ESTALE for an
+inode in that state so that open_by_handle_at() can't create a new alias
+after FS_DELETE_SELF has been reported and the inode marks are gone.
 
-The leak is usually not visible from userspace, because the raw_data
-directory for a failed load is not created, but it becomes visible
-when the blob is deduplicated onto an existing loaddata, which then
-keeps its policy/raw_data/<rev> directory forever.
+The second part is wrong for network filesystems. __d_obtain_alias()
+backs d_obtain_alias() and d_obtain_root(). Those are what the
+->fh_to_dentry() and ->get_parent() methods use to turn the inode they
+looked up into a dentry for exportfs_decode_fh_raw(), i.e., for
+open_by_handle_at() and for nfsd file handle decoding.
 
-Add aa_put_unpublished_profile(), which drops the profile's own proxy
-before putting the profile, and use it on those error paths. The
-proxy of an unpacked profile is always freshly allocated and not
-referenced by anything else before the profile is published, so
-putting it is safe.
+For a local filesystem an in-core inode without links and aliases is an
+orphan that goes away on the final iput(). For a network filesystem
+that's not true. i_nlink is just the link count the server last
+reported and whether the object is still reachable through its file
+handle is up to the server. If a file is unlinked while it is still
+open elsewhere, e.g., by another NFSv4 client or by a process on the
+server, the server keeps the object alive and its file handle stays
+valid. nfs_fh_to_dentry() fetches the attributes for such a handle,
+nfs_fhget() sets i_nlink to 0 from them, the new inode has no aliases
+yet and so __d_obtain_alias() now fails with -ESTALE. The same applies
+to fuse_get_dentry() which takes i_nlink from the fuse server.
+Filesystems that care about unlinked inodes already make that decision
+themselves in ->fh_to_dentry(), e.g., ceph's __fh_to_dentry() fetches
+the link count with CEPH_CAP_LINK_SHARED and only refuses an unlinked
+inode if it isn't open.
 
-Fixes: 637f688dc3dc ("apparmor: switch from profiles to using labels on contexts")
+Note that on a network filesystem i_nlink drops to zero through
+attribute updates when another client unlinks the file. So the inode
+might never have gone through dentry_unlink_inode() with i_nlink == 0,
+i.e., fsnotify_inoderemove() might never have been called for it and
+there's nothing for the -ESTALE to protect.
+
+So drop the two checks from __d_obtain_alias() again and go back to the
+unconditional alias lookup. While at it, update the comment above
+inode_notify_dead() since it no longer blocks new aliases.
+
+Amir sent this as v3 to replace 669bb5af15d4 but that commit was already
+in mainline by then. So do it as a fix on top. The resulting code is
+identical to v3.
+
+This means open_by_handle_at() can again create a new alias for an
+unlinked inode after FS_DELETE_SELF has been reported. Closing that file
+reports a second FS_DELETE_SELF and the file has none of the inode marks
+that were torn down. That's what Daehyeon's open_by_handle_at() LTP test
+checks so it is expected to fail again. This needs to be handled
+separately. A mark that is added through such a file while
+fsnotify_destroy_marks() is still running is rejected with -ENOENT since
+36ebddca56b9 ("fsnotify: prevent mark additions during connector
+teardown") so it can't end up on a detached connector.
+
+Christian Brauner <brauner@kernel.org> says:
+
+Amir's v3 replaced 669bb5af15d4 as a whole. I turned it into an
+incremental fix on top of mainline and wrote a new commit message.
+Jan's Reviewed-by was given on v3 and the resulting code is identical.
+
+Fixes: 669bb5af15d4 ("fs: make sure to call fsnotify_inoderemove() only once when inode is dead")
 Cc: stable@vger.kernel.org
-Signed-off-by: Georgia Garcia <georgia.garcia@canonical.com>
-Signed-off-by: John Johansen <john.johansen@canonical.com>
-[ sashal: Context adjusted for the older tree: AUDIT_MODE takes a non-const struct aa_profile *, and fail_profile: and fail: lack upstream's kfree(ns_name) and compressed_data lines; the added code is otherwise identical. ]
+Reported-by: Daehyeon Ko <4ncienth@gmail.com>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Link: https://patch.msgid.link/CAOQ4uxg7Qt436SiKhKEJKOjtCjeB_XyTjazYF7HMyQAGGcgx2A@mail.gmail.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20261030-work-dcache-obtain_alias-v1-1-a1f7e44536d2@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Adapted the hunks to this tree's split helper: the recheck under i_lock went into __d_instantiate_anon(), and the initial lookup became d_find_any_alias() inside the existing out_iput flow. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/apparmor/include/policy.h | 20 ++++++++++++++++++++
- security/apparmor/policy.c         |  3 +++
- security/apparmor/policy_unpack.c  |  4 +++-
- 3 files changed, 26 insertions(+), 1 deletion(-)
+ fs/dcache.c | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/security/apparmor/include/policy.h b/security/apparmor/include/policy.h
-index ae8a3626ac75a..94cfb6f87a8ce 100644
---- a/security/apparmor/include/policy.h
-+++ b/security/apparmor/include/policy.h
-@@ -299,6 +299,26 @@ static inline void aa_put_profile(struct aa_profile *p)
- 		kref_put(&p->label.count.count, aa_label_kref);
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 5065c16af16d4..111ada96c33b0 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -382,10 +382,9 @@ static void dentry_free(struct dentry *dentry)
  }
  
-+/**
-+ * aa_put_unpublished_profile - put a profile that was never made visible
-+ * @p: profile  (MAYBE NULL)
-+ *
-+ * A newly allocated profile and its proxy reference each other
-+ * (proxy->label holds a label refcount). That cycle is normally broken
-+ * when the profile is replaced or removed, which redirects the proxy.
-+ * A profile that is discarded before being added to the policy tree
-+ * never goes through either path, so break the cycle here, otherwise
-+ * the profile, its proxy and its rawdata are leaked.
-+ */
-+static inline void aa_put_unpublished_profile(struct aa_profile *p)
-+{
-+	if (p && p->label.proxy) {
-+		aa_put_proxy(p->label.proxy);
-+		p->label.proxy = NULL;
-+	}
-+	aa_put_profile(p);
-+}
-+
- static inline int AUDIT_MODE(struct aa_profile *profile)
+ /*
+- * If inode is unlinked and doesn't have any aliases (i.e., all fds pointing to
+- * it are closed), it is pretty much dead. Except that file handle lookup could
+- * still revive it which causes issues to fsnotify. So once inode reaches this
+- * state we make sure to block creating any new aliases.
++ * When inode is unlinked and doesn't have any aliases (i.e., all fds pointing
++ * to it are closed) we report FS_DELETE_SELF to fsnotify and cleanup all inode
++ * marks.
+  */
+ static bool inode_notify_dead(struct inode *inode)
  {
- 	if (aa_g_audit != AUDIT_NORMAL)
-diff --git a/security/apparmor/policy.c b/security/apparmor/policy.c
-index dac3fb515814d..586d70ae2b75b 100644
---- a/security/apparmor/policy.c
-+++ b/security/apparmor/policy.c
-@@ -1212,6 +1212,9 @@ ssize_t aa_replace_profiles(struct aa_ns *policy_ns, struct aa_label *label,
- 	}
- 	list_for_each_entry_safe(ent, tmp, &lh, list) {
- 		list_del_init(&ent->list);
-+		/* new was never added to the policy tree */
-+		aa_put_unpublished_profile(ent->new);
-+		ent->new = NULL;
- 		aa_load_ent_free(ent);
- 	}
+@@ -2109,10 +2108,7 @@ static struct dentry *__d_instantiate_anon(struct dentry *dentry,
  
-diff --git a/security/apparmor/policy_unpack.c b/security/apparmor/policy_unpack.c
-index 636fa078f00e6..ae98cd22a5b55 100644
---- a/security/apparmor/policy_unpack.c
-+++ b/security/apparmor/policy_unpack.c
-@@ -1261,11 +1261,13 @@ int aa_unpack(struct aa_loaddata *udata, struct list_head *lh,
- 	return 0;
+ 	security_d_instantiate(dentry, inode);
+ 	spin_lock(&inode->i_lock);
+-	if (!inode_notify_dead(inode))
+-		res = __d_find_any_alias(inode);
+-	else
+-		res = ERR_PTR(-ESTALE);
++	res = __d_find_any_alias(inode);
+ 	if (res) {
+ 		spin_unlock(&inode->i_lock);
+ 		dput(dentry);
+@@ -2159,12 +2155,7 @@ static struct dentry *__d_obtain_alias(struct inode *inode, bool disconnected)
+ 	if (IS_ERR(inode))
+ 		return ERR_CAST(inode);
  
- fail_profile:
--	aa_put_profile(profile);
-+	aa_put_unpublished_profile(profile);
- 
- fail:
- 	list_for_each_entry_safe(ent, tmp, lh, list) {
- 		list_del_init(&ent->list);
-+		aa_put_unpublished_profile(ent->new);
-+		ent->new = NULL;
- 		aa_load_ent_free(ent);
- 	}
+-	spin_lock(&inode->i_lock);
+-	if (!inode_notify_dead(inode))
+-		res = __d_find_any_alias(inode);	/* existing alias? */
+-	else
+-		res = ERR_PTR(-ESTALE);
+-	spin_unlock(&inode->i_lock);
++	res = d_find_any_alias(inode); /* existing alias? */
+ 	if (res)
+ 		goto out_iput;
  
 -- 
 2.53.0
