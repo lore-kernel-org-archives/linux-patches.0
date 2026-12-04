@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381111;
-	b=GZh5vvU5Fu7DIc6ORsxVJGU9IIcyaTe0gTBhWP7nnHkOznsz0csBq9ZdpmByfyWEKMg+
-	 +qGolDHa7HQkvsXfpP8yM/N4YBO9rCkkPT1RNy4naD61TMW+aXC7yx6MWBD6S39YUxqn9
-	 UIpMFaCX041bZ9n08ZaR+RFIVFgvtWdJMFDOVvm6tgM1Jg7Kf+lDKc8TYTbLeSVte7H6Q
-	 myMa4X4Jra5EzEslX2jdZJTkn54NEg+eeEllyB/FLPbjZbN+s84O4ZoGdZVXe/nuVAlNK
-	 /X8oQ+DSSWSnQTRb6N80ED0ZYvGxmXNBDKJnNSUNMKxrevU6bVMQ8TBfGtdFl2fZKrA==
+	t=1796381113;
+	b=OybVT4Iz+tT9JsownK2FkTV2STPiNM7S/YD9UFz9RWKDbnIxJDiqmM/A3gR6A3PhOSUq
+	 YcwkUtMzarmojAvSESs6T7rvxoom0YEsrelCQlX3ZQ5pcjfTpuqVjnPwmmPGROz/5g+PA
+	 Mvh+wwFKAg82HesZ7pnFO8E+fkms7q12i7P5SHhp0paHSvzekzl2xdokt/NH0mlLG6G8b
+	 Gonz6C50cMob20tt2s9CIC1jczfObaMLCLyXlMByPTNLb48qDJfMuhoAfLDD+344xngHw
+	 GA5mB1ZUmOYd/uuBw4JegNebKrXh91gq88XGPgOdBY31whQdt5lVG3VoF9TG/I5wVHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381113;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oN3XazI3wNDGluRtnw3QA/jRYevcsabLqUD7KZNQ89Y=;
-	b=sLCMJSnVAl8YfRGnPuzjIYXd0aPJuwTpepDNqHTy+J+Zro2Ph3S9xwNaM05sFIdQtt8S
-	 Dtx7x+Y0JVSvA5uyF2rekE4Syh2pheSaT4ER63VupaWLsGJqAz/fL+ZpHaiAbyLBwCq+8
-	 5LfUiLpRuiR6CU1B8cZevArlwEAxK4VV6RAajmkrAUIUDxk9lR1bWAOQ44MfSGIIrFxdY
-	 q2wh9v/gSn7TUAWSP84n4zZkeWbWBIxhKq47cANAsiHljKiFiVMvq4YDIYnkDNz53O7A8
-	 xRJUdt5y63SoisuNE+a4m/ssFq96+I1TOTNZPn4/bCpjle3lkWTQOjd2Vpi2OhnH9Uw==
+	bh=oYEm74mk89NEkt9PXnuuAe5VSXCXOfCQQAfd3CoHWb0=;
+	b=T9+BZKnkqEGi2kuJ5Nln0bzEjgfQMGI5QL/j7hqhFuTey+wTd7rt8DXVNOBq6yQo9GH6
+	 x371EQV5UeBzsMrT5SNK/FGHhan0Q686qcWfyGlUJZ/Q5BLVepIWRDqQVGTlX9LP184cr
+	 0kXUMdlnJt0Ui1jj+KVRjoLiwZuZSBI1FrRSICmdJC2jxRIVBT+/ac3cgdbyU9exKgC5h
+	 r+lb1evTZtWD+NX6rKvdlCHNNXhVVAWK2nLREywy9Kmo8z46HwheB/b12tkHXZMukeDZ+
+	 PtdYNZY9NzDlResmfUyuAr8ASEK+EcQ/HZLO3wvWGvRyqXTXhmywkfoA/yBf8DlbAmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xvqIsliF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8IeuFT2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FA6606A334;
-	Fri,  4 Dec 2026 10:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55111606A33C;
+	Fri,  4 Dec 2026 10:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xvqIsliF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73D521F00A11;
-	Fri,  4 Dec 2026 10:45:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8IeuFT2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF0971F00933;
+	Fri,  4 Dec 2026 10:45:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381110;
-	bh=oN3XazI3wNDGluRtnw3QA/jRYevcsabLqUD7KZNQ89Y=;
+	s=korg; t=1796381113;
+	bh=oYEm74mk89NEkt9PXnuuAe5VSXCXOfCQQAfd3CoHWb0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xvqIsliFJX6JFjupo1CjtYQtJTPhuQsH76LvA/mQ1kFpC4G6hUN5d8xzpoSilf+YR
-	 76++/flNi79z597NCRyy3NnNniOu0FLphjRY+ypOlSwvBicLTJ74+6MUwRaOoy1KD/
-	 WWrnr8IBGMSLDjf+n6vfzXZZ/ay9RTlB8GFQeOHE=
+	b=m8IeuFT2yvakIec1t77P1kjxe66GhCm5+GNstZWjiKHYXVHIAS28TOMOwFD5Kuy8H
+	 IpxCd6lGaVYwwPhFCC4ULjQNRlMtPC1dpJUJZHnzNnBGYqmGiG2hZznEdDYyhdcjdL
+	 +jDmTjgaSuENWG6iSnv/Z4+BmAbHHaLFmBoTlzB0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tony Battersby <tonyb@cybernetics.com>,
-	Moshe Shemesh <moshe@nvidia.com>,
-	Edward Srouji <edwards@nvidia.com>,
+	Jaeyeong Lee <lee@jaeyeong.cc>,
+	Jack Wang <jinpu.wang@cloud.ionos.com>,
 	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 7.3 562/742] RDMA/mlx5: Skip vport context query on FW without ib_virt support
-Date: Fri,  4 Dec 2026 19:07:06 +0900
-Message-ID: <20261204100650.077227856@linuxfoundation.org>
+Subject: [PATCH 7.3 563/742] RDMA/rtrs: Register client event handler after capability check
+Date: Fri,  4 Dec 2026 19:07:07 +0900
+Message-ID: <20261204100650.102633973@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,60 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Moshe Shemesh <moshe@nvidia.com>
+From: Jaeyeong Lee <lee@jaeyeong.cc>
 
-commit e7732ec135b501e87ab060d992b3b5f2ec4396c9 upstream.
+commit 90d95fbc1bcc8464f6d8c6891c62bad4c0dc2d58 upstream.
 
-Since commit b02289b3d60f ("RDMA: Validate grh_required when handling
-AVs"), mlx5_port_immutable() unconditionally issues
-QUERY_HCA_VPORT_CONTEXT on InfiniBand ports to read grh_required.
-Devices that do not support the InfiniBand virtualization interface
-(ib_virt cleared) are not guaranteed to implement this command. For
-example, Connect-IB with FW 10.10.5020 rejects it and mlx5_ib fails to
-probe:
+rtrs_clt_ib_dev_init() registers dev->event_handler before checking
+IB_DEVICE_MEM_MGT_EXTENSIONS. If the device does not provide that
+capability, init returns -ENOTSUPP and rtrs_ib_dev_find_or_add() frees
+dev through out_free_pd without calling the deinit callback. The embedded
+event handler therefore remains on the IB device's list after its storage
+has been freed.
 
-  mlx5_core 0000:01:00.0: mlx5_cmd_out_err:810:(pid 731): QUERY_HCA_VPORT_CONTEXT(0x762) op_mod(0x0) failed, status bad operation(0x2), syndrome (0x3590f5), err(-22)
-  infiniband mlx5_0: Couldn't create per-port data
-  mlx5_ib.rdma: probe of mlx5_core.rdma.0 failed with error -12
+A later IB event walks the dangling list entry and accesses freed memory.
+The issue was found by static analysis. A focused out-of-tree test module
+on an x86_64 QEMU/KASAN kernel temporarily cleared only
+IB_DEVICE_MEM_MGT_EXTENSIONS on a SIW device, exercised the real
+rtrs_clt_ib_dev_init() callback through rtrs_ib_dev_find_or_add(), restored
+the capabilities, and dispatched IB_EVENT_DEVICE_FATAL. KASAN reported
+an 8-byte slab-use-after-free read in ib_dispatch_event_clients(), with
+both the allocation and free originating in rtrs_ib_dev_find_or_add().
 
-All other HCA vport context users in mlx5_ib are already gated on
-ib_virt, either directly, as in set_has_smi_cap(),
-mlx5_ib_get_plane_num() and mlx5_ib_modify_port(), or via
-mlx5_use_mad_ifc(), which selects MAD_IFC for port queries when
-ib_virt is not supported.
+Move the capability check before event handler registration. The check is
+a prerequisite for successful client initialization. Registration cannot
+fail and init returns success immediately afterwards, so every installed
+handler is now owned by a successfully initialized device and is removed
+by the existing deinit callback.
 
-Skipping the query loses nothing. grh_required indicates a GID-based
-vport, which only exists with InfiniBand virtualization. Without
-ib_virt the port is always LID-based and the field is zero, even on
-firmware that accepts the command. This also matches the behavior
-before b02289b3d60f, when grh_required was filled in only by
-mlx5_query_hca_port() and was never set on the MAD_IFC path.
-
-Fixes: b02289b3d60f ("RDMA: Validate grh_required when handling AVs")
+Fixes: 667db86bcbe8 ("RDMA/rtrs: Register ib event handler")
 Cc: stable@vger.kernel.org
-Reported-by: Tony Battersby <tonyb@cybernetics.com>
-Closes: https://lore.kernel.org/all/064dfa67-8fd4-40f0-b925-6d1e0cd42e6a@cybernetics.com/
-Tested-by: Tony Battersby <tonyb@cybernetics.com>
-Signed-off-by: Moshe Shemesh <moshe@nvidia.com>
-Signed-off-by: Edward Srouji <edwards@nvidia.com>
-Link: https://patch.msgid.link/20261112-moshe-ib-virt-guard-v1-1-6d2caf8bdb1b@nvidia.com
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+Link: https://patch.msgid.link/179378222423.73361.3247716499619173751@jaeyeong.cc
+Acked-by: Jack Wang <jinpu.wang@cloud.ionos.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/hw/mlx5/main.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/infiniband/ulp/rtrs/rtrs-clt.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/infiniband/hw/mlx5/main.c
-+++ b/drivers/infiniband/hw/mlx5/main.c
-@@ -3617,7 +3617,8 @@ static int mlx5_port_immutable(struct ib
- 	if (err)
- 		return err;
+--- a/drivers/infiniband/ulp/rtrs/rtrs-clt.c
++++ b/drivers/infiniband/ulp/rtrs/rtrs-clt.c
+@@ -3186,16 +3186,16 @@ void rtrs_clt_ib_event_handler(struct ib
  
--	if (ll == IB_LINK_LAYER_INFINIBAND) {
-+	if (ll == IB_LINK_LAYER_INFINIBAND &&
-+	    MLX5_CAP_GEN(dev->mdev, ib_virt)) {
- 		if (ibdev->type == RDMA_DEVICE_TYPE_SMI)
- 			port_num = smi_to_native_portnum(dev, port_num);
+ static int rtrs_clt_ib_dev_init(struct rtrs_ib_dev *dev)
+ {
+-	INIT_IB_EVENT_HANDLER(&dev->event_handler, dev->ib_dev,
+-			      rtrs_clt_ib_event_handler);
+-	ib_register_event_handler(&dev->event_handler);
+-
+ 	if (!(dev->ib_dev->attrs.device_cap_flags &
+ 	      IB_DEVICE_MEM_MGT_EXTENSIONS)) {
+ 		pr_err("Memory registrations not supported.\n");
+ 		return -ENOTSUPP;
+ 	}
+ 
++	INIT_IB_EVENT_HANDLER(&dev->event_handler, dev->ib_dev,
++			      rtrs_clt_ib_event_handler);
++	ib_register_event_handler(&dev->event_handler);
++
+ 	return 0;
+ }
  
 
 
