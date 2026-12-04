@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384440;
-	b=G5JolFefVLYlPn60AZ//yUyBHm6EybePUYARim3QgunGtFdHYDNOQnFiTK8r2cn2mQHY
-	 V+eSPJz/S5xtHcgIxmko/9FjSTVeiuTKJmn83eMMofHoldt6VI01vm4U1hZGXDNBhB1hv
-	 oJ1NcJlGxzgH/S1ZnBEpXrdjSMKg65YroLlJujtsJWq7wxVG1VDJK1wPer4J6goX8IbE3
-	 Uv3KSnMFbmp9iIWXbIQui4FYWj66mWaokTWFcRLw31XjtOC+uiR0rJ3IrI0JM3k2XFX6k
-	 ioO5BdfIz/sr/c9VDDyatk7j/eQNMx0RrWGJtqSGG1RAtFkQsSNxXR2m4tkRVv7NAqQ==
+	t=1796384443;
+	b=UWOmNUKxm1tkYkmEei4AIxxDCEn19zr8+DkuZt0mD3my9BYkGJRB4N2Kz/Dj7jtEMlgQ
+	 seLaItioRbFz/HQYrHBWhifZpN9L8mVLOtP4wOEXqSQOUmccQsGI++W+XCNcVTGs3BT6J
+	 7hjJOTfPnHxdhzyrt9eiZ/9N4KE+8Y+vWLjVHVUPvJunYIeeZigiVaB4QbGEa6vQVN6EG
+	 L5S/rh2nswZZ6a0M1d4oWpk7V+zif4LlgJMqLF6gNQ/boAN1fHUjL0Mo8g2zUR6k4auav
+	 IY5prXrwrSBhFoyI64dY/LauKugersCAnJLrdddp4zJnRZkCIl8uTzUn5tZUX2b98AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384443;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sFgE/ZQliNBgR+2iT0wMcodYDRPkUowvNDnaxJTR+j4=;
-	b=QrPBNKNhPRaYwb8L1sG2RTp8SMzirYQnsmPaTfz9xCafLbjO6x+qKukRyyRlHMfuHooy
-	 MFlaDafk4EJxbCUXtXFbJAoObS8PNmEM1pHvksFOCvaJ+cJYuKoMR5+LujKGP+ykqGSJZ
-	 2egVtkq//5cLVphEUolb6gmVQMqIF1lv9CWOpMFCSy0/ilzSaaNikZsXwEqShzO56IZPB
-	 F4UClsXUNgrLRa2BZHO7enqFENKZnY8apGSZ1bG7dswg1abIZSO7yEQ8Iitaqf2XGA1qL
-	 0kdk6Kldd4grv+PH2Do6Ivpr0bevbl0b3XNlf49kPvnX4aXSrGlHp+YcDfPM5feMI0A==
+	bh=FmmRaFpgnU/QC7hpZU1tGhs8/in1AXrW5nys9CO5SZE=;
+	b=JXJK0CBM8J6wkOjR6P05LRo3a4+b9Q9FwQIjSc0PUs0MLBkvRmCym36Q3GIHaOvhW0UZ
+	 vR6ZSs8a6fcxA/yxp7UG0eBJKOtgugFZKZ5074KNlMpH3phkfCzhok7jbDcw+r/sLtr+b
+	 7Zij7gJQ+i34urXCIY87lIxNa2BBmjtqKZ9hzY5iRHm0/7+Ojy1op0EgG4thibdOdAneX
+	 SGRxtuqw89wChdPmQkVrzIDN3tT+5wrq6x78QYvlJlx20zg81PZspTklF93BZ9W7EP4tp
+	 utJSgKG2M9c3l6pj08O9uB97SVaLBr5Sx6HYHN/8Z/gI36IdEJFiXBAPtng+uSgzgEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F4zYFAyA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zd1JPtC8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB8AC606A322;
-	Fri,  4 Dec 2026 11:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D1A606A322;
+	Fri,  4 Dec 2026 11:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F4zYFAyA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EE3C1F0092C;
-	Fri,  4 Dec 2026 11:40:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zd1JPtC8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661FC1F000C2;
+	Fri,  4 Dec 2026 11:40:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384440;
-	bh=sFgE/ZQliNBgR+2iT0wMcodYDRPkUowvNDnaxJTR+j4=;
+	s=korg; t=1796384442;
+	bh=FmmRaFpgnU/QC7hpZU1tGhs8/in1AXrW5nys9CO5SZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F4zYFAyAPW9yBoHXE7RUS+Gv3DW0Mb901dn3k5XJT3wLQkiJckPaXMiqMXZzavibH
-	 BDYJsY7QK2trjudEO1VxG2d4TaKkFnnzDfkjl2xHMPgPH/4OpWYzloYjdAsDd12b6k
-	 CldcvZZhdBuZM/HD36qLkuTRUXgk3IhDItxAOk+g=
+	b=zd1JPtC8wUbFV0wdBp/LxdEgTJ1ooxe3B93pN88wJmr6bIFpkCe1iOyJNQTGEr+bb
+	 ItbcAz3d9Vuvl+u8dsU/pS7W8ZyFwElVxraUfB6gMqAzEMR8bcejDOm6J5QySbWiXb
+	 Y+2iCHw2ZCaoFGIWueoKcmkaNbdkk6V8i1K2fNiI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Bryam Vargas <hexlabsecurity@proton.me>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0109/1167] gpio: mpc8xxx: Fix potential use-after-free of IRQ domain
-Date: Fri,  4 Dec 2026 18:52:16 +0900
-Message-ID: <20261204100704.933634764@linuxfoundation.org>
+Subject: [PATCH 6.6 0110/1167] net/iucv: take a private, writable frame before rewriting it in place
+Date: Fri,  4 Dec 2026 18:52:17 +0900
+Message-ID: <20261204100704.960144375@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,87 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-[ Upstream commit 9e4b35c95fede87bad36f68b7ff1eae94ea6b910 ]
+[ Upstream commit f38bce9af9e2a3cced7d303a1476f21c1f42bcb7 ]
 
-GPIO chip cleanup can call the to_irq callback while releasing requested
-GPIOs. Removing the IRQ domain first leaves that callback using a freed
-domain, both on removal and after an IRQ request failure.
+afiucv_hs_rcv() rewrites the frame in place -- EBCASC() on four name
+fields, then afiucv_swap_src_dest() swaps them and pushes an Ethernet
+header -- and can hand the same skb to dev_queue_xmit(), without making
+it private first, so a packet socket that also gets the frame reads the
+rewritten names. An ETH_P_ALL tap runs first and leaves af_iucv a
+cloned skb; a socket opened for ETH_P_AF_IUCV sits on a ptype_specific
+list, walked after ptype_base[], so deliver_skb() takes a reference and
+af_iucv runs on an skb that is shared but not cloned.
 
-Register domain cleanup before GPIO chip registration so devres removes
-the chip before freeing the domain.
+Unshare, then cow, in that order: skb_cow() can reach
+pskb_expand_head(), which has BUG_ON(skb_shared()). skb_cow() tests
+skb_cloned(), which is what a rewrite of the data needs; skb_cow_head()
+tests only the header. Asking for ETH_HLEN also covers the unchecked
+push in afiucv_swap_src_dest(); on the ordinary path eth_type_trans()
+has already pulled that much, so it only compares.
 
-This issue was found by our static analysis tool under development.
-
-Fixes: 257e10752c13 ("gpio: mpc8xxx: Use of_mm_gpiochip_remove")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/a4fec7fe970d6fc9135b488f57ba7e145b809359.1793377433.git.liguangshuo@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 3881ac441f64 ("af_iucv: add HiperSockets transport")
+Closes: https://sashiko.dev/#/patchset/20260813-b4-disp-60433a46-v1-1-509e1200533e@proton.me?part=1
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261028-b4-disp-1edbbc34-v3-1-13495411f5b9@proton.me
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mpc8xxx.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ net/iucv/af_iucv.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/gpio/gpio-mpc8xxx.c b/drivers/gpio/gpio-mpc8xxx.c
-index 6116035dca557..2817bc966285b 100644
---- a/drivers/gpio/gpio-mpc8xxx.c
-+++ b/drivers/gpio/gpio-mpc8xxx.c
-@@ -296,6 +296,14 @@ static const struct of_device_id mpc8xxx_gpio_ids[] = {
- 	{}
- };
+diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
+index c56bf6d96ac01..ae459478c1eca 100644
+--- a/net/iucv/af_iucv.c
++++ b/net/iucv/af_iucv.c
+@@ -2073,11 +2073,20 @@ static int afiucv_hs_rcv(struct sk_buff *skb, struct net_device *dev,
+ 	int err = NET_RX_SUCCESS;
+ 	char nullstring[8];
  
-+static void mpc8xxx_irq_domain_remove(void *data)
-+{
-+	struct mpc8xxx_gpio_chip *mpc8xxx_gc = data;
++	skb = skb_share_check(skb, GFP_ATOMIC);
++	if (!skb)
++		return NET_RX_SUCCESS;
 +
-+	if (mpc8xxx_gc->irq)
-+		irq_domain_remove(mpc8xxx_gc->irq);
-+}
-+
- static int mpc8xxx_probe(struct platform_device *pdev)
- {
- 	const struct mpc8xxx_gpio_devtype *devtype = NULL;
-@@ -376,6 +384,11 @@ static int mpc8xxx_probe(struct platform_device *pdev)
- 			gc->read_reg(mpc8xxx_gc->regs + GPIO_DIR);
+ 	if (!pskb_may_pull(skb, sizeof(*trans_hdr))) {
+ 		kfree_skb(skb);
+ 		return NET_RX_SUCCESS;
  	}
  
-+	/* GPIO chip cleanup still needs the IRQ domain. */
-+	ret = devm_add_action_or_reset(dev, mpc8xxx_irq_domain_remove, mpc8xxx_gc);
-+	if (ret)
-+		return ret;
++	if (skb_cow(skb, ETH_HLEN)) {
++		kfree_skb(skb);
++		return NET_RX_SUCCESS;
++	}
 +
- 	ret = devm_gpiochip_add_data(dev, gc, mpc8xxx_gc);
- 	if (ret) {
- 		dev_err(dev,
-@@ -406,25 +419,20 @@ static int mpc8xxx_probe(struct platform_device *pdev)
- 	if (ret) {
- 		dev_err(dev, "failed to devm_request_irq(%d), ret = %d\n",
- 			mpc8xxx_gc->irqn, ret);
--		goto err;
-+		return ret;
- 	}
- 
- 	device_init_wakeup(dev, true);
- 
- 	return 0;
--err:
--	irq_domain_remove(mpc8xxx_gc->irq);
--	return ret;
- }
- 
- static void mpc8xxx_remove(struct platform_device *pdev)
- {
- 	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
- 
--	if (mpc8xxx_gc->irq) {
-+	if (mpc8xxx_gc->irq)
- 		irq_set_chained_handler_and_data(mpc8xxx_gc->irqn, NULL, NULL);
--		irq_domain_remove(mpc8xxx_gc->irq);
--	}
- }
- 
- #ifdef CONFIG_PM
+ 	trans_hdr = iucv_trans_hdr(skb);
+ 	EBCASC(trans_hdr->destAppName, sizeof(trans_hdr->destAppName));
+ 	EBCASC(trans_hdr->destUserID, sizeof(trans_hdr->destUserID));
 -- 
 2.53.0
 
