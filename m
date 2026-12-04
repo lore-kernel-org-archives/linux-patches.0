@@ -1,67 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384849;
-	b=2BV63fFoFqAtTzY22JRHyIsPFRfKU25ihTQy/SOMeAnYOcZgBRggdEuZYtXsJB7GI8wp
-	 dUkelVxEUM0RvE5dwje2rJpW5GaNHbc40A7unCPW5AMXrZ52E364V55422+YSUFEO3+hh
-	 zkGGrreM1OAAlmofVm6EVmFo5pyKOsee4/2lUNuGwlnW23/BufGgs0rmZ3ruB1LtdR0wG
-	 1izAyr6e3d1I0Hnj7bZq3khWS2e9XLXXU9NpvrD3BNC/LQ0eAf4Af3tQhDK1oMXr5WUl3
-	 d27JMn4oqVBpGaGF/7+86x/PA1kmRDLzV5uf9eC1jilxHuTB9B8siWUhwiPHFvcWKTw==
+	t=1796384852;
+	b=SN+/EbE4EJwoY/HabaG/x3MBORMdoPzU1TYwKmFV7FxNSURjo5y+AxIkaa3b98tq/i/x
+	 pv30/ExmzG6axU0ctNVabf1+OqIe8esKe5qqb07dcFG15ZSZVj3uNYpaKUnaQzAItIQV5
+	 pTEs5gzke0iy4ZnlnT5MAFZ2JS/OPGRjFvNgKW5GdJRZ31k5/Qr1hXbcZk0wC9Wg6+95V
+	 0Z9aX+opHZOiNRmmM5lJ/pmzgO0UCpngpzBkeTKYdzB4t4o6CWjX4BrIM5BlPiwFTpFgT
+	 5BZ11GZQwQ9EDdzBJOHoRQIvONX8UuU2MmqaRflUHdF1pOnjWvAfpQEV48MvOZkXdgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384852;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=te6H3gbDg1SVrDiLc/m3/GAdsunCk91Oul2K/NFT9Gc=;
-	b=3l41KeHuzBgwpVRg1zYTHYe15d1nK0cG/w5oo8D5mK0VCdeoOzBhbcBTQmYaK3bd94Yh
-	 MGG9ewvq5lTnZX/g28M7s363Klox82EH3orOXSafMo68guurdMD7/IJOn5RstndhxQdq0
-	 8FlAGONC429RTFoTTcXQYxDHHKDG54EB5Pv7F6d8KkjeTiq9+A+HTBAT5fUq156dTAM2c
-	 DAGwCXFHeV0kphyQ/dnPKlr+EmwxGu9P9MIP3+u9aJw2cFPaAbdnm4wDN/KGV+UzoS+G8
-	 cI/gKPq+mYT6N9vHYfxsCK0xaTPEq6BzJeLMNmts5WkJ2ykd/0Ks0wu9SR7N06upRIA==
+	bh=SqGJU4QBaRZvn+RIU/TzIsApgf0+R3aB/cS3PNYOINU=;
+	b=lu1cj997S4l4W2flCMCn/DZgcglZ0NlkdikHpkOsqdtmj76llkcFggps0jXwCfiRuW/4
+	 BezqcFnClASlHyDCq8/aNkAz8xwLKUMvb1kvW6RdDFxkhxTRWI0oNtA1PdCopsCqSrPvX
+	 BHKtwKCVIR8+O5iucoYabnxcXFRZKpVGojr+S0aySI5c9zJcB+RymZKhBy5qdkFAwVRob
+	 nWXygdeZQxW8nOFLoBi1+LQ4Jd4/P66FCiN29qkB243XDz4LJIeTZCS8VeSZMN5hIryPO
+	 Ul93IVmKa9zXbPnvV6PSzYFfoGao+qdv7yq7l2wKeQjioqpgVmJBrtldODd5n38eL2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nxP/p8sk";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k9FJ0K6d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA28606A322;
-	Fri,  4 Dec 2026 11:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194F8606A322;
+	Fri,  4 Dec 2026 11:47:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nxP/p8sk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEEE01F000CE;
-	Fri,  4 Dec 2026 11:47:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k9FJ0K6d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501691F000CE;
+	Fri,  4 Dec 2026 11:47:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384849;
-	bh=te6H3gbDg1SVrDiLc/m3/GAdsunCk91Oul2K/NFT9Gc=;
+	s=korg; t=1796384851;
+	bh=SqGJU4QBaRZvn+RIU/TzIsApgf0+R3aB/cS3PNYOINU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nxP/p8skwOkUVqy6h1BxW4E58+Po3jojffmi3aqYuHh/SMUyky2QFR1Qa5oF5lco9
-	 dcwK7N4d/ZIiZP4J52y64XmweQwWurXazdC7ktshSb2EOoSEml6P4aZOzTUsoS8dYt
-	 4cLFPrChQ8Yfjvotfd/Efh8dqHLbHAAf0kGrP1uQ=
+	b=k9FJ0K6dldzwrCqxHDhdcv+KUBOk+7d0msdiEMU1zd5Mt3wYvxli/eDeMbgTZJPru
+	 g23Q5chP9Oyj9cFKecumcc3Q45xq2YrvQGCL+j2eT+YY7tqxa85GM29dN1af/OSkuc
+	 E+iJduk4rzzOFLlRAcTAMzfauIWOmWeAguQ7mPYs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Barry Song <baohua@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Ridong Chen <chenridong@xiaomi.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Chris Down <chris@chrisdown.name>,
-	David Hildenbrand <david@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
-	Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Yu Zhao <yuzhao@google.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0283/1167] mm/page_counter: avoid integer overflow in effective_protection()
-Date: Fri,  4 Dec 2026 18:55:10 +0900
-Message-ID: <20261204100709.415851791@linuxfoundation.org>
+Subject: [PATCH 6.6 0319/1167] ACPI: glue: Rearrange acpi_bind_one() to avoid breakage
+Date: Fri,  4 Dec 2026 18:55:46 +0900
+Message-ID: <20261204100710.321221158@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -83,118 +67,135 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ridong Chen <chenridong@xiaomi.com>
+From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 7809ce47b05671e1fa6d74bead892d6ad6c1403b ]
+[ Upstream commit fcfb2b562115632e0a60a0928dca495f98eb335c ]
 
-Patch series "mm/mglru: fix ineffective memory protection for non-kswapd
-reclaim", v4.
+Rearange the code in acpi_bind_one() to avoid situations in which the
+existing ACPI companion of the given device would be replaced with NULL
+due to a memory allocation error or because somebody tries to bind a
+physical device with an ACPI companion to a different ACPI device
+erroneously.
 
-For MGLRU, memory.min/low is not honored during non-kswapd global reclaim
-(global direct reclaim and root-level memory.reclaim), because these paths
-shrink memcgs using stale protection (emin/elow).
-
-Patch 2 is the actual fix.  Patch 1 is a prerequisite: an integer overflow
-in effective_protection(), spotted by the sashiko review tool, which patch
-2's new caller would also be exposed to.
-
-This patch (of 2):
-
-effective_protection() scales a parent's protection by a ratio of page
-counts, e.g.  for recursive protection:
-
-	(parent_effective - siblings_protected) * (usage - protected)
-		/ (parent_usage - siblings_protected)
-
-The multiply is done at unsigned long width before dividing.  On systems
-with >= 16TB RAM the product can exceed 2^64 and wrap, giving a bogus
-protection value and silently breaking memory.min/low enforcement.
-
-Use mul_u64_u64_div_u64() to multiply in a 128-bit intermediate.  Because
-usage and parent_usage are not read atomically (a child is charged before
-its parent), usage - protected can briefly exceed the divisor, making the
-quotient overflow 64 bits and trap (#DE on x86).  Cap it so the ratio
-stays <= 1.
-
-Reported by the sashiko review tool [1].
-
-Link: https://lore.kernel.org/20260907025445.1836238-1-ridong.chen@linux.dev
-Link: https://lore.kernel.org/20260907025445.1836238-2-ridong.chen@linux.dev
-Link: https://sashiko.dev/#/patchset/20260826133054.88529-1-ridong.chen@linux.dev?part=1 [1]
-Fixes: bc50bcc6e00b ("mm: memcontrol: clean up and document effective low/min calculations")
-Fixes: 8a931f801340 ("mm: memcontrol: recursive memory.low protection")
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Assisted-by: Claude:claude-opus-4-8
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Chris Down <chris@chrisdown.name>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: <stable@vger.kernel.org>
+Fixes: 7b1998116bbb ("ACPI / driver core: Store an ACPI device pointer in struct acpi_dev_node")
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+[ rjw: Merged two conditionals to avoid redundant check ]
+Link: https://patch.msgid.link/3465482.44csPzL39Z@rafael.j.wysocki
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+[ sashal: Replaced the kzalloc_obj(*physical_node) allocation with kzalloc(sizeof(*physical_node), GFP_KERNEL), since this tree lacks kzalloc_obj. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_counter.c | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ drivers/acpi/glue.c | 58 +++++++++++++++++++--------------------------
+ 1 file changed, 24 insertions(+), 34 deletions(-)
 
-diff --git a/mm/page_counter.c b/mm/page_counter.c
-index 0153f5bb31611..34f2a3ac1f32d 100644
---- a/mm/page_counter.c
-+++ b/mm/page_counter.c
-@@ -8,6 +8,7 @@
- #include <linux/page_counter.h>
- #include <linux/atomic.h>
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/string.h>
- #include <linux/sched.h>
- #include <linux/bug.h>
-@@ -329,7 +330,8 @@ static unsigned long effective_protection(unsigned long usage,
- 	 * otherwise get a smaller chunk than what they claimed.
- 	 */
- 	if (siblings_protected > parent_effective)
--		return protected * parent_effective / siblings_protected;
-+		return mul_u64_u64_div_u64(protected, parent_effective,
-+					   siblings_protected);
+diff --git a/drivers/acpi/glue.c b/drivers/acpi/glue.c
+index e2a40847d24b6..f915a7c0e7cca 100644
+--- a/drivers/acpi/glue.c
++++ b/drivers/acpi/glue.c
+@@ -243,31 +243,25 @@ static void acpi_physnode_link_name(char *buf, unsigned int node_id)
+ int acpi_bind_one(struct device *dev, struct acpi_device *acpi_dev)
+ {
+ 	struct acpi_device_physical_node *physical_node, *pn;
++	struct acpi_device *comp_dev = ACPI_COMPANION(dev);
+ 	char physical_node_name[PHYSICAL_NODE_NAME_SIZE];
+ 	struct list_head *physnode_list;
+ 	unsigned int node_id;
+ 	int retval = -EINVAL;
  
- 	/*
- 	 * Ok, utilized protection of all children is within what the
-@@ -370,13 +372,20 @@ static unsigned long effective_protection(unsigned long usage,
- 	if (parent_effective > siblings_protected &&
- 	    parent_usage > siblings_protected &&
- 	    usage > protected) {
--		unsigned long unclaimed;
-+		unsigned long parent_unclaimed, parent_unprotected, unprotected;
+-	if (has_acpi_companion(dev)) {
+-		if (acpi_dev) {
+-			dev_warn(dev, "ACPI companion already set\n");
++	if (!acpi_dev) {
++		if (!comp_dev)
+ 			return -EINVAL;
+-		} else {
+-			acpi_dev = ACPI_COMPANION(dev);
+-		}
+-	}
+-	if (!acpi_dev)
+-		return -EINVAL;
  
--		unclaimed = parent_effective - siblings_protected;
--		unclaimed *= usage - protected;
--		unclaimed /= parent_usage - siblings_protected;
-+		parent_unclaimed = parent_effective - siblings_protected;
-+		parent_unprotected = parent_usage - siblings_protected;
- 
--		ep += unclaimed;
-+		/*
-+		 * The usages aren't read atomically, so a child can transiently
-+		 * appear to use more than its parent, making the ratio exceed 1
-+		 * and the quotient overflow 64 bits (#DE on x86).  Cap it.
-+		 */
-+		unprotected = min(usage - protected, parent_unprotected);
-+
-+		ep += mul_u64_u64_div_u64(parent_unclaimed, unprotected,
-+					  parent_unprotected);
+-	acpi_dev_get(acpi_dev);
+-	get_device(dev);
+-	physical_node = kzalloc(sizeof(*physical_node), GFP_KERNEL);
+-	if (!physical_node) {
+-		retval = -ENOMEM;
+-		goto err;
++		/* If the companion has been set upfront, pick it up. */
++		acpi_dev = comp_dev;
++	} else if (comp_dev && acpi_dev != comp_dev) {
++		dev_warn(dev, "ACPI companion already set to %s which is not %s\n",
++			 acpi_dev_name(comp_dev), acpi_dev_name(acpi_dev));
++		return -EEXIST;
  	}
  
- 	return ep;
+-	mutex_lock(&acpi_dev->physical_node_lock);
++	guard(mutex)(&acpi_dev->physical_node_lock);
+ 
+ 	/*
+ 	 * Keep the list sorted by node_id so that the IDs of removed nodes can
+@@ -278,15 +272,12 @@ int acpi_bind_one(struct device *dev, struct acpi_device *acpi_dev)
+ 	list_for_each_entry(pn, &acpi_dev->physical_node_list, node) {
+ 		/* Sanity check. */
+ 		if (pn->dev == dev) {
+-			mutex_unlock(&acpi_dev->physical_node_lock);
+-
+-			dev_warn(dev, "Already associated with ACPI node\n");
+-			kfree(physical_node);
+-			if (ACPI_COMPANION(dev) != acpi_dev)
+-				goto err;
+-
+-			put_device(dev);
+-			acpi_dev_put(acpi_dev);
++			if (!comp_dev) {
++				/* Really unexpected. */
++				ACPI_COMPANION_SET(dev, acpi_dev);
++				dev_warn(&acpi_dev->dev,
++					 "Physical device list corruption fixed up\n");
++			}
+ 			return 0;
+ 		}
+ 		if (pn->node_id == node_id) {
+@@ -295,12 +286,19 @@ int acpi_bind_one(struct device *dev, struct acpi_device *acpi_dev)
+ 		}
+ 	}
+ 
++	physical_node = kzalloc(sizeof(*physical_node), GFP_KERNEL);
++	if (!physical_node)
++		return -ENOMEM;
++
++	acpi_dev_get(acpi_dev);
++	get_device(dev);
++
+ 	physical_node->node_id = node_id;
+ 	physical_node->dev = dev;
+ 	list_add(&physical_node->node, physnode_list);
+ 	acpi_dev->physical_node_count++;
+ 
+-	if (!has_acpi_companion(dev))
++	if (!comp_dev)
+ 		ACPI_COMPANION_SET(dev, acpi_dev);
+ 
+ 	acpi_physnode_link_name(physical_node_name, node_id);
+@@ -316,18 +314,10 @@ int acpi_bind_one(struct device *dev, struct acpi_device *acpi_dev)
+ 		dev_err(dev, "Failed to create link firmware_node (%d)\n",
+ 			retval);
+ 
+-	mutex_unlock(&acpi_dev->physical_node_lock);
+-
+ 	if (acpi_dev->wakeup.flags.valid)
+ 		device_set_wakeup_capable(dev, true);
+ 
+ 	return 0;
+-
+- err:
+-	ACPI_COMPANION_SET(dev, NULL);
+-	put_device(dev);
+-	acpi_dev_put(acpi_dev);
+-	return retval;
+ }
+ EXPORT_SYMBOL_GPL(acpi_bind_one);
+ 
 -- 
 2.53.0
 
