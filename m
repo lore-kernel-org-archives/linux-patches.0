@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379862;
-	b=oX0WLGsZ4Z6qWhuWtrnw6HTW2KrObnId79M8jTb5qCxrlIDi7E/Js0LATKdAApP8jPf8
-	 WMHCNiSeVNVdVqfKj7zYPn7r/pXiB8CkpKXNKyDS8l/gLmaIQ7awWqbq/faZcpoKOjduf
-	 1es3vGCLwuja/DaWWYyQ5gc99chf1LNzLwF10ftmveIrS8upz4q/3ojWDMlZ24TizdRLZ
-	 MxmspMrdzox9N50p5Ev/7JjuvBwLnyf9Rv/2fnKVTzla2I5WoGbwGYhm90Vtt+RqJyXaG
-	 4B3qI+rkk+wDH7xbXjMh/YeF7XZO/KtbWEJCo9dA2TasHR4q+sBNyn2+QaOSs7dkrlA==
+	t=1796379864;
+	b=wRhnSvqfFWYxG+ytUxXWyas12i4DJQ4iQHOsh69CniY7VusUg6n59hAKUnjnGNeOWnPK
+	 AEUE2pQFvzF6felzmMlH/JSmrMhtdUtNxtcJPznfSq//Cn0hF9dhtL/xTuqgIQmKKyFXQ
+	 aZU4XSvupI2V9HGEgORatGS2A5q1F0AeHf2EVnF/9nOJpMrNqf1W3FWA6jNyBnQM8X9dC
+	 yrYEMYEqcj2nKoI/2Conj/kwxSbuPILDfU+UZ2ivcP77fMcaoxrO80184T7E4nHzBMk7m
+	 tgkifjdllnCmSJhaqK+8SsoQi96wr4szOn+ymTZltFMisABrIM57hTKSawd3ZKx5Y5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UeG2VjS5IRcc0PEr8L6QuC8TZbxjv2eJ+Nl41Bc+GeU=;
-	b=EVqE6Ch+FUaU7gNuujFA6RbAe8syRO18inb2yHCXy3dc0qgWjEu9qdJIYV5flB28qv9r
-	 i/6OzBwA2ZqGGMkj7V5GxmVS/CgehsIoYZiTlyxMlS2dI4WgLdMfId0pq0kGXx7yulPuZ
-	 b5gaNhgHZU549TCU5s0CBuYK1PUo1kax32yK5/2vr0Rr616JwpyRe8M37c5K5cCrJt5JR
-	 glrXgjh549qbGgK7IKfBta3lXnbPLyEFUZYdbGrJ4TGuSWImYOttMW/ntT57DzijZPjxu
-	 3DN3PbrmTzSx4CENsYxby4AOHR8tLoOgXZBbwO2UCwSMPCKtn5mJ4wJgOkbiQtgEQqA==
+	bh=eOzQZC5hDqg6PSf695O8aSS/vfVgmIgvBU+CM3gO6N8=;
+	b=xojzR012DCaeQYSHe1GD2VE46bfBbFPt6t2ap7RwZfDbezzd6XLz/Rmzf8utGfpCEzi9
+	 kEb7MZBI9AvMH8yXr2zAKTo2o2B/45fhEj6I+Pihy+3NxsTIJCRzVK+Ii+mVLa7QNj6HI
+	 iFufPPMyBfEaj4+d//6i6aufiGW5YSR2zbc0q9jETPlRy5eiR6Ybw0+9Meqp3qdpX1ANs
+	 JG+RTiOOqjZPYgFnzylBoXBFlfKoLDuRJNJcw1Gf5nln/kjSuFdvndoD93pqgqrlJS2bP
+	 UICGUNoe0pTtAtWZotRqXjGNZ58q/efQyQM1/x/N953/vnc8CYh0d//KgoFG/bkb5pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z+TDd076;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2QAAJohq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDDC606A322;
-	Fri,  4 Dec 2026 10:24:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710CD606A322;
+	Fri,  4 Dec 2026 10:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z+TDd076
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5071F000CE;
-	Fri,  4 Dec 2026 10:24:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2QAAJohq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFB391F000C2;
+	Fri,  4 Dec 2026 10:24:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379862;
-	bh=UeG2VjS5IRcc0PEr8L6QuC8TZbxjv2eJ+Nl41Bc+GeU=;
+	s=korg; t=1796379864;
+	bh=eOzQZC5hDqg6PSf695O8aSS/vfVgmIgvBU+CM3gO6N8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z+TDd076ec5MX9K/zP/1/wtf3YPyieZdeole4lRw1NF3Ror2QUmMqxXdFZFCTuZHB
-	 Dcw2AqIM3fPuQfIdITonC2FNw8/+9FdMZe+1mJkqULohgX6MhWmYXcTPpGrGlgKbfz
-	 0efZ1Os10i6vrSugj5vftaLxk+0xyMsKUiEFhkyw=
+	b=2QAAJohqf7t7VuBl+dee0BcFeFi9PEP8PzvWlPv8x+RdaCF0YT1NlA1+QchbtRf0y
+	 iRJJRcKfHQAWeupv/Y6gDNzLtByUUdJB2P45FXYgfLSoP7YLBqzb0PpIhj1KLyqPLF
+	 Q8PNd/MjDKgmaXEQ1aM9WSspACSq3viLJ3cW2L3Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Qu Wenruo <quwenruo.btrfs@gmx.com>,
+	Cheng Yongkang <teel4res@gmail.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 061/703] gpio: keep the chip reference when deferred setup fails
-Date: Fri,  4 Dec 2026 18:59:20 +0900
-Message-ID: <20261204100629.303718526@linuxfoundation.org>
+Subject: [PATCH 6.18 041/703] btrfs: reject refs=0 subvolume without DEAD in SUBVOL_SYNC_WAIT
+Date: Fri,  4 Dec 2026 18:59:00 +0900
+Message-ID: <20261204100628.706343377@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,72 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Cheng Yongkang <teel4res@gmail.com>
 
-[ Upstream commit 7e899fe007d2ffc753e6aa5bc8f2ae0a802b9e07 ]
+[ Upstream commit 9a58e56e70f610e29b53821e9c706600e529cca3 ]
 
-gpiochip_setup_devs() runs once gpiolib has been initialized and
-finishes the registration of the chips that were added before that.
-When the registration of such a chip fails, the function drops the
-reference taken in gpiochip_add_data_with_key() with
-gpio_device_put(), and only then logs the error through &gdev->dev.
+btrfs_ioctl_subvol_sync() assumes that a cached root with zero
+references has BTRFS_ROOT_SUBVOL_DEAD set, and asserts that before
+waiting for the cleaner. Two states break the assumption:
 
-For these chips that reference is the last one, so gpiodev_release()
-frees gdev: the dev_err() dereferences freed memory, and the chip is
-still linked in gpio_devices, so the next lookup walks into the freed
-object as well.  Here the registration cannot be undone the way
-gpiochip_add_data_with_key() does it, as the driver already got success
-from gpiochip_add_data() and will call gpiochip_remove(), which unlinks
-the chip and drops the reference.
+- A corrupt ROOT_ITEM with zero references and a matching orphan item,
+  on a writable filesystem.
+- A failed subvolume deletion. btrfs_delete_subvolume() zeroes the
+  root references, aborts the transaction, which forces the filesystem
+  read-only, and then clears DEAD again. No on-disk metadata is
+  corrupted in this case.
 
-Keep the reference and only report the failure.
+With CONFIG_BTRFS_ASSERT=y, both reach a BUG().
 
-Fixes: 16fdabe143fc ("gpio: Fix resource leaks on errors in gpiochip_add_data_with_key()")
-Cc: stable@vger.kernel.org
-Assisted-by: DeepSeek-V4.1-Flash and OpenAI Codex
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20261104025345.1527526-1-vulab@iscas.ac.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adjusted the gpiochip_setup_dev() prototype and its call site to take struct gpio_device *gdev instead of struct gpio_chip *gc, since this tree has no per-chip gc lookup in that loop. ]
+Change the ASSERT() into a proper rejection to avoid triggering a BUG().
+
+Fixes: 6c83d153ed86 ("btrfs: add new ioctl to wait for cleaned subvolumes")
+CC: stable@vger.kernel.org
+Suggested-by: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Link: https://lore.kernel.org/linux-btrfs/dd97efe9-91ec-495b-b698-acff1447421c@gmx.com/
+Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+[ Rework the commit message, drop the ad-hoc RW check. ]
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: The removed ASSERT() is the older one-line form, since this tree does not have the ASSERT() message conversion. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ fs/btrfs/ioctl.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index a41219961778d..e126218751eb2 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -884,7 +884,8 @@ static const struct device_type gpio_dev_type = {
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index 84305ed0dc70e..2bf61cf1fd6bb 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -5224,7 +5224,12 @@ static int btrfs_ioctl_subvol_sync(struct btrfs_fs_info *fs_info, void __user *a
+ 			return -ENOENT;
  
- /*
-  * An initial reference count has been held in gpiochip_add_data_with_key().
-- * The caller should drop the reference via gpio_device_put() on errors.
-+ * A caller that tears the chip down on errors must drop the reference via
-+ * gpio_device_put().
-  */
- static int gpiochip_setup_dev(struct gpio_device *gdev)
- {
-@@ -955,12 +956,16 @@ static void gpiochip_setup_devs(void)
- 
- 	list_for_each_entry_srcu(gdev, &gpio_devices, list,
- 				 srcu_read_lock_held(&gpio_devices_srcu)) {
-+		/*
-+		 * The reference taken in gpiochip_add_data_with_key() is
-+		 * dropped by gpiochip_remove(): this chip is still registered
-+		 * and its driver has not been told about the failure, so the
-+		 * reference must be kept here.
-+		 */
- 		ret = gpiochip_setup_dev(gdev);
--		if (ret) {
--			gpio_device_put(gdev);
-+		if (ret)
- 			dev_err(&gdev->dev,
- 				"Failed to initialize gpio device (%d)\n", ret);
--		}
- 	}
- }
- 
+ 		wait_for_deletion = true;
+-		ASSERT(root_flags & BTRFS_ROOT_SUBVOL_DEAD);
++		if (unlikely(!(root_flags & BTRFS_ROOT_SUBVOL_DEAD))) {
++			btrfs_err(fs_info,
++				  "subvol %llu has refs 0 without DEAD flag",
++				  args.subvolid);
++			return -EUCLEAN;
++		}
+ 		sched_ret = schedule_timeout_interruptible(HZ);
+ 		/* Early wake up or error. */
+ 		if (sched_ret != 0)
 -- 
 2.53.0
 
