@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382325;
-	b=w0FOvDrjgTlabx4qbc/4QCNNOp5fbCFiw2L37TUqhHQGQ3yCBcFkW+uqUiS1aYVXM2e+
-	 8ZwfB/1fwS8UaDG7RFvgczw+Qby5TeP9aGS9q93GRQllP2+NyZAVJXY7kMAkwQh/BbCv/
-	 zDj5/5VShy2OmQf9Dv1fW36/tMYMoBQzOo6Xzi/yDoBTmkRniD8tz6wVXjQENOTiv7uV/
-	 okBLQuo3SujhSlL+qOVUSV/8egp3kK1uzDL0MW7IcQBcYOGuCecBBBjb7i2fxStPjcgRR
-	 D0d25ThIWqiPqnbjhSFl32lNa4vlh0QW9vQ/kkyaYJFM2dznlb5RUpjx/r/WeqUBL7g==
+	t=1796382327;
+	b=aO4d2YDAbgHY975t/ej9JORrWbGuq2qMC9aGq/rNLCpffs6x2CNMaLDhCaLH1XITxofq
+	 olq5K6wU0XqretlEIlGNamI4fdTr2uPcIPgPkc0/AZGF4WvqWiKt7G3UbVfBfmHrtZ85s
+	 gL59evvF6/LNxbahgJOJpujYqLt8686J0lRpkw2915cbj3CxZckDTFjHhaXSiD+Vuim4m
+	 /Ef/C+7MD5ATNlZfJ1ZBI5kALPNPhIgJFtF9VKjUz1QndMh+aHwbDcTrJw6YdoiEVkQbA
+	 ajVPSeS0WcKFddVeKP3EMujjTbmWazazHyAOY1VthHIcm13WJFKWk9+fvBGElqZrvOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382327;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h7vdWB5Ms7QAIXiFS5Y5zf7RYwQz/vJTOLlevXJ25bI=;
-	b=nHOOrejiB3V3ald4gjsAAD5CKnN1ruXayglkhSHGiwG+qsZQ62zuwedfG+5INW5kLuOY
-	 GcsIQ5KAei+JeZJFKe3sJ0DggaBTaTgmq1rrfqqigQKss9ae9OL02Xi96GvAfPgiNgZ/a
-	 twarJfdJjBkuL0OYPF3ot1VeXBprn9p+nm/oMZt7RMPH+7Mqa195ikucFl0Bs6tG1Espe
-	 lhyeYibmw5DI6l//Lgvn/b8MSyIsUQx543evdvKk/KuqWKE6yI2BzhY9qEHhF+ra08Ymr
-	 V5LlKkxw4p3q9EYLDq73i9TRdQPCudQSnfjQiPJzo9TqBy5GEWWGc6SgdUTTkbJNqNw==
+	bh=9ZWLmSoxRYskV2bh2Om8TYHPUy3kRqXW6XQ8MmthIbI=;
+	b=F0D023dL5hp/2Z+oUJDjSOGD5EVBHRQEC3ukcppfZROeHjaxC8yuP5Szz3+2oV7XoLgF
+	 rDd8Madd91EBEMbYFMQCUmkuFVUmXc/zWdSEjKkx1qb3/lSHt5hGld7PFIdTaYN0qnXaw
+	 q7WGV+xw5wdH+X33ytTLJfiQgZrrrTxicU2dXb+sgpz2GoO8X7MJyPF1CVCReS0j2okcq
+	 OghSbLAqGIcPZDuz8KodyNL4+AD+Zm1tja8Zsuqe6Ry4pFbzSIk9teU0Rpy1JYwDagRAl
+	 BSnkYUl9ac5B8x74Wytfu0S5H0NCNDWrZyn8eyt5iB8xD81fMsf0HTD0bmvFUTSmSSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nPMglp4X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tE0nuQ6J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1301E606A322;
-	Fri,  4 Dec 2026 11:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE58606A334;
+	Fri,  4 Dec 2026 11:05:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nPMglp4X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2DC1F000CE;
-	Fri,  4 Dec 2026 11:05:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tE0nuQ6J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDA801F000C2;
+	Fri,  4 Dec 2026 11:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382324;
-	bh=h7vdWB5Ms7QAIXiFS5Y5zf7RYwQz/vJTOLlevXJ25bI=;
+	s=korg; t=1796382327;
+	bh=9ZWLmSoxRYskV2bh2Om8TYHPUy3kRqXW6XQ8MmthIbI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nPMglp4XFL8XxC69FSPKg5GtvtzwSRPYfZ1UIlTuFnlJy/vM9CMgFlttza5vO63XX
-	 DglXuq/Qtt4VDg2Rie2ZeWx90WEjBcTZj1tXTcSc2yAaiv1IEOqkLI06IlL1v24fJi
-	 EadlsTHN2DB3KEzn1Af8Mt/o7WjSbFFtPFRnajmQ=
+	b=tE0nuQ6JiGYGsfz5zy4/1ZIC7LuGqIHs1sfZA1fkAlJDzsqJgWRyzaEKS60wMAC0E
+	 63pnmQ+SN6c/fm8ev4BKG/mc8mb6bKakNXsy9HRJl5tMU/uY5Dhx6HZqfq9w2QwDz7
+	 0C/rUqM1nhee3AYlBqq2DQw2MwvgcRrZIyVX25Ig=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>
-Subject: [PATCH 6.18 403/703] ata: libata-scsi: fix the INC_512 bit test for SECURITY PROTOCOL IN/OUT
-Date: Fri,  4 Dec 2026 19:05:02 +0900
-Message-ID: <20261204100638.547387581@linuxfoundation.org>
+	Qiang Han <qiangh@amd.com>,
+	Philip Yang <Philip.Yang@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.18 365/703] drm/amdkfd: wait for the queue quiesce in concurrent SVM evictions
+Date: Fri,  4 Dec 2026 19:04:24 +0900
+Message-ID: <20261204100637.523077666@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,37 +69,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Qiang Han <qiangh@amd.com>
 
-commit e2954988bb987c1432806379f602573d2388df93 upstream.
+commit 8c417209754a9d2cd8dc1e78c0dfadefd0ad0e82 upstream.
 
-ata_scsi_security_inout_xlat() tests the INC_512 bit with cdb[4] & 7.
-INC_512 is bit 7 of byte 4 of the SECURITY PROTOCOL IN and SECURITY
-PROTOCOL OUT CDBs (SPC-6, tables 280 and 282), and bits 6:0 of that
-byte are reserved.
+With XNACK off, svm_range_evict() leaves the GPU page tables in place
+and relies on the process's queues being stopped before the MMU
+notifier returns.
 
-Test bit 7 instead.
+Only the first eviction (evicted_ranges == 1) calls
+kgd2kfd_quiesce_mm(). The quiesce preempts every GPU the process has
+opened and takes milliseconds. Any other range invalidated in the
+meantime sees evicted_ranges > 1 and returns at once. The core mm then
+frees, migrates or reuses the page while the queues still run, and an
+in-flight SDMA or blit copy accesses it through the old GPU PTE. The
+result is silent corruption of the copy, or of whatever process now
+owns the page.
 
-Fixes: 818831c8b22f ("libata: implement SECURITY PROTOCOL IN/OUT")
+Hold a new svms->evict_lock across the first evictor's quiesce, so that
+concurrent evictions return only after the queues have stopped. This is
+the scheme amdgpu_amdkfd_evict_userptr() uses with
+process_info->notifier_lock. evict_lock nests inside prange->lock and
+is taken nowhere else. Under it, the quiesce path takes the dqm lock,
+which is already used in MMU notifiers (memalloc_noreclaim).
+
+One way to reach this: a pageable hipMemcpy() larger than 1 MiB. ROCclr
+pins the buffer with hsa_amd_memory_lock(), libhsakmt registers it as
+a KFD SVM range, and host memory pressure (reclaim, compaction,
+allocator purge) invalidates the range.
+
+Fixes: 8a7c184a16d7 ("drm/amdkfd: svm range eviction and restore")
+Signed-off-by: Qiang Han <qiangh@amd.com>
+Signed-off-by: Philip Yang <Philip.Yang@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit d443bd2512c04a5d34c4473ce9ce2f2a6f7bf8f5)
 Cc: stable@vger.kernel.org
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20261116191008.2954277-2-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ata/libata-scsi.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h |    2 +
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c  |   35 ++++++++++++++++++++++------------
+ 2 files changed, 25 insertions(+), 12 deletions(-)
 
---- a/drivers/ata/libata-scsi.c
-+++ b/drivers/ata/libata-scsi.c
-@@ -4473,7 +4473,7 @@ static unsigned int ata_scsi_security_in
- 		return 1;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -887,6 +887,8 @@ struct svm_range_list {
+ 	struct list_head		deferred_range_list;
+ 	struct list_head                criu_svm_metadata_list;
+ 	spinlock_t			deferred_list_lock;
++	/* serializes XNACK-off evictions with the queue quiesce */
++	struct mutex			evict_lock;
+ 	atomic_t			evicted_ranges;
+ 	atomic_t			drain_pagefaults;
+ 	struct delayed_work		restore_work;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -2023,21 +2023,30 @@ svm_range_evict(struct svm_range *prange
+ 		if (prange->start <= last && prange->last >= start)
+ 			atomic_inc(&prange->invalid);
+ 
++		/* The MMU notifier must not return before the GPU has stopped
++		 * accessing the invalidated pages. Only the first eviction stops
++		 * the queues, which takes milliseconds (HWS preemption on every
++		 * GPU of the process). Serialize all evictions of this process so
++		 * that a concurrent invalidation of another range waits until
++		 * that quiesce has completed instead of returning while queues
++		 * still run on stale PTEs.
++		 */
++		mutex_lock(&svms->evict_lock);
+ 		evicted_ranges = atomic_inc_return(&svms->evicted_ranges);
+-		if (evicted_ranges != 1)
+-			return r;
++		if (evicted_ranges == 1) {
++			pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
++				 prange->svms, prange->start, prange->last);
+ 
+-		pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
+-			 prange->svms, prange->start, prange->last);
+-
+-		/* First eviction, stop the queues */
+-		r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
+-		if (r)
+-			pr_debug("failed to quiesce KFD\n");
++			/* First eviction, stop the queues */
++			r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
++			if (r)
++				pr_debug("failed to quiesce KFD\n");
+ 
+-		pr_debug("schedule to restore svm %p ranges\n", svms);
+-		queue_delayed_work(system_freezable_wq, &svms->restore_work,
+-			msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
++			pr_debug("schedule to restore svm %p ranges\n", svms);
++			queue_delayed_work(system_freezable_wq, &svms->restore_work,
++					   msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
++		}
++		mutex_unlock(&svms->evict_lock);
+ 	} else {
+ 		unsigned long s, l;
+ 		uint32_t trigger;
+@@ -3335,6 +3344,7 @@ void svm_range_list_fini(struct kfd_proc
+ 		svm_range_free(prange, true);
  	}
  
--	if (cdb[4] & 7) { /* INC_512 */
-+	if (cdb[4] & 0x80) { /* INC_512 */
- 		if (len > 0xffff) {
- 			ata_scsi_set_invalid_field(qc->dev, scmd, 6, 0);
- 			return 1;
++	mutex_destroy(&p->svms.evict_lock);
+ 	mutex_destroy(&p->svms.lock);
+ 
+ 	pr_debug("process pid %d svms 0x%p done\n",
+@@ -3348,6 +3358,7 @@ int svm_range_list_init(struct kfd_proce
+ 
+ 	svms->objects = RB_ROOT_CACHED;
+ 	mutex_init(&svms->lock);
++	mutex_init(&svms->evict_lock);
+ 	INIT_LIST_HEAD(&svms->list);
+ 	atomic_set(&svms->evicted_ranges, 0);
+ 	atomic_set(&svms->drain_pagefaults, 0);
 
 
