@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384796;
-	b=D08ABSDjZuLI+Mdc0ywZ32ifiaqMlo6qum3Snts28GUIAXaZYT1PaNBjLNu2NAf7KIcZ
-	 l64aTNSyGDVg/YcdBU/1/GpM/rqxYoG3Z1WWrxRNr3md6Cb0IiSkgEPKXv79feiK/Oe3o
-	 ThYJWqfA/tM+/kiV1DIZeXGF1mzgyCRMdgn0nkdZcRN76ITpPZkHs8C6g8T9VUyo/Lt2p
-	 p2uX72fXsNKNrNuUsGgPtbugmvw1V9EHfpqTNgZEmsT8X4BAYKlUTofT4OMoyD92mXzhH
-	 elqvjxXakk2l0leqTIexT2VL0/jKes+TmbwXBNMWOaZUFl/ka9752GfO5JGf3OHfBlw==
+	t=1796384798;
+	b=RXT9OJry3XrwOVOhih8iZKBLaO1wNFtTEIfLqMBccaFVqclzTBFf98jEfKkVkAHTi/qe
+	 romTuqEHsZL3BNZNmEjoFwRRUzNIZunOGC5Lhds0Jn8o3AQzT4tPif77xfaejwPlMfD+i
+	 LE2zc+7WYBy3epw0QA9YukLfMmVw5NxGE/YbJa2Czh3IsQzgIzV+s90o9iGjLsStmAGTf
+	 T9Tyw2Rr2RzrK/Ub8eVGfxxBHAi4OJWRKhL3n56HGuBxgH1L/j6KuuqMFNfoiw1YWQM2h
+	 iv+ju+cNSrlT0g92TdcMArXd+DkP9qLZbIZZ14n3r4wr5rg3/quyidUbi5nV44ByJfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384798;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dtnE7HIxwTjXt0UmS5+/keVj7MuHJjO8h6/nkqkJnu8=;
-	b=agRNzkzMtGU3bMN1PJ28ZicBEsQIBWsZ+lzi2t8Ct+qohzVV4KRszyLDg5McAA89w3iR
-	 768YVop57JnfSF7yV+734q/h9bFu6who11lCnc7+DrGsNkNJGcDKL9bRCvMRX32z51h1A
-	 bKUpGYzYGvlZSmUpJKg60HAbs3Pg911xPmEDGKMg2Gn/YVmJ6d9yvl0XMSabGoooyfM+F
-	 A3nd/IygBdFdXKoMimYu5DZuMfF6D4zHvqINvPvN1upyB+iMtekW7dypQN31EclcJgmwO
-	 dhs2ck+Hb8qq3ProyylbL/avhpVdCK/HnmRBU7ww3t8NfQgV6I+BkG8FlQST+imEGFw==
+	bh=zDyG5+s1A6Rzam+yehqwTbV6bty6DqG+1xOGIv9c+f0=;
+	b=dOLsbMUYwsNOSymL8QXNYvQrNtMd49CtmzQvPqZFiBu2vpm1dQ2yzYh9WS2cB+umpqpU
+	 SPCx4sdIjxAqd8iVN4elUlUvgEoxQltmq4e6S/4jiRnKeUHQKmlDDwHK2kEsxK55lpo99
+	 sknO670GF1ZDB1SkTV3O0UA+BwyIZ9gINgAMwQd/KFU2PRnstB2di8Rr9/Ppqvlwa0rWR
+	 sps1VuQhB3zHe6RQGRIHc0vCKd6HtrJyZlpQaB7EYzeOHAWg9kcsKm+LWwTJCVJ4cZuM9
+	 xP6euK5zTI44/Nva4Ao7GUckeSMxdyf7gjL7VrFivpPNKQUFCaHJtVOVsdqrGivUzFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="GjQ/iLi2";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aC4cUsXL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB93606A322;
-	Fri,  4 Dec 2026 11:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8899D606A322;
+	Fri,  4 Dec 2026 11:46:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GjQ/iLi2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661361F000CE;
-	Fri,  4 Dec 2026 11:46:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aC4cUsXL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3551F000CE;
+	Fri,  4 Dec 2026 11:46:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384795;
-	bh=dtnE7HIxwTjXt0UmS5+/keVj7MuHJjO8h6/nkqkJnu8=;
+	s=korg; t=1796384798;
+	bh=zDyG5+s1A6Rzam+yehqwTbV6bty6DqG+1xOGIv9c+f0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GjQ/iLi2Z2Xa32SpOCngMger6GH7qo8e2cQCYLKU8IhAvs7NiUtuNyGdeBo9NUvyD
-	 B+g6nj/ZcYcoT7OrGHNw8TcNFE5m8xm+yKunFYoaGrXmRisplEVotujBp3iq+ufF0z
-	 8Oo2z71NlAECW6xM7pv5MKdiz1SboKWTbZRMBYH4=
+	b=aC4cUsXLQyWRcRCduYkn3+atJtfeVNzr89givYmeAlSW4UKiKqrYktNOyiAoJTpfs
+	 4Qqv1KyME0aGrR3QuMMI6H6hsVxlJwpxPHNSlYFKj/m3eVbqR45B/bbs/LzpOgoYsG
+	 RZw3PCmkdtp+pWU6l6i0gj6VZJdpB7TH1zTfcbAs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Hui Su <sh_def@163.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0298/1167] perf evsel: Restrict incremental open error unwind
-Date: Fri,  4 Dec 2026 18:55:25 +0900
-Message-ID: <20261204100709.794037101@linuxfoundation.org>
+Subject: [PATCH 6.6 0281/1167] crypto: omap-des - fix crypto engine cleanup
+Date: Fri,  4 Dec 2026 18:55:08 +0900
+Message-ID: <20261204100709.368051301@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,68 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hui Su <sh_def@163.com>
+From: Guangshuo Li <lgs201920130244@gmail.com>
 
-[ Upstream commit d023b2110d0d7232ba952a486c497ba8817f6f66 ]
+[ Upstream commit 5d69ed4cd4f9c68ff9a6ebb2e8a1079223a4ec6e ]
 
-evsel__open_cpu(), evsel__tool_pmu_open() and
-evsel__hwmon_pmu_open() support opening a subrange of a CPU map, bounded
-by [start_cpu_map_idx, end_cpu_map_idx).
+omap_des_probe() allocates and starts a crypto engine, but the remove
+path does not call the matching crypto_engine_exit(). The probe failure
+path already performs this cleanup.
 
-Their error paths, however, unwind using "while (--idx >= 0)" all the way
-back to CPU index 0 regardless of start_cpu_map_idx. If lower CPU indices
-were opened by an earlier invocation, a later incremental open failure
-therefore closes those existing file descriptors and overwrites their
-slots with -1.
+crypto_engine_alloc_init() creates a kthread worker for processing
+requests. Without crypto_engine_exit() during driver removal, the
+worker is left running after the device is removed.
 
-Before this fix, running the new incremental open test demonstrates this
-corruption:
+Call crypto_engine_exit() after unregistering the algorithms and before
+tearing down the remaining request handling resources. This stops the
+engine and destroys its worker.
 
-  $ perf test -v "Tool PMU"
-   12: Tool PMU:
-   12.1: Tool PMU                                                      : Ok
-   12.2: Tool PMU leader                                               : Ok
-   12.3: Incremental open error unwind boundary:
-     FAILED: CPU 0 FD overwritten: FD(evsel, 0, 0)=-1, expected 4
-  FAILED!
+This issue was found by manual code inspection.
 
-Stop the unwind at start_cpu_map_idx so that only file descriptors
-opened by the current invocation are rolled back.
-
-After this fix:
-
-  $ perf test -v "Tool PMU"
-   12: Tool PMU:
-   12.1: Tool PMU                                                      : Ok
-   12.2: Tool PMU leader                                               : Ok
-   12.3: Incremental open error unwind boundary                        : Ok
-
-Fixes: 4804e0111662d7d8 ("perf stat: Use affinity for opening events")
-Fixes: 240505b2d0adcdc8 ("perf tool_pmu: Factor tool events into their own PMU")
-Fixes: 53cc0b351ec99278 ("perf hwmon_pmu: Add a tool PMU exposing events from hwmon in sysfs")
-Reviewed-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Hui Su <sh_def@163.com>
-Acked-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-[ sashal: Only the evsel.c hunk of the upstream change was applied, as the same one-line loop-bound fix; the tool_pmu.c, hwmon_pmu.c and new test hunks were dropped because those files don't exist in this tree. ]
+Fixes: f1b77aaca85a ("crypto: omap-des - Integrate with the crypto engine framework")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+[ sashal: Kept the tree's tasklet_kill() context line instead of upstream's cancel_work_sync() and inserted the crypto_engine_exit() call before it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/util/evsel.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/crypto/omap-des.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index ff9ad7637562a..139956317a33a 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -2174,7 +2174,7 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
- 			FD(evsel, idx, thread) = -1;
- 		}
- 		thread = nthreads;
--	} while (--idx >= 0);
-+	} while (--idx >= start_cpu_map_idx);
- 	errno = old_errno;
- 	return err;
- }
+diff --git a/drivers/crypto/omap-des.c b/drivers/crypto/omap-des.c
+index c5e7064be9c55..d689a15edffc0 100644
+--- a/drivers/crypto/omap-des.c
++++ b/drivers/crypto/omap-des.c
+@@ -1092,6 +1092,8 @@ static int omap_des_remove(struct platform_device *pdev)
+ 
+ 	omap_des_unregister_algs(dd->pdata);
+ 
++	crypto_engine_exit(dd->engine);
++
+ 	tasklet_kill(&dd->done_task);
+ 	omap_des_dma_cleanup(dd);
+ 	pm_runtime_disable(dd->dev);
 -- 
 2.53.0
 
