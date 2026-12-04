@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384035;
-	b=S4ZasDLqQYxfqGhHPDiKKLIdAZgvlGVSKt063zbZFZiBa2eTrjkxlsjiAa943baTg/0o
-	 iw7S5LeW9ZiKxqxBeWQLPcGzZkckQTEhnLxmi7vAVJ1+YoPY7Hkt3LLHspj32JxerzAoC
-	 5BXsPrgTrG0kabs/cmX/q43Lg+srAlAE8sYY/SzUvW0N3muMZGYoA0T4DpWba2b2kUyLa
-	 KhhymdWAYYuDCgD0LTU34nM6MFSoLCJfnHlVz5dOnZkWV9SyVTBzBgeFB9cPPcqGBNrQ0
-	 zGUoZLP9xR+vJY4wDQAGjca7gjpCY5ADZheu9+YoyGCRg6XZGpVIM6vr3FGqu+1IqbQ==
+	t=1796384037;
+	b=WFVbYsosI1XHEikUk7Lcax0m1emEYSqpV8zuoMLnDCca+uu8w7NngorRB69vD2w3MLFj
+	 Qs2Y7S/vTnAg1BmUPqMHbykKgS/X+5/5ZWc1jHLKtiacRHXPrUU95g85ByNHC4X0cQgQJ
+	 NSsiab3w90ZrlgTEe74x27rUvUvZ4IvXzCe4GBwY5XpP/ZgYGgHw67tHSZ3S3BjakX7e6
+	 NUglKa8ViJMG6NHINTAOocIfOvDJQMpvwxbAz/gA6wzGaqY8vlSLZIChEageGjiFzfPdJ
+	 SG6owhNwtVyQ9pn+Y1dOcc03XPiGoTA73yxL+4OW71TtBUhEPhDx+xeLh+SqEjAQquw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=evPGyVk7BIhKevsstJwcq5D27zmDJpErlPcWnR9NKkI=;
-	b=YHj5RzrTbWaljIPXqsec7SJcHyvs72dAozvCwdvIMd9LxfMjACMNvh9P6F0CxFauA9dG
-	 d/AkGuUwfN4s7Iosd+lDbb0+5hPYh7BtMB3d8EWNUUo3B6xY0GiV1Z8OoUggDTZ5NGiDX
-	 tDGGK9V8005AOLo8FpXSSVV6YHnSfsqIDKs5HA0Wjj76JirdfkRQhr/CtXtTYnCYsSwJl
-	 /aE37zzQXKw+AK+9MLDS2TimAnPkUeNuLqFOAubmVE9AZ9DnVFWz1zZDtHFxaFPJGEZ4F
-	 SEUafFK1HNn2AEaAEl2knbsa2UFIh8gqpHhe4XWuczK0iwgBaszZjAQEAVOs/6XutCA==
+	bh=3ukNlovjzBri8VQZnEw0ijWGNYaFI5aoGHYpgYoQvPU=;
+	b=sO1qnmIy9kDIRPeYoBLsZR4VjEv0WCWf3+NQAZHDoaBOVMLQEvTqb9rFojidiG9ULcGL
+	 b4BFzuMFFPZLv6cXkjAEBFNvZZg2pIgBIG7QmPSNztbf6nnI28X0zkoi8Y9fJQTtGi9nQ
+	 /x/XluDM9ki4f6nw33ZG+4qUbXy5YbxIQprTUqIB1TPYrItRZaDGDl514B+u+hBsqfXwz
+	 w5OWCd/1bKOq4cqgXPFI/6i1DkFGUu2UqU4mJqUJX3g+xLxMTLpcYFpP7Rs01alvWJUgS
+	 SuNNSPUDjXea8ZYBH8cG7/SegHZf6ACatJVu/ISF6vmE/Q9aUn6L3cug/KJIw/nz/uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mELXZF1q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sgz2tlrI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207B7606A33B;
-	Fri,  4 Dec 2026 11:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FDF606A32D;
+	Fri,  4 Dec 2026 11:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mELXZF1q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FAA31F000CE;
-	Fri,  4 Dec 2026 11:33:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sgz2tlrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6E251F000C2;
+	Fri,  4 Dec 2026 11:33:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384035;
-	bh=evPGyVk7BIhKevsstJwcq5D27zmDJpErlPcWnR9NKkI=;
+	s=korg; t=1796384037;
+	bh=3ukNlovjzBri8VQZnEw0ijWGNYaFI5aoGHYpgYoQvPU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mELXZF1qrsFXxuOYtt+5FKf21i24yvmZpwcpwHqKm8X1SyqrV8gZkNywavamD4OFr
-	 91REjs0ZGB0otfVR7eIAoUvtt5VsfqOeuKHBVdYIo44zwwPNbCEYB1fRuNOQDqLPhG
-	 uz+QWUdkTCsSZ3PkoiAQ3XMXTlPr/r76rHXS9nO0=
+	b=sgz2tlrI6KokaZDSU8o1KtuVPH+JBG+Ya4mjlaubHgSwNuUWKQyCMNRWBZHzeA5O7
+	 KqyAmlWPYnn1zvCowcoO2rxEDTsdyeTOvsxCxg8/GqWymSuNvTYmCFF0cpKTevSXZV
+	 l+g7mGiwgxD+efYNTCR8WCN7aRqQeKOG5vdyF3h4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anthony Pighin <anthony.pighin@nokia.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Andrew Lunn <andrew@lunn.ch>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.12 469/555] net: gianfar: clear the pending Rx skb when freeing the Rx ring
-Date: Fri,  4 Dec 2026 19:08:32 +0900
-Message-ID: <20261204100627.168853177@linuxfoundation.org>
+Subject: [PATCH 6.12 470/555] net: microchip: encx24j600: Avoid unsequenced accesses to jiffies in encx24j600_tx()
+Date: Fri,  4 Dec 2026 19:08:33 +0900
+Message-ID: <20261204100627.194873481@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,50 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anthony Pighin <anthony.pighin@nokia.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-commit c35761f43c582460b45429f51be5c2a0f07ed9af upstream.
+commit 5ec918f8d66a0311c52cc767ade67e7019beb176 upstream.
 
-gfar_clean_rx_ring() keeps a frame that spans several Rx buffers in
-rx_queue->skb between NAPI polls. When the interface is stopped (close,
-MTU change, reset), free_skb_rx_queue() frees that skb but leaves the
-pointer set, and nothing clears it when the rings are set up again.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in encx24j600_tx(), which
+can break the build with CONFIG_WERROR=y / W=e:
 
-After the restart, gfar_clean_rx_ring() picks up the stale pointer. The
-first buffer it sees has RXBD_FIRST set, so the overrun handling frees
-the skb a second time. By then the skb has usually been reallocated, so
-the second free releases another owner's skb and data while they are
-still in use.
+  drivers/net/ethernet/microchip/encx24j600.c:898:14: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
+    898 |                   jiffies, jiffies - dev_trans_start(dev));
+        |                   ~~~~~~~  ^
 
-Clear rx_queue->skb after freeing it.
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
+function call is indeterminately sequenced, meaning any side effects in
+the arguments are unsequenced.
 
-Hit during development, as intermittent kernel panics in our automated
-regression on an NXP LS1021A board (eTSEC), in an L2 Ethernet traffic
-test that shuts and re-enables ports. It was seen on 6.6, 6.12 and
-6.18 based kernels, crashing in unrelated places such as
-kmem_cache_alloc() called from build_skb() in gfar_poll_rx_sq().
-With the fix, the same test ran 90 bounces with no warnings or crashes.
+Add a local variable to hold the value of jiffies before the function
+call so that there are no unsequenced side effects, clearing up the
+warning.
 
-Fixes: 75354148ce69 ("gianfar: Add paged allocation and Rx S/G")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261112143140.1395197-1-anthony.pighin@nokia.com
+Fixes: 04fbfce7a222 ("net: Microchip encx24j600 driver")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2196
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20261114-encx24j600-wunsequenced-v1-1-c978fc36cacd@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/freescale/gianfar.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/microchip/encx24j600.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/net/ethernet/freescale/gianfar.c
-+++ b/drivers/net/ethernet/freescale/gianfar.c
-@@ -1104,6 +1104,7 @@ static void free_skb_rx_queue(struct gfa
- 	struct rxbd8 *rxbdp = rx_queue->rx_bd_base;
+--- a/drivers/net/ethernet/microchip/encx24j600.c
++++ b/drivers/net/ethernet/microchip/encx24j600.c
+@@ -893,9 +893,10 @@ static netdev_tx_t encx24j600_tx(struct
+ static void encx24j600_tx_timeout(struct net_device *dev, unsigned int txqueue)
+ {
+ 	struct encx24j600_priv *priv = netdev_priv(dev);
++	unsigned long j = jiffies;
  
- 	dev_kfree_skb(rx_queue->skb);
-+	rx_queue->skb = NULL;
+ 	netif_err(priv, tx_err, dev, "TX timeout at %ld, latency %ld\n",
+-		  jiffies, jiffies - dev_trans_start(dev));
++		  j, j - dev_trans_start(dev));
  
- 	for (i = 0; i < rx_queue->rx_ring_size; i++) {
- 		struct	gfar_rx_buff *rxb = &rx_queue->rx_buff[i];
+ 	dev->stats.tx_errors++;
+ 	netif_wake_queue(dev);
 
 
