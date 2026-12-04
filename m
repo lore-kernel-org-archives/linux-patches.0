@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385117;
-	b=Xa3KfLEYVyATXKLFT27Yr3LjcWyIh2AbrWcg8L5N9iDUBZXVYZ09GRZNUfgkx1yhEXWE
-	 y74tyzd3Dh9U8dMxq84HraAhjqdeb4IfXfwNpjyrNX+EkIsQ7z81jqXqybIxgtBBmW3Af
-	 hHZYJLD4+bJdglrR6mvmckClz4V4HHi8J9gJzlezLYn6Y/35snZTBHZZ2IJnwtKayiW5U
-	 uPooObk7TQ+tgPlUBflb3B0Lq074kyr+6S9O7zPr+la/nYMkXl4K2BPuR6gpyb3RPJSwJ
-	 Wrt1eBzTUaB+HwvSi2dkOe2Bz2ikppVBubwi9Z+GnhBIFxOrRbEnCvRqidpc0+fs+Uw==
+	t=1796385120;
+	b=BBozOvEds8dab7HBQXFAAZRIuSssmdj++PhsMyDuz2oCR3/0M641AA9JGhWpr/9DcL0h
+	 +zlmmlzcy8aX+X09XVaHDQ5ZFvqWhOAP4miXsnoCN+7apijo1Umvp3xvS8b+Sryx4Hv9k
+	 LIESX55sUOJ7LUm7PIDLXm+FGFb2J7vKYOLwkZhJavyUrS8LZGmJfXIcuykf5IraEid0l
+	 d1olISK7iG2I4KmkYk19HJz4+iSq1i2TblYzKKNZ7L5sLSeXp7Fy+Ii8JBBKUcEKXe4s/
+	 mZYmUpbqkhTBbdK288AQpYFgQFQiH/TkG5CROb67kl+MaBgoxDV3wWGCYshNrz8hutw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385120;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fDdX8uwCgmZqSNq+KxUtnoyLozNRAZBljODHwloL6c8=;
-	b=cO1AXQ8qN/iBWaIP2lbvAnaWLIcYPPht+GAVM2S5k+VX0pRDgWlZbJW4qM8XjBQQlBW6
-	 8pEyHfdHFYbIwhD+moPYpZzkVu8pC/D3E4oSEdpvlWEapvwoMQPK9PQCnWzwwQ90ZhBnP
-	 L5mi60uo5lARkpL8YzEuMtvYtvcacOco5UmiOm3ScZWMv2mmQ9dKYWdOOXJXIHNtZUkP/
-	 xZrbPDwIMj1t/FmkIx3T9YKjRzy0jEiDypYS19QPvfX+WW476Ll6H5nET9/MARaPXM9Bf
-	 4zDUlTvQ5TL5GsUdKu2WtUcbtd1PdE6kkutKLFwXSNKQqmSUoUg0H4oCJiiAIGhNvew==
+	bh=C1M2+UO/jPbeTWr9ZhzPAuT5Yw5uXStEN0MyNc7d2T4=;
+	b=EJcMrVczEZapAuY9N2m4Uq2psThSItYLt/9aUxOR2CGeSp7cxgrXcDaWiGfNk7sn4x+p
+	 cd/RfX0uZgkAXOT0n2ACjLu6X65yDc3haExzMgJ3BrosBrF2pSSlBpYfOtaZxbvZiznYY
+	 hDM9T13Hq/ZVwDRMh/6uyWeCEXqwq9n9Llyu1kuCKyjiR270yPebs/I0XLzNYf+LM4LQ7
+	 tKAR7eRL4SLEd8vnx7VCc4LkDGypY6JMjxj/Ufg57yBjWi+cq0/giPw0BecKK/tdklKvx
+	 aY0Ji7bBVI4CbzzfJdU79iYZJY2FVW79LCtwo6acEYReZRURnCKbcVwqJwATYl/peDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0SOLkkGH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ePc2Xp1S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E98606A322;
-	Fri,  4 Dec 2026 11:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6BC606A330;
+	Fri,  4 Dec 2026 11:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0SOLkkGH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 010D91F00937;
-	Fri,  4 Dec 2026 11:51:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ePc2Xp1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F38F1F00935;
+	Fri,  4 Dec 2026 11:51:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385117;
-	bh=fDdX8uwCgmZqSNq+KxUtnoyLozNRAZBljODHwloL6c8=;
+	s=korg; t=1796385119;
+	bh=C1M2+UO/jPbeTWr9ZhzPAuT5Yw5uXStEN0MyNc7d2T4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0SOLkkGHa3rqpJbLLXHNPZpNLoZv+xCZlSWS3FpwiU0HO/w7ahAy6n2etoC6WbVY/
-	 jIk1UVz4KypxMLGNp15LMPRZSU6CLU4IFz5cOq0wZsNCL8UzbS8QFZQfAsdoYG3Qsz
-	 Dk7XafzeTfnC2/wariBOzoMgjGDOvEl3pY1Jqb7o=
+	b=ePc2Xp1S6DYXqdRzmXVRHBh5XO5sX95VEUq49tOIPnVwYY3Is2cw0AMM1S4/F8mEE
+	 5x/EhuzGyW1Ga7ORez4T4s4YbrgK3Dbt64WYJh1TpvfIx1k7kAyY57i8zpa63R8q8H
+	 4rva7dfnhS/Ck11GCR9q0vJCvH+l/GBYic/hYg8U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuan Chen <chenyuan@kylinos.cn>,
+	Josef Bacik <josef@toxicpanda.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0426/1167] bpf: Claim the per-CPU send_signal irq_work before filling it
-Date: Fri,  4 Dec 2026 18:57:33 +0900
-Message-ID: <20261204100713.114941682@linuxfoundation.org>
+Subject: [PATCH 6.6 0427/1167] bpf: Use the frame mem type in devmap egress XDP
+Date: Fri,  4 Dec 2026 18:57:34 +0900
+Message-ID: <20261204100713.141617662@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,79 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yuan Chen <chenyuan@kylinos.cn>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 2d1f101ee619435873ed8a23fcb3bd09204a5024 ]
+[ Upstream commit b3ca872947ef322c475ceaa7a76a9ebb3356152e ]
 
-irq_work_is_busy() cannot see the per-CPU send_signal_work while
-it is being filled: the check only matches after irq_work_queue()
-has claimed the work. A concurrent caller therefore passes it, both
-callers race for the same irq_work, and the loser's signal is
-silently lost along with its task reference while the queued work
-runs with a mix of both callers' fields.
+A devmap egress program that removes a whole fragment of a redirected
+xdp_frame with bpf_xdp_adjust_tail() or bpf_xdp_pull_data() frees it
+with page_frag_free() whatever the frame's memory type is. For a
+MEM_TYPE_PAGE_POOL frame from a page_pool based driver this drops the
+page reference owned by the pool while the pool still accounts the
+fragment ("page_pool leak" bad page, leaked pp reference).
 
-kprobe, tracepoint and perf_event programs exclude each other on
-the same CPU through bpf_prog_active, so for two callers to meet,
-one of the programs has to be a raw tracepoint or an fentry one.
-And since commit 87c544108b61 ("bpf: Send signals asynchronously
-if !preemptible") this path runs with IRQs enabled too, so a hard
-IRQ can interrupt the fill as well, not only an NMI. Found by code
-inspection and reproduced with a perf_event NMI program racing an
-fentry one.
+kernel/bpf/devmap.c:dev_map_bpf_prog_run() points xdp.rxq at an
+on-stack
 
-Claim the work through work->task itself: cmpxchg() it from NULL
-to the target task before touching the other fields, and set it
-back to NULL once the callback has consumed them. A context
-finding the work claimed returns the documented -EBUSY.
+    struct xdp_rxq_info rxq = { .dev = rx_dev };
 
-Fixes: 1bc7896e9ef4 ("bpf: Fix deadlock with rq_lock in bpf_send_signal()")
-Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
+whose mem.type is 0, i.e. MEM_TYPE_PAGE_SHARED, and
+net/core/filter.c:bpf_xdp_shrink_data() releases frags according to
+rxq->mem.type. cpumap, which runs programs on xdp_frames the same way,
+already copies xdpf->mem_type into its private rxq for each frame.
+
+With 9000 byte frames from virtio_net and an egress program that cuts the
+fragments off:
+
+  BUG: Bad page state in process swapper/3  pfn:10660b
+  page dumped because: page_pool leak
+   bad_page+0xbd/0x190
+   __free_frozen_pages+0x5c7/0x900
+   bpf_xdp_adjust_tail+0x3be/0x480
+   bpf_prog_dad43f894a3faff7_egress+0x15c/0x1cd
+   dev_map_bpf_prog_run+0x288/0x610
+
+The pool waits for these pages for ever when its device is gone. That is
+the harmless case. A page of the pool can hold more than one fragment
+while its refcount is 1: the first page_frag_free() frees it under the
+fragment which is still in use, and the second one runs into
+
+  page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0)
+  kernel BUG at include/linux/mm.h:1846!
+
+veth is not affected. It takes references of its own on the pages and
+redirects the frame as MEM_TYPE_PAGE_SHARED.
+
+Fix by setting rxq.mem.type from each frame before running the devmap
+program, as cpu_map_bpf_prog_run_xdp() does.
+
+Fixes: ca9984c5f0ab ("bpf: devmap: provide rxq after redirect")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261009022427.968304-1-chenyuan@kylinos.cn
-[ sashal: Backport uses cmpxchg(&work->task, NULL, current) and a plain get_task_struct(current) because the older bpf_send_signal_common() has no task argument and no siginfo handling. ]
+Link: https://patch.msgid.link/20261017163745.3341787-2-alexei.starovoitov@gmail.com
+[ sashal: Changed rxq.mem.type = xdpf->mem_type to rxq.mem = xdpf->mem, since this tree's xdp_frame has no mem_type field and keeps the whole xdp_mem_info struct. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ kernel/bpf/devmap.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 4b13ab0daa5f9..64898a0672006 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -821,6 +821,7 @@ static const struct bpf_func_proto bpf_current_task_under_cgroup_proto = {
+diff --git a/kernel/bpf/devmap.c b/kernel/bpf/devmap.c
+index 8ce3b152dcd5b..f4cc948a7b86f 100644
+--- a/kernel/bpf/devmap.c
++++ b/kernel/bpf/devmap.c
+@@ -337,6 +337,7 @@ static int dev_map_bpf_prog_run(struct bpf_prog *xdp_prog,
  
- struct send_signal_irq_work {
- 	struct irq_work irq_work;
-+	/* The claim: NULL marks the slot free for the next caller. */
- 	struct task_struct *task;
- 	u32 sig;
- 	enum pid_type type;
-@@ -835,6 +836,8 @@ static void do_bpf_send_signal(struct irq_work *entry)
- 	work = container_of(entry, struct send_signal_irq_work, irq_work);
- 	group_send_sig_info(work->sig, SEND_SIG_PRIV, work->task, work->type);
- 	put_task_struct(work->task);
-+	/* Release once the fields are consumed. */
-+	smp_store_release(&work->task, NULL);
- }
+ 		xdp_convert_frame_to_buff(xdpf, &xdp);
+ 		xdp.txq = &txq;
++		rxq.mem = xdpf->mem;
+ 		xdp.rxq = &rxq;
  
- static int bpf_send_signal_common(u32 sig, enum pid_type type)
-@@ -862,14 +865,14 @@ static int bpf_send_signal_common(u32 sig, enum pid_type type)
- 			return -EINVAL;
- 
- 		work = this_cpu_ptr(&send_signal_work);
--		if (irq_work_is_busy(&work->irq_work))
-+		if (cmpxchg(&work->task, NULL, current))
- 			return -EBUSY;
- 
- 		/* Add the current task, which is the target of sending signal,
- 		 * to the irq_work. The current task may change when queued
- 		 * irq works get executed.
- 		 */
--		work->task = get_task_struct(current);
-+		get_task_struct(current);
- 		work->sig = sig;
- 		work->type = type;
- 		irq_work_queue(&work->irq_work);
+ 		act = bpf_prog_run_xdp(xdp_prog, &xdp);
 -- 
 2.53.0
 
