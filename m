@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381639;
-	b=Xzy+WLbMh4PX7Yw+RVMV9q2v5foTu3gHr4//zuepS07IsDvQ3uJBykORjRg8MV7cEHAN
-	 xTZtcFYchVLDZ5uNFpBjlS0/2yplHwV1+ZKQkSBJlPodS0pgCbC3ot3+5bs9nWB07uM3Z
-	 UnvKTvt8df3hmfYNRky6gs/F2JczlFxlRDxyH3vlZl0MTN12823BhEHMLvOefeuwEHoPv
-	 VjGb7r+MKwzTms7nWCd5czj9OzijGPjXkRKIurPgXUCeQGaRRay+nw56SrBaR8rEtooAL
-	 Z59MFyGAnzgeAyPvXBZpDaUH5/HrrMR0/kknp/iwzdG/pL7A/RPZdkXCDv3hg6/UHDQ==
+	t=1796381641;
+	b=CqUReiH0evsqD8MDSTsDICcmka/r1tqQHWaWpQDLPnTLjh1xnZiZ4T08XdtGMyUMynDC
+	 pc925Xo+xtFI1Dkl7hGsV4pYdwSRp42vo1MQ3TKfLMUjglAG8I7DNEAEZloh7edtI/Xu+
+	 YqJgoxKONttFT0nhybHzbPLhOc9biSjVsPO4dVTIR+jO1PKLlZ9QJflJJCzcAMIwlfaLJ
+	 YhS9MbQBwn+zatSSCEosD9HzF0jJIfu1sNK1nd505zYj/A1woSWD5uSyN7FVsvVhXHNe4
+	 Rh9rH0QHfmNLpJqEMq73sE/BU7/nEEB7Cqo5wkse56uaE6GrZoXpFLqOo7G+x2niR3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VeMuwdn3bwzoyZYtaRkRHYZk9mKIP4cnazCo9yhulLs=;
-	b=A2JJwwjj6z6cMl8q7FkoTHuUh09U9OMAnKdMYuA/tTMX1VINKTtUVdtqQXRdXkEua0sp
-	 RpddInVZ0LaJyRKcoN5am9oPdgYOcXe0o8wQjiSHmOJODXP3M2ot7SXtkNV6gPNwO3wJ7
-	 IfLZlhonSr5ytULnbuxFMmDyaogPOmhtmeJt6/QJISB2y8nbmED+Rdeznh/GKukB2RZoQ
-	 Lu5uvCi4Tr8zDdiuq3obaJRg4Y+R6FzbLaFOhFCAig56kfweSc4QoXJj9hhylYmVNerj8
-	 oI8T/sIbZc9ZSdw5G5IBKl9aobLpSyxkhi04lluFzNCV2Fx2vWXeW94acoERZ4biu8Q==
+	bh=c5Oi0zVSBc0bHFMbLtlUlY/vMpf72NYSXp0FpuZrBl0=;
+	b=v1aS9nyIsQWVAuFhy/c6MMD9m6Y987yRaKpGxt6WJhvGlk+GVwdXOQGuuHBglRMqhAvt
+	 WYtcNVan0NVKbpR1JEiAzihddVPw7zOzcP+zEp8y8sSxe7+4f/naQ6SDTxzaAtvLswK+X
+	 tbs/Hs6TsdetUGbMFXTtj+l7KpOxLDzYtV92qUtLKM3xKHw4D5b9nxsJ0pyVveFUcuyyt
+	 ay34iWQaMdDIihcMjaIh3kjblhsY1uknPaVgYcVJRVHoCbgqL5IrJReSeKErOhESpFIjF
+	 OTOgjT8yvI6RBgOfsF0kaaNtarMXs3H/ATA7Mc4sQN1Q12XAIJ2RNSYNXO56k0z/1mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ErHD5kCH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=emC+XcLl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BAAD606A322;
-	Fri,  4 Dec 2026 10:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6810606A338;
+	Fri,  4 Dec 2026 10:54:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ErHD5kCH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34401F00931;
-	Fri,  4 Dec 2026 10:53:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=emC+XcLl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC561F000C2;
+	Fri,  4 Dec 2026 10:54:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381639;
-	bh=VeMuwdn3bwzoyZYtaRkRHYZk9mKIP4cnazCo9yhulLs=;
+	s=korg; t=1796381641;
+	bh=c5Oi0zVSBc0bHFMbLtlUlY/vMpf72NYSXp0FpuZrBl0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ErHD5kCHOHxsAwJEhov1DPEOqto0kHz1fslqzvbJ5f66o+KguVKdtq4qGCo0aPTtq
-	 Im2INAm6pf/z0o6G7Zv8ljLquHOpDH1ANfE26gcyOFlmpw2XIikQ/aU0D3JoVhr9eE
-	 EkfIf6jc3YXsAmdJFxkoxhIW8jDJUUEiM7eYBlEg=
+	b=emC+XcLls7JGkmz4Ug/cV/MnKJ7+vfV92Pt1SvCx5lXPmm7FqG0gAXjoRYAR4vAh7
+	 vGu0M2BWOfLtFSxN+kbkaosNTJQMYq5Kb8LbdyDDGheZeZZu/trQJlIceQnboMaprX
+	 1jPaNTDuyVZ4URKSmyt01SQ8aOlzh5ElE2UK6mys=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 111/703] iio: inv_sensors: do not compute period estimation when updating odr
-Date: Fri,  4 Dec 2026 19:00:10 +0900
-Message-ID: <20261204100630.758586183@linuxfoundation.org>
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Subject: [PATCH 6.18 112/703] Revert "wifi: ath10k: Stop unanswered temperature reads"
+Date: Fri,  4 Dec 2026 19:00:11 +0900
+Message-ID: <20261204100630.786491119@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,52 +66,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
-[ Upstream commit 0d695709ed380f1bc9303a91f57525d33766a07e ]
+commit b1ed5a45b994a6473ca1cf34f35a1bf87f1d8e2a upstream.
 
-When odr is updated, the delta between the interrupts will change and it
-will lead to a bad period estimation.
+As reported by Nicolas Escande [1] this will break some setups where
+temperature reporting is supported but there are occasional requests where
+there isn't a response. Revert this implementation where a single
+unreported temperature read at any time will stop all future requests.
 
-Avoid this by preventing the period estimation in this case.
+Alternate solutions are being discussed.
 
-Fixes: 82bd09ce4fd3 ("iio: inv_sensors: improve period measurement by using a longer delay")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://lore.kernel.org/all/DMRPC2GCD51O.S4DMHZFDKRFG@gmail.com/ # [1]
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/common/inv_sensors/inv_sensors_timestamp.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath10k/core.c    |    1 -
+ drivers/net/wireless/ath/ath10k/thermal.c |    9 +--------
+ drivers/net/wireless/ath/ath10k/thermal.h |    2 --
+ 3 files changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-index 9040da80f0c73..b3a784d3e67d7 100644
---- a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-+++ b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-@@ -147,6 +147,12 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
- 	/* update delta timestamps and estimated period */
- 	it = &ts->delta;
- 	ts->delta_counter += sample_nb;
-+	/* reset in case of odr change */
-+	if (ts->new_mult) {
-+		it->lo = 0;
-+		it->up = 0;
-+		ts->delta_counter = 0;
-+	}
- 	delta = timestamp - it->up;
- 	delta_threshold = INV_SENSORS_TIMESTAMP_MIN(INV_SENSORS_MIN_IT_DELTA, ts->chip.jitter);
- 	if (delta >= delta_threshold) {
-@@ -166,7 +172,7 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
- 	it->lo = it->up;
- 	it->up = timestamp;
- 	delta = it->up - it->lo;
--	if (it->lo != 0) {
-+	if (it->lo != 0 && !ts->new_mult) {
- 		/* compute period and check validity */
- 		period = div_s64(delta, sample_nb);
- 		valid = inv_validate_period(ts, period);
--- 
-2.53.0
-
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -2986,7 +2986,6 @@ int ath10k_core_start(struct ath10k *ar,
+ 	clear_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
+ 
+ 	ar->running_fw = fw;
+-	ar->thermal.broken = false;
+ 
+ 	if (!test_bit(ATH10K_FW_FEATURE_NON_BMI,
+ 		      ar->running_fw->fw_file.fw_features)) {
+--- a/drivers/net/wireless/ath/ath10k/thermal.c
++++ b/drivers/net/wireless/ath/ath10k/thermal.c
+@@ -75,12 +75,6 @@ static ssize_t ath10k_thermal_show_temp(
+ 		goto out;
+ 	}
+ 
+-	/* Don't stall every read on firmware that never answers */
+-	if (ar->thermal.broken) {
+-		ret = -EOPNOTSUPP;
+-		goto out;
+-	}
+-
+ 	reinit_completion(&ar->thermal.wmi_sync);
+ 	ret = ath10k_wmi_pdev_get_temperature(ar);
+ 	if (ret) {
+@@ -96,8 +90,7 @@ static ssize_t ath10k_thermal_show_temp(
+ 	time_left = wait_for_completion_timeout(&ar->thermal.wmi_sync,
+ 						ATH10K_THERMAL_SYNC_TIMEOUT_HZ);
+ 	if (!time_left) {
+-		ath10k_warn(ar, "failed to synchronize thermal read, not asking again until the firmware restarts\n");
+-		ar->thermal.broken = true;
++		ath10k_warn(ar, "failed to synchronize thermal read\n");
+ 		ret = -ETIMEDOUT;
+ 		goto out;
+ 	}
+--- a/drivers/net/wireless/ath/ath10k/thermal.h
++++ b/drivers/net/wireless/ath/ath10k/thermal.h
+@@ -19,8 +19,6 @@ struct ath10k_thermal {
+ 	/* protected by conf_mutex */
+ 	u32 throttle_state;
+ 	u32 quiet_period;
+-	/* the running firmware did not answer a temperature request */
+-	bool broken;
+ 	/* temperature value in Celsius degree
+ 	 * protected by data_lock
+ 	 */
 
 
