@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383943;
-	b=jJFt9LX0Q1iEt4FtkrfuNfIPbqNOjIcAy2GaX72GeH/ZxwKXZ33Wr2YKZRv+rstdAw0N
-	 ydeKV/nEL2eftzbCwy0aZEEY1/7RPApUM+Ayb1S3hFF1/aUy9TI2uPZgw4eX/U6VBioe5
-	 PbFJ4pfo0faobLsioMdpQ4ylR8yC5u/bZNhg5GlGpNBNV0sEPLjt/yfaJt03A0AmgTvfx
-	 gJnuBh67h1bYqmKCImJqOP2lc7TKaPqh0MJQxuypTXqO41Al68eBdLgg8hndrU23kH7PG
-	 +6WXh6sU5Jn57rxVFZMnjMUgDsQbGqYdBf4/FhLTK7gkhpr4lEn6ryxHDejNXtLEatQ==
+	t=1796383945;
+	b=uzsYDzbB6bWfkpwAuqg4H/lhDs1A0kx8N/M73tqdLqweNAgwtCPWLXaSw+py33g0baD+
+	 DN5ZzyEQa8hkgLlWklyNulVaLnsaV9fl0kMCqSVBzT0GO4iezlBYvQMb9rLjgnTPRvTfn
+	 5mHvGG09rDziGVrC3//Pvz+DxBdCb1FV7vqhZgaUZic1DQCLGzTEy93xfLTeC+cn59m/y
+	 iqJ5MYzpgVSrKBsIbWI2kUeDC49r0CLBTiDXbrZKMIluM/z2hIogjegNlDKBKzwrDHE2V
+	 Znnj/8k41t6o1dg1/xysOMO6Jaw1NvAULrj4fvsNh+GoHy9SdYyNiQU+0Mhz+mJO2cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J02FfnECX052Z9XksO1XdAfJEQ1QDTF6KtjesnTYH8s=;
-	b=R3d9Gv3Soa8ROSf620nqo/AFApoAw25TR+TFACCrljTZ46KefYfsI0XtU9kjGzi2557l
-	 GF0nN+yKaIs+nXkFZbsPGQrN3U/+Hm+KFPWdzF+r9u3IwkCpaRIP9ltkqEw/MR8A8rjGi
-	 ZGL7v85MXAfMUhV3atp4RaYS5yLm3biEIghXjVG5r9+Zh3EexJY/cr6DxvF9Pq/7XDVtb
-	 gLlqS9WXlzpP8IenlYrLCnSZkWZ1MR7SaZcv1QeUK+wQMYeZgqzMk97kNTcm8dV/2Oy/m
-	 oY8Nq2v5pIDaFNEbM/6leGAPevuuC8LPd/79wWv9QunUsyW1adXWuxKyU6MHqPttV7Q==
+	bh=8LB04rlzFF00dAScTkHI20dx/0SWU+pZawIGef+Sv+c=;
+	b=fKsVO0V7RruGVE4E3RPObAs1Smibo6llnilXykeZnycGpLPPbe/8+D0RjC6b8jLkLfZs
+	 n+5oz23feLoU+t28UGEMVD2uQUKy47mQQ67QxyTRdKVBQoSoC5+aXdqBdEx7Z7r0tFBUp
+	 H0I6zBpB9Zz6d8yLsr3MVWeHT1pXcwbRSvFnsAginOAzhE74a1ea/1zBW4zrJjBwzXccP
+	 +EJPm08tN1DToI9n+anpbkdw5U9T7FLvBnnImG40wfDpwxSlqkIo/tDQJhCK0JKgxJWS8
+	 7CujCo4sCrK2RzszPzVXB4P0g/pMHSz0HR75eY+NYxMDvTtIy7jkimSZty3YSTgXa7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yeMEboVr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWVIqbD7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B4F606A32C;
-	Fri,  4 Dec 2026 11:32:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D75606A32C;
+	Fri,  4 Dec 2026 11:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yeMEboVr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68781F00931;
-	Fri,  4 Dec 2026 11:32:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWVIqbD7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A35A71F00897;
+	Fri,  4 Dec 2026 11:32:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383942;
-	bh=J02FfnECX052Z9XksO1XdAfJEQ1QDTF6KtjesnTYH8s=;
+	s=korg; t=1796383945;
+	bh=8LB04rlzFF00dAScTkHI20dx/0SWU+pZawIGef+Sv+c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yeMEboVr13P7yBeoDyap4v3+TIv1XymeTAJyLqi0Tgi9Il5K982vhqr0BtqnS5X5p
-	 KIxonErngX4GmmyqQ8AFQnyegBv8ID9TOulOg1HJVPiV88bC8FFjOKgISrmaxKyR+1
-	 E3iamkYr1IqnDg+fE5Lc7yMjIvaQgfX6x63Iq0FY=
+	b=NWVIqbD7NhtzZbUUG1N5qUKkth9+XlS71yvNjE6fX9bVB/Nh7ybZjbxG8Rm6f5PUU
+	 BcwbrKNKODelR4IwOMVMtVuxPeZS95OAdiuzpoYhNAKEXUg1iZK3BlAYulQbZe8xpg
+	 f3q65rw6btgRoOU06DEPEoMwUMymYwa5VCdhZ2dc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 6.12 432/555] RDMA/srpt: widen the indirect RDMA context counters
-Date: Fri,  4 Dec 2026 19:07:55 +0900
-Message-ID: <20261204100626.076931807@linuxfoundation.org>
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.12 415/555] KVM: PPC: Book3S HV: Ensure that calls to idr_alloc are synchronized
+Date: Fri,  4 Dec 2026 19:07:38 +0900
+Message-ID: <20261204100625.532248581@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,65 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit 013eb66a8ef25ef531bf41d79815948ab4938571 upstream.
+commit d8c6ab0aeeca7cc2adfcf0ce1f796c6a86314ec0 upstream.
 
-srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values
-stored in them is bounded by 255.
+Calls to idr_alloc() in __prealloc_nested() are not currently synchronized.
+According to the documentation [1], the caller should provide their own
+locking to prevent concurrent modifications to the idr to prevent bugs.
 
-n_rw_ctx counts the INDIRECT descriptors a command carries, and the count
-guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus
-data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to
-zero, and srpt_release_cmd() frees the contexts only when it is non-zero,
-so every scatterlist and RDMA context the command allocated leaks.
+__prealloc_nested() calls idr_alloc() with GFP_KERNEL which can
+sleep and mmu_lock is a spinlock. So idr_alloc() cannot be moved under
+mmu_lock. In such cases the idr Documentation says:
+    If you need to take a lock while allocating a new ID from the IDR,
+    you may need to pass a restrictive set of GFP flags, which can lead
+    to the IDR being unable to allocate memory.  To work around this,
+    you can call idr_preload() before taking the lock, and then
+    idr_preload_end() after the allocation.
 
-n_rdma is not a descriptor count at all. It is the sum of the
-rdma_rw_ctx_init() return values, which is the number of work requests
-each context needs, accumulated by ioctx->n_rdma += ret. A handful of
-descriptors for large transfers can pass 255 on their own, with no
-unusual descriptor count involved. A wrapped n_rdma is then handed to
-atomic_sub_return(ioctx->n_rdma, &ch->sq_wr_avail) and tested by
-WARN_ON(ioctx->n_rdma <= 0), so the send queue work request accounting
-drifts too.
+Hence preload the idr memory with idr_preload() before taking mmu_lock,
+which allows us to use idr_alloc(..., GFP_NOWAIT) under the spinlock.
 
-Make both counters int, the type the values they accumulate already have.
+This also allows to kill __prealloc_nested() and __add_nested(), as they
+are not needed anymore with idr_preload().
 
-Fixes: b99f8e4d7bcd ("IB/srpt: convert to the generic RDMA READ/WRITE API")
-Cc: stable@vger.kernel.org
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261025013748.3755639-4-yhlee@isslab.korea.ac.kr
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[1]: lib/idr.c
+
+Fixes: c0f00a18e2a8 ("KVM: PPC: Book3S HV Nested: Change nested guest lookup to use idr")
+Cc: stable@vger.kernel.org # 5.19+
+Co-developed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261012082922.218799-2-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/ulp/srpt/ib_srpt.c |    2 +-
- drivers/infiniband/ulp/srpt/ib_srpt.h |    4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ arch/powerpc/kvm/book3s_hv_nested.c |   34 ++++++++++------------------------
+ 1 file changed, 10 insertions(+), 24 deletions(-)
 
---- a/drivers/infiniband/ulp/srpt/ib_srpt.c
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -959,7 +959,7 @@ static int srpt_alloc_rw_ctxs(struct srp
- 	struct srpt_rdma_ch *ch = ioctx->ch;
- 	struct scatterlist *prev = NULL;
- 	unsigned prev_nents;
--	u8 n_rdma, n_rw_ctx;
-+	int n_rdma, n_rw_ctx;
- 	int ret, i;
+--- a/arch/powerpc/kvm/book3s_hv_nested.c
++++ b/arch/powerpc/kvm/book3s_hv_nested.c
+@@ -700,20 +700,6 @@ static struct kvm_nested_guest *__find_n
+ 	return idr_find(&kvm->arch.kvm_nested_guest_idr, lpid);
+ }
  
- 	if (nbufs == 1) {
---- a/drivers/infiniband/ulp/srpt/ib_srpt.h
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.h
-@@ -223,8 +223,8 @@ struct srpt_send_ioctx {
- 	struct ib_cqe		rdma_cqe;
- 	enum srpt_command_state	state;
- 	struct se_cmd		cmd;
--	u8			n_rdma;
--	u8			n_rw_ctx;
-+	int			n_rdma;
-+	int			n_rw_ctx;
- 	bool			queue_status_only;
- 	u8			sense_data[TRANSPORT_SENSE_BUFFER];
- };
+-static bool __prealloc_nested(struct kvm *kvm, int lpid)
+-{
+-	if (idr_alloc(&kvm->arch.kvm_nested_guest_idr,
+-				NULL, lpid, lpid + 1, GFP_KERNEL) != lpid)
+-		return false;
+-	return true;
+-}
+-
+-static void __add_nested(struct kvm *kvm, int lpid, struct kvm_nested_guest *gp)
+-{
+-	if (idr_replace(&kvm->arch.kvm_nested_guest_idr, gp, lpid))
+-		WARN_ON(1);
+-}
+-
+ static void __remove_nested(struct kvm *kvm, int lpid)
+ {
+ 	idr_remove(&kvm->arch.kvm_nested_guest_idr, lpid);
+@@ -860,21 +846,21 @@ struct kvm_nested_guest *kvmhv_get_neste
+ 	if (!newgp)
+ 		return NULL;
+ 
+-	if (!__prealloc_nested(kvm, l1_lpid)) {
+-		kvmhv_release_nested(newgp);
+-		return NULL;
+-	}
+-
++	idr_preload(GFP_KERNEL);
+ 	spin_lock(&kvm->mmu_lock);
+ 	gp = __find_nested(kvm, l1_lpid);
+ 	if (!gp) {
+-		__add_nested(kvm, l1_lpid, newgp);
+-		++newgp->refcnt;
+-		gp = newgp;
+-		newgp = NULL;
++		if (idr_alloc(&kvm->arch.kvm_nested_guest_idr, newgp,
++			      l1_lpid, l1_lpid + 1, GFP_NOWAIT) >= 0) {
++			++newgp->refcnt;
++			gp = newgp;
++			newgp = NULL;
++		}
+ 	}
+-	++gp->refcnt;
++	if (gp)
++		++gp->refcnt;
+ 	spin_unlock(&kvm->mmu_lock);
++	idr_preload_end();
+ 
+ 	if (newgp)
+ 		kvmhv_release_nested(newgp);
 
 
