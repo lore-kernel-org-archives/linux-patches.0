@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382088;
-	b=hdHjTLZhX9KwIMG0yfhngluiGEKiDniC8kh+ovJVF8s41pUZ3292pNA/IphlqJGbizPT
-	 0fC4e4jbcf5Au3N3Czs9hfcV+nFV44etUscFqYeCj7RMsCczi8x6CuU4yRYUiWG9o/ZIO
-	 FM8TepH7N52jy3Ti2Djh0XntKYfnvcJXOWK0I7U2o3bibdEd9YEYFadpgrlpzPqfhMHuE
-	 CxH3uk9F2cGF3Y41fcFHPmsqo2b9pYPtTY7kxtTw4vrDPO2bs6KPoyFhs+2juj+0s5cFN
-	 GOoGa3l6YfIlnvv1mtpq4FBkKdKy3SrtPT9CmMunQGTjEsTJtM3Gk8YsENJX8tTmYaA==
+	t=1796382091;
+	b=ChAnc7XlJ1ZwiTpJbbnOSFpTmKhPBPDiMbby1s9KsfbW+HvHvJGvvfOKvhfB/9QeJNMw
+	 h3uko4fy/lk9NXeAj4m5LqI2AEPNtNBpCbyc05jRXAV1yomQXlaBBAaSPlize1mUGQEqH
+	 9P9usN0VsSfoJOdijGjFBHkAnOoHINsHpFe1MGyEvsMNx/4bLwpUYb43S3CNutJQE8JZL
+	 hKoKQpXTjU9Llnp/8pdt/WKF9o0SwbDssO7MJP4NnqA9RF4ndzuJA+kaTylDbO5gy3NM5
+	 yd+v9shGaUumE6fyCK5Axs/zphZ9XCEetgeKxPtgiRXRxxee3M5vETghatu5fgM9gag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382091;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YRS1mxecr3Ld5MAPKkcYRDSckH5FS+Yu6OxCGqlPWOY=;
-	b=fCvBnHirMe5m92/k90FI89NStQ23XVF3w4doyTcuVjfd9TCGPBQsfitKNylDCVLI66i3
-	 xuc7xqz9/7c6diXSv4OQcvKccncShS2wxthuyktgVyF1VIoXdBF17Qu0lDXPAEdwU8wOC
-	 DRy5a9n0bYxAX8+wn0BOrbTGlxLmGdSNTevWnDzbak50FpLakMCTu/xcV7CIa4HWyYddd
-	 yJOP9HZQmvgPk+nKKUq/2cKVAA3Fq4aNiJysRTocCXgL9UwEEgmF5gEby4xhByIgVbWoA
-	 G86MYBLk4nwerQ4JTq83zL+Y2B0dWCX+cpLJcwBvqBbOPSJDs2B8Wh5mh0t3LV56XOw==
+	bh=YT6nwosfejUIRFZZNGT9E0J3w3/W6qMsZDZtrlurkSs=;
+	b=jVgIkAIIAibRa4n21rqEWqxhm307aPAfL/cnmSFoNFaNDjQHFyY7VphAXvXH/cNAIkCr
+	 D5BK95OckLudBhXeqgK8L3s00UBS/+6FVgXZMXE9d2qCTKRGK8Gd01Of8vgu90zBSgEoY
+	 iASl6Wu+R1/lUd9oDctLNYAr/hjmhpWRuT57zgnRh+BDlpyrZxUpZ57Re8XPQRcX8vnFU
+	 rThzYYOWHiBAwbK77PdZ/eiSKWsOlwUHOWNlhoTzskbv/spYjKaajKe8hXMGZtns86gn3
+	 9eF0MVu8/yfqM7A1QBDjx+k0Lb+ISdmpCf3IbSsvDWUM8i8RDP2D6s58LVVMQWMPlug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=adzKgdEQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e3q4Iw7B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C878606A322;
-	Fri,  4 Dec 2026 11:01:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6E9606A322;
+	Fri,  4 Dec 2026 11:01:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=adzKgdEQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7ED81F00897;
-	Fri,  4 Dec 2026 11:01:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e3q4Iw7B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A85D1F000C2;
+	Fri,  4 Dec 2026 11:01:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382088;
-	bh=YRS1mxecr3Ld5MAPKkcYRDSckH5FS+Yu6OxCGqlPWOY=;
+	s=korg; t=1796382090;
+	bh=YT6nwosfejUIRFZZNGT9E0J3w3/W6qMsZDZtrlurkSs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=adzKgdEQYV+he6nJKkiFQj/2qQF+DSzCc6XkJy8r/GDjivBjQaSAvr1kWgMU6fUNj
-	 TcqBvSwR1l2rmsvdmDcGBoXaTlC6avsJ26SMRqL6LQByy609j5Xv0PhsQd8eMNyDLf
-	 49BkRBafVF+9otkxpMkeXFVZAsqkVM1Va+U9cUJ0=
+	b=e3q4Iw7B2ozQeeNoYz9NMYpWiHt0BNf/BRtCCfaQy0RPPEPIzFcXCpazXGGu+tu5Y
+	 +gUlwfEByluLImf4V9RVc+I65CDvyU3bDjFEhlrzElUrAD5MIIRSinCcHTNf+XDY24
+	 RQToGo0fthXoKW9qrSO9nK3ICsnzEphogOHV0xt4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 302/703] bpf: Keep the names in front of a number in delegate options
-Date: Fri,  4 Dec 2026 19:03:21 +0900
-Message-ID: <20261204100635.811656733@linuxfoundation.org>
+Subject: [PATCH 6.18 303/703] bpf: Do not trust the neighbour of tp_btf/neigh_create
+Date: Fri,  4 Dec 2026 19:03:22 +0900
+Message-ID: <20261204100635.839343826@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,45 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 4151f3558d6e65d4ae6cf1a431537ed52ad48239 ]
+[ Upstream commit 2c517088d2ef5f9b17fcb2e44a296e36c5a91843 ]
 
-The delegate_* mount options of bpffs take names and numbers. A number
-overwrites the mask, the names in front of it are lost. That is the
-order in which /proc/mounts shows them.
+___neigh_create() calls the tracepoint before it tests the result of
+neigh_alloc(). It is NULL when the table is full. The verifier takes it
+for a trusted pointer, and a load through it oopses:
 
-Fixes: 6c1752e0b6ca ("bpf: Support symbolic BPF FS delegation mount options")
+  BUG: kernel NULL pointer dereference, address: 000000000000013c
+  RIP: 0010:bpf_prog_56e3384dcafb1b5b_on_create+0x61/0xc4
+
+Mark it untrusted, loads through it are probed then. PTR_MAYBE_NULL
+would refuse programs like bpftune, which pass &n->parms to
+bpf_probe_read_kernel() without a check. The pointer cannot be passed
+as memory or as a trusted argument any more.
+
+Fixes: 838a10bd2ebf ("bpf: Augment raw_tp arguments with PTR_MAYBE_NULL")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-11-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-12-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/inode.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ kernel/bpf/btf.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
-index cf907fab3721f..795af4a1c436f 100644
---- a/kernel/bpf/inode.c
-+++ b/kernel/bpf/inode.c
-@@ -888,7 +888,7 @@ static int bpf_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 		struct bpffs_btf_enums info;
- 		const struct btf_type *enum_t;
- 		const char *enum_pfx;
--		u64 *delegate_msk, msk = 0;
-+		u64 *delegate_msk, msk = 0, num;
- 		char *p, *str;
- 		int val;
- 
-@@ -927,9 +927,10 @@ static int bpf_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 			} else if (find_btf_enum_const(info.btf, enum_t, enum_pfx, p, &val)) {
- 				msk |= 1ULL << val;
- 			} else {
--				err = kstrtou64(p, 0, &msk);
-+				err = kstrtou64(p, 0, &num);
- 				if (err)
- 					return err;
-+				msk |= num;
- 			}
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index 64b54b1ee4e15..8da6e7959ce98 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -6740,6 +6740,7 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+ 	/* iptfs */
+ 	{ "iptfs_ingress_postq_event", 0x1000 },
+ 	/* neigh */
++	{ "neigh_create", 0x4000 },
+ 	{ "neigh_update", 0x10 },
+ 	/* snd_firewire_lib */
+ 	{ "amdtp_packet", 0x100 },
+@@ -6925,6 +6926,9 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
+ 			/* Is the current arg IS_ERR? */
+ 			if (raw_tp_null_args[i].mask & (0x2ULL << (arg * 4)))
+ 				ptr_err_raw_tp = true;
++			/* It can be NULL, and programs that do not check it have to load */
++			if (raw_tp_null_args[i].mask & (0x4ULL << (arg * 4)))
++				info->reg_type = PTR_TO_BTF_ID | PTR_UNTRUSTED;
+ 			break;
  		}
- 
+ 		/* If we don't know NULL-ness specification and the tracepoint
 -- 
 2.53.0
 
