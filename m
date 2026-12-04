@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384674;
-	b=A399+CBARSNDFcm8V8qfWnuulGLE25kHRlDEOZAhew0iYrXyKA2ESQWn7W+e/2moLBdH
-	 BcWRRfKqbyoWEWUlyjbBZEd2Kgv/B6J565WlbUjVVEnGiXG1G6oWX3zVXvgtM0NRR/dIu
-	 RYic0m7ivIE8JZy/BXdkxGt/Bd3zYzxLB8Arq2O4xFb43lU+/dZ12/ipUYeSTZgduwa+N
-	 Vio+Y2cCJxvcL/CS9HBYBGPRuN/8E2islSrTdf/oUeBGkZsNVDMuSvlMQffXdecnKe9o8
-	 HEo77Pd18Pr1EJaFa5nQOsuUAZZ4Gy1PaQijW3qfOqudU+mv2MgivHV1Pqny7/k4P1w==
+	t=1796384677;
+	b=WDVWv4Hre9Wr+U2POVVxvfijY3pTpyIAepqfg1cfIH2XFYGjt4+EID2MvQuk/o1h/HYA
+	 cvqHEVcaLjW3zbu80wEncPsEF/U9TnydPjIMyWftkR4890vAhEXTvZw/6+lZ9+Ro7IjBJ
+	 sxSLM69oJRa4QZCZzDL1tKbayLchZL4irV6NM1pgdObTVP9xtxfB85W4XA0EWL4f4Vh0u
+	 sLNIlRfEmfMkZLSpDefdWjOZ4JhDzfcXWatlNlqTuAjKvz69ip7Rwkc6/p5cIP/xSPn/K
+	 jErs2dYVMwa3UAf/LD/drBytEIzdjgZCw5/xF4OWoc2qdIpX/qg6BV0UOGlXsxX1XCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G4MRadBNmJ/78toV+8Zpf+h9rKM94+Y60CYUU2Y8odM=;
-	b=yeUqjHPSEMaIRNW5yzaWUQp+15KdkblRT3fzfmVfcXzJQt+V0fRISdCSdzrD0SZRwLuY
-	 clo/Dg6/RwMsMsX8sksUVwb4Tb130pzjq4S9XV+020XDhRys2lJcrmDma1ZG0j8ydSUXy
-	 2QhA/Le6c64rXpF2edxYovNryRJfJvb/+mtne2jZfuxlsNb2kb+uneu8DcWwKp/Au9mSY
-	 2dgC/htRftiU1Cc5uOPH/NHnK6N9z/wJfWqI7DmW5VNQe32YFGrGD36OYvusYBAJ8T1Z+
-	 unRB8e46MaX7YDOKq3qOFAtN3R02zaRT/jrTbtyLc8f/5BU7r41ZojzpgwgAr4hhmDA==
+	bh=0rnx1UIWatQNKSmTDY31PcLD1TIjUtcG2N/CdhCaPu4=;
+	b=0YYr0OGiMJf2Eb6jnAk0MJBur+K5yit3dyOkwH215c8qHY+4HwvLKnQ7KBnsFIXCe8Fa
+	 T5zC/+aH0t2z1qWGrWR75WoRoiwCEzs+5GJPSUUtj6j66Q+YVJvc2iW/WXJsPg0qeIwLM
+	 Xzp4oGHC3PmU3ZdcBPYO0u766AP4pjMj8t4as44vE8eWDNGyWf/Z5H7VKtEOVpEP8tGvn
+	 gLgsKzp7S02ElwRLM6TbgOjc/vZZgcJVt3NE2YtIMjTPrAHESJD+nGwKbBy278HZiV0Rb
+	 Wl2GJJ8ZatWZuttTK2F2d++sFj03X0jd6IukluSVXeiFwqyAywVJC4AF5sFdBtHJeLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tpTSirgI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YR/Wr/7j";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6319606A322;
-	Fri,  4 Dec 2026 11:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFA5606A32F;
+	Fri,  4 Dec 2026 11:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tpTSirgI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A062E1F00897;
-	Fri,  4 Dec 2026 11:44:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YR/Wr/7j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDF7A1F000C2;
+	Fri,  4 Dec 2026 11:44:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384674;
-	bh=G4MRadBNmJ/78toV+8Zpf+h9rKM94+Y60CYUU2Y8odM=;
+	s=korg; t=1796384677;
+	bh=0rnx1UIWatQNKSmTDY31PcLD1TIjUtcG2N/CdhCaPu4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tpTSirgIkwtPj+jOcSwKLw59d3U0QT33hJdI6MxV/H4DxA1N8jqLZ7V6dXPt06Rwe
-	 CcRR9DAUVe3bQA2cdxWMI5GG548NUSPfO4Fo/69Pms06V34E6x5PHiVwi/k4MIm5wu
-	 +RhNfJ7sdr4nTECkPSWNUJlOgMjbosDAp/5ITXWU=
+	b=YR/Wr/7jZSIDooIDacR/M1oOIKiQyJ1i+uYX1QHkb66Zlygxx8diC2LxkZk8BzZ9k
+	 pV99vxhrAKDyGiHxsxHm1CLLlDekW6Tc2xwXwP2q9bI47GYc99wX5puLuDW++hfvVz
+	 UnuT7P/tE1/hcDeF1OKSHRhhJuDpUKE3VGtFLq1U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anandu Padinhare <Anandu.Padinhare@electrifex.com>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Kyle Zeng <kylebot@openai.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0246/1167] net: stmmac: count XDP_PASS frames in rx_packets on the XSK zero-copy path
-Date: Fri,  4 Dec 2026 18:54:33 +0900
-Message-ID: <20261204100708.474545663@linuxfoundation.org>
+Subject: [PATCH 6.6 0247/1167] udp: check frag_list IP family before using skb_segment_list()
+Date: Fri,  4 Dec 2026 18:54:34 +0900
+Message-ID: <20261204100708.500370371@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,59 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 070411c1590c8172eb4d86f045d99c372f22fe23 ]
+[ Upstream commit 22b7cb932c6a0f7566d41072be6956cb6c8af4e1 ]
 
-In the AF_XDP zero-copy RX path, frames that the XDP program passes to
-the stack are handed over by stmmac_dispatch_skb_zc(). That function
-increments rx_pkt_n instead of rx_packets since
-commit 133466c3bbe1 ("net: stmmac: use per-queue 64 bit statistics where necessary").
+UDP fraglist GRO uses SKB_GSO_UDP_L4 for both IPv4 and IPv6.
 
-stmmac_rx_zc() already adds every processed frame to rx_pkt_n, so each
-XDP_PASS frame is counted twice there, and rx_packets, which
-ndo_get_stats64() reports, never counts them: on a zero-copy queue
-rx_bytes grows with the passed frames while rx_packets stays still.
+__udp_gso_segment() reuses the frag_list skbs when the geometry of
+the head skb was not modified. skb_segment_list() keeps the network
+header of each frag_list skb as it was at GRO time and only adjusts
+the transport header offset.
 
-Count the frame in rx_packets, as the regular RX path and the code
-before that commit did.
+Nothing guarantees that the head skb still has the IP family of the
+frag_list skbs: helpers like skb_mpls_pop() let the caller choose
+the new protocol. In that case __udpv6_gso_segment_list_csum()
+handles the 20 byte IPv4 header of each frag_list skb as a struct
+ipv6hdr, and can write IPv6 addresses beyond its linear part.
 
-Found while testing AF_XDP zero-copy on an ADSP-SC598 (adi-dwmac,
-100 Mbit/s link): rx_pkt_n grew almost twice as fast as the frames the
-MAC delivered, while "ip -s link" counted almost none.
+Check the IP version of the first frag_list skb. All skbs in the
+list belong to the same flow, so they share the same IP family.
+Use the skb_segment() fallback on a mismatch. Regular fraglist GRO
+traffic keeps the fast path.
 
-Tested on that board with a 6.18-based kernel, whose zero-copy RX
-accounting matches net. An AF_XDP zero-copy socket on queue 0 received
-frames of one EtherType while UDP traffic was passed to the stack. In a
-run with 60 s of traffic before the change, rx_pkt_n was 1.88 times the
-frames that reached the driver (MAC frames minus RX FIFO overflows) and
-"ip -s link" counted 55 RX packets. In the same test with the change,
-rx_pkt_n equals the frames that reached the driver and rx_packets equals
-the frames passed to the stack.
-
-Fixes: 133466c3bbe1 ("net: stmmac: use per-queue 64 bit statistics where necessary")
-Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/PNYPR01MB11444552E41C2B17A992492C0FD762@PNYPR01MB11444.INDPRD01.PROD.OUTLOOK.COM
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: b936a9b8d4a5 ("net: ipv6: fix UDPv6 GSO segmentation with NAT")
+Fixes: c3df39ac9b0e ("udp: ipv4: manipulate network header of NATed UDP GRO fraglist")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[edumazet: simplified the fix, rewrote the comment and the changelog]
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv4/udp_offload.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index c3ba4c5f81754..4bfddb31a512a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5031,7 +5031,7 @@ static void stmmac_dispatch_skb_zc(struct stmmac_priv *priv, u32 queue,
- 	napi_gro_receive(&ch->rxtx_napi, skb);
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index dec65fb8a0e42..0f08d7dfe6128 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -353,9 +353,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	}
  
- 	u64_stats_update_begin(&rxq_stats->napi_syncp);
--	u64_stats_inc(&rxq_stats->napi.rx_pkt_n);
-+	u64_stats_inc(&rxq_stats->napi.rx_packets);
- 	u64_stats_add(&rxq_stats->napi.rx_bytes, len);
- 	u64_stats_update_end(&rxq_stats->napi_syncp);
- }
+ 	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_FRAGLIST) {
+-		 /* Detect modified geometry and pass those to skb_segment. */
++		/* Detect modified geometry and pass those to skb_segment.
++		 * SKB_GSO_UDP_L4 is used by both IPv4 and IPv6: also make sure
++		 * the frag_list skbs still have the IP family we segment for,
++		 * as their network headers are not rebuilt.
++		 */
+ 		if ((skb_pagelen(gso_skb) - sizeof(*uh) == skb_shinfo(gso_skb)->gso_size) &&
+-		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY))
++		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY) &&
++		    ip_hdr(skb_shinfo(gso_skb)->frag_list)->version == (is_ipv6 ? 6 : 4))
+ 			return __udp_gso_segment_list(gso_skb, features, is_ipv6);
+ 
+ 		ret = __skb_linearize(gso_skb);
 -- 
 2.53.0
 
