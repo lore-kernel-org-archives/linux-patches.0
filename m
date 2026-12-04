@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386079;
-	b=QFndHtyx4fAJmvYBd6sPF4tnoAjWr5Yk9gXAvjVehqqyMc16cNHWdzkKuduK3OqbvsfZ
-	 I9WDBJiJv6Rhh8Lsdy6sKy/WyVJQbvKt2GAb/uNLrKkHlPZgY72AmkziVZYWHywYyubJW
-	 wBkZTMPI2/VeMbw5VycPngyAOgvDezclcqIbtYMZhkVat5lXtG88mQlxqqeWjynKR1S+W
-	 68CKQ97YX8UHmk1M3ou9ZDpfSUO0d8n5LoIHzBsDIT6YyaGnvmc9py9wUkMODyLzPnOHt
-	 iTjEV+HomW7vk/SkfwRavsDKWKV3DzRB7g7wHxYUu/v44dwTO9sUH97sJln7y27V/Yg==
+	t=1796386082;
+	b=4TIO1yVEkJzJwn6du/ovBG3ybtKLtLDjpA24vhp+cwUnXx7+vBax0VivjzF7Ymwtywj5
+	 0s/Sh3PahgoF6kEFdCdTwJXb9A7E/fls36e2I6mdj40oswZa2SB285xAZ2pkwHLfCGVOc
+	 uCjFPjPYzPVHcQX5CxLYmfWx/LPLxVE4yVBC2K85sReU8AP+TI1b/wmB9NgridScm999T
+	 CmAaXZKhHuC+gstlVmPdP+KbB1y7fTmHcjVqQF/7D2BoDhtSO7v6OCfveE0NzG5I03PM7
+	 wipeRjuyAT9ERhOlSdAkdoUavo5OGQzPdZNuLiR6m1R27AQrf4nucuFlbekLPeASSfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386082;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DVX82TxHSQZmz4MstLjfJNpXBYfe/T48GR6AC861oJM=;
-	b=jNI0B2yCaGEFSAQA7f+T4L5Amoli/SautilPK9yuSGsXF2h0HsJ4aQnVHmU2ln6cUq8L
-	 OypwoDl5TxO3cyDSoXpV0YmPPoTERqsnRMWfXU0ZO2/c33XWA2WM4qPOrhzZLf/0jrQXi
-	 t+foOtMcR21bKZQ1wJZQkcauHqq2m6wQSEBeElC1+K3gEEr98yyCoPQhqcuGRoXgYmnF9
-	 HhW0cfxk1+bLCLilRLcU5xGHfHodW0Uhc5V1r8H+QvhhMroSd3/fcwb4QDRyS6ja/Zopi
-	 Nt/S7dD0jvJN9RnJvaLMv/KW8sRrM2NnNrazpsD/xSE8L/G6jCxlwPJzA+G8i7KpzVA==
+	bh=UbrxZ853G1nXoKPpQOQZTTaRE0c+xWT+5bMeW/vEoY8=;
+	b=WxHDYdgG76fMBz86gs7fWzKrTqYN+qbmN38io6dHu4XxNaCNUlFdBUFRANd0FPdalp9Y
+	 nAyqzjoK9X8OLydLQmzrYL3Sb68jNL+EyzcmtKBvOk/OyNPrNryOX7BBd8ulRmbO6cHsw
+	 jcZ8q2LhJUaHNL7wxYMyAWs8upM4xO1xboEV/b0OftohWVIXbcLjpyGYQOXGSFgDdqiB3
+	 tgS7MVgacxovn1OS/8HertHtMOXmW+9pj9e2WUyoSuJbSPxVl2wsz9o7m/zCr8o7e/Hxn
+	 PAo1oFsQHkC8qNGyNLl/b8UzPp4P4LtO4/hJeNDfbdmbURjsEHUgqKp2xkfwSo7xahA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mS5u+Xya;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sd7rIk+W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F13C606A322;
-	Fri,  4 Dec 2026 12:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFCC1606A322;
+	Fri,  4 Dec 2026 12:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mS5u+Xya
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19DE11F000C2;
-	Fri,  4 Dec 2026 12:07:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sd7rIk+W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593E81F000CE;
+	Fri,  4 Dec 2026 12:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386079;
-	bh=DVX82TxHSQZmz4MstLjfJNpXBYfe/T48GR6AC861oJM=;
+	s=korg; t=1796386081;
+	bh=UbrxZ853G1nXoKPpQOQZTTaRE0c+xWT+5bMeW/vEoY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mS5u+XyaKxo9pCtzQmMFKJAt3zz3x2x9uj4+paodwJhPw90EL++HpZ9pEradBm7Ys
-	 eivFekJlsnf05HcJ/jGuacpkcY7Ri3eZLjwbPGTjTmU8W2pVUW3SzL2Bt5ubdzwBF9
-	 G6mKpzBFGvTqN8dgcfcMkIXbXtMSSenXrArDJ5O4=
+	b=Sd7rIk+WNwz7YbxadZna3rq01PpoEwo+5xC6999aQtBhsJkikwM/YctSLfA0rosWs
+	 eBm02cRwGl947h026092kT6j76mOTBj4IZrrZBvPKSbRb43t4RczrxWvWB3u+Y1WxI
+	 tXJvq1Q6J3Em58WM4CNwClDTpoXAVyiQxq3oJ5rg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1288484b13bf6af3620d@syzkaller.appspotmail.com,
-	wuyuehong <wuyuehong@cmss.chinamobile.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	John Ogness <john.ogness@linutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0819/1167] dm snapshot: fix discard_granularity unit in snapshot_io_hints
-Date: Fri,  4 Dec 2026 19:04:06 +0900
-Message-ID: <20261204100723.457250555@linuxfoundation.org>
+Subject: [PATCH 6.6 0820/1167] serial: rda: Use port lock wrappers
+Date: Fri,  4 Dec 2026 19:04:07 +0900
+Message-ID: <20261204100723.482121059@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,67 +68,185 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: wuyuehong <wuyuehong@cmss.chinamobile.com>
+From: Thomas Gleixner <tglx@linutronix.de>
 
-[ Upstream commit d7216d7be2bbfdf3312695b6e41a4fc7c5e22902 ]
+[ Upstream commit 7c572c17ca898870822bf7d3a6c32f357527f132 ]
 
-snapshot_io_hints() copies the snapshot store's chunk_size, which is
-in 512-byte sectors, into queue_limits.discard_granularity, which, like
-all other members of struct queue_limits, is in bytes.
+When a serial port is used for kernel console output, then all
+modifications to the UART registers which are done from other contexts,
+e.g. getty, termios, are interference points for the kernel console.
 
-For snapshots with a chunk size smaller than 512 sectors, e.g. the
-16 KiB (32-sector) chunks created by the syzkaller reproducer, the
-resulting granularity is smaller than a single sector.  When
-dm_calculate_queue_limits() then stacks the target limits into the
-table limits:
+So far this has been ignored and the printk output is based on the
+principle of hope. The rework of the console infrastructure which aims to
+support threaded and atomic consoles, requires to mark sections which
+modify the UART registers as unsafe. This allows the atomic write function
+to make informed decisions and eventually to restore operational state. It
+also allows to prevent the regular UART code from modifying UART registers
+while printk output is in progress.
 
-	blk_stack_limits(limits, &ti_limits, 0)
+All modifications of UART registers are guarded by the UART port lock,
+which provides an obvious synchronization point with the console
+infrastructure.
 
-queue_limit_discard_alignment() truncates that granularity to zero
-sectors and sector_div() divides by zero:
+To avoid adding this functionality to all UART drivers, wrap the
+spin_[un]lock*() invocations for uart_port::lock into helper functions
+which just contain the spin_[un]lock*() invocations for now. In a
+subsequent step these helpers will gain the console synchronization
+mechanisms.
 
-  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:queue_limit_discard_alignment block/blk-settings.c:645 [inline]
-  RIP: 0010:blk_stack_limits+0x1105/0x2d00 block/blk-settings.c:916
-  Call Trace:
-   dm_calculate_queue_limits+0x70c/0x1510 drivers/md/dm-table.c:1823
-   dm_setup_md_queue+0x199/0x4f0 drivers/md/dm.c:2618
-   table_load+0x4fd/0x8a0 drivers/md/dm-ioctl.c:1661
+Converted with coccinelle. No functional change.
 
-The divide fault itself only became reachable when commit e924da7d6622
-("block: Drop granularity check in queue_limit_discard_alignment()")
-removed the check for a sub-sector granularity in v6.13.  Kernels
-before that returned a zero discard alignment instead of faulting, but
-they still advertised a granularity 512 times too small.
-
-Use the same chunk_size << SECTOR_SHIFT conversion that
-io_overlaps_chunk() already applies to turn chunk_size into bytes.
-
-Fixes: 2e6023850e17 ("dm snapshot: add optional discard support features")
-Reported-by: syzbot+1288484b13bf6af3620d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=1288484b13bf6af3620d
-Cc: stable@vger.kernel.org
-Signed-off-by: wuyuehong <wuyuehong@cmss.chinamobile.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-[ sashal: adjusted context: kept the old max_discard_sectors line in place of upstream's max_hw_discard_sectors, since that rename is absent here; the discard_granularity change itself is identical. ]
+Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: John Ogness <john.ogness@linutronix.de>
+Link: https://lore.kernel.org/r/20230914183831.587273-51-john.ogness@linutronix.de
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: 859f7c56709b ("serial: rda: free the interrupt on shutdown")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/md/dm-snap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/tty/serial/rda-uart.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/md/dm-snap.c b/drivers/md/dm-snap.c
-index b2a0460affa68..31bceeeeab857 100644
---- a/drivers/md/dm-snap.c
-+++ b/drivers/md/dm-snap.c
-@@ -2424,7 +2424,7 @@ static void snapshot_io_hints(struct dm_target *ti, struct queue_limits *limits)
- 			snap = snap_src;
+diff --git a/drivers/tty/serial/rda-uart.c b/drivers/tty/serial/rda-uart.c
+index be5c842b5ba95..d824c8318f330 100644
+--- a/drivers/tty/serial/rda-uart.c
++++ b/drivers/tty/serial/rda-uart.c
+@@ -139,12 +139,12 @@ static unsigned int rda_uart_tx_empty(struct uart_port *port)
+ 	unsigned int ret;
+ 	u32 val;
  
- 		/* All discards are split on chunk_size boundary */
--		limits->discard_granularity = snap->store->chunk_size;
-+		limits->discard_granularity = snap->store->chunk_size << SECTOR_SHIFT;
- 		limits->max_discard_sectors = snap->store->chunk_size;
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
  
- 		up_read(&_origins_lock);
+ 	val = rda_uart_read(port, RDA_UART_STATUS);
+ 	ret = (val & RDA_UART_TX_FIFO_MASK) ? TIOCSER_TEMT : 0;
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ 
+ 	return ret;
+ }
+@@ -246,7 +246,7 @@ static void rda_uart_set_termios(struct uart_port *port,
+ 	unsigned int baud;
+ 	u32 irq_mask;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	baud = uart_get_baud_rate(port, termios, old, 9600, port->uartclk / 4);
+ 	rda_uart_change_baudrate(rda_port, baud);
+@@ -325,7 +325,7 @@ static void rda_uart_set_termios(struct uart_port *port,
+ 	/* update the per-port timeout */
+ 	uart_update_timeout(port, termios->c_cflag, baud);
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ }
+ 
+ static void rda_uart_send_chars(struct uart_port *port)
+@@ -408,7 +408,7 @@ static irqreturn_t rda_interrupt(int irq, void *dev_id)
+ 	unsigned long flags;
+ 	u32 val, irq_mask;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	/* Clear IRQ cause */
+ 	val = rda_uart_read(port, RDA_UART_IRQ_CAUSE);
+@@ -425,7 +425,7 @@ static irqreturn_t rda_interrupt(int irq, void *dev_id)
+ 		rda_uart_send_chars(port);
+ 	}
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -436,16 +436,16 @@ static int rda_uart_startup(struct uart_port *port)
+ 	int ret;
+ 	u32 val;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 	rda_uart_write(port, 0, RDA_UART_IRQ_MASK);
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ 
+ 	ret = request_irq(port->irq, rda_interrupt, IRQF_NO_SUSPEND,
+ 			  "rda-uart", port);
+ 	if (ret)
+ 		return ret;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	val = rda_uart_read(port, RDA_UART_CTRL);
+ 	val |= RDA_UART_ENABLE;
+@@ -456,7 +456,7 @@ static int rda_uart_startup(struct uart_port *port)
+ 	val |= (RDA_UART_RX_DATA_AVAILABLE | RDA_UART_RX_TIMEOUT);
+ 	rda_uart_write(port, val, RDA_UART_IRQ_MASK);
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ 
+ 	return 0;
+ }
+@@ -466,7 +466,7 @@ static void rda_uart_shutdown(struct uart_port *port)
+ 	unsigned long flags;
+ 	u32 val;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	rda_uart_stop_tx(port);
+ 	rda_uart_stop_rx(port);
+@@ -475,7 +475,7 @@ static void rda_uart_shutdown(struct uart_port *port)
+ 	val &= ~RDA_UART_ENABLE;
+ 	rda_uart_write(port, val, RDA_UART_CTRL);
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ }
+ 
+ static const char *rda_uart_type(struct uart_port *port)
+@@ -515,7 +515,7 @@ static void rda_uart_config_port(struct uart_port *port, int flags)
+ 		rda_uart_request_port(port);
+ 	}
+ 
+-	spin_lock_irqsave(&port->lock, irq_flags);
++	uart_port_lock_irqsave(port, &irq_flags);
+ 
+ 	/* Clear mask, so no surprise interrupts. */
+ 	rda_uart_write(port, 0, RDA_UART_IRQ_MASK);
+@@ -523,7 +523,7 @@ static void rda_uart_config_port(struct uart_port *port, int flags)
+ 	/* Clear status register */
+ 	rda_uart_write(port, 0, RDA_UART_STATUS);
+ 
+-	spin_unlock_irqrestore(&port->lock, irq_flags);
++	uart_port_unlock_irqrestore(port, irq_flags);
+ }
+ 
+ static void rda_uart_release_port(struct uart_port *port)
+@@ -597,9 +597,9 @@ static void rda_uart_port_write(struct uart_port *port, const char *s,
+ 	if (port->sysrq) {
+ 		locked = 0;
+ 	} else if (oops_in_progress) {
+-		locked = spin_trylock(&port->lock);
++		locked = uart_port_trylock(port);
+ 	} else {
+-		spin_lock(&port->lock);
++		uart_port_lock(port);
+ 		locked = 1;
+ 	}
+ 
+@@ -615,7 +615,7 @@ static void rda_uart_port_write(struct uart_port *port, const char *s,
+ 	rda_uart_write(port, old_irq_mask, RDA_UART_IRQ_MASK);
+ 
+ 	if (locked)
+-		spin_unlock(&port->lock);
++		uart_port_unlock(port);
+ 
+ 	local_irq_restore(flags);
+ }
 -- 
 2.53.0
 
