@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380278;
-	b=cg/pmokPy4C47IwREY9Do2wpSVc8f3K55UHYKjFQD8+aOwvvU9ovXsUK7yhpGIc28VNz
-	 8Wu2oTL1S5ZkpKU1voAX3qH9rOQwR3+H/K4JXPJU6BOunr6VmZ9oowcYPKBiQL8mA/FcI
-	 yPOubT01Hpg/AnjNpYKFArCY0TPeqwzF1zth/p2bxUulFBZshhlraGJBzdpxbcxp5vW32
-	 P2rLxquZ+tRuzhc3qvKaLqAdpBn7JaXQR2GDpPVHSlu5XN8CG2PjqnWpm7i2NDok02BpZ
-	 sIo5QIGcBoaV9O/LfPgMe0CW+rVGPlZycpZFtM29ZFs0Ey2MpBmTlyzpP7nvM9Kaisg==
+	t=1796380280;
+	b=K7LAGXh4DowEYyYPGSfyxtrvsW34PmmWSjkhFoXBXYhzB/1DLR2NMl3ORCt7yKTHp3ke
+	 EuEsY97ZVOzvDzp7X1kh265+yIb46BKaVropxUiLfm/ALuG23o6FY5J0CXhiAa0uMd4K5
+	 lUxt7AvuDGQWElxQalOpnrUmW4TCHDDswtadu6WBJiuXfZUvpJl17P5ParHzK/mnAbBjl
+	 ngL+CjNz+WN7twPMQOFfZPjqorRr1XyRUJYiaN5fbD/6kuYzJ7LoyB0EYnAT2oXtyyT0x
+	 xLRta5ZDsocZ4gAOJiBb9r9gAISk+0JxWeJbe5VD4Ysd0GL0VzbBcNWoLt1SGpZPBpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380280;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dCiZZvEwYo9rH38eR75eF6RWGnFw3Cr4EWabUPpj6OQ=;
-	b=g7xGmzF54FmvnYF5ZBghiK0kwwjG4/aI1zltjUBPzw+EC4OhB3Oz7f8rTqEJEQCGdQ4N
-	 2nbtBjVknskxJfLNUkJCkRxG1HxFe0O/iGQUFGu/wWFLQxIezVqihG4/Lh8r/8jmCd9Da
-	 rlc9PN8dWza/rjdX7IIztbu/gCUeZoX1f0zUQgvgsIq41DN1wrr1xLO2kUBiHHDXslyoU
-	 i0J+2x4c5AjLOSZMaixYhLlMAyN6WYos1T6Kbn+EvWMxEGy+8v7oOUSDxT0F4Vn9g/McX
-	 mqrqf8p3DM0x0411HNiUhKW3OZeUM7G3bF1AQzUoxXDKrH10JLLofjVWm7m1WlPvDng==
+	bh=656JR5HdfcNVUG7AU0TvX7fpNoL8MO2LqrXMal3JyZQ=;
+	b=M9vBTUu4fjlN4yJc4ictb0E9d9ckPcJvCVQC78oAggnUzQ5znlqesErtbEXc2CBvIHt/
+	 UWWzvcegRf3MbdonjLtVSj80N2smXfWJjAd0fsd5oIi88Ile2x6oiHBiGvNmpu/lPmV7X
+	 IRlohUWnjd88LSDixEC58z4wf3YEQauFADaWVsUpMQNi+CypuLiKJAn3VfsUufiBVkDQe
+	 +FqQOERrYRfVCwBTxDZsSfC/ntGZZzB4oyHCkNm3cRKavv+aM+tdcvt3ATa3tqiqLqNJo
+	 Ssj1ERyi5GajO4ptF5cvhsCiHlMSaV+Z5ewYwra2A2+NjvQaEGbjk6uCexWw+ronddw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="J5FtbEc/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TK9zOles;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357E7606A32C;
-	Fri,  4 Dec 2026 10:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887A7606A32C;
+	Fri,  4 Dec 2026 10:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5FtbEc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A101F000C2;
-	Fri,  4 Dec 2026 10:31:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TK9zOles
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF55E1F000C2;
+	Fri,  4 Dec 2026 10:31:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380278;
-	bh=dCiZZvEwYo9rH38eR75eF6RWGnFw3Cr4EWabUPpj6OQ=;
+	s=korg; t=1796380280;
+	bh=656JR5HdfcNVUG7AU0TvX7fpNoL8MO2LqrXMal3JyZQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J5FtbEc/MVOCAog0N9nT0wdbfk1EfNoAgTy2MT7a78wOLVA+N3oHPIg607/mbnz9k
-	 BLp1AqCbHDa80MpA8qvdSEIHYV4LCVaQWQUL01G9R2j9RC1aaeMFrvsk8Yacz2zOwt
-	 a88Sz72ORRKqFL/hJzOaNRthlfYOY0fZcaSxhJFs=
+	b=TK9zOlesKNHU/GGCsZC3lMmoWeMl03HTsLlJpNzuPVLY/H1q2/z4iANM0isXEgGPk
+	 Aqv5tTs9kwycFCPsfJFPnun6VpiKWZ3f+SGE3ZZxnXxdSX2bloCwrwaq4JtYTjw0Nm
+	 WeaNedxtIXmDGHcO3DsUJQJmrtL1Pcd8W26wyC8E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
+	Daniel Vacek <neelx@suse.com>,
+	Binbin Deng <18983559317@163.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 204/742] btrfs: send: fix invalid access to inline extents in clone_range()
-Date: Fri,  4 Dec 2026 19:01:08 +0900
-Message-ID: <20261204100640.502594659@linuxfoundation.org>
+Subject: [PATCH 7.3 205/742] btrfs: wait for a grace period before freeing a new device
+Date: Fri,  4 Dec 2026 19:01:09 +0900
+Message-ID: <20261204100640.527459408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,83 +69,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Binbin Deng <18983559317@163.com>
 
-[ Upstream commit beed53bd3cb5f0b0a0aad453aa6f0b49060ff2dc ]
+[ Upstream commit 38c94b99f8743a5b9aab864a12ecf9a06d36aeb4 ]
 
-We can't access the disk_bytenr and offset fields of a file extent item
-that represents an inline extent, since the extent's data starts at the
-offset of the disk_bytenr field and the offset field is after that, so
-both fields point either to inline data or beyond the file extent item
-in case the data is too small.
+KASAN reports a slab-use-after-free in btrfs_statfs() walking
+fs_devices->devices. btrfs_init_new_device() publishes the new device
+with list_add_rcu() and can fail afterwards, for example with -ENOSPC
+in init_first_rw_device() when a user with CAP_SYS_ADMIN adds a device
+that is too small to a seeding filesystem mounted read-only. The error
+path removes the entry with list_del_rcu() and frees the object in
+btrfs_free_device() without waiting for a grace period, while
+btrfs_calc_avail_data_space() and btrfs_ioctl_fs_info() keep reading
+the device list under rcu_read_lock().
 
-Fix this by not reading the disk_bytenr and offset fields if we are
-dealing with an inline extent.
+BUG: KASAN: slab-use-after-free in btrfs_statfs+0x11af/0x14a0
+Read of size 8 at addr ffff8880096be858 by task poc/252
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0x53/0x70
+ print_report+0xd0/0x630
+ ? __pfx__raw_spin_lock_irqsave+0x10/0x10
+ ? filename_lookup+0x1a9/0x540
+ ? btrfs_statfs+0x11af/0x14a0
+ kasan_report+0xce/0x100
+ ? btrfs_statfs+0x11af/0x14a0
+ btrfs_statfs+0x11af/0x14a0
+ statfs_by_dentry+0x117/0x1e0
+ user_statfs+0xac/0x130
+ ? __pfx_user_statfs+0x10/0x10
+ __do_sys_statfs+0x80/0xe0
+ ? __pfx___do_sys_statfs+0x10/0x10
+ do_syscall_64+0xf9/0x540
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Link: https://sashiko.dev/#/bug/linux-b662b951-0491-465b-a262-f01a108d8146
-Fixes: 040ee6120cb6 ("Btrfs: send, improve clone range")
-Fixes: d906d49fc5f4 ("Btrfs: send, fix file corruption due to incorrect cloning operations")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
+Allocated by task 256:
+ kasan_save_stack+0x33/0x60
+ kasan_save_track+0x14/0x30
+ __kasan_kmalloc+0x8f/0xa0
+ __kmalloc_cache_noprof+0x158/0x370
+ btrfs_alloc_device+0xad/0x3e0
+ btrfs_init_new_device+0x3e8/0x36e0
+ btrfs_ioctl+0x150d/0x6c20
+ __x64_sys_ioctl+0x134/0x1c0
+ do_syscall_64+0xf9/0x540
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 256:
+ kasan_save_stack+0x33/0x60
+ kasan_save_track+0x14/0x30
+ kasan_save_free_info+0x3b/0x60
+ __kasan_slab_free+0x43/0x70
+ kfree+0x121/0x380
+ btrfs_init_new_device+0x4a0/0x36e0
+ btrfs_ioctl+0x150d/0x6c20
+ __x64_sys_ioctl+0x134/0x1c0
+ do_syscall_64+0xf9/0x540
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Fix by waiting for an RCU grace period after the device is removed
+from the list and before it is freed.Place the synchronize_rcu() after
+dropping the mutexes and before the `error_trans` label.
+
+Fixes: 1f78160ce1b1 ("Btrfs: using rcu lock in the reader side of devices list")
+Reviewed-by: Daniel Vacek <neelx@suse.com>
+Signed-off-by: Binbin Deng <18983559317@163.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/send.c | 29 ++++++++++++++++-------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ fs/btrfs/volumes.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/btrfs/send.c b/fs/btrfs/send.c
-index d4b498ebfa56a..b7e07e2625ed8 100644
---- a/fs/btrfs/send.c
-+++ b/fs/btrfs/send.c
-@@ -5842,7 +5842,7 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
- 		u8 type;
- 		u64 ext_len;
- 		u64 clone_len;
--		u64 clone_data_offset;
-+		u64 clone_data_offset = 0;
- 		bool crossed_src_i_size = false;
- 
- 		if (slot >= btrfs_header_nritems(leaf)) {
-@@ -5906,23 +5906,26 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
- 			crossed_src_i_size = true;
- 		}
- 
--		clone_data_offset = btrfs_file_extent_offset(leaf, ei);
--		if (btrfs_file_extent_disk_bytenr(leaf, ei) == disk_byte) {
--			clone_root->offset = key.offset;
--			if (clone_data_offset < data_offset &&
--				clone_data_offset + ext_len > data_offset) {
--				u64 extent_offset;
--
--				extent_offset = data_offset - clone_data_offset;
--				ext_len -= extent_offset;
--				clone_data_offset += extent_offset;
--				clone_root->offset += extent_offset;
-+		if (type != BTRFS_FILE_EXTENT_INLINE) {
-+			clone_data_offset = btrfs_file_extent_offset(leaf, ei);
-+			if (btrfs_file_extent_disk_bytenr(leaf, ei) == disk_byte) {
-+				clone_root->offset = key.offset;
-+				if (clone_data_offset < data_offset &&
-+				    clone_data_offset + ext_len > data_offset) {
-+					u64 extent_offset;
-+
-+					extent_offset = data_offset - clone_data_offset;
-+					ext_len -= extent_offset;
-+					clone_data_offset += extent_offset;
-+					clone_root->offset += extent_offset;
-+				}
- 			}
- 		}
- 
- 		clone_len = min_t(u64, ext_len, len);
- 
--		if (btrfs_file_extent_disk_bytenr(leaf, ei) == disk_byte &&
-+		if (type != BTRFS_FILE_EXTENT_INLINE &&
-+		    btrfs_file_extent_disk_bytenr(leaf, ei) == disk_byte &&
- 		    clone_data_offset == data_offset) {
- 			const u64 src_end = clone_root->offset + clone_len;
- 			const u64 sectorsize = SZ_64K;
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 8eaabca99b4e4..054f7161cb112 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -3205,6 +3205,7 @@ int btrfs_init_new_device(struct btrfs_fs_info *fs_info, const char *device_path
+ 	btrfs_update_per_profile_avail(fs_info);
+ 	mutex_unlock(&fs_info->chunk_mutex);
+ 	mutex_unlock(&fs_info->fs_devices->device_list_mutex);
++	synchronize_rcu();
+ error_trans:
+ 	if (trans)
+ 		btrfs_end_transaction(trans);
 -- 
 2.53.0
 
