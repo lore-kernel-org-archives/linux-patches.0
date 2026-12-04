@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388142;
-	b=bYT9A2VcK08ez/W/4aCKERZgfCDF0I/sCNZvLOEGf9jqtyP+aoi9FpkIw2+w8nNeeKHX
-	 lEEJ/AHku9Tk6bGW5v/ThBzRXS1iXqiu4vkiUhUnQs7fXE1YdOiBK/9Wg/3T6WrI6H7DM
-	 ycL5iYXRUhy6Bctiu2B7xX4XzIpYfkqZCc3Ajkra4u5Qxyd5qSpzdi+Spk6s0mYflwTV2
-	 nyp5xY0xF/QvCPZiCJ67xL2lnahYr6dgDw8fNdxobgW2YZrePTzv3VrSNaX+8WkxNbp8j
-	 oNMoUwaSJfRVM3+JsoEkLoZ0LccY209Vvm8yetHjXpr6hnoBt0poQ45BI/ZN5ieFfkg==
+	t=1796388145;
+	b=TaJfhYJMQlhoadLQpYTg+xhGarv6NrZF9b3sXRK8Oth2uDKcpjgBNF5NAoE943CzvlO8
+	 3OTXTCwWdzk2ZK2GS7/iHo1cJ1xsYfxez9V0Rrt9bSgM6tx6jX8y6A6rmvOWSUhz/0wvP
+	 wv/c4xrjaCV3wQe/ev8iHyAZQuDVTMwQq4WQzVU94sdnVQD1x7IvdFte0doFTCY4Ex5px
+	 zH3HzvJmsyISWg+y7bTA2Lb2lruEMxEmCA34gXkETh6ig3pkWUf9AvR16P0NIn+ic/Bpv
+	 AcNaGfvoxzuj3JTO9AWAd4SPhDpxHkFBBcUwSMr6TYk1qSCByUzPVGne+uVhkkagBEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388145;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RUBTZBfOY9VDHLRCCfrSHdlXgMxmyZ0rdPpc1lOWzLY=;
-	b=3oaA3n1JEA41VXgMS/uUAV43xzjbaL3g0TDt4OZlz3NiupR1K+7DhWdiGDSM44+QfT3e
-	 QnNgyWXzn8Bly0S1DiLrcHb7KaQlBxcS07vzIdnfFb3X2M/avXjfPxqna/kN6lP1Ylhzu
-	 L3n/9RJxlqHQejg0axXgXSqMqDsnaKKrT9jbnogDW9pmHmAn98SzIrYAR+g9Eu7C9OAOM
-	 xsrfcZf83BrXl/L9Vaz7BB8rZVPHrbbLtgeVtfybrCe6O7OQU16KVblhFoT4tLS7VYZYK
-	 R+e4j4dc9wxThpNPQR5t2Bm8kxmHUNhigdz2kuaLgughvJsRDN2ovRJzDaNQj5smBQg==
+	bh=38vzK+kNdNSzrIlr6ryVs6X5LZotha0qtLFa2xSGjSM=;
+	b=nr+EEP3FTL/mmnguhz7fz66cOhw6t9ZR2vysyg+Amux6O+bdIsRlPN20BdGJBu6kJFY+
+	 f4z6PwsXWpnjfNwuq6AErEOQnV8WDUWbj+CAdEBeNCX0/X2rX28aCCW819fuN595N7oDc
+	 05L5R3dxvIUDcFgxBJUXTrR3NwbcR7dASt+gGtQbWH6pzoOsvwU23MP8cwBrtYYk0SdBq
+	 M4MhfXyU6PnAQtE8rwPZk3Jfx+q4FzzVW5r6Q5d8UM0osc4nAKBVqvDG0oDfF/1T6QzAb
+	 uymcgWn6RNTaG/PT/cPYbKwTAlLAy4m3WuQWPpNjznyllE1ISIKsAgEgrDykFtiD0wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=twHLrp4t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GqVjf5vy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0084606A32D;
-	Fri,  4 Dec 2026 12:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E39606A334;
+	Fri,  4 Dec 2026 12:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=twHLrp4t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C86C1F000C2;
-	Fri,  4 Dec 2026 12:42:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GqVjf5vy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2E11F000C2;
+	Fri,  4 Dec 2026 12:42:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388142;
-	bh=RUBTZBfOY9VDHLRCCfrSHdlXgMxmyZ0rdPpc1lOWzLY=;
+	s=korg; t=1796388144;
+	bh=38vzK+kNdNSzrIlr6ryVs6X5LZotha0qtLFa2xSGjSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=twHLrp4tLY4TeptJvo2WfA1v980SBFM3KHO7zEjLtTn/TcO2JccC+6U9gAUXX4Mks
-	 6w+DAnX2QW4cHWeNfplscS+WRaF7TISqfJYB3JUw56YdYwCR3PouTJKV+v8mcst9XK
-	 aj6M4wLVN8Cb2gxqn7FdbPTI4ZhXvRlAHnbb8vYw=
+	b=GqVjf5vyxN/VoclCnWcmWXOeVCqUBlI18rek4Ow14hpGZM5Z+ry0xwWgQb/chPrhc
+	 fSkwhtyawnwuEHR9ErYPrmbvMHhm/nEU4hqxzZPZXyvmuI55Zr3azpoHHGoDOb1i9t
+	 QwphJbH1wYa7bHbKJj6auuahA/Z0EWcLcPYAxRZQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Oleg Nesterov <oleg@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH 6.1 0493/1059] tsacct: Keep task begin times stable across suspend
-Date: Fri,  4 Dec 2026 19:00:24 +0900
-Message-ID: <20261204100657.005007564@linuxfoundation.org>
+	Chengfeng Ye <nicoyip.dev@gmail.com>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>
+Subject: [PATCH 6.1 0502/1059] ipvs: fix protocol data lifetime during namespace teardown
+Date: Fri,  4 Dec 2026 19:00:33 +0900
+Message-ID: <20261204100657.253756895@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,67 +68,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Chengfeng Ye <nicoyip.dev@gmail.com>
 
-commit c49b3c20a2d0b22700e2100a527e68e829ece7f0 upstream.
+commit 832aa3e89e806bb2667fe4e656b705f4088b3c9d upstream.
 
-bacct_add_tsk() derives ac_btime and ac_btime64 by subtracting a
-CLOCK_MONOTONIC elapsed duration from CLOCK_REALTIME. MONOTONIC stops
-during suspend while REALTIME continues, so querying an existing task
-after resume moves its reported begin time forward by the time spent
-suspended.
+IPVS frees its per-net protocol data before control cleanup cancels
+defense work and unregisters the sysctl table. A defense worker can load
+a protocol data pointer, then namespace cleanup can unlink and free that
+object before the worker dereferences pd->pp or pd->next. The worker's
+securetcp_lock does not serialize with protocol cleanup. A concurrent
+defense-mode sysctl write can reach the same timeout update path.
 
-Calculate the begin time from the wall-clock boot timestamp and the
-task's CLOCK_BOOTTIME start timestamp instead. This accounts for suspend
-and adds the nanoseconds before truncating to seconds. Keep ac_etime and
-ac_tgetime on CLOCK_MONOTONIC and retain the existing rebasing when the
-wall clock is adjusted.
+KASAN reported:
 
-The new begin time can be negative: setting CLOCK_REALTIME is bounded
-by CLOCK_MONOTONIC, which excludes suspend, rather than CLOCK_BOOTTIME.
-A permitted backward clock adjustment after suspend can therefore put
-the task's begin time before the epoch. Clamp ac_btime64 at zero too,
-instead of wrapping in the unsigned field, and retain its positive range.
+  BUG: KASAN: slab-use-after-free in ip_vs_protocol_timeout_change
+  Workqueue: events_long defense_work_handler
+  Call Trace:
+   ip_vs_protocol_timeout_change+0x1b4/0x1e0
+   update_defense_level+0x63e/0xd80
+   defense_work_handler+0x1e/0xc0
+  Allocated by task 125:
+   ip_vs_protocol_net_init+0xda/0x2f0
+   __ip_vs_init+0x16b/0x240
+   setup_net+0xfc/0x310
+  Freed by task 12:
+   ip_vs_protocol_net_cleanup+0x1d6/0x2e0
+   __ip_vs_cleanup_batch+0x7d/0x100
+   cleanup_net+0x38c/0x770
 
-Fixes: f3cef7a99469 ("[PATCH] csa: basic accounting over taskstats")
-Reported-by: Oleg Nesterov <oleg@redhat.com>
-Suggested-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Run control cleanup before protocol cleanup so that defense work and
+active sysctl handlers have finished before their protocol data is freed.
+Initialize protocols before exposing the control interface, and unwind
+in reverse order, to enforce the same lifetime on initialization failure.
+Protocol initialization and exit do not depend on control state.
+
+Fixes: 9330419d9aa4 ("IPVS: netns, use ip_vs_proto_data as param.")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20130611200600.GA15168@redhat.com
-Link: https://lore.kernel.org/r/alpine.DEB.2.21.1911071335320.4256@nanos.tec.linutronix.de
-Link: https://patch.msgid.link/20261030054227.35453-3-dennylin0707@gmail.com
+Signed-off-by: Chengfeng Ye <nicoyip.dev@gmail.com>
+Acked-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/tsacct.c |   10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ net/netfilter/ipvs/ip_vs_core.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
---- a/kernel/tsacct.c
-+++ b/kernel/tsacct.c
-@@ -24,7 +24,7 @@ void bacct_add_tsk(struct user_namespace
- 	const struct cred *tcred;
- 	u64 utime, stime, utimescaled, stimescaled;
- 	u64 now_ns, delta;
--	time64_t btime;
-+	struct timespec64 btime;
+--- a/net/netfilter/ipvs/ip_vs_core.c
++++ b/net/netfilter/ipvs/ip_vs_core.c
+@@ -2324,12 +2324,12 @@ static int __net_init __ip_vs_init(struc
+ 	if (ip_vs_estimator_net_init(ipvs) < 0)
+ 		goto estimator_fail;
  
- 	BUILD_BUG_ON(TS_COMM_LEN < TASK_COMM_LEN);
+-	if (ip_vs_control_net_init(ipvs) < 0)
+-		goto control_fail;
+-
+ 	if (ip_vs_protocol_net_init(ipvs) < 0)
+ 		goto protocol_fail;
  
-@@ -39,9 +39,11 @@ void bacct_add_tsk(struct user_namespace
- 	do_div(delta, NSEC_PER_USEC);
- 	stats->ac_etime = delta;
- 	/* Convert to seconds for btime (note y2106 limit) */
--	btime = ktime_get_real_seconds() - div_u64(delta, USEC_PER_SEC);
--	stats->ac_btime = clamp_t(time64_t, btime, 0, U32_MAX);
--	stats->ac_btime64 = btime;
-+	getboottime64(&btime);
-+	btime = timespec64_add(btime, ns_to_timespec64(tsk->start_boottime));
-+	stats->ac_btime = clamp_t(time64_t, btime.tv_sec, 0, U32_MAX);
-+	/* Setting the clock back after suspend can make btime negative. */
-+	stats->ac_btime64 = max_t(time64_t, btime.tv_sec, 0);
++	if (ip_vs_control_net_init(ipvs) < 0)
++		goto control_fail;
++
+ 	if (ip_vs_app_net_init(ipvs) < 0)
+ 		goto app_fail;
  
- 	if (tsk->flags & PF_EXITING)
- 		stats->ac_exitcode = tsk->exit_code;
+@@ -2349,10 +2349,10 @@ sync_fail:
+ conn_fail:
+ 	ip_vs_app_net_cleanup(ipvs);
+ app_fail:
+-	ip_vs_protocol_net_cleanup(ipvs);
+-protocol_fail:
+ 	ip_vs_control_net_cleanup(ipvs);
+ control_fail:
++	ip_vs_protocol_net_cleanup(ipvs);
++protocol_fail:
+ 	ip_vs_estimator_net_cleanup(ipvs);
+ estimator_fail:
+ 	net->ipvs = NULL;
+@@ -2369,8 +2369,8 @@ static void __net_exit __ip_vs_cleanup_b
+ 		ipvs = net_ipvs(net);
+ 		ip_vs_conn_net_cleanup(ipvs);
+ 		ip_vs_app_net_cleanup(ipvs);
+-		ip_vs_protocol_net_cleanup(ipvs);
+ 		ip_vs_control_net_cleanup(ipvs);
++		ip_vs_protocol_net_cleanup(ipvs);
+ 		ip_vs_estimator_net_cleanup(ipvs);
+ 		IP_VS_DBG(2, "ipvs netns %d released\n", ipvs->gen);
+ 		net->ipvs = NULL;
 
 
