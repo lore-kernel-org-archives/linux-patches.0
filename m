@@ -1,57 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387185;
-	b=a5fgtFpN7DjWLxiUtlgmuk8v6G0KYlOxloDwRk8xtigqmsxXw+DtP/8uPAtfGNL+IRSB
-	 e+veG10jAISTcSo8I4aR36lPIBsTUtJN0R0YV3pd7cphb20jTxIgPZYQ3Oo5jhRLwuWq4
-	 SyhU+Nnp7mLBxUuXIlxYtFYkMMjglH54lIjcvAy+e7qOpGLc8KTxiEkyFYUVKLEsbgNqo
-	 inF7+QTYa8Eo7ho1XNmTkUR+E+R3pdHXCqgWBqzDX1l9agpJeFlQRNLuYMNs6oJ3pejIv
-	 VN3J3ACbpVVMpNiuDDAHNWWvU7fnpDgD6z08Z4+FQHJBpHm4VTNfKAYrul/9clawSXg==
+	t=1796387187;
+	b=ME/N03TMPEi+hhBndxd/abnAyBpHg9OwEcuv+K8pfkfhdIjkcPAVQR/3X8NbIqGuWJAs
+	 E6ApZcUStRNp/tpSWWA2CC8ILjBJqquXK8IRS82MZBBY7NDv6h2mhoEYIkEmHXGqof769
+	 J/SfH90TyX43C/5eqe6s7g/1n9KFGs7QEIUstrdX9eZi/WtTZwZwKOQ+CgcitoIdpyHAf
+	 Vtq8c0jLnn+KxowFTFS9m9PKLYwW/zhlqH6EUQfTlekVGv5fxMJtiParuY5YclRQhiI+z
+	 WsEVdUAA0Ka24RnIHjFFZ9s4926aa3IiDqNB6MG+pJAIozTleBniwnOAJNQ8Lkbpp5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387187;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=14CY9LNMZmA7POIKiZ/q0yqlv/ELvHGCVN1EFCpMFSM=;
-	b=PVZxYFRp2zDV9+nWbuR+V4Ae7BwFhZplR1mjQK4A6ZAcJeoB8IVVewK2EC+GtrpyoPn4
-	 +1wf5pY15wJY78nH3x6IN0AbF/q7iXPWBqddUkT4Q5z7MkQ6LoHK5d1IDW20GAENMJtae
-	 Qd7W8Vd8JVLrNmBWu1x5m9+71pl9CF467F0GIquLzx8IIzg1jN7Qc6tkwukfX8255SZyT
-	 jg1V6OeIcF+4wgtxgvR5Vq/ptnhiXLZ2O5uPzNvbxqNGsTfmV8+tobT0XgDXpNh9OjOtd
-	 DmZkkEAV2nvW8AFQcT126OsuvOeVduA/pG7vixWA2h8CPSpO00OLr4EW4lVbLj58yJw==
+	bh=lLiGPKZAfhAcPUc/lLseQjJo01cBUk0Y8gw2g0N2xXs=;
+	b=bM2vvoIRjlGTxWc3k3aa2o2EnRt5EAxstz7wGXUeZNW9piKgz4Ez/PO8VKv+xkH8RVlP
+	 CzApUnERxjWMK2fXT9NJ4DecgQ/X6RLe2Z1hLo57ge0tDHuSVE99CDUo33ZpXYKUNGH0G
+	 1gN8zml6hXrDhmLLDLzz6twWkAtWtqdKSoTA9mv8q9KH8IXZ/NXNI9qUY35v3DVNPP9EY
+	 WueMqrTzOG3w6xYjx0CAg9rGRIIhZy/3jbb9QA9dkuJjRoqRvXwoO3DXq6HwU1vj0uQgX
+	 rb8dpwg5GLpE1d5sE5U1UlEEufQmOoj95nWixFXMpwckejH2S3vKUq/wGNgbnOt7F1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rITrpFnP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4oDRqWU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38952606A681;
-	Fri,  4 Dec 2026 12:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8551A606A330;
+	Fri,  4 Dec 2026 12:26:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rITrpFnP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A93DF1F00935;
-	Fri,  4 Dec 2026 12:26:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4oDRqWU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C731F0093A;
+	Fri,  4 Dec 2026 12:26:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387185;
-	bh=14CY9LNMZmA7POIKiZ/q0yqlv/ELvHGCVN1EFCpMFSM=;
+	s=korg; t=1796387187;
+	bh=lLiGPKZAfhAcPUc/lLseQjJo01cBUk0Y8gw2g0N2xXs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rITrpFnPvIIlzxrrSh/NFIL6gosy7HKaqrxMNyyvuHZmoKBj/Ptn2yHNJPtnXXra0
-	 PqAJ0dZCQ7hMJU3xm9MpNPiuyVIgB+jNse0JZNchR4Tkv/4D4d/y9/1PBPJm4J2XfL
-	 oDhF6AKzY/N6MPXW2XpwGVudFv0C1ek57I+X6rro=
+	b=I4oDRqWUiu4cbEijoyde/37ntjDdProILToemGRSrk6Cy4VfYt/8saQR72Yzv9jBq
+	 J3mAagJUzhc2xGjR0I27yjZxiVqkpJIoN7CFbDqIZdBOicx8/vgNZpz9COiPy1Jgh8
+	 +OiuvLE+MEG75UBocCitzZ1ocpWQeO4lC0P0S5o4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Linkui Xiao <xiaolinkui@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0137/1059] tcp: ipv6: free ireq->ipv6_opt after an RCU grace period
-Date: Fri,  4 Dec 2026 18:54:28 +0900
-Message-ID: <20261204100647.766979357@linuxfoundation.org>
+Subject: [PATCH 6.1 0138/1059] MIPS: Avoid dead code/data elimination when using recordmcount
+Date: Fri,  4 Dec 2026 18:54:29 +0900
+Message-ID: <20261204100647.794305123@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,58 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit fafbc4051123d5459ea6950899cec08ed946e278 ]
+[ Upstream commit 255d9dbd936f7db8b963e82429f6e57cd9d48999 ]
 
-ireq->ipv6_opt is only set by calipso_req_setattr(), when a CALIPSO
-NetLabel mapping is configured.
+CONFIG_LD_DEAD_CODE_DATA_ELIMINATION builds with -ffunction-sections,
+placing every function in its own section. recordmcount refuses to use
+weak symbols as section bases, as a strong definition could override
+them, so a weak function alone in its section, such as the generic
+pcibios_fixup_bus() stub, breaks the build:
 
-Request socket migration (net.ipv4.tcp_migrate_req=1, or a
-BPF_SK_REUSEPORT_SELECT_OR_MIGRATE program) clones the request
-socket with inet_reqsk_clone(), so that the old request socket and
-its clone share the same ipv6_opt, then reqsk_migrate_reset() clears
-the pointer in the old one.
+  Cannot find symbol for section 88: .text.pcibios_fixup_bus.
+  drivers/pci/probe.o: failed
 
-Another cpu holding a reference on the old request socket can still
-be using these options, sending a SYNACK from tcp_v6_send_synack()
-or creating a child in tcp_v6_syn_recv_sock(), when the clone
-is freed. tcp_v6_reqsk_destructor() frees ipv6_opt with a plain
-kfree(), leading to a use-after-free.
+MIPS always records mcount locations with recordmcount, so this hits
+any config with the function tracer and dead code elimination enabled,
+e.g. malta_defconfig built with LLVM=1.
 
-Both readers already run under RCU, like their IPv4 counterparts.
-Use kfree_rcu() in tcp_v6_reqsk_destructor(), as commit e3f33b0a1d89
-("ipv4: free inet_opt and ireq_opt after an RCU grace period") did
-for ireq_opt.
+Only offer dead code elimination when recordmcount is not used, as
+powerpc does since commit f8b2336f15f3 ("powerpc: Avoid dead code/data
+elimination when using recordmcount"). In practice this makes it
+unavailable together with the function tracer on MIPS.
 
-Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179369559062.488856.15441115725436277776@kernel.org/
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Tested-by: Linkui Xiao <xiaolinkui@kylinos.cn>
-Link: https://patch.msgid.link/20261103090011.4128420-1-edumazet@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: c0436b503591 ("MIPS: Enable dead code elimination")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/tcp_ipv6.c | 2 +-
+ arch/mips/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 62ed0886af74b..479a4a74d1d17 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -574,7 +574,7 @@ static int tcp_v6_send_synack(const struct sock *sk, struct dst_entry *dst,
- 
- static void tcp_v6_reqsk_destructor(struct request_sock *req)
- {
--	kfree(inet_rsk(req)->ipv6_opt);
-+	kfree_rcu(inet_rsk(req)->ipv6_opt, rcu);
- 	consume_skb(inet_rsk(req)->pktopts);
- }
- 
+diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+index 585783c9907ef..3075178e28d7f 100644
+--- a/arch/mips/Kconfig
++++ b/arch/mips/Kconfig
+@@ -80,7 +80,7 @@ config MIPS
+ 	select HAVE_IRQ_TIME_ACCOUNTING
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
+-	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION
++	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if !FTRACE_MCOUNT_USE_RECORDMCOUNT
+ 	select HAVE_MOD_ARCH_SPECIFIC
+ 	select HAVE_NMI
+ 	select HAVE_PERF_EVENTS
 -- 
 2.53.0
 
