@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381429;
-	b=Bhrh5CKdV5ihmYKJzER+l0U03KHzZsxQGk3oIMMb1/Wk81QLDWOmsgtikFTgi8JNElNn
-	 HBg8DtCaUSlEa2Tqqu0zJrk5pxnHCnB9Q8G3AjK+4j1gk3/pGwN8DaCYQf9otW2x7BiPC
-	 2wn4pJfD+HVObO7NJealDxyakPzIWK0sizibW4zRXtlRmBFT/cdX6xHGU6OChjU4un7nz
-	 dFC1ZIRNNp41PskBWimefxx25ZIZ2v0fzXFjQ8qn22G1cJjn0MePkIlaLREsZDluTdLZB
-	 2D00iWeb5wHPCBQdEam0cArZ3oMHGANmv7QqijnQQRZnDKQQVhM8k8B/N0zy2opwH+w==
+	t=1796381432;
+	b=MjTHS91kKtTTY30hrjOmf3v9f8jY7G2t3tMyNAAtt079ei/5nG3fnxM6FN6Q3VOn9pMh
+	 qxcsVsUt8z8SDNZLqQgc/4pOodIbS6vWfy2PZ49/rhwu1bkm3ZnrvyODkE4pe/V4S0tkF
+	 xGl0JaezLGkGNRl5Y4E7hUwdt99x6DJDTMjChLsYTcfqZSwgqjehVOcypz8j/QstK4CoO
+	 QrUrQEmWAtwMRP/zHGSXuR2dgTWrveRcWJ5cBSOc+/33sVgMvRSh4Fjke3+k6miJ/gdNp
+	 NMESK1cQQvscL/SysmgiBxlwrsFTaI2fevlKKYBY+K6pSrjbdZGU/Fpce4fFHr108GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381432;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jn+7FKOizKjJYEVbeEuo0bhH/OOSaph61jeq9D2xcAA=;
-	b=GvdZYj7Kw3LoivhyxFks+sIErw/O+WLnGtGh0OxZi2eW0HlFzYMWFEqDd25CW8vW5cGg
-	 isd/4yBC5llswHDt53FAjrOBq1eS9zt7D/weXRk9uTu/pFhzDb3dt3V3Fbqx79OmzKNIG
-	 sFXNxro/FKvreFTLgJHxRVgIoX4aN/beVHIFNWj9nv/LpevCj4mi9gn4o2E5ma2QxxeF4
-	 EWdjZU9i4u8nvnt79uldiOAICozss6DQFYns7UMj4oJe7OlRDJ4C3b6aJOQeQ84zm99NY
-	 +bTi/jcRyNf0mWW2V3j3TOgkwxgHKE9LQiuF22lEBE5jlFBPMw40vPn73YgGHoJhvtA==
+	bh=GFzTZeQDmGxkiPQAeeM84w6T3bOtvELKglQEATfvWmw=;
+	b=faEJhygKCwJig2fy3sV+xhxd70EVMzOJ5KFH5xCk83AqZxpPEbFtlg1nGLLBxiv7qI2P
+	 4NwEcFebA3KhHSqIgnHKS97pT4MMN/l7tv2gcRJjdMMwAmySW39NKAWxv6DdrlZ0Ggeyk
+	 yLIGpKnQFgNWsJRj04VxvIMb5qUZ5t1KHpNnx9CnSoqo8v5Bl6VrdeerqNluqHjCsbuDj
+	 Xyf9b9TrdpMGVsaVxQGNVN/Dcqk09H6LyAhOBPhMxqP7zF9LP21dTdIK6bttYfcoJXNd5
+	 AstM2PerBN7otM2dBgRYWP2aiR80EREhrxkTJRgsR5JuVFfJTS/Z4VGDgRl0tAcopJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ri6QwzLq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2KMnTha;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3931606A322;
-	Fri,  4 Dec 2026 10:50:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED06B606A32C;
+	Fri,  4 Dec 2026 10:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ri6QwzLq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 177F11F000C2;
-	Fri,  4 Dec 2026 10:50:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2KMnTha
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663A01F000CE;
+	Fri,  4 Dec 2026 10:50:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381429;
-	bh=Jn+7FKOizKjJYEVbeEuo0bhH/OOSaph61jeq9D2xcAA=;
+	s=korg; t=1796381431;
+	bh=GFzTZeQDmGxkiPQAeeM84w6T3bOtvELKglQEATfvWmw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ri6QwzLqRhnCDFYgC3w/q+QwTS8zNR18lkW23LXEJQQ86wZ25kWzVtAYRM+E75/vj
-	 WXLzKLXRj9rfPG487ZFwOl8pMewzw5Vd7XeIux5ysiycUgRi+JQkne2ApiRvVICGR9
-	 A6spc2khVoXlgixN2KdO5Ll7PmegNo6zEmjixHDE=
+	b=D2KMnThaIbS7B+UpmnPIqijok9PMHUZ16BMoZO1T7vDv9Em48nto2LCddFKtBOG7A
+	 5JMgS5oD9xe3s0YDjkMV+1pyy89GG+mqQ2F5PucHByCiYYXMJr/9mNJHT1X36g7T52
+	 NC1YAzM9+qIuzE5TCXJAJJXndhRIi+irGulFXGNw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rongen Wang <security@nitrohex.com>,
+	Hengyu Liang <hengyul@cs.unc.edu>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 698/742] ALSA: timer: Protect the slave instance flags with the timer lock
-Date: Fri,  4 Dec 2026 19:09:22 +0900
-Message-ID: <20261204100653.594309080@linuxfoundation.org>
+Subject: [PATCH 7.3 699/742] ALSA: pcm: oss: Refine slave hw_params after setting format
+Date: Fri,  4 Dec 2026 19:09:23 +0900
+Message-ID: <20261204100653.619240120@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,147 +67,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rongen Wang <security@nitrohex.com>
+From: Hengyu Liang <hengyul@cs.unc.edu>
 
-commit 8e324d767bdc5ab38b0e1e921e786ff9ea514188 upstream.
+commit ddea524e437eae0d5581482a90565b4c1e6d4b24 upstream.
 
-snd_timer_start_slave() and snd_timer_stop_slave() set and clear
-SNDRV_TIMER_IFLG_RUNNING in timeri->flags while holding only
-timeri_lock.  For a slave that is linked to a master, the interrupt
-path updates the same word under timer->lock:
-snd_timer_process_callbacks() sets SNDRV_TIMER_IFLG_CALLBACK before it
-calls the instance callback and clears it afterwards.  Both sides do a
-plain read-modify-write, so when they overlap one of the two updates is
-lost.
+Commit 93d7d38fa61d ("ALSA: aloop: add DSD formats") added DSD_U8 to
+the formats of snd-aloop. Before that, its narrowest format had 16 bits.
 
-If the set of SNDRV_TIMER_IFLG_CALLBACK is lost,
-snd_timer_close_locked() does not wait for the callback that is still
-running, the owner frees the instance, and the interrupt path clears
-the flag in the freed object:
+However, snd_pcm_oss_change_params_locked() sets the slave format with
+_snd_pcm_hw_param_set(), which does not refine the parameters, while
+the access, rate and channels before it are set with refining helpers.
+snd_pcm_oss_period_size() then reads a buffer size maximum that is
+still computed for the narrowest format, now DSD_U8, so the OSS period
+doubles. With the default U8 client format, the doubled period no
+longer fits in the format plugin, and snd_pcm_plugin_alloc() returns
+-ENOMEM. As of now, an OSS program that asks snd-aloop for 8 channels
+at 192 kHz gets ENOMEM from SNDCTL_DSP_SPEED and from every later
+ioctl on the same file.
 
-  BUG: KASAN: slab-use-after-free in snd_timer_process_callbacks+0x269/0x2b0
-  Read of size 4 at addr ffff888007e5cc10 by task poc/90
-   snd_timer_process_callbacks+0x269/0x2b0
-   snd_timer_interrupt+0x7b8/0x1100
-   snd_utimer_ioctl+0x7c/0xb0
-  Freed by task 91:
-   kfree+0x127/0x3b0
-   __snd_timer_user_ioctl.isra.0+0xe93/0x28f0
+The issue can be reproduced with this program, where card 1 is
+snd-aloop:
 
-If the clear is lost instead, the flag stays set: the instance gets no
-further callbacks, and closing it spins in the drain loop of
-snd_timer_close_locked() with register_mutex held, which blocks every
-other open and close of an ALSA timer.
+    #include <fcntl.h>
+    #include <stdio.h>
+    #include <sys/ioctl.h>
+    #include <sys/soundcard.h>
 
-Take timer->lock around the whole flag update of a linked slave, as
-snd_timer_start1() and snd_timer_stop1() do for master instances.  The
-callers hold timeri_lock, so timeri->timer is stable, and the lock
-order is the one these functions already use.  A slave that is not
-linked to a master cannot be reached from any timer and needs no
-additional protection.
+    int main(void)
+    {
+            int fd = open("/dev/dsp1", O_WRONLY | O_NONBLOCK);
+            int ch = 8, rate = 192000, blk = 0;
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rongen Wang <security@nitrohex.com>
-Link: https://patch.msgid.link/20261126-alsa-timer-slave-flags-v2-1-8e07a536fea3@nitrohex.com
+            ioctl(fd, SNDCTL_DSP_CHANNELS, &ch);
+            if (ioctl(fd, SNDCTL_DSP_SPEED, &rate) < 0)
+                    perror("SNDCTL_DSP_SPEED");
+            if (ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &blk) < 0)
+                    perror("SNDCTL_DSP_GETBLKSIZE");
+            printf("block size %d\n", blk);
+            return 0;
+    }
+
+Before that commit, it prints "block size 65536". After that commit,
+the result is:
+
+    SNDCTL_DSP_SPEED: Cannot allocate memory
+    SNDCTL_DSP_GETBLKSIZE: Cannot allocate memory
+    block size 0
+
+This patch will set the format with snd_pcm_hw_param_set(), which
+refines the parameters, as is done for the channels just before.
+
+Fixes: 93d7d38fa61d ("ALSA: aloop: add DSD formats")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+Link: https://patch.msgid.link/20261125181005.3683575-1-hengyul@cs.unc.edu
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/timer.c |   50 +++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 43 insertions(+), 7 deletions(-)
+ sound/core/oss/pcm_oss.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/sound/core/timer.c
-+++ b/sound/core/timer.c
-@@ -657,9 +657,12 @@ static int snd_timer_start1(struct snd_t
- 	return result;
- }
+--- a/sound/core/oss/pcm_oss.c
++++ b/sound/core/oss/pcm_oss.c
+@@ -921,7 +921,8 @@ static int snd_pcm_oss_change_params_loc
+ 		goto failure;
+ 	}
+  format_found:
+-	err = _snd_pcm_hw_param_set(sparams, SNDRV_PCM_HW_PARAM_FORMAT, sformat, 0);
++	err = snd_pcm_hw_param_set(substream, sparams,
++				   SNDRV_PCM_HW_PARAM_FORMAT, sformat, 0);
+ 	if (err < 0)
+ 		goto failure;
  
--/* start/continue a slave timer */
--static int snd_timer_start_slave(struct snd_timer_instance *timeri,
--				 bool start)
-+/*
-+ * start/continue a slave timer;
-+ * called with timer->lock held when the slave is linked to a master
-+ */
-+static int __snd_timer_start_slave(struct snd_timer_instance *timeri,
-+				   bool start)
- {
- 	if (timeri->flags & SNDRV_TIMER_IFLG_DEAD)
- 		return -EINVAL;
-@@ -667,7 +670,6 @@ static int snd_timer_start_slave(struct
- 		return -EBUSY;
- 	timeri->flags |= SNDRV_TIMER_IFLG_RUNNING;
- 	if (timeri->master && timeri->timer) {
--		guard(spinlock)(&timeri->timer->lock);
- 		list_add_tail(&timeri->active_list,
- 			      &timeri->master->slave_active_head);
- 		snd_timer_notify1(timeri, start ? SNDRV_TIMER_EVENT_START :
-@@ -676,6 +678,27 @@ static int snd_timer_start_slave(struct
- 	return 1; /* delayed start */
- }
- 
-+/*
-+ * start/continue a slave timer
-+ *
-+ * The flags of a slave linked to a master are updated also from the timer
-+ * interrupt (SNDRV_TIMER_IFLG_CALLBACK in snd_timer_process_callbacks())
-+ * under timer->lock.  Change them only under the same lock, otherwise one
-+ * of the two read-modify-write updates may get lost.  The caller holds
-+ * timeri_lock, hence timeri->timer can't change here; an unlinked slave is
-+ * not reachable from any timer and needs no further protection.
-+ */
-+static int snd_timer_start_slave(struct snd_timer_instance *timeri,
-+				 bool start)
-+{
-+	struct snd_timer *timer = timeri->timer;
-+
-+	if (!timer)
-+		return __snd_timer_start_slave(timeri, start);
-+	guard(spinlock)(&timer->lock);
-+	return __snd_timer_start_slave(timeri, start);
-+}
-+
- /* stop/pause a master timer */
- static int snd_timer_stop1(struct snd_timer_instance *timeri, bool stop)
- {
-@@ -718,15 +741,17 @@ static int snd_timer_stop1(struct snd_ti
- 	return 0;
- }
- 
--/* stop/pause a slave timer */
--static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
-+/*
-+ * stop/pause a slave timer;
-+ * called with timer->lock held when the slave is linked to a master
-+ */
-+static int __snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
- {
- 	bool running;
- 
- 	running = timeri->flags & SNDRV_TIMER_IFLG_RUNNING;
- 	timeri->flags &= ~SNDRV_TIMER_IFLG_RUNNING;
- 	if (timeri->timer) {
--		guard(spinlock)(&timeri->timer->lock);
- 		list_del_init(&timeri->ack_list);
- 		list_del_init(&timeri->active_list);
- 		if (running)
-@@ -736,6 +761,17 @@ static int snd_timer_stop_slave(struct s
- 	return running ? 0 : -EBUSY;
- }
- 
-+/* stop/pause a slave timer; see snd_timer_start_slave() for the locking */
-+static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
-+{
-+	struct snd_timer *timer = timeri->timer;
-+
-+	if (!timer)
-+		return __snd_timer_stop_slave(timeri, stop);
-+	guard(spinlock)(&timer->lock);
-+	return __snd_timer_stop_slave(timeri, stop);
-+}
-+
- /*
-  *  start the timer instance
-  */
 
 
