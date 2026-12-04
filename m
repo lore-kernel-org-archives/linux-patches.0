@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386075;
-	b=eaOO3BmdC7wSEGOfzPpXpOOgdQARJ9sBwBkxwQw9CszlieC+wKVzxhMJcDuKM0V/5T/E
-	 ne2sY/HafDViBU/7ctuKxaNLy9mL5GKGt+gfvyU2C5cwd/+TlkOZof/1Ds7hni1LV3ryX
-	 Z6QzxZ1ow0zMhzq3YSGgVR/MWla0vgr8PHbjmLbXncsL+LUt7lFbrSBt0dJC9ilQjefl1
-	 Q2kFQxR/LwmYlrjAVhW3kuaul+s5GCJaje8DKO4fiSHkptUXvvDLZ7Rr7iJ+zs8In2FKC
-	 JzIxc8L8TfmG3IKeFjwBbwE3hDNYw9Tmfld8gfeoKoNCDJMkgy2hxEsZhu57MPcRaNw==
+	t=1796386077;
+	b=bF5Sj5IjhpMFZPFwOTKL5+mWxCcPIrcOHbJprJwPjFZ4OSgrVSKj2tUK2Nx/37V1tXl4
+	 D/8P58CmHPlnJQoaZyoeO8jD/TQaRLozwRZOOzRuOaUxdoVtDobUi+w1XABptvm3ra2PR
+	 vUZqywh52nejCsKEYRp3FfTUToXuDR9aSGJTDb7cDlWCqcCtndMWmXvXKr3KXJDK5LtY6
+	 YmN7HM3ldFbip+7KoIzkowMnZPupJtpUayM6QIcVpf0FP/RWBjGD25wqlofJ1LQnMVv/U
+	 CPtLgHeKp2zpHw62gpiP7BKHCiq1sto1MuX3nqGbEjTRPCnqDLUsWDxeyA3L9oVJttg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386077;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AMCBWiM2pMvNM/7ePOekNL3gK4zWQU+3BFgxN2EfnVk=;
-	b=Ze8JaWQ5JBwC3Cl1EqnJ4nstNRb+bMQBkOIw9W6wDYTj5qb7wBwSm9ePDbulr4i5kTxd
-	 xGaRNboGFjshQxb8IXBMQorwsJSTU6Zo/ba18EIeaf+OgV2nzIvyinLcyhbItjYYZ7KFr
-	 2WBE5XwSc5+KnXOvSEyWW7011oWfJXdivSroE1E3AlCQmGbLdOngnlj+kja5NbXNT8FhN
-	 PP1WaGu96kG1e4CWM80jX9gkHyf8OwbXq7zw8NRgPRLjHkDii4sVD8RGRZm3JS6Zf8c+T
-	 lDNYzKSH83Sgxn6wD6Ky0QlVOg7/9RzY/a8jUr4pSBPK/YWMyguAc0m0ag4Mj4GkiDA==
+	bh=Jh2LVa0VGpSuAiSHjLstZw6ScHAtAFyQWSHmbshSSSw=;
+	b=SDU9vd6YsmCQKEkUe/KkqZqQzQESh8aSe9eILOlmBW9Kuw5dFszjj9Plbarcwb0vdZE0
+	 o7AV09/fZaV9E/piY41UL27WRdm1UK6rluJZYhbFZhrNMWHedv4gS6S0GaiIj9szIhPjv
+	 i42SM/dSzhlPY0FXNlmvD03ZUHlRFQ1EWk3LiZJGHgQpBZkF2WrLDDY1yW3ho2SI8tY2Q
+	 RpM4X8bHrykjtdaLwTVCmGhWM0clzzhf9MOob6n1nk6yTn6i1H+r70yEWVkhaacfUCqxC
+	 1eLeYFOHY/9kn6AdouH0uDalPclhs7eZ6cLnNohY2VPl/bexI6k8X5ulEheKaJTKDHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSE3Qut3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w1Cnz+UV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9FA606A32F;
-	Fri,  4 Dec 2026 12:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669B0606A32C;
+	Fri,  4 Dec 2026 12:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSE3Qut3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96F261F000C2;
-	Fri,  4 Dec 2026 12:07:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w1Cnz+UV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4BC21F000CE;
+	Fri,  4 Dec 2026 12:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386075;
-	bh=AMCBWiM2pMvNM/7ePOekNL3gK4zWQU+3BFgxN2EfnVk=;
+	s=korg; t=1796386077;
+	bh=Jh2LVa0VGpSuAiSHjLstZw6ScHAtAFyQWSHmbshSSSw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iSE3Qut3BG4o4/E1dzlq4h5WZk0zatRggYzQuv+Z7+o0s5TUH6LF75jqRHZHRWNJq
-	 IMPx5VrY0TFUpVUQ1vdsGSAYg9+jGhJsUusASj27LTvd/tLyeAuIci6t26rLQnulHU
-	 hvUhpRCYIiZN30K5uGeNUIlXHk1iHMsARuRunnZs=
+	b=w1Cnz+UVZDGAxC1oR1evUh+MFpZ9lboPAA5zlTgCcX+lcUCnY9aO+jRydZqexCSwc
+	 fYeZYh+o1nGHthYVS35aeX+r+PHPhM0jPo0WE89VVCRBaGfvtA9013BunwC8Wy9ezE
+	 5K7v6SPCjH8LjEmfHzTWKlevtC1pOttPhI8sJC+k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Hongyu Jin <hongyu.jin@unisoc.com>,
+	"weijiang.zhou" <weijiang.zhou@unisoc.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0817/1167] smb: client: hold server ref while queueing reconnect work
-Date: Fri,  4 Dec 2026 19:04:04 +0900
-Message-ID: <20261204100723.405511562@linuxfoundation.org>
+Subject: [PATCH 6.6 0818/1167] dm-verity: dont restart or panic on errors during system shutdown
+Date: Fri,  4 Dec 2026 19:04:05 +0900
+Message-ID: <20261204100723.430858935@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,78 +69,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
+From: Weijiang Zhou <weijiang.zhou@unisoc.com>
 
-[ Upstream commit f02d249e9756b78990aaaa1635e47e06deb2cb51 ]
+[ Upstream commit 47930d1236d2988cdc580c10d3af21b6b02d7ece ]
 
-When query_server_interfaces() returns -EOPNOTSUPP on a secondary
-channel, smb2_reconnect() calls smb3_update_ses_channels() which for a
-channel runs cifs_chan_skip_or_disable().  That clears the channel's
-slot in the session and calls cifs_put_tcp_session(), which can drop
-the last reference of the channel and tear it down.
+Commit 252bd1256396 ("dm verity: skip verity work if I/O error when system
+is shutting down") stopped I/O errors during shutdown from triggering a
+restart, since devices may legitimately be gone by then. Errors that reach
+verity_handle_err(), e.g. through a failed hash block read followed by a
+failed FEC attempt, are not covered and still call kernel_restart() or
+panic().
 
-smb2_reconnect() then falls through to skip_add_channels and queues
-reconnect work on that server, using a server that may already be
-freed.  The send path obtained the channel from cifs_pick_channel(),
-which does not take a reference, so the session's channel reference is
-the only one.
+During a reboot that is both wrong (nothing is corrupt) and harmful: it
+races with the reboot already in progress and replaces its reason with
+"dm-verity device corrupted", which bootloaders such as Android's treat as
+a verity failure and switch the device to EIO mode.
 
-Take our own reference on the channel before calling
-smb3_update_ses_channels() and drop it after the reconnect work has
-been queued, so the channel cannot be freed while it is still used.
+Apply the same shutdown check in verity_handle_err(). Corruption is still
+logged, recorded in hash_failed and reported via uevent, and the I/O still
+fails.
 
-Fixes: f591062bdbf4 ("cifs: handle servers that still advertise multichannel after disabling")
+Signed-off-by: Hongyu Jin <hongyu.jin@unisoc.com>
+Signed-off-by: weijiang.zhou <weijiang.zhou@unisoc.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+Fixes: 252bd1256396 ("dm verity: skip verity work if I/O error when system is shutting down")
 Cc: stable@vger.kernel.org
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: adapted to older code: open-coded the reconnect work queueing and channel disable calls (mod_delayed_work, cifs_chan_skip_or_disable) and adjusted variable declaration context. ]
+[ sashal: Dropped the restart_io_error() context from the deletion hunk, which this tree lacks, so the old verity_is_system_shutting_down() copy was simply removed. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smb2pdu.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/md/dm-verity-target.c | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index c24f912581f48..413b9f6fa609e 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -214,6 +214,7 @@ static int
- smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
- 	       struct TCP_Server_Info *server, bool from_reconnect)
- {
-+	bool hold_server_ref = false;
- 	int rc = 0;
- 	struct nls_table *nls_codepage = NULL;
- 	struct cifs_ses *ses;
-@@ -452,6 +453,20 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
- 			 * treat this as server not supporting multichannel
- 			 */
+diff --git a/drivers/md/dm-verity-target.c b/drivers/md/dm-verity-target.c
+index 27ef5c0167cb6..7cc599ef87a4b 100644
+--- a/drivers/md/dm-verity-target.c
++++ b/drivers/md/dm-verity-target.c
+@@ -217,6 +217,15 @@ static void verity_hash_at_level(struct dm_verity *v, sector_t block, int level,
+ 		*offset = idx << (v->hash_dev_block_bits - v->hash_per_block_bits);
+ }
  
-+			/*
-+			 * If server is a secondary channel,
-+			 * cifs_chan_skip_or_disable() called below may
-+			 * drop its last reference, so hold our own
-+			 * reference until the reconnect work below has
-+			 * been queued.
-+			 */
-+			spin_lock(&cifs_tcp_ses_lock);
-+			if (server->srv_count) {
-+				server->srv_count++;
-+				hold_server_ref = true;
-+			}
-+			spin_unlock(&cifs_tcp_ses_lock);
++/*
++ * Skip verity work in response to I/O error when system is shutting down.
++ */
++static inline bool verity_is_system_shutting_down(void)
++{
++	return system_state == SYSTEM_HALT || system_state == SYSTEM_POWER_OFF
++		|| system_state == SYSTEM_RESTART;
++}
 +
- 			rc = cifs_chan_skip_or_disable(ses, server,
- 						       from_reconnect);
- 			goto skip_add_channels;
-@@ -478,6 +493,8 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ /*
+  * Handle verification errors.
+  */
+@@ -266,6 +275,15 @@ static int verity_handle_err(struct dm_verity *v, enum verity_block_type type,
+ 	if (v->mode == DM_VERITY_MODE_LOGGING)
+ 		return 0;
  
- 	if (smb2_command != SMB2_INTERNAL_CMD)
- 		mod_delayed_work(cifsiod_wq, &server->reconnect, 0);
-+	if (hold_server_ref)
-+		cifs_put_tcp_session(server, from_reconnect);
++	/*
++	 * Devices may already be quiesced (e.g. UFS set offline by its
++	 * shutdown hook), so a failure here does not imply corruption.  Fail
++	 * the I/O but do not restart or panic, which would also override the
++	 * reboot reason of the shutdown already in progress.
++	 */
++	if (verity_is_system_shutting_down())
++		return 1;
++
+ 	if (v->mode == DM_VERITY_MODE_RESTART)
+ 		kernel_restart("dm-verity device corrupted");
  
- 	atomic_inc(&tconInfoReconnectCount);
- out:
+@@ -668,15 +686,6 @@ static int verity_verify_io(struct dm_verity_io *io)
+ 	return 0;
+ }
+ 
+-/*
+- * Skip verity work in response to I/O error when system is shutting down.
+- */
+-static inline bool verity_is_system_shutting_down(void)
+-{
+-	return system_state == SYSTEM_HALT || system_state == SYSTEM_POWER_OFF
+-		|| system_state == SYSTEM_RESTART;
+-}
+-
+ /*
+  * End one "io" structure with a given error.
+  */
 -- 
 2.53.0
 
