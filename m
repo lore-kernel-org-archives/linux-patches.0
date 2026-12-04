@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383631;
-	b=J9ycFJacafdHUeUB7MIdDsPtCPEkzi/ciHtfAh/RQTGHuSJo2eNbnA94/glUnYP5w3+Y
-	 fgVS54oh93svKoP0Eqi9Qk4sRGtfLyoKAZ4cS6iPGs4thXMGxJsI5sBmQ6MHJpYp16vb+
-	 mWvW5xc0BHR0XfCb1L9fA0mjd9wSwoTBw5RL6zmsh5l66qL8xP3ppSaZomaZN6lzzAj2c
-	 O2M1xTFPbzEC43qf4fRAPyk7b0bM1iTI0wzZnfmmV17uAWtvUGFeAUBODCHgEFd6kA6bC
-	 eFOV1WeRt1aHZvS4XqUse4CBSVs1yhZOndIYHiSDXfuPAjVoq3rAIrf+m8SE0s4jeaA==
+	t=1796383633;
+	b=Fsl5b/kYEERqmKT6nZ01/TViKBNI4nAeKf04MCWyNDeM89YW9mwBLMsjraA+cksxTN43
+	 WlVsKde5CR89DvHHggt+bbEKqO2+0QGtmHOnm8niIYfQxRtIj8DRnhqEJ/QtJczuTw7rA
+	 l9UiMgLiY/9RJtihrlnAwd3qLxVUFS6T1yuyUSCkC6FFGhbvaDj+IdrgF7XycG0oTDOJx
+	 ZwSzkR/Ko2RfCqoKNDTWH6hAsCE6yIXQ/g6Pzh8jIwhyFjwsQchd1rForS+Xdi/X3nZvV
+	 eKluoOo9uw4Ynvt46ler+xVC8tULk0U3omQJlHEaHsxTjMOoVGtp2HTLwORS8DZqa/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383633;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9rb5rrVzLmNWZPi2PcsHnzyoSIz2oKwCBSkr0lvguPU=;
-	b=pW4pSltJuziuhO5STYc9ThwWUQl5BMIlB39eBHzt1ugWK/ypNmnqxTrEhpPXnQhjA70B
-	 7KnrTUePAeXESRrb5MwteenIvZo1tbOq9d6SQiBiUC33DeyCoychv1R0GKGe7FIV1WF59
-	 EwRuyepzIsU36CmgY1d2C/CcwoA8eqXIhQ5991rQWcdHJ0FrPzGqGcTah+5DBKtY5g51C
-	 J5u1lJoX9NtoHQiOMNEGdV0nPv+c4xRAVfvfWP+GVD9Ou6lAYDV+yT9wO4KrfmrOin5+C
-	 zPurlLK4aqd47Go1tOHEJt/uuV4Qll7XZ+U+79RXJ1RUeS/ENHM8Cb4XhPUav0kCSQA==
+	bh=JVUAdrlud4fxQ2wUO9D0kvJ5eLFjgAI+8TZ3aPLlpLU=;
+	b=CgsazILSMLwSClVYIc4cjDSCUfe+RTjdf5oqr9upkto3JUeparfRzM8VPhanIlpFt/Yd
+	 B/LwA2ggAR2GtPoUB4FyLJO8Cfdib0+ghNHzG/SdNFppciFLQyv2xz9ZBkJODheyRb4Th
+	 hzn7bjHJt/kaijzTEVl0/dqci87nGSqT0GpeA5XoGMp35uTaXBViS2f4Ko4VCvIW2MsxK
+	 IedrT89mRCiK1aCoLbRJgDGnggn9tfAfgj8oYIPBON/9f0F5HUhVepFhRARa1OyqOFu8e
+	 SvOada49G3HIDmsZmKG/QrU0/vY6SVx3IDjfLIiLtyfkDlbNr3242Nd0HKJpIwoQTYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2s+nfid;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ue3Bn581;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A792606A322;
-	Fri,  4 Dec 2026 11:27:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262D3606A322;
+	Fri,  4 Dec 2026 11:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2s+nfid
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D891F000C2;
-	Fri,  4 Dec 2026 11:27:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ue3Bn581
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91AD51F000CE;
+	Fri,  4 Dec 2026 11:27:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383630;
-	bh=9rb5rrVzLmNWZPi2PcsHnzyoSIz2oKwCBSkr0lvguPU=;
+	s=korg; t=1796383633;
+	bh=JVUAdrlud4fxQ2wUO9D0kvJ5eLFjgAI+8TZ3aPLlpLU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i2s+nfidHDSJ9mWpdZH6qnOIZzVjxHWOg+6DZ5pCzoK74A3mS62C425ZpeZUETnBs
-	 Brv3VS6VWYjz7engRCiN/ExwsAw0s+E1ROHIV6jlBpiOPR0xA7aW+iD45f0cWxFVs9
-	 k/pktaXUuQhIGo1XynBQDIKNF0pm9YRcl4aizXkc=
+	b=Ue3Bn581U11GWtqm2npq9Ey4Xw+4AuuukPhw1I3w3DL/1Yo24OSJTbZyQqe81CqT2
+	 hDXEYCvzBI3cCxbFomqweSvFyDGnzUPMXxwZWmv8byYStayJ84J/3fk9CgtaZd9hXl
+	 H61wW/nAZ2P0zVQzjM/mJl2vofntAbSdMuQX/5cI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 304/555] bpf: Fail loads from a network header that was not set
-Date: Fri,  4 Dec 2026 19:05:47 +0900
-Message-ID: <20261204100620.971570729@linuxfoundation.org>
+Subject: [PATCH 6.12 305/555] bpf: Clear family and port of a short address for cgroup sockaddr hooks
+Date: Fri,  4 Dec 2026 19:05:48 +0900
+Message-ID: <20261204100621.021068687@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,84 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 766907cdaeefb57faddc5d09a49bdd4ce20a6272 ]
+[ Upstream commit 2abc088aae543fa97350df8b2dd5eedf622e380d ]
 
-skb->network_header is 0 until something sets it. Loads at SKF_NET_OFF
-and bpf_skb_load_bytes_relative() start at skb->head then, and read
-headroom that nobody has written. qrtr and AF_XDP in copy mode make such
-skbs.
+recvmsg() from a unix socket that has no name leaves the buffer of the
+address as it is, and that is on the stack of the kernel. The program
+reads user_family and user_port whatever the length is.
+bpf_sock_addr_set_sun_path() sends the family to user space.
 
-Fail the load, like for the MAC header. A network header at skb->head
-counts as set when skb->data or the MAC header is there too. CAN and
-6LoWPAN make such skbs.
+Clear the bytes from the length up to 4. Write AF_UNIX next to the path
+in the kfunc.
 
-Fixes: 2e07fa9cd3ba ("[SK_BUFF]: Use offsets for skb->{mac,network,transport}_header on 64bit architectures")
-Fixes: 0f5d82f187e1 ("net/filter: Permit reading NET in load_bytes_relative when MAC not set")
+Fixes: 859051dd165e ("bpf: Implement cgroup sockaddr hooks for unix sockets")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-40-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-42-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/filter.h | 9 +++++++++
- kernel/bpf/core.c      | 2 ++
- net/core/filter.c      | 5 ++++-
- 3 files changed, 15 insertions(+), 1 deletion(-)
+ kernel/bpf/cgroup.c | 4 ++++
+ net/core/filter.c   | 1 +
+ 2 files changed, 5 insertions(+)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 8aeb073792c39..87fcbb14c8fa0 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -925,6 +925,15 @@ static inline void bpf_restore_data_end(
- 	cb->data_end = saved_data_end;
- }
+diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+index 03e31f1371715..4439957fe8827 100644
+--- a/kernel/bpf/cgroup.c
++++ b/kernel/bpf/cgroup.c
+@@ -1719,6 +1719,10 @@ int __cgroup_bpf_run_filter_sock_addr(struct sock *sk,
+ 		ctx.uaddrlen = 0;
+ 	} else {
+ 		ctx.uaddrlen = *uaddrlen;
++		/* Programs read the family and the port also of a short address. */
++		if (ctx.uaddrlen < offsetofend(struct sockaddr_in, sin_port))
++			memset((void *)uaddr + ctx.uaddrlen, 0,
++			       offsetofend(struct sockaddr_in, sin_port) - ctx.uaddrlen);
+ 	}
  
-+/*
-+ * If nothing has set the header, it points to headroom that was not written.
-+ * The packet starts at skb->head when skb->data or the MAC header is there.
-+ */
-+static inline bool bpf_skb_has_network_header(const struct sk_buff *skb)
-+{
-+	return skb->network_header || !skb->mac_header || !skb_headroom(skb);
-+}
-+
- static inline u8 *bpf_skb_cb(const struct sk_buff *skb)
- {
- 	/* eBPF programs may read/write skb->cb[] area to transfer meta
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index c6b2b43b843cb..d478e8e298a29 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -78,6 +78,8 @@ void *bpf_internal_load_pointer_neg_helper(const struct sk_buff *skb, int k, uns
- 	u8 *ptr = NULL;
- 
- 	if (k >= SKF_NET_OFF) {
-+		if (unlikely(!bpf_skb_has_network_header(skb)))
-+			return NULL;
- 		ptr = skb_network_header(skb) + k - SKF_NET_OFF;
- 	} else if (k >= SKF_LL_OFF) {
- 		if (unlikely(!skb_mac_header_was_set(skb)))
+ 	cgrp = sock_cgroup_ptr(&sk->sk_cgrp_data);
 diff --git a/net/core/filter.c b/net/core/filter.c
-index 659b8e64591c1..1575424d4ca65 100644
+index 1575424d4ca65..4efe10a2fea6b 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -224,7 +224,8 @@ static int bpf_skb_load_helper_convert_offset(const struct sk_buff *skb, int off
- 		return offset;
+@@ -12170,6 +12170,7 @@ __bpf_kfunc int bpf_sock_addr_set_sun_path(struct bpf_sock_addr_kern *sa_kern,
+ 		return -EINVAL;
  
- 	if (offset >= SKF_NET_OFF)
--		return offset - SKF_NET_OFF + skb_network_offset(skb);
-+		return bpf_skb_has_network_header(skb) ?
-+		       offset - SKF_NET_OFF + skb_network_offset(skb) : INT_MIN;
+ 	un = (struct sockaddr_un *)sa_kern->uaddr;
++	un->sun_family = AF_UNIX;
+ 	memcpy(un->sun_path, sun_path, sun_path__sz);
+ 	sa_kern->uaddrlen = offsetof(struct sockaddr_un, sun_path) + sun_path__sz;
  
- 	if (offset >= SKF_LL_OFF && skb_mac_header_was_set(skb))
- 		return offset - SKF_LL_OFF + skb_mac_offset(skb);
-@@ -1867,6 +1868,8 @@ BPF_CALL_5(bpf_skb_load_bytes_relative, const struct sk_buff *, skb,
- 		start = skb_mac_header(skb);
- 		break;
- 	case BPF_HDR_START_NET:
-+		if (unlikely(!bpf_skb_has_network_header(skb)))
-+			goto err_clear;
- 		start = skb_network_header(skb);
- 		break;
- 	default:
 -- 
 2.53.0
 
