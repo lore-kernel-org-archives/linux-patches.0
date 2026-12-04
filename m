@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388284;
-	b=BetvsKErEq4J1QUZUM1xFaDISq/Km4vFQ7KY3Q99lpXuFYdrslnlYPAe5TfbRZovtwzR
-	 bbkiS4wbt1HYHS74efIgTouqBXQ3kyP8Zqgv+dlCSzfiu3HssrUw15qZUSgkV8L3ISX56
-	 7VltqRBZovTq+Ex4nomDW/koNObsxW4CSomtHuJ/lZFLb3tXs9RS0U9FPuZFVueUeA6bE
-	 IARdrj2um78E+A9AwdBO9iPPDsXUUgLYmLgyJHeVKEzyEy84EKHj0Hoof3kuCCjW1wri8
-	 AFf6yLYhl8JhfPt/xmjQN0XUOnt2HDhs0Fh8hwkBBUfxjepBFOFV6qTLbq963gbbr4w==
+	t=1796388286;
+	b=PjktglU6aiB0oeIpzqgdyMhrF4CFVKmRk9B9J1x/pNx/EJOq/+y7vEPwF6/OhjBheXgq
+	 imanzIbPi4mhY0rE45cVSuFton77DLS0vr9qDdwcwR068/N9OIRvwPvABqFFRQOhlDAiz
+	 z8NemkwyaKvuylRk62GGJRZHyf3EBvqxWwYoYm0EZywxWNtjCMjk8Q5G0MjpuGiEGsMRY
+	 7wO2eq0U6QFbprnm+AL+gHnRGI0xkCLC+nD02T0lhwxow43AqebgzPOd16UJpls43blBH
+	 y1KDdOWGGxWi4kWXa9atbXYdxKIHQk9ErIvffIwso7Frd+hMPsQjSiZIadOwKpraIxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388286;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f7ctJzxv1DliqMHCVtOVb8QKuiaWyriS/NCZhvtkVZg=;
-	b=N2nemmKwOP4SrYP1EUCz3InMcj9nX0S1kzV9nyz5fPjjOevkp971ZrPcH8bRVJsKxdTT
-	 J61fcnFz7qCKOF7TP4YpkjDR1GSS+FbZZ2D3X6/RbHeKuqAISp903Um3yQFxNRWsP8eHT
-	 9jnCb0TodF129zGzFCObmXkvaYK994Z+q6mXAvPpvTZqDmTkcTxApq7Ficj8rOXUNJ+zj
-	 YXRkvRyFQvw2N+wjz+EIwYEf6SpAvoW3ZA7KMdA/c4icD/cYZXCwcoP/8NrX8Gjt1FInS
-	 pBZ6oyfdXiILmlqlvVBwndpheWZ+JqXitSkaxECU0LOaqBtrj+h/OWI0AL7HS0vOFFg==
+	bh=NxdpUssWuECysUfZ2gdiHkE+UP8gMFke6HId4w60v9g=;
+	b=REXenhfF4Ppzvyt6MuhjJw27XPj65hFaFb/u6CntmYTUun3rn3uYEZNNRjiGUWSypXr8
+	 nShp+RynwE74MQ9AM757trHSZHUz4f26tA8VRQkAKToLs573jUvKR/QBGitfaomvryVj/
+	 rBSDHvAqMKjoeAsVSx1cY50fRi5Uo3Tg4U5WeujuhU5Rqmy1MsOtLuQd996w7PkrHWHJ7
+	 fsmQrMH9pZhymr6Aa0gKlLsQaaNQLu/YqjRxoJsWXTmOfX/53b/KiXN01H/wLw6crhC++
+	 oQa1QQ3trY4vn8SWcJaT5UW+S0+Kd66yFuHfVNRjsdyv8aqE1clJ+G1aO3iDOjfue6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nTH8Oknw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2IwWrpS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362C6606A330;
-	Fri,  4 Dec 2026 12:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEF4606A32F;
+	Fri,  4 Dec 2026 12:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nTH8Oknw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DE301F000C2;
-	Fri,  4 Dec 2026 12:44:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2IwWrpS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1860F1F00934;
+	Fri,  4 Dec 2026 12:44:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388283;
-	bh=f7ctJzxv1DliqMHCVtOVb8QKuiaWyriS/NCZhvtkVZg=;
+	s=korg; t=1796388286;
+	bh=NxdpUssWuECysUfZ2gdiHkE+UP8gMFke6HId4w60v9g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nTH8OknwAjFThHMKk9SNNT07vpx5m7SnXW7AASGUivNNSNI+iOcGPGfNXiNpIpMxl
-	 R8hXR1j8DFraP7vu+t7K7n0y3WFumchV7Rg382x37wrVqBBO48Weo45mhmy24ErK2B
-	 dMkwTM+F6PEhIn0kBzREvcDXls5KjjPiu+3Xy4/4=
+	b=C2IwWrpSsBRK5EtiCDO+V6QFCYc4oek67hhCGVzyLf0lj7aAnYLKuUR3n2l0ubcLT
+	 ih7qFuONniDH0mvXdFy+gPGvynSyUKtGKRG+zRd2/JlmGRQaFUFMFBK6UBY+ePyqM4
+	 KpWA8yAY6QiqlgSnnYgOG7TjXDnjarRWlLwrwrIM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Giuseppe Piscitelli <ooonea@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
 	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.1 0556/1059] smb: client: flush deferred handles of other names before a hard link open
-Date: Fri,  4 Dec 2026 19:01:27 +0900
-Message-ID: <20261204100658.587184317@linuxfoundation.org>
+Subject: [PATCH 6.1 0557/1059] smb: client: hold the inode across cifs_oplock_break()
+Date: Fri,  4 Dec 2026 19:01:28 +0900
+Message-ID: <20261204100658.609570587@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,47 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.org>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-commit 25912ed3b75dcf5ff623dcb549b925dd0d0948f7 upstream.
+commit fce78321f1b59531cf6fc94860550db1db8dec55 upstream.
 
-Opening a hard link of a file whose other name still holds a deferred,
-leased handle fails with EINVAL over SMB3.  The client caches lease keys
-per inode, but the server ties a lease to the file name it was granted
-under, so reusing the inode's lease key to open a different name of the
-same inode is rejected with STATUS_INVALID_PARAMETER (MS-SMB2 3.3.5.9.11).
+cifs_oplock_break() drops the handle reference in the middle of the
+handler and keeps using cinode afterwards, to send the break
+acknowledgment and again in cifs_done_oplock_break().  The reference
+cifs_queue_oplock_break() takes is the only pin: the handle holds the
+dentry and the dentry is what keeps the inode alive.
 
-Commit 262b73ef442e ("smb3 client: fix open hardlink on deferred close
-file error") already closes the inode's deferred handles before such an
-open so the new name can take a fresh lease, but cifs_get_hardlink_path()
-only triggered that flush when a cached handle had the same open flags as
-the new open, so a differently accessed name - written then read, say -
-slipped through and still failed.
+When that put is the last reference, the dput() in
+cifsFileInfo_put_final() kills an unhashed dentry, drops the last
+i_count and evicts the inode, so the rest of the handler runs on an
+object whose free is only RCU-deferred.  An unhashed dentry that a
+handle still references is an ordinary state: unlinking an open file
+leaves the dentry that way, and so does the dcache teardown at unmount.
 
-Match on the name instead: flush when a cached handle for another name of
-the inode is open, regardless of access mode.
+Take a reference on the inode for the lifetime of the handler and drop
+it once the break has been reported.  This also covers the
+cifs_get_tlink() failure path, where the put is followed directly by
+the out label.
 
-Reported-by: Giuseppe Piscitelli <ooonea@gmail.com>
-Closes: https://lore.kernel.org/r/CACmoRBbDZR3eyEM65j73sWMS7A=T89z1QAvCP=+u0WGzZhwW6g@mail.gmail.com
-Fixes: 262b73ef442e ("smb3 client: fix open hardlink on deferred close file error")
+Fixes: b98749cac4a6 ("CIFS: keep FileInfo handle live during oplock break")
+Fixes: 23b26f4408ac ("smb: client: avoid leaking refcount when cifs_sb_tlink() fails")
 Cc: stable@vger.kernel.org
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/file.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/smb/client/file.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 --- a/fs/smb/client/file.c
 +++ b/fs/smb/client/file.c
-@@ -1757,7 +1757,7 @@ cifs_get_hardlink_path(struct cifs_tcon
- 	spin_lock(&cinode->open_file_lock);
+@@ -5254,6 +5254,14 @@ void cifs_oplock_break(struct work_struc
+ 	__u64 persistent_fid, volatile_fid;
+ 	__u16 net_fid;
  
- 	list_for_each_entry(open_file, &cinode->openFileList, flist) {
--		if (file->f_flags == open_file->f_flags) {
-+		if (open_file->dentry != file_dentry(file)) {
- 			rc = -EINVAL;
- 			break;
- 		}
++	/*
++	 * Dropping the handle reference below also drops the dentry
++	 * reference that pins this inode, and cinode is still needed to
++	 * acknowledge the break and to report it as complete.  Hold the inode
++	 * until that is done.
++	 */
++	ihold(inode);
++
+ 	wait_on_bit(&cinode->flags, CIFS_INODE_PENDING_WRITERS,
+ 			TASK_UNINTERRUPTIBLE);
+ 
+@@ -5329,6 +5337,7 @@ oplock_break_ack:
+ 	cifs_put_tlink(tlink);
+ out:
+ 	cifs_done_oplock_break(cinode);
++	iput(inode);
+ }
+ 
+ /*
 
 
