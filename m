@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382737;
-	b=XSRrLkF9UoflprSrgUWXd/aYhubzcQoTQj48aorboWWiHNPb9PeQF6Twp74Z1n4vloxb
-	 H+EiKDVgNSlfSZx6U/0Z/q8NYVHAb8wWSOJ20twwYfh10b4C67MxhkZKGXL2zklOJ5RZ9
-	 WPwpiE8XU4DA9XnHtQcSSdZ0joRboxVv5bXihBGkgS6OZqkam/pe/lT5Ex4ouupiMSs0C
-	 RsrlR0CB+OXTLEnngWtPFhc9vJHcv0hhKdURcGpUfbMj2Aq8OxkWjILvpjdCiUom0k/Hs
-	 v5fH+K5NuIcBYfuJpcHq7TGbu4eQcflMN+4z6RP+YTzh/VqNNHYqGPc9bjtXWzvtTBw==
+	t=1796382740;
+	b=NM1P5fIlAhrQj0Bw66LlCova+ypB9jMEPhEpdDUGy7AzlO0g2nH6Bto72bO/RfHXDWPG
+	 HAUwz/b2YTZKhCbFVzuxoferQCSJ8QcoH3ZLQoDao5yNvieHK84Gnb7r2YHrXiBJaQ0tS
+	 dekum9DE70ZMYdUAg2Onxm9S+WDw7H/O9Zz1x1NOOYcSVqL8r/0DADiezSlNPgReX5I3Y
+	 FLi/lUO4Seh00AyUIorj+YkD+JFM3Objnfp8Yb8U8YQzkzq45TD1dBQzvPdthyh1zlWeV
+	 wFaZyeg99Z9BxZnjaSVqj4atTpAATLw4Rusocaf3rQsUzx+IchjZ1mFc4PEpyFIo7kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3pohTbOwi0VzZAZz+2FT7hPI9kZnerB11kT5YMAVwHc=;
-	b=BdPVnuu5FnDU/1XHBvsZHpaJHXhLkUTVurs2b2T+MQHXHxKJN3cT6N8Cjb6ihkTyWq5c
-	 59MU9DViaWaM20pLJ+fYUFHCn2EJSHlTaR2iwCs4fUR3+gOdGScTIpGs5+ysOQ6yDqc7N
-	 FwkrzUCAdGa2RK1maR5ibDiwxwOBGojl0UDGfjzoRBWTJaQ1ghTrMQZUx22adP8zBq6I2
-	 QGgYYxjMfJr+43oD9EzklWf/9B3Dx11WdJEL/+NJc7ljUR4ar2DRzjkcFs9HRXhGemUFw
-	 jwapiFpBW1lh6nb05bEwNKYLWu0oLnIjzJTXyEdemp/WOIXJ/hAGy/MfgNLhVMjWw/Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pJHg+hQjFqfGP03/FzPamJmt6HNtAB09uqsotOgg3q8=;
+	b=LRmaT53GODx10QSq5UiWlOLRZ1IOhiLiPIRUCXsIg6jL/w06cJEU+dV6ieT3rdhRecBQ
+	 WpaT3cXC8nRVae0nHRJhZH8VpSenvL+gz7edvpWUYQoxEBg8kj/LMRx9f1K90YWJdnSlL
+	 /IVnq0SDumN80ClxK8uZQoXSIkx7kn7xiHoQQclM0RJmK5UWR8Bqijifrjc9JWUp+fopG
+	 eVZ2nWRXfH++/Jhbk6Ueq1z/l/Lv7vHpWU1ZBfOTTi/RKGDzGJfx6X1fOKyDy8PbH5jW/
+	 /+pA/brbyQQ5Ofhn9pPz1mQWQYxFlZnxSu8FP7ilo/m0DUaKU04yfPtTxQs7wGlVJaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rrcyf8vT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lhsp5GX3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46BF606A33D;
-	Fri,  4 Dec 2026 11:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E78606A334;
+	Fri,  4 Dec 2026 11:12:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rrcyf8vT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D51F000CE;
-	Fri,  4 Dec 2026 11:12:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lhsp5GX3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63DF21F000CE;
+	Fri,  4 Dec 2026 11:12:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382737;
-	bh=3pohTbOwi0VzZAZz+2FT7hPI9kZnerB11kT5YMAVwHc=;
+	s=korg; t=1796382739;
+	bh=pJHg+hQjFqfGP03/FzPamJmt6HNtAB09uqsotOgg3q8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rrcyf8vTOj7BXfEx2iqgTYIXZoHfR/TGnmkaSCoRwkYaZL8WOF2Q8u0jPC/znGuN9
-	 PTBcODbQNDLgFFQqXp4yfZ0pxhmgCdS/wRTlbmDavo2wagsWtys1L2/Ig5rX6LnQes
-	 9HPq0ySCohRakyOKbSOQOHTjDOgv77wVu21Nbhsc=
+	b=Lhsp5GX3VpEmn/iQ1og+1UccRACrNSwpvmtOM6Ak6BqO+CzR/sQ4GH/s+GhDwhqtq
+	 iJC3Cj9YYBH5EQDRM+rlfDQuQCIqKk2bclSNkHG2xtx1gscvn0QyhLHfHflp1BZ9zg
+	 8kXIDXRLQBvTLohgGV5BZhJN5a0X80q+Q3cVe0Gg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fredric Cover <fredric.cover.lkernel@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.18 580/703] smb: client: convert path_consumed to mount charset units
-Date: Fri,  4 Dec 2026 19:07:59 +0900
-Message-ID: <20261204100643.187851384@linuxfoundation.org>
+	syzbot+b72767277f29b6407083@syzkaller.appspotmail.com,
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>
+Subject: [PATCH 6.18 543/703] xarray: fix index jumping backwards in xas_find()
+Date: Fri,  4 Dec 2026 19:07:22 +0900
+Message-ID: <20261204100642.228165778@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -61,147 +65,169 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-commit 3a191eec3627acd558640cf4092e9e337aa15291 upstream.
+commit a4e667346a8d91e629a2ca9affc70dc28978f4a1 upstream.
 
-path_consumed in a DFS referral counts bytes of the canonical path,
-which is in the DFS cache charset (utf8). dfs_parse_target_referral()
-applies it as an offset into full_path, which is in the mount charset.
-When the mount charset is not utf8, each non-ASCII character in the
-consumed part that encodes longer in utf8 than in the mount charset
-makes the offset too large, so leading characters of the prefix path
-are dropped. For example, with iocharset=iso8859-1, mounting
-//srv/dfs/café é/sub yields the prefix "ub" instead of "sub" and the
-mount fails with -ENOENT. (A single accented character only worked
-because the offset happened to land after the delimiter.)
+A bug in the XArray iterator xas_find() causes the iterator's index
+(xas->xa_index) to jump backwards when iterating over a multi-index entry
+(like a THP) that resides in a non-leaf node and is concurrently split.
 
-Translate the count in parse_dfs_target(), where both strings are
-available, by matching path components: count the delimiters in the
-consumed part of the canonical path and find the same position in the
-mount charset path. Delimiters are ASCII in both and are not affected
-by remapping. If the consumed bytes are identical in both strings,
-which is the case for utf8 mounts and ASCII-only prefixes using the
-default backslash delimiter, the value is used unchanged.
+When iterating over a multi-index entry in a non-leaf node, xas_load()
+sets xas->xa_offset to the base offset of the entry, but leaves
+xas->xa_index at the requested index.  When the caller subsequently wants
+to advance to the next entry, xas_find() is called.  xas_find() attempts
+to synchronize xas->xa_offset with xas->xa_index before advancing.
+However, the fixup logic was incorrectly restricted to leaf nodes
+(!xas->xa_node->shift).  Because the THP resides in a non-leaf node, the
+fixup is skipped.
 
-This assumes the server reports PathConsumed on a component boundary;
-a translated value that ends mid-component is rounded up to the next
-boundary.
+As a result, xas_find() simply increments xas->xa_offset and recalculates
+xas->xa_index based on this new offset.  This causes xas->xa_index to jump
+backwards.  If the THP was concurrently split, the entry at the new offset
+is a node pointer, so xas_find() descends into it and returns the folio at
+the backwards index.  The caller (filemap_map_pages()) then calculates the
+PTE pointer based on this backwards index, resulting in an invalid memory
+access such as an out-of-bounds read or use-after-free on a page-table
+page freed via tlb_remove_table_rcu().
 
-Tested against Samba on a KASAN kernel: with iocharset=iso8859-1, links
-with 0 to 3 accented characters followed by a tail, a two-level tail,
-an accented tail, a link in a subdirectory, and mapposix with an
-accented name; iso8859-15 and cp932 mounts; and iocharset=utf8
-controls. Not tested against Windows servers, with posixpaths, or with
-reserved characters under mapchars/mapposix.
+A userspace access that faults in a file-backed mapping can trigger this
+path.  When the index moves backwards, filemap_map_pages() can calculate a
+PTE outside the page locked for fault-around and dereference a freed
+page-table page, resulting in a KASAN-detected use-after-free read.
 
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+To fix this, check if xas->xa_offset matches get_offset(xas->xa_index,
+xas->xa_node).  If it does not and the node is a non-leaf node, set
+xas->xa_offset to get_offset(xas->xa_index, xas->xa_node) before
+advancing.  Also add test cases in test_xarray to verify xas_find()
+behavior when iterating over and splitting multi-index entries.
+
+Link: https://lore.kernel.org/20260904121301.200049-1-krystianmkaniewski@gmail.com
+Fixes: b803b42823d0 ("xarray: Add XArray iterators")
+Reported-by: syzbot+b72767277f29b6407083@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=b72767277f29b6407083
+Closes: https://syzkaller.appspot.com/ai_job?id=a01c56bd-74d0-411c-afb4-ee6f0cb6cb61
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Jose Fernandez (Anthropic) <jose.fernandez@linux.dev>
+  Link: https://lore.kernel.org/20261104-jf-filemap-v2-pedro-reply-r2-74c87c6fbcf@linux.dev
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/dfs.c |   77 +++++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 74 insertions(+), 3 deletions(-)
+ lib/test_xarray.c |   70 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ lib/xarray.c      |    8 +++---
+ 2 files changed, 75 insertions(+), 3 deletions(-)
 
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -85,16 +85,87 @@ static void set_root_smb_session(struct
- 	ctx->dfs_root_ses = ses;
+--- a/lib/test_xarray.c
++++ b/lib/test_xarray.c
+@@ -1247,6 +1247,75 @@ static noinline void check_multi_find_3(
+ 	}
  }
  
-+static bool dfs_is_delim(wchar_t c)
++static noinline void check_multi_find_4(struct xarray *xa)
 +{
-+	return c == '/' || c == '\\';
-+}
++#ifdef CONFIG_XARRAY_MULTI
++	unsigned int order = XA_CHUNK_SHIFT + 1;
++	unsigned long next = 1UL << order;
++	unsigned long start = next - 1;
++	XA_STATE(xas, xa, start);
++	XA_STATE_ORDER(split, xa, 0, 0);
++	void *entry;
++	unsigned long i;
 +
-+/*
-+ * @consumed counts bytes of the canonical (cache charset) path @cpath.
-+ * Return the matching byte offset in @fpath, which holds the same path in
-+ * the mount charset.  Offsets are matched by path component, since the
-+ * delimiters are ASCII in every charset and survive remapping.
-+ */
-+static int dfs_consumed_to_local(const struct nls_table *nls,
-+				 const char *cpath, const char *fpath,
-+				 int consumed)
-+{
-+	size_t clen = strlen(cpath), flen = strlen(fpath), off = 0;
-+	int ndelims = 0, seen = 0, i;
-+	bool ends_on_delim;
++	/* Multi-index entry in two slots of a non-leaf node. */
++	xa_store_order(xa, 0, order, xa_mk_index(0), GFP_KERNEL);
++	XA_BUG_ON(xa, xa_store_index(xa, next, GFP_KERNEL) != NULL);
 +
-+	if (consumed < 0)
-+		return -EINVAL;
++	rcu_read_lock();
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != xa_mk_index(0));
++	XA_BUG_ON(xa, xas.xa_index != start);
 +
-+	/* Identical bytes in both strings: units already agree */
-+	if ((size_t)consumed <= min(clen, flen) &&
-+	    !memcmp(cpath, fpath, consumed))
-+		return consumed;
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != xa_mk_index(next));
++	XA_BUG_ON(xa, xas.xa_index != next);
 +
-+	if ((size_t)consumed > clen)
-+		consumed = clen;
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != NULL);
++	rcu_read_unlock();
 +
-+	for (i = 0; i < consumed; i++)
-+		if (dfs_is_delim(cpath[i]))
-+			ndelims++;
-+	ends_on_delim = consumed && dfs_is_delim(cpath[consumed - 1]);
++	xa_erase_index(xa, next);
++	xa_erase_index(xa, 0);
++	XA_BUG_ON(xa, !xa_empty(xa));
 +
-+	while (off < flen) {
-+		wchar_t uni;
-+		int len;
++	/* Split the multi-index entry after a lookup begins inside it. */
++	xa_store_order(xa, 0, order, xa_mk_index(0), GFP_KERNEL);
++	XA_BUG_ON(xa, xa_store_index(xa, next, GFP_KERNEL) != NULL);
 +
-+		len = nls->char2uni((const unsigned char *)fpath + off,
-+				    flen - off, &uni);
-+		if (len <= 0) {
-+			uni = (unsigned char)fpath[off];
-+			len = 1;
-+		}
-+		if (dfs_is_delim(uni)) {
-+			/* check if start of next component */
-+			if (!ends_on_delim && seen == ndelims)
-+				break;
-+			seen++;
-+			if (ends_on_delim && seen == ndelims) {
-+				/* just past the last consumed delimiter */
-+				off += len;
-+				break;
-+			}
-+		}
-+		off += len;
++	xas_set(&xas, start);
++	rcu_read_lock();
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != xa_mk_index(0));
++	XA_BUG_ON(xa, xas.xa_index != start);
++	rcu_read_unlock();
++
++	xas_split_alloc(&split, xa_mk_index(0), order, GFP_KERNEL);
++	if (xas_error(&split)) {
++		XA_BUG_ON(xa, true);
++		goto out;
 +	}
-+	return off;
++	xas_lock(&split);
++	xas_split(&split, xa_mk_index(0), order);
++	for (i = 0; i < next; i++)
++		__xa_store(xa, i, xa_mk_index(i), 0);
++	xas_unlock(&split);
++
++	rcu_read_lock();
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != xa_mk_index(next));
++	XA_BUG_ON(xa, xas.xa_index != next);
++
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != NULL);
++	rcu_read_unlock();
++
++out:
++	xa_destroy(xa);
++	XA_BUG_ON(xa, !xa_empty(xa));
++#endif
 +}
 +
- static inline int parse_dfs_target(struct smb3_fs_context *ctx,
- 				   struct dfs_ref_walk *rw,
- 				   struct dfs_info3_param *tgt)
+ static noinline void check_find_1(struct xarray *xa)
  {
--	int rc;
- 	const char *fpath = ref_walk_fpath(rw) + 1;
-+	const char *cpath = ref_walk_path(rw) + 1;
-+	int rc;
- 
- 	rc = ref_walk_get_tgt(rw, tgt);
--	if (!rc)
--		rc = dfs_parse_target_referral(fpath, tgt, ctx);
-+	if (!rc) {
-+		struct dfs_info3_param local = *tgt;
-+		int off;
-+
-+		off = dfs_consumed_to_local(rw->mnt_ctx->cifs_sb->local_nls,
-+					    cpath, fpath, tgt->path_consumed);
-+		if (off < 0)
-+			return off;
-+		local.path_consumed = off;
-+		rc = dfs_parse_target_referral(fpath, &local, ctx);
-+	}
- 	return rc;
+ 	unsigned long i, j, k;
+@@ -1370,6 +1439,7 @@ static noinline void check_find(struct x
+ 		check_multi_find_1(xa, i);
+ 	check_multi_find_2(xa);
+ 	check_multi_find_3(xa);
++	check_multi_find_4(xa);
  }
  
+ /* See find_swap_entry() in mm/shmem.c */
+--- a/lib/xarray.c
++++ b/lib/xarray.c
+@@ -1409,9 +1409,11 @@ void *xas_find(struct xa_state *xas, uns
+ 		entry = xas_load(xas);
+ 		if (entry || xas_not_node(xas->xa_node))
+ 			return entry;
+-	} else if (!xas->xa_node->shift &&
+-		    xas->xa_offset != (xas->xa_index & XA_CHUNK_MASK)) {
+-		xas->xa_offset = ((xas->xa_index - 1) & XA_CHUNK_MASK) + 1;
++	} else if (xas->xa_offset != get_offset(xas->xa_index, xas->xa_node)) {
++		if (!xas->xa_node->shift)
++			xas->xa_offset = ((xas->xa_index - 1) & XA_CHUNK_MASK) + 1;
++		else
++			xas->xa_offset = get_offset(xas->xa_index, xas->xa_node);
+ 	}
+ 
+ 	xas_next_offset(xas);
 
 
