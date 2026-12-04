@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384578;
-	b=KIFMnCu1XuL24Xh/CFZ0nEF9758SUMxVTiWo0zmPEMXmlvgQWSPwFpnmxRx6Jx2AfIcr
-	 a1Sft5UndlaIQmHPiZ+DzSFZ0LtI7Icz/c/pWmZWY8zSHvayjJRNx8LzQC/Y7IU4rgBqc
-	 basd9XU+MREuLYGgtL2KiskFyu+WAfsaZ0KL6aBOrzRieDq+KkiT5LHe1PYXptcR298AE
-	 B4xrD0S1xOkFHpAquzrurmtSMrtUoOeKO8IaXNRI0qeEqgFVy+6b40igqTU3QFd3zHeOV
-	 oQR+dTv8ZokH8riz26Y/aqIR8xVwpnuxrLo6ravKOfnXhw3QbM7ZvJ1HP5/gDl0oSjQ==
+	t=1796384580;
+	b=3YPUaG8U2OP03Isj3XsGuQlrqjXjOniOjAlH6HlZG9MkMk4QeEwl8rbupNlaEKrDQwDH
+	 lk/YTFLnIys8DATKT+Sai0VU0/JXr7e8qg6kq9YwjSFCqfZu/II6T/Inn0Sggy0i5annd
+	 AnYAmaKKbb7ZLNpoQdEk3lva0Gzvk6xLlts1u5Aj094I1tQRTZMyCm7HQNKqTRmqc14q9
+	 W0HQSeQmoWpBbwH07cMKXlAnI2URJW0YFfrZ94da73lgWTYquInclcL7lGnrKyGILy+8x
+	 qLBFTBtf10U5xNaaNIuSiNtsu5dmu5/sSHKbYELMyiBBTP9w5dAlhSLCKiKnBY9O2CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384580;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gl3Ocl1c1r7WAc9GvebyiTmhooyXAuhR0toJ8WWPZ/A=;
-	b=3/o3tZX9ZmZ/TZzh5U6lGeEQ2xerrMEcm773XQsMwrkr9vkyVik3Uqd24R+e2yXIdInz
-	 qQPOJAGYThFPLvzm+EDa44kpG5WG96EJVa2dAxFTfvZECNgrZWQ3zZT/abQfg9eR2HbGI
-	 F5pLj+5r3EV9tsQcJTIUAwLBdZ/fxrDSP8czVqxX3aAwdtHr6y3D25Bl2q4tGYZvDxA7Z
-	 r0xLFak08k8ZlagRzNYIpMPRo1+ac1WDwwv5uVqGHhstYLRbA4mxT2kMOGySXSGyM89L9
-	 1hBAjt26agp+frv1OTsbDD1kNHOLVv5s5dh3jGF61cpTBzGFUiubJ3Oy5kdrflM+5Kw==
+	bh=5yJ9KIq5iAs6l9EpFT0ed16EIpoKPONmRyt0NcojuRQ=;
+	b=4LORfcFJKpT2lC7aG6ssFyXnDyNzJjgJL7cU2FlpsErwq+pSgMzvqthu7DQBnorgmzs9
+	 IcUDoU3Sk+DI1cfCJqMt+DOF6v/Y9qov5weWzfle1O4m0Mfw62nEWJ3R0za/A//CkpT4c
+	 dyVECqxX5zWRSG5hMIFNAyM3d/9HCuA+cYsdtD00VpaP47LAO9WnBMZnnPrcn27G/XliK
+	 Ik6Kf2bhImqs9EbbBvaP5H6N7Nx8ur0j+2Bi1JNyVK6X2C9o/85umwuwC+oKO8hbf06yp
+	 7vbpi71V6Atguh3YLg6Tv/VUK+M5xnrNrn+WCqguS7+/zt4EINvzRMMPeynovbhaVjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wGASzkIU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uPxJ5/5l";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FC8606A688;
-	Fri,  4 Dec 2026 11:42:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3306F606A32D;
+	Fri,  4 Dec 2026 11:43:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wGASzkIU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E161F000C2;
-	Fri,  4 Dec 2026 11:42:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uPxJ5/5l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81A571F00A0A;
+	Fri,  4 Dec 2026 11:42:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384577;
-	bh=Gl3Ocl1c1r7WAc9GvebyiTmhooyXAuhR0toJ8WWPZ/A=;
+	s=korg; t=1796384579;
+	bh=5yJ9KIq5iAs6l9EpFT0ed16EIpoKPONmRyt0NcojuRQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wGASzkIUfPDfXmqraDgEfOL5fPeDD0On6NezfbaQXiuBioc3LSIpMsTS85mdn2Zn9
-	 VTLivrX/MwpoWwo8+vAaiSUQcccP0k2q3eXiTVTPA3Xc2C7Ug5KO6bydYYPhPyiDFa
-	 dJRuazqY7qj70z5ztgDTca5QHgrwyVzUZw3W9mBY=
+	b=uPxJ5/5lTOzs0wYKkE7N3kP4Hjm5B9k4AajeFoMVMQAqVlTxXlgnnYYz3PuAG0Im0
+	 CHZrQCPkEu05IwZQ8HaxWsEVpSe6/EVn27ewU6NUHN8cY26e+1ErAw4IdAldh6ON8R
+	 WWlL+NYvA+kWNHFWB/ZoZJnXEVzd8UlsSe0GDIkI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0210/1167] ata: libata-scsi: fix MODE SELECT field pointer for block descriptor length
-Date: Fri,  4 Dec 2026 18:53:57 +0900
-Message-ID: <20261204100707.538350135@linuxfoundation.org>
+Subject: [PATCH 6.6 0211/1167] ata: libata-scsi: pass the whole mode page to the MODE SELECT handlers
+Date: Fri,  4 Dec 2026 18:53:58 +0900
+Message-ID: <20261204100707.563938628@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,46 +70,278 @@ Content-Transfer-Encoding: 8bit
 
 From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit a3e52dcf0fbaa1a103accef3e8861cdc250ee5d6 ]
+[ Upstream commit 0fdb8eef88a886751e33600d446a66c529384f11 ]
 
-ata_scsi_mode_select_xlat() only accepts MODE SELECT parameter lists
-without block descriptors or with a single 8 byte block descriptor. For
-any other BLOCK DESCRIPTOR LENGTH, it terminates the command with
-INVALID FIELD IN PARAMETER LIST, and the FIELD POINTER should point at
-the BLOCK DESCRIPTOR LENGTH field, i.e. at byte 3 of the mode parameter
-header(6) or at byte 6 of the mode parameter header(10), as SPC requires
-the FIELD POINTER of a multiple-byte field to point at its first byte.
+ata_scsi_mode_select_xlat() strips the mode page header before calling
+the mode page handlers, which report the position of an invalid field
+as an offset relative to the mode page data. It then converts this
+offset into an offset in the parameter list by adding the length of the
+mode parameter header and of the block descriptors, but not the length
+of the mode page header. As a result, the FIELD POINTER of the INVALID
+FIELD IN PARAMETER LIST sense data points 2 bytes (page_0 format) or 4
+bytes (sub_page format) before the byte that is actually invalid. For
+example, changing byte 3 of the caching mode page in a MODE SELECT(10)
+parameter list without block descriptors reports byte 9 instead of
+byte 11.
 
-However, the mode parameter header length and the BLOCK DESCRIPTOR
-LENGTH are added to the offset of the field, so the FIELD POINTER points
-3 or 6 bytes after the end of the block descriptors instead. For
-example, a MODE SELECT(10) with a BLOCK DESCRIPTOR LENGTH of 16 reports
-byte 30 instead of byte 6.
+Pass the whole mode page, starting with its mode page header, to the
+handlers instead, like the ata_msense_*() functions, which generate the
+whole mode page. Offsets in buf are then the byte numbers of the mode
+page, as used in the mode page definitions of SPC, SBC and SAT, the
+handlers can compare buf with the mode page generated by the matching
+ata_msense_*() function without adjusting offsets, and the conversion
+done by ata_scsi_mode_select_xlat() becomes correct. This also allows
+reporting an invalid PAGE LENGTH at the PAGE LENGTH field, which was not
+part of buf before. As ata_scsi_mode_select_xlat() rejects SUBPAGE CODE
+FFh and mode pages with a wrong SPF bit, each handler only gets its mode
+page in a single format, so the mode page header length is known.
 
-Do not add the mode parameter header length and the BLOCK DESCRIPTOR
-LENGTH to the offset of the BLOCK DESCRIPTOR LENGTH field.
+Document what buf, len and fp are, and the return values, in kernel-doc
+comments for all the handlers.
 
 Fixes: 7780081c1f04 ("libata-scsi: Set information sense field for invalid parameter")
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20261103205448.931471-15-cassel@kernel.org
+Link: https://lore.kernel.org/r/20261103205448.931471-16-cassel@kernel.org
 Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-scsi.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/ata/libata-scsi.c | 133 +++++++++++++++++++++++---------------
+ 1 file changed, 82 insertions(+), 51 deletions(-)
 
 diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index b43fb3de1213d..57e7d04b98bb0 100644
+index 57e7d04b98bb0..74a3c7aedca91 100644
 --- a/drivers/ata/libata-scsi.c
 +++ b/drivers/ata/libata-scsi.c
-@@ -3979,7 +3979,6 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
- 		goto invalid_param_len;
- 	if (bd_len != 0 && bd_len != 8) {
- 		fp = (six_byte) ? 3 : 6;
--		fp += bd_len + hdr_len;
- 		goto invalid_param;
+@@ -3732,14 +3732,22 @@ static unsigned int ata_scsi_zbc_out_xlat(struct ata_queued_cmd *qc)
+ /**
+  *	ata_mselect_caching - Simulate MODE SELECT for caching info page
+  *	@qc: Storage for translated ATA taskfile
+- *	@buf: input buffer
+- *	@len: number of valid bytes in the input buffer
+- *	@fp: out parameter for the failed field on error
++ *	@buf: Mode page, starting with the mode page header
++ *	@len: Length of the mode page, including the mode page header
++ *	@fp: Out parameter, offset in @buf of the first invalid byte on error
+  *
+  *	Prepare a taskfile to modify caching information for the device.
+  *
++ *	The caller has stripped the mode parameter header and the block
++ *	descriptors, so @buf points at the mode page header, like the buffer
++ *	filled by the ata_msense_*() functions, and offsets in @buf, including
++ *	the one returned in @fp, are the byte numbers of the mode page.
++ *
+  *	LOCKING:
+  *	None.
++ *
++ *	RETURNS:
++ *	0 if a taskfile was prepared, -EINVAL if the mode page is invalid.
+  */
+ static int ata_mselect_caching(struct ata_queued_cmd *qc,
+ 			       const u8 *buf, int len, u16 *fp)
+@@ -3750,26 +3758,19 @@ static int ata_mselect_caching(struct ata_queued_cmd *qc,
+ 	u8 wce;
+ 	int i;
+ 
+-	/*
+-	 * The first two bytes of def_cache_mpage are a header, so offsets
+-	 * in mpage are off by 2 compared to buf.  Same for len.
+-	 */
+-
+-	if (len != CACHE_MPAGE_LEN - 2) {
+-		*fp = min(len, CACHE_MPAGE_LEN - 2);
++	if (len != CACHE_MPAGE_LEN) {
++		*fp = 1;
+ 		return -EINVAL;
  	}
  
+-	wce = buf[0] & (1 << 2);
++	wce = buf[2] & (1 << 2);
+ 
+ 	/*
+ 	 * Check that read-only bits are not modified.
+ 	 */
+ 	ata_msense_caching(dev->id, mpage, false);
+-	for (i = 0; i < CACHE_MPAGE_LEN - 2; i++) {
+-		if (i == 0)
+-			continue;
+-		if (mpage[i + 2] != buf[i]) {
++	for (i = 3; i < CACHE_MPAGE_LEN; i++) {
++		if (mpage[i] != buf[i]) {
+ 			*fp = i;
+ 			return -EINVAL;
+ 		}
+@@ -3783,8 +3784,26 @@ static int ata_mselect_caching(struct ata_queued_cmd *qc,
+ 	return 0;
+ }
+ 
+-/*
+- * Simulate MODE SELECT control mode page, sub-page 0.
++/**
++ *	ata_mselect_control_spg0 - Simulate MODE SELECT for control sub-page 0
++ *	@qc: Storage for translated ATA taskfile
++ *	@buf: Mode page, starting with the mode page header
++ *	@len: Length of the mode page, including the mode page header
++ *	@fp: Out parameter, offset in @buf of the first invalid byte on error
++ *
++ *	Simulate MODE SELECT control mode page, sub-page 0.
++ *
++ *	The caller has stripped the mode parameter header and the block
++ *	descriptors, so @buf points at the mode page header, like the buffer
++ *	filled by the ata_msense_*() functions, and offsets in @buf, including
++ *	the one returned in @fp, are the byte numbers of the mode page.
++ *
++ *	LOCKING:
++ *	None.
++ *
++ *	RETURNS:
++ *	0, as no ATA command needs to be sent, or -EINVAL if the mode page is
++ *	invalid.
+  */
+ static int ata_mselect_control_spg0(struct ata_queued_cmd *qc,
+ 				    const u8 *buf, int len, u16 *fp)
+@@ -3794,26 +3813,19 @@ static int ata_mselect_control_spg0(struct ata_queued_cmd *qc,
+ 	u8 d_sense;
+ 	int i;
+ 
+-	/*
+-	 * The first two bytes of def_control_mpage are a header, so offsets
+-	 * in mpage are off by 2 compared to buf.  Same for len.
+-	 */
+-
+-	if (len != CONTROL_MPAGE_LEN - 2) {
+-		*fp = min(len, CONTROL_MPAGE_LEN - 2);
++	if (len != CONTROL_MPAGE_LEN) {
++		*fp = 1;
+ 		return -EINVAL;
+ 	}
+ 
+-	d_sense = buf[0] & (1 << 2);
++	d_sense = buf[2] & (1 << 2);
+ 
+ 	/*
+ 	 * Check that read-only bits are not modified.
+ 	 */
+ 	ata_msense_control_spg0(dev, mpage, false);
+-	for (i = 0; i < CONTROL_MPAGE_LEN - 2; i++) {
+-		if (i == 0)
+-			continue;
+-		if (mpage[2 + i] != buf[i]) {
++	for (i = 3; i < CONTROL_MPAGE_LEN; i++) {
++		if (mpage[i] != buf[i]) {
+ 			*fp = i;
+ 			return -EINVAL;
+ 		}
+@@ -3825,9 +3837,27 @@ static int ata_mselect_control_spg0(struct ata_queued_cmd *qc,
+ 	return 0;
+ }
+ 
+-/*
+- * Translate MODE SELECT control mode page, sub-page f2h (ATA feature mode
+- * page) into a SET FEATURES command.
++/**
++ *	ata_mselect_control_ata_feature - Translate ATA Feature Control page
++ *	@qc: Storage for translated ATA taskfile
++ *	@buf: Mode page, starting with the mode page header
++ *	@len: Length of the mode page, including the mode page header
++ *	@fp: Out parameter, offset in @buf of the first invalid byte on error
++ *
++ *	Translate MODE SELECT control mode page, sub-page f2h (ATA feature mode
++ *	page) into a SET FEATURES command.
++ *
++ *	The caller has stripped the mode parameter header and the block
++ *	descriptors, so @buf points at the mode page header, like the buffer
++ *	filled by the ata_msense_*() functions, and offsets in @buf, including
++ *	the one returned in @fp, are the byte numbers of the mode page.
++ *
++ *	LOCKING:
++ *	None.
++ *
++ *	RETURNS:
++ *	1 if a taskfile was prepared, -EINVAL if the mode page is invalid or if
++ *	CDL cannot be enabled.
+  */
+ static int ata_mselect_control_ata_feature(struct ata_queued_cmd *qc,
+ 					   const u8 *buf, int len, u16 *fp)
+@@ -3836,17 +3866,13 @@ static int ata_mselect_control_ata_feature(struct ata_queued_cmd *qc,
+ 	struct ata_taskfile *tf = &qc->tf;
+ 	u8 cdl_action;
+ 
+-	/*
+-	 * The first four bytes of ATA Feature Control mode page are a header,
+-	 * so offsets in mpage are off by 4 compared to buf.  Same for len.
+-	 */
+-	if (len != ATA_FEATURE_SUB_MPAGE_LEN - 4) {
+-		*fp = min(len, ATA_FEATURE_SUB_MPAGE_LEN - 4);
++	if (len != ATA_FEATURE_SUB_MPAGE_LEN) {
++		*fp = 2;
+ 		return -EINVAL;
+ 	}
+ 
+ 	/* Check cdl_ctrl */
+-	switch (buf[0] & 0x03) {
++	switch (buf[4] & 0x03) {
+ 	case 0:
+ 		/* Disable CDL */
+ 		ata_dev_dbg(dev, "Disabling CDL\n");
+@@ -3868,7 +3894,7 @@ static int ata_mselect_control_ata_feature(struct ata_queued_cmd *qc,
+ 		dev->flags |= ATA_DFLAG_CDL_ENABLED;
+ 		break;
+ 	default:
+-		*fp = 0;
++		*fp = 4;
+ 		return -EINVAL;
+ 	}
+ 
+@@ -3884,15 +3910,24 @@ static int ata_mselect_control_ata_feature(struct ata_queued_cmd *qc,
+ /**
+  *	ata_mselect_control - Simulate MODE SELECT for control page
+  *	@qc: Storage for translated ATA taskfile
+- *	@spg: target sub-page of the control page
+- *	@buf: input buffer
+- *	@len: number of valid bytes in the input buffer
+- *	@fp: out parameter for the failed field on error
++ *	@spg: Sub-page of the control page, 0 or ATA_FEATURE_SUB_MPAGE
++ *	@buf: Mode page, starting with the mode page header
++ *	@len: Length of the mode page, including the mode page header
++ *	@fp: Out parameter, offset in @buf of the first invalid byte on error
+  *
+- *	Prepare a taskfile to modify caching information for the device.
++ *	Call the handler of sub-page @spg of the control mode page.
++ *
++ *	The caller has stripped the mode parameter header and the block
++ *	descriptors, so @buf points at the mode page header, like the buffer
++ *	filled by the ata_msense_*() functions, and offsets in @buf, including
++ *	the one returned in @fp, are the byte numbers of the mode page.
+  *
+  *	LOCKING:
+  *	None.
++ *
++ *	RETURNS:
++ *	0 if no ATA command needs to be sent, 1 if a taskfile was prepared,
++ *	-EINVAL if the mode page is invalid.
+  */
+ static int ata_mselect_control(struct ata_queued_cmd *qc, u8 spg,
+ 			       const u8 *buf, int len, u16 *fp)
+@@ -4004,17 +4039,13 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+ 			goto invalid_param;
+ 		}
+ 
+-		pg_len = get_unaligned_be16(&p[2]);
+-		p += 4;
+-		len -= 4;
++		pg_len = get_unaligned_be16(&p[2]) + 4;
+ 	} else {
+ 		if (len < 2)
+ 			goto invalid_param_len;
+ 
+ 		spg = 0;
+-		pg_len = p[1];
+-		p += 2;
+-		len -= 2;
++		pg_len = p[1] + 2;
+ 	}
+ 
+ 	/*
 -- 
 2.53.0
 
