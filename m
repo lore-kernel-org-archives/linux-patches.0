@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388068;
-	b=aPRh9aJ9HkYB4w/oXSGiz5DVFlc0+mhw/YoC//zh1BrmxkGJ4vI2bXkbNTuugsIORCG4
-	 h1gMBj31ShO4LGksLsK03eonMiCsjGJYFxe/ouOJtQSgIYpfLgl0bGhrA6418RbC2aoMM
-	 qkHxmKFXLveFCbkSjhdqPJ+hgpcLP3/KX9dJqtXKmJNm9/3D86EhRF6TujHYFTvon604T
-	 RMApvQpY4UGC39vUlYLZjtXJ/Sn9A7KB15HE1jjunA4LIa4PyJkVRcsCg2Qm9Ks/tE+hq
-	 BfE89UT7ayXNTDgziC11x0KMzQJds40xxoNhY6Nkxs0ih5Qtk/Z7+U4EO6MJBt/sSyg==
+	t=1796388072;
+	b=GvpDvB8NCRPMmVP3ddbZi2PaZiBCar8fhNIdXxz53LsjKSv3n9aeuxG3Xe3PJH6wcSxp
+	 Yj7BvqyKKisJn67qLbCrkIOXwSaoa5S7133cjIYgAdmCPgSuzyfGxrryKBIpULs49Bcjo
+	 gHTKnRR7CI1h13WMqtbubO/YuFY5pzR3ZSroUvjFLX8bshCWV5cLZhKwDO260Loz7Wt6o
+	 tcqzPtEyutEln15CpUW4sboLQzTF3W3JE3+41jmeIu903/HAq0CHhRBS0VaLibYMPCGuw
+	 Jg6wAVxyVNEHggAcnBtTYuX8J28NZSJHYavjsuQO3UKN7l0quK0mMcWtg2T6r0u5Igg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388072;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hRj2bVwL7aWY2N86kcKyhPZmXyM/ndzojh8dPATBfqc=;
-	b=Fe+05e+NQy01I2uJZEJfm5PDYvuG8KoE+Lqm6xUFNdiIKzqlyB8Y4mwgk1wasp4KyEsg
-	 EvaDmYun1Br0b8Jsl0oW3FHNj9HgIfQxcnWcCZ9rhgK4qIAfKZvOIU+CVkSDuxAXPXIF7
-	 UNFPFD2v5ydakYEIm1nb2+et5+I3a05Hv/M7S9stnGtgmwo99ft5aGu5VCgZQDctFJqNt
-	 aZ0/mMWwKP3/g4aywNDQk7hztyZlaTeX1sqtD+YJPsXpzjuTtoeOTm/XtnpQfm8/BLoQM
-	 jUQObZ/cVFxYxhDX168F/7HvC4qrlUeBCP3TN818rwh4TqF51FvmMfBPjqoX4OfVUnw==
+	bh=t9qriOexZf2RrsRQWCIrggA6NG4vfNZ+Tguga0v0GJk=;
+	b=kqNGhYg6EtRp/vTxWTndgkXLPlx4MPdAiLKxNYZZIp8o9yhKg6aBulTC1qwyobxt8I4m
+	 grKCqGde0+cbxmaamLsPssYtZgbesrM9WtHlrnqVzIs9bJYqciahLbRDOBRKKT8TwXi6T
+	 g5epL1nXYQdyBUeKdmIJXnE/51Jhgkl5c7NtwKvYQ5hZr3jsNgybXKv+HQR0juSj225ok
+	 G+nCy0TnB1XD1AHqq13HEMJKf/XnSmLlJbIq/PYqarTthfazsXuvQTesWVZj/d82D4Gqi
+	 V8/5F0R22NG4QjAxsHo41Rns2aXuxbGDCz6Lr88NgYT+HfSeDXhR9RVsODsAf9MV04w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDj2Eo6x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mR/5HZ7p";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C84606A322;
-	Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1843606A32D;
+	Fri,  4 Dec 2026 12:41:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDj2Eo6x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 096171F000C2;
-	Fri,  4 Dec 2026 12:41:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mR/5HZ7p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825451F00939;
+	Fri,  4 Dec 2026 12:41:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388068;
-	bh=hRj2bVwL7aWY2N86kcKyhPZmXyM/ndzojh8dPATBfqc=;
+	s=korg; t=1796388071;
+	bh=t9qriOexZf2RrsRQWCIrggA6NG4vfNZ+Tguga0v0GJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zDj2Eo6xcHUciI5MsjZxCzTHEWGHo80ZXCya+6J8xv+lWP6VJKVuSsiBC4gvdXJtN
-	 cj3hLDkUnz36PkmcpE8WdFC2z501GTZPKK8s4pRxFG45kEpL0yI93/H8es1x+3hJfs
-	 ndO1c5+U0JfG44olF3uxuBmiUi5EStIGRJk2i/fg=
+	b=mR/5HZ7p8g0kjXFAraxNcRF4tdC+UsYET4xUYe3KdzQ7EmWXkeukvPuicZCKpE/bR
+	 oDzMVg381aFoLWiEIgvtu7uNf2oRQCJDQYbMFzMor+M4zjaGnUCbYvPQuIc48G+WD6
+	 fluhYw424hlwK/XDVyAY9zFJ28S396VLRijImNSs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH 6.1 0472/1059] tracing/selftests: Fix false bashism in kprobe_non_uniq_symbol.tc
-Date: Fri,  4 Dec 2026 19:00:03 +0900
-Message-ID: <20261204100656.481535883@linuxfoundation.org>
+	Anfernee Cao <anferneemelokc5@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.1 0473/1059] mmc: mmci: fix DMA channel leak when mmc_add_host() fails
+Date: Fri,  4 Dec 2026 19:00:04 +0900
+Message-ID: <20261204100656.507162292@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,41 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Steven Rostedt <rostedt@goodmis.org>
+From: Anfernee Cao <anferneemelokc5@gmail.com>
 
-commit 88d5f8cb8a6276194ac8c1de44f3ed77d7e938ce upstream.
+commit 2d8927fadbf95e2d2dfa95bcc73882d6e19c2ce4 upstream.
 
-The checkbashism is giving a false positive to the kprobe test of:
+mmci_probe() calls mmci_dma_setup(), which acquires the RX and TX DMA
+channels via dma_request_chan(). These channels are not managed by
+devres, and are released only by mmci_dma_release().
 
-  ($"foo" should be eval_gettext "foo"):
-  if [ "$(grep -c -E "[[:alnum:]]+ t ${SYMBOL}$" /proc/kallsyms)" -le '1' ]; then
+If the following mmc_add_host() fails, probe jumps to the clk_disable
+label, which only disables the clock. As probe then fails,
+mmci_remove() is never called, so both DMA channels are leaked.
 
-This is because it sees the $" at the end of the grep as a bash symbol.
-Instead, escape the '$' with a backslash as it is within quotes and that
-'$' is for grep to process an end of line character and not a bash
-variable.
+Release them by adding a dedicated unwind label, reached only after
+mmci_dma_setup().
 
-Link: https://lore.kernel.org/r/20261029211218.3749963a@fedora
+This issue was found by manual code inspection.
+
+Fixes: b38a20f29a49 ("mmc: mmci: fix return value check of mmc_add_host()")
 Cc: stable@vger.kernel.org
-Fixes: d22c3e0088e85 ("selftests/ftrace: Fix unique symbol check in kprobe_non_uniq_symbol.tc")
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
+Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mmc/host/mmci.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc
-+++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc
-@@ -6,7 +6,7 @@
- SYMBOL='name_show'
+--- a/drivers/mmc/host/mmci.c
++++ b/drivers/mmc/host/mmci.c
+@@ -2259,11 +2259,13 @@ static int mmci_probe(struct amba_device
  
- # We skip this test on kernel where SYMBOL is unique or does not exist.
--if [ "$(grep -c -E "[[:alnum:]]+ t ${SYMBOL}$" /proc/kallsyms)" -le '1' ]; then
-+if [ "$(grep -c -E "[[:alnum:]]+ t ${SYMBOL}\$" /proc/kallsyms)" -le '1' ]; then
- 	exit_unsupported
- fi
+ 	ret = mmc_add_host(mmc);
+ 	if (ret)
+-		goto clk_disable;
++		goto dma_release;
  
+ 	pm_runtime_put(&dev->dev);
+ 	return 0;
+ 
++dma_release:
++	mmci_dma_release(host);
+  clk_disable:
+ 	clk_disable_unprepare(host->clk);
+  host_free:
 
 
