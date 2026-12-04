@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383827;
-	b=yDIJZJDWVt7k3EvF7oaTTvSVylwSl9YMCmlGW/EhZLHjADeoZix91gX4WIZjOfXncX0u
-	 46IH37qJviXcbnChx37vngHZ2dlAADXcU6ZTkr5G9yqIHVlogghhOY2j5xE4xS/rZH5dX
-	 mJkZmnKk+4noCKEtGw76BT4OI/TwGvC8MQTqRoUxkXADUymh7J20sdCUSWiWlViCr5iYs
-	 LoRI2biGnZ3WDilpVvAOmJUb2JKet57/9HuxLSq21uOMdalByMGBopcaRtJzX5iDqHvN4
-	 tCNxbRNAUjifh0Fg1aky1QFIFb2+WEKMspbm+PJ+keNCksU2SrU8vK8XKwzeVeKXxoQ==
+	t=1796383829;
+	b=YhptB9GH2vXbFZ/R8whR1ED9RebfQSHNvRXRNgg2AG5/+L1O9YNuiI4pnlCpVs/62OnJ
+	 EGSm2RLd6k+fXtYRQVhOORQma3PYGxIrlVcrBnWBO6CpRrdzjTGRTtaOcCJETBQUkAaqm
+	 0un44xVX8FGgCRQTcRjfEgi8nrpjlg6rn0R7qLoukky4SqA5mxmJAwDZVHutMpfJMzKXO
+	 7bo0s1xD9A8y/n36As1Oxo0M9g+z77rhYuPgYd2JAqDKmM+D+bsYUTwarAd3hsy0CkSe0
+	 YNUBWWJgOkFOlwyIl1fYlSd45qBJ+6Y5J01LbL9AQH7YCCMX4YeR+x8MyzrxG6q60Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BfjSkM9EwF5IpUfE+8vVe083BWTnq164ngJP/AQQFik=;
-	b=XzYvKNI5p9laChvAY0AV90chQGsEzhSccEp0bixFGjnImPHxxB426ipH61i3F8A1P2rX
-	 Va8OG9a990bJmneRYZXnAbd2lxRRhf8m/uosJ8GYqLy62x3bO7aoe0b5jV85p3uYGoRh6
-	 CscF8c3wReSyl45hQXhKJKq3jOV/0C+n0XpKzZlKFnPONdOoipEvYCDpULWRG3HLn7Yng
-	 M3szxziSiHWbrxA7p+EFyZsNPYUJqXyclJFRBfpjSu/IN0NsD1ItMx2yjVRv7elYhByWP
-	 ro7lbTQ3aMGd/r5clz4Fje0jMSjrnqzEhwHZ7clP/lQA+TIG46qLkD0ZGbC+H3bKsvQ==
+	bh=JmTsRO8ORmbOvC4vTL/I79OVS/ksqRCifMGZ2tyrYPk=;
+	b=motJMwK2z3kCGLstqRIZ0PDluSPbAMnLMJiVa4FmznfiVo3VTx86gKzwBaof0poXmQZq
+	 zbrvMjekBL8M81IwmxNpII/Q6MVa1EeuYwvYgTAYdo4re+LY6inXvV0tAo0H3D6ro7Ozz
+	 Uwh1I+0mOBVlFhTxtMvdZGmrRRlJK5L7zZM8t+jQ/wAnrnzdH4bOZGpUpbiGxz+p0Bw41
+	 rrwnIofQJ4/gYAe6BSrvcNY9KM5EdqVop6gWPipbMM7RzyLKUmXjR5RR95LhmyP6hRS/0
+	 lP+lihLvGQzRYNBluxu8gAnd7Pc4/8jeOkaUrhJtuW4dwl5d0uGzhCBA409njJZEFeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JImRFiVu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BhZjQ64j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835ED606A322;
-	Fri,  4 Dec 2026 11:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD30606A32D;
+	Fri,  4 Dec 2026 11:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JImRFiVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66A71F000C2;
-	Fri,  4 Dec 2026 11:30:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BhZjQ64j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B3C1F000CE;
+	Fri,  4 Dec 2026 11:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383827;
-	bh=BfjSkM9EwF5IpUfE+8vVe083BWTnq164ngJP/AQQFik=;
+	s=korg; t=1796383829;
+	bh=JmTsRO8ORmbOvC4vTL/I79OVS/ksqRCifMGZ2tyrYPk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JImRFiVuYKlvCz3zGRG4XYK4h7hXT5+Igq9j/5RZmEqX13wE6s+h+H5Ek0/0YXOvd
-	 saSqGF/6Xfal/sM2/OJj997+FuVewSXmnON5E1X0t5jzCByA9SoxwqKKLyTRVyTyWW
-	 8w2AWPHSXa15u8rsgcGdZVJ0Cze+TF7EuDKGZpWY=
+	b=BhZjQ64jqhdDBITQkrNluoqhT0Q+SwDu77ajXdSYuwjHI5iPetxWCVivgIKJTy5xc
+	 fQ+RZhXG5wgtbk7w8qQT8ovMs3ejz9bRNIO2TVgKj1XtBDGUytxOWCPi6svhjO3L2R
+	 UGFdzoNo+YGbzxnfl89qOHH70djNnHVWS5UJJB0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexandre Becholey <alex@becholey.ch>,
+	Lianjie Wang <lian@is.s.u-tokyo.ac.jp>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.12 385/555] gpio: ljca: Validate the pin index of interrupt events
-Date: Fri,  4 Dec 2026 19:07:08 +0900
-Message-ID: <20261204100624.439552660@linuxfoundation.org>
+Subject: [PATCH 6.12 386/555] gpio: virtio: bound the line names block by its configured size
+Date: Fri,  4 Dec 2026 19:07:09 +0900
+Message-ID: <20261204100624.465902237@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,78 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexandre Becholey <alex@becholey.ch>
+From: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
 
-commit e6e2181c6920ff59ded349a100f80cf85d074601 upstream.
+commit 74aee8e06277df39ec10ed043bae0ed5b7a83864 upstream.
 
-ljca_gpio_event_cb() takes the pin index of every item in a GPIO
-interrupt event from the device and passes it to set_bit() on the
-reenable_irqs bitmap, which is only LJCA_MAX_GPIO_NUM (64) bits long.
-The index is a u8, so a malfunctioning or malicious device can set
-bits past the end of the bitmap, in the members that follow it in
-struct ljca_gpio_dev: the output_enabled bitmap, the connect_mode
-pointer and the irq_lock mutex. connect_mode is later dereferenced and
-written to by ljca_gpio_set_config() and ljca_irq_set_type(), so the
-device can flip bits of a kernel pointer that is then used for a write.
+virtio_gpio_get_names() walks the line names that the device returns in
+a block of gpio_names_size bytes, which the driver ends with a NUL, and
+checks each name only after stepping past it. If the block holds fewer
+than ngpio names, the walk reaches the end of the block after the last
+name, and the next iteration starts strlen() at the byte after the
+allocation. With a block that holds one name for four lines, KASAN
+reports:
 
-Until commit 4c4e6ea4a120 ("gpio: ljca: Fix duplicated IRQ mapping")
-an index without an IRQ mapping made irq_find_mapping() fail and the
-handler returned before set_bit(). Since that change nothing checks
-the index.
+  BUG: KASAN: slab-out-of-bounds in strlen+0x57/0x70
+  Read of size 1 at addr ffff8880026687c0 by task swapper/0/1
+  Call Trace:
+   strlen+0x57/0x70
+   virtio_gpio_probe+0xcb4/0xfc0
+   virtio_dev_probe+0xa7a/0xc50
+  Allocated by task 1:
+   devm_kmalloc+0x6e/0x280
+   virtio_gpio_probe+0xc06/0xfc0
+  The buggy address is located 0 bytes to the right of
+   allocated 64-byte region [ffff888002668780, ffff8880026687c0)
 
-A device bound to usb-ljca can trigger this by sending one GPIO
-interrupt event, once the gpiochip is registered, with an index that
-sets a bit of connect_mode which is still clear in a kernel pointer:
-175 (bit 47) on arm64, 174 (bit 46) on x86_64. The next GPIO line
-request then faults in ljca_gpio_set_config(). With dummy_hcd and
-KASAN, on arm64 (torvalds/master 067c5c24cef2):
+Check that a name starts inside the block before reading it.
 
- Unable to handle kernel paging request at virtual address ffff7000023dfd30
- pc : ljca_gpio_set_config (drivers/gpio/gpio-ljca.c:212)
-
-and on x86_64 (torvalds/master 7e1392a42ea2, nokaslr):
-
- BUG: unable to handle page fault for address: ffffc8800f5452b8
- RIP: 0010:ljca_gpio_set_config (drivers/gpio/gpio-ljca.c:212)
-
-Ignore event items whose pin index is not below the number of GPIOs of
-the chip. That number never exceeds LJCA_MAX_GPIO_NUM, because
-usb-ljca rejects larger values at enumeration, so set_bit() stays
-inside the bitmap. Valid items in the same event are still handled.
-
-The bug was found by AI agents (Claude Mythos and Claude Opus models). The
-analysis and the patch were reviewed by a human, who also reproduced the
-bug on x86_64 and aarch64 with current master.
-
-Fixes: 4c4e6ea4a120 ("gpio: ljca: Fix duplicated IRQ mapping")
+Fixes: 3a29355a22c0 ("gpio: Add virtio-gpio driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Becholey <alex@becholey.ch>
-Link: https://patch.msgid.link/20261113144432.1354180-1-alex@becholey.ch
+Signed-off-by: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Link: https://patch.msgid.link/20261104195632.1702765-1-lian@is.s.u-tokyo.ac.jp
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-ljca.c |   11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/gpio/gpio-virtio.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/gpio/gpio-ljca.c
-+++ b/drivers/gpio/gpio-ljca.c
-@@ -287,9 +287,14 @@ static void ljca_gpio_event_cb(void *con
- 		return;
+--- a/drivers/gpio/gpio-virtio.c
++++ b/drivers/gpio/gpio-virtio.c
+@@ -525,13 +525,13 @@ static const char **virtio_gpio_get_name
+ 	gpio_names[gpio_names_size - 1] = '\0';
  
- 	for (i = 0; i < packet->num; i++) {
--		generic_handle_domain_irq(ljca_gpio->gc.irq.domain,
--					packet->item[i].index);
--		set_bit(packet->item[i].index, ljca_gpio->reenable_irqs);
-+		u8 index = packet->item[i].index;
+ 	for (i = 0, str = gpio_names; i < ngpio; i++) {
+-		names[i] = str;
+-		str += strlen(str) + 1; /* zero-length strings are allowed */
+-
+-		if (str > gpio_names + gpio_names_size) {
++		if (str >= gpio_names + gpio_names_size) {
+ 			dev_err(dev, "gpio_names block is too short (%d)\n", i);
+ 			return NULL;
+ 		}
 +
-+		/* The pin index comes from the device, do not trust it */
-+		if (index >= ljca_gpio->gc.ngpio)
-+			continue;
-+
-+		generic_handle_domain_irq(ljca_gpio->gc.irq.domain, index);
-+		set_bit(index, ljca_gpio->reenable_irqs);
++		names[i] = str;
++		str += strlen(str) + 1; /* zero-length strings are allowed */
  	}
  
- 	schedule_work(&ljca_gpio->work);
+ 	return names;
 
 
