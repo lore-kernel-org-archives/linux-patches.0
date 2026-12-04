@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380172;
-	b=eKOyzDGYFYy49NZWiTtf9U0HDKZ0tMbdqv1PeP8m56r1i1QJGGFMTKvtn11EBcfGzZhy
-	 0UfPhVHrQ5BTBeDPoleVIFPeqwRmnl3yqxYxbXO/SUDNgSOBp1IgAlkxPZsr4naQHV5gp
-	 85CXrZWmWG3GoxN4iL1hX3gaqN2ZzPJuRRAu36luM0I8sg1ilEmbcdsmmNmVw6ro6NsZn
-	 7PebfK154d8haFzIBOMnVfOehBz7v5BuJzJT6gTkgTWtT024pH8t7qcxeM2mSIwag4yFF
-	 OBmNfS5bF5doD68th7sNlr96e/b0sy21MAVV7X38AVj8vBminbGfi8oS2OQ6hAlf7xQ==
+	t=1796380175;
+	b=BlLG2Jx+RFwh8YD+Mll+WbwHiySt3p40IchZylwcOaoWb8Zy1KfV33UgjqDs4lj2Yq+e
+	 9YtHUgIbRvlBWscVXfkuPev30/iSO4H5Sv/tuyMFfSfHxWFAe2n7Q5NKBDgowtsQbYys8
+	 PsYtv6CmSQZDDkJOQMPYJr6SWcTNiRrYzOc8WJ9xYHun557ej+h0BrnCAwuPRaTOwm4qV
+	 grk7pgIfje7r+/oYgFIYmOTA55oPiR74S5yAcEkOAXhEyY1nZj5KadqJTuzTdYAlJY+MK
+	 JFL0qP5vjJb55//M+w4DiDsHVW2Xzmyw42YLrlgdQ74WtVCtDzf+1wfkdOcmAyH/glQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380175;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2aa+r1knWB7E2W9GqoMwo91EZvKGZojRrw323mBfvwU=;
-	b=I9KvigqNSWwF0LVhoa02NddW2vJmoWGsam3Kr8qWDQG8Dt+J8VZ6XH0H1h2o/JYL/7D8
-	 7mGBpn7bKogPOBlOKv89yp7aNnAUdOwCPt8QYRq05szQIsYIk/Lxj+iLha4r2WBXPp4CK
-	 L+OxlwRz6kDR8Ytobb+RizZ3LHIQT4fsBdkUQB58acTbN6/QS06TtSpHZ1cSMv5Gu8bTS
-	 hqlGfeFTW8rKBtXLvUP4bLdnpG4Svpuv4wxLZ959KsnFMFV52KQJ6KciCwCxy6jWPo062
-	 9qQOFKHD5LRCKSzFOdAB7DYDs8ttce6DlWDkvAIwfecFoQ7O5yUPtF56M7ba9Xtl/fg==
+	bh=CSdHOicI4EiZSZbROtqS+3WIDIILGz8PhfiG/DdT/oY=;
+	b=dvWMC3LtMaMmQ9oXVNvZrT6aPodagFZrInSLFtimIBxssomfbuIQYFZUJ6KqBKMOvN2G
+	 g6m9kpfncpAYuBiMOSrjI1KoG2Vhu11/juve2avKs2bcvRchyoPcLX29qBZz0xregirCd
+	 WYws3+AEDl3tkSYGJZ/Um5T8i9zl4JtBWDQWIiayh3q5H19OyLYt0xz2DdaU8mh2QaGRn
+	 9zqHqcLUDd9v6YAMcypa7Afqa9AOL62Rlw3EFTauobKRVcPi4+6G5HjOxt/BP4M+0xvGg
+	 Z1lDk2juKrlsta7piQ3slXJKI1in1hA0fJ7OAV1YL1OdOSTRZP0ApuuuS25mCY6FDXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CaLCh7us;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HQwOX69T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDD1606A333;
-	Fri,  4 Dec 2026 10:29:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F440606A32F;
+	Fri,  4 Dec 2026 10:29:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CaLCh7us
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62E481F00A06;
-	Fri,  4 Dec 2026 10:29:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HQwOX69T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76631F000CE;
+	Fri,  4 Dec 2026 10:29:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380172;
-	bh=2aa+r1knWB7E2W9GqoMwo91EZvKGZojRrw323mBfvwU=;
+	s=korg; t=1796380175;
+	bh=CSdHOicI4EiZSZbROtqS+3WIDIILGz8PhfiG/DdT/oY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CaLCh7usma2lB2Og7xCKCCyYHf27QPtcC//czf344FMQB6vwpuvTK8eK7jKTcZnvj
-	 UCMarU8bMsYDGL+rNInEdbAkzglKaldxewgk1Mb5vTljTDQV0WyBBMK1DSqgDCJnV2
-	 yASNFIA0E0qeWam4n5FIBjKWPD7pqbmCN16AWkAQ=
+	b=HQwOX69TpZ5iDluZcLRYwOqM5j/rSXT89V8WyMruN7PKmVYRpKBGJD18B70YrRwc+
+	 N7gbaQftLurYOy6qiirqSTtGOR9tIwrj2k2u8YDnuabo41LMZ6gOLM9Pa8uOtx1pf2
+	 SLo7byfpKNSgBeKRlbGVivnAFeVIZM1bVLYSuM0E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -47,9 +47,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 158/742] HID: sensor: custom: Serialize misc device reads
-Date: Fri,  4 Dec 2026 19:00:22 +0900
-Message-ID: <20261204100639.311813492@linuxfoundation.org>
+Subject: [PATCH 7.3 159/742] HID: sensor: custom: Register enable attribute after misc device
+Date: Fri,  4 Dec 2026 19:00:23 +0900
+Message-ID: <20261204100639.340152431@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -73,12 +73,12 @@ Content-Transfer-Encoding: 8bit
 
 From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit fecb7895fbb1b7891e81a033f0dd1f5f7876dc07 ]
+[ Upstream commit c6ebe27e3ba09edf956139c741b38e8432be3f67 ]
 
-The misc device permits only one open file, but threads sharing that
-file can still read concurrently. Serialize readers to preserve the
-single-reader assumption of the FIFO while keeping removal independent
-of a stalled user copy.
+Register the enable_sensor sysfs group only after misc-device setup
+succeeds. This prevents userspace from opening the sensor hub while
+probe can still fail, which would otherwise leave the hub open reference
+unbalanced on unwind.
 
 Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
 Reported-by: Semyon Maryasin <simeon@maryasin.name>
@@ -90,74 +90,40 @@ Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-custom.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ drivers/hid/hid-sensor-custom.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
-index c940630d76db5..f9e604920ea76 100644
+index f9e604920ea76..4d7cb7994dd81 100644
 --- a/drivers/hid/hid-sensor-custom.c
 +++ b/drivers/hid/hid-sensor-custom.c
-@@ -38,6 +38,7 @@ struct hid_sensor_custom_field {
- 
- struct hid_sensor_custom {
- 	struct mutex mutex;
-+	struct mutex read_mutex;
- 	struct kref ref;
- 	bool removed;
- 	struct platform_device *pdev;
-@@ -668,25 +669,39 @@ static ssize_t hid_sensor_custom_read(struct file *file, char __user *buf,
- 	if (count < sizeof(struct hid_sensor_sample))
- 		return -EINVAL;
- 
-+	if (file->f_flags & O_NONBLOCK) {
-+		if (!mutex_trylock(&sensor_inst->read_mutex))
-+			return -EAGAIN;
-+	} else {
-+		ret = mutex_lock_interruptible(&sensor_inst->read_mutex);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	for (;;) {
--		if (READ_ONCE(sensor_inst->removed))
--			return -ENODEV;
-+		if (READ_ONCE(sensor_inst->removed)) {
-+			ret = -ENODEV;
-+			break;
-+		}
- 
- 		ret = kfifo_to_user(&sensor_inst->data_fifo, buf, count,
- 				    &copied);
- 		if (ret || copied)
- 			break;
- 
--		if (file->f_flags & O_NONBLOCK)
--			return -EAGAIN;
-+		if (file->f_flags & O_NONBLOCK) {
-+			ret = -EAGAIN;
-+			break;
-+		}
- 
- 		ret = wait_event_interruptible(sensor_inst->wait,
- 			READ_ONCE(sensor_inst->removed) ||
- 			!kfifo_is_empty(&sensor_inst->data_fifo));
- 		if (ret)
--			return ret;
-+			break;
- 	}
- 
-+	mutex_unlock(&sensor_inst->read_mutex);
+@@ -1059,20 +1059,19 @@ static int hid_sensor_custom_probe(struct platform_device *pdev)
  	if (ret)
- 		return ret;
+ 		goto err_remove_callback;
  
-@@ -1014,6 +1029,7 @@ static int hid_sensor_custom_probe(struct platform_device *pdev)
- 	sensor_inst->hsdev = hsdev;
- 	sensor_inst->pdev = pdev;
- 	mutex_init(&sensor_inst->mutex);
-+	mutex_init(&sensor_inst->read_mutex);
- 	kref_init(&sensor_inst->ref);
- 	platform_set_drvdata(pdev, sensor_inst);
+-	ret = sysfs_create_group(&sensor_inst->pdev->dev.kobj,
+-				 &enable_sensor_attr_group);
++	ret = hid_sensor_custom_dev_if_add(sensor_inst);
+ 	if (ret)
+ 		goto err_remove_attributes;
  
+-	ret = hid_sensor_custom_dev_if_add(sensor_inst);
++	ret = sysfs_create_group(&sensor_inst->pdev->dev.kobj,
++				 &enable_sensor_attr_group);
+ 	if (ret)
+-		goto err_remove_group;
++		goto err_remove_dev_if;
+ 
+ 	return 0;
+ 
+-err_remove_group:
+-	sysfs_remove_group(&sensor_inst->pdev->dev.kobj,
+-			   &enable_sensor_attr_group);
++err_remove_dev_if:
++	hid_sensor_custom_dev_if_remove(sensor_inst);
+ err_remove_attributes:
+ 	hid_sensor_custom_remove_attributes(sensor_inst);
+ err_remove_callback:
 -- 
 2.53.0
 
