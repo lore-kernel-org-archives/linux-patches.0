@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388439;
-	b=Gh5MK03PFOhiWPPQDCtMDWqfWsDtyAEdT9mSt9E4L+ISaeoOmvFx9gNAwige+7CHRzMZ
-	 tyQBLZxzZhXlUbqKYUFpcE3D7/Nmipu1Wt4V4TBLGPvgv+gB6NaWSsEdTk117nUda27N5
-	 /iZz/NUa7J/3eFXJRqgG3uW6oIKZx/6jU17xId7a8VV0bnfiFojD+scLUqcw/kVGJfP1r
-	 Cmm+JPYKLWoRRrovdad2cY+nsFF5dLf98QkYIrhckMls6DaxJt0M8nJQrZ84D1YFMezER
-	 9703i0bAwZmNOnAJ9w/gI2u9mzHPF1iM9FMVJJELhrdagxFjIOmR+5kdEu43kvkxYWQ==
+	t=1796388441;
+	b=wj7G7zGtyM9izy0qncrzdeBwU66AponBvrhqBEmiw053GZiK7DzEQvgBrMez8/pLSfbh
+	 GeXEnhr9TAdMJ1I0gLU2ripEod2KWoN+Daa+byOm7Twbemb8H98Qr7c9jbsEyr9OzU2O6
+	 XVKxOaQ/t9Ep0D3GwPrRSZTIIdg1BP+MqKa8ZRDmZqacinrN4syqGVpGb29qYJaz0L2gn
+	 1DutH8ZCpQbbBn8zJ+zOh4N4zLtJm6ujBg77BKsEnOcVODjutVX1DmXYhwjusOaOlnN5G
+	 jD6TTjBlVcYa22puuxQcamzzOIA0/K9nilFA5syYQl6Lk4c93wfErhGhZZ4rngT8Ryg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388441;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fdpR2lEAXZuzU+I08YEcpy2/g/FJrEgrKZZamWVeNNU=;
-	b=zgHPOAG74Gv/9s6a4qwIy39J9N261RWGsUwuUbWIBqLyCdAsjsXGtL7BvcWIcz56LAVJ
-	 GeFOqqgy88mm/QR/pz2udUjLxQddB7mQzsE76X99D7Z+RWiFNIdP9eQp5jXpO+OKNUZPB
-	 ydEr7m+AL0YxpAl496ESNWx1qEzOT0uG0UgBGcS+ytDOhN2SsKi9nuNdJwiAL7ts4/S+E
-	 n749e898YI1QSxXb465xzJg/6kvVo9QNAqApsnKZUr5skRRuTsaNV6KopFPyXo5yLY2cj
-	 8skvfwLQGhLFOk+VYVY1N6MVBDgHNVY/F68X6I8Iyy/fpxlD7xyjWbJlo7WL4ZQDqSw==
+	bh=tcDCYjGFMiwqXxBwllbP97w37MQSdQt0a589r4aF2NU=;
+	b=wGsSMTsEFGR2T7bLcoRzSZiyD80tbRwn81rbQUBfZt7MJF8cdo3g/0dQqw78EMdkspI1
+	 56fmcgsAcYUyhUmFZqrCR1bvda+9Ql7wgvYnFj8GMPzztswGAKM3zrfDTo96y95S4XUNS
+	 YrY0tOiKgWbVzBstYGOP5o9dJJ7Cp+3QGr9DrbueMc8PySyPNyOe3kHnLkFuHWs4bnojJ
+	 K+BYiF97kl6IkLu8Nd8wg/PN2uA4YByy8z0bmn/M6TAuy1QifTfd4DVuKX1or/+PNLOEv
+	 7QGAKrn4pMC5bXZevWwmju+nopMQH2u7efz/a/Ux3PjfysCCgv760xgc52VOVUXJEIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X4ODpHQ8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K7MB9la9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E474E606A332;
-	Fri,  4 Dec 2026 12:47:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841C4606A322;
+	Fri,  4 Dec 2026 12:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X4ODpHQ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE9D1F00931;
-	Fri,  4 Dec 2026 12:47:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K7MB9la9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4F471F0092C;
+	Fri,  4 Dec 2026 12:47:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388438;
-	bh=fdpR2lEAXZuzU+I08YEcpy2/g/FJrEgrKZZamWVeNNU=;
+	s=korg; t=1796388441;
+	bh=tcDCYjGFMiwqXxBwllbP97w37MQSdQt0a589r4aF2NU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X4ODpHQ8U9fO5vHCuUArPuQTBwYlmSCaC55mooWt7DjV5RmJSghya7895AMQqYO6b
-	 uLX2AwoLLe5sJWj5JkLlulFBJx9hBZT6fV/10tP9gG5Tp4cIIEhCQ3zzmQF5Nkb1Su
-	 OlVscCoR2FgRYBIDddDX5oA8W92XWaUPULDAAspM=
+	b=K7MB9la9DW2imccv2mjuulG8X7SrRTXSwLGQKoQfDCgDRLkQpfsKBJDpCZmKMl01v
+	 QDfHTVr1qJe7G0tcbM6/v73Vp3ccXJ2yX6j7xScSQv+GsSEs/85s87y2r+ktQM+Cz9
+	 lHALXNUHVOSUS4MfUtIIaCaku8IrDqWAxLBxDzY8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	stable <stable@kernel.org>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH 6.1 0613/1059] w1: remove the masters files before taking its locks
-Date: Fri,  4 Dec 2026 19:02:24 +0900
-Message-ID: <20261204100659.993737340@linuxfoundation.org>
+Subject: [PATCH 6.1 0614/1059] w1: use the bus mutex for the "rw" file
+Date: Fri,  4 Dec 2026 19:02:25 +0900
+Message-ID: <20261204100700.019738384@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,64 +70,78 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit dfc57752ec53c3cc6105656d3037fb2f5e80e9cc upstream.
+commit 8599e08648c0b4913ea7b202511f1294d176e793 upstream.
 
-__w1_remove_master_device() calls w1_destroy_master_attributes() with
-both the mutex of the master and list_mutex held.  Removing the files
-waits for the callbacks which are running, and nearly all of them take
-one of these two locks:
+Commit b02f8bede217 ("W1: split master mutex to avoid deadlocks.") gave
+the bus a mutex of its own, because the lock which protects the list of
+slaves is held while a slave is removed, which waits for the sysfs
+callbacks of the slave, so these must not take it.  It converted all the
+slave drivers, but not the "rw" file of the default family in w1.c,
+which still takes the mutex of the master to talk on the bus.  That has
+two consequences:
 
-  __w1_remove_master_device()           read() of .../w1_master_slaves
-    mutex_lock(&dev->mutex)               kernfs active reference
-    mutex_lock(&dev->list_mutex)          w1_master_attribute_show_slaves()
-    w1_destroy_master_attributes()          mutex_lock(&md->list_mutex)
-      sysfs_remove_group()                    waits
-        waits for the reference
+- A deadlock.  w1_process() holds the mutex of the master while it
+  searches the bus and detaches the slaves which have gone:
 
-The files are readable for everybody, and a bus master goes away when, for
-instance, a DS2490 USB adapter is unplugged.
+    w1_process()                        read() of .../rw
+      mutex_lock(&dev->mutex)             kernfs active reference
+      w1_search_process()                 rw_read()
+        w1_slave_detach()                   mutex_lock(&master->mutex)
+          w1_unref_slave()                    waits
+            device_unregister()
+              waits for the reference
 
-Remove the files first, before the locks are taken.  That has to be done
-before the slaves are detached and not afterwards: as long as the files
-exist, a write to w1_master_add could attach a new slave behind the back
-of this function, which would then wait for the reference count of the
-master for ever.  And it is done before the thread is stopped, because a
-write to w1_master_search wakes the thread up.
+  The file is readable for everybody.
 
-Fixes: c30c9b15187e ("W1: fix deadlocks and remove w1_control_thread")
+- The accesses through this file are not serialised with those of the
+  slave drivers, which take bus_mutex, so that two transactions can get
+  mixed up on the wire.
+
+Take bus_mutex here as well.  It also excludes the search, which takes it
+for every pass.
+
+Fixes: b02f8bede217 ("W1: split master mutex to avoid deadlocks.")
 Cc: stable <stable@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-2-d2e6bfafb6a4@linuxfoundation.org
+Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-1-d2e6bfafb6a4@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/w1/w1_int.c |    8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/w1/w1.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/w1/w1_int.c
-+++ b/drivers/w1/w1_int.c
-@@ -180,6 +180,13 @@ void __w1_remove_master_device(struct w1
- 	mutex_unlock(&w1_mlock);
+--- a/drivers/w1/w1.c
++++ b/drivers/w1/w1.c
+@@ -121,7 +121,7 @@ static ssize_t rw_write(struct file *fil
+ {
+ 	struct w1_slave *sl = kobj_to_w1_slave(kobj);
  
- 	set_bit(W1_ABORT_SEARCH, &dev->flags);
-+
-+	/*
-+	 * This waits for the callbacks, which take the locks below. One of
-+	 * them wakes the thread up.
-+	 */
-+	w1_destroy_master_attributes(dev);
-+
- 	kthread_stop(dev->thread);
+-	mutex_lock(&sl->master->mutex);
++	mutex_lock(&sl->master->bus_mutex);
+ 	if (w1_reset_select_slave(sl)) {
+ 		count = 0;
+ 		goto out_up;
+@@ -130,7 +130,7 @@ static ssize_t rw_write(struct file *fil
+ 	w1_write_block(sl->master, buf, count);
  
- 	mutex_lock(&dev->mutex);
-@@ -189,7 +196,6 @@ void __w1_remove_master_device(struct w1
- 		w1_slave_detach(sl);
- 		mutex_lock(&dev->list_mutex);
- 	}
--	w1_destroy_master_attributes(dev);
- 	mutex_unlock(&dev->list_mutex);
- 	mutex_unlock(&dev->mutex);
- 	atomic_dec(&dev->refcnt);
+ out_up:
+-	mutex_unlock(&sl->master->mutex);
++	mutex_unlock(&sl->master->bus_mutex);
+ 	return count;
+ }
+ 
+@@ -140,9 +140,9 @@ static ssize_t rw_read(struct file *filp
+ {
+ 	struct w1_slave *sl = kobj_to_w1_slave(kobj);
+ 
+-	mutex_lock(&sl->master->mutex);
++	mutex_lock(&sl->master->bus_mutex);
+ 	w1_read_block(sl->master, buf, count);
+-	mutex_unlock(&sl->master->mutex);
++	mutex_unlock(&sl->master->bus_mutex);
+ 	return count;
+ }
+ 
 
 
