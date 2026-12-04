@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388744;
-	b=qewiEzC5sUhZQouGE3zuJZ1zahbWnBqVOh/o2aisI5ZvXMycDBRldHaJAF3EBCRDQelg
-	 2+Y6bo8lg3XgI+NueTdHtCpUy0Qz0KBSXs5g8KWppHcKjvs5sD0ZIEhfSFaW1CZVgZZYV
-	 x0J5hnYIpk3/fcRyHnyduUigGg1PIxh1H/fiKkO1fRinTX/Mg9017jOAfZNQ5F1nUBnfo
-	 Jkagz41mFQjJgMop0EqTxS+mGYQmii48KBtMBuKJnRHAcyfEqG0L7hlDIoAJghKk5g3EB
-	 iZf1xwr3iZ4wgm0Tvh7roeOWH/c45YbEVSae0lysD7bpec65TzUMPxxHyE4YLZCAaTQ==
+	t=1796388748;
+	b=FQwJGA/zqel4+RRnlO1mFb+Lb6gATA0QkHHgFF1dlzt0RWs5Bwf6PrvK/EynzBcjPcPZ
+	 dbqwlIu+D+dZGFpAFfrUTP0//afMBki60aRfsRkytEdUeSdhLzvif2IOQFU/NGbE4h7Wd
+	 ik1p/nXh/WbTEaoUabSOGJn6x7hA9HyaQIciR8XriZ3eBb1dmQpoJKYNDuWiCdpcOB3Vy
+	 sSARac+r53hS9yM/CRE+DETTUVQKfuIYkYNj3ZrEW/pL9RGU3IFmrOvo0EJPo+BtvM+gx
+	 Z3yBzl0vIg1LqxCMsHqtg9qxt3b31qEK0PDiV9DBKu4SwMWMERkoTunDXIz7NvjN9uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388748;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DWZqpM/Dso5pk2oRSER15DdCaqUrN4apKGzbKQ+ih74=;
-	b=HXwBMCYCF1DkZ9uY1zVUfv3UEGMci36dbXFBsGEXbGz/CDpA1efefWGjP2DkyGDIM1Rd
-	 CwEoJm8dLq2lxPS9VsJZRQZXaw//M4F9R/ctgQSjIKB9UvqtknY7BCZIGVjBcn9xd5Cjb
-	 +7586Z1W0CONlcQ2aSeZDvAYjcLlyPRsrcdPGUD7ox0a6siyj4aNBGUZNuJKNoTmVnVk9
-	 TrHCCos7bAp/6OipjAy9YhIaGAIsI3zuaaYPyZM6/S48IIAX11C7YQozSpwpUS0GCfZy+
-	 gfiNxapR2OpIzigPCMdRFMaG7Eq4AuJeq3kUZsaQ/+2rt30aCcY/KutWWeXIbAi8YYw==
+	bh=gt7iNM+lJJ6bnM662HCYWCVIIJ6JcpUSK0pcdG7Hy/M=;
+	b=ceJcM9dI/ng7pB6y0Ze61/+eNpX8FJix58V/nJ1UVmxY3YPUXvbTBUVY9/6utmGGmWEm
+	 QMAdyWuxv7bNUeH7kjdBTMt5FY/7SBVJK9ua7OUjoNGZP5G9aocBIFkT+ocjI86Lz2nkv
+	 zdxHD077Kdw0N6LPA/dTpzpERjsYqDvmEKrxIQsz7f45RtIiVlFEyHuDIlGGjTcdr1lJC
+	 vq/wLM9s0Th8gEhS2zHZYNP2KPBuXMqnXK3L1n9jK2y6rmklZR7yw17l86GVV1Zu4cDtf
+	 YAkOYxoQFq2Lwpq7GeTqOZr4+89WWV1HWqyiQTE8Q5PlO5Jb8FB3HSGHxy0Z3qtrOsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OaUqnlPc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u5YFVcwq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878EC606A32D;
-	Fri,  4 Dec 2026 12:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E087A606A32C;
+	Fri,  4 Dec 2026 12:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OaUqnlPc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D5B1F000C2;
-	Fri,  4 Dec 2026 12:52:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u5YFVcwq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3D1A1F000C2;
+	Fri,  4 Dec 2026 12:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388744;
-	bh=DWZqpM/Dso5pk2oRSER15DdCaqUrN4apKGzbKQ+ih74=;
+	s=korg; t=1796388747;
+	bh=gt7iNM+lJJ6bnM662HCYWCVIIJ6JcpUSK0pcdG7Hy/M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OaUqnlPcriTS5LAp+QLLGQB7fvRP2EMv/v+Dj+rIzGmEnSmX1gKQ3B8R7COkoiYAi
-	 SDYhHX169XE/J4QJSMWgSUQvtqFdacQn7OXCWDG3DpgIhBVAU2aBSl+vruFJE8aqF9
-	 QthSWWd3vv/xAxHnoh2ffy8hpky4wUuXzxpb/UvY=
+	b=u5YFVcwqAaSd2t6IrZEiWw2Fkgl8KwBZcOLHm0rkXIFYpwvKOrU9xQE0jlU2msZ9R
+	 XBIjooH99X/TUDW060e/QGtaI/tUndGKiAdh8pfn+IQqSemoju/A9+rMuSmRmLo4gH
+	 rLqyvPMfAg+FwaFpWz5eki3CreDorb2KMVWWcJZY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Bryan Tan <bryantan@vmware.com>,
+	Vishnu Dasa <vdasa@vmware.com>,
+	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	"Joel Fernandes (Google)" <joel@joelfernandes.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0737/1059] smb: client: skip NULL channel in __cifs_put_smb_ses()
-Date: Fri,  4 Dec 2026 19:04:28 +0900
-Message-ID: <20261204100703.068880595@linuxfoundation.org>
+Subject: [PATCH 6.1 0738/1059] misc: vmw_vmci: Rename kvfree_rcu() to kvfree_rcu_mightsleep()
+Date: Fri,  4 Dec 2026 19:04:29 +0900
+Message-ID: <20261204100703.095356702@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,54 +71,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
+From: Uladzislau Rezki (Sony) <urezki@gmail.com>
 
-[ Upstream commit 8deaf64a59a263161dfc5128f8398fb3dcba4fac ]
+[ Upstream commit 09b2286af617bc6f9480404b565393628f86037d ]
 
-cifs_chan_skip_or_disable() clears a secondary channel's slot in the
-session (ses->chans[chan_index].server = NULL) without lowering
-chan_count when the server stops supporting multichannel.  When the
-session is later released, __cifs_put_smb_ses() walks every slot up to
-chan_count and calls cifs_put_tcp_session() on it, which dereferences
-the server pointer immediately, so a slot left NULL by the skip path
-makes the release crash with a NULL pointer dereference.
+The kvfree_rcu() macro's single-argument form is deprecated.  Therefore
+switch to the new kvfree_rcu_mightsleep() variant. The goal is to
+avoid accidental use of the single-argument forms, which can introduce
+functionality bugs in atomic contexts and latency bugs in non-atomic
+contexts.
 
-Clearing a slot without lowering chan_count is older than
-cifs_chan_skip_or_disable(): cifs_chan_update_iface() could already do
-the same since commit b54034a73baf9 ("cifs: during reconnect, update
-interface if necessary"), and the release loop has been unguarded
-since then.  Commit 12d1e301bdfd1 ("cifs: do not let
-cifs_chan_update_iface deallocate channels") later removed that
-trigger, but the crash is reachable through it on older kernels.
-
-cifs_decrease_secondary_channels() already guards the same put with
-if (server).  Add the same guard to the release loop so a skipped
-channel slot is left alone.
-
-Fixes: b54034a73baf9 ("cifs: during reconnect, update interface if necessary")
-Cc: stable@vger.kernel.org
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: adapted the hunk to this tree's cifs_put_smb_ses() loop, which is nested one level deeper and uses a cached chan_count, so the NULL-check guard sits at different indentation and context. ]
+Cc: Bryan Tan <bryantan@vmware.com>
+Cc: Vishnu Dasa <vdasa@vmware.com>
+Reviewed-by: Vishnu Dasa <vdasa@vmware.com>
+Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+Signed-off-by: Joel Fernandes (Google) <joel@joelfernandes.org>
+Stable-dep-of: 824a27d391cf ("misc: vmw_vmci: wait for callbacks in event unsubscribe")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/connect.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/misc/vmw_vmci/vmci_context.c | 2 +-
+ drivers/misc/vmw_vmci/vmci_event.c   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index df8634228cbad..8d2a586f9631c 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -2103,7 +2103,8 @@ void cifs_put_smb_ses(struct cifs_ses *ses)
- 				kref_put(&ses->chans[i].iface->refcount, release_iface);
- 				ses->chans[i].iface = NULL;
- 			}
--			cifs_put_tcp_session(ses->chans[i].server, 0);
-+			if (ses->chans[i].server)
-+				cifs_put_tcp_session(ses->chans[i].server, 0);
- 			ses->chans[i].server = NULL;
- 		}
- 	}
+diff --git a/drivers/misc/vmw_vmci/vmci_context.c b/drivers/misc/vmw_vmci/vmci_context.c
+index 172696abce31b..f22b44827e929 100644
+--- a/drivers/misc/vmw_vmci/vmci_context.c
++++ b/drivers/misc/vmw_vmci/vmci_context.c
+@@ -687,7 +687,7 @@ int vmci_ctx_remove_notification(u32 context_id, u32 remote_cid)
+ 	spin_unlock(&context->lock);
+ 
+ 	if (notifier)
+-		kvfree_rcu(notifier);
++		kvfree_rcu_mightsleep(notifier);
+ 
+ 	vmci_ctx_put(context);
+ 
+diff --git a/drivers/misc/vmw_vmci/vmci_event.c b/drivers/misc/vmw_vmci/vmci_event.c
+index 5c35874671783..89ab9f05b88c5 100644
+--- a/drivers/misc/vmw_vmci/vmci_event.c
++++ b/drivers/misc/vmw_vmci/vmci_event.c
+@@ -213,7 +213,7 @@ int vmci_event_unsubscribe(u32 sub_id)
+ 	if (!s)
+ 		return VMCI_ERROR_NOT_FOUND;
+ 
+-	kvfree_rcu(s);
++	kvfree_rcu_mightsleep(s);
+ 
+ 	return VMCI_SUCCESS;
+ }
 -- 
 2.53.0
 
