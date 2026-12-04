@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388096;
-	b=3ibmeDKvcTIRQ48+l3gu2T1P+J6D0N6D4IwoK1vd+JJyDgPLMW6W6it27ut2775a9Fvr
-	 gxKxGWhDCr1k22dTK6Rez6bjPVFLLlsvwXnFXyBfvu77q3hu8vfu2bgK6ScgP8jUC6fqP
-	 lD7jeaAm5vkspXSWGIWZajqQ3TfRpxEtY0ZlzdhUvOZgrm481wYiy9W/0oujYiTRccSLP
-	 lGl1fSG1beqmS+wKMlviyrxNF3JdrJWkOK4s91QotxFUCjKGkzSOlr9TSOXcLXXDHLm/1
-	 oYSysLt5YdqmT2ERxVIrH6V4rgks30CeP5nHlH/aGhqUc0xVsDOPhz64uaSFakf7oAw==
+	t=1796388099;
+	b=hcRDfB19NGFZXAY5CYT02J5W86lKycSFQzLl5WFpXPuF1LQpQNDCoob0bi4VRsFxP3IY
+	 fKYkYhyttIZZPcwHv+iLOfvQb5QrpG1R2EzaEKfm9mxHtWtS8wVjpm6R+J9XMSYvukmc1
+	 fx3Rril6VJHfustv2BscSJu9QQ8+sqo18gtZpryPJv+tSMm7wJ0c16VKklGkIO51r+bJd
+	 pRm4rZI3bpUXHsyMLfbmIu0rwDiR4Jm8kYgIO6rmaSgwLUUBs847nmrNluUACgH874tE5
+	 qbbHvxCEF3bJkqlrWrXZp3x8wrBGXeBuT6Y86gxZgyPNwjawaP/nEgKXHsVs97YbbtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388099;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uLDOxF/XOpKHeP6Obki38eC5zK/jJ3SPjLqGv7ivhx4=;
-	b=kq5teH9+smliAFggctUmA+eoIP/oCILGJQAWUBwBM2g7MoXpYz4MySRe/okMWtOvohKc
-	 26gxi1YcRuv7MUUGsFAy7GNPZ33tkesr+KX9Og9xL5v6Yuh35U+1G3IburgwdIOX/MPB4
-	 MlXP+QyBOfFcVHalniR8m33/0QG3k/ZP60ZGC3r92h1b+Dyt0Aqp7nphc0KKvWbtXdZvH
-	 sN17Av4wRsWtqz6P7Zz09PeIm+5djqehf4MAmFNvlPRwn2fHa0sbXZujYW1vzYFFDN5Sx
-	 1d5gJx+oJ+tTtW7j40zf3pebbcfy3kBPyf+N6DHSSY1oaee21jl71xFIorrOpWMDXYw==
+	bh=/8h5n61mkMs+3r2jrNRfMmBqHnRm7xIVOz/PKzfk+Dk=;
+	b=X4joWg/GYO0A+lfa/QskA4nSkpoQJreZBk27gxlvbwLL2Sz0b5v3s8L6gQlQg7YRddwi
+	 24CfHzLWMLK4fOrK7jYyJhwVHoKQQbb4GqkYx+jEWegDF9PyOui+a45tzxyaIPdYAwY2n
+	 pUPhuJUSEu2LqmcCfRt28zcEBs3Va4KvDzZH77mNSEdYtNzyX2kmSjUxIoixQnJekDMVn
+	 ndcbm022UJlJwLeWlQiSk/BGrgnxLKVZh8aoVGoOuKf6dL5SiEPF94dsgmfOFMS92QSiP
+	 FqvgGzgvUZFnjEJih2jdjoTdcyID/ttyPYr71M6nLnOAehfLbh7HHf6FNo/9ixYEOkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tcSkxIUd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wSUAsHPg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45E3606A32C;
-	Fri,  4 Dec 2026 12:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C52A606A322;
+	Fri,  4 Dec 2026 12:41:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tcSkxIUd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25A21F000CE;
-	Fri,  4 Dec 2026 12:41:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wSUAsHPg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC1281F000CE;
+	Fri,  4 Dec 2026 12:41:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388096;
-	bh=uLDOxF/XOpKHeP6Obki38eC5zK/jJ3SPjLqGv7ivhx4=;
+	s=korg; t=1796388099;
+	bh=/8h5n61mkMs+3r2jrNRfMmBqHnRm7xIVOz/PKzfk+Dk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tcSkxIUdaBKwX3yKjXeWT2Y5HbQGItmvH/FtF3ahv1RO5UmkLvYM9fxTKbkZlIS+g
-	 BFI6IiBuxYWwcR/Iej4fWfdznDpvTnrSRnOW8AdVjzA2HTYw1jIZdrRQ5v7PmeUB+N
-	 K3Kpa8396uNDHYauPVCPE5dHjoCxeESYp+knRjEc=
+	b=wSUAsHPg54ClPHDDBVq7n1Pk9dX1oqTiyLhXuH/YFXd7jo+WbFgsR+7XWYPu6Tsdp
+	 A06sTEnziVWkibSdCunkXB0ERUfgqjz/pI5kBSswDS5C9HmXC8iEPzHrCUs8lAyb5r
+	 l7AXeIHPpEJKK/aYe6E+UdoisCLsFcKFG1Ri59BQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Josef Bacik <josef@toxicpanda.com>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Zi Yan <ziy@nvidia.com>,
 	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Subject: [PATCH 6.1 0481/1059] mm/memory_hotplug: resize zones under their seqlock
-Date: Fri,  4 Dec 2026 19:00:12 +0900
-Message-ID: <20261204100656.704914801@linuxfoundation.org>
+Subject: [PATCH 6.1 0482/1059] mm/page_alloc: keep the pagesets of an empty zone
+Date: Fri,  4 Dec 2026 19:00:13 +0900
+Message-ID: <20261204100656.730010098@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,113 +73,102 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 58e81bb7de5aac8ec5e4aa21d401e7dafbd4058b upstream.
+commit 7bfcf81b1cb469bc016fa8e07939c0924b9ff8db upstream.
 
-With CONFIG_DEBUG_VM the page allocator checks that a page which is
-freed, split or allocated lies within its zone. The check reads
-zone->zone_start_pfn and zone->spanned_pages under zone->span_seqlock, as
-memory hotplug can change the two at any time.
+When the last memory of a zone goes offline, zone_pcp_reset() frees
+zone->per_cpu_pageset and zone->per_cpu_zonestats. Nothing waits for those
+who found the zone populated and still use the two pointers. They take
+neither the memory hotplug lock nor any other lock which offline_pages()
+holds, and some of them can sleep:
 
-Commit 27cacaad16c5 ("mm,memory_hotplug: drop unneeded locking") removed
-the write side, since all resizing is serialized by the hotplug lock. That
-leaves the reader without protection. When memory below the start of a
-zone goes online, the start is lowered first and the size is raised
-afterwards. When the lowest memory of a zone goes offline, the size is
-reduced first. In between, the zone seems to end before its last pages. If
-one of them goes through the allocator at that moment, it is reported as
-being outside of the zone triggers VM_BUG_ON_PAGE().
+  CPU0 vmstat_update()                CPU1 offline_pages()
+  refresh_cpu_vm_stats()
+    for_each_populated_zone(zone)
+      pcp = zone->per_cpu_pageset
+      cond_resched()
+                                      adjust_present_page_count()
+                                      zone_pcp_reset(zone)
+                                        free_percpu(zone->per_cpu_pageset)
+      decay_pcp_high(zone, pcp)
+      __this_cpu_write(pcp->expire, 0)
 
-Write the two fields in a write section of the seqlock. Interrupts are
-disabled as pages are freed from interrupts, too, and the reader would
-wait for the writer which it has interrupted.
+The same goes for drain_all_pages(NULL), which takes pcp->lock, for
+zone_pcp_update(), show_free_areas() and the readers and writers of the
+zonestats. If the per-cpu memory has got a new owner in the meantime, it
+is corrupted.
 
-Fixes: 27cacaad16c5 ("mm,memory_hotplug: drop unneeded locking")
+The pagesets are only freed because setup_zone_pageset() would otherwise
+leak them when the zone gets memory again. Keep them instead and let
+setup_zone_pageset() and zone_pcp_init() use them again, like it is done
+with pgdat->per_cpu_nodestats. Their lists are empty, and their limits
+have been calculated for a zone without memory by the
+init_per_zone_wmark_min() of offline_pages(), which is what
+setup_zone_pageset() would come up with as well.
+
+Fixes: 340175b7d14d ("mm/hotplug: free zone->pageset when a zone becomes empty")
 Cc: stable@vger.kernel.org
 Assisted-by: LLM
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261103-pgalloc-ai-hotfixes-v2-4-e0d2890ab74f@kernel.org
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Link: https://patch.msgid.link/20261101021340.2251928-3-gourry@gourry.net
+Reviewed-by: Zi Yan <ziy@nvidia.com>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/memory_hotplug.c |   44 ++++++++++++++++++++++++++++----------------
- 1 file changed, 28 insertions(+), 16 deletions(-)
+ mm/page_alloc.c |   20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -389,6 +389,22 @@ static unsigned long find_biggest_sectio
- 	return 0;
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -7233,6 +7233,10 @@ void __meminit setup_zone_pageset(struct
+ {
+ 	int cpu;
+ 
++	/* The zone has been populated before, see zone_pcp_reset(). */
++	if (zone->per_cpu_pageset != &boot_pageset)
++		return;
++
+ 	/* Size may be 0 on !SMP && !NUMA */
+ 	if (sizeof(struct per_cpu_zonestat) > 0)
+ 		zone->per_cpu_zonestats = alloc_percpu(struct per_cpu_zonestat);
+@@ -7295,6 +7299,10 @@ void __init setup_per_cpu_pageset(void)
+ 
+ static __meminit void zone_pcp_init(struct zone *zone)
+ {
++	/* This initialization only needs to be done once */
++	if (zone->per_cpu_pageset)
++		return;
++
+ 	/*
+ 	 * per cpu subsystem is not up at this point. The following code
+ 	 * relies on the ability of the linker to provide the
+@@ -9540,6 +9548,12 @@ void zone_pcp_enable(struct zone *zone)
+ 	mutex_unlock(&pcp_batch_high_lock);
  }
  
 +/*
-+ * The page allocator checks pages against the span of their zone while the
-+ * zone is resized, see page_outside_zone_boundaries(). It must not see the
-+ * new value of one field together with the old value of the other one.
++ * The zone has become empty. Its pagesets and zonestats are not freed: nothing
++ * keeps somebody who found the zone populated, such as refresh_cpu_vm_stats()
++ * or drain_all_pages(), from still using them. They are used again when the
++ * zone gets memory again.
 + */
-+static void zone_set_span(struct zone *zone, unsigned long start_pfn,
-+			  unsigned long spanned_pages)
-+{
-+	unsigned long flags;
-+
-+	write_seqlock_irqsave(&zone->span_seqlock, flags);
-+	zone->zone_start_pfn = start_pfn;
-+	zone->spanned_pages = spanned_pages;
-+	write_sequnlock_irqrestore(&zone->span_seqlock, flags);
-+}
-+
- static void shrink_zone_span(struct zone *zone, unsigned long start_pfn,
- 			     unsigned long end_pfn)
+ void zone_pcp_reset(struct zone *zone)
  {
-@@ -404,13 +420,10 @@ static void shrink_zone_span(struct zone
- 		 */
- 		pfn = find_smallest_section_pfn(nid, zone, end_pfn,
- 						zone_end_pfn(zone));
--		if (pfn) {
--			zone->spanned_pages = zone_end_pfn(zone) - pfn;
--			zone->zone_start_pfn = pfn;
--		} else {
--			zone->zone_start_pfn = 0;
--			zone->spanned_pages = 0;
+ 	int cpu;
+@@ -9550,12 +9564,6 @@ void zone_pcp_reset(struct zone *zone)
+ 			pzstats = per_cpu_ptr(zone->per_cpu_zonestats, cpu);
+ 			drain_zonestat(zone, pzstats);
+ 		}
+-		free_percpu(zone->per_cpu_pageset);
+-		zone->per_cpu_pageset = &boot_pageset;
+-		if (zone->per_cpu_zonestats != &boot_zonestats) {
+-			free_percpu(zone->per_cpu_zonestats);
+-			zone->per_cpu_zonestats = &boot_zonestats;
 -		}
-+		if (pfn)
-+			zone_set_span(zone, pfn, zone_end_pfn(zone) - pfn);
-+		else
-+			zone_set_span(zone, 0, 0);
- 	} else if (zone_end_pfn(zone) == end_pfn) {
- 		/*
- 		 * If the section is biggest section in the zone, it need
-@@ -421,11 +434,10 @@ static void shrink_zone_span(struct zone
- 		pfn = find_biggest_section_pfn(nid, zone, zone->zone_start_pfn,
- 					       start_pfn);
- 		if (pfn)
--			zone->spanned_pages = pfn - zone->zone_start_pfn + 1;
--		else {
--			zone->zone_start_pfn = 0;
--			zone->spanned_pages = 0;
--		}
-+			zone_set_span(zone, zone->zone_start_pfn,
-+				      pfn - zone->zone_start_pfn + 1);
-+		else
-+			zone_set_span(zone, 0, 0);
  	}
  }
  
-@@ -642,12 +654,12 @@ static void node_states_set_node(int nod
- static void __meminit resize_zone_range(struct zone *zone, unsigned long start_pfn,
- 		unsigned long nr_pages)
- {
--	unsigned long old_end_pfn = zone_end_pfn(zone);
-+	unsigned long end_pfn = max(start_pfn + nr_pages, zone_end_pfn(zone));
- 
--	if (zone_is_empty(zone) || start_pfn < zone->zone_start_pfn)
--		zone->zone_start_pfn = start_pfn;
-+	if (!zone_is_empty(zone) && start_pfn > zone->zone_start_pfn)
-+		start_pfn = zone->zone_start_pfn;
- 
--	zone->spanned_pages = max(start_pfn + nr_pages, old_end_pfn) - zone->zone_start_pfn;
-+	zone_set_span(zone, start_pfn, end_pfn - start_pfn);
- }
- 
- static void __meminit resize_pgdat_range(struct pglist_data *pgdat, unsigned long start_pfn,
 
 
