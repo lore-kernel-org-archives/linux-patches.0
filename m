@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388115;
-	b=ls2letCkf/RUdgaxupZzmvloMD9v7RSBn+VyLP6ZqrjSSyOtI46zeBDTqJVkJlIWvKnr
-	 PCw0Imy7xwYMVCsLb5iOIrE/IQmLfUHxICZKVJBlptHySUCRCYKPHIgPkoG+DRfFn9Qzp
-	 tSBt4Ae7gyBAK4tNysyQdzRjIYWXH9f5eMDGt7/OFZd+fZXQpGHI55z0T/wqpwu/3Xx/J
-	 fVfZpi4iDGcaZVLwpbwEHNDKbwXAyFHDeEwOLtxWn3hxfkxTLlrWfGGdK8lB9j6qRzhwu
-	 hYg6XAxepvXBJOwIBQNxdxMlKGe28UnYSWygVL0vykzrADOMu49PcKY6hpOelo/AvOA==
+	t=1796388117;
+	b=2UHknTIN+CBr+Nv83jeaXtEj6+Wb3x+CWNokRCFxQNu3R6KV1PJsVF/+QErDgcGxj5Ev
+	 bbd4PiHXUgyxsiX6iP5xVC1rsebmbFDCaIDKkTwiTbQhJkbTPUXq71oJ/6XxjlpDBV5EE
+	 h7kj2mNzkODyGdexQzqiUEEI6i69LcXxlvMOg5t6nLO7eaVqB5dWJ+KSY3upPRxPJsKw5
+	 dKuqzO1ZZ8nAgaFepX8JIs6+kwAi9IS9BLBUNJsbv80mgjBLO6mDHBVYONuvdP0FLqHW9
+	 r9ugOf48rFXPRnQvkhOjLxybeKK/waJvhm6PxRaMEtoJjqb6QU5t2zAR1ul5zRG/pBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388117;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4zhNEAoaxllaCDyrvOREze4+tnBih++v2xsVkcPO+FA=;
-	b=AvxA18LlaA+M0jYne5gVgGuMiN1VsV2hMmD8DtWEBhfBVhxhky2mcsh3mG01myxzOPs8
-	 EgY6eiuWiHP9F9VtwbU0W5S3af9Sap6pz0kbpwdz2vZ2XS2KGBzNYWrVllLzAvjG6iIv0
-	 HCbfaFY4/6MIqHDh94TIDvxD5jz0KnTVeJB7vXzf9XvfiWlhYAQw3HUNBItoQ3SoDLfkr
-	 7DGwIa4c3cwAlmLpT05s0EK9zu8HqoqrvSK6kaLGciQLtBlsy0ZBqgP5nXLhc4koEHGdY
-	 0dB77ak4IjMW1qJGM1PqWCDqLX4lysuGRGqqg5bcsqStuyTfM+uy9QSCELZ26aBCiTw==
+	bh=uNJM2lCfSDZDzGAWlsp0Ns+eJPl7msePht4FBXjqC4E=;
+	b=POE5swfTBEtRftXcgVFt1mZm4FUDp+VbMxNy3remkYNcNQiX9WsY6GsPRBaJPoqCMndx
+	 swXvPyJJtqhCceGNg/esFLZx727K0DywwH0dueZ/FVvZ3NigNTQYWpcHcThcdK8wIX9Nk
+	 TdWZ17d5MOjIEwmqpOijXMUNQu4tg67rHy2synS+ijRRKrEpkIN8Ir19+FYWJrnSWlUYp
+	 Sro7o4yAdyaFxK82o7iYcCnqb6Dy2YEzACg6QS0PmYmBFy6Zxo1Er5cqMJsc8BFevV4mt
+	 bREBJdv2DcgBPlErVFpn7uLAc79gHfYMRMGA9K/8qWVS5r6koP81w6HsE+SaPYAkL+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CRQPjywY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CJfFfQR7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFD0606A322;
-	Fri,  4 Dec 2026 12:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8A0606A32F;
+	Fri,  4 Dec 2026 12:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CRQPjywY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7C41F000CE;
-	Fri,  4 Dec 2026 12:41:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CJfFfQR7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D221F000C2;
+	Fri,  4 Dec 2026 12:41:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388114;
-	bh=4zhNEAoaxllaCDyrvOREze4+tnBih++v2xsVkcPO+FA=;
+	s=korg; t=1796388117;
+	bh=uNJM2lCfSDZDzGAWlsp0Ns+eJPl7msePht4FBXjqC4E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CRQPjywYL1y+RucUNO8S48P+B5IiWt9WT3rlG4IVI09aYMrB7urZAyBhHNKG5o58T
-	 hcTRuya8dG+MHzPZeNNsAsmMsb1whljAHq13qToSaVdvj1+K3IGqPq/d3UtoPY5jUx
-	 5cFp+1ewpWNR/MvJgUbu7tCiCoDRhaqEYCxc6caI=
+	b=CJfFfQR7BV3kI6CNuEvXiBf2qzmxKUw/stP2W+hc2CW0c/pi97ykoiErODp/YcGZl
+	 P+9X+Aw19qG8AWTt1Ex/F4lALIanI2iDF0Hg9Owyqgcs4vy/EReyv8foMw6LqMXW7q
+	 96tyTuB/MMejW9kea3f1pChaunHusBBmLzspSRdY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0452/1059] blk-mq: exit the hctxs of a queue under tag_list_lock
-Date: Fri,  4 Dec 2026 18:59:43 +0900
-Message-ID: <20261204100655.999021231@linuxfoundation.org>
+	stable@kernel.org,
+	Kyle Zeng <kylebot@openai.com>,
+	Allison Henderson <achender@kernel.org>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Subject: [PATCH 6.1 0488/1059] net/rds: Do not unpin a page after a failed atomic pin
+Date: Fri,  4 Dec 2026 19:00:19 +0900
+Message-ID: <20261204100656.880317648@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,72 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 89a2381482d8ff8e4fe0b7d32797bb4f77503b89 ]
+commit 8d5ce4751fad9499ea408163af7f410f18a85782 upstream.
 
-blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue
-on set->tag_list under tag_list_lock. blk_mq_exit_queue() exits its
-hctxs without the lock and only then takes the queue off the list, so an
-update running at the same time exits them again and sets up new ones
-that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock,
-disk_release() of a never added disk and blk_mq_destroy_queue() are not,
-and nvme_alloc_ns() drops such a disk when it finds the queues frozen by
-a reset.
+rds_cmsg_atomic() assumes that a non-NULL output from rds_pin_pages()
+represents a pin that it owns. However, pin_user_pages_fast() can roll
+back a fast-GUP pin after racing fork() and then fail in the slow path,
+for example after a concurrent mprotect(PROT_NONE). The output slot can
+still contain the already-unpinned page.
 
-Hold tag_list_lock for both steps.
+The common error path calls unpin_user_page() on that stale pointer.
+This can consume another subsystem's pin and allow the page to be freed
+while it is still in use. A local unprivileged reproducer triggers a
+KASAN use-after-free write through an io_uring registered buffer.
 
-Fixes: 630ef623ed26 ("blk-mq: Swap two calls in blk_mq_exit_queue()")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261028164415.1262013-38-axboe@kernel.dk
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Adapted the context to the older tree's plain list_del() and trailing INIT_LIST_HEAD() in blk_mq_del_queue_tag_set(), which has no RCU conversion. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Clear page when rds_pin_pages() does not return one. The error path
+continues to release the page on errors after a successful pin, and
+successful requests retain their existing ownership and behavior. All
+four RDS atomic ancillary operations share this path.
+
+The issue was found by an LLM.
+
+Fixes: 15133f6e67d8 ("RDS: Implement atomic operations")
+Cc: stable@kernel.org
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Reviewed-by: Allison Henderson <achender@kernel.org>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- block/blk-mq.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ net/rds/rdma.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index a918e1188f233..933ce75f4b965 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -4057,7 +4057,8 @@ static void blk_mq_del_queue_tag_set(struct request_queue *q)
- {
- 	struct blk_mq_tag_set *set = q->tag_set;
- 
--	mutex_lock(&set->tag_list_lock);
-+	lockdep_assert_held(&set->tag_list_lock);
-+
- 	list_del(&q->tag_set_list);
- 	if (list_is_singular(&set->tag_list)) {
- 		/* just transitioned to unshared */
-@@ -4065,7 +4066,6 @@ static void blk_mq_del_queue_tag_set(struct request_queue *q)
- 		/* update existing queue */
- 		blk_mq_update_tag_set_shared(set, false);
+--- a/net/rds/rdma.c
++++ b/net/rds/rdma.c
+@@ -960,8 +960,11 @@ int rds_cmsg_atomic(struct rds_sock *rs,
  	}
--	mutex_unlock(&set->tag_list_lock);
- 	INIT_LIST_HEAD(&q->tag_set_list);
- }
  
-@@ -4395,10 +4395,16 @@ void blk_mq_exit_queue(struct request_queue *q)
- {
- 	struct blk_mq_tag_set *set = q->tag_set;
+ 	ret = rds_pin_pages(args->local_addr, 1, &page, 1);
+-	if (ret != 1)
++	if (ret != 1) {
++		/* A failed pin can leave a stale page pointer. */
++		page = NULL;
+ 		goto err;
++	}
+ 	ret = 0;
  
-+	/*
-+	 * As long as the queue is on set->tag_list, its hctxs belong to
-+	 * blk_mq_update_nr_hw_queues() as well, which exits and replaces them.
-+	 */
-+	mutex_lock(&set->tag_list_lock);
- 	/* Checks hctx->flags & BLK_MQ_F_TAG_QUEUE_SHARED. */
- 	blk_mq_exit_hw_queues(q, set, set->nr_hw_queues);
- 	/* May clear BLK_MQ_F_TAG_QUEUE_SHARED in hctx->flags. */
- 	blk_mq_del_queue_tag_set(q);
-+	mutex_unlock(&set->tag_list_lock);
- }
- 
- static int __blk_mq_alloc_rq_maps(struct blk_mq_tag_set *set)
--- 
-2.53.0
-
+ 	sg_set_page(rm->atomic.op_sg, page, 8, offset_in_page(args->local_addr));
 
 
