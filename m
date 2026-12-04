@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380736;
-	b=LdjLcRySyAnqKTLN1FRn14oFGC03XSwUV1NPkmUq22LSNRAqaQqTzR4SYBYmd5p2T6dP
-	 sx+ZnuEzuXuTNFyVUjjPFWydiSwisWlQB1oj6V4wO8IoGQtOVDURBG25bb+V1BRErTC8i
-	 bsqKATuip6x8jRFMlP74hFKd2NLMmwHBcKdGqfFSTY1UofMMLe/v+y+kipKnK+TFg76hN
-	 p8WI6AxDMv4n4FklD01ezdX2+/OB7XamlNSBnBkwbGZvdaaIzpn3NY//8C1BJVuecw3Kz
-	 OU41E8EJ4+2LDoqPg0iT7QiUKkDZLu32qshtpc7gZs4twqhWcpzSGKgISQpBWmzM52w==
+	t=1796380738;
+	b=yYP8kaxBQ+Pq77XLqDHdwYrcp60bS5aybH+7yxxUBq2XIYkfTfmc14lJkbOIujeI8/nj
+	 TqOxUOplVx2c2C6bqyh5LeaJzQfDYNvYRC5wc5l5I3PUw9eVG3z0QRc3Lyag1a9ij7pEL
+	 sRwfE0V2yddAcmUwcxqorFHd7nav1CyLWdkB1RrwaNNocYA+J0Up12kks9MZoYNpjAxvO
+	 DIId7Oihexp7U0CEJ8uWDnund0Uo0YwwbjEej2nB+9iK2du0uNPcqX72BYqSp+V8UlKI2
+	 vCmHr6uhua9wodYHYjSFGmBL+ueZ99OOsS89SGmsmK+1KzvnZCIEzObBOevSur3LTfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380738;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sCbclxBTUYg33Mm8BSjlvpwjEfxY7oLs1ce2JETiSJk=;
-	b=L5HcT5oEKj6HPtPySIyWRQ7UT0a8DJb57kTgyndBA6kGssNLt+VAJCALI0Qs78M1BpqQ
-	 i+D+iB0xsPig8n3YknPlN6XRpoBxXXrJnYnJMicsxgUvjzIUrLJNcZ87k8Psbxd93bZjz
-	 /xpXtR3DexypBLHfXf4FCK9RYy9RpvjPobbF1lcKvV1/gkqKdZ2zR0VhrlHanS/ZZCyFt
-	 XeuXgtH1sSiUO3X1qFqW/arqEj8QUhuwpW7zlHjpd6rE8cnfAUtLWwPlAX6F8gyrHV8E8
-	 McAMbp69wChRhfFIvAPJPPbzVzV3s0JyzKtIfEi/Ti7/Qk7RoqM8h8e65Qz5QgmsNRw==
+	bh=7ab64J1Lokz1ll+LOEKbVwuOgkX1W6pnFdNNt3DNxLo=;
+	b=LCmmKyaOu7TWLUg1ee1INsGVT8uT7WwtrEwKLhpgfaHtXxj/z0s7E4LjHF5ZUx8gVgPN
+	 7PdaL45TBfq9RoJnbootqkEfmx/Ro+WkkI56Ll/nRJi4xu/qAI9dtfbvIkIOAk9v9eirk
+	 TEqRZVp1f0ra5bezWoS17m1zcUZUYvYcgzRixjIdWHBSXOkdHIK2P120YghlyWFVmdmUT
+	 6yWN/z5ucIyglIdU0TVsb1TEebnfx4lD1bCYg6Mo6xLrUSGWm4uhR+m+ZgN09W3F85fD5
+	 H0EA+8JBARrjxZ3+iRwqY9Vyz7WvnwjBic+c7SuRot1YTry1Un8wZdwu3pUDADHPe8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aPm5PYgQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r9WjdSJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3B2606A322;
-	Fri,  4 Dec 2026 10:38:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E28E606A332;
+	Fri,  4 Dec 2026 10:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aPm5PYgQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E15C1F000CE;
-	Fri,  4 Dec 2026 10:38:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r9WjdSJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F1F1F000CE;
+	Fri,  4 Dec 2026 10:38:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380736;
-	bh=sCbclxBTUYg33Mm8BSjlvpwjEfxY7oLs1ce2JETiSJk=;
+	s=korg; t=1796380738;
+	bh=7ab64J1Lokz1ll+LOEKbVwuOgkX1W6pnFdNNt3DNxLo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aPm5PYgQus22Lh7qMIvUEkJQ0LIlGyCn5o3EaMTZoOWCfiq2Gj7JNs86WMZGEzUwB
-	 jFFKlqW27lmw28gHozeWMG6weeXfh4KD4L+lD+IJNx1nCN9fj8zByaY3ju3w3fTPPs
-	 ZWsgb8k3giT2aa0NimRbml9uSvjHArh6Xmzt8L/w=
+	b=r9WjdSJmG0xIRI8Z6NkKsBf2ndvyMR2ycjOJgH4oanV+S9njnczAofn/HIefkiBLa
+	 D3KJxSm286HDe2/QK/i4RRI9SmiIJpyIvAKC782VlghWWqi84+GPhZQAglou+eDR7M
+	 qNUXNfj+5tcVV1SwnJr5uL9/cnHmC/zesftp3z7o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joe Finzel <joe@sudmix.de>,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 7.3 352/742] drm/nouveau/gsp: only handle GSP interrupts routed to the host
-Date: Fri,  4 Dec 2026 19:03:36 +0900
-Message-ID: <20261204100644.422941912@linuxfoundation.org>
+	Apurv Mishra <Apurv.Mishra@amd.com>,
+	Philip Yang <Philip.Yang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 396/742] drm/amdkfd: Dont reuse a VRAM page that is still referenced
+Date: Fri,  4 Dec 2026 19:04:20 +0900
+Message-ID: <20261204100645.612768770@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,95 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joe Finzel <joe@sudmix.de>
+From: Apurv Mishra <Apurv.Mishra@amd.com>
 
-commit 54d3ff1b5ac08d0e28029b93a1719ddd9ff670a4 upstream.
+commit 8cd5429d429eced2441173b3306f7e137a4dc31f upstream.
 
-The GSP's interrupt handler takes every pending interrupt the RISC-V
-IRQMASK enables as its own, without looking at IRQDEST, which says
-whether an interrupt goes to the host or to the GSP itself. One that
-belongs to GSP-RM, pending when the host's handler runs for the message
-queue, is reported as unknown, cleared and masked off with IRQMCLR,
-taking it away from the firmware:
+In svm_migrate_copy_to_vram(), skip VRAM pages with a non-zero refcount
+and leave those pages in system memory for this migration.
 
-  nouveau 0000:01:00.0: gsp: intr 00040000
+When an svm_bo is reused, a VRAM page can still be held by an in-flight
+CPU fault (do_swap_page -> svm_migrate_to_ram). Migrating to VRAM then
+re-initializes the page via zone_device_page_init(), resetting its
+refcount. The fault's late put_page() frees the page mid-migration, so
+migrate_vma_finalize() never restores that PTE. It is left pointing at a
+freed system page and hmm_range_fault() hits BUG_ON in
+pfn_swap_entry_to_page() (swapops.h).
 
-NVIDIA's driver reads the interrupts routed to the host as
-IRQSTAT & IRQMASK & IRQDEST (kflcnRiscvReadIntrStatus_TU102() and
-_GA102()). Do the same, with IRQDEST from NVIDIA's register headers
-next to IRQMASK on each falcon.
-
-Seen once in a few boots on an RTX 3070 Ti (GA104, GSP-RM 570.144),
-before the login prompt. There IRQMASK reads 0x01049042 and IRQDEST
-0x01000040: 0x00040000 is enabled but routed to the GSP.
-
-Fixes: 830531e94712 ("drm/nouveau/gsp/r535: add interrupt handling")
+Signed-off-by: Apurv Mishra <Apurv.Mishra@amd.com>
+Reviewed-by: Philip Yang <Philip.Yang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 1f19aa7acacbce35584dd8f75a30880096fda6a4)
 Cc: stable@vger.kernel.org
-Signed-off-by: Joe Finzel <joe@sudmix.de>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20261023-nouveau-gsp-irqdest-v1-1-5dd6131faa14@sudmix.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h  |    1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c       |    1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c       |    1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c |    4 +++-
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c       |    1 +
- 5 files changed, 7 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_migrate.c |   20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
---- a/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
-@@ -63,6 +63,7 @@ struct nvkm_falcon_func {
- 	int (*select)(struct nvkm_falcon *);
- 	u32 addr2;
- 	u32 riscv_irqmask;
-+	u32 riscv_irqdest;
- 	bool reset_pmc;
- 	int (*reset_eng)(struct nvkm_falcon *);
- 	int (*reset_prep)(struct nvkm_falcon *);
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
-@@ -27,6 +27,7 @@ ga100_gsp_flcn = {
- 	.enable = gm200_flcn_enable,
- 	.addr2 = 0x1000,
- 	.riscv_irqmask = 0x2b4,
-+	.riscv_irqdest = 0x2b8,
- 	.reset_eng = gp102_flcn_reset_eng,
- 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
- 	.bind_inst = gm200_flcn_bind_inst,
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
-@@ -140,6 +140,7 @@ ga102_gsp_flcn = {
- 	.select = ga102_flcn_select,
- 	.addr2 = 0x1000,
- 	.riscv_irqmask = 0x528,
-+	.riscv_irqdest = 0x52c,
- 	.reset_eng = gp102_flcn_reset_eng,
- 	.reset_prep = ga102_flcn_reset_prep,
- 	.reset_wait_mem_scrubbing = ga102_flcn_reset_wait_mem_scrubbing,
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
-@@ -64,7 +64,9 @@ r535_gsp_intr(struct nvkm_inth *inth)
- 	u32 intr = nvkm_falcon_rd32(&gsp->falcon, 0x0008);
- 	u32 inte = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
- 						  gsp->falcon.func->riscv_irqmask);
--	u32 stat = intr & inte;
-+	u32 dest = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
-+						  gsp->falcon.func->riscv_irqdest);
-+	u32 stat = intr & inte & dest;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
+@@ -295,16 +295,26 @@ svm_migrate_copy_to_vram(struct kfd_node
+ 	amdgpu_res_first(prange->ttm_res, ttm_res_offset,
+ 			 npages << PAGE_SHIFT, &cursor);
+ 	for (i = j = 0; (i < npages) && (mpages < migrate->cpages); i++) {
+-		struct page *spage;
++		struct page *spage = migrate_pfn_to_page(migrate->src[i]);
  
- 	if (!stat) {
- 		nvkm_debug(subdev, "inte %08x %08x\n", intr, inte);
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
-@@ -420,6 +420,7 @@ tu102_gsp_flcn = {
- 	.enable = gm200_flcn_enable,
- 	.addr2 = 0x1000,
- 	.riscv_irqmask = 0x2b4,
-+	.riscv_irqdest = 0x2b8,
- 	.reset_eng = gp102_flcn_reset_eng,
- 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
- 	.bind_inst = gm200_flcn_bind_inst,
+ 		if (migrate->src[i] & MIGRATE_PFN_MIGRATE) {
+ 			dst[i] = cursor.start + (j << PAGE_SHIFT);
+ 			migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
+-			svm_migrate_get_vram_page(prange, migrate->dst[i]);
+-			migrate->dst[i] = migrate_pfn(migrate->dst[i]);
+-			mpages++;
++			/*
++			 * A reused svm_bo page may still be held by a CPU fault.
++			 * Reinitializing it would free it under this migration,
++			 * so leave this page in system memory.
++			 */
++			if (page_ref_count(pfn_to_page(migrate->dst[i]))) {
++				dst[i] = 0;
++				migrate->dst[i] = 0;
++				spage = NULL;
++			} else {
++				svm_migrate_get_vram_page(prange, migrate->dst[i]);
++				migrate->dst[i] = migrate_pfn(migrate->dst[i]);
++				mpages++;
++			}
+ 		}
+-		spage = migrate_pfn_to_page(migrate->src[i]);
+ 		if (spage && !is_zone_device_page(spage)) {
+ 			src[i] = dma_map_page(dev, spage, 0, PAGE_SIZE,
+ 					      DMA_BIDIRECTIONAL);
 
 
