@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387474;
-	b=ELYUWUoix0O4lobYaV1QDbGK6+xUFt+p2xcu0BjfJNJXRIbBU5HCSAZQSXprqpRXGljw
-	 Bk5MukKgGT/clr/x13DlT11+BDaYI6xmCcRTIiH8zOMJmLXbZaw4xcJ43cmyUZzzM37/7
-	 n+UlZT4BOyiSQWnCRy5o6kJVb6lV4tMuUGK+g0hJ/QDTrJuyu0QKXn/pAMVQ+H6OnXdGt
-	 eoPgUGFkIsYJTS6qVDMvajmsmDHrZKqLWm07JVvSAiWOq8rnMialggnaUXZG/25KCKLDm
-	 1/an/CvLOAVL5RXfH0u8BUZ+q9kvl+Cs7d7rwFOq1KnYMbK3BArWdTqyxxw4bljAq7g==
+	t=1796387477;
+	b=bKKydutKeB++reP6h9QoaBvCbd9PwFLUYaNLo5Lcn8gu1HUh3lFaZoSEy+/W5wXX7eTM
+	 El1ML6V6wFedHXMWETpiGoqx0ALFinELnZX3DMKct1X5i+t652TbwzmTgmQG9Pzn4stsb
+	 2Kq6kjeO/bGZAjx8k2UjNkxNupKaa95UYr/zRatPxv15uWlb7r68+ouf1LvWIir1tyleM
+	 YSrVP+zY+9SvRxzeN/1iwO/vdfGrbyBcgnr7thfoOE23OttzMrTiCkm0O3o0B9qu6RkLk
+	 6ZYyaNuxGsbCQvkd9RVA6lXx2rYPBHKI+ReofCNZJznRwB2wKuEmh4ReySfvjUyJohg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387477;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fKc9s+cGCjAswaCJ9PZnA/g3LuaEDGJUiktcgJ10rqM=;
-	b=KURGnaJxlYSjNvxAAwSps4l8gmzEsz6tPRfo4Vsx6QWkLJNyXmvDrQ0W7MB1M7GvanOO
-	 l2MN9s4p+/8yh0FruuJMtb9Zs3esVBBtpNFd2FkyH4os9son6a4Sl5l3ai860yeKwFO+0
-	 Xr3W9DAi0KYSMaUBPMGjutooAy2ZDRNzRa0mW2iTHQec1DzB8zyYeoNVOB8SC4J85s3Ql
-	 Wf620wa7Z49ljCuXSaMKWFpd6XxzBPa+WlRhOfc0hQzjeKbwNzyI5Z8OckMMlwEmEt/jn
-	 4aqY8Mlu/G0kYodkz2BjBPAJOjsq7JJjjPGdzANRKIBJXXcMYJVBmiZoLapsr5r2Mzg==
+	bh=jx/rzsUQ70c+6mDOcpFHjaRjuGwBEwHrnFVPY3ZeOD0=;
+	b=TrU6NYEApQ4565yE7WNrEZq0TXAnmXS9DaCbHtMsAGZ88S6D8jibO+uuWTdJWuT29Qo+
+	 2XgCc1qeYRas4XyS+F/9HHCsyB5KUf7OcxXCjThCEBxU0wYCnee5G1o6UDuVQJ+mN113d
+	 O3JBevidAiUyMbrySCSOVfttnRS28flBw6AqYe8D0df35tjcmS9booDaFTCa0sJkcVFPZ
+	 J+mMLLQpRZOpAOeZaDHQHb9TSpnHWxXTwk703aeqVbzNurIlMDScXN49gnCcYF7wMezQW
+	 PXbdRP4gujES0hrVnjgM8pV/Dr2vH5xlQKTMb56ckRGgxpyqMVQ41cqFgzgftNObi8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6ArkiNr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iee0LbHQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4B3606A322;
-	Fri,  4 Dec 2026 12:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98DE606A32C;
+	Fri,  4 Dec 2026 12:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6ArkiNr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2138C1F000C2;
-	Fri,  4 Dec 2026 12:31:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iee0LbHQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 642751F000C2;
+	Fri,  4 Dec 2026 12:31:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387474;
-	bh=fKc9s+cGCjAswaCJ9PZnA/g3LuaEDGJUiktcgJ10rqM=;
+	s=korg; t=1796387476;
+	bh=jx/rzsUQ70c+6mDOcpFHjaRjuGwBEwHrnFVPY3ZeOD0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G6ArkiNrXUUb/VIJgNpNVFwcUDUdofP3uh9L9S/hmCtiJB4Cj7isOoabebjzkCU18
-	 c+kurPsQzVqZ9gmRJjN/8n2W3iB+ivvodjIFILtBcvcVcn6ydqNkJIizKWDlDKdxBE
-	 wezKy4eo2UNRCnO7xr0k6H9MoFDKCYfrY8o6acxE=
+	b=iee0LbHQSXWQR1u4rcQEei5ZrWsp2iX75f2npxg8lPGcOIDnPhaE+/nXbRncoSucQ
+	 dQ+rHTD96Ei6TMs3xoEzOB9aso/KDGX9ixxQzJURIfoUmGT5K++cCKf/NsfKyKCU+j
+	 njZPdpbic1GL0b4kWdzNSZjK/6x0+xC8YS3+Ufjc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Mark Brown <broonie@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0259/1059] ASoC: sta32x: make power restoration transactional
-Date: Fri,  4 Dec 2026 18:56:30 +0900
-Message-ID: <20261204100650.981088267@linuxfoundation.org>
+Subject: [PATCH 6.1 0233/1059] hwmon: (coretemp) Return -ENODATA for invalid temperature readings
+Date: Fri,  4 Dec 2026 18:56:04 +0900
+Message-ID: <20261204100650.308201234@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,190 +68,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
 
-[ Upstream commit 3e71dc4508bc84862dc3644e3b6a5b966bff22ad ]
+[ Upstream commit f63aaa529cbc73146ff0d52235e5479042285cae ]
 
-sta32x_set_bias_level() enables the codec supplies, restores the
-coefficient and register state, and then starts the watchdog. Register
-access errors in the mute and coefficient helpers and the cache replay
-are discarded, allowing DAPM to publish STANDBY for a partially restored
-codec.
+IA32_THERM_STATUS and IA32_PACKAGE_THERM_STATUS have a valid bit, bit 31.
+The Intel SDM documents it only for the former, but the package register
+implements it too: x86_pkg_temp_thermal has required it since commit
+f1a18a105660 ("Thermal: CPU Package temperature thermal").
 
-Propagate every operation in the local restore transaction, including
-the final standby-state write. Start the watchdog only after that write
-succeeds. On failure, hold reset, mark the cache dirty, disable the
-supplies and report a cleanup failure while preserving the primary
-error. The DAPM bias callback consumes the returned error independently
-of component resume handling.
+This driver checked the bit for both registers as well, until
+commit bf6ea084ebb5 ("hwmon: (coretemp) Do not return -EAGAIN for low
+temperatures") made it ignore the bit because some CPUs clear it while
+the temperature is too low to be measured. Since then, temp%d_input
+reports such a reading as a real temperature. Userspace cannot tell it
+apart from a genuinely low one.
 
-Fixes: 54dc6cabe684 ("ASoC: sta32x: preserve coefficient RAM")
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260830141521.33246-1-pengpeng@iscas.ac.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Adjusted patch context because the local tree lacks the upstream dapm declaration line in sta32x_set_bias_level(); the logic is otherwise unchanged. ]
+Fail the read with -ENODATA while the CPU reports the reading as invalid.
+On a CPU that clears the bit, reading temp%d_input now fails where it
+used to return a low value. sensors(1) shows N/A in its place.
+
+Cc: stable@vger.kernel.org
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Link: https://lore.kernel.org/all/46f9f319-de71-412f-a424-6cb801478456@roeck-us.net/
+Signed-off-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+Link: https://patch.msgid.link/20261006-coretemp-enodata-v2-1-64e788acc7dc@linux.intel.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: adapted show_temp() to the older rdmsr_on_cpu/sensor_device_attribute code, adding a separate temp_valid field since the existing valid flag means cache populated. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/sta32x.c | 101 +++++++++++++++++++++++++++++---------
- 1 file changed, 77 insertions(+), 24 deletions(-)
+ Documentation/hwmon/coretemp.rst |  3 +++
+ drivers/hwmon/coretemp.c         | 20 +++++++++++++++-----
+ 2 files changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/sound/soc/codecs/sta32x.c b/sound/soc/codecs/sta32x.c
-index 17003e06b4606..daf9b94af4530 100644
---- a/sound/soc/codecs/sta32x.c
-+++ b/sound/soc/codecs/sta32x.c
-@@ -346,27 +346,48 @@ static int sta32x_sync_coef_shadow(struct snd_soc_component *component)
- {
- 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
- 	unsigned int cfud;
--	int i;
-+	int i, ret;
+diff --git a/Documentation/hwmon/coretemp.rst b/Documentation/hwmon/coretemp.rst
+index c609329e3bc45..6089bee1159f1 100644
+--- a/Documentation/hwmon/coretemp.rst
++++ b/Documentation/hwmon/coretemp.rst
+@@ -47,6 +47,9 @@ All Sysfs entries are named with their core_id (represented here by 'X').
  
- 	/* preserve reserved bits in STA32X_CFUD */
--	regmap_read(sta32x->regmap, STA32X_CFUD, &cfud);
-+	ret = regmap_read(sta32x->regmap, STA32X_CFUD, &cfud);
-+	if (ret)
-+		return ret;
-+
- 	cfud &= 0xf0;
+ ================= ========================================================
+ tempX_input	  Core temperature (in millidegrees Celsius).
++		  Reading fails with -ENODATA while the CPU reports the
++		  temperature as invalid. Some CPUs do this when the
++		  temperature is too low to be measured.
+ tempX_max	  All cooling devices should be turned on (on Core2).
+ tempX_crit	  Maximum junction temperature (in millidegrees Celsius).
+ tempX_crit_alarm  Set when Out-of-spec bit is set, never clears.
+diff --git a/drivers/hwmon/coretemp.c b/drivers/hwmon/coretemp.c
+index 371eb3fb8e933..23ad304fd0137 100644
+--- a/drivers/hwmon/coretemp.c
++++ b/drivers/hwmon/coretemp.c
+@@ -55,6 +55,8 @@ MODULE_PARM_DESC(tjmax, "TjMax value in degrees Celsius");
  
- 	for (i = 0; i < STA32X_COEF_COUNT; i++) {
--		regmap_write(sta32x->regmap, STA32X_CFADDR2, i);
--		regmap_write(sta32x->regmap, STA32X_B1CF1,
--			     (sta32x->coef_shadow[i] >> 16) & 0xff);
--		regmap_write(sta32x->regmap, STA32X_B1CF2,
--			     (sta32x->coef_shadow[i] >> 8) & 0xff);
--		regmap_write(sta32x->regmap, STA32X_B1CF3,
--			     (sta32x->coef_shadow[i]) & 0xff);
-+		ret = regmap_write(sta32x->regmap, STA32X_CFADDR2, i);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(sta32x->regmap, STA32X_B1CF1,
-+				   (sta32x->coef_shadow[i] >> 16) & 0xff);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(sta32x->regmap, STA32X_B1CF2,
-+				   (sta32x->coef_shadow[i] >> 8) & 0xff);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(sta32x->regmap, STA32X_B1CF3,
-+				   sta32x->coef_shadow[i] & 0xff);
-+		if (ret)
-+			return ret;
-+
+ /*
+  * Per-Core Temperature Data
++ * @temp_valid: Whether the CPU reported @temp as valid. @temp is not
++ *		reported when this is false.
+  * @last_updated: The time when the current temperature value was updated
+  *		earlier (in jiffies).
+  * @cpu_core_id: The CPU Core from which temperature values should be read
+@@ -68,6 +70,7 @@ MODULE_PARM_DESC(tjmax, "TjMax value in degrees Celsius");
+  */
+ struct temp_data {
+ 	int temp;
++	bool temp_valid;
+ 	int ttarget;
+ 	int tjmax;
+ 	u64 last_updated;
+@@ -153,6 +156,8 @@ static ssize_t show_temp(struct device *dev,
+ 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+ 	struct platform_data *pdata = dev_get_drvdata(dev);
+ 	struct temp_data *tdata = pdata->core_data[attr->index];
++	int temp;
++	bool temp_valid;
+ 
+ 	mutex_lock(&tdata->update_lock);
+ 
+@@ -161,18 +166,23 @@ static ssize_t show_temp(struct device *dev,
+ 	    time_after64(get_jiffies_64(), tdata->last_updated + HZ)) {
+ 		rdmsr_on_cpu(tdata->cpu, tdata->status_reg, &eax, &edx);
  		/*
- 		 * chip documentation does not say if the bits are
- 		 * self-clearing, so do it explicitly
+-		 * Ignore the valid bit. In all observed cases the register
+-		 * value is either low or zero if the valid bit is 0.
+-		 * Return it instead of reporting an error which doesn't
+-		 * really help at all.
++		 * Bit 31 indicates whether the reading is valid. Some CPUs
++		 * clear it while the temperature is too low to be measured.
++		 * Such a reading is not a temperature. Do not report it.
  		 */
--		regmap_write(sta32x->regmap, STA32X_CFUD, cfud);
--		regmap_write(sta32x->regmap, STA32X_CFUD, cfud | 0x01);
-+		ret = regmap_write(sta32x->regmap, STA32X_CFUD, cfud);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(sta32x->regmap, STA32X_CFUD, cfud | 0x01);
-+		if (ret)
-+			return ret;
++		tdata->temp_valid = (eax >> 31) & 1;
+ 		tdata->temp = tdata->tjmax - ((eax >> 16) & 0x7f) * 1000;
+ 		tdata->valid = true;
+ 		tdata->last_updated = get_jiffies_64();
  	}
+ 
++	temp_valid = tdata->temp_valid;
++	temp = tdata->temp;
+ 	mutex_unlock(&tdata->update_lock);
+-	return sprintf(buf, "%d\n", tdata->temp);
 +
- 	return 0;
++	if (!temp_valid)
++		return -ENODATA;
++	return sprintf(buf, "%d\n", temp);
  }
  
-@@ -374,15 +395,24 @@ static int sta32x_cache_sync(struct snd_soc_component *component)
- {
- 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
- 	unsigned int mute;
--	int rc;
-+	int restore_ret, ret;
- 
- 	/* mute during register sync */
--	regmap_read(sta32x->regmap, STA32X_MMUTE, &mute);
--	regmap_write(sta32x->regmap, STA32X_MMUTE, mute | STA32X_MMUTE_MMUTE);
--	sta32x_sync_coef_shadow(component);
--	rc = regcache_sync(sta32x->regmap);
--	regmap_write(sta32x->regmap, STA32X_MMUTE, mute);
--	return rc;
-+	ret = regmap_read(sta32x->regmap, STA32X_MMUTE, &mute);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(sta32x->regmap, STA32X_MMUTE,
-+			   mute | STA32X_MMUTE_MMUTE);
-+	if (ret)
-+		return ret;
-+
-+	ret = sta32x_sync_coef_shadow(component);
-+	if (!ret)
-+		ret = regcache_sync(sta32x->regmap);
-+
-+	restore_ret = regmap_write(sta32x->regmap, STA32X_MMUTE, mute);
-+	return ret ?: restore_ret;
- }
- 
- /* work around ESD issue where sta32x resets and loses all configuration */
-@@ -798,8 +828,8 @@ static int sta32x_startup_sequence(struct sta32x_priv *sta32x)
- static int sta32x_set_bias_level(struct snd_soc_component *component,
- 				 enum snd_soc_bias_level level)
- {
--	int ret;
- 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
-+	int cleanup_ret, ret;
- 
- 	dev_dbg(component->dev, "level = %d\n", level);
- 	switch (level) {
-@@ -823,15 +853,28 @@ static int sta32x_set_bias_level(struct snd_soc_component *component,
- 				return ret;
- 			}
- 
--			sta32x_startup_sequence(sta32x);
--			sta32x_cache_sync(component);
-+			ret = sta32x_startup_sequence(sta32x);
-+			if (!ret)
-+				ret = sta32x_cache_sync(component);
-+			if (ret)
-+				goto restore_failed;
-+
-+			ret = regmap_update_bits(sta32x->regmap, STA32X_CONFF,
-+						 STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
-+						 0);
-+			if (ret)
-+				goto restore_failed;
-+
- 			sta32x_watchdog_start(sta32x);
-+			break;
- 		}
- 
- 		/* Power down */
--		regmap_update_bits(sta32x->regmap, STA32X_CONFF,
--				   STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
--				   0);
-+		ret = regmap_update_bits(sta32x->regmap, STA32X_CONFF,
-+					 STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
-+					 0);
-+		if (ret)
-+			return ret;
- 
- 		break;
- 
-@@ -849,6 +892,16 @@ static int sta32x_set_bias_level(struct snd_soc_component *component,
- 		break;
- 	}
- 	return 0;
-+
-+restore_failed:
-+	gpiod_set_value(sta32x->gpiod_nreset, 0);
-+	regcache_mark_dirty(sta32x->regmap);
-+	cleanup_ret = regulator_bulk_disable(ARRAY_SIZE(sta32x->supplies),
-+					     sta32x->supplies);
-+	if (cleanup_ret)
-+		dev_warn(component->dev, "Failed to disable supplies: %d\n",
-+			 cleanup_ret);
-+	return ret;
- }
- 
- static const struct snd_soc_dai_ops sta32x_dai_ops = {
+ struct tjmax_pci {
 -- 
 2.53.0
 
