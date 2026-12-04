@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387056;
-	b=Z9lT5YHLO+06LRlPYEeFUy69qMcSugdRHnnr0QMmnWd7xGwmBvvUNkhmCagh9km2YCc+
-	 AVAHCbuzPxFXusKuZWtWkyWHYl/sV2gYyOZvE5gGUTe0Dajag1Rn6VPl+6CuFbjuIlxd7
-	 zzlts3qk6PVt8Va4hnDkNbnUS7+4QkZb1d4Dk7vN/ePrIiXvAhpbehyRr3gtgz6lYHnRz
-	 QlS3vYW3e32dG5HktCfo0VJwcgomQfPHu9rJ1//6t0B+iuFL+DiXKidLKv8HxtcAF3HvZ
-	 /npbGFVyBFXhP6p1jCzDYPUJyRJR3yBHPci5OFe/c+LRGKZWs9hbU9bahTeWUcba2ug==
+	t=1796387058;
+	b=bdbgq75KhxUYptErlSt7t6k6cB54Y7HMa4BwQUJ37edVV/nSTNAW+3f3dOTmZBhUJc+O
+	 eHEnyEuEMFUNX+f6270BeC18rr9+5pULRAYbCudS+avK26Bv90cM0n7A9fTbvDwhnlAKc
+	 B+LED/Ey9pYCzujDcy43zkbvYEUmgmKOXyCOT/Wn8d2HXEBhMPQpQmw4mikB2UoKh9zQP
+	 fbvMYjTh0oO3bXsaQZWkJBv5ii2fGIwRqp1FpI/rin/kl4IKWtUporkoCwsSmZEFyvo4B
+	 nnhfOQdVx7DggvpAJn+UJ22Mm/4vd1FT3KpCG0nw6VGX8EZz1eiwefk+hYmLCaP3UNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387058;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Syrx8cvbSRJd6Rk3WVypGG+Ylzt0bJGPJg7A2lBlkKg=;
-	b=WUDKNxbL+m2ku6ZjmV5NRZ790vLVOoR7lmnQfP+/qBO45UBiZOGJF10UaFv/4g+IcVYg
-	 amBLIpRqWhRu8Btsyhj3yhSUmqCFMAGXYTDJgAh0tlUe4cHFwoIeHu2pR0crxW3z3eUsg
-	 kKiW26UiITrPW01wFdwAh1eXdodftWSCGDOfWkRGW4Ty3zVBmNLzcwTQFPW3Ve5WjrNlD
-	 hrIG6KYyyiy+AGfZeLN6tFIdPrLLZyH4f0d2VVdAUxud8E2dQh3BRcBkkFph7o55v9pdX
-	 VvktElTq/VFcOoDg7BpmtBMNfXtMnpm/y4/GcWLXcVHF6GB+JyJA8XXl/YGpCDYfsyw==
+	bh=7pF1swL/FNgNtIr3qLY/FlMQ8MfQjSnNM49pSvfGze0=;
+	b=IDOICbU8lPwOeGNOO0FiZWweKH1cWs2Jq8Xg/VxxSa5Bxywoobrte2ytS5FxoKvyuM65
+	 yXNLTfJmziOuAlOIu7LqV82hjL0j9kV4zjaDtMiHeMZR4JNX7ugpKTKNJdPaywG2Ny0ju
+	 /v8qjqlVamAVqZs6o/BOrSi00jV/FzGlRQZ4ef/ooaZu9Qmo/wBvBInYhfRwtQzB3JA/J
+	 q2xsg3AzZMoo7oOkKvTMu5aOR2Z0UKTY9L73EMQpZYC6JdL3qWZiRqvc+JyXIcYxZEzXv
+	 g84cRV0mWv+3zz70sXU20OZWwIBFXzbPEB3NRuDQGQvFT98RrXCXAcN/bSPNt+5XR3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="NUu/em2f";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4KmyiAM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCDD606A322;
-	Fri,  4 Dec 2026 12:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8E5606A322;
+	Fri,  4 Dec 2026 12:24:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NUu/em2f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70591F000C2;
-	Fri,  4 Dec 2026 12:24:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4KmyiAM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28B9E1F000C2;
+	Fri,  4 Dec 2026 12:24:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387056;
-	bh=Syrx8cvbSRJd6Rk3WVypGG+Ylzt0bJGPJg7A2lBlkKg=;
+	s=korg; t=1796387058;
+	bh=7pF1swL/FNgNtIr3qLY/FlMQ8MfQjSnNM49pSvfGze0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NUu/em2fpawUdDgh49vKFlUmycKpx1RFwEmGabwNgG+SYoZxeDzLVRP7QZ5k+cqGU
-	 XqnBRCuaYRVNjnwz7sUQC/OdhE8JN/pwxMgN7C4HaPSPG3guqWCFuHRvsqknLcX+0p
-	 J3FjgLKc0dysfeqcxu0CjtXeTSunH8tzguxt+VS0=
+	b=B4KmyiAMDe6Ehp+i2TIVlml1eGQsO2OLEly4dsVJlr0lnn8Ms0tzzuCsGVeYh7Dwz
+	 BxRpvcIZvY5/5xqejz8dEhHfzgxlaiyplmntiL5cqE61sOdS2X8Wj3UfUzy5kTkW5d
+	 ehtx6cYgWtvwDuhY5gkFJ1WntaYWw3LbDFle1aV0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0116/1059] firmware: cs_dsp: Fix memory leak on cs_dsp_power_up() error path
-Date: Fri,  4 Dec 2026 18:54:07 +0900
-Message-ID: <20261204100647.223593385@linuxfoundation.org>
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 6.1 0117/1059] ACPI: scan: Print the offline failure message in acpi_bus_offline()
+Date: Fri,  4 Dec 2026 18:54:08 +0900
+Message-ID: <20261204100647.250184186@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,46 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
+[ Upstream commit b9ea1e921c2721546f53270cffdc6866e20576dd ]
 
-[ Upstream commit 39d31f76ad1b12f1b5e6ef4c15f89e6b3c3f603a ]
+When a physical node of an ACPI device being hot-removed cannot be
+offlined, acpi_bus_offline() passes the physical device back to
+acpi_scan_try_to_offline() through ret_p and the latter prints
+"Offline failed." for it after the namespace walk.  By then
+physical_node_lock is not held anymore, so the device may have been
+unbound from its ACPI companion and freed in the meantime.
 
-If cs_dsp_power_up() fails on or after cs_dsp_load() mark the controls
-disabled and free the alg regions.
+Print the message in acpi_bus_offline() when device_offline() fails in
+the second pass, while physical_node_lock keeps the device bound to its
+ACPI companion and so the reference taken by acpi_bind_one() is still
+held.  acpi_scan_try_to_offline() only needs to know that something
+could not be offlined, so pass the ACPI device back through ret_p
+instead, like in the "Offline disabled." case.
 
-Fixes: f6bc909e7673c ("firmware: cs_dsp: add driver to support firmware loading on Cirrus Logic DSPs")
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261104152402.1153795-1-rf@opensource.cirrus.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: 303bfdb1a14d ("ACPI / scan: Add second pass of companion offlining to hot-remove code")
+Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261029034507.2721580-2-sashal@kernel.org
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/cirrus/cs_dsp.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/acpi/scan.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/firmware/cirrus/cs_dsp.c b/drivers/firmware/cirrus/cs_dsp.c
-index e7988e29a0006..dbf80267c5f89 100644
---- a/drivers/firmware/cirrus/cs_dsp.c
-+++ b/drivers/firmware/cirrus/cs_dsp.c
-@@ -2635,6 +2635,7 @@ int cs_dsp_power_up(struct cs_dsp *dsp,
- 		    const struct firmware *coeff_firmware, char *coeff_filename,
- 		    const char *fw_name)
- {
-+	struct cs_dsp_coeff_ctl *ctl;
- 	int ret;
+diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+index 14d1ded63f075..ad02525445d4a 100644
+--- a/drivers/acpi/scan.c
++++ b/drivers/acpi/scan.c
+@@ -165,8 +165,9 @@ static acpi_status acpi_bus_offline(acpi_handle handle, u32 lvl, void *data,
+ 		if (ret >= 0) {
+ 			pn->put_online = !ret;
+ 		} else {
+-			*ret_p = pn->dev;
++			*ret_p = &device->dev;
+ 			if (second_pass) {
++				dev_warn(pn->dev, "Offline failed.\n");
+ 				status = AE_ERROR;
+ 				break;
+ 			}
+@@ -235,7 +236,6 @@ static int acpi_scan_try_to_offline(struct acpi_device *device)
+ 					 (void **)&errdev);
  
- 	mutex_lock(&dsp->pwr_lock);
-@@ -2679,6 +2680,11 @@ int cs_dsp_power_up(struct cs_dsp *dsp,
- 
- 	return 0;
- err_ena:
-+	list_for_each_entry(ctl, &dsp->ctl_list, list)
-+		ctl->enabled = 0;
-+
-+	cs_dsp_free_alg_regions(dsp);
-+
- 	if (dsp->ops->disable_core)
- 		dsp->ops->disable_core(dsp);
- err_mem:
+ 		if (errdev) {
+-			dev_warn(errdev, "Offline failed.\n");
+ 			acpi_bus_online(handle, 0, NULL, NULL);
+ 			acpi_walk_namespace(ACPI_TYPE_ANY, handle,
+ 					    ACPI_UINT32_MAX, acpi_bus_online,
 -- 
 2.53.0
 
