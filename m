@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379982;
-	b=S2Fu0rtPCiUkWk44dVZUHjpUvWiVlOe932DK2h3CSsAzTlwL3ODQ22CECn7bV/X1Plig
-	 5bSBR08Hvbq5Cejm1hnwfWdgR/giQscsT6BRUdychiDQBLQRgc/aEBpa4kOynwQ6JfQH9
-	 X9zXtLVHMXVWQpaoQHuyIgFhp7qMZokuD21gmlISUVaQxCKAhHKk+qsEt0IUZxMrqmujZ
-	 4lycbgtl+/f4UJyAbTERHfCLnecsy7zuLREFWMflwW83xvsqa0+Tkk2EYrgOHo+Hg5zoV
-	 8+cAULHnnekQh83mqMz9ijdvLglJlRCdb3/YvNE8UH9dAlKxQ6/59M68UQ3g7y4RUJA==
+	t=1796379984;
+	b=TxVoeUbmE7ggMY+Ih9a6IiKXBjgnQdx6oOApwFG+DjZm/ISA76pLaZlKsY/v/juBriNK
+	 k0rnht8zoeE75SBn+gmso+pyQjizeByy4rGbz1MwjK9yVl+dwFRsDxvhWH8g8yX6sc8qJ
+	 vFca3NxIIczyLvNVWal0CDQe/rZl6mQJuZX4uiZXgHEbfUp39VXD0rD3yHHfsT5DK3hGN
+	 cf+se25WChGMv9K6XVuOMkkEtbLMz95/oXHQ6ieyAwRh7ON0BX7lH5BpBspUwQe+JOwqz
+	 acDatvwM2pgH87XHrzuwj7IthjYrc26jX2MNDn143IlOQ+TsVBiwgGaI3S4XdTBO9vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=knjgERjwULchnP15fh/8TUpne9yyb+jRaamwSaRLzSM=;
-	b=JDHLiZ35bWOZE8z/eaQernipob1aYja+LykAtOaNBqw1+mzSUiPb/epUG0kGF02abJup
-	 Dv7E52zrdXQwW7p8/HSs9e5N1XEfKrY7z3CurVLLzE7ZVoGk/uDi8qAcLAiQxSskRW4WU
-	 Gf2EV9NZefnTEbFwP7P2Tk3fG9gg47PtVAEmgnFDOrkC4e/iMcJumrzbKIv0HpclqJMY0
-	 YmZDBXvmwM3fO+27+oJmZkl0uOwSKzYgETrJs2BIZUxqam8BV/NbsbEpUnio9MG5fz06z
-	 PDpr7x5LVipwecCqm7GiSFMAyMR0W439eQ8bskvpAhik07RgjP/uPdBjDz504wv1Mqw==
+	bh=VmqNeOpS0ACciLzpWkdEUs1CCTyGXRa1Hf8rbs8h+LY=;
+	b=V+nMOZbG8M+vfS7EbRwr1F+z8RnPiZHR85KUCIEVFPlCdONt3Wflcunm4tlC3SDKtOGy
+	 Yft8OTLxuREYgw4dVoJ4ugA8CCW+GAWFBR5myIBG6yCN+uWZaSK0yF/7AhnrPyeNBCZ8w
+	 ZWLiex9MM/Yzg+GwDXwJyhX7oCTzyRbBvnQBiHPvDCekfsVmNh15P643MAntXBooNTYq2
+	 vqTIi/FBkmS4WvXzM7htHJibPetNT4vuCe+fOrpBCcUO/yODC6JFUrHH1CgdH0luMlPyp
+	 nr5eVJdlgSXY/lobb5NMSttIDjj7byau0rQfhfRARNQhp2n1/+7fWdFIkGMZHxHCS/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MQx71VJy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dExvW/xU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6FA606A322;
-	Fri,  4 Dec 2026 10:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24947606A322;
+	Fri,  4 Dec 2026 10:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MQx71VJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647EC1F000C2;
-	Fri,  4 Dec 2026 10:26:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dExvW/xU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2EE1F00897;
+	Fri,  4 Dec 2026 10:26:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379981;
-	bh=knjgERjwULchnP15fh/8TUpne9yyb+jRaamwSaRLzSM=;
+	s=korg; t=1796379984;
+	bh=VmqNeOpS0ACciLzpWkdEUs1CCTyGXRa1Hf8rbs8h+LY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MQx71VJyULYOslaA5Rm71hi8h2lIy79VjbWPqpWWxc3zXqhV0RQspBWaflaZmuqUj
-	 DVza4jh4oL2YnHPzQjjSIPrMkctXN3HK3I+VfgjJMaPHXZnFjBXDYn5g23COdkD7wV
-	 d4B2/FK/NfGVhiP+OsMp4zV4/HqMLZSnGJ7scjA8=
+	b=dExvW/xU6DxJCgFuDakWt1TGzTKHCRqMNcSx/Aw6V2fUqSyICtXVElvdC25kyxXaV
+	 J2zOZu3PnY8Dl64B1Hqwhs1bG2WEw9HcN72EfwYa/fChoiUNKyBCjZI9jADQOQYAE7
+	 OGFd2/EoqUnhVcvXw4Ux6xibnbbn/E/OfevqEue0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: [PATCH 7.3 077/742] selftests: drivers/s390x: Select uvdevice tests using the target architecture
-Date: Fri,  4 Dec 2026 18:59:01 +0900
-Message-ID: <20261204100637.131185187@linuxfoundation.org>
+	Felix Gu <ustc.gu@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Olivier Louvignes <olivier@mgcrea.io>,
+	"H. Nikolaus Schaller" <hns@goldelico.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 078/742] phy: ingenic: fix unbalanced regulator disable in exit
+Date: Fri,  4 Dec 2026 18:59:02 +0900
+Message-ID: <20261204100637.158397814@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,65 +72,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sasha Levin <sashal@kernel.org>
+From: Felix Gu <ustc.gu@gmail.com>
 
-[ Upstream commit 62aef2c04e0e69a9b88affa74ff699ce5c4e8652 ]
+[ Upstream commit 71c1be5cc4e083852c8437bd6afcb99ee3050e8e ]
 
-The uvdevice Makefile decides whether to build its test from uname -m,
-which describes the build host. A cross build for s390 on another host
-therefore silently omits the test, while the non-s390 branch provides
-no-op build and installation targets but no emit_tests target.
+exit() and power_off() both disable vcc_supply, so the regulator
+gets disabled twice for every power cycle, causing an unbalanced
+disable WARN.
 
-Select the test from the target ARCH when it is given and from the
-host's SUBARCH otherwise, accepting both the s390 and s390x spellings,
-and include lib.mk unconditionally so that other architectures build,
-install and emit an empty runlist. ARCH itself is left unset so that a
-native LLVM=1 build keeps using the compiler's native target.
+Drop the regulator_disable() call from the exit callback and leave
+the regulator to the power_on/power_off pair.
 
-Drop the include path derived from tools/arch/$(ARCH): the test only
-needs asm/uvdevice.h from the installed kernel headers, and the path
-does not exist for the s390x spelling.
-
-Fixes: cbac924200b8 ("selftests: drivers/s390x: Add uvdevice tests")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Fixes: 31de313dfdcf ("PHY: Ingenic: Add USB PHY driver using generic PHY framework.")
+Signed-off-by: Felix Gu <ustc.gu@gmail.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+Tested-by: Olivier Louvignes <olivier@mgcrea.io>
+Reviewed-By: H. Nikolaus Schaller <hns@goldelico.com>
+Link: https://patch.msgid.link/20260906-ingenic-v1-1-2311f3df8ddc@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../selftests/drivers/s390x/uvdevice/Makefile | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ drivers/phy/ingenic/phy-ingenic-usb.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/tools/testing/selftests/drivers/s390x/uvdevice/Makefile b/tools/testing/selftests/drivers/s390x/uvdevice/Makefile
-index 755d164384c46..586a9aa6fb158 100644
---- a/tools/testing/selftests/drivers/s390x/uvdevice/Makefile
-+++ b/tools/testing/selftests/drivers/s390x/uvdevice/Makefile
-@@ -1,20 +1,13 @@
- include ../../../../../build/Build.include
+diff --git a/drivers/phy/ingenic/phy-ingenic-usb.c b/drivers/phy/ingenic/phy-ingenic-usb.c
+index 7e62d46850fda..d8e5ef302b748 100644
+--- a/drivers/phy/ingenic/phy-ingenic-usb.c
++++ b/drivers/phy/ingenic/phy-ingenic-usb.c
+@@ -124,7 +124,6 @@ static int ingenic_usb_phy_exit(struct phy *phy)
+ 	struct ingenic_usb_phy *priv = phy_get_drvdata(phy);
  
--UNAME_M := $(shell uname -m)
--
--ifneq ($(UNAME_M),s390x)
--nothing:
--.PHONY: all clean run_tests install
--.SILENT:
--else
-+top_srcdir ?= ../../../../../..
-+include $(top_srcdir)/scripts/subarch.include
-+ARCH_PROCESSED := $(or $(ARCH),$(SUBARCH))
+ 	clk_disable_unprepare(priv->clk);
+-	regulator_disable(priv->vcc_supply);
  
-+ifneq (,$(filter s390 s390x,$(ARCH_PROCESSED)))
- TEST_GEN_PROGS := test_uvdevice
- 
--top_srcdir ?= ../../../../../..
--LINUX_TOOL_ARCH_INCLUDE = $(top_srcdir)/tools/arch/$(ARCH)/include
--
--CFLAGS += -Wall -Werror -static $(KHDR_INCLUDES) -I$(LINUX_TOOL_ARCH_INCLUDE)
-+CFLAGS += -Wall -Werror -static $(KHDR_INCLUDES)
-+endif
- 
- include ../../../lib.mk
--
--endif
+ 	return 0;
+ }
 -- 
 2.53.0
 
