@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379692;
-	b=Cgl+06lgR57WFz7KmDUWn5YMl1LIg+NLT71R3WIqbyjLZ/yC1ko7Ig5gJ73Sh3wwE+Nm
-	 nxSNiAh99lEfSMbN/AUOlPi9FtDI1nDpyBrMm+/W879ifI59tVveDcZSTYY28zfiekh0W
-	 NjN1EJ4mQyspPQL7ddQI6HbRTSUsdEbQpUJlZEgQKNjlayrtDYdSZ86iuXp8QVrBvhnK1
-	 O56p38ygHCML5zk512D1844xhtJOSSAxsjHbj42L4gQWTWuq6UB8bkvssYj9MB4vcdu5a
-	 kkFG4xUBs8CNS8jJ+MY9qVe03xq+7Ifm5qb2HVheo4jzh/4VARhTUC1HU28S1InR1ng==
+	t=1796379695;
+	b=P6rBipgt+ZOo9kJracDrW5K0ULjWJtWTLmswdhwAYXFk4sgNmS466ZGLw3ggz5+r8kUs
+	 6vdhc2ENi0fwDnSyoanqdS4TarmvqG0nQwomlLxEljcyG4sgAD2ujnx+xRAhHrLsBJP/3
+	 I2uBhjsbrXH+Rs8WSXOENdWsACZdYPnUzBot8YCJ3cUBwHTJXmLyp77xA5kxSORHnQBTh
+	 bASKB41cvtsJQncf2e35b9IVYkopIG155LCx20w7DKDz5bkk09HJGnkNpuXLtSL2zgmn/
+	 0ub8f7q6/u8d3V0Wxo3b2RZFLWUI8WUpEfiu307FuBG7gaLqbZsOhEQYETwxlOVlBPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379695;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=55hdrUX0RMFDyMjAMXR8WJbN+lZSjPDNiKmnhYqu8eo=;
-	b=z2hovYIP4udRtPVCGyHYgyRH4N9zp+MIsg7RZYK8i8liwZL0Kzi0OUpLwRB5FGKpqNli
-	 4nlnLlJa7dCzX9aZ7X9IRiZfhU54NcpcnDvRlJyZ+/kvcDr6VDJ3n01UiTbFjR6u+/Jcg
-	 adFLUTtRZgiV5/LuoaKMVu/x+p2MCc01srS74gHuk+Sc8ugZpM+CkuS9+8lTAsghJTClk
-	 QzTbBT2tz/xNn/RZNJ+1DmpN/tlp8J5YHYc10pJpT6orUhAZOAuCSCPJk7A+Oer38umIm
-	 b+TLRPndidWr9DLBrmVerxwNTkb9DXiCulSEGDx6ecsLF16DuEdMts3Gz8Pm4dANxdg==
+	bh=bOFHzOn2Os2SLzXU8GoINVkD9LJzmW0KJja+FCP/tJQ=;
+	b=KTBhv/MQvIZ+xqYXzrO3R6K+UBmiztwYRaPPlOUq0gGPCCy1aRyhqFacWo7SjKnSUUj9
+	 UD6WnR0o9tFFUO91+jWqibtQwj8B1lb9qqMkLH/l5JiYUD0ShXpDogJc0SoxG9Nlw/t5N
+	 LNG4JwuFtulMR9/2a8IxJ74Oq5trV6WhaNl7o0OFyU4AcSlCNPLBfTqsaHUOEHW2xi321
+	 xeGz1Wa3kE3w8V54NClXDaXZxvnN8ONUw7EzRLaoX4lJlthyG8Qx38cQE501ncCHrkbDn
+	 Xztsg7v5be7lwPdZF/7flWwjhNXjNHsFY+bDXovnQ/3B/O5he3YQwYXVQ7Tizi6+QyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MUnWeKfZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c0TLYb4n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0D5606A322;
-	Fri,  4 Dec 2026 10:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F357E606A322;
+	Fri,  4 Dec 2026 10:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MUnWeKfZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A311F000C2;
-	Fri,  4 Dec 2026 10:21:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c0TLYb4n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E7901F000CE;
+	Fri,  4 Dec 2026 10:21:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379692;
-	bh=55hdrUX0RMFDyMjAMXR8WJbN+lZSjPDNiKmnhYqu8eo=;
+	s=korg; t=1796379694;
+	bh=bOFHzOn2Os2SLzXU8GoINVkD9LJzmW0KJja+FCP/tJQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MUnWeKfZigUPlgyRagVFmhGkJdfeinbS6qOySii3FFKxQEVMXTeMl9UUSiYjJDN7o
-	 SeHgRPKWUgJqeO/fCKTbnQ/eDQ04fYjhhShxVri5ky4KFCQu3m4GmfzddqRmI+6jmL
-	 FzIu1u9mQVOZyfxYm/llnA47PSVxWcLCgJY0wmEg=
+	b=c0TLYb4n6qb+MBVzfAS6afUYdTwu1vJBXg5/W5qSr0dVcM8YhK3tmjCTgvQowS8CS
+	 QUPjmFQkoZDGsawbfG17FHKCjBe8ibjQiFfhybU4AeKSzLpxfG2hPDyD7P7m9HGjWt
+	 /i6uNQWd2GbFXQ67JX8fVMJSijNgo3kJCA9VfRWQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Van Hensbergen <ericvh@kernel.org>,
+	Filippo Falezza <effeffe99@gmail.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0039/1167] fs/9p: rework qid2ino logic
-Date: Fri,  4 Dec 2026 18:51:06 +0900
-Message-ID: <20261204100703.071888284@linuxfoundation.org>
+Subject: [PATCH 6.6 0048/1167] wifi: ath10k: Stop unanswered temperature reads
+Date: Fri,  4 Dec 2026 18:51:15 +0900
+Message-ID: <20261204100703.315189712@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,152 +69,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Van Hensbergen <ericvh@kernel.org>
+From: Filippo Falezza <effeffe99@gmail.com>
 
-[ Upstream commit b91a26696ef38eae1442aa03104e60bb49d2ac99 ]
+[ Upstream commit 2a87e367c62856b87a90f745c6b7d2eb91e0c51f ]
 
-This changes from a function to a macro because we can
-figure out if we are 32 or 64 bit at compile time.
+Reading the ath10k hwmon temperature sends WMI_PDEV_GET_TEMPERATURE and
+waits up to 5 s (ATH10K_THERMAL_SYNC_TIMEOUT_HZ) for the reply event,
+holding conf_mutex. Not all firmware answers: the WCN3990 firmware
+WLAN.HL.3.3.1-00694-QCAHLSWMTPLZ-1 on a Motorola Moto G 5G Plus
+codename nairo (SM7250) never sends the event, so every read of
+temp1_input stalls for 5 s, logs
 
-Signed-off-by: Eric Van Hensbergen <ericvh@kernel.org>
-Stable-dep-of: 8bb0279930cc ("9p: skip intermediate directory entry name copy in p9dirent_read()")
+  ath10k_snoc 18800000.wifi: failed to synchronize thermal read
+
+and returns -ETIMEDOUT. Tools that read all hwmon sensors, such as
+lm-sensors, hang for 5 s on every run, and configuration changes of the
+interface wait for conf_mutex in the meantime.
+
+Whether the firmware answers cannot be told from the chip: firmware that
+answers and firmware that does not both advertise
+WMI_SERVICE_THERM_THROT, and WCN3990 firmware differs between devices.
+Instead, remember that the running firmware did not answer, and return
+-EOPNOTSUPP right away on later reads. Forget it when the firmware
+starts, so that a restarted or updated firmware is asked again.
+
+The first read after each firmware start still takes 5 s when the
+firmware does not answer. Reads on firmware that answers are unchanged.
+
+Fixes: e98199a8c27f ("ath10k: enable QCA6174/QCA9377 to read the chip temperature")
+Signed-off-by: Filippo Falezza <effeffe99@gmail.com>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-ath10k-temperature-v2-1-0793e80d73bc@gmail.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/9p/v9fs_vfs.h       |  7 ++++++-
- fs/9p/vfs_dir.c        |  4 ++--
- fs/9p/vfs_inode.c      | 26 ++------------------------
- fs/9p/vfs_inode_dotl.c |  6 ++----
- 4 files changed, 12 insertions(+), 31 deletions(-)
+ drivers/net/wireless/ath/ath10k/core.c    | 1 +
+ drivers/net/wireless/ath/ath10k/thermal.c | 9 ++++++++-
+ drivers/net/wireless/ath/ath10k/thermal.h | 2 ++
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/fs/9p/v9fs_vfs.h b/fs/9p/v9fs_vfs.h
-index dcce42d55d68f..7f3074d439291 100644
---- a/fs/9p/v9fs_vfs.h
-+++ b/fs/9p/v9fs_vfs.h
-@@ -46,7 +46,12 @@ void v9fs_set_netfs_context(struct inode *inode);
- int v9fs_init_inode(struct v9fs_session_info *v9ses,
- 		    struct inode *inode, umode_t mode, dev_t rdev);
- void v9fs_evict_inode(struct inode *inode);
--ino_t v9fs_qid2ino(struct p9_qid *qid);
-+#if (BITS_PER_LONG == 32)
-+#define QID2INO(q) ((ino_t) (((q)->path+2) ^ (((q)->path) >> 32)))
-+#else
-+#define QID2INO(q) ((ino_t) ((q)->path+2))
-+#endif
+diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
+index c3a8b3496be2a..fac4abe847006 100644
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -2927,6 +2927,7 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode,
+ 	clear_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
+ 
+ 	ar->running_fw = fw;
++	ar->thermal.broken = false;
+ 
+ 	if (!test_bit(ATH10K_FW_FEATURE_NON_BMI,
+ 		      ar->running_fw->fw_file.fw_features)) {
+diff --git a/drivers/net/wireless/ath/ath10k/thermal.c b/drivers/net/wireless/ath/ath10k/thermal.c
+index 31c8d7fbb0955..f816142dd8888 100644
+--- a/drivers/net/wireless/ath/ath10k/thermal.c
++++ b/drivers/net/wireless/ath/ath10k/thermal.c
+@@ -75,6 +75,12 @@ static ssize_t ath10k_thermal_show_temp(struct device *dev,
+ 		goto out;
+ 	}
+ 
++	/* Don't stall every read on firmware that never answers */
++	if (ar->thermal.broken) {
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
 +
- void v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
- 		      struct super_block *sb, unsigned int flags);
- void v9fs_stat2inode_dotl(struct p9_stat_dotl *stat, struct inode *inode,
-diff --git a/fs/9p/vfs_dir.c b/fs/9p/vfs_dir.c
-index da87f1e5a153a..323f85352f6a4 100644
---- a/fs/9p/vfs_dir.c
-+++ b/fs/9p/vfs_dir.c
-@@ -133,7 +133,7 @@ static int v9fs_dir_readdir(struct file *file, struct dir_context *ctx)
- 			}
- 
- 			over = !dir_emit(ctx, st.name, strlen(st.name),
--					 v9fs_qid2ino(&st.qid), dt_type(&st));
-+					QID2INO(&st.qid), dt_type(&st));
- 			p9stat_free(&st);
- 			if (over)
- 				return 0;
-@@ -195,7 +195,7 @@ static int v9fs_dir_readdir_dotl(struct file *file, struct dir_context *ctx)
- 
- 			if (!dir_emit(ctx, curdirent.d_name,
- 				      strlen(curdirent.d_name),
--				      v9fs_qid2ino(&curdirent.qid),
-+				      QID2INO(&curdirent.qid),
- 				      curdirent.d_type))
- 				return 0;
- 
-diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
-index 6ce79084017fa..9b84b261f52e5 100644
---- a/fs/9p/vfs_inode.c
-+++ b/fs/9p/vfs_inode.c
-@@ -441,7 +441,6 @@ static struct inode *v9fs_qid_iget(struct super_block *sb,
- 	dev_t rdev;
- 	int retval;
- 	umode_t umode;
--	unsigned long i_ino;
- 	struct inode *inode;
- 	struct v9fs_session_info *v9ses = sb->s_fs_info;
- 	int (*test)(struct inode *inode, void *data);
-@@ -451,8 +450,7 @@ static struct inode *v9fs_qid_iget(struct super_block *sb,
- 	else
- 		test = v9fs_test_inode;
- 
--	i_ino = v9fs_qid2ino(qid);
--	inode = iget5_locked(sb, i_ino, test, v9fs_set_inode, st);
-+	inode = iget5_locked(sb, QID2INO(qid), test, v9fs_set_inode, st);
- 	if (!inode)
- 		return ERR_PTR(-ENOMEM);
- 	if (!(inode->i_state & I_NEW))
-@@ -462,7 +460,7 @@ static struct inode *v9fs_qid_iget(struct super_block *sb,
- 	 * FIXME!! we may need support for stale inodes
- 	 * later.
+ 	reinit_completion(&ar->thermal.wmi_sync);
+ 	ret = ath10k_wmi_pdev_get_temperature(ar);
+ 	if (ret) {
+@@ -90,7 +96,8 @@ static ssize_t ath10k_thermal_show_temp(struct device *dev,
+ 	time_left = wait_for_completion_timeout(&ar->thermal.wmi_sync,
+ 						ATH10K_THERMAL_SYNC_TIMEOUT_HZ);
+ 	if (!time_left) {
+-		ath10k_warn(ar, "failed to synchronize thermal read\n");
++		ath10k_warn(ar, "failed to synchronize thermal read, not asking again until the firmware restarts\n");
++		ar->thermal.broken = true;
+ 		ret = -ETIMEDOUT;
+ 		goto out;
+ 	}
+diff --git a/drivers/net/wireless/ath/ath10k/thermal.h b/drivers/net/wireless/ath/ath10k/thermal.h
+index 1f4de9fbf2b30..d1fb5b958c37c 100644
+--- a/drivers/net/wireless/ath/ath10k/thermal.h
++++ b/drivers/net/wireless/ath/ath10k/thermal.h
+@@ -19,6 +19,8 @@ struct ath10k_thermal {
+ 	/* protected by conf_mutex */
+ 	u32 throttle_state;
+ 	u32 quiet_period;
++	/* the running firmware did not answer a temperature request */
++	bool broken;
+ 	/* temperature value in Celsius degree
+ 	 * protected by data_lock
  	 */
--	inode->i_ino = i_ino;
-+	inode->i_ino = QID2INO(qid);
- 	umode = p9mode2unixmode(v9ses, st, &rdev);
- 	retval = v9fs_init_inode(v9ses, inode, umode, rdev);
- 	if (retval)
-@@ -1211,26 +1209,6 @@ v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
- 	v9inode->cache_validity &= ~V9FS_INO_INVALID_ATTR;
- }
- 
--/**
-- * v9fs_qid2ino - convert qid into inode number
-- * @qid: qid to hash
-- *
-- * BUG: potential for inode number collisions?
-- */
--
--ino_t v9fs_qid2ino(struct p9_qid *qid)
--{
--	u64 path = qid->path + 2;
--	ino_t i = 0;
--
--	if (sizeof(ino_t) == sizeof(path))
--		memcpy(&i, &path, sizeof(ino_t));
--	else
--		i = (ino_t) (path ^ (path >> 32));
--
--	return i;
--}
--
- /**
-  * v9fs_vfs_get_link - follow a symlink path
-  * @dentry: dentry for symlink
-diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
-index f309464aee4da..a834ac8ce58b2 100644
---- a/fs/9p/vfs_inode_dotl.c
-+++ b/fs/9p/vfs_inode_dotl.c
-@@ -100,7 +100,6 @@ static struct inode *v9fs_qid_iget_dotl(struct super_block *sb,
- 					int new)
- {
- 	int retval;
--	unsigned long i_ino;
- 	struct inode *inode;
- 	struct v9fs_session_info *v9ses = sb->s_fs_info;
- 	int (*test)(struct inode *inode, void *data);
-@@ -110,8 +109,7 @@ static struct inode *v9fs_qid_iget_dotl(struct super_block *sb,
- 	else
- 		test = v9fs_test_inode_dotl;
- 
--	i_ino = v9fs_qid2ino(qid);
--	inode = iget5_locked(sb, i_ino, test, v9fs_set_inode_dotl, st);
-+	inode = iget5_locked(sb, QID2INO(qid), test, v9fs_set_inode_dotl, st);
- 	if (!inode)
- 		return ERR_PTR(-ENOMEM);
- 	if (!(inode->i_state & I_NEW))
-@@ -121,7 +119,7 @@ static struct inode *v9fs_qid_iget_dotl(struct super_block *sb,
- 	 * FIXME!! we may need support for stale inodes
- 	 * later.
- 	 */
--	inode->i_ino = i_ino;
-+	inode->i_ino = QID2INO(qid);
- 	retval = v9fs_init_inode(v9ses, inode,
- 				 st->st_mode, new_decode_dev(st->st_rdev));
- 	if (retval)
 -- 
 2.53.0
 
