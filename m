@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386742;
-	b=TQukBzbg3ST+esqY9u3KIcs6hD7ZfB2N1F0nW3ngGFDJBuscTarTBM7NW6ip40sRPwO3
-	 CN+MR4jzqrKXFz40rWI1AVclYf/ndYMTXcsJ5aKDnqfKrJP0MFT7b2EZy2PiyAIuwgXqR
-	 EiwUIG8VJr0C0LOYvgw+XSBrCeXT/64gzccbcDhsOdWEK781kRTpv/umtfV+ov8X+UhdH
-	 Ku4XTlSHpK3l3qnrNOY17FB3hQlJ5eZr+H4EeTP8D4zXBJWev/y2h/qj09X94VWlI3N5l
-	 RwWeiFoJ8YRicCM670mlN49kW6+oTkhYmCFyq18ROphU0RJG7N/UPiH4Zn+0c2n3v6A==
+	t=1796386744;
+	b=uGIYtGuIewfo3BhTlSAG3YLQM+F9V3xy4eUj9ECI5Jo1QVoNqYTrmkv8gUPme8rFTIeF
+	 BNB199p2iaMpcXRW8K94306LJme6CPBMG/nYp6+RAV7CINDODw+nfK2/ALY8avt4AtA0Q
+	 JSe4UhtPljOx5VRvDJLc8ZtmhMY/1OqCwTryya8HpStf9TXu+pNyzBfmCZUNTZ/iEzjmS
+	 QUqZ7utBqr67oE901TzvHf7HBk23N302qakv9R/TRnPEKviGhgqoGLXOm0QQ2UOcg7o5F
+	 Qe7KJluQbVzna9tbeR3FNO0BcZRXQPnHPIYO3mgsLqde5D3ef4LwNj+nBkxUKej7DcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yj+KWhs8UtRweczSat/5HmgVGTTx+cG+fekOFO6a49s=;
-	b=rQhbD5qW8gcQ3whY1tqZiGZL8OwDfJpCh73aQYcoOIyZkikXD9xykwxe793MDIM6lqwY
-	 bRP6+YjymjzzahV1BOIJKOyr9KWTpYtF3scq3Ks07pUDvtZOv7B9HfO11Wtb6k/wS+R1N
-	 FQyS+5CECKR7bR+jtFWQjFyPGJH42ScVtX85+uKB/zL7K8s2m7Mg8f66kKmGyioVqcG+R
-	 cYUKYSPAZd0jbAvPRwCQheI6QBTWKDvT8JuMyFffPCRhe9ZqFTp1OWuMbmBt+TopFrHSI
-	 Ysj+2JeOA5vK7KSSNwESWa4Gvj9mMfujgddrJOPaJBfIXL99y6e8uXmZdsInydQuyWA==
+	bh=Rt/eDhBZo6tNtGnhekZ46tczSwEf5ugVlESoFLi/MfI=;
+	b=Ju555j2n7/LfPBYWpG+iQjWGcrn+/omEq3kgk3bXc/nUw41BHuTqcJdSm3icxlUeS98f
+	 Cy7qvqgOls8UguxECIwDuUWPOUIBqNC2Tm8Nhi/t1Bx/kU4rMGDp1TrzaG9YWlTq1fVUH
+	 ORIy9qRbtOme8aAHIlxonxrL0ISKOKlgg17DRgNZt4nsRsBUNSRvuC1B14K7/rpGB0fIo
+	 OUBfVc+Kuqior1M2ENy42j05JwQ36kd1dCnWPN3DnSM6u0Yfc+MVVIWo0MJslfcKkD0hE
+	 r1QdZYfmUQtiPlG5duqFa4TgiOeI0lHwgR3Wuk9GQeYPTywHupX57QhORhLcWAICJIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m3h+H6Ls;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Ak1AHta;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C646606A322;
-	Fri,  4 Dec 2026 12:19:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A585606A332;
+	Fri,  4 Dec 2026 12:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m3h+H6Ls
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 973741F000CE;
-	Fri,  4 Dec 2026 12:19:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Ak1AHta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD23D1F000C2;
+	Fri,  4 Dec 2026 12:19:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386742;
-	bh=yj+KWhs8UtRweczSat/5HmgVGTTx+cG+fekOFO6a49s=;
+	s=korg; t=1796386744;
+	bh=Rt/eDhBZo6tNtGnhekZ46tczSwEf5ugVlESoFLi/MfI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m3h+H6LsLK8I13hQcbfv0Vvgv5Vtb9opfsTraR/TdqEyWltisFPGBhVmEYeFCvstX
-	 SiSRITQDHX+WED1nU056iGovnAqnG+yEVe3d9chZBzcu+PD5fx7rWjM0JA/eIOtkWp
-	 3pTu2pAPz7umSLBLRmkaVtgX1RqwwMPbWO34KPsE=
+	b=2Ak1AHtaoVOMs5iqrSiqH9o1nx+O0GdZmU26ZXcTHNMqRz+IuGcjNLAwC3M3eDtyo
+	 rBTawHmCM2M318t/gnX9u0SekutMEGp6muTQxeb2qH2w5+JjnXGTBPtG0T6jelV9R2
+	 8hbAzbUfP3D7VkUnV0JaSpuGfp8LqNXjHlDFH2hY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.6 1094/1167] vgacon: Fall back to the dummy console if mapping VGA memory fails
-Date: Fri,  4 Dec 2026 19:08:41 +0900
-Message-ID: <20261204100730.689196280@linuxfoundation.org>
+	Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.6 1095/1167] watchdog: npcm: fix sleeping clock call in restart handler
+Date: Fri,  4 Dec 2026 19:08:42 +0900
+Message-ID: <20261204100730.714676730@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,45 +67,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matt Turner <mattst88@gmail.com>
+From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
 
-commit e3512c7628621f7048a9615d21fd7cf63173c518 upstream.
+commit 4e83ea5b22193fd0db8bcee5682935f1d528705e upstream.
 
-On Alpha, setup_arch() registers vgacon whenever CONFIG_VGA_CONSOLE is
-enabled. On Marvel (EV7) systems whose SRM console is serial, no VGA
-hose is set, so marvel_ioremap() finds no hose for 0xb8000 and returns
-NULL. vgacon_startup() then probes video memory through that NULL
-pointer and oopses in console_init():
+The watchdog .restart callback runs in atomic context: it is invoked
+from the restart handler chain via atomic_notifier_call_chain(), under
+an RCU read-side critical section, on every reboot or restart.  Since
+commit af084fdccfaf ("watchdog: npcm: Enable clock if provided"),
+npcm_wdt_restart() calls clk_prepare_enable(), and clk_prepare()
+takes a mutex unconditionally, so kernels built with
+CONFIG_DEBUG_ATOMIC_SLEEP=y report
 
-  Unable to handle kernel paging request at virtual address 0000000000000000
-  pc is at vgacon_startup+0x174/0x910
+  BUG: sleeping function called from invalid context
 
-VGA_MAP_MEM() is ioremap() on Alpha and powerpc and can fail. Treat
-failure like a failed probe and fall back to the dummy console. If a
-VGA card is present, locate_and_init_vga() still switches to vgacon
-once PCI is up.
+on every reboot.  Worse, a panic-time restart can block on
+prepare_lock and never issue the reset at all.
 
+Get the clock with devm_clk_get_optional_prepared() at probe time and
+keep it prepared for the lifetime of the driver, so the restart
+handler only needs clk_enable(), which is safe in atomic context.
+With the clock permanently prepared, npcm_wdt_start() and
+npcm_wdt_stop() are simplified to clk_enable()/clk_disable() as well.
+
+Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Matt Turner <mattst88@gmail.com>
-Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
-Tested-by: Magnus Lindholm <linmag7@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261111083236.248-1-zhaofeng2@cmss.chinamobile.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/console/vgacon.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/watchdog/npcm_wdt.c |   19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
---- a/drivers/video/console/vgacon.c
-+++ b/drivers/video/console/vgacon.c
-@@ -289,6 +289,8 @@ static const char *vgacon_startup(void)
- 	}
+--- a/drivers/watchdog/npcm_wdt.c
++++ b/drivers/watchdog/npcm_wdt.c
+@@ -98,7 +98,7 @@ static int npcm_wdt_start(struct watchdo
+ {
+ 	struct npcm_wdt *wdt = to_npcm_wdt(wdd);
  
- 	vga_vram_base = VGA_MAP_MEM(vga_vram_base, vga_vram_size);
-+	if (!vga_vram_base)
-+		goto no_vga;
- 	vga_vram_end = vga_vram_base + vga_vram_size;
+-	clk_prepare_enable(wdt->clk);
++	clk_enable(wdt->clk);
  
- 	/*
+ 	__npcm_wdt_start(wdd);
+ 
+@@ -111,7 +111,7 @@ static int npcm_wdt_stop(struct watchdog
+ 
+ 	writel(0, wdt->reg);
+ 
+-	clk_disable_unprepare(wdt->clk);
++	clk_disable(wdt->clk);
+ 
+ 	return 0;
+ }
+@@ -160,8 +160,12 @@ static int npcm_wdt_restart(struct watch
+ {
+ 	struct npcm_wdt *wdt = to_npcm_wdt(wdd);
+ 
+-	/* For reset, we start the WDT clock and leave it running. */
+-	clk_prepare_enable(wdt->clk);
++	/*
++	 * For reset, we start the WDT clock and leave it running.
++	 * The clock was prepared at probe time; only clk_enable() is
++	 * safe in this atomic (restart notifier) context.
++	 */
++	clk_enable(wdt->clk);
+ 
+ 	writel(NPCM_WTR | NPCM_WTRE | NPCM_WTE, wdt->reg);
+ 	udelay(1000);
+@@ -207,7 +211,12 @@ static int npcm_wdt_probe(struct platfor
+ 	if (IS_ERR(wdt->reg))
+ 		return PTR_ERR(wdt->reg);
+ 
+-	wdt->clk = devm_clk_get_optional(&pdev->dev, NULL);
++	/*
++	 * Keep the clock prepared for the lifetime of the driver:
++	 * npcm_wdt_restart() runs in atomic context and may only call
++	 * clk_enable().
++	 */
++	wdt->clk = devm_clk_get_optional_prepared(&pdev->dev, NULL);
+ 	if (IS_ERR(wdt->clk))
+ 		return PTR_ERR(wdt->clk);
+ 
 
 
