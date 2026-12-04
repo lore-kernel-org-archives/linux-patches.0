@@ -1,86 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379543;
-	b=iFJZAmYFxB48os9j0zH3+NP/y+MUKRzUR/Hn02+2Tc/sRFABMyYwrSi1XdtK/eTIwFY1
-	 GEOQZsaHhf3h92c8t9xETWbF0HxJ2+9VP80+krOIg3IjOfDJaMayoW6vpx1OXZdoBvmFy
-	 kN/yCizyyL4Ee6yY3gm9tTLLqYs4347ZVK7a2Z1K6NX5VLpfovsr0TMqYUHj5ozdcz5rm
-	 ChGW5zbGmOaPkmYQ8OGrET3J3ubHjnBfO0sKkcay8A6pvYjpeiQWjiVea7W/zQvGhJJzK
-	 SsOjxEvJ/JGB62JXn+W7WTiS0qtgDUG9i2dfbITDEPwvCNRCz2uOjV0voOavcemZpEQ==
+	t=1796379545;
+	b=5Dnc9/MaxYcsRst6zXYrj1Rc6FD9OLIR+5IVGrNh5iaTWdxoOu6qIhXRl+JTB9e4N0BD
+	 DbXjZZRrDgBOu8dPFT1WQeBqcSQ60WS2VVQG1LsUP/uTmjVq6Z5GnuMpnBR80pJfWuc+7
+	 GWMdUM+ce5bTbwpfuOFtey4LmW89scnZyVmI9AR+IIZqPvxWsMybXx92jp+DpmyG/iR6M
+	 9lP2aaCo6Q4dKRvm7jzwspatVDgpuOTTy5nD1xhh53PrHIappqgW0Uj+6zE6+/NECVzkb
+	 A8zd+3B1Gvz+mHqnaZQOtqsA+qp4Ioj9yHpz4qnYo8591oR8KhU0GBPoU/ej71oE8ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379545;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a6rv3+VYBGkySFsfuO4vLTWMY7NTSAwypW1o2PyHNwg=;
-	b=UUr0/ecUMVAww4kS/ANAxdyUtkbZpXrql6bWgyUIDV/4iRgJaBZUEXuVsTMYHWn7bxDx
-	 3TZU+EbXVqe1da7ZmQ+gSJCCvT8JgDcL6EqXb3JCITXQ9HSz00VWphxb9DiA8l3aftVik
-	 fV62WrOK9X8ZCYCcvOVqJELYzV8/4wKy7VZi/c0f/5TzX1c31mOSlOnEo5iAs3hqFezci
-	 lXdCFXRMOI0pdujzZKjLkqmc2zC90xWwh0+0JnDp/WQGajh+D+liaCwSVQm0gcdo/kCTs
-	 ImLnF9lYSm+sy/2qjVkejpETUG4srRdpMVaCZ50A2dpfWt/sPmi0ej/7iIU06yC/uUA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=byoo0EY3cNNXc/3253w/mASNi13GTsPilLqr76fVwBI=;
+	b=EMvt1vW9JSSOg6yKpjdZiS6S4CcKc03OKmU+XWllAe2Sl57LxLs+rokkjK/9ktJ4m4Of
+	 Saz2JoRWA5fgAhnO0sB6TTBmw5qozB+x6yUqPrTVQ7wWzFvEK2dgzxgDxJsVCedLXTBfQ
+	 luxmnyna3TVqS5eSN7hc0tol8tw7i0WvT9hn0lk3xeSnJ/s+wBVxK13bXFKixXEO06I7z
+	 f6Eyo1Z1Nhpog9P3YBnYoJkMjP7nbkmpwMk2UsEZ9aFZ0DvgLrf+5Qc11XV6DT81yu6Sx
+	 cPDyn8VF4yZMisb+vFbBoEMY2wB0Py/rFcd4/9VwolRHm/6qUu2DpPSga3FAe3SudWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VBItJc13;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jrWQHM76;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FB6606A322;
-	Fri,  4 Dec 2026 10:19:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3539B606A32D;
+	Fri,  4 Dec 2026 10:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VBItJc13
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519771F000C2;
-	Fri,  4 Dec 2026 10:19:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jrWQHM76
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A339D1F000CE;
+	Fri,  4 Dec 2026 10:19:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379542;
-	bh=a6rv3+VYBGkySFsfuO4vLTWMY7NTSAwypW1o2PyHNwg=;
+	s=korg; t=1796379545;
+	bh=byoo0EY3cNNXc/3253w/mASNi13GTsPilLqr76fVwBI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VBItJc13y/UQvtyH63L3Lavg9MuFdaUyRzNssTHBrnKkVYc7DImx2eNjPizsydKes
-	 icHn+Fr0OdpSnyC8rPQq6C+9pHMzoMFINu5MXZspe0x8o+q8FLKWcKBwXHdQIBbvYz
-	 7VhMaqtwm2LzXgJtL6HbfQbtrnxlrsMZD5QTPRiQ=
+	b=jrWQHM76AlxbV/mi6YTtAJvAIF9+hy3spR3Vyqt1oo0q/PMhcbhvwijFYTUwrepfU
+	 JQpGN6hHgV/e5Flt9IA+ioD7edHrwxZJoCVEg4bx+cx08fnjYfP10GBvXgn3fnI9PX
+	 lClwQzcke1J3lahWnIsfhZMUhCNTwu0wd+91Z3UI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Samarth Narang <samarth.colleges@gmail.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Mel Gorman <mgorman@techsingularity.net>,
-	Xu Xin <xu.xin@linux.dev>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	=?UTF-8?q?J=C3=A9r=C3=B4me=20Glisse?= <jglisse@redhat.com>,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Peter Xu <peterx@redhat.com>,
-	Bobby Powers <bobbypowers@gmail.com>,
-	Brian Geffon <bgeffon@google.com>,
-	Denis Plotnikov <dplotnikov@virtuozzo.com>,
-	Doug Gilbert <dgilbert@interlog.com>,
-	Hugh Dickins <hughd@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Martin Cracauer <cracauer@cons.org>,
-	Marty McFadden <mcfadden8@llnl.gov>,
-	Maya Gokhale <gokhale2@llnl.gov>,
-	Pavel Emelyanov <xemul@openvz.org>,
-	Rik van Riel <riel@surriel.com>,
-	Shaohua Li <shli@fb.com>,
-	James Houghton <jthoughton@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	SJ Park <sj@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Mohammed EL Kadiri <med08elkadiri@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0013/1167] mm/ksm: fix userfaultfd protection during merge and unmerge
-Date: Fri,  4 Dec 2026 18:50:40 +0900
-Message-ID: <20261204100702.394118106@linuxfoundation.org>
+Subject: [PATCH 6.6 0014/1167] udf: validate VAT inode size for old VAT format
+Date: Fri,  4 Dec 2026 18:50:41 +0900
+Message-ID: <20261204100702.419685210@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -96,105 +61,41 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Lance Yang <lance.yang@linux.dev>
+From: Jan Kara <jack@suse.cz>
 
-[ Upstream commit 990d6c2194a938a19a8cf94c6cfd75171345089b ]
+[ Upstream commit 5163e6ee1ea744d412fe516235bfd9cab15141dc ]
 
-KSM loses userfaultfd protection when replace_page() builds a new PTE from
-vma->vm_page_prot.  Dropping its uffd bit lets a subsequent write go
-through ordinary COW instead of userfaultfd write protection handling.
-For RWP, a merged page also becomes readable without faulting.
+Validate VAT inode is large enough to contain at least the header for
+pre-2.00 UDF media format.
 
-Keeping the uffd bit and restoring PAGE_NONE fixes merging, but we also
-have to handle unmerging.  An existing KSM page can be protected with RWP
-before MADV_UNMERGEABLE, so unmerging already needs fixing independently
-of preserving RWP during merging.
-
-Unsharing replaces a shared page with a private one and should leave
-userfaultfd protection in place, as do_wp_page() already does for write
-protection.  Currently, an unshare fault reaches do_uffd_rwp() before it
-can proceed to do_wp_page().
-
-- With synchronous RWP, handle_userfault() returns VM_FAULT_SIGBUS.
-  break_ksm() then reports success with a KSM page still merged.
-
-- With asynchronous RWP, protection is cleared before unsharing.
-
-Preserve the uffd bit when merging, and restore PAGE_NONE for RWP.  Let
-FAULT_FLAG_UNSHARE skip RWP fault handling and keep PAGE_NONE on each
-private copy as well.  Unsharing can then complete with RWP still armed
-for a subsequent access.
-
-Link: https://lore.kernel.org/20261026130054.91461-1-lance.yang@linux.dev
-Link: https://lore.kernel.org/all/20261019010934.697895-1-samarth.colleges@gmail.com/
-Link: https://lore.kernel.org/all/20261020055518.36087-1-lance.yang@linux.dev/
-Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
-Fixes: 2d427bb01639 ("mm/userfaultfd: add RWP fault delivery and expose UFFDIO_REGISTER_MODE_RWP")
-Signed-off-by: Samarth Narang <samarth.colleges@gmail.com>
-Signed-off-by: Lance Yang <lance.yang@linux.dev>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Co-developed-by: Samarth Narang <samarth.colleges@gmail.com>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Mel Gorman <mgorman@techsingularity.net>
-Cc: Xu Xin <xu.xin@linux.dev>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Jérôme Glisse <jglisse@redhat.com>
-Cc: Andrea Arcangeli <aarcange@redhat.com>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Bobby Powers <bobbypowers@gmail.com>
-Cc: Brian Geffon <bgeffon@google.com>
-Cc: Denis Plotnikov <dplotnikov@virtuozzo.com>
-Cc: Doug Gilbert <dgilbert@interlog.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Martin Cracauer <cracauer@cons.org>
-Cc: Marty McFadden <mcfadden8@llnl.gov>
-Cc: Maya Gokhale <gokhale2@llnl.gov>
-Cc: Pavel Emelyanov <xemul@openvz.org>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Shaohua Li <shli@fb.com>
-Cc: James Houghton <jthoughton@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Sean Christopherson <seanjc@google.com>
-Cc: SJ Park <sj@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Mohammed EL Kadiri <med08elkadiri@gmail.com>
-Cc: <stable@vger.kernel.org>
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/ksm.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/udf/super.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/mm/ksm.c b/mm/ksm.c
-index cd68f44754af1..13208e214d234 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -1258,6 +1258,10 @@ static int replace_page(struct vm_area_struct *vma, struct page *page,
- 	if (pte_soft_dirty(orig_pte))
- 		newpte = pte_mksoft_dirty(newpte);
+diff --git a/fs/udf/super.c b/fs/udf/super.c
+index 7f71ce6b9b491..9f2b319a754b5 100644
+--- a/fs/udf/super.c
++++ b/fs/udf/super.c
+@@ -1288,6 +1288,11 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
  
-+	/* Preserve uffd-wp when replacing the page. */
-+	if (pte_uffd_wp(orig_pte))
-+		newpte = pte_mkuffd_wp(newpte);
-+
- 	flush_cache_page(vma, addr, pte_pfn(ptep_get(ptep)));
- 	/*
- 	 * No need to notify as we are replacing a read only page with another
+ 	if (map->s_partition_type == UDF_VIRTUAL_MAP15) {
+ 		map->s_type_specific.s_virtual.s_start_offset = 0;
++		if (sbi->s_vat_inode->i_size < 36) {
++			udf_err(sb, "Too short VAT inode size %lld\n",
++				sbi->s_vat_inode->i_size);
++			return -EFSCORRUPTED;
++		}
+ 		map->s_type_specific.s_virtual.s_num_entries =
+ 			(sbi->s_vat_inode->i_size - 36) >> 2;
+ 	} else if (map->s_partition_type == UDF_VIRTUAL_MAP20) {
 -- 
 2.53.0
 
