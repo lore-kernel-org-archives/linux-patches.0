@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389426;
-	b=GClvyP9ntcMmdtvSixcIHQYGDBmfT1Mt5nLPExyXcho1xzczrSXpo1ZwWJtSs2RMX+Lx
-	 KE8QMfCp6QheGOjDhWz9O0UNatgsfKNwp37ooo/F37QHhxKyk6VnfjegFAHSPQSZRly2e
-	 k66PfeGWceWPtL8p+YhTEQ9JnTDGmwCUR/+Ib3qG9kx7OH98y7IJu+6oOZa91GvwQHXY2
-	 lVhfeFnze931FdWJuEShuAPEV/alKca/rchh82oA8TvD110TiTlG5HrOinSn5dtmcoRX4
-	 YyrBB0YGqQAEqn5OV8ToY2cK7EPtlmUdt1hbVJqo2aWEKjUuLuato0IXIpAX4oTsSxQ==
+	t=1796389429;
+	b=lTk4Uud3+QMlp2PJo5dqZ2w01bBkaJcixr75bilTzwgwlW5mdTyEVcy0LiMfYj//ok/p
+	 mhfRI3XlvmmdGdraoWPM5TEdUeZFZHR4n5X5Cj7zaoQ0O0KbOFUDuX0dmz+WaPFnytsy2
+	 acuzUi2LsR87IW8UzMh0kydutETm0O5cl4xe5J6TGi5wYrWpjxuLE8rBKQ4YEV7phG3cs
+	 hPdax733JlHQ0x4LZDbUUavaDEQsKnlkvNYeuQy47PjcL4myCmes38fO+rilxOlVzs+ba
+	 N5HFZUiI830CnRQI6THNyAcezSITz3gtbikd79Cgv363xqNT04UDeBFacYo3US7mu0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389429;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0Pk50wSTgddEz+b54Bedms8RfA9XzcSvZQWZf0g80Ow=;
-	b=DuGy3nsw6Dssa1SFAES1ZcNDjULrPVrsXf7pSXrieY6dbHsvJ7S97WebLYUg2HmzXyTI
-	 UOfJwKrlli1x74w1AiZSkHLyWHXt30G2n6M304O53yx47Q6oPpdzoVJKjNdiK1uczXGVv
-	 bfkpKGic+rgaGIaFnek02MApn4HvHSl/ZIFl7eQR8vAcuHnpYmJvVlmHwy6/1sPKw8UpZ
-	 pmMegCZw/nj3Cca3cp/QXbAbL6eZoc5GNkBlvDDoJXTuu7jUn6Q7xp7bSona0dBBAbpbB
-	 k73J59+xpAqilrvGvQ8g//PmdIZNluylBYP2htwt7G8MRrbMqNZi2FMVStCBW5BldQQ==
+	bh=m6fpbcwnTDlqQh2W/mUlKtWox0vPj3Nkc3pRlF8reDY=;
+	b=KC6B7Mdbje0Zy6RFyr2Mxpvr2/60/nQ7RfYyIUp1LPTgq4NSl7I5rj7ewIx0gOYn2Cry
+	 iH5m8cMM85sMVSkpuwi7EqpdPsv2vrCHmpAHk8Z99bhk9t7h51EKKcs1Lj5RVdPwcSYpo
+	 2fkUgr0gjyc9qNXkYrLAGWh5GHC0LQVLOhaQxYI2YhQOUKKiswxuKkvASP5APFtlRXe7q
+	 +p2Cm3qkl2cN2vpbEJ66JqhNNun4UsPvQAblbOh+REh0JiCoIF5SFf18wuLcR2m1cg7jJ
+	 8N8+NAhXg142I9TImn8rCCt+UJMrf7cVr5SYlkjg1aaq5gKKJ7RCzWw0sMEhgYc9Axw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ioo6bqVg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W5C0AsgU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B135606A322;
-	Fri,  4 Dec 2026 13:03:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2443F606A32C;
+	Fri,  4 Dec 2026 13:03:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ioo6bqVg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4111F000C2;
-	Fri,  4 Dec 2026 13:03:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W5C0AsgU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8511F0092C;
+	Fri,  4 Dec 2026 13:03:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389426;
-	bh=0Pk50wSTgddEz+b54Bedms8RfA9XzcSvZQWZf0g80Ow=;
+	s=korg; t=1796389428;
+	bh=m6fpbcwnTDlqQh2W/mUlKtWox0vPj3Nkc3pRlF8reDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ioo6bqVgENy8SptNIboMp+GXl/ku9hAcvgVRGeVkzugBuy5LDbUZT3GZtwFpBDdpz
-	 Li6frW344OMi0MMDraqGES6AzsTc8UolI8/lKka4lx3ROzejAl4AoolSlZGBw++v5I
-	 ll51ebVRgtrEGnApX5hgDpgeflu1BOy86YRIlR9E=
+	b=W5C0AsgUbFxMaAujrbJFjUh3nYgwITJ23mkoi9Fa0DlhJBVitDEvN+i3wL5acHLIc
+	 Sg7kAuvx89dF4IlKjgzlu9nR6+GrlrlK/KZI8++OCb2OLVoOLYUuVooWmgyyb+3TyL
+	 QEBEzt3357s+dTjiYlZBh9hrEGC84oI9e09iwEAU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yves Bieri <yves.bieri@theori.io>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0988/1059] sctp: do not free a new asoc peeled off while sendmsg slept
-Date: Fri,  4 Dec 2026 19:08:39 +0900
-Message-ID: <20261204100709.593416257@linuxfoundation.org>
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Alexander Shiyan <eagle.alexander923@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 6.1 0989/1059] spi: Fix runtime PM imbalance on pump transfer message error
+Date: Fri,  4 Dec 2026 19:08:40 +0900
+Message-ID: <20261204100709.617853539@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,94 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yves Bieri <yves.bieri@theori.io>
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-commit f2540da93a113d3f0a70fd0961e00eb849ce8342 upstream.
+commit bb5caf7a2e0b2dae8e8905d32fc376703eabcfc4 upstream.
 
-When sctp_sendmsg() creates a new association and sending on it fails
-with anything but -ESRCH, it frees the association. The send can
-sleep in sctp_wait_for_sndbuf(), which releases the socket lock, and
-meanwhile another thread can peel the new association off to a new
-socket. The wait then returns -EPIPE, and sctp_sendmsg() frees an
-association that now belongs to the peeled-off socket, without holding
-that socket's lock.
+The current SPI message pumping code may drop the runtime PM twice when
+an SPI message cannot be sent:
 
-If the peeled-off socket frees the association first, e.g. on close(),
-sctp_sendmsg() frees it a second time. Otherwise a syscall running
-concurrently on the peeled-off socket can use it after sctp_sendmsg()
-freed it. Both are reachable by an unprivileged user. The double free
-on net with KASAN:
+spi_master spi2: noqueue transfer failed
+rockchip-spi feb20000.spi: Runtime PM usage count underflow!
 
-  BUG: KASAN: double-free in sctp_tsnmap_free+0x5c/0x80
-   sctp_association_free+0x1eb/0x750
-   sctp_sendmsg+0x15ff/0x2020
-  Freed by task 836:
-   sctp_association_free+0x1eb/0x750
-   sctp_primitive_ABORT+0x85/0xe0
-   sctp_close+0x22a/0x8d0
+Fix the problem by always keeping the runtime PM count increased when
+exiting __spi_pump_transfer_message(), as the caller handles decreasing
+it.
 
-Commit dfcb9f4f99f1 ("sctp: deny peeloff operation on asocs with threads
-sleeping on it") fixed this double free by denying the peeloff.
-Commit cea0cc80a677 ("sctp: use the right sk after waking up from
-wait_buf sleep") replaced that check, and commit a0ff660058b8 ("sctp:
-return error if the asoc has been peeled off in sctp_wait_for_sndbuf")
-reverted it to return -EPIPE, without restoring the check.
+Note, that the function already keeps the RPM usage counter increased
+for the error paths following after the prepare_transfer_hardware step.
 
-Fix this by holding a reference on the new association while sending
-on it, and by freeing it on error only if this socket still owns it.
-asoc->base.sk only changes in sctp_sock_migrate(), which runs with this
-socket locked, so the ownership check is stable. The reference keeps
-the check safe if the new owner frees the association meanwhile.
-Userspace still gets -EPIPE, and the association stays with the socket
-it was peeled off to.
-
-This was found by Xint Code, an AI code review agent, and reproduced as
-an unprivileged user on net with KASAN (trace above), without modifying
-the kernel or using error injection. With this patch the sender gets
--EPIPE and the association keeps working on the peeled-off socket.
-Without a peeloff, a failed send that created the association (EAGAIN,
-EINTR) still frees it, and a peer ABORT while the sender sleeps still
-frees it exactly once. The SCTP selftest sctp_vrf.sh passes. The
-reproducer is available on request.
-
-Fixes: a0ff660058b8 ("sctp: return error if the asoc has been peeled off in sctp_wait_for_sndbuf")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yves Bieri <yves.bieri@theori.io>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261112172149.27355-1-yves.bieri@theori.io
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: bef4a48f4ef7 ("spi: Fix null dereference on suspend")
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Tested-by: Alexander Shiyan <eagle.alexander923@gmail.com>
+Link: https://patch.msgid.link/20261110-spi-runtime-pm-fix-v1-1-8601ebb2f6a8@collabora.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/socket.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/spi/spi.c |    4 ----
+ 1 file changed, 4 deletions(-)
 
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -2061,6 +2061,11 @@ static int sctp_sendmsg(struct sock *sk,
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -1653,7 +1653,6 @@ static int __spi_pump_transfer_message(s
+ 	if (!was_busy && ctlr->auto_runtime_pm) {
+ 		ret = pm_runtime_get_sync(ctlr->dev.parent);
+ 		if (ret < 0) {
+-			pm_runtime_put_noidle(ctlr->dev.parent);
+ 			dev_err(&ctlr->dev, "Failed to power device: %d\n",
+ 				ret);
  
- 			asoc = transport->asoc;
- 			new = true;
-+			/* sctp_sendmsg_to_asoc() may release the socket lock,
-+			 * and the new asoc can be peeled off meanwhile.  Hold
-+			 * it, and free it on error only if sk still owns it.
-+			 */
-+			sctp_association_hold(asoc);
- 		}
+@@ -1674,9 +1673,6 @@ static int __spi_pump_transfer_message(s
+ 				"failed to prepare transfer hardware: %d\n",
+ 				ret);
  
- 		if (!sctp_style(sk, TCP) && !(sflags & SCTP_ADDR_OVER))
-@@ -2082,8 +2087,11 @@ static int sctp_sendmsg(struct sock *sk,
+-			if (ctlr->auto_runtime_pm)
+-				pm_runtime_put(ctlr->dev.parent);
+-
+ 			msg->status = ret;
+ 			spi_finalize_current_message(ctlr);
  
- 	/* Send msg to the asoc */
- 	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
--	if (err < 0 && err != -ESRCH && new)
--		sctp_association_free(asoc);
-+	if (new) {
-+		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
-+			sctp_association_free(asoc);
-+		sctp_association_put(asoc);
-+	}
- 
- out_unlock:
- 	release_sock(sk);
 
 
