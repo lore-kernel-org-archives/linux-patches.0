@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382051;
-	b=jV+mqLShcKbnNmVkYvFtG+YjE866veuVNU8YDDeGs+oje1Gk7rbYTlBppQEwutqY2AZG
-	 OIKfrMZyKwVWBhCPbLrxfWcjkajQI9rR7vB1msU/jYb+wwEaiDz6SWwJOxOqtAksDVhS8
-	 OBMjXZulWoIziBCaxITBOqca2jUMSOkoytxAklFhGDtbQZWjTji0hYkb+q7hXLffI/3ak
-	 Ya0VHMvk+PJ8urf53+f7B15DZ6pMlXFwjJ8nDqld9pBNjjVGt4Y9IKvqaztgOmJ1d7BR7
-	 jcF/TFkUGXu4sTgJwzte83Ajhf7+SLp7TxY+IzfWTHxZtR+Vi24Q4H/Nr4TpK8412iQ==
+	t=1796382054;
+	b=a6w4hCFh9xbg/wGMDEjwtjCtI69EM6yO8Y4pO61dtBZORJLjsu4m2VwWGbBClpHb5aaT
+	 50IXjrostWeXrgTzEfhu1RWL1x/sKoCkBn65CxbF693YwqDSd7BxufdzVO5SGDFRLZ8dL
+	 N9jDCP9DcZcCCu8qCxOeqFGK7IZhG6JcmJF3xS9ELl8385M9sfAvUpZiF1c8JI4szHxWQ
+	 pOKChR7kUynEYWk4P8UzU41jUakuEIu0uY/gW0Iuy+w4Q/Z1dBON64jC7pwbMXM2aZVDT
+	 SUI9ywpQfN7IsxyoKexATWjvoopvVam5456L7NJQf53tAfjUHSg7T3AQMGruVbSbiUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382054;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XmRLnOsjav0xmOEFYPW0MpFErUaHS2IgNVZ7BAg6StY=;
-	b=1dbtXAahGPdON5UbyIpdYh5OzLs/JDjPKpUtxmFyMJbGtxfVJ8bpJ9Np6qJWFqlZ3pW2
-	 7JD358hU8uXH8aa7c7Um/xBLNJFoAxAnewQHMAzbqVkPMhKYp5Qb0xovL4SZlfs+kJpwT
-	 r/OeduOPqCY7GpmTG3yKRE9+AqTajpKFtlWgpILmSUoCWxEfY2T2vrqtW/3+b3nJEDrxv
-	 YZN3RpJty8YoGtF4X/ShFqz8Xdz1Y1z43ARrs1JbWEW/MNMaHfYNMybHpuYWZHn0WdNrZ
-	 1bfohgvK+4/cHfy6wsC6wyZW1XtxacADPUzA4PdMrnP1fbXLfNEWuQIJqJNBdj+LUFA==
+	bh=udrkZzpQQQlt/l+uv3TdArlyP37fgbpSC3wE0liPzmI=;
+	b=xCnXaVz+53qtU9LXqo6ZTgh50JFFsCW/ZFq4SRray3qAIVCSfN3fLefam6W8G0x8Ao2M
+	 xaWqZLLcl4QlsRFjLO52PEEOLniuBBslxp84OscVzfUk4yrI+MAHsK6wA9Q2DewbUJP81
+	 8C0IkoszjS6xTBoy7UCi8Sn7pZRxKhaVgvpU50qwQ0jrfCI4n6DWqJaA1PiV4r9U7LT1t
+	 IndAm13sXJ4wdrSZxVOzAv/IEyUbofYqAbefhNcvz+JZnRZPtWxudSuo18XusFsP7Cyu4
+	 raUEGe1NUxJHXHppBNCLDZTqpR0EAL1Tu4OaqbpOkTs6a9rIEDJPjSePc6j5rkbu3xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Ju4bbf/l";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=skclucMb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85FD606A322;
-	Fri,  4 Dec 2026 11:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59007606A334;
+	Fri,  4 Dec 2026 11:00:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ju4bbf/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3048C1F000C2;
-	Fri,  4 Dec 2026 11:00:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=skclucMb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 817551F000C2;
+	Fri,  4 Dec 2026 11:00:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382051;
-	bh=XmRLnOsjav0xmOEFYPW0MpFErUaHS2IgNVZ7BAg6StY=;
+	s=korg; t=1796382054;
+	bh=udrkZzpQQQlt/l+uv3TdArlyP37fgbpSC3wE0liPzmI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ju4bbf/lrZhANpvxXYHBdVQsE9THUbzozlwWiDGt8UKQzSSpbRJ+EbfpPYndEXRum
-	 DeBWvA1F5nt80XwkMUNokqehUJ8v9QRwTHuKfjxaou0XnCydhg/wVWjanMa/IERcdY
-	 w0O48ec1vl6D12zNSluwH8pBjRwtup33vs7MI68U=
+	b=skclucMboYQcyyzGRd2WHP4vYBTw0xEx3sN+dJGto3dvDsIM6fDm+AlvTI2oXhbdT
+	 PLh9XvgTiwxYZQ1n4WJscoCgc/9YNeIduMamteYkLQoEIbqOOXu5qEvCEUg0NB1tfT
+	 +88Xug1SsbHRNE2ICEy5H17tK9+FUxhIK3YdlXWk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Nicolai Buchwitz <nb@tipi-net.de>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 288/703] net: bcmgenet: accumulate the DIM packet and byte counters
-Date: Fri,  4 Dec 2026 19:03:07 +0900
-Message-ID: <20261204100635.446946463@linuxfoundation.org>
+Subject: [PATCH 6.18 289/703] net: bcmgenet: reset the Rx discard count with the ring
+Date: Fri,  4 Dec 2026 19:03:08 +0900
+Message-ID: <20261204100635.472473102@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,42 +71,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Nicolai Buchwitz <nb@tipi-net.de>
 
-[ Upstream commit a15079369636f4324d2985cede7ce7fbefddf4b3 ]
+[ Upstream commit e99faa3a16209ea5d0b83cc58b64785efd2d9045 ]
 
-net_dim() computes rates from the difference between two samples and
-needs running totals, but bcmgenet_desc_rx() passes the counts of the
-last poll. Adaptive coalescing then picks profiles from wrong rates.
+Ring init clears the hardware discard counter but not
+ring->old_discards. Discards after an ifdown and ifup or a resume are
+then missing from rx_missed. On a CM4, after an ifdown and ifup, 3666
+discards showed up as 0 in rx_missed.
 
-On a CM4 at a steady 300 Mbit/s UDP, DIM changed profile about 1000
-times in 20 s. With the fix it settles, and Rx interrupts drop from about
-4500/s to 2240/s.
+Reset old_discards together with the ring.
 
-Accumulate the counters instead.
-
-Fixes: 9f4ca05827a2 ("net: bcmgenet: Add support for adaptive RX coalescing")
+Fixes: d26ea6cc48da ("net: bcmgenet: collect Rx discarded packet count")
 Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/genet/bcmgenet.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/broadcom/genet/bcmgenet.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 52b5e8daf9276..ec40f373cea07 100644
+index ec40f373cea07..245c7878c5f22 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -2487,8 +2487,8 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
- 		bcmgenet_rdma_ring_writel(priv, ring->index, ring->c_index, RDMA_CONS_INDEX);
- 	}
+@@ -2827,6 +2827,8 @@ static int bcmgenet_init_rx_ring(struct bcmgenet_priv *priv,
+ 	ring->read_ptr = start_ptr;
+ 	ring->cb_ptr = start_ptr;
+ 	ring->end_ptr = end_ptr - 1;
++	/* Zeroing RDMA_PROD_INDEX below also clears the discard counter */
++	ring->old_discards = 0;
  
--	ring->dim.bytes = bytes_processed;
--	ring->dim.packets = rxpktprocessed;
-+	ring->dim.bytes += bytes_processed;
-+	ring->dim.packets += rxpktprocessed;
- 
- 	return rxpktprocessed;
- }
+ 	ret = bcmgenet_rx_ring_create_pool(priv, ring);
+ 	if (ret)
 -- 
 2.53.0
 
