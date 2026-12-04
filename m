@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379400;
-	b=1PWpbMpdx0Yq1rjUVemPFWcDVdpfK9tS/9mGRC+vu4zKDU6PVkA+Uip7hB97zVYZVxGr
-	 ssz2Pz6xvV+9zfoBzfMlXIF7cMsT0JU4l43GGOBe4QlDK3nt+y9U6tMJPLIZvZRv/0JBh
-	 jAwea2a86UaimwFgnW/7KWnqOcW4owFJJDLD2bkk/sc9gGkmDY0vJDGYpXjA6KPr3AErI
-	 d6H+tila2/3ugL08IfSxwpMpdOAsmq2DIihnrvMTmbxupIx84PAFr2wPfO1EBQ+JRwk+5
-	 MCdm7PxYRtVJ6HXgPumUr498iDFNQR8v2OxTQ2eHqeItouZOtuBxd4YZ88uy7uiT9nA==
+	t=1796379402;
+	b=c8RbygzEyN4NjkEtG/GDeLVOrb14u1tCz52giHgMNpcY1o2HTEN6V+1zHwz2qo+rkwbm
+	 DU3GgA7igkuM2qZwd9BVqpBXX3k4Vj00r5A7J2wE3veRXlZYASkNEO88N+vzRjNVmQSqc
+	 TqpwVOjizwW29KGgdlFg5GTnnAVXm9uaGRuR5ovYvrRDhCzlXw2qDMAv+O7Rjf+WR2Jmr
+	 pZkhQ72MRboJSb9lTVPqLbMKZPa7xUiHvfX6lHwGPP/fAJf5e4f/gU6dvts6a1HZUu2Wc
+	 grYH00b3bJEi3L0vOcp1OS7cQzH0FC1aB3nuBWekBElI+/wxnkOPSc1QNy/0Vlx4UJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379402;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gwW00sJVPGoinHdFQRwjc3Gc0DWRFxv96O9+nRAYKrQ=;
-	b=kIsMbu68VQrrQ0vwRl4ZVXi4OKEPku3ILWdNCYQuq0HuSdULoHLCamXsTAVn68DIeiwP
-	 b8ss/Af+Q+n4mfxrJuH5d81aupHKVaqS02kmNCiYZ+MCUllvyYncLD+2qGUl0bRKLnU/y
-	 5ufRLcOC28M7uIJ1+D6V0S+1i73eYbKjdJFrDMyMoEJTHj0naTTem98JoB348vTRUw7TP
-	 +JuOk5+4DAjCEEAltfiVRpaC7AdifBtb1QooH8xtlkKYMI3lpTMTD1lkNmyI50WjnBmH9
-	 yN7xcqyv+kfJnT/nX5lhn2H6ZlSk2RZyS/19g964YcYLWFJA3mcDMeFRr7elghuzVmw==
+	bh=lndyAdfiFcizdg7Sn11qaojZVvFsI368p0WLeHKG+ZY=;
+	b=SYqw4pW/boA6XLrPZca2ncgLSisa2eOyzalZvdt6MCg8qPrXyYuGXMCz2A/RLO5OZSpR
+	 AxX0cyUVtokgxPgOdguQo5ojq29fqEQJ3K5/AKNMCvR5LwD8UcM1luOC/6xVvtEvhKZan
+	 wqrNdHBrHa3mwzP8cP89BXGXMd2IONnZsfoaFkWomska6KCPBL+QtrrSVM4/ccJYBvkbk
+	 B4wrujObioXDvgzMSaXYx2bQWl9MiW0ORKLcmiA8yeSf+1Q7X5/VFpn0+Ih6E5gD5Ba08
+	 Qd0UZzDHu9ns0bxmPuJkVkRtH9akwURVgKws+lpoWcJApM2nXuHGlfDTbFA811Y7aFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w0j3ciwx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FaXGuMHP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ECC606A32C;
-	Fri,  4 Dec 2026 10:16:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69E1606A322;
+	Fri,  4 Dec 2026 10:16:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w0j3ciwx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFF8E1F000CE;
-	Fri,  4 Dec 2026 10:16:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FaXGuMHP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0230E1F000C2;
+	Fri,  4 Dec 2026 10:16:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379400;
-	bh=gwW00sJVPGoinHdFQRwjc3Gc0DWRFxv96O9+nRAYKrQ=;
+	s=korg; t=1796379402;
+	bh=lndyAdfiFcizdg7Sn11qaojZVvFsI368p0WLeHKG+ZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w0j3ciwxDWjhz6p8cR8N+exUpI6Wqk1SJCrMu/aEwtzQf4kDiWrWU/VO+spmtLiD8
-	 zGJEmBUmeUKtcYBwHiJu+04ZOQTPx37A6jkXNAy9MY/zduIbTEQ24aLgVewhqdqk6M
-	 zviSHNnUcV0mbMYbHgsAMUVACo7heH0o0stpFHW8=
+	b=FaXGuMHPmNveY5uX/uxL3y1oKx1nqhJi/g350vgsoYptkexLHDvvvMfTCj6IUSXA4
+	 6hwOvdMG3nlhx8QEsPDnMYCKzETkmWDmFXzxVWLhq5NtYa3Cw1XUU6y97U1VLAPdoB
+	 XZkUPw5Rkx+WhNG/HwTVm19F3vgDSt57vSAt+y/E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 003/555] virtio: add virtio_device_shutdown() helper
-Date: Fri,  4 Dec 2026 19:00:46 +0900
-Message-ID: <20261204100604.096938820@linuxfoundation.org>
+Subject: [PATCH 6.12 005/555] virtio_balloon: quiesce balloon work before device shutdown
+Date: Fri,  4 Dec 2026 19:00:48 +0900
+Message-ID: <20261204100604.159655575@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -72,103 +72,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Denis V. Lunev <den@openvz.org>
 
-commit 0d8aebe089b4ba887e792884cf041ce9f1040ff4 upstream.
+commit 7e17eef04600c399c7e0f5ce765da5cf9d40d8e1 upstream.
 
-The generic virtio bus .shutdown handler, virtio_dev_shutdown(), breaks
-and resets a device once it has established that the driver has no
-.shutdown of its own. A driver that does implement .shutdown, to quiesce
-its own activity first, still needs the same break and reset afterwards
-and would otherwise have to open code it.
+Commit 8bd2fa086a04 ("virtio: break and reset virtio devices on
+device_shutdown()") added a generic virtio bus .shutdown handler that
+breaks and resets every virtio device during device_shutdown(), i.e. on
+reboot and kexec.
 
-Factor the break + synchronize_cbs + reset sequence out of
-virtio_dev_shutdown() into an exported virtio_device_shutdown() helper so
-such drivers can reuse it instead of duplicating the core logic.
+virtio_balloon provides no .shutdown of its own, so that generic path
+runs while the balloon's asynchronous work is still armed. Once the
+device has been broken, virtqueue_add_inbuf() in
+virtballoon_free_page_report() returns -EIO and trips its
+WARN_ON_ONCE(). On a kernel booted with panic_on_warn that turns an
+ordinary reboot, for example a kexec based upgrade, into a fatal panic
+in the middle of device_shutdown(), so the machine never reaches the
+new kernel.
 
-No functional change.
+Relaxing that single WARN_ON_ONCE() would only hide the symptom: the
+inflate/deflate and OOM paths do not warn, they call
+wait_event(vb->acked, ...) and would instead block forever on a broken
+queue that can no longer complete. The device has to be quiesced, not
+just kept quiet.
 
+Add a .shutdown handler that quiesces the balloon via the shared
+virtballoon_quiesce() helper while the device is still alive, and only
+then breaks and resets it via virtio_device_shutdown(). Unlike
+virtballoon_remove() the balloon workqueue is not destroyed, as shutdown
+does not free the device and cancel_work_sync() together with stop_update
+already prevent any further work from being queued.
+
+Fixes: 8bd2fa086a04 ("virtio: break and reset virtio devices on device_shutdown()")
 Signed-off-by: Denis V. Lunev <den@openvz.org>
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260624140846.2616797-2-den@openvz.org>
-[ adapted to 6.12: no virtio_irq_get_affinity(), put the helper above virtio_dev_shutdown() ]
+Message-ID: <20260624140846.2616797-4-den@openvz.org>
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio.c | 41 +++++++++++++++++++++++++++--------------
- include/linux/virtio.h  |  1 +
- 2 files changed, 28 insertions(+), 14 deletions(-)
+ drivers/virtio/virtio_balloon.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
-index 8241024f0890b..f70ae3a672f72 100644
---- a/drivers/virtio/virtio.c
-+++ b/drivers/virtio/virtio.c
-@@ -379,6 +379,32 @@ static void virtio_dev_remove(struct device *_d)
- 	of_node_put(dev->dev.of_node);
+diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
+index a3b6e38752ab9..14443e66d118a 100644
+--- a/drivers/virtio/virtio_balloon.c
++++ b/drivers/virtio/virtio_balloon.c
+@@ -1158,6 +1158,12 @@ static void virtballoon_remove(struct virtio_device *vdev)
+ 	kfree(vb);
  }
  
-+/**
-+ * virtio_device_shutdown - break and reset a device on shutdown
-+ * @dev: the device
-+ *
-+ * Drivers with their own .shutdown method should quiesce their activity and
-+ * then call this to stop the device the way the generic shutdown path does.
-+ */
-+void virtio_device_shutdown(struct virtio_device *dev)
++static void virtballoon_shutdown(struct virtio_device *vdev)
 +{
-+	/*
-+	 * Some devices get wedged if you kick them after they are
-+	 * reset. Mark all vqs as broken to make sure we don't.
-+	 */
-+	virtio_break_device(dev);
-+	/*
-+	 * Guarantee that any callback will see vq->broken as true.
-+	 */
-+	virtio_synchronize_cbs(dev);
-+	/*
-+	 * As IOMMUs are reset on shutdown, this will block device access to memory.
-+	 * Some devices get wedged if this happens, so reset to make sure it does not.
-+	 */
-+	dev->config->reset(dev);
++	virtballoon_quiesce(vdev->priv);
++	virtio_device_shutdown(vdev);
 +}
-+EXPORT_SYMBOL_GPL(virtio_device_shutdown);
 +
- static void virtio_dev_shutdown(struct device *_d)
+ #ifdef CONFIG_PM_SLEEP
+ static int virtballoon_freeze(struct virtio_device *vdev)
  {
- 	struct virtio_device *dev = dev_to_virtio(_d);
-@@ -397,20 +423,7 @@ static void virtio_dev_shutdown(struct device *_d)
- 		return;
- 	}
- 
--	/*
--	 * Some devices get wedged if you kick them after they are
--	 * reset. Mark all vqs as broken to make sure we don't.
--	 */
--	virtio_break_device(dev);
--	/*
--	 * Guarantee that any callback will see vq->broken as true.
--	 */
--	virtio_synchronize_cbs(dev);
--	/*
--	 * As IOMMUs are reset on shutdown, this will block device access to memory.
--	 * Some devices get wedged if this happens, so reset to make sure it does not.
--	 */
--	dev->config->reset(dev);
-+	virtio_device_shutdown(dev);
- }
- 
- static const struct bus_type virtio_bus = {
-diff --git a/include/linux/virtio.h b/include/linux/virtio.h
-index 2759e2c24d6ea..2d8820c0832af 100644
---- a/include/linux/virtio.h
-+++ b/include/linux/virtio.h
-@@ -180,6 +180,7 @@ int virtio_device_freeze(struct virtio_device *dev);
- int virtio_device_restore(struct virtio_device *dev);
- #endif
- void virtio_reset_device(struct virtio_device *dev);
-+void virtio_device_shutdown(struct virtio_device *dev);
- 
- size_t virtio_max_dma_size(const struct virtio_device *vdev);
- 
+@@ -1228,6 +1234,7 @@ static struct virtio_driver virtio_balloon_driver = {
+ 	.validate =	virtballoon_validate,
+ 	.probe =	virtballoon_probe,
+ 	.remove =	virtballoon_remove,
++	.shutdown =	virtballoon_shutdown,
+ 	.config_changed = virtballoon_changed,
+ #ifdef CONFIG_PM_SLEEP
+ 	.freeze	=	virtballoon_freeze,
 -- 
 2.53.0
 
