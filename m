@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388595;
-	b=ObpS/O1HD5KzYADQnRzJhNRnX9o9XKnZt0Oj2yJHIDku86zWfieIlkyvKPsBi4FPeX0Q
-	 CKFh5tbVQk0VtieHDlHIkdqsGZXeuJmQdO2z4zIgpK48wobLqz0pmQ1iO4tkRBTHsS2Nu
-	 p64WxbFEJS0qwea5bRoHp8V932ewwu8eTr4wACF4MrnpDvW5YA2DiKjmvKJcgAsKL2UnB
-	 cQAidkzmbokB32kmI/c/ibUuuif4MI7ww1hg7o7J4ftCh29t20vTCUuUfVAXpXxBs468r
-	 JI2K9Cf+Oo74VAUMv0uTcwbfHphOTpHpHZbkuqFfpWbBBvgMdjoXwH6F6vLkKoqCkCw==
+	t=1796388598;
+	b=WOA+TUnUkikfKD17tOXxtP43AowLyVfDwnH4bsrsFOOJjvjQmVQkTmyCZFdXycSBteJe
+	 VKCfnp/lqZRbUW9b9SKGn6l1v3dlq4rFBlV7p0/zZDQ2GfiZik6Rsri3fZV3wgU9hAbrX
+	 EeAlSKsWjoFhVVuYo20q7Qu1p7uqahGoKsvo4wtjMU7e4GF9y7TQdP8QAu681uClT4OBU
+	 ftLVRVgGItTcE5tws4dFY8HUtq+NQohybBrdqJXpGnBo/5rFQpnuujv59QUG4iVdcZ/XD
+	 BTVOauNNeTX8xm5flH3ZybXzdDlkFktL27jR2RdzaCX5RCOP4IUef5UTohGzDaTxv3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388598;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dyDPWcneEa5Ji+GGaTM5FyWVe+wJaAFsSnn24uniOmg=;
-	b=edSD+fgV1qxQTVJFHiVouY5XkfXn1CJWXUdWNDDfptasK1LMVXWX4mP1upJFTn9LXBq4
-	 EXPQ6b0sGtIb3tStPVchO3D5NEegpFT8Igg04NQXSEPb4bRxOeeT4thkGfhTlDUqBDiYW
-	 4i9d+YXYdQyvOYa2su90YzmD/AUowTfPfP8hCpGyHaH7mtc8wJo8k2+yCBwGwob3MsNvK
-	 prELKqq4mZc9sOct8apYlp+KsuaqVL0Az8hlvanIgGc5GUfYU6KgIHLy83nknRfTrMR6y
-	 Ec/uD5d7sDl7KuENyVnmKr5JGhnsh8p9LrjXFdkBxm72mZ5rOFCDUbDzAUFYWl/onWg==
+	bh=Q7K+hAAtBMrjKBSh8VeUHmBm9SsHijy56n2iB+pP9Hw=;
+	b=k2LObEYEpilUw/juwVpW/rTjsOIvBhEqVuvb86sOWbOdusnoSet/w0NCir3vZCtqO6LK
+	 F/gRP+gdREIWkmaqpFRz0K/ZaHrL4Dg4Zdbr7ifSIwruR35T/OJehT7DCwxaB2fqOaLS6
+	 s+HKdgB9epwTyl+sJ+0jUZrT1Z8rMEvgMQk3DSMQprAEVApuOa7lqSiW7MnDSTHK9qSyP
+	 argtiLwSgjDSB2wSUGK/+yqKw9vBZIgD4wtJYbhkvWCXcnzsSt5uBsJg6dvqy6cEgb/WF
+	 n6joxt6PkNGZKMuHsOifrKGOHAtIn9V/iW5M2ENk3aVrfSpAmE2Ym8UiSVqCQ+1ApSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0ckvMasX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lIy5DoBw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B709606A32D;
-	Fri,  4 Dec 2026 12:49:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B451606A322;
+	Fri,  4 Dec 2026 12:49:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0ckvMasX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F73A1F000C2;
-	Fri,  4 Dec 2026 12:49:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lIy5DoBw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755FF1F000CE;
+	Fri,  4 Dec 2026 12:49:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388595;
-	bh=dyDPWcneEa5Ji+GGaTM5FyWVe+wJaAFsSnn24uniOmg=;
+	s=korg; t=1796388597;
+	bh=Q7K+hAAtBMrjKBSh8VeUHmBm9SsHijy56n2iB+pP9Hw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0ckvMasX754fTKTk6HIhAR22xoeHZMtcR6dfluDSTzX3WD1DXIHLjRbSfGpSTTKvh
-	 020ONzXM6BxHJoUiFEZIrPRCRRb63qbOEYhay+O/ggesBbGcQWN546SrwOmyze6I7U
-	 ft8F2pWtMffy9YEES0sb6pQu0Ra220ClE8pOzyM0=
+	b=lIy5DoBwjvmVGFyq6BtiPPgnt7x5PGMm9pNyDv0+LerH4x8kVmkttSRAZxBUsoSBS
+	 CWNRzRv11CEwSruFhZWtVwadVv8HkbXMUlfRBZmAE+/mUCDVLRQ5de6SeGESJZigOD
+	 GhHhsEBQmxaxkzlUXavTdXYGzaikAkDDedsTsoWw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Salman Alghamdi <me@cipherat.com>,
-	Luka Gejak <luka.gejak@linux.dev>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0681/1059] staging: rtl8723bs: rtw_mlme: add bounds checks before ie_length subtraction
-Date: Fri,  4 Dec 2026 19:03:32 +0900
-Message-ID: <20261204100701.647690599@linuxfoundation.org>
+Subject: [PATCH 6.1 0682/1059] serial: sh-sci: Check that the DMA cookie is valid
+Date: Fri,  4 Dec 2026 19:03:33 +0900
+Message-ID: <20261204100701.671981589@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,61 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Salman Alghamdi <me@cipherat.com>
+From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-commit 88e994c57a79f62d5338231d8d37ee8dd98baffe upstream.
+[ Upstream commit c3ca8a0aac832fe8047608bb2ae2cca314c6d717 ]
 
-Add guards to ensure ie_length is large enough before subtracting
-fixed IE offsets to prevent unsigned integer underflow.
+The driver updates struct sci_port::tx_cookie to zero right before the TX
+work is scheduled, or to -EINVAL when DMA is disabled.
+dma_async_is_complete(), called through dma_cookie_status() (and possibly
+through dmaengine_tx_status()), considers cookies valid only if they have
+values greater than or equal to 1.
 
-Fixes: 2038fe84b8bd ("staging: rtl8723bs: fix spacing around operators")
-Fixes: d3fcee1b78a5 ("staging: rtl8723bs: fix camel case in struct wlan_bssid_ex")
-Closes: https://lore.kernel.org/linux-staging/DI2H39EAAFBZ.3KI5NWN02AQ2S@linux.dev/
+Passing zero or -EINVAL to dmaengine_tx_status() before any TX DMA
+transfer has started leads to an incorrect TX status being reported, as the
+cookie is invalid for the DMA subsystem. This may cause long wait times
+when the serial device is opened for configuration before any TX activity
+has occurred.
+
+Check that the TX cookie is valid before passing it to
+dmaengine_tx_status().
+
+Fixes: 7cc0e0a43a91 ("serial: sh-sci: Check if TX data was written to device in .tx_empty()")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Salman Alghamdi <me@cipherat.com>
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-Link: https://patch.msgid.link/20260513203455.31792-1-me@cipherat.com
+Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Link: https://patch.msgid.link/20251217135759.402015-1-claudiu.beznea.uj@bp.renesas.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ adapted to 6.1.y: preserve branch WPS helper-call spacing ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/staging/rtl8723bs/core/rtw_mlme.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ drivers/tty/serial/sh-sci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/staging/rtl8723bs/core/rtw_mlme.c b/drivers/staging/rtl8723bs/core/rtw_mlme.c
-index ac3a08e6727f6..8a83d1fedeacb 100644
---- a/drivers/staging/rtl8723bs/core/rtw_mlme.c
-+++ b/drivers/staging/rtl8723bs/core/rtw_mlme.c
-@@ -658,6 +658,8 @@ int rtw_is_desired_network(struct adapter *adapter, struct wlan_network *pnetwor
- 	privacy = pnetwork->network.privacy;
+diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
+index 3c84c0580a9ce..4800682ba9fcc 100644
+--- a/drivers/tty/serial/sh-sci.c
++++ b/drivers/tty/serial/sh-sci.c
+@@ -1700,7 +1700,7 @@ static void sci_dma_check_tx_occurred(struct sci_port *s)
+ 	struct dma_tx_state state;
+ 	enum dma_status status;
  
- 	if (check_fwstate(pmlmepriv, WIFI_UNDER_WPS)) {
-+		if (pnetwork->network.ie_length < _FIXED_IE_LENGTH_)
-+			return false;
- 		if (rtw_get_wps_ie(pnetwork->network.ies+_FIXED_IE_LENGTH_, pnetwork->network.ie_length-_FIXED_IE_LENGTH_, NULL, &wps_ielen))
- 			return true;
- 		else
-@@ -672,11 +674,15 @@ int rtw_is_desired_network(struct adapter *adapter, struct wlan_network *pnetwor
- 			bselected = false;
+-	if (!s->chan_tx)
++	if (!s->chan_tx || s->cookie_tx <= 0)
+ 		return;
  
- 		if (psecuritypriv->ndisauthtype == Ndis802_11AuthModeWPA2PSK) {
--			p = rtw_get_ie(pnetwork->network.ies + _BEACON_IE_OFFSET_, WLAN_EID_RSN, &ie_len, (pnetwork->network.ie_length - _BEACON_IE_OFFSET_));
--			if (p && ie_len > 0)
--				bselected = true;
--			else
-+			if (pnetwork->network.ie_length < _BEACON_IE_OFFSET_) {
- 				bselected = false;
-+			} else {
-+				p = rtw_get_ie(pnetwork->network.ies + _BEACON_IE_OFFSET_, WLAN_EID_RSN, &ie_len, (pnetwork->network.ie_length - _BEACON_IE_OFFSET_));
-+				if (p && ie_len > 0)
-+					bselected = true;
-+				else
-+					bselected = false;
-+			}
- 		}
- 	}
- 
+ 	status = dmaengine_tx_status(s->chan_tx, s->cookie_tx, &state);
 -- 
 2.53.0
 
