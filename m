@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381742;
-	b=1QH/vM1vnFvkjLpdM76x/7mj46pWesuhtukQ6ggA14+Lu686nN81c+jmnPmf0ov9wbyW
-	 igzw84TiNiKbnAnJQLJI76fVWdK2a1ukZtiS7bZ/gtQayF1pc4mbr1bheoBfQw0P0p3rz
-	 jrhqOzPWPHrSh7GvO3kNObTT5CA3pxM7h1eQ4jOHWmGcJa/7wLjYLNLGmk7HiIbdRAsm5
-	 Jnr7cQSBLxqlH8l9/s+998GtUTDPb15/u3bbvOUnlXEcqImXIrBbV4qgZfLlBW8MFByct
-	 XnN1Il7LZLibGce1hZrkcKR1rXOD103+kHJ9TkxJU1h0UNE3jxIN3+32TjEDEqaxlEQ==
+	t=1796381744;
+	b=ZPtcWXQgj/FpJ/nkw89qEBOdheqfLCLGECHGYZD7gYQ6noyXhMK6RIwnSXKOdBQ/E4xx
+	 9q0vJgQf2SP3Kt2FsnaiHAw+OTJIYuJz3+XFSayRF6Rp8T0eETZbpbUqN17hIie6wH7Av
+	 N9NoNKOHkLzKyJwKFaUSoOyoT9L6Ym5SfVeKIgQBi5evzvaDKUk5AXLkHBueADm5rjQrD
+	 dc4L0/dWTdFrw08fuQ3teJ/jvC0MpBOIFxRz6u+r5iaVG4A/qyZdBV3u4/GLQs3CKqwJf
+	 bac3KZVPBxSctK6EBr5CwoubRiuFawQnLwes+VsEBoCuOiNUQfHC7S8hv9psxtsUppg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PDDHCOibqrxGD4RVeY1gW6Uo4hCgxNfUQ2dPZZZhOTQ=;
-	b=19WdzmXOse6C7RSP+CRN9qV60QKtOnTIaJhbNSYmecoL8/Df7oXOAk3ddUSfyI1KOLPB
-	 JJmSdmM9dkshhwKOQexfVYxka1g2G4//03O8S0v3aItzutWLmoUCGK1QKCoBWJ2AjGmLZ
-	 g5yjnLzYteUZcBInBy068mjfBjtwEDhfFmBWSCs6m82VIgQAbCRgZO5vd0jpNa0JtjLJw
-	 lSwg6WAPzmdnakRaWvcSvaDR2eMuoAsWm4tek5UzWXnXjBFhHDRLsoDPiuMhRPcgaswig
-	 m5rvBnW610trY4Au/iZd8ILvYMm11TzzgiERp6LNS8zEC7jt5FnZ3g377G70CZLHxVA==
+	bh=AIxLSi/1Puk7sRg14pJAR+1f84PM3oCxAIvYNnGP4to=;
+	b=bQ3q7cy1r4OkveoVl9tGFLctvN2ShlmJg4BFmh9ExW856fy4UTsGOBluWiVKO5W41jB2
+	 RG+lGXAPjsDxWY3i3cKR3gHCzHyWyWlL0PFqlzVIMEWSNSLfzzBX2Apld32iK400MchOz
+	 OMQKwa+b/wPZf0fF5h6rusjhsduKqeczu4a96/02nqdYggUQLHm7PT4SAUOckl+lGgpmq
+	 QOrSSPwwpAq2B7VZa1bHlKEEwomNjy6X/dnsin9hobj3YD5Q2vTzvW5rpbyBpgzsxPAwx
+	 8M1KvW5zU4IbxPxgk07j5suaMolyCDnn+Clq2qPfctvREfOgdrqV9njXkXed/SUo6Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u75a9rmM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c+mrnVlC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68587606A680;
-	Fri,  4 Dec 2026 10:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3640606A681;
+	Fri,  4 Dec 2026 10:55:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u75a9rmM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C5A1F00897;
-	Fri,  4 Dec 2026 10:55:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c+mrnVlC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CF1F1F00897;
+	Fri,  4 Dec 2026 10:55:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381742;
-	bh=PDDHCOibqrxGD4RVeY1gW6Uo4hCgxNfUQ2dPZZZhOTQ=;
+	s=korg; t=1796381744;
+	bh=AIxLSi/1Puk7sRg14pJAR+1f84PM3oCxAIvYNnGP4to=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u75a9rmMRlGZqI0DlPnyuJFu0hlFdtBCAfmbvx67hKIwMwOH5I30Q2XfZ+4pz1aCe
-	 ZmB7RlB22DOG4pQBxqO/v7LbrhjosLjD7clSgMGup7t1sjSN/tjGzPr5QR+6QwOLB7
-	 kpptrnM12cl5DhS8ZpgifeduTEkcp+gsBS09cGmQ=
+	b=c+mrnVlCkGuzEEL9v/HW+vqf3MKH0kVPddnKpE1UVuFrlHnJNs8cKCV/1mgIl+VZa
+	 epqJ+Qkt1ebSBcrV3h60CYahODyiobI65EqvZofXWnnKccYlTGmSco1r9na0kzqQRT
+	 Efeg/gFcg4Xeo8Z04VJXyt2AXwHc+d2pm3Wf6KY8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 155/703] Bluetooth: hci_event: Validate sent command length in LE Set Ext Adv Enable
-Date: Fri,  4 Dec 2026 19:00:54 +0900
-Message-ID: <20261204100632.022811131@linuxfoundation.org>
+Subject: [PATCH 6.18 156/703] s390/cert_store: Check key_lookup() return code in invalidate_keyring_keys()
+Date: Fri,  4 Dec 2026 19:00:55 +0900
+Message-ID: <20261204100632.047312088@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,46 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit ad7c1f067df2772d73a3a34218a8f5db57ceb41c ]
+[ Upstream commit 2a102f513a68ef6771e1cf107c7f98985686ad71 ]
 
-hci_cc_le_set_ext_adv_enable() read num_of_sets and the set entries from
-the last sent command without checking its length.
+keyring->sem is released after writing the key serial numbers into
+key_array. Keys corresponding to those serial numbers may have been
+removed before key_lookup() is called.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-42bcc244-62e6-4295-802c-f9a512ca49a3
-Fixes: de181e887ac2 ("Bluetooth: Impmlement extended adv enable")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Therefore check the return code of key_lookup() before dereferencing it.
+
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_event.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/s390/kernel/cert_store.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 094af9cec41c1..8f13af8d61b4f 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -1622,14 +1622,16 @@ static u8 hci_cc_le_set_ext_adv_enable(struct hci_dev *hdev, void *data,
- 	struct hci_cp_ext_adv_set *set;
- 	struct adv_info *adv = NULL, *n;
- 	struct hci_ev_status *rp = data;
-+	size_t len;
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index c217a5e640943..a52bc4b5cbdb3 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -332,8 +332,11 @@ static int invalidate_keyring_keys(struct key *keyring)
+ 		goto out;
+ 	}
  
- 	bt_dev_dbg(hdev, "status 0x%2.2x", rp->status);
++	rc = 0;
+ 	for (key_index = 0; key_index < num_keys; key_index++) {
+ 		current_key = key_lookup(key_array[key_index]);
++		if (IS_ERR(current_key))
++			continue;
+ 		pr_dbf_msg("Invalidating key %08x", current_key->serial);
  
- 	if (rp->status)
- 		return rp->status;
- 
--	cp = hci_sent_cmd_data(hdev, HCI_OP_LE_SET_EXT_ADV_ENABLE);
--	if (!cp)
-+	cp = hci_sent_cmd_data_len(hdev, HCI_OP_LE_SET_EXT_ADV_ENABLE, &len);
-+	if (!cp || len < sizeof(*cp) ||
-+	    len < sizeof(*cp) + cp->num_of_sets * sizeof(*set))
- 		return rp->status;
- 
- 	set = (void *)cp->data;
+ 		key_invalidate(current_key);
 -- 
 2.53.0
 
