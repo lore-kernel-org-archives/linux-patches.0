@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381008;
-	b=mc8LE889/wqIt7R0MqmGju5z6lKnjdC4w33y/Wpk8CCf5slpWsHQCppVQ7qW7hRnz723
-	 Z744FjPjy2MCuNVubZjsDh1niSnNRKlNq5X/U6YDkG+S1BuBmdfwmv40ObzpKv5/NGYUR
-	 ILrNmkQIxOLn9bGc/pSoMMeSqWlWtrno1BPb8I5pCgGoLy+E7PQ1naXRzLiQ0anWxzR6Y
-	 wfhMkAyVQCEWsj0xSRnZpxiA1rb7AOEePmBOu6rO7cmhyT5Dv20TGNYINws3D4EFcGaiH
-	 FweDvKx7QrDuvGe0D2JBiN6z7drdhO5dGp9LMGTDqXzql9fT6jUg1R4cSMNyhbl8gPw==
+	t=1796381011;
+	b=PxDbgrYUmdVpCKi7YjQ7lJRIFXl02XiP3L+a7gq341E63PSjKUe61KlLwOm7x1F692wM
+	 tcdTIpMxWlIhBobE74qh8bi0QVxhXM7jAJ9JRTEMh8Wzk73lm2mToFjX3nUwRkOnBD2Hv
+	 v9FpyAFj/F6QZPoNA/vMXHWpFyYtXWvpFrxp4k+iWxZ/hGg2XABOdzBjpuMOTZUIY8ULw
+	 BrmhlrRSENoZAm7cbiLpS448VZRQ5wT/MZh6qnrfYu65xfKfGtfZpj6FoB8E3FG5yqrxM
+	 /YlqbVMe9Yl8HT37ZZPOsTeYHeiJahF0nvmrslmpWN4kvlaHfKoyhQnzrcR3Zxu4Blg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381011;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7t6g74KQxmnIHBqJINecfnbb4FY9IvaQ6DT0/qNzclM=;
-	b=4Y8xfD0C3Slx/ZSGqlrVhVOinh8WInptHG2B+tlFL22iZWd/RsPz0NB1l3w24WYJsWFq
-	 gjroEglCHntRvYBzguAuWYH0uTFO4bhWybYkbIaXRS0U7NEQh+dVH/agIK3hKWe2pW/uS
-	 SR92iYxzvfsDZHpq7vsOP8VstFm96mhapXacP5LIhXIfCO3AlOFLN79Z1metJ8W+JklAM
-	 IN0QCuoDFBrQ7tCItaJsbxIQjrFMuz7rrzFodlDPWcpP2d3MB4crAnD5z6QWe7S8jRjMj
-	 u4P1PBaydGDREEDU0j3t3P6w86wOnHe5kzLfrQjuBvofs5xIC3LwXKos74McyYrFjfA==
+	bh=GYPA24SMMjLgjCcP6bp3+f4U5IWUABpijQBfx3xMcS4=;
+	b=Z5J1L2Y6qhLspiLD1KXOWrmNuT1R2aDKNPs4OGIjbSnbc1cZYMCiKO+5jUbGBF4Uy+V1
+	 QHctZv6JNqMCTvCgLlv5H9gCCQAe/Qp60BJfa2t3dGLX3+b29LZ210Deg3xapPM/OLG9f
+	 nKJhzkDIj6kqqNIo/moiploF/o49PCQL1UKsINv2rJ3Q8QwW84bBZixBngIe1LbUgIEXI
+	 WQzfJKs8rRPodImdsU/dGz5bISjNx9i+FPnJCUtC5gqDHGL1uX4igulI5Pi6aKnDBxsyQ
+	 ifkd9TUisIp0IbnfMe8OQKU5TKvTjJTX2/OSRZQ/fRW+F58dvKnPRcBDLMx/mvykbOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pYYCdPSE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwwTwNWA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C769606A339;
-	Fri,  4 Dec 2026 10:43:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A5A606A32F;
+	Fri,  4 Dec 2026 10:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pYYCdPSE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 185D41F000C2;
-	Fri,  4 Dec 2026 10:43:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwwTwNWA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704231F00939;
+	Fri,  4 Dec 2026 10:43:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381008;
-	bh=7t6g74KQxmnIHBqJINecfnbb4FY9IvaQ6DT0/qNzclM=;
+	s=korg; t=1796381010;
+	bh=GYPA24SMMjLgjCcP6bp3+f4U5IWUABpijQBfx3xMcS4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pYYCdPSEH4JBQ/XrruRCHFrdjGiGdjKkbmmGbBoizy0JrtdEZ9uYZFEVvxDgsuuor
-	 vCv63buo4SoQThs1TJZxMrFX0iLxBesmJbOe7VCz3vUaRfucroKEEEOYBKWIOBh/yF
-	 aQ6Qa2SFDzm9ySrwS5QDl3i6L5151hhsKLi5jDRM=
+	b=GwwTwNWA7sji8gAAMItvDBn5fA31/VYkwVtPCUAOnMUtb4XVo6miOIrGf4Byou+Yl
+	 Zt3JcD/imQh+TJFzpE71y6BdVwBkt2kgohEMjtiIHLrjzmBNK6ufWjcifD64xz50LL
+	 BsYGdZKyD2gNxlEetKSSIsc1SQrt7jwhIM/mk5E4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
 	Lorenzo Stoakes <ljs@kernel.org>,
+	Chris Mason <mason@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>,
 	Andrew Ballance <andrewjballance@gmail.com>
-Subject: [PATCH 7.3 517/742] maple_tree: fix rcu reader NULL dereference after the tree is emptied
-Date: Fri,  4 Dec 2026 19:06:21 +0900
-Message-ID: <20261204100648.894300191@linuxfoundation.org>
+Subject: [PATCH 7.3 518/742] maple_tree: update internal warning and bug_on code
+Date: Fri,  4 Dec 2026 19:06:22 +0900
+Message-ID: <20261204100648.922941037@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -73,258 +73,231 @@ Content-Transfer-Encoding: 8bit
 
 From: Liam R. Howlett (Google) <liam@infradead.org>
 
-commit e8a71f284ba7eeddd9475bb0b65200e95428b497 upstream.
+commit f51d35b81fb572c551e82ff72575d6dbb8e35ba9 upstream.
 
-Patch series "maple_tree fixes for 7.3", v2.
+When CONFIG_DEBUG_MAPLE_TREE is set, call WARN_ON() once per site after
+the custom information is dumped about the tree.  Without using the
+kernel's WARN_ON calls, syzbot will not catch issues detected by this
+code.  The BUG_ON variants now stop instead of dumping and continuing.
 
-Two bugs found by an LLM review, and one problem Lorenzo Stoakes
-reported off list.
+Update the non-debug code to call WARN_ON_ONCE() as well.
 
-An RCU reader that restarts after its node dies can dereference NULL if
-the tree was emptied, or holds a single entry in the root pointer.
-Patch 1 fixes it and patch 2 adds a test.
+The userspace tests asserted on dump_stack() but only print on
+WARN_ON(), so make WARN() fatal in maple-shared.h and have the maple
+test exit with the result of maple_tree_seed().
 
-With CONFIG_DEBUG_MAPLE_TREE, MT_WARN_ON() and the other WARN macros
-print the tree and call dump_stack() rather than WARN(), so syzbot never
-sees them.  Patch 3 makes them WARN once per call site, after the dump,
-and makes the BUG macros BUG() after theirs.  The userspace tests make
-WARN() fatal to keep failing as they did on dump_stack().
-
-
-This patch (of 3):
-
-RCU readers may hit a NULL dereference if the tree is emptied while the
-walker is restarted from a dead node.  Avoid the NULL dereference by
-checking for an emptied/pointer tree (0->ptr, 1-ULONG_MAX -> NULL) and
-set the maple state limits correctly.
-
-A reader of /proc/<pid>/maps racing with an munmap() of the whole
-address space can hit this.  The first implementation has the same
-problem in both directions.
-
-Initial fix was generated by LLM and sent by Chris Mason in private.
-
-[akpm@linux-foundation.org: fix reverse iterator state when the root disappears]
-  Link: https://lore.kernel.org/20261104104137.2058705ac29734a7ab5666c1@linux-foundation.org
-Link: https://lore.kernel.org/20261103020724.2614498-1-liam@infradead.org
-Link: https://lore.kernel.org/20261103020724.2614498-2-liam@infradead.org
-Fixes: 54a611b60590 ("Maple Tree: add new data structure")
+Link: https://lore.kernel.org/20261103020724.2614498-4-liam@infradead.org
+Fixes: f0a1f866aba1 ("maple_tree: add debug BUG_ON and WARN_ON variants")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
+Reported-by: Lorenzo Stoakes <ljs@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Alice Ryhl <aliceryhl@google.com>
 Cc: Andrew Ballance <andrewjballance@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- lib/maple_tree.c |  120 ++++++++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 93 insertions(+), 27 deletions(-)
+ include/linux/maple_tree.h          |   48 ++++++++++++++++++------------------
+ tools/testing/radix-tree/maple.c    |   13 ++++++---
+ tools/testing/shared/maple-shared.h |   33 ++++++++++++++++++++++++
+ 3 files changed, 66 insertions(+), 28 deletions(-)
 
---- a/lib/maple_tree.c
-+++ b/lib/maple_tree.c
-@@ -3891,14 +3891,64 @@ retry:
- 		goto retry;
+--- a/include/linux/maple_tree.h
++++ b/include/linux/maple_tree.h
+@@ -682,7 +682,7 @@ void mt_cache_shrink(void);
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
++		BUG_ON(1);						\
+ 	} else {							\
+ 		atomic_inc(&maple_tree_tests_passed);			\
+ 	}								\
+@@ -698,7 +698,7 @@ void mt_cache_shrink(void);
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
++		BUG_ON(1);						\
+ 	} else {							\
+ 		atomic_inc(&maple_tree_tests_passed);			\
+ 	}								\
+@@ -715,7 +715,7 @@ void mt_cache_shrink(void);
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
++		BUG_ON(1);						\
+ 	} else {							\
+ 		atomic_inc(&maple_tree_tests_passed);			\
+ 	}								\
+@@ -724,16 +724,16 @@ void mt_cache_shrink(void);
+ #define MT_WARN_ON(__tree, __x)  ({					\
+ 	int ret = !!(__x);						\
+ 	atomic_inc(&maple_tree_tests_run);				\
+-	if (ret) {							\
+-		pr_info("WARN at %s:%d (%u)\n",				\
+-		__func__, __LINE__, __x);				\
++	if (!ret) {							\
++		atomic_inc(&maple_tree_tests_passed);			\
++	} else if (__ONCE_LITE_IF(ret)) {				\
++		pr_info("WARN at %s:%d\n",				\
++		__func__, __LINE__);					\
+ 		mt_dump(__tree, mt_dump_hex);				\
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
+-	} else {							\
+-		atomic_inc(&maple_tree_tests_passed);			\
++		WARN_ON(1);						\
+ 	}								\
+ 	unlikely(ret);							\
+ })
+@@ -741,17 +741,17 @@ void mt_cache_shrink(void);
+ #define MAS_WARN_ON(__mas, __x) ({					\
+ 	int ret = !!(__x);						\
+ 	atomic_inc(&maple_tree_tests_run);				\
+-	if (ret) {							\
+-		pr_info("WARN at %s:%d (%u)\n",				\
+-		__func__, __LINE__, __x);				\
++	if (!ret) {							\
++		atomic_inc(&maple_tree_tests_passed);			\
++	} else if (__ONCE_LITE_IF(ret)) {				\
++		pr_info("WARN at %s:%d\n",				\
++		__func__, __LINE__);					\
+ 		mas_dump(__mas);					\
+ 		mt_dump((__mas)->tree, mt_dump_hex);			\
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
+-	} else {							\
+-		atomic_inc(&maple_tree_tests_passed);			\
++		WARN_ON(1);						\
+ 	}								\
+ 	unlikely(ret);							\
+ })
+@@ -759,18 +759,18 @@ void mt_cache_shrink(void);
+ #define MAS_WR_WARN_ON(__wrmas, __x) ({					\
+ 	int ret = !!(__x);						\
+ 	atomic_inc(&maple_tree_tests_run);				\
+-	if (ret) {							\
+-		pr_info("WARN at %s:%d (%u)\n",				\
+-		__func__, __LINE__, __x);				\
++	if (!ret) {							\
++		atomic_inc(&maple_tree_tests_passed);			\
++	} else if (__ONCE_LITE_IF(ret)) {				\
++		pr_info("WARN at %s:%d\n",				\
++		__func__, __LINE__);					\
+ 		mas_wr_dump(__wrmas);					\
+ 		mas_dump((__wrmas)->mas);				\
+ 		mt_dump((__wrmas)->mas->tree, mt_dump_hex);		\
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
+-	} else {							\
+-		atomic_inc(&maple_tree_tests_passed);			\
++		WARN_ON(1);						\
+ 	}								\
+ 	unlikely(ret);							\
+ })
+@@ -778,9 +778,9 @@ void mt_cache_shrink(void);
+ #define MT_BUG_ON(__tree, __x)		BUG_ON(__x)
+ #define MAS_BUG_ON(__mas, __x)		BUG_ON(__x)
+ #define MAS_WR_BUG_ON(__mas, __x)	BUG_ON(__x)
+-#define MT_WARN_ON(__tree, __x)		WARN_ON(__x)
+-#define MAS_WARN_ON(__mas, __x)		WARN_ON(__x)
+-#define MAS_WR_WARN_ON(__mas, __x)	WARN_ON(__x)
++#define MT_WARN_ON(__tree, __x)		WARN_ON_ONCE(__x)
++#define MAS_WARN_ON(__mas, __x)		WARN_ON_ONCE(__x)
++#define MAS_WR_WARN_ON(__mas, __x)	WARN_ON_ONCE(__x)
+ #endif /* CONFIG_DEBUG_MAPLE_TREE */
+ 
+ /**
+--- a/tools/testing/radix-tree/maple.c
++++ b/tools/testing/radix-tree/maple.c
+@@ -36496,22 +36496,27 @@ static void regression_tests(void)
+ 	test_spanning_store_regression();
  }
  
--static __always_inline bool mas_rewalk_if_dead(struct ma_state *mas,
--		struct maple_node *node, const unsigned long index)
-+/*
-+ * mas_next_no_node() - Finish a next walk that restarted into a tree without
-+ * nodes.
-+ * @mas: The inactive maple state (ma_none or ma_root)
-+ *
-+ * The arrival here is either because there is a root value or nothing.  Either
-+ * way, the next entry is nothing.  So set the limits and overwrite the status.
-+ *
-+ * Return: NULL
-+ */
-+static inline void *mas_next_no_node(struct ma_state *mas)
+-void maple_tree_tests(void)
++int maple_tree_tests(void)
  {
--	if (unlikely(ma_dead_node(node))) {
--		mas_rewalk(mas, index);
--		return true;
-+	if (mas_is_ptr(mas))
-+		mas->index = 1;
-+	else
-+		mas->index = 0;
++	int ret;
 +
-+	mas->last = ULONG_MAX;
-+	mas->status = ma_none;
-+	return NULL;
-+}
-+
-+/*
-+ * mas_prev_no_node() - Finish a prev walk that restarted into a tree without
-+ * nodes.
-+ * @mas: The inactive maple state (ma_none or ma_root)
-+ * @index: The start of the range the walk left
-+ * @min: The lowest index to return
-+ *
-+ * The arrival here is either because there is a root value or nothing.  With
-+ * nothing, leave the limits mas_walk() sets for an empty tree.  A root value
-+ * sits at 0: stop on it as mas_prev_setup() does, unless the walk was at 0.
-+ *
-+ * Return: The root entry if @index and @min allow it, NULL otherwise.  A node
-+ * if the root changed again since the walk; the caller restarts.
-+ */
-+static inline void *mas_prev_no_node(struct ma_state *mas, unsigned long index,
-+		unsigned long min)
-+{
-+	void *entry;
-+
-+	mas->index = 0;
-+	if (mas_is_none(mas)) {
-+		mas->last = ULONG_MAX;
-+		return NULL;
- 	}
--	return false;
-+
-+	mas->last = 0;
-+	if (!index || min)
-+		return NULL;
-+
-+	entry = mas_root(mas);
-+	if (!entry) {
-+		mas->status = ma_none;
-+		mas->last = ULONG_MAX;
-+	}
-+
-+	return entry;
+ #if !defined(BENCH)
+ 	regression_tests();
+ 	farmer_tests();
+ #endif
+-	maple_tree_seed();
++	ret = maple_tree_seed();
+ 	maple_tree_harvest();
++	return ret;
  }
  
- /*
-@@ -4006,14 +4056,14 @@ retry:
- 	node = mas_mn(mas);
- 	type = mte_node_type(mas->node);
- 	pivots = ma_pivots(node, type);
--	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
--		goto retry;
-+	if (unlikely(ma_dead_node(node)))
-+		goto dead;
- 
- 	if (mas->min <= min) {
- 		pivot = mas_safe_min(mas, pivots, mas->offset);
- 
--		if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
--			goto retry;
-+		if (unlikely(ma_dead_node(node)))
-+			goto dead;
- 
- 		if (pivot <= min)
- 			goto underflow;
-@@ -4028,10 +4078,8 @@ again:
- 		if (mas->index <= min)
- 			goto underflow;
- 
--		if (mas_prev_node(mas, min)) {
--			mas_rewalk(mas, save_point);
--			goto retry;
--		}
-+		if (mas_prev_node(mas, min))
-+			goto dead;
- 
- 		if (WARN_ON_ONCE(mas_is_underflow(mas)))
- 			return NULL;
-@@ -4045,8 +4093,8 @@ again:
- 
- 	slots = ma_slots(node, type);
- 	entry = mas_slot(mas, slots, mas->offset);
--	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
--		goto retry;
-+	if (unlikely(ma_dead_node(node)))
-+		goto dead;
- 
- 	if (likely(entry))
- 		return entry;
-@@ -4063,6 +4111,17 @@ again:
- underflow:
- 	mas->status = ma_underflow;
- 	return NULL;
+ int __weak main(void)
+ {
++	int ret;
 +
-+dead:
-+	mas_rewalk(mas, save_point);
-+	if (likely(mas_is_active(mas)))
-+		goto retry;
-+
-+	entry = mas_prev_no_node(mas, save_point, min);
-+	if (unlikely(xa_is_node(entry))) /* The root changed again */
-+		goto dead;
-+
-+	return entry;
+ 	maple_tree_init();
+-	maple_tree_tests();
++	ret = maple_tree_tests();
+ 	rcu_barrier();
+ 	if (nr_allocated)
+ 		printf("nr_allocated = %d\n", nr_allocated);
+-	return 0;
++	return ret ? EXIT_FAILURE : EXIT_SUCCESS;
  }
+--- a/tools/testing/shared/maple-shared.h
++++ b/tools/testing/shared/maple-shared.h
+@@ -8,6 +8,7 @@
+ #include "shared.h"
+ #include <stdlib.h>
+ #include <time.h>
++#include <assert.h>
+ #include "linux/init.h"
  
- /*
-@@ -4176,8 +4235,8 @@ retry:
- 	node = mas_mn(mas);
- 	type = mte_node_type(mas->node);
- 	pivots = ma_pivots(node, type);
--	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
--		goto retry;
-+	if (unlikely(ma_dead_node(node)))
-+		goto dead;
+ void maple_rcu_cb(struct rcu_head *head);
+@@ -20,5 +21,37 @@ do {
+     call_rcu(&((_p_struct)->_memb), rcu_cb);    \
+ } while(0);
  
- 	if (mas->max >= max) {
- 		if (likely(mas->offset < mas->end))
-@@ -4185,8 +4244,8 @@ retry:
- 		else
- 			pivot = mas->max;
- 
--		if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
--			goto retry;
-+		if (unlikely(ma_dead_node(node)))
-+			goto dead;
- 
- 		if (pivot >= max) { /* Was at the limit, next will extend beyond */
- 			mas->status = ma_overflow;
-@@ -4208,10 +4267,8 @@ again:
- 			return NULL;
- 		}
- 
--		if (mas_next_node(mas, node, max)) {
--			mas_rewalk(mas, save_point);
--			goto retry;
--		}
-+		if (mas_next_node(mas, node, max))
-+			goto dead;
- 
- 		if (WARN_ON_ONCE(mas_is_overflow(mas)))
- 			return NULL;
-@@ -4226,8 +4283,8 @@ again:
- 
- 	slots = ma_slots(node, type);
- 	entry = mt_slot(mas->tree, slots, mas->offset);
--	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
--		goto retry;
-+	if (unlikely(ma_dead_node(node)))
-+		goto dead;
- 
- 	if (entry)
- 		return entry;
-@@ -4244,6 +4301,13 @@ again:
- 	}
- 
- 	return entry;
++/* Make WARN() fatal */
++#undef WARN
++#undef WARN_ON
++#undef WARN_ONCE
++#undef WARN_ON_ONCE
++#define WARN(condition, format...) ({				\
++	int __ret_warn_on = !!(condition);			\
++	if (unlikely(__ret_warn_on)) {				\
++		__WARN_printf(format);				\
++		assert(0);					\
++	}							\
++	unlikely(__ret_warn_on);				\
++})
++#define WARN_ON(condition)					\
++	WARN(condition, "assertion failed at %s:%d\n", __FILE__, __LINE__)
++#define WARN_ONCE(condition, format...)	WARN(condition, format)
++#define WARN_ON_ONCE(condition)		WARN_ON(condition)
 +
-+dead:
-+	mas_rewalk(mas, save_point);
-+	if (likely(mas_is_active(mas)))
-+		goto retry;
-+
-+	return mas_next_no_node(mas);
- }
++/* Once state for the debug macros */
++#ifndef __ONCE_LITE_IF
++#define __ONCE_LITE_IF(condition)				\
++	({							\
++		static bool __already_done;			\
++		bool __ret_once = false;			\
++								\
++		if ((condition) && !__already_done) {		\
++			__already_done = true;			\
++			__ret_once = true;			\
++		}						\
++		__ret_once;					\
++	})
++#endif
  
- /*
-@@ -5450,7 +5514,9 @@ void *mas_find(struct ma_state *mas, uns
- 	/* Retries on dead nodes handled by mas_next_slot */
- 	entry = mas_next_slot(mas, max, false);
- 	/* Ignore overflow */
--	mas->status = ma_active;
-+	if (mas_is_overflow(mas))
-+		mas->status = ma_active;
-+
- 	return entry;
- }
- EXPORT_SYMBOL_GPL(mas_find);
+ #endif /* __MAPLE_SHARED_H__ */
 
 
