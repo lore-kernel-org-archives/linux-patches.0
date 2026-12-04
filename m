@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381771;
-	b=bRLtVfTYELY72bBfou2E+0hdvt6LgixPBRJsDtx4r8JNXbbQw79Q89nmWzQueKWBB9Dq
-	 pojjsL9HHTEKj53GpTAFEl5xPxlKXRp/O4LSQkDGJBBIzCIWr2tuLFTZrMSd7d8j3i0Ow
-	 3BffqndOV42qwpp3Etly5QGsaiYZexfVN3uZ7eHKQoDe7hNV1cLcZEi/28+0p2ZzQx/ad
-	 pVwuypuJxddPX4pgXtfLn6elOSqpcTktJGo/menu4fE6JbA/3Og0ygYyFIyAX14GcLF4H
-	 bdUjW0iv6r9E2IeReYss08iVu4wPke2frowzaeGJLl2/WRO5g5YBJPnp512epOYSSUA==
+	t=1796381773;
+	b=YpmOzWTD6Oj5n+C5Ge9OUKPgw2dNqSt08uGHYumCjE9+HYXYvhZKKTT3LBbJz+lMCN+a
+	 CpsIa5WdgqFhOU5oedJfVpC86t7GFt8oWnwFLaGIoQY225Uu08ZoM8/hdJl+MVnMVwvVr
+	 SGp3zY20ZJunMcPVlXLG4iulddHfSBn48WzHYp0L/wLo+y+boT0ugcPM+nVFcXaCoAbtu
+	 ERh6DmhohbrJtI7l5j0fXUq43uTNupebyl9ADC2BqquGA+YdemUG7KWFKvww1iGS9FpRX
+	 hNbQbopLx0YzUJUK3Go/XcV+4+kZdOz5aEVZb4KtmCst8Em2tAGvzYMrBwCsLed7gYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381773;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6NKtg37DVMcapMqsdweNcASQSyOK5+zNNoYsEr627ik=;
-	b=aoSCERKawvgnXPIPxE9vH9AH/Arfr6RspYvayiAzBjOXL4cGv2mW7e9y5C9mrf/g6P9Z
-	 L0fZn1sZZt2maispZzK4mfDINPf4PkZQ/R2Emw4VbSzJwFZvHJ7JpItfIiWY4NxbbmIxm
-	 s756HZfKPKGfDFQthN5gXs3IuiFezyRFabhWF93/lUnHjOY8huTLBEdCLD6ogaXyVpSJW
-	 +NDl5pV4Fia+MEEyDIcciqCUsw/K71WQ5lUcCAtyJrx5EOwqvdhzqGj9ySAL2jIGUSHZ0
-	 UvdBTKD6D5nrP93B+4r3MKMR/eDiWmqF9qMAwTLVq8xXGoDcp7bJZOfC8F8+tsQ1D1w==
+	bh=EFOTSEUaBbfpNur9aOyIXs6QPE/fvSVNdBf49ju1NDM=;
+	b=ufh+E9fAZQabyw+thWvCJjslgIUYP32G1NwKBnJwHikDaCzJ7ncpvH4k4sSjWcoZvQT8
+	 xT3PGmrHICgBsdMhiRln0Bsb60kYjOQOZ+6vRZ8wEpYkGzqY3u/AaxGBRotWN5HjtuMT2
+	 AP7ySE95RbAnbyEXx0qmbNe4AuWWeX1mvMrAdGt6AI/Zm+z6jcpyuok5freielIXO2OAb
+	 5ImQ8IIsgzLtFgmFsrneTiBrf0hRlGd+2okG6abUc3chVJxY/xZFsPat3frhG3v8bPZw6
+	 XdzJC1Ge/inWA5ehTvqOs/eyQLNE0ocByfoSKtG2ZEJCqh79m62Mz+MJ/023AwoCKBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jh8uJgaq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mnOuFHXa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C924606A332;
-	Fri,  4 Dec 2026 10:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965E4606A336;
+	Fri,  4 Dec 2026 10:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jh8uJgaq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCC7C1F00897;
-	Fri,  4 Dec 2026 10:56:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mnOuFHXa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 153781F000CE;
+	Fri,  4 Dec 2026 10:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381771;
-	bh=6NKtg37DVMcapMqsdweNcASQSyOK5+zNNoYsEr627ik=;
+	s=korg; t=1796381773;
+	bh=EFOTSEUaBbfpNur9aOyIXs6QPE/fvSVNdBf49ju1NDM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jh8uJgaqnyHNpRfndJsQm1z9G+LeJqV4Ptt21n4XxEazhZ85QWTkPCXFp9hpIFs1t
-	 ZZtQ2eQ16NlZxeiRlSRVDOjTtP6nEAlCBXDdOSmmHplCHrPWxhlW9VH7Pc2j69roVL
-	 /tH4gJtFgkK4RxDqj4ytQUMadDFlFGxoAnRLVhrU=
+	b=mnOuFHXa/VVonAIsTHm6JYBosqxHWqGtAvj4pTDEevF1xXVv2RaNgR8umHxtfC6tk
+	 ioULdCf2AnUnR0Muh86CeKCYCDBzqm9iUp2LqqDLtkPLrqinG1ThllTkdHEM3VVZ+O
+	 OUvEqdPp03Nx9sBZ+kXhN7yiSI8A58TKYyGhz+CM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 166/703] s390/cert_store: Initialize ism array in query_diag320_subcodes()
-Date: Fri,  4 Dec 2026 19:01:05 +0900
-Message-ID: <20261204100632.301394467@linuxfoundation.org>
+Subject: [PATCH 6.18 167/703] Bluetooth: mgmt: Reject zero multi advertising rotation duration
+Date: Fri,  4 Dec 2026 19:01:06 +0900
+Message-ID: <20261204100632.326266192@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,36 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heiko Carstens <hca@linux.ibm.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 2c1f57bce05244165f406e45982bbcd036071d3b ]
+[ Upstream commit 4e0dc0523bd98adbd45ce1c66dd1a96d4f6a3ec9 ]
 
-The Installed Subcode Block returned by DIAG 320 subcode 0 may be smaller
-than the ism array. Initialize it to avoid copying uninitialized data to
-the debug area.
+A zero def_multi_adv_rotation_duration makes
+hci_schedule_adv_instance_sync() requeue itself with no delay, spinning
+the request workqueue. Reject it in Set Default System Configuration.
 
-Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
-Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-24ecb695-0c5c-408a-a016-a980c3115e95
+Fixes: 17896406ff35 ("Bluetooth: implement read/set default system parameters mgmt")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/bluetooth/mgmt_config.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 6acec6d5ba604..d8f1c1cd6b1a2 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -663,7 +663,7 @@ static int add_certificates_to_keyring(struct vcssb *vcssb, struct key *keyring)
-  */
- static int query_diag320_subcodes(void)
- {
--	unsigned long ism[ISM_LEN_DWORDS];
-+	unsigned long ism[ISM_LEN_DWORDS] = {};
- 	int rc;
+diff --git a/net/bluetooth/mgmt_config.c b/net/bluetooth/mgmt_config.c
+index c4063d200c0a6..3eb7b76e94faa 100644
+--- a/net/bluetooth/mgmt_config.c
++++ b/net/bluetooth/mgmt_config.c
+@@ -206,6 +206,14 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
+ 				MGMT_STATUS_INVALID_PARAMS);
+ 		}
  
- 	rc = diag320(0, ism);
++		/* A zero rotation duration would make the advertising instance
++		 * scheduler requeue itself with no delay.
++		 */
++		if (type == 0x000c && !TLV_GET_LE16(buffer))
++			return mgmt_cmd_status(sk, hdev->id,
++				MGMT_OP_SET_DEF_SYSTEM_CONFIG,
++				MGMT_STATUS_INVALID_PARAMS);
++
+ 		buffer_left -= exp_len;
+ 		buffer += exp_len;
+ 	}
 -- 
 2.53.0
 
