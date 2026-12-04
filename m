@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382756;
-	b=fL0IRXgpkkZu1ZmzgVhclFxXKCK591RqBF2rRADXk1O7/cd73j8/tFoOqxM1KyXGXmPp
-	 Te1//59RauQNhWRKKhpqBbbkPSNGmnvq9NyN4DnT50bDoDXm40MFYQRQ9kWnW+wk8Ak7c
-	 mp4r9taUkU7N2twXpY14TWgdKDl/Fx2x1w+/sjbmkpkaiOBZV/WFeYOFLzTb3r0yfTk7f
-	 +Xv4BdI3QBe7sjiKfY09MQOmkRTPzPjJEaqYhaH76zEsfNHOpZx+MvqsVN6bkoNFxUV+U
-	 sfaZFW6dE2+A9+vzVLx4rlNEwCXHKrRecjR5lRPylVmFw9FwCSnR0p2szGo3lQDfNxw==
+	t=1796382759;
+	b=wHi29O4O0XNJTSoIkrVp2T/Mr8vdOxvdFbb8GG2wglkLctQqfqmtOIXGqrVnKCOz//gD
+	 BPefltR0jhLODJUfO1JAvg1afjBYMxbqP5thZb3ThIqQH9IapPKrH8l4HT6Z4U7awx6jZ
+	 MSorFuvEx9wiMGHCPZqNJzPzxmSJRjiSMGnz/d6LRQ6nqbGBRr3skzzqy2wz/G0yoRKEC
+	 JaPr9uuZ++qzxLWysA3iOUhune2VL9VxuKNt569CS2yptzlnnLbVrgsBIGLSHNOWj9mv5
+	 qyOoRqQoVDBfj9iXQfxb4wIBqLJfF8QTuF5B0yjdvBVN90yx0PVWAdnKih4kaAScsNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382759;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=opoC7fKouya3ncpbawFDhb0/YWPYlQhKdQh/4WcWCsk=;
-	b=3PTL4Qf9vV4fE2sKMQhi6IQ9eK2oE1JWglv28LmqUBmJUdkMHp21XTM9zxoCeXHvQelA
-	 ZeIwBYFBw/qxby/ze/gI2Qe3bjjv75zS6LNYlYrfSTJvYvzJhHr1RcwkxXm6mn7VknRRA
-	 NzL6F5usQrC5TPaPSz61X3vNc7MAZQcmLkWjW50jDsO66/RyaWbSdEdTBvFYJgha8ymEs
-	 Ct7Tdtiy5O1pOn2VxnrBra1qEbUiBi9n7WX4xqS2uO/8HA+PR4R/J6EJmvONghWa9Uey+
-	 NQTDNjoA180/DIYUAyRyItrBi/FeGAk5lTDRnd5EpWmjqWU9jpvgjaibA3enWO7CNJg==
+	bh=sDDOXp8XPIds5F7ChL/XqjuXta7LTpn1vOUSwEvbhKo=;
+	b=OpNXjulr12YzvuyR/+dquhIDN8Fk0LtnVaTlo32LimhOkr2yFAn8/rL8uDqy07dxlPny
+	 S/RRhV31FhdyL2W1khztL4a/5PCgdI1zg4qgtFG8EDtfOlzwUf1EAkJqkzyUQe895YmP/
+	 EvUft5VroApDMWzgGXB9sWkkOWzWy6Y0zPpMCDx/sJ/fuCBq6HnEwEuHYXGnvoc7H9AWk
+	 8RjfkJhsrZwkhDxvI5u7n4TQJw/LFmdLJZN8Eu78o38p0GmPZXISUkY8+AQzZVSO+v6Pl
+	 cHMR8JOpdYRxzn5j8v9ydinbeep1BPYxr+nG5oywK+FdVmPtCJNHeGGVbt6/7KVyLeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zXHpvFHW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vbvNKMAJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 249EC606A32F;
-	Fri,  4 Dec 2026 11:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4498D606A32F;
+	Fri,  4 Dec 2026 11:12:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zXHpvFHW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EDC91F000C2;
-	Fri,  4 Dec 2026 11:12:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vbvNKMAJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DEF81F000C2;
+	Fri,  4 Dec 2026 11:12:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382755;
-	bh=opoC7fKouya3ncpbawFDhb0/YWPYlQhKdQh/4WcWCsk=;
+	s=korg; t=1796382758;
+	bh=sDDOXp8XPIds5F7ChL/XqjuXta7LTpn1vOUSwEvbhKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zXHpvFHWWA6aKkcHT+luJg4afX+ru8p4mT/bEQS8Td9SiLBeX9xq3d4FYjdF3TFkn
-	 VUuZpXa6ZR1tzUkGS9cAw/05jqnxQY8Vlp4++QORP+BDt9rmiyjopvUbhWUbtHhfe7
-	 5z/rFj20bWD311mPpwZBT2Owvx/Ryj9CZosa12xw=
+	b=vbvNKMAJTWPkFJqXox/X76GQTTzkeA+mSbkE+OGRWD+bAcGN/do8ODpDDyBsiyfgf
+	 iRmPNP86ZX35IsO2MVI6YNQpSbUjNc753jwdTbPeNWVlbKgcR+mvovqEXhkvYUz8Wa
+	 wdyTPyQwCJ0n2aRxciZaCfLzWsKOweAYkA10hOLQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	koraynilay <koray.fra@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.18 582/703] smb: client: fix negative timestamps being read from smb
-Date: Fri,  4 Dec 2026 19:08:01 +0900
-Message-ID: <20261204100643.237771410@linuxfoundation.org>
+	Jaewon Jung <jaewon8868@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.18 591/703] tracing: Avoid undefined shifts for zero histogram map size
+Date: Fri,  4 Dec 2026 19:08:10 +0900
+Message-ID: <20261204100643.474443177@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,66 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: koraynilay <koray.fra@gmail.com>
+From: Jaewon Jung <jaewon8868@gmail.com>
 
-commit 6a75ce0866bb1efe67947fc5536a476381d7a9d9 upstream.
+commit cae7fb0d853eff05c70b08ef9e7ecb18867f8945 upstream.
 
-When reading a timestamp before epoch 0, cifs converts it from NT format
-to Unix format without normalizing it, leading to the nanoseconds field
-to be used as a negative number, which leads to a garbled stat command
-output.
+Reject size=0 before calling roundup_pow_of_two().
 
-This bug also violates a struct timespec64 invariant, as documented in
-the set_normalized_timespec64() kernel-doc:
-[...]
- * Note: The tv_nsec part is always in the range of 0 <= tv_nsec <
- * NSEC_PER_SEC.
- * For negative values only the tv_sec field is negative !
- */
+include/linux/log2.h documents roundup_pow_of_two() as:
 
-Reproducer, with /tmp as the local filesystem folder exported as [test]
-in ksmbd.conf and /mnt as the smb folder mounted with mount -t cifs:
+  - the result is undefined when n == 0
 
-  mount -t cifs //127.0.0.1/test /mnt -o username=user,password=pass
-  touch -d "1969-07-20 20:17:40.123456789" /tmp/test.txt
-  stat -c "Server local (/tmp):   %y" /tmp/test.txt
-  stat -c "CIFS client  (/mnt):   %y" /mnt/test.txt --cached=never
-  smbclient //127.0.0.1/test -U user%pass -c "allinfo test.txt"
+With CONFIG_UBSAN_SHIFT=y, a size=0 histogram trigger reports:
 
-which prints (stat output is garbled because of negative value):
+  UBSAN: shift-out-of-bounds in include/linux/log2.h
+  shift exponent 64 is too large for 64-bit type 'long unsigned int'
 
-  Server local (/tmp):   1969-07-20 20:17:40.123456789 +0000
-  CIFS client  (/mnt):   1969-07-20 20:17:41.()*+,--00 +0000
-  altname: TESTT~K6.TXT
-  [...]
-  access_time:    Sun Jul 20 20:17:40 1969 UTC
-  write_time:     Sun Jul 20 20:17:40 1969 UTC
-  [...]
+Tested on x86_64 QEMU: size=0 is rejected without UBSAN warnings,
+and the histogram modifier and parser tests pass.
 
-Fix this by using set_normalized_timespec64() in cifs_NTtimeToUnix().
-
-Fixes: 2ae83bf93882 ("[CIFS] Fix setting time before epoch (negative time values)")
+Fixes: 7ef224d1d0e3 ("tracing: Add 'hist' event trigger command")
 Cc: stable@vger.kernel.org
-Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
-Signed-off-by: koraynilay <koray.fra@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Link: https://patch.msgid.link/20261028074610.2212374-1-jaewon8868@gmail.com
+Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/netmisc.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ kernel/trace/trace_events_hist.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/fs/smb/client/netmisc.c
-+++ b/fs/smb/client/netmisc.c
-@@ -950,8 +950,7 @@ cifs_NTtimeToUnix(__le64 ntutc)
- 	if (t < 0) {
- 		abs_t = -t;
- 		ts.tv_nsec = (time64_t)(do_div(abs_t, 10000000) * 100);
--		ts.tv_nsec = -ts.tv_nsec;
--		ts.tv_sec = -abs_t;
-+		set_normalized_timespec64(&ts, -abs_t, -ts.tv_nsec);
- 	} else {
- 		abs_t = t;
- 		ts.tv_nsec = (time64_t)do_div(abs_t, 10000000) * 100;
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -1424,6 +1424,11 @@ static int parse_map_size(char *str)
+ 	if (ret)
+ 		goto out;
+ 
++	if (!size) {
++		ret = -EINVAL;
++		goto out;
++	}
++
+ 	map_bits = ilog2(roundup_pow_of_two(size));
+ 	if (map_bits < TRACING_MAP_BITS_MIN ||
+ 	    map_bits > TRACING_MAP_BITS_MAX)
 
 
