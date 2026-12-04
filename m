@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382115;
-	b=1+D5OInFuMRaz/gCZA9Bg1xdCQtg5zKvMUUS5JBZy5YiP4jiDxw36JFd+K8Fm1oazPVv
-	 3tyGlHRhyyrUwY5QCV4LPlq+3fFwILkUH3ErWB8nUfTEy8O1spGfF/HZP5rPgF8Jo5Lji
-	 dcgt3yzv4oJr/Dz6551cQ050N3ffxKsTBp3u7aVUV1TGwnPlnTfHWG5yXjkZea7jI/XKw
-	 ZlmZJwRjkZXQpU8iH7QeH5LVCDG3Xj//g6QTryEx/nbRYhc1nVu6yrwAF36l5ovp4QKNk
-	 2CV5/SHmtz1n7nMXmmwO4J6ZiH4GpKDjZ4ND+s86Zl+fcOZ3BwycRKLXflUyHHm5h3A==
+	t=1796382118;
+	b=lh2Uh6iPUNaRtMt7Bp+iE00Vcxq8ig4nCB1gqsvLjH5MKD18i7wVxiIeN5bajADrOetO
+	 gix6dpHT5I2tccol8VUXDzxSrukuCxcCqd3WHpO4rpl1m996jR4LiiovfsThMzV0biP2x
+	 MD4/Zd9fSKbImHlU/4B77MxfmIym0Szw6mgs/h7GnWEuqDYeRQcmcdxkUpkcRTqDA9DWS
+	 ciEl0WAZjR2OccxCxsotxckziFRl7JFTVnMRKwQD4MY9xcH/jyycnR0g+I0E0phXnk+iR
+	 k33XKhHqNQII4+n/ewFF2Y+sYNXrUzIVqnRt4NRqp06Kc3P5C6O3YAofVw62BI1daKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382118;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ClKAOCiqtDsJY5vFI09VVjoigA9JSzuskcfo1d6PVDA=;
-	b=PZL7zsLoVzM6B4XGXIZ/jtYpUwNLf+dp+9mimtk0KQObMgNXyRLETeeEKZ+7nrpoS4Xc
-	 fhPPYV0s9QABGx5Xkv9YHTicd+83X9RUzq8RsnsYqc4LbL7qFjgs78Hm3CvRC7Xje2BC3
-	 jyOI97aXW5U20V/09KxB5F8cj6Svq4zMj/i32NajZZvRI4YFvZ3OpP1km4RqfeJvDzHiy
-	 CDwuOCETJtPDEfMwFTPTD5OY9xXUIq+kUPiCGX85y6DfENgc3iqsmiOjRmhBwcD+ni5RR
-	 7orRqwJpvAxaVt0T1CqtSYl0NbqmUf891jnYJCyKl0C+GDkALUF7ETvY8KCbb2BYCXg==
+	bh=tR/0uSfGhtHsNgXtU0yQHxlzEUI380dTKK8mjABYvhA=;
+	b=O8nbjB17LFC6jk1eoZpORCrwyynuRy5HYvK/YeJ1e93a58Cv1bpbtsH5Ka1LEHz/93w/
+	 PPW2B69t6AbdWM0JYE4lV19ioC8+xswB8NOxOIr/DDG/c7d6+hrbz7fxJ6JI0XzZNDnb8
+	 NRYMtctxbEJvnYeGllp2Tm68cB71flHakxRCTZU1Ih8EuOpQoJc2H07ZocFUS8cW+pFTs
+	 F3VwQCKveQ31mGhgOY7At5XcNemrTgwgZhKqdUbUi043PDkhNJIvdaep/DtPZE7N1x73V
+	 0N7UuHa7J4c8fdY1q2U3YIOU/wi2HQclUOe/xq7QVHp0T4wftlNTLWG6pjwIN+r7Dbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SZSG5W7A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yg16OKQl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D9C606A322;
-	Fri,  4 Dec 2026 11:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3F1606A32C;
+	Fri,  4 Dec 2026 11:01:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SZSG5W7A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A0721F000C2;
-	Fri,  4 Dec 2026 11:01:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yg16OKQl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C751F000CE;
+	Fri,  4 Dec 2026 11:01:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382115;
-	bh=ClKAOCiqtDsJY5vFI09VVjoigA9JSzuskcfo1d6PVDA=;
+	s=korg; t=1796382118;
+	bh=tR/0uSfGhtHsNgXtU0yQHxlzEUI380dTKK8mjABYvhA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SZSG5W7A8+8T3Ft5xaSN2L9C81HayTZ6tKp8b0z+GW7NrdiAoTXvsz5jxO6StkvKS
-	 rwfb7KFd6C7Lj+0Eqw8rblqZ08ytlz3+yvVvZZXHvFKlwW2BJQdj+DwDUIIFk0zFtH
-	 c5aSur3QkeYXAJFOPSSFqRi+jSzRzuqFpvPYf3Qg=
+	b=yg16OKQlH7ILZ5ja9T9YH4HVgsWJI5VktpxPOschl+bH1smymaoINtv8Aj7zKLl9D
+	 katVbjTWtdfC9WmK/VNVoi3n2G0qpcCoBKPOkvBlbSC98by51QyZD+qkNrRWYruEKu
+	 7Q8RDofQ04Ur+J6OGkqKgFo68VxBUmvZLKjRe+YU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 313/703] bpf: Require CAP_PERFMON for dumps of xlated insns
-Date: Fri,  4 Dec 2026 19:03:32 +0900
-Message-ID: <20261204100636.107263200@linuxfoundation.org>
+Subject: [PATCH 6.18 314/703] bpf: Zero bpf_list_head in copies of map values
+Date: Fri,  4 Dec 2026 19:03:33 +0900
+Message-ID: <20261204100636.133876568@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,36 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit b8aa487429d46a72881933c026a6ca2a8e72d6d2 ]
+[ Upstream commit 8252c3517f95f02a8569480563a773e0462dce52 ]
 
-The verifier puts addresses of the kernel to insns: for ksyms, inlined
-helpers and hidden arguments. The dump of xlated insns hides the ones of
-maps and calls only, the others look like constants by then. Give no
-dump, as for a blinded program, to who has no CAP_PERFMON and can't read
-kallsyms.
+Lookups from user space copy the value to a buffer and init special
+fields there. An empty list_head points to itself. The caller gets the
+address of the buffer.
 
-Fixes: 2c78ee898d8f ("bpf: Implement CAP_BPF")
+Fill the fields with zeros. It's what a new element of a map has.
+bpf_refcount in a value reads as 0.
+
+Fixes: 3e81740a9062 ("bpf: Centralize btf_field-specific initialization logic")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-30-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-31-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/syscall.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/linux/bpf.h | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 40738a2354d10..c0901ade5b80c 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -5092,7 +5092,8 @@ static int bpf_prog_get_info_by_fd(struct file *file,
- 		struct bpf_insn *insns_sanitized;
- 		bool fault;
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 74110a8c800d9..ca45adf8ddd8e 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -507,7 +507,14 @@ static inline void bpf_obj_init(const struct btf_record *rec, void *obj)
+  */
+ static inline void check_and_init_map_value(struct bpf_map *map, void *dst)
+ {
+-	bpf_obj_init(map->record, dst);
++	const struct btf_record *rec = map->record;
++	int i;
++
++	if (IS_ERR_OR_NULL(rec))
++		return;
++	/* Not bpf_obj_init(): an empty list_head has the address of 'dst' */
++	for (i = 0; i < rec->cnt; i++)
++		memset(dst + rec->fields[i].offset, 0, rec->fields[i].size);
+ }
  
--		if (!prog->blinded || bpf_dump_raw_ok(file->f_cred)) {
-+		/* The verifier puts addresses to ld_imm64 and mov insns */
-+		if (bpf_dump_raw_ok(file->f_cred) || (!prog->blinded && perfmon_capable())) {
- 			insns_sanitized = bpf_insn_prepare_dump(prog, file->f_cred);
- 			if (!insns_sanitized)
- 				return -ENOMEM;
+ /* memcpy that is used with 8-byte aligned pointers, power-of-8 size and
 -- 
 2.53.0
 
