@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388365;
-	b=cahsm3nyvZFizwrHxQx8Rtl1Y6jK08EipxlHZgIUhRftTNXLhK+xUmVde1kHkDT55t5A
-	 GgNoPr8q3WruyN7l8rm2R/PvV806ux192UrXi/1rsOOluHvAhR205yqRgA+uikdjxj0B3
-	 PHXK58Bt0QfKOXLEVhbt/LlpBSTsNyK7TG/GNDLHZoxo91nwouwuvEHTfzTSQ58Cz9CUK
-	 feKbjZtZrdKrao9Ebm3xdHcj24J+tHnU4DTrDRrf5V+POvoSouAop1eobf1ivYc9lkgVF
-	 xlIia5jhvy/mO0Gu0NIF6RZER+2TbOzWSJvh+3vS5exI1wEM1YqI/AHc/blBRdZALzA==
+	t=1796388368;
+	b=sWAHqCuALYYMEnMoNyMN9bRSK2wIqfP+Xjn/FsXfHKTASY0qjdvNtxiHJ3VRCGwW0BcX
+	 dJ1qp4CQUSqhfwc7UXWXSkcuy9o1isqtOkaDM3zdfUNtzMFza/nhBdXb9m+Lz2FRfiwAk
+	 GNlywl33J6REcqXaLR8o9Fgd/ERZqpOCtXYVv8Kdp5hnmxRzJgd39IA+Ddg25NmFcKuVB
+	 wDHPuOW/Na7rxQEoEcD9Ca4ZdqifluljFV8KWqXf0YlTL8w2IpOMdD4a88tNhY+AQtcnQ
+	 sLGoEiyN+rdnVedDdclk6T7TzefrnTesP+Z8ddedbmhxhAz/G0cSK+slTovSKbco1rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388368;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=M0LlTMdx0purIEJ4r92UuomiuMgO/7OkKw7bdxcZHO0=;
-	b=arYdFBJ+fadnPcAzLPYF5Tk5rt4pqgWMD9nGh4ROtev9Wj9llXQWAR5CXvwtcddaENBs
-	 S+rlUBepVFXLhzFLMRVGqFDOtQ8Jhlq3BuwW31igDuX/PKcqczma/toDyzcDKrBcgnhiF
-	 OYfY65Q5ice3hShJw09j27MTE9r+vYqFbiRkwWEq32XGqxsVHcohueFGILOoup1Ih8BKL
-	 KT1BHTU+JkVNEqNLxwAJ9whUaVMDtojXmCu9Avb/4/fWOE0FjLWuoug/SLnazTXuo4SKz
-	 /t4bDrkTlT6TuGVMfSH0TSTw7rzw3mf917TXdNTmMAYvpH1emhimFNnkIFB8A2Uu82Q==
+	bh=6mnGG0HE8LcAm5WsxLEYQffj6AOgWmD+jEj2BkoBjT4=;
+	b=Rb6TO6eVYvv7sYYFbY3x5JS1Ui75PV19YjgF2esOnLcAMzzJCNYlF6u/9ntqg8r3CS7C
+	 NKB3Oeke1D0yX8UBCwRnUOYXPqeCSmOGyf0C0/HxPo7zX/lfPfSfUDoDFvd1e2oPoBcP4
+	 MsGZcWy5QBkuheLD3SBAMM1AVTJdsCWWk1C8lajEUkztJRjLCe/TLfsDd6AKOLGDbthXO
+	 YdFfRmkh4L1I8DYfyUMLNl+opedraR3WxFKMKbl45GQ2bSlVRb0FGOmTY0jrJN0oUHQRA
+	 QFQd3dk0EbUkXlkG0u3Goe7hvbF2ZDIpv0W+EqgGraU1dcRwqc4+qYHGafC1JubhIzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UaydRCYR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GW+GqkI2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48133606A322;
-	Fri,  4 Dec 2026 12:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AF4606A322;
+	Fri,  4 Dec 2026 12:46:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UaydRCYR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766891F000C2;
-	Fri,  4 Dec 2026 12:46:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GW+GqkI2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F781F00931;
+	Fri,  4 Dec 2026 12:46:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388364;
-	bh=M0LlTMdx0purIEJ4r92UuomiuMgO/7OkKw7bdxcZHO0=;
+	s=korg; t=1796388367;
+	bh=6mnGG0HE8LcAm5WsxLEYQffj6AOgWmD+jEj2BkoBjT4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UaydRCYRMHAu+1RVexSEbWzEKiab4QhSmqr4MiQYoLTRNqBNxSlyDDqwycspRoL8c
-	 740AEBgtlbSaYrxL0xe1TiL16EFvNSw9MFVW1/PEtFfm8N4xjfVkbcZ8+x+JBAE4kR
-	 H0wucu3IXf2NtfevcQaiZYJGT47nzaHrTA3uGaJc=
+	b=GW+GqkI2LFPJitQP4ZcPRDN1sCTyq7vjsRc4yZXwiGHJfEir5vxTOSgfNxQ/9ky4h
+	 nZQSwdLKPw+Gig4zgvL0peoorDjMSSpmuF9+5S7z+sus5uRrysDAw2L0HEiSK4DEqp
+	 w7Oqbs+IZGe/RdkeL49iKBQoLzc5PdRMWvxB4tR0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wahid Khan <wahidzk0091@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.1 0545/1059] wifi: cfg80211: dont truncate the merged MBSSID profile length
-Date: Fri,  4 Dec 2026 19:01:16 +0900
-Message-ID: <20261204100658.314881750@linuxfoundation.org>
+	Tim Budding <tim.budding@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.1 0536/1059] sctp: abort unordered partial delivery when its message is skipped
+Date: Fri,  4 Dec 2026 19:01:07 +0900
+Message-ID: <20261204100658.092605889@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,46 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wahid Khan <wahidzk0091@gmail.com>
+From: Tim Budding <tim.budding@gmail.com>
 
-commit 3ea152f3f77eeffc37b2f4423688b4df9136f90c upstream.
+commit 05852c8b70f2291a50bb3f740a66ce9caf9cb98d upstream.
 
-cfg80211_parse_mbssid_data() keeps the length of a non-transmitted BSSID
-profile in a u8. cfg80211_merge_profile() returns a size_t, and it
-concatenates a profile that is split over several Multiple BSSID
-elements, so the merged length can be well above 255 even though every
-single sub-element is at most 255 bytes long.
+When an I-FORWARD-TSN skips unordered messages on a stream,
+sctp_intl_skip() only aborts the stream's unordered partial delivery if
+the MID being delivered is lower than the skipped MID. If the skipped
+message is the one being partially delivered, partial delivery stays in
+progress: no PARTIAL_DELIVERY_ABORTED is sent, and the next unordered
+message on the stream is delivered as the rest of the abandoned one.
 
-The value is then cut to its low 8 bits. A 300 byte profile is handled
-as a 44 byte one: the elements after the cut are lost from the generated
-non-transmitted BSS, and if the Multiple BSSID-Index element lies past
-the cut the BSS is dropped altogether. Any AP in range can send such a
-profile.
+Abort the partial delivery when the MID being delivered is at or below
+the skipped MID, as the ordered case already does.
 
-The multi-link code further down in the same file already uses a signed
-size type for the profile length. Do the same here, cfg80211_find_ie()
-and cfg80211_gen_new_ie() take a size_t anyway.
+Reproduced on an unmodified kernel with the uo_pd test of the
+sctp_ifwdtsn.sh selftest added later in this series; its partial
+delivery checks pass with this fix. Reproduction and fix done with AI
+assistance.
 
-Fixes: fe806e4992c9 ("cfg80211: support profile split between elements")
+Fixes: de60fe910543 ("sctp: implement handle_ftsn for sctp_stream_interleave")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
-Link: https://patch.msgid.link/20261104211451.693451-1-wahidzk0091@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Tim Budding <tim.budding@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/20261105050225.49292-2-tim.budding@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/wireless/scan.c |    2 +-
+ net/sctp/stream_interleave.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/wireless/scan.c
-+++ b/net/wireless/scan.c
-@@ -2307,7 +2307,7 @@ static void cfg80211_parse_mbssid_data(s
- 		if (elem->data[0] < 1 || (int)elem->data[0] > 8)
- 			continue;
- 		for_each_element(sub, elem->data + 1, elem->datalen - 1) {
--			u8 profile_len;
-+			size_t profile_len;
+--- a/net/sctp/stream_interleave.c
++++ b/net/sctp/stream_interleave.c
+@@ -1261,7 +1261,7 @@ static void sctp_intl_skip(struct sctp_u
+ 	struct sctp_stream *stream  = &ulpq->asoc->stream;
  
- 			if (sub->id != 0 || sub->datalen < 4) {
- 				/* not a valid BSS profile */
+ 	if (flags & SCTP_FTSN_U_BIT) {
+-		if (sin->pd_mode_uo && MID_lt(sin->mid_uo, mid)) {
++		if (sin->pd_mode_uo && !MID_lt(mid, sin->mid_uo)) {
+ 			sin->pd_mode_uo = 0;
+ 			sctp_intl_stream_abort_pd(ulpq, sid, mid, 0x1,
+ 						  GFP_ATOMIC);
 
 
