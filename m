@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386867;
-	b=lDB4P/B2PAn65VPRrOyLqgLVv/O/8UZOXG5y9/cTp1T3IwYSk2FqCAg+Ms/Afx00GAed
-	 rlZo90w4Pv1BC2NVttMN5KHlPuquDbHFJPDXDtSu1ckC8zr+p5C957P9exurAB9/SOkQ6
-	 dUQGW7QYOyNZlQHaodvnyCpuV+BTp0HvrwsNCXYddTCz5aU4gRxB4R8EYH3KXu3T1TT8Z
-	 PqYTCkbC+yEeTuMVCHI5cDOXd80Krw6TBbSo3n+cYz/SIQ2mPjCKpz96+tcWKr5atl5yN
-	 Y+a74r37xEH1DI5TgVEMXZw6XU9L9km8vSJe9eqVvBglflsCU4JHr0rxycVjpP2uCWw==
+	t=1796386870;
+	b=eGSVHujtlYS/yT7KiG/+BBSLWVHrkWK4vAyyMCopIwxecDmI2ybAXHtiOJzZB28DMXs6
+	 m/EbQpda1dJ5d52JhtkynuUYo8KyUqv7jTCpDEUyNmX9oOlpB+ayEKVavuwqFju05Yb90
+	 dnY8o4PjV4zFO4XsOZkGrcwCZO3+CAv27ctQO/p2/taoLJct5pE83eX5gO9fAnCcAMNVI
+	 T5OeFL7/j08X0/CPNAnITZwV0f4pj+nvRGTdN6fdnJq4v51udJ/ZIZ+if418iO7GAn8gA
+	 c9q+jxw3QAW8uUsnxByLeNwZAZrp1Ifx3ZXlsGH97+D/ejHyK6fsbvD258mAK0zURVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386870;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5XitlzOpxGt2wk//7fyUcFm+Uptm8snyFfsiSU01uq4=;
-	b=3sxlJYzk+qyox57jrbSO0pHlSbkj/hnVIUpB+s5S6eGb0JnFQ1+WHhiN5to27yfXmYpM
-	 +/TwEkYvKI+eOx4SzqtH0LR9/HHmAZ/vYT3Xo9sn+mQUEHF/jA/Idk9KQ592vEr/I79Tn
-	 l1bYALDoHmjrD50BuQOw9kxSh0HlaH4Ow5oSkX38NTWom1qcZcTv93tR1q+iA6AhUyEsN
-	 JnXfNLFSGVm1rnjf2CPFLWLUe1NbDt1/YLuHekennpGxcAPCE33I2LOc4P2St5fO5TFZb
-	 577ew/Af4hp/Gb3PY9sK51TO6s3u/DmcidEx+bhN5Im+Pmjg3MFw+7hKa6NgfdnnKkA==
+	bh=wMxIb+TX/K1p19bAoOzndirvCGVwWxmYUHFa/6nOx/o=;
+	b=x4O1ceUmCSqKxvosZYjJxOcDwjZISixgwjj7vnm2L1Gt92ycTejVfYMNiODUO1A01S7e
+	 UcPBezCmTbxr/s+JK+HV+uXHim9a6QomydKUCQg93ze7ukhoDtK1rdbzIlqSa5kz7y09p
+	 Me+ZHURa2xD2r5hs0ufSXxLJdkgT/Qdo1qgGACLpQ6PJBasr2j1rbZ3FtQmhSj/7PjSU6
+	 LtJw/pl6gYkqcNUDdZVxCCA7OTf0dVlmtmxbRjeJMd9ygRimUELCr7+LxvNRp7oKOgakh
+	 MuycSn58JDXx2fNLoGdc03SCZvlmZp9aM2oFwZCDm5wCoRsHiy1bEEOUCdjKp6wH52A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DbZMr7TX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="i/yCuv4p";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6FE606A32C;
-	Fri,  4 Dec 2026 12:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 771F3606A322;
+	Fri,  4 Dec 2026 12:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DbZMr7TX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3016D1F000C2;
-	Fri,  4 Dec 2026 12:21:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i/yCuv4p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875A01F00897;
+	Fri,  4 Dec 2026 12:21:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386867;
-	bh=5XitlzOpxGt2wk//7fyUcFm+Uptm8snyFfsiSU01uq4=;
+	s=korg; t=1796386870;
+	bh=wMxIb+TX/K1p19bAoOzndirvCGVwWxmYUHFa/6nOx/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DbZMr7TXTG4WezKwEU6ub312fWfE2pVcanxCB1vFt+1OBXAF6/5xOqQsUMatv2eyw
-	 MBLuX78rEfOhwDk79W8seMMtDD7cF2YlIoPlKjYKrPooP2PaTBFcaSdL1jFHHFkOI5
-	 6mpOL0SkJr7nI472HRbqlQ11fVW5aj3znP08oKaY=
+	b=i/yCuv4pLuUm4enCy+p4SL1DCZ6iDKbQmzwVEuCAY6iDOZ339mIQ7ZWs9RXTkMmQ1
+	 OiwHd9mg4I0ETKG2LPaeD4oGDvnMufDNcvZaomNttZIY3seUL4sX4F6F3KddKbKijC
+	 R8z4/XqdrTqSVArmLmbKPHlizFaJZBxhQXE2G5+g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
 	Suyuan Wang <stevewong@hust.edu.cn>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.6 1147/1167] ALSA: firewire-lib: Abort the FCP transaction on a bus reset
-Date: Fri,  4 Dec 2026 19:09:34 +0900
-Message-ID: <20261204100732.063215312@linuxfoundation.org>
+Subject: [PATCH 6.6 1148/1167] ALSA: fireworks: Abort the transaction on a bus reset
+Date: Fri,  4 Dec 2026 19:09:35 +0900
+Message-ID: <20261204100732.088340062@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,64 +71,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit 5e8802bf480da76634a8ac929c29af7b7acde615 upstream.
+commit 890eff85e8a01012e1d3b6c54cba787416331381 upstream.
 
-When fcp_bus_reset() marks a transaction as STATE_BUS_RESET,
-fcp_avc_transaction() sleeps and resends the command, but leaves the
-state as it is. The response to the resent command is then ignored, and
-the next wait returns at once, so the loop keeps resending the command
-without a retry limit until sending fails.
+When snd_efw_transaction_bus_reset() marks a transaction as
+STATE_BUS_RESET, snd_efw_transaction_run() sleeps and resends the
+command, but leaves the state as it is. The response to the resent
+command is then ignored, and the next wait returns at once, so the loop
+keeps resending the command without a retry limit until sending fails.
 
-The AV/C Digital Interface Command Set General Specification 4.2 says
-that a target which detects a bus reset discards any AV/C transaction
-in progress without returning a response. So instead of resending, end
-the transaction on a bus reset and return -EAGAIN, so that the caller
-can start the sequence again. ERROR_DELAY_MS and <linux/delay.h> have no
-users left after this, so drop them.
+Fireworks devices also accept AV/C commands, and the AV/C general
+specification says that a bus reset discards any transaction in
+progress. Do the same as for FCP: end the transaction on a bus reset and
+return -EAGAIN. ERROR_DELAY_MS has no users left, so drop it.
 
 Found with a static analysis tool and checked by hand.
 
 Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Fixes: 31ef9134eb52 ("ALSA: add LaCie FireWire Speakers/Griffin FireWave Surround driver")
+Fixes: bde8a8f23bbe ("ALSA: fireworks: Add transaction and some commands")
 Cc: stable@vger.kernel.org
 Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
 Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
 Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 Reviewed-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261122-firewire-busreset-v2-1-e104d785c8a1@gmail.com
+Link: https://patch.msgid.link/20261122-firewire-busreset-v2-2-e104d785c8a1@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/firewire/fcp.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ sound/firewire/fireworks/fireworks_transaction.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/sound/firewire/fcp.c
-+++ b/sound/firewire/fcp.c
-@@ -14,7 +14,6 @@
- #include <linux/sched.h>
- #include <linux/spinlock.h>
- #include <linux/wait.h>
--#include <linux/delay.h>
- #include "fcp.h"
- #include "lib.h"
- #include "amdtp-stream.h"
-@@ -22,7 +21,6 @@
- #define CTS_AVC 0x00
+--- a/sound/firewire/fireworks/fireworks_transaction.c
++++ b/sound/firewire/fireworks/fireworks_transaction.c
+@@ -34,7 +34,6 @@
+ #define MEMORY_SPACE_EFW_RESPONSE	0xecc080000000ULL
  
- #define ERROR_RETRIES	3
--#define ERROR_DELAY_MS	5
- #define FCP_TIMEOUT_MS	125
+ #define ERROR_RETRIES 3
+-#define ERROR_DELAY_MS 5
+ #define EFC_TIMEOUT_MS 125
  
- int avc_general_set_sig_fmt(struct fw_unit *unit, unsigned int rate,
-@@ -272,7 +270,8 @@ deferred:
- 			ret = t.response_size;
+ static DEFINE_SPINLOCK(instances_lock);
+@@ -99,7 +98,8 @@ int snd_efw_transaction_run(struct fw_un
+ 			ret = t.size;
  			break;
  		} else if (t.state == STATE_BUS_RESET) {
 -			msleep(ERROR_DELAY_MS);
 +			ret = -EAGAIN;
 +			break;
  		} else if (++tries >= ERROR_RETRIES) {
- 			dev_err(&t.unit->device, "FCP command timed out\n");
+ 			dev_err(&t.unit->device, "EFW transaction timed out\n");
  			ret = -EIO;
 
 
