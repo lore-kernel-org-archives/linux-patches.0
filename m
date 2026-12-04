@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386798;
-	b=zObILo0TcpZVA1kJvw/bGXChV+lRC58uSRSmmiuIJ7SIyLAGm2ougpKYkBfh6AaEbJdA
-	 avdYPEW/acbzsZ5fOgPI0lZRkdoTQbty89MC4wK2nEwVefRy1zOqGEiSDvuIQK2Ii82Wd
-	 3iN7itdaPg6K83vtPKu2QnM/ugHHdJM+PbaXXVR1Kgix0ci1YFFd68FuxDI4I09rysud4
-	 +p9uC407SNeNGQU8jNA31zdmKkqsO1qXMDuwM/bjBOXg9Yzw0mPzNjwUhHxFbeuxW2N13
-	 pfZ72Py7qtQKdoU4wsWUmN4CEui4Gw/bhpKrlcPW8qDU3PCI/EMqG5gi/2fchvX1SwQ==
+	t=1796386801;
+	b=kFDsMcbqzzIkzpd6DeUVAYuLRrz4rpIyIpm9axfJz0noPrFjiu8MbDnKkq7lOCw8Brvx
+	 cFakFdJToQ2ceab5H4ejZuvBhdZZgkRyX+BZWRHBdUNXB5L2hV/M19thouv/k9z+YcT/T
+	 Q1A8bqwv+L1B8sCTgS8DcjutnnJqhUYiUj4vkUD5dUaqyxorqHPWtbVul4TZiv+sMRG+m
+	 149nlQCw/0r57jinS72ktKY4zCNjCuNmgCJ5oeTrHWN8EobgxDVI4/TEueh1jNTWYtWKx
+	 wTJ6sG5/br0T6XZ6c1WhqMS4BwdMgJ50KSuP72qQaQDD+nLel5MdVVxVN9HqatPqulQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386801;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YxphtAsxi9a0f2Qg9l+SZaU9JUvHjkAyfDrUbYUvcQM=;
-	b=D+DBIrKQVEJGm0drKs3zJn/vUJ1iI3AWrLc0ELTYQb9xt7GkK433JxY6JUu8TA2lxdlt
-	 HfnI59BAxdJbNVE9O3VZiqCmaQZbOTYJhNzamgNj6neCv6X3SGI5Q6cCQvvrZFP3hQvu7
-	 xhuPZjSC9yIUm3m24bzkbol6FWSeCkcJrKTWZVGTA5YzyDv0IWtCSacs64S5hRO+2TAhZ
-	 CooWueznJZQeFGpALkeCHlkNUnpi3DMo4NpYfeldbxAN5hrkqslSFvvRNtcrgJb54INGi
-	 yvyonyTKWwrMeiQ0IVFxhAb1OPSQOCQNiaE7exGAulrHIOUN4Lu3tb8b5AKaNF3KhqA==
+	bh=UdbLHoKUAqe9nDKZfCyMbxqRYKT8mkvc+NDMrA9lE5M=;
+	b=HwHmdkc26phpO1FltYmAmRx8dCCdfxA5f8/7ccFEULKf0rSBt2AiOEVJ4jRNdqyoDw2E
+	 qomhU0+n3/6MnQBJ3dWd6bk4dVm5dcH3kDr/puj3qNb2sQodC2Y0ETYzfSfAMs8rLQsKl
+	 WXJduuXI+iNsuJbLy2h7CRkt4CfTmBhSqYpFvxDRu5irpMLsiZSEvgKREhIC1y0kYj82F
+	 w0CDvha9zbswpy5ByODHvqstvCkkmQmGrksQegUpkPdpoWZ5lNr0OGpxe3S7UI4WKn0IG
+	 kBI7WQBUxEDRE3hTMbdtzcAi/aQZCEO+dD1dAYVvCaILUEj3PXYE6jW06gN/xmY870Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfyOdo8D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CrJpd5jp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6DF606A332;
-	Fri,  4 Dec 2026 12:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027FC606A322;
+	Fri,  4 Dec 2026 12:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfyOdo8D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6431F000C2;
-	Fri,  4 Dec 2026 12:19:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CrJpd5jp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 923FF1F000C2;
+	Fri,  4 Dec 2026 12:20:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386798;
-	bh=YxphtAsxi9a0f2Qg9l+SZaU9JUvHjkAyfDrUbYUvcQM=;
+	s=korg; t=1796386800;
+	bh=UdbLHoKUAqe9nDKZfCyMbxqRYKT8mkvc+NDMrA9lE5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vfyOdo8DpMX/LiWW0ogWLRQd4Dl8+Hi35qGOk1xQLg471Pw62u8F8V83quGYrNRgN
-	 NawYWh0UybOOhHB8e5fYsfjOppy4P5j/zw33MybVaRTCvkI30oF2S+oJvlIRKblmEb
-	 wafA5QDfOT1OYQHE99qJwZh28TWhH//Tk3V2+LgI=
+	b=CrJpd5jpPjE4ND7HkoO1HAOifT5lKtuV7Cky0I0UfDUSjLrM4btgNlPeBq2HH7L9u
+	 n1JsURO7St/1j7zyhNBqEws1o6zfb/wSgedN4CEEdx32nfMUx5rIUNSokFdUWj9L/q
+	 9+aSZ28zzjc9SeIuENoOVwdyprmlpq5ozwViTqog=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.6 1112/1167] nvme: reject invalid reconnect_delay sysfs values
-Date: Fri,  4 Dec 2026 19:08:59 +0900
-Message-ID: <20261204100731.152925893@linuxfoundation.org>
+	Praneeth Balasubramanian <praneeth@ucsb.edu>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.6 1121/1167] scsi: target: iscsi: Check for existing sessions only after authentication
+Date: Fri,  4 Dec 2026 19:09:08 +0900
+Message-ID: <20261204100731.389890805@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,46 +67,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Praneeth Balasubramanian <praneeth@ucsb.edu>
 
-commit f92fe8dea19c743eb9e4d998ae0384344dd40091 upstream.
+commit 48d3b732e5ad3fffe74e033d9a3cf47ebaa314b0 upstream.
 
-nvme_ctrl_reconnect_delay_store() stores whatever kstrtou32() accepted
-into opts->reconnect_delay without validating it.  The nvme-fabrics
-option parser refuses reconnect_delay values that are zero or negative,
-and the rest of the driver relies on that: nvme_ctrl_loss_tmo_store()
-computes
+In the operational-negotiation path (CSG=1), iscsi_target_handle_csg_one()
+calls iscsi_target_check_for_existing_instances() before
+iscsi_conn_authenticated(). An initiator can therefore send a first Login
+PDU with CSG=1, TSIH=0 and no CHAP exchange, carrying the InitiatorName and
+ISID of an existing session. The target reinstates that session, which
+tears down the legitimate initiator's connection. Only afterwards does it
+reject the login with AUTH_FAILED.
 
-	opts->max_reconnects = DIV_ROUND_UP(ctrl_loss_tmo,
-					    opts->reconnect_delay);
+iscsi_check_for_session_reinstatement() matches on ISID, InitiatorName and
+SessionType only. The InitiatorName is not secret, and open-iscsi ISIDs are
+a fixed OUI followed by a small session counter. A remote peer with no
+credentials can thus repeatedly disconnect a CHAP-authenticated session and
+keep its I/O failing.
 
-Writing 0 to reconnect_delay and then a positive value to ctrl_loss_tmo
-therefore divides by zero in the kernel.  In addition, a value larger
-than INT_MAX is truncated to a negative int in the assignment and
-silently bypasses the checks done by the fabrics parser.
+The comment above iscsi_target_check_for_existing_instances() already
+states the intended invariant:
 
-Reject zero and values that do not fit into the signed int field.
+  NOTE: We check for existing sessions or connections AFTER the initiator
+  has been successfully authenticated in order to protect against faked
+  ISID/TSIH combinations.
 
-Fixes: 764075fdcb2f ("nvme: expose reconnect_delay and ctrl_loss_tmo via sysfs")
+The security-negotiation path (CSG=0) honours this, calling the check only
+once authentication completes. Move the CSG=1 call below the authentication
+check so both paths behave the same. When authentication is not required,
+iscsi_conn_authenticated() returns true and behaviour is unchanged.
+
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Praneeth Balasubramanian <praneeth@ucsb.edu>
+Link: https://patch.msgid.link/20261029205456.1211532-1-praneethb2002@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/sysfs.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/target/iscsi/iscsi_target_nego.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/nvme/host/sysfs.c
-+++ b/drivers/nvme/host/sysfs.c
-@@ -339,6 +339,9 @@ static ssize_t nvme_ctrl_reconnect_delay
- 	if (err)
- 		return err;
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -982,9 +982,6 @@ static int iscsi_target_handle_csg_one(s
+ 		if (iscsi_target_check_first_request(conn, login) < 0)
+ 			return -1;
  
-+	if (!v || v > INT_MAX)
-+		return -EINVAL;
+-	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
+-		return -1;
+-
+ 	ret = iscsi_encode_text_output(
+ 			PHASE_OPERATIONAL|PHASE_DECLARATIVE,
+ 			SENDER_TARGET,
+@@ -1008,6 +1005,9 @@ static int iscsi_target_handle_csg_one(s
+ 		return -1;
+ 	}
+ 
++	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
++		return -1;
 +
- 	ctrl->opts->reconnect_delay = v;
- 	return count;
- }
+ 	if (!iscsi_check_negotiated_keys(conn->param_list))
+ 		if ((login_req->flags & ISCSI_FLAG_LOGIN_NEXT_STAGE3) &&
+ 		    (login_req->flags & ISCSI_FLAG_LOGIN_TRANSIT))
 
 
