@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382990;
-	b=oMfKHccwT1HX5/xq/PIz1xbRAcZ1LL48C055mWvB6aSzQ/OQAtgWimVQvZrueIdN3V9Y
-	 +ZsgHahPQi06hVnwyYFYlyNJ+l1vwZonk83MApBFXBJafRhNIDvK3fERjvckrYi7hdnBv
-	 xHbsuOmxzsD7+XjhAs0RyjUM0o/pOA03S+riie2uIF9hCvDoRAHFv50FQsEDOXsdVM3+i
-	 a1XNtGUqELJHm9Rq4LOig3it6fYIJcBXgXcKJpuetxBEfxJVxB7cv6PY2zmLuHtZw1m0t
-	 uGVG194JcmPSyl7UH1QcK1ijfybKKQEtuLJUgZ3xusLSzN5/bmMtrnVM9kEjRKt0KAg==
+	t=1796382992;
+	b=b81/k2T7YdUcvvnCETVMN5KzemdBwBHV9WKraJCrMlFtbNht0ktv/wyZ5UsOwL+HUuef
+	 M4+x36+lJMpRyN71oB6JIldmrMxSeNaDHE6aqUfYbNsV5JJbeoSIUGlAOCCWteqzHjVjh
+	 HEQ8j+2d7+j4Ev64THMheTlMqGEvVWTNmoGDAQOX9lWoBmqegF/CSyVZnNHuIs66s9ifc
+	 w0V4YWOtY8iQJTckStgiApkaSoafrweyHfLVvvxPYW/bsIJGQPOJrbgak4MoR/p1/COcs
+	 1d5Zq6jRGPpEqVhzl23ZeQPsjvuj+gE6rNSeWEfLeeLZdURj/vQmO9h3prtBsjhVWNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382992;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yJLZk6Z2h6/Y44hhLDI6A+Pwb7rkMPNdC9yzJSa6FGE=;
-	b=t84qTG/Fc/rOJio1J+zStPZwokx3vMF3IGAEBdk8TAyK+NjoMQgt0p/WITqDx8efuKpr
-	 cRk/1SVeV6V9B5takOoBvCRnPHoS6e3nbAo7M7Q8myPKuTpJwPVNSf+3QM/07wrJpswLj
-	 OjBej+E7DBYKBWJBtwFnmENso1SjrLuWDT8ip2wt8cN1IklXt4Zt7sbqqaZJovpx1D88B
-	 UD6RmKNDV0kZyoHAMXeFOn6Qllrl8Tw7ADs5xx7BKI0TzbcvnW/4zCYE5TeCqXugNQ+NA
-	 /5UQq3LRl5/nLzusrvZgl0+vUeT4Gd5xgxBLAMwEJDkPLSFgHqf6EpaAWS8HEiC6cUA==
+	bh=QnMwIK6SVAcyAlTjn0tXvmnhQTaFdi+amynczn7miC0=;
+	b=EYUb+MQVZ2pb+hIWuGYzrNrgmDDrvdDHhe+LF6C7CHaV7/EM2pfJVYM7iwoOM4NFXj4R
+	 coq9cG4qJTDJrVnOQtn3/UplUhHvCY6gpv8DLUOZ3N274YIXb/jIpZ88ROfIOGqefob1s
+	 fsFt4kVC2cIVQewaJE1u2IKTDzmZmGeNYXbaKMNfDDxCzw4iR78UbhNNMUEqUvZgA+hAl
+	 XpZuoigIWUulRILQ1CuW8YmDPrI8NUoA0exbcXWsnefO3S9Vnv91F+mR6iW+euJGHTpRP
+	 kDYWVuFvB3ptqtALcWR5irc2cgbh/YrAUbS30s/wX6P3p0S8KNoeTrU5HbNaFAvIf2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qspgnRzJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFZLTZRP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 778A5606A32C;
-	Fri,  4 Dec 2026 11:16:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DFC606A322;
+	Fri,  4 Dec 2026 11:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qspgnRzJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E15BE1F000C2;
-	Fri,  4 Dec 2026 11:16:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFZLTZRP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A531F000C2;
+	Fri,  4 Dec 2026 11:16:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382990;
-	bh=yJLZk6Z2h6/Y44hhLDI6A+Pwb7rkMPNdC9yzJSa6FGE=;
+	s=korg; t=1796382992;
+	bh=QnMwIK6SVAcyAlTjn0tXvmnhQTaFdi+amynczn7miC0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qspgnRzJqC0tq7cfAONyyqWaRMMe1z/WIecl6AHLyV03T1mJ2JZxlG2f7XY4qaM7c
-	 XQTxi6p3dEacGb9Yb/gb1nLO3iks92V6MdxfHgWeDWaMqmmd2yNmBXcPTocLNhLThl
-	 2lvOVkSB7s3Hg32SM3rhcdcdpMBTBIAxLMLKJ02E=
+	b=fFZLTZRPUpwO6qttvy7Ng889cjTUzznWmwkNFI1lQxgnqIQDjaRWrjA33zwNFm2s2
+	 ABeWukbmS8MvBbr8EW+T/dWbd0J6m5l7z0JEJ9vk6y+i0kDEfyBM79ql4vD75AZl3B
+	 NLDKIPCfmygYEPvUuCLq9We49jBuVcu4w1LnGdbs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Harry Wentland <harry.wentland@amd.com>,
-	Davey Hughes <davidralphhughes@gmail.com>,
 	Wayne Lin <Wayne.Lin@amd.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 681/703] drm/amd/display: Keep FreeSync flip timing across plane resets
-Date: Fri,  4 Dec 2026 19:09:40 +0900
-Message-ID: <20261204100645.936480967@linuxfoundation.org>
+Subject: [PATCH 6.18 682/703] drm/amd/display: Dont warn about vendor infoframe for non-infoframe sinks
+Date: Fri,  4 Dec 2026 19:09:41 +0900
+Message-ID: <20261204100645.963819709@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,93 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Davey Hughes <davidralphhughes@gmail.com>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
 
-[ Upstream commit fff46a322847a54cf11d5af3d7fc7fa07bc71b29 ]
+[ Upstream commit 2b784f5e78694d4d852053b3eef3de3f0ff1d02e ]
 
-dm_update_plane_state() replaces the DC plane with a newly allocated one
-whenever the plane is reset. The new plane's flip timing is zero, and
-mod_freesync_handle_preflip() runs before DC stores the new plane's
-first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
-itself as the last render time: the monotonic clock modulo about 71.6
-minutes.
+With an EIZO EV2781 connected over HDMI to an AMD Ryzen 3 2200G (Raven)
+on an MSI B350M MORTAR (MS-7A37), Linux logs at every boot since v6.16:
 
-On a panel with below-the-range compensation (BTR), that engages BTR and
-pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
-panel). A panel without BTR (max refresh below twice the min) goes
-through the fixed refresh path instead and locks to its max refresh
-after six frames.
+    amdgpu 0000:30:00.0: [drm] Failed to setup vendor infoframe on connector HDMI-A-1: -22
 
-It takes a reset on every flip to keep the panel there, and color
-management changes reset the plane. DRM sets color_mgmt_changed whenever
-a color property is given a different blob, even one with the same
-contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
-at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
-(current KWin master no longer does). Plane resets for CRTC color
-changes, added by
-commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
-changes"), and later for plane color properties and colorops, made this
-reachable on every flip.
+Commit 6027cbee1900 ("drm/amd/display: Add error check for avi and
+vendor infoframe setup function") started to log the return value of
+drm_hdmi_vendor_infoframe_from_display_mode(). With `frame` and `mode`
+being non-NULL, the helper only fails with -EINVAL, if the sink does
+not support HDMI infoframes, that means, if
+`connector->display_info.has_hdmi_infoframe` is false, and its
+kernel-doc says, that this error can be safely ignored.
+drm_parse_hdmi_vsdb_video() only sets `has_hdmi_infoframe`, if the HDMI
+VSDB has HDMI_Video_present set, and drm_parse_hdmi_forum_scds() sets
+it for sinks with an HF-SCDB. So an HDMI sink, whose VSDB lacks
+HDMI_Video_present, triggers the warning, although nothing failed.
 
-Copy the flip timing from the old DC plane into the new one when the
-plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
-the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
-for the previous commit, so the copy holds that commit's flip and does
-not race with DC writing it. This covers both the BTR and the fixed
-refresh path. A plane that is newly enabled or moved to another CRTC
-still starts without history.
+The EIZO EV2781 is such a sink. Its HDMI VSDB has a payload of only
+seven bytes (source physical address, Supports_AI, and a maximum TMDS
+clock of 250 MHz), so the byte with HDMI_Video_present is absent, and
+the EDID has no HF-SCDB:
 
-Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
+    67 03 0c 00 10 00 80 32
+
+Only warn, if the sink supports HDMI infoframes. The infoframe setup
+itself is unchanged.
+
+Fixes: 6027cbee1900 ("drm/amd/display: Add error check for avi and vendor infoframe setup function")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5025
+Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
+(cherry picked from commit 2abfc667f622eb7132b139db2e175642713662f8)
 Cc: stable@vger.kernel.org
-[ sashal: Kept this tree's struct drm_atomic_state signature instead of struct drm_atomic_commit, and adjusted the helper's neighbouring context lines to match the older function declarations and color-management check. ]
+[ sashal: adjusted the file location from amdgpu_dm_connector.c to amdgpu_dm.c, where this tree still defines the function; the hunk itself is otherwise identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |   22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -9837,6 +9837,25 @@ static void dm_arm_vblank_event_pre_prog
- 		drm_crtc_vblank_get(&acrtc->base);
- }
- 
-+/*
-+ * FreeSync times each frame from the plane's previous flip, and a plane
-+ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
-+ * this at commit time, not in atomic check: by then the previous commit
-+ * has finished writing it.
-+ */
-+static void
-+dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
-+			   struct drm_plane_state *old_plane_state,
-+			   struct drm_plane_state *new_plane_state)
-+{
-+	struct dc_plane_state *old_dc_plane_state =
-+		to_dm_plane_state(old_plane_state)->dc_state;
-+
-+	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
-+	    old_plane_state->crtc == new_plane_state->crtc)
-+		dc_plane_state->time = old_dc_plane_state->time;
-+}
-+
- static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
- 				    struct drm_device *dev,
- 				    struct amdgpu_display_manager *dm,
-@@ -9936,6 +9955,9 @@ static void amdgpu_dm_commit_planes(stru
- 		if (!dc_plane)
- 			continue;
- 
-+		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
-+					   new_plane_state);
-+
- 		bundle->surface_updates[planes_count].surface = dc_plane;
- 		if (new_pcrtc_state->color_mgmt_changed) {
- 			bundle->surface_updates[planes_count].gamma = &dc_plane->gamma_correction;
+@@ -6683,7 +6683,8 @@ static void fill_stream_properties_from_
+ 		err = drm_hdmi_vendor_infoframe_from_display_mode(&hv_frame,
+ 								  (struct drm_connector *)connector,
+ 								  mode_in);
+-		if (err < 0)
++		/* Sinks without HDMI infoframe support make it fail with -EINVAL. */
++		if (err < 0 && info->has_hdmi_infoframe)
+ 			drm_warn_once(connector->dev, "Failed to setup vendor infoframe on connector %s: %zd\n",
+ 				      connector->name, err);
+ 		timing_out->hdmi_vic = hv_frame.vic;
 
 
