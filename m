@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384642;
-	b=IPFljsIgwwMgJFuj5Tw7+6XR7wWNqGUY5hsFMfwPp4opWg5f4OWykHhz8DLv6QbXKZeA
-	 PAXXS24RyEpRK+NEiSqcP+I5s0R66EBymPaxvlcnIleHdf09MTGQbNunuAQLhPZppwp4V
-	 R+ntsrLBDAhJ3lZ/1uYu2aR3t0Psc8HdtwUd+E7F5kCp98KsPixvaewZPumTtxWr+FNwf
-	 czlv7j09oUlREJrt5D0zi2jpDjxA9F6hYST+Er2LhdfIC0WS9rhqfsRVKXJ2426quilUt
-	 82vVvC3vJsNbJ4GeVoOowhaxO+aqBGOKiXpi5tK6MkcGFdvEvrQR1NdLoac8WtwH/OA==
+	t=1796384644;
+	b=mo+40tqWniJRhalRdVs7xKAwYEJk30HPVKYkdedKYI5KEAVDVkNT0S7Kegpgwi1caj5O
+	 x3Y8Azb/YUkRgOaOxNpKolDPEmCF2fqMUE8qXxrY0QVRLd2UP7FQZ689/OV8YwXqOZzi6
+	 XFzDWeJENofcqrf5Zw7o3gPLPf0X2tykG9dv4YQr3kxs8Ib8oiZ+yXNp0WmVaMbmV+Y0F
+	 tmU2QIFpAcplRoiuxehU7HGBA3ruV0hgh02ACnKfR4/LS84YdOaQYwhUWWwsQtOr3vbGc
+	 AY1JHSNUiru3yFJodI56lIn7JU96tkWxTnDA3wLF34cOYzCsn1kQ4gUA9JUl/E3OVAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384644;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IaOtJSzz9uNEbEnH2Ha1SzjWiLfUyv+ZA3iooYupaWY=;
-	b=RZuVm9arssXr+FlOx4yJ/Ky6GuNNWjnAZPG3ITAM6NtL1d+3YltUMcJ/cj/fqqaFr+7t
-	 Yfft3Gs1M49rOnfDxWK7rqJ79YB1Tw1/82aMHTFWEHusfG+8xVUSvU3R7t5H9GwAErSop
-	 IMrxr6Jc6U+UJvX2SNv4LkREzcBefyxtzYdeUF9+EYwSxz8WsmeKhk0AwYnWNrtfh2wwe
-	 FlltdPJbOjvxI5RSYffUR/XL9cgLaWfLa+DcJYxa/5jQKCXX1UK1XTWlaVN59jpGNl6Yq
-	 lpia7tsBIFjGgt8NM3xO/rkLfYeCm3PU+rKPXhUEeZ9N3Gnx9Nzq7YFHdnO73iU9BVw==
+	bh=ZXcXcW0UPB+YGc/l4aub9OIL6KkS0c4eCq5oT9VrFdA=;
+	b=XMjnfP3HnLiASxaXWeppfY008GAXxX6WWSGZ9PU2cPCLQmYoy6sC5Fx0vH+V67WxYBX4
+	 HzWyUY6XiAZI3BobmbJg0W5+3xy2uWUOquP3//VoWT94nbZWy7EFppiC13O2xRnYe02b1
+	 QR+cotSNwQSeC/LNT6grpcLTAACmNpl0aagej1r0TOmEnQLrsdoyi9I7cLExU9wXtIkoP
+	 KZEGHAyOWFv28fsVb7VnLP/bQbZydlV/LleBQwGuvI+T2PnuhsebI6SwCSMBLCfrJUDjy
+	 i9RhJFSIuGR25UxjCfqgXZbstGpQHnfJMtFmzdG1ozCpWR4bIgcej1Gh9LqnmlaMpBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eqkZbb/1";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MFuKtecB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E25EF606A322;
-	Fri,  4 Dec 2026 11:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EEA606A337;
+	Fri,  4 Dec 2026 11:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eqkZbb/1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEDFD1F000CE;
-	Fri,  4 Dec 2026 11:44:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MFuKtecB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D05E1F00A02;
+	Fri,  4 Dec 2026 11:44:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384641;
-	bh=IaOtJSzz9uNEbEnH2Ha1SzjWiLfUyv+ZA3iooYupaWY=;
+	s=korg; t=1796384644;
+	bh=ZXcXcW0UPB+YGc/l4aub9OIL6KkS0c4eCq5oT9VrFdA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eqkZbb/1AORELMFunIeU8tknUIRF2tDOxN2o61luqodHhQ3dci3Bjw3Ieajp5ERjh
-	 NKcQag/gprDL/6G1fFvkg1Seb4WT0/2QNsBJkiqc1fyNWMDB/iIz3ziF6M3YmXxLDO
-	 /U22Hkvu9HCp1dlMLOwh+/s1FQHdPlbPhkuBoR6c=
+	b=MFuKtecB8lUlmxDj61aZuEXs/8uDJryHjAnX1/gp0PkQgAAt4nyj6949sKF2SH0Yu
+	 6aNWialZ4YfOXfNuwc8JBz2HBZM7Rw7EclJHdLBqtl3EWlet11CUNUjVQiuQyUNe3v
+	 15Cmm8DT/JNMKYZstATdSGBT82RBpT/eblxzaU1M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sandipan Das <sandipan.das@amd.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Kyle Zeng <kylebot@openai.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0196/1167] perf/x86/amd/uncore: Avoid context migration from non-owners
-Date: Fri,  4 Dec 2026 18:53:43 +0900
-Message-ID: <20261204100707.168774672@linuxfoundation.org>
+Subject: [PATCH 6.6 0232/1167] net: protect negative destination advice with RCU
+Date: Fri,  4 Dec 2026 18:54:19 +0900
+Message-ID: <20261204100708.114481835@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,75 +71,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sandipan Das <sandipan.das@amd.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 0ae655bce1934857fa3e316ddcb4be38c30dbd38 ]
+[ Upstream commit 4b77d2792c3e482afa108c08f224ea6fa396d80b ]
 
-Each uncore context is owned by a single CPU that hosts all events for
-the corresponding uncore domain and is advertised through the sysfs
-cpumask attribute. When a CPU goes offline, the context is migrated to
-an online sibling if the departing CPU is the owner.
+SO_CNX_ADVICE calls __dst_negative_advice() while holding the socket
+lock. Connected UDP sends can still invalidate or replace sk_dst_cache
+without that lock. A concurrent sk_dst_check() can drop the final
+destination reference and allow an RCU callback to destroy it while
+__dst_negative_advice() retains only a borrowed pointer. This can cause
+a use-after-free while accessing dst->ops or running the negative_advice
+callback.
 
-Before commit d6389d3ccc13 ("perf/x86/amd/uncore: Refactor uncore
-management"), uncore_down_prepare() checked whether the CPU going
-offline owned the context. The check was lost when the function was
-replaced by amd_uncore_ctx_move(). Hence, when a CPU that is not the
-owner goes offline, ownership is always handed over to the first online
-sibling in the uncore domain irrespective of whether another sibling
-already owns it. This goes unnoticed as long as the owner is the
-lowest-numbered online CPU in the domain, since the first online
-sibling is then the owner itself. Once ownership has moved, that no
-longer holds.
+The writer-side ordering fixed by commit 92f1655aa2b2 ("net: fix
+__dst_negative_advice() race") does not protect this reader from an
+independent cache replacement.
 
-For example, consider an L3 domain spanning CPUs 8-15,136-143 and owned
-by CPU 8.
+Hold an RCU read-side critical section across the lookup and callback.
+This follows the datagram release callbacks and covers IPv4, IPv6, and
+XFRM advice without changing cache-reset or reference-ownership rules.
 
-  $ cat /sys/bus/event_source/devices/amd_l3/cpumask
-  0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120
-
-  $ echo 0 | sudo tee /sys/devices/system/cpu/cpu8/online
-  $ cat /sys/bus/event_source/devices/amd_l3/cpumask
-  0,9,16,24,32,40,48,56,64,72,80,88,96,104,112,120
-
-  $ echo 1 | sudo tee /sys/devices/system/cpu/cpu8/online
-  $ cat /sys/bus/event_source/devices/amd_l3/cpumask
-  0,9,16,24,32,40,48,56,64,72,80,88,96,104,112,120
-
-  $ echo 0 | sudo tee /sys/devices/system/cpu/cpu10/online
-  $ cat /sys/bus/event_source/devices/amd_l3/cpumask
-  0,8-9,16,24,32,40,48,56,64,72,80,88,96,104,112,120
-
-Offlining CPU 8 correctly moves ownership to CPU 9 and onlining it
-again leaves CPU 9 as the owner. However, offlining CPU 10 then makes
-CPU 8 the owner while existing events remain on CPU 9. Both CPUs are
-now advertised for the same domain, so tools that open an event on
-every CPU in the cpumask count the domain twice, and the context gets
-modified from two CPUs without any synchronization.
-
-Restore the ownership check that was lost during the refactor.
-
-Fixes: d6389d3ccc13 ("perf/x86/amd/uncore: Refactor uncore management")
-Signed-off-by: Sandipan Das <sandipan.das@amd.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/273135a6d33a40f442fb18e140a90689fae7cd32.1793614726.git.sandipan.das@amd.com
+Fixes: a87cb3e48ee8 ("net: Facility to report route quality of connected sockets")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261104131744.1056562-1-edumazet@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/events/amd/uncore.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/net/sock.h | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/events/amd/uncore.c b/arch/x86/events/amd/uncore.c
-index f24122c41c430..80edb04c28c77 100644
---- a/arch/x86/events/amd/uncore.c
-+++ b/arch/x86/events/amd/uncore.c
-@@ -498,7 +498,7 @@ static void amd_uncore_ctx_move(struct amd_uncore *uncore, unsigned int cpu)
- 	for (i = 0; i < uncore->num_pmus; i++) {
- 		pmu = &uncore->pmus[i];
- 		curr = *per_cpu_ptr(pmu->ctx, cpu);
--		if (!curr)
-+		if (!curr || curr->cpu != cpu)
- 			continue;
+diff --git a/include/net/sock.h b/include/net/sock.h
+index 78e4bfbd3d7ae..0d31cf3652f7a 100644
+--- a/include/net/sock.h
++++ b/include/net/sock.h
+@@ -2250,10 +2250,13 @@ sk_dst_get(const struct sock *sk)
  
- 		/* Migrate to a shared sibling if possible */
+ static inline void __dst_negative_advice(struct sock *sk)
+ {
+-	struct dst_entry *dst = __sk_dst_get(sk);
++	struct dst_entry *dst;
+ 
++	rcu_read_lock();
++	dst = __sk_dst_get(sk);
+ 	if (dst && dst->ops->negative_advice)
+ 		dst->ops->negative_advice(sk, dst);
++	rcu_read_unlock();
+ }
+ 
+ static inline void dst_negative_advice(struct sock *sk)
 -- 
 2.53.0
 
