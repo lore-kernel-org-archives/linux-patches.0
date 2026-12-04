@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382313;
-	b=w2ri3DEGwfi4ra5ymb5AlLUvJcYZOBkJ5YkuMbMn8AFWG7BRPa2q74eBX/YaVRHbBm9n
-	 AI3n3ZVWACbxMJsJQbuOupSwffoL02ylWDL+QF4QPqWe4HMaOqxfgv4gMo0MKhnyV1ax9
-	 go+BSMeuho8xtNouuInRJvn130plqbBmie4BG0uOhc4zKYUr56Q/KonO37KvgpMf830W8
-	 XpFKPWRpziq0Q475V1KFWnJnVNNS6qoP8AkTYQ+L3UBKtaGeG3FvwvFBDwLxQmBseO3mU
-	 mVG09+kJUXxLibE9KBtdtUC+/gvWsx1JFn3MFI97XXcLnBxuMpB+y4JAsC7YBQJxn9w==
+	t=1796382316;
+	b=RFCqIuW3zMuNyMj8w4JQbTgMJ2zixlsKhSej2Jj3fy3LkTtNoFgaioOCowIoOK1Cd99R
+	 aFntzUBJ2THyWy+aedhc526Qx3WluK1tzByoU7f8gi64Cs9SBZmj6GtTTHbKQ/59qpPGK
+	 9uFqyzv8cqeWIzENxC+l8yKSqX2tb5jutWjrLH49ZBX6WWVEDzawyS/cxKNLIiYzFJ6vE
+	 q7w2cbt533Xu1/Xti1/5KG+RETE4vKTe9EhGhug7G0xS85LB2Uq5S82entzNIkdm+LuWX
+	 E9RzwbcPUOvG/DJvKPkyMY0wvt5icH07SNrdUs4tiqNIttZKPGLuJjRTgBwgo7SnFxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382316;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eertV/A339M3cvAVbUqWrdHQinW315m54uG1fujckoY=;
-	b=QPyMP3JlXnMz+jzC0drxNcfNAsO1cmJU1q9VF4IsNWv8mHj0BlZJvjJ0+3gvHkqqGOjf
-	 Trp0MGYVRElXR+WrtjqGfIYLQNTQuGZ2MmZr8tPQKkP/6rDaIhILPvOffH0yh9Pm04YPz
-	 /+CVyYTcqXm6E+NPLcCj1EsUpoQq3STchM712aesdJJfOQlAubKHHZsrKIgA3EMJHq4zM
-	 SJlFpo0Vk1ClumIpBvuzyxRZnpBsZ8T2h7Dv8CPhktUQxyMrGvCefbPDrTU4BXp1/757w
-	 /YU5zCrVy8smqKrxWJoGdmqpfJdbffj9I2RUoyA9sCwKPDNZJoGobD7FVqRQOasDazw==
+	bh=5fW40OWMN0l41d7vgDkFu4fQK7LapztsQ/rU6dxkD4E=;
+	b=u9JwywC+gKgKPWoSR2XB2RWtbsqwraTgJjyFhcUz5lrCmYf7Q51dTtkY8265j7lXcFGS
+	 xODoxzVySGYL4/F5HiQcZTv5+B61QDBGxHw0WZL1/eFASPNvfAkEMI54SzUS7GLqn2VQY
+	 rpFPy625T9ty5V5r6lczLzMVmxkDsQt9uB5Sbs7S/WbwNd7NH11BmyETLa1avrnIRuV91
+	 D8zojX0EcU+ivWComQNNlHgHcz63NBV9pb+38evevkwY/SxKaIAOBDQCjbigAm8n8jbK5
+	 RaxgcA8/GsbI2buUYquTEpQuETHu+UJrdkFJTp6Z5PR34ox2GrQfdgVaDI0TJxpMGOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="e46/Me5E";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K2NZC3PT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5A6606A32D;
-	Fri,  4 Dec 2026 11:05:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC75F606A32F;
+	Fri,  4 Dec 2026 11:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e46/Me5E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11B041F000C2;
-	Fri,  4 Dec 2026 11:05:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K2NZC3PT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629531F00939;
+	Fri,  4 Dec 2026 11:05:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382313;
-	bh=eertV/A339M3cvAVbUqWrdHQinW315m54uG1fujckoY=;
+	s=korg; t=1796382315;
+	bh=5fW40OWMN0l41d7vgDkFu4fQK7LapztsQ/rU6dxkD4E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e46/Me5EEtFV0ZMAmKb3T16YE+JZTuOtrCYLXVgfpIo8AWR/WK9fil2AG3YCu/535
-	 8ZtIFrVkQwjs5O8cqegLHeFyyXxkvl6aTwBCr1QJhr+Ba/f1bMBvJwHP64RiX6EgMB
-	 j9jDUCwomMql8PeBip7giM3XB45VuoRDh9rHh7Ow=
+	b=K2NZC3PTua7ztiIdeEB0dGEc3DDUB1+YRqdY6pPkfaoWRObOoS0TqgF3mJaGcvS/0
+	 Fl8gkkdycGdcpVYvqKntHfjbNuxYwZXwU2KUPj/ss0E5/aUt6NPGQ5BIKE9ty75GIW
+	 df/YFSa3vQxarPKIuxJjhzWkLEtg+41toPJacqrg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 6.18 399/703] ASoC: qcom: q6asm-dai: reject compress rings larger than the DMA buffer
-Date: Fri,  4 Dec 2026 19:04:58 +0900
-Message-ID: <20261204100638.442390718@linuxfoundation.org>
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.18 364/703] drm/amdkfd: keep the DMA addresses of a range intact if splitting fails
+Date: Fri,  4 Dec 2026 19:04:23 +0900
+Message-ID: <20261204100637.496107516@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,43 +68,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Julius Bairaktaris <julius@bairaktaris.de>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit 4c15e549b7ad03183d10826da91e9ddc207a02cd upstream.
+commit 63b42ad2fdd371ae4a86658295943d60a86a519b upstream.
 
-q6asm_dai_compr_open() allocates a fixed 8 MiB DMA buffer, but
-q6asm_dai_compr_set_params() takes the ring size from the fragment size
-and count that userspace passes to SNDRV_COMPRESS_SET_PARAMS without
-checking it against that buffer. The compress core checks the geometry
-against the runtime buffer only for drivers without a copy callback.
-q6asm_compr_copy() places each write() at the stream position modulo the
-ring size, so a ring larger than the DMA buffer lets write() copy user
-data past its end, and after SNDRV_COMPRESS_NEXT_TRACK the copy starts at
-the next multiple of the fragment size.
+svm_range_split_pages() splits the DMA address array of one GPU after
+the other, and each split replaces the old range's array by a shorter
+one. If a later GPU's array can't be allocated, the old range is left
+with the arrays of the earlier GPUs already shortened, but with its old
+size. Unmapping it then walks past their end.
 
-Reject a ring larger than the DMA buffer.
+On navi31 with its iGPU, an SVM range accessible by both GPUs, and
+unmapping a page in its middle with allocations failing in turn through
+failslab:
 
-Fixes: a08cd56a4524 ("ASoC: q6asm-dai: add support to copy callback")
+  BUG: KASAN: slab-out-of-bounds in svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
+  Read of size 8 at addr ffff88819ac32800 by task kworker/8:1/171
+   svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
+   svm_range_dma_unmap+0x119/0x2c0 [amdgpu]
+   svm_range_free+0x312/0x520 [amdgpu]
+   svm_range_handle_list_op+0x326/0x500 [amdgpu]
+   svm_range_deferred_list_work+0x338/0x790 [amdgpu]
+  Allocated by task 2749:
+   svm_range_copy_array.constprop.0+0x55/0x190 [amdgpu]
+   svm_range_split+0x388/0x17b0 [amdgpu]
+   svm_range_unmap_split+0x254/0x370 [amdgpu]
+   svm_range_cpu_invalidate_pagetables+0xb29/0x11d0 [amdgpu]
+  The buggy address is located 0 bytes to the right of
+   allocated 2048-byte region [ffff88819ac32000, ffff88819ac32800)
+
+Split the arrays of all GPUs first and only replace the old ones once
+all succeeded. With that the 2759 unmaps of the same sweep give no
+report.
+
+Fixes: f80fe9d3c114 ("drm/amdkfd: map svm range to GPUs")
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 3cbd0b498ac18821ec01c08e39050a4d22ea9eeb)
 Cc: stable@vger.kernel.org
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-Link: https://patch.msgid.link/20261111080624.244291-3-julius@bairaktaris.de
-Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/qcom/qdsp6/q6asm-dai.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c |   23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -886,6 +886,9 @@ static int q6asm_dai_compr_set_params(st
- 		return -EINVAL;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -975,7 +975,7 @@ svm_range_split_array(void *ppnew, void
+ 		kvfree(new);
+ 		return -ENOMEM;
  	}
+-	kvfree(pold);
++	/* The caller frees pold once all arrays of the range are split */
+ 	*(void **)ppold = old;
+ 	*(void **)ppnew = new;
  
-+	if (runtime->buffer_size > prtd->dma_buffer.bytes)
-+		return -EINVAL;
-+
- 	prtd->periods = runtime->fragments;
- 	prtd->pcm_count = runtime->fragment_size;
- 	prtd->pcm_size = runtime->fragments * runtime->fragment_size;
+@@ -986,19 +986,36 @@ static int
+ svm_range_split_pages(struct svm_range *new, struct svm_range *old,
+ 		      uint64_t start, uint64_t last)
+ {
++	dma_addr_t *old_dma[MAX_GPU_INSTANCE];
+ 	uint64_t npages = last - start + 1;
+ 	bool has_dma_addr = false;
+ 	int i, r;
+ 
++	/*
++	 * Split the arrays of all GPUs before replacing any of them, the old
++	 * range must stay intact if one fails.
++	 */
+ 	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
++		old_dma[i] = old->dma_addr[i];
+ 		if (old->dma_addr[i])
+ 			has_dma_addr = true;
+-		r = svm_range_split_array(&new->dma_addr[i], &old->dma_addr[i],
++		r = svm_range_split_array(&new->dma_addr[i], &old_dma[i],
+ 					  sizeof(*old->dma_addr[i]), old->start,
+ 					  npages, new->start, new->npages,
+ 					  old->actual_loc ? &new->vram_pages : NULL);
+-		if (r)
++		if (r) {
++			/* new->dma_addr[] goes with the new range */
++			while (i--)
++				if (old_dma[i] != old->dma_addr[i])
++					kvfree(old_dma[i]);
+ 			return r;
++		}
++	}
++	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
++		if (old_dma[i] == old->dma_addr[i])
++			continue;
++		kvfree(old->dma_addr[i]);
++		old->dma_addr[i] = old_dma[i];
+ 	}
+ 	if (old->actual_loc) {
+ 		/*
 
 
