@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381502;
-	b=Tj94OH/KE5uZiLFa7Z8ykDNCl1NtppPMvTCvVJJHVJKkxcgDYqVOY4slAT6sBox/CKcE
-	 QqUp8Qg/Mf5FYBNhaa/rMQGfrs5TJPrGqNrUAqzg9/btdI7s/8UXyeaw4/QMO45DK+v+9
-	 LxL4sBjkw6clJXMX+AYZQxQE5dka0GlKKiNKx/ckAqSWRW1e+wT2Fpm3B3EZkO9joyWx+
-	 UEbT7zDZnf2j462+AMDjn9VV0pIdPaijo/uKOFBvMBQCB5QFF7b2yFWHZ7ZzotRYxN+fC
-	 +devw37aH9thOn9An/sVFW5zSjsyi+mdYOh9bGmjvcujiE+CDg2z9M117Tozt6F3brA==
+	t=1796381504;
+	b=dUiJO+K0DsrG8iHMvwwjwWp3+CR70Q4zx/lFlUMAuycTfK9preSBJTJFT6kQ8RUl0Uz+
+	 NTXvSrnc/hIfK+HuSROJyMRXClV85maD8GKZiwk5Ct97TArj8TdDPmTfQbA3ws3yrv3lk
+	 bp0EJlyHIf5Nu8bdIs4TirRTF5uU7Vq6Fdw5XPibA08E/ghQ62dwQLcVyAB+5JEWrEVWd
+	 DUF3Co9rcHtseHLqPtNjMrWQiTigEiHulxmyhrbHCfcP8Ct5Vzz9lDznVnHwV10Ae/HyQ
+	 AT8C2eMk3FnoCr8QjjPdww4wijd9X99lZR82AXOa5vwpKs8Az49xBriR5f+kd22KtIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381504;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8ilyD7g06LGpAlxM8HBfkWSfgROey+Fzv8N32d+GXTo=;
-	b=IZHvS0k2BoKEyUl/+MkVbs43lYFGOCGalajJmK5RB8IWvek/G5ZerCfbsnSWERj1Ilyf
-	 YloHtGI+wZ9dNAMrMmnyAt7laAOs2VO7MNZeIJkZuqr0AQF63ntLAtjcaBoTEO1xujyB0
-	 jTNkqbfQKfTTLppDHkd/zVl+TpDzH2qN+5k1+33m5e39NOPchYdFqeJirI5HRrO6fdfZn
-	 JlUwEPTAHyp2EwbWJseILktwQqZBBkEC5NgxeqVTsC+sOVyvGv9DU7EkMIR/+Tzrvt6Xq
-	 2OxVa91zbrvgwxLK3oLMH00vI0WH6lmqL560f1RJnO47jNcSRIU0UAvXN7wp2wrvy9g==
+	bh=r12E9nU0Bw9EXE9TGzDdQ+2gPhxRTLIBnLbLJR1HptM=;
+	b=VnxcWxcmPs4227BRq00ZEmbClTziATbgZrahwPC7SIXgxc3NkjDunaxTx/boJg2skjCF
+	 2M08ciPw+23YCQaJ0YwBGkQ2ac2Z2pVB08u4A+a3eGcj1E302uM55csIgORdRtEfkSwBh
+	 rwz0pA00Dri2hdKmUKgCMua+poAu6MDUQmYwljFWMuDSZ1aTuI5keWO0gLHJ0yNPTSCrO
+	 FxA7S6LCN5fNScipWQfd3zusVQGWPDpx8nt8uOJcZbGIqJeR5fYEH0tNTb8gVFqf9iig7
+	 8TvMEsfVCsQfCip9WAtSaOrqyhDtyGzC7RLcmG38d7fBsUhL0Rf91aEmMHhL/IVjdyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hP5TeOOb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEps47lh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6B8606A33F;
-	Fri,  4 Dec 2026 10:51:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C6A606A33B;
+	Fri,  4 Dec 2026 10:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hP5TeOOb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC8F71F00933;
-	Fri,  4 Dec 2026 10:51:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEps47lh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4A71F000C2;
+	Fri,  4 Dec 2026 10:51:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381502;
-	bh=8ilyD7g06LGpAlxM8HBfkWSfgROey+Fzv8N32d+GXTo=;
+	s=korg; t=1796381504;
+	bh=r12E9nU0Bw9EXE9TGzDdQ+2gPhxRTLIBnLbLJR1HptM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hP5TeOOb+xp0g420YWpYeRCZYNsQuKa2GeDUi601e6O11o2fBxmvJLwYkOUpCR0r+
-	 w7bg+oo9HRg5Cn5ptom1L/ZqCgJxfSk/i+gbBe9rkA1ft+XS1tZVAJH6lOuCArSsBl
-	 ly45r75pwhuyfp+gMPepXeHrLsOxDuT3C33sPZGc=
+	b=YEps47lhok3as7MaD2tTV8TMMDGAQYBdIuyXs+YilsZrs/r+zReJr141q+EslsTjF
+	 04cTsWL5oha9MbQ0HFJ0ldT+99OuTGRiui0xpaSKXfe5/i1B8PBiLpfLKoTr686x9U
+	 BN5D+lUqx8PW/nNuWLA/xVCyftH+e3bs4QES88fg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Anton Lundin <glance@ac2.se>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Filip Balluch <fballuch@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 731/742] hwmon: (nct6775) Fix target temp and tolerance for NCT6106/6116/6126
-Date: Fri,  4 Dec 2026 19:09:55 +0900
-Message-ID: <20261204100654.504922070@linuxfoundation.org>
+Subject: [PATCH 7.3 732/742] i40e: fix freeing of TX rings on RX allocation failure
+Date: Fri,  4 Dec 2026 19:09:56 +0900
+Message-ID: <20261204100654.533096142@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,60 +71,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: Filip Balluch <fballuch@redhat.com>
 
-[ Upstream commit 73d857b33cdfaf35f8d3f833b36745d91c18db13 ]
+[ Upstream commit 4957f668681a2e1e2dab4731d75a2c53c6017319 ]
 
-In nct6775_probe(), the nct6106, nct6116, and nct6126 chip cases leave
-target_temp_mask, tolerance_mask, and speed_tolerance_limit
-zero-initialized.
+When ethtool -G is used to change ring buffer sizes while the interface is
+up, i40e_set_ringparam() allocates temporary TX and RX rings. If the RX
+ring allocation fails, the error path at the free_tx label incorrectly
+calls i40e_free_tx_resources(vsi->tx_rings[i]), freeing the live TX rings
+instead of the temporary tx_rings[i].
 
-As a result, reading pwm*_target_temp from sysfs always returns 0,
-writing to pwm*_target_temp, pwm*_temp_tolerance,
-pwm*_crit_temp_tolerance, or fan*_tolerance clamps user-supplied values
-to 0, and pwm_update_registers() fails to clear existing tolerance bits
-in REG_FAN_MODE when updating fan control modes.
+Since the interface is still up, the next TX completion interrupt causes
+i40e_clean_tx_irq() to dereference the freed ring descriptors, resulting in
+a NULL pointer dereference in IRQ context and a kernel panic.
 
-Initialize target_temp_mask to 0xff, tolerance_mask to 0x07, and
-speed_tolerance_limit to 63 for NCT6106, NCT6116, and NCT6126, matching
-the hardware register layout shared with NCT5525 and NCT6776+.
+This can be reproduced on systems with Intel X710 NICs under memory
+pressure, where the second port's DMA allocation fails after the first port
+succeeds.
 
-Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
-Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
-Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-76f191d0-4c79-4982-887e-e5c9a2ed7136
-Cc: Anton Lundin <glance@ac2.se>
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Applied the three target_temp/tolerance assignments to the nct6106 and nct6116 cases only, dropping the nct6126 hunk because this tree has no nct6126 support. ]
+Fix by freeing the temporary tx_rings[i] in the error path instead of
+the live vsi->tx_rings[i].
+
+Fixes: 74608d17fe29 ("i40e: add support for XDP_TX action")
+Signed-off-by: Filip Balluch <fballuch@redhat.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-3-anthony.l.nguyen@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: e3916fa03f4d ("i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/nct6775-core.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/hwmon/nct6775-core.c
-+++ b/drivers/hwmon/nct6775-core.c
-@@ -3534,6 +3534,9 @@ int nct6775_probe(struct device *dev, st
- 
- 		data->fan_from_reg = fan_from_reg13;
- 		data->fan_from_reg_min = fan_from_reg13;
-+		data->target_temp_mask = 0xff;
-+		data->tolerance_mask = 0x07;
-+		data->speed_tolerance_limit = 63;
- 
- 		data->temp_label = nct6776_temp_label;
- 		data->temp_mask = NCT6776_TEMP_MASK;
-@@ -3610,6 +3613,9 @@ int nct6775_probe(struct device *dev, st
- 
- 		data->fan_from_reg = fan_from_reg13;
- 		data->fan_from_reg_min = fan_from_reg13;
-+		data->target_temp_mask = 0xff;
-+		data->tolerance_mask = 0x07;
-+		data->speed_tolerance_limit = 63;
- 
- 		data->temp_label = nct6776_temp_label;
- 		data->temp_mask = NCT6776_TEMP_MASK;
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -2249,7 +2249,7 @@ free_tx:
+ 	if (tx_rings) {
+ 		for (i = 0; i < tx_alloc_queue_pairs; i++) {
+ 			if (i40e_active_tx_ring_index(vsi, i))
+-				i40e_free_tx_resources(vsi->tx_rings[i]);
++				i40e_free_tx_resources(&tx_rings[i]);
+ 		}
+ 		kfree(tx_rings);
+ 		tx_rings = NULL;
 
 
