@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383564;
-	b=TbNrU3uSQEPpwXQ1xwAxF63oRn8zlW4eItej+Nyx21efgYJFjr9EQQjNTqPvMCGsSv7U
-	 VFyPDTqTgTo43PkhX7OgVzZlnAHmTZXKK3fXTVK6f2zx1Tco18qiYIZYrbV5BOm1I9Y1Q
-	 26iQuqBpgnD3RPsZWHTrrga4n1FXzES7w2Kd/qFS/IOgfoMZeGSxO/WEQecQkMSwSyehE
-	 aOcu2+n675o4yrQ/XeTDJWOBls+qmjCbDcAIqrZsrJx3XQBLNYr0/wpn+hat3ynyhXp5r
-	 9mcfJrehcxBFs2ieS6ZFnEtwNdUnETiM7BFHkg0k8YMou5TFplLLpgKHI6AK2ijfzKw==
+	t=1796383566;
+	b=QRMUXPxGK3Q8GP92qlPA6AJm12ktfIcxwV5P3IaB9d0yGAYV/ny3N4eNLnEwmFRVcgBz
+	 Sl4vtviH57Y/cO18bQSCehF/GqXVCSaEK5JRId5X/q0h2udJdr2rd+3aSEtbOFJRA8c1Y
+	 G59KDyemzyh7zICvHQU+WK8TQeoOkDEck1aZNpnLY6indWPWoic+PU+JvOGu6g7VI+K99
+	 drcbko7cYQrQeMItzC9akKHt8fR7PZ8jGiboD8vUPXLLEldWiDcFoRplHbswve4TY8jz7
+	 /CuP+LF+ThpXqKCwuGioZu/WWpftlsKiCR1vaNuLhcGv1p6bhp0A8G0YMWYZz+fz60Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=INww12i3Rk87eDBFwHu4Gpo8t+xIpgAwBwXBIwXvNs0=;
-	b=3oaWMP0qGU6a3+0X54R23E1upkXl5x94X8ypd9ean0pmxPwJfRpe7Dy85CmR+SP+lXWc
-	 cRrDhHa/R7PSsgqpiMzyIrkhmKCwlnTNgj6Ugsi5AwYAdD7b2QDrakw9q86ekGrBHPIIu
-	 /kJFsrDBk8hpHJllHIi5JkZazxGME2klBw7jhcyTsrbgEm1LMlKe34JYg6g63+P9rtMFy
-	 FdXPSV2fbNvgn6RtRufwsV5wZRhlVu1I3DW9sjZvNQ96D5tckha4A8/9pZJPSyvWuzZPn
-	 bZyWhaYrPjfbGLT7fC7AIGOgv8W12yNYwMk2VsKoH4qOIBRYN1xsSD8wdFW/i1vtWpQ==
+	bh=OzXayNybKI50d/bY83LqYctiNCtYAPiNOjP5xEdhZPo=;
+	b=nDhxFVXkSeivclM0aZHGJnd+VLVZQbCFTdDw/KKpnQdA6HRSCylkRp5/yDfZ7mNvebX3
+	 9jZsPwxTCEb6kuZLPIUIjZ9zpEvk8nMCEboG6agWCYIxehUt0i1iTdrXS40z5Hn2pw4y/
+	 WWWK08gHlRVtC1f8lr+deO2Ep7avjOXAs8sQANBVH9OTSWdoh4S+I462uSxaPZpQgxDOm
+	 Y5dwM23yZPw+Z+IMNEYZL9bLA7OvvPKypkmYJE1Zy838UWl71X0BkD1B2Wg8pUrcOZvfL
+	 Q5zYz4nX1/zLsP04UvrSPr7Z3Pnp9QdvXp4mfUpxLvLdG1U/g7GUH/zykxTq426db2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uKpHIUmx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ecFMQkf4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6F0606A332;
-	Fri,  4 Dec 2026 11:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5197606A332;
+	Fri,  4 Dec 2026 11:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uKpHIUmx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075401F000C2;
-	Fri,  4 Dec 2026 11:26:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ecFMQkf4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F2E31F000C2;
+	Fri,  4 Dec 2026 11:26:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383564;
-	bh=INww12i3Rk87eDBFwHu4Gpo8t+xIpgAwBwXBIwXvNs0=;
+	s=korg; t=1796383566;
+	bh=OzXayNybKI50d/bY83LqYctiNCtYAPiNOjP5xEdhZPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uKpHIUmxXfMFW6jhrezZOiW8Wxo7MTS8w4fsvJN3gpyIK/knRGDj+sKy5EAZGus9g
-	 4vE2ZA4IZnnFDV84NoxYwezYCzB2/FeVGHUFXvfM4XtKrnDSebx4cmFbOOqI4Iz4b/
-	 qQUBpXYcs9eFl4tH63A9ADLN1nxtpaXq9W69QhcU=
+	b=ecFMQkf4CKELH/DT0X8er9bfdfsb0nI1lwUKgxVpyCXk4WvasKrEJBuD6FPRrBz7E
+	 SKvUq52mWHPctsDN48UtKzb9b2ySObHn/SxU6Zs4INtyfpY1Dg/xI/l0as2u0UOSda
+	 Af/HLG+Ys35Rt0qW1mOWUnSHl66Xqvr+TQAP8wmo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Tejun Heo <tj@kernel.org>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 273/555] workqueue: Skip redundant unbound updates during CPU bringup
-Date: Fri,  4 Dec 2026 19:05:16 +0900
-Message-ID: <20261204100619.553355856@linuxfoundation.org>
+Subject: [PATCH 6.12 274/555] net: dsa: b53: initialize the jumbo frame size register offset
+Date: Fri,  4 Dec 2026 19:05:17 +0900
+Message-ID: <20261204100619.587715650@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,74 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Saurabh Sengar <ssengar@linux.microsoft.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit edf1066ba69c89c42c3007e4230c7b9cb13405a8 ]
+[ Upstream commit 5d30a02245c375a9c5e557b1b7476710c4a94a2d ]
 
-Before workqueue_init_topology(), all CPUs share the SYSTEM pod,
-which contains every possible CPU. The effective cpumask and the
-per-pod cpumask of an unbound workqueue are therefore identical,
-regardless of which CPUs are online.
+The chip data specifies both the jumbo port mask and frame size register
+offsets, but b53_switch_init() only copies the former into the device.
+Since the device is zero-initialized, b53_set_jumbo() writes the frame
+size to offset zero instead of the chip-specific size register at 0x05
+or 0x08.
 
-During this stage, workqueue_online_cpu() walks every possible CPU for
-every unbound workqueue each time a secondary CPU comes online. The
-pwq mappings cannot change yet, so this repeats redundant work that
-scales quadratically with CPU count.
+Copy jumbo_size_reg from the chip data along with jumbo_pm_reg so frame
+size updates reach the intended register.
 
-On a 640-vCPU Hyper-V VM, each of the 639 secondary CPU-online
-callbacks walks all 640 possible CPUs for each of the 8 unbound
-workqueues, giving 3,271,680 unbound_wq_update_pwq() calls that took
-about 975 ms in total.
-
-Skip these updates until workqueue_init_topology(). The pwq mappings
-already match the effective cpumask, and wq_update_node_max_active()
-does nothing before topology initialization. workqueue_init_topology()
-will apply the topology-specific mappings and node limits once ready.
-
-Keep worker rebinding and restoration of unbound worker affinity before
-the guard. CPU hotplug after topology initialization is unchanged.
-
-On the same VM running a v7.3 kernel, smp_init() took 1054 ms with this
-change, compared to 2008 ms without it, a 47.5% reduction.
-
-                                 Before    After    Reduction
-  smp_init()                     2008 ms   1054 ms      47.5%
-
-Fixes: 84193c07105c ("workqueue: Generalize unbound CPU pods")
-Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Fixes: 967dd82ffc52 ("net: dsa: b53: Add support for Broadcom RoboSwitch")
+Reviewed-by: Jonas Gorski <jonas.gorski@gmail.com>
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/workqueue.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/net/dsa/b53/b53_common.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index f6dde83c9466f..9ac39907627e7 100644
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -6714,6 +6714,14 @@ int workqueue_online_cpu(unsigned int cpu)
- 		mutex_unlock(&wq_pool_attach_mutex);
- 	}
- 
-+	/*
-+	 * Before topology initialization, the SYSTEM pod covers all possible
-+	 * CPUs, so CPU onlining does not require updating pwq mappings.
-+	 * wq_update_node_max_active() also returns early at this stage.
-+	 */
-+	if (!wq_topo_initialized)
-+		goto out_unlock;
-+
- 	/* update pod affinity of unbound workqueues */
- 	list_for_each_entry(wq, &workqueues, list) {
- 		struct workqueue_attrs *attrs = wq->unbound_attrs;
-@@ -6731,6 +6739,7 @@ int workqueue_online_cpu(unsigned int cpu)
- 		}
- 	}
- 
-+out_unlock:
- 	mutex_unlock(&wq_pool_mutex);
- 	return 0;
- }
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index 0ad48ef3ecfc9..bc74f617dc835 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -2898,6 +2898,7 @@ static int b53_switch_init(struct b53_device *dev)
+ 			dev->vta_regs[1] = chip->vta_regs[1];
+ 			dev->vta_regs[2] = chip->vta_regs[2];
+ 			dev->jumbo_pm_reg = chip->jumbo_pm_reg;
++			dev->jumbo_size_reg = chip->jumbo_size_reg;
+ 			dev->imp_port = chip->imp_port;
+ 			dev->num_vlans = chip->vlans;
+ 			dev->num_arl_bins = chip->arl_bins;
 -- 
 2.53.0
 
