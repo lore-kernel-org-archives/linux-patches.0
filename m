@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388261;
-	b=SYdTMqRqmt20s6I8K7/isvL891gbobpYjCqI1g790O2G6yyybV7/jh+0KCh7BSqtGg6g
-	 kSR5C1dmG0/NDceg4FCVqdbBSAcFQWzFuzFP1M9zeoVTqsTELwf1Vc5IosWwQ2wbMDlls
-	 BFi355DfK3lyNflxLrVOPOuN9hBVj+zFnj89mZSYjT7fwQfU0Ubi08bX4Qn2F29sTW2TX
-	 6po2udVlYCXVRzKbFiQ1VRtkoDq20W7z75dSN0qm3OhUF3E8aImByy2dPCDSNxcIsYjLn
-	 t9UH050eG9XgLb+jm8yjj3Jo10p/tM2TfXmNPQ6KWvDBaEJPsc2GyLJSxbn3Z5yksWA==
+	t=1796388263;
+	b=W/gWz1OiTWzTuI5Gxa/6363T6RxTGYUHTIixxR7ouYbXtQDanqxoCfSxWVDllcfWRWvq
+	 qJNMwBVqSsNQ0DQz1Ca9rB7iiiff0gUAn9/S7vAnu5/l/COrmXy6lq3LyMAK5iOlyblO8
+	 zh46zEZa5kToZIv+OUYEIHFU8YMOKvGDacKHhvhLYKp9q1F9K4u0Xni9ox31S+BGzw7J4
+	 gaota8LPl0cQ1HvNChIDqXJFz7ZQZ3QmcHvSeljk2xvmFyXRjgM/zhIHG6xq3scM3ifkG
+	 upgkt+7K6aeigpR/KfFPa/KpyfJo8AzMqh9wqzUYkEZ2bYWZOZymQbKFoBGbsng+XGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388263;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7DLTj4r2pXgqiVIptl8CAoDSa9wdxanUMHmvcKr6ppI=;
-	b=wXCS0K2E3LSQ1DESa2d4oxlc+dBtp++GFGPECr6LugDqOruaBTziGBMIbFXmbCODhaL7
-	 g/Q7O9o/GcRrRDyXoNgPttWzAPHTIL9bedCB2hesVpxhpTqbBg+jUwfZyOqKZQ0JiEHsL
-	 W6CYJdw0o0e1jIMVawm++JsyNXukwx9NrJW4nX74it+5NIDm7UCOcvXgNW0ogZBEtS5Bo
-	 jNc/3JrUiaCRakB/7n+6NprtwO77LpUSb0FjLI0+VqYvMj5Gv0VyvGRGRhb3aYH6IATxV
-	 7/aboRwgEdKi5o9wYKnFyilMHfTTO4Q7UvZTPo0IIMoBNiG7213kykR1jv6awVJnzFg==
+	bh=bfNI/RihsW6rgaEBsY3PsKZ8qTJpLj8FKg7geJUFgYY=;
+	b=mPWwfxzxvKcgPBtciY/bg0YrXA4OpQgF3liJfgXKJJhaqYif3fuve4y8rf20cHzI3DsM
+	 Ocvf0NGmrC11dZVI1ZAekk0kcDbdI44qkWyP3c3IkFILBQmNPEaaQ2GemF/+bH1LIcRNN
+	 J3wUvlOI1ysnlFIO7zlypuhLsidv8uP2V8js+TY3n0t71ApvvwCivABPCOwymecNY359p
+	 zE6XjJW3aj16M06SRlefePR5UMVYw+XRTj9OPe4vQsuQvOuWgPrKK6/p3W8kyAI0w+/II
+	 W0wBweOywXkE2XirCUVUc4oVdvLIC60LP7RjsuHEzmEWDEZ6r5sRsQQdDOn07S3fZHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BHhzLoyS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Miqx6eC+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03F7606A322;
-	Fri,  4 Dec 2026 12:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD50606A330;
+	Fri,  4 Dec 2026 12:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BHhzLoyS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178781F00897;
-	Fri,  4 Dec 2026 12:44:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Miqx6eC+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565191F0092C;
+	Fri,  4 Dec 2026 12:44:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388261;
-	bh=7DLTj4r2pXgqiVIptl8CAoDSa9wdxanUMHmvcKr6ppI=;
+	s=korg; t=1796388263;
+	bh=bfNI/RihsW6rgaEBsY3PsKZ8qTJpLj8FKg7geJUFgYY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BHhzLoySyu4n9R5iCI9hyK2/0Z80bc5+af6L7NlzI1odGviuYPp+3AgbA8LCFFlik
-	 8e+bwF+3kxHPkAEwkHlTdAR1Y+xgoZEpMnaZUnEOQ0WMpHxSW7T3xRooruzLX16iBL
-	 a+MsuKn2OfwodafRkamFA051lLlkP3OAWmIo/dxk=
+	b=Miqx6eC+D0Zye1kH9JkqpOQp94NJN+mdxF6WRGAAkyO/fRkWB4na0ixaX4H4lb4Xq
+	 CVzXJ/W2ZTudi2nTCr6lF2XfU6cP+WeFRccBicNuM4wZPoIFggNKbuK1TwHgvXjrZW
+	 7OxrrsY5eE3M2+hloUBKQLTQBPjDQXUAEplxmmNc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Zhao Li <enderaoelyther@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.1 0548/1059] wifi: mac80211: recheck the OCB station limit before insertion
-Date: Fri,  4 Dec 2026 19:01:19 +0900
-Message-ID: <20261204100658.390686429@linuxfoundation.org>
+Subject: [PATCH 6.1 0549/1059] wifi: mac80211: bound pending IBSS station allocations
+Date: Fri,  4 Dec 2026 19:01:20 +0900
+Message-ID: <20261204100658.414232516@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,47 +69,79 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhao Li <enderaoelyther@gmail.com>
 
-commit 27e29a077b4887d0e0a813337f8b7e06bd020c81 upstream.
+commit 3029ca2112d7bee4d3e3eadd02decdb3eddb9485 upstream.
 
-Frames from successive unknown OCB peers can make the deferred worker
-install more than 128 stations.
+Delaying the IBSS station worker while frames arrive from new peers can
+retain an unbounded number of station allocations.
 
-The receive path checks local->num_sta before allocating each station,
-but pending stations are not included in that count. Several allocations
-can therefore pass before the worker inserts any of them, and the worker
-then drains the list without rechecking the limit.
+The receive-side limit counts installed stations, while new allocations
+wait on incomplete_stations until process context inserts them. The list
+lock does not cover the interval between allocation and list insertion.
 
-Recheck the installed-station limit in the worker under the wiphy mutex
-and free entries that no longer fit.
+Reserve one of 128 pending slots per interface before allocation. Release
+the reservation on allocation failure, after the worker inserts or frees
+the station, and when disconnect frees the pending list.
 
 LLM assistance was used to find the bug and review.
 
-Fixes: 239281f803e2 ("mac80211: 802.11p OCB mode support")
+Fixes: 8bf11d8d0811 ("mac80211: delay IBSS station insertion")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Link: https://patch.msgid.link/20261028142302.16634-2-enderaoelyther@gmail.com
+Link: https://patch.msgid.link/20261028142235.15428-3-enderaoelyther@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac80211/ocb.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/mac80211/ibss.c        |   13 ++++++++++++-
+ net/mac80211/ieee80211_i.h |    1 +
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
---- a/net/mac80211/ocb.c
-+++ b/net/mac80211/ocb.c
-@@ -139,8 +139,12 @@ void ieee80211_ocb_work(struct ieee80211
- 		list_del(&sta->list);
- 		spin_unlock_bh(&ifocb->incomplete_lock);
+--- a/net/mac80211/ibss.c
++++ b/net/mac80211/ibss.c
+@@ -704,6 +704,7 @@ static void ieee80211_ibss_disconnect(st
+ 		spin_unlock_bh(&ifibss->incomplete_lock);
  
--		ieee80211_ocb_finish_sta(sta);
--		rcu_read_unlock();
-+		if (sdata->local->num_sta >= IEEE80211_OCB_MAX_STA_ENTRIES) {
-+			sta_info_free(sdata->local, sta);
-+		} else {
-+			ieee80211_ocb_finish_sta(sta);
-+			rcu_read_unlock();
-+		}
- 		spin_lock_bh(&ifocb->incomplete_lock);
+ 		sta_info_free(local, sta);
++		atomic_dec(&ifibss->incomplete_sta_count);
+ 		spin_lock_bh(&ifibss->incomplete_lock);
  	}
- 	spin_unlock_bh(&ifocb->incomplete_lock);
+ 	spin_unlock_bh(&ifibss->incomplete_lock);
+@@ -1231,9 +1232,18 @@ void ieee80211_ibss_rx_no_sta(struct iee
+ 	scan_width = cfg80211_chandef_to_scan_width(&chanctx_conf->def);
+ 	rcu_read_unlock();
+ 
++	if (!atomic_add_unless(&ifibss->incomplete_sta_count, 1,
++			       IEEE80211_IBSS_MAX_STA_ENTRIES)) {
++		net_info_ratelimited("%s: No room for a new IBSS STA entry %pM\n",
++				     sdata->name, addr);
++		return;
++	}
++
+ 	sta = sta_info_alloc(sdata, addr, GFP_ATOMIC);
+-	if (!sta)
++	if (!sta) {
++		atomic_dec(&ifibss->incomplete_sta_count);
+ 		return;
++	}
+ 
+ 	/* make sure mandatory rates are always added */
+ 	sband = local->hw.wiphy->bands[band];
+@@ -1701,6 +1711,7 @@ void ieee80211_ibss_work(struct ieee8021
+ 			ieee80211_ibss_finish_sta(sta);
+ 			rcu_read_unlock();
+ 		}
++		atomic_dec(&ifibss->incomplete_sta_count);
+ 		spin_lock_bh(&ifibss->incomplete_lock);
+ 	}
+ 	spin_unlock_bh(&ifibss->incomplete_lock);
+--- a/net/mac80211/ieee80211_i.h
++++ b/net/mac80211/ieee80211_i.h
+@@ -589,6 +589,7 @@ struct ieee80211_if_ibss {
+ 
+ 	spinlock_t incomplete_lock;
+ 	struct list_head incomplete_stations;
++	atomic_t incomplete_sta_count;
+ 
+ 	enum {
+ 		IEEE80211_IBSS_MLME_SEARCH,
 
 
