@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387436;
-	b=Uz8SGrjoWhQibrA8/S9NIssGodSAQXLLJ1Zca91RXnZxbXWuH4BbwpMdaI5WsGHo/OTt
-	 Aq+DlQJ2wYCQ1QtClLeb7xFwbiDZPcVWfzCXH2b+XNt6nYAYagshaEyNYBHU03jFCoKVb
-	 B2Nv2SFCMgMjr8aejYtEjc5w6k110DPs5OEIAzGN4Q7+jDfVgsVVlbDdz5V0wcdH7bPJD
-	 LtWMiW1lRLoOXo7fbCw5XD0Fu1PY9sGbviPCXqYwq1m3IIrzUw6SkzIYfopSVipp3degE
-	 rPOAk47TTDLyKZV3SbaYlSAFvohXVwNLavy1OMEQZ5YyzPakoltnPhzo6NxcXj5hgsQ==
+	t=1796387438;
+	b=UnN8XOhaAVnoWwIGlJQtlSjCttZ8IKHoylJ70WT4AOMRZ4ahGwxIur7FVwY+9BDhYUKc
+	 ggj/69ua5KZOzRDdlLfxHX21/wh39ZffO2Qy4mRoIhDDT/pbJIGXyLupH8G/3tKsHsabt
+	 4cNGvFS0hsURrQAV03/qI4Fr/sENQsuzoHUUmkuuTzHxL4jLrR7rWeqhFl6hNgfZkUMmy
+	 kHoWxS1cXP6IzRIqkRadxRxAdQRaWen/13xb4/gISqG0xRE7m32CTxu91swTb6r7ZFa/9
+	 rQDrj5mYrfwMS23h39vtEB62we43qpPh5RpIjzzlCblm1a/+aSYOOJLa4VbCk8AvXSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ht7cZBtd9rnryHBwNMWKCMmrVJCBbEEu5NAC9jHQ9A4=;
-	b=3nUfOg3ZmMQSDyVz6G9Dd1/KMWFTDonxaLHheXWqsv6hSOamgnXflVYGaNkcRkv8cRKa
-	 OIYBvAssy4sYjPw9Wyzp9go3yD2niTe0PTz6EuN0TYobq35cGIIhEPww62PNyMBl+kMBE
-	 U6WnmKgWC9C9+pCouM+ttOZg/VqGNQnRWJJDwieyOkjvuWu3iqFlIHlxDVOkSFDWqteXG
-	 sa8+4nZ3qJl/nm5LTQ5Lnp4XGnulpP/GoI3XNBtjmxk7T8RbhBUDqn22IwBnRvz6C3DiN
-	 nqs6okbYjd0Mrr9e+I0Dg3UNLCJjQXIX9v465T3nObAjf9KTTF4jHGLINJ0PALXSQBA==
+	bh=sRpBpXHNf5gUw+tTOmmkOeQ5MQz+N0nCylGF++o2z5I=;
+	b=lQyK7Xt3/9bE66vZWqp6fe11eCa02tXqduw/Ii/sgeOtocujPlvxDgXwF8QcIQgEFgcJ
+	 EQWj8euxYOZQPQ8SXhqztYUJBiiStNoXG+R6MxTBOKr8/zwZyK7krLAgNi5sjB8kD1E+q
+	 9iJQFBkauT0PFycInwzBoXLR9pfKF1g/Q6f0PJviQjnANGJSzuM6vHohGF2q/NrdiovZu
+	 ebF+4mccoZCIaUXzubPUP0lAU1q7EA4iTBUcKlAUlA0AUOw8RfOBFXyW4o8yMmg8K0qEC
+	 bVZsBR+Wpc2s/+Ovfvj4osTZCSOw4LlFlvV1XQo3HpAsBEUj2EBvH95BcihwFwIxfnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jgClihhv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="U5yv/6U4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29239606A322;
-	Fri,  4 Dec 2026 12:30:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5A4606A32C;
+	Fri,  4 Dec 2026 12:30:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jgClihhv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990A61F000C2;
-	Fri,  4 Dec 2026 12:30:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5yv/6U4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78781F000CE;
+	Fri,  4 Dec 2026 12:30:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387436;
-	bh=Ht7cZBtd9rnryHBwNMWKCMmrVJCBbEEu5NAC9jHQ9A4=;
+	s=korg; t=1796387438;
+	bh=sRpBpXHNf5gUw+tTOmmkOeQ5MQz+N0nCylGF++o2z5I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jgClihhvHH9mrQ2td3TjVDDwF1yD1fi+/AtIinI6itz7gwfRmfRcoq0iQdPtNGXc3
-	 dGwuIXk1hNdk1nWXZEQ8X3KM2xWB1bYdBYJ+AYWZg0omMcLQABWkrnW8uLPAOq0Knd
-	 1vW6STOrc80Wn1AE6znFqbTHqCh/buWAJrrjrDvM=
+	b=U5yv/6U4k6ltpGCTfuVOwdWx31vX23s5kpQo55YKi7Euh3YgZ4YFGPCO5yjCGSJ77
+	 vU9X38isvvS5DD59bnuihEvj5pq8GNRAwmNtfysclOixi88J1sfqvFUasRu6PaqGBf
+	 QUUzJawhQG4wqr7q7tVoGoyZgWq3hadeRiZjcHmA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matthias Goergens <matthias.goergens@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+	Ian Rogers <irogers@google.com>,
+	Hui Su <sh_def@163.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0243/1059] udf: check the unallocated space table when it is loaded
-Date: Fri,  4 Dec 2026 18:56:14 +0900
-Message-ID: <20261204100650.568407951@linuxfoundation.org>
+Subject: [PATCH 6.1 0244/1059] perf evsel: Restrict incremental open error unwind
+Date: Fri,  4 Dec 2026 18:56:15 +0900
+Message-ID: <20261204100650.594326454@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,165 +70,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthias Goergens <matthias.goergens@gmail.com>
+From: Hui Su <sh_def@163.com>
 
-[ Upstream commit e614c3e35a6699ed691b4d17e1ec4230e34aa3eb ]
+[ Upstream commit d023b2110d0d7232ba952a486c497ba8817f6f66 ]
 
-udf_table_new_block() hands out the first block of the extent closest
-to its goal and trusts that the extent covers at least one whole block
-inside the partition.  Nothing checks that.  A zero-length extent makes
-it return the block the extent points at, which need not be free, and
-the subtraction of one block then underflows the length into the type
-bits, turning the entry into a bogus continuation.  An extent running
-past the end of the partition makes it return blocks behind the
-partition.
+evsel__open_cpu(), evsel__tool_pmu_open() and
+evsel__hwmon_pmu_open() support opening a subrange of a CPU map, bounded
+by [start_cpu_map_idx, end_cpu_map_idx).
 
-Such tables are not only found on crafted images: until the previous
-commit, udf_table_new_block() itself left zero-length extents behind
-in tables written by mkudffs, and then converted them into extents
-running past the partition.
+Their error paths, however, unwind using "while (--idx >= 0)" all the way
+back to CPU index 0 regardless of start_cpu_map_idx. If lower CPU indices
+were opened by an earlier invocation, a later incremental open failure
+therefore closes those existing file descriptors and overwrites their
+slots with -1.
 
-Check every extent once when the table is loaded, and refuse
-read-write access if one is empty, is not a whole number of blocks, or
-does not lie inside the partition, in the same way as for other
-allocation information the kernel cannot use.  Check first that the
-table is an Unallocated Space Entry at all: the walk starts at the
-offset of the allocation descriptors in one, and for a file entry that
-offset lies before the inode's in-memory copy of the descriptors.
-Treat a chain of allocation extent descriptors that leads back to
-itself the same way: the walk would otherwise return the same extents
-forever, and the mount would never finish.  Let a fatal signal
-interrupt the walk and fail the mount.
+Before this fix, running the new incremental open test demonstrates this
+corruption:
 
-Refusing read-write access to an empty extent is deliberate.  It shows
-that an old kernel took the last block but left the entry behind.  If
-consumed again, the entry returns an in-use block and turns into a huge
-bogus extent.  Refusing the table before that
-happens avoids this second allocation; the filesystem can still be
-mounted read-only.  The check cannot detect every overlap that may
-already exist in a damaged table.
+  $ perf test -v "Tool PMU"
+   12: Tool PMU:
+   12.1: Tool PMU                                                      : Ok
+   12.2: Tool PMU leader                                               : Ok
+   12.3: Incremental open error unwind boundary:
+     FAILED: CPU 0 FD overwritten: FD(evsel, 0, 0)=-1, expected 4
+  FAILED!
 
-This patch should be backported together with the previous one: that
-patch stops creating new empty extents, and this one rejects existing
-ones before they are consumed again.
+Stop the unwind at start_cpu_map_idx so that only file descriptors
+opened by the current invocation are rolled back.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
-Link: https://patch.msgid.link/81233decd91f4a48bf4d74e3d15b547c7711e39f.1793349907.git.matthias.goergens@gmail.com
-Signed-off-by: Jan Kara <jack@suse.cz>
-[ sashal: Replaced upstream's errno-returning udf_next_aext() check with the old != -1 return convention, so read errors end the walk silently, and initialised ret = 0. ]
+After this fix:
+
+  $ perf test -v "Tool PMU"
+   12: Tool PMU:
+   12.1: Tool PMU                                                      : Ok
+   12.2: Tool PMU leader                                               : Ok
+   12.3: Incremental open error unwind boundary                        : Ok
+
+Fixes: 4804e0111662d7d8 ("perf stat: Use affinity for opening events")
+Fixes: 240505b2d0adcdc8 ("perf tool_pmu: Factor tool events into their own PMU")
+Fixes: 53cc0b351ec99278 ("perf hwmon_pmu: Add a tool PMU exposing events from hwmon in sysfs")
+Reviewed-by: Ian Rogers <irogers@google.com>
+Signed-off-by: Hui Su <sh_def@163.com>
+Acked-by: Namhyung Kim <namhyung@kernel.org>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+[ sashal: Dropped the tool PMU, hwmon PMU and test hunks because those files don't exist here; only the evsel.c unwind bound change (--idx >= start_cpu_map_idx) is kept. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/udf/super.c | 80 +++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 79 insertions(+), 1 deletion(-)
+ tools/perf/util/evsel.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/udf/super.c b/fs/udf/super.c
-index 16a213542582a..e40ffe40a99a8 100644
---- a/fs/udf/super.c
-+++ b/fs/udf/super.c
-@@ -1078,6 +1078,73 @@ static int check_partition_desc(struct super_block *sb,
- 	return 0;
- }
- 
-+/*
-+ * Check the Unallocated Space Table once when it is loaded: the allocator
-+ * hands out blocks from the start of each extent and trusts that every
-+ * extent covers at least one whole block inside the partition.
-+ */
-+static int udf_check_unalloc_table(struct super_block *sb,
-+				   struct inode *table, u32 partition_len)
-+{
-+	struct extent_position epos = {
-+		.block = UDF_I(table)->i_location,
-+		.offset = sizeof(struct unallocSpaceEntry),
-+	};
-+	struct kernel_lb_addr eloc;
-+	uint32_t elen, blocks;
-+	struct kernel_lb_addr seen_block = {};
-+	uint32_t seen_offset = 0;
-+	u64 steps = 0, period = 1;
-+	int8_t etype;
-+	int ret = 0;
-+
-+	/* The walk below assumes the layout of an Unallocated Space Entry */
-+	if (!UDF_I(table)->i_use) {
-+		udf_err(sb, "unallocated space table is not an unallocated space entry\n");
-+		return -EFSCORRUPTED;
-+	}
-+
-+	while ((etype = udf_next_aext(table, &epos, &eloc, &elen, 1)) != -1) {
-+		blocks = elen >> sb->s_blocksize_bits;
-+		if (!blocks || (elen & (sb->s_blocksize - 1)) ||
-+		    eloc.logicalBlockNum >= partition_len ||
-+		    blocks > partition_len - eloc.logicalBlockNum) {
-+			udf_err(sb, "invalid unallocated space table extent (block %u, length %u)\n",
-+				eloc.logicalBlockNum, elen);
-+			ret = -EFSCORRUPTED;
-+			break;
-+		}
-+		/*
-+		 * A chain of allocation extents can lead back to itself, and
-+		 * then the walk returns the same extents forever.  Remember a
-+		 * position at doubling intervals; a walk that comes back to it
-+		 * is in a loop.
-+		 */
-+		if (epos.block.logicalBlockNum == seen_block.logicalBlockNum &&
-+		    epos.block.partitionReferenceNum ==
-+				seen_block.partitionReferenceNum &&
-+		    epos.offset == seen_offset) {
-+			udf_err(sb, "unallocated space table loops back on itself\n");
-+			ret = -EFSCORRUPTED;
-+			break;
-+		}
-+		if (++steps == period) {
-+			seen_block = epos.block;
-+			seen_offset = epos.offset;
-+			steps = 0;
-+			period <<= 1;
-+		}
-+		if (fatal_signal_pending(current)) {
-+			udf_err(sb, "interrupted while checking the unallocated space table\n");
-+			ret = -EINTR;
-+			break;
-+		}
-+		cond_resched();
-+	}
-+	brelse(epos.bh);
-+	return ret;
-+}
-+
- static int udf_fill_partdesc_info(struct super_block *sb,
- 		struct partitionDesc *p, int p_index)
- {
-@@ -1138,6 +1205,16 @@ static int udf_fill_partdesc_info(struct super_block *sb,
- 				  p_index);
- 			return PTR_ERR(inode);
+diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+index 755da242f2670..02675d951e4ba 100644
+--- a/tools/perf/util/evsel.c
++++ b/tools/perf/util/evsel.c
+@@ -2189,7 +2189,7 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
+ 			FD(evsel, idx, thread) = -1;
  		}
-+		err = udf_check_unalloc_table(sb, inode, map->s_partition_len);
-+		if (err) {
-+			iput(inode);
-+			if (err == -EINTR)
-+				return err;
-+			if (!sb_rdonly(sb))
-+				return -EACCES;
-+			UDF_SET_FLAG(sb, UDF_FLAG_RW_INCOMPAT);
-+			return 0;
-+		}
- 		map->s_uspace.s_table = inode;
- 		map->s_partition_flags |= UDF_PART_FLAG_UNALLOC_TABLE;
- 		udf_debug("unallocSpaceTable (part %d) @ %lu\n",
-@@ -2267,8 +2344,9 @@ static int udf_fill_super(struct super_block *sb, void *options, int silent)
- 				/*
- 				 * EACCES is special - we want to propagate to
- 				 * upper layers that we cannot handle RW mount.
-+				 * EINTR means that a fatal signal is pending.
- 				 */
--				if (ret == -EACCES)
-+				if (ret == -EACCES || ret == -EINTR)
- 					break;
- 			} else
- 				break;
+ 		thread = nthreads;
+-	} while (--idx >= 0);
++	} while (--idx >= start_cpu_map_idx);
+ 	errno = old_errno;
+ 	return err;
+ }
 -- 
 2.53.0
 
