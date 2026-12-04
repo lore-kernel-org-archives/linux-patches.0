@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387573;
-	b=ny/Y4Iigifcj6Ema73MZmAMMUBGyScIJQbHovdrbGxtbpPN/Clo3ss8l3f97r1m/QMDD
-	 nZS/rcR7t1SIoaqb+CS/EVMyxaVXnzC6EYifTrXgx02hwK5rAgMAQr35sSMMj+ef2Cxa5
-	 vsFjcft0eCl4K8HrtKFoGX7//6YJuWJLRac+bFd7VT0991BhJnkBRKq+XCydW1I9WfPej
-	 x20iJXS3DbhoSRdq7/HEoDgHDP/g6xg3P68fEE4J0waeVNMv/Di/mmp6cmDkEhxV3lQ0G
-	 08mmY0IPss+yYlX90JUilV9z6HlLY6apQNTcpJXeua015Yjm8J78ISRHN/+i6m6LKgw==
+	t=1796387576;
+	b=OWydkMjt58V+6w5CddIxwFf5dloWHw0c365CNmiUVF41hq5RTGPNlXjmoABitAvQkug6
+	 baa9JzFvM1fbH7ZPrz3jsQkyJJONPAZH3Zu0NC8BssLYBDO7Z5BcSDA/ZgpuPGdsktdfY
+	 rkvLvD8satEG+c3UoHMWpuh73AOsEPv/SkXRdhjeqNj1J/Q2gIkuSW+O4a4Dbu6VOgKDn
+	 S9gmtOpykckZcYfEwRAXujqC7ZkZQRr2HtEL7Q9xW9AxYZqyxysrNdfxLNWhfXvD6UpvS
+	 KbqVFXva76d5zhzMhNmNdp3IBCE3nvPJ0iVpf9rbKXI2gwYSv7xur3jWH0qA96JsVJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387576;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fw5PPJ0YFelF1Fow0g+tCkNk4kd6nA5HYLE1A72+yx8=;
-	b=KpIS2DFVa7570JZv/oTQ9QGhLtxle5XlTa3eZ+K669eSK8MaIPXHYKBg8a3gyXvfxZo8
-	 UW+yJhjhN4JHSIT8bqoUnfX2zw8ZceegSe8X9WASUqab55NoDkphkKr0btnC53gL+cQzx
-	 FOFnwxuxPsHKAZ7AY4hOkqgCpM0qY6EIZ+/4gfSJz+0K3Ru2S0jnfHCbcTY3TV6G1ubYl
-	 AqmxF4RSehCyVI+XD6VNjU893WCMJmcWp/UNbYdnjlwF8hoMIEGyzRi3aiODqCa3AW3Zf
-	 hONwIiK+azPFjB0VuZqmSfjGRpDQkXo7DpTKcmMFJtGD3+MnjmFjBU9JLc0WHYDUYKg==
+	bh=FKj/J+6UsIvHjySBzIT+1NZIV3P4iR85Z3gN6RPJwms=;
+	b=Kldmhtv5R1MOhGp0hazO65Wfxeg2Ovmm/ReerB9GLfhtaDEz8KnUoz8pNswnn9qwQpRO
+	 Zp1wmIXYXMgoXAFF+Ga1L8hepNnIUfm9Hi5m+4UvwxRYsa5swe1Jb2aZGDbldY7caMt7m
+	 eVUXXy6MhWMdawcwbBfGmhpApJmB/hO4Z+ywaisvTCIlqqO+nC7gGiivLOwM8LxHeFLPi
+	 Heg95X1tHqx3jxGpI6BtuBYOqTH3uXSllDRVnqtmYEILPX1T7pauyhpKkwc1H4op5OljI
+	 6TirX93qVYyMqUHBQVGWCZwFT53j4TFWgx0ABH1C5MnRRVt9bNrO7f0gAS6LdADi5ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gntfbyy0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YSE8+39Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFD1606A322;
-	Fri,  4 Dec 2026 12:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09447606A322;
+	Fri,  4 Dec 2026 12:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gntfbyy0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB141F000C2;
-	Fri,  4 Dec 2026 12:32:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YSE8+39Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75E8A1F000CE;
+	Fri,  4 Dec 2026 12:32:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387573;
-	bh=fw5PPJ0YFelF1Fow0g+tCkNk4kd6nA5HYLE1A72+yx8=;
+	s=korg; t=1796387575;
+	bh=FKj/J+6UsIvHjySBzIT+1NZIV3P4iR85Z3gN6RPJwms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gntfbyy0JW0QkaILB0MoklkOkMTJcQ5A5IbN7bq4t9xz0wHLLPJjaR0hTS0Kx0fci
-	 JXh1pXoF81TdaIsdym4cfdfh05kml1jkoziOufhyRAshLA3ctExvjyrCwG4UNsAJtq
-	 mQoG57LBRpmoj84g+pmcp4/wdU71rVd5lgNMyB4w=
+	b=YSE8+39QXLyj/4WykZZMe/HrUlOHEtX1EUUhz7YeTI9H2FwFcbwS8eYEowjFbsBMA
+	 zwr6Q8zeMx+xz2EChjUvD2tKPvSyW6hBKRx8SFj06KJ0hvfl3Kw1ioDrmUiMM5jOI/
+	 zqb+O2ia6G+7ceuL1MBd0gHlzvcCVGX586zHUgyI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Hao Sun <sunhao.th@gmail.com>,
+	Yibo Tan <lhfff@tju.edu.cn>,
+	Joel Granados <joel.granados@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0301/1059] bpf: Fix uninit read for helper mem args on partially spilled slots
-Date: Fri,  4 Dec 2026 18:57:12 +0900
-Message-ID: <20261204100652.069779367@linuxfoundation.org>
+Subject: [PATCH 6.1 0302/1059] sysctl: unregister tables before freeing bitmap
+Date: Fri,  4 Dec 2026 18:57:13 +0900
+Message-ID: <20261204100652.093668222@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,63 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hao Sun <sunhao.th@gmail.com>
+From: Yibo Tan <lhfff@tju.edu.cn>
 
-[ Upstream commit b3861495d2b2f7459cddf49e63fa0758ba430583 ]
+[ Upstream commit 238dfe02fb0a9f72d7fd275d74ce80f13923ef31 ]
 
-check_stack_range_initialized() takes the spilled register path when
-bpf_is_spilled_reg(ss) holds, which, however, only looks at the last
-byte of the slot. Hence, a partially spilled scalar (on the lower part)
-bypasses the check and the following loads:
+The table registered for bitmap_0001 retains a pointer to
+test_data.bitmap_0001. unregister_sysctl_table() prevents new handlers
+from starting and waits for active handlers to finish.
 
-0: (b7) r1 = 1                        ; R1=1
-1: (63) *(u32 *)(r10 -8) = r1         ; R1=1 R10=fp0 fp-8=????1
-2: (18) r1 = 0x0                      ; R1=map_ptr(map=rb,ks=0,vs=0)
-4: (bf) r2 = r10                      ; R2=fp0 R10=fp0
-5: (07) r2 += -8                      ; R2=fp-8
-6: (b7) r3 = 8                        ; R3=8
-7: (b7) r4 = 0                        ; R4=0
-8: (85) call bpf_ringbuf_output#130
-...
+test_sysctl_exit() currently frees the bitmap before unregistering the
+table. A concurrent read during module removal can therefore enter
+proc_do_large_bitmap() while the bitmap is freed. KASAN reports a
+slab-use-after-free in _find_next_bit().
 
-When executed, it dumps the uninit four bytes:
-	RINGBUF: 01 00 00 00 ff ff ff ff
+Unregister all tables before freeing the bitmap so the unregister rundown
+provides the required lifetime boundary.
 
-This is the same root cause as the non-fetch atomic case fixed in
-commit 5a84b4424db8 ("bpf: Fix uninit read for non-fetch atomics on
-partially spilled slots").
+The unmodified module reproduced the use-after-free in three KASAN runs.
+With this change, three runs each completed 100 load, read and unload race
+rounds without a kernel diagnostic.
 
-Fix by only taking the spilled register path for the bytes marked
-STACK_SPILL, so the rest of the slot goes through the usual checks.
-
-Fixes: 354e8f1970f8 ("bpf: Support <8-byte scalar spill and refill")
-Suggested-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Signed-off-by: Hao Sun <sunhao.th@gmail.com>
-Link: https://lore.kernel.org/bpf/20260925082814.1554771-1-sunhao.th@gmail.com
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Fixes: 2ea622b887e7 ("tools/testing/selftests/sysctl/sysctl.sh: add proc_do_large_bitmap() test case")
+Assisted-by: LLM
+Signed-off-by: Yibo Tan <lhfff@tju.edu.cn>
+Signed-off-by: Joel Granados <joel.granados@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/verifier.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ lib/test_sysctl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index ba4ae75512294..dee55d5db7da7 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -5391,7 +5391,12 @@ static int check_stack_range_initialized(
- 			goto mark;
- 		}
+diff --git a/lib/test_sysctl.c b/lib/test_sysctl.c
+index 9a564971f539a..fea5748d116a7 100644
+--- a/lib/test_sysctl.c
++++ b/lib/test_sysctl.c
+@@ -178,9 +178,9 @@ module_init(test_sysctl_init);
  
--		if (is_spilled_reg(&state->stack[spi]) &&
-+		/*
-+		 * Only the bytes marked STACK_SPILL hold the spilled register.
-+		 * The rest of a narrowly spilled slot keeps its previous type
-+		 * and must be initialized on its own.
-+		 */
-+		if (*stype == STACK_SPILL &&
- 		    (state->stack[spi].spilled_ptr.type == SCALAR_VALUE ||
- 		     env->allow_ptr_leaks)) {
- 			if (clobber) {
+ static void __exit test_sysctl_exit(void)
+ {
+-	kfree(test_data.bitmap_0001);
+ 	if (test_sysctl_header)
+ 		unregister_sysctl_table(test_sysctl_header);
++	kfree(test_data.bitmap_0001);
+ }
+ 
+ module_exit(test_sysctl_exit);
 -- 
 2.53.0
 
