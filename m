@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382216;
-	b=NC1PCkT0BsOh76WIzdUT+NpZ0Ye82NFBpNJydjE3pMsiRPL/nmJh2qlM3zWo5i+plWIv
-	 Qtz3/whE4FcFgG+kgpo78L0SjhzGES+L+K9tSRa799xKu0uI6m5iJZwd7dHpv2I++qdrV
-	 FBO2KwUR4W+WVYm+SmPKK6ZLne+y3NhG37d6mB/pBaWL/66kGOv3IGsU9681SvqpgfCmN
-	 Qvl1CqQvgipIl1ILY8Xo+L+BkdWjKr5zsZ7oYolI2tAxllNRD4eB+lnsbNm1GYS0M2Tsm
-	 ckTobDLvIQNb5OkoKLTJLSpt0t953FMRLllq1/7VTXZWWx/l3H0LC+Jr5pT4doy++aQ==
+	t=1796382218;
+	b=y1eN8PHEkNzCMTvb/Fvve6a+QKDinTIZA7S9bGDgJ7gv5S0kJSXJiuDJIYQYHhmp9oFv
+	 3Pk63bjO2rBbvTo2DiUHreecNNC5BvQ9jfjxQMxLlI0jZXGsljLh8KFoOfMGDZ9eA/vb2
+	 U2how+evhRH3AxhQoAVgo3/hZG3A2X57Z7bTTqIz0kcv0G6iM+XJa5lPkvlFbIP6Qwgiq
+	 9qQH7p2I1OPSD5/4M4lRPb8P0lliKyo47CNIPh01knxBtCCrZ5q0LLOp1o7ZII95sgiN9
+	 idbMA4Sjb7LY12nacHrN+qvbT3vsYF8TKf77N/6u4YSUecR8ZPRAhSNnuBunJlz32WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rAO/XkZqLV8UjH+DsQl74C0yuRijIXveoSDO6sSUfaE=;
-	b=dqvGgh/qGWeK8GWNPBFwF5GtfwPYX4JriU4kaf9FS2uxqQVjRyQ0MSQDGj2gx2AAzs1h
-	 rzsZIemfrhvRxIz5FMOdwE9kElXIaZh+azR6k9NQjPEjfSDOGXfgfJdtfvsybRezu/CSA
-	 RNyAULze8ZGWpTTQufQUoHI+bXi9ilwofzxtdiofwxkMGQJIR+mWdCvmjo+9C1JEphDYn
-	 SGBnpKywhoFd2uUVi9e9q5EvXQjE8SjTvIg8DkVjHQXxiiaFZ5pb1Be644BUOXO3aoWXv
-	 lyOBrZlAHArSdtl5nfBu5iA2Ebjt/TZwCGuziBRvYmZHlNAiCjI071bRYFS2XkNO/Yg==
+	bh=/9kD6Laf3U2k/juC2EgpH5ccB/XMw+KWhar+ZAVVRU8=;
+	b=vtBGeJhWioqm4qJ7r2nKhly0XfLMQw+OwnTjfmxUVaCc/5MDbccNKI0Qxiga+RFP7TDh
+	 qCozLU287g6nED11fgNVmSvtNkY6zfsvrVhxr30Pg1K3shHrznTtz3/QZ7WMt1P+DPQ1q
+	 H9G2ih118JxfIDLHeLgrHfpqyNfONFIMFaqA6UUkmWArY3ftIsANLga9aQy6dtXzKH6ou
+	 DGyyRgDx/a8gxH6Kvfh3r27KZhZyFhkwatsJkdfBP39TDOGvGWRjzCC1dplmhdRvdiwEf
+	 d/cV8jeiPB8ibvsdZSk7NKJc+ew8RiEagtNFEAOaWvmeOtbwxlmZ6LGYXXOcwHI9ACg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2kvJmdP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DWZGZvfM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49FE606A322;
-	Fri,  4 Dec 2026 11:03:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA81606A322;
+	Fri,  4 Dec 2026 11:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2kvJmdP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214701F000C2;
-	Fri,  4 Dec 2026 11:03:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DWZGZvfM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5458E1F000C2;
+	Fri,  4 Dec 2026 11:03:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382216;
-	bh=rAO/XkZqLV8UjH+DsQl74C0yuRijIXveoSDO6sSUfaE=;
+	s=korg; t=1796382218;
+	bh=/9kD6Laf3U2k/juC2EgpH5ccB/XMw+KWhar+ZAVVRU8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i2kvJmdPuKh/XD0l1Kkve41a6H1JnuFijq9aMc99X3wdanza4LvtUesbw1wnUeb9H
-	 CmuE3v2TndW32jHmSCey+k28CnehNhN/ZaFmZj+/FtE7OO35xioLvHmrBf1Pu3PmxN
-	 8wvbvqpN3F6odNPDC1Ug47FW8T/FPk+q4GUXSNN0=
+	b=DWZGZvfMpMcpd4ZCxtOQFBtv41/IbSIi1LYcPSkinYPwUMuPQdg7T8L8dnmIK/LFK
+	 oky9tphw4zkgmn9O4GJb3SaeyDDhAf3UYaYj8Im4pYi3u1SU6bSiU2ucplwvLa4LuZ
+	 hfIh/U5zk00Vu4apEqKfF6woJZGNWQkcm2WQxLVQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lijo Lazar <lijo.lazar@amd.com>,
-	Asad Kamal <asad.kamal@amd.com>,
+	Andrei Krautsou <an9949an@gmail.com>,
+	Kenneth Feng <kenneth.feng@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 356/703] drm/amdgpu: Allow cancelling a requested NPS mode
-Date: Fri,  4 Dec 2026 19:04:15 +0900
-Message-ID: <20261204100637.281599183@linuxfoundation.org>
+Subject: [PATCH 6.18 357/703] drm/amdgpu: enable MGCG/FGCG/PERF_CLK for GC 11.0.2
+Date: Fri,  4 Dec 2026 19:04:16 +0900
+Message-ID: <20261204100637.308706402@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,153 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lijo Lazar <lijo.lazar@amd.com>
+From: Andrei Krautsou <an9949an@gmail.com>
 
-commit 9284db9e6ebf300b754b406525576d4848ea96f5 upstream.
+commit 491aa2b083e18ef11d34f776bcb0e396a84f47e4 upstream.
 
-NPS mode change request doesn't allow to request the current mode. This
-causes an issue where a user stores a request and later wants to cancel
-the request by writing the current mode back. The pending request stays
-the same as before.
+GC 11.0.2 (Navi33) never got the GFX MGCG, FGCG and PERF_CLK clock
+gating flags. GC 11.0.0, 11.0.1 and 11.0.4 have all three, GC 11.0.3
+has MGCG. The gfx_v11_0 code behind these flags is shared by all
+GC 11 parts. Enable them for GC 11.0.2, same as for GC 11.0.0.
 
-Allow user to change the mode by comparing against the cached request.
-Writing the current mode back clears the pending request without asking
-for a reload.
+Without the flags the driver does not clear the override bits in
+RLC_CGTT_MGCG_OVERRIDE (0x000605e7 under load), so this gating stays
+off. On RX 7600S the GFX clock is limited by the GFX TDC limit
+(68 A), in Linux and in Windows. With the gating off each MHz costs
+more GFX current, so PMFW stops at a lower clock than in Windows.
 
-Fixes: 012be6f22c01 ("drm/amdgpu: Add sysfs interfaces for NPS mode")
-Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
-Reviewed-by: Asad Kamal <asad.kamal@amd.com>
+vkpeak fp32-scalar for 300 s, median after the first 60 s, GFX
+current is about 68 A (TDC limit) in all cases:
+
+                          gfxclk    VDDGFX   GFLOPS
+  current flags           2030 MHz  800 mV    8915
+  + MGCG                  2261 MHz  873 mV    9921
+  + MGCG, FGCG, PERF_CLK  2314 MHz  894 mV   10104
+  Windows 11, AMD driver            910 mV   10157-10186
+
+GFLOPS per MHz is the same, only the current per clock goes down.
+Windows shows other clock sensors, so there I compare GFLOPS only.
+With all three flags vkpeak is within 1% of Windows. MGCG gives most
+of the gain, FGCG and PERF_CLK add about 2% more.
+
+Tested on one laptop, ASUS TUF A16 FA617NS (RX 7600S, PMFW 82.97.0),
+Fedora kernel 7.2.11, Mesa 26.2.5, with the same flags set by a local
+debug patch. One 300 s vkpeak run for each setting and some gaming,
+no amdgpu errors in dmesg. Suspend/resume and long runs are not
+tested yet.
+
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6082
+Signed-off-by: Andrei Krautsou <an9949an@gmail.com>
+Reviewed-by: Kenneth Feng <kenneth.feng@amd.com>
+Signed-off-by: Andrei Krautsou <an9949an@gmail.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 595b5879f1bf776a8c2d085253d3bff2d19dfb57)
+(cherry picked from commit 85e5015b7879c04f7b9aabc865cdf7bcdf3d7470)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c |   52 ++++++++++++++++++++++++--------
- drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h |    4 ++
- drivers/gpu/drm/amd/amdgpu/gmc_v9_0.c   |   13 ++++++++
- 3 files changed, 56 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/soc21.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-@@ -1220,6 +1220,40 @@ static ssize_t available_memory_partitio
- 	return size;
- }
- 
-+void amdgpu_gmc_set_requested_nps_mode(struct amdgpu_device *adev,
-+				       enum amdgpu_memory_partition mode)
-+{
-+	struct amdgpu_hive_info *hive;
-+
-+	/* If device is part of hive, all devices in the hive should request the
-+	 * same mode. Hence store the requested mode in hive.
-+	 */
-+	hive = amdgpu_get_xgmi_hive(adev);
-+	if (hive) {
-+		atomic_set(&hive->requested_nps_mode, mode);
-+		amdgpu_put_xgmi_hive(hive);
-+	} else {
-+		adev->gmc.requested_nps_mode = mode;
-+	}
-+}
-+
-+enum amdgpu_memory_partition
-+amdgpu_gmc_get_requested_nps_mode(struct amdgpu_device *adev)
-+{
-+	struct amdgpu_hive_info *hive;
-+	enum amdgpu_memory_partition mode;
-+
-+	hive = amdgpu_get_xgmi_hive(adev);
-+	if (hive) {
-+		mode = atomic_read(&hive->requested_nps_mode);
-+		amdgpu_put_xgmi_hive(hive);
-+	} else {
-+		mode = adev->gmc.requested_nps_mode;
-+	}
-+
-+	return mode;
-+}
-+
- static ssize_t current_memory_partition_store(struct device *dev,
- 					      struct device_attribute *attr,
- 					      const char *buf, size_t count)
-@@ -1227,7 +1261,6 @@ static ssize_t current_memory_partition_
- 	struct drm_device *ddev = dev_get_drvdata(dev);
- 	struct amdgpu_device *adev = drm_to_adev(ddev);
- 	enum amdgpu_memory_partition mode;
--	struct amdgpu_hive_info *hive;
- 	int i;
- 
- 	mode = UNKNOWN_MEMORY_PARTITION_MODE;
-@@ -1241,23 +1274,16 @@ static ssize_t current_memory_partition_
- 	if (mode == UNKNOWN_MEMORY_PARTITION_MODE)
- 		return -EINVAL;
- 
--	if (mode == adev->gmc.gmc_funcs->query_mem_partition_mode(adev)) {
-+	if (mode == amdgpu_gmc_get_requested_nps_mode(adev)) {
- 		dev_info(
- 			adev->dev,
--			"requested NPS mode is same as current NPS mode, skipping\n");
-+			"requested NPS mode is same as current/already requested NPS mode, skipping\n");
- 		return count;
- 	}
- 
--	/* If device is part of hive, all devices in the hive should request the
--	 * same mode. Hence store the requested mode in hive.
--	 */
--	hive = amdgpu_get_xgmi_hive(adev);
--	if (hive) {
--		atomic_set(&hive->requested_nps_mode, mode);
--		amdgpu_put_xgmi_hive(hive);
--	} else {
--		adev->gmc.requested_nps_mode = mode;
--	}
-+	amdgpu_gmc_set_requested_nps_mode(adev, mode);
-+	if (mode == amdgpu_gmc_query_memory_partition(adev))
-+		return count;
- 
- 	dev_info(
- 		adev->dev,
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h
-@@ -465,6 +465,10 @@ enum amdgpu_memory_partition
- amdgpu_gmc_get_memory_partition(struct amdgpu_device *adev, u32 *supp_modes);
- enum amdgpu_memory_partition
- amdgpu_gmc_query_memory_partition(struct amdgpu_device *adev);
-+void amdgpu_gmc_set_requested_nps_mode(struct amdgpu_device *adev,
-+				       enum amdgpu_memory_partition mode);
-+enum amdgpu_memory_partition
-+amdgpu_gmc_get_requested_nps_mode(struct amdgpu_device *adev);
- int amdgpu_gmc_init_mem_ranges(struct amdgpu_device *adev);
- void amdgpu_gmc_init_sw_mem_ranges(struct amdgpu_device *adev,
- 				   struct amdgpu_mem_partition_info *mem_ranges);
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v9_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v9_0.c
-@@ -1636,6 +1636,7 @@ static int gmc_v9_0_early_init(struct am
- static int gmc_v9_0_late_init(struct amdgpu_ip_block *ip_block)
- {
- 	struct amdgpu_device *adev = ip_block->adev;
-+	bool nps_switch_support;
- 	int r;
- 
- 	r = amdgpu_gmc_allocate_vm_inv_eng(adev);
-@@ -1664,6 +1665,18 @@ static int gmc_v9_0_late_init(struct amd
- 	if (r)
- 		return r;
- 
-+	nps_switch_support = !adev->gmc.xgmi.connected_to_cpu &&
-+			     (hweight32(adev->gmc.supported_nps_modes &
-+					AMDGPU_ALL_NPS_MASK) > 1);
-+	/* Initialize requested NPS mode to be the same as current mode */
-+	if (nps_switch_support) {
-+		enum amdgpu_memory_partition mode =
-+			amdgpu_gmc_get_requested_nps_mode(adev);
-+		if (mode == UNKNOWN_MEMORY_PARTITION_MODE)
-+			amdgpu_gmc_set_requested_nps_mode(
-+				adev, amdgpu_gmc_query_memory_partition(adev));
-+	}
-+
- 	return amdgpu_irq_get(adev, &adev->gmc.vm_fault, 0);
- }
- 
+--- a/drivers/gpu/drm/amd/amdgpu/soc21.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc21.c
+@@ -613,7 +613,10 @@ static int soc21_common_early_init(struc
+ 		adev->cg_flags =
+ 			AMD_CG_SUPPORT_GFX_CGCG |
+ 			AMD_CG_SUPPORT_GFX_CGLS |
++			AMD_CG_SUPPORT_GFX_MGCG |
+ 			AMD_CG_SUPPORT_REPEATER_FGCG |
++			AMD_CG_SUPPORT_GFX_FGCG |
++			AMD_CG_SUPPORT_GFX_PERF_CLK |
+ 			AMD_CG_SUPPORT_VCN_MGCG |
+ 			AMD_CG_SUPPORT_JPEG_MGCG |
+ 			AMD_CG_SUPPORT_ATHUB_MGCG |
 
 
