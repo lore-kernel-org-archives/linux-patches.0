@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389344;
-	b=YNXxerg1nNGUlr/9/8UTe7jP6qIurhMGTxq0urqMDWnG6BlgKMhY95w2/UKvF2b7s7j+
-	 PaXbXqUR3UtE3jWto75mmd8vcdH8YD3Qxm6u5h1WgmFPygiK+1NS/35TS4XMZc9EcjgOm
-	 CMTKiOt8pw/iE2RXynx+R/cD72esRyoB2N6+ScH0FHAbQfdH3oeisXCuM2cZ9kvQgvf5Q
-	 d+D8k8VN/Ek5+fgZi9Z0hqDl+kgID52Oc17H+ZHyqELBm/uJhlnyPUK7AQcGuY29MkwJF
-	 DX3L1uml2vGELlnNtbcpji4nXiajvB+IbOq4YdORseWsML2FMPQO/xxuL/bMyEKMKKg==
+	t=1796389347;
+	b=Cf8Iykbz1HWUFAmX6oKf+x3pzdrQX43K7SyJn4JYSdEw9uijZdVxqc7lPMCxmxX0RtbP
+	 d+29jM9TVwhgPgO/PeTkyT5r0PF0XKAOKKWJvcF8sB3Ya/Khph7B9ueurqOsKFxrPO4lA
+	 ovWMGKscHc/HZrSbms8pFcSdO1MdHRGG9FW+ZxjgxMDqZCWpN9/iI39zdi1tsEcNxLVEi
+	 HCQ44h0v29YrgfW4rqu0P2KUOnzzAd4baUzvJmw1A2K7EdllKig8uoumeCXuuFJsG7C7v
+	 EIjxYyfCr7J8LEK+4/znb5yGKqneLsbiosTiKcgXrR7DtfcavnldWJWYe3H1RoaZFaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389347;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0vXDPxAlaBWcXylp0cp2/4fHTj/S1ThPQDG/oGvJ9IM=;
-	b=squjOJm60DsnBMeFBcS96RV8Kh5QILDuyj5ba8Cu3YNk4JcncCFQDYfycZEt0qBgohjg
-	 FB0dAykY+U0V/fGbQbYKtKmONCThicN337tK6G9bK3IuGW/VZDeyusScv+kxJ5ATK6O0x
-	 AhDWHkj9YiwEzGCXyszYbiZzi0jotYX6fY8b+IxD0DxCWuuKQ+y0OGcP+cZR50HC8InNu
-	 +B6vK1uDndOcjle0Z9yqduRJxoYmVyhvJvsir32rJguKdYWLj5g4KvZ0PtOXHRj1Z5/eP
-	 Fr0PAt4Agt1i58Vkn2jgitiKnz/9K+oNF75m9JRGkkuzb2DT5lWfb2N8j6Cbo1Zee4A==
+	bh=R7fg8g0XqYZkzaXdmMBnNI+5n3y0RSmr4p1u7onRlrY=;
+	b=MBimI75kn7QcLP/a4nDd4wvWRjBKfnh478I4MCsgjZeaOKr4+BajLfeaUocWcEPJcUJe
+	 TSuj8G4h2uC769HrJDWivSRWTxnLx0+khFyyR/9+dC11Me2ulx0ulIBzIBbzHcceNIFeG
+	 c2pl81Q3okGHXWIzjj9c+I/XLjlYMdZO/F5ghLsvwOtxjdB+sOVJ9/JT++uJDLS70U28h
+	 unlGvikK1aJRV05Yeaz331WRdXietp1rxH261Ybv8XePIGRb9xOcmSKk3Q2GBv3hUZw2J
+	 lSqHQ9dPIZof3OKc6kdTdh03ZPSpRcBCaiLhhVMG5VyWOf347yVW6t8WXQS7ift1BXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="2m/FyZQP";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvVI9eMz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93ED2606A32D;
-	Fri,  4 Dec 2026 13:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9EB606A32C;
+	Fri,  4 Dec 2026 13:02:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2m/FyZQP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0ED51F00A05;
-	Fri,  4 Dec 2026 13:02:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvVI9eMz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9171F00931;
+	Fri,  4 Dec 2026 13:02:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389344;
-	bh=0vXDPxAlaBWcXylp0cp2/4fHTj/S1ThPQDG/oGvJ9IM=;
+	s=korg; t=1796389346;
+	bh=R7fg8g0XqYZkzaXdmMBnNI+5n3y0RSmr4p1u7onRlrY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2m/FyZQPIjgcGzHYJwjGDuFUPwMKCF9EpKP/6PTOu2XKW6tTS3yuaGHXtRoKoDfEm
-	 k6VIIHBWJhcIOhChdLvSYFTNxZbmUf+V+aS5aC4Gwe2mNPVrXH9G0nh/8Y2BEkZ+fb
-	 pfd8uFK6UXX5ELJnK4tfqklldsx6Yguq+P7qplNE=
+	b=IvVI9eMz+SXz18IddT0K5Wsu8xSx5r4UcmNpOhIlCW0ZHIgdd5LdBCWfoCWA/EOBy
+	 fwIuyQd9h3yH8BKsEXWz9nNM3rYSL2cI4NcrLInqmZGkMvZqxiRXXYK6Um7LrtMy9d
+	 E0iIIn+vLzn8NKHFiunXLDU6aCC/M1enrPUOlpVo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <lee@jaeyeong.cc>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1 0957/1059] net/tls: serialize context removal in tls_device_down()
-Date: Fri,  4 Dec 2026 19:08:08 +0900
-Message-ID: <20261204100708.808944104@linuxfoundation.org>
+	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>
+Subject: [PATCH 6.1 0958/1059] ipvs: ftp: skip conntrack templates in ip_vs_ftp_out
+Date: Fri,  4 Dec 2026 19:08:09 +0900
+Message-ID: <20261204100708.834632114@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,69 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaeyeong Lee <lee@jaeyeong.cc>
+From: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
 
-commit 81c8333141b9aa465d98bb4c035284556e699701 upstream.
+commit 4656934d460da68382cf91766a1ff2d0610554ae upstream.
 
-tls_device_down() moves each context to tls_device_down_list while
-holding tls_device_lock. It then drops its reference and removes the
-context after releasing the lock.
+A CT target hooked after conntrack attaches its template to a packet
+that conntrack left without an entry. On an IPVS FTP PASV/EPSV reply,
+ip_vs_ftp_out() then mangles with the template and creates an
+expectation with the template as master. Deleting the CT rule frees
+the template and leaves the expectation, so a later expectation flush
+reads freed memory:
 
-tls_device_queue_ctx_destruction() removes contexts from the same list
-under tls_device_lock. If it removes an adjacent context while
-tls_device_down() is deleting its node, the two list updates can
-interleave. One update can then target a context freed by the other path,
-causing a use-after-free write.
+  BUG: KASAN: slab-use-after-free in nf_ct_unlink_expect_report
 
-Drop the reference and remove the context in the existing
-tls_device_lock critical section. Keep tls_device_free_ctx() after
-releasing the lock.
+Reachable with CAP_NET_ADMIN in a user namespace.
 
-This issue was found with a static analysis tool.
+Skip templates, as nft_ct and nfnetlink_queue do.
 
-Fixes: f6336724a4d4 ("net/tls: Remove the context from the list in tls_device_down")
+Fixes: f4bc17cdd205 ("ipvs: netfilter connection tracking changes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
-Link: https://patch.msgid.link/20261112043209.102404-1-lee@jaeyeong.cc
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+Acked-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/tls/tls_device.c |   10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ net/netfilter/ipvs/ip_vs_ftp.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1396,6 +1396,8 @@ static int tls_device_down(struct net_de
- 	spin_unlock_irqrestore(&tls_device_lock, flags);
+--- a/net/netfilter/ipvs/ip_vs_ftp.c
++++ b/net/netfilter/ipvs/ip_vs_ftp.c
+@@ -369,7 +369,7 @@ static int ip_vs_ftp_out(struct ip_vs_ap
+ 	buf_len = strlen(buf);
  
- 	list_for_each_entry_safe(ctx, tmp, &list, list)	{
-+		bool free_ctx;
-+
- 		/* Stop offloaded TX and switch to the fallback.
- 		 * tls_is_sk_tx_device_offloaded will return false.
- 		 */
-@@ -1433,17 +1435,19 @@ static int tls_device_down(struct net_de
- 		 */
- 		spin_lock_irqsave(&tls_device_lock, flags);
- 		list_move_tail(&ctx->list, &tls_device_down_list);
-+		/* Serialize the final removal with sk_destruct. */
-+		free_ctx = refcount_dec_and_test(&ctx->refcount);
-+		if (free_ctx)
-+			list_del(&ctx->list);
- 		spin_unlock_irqrestore(&tls_device_lock, flags);
+ 	ct = nf_ct_get(skb, &ctinfo);
+-	if (ct) {
++	if (ct && !nf_ct_is_template(ct)) {
+ 		bool mangled;
  
- 		/* Device contexts for RX and TX will be freed in on sk_destruct
- 		 * by tls_device_free_ctx. rx_conf and tx_conf stay in TLS_HW.
--		 * Now release the ref taken above.
- 		 */
--		if (refcount_dec_and_test(&ctx->refcount)) {
-+		if (free_ctx) {
- 			/* sk_destruct ran after tls_device_down took a ref, and
- 			 * it returned early. Complete the destruction here.
- 			 */
--			list_del(&ctx->list);
- 			tls_device_free_ctx(ctx);
- 		}
- 	}
+ 		/* If mangling fails this function will return 0
 
 
