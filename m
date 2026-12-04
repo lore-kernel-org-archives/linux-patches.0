@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382022;
-	b=TlY/5fVhSeVHhMqbDWnXFIaPLMC5EEd4GvW21Q/glru1M+oNtbGr1xYKCtXqnsDBY4hI
-	 cQ1kc+b3E7ZIH75du3HLUmtbyg9VQD0qR4I/LkjTpZegpmZoaEyXwmMV+V67iwQc2ThYT
-	 8FsDtPJi13Y8eleWZzSybXbyD+nGPIzOC+3lNRBr9cGqs8+RzLbzhK5/xrIwJnCrlYEl7
-	 ZJNjomCae0O8e449dqECgaQHR9KL/x9wQyZMOY0voqd3MeEcDRfWJ0vArfUaIrlKJUrqT
-	 XRd534p+D0LYir4tFeAkvr9q5aT5b3urtWCdVTQHX0c0LAXvEbROlubCKjl2HV/089A==
+	t=1796382024;
+	b=qUseWV7yQwbWtKvvy1Wr4922k3Cd8380Qu2C/hz93jYJczLm51ADhQfG0sa/5Gq0vHSo
+	 GanbGD9A22Z3OCtrcLARtQNPdQu4QrD95WSCo1Yk2up/WN5TPrE0PzQFa7sU5G6RoTHiW
+	 4pDfeB40avC4DdtMp8BcK6dk8bNpfa0xW1V/UUx8BXjAPceQAq36iekgk+iXjlYhLtARd
+	 Txywjz6K2fcVuhg2fpEI8LMYjn/Lx8s8bGBFLtQQQREYUyGg1QAZNcVT0gBprz3imj5/c
+	 xzyi32JZjhCIntRm8kYESR8bEmPKc9/tS8/3Xl1Flb/4JNy+ITtNPIbWPrc36eXNesg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382024;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N218K/OSi0iKCGss5wwftjsSIr4YaSPnwnYRA+kd/hI=;
-	b=BwRAzZ29PrZ7RHZ253SF0BO8oqbHY/T3iiPgXCqpH2sJw579bsRYSEBKADe2SqfyerWw
-	 GfTT/LLWhts7oExs43i+iKnpLmGH3QXVq+m0eUmoAT4BQWw+aZKAcgmSj9fLkUjE6xOIp
-	 AdUcdgYHTNFj2aaK0rPWpF1kTwQ2/MKF0ghNF46sgTFDsd85fvgqJh+pXp6z9DuQwbPfZ
-	 JIqtYSWcI++a72SrJUCpSnKz3amEgOL1gQ5cnHHjYh3EhMYeprN7d/x4i8q/sLcUH65p8
-	 qwhHPcugtaBK8t2LukhjHw6l7KWx7+klDkLM69j5fk3tgYQlNdkbBs8vEHIXnwFSE9w==
+	bh=u9+oIyOoy9Uid4XWHknpU3DVfw3NmayY4x6WDE/YvWU=;
+	b=wlURpqCKbFqQwnkg4FfLf4Y4xPV6R/VjxIGKsLEogi5315dWa6VX8zg0u4TjtoF0ahIs
+	 dCb1+AQHCp6WpmBCDnfS3GtaO5mFte5EpRD2ATWOcbBynSv/VUMF+LhDzAxKx8gt9HbgV
+	 iP1Qkt5f8sMHV/ICBuNqgpwBSvOmwvD4ovkYH3Kp81QVdDtMKSxHRU8WnYU0GrA5LjFoU
+	 TTrPB4tYnRLMpHcuj4u/cxx5RCdsGNafDwuJyus/J9u0XHZ3oUppVzg8fvG6R4ceqO6nW
+	 6FgdtRML7ARPNT6Xt8mscmffuN+1/KsQg4KcPvktmlfunRXg7wFBQxuZFPqBvLtwmDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWgeBE6g;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g+CDr3Qc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF95606A32D;
-	Fri,  4 Dec 2026 11:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1D1606A332;
+	Fri,  4 Dec 2026 11:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWgeBE6g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 950E01F000CE;
-	Fri,  4 Dec 2026 11:00:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g+CDr3Qc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9EE41F000C2;
+	Fri,  4 Dec 2026 11:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382022;
-	bh=N218K/OSi0iKCGss5wwftjsSIr4YaSPnwnYRA+kd/hI=;
+	s=korg; t=1796382024;
+	bh=u9+oIyOoy9Uid4XWHknpU3DVfw3NmayY4x6WDE/YvWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qWgeBE6gX9XwNxrRB/VW5RFtr9ISK4DtSmDpMlUSXzt1Is+7S2YZvZ2PYtnuVEBbZ
-	 tUKX+hIjL3PRVD7lQojD3Q6dQab9augrbd1YkbP3S9nxDeKH9IRlz87FuANtza1Md2
-	 HJAnCPZLbf5PBcDvT9ZxGZCt0uZFrE8DKnntXt9Y=
+	b=g+CDr3QcJ888h2k6U8c5Y9d/FLH85h22hXw9f54Uxocl9ljLPOos86nrHTs0CWVdu
+	 x7H/MIfCKMsLn1bTdWK2JcMCdmrf/VPEMaWAhJEDLF/ezZ9jezop6xVy15HjpqNvv3
+	 LJai4nWK9NysIFKd82Yd8ALZQW5eglaK0tsG06lo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yifan Feng <evanfengff@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 233/703] tracing/fprobe: Do not let KASAN check the $stackN read
-Date: Fri,  4 Dec 2026 19:02:12 +0900
-Message-ID: <20261204100634.017033415@linuxfoundation.org>
+Subject: [PATCH 6.18 234/703] tun: complete the zerocopy buffer of packets consumed by XDP
+Date: Fri,  4 Dec 2026 19:02:13 +0900
+Message-ID: <20261204100634.041687429@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,45 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Feng <evanfengff@gmail.com>
+From: Antonio Quartulli <antonio@mandelbit.com>
 
-[ Upstream commit 49276f7c85ba1c140b2605b816a2596d02b36ba4 ]
+[ Upstream commit 3896ae4adf5ffc11ffd0f7f42c3923e8dc195e75 ]
 
-ftrace_regs_get_kernel_stack_nth() reads the Nth entry of the kernel
-stack for the $stackN argument of fprobe and tracepoint probe events.
-That entry can be in the redzone of another stack frame, so with
-CONFIG_KASAN_STACK every hit of such an event is reported:
+When vhost-net passes a zerocopy buffer that tun_get_user() does not use,
+because the packet spans too many pages, the packet is copied and the
+buffer completed. If the copy goes through build_skb() and native XDP
+consumes the packet (DROP, TX or REDIRECT), tun_get_user() returns
+without completing it: vhost-net never gets the descriptor back, and
+closing the vhost-net device then blocks forever.
 
-  # echo 'f:fp_read vfs_read $stack10' >> dynamic_events
-  # echo 1 > events/fprobes/fp_read/enable
-  BUG: KASAN: stack-out-of-bounds in process_fetch_insn+0xac9/0xcb0
+Complete it in that case too, as copied.
 
-Use READ_ONCE_NOCHECK(), as arm64 does in regs_get_kernel_stack_nth()
-for kprobe events.
+Reproducer: vhost-net with experimental_zcopytx=1 on a tap device with a
+native XDP_DROP program; send one 806-byte packet as 40 descriptors, each
+in its own page. The descriptor is never returned and close() of the
+vhost-net fd does not return. With the patch it is returned.
 
-Link: https://lore.kernel.org/all/20261118003205.59804-1-evanfengff@gmail.com/
+Tested in an x86-64 VM with the reproducer and the tun kselftest.
 
-Fixes: 0566cefe73b9 ("tracing/fprobe: Enable fprobe events with CONFIG_DYNAMIC_FTRACE_WITH_ARGS")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Found by the Sashiko AI review bot, as a pre-existing issue while
+reviewing an unrelated tun patch, and confirmed with the reproducer.
+
+Link: https://sashiko.dev/#/bug/linux-f9997fb6-303f-41d6-93e2-60c392b1856f
+Fixes: 761876c857cb ("tap: XDP support")
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+Link: https://patch.msgid.link/20261113232843.2338734-1-antonio@mandelbit.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/ftrace.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/tun.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/ftrace.h b/include/linux/ftrace.h
-index 62e85b2c65168..8ab04ea1dd75f 100644
---- a/include/linux/ftrace.h
-+++ b/include/linux/ftrace.h
-@@ -269,7 +269,7 @@ ftrace_regs_get_kernel_stack_nth(struct ftrace_regs *fregs, unsigned int nth)
- 	stackp = (unsigned long *)ftrace_regs_get_stack_pointer(fregs);
- 	if (((unsigned long)(stackp + nth) & ~(THREAD_SIZE - 1)) ==
- 	    ((unsigned long)stackp & ~(THREAD_SIZE - 1)))
--		return *(stackp + nth);
-+		return READ_ONCE_NOCHECK(*(stackp + nth));
- 
- 	return 0;
- }
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index b244ae7f4d5eb..d0e7252d8d363 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1790,8 +1790,15 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		err = PTR_ERR_OR_ZERO(skb);
+ 		if (err)
+ 			goto drop;
+-		if (!skb)
++		if (!skb) {
++			/* consumed by XDP, after copying */
++			if (msg_control) {
++				struct ubuf_info *uarg = msg_control;
++
++				uarg->ops->complete(NULL, uarg, false);
++			}
+ 			return total_len;
++		}
+ 	} else {
+ 		if (!zerocopy) {
+ 			copylen = len;
 -- 
 2.53.0
 
