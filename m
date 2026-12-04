@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380127;
-	b=bJvheJI3fUGiIg/Sm8G6PobqGYYb8/HqhM6cMeHmDJ2LkG4DN4wl6SMCqRbtveQYK9d7
-	 Yz8sIwggteTceGcluOcj/duLIqZqoZH5ByAEg7zSwmgUnYyQe6ngBH3CMyZ7gJTgFv3pM
-	 YdNJ6iScUN6jGY2hRDIkz1svR1FhIakPTO9cFViIHGaI2J6ROlH4xJbjhgfPIF1OxX3wO
-	 p6amLqzlnwanIBgJQKa8+P0bQuHyGHw8DUNyTYxRwpNkC8hHy3XSv8TpaWKCVNMI2P2J3
-	 3sFSgN4TjecJ0hs+a9Buz3IFiXgeWP9sWs6Vv2kuGqyBhP86/FmQXfETXRzQdneSBAg==
+	t=1796380130;
+	b=UD/SiQ/qtQxm/w4vXTGQ+REJ1otzUHhOWPA+34lQyAgSScBpZ+IfOdvCFotOUgJIkIiX
+	 rD/WqdBaWY+JNPKj9tzgHwt80zHuXpYkp79/ShFIWahdU7uVwhVpfbpxI3nXHS27KibyI
+	 OgRZnNq8lO9b93dQXY9PJpUZp66nrw3hk8Tchz20eUsdY8eytzjOfo/gUEYh4jhcWNDFM
+	 +YzTsk5BmJSr0mVGcftETdJuZ3pTfdBPkec+0hvjPo5v5+rYtNJZdihrhfOBuUebSZjlx
+	 G8nPj4DgqkZsAAKpfElYG4/WQETvK4q2OMQouywRujmTgA48iSfInRxkzz6Su13rxpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380130;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fbOegF5P2Pop35Ai1k2o4qDV0y34IDzW7mb8i6GRhr0=;
-	b=ALrx7rwjerxplxM1mjgKQCHQszWREvUqlkuKohaRbwemizLE481RzXXyk69bTu60o3UB
-	 e3Jb0XF6qLFLzi6ice9ujfiNAlbdDC9MKUpqX5eCgJRnV0WBc0i2QxKKHENxHzucN4BTK
-	 nxGvr1NEvPziFDg2LrQgORlxtpTkf10HrP6Sy6BxqtBiWPhHa7eBkn7BzNtdUUnSnb3He
-	 puYcpNeaZtDQ8beZHJrtdRxMlkXqTy291VwHUcXu5Dcvb6ddJ0+AVTtJT/J7zczCfowTs
-	 GFkFe+4zkv8XFcAhTG2SUl1YTB6XMoV3IjA+vZmI0zoWbwgKCTZB863IkYjieMeEpqQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5/FzwOZ4kG5QRIxgu7THOaceR2+TdAZq+QsAhMCtQw0=;
+	b=0Xkfk5IXbQDcG71dXqorXErdFYsPGIUCDeVQoJ+/Ghspa+u4gd8wybxEjdQfu6QK4MGn
+	 +4Skyc/EvhfAr2/PIZ4QjiTqJY4AHlVDN96S4SOleEnayHcZQ2ewqR4OwR91j0bWAMgqC
+	 z+6UGXMMXaLTqkB9gEFAiqG/8Jaoa2+sbh/BrBEoI6+M8204CWGZOmP68HunpPmcSAXeC
+	 ZYcXuEJM0+OyA8C6DVL7wJCbOE3eSyCm13AlSqMqtfTmi9JZrb36RmZnuqf3szEgYejkA
+	 JWDRqA9H7dn6jIiPoWWgl9AREAP4gTdhznyNsFYLqwHZ7C8yHJKSIeSeFQ/S+QI1AdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KeRdwujB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XaH7f6O0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22F9606A32C;
-	Fri,  4 Dec 2026 10:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688E7606A322;
+	Fri,  4 Dec 2026 10:28:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KeRdwujB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31AA91F000CE;
-	Fri,  4 Dec 2026 10:28:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XaH7f6O0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8106B1F000C2;
+	Fri,  4 Dec 2026 10:28:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380127;
-	bh=fbOegF5P2Pop35Ai1k2o4qDV0y34IDzW7mb8i6GRhr0=;
+	s=korg; t=1796380129;
+	bh=5/FzwOZ4kG5QRIxgu7THOaceR2+TdAZq+QsAhMCtQw0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KeRdwujBlWzNEBZseMcA5/jffx921Cl6iD/3Dqwi6nZ9lr+wrld2LpB7/ItKk+p8/
-	 Ffqz60oxLK5+7UyU1GZUgFqBcCZl9vCbwqsHKeX3hxZvfe+hctXTg1di5Y5OTMk/B3
-	 /cYFpi9nUJC/8XTtBnl+65M5xBcl6/DkZ6bCCEgM=
+	b=XaH7f6O0SdGC3W2pFBRN0njxeyYZsm03xtKI/gN9bRj9uiVARvZX60EXX+u8MsNkK
+	 qijh8ZyhRoq59vi819Fz4Q2xL+o2wTt2oT8PWGkbLPuS05R1QDORDSZ1BACMC4Kcr7
+	 iD6nP5yRklObK98lrmbsU4yAQNHj5TcYustHkun4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	syzbot+e91dc13b1b37759b3d9f@syzkaller.appspotmail.com,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Eduard Zateev <hackerowskiy@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 097/742] Bluetooth: hci_sync: Lock the lookup in hci_disable_ext_adv_instance_sync()
-Date: Fri,  4 Dec 2026 18:59:21 +0900
-Message-ID: <20261204100637.682478377@linuxfoundation.org>
+Subject: [PATCH 7.3 088/742] wifi: ath9k: make sure we stop the wmi tasklet on init fail
+Date: Fri,  4 Dec 2026 18:59:12 +0900
+Message-ID: <20261204100637.448241397@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,72 +64,61 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Toke Høiland-Jørgensen <toke@toke.dk>
 
-[ Upstream commit 8984b72f9508b2d03c58a82d73881b5e1e5f5bc4 ]
+[ Upstream commit ec95877e2ea1c655e914c34fa23fd51e32315fec ]
 
-hci_disable_ext_adv_instance_sync() calls hci_find_adv_instance() and
-dereferences the instance without hdev->lock, racing with the removal of
-the instance. Look the instance up under the lock and only use the values
-copied while it is held.
+The ath9k_wmi_event_tasklet() reschedules itself until device
+initialisation is complete, but if the initialisation fails it is never
+interrupted. Syzbot triggered a use-after-free in tasklet_action_common
+because of this.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-a364929c-cd00-492a-a83c-5425d042b09f
-Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Add a guard to the reschedule logic so it aborts if wmi->stopped is set,
+and add a call to ath9k_wmi_event_drain() in ath9k_stop_wmi(), so we are
+sure that the queue is drained and the tasklet is stopped on teardown.
+
+Fixes: 1af8dc9ca726 ("wifi: ath9k: Clean up device initialisation guards")
+Reported-by: syzbot+e91dc13b1b37759b3d9f@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e91dc13b1b37759b3d9f
+Tested-by: syzbot+e91dc13b1b37759b3d9f@syzkaller.appspotmail.com
+Signed-off-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Tested-by: Eduard Zateev <hackerowskiy@gmail.com>
+Link: https://patch.msgid.link/20261021120237.481898-1-toke@toke.dk
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ drivers/net/wireless/ath/ath9k/wmi.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 8f90e5ffebd47..6227a07fc9566 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -1224,16 +1224,26 @@ static int hci_disable_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
- 	struct hci_cp_ext_adv_set *set;
- 	u8 data[sizeof(*cp) + sizeof(*set) * 1];
- 	u8 size;
--	struct adv_info *adv = NULL;
-+	u8 handle = instance;
- 
- 	/* If request specifies an instance that doesn't exist, fail */
- 	if (instance > 0) {
-+		struct adv_info *adv;
-+		bool enabled = false;
+diff --git a/drivers/net/wireless/ath/ath9k/wmi.c b/drivers/net/wireless/ath/ath9k/wmi.c
+index 44e91815a1594..520bb2347dfcd 100644
+--- a/drivers/net/wireless/ath/ath9k/wmi.c
++++ b/drivers/net/wireless/ath/ath9k/wmi.c
+@@ -118,6 +118,8 @@ void ath9k_stop_wmi(struct ath9k_htc_priv *priv)
+ 	mutex_lock(&wmi->op_mutex);
+ 	wmi->stopped = true;
+ 	mutex_unlock(&wmi->op_mutex);
 +
-+		hci_dev_lock(hdev);
- 		adv = hci_find_adv_instance(hdev, instance);
-+		if (adv) {
-+			enabled = adv->enabled;
-+			handle = adv->handle;
-+		}
-+		hci_dev_unlock(hdev);
-+
- 		if (!adv)
- 			return -EINVAL;
++	ath9k_wmi_event_drain(priv);
+ }
  
- 		/* If not enabled there is nothing to do */
--		if (!adv->enabled)
-+		if (!enabled)
- 			return 0;
+ void ath9k_destroy_wmi(struct ath9k_htc_priv *priv)
+@@ -148,7 +150,8 @@ void ath9k_wmi_event_tasklet(struct tasklet_struct *t)
+ 
+ 	/* Check if ath9k_init_device() completed. */
+ 	if (!smp_load_acquire(&priv->initialized)) {
+-		tasklet_schedule(t);
++		if (!READ_ONCE(wmi->stopped))
++			tasklet_schedule(t);
+ 		return;
  	}
- 
-@@ -1246,7 +1256,7 @@ static int hci_disable_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
- 	cp->num_of_sets = !!instance;
- 	cp->enable = 0x00;
- 
--	set->handle = adv ? adv->handle : instance;
-+	set->handle = handle;
- 
- 	size = sizeof(*cp) + sizeof(*set) * cp->num_of_sets;
  
 -- 
 2.53.0
