@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384365;
-	b=PEfVuGCgWC9IF4Hxy9vzIzUgjVvXr5D0eyyvNQNnax083vcoExuEl6lGtBFmL5eqJ9ZA
-	 11+cWfFewLvGDHfBRJ92Swmy0G8d2piP1aq4ymm/sp780CYjd3MiGl7zcmqBSFC4V0T5V
-	 4qiCXpIVEZ0BU0FeLl4QDEc0cfhlBL5mjLn9fUicu3EAd4728R2i4O7g+fZaUIu0Qefxm
-	 //n/LOh/thIK6ftdtEof9vpGB0Y52qjCzP8YmmhW1/YuWM+L5cqmFYxofp8zs07nll6mW
-	 OIiGsfMPNQfFAGj9MsO3fhXmX0zgn9t/so5Cmz0cFbQbs9dVuZdyzeYnvBq4u2mPYFg==
+	t=1796384368;
+	b=JB4y/UPthzQy97B5OEoIlyXTvYxXxMb9z4BAox9K9/dV8PxtjboZOkaR2CW+LkQxle7E
+	 dpimytpuH6i2r5icXxnMhb6vouyQUQUQ1PzK47Tn9iIQyBOBMJxIOY0+DDJG9w3wXIMt9
+	 WjkDPjbNRTIZsM4IhqQ0GK9ONDKZfke5js0c/MneVqcnOOY3VuDocDl+7s7N9oXYzC4G9
+	 79mb/fc9Z0a5rmLhXZsezK9HAra2RghtzHNzUqdFVGmsU5hPXniNLNvOo28Ou3qGTOH+8
+	 +R0ThZ9XwyeCMVuRtCnWgR1uzusRvBokYmuS4guBrclwqKkoXnHAl/xzieqeBq3EeRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384368;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1Vc0g5BNzr8A/0d7943MY8Gg+Almqg4XlS99kn4MX5g=;
-	b=QG8cNlmWHJD3DNpLit3KKMHGmb/F86yhhJNzG9154SJyudv6tM00iWPMQdZ2heNFMwvw
-	 M+sZnXXWNT3Tw1zKaEERL3RUjU84AtqKFxxGN9N9Fmt4zy9vhiu29wCD3qRn4P6WUgKmo
-	 ZZKr8CsiNgormwF2PQOQ+DD6SAHtOZQDQgXiE8R4f2Xcz1KIQu6hv0E1CkJMJPUyF39XT
-	 Pg8SLid/Y85HJrO5gHXQxeJXprsbzjnjQutE50FwsV+t1sObYxCSwJmMlKciYpWFa1+/S
-	 c/ZhNeqX3dCWA2CFm8MFab/rTh+WqRCxqM6JQYAHIxmwHzqq2MjFD5GuzdPNu9huV+w==
+	bh=5CHoab6Wzc8EpywxJIHwXPmRC/75Sen2ltnPC9tWTd4=;
+	b=m65dA9wZRrqRU2JOIL3jOrEpqHm7+07nD5hBvn/8A2vAK4X3L/f0DzLweDST9yuMGOl0
+	 xsEqKy28kF3Xn0C2L70y7WFEp7cACHzoYZabFVB1VE7E6ULXcFYjdmQ49A5rhdtkb+Qb8
+	 nfepC9uB5pz2xrgZrN4/5ZdwxOFgAQViTPQD+V92XUwwt2oTNM0zHG5oRiwtPDxHclidK
+	 7oY9njZ5y6iexrpV84T+013pvzFacycrGLNZaq1auV/jKbHMNLeyqdL001aeIJpVotQMN
+	 PanFfJ6V7xwKtPrfJpLhQinJLI2MkKk06Vd2SSt/BwvH2rMkwOqEAI82ZjuMmQszrZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HA9rA7ou;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gWh+nk4H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83741606A334;
-	Fri,  4 Dec 2026 11:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC7A606A32F;
+	Fri,  4 Dec 2026 11:39:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HA9rA7ou
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030D41F00897;
-	Fri,  4 Dec 2026 11:39:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gWh+nk4H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D4B1F000CE;
+	Fri,  4 Dec 2026 11:39:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384365;
-	bh=1Vc0g5BNzr8A/0d7943MY8Gg+Almqg4XlS99kn4MX5g=;
+	s=korg; t=1796384367;
+	bh=5CHoab6Wzc8EpywxJIHwXPmRC/75Sen2ltnPC9tWTd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HA9rA7ouLVOxn+H3hU6TFg5ds3VJvSWhVb3cZEyrHq+u4lHojQ3BdsVppizCN+KxR
-	 b6tLFtzXqHBgSc+1jPdfR9+PIUVxjn+XT3efEW6XuDZwJ0rP7VUmSSFEJumfQ7Prqh
-	 G5L+AAx1G9lpYb/6mxtpZsXmdyajKshhSiDjmDiQ=
+	b=gWh+nk4Hfw9JBASsd52amEejW/FruWScHfn7iN+SmRisyqWBwpL/F5LS75wPhT8gW
+	 xmiY/II/jJ2/iJdKXImrgx9T3lIClyUHws+fLm9tHQpl1kHwAs61nxaSpd+kIElzV+
+	 8RhHnyq6JL5/V7VDQxvQeZqsm8RuR4KqSXwAQWe8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0120/1167] Bluetooth: hci_sync: Protect resolving-list lookups
-Date: Fri,  4 Dec 2026 18:52:27 +0900
-Message-ID: <20261204100705.217602591@linuxfoundation.org>
+Subject: [PATCH 6.6 0121/1167] Bluetooth: mgmt: reply to cancelled mgmt commands instead of silently dropping
+Date: Fri,  4 Dec 2026 18:52:28 +0900
+Message-ID: <20261204100705.241156940@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,224 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
 
-[ Upstream commit f05bd61a3213613de7848c8df2865492d5225023 ]
+[ Upstream commit c0bb764fc082672678d371c375597a6a9f614cf9 ]
 
-The host resolving list is updated under hdev->lock, and each
-bdaddr_list_with_irk entry must remain alive throughout a lookup.
-hci_le_del_resolve_list_sync() and hci_le_add_resolve_list_sync()
-traverse that list without taking the lock.
+The kernel sets HCI_AUTO_OFF when a controller is first registered and
+starts a 2-second timer. On slower boots bluetoothd and the HCI_AUTO_OFF
+timer can race: hci_power_off() is already queued while bluetoothd is
+still in the middle of its adapter setup sequence. hci_cmd_sync_clear()
+then cancels any pending mgmt commands with -ECANCELED, including the
+MGMT_OP_REMOVE_ADV_MONITOR sent by reset_adv_monitors() early in the
+setup sequence.
 
-On an LE privacy-capable controller with a programmed entry, passive
-scan reconciliation can reach hci_le_del_resolve_list_sync() while a
-privileged HCI_RAW client sends LE Clear Resolving List. The raw
-command does not take req_lock, and its successful completion runs
-on the controller workqueue independently of request work:
+When auto_off=1, hci_dev_close_sync() skips __mgmt_power_off() entirely,
+so there is no fallback path to reply to the cancelled commands.
+mgmt_remove_adv_monitor_complete() silently returns on -ECANCELED, leaving
+the command with no reply. Since bluez's mgmt queue is strictly serialised,
+this stalls all subsequent commands indefinitely, leaving bluetoothd unable
+to register the adapter.
 
-  Request work                     Raw HCI / event work
-  hci_le_del_resolve_list_sync()
-    lookup loads a list node
-                                   hci_sock_sendmsg()
-                                     queue LE Clear Resolving List
-                                   hci_cc_le_clear_resolv_list()
-                                     take hdev->lock
-                                     unlink and free the node
-                                     release hdev->lock
-    read the node's address/type
+Fix by mapping -ECANCELED to MGMT_STATUS_CANCELLED in mgmt_errno_status()
+and replying to the cancelled command in mgmt_remove_adv_monitor_complete()
+instead of returning early.
 
-The clear can free the node after the lookup loads it and before its
-address/type read, causing a use-after-free. The report below shows
-this access with the delete helper on the faulting stack. The add
-helper uses the same unprotected lookup.
-
-Take hdev->lock around each resolving-list membership lookup and
-retain only a boolean result. This serializes traversal with clear
-completion and keeps entry pointers inside the protected section.
-Release the lock before issuing a synchronous HCI command, whose
-completion also needs the lock.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in
-    hci_bdaddr_list_lookup_with_irk+0x106/0x120
-    Read of size 1 at addr ffff88810b036e16 by task kworker/u17:0/495
-
-    CPU: 2 UID: 0 PID: 495 Comm: kworker/u17:0 Not tainted
-    7.2.0-rc6-pmb-bt-functional-v1+ #3 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix,
-    1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Workqueue: hci0 hci_cmd_sync_work
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? hci_bdaddr_list_lookup_with_irk+0x106/0x120
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? hci_bdaddr_list_lookup_with_irk+0x106/0x120
-     kasan_report+0xe0/0x110
-     ? hci_bdaddr_list_lookup_with_irk+0x106/0x120
-     hci_bdaddr_list_lookup_with_irk+0x106/0x120
-     hci_le_del_resolve_list_sync.isra.0+0xd6/0x3f0
-     ? __pfx_hci_le_del_resolve_list_sync.isra.0+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_le_del_accept_list_sync.isra.0+0x11c/0x290
-     ? __pfx_hci_le_del_accept_list_sync.isra.0+0x10/0x10
-     ? hci_passive_scan_sync+0x551/0x1e80
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     hci_passive_scan_sync+0x71c/0x1e80
-     ? __pfx_hci_passive_scan_sync+0x10/0x10
-     ? find_held_lock+0x2b/0x80
-     ? hci_lookup_le_connect+0xe1/0x3c0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? find_held_lock+0x2b/0x80
-     ? hci_update_passive_scan_sync+0x437/0x950
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     hci_update_passive_scan_sync+0x461/0x950
-     hci_cmd_sync_work+0x1b3/0x450
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-
-    Allocated by task 495:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x251/0x610
-     hci_bdaddr_list_add_with_irk+0x183/0x3e0
-     hci_cc_le_add_to_resolv_list+0x18c/0x240
-     hci_cmd_complete_evt+0x373/0xab0
-     hci_event_packet+0x4e8/0xc70
-     hci_rx_work+0x367/0xf00
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    Freed by task 497:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     hci_bdaddr_list_clear+0x134/0x230
-     hci_cc_le_clear_resolv_list+0x13d/0x240
-     hci_cmd_complete_evt+0x373/0xab0
-     hci_event_packet+0x4e8/0xc70
-     hci_rx_work+0x367/0xf00
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    The buggy address belongs to the object at ffff88810b036e00
-    which belongs to the cache kmalloc-64 of size 64
-    The buggy address is located 22 bytes inside of
-    freed 64-byte region [ffff88810b036e00, ffff88810b036e40)
-
-    The buggy address belongs to the physical page:
-    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
-    pfn:0x10b036
-    flags: 0x200000000000000(node=0|zone=2)
-    page_type: f5(slab)
-    raw: 0200000000000000 ffff8881000428c0 dead000000000100
-    dead000000000122
-    raw: 0000000000000000 0000000000200020 00000000f5000000
-    0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff88810b036d00: 00 00 00 00 00 00 00 00 fc fc fc fc fc fc fc fc
-     ffff88810b036d80: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-    >ffff88810b036e00: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-                             ^
-     ffff88810b036e80: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-     ffff88810b036f00: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-    ==================================================================
-    Disabling lock debugging due to kernel taint
-
-Fixes: e8907f76544f ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 3")
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Stable-dep-of: 7eac80614300 ("Bluetooth: MGMT: Return RFKILLED for Set Powered on a blocked controller")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ net/bluetooth/mgmt.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 5c3deb35f4eb5..7b84c156b56b5 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2481,15 +2481,17 @@ static int hci_le_del_resolve_list_sync(struct hci_dev *hdev,
- 					bdaddr_t *bdaddr, u8 bdaddr_type)
- {
- 	struct hci_cp_le_del_from_resolv_list cp;
--	struct bdaddr_list_with_irk *entry;
-+	bool exists;
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 3307a86709280..50fb92103a7d3 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -304,6 +304,8 @@ static u8 mgmt_errno_status(int err)
+ 		return MGMT_STATUS_ALREADY_CONNECTED;
+ 	case -ENOTCONN:
+ 		return MGMT_STATUS_DISCONNECTED;
++	case -ECANCELED:
++		return MGMT_STATUS_CANCELLED;
+ 	}
  
- 	if (!use_ll_privacy(hdev))
- 		return 0;
+ 	return MGMT_STATUS_FAILED;
+@@ -5648,8 +5650,18 @@ static void mgmt_remove_adv_monitor_complete(struct hci_dev *hdev,
+ 	struct mgmt_pending_cmd *cmd = data;
+ 	struct mgmt_cp_remove_adv_monitor *cp;
  
- 	/* Check if the IRK has been programmed */
--	entry = hci_bdaddr_list_lookup_with_irk(&hdev->le_resolv_list, bdaddr,
--						bdaddr_type);
--	if (!entry)
-+	hci_dev_lock(hdev);
-+	exists = hci_bdaddr_list_lookup_with_irk(&hdev->le_resolv_list,
-+						 bdaddr, bdaddr_type);
-+	hci_dev_unlock(hdev);
-+	if (!exists)
- 		return 0;
+-	if (status == -ECANCELED)
++	/* Reply to a cancelled command so bluetoothd's serialised mgmt queue
++	 * is not blocked.
++	 */
++	if (status == -ECANCELED) {
++		cp = cmd->param;
++		rp.monitor_handle = cp->monitor_handle;
++
++		mgmt_cmd_complete(cmd->sk, cmd->hdev->id, cmd->opcode,
++				  mgmt_status(status), &rp, sizeof(rp));
++		mgmt_pending_free(cmd);
+ 		return;
++	}
  
- 	cp.bdaddr_type = bdaddr_type;
-@@ -2545,8 +2547,8 @@ static int hci_le_add_resolve_list_sync(struct hci_dev *hdev,
- {
- 	struct hci_cp_le_add_to_resolv_list cp;
- 	struct smp_irk *irk;
--	struct bdaddr_list_with_irk *entry;
- 	struct hci_conn_params *p;
-+	bool exists;
+ 	hci_dev_lock(hdev);
  
- 	if (!use_ll_privacy(hdev))
- 		return 0;
-@@ -2568,10 +2570,11 @@ static int hci_le_add_resolve_list_sync(struct hci_dev *hdev,
- 		return 0;
- 
- 	/* Check if the IK has _not_ been programmed yet. */
--	entry = hci_bdaddr_list_lookup_with_irk(&hdev->le_resolv_list,
--						&params->addr,
--						params->addr_type);
--	if (entry)
-+	hci_dev_lock(hdev);
-+	exists = hci_bdaddr_list_lookup_with_irk(
-+		&hdev->le_resolv_list, &params->addr, params->addr_type);
-+	hci_dev_unlock(hdev);
-+	if (exists)
- 		return 0;
- 
- 	cp.bdaddr_type = params->addr_type;
 -- 
 2.53.0
 
