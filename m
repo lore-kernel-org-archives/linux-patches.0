@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385413;
-	b=1UC9eqteB2bvn41Q1pkoTCZ74843VULC71kMrYtRnXblv34XEiWsD4uCbdTenREJoM0I
-	 hdyp2otS/ukKzxdJpWu3sP8x5cSXCIZyQiEcQsD3vXQ+Wt4bAZ6J9k8KVrsYvvZLMAouU
-	 urM8XtWFTKYVrFMfLJZ9W2lHFaVs2Cag1FLKDpCe7uHewFt+PF/BgMsXPgMdJ9eYkgrlj
-	 T/wAkZ4x5IwkBukwvYsjU6f5R9fv8Kz4bN4lVfpW9l2/m1Ja1JbRFn/JRkSYhOV8ap4+t
-	 8R2K0JT9GxGPNgHndNVfbbVnkf3mZjR03QnSEs14+ek79XjByXbNlaOyWsmkqpoKWWA==
+	t=1796385416;
+	b=nPuo0BacfU+GpxMznOAlBiJqhsRRqURt2LZ9UcANlwi+xqANwFENUySBo2siAWd+phXl
+	 DSv5Ec5FmlMqInW7CVVgUFehZoBzGUC5n4/ze8rtdl4OvTahhRjvIYDIOU0JRz3++KIWv
+	 afrKOKfFzT7qRGoxv6DvWWyv49Ce0F8Ghi1ETP6przwgMGYR5S8F+29xlQlTLSkB29oz8
+	 ObOTrMuaklp07fMq7YuuVxR2NQPz03SRCAMDpLPzQZ042V8Pryl+6E3cyB/RaC6XsxZXe
+	 PQ2pn6AYldqJogfoCvypq53crYlNiTrHG63Jn0st5FXK2A43u2JO1YD6SoZm70m3h3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6/2lMXzGpq4yRpVC/o34MyYaUi6Z8lXuBcipw0tPvcw=;
-	b=hoC5WJmiZyOvNb9os3b/Bxq8B5m3MG23bL5Qtt3zEO/AHhFV4MgMY0uQJE5aTmzpa79W
-	 WPOWfkbdruys7JQDeslvJMBdeBDJZ9OzdtHVTf2H5LlazDF5tjaU77s2nl5EweWF7eedc
-	 1v3QJJAZpeRgfQXchif4hCfPUKo6Js68xtOeqPaK9CYC6MjR3kIsKCvLX94yDPrIBrJVc
-	 wzFNYuGyqwxFW8Ie/qPtq6l1x+44zu8tG0KDDrT0sc2phH+M2yR26jZui0pDUC1eTu0fZ
-	 VXoZj42/hSYmosdRYSDlpini8sG67ZKe6YQ7RmSjDjWDhW6nGEUqVZ7jkH23gh2HJEw==
+	bh=Ny3oi2ZXkfzuTXjPaD1mT4nBMla4R5KBeSRSBvNKYvs=;
+	b=LlRLDGQuaFCh5gazaht2sFmeBZu2GDT5kpcZvQV6NLpIJOfqVvPiqgRI6U6rHd8nGwMs
+	 ncIhsS4AdMhB8Np4ixlQhQQjmwrNz9jM6kW+YAFTcg9az/11DxjR2hckdZna5H/H3bzPv
+	 YoBJbM6yiDpXelPplGn9+MPntkK8Ku3w9qkhGsKTztSOJqdoHem1pY/O3/38RjNNyYmYT
+	 XSvhnfJtNMHllR1285jFkO0aCBAloo+t/vpM+cwkkBZSfjg9oL1oscl+iGzM1IsRGLLIw
+	 0P97Y+4UWqt6DBgc7QHyWqAspgDGUkxH7Lo2mfG8MdnLnJOEUzOu0gKLnYGIyuJnsvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kk6NYxQt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FcjiuPje;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6A1606A322;
-	Fri,  4 Dec 2026 11:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56438606A322;
+	Fri,  4 Dec 2026 11:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kk6NYxQt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 266571F00897;
-	Fri,  4 Dec 2026 11:56:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FcjiuPje
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DD01F00897;
+	Fri,  4 Dec 2026 11:56:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385413;
-	bh=6/2lMXzGpq4yRpVC/o34MyYaUi6Z8lXuBcipw0tPvcw=;
+	s=korg; t=1796385415;
+	bh=Ny3oi2ZXkfzuTXjPaD1mT4nBMla4R5KBeSRSBvNKYvs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kk6NYxQtSHHk4sqam2Nrxoktr70er8pctHj/nQOhOe0tOAlu0CrQqFMDEJDxIahZl
-	 rkjBG0wcYmmc0xMHuthngsObWPDqudm9hRihSwxK9aExJ1hg04bZu6rZenj51IsZDG
-	 cGaxPgNQ+pw3uTFAP57kdzCj8LKoFHalp0j6GH2E=
+	b=FcjiuPje75JnuVcYMuGXZQGJa7YYqxLxnuH7M/sU7Sb/WvBQL5aCXw21AFRN7T/7w
+	 KtXDAPLd7q2v09RCD4uILmAtLOZcG9IYi+qeZoyFEgOR09QV/H0C4PEotmRT+wO9v4
+	 jVm4MZEwHcCKwAJiOdKobw1SnK5i4+ifZaxVSqZI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Davidlohr Bueso <dave@stgolabs.net>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jiabin Deng <dengjiabin2023@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 0506/1167] mctp: accept MSG_CMSG_COMPAT in recvmsg
-Date: Fri,  4 Dec 2026 18:58:53 +0900
-Message-ID: <20261204100715.241754045@linuxfoundation.org>
+Subject: [PATCH 6.6 0507/1167] net/mlx5e: SHAMPO, Disable end padding when relaxed ordering is supported
+Date: Fri,  4 Dec 2026 18:58:54 +0900
+Message-ID: <20261204100715.270294148@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,35 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Davidlohr Bueso <dave@stgolabs.net>
+From: Jiabin Deng <dengjiabin2023@gmail.com>
 
-commit 350e1d0d3b386fcc0cff2d37aa920fab4800bf72 upstream.
+commit 68c183619f24982a635930697bf8e148f2d78f71 upstream.
 
-32-bit userspace running on a 64-bit kernel is unable to receive MCTP
-messages on an AF_MCTP socket, even though sending succeeds. There is
-nothing for MCTP to do with it beyond not rejecting it, as af_packet,
-af_key and can/isotp already do, for example.
+When SHAMPO and relaxed ordering writes are enabled, aligned RQ end
+padding can corrupt received TCP data. Due to reordering, alignment
+padding written at the end of one packet can overwrite data from the
+next packet.
 
-Fixes: 833ef3b91de6 ("mctp: Populate socket implementation")
+The current RQ end padding selection avoids alignment padding for LRO,
+but not for SHAMPO. Extend the condition to SHAMPO to prevent this
+corruption.
+
+The issue was observed in a two-host test using a BlueField-3 NIC and
+an NVIDIA H20 GPU. In the original test with MTU 1500, 354 of 400
+transfers contained corrupted data before the fix. After applying this
+change, all 400 transfers across eight message sizes from 32 KiB to
+4 MiB, with 50 transfers per size, completed successfully, with no
+incorrect bytes or corrupted intervals.
+
+Fixes: e5ca8fb08ab2 ("net/mlx5e: Add control path for SHAMPO feature")
+Closes: https://lore.kernel.org/r/CAFxp=AY2cVRQrZvB9WNnigbsobuw11NMG-cagHx0_V+ur2ToFw@mail.gmail.com
+Link: https://lore.kernel.org/r/atZKOtjrb9HKSNHF@dtatulea-c5.nvidia.com
+Suggested-by: Dragos Tatulea <dtatulea@nvidia.com>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
-Link: https://patch.msgid.link/20261105160704.2546031-1-dave@stgolabs.net
+Signed-off-by: Jiabin Deng <dengjiabin2023@gmail.com>
+Link: https://patch.msgid.link/20261110035723.26587-1-dengjiabin2023@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mctp/af_mctp.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en/params.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/net/mctp/af_mctp.c
-+++ b/net/mctp/af_mctp.c
-@@ -212,7 +212,7 @@ static int mctp_recvmsg(struct socket *s
- 	u8 type;
- 	int rc;
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
+@@ -941,10 +941,11 @@ static void mlx5e_build_rx_cq_param(stru
  
--	if (flags & ~(MSG_DONTWAIT | MSG_TRUNC | MSG_PEEK))
-+	if (flags & ~(MSG_DONTWAIT | MSG_TRUNC | MSG_PEEK | MSG_CMSG_COMPAT))
- 		return -EOPNOTSUPP;
+ static u8 rq_end_pad_mode(struct mlx5_core_dev *mdev, struct mlx5e_params *params)
+ {
+-	bool lro_en = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO;
++	bool no_pad = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO ||
++		      params->packet_merge.type == MLX5E_PACKET_MERGE_SHAMPO;
+ 	bool ro = MLX5_CAP_GEN(mdev, relaxed_ordering_write);
  
- 	skb = skb_recv_datagram(sk, flags, &rc);
+-	return ro && lro_en ?
++	return ro && no_pad ?
+ 		MLX5_WQ_END_PAD_MODE_NONE : MLX5_WQ_END_PAD_MODE_ALIGN;
+ }
+ 
 
 
