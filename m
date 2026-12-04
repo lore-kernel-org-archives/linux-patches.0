@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382951;
-	b=ShSsdBkca9cQqEAZ0A1gxsaJTwl7kFzGMMhrLuaHBtiRHdETFU5u2o1AAlYqCa4XRTbT
-	 e/TqPSllj0prglIhhkfVhluBJswTQrAPXeuIZFBHZ9ENfQKra/r1vv+jymdGGrXwDd2Q5
-	 hDdGIYmArC2bkx+TmfBq4TqJjAbrM3nDmnVT9YPn40cxRryB1/G40r2LqOgC+rWKqxt0d
-	 EFNLmxPuHBH/by6en9C1WK5oHZeU7z/kXMKhUx+bipNlLS5ZJoObwasjNa/iQe+n7InSO
-	 /vGIL0BNE7GA9beFVCsvhxgJQOnY9FhxUdNbnKGom/nxxx8GQm0zTkJxiSJbCdCUgIw==
+	t=1796382954;
+	b=YF9lspl0WsKhH9dPMZ8Zh5/jti9PpfrUkgb2s50LWjpz2vVbzk96fRZp9MLnqYWOg6iX
+	 iKCEVmvcG3Aoj4ut9wh1qLmieZoDF5NRthGR7yvP6q9GHPd7Ak/SsAaD3CYX3qiGdEtRj
+	 IQAmPKJ1sEqJm38aNPZw0ejqjMrYD4MdoKKQtceNSXTBIZrnnVcjNS8UZ1XBWl5z5QX9A
+	 UqE5qp55e4VPaszicv42rjLmqQYdgOGScf25y2WgLKQJ8xkTI6dAgjTi7Poot4ZqxmzE9
+	 9zxCn11SP5Un4KecClFxHDKJlcikORJ0jVXrlU7HXednhTi+l8Xsqc3JJjop/X1pFfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382954;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r6vGOJ1fE5nMmaUG4O09J23py/ZffoulP2J0l7N4F/I=;
-	b=tqN1sPs+jRPXWyviPd6I4kZj1VJzoXcKFjlNL8WdyEuED9pJO78/9zXtcQTXc/TqIXic
-	 F3qGG76aXS0z3x6R+W609A25acnbzjDcJKej3fqsWew2J1rsYnpT17ucUGxMP/cV0cUdI
-	 3hIWt3AVIPQNw524OsNg9r8SrrvvpeKUk4uB2AG/WNStCnjm7aKEfH3bL0as1fjJdN4qv
-	 AoBa+0eMELrWWGVX2JeVgEBiQpUFVurW/ZLAWVjri/kUzEdYxYlpLX6/6A0IdOdRuvVXL
-	 PRBk6os5Bd8n1ifNq8VzENUkn7Xdc6EbX9vlFqgn9RXFYWgoWa37OJvYKV3JsxMg28Q==
+	bh=auR7DLOl8BAneCkhljaBB574nXJBv2xEz+ERwmERYuM=;
+	b=ohXlK6LjPRcE5/BtE8tfEwp9ENQ5rTAUdIitM8K9YvE720tieIOdZH7caCtB4tLUXdPT
+	 Yi82bmyryqedxNI13xrDuzZuPPAAyIoHFyt9ox1U9lu8b2YTGYefLhC9MOV8lSqE7qRt4
+	 gGtWi6ervO6q9fc5WElchlT+7IrR8BgnFI+sH+VI7YwzH+mJQm1GwP22m2Imo0+sxTWiK
+	 FZgvzP/A30dYp6SyK5DhRtZIecZtLNWL5YsnrBy6jFM3gyTFITlXVORbd9H5EPgc7sLBp
+	 SNB5rB+31CRHbCPhTjKcFOvLmSmDnhHFQ17NZF/wEyGwgbvHsVcuIn+ztR/o2UKVn3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iE5cOuxh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZWsL37nX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BB7606A339;
-	Fri,  4 Dec 2026 11:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13462606A333;
+	Fri,  4 Dec 2026 11:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iE5cOuxh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DD661F000C2;
-	Fri,  4 Dec 2026 11:15:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZWsL37nX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75CD31F00935;
+	Fri,  4 Dec 2026 11:15:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382951;
-	bh=r6vGOJ1fE5nMmaUG4O09J23py/ZffoulP2J0l7N4F/I=;
+	s=korg; t=1796382953;
+	bh=auR7DLOl8BAneCkhljaBB574nXJBv2xEz+ERwmERYuM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iE5cOuxhZRh/oejJmYnmUe2Yr8Pd3chOQf/LdamZe6XFPr6PSBXms0Xefiqzi4s5N
-	 bmOTehC4KK12W5AzHsV3lJijMhTObv2NI8Kz1BKxUSnToiKqAzaQQkASE4Rpypf/sm
-	 A6n0vvqXIJB0pIZA3/JRvcVk4YsupO7Y8paURx7A=
+	b=ZWsL37nXtdJHpQnxVNNaTgGMSs8N+KUYhk5/kER0EHVbL12Pi+z7+wD5vGENYtuGh
+	 9Sa1Ne6regOrgQpwK+d0gXAOkgBrdZienYNTys/iWY0c74RHgXb9dH5BT8LE4CyP6A
+	 6Bkc2f2nwOovXKtU8d9PfdI/ZWnaw0seMSpmYJxc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Umang Pokhriyal <umangpokhriyall@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
 	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Tal Zussman <tz2294@columbia.edu>,
 	Peter Xu <peterx@redhat.com>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 662/703] userfaultfd: validate the whole range before changing write protection
-Date: Fri,  4 Dec 2026 19:09:21 +0900
-Message-ID: <20261204100645.395877383@linuxfoundation.org>
+Subject: [PATCH 6.18 663/703] userfaultfd: clear uffd state in child PTEs if uffd is released during fork
+Date: Fri,  4 Dec 2026 19:09:22 +0900
+Message-ID: <20261204100645.424330165@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -76,79 +71,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Umang Pokhriyal <umangpokhriyall@gmail.com>
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 
-[ Upstream commit 28ae0385b638f095109d282b927ac1a51f75c530 ]
+[ Upstream commit 111894c595a078d8481db34f3355e8531990668e ]
 
-mwriteprotect_range() checks each VMA as it walks the range.  When a later
-VMA is not registered for write protection, or is a hugetlb VMA the range
-is not aligned to, the call fails after the earlier VMAs were already
-changed.  When unprotecting, userfaultfd_writeprotect() then skips
-wake_userfault(), so threads blocked on those pages are not woken although
-the pages are writable again.
+With UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the
+child process, the child VMAs are registered with the new context, and
+uffd protection state from the parent PTEs is copied into the child.
 
-An unprivileged process can trigger this with a range that spans an
-unregistered VMA.  It hasn't been seen in practice; it was found while
-reviewing the userfaultfd range ioctls with an LLM.
+If the parent's userfaultfd is released before the fork event is read,
+userfaultfd_release_new() resets the VMA flags but keeps uffd state in the
+child PTEs.
 
-Validate the whole range first, as mrwprotect_range() already does.
+This leaves the child's VMAs in an inconsistent state: they are not
+registered with userfaultfd but their mappings carry uffd protection
+state.
 
-Link: https://lore.kernel.org/20261104093457.152245-1-umangpokhriyall@gmail.com
-Fixes: a1b92a3f1498 ("mm/userfaultfd: support WP on multiple VMAs")
-Signed-off-by: Umang Pokhriyal <umangpokhriyall@gmail.com>
+If the child registers the range with userfaultfd again, the stale state
+turns into protection the child never asked for.
+
+When a write fault makes such a PTE writable without copying the page, the
+uffd bit remains set and page_table_check_pte_flags() warns about it.
+
+Split resolving of the uffd PTE state out of userfaultfd_clear_vma() and
+call it from userfaultfd_release_new() before resetting the VMA.
+
+Link: https://lore.kernel.org/20261031-uffd-prot-bits-fork-event-v2-1-c448e57df417@kernel.org
+Fixes: f369b07c8614 ("mm/uffd: reset write protection when unregister with wp-mode")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Tested-by: Tal Zussman <tz2294@columbia.edu>
 Cc: Peter Xu <peterx@redhat.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>
-[ sashal: Adapted to the older tree by using is_vm_hugetlb_page() instead of vma_is_hugetlb() and dropping the static qualifier from the mwriteprotect_range() hunk context. ]
+[ sashal: Replaced the RWP-based PTE reset in the new helper with this tree's WP-only uffd_wp_range() reset, since RWP helpers and flags don't exist here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/userfaultfd.c |   21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ mm/userfaultfd.c |   20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
 --- a/mm/userfaultfd.c
 +++ b/mm/userfaultfd.c
-@@ -961,21 +961,26 @@ int mwriteprotect_range(struct userfault
- 	if (atomic_read(&ctx->mmap_changing))
- 		goto out_unlock;
+@@ -1994,6 +1994,18 @@ void userfaultfd_reset_ctx(struct vm_are
+ 	userfaultfd_set_ctx(vma, NULL, 0);
+ }
  
-+	/*
-+	 * Validate every spanned VMA before changing any of them, so an
-+	 * invalid range is rejected without changing part of it.
-+	 */
- 	err = -ENOENT;
- 	for_each_vma_range(vmi, dst_vma, end) {
--
--		if (!userfaultfd_wp(dst_vma)) {
--			err = -ENOENT;
--			break;
--		}
-+		if (!userfaultfd_wp(dst_vma))
-+			goto out_unlock;
++/*
++ * Clear uffd state from a WP range. Call this before dropping the
++ * registration, as it needs the VMA flags to know what to resolve.
++ */
++static void userfaultfd_clear_ptes(struct vm_area_struct *vma,
++		unsigned long start, unsigned long end)
++{
++	/* Reset ptes for the whole vma range if wr-protected */
++	if (userfaultfd_wp(vma))
++		uffd_wp_range(vma, start, end - start, false);
++}
++
+ struct vm_area_struct *userfaultfd_clear_vma(struct vma_iterator *vmi,
+ 					     struct vm_area_struct *prev,
+ 					     struct vm_area_struct *vma,
+@@ -2010,9 +2022,7 @@ struct vm_area_struct *userfaultfd_clear
+ 	if (start == vma->vm_start && end == vma->vm_end)
+ 		give_up_on_oom = true;
  
- 		if (is_vm_hugetlb_page(dst_vma)) {
--			err = -EINVAL;
- 			page_mask = vma_kernel_pagesize(dst_vma) - 1;
--			if ((start & page_mask) || (len & page_mask))
--				break;
-+			if ((start & page_mask) || (len & page_mask)) {
-+				err = -EINVAL;
-+				goto out_unlock;
-+			}
- 		}
-+	}
+-	/* Reset ptes for the whole vma range if wr-protected */
+-	if (userfaultfd_wp(vma))
+-		uffd_wp_range(vma, start, end - start, false);
++	userfaultfd_clear_ptes(vma, start, end);
  
-+	vma_iter_set(&vmi, start);
-+	for_each_vma_range(vmi, dst_vma, end) {
- 		_start = max(dst_vma->vm_start, start);
- 		_end = min(dst_vma->vm_end, end);
- 
+ 	ret = vma_modify_flags_uffd(vmi, prev, vma, start, end,
+ 				    vma->vm_flags & ~__VM_UFFD_FLAGS,
+@@ -2111,8 +2121,10 @@ void userfaultfd_release_new(struct user
+ 	/* the various vma->vm_userfaultfd_ctx still points to it */
+ 	mmap_write_lock(mm);
+ 	for_each_vma(vmi, vma) {
+-		if (vma->vm_userfaultfd_ctx.ctx == ctx)
++		if (vma->vm_userfaultfd_ctx.ctx == ctx) {
++			userfaultfd_clear_ptes(vma, vma->vm_start, vma->vm_end);
+ 			userfaultfd_reset_ctx(vma);
++		}
+ 	}
+ 	mmap_write_unlock(mm);
+ }
 
 
