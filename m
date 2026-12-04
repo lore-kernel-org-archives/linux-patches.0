@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388468;
-	b=LsuEhR6IpIhQSEO7j/3+m+DAS8in/B7p9HnaAjqwqGcd5sCvvjjnObxgOimSsELWxl/O
-	 UuQZm45H+IZujeFTC/6qdGW/V3GPEm3PRe1Pr0CdtU7oyCgtU6oPqzV0VXZ40Igr27KYj
-	 OBskUcnNevEzGHoWogDD3a3MtlB5I0X/6/JEvPT6hfwiLSQP1Ihqmqhpe1/qqYTSlumUM
-	 75hZ6DDPyAeq7RacTTT59vNE5ZsaNoH2t67u+vPik66/jJMR9rzqiHbZ+ryzPPcyW+wF9
-	 eiwaGmKUWlnUoPIlWFSan+e2Hin7gxJnaQilWIsgLj39cdGVehJs1hXezeK5yVMcA2w==
+	t=1796388471;
+	b=SO82mkoG84+i6GkcYhZ3eUumYBFpQmZZ5R2V+UbMeR491VufbEOFNUENImf4Y14lkCDR
+	 HLafYSu4CNkfJVF1LPQ1Bm2Ko75QtgdeTEmOt3CrimfacGEJYzN0s3bUgUUmaeEOLvuCn
+	 7NsopcpW6klgAmVq48d3avrxCAW2nzrG67At50yhjZJdA6gQgqzNWoMk9d+7/X2JaqeQh
+	 78yVfmeQeDD9CxHpj7Cqd03Rub92BWQ4om4S5pVomYAWPoZlJXJfQ8Al/qO81k3+0It1H
+	 T7d82h4pD8ohIMmiCKQ9mMr5Ti+46KpouGP4WHqHAo7mPpImH5QDA/SsalRGEafsM5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H8Ulc5+HfmbxuBkGOnMK6o/TtqFbBXvkM/KXjg22Gd8=;
-	b=kFJrxjwpGJbfVTgcDcikAG6aMgtyzrX4EtMl/5dk+1TsyIUtZo2YjtFBVs2XUqTEZx/T
-	 qBTEWYMpweLq3GwbTJgqmjkxN4VUut41Lt6j6CBo+pLknffCSaBMHubt2v8OCKYt+7ZEl
-	 UtUldyNhkqyOvKrDpLNRBh4ABKP2KUnCxvE2evzP1uzlg7Gx2jOsKAxFbenI1OcCUP7QP
-	 Vf3YYjTpkOSf9e1G8JAJWj5uDD2R2LdPWHy8ro9ayF7NzbKZhNlU4y/sQqr/3X+N+ZHJO
-	 ekx0RpYvbCtRFHHg95bH/JCCVRnmatB8OOojyWrhLsQ4WHfMYYZLq7LUtxle+5vaSAw==
+	bh=6r8n1EZGOb8WuGx3UzmwBYFBU594Dg7kh75u4CsRxv4=;
+	b=tjhEXDQV5PkSJ4dGyNSSzDvT5pLzXW9fIX91VjPd42wBtDkymMbykKspGMl0jwa8SA+I
+	 KqD8wvmp/4/HRVJvLUUOeQNu7mWqpWi/l6KzKw0g08fsfouNFjcA5/wpHNZwYwNgg7d4c
+	 sF7s7Jyh38qiQTvZndxw7zwLQQ5kpCGxcWoLVtJz/X3A7OddMwzrxltnulvnZpxnylr2m
+	 24UG7C362SExhB4DDgnAviv/z53fCUmXlEs/AbacPHVm/72jOiMprrea+zS+ItDNxFiKO
+	 U5Y1VURJDotOQ9s2hHFc+S2AFUQGKAijP1kl5W2cC5c2S0BXwvUHsNXVH/aqSsJgOWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=idn9jy9N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EuuBhLH0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9040E606A322;
-	Fri,  4 Dec 2026 12:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E402E606A32C;
+	Fri,  4 Dec 2026 12:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=idn9jy9N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0021F000C2;
-	Fri,  4 Dec 2026 12:47:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EuuBhLH0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499AA1F000C2;
+	Fri,  4 Dec 2026 12:47:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388468;
-	bh=H8Ulc5+HfmbxuBkGOnMK6o/TtqFbBXvkM/KXjg22Gd8=;
+	s=korg; t=1796388470;
+	bh=6r8n1EZGOb8WuGx3UzmwBYFBU594Dg7kh75u4CsRxv4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=idn9jy9NBfsBmgepEV4TMU9oXbS+qK69hqMqntWwUm60MdKPdfOohbuh1OFVAIlaL
-	 kVSJb/WTVWyEqGksNuKB8tVvbMeNj7zTlPzHM/CB7FRx/m1lzzgYRQl/luZga0EsIa
-	 4uxaAw6A1v5GB8BFpOXoqgDnE15xRQAnLhEfaugA=
+	b=EuuBhLH01ISxavElFKDG6N0PUOH7XU3GxVgPGffuvNSjXEblzy7a8M98uDsvDkgYU
+	 vhJclJao5Dz3hmA3Vti8i2KSxqAs8G6twcNR8mKXGl1fdDHUfRYl6wUoygLCgjowL2
+	 4lEnJ2oy8DiBibVC0EpFNJUtnCeNKt+v68kJ4D74=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.1 0585/1059] iio: hid-sensors: fix a division by zero
-Date: Fri,  4 Dec 2026 19:01:56 +0900
-Message-ID: <20261204100659.306242126@linuxfoundation.org>
+	Guangshuo Li <lgs201920130244@gmail.com>
+Subject: [PATCH 6.1 0586/1059] misc: bcm-vk: fix DMA allocation memory leak
+Date: Fri,  4 Dec 2026 19:01:57 +0900
+Message-ID: <20261204100659.330402710@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,44 +66,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Guangshuo Li <lgs201920130244@gmail.com>
 
-commit fd4c92bbd3a64556e81042ff8d30545b15a3b93a upstream.
+commit a36b3db60466d44eefcc5c252ce927c043429922 upstream.
 
-convert_to_vtf_format() divides the micro part of a value by
-10^(6 + exp).  The unit exponent of a HID field is a nibble and goes
-down to -8.  For -7 and -8 the argument of int_pow() is negative, which
-the unsigned parameter turns into a huge power of ten: 0 modulo 2^64.
-The division by it is a divide error.  The exponent comes from the report
-descriptor of the sensor hub, the value from a write to the hysteresis
-attribute of the IIO device.
+bcm_vk_dma_alloc() leaks dma->pages and pinned user-page references
+when page pinning or coherent SG allocation fails. DMA mapping
+failures can also leave the SG list and earlier mappings unreleased,
+as bcm_vk_sg_alloc() skips the partially initialized slot.
 
-Multiply by 10^(-exp - 6) in these two cases.
+This issue was found by our static analysis tool under development.
 
-Fixes: 73c6768b710a ("iio: hid-sensors: Common attribute and trigger")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Fixes: 111d746bb476 ("misc: bcm-vk: add VK messaging support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+Link: https://patch.msgid.link/20261027150921.137189-1-lgs201920130244@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/common/hid-sensors/hid-sensor-attributes.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/misc/bcm-vk/bcm_vk_sg.c |   43 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 7 deletions(-)
 
---- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-+++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-@@ -137,7 +137,10 @@ static u32 convert_to_vtf_format(int siz
- 	if (val1 < 0 || val2 < 0)
- 		sign = -1;
- 	exp = hid_sensor_convert_exponent(exp);
--	if (exp < 0) {
-+	if (exp < -6) {
-+		value = abs(val1) * int_pow(10, -exp);
-+		value += abs(val2) * int_pow(10, -exp - 6);
-+	} else if (exp < 0) {
- 		divisor = int_pow(10, 6 + exp);
- 		value = abs(val1) * int_pow(10, -exp);
- 		value += abs(val2) / divisor;
+--- a/drivers/misc/bcm-vk/bcm_vk_sg.c
++++ b/drivers/misc/bcm-vk/bcm_vk_sg.c
+@@ -80,7 +80,8 @@ static int bcm_vk_dma_alloc(struct devic
+ 		dma->nr_pages = (err >= 0) ? err : 0;
+ 		dev_err(dev, "get_user_pages_fast, err=%d [%d]\n",
+ 			err, dma->nr_pages);
+-		return err < 0 ? err : -EINVAL;
++		err = err < 0 ? err : -EINVAL;
++		goto err_pages;
+ 	}
+ 
+ 	/* Max size of sg list is 1 per mapped page + fields at start */
+@@ -92,8 +93,10 @@ static int bcm_vk_dma_alloc(struct devic
+ 					 dma->sglen,
+ 					 &dma->handle,
+ 					 GFP_KERNEL);
+-	if (!dma->sglist)
+-		return -ENOMEM;
++	if (!dma->sglist) {
++		err = -ENOMEM;
++		goto err_pages;
++	}
+ 
+ 	dma->sglist[SGLIST_NUM_SG] = 0;
+ 	dma->sglist[SGLIST_TOTALSIZE] = vkdata->size;
+@@ -110,8 +113,8 @@ static int bcm_vk_dma_alloc(struct devic
+ 			       dma->direction);
+ 	transfer_size = size;
+ 	if (unlikely(dma_mapping_error(dev, sg_addr))) {
+-		__free_page(dma->pages[0]);
+-		return -EIO;
++		err = -EIO;
++		goto err_sglist;
+ 	}
+ 
+ 	for (i = 1; i < dma->nr_pages; i++) {
+@@ -123,8 +126,8 @@ static int bcm_vk_dma_alloc(struct devic
+ 				    size,
+ 				    dma->direction);
+ 		if (unlikely(dma_mapping_error(dev, addr))) {
+-			__free_page(dma->pages[i]);
+-			return -EIO;
++			err = -EIO;
++			goto err_unmap;
+ 		}
+ 
+ 		/*
+@@ -169,6 +172,32 @@ static int bcm_vk_dma_alloc(struct devic
+ #endif
+ 
+ 	return 0;
++
++err_unmap:
++	/*
++	 * Unmap completed SG entries and the in-progress DMA range,
++	 * which has not been written to the SG list yet.
++	 */
++	sgdata = (struct _vk_data *)&dma->sglist[SGLIST_VKDATA_START];
++	for (i = 0; i < dma->sglist[SGLIST_NUM_SG]; i++) {
++		size = sgdata[i].size;
++		addr = get_unaligned(&sgdata[i].address);
++		dma_unmap_page(dev, addr, size, dma->direction);
++	}
++	dma_unmap_page(dev, sg_addr, transfer_size, dma->direction);
++
++err_sglist:
++	dma_free_coherent(dev, dma->sglen, dma->sglist, dma->handle);
++
++err_pages:
++	for (i = 0; i < dma->nr_pages; i++)
++		put_page(dma->pages[i]);
++	kfree(dma->pages);
++	dma->pages = NULL;
++	dma->sglist = NULL;
++	dma->sglen = 0;
++	dma->nr_pages = 0;
++	return err;
+ }
+ 
+ int bcm_vk_sg_alloc(struct device *dev,
 
 
