@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388227;
-	b=2A2QhcsPk0ovfwx19ONHKuyXGqFpVS3z01av/xiYXCHxnDo0fH/adQZ6S9nCSq5Xi0Oe
-	 r03GH4f4+Q/AM5AYGPSCE+DO4Ko0qAAkvbENx6SkjjQ+EeKFntpZtH+vCibl47DkzUV3X
-	 8LsOb9dk7IADllcn5g3n0DFfEZGkIpjv/sUE4NlS8aKoAjBpjwy/o8xTk5zpMODIZV0EV
-	 vkjS90Yg13G2CPyqX+PxQYABY5qAwY4nKJR7a4M8kdwrUD71axKK+PMEnxFn/RptP3Ufu
-	 EauwywycZqukwWOQbMtdrdtTEFYnKio4bLjBDVOzQf/luUAT9QSvK79MsWQB5kar5ow==
+	t=1796388229;
+	b=EnqA5ztnEwTMKwcp2P/9KKgLY1QCZFtnja8ibFX6kAwWk/NoHt0Brm5EG0hQgBUrR8H8
+	 F4T+eVZjJa6bJFG+PsM2VoVzhi1kh6lnIKO+4n8VAntPrXq3U9t7UIlYrhmuMtxGOf4rs
+	 A8rYphyqKEZUhL1fZAHaJ2m0eI6mEIpapkWehr8koIMB6YOLxEKlDsYILaxu6l5qBmm7/
+	 rY6t8ZQrChY1hrSy7tMbBsdoVf/N6eAx/aDx2L3kSlbjwwtbzh2Q558bgiKqYB9b2tuEQ
+	 PERGQ6Z2BBL1e4CIMvterAEBNPceJy6cIjSXb3Uwe3cnD1iaQpJDC7X5KkoE8v6LLVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gCDvkku5yy55snRJrth7fToqDoZEh+GQe2g9fcMgsek=;
-	b=uwnBVFwjZKlIunv090lMBnDk+o7sn7oA4I51qkNqypQCMX/qEo7HVkhgsNwHJAJWLXIl
-	 yzkwy9SNzOZixGcQVOyiYmGELeofv2QEMC915Cjv9lZ8YB9c4ZpJBQvdrev/uXeF94GRN
-	 jKqrAsA4Oa8IwIZ0VN1unKZXr8Ien7TkYuw+rXnXRFT/+xPxsh3JJXnW3eCKhmhJtzSFo
-	 wjh24m7WrrSiQYrVotGtHor0u2BYUiIrbEck0u39aHOpzszlboY6BwUl4UGtbsjA34UNs
-	 YocQmO7l9x6MqFCFyJq12avAHWqRnCxmYBOv+Zxcs27uX3gQt78DTHktWoquPrVFYJA==
+	bh=jHVjYYip/Lnovq0zPXYzGmQMstR4jV94XUDY56lO3w0=;
+	b=patLJ6gyTdXsSaqRJ+X0I1lu4BGJ8frN4XqpV/yRS/ViOs8wZAvr2tXI2P3Vb4QpiiQl
+	 cZTgQdo/3XoxhvqURJKCjVaPbfQKJCBZ/WKguQrDvpzsiPgEpbLdwxC0w3Kqifls/VWkI
+	 Mj+vCyjE0eiCUcg/bLZ5ga/EgnK3h4HE8U0AhrQi287zfyMRM7/kqJrmDgM4SNm5PsKBj
+	 Qr+WzfAyKCIlpRm4X8AMQsCLQB66VLapjXnAezF16WoICCONs63m4qzJPpa4HvK8z036m
+	 l8omz7qc57nf2mKWpviBJvEvxCJpiZSY66n/7/O/Sf/i0amYFZDDTRjJanjB8jWPVjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgthl5UE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hd56fTvS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C545606A322;
-	Fri,  4 Dec 2026 12:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D56606A322;
+	Fri,  4 Dec 2026 12:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgthl5UE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E766F1F000CE;
-	Fri,  4 Dec 2026 12:43:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hd56fTvS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B4EF1F000C2;
+	Fri,  4 Dec 2026 12:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388227;
-	bh=gCDvkku5yy55snRJrth7fToqDoZEh+GQe2g9fcMgsek=;
+	s=korg; t=1796388229;
+	bh=jHVjYYip/Lnovq0zPXYzGmQMstR4jV94XUDY56lO3w0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dgthl5UEAoh1MDhF9iZDolfDcyuxaFqRhpu9oj/hSggokpIL+kcrn20tK1S7Wwoe9
-	 elIBTDjm8F4b/fbVGCpk92fBKMrDKdAQA+MIh3T1YQXbdmXbNYHD+W2ByAPaciu1oj
-	 0sLTN8AB17bXvqAQQYl1exV5T3uHPkbPJUl5RmwM=
+	b=hd56fTvSCS4m8Y5vqevtgeOHxuEhSO7SvE2hdzYuSNrtnWYyYOBc/666wpaFGP7+8
+	 oUXbotQT6r65eOdi6uJeVGAtW35koO1VtY8lWk5BcYG2dZrPgQP2yUSlrdqEcqaHUY
+	 g9WmOGQwMYbd5Iip0ax1RWrG/yzi8ypzZFlKpV94=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0496/1059] mptcp: reject DATA_ACKs against a reversed send interval
-Date: Fri,  4 Dec 2026 19:00:27 +0900
-Message-ID: <20261204100657.085909513@linuxfoundation.org>
+	Stanislav Aleksandrov <lightofmysoul@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.1 0532/1059] hwmon: (max31760) Leave standby mode at probe
+Date: Fri,  4 Dec 2026 19:01:03 +0900
+Message-ID: <20261204100657.995292594@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,71 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 
-commit d75e5cd72995ec2fa77ec77a593cea28e2490ff1 upstream.
+commit 95bddc5252a4c0a2ed9d62e7e53a3461265d9603 upstream.
 
-ack_update_msk() samples snd_nxt before taking the data lock, but reads
-snd_una after taking it. Concurrent transmission and ACK processing can
-therefore leave the sampled upper bound behind snd_una. Active-open
-completion also exposes a reversed interval when it initializes snd_una
-to IDSN + 1 while the socket-owned state synchronization is deferred.
+The driver never clears the standby bit (CR2_STBY) during probe.
+While max31760_resume() clears this bit on resume, probe only
+configured CR2_ALERTS.
 
-A peer-supplied 64-bit Data ACK half a sequence space away can pass both
-wraparound comparisons against such an interval. The resulting snd_una
-can make __mptcp_retrans() inflate a fragment's already_sent field. Later
-ACKs can then underflow data_len and cause out-of-bounds page fragments
-to be passed to TCP.
+If the chip was left in standby (for example, by boot firmware or a
+previously running OS before a warm reboot), it remains in standby:
+temperature sensing, fan speed counting, and PWM output are halted.
+This occurs on the Samsung Galaxy XR, where the bootloader places the
+chip in standby during boot.
 
-Read snd_nxt after acquiring the data lock and reject reversed intervals
-before checking the received Data ACK. This keeps the interval shorter
-than half the sequence space, so the existing upper-bound check cannot
-accept an advance beyond snd_nxt. Preserve the existing handling of old
-ACKs and keep the transmit fields under their existing socket locking.
+Clear CR2_STBY alongside setting CR2_ALERTS in probe.
 
+Fixes: 38b04ad02d0d ("drivers: hwmon: Add max31760 fan speed controller driver")
 Cc: stable@vger.kernel.org
-Fixes: 7439d687b79c ("mptcp: avoid a few atomic ops in the rx path")
-Fixes: 3f83d8a77eee ("mptcp: fix more tx path fields initialization")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261104130747.1045741-1-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Link: https://patch.msgid.link/20261108-max31760-fixes-v1-2-a61450463059@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/options.c |   12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/hwmon/max31760.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -1142,9 +1142,9 @@ static void ack_update_msk(struct mptcp_
- 			   struct sock *ssk,
- 			   struct mptcp_options_received *mp_opt)
- {
--	u64 new_wnd_end, new_snd_una, snd_nxt = READ_ONCE(msk->snd_nxt);
-+	u64 new_wnd_end, new_snd_una, old_snd_una;
- 	struct sock *sk = (struct sock *)msk;
--	u64 old_snd_una;
-+	u64 snd_nxt;
+diff --git a/drivers/hwmon/max31760.c b/drivers/hwmon/max31760.c
+index c16066f72c86..ff55f7fc0f1b 100644
+--- a/drivers/hwmon/max31760.c
++++ b/drivers/hwmon/max31760.c
+@@ -533,8 +533,9 @@ static int max31760_probe(struct i2c_client *client)
  
- 	mptcp_data_lock(sk);
+ 	dev_set_drvdata(dev, state);
  
-@@ -1153,10 +1153,14 @@ static void ack_update_msk(struct mptcp_
- 	 * more dangerous than missing an ack
- 	 */
- 	old_snd_una = msk->snd_una;
-+	snd_nxt = READ_ONCE(msk->snd_nxt);
- 	new_snd_una = mptcp_expand_seq(old_snd_una, mp_opt->data_ack, mp_opt->ack64);
+-	/* Set alert output to comparator mode */
+-	ret = regmap_set_bits(state->regmap, REG_CR2, CR2_ALERTS);
++	/* Leave standby mode, set alert output to comparator mode */
++	ret = regmap_update_bits(state->regmap, REG_CR2, CR2_STBY | CR2_ALERTS,
++				 CR2_ALERTS);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "cannot write register\n");
  
--	/* ACK for data not even sent yet? Ignore.*/
--	if (unlikely(after64(new_snd_una, snd_nxt)))
-+	/* The active-open state sync can defer the snd_nxt update. Do not
-+	 * accept an ACK against a reversed interval, or beyond snd_nxt.
-+	 */
-+	if (unlikely(before64(snd_nxt, old_snd_una) ||
-+		     after64(new_snd_una, snd_nxt)))
- 		new_snd_una = old_snd_una;
- 
- 	new_wnd_end = new_snd_una + tcp_sk(ssk)->snd_wnd;
+-- 
+2.56.1
+
 
 
