@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387989;
-	b=jjpIclTe9mDtDABcUoGIUpVesJh+AtHMBCZo1zmvLp7ESBbbkC73/ymueMTFuf7NU4kJ
-	 LF6CD0CETAigqJ/wBKWHAdhFntPgqoNT8M7ndvjjQB3Iie5Sv5OfCk+FFs2iMZLxQ1DN9
-	 Ar3UdYBaixuWUMk2DT8Q78SA2M3U6vfZJ/TOP67ifE5Vg7viCKlpkR0io/RGl07/sPIHr
-	 nt2WoeaNz02NHU3RFpOU6MHjKk6NwZLZhMsWr9hNSGnEhBZji1GahCBX/zhSm9pZVpbyn
-	 KbQqrMLS/iCa1iVsJ7nmciYmr47xtc+EntADjFSz1liPMfpRNcMKNoI1/YEvhWP3rOQ==
+	t=1796387992;
+	b=xa0VmIlGouRGyUUop8LACNfgnjIv0s8rDObMsl/iRnKpyq/xI8CACy3mNR4gB0Uqb70W
+	 5Y90bjhn6KrT2NFkIi/DeeNJwgcy5YN2BbQTPIiSBQkKExxWE1/y/PyIVL3ZniOEFDLhp
+	 B3EtV+xdp2SrRbGiPhPBcJCcZj4GOcqNs16fU5PbZx1CBQV1jmjZHj7DsDPyx68W6rQIF
+	 ezUHdZ4PxZftsIMaEkB1aZ9v2ssr+lFmJEyHL6PkHpuqwDFZeN7rZxNH/59ZXI7D1Qjje
+	 q4mRULNBGIkxDFSS7TxxzQGIl3INR9bhMC8IWtvsEj7E8l6u8sUsVjbyvl1F6CBmXPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387992;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V7FFnZHcEMMnvMgLcg86AxcmMtTaw7AvKZ0XYU1rajs=;
-	b=kth7QL+9srE0YVWgvX6sR8C6MZCFklSpia2KnbvYpKWlIS9dx49Q42LKAeZJ3PCPdaN0
-	 D6qyes9p/ZNNs7UhSId8/6a/B4eSaRJZMpHGVRhD9iK1+ovTBPFC0od1RR7lH18nN4WPL
-	 DM+0uEe0SPVecIlzRLiG3Q0M6AuC6kDyTZmfqjXt9aD9uYFh4E+p5Qzz4P1j9ITTyJ7ZT
-	 L5depgZ3ocDuae3TefPo8QS0HYg0fNmtu8FZTPAt7SWDtcgsurZ3Y/r46vZV7NxnVf5x7
-	 5VHUPi/wrs5hQ1IVtoPgV5dlQWDLIEhDzuDHxwDeafCp+KN5V52NYKqX9xRt1Dzl1RA==
+	bh=CEcQxR1tmvecgvEH/27wkfsShPclRMPr2D+5Ndpwnco=;
+	b=vKh8U2A8oNleNs3nboBTjoxKJOpRwOmPiYnbbGCYjTz9Yc+FUwpPFmWdJvUy+KWdbbkl
+	 38QB6iRhFEcMihhuxbGT9LQ+oj6xVQdx3lSxODXhnZvCA6McWhgUwSPy7D4jdymfHZ4+p
+	 ISDvDPwlPLy2qzdXTG9RbzG7zSmfxNX9UqPIJmFkcSXf4fE1vPHMUfteq5ZsDu//7sA/8
+	 rm3b8NlZcj0SA0G6JCllJ+bPOysV+JQDau02CwZFVIL3k+M/93C2025H6NBUJHbEF1jIv
+	 xuUSrkGv5nrdhSWn5HTLOh4OXhy7I2xKfYNohCVaVA0x0xRg5zaPeApJIwMKF3m5rSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bcFeBsU6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zk3JAhnH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB5B8606A322;
-	Fri,  4 Dec 2026 12:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26655606A32C;
+	Fri,  4 Dec 2026 12:39:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bcFeBsU6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4A611F000C2;
-	Fri,  4 Dec 2026 12:39:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zk3JAhnH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447DB1F000CE;
+	Fri,  4 Dec 2026 12:39:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387989;
-	bh=V7FFnZHcEMMnvMgLcg86AxcmMtTaw7AvKZ0XYU1rajs=;
+	s=korg; t=1796387991;
+	bh=CEcQxR1tmvecgvEH/27wkfsShPclRMPr2D+5Ndpwnco=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bcFeBsU65r840RycSqY51g21z3y3aIQL/0fD+uVRjVCK5YckSc2HCQ8JsHqj6NijN
-	 7uItVLxNXmbVy4SgQrRe796QnDsbIVRb6dH7J7xOc6t5Y7WCGo9lcZGt3UlpPpkzFq
-	 Qsy+yl90IR2QZq8NPSQfLQamZLsKciBT1Waz7z4k=
+	b=zk3JAhnH/XUIq6uF/UyAS0cRnUT5xW01oycCDltd99HbD+w+l7/oUBuV99zbSlwGe
+	 Ts4L/MKsWqXd2ldAyoTAk9JYy1Qm88J7ZP+YoZNGqF9jDbhU0a/9H9oOJIdJjb4Xx4
+	 4IJ8/HEDgCld4WoX7MUDDXuLtxkycZvuKLgaPfnU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	kernel test robot <yi1.lai@intel.com>,
+	Joel Granados <joel.granados@kernel.org>,
+	Allison Henderson <achender@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0440/1059] gtp: hold RCU in gtp_genl_send_echo_req()
-Date: Fri,  4 Dec 2026 18:59:31 +0900
-Message-ID: <20261204100655.711206759@linuxfoundation.org>
+Subject: [PATCH 6.1 0441/1059] net/rds: do not fail init when CONFIG_SYSCTL=n
+Date: Fri,  4 Dec 2026 18:59:32 +0900
+Message-ID: <20261204100655.734781601@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,177 +71,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paolo Abeni <pabeni@redhat.com>
+From: Allison Henderson <achender@kernel.org>
 
-[ Upstream commit a204e9c001dfafe83cac01b16508b1cf5c953355 ]
+[ Upstream commit fbea154a86641d2543a871aa19f7c77a366de542 ]
 
-Such function is invoked in process context, performs an RCU device
-lookup and dereference the found device with no additional protection.
+With CONFIG_SYSCTL=n, register_net_sysctl() and register_net_sysctl_sz()
+are inline stubs that return NULL.  rds_sysctl_init(),
+rds_ib_sysctl_init() and rds_tcp_init_net() all treat that NULL as
+-ENOMEM, so RDS refuses to initialize at all even though every tunable
+has a sane compiled-in default.
 
-  =============================
-  WARNING: suspicious RCU usage
-  7.3.0-virtme #7 Not tainted
-  -----------------------------
-  net/core/dev.c:1047 RCU-list traversed in non-reader section!!
+When RDS is built in, that is worse than a missing feature: the failed
+rds_init() destroys rds_wq, but the rds_rdma initcall still runs, and
+when rds_ib_sysctl_init() fails the same way, the error path in
+rds_ib_init() flushes the already freed workqueue:
 
-  other info that might help us debug this:
+  BUG: KASAN: slab-use-after-free in touch_wq_lockdep_map
+  ...
+   __flush_workqueue
+   rds_ib_init
+   rds_rdma_init
+  ...
+  Allocated by task 1:
+   alloc_workqueue_noprof
+   rds_threads_init
+   rds_init
+  ...
+  Freed by task 0:
+   kfree
+   rcu_do_batch
 
-  rcu_scheduler_active = 2, debug_locks = 1
-  locks held by python3/233: 2, last CPU#5:
-   #0: ffffffffbab93268 (cb_lock){++++}-{4:4}, at: genl_rcv+0x19/0x40
-   #1: ffffffffbab93320 (genl_mutex){+.+.}-{4:4}, at:
-                                                genl_rcv_msg+0x12c/0x160
+Only treat the NULL return as a failure when sysctl support is actually
+compiled in.  The exit paths need no change: unregister_net_sysctl_table()
+is an empty stub with CONFIG_SYSCTL=n and already tolerates a NULL header
+otherwise.
 
-  stack backtrace:
-  CPU: 5 UID: 0 PID: 233 Comm: python3 Not tainted 7.3.0#7 PREEMPT(full)
-  Hardware name: Bochs, BIOS Bochs 01/01/2011
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x6f/0xb0
-   lockdep_rcu_suspicious.cold+0x37/0x8e
-   dev_get_by_index_rcu+0x135/0x180
-   gtp_find_dev+0xe7/0x360 [gtp]
-   gtp_genl_send_echo_req+0x298/0xb30 [gtp]
-   genl_family_rcv_msg_doit+0x20f/0x310
-   genl_family_rcv_msg+0x3a8/0x640
-   genl_rcv_msg+0xbb/0x160
-   netlink_rcv_skb+0x154/0x3a0
-   genl_rcv+0x28/0x40
-   netlink_unicast+0x54b/0x860
-   netlink_sendmsg+0x7fb/0xf60
-   __sys_sendto+0x3d6/0x450
-   __x64_sys_sendto+0xe4/0x1f0
-   do_syscall_64+0xff/0x530
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  RIP: 0033:0x7ffa43b0256e
-  Code: 4d 89 d8 e8 d4 bd 00 00 4c 8b 5d f8 41 8b 93 08 03 00 00 59 5e 48 83
-   f8 fc 74 11 c9 c3 0f 1f 80 00 00 00 00 48 8b 45 10 0f 05 <c9> c3 83 e2 39
-   83 fa 08 75 e7 e8 03 ff ff ff 0f 1f 00 f3 0f 1e fa
-  RSP: 002b:00007ffd3b8828d0 EFLAGS: 00000202 ORIG_RAX: 000000000000002c
-  RAX: ffffffffffffffda RBX: 00007ffd3b8829e0 RCX: 00007ffa43b0256e
-  RDX: 0000000000000034 RSI: 00007ffa3519d0d0 RDI: 0000000000000006
-  RBP: 00007ffd3b8828e0 R08: 0000000000000000 R09: 0000000000000000
-  R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffa351cc0c0
-  R13: 00007ffd3b8829e0 R14: 00007ffa354ca130 R15: 00007ffa4433d498
-   </TASK>
+The underlying problem of built-in transports initializing after
+rds_init() has failed is independent of sysctl and is addressed
+separately.
 
-Add the missing RCU guards and keep it for the whole function body,
-while the RCU-protected device is used.
-
-Found by code inspection, validated explicitly testing the relevant
-code path.
-
-Fixes: d33bd757d362 ("gtp: Implement GTP echo request")
+Reported-by: kernel test robot <yi1.lai@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/202610190310.9737b2e3-lkp@intel.com
+Fixes: 3e5048495c85 ("RDS: sysctls")
+Fixes: e6babe4cc4ce ("RDS/IB: Stats and sysctls")
+Fixes: c6a58ffed536 ("RDS: TCP: Add sysctl tunables for sndbuf/rcvbuf on rds-tcp socket")
+Suggested-by: Joel Granados <joel.granados@kernel.org>
+Signed-off-by: Allison Henderson <achender@kernel.org>
+Reviewed-by: Joel Granados <joel.granados@kernel.org>
+Acked-by: Oleg Nesterov <oleg@redhat.com>
+Link: https://patch.msgid.link/20261021195837.142802-2-achender@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Link: https://patch.msgid.link/ed27d133fe73afd377d3fa4e553c34e7987b6dd9.1792744478.git.pabeni@redhat.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Kept the local udp_tunnel_xmit_skb() call without local_bh_* and the extra argument, and added only the unlock: tail after it. ]
+[ sashal: Kept the existing register_net_sysctl() call in tcp.c context, since register_net_sysctl_sz() doesn't exist here, and changed only the if condition. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/gtp.c | 44 ++++++++++++++++++++++++++++++--------------
- 1 file changed, 30 insertions(+), 14 deletions(-)
+ net/rds/ib_sysctl.c | 2 +-
+ net/rds/sysctl.c    | 2 +-
+ net/rds/tcp.c       | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
-index 0303f24815a1b..94f4be527e539 100644
---- a/drivers/net/gtp.c
-+++ b/drivers/net/gtp.c
-@@ -1760,9 +1760,9 @@ static int gtp_genl_send_echo_req(struct sk_buff *skb, struct genl_info *info)
- 	struct gtp_dev *gtp;
- 	struct flowi4 fl4;
- 	struct rtable *rt;
-+	int len, ret = 0;
- 	struct sock *sk;
- 	__be16 port;
--	int len;
- 
- 	if (!info->attrs[GTPA_VERSION] ||
- 	    !info->attrs[GTPA_LINK] ||
-@@ -1774,14 +1774,21 @@ static int gtp_genl_send_echo_req(struct sk_buff *skb, struct genl_info *info)
- 	dst_ip = nla_get_be32(info->attrs[GTPA_PEER_ADDRESS]);
- 	src_ip = nla_get_be32(info->attrs[GTPA_MS_ADDRESS]);
- 
-+	rcu_read_lock();
- 	gtp = gtp_find_dev(sock_net(skb->sk), info->attrs);
--	if (!gtp)
--		return -ENODEV;
-+	if (!gtp) {
-+		ret = -ENODEV;
-+		goto unlock;
-+	}
- 
--	if (!gtp->sk_created)
--		return -EOPNOTSUPP;
--	if (!(gtp->dev->flags & IFF_UP))
--		return -ENETDOWN;
-+	if (!gtp->sk_created) {
-+		ret = -EOPNOTSUPP;
-+		goto unlock;
-+	}
-+	if (!(gtp->dev->flags & IFF_UP)) {
-+		ret = -ENETDOWN;
-+		goto unlock;
-+	}
- 
- 	if (version == GTP_V0) {
- 		struct gtp0_header *gtp0_h;
-@@ -1790,8 +1797,10 @@ static int gtp_genl_send_echo_req(struct sk_buff *skb, struct genl_info *info)
- 			sizeof(struct iphdr) + sizeof(struct udphdr);
- 
- 		skb_to_send = netdev_alloc_skb_ip_align(gtp->dev, len);
--		if (!skb_to_send)
--			return -ENOMEM;
-+		if (!skb_to_send) {
-+			ret = -ENOMEM;
-+			goto unlock;
-+		}
- 
- 		sk = gtp->sk0;
- 		port = htons(GTP0_PORT);
-@@ -1807,8 +1816,10 @@ static int gtp_genl_send_echo_req(struct sk_buff *skb, struct genl_info *info)
- 			sizeof(struct iphdr) + sizeof(struct udphdr);
- 
- 		skb_to_send = netdev_alloc_skb_ip_align(gtp->dev, len);
--		if (!skb_to_send)
--			return -ENOMEM;
-+		if (!skb_to_send) {
-+			ret = -ENOMEM;
-+			goto unlock;
-+		}
- 
- 		sk = gtp->sk1u;
- 		port = htons(GTP1U_PORT);
-@@ -1818,7 +1829,8 @@ static int gtp_genl_send_echo_req(struct sk_buff *skb, struct genl_info *info)
- 		memset(gtp1u_h, 0, sizeof(struct gtp1_header_long));
- 		gtp1u_build_echo_msg(gtp1u_h, GTP_ECHO_REQ);
- 	} else {
--		return -ENODEV;
-+		ret = -ENODEV;
-+		goto unlock;
- 	}
- 
- 	rt = ip4_route_output_gtp(&fl4, sk, dst_ip, src_ip);
-@@ -1826,7 +1838,8 @@ static int gtp_genl_send_echo_req(struct sk_buff *skb, struct genl_info *info)
- 		netdev_dbg(gtp->dev, "no route for echo request to %pI4\n",
- 			   &dst_ip);
- 		kfree_skb(skb_to_send);
--		return -ENODEV;
-+		ret = -ENODEV;
-+		goto unlock;
- 	}
- 
- 	udp_tunnel_xmit_skb(rt, sk, skb_to_send,
-@@ -1838,7 +1851,10 @@ static int gtp_genl_send_echo_req(struct sk_buff *skb, struct genl_info *info)
- 			    !net_eq(sock_net(sk),
- 				    dev_net(gtp->dev)),
- 			    false);
--	return 0;
-+
-+unlock:
-+	rcu_read_unlock();
-+	return ret;
+diff --git a/net/rds/ib_sysctl.c b/net/rds/ib_sysctl.c
+index e4e41b3afce71..e957c4317df97 100644
+--- a/net/rds/ib_sysctl.c
++++ b/net/rds/ib_sysctl.c
+@@ -115,7 +115,7 @@ void rds_ib_sysctl_exit(void)
+ int rds_ib_sysctl_init(void)
+ {
+ 	rds_ib_sysctl_hdr = register_net_sysctl(&init_net, "net/rds/ib", rds_ib_sysctl_table);
+-	if (!rds_ib_sysctl_hdr)
++	if (!rds_ib_sysctl_hdr && IS_ENABLED(CONFIG_SYSCTL))
+ 		return -ENOMEM;
+ 	return 0;
  }
+diff --git a/net/rds/sysctl.c b/net/rds/sysctl.c
+index e381bbcd9cc1c..271113373bad1 100644
+--- a/net/rds/sysctl.c
++++ b/net/rds/sysctl.c
+@@ -104,7 +104,7 @@ int rds_sysctl_init(void)
  
- static const struct nla_policy gtp_genl_policy[GTPA_MAX + 1] = {
+ 	rds_sysctl_reg_table =
+ 		register_net_sysctl(&init_net, "net/rds", rds_sysctl_rds_table);
+-	if (!rds_sysctl_reg_table)
++	if (!rds_sysctl_reg_table && IS_ENABLED(CONFIG_SYSCTL))
+ 		return -ENOMEM;
+ 	return 0;
+ }
+diff --git a/net/rds/tcp.c b/net/rds/tcp.c
+index 495fce3f7e459..fa04f71c9050c 100644
+--- a/net/rds/tcp.c
++++ b/net/rds/tcp.c
+@@ -644,7 +644,7 @@ static __net_init int rds_tcp_init_net(struct net *net)
+ 	tbl[RDS_TCP_SNDBUF].data = &rtn->sndbuf_size;
+ 	tbl[RDS_TCP_RCVBUF].data = &rtn->rcvbuf_size;
+ 	rtn->rds_tcp_sysctl = register_net_sysctl(net, "net/rds/tcp", tbl);
+-	if (!rtn->rds_tcp_sysctl) {
++	if (!rtn->rds_tcp_sysctl && IS_ENABLED(CONFIG_SYSCTL)) {
+ 		pr_warn("could not register sysctl\n");
+ 		err = -ENOMEM;
+ 		goto fail;
 -- 
 2.53.0
 
