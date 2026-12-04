@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381163;
-	b=uJmWubnP+jMEY9Pjf4ctIcj0b+cVjj2nKXNF9cbRlQIXXQvL9gB/vnfZb100dqg1cZAq
-	 RJoKWj7q+QkM1+bQxh6PWjWU1La5GFMgVCMsQvRnhqb7/iqH6rkS2lPVbtodRuyzvTg5X
-	 43wOy7PF5HG2Sf6P1znBaY4prCF2MeB7OUwELb8cv2t74W84Nog3I1N+78x98IAyGsdIR
-	 8f7K3f+ildIOvj7AwraESbVFiSyyzPfV6/ca72aLsKD8I8aExZ+eQoqmoTeClwvTBKnLz
-	 YP5NMh+ecPHch3RY7e3iDoMo2/qxXGe24VqRBWErkSTCq8EUXZP9GAlxFINVfpfK7bA==
+	t=1796381165;
+	b=PWE7CX+fJfnEmDbqlc8riE/lW8JZcDx0ov2ztnCZjdka1jND07Ch0okSQO2C1f9ZEuOO
+	 zeh7AcbpOTD2KI2abtqrfs6bWcbrrDtl1YyOuYya+T3Q5IEChYVq8zS4Si/WEYuvEemOZ
+	 QMULLz2eakcFrNf9QUr8lOPeuonsmOVIuq7QjMMCTge+ddJ/46savCzSGvqPq1f6Qwb+3
+	 DeJCq9WxMKb1PCnoVjX3i9QU2yMkXv9wlll2/UllXq2dG+MNbqr7ohHs/mdY4hsXRW89h
+	 kyAa8twnHdOMgBPNuLyvU+1zGnweFfNGROaRsyfRF6N47cjbWBGujxWN0mEw1v+Yd2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381165;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fu0W6jZZhICMPGTKZBuMWS+g4ZjLC4KuWrEUR8OTpxo=;
-	b=PmTnBUG2zIQ14pntTfFPbDXwE1akHTtd3ANt2hAU9gJTFLYfjXx5Lzs9F7lghRl7gfUJ
-	 Jso4EvjUm37lf4v6ZFzOQAOIQHu1xoi7CIbXRM+DBD6dxQlc6/A8Zs2oJGLjGAGaaEBKw
-	 QU5dpHxtqfnZif1Q2j7BRWJ83k6aeJxuSZOzbk0s+90GDwVRh4JKk6vSDDflLx4DeFyTM
-	 /+XdcS9qYSb9F0fp2u8dMvpOFjlCPpz2ABlocsFzSwpNKOYIagzPim0KSewPmd4ast5LC
-	 xINb+zXF05eH7EL4uDz0Cd7NgJFz/6+OXB2+Fm1M+R4PV3ahe4LoQP2AB7Q/59ph/fw==
+	bh=8JrgFXlJ4eXCXKlhgSxU6futBdP9fdEJy3OOQ/AtQ0w=;
+	b=yACn+amgZVofDkGIeXI3TuQtm96P/I5SrtO+RLOxjYLqsdKEcqioZRgFjv+57mr8hEiA
+	 avzLzF4jMEeisdKrtVYF4/caDAiy1ZzJlPMFJytYGSV4yc4zO6xeLKQaAyGk7+WFTTp+F
+	 QgrDywpT6K7qsQtgWnjy3cEaVUplWQMrxiJtTlT5Ti/Fs8hRz36A+u7P4vqA58SNTEvAV
+	 wx1XULCE9ULhG1zsY0h+sekTZtY/RAAmSOrXpkrdpPwjPVWABH8SOB2QDuOzJ8Yx0AlBx
+	 AuYH02eZYXLpgh1dhXYQhHOdW+8nzcfokvW3ec+KkR31WN8YHSeEbNcog7ASv+Lj00A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eu0MYFLX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bglCO9AL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B704B606A681;
-	Fri,  4 Dec 2026 10:46:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF8D606A32F;
+	Fri,  4 Dec 2026 10:46:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eu0MYFLX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09BC51F00897;
-	Fri,  4 Dec 2026 10:46:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bglCO9AL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4266D1F000C2;
+	Fri,  4 Dec 2026 10:46:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381163;
-	bh=fu0W6jZZhICMPGTKZBuMWS+g4ZjLC4KuWrEUR8OTpxo=;
+	s=korg; t=1796381165;
+	bh=8JrgFXlJ4eXCXKlhgSxU6futBdP9fdEJy3OOQ/AtQ0w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eu0MYFLXCoeKahz7yYhzYXo7shTrWVk8WaJyDidGii7zhukqnBNzbmTGbIYBOqY5p
-	 dzU9YVTPTy5X4pfxfEcP/alyGPaqm52n4ORwbsAEaKcMAYwdD7WrlgmKPGWhDrU4qA
-	 rExV3ioY4SiWX3rgQqLhqxuIRNNDeY5mzm0siYtA=
+	b=bglCO9AL6i6PHfuIjT2AricMPDY4YAeRdMEMtMYUEqW6kE7sb7yITpI6u9XkTiH/Y
+	 7KVQ/ONZsqjGW6Lc7vod/PM3Ntz1mtmRndlO0ApU4Sv90YT60GvTcyyHc78eLi3NA6
+	 4T+0pnpxipu2QqCXDfMURYYEsf6GlN7bp2E3kAL8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Karl Mehltretter <kmehltretter@gmail.com>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 7.3 587/742] parisc: Fix register corruption in 32-bit dynamic ftrace
-Date: Fri,  4 Dec 2026 19:07:31 +0900
-Message-ID: <20261204100650.720625526@linuxfoundation.org>
+Subject: [PATCH 7.3 588/742] parisc: irq: Trace hardirq state in do_cpu_irq_mask()
+Date: Fri,  4 Dec 2026 19:07:32 +0900
+Message-ID: <20261204100650.746335565@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,53 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Karl Mehltretter <kmehltretter@gmail.com>
 
-commit e9c14351f84f2ddf4aae2914979c0378bc14460a upstream.
+commit a739c9192173c0437ed3c76f87f5a39532ef9fe1 upstream.
 
-The 32-bit dynamic ftrace trampoline allocates a 64-byte frame.
-ftrace_caller() saves %r26 at offset 20, which overlaps the third
-argument's spill slot for ftrace_function_trampoline().
+intr_extint calls do_cpu_irq_mask() with PSW[I] already clear. Since
+commit 044d0d6de9f5 ("lockdep: Only trace IRQ edges"), its
+local_irq_disable() then skips trace_hardirqs_off(), and lockdep
+assertions fail in the timer tick:
 
-In the failing build, GCC spills org_sp_gr3 into that slot, overwriting
-saved %r26 with the original stack pointer. Tracing preempt_count_add()
-then passes that pointer as val and corrupts the preempt count.
+  WARNING: kernel/rcu/tree.c:2739 at rcu_sched_clock_irq+0x618/0x1f84
 
-Allocate two frames on 32-bit, as 64-bit already does, and update the
-generated trampoline instruction to match.
+The return to a context with PSW[I] set has not been annotated since
+TRACE_IRQFLAGS_SUPPORT was enabled. Annotate both transitions.
 
-Fixes: 6ca6366220ed ("parisc: add dynamic ftrace")
-Cc: stable@vger.kernel.org
+Fixes: 366dd4ea9d5f ("parisc: Fix ftrace function tracer")
 Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: stable@vger.kernel.org # v5.9+
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/parisc/kernel/entry.S  |    4 ----
- arch/parisc/kernel/ftrace.c |    2 +-
- 2 files changed, 1 insertion(+), 5 deletions(-)
+ arch/parisc/kernel/irq.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/arch/parisc/kernel/entry.S
-+++ b/arch/parisc/kernel/entry.S
-@@ -1949,11 +1949,7 @@ ENDPROC_CFI(mcount)
+--- a/arch/parisc/kernel/irq.c
++++ b/arch/parisc/kernel/irq.c
+@@ -497,7 +497,7 @@ asmlinkage void do_cpu_irq_mask(struct p
+ #endif
  
- #ifdef CONFIG_DYNAMIC_FTRACE
+ 	old_regs = set_irq_regs(regs);
+-	local_irq_disable();
++	trace_hardirqs_off();
+ 	irq_enter_rcu();
  
--#ifdef CONFIG_64BIT
- #define FTRACE_FRAME_SIZE (2*FRAME_SIZE)
--#else
--#define FTRACE_FRAME_SIZE FRAME_SIZE
--#endif
- ENTRY_CFI(ftrace_caller, caller,frame=FTRACE_FRAME_SIZE,CALLS,SAVE_RP,SAVE_SP)
- ftrace_caller:
- 	.global ftrace_caller
---- a/arch/parisc/kernel/ftrace.c
-+++ b/arch/parisc/kernel/ftrace.c
-@@ -146,7 +146,7 @@ int ftrace_make_call(struct dyn_ftrace *
- #else
- 	u32 ftrace_trampoline[] = {
- 		(u32)addr,
--		0x6fc10080, /* stw,ma r1,40(sp) */
-+		0x6fc10100, /* stw,ma r1,80(sp) */
- 		0x48213fd1, /* ldw -18(r1),r1 */
- 		0xe820c002, /* bv,n r0(r1) */
- 		0xe83f1fdf, /* b,l,n .-c,r1 */
+ 	eirr_val = mfctl(23) & cpu_eiem & per_cpu(local_ack_eiem, cpu);
+@@ -535,6 +535,8 @@ asmlinkage void do_cpu_irq_mask(struct p
+  out:
+ 	irq_exit_rcu();
+ 	set_irq_regs(old_regs);
++	if (!irqs_disabled_flags(regs->gr[0]))
++		trace_hardirqs_on();
+ 	return;
+ 
+  set_out:
 
 
