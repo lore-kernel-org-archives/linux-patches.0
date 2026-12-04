@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382145;
-	b=NeS+a53DN6IFaQmSl5NYjPpt8lvgbrkMzdLP9+EioDCvLI0lRaFd+CqM4VM6+fENPhh/
-	 GPqLlkVasrdnke2NTFu7V62pt8yxKd6V0OnCo3gnugBNflmzcdznk6tGaOpCZ7UwcCbr7
-	 v5ZDZxMk50ziuE2jx1+NYDJXwomDOmHzjSXftQ5WeTxDV1Vszk5rdNnrOU31wr4/U9+Xy
-	 Xed2mogrdxMWw4gQgPJh3yhki6jFPM2s8Hws4HGTxRW9O/IvvB6aNfQIF9iYNfS69ccNS
-	 frPjq6E481Yrri+D7tBcccSxyYkULmW9y27EltyuQx2x9yOzwhJDxIqQYXD28vcHkIg==
+	t=1796382147;
+	b=jNhYSGY1ImRRfyr8ifErkdWcv638lRrluwSYFfS2CDMzgvWeHwgDHKfae6VLlmRYqh0W
+	 //p2kKQ7bp8eNGI5SpiAXXRVim/AAVXlZ7cgLbA9DuY5yxm6ivoFYHnG1Xb1tlDrZ7d9v
+	 kcPG2RSkqaTaZEt50+z/WbjN7zjWJm76jSV3x6ke0j34rHef/21FoyLj8S0Xq/d4vdzvm
+	 siG6mK68WZ3rrgW96PZkyNqNhVXm03IXHfCpRq/TQr2muGaciUJF4x5qQzd4JBOR2vhT7
+	 TTj2Ja4E8NfHqj1uVydrriv8olcBq7PKs+YtpsV+w8aUwe6FPkbMuWKEVg3I5+R2wLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382147;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uxlOr9Ic2W/kIfnUk/cUTjgcttAMUh6ZvUiVQdwHhP8=;
-	b=0G48IYaeig4wROTY3bW7kd1azoiK2krCTekVqjoWGmpRdxLYT+dv+4pJ2sswBWvBcBDA
-	 tQlwA4X9XE2uA8f7GVBi9HOjCVTQ31A1MhurcAAu9YnGEjyoJf0b7fJmWWLdTEdGJOL+b
-	 TiQKsyeC3y9pwQ5mlRYoEuaIOmVvg3hCydT8MjKURFvodo6YrcrlRWQmhUhvcctBCW/qi
-	 tq5MYP6KtBtPyWUo4PBeRjnY9ASVMTxuL1OQn+qql0xQ/Cpi0GlXRAsFbveztpC94GTVe
-	 mSabmvx9YQF8fZTtefu5MzCVxmZckUpN3u+0Thds2l9Z/zES0ymfRRQFb9g7k5JqrDQ==
+	bh=Kzw+v5mESKNiMbLTvwUg3OgsxVbigUSk/kGGVSGbQ+E=;
+	b=V8aEP83FmhVOGcXeEn3NrZD2QleGIZ/6ioOFTLdnLCj6PCQ495G0N7tJzjn/NUYU5piW
+	 21wP4J+/9tmQ/QP4jVNLskXRju9Cbs7nsgddFxOcq3HjzRCb681F0WJCUCHzVI/g+02/H
+	 /GdFUpMgYeCcQdiAcrc1XCWsHLY1t2u8wEu6Qa/H/SiDLp+NSg5yrAjNXZhU3mkV3aY8X
+	 GaiCy3yxDJsJqnK/LDipoLLYlLU3N4JiPd1dBbjfPocGblB0Cqon/JKeueeSCKWF+h6Tm
+	 YkoymYUtQdc2LebGQlVV5zVj2LH/mEovg97HoqgoCEjNN2MGcK8UsjMIsekDjea2TuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oUyQovOY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kyhrm07s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57DA606A32C;
-	Fri,  4 Dec 2026 11:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B20CE606A322;
+	Fri,  4 Dec 2026 11:02:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oUyQovOY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3B021F000C2;
-	Fri,  4 Dec 2026 11:02:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kyhrm07s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A261F00897;
+	Fri,  4 Dec 2026 11:02:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382145;
-	bh=uxlOr9Ic2W/kIfnUk/cUTjgcttAMUh6ZvUiVQdwHhP8=;
+	s=korg; t=1796382147;
+	bh=Kzw+v5mESKNiMbLTvwUg3OgsxVbigUSk/kGGVSGbQ+E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oUyQovOYA6qnwZ8abHSrj+mnPlbVjdEke/3vbdSdIw86+urUbsVWSfLINJO0Zwxb7
-	 zTSRoIg6Wg4DVd1VYaKhhAKHD0x1TCpN4NZrJyb0ZOhORVa6IWdFx9bSO8cU35Se+S
-	 fcyyVsB3B/JOp4M8SZLWjeN7o0oFJHvMBQNkqXl0=
+	b=Kyhrm07swv29koHvuJebtTV0zL9ec8j+fLQP1KZsHz3q2XZ77DyY+a9+bVe8hUHMF
+	 399DsDXstk7yq/xdAQtKP38iD7Nq+JrFZeq0qYa2QUf4U13fQ/pSY4TWsTyBsiL+j0
+	 V6yuKR2o1ejeSl/jTzfWFWlQVMXZ9kze1h2LH6Bo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tengda Wu <wutengda@huaweicloud.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 329/703] perf: Fix sigtrap for software events
-Date: Fri,  4 Dec 2026 19:03:48 +0900
-Message-ID: <20261204100636.537422676@linuxfoundation.org>
+Subject: [PATCH 6.18 330/703] perf: Fix sigtrap vs fast-switch
+Date: Fri,  4 Dec 2026 19:03:49 +0900
+Message-ID: <20261204100636.564275285@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,7 +70,7 @@ Content-Transfer-Encoding: 8bit
 
 From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit 38606d2911f7f2fe80388315da0c4a7fc98af0f8 ]
+[ Upstream commit 34dc983cc1628dea5054baa8687477cbb8683e28 ]
 
 perf_sigtrap() contains:
 
@@ -97,75 +97,33 @@ The failure sequence is:
      perf_sigtrap(), and event->ctx->task no longer equals current,
      tripping the WARN_ON_ONCE().
 
-The nr_no_switch_fast bits hard rely on perf_pmu_disable() actually working. It
-turns out the software events do not implement the pmu::pmu_{dis,en}able()
-methods and generally ignore the state, making the above scenario worse in that
-an overflow can happen in the middle of swapping task contexts, making it
-impossible to reconstruct state.
+Therefore; the task_work_add() should in fact use event->ctx->task, rather than
+current. They are always the same, except in this narrow window between
+perf_event_task_sched_out() and switch_to().
 
-Ensure software and tracepoint events respect the disable state.
-
-Fixes: ca6c21327c6a ("perf: Fix missing SIGTRAPs")
 Fixes: c5d93d23a260 ("perf: Enqueue SIGTRAP always via task_work.")
 Reported-by: Tengda Wu <wutengda@huaweicloud.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Tested-by: Tengda Wu <wutengda@huaweicloud.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Link: https://patch.msgid.link/20261125161342.GP2669272%40noisy.programming.kicks-ass.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/perf_event.h |  1 +
- kernel/events/core.c       | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
+ kernel/events/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index 23444b1b2503b..1dd7a2fcebfc0 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1230,6 +1230,7 @@ extern const struct perf_event_attr *perf_event_attrs(struct perf_event *event);
- extern void perf_event_print_debug(void);
- extern void perf_pmu_disable(struct pmu *pmu);
- extern void perf_pmu_enable(struct pmu *pmu);
-+extern bool perf_pmu_enabled(struct pmu *pmu);
- extern void perf_sched_cb_dec(struct pmu *pmu);
- extern void perf_sched_cb_inc(struct pmu *pmu);
- extern int perf_event_task_disable(void);
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 698444fba7736..012934ddd9ccc 100644
+index 012934ddd9ccc..ff9752ff8ff82 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -1265,6 +1265,12 @@ void perf_pmu_enable(struct pmu *pmu)
- 		pmu->pmu_enable(pmu);
- }
- 
-+bool perf_pmu_enabled(struct pmu *pmu)
-+{
-+	int *count = &this_cpc(pmu)->pmu_disable_count;
-+	return *count == 0;
-+}
-+
- static void perf_assert_pmu_disabled(struct pmu *pmu)
- {
- 	int *count = &this_cpc(pmu)->pmu_disable_count;
-@@ -10842,6 +10848,9 @@ static int perf_swevent_match(struct perf_event *event,
- 				struct perf_sample_data *data,
- 				struct pt_regs *regs)
- {
-+	if (!perf_pmu_enabled(event->pmu))
-+		return 0;
-+
- 	if (event->attr.type != type)
- 		return 0;
- 
-@@ -11222,6 +11231,9 @@ static int perf_tp_event_match(struct perf_event *event,
- 				struct perf_raw_record *raw,
- 				struct pt_regs *regs)
- {
-+	if (!perf_pmu_enabled(event->pmu))
-+		return 0;
-+
- 	if (event->hw.state & PERF_HES_STOPPED)
- 		return 0;
- 	/*
+@@ -10652,7 +10652,7 @@ static int __perf_event_overflow(struct perf_event *event,
+ 		 * claim the pending_work before task_work_add() recurses.
+ 		 */
+ 		if (cmpxchg_local(&event->pending_work, 0, 1) == 0) {
+-			if (!task_work_add(current, &event->pending_task, notify_mode)) {
++			if (!task_work_add(event->ctx->task, &event->pending_task, notify_mode)) {
+ 				event->pending_work = pending_id;
+ 				local_inc(&event->ctx->nr_no_switch_fast);
+ 				WARN_ON_ONCE(!atomic_long_inc_not_zero(&event->refcount));
 -- 
 2.53.0
 
