@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381922;
-	b=0zvBHLZOwHV2bDT0J9slyPEC+RiY4ZX5dp+UGf6H4aANuoj7PUEcNuixv4w3AF5uUY/1
-	 rnMnvSq7cQtIASSQ+cHnWB6/3xm8YgIBK2Sp3KkaBq1QfO69OBv4NQEWjKE8OldIgM+rH
-	 qCW8pjLCEsfrijhJJazW4jtJVoHsfnhFh5dRM2PIxUVBCIo7poIGi7ibVFwvkSjheOK17
-	 H7+gXAWSA5zrggN2eoVD6FSAeMvzsexAtqD0gO5gbhtpVxJ6qm+tYfq6uXDmiCWRFD2Dk
-	 CiHFooYlPN9IvWXalSAAxdqCX+8tMB8OAgoA3A9ycMkZIB3KY/i9Q2PGU+QDB7WWM6Q==
+	t=1796381925;
+	b=ZVsWm7wysaMuGU4kAw82HFxFxbBmbfAdN7CXmdV/3X5brOGwKPaBzdi+4uDStK4bbqsc
+	 Zzy68KYZYbf9nIPdlOUKylTK6wsOsuMS8hVBGvYfjyksttmDe7EqfuDya/ykEjcJBP2ds
+	 x5ujz2A+lw5kZlRRTbNzhg7O8rBpO5tFQEz9MVYocb6kGLHtJruXBOGS1ratde78hozWt
+	 UBuQGUQeWS7lfyexMXKXTFYYfNhs0TbMDa7rahcQtOA+du9PBNaR9uWaquBLyY3GUncvM
+	 w82NUnTMIZXPxtEbFwpf40I32wCWmCvEtNDXheYpbj+MupQikl3MoHElyvEF8MjDH/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381925;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2dFbnVX+XPcn0Mm3T9C0gJnQPYNZz5RBxaiDx/LjGpg=;
-	b=a4Ln2rV5kDlxiulxkxqM+vH+wNgwc8Rf9mRXSCjxgDEHml0Fj7wn54bxyjG+O+clpvn1
-	 73eVNHUMTGwMuYhzH1TZlcE/pDMMO71S7WnaxbZeEeH82ryXYYQTBW+c4EkuNpqokyG8i
-	 pibaDqBGMOjC1ihK9s/7V3SqCnHzFMgOCkvKrvmNJYh2/5WQNPnkhUdBoFP4xWT+93SZD
-	 53e3ONM1jkYZq/ovnRTF2LVErFQXJkek2vOii3QieahQYKgWL0jrPNh9kQzl7saud0axF
-	 V/gGhVdWNLNxu4i0DjgZEMNzhv62UcWeJn+GkB3eEdW89H24FEZSN+D0oTW6rjizkaQ==
+	bh=DX1l3wPThu6rva+m2AIyS2ip7IprOa+b4EtE2me8h1E=;
+	b=vX23j4zB8r/ZHCnuXYdv/NpSx7HCll9B+7fEWf2JMYIzmPp47gupUAFm8nXWcKrqk35b
+	 U/nl5E+oFDUbMy1l7qUDwuSnSCh9mQTnpzZfiwWUoJTRzamURSL5xBc44547TpA3a1IEq
+	 52U668waCfYQ26GZTFGvogBTPbSlmfGKau+frEKTDANYpsxxe2owzMhOghA5jlZvYdYjG
+	 i/E+cXOm2D8qcWObhuIbvFK4Ep08rdxwIdox5j3YW6P8KKj6zZ6C6V1JewnzMqXXweRGC
+	 D7iVuMKRZ3l9p9osJN4/NBQQGBSLBtu8fg6GpQNUKqR/1GtJN4xBhR7Ycxq8sfdXEAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFKrOXm8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WwDpFR4Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF7E606A322;
-	Fri,  4 Dec 2026 10:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B697606A32C;
+	Fri,  4 Dec 2026 10:58:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFKrOXm8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507231F00897;
-	Fri,  4 Dec 2026 10:58:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WwDpFR4Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21181F000C2;
+	Fri,  4 Dec 2026 10:58:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381922;
-	bh=2dFbnVX+XPcn0Mm3T9C0gJnQPYNZz5RBxaiDx/LjGpg=;
+	s=korg; t=1796381925;
+	bh=DX1l3wPThu6rva+m2AIyS2ip7IprOa+b4EtE2me8h1E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eFKrOXm8APE4o7DQ4d27G8knv6zkPmXeNOlDNuveFi5bduRh9AtRL+kJnes6gdLxG
-	 MIDckmeQn6b3EeJlThiH+Zawxxq/+KlRmty5w5SOn4DNsuhXzWUmP+6zSxTdMIc7Z+
-	 n+LCfekFyaUD3pwuDYzJjK7Wll2fU6r2nEFyJb90=
+	b=WwDpFR4YG0/GCtNH/h1YLXGVzqnk3vHKcnJI8dBk5XpOFr+9UbSHr9I3rNSDIoIeX
+	 Gpe24W9r8buekkTzlqBmNV3vhDTLXN3XSU6ukCGZ/HoPFKHaK5uYXbW88JgIq0j30t
+	 9RY/ADqap9oj1E7pwH+ge2szodMBj0omVB30P3aA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Terrence Adams <tadamsjr@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 190/703] scsi: pm8001: Offset hardware queue index for MSI-X pre-vector
-Date: Fri,  4 Dec 2026 19:01:29 +0900
-Message-ID: <20261204100632.914690350@linuxfoundation.org>
+Subject: [PATCH 6.18 191/703] net/mlx5e: SHAMPO: Do not merge packets with different kTLS RX state
+Date: Fri,  4 Dec 2026 19:01:30 +0900
+Message-ID: <20261204100632.941227967@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,152 +70,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Terrence Adams <tadamsjr@google.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit 3ad578b22f7a34a2391ca8910dfc931b01cc94f6 ]
+[ Upstream commit e421df3c838692c0c3503768ec3c9183f6df77aa ]
 
-When MSI-X interrupt vectors are configured in pm8001_setup_msix(), the
-driver requests vector affinity with .pre_vectors = 1 to reserve Vector 0
-for non-affinitized housekeeping interrupts.
+HW-GRO (SHAMPO) sessions are not terminated by HW when the kTLS RX
+offload indication in the CQE changes. The driver applies the offload
+metadata of the first packet in the session only, so ciphertext and
+plaintext can end up in the same skb under a single skb->decrypted
+indication, and resync requests carried by non-first packets are lost.
 
-blk_mq_map_hw_queues() maps hardware queues (hwq 0 to nr_hw_queues - 1)
-with an offset of 1, mapping hwq 0 to Vector 1, hwq 1 to Vector 2, etc.
+Do not merge a CQE whose decryption state differs from skb->decrypted,
+which the first packet of the session sets. Never merge a CQE that
+carries a resync request or a TLS error, so that each of them starts a
+session and is handled.
 
-However, pm80xx_chip_get_q_index() retrieves the queue index directly from
-blk_mq_unique_tag_to_hwq(tag) without adding 1 for the pre-vector
-offset. Consequently, commands on hwq 0 are issued with responseQueue 0
-(firing unmanaged Vector 0 on CPU 0), while hwq k fires Vector k (the CPU
-affinitized to hwq k-1).
+The failure was reproduced on ConnectX-7 with HW GRO and kTLS RX offload
+on and 0.3% loss added by netem on the sender's egress: TlsDecryptError
+increased and the receiving sockets failed with EBADMSG. With this
+patch, TlsDecryptError stays 0.
 
-This results in 100% of I/O completion interrupts being delivered to the
-wrong CPU core, causing heavy cross-CPU IPIs, cache line bouncing, and
-increased kernel and IRQ CPU processing overhead.
-
-Define PM8001_PRE_VECTORS for the reserved housekeeping vector and use it
-consistently across MSI-X vector allocation, hardware queue setup and
-mapping, and queue index lookup. Update pm80xx_chip_get_q_index() to accept
-pm8001_ha and add PM8001_PRE_VECTORS to blk_mq_unique_tag_to_hwq() whenever
-multi-queue is enabled (number_of_intr > PM8001_PRE_VECTORS), routing
-completion interrupts to their affinitized CPU cores.
-
-Note that offsetting completions by PM8001_PRE_VECTORS routes the highest
-hardware queue to outbound queue max_q_num - 1, which pm80xx_chip_init()
-also programs as the fatal error interrupt vector.  As a result,
-process_oq() now reads MSGU_SCRATCH_PAD_1 (and MSGU_SCRATCH_PAD_RSVD_0 when
-no fatal error is reported) on every interrupt for that queue, matching the
-behavior before commit 42f22fe36d51 ("scsi: pm8001: Expose hardware queues
-for pm80xx").
-
-Fixes: 42f22fe36d51 ("scsi: pm8001: Expose hardware queues for pm80xx")
-Signed-off-by: Terrence Adams <tadamsjr@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Link: https://patch.msgid.link/20261118180344.1159617-1-tadamsjr@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Fixes: 92552d3abd32 ("net/mlx5e: HW_GRO cqe handler implementation")
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Gal Pressman <gal@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Link: https://patch.msgid.link/20261118144042.1916204-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/pm8001/pm8001_defs.h |  1 +
- drivers/scsi/pm8001/pm8001_init.c | 15 +++++++++------
- drivers/scsi/pm8001/pm80xx_hwi.c  | 13 +++++++++----
- 3 files changed, 19 insertions(+), 10 deletions(-)
+ .../mellanox/mlx5/core/en_accel/en_accel.h    |  5 +++--
+ .../mellanox/mlx5/core/en_accel/ktls_txrx.h   | 21 +++++++++++++++++++
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  2 +-
+ 3 files changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/pm8001/pm8001_defs.h b/drivers/scsi/pm8001/pm8001_defs.h
-index a9605ca317f34..9b37a76d8b744 100644
---- a/drivers/scsi/pm8001/pm8001_defs.h
-+++ b/drivers/scsi/pm8001/pm8001_defs.h
-@@ -178,6 +178,7 @@ enum port_type {
- #define	PM8001_MAX_INB_NUM	 64
- #define	PM8001_MAX_OUTB_NUM	 64
- #define	PM8001_CAN_QUEUE	 508	/* SCSI Queue depth */
-+#define	PM8001_PRE_VECTORS	 1	/* non-affinitized housekeeping vector */
- 
- /* Inbound/Outbound queue size */
- #define IOMB_SIZE_SPC		64
-diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm8001_init.c
-index 10649b306912d..cec6d573c95d2 100644
---- a/drivers/scsi/pm8001/pm8001_init.c
-+++ b/drivers/scsi/pm8001/pm8001_init.c
-@@ -104,8 +104,9 @@ static void pm8001_map_queues(struct Scsi_Host *shost)
- 	struct pm8001_hba_info *pm8001_ha = sha->lldd_ha;
- 	struct blk_mq_queue_map *qmap = &shost->tag_set.map[HCTX_TYPE_DEFAULT];
- 
--	if (pm8001_ha->number_of_intr > 1) {
--		blk_mq_map_hw_queues(qmap, &pm8001_ha->pdev->dev, 1);
-+	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS) {
-+		blk_mq_map_hw_queues(qmap, &pm8001_ha->pdev->dev,
-+				     PM8001_PRE_VECTORS);
- 		return;
- 	}
- 
-@@ -977,10 +978,11 @@ static u32 pm8001_setup_msix(struct pm8001_hba_info *pm8001_ha)
- 		 * include in the affinity spreading.
- 		 */
- 		struct irq_affinity desc = {
--			.pre_vectors = 1,
-+			.pre_vectors = PM8001_PRE_VECTORS,
- 		};
- 		rc = pci_alloc_irq_vectors_affinity(
--				pm8001_ha->pdev, 2, PM8001_MAX_MSIX_VEC,
-+				pm8001_ha->pdev, PM8001_PRE_VECTORS + 1,
-+				PM8001_MAX_MSIX_VEC,
- 				PCI_IRQ_MSIX | PCI_IRQ_AFFINITY, &desc);
- 	}
- 
-@@ -1183,8 +1185,9 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
- 
- 	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
- 
--	if (pm8001_ha->number_of_intr > 1) {
--		shost->nr_hw_queues = pm8001_ha->number_of_intr - 1;
-+	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS) {
-+		shost->nr_hw_queues = pm8001_ha->number_of_intr -
-+				      PM8001_PRE_VECTORS;
- 		/*
- 		 * For now, ensure we're not sent too many commands by setting
- 		 * host_tagset. This is also required if we start using request
-diff --git a/drivers/scsi/pm8001/pm80xx_hwi.c b/drivers/scsi/pm8001/pm80xx_hwi.c
-index ecbf3c32e948d..a82cf2a95d8ae 100644
---- a/drivers/scsi/pm8001/pm80xx_hwi.c
-+++ b/drivers/scsi/pm8001/pm80xx_hwi.c
-@@ -4326,14 +4326,19 @@ static int check_enc_sat_cmd(struct sas_task *task)
- 	return ret;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+index a276abebfb016..cde72fa7ba002 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+@@ -236,9 +236,10 @@ static inline void mlx5e_accel_tx_finish(struct mlx5e_txqsq *sq,
  }
  
--static u32 pm80xx_chip_get_q_index(struct sas_task *task)
-+static u32 pm80xx_chip_get_q_index(struct pm8001_hba_info *pm8001_ha,
-+				   struct sas_task *task)
+ static inline bool
+-mlx5e_accel_shampo_can_merge(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe)
++mlx5e_accel_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
  {
- 	struct request *rq = sas_task_find_rq(task);
- 
- 	if (!rq)
- 		return 0;
- 
--	return blk_mq_unique_tag_to_hwq(blk_mq_unique_tag(rq));
-+	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS)
-+		return blk_mq_unique_tag_to_hwq(blk_mq_unique_tag(rq)) +
-+		       PM8001_PRE_VECTORS;
-+
-+	return 0;
+-	return mlx5e_psp_shampo_can_merge(rq->hw_gro_data->skb, cqe);
++	return mlx5e_psp_shampo_can_merge(skb, cqe) &&
++	       mlx5e_ktls_shampo_can_merge(skb, cqe);
  }
  
- /**
-@@ -4369,7 +4374,7 @@ static int pm80xx_chip_ssp_io_req(struct pm8001_hba_info *pm8001_ha,
- 	ssp_cmd.ssp_iu.efb_prio_attr |= (task->ssp_task.task_attr & 7);
- 	memcpy(ssp_cmd.ssp_iu.cdb, task->ssp_task.cmd->cmnd,
- 		       task->ssp_task.cmd->cmd_len);
--	q_index = pm80xx_chip_get_q_index(task);
-+	q_index = pm80xx_chip_get_q_index(pm8001_ha, task);
+ static inline int mlx5e_accel_init_rx(struct mlx5e_priv *priv)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+index cb08799769ee1..a65dc7604d65a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+@@ -59,6 +59,21 @@ mlx5e_ktls_handle_tx_wqe(struct mlx5_wqe_ctrl_seg *cseg,
+ {
+ 	cseg->tis_tir_num = cpu_to_be32(state->tls_tisn << 8);
+ }
++
++/* The first CQE of a HW-GRO session sets skb->decrypted. A resync request or
++ * a TLS error is handled on the first CQE only, so it starts a new session.
++ */
++static inline bool
++mlx5e_ktls_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
++{
++	u8 tls_offload = get_cqe_tls_offload(cqe);
++
++	if (unlikely(tls_offload > CQE_TLS_OFFLOAD_DECRYPTED))
++		return false;
++
++	return (tls_offload == CQE_TLS_OFFLOAD_DECRYPTED) ==
++	       skb_is_decrypted(skb);
++}
+ #else
+ static inline bool
+ mlx5e_ktls_tx_try_handle_resync_dump_comp(struct mlx5e_txqsq *sq,
+@@ -92,6 +107,12 @@ static inline void mlx5e_ktls_handle_rx_skb(struct mlx5e_rq *rq,
+ 					    u32 *cqe_bcnt)
+ {
+ }
++
++static inline bool
++mlx5e_ktls_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
++{
++	return true;
++}
+ #endif /* CONFIG_MLX5_EN_TLS */
  
- 	/* Check if encryption is set */
- 	if (pm8001_ha->chip->encrypt &&
-@@ -4508,7 +4513,7 @@ static int pm80xx_chip_sata_req(struct pm8001_hba_info *pm8001_ha,
- 	u32 opc = OPC_INB_SATA_HOST_OPSTART;
- 	memset(&sata_cmd, 0, sizeof(sata_cmd));
- 
--	q_index = pm80xx_chip_get_q_index(task);
-+	q_index = pm80xx_chip_get_q_index(pm8001_ha, task);
- 
- 	if (task->data_dir == DMA_NONE && !task->ata_task.use_ncq) {
- 		ATAP = 0x04; /* no data*/
+ #endif /* __MLX5E_TLS_TXRX_H__ */
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index b651b28dd2ed3..fdc3aa1c2f6b9 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -2415,7 +2415,7 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
+ 	if (*skb &&
+ 	    !(match &&
+ 	      mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt, page_size) &&
+-	      mlx5e_accel_shampo_can_merge(rq, cqe))) {
++	      mlx5e_accel_shampo_can_merge(*skb, cqe))) {
+ 		match = false;
+ 		mlx5e_shampo_flush_skb(rq, cqe, match);
+ 	}
 -- 
 2.53.0
 
