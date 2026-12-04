@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389444;
-	b=meAS0KRdGg962/5Z/dOIDYRrB2lCPqn6MytdT59cr/kJGB1yzb79FFtmq+r3yXg5DCcj
-	 hl3YJqpLOq8eL2OMJ70LRsguGUPQHYr+O4p6RUZpBv9MwiLJntmur0HSx5qagnHLKt9KV
-	 v/4TKWQ1YXQKeC46GEgyaMcGU/BEsr6S0wDMnOY60FtPqNT2LgSQTejJ3NMsTB/cS+zii
-	 8YX8AAi3U3ilHgof2TA5+R0MkUn6BvbGDyomsfOG4ppF9O3LaZ9GDkrDetMOjkPNfZ7Nn
-	 1jPQM0Xs9yacQMlL2Y2FKRzDraTCtD8t16iFZvM9560jyQGiErbLOnRnAEWObX7j8iQ==
+	t=1796389447;
+	b=pzbYEmV5bGHL3U6B5Onm9xwjtwM6oW0kiinp0oTzP4lZALQKvkxOqtlOu7c2Y2Vty1g1
+	 8M/kH7ymPgtyJH1CtIRpAtslcIY5xMCCsNzMN4t5FJtz79F9nTp8qPEAg1FogKXkh9R2b
+	 op9I2TirFb9jdRCMeeAHd6cjsDDxyPhRa3QZyTRLjyMe2lwV/VcDAEsF8mbmE5/6QIEEM
+	 EXzuaRUMNEXhKEaHirgmpVWFVOr7eB2rVGWSoFI7wBT3+QXWHfMuVHg96s7RcDd3Yg7Fn
+	 F+Hf3yVODeKtKqTJ6eUcq1rSeBtuorgXWPB/FjxXToYrS5zkj+qu/vdFJ4y4GuYe9Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389447;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=z+9mXPBUEAz/HUjKi1YS9inN4ojJIXhG4sxN9p+oHiw=;
-	b=TAMkJeqUVMsBpk6HlulNwnKVIxGK15y5EWBg10oSvKBxePj6akAH307ldtWBDf8olsZL
-	 Orb1SC0RizHuydrsTI+c1AbHGaumEO/MltVBYj5+jodXpIG+ohIEXAx94raJINm1m89tM
-	 1IONGdUxY4ruXJe97E1a3bbPhuM2zTNTmxtzwqvACu8VWyZhfLCIMu4MXaF/4iyXCIpgE
-	 5+ozftsZ8kDvfkR4Edfee1Z1aNhaVWaPpdnl7N7nJuje8b2GoTHz8IiH7Wi+KhoT5Ot/9
-	 XJpxbaDfWe4pjj11x6Yr0zJgpeH5/SkopvULu5BJWx/Ka6Jf3RUYGIOsjKriOAhFGeg==
+	bh=F8oyOy+TRcFlCAJzONRC7xkHg1JMo3kvkHC1fDsVMkw=;
+	b=fHE6Op5h7Ua++h9msfscL+RniBJOWU0GN1A/1YUla/xBfWrmavNNI7LF9gnOsGq5NFvs
+	 1PTZG5AiGMuoe95PDGRZb6grjkldXv8L9LvOz8BGoPasPK6cI3MrvpcFbE/JaNde+xWuz
+	 dN4XtSHMXB8LQ+CqxbPRVCtfWeCF/1pH/m3wmqDchG29JjbzX4mLBtNEZMHYug24i27Cs
+	 2COQyq1lXaANbJSF4KMJX6l/IGl26JAJqQe7/3N59CpmNDYrjCrMQy4egv8KxWpOehMxi
+	 sZlMkdOayTvs7cj38KstdhvtsFlsP5P0P4Tn1bvtbeX0HMW+mR+D8utXP3lZRvAC07Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=guetl8Bu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zi+48GMk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6630606A330;
-	Fri,  4 Dec 2026 13:04:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921DD606A32C;
+	Fri,  4 Dec 2026 13:04:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=guetl8Bu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256621F00A02;
-	Fri,  4 Dec 2026 13:04:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zi+48GMk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8250F1F000CE;
+	Fri,  4 Dec 2026 13:04:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389444;
-	bh=z+9mXPBUEAz/HUjKi1YS9inN4ojJIXhG4sxN9p+oHiw=;
+	s=korg; t=1796389446;
+	bh=F8oyOy+TRcFlCAJzONRC7xkHg1JMo3kvkHC1fDsVMkw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=guetl8BuCoLFa+8FXFzxXNDFnbUjBM5d8//FTeI8aPXuQXp1SBqD+f7drJZnMVUV7
-	 /+TpQuafCEO5amZPwZRypBvWEK+MUonLqtlgrLnGqwrylX4aZujnwkaNK3PkpRwWrv
-	 j83PZn5SJFb7cbdI/uvpbTEHDv38BwgXLHcdDjXA=
+	b=zi+48GMkRvuuhgcD7V2Z0MzlDV0P/eVnS1OwhFKFiz/f3RaSOsMU11Z79J3DY5507
+	 /zxLw4qUqW6NbdtRZVzMXx9H0gjlZexlFKh9rWFkW8E9axU3xgmoFBxBNQ26V1KVZt
+	 9U+bAV8Vj3PtdNx8r9uPBA7L+gJYB/bQ0hE8ug+w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adrian Schlegel <me@adrianschlegel.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Qiuxu Zhuo <qzhuo@nvidia.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	stable@kernel.org
-Subject: [PATCH 6.1 0994/1059] x86/mce: Do not treat cache hierarchy errors as memory errors
-Date: Fri,  4 Dec 2026 19:08:45 +0900
-Message-ID: <20261204100709.743727081@linuxfoundation.org>
+	syzbot+b72767277f29b6407083@syzkaller.appspotmail.com,
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>
+Subject: [PATCH 6.1 0995/1059] xarray: fix index jumping backwards in xas_find()
+Date: Fri,  4 Dec 2026 19:08:46 +0900
+Message-ID: <20261204100709.768256547@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,63 +71,163 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Adrian Schlegel <me@adrianschlegel.com>
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-commit 29b74cf57f432d60da2b79c827f1379125409611 upstream.
+commit a4e667346a8d91e629a2ca9affc70dc28978f4a1 upstream.
 
-On Intel and Zhaoxin, mce_is_memory_error() also returns true for cache
-hierarchy errors. All callers expect it to report memory errors only.
+A bug in the XArray iterator xas_find() causes the iterator's index
+(xas->xa_index) to jump backwards when iterating over a multi-index entry
+(like a THP) that resides in a non-leaf node and is concurrently split.
 
-The CEC uses it to count corrected DRAM errors. A corrected cache error only
-names the cache line that was affected, not a faulty DRAM page.  With a faulty
-CPU core, the CEC therefore soft-offlines healthy pages.  On an i9-9900K this
-caused about 500 soft-offline attempts per hour.
+When iterating over a multi-index entry in a non-leaf node, xas_load()
+sets xas->xa_offset to the base offset of the entry, but leaves
+xas->xa_index at the requested index.  When the caller subsequently wants
+to advance to the next entry, xas_find() is called.  xas_find() attempts
+to synchronize xas->xa_offset with xas->xa_index before advancing.
+However, the fixup logic was incorrectly restricted to leaf nodes
+(!xas->xa_node->shift).  Because the THP resides in a non-leaf node, the
+fixup is skipped.
 
-Report only memory controller errors on Intel and Zhaoxin, as is already done
-for AMD.
+As a result, xas_find() simply increments xas->xa_offset and recalculates
+xas->xa_index based on this new offset.  This causes xas->xa_index to jump
+backwards.  If the THP was concurrently split, the entry at the new offset
+is a node pointer, so xas_find() descends into it and returns the folio at
+the backwards index.  The caller (filemap_map_pages()) then calculates the
+PTE pointer based on this backwards index, resulting in an invalid memory
+access such as an out-of-bounds read or use-after-free on a page-table
+page freed via tlb_remove_table_rcu().
 
-Fixes: fa92c5869426 ("x86, mce: Support memory error recovery for both UCNA and Deferred error in machine_check_poll")
-Signed-off-by: Adrian Schlegel <me@adrianschlegel.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
-Reviewed-by: Tony Luck <tony.luck@intel.com>
-Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
-Reviewed-by: Sohil Mehta <sohil.mehta@intel.com>
-Cc: <stable@kernel.org>
-Link: https://patch.msgid.link/20261012193305.38931-1-me@adrianschlegel.com
+A userspace access that faults in a file-backed mapping can trigger this
+path.  When the index moves backwards, filemap_map_pages() can calculate a
+PTE outside the page locked for fault-around and dereference a freed
+page-table page, resulting in a KASAN-detected use-after-free read.
+
+To fix this, check if xas->xa_offset matches get_offset(xas->xa_index,
+xas->xa_node).  If it does not and the node is a non-leaf node, set
+xas->xa_offset to get_offset(xas->xa_index, xas->xa_node) before
+advancing.  Also add test cases in test_xarray to verify xas_find()
+behavior when iterating over and splitting multi-index entries.
+
+Link: https://lore.kernel.org/20260904121301.200049-1-krystianmkaniewski@gmail.com
+Fixes: b803b42823d0 ("xarray: Add XArray iterators")
+Reported-by: syzbot+b72767277f29b6407083@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=b72767277f29b6407083
+Closes: https://syzkaller.appspot.com/ai_job?id=a01c56bd-74d0-411c-afb4-ee6f0cb6cb61
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Jose Fernandez (Anthropic) <jose.fernandez@linux.dev>
+  Link: https://lore.kernel.org/20261104-jf-filemap-v2-pedro-reply-r2-74c87c6fbcf@linux.dev
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kernel/cpu/mce/core.c |   18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ lib/test_xarray.c |   70 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ lib/xarray.c      |    8 +++---
+ 2 files changed, 75 insertions(+), 3 deletions(-)
 
---- a/arch/x86/kernel/cpu/mce/core.c
-+++ b/arch/x86/kernel/cpu/mce/core.c
-@@ -514,21 +514,13 @@ bool mce_is_memory_error(struct mce *m)
- 	case X86_VENDOR_INTEL:
- 	case X86_VENDOR_ZHAOXIN:
- 		/*
--		 * Intel SDM Volume 3B - 15.9.2 Compound Error Codes
-+		 * Intel SDM Volume 3B "Compound Error Codes".
- 		 *
--		 * Bit 7 of the MCACOD field of IA32_MCi_STATUS is used for
--		 * indicating a memory error. Bit 8 is used for indicating a
--		 * cache hierarchy error. The combination of bit 2 and bit 3
--		 * is used for indicating a `generic' cache hierarchy error
--		 * But we can't just blindly check the above bits, because if
--		 * bit 11 is set, then it is a bus/interconnect error - and
--		 * either way the above bits just gives more detail on what
--		 * bus/interconnect error happened. Note that bit 12 can be
--		 * ignored, as it's the "filter" bit.
-+		 * Memory controller errors have an MCACOD of 000F 0000 1MMM CCCC:
-+		 * bit 7 set, bits 8-11 and 13-15 clear. Bit 12 is the "filter"
-+		 * bit and is ignored.
- 		 */
--		return (m->status & 0xef80) == BIT(7) ||
--		       (m->status & 0xef00) == BIT(8) ||
--		       (m->status & 0xeffc) == 0xc;
-+		return (m->status & 0xef80) == BIT(7);
+--- a/lib/test_xarray.c
++++ b/lib/test_xarray.c
+@@ -1001,6 +1001,75 @@ static noinline void check_multi_find_3(
+ 	}
+ }
  
- 	default:
- 		return false;
++static noinline void check_multi_find_4(struct xarray *xa)
++{
++#ifdef CONFIG_XARRAY_MULTI
++	unsigned int order = XA_CHUNK_SHIFT + 1;
++	unsigned long next = 1UL << order;
++	unsigned long start = next - 1;
++	XA_STATE(xas, xa, start);
++	XA_STATE_ORDER(split, xa, 0, 0);
++	void *entry;
++	unsigned long i;
++
++	/* Multi-index entry in two slots of a non-leaf node. */
++	xa_store_order(xa, 0, order, xa_mk_index(0), GFP_KERNEL);
++	XA_BUG_ON(xa, xa_store_index(xa, next, GFP_KERNEL) != NULL);
++
++	rcu_read_lock();
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != xa_mk_index(0));
++	XA_BUG_ON(xa, xas.xa_index != start);
++
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != xa_mk_index(next));
++	XA_BUG_ON(xa, xas.xa_index != next);
++
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != NULL);
++	rcu_read_unlock();
++
++	xa_erase_index(xa, next);
++	xa_erase_index(xa, 0);
++	XA_BUG_ON(xa, !xa_empty(xa));
++
++	/* Split the multi-index entry after a lookup begins inside it. */
++	xa_store_order(xa, 0, order, xa_mk_index(0), GFP_KERNEL);
++	XA_BUG_ON(xa, xa_store_index(xa, next, GFP_KERNEL) != NULL);
++
++	xas_set(&xas, start);
++	rcu_read_lock();
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != xa_mk_index(0));
++	XA_BUG_ON(xa, xas.xa_index != start);
++	rcu_read_unlock();
++
++	xas_split_alloc(&split, xa_mk_index(0), order, GFP_KERNEL);
++	if (xas_error(&split)) {
++		XA_BUG_ON(xa, true);
++		goto out;
++	}
++	xas_lock(&split);
++	xas_split(&split, xa_mk_index(0), order);
++	for (i = 0; i < next; i++)
++		__xa_store(xa, i, xa_mk_index(i), 0);
++	xas_unlock(&split);
++
++	rcu_read_lock();
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != xa_mk_index(next));
++	XA_BUG_ON(xa, xas.xa_index != next);
++
++	entry = xas_find(&xas, ULONG_MAX);
++	XA_BUG_ON(xa, entry != NULL);
++	rcu_read_unlock();
++
++out:
++	xa_destroy(xa);
++	XA_BUG_ON(xa, !xa_empty(xa));
++#endif
++}
++
+ static noinline void check_find_1(struct xarray *xa)
+ {
+ 	unsigned long i, j, k;
+@@ -1124,6 +1193,7 @@ static noinline void check_find(struct x
+ 		check_multi_find_1(xa, i);
+ 	check_multi_find_2(xa);
+ 	check_multi_find_3(xa);
++	check_multi_find_4(xa);
+ }
+ 
+ /* See find_swap_entry() in mm/shmem.c */
+--- a/lib/xarray.c
++++ b/lib/xarray.c
+@@ -1255,9 +1255,11 @@ void *xas_find(struct xa_state *xas, uns
+ 		entry = xas_load(xas);
+ 		if (entry || xas_not_node(xas->xa_node))
+ 			return entry;
+-	} else if (!xas->xa_node->shift &&
+-		    xas->xa_offset != (xas->xa_index & XA_CHUNK_MASK)) {
+-		xas->xa_offset = ((xas->xa_index - 1) & XA_CHUNK_MASK) + 1;
++	} else if (xas->xa_offset != get_offset(xas->xa_index, xas->xa_node)) {
++		if (!xas->xa_node->shift)
++			xas->xa_offset = ((xas->xa_index - 1) & XA_CHUNK_MASK) + 1;
++		else
++			xas->xa_offset = get_offset(xas->xa_index, xas->xa_node);
+ 	}
+ 
+ 	xas_next_offset(xas);
 
 
