@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386054;
-	b=kBTuSIXSMutNn1JUJnpNV4igAKQ3MCl05vLUgWoPZLRLRXhup36wBUTff3GLof8R/A74
-	 XXdoNSU+AzW5CvF8MtAI5gQoTsJrU8v/Nam8EGamOktsGe3aXufDwLZlgmpS4Qk9TYLUl
-	 qRRdctDDV8XBtOnhpnBLLM9Pk5FR408DkohJkLggLzVmKs4rs7cO0sL1GwmsC2zHXybRP
-	 IU6q1/YaawNqJ9Yfgtg0Urh6tuJ2MwQZfG1JCOyKFWRGCrgVurgsDOkkVQvO3akXQyPNB
-	 UwwQwAsn0he+a7LQmb+oWQsEMHpeWdIBdCJ7oAwJ46T2InOy/VIqbGniMpvTz3UAcOg==
+	t=1796386057;
+	b=PhL4K6ikDuyZIbsYh16YwdSCIysXRXwJD/5o/YHnd2QQGvKDJ0UT3USjWgDVanA8HO24
+	 n63DgtDKmenz6Op50zOwAr0J5WQmXDxWo343bitskzcYDjjD0lihD07FFmVvxa0H+Pnig
+	 gr4QaEz+MgtAJl8UvLyJ1sWzxvQ9iL8/WpvveEDnBgVtg9Y23vaROhAZQbCcVdF/jfUuC
+	 cpZs4FyQAbYhcltzPi4WfIy3R6EQ04L8mRGryG44kqYlvwhihaaaVSQUn8ZMLwkym1KHN
+	 nUHqEvkBGSJp4cabM8HiH53NHkkZ0qzorv5+MX51iB9AAUaEF/9+g+EaIe76X3r1jew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386057;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ivXy0MgqnngdJnnUVuR6gKw6wV60YjMwaYeqEAJ5FdE=;
-	b=JRkK0LKusuUn655zy87XieS2XFn7/MleVTYoKlbu/h5Zednlkc59tejhi/aovQA0m5kn
-	 2ZS+ffaB9AOvxd9KzKl3K4gN2E7+zfN218nOpbqFKcjJ205TkK0MYkx2Qsq6jT/fq/6ux
-	 YlCHxDTJwQ2U3j1lawz+Rbf9Gd4cHbAeg8FytWh7aGYUGIeAn4clNIh2P2rYxmB5abt3C
-	 MiM15TAsNZtu5qDzSuwMY1BCdEkX4JyP+pF04wRbUDqjdqbiKBw9PfNu+2BtVTig3QPu+
-	 dA+agN2bpzUUuAur3BvpKGLRjCVLIJKzHIQ/9107Iy/thhvR972tbvkVF+vJ2GK3TeA==
+	bh=oqJdqJSmIDoImmOW80OsW4Rz+jJisxCd0UfBTHKt/ZA=;
+	b=yfzlLxtlsvU6E3tuSVkdDWXqpMAJ8YiZesMhw+2uC2Q29Tl6L+PO2I7BSjHGmjk0bBHZ
+	 Y9DUNfOwWfXs/U6uPkWmWSsJ7ER/r1mNrctgdtm+cvMPzLo72uCbggG8VfIHDdDc04ASy
+	 +SfSQU7N5whpH/imDg0DFm975XoEXClZp6/pbQ+WtGJBCw7Q9YrJNfOo4/Zjmv9thQFuv
+	 QBHGCPeN0+794M4pdcSlLTQQVspqsjfTrmGqjeRSDgn6y1qAVFaXDX/kJiMtglyKPMrzR
+	 uKeVng/4gYaPtS9Gdrc1n1PBPRTXP/IPtRGrBk0yAxu3HGxN4cFrMKZX3qYLLub66WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d4lrmPHn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=10H5zUwy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE43606A32C;
-	Fri,  4 Dec 2026 12:07:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7146606A322;
+	Fri,  4 Dec 2026 12:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d4lrmPHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B3081F000C2;
-	Fri,  4 Dec 2026 12:07:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=10H5zUwy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 616281F000CE;
+	Fri,  4 Dec 2026 12:07:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386054;
-	bh=ivXy0MgqnngdJnnUVuR6gKw6wV60YjMwaYeqEAJ5FdE=;
+	s=korg; t=1796386056;
+	bh=oqJdqJSmIDoImmOW80OsW4Rz+jJisxCd0UfBTHKt/ZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d4lrmPHn1tgK6O+xjMCiqiFzoZtuAFR6Q5aAJUhHLE1Tru/UITyscX1NK7d6vYLWH
-	 zKGBSxXvjawzHC9JAW0/asHHJmqj5hwUNUS1qIESayH9Mq+u0kPQGj0jnen61W90dD
-	 wElwozzvOvdJ8nBeYUaLr5CG3UMUGpnrWLBt8/sQ=
+	b=10H5zUwy61qQUe7WzS8GKLDSuYDZjkfm4flxBeGueDMyywTdM165SfdNtC70aAPp3
+	 WlbLeniTF9geZBkdXE7tt60w7Mp/QqVrzcjGMdLzz2b4DlbKV80j21d1OqGqkaf1Jw
+	 /6QLqquug0LSynfNjBLHqVtha1ELOB9g/0HRNvKw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	AutonomousCodeSecurity@microsoft.com,
-	Allison Henderson <achender@kernel.org>,
-	"Cen Zhang (Microsoft)" <blbllhy@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	HyeongJun An <sammiee5311@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0766/1167] rds: tcp: unregister sysctl before tearing down listen socket
-Date: Fri,  4 Dec 2026 19:03:13 +0900
-Message-ID: <20261204100722.037622647@linuxfoundation.org>
+Subject: [PATCH 6.6 0767/1167] ALSA: seq: Dont leak the extension cell pointer in the bounce payload
+Date: Fri,  4 Dec 2026 19:03:14 +0900
+Message-ID: <20261204100722.067449472@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,62 +68,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang (Microsoft) <blbllhy@gmail.com>
+From: HyeongJun An <sammiee5311@gmail.com>
 
-[ Upstream commit 167e54c703ccd4fa028feb568b0d1002020cff86 ]
+[ Upstream commit 59e1592d3c270ff4642d5d6dc55c545306eb0693 ]
 
-rds_tcp_exit_net() frees the per-netns RDS TCP listen socket via
-rds_tcp_kill_sock() before unregistering the per-netns sysctl table.  Since
-rds_tcp_skbuf_handler() derives the netns from
-rtn->rds_tcp_listen_sock->sk, a concurrent sysctl write can race with
-netns teardown and dereference the freed socket/sk.
+The bounce_error_event() embeds the failed event in the bounce payload
+by pointing data.ext.ptr at it.  When that event is a queued
+variable-length event, its own data.ext.ptr holds the address of its
+first extension cell, put there by snd_seq_event_dup().  The payload
+goes out verbatim through snd_seq_expand_var_event(), so the address
+reaches userspace.
 
-KASAN reports the race as:
+That is the same address commit 705dd6dcbc0e ("ALSA: seq: Clear
+variable event pointer on read") removed from the event header.  The
+read path still clears it there, just above the call that expands the
+payload.
 
-  BUG: KASAN: slab-use-after-free in rds_tcp_skbuf_handler+0x2aa/0x2e0
-  rds_tcp_skbuf_handler              net/rds/tcp.c:721
-  proc_sys_call_handler              fs/proc/proc_sysctl.c
-  vfs_write                          fs/read_write.c
-  __x64_sys_pwrite64                 fs/read_write.c
+Embed a sanitised copy instead, treated exactly as snd_seq_read()
+treats the header.  A stack copy is enough because delivery is
+synchronous and snd_seq_event_dup() copies before returning.
 
-Fix this by unregistering the RDS TCP sysctl table before calling
-rds_tcp_kill_sock().  unregister_net_sysctl_table() prevents new sysctl
-handlers from starting and waits for in-flight handlers to finish, so
-the listen socket can then be released safely. The fix was tested
-against the linked reproducer.
+An unprivileged client reaches this by setting SNDRV_SEQ_FILTER_BOUNCE,
+queueing a variable-length event to a port that does not exist and
+reading the bounce back.  Eight bytes on 64-bit, from its own pool.
 
-Fixes: 7f5611cbc487 ("rds: sysctl: rds_tcp_{rcv,snd}buf: avoid using current->nsproxy")
-Reported-by: AutonomousCodeSecurity@microsoft.com
-Link: https://lore.kernel.org/all/20260719203718.9680-1-blbllhy@gmail.com
-Reviewed-by: Allison Henderson <achender@kernel.org>
-Signed-off-by: Cen Zhang (Microsoft) <blbllhy@gmail.com>
-Link: https://patch.msgid.link/20260719210357.10179-1-blbllhy@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: efc86691e4d8 ("ALSA: seq: Fix kernel heap address leak in bounce_error_event()")
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
+Link: https://patch.msgid.link/20260811131835.3837024-1-sammiee5311@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/rds/tcp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/core/seq/seq_clientmgr.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/net/rds/tcp.c b/net/rds/tcp.c
-index 80d0e4c5b6aaf..76cdea73a9068 100644
---- a/net/rds/tcp.c
-+++ b/net/rds/tcp.c
-@@ -711,13 +711,13 @@ static void __net_exit rds_tcp_exit_net(struct net *net)
+diff --git a/sound/core/seq/seq_clientmgr.c b/sound/core/seq/seq_clientmgr.c
+index f039fd6ee3a74..de17b66cd16b3 100644
+--- a/sound/core/seq/seq_clientmgr.c
++++ b/sound/core/seq/seq_clientmgr.c
+@@ -578,7 +578,7 @@ static int bounce_error_event(struct snd_seq_client *client,
+ 			      struct snd_seq_event *event,
+ 			      int err, int atomic, int hop)
  {
- 	struct rds_tcp_net *rtn = net_generic(net, rds_tcp_netid);
+-	struct snd_seq_event bounce_ev;
++	struct snd_seq_event bounce_ev, quoted;
+ 	int result;
  
--	rds_tcp_kill_sock(net);
--
- 	if (rtn->rds_tcp_sysctl)
- 		unregister_net_sysctl_table(rtn->rds_tcp_sysctl);
- 
- 	if (net != &init_net)
- 		kfree(rtn->ctl_table);
-+
-+	rds_tcp_kill_sock(net);
- }
- 
- static struct pernet_operations rds_tcp_net_ops = {
+ 	if (client == NULL ||
+@@ -594,15 +594,19 @@ static int bounce_error_event(struct snd_seq_client *client,
+ 		 * For user clients, send SNDRV_SEQ_EVENT_BOUNCE with the
+ 		 * original event embedded as variable-length data.  This
+ 		 * avoids exposing data.quote.event (a kernel pointer) to
+-		 * userspace.  The variable-length path in snd_seq_event_dup()
+-		 * copies the event data from data.ext.ptr into chained cells,
+-		 * and snd_seq_expand_var_event() copies only the data content
+-		 * -- never the pointer -- to userspace.
++		 * userspace.  Sanitise the embedded copy too - a queued
++		 * variable-length event carries the address of its own
++		 * extension cell, and the payload goes out verbatim.
+ 		 */
++		quoted = *event;
++		if (snd_seq_ev_is_variable(&quoted)) {
++			quoted.data.ext.len &= ~SNDRV_SEQ_EXT_MASK;
++			quoted.data.ext.ptr = NULL;
++		}
+ 		bounce_ev.type = SNDRV_SEQ_EVENT_BOUNCE;
+ 		bounce_ev.flags = SNDRV_SEQ_EVENT_LENGTH_VARIABLE;
+ 		bounce_ev.data.ext.len = sizeof(struct snd_seq_event);
+-		bounce_ev.data.ext.ptr = (char *)event;
++		bounce_ev.data.ext.ptr = (char *)&quoted;
+ 	} else {
+ 		/*
+ 		 * For kernel clients, quote the event pointer directly.
 -- 
 2.53.0
 
