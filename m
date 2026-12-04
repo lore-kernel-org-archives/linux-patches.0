@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382468;
-	b=xLHMawbE1zOyxc4dGJtVWxH2HIybYldHV0CXQw1dH8z6qmLEpPuF7W69j1LhgIdVcRLZ
-	 RGtRckncyvRF9qH2FX00gm6q5PYCDIwYbJiKFo0qIRPSzEWnNNyjAuHHweUQIzXdHZiVF
-	 zHh9EV37vpkF1n2uCTGvWjxUFAAE3ydnwCOq+MkbsOl8SBI8U9ku1f6v2r9LEGpN3wF3u
-	 q+HXW8RMUvs+a5zjxq5HCVZ+ZHQ3BYui4lzLJAau0PzijRJhcYqNSdMf3reevZpGUdoVt
-	 3ou4hKpCp8vZC7CGvVFhc9uc/eaEIRIbo3hRtY4R/ZtH5tHsKwDLNji58GLIiiQOpUw==
+	t=1796382470;
+	b=SCgYYYDazQpvl7m2LFDY/nWwwY7BG87Y/GNlj2n7IknkCt3NjP4sMTvK/ofRHcGJYwwZ
+	 0rG/7dUdPDs/ff9d6bisPaGGtwZD4c3SMy9pESG8Vyv4kRBtpuD9oQicK8PmMW5QbmwR5
+	 K6Wsr0vDGmUe2RLpQbD7qmGECl8HkSddURGyOfdDrfHdoeJppCe6l6P4J3OAotvWwY+Mf
+	 QKFRXp98GLn8TUHvOvj4yiiv/R6SMADB12PZsbRPRQldM1GCBzFMIbnCXq0xRwVZv9eCr
+	 et4sWXtHRX9R/vacTP9t1ZOVcXvsMYNFJt/IMoiL/gC/m/2Mk/gy8I4KEkFZpKAKPzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382470;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z7dRjrDxH3Ne7C/x1KV1RBeN3FKsxGu5is4qyQQLH+E=;
-	b=ZSjcOT0SEovm21F3a2fra6+S8P2xuPUZxMvVXReHDDfkmPvjk/gVfVaQ8Lz/830+86Pb
-	 Zj6mvdlfKdUh6pY8P1Ne+RducXjl3KrJLaXfaUjCfQ2Bj2BT5vo3XNq3wzr+EZpuVRp66
-	 uWe3/2sN+ALvKXw2ap8+edFYScppEESUkz96ly3pDQ2BsIuQPlQQkq31QENfyVPFafJUt
-	 XlTboIBzf83gxbjUkg9pNP6McAuypo6NSCJkhjB1H4YuI+9WNedVzEz5nYddC9mgdnTE7
-	 wuvOZux5QQSaA+eQstCpZWqSDb6Z9f1iafOMDt7aTwyzriaCgHU7tRfJuYPt3ejUmPQ==
+	bh=Wm1M6YY6Z1S5ggTpr8Jg2BYnBVHCizdB6WD/D9aZiiU=;
+	b=n1A8VvpTxpD6sb1nCzhjWjcS0masbzhGJBCAXid+2/RHWFXOngoh/14pKeV8r/yovay+
+	 vAqYThHVPPI7UtIEPM5yOMq7xxG857oS19APzmPlwlzuUphOCYFo4Fmh8VDq7yHwSSg2f
+	 CuwqJOUq8HRfQqbpebQt+3rBtauWzyXuKdEDZlMurjnamkL2CnWacvFMVy3DXJVxUYxcV
+	 TsLhQ35WJM3Z+7xEsEHY+Midl8UX586vkkJNFDR4Bjz2tCEa5Xa43RV0dalWH4t0RunWz
+	 KvmFp78Ev4+xJbSz2aSgf02Ek9rahI/bPZ2VykYfBqi4YspVwUMjkeqY4ZxUTK7gfLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cr3mB56x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Sh/F1P2P";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF38606A338;
-	Fri,  4 Dec 2026 11:07:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A102606A692;
+	Fri,  4 Dec 2026 11:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cr3mB56x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968ED1F00935;
-	Fri,  4 Dec 2026 11:07:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sh/F1P2P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0231F00897;
+	Fri,  4 Dec 2026 11:07:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382468;
-	bh=Z7dRjrDxH3Ne7C/x1KV1RBeN3FKsxGu5is4qyQQLH+E=;
+	s=korg; t=1796382470;
+	bh=Wm1M6YY6Z1S5ggTpr8Jg2BYnBVHCizdB6WD/D9aZiiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cr3mB56xznMnN4OTE7rMWNKMll0vre/a2xFQz+n5txqzEEQ5LaUTmRxS51lzaGpHN
-	 TYyOaNUJCK3Kh9wEa1MtLQ/AT6JMwjBQZsoou7HY8wuUADQsiBsKL2Vhn3BbZpowWe
-	 bqAS4+TVtxgJohX7nS6g7P1aBgFs6/GcamNW+QBM=
+	b=Sh/F1P2Pn8/uZ5ae5GElMkXfhFZZ+dNBapUkrUWTwMqh9dgBQtPbe0oFB8Cm94XYD
+	 WNLIgqx5IjuSGWyzTk1NXZDYNq1qpJHgWINlc/YFSvR+cl8NPR+oNgUgYjJppgOiks
+	 1/i2IhW+VtL13CscVZXlTePs6GPb0aKtDj6fC324=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.18 468/703] mptcp: Avoid unsequenced accesses to jiffies in mptcp_reset_tout_timer()
-Date: Fri,  4 Dec 2026 19:06:07 +0900
-Message-ID: <20261204100640.229959355@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Anton Lundin <glance@ac2.se>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 451/703] hwmon: (nct6775) Fix swapped temperature tolerance register writes
+Date: Fri,  4 Dec 2026 19:05:50 +0900
+Message-ID: <20261204100639.788717038@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,50 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Guenter Roeck <linux@roeck-us.net>
 
-commit 728a2abd15a767f662a44030931ea7b2959b4e88 upstream.
+commit 3cc60eb1b9aa07da81593f8f027efefb67185144 upstream.
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in mptcp_reset_tout_timer(),
-which can break the build with CONFIG_WERROR=y / W=e:
+sensor_dev_template_pwm_temp_tolerance uses index 0 (backed by
+REG_FAN_MODE via pwm_update_registers()) while
+sensor_dev_template_pwm_crit_temp_tolerance uses index 1 (backed by
+REG_CRITICAL_TEMP_TOLERANCE). However, store_temp_tolerance() checks
+if (index) with inverted branches.
 
-  net/mptcp/protocol.c:3044:20: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-   3044 |                         tcp_jiffies32 + jiffies + mptcp_close_timeout(sk);
-        |                         ~~~~~~~~~~~~~   ^
+As a result, writing to pwm*_temp_tolerance writes the new tolerance to
+REG_CRITICAL_TEMP_TOLERANCE instead of REG_FAN_MODE, while writing to
+pwm*_crit_temp_tolerance updates REG_FAN_MODE with temp_tolerance[0] and
+leaves REG_CRITICAL_TEMP_TOLERANCE unchanged.
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.3, unless otherwise specified, side effects and
-value computations of subexpressions are unsequenced within expressions.
+Invert the index check in store_temp_tolerance() so index 0 updates fan
+mode registers via pwm_update_registers() and index 1 writes to
+REG_CRITICAL_TEMP_TOLERANCE.
 
-Add an explicit sequence point by splitting the addition expression in
-half, eliminating the undefined behavior and clearing up the warning.
-
+Fixes: cdcaeceb74ff ("hwmon: (nct6775) Add support for automatic fan control")
 Cc: stable@vger.kernel.org
-Fixes: 76a13b315709 ("mptcp: invoke MP_FAIL response when needed")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2193
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261114-mptcp-wunsequenced-v1-1-707a73a6c172@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Cc: Anton Lundin <glance@ac2.se>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/hwmon/nct6775-core.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2799,7 +2799,8 @@ void mptcp_reset_tout_timer(struct mptcp
- 		return;
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -2958,7 +2958,7 @@ store_temp_tolerance(struct device *dev,
  
- 	close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
--			tcp_jiffies32 + jiffies + mptcp_close_timeout(sk);
-+			tcp_jiffies32;
-+	close_timeout += jiffies + mptcp_close_timeout(sk);
- 
- 	/* the close timeout takes precedence on the fail one, and here at least one of
- 	 * them is active
+ 	mutex_lock(&data->update_lock);
+ 	data->temp_tolerance[index][nr] = val;
+-	if (index)
++	if (!index)
+ 		err = pwm_update_registers(data, nr);
+ 	else
+ 		err = nct6775_write_value(data, data->REG_CRITICAL_TEMP_TOLERANCE[nr], val);
 
 
