@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389611;
-	b=oiS0Uq43jWF6ggI3hYOdvpx6clGI9Ftl6hXwI6MecJ9P7WzqiXzxEpm4KWEQjUUVGojN
-	 9PQHM7CDspnd2mNTiPy2A14m1h0rKVAFHYsogduy0xuLackPGmwZfly75Bj3ooVAUYXt4
-	 JXaYowcm7O13Km722Xsef0fpCrUiss9PcgE9rtOoKnHAd8E2rsoj1TAqt/u56wjKmRRox
-	 nrYF6vHyST6qPIQVcuW6ijm45QtfHdWVIWJCLqM1RyuNv5HNumXvEkSO85eIcD6A0cuaK
-	 0ao2pEOPCuuOKLD58lyXO/2LiqSq6V+rInM7h3EZED6d7MwxjL8/wgQT5LuHuo6PLbw==
+	t=1796389614;
+	b=sIHhEzg2lFii835WfeAwUskbtJejBkQdTbn70AOs/HkAHjPH6kxnApwNIxLg8/Am9qlH
+	 ju2OKXX70LdQ6/N/ZmooOHJmat+KK7Hm4rnCLPsA13C1me7F7m7rnXU0wccYbpDoB9iG6
+	 LiGzIhJW6db5o2tn0hGtzXOWEym6KR2NdF8oXGeBWDZzFsynCJVzckjGsDqGVqjjTDEkk
+	 7oQVbPlHEddv4/mWANdpsv8egUsCEfJ9wH0LoQPlc6sarHe3CBTlAv56Khp04tniaoVfB
+	 0hnD23/rCzJt2GJqMtyYkIgROmAU5lkAOPD1jIJ66N4BuQDQKYGR+Y2u7SIPZrYbT8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389614;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v+qj7LhI1PE6RKvQpWbru9ozSpsTcXdVQQN6BuTxraE=;
-	b=adlrE7HnKEY+YLK1AkBtB8kj9ZXvvmqmk13/JYSPdsAA7q2PYwAN0ycRY5c1iafSwNEJ
-	 yWsr3a4/LBXmRnJtUHw8dJwJkAHZoKNixB9QYlz+6T0uh+1ZZG2+G6Wzpms0MzhmuKmlY
-	 zNoscoxGJunQ1qmVHovTs3ORGWQbyhK/OxRrhiDK96OsJY0dnilPt82LsuBNOLTQg3Wz7
-	 RgXdA7T+NsJQ1mzkmeiZkjq4Z77pzwn66+E1Po+ATfrI90+JaK11AnvuH1pXZxdi6f9PI
-	 HzspcrqEQNPI1pLD9+NlKnLWz6FlT/4kRWeG40RwCiw6Jw7JSbXJTsVNNOa5eU3mO6A==
+	bh=0PJuPYy7ihvrpxnu9L+Fg6ZGppdIKq9P8pgNlX4fkrs=;
+	b=aks5dclLOIhWtZ0ChGWKNcncEE1CX8/s0aayyF2EczkOu8O2cS789dUjErtck7QxyPz5
+	 mCtEqenTVV7cRbkHRsk0Abx/Lmnwf8ZWWl3+9EQQ/R4BIDFC00lpQt1RsAhRmYuF7E1c0
+	 IqfNdgGWlns+Nmre46SEz6mO8ucezcar9+2D9ZhJkLQHkNd5wX2EaKP4vxH9qDwuWsOBZ
+	 qvztt5jFvuEbIpkYI36DgZP8Oa/cTiFr1+ncv64b8bn+PqjrnsWj8jqdLX2adbdkvYEeZ
+	 Az29ueGbT0teeEDnpXlmUFURFcj+w331plkQyRaycap1nDh61FEizxd0qR6/4Sllj3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YMmmyPPE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zEpVZPmi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57779606A335;
-	Fri,  4 Dec 2026 13:06:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240AE606A32D;
+	Fri,  4 Dec 2026 13:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YMmmyPPE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F0DF1F00931;
-	Fri,  4 Dec 2026 13:06:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zEpVZPmi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40D61F000C2;
+	Fri,  4 Dec 2026 13:06:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389610;
-	bh=v+qj7LhI1PE6RKvQpWbru9ozSpsTcXdVQQN6BuTxraE=;
+	s=korg; t=1796389613;
+	bh=0PJuPYy7ihvrpxnu9L+Fg6ZGppdIKq9P8pgNlX4fkrs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YMmmyPPEmHmBLn+RnkOrQgOc3rYdLs/HC5x9+f+HpAoChyvGY6PXZNKHG9MJsI7q2
-	 HONBrOCyl/cyq1Qdg2db2FEikLUkC8ci9nWOaA3GRkOhwb8BGruKiV+mxUoe9kWacA
-	 E/TFkUGkX/Y8lWM6yA2RvQ1YV8kuGJR1OXtorbb0=
+	b=zEpVZPmiTbKn5OtyAQ7ZL+SS111cNVYuwWjypTDgtk4liJaUiBXg/bjxB97s4n1FZ
+	 oWlVtIFdJzeO/wcUWoXvEG2Hx0Ct0heBdcIjHWsGW2s7DyfUjPcl03zUcCjePxcHvb
+	 eeYigI/M6Vc35Nfbv0mk8iwRJUd1BKWGUulM/qxQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 1058/1059] eth: ixgbe: fix the wake condition
-Date: Fri,  4 Dec 2026 19:09:49 +0900
-Message-ID: <20261204100711.361002414@linuxfoundation.org>
+	Stephen Rothwell <sfr@canb.auug.org.au>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Bagas Sanjaya <bagasdotme@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>
+Subject: [PATCH 6.1 1059/1059] net: phylink: fix sphinx complaint about invalid literal
+Date: Fri,  4 Dec 2026 19:09:50 +0900
+Message-ID: <20261204100711.385496844@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,34 +71,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Jakub Kicinski <kuba@kernel.org>
 
-commit f0d751973f739feb3742d4e5f4c0914e8b84e7c7 upstream.
+commit 1a961e74d5abbea049588a3d74b759955b4ed9d5 upstream.
 
-Flip the netif_carrier_ok() condition in queue wake logic.
-When I moved it to inside __netif_txq_completed_wake()
-I missed negating it.
+sphinx complains about the use of "%PHYLINK_PCS_NEG_*":
 
-This made the condition ineffective and could probably
-lead to crashes.
+Documentation/networking/kapi:144: ./include/linux/phylink.h:601: WARNING: Inline literal start-string without end-string.
+Documentation/networking/kapi:144: ./include/linux/phylink.h:633: WARNING: Inline literal start-string without end-string.
 
-Fixes: 301f227fc860 ("net: piggy back on the memory barrier in bql when waking queues")
-Reviewed-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://lore.kernel.org/r/20230607010826.960226-2-kuba@kernel.org
+These are not valid symbols so drop the '%' prefix.
+
+Alternatively we could use %PHYLINK_PCS_NEG_\* (escape the *)
+or use normal literal ``PHYLINK_PCS_NEG_*`` but there is already
+a handful of un-adorned DEFINE_* in this file.
+
+Fixes: f99d471afa03 ("net: phylink: add PCS negotiation mode")
+Reported-by: Stephen Rothwell <sfr@canb.auug.org.au>
+Link: https://lore.kernel.org/all/20230626162908.2f149f98@canb.auug.org.au/
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Bagas Sanjaya <bagasdotme@gmail.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/phylink.h |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-@@ -1256,7 +1256,7 @@ static bool ixgbe_clean_tx_irq(struct ix
- 	if (!__netif_txq_completed_wake(txq, total_packets, total_bytes,
- 					ixgbe_desc_unused(tx_ring),
- 					TX_WAKE_THRESHOLD,
--					netif_carrier_ok(tx_ring->netdev) &&
-+					!netif_carrier_ok(tx_ring->netdev) ||
- 					test_bit(__IXGBE_DOWN, &adapter->state)))
- 		++tx_ring->tx_stats.restart_queue;
- 
+--- a/include/linux/phylink.h
++++ b/include/linux/phylink.h
+@@ -610,7 +610,7 @@ void pcs_get_state(struct phylink_pcs *p
+  *
+  * The %neg_mode argument should be tested via the phylink_mode_*() family of
+  * functions, or for PCS that set pcs->neg_mode true, should be tested
+- * against the %PHYLINK_PCS_NEG_* definitions.
++ * against the PHYLINK_PCS_NEG_* definitions.
+  */
+ int pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 	       phy_interface_t interface, const unsigned long *advertising,
+@@ -640,7 +640,7 @@ void pcs_an_restart(struct phylink_pcs *
+  *
+  * The %mode argument should be tested via the phylink_mode_*() family of
+  * functions, or for PCS that set pcs->neg_mode true, should be tested
+- * against the %PHYLINK_PCS_NEG_* definitions.
++ * against the PHYLINK_PCS_NEG_* definitions.
+  */
+ void pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 		 phy_interface_t interface, int speed, int duplex);
 
 
