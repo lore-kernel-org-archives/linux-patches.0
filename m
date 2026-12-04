@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383723;
-	b=CuKk1d8MRED9BE8qBf/C6p6KGY43lPpZDTyp5JKZphHJuk5eR1z2mlEprXRJ/eie5dSz
-	 Cr6xdw8boRJqVboNAalgE21/Kl2kvxLfjItMfcDTdYyKTXE5Mw92OezYTvDl5gFa8YB6g
-	 28SI6W4qGkoTUjNBN0W5JZmRTWkN2arr2RT48WlWfsggobKprcZSWj11DqF1mST/FmiD3
-	 9ZtUzWfNXP+0TwpQNBmyqRvjX0uWMROaWbb07IBHH8vsdXn/m1k8nKkqGvERm8A4S4mLX
-	 L85mvTykeBCiaIhl1FGpVg8J+mLdr2uY3O20/0XQkEXpB5hG17W0ceU2z62uLwAOj/w==
+	t=1796383725;
+	b=meAuLCAn7NROJEQwYo3/YI+HZIhqDIrnVhpDXSr3LIWfavDVXwqRUKVfgF5wOWYlFEF6
+	 0q/cIiohihdZTG4Vldh4XG6OE0wHBv2zab+oHylcvy3SVhkmvBEDZPxzTgxqXjHr5a49z
+	 aEkvcIaJuspFQBUoWcZXTOmPBh+E3pIHwvg/ZytSXwBuvr/0Q9HFcX6XslJon8zvlGgtM
+	 r9UfMmkx9zZARr+C66gOAiGHgSAb+f8TXGl37icdT2vaAiG1n9zWv7D1M5rYIpuxvk0VZ
+	 63AVVf/oa+/ZYJc6wwoDdVPeIqlR6rjZl3amXkRFIUvCEMMjNOB6U3BXQmDCOiT7rIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383725;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VZCByrtRjOeLdCb1VS4fckKn21PLeweI+KOuXgeuGuk=;
-	b=dSmejC0fPYyAoaankSleaRk/u29VX0CU6kyVfqrZNrCYWSBAwgvOm1My9SjhXdKgkZGy
-	 22KjfCsAsP2nnGyYAJELM4NnsWPEQ84C57x5AlJ3OUNKU731zU7lBIVYRE7KeSR+NIexg
-	 dmL7luMIF7+VnpUX6otlO2EFV8W1kImMI4PsVXO7xNUeTtwIEMvfTm18qhF/BdX63kBzc
-	 kJtKJw9bJoqpMduVC+pvUklRomLXBhetGbQtf3Jkddvw1/0iP+LwTc7ub7lAiJsgMNRZ/
-	 uZgt8zQ5K9uTQDIPx5J9+Jc+nmoUJUPEXn95DpKssY9HnMY5ZrScxCO61zZObAtS3qg==
+	bh=z/vKX0PiLXjGCvEdqkokkS1I5Sj4lUSW5C1qCxm+Lf4=;
+	b=AXazyi1kJaRN0bD7PloCjkUcBE0UdDhv3VjXiltd2LG/Cr67K8ESGRcUpR5T3qFzGrvl
+	 2xVLoiIZ+1YQPCopLMsXZGAzwvVftNM+aHZGFmG/Z0TXCBp5F1CcugkMnafkTJa5BwyF4
+	 sEgiXdOWP1x5bGeVIpSgid43tyi85KGS4UgBzjBLRzPjZ7hK5GYvZkGKfcnRz+AASMAUB
+	 KoNREg788/P+RoUMG4Pj8dGjBr6umFGX2ElnP2lrxuEJFjjDtfA6MpcZQrhNdxZXeh/F4
+	 LD5X1axte5PWs0rKYkwVTa27cynrDZdoxN7Nsk8R0yWiKqeZnTNhkHFgJrPG7gQzyGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8Q8ljKd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vuwbuw5H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C51606A69A;
-	Fri,  4 Dec 2026 11:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA207606A68D;
+	Fri,  4 Dec 2026 11:28:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8Q8ljKd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE501F0093A;
-	Fri,  4 Dec 2026 11:28:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vuwbuw5H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39C1D1F00A2D;
+	Fri,  4 Dec 2026 11:28:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383723;
-	bh=VZCByrtRjOeLdCb1VS4fckKn21PLeweI+KOuXgeuGuk=;
+	s=korg; t=1796383725;
+	bh=z/vKX0PiLXjGCvEdqkokkS1I5Sj4lUSW5C1qCxm+Lf4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D8Q8ljKd+32UnatYitJYHK+mLhz374yKNdSh7+waygj9y420FsQefi7bVpZ8MTiga
-	 eDkNc+eeakXmNZVi2Uts2EfpOWSbDC+viXcfihSxWRziRORNs5ciBXa1EiIeSK3Akd
-	 f/rXPZfCXiaaUGiqz60TzdVf8VWUv8aDXT6KV3WA=
+	b=vuwbuw5HqfLZXDPa1s6rUH1iET/Pn8mpk5X3Us2cXcZDMRUOZ2uQTykFyHCdqOzB/
+	 wwf0iywqjgxP6r+3Y5eLdIz1rXrCQjEqVnpg+zIccge/0QrOEoqnkSjYaxROE06ZU8
+	 DNyXRJyDPFtxedlKA+bzQx2w9EvaUcObXAaw8kvo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Andrey Misiurov <amisiurov@cloudlinux.com>
-Subject: [PATCH 6.12 326/555] drm/radeon: Bound GPIO I2C table entry count from VBIOS
-Date: Fri,  4 Dec 2026 19:06:09 +0900
-Message-ID: <20261204100622.322000351@linuxfoundation.org>
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Subject: [PATCH 6.12 344/555] drm/vmwgfx: avoid underflow when stripping short GuestInfo replies
+Date: Fri,  4 Dec 2026 19:06:27 +0900
+Message-ID: <20261204100623.126890063@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,77 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <amisiurov@cloudlinux.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-commit 7345797c8652c976d18dc4be4bae632557c3bc38 upstream.
+commit 05ee42f3dd5484415fac587d0efb8fe846b74c2c upstream.
 
-radeon_atombios_i2c_init() derives the number of GPIO I2C entries from
-the size field of the VBIOS GPIO_I2C_Info table and stores a bus for
-every valid entry in rdev->i2c_bus[i], which has RADEON_MAX_I2C_BUS
-(16) slots.  A table that claims more than 16 entries makes it write
-past the end of the array into the rest of struct radeon_device.  A
-size smaller than the common header wraps the subtraction and the loop
-walks far past the table.  radeon_lookup_i2c_gpio() uses the same
-calculation.
+vmw_host_get_guestinfo subtracts the two-byte reply prefix using
+max(reply_len - 2, (size_t)0). Since reply_len is unsigned, a one-byte
+reply wraps to SIZE_MAX instead of being clamped to zero. The subsequent
+copy can read past the host reply allocation.
 
-Reject undersized tables and cap the entry count at
-RADEON_MAX_I2C_BUS.
+Theoretically malformed host reply can reach this path when the driver
+queries the GuestInfo parameter used to enable VKMS.
 
-Fixes: f376b94fbc0a ("drm/radeon/kms: unify i2c handling")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ad5ddb2f77ff5e80b3c793f062dc1cad9907a2b9)
+Check the reply length before subtracting the prefix so short replies
+produce an empty payload and cannot cause an out-of-bounds read.
+
+Sashiko reported this while reviewing the i386 hypercall changes.
+
+Fixes: 89da76fde68d ("drm/vmwgfx: Add VMWare host messaging capability")
 Cc: stable@vger.kernel.org
+Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Link: https://patch.msgid.link/20261029215738.3010276-1-zack.rusin@broadcom.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/radeon/radeon_atombios.c |   22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_msg.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/radeon/radeon_atombios.c
-+++ b/drivers/gpu/drm/radeon/radeon_atombios.c
-@@ -125,6 +125,22 @@ static struct radeon_i2c_bus_rec radeon_
- 	return i2c;
- }
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
+@@ -431,7 +431,7 @@ int vmw_host_get_guestinfo(const char *g
+ 		/* Remove reply code, which are the first 2 characters of
+ 		 * the reply
+ 		 */
+-		reply_len = max(reply_len - 2, (size_t) 0);
++		reply_len = reply_len > 2 ? reply_len - 2 : 0;
+ 		reply_len = min(reply_len, *length);
  
-+/*
-+ * The VBIOS table size is not checked against the image; cap the
-+ * entry count to RADEON_MAX_I2C_BUS, the size of rdev->i2c_bus[].
-+ */
-+static int radeon_atombios_gpio_i2c_num_entries(uint16_t size)
-+{
-+	u32 bytes;
-+
-+	if (size < sizeof(ATOM_COMMON_TABLE_HEADER))
-+		return 0;
-+
-+	bytes = size - sizeof(ATOM_COMMON_TABLE_HEADER);
-+	return min_t(u32, bytes / sizeof(ATOM_GPIO_I2C_ASSIGMENT),
-+		     RADEON_MAX_I2C_BUS);
-+}
-+
- static struct radeon_i2c_bus_rec radeon_lookup_i2c_gpio(struct radeon_device *rdev,
- 							       uint8_t id)
- {
-@@ -142,8 +158,7 @@ static struct radeon_i2c_bus_rec radeon_
- 	if (atom_parse_data_header(ctx, index, &size, NULL, NULL, &data_offset)) {
- 		i2c_info = (struct _ATOM_GPIO_I2C_INFO *)(ctx->bios + data_offset);
- 
--		num_indices = (size - sizeof(ATOM_COMMON_TABLE_HEADER)) /
--			sizeof(ATOM_GPIO_I2C_ASSIGMENT);
-+		num_indices = radeon_atombios_gpio_i2c_num_entries(size);
- 
- 		gpio = &i2c_info->asGPIO_Info[0];
- 		for (i = 0; i < num_indices; i++) {
-@@ -176,8 +191,7 @@ void radeon_atombios_i2c_init(struct rad
- 	if (atom_parse_data_header(ctx, index, &size, NULL, NULL, &data_offset)) {
- 		i2c_info = (struct _ATOM_GPIO_I2C_INFO *)(ctx->bios + data_offset);
- 
--		num_indices = (size - sizeof(ATOM_COMMON_TABLE_HEADER)) /
--			sizeof(ATOM_GPIO_I2C_ASSIGMENT);
-+		num_indices = radeon_atombios_gpio_i2c_num_entries(size);
- 
- 		gpio = &i2c_info->asGPIO_Info[0];
- 		for (i = 0; i < num_indices; i++) {
+ 		if (reply_len > 0)
 
 
