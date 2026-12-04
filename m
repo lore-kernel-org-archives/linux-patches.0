@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380955;
-	b=rXQWCssTq8zy7AwKhlpihIvMaqDQ56oLnRVKWj2n1eQtNc5kL7a6bT2v85sgqW3wHJHR
-	 UXsc6hRk7vJT3CqVchKUmr5rfCFGhgr9JbYKmnGwxjvzF7VYnaplysRYg5KHVSDV6HXCY
-	 iSDLuJcXMfg9KZFjwZfCv4QUPIMefjdkgCE+a0Y1qH2FezHhA0BoUUI5AEyr6WmssI56L
-	 ady+TZzBntnLuxdVDNHJs41mAdv9O0MSGk8pGdDptmZOV8YzrWm8XEIyRw56KYpg+fP0T
-	 UoM4UYLuwrG/Vel+adXZGComqnZ+8TwBNAGMqA3t9tE1WYtn2MJhZiAFSxRMk/v2HmA==
+	t=1796380957;
+	b=DA68NR2NgjVeM+yB6a16yBRqWIqC1jgodDcZIY9k3iihCjPSxoh6c6YfkbNJ7q4i7/kO
+	 Bw7VUW595LI3+xyEPABvaXpvqhf/f3CDaAiwbbO+SQ5Q28XkOwtx9KFk/JxlbV7XTPHIn
+	 8KJJX59FTCMFhLPR/qBAhBvGh3GjyRw3FFD6B/l2JQE/ayifeirxgpucXFUg5Rrw4vk6A
+	 +vdmv+/PuNCf3BelU2esB6jHzva8yOADG6cLw1p1wQ+VeL34/KlYj06f1ehxCrAhEbe+t
+	 IFcRFU2sWUDPhZf6GDm8UMS4UyJ32aPTVRHIHaTe3z+LJQtCyFMH+rc5Md48Pn2q+bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380957;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LLckUniUyM8rFfQD0Z4aHKVPtoxNgafdA/VMTT0I8VE=;
-	b=5gvgjr9XAKwGU8Kr6vyTlg4YO3cK2o7edhqeSgf7a7tqTyxdZps8b0Uv6ZRyW29Wey21
-	 8SzAez+eHU39MatQQ9RZqhuGHKlJn5kvdRIoeyIyPLBRXvUX8X826oM2DjhsfafXUpwtV
-	 y4osp6efdwfU1wVCMPI4oCptxbamRjmNvf3m4OkTJhnxRZxAmWXRvNlsfhYleyOe0ZF6c
-	 f6Ot/z/TmAl0FohflxInub1eoSWg3Oe724fF3WTwisF31YdZi40JbQvLCUq/WN6pguPh7
-	 OK13jahd9ux166s3SWprq2TLQjR/hWqPCQOXcE7dwnzDVddLzlrPLQbZYaqQNMs6gfg==
+	bh=7YewAlheaXmUh+89anEGcz0voXemnm1G18Lke+zOgAc=;
+	b=mUBSRUFl0t0Q/S1z3siknEXgXd2IpEUjh0sh9ObfRyf/Pvi1INK/dOWrSBtMVV/Ag0W8
+	 K631IMjwe4T8QoMMNGssc4I7OkR992r373nEmeSBWx1OYNlxY6u41OAEGpk9LgvpOdufF
+	 OeP7ldBS78syu/Fm2vDmTcOMQTP1gU3fV4M7JNGCXjA5waIoW7T9MQwH6zmeFj0MKyUN3
+	 8vEOFfxYwsWZdoKbbueLJBcgKmOex+jkPIYRa3J2KZfURLGDvD65Nh6cmCnDg4mF+AcF7
+	 jKtNqraIsWJAOLLwLnLf/ZCsVDb7M1qKZ1pv+6rRviLJ3bZhpCQ0mtVRqX5V0uWZchg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hnxv2LCV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OhzkFwyS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DE7606A322;
-	Fri,  4 Dec 2026 10:42:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9190606A322;
+	Fri,  4 Dec 2026 10:42:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hnxv2LCV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2D741F000C2;
-	Fri,  4 Dec 2026 10:42:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OhzkFwyS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DB71F000C2;
+	Fri,  4 Dec 2026 10:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380955;
-	bh=LLckUniUyM8rFfQD0Z4aHKVPtoxNgafdA/VMTT0I8VE=;
+	s=korg; t=1796380957;
+	bh=7YewAlheaXmUh+89anEGcz0voXemnm1G18Lke+zOgAc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hnxv2LCVG7D2fyDB35IUVLDlhVNH3/8dBjT5WE1kboef+u8DVhO01mySu5RrgipsK
-	 SIC4OnHwKTvvRid7Ei/7IpDQWJ5od+0L1GcyFjTMNKBHJ375dVFlITBCZTMTr1uioq
-	 GpG0LPJmcBpJ8Q6ih8fsl7ylSkfa4CVcIXN5EnVc=
+	b=OhzkFwySU25evNF06QA43eIkkXTukGrKBtLHyKCzSanXvxO2ziEPB3LDuHH4DVCBa
+	 RhNfAsUiXCpZzqSesTp1u4SD+mwyhS+CGpt3aepqdVrEpQheitEpousZh0eb5CZBSe
+	 286/Mn4xusPJWf+hRd1cLxZStPDMnCHEIQ4Z5/cM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Rosen Penev <rosenp@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 497/742] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take
-Date: Fri,  4 Dec 2026 19:06:01 +0900
-Message-ID: <20261204100648.337172271@linuxfoundation.org>
+Subject: [PATCH 7.3 498/742] hwmon: (dell-smm) Reject out-of-range pwm values
+Date: Fri,  4 Dec 2026 19:06:02 +0900
+Message-ID: <20261204100648.368288363@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,49 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Rosen Penev <rosenp@gmail.com>
 
-commit 69624d7d821ec7d3f9801e86acf555a8edc82f99 upstream.
+commit 7494b0c50c9fcd9f9f5235777bb506dd45676557 upstream.
 
-The fan_max module parameter is used without any range check, unlike
-fan_mult. dell_smm_init_hwmon() allocates the nominal speed table with
+dell_smm_write() scales the value written to pwmN with
 
-	devm_kmalloc_array(dev, data->i8k_fan_max + 1, ...)
+	DIV_ROUND_CLOSEST(val, data->i8k_pwm_mult)
 
-and fan_max=4294967295 wraps the count to 0. devm_kmalloc() then
-returns ZERO_SIZE_PTR, which the first successful nominal speed call
-writes through.
+before clamping the result to the valid fan states. The rounding adds
+i8k_pwm_mult / 2 to val first, which overflows for values near
+LONG_MAX and wraps to a large negative number. That is then clamped to
+0, so writing a huge value turns the fan off instead of running it at
+the highest speed. With the default fan_max of 2, writing any value
+from LONG_MAX - 63 up to LONG_MAX selects fan state 0.
 
-Values above 255 are also meaningless: the fan state is passed to the
-BIOS as fan | (speed << 8), so the higher bits end up in other parts of
-the request. Large values that do not wrap still cost one SMM call per
-state and fan while probing.
+The pwm range is well defined, so return -EINVAL for values outside
+0 to 255, as is the convention for pwm attributes.
 
-Fail probing if the maximum fan state does not fit in a byte, like the
-existing check for fan_mult.
-
-Fixes: 81474fc2fae9 ("i8k: Add support for configurable maximum fan speed value")
-cc: stable@vger.kernel.org
+Fixes: e7f5f275c62a ("i8k: Implement hwmon based fan speed control")
+Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/6d3b86acf6713e9286e60ecf788582e840946238.1794633179.git.rosenp@gmail.com
+Link: https://patch.msgid.link/20261118040417.19049-1-rosenp@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/dell-smm-hwmon.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/hwmon/dell-smm-hwmon.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
 --- a/drivers/hwmon/dell-smm-hwmon.c
 +++ b/drivers/hwmon/dell-smm-hwmon.c
-@@ -1248,6 +1248,12 @@ static int dell_smm_init_data(struct dev
- 		return -EINVAL;
- 	}
- 	data->i8k_fan_max = fan_max ? : I8K_FAN_HIGH;
-+	/* The BIOS takes the fan state in a single byte */
-+	if (data->i8k_fan_max > U8_MAX) {
-+		dev_err(dev, "maximum fan state %u is too large (max %u)\n",
-+			data->i8k_fan_max, U8_MAX);
-+		return -EINVAL;
-+	}
- 	data->i8k_pwm_mult = DIV_ROUND_UP(255, data->i8k_fan_max);
+@@ -1030,6 +1030,9 @@ static int dell_smm_write(struct device
+ 	case hwmon_pwm:
+ 		switch (attr) {
+ 		case hwmon_pwm_input:
++			if (val < 0 || val > 255)
++				return -EINVAL;
++
+ 			pwm = clamp_val(DIV_ROUND_CLOSEST(val, data->i8k_pwm_mult), 0,
+ 					data->i8k_fan_max);
  
- 	return 0;
 
 
