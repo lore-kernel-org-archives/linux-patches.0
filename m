@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385893;
-	b=eVSQ4uuYPduSBt9rEOVaYqEMSa9yxDaiUbh9FibpGZYhkGpKKSjMl72u/Fwf2qEwxH0V
-	 XYIQzWd8LItuGhadZvAbjuIkGdLCJluv0I3rRINXwtDmRDM/WNredr+TIesQ2BSFMmiYs
-	 V0SaJwy31MybmYCYfn/udHpU2BTTU6JDgodiXewxAdC59+Itf+iyQpexndzi2xqzkWR7p
-	 c30NlCKDYjlQ698Q5SVPGW7mUm8FCdEThbOn4aP7nKbGH+Kjl8FrhHJCV/vDHF0ZTHCiv
-	 sS8mflpW/G8OiikxXcvuRI+0PwlTJPh7LnRzRSg15IdZDl5du4AMNqBH1qPbSOsdjIA==
+	t=1796385896;
+	b=dLstXYJzhlVmNxszD4i3RyXgcZgOlkGJjpO6DOdScZ972YdDnF5le6T5pN5cTrOkj69y
+	 2AFk9IB38Vtk/03duzkkrbUMZsayJhSTO5FPNlQWlI2M7oYD9R2bCrv35LAiw/Tv4+oo9
+	 XyYmkpaDjb8sXou8VbI/nyj4xmDJtAYMyyAYRRfynSKMbHkCKU8KfMi+tobPvUlCgn16N
+	 Tl83IUq8JFbrKasOODZDLRaT5zE6GJkaf1H0LTgcNttAV3bzXhiWBjjEUv2SndgqLF/lE
+	 5D6e9zOdW3jzoynbAW7fHZMPKZD5YbNYVaM+zwaNx/SSeRphTGg8iPkDjOxJaR8UTHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385896;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RLO7XgF5HBAUyOVtU0nibIRq/VtiUvArMDGhrX8lNJQ=;
-	b=r+ZpurUMn74dfdXVdF2eeDC7HKzuGG5Tupc+3rceM8gkB4v31vdS2INJEpxq+69AO6st
-	 cASPtXW0uxbUm0RY/JtGnRjfqvyzvAHRmclPwAAyCIP6Wv2w6u542RNGuRdFyc336yj0/
-	 InOOvq947yhYOx0/icexaWt2XBAP3Hdt0eZMzdhXFYP4vO3aut9WjEJR5mJpH+hWtmvUI
-	 y8tAQeIwl/uTd71Y8hUby/ot50bFjOXCTPSm44fNPQygZv+TKDYmnQ1iwRjKvojKzV+58
-	 8E9ws+GwWE0k82eTzRessmqTQAL3CNPdea2N0CAUhPvV9gIq228mglFbD8KNPNTuwSQ==
+	bh=8ZjeeycwQJ0n669DnRrnQfTUxLGRbQvdlloMsujTNck=;
+	b=PPQmhTn79SHy9ODMgT3LE8XNzwMz+3lXY4g6qOL1UgODNhnzxVW8LocTc/uEaOLJYpPO
+	 Uo8Qxwf8KtBdly45LglymRdg3zI1WzAMxqfWL98nKPD4kKtgrxF4IpQjioD/exBDneJ4P
+	 +nor8A4ckHUn+fx0PWVik44O6DO5eWYi4auqazRVaJrFKv+wrgcGERvh6Lw0jwiL4lhLn
+	 JpzF8GG8r2SQrfEZ9m4rZuv7wlQWTj49uS7EuTcBadVc+4Syy/NncjUPUc6e+VW9shbn3
+	 7GF47hnAHSoR8WFMPCJyJOfMRDSvPYQM6q54JQHBYK5PdyioFRQHj+MQXTR+Edx0AKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvdAwqec;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0WUe4wrf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F1A606A322;
-	Fri,  4 Dec 2026 12:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA10606A322;
+	Fri,  4 Dec 2026 12:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvdAwqec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E4E1F00897;
-	Fri,  4 Dec 2026 12:04:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0WUe4wrf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CD991F00935;
+	Fri,  4 Dec 2026 12:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385893;
-	bh=RLO7XgF5HBAUyOVtU0nibIRq/VtiUvArMDGhrX8lNJQ=;
+	s=korg; t=1796385895;
+	bh=8ZjeeycwQJ0n669DnRrnQfTUxLGRbQvdlloMsujTNck=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wvdAwqecV7vgYAh5/fEW1vnezhJbRsNqfVaxVjuVDbnEaHlQXSvKD8GUin11aKyWS
-	 LfOgAgZcjF9aI4bv0gEH5k9iAvwOaac/PkMY4ilz6NBbStE+SPo3dZJWnW5sOPuA6a
-	 O4DkAyXIdAC4IG5CwTmOrZ3tm7sDYssrOjPbnp2o=
+	b=0WUe4wrfSMRgq5Ql8x92bJrhCB/554KAoOYjZZCo+LGa7ntgSZmxrbhWaPaqyBJZe
+	 xIDCpRFd3+0Op0TkRIEcS243mxdIDEgV/qYFUdVaCyHI4kEZgiu/hUTn3Z3uovWCoY
+	 cIjDVWo9uhwjGK2pwZRHqTG4eEqb4QWNtzzIC8yA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Zi Yan <ziy@nvidia.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Chen-Yu Tsai <wens@csie.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-sunxi@lists.linux.dev,
+	Huacai Chen <chenhuacai@loongson.cn>,
+	Binbin Zhou <zhoubinbin@loongson.cn>,
+	Ulf Hansson <ulf.hansson@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0719/1167] mm, page_alloc: pass zone pointer to trace_reclaim_retry_zone
-Date: Fri,  4 Dec 2026 19:02:26 +0900
-Message-ID: <20261204100720.799592332@linuxfoundation.org>
+Subject: [PATCH 6.6 0737/1167] mmc: sunxi: Use devm_mmc_alloc_host() helper
+Date: Fri,  4 Dec 2026 19:02:44 +0900
+Message-ID: <20261204100721.266745746@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,87 +73,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Binbin Zhou <zhoubinbin@loongson.cn>
 
-[ Upstream commit 6c48b3ab4ee435c41c3395d31e8ec3dbccc3478c ]
+[ Upstream commit 5a8af27596118f3e6a121059ac7ac8c299bee164 ]
 
-should_reclaim_retry() walks a zonelist and passes the zoneref pointer
-to the reclaim_retry_zone tracepoint, which loads the zone from the
-entry again to find the node.
+Use new function devm_mmc_alloc_host() to simplify the code.
 
-Memory hotplug rebuilds the zonelists in place while allocations are
-under way. When a zone in front of the zoneref entry has become empty,
-the entries move up, and this one can be the end marker by the time the
-tracepoint looks at it. zonelist_node_idx() then dereferences a NULL
-zone. Short of that, the event can name another zone than the one its
-numbers belong to.
-
-Pass the zone pointer instead of the zoneref pointer.
-
-Fixes: d379f01de095 ("oom, trace: add oom detection tracepoints")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Link: https://patch.msgid.link/20261101021340.2251928-4-gourry@gourry.net
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Cc: Chen-Yu Tsai <wens@csie.org>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>
+Cc: linux-sunxi@lists.linux.dev
+Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
+Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
+Link: https://lore.kernel.org/r/ee7726b1ea37084258a5d8cec67cad12473152c2.1748933789.git.zhoubinbin@loongson.cn
+Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Stable-dep-of: e35e360bd668 ("mmc: sunxi: fix clock and runtime PM leaks on probe failure")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/trace/events/oom.h | 8 ++++----
- mm/page_alloc.c            | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ drivers/mmc/host/sunxi-mmc.c | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-diff --git a/include/trace/events/oom.h b/include/trace/events/oom.h
-index 8c834a0d22817..008c62cc078b1 100644
---- a/include/trace/events/oom.h
-+++ b/include/trace/events/oom.h
-@@ -33,7 +33,7 @@ TRACE_EVENT(oom_score_adj_update,
+diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
+index e0ab5fd635e6c..cc7c8594a6cac 100644
+--- a/drivers/mmc/host/sunxi-mmc.c
++++ b/drivers/mmc/host/sunxi-mmc.c
+@@ -1369,11 +1369,10 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 	struct mmc_host *mmc;
+ 	int ret;
  
- TRACE_EVENT(reclaim_retry_zone,
+-	mmc = mmc_alloc_host(sizeof(struct sunxi_mmc_host), &pdev->dev);
+-	if (!mmc) {
+-		dev_err(&pdev->dev, "mmc alloc host failed\n");
+-		return -ENOMEM;
+-	}
++	mmc = devm_mmc_alloc_host(&pdev->dev, sizeof(*host));
++	if (!mmc)
++		return dev_err_probe(&pdev->dev, -ENOMEM,
++				     "mmc alloc host failed\n");
+ 	platform_set_drvdata(pdev, mmc);
  
--	TP_PROTO(struct zoneref *zoneref,
-+	TP_PROTO(struct zone *zone,
- 		int order,
- 		unsigned long reclaimable,
- 		unsigned long available,
-@@ -41,7 +41,7 @@ TRACE_EVENT(reclaim_retry_zone,
- 		int no_progress_loops,
- 		bool wmark_check),
+ 	host = mmc_priv(mmc);
+@@ -1383,15 +1382,13 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  
--	TP_ARGS(zoneref, order, reclaimable, available, min_wmark, no_progress_loops, wmark_check),
-+	TP_ARGS(zone, order, reclaimable, available, min_wmark, no_progress_loops, wmark_check),
+ 	ret = sunxi_mmc_resource_request(host, pdev);
+ 	if (ret)
+-		goto error_free_host;
++		return ret;
  
- 	TP_STRUCT__entry(
- 		__field(	int, node)
-@@ -55,8 +55,8 @@ TRACE_EVENT(reclaim_retry_zone,
- 	),
+ 	host->sg_cpu = dma_alloc_coherent(&pdev->dev, PAGE_SIZE,
+ 					  &host->sg_dma, GFP_KERNEL);
+-	if (!host->sg_cpu) {
+-		dev_err(&pdev->dev, "Failed to allocate DMA descriptor mem\n");
+-		ret = -ENOMEM;
+-		goto error_free_host;
+-	}
++	if (!host->sg_cpu)
++		return dev_err_probe(&pdev->dev, -ENOMEM,
++				     "Failed to allocate DMA descriptor mem\n");
  
- 	TP_fast_assign(
--		__entry->node = zonelist_node_idx(zoneref);
--		__entry->zone_idx = zonelist_zone_idx(zoneref);
-+		__entry->node = zone_to_nid(zone);
-+		__entry->zone_idx = zone_idx(zone);
- 		__entry->order = order;
- 		__entry->reclaimable = reclaimable;
- 		__entry->available = available;
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index a9f36007f6778..f9321e1197f9d 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -3894,7 +3894,7 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
- 		 */
- 		wmark = __zone_watermark_ok(zone, order, min_wmark,
- 				ac->highest_zoneidx, alloc_flags, available);
--		trace_reclaim_retry_zone(z, order, reclaimable,
-+		trace_reclaim_retry_zone(zone, order, reclaimable,
- 				available, min_wmark, *no_progress_loops, wmark);
- 		if (wmark) {
- 			ret = true;
+ 	if (host->cfg->ccu_has_timings_switch) {
+ 		/*
+@@ -1481,8 +1478,6 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 
+ error_free_dma:
+ 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
+-error_free_host:
+-	mmc_free_host(mmc);
+ 	return ret;
+ }
+ 
+@@ -1498,7 +1493,6 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
+ 		sunxi_mmc_disable(host);
+ 	}
+ 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
+-	mmc_free_host(mmc);
+ }
+ 
+ #ifdef CONFIG_PM
 -- 
 2.53.0
 
