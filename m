@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387616;
-	b=NMuT9wO9UgLXymKXyjoInvovzm8JJAZvh8v7RG7/QnxoXZdqSD0NhMxiyO0SOrnFVroh
-	 2/3OHZjBmkXja+k3v/ip0IcJuwTHO+eL6giMvzv+SLUZ9H57z46nEGr/jpDu/28pH4ALE
-	 tmHj9t4ov5pijVjHLv0XJj2FNmm8WkM87a+hfErngeLO2dxcbEALkK5DkN0TWnZkFcHdx
-	 MD/Dl3qaQ4BV5RdWnnZek+b5E8EOftF5UEF0ttTYJ2ifRHYaMmZD9SyNnjcvsW2G+w5Fj
-	 NyXAltyQAitjrJYd5SPVOW19K4IDSrTA0RHkfFfbTB0o7/jjF+sAEbNQRLNO5G1kOkw==
+	t=1796387618;
+	b=eYJtWGnR81bo9RjjMzC8TW1JinaP7aiT1O1T2iCqY93koWbdnVPEm0P54tnZ2tJxTmd3
+	 YuHaKErRSRyty8cVksV1/AjjjozJWMSn7qD6PFqPI+SrAKyH6XDq9MuD9+HY2G8yXbzsu
+	 BKYqxaJR1FpliE4orI9ZcnafPKijdR8PEbRUIz2SgZdYNxTZXaSeg+8zvVmyfYjCToNXk
+	 boe+zjfsAqOU1e/ioyBxZuLrzD/To5BxeMmUa9GzKcX4EzIyOwOKuanPiHlNupTpzPiVc
+	 tiynu3vtS/dgCQ4qE+lGMD3WOw0dJZKzK2cqjVKf1bH1NvG9AJ/u+GhGUhgfbaLmVTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1f5JOwIER/DI9R2JIWanPIxvLh+Oq/D56B10WhpqtLo=;
-	b=abqL3Fcc/vVLmUE4KoVCA0ubtN/wX+woHER+uwExjNOXjDVMcgqsWtBhAfjsc0TY/+TO
-	 auMjmVD6WnjdNNrm/EbuYzyX8U+kIbKIaB2GMK2dc7QptlnMXnwi+h7FJ0WrH1TGQcydY
-	 /9uxSlE8JWY34xDwMpQg/zsYDnL6yI1L9TMh+5AKtpDditvYM6icvooxVLZ/kuBHE2R30
-	 yF07N2cQ1+tZydP9pPG81YK5s0HrOq4ZhvDvX+xug9Mirs+iDIllZDLlvcF1sSYzEPfYq
-	 dlOO4G9MMboZqTDE0nPrQjrj+h5e+IKDqfDXdPW8eWMeK7/2Z6rVIv3sMrSV08r6wsA==
+	bh=Szx5kP/w+C+nZSZzIV9Bkx0mQG+krzH+9fF+XAIfB3c=;
+	b=fnTTs53cLaA0Q4QfNZAxQi+UeRtccT/Fm9dh0KA75Oqa22fXwKfvsrMsb5VO7BtCttxX
+	 BilLaw+PsZwZrYsHNdZ5onN4W99m4x5VeyajDCPCYvOoF/PRqccNq9iccdKliCleW/42R
+	 uAe3dJgoqjRxb9dfjB0tCmJPVKQvzmN1UHIZr+Tnmb26dmZEfcRzEFHhItnzNkYyJ8DrV
+	 NyDzkyGLnBLqB2GB9i9tvZTKjxbb3FMeJC7p/fk4Ab6AHjeoDBwoatBkC+6srJAMXPhoC
+	 l/BqFS27ZI4BaYGlYIJFt9T3/dE7iTE5Oduiz5XkPVN/MdLJzRcqegTMT1SM7ykP2bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t5daE+rK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wrSb1dxT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA90606A32C;
-	Fri,  4 Dec 2026 12:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D498606A322;
+	Fri,  4 Dec 2026 12:33:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t5daE+rK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88AEB1F00933;
-	Fri,  4 Dec 2026 12:33:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wrSb1dxT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03AA1F00897;
+	Fri,  4 Dec 2026 12:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387616;
-	bh=1f5JOwIER/DI9R2JIWanPIxvLh+Oq/D56B10WhpqtLo=;
+	s=korg; t=1796387618;
+	bh=Szx5kP/w+C+nZSZzIV9Bkx0mQG+krzH+9fF+XAIfB3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t5daE+rKm6bNcRMK2QU1e5VABf0kZHmzQaBUI5Bl41pfnMdIVhMVffwLFAz8azZgd
-	 eVEQd4R/QFHeDP83nH+6/OFiUVP13eBLa/bTlitmKKtfhJjYnpu8ffmcRR4YlgTxeO
-	 L0npxNQW3jELTF6CWq01Qfms8k13OdfLZJYj98K8=
+	b=wrSb1dxTN9VAt/Hi+az05DRT5W41KtryuWIuNVbuA4v+pr5tYFl7m9R+GHbQ+kn9T
+	 GcV70wFSVNZFUsK/VbhAzaowX3VXZ1wftnF5SfGcjwcHE+W6Sp0avSRXeRpD93iZCw
+	 4JT0A97CHq2Pb/hRUu+BwSIDPP4xvD0MBTRA4h2E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alison Schofield <alison.schofield@intel.com>,
-	Li Ming <ming.li@zohomail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Dave Jiang <dave.jiang@intel.com>,
+	Li Ming <ming.li@zohomail.com>,
+	Richard Cheng <icheng@nvidia.com>,
+	Alison Schofield <alison.schofield@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0279/1059] cxl/hdm: Make switch decoder target parsing endian-safe
-Date: Fri,  4 Dec 2026 18:56:50 +0900
-Message-ID: <20261204100651.500226682@linuxfoundation.org>
+Subject: [PATCH 6.1 0280/1059] cxl/hdm: Restore commit_end when decoder enumeration fails
+Date: Fri,  4 Dec 2026 18:56:51 +0900
+Message-ID: <20261204100651.525380563@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,75 +73,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Alison Schofield <alison.schofield@intel.com>
 
-[ Upstream commit 3f846646b3d3b5699139e686e1107d231a725860 ]
+[ Upstream commit 7dae18c39e99813461db6ef3fc13f077452109ce ]
 
-Switch decoder target IDs are stored one per byte, starting with
-target 0 in the least significant byte. The current code accesses
-those bytes in memory order, which only matches register order on
-little-endian hosts.
+commit_end tracks the highest committed decoder on a port. It gets
+advanced before decoder enumeration is complete, so a later failure
+leaves it pointing at a decoder that was never added. The next probe
+then rejects decoder0 as out of order and enumeration fails.
 
-On big-endian hosts, the target IDs are reversed and the decoder is
-associated with the wrong downstream ports.
+Reset commit_end to the uncommitted baseline once the decoders are
+torn down, so a subsequent probe rebuilds it from scratch. Register
+the reset before the decoders are added so that on unwind it runs
+after every decoder has been unregistered. This prevents commit_end
+from dropping below the highest committed decoder still registered and
+exposing an inconsistent value to a concurrent reader.
 
-Place the register values in a byte array in little-endian order and
-index the target IDs from there, so the target mapping is independent
-of host endianness.
+Protect the commit_end advance in the DVSEC emulation path against
+concurrent readers, matching the register-programmed path.
 
-Fixes: d17d0540a0db ("cxl/core/hdm: Add CXL standard decoder enumeration to the core")
-Signed-off-by: Alison Schofield <alison.schofield@intel.com>
+Fixes: 176baefb2eb5 ("cxl/hdm: Commit decoder state to hardware")
+Fixes: b777e9bec960 ("cxl/hdm: Emulate HDM decoder from DVSEC range registers")
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
 Reviewed-by: Li Ming <ming.li@zohomail.com>
-Link: https://patch.msgid.link/b0526825b3c3ffdb78837563e178d9aa27b6bbb8.1786143520.git.alison.schofield@intel.com
+Reviewed-by: Richard Cheng <icheng@nvidia.com>
+Signed-off-by: Alison Schofield <alison.schofield@intel.com>
+Link: https://patch.msgid.link/4802c5abc906b858a4754bfc4fa3e4c2c455d0c3.1786143520.git.alison.schofield@intel.com
 Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+[ sashal: Dropped the DVSEC-emulation hunk and the write lock (neither exists here), so commit_end is reset with a plain port->commit_end = -1 in the devm callback. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cxl/core/hdm.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/cxl/core/hdm.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
-index 689df3b86b026..c70a438d200e1 100644
+index c70a438d200e1..6c359d32d0ff9 100644
 --- a/drivers/cxl/core/hdm.c
 +++ b/drivers/cxl/core/hdm.c
-@@ -2,6 +2,7 @@
- /* Copyright(c) 2022 Intel Corporation. All rights reserved. */
- #include <linux/io-64-nonatomic-hi-lo.h>
- #include <linux/seq_file.h>
-+#include <asm/unaligned.h>
- #include <linux/device.h>
- #include <linux/delay.h>
+@@ -834,6 +834,13 @@ static int init_hdm_decoder(struct cxl_port *port, struct cxl_decoder *cxld,
+ 	return 0;
+ }
  
-@@ -715,15 +716,12 @@ static int init_hdm_decoder(struct cxl_port *port, struct cxl_decoder *cxld,
- 			    u64 *dpa_base)
++static void cxl_reset_commit_end(void *data)
++{
++	struct cxl_port *port = data;
++
++	port->commit_end = -1;
++}
++
+ /**
+  * devm_cxl_enumerate_decoders - add decoder objects per HDM register set
+  * @cxlhdm: Structure to populate with HDM capabilities
+@@ -842,7 +849,7 @@ int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm)
  {
- 	struct cxl_endpoint_decoder *cxled = NULL;
-+	u8 target_id[CXL_HDM_DECODER0_TL_TARGETS];
- 	u64 size, base, skip, dpa_size;
- 	bool committed;
- 	u32 remainder;
- 	int i, rc;
+ 	void __iomem *hdm = cxlhdm->regs.hdm_decoder;
+ 	struct cxl_port *port = cxlhdm->port;
+-	int i, committed;
++	int i, committed, rc;
+ 	u64 dpa_base = 0;
  	u32 ctrl;
--	union {
--		u64 value;
--		unsigned char target_id[8];
--	} target_list;
  
- 	if (is_endpoint_decoder(&cxld->dev))
- 		cxled = to_cxl_endpoint_decoder(&cxld->dev);
-@@ -803,10 +801,12 @@ static int init_hdm_decoder(struct cxl_port *port, struct cxl_decoder *cxld,
- 			return -ENXIO;
- 		}
- 
--		target_list.value =
--			ioread64_hi_lo(hdm + CXL_HDM_DECODER0_TL_LOW(which));
-+		put_unaligned_le32(readl(hdm + CXL_HDM_DECODER0_TL_LOW(which)),
-+				   &target_id[0]);
-+		put_unaligned_le32(readl(hdm + CXL_HDM_DECODER0_TL_HIGH(which)),
-+				   &target_id[4]);
- 		for (i = 0; i < cxld->interleave_ways; i++)
--			target_map[i] = target_list.target_id[i];
-+			target_map[i] = target_id[i];
- 
- 		return 0;
+@@ -875,9 +882,17 @@ int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm)
+ 		return -ENXIO;
  	}
+ 
++	/*
++	 * Reset commit_end after all decoders have been torn down so a
++	 * subsequent probe rebuilds it from scratch.
++	 */
++	rc = devm_add_action(&port->dev, cxl_reset_commit_end, port);
++	if (rc)
++		return rc;
++
+ 	for (i = 0; i < cxlhdm->decoder_count; i++) {
+ 		int target_map[CXL_DECODER_MAX_INTERLEAVE] = { 0 };
+-		int rc, target_count = cxlhdm->target_count;
++		int target_count = cxlhdm->target_count;
+ 		struct cxl_decoder *cxld;
+ 
+ 		if (is_cxl_endpoint(port)) {
 -- 
 2.53.0
 
