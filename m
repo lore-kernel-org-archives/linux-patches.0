@@ -1,63 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381611;
-	b=O+4LxuBIiNjUeVgGKNPsSy3Vm/BoLUrv3XHosKLEJ7rKRbbuYY5pEQmOh7GFqanl+Xex
-	 92Cyn378XS/7YMLe31iYDZzn9lsjsdBQjWc/pVFOxPGF1GMNar1je0DOGYQTGFG+Wpnt7
-	 G4BcasYShn5LHdRsraXFCBc4OmNpYkVwIzdmrR6Sxo34dm2A9MeszaGH5h5WZcQkCTJan
-	 yWlDGzlYn/Ksh2Vba0YrzF4rOkhjh+xiJk5YQ977p8DBXgQ8LvuVpBg8RD4LXff1wE5nw
-	 pjpjvxv3H2TZ0NRga6Z0wlWe0nOtHZSdQ6Han86qHDd/R7gaFoYBkwPLzTZzpBLBUhg==
+	t=1796381614;
+	b=m8jLXehEq9eonEmvAGtDh4WOyq9/hrVH202wPKwtw2YDVGhQwDAtZiuWBIqLjEfjcVQY
+	 Ot8am8QwcuU1jWkMzUTzKftSNmWdmeUKLgKtwSsTm5qNxe88NvFa0inUgQ9CruBk/GwxL
+	 xwXncfIPHL9AjpJUV5FwuhBJvM8JnCTOXtpZrBYDbxQvf3/VleclCBieHV+01LXwmP7ws
+	 JK5LX6dFHHcVk72UtatzjxhaLSowozV/BH9K/pz1Eh5K1F5V8FQDA9zbNX8OzsBHHejiq
+	 dnTsLYZCqnEw45ox6zcwnn1moN1RjNxzRxu1tMdQymdwFk62iGfy+6Gf07ATC/AasJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381614;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6URJnXCYN7xwwvFQzaya85dSlI7VPptNnCAQy38GXNE=;
-	b=NDSAGrHd5xlxmGyqAUvKcJsufq0BouXXXznCHjN2VmX5SnEHm+ePYHXuFH2KjsKO7QUR
-	 O7mZpWB3a85AfrC/LtOtAsrxtS/cKYPPxDNyPD9BEVFqpLgjUpvQlwLVlvvHIk6Zc5evw
-	 YAsTqPlGtLmwsoIT+baRLCGRbZwAyEaJ7PWsZPV2rQIQGIPH34EVeAhkv7Rv2dMBsAv5C
-	 zbF+YUG0PGBQdDge0SgMk7Soao84vhc9oO5ytz+AWSciDOn5ZVUAxPryRWZmGycqhA1YS
-	 AnPqWa3MOeHuRgmQk3+GtarUfBn7vVzf2fvGA25OUkEpuARA2bnHenpgyfLZjnof5hg==
+	bh=nd94p6ABUKpPekQUKu6Z7X0yemLMunWOQ4T0QzpBkDg=;
+	b=Y3wV/Qwl7p7sA71CAxr+Ft0vXc21VMZcpg1WZtxcjj0XkSRoWpLkvWLTfd6wtQcuDx8t
+	 WJfckaIlT6DxIuo4rUNp0A2fXVFA49KEK5ajRy6bG3DxmN3rkV2q/zgaVHgdetGg41Z3p
+	 COg5LcP1aKYgxHfGBMQLfzCIqPjV0tnxG5RsVVtlWLcOJKts6gygjNJgK6SONaALOmwB3
+	 mGcQ/4d8q6D25XHBuPx6ZCOoiurbuqXKPnsn8YzFu/+EZjdkcZEIZfJ0dafXY2gh0LMiy
+	 xuO5DWMXqPseq+12YmlYsr9ZLhfcoGdryhTOMxdfC8KGjjlgVhnT23S2HsmvoyOdHgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xrjbatm+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYiVkyau;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37A0606A32F;
-	Fri,  4 Dec 2026 10:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A338606A32D;
+	Fri,  4 Dec 2026 10:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xrjbatm+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5921F000CE;
-	Fri,  4 Dec 2026 10:53:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYiVkyau
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C7A51F00934;
+	Fri,  4 Dec 2026 10:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381611;
-	bh=6URJnXCYN7xwwvFQzaya85dSlI7VPptNnCAQy38GXNE=;
+	s=korg; t=1796381614;
+	bh=nd94p6ABUKpPekQUKu6Z7X0yemLMunWOQ4T0QzpBkDg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xrjbatm+KSyGra/sbKr+yPU5QWyyhtAHZf0MFdeYMtkNpDZynozHeEeJWdi3+5SD1
-	 2FDSAbcCFLMSWkKnLJIg0an2XBDPZKcB0xgI0W9J/swdzxzPuJZuFR1/Km0HY5mo/2
-	 Bw0NiaWCtAmiNef7jDmqhwzsZ7r6AvblFQJpvMos=
+	b=oYiVkyau3GwAg0IgaA0t3iJcjZ2cq7MwL9VxV9oo7eJ+4k6yGS0uO5o7t+mXc0Ygo
+	 we0FGBUtx38EPtEsoW3levIfS6woUXkVKm5lhKTSrUuLeYAluyD1pls4kro3+S+jBP
+	 UXdHt0ATKG9nPg4nK8i8aas9zq2mP90jgtspPK50=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Josef Bacik <josef@toxicpanda.com>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Liam Howlett <liam.howlett@oracle.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Sidhartha Kumar <sidhartha.kumar@oracle.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 068/703] mm/memory_hotplug: fix possible race in scan_movable_pages()
-Date: Fri,  4 Dec 2026 18:59:27 +0900
-Message-ID: <20261204100629.523767304@linuxfoundation.org>
+Subject: [PATCH 6.18 069/703] mm: page_isolation: do not take slab pages for free
+Date: Fri,  4 Dec 2026 18:59:28 +0900
+Message-ID: <20261204100629.551756841@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -79,104 +71,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 89e69c7d187eca8a040d4db0e080f79b5b32163d ]
+[ Upstream commit 213268869301f747d19ca00a391757a6cf2d4fa8 ]
 
-Patch series "mm: memory hot(un)plug and SPARSEMEM cleanups", v2.
+page_is_unmovable() regards a page with a reference count of zero as free
+or about to be freed. Since slab allocates frozen pages, they will
+be wrongly considered to be freed if order 0 (higher-order compound
+pages are caught earlier).
 
-Some cleanups around memory hot(un)plug and SPARSEMEM.  In essence, we can
-limit CONFIG_MEMORY_HOTPLUG to CONFIG_SPARSEMEM_VMEMMAP, remove some dead
-code, and move all the hotplug bits over to mm/sparse-vmemmap.c.
+If such slabs are the only unmovable pages of a memory block, memory
+offlining now isolates the block, this can lead to offline_pages()
+looping without progress.
 
-Some further/related cleanups around other unnecessary code (memory hole
-handling and complicated usemap allocation).
+Thus detect the slab pages as removable to return -EBUSY, as would
+happen before commit 9aec2fb0fd5e ("slab: allocate frozen pages").
 
-I have some further sparse.c cleanups lying around, and I'm planning on
-getting rid of bootmem_info.c entirely.
-
-This patch (of 15):
-
-If a hugetlb folio gets freed while we are in scan_movable_pages(),
-folio_nr_pages() could return 0, resulting in or'ing "0 - 1 = -1" to the
-PFN, resulting in PFN = -1.  We're not holding any locks or references
-that would prevent that.
-
-for_each_valid_pfn() would then search for the next valid PFN, and could
-return a PFN that is outside of the range of the original requested range.
-do_migrate_page() would then try to migrate quite a big range, which is
-certainly undesirable.
-
-To fix it, simply test for valid folio_nr_pages() values.  While at it, as
-PageHuge() really just does a page_folio() internally, we can just use
-folio_test_hugetlb() on the folio directly.
-
-scan_movable_pages() is expected to be fast, and we try to avoid taking
-locks or grabbing references.  We cannot use folio_try_get() as that does
-not work for free hugetlb folios.  We could grab the hugetlb_lock, but
-that just adds complexity.
-
-The race is unlikely to trigger in practice, so we won't be CCing stable.
-
-Link: https://lkml.kernel.org/r/20260320-sparsemem_cleanups-v2-0-096addc8800d@kernel.org
-Link: https://lkml.kernel.org/r/20260320-sparsemem_cleanups-v2-1-096addc8800d@kernel.org
-Fixes: 16540dae959d ("mm/hugetlb: mm/memory_hotplug: use a folio in scan_movable_pages()")
+Fixes: 9aec2fb0fd5e ("slab: allocate frozen pages")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Lorenzo Stoakes (Oracle) <ljs@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Liam Howlett <liam.howlett@oracle.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Sidhartha Kumar <sidhartha.kumar@oracle.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 213268869301 ("mm: page_isolation: do not take slab pages for free")
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Link: https://patch.msgid.link/20261103-pgalloc-ai-hotfixes-v2-3-e0d2890ab74f@kernel.org
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memory_hotplug.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ mm/memory_hotplug.c | 7 +++++++
+ mm/page_isolation.c | 7 +++++++
+ 2 files changed, 14 insertions(+)
 
 diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index bdc064c026ec1..e62c196dfdfb8 100644
+index e62c196dfdfb8..1f29e1a64d181 100644
 --- a/mm/memory_hotplug.c
 +++ b/mm/memory_hotplug.c
-@@ -1782,6 +1782,7 @@ static int scan_movable_pages(unsigned long start, unsigned long end,
- 	unsigned long pfn;
- 
- 	for_each_valid_pfn(pfn, start, end) {
-+		unsigned long nr_pages;
- 		struct page *page;
- 		struct folio *folio;
- 
-@@ -1798,9 +1799,9 @@ static int scan_movable_pages(unsigned long start, unsigned long end,
+@@ -1799,6 +1799,13 @@ static int scan_movable_pages(unsigned long start, unsigned long end,
  		if (PageOffline(page) && page_count(page))
  			return -EBUSY;
  
--		if (!PageHuge(page))
--			continue;
++		/*
++		 * A page that was allocated, but was not a slab page yet, when
++		 * its pageblock was isolated.
++		 */
++		if (PageSlab(page))
++			return -EBUSY;
++
  		folio = page_folio(page);
-+		if (!folio_test_hugetlb(folio))
-+			continue;
- 		/*
- 		 * This test is racy as we hold no reference or lock.  The
- 		 * hugetlb page could have been free'ed and head is no longer
-@@ -1810,7 +1811,11 @@ static int scan_movable_pages(unsigned long start, unsigned long end,
- 		 */
- 		if (folio_test_hugetlb_migratable(folio))
- 			goto found;
--		pfn |= folio_nr_pages(folio) - 1;
-+		nr_pages = folio_nr_pages(folio);
-+		if (unlikely(nr_pages < 1 || nr_pages > MAX_FOLIO_NR_PAGES ||
-+			     !is_power_of_2(nr_pages)))
-+			continue;
-+		pfn |= nr_pages - 1;
+ 		if (!folio_test_hugetlb(folio))
+ 			continue;
+diff --git a/mm/page_isolation.c b/mm/page_isolation.c
+index 7a32350eb8c2d..63c29a5527486 100644
+--- a/mm/page_isolation.c
++++ b/mm/page_isolation.c
+@@ -66,6 +66,13 @@ bool page_is_unmovable(struct zone *zone, struct page *page,
+ 		return false;
  	}
- 	return -ENOENT;
- found:
+ 
++	/*
++	 * Slab pages are frozen: do not take their reference count of zero
++	 * for that of a free page.
++	 */
++	if (PageSlab(page))
++		return true;
++
+ 	/*
+ 	 * We can't use page_count without pin a page
+ 	 * because another CPU can free compound page.
 -- 
 2.53.0
 
