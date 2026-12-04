@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382132;
-	b=vOHBEgF5ROoPdE8fn7Vj9yMY2QGNMrCnB9L3SAXenPio7PDsACjye9zSUJ0aNZCG731U
-	 58IgIAoABMUK3a4Kx5sUJnw/CR2m0Nxtfcc6rRQNWcQS23mZVjkiAP78/atkTlWsys/l/
-	 4Xg7qvbi0quIo3t/YuWGupCsAzlFl9SlyAm9cLTDIF/ep4nXEs+Io6cYXDzH4YT1N6rJF
-	 1MqhNBJcYRavIBUkXOcrX2nzVeqIWi/Z6Au1HqZRZ+p5NruVdp/Ky3XUD6NXiH16ApVYP
-	 9J032Ztpp1uESdoJvAdhLzTv42/L73qKbEmM/ygJuTT4VuGApJ5FIrUWtyWKxlt0fig==
+	t=1796382134;
+	b=irDbLg8zrYFQyEzPWDOoIglJ0cNFmdiSoDe3L5cNjtL0OCnbeaeV11/hDkwn2RH2XU6z
+	 Nj/iwq3iiBpMReYV98edM8uwP4gAUrABBTG8y2I5MdZkeWPNy0QOUH+B6gJQgXuSI+QT3
+	 3HJWtqpwlqlmzeAo8jxCKMSJ3up6ieMFkYy+rbp2mMVzXktKVArMq545bR/hUcj1Vuw//
+	 +ppwEWa8r9m9dYhK+rs0hirYvdOqH5XMKIf1vNetadOVL+HlqOBeO6juf+Kj3VWFLbIyC
+	 3HX5qxvgorsVVrdVxIoweKWVGPzN0Ccislx6eGnWxaqx5pxiPr3UonYA8WHfqMnifkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382134;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+la1TDqxnipZqi7SRtFB0sEfqdzAPQ3yloQmpGWWa94=;
-	b=x6Zngof4R83ooBJAbU/+z1Di+vg08nK6y5RnB/yj3h2b/O48uVSe1AulodwISxLO7v7y
-	 VR//bdu5lTZowwU7Kq+k6BXXLUbnzzYy9ZR4TaxSHN3YhgmP5uOC3E8jJUoCO42gjZSe1
-	 jCn9krWzl56SccGmFlPENQylbPrWEfGKcCjFNjR6P4WktBFsULjtr1iSCdyuQe7TS2jmB
-	 IFjXS2rsTWfrk3TN+OfZhaeIKb3V+lUKB0S8gAlOJ2X3xEDLJFAF8Bv0T+dS9hmPI7TLn
-	 0MMplR0o4XgRIPrk+VOMPs3igS41DMlgfR+3pC1L1O/+R3UfyoI1ibcNXjJ+nRSrdAw==
+	bh=+AeqtLEfarAgwt2QcQiL2yU+NBvgwg8nwGjehxkK39I=;
+	b=MJs2ltevxYfYtWvJGhL14wQan77pXrdz1B7ahSLUiIZw+LP8VvcK8tKWjThts9ooL8TO
+	 SewDfUSCIzCRVkkS/Ka5dnePJ624cE/4LiZZxYisttPAfvVu4RUpVfrLHJdzoj58LS/0J
+	 SotwiU0DzgNvIhkIWpR2lNfS+EYakF3qUJSRFGeoaE2OFU2nq3zYxcL241vWChhhYtf1I
+	 /ygVREnIjYBNaTt9UuC5/oac55NAOqfuzdwB759eAoP+oAE554Mr2M4OYmbnWbU2MXu1O
+	 GjfjpeViKoCsTPsB7A5CAigS6ED5y6OcBwIy7sfW01KS+RcBgaGOwPS0CdfoifBajCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WX+vG3QW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8VUn0fW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F165606A322;
-	Fri,  4 Dec 2026 11:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0E1606A322;
+	Fri,  4 Dec 2026 11:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WX+vG3QW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5606C1F000C2;
-	Fri,  4 Dec 2026 11:02:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8VUn0fW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985E21F000CE;
+	Fri,  4 Dec 2026 11:02:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382131;
-	bh=+la1TDqxnipZqi7SRtFB0sEfqdzAPQ3yloQmpGWWa94=;
+	s=korg; t=1796382134;
+	bh=+AeqtLEfarAgwt2QcQiL2yU+NBvgwg8nwGjehxkK39I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WX+vG3QWKcjNwA50JhNwLjB9R2PAyfaY7T+rE9vDzY0M+3PAjZoNrVkTT7DW0JNIe
-	 NHz8qCRWNFbCY3jLbfq43pqJw6TcFRf8U1xFy8pAHWcB9eaIR2vTYTW06mOaJONpL6
-	 QryB4qX3YSyHiK3hOl+ciB+Tz6iM1ey0asJEb1f8=
+	b=m8VUn0fW5FXcdOyRI/SORc+7T5rW9aoGMs2mS+z1PXDKwqOQtlBtnJH1M7zJEpk/J
+	 UBC9I9Kp7uA3ELA+eaQW7pdLDWmdLJjAQ6ATapfrM191t2+MQ5pduU7aif3Z7vTIg7
+	 P52fX0pcEi7Y+BXIlyTxA4zvKZ5zeubWBB+yQxRA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Amelie Delaunay <amelie.delaunay@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 281/703] net: dsa: b53: fix the SRAB grant timeout check
-Date: Fri,  4 Dec 2026 19:03:00 +0900
-Message-ID: <20261204100635.263664970@linuxfoundation.org>
+Subject: [PATCH 6.18 272/703] arm64: dts: st: add PSCI idle state to STM32MP25 CPU domains
+Date: Fri,  4 Dec 2026 19:02:51 +0900
+Message-ID: <20261204100635.016646303@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,41 +69,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Fainelli <florian.fainelli@broadcom.com>
+From: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-[ Upstream commit bd7fc60896b3de8ce677142142c96277377e5167 ]
+[ Upstream commit ab4ce1d0630f677032d7e20d27c80ecfbd9960cb ]
 
-b53_srab_request_grant() polls for a grant up to 20 times, but checks for
-an iteration count of five to detect a timeout. This rejects a grant
-received on the sixth poll and reports success when all 20 polls finish
-without a grant. The latter allows a register access to proceed without
-ownership of the switch resources.
+Define a PSCI CPU suspend state and reference it from both STM32MP25
+CPU power domains.
 
-Check for exhaustion of all 20 iterations instead.
+In OSI mode, PSCI power domains are initialized as off. The idle-state
+allows the CPU power-domain governor to manage them, avoiding probe
+stalls for devices that depend on the cluster power domain, including
+SDMMC1.
 
-Fixes: 967dd82ffc52 ("net: dsa: b53: Add support for Broadcom RoboSwitch")
-Reviewed-by: Jonas Gorski <jonas.gorski@gmail.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 9c8d852dabbd ("arm64: dts: st: add power domain on stm32mp25")
+Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Tested-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
+Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
+Link: https://lore.kernel.org/r/20261119185544.v2.1.Ia5e0774883d237f5825b7090962b454294922558@changeid
+Signed-off-by: Alexandre Torgue <alexandre.torgue@foss.st.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/dsa/b53/b53_srab.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/st/stm32mp251.dtsi | 14 ++++++++++++++
+ arch/arm64/boot/dts/st/stm32mp253.dtsi |  1 +
+ 2 files changed, 15 insertions(+)
 
-diff --git a/drivers/net/dsa/b53/b53_srab.c b/drivers/net/dsa/b53/b53_srab.c
-index b9939bbd2cd51..eafd1dfaaf9d1 100644
---- a/drivers/net/dsa/b53/b53_srab.c
-+++ b/drivers/net/dsa/b53/b53_srab.c
-@@ -105,7 +105,7 @@ static int b53_srab_request_grant(struct b53_device *dev)
- 			break;
- 		usleep_range(10, 100);
- 	}
--	if (WARN_ON(i == 5))
-+	if (WARN_ON(i == 20))
- 		return -EIO;
+diff --git a/arch/arm64/boot/dts/st/stm32mp251.dtsi b/arch/arm64/boot/dts/st/stm32mp251.dtsi
+index 323ac04b550a6..8c055548c79ff 100644
+--- a/arch/arm64/boot/dts/st/stm32mp251.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp251.dtsi
+@@ -25,6 +25,19 @@ cpu0: cpu@0 {
+ 			power-domains = <&CPU_PD0>;
+ 			power-domain-names = "psci";
+ 		};
++
++		idle-states {
++			entry-method = "psci";
++
++			cpu_sleep: cpu-sleep {
++				compatible = "arm,idle-state";
++				arm,psci-suspend-param = <0x00000002>;
++				local-timer-stop;
++				entry-latency-us = <150>;
++				exit-latency-us = <200>;
++				min-residency-us = <1000>;
++			};
++		};
+ 	};
  
- 	return 0;
+ 	arm-pmu {
+@@ -145,6 +158,7 @@ psci {
+ 
+ 		CPU_PD0: power-domain-cpu0 {
+ 			#power-domain-cells = <0>;
++			domain-idle-states = <&cpu_sleep>;
+ 			power-domains = <&CLUSTER_PD>;
+ 		};
+ 
+diff --git a/arch/arm64/boot/dts/st/stm32mp253.dtsi b/arch/arm64/boot/dts/st/stm32mp253.dtsi
+index eeceb086252bf..96483733d7a86 100644
+--- a/arch/arm64/boot/dts/st/stm32mp253.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp253.dtsi
+@@ -26,6 +26,7 @@ arm-pmu {
+ 	psci {
+ 		CPU_PD1: power-domain-cpu1 {
+ 			#power-domain-cells = <0>;
++			domain-idle-states = <&cpu_sleep>;
+ 			power-domains = <&CLUSTER_PD>;
+ 		};
+ 	};
 -- 
 2.53.0
 
