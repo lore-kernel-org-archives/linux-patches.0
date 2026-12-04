@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384703;
-	b=ROUxHU972i+IvLmfm1ZojpNx3k6zjMxVr9tRqpsVlBVL3Mtt95Z3MYZKSROuNHN+7nvD
-	 FkPud1igM54YgEF1hkS9pdmjzp2LfMa/buTehuVP1gLWHxWtAiU8FG9ZTlifsSKzcwsHp
-	 P2lUGJw0JWc4qWP+uBeqxpFVq3GQwOcnMtnulFTABwWBlaV8csYvVaNHE3WPoPVI6efyg
-	 GwCvp/Oqjgw3OKgypoWg47JafGh+/1PK6qtOwUBqecmxuHxqIcdfavqWjcT6a9D0/0bh4
-	 uZjm4pEbRPOnVCs6ZPp7PyO5Q/ZibIJ+gkt7NlLNBokHwvu8WjwbjkTLw2+JocmsQPg==
+	t=1796384705;
+	b=TegQAcIo2VlyXfnLccVoIcu6wwqXayCqen3y9qznSGMAekBuMJXB5BTlp1AJa7OWPvqW
+	 Pfa5rmmbA2L1MdxALZWEkpXSC0+jwf1Y/Hc5N56IYLySlZlLk0heftzi4lNizOVdrDH5B
+	 WYxKQbVpAIjMvHQI8vwWRdYeW+si7LGiFD0Mm/PNfUSFCLWsH09DYtF8TkZlXsY+gJTXc
+	 5UeA40yzlj+7MfJSePs2Bxb/W0s3l4Hfkm1TRiAdry8Q9jZcUMFg+M4BvOZphO5B8tTIp
+	 tNrwU2CWblJm5SKir7xAujN/jWZpIXaas0Vi4dL+5U+0FIxNdgJ4zXBrpnxOPWPO4tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384705;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I1rgoP339gMHL7IBpzn1K2eoBunGcblwWDMj6nxqwVA=;
-	b=rfZ6j1A4dq20hMXmQz2LS+j6D5ViLC0Ms2+/rgv+GfrsOb61HLWd7RuTnGEASyLDXHwF
-	 G8hA4yAChNyRgz/p8LVS4U0KWGe5uPZXHwSHfR0XXMErZvq+er4H7pZAD+wyo6hDeP13w
-	 z9tPUHOpDczVMUu41vY1F/Clg7oHhCLvfKcA9/3OIkIBPRfyxiD01oRAbFUEBMFkOzZwh
-	 +cRkdpe4EyIZDuQqJk9ND94blUdL34jUl08HmK0k2FqnGAdOYOCRRI+cd5u7qVYVtWEDd
-	 9Wfpul4BowKb1AoO01XtqZWZYGPbYH4qhFxLossIbsuotsm2djqKVjJNSIRncUNv4Kg==
+	bh=+Fx7FDB7z75Eg8WCMnNoxJsx26Qc0oqdglwoFM3qTCk=;
+	b=Sa7YMoEq50OuUjVUnbbFwOYtm94iev6C4wDKF/SKWEyNdg9rtszHh/WkW3hpnhdOH89O
+	 e/dRvtQxnf1ogfGeinl+n2Wqngh7kVWQbw+W3GAfpOzU3++6NupL6v9RmU6KBE7GSbSjh
+	 MbTSLu9I3gjcioU2BJdXzvYpJD5Q5E6CsEd2R+P0j8DaLjEOJGXJpVQ6CONLVZ/FTT960
+	 jNm8J6p9/EKu8SpqZ73kO9H5NvUX8iyyBRblXO28QeGaAJwbuVivLw9ALjlF2wVcqb4go
+	 dLFuYb4WoG3+fLL84AtCkL9n+Nk1axv6/CnkhPsEhEetXSk1F4CUQdtIDI1t0QkS4cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yJYN9PbF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NdNevELs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF7C606A336;
-	Fri,  4 Dec 2026 11:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E64606A322;
+	Fri,  4 Dec 2026 11:45:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yJYN9PbF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BADA11F000CE;
-	Fri,  4 Dec 2026 11:45:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NdNevELs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2879C1F000CE;
+	Fri,  4 Dec 2026 11:45:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384703;
-	bh=I1rgoP339gMHL7IBpzn1K2eoBunGcblwWDMj6nxqwVA=;
+	s=korg; t=1796384705;
+	bh=+Fx7FDB7z75Eg8WCMnNoxJsx26Qc0oqdglwoFM3qTCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yJYN9PbF1KkePSiv7FgRYe2NUfZqAclLjjzXToge0oOj+9hAeCQgfaSV25rWKitx3
-	 tvKReZpAMZ8/xk8uT8pf2MOMfphQGSNLMmem0vMELUJYo9o7xeiej+FuxNnkLw7Pk1
-	 Dj0XKmxNX4Yeis1UhG9xp6DDDiRRm1Zgmztn5Jmc=
+	b=NdNevELsYwiYP84weq/dFJX2lzWdBn2W9GfwNJNTkOrbBURU3abWB8Xng5x3mbkQE
+	 6mO9Ga2q605g7vRfjv0P8XtVTmnDtUehSlPqRRWL2QPW4md4ds6VuTzn8jxAKE7yVn
+	 q8Hw/7dSLU9PHpoo9vioeeHPPT9U3TFSYQmjbhYM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Junyoung Jang <graypanda.inzag@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Uri Dar <udar@nvidia.com>,
+	Shay Drori <shayd@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0257/1167] igmp: use the joined device when leaving a multicast group
-Date: Fri,  4 Dec 2026 18:54:44 +0900
-Message-ID: <20261204100708.758334598@linuxfoundation.org>
+Subject: [PATCH 6.6 0258/1167] net/mlx5: Lag, Return error when enabling MPESW without LAG support
+Date: Fri,  4 Dec 2026 18:54:45 +0900
+Message-ID: <20261204100708.784866689@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,51 +71,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
+From: Uri Dar <udar@nvidia.com>
 
-[ Upstream commit 19ec8416a76c08326fe5f814410a1b43046e63be ]
+[ Upstream commit a532a7049ba23edeb2e16f7bb5929314f2e47ca0 ]
 
-When a socket joins a multicast group, the ifindex of the device is
-stored in the socket's membership entry. When leaving,
-ip_mc_leave_group() resolves the device again from the request. If the
-request only specifies an interface address and that address is not
-assigned to any device, no device is found. The membership is still
-matched by address and removed from the socket, but the group is not
-released on the device it was joined on.
+When firmware reports a function as not LAG capable (lag_master=0 or
+num_lag_ports < 2), mlx5_lag_add_mdev() creates no LAG object for it.
+Enabling multiport E-Switch on such a device returns 0 from
+mlx5_lag_mpesw_queue_work(), so
+"devlink dev param set ... esw_multiport value true" reports success
+although nothing was enabled, and a following "devlink dev param show"
+still reports false.
 
-The group is then leaked on the device until the device is unregistered.
-An unprivileged user can trigger this by joining with an ifindex and a
-non-local address and leaving with the address only. It can also happen
-when a socket joins and leaves with the address only and the address is
-removed in between.
+Return -EOPNOTSUPP instead. mlx5_lag_mpesw_disable() ignores the return
+value, so disabling keeps its current behavior.
 
-Fix by resolving the device from the ifindex stored in the membership,
-like ip_mc_drop_socket() does.
-
-Fixes: 4eba7bb1d72d ("ipv4: igmp: Allow removing groups from a removed interface")
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261109125312.2208874-1-graypanda.inzag@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: a32327a3a02c ("net/mlx5: Lag, Control MultiPort E-Switch single FDB mode")
+Signed-off-by: Uri Dar <udar@nvidia.com>
+Reviewed-by: Shay Drori <shayd@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261110114350.2639891-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/igmp.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/mellanox/mlx5/core/lag/mpesw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-index 6647aa93276cb..b5737190fce34 100644
---- a/net/ipv4/igmp.c
-+++ b/net/ipv4/igmp.c
-@@ -2354,6 +2354,8 @@ int ip_mc_leave_group(struct sock *sk, struct ip_mreqn *imr)
- 				iml->multi.imr_address.s_addr)
- 			continue;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lag/mpesw.c b/drivers/net/ethernet/mellanox/mlx5/core/lag/mpesw.c
+index 8a07fdf295056..7d7b0b83435ff 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/lag/mpesw.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/lag/mpesw.c
+@@ -157,7 +157,7 @@ static int mlx5_lag_mpesw_queue_work(struct mlx5_core_dev *dev,
+ 	int err = 0;
  
-+		/* The drop request may not resolve to the joined device. */
-+		in_dev = inetdev_by_index(net, iml->multi.imr_ifindex);
- 		(void) ip_mc_leave_src(sk, iml, in_dev);
+ 	if (!ldev)
+-		return 0;
++		return -EOPNOTSUPP;
  
- 		*imlp = iml->next_rcu;
+ 	work = kzalloc(sizeof(*work), GFP_KERNEL);
+ 	if (!work)
 -- 
 2.53.0
 
