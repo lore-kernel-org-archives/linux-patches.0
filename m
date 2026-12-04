@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386107;
-	b=sJM2oEY9qlo/Ah5nSI8WweRN5AVp6/HExMdaz3/F2dQgfQlYOCHsbF/DrgpWgLV8zMUo
-	 zMWtkwDqZ0f7jxWxPVMIEkg0KAbKdPwfQhBzrS1YDuKzGQi4P33Kvy14/fCGFDx4GXVRc
-	 d26BqOPBFjlAYiLOuqwFa98jH+Lkl97pj8gBdfcW1h8cwU8Ri4mIzwKTSW5f2k1WOxi5N
-	 Eo0hk8BXsD8g2UytvkOWcX+ijepoJJ7GntcNIFkfkf2rz4dxEXLKMaghYnExLZo5SOICh
-	 MigPAynw8Btzzt4X0m859rxOt9AKIu2lPn+F0XUEnnv1V/uWQqdVIUlUUEmoTWBN6Bg==
+	t=1796386109;
+	b=ByM3t3NuKr3CnN9a1JHqR269gyjwhOjCgLQBp/TrEMF5w3SWUSoTmiWO8bKzrNE2kSVx
+	 G4XW59EK24u3/vtLbOueOuR+L0/DCQrTXcuKYoDuXBESGHogYZ9GKqmQpYvDWKqfksMgK
+	 SraOHXbzSiV3busv25ndmRHXwq4keR14wGil37Nt0bNYfBtk+2jbyrWQGG1y5FzLn4zRy
+	 m3BRlBECMLJ/PItYaMs5KrpQRP5nfdB+rewMeEwXRl+T1Y9Uc2JJLGm67v08kw3ck41XU
+	 qQraLY6uYnZPMZYfh12wCYn/jE9GRK0d8TDp+/68lUH/tJoURmK5+KLhwAVMBLEHEaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386109;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PCutKGfstF3d1kKK/dYw+PpGODnNmyJR4C8xPw3l3to=;
-	b=2NdsGhWqqEHghOUJQiSmIMOh7ucp5OTRyGSrt2Nte+cyxjvwCPROcU9lO76EfK2RDbdU
-	 3dHr2SL/CnxD+WViBcONzGIOYp2vjunaZ8jjxV3DbSj9GOS8B+AHWx0iC+sR+I2UAM372
-	 MoxBkIHy+ncHb+54o3knAuoCtwKXUWNyBwE3fzmOuWG3c0b5tRWc5Tg5ubf6130IQR03J
-	 cdibNcxRT8Jw7MkRjPIc38WbmL9FOidT/rPJEDZp+TZJV0KPUtAJwk8QE+gt6sdgqw4kD
-	 3pryubI7FZOwbZMPCD+Cck3eJl5an7cmfUJEEI20hx3mZFis6rZzOgAcqdMEXmW67rg==
+	bh=31fdODAwoeHz2VjK68dMJFYpJbYqPk71QZzwdZdp1lM=;
+	b=qjSYcD48t6bHeHiyCNevdxsExpKGXKhS79Jg+mXeqMX6uK6m1yQLQNxmOCc4Uj5GsiCk
+	 xRU+knR28GEGEWFMhufyjJ/CX1YcusCP6iM+kwwRiN+jSbDP93T/YhsiiUnLcn6dFyHrA
+	 BnV+MKlSBpRMolDrEPGZh44GGrXXpkDtTHYiEXEFREwHIZK9W82BFa/64weFbMyCkXFlO
+	 9iq8F/cKSQ+temdjRiJMkemiXrOWBUtQoiup+Dt/EI5Uqo9y0nXMwBXQiGO90Hpd81Dav
+	 oRPgCJCf0Qs8hrrnlFVGcrRLHYuHL4QTsPS/mVkD0Y3fjODAMssQDVgkr0gMvKmWPhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JiS8UlWy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wgd8+AsA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F4D606A322;
-	Fri,  4 Dec 2026 12:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10254606A322;
+	Fri,  4 Dec 2026 12:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JiS8UlWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3211F000CE;
-	Fri,  4 Dec 2026 12:08:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wgd8+AsA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875311F000C2;
+	Fri,  4 Dec 2026 12:08:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386106;
-	bh=PCutKGfstF3d1kKK/dYw+PpGODnNmyJR4C8xPw3l3to=;
+	s=korg; t=1796386108;
+	bh=31fdODAwoeHz2VjK68dMJFYpJbYqPk71QZzwdZdp1lM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JiS8UlWy2NGm+Nh5JNrrjXLrXYH/n4uIIQrFRZm2Y54XFTAtq0ZxunDKKsY2HrRnv
-	 DyHfMYxbOxGWIyuI7H3kWco33lVTzlxXag37D0t25V6+6h1FjcqVlHewlHLbt0PFaf
-	 tiUWdvF638dicxMslzu0LUAVjK/3PD/yS5T6Xz94=
+	b=Wgd8+AsAz6VvGc1RFRrkeu9rlHtUa81ErtNXgJsS7AfFkSZ7NWc3M+2z3rSbCJ3g+
+	 V2YaioDbzODw6HabWeUOtItTlrTdgcKXCO+GDaiFIk2g72YEIM43/G+qTTOxgAOeH1
+	 HeaDDWboEqoZf96LIQIH1OHAP6L+OdrXgAdfYwvE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Bryan ODonoghue <bryan.odonoghue@linaro.org>,
 	Fan Wu <fanwu01@zju.edu.cn>,
 	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>,
 	stable <stable@kernel.org>
-Subject: [PATCH 6.6 0830/1167] usb: typec: qcom-pmic-typec: disable cc_debounce_dwork on stop
-Date: Fri,  4 Dec 2026 19:04:17 +0900
-Message-ID: <20261204100723.741082265@linuxfoundation.org>
+Subject: [PATCH 6.6 0831/1167] usb: typec: qcom-pmic-typec: drain cc_debounce_dwork if port_start() fails
+Date: Fri,  4 Dec 2026 19:04:18 +0900
+Message-ID: <20261204100723.767644808@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,84 +73,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Fan Wu <fanwu01@zju.edu.cn>
 
-commit 263f7d61a4201cde16849b2d016251806e7418be upstream.
+commit c9273c83885835dbd1e8835d5665dfb8503d65e0 upstream.
 
-cc_debounce_dwork is queued from the set_cc() and start_toggling()
-callbacks, which run from TCPM's kthread worker.  port_stop() returns
-before tcpm_unregister_port() destroys that worker.  Flushing the worker
-during unregister may therefore run a callback which queues the delayed
-work after port_stop() has returned.
+cc_debounce_dwork can be queued before port_start() fails:
+tcpm_register_port() runs first, and its state machine may invoke
+set_cc() or start_toggling() from the TCPM worker.  The error path then
+calls tcpm_unregister_port(), whose worker flush may queue the delayed
+work before devres frees pmic_typec_port.
 
-The delayed work can then run after devres has freed pmic_typec_port.
-
-Use disable_delayed_work_sync() in port_stop() to cancel a pending
-instance and prevent the TCPM callbacks from queueing another one.
+Disable and drain the delayed work directly at port_start()'s error
+exit.  Do not use port_stop() for this path: its IRQs use IRQF_NO_AUTOEN
+and are enabled only after a successful port_start().
 
 This issue was found by an in-house static analysis tool.
 
 Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
 Cc: stable <stable@kernel.org>  # v6.10+
+Suggested-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Assisted-by: Codex:gpt-5.6
 Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
 Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Link: https://patch.msgid.link/20260820135307.153773-2-fanwu01@zju.edu.cn
+Link: https://patch.msgid.link/20260820135307.153773-3-fanwu01@zju.edu.cn
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ adapted to 6.6.y: gate enqueues under the port lock before cancel ]
+[ adapted to 6.6.y: call the port's debounce shutdown helper ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../usb/typec/tcpm/qcom/qcom_pmic_typec_port.c  | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-index d6607491fcef4..f0e5e8ab06c04 100644
+index f0e5e8ab06c04..8e6507ce895f1 100644
 --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
 +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-@@ -36,6 +36,7 @@ struct pmic_typec_port {
+@@ -502,6 +502,9 @@ int qcom_pmic_typec_port_start(struct pmic_typec_port *pmic_typec_port,
+ 		enable_irq(pmic_typec_port->irq_data[i].irq);
  
- 	int				cc;
- 	bool				debouncing_cc;
-+	bool				cc_debounce_disabled;
- 	struct delayed_work		cc_debounce_dwork;
- 
- 	spinlock_t			lock;	/* Register atomicity */
-@@ -269,6 +270,9 @@ int qcom_pmic_typec_port_get_cc(struct pmic_typec_port *pmic_typec_port,
- 
- static void qcom_pmic_set_cc_debounce(struct pmic_typec_port *pmic_typec_port)
- {
-+	if (pmic_typec_port->cc_debounce_disabled)
-+		return;
+ done:
++	if (ret)
++		qcom_pmic_typec_port_disable_debounce(pmic_typec_port);
 +
- 	pmic_typec_port->debouncing_cc = true;
- 	schedule_delayed_work(&pmic_typec_port->cc_debounce_dwork,
- 			      msecs_to_jiffies(2));
-@@ -440,6 +444,17 @@ int qcom_pmic_typec_port_start_toggling(struct pmic_typec_port *pmic_typec_port,
- 	(TYPEC_STATE_MACHINE_CHANGE_INT_EN | TYPEC_VBUS_ERROR_INT_EN | \
- 	 TYPEC_DEBOUNCE_DONE_INT_EN)
- 
-+static void qcom_pmic_typec_port_disable_debounce(struct pmic_typec_port *pmic_typec_port)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&pmic_typec_port->lock, flags);
-+	pmic_typec_port->cc_debounce_disabled = true;
-+	spin_unlock_irqrestore(&pmic_typec_port->lock, flags);
-+
-+	cancel_delayed_work_sync(&pmic_typec_port->cc_debounce_dwork);
-+}
-+
- int qcom_pmic_typec_port_start(struct pmic_typec_port *pmic_typec_port,
- 			       struct tcpm_port *tcpm_port)
- {
-@@ -496,6 +511,8 @@ void qcom_pmic_typec_port_stop(struct pmic_typec_port *pmic_typec_port)
- 
- 	for (i = 0; i < pmic_typec_port->nr_irqs; i++)
- 		disable_irq(pmic_typec_port->irq_data[i].irq);
-+
-+	qcom_pmic_typec_port_disable_debounce(pmic_typec_port);
+ 	return ret;
  }
  
- struct pmic_typec_port *qcom_pmic_typec_port_alloc(struct device *dev)
 -- 
 2.53.0
 
