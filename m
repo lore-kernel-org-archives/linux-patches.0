@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387315;
-	b=sk5hHBNU5KAaw6vz5XaeGtIt8mGVOWhciDNhOlFi2x0lC2KnYFDlz+VjuqcYIZ1HTIrD
-	 yg7stVXd9+DYXkp//jCqkdvNJu9P2cZ2Mvd2U4iNjt6W/kXdPdGa9pINDqMWvQt4ncC3A
-	 tdSpGRLkLB7HQRCUDkfYzTKdwkq6ZmliDEJp3T6wIqcL2IIXLbEeV1TS3V6kd+ZjBgkVg
-	 u+PAYvqpQvDukHDKL3l2W5kzhrs166gy1FTHvbl2PsIulnIO2Fl7cHJ3ZjQxWyMAAJ08/
-	 u5xqiU4qRP/miLuhjfyAG6z8VPMCCz08eJ1NJmUFypCHNY5dvPLwKD9w9vYdHKVE5Ew==
+	t=1796387317;
+	b=J1xYG84C3d0pz9ZKsKCKT9d3JMEU7YKqXBdLWEXHhoWQv2Z/fMpoCiV1/hsyG2SvSWca
+	 ha7mHg/cFvDd5St6DdPy8fKF2wNhnEYWaxFskHPPXOLNRdVV704dRByLJ2LkQQV8GT+Og
+	 4Pfq8ZStV34wcOc84ZSm6Qw1pcVLZDXO5FSI0Dkj9ZIhD4cFwNi1pbJqI4p4njtVt+nzN
+	 KN7J/LkYzuIvUYMfSTS8/lC6GblhPL6ZmppuzxLW2Ou52VyDPvY68u/r6ZBHUS2nKHmVZ
+	 lvXoMTEd45R94n5HdE9Gahjo8eLP+cwKaAssTMSWxl2p2UNjRqOeAhQJRGPKZ4KRvbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387317;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MxAvDZOC6RvHkmUdD8UBY4icdlClNSc+rx5TfIHXtbs=;
-	b=JeVk0UVJ6yjM2WS9pLulgGdbK90tovJqSeAoOiGAnI6RGADjk7h1UCvAotdh3aNiVjL5
-	 G6ks4xFD8lJ6lQ6hy3Ts77ELZAvloouX2O55KDFSqT3cI1Uu/vh64HFRm8qa3uSj98S8E
-	 ElKPsxXj4GEqsUM0KeP/cZNLJUw+1W1cwixj7c8FUliNGtzHBwOywFVXvaxiNlkG+625Q
-	 L0tWDS6XrJdfsUpVYrRWozyinhGhJzIPVxyvKJyDWHRuzdH99ZI9qVSe+Arsh/KiZ1WXH
-	 xZQpncqEbFM1lofXjUn0FzSEoWxd/dz0lNkQ2HYFWLJyTgvlKDmNz98PupyG/8zBQlg==
+	bh=3CYdzOnWx6LdEavw4Omis7pCdjXopjcHtUJzDpkUg2w=;
+	b=AeQKlwtXqQb9OD3ObVmN9/gjp6ZNRf1Y0DLQrF9SgerLVzTFtvku11uGmCAI+uA/i4LP
+	 7pkFc8oD1gJCAEHHLko8Vu5DGn7PZ7gMOm78ShBRT08l83DBQOCarNBfbIZgMWj09seb1
+	 vrNfdEgqXyjF1yyngUDmjYKSdjXzkDkrdL/80XjG+R7dsksrOS3lokHjggENolZvMF1ei
+	 8tqoti/Xg+89SeJs5dRHVesgE/mcjVmaAJKbaDFfJXl0gWqiIJYo+qYeqswpHL0m/DyDV
+	 gxUOlrA4LWLNMT+UAcd+Q+uirICLc6TTM8AjCzRKkYT/11SFOqK40ZCcoNPzqogoaIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zlp120hG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VtdsZ9s/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAB7606A322;
-	Fri,  4 Dec 2026 12:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667B0606A32C;
+	Fri,  4 Dec 2026 12:28:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zlp120hG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BF0C1F0092C;
-	Fri,  4 Dec 2026 12:28:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VtdsZ9s/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51E81F000C2;
+	Fri,  4 Dec 2026 12:28:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387315;
-	bh=MxAvDZOC6RvHkmUdD8UBY4icdlClNSc+rx5TfIHXtbs=;
+	s=korg; t=1796387317;
+	bh=3CYdzOnWx6LdEavw4Omis7pCdjXopjcHtUJzDpkUg2w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zlp120hG+dhqYLEpLFGcrRzkBjBW7JUl4qEK42gggprFzYAIqufBBz94VpdoTCgvT
-	 cSpeZdNSrv+PLxJ0tv3wLMF3KkaiKxJ06PtREUS9S3r46EiPlFm6RPC+v7vVn0ud2W
-	 hvBmnRYd1pSmNSnkgBaOJKbZvPad+Fro1yhf1ZEk=
+	b=VtdsZ9s/axfrePUipWc/eKUsUZfgHW3Sccm4oy5vin/O3AlNYqc09biXAHNTdimwq
+	 db3iqPAqFr2R1dpWe6JQSJccD8NcTwCI5YKRggSywhxyonKQlRlvQ3pQIsveXFjVn+
+	 YtrR9I9ZAWV7lLS20Z5hGHjf1GA8dRVZT5j7djV0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@google.com>,
-	Martin KaFai Lau <martin.lau@kernel.org>,
+	Avi Weiss <thnkslprpt@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0187/1059] net: gro: no longer use skb_vlan_tag_present()
-Date: Fri,  4 Dec 2026 18:55:18 +0900
-Message-ID: <20261204100649.124545221@linuxfoundation.org>
+Subject: [PATCH 6.1 0196/1059] net: ena: avoid RX copybreak for multi-descriptor packets
+Date: Fri,  4 Dec 2026 18:55:27 +0900
+Message-ID: <20261204100649.359207205@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,46 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit be3ed48683f0d7ed808783fd7d919459b58b5b6b ]
+[ Upstream commit f3c790c34d228d46c4a05fe5d001d1bbea444e2b ]
 
-We can remove a conditional test in gro_list_prepare()
-by comparing vlan_all fields of the two skbs.
+ena_rx_skb() selects the copybreak path based on the first RX
+descriptor's length without checking the number of descriptors. When
+a packet spans multiple descriptors, this copies only the first
+buffer into the skb and fails to recycle the remaining request IDs,
+while RX cleanup advances by the full descriptor count.
 
-Notes:
+Restrict copybreak to single-descriptor packets and apply the same
+restriction to the rx_copybreak_pkt statistic. Multi-descriptor
+packets then use the existing fragment-processing path.
 
-While comparing the vlan_proto is not strictly needed,
-because part of the following compare_ether_header() call,
-using 32bit word is actually faster than using 16bit values.
+Discovered by comparing the in-tree ENA driver with Amazon's
+standalone ENA driver.
 
-napi_reuse_skb() makes sure to clear skb->vlan_all,
-as it already calls __vlan_hwaccel_clear_tag()
+Compiled with W=1 under x86_64 defconfig.
 
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Acked-by: Martin KaFai Lau <martin.lau@kernel.org>
+Fixes: 1738cd3ed342 ("net: ena: Add a driver for Amazon Elastic Network Adapters (ENA)")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Link: https://patch.msgid.link/20261109141343.920187-2-thnkslprpt@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 511582022bfd ("net: gro: compare skb->protocol in gro_list_prepare()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/gro.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/net/ethernet/amazon/ena/ena_netdev.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/gro.c b/net/core/gro.c
-index ae5bf8698b9e8..4c62828b45045 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -421,9 +421,7 @@ static void gro_list_prepare(const struct list_head *head,
- 		}
+diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+index 87219ce075028..f7c440276463b 100644
+--- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
++++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+@@ -1502,7 +1502,7 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
+ 	page_offset = rx_info->page_offset;
+ 	buf_addr = page_address(rx_info->page) + page_offset;
  
- 		diffs = (unsigned long)p->dev ^ (unsigned long)skb->dev;
--		diffs |= skb_vlan_tag_present(p) ^ skb_vlan_tag_present(skb);
--		if (skb_vlan_tag_present(p))
--			diffs |= skb_vlan_tag_get(p) ^ skb_vlan_tag_get(skb);
-+		diffs |= p->vlan_all ^ skb->vlan_all;
- 		diffs |= skb_metadata_differs(p, skb);
- 		if (maclen == ETH_HLEN)
- 			diffs |= compare_ether_header(skb_mac_header(p),
+-	if (len <= rx_ring->rx_copybreak) {
++	if (len <= rx_ring->rx_copybreak && likely(descs == 1)) {
+ 		skb = ena_alloc_skb(rx_ring, NULL, len);
+ 		if (unlikely(!skb))
+ 			return NULL;
+@@ -1808,7 +1808,8 @@ static int ena_clean_rx_irq(struct ena_ring *rx_ring, struct napi_struct *napi,
+ 
+ 		skb_record_rx_queue(skb, rx_ring->qid);
+ 
+-		if (rx_ring->ena_bufs[0].len <= rx_ring->rx_copybreak)
++		if (rx_ring->ena_bufs[0].len <= rx_ring->rx_copybreak &&
++		    ena_rx_ctx.descs == 1)
+ 			rx_copybreak_pkt++;
+ 
+ 		total_len += skb->len;
 -- 
 2.53.0
 
