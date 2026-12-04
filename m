@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379500;
-	b=b6Dg8Z+EwMc/cGnQsuanhysxVE8ekE2CI8qn2ndkbjAAy5h14fi2adQYgs23N3DY93N/
-	 lvobBnfJXoFd0wx915AHSPF1PBAmwTn80E35ppXXW9vwlI6EhDOA28angJyOL+t+trc21
-	 k+KoaO9RKQIIXOFmsPFCrEu0pXibb0ij7FeIHOV1ar7nyTeLiKgybCHNmTfZCO8cvvclg
-	 UzLdNXECIOy2F/O4UUTL7vMcremIdOrxzxIszIqPqJZhgqjFFyh3kAuS7NVkU2qY0bjHw
-	 pePUv+n75Q3+82PiiQ6CxOLciSuLheevxtrvp2xm0t4E69A2weA20KMPy/2Jx4q0cIQ==
+	t=1796379502;
+	b=MAgU6BBVnjCAwmQ0BOeiBLmIFAX0LY7lsSSpdnZWHuSpr8m9SYbKYNWQljnqBAN8Xik9
+	 Z/2RzOL/dKop5zjBV/OHNlYZtmjuG1F5jyRmlqm11i3UmYv3iPWm/GLKSLuekaMC059dy
+	 Y7YQH5W631MSvQQ+yzcuqyEzji5yI0BlWWcD58QQVhH1OhRurAElzhTQFrUehCYC44iXL
+	 JV+8i/SlKWCgJ74z9t20Jt4WbfJT0kAtVn106SMOQ1OILmYXNrXAr4ETxzGu+xFTwP9xw
+	 R4p+la/dLOigaSbo89p1hKovGG87qT9UUs+WyMw8gfz56U8eQVlb2ly0UxMfqFt6lNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B7ImSzbF8tPgBKJwJMOzKt+nQ+3fgQbYdKnHqLEqwg8=;
-	b=s/bjYmuTQjp9TP1Mc3OhdEY55D/liDnofAJt5lqK8ro/yFDnB99s9B0g07gm41fNl1H9
-	 RsbLILZXf2ATCgHsO43EkNn0qNfMtG/n3q9sjvS5XhbYF6iJjXNg+UjGJt+G+u4knWYn2
-	 bbyGG1800K6UVX1nR5Gh27GuzONJKLHUQe3xvbN8SggfyoMJQFxEjSfr8t+P62Syc2VOf
-	 OgrWMDTt2qBglaTHTrkYuQpMmVDuDUzT9BtFf+IIYCZPcc8gW0E+R6MKBOHLHVYeyZSjG
-	 gUzRuMt8NZLrLUW/VyK0HWX4sLyyEGI0mOzYbfRV6nO0AQt/ofYXULIDW64sd8gYszw==
+	bh=sfCsYY40d3V/PYcjycntHZpV0bRFOk4N5L7YVXqV08c=;
+	b=Vh75n9fIKe/TTqIZ4+rQ808hhnzqQG+KRrNzX7G4BhEMgt7alqU9LZpFJ2jCVPDS9P4F
+	 XPH/BC3/BXu/7AWOo+fYaXlYfCicwadvN1Ygbln4EBMS63j9sSWfQB2fjjfcAL54i2pQK
+	 k81bOZaZp0RhH9+ejAnzd5OJIzLF22VSXLjo0FYmgz+iUYD5qzrMgd7StoAUzeu3Y/PZZ
+	 RhUpmzYS3bhz1GZBvvvM+5+apWFxPkY/Ncj2cGgolUhfOUPqQtCdQ/sYiP5+MDuKATVqT
+	 N+B59Px3o+hIvQiJZ3jWAIYLQoPUbvDcE+YRohQbvtmsJiW7JV7W4irT2oRssv1cQ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=be4DNalK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KASiN3Xf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C34606A32C;
-	Fri,  4 Dec 2026 10:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E959606A32C;
+	Fri,  4 Dec 2026 10:18:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=be4DNalK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7753B1F0092C;
-	Fri,  4 Dec 2026 10:18:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KASiN3Xf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3B01F000CE;
+	Fri,  4 Dec 2026 10:18:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379499;
-	bh=B7ImSzbF8tPgBKJwJMOzKt+nQ+3fgQbYdKnHqLEqwg8=;
+	s=korg; t=1796379502;
+	bh=sfCsYY40d3V/PYcjycntHZpV0bRFOk4N5L7YVXqV08c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=be4DNalKKMk896PI4RBxgoEBDebNP85bQvGZ4D7dvbk3yBowwutBsPpcPR/jqDXME
-	 hYS3W7NwvE8w6iRALZn2jxeST2hB62PvmRR+Tw0mw3ZUm+wbS3BBKz8bxtJRTWmD0S
-	 5tkRYLRpcCoGe4zaYlyVLJl8r0AFhZPUmFzPzFcw=
+	b=KASiN3XfL0JjZa31RC9lsIG+h6Kd5yVdi2uq+XEJ5Fu4bn2byZhsyGdq22M7ptvv8
+	 7T+89GctQDvR01iPp/VA5SY+hYcT13cudhCbpjW5UhwwlqBomr2w/IPbW+eQ9PlwK6
+	 TKYGWCP4oOxyrtyp/pgCBE3FYlUzo8MPfiA4uNms=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Cheng Yongkang <teel4res@gmail.com>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0019/1167] io_uring/timeout: dont rearm a multishot timeout on cancel
-Date: Fri,  4 Dec 2026 18:50:46 +0900
-Message-ID: <20261204100702.545695735@linuxfoundation.org>
+Subject: [PATCH 6.6 0020/1167] io_uring/rsrc: keep the old file when a file update fails
+Date: Fri,  4 Dec 2026 18:50:47 +0900
+Message-ID: <20261204100702.571584215@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,54 +70,83 @@ Content-Transfer-Encoding: 8bit
 
 From: Cheng Yongkang <teel4res@gmail.com>
 
-Commit 97d4a585db2b91d855f957be0a9f126068c5be93 upstream.
+Commit e5a346e4309d720c47fe8331a00068608fad47dd upstream.
 
-io_timeout_complete() does not check tw.cancel. When it runs from
-io_cancel_local_task_work(), a multishot timeout that has not reached
-its count still posts an IORING_CQE_F_MORE completion and rearms its
-timer. With a zero interval the timer expires again right away and
-queues new task work, so the drain keeps running it until posting a
-CQE fails.
+__io_sqe_files_update() resets the slot before it calls fget() on the
+new fd. If fget() fails, the fd is an io_uring file, or the node
+allocation fails, the update stops and reports that entry as not done,
+but the old file has already been removed. Later requests that use the
+slot fail with -EBADF, and if the old file was registered with a tag,
+its tag CQE is posted as if it had been removed on purpose.
 
-Normally the CQ fills up quickly and the request then completes. But
-if userspace moves the CQ head far ahead of the tail, for example to
-cq.tail + 0x7fffffff, posting keeps succeeding and ring teardown is
-delayed for a long time.
+Reset the slot only after the new file has been checked and its node
+allocated, as io_install_fixed_file() does. Removal with fd == -1 still
+resets the slot right away.
 
-Don't post another CQE or rearm the timer when tw.cancel is set, so
-the request completes through io_req_task_complete(), like the poll and
-linked timeout task work does when cancelled.
-
-Fixes: ea97f6c8558e ("io_uring: add support for multishot timeouts")
+Fixes: c3a31e605620 ("io_uring: add support for IORING_REGISTER_FILES_UPDATE")
+Cc: stable@vger.kernel.org
 Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-Link: https://patch.msgid.link/20261116044519.281756-1-teel4res@gmail.com
+Link: https://patch.msgid.link/20261116044531.281978-1-teel4res@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.6 has no tw.cancel, use io_should_terminate_tw() like
-io_req_task_link_timeout() does]
+[axboe: 6.6 has no rsrc nodes for files, the old file is queued for
+removal with io_queue_rsrc_removal(), which can fail. Get and check the
+new file first, and only remove the old one once that has succeeded]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/timeout.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ io_uring/rsrc.c | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/io_uring/timeout.c b/io_uring/timeout.c
-index df9ef01ebf191..4eec4445fafb8 100644
---- a/io_uring/timeout.c
-+++ b/io_uring/timeout.c
-@@ -72,9 +72,11 @@ static void io_timeout_complete(struct io_kiocb *req, struct io_tw_state *ts)
- 	struct io_ring_ctx *ctx = req->ctx;
+diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
+index ba1dedaaa7c42..0cc498a0673dd 100644
+--- a/io_uring/rsrc.c
++++ b/io_uring/rsrc.c
+@@ -369,6 +369,7 @@ static int __io_sqe_files_update(struct io_ring_ctx *ctx,
+ 		return -EINVAL;
  
- 	if (!io_timeout_finish(timeout, data)) {
--		bool filled;
--		filled = io_fill_cqe_req_aux(req, ts->locked, -ETIME,
--					     IORING_CQE_F_MORE);
-+		bool filled = false;
-+
-+		if (!io_should_terminate_tw(ctx))
-+			filled = io_fill_cqe_req_aux(req, ts->locked, -ETIME,
-+						     IORING_CQE_F_MORE);
- 		if (filled) {
- 			/* re-arm timer */
- 			spin_lock_irq(&ctx->timeout_lock);
+ 	for (done = 0; done < nr_args; done++) {
++		struct file *file = NULL;
+ 		u64 tag = 0;
+ 
+ 		if ((tags && copy_from_user(&tag, &tags[done], sizeof(tag))) ||
+@@ -386,17 +387,8 @@ static int __io_sqe_files_update(struct io_ring_ctx *ctx,
+ 		i = array_index_nospec(up->offset + done, ctx->nr_user_files);
+ 		file_slot = io_fixed_file_slot(&ctx->file_table, i);
+ 
+-		if (file_slot->file_ptr) {
+-			err = io_queue_rsrc_removal(data, i,
+-						    io_slot_file(file_slot));
+-			if (err)
+-				break;
+-			file_slot->file_ptr = 0;
+-			io_file_bitmap_clear(&ctx->file_table, i);
+-		}
+ 		if (fd != -1) {
+-			struct file *file = fget(fd);
+-
++			file = fget(fd);
+ 			if (!file) {
+ 				err = -EBADF;
+ 				break;
+@@ -409,6 +401,19 @@ static int __io_sqe_files_update(struct io_ring_ctx *ctx,
+ 				err = -EBADF;
+ 				break;
+ 			}
++		}
++		if (file_slot->file_ptr) {
++			err = io_queue_rsrc_removal(data, i,
++						    io_slot_file(file_slot));
++			if (err) {
++				if (file)
++					fput(file);
++				break;
++			}
++			file_slot->file_ptr = 0;
++			io_file_bitmap_clear(&ctx->file_table, i);
++		}
++		if (file) {
+ 			*io_get_tag_slot(data, i) = tag;
+ 			io_fixed_file_set(file_slot, file);
+ 			io_file_bitmap_set(&ctx->file_table, i);
 -- 
 2.53.0
 
