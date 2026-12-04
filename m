@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381228;
-	b=DsEgGch85ms+IcEgpWfY21gIKXuvNBvZ77nOqTJ7zJesd2LO/yDmwD7zCoA4G0dWOtBV
-	 VqH2EX2mIYs1uzrWi9SdJJS8N8NC5b62ZXAtfp7A9PhPIcC9VQm+w8+9u7Teyd83Hqbpg
-	 3GYsIrw9Qv2vD8NpFWG5WJBG3ikFHMTUggiKXFasXtXLIt9IfxpT1AEf8iPh9LHuKJqo7
-	 2KRXynVx690IQ9HskI9Yjj/TLpV3yh0tMx+k3viIj2u2qv6N33eloO11n7W2Ex+4yhuC8
-	 94/IWH5ak8aeunS8MyNa1IO7nhP0z7atJyWHS0G6luv04VunVEPw6zbgdxraRLtrSiA==
+	t=1796381230;
+	b=EzSITJTnUBHNpQuiaqcUMsLmzXkDgsEd2paTUVYuVaCVFnrpzAfBDtHyw+0otOlfHMUn
+	 1V6Gqk6NmGIC7i5NaZzMzn0Nwa1zWKOgmq07//FdxxrhjKLdVXmfF0vp+b/UHzG549fpm
+	 nQnIf9uoe3JDX8x7pFaTRS8tLKN+1exgG4nXg9vrUX15eZ0f4oHblcQf1ukjfvyXT5/X7
+	 yX5rNwYIZAIvLd8qe9lXIwA3F7SLPHsPV+8u5GP/a+YgV2YtXbH7QwaN8yTGQwBI4Ylzj
+	 Pr+wuvaaS14GPTKfJypkLcunEM9qHa7wWt7DCXnqphwfHCKfSvfd0mWk05ikew/wa2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381230;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=b4opHkqu+plBwSEDSQKeVHDknmih+wbHtuJHoF0LfhY=;
-	b=MlQIp7utz+XekX1r6hUeAzAwPdik4oNJ5y+FH+RNsP0ESr7tY3Rsvdod/9eKdAprJo9O
-	 y4uIJ/84zpcTKHh+XhjQoHSb2rPZSWrvvzZ9WEL6uh9S02wSUqFBhFXtB2E7qkgol0Sua
-	 nMwNaAXSWbu5nmoPLBm7VNbbtLgu+VUjGxvENY4wD6mzGVJtKCH7t2HJvLCnT0Nn3rBLI
-	 IoWitkPssNIuV0v9aif829MJ2h0gxNA0mQaIn0FIlNclzVhiP1M05Oa41k08xbP4UvlXT
-	 XicbrL37AvAjIeSOc6ygHbK7lz8W/i/TJJp5AA9soT1yTf04R07c0h3OlZA/nLFEykg==
+	bh=Ja/N9ddDGi175PS0bm36Fb+zu/FCeZlr08DF0reRhI8=;
+	b=oUJQ6du/Dy75MCXZKqRE9OalW0R6MtICoIpTu8sxOFmZ01KmPPG1V7CcPpg5ZcfGJMUj
+	 UaLhPjwO8xPnZmN+90NfyhLsgq1XPsSZA7P+yDv9oer841JEssTGCPxciAnG+nF77lalJ
+	 xdwr5Aj8Fz0K3f3j0/FrMv8piCX9VClxfAyTb5udeWhHED/e5guhj1yr91eiw4GPKbwx+
+	 9uYnSnsaCdhkx4egYF3mz7gzQlZipEl8HINPCr5U9OC8/Hrv9X4UU3dbD/SGTTaIuro7i
+	 qAondTEf1XStEfYJgeV9MMbXEdtjDs7vLWHVRcFkClqvN5Td1NvEgcV7IWgYE153nqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t5PiVF3h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s4P0zIWj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A82606A32C;
-	Fri,  4 Dec 2026 10:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C118F606A322;
+	Fri,  4 Dec 2026 10:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t5PiVF3h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1C61F000CE;
-	Fri,  4 Dec 2026 10:47:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s4P0zIWj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391A21F000C2;
+	Fri,  4 Dec 2026 10:47:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381228;
-	bh=b4opHkqu+plBwSEDSQKeVHDknmih+wbHtuJHoF0LfhY=;
+	s=korg; t=1796381230;
+	bh=Ja/N9ddDGi175PS0bm36Fb+zu/FCeZlr08DF0reRhI8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t5PiVF3hIoCU6fA9wXbqHXcU9GQAG511g7Px+iUu8HyHHzljm6h+3A8FPlKKLPcxF
-	 NZEj9T4R5Gigo0DEvBPLdMsIdZpaQXJQlGEpq5ngN7Aer8AD2errxBPgFzcncwRfgr
-	 +kOBRlpnhZE8PQIAJWXkrqAl/9HZpjKVDCOWUrYk=
+	b=s4P0zIWjt/8bBmISYokTrnhtOsu8D4azGQ/EPBguwYdpR9+WVnuWnukDNQbZGz+t7
+	 p298febbQJ4vlRp/4VUtcmt3QNhTbU0Cs7jTWx70Xtmbuo7Ri6/+RpM0Mizyiad6AA
+	 23Xj+sNO7BrsW/P9HBO2UNO6gTRl10W20SKpgOBI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Richard Weinberger <richard@nod.at>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Vinny Horgan <vinnyhorgan@gmail.com>
-Subject: [PATCH 7.3 612/742] x86/Kconfig: Enable ROX also when STRICT_KERNEL_RWX is present
-Date: Fri,  4 Dec 2026 19:07:56 +0900
-Message-ID: <20261204100651.368769298@linuxfoundation.org>
+	Vincent Donnefort <vdonnefort@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 7.3 575/742] ring-buffer: Skip remote reader page swap when on tail
+Date: Fri,  4 Dec 2026 19:07:19 +0900
+Message-ID: <20261204100650.410175879@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,42 +67,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Richard Weinberger <richard@nod.at>
+From: Vincent Donnefort <vdonnefort@google.com>
 
-commit ae3398a7da224e1cb14a04ce8e9da66fc2948121 upstream.
+commit 2a6d7231c79ecb0e6a1d4e6549302e0c47175d22 upstream.
 
-Running a kernel with CONFIG_MODULES=n causes the W+X page detection
-to trigger:
+When the reader page is also the tail, swap should not be permitted or
+it would insert the tail behind the head, breaking the integrity of the
+ring buffer. While __rb_get_reader_page() does correctly prevent this
+situation, the simple_ring_buffer implementation misses it.
 
-  x86/mm: Found insecure W+X mapping at address 0xffffffffc033a000
+Once the reader catches up with the tail, make
+simple_ring_buffer_swap_reader_page() return 0. The remote reader now
+can expect an unchanged reader. When it is the case, there's nothing
+more to read.
 
-The W+X pages come from __its_alloc() with type being EXECMEM_MODULE_TEXT.
-Without ARCH_HAS_EXECMEM_ROX pgprot is PAGE_KERNEL instead of PAGE_KERNEL_ROX.
+Also, when the simple_ring_buffer writer moves the tail to a new page,
+it resets the new tail counters and more specifically page::commit. As
+moving the tail unblocks page swap, order the page reset before the
+tail_page update. This ensures the reader can't swap the reader page
+with the new tail and observe a stale commit value.
 
-Fixes: 47410d839fcda ("x86/Kconfig: only enable ROX cache in execmem when STRICT_MODULE_RWX is set")
-Suggested-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Signed-off-by: Richard Weinberger <richard@nod.at>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Tested-by: Vinny Horgan <vinnyhorgan@gmail.com>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20260625090627.1501095-1-richard@nod.at
+Link: https://patch.msgid.link/20261113152729.837429-2-vdonnefort@google.com
+Fixes: 2e67fabd8b77 ("ring-buffer: Introduce ring-buffer remotes")
+Fixes: 34e5b958bdad ("tracing: Introduce simple_ring_buffer")
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/Kconfig |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/ring_buffer.c        |    3 ++-
+ kernel/trace/simple_ring_buffer.c |   15 ++++++++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
---- a/arch/x86/Kconfig
-+++ b/arch/x86/Kconfig
-@@ -85,7 +85,7 @@ config X86
- 	select ARCH_HAS_DMA_OPS			if GART_IOMMU || XEN
- 	select ARCH_HAS_EARLY_DEBUG		if KGDB
- 	select ARCH_HAS_ELF_RANDOMIZE
--	select ARCH_HAS_EXECMEM_ROX		if X86_64 && STRICT_MODULE_RWX
-+	select ARCH_HAS_EXECMEM_ROX		if X86_64 && (STRICT_MODULE_RWX || STRICT_KERNEL_RWX)
- 	select ARCH_HAS_FAST_MULTIPLIER
- 	select ARCH_HAS_FORTIFY_SOURCE
- 	select ARCH_HAS_GCOV_PROFILE_ALL
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -5860,7 +5860,8 @@ __rb_get_reader_page_from_remote(struct
+ 
+ 	new_reader = cpu_buffer->subbuf_ids[cpu_buffer->meta_page->reader.id];
+ 
+-	WARN_ON_ONCE(prev_reader == new_reader);
++	if (prev_reader == new_reader)
++		return NULL;
+ 
+ 	prev_head = new_reader;  /* New reader was also the previous head */
+ 	new_head = prev_head;
+--- a/kernel/trace/simple_ring_buffer.c
++++ b/kernel/trace/simple_ring_buffer.c
+@@ -139,6 +139,13 @@ int simple_ring_buffer_swap_reader_page(
+ 
+ 	reader = cpu_buffer->reader_page;
+ 
++	/*
++	 * The reader is already the tail page. See simple_rb_move_tail() for
++	 * memory ordering.
++	 */
++	if (reader == smp_load_acquire(&cpu_buffer->tail_page))
++		return 0;
++
+ 	do {
+ 		/* Run after the writer to find the head */
+ 		ret = simple_rb_find_head(cpu_buffer);
+@@ -196,7 +203,13 @@ static struct simple_buffer_page *simple
+ 	}
+ 
+ 	simple_bpage_reset(new_tail);
+-	cpu_buffer->tail_page = new_tail;
++
++	/*
++	 * Setting a new tail may unblock the swap in
++	 * simple_ring_buffer_swap_reader_page(). Ensure the reader observes the
++	 * page::commit reset.
++	 */
++	smp_store_release(&cpu_buffer->tail_page, new_tail);
+ 
+ 	simple_rb_meta_inc(cpu_buffer->meta->pages_touched, 1);
+ 
 
 
