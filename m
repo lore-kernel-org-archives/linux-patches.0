@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385907;
-	b=2bLWYoh7Ry4aL3/kGq8I+LEEPr7kW9lDRkSHb68zRQt2ZKLwCrglcHPV+yb1LhPdJiZ7
-	 Pr4iBvMdPhZp+nul1Vq676GajFx3VOVi78/pCQdfXtxPMtE1/uFaasJGUyjw+ugPUdAff
-	 FQOf/4/YnjRiBtpE6AL3FnkSIWESge4JbzSmEFVG6bPbnMG0IccmNBBw3dHijRPPa2bjG
-	 c4DeLLKiNoweJVjgUl54W6KsyRn9E2gVP1pvDJSp7zf6TbNFwpqAS8cdjHyLStNVfOvci
-	 tiojlTRbzDJ/zw63+9gjltPqEV2/8jU8tQ8EMz/26pWO6FqCf5oyq7myNssRCNzwGEg==
+	t=1796385909;
+	b=Ii4eAf5TEFxe21Q8sr7RHRzsVvIhDgoGWNSRCr28kz4sxC5g5biEbCpDJhV6HehNYVMm
+	 IGgDyPnnzeQZPKnG/11FLuUX3032w6/TQMj4y7/0JZCOimHchnbN2emcX94iD/tf9y9UZ
+	 FolStLgY4vkScbEbhquY2UiUrcO7x4uAvJvfCEWzC5PVNx7nd50z8w6LGjlJz+DKbbJuS
+	 rNERpx3Rr/sR2JpJTaoU/55S96+2M8HNTjQYH+uakOQjnpT/EymaPv5t6xJ5ypj0M+7Js
+	 o4YEK1nmlrx7HYoH8BPkyjyqcKjR+N4BLROHhaVMf8s3ASBFXDrXCWnNYypkk9yqG6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385909;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hGkSANeoIvLhyFqZcRHWYFlaiSZ/PgPgcK1PIQCwIpo=;
-	b=briD6anOZLv7LjOlTHVqXnBk3bXtmLIb6RVep9GOk0/7dnuowRfKUi+R9YaZA+ehdx9d
-	 GtLCE9/L1H+uCSBwnlgqqU2HfVv8rNqevu2DIPv++JmN0fFLpBRFQASaO1PwN3f8Yo0X2
-	 cPk9oKk8FY4gmii4akFsMBzvfWp3ZCX5IY6OVV3EXJSeudT3jewN8E8osFJX1HQXd7wZ+
-	 1t4DyqotF8E6KK3AEO5y7DpS0+ts7KgPptv1p87mprziVxCHI+3RGQhX1ORi6LbTWgbfq
-	 M32Oop0XAEERO2m400HtiT1ITXmyHPYefulycP1xlvAQCHmSSZlJdIBBIXwWhq80naA==
+	bh=AXs63JkALLUXviphfXgGd8c1wzD9UZBAye02vybOw4E=;
+	b=n7EPCZ2pkqe1zcKZSQ+YWTytKdGlw8hYHI2cCv8x/5tJ7G66NFmV3IcrpMO3tdcMVet2
+	 usJlK1jMmMoVfgYa22McGU2wUCxE+w9dt6iS2/lebj/2wbgmlolVWpirsKxtaMNbammE+
+	 b12LXz0f2JKUH83thsmZjX1S6EfR4qO9LBOGGDufdw3iSzHvNWeBTlMZ9U6vw2TqOHjLF
+	 90H/mfQ/4Y47neS0vvLNvNJf7ZEHsRt4+aZKR8gGsf0meSmvKv0rjF2+xrmvVuXG0DAQ6
+	 gy3g7MTnxPaFKnj4IuW1uI/Yuw9NhZsiMJfR+gCNt9E8PVD1/SUcgkuwqJMyX8QtdOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vHbJH50z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2OvNKrn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E45606A32C;
-	Fri,  4 Dec 2026 12:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F6A606A32C;
+	Fri,  4 Dec 2026 12:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vHbJH50z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D668F1F0092C;
-	Fri,  4 Dec 2026 12:05:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2OvNKrn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E9DD1F00897;
+	Fri,  4 Dec 2026 12:05:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385907;
-	bh=hGkSANeoIvLhyFqZcRHWYFlaiSZ/PgPgcK1PIQCwIpo=;
+	s=korg; t=1796385909;
+	bh=AXs63JkALLUXviphfXgGd8c1wzD9UZBAye02vybOw4E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vHbJH50zFIzJl6EyHmGuJ9Ees1BkGx6jWahzxQITFlwVgaF7UmvZskhrBrzrkdS3e
-	 8P7gp6cvOC/1xRXqe9TSuIKzz1RkEQl0wuzHNYh8iIaYg24McfuYERqHrjlUu8fA2N
-	 CTfRnHIxJmkOeQDJqIU3HwY40D6QjP3O5SvGqfeg=
+	b=k2OvNKrnybIU76ZEhmnhZwxdrzjGi8IgZS9krHrMk15FDUDfjHxi/4B8wKCIrTUP3
+	 MtlpN9+wAs2eV8EgWWzPjGf4V40XNmQWzSOH8A1zp07bMVR/5K7twFBbpRM4uHLveb
+	 WDzJ8G4vHRmynBbX+NMruIHlmHaRIO4ri95eFHHM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Cheng Yongkang <teel4res@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0742/1167] gtp: free the skb after handling an echo response
-Date: Fri,  4 Dec 2026 19:02:49 +0900
-Message-ID: <20261204100721.395565067@linuxfoundation.org>
+Subject: [PATCH 6.6 0743/1167] fs/splice: clamp an over-reported write_iter result
+Date: Fri,  4 Dec 2026 19:02:50 +0900
+Message-ID: <20261204100721.422117381@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,111 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Cheng Yongkang <teel4res@gmail.com>
 
-[ Upstream commit f17b293d155f377e4cff582b8113991d2ad346d6 ]
+[ Upstream commit 2d956723e82cddae8ff8e9da99a666217b02065f ]
 
-gtp0_handle_echo_resp() and gtp1u_handle_echo_resp() return the result
-of genlmsg_multicast_netns() to gtp_encap_recv().  When the netlink
-notification is delivered that result is 0, and gtp_encap_recv() treats
-0 as "the skb has been consumed":
+iter_file_splice_write() builds a bvec iterator of at most
+sd.total_len - left bytes and passes it to ->write_iter().  It then
+subtracts the returned length from sd.total_len and walks the pipe
+buffers by that length.  A ->write_iter() implementation that reports
+more bytes than the iterator held makes sd.total_len underflow and the
+dismissal loop advance pipe->tail past pipe->head, releasing a zeroed
+pipe buffer:
 
-	switch (ret) {
-	case 1:
-		netdev_dbg(gtp->dev, "pass up to the process\n");
-		break;
-	case 0:
-		break;
-	case -1:
-		netdev_dbg(gtp->dev, "GTP packet has been dropped\n");
-		kfree_skb(skb);
-		ret = 0;
-		break;
-	}
+  Splice Exceeded! ret=7 tot=1 left=0
+  Oops: general protection fault
+  RIP: 0010:iter_file_splice_write+0xb6f/0x1170
 
-The echo response handlers only read from the skb and never free it or
-pass it on, so every echo response that is reported to a listener on the
-gtp multicast group leaks the skb.  Echo responses are handled for any
-peer when the UDP sockets were created by the kernel, so a remote host
-can leak memory on the receiver by sending GTP echo responses while a
-process with CAP_NET_ADMIN is subscribed to the gtp multicast group, for
-example a daemon that monitors echo responses.
+Commit a3de58b12ce0 ("netfs: Fix unbuffered write error handling")
+added the warning for this condition but only reports it.  Clamp the
+return value to the size of the iterator that was actually handed to
+->write_iter(), so the pipe accounting stays consistent even when a
+producer violates the iterator contract.
 
-The error paths do not leak but have a related problem.  -ENOMEM and the error from
-genlmsg_multicast_netns() (-ESRCH when nobody listens) are not -1, so
-they are returned unchanged to the UDP stack, which takes a negative
-value from encap_rcv() as a request to resubmit the packet to the
-protocol with that number.
-
-Return -1 when the notification cannot be built, so that
-gtp_encap_recv() drops the skb, and consume the skb once the
-notification has been handed to netlink, whether or not anybody is
-listening.
-
-Found by LLM-assisted source review, untested.
-
-Fixes: d33bd757d362 ("gtp: Implement GTP echo request")
+Fixes: 8d0207652cbe ("->splice_write() via ->write_iter()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Link: https://patch.msgid.link/20261110-gtp-echo-rsp-leak-v1-1-192c032f3dfa@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+Link: https://patch.msgid.link/179328314072.648427.13388575162083843840@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Added the over-reported write_iter clamp as a standalone block, since the context lacked the existing WARN_ONCE line that upstream rewrites. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/gtp.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ fs/splice.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
-index 23a0dc9f578be..60c09d3b38ede 100644
---- a/drivers/net/gtp.c
-+++ b/drivers/net/gtp.c
-@@ -397,16 +397,19 @@ static int gtp0_handle_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+diff --git a/fs/splice.c b/fs/splice.c
+index 63d37481baa25..c673b31324c3e 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -736,6 +736,12 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 		ret = vfs_iter_write(out, &from, &sd.pos, 0);
+ 		if (ret <= 0)
+ 			break;
++		if (unlikely(ret > sd.total_len - left)) {
++			WARN_ONCE(1,
++				  "Splice Exceeded! ret=%zd tot=%zu left=%zu\n",
++				  ret, sd.total_len, left);
++			ret = sd.total_len - left;
++		}
  
- 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_ATOMIC);
- 	if (!msg)
--		return -ENOMEM;
-+		return -1;
- 
- 	ret = gtp_genl_fill_echo(msg, 0, 0, 0, GTP_CMD_ECHOREQ, echo);
- 	if (ret < 0) {
- 		nlmsg_free(msg);
--		return ret;
-+		return -1;
- 	}
- 
--	return genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
--				       msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
-+	genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
-+				msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
-+	consume_skb(skb);
-+
-+	return 0;
- }
- 
- /* 1 means pass up to the stack, -1 means drop and 0 means decapsulated. */
-@@ -561,16 +564,19 @@ static int gtp1u_handle_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
- 
- 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_ATOMIC);
- 	if (!msg)
--		return -ENOMEM;
-+		return -1;
- 
- 	ret = gtp_genl_fill_echo(msg, 0, 0, 0, GTP_CMD_ECHOREQ, echo);
- 	if (ret < 0) {
- 		nlmsg_free(msg);
--		return ret;
-+		return -1;
- 	}
- 
--	return genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
--				       msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
-+	genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
-+				msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
-+	consume_skb(skb);
-+
-+	return 0;
- }
- 
- static int gtp1u_udp_encap_recv(struct gtp_dev *gtp, struct sk_buff *skb)
+ 		sd.num_spliced += ret;
+ 		sd.total_len -= ret;
 -- 
 2.53.0
 
