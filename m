@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385852;
-	b=Jap9Pot/rBmZoCC1AMuGEGyyf5GJ3XES64Is0LOUeOPz9GSOmWtk2Bljcqe5DlA5Iuuw
-	 82zuu4JXjQJrPqVVy99EP1yiCvPvyvpCnrWxnFi/x8pcyrA5BZnFZ9lcY00pomtWRbWSQ
-	 eu7j/yiCzzsrHGSLUKy8CnGRvk03niBq62sgznprLy0ujdroK1nK/XZSeAmm7CPHqK9oe
-	 3s2CKJDOXFjyxG1van5B7ZcyuI7C7JxVczaEDvMdxt4GhG95JCfw3NqR8lnkAlKiRW+VT
-	 zADRLhMSdwu96ejXq/CrAxycBxXXV9P80gyK9RRaZxmLYMrJLmexGC3Lz32ijlZW1kw==
+	t=1796385854;
+	b=1eDro8nJWku9nR3Ei79URJ6xg7CGUSHUsdCAS1eOTNVQl+TL5DIrVAeLpQ0k/wfFr7rC
+	 HiT6m53IGFc05fFdyP2OyY2BlC5mQQqVJg3awYPqnOYRlirq3KhdujKy/RLoI+gxgBOXq
+	 Lp/FyXlR8MI3JUogDYhOY9+i9jFSmWPXrD3zSyekIjmQYYHGdPeD3qxIIPtPw36VJ+Vjw
+	 laZ9ufB2T9Bi9dVV6YEHpaxp2AA+Kkdh585HYc0s2J0wsSeT0XOdyk9v9UGfDxMSGiDxf
+	 yoM7GUPmu46/1bfa4Z5mT4bDAUeDTnhEwtbbFkC4k93V2QFFMV2u0CWi4qFJSZs0xeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385854;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RtogkDhuSs14lvgxaOepuWpeAE2s8os2u4RaXX7olfk=;
-	b=BZDmtwnnKaHOU6q6yogVhnTStyoZ9uKry0HVHxNw9HXvEQf9DiFF50O3umEcb0G9HmMo
-	 lS8SlbUFrPYPPh9aMxTquc4X+CcNEe/mgUO2TcxRXgkibxcQtO7oprQtFwp5Zjb6rB59I
-	 KZExXDFHT1j7ND9dKz9ZOwpB3JTKAS1FWcax0AnBJmXsm6qwuXyWabubJsbRGnaHbisfn
-	 qghFNxKAOWerwEkVx7xsbCdufFWV8r6X7AHtHXFe81pN0rO64cVRAowejbW3bGd8Bs2Nm
-	 BV1GyKy9X0fsTU/c6aAK58thNJiD7aLmi0MZTPi/F9MTNmL+wEV6lHqyhumTGjKo3kQ==
+	bh=GJ9TxMUFSQJFxjIg+KhT0no/kaBSb+0A6yl3OFe6Z2o=;
+	b=VJluEcUhHUC3ueXYLzQWAxQDzhZvYqymhpbcEWNCmdzdKbS+l+LC54txVLUJmls+PulS
+	 9stQC7PiLRRukPnaTMJtRWAdY7D/DVlULdFnWTaynrLzHoBbILfs/atQxKqPocyR+rj4i
+	 x/A6gNmj5idNfo5BIZrPKiTlbhiKTR+1FYDLNKVHCqQQhbA+pJkQIxFNP8sV0MjTbOYKj
+	 7MaYnRTTO2gL/rNgsQr54cwXLomFjYAkKBBObazLOkgGgDmdIVbowQbrSfG7WLK5Hc0Xv
+	 0vmmPRP54WTi5VT8mYggx6w3NaeiXEGGaC5u4Ab1pPvUDSWK3eGCJLoZVq3uSru+L8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QzrzmDnA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoA7GFkn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AD8606A322;
-	Fri,  4 Dec 2026 12:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66910606A322;
+	Fri,  4 Dec 2026 12:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QzrzmDnA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCC41F00897;
-	Fri,  4 Dec 2026 12:04:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoA7GFkn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3ADF1F000C2;
+	Fri,  4 Dec 2026 12:04:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385852;
-	bh=RtogkDhuSs14lvgxaOepuWpeAE2s8os2u4RaXX7olfk=;
+	s=korg; t=1796385854;
+	bh=GJ9TxMUFSQJFxjIg+KhT0no/kaBSb+0A6yl3OFe6Z2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QzrzmDnAgnUAUq//ILARFJxBGuT0ErK3xqosVT+Mffx6IW0Nq934ZPiQGy1IcoMAd
-	 mwNAtssp9Y2oTPdAq3F7R25xkDm4T0wm7Ts204zis8KysgyU//+AUooKV7ibcyf8Zf
-	 2mTmHq63cY7i+sQz2P0lpd/d1MvGox4nUi/BNMWU=
+	b=CoA7GFknogE3cJqCUZy3G+gtxgD0r2t4iVNa2u5I/zxNbfpCDJuE6iHkSiGE2Fxfx
+	 8wu2Q8qUA1e4YiG5E49XkA/bpJ7VwcaPJC8Kz42BQJh++RSiDF6N7EUnVkSECufoXn
+	 f5AJGYSEvdJLdQjDkMeRLvUbF+gM/t6XR61Xyc2g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.6 0678/1167] USB: serial: io_edgeport: serialise MCR accesses
-Date: Fri,  4 Dec 2026 19:01:45 +0900
-Message-ID: <20261204100719.718061408@linuxfoundation.org>
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH 6.6 0679/1167] dt-bindings: iio: adc: Add syscon property for multi-SCU SoCs
+Date: Fri,  4 Dec 2026 19:01:46 +0900
+Message-ID: <20261204100719.741983746@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -66,123 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johan Hovold <johan@kernel.org>
+From: Billy Tsai <billy_tsai@aspeedtech.com>
 
-commit 6e4629504d7e5a22dd26f3b262f0a0f80e3cad6a upstream.
+commit 6ec0623a7c77bc2c383e9971d7b0c9df3ec988fb upstream.
 
-Add a mutex to serialise modem control register updates to prevent
-concurrent tasks from interfering with each other.
+The ADC's reference-voltage trimming data lives in a System Control
+Unit (SCU) register. SoCs with a single SCU instance let the driver
+locate it without any additional information, but SoCs such as AST2700
+that expose more than one SCU node need an explicit phandle to
+disambiguate which one holds the trimming data.
 
-Note that the register updates are currently asynchronous so a task may
-read back a value which has not yet taken effect.
+Add an "aspeed,trim-syscon" phandle property, and require it for the
+AST2700 compatibles since they are the first multi-SCU SoCs supported
+by this driver.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/serial/io_edgeport.c |   15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml |   17 ++++++++++
+ 1 file changed, 17 insertions(+)
 
---- a/drivers/usb/serial/io_edgeport.c
-+++ b/drivers/usb/serial/io_edgeport.c
-@@ -168,6 +168,7 @@ struct edgeport_port {
- 	struct urb		*write_urb;		/* write URB for this port */
- 	bool			write_in_progress;	/* 'true' while a write URB is outstanding */
- 	spinlock_t		ep_lock;
-+	struct mutex		mutex;
+--- a/Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml
+@@ -62,6 +62,11 @@ properties:
+     description:
+       Inform the driver that last channel will be used to sensor battery.
  
- 	__u8			shadowLCR;		/* last LCR value received */
- 	__u8			shadowMCR;		/* last MCR value received */
-@@ -877,7 +878,10 @@ static int edge_open(struct tty_struct *
- 	spin_unlock_irq(&edge_port->ep_lock);
- 
- 	/* Must always set this bit to enable ints! */
-+	mutex_lock(&edge_port->mutex);
- 	edge_port->shadowMCR = MCR_MASTER_IE;
-+	mutex_unlock(&edge_port->mutex);
++  aspeed,trim-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the SCU holding the ADC's reference-voltage trimming data.
 +
- 	edge_port->chaseResponsePending = false;
+ required:
+   - compatible
+   - reg
+@@ -69,6 +74,18 @@ required:
+   - resets
+   - "#io-channel-cells"
  
- 	/* send a open port command */
-@@ -1398,9 +1402,11 @@ static void edge_throttle(struct tty_str
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - aspeed,ast2700-adc0
++              - aspeed,ast2700-adc1
++    then:
++      required:
++        - aspeed,trim-syscon
++
+ additionalProperties: false
  
- 	/* if we are implementing RTS/CTS, toggle that line */
- 	if (C_CRTSCTS(tty)) {
-+		mutex_lock(&edge_port->mutex);
- 		edge_port->shadowMCR &= ~MCR_RTS;
- 		status = send_cmd_write_uart_register(edge_port, MCR,
- 							edge_port->shadowMCR);
-+		mutex_unlock(&edge_port->mutex);
- 		if (status != 0)
- 			return;
- 	}
-@@ -1435,9 +1441,11 @@ static void edge_unthrottle(struct tty_s
- 	}
- 	/* if we are implementing RTS/CTS, toggle that line */
- 	if (C_CRTSCTS(tty)) {
-+		mutex_lock(&edge_port->mutex);
- 		edge_port->shadowMCR |= MCR_RTS;
- 		send_cmd_write_uart_register(edge_port, MCR,
- 						edge_port->shadowMCR);
-+		mutex_unlock(&edge_port->mutex);
- 	}
- }
- 
-@@ -1478,6 +1486,7 @@ static int edge_tiocmset(struct tty_stru
- 	struct edgeport_port *edge_port = usb_get_serial_port_data(port);
- 	unsigned int mcr;
- 
-+	mutex_lock(&edge_port->mutex);
- 	mcr = edge_port->shadowMCR;
- 	if (set & TIOCM_RTS)
- 		mcr |= MCR_RTS;
-@@ -1496,6 +1505,7 @@ static int edge_tiocmset(struct tty_stru
- 	edge_port->shadowMCR = mcr;
- 
- 	send_cmd_write_uart_register(edge_port, MCR, edge_port->shadowMCR);
-+	mutex_unlock(&edge_port->mutex);
- 
- 	return 0;
- }
-@@ -1509,6 +1519,7 @@ static int edge_tiocmget(struct tty_stru
- 	unsigned int mcr;
- 
- 	msr = edge_port->shadowMSR;
-+	mutex_lock(&edge_port->mutex);
- 	mcr = edge_port->shadowMCR;
- 	result = ((mcr & MCR_DTR)	? TIOCM_DTR: 0)	  /* 0x002 */
- 		  | ((mcr & MCR_RTS)	? TIOCM_RTS: 0)   /* 0x004 */
-@@ -1516,6 +1527,7 @@ static int edge_tiocmget(struct tty_stru
- 		  | ((msr & EDGEPORT_MSR_CD)	? TIOCM_CAR: 0)   /* 0x040 */
- 		  | ((msr & EDGEPORT_MSR_RI)	? TIOCM_RI:  0)   /* 0x080 */
- 		  | ((msr & EDGEPORT_MSR_DSR)	? TIOCM_DSR: 0);  /* 0x100 */
-+	mutex_unlock(&edge_port->mutex);
- 
- 	return result;
- }
-@@ -2430,12 +2442,14 @@ static void edge_set_termios(struct tty_
- 		return;
- 
- 	/* set up the MCR register and send it to the EdgePort */
-+	mutex_lock(&edge_port->mutex);
- 	edge_port->shadowMCR = MCR_MASTER_IE;
- 	if (cflag & CBAUD)
- 		edge_port->shadowMCR |= (MCR_DTR | MCR_RTS);
- 
- 	status = send_cmd_write_uart_register(edge_port, MCR,
- 						edge_port->shadowMCR);
-+	mutex_unlock(&edge_port->mutex);
- 	if (status != 0)
- 		return;
- 
-@@ -2930,6 +2944,7 @@ static int edge_port_probe(struct usb_se
- 		return -ENOMEM;
- 
- 	spin_lock_init(&edge_port->ep_lock);
-+	mutex_init(&edge_port->mutex);
- 
- 	init_waitqueue_head(&edge_port->wait_open);
- 	init_waitqueue_head(&edge_port->wait_chase);
+ examples:
 
 
