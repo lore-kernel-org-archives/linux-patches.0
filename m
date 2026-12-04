@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386835;
-	b=xCozmPqpLnu8NTes3JtQqpBW0vpQ4VNTbtqF6WM7zIzPIzPJ/XI8FMiDPPmjYGIcHmoQ
-	 3c8koFJXSMyMgTq/VloLWxdgtp59DAl7Tses+bAT9gSUXRyTzoFT65BRrTJJY78uwIWlc
-	 3wb/UP/b4XQOeUDjHEQYmnsAcO96l8E0MOW0N+ZwcY4R6QNuQFYCnq7/XQm0ushrXGkx8
-	 oqOAb1CiZ8IzXcs7KRQChXbdLEvewEzVshJG2l7rA9ZZGl0wVr+Ng5Ho0YnX5l+Y1537C
-	 77ybyw8GSZv3JVcsmNnfSsOIKvQ/xCOHXQzpZSKj9HjYrpeTxjmGS/1OV154bhkkslg==
+	t=1796386837;
+	b=5GUooSZswNdzaM4IRi5/nenlhJcP9HBHXHaJA3UP+FRsm9QwUKxOMrh0YzNb4m3kNgA7
+	 FUsbz7IhMfLWLHqnWitLj0+EvIXwekyAeVUytHjQOqpJakJLA0X20fQlevRO175bJ+5/b
+	 Ox77wc+wCw4JlTze4gmX/MA5xF1D5hna3VdIk9b+OYpUluu0QgzaiVopDSeGIbKFolcTS
+	 iqsvI2Tv/3CkK+c6teuIEilRuaNcI12FUyTjN76IpiQWhfba5x1ywlyJuVCicYWbUx6dE
+	 3eaWSs5rSbitZf07t2ZqufYmi7Vohv4nXbt6u6ztkPWBJIpLLcrLFbB2k0MnGk77oAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386837;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ukiYT9UV+n2iFhPEccF+ksJHwTs1STibs5x7dbgoitM=;
-	b=Pm3bpoJEeSBWeQzyJDSUPeW/DLkonbj1HAaIGs3kxGgCjsIftHQcU3O4a9/a0vv1gf5r
-	 4JecBO7++byefECwo2DWFmLkqMftZcrQCEwKi87iOez50S3kfdH1DV6W85CcA+n4xVaVh
-	 HAUueTDHJ2YsMeyu4pm2MPrmnriQlxUeuNzVNmxcZ9i4PX62QWgxfyAtScW+IgRmyYAZ+
-	 czZ28gusGIzRK7Ex9LhJ0xcYWehkkzlQ8yuvhW/zTRRLYotZIF0SzlX4QeVBtynjIjZB6
-	 l/ohBEmadZ7nOfqMvCI21IsNHxI0qUscVhKRql7TsoG20nHwMPcoAu0sHKC2bXkEX3A==
+	bh=myQRIHvCbh3dkWBGK+G5g+M2tqAEYk6TfJHd4aTB0+s=;
+	b=qp/XyhGN4RHuSfmBhXXSUQI7FtVMBg4a+yD0dCTXPBcFLDtW9TDBZ04c2Z1D1ZXajucm
+	 Hgdk9ntJkBg9STauuu1yVV0qs4/XpDTxhLUTAzouOp0vh1jFru2WQL8zPRzAkh0F3lvXN
+	 L4N3eN3o35TVvIsP7Z4tPm1FZtW7t5eQoepIPqaRuvdG81+VB0az3th4qDnZnfnPZofNg
+	 Tbx/68RvWss+tUlmzemD3QRtKwwI4mT/kswdx91CJM6YsjAAssXNAST8NgU0OMq6/Cay7
+	 Ua/EowwBLQZOPMbX9M1E2H0HxRpmciCedzs/PKBYgK+F4hTokvSC2hJacPgHPRCAjIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fee9yChm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CehKVSuR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F92606A33B;
-	Fri,  4 Dec 2026 12:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69D5606A32C;
+	Fri,  4 Dec 2026 12:20:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fee9yChm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4AFC1F00939;
-	Fri,  4 Dec 2026 12:20:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CehKVSuR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2B521F00A08;
+	Fri,  4 Dec 2026 12:20:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386835;
-	bh=ukiYT9UV+n2iFhPEccF+ksJHwTs1STibs5x7dbgoitM=;
+	s=korg; t=1796386837;
+	bh=myQRIHvCbh3dkWBGK+G5g+M2tqAEYk6TfJHd4aTB0+s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fee9yChmxji+i9YNDtRgARYlcWevMrkr+0hH6mAWQo2yUf6csUPuR5hq3nx2sEmuM
-	 1sbkC116hYQsJLfYEchRDLUK6fgt06D1XnGRK/xG5Qkd/XiQX/pwi5hjHayQyq4T42
-	 oVFeB8u3ZByZ7hYPGJjAATETz+cMirrkvrIGwHYk=
+	b=CehKVSuRcx5ccNnahzxbmCb6jVgPYYdID4SASoz3QHr+0JyEnQkH6Bsgoh7381FeB
+	 K+onjmpftbiHWDfxDGyoh95Ve8ZC+NP82lLwFRTYaA4MJT99JVkPd5qHgQXXZOIpK2
+	 g92dvYr+DNptZTX4923oPOlL2QG3oEfRMvuQMtkM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Breno Leitao <leitao@debian.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	syzbot+051024d603432b4ab395@syzkaller.appspotmail.com,
+	Hillf Danton <hdanton@sina.com>,
+	Biren Pandya <birenpandya@gmail.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 1134/1167] netpoll: fix a use-after-free on shutdown path
-Date: Fri,  4 Dec 2026 19:09:21 +0900
-Message-ID: <20261204100731.725405281@linuxfoundation.org>
+Subject: [PATCH 6.6 1135/1167] media: cec: disable delayed work before freeing an interrupted transmit
+Date: Fri,  4 Dec 2026 19:09:22 +0900
+Message-ID: <20261204100731.750696384@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,97 +71,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Breno Leitao <leitao@debian.org>
+From: Biren Pandya <birenpandya@gmail.com>
 
-commit 45f1458a85017a023f138b22ac5c76abd477db42 upstream.
+commit 0fbd5c2327020858c45b2d1c65775d64cdeca523 upstream.
 
-There is a use-after-free error on netpoll, which is clearly detected by
-KASAN.
+cec_transmit_msg_fh() drops adap->lock to wait for a blocking transmit in
+wait_for_completion_killable(). If that wait is interrupted by a signal,
+cancel_delayed_work_sync() can run before the CEC kthread arms the reply
+timeout via schedule_delayed_work(&data->work) in cec_transmit_done_ts().
+The work is then armed after the cancel, and the data is freed with its
+delayed_work still pending:
 
-      BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x80
-      Read of size 1 at addr ... by task kworker/9:1
-      Workqueue: events queue_process
-      Call Trace:
-       skb_dequeue+0x1e/0xb0
-       queue_process+0x2c/0x600
-       process_scheduled_works+0x4b6/0x850
-       worker_thread+0x414/0x5a0
-      Allocated by task 242:
-       __netpoll_setup+0x201/0x4a0
-       netpoll_setup+0x249/0x550
-       enabled_store+0x32f/0x380
-      Freed by task 0:
-       kfree+0x1b7/0x540
-       rcu_core+0x3f8/0x7a0
+  ODEBUG: free active (active state 0) object: ... hint: cec_wait_timeout
 
-The problem happens when there is a pending TX worker running in
-parallel with the cleanup path.
+Use disable_delayed_work_sync(): it cancels the work and disables it, so
+the later schedule_delayed_work() becomes a no-op and the work cannot be
+re-armed. The data is freed right after, so it need not be re-enabled.
 
-This is what happens on netpoll shutdown path:
-
-1) __netpoll_cleanup() is called
-2) set dev->npinfo to NULL
-3) call_rcu() with rcu_cleanup_netpoll_info()
-  3.1) rcu_cleanup_netpoll_info() tries to cancel all workers with
-       cancel_delayed_work(), but doesn't wait for the worker to finish
-4) and kfree(npinfo);
-
-Because 3.1) doesn't really cancel the work, as the comment says "we
-can't call cancel_delayed_work_sync here, as we are in softirq", the TX
-worker can run after 4).
-
-Tl;DR: queue_process() is not an RCU reader, it reaches npinfo through
-the work item via container_of().
-
-Use disable_delayed_work_sync() to ensure the worker is completely
-stopped and prevent any future re-arming attempts. Once npinfo is set
-to NULL, senders will bail out and not queue new work. The disable flag
-ensures any in-flight re-arming attempts also fail silently.
-
-In the future, we can do the cleanup inline here without needing the
-npinfo->rcu rcu_head, but that is net-next material.
-
+Fixes: 490d84f6d73c ("media: cec: forgot to cancel delayed work")
+Reported-by: syzbot+051024d603432b4ab395@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=051024d603432b4ab395
+Suggested-by: Hillf Danton <hdanton@sina.com>
 Cc: stable@vger.kernel.org
-Fixes: 38e6bc185d95 ("netpoll: make __netpoll_cleanup non-block")
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Signed-off-by: Breno Leitao <leitao@debian.org>
-Link: https://patch.msgid.link/20260625-netpoll_rcu_fix-v2-1-0748ffac1e98@debian.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.6.y: drain RCU senders before cancelling TX work ]
+Signed-off-by: Biren Pandya <birenpandya@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+[ adapted to 6.6.y: detach blocked transmit before draining timeout ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/netpoll.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ drivers/media/cec/core/cec-adap.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/net/core/netpoll.c b/net/core/netpoll.c
-index a78340bb25ba6..0ac37b93e2b79 100644
---- a/net/core/netpoll.c
-+++ b/net/core/netpoll.c
-@@ -824,14 +824,6 @@ static void rcu_cleanup_netpoll_info(struct rcu_head *rcu_head)
- 			container_of(rcu_head, struct netpoll_info, rcu);
+diff --git a/drivers/media/cec/core/cec-adap.c b/drivers/media/cec/core/cec-adap.c
+index 6bd1dbf0e24af..863fd200e4cdb 100644
+--- a/drivers/media/cec/core/cec-adap.c
++++ b/drivers/media/cec/core/cec-adap.c
+@@ -919,7 +919,6 @@ int cec_transmit_msg_fh(struct cec_adapter *adap, struct cec_msg *msg,
+ 	 */
+ 	mutex_unlock(&adap->lock);
+ 	err = wait_for_completion_killable(&data->c);
+-	cancel_delayed_work_sync(&data->work);
+ 	mutex_lock(&adap->lock);
  
- 	skb_queue_purge(&npinfo->txq);
--
--	/* we can't call cancel_delayed_work_sync here, as we are in softirq */
--	cancel_delayed_work(&npinfo->tx_work);
--
--	/* clean after last, unfinished work */
--	__skb_queue_purge(&npinfo->txq);
--	/* now cancel it again */
--	cancel_delayed_work(&npinfo->tx_work);
- 	kfree(npinfo);
+ 	if (err)
+@@ -936,9 +935,12 @@ int cec_transmit_msg_fh(struct cec_adapter *adap, struct cec_msg *msg,
+ 	/* The transmit completed (possibly with an error) */
+ 	*msg = data->msg;
+ 	if (WARN_ON(!list_empty(&data->list)))
+-		list_del(&data->list);
++		list_del_init(&data->list);
+ 	if (WARN_ON(!list_empty(&data->xfer_list)))
+-		list_del(&data->xfer_list);
++		list_del_init(&data->xfer_list);
++	mutex_unlock(&adap->lock);
++	cancel_delayed_work_sync(&data->work);
++	mutex_lock(&adap->lock);
+ 	kfree(data);
+ 	return 0;
  }
+@@ -1211,7 +1213,7 @@ void cec_received_msg_ts(struct cec_adapter *adap,
+ 			list_del_init(&data->list);
  
-@@ -855,6 +847,8 @@ void __netpoll_cleanup(struct netpoll *np)
- 			ops->ndo_netpoll_cleanup(np->dev);
- 
- 		RCU_INIT_POINTER(np->dev->npinfo, NULL);
-+		synchronize_rcu();
-+		cancel_delayed_work_sync(&npinfo->tx_work);
- 		call_rcu(&npinfo->rcu, rcu_cleanup_netpoll_info);
- 	}
- 
+ 			/* Cancel the pending timeout work */
+-			if (!cancel_delayed_work(&data->work)) {
++			if (!cancel_delayed_work(&data->work) && !data->blocking) {
+ 				mutex_unlock(&adap->lock);
+ 				cancel_delayed_work_sync(&data->work);
+ 				mutex_lock(&adap->lock);
 -- 
 2.53.0
 
