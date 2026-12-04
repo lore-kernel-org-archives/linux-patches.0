@@ -1,62 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382526;
-	b=1sDTvF2j8+W7L1SSzdts/5sYoqM5Z3i+1FBHzeyvBRCgkGpddnbdJr+LGuGZwW9fgYhs
-	 ExehVmsKJUVH8ebSPmENdG3Rc9dIUZVZVOrp0SjYEgfsqlQA1SoOHGfx8ZP0XcsTnnfA3
-	 pRrqC7dpY2wvnmTl4H7RtXZEnoJw0bn5eDKaRVGNdUZ2puhjO9+8IvpeCq0SO0Hd8QnRl
-	 Fm7IwOJuO33oT1RIB8o4FC8n21M6aTBPe0sxPBqNIrk4CwKFI47odY1dk/e5Yzy47/BXV
-	 7cHCvXKorNmEaSwjZ4ScWtgR23DBQihG9wz4MNONQIB3QJkBERLxYioCjAZYIrEBh8A==
+	t=1796382528;
+	b=xI/vslUSvyBvvR66Yqf4XNvQuAesYAvJ9ZYT8nEOFoZHKDiIkxDCN2qlXCtiyaXYZiSv
+	 qTcz5ZXomgVGgMpuLGnY2/C+FnHccClXyIFDBra0gOJUArlcvRr9h8GuM+WlTJajltc1e
+	 +1+Jc/jrRNnSxYCtaAAqp8cmPoAOe0hTzHitN82kg7dmPVLlSR3i8hMp/xoTnioRznEbb
+	 2ZoK7R+fZ8/CD2fMAyNzD6Y4jQoioUzfKcGqoHJxni+vrDjMsS2QkulFsa8LrruP+IXLW
+	 VEEq9pOEacpnPkhKFjgyeKEmv3qJOYn3MxzXUEBamhEPm0gheUndxejtk7czPKlU6DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382528;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dKoDAks9/51aYld6tXkX11mJ0M7CR6ZLpDgK+f7tyLI=;
-	b=oWeiazVXa50IAGhrzeIy2qqAjATAmslv4kWu09NDs9X8v2F/0Dl+1RsjYaGTUPTJMrsK
-	 O0aIJNuQTjkA1m43HZzuPzlLae7k8TP2lfXztBxqSfLEO7D84hJm/s7iVc7EuKmWqXAMm
-	 QWJot38j1mDKjwd+Bhay9eV1jwdT6B9CD/giRAjpqPNKqffgm1l2Mhurw+BV5GzpkVMGY
-	 uFbzx5mmRC/JK+OvhVu3xm2s4/amAwnIBB6sD6BkeReh1Aei6aKvqScaFBHqQkbtbsrH6
-	 7EwT9vNmTkicBNpkPl5dNBAmHI0iWLwTWOBR3djKwkyyynD61wHxzibtZfiuMCmLaPQ==
+	bh=ceemFc/CxacBRux7hBk9bwDaRP/SZ1qLSz56SKsQxAo=;
+	b=JiBX1dHS6QigpvvPtXjUzplENQ1OoiioeHP8D9fVpYrXxEjWZq32atYlgEM7xQYODZC7
+	 bSc6l1YGQjkOyqfzL8KooFg5kSemLv4edBeRzgknduYBHUnmyq8cZ7zUdqQIFFDgjpLRV
+	 JNYOZN82bQM/PZyjsxqiebULL1Vu2+YUmsLoN+vx+/OFFA6l+EbbYt3JgBj5XvC7ifaWA
+	 btDdsugP/iH3gp5+LGRzp6/azm/Rm7NYC/ndhIMn9ILKCFEMo4MytjdpMJRbwGrpDmgsN
+	 k7oHUTyqHtsczOaqIvAyrjPSpw9KzcePpb3RAtRSp5ALbchfUMHVZFIBtvVfxQk6E6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8eCxFTT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RqC37QKY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFDF606A322;
-	Fri,  4 Dec 2026 11:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63B6606A32C;
+	Fri,  4 Dec 2026 11:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8eCxFTT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA66E1F000C2;
-	Fri,  4 Dec 2026 11:08:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RqC37QKY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8E11F000CE;
+	Fri,  4 Dec 2026 11:08:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382526;
-	bh=dKoDAks9/51aYld6tXkX11mJ0M7CR6ZLpDgK+f7tyLI=;
+	s=korg; t=1796382528;
+	bh=ceemFc/CxacBRux7hBk9bwDaRP/SZ1qLSz56SKsQxAo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K8eCxFTT0gxMhZpHjZspuoDXmbQpnspLUDLMy+ZYAbnRaw8Xv4lSwDOy2Mt02t9rn
-	 2SjRyamDtqXW8nFYdo73FKZmct4BnopoQIlVav6Ey/MjwcwOjfRI4MZMle8K2Ydu4L
-	 qs8fE9z6T7cHs0lKcX3Y18FxhIxGX7+qwvpALqeo=
+	b=RqC37QKYLPf1YUUI2chs9N7+liWnMNN7Vlz8drJ+vFh4uXva/1GAVaboAYXlgrVQj
+	 bRJkfjdFG8mH3+h5hEy0InrGLCCPEDRZ6nfO5ziNubGh4bzKTW/w9UNUBiZzZ7mD0v
+	 y6PVWuN7WQzf0EHsd+Sqy7G670PFHad9AKi3XPi0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ridong Chen <chenridong@xiaomi.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shivank Garg <shivankg@amd.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Boris Burkov <boris@bur.io>
-Subject: [PATCH 6.18 490/703] mm/migrate: move NR_KERNEL_FILE_PAGES on cross-node migration
-Date: Fri,  4 Dec 2026 19:06:29 +0900
-Message-ID: <20261204100640.837900731@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 6.18 491/703] mm/rmap: fix PTE table overruns during batched unmap
+Date: Fri,  4 Dec 2026 19:06:30 +0900
+Message-ID: <20261204100640.865131823@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -78,90 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ridong Chen <chenridong@xiaomi.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 4ac11db025da54f389796920b253221d1afe6aac upstream.
+commit d8bbf585893c7868234b71d7e7f32484ed0d8458 upstream.
 
-NR_KERNEL_FILE_PAGES counts page cache folios of mappings flagged
-AS_KERNEL_FILE (currently the btrfs btree inode).  It is a per-node
-counter: filemap_add_folio() adds to folio_pgdat() of the new folio and
-filemap_unaccount_folio() subtracts from folio_pgdat() of the folio
-being removed.
+With a folded PMD, pmd_addr_end() simply returns the supplied end.
+folio_unmap_pte_batch() can therefore walk past the PTE table when
+unmapping a large folio.
 
-__folio_migrate_mapping() does not move it when such a folio is
-migrated to another node, so the source node keeps the count forever
-and the destination node underflows once the folio is freed.  btree
-folios are migratable through btree_migrate_folio(), so demotion,
-DAMON-based migration (DAMOS_MIGRATE_{HOT,COLD}) or memory offlining
-all hit this.
+Folded PMDs are uncommon, but can occur even on arm64, for example
+with 64K pages and a 42-bit virtual address space.
 
-Reproducer, on a QEMU guest with two memory tiers (node0 is DRAM with
-all CPUs, node1 is a CPU-less slower node described via HMAT) and
-/sys/kernel/mm/numa/demotion_enabled set:
+Use pte_table_clamped_end() to clamp the range to the PTE table and
+VMA boundaries.
 
-  1. mount a btrfs and create 20000 empty files, so that btree folios
-     are cached on node0;
-  2. echo 2G > /sys/devices/system/node/node0/reclaim, which demotes
-     them to node1;
-  3. umount and drop caches.
-
-nr_kernel_file_pages in /sys/devices/system/node/nodeN/vmstat after
-each step:
-
-                  without this patch     with this patch
-                   node0     node1       node0     node1
-  1. cached         1868         0        1868         0
-  2. demoted        1868         0          36      1832
-  3. dropped        1832         0 (*)       0         0
-
-  (*) the counter has underflowed to -1832; negative values read as 0.
-
-The global value in /proc/vmstat is 0 after step 3 in both cases.
-
-Move it together with the other node-keyed page cache counters.  It is
-a node-only counter, so use the node accessor, matching how it is
-accounted elsewhere.  Interrupts are disabled here, as for the zone
-counters below.
-
-This was pointed out by Shivank while reviewing the NR_FILE_THPS fix
-for the same function.
-
-Link: https://lore.kernel.org/20261027043214.2248986-1-ridong.chen@linux.dev
-Fixes: e3a9ac4e866e ("mm: add vmstat for kernel_file pages")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Shivank Garg <shivankg@amd.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Shivank Garg <shivankg@amd.com>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Boris Burkov <boris@bur.io>
-Cc: <stable@vger.kernel.org>
+Fixes: 354dffd29575 ("mm: support batched unmap for lazyfree large folios during reclamation")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Link: https://patch.msgid.link/20261111-pte_table_clamped_end-v1-2-2dbe339c487a@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/migrate.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ mm/rmap.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -687,6 +687,12 @@ static int __folio_migrate_mapping(struc
- 			mod_lruvec_state(old_lruvec, NR_FILE_THPS, -nr);
- 			mod_lruvec_state(new_lruvec, NR_FILE_THPS, nr);
- 		}
-+		if (test_bit(AS_KERNEL_FILE, &mapping->flags)) {
-+			__mod_node_page_state(oldzone->zone_pgdat,
-+					      NR_KERNEL_FILE_PAGES, -nr);
-+			__mod_node_page_state(newzone->zone_pgdat,
-+					      NR_KERNEL_FILE_PAGES, nr);
-+		}
- #ifdef CONFIG_SWAP
- 		if (folio_test_swapcache(folio)) {
- 			__mod_lruvec_state(old_lruvec, NR_SWAPCACHE, -nr);
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -1868,7 +1868,7 @@ static inline unsigned int folio_unmap_p
+ 		return 1;
+ 
+ 	/* We may only batch within a single VMA and a single page table. */
+-	end_addr = pmd_addr_end(addr, vma->vm_end);
++	end_addr = pte_table_clamped_end(addr, vma->vm_end);
+ 	max_nr = (end_addr - addr) >> PAGE_SHIFT;
+ 
+ 	/* We only support lazyfree batching for now ... */
 
 
