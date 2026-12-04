@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384716;
-	b=M8TfmmKQ6ro/qCMWBTIQqi66STngoc2sKpK4ECe8Ed7sRXzyv2/2eoeXagRkG62tJRrO
-	 2x+6yaS9cdGyKM7DhdLAGT3Is45jwWHvPX0yyQRBzCNY9nctVI7Rtk3M3UE7ytgEIPVnI
-	 7zs+ypiYzRwzlmImdM2NL+LO0tgXF2IqoL5UmiRa02bwq+ntPhQb3CE6eVRs5UXcMnPOW
-	 JfHVGfHcnKd4KA+IDNeK5wa/xOoR9ICQfzVY8WA243nonWsy8u98vrNm9HgI0uOnHBxNT
-	 8S/p0A1OXDotpbUZnJg5Wtg6h0rAGnMh+LM6+7edPRD5RcgF10hOjjeQJm4wdzVIK/w==
+	t=1796384719;
+	b=TETt1NI9P1FkEbiSPPnAyTc3K1guE2EJyvEX0Q1vfs4Sk0LtItL3BrGHtPyBzVh2dsMH
+	 XgfgTgVbmw0ButjWVkBPQKmpb0fnSWsyK4BiLL+1v0tZdBDFURBsJdHTIcM6h1wLyHlI2
+	 qs1tDP+1ykRJmP8Eno2wk3TviuXu8SIMEfSKLQGruEIwBXOZxXeUJ60iZQBlKC3JOm3UM
+	 EZsXMehoPyl2+yFvnY2lQhTSB81xDSGjV8+FlDTmMV5i3x9kfam5KFgaUOHFwT/VfRtUn
+	 gaBW8omRYFo3xrlaoVw2bogVY2HDDbbi8VdErl7nMexG+G5adgq2j21pocZ4n8EbNpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384719;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PHkKTtZkopiTsInksnlGabFojTblDgum5OqbSSphhC4=;
-	b=zm3Frlm92DGQ6BTCj2FLeV+ONAE/iV6epN0K2NCDZvX/2VZkB3lY/8kaoWQSVdyv9+G8
-	 Gm5mTjyb9z14NNZmzV35xXJb0XgUSQ1BeiHf14vLwSvuA9RLiORRIIUUvGyi/MOIsl29t
-	 DLn6bdyAq6DDwnL7vXqoivfkj6iliJrzzjNqNK+F8vfugipv6plI1g688sp3JVylkSBC8
-	 CeeS7R6yX1q1LX0xsS0rJlp+o5Q5x5Bkbuq0l3tBAAWfK38wVTQ2oUAtv42lH9uqZgW1p
-	 zRwgitSu34cLghAwm6Bl1ELxk6GZSjM+ExmExXbKubsffBSwGpDw3QKn0xmIuS/8Pcg==
+	bh=/Ji830cyDBNMnvcy+Dv0Kp/Pb+myrtvghExHdIesttI=;
+	b=G6vnpiauuASYX1wp1Bx6VjXADrnL4sUNlM7ol+bNe5VAyMF0LIBe//wOtrAgfxMFm30B
+	 kXcxUo5mVqVw7/QdQYVBNxv0+0L7il3ztrbIanUlQPSq1o6Yel7LWD+UEaNFpY7UMtmWc
+	 TamcpTfCnn3SG9B9sIo7Uuvmb02ADvFiHVahtS2O8hy4U+9eokDYj59vWqBOhEuZBF7BU
+	 Wytyxhb/mrA1ZNSXz20e7++cLG7wyesQ0dtTUxLKfFzRhbG3Mk74YSIK+9vrzvsooxX2k
+	 tptpK+nOA+Dk1xzcacN3KoFY8R5cDO16XcCO63jJyPikvOMX/CD9BTPbQAe8mZNh39A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dFcYIVPe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2XWlpGeh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F25606A33A;
-	Fri,  4 Dec 2026 11:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202DE606A32F;
+	Fri,  4 Dec 2026 11:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dFcYIVPe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A59B1F000CE;
-	Fri,  4 Dec 2026 11:45:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2XWlpGeh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C41D1F000CE;
+	Fri,  4 Dec 2026 11:45:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384716;
-	bh=PHkKTtZkopiTsInksnlGabFojTblDgum5OqbSSphhC4=;
+	s=korg; t=1796384719;
+	bh=/Ji830cyDBNMnvcy+Dv0Kp/Pb+myrtvghExHdIesttI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dFcYIVPeMqZN/iDkByH+i3OMA4iVDF9m2v2WncqJCn3OT6KTaO94gl1K995aOv6zJ
-	 ovjC4uhpXYqI0bWtV/VI/rMFENF3pV+i4bfMvo8Uw/QsdxjlqI4Nub1IPMese+xA6+
-	 wUeu3hioDOsABHw7J37BSzL/Bnek2UH2omIbx4C0=
+	b=2XWlpGehwmguSoUqa8PZLxYnE4WE8gJSSQM0h6gtj3jQIj7xWjODNTdHgFZxPpItY
+	 w89b28PRq582yvSojeE6cRAYs8iYudOQ1cx0P5kzSZSnTZ588I6R4y/lyRhph/EWR5
+	 d+BKcXfzm4mxD6e6hjzBP5Dep9MsSjOX4Eb9VJ8o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iustin Stolniceanu <iustin.stolniceanu@analog.com>,
-	Andrew Lunn <andrew@lunn.ch>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Jiri Benc <jbenc@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0263/1167] net: phy: c45: select BASE-T1 type for the forced speed
-Date: Fri,  4 Dec 2026 18:54:50 +0900
-Message-ID: <20261204100708.909877537@linuxfoundation.org>
+Subject: [PATCH 6.6 0264/1167] nsh: limit recursion in nsh_gso_segment()
+Date: Fri,  4 Dec 2026 18:54:51 +0900
+Message-ID: <20261204100708.936464341@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,145 +70,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Iustin Stolniceanu <iustin.stolniceanu@analog.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit df501db9b18fae4d3edd534b992675f4673a938e ]
+[ Upstream commit 3921fb102d78a6d7aa61b8d273e097a1a8026b90 ]
 
-Commit 25108a834e14 ("net: phy: c45: add support for 1000BASE-T1 forced
-setup") made genphy_c45_pma_setup_forced() write the type selection
-field (bits 3:0) of the BASE-T1 PMA/PMD control register (1.2100) on
-every forced setup: 1000BASE-T1 for SPEED_1000, and 0 for everything
-else. 0 selects 100BASE-T1, so forcing a 10BASE-T1L PHY to 10 Mbit/s
-now also switches its PMA to 100BASE-T1, a mode it does not implement.
+nsh_gso_segment() calls skb_mac_gso_segment() for the inner packet,
+which calls nsh_gso_segment() again when the next protocol is NSH,
+either directly or behind an inner Ethernet header (ETH_P_TEB).
 
-Seen on an ADIN1110 (internal ADIN1100 PHY): after
+Nothing limits the depth: a GSO packet made of stacked 8-byte NSH
+headers recurses once per header, and a 64KB packet can hold about
+8000 of them, overflowing the kernel stack.
 
-  ethtool -s ethX autoneg off speed 10 master-slave forced-master
+Such a packet can be injected with a packet socket using
+PACKET_VNET_HDR, or with tun/tap or virtio_net, as nothing checks
+that a GSO packet with VIRTIO_NET_HDR_F_NEEDS_CSUM carries the
+protocol it claims. It is then segmented in software if the output
+device does not support the GSO type:
 
-1.2100 reads 0xc000 instead of the 0xc002. Since the field is not
-restored by re-enabling autoneg, the PHY keeps the wrong type until
-the next forced setup or reset.
+BUG: TASK stack guard page was hit at ffffcad5c0ab3ff8 (stack is ffffcad5c0ab4000..ffffcad5c0ab8000)
+Oops: stack guard page: 0000 [#1] SMP NOPTI
+CPU: 3 UID: 0 PID: 337 Comm: nsh_gso Tainted: G            E       7.4.0-rc1+ #118 PREEMPT(lazy)
+RIP: 0010:lock_acquire (kernel/locking/lockdep.c:5902)
+Call Trace:
+ <TASK>
+ skb_mac_gso_segment (include/linux/rcupdate.h:309 include/linux/rcupdate.h:849 net/core/gso.c:50)
+ nsh_gso_segment (net/nsh/nsh.c:110) nsh
+ skb_mac_gso_segment (net/core/gso.c:53)
+ nsh_gso_segment (net/nsh/nsh.c:110) nsh
+ [...]
+ skb_mac_gso_segment (net/core/gso.c:53)
+ __skb_gso_segment (net/core/gso.c:129)
+ validate_xmit_skb (net/core/dev.c:4238)
+ __dev_queue_xmit (net/core/dev.c:5087)
+ packet_sendmsg (net/packet/af_packet.c:3157 net/packet/af_packet.c:3189)
+ __sys_sendto (net/socket.c:800 net/socket.c:818 net/socket.c:2283)
+ __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286 net/socket.c:2286)
+ do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:84)
+ entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
 
-Add a helper that returns the type selection value for the forced speed
-and the supported link modes: 100BASE-T1, 1000BASE-T1, and 10BASE-T1L or
-10BASE-T1S for SPEED_10 depending on the supported 10 Mbit/s modes. Fail
-with -EINVAL when no type matches instead of writing 100BASE-T1. This
-also applies to forced 2.5G, 5G and 10G on BASE-T1 capable PHYs, for
-which there are no link modes yet.
+Use gso_recursion_inc_test(), added in commit 006c8b834aed ("net: gso:
+limit recursive IP-in-IP segmentation"), with the same limit as IPv4
+and IPv6. The counter is shared with them: a packet with four NSH
+headers in front of an IPv4 header is still segmented, one more NSH
+header and it is dropped.
 
-The field is called "type selection" in IEEE 802.3-2022 (45.2.1.214,
-Table 45-178). Keep the old STRAP names as aliases.
+The NSH -> ETH_P_TEB -> NSH route is covered as well, as each round
+goes through nsh_gso_segment().
 
-Tested on EVAL-ADIN1110EBZ: with this change, forcing 10 Mbit/s writes
-1.2100 = 0xc002 (10BASE-T1L) instead of the invalid 0xc000.
-
-Fixes: 25108a834e14 ("net: phy: c45: add support for 1000BASE-T1 forced setup")
-Signed-off-by: Iustin Stolniceanu <iustin.stolniceanu@analog.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261111100053.345196-1-iustin.stolniceanu@analog.com
+Fixes: c411ed854584 ("nsh: add GSO support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179443691180.2199510.148246238688217560@kernel.org/
+Cc: Jiri Benc <jbenc@redhat.com>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Jiri Benc <jbenc@redhat.com>
+Link: https://patch.msgid.link/20261112102001.3744643-2-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/phy/phy-c45.c | 46 ++++++++++++++++++++++++++++++++++-----
- include/uapi/linux/mdio.h | 13 +++++++++--
- 2 files changed, 52 insertions(+), 7 deletions(-)
+ include/net/gso.h | 2 +-
+ net/nsh/nsh.c     | 7 +++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/phy/phy-c45.c b/drivers/net/phy/phy-c45.c
-index 747d14bf152c3..bff45e02df5e6 100644
---- a/drivers/net/phy/phy-c45.c
-+++ b/drivers/net/phy/phy-c45.c
-@@ -102,6 +102,36 @@ int genphy_c45_pma_baset1_setup_master_slave(struct phy_device *phydev)
- }
- EXPORT_SYMBOL_GPL(genphy_c45_pma_baset1_setup_master_slave);
+diff --git a/include/net/gso.h b/include/net/gso.h
+index 0749230d414ec..e311a8f5b5a72 100644
+--- a/include/net/gso.h
++++ b/include/net/gso.h
+@@ -19,7 +19,7 @@ struct skb_gso_cb {
+ 	int	encap_level;
+ 	__wsum	csum;
+ 	__u16	csum_start;
+-	/* Number of IPv4/IPv6 GSO handler entries for this packet. */
++	/* Number of IPv4/IPv6/NSH GSO handler entries for this packet. */
+ 	u8	recursion_counter;
+ };
+ #define SKB_GSO_CB_OFFSET	32
+diff --git a/net/nsh/nsh.c b/net/nsh/nsh.c
+index bfb7758063f31..dd4de50fc38c3 100644
+--- a/net/nsh/nsh.c
++++ b/net/nsh/nsh.c
+@@ -9,6 +9,7 @@
+ #include <linux/netdevice.h>
+ #include <linux/skbuff.h>
+ #include <net/gso.h>
++#include <net/ip_tunnels.h>
+ #include <net/nsh.h>
+ #include <net/tun_proto.h>
  
-+/* Type selection value for the BASE-T1 PMA/PMD control register (1.2100,
-+ * 802.3-2022 Table 45-178) matching the forced speed. 10 Mbit/s is ambiguous
-+ * between 10BASE-T1L and 10BASE-T1S, so the supported link modes decide.
-+ * 2.5G, 5G and 10GBASE-T1 are not handled as there are no link modes for them
-+ * yet.
-+ */
-+static int genphy_c45_baset1_type_sel(struct phy_device *phydev)
-+{
-+	switch (phydev->speed) {
-+	case SPEED_10:
-+		if (linkmode_test_bit(ETHTOOL_LINK_MODE_10baseT1L_Full_BIT,
-+				      phydev->supported))
-+			return MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_10BT1L;
-+		if (linkmode_test_bit(ETHTOOL_LINK_MODE_10baseT1S_Full_BIT,
-+				      phydev->supported) ||
-+		    linkmode_test_bit(ETHTOOL_LINK_MODE_10baseT1S_Half_BIT,
-+				      phydev->supported) ||
-+		    linkmode_test_bit(ETHTOOL_LINK_MODE_10baseT1S_P2MP_Half_BIT,
-+				      phydev->supported))
-+			return MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_10BT1S;
-+		return -EINVAL;
-+	case SPEED_100:
-+		return MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_100BT1;
-+	case SPEED_1000:
-+		return MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_1000BT1;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
- /**
-  * genphy_c45_pma_setup_forced - configures a forced speed
-  * @phydev: target phy_device struct
-@@ -164,6 +194,16 @@ int genphy_c45_pma_setup_forced(struct phy_device *phydev)
- 		return -EINVAL;
- 	}
+@@ -84,6 +85,12 @@ static struct sk_buff *nsh_gso_segment(struct sk_buff *skb,
  
-+	/* Resolve the type before the first write, so a speed without a
-+	 * matching type leaves the PHY untouched.
+ 	skb_reset_network_header(skb);
+ 
++	/* NSH can carry NSH (directly, or in an inner Ethernet frame):
++	 * limit the recursion, as IPv4 and IPv6 do.
 +	 */
-+	bt1_ctrl = 0;
-+	if (genphy_c45_baset1_able(phydev)) {
-+		bt1_ctrl = genphy_c45_baset1_type_sel(phydev);
-+		if (bt1_ctrl < 0)
-+			return bt1_ctrl;
-+	}
++	if (unlikely(gso_recursion_inc_test(skb, IP_TUNNEL_RECURSION_LIMIT)))
++		goto out;
 +
- 	ret = phy_write_mmd(phydev, MDIO_MMD_PMAPMD, MDIO_CTRL1, ctrl1);
- 	if (ret < 0)
- 		return ret;
-@@ -177,12 +217,8 @@ int genphy_c45_pma_setup_forced(struct phy_device *phydev)
- 		if (ret < 0)
- 			return ret;
- 
--		bt1_ctrl = 0;
--		if (phydev->speed == SPEED_1000)
--			bt1_ctrl = MDIO_PMA_PMD_BT1_CTRL_STRAP_B1000;
--
- 		ret = phy_modify_mmd(phydev, MDIO_MMD_PMAPMD, MDIO_PMA_PMD_BT1_CTRL,
--				     MDIO_PMA_PMD_BT1_CTRL_STRAP, bt1_ctrl);
-+				     MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL, bt1_ctrl);
- 		if (ret < 0)
- 			return ret;
- 	}
-diff --git a/include/uapi/linux/mdio.h b/include/uapi/linux/mdio.h
-index d03863da180e7..37267437befd2 100644
---- a/include/uapi/linux/mdio.h
-+++ b/include/uapi/linux/mdio.h
-@@ -377,8 +377,17 @@
- #define MDIO_AN_10BT1_AN_STAT_LPA_EEE_T1L	0x4000 /* 10BASE-T1L LP EEE ability advertisement */
- 
- /* BASE-T1 PMA/PMD control register */
--#define MDIO_PMA_PMD_BT1_CTRL_STRAP		0x000F /* Type selection (Strap) */
--#define MDIO_PMA_PMD_BT1_CTRL_STRAP_B1000	0x0001 /* Select 1000BASE-T1 */
-+#define MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL		0x000F /* Type selection */
-+#define MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_100BT1	0x0000 /* Select 100BASE-T1 */
-+#define MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_1000BT1	0x0001 /* Select 1000BASE-T1 */
-+#define MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_10BT1L	0x0002 /* Select 10BASE-T1L */
-+#define MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_10BT1S	0x0003 /* Select 10BASE-T1S */
-+#define MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_2P5GBT1	0x0004 /* Select 2.5GBASE-T1 */
-+#define MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_5GBT1	0x0005 /* Select 5GBASE-T1 */
-+#define MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_10GBT1	0x0006 /* Select 10GBASE-T1 */
-+/* Legacy names, kept for userspace */
-+#define MDIO_PMA_PMD_BT1_CTRL_STRAP		MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL
-+#define MDIO_PMA_PMD_BT1_CTRL_STRAP_B1000	MDIO_PMA_PMD_BT1_CTRL_TYPE_SEL_1000BT1
- #define MDIO_PMA_PMD_BT1_CTRL_CFG_MST		0x4000 /* MASTER-SLAVE config value */
- 
- /* 1000BASE-T1 PCS control register */
+ 	outer_proto = skb->protocol;
+ 	outer_hlen = skb_mac_header_len(skb);
+ 	mac_len = skb->mac_len;
 -- 
 2.53.0
 
