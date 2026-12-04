@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389102;
-	b=B77X4gov8DYNEIeCQYZ9tA9f8alvEmWNeULa0J6W3HpkV4A7LSCDV3ST/JBboVF64Rpr
-	 N6W8cw+GQSUYv91xfNQJNSLOfrAWNaJVndEDudftF7A99B4S/I6k6f/rBWmQnNyo5jZqj
-	 2+bqMNnUwK22nAjI6bbO//bFm5C+QH4hf+xbTUvz1eqCbAPjdOky02LhyNBSnOzKrDedu
-	 RMfYHBbEHWiFVXqWDzPV2LKRoor9oxpYPfzVtVplA4xEuLHW2DKNcZ7n+UeLo3EuJRrsD
-	 kV8qrrcJnfJMFXtX17KKIC9IP+1e8Uq5soCPzBk7hUjuyY+p7g02nXNGfUmIaDrsakQ==
+	t=1796389104;
+	b=MVT/utmqdpZn32QCDoKWhWiIn5k3VwwSSTs4dHjQ+LYByg5UdLmywfaneM7Hc+THvAvS
+	 Z7omD8/5XPaOtD8xREu62O/gI118nBIwCeC+IqyAfekTazeoebCwFWMBvIWPKo/Ov+C4r
+	 SUcfC6A1tZsiu292IEgAiZZfJaBpDro1jA3TOcXbzSm8rvPMnUCZVLWoD8GAFqoyhvuGh
+	 QOLD6BkYrDmv/u22zxJDDGy7J8MAxwoC3S5JQsSU9KUaa5AWeFaodtNLh3Q0l/kRyk7to
+	 q3gGPZPZBNzj0Bzji/gL0L+ofB7fdMCFKvcDPOuSBESI5/YhTp8YPC2fRrC+4MkH1yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389104;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PIXn4Y8bLF/oiSHKj57oER2iu68TXb1LP2sjPspGkIc=;
-	b=WpVi8+fsz/3berrJY/guSNGyU091HO3NE+EjAtN+d3V+8yBrzKqqKXgZ42vaW0p38qsn
-	 VXHVPbmTya46qkGaaMJ576I6DiP/4vuyeJa406Duo6QdGf+R1VU8CVScV1sVqaiis/q6t
-	 cmzM2hZFXaEjsOv/02VZOFpEiME1BaVDHIa6OzcAY30d0Hyiu+vqDwQ3vjR7a5VtPR9Ve
-	 JBXQ436+/GWo+sQR3ZMfDUTSnwrbIhB0l2WLM2p30i1105fw75FLTnPDXB6yKgkBJ3+XX
-	 bNyWJHdEanErBqnxnJO5RkwtYgtqlBldM8aK7YSGfKvXHWRU7q3hRa0EKrP8oNtsAog==
+	bh=9VoHlKdu2OJ7QV3/8g0iLpe0iGc8EXsip3aJrJ8v92M=;
+	b=dujVSw9JwA8ybEQNG1JSQOfZJaIrPDZxEiwrPry6m1qlxEc6PxWC9E7egmJwI0tyEW0o
+	 eHDo743fO6nSqsOwB2B77Qw4LB65mBF87vLDMz+1sEZAJN86mac8ouzcYDBJ6O+WKrSu/
+	 4eYz4d+D57+zFzJE6b0aQ7wmDv+lEGt6Jez22wKnDZlAEBkMLhpYaedQKct/lCyykruAp
+	 XGNI7uvQt0D+8xfcQ0FjefKiqoF0O4WuxOIlF0s1ATbJm8VpSjJqGNH16C1Xpfbcu7/MK
+	 Kkw9j+ssz7KIjCrbyHMz3o+1lxEpXmhwYy1L0onOZTltPx+4hoId+VqpyVzaUXoa3GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mcEENbXF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCU13Z1e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B96C606A32D;
-	Fri,  4 Dec 2026 12:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E3C606A333;
+	Fri,  4 Dec 2026 12:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mcEENbXF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D48811F00933;
-	Fri,  4 Dec 2026 12:58:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCU13Z1e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8FB01F00A07;
+	Fri,  4 Dec 2026 12:58:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389101;
-	bh=PIXn4Y8bLF/oiSHKj57oER2iu68TXb1LP2sjPspGkIc=;
+	s=korg; t=1796389104;
+	bh=9VoHlKdu2OJ7QV3/8g0iLpe0iGc8EXsip3aJrJ8v92M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mcEENbXFF0F/mSuEyujh5NXNngHTvb1vndq5DNlH+Szrzx+ZVgMxjRXRJljJszFSQ
-	 PiIzz2HlRvAIDsvbUuyufIjmMF3JsAd7HTY6tqw6xJBV6bSdecjduotezcws1jX/DC
-	 chQeXt4DYWL4crzRTlcerFP5X5pmlmqsIlstq36o=
+	b=YCU13Z1eXHpMpk6U9Moq2tlgkuFIYwM0Y50TXL6ud24m+OFTsMvbgkZ0I0QYDz1k6
+	 SmYVFOqfKYe2k4mJeg0UWWxiDA0rnqgl/52SRs1sADyQWmyzj6RaEoUmnNrt+LJ7Nx
+	 zNk5CEM3zLiNm9VkMygF521iZriwXI3LoaDzT49s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shihuang Liu <shlomojune6@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0866/1059] net: sock_reuseport: Check program type on the migration path
-Date: Fri,  4 Dec 2026 19:06:37 +0900
-Message-ID: <20261204100706.454643338@linuxfoundation.org>
+Subject: [PATCH 6.1 0867/1059] ftrace: Fix lost recursion records in ftrace_record_recursion()
+Date: Fri,  4 Dec 2026 19:06:38 +0900
+Message-ID: <20261204100706.480228766@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,79 +68,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shihuang Liu <shlomojune6@gmail.com>
+From: Andrea Parri <parri.andrea@gmail.com>
 
-[ Upstream commit cbaaeff649b7aa09170cb31db001e5468c2726c0 ]
+[ Upstream commit 7792e21d0a6e2fa819209949e8ba957504bedcd4 ]
 
-A BPF_PROG_TYPE_SOCKET_FILTER program can be loaded with
-expected_attach_type set to BPF_SK_REUSEPORT_SELECT_OR_MIGRATE and
-attached to a SO_REUSEPORT TCP group.  Closing a listener that still
-has queued children then runs it with a struct sk_reuseport_kern
-context even though it was verified against struct sk_buff, which
-KASAN reports as a stack-out-of-bounds in ___bpf_prog_run().
-Reaching this without CAP_BPF requires
-kernel.unprivileged_bpf_disabled=0; with
-CONFIG_BPF_UNPRIV_DEFAULT_OFF=y, the Kconfig default, the sysctl
-starts at 2.
+cached_function is set to the current ip before the cmpxchg() that
+claims a slot in recursed_functions[]. When that cmpxchg() loses a
+race for the same slot, the code bumps index and retries via "goto
+again", but the retry immediately matches its own cached_function
+write and returns without ever reaching the bumped-index cmpxchg().
 
-reuseport_migrate_sock() decides from prog->expected_attach_type
-alone, a field user space sets that does not identify the program
-type.  Require BPF_PROG_TYPE_SK_REUSEPORT there and in
-reuseport_stop_listen_sock(); socket filters still work as
-selectors, so the selection path is unchanged.
+Concretely, for two writers racing on the same index:
 
-Fixes: d5e4ddaeb6ab ("bpf: Support socket migration by eBPF.")
-Signed-off-by: Shihuang Liu <shlomojune6@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Acked-by: Jakub Kicinski <kuba@kernel.org>
-Link: https://patch.msgid.link/20261118153541.172499-1-shlomojune6@gmail.com
+  CPU 0 (ip = A)                    CPU 1 (ip = B)
+  --------------                    --------------
+                                     cmpxchg(&recursed_functions[index].ip,
+                                             0, B);      // succeeds
+  cached_function = A;
+  cmpxchg(&recursed_functions[index].ip,
+          0, A);
+    // fails, old == B
+  index++;
+  goto again;
+  if (A == cached_function)         // true: matches A's own store
+          return;                   // A is dropped, not retried
+
+Once dropped this way, cached_function stays set to A, so every later
+recursion of A also hits the fast path and returns before reaching the
+retry, until some unrelated ip overwrites the cache.
+
+Set cached_function only after the cmpxchg() has claimed the slot. The
+retry path then leaves the cache untouched and no longer matches its
+own store. When the cmpxchg() finds ip already present, the writer
+that installed it sets the cache.
+
+The bug was found with the help of an LLM.
+
+Link: https://patch.msgid.link/20261026182553.221141-1-parri.andrea@gmail.com
+Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/sock_reuseport.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ kernel/trace/trace_recursion_record.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
-index e7685956b09d7..fe6cec288fb11 100644
---- a/net/core/sock_reuseport.c
-+++ b/net/core/sock_reuseport.c
-@@ -461,6 +461,18 @@ void reuseport_detach_sock(struct sock *sk)
- }
- EXPORT_SYMBOL(reuseport_detach_sock);
+diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
+index a520b11afb0dd..800569b647178 100644
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -17,8 +17,8 @@ static struct recursed_functions recursed_functions[CONFIG_FTRACE_RECORD_RECURSI
+ static atomic_t nr_records;
  
-+/*
-+ * Only a BPF_PROG_TYPE_SK_REUSEPORT program is verified against
-+ * struct sk_reuseport_kern, which is the context bpf_run_sk_reuseport()
-+ * passes to it.  expected_attach_type is set by user space and does not
-+ * identify the program type.
-+ */
-+static bool reuseport_is_migration_prog(const struct bpf_prog *prog)
-+{
-+	return prog && prog->type == BPF_PROG_TYPE_SK_REUSEPORT &&
-+	       prog->expected_attach_type == BPF_SK_REUSEPORT_SELECT_OR_MIGRATE;
-+}
-+
- void reuseport_stop_listen_sock(struct sock *sk)
- {
- 	if (sk->sk_protocol == IPPROTO_TCP) {
-@@ -475,7 +487,7 @@ void reuseport_stop_listen_sock(struct sock *sk)
- 						 lockdep_is_held(&reuseport_lock));
+ /*
+- * Cache the last found function. Yes, updates to this is racey, but
+- * so is memory cache ;-)
++ * Cache the last function found in or added to recursed_functions[].
++ * Updates to this are racy, but this is only a best-effort cache.
+  */
+ static unsigned long cached_function;
  
- 		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req) ||
--		    (prog && prog->expected_attach_type == BPF_SK_REUSEPORT_SELECT_OR_MIGRATE)) {
-+		    reuseport_is_migration_prog(prog)) {
- 			/* Migration capable, move sk from the listening section
- 			 * to the closed section.
- 			 */
-@@ -645,7 +657,7 @@ struct sock *reuseport_migrate_sock(struct sock *sk,
+@@ -67,24 +67,25 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
+ 		}
+ 	}
  
- 	hash = migrating_sk->sk_hash;
- 	prog = rcu_dereference(reuse->prog);
--	if (!prog || prog->expected_attach_type != BPF_SK_REUSEPORT_SELECT_OR_MIGRATE) {
-+	if (!reuseport_is_migration_prog(prog)) {
- 		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req))
- 			goto select_by_hash;
- 		goto failure;
+-	cached_function = ip;
+-
+ 	/*
+ 	 * We only want to add a function if it hasn't been added before.
+-	 * Add to the current location before incrementing the count.
+-	 * If it fails to add, then increment the index (save in i)
+-	 * and try again.
++	 * Claim the current slot before incrementing the count. If the slot
++	 * is occupied by another function, advance to the next slot and retry.
++	 *
++	 * Do not update cached_function until ip is known to be present;
++	 * otherwise the retry would match its own cache update.
+ 	 */
+ 	old = cmpxchg(&recursed_functions[index].ip, 0, ip);
+ 	if (old != 0) {
+ 		/* Did something else already added this for us? */
+ 		if (old == ip)
+ 			return;
+-		/* Try the next location (use i for the next index) */
++		/* Try the next location */
+ 		index++;
+ 		goto again;
+ 	}
+ 
++	cached_function = ip;
+ 	recursed_functions[index].parent_ip = parent_ip;
+ 
+ 	/*
 -- 
 2.53.0
 
