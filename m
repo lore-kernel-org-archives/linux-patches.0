@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381295;
-	b=h0Y7BwHs1p1ss2uUD+j2opUNobT/k3weSREjw0jZe9EJp8w2B0O7p2XRm4JM+ljqOpd0
-	 LHS1j8Jxd7Beufp++txe7YghxApoTgXyE59dn1Krru59HOz4SLQVXcLiiCLbHAskTVzxI
-	 RpdqLbEzFGyT9TwtJksVxGOwVF9NPSThZ6jWaU+1JrDespCcO93JPLk4WGzo9MfdxDNhV
-	 nviUVQoZGq23BaTBAEO7DGe63lFq0PzAMPqWQ3LHugrDzT0JC0dES8nZEOeLMZWWmEHae
-	 n+eWT25ULVURH2cYNhluzwvcGXQ3EJ3pcvGvnUWjCWmM1Cv7SNILtORxHjvHN5UlTAQ==
+	t=1796381297;
+	b=HoTNK3plVzK685SiNzqsZWmyysFj/B5kY+afkxuFZ9IHAt3edUsvWGIDifO7MmTlK9rT
+	 fZ6RGDlN4MgJ2edngBlwBD1mcQ+dhvbzZeFYAdr3NxkKhBOjXHnS2rhwM4+TZUpIQ15A3
+	 2Wj+ps/B8xd8SzL1FcLdxkB6POE9aqI7t3b06UjotvSD+3NLHAF9tcpy6YpLZYFNCNXEP
+	 rPP9lZUNhY62ltMlCXok9RBkYJt4hGLevg+LeHWmQJKdcGfthwEYdywt91K2wQUCaCI2t
+	 jhp17AZo88yR+B+zDxasAXezD2/yArQTjBEscPDfrktL/kprxGD/508Qk/8qHJu1NEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381297;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7bXMCBmAf4OzRElvVKB1nCy2P29cfEbZpGST1NuxN9E=;
-	b=si0f4kaSAxMqTXCtpkMUEwapcR9Ddv5tbOGfErpGzEc2yNPLoUANRwfZ5yY6GZN6N1Qf
-	 FWNKtmJJBSlBoJDS1zQTEXd7kGK1mAYgpMzjVfbit/O7MXFez5jEP8H0hViHPXRoeJx5Y
-	 bsBgURX5E5pRm48HsN67ihbDBZNpZAyKEGa2LKt0JaEH9NcmlFnrJeXUMNz1XLod+kFuI
-	 tVWLoOG0Cj1MnYr5pSIo6jeaApWIQely40mz5pxjrObH9zGCKRsbJ60TPuY+3AJXFr1/+
-	 4LfoHwdkp4kNRvVYnW7m1DHhdPjUzKkY8OGo0DZ5rMGBjsS7o54QHyrASfQrsKylcGw==
+	bh=0+88ETobQwSyVBeEYgIxnfvkhxs3BF7egs1lk5odiyE=;
+	b=ZvzHHT4ReAuE62omcO1uSYettwlu1BE4kfhBbs9JOkqUBE9KLLwyMkVSLBxNAmoz6kf+
+	 lIV4//froRLsXo5c4YozCCX1tJXz+q0dEzBeJbBGotijiMg9Kr5n6ApY3Cpc2ku4SoRGA
+	 6i78/UVVszaFvM4W423Vs3F8p1VLeje2Y19HxwXFBquuf+2KFmpZuI/JnRm0fKfHwmOsC
+	 avGEp+dRAjK1Z1tlB2TG/LWIDgGMrXxMAawpdLaA+QOBXBE1eJ3hGtsvbrgKBLqEstM3K
+	 NbSaqoOxKYM9YR/psLzqCzrAb5Pq6tecutTdEcPwJ4fsmxLSldQknAlaIbQIuyKqUSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iyMdu0ZU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FWPcIiRr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC71606A333;
-	Fri,  4 Dec 2026 10:48:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EAA606A322;
+	Fri,  4 Dec 2026 10:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iyMdu0ZU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DEA01F000C2;
-	Fri,  4 Dec 2026 10:48:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FWPcIiRr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C801F000CE;
+	Fri,  4 Dec 2026 10:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381294;
-	bh=7bXMCBmAf4OzRElvVKB1nCy2P29cfEbZpGST1NuxN9E=;
+	s=korg; t=1796381296;
+	bh=0+88ETobQwSyVBeEYgIxnfvkhxs3BF7egs1lk5odiyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iyMdu0ZUgaMTDcs75Fi593lnoxlpV1HGulIjqKsuOwac92F9CFytAPks8+fSatyqK
-	 WlpzXxjNbdrEp7JSEgXP51teqGeJELZ6veQPUv10SZfj3WNrSK1Y83q94kl0vOdE+f
-	 HILWLgx0+SycGNprQd+3AfDeCqc89SAqrLCCcNvM=
+	b=FWPcIiRr1oRvekG1hxgQx8aLL9RamXUhzOdLmCx1Y6xytceRIxUD2U8Vr2U2vA4wW
+	 bMlxtIOZ5VvOZbztbdfu3Le6NVkoudHhsM+990Jtx3zbGW2+GIEjV5lsVBo3Yh8TMN
+	 4jYFnm9abtiI3VlgADIcl93NUnq4JQuXGYUzCjkg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 642/742] nvmet-fcloop: free the LS request when delivery fails
-Date: Fri,  4 Dec 2026 19:08:26 +0900
-Message-ID: <20261204100652.147678822@linuxfoundation.org>
+	Ard Biesheuvel <ardb@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>
+Subject: [PATCH 7.3 616/742] xor: arm/arm64: Move NEON xor_gen() dispatch into the glue code
+Date: Fri,  4 Dec 2026 19:08:00 +0900
+Message-ID: <20261204100651.474265309@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,41 +69,231 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-commit 8c1f99419b6cc51892e259497c8e10a5d079621a upstream.
+commit 14e3460321430a3f9ed2260f3c6198bdeaba5792 upstream.
 
-fcloop_h2t_ls_req() allocates a fcloop_lsreq from lsreq_cache and hands
-it to nvmet_fc_rcv_ls_req().  That function only takes ownership on
-success and returns an error without invoking any completion callback
-when the target port is shutting down, the LS payload is too large, or
-the target has no free LS request slot.  The error is returned as-is, so
-the fcloop_lsreq is leaked; every failed LS during a target port
-teardown or an LS slot exhaustion loses one slab object.
+The NEON intrinsics code in xor-neon.c and arm64/xor-eor3.c includes xor_impl.h
+for the definition of __DO_XOR_BLOCKS(), which pulls in <linux/types.h> via
+<linux/init.h> and <linux/minmax.h>. This only works because
+asm/neon-intrinsics.h overrides the compiler's predefined macros that
+<stdint.h> uses to define the C99 types, so that they match the kernel's
+definitions in <linux/types.h>.
 
-The target-to-host direction already frees the request when
-nvme_fc_rcv_ls_req() fails.  Do the same here.
+So instead, follow the approach taken by LoongArch, and instantiate the
+dispatch routines using DO_XOR_BLOCKS() in the glue code, which already
+includes the kernel headers, and does not use NEON intrinsics itself.  This
+requires the NEON routines that handle a fixed number of sources to be exposed
+to the glue code, which means that the arm64 glue code can use __xor_neon_2()
+directly for the EOR3 flavor as well, and so the __xor_eor3_2() alias can be
+dropped.
 
-Fixes: 772042dd38ee ("nvmet-fcloop: allocate/free fcloop_lsreq directly")
-Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+This makes the NEON intrinsics code independent of the kernel's own headers,
+which will allow the macro overrides in asm/neon-intrinsics.h to be removed.
+
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Tested-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/fcloop.c |    2 ++
- 1 file changed, 2 insertions(+)
+ lib/raid/xor/arm/xor-neon-glue.c   |    3 +++
+ lib/raid/xor/arm/xor-neon.h        |   16 ++++++++++++++--
+ lib/raid/xor/arm64/xor-eor3.c      |   15 +++------------
+ lib/raid/xor/arm64/xor-neon-glue.c |    5 +++++
+ lib/raid/xor/arm64/xor-neon.h      |   31 +++++++++++++++++++++++++++----
+ lib/raid/xor/xor-neon.c            |   16 ++++------------
+ 6 files changed, 56 insertions(+), 30 deletions(-)
 
---- a/drivers/nvme/target/fcloop.c
-+++ b/drivers/nvme/target/fcloop.c
-@@ -379,6 +379,8 @@ fcloop_h2t_ls_req(struct nvme_fc_local_p
- 	ret = nvmet_fc_rcv_ls_req(rport->targetport, rport,
- 				  &tls_req->ls_rsp,
- 				  lsreq->rqstaddr, lsreq->rqstlen);
-+	if (ret)
-+		kmem_cache_free(lsreq_cache, tls_req);
+--- a/lib/raid/xor/arm/xor-neon-glue.c
++++ b/lib/raid/xor/arm/xor-neon-glue.c
+@@ -5,6 +5,9 @@
+ #include "xor_impl.h"
+ #include "xor_arch.h"
  
- 	return ret;
++DO_XOR_BLOCKS(neon_inner, __xor_neon_2, __xor_neon_3, __xor_neon_4,
++		__xor_neon_5);
++
+ static void xor_gen_neon(void *dest, void **srcs, unsigned int src_cnt,
+ 		unsigned int bytes)
+ {
+--- a/lib/raid/xor/arm/xor-neon.h
++++ b/lib/raid/xor/arm/xor-neon.h
+@@ -3,5 +3,17 @@
+ extern struct xor_block_template xor_block_arm4regs;
+ extern struct xor_block_template xor_block_neon;
+ 
+-void xor_gen_neon_inner(void *dest, void **srcs, unsigned int src_cnt,
+-		unsigned int bytes);
++void __xor_neon_2(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2);
++void __xor_neon_3(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3);
++void __xor_neon_4(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3,
++		const unsigned long * __restrict p4);
++void __xor_neon_5(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3,
++		const unsigned long * __restrict p4,
++		const unsigned long * __restrict p5);
+--- a/lib/raid/xor/arm64/xor-eor3.c
++++ b/lib/raid/xor/arm64/xor-eor3.c
+@@ -1,14 +1,8 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ 
+-#include <linux/cache.h>
+ #include <asm/neon-intrinsics.h>
+-#include "xor_impl.h"
+-#include "xor_arch.h"
+ #include "xor-neon.h"
+ 
+-extern void __xor_eor3_2(unsigned long bytes, unsigned long * __restrict p1,
+-		const unsigned long * __restrict p2);
+-
+ static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
+ {
+ 	uint64x2_t res;
+@@ -19,7 +13,7 @@ static inline uint64x2_t eor3(uint64x2_t
+ 	return res;
  }
+ 
+-static void __xor_eor3_3(unsigned long bytes, unsigned long * __restrict p1,
++void __xor_eor3_3(unsigned long bytes, unsigned long * __restrict p1,
+ 		const unsigned long * __restrict p2,
+ 		const unsigned long * __restrict p3)
+ {
+@@ -53,7 +47,7 @@ static void __xor_eor3_3(unsigned long b
+ 	} while (--lines > 0);
+ }
+ 
+-static void __xor_eor3_4(unsigned long bytes, unsigned long * __restrict p1,
++void __xor_eor3_4(unsigned long bytes, unsigned long * __restrict p1,
+ 		const unsigned long * __restrict p2,
+ 		const unsigned long * __restrict p3,
+ 		const unsigned long * __restrict p4)
+@@ -96,7 +90,7 @@ static void __xor_eor3_4(unsigned long b
+ 	} while (--lines > 0);
+ }
+ 
+-static void __xor_eor3_5(unsigned long bytes, unsigned long * __restrict p1,
++void __xor_eor3_5(unsigned long bytes, unsigned long * __restrict p1,
+ 		const unsigned long * __restrict p2,
+ 		const unsigned long * __restrict p3,
+ 		const unsigned long * __restrict p4,
+@@ -141,6 +135,3 @@ static void __xor_eor3_5(unsigned long b
+ 		dp5 += 8;
+ 	} while (--lines > 0);
+ }
+-
+-__DO_XOR_BLOCKS(eor3_inner, __xor_eor3_2, __xor_eor3_3, __xor_eor3_4,
+-		__xor_eor3_5);
+--- a/lib/raid/xor/arm64/xor-neon-glue.c
++++ b/lib/raid/xor/arm64/xor-neon-glue.c
+@@ -9,6 +9,11 @@
+ #include "xor_arch.h"
+ #include "xor-neon.h"
+ 
++DO_XOR_BLOCKS(neon_inner, __xor_neon_2, __xor_neon_3, __xor_neon_4,
++		__xor_neon_5);
++DO_XOR_BLOCKS(eor3_inner, __xor_neon_2, __xor_eor3_3, __xor_eor3_4,
++		__xor_eor3_5);
++
+ #define XOR_TEMPLATE(_name)						\
+ static void xor_gen_##_name(void *dest, void **srcs, unsigned int src_cnt, \
+ 		unsigned int bytes)					\
+--- a/lib/raid/xor/arm64/xor-neon.h
++++ b/lib/raid/xor/arm64/xor-neon.h
+@@ -1,6 +1,29 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ 
+-void xor_gen_neon_inner(void *dest, void **srcs, unsigned int src_cnt,
+-		unsigned int bytes);
+-void xor_gen_eor3_inner(void *dest, void **srcs, unsigned int src_cnt,
+-		unsigned int bytes);
++void __xor_neon_2(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2);
++void __xor_neon_3(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3);
++void __xor_neon_4(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3,
++		const unsigned long * __restrict p4);
++void __xor_neon_5(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3,
++		const unsigned long * __restrict p4,
++		const unsigned long * __restrict p5);
++
++void __xor_eor3_3(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3);
++void __xor_eor3_4(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3,
++		const unsigned long * __restrict p4);
++void __xor_eor3_5(unsigned long bytes, unsigned long * __restrict p1,
++		const unsigned long * __restrict p2,
++		const unsigned long * __restrict p3,
++		const unsigned long * __restrict p4,
++		const unsigned long * __restrict p5);
+--- a/lib/raid/xor/xor-neon.c
++++ b/lib/raid/xor/xor-neon.c
+@@ -4,12 +4,11 @@
+  * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
+  */
+ 
+-#include "xor_impl.h"
+ #include "xor-neon.h"
+ 
+ #include <asm/neon-intrinsics.h>
+ 
+-static void __xor_neon_2(unsigned long bytes, unsigned long * __restrict p1,
++void __xor_neon_2(unsigned long bytes, unsigned long * __restrict p1,
+ 		const unsigned long * __restrict p2)
+ {
+ 	uint64_t *dp1 = (uint64_t *)p1;
+@@ -36,7 +35,7 @@ static void __xor_neon_2(unsigned long b
+ 	} while (--lines > 0);
+ }
+ 
+-static void __xor_neon_3(unsigned long bytes, unsigned long * __restrict p1,
++void __xor_neon_3(unsigned long bytes, unsigned long * __restrict p1,
+ 		const unsigned long * __restrict p2,
+ 		const unsigned long * __restrict p3)
+ {
+@@ -72,7 +71,7 @@ static void __xor_neon_3(unsigned long b
+ 	} while (--lines > 0);
+ }
+ 
+-static void __xor_neon_4(unsigned long bytes, unsigned long * __restrict p1,
++void __xor_neon_4(unsigned long bytes, unsigned long * __restrict p1,
+ 		const unsigned long * __restrict p2,
+ 		const unsigned long * __restrict p3,
+ 		const unsigned long * __restrict p4)
+@@ -117,7 +116,7 @@ static void __xor_neon_4(unsigned long b
+ 	} while (--lines > 0);
+ }
+ 
+-static void __xor_neon_5(unsigned long bytes, unsigned long * __restrict p1,
++void __xor_neon_5(unsigned long bytes, unsigned long * __restrict p1,
+ 		const unsigned long * __restrict p2,
+ 		const unsigned long * __restrict p3,
+ 		const unsigned long * __restrict p4,
+@@ -170,10 +169,3 @@ static void __xor_neon_5(unsigned long b
+ 		dp5 += 8;
+ 	} while (--lines > 0);
+ }
+-
+-__DO_XOR_BLOCKS(neon_inner, __xor_neon_2, __xor_neon_3, __xor_neon_4,
+-		__xor_neon_5);
+-
+-#ifdef CONFIG_ARM64
+-extern typeof(__xor_neon_2) __xor_eor3_2 __alias(__xor_neon_2);
+-#endif
 
 
