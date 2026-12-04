@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387571;
-	b=PBe8kivGzbbIRqBWuJjV9Pv3LvcnEccU1KxCOscNAoBppiT9HnuF44aujt4xxf0wkibO
-	 X2B5Y6YG2NkQv/aI5qmhtUYpFQAQYnDGYSPUTPobDf9CaJC4B2He4JKbtMK5KM5LyAxpl
-	 6t4UHlcWQ1AvemnCOFXIKwiDSbFGdnIY0o8fEmXD47phNSsD42WD1qO/NbSHY4K5OyMUD
-	 7b+EkxfrggocCaW6oebrmTROIrTvsdLWY+1mViYsKjCB6fpsbDQnQBnsfvR+bxkmddRee
-	 rqvFcmHbnbRq0kRugaGJ5iCUCKqmObc5xNHdBLLZMoVGbKxuVzPK13FsGdYqISxjGiw==
+	t=1796387573;
+	b=ny/Y4Iigifcj6Ema73MZmAMMUBGyScIJQbHovdrbGxtbpPN/Clo3ss8l3f97r1m/QMDD
+	 nZS/rcR7t1SIoaqb+CS/EVMyxaVXnzC6EYifTrXgx02hwK5rAgMAQr35sSMMj+ef2Cxa5
+	 vsFjcft0eCl4K8HrtKFoGX7//6YJuWJLRac+bFd7VT0991BhJnkBRKq+XCydW1I9WfPej
+	 x20iJXS3DbhoSRdq7/HEoDgHDP/g6xg3P68fEE4J0waeVNMv/Di/mmp6cmDkEhxV3lQ0G
+	 08mmY0IPss+yYlX90JUilV9z6HlLY6apQNTcpJXeua015Yjm8J78ISRHN/+i6m6LKgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387573;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EP2tM6on3toyqBr9SOyFLUArTB5jCWuoy5fp3qlhdUI=;
-	b=4PloZY16xD4HVjBZzFdcf6ONGXmvudRqz4JqjWsmWxBBSokMEhAVCL9tfRbWmLBgTHqn
-	 W2IlpPzc0yM9wM4oz3/a+p+0g4atQsQEjDbQdDWoPbE5UKmCHML3juh8gUc0LV0KhOUkR
-	 b7jDC5kbR7d9IJyWWsulkbm9PHTOJ4fXxC1aT47v7dNl+ukfBNa6z7D8IgNeY0I/8BN4R
-	 DqPtU5/FU+UdSy+Opa4CaDIx+zU+O4GW0DdS+FQF5D/NS1jtqSQZvLhougnixG8skm4mF
-	 MGkIKSGVEwq07W98sdaAWGsvY62CMcmKvo5gu3G7+mHbTtgz613fZkG4NWs5ZumYAKw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fw5PPJ0YFelF1Fow0g+tCkNk4kd6nA5HYLE1A72+yx8=;
+	b=KpIS2DFVa7570JZv/oTQ9QGhLtxle5XlTa3eZ+K669eSK8MaIPXHYKBg8a3gyXvfxZo8
+	 UW+yJhjhN4JHSIT8bqoUnfX2zw8ZceegSe8X9WASUqab55NoDkphkKr0btnC53gL+cQzx
+	 FOFnwxuxPsHKAZ7AY4hOkqgCpM0qY6EIZ+/4gfSJz+0K3Ru2S0jnfHCbcTY3TV6G1ubYl
+	 AqmxF4RSehCyVI+XD6VNjU893WCMJmcWp/UNbYdnjlwF8hoMIEGyzRi3aiODqCa3AW3Zf
+	 hONwIiK+azPFjB0VuZqmSfjGRpDQkXo7DpTKcmMFJtGD3+MnjmFjBU9JLc0WHYDUYKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M7Fj9k7z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gntfbyy0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9380E606A322;
-	Fri,  4 Dec 2026 12:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFD1606A322;
+	Fri,  4 Dec 2026 12:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M7Fj9k7z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 078B41F000C2;
-	Fri,  4 Dec 2026 12:32:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gntfbyy0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB141F000C2;
+	Fri,  4 Dec 2026 12:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387571;
-	bh=EP2tM6on3toyqBr9SOyFLUArTB5jCWuoy5fp3qlhdUI=;
+	s=korg; t=1796387573;
+	bh=fw5PPJ0YFelF1Fow0g+tCkNk4kd6nA5HYLE1A72+yx8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M7Fj9k7zyLN6q5x1X0OIVJe9ZlMBEYePulovugUrN0ibi/1/VzQglMBrpq44wuqde
-	 q/47/AA9O4dsHKYOqX2kO6bUrqmWxe8vDMGO8TsTsrSARgobQzmuDr6uTUSCjvvIJy
-	 Hh/bJQZlrzPeJsSGD7XFeepygbUO27j6fACy9VKY=
+	b=Gntfbyy0JW0QkaILB0MoklkOkMTJcQ5A5IbN7bq4t9xz0wHLLPJjaR0hTS0Kx0fci
+	 JXh1pXoF81TdaIsdym4cfdfh05kml1jkoziOufhyRAshLA3ctExvjyrCwG4UNsAJtq
+	 mQoG57LBRpmoj84g+pmcp4/wdU71rVd5lgNMyB4w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Hari Bathini <hbathini@linux.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Samir Mulani <samir@linux.ibm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Hao Sun <sunhao.th@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0300/1059] powerpc/ftrace: Dont restore r13 during ftrace_regs_caller
-Date: Fri,  4 Dec 2026 18:57:11 +0900
-Message-ID: <20261204100652.044825504@linuxfoundation.org>
+Subject: [PATCH 6.1 0301/1059] bpf: Fix uninit read for helper mem args on partially spilled slots
+Date: Fri,  4 Dec 2026 18:57:12 +0900
+Message-ID: <20261204100652.069779367@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,105 +62,69 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
+From: Hao Sun <sunhao.th@gmail.com>
 
-[ Upstream commit af5f0870883ae4aea7f668d06cbb7ad0e12824c8 ]
+[ Upstream commit b3861495d2b2f7459cddf49e63fa0758ba430583 ]
 
-Michal reported a stack-protector failure and subsequent panic when
-running kernel builds. This was observed with full/lazy preemption.
-Initially it was suspected as KVM, but later turned out to be due
-to a bcc tool running in parallel.
+check_stack_range_initialized() takes the spilled register path when
+bpf_is_spilled_reg(ss) holds, which, however, only looks at the last
+byte of the slot. Hence, a partially spilled scalar (on the lower part)
+bypasses the check and the following loads:
 
-Issue was recreated using a bcc tool.
-For example, running below in parallel leads to crash.
-./funccount sched* -d 100 and make -j 64
+0: (b7) r1 = 1                        ; R1=1
+1: (63) *(u32 *)(r10 -8) = r1         ; R1=1 R10=fp0 fp-8=????1
+2: (18) r1 = 0x0                      ; R1=map_ptr(map=rb,ks=0,vs=0)
+4: (bf) r2 = r10                      ; R2=fp0 R10=fp0
+5: (07) r2 += -8                      ; R2=fp-8
+6: (b7) r3 = 8                        ; R3=8
+7: (b7) r4 = 0                        ; R4=0
+8: (85) call bpf_ringbuf_output#130
+...
 
-The same crash was observed when running kprobe for schedule() function,
-while simpler function tracer for schedule() didn't cause the crash.
-This helped to narrow it down to ftrace backed kprobes area.
+When executed, it dumps the uninit four bytes:
+	RINGBUF: 01 00 00 00 ff ff ff ff
 
-The crash occurs as follows:
+This is the same root cause as the non-fetch atomic case fixed in
+commit 5a84b4424db8 ("bpf: Fix uninit read for non-fetch atomics on
+partially spilled slots").
 
-ftrace_regs_caller entry on CPU A
-    |
-    +-> save r13 = CPU A PACA into pt_regs
-    |
-    +-> call kprobe_ftrace_handler()
-            |
-            +-> ftrace_test_recursion_unlock()
-                    |
-                    +-> preempt_enable
-                    +-> task can schedule and migrate to CPU B
-                    +-> task resumes with live r13 = CPU B PACA
-    |
-    +-> REST_GPRS(2, 31)
-            |
-            +-> restore saved r13 = CPU A PACA
-    |
-    |-> The task then continues running on CPU B with r13 pointing
-    |   to CPU A's PACA.
+Fix by only taking the spilled register path for the bytes marked
+STACK_SPILL, so the rest of the slot goes through the usual checks.
 
-The stack-protector canary is accessed through the PACA. After the task
-migrates, CPU A may run a different task and update its PACA with that
-task's canary. Restoring the saved r13 then causes the migrated task's
-saved stack canary to be compared against the canary in CPU A's PACA,
-resulting in a stack-protector failure.
-
-Similarly, current is resolved through the PACA. With a stale r13,
-preempt_count() can access the state of the task referenced by CPU A's
-PACA instead of the task running on CPU B. This results in corrupted
-preempt-count warnings and scheduling-while-atomic failures.
-
-This path for example is called when using kprobes and parallel kernel
-builds can cause preemptions during ftrace_test_recursion_unlock.
-
-Do not restore r13 from the saved register frame. If the task did not
-migrate, the live r13 already has the saved value. If it migrated, the
-live r13 contains the correct PACA pointer for the CPU on which the task
-resumed.
-
-On PPC32, r13 is regular register. So do this fix only for PPC64
-
-Fixes: 153086644fd1 ("powerpc/ftrace: Add support for -mprofile-kernel ftrace ABI")
-Reported-by: Michal Suchánek <msuchanek@suse.de>
-Closes: https://lore.kernel.org/all/aqKfsVArHHaIK6M9@kunlun.suse.cz/
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-Reviewed-by: Hari Bathini <hbathini@linux.ibm.com>
-Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-Tested-by: Samir Mulani <samir@linux.ibm.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260921072151.35531-1-sshegde@linux.ibm.com
-[ sashal: Applied the upstream hunk to ftrace_mprofile.S instead of ftrace_entry.S, which doesn't exist on this branch; the surrounding context is otherwise identical. ]
+Fixes: 354e8f1970f8 ("bpf: Support <8-byte scalar spill and refill")
+Suggested-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Signed-off-by: Hao Sun <sunhao.th@gmail.com>
+Link: https://lore.kernel.org/bpf/20260925082814.1554771-1-sunhao.th@gmail.com
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/powerpc/kernel/trace/ftrace_mprofile.S | 6 ++++++
- 1 file changed, 6 insertions(+)
+ kernel/bpf/verifier.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/powerpc/kernel/trace/ftrace_mprofile.S b/arch/powerpc/kernel/trace/ftrace_mprofile.S
-index f4a72b38488f7..74f7edff9eece 100644
---- a/arch/powerpc/kernel/trace/ftrace_mprofile.S
-+++ b/arch/powerpc/kernel/trace/ftrace_mprofile.S
-@@ -129,7 +129,13 @@
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index ba4ae75512294..dee55d5db7da7 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -5391,7 +5391,12 @@ static int check_stack_range_initialized(
+ 			goto mark;
+ 		}
  
- 	/* Restore gprs */
- 	.if \allregs == 1
-+#ifdef CONFIG_PPC64
-+	REST_GPRS(2, 12, r1)
-+	/* Do not restore a stale PACA pointer if the task migrated */
-+	REST_GPRS(14, 31, r1)
-+#else
- 	REST_GPRS(2, 31, r1)
-+#endif
- 	.else
- 	REST_GPRS(3, 10, r1)
- #ifdef CONFIG_LIVEPATCH_64
+-		if (is_spilled_reg(&state->stack[spi]) &&
++		/*
++		 * Only the bytes marked STACK_SPILL hold the spilled register.
++		 * The rest of a narrowly spilled slot keeps its previous type
++		 * and must be initialized on its own.
++		 */
++		if (*stype == STACK_SPILL &&
+ 		    (state->stack[spi].spilled_ptr.type == SCALAR_VALUE ||
+ 		     env->allow_ptr_leaks)) {
+ 			if (clobber) {
 -- 
 2.53.0
 
