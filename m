@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383453;
-	b=hT8KuYWGvjQDPn5C7QuOcrvCnAo2URZ4Z/8h8pINQzccpm+BvSyy3SjK6ZcWi6+2P8HI
-	 FsyJ+vs9HwqHHPwKT7fBlbB37ffJf8oAhpKl2bOMbC6UuMRQ9rLDB7nGhkpMynf6XQ5PO
-	 EXcCoH3CAfrBy6UqPs+dN6uvH8SRSqX0lTE4+DK9jpw4ADzFpuNTwGAp/TzPBdkYO2ncy
-	 D8h4tWyFIF/dbBfApXCC5pYOnllx4dCk+QNAbVdCZQEsvdmg3a4H0QBjdG/AgUoyzWUlh
-	 kYNNgke6BDsyEH3isrpSDfYT0PCIGFonxIW6ozgX1grNlqf+cKFvs1R7BgrY4QoeHcw==
+	t=1796383456;
+	b=vuccsdmarPmkxaayNU2h34m2zBHyA9XAJI2p65SYj8NrmiyH8xXeSNauDS81onMOlHbJ
+	 0GefrLarc7FKPh+o8LnAL+SNI+Uuh0WpSStKM+u31SqxztcbL3Ix1ja5HqAWdy+fkH3YU
+	 uJKdSSRd4Uo8Drkpoeu8rfwuw6F9JhIrf8FgdMj0Tkj7jrMnUc1lyj/nlONOw3zl2Q+DB
+	 HJRyrJPc1w7/B1tYzxbUu/RrZ2lqpV1nk6Jm128g0uQ6V37rf3dC98aXyXdjZgm5O82bp
+	 YK+B5eF6ja4cY3b5Npmd2cnO68QgOHVA0HpMR9kVsq1bVwhIbbENwrgHvRXyMqH78KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DKoU2bwyqX/jdyuTgFqXXpLtfn/Us1sNY+hieeNvZCY=;
-	b=MXeaZjVpt4XGS6+iuDazRNys9clkcafRb+o/hrmsLBx69KlKfF37h0AZ5F1oCJ+JuH6b
-	 Njfn66YIULj6reF/A1slUhVW6yo4b3r7OZ2D+AlaNjcw5PDrOjPA4ibUH/7X0YZ/W47EZ
-	 0sTYIUx/V4ouJW+9cA27X2qGd7S+vezffjwaORDmezAWlkkMfF5EOwyPSPDWYkGhxy1nD
-	 r2FIgXpwjVrI7EQir+6rEM1j3QTlJ0a1WLkU5s1b1OG/SN4+oUWEjIKOrXEfC58FRYh35
-	 9Z53zG97iEZEjYiwbZLcg5RKN9WrP42kA7qAlqxZKkTjXV3nIuiuhapkrF8uW8IiGmw==
+	bh=4TJzx2vNOpDj+zwjwwPe8mGKs3xYdaVl+W2Jnamv6UM=;
+	b=xwGVYDzTNaEMDgaRB86CicKpplMFG1lVqCsYuSZKSyaFxKaM2ICDPKB+hVu+JjJS4AOm
+	 +vCHy2oRjmxMnk5MOpvAGiSApaxtCqgcPhP3yLfZNvWcQ4O1NW0fNoUNjlBM8NudWMCGI
+	 bUkrTMhZrpb1qUyjaDdorH6vO0ymxozlT+/diyGaKznVL4C7SJ4C7Xg0coI8ZEtxiaZoF
+	 tLeuCOiJVbfyKEDY7WJKXKB1zmgsjKb8rJMLC3K1mLlU6San25NYNZ4KlI5QOUlaTKP4D
+	 LQYPvAzkcEX0o67BhzPNoAbTVZhUBLIc0g559JwSEz1s0MqcKDHzY655jq6GzJl1bhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yFMadbwz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/CIyj8V";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA324606A33F;
-	Fri,  4 Dec 2026 11:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B55A60A2624;
+	Fri,  4 Dec 2026 11:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yFMadbwz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90721F000C2;
-	Fri,  4 Dec 2026 11:24:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/CIyj8V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 312F01F00A0E;
+	Fri,  4 Dec 2026 11:24:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383453;
-	bh=DKoU2bwyqX/jdyuTgFqXXpLtfn/Us1sNY+hieeNvZCY=;
+	s=korg; t=1796383455;
+	bh=4TJzx2vNOpDj+zwjwwPe8mGKs3xYdaVl+W2Jnamv6UM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yFMadbwzx8lWtWK/xmCingNOX6zp+PCB2WzdeBNedm2AuNceoR/CdsHe4FhtZ1GCZ
-	 lXhwOggbXOQl+nfuBG0uCqHfQjyDi2xULCl/E+jWTKYy+apsu3v69JnQwL+HcGclWV
-	 UWi5lMxlpDvD4+eSV7W3Y2vqxfgg2p02HuvAC1u4=
+	b=a/CIyj8VI9WoOJgtOMt1aNuk2Kkr08Fz8rgRkyTQ3l6OUMMpClCN8H80hQiY4QdFu
+	 ycNxpZSHDerJlU5MYB22+cBdWe1RTPWI9q74HjRfqptTRJM0I4zVxKW7Mh3JOIpHog
+	 cjGYuz1vTzfX65jPUJC7AWmE0jpHYsigW4CX5y1o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jarkko Sakkinen <jarkko@kernel.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 182/555] s390/cert_store: Fix keyring refcount handling in get_user_session_keyring()
-Date: Fri,  4 Dec 2026 19:03:45 +0900
-Message-ID: <20261204100615.113518257@linuxfoundation.org>
+Subject: [PATCH 6.12 183/555] s390/cert_store: Do not search the process keyrings for the cert_store keyring
+Date: Fri,  4 Dec 2026 19:03:46 +0900
+Message-ID: <20261204100615.148886035@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -71,13 +71,22 @@ Content-Transfer-Encoding: 8bit
 
 From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit aa7ee9e9cf17fcc7b0af55424aba6f0abd065fa7 ]
+[ Upstream commit 5ac71bb84e34337d7be280d2c06ff9cae77b7bcf ]
 
-get_user_session_keyring() drops the reference of the looked up keyring
-before returning it. Callers therefore use the keyring without holding a
-reference.
+find_cs_keyring() first searches the user session keyring for the
+cert_store keyring, and falls back to request_key(), which searches the
+thread, process and session keyrings of the calling task. Any keyring
+named "cert_store" found this way is accepted.
 
-Return the keyring with the reference and let callers drop the reference.
+cleanup_cs_keys() then invalidates and unlinks all of its keys, and
+clears and invalidates the keyring itself, without checking permissions.
+If the refresh is triggered by a task which inherited a session keyring
+that contains a keyring named "cert_store" not created by this code, this
+keyring and its keys are destroyed.
+
+create_cs_keyring() always links the keyring into the user session
+keyring, so the first search is sufficient. Remove the request_key()
+fallback.
 
 Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
@@ -85,49 +94,35 @@ Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ arch/s390/kernel/cert_store.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index b81338e530e94..638095367c8bc 100644
+index 638095367c8bc..dd6e0f0e5b72b 100644
 --- a/arch/s390/kernel/cert_store.c
 +++ b/arch/s390/kernel/cert_store.c
-@@ -307,7 +307,6 @@ static struct key *get_user_session_keyring(void)
- 			   PTR_ERR(us_keyring_ref));
- 		return ERR_PTR(-ENOKEY);
- 	}
--	key_ref_put(us_keyring_ref);
- 	return key_ref_to_ptr(us_keyring_ref);
- }
+@@ -353,7 +353,7 @@ static int invalidate_keyring_keys(struct key *keyring)
  
-@@ -363,6 +362,7 @@ static struct key *find_cs_keyring(void)
- 						&key_type_keyring,
- 						CERT_STORE_KEYRING_NAME,
- 						false);
-+		key_put(us_keyring);
+ static struct key *find_cs_keyring(void)
+ {
+-	struct key *cs_keyring, *us_keyring;
++	struct key *us_keyring;
+ 	key_ref_t cs_keyring_ref;
+ 
+ 	us_keyring = get_user_session_keyring();
+@@ -366,11 +366,7 @@ static struct key *find_cs_keyring(void)
  		if (!IS_ERR(cs_keyring_ref))
  			return key_ref_to_ptr(cs_keyring_ref);
  	}
-@@ -392,8 +392,10 @@ static void cleanup_cs_keys(void)
- 	keyring_clear(cs_keyring);
- 	key_invalidate(cs_keyring);
- 	us_keyring = get_user_session_keyring();
--	if (!IS_ERR(us_keyring))
-+	if (!IS_ERR(us_keyring)) {
- 		key_unlink(us_keyring, cs_keyring);
-+		key_put(us_keyring);
-+	}
- 	key_put(cs_keyring);
+-	/* Search default locations: thread, process, session keyrings */
+-	cs_keyring = request_key(&key_type_keyring, CERT_STORE_KEYRING_NAME, NULL);
+-	if (IS_ERR(cs_keyring))
+-		return NULL;
+-	return cs_keyring;
++	return NULL;
  }
  
-@@ -411,6 +413,7 @@ static struct key *create_cs_keyring(void)
- 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
- 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
- 				   NULL, us_keyring);
-+	key_put(us_keyring);
- 	if (IS_ERR(cs_keyring)) {
- 		pr_dbf_msg("Can't allocate cert_store keyring");
- 		return NULL;
+ static void cleanup_cs_keys(void)
 -- 
 2.53.0
 
