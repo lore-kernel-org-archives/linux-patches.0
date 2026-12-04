@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381425;
-	b=aZ78PSNot+7NNJbkoakwyKKAo1+/b5I6ymsZ2U1GjjWNEIGh39i6r3sJJivAVt0B+8Zm
-	 gGyEOnEuTum9+CcXmJpXjUIeqtBjC8mbmY4mHZkIdqPiv8N4OpP2Zc/Neu39kRz3t/3+H
-	 MLYaC9twzA0F83rZLF3t50yd9SoP6Jzbu+zPqkUkms8X/0fyvT+sz/+4XV9gc4FqcAX9w
-	 SAATsVgeM73n9TKDyv2LoFjtRSVPta1V0yB8t8OR6e1TOIXehxLAUvP4ZFgvCZeDoWpjd
-	 /mUJHgIyC2FFdnvusOpbrq9/NWOcPwoI3N4m77nO8Vnxmcfo0TyuvDIDgeqLnp+CbJQ==
+	t=1796381427;
+	b=AKAf//nO/GZw0056X3+CXeLuarDoRt3jAFx+Fv7ccNZMhbdEnXd9TfhMDxDRMYMWwkGr
+	 pgtmM7tVtGVKzwDCHgGiGRVA5UnqbImvSW/nkF5dHmzURVdF2g8cF8pCPcYmeYbij4Fhp
+	 jmApn0d/0wPOJXvyY8OTlsypFh1SmKupqSeJw68KhnRipfLAdfkNI/sl61jF+cLeEwqMp
+	 TlyHII6D0Wdj3bTv5e86UsBggigPTKKKiBrLK6ZRixFgxAceJHW/pRuIOAulho99pUajP
+	 3LqhoUOG8MlTT1qZyThlR0uzl+P8c4zKt5zL4qiR0r3UZUgYbxj3hieYx48Fnmcy+fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381427;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5zBvkRHyKt2qy7lXUs3EBSRWuUF3AUOMQQFIDcCcJZE=;
-	b=ahzKqSmQMJVn9MRGEz1WZaeA6gvH1mCBfTr0di9TV9tFzbYj3mut53Kk3Wsk/OzBnTJz
-	 DRkk75KLoY7I6mmFwIh/mMUD+cD8dvNW74iSIAeEMNWKKx5iV+7WTgPYMrRq9wQu0DE/+
-	 2M5ZWvXcIYYznaDlsBGLDyT5kn4wgjmvrizwotRa2cauuQQEEWVweBnrxiMgRrNIlUiSW
-	 mSrLOc7xsjgItHJwAC/23hxE8rXtu5jDWTagU/R9ecdko1Qf1y1MWmL/F+6y5bYYZoZyy
-	 kiMMt8CL7MQCQYUtALD3oPV/c3mdr75zcoC8VPxP3Z86UtG6ddaqW62kk5gyfBIcHYw==
+	bh=h++KZhHTmwyuO4q30/kTvXxJFqcYnanBOe0B0QQpr4o=;
+	b=WiLFNVEYxsSH7XuWu1y12atUH1RAsqU5TUGFjqDqxJ3wvp/JQeAxUvZAo09rDcWwuADB
+	 e3j6lf0IcMQM/tKLx5CXsVdEavNVH2HN6mjwURBDISkVjaK+eMBbIM0vULjDF+Cv4IE52
+	 JspGOnxjykbhghOre5xW/lnyWil2DgW04mTREc3tznfO0N4ntmFNIcUZyb4nJKcLhrI5S
+	 2Vr/3iY7WELQetGo6On9h2VF1oBH8PJfGhRM5MfnW31bQwAzCbrP8eMee4y5YDW3jGFYw
+	 Lu55gXYgXJIA4J1Y5KLkf6xhbV9VTIyNYLnhw091qy3SZimdpbetHlAki6ceg2gwGMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u73XC4V2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zyvuaawM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7826606A32C;
-	Fri,  4 Dec 2026 10:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B04606A32C;
+	Fri,  4 Dec 2026 10:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u73XC4V2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D78A1F000C2;
-	Fri,  4 Dec 2026 10:50:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zyvuaawM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631861F000C2;
+	Fri,  4 Dec 2026 10:50:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381424;
-	bh=5zBvkRHyKt2qy7lXUs3EBSRWuUF3AUOMQQFIDcCcJZE=;
+	s=korg; t=1796381427;
+	bh=h++KZhHTmwyuO4q30/kTvXxJFqcYnanBOe0B0QQpr4o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u73XC4V2nDgcl41TOlemUMyoxNXgOUs5AtrRAg8+ITj3J+Fmd0oIEmpr7tWPf63OC
-	 GeTorTL/X/kzpkXtiX/rwT9OTowXwyQldeG1wCJOQ0yfzN+CD1TJFgSKgbkT7B0OV0
-	 qxF+c7ecBkVvUWyAlzHUWoko+1xdxRUX+Dbp2eCA=
+	b=zyvuaawMUQsN2dsWJk54G+WoVEUNIT+b5SaenscrSkl0rHBun8QOctvSvXETNdrT+
+	 Zlxq+1hzJXLWBV/J8L34ZdVKkLZ4rj9ecWgyH51+rWNxAPUTDORIv7i/Rs2UTwAgDV
+	 Zl9S7Nh4gnzeQxdj97WdRluJ0TnIzQuluEEcSO5c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	ozgun kultekin <ozgunkultekin@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 7.3 661/742] smb: client: do not let the server grow a write subrequest
-Date: Fri,  4 Dec 2026 19:08:45 +0900
-Message-ID: <20261204100652.637209192@linuxfoundation.org>
+	Miloslav Brada <email@miloslavbrada.cz>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3 697/742] ALSA: usb-audio: Dont queue playback URBs after stop
+Date: Fri,  4 Dec 2026 19:09:21 +0900
+Message-ID: <20261204100653.566378467@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,100 +67,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ozgun kultekin <ozgunkultekin@gmail.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit f834c81f108f8bdb0e3aa8375a536fb6dda56c70 upstream.
+commit 5a6fcabe156e91c6ef2435a74f2d16e6dd39f7c7 upstream.
 
-smb2_writev_callback() takes the byte count from the SMB2 WRITE
-response, masks it with 0xFFFF if it is larger than the request (for
-old OS/2 servers), and then copies it into wdata->subreq.len.  A server
-can return a count that is still larger than the request after the
-mask, for example 0x8002 for a 5-byte write or 0xFFFF for a 4 KiB
-write, and the subrequest then covers data that was never sent.
+Although we've tried to address the corrupted ready_list for the
+playback URBs due to the concurrent start/stop of streams, there seems
+still a slight race: namely, in snd_complete_urb(), the driver checks
+the EP check via ep_state_running() and process
+push_back_to_ready_list() only when the EP isn't stopped.  But since
+the EP state change can still happen between the EP state check and
+push_back_to_ready_list(), push_back_to_ready_list() may queue the
+URBs unexpectedly even after the EP gets stopped.  This may result in
+a list corruption when the stream is restarted.
 
-netfs uses the subrequest length to decide how far the write collector
-may advance.  With a grown subrequest the collector moves collected_to
-past the data that was issued: netfs_writeback_unlock_folios() walks
-folio_queue slots that were never filled, and
-rolling_buffer_delete_spent() frees folio_queue segments that later
-in-flight subrequests still use.  This is a use-after-free that a
-malicious or broken server triggers from an ordinary write:
+The addition to the list itself is properly protected by a lock, so as
+a stop-gap, just add the EP state check again before actually adding
+to the list.
 
-  BUG: KASAN: slab-use-after-free in netfs_limit_iter+0xed4/0x1040
-  Read of size 1 at addr ff11000010561511 by task kworker/u8:4/63
-  Workqueue: events_unbound netfs_write_collection_worker
-   netfs_limit_iter+0xed4/0x1040
-   netfs_retry_writes+0x1410/0x1e90
-   netfs_write_collection+0x2647/0x3880
-   netfs_write_collection_worker+0x1cd/0x3e0
-  Allocated by task 141:
-   netfs_folioq_alloc+0x39a/0x470
-   rolling_buffer_init+0x29/0xc0
-   netfs_create_write_req+0x12f/0x840
-  Freed by task 42:
-   rolling_buffer_delete_spent+0xb1/0x220
-   netfs_write_collection+0x1f62/0x3880
+In a long-term, we should reorganize the code to cover the EP state
+changes more consistently, but this should suffice for the particular
+race, at least.
 
-Never change the subrequest length from the response.  If the count is
-still larger than the request after the mask, fail the write with -EIO
-and record it with a new write_overlarge trace point, like the read
-path does with read_overlarge.  A short count still returns -ENOSPC as
-before.
-
-The folio_queue form of the use-after-free exists since
-commit cd0277ed0c18 ("netfs: Use new folio_queue data type and
-iterator instead of xarray iter").
-
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
-Cc: stable@vger.kernel.org
-Signed-off-by: ozgun kultekin <ozgunkultekin@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Reported-by: Miloslav Brada <email@miloslavbrada.cz>
+Closes: https://lore.kernel.org/awZs88beIhMcOchv@genesis.transkript.cz
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261125141057.2094719-1-tiwai@suse.de
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/smb2pdu.c |   17 +++++++++++++----
- fs/smb/client/trace.h   |    1 +
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ sound/usb/endpoint.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -5162,14 +5162,23 @@ smb2_writev_callback(struct TCP_Server_I
- 		if (written > wdata->subreq.len)
- 			written &= 0xFFFF;
- 
-+		/*
-+		 * The server must not report more bytes than were sent.  netfs
-+		 * uses the subrequest length to work out which folios this
-+		 * write has finished with, so it must not be changed here.
-+		 */
-+		if (written > wdata->subreq.len) {
-+			result = smb_EIO2(smb_eio_trace_write_overlarge,
-+					  written, wdata->subreq.len);
-+			break;
-+		}
-+
- 		cifs_stats_bytes_written(tcon, written);
- 
--		if (written < wdata->subreq.len) {
-+		if (written < wdata->subreq.len)
- 			result = -ENOSPC;
--		} else if (written > 0) {
--			wdata->subreq.len = written;
-+		else if (written > 0)
- 			__set_bit(NETFS_SREQ_MADE_PROGRESS, &wdata->subreq.flags);
--		}
- 		break;
- 	case MID_REQUEST_SUBMITTED:
- 		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_req_submitted);
---- a/fs/smb/client/trace.h
-+++ b/fs/smb/client/trace.h
-@@ -153,6 +153,7 @@
- 	EM(smb_eio_trace_user_iter,			"user_iter") \
- 	EM(smb_eio_trace_write_bad_buf_type,		"write_bad_buf_type") \
- 	EM(smb_eio_trace_write_mid_state_unknown,	"write_mid_state_unknown") \
-+	EM(smb_eio_trace_write_overlarge,		"write_overlarge") \
- 	EM(smb_eio_trace_write_rsp_malformed,		"write_rsp_malformed") \
- 	E_(smb_eio_trace_write_too_far,			"write_too_far")
- 
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -449,6 +449,9 @@ static void push_back_to_ready_list(stru
+ 				    struct snd_urb_ctx *ctx)
+ {
+ 	guard(spinlock_irqsave)(&ep->lock);
++	/* don't re-queue after stop_urbs() flushed the list */
++	if (!ep_state_running(ep))
++		return;
+ 	/* ctx may still be linked: a stale completion racing a stop/restart. */
+ 	if (list_empty(&ctx->ready_list))
+ 		list_add_tail(&ctx->ready_list, &ep->ready_playback_urbs);
 
 
