@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383818;
-	b=BWJ1jaAioZh/nMxiiim4pdICKk+mTRVrkrQXZgMxoBRyvjnf5i+P7dYwUsq7vuIdWQqh
-	 2r8ur+AAu2GI4tcS/2e6/oFpsDnDDOY39+rnwSHn0tYQrw++4wzt2gernckg6puXx/17d
-	 sPluZwUEhcRx9rAWy05V2YsZucon8xwSDCFbLz1VVmGN8w3ao3Z94Fd6caYB1i4U4zfw4
-	 lQ9kFQhoZY2GZ0LuMQNc8HPWuaBPiWlX42/GmdMtNSSnHK8ia7h6SlMjeQhCJsZ5mkY2K
-	 qlIcdM/USWWnPvh2rsCUWFnhpg1cz2zWIsrg54tvtJF1/3vJHyZf2mERTSaaBvtGlgA==
+	t=1796383820;
+	b=B2ojZkTyJxuzTsImFM396y1BoFKse8wBiw0noJ5xjj7/HkUI5uP7fSun6SMoelPjISsU
+	 Df9rpFgFU+ro2HflY8igQLC5OvUEcGGsZEf00G0U22DYGN91dh1DHvZ9GCMIj3d8telId
+	 rAdw526ZM+B362WSm4beBziCkMZz5VLNJ+KMsNuE4fk0SQyGSIrl6nxeYeU2KU6rn3ZC1
+	 yBi0eyj2AgGxmOHwXqoNVEvVhc7616XHyZsowb2MYowTblWyYes27K7CK+bNS5s3176La
+	 kqkoQ1kLFdb8ish0PyRGH69AuG3NtTEGyN1FLmZJCFNRFQD9N5AntjNdI3FEGtZXOjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383820;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AYMESYmx2epv3aL4dGDy9mmRfsTQEsWcQTgpxOL7h4A=;
-	b=Vk22Rma1iEScSp+UfsQJKigzQO6az1yIlyAQEh6KuNLE2F9oIxs4Ta6Alg0/PsZ6LVmy
-	 NmieX1xBf46rvHjafenuNVHzXUO4fqVqCZRTF4rpNZnfNsCofkVrIMIh9AyL9G/Ei9VK5
-	 Zqtdp5ug1Opi9ef6GaAA2vXN9MDq0tHt4HmazHfdR4olbYFj6CHunCHY45Vr7o9jJt5sh
-	 q/wGKM1DSPsDhVMS1fWiRQesyY0iQeW2+OvHJof0AYBuA0LWgZoi8nOXKUfJCamn32hxa
-	 OWOYf0ZmsKqCTn53NmmWk+xVbQ1/wJ044VZYg70Z3DJIMyI7POIyKCarlcUcJBpzUzA==
+	bh=BjygNJGIUfEJHOsvpaAw9fJxCSm69Zq0V2E1DWxO2eY=;
+	b=wB+w/fvlVAlwRkB5lUUd8PZVzUXj1TtDLN+yQdet4uk5fZeiiuMjIwoBQWaqtU+vGX+S
+	 dx7wy3Fs6aSfX7STNfUNw62pSD7WnA+rxQ7H0J0QS5oraqnKpZo2YjUdrQUZcC9v8944k
+	 cxQ8Qv9C8Vu5G9qsLcjfVa0HLCfYAC9opJessQSXEI8bJbPlFzVOhtefxDt08Ct+9MbZ7
+	 fygRnHvHSfmItOBNgmZuaUrUnnXauqiXSAASpF9TKVBlD2+IoTFIIQSPuAENCa9RUs+k8
+	 141J93SYoA58tw4nEU+EoIaUm4BCHH/AXyBIbRxhgcgCVJO0H4eNzgdiv4QwyxVe6mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DPgfifis;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lrg46OO6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E599606A334;
-	Fri,  4 Dec 2026 11:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8720606A32C;
+	Fri,  4 Dec 2026 11:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DPgfifis
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C0451F000C2;
-	Fri,  4 Dec 2026 11:30:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lrg46OO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2C721F000CE;
+	Fri,  4 Dec 2026 11:30:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383818;
-	bh=AYMESYmx2epv3aL4dGDy9mmRfsTQEsWcQTgpxOL7h4A=;
+	s=korg; t=1796383820;
+	bh=BjygNJGIUfEJHOsvpaAw9fJxCSm69Zq0V2E1DWxO2eY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DPgfifisDPThWzEK37gQtAicndy64woC+xq6B4r0Zrh7VDnQOLCNRKwLtiu2KEXyT
-	 NZ451vtImENL2tm+kN2s8SUGMiTt/E6K6OvHW3g6F6OmuJQmsI1tff0DfDC5c3CJq7
-	 ueIvBYinruqgTA7MV37rVVVZIBBHonWTJ+tfkx4w=
+	b=Lrg46OO6rAbNqBLixZB9i8UywDgIUQ7vG+UdR5IQ3VSAu2a5VmFDDmSIVyo/WnZ6k
+	 ZWuQxmY+XAbK3TVzEU4097eUGZmKkB/V4xMIShgW7dhBjVbjSR2wESx9kW+m1+PqEp
+	 isOhpzwW9/vTQrJa6QmZ5QXloSLW8DHFXsaO7oEk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+b0df61d49532b2ee@bugs.sh,
-	Helge Deller <deller@gmx.de>,
-	Weiming Shi <bestswngs@gmail.com>
-Subject: [PATCH 6.12 381/555] fbdev: vfb: Validate framebuffer geometry and memory size
-Date: Fri,  4 Dec 2026 19:07:04 +0900
-Message-ID: <20261204100624.330169942@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Miklos Szeredi <mszeredi@redhat.com>
+Subject: [PATCH 6.12 382/555] fuse: fix possible UAF in fuse_direntplus_link()
+Date: Fri,  4 Dec 2026 19:07:05 +0900
+Message-ID: <20261204100624.358447984@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,95 +67,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weiming Shi <bestswngs@gmail.com>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-commit b438bb88f65a8b464ad08057873db9605cdae945 upstream.
+commit 9191c2c1a76a759ac97be72481fdd4f9e920c902 upstream.
 
-FBIOPUT_VSCREENINFO can supply a virtual width large enough to
-overflow get_line_length()'s int multiplication and bypass the
-video-memory limit, allowing fbcon to write past the framebuffer. The
-offset additions can also wrap, while an excessive videomemorysize
-module parameter can be truncated when PAGE_ALIGN() is assigned to
-unsigned int.
+In fuse_direntplus_link() a use-after-free occurs on struct fuse_inode when
+linking a newly allocated in-lookup dentry during FUSE_READDIRPLUS
+processing fails inside d_splice_alias().
 
-Limit virtual geometry and offsets to 8192 x 8192 and cap video
-memory at 512 MiB, keeping the stride, framebuffer-size, and generic
-fbdev drawing calculations within their destination types.
+When d_in_lookup(dentry) is true, fuse_iget() returns an inode with an
+incremented reference count and fi->nlookup, which is then passed to
+d_splice_alias(). Inside d_splice_alias_ops(), if the directory inode has
+an existing alias and splicing fails with -ELOOP in d_ancestor() or -ESTALE
+in __d_unalias(), the function drops the alias reference via dput(new) and
+unconditionally consumes the caller's inode reference via iput(inode)
+before returning the error pointer.
 
-KASAN reports:
+If the existing alias is concurrently unhashed and dropped, iput(inode)
+drops the final inode reference and evicts the inode immediately via
+fuse_evict_inode(), sending a FUSE_FORGET request for fi->nlookup and
+freeing struct fuse_inode via RCU. Because fuse_direntplus_link()
+subsequently checks !IS_ERR(inode) outside an RCU read-side critical
+section, it dereferences the freed inode to acquire fi->lock and decrement
+fi->nlookup, and its caller parse_dirplusfile() then invokes
+fuse_force_forget() on the error return, issuing a duplicate FUSE_FORGET
+request to the server.
 
-  BUG: KASAN: vmalloc-out-of-bounds in sys_fillrect
-    drivers/video/fbdev/core/sysfillrect.c:24
-  Write of size 8 at addr ffa0000001671000 by task poc/198
-  sys_fillrect
-    drivers/video/fbdev/core/sysfillrect.c:24
-  bit_clear_margins
-    drivers/video/fbdev/core/bitblit.c:247
-  fbcon_clear_margins.constprop.0
-    drivers/video/fbdev/core/fbcon.c:1410
-  fbcon_switch
-    drivers/video/fbdev/core/fbcon.c:2261
-  redraw_screen
-    drivers/tty/vt/vt.c:994
-  fbcon_modechanged
-    drivers/video/fbdev/core/fbcon.c:2693
-  fbcon_update_vcs
-    drivers/video/fbdev/core/fbcon.c:2732
-
-Cc: stable@vger.kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: co+b0df61d49532b2ee@bugs.sh
-Suggested-by: Helge Deller <deller@gmx.de>
-Assisted-by: LLM
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Fixes: b8bd342d50cb ("fuse: nlookup missing decrement in fuse_direntplus_link")
+Cc: stable@vger.kernel.org #v6.6+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-0a00a32c-3732-46fe-9cdb-3c67a11903cc
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/vfb.c |   18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ fs/fuse/readdir.c |   20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
---- a/drivers/video/fbdev/vfb.c
-+++ b/drivers/video/fbdev/vfb.c
-@@ -30,7 +30,10 @@
-      *  The default can be overridden if the driver is compiled as a module
-      */
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@ -238,9 +238,13 @@ retry:
+ 		inode = fuse_iget(dir->i_sb, o->nodeid, o->generation,
+ 				  &o->attr, ATTR_TIMEOUT(o),
+ 				  attr_version, evict_ctr);
+-		if (!inode)
+-			inode = ERR_PTR(-ENOMEM);
++		if (!inode) {
++			d_lookup_done(dentry);
++			dput(dentry);
++			return -ENOMEM;
++		}
  
--#define VIDEOMEMSIZE	(1*1024*1024)	/* 1 MB */
-+#define MAX_XRES		8192
-+#define MAX_YRES		8192
-+#define VIDEOMEMSIZE		(1 * 1024 * 1024)	/* 1 MB */
-+#define MAX_VIDEOMEMSIZE	(8192 * 8192 * sizeof(u32))
++		ihold(inode); /* d_splice_alias() eats a reference */
+ 		alias = d_splice_alias(inode, dentry);
+ 		d_lookup_done(dentry);
+ 		if (alias) {
+@@ -248,15 +252,15 @@ retry:
+ 			dentry = alias;
+ 		}
+ 		if (IS_ERR(dentry)) {
+-			if (!IS_ERR(inode)) {
+-				struct fuse_inode *fi = get_fuse_inode(inode);
++			struct fuse_inode *fi = get_fuse_inode(inode);
  
- static void *videomemory;
- static u_long videomemorysize = VIDEOMEMSIZE;
-@@ -159,6 +162,14 @@ static int vfb_check_var(struct fb_var_s
- 	else
- 		return -EINVAL;
- 
-+	if (var->xres_virtual > MAX_XRES ||
-+	    var->yres_virtual > MAX_YRES)
-+		return -EINVAL;
-+
-+	if (var->xoffset > MAX_XRES - var->xres ||
-+	    var->yoffset > MAX_YRES - var->yres)
-+		return -EINVAL;
-+
- 	if (var->xres_virtual < var->xoffset + var->xres)
- 		var->xres_virtual = var->xoffset + var->xres;
- 	if (var->yres_virtual < var->yoffset + var->yres)
-@@ -434,9 +445,12 @@ static int __init vfb_setup(char *option
- static int vfb_probe(struct platform_device *dev)
- {
- 	struct fb_info *info;
--	unsigned int size = PAGE_ALIGN(videomemorysize);
-+	unsigned int size;
- 	int retval = -ENOMEM;
- 
-+	videomemorysize = min(videomemorysize, MAX_VIDEOMEMSIZE);
-+	size = PAGE_ALIGN(videomemorysize);
-+
- 	/*
- 	 * For real video cards we use ioremap.
- 	 */
+-				spin_lock(&fi->lock);
+-				fi->nlookup--;
+-				spin_unlock(&fi->lock);
+-			}
++			spin_lock(&fi->lock);
++			fi->nlookup--;
++			spin_unlock(&fi->lock);
++			iput(inode);
+ 			return PTR_ERR(dentry);
+ 		}
++		iput(inode);
+ 	}
+ 	if (fc->readdirplus_auto)
+ 		set_bit(FUSE_I_INIT_RDPLUS, &get_fuse_inode(inode)->state);
 
 
