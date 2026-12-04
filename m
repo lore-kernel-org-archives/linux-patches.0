@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389594;
-	b=UBptKyfDDsW2EuJVbDmdEs7dxkwi9gHoOP93WXfFfGJbS915N1psY93cIjy9uThQ3Fki
-	 ZeXYaJMHzIS436ZeToPEO16LYlV7GbcK66dOFJ3fDb4qWETH/fEkxGOS82I7PI72r8yQs
-	 LSchdpt8N/EM2rxQTd6Ex315qNnP8yvOQMlDmN2YhigLeYUGjPCIUGlmcvOVRNLnr1Ch/
-	 AqxshaX1UW+rfWBWNdYf0Ofw/yHwfDRkUHcAMNt+JJM2USzoIMpR5lNPv18a5O6NCTQYT
-	 EfWudprpUbwHWOMJYvGmVr8c+w6a2pWl+rq+Gmib9SrL9yz8GpMSltp6xU8LaYUaE5g==
+	t=1796389596;
+	b=shnNxqYkdhCUqJX45Sk1lSMAzolqkN5sv5MxqEbyLRA0I7iJAdZtDk1pMWbPK/RjgJeB
+	 zvkVaEkGdWwWyVnLR6oYUqL00ElBoJnFJlyQ1Iw7yrMepvQzY4myPAXl9GDU6O3rKorXs
+	 ZN4KypV9i/DqQUqLXvWaeAM7cVyw0MnCVrBbEd3mdO+mgEdUdcw/vylEH9nNgT6hEHcSN
+	 9NIyN/W6pAHtgshpzSfztZOk2v5UO9LSOgDw0uvJBkO1GthE7bIq1J66tsnsD2F6P96Vu
+	 /C9aOK57UDROM26z764Bpsm7ffnU//dyntkdSa448bJ0yje8OFxWPSBtpSH3k/D64Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389596;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+v3OZ3HOFz2DKSm1o4vRM3KLQRfmwQ+mEDwilZ+HozI=;
-	b=AAqTgfmUxL4rEwmZZwve3CADLD9BS6sAvWWuU84mR0BkistMcrZgRYwjH0zjhLt3GRcd
-	 JW8/qgf0j06CFZ5jXViIx6ZPAscTVezQR6+lNrBExASTs1nKAY8FhB3Hl4J5w14TuAFAe
-	 Z2JrMSdlRNyBxHxoukPw0mwMAXwTrCHzCcMTFsqBm2eWB1J8ibFf+IA81DplGwlAg+G2Q
-	 O4nLIHd/FJZuVM34aUBoKyf2avWYxGee/c3w8Ek6HNAwfsRoKmq/KKP6hZ45DQTNTxind
-	 +ELpBrn3h+p2kmUGgZA7zmnHMy8LMevz8uzS6Vf5jaGOFdHwGrSCWJWhaWT/lIQ/2OA==
+	bh=6bETf5ci5cYjx+ONldE5qxCRRWjKEozMbBfH41EIP5Q=;
+	b=KtxjzTFVe486TUk8L5XDYX3pG3AbQP6dLT3PrSvBfWHydMke+1ac2L1qaNZEZYo/BUQ4
+	 ZgDYMbHwH1kZLFnydDTwWhtnFpV4AaSu1/DCkI+S+is0T0cEGckX7og4t2x8eqK0cinhE
+	 0IbVb9WJhmjHmlEKOR0eqJhmG07r+8RsaaUnP2eIAEOpRVUQpdH6vuF383PTiqs9SvBW4
+	 M80bWaYetBXgXihTdZjjUkjXgO139z8k7WpPD9gllF5qTzDVELS+w9w4WzYaL9ifaKsoM
+	 XuuW4uAvDbBgvrj9iNAKksfRKrmhtt9cNLfV06Rfi+N5Wm/cRW+OxH+pnfIaMQ5f1cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWBocEVE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Xfnddo/H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E00606A322;
-	Fri,  4 Dec 2026 13:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E83F606A322;
+	Fri,  4 Dec 2026 13:06:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWBocEVE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA7E1F00931;
-	Fri,  4 Dec 2026 13:06:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xfnddo/H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF8051F000C2;
+	Fri,  4 Dec 2026 13:06:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389594;
-	bh=+v3OZ3HOFz2DKSm1o4vRM3KLQRfmwQ+mEDwilZ+HozI=;
+	s=korg; t=1796389596;
+	bh=6bETf5ci5cYjx+ONldE5qxCRRWjKEozMbBfH41EIP5Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BWBocEVE444Ej4YWj5L0TlNkri64Ojc80Zle0KJ21EDQTXsGbb9d833+NPy9NMYzM
-	 n7y8cG4ij63Xu2iSfX4/+lhN6LXWjsZm7vKyTIMJVrLwDg7SfJ1oOpcFwVslJpvgUE
-	 9bPxL7VRs2QA37TG/AyfWtzNhYKAoDakHvnckf0A=
+	b=Xfnddo/HHqUZR7HrQHjGpd98Ng5gZSr8EqUvSHWXtj0ZRB4CaEEmr4wKu0iVxfr7O
+	 F/FnpE2GvYBbBlv131OTTizShy/ikzmTY025hdog2SDxcKhSfa0a3500tp+tLWG8a9
+	 /v+Jd39PlO7fsg9XABiL/xFH22XaZOUfkXKToXIY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Cooper Morgan <ext-github@cwooper.dev>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 1052/1059] direct-io: remove IOCB_NOWAIT support
-Date: Fri,  4 Dec 2026 19:09:43 +0900
-Message-ID: <20261204100711.210696013@linuxfoundation.org>
+Subject: [PATCH 6.1 1053/1059] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync infopackets
+Date: Fri,  4 Dec 2026 19:09:44 +0900
+Message-ID: <20261204100711.236745694@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,60 +70,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christoph Hellwig <hch@lst.de>
+From: Cooper Morgan <ext-github@cwooper.dev>
 
-[ Upstream commit 38273e7b153d88562bddba9a24dafa733da4fd22 ]
+commit 76850a457474a629dc0ceffaafb3aed78ff5f469 upstream.
 
-None of the file systems using the legacy direct I/O code actually sets
-FMODE_NOWAIT, and if they did this would not work, as the write locking
-could not handle the retry.  Remove this dead code.
+The v1 and v2 FreeSync infopackets carry the minimum and maximum
+refresh rate in one byte each, and build_vrr_infopacket_data_v1() casts
+the rate in Hz to unsigned char. On a sink whose range goes above
+255 Hz the value wraps: a 320 Hz mode is advertised as a 64 Hz maximum.
 
-Signed-off-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Christian Brauner <brauner@kernel.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://patch.msgid.link/20260518063336.507369-2-hch@lst.de
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Sinks that treat the field as authoritative misbehave once the wrapped
+value lands inside their range. An MSI MAG 271QPX32 (48-320 Hz) over
+native DP looks like a ~720p image upscaled to the full screen at 320 Hz
+and runs its self-test pattern at 305-315 Hz, while 300 Hz (wrapping to
+44 Hz, below its minimum) is fine. Capping the EDID range at 255 Hz, so
+the packet says 255, gives a correct picture at 320 Hz.
+
+Saturate the fields at 255 Hz instead of wrapping.
+
+Capping v1 at 255 as a fallback was suggested by oystersuki in the linked
+issue.
+
+Fixes: 98e6436d3af5 ("drm/amd/display: Refactor FreeSync module")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5988
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 8f91c13d9a14085216725f60b55546fce5c2dd19)
+Cc: stable@vger.kernel.org
+(cherry picked from commit 76850a457474a629dc0ceffaafb3aed78ff5f469)
+[ Cooper: Dropped the KUnit test hunks, since 6.1.y has no
+  amdgpu_dm_freesync_test.c. In freesync.c, resolved a context conflict:
+  6.1.y still has mod_freesync_get_vmin_vmax() and
+  mod_freesync_get_v_position() above build_vrr_infopacket_data_v1(), so
+  the new helper goes after them. The code change is unchanged. ]
+Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/direct-io.c | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ .../gpu/drm/amd/display/modules/freesync/freesync.c  | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/fs/direct-io.c b/fs/direct-io.c
-index 514042f12aea7..f0fc69efcb817 100644
---- a/fs/direct-io.c
-+++ b/fs/direct-io.c
-@@ -489,12 +489,8 @@ static blk_status_t dio_bio_complete(struct dio *dio, struct bio *bio)
- 	const enum req_op dio_op = dio->opf & REQ_OP_MASK;
- 	bool should_dirty = dio_op == REQ_OP_READ && dio->should_dirty;
+diff --git a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
+index e9f64fc72985e..19b049180f79b 100644
+--- a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
++++ b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
+@@ -564,6 +564,12 @@ bool mod_freesync_get_v_position(struct mod_freesync *mod_freesync,
+ 	return false;
+ }
  
--	if (err) {
--		if (err == BLK_STS_AGAIN && (bio->bi_opf & REQ_NOWAIT))
--			dio->io_error = -EAGAIN;
--		else
--			dio->io_error = -EIO;
--	}
-+	if (err)
-+		dio->io_error = -EIO;
++/* v1/v2 packets hold each rate in one byte; saturate instead of wrapping. */
++static unsigned char vrr_refresh_hz_u8(unsigned int refresh_in_uhz)
++{
++	return min((refresh_in_uhz + 500000) / 1000000, 255U);
++}
++
+ static void build_vrr_infopacket_data_v1(const struct mod_vrr_params *vrr,
+ 		struct dc_info_packet *infopacket,
+ 		bool freesync_on_desktop)
+@@ -607,15 +613,15 @@ static void build_vrr_infopacket_data_v1(const struct mod_vrr_params *vrr,
+ 	/* PB7 = FreeSync Minimum refresh rate (Hz) */
+ 	if (vrr->state == VRR_STATE_ACTIVE_VARIABLE ||
+ 			vrr->state == VRR_STATE_ACTIVE_FIXED) {
+-		infopacket->sb[7] = (unsigned char)((vrr->min_refresh_in_uhz + 500000) / 1000000);
++		infopacket->sb[7] = vrr_refresh_hz_u8(vrr->min_refresh_in_uhz);
+ 	} else {
+-		infopacket->sb[7] = (unsigned char)((vrr->max_refresh_in_uhz + 500000) / 1000000);
++		infopacket->sb[7] = vrr_refresh_hz_u8(vrr->max_refresh_in_uhz);
+ 	}
  
- 	if (dio->is_async && should_dirty) {
- 		bio_check_pages_dirty(bio);	/* transfers ownership */
-@@ -1193,13 +1189,10 @@ ssize_t __blockdev_direct_IO(struct kiocb *iocb, struct inode *inode,
- 		dio->is_async = true;
+ 	/* PB8 = FreeSync Maximum refresh rate (Hz)
+ 	 * Note: We should never go above the field rate of the mode timing set.
+ 	 */
+-	infopacket->sb[8] = (unsigned char)((vrr->max_refresh_in_uhz + 500000) / 1000000);
++	infopacket->sb[8] = vrr_refresh_hz_u8(vrr->max_refresh_in_uhz);
+ }
  
- 	dio->inode = inode;
--	if (iov_iter_rw(iter) == WRITE) {
-+	if (iov_iter_rw(iter) == WRITE)
- 		dio->opf = REQ_OP_WRITE | REQ_SYNC | REQ_IDLE;
--		if (iocb->ki_flags & IOCB_NOWAIT)
--			dio->opf |= REQ_NOWAIT;
--	} else {
-+	else
- 		dio->opf = REQ_OP_READ;
--	}
- 
- 	/*
- 	 * For AIO O_(D)SYNC writes we need to defer completions to a workqueue
+ static void build_vrr_infopacket_data_v3(const struct mod_vrr_params *vrr,
 -- 
 2.53.0
 
