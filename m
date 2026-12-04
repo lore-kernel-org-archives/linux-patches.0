@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381913;
-	b=hagj7gMUtU4KjUJq3liIBlSmHq+jHtF9KUb6yI6iiiAdrbJ1acl5To6HeuPzcDnbCFc7
-	 8cMqqkbfcOMzxPwMfF9hjiGlXHg0VEnSCe6TnKh+G8gPKHSHuF9seBSvWO88vwQf+Davy
-	 066Q/f71YpNISa2czTl88Ge59XUD+UgwGM5XFX76VRs1QrXLtaZCTDUeo27gQjxsCmAKP
-	 cZacpc2O1H+Zcl9/JSqoKdCXkIoyrEcZS23xxWCI+o1RBQJBSOHmURDbhR09HQFUgqE9/
-	 AJw72s0/d2AkclJNoLIdWtLPwnX9rOiTmo0xrxNCwywluIQ61hXbBX1oAsqhdlfkXkQ==
+	t=1796381916;
+	b=mzNW1TX548AXcTZaDyb+coxatO6HGrNyFkSZk1A64K7kzDcgKzjjIrDE47+yltB1eByu
+	 g20AV6l/eTNrs6y6BN1ztosgasvZOU+G9Rpn6dPcBwAD6Wv5RrWSeC71DweOpd3/JOX5a
+	 N/fR7I3aVNLCVAdaoeRCjUt/TKUladrwSiUhFFZikzBdh2MkHAu2ndqFYst2qU4bU306d
+	 BsPwONeBaLZfmjthaFCuP4tT09WLUBnHmrE0eRpKenZ5qLvo6gt3Qzd5jmmGMYl5yk0Fo
+	 yOGxLWYTRl0Z4Y8E20QcQNZnxhwL1wGnisk5ePvV493YzIUqfZ0W1uCESEWYouqBi4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381916;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cs/Du1k+CEIubZOKlGKjaOf5Q9av77w93s0w0u/Unpg=;
-	b=LZHE95PVlB4hKDKXCETJYoz6/q6oQ+hCq+7xoKoq1ODa6dE5t/2ioUMUdlmSmgAvGqQ6
-	 gl+tomakptv8xuGI/wzPp4T0iE+oIFA850R8zzJ2M+WoOjsvv7v7kUebliy7Rh/D+wRRC
-	 TUJStCVOc1qxRGaYVAhk5qAHcUUtnwypsYMvzxF1eidVHActgdkErmaSubgiw+ueKOoQL
-	 M512bBJMTbSDaZ5mAEMzJBW0w5HfXEhPkt0EhFyFLWoZhRRY3FlESQdVbcuAfEnEj3igd
-	 fOzfT3y924lLJOyBG01G8kS/d8SECfFBffQp2LoxO5Rhu5sIfHCT1AIbRYH0QQNmgwA==
+	bh=IAy3iR1WMg1qLLqaB3TrClltKNzjIZMbHfL30cgkrMk=;
+	b=AFcVLZbBlK8OkhjMEkl0q+o7BN6G6gvNcRaraUuIrHXzGawac1bdeAF7LBBIa/l8OCLc
+	 BZKH/93N4evRFpG26IBQBGBfw15Qib5fCXZjgPLF4zoF6YOi60xxCuMUQ6v76zXHfc7x9
+	 +1bIU2UK8HSdCVqpVuL7gcu8NMgjGrDIEATgDHu57qOFlO+VJKL2xhNkQRKy3yHDPlBnz
+	 2J2vVY4aT60RJSBshVfSrnXzbu/GuR7qvXkBvHFPZUG8l5dulxCFCsns//VMhXx3/KMZe
+	 vO0tddXti/HVLVrhu4Ies2/BqhrJsIvsj8UNfh3v4SDQuoIoywvJAsUAn+uoUyrpUlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGmx8xor;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VAnWH+L3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DFE606A32D;
-	Fri,  4 Dec 2026 10:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2682606A335;
+	Fri,  4 Dec 2026 10:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGmx8xor
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24F91F000C2;
-	Fri,  4 Dec 2026 10:58:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VAnWH+L3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55FD51F000C2;
+	Fri,  4 Dec 2026 10:58:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381913;
-	bh=cs/Du1k+CEIubZOKlGKjaOf5Q9av77w93s0w0u/Unpg=;
+	s=korg; t=1796381915;
+	bh=IAy3iR1WMg1qLLqaB3TrClltKNzjIZMbHfL30cgkrMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FGmx8xorwhhYHcM2LLofYZunG56Ome7mD6Aq9FKnU1y40L1k7qjLCSADewOxSIc/3
-	 KX33ZfsEBr2iORfYmR4I+l1kgmQdgbnHTy2eR1J58+H98QrAMi4laysRbFO9yEDKZE
-	 62IhW7f43H8fPcGnWPS2MjDsWO2l7dsg8dd5+OaI=
+	b=VAnWH+L3pid5FTug2QRwHe1q+gw+8trvW0acnkoqEWvmyJIvQFhOIlNa6B3WtM+Jq
+	 Y3iFq86pgvcCcFCL1noB8Nhef+YU4pYO09CBbZTBYChUtu+fhs42+W9P9wOjPughYE
+	 +BQTw2UEpKKcq9N0oI9PzsCAU9nhPcmoj12jMRkc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Han Gao <gaohan@iscas.ac.cn>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 225/703] net: qrtr: ns: keep notifying local servers after a failed send
-Date: Fri,  4 Dec 2026 19:02:04 +0900
-Message-ID: <20261204100633.816523342@linuxfoundation.org>
+Subject: [PATCH 6.18 226/703] riscv: efi: Map runtime MMIO with device attributes
+Date: Fri,  4 Dec 2026 19:02:05 +0900
+Message-ID: <20261204100633.840823060@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,79 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
+From: Han Gao <gaohan@iscas.ac.cn>
 
-[ Upstream commit d5b89d55a322b632e2b465b392a4c1d9d338db9c ]
+[ Upstream commit 7d49d6e0898680925ea410cbb9d1a6a0e6441462 ]
 
-ctrl_cmd_bye() and ctrl_cmd_del_client() forward the event to every
-local server, but stop at the first failed send. Each send goes to a
-different socket, so a single server with a full receive queue
-(-ENOSPC) hides the event from all servers after it.
+EFI_MEMORY_MAPPED_IO regions are mapped with PAGE_KERNEL, so device
+registers end up mapped as normal memory.
 
-Log the failure and carry on. Likewise, keep notifying local lookups
-when the NEW_SERVER broadcast fails, which can only happen on -ENOMEM.
+On Milk-V Pioneer, GetTime() reads the clock controller registers and
+faults:
 
-Tested on the Arduino UNO Q (QRB2210).
+  Oops - load access fault [#1]
+  Workqueue: efi_runtime efi_call_rts
+  status: 0000000200000120 badaddr: 0000007030012000 cause: 0000000000000005
 
-Fixes: 0c2204a4ad71 ("net: qrtr: Migrate nameservice to kernel from userspace")
-Signed-off-by: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261114-upstream-qrtr-hello-gate-fix_b4-v2-1-2fb62c2853bb@oss.qualcomm.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Use PAGE_KERNEL_IO for these regions.
+
+Fixes: b91540d52a08 ("RISC-V: Add EFI runtime services")
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/qrtr/ns.c | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ arch/riscv/kernel/efi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
-index e8e3ba1b3b823..ea278dd62eea9 100644
---- a/net/qrtr/ns.c
-+++ b/net/qrtr/ns.c
-@@ -410,11 +410,11 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
- 		msg.msg_name = (struct sockaddr *)&sq;
- 		msg.msg_namelen = sizeof(sq);
+diff --git a/arch/riscv/kernel/efi.c b/arch/riscv/kernel/efi.c
+index b64bf1624a052..0cf27d4e10f0d 100644
+--- a/arch/riscv/kernel/efi.c
++++ b/arch/riscv/kernel/efi.c
+@@ -22,7 +22,7 @@ static __init pgprot_t efimem_to_pgprot_map(efi_memory_desc_t *md)
+ 	u32 type = md->type;
  
-+		/* A server that cannot take it must not hide it from the rest */
- 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--		if (ret < 0 && ret != -ENODEV) {
--			pr_err("failed to send bye cmd\n");
--			goto delete_node;
--		}
-+		if (ret < 0 && ret != -ENODEV)
-+			pr_err_ratelimited("failed to send bye cmd to %u:%u: %d\n",
-+					   srv->node, srv->port, ret);
- 	}
+ 	if (type == EFI_MEMORY_MAPPED_IO)
+-		return PAGE_KERNEL;
++		return PAGE_KERNEL_IO;
  
- 	/* Ignore -ENODEV */
-@@ -494,11 +494,11 @@ static int ctrl_cmd_del_client(struct sockaddr_qrtr *from,
- 		msg.msg_name = (struct sockaddr *)&sq;
- 		msg.msg_namelen = sizeof(sq);
- 
-+		/* A server that cannot take it must not hide it from the rest */
- 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--		if (ret < 0 && ret != -ENODEV) {
--			pr_err("failed to send del client cmd\n");
--			return ret;
--		}
-+		if (ret < 0 && ret != -ENODEV)
-+			pr_err_ratelimited("failed to send del client cmd to %u:%u: %d\n",
-+					   srv->node, srv->port, ret);
- 	}
- 	return 0;
- }
-@@ -523,11 +523,10 @@ static int ctrl_cmd_new_server(struct sockaddr_qrtr *from,
- 		return -EINVAL;
- 
- 	if (srv->node == qrtr_ns.local_node) {
-+		/* The lookups below still need to hear about the server */
- 		ret = service_announce_new(&qrtr_ns.bcast_sq, srv);
--		if (ret < 0) {
-+		if (ret < 0)
- 			pr_err("failed to announce new service\n");
--			return ret;
--		}
- 	}
- 
- 	/* Notify any potential lookups about the new server */
+ 	/* R-- */
+ 	if ((attr & (EFI_MEMORY_XP | EFI_MEMORY_RO)) ==
 -- 
 2.53.0
 
