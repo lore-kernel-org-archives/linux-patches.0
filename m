@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382402;
-	b=pszNXKYHnICo1rNO0qMjQNhdfwM1CBrzwAMSaVw2kaOdcL46JSalZ8k66k56uZmcIt9o
-	 C5FkFxi6wozXkiKrT/GIXcKXmJ2gTahtcQS/c1b4htidIctfofxHHR0MlESdVsEW+ZwSl
-	 0dPWzQ310fNjmGYFhPXQT5mJOmWayqDxtAHsVNruV9gOvJuUKteiytHuhZXsEz2KDYJVf
-	 V8msWOjepc3J1qxa8XGPj8/d/QGZiwhyT+9QBZGg7MVPfYuFHisPsi1j6ku0soAxJhyvl
-	 SYV46Bw34KiMqLbhfP/CmTwA1Ocsu/UdF5FYn+nrqtsmPFW0Y6EcgcPjxSyq9WMWaVQ==
+	t=1796382404;
+	b=1XZ1m1d+uDcRy8+qeLnKaa35OaKerhzV6adaCDi/j0r8vU9l0SMj2EaMWSu/Rq5ekjCw
+	 Tn+gj94RaRz6jFt1zDwIFd8yaqGTgDAQxCRhV6ynU2Ubwu0R1S7DpTen+ecuxC5qMyUjc
+	 gzA2m7MiD4AcLHZNIgCVH9X0/o6BF1i6YctwBUPr+sUTeq0nns1ifLtJeOGmpnKJ7mlCS
+	 /pBytT96Z1nZJDOAVYpnNDhi7VBhgyfSbCmkufHMheKeNmUnDuSpygnZ9gMOa/kI2d4R5
+	 238Uwd5aypldObRT13qLwvNXLYedGGeB78VCT1ldmTccPU2VIJyEYDqyGCR0mLwHdaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382404;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gl+fuWCis8evOxNrd33qt1YMMx23bvgyN7LmYTl1zDg=;
-	b=ruoMbhc4ietqR0CoAXcnC2j4b7O7EBfAU7RcF4z6ONMPf4c4LSvtHTIbxYry7yM++OE4
-	 7B5VYU8ZzZrnJ/ysPU5GgXrxQLCyNTcUwBk1+ZxjP4saFngWbAYGQYW0WWoDCJ1oMcA0E
-	 b6NMuedf5i6OXGAGdCPN/WO3DL6feRneMGytJdlkIKDCHccY/IHvnVSvNPLOQeuvWgXet
-	 WoaaabPrs9W7aRepKpGkvzv5qD5vDVM+/lDySGl3rBi6Y0bIFWYRkhP+EpIg59PXbL8jp
-	 Ypmstx06FtTytcA/YJS5ASllueQyGQOpW3+bUPnXSvKydOuHKA1iAqO2jsLb4fUFwvQ==
+	bh=mi+w84r5JvfeeyyjNMuEExJRFr9LiJeS0dtoZw5E6hA=;
+	b=a1dIyhYBM7oEtor8cLMhNz0uxjjFWGTL61OAxI7NRNWpqBFWvzOcBp73Ws3NPpF6C+AW
+	 nLgzqL97GRPCpMlJ+EegYTNwChaEvQIN/JK9vqbUbafZn31mOYMt9vc2rHylKfg6A6x4i
+	 LpR74/vUOaQ7Of4ODqRDfEKjwaCt7NJ2JrLWrNnq7fheY7ABaINRBOfcdOZtPjH1IYPwc
+	 r77g2BL3FEblKmAaQm5PRIkOyZmGl6oKHZIajGYQ+7H3N2M/1dq2QdFz8CAzgN/OZIRHo
+	 kqgEnBZGwiwLhbqjNsJ6UUe4vvVgadWCuUlaqRw42Z86G5UjWOhr2E/mZZmBhNMStBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OCSz8tRA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YqWwEI/k";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 103BB606A32C;
-	Fri,  4 Dec 2026 11:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF68C606A322;
+	Fri,  4 Dec 2026 11:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OCSz8tRA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7981F000C2;
-	Fri,  4 Dec 2026 11:06:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqWwEI/k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6B251F000C2;
+	Fri,  4 Dec 2026 11:06:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382401;
-	bh=Gl+fuWCis8evOxNrd33qt1YMMx23bvgyN7LmYTl1zDg=;
+	s=korg; t=1796382404;
+	bh=mi+w84r5JvfeeyyjNMuEExJRFr9LiJeS0dtoZw5E6hA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OCSz8tRAnpGIx8LTu0ixWYSHxkcAoNMapEspqr3lt7CjhWjy6i6lD5c1En7Z2q0l2
-	 0JWFSXW3aRvFzST4o+CJfC/V+Rb/tdpQFhnGmCD+uSlrY0KMBkmNfbQsSf5iyo9qfD
-	 j3+9lsZFEwOP+VvxX+Te4CxS6Jn05n9P2g6f4UQk=
+	b=YqWwEI/kMVP5zmS3PG5i0YCjNuYWGDMnVek2jEPl9eQNNzMCuTty2MDYuhCEnaKac
+	 TKIjXrcQ0b0BwiVhVfUfKwS1J29PxFns4kukyoz2o4w2hVBwaOsDhWrE3OTlyTZ6Fk
+	 A6GTW2NAo6omSRUJixcvro18GyfjdaXj3Hi6e6S4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Kent Gibson <warthog618@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 437/703] gpiolib: keep the line state workqueue alive until device release
-Date: Fri,  4 Dec 2026 19:05:36 +0900
-Message-ID: <20261204100639.439680081@linuxfoundation.org>
+Subject: [PATCH 6.18 438/703] gpiolib: dont overwrite the entire flags field in gpiod_get_direction()
+Date: Fri,  4 Dec 2026 19:05:37 +0900
+Message-ID: <20261204100639.465287282@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,63 +69,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit 2e002a1d05b1979006f3c46eb6cb5cc36e5630ac upstream.
+commit 8ed87a9adf48703b5729f9d020eb15fa79ffb099 upstream.
 
-gpiod_line_state_notify() races with a concurrent gpiochip_remove() which
-unconditionally destroys the line state workqueue causing
-a use-after-free situation where queue_work() can schedule a work on a
-freed workqueue.
+gpiod_get_direction() snapshots desc->flags with READ_ONCE(), updates
+FLAG_IS_OUT in the local copy and writes the whole word back with
+WRITE_ONCE(). Any bit that a concurrent user sets or clears atomically in
+between - for instance: FLAG_USED_AS_IRQ from gpiochip_lock_as_irq() - is
+silently lost.
 
-Keep the line state workqueue alive until GPIO device release.
+Update FLAG_IS_OUT with a single atomic assign_bit() directly on
+desc->flags. The earlier READ_ONCE() snapshot is only used for the
+open-drain check and stays.
 
 Cc: stable@vger.kernel.org
-Fixes: 07c61d4da43f ("gpiolib: notify user-space about in-kernel line state changes")
-Closes: https://sashiko.dev/#/bug/linux-d0e9e518-2348-4fe3-857d-f3d61a42f159
-Link: https://patch.msgid.link/20261110-gpio-line-state-wq-uaf-v2-1-ce6d8266656e@oss.qualcomm.com
+Fixes: 2559f2e09211 ("gpio: reinforce desc->flags handling")
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-1-2f463bce8086@oss.qualcomm.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib-cdev.c |    2 +-
- drivers/gpio/gpiolib.c      |    4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpio/gpiolib.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -2848,6 +2848,7 @@ int gpiolib_cdev_register(struct gpio_de
- 	ret = cdev_device_add(&gdev->chrdev, &gdev->dev);
- 	if (ret) {
- 		destroy_workqueue(gdev->line_state_wq);
-+		gdev->line_state_wq = NULL;
- 		return ret;
- 	}
- 
-@@ -2866,7 +2867,6 @@ int gpiolib_cdev_register(struct gpio_de
- 
- void gpiolib_cdev_unregister(struct gpio_device *gdev)
- {
--	destroy_workqueue(gdev->line_state_wq);
- 	cdev_device_del(&gdev->chrdev, &gdev->dev);
- 	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
- }
 --- a/drivers/gpio/gpiolib.c
 +++ b/drivers/gpio/gpiolib.c
-@@ -27,6 +27,7 @@
- #include <linux/srcu.h>
- #include <linux/string.h>
- #include <linux/string_choices.h>
-+#include <linux/workqueue.h>
+@@ -469,8 +469,7 @@ int gpiod_get_direction(struct gpio_desc
+ 	if (ret > 0)
+ 		ret = 1;
  
- #include <linux/gpio.h>
- #include <linux/gpio/driver.h>
-@@ -858,6 +859,9 @@ static void gpiodev_release(struct devic
- 	synchronize_srcu(&gdev->desc_srcu);
- 	cleanup_srcu_struct(&gdev->desc_srcu);
+-	assign_bit(GPIOD_FLAG_IS_OUT, &flags, !ret);
+-	WRITE_ONCE(desc->flags, flags);
++	assign_bit(GPIOD_FLAG_IS_OUT, &desc->flags, !ret);
  
-+	if (gdev->line_state_wq)
-+		destroy_workqueue(gdev->line_state_wq);
-+
- 	ida_free(&gpio_ida, gdev->id);
- 	kfree_const(gdev->label);
- 	kfree(gdev->descs);
+ 	return ret;
+ }
 
 
