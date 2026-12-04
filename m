@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381420;
-	b=GoAAz0wQRcMaE+Dk/Aj0lFoWYg6/8R66rqKL/8RC6UvjDCPNXwuoJ8/J9oJe+YZLWDYQ
-	 7Bwmd71buJdBYxgshOCcF5xnYbkZQ95lmMlTwH1xaOvG+lr1LUUFHQSIoTwuN8u9EOFXt
-	 BSW69vE7VE0voJF9Klh1yG+38+Sn/C6kr6LaHaUW67FRzm9CNL7IsTZz//AfT4wEzlHOc
-	 yW2w8qTJaixP3yAt+qUaj1+1IV5bEJ0bfb5gFx4X7iTsjssl+egJ/0yInG4zD3TBnJFJe
-	 2n2lac/q0Jny01T2Vua6ZmFSm9AcTp/gj3ThhFjSzRH3CR79LOIL88g7K36k1Dl8ERA==
+	t=1796381422;
+	b=I2/JSEiieVva9Ab35T/EtJyA08SwhCPjEfwWVRjuq1tOpWS+AsrgIMI/XHpfJXY9NqH8
+	 1ypjngTK8gqnB2H9RmT2hcmMNx0BnKTvUKWfKHZ6LVd8pC6AuKojESpzJOkcqgf0pRwwi
+	 dfRhAlWcVyi12y9oJhkMQqVLEjkkfzjL+gqxgqcRC4C0L+06QSeOsFiOnOWU9ycmFcrVb
+	 gZ6cEI+Wki6/l+N1ut/Qnj+CLCQ+XCVc4ErHClZIL3+cSeh6Fx+Y8Qgn39MjX4GniLBeZ
+	 EINlm+qHwmWgUOIPXWs3+znGWtEly8+wid0+u80GnqzjY93ACX5WFN2ZLKtx4EnwZgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381422;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/nRZJONqedY3ZRAfXpKvYDtjHphoGqzl64CybI2oPEk=;
-	b=RD/n8W4VVo+oGy198WJjON1aDMRjVmJAPRnL73XNZYixVMZ4M/Bd5wv2edIxkKP6ZiNR
-	 6F90gH0nNukFb/n2Q4FwV3qunZmtMqnEK0X58cmoy/XQts0nGhg2jESd7A47QMLaxjRqA
-	 GhhMdeLa1EcSZIx5WODkJjB2yj/BRBbx8Mns5caFv5NPDerqh0BC8wGexexhpdhZkppVw
-	 lzgK35jrV926OOXX5JE3/908MCyapcLj4k6RAQ+ZqB73/NBkqdDst0+QWI+AW58B0Kd5c
-	 4cGdg3lpUTOoh7LJViv3QLp7epzLUHqXPTSiY9WKa3YbDor93wZew/gFYMHfpO7UOOg==
+	bh=w1ARB0M7c1kJ9bOHhfOTfHphwJjYsRFpR+f0FlVDO+s=;
+	b=OIvo32SC+ZZd1F4T7Ubw+u+dyVKP6Wzt33cMWnw4Jhh1BSeYFWMo3VZYc/LjyaPCCvwD
+	 pk9MOGHw+5DyoZG7AaDrMftfBbBsPap4eUFhxA3QBwaaW0QEwwOctyoi18+sedcRdF/8Q
+	 ytnTGfwQ8iiu6YkA9FoGPx9Qz4D5SG/nDidZGztteps1+qQHUm9LfYMvAatTD7vlqg0yS
+	 OJGN1pCLIySCxRF3520kOuJN32LFISh8qn1XtMihvqt2VxlvSlv4a5qNyS6u6lJn9uPj4
+	 4Nxct6fLsgfWBkMEgk6evnP+Z9MivHfOCpar04AXa7Zw5MKfgHxM3hh36t/2WTvJbRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BCAxN/bv";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BlLKK4RF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D9E606A32C;
-	Fri,  4 Dec 2026 10:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB1A606A32C;
+	Fri,  4 Dec 2026 10:50:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BCAxN/bv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97BE1F000CE;
-	Fri,  4 Dec 2026 10:50:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BlLKK4RF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50B81F000C2;
+	Fri,  4 Dec 2026 10:50:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381420;
-	bh=/nRZJONqedY3ZRAfXpKvYDtjHphoGqzl64CybI2oPEk=;
+	s=korg; t=1796381422;
+	bh=w1ARB0M7c1kJ9bOHhfOTfHphwJjYsRFpR+f0FlVDO+s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BCAxN/bv/ik5aQk7hdvlcajVASxNM+avDof7K+1o4JclqyUGslqg0penqc95PxE3Y
-	 ocapa2gzfgXF0yVnYfjtJNZNgHHZm53LnzuY8IoiHGlYxfFWBPaheMJUYuE6VOj2j1
-	 DQ116A/xpqhWcXHYIXDm00o9Li5tkicxRu+mU5Xs=
+	b=BlLKK4RFYsOLmzu4RY3jSf04Q7cCQ3rcI2pHxwC271Aqe+dpyK1VkEkWFWDCJfpfn
+	 dRw2SZzkZfn/SIKRfGYQDDGx0cQDjxlWNaxMsP5AB7DFFf1N6PyKBti5ICVRk48uoi
+	 zOnalNGBcAMaaxnKHI5buKU4tgbmGfDSS0E8vzRA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 695/742] ALSA: fireworks: Abort the transaction on a bus reset
-Date: Fri,  4 Dec 2026 19:09:19 +0900
-Message-ID: <20261204100653.516531577@linuxfoundation.org>
+Subject: [PATCH 7.3 696/742] ALSA: oss: Fix deadlock at unregistering (again)
+Date: Fri,  4 Dec 2026 19:09:20 +0900
+Message-ID: <20261204100653.541547886@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,56 +66,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit 890eff85e8a01012e1d3b6c54cba787416331381 upstream.
+commit dda2d9cd1fcd9ea1e4a93657e7386fde37d7e2ba upstream.
 
-When snd_efw_transaction_bus_reset() marks a transaction as
-STATE_BUS_RESET, snd_efw_transaction_run() sleeps and resends the
-command, but leaves the state as it is. The response to the resent
-command is then ignored, and the next wait returns at once, so the loop
-keeps resending the command without a retry limit until sending fails.
+The recent code refactoring using guard() re-introduced a potential
+deadlock at unregistering OSS device that had been fixed onceby the
+commit 97d917879d7f ("ALSA: oss: Fix potential deadlock at
+unregistration").  The unregister_sound_special() call must be done
+outside the sound_oss_mutex.
 
-Fireworks devices also accept AV/C commands, and the AV/C general
-specification says that a bus reset discards any transaction in
-progress. Do the same as for FCP: end the transaction on a bus reset and
-return -EAGAIN. ERROR_DELAY_MS has no users left, so drop it.
+Fix the regression by changing guard() with scoped_guard() to limit
+the range.
 
-Found with a static analysis tool and checked by hand.
-
-Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Fixes: bde8a8f23bbe ("ALSA: fireworks: Add transaction and some commands")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Reviewed-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Fixes: 742ecf3ce1ac ("ALSA: core: Use guard() for locking")
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261125135453.2088984-1-tiwai@suse.de
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261122-firewire-busreset-v2-2-e104d785c8a1@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/firewire/fireworks/fireworks_transaction.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/core/sound_oss.c |   35 ++++++++++++++++++-----------------
+ 1 file changed, 18 insertions(+), 17 deletions(-)
 
---- a/sound/firewire/fireworks/fireworks_transaction.c
-+++ b/sound/firewire/fireworks/fireworks_transaction.c
-@@ -34,7 +34,6 @@
- #define MEMORY_SPACE_EFW_RESPONSE	0xecc080000000ULL
- 
- #define ERROR_RETRIES 3
--#define ERROR_DELAY_MS 5
- #define EFC_TIMEOUT_MS 125
- 
- static DEFINE_SPINLOCK(instances_lock);
-@@ -99,7 +98,8 @@ int snd_efw_transaction_run(struct fw_un
- 			ret = t.size;
- 			break;
- 		} else if (t.state == STATE_BUS_RESET) {
--			msleep(ERROR_DELAY_MS);
-+			ret = -EAGAIN;
+--- a/sound/core/sound_oss.c
++++ b/sound/core/sound_oss.c
+@@ -153,24 +153,25 @@ int snd_unregister_oss_device(int type,
+ 		return 0;
+ 	if (minor < 0)
+ 		return minor;
+-	guard(mutex)(&sound_oss_mutex);
+-	mptr = snd_oss_minors[minor];
+-	if (mptr == NULL)
+-		return -ENOENT;
+-	switch (SNDRV_MINOR_OSS_DEVICE(minor)) {
+-	case SNDRV_MINOR_OSS_PCM:
+-		track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_AUDIO);
+-		break;
+-	case SNDRV_MINOR_OSS_MIDI:
+-		track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_DMMIDI);
+-		break;
+-	case SNDRV_MINOR_OSS_MIDI1:
+-		track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_DMMIDI1);
+-		break;
++	scoped_guard(mutex, &sound_oss_mutex) {
++		mptr = snd_oss_minors[minor];
++		if (mptr == NULL)
++			return -ENOENT;
++		switch (SNDRV_MINOR_OSS_DEVICE(minor)) {
++		case SNDRV_MINOR_OSS_PCM:
++			track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_AUDIO);
 +			break;
- 		} else if (++tries >= ERROR_RETRIES) {
- 			dev_err(&t.unit->device, "EFW transaction timed out\n");
- 			ret = -EIO;
++		case SNDRV_MINOR_OSS_MIDI:
++			track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_DMMIDI);
++			break;
++		case SNDRV_MINOR_OSS_MIDI1:
++			track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_DMMIDI1);
++			break;
++		}
++		if (track2 >= 0)
++			snd_oss_minors[track2] = NULL;
++		snd_oss_minors[minor] = NULL;
+ 	}
+-	if (track2 >= 0)
+-		snd_oss_minors[track2] = NULL;
+-	snd_oss_minors[minor] = NULL;
+ 
+ 	/* call unregister_sound_special() outside sound_oss_mutex;
+ 	 * otherwise may deadlock, as it can trigger the release of a card
 
 
