@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381104;
-	b=U7cSfk5WT00z3KIN/38r0TYcHOYMKHj6lI/v2xAylWTe/vT1EGKGxaUn+FathZAANo0e
-	 TjgJjuZrHh/e/eoMjNVlRc2kl7dfDTtAbLJk9qI8DUta9u05hXaS67M5pQHbekamjQIKF
-	 JT4yEHgxzp0c6SgETNBKhPMVE0v/RtNYmy/RLtWTjdIW3vmzNITydjYe0moVgsG9wwF8I
-	 6A2YkvicpNwNdihvuEk4t9XHBtRqfGJoJxMOhHamR5NHNS5MKgGM/UcP6lZUdxaM2ldsW
-	 +jTA7zSzW8V+47GESKsmdnfcF3FxT13kK9wdQAM+gSsiVbsNLkuu88H/9TCsOURa+Ag==
+	t=1796381106;
+	b=ru83bl4Qek7zvzP19HMb6GiF68wWvnbGnRCzyFY7D5EaedaPI2+T/t9Ut95MYPRfOPib
+	 YsEjs+qZwbb6pCJjnDW1M32DWhyzd4vcTy6au81+9G0yOMdtc9TFR0iMXlnKsd0zdOHI5
+	 AcydbfnONgB9ySrxo/+aKB1JkRCuC5h/ljUObF/RiCcoKOUUWdVXwTEVY7LEOPndcXo14
+	 03151p9EEUo6X9BEZ3zZmjX7LVPZ3PZ+Qkg9xYXAIoITtWxCd58H6gYioQPl3JNMucu7F
+	 X5h3tjq/uXnieMC6KIDEXvCVCJ8Ff8/nbDfKL2sTsRlHxLKNS3Q10HoD2K86hF1nY7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381106;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J7+ftGbqFvoftqvwVz89ztmViut1+OmuyLhlsQOLCis=;
-	b=YQ+So+rJi3MHXec2vsY49pg5sK4FQqqJnsH7bkEzr3bASPavQJs9EGxcyYcnhJhmM9ZY
-	 Z04Nm6xbpFfa7Uwoefv3LJKnQEz0/EkRmzVZK/tHvZWf6myNAqay0DPwpIkGG8b4OHvZm
-	 zUOrNvQ6kaBzny3LeMMs6HVT/5LEUycmuR8m6akQtt/Ch/U4ApC/oTJxag905zDBZ6ZWn
-	 3kjjVnCo3sgZfCHn1KfHxVsU8EU7M6WDZCLnHRsqf1p+1IhtxRqusjCfe8QyU9gz99XMJ
-	 Gr7hRy6tlw8B04f58EsryDLUlIm/VrNM+arawF1Ugoksx6Q8lskB/UHicnKcz12nuyA==
+	bh=zJTytAk4HOIjiOziYBdRDe/LdjO32Tq+TJSlwzhA0ks=;
+	b=Sw7VbosrhICfj/U10AOtUTKIhJnCqkcLsGDJxE+TCX8Zdu9cMyqBWA/7hoeRdnSIUoYZ
+	 9JOM79NeoaZKACnHxH7fOCCm4EnpyGFUYzW9ESjZMjvZ/JGBz/pxEQyiEY4EZRkeINcw/
+	 ROW8I/y3TrQR8SYUMWpGx9DA0H5OVEGIdtAtj589nQN7kQWj7z09aL6xeHZEK/PIqYWez
+	 EXhUEkexQtnIs5xPK87CdatrKO8d7M+nT4N5yjyR6xKUM8DKbEFHds2XWeL7dvf7RKatr
+	 PIH9CtJ92o7O2AMKB81EdWanLuBnC7nA4L1DeFHLGTsqaxInncPk9BkKx9SMrOWV6aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kSQthPVt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UgteabLR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18465606A680;
-	Fri,  4 Dec 2026 10:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686A6606A32F;
+	Fri,  4 Dec 2026 10:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kSQthPVt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB341F000C2;
-	Fri,  4 Dec 2026 10:45:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UgteabLR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD7A41F00934;
+	Fri,  4 Dec 2026 10:45:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381103;
-	bh=J7+ftGbqFvoftqvwVz89ztmViut1+OmuyLhlsQOLCis=;
+	s=korg; t=1796381106;
+	bh=zJTytAk4HOIjiOziYBdRDe/LdjO32Tq+TJSlwzhA0ks=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kSQthPVt0kZs6aqCxoisaP45JgEx8BbxTZ3qDa+llgqY9v4Vy2h8dqlW9l2k7YeXn
-	 q4W35gMX8DtdkWqKQ2eFW0k7Qfrda9dQRfjqkA7m9IEsny0YHECFbjaEKt9yiMQr7D
-	 lMEqdkiDPRcu0zlU/ITIQdvEb0UaNDwpv/yjje+I=
+	b=UgteabLRAhoMfFEsmvlI9ZgGcEcMN5Wflj8RvFf/NxLI5YDXWMqM4U7QsqnEin7Y2
+	 lVSjhcsM7xe32/iNZbH2/Al0j+kRKcmxbrIDYh+c4YqwEz2BRYwS0+IN1zJ5Xyo2tX
+	 G+i6LVgZB8GllikVamDmkWtxAJ06u9Y4/1Y07oSQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Joel Fernandes <jfern@kernel.org>
-Subject: [PATCH 7.3 559/742] rcu/nocb: Avoid unsequenced accesses to jiffies in show_rcu_nocb_state()
-Date: Fri,  4 Dec 2026 19:07:03 +0900
-Message-ID: <20261204100649.998211303@linuxfoundation.org>
+	Keith Lucas <keith.lucas@oracle.com>,
+	Abhijit Gangurde <abhijit.gangurde@amd.com>,
+	Leon Romanovsky <leon@kernel.org>
+Subject: [PATCH 7.3 560/742] RDMA/ionic: Use a linear QID space when udma_shift is zero
+Date: Fri,  4 Dec 2026 19:07:04 +0900
+Message-ID: <20261204100650.025231362@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,71 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Abhijit Gangurde <abhijit.gangurde@amd.com>
 
-commit c3f98ff6309a29979e1867bc3c9d4172755ca122 upstream.
+commit 687a1e161457b267963f8334fd143896515cec25 upstream.
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in show_rcu_nocb_state(),
-which can break the build with CONFIG_WERROR=y / W=e:
+Firmware reports udma_shift as the log2 of the number of queues in
+a queue group. A value of zero means the queues are not striped
+across two UDMAs, so the QID space is linear and the device has one UDMA.
 
-  In file included from kernel/rcu/tree.c:5123:
-  kernel/rcu/tree_nocb.h:1651:3: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-   1650 |                 jiffies - rdp->nocb_bypass_first,
-        |                 ~~~~~~~
-   1651 |                 jiffies - rdp->nocb_nobypass_last,
-        |                 ^
+The interleaved bitid/qid transform treats bit 0 as the UDMA selector
+when the group shift is zero. QID 1 then becomes bitid
+1 << half_qid_shift, and freeing that QID releases the wrong allocator
+index. Skip the transform and select one UDMA so QP and CQ allocation
+uses the QID directly.
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
-function call is indeterminately sequenced, meaning any side effects in
-the arguments are unsequenced.
-
-Add a local variable to hold the value of jiffies before the function
-call so that there are no unsequenced side effects, clearing up the
-warning.
-
-Cc: stable@vger.kernel.org
-Fixes: f7a81b12d6af ("rcu/nocb: Print no-CBs diagnostics when rcutorture writer unduly delayed")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2192
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Joel Fernandes <jfern@kernel.org>
-Signed-off-by: Joel Fernandes <jfern@kernel.org>
+Fixes: e8521822c733 ("RDMA/ionic: Register device ops for control path")
+Reported-by: Keith Lucas <keith.lucas@oracle.com>
+Link: https://lore.kernel.org/r/20261021161651.4020222-1-haakon.bugge@oracle.com
+Cc: stable@vger.kernel.org # 6.18
+Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+Link: https://patch.msgid.link/20261030082402.841751-1-abhijit.gangurde@amd.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/rcu/tree_nocb.h |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/ionic/ionic_lif_cfg.c |    2 +-
+ drivers/infiniband/hw/ionic/ionic_res.h     |   23 ++++++++++++++++-------
+ 2 files changed, 17 insertions(+), 8 deletions(-)
 
---- a/kernel/rcu/tree_nocb.h
-+++ b/kernel/rcu/tree_nocb.h
-@@ -1618,6 +1618,7 @@ static void show_rcu_nocb_state(struct r
- 	struct rcu_segcblist *rsclp = &rdp->cblist;
- 	bool waslocked;
- 	bool wassleep;
-+	unsigned long j;
+--- a/drivers/infiniband/hw/ionic/ionic_lif_cfg.c
++++ b/drivers/infiniband/hw/ionic/ionic_lif_cfg.c
+@@ -83,7 +83,7 @@ void ionic_fill_lif_cfg(struct ionic_lif
+ 	cfg->cq_qtype = ident->rdma.cq_qtype.qtype;
+ 	cfg->eq_qtype = ident->rdma.eq_qtype.qtype;
+ 	cfg->udma_qgrp_shift = ident->rdma.udma_shift;
+-	cfg->udma_count = 2;
++	cfg->udma_count = cfg->udma_qgrp_shift ? 2 : 1;
  
- 	if (rdp->nocb_gp_rdp == rdp)
- 		show_rcu_nocb_gp_state(rdp);
-@@ -1639,6 +1640,7 @@ static void show_rcu_nocb_state(struct r
- 		rsclp->gp_seq[RCU_NEXT_READY_TAIL].exp);
- 	sprintf(bufn, "%ld", rsclp->seglen[RCU_NEXT_TAIL]);
- 	sprintf(bufb, "%ld", rcu_cblist_n_cbs(&rdp->nocb_bypass));
-+	j = jiffies;
- 	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%s%c%s%c%s%c%s%c%s q%ld %c CPU %d%s\n",
- 		rdp->cpu, rdp->nocb_gp_rdp->cpu,
- 		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
-@@ -1647,8 +1649,8 @@ static void show_rcu_nocb_state(struct r
- 		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
- 		"sS"[!!rdp->nocb_cb_sleep],
- 		".W"[swait_active(&rdp->nocb_cb_wq)],
--		jiffies - rdp->nocb_bypass_first,
--		jiffies - rdp->nocb_nobypass_last,
-+		j - rdp->nocb_bypass_first,
-+		j - rdp->nocb_nobypass_last,
- 		rdp->nocb_nobypass_count,
- 		".D"[rcu_segcblist_ready_cbs(rsclp)],
- 		rcu_segcblist_segempty(rsclp, RCU_DONE_TAIL) ? "" : bufd,
+ 	cfg->max_stride = ident->rdma.max_stride;
+ 	cfg->expdb_mask = ionic_get_expdb(lif);
+--- a/drivers/infiniband/hw/ionic/ionic_res.h
++++ b/drivers/infiniband/hw/ionic/ionic_res.h
+@@ -125,10 +125,14 @@ static inline void ionic_resid_put(struc
+ static inline u32 ionic_bitid_to_qid(u32 bitid, u8 qgrp_shift,
+ 				     u8 half_qid_shift)
+ {
+-	u32 udma_bit =
+-		(bitid & BIT(half_qid_shift)) >> (half_qid_shift - qgrp_shift);
+-	u32 grp_bits = (bitid & GENMASK(half_qid_shift - 1, qgrp_shift)) << 1;
+-	u32 idx_bits = bitid & (BIT(qgrp_shift) - 1);
++	u32 udma_bit, grp_bits, idx_bits;
++
++	if (!qgrp_shift)
++		return bitid;
++
++	udma_bit = (bitid & BIT(half_qid_shift)) >> (half_qid_shift - qgrp_shift);
++	grp_bits = (bitid & GENMASK(half_qid_shift - 1, qgrp_shift)) << 1;
++	idx_bits = bitid & (BIT(qgrp_shift) - 1);
+ 
+ 	return grp_bits | udma_bit | idx_bits;
+ }
+@@ -145,9 +149,14 @@ static inline u32 ionic_bitid_to_qid(u32
+  */
+ static inline u32 ionic_qid_to_bitid(u32 qid, u8 qgrp_shift, u8 half_qid_shift)
+ {
+-	u32 udma_bit = (qid & BIT(qgrp_shift)) << (half_qid_shift - qgrp_shift);
+-	u32 grp_bits = (qid & GENMASK(half_qid_shift, qgrp_shift + 1)) >> 1;
+-	u32 idx_bits = qid & (BIT(qgrp_shift) - 1);
++	u32 udma_bit, grp_bits, idx_bits;
++
++	if (!qgrp_shift)
++		return qid;
++
++	udma_bit = (qid & BIT(qgrp_shift)) << (half_qid_shift - qgrp_shift);
++	grp_bits = (qid & GENMASK(half_qid_shift, qgrp_shift + 1)) >> 1;
++	idx_bits = qid & (BIT(qgrp_shift) - 1);
+ 
+ 	return udma_bit | grp_bits | idx_bits;
+ }
 
 
