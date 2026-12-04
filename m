@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386129;
-	b=ym906qejyvGg8ekp+jB5EEAtsY4vUYmk34qAgbcxYyP3Uflqa+/8q66/aafgpLd19fC1
-	 Kd9HeC2W9SxZ0sGmisbG1SvtQ+89gE/WVjMNUXKEpEa91U1naRggGoI1JBHlA0xvDeW9C
-	 DEJrFpNzH47VKn+SJUXdnu1qZpnHIQZz0+K7stSnQcyYNqiqfHIPyI3JB+gHzH/OJjPyk
-	 WIN+e9bIOWdeEDWVcFJC9/G+Mripz0PTvNmlpQN62vOmL3Y3NLwiYW2gPkZqGbAI3sLmu
-	 ySIc7AXMnR6T7oSwHiqpbw5LLWE6my0AGIykF9Dbrt4RRnMqgm731QIJoc5wsJpgtJA==
+	t=1796386131;
+	b=MZbOSl0BN6nU8LGAUnlEUxkXFY+TaC2XWIcLIDtOEoGgjkvRdvxd2vv5vtRIiTlmS67R
+	 3o7HKX0ZRfMLGHByEhHyLnCmiz1gHzsMO8YdsosQSnC1Q1IcmPKsVEKUODP9yt9dm61vb
+	 OvZJ9U8o467/8Jqc7gSKheeqe2olTsSNr/j88dqg3pP3LM7m3z6y6b5en18iaTgIphYVr
+	 U314xr1RJF6PC8ridFlDNy3b7Cr97ayO3RNH4rvannYEq0l+86caErf+FesW03OXt1QZo
+	 iB/wnxV6wTyzEq7mm1uGQSyJMMPs7KqTLVdKIA/nriapvXysjt1fcI1IsnuUsDZFcqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=avJYiB94vQKMYAwwq+/3ZeRkcGZsCGChud5e4E8L3zQ=;
-	b=NzkEhOh/BPUQLhK2N5YFuCE0rAojP+UFPRrUX3vUhyDQeO/2hLmCUOAj2Q2rMfqJpPEi
-	 uWI5HhJM8UFyB6XeSnZtqXgRowMlGXzcTV03rL8RpUXki4AKuhgOAltri3WrlC+N3wwpp
-	 +sgiQBq9oeolDwoL3BwcKnyeh9nW2zdz+2vI7evnOqL1mTXAZXSinHOnK4DHQD6nfyGn2
-	 bi049R39pVDugyo/wJJ5+EtL+St6UOkedRPklU8Ilz2Ijf+1ytaRnBTJjINgESadTP5Yp
-	 q+4ES1loqqw4Q+btQgPpMtAHh0zYGIafRVbq0P2ZX6QZo6goyiXWbyc0hGYyFp0vKpg==
+	bh=VBNTWvC8d8QEk327OL4H+lDnHzCK2QWQNvg2/YBpxtE=;
+	b=L8IDSd40GH3i8YR5GlPWbl2C/xRS/9O9MWKlnA9XKAPCYmdYYSZ6ho5y3N8CYgnk+OhR
+	 44Lzrj2SfscR2IYusgruyPaDtrP+SDxw+VQ22kOUGKnIi1L6maXUaAKpcChUbZUcVW0RO
+	 Tee+JvtLcHGLKG3w08j8ggB60Xc5Rukiw2Egwllb+CLLjTEcc/UV0EtAzb3Yc4JuI0Mmj
+	 wUl73FX3mHQjqoxLH/aO65Kx9gnxkxN+sXEFBTEVqbxyReD7YcvF4Psz5uZe/6AJfXpIp
+	 7LaVruPN6gHeUC41dUM36qFj6pBM8BbCXu7+Do5gJnKHARKzgt4HshyYWc8vNNrJe6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pQylxp1h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zyAvYbiw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C44606A322;
-	Fri,  4 Dec 2026 12:08:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42815606A322;
+	Fri,  4 Dec 2026 12:08:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pQylxp1h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F751F00933;
-	Fri,  4 Dec 2026 12:08:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zyAvYbiw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6281F00931;
+	Fri,  4 Dec 2026 12:08:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386128;
-	bh=avJYiB94vQKMYAwwq+/3ZeRkcGZsCGChud5e4E8L3zQ=;
+	s=korg; t=1796386131;
+	bh=VBNTWvC8d8QEk327OL4H+lDnHzCK2QWQNvg2/YBpxtE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pQylxp1h2JdKPwQ/0GsUc27gB0Hkg3O9hwR0vkbRAFpwfQed6cPy6/l1eVZiTbJxQ
-	 GsoAs6J8M4wen+uS0yb60jC9lPg0wBTPsslw6o+kymIpPuqRM8oykNxflOP1MJdJ3X
-	 /A/UG8ZhpxRIcICvNiAg0cyi/9gp1XrbxzRFtHIY=
+	b=zyAvYbiwnOZcTc6ZF402Ey+LFtg5oY2qu0xgcGNIIsUe9dn2OTWUPux/D05iPP7oc
+	 lelsiuL55Mhz+hIrFK/rc+qYx7bKgf8aBLKYdEaPkz57sQ7dZfLKnvZMBwgGBMWp+/
+	 L37EEqQi7s/UUvZQknbIsCx8er3JBE47azwetJ18=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0838/1167] iio: inv_sensors: better timestamp alignment when using watermark
-Date: Fri,  4 Dec 2026 19:04:25 +0900
-Message-ID: <20261204100723.951246984@linuxfoundation.org>
+Subject: [PATCH 6.6 0839/1167] iio: inv_sensors: improve period measurement by using a longer delay
+Date: Fri,  4 Dec 2026 19:04:26 +0900
+Message-ID: <20261204100723.975490797@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,116 +70,115 @@ Content-Transfer-Encoding: 8bit
 
 From: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 
-[ Upstream commit 8f4b627656fa1767d8337a95849fe7c895b6f68a ]
+[ Upstream commit 82bd09ce4fd3b15680735eaeafe2e688901e3b00 ]
 
-Current interrupt timestamp alignment only changes the final timestamp.
-When the watermark is in use, we have a batch of samples for each
-interrupt. The current code doesn't manage to align the timestamp
-because the jitter is too high.
+Period measurement can be difficult when using high sampling
+frequency where the jitter criteria is hard to meet because of the
+system jitter.
 
-Instead modify the estimated inter interrupt period and use that to
-adjust the timestamp alignment over the batch in a linear fashion.
+This new version is using the delta time between 2 distant interrupts
+to measure an interval of at least 20ms. 20ms is a good compromise
+between the mitigation of system jitter and the delay to update
+period. This way we decorrelate the period measurement from the
+interrupt timestamps syncing using only the 2 last interrupts.
 
 Signed-off-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Stable-dep-of: 3785dffc7c68 ("iio: inv_sensors: prevent timestamps going back in time in transitions")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../inv_sensors/inv_sensors_timestamp.c       | 51 +++++++------------
- 1 file changed, 19 insertions(+), 32 deletions(-)
+ .../inv_sensors/inv_sensors_timestamp.c       | 26 ++++++++++++++++---
+ .../linux/iio/common/inv_sensors_timestamp.h  |  6 +++++
+ 2 files changed, 29 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-index 2fdb4cea8a54f..88ad439ac14c6 100644
+index 88ad439ac14c6..aacc56d1a2c77 100644
 --- a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
 +++ b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-@@ -10,9 +10,7 @@
- 
- #include <linux/iio/common/inv_sensors_timestamp.h>
- 
--/* compute jitter, min and max following jitter in per mille */
--#define INV_SENSORS_TIMESTAMP_JITTER(_val, _jitter)		\
--	(div_s64((_val) * (_jitter), 1000))
-+/* compute min and max following jitter in per mille */
- #define INV_SENSORS_TIMESTAMP_MIN(_val, _jitter)		\
- 	(((_val) * (1000 - (_jitter))) / 1000)
+@@ -16,6 +16,9 @@
  #define INV_SENSORS_TIMESTAMP_MAX(_val, _jitter)		\
-@@ -102,34 +100,22 @@ static bool inv_update_chip_period(struct inv_sensors_timestamp *ts,
- 	/* update chip internal period estimation */
- 	new_chip_period = period / ts->mult;
- 	inv_update_acc(&ts->chip_period, new_chip_period);
--	ts->period = ts->mult * ts->chip_period.val;
+ 	(((_val) * (1000 + (_jitter))) / 1000)
  
- 	return true;
- }
- 
--static void inv_align_timestamp_it(struct inv_sensors_timestamp *ts)
-+static u32 inv_align_timestamp_it(struct inv_sensors_timestamp *ts,
-+				  unsigned int sample_nb)
- {
- 	const s64 period_min = (s64)ts->min_period * ts->mult;
- 	const s64 period_max = (s64)ts->max_period * ts->mult;
--	s64 add_max, sub_max;
--	s64 delta, jitter;
--	s64 adjust;
--
--	/* delta time between last sample and last interrupt */
--	delta = ts->it.lo - ts->timestamp;
--
--	/* adjust timestamp while respecting jitter */
--	add_max = period_max - (s64)ts->period;
--	sub_max = period_min - (s64)ts->period;
--	jitter = INV_SENSORS_TIMESTAMP_JITTER((s64)ts->period, ts->chip.jitter);
--	if (delta > jitter)
--		adjust = add_max;
--	else if (delta < -jitter)
--		adjust = sub_max;
--	else
--		adjust = 0;
-+	s64 new_period;
++/* minimum timestamp delta between 2 interrupts for measuring period (20ms) */
++#define INV_SENSORS_MIN_IT_DELTA	(20 * NSEC_PER_MSEC)
 +
-+	/* compute new period aligning last timestamp with interrupt timestamp */
-+	new_period = div_s64(ts->it.up - ts->timestamp, sample_nb);
+ /* Add a new value inside an accumulator and update the estimate value */
+ static void inv_update_acc(struct inv_sensors_timestamp_acc *acc, u32 val)
+ {
+@@ -122,7 +125,7 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+ 				     size_t sample_nb, s64 timestamp)
+ {
+ 	struct inv_sensors_timestamp_interval *it;
+-	s64 delta, interval;
++	s64 delta, delta_threshold, interval;
+ 	u32 period;
+ 	bool valid = false;
  
--	ts->timestamp += adjust;
-+	/* ensure that period never overflows the jitter */
-+	return clamp(new_period, period_min, period_max);
- }
+@@ -136,15 +139,32 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+ 		ts->timestamp = timestamp - interval;
+ 	}
  
- void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
-@@ -143,6 +129,13 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
- 	if (sample_nb == 0)
- 		return;
- 
-+	/* no previous data, compute theoretical value from interrupt */
-+	if (ts->timestamp == 0) {
-+		/* elapsed time: sensor period * sensor samples number */
-+		interval = (s64)ts->period * (s64)sample_nb;
-+		ts->timestamp = timestamp - interval;
++	/* update delta timestamps and estimated period */
++	it = &ts->delta;
++	ts->delta_counter += sample_nb;
++	delta = timestamp - it->up;
++	delta_threshold = INV_SENSORS_TIMESTAMP_MIN(INV_SENSORS_MIN_IT_DELTA, ts->chip.jitter);
++	if (delta >= delta_threshold) {
++		it->lo = it->up;
++		it->up = timestamp;
++		if (it->lo != 0) {
++			/* compute period: delta time divided by number of samples */
++			delta = it->up - it->lo;
++			period = div_s64(delta, ts->delta_counter);
++			inv_update_chip_period(ts, period);
++		}
++		ts->delta_counter = 0;
 +	}
 +
  	/* update interrupt timestamp and compute chip and sensor periods */
  	it = &ts->it;
  	it->lo = it->up;
-@@ -154,17 +147,11 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
- 		valid = inv_update_chip_period(ts, period);
+ 	it->up = timestamp;
+ 	delta = it->up - it->lo;
+ 	if (it->lo != 0) {
+-		/* compute period: delta time divided by number of samples */
++		/* compute period and check validity */
+ 		period = div_s64(delta, sample_nb);
+-		valid = inv_update_chip_period(ts, period);
++		valid = inv_validate_period(ts, period);
  	}
  
--	/* no previous data, compute theoretical value from interrupt */
--	if (ts->timestamp == 0) {
--		/* elapsed time: sensor period * sensor samples number */
--		interval = (s64)ts->period * (s64)sample_nb;
--		ts->timestamp = it->up - interval;
--		return;
--	}
--
  	/* if interrupt interval is valid, sync with interrupt timestamp */
- 	if (valid)
--		inv_align_timestamp_it(ts);
-+		ts->period = inv_align_timestamp_it(ts, sample_nb);
-+	else
-+		ts->period = ts->mult * ts->chip_period.val;
+diff --git a/include/linux/iio/common/inv_sensors_timestamp.h b/include/linux/iio/common/inv_sensors_timestamp.h
+index e4e720e6f4b72..4f08204ede3b4 100644
+--- a/include/linux/iio/common/inv_sensors_timestamp.h
++++ b/include/linux/iio/common/inv_sensors_timestamp.h
+@@ -46,6 +46,8 @@ struct inv_sensors_timestamp_acc {
+  * @min_period:		minimal acceptable clock period
+  * @max_period:		maximal acceptable clock period
+  * @it:			interrupts interval timestamps
++ * @delta:		interval timestamps between several interrupts
++ * @delta_counter:	number of data samples in the delta interval
+  * @timestamp:		store last timestamp for computing next data timestamp
+  * @mult:		current internal period multiplier
+  * @new_mult:		new set internal period multiplier (not yet effective)
+@@ -57,6 +59,8 @@ struct inv_sensors_timestamp {
+ 	u32 min_period;
+ 	u32 max_period;
+ 	struct inv_sensors_timestamp_interval it;
++	struct inv_sensors_timestamp_interval delta;
++	u32 delta_counter;
+ 	s64 timestamp;
+ 	u32 mult;
+ 	u32 new_mult;
+@@ -88,6 +92,8 @@ static inline void inv_sensors_timestamp_reset(struct inv_sensors_timestamp *ts)
+ 	const struct inv_sensors_timestamp_interval interval_init = {0LL, 0LL};
+ 
+ 	ts->it = interval_init;
++	ts->delta = interval_init;
++	ts->delta_counter = 0;
+ 	ts->timestamp = 0;
  }
- EXPORT_SYMBOL_NS_GPL(inv_sensors_timestamp_interrupt, IIO_INV_SENSORS_TIMESTAMP);
  
 -- 
 2.53.0
