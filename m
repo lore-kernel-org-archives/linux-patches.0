@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380132;
-	b=1jySSDthkUOmoCOHMcKrKnLYeCns0J5iCTUMEqrMM73m1uc8M6maoN3p/wJcnlU3hJj3
-	 RSBp3RXVBLLIXqR5wrCtph4DrPtvIYkJCVF4wybq4eFN2gaaQUAwgorchDIuM/hBeZQop
-	 /IVDTWwIv7bGrU09VZshPjBw6nV7+jWAWZMjT4i9Sd+xWZlkVpIgmFf8uxT0GKF1B5bOx
-	 +Qo9aVjkY05NpT1a9LoY5Bgt98VX/XpkFAwjxqzxhePmu0IDE8HhgU89DjNgp1cJgXZSY
-	 lmds5Tt8uLa9W79h8PbGpveATInQ71TOFXPJnMiZVuEZPwxJ+0eac/MeKFfqaM3wj5A==
+	t=1796380134;
+	b=SeuhDwVA3Otier4iWrK+0J9k/PvBkah1x/Rz2N2PJ2M1TRXTjxqqn/APdfs20/oo+VAa
+	 06IljfmDfcf0jNjGHCQEbJIym7t5Ib6Ms3CIsGPWmrtQ/VexAPf6kQayd5i8z8VUUrVa5
+	 oZDclroB5a4euuYhastvQm7gxinN0rbZ6ZIpIriNkNsk1k8BI3KHz5VX/iUnSRZkygZVD
+	 U6kPrQLZxbHnp97Cs9uZddhyzpOUl+WN5PovX2GeXz2nohmInaw/t/B80+anw97yEbFsc
+	 AnrW67XZzRfRn23n/vkJb4bY/WuEffSZBUuo0rpo0VS4fsQAxaJYl3eLJflkZ/202qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380134;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eiG5Q7IfkkZ8hYj5CDzNqzJRtFHmMzd0CfjBxFtL900=;
-	b=nvq3nrZFyXVBMHu6gVUYwgDnz4hdTYJolK243cexyLxaZCpyNU/dqgE2u5yivl7sOAbc
-	 gFyHXdvttuXK4XC4tDbmZrBp5nsGuj28C4V/kzNEvJMRPbbl3sU3SKAB1DkLcRWUzEoWg
-	 HC5TFhPO2nvvDm5PeoJ4f6F/7ht8iYL7g0ttQEGGmhWEuQelVgF6SftKB73l46OKYnUkk
-	 ofYk76rjhC6a/54Y1z0OYzTYGEvBV31JdgesnNzR1fQPkzvhfIiRRCDg8rsLid1XgD608
-	 +nO3VPHiGW+rKB+CFYGSNSXpfZ6nJNQPAO+84RuuaTtEz2UVrCQSQZ3flzlHldmTHsQ==
+	bh=uEtV8V7K6N/WEZrFMeDgjsn8TNfl9MG3ipcrwkYYSog=;
+	b=KXDnxz1Bk2ns+VYaGFfFodYEUvXffwOcER56AnU/xnfQyKC4mD4892Q/mOLZdeqmUowg
+	 GsJubeEuNF3N0L769hcMzV+GnXesbKIeYIBr6uNgfYRQr51kWF+gFtyqvF24cwE1SQYO1
+	 NVTa/FtJQMGfKEODeWzFzluDQ12AyT9Z7xWOwY6m2K0YG4Ths6WltX6GLNTHJqSwfDAFn
+	 TYAlUncR43hVCmFoiS3jcHhb684CwGH/MajyD9yISzr8W6kcr7qYGXSFVdBszEkBI5e78
+	 7GweZyVj+qtpmjKrx6IOdhXOy/fZTcRoZtcnVMhuUoNDD6LDqSMMvFnDCvT8FuAb0VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YrpY6F8c;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeVo7X9a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F40B606A33A;
-	Fri,  4 Dec 2026 10:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8D3606A32D;
+	Fri,  4 Dec 2026 10:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YrpY6F8c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75D91F00931;
-	Fri,  4 Dec 2026 10:28:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeVo7X9a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DB51F000C2;
+	Fri,  4 Dec 2026 10:28:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380132;
-	bh=eiG5Q7IfkkZ8hYj5CDzNqzJRtFHmMzd0CfjBxFtL900=;
+	s=korg; t=1796380134;
+	bh=uEtV8V7K6N/WEZrFMeDgjsn8TNfl9MG3ipcrwkYYSog=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YrpY6F8cqQCDyG1xtwEd6irAYElPkL1Q4gIhm3lnRTCVsgg3+EREiev5m3qGdO7EZ
-	 5ZGAHUiSjfYejYhs4ibdFCPQQJ715QQNd8hvp16CguGYDuJuWycAtHUcPgfM6dcIk+
-	 tN1nv64jt6DDJ4IQyX2iXGyjuT/AbzHDVjGqOw+M=
+	b=LeVo7X9acD8BBshB64opkwIrPuow/07/IgBg7JWJyA+v6l1Vc34jbCI8fHOPc/lGa
+	 WlAKu4DjR7vybYbAHqHkMnbLwVqy1HzV0BEGTy6kj5YKtEWwqMr6vp+ANtc8PYbEO0
+	 U6BRQbaOcmJb76bktU964mJgdkXLCf+t9HbEO6V8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Semyon Maryasin <simeon@maryasin.name>,
-	Joshua Crofts <crofts@kernel.org>,
-	Zhang Lixu <lixu.zhang@intel.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Jiri Kosina <jkosina@suse.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 133/742] HID: sensor: custom: Disable sensor before hub close on removal
-Date: Fri,  4 Dec 2026 18:59:57 +0900
-Message-ID: <20261204100638.663693596@linuxfoundation.org>
+Subject: [PATCH 7.3 142/742] net: bcm4908_enet: unmap the buffer of a dropped RX frame
+Date: Fri,  4 Dec 2026 19:00:06 +0900
+Message-ID: <20261204100638.897128260@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -72,46 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit 6e66d69837cf07a00cbcdeb6198e08332b422b6c ]
+[ Upstream commit 1b48d619448c8425bd907722784f08e4e8fa4c5b ]
 
-When removing an enabled sensor, set its power and reporting states to
-off before closing the hub. Keep the field descriptors alive until the
-state update has completed, and release the hub's open reference.
+When poll_rx() drops a frame (too short, or not in a single buffer),
+it frees the buffer without unmapping it first, so the memory goes
+back to the page allocator while still mapped for the device. Unmap it
+as the path for good frames does.
 
-Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
-Reported-by: Semyon Maryasin <simeon@maryasin.name>
-Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
-Tested-by: Semyon Maryasin <simeon@maryasin.name>
-Tested-by: Zhang Lixu <lixu.zhang@intel.com>
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Found by reading the code.
+
+Fixes: 4dc7f09b8bec ("net: broadcom: bcm4908_enet: fix RX path possible mem leak")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-5-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-custom.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
-index 72e5639cb1d9a..8375697b459da 100644
---- a/drivers/hid/hid-sensor-custom.c
-+++ b/drivers/hid/hid-sensor-custom.c
-@@ -1053,6 +1053,13 @@ static void hid_sensor_custom_remove(struct platform_device *pdev)
- 	/* Remove enable_sensor first as it uses fields via power_state/report_state. */
- 	sysfs_remove_group(&sensor_inst->pdev->dev.kobj,
- 			   &enable_sensor_attr_group);
-+	mutex_lock(&sensor_inst->mutex);
-+	if (sensor_inst->enable) {
-+		set_power_report_state(sensor_inst, false);
-+		sensor_hub_device_close(hsdev);
-+		sensor_inst->enable = false;
-+	}
-+	mutex_unlock(&sensor_inst->mutex);
- 	hid_sensor_custom_remove_attributes(sensor_inst);
- 	sensor_hub_remove_callback(hsdev, hsdev->usage);
- }
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index bb42b6ecde16a..03de65d9bbfd6 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -661,6 +661,8 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
+ 
+ 		if (len < ETH_ZLEN ||
+ 		    (ctl & (DMA_CTL_STATUS_SOP | DMA_CTL_STATUS_EOP)) != (DMA_CTL_STATUS_SOP | DMA_CTL_STATUS_EOP)) {
++			dma_unmap_single(dev, slot.dma_addr,
++					 ENET_RX_BUF_DMA_SIZE, DMA_FROM_DEVICE);
+ 			skb_free_frag(slot.buf);
+ 			enet->netdev->stats.rx_dropped++;
+ 			break;
 -- 
 2.53.0
 
