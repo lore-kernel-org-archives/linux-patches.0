@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380607;
-	b=cauejlUjP5yAx2cp4aENWbC+VBer6Wq2wY9g12zvMceGGlPzSEZlTacXZYCnpIe3mzJ6
-	 5VL/4ZEoJM6VmTEfY9YYw8KClCAwn+UH7GuAAndkt4NT3aOdetzXEYcG8+40NBUXS33r+
-	 iAKY2vZnhvs+DemXbGUJdkOl2plbR4xOJRPm0pepdM23mzPNdLizbFSwtJF4dCYI4CF83
-	 fkGrd+o3AHqLJA8MDeb5/RHtL5+q3Dhp/vLXDbp3qDYIKYZeuNs5RhI3Vq5kTXwGAdayC
-	 XurtxOIjZJLSDyFfyjBlHPFJZNsyclsFVADVzUhmXdheK7g8zgTrZH7lWEM8T2lq9GQ==
+	t=1796380609;
+	b=WyVvZKw49d7alD1H7sZ6OnKNFv7OpG81mPNlw6WvTLIK7QPUCsUGrXS2lt+7aoR2xBcL
+	 uo5lIegSK6xahJFqgyv6wWSOiJlvdKo0gCpXNsVlenIofEvPBtflHvOS2vHli0Ymo/zO7
+	 vsgaFVcjf0oEMsP85ZJProShOt7ffz/7zRY2OaFBoDgnj9Xjwf1YMz9MrC3I6dqcNNvPY
+	 wyAGqFG6+jvneZUuC5+K221pWf9c2ig/8uXPzYpaUPkXo4t8auLZmlKefFLmjbLDvvrue
+	 HHco2x6SJhQT3kw/pttlFEf3AOhUeJ9rBpslKEZvmdl4JGIsy10Tv0oIe32sjJX6XIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=z5HBseS0jfp6/0HMEg7xQGctp0j2IKS+KVqczwmff2E=;
-	b=xVA3gjl0ANwolO3EvXJrt+dc9AUahsHfTvQlBAQkXJelKPA9dDegJwEmStL+bNuLaEHx
-	 vhDed1CnvABhZ4D4H7O1wjz3y8dk0plzzMKH6MPWXFtGXCj30tQEIeWeR2oZJnkJJE+BM
-	 ZMgNfSlZKs3SePFESH+mmHJNb6Ct7mkY3/2leU/1oxAmatNGGM7aoGFnCoNcf0NfbsAFl
-	 GE8IuBstMAEXKjoglIqHDbTUgDfdGjLPFXQcpjpij/CucsGa+bqsa6lRVh/h5qSPM2laI
-	 i3mmrFWM+VbMXK4MFIEdi/YwT3otsaSPw/ZRsNunBLHneFI6LBE4KMFrG4Whw2o2E9A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SFTAIg/TCDRkUDfT5dgI8ACsn3HtN+X5Hers2dxvN2Q=;
+	b=TSj5v/8N19fXBt1N6UzQouz2iupbnh84DBMC1UOQQojuEhKPVzzNqyCHBz6HtjuajHbk
+	 Yytk7+96Vev4yNE4V68gLyB5X6NMDfZ3BjuOr1aNchJee7Li5kpD+hS5dYYPBqqCkMugm
+	 2ZM2zn7IKaNWiVy3TNzOK4S2E05sB9X4k3JlpMfmk1yRlduJm/csSgyUTb/MeUhqvVIxd
+	 GpuRSGSvnqZk5kEkzakwx0MH3HWtPU9LgBO0DxKp12gP1SAYpF/1jowFXZ4fcS6FQBMUc
+	 jhEvdwMYLCivKklpsRwvfz6mTfKydctZ9I3cBdg2o42aV6oNMJNFIK0fty+xDi3LCcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jsgvoA4j;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vjoj7ebi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30232606A681;
-	Fri,  4 Dec 2026 10:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C465606A682;
+	Fri,  4 Dec 2026 10:36:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jsgvoA4j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A71E1F0092C;
-	Fri,  4 Dec 2026 10:36:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vjoj7ebi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE7A1F000C2;
+	Fri,  4 Dec 2026 10:36:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380607;
-	bh=z5HBseS0jfp6/0HMEg7xQGctp0j2IKS+KVqczwmff2E=;
+	s=korg; t=1796380609;
+	bh=SFTAIg/TCDRkUDfT5dgI8ACsn3HtN+X5Hers2dxvN2Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jsgvoA4jKAlGGmaooazHjpp3rJKFVTaB7kOJNtcGrEd0pUKDN0xJezOu72BCt6yk+
-	 56seL9RK3WY/scSmR7cuvoVzKs7YDfrjaRX9e/RYyr/a478wqMiysEZae01uM70FLs
-	 WUIjzqwHU3F8BWT9U2eVeyn17LYF97Kt5kxR3Y+o=
+	b=vjoj7ebi74afHaH3uF59mTibwzGUvs1w+i1nia27Lp+r7vygb1myPkoxZlGbX0Qkk
+	 tdBT/LXOSKxB7M3AVcrOWPoqvubeTQlkY7DP3I2Uf1mSG03dePbKQ4tF8egEBX2E8O
+	 GNKoPjcgWIJtnGk18/K71agxDb7OBboq9ZGXEG9s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 7.3 346/742] drm/i915/psr: Clear CFF state on flip flush
-Date: Fri,  4 Dec 2026 19:03:30 +0900
-Message-ID: <20261204100644.252592017@linuxfoundation.org>
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 311/742] tg3: Skip management FW version when APE firmware is not ready
+Date: Fri,  4 Dec 2026 19:02:55 +0900
+Message-ID: <20261204100643.291195352@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,87 +63,89 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jouni Högander <jouni.hogander@intel.com>
+From: Pavan Chebbi <pavan.chebbi@broadcom.com>
 
-commit 9bf9ced37e60a6c947a481385cd9ed919f14cf36 upstream.
+[ Upstream commit 70e57e1255e06fd7a22d45dd2bf854200fcbd575 ]
 
-An ORIGIN_FLIP flush can clear the last busy frontbuffer bits without
-running _psr_flush_handle(), leaving the CFF state flag set.
+When the APE firmware is not present or not ready, for example when
+the NCSI component is missing in the NVRAM, tg3_read_fw_ver() still
+calls tg3_read_dash_ver() after tg3_probe_ncsi().  The signature and
+ready checks that tg3_read_dash_ver() used to make were moved into
+tg3_probe_ncsi(), which only sets the NCSI flag and does not stop the
+caller.  The driver then reads the APE firmware version register, which
+holds no valid data in this state, and ethtool -i shows an invalid
+"DASH" string with a garbage version.
 
-Clear CFF state when no frontbuffer bits remain busy, and queue PSR
-work only when inactive and not paused.
+Make tg3_probe_ncsi() return whether valid, ready APE firmware was
+found, and read the version only in that case.  Otherwise just report
+the bootcode version.
 
-Fixes: 805f04d42a6b ("drm/i915/display/psr: Use continuos full frame to handle frontbuffer invalidations")
-Cc: <stable@vger.kernel.org> # v5.19+
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261102100051.272137-4-jouni.hogander@intel.com
-(cherry picked from commit 233e3453eb705c0434f6f8467f211f0250c5832b)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+This was seen by a user on BCM5719/BCM5720 with no NCSI component in
+the NVRAM.  With this change, ethtool -i displays only the bootcode
+version.
+
+Fixes: 165f4d1cb3d7 ("tg3: Fix the setting of the APE_HAS_NCSI flag")
+Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261118105408.1076095-3-pavan.chebbi@broadcom.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_psr.c |   29 +++++++++++++++--------------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+ drivers/net/ethernet/broadcom/tg3.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -3648,12 +3648,6 @@ static void _psr_flush_handle(struct int
- 		intel_psr_exit(intel_dp);
- 	} else if (intel_dp->psr.psr2_sel_fetch_enabled) {
- 		/* Selective fetch prior LNL */
--		if (intel_dp->psr.psr2_sel_fetch_cff_enabled) {
--			/* can we turn CFF off? */
--			if (intel_dp->psr.busy_frontbuffer_bits == 0)
--				intel_dp->psr.psr2_sel_fetch_cff_enabled = false;
--		}
--
- 		/*
- 		 * Still keep cff bit enabled as we don't have proper SU
- 		 * configuration in case update is sent for any reason after
-@@ -3710,13 +3704,8 @@ void intel_psr_flush(struct intel_displa
- 
- 		intel_dp->psr.busy_frontbuffer_bits &= ~pipe_frontbuffer_bits;
- 
--		/*
--		 * If the PSR is paused by an explicit intel_psr_paused() call,
--		 * we have to ensure that the PSR is not activated until
--		 * intel_psr_resume() is called.
--		 */
- 		if (intel_dp->psr.pause_counter)
--			goto unlock;
-+			goto rearm;
- 
- 		if (origin == ORIGIN_FLIP || origin == ORIGIN_CURSOR_UPDATE)
- 			psr2_dc3co_flush_locked(intel_dp, frontbuffer_bits);
-@@ -3728,8 +3717,20 @@ void intel_psr_flush(struct intel_displa
- 		_psr_flush_handle(intel_dp);
- 
- rearm:
--		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
--			queue_work(display->wq.unordered, &intel_dp->psr.work);
-+		if (!intel_dp->psr.busy_frontbuffer_bits) {
-+			if (intel_dp->psr.psr2_sel_fetch_cff_enabled)
-+				intel_dp->psr.psr2_sel_fetch_cff_enabled = false;
-+
-+			/*
-+			 * If the PSR is paused by an explicit
-+			 * intel_psr_paused() call, we have to ensure that the
-+			 * PSR is not activated until intel_psr_resume() is
-+			 * called.
-+			 */
-+			if (!intel_dp->psr.active && !intel_dp->psr.pause_counter)
-+				queue_work(display->wq.unordered, &intel_dp->psr.work);
-+		}
-+
- unlock:
- 		mutex_unlock(&intel_dp->psr.lock);
+diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
+index 25a74ac8b80f1..4bd64124bdd9f 100644
+--- a/drivers/net/ethernet/broadcom/tg3.c
++++ b/drivers/net/ethernet/broadcom/tg3.c
+@@ -15997,20 +15997,26 @@ static void tg3_read_mgmtfw_ver(struct tg3 *tp)
  	}
+ }
+ 
+-static void tg3_probe_ncsi(struct tg3 *tp)
++/* Returns true if valid, ready APE firmware is present, regardless of
++ * whether it advertises NCSI (it may be DASH or SMASH).  Sets APE_HAS_NCSI
++ * if the NCSI feature is advertised.
++ */
++static bool tg3_probe_ncsi(struct tg3 *tp)
+ {
+ 	u32 apedata;
+ 
+ 	apedata = tg3_ape_read32(tp, TG3_APE_SEG_SIG);
+ 	if (apedata != APE_SEG_SIG_MAGIC)
+-		return;
++		return false;
+ 
+ 	apedata = tg3_ape_read32(tp, TG3_APE_FW_STATUS);
+ 	if (!(apedata & APE_FW_STATUS_READY))
+-		return;
++		return false;
+ 
+ 	if (tg3_ape_read32(tp, TG3_APE_FW_FEATURES) & TG3_APE_FW_FEATURE_NCSI)
+ 		tg3_flag_set(tp, APE_HAS_NCSI);
++
++	return true;
+ }
+ 
+ static void tg3_read_dash_ver(struct tg3 *tp)
+@@ -16089,8 +16095,7 @@ static void tg3_read_fw_ver(struct tg3 *tp)
+ 
+ 	if (tg3_flag(tp, ENABLE_ASF)) {
+ 		if (tg3_flag(tp, ENABLE_APE)) {
+-			tg3_probe_ncsi(tp);
+-			if (!vpd_vers)
++			if (tg3_probe_ncsi(tp) && !vpd_vers)
+ 				tg3_read_dash_ver(tp);
+ 		} else if (!vpd_vers) {
+ 			tg3_read_mgmtfw_ver(tp);
+-- 
+2.53.0
+
 
 
