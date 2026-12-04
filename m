@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379312;
-	b=kh8b8OjiTjgbZccvEO5EOJV+UPrONB52OuE77AhLoFUKfB7a3bqf4TVRaimApb4U3fCM
-	 8f+7LIBH/LEcnjTedpwo/jjCEHkK6+Xclk4+ChZFg0PMaz6bxG8lu0JN10FemadRKiu1/
-	 DNVF9NhzG16ti9j24L9EvR//MwxExp6Jr2KtvqkuwyE46H7BH5+WaIzsf8mjDOAultrA1
-	 IYicHNG9y8cTG1MABiFuQdTHsXaYJ5ZsPKRghAG8M83NEwvMtsOdhdmVu9bWuhtzqqlV6
-	 39UkNEUTeR4fvBn54foBuEICOx64vMMZCFBwaKSST1M/1KkuVMVgF/96RYKKiX7a5Lg==
+	t=1796379314;
+	b=nPcfcGte2H9y9mGHs3OAD8eOAWdX2irhmO0S/xd49XWIsbftv2Jc3C/0colyE7Wek8pt
+	 MMzgzJpN2sFoN/7Kppnfbbf34Yb5MpJHZATte2su3C16dBIOgy/FCp/vBg97W4/5+3MCN
+	 siHH+y0JiAh/hGJviLAqhqwHfgBWsDu6ERp8SJidT3QkJ6iE/VobQYze6kdY8g8mgu2k3
+	 KwpR+K/1I64hy72D4zCX+amvWavOqUiR2mYDJdnOUIBPN9XPHv0u8rPoVVCVykiyBCztF
+	 xRXlYITFgWNc0tOQeWLihcLcCBL9cWDrV1gTgXSwkdpclZGPMqgSlKRNlo+7UTSUSzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379314;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i+Qp18/Me7g3rmrp/9P4FXDx7yyq+LdhRwWYKtCACvI=;
-	b=gIjvWPyyZ2/K1109MMRlQlazrD+cSyv14ovJdLNDZ5QV6Db7S392U0Q7UMAYG+nhlq0Z
-	 i/4K5LhVSXyIy2r0dTkzld0M0VWVFpHcpLZWwX04TguMqA+i0oz4UiTAmfeaqXwXuNyli
-	 9q7uKJNPu3QT18LAme8bjTkPNv+n/nCYpilpDSgPizU2lp+MDaONXM9WvrK1uM9XFXYhc
-	 NBOrfy6P9FUj5rpNNtgAgv3L8YM6QsJaCe8mYfB89V1fzuuu2MooeDIJUfTDl2lDRRhwz
-	 BCawVtLGOX4g9/8/H3Wr/yojZsLywzWr+t7OQVbZ42iBUbQBOKypfM0Exg4ycdKrstQ==
+	bh=u153i0hIzHijNGwoEXu7V9iqbZr3Ey2x+pOIl/ci2g8=;
+	b=u9wGnwAihbL84uzyd62SN+uBDd+hdkREseU1CY+PP2GjtYcB72DzgAwaLy0dbtJc3Eiy
+	 /Ete2tzF+ywwgYhIOeCQ+FKWmaNUDYM3uPqYsHyPIE0Gga/Rn5Ut295B5fVzOTu+K75KD
+	 if83xKmngE7Q13GrtTx1DzhHqBOUtql76rLFhAtgWfl1s7PCnrNfGpo6GFQDqLG/t3mp2
+	 cgf9OXN/PNiRbJy0DaMVgbB9/tqMmoK+6zkoe1sjTX/x6sso0gLKcP3FaieNMcm+VV86O
+	 897Am2qAAUDMZGtPaJVERn2OWKJHv6LZ018GmIqBmXIn/A71EFz3+CKHlWVablTsgiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CircpxUg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CvLaU43M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0095606A32F;
-	Fri,  4 Dec 2026 10:15:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D8D606A32D;
+	Fri,  4 Dec 2026 10:15:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CircpxUg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CBF01F00897;
-	Fri,  4 Dec 2026 10:15:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CvLaU43M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 975361F000C2;
+	Fri,  4 Dec 2026 10:15:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379311;
-	bh=i+Qp18/Me7g3rmrp/9P4FXDx7yyq+LdhRwWYKtCACvI=;
+	s=korg; t=1796379314;
+	bh=u153i0hIzHijNGwoEXu7V9iqbZr3Ey2x+pOIl/ci2g8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CircpxUgCBoIt6UoicPLMvIMzDNGN0vU/cdrjw68ROzproY/giGJ2LybZz6NML9Y/
-	 aivg1BSDKJE0vPUfMKN3WmI36EYttdJE4WBNElnQABvKLM1WNAECMccJECL4HyF7Fu
-	 vYmuBshwAoCBuXevqEGyGyke4qH0UCZOWToBC/Wc=
+	b=CvLaU43MwPFvnuzPSzPzBepNa2FxL/a5BzmuU3WiRr/taamaYcCD5MGFPZDvOswSj
+	 1WINrWo2xDvAKye0jbtRYvJOXhbQoFLrhEoUdXxkH9j4ymUcRKhyzk0R7lo94aFqYy
+	 jgsAfbLodhiH0kmYi4gkh7yePcpyOT5VXSrA146Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Ryhl <aliceryhl@google.com>,
+	Rahad Bhuiya <rahadbhuiya2021@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
+	Cheng-Yang Chou <yphbchou0911@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 012/742] rust_binder: push BR_TRANSACTION_COMPLETE before BR_FAILED_REPLY
-Date: Fri,  4 Dec 2026 18:57:56 +0900
-Message-ID: <20261204100635.367125242@linuxfoundation.org>
+Subject: [PATCH 7.3 013/742] sched_ext: Reset task fields on exit of an SCX_TASK_READY task
+Date: Fri,  4 Dec 2026 18:57:57 +0900
+Message-ID: <20261204100635.391664290@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,156 +69,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Ryhl <aliceryhl@google.com>
+From: Rahad Bhuiya <rahadbhuiya2021@gmail.com>
 
-commit ff9de8571f05e8f62f9cbe29f38e0aedda9389cf upstream.
+commit 564405c424f49d70b13debe7fe5b550234ad6b84 upstream.
 
-When building a reply fails in Thread::reply_inner(), BR_FAILED_REPLY is
-delivered to the caller before BR_TRANSACTION_COMPLETE is pushed to the
-replying thread's work list.
+Tasks in SCX_TASK_READY are attached to a scheduler but outside the ext
+class, such as RT/DL tasks, or non-SCHED_EXT tasks under a partial switch.
+The scheduler's BPF code can still update their dsq_vtime and slice (for
+instance, via ops.cgroup_move() as done by scx_flatcg).
 
-In a nested transaction, the caller can wake up upon receiving
-BR_FAILED_REPLY and send an outer reply to the replying thread before
-BR_TRANSACTION_COMPLETE is queued. This causes the outer BR_REPLY to
-arrive ahead of BR_TRANSACTION_COMPLETE, which is not legal. This leads
-to userspace tripping on an assertion.
+Because __scx_disable_and_exit_task() currently breaks out of the state
+switch for SCX_TASK_READY without calling scx_reset_task_fields(), these
+fields are not cleared when the task leaves the scheduler. If the task is
+subsequently moved to another cgroup/sub-scheduler and later switches to
+SCHED_NORMAL, the new scheduler's ops.enable() sees stale dsq_vtime from
+the previous scheduler's clock.
 
-Thus, push BR_TRANSACTION_COMPLETE in Thread::reply_inner() before
-delivering BR_FAILED_REPLY to the caller.
+Call scx_reset_task_fields() in the SCX_TASK_READY case of
+__scx_disable_and_exit_task() to ensure SCX-managed fields are properly
+reset when leaving the scheduler.
 
-As a nice side effect, this lets us remove the now-unused
-BR_TRANSACTION_COMPLETE error path in Thread::transaction().
-
-Cc: stable@vger.kernel.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Link: https://patch.msgid.link/20261028-binder-reply-fail-v1-1-8b71d4daaf1d@google.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[aliceryhl: resolve conflicts in Thread::transaction() and reply_inner()]
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Fixes: 5771e79e461e ("sched_ext: Reset dsq_vtime and slice when a task leaves SCX")
+Signed-off-by: Rahad Bhuiya <rahadbhuiya2021@gmail.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ chengyang: 7.3 lacks scx_reset_task_fields(), so factor it out of
+  scx_disable_task() ]
+Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/android/binder/error.rs  |  1 -
- drivers/android/binder/thread.rs | 68 +++++++++++++++-----------------
- 2 files changed, 32 insertions(+), 37 deletions(-)
+ kernel/sched/ext/ext.c | 40 ++++++++++++++++++++++++----------------
+ 1 file changed, 24 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/android/binder/error.rs b/drivers/android/binder/error.rs
-index 1296072c35d96..b9faf09566108 100644
---- a/drivers/android/binder/error.rs
-+++ b/drivers/android/binder/error.rs
-@@ -79,7 +79,6 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-             BR_DEAD_REPLY => f.pad("BR_DEAD_REPLY"),
-             BR_FROZEN_REPLY => f.pad("BR_FROZEN_REPLY"),
-             BR_TRANSACTION_PENDING_FROZEN => f.pad("BR_TRANSACTION_PENDING_FROZEN"),
--            BR_TRANSACTION_COMPLETE => f.pad("BR_TRANSACTION_COMPLETE"),
-             _ => match self.source.as_ref() {
-                 Some(source) => source.fmt(f),
-                 None => self.reply.fmt(f),
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index a1bef151c2c59..e1929f5739dfb 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -1309,37 +1309,36 @@ fn transaction(self: &Arc<Self>, cmd: u32, reader: &mut UserSliceReader) -> Resu
-             self.transaction_inner(&mut info)
-         };
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index cc8d09924fa13..1049a0914d600 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4159,6 +4159,27 @@ void scx_enable_task(struct scx_sched *sch, struct task_struct *p)
+ 	scx_set_task_state(p, SCX_TASK_ENABLED);
+ }
  
-+        // This runs when a transaction fails with an error returned to the caller.
-         if let Err(err) = ret {
-             self.push_return_work(err.reply);
--            if err.reply != BR_TRANSACTION_COMPLETE {
--                info.reply = err.reply;
--                if let Some(source) = &err.source {
--                    info.errno = source.to_errno();
--
--                    {
--                        let mut inner = self.inner.lock();
--                        inner.extended_error =
--                            ExtendedError::new(info.debug_id as u32, err.reply, source.to_errno());
--                    }
--
--                    binder_debug!(
--                        FailedTransaction,
--                        "transaction {} to {}:{} failed {:?}, code {} size {}-{}",
--                        if info.is_reply {
--                            "reply"
--                        } else if info.is_oneway() {
--                            "async"
--                        } else {
--                            "call"
--                        },
--                        info.to_pid,
--                        info.to_tid,
--                        err,
--                        info.code,
--                        info.data_size,
--                        info.offsets_size
--                    );
-+            info.reply = err.reply;
-+            if let Some(source) = &err.source {
-+                info.errno = source.to_errno();
++/*
++ * Reset the SCX-managed fields when @p leaves the BPF scheduler's control.
++ */
++static void scx_reset_task_fields(struct rq *rq, struct task_struct *p)
++{
++	lockdep_assert_rq_held(rq);
 +
-+                {
-+                    let mut inner = self.inner.lock();
-+                    inner.extended_error =
-+                        ExtendedError::new(info.debug_id as u32, err.reply, source.to_errno());
-                 }
++	p->scx.dsq_vtime = 0;
++	scx_task_slice_ended(rq, p);
++	scx_set_task_slice(p, 0);
++	p->scx.reenq_cnt = 0;
 +
-+                binder_debug!(
-+                    FailedTransaction,
-+                    "transaction {} to {}:{} failed {:?}, code {} size {}-{}",
-+                    if info.is_reply {
-+                        "reply"
-+                    } else if info.is_oneway() {
-+                        "async"
-+                    } else {
-+                        "call"
-+                    },
-+                    info.to_pid,
-+                    info.to_tid,
-+                    err,
-+                    info.code,
-+                    info.data_size,
-+                    info.offsets_size
-+                );
-             }
-         }
++	/*
++	 * If @p is runnable but not running, its wait started at runnable_at,
++	 * which ops_dequeue() didn't reset. Leaving the scheduler ends the
++	 * wait. Reset runnable_at the next time @p is enqueued on SCX, so that
++	 * the watchdog doesn't count the time @p spends elsewhere.
++	 */
++	p->scx.flags |= SCX_TASK_RESET_RUNNABLE_AT;
++}
++
+ static void scx_disable_task(struct scx_sched *sch, struct task_struct *p)
+ {
+ 	struct rq *rq = task_rq(p);
+@@ -4172,22 +4193,8 @@ static void scx_disable_task(struct scx_sched *sch, struct task_struct *p)
+ 		SCX_CALL_OP_TASK(sch, disable, rq, p);
+ 	scx_set_task_state(p, SCX_TASK_READY);
  
-@@ -1416,7 +1415,7 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
-         info.to_pid = orig.from.process.task.pid();
- 
-         // We need to complete the transaction even if we cannot complete building the reply.
--        let out = (|| -> BinderResult<_> {
-+        if let Err(err) = (|| -> BinderResult<_> {
-             let completion = DTRWrap::arc_try_new(DeliverCode::new(
-                 BR_TRANSACTION_COMPLETE,
-                 self.process.task.pid(),
-@@ -1431,11 +1430,10 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
-             }
-             orig.from.deliver_reply(Ok(reply), &orig, None);
-             Ok(())
--        })()
--        .map_err(|mut err| {
-+        })() {
-             // At this point we only return `BR_TRANSACTION_COMPLETE` to the caller, and we must let
-             // the sender know that the transaction has completed (with an error in this case).
+-	/*
+-	 * Reset the SCX-managed fields when @p leaves the BPF scheduler's
+-	 * control, after ops.disable() has observed their final values.
+-	 */
+-	p->scx.dsq_vtime = 0;
+-	scx_task_slice_ended(rq, p);
+-	scx_set_task_slice(p, 0);
+-	p->scx.reenq_cnt = 0;
 -
-+            self.push_return_work(BR_TRANSACTION_COMPLETE);
-             pr_warn!(
-                 "{}:{} reply to {} failed: {err:?}",
-                 info.from_pid,
-@@ -1447,11 +1445,9 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
-             orig.from
-                 .deliver_reply(Err(BR_FAILED_REPLY), &orig, Some(ee));
-             info.reply = BR_FAILED_REPLY;
--            err.reply = BR_TRANSACTION_COMPLETE;
--            err
--        });
-+        }
+-	/*
+-	 * If @p is runnable but not running, its wait started at runnable_at,
+-	 * which ops_dequeue() didn't reset. Leaving @sch ends the wait. Reset
+-	 * runnable_at the next time @p is enqueued on SCX, so that the watchdog
+-	 * doesn't count the time @p spends elsewhere.
+-	 */
+-	p->scx.flags |= SCX_TASK_RESET_RUNNABLE_AT;
++	/* after ops.disable() has observed the final values */
++	scx_reset_task_fields(rq, p);
  
--        out
-+        Ok(())
-     }
- 
-     fn oneway_transaction_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
+ 	/*
+ 	 * Verify the task is not in BPF scheduler's custody. If flag
+@@ -4213,6 +4220,7 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+ 		args.cancelled = true;
+ 		break;
+ 	case SCX_TASK_READY:
++		scx_reset_task_fields(task_rq(p), p);
+ 		break;
+ 	case SCX_TASK_ENABLED:
+ 		scx_disable_task(sch, p);
 -- 
 2.53.0
 
