@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388145;
-	b=TaJfhYJMQlhoadLQpYTg+xhGarv6NrZF9b3sXRK8Oth2uDKcpjgBNF5NAoE943CzvlO8
-	 3OTXTCwWdzk2ZK2GS7/iHo1cJ1xsYfxez9V0Rrt9bSgM6tx6jX8y6A6rmvOWSUhz/0wvP
-	 wv/c4xrjaCV3wQe/ev8iHyAZQuDVTMwQq4WQzVU94sdnVQD1x7IvdFte0doFTCY4Ex5px
-	 zH3HzvJmsyISWg+y7bTA2Lb2lruEMxEmCA34gXkETh6ig3pkWUf9AvR16P0NIn+ic/Bpv
-	 AcNaGfvoxzuj3JTO9AWAd4SPhDpxHkFBBcUwSMr6TYk1qSCByUzPVGne+uVhkkagBEw==
+	t=1796388147;
+	b=u1gkLtQAj2kGetiLsO5GvCwL0lAkj9r+oqS4mqlrSeL5zfjww1vTYlSjA7La5cVdiEJZ
+	 FoB7nUTBBfpCuqdNM4ztTQ7bLeD5zkxPrnHdGfqnD+IlflKao73fLXl27SxhqIIpo35E2
+	 BoQnsnqXWOKU0xh1XY63XIzO3zs8M9yXIaZIRe4k6wJynE+tgy062OhV4M9dnJEa7+MHe
+	 XEXGYPnW21nhhmGrrfMzu80Ht0Zx/r0V51+XwEGqoN2Zrk3TNQkxWBkkdxr31aiY1jqDv
+	 KAZKqOUKdMQsaddfDhgcMrd3TYxlHZxU/y+UkWF9FcD3ZEx3a3RxpXuse+Lz+vgyhUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388147;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=38vzK+kNdNSzrIlr6ryVs6X5LZotha0qtLFa2xSGjSM=;
-	b=nr+EEP3FTL/mmnguhz7fz66cOhw6t9ZR2vysyg+Amux6O+bdIsRlPN20BdGJBu6kJFY+
-	 f4z6PwsXWpnjfNwuq6AErEOQnV8WDUWbj+CAdEBeNCX0/X2rX28aCCW819fuN595N7oDc
-	 05L5R3dxvIUDcFgxBJUXTrR3NwbcR7dASt+gGtQbWH6pzoOsvwU23MP8cwBrtYYk0SdBq
-	 M4MhfXyU6PnAQtE8rwPZk3Jfx+q4FzzVW5r6Q5d8UM0osc4nAKBVqvDG0oDfF/1T6QzAb
-	 uymcgWn6RNTaG/PT/cPYbKwTAlLAy4m3WuQWPpNjznyllE1ISIKsAgEgrDykFtiD0wg==
+	bh=b+eBjHA08Gii05d0UeHbsvvsBeX+JNFvjSL1lMLavN8=;
+	b=C/P44DrBvUmN99w1eT4sO36dZjutdGSfewe+hPnQPfZBxBKZ8MPvFd8VlbZuEpkbUqPC
+	 kTzqWl/qrSkDqT9+ZfFoxf4Q2XHr96XV5OKYuVhALMhsTKZDQeAKZzn8mOo8vtEHj4SyB
+	 MaoUifnElPLyo7/FhCIs392I5RG0T1hZIn3y6nWzZLHAsBrb2sx7gSkM1Bl+AH7RfW+0I
+	 ayAbFYQ0UTetKgk4Q/F6EzVd1uNSEc+H0e0GTH+c1L6AJBpTiO/Pe4BeNZ9/gn8F6AxT6
+	 RK1x5+bJ0a5bhKmW3ux7sgIcz2fq2ACgXg+fVFulRWYbXn2Hhnk6fb6qFx3S6eL0pyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GqVjf5vy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0KQdJVTx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E39606A334;
-	Fri,  4 Dec 2026 12:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEE8606A330;
+	Fri,  4 Dec 2026 12:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GqVjf5vy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2E11F000C2;
-	Fri,  4 Dec 2026 12:42:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0KQdJVTx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55CC1F00934;
+	Fri,  4 Dec 2026 12:42:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388144;
-	bh=38vzK+kNdNSzrIlr6ryVs6X5LZotha0qtLFa2xSGjSM=;
+	s=korg; t=1796388147;
+	bh=b+eBjHA08Gii05d0UeHbsvvsBeX+JNFvjSL1lMLavN8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GqVjf5vyxN/VoclCnWcmWXOeVCqUBlI18rek4Ow14hpGZM5Z+ry0xwWgQb/chPrhc
-	 fSkwhtyawnwuEHR9ErYPrmbvMHhm/nEU4hqxzZPZXyvmuI55Zr3azpoHHGoDOb1i9t
-	 QwphJbH1wYa7bHbKJj6auuahA/Z0EWcLcPYAxRZQ=
+	b=0KQdJVTxxkLihZ8qGz82qkiUaun61U2J8DAP1Fni5vdxRpXZ3lAObak7lK2dZdVXK
+	 W8znu7sIaKox0/coLALGJ0EWUYRIt+hlgx575yztDqR70eJ9whb+MWRwXxjzRjWYPG
+	 HVb+hkjd2uXXaJZOuA2IjvIsmqhJ69fMM7dZYWXE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chengfeng Ye <nicoyip.dev@gmail.com>,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.1 0502/1059] ipvs: fix protocol data lifetime during namespace teardown
-Date: Fri,  4 Dec 2026 19:00:33 +0900
-Message-ID: <20261204100657.253756895@linuxfoundation.org>
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <liuwe@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Subject: [PATCH 6.1 0503/1059] hv_netvsc: Stop PPI parsing on invalid metadata
+Date: Fri,  4 Dec 2026 19:00:34 +0900
+Message-ID: <20261204100657.280784335@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,90 +70,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chengfeng Ye <nicoyip.dev@gmail.com>
+From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 
-commit 832aa3e89e806bb2667fe4e656b705f4088b3c9d upstream.
+commit 19a227903e65c7a9c179156485660a4e017575fe upstream.
 
-IPVS frees its per-net protocol data before control cleanup cancels
-defense work and unregisters the sysctl table. A defense worker can load
-a protocol data pointer, then namespace cleanup can unlink and free that
-object before the worker dereferences pd->pp or pd->next. The worker's
-securetcp_lock does not serialize with protocol cleanup. A concurrent
-defense-mode sysctl write can reach the same timeout update path.
+rndis_get_ppi() uses continue when a per-packet information entry has an
+invalid size or offset, or cannot hold the requested metadata. However,
+the remaining length and entry pointer are only updated at the bottom
+of the loop. Each error path therefore retries the same invalid entry
+indefinitely, repeatedly logging the error and preventing receive
+processing from completing.
 
-KASAN reported:
+Return NULL on these validation failures instead of continuing. This
+terminates the lookup when malformed metadata is encountered while
+preserving the existing behavior for valid entries.
 
-  BUG: KASAN: slab-use-after-free in ip_vs_protocol_timeout_change
-  Workqueue: events_long defense_work_handler
-  Call Trace:
-   ip_vs_protocol_timeout_change+0x1b4/0x1e0
-   update_defense_level+0x63e/0xd80
-   defense_work_handler+0x1e/0xc0
-  Allocated by task 125:
-   ip_vs_protocol_net_init+0xda/0x2f0
-   __ip_vs_init+0x16b/0x240
-   setup_net+0xfc/0x310
-  Freed by task 12:
-   ip_vs_protocol_net_cleanup+0x1d6/0x2e0
-   __ip_vs_cleanup_batch+0x7d/0x100
-   cleanup_net+0x38c/0x770
+The issue was reported through an internal bug-tracking system and
+confirmed by manual code inspection. The pre-fix hang has not been
+reproduced locally.
 
-Run control cleanup before protocol cleanup so that defense work and
-active sysctl handlers have finished before their protocol data is freed.
-Initialize protocols before exposing the control interface, and unwind
-in reverse order, to enforce the same lifetime on initialization failure.
-Protocol initialization and exit do not depend on control state.
-
-Fixes: 9330419d9aa4 ("IPVS: netns, use ip_vs_proto_data as param.")
+Fixes: 44144185951a ("hv_netvsc: Add validation for untrusted Hyper-V values")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chengfeng Ye <nicoyip.dev@gmail.com>
-Acked-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
+Reviewed-by: Wei Liu <liuwe@microsoft.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/ipvs/ip_vs_core.c |   12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/net/hyperv/rndis_filter.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/net/netfilter/ipvs/ip_vs_core.c
-+++ b/net/netfilter/ipvs/ip_vs_core.c
-@@ -2324,12 +2324,12 @@ static int __net_init __ip_vs_init(struc
- 	if (ip_vs_estimator_net_init(ipvs) < 0)
- 		goto estimator_fail;
+--- a/drivers/net/hyperv/rndis_filter.c
++++ b/drivers/net/hyperv/rndis_filter.c
+@@ -402,12 +402,12 @@ static inline void *rndis_get_ppi(struct
+ 		/* Validate ppi_offset and ppi_size */
+ 		if (ppi->size > len) {
+ 			netdev_err(ndev, "Invalid ppi size: %u\n", ppi->size);
+-			continue;
++			return NULL;
+ 		}
  
--	if (ip_vs_control_net_init(ipvs) < 0)
--		goto control_fail;
--
- 	if (ip_vs_protocol_net_init(ipvs) < 0)
- 		goto protocol_fail;
+ 		if (ppi->ppi_offset >= ppi->size) {
+ 			netdev_err(ndev, "Invalid ppi_offset: %u\n", ppi->ppi_offset);
+-			continue;
++			return NULL;
+ 		}
  
-+	if (ip_vs_control_net_init(ipvs) < 0)
-+		goto control_fail;
-+
- 	if (ip_vs_app_net_init(ipvs) < 0)
- 		goto app_fail;
- 
-@@ -2349,10 +2349,10 @@ sync_fail:
- conn_fail:
- 	ip_vs_app_net_cleanup(ipvs);
- app_fail:
--	ip_vs_protocol_net_cleanup(ipvs);
--protocol_fail:
- 	ip_vs_control_net_cleanup(ipvs);
- control_fail:
-+	ip_vs_protocol_net_cleanup(ipvs);
-+protocol_fail:
- 	ip_vs_estimator_net_cleanup(ipvs);
- estimator_fail:
- 	net->ipvs = NULL;
-@@ -2369,8 +2369,8 @@ static void __net_exit __ip_vs_cleanup_b
- 		ipvs = net_ipvs(net);
- 		ip_vs_conn_net_cleanup(ipvs);
- 		ip_vs_app_net_cleanup(ipvs);
--		ip_vs_protocol_net_cleanup(ipvs);
- 		ip_vs_control_net_cleanup(ipvs);
-+		ip_vs_protocol_net_cleanup(ipvs);
- 		ip_vs_estimator_net_cleanup(ipvs);
- 		IP_VS_DBG(2, "ipvs netns %d released\n", ipvs->gen);
- 		net->ipvs = NULL;
+ 		if (ppi->type == type && ppi->internal == internal) {
+@@ -415,7 +415,7 @@ static inline void *rndis_get_ppi(struct
+ 			if (ppi->size - ppi->ppi_offset < ppi_size) {
+ 				netdev_err(ndev, "Invalid ppi: size %u ppi_offset %u\n",
+ 					   ppi->size, ppi->ppi_offset);
+-				continue;
++				return NULL;
+ 			}
+ 			return (void *)((ulong)ppi + ppi->ppi_offset);
+ 		}
 
 
