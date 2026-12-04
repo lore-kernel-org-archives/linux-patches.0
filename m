@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384071;
-	b=X6rBBzhAzw2+a/tKYeTJ+khXhvoshnfAzFqqL6uDFyBvLR8cN7n+zO3nHtSyb7rBFKj8
-	 kTLFuK9GnfGjVbkPcEbfe5dnOOaF3jeIFFapASBQdaO5FRH+M6M9Svet2GmYdwGrOvoKf
-	 UdvqYK/h/BpcZviKyh50tMUpP5992A48nqk7lthO6MkFLedh0X4mzHx+9A+GXVDKPHGGI
-	 lD2M54qlLkeh4iYpzBz9yd0PBDbTAAZBgiLMCe3hnrvZM9mBEDz2lV6kg0NxRX7lcQYkF
-	 2WhHIn3VJD5ZMZN01/fX3G/nOb1xQ6l/iibKIyv62y36zhvqB1CRlcggrDvm6q8+7eA==
+	t=1796384073;
+	b=NjWQ/1MyQB83Fiv/j2cZ4T7goTCwLbtMtHuXvdQ5FMFnOlRajLO59aFlNFUDrEg/rDXx
+	 yUecxeiNHc4p4YxBeOhrHvjLWghhuLbTQVoeqsSEtSggbuiwxohyzPGD2/MUnOvRN6qL8
+	 oPdkmbMKJBS3gm+x5sVx4kuSmXKC6eugEqwo2gP63UzkowfP/tTMnXwhY2ct/YbqVx7mF
+	 ZYTiZLaq6pJs60Sn+kdWNc5OLGeb9thSEKM0/fOwJAKhy/et9yONrpHZvlKUVoHnhu8xK
+	 q7apMo9QBXfaLfePyC4tWmqrEYoT4m5w1tR7GrpbaYCKPpXIyLX10wJMQJw9ShuCBug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384073;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0o7qQrSt5FLxr9bAPkFz4obF5lflgSC2HNZSEXi0tCA=;
-	b=Ail3U+XFai9bg/UfMx5tq7YQi4wHd5y6DkAk3RhKQbciQbFLWuLSRFitQ+acg86MBBDa
-	 CY0vClKJh8YwdB7TRrPjRCdty3xEl2PVHzKMUdYDqeoYSd204pZpipBexHggxcmnNzVoJ
-	 vef8YePwFWGoJmw/I2oo2tPVERF4sVQo000Bh9ZmL/r+ktE7fOvUtQxAOedYfvXFO0UkY
-	 FSo4yn/A/FSVGus0KIdUg//AVtObJ9DVLqngLEHHiiIGiWUXQtBjT+RZkZePA8ABLuHmV
-	 rDXW+78wPoMRJpb1ruq/REB8vQFwRONTrOVp3/HirXnKUSU26X/MOlAiL4IkB+y+B9A==
+	bh=gV8kjHwODD3Y40lvE/l+3iDf3BIkMZw9XT03reBT+yU=;
+	b=vO/2bBBSMTee8LSJJjHo3m6MNhjpGjIYrJMl8tTD46x7X0b+gwWQ2s1xYL8HBLEV3Ya+
+	 w77C1gGaWX9n73ArByZXl7AlK13CLQb1Y458b32DfoylOIKOIFy4XcvrxVtCXU91Kzbt3
+	 R66BK3FSOYtS9Y60QctL+Y/r5ApzNoqDh0CJ9WOHJRiN2uTkNVZuHCuBuQuxzwpG8Caz4
+	 6SlwCtso+taMZih+Hcr/VALBLNMNh2Wqw7V+zKs2F2gpG3eGxJo8YB77L8CKPzqUfnsQn
+	 FvipaiYLrUPszLip0AV/3ztJUGUCTCPi43idgOdaKefTvan2FjDI+sJDPu+CUehbRPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o7ZyEztL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1KikYT8R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B35606A32C;
-	Fri,  4 Dec 2026 11:34:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0675606A33C;
+	Fri,  4 Dec 2026 11:34:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o7ZyEztL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57F11F00897;
-	Fri,  4 Dec 2026 11:34:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1KikYT8R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C9791F000C2;
+	Fri,  4 Dec 2026 11:34:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384071;
-	bh=0o7qQrSt5FLxr9bAPkFz4obF5lflgSC2HNZSEXi0tCA=;
+	s=korg; t=1796384073;
+	bh=gV8kjHwODD3Y40lvE/l+3iDf3BIkMZw9XT03reBT+yU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o7ZyEztLozgF5JUAU13MdOsKZUknBhpnc819PDyu/q2nwQ8uulpHOzclSP9MPbnTh
-	 tf/9nimbWTFHBSLMnxp8MmR01GV9pjYL1QhbQTws+RjXPnYXgJj9hWGqKyqI64ZJK1
-	 3N/AkQMwWnFsn8Ew7vD2xUQaGgWIOEg0iRkCN60o=
+	b=1KikYT8R1LSwtQrZC6+Va0qHNGwFU9qoVnKxsjl9BnRcw9+Of2YMimj5+xBYKdyvr
+	 f7ims5OLa1sCMaFMermJz0qi1hQzJGyJ31C7hgcSz6GzQ4WMX90VYtLA32xtlIvhdf
+	 eYZUtABKBZeAb245sDze4V2OXOiEX4xWTi+BnWxQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
 	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.12 483/555] nvmet: handle short reads and writes in the file backend
-Date: Fri,  4 Dec 2026 19:08:46 +0900
-Message-ID: <20261204100627.546469232@linuxfoundation.org>
+Subject: [PATCH 6.12 484/555] nvmet: use overflow-safe range checks in the file backend
+Date: Fri,  4 Dec 2026 19:08:47 +0900
+Message-ID: <20261204100627.573149882@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,55 +70,111 @@ Content-Transfer-Encoding: 8bit
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 1738de07a79b9abdcffe03571c442033b80e7fed upstream.
+commit bcd5316e708d418f03707c183571549ad878cfff upstream.
 
-When the file backend falls back to its bvec mempool, large requests
-are submitted in synchronous chunks.  A short completion advances the
-file position by the full chunk length and is eventually overwritten
-with the total request length.  The target reports success for an
-incomplete write or returns unread buffer contents as valid data.
+The file backend shifts a host-supplied SLBA to form a byte offset
+before checking it against the namespace size. The shift can discard
+high bits: with a 4 KiB block size, SLBA 2^52 + 1 becomes offset 4096.
+The range check then accepts a command aimed outside the namespace and
+the backend accesses data at the wrapped offset.
 
-The common completion path has another short-I/O case: a zero-byte
-return, such as a read at EOF after the backing file is truncated, is
-passed to errno_to_nvme_status() and becomes success.
+Reject overflowing LBA-to-byte conversions and check the transfer
+length against the remaining namespace size without adding it to the
+offset. Apply the checks to reads, writes, discard and write zeroes.
 
-Stop at any incomplete chunk and convert nonnegative short completions
-to -EIO in both paths.  Preserve negative errors and full completions.
-
-Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
-Fixes: c6aa3542e010 ("nvmet: add error log support for file backend")
+Fixes: 9c891c139894 ("nvmet: check fileio lba range access boundaries")
 Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/io-cmd-file.c |    7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/nvme/target/io-cmd-file.c |   40 +++++++++++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
 --- a/drivers/nvme/target/io-cmd-file.c
 +++ b/drivers/nvme/target/io-cmd-file.c
-@@ -113,7 +113,7 @@ static void nvmet_file_io_done(struct ki
- 	}
- 
- 	if (unlikely(ret != req->transfer_len))
--		status = errno_to_nvme_status(req, ret);
-+		status = errno_to_nvme_status(req, ret < 0 ? ret : -EIO);
+@@ -117,6 +117,19 @@ static void nvmet_file_io_done(struct ki
  	nvmet_req_complete(req, status);
  }
  
-@@ -150,8 +150,11 @@ static bool nvmet_file_execute_io(struct
- 		if (unlikely(is_sync) &&
- 		    (nr_bvec - 1 == 0 || bv_cnt == NVMET_MAX_MPOOL_BVEC)) {
- 			ret = nvmet_file_submit_bvec(req, pos, bv_cnt, len, 0);
--			if (ret < 0)
-+			if (ret != len) {
-+				if (ret >= 0)
-+					ret = -EIO;
- 				goto complete;
-+			}
++static bool nvmet_file_check_lba_range(struct nvmet_req *req, u64 slba,
++				       u64 len, loff_t *pos)
++{
++	u64 pos64;
++
++	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
++	    pos64 > req->ns->size || len > req->ns->size - pos64)
++		return false;
++
++	*pos = pos64;
++	return true;
++}
++
+ static bool nvmet_file_execute_io(struct nvmet_req *req, int ki_flags)
+ {
+ 	ssize_t nr_bvec = req->sg_cnt;
+@@ -131,8 +144,9 @@ static bool nvmet_file_execute_io(struct
+ 	if (req->f.mpool_alloc && nr_bvec > NVMET_MAX_MPOOL_BVEC)
+ 		is_sync = true;
  
- 			pos += len;
- 			bv_cnt = 0;
+-	pos = le64_to_cpu(req->cmd->rw.slba) << req->ns->blksize_shift;
+-	if (unlikely(pos + req->transfer_len > req->ns->size)) {
++	if (unlikely(!nvmet_file_check_lba_range(req,
++						 le64_to_cpu(req->cmd->rw.slba),
++						 req->transfer_len, &pos))) {
+ 		ret = -ENOSPC;
+ 		goto complete;
+ 	}
+@@ -283,19 +297,22 @@ static void nvmet_file_execute_discard(s
+ 	int i;
+ 
+ 	for (i = 0; i <= le32_to_cpu(req->cmd->dsm.nr); i++) {
++		u64 len64;
++
+ 		status = nvmet_copy_from_sgl(req, i * sizeof(range), &range,
+ 					sizeof(range));
+ 		if (status)
+ 			break;
+ 
+-		offset = le64_to_cpu(range.slba) << req->ns->blksize_shift;
+-		len = le32_to_cpu(range.nlb);
+-		len <<= req->ns->blksize_shift;
+-		if (offset + len > req->ns->size) {
++		if (check_shl_overflow((u64)le32_to_cpu(range.nlb),
++				       req->ns->blksize_shift, &len64) ||
++		    !nvmet_file_check_lba_range(req, le64_to_cpu(range.slba),
++					len64, &offset)) {
+ 			req->error_slba = le64_to_cpu(range.slba);
+ 			status = errno_to_nvme_status(req, -ENOSPC);
+ 			break;
+ 		}
++		len = len64;
+ 
+ 		ret = vfs_fallocate(req->ns->file, mode, offset, len);
+ 		if (ret && ret != -EOPNOTSUPP) {
+@@ -340,16 +357,17 @@ static void nvmet_file_write_zeroes_work
+ 	int mode = FALLOC_FL_ZERO_RANGE | FALLOC_FL_KEEP_SIZE;
+ 	loff_t offset;
+ 	loff_t len;
++	u64 len64;
+ 	int ret;
+ 
+-	offset = le64_to_cpu(write_zeroes->slba) << req->ns->blksize_shift;
+-	len = (((sector_t)le16_to_cpu(write_zeroes->length) + 1) <<
+-			req->ns->blksize_shift);
+-
+-	if (unlikely(offset + len > req->ns->size)) {
++	if (check_shl_overflow((u64)le16_to_cpu(write_zeroes->length) + 1,
++			       req->ns->blksize_shift, &len64) ||
++	    !nvmet_file_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
++				len64, &offset)) {
+ 		nvmet_req_complete(req, errno_to_nvme_status(req, -ENOSPC));
+ 		return;
+ 	}
++	len = len64;
+ 
+ 	ret = vfs_fallocate(req->ns->file, mode, offset, len);
+ 	nvmet_req_complete(req, ret < 0 ? errno_to_nvme_status(req, ret) : 0);
 
 
