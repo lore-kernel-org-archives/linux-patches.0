@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380994;
-	b=hJILTvEl5HhRIWJkKdRRBqS09+Dx/CedPUFlNu1Li2Hgf6BhQ+KNV5Q668zQTOBcwb9H
-	 iOfCwSTSdvRUSYloY/mtqxivNm30h4Fm8dvOC7vQX/t6ygosguYqMVjoRlUF4tUU/lLQf
-	 zxMqBMSteFXFin+WvUoya7y2TS5pnCMV7YroaTjcia/YHs22015s6BbJrMi0nTkDGruU9
-	 Rz/gf/2ZuAI4cSHgglsgM4uIiBblvIbMCF+z8YjmeSPSt5jyvXrC7n0JLYd1Toeqh/Kdf
-	 FOKoHw8iuRhR4t1K/M1m+H+dGebu4sXuiO7zkiMVKl7t66Mr3HaIxn1wr7mWwyBjwgA==
+	t=1796380997;
+	b=CMLTEdoCRRZqQh43IdOnIhMHvSUbq0I60g2/dQxs2DTm+C7l0IVjCIrIhbDb8frotkOX
+	 SjGDvOnuJDS5IcbHHJsQ8WSxNquQRncEUpC2ZYE5Tt1ZNBhzqnxXMGOZX0Yos7pkKu3C1
+	 83JrcHprqx3BQceLKfgsPGpdgf8LRJmc1oM/JD5LcKCrhucAP51y7bCVOCJx2spNtwPXT
+	 kds00aaCkiVb1bMiMcnL0zKE6oyIMToP5mJkXENH/4cWEjet4Wyea3qbKfAy/rQqG3CSp
+	 hcdiGR6AnwNfuy1MP1W8R4x46neUOxTN3DqRurb6GDbLWUYQcCDTGizZN2s+dDKnN4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380997;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2LUhdEre09NQZKFpIXp+44fwgvKgiMmNciPRvtEBGsY=;
-	b=CvZA70iLd3I7NBUt4yrfmC+XJYmuxdx9vvBPpKIH+IoxkuGvtJ7pzUKYXXoBbnn/T0rm
-	 gE+YOS/fVIcKGWuGJNvu3I+JLbVHdtVTZUrReE1vEZELpxlt0SkULYBUorCPSROyCeyi2
-	 cRs9kEbnrdEGTgLevecPOTHGQ//FEs0cTdgUxTwEbYiDRo/Z2zfYi3dCpsZXDoPrROdcQ
-	 jb09p7ze/VdfdkcjT1TkJDewEtel0VqWwh/sUdAWwF15ZF2Z0EI2adyjc0FEblQ4Uh/Bx
-	 wkEvtQ8k2+8JRDa/ahndZq0+1Ms6wEVqxtj/AZxQ3xP70uf0lQ2SLwovYyiXK/gHqPg==
+	bh=EL7re4Ll+Vow7P24V8AIzXQkzvNJcs1y1pS2q6xXBPw=;
+	b=rIShTDCmpF7SBcCuYMonGqfTbkgXs9HbfDMPcRorXsay3RDAOGaS9yYI4CNiMRMqn+x1
+	 u6ACehApuPOMQobdxgXhIOPVFT4ccqmpfcHBO5Tf3RPvcHWg97ngn9JAr8PyrL/E6b6et
+	 ooIt2Vf3pQ30LUyPoEVg0PXrvNP7Vv4aIWrT/JyzdJkB7FVdz8Br3WpEWoZcq7R/y9XHV
+	 K8FWKA3B7Q3Osz5ckowSY7q1gNrafbPKBiSuncSlctTWTI02DtRT7U8utmfZ4mHCLg6BE
+	 OYu1U+M378f73+C+D+i0KDUsx0raQ8VtkPKGyLU6CWUW00o1U4AeQUeRSDtTdpK3z0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S9W1t7Xs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rT1NSqDS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D460606A322;
-	Fri,  4 Dec 2026 10:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E6E606A322;
+	Fri,  4 Dec 2026 10:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S9W1t7Xs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11ED21F000C2;
-	Fri,  4 Dec 2026 10:43:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rT1NSqDS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCA7F1F000C2;
+	Fri,  4 Dec 2026 10:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380994;
-	bh=2LUhdEre09NQZKFpIXp+44fwgvKgiMmNciPRvtEBGsY=;
+	s=korg; t=1796380997;
+	bh=EL7re4Ll+Vow7P24V8AIzXQkzvNJcs1y1pS2q6xXBPw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S9W1t7Xswk8+DK8nGcH9enYyR58fNXPitF75IxV2e4TvWAv2t80vEempYW/okp/a7
-	 WPrIw2W7jaihGLl/D1/D03sahNJEkl1Kfvhl3i9J6DeHIwR4l50jmZE+iS7kMzEHn5
-	 QzO+Qr3EQo+mVR8h7Gy9yizFlbS9/IEYXNefCY3Q=
+	b=rT1NSqDS9kLrFSpG1PNUcCvrRYHytcuvHeJNzEm47o1GsAC2LcF0DFKqm8GlsIZiR
+	 G1thznP51Fa+K3RoO+hbvSm6pWIBfeQIXN9bjJwP3SNV11p5K/N8Y1Zwj0HW8fnGHk
+	 cXb3z7GmNNrEMPzlusyqA1Dd+QpnMeDi9hep4cJQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lance Yang <lance.yang@linux.dev>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 512/742] iommufd: fix cleanup when adding memfd folio pins fails
-Date: Fri,  4 Dec 2026 19:06:16 +0900
-Message-ID: <20261204100648.747513160@linuxfoundation.org>
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 7.3 486/742] gpiolib: keep the line state workqueue alive until device release
+Date: Fri,  4 Dec 2026 19:05:50 +0900
+Message-ID: <20261204100648.047861055@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,106 +66,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit b8ba6cc9943222676d46ac77d3d3de2685a55bf8 upstream.
+commit 2e002a1d05b1979006f3c46eb6cb5cc36e5630ac upstream.
 
-folio_add_pins() can fail after memfd_pin_folios() succeeded pinning a
-folio. Upcoming folio refcount limit checks will make this easier to
-trigger.
+gpiod_line_state_notify() races with a concurrent gpiochip_remove() which
+unconditionally destroys the line state workqueue causing
+a use-after-free situation where queue_work() can schedule a work on a
+freed workqueue.
 
-Let's fix three problems in the error handling:
+Keep the line state workqueue alive until GPIO device release.
 
-1. pfn_reader_release_pins() uses the allocated array size instead of the
-   number of folios returned by memfd_pin_folios(). With large folios,
-   cleanup can unpin uninitialized entries. Remember the number of returned
-   folios and use that during cleanup.
-
-2. pin_memfd_pages() returns on failure without releasing the pins acquired
-   by the current call. Release the per-page pins for folios already
-   expanded into the page array, and the single pins for the remaining
-   folios.
-
-3. pfn_reader_next() returns on failure before updating batch_end_index,
-   even if the batch already contains successfully expanded folios. Update
-   it before propagating the error so cleanup releases those pins as well.
-
-Fixes: 92687c793644 ("iommufd: pfn_reader for file mappings")
 Cc: stable@vger.kernel.org
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-4-ad3deef0bd23@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Fixes: 07c61d4da43f ("gpiolib: notify user-space about in-kernel line state changes")
+Closes: https://sashiko.dev/#/bug/linux-d0e9e518-2348-4fe3-857d-f3d61a42f159
+Link: https://patch.msgid.link/20261110-gpio-line-state-wq-uaf-v2-1-ce6d8266656e@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iommu/iommufd/pages.c |   15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/gpio/gpiolib-cdev.c |    2 +-
+ drivers/gpio/gpiolib.c      |    4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
---- a/drivers/iommu/iommufd/pages.c
-+++ b/drivers/iommu/iommufd/pages.c
-@@ -781,6 +781,7 @@ struct pfn_reader_user {
- 	struct file *file;
- 	struct folio **ufolios;
- 	size_t ufolios_len;
-+	unsigned long ufolios_count;
- 	unsigned long ufolios_offset;
- 	struct folio **ufolios_next;
- };
-@@ -800,6 +801,7 @@ static void pfn_reader_user_init(struct
- 	user->file = (pages->type == IOPT_ADDRESS_FILE) ? pages->file : NULL;
- 	user->ufolios = NULL;
- 	user->ufolios_len = 0;
-+	user->ufolios_count = 0;
- 	user->ufolios_next = NULL;
- 	user->ufolios_offset = 0;
+--- a/drivers/gpio/gpiolib-cdev.c
++++ b/drivers/gpio/gpiolib-cdev.c
+@@ -2762,6 +2762,7 @@ int gpiolib_cdev_register(struct gpio_ch
+ 	ret = cdev_device_add(&gdev->chrdev, &gdev->dev);
+ 	if (ret) {
+ 		destroy_workqueue(gdev->line_state_wq);
++		gdev->line_state_wq = NULL;
+ 		return ret;
+ 	}
+ 
+@@ -2772,7 +2773,6 @@ int gpiolib_cdev_register(struct gpio_ch
+ 
+ void gpiolib_cdev_unregister(struct gpio_device *gdev)
+ {
+-	destroy_workqueue(gdev->line_state_wq);
+ 	cdev_device_del(&gdev->chrdev, &gdev->dev);
+ 	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
  }
-@@ -843,6 +845,7 @@ static long pin_memfd_pages(struct pfn_r
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -28,6 +28,7 @@
+ #include <linux/srcu.h>
+ #include <linux/string.h>
+ #include <linux/string_choices.h>
++#include <linux/workqueue.h>
  
- 	offset >>= PAGE_SHIFT;
- 	user->ufolios_next = user->ufolios;
-+	user->ufolios_count = nfolios;
- 	user->ufolios_offset = offset;
+ #include <linux/gpio.h>
+ #include <linux/gpio/driver.h>
+@@ -901,6 +902,9 @@ static void gpiodev_release(struct devic
+ 	synchronize_srcu(&gdev->desc_srcu);
+ 	cleanup_srcu_struct(&gdev->desc_srcu);
  
- 	for (i = 0; i < nfolios; i++) {
-@@ -859,8 +862,12 @@ static long pin_memfd_pages(struct pfn_r
- 			} else {
- 				int rc = folio_add_pins(folio, npin - 1);
- 
--				if (rc)
-+				if (rc) {
-+					unpin_user_pages(user->upages,
-+							 upages - user->upages);
-+					unpin_folios(user->ufolios + i, nfolios - i);
- 					return rc;
-+				}
- 
- 				while (npin--)
- 					*upages++ = folio_page(folio, offset++);
-@@ -1251,14 +1258,14 @@ static int pfn_reader_next(struct pfn_re
- 			return -EINVAL;
- 
- 		rc = pfn_reader_fill_span(pfns);
-+		pfns->batch_end_index = pfns->batch_start_index +
-+					pfns->batch.total_pfns;
- 		if (rc)
- 			return rc;
- 
- 		if (WARN_ON(!pfns->batch.total_pfns))
- 			return -EINVAL;
- 
--		pfns->batch_end_index =
--			pfns->batch_start_index + pfns->batch.total_pfns;
- 		if (pfns->batch_end_index == pfns->span.last_used + 1)
- 			interval_tree_double_span_iter_next(&pfns->span);
- 
-@@ -1320,7 +1327,7 @@ static void pfn_reader_release_pins(stru
- 		if (!user->file) {
- 			unpin_user_pages(user->upages + start_index, npages);
- 		} else {
--			long n = user->ufolios_len / sizeof(*user->ufolios);
-+			const unsigned long n = user->ufolios_count;
- 
- 			unpin_folios(user->ufolios_next,
- 				     user->ufolios + n - user->ufolios_next);
++	if (gdev->line_state_wq)
++		destroy_workqueue(gdev->line_state_wq);
++
+ 	ida_free(&gpio_ida, gdev->id);
+ 	kfree_const(gdev->label);
+ 	kfree(gdev->descs);
 
 
