@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386005;
-	b=SRHQ5kOy+2GWsUeqnzjf+q3YdtKaUm8c4dnWK+uaFg7XDUUmIDcUTdkFBVXB4daWKxTz
-	 PTnG/21G6N/h5JgFdPPlhvBkMKnAzYjPQ26PsH1DDIUyqrnoPuFbOFTOD6jnyoh/ZzLW7
-	 p8farRM31sLz8b4rVnO8NDu2kYN/F4Qr3oYARbxb83dk+WtaO3QFfpGVariMb98s3I8Xf
-	 GRWHIleTAcALLwQRANK/mgW/kypKXf8q/s5D/eOK41jv8gyfLyPM6pBhDhz+HN221x/Ho
-	 +VS1SG+I+2zn3E0JcoA3KvoyS4wdo7XJmPoqtjIzR4iTAzHBYTYXTdSQJoEcFsof5FQ==
+	t=1796386007;
+	b=mefgALdivA8kimfI8e2EZTrpBto6oqaXQTMVS63PLAqgH9S1Fbnyj6YRDVo9s1eyHVl+
+	 Wu08sDjZJUQaM9egxtuyNCkG+RRPOcCk2uISlLx90WA4bwFd/RE0sKyQibHFhXwD5SSH/
+	 rimGMNITiIPlhHmTjzCe6IXLwu4GHqA5he/LnkOhbuv+c7lZ+BFSmCvbekyOrOD23uB9W
+	 PHFi3fepJ3mRoTDIEhIsqubmEV3/lgEL6hxuSnvkSE9wozTuibc18RhAT4yfwVY3axtFl
+	 0jk03lxMLU3A1iZUTv2k36bqVzMbu2ajAcafEmBdP4FIi098supmaT2b49XAojjTqhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386007;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wcDnvUBDeP1J8457eYFWhfOeogqCn/8ijVHaQi6mwgk=;
-	b=Hot7oUxENpdNcyaegOMeL1cySaUt2oeNIM2rbG0P0etM0A6TKzFdlox6S9cJSOIdncgn
-	 ZAsG+GjiTo7sWU/3Ys2BmRjaiIW9uzBeOUPjWSfltkhrMYTAQljXbpseC6Br2OUr8E/KG
-	 67VHyUIa/LgosfP6uXOOrh71oFAp/79mopshQ0gPafux+3sbraPbJAPv705lWb1Nye38P
-	 eiGIGXemrArF870XZHMt1wvkE0+mwg/bhF/p0PiqCvtNIvmNL0g0FdfhBruugPZTyBueb
-	 Gfc2kumal+PW3iMatDH5mWUqNxupTm+oimli5cmYwRvdNQPKvD5es1c4pUf5jVvxsHA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cwSa8i3HzgWMLPZM523oFnpHXSHtNztOjdiwspYSpIs=;
+	b=1XanRN7g+UCUtYExbm/wXg+ANzvgXqxTN2CnRiZmG0UQ65XxurRlakkpSgvlw/Oznfce
+	 atoZ9CunKWUSaBvHdewWI5NSTf9ZXCma142oie2iahYHVkRXpvNYSuzTqBdL1YR/09Mu6
+	 CCcAS12/8PwdVYuyLqezgzMY2SYl8up3ads6gspAfx17TIb8+b9L1fWIM+by68/+fUpnC
+	 QORBlO9JSgVJxyBRlbk6gjkzfxW0l+LPF6EzuEgAZ7UEts9X6dPM3doZ/HxOuNl8k4tbC
+	 BOXYN86jukWJSTZQvSbWp56U8XThIITTYYc5iMBVymA6jbS5vvO9Xi8fxThkiClNBfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ltou/KuO";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCvemG7U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA13606A322;
-	Fri,  4 Dec 2026 12:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66713606A322;
+	Fri,  4 Dec 2026 12:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ltou/KuO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A118F1F000CE;
-	Fri,  4 Dec 2026 12:06:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCvemG7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9A101F000C2;
+	Fri,  4 Dec 2026 12:06:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386005;
-	bh=wcDnvUBDeP1J8457eYFWhfOeogqCn/8ijVHaQi6mwgk=;
+	s=korg; t=1796386007;
+	bh=cwSa8i3HzgWMLPZM523oFnpHXSHtNztOjdiwspYSpIs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ltou/KuOauiUPqiHNaLG0XhD6LlOR+6bk0ctw5Ql826ig3SYx3E454pJA1t/3QEl1
-	 w9oVsj5rkL4bPj9LLSxLBwVKjpEu8vT1lVHSoyyzEOhR6j+/2Q/TYFHdXuUWm/FeYr
-	 eXvYtgm5Ns0wlc5ffs37NZchSwqIF6a2ku25QNc8=
+	b=FCvemG7UQb1mvT4lauZORrP4Gd1ZaDfu9o1jdr9AUu9mpuBzzIvb2UGXfBn3q5NEl
+	 /Vxqj8tgizRhv1pfDBngD6rdKCg6a5Y+PJ1TZsoH24t/QBUvF8yjXY+bwNYdyJJV+c
+	 FsSP5I0jvdXYhsFcrAu1RUzylKpKTfDQge3NB9Fs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	Zi Yan <ziy@nvidia.com>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0785/1167] mm/mempolicy: read the zoneref slot once in mempolicy_slab_node()
-Date: Fri,  4 Dec 2026 19:03:32 +0900
-Message-ID: <20261204100722.563967631@linuxfoundation.org>
+Subject: [PATCH 6.6 0786/1167] mm/page_alloc: dont undo another isolation in alloc_contig_range
+Date: Fri,  4 Dec 2026 19:03:33 +0900
+Message-ID: <20261204100722.592513983@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,6 +63,7 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
@@ -71,73 +72,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Gregory Price (Meta) <gourry@gourry.net>
 
-[ Upstream commit 4cc1bcdf2e4ebcd319005ce2ea132489f6155139 ]
+[ Upstream commit 7d9c29ed8feec8bfbe5e5f673ba2b5926da11375 ]
 
-For a bind or preferred-many policy, mempolicy_slab_node() tests the
-first matching slot's zone for NULL, then reads the slot again to look
-up the zone's node. Offlining a zone's last block rebuilds the
-zonelists in place, so the second read can return the terminator:
+An alloc_contig_range() that overlaps a block going offline can leave
+the offline spinning until it gets a signal, holding the device hotplug
+lock.  When isolation fails, alloc_contig_frozen_range() undoes it over
+the whole range, clearing the offline's MIGRATE_ISOLATE too:
 
-  CPU 0                             CPU 1
-  mempolicy_slab_node()
-    zonelist_zone(slot 4)
-      = node 2 NORMAL
-                                    offline_pages()
-                                      build_all_zonelists()
-                                        slot 4 = NULL
-    zonelist_node_idx(slot 4)
-      zone_to_nid(NULL)
+  CPU 1 (offline_pages)               CPU 2 (alloc_contig_range)
+  start_isolate_page_range()
+    blocks are MIGRATE_ISOLATE
+                                      start_isolate_page_range()
+                                        -EBUSY on CPU 1's blocks
+                                      undo_isolate_page_range()
+                                        blocks are MIGRATE_MOVABLE
+  test_pages_isolated()
+    never succeeds again
 
-Current GCC merges the two reads, but nothing requires it. With
-mm/mempolicy.o built with -fno-inline -fno-ipa-sra, holding a bound
-task's slab_strict_numa allocation between the reads while a movable
-block earlier in the zonelist goes offline oopses every time:
+start_isolate_page_range() fails only on a block someone else isolated,
+after undoing its own, so this undo only ever clears another caller's.
+Return directly, as before alloc_contig_range() went pageblock granular.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000060
-  RIP: 0010:zone_to_nid+0x0/0x10
-  Call Trace:
-   kmem_cache_alloc_noprof+0x294/0x610
-   do_getname+0x34/0x230
+With offline_pages() parked after isolating a DIMM block and a 1G
+hugetlb allocation made over it, the offline on base still loops 30s
+later in 4 of 4 runs:
 
-mempolicy_slab_node() and zonelist_node_idx() are tail calls here, so
-neither appears in the trace.
+  offline_pages+0x5b2/0x1570
+  memory_subsys_offline+0x17e/0x470
+  device_offline+0x250/0x340
+  state_store+0x88/0x110
 
-Read the slot once and use that zone.
+With this patch the allocation still fails, and the offline completes in
+3 of 3 runs.
 
-Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
+Fixes: b2c9e2fbba32 ("mm: make alloc_contig_range work at pageblock granularity")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Link: https://patch.msgid.link/20261101021340.2251928-12-gourry@gourry.net
+Link: https://patch.msgid.link/20261027042204.3741307-5-gourry@gourry.net
 Reviewed-by: Zi Yan <ziy@nvidia.com>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+[ sashal: Used alloc_contig_range()’s start_isolate_page_range() call, which takes migratetype, 0, and gfp_mask in place of mode. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/mempolicy.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ mm/page_alloc.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 6da52764698d4..becdb230131d9 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -1916,6 +1916,7 @@ unsigned int mempolicy_slab_node(void)
- 	case MPOL_PREFERRED_MANY:
- 	{
- 		struct zoneref *z;
-+		struct zone *zone;
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 77e2522a43ee2..8841d29345d13 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -6294,9 +6294,13 @@ int alloc_contig_range(unsigned long start, unsigned long end,
+ 	 * put back to page allocator so that buddy can use them.
+ 	 */
  
- 		/*
- 		 * Follow bind policy behavior and start allocation at the
-@@ -1926,7 +1927,8 @@ unsigned int mempolicy_slab_node(void)
- 		zonelist = &NODE_DATA(node)->node_zonelists[ZONELIST_FALLBACK];
- 		z = first_zones_zonelist(zonelist, highest_zoneidx,
- 							&policy->nodes);
--		return zonelist_zone(z) ? zonelist_node_idx(z) : node;
-+		zone = zonelist_zone(z);
-+		return zone ? zone_to_nid(zone) : node;
- 	}
- 	case MPOL_LOCAL:
- 		return node;
++	/*
++	 * On failure this has undone its own isolation, and any other
++	 * isolated blocks in the range belong to someone else, e.g. offline.
++	 */
+ 	ret = start_isolate_page_range(start, end, migratetype, 0, gfp_mask);
+ 	if (ret)
+-		goto done;
++		return ret;
+ 
+ 	drain_all_pages(cc.zone);
+ 
 -- 
 2.53.0
 
