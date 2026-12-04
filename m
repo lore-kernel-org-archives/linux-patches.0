@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384092;
-	b=S6qdeVz7w+nqf/fYOwG6cHBNeddVadOu8QECyXRbHk8CpvImU2BsP/J8lPFbkYFCBWj3
-	 PXjpqn/ZexXm9v8QjpHGemw4eNHwMzs/c1/stZ+MjcVT8VpJX3PKAvHEZe2OEhT4vzPi7
-	 BNmzTJTjBh8wV/bipIZt7evF4Jg7n7sTt7KOphDJTkcPaKfmwet0/HBJUpFkSczpQMfej
-	 x9C8WseZ4+BAQL43MzMow2JP1d67BJvXT0vR9+7kKSgEeH6N+4RV/EPkeU+XGe2Fvpz2p
-	 YPqaEsnZK6EYgmSCJcbMpkmx3QNDzg3xeOYlfiXFQfPp9CbcQGajJwPIi9WZDWr4jYQ==
+	t=1796384094;
+	b=bu/3w/M50jNF1usQVB8HkIo2/lv6Wr572K5KyDGwGWRK1OIGOPSpSsd8sstRjH1aKriT
+	 b+8l1Cv4ZSzALZCs67mB+6spyBqS7FmCBbag93L0tgohw+VqZjQuDphKVyjN5pORLHnfR
+	 EYBlBVjOsB+Ne2LvdYAt7m+bDJEqHRkzscIM2WwnNFzMj1e5Ve8QvwdQUcAboO37djoN0
+	 PpFzadLApSHft0R/Y/8sIBuR9lMvmbyqiglhxcrSUBnJU4/tgBdG2cAAl6aBnKuWLjCTn
+	 GodT7OkJfbMyi9YjXeH0Gs/2wrKhjawuoiKNrt0Plarl77pFsuzbRCyzyE+HCuPjGaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384094;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FLmI84PWHVKJx6dS+Jg+FTSMt1HvZWRM00QHJS4dh0I=;
-	b=h9HtLroeSUMdeg6rB9KTCmfHf2MAlUxKn1uZE92w8+TBZB5RWorTIA/9piUvwVXFEnT9
-	 Qw9SgKqsCUZKlyfWCK13OxXdw8oGG1FPraZBklZaa5lbZb4ifXuurF7kqd34MSnfIO6UX
-	 eMD/9PghrykQZab/pwfXqv5xNgPJLKQjTlpQP6ql6NFPef+hNCjc2hoyC480GDyT+hDsZ
-	 6N1522xTvXOLz1Eu6VihRRYA0VzFc+qIzqZW2nGh6GRxjFDqdnlL6lbsHFJBQhEcnNH4P
-	 keu/hDZgcufkOgjVosww3P2uplrSdLAhRaMsOWGffSPXvxkFjcaj2v7S3LwCzaUh4mQ==
+	bh=YKNFjSZeGgdn4rKuCfmj/Bk34y5LR67Oe/0LUHiXT5A=;
+	b=Ondc35Pgr+hZWDzFg5CBhME/6fkrjLB0Lac+59/qII4LEzFSIXFAFg+w6127qEW37VJB
+	 MiqFO2UBn6kgektmD6OKZfkJtDP0TAjYpEmB3RkY19gxYwMd+eNWoLHSuI72aXMtcpMHC
+	 QteVUQuYweuBk/cUQkxMVUGIIVQ4KQ3+/8/HmVl3+k65HwZYYAr/TYvSkROjnHrkP6DI+
+	 JngcZpmGRnLv4Oi23uaSYlZS791cEwPo1nLSliYRGivGWgp2NbnOfxSosnooRGmN7wunx
+	 b7ABW8fSk7YJdviwzKzWX+A1DtxnP48w3XT9MGRMF+YzV30klLvsA15AsrhWMipcjqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UZFLuQjv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pEcK1wwO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE4C606A322;
-	Fri,  4 Dec 2026 11:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384F6606A322;
+	Fri,  4 Dec 2026 11:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UZFLuQjv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B0C1F000C2;
-	Fri,  4 Dec 2026 11:34:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pEcK1wwO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F001F000CE;
+	Fri,  4 Dec 2026 11:34:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384091;
-	bh=FLmI84PWHVKJx6dS+Jg+FTSMt1HvZWRM00QHJS4dh0I=;
+	s=korg; t=1796384094;
+	bh=YKNFjSZeGgdn4rKuCfmj/Bk34y5LR67Oe/0LUHiXT5A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UZFLuQjvYI6U7PGMA4t43IrXazNStNpHHvggW2icZI4z9eqjTnbuFTqSRfQYkzpkN
-	 F7JokuUxq3b0reYbvpJ2rUNyVIgQlka1NlpBApF1PYt+eudKiufm6AgxU1RiNnxi3P
-	 bvk2Pp57bqlzRfJmKpklkSHL/zPDDNuoYLrygefk=
+	b=pEcK1wwO8x0JGp1q3MdZN9YWBR3QyBuUdE8S6XxziWxO+GMLGQYn3k8gVcttUQsIM
+	 pzd6HuJkmthSW4GN6hrO8+xqPkDnz6QmlLZJuuPExb6ra/7Ip7NA03932DiuqwTSIY
+	 0kD0nEm29vbgjium3wS2yj3oDSB8MxRgjtVH0XkM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.12 491/555] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper
-Date: Fri,  4 Dec 2026 19:08:54 +0900
-Message-ID: <20261204100627.760660022@linuxfoundation.org>
+	koraynilay <koray.fra@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.12 492/555] smb: client: fix negative timestamps being read from smb
+Date: Fri,  4 Dec 2026 19:08:55 +0900
+Message-ID: <20261204100627.787256312@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,90 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: koraynilay <koray.fra@gmail.com>
 
-commit cbab12e5b4a7f49d5add4301de275351269cd431 upstream.
+commit 6a75ce0866bb1efe67947fc5536a476381d7a9d9 upstream.
 
-ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() resume the
-UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its return value.
+When reading a timestamp before epoch 0, cifs converts it from NT format
+to Unix format without normalizing it, leading to the nanoseconds field
+to be used as a negative number, which leads to a garbled stat command
+output.
 
-For clkscale_enable:
+This bug also violates a struct timespec64 invariant, as documented in
+the set_normalized_timespec64() kernel-doc:
+[...]
+ * Note: The tv_nsec part is always in the range of 0 <= tv_nsec <
+ * NSEC_PER_SEC.
+ * For negative values only the tv_sec field is negative !
+ */
 
- 1. The W-LUN is runtime suspended and clock scaling is disabled.
- 2. User space writes 1 to clkscale_enable.
- 3. ufshcd_clkscale_enable_store() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufshcd_clkscale_enable_store() enables clock scaling and resumes
-    devfreq while the W-LUN is still suspended.
+Reproducer, with /tmp as the local filesystem folder exported as [test]
+in ksmbd.conf and /mnt as the smb folder mounted with mount -t cifs:
 
-For auto_hibern8:
+  mount -t cifs //127.0.0.1/test /mnt -o username=user,password=pass
+  touch -d "1969-07-20 20:17:40.123456789" /tmp/test.txt
+  stat -c "Server local (/tmp):   %y" /tmp/test.txt
+  stat -c "CIFS client  (/mnt):   %y" /mnt/test.txt --cached=never
+  smbclient //127.0.0.1/test -U user%pass -c "allinfo test.txt"
 
- 1. The W-LUN starts a runtime suspend.
- 2. User space writes a new value to auto_hibern8.
- 3. ufshcd_auto_hibern8_update() sees that the W-LUN is not yet
-    suspended and calls ufshcd_rpm_get_sync().
- 4. ufshcd_rpm_get_sync() waits for the runtime suspend to finish and
-    then runs the W-LUN runtime resume.
- 5. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 6. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 7. ufshcd_auto_hibern8_update() writes REG_AUTO_HIBERNATE_IDLE_TIMER
-    while the W-LUN is still suspended.
+which prints (stat output is garbled because of negative value):
 
-Add ufshcd_rpm_resume_and_get() wrapping pm_runtime_resume_and_get() so
-failed resumes drop the usage reference automatically, and return early in
-ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() when it
-fails.
+  Server local (/tmp):   1969-07-20 20:17:40.123456789 +0000
+  CIFS client  (/mnt):   1969-07-20 20:17:41.()*+,--00 +0000
+  altname: TESTT~K6.TXT
+  [...]
+  access_time:    Sun Jul 20 20:17:40 1969 UTC
+  write_time:     Sun Jul 20 20:17:40 1969 UTC
+  [...]
 
-Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
+Fix this by using set_normalized_timespec64() in cifs_NTtimeToUnix().
+
+Fixes: 2ae83bf93882 ("[CIFS] Fix setting time before epoch (negative time values)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-3-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
+Signed-off-by: koraynilay <koray.fra@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ufs/core/ufshcd-priv.h |    5 +++++
- drivers/ufs/core/ufshcd.c      |    7 +++++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ fs/smb/client/netmisc.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/ufs/core/ufshcd-priv.h
-+++ b/drivers/ufs/core/ufshcd-priv.h
-@@ -317,6 +317,11 @@ static inline int ufshcd_rpm_get_sync(st
- 	return pm_runtime_get_sync(&hba->ufs_device_wlun->sdev_gendev);
- }
- 
-+static inline int ufshcd_rpm_resume_and_get(struct ufs_hba *hba)
-+{
-+	return pm_runtime_resume_and_get(&hba->ufs_device_wlun->sdev_gendev);
-+}
-+
- static inline int ufshcd_rpm_get_if_active(struct ufs_hba *hba)
- {
- 	return pm_runtime_get_if_active(&hba->ufs_device_wlun->sdev_gendev);
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -1778,7 +1778,9 @@ static ssize_t ufshcd_clkscale_enable_st
- 	if (value == hba->clk_scaling.is_enabled)
- 		goto out;
- 
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err)
-+		goto out;
- 	ufshcd_hold(hba);
- 
- 	hba->clk_scaling.is_enabled = value;
-@@ -4542,7 +4544,8 @@ void ufshcd_auto_hibern8_update(struct u
- 
- 	WRITE_ONCE(hba->ahit, ahit);
- 	if (!pm_runtime_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
--		ufshcd_rpm_get_sync(hba);
-+		if (ufshcd_rpm_resume_and_get(hba))
-+			return;
- 		ufshcd_hold(hba);
- 		ufshcd_configure_auto_hibern8(hba);
- 		ufshcd_release(hba);
+--- a/fs/smb/client/netmisc.c
++++ b/fs/smb/client/netmisc.c
+@@ -942,8 +942,7 @@ cifs_NTtimeToUnix(__le64 ntutc)
+ 	if (t < 0) {
+ 		abs_t = -t;
+ 		ts.tv_nsec = (time64_t)(do_div(abs_t, 10000000) * 100);
+-		ts.tv_nsec = -ts.tv_nsec;
+-		ts.tv_sec = -abs_t;
++		set_normalized_timespec64(&ts, -abs_t, -ts.tv_nsec);
+ 	} else {
+ 		abs_t = t;
+ 		ts.tv_nsec = (time64_t)do_div(abs_t, 10000000) * 100;
 
 
