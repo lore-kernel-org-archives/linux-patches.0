@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383668;
-	b=Z3LTDp3dLx1RsPpIjmTfoAELazmZNSErSmNj6XpquFLYG6JsR0cMp3VfoN2STMrgd8P1
-	 VAdu5cLbg4PvuipL3g/+Qecp/B41MYy42rs5ydWSRJVx5vGaSMhnRrBzaoPkE1iUW/RC0
-	 zvKbL/kcgBkG0uWbvPE0sXJ4lRmlRkXYltOLAYLUV/qfJa0N+PdjgxCDhzMrYgKTXcHoq
-	 Ylt+qYm/WmBpeYXCfRZD49N4KBHGZN3iABcBTyAomx/mW5FguSGUMeEUq3XD5dscmqgCZ
-	 Ekt5hxY8I1JJO+LuGTJQBnBGXixXsuCuNNYMeRxxwoqXWroFnmB7TBUhYuxhsTvzcCA==
+	t=1796383670;
+	b=R8WFNWA7IOUhbP0Z3/Q9MnzuAYwX2zeUl2imBqjXGh9KM/IeccjnGOtzpsfmwW4qWrOQ
+	 ngZSe3hh0+pl+im3CE1dA0+xwzeo8hhBShtHmpFMA1Q/tKopYVYsCGV13SJSsbMew0jMW
+	 5IT2vvo0IL0ylErCW44aTLysGwnXJ3sku5FV27R+ErYU+falHo29GMRZd6+wgteFwq9GS
+	 LmuIfU+ChN4HyulAuupatAKA5O5YnDGczlKKs+pqxrOHm+eO+ccdjb8Gj9h0mQcTPRVSD
+	 ikRvZaB99rJ0EBSyHsIe4/CAWuEi8UxgNBVsPaPmylw1SUriaoGW8arC9nR+CbspWFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383670;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7kx5kI6VMYy2cdDlE4IQ3WdrrI9oUkNDIxHf5/hlxi0=;
-	b=hJsm/I2GL86bbEDXazx/Vpx7WoCsL4cXZIRDHUk3O73ABxs8qbnCW74uIHMqkli52u4+
-	 DKfq+Qi5fx47166eZXy9unfxeisgG+8pfnR1sJYjayb+Xnp0TeK7zJLylUod56OOPFJtV
-	 u+vbD1PIfQk8H3W+tOsmpjKX/axabTt9v3xBP7+EZoRU5OlvaXcKkcgGA4MGlQaAr1DXs
-	 ziBGaFEuTixq2P4in2AfzpcS++41Q5DQ1MZydThyEWd2YrdqOIrps8agYuFRGDT0oOGLQ
-	 TnR5N9tlhomcZtPMpQXpoZNhEPt50XsXh8unHaTyCb4XG+1rWRcpwuAKF/XBMXkMGgA==
+	bh=Slg/Z60yezKKNZVfk8y2Y8Q12Wlb1NdfeslhryALXFk=;
+	b=fRQ4y6qlrMhW99AWfpr8qsAGyBIqLk6hgq5oHn+MM6+xvVDkoSlwIsQJDzbdyyZ6GoZW
+	 gZ4uaYIbYVzZJ8DbRh0IeHhcFTfWnOo/wh+rBtKws2Vu/AQ4AK1kI277b3Ku7ddfvI9l9
+	 pECWPGmSG8qrOqV/c/8gAnHkqmmkXie0ebd5oCvkA+yLgmIBmdtLNrPwLiXB518a2Jv/p
+	 oiPevhqavP+eFcYCHMmQgBBBGLjwo+TC6Y0vp+oocuHc29S7H73PcPeIhlZjG+cdTtxZj
+	 jfUtXHoc2ZSIyrTLPw/pFjUllaw1p06QRly8l05f8WmAOQxNjD4N3Jv10sKDBn37y5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lvbPmZnk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z2wydQyw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E574B606A322;
-	Fri,  4 Dec 2026 11:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF97606A322;
+	Fri,  4 Dec 2026 11:27:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lvbPmZnk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D1C1F000C2;
-	Fri,  4 Dec 2026 11:27:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z2wydQyw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BF51F000C2;
+	Fri,  4 Dec 2026 11:27:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383667;
-	bh=7kx5kI6VMYy2cdDlE4IQ3WdrrI9oUkNDIxHf5/hlxi0=;
+	s=korg; t=1796383670;
+	bh=Slg/Z60yezKKNZVfk8y2Y8Q12Wlb1NdfeslhryALXFk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lvbPmZnkStSEduKzcPVSSXQya/FsqCKWbGuIPTHCFrs4UNunu7nWbO2fOVHKeo/28
-	 6PeQt8V472KeltDwWWHAVcVyOsDSre7nwneJn62lD/unwjwcUoA0saG2fD937dOva7
-	 XLYtGDwnx1FnNJiflPZgFLZ237FyYfEYRqgxNLNU=
+	b=Z2wydQywBRgSf1jmMI9UaM+wb22aIT/eywu4fg5GReuxjLk7DCNp4Wa/CB9QscrU2
+	 rVPkcPdwW/kO4rdw7EbDmN9B1pntPVU11vaD60Yk1xsM6gpNheQaSuBorcCbAz9knT
+	 cjJcMZthF1cHDXRZB450CmmViUmP7cAdEePlu2R8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 319/555] bpf, sockmap: Clear the redirect target after the stream parser runs
-Date: Fri,  4 Dec 2026 19:06:02 +0900
-Message-ID: <20261204100621.724403212@linuxfoundation.org>
+Subject: [PATCH 6.12 284/555] net: systemport: restart DIM from the default profile on start
+Date: Fri,  4 Dec 2026 19:05:27 +0900
+Message-ID: <20261204100619.941242652@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,51 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sechang Lim <rhkrqnwk98@gmail.com>
+From: Nicolai Buchwitz <nb@tipi-net.de>
 
-[ Upstream commit 14f6b10422d640695803c621687f790f6f3d2401 ]
+[ Upstream commit 8e428e263fa4fd3a752db8d9e1e584307f446aae ]
 
-A stream parser can call bpf_sk_redirect_{map,hash}(), which store the
-target socket in skb->_sk_redir. sk_psock_strp_parse() never clears it,
-and it shares storage with skb->_skb_refdst, so skb_dst_drop() later
-passes the socket to dst_release():
+A close or suspend can cancel the pending profile work and leave DIM in
+DIM_APPLY_NEW_PROFILE, where net_dim() does nothing. Adaptive coalescing
+then stays stuck after the next open or resume. The poll also calls
+net_dim() after napi_complete_done(), so it can queue new work after
+napi_disable() has returned.
 
-  KASAN: null-ptr-deref in range [0x0000000000000128-0x000000000000012f]
-  RIP: 0010:percpu_counter_add_batch+0x24/0x220
-  Call Trace:
-   dst_release.part.0+0xc9/0x180
-   skb_release_head_state+0x1cc/0x2f0
-   sk_skb_reason_drop+0xbc/0x420
-   strp_done+0xcf/0x150
-   sk_psock_destroy+0x85e/0xb10
+Run net_dim() before completing NAPI. Reset the DIM state on start and
+begin from the default profile, which is what
+bcm_sysport_init_rx_coalesce() programs.
 
-Drop the dst before the parser runs, as the verdict paths do, and clear
-the redirect after it. The parser's redirect was never used.
-
-Fixes: e3526bb92a20 ("skmsg: Move sk_redir from TCP_SKB_CB to skb")
-Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261126101950.1682160-1-rhkrqnwk98@gmail.com
+Fixes: b6e0e875421e ("net: systemport: Implement adaptive interrupt coalescing")
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skmsg.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/broadcom/bcmsysport.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index d8589771a504a..a2fca0051cdb2 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -1155,7 +1155,9 @@ static int sk_psock_strp_parse(struct strparser *strp, struct sk_buff *skb)
- 	prog = READ_ONCE(psock->progs.stream_parser);
- 	if (likely(prog)) {
- 		skb->sk = psock->sk;
-+		skb_dst_drop(skb);
- 		ret = bpf_prog_run_pin_on_cpu(prog, skb);
-+		skb_bpf_redirect_clear(skb);
- 		skb->sk = NULL;
+diff --git a/drivers/net/ethernet/broadcom/bcmsysport.c b/drivers/net/ethernet/broadcom/bcmsysport.c
+index 2cb3693080744..8dfe9bbe8207a 100644
+--- a/drivers/net/ethernet/broadcom/bcmsysport.c
++++ b/drivers/net/ethernet/broadcom/bcmsysport.c
+@@ -1046,18 +1046,19 @@ static int bcm_sysport_poll(struct napi_struct *napi, int budget)
+ 	else
+ 		rdma_writel(priv, priv->rx_c_index << 16, RDMA_CONS_INDEX);
+ 
+-	if (work_done < budget) {
+-		napi_complete_done(napi, work_done);
+-		/* re-enable RX interrupts */
+-		intrl2_0_mask_clear(priv, INTRL2_0_RDMA_MBDONE);
+-	}
+-
++	/* net_dim() can queue work, so run it while NAPI is still owned */
+ 	if (priv->dim.use_dim) {
+ 		dim_update_sample(priv->dim.event_ctr, priv->dim.packets,
+ 				  priv->dim.bytes, &dim_sample);
+ 		net_dim(&priv->dim.dim, dim_sample);
  	}
- 	rcu_read_unlock();
+ 
++	if (work_done < budget) {
++		napi_complete_done(napi, work_done);
++		/* re-enable RX interrupts */
++		intrl2_0_mask_clear(priv, INTRL2_0_RDMA_MBDONE);
++	}
++
+ 	return work_done;
+ }
+ 
+@@ -1486,8 +1487,11 @@ static void bcm_sysport_init_dim(struct bcm_sysport_priv *priv,
+ {
+ 	struct bcm_sysport_net_dim *dim = &priv->dim;
+ 
++	memset(&dim->dim, 0, sizeof(dim->dim));
+ 	INIT_WORK(&dim->dim.work, cb);
+ 	dim->dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
++	/* Match the profile bcm_sysport_init_rx_coalesce() programs */
++	dim->dim.profile_ix = NET_DIM_DEF_PROFILE_EQE;
+ 	dim->event_ctr = 0;
+ 	dim->packets = 0;
+ 	dim->bytes = 0;
 -- 
 2.53.0
 
