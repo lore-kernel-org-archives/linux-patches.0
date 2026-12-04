@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380627;
-	b=EESVMLPzM6YyxvlUYr6Sw29904zF7bTv1OqcddnHxSxM20VYRSPZl8Zd9Iva1cFrKlbp
-	 ihByxyuAXDM0XlQ0t9/old7eT6R4sA0AbUWPb/t39VxGE2rxOxM0F09E4N/4UmtKxF6tZ
-	 yBjUO2Kk3DB9oo1Vohf7UvLSR29ZZoZe+YPA+Wlxu7/eCMIvK8c9m9rQQCaGjuYezd5jv
-	 5QaTSvVDefKLzZO8XD2oQ+Y7Tp6jwxi4IMzrNlNDVTS50pCiu4ndtI1zhoMgPQx8VW+yr
-	 Zu0d/jYHmhu6NPAmEA+jBdW0dFpuh6PRYwoyYh+uAs8J3IhYhiRDTCxLK2x3xwNXX9g==
+	t=1796380629;
+	b=Rzc25z9T07UlndFXZkB4fd9A/0hZmoJjk+05yzVTEfPrpoFMu1B14OdQzgL6b2pmA6yM
+	 XQlGRW15BGGXPlHGCDrYeD5iHVkjFhx7SSnZumjFeMnBzgrYE2IXod6SmtfnDNmb+baY0
+	 3GwmCDuiC0v/LVdraZoqwmzMvmAc9XirWrCsJTbhlZ1G4GXay8jT/dI5ir319IgmmckwD
+	 8G1vw3RSZ9EMgU3PdZ++MDpyytHcyjD6QA9zYUqJLDqY9xGijTUVG1109upcQwWef8jKP
+	 tLB4CwADNzF1S8y+UxilmX5c2sH2DAmaYz2AVYvSi8w0lJwbC40VZcbKLdV6WcP20rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7ALv8az6U+ZtqyeA2UoKGy42A4vdqMlVolzkKZxHYcI=;
-	b=pEsJmMEPa3n6BR7Jysvh72qthJfHcOJb11VleOkJ9gRo/iwA/Z4M5bI+GpXPIJW26eEM
-	 D5rW12Xtf3qaQhbe9AoKcFgG9ce8srNkz6V2KVude6TEupeJ9Fqv3yKZjKJ2ZfaPEh9mG
-	 HCUXBMNT1gc+uM9jnVfX55+8RibY8XxjZhofv/1unjkWMouZdyqXfeIqx8s55UPUn+nGE
-	 G0ch3CK7Nq5qzc1OtvMzlCxS0YJwCTCdIVyHgL8B4cKoso1fn76xL1UxtT7fsBS8eHR2G
-	 4rTpNCxi0U1ufHvogL3OZSDbU7ZG02zIa+28RZ8/zekjqP9CgeRur+LUSU1AIgEn22g==
+	bh=meYehL6HwUq31U7XZ4/wqSoaG0PP7K6DlIbR+cOGJDw=;
+	b=5tVNBTV+ZNZdluWs/3wUj3ODlVjoAAePo6vYOC28FIIdicNYo+eQ88Ii1BihuWGvCULf
+	 6hsQe4m/eHgbuoFtPoZcQF0tl9PrcYcT5jhfTDeb0kDIbMeFKoCg3r6Vh7uvMPLfWSuCs
+	 0GE7K4cUeW5DkJgsd9uQ6Cvv/P/+tjoCE2E8VRMb3lY0XSm4thTk2z7VK6hmc5kTLvqEF
+	 KOjk0wVdHUJ+uvWRS5SpYhLD3m0ikIAr9gSr5JWVECEZcrXWb+mc5OFOxw+O2IQn6ruFx
+	 oimW4H+XbZi+rucWrdlVW6cYTYw3htC597TlMCF7zIAtghQizW7MVBUW8s9BSDEQPkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OIQVgDM+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qOak6E43;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A93D606A6A5;
-	Fri,  4 Dec 2026 10:37:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86789606A682;
+	Fri,  4 Dec 2026 10:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OIQVgDM+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B801F00A02;
-	Fri,  4 Dec 2026 10:37:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qOak6E43
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05CDD1F00931;
+	Fri,  4 Dec 2026 10:37:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380627;
-	bh=7ALv8az6U+ZtqyeA2UoKGy42A4vdqMlVolzkKZxHYcI=;
+	s=korg; t=1796380629;
+	bh=meYehL6HwUq31U7XZ4/wqSoaG0PP7K6DlIbR+cOGJDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OIQVgDM+GyWSs8XrkLD5/gsRdju51wkFx+w7df7CHFhnLtEmzraewwZG47cmSICgM
-	 57Xcazuhdu6cCcZe8zn/R+NzXQ0Z8hXoqqiHWWkf2um0DSl5pI2fySh4g1JQeDZMkJ
-	 I8iO4lsDpT3/6Vtt10mNAbF1XuUT57XHeWxO1N7c=
+	b=qOak6E431eTjak3GeMzjcxvfaZLe6H7/UgbDqeJLIOEhBR466tRH39S2YGS8FzhKm
+	 I0l1lXGMoP3lf3xn0aiGPbnuUSpjBkd2ikRGAJxBBu8wzjg2++CllKYEh4g60b90bF
+	 spKsG1/c3SK7j/y/z3EB1ZjvicuiRPNutdwMWtrQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tengda Wu <wutengda@huaweicloud.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 314/742] perf: Prevent duplicate sigtrap task work enqueue
-Date: Fri,  4 Dec 2026 19:02:58 +0900
-Message-ID: <20261204100643.370590930@linuxfoundation.org>
+Subject: [PATCH 7.3 315/742] perf: Fix sigtrap for software events
+Date: Fri,  4 Dec 2026 19:02:59 +0900
+Message-ID: <20261204100643.398026645@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,107 +68,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tengda Wu <wutengda@huaweicloud.com>
+From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit e4c5112f01816b0ac6d74724545eca1195788c38 ]
+[ Upstream commit 38606d2911f7f2fe80388315da0c4a7fc98af0f8 ]
 
-The sigtrap handling in __perf_event_overflow() checks
-event->pending_work before calling task_work_add(), but only sets
-pending_work after the task work has been queued.
+perf_sigtrap() contains:
 
-This leaves a window where an NMI can interrupt task_work_add() and
-re-enter __perf_event_overflow() for the same (software/tracepoint)
-event. Since pending_work is still zero, the nested invocation can
-enqueue the same pending_task again.
+	WARN_ON_ONCE(event->ctx->task != current)
 
-The re-entrant call path looks like this:
+The warning assumes that an event's ctx->task always matches the task
+that ends up running the pending task_work. That assumption can be
+broken by the context fast-swap path.
 
-  __perf_event_overflow()
-    task_work_add()
-      <NMI>
-        __perf_event_overflow()
-          task_work_add()
+The failure sequence is:
 
-The nested invocation may enqueue pending_task before the outer
-invocation does. When the outer invocation resumes, it inserts the
-same task work entry again, potentially creating a cycle in the task
-work list.
+  1. A -> B switch, perf_event_context_sched_out() takes the fast path
+     and does WRITE_ONCE(ctx->task, next) / WRITE_ONCE(next_ctx->task, task).
+     An NMI then hits while the context is swapped, and
+     __perf_event_overflow() queues pending task_work on the *current*
+     task (A), even though the event now belongs to B's swapped-in
+     context view.
 
-As a result, perf_pending_task() may be executed repeatedly, leading
-to unbalanced event reference counting.
+  2. B -> A switch. Because A now has pending task_work,
+     nr_no_switch_fast is non-zero, so the slow path is taken and
+     ctx->task is *not* swapped back.
 
-Fix this by atomically claiming pending_work with cmpxchg_local()
-before calling task_work_add(). This ensures that only one invocation
-can enqueue the task work, even when another overflow occurs
-re-entrantly from an NMI.
+  3. A returns to user mode, task_work runs perf_pending_task() ->
+     perf_sigtrap(), and event->ctx->task no longer equals current,
+     tripping the WARN_ON_ONCE().
 
-Notably: sigtrap events must be per-task, meaning that the there is no
-concurrency, only re-entrancy.
+The nr_no_switch_fast bits hard rely on perf_pmu_disable() actually working. It
+turns out the software events do not implement the pmu::pmu_{dis,en}able()
+methods and generally ignore the state, making the above scenario worse in that
+an overflow can happen in the middle of swapping task contexts, making it
+impossible to reconstruct state.
 
-[peterz: clarify and rewrite]
+Ensure software and tracepoint events respect the disable state.
+
+Fixes: ca6c21327c6a ("perf: Fix missing SIGTRAPs")
 Fixes: c5d93d23a260 ("perf: Enqueue SIGTRAP always via task_work.")
-Signed-off-by: Tengda Wu <wutengda@huaweicloud.com>
+Reported-by: Tengda Wu <wutengda@huaweicloud.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/45bd71c976aea1a0e8bf5762dd6b6552e6009439.1795053619.git.wutengda@huaweicloud.com
+Tested-by: Tengda Wu <wutengda@huaweicloud.com>
+Link: https://patch.msgid.link/20261125161342.GP2669272%40noisy.programming.kicks-ass.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 34 +++++++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ include/linux/perf_event.h |  1 +
+ kernel/events/core.c       | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
 
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index 8a985486ab122..07b9d5a319996 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -1237,6 +1237,7 @@ extern const struct perf_event_attr *perf_event_attrs(struct perf_event *event);
+ extern void perf_event_print_debug(void);
+ extern void perf_pmu_disable(struct pmu *pmu);
+ extern void perf_pmu_enable(struct pmu *pmu);
++extern bool perf_pmu_enabled(struct pmu *pmu);
+ extern void perf_sched_cb_dec(struct pmu *pmu);
+ extern void perf_sched_cb_inc(struct pmu *pmu);
+ extern int perf_event_task_disable(void);
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index a62a1273fc691..cd070695f184b 100644
+index cd070695f184b..3b8aea12a2fc5 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -7767,9 +7767,15 @@ static void perf_pending_task(struct callback_head *head)
- 	rctx = perf_swevent_get_recursion_context();
+@@ -1366,6 +1366,12 @@ void perf_pmu_enable(struct pmu *pmu)
+ 		pmu->pmu_enable(pmu);
+ }
  
- 	if (event->pending_work) {
--		event->pending_work = 0;
- 		perf_sigtrap(event);
- 		local_dec(&event->ctx->nr_no_switch_fast);
-+		/*
-+		 * event->pending_work also acts as a 'lock' for
-+		 * event->{pending_addr, orig_type, attr.sig_data}. As such we
-+		 * must clear after perf_sigtrap is complete.
-+		 */
-+		barrier();
-+		event->pending_work = 0;
- 	}
- 	put_event(event);
- 
-@@ -10940,16 +10946,22 @@ static int __perf_event_overflow(struct perf_event *event,
- 
- 		notify_mode = in_nmi() ? TWA_NMI_CURRENT : TWA_RESUME;
- 
--		if (!event->pending_work &&
--		    !task_work_add(current, &event->pending_task, notify_mode)) {
--			event->pending_work = pending_id;
--			local_inc(&event->ctx->nr_no_switch_fast);
--			WARN_ON_ONCE(!atomic_long_inc_not_zero(&event->refcount));
--
--			event->pending_addr = 0;
--			if (valid_sample && (data->sample_flags & PERF_SAMPLE_ADDR))
--				event->pending_addr = data->addr;
--
-+		/*
-+		 * Software events can nest and attempt this recursively;
-+		 * claim the pending_work before task_work_add() recurses.
-+		 */
-+		if (cmpxchg_local(&event->pending_work, 0, 1) == 0) {
-+			if (!task_work_add(current, &event->pending_task, notify_mode)) {
-+				event->pending_work = pending_id;
-+				local_inc(&event->ctx->nr_no_switch_fast);
-+				WARN_ON_ONCE(!atomic_long_inc_not_zero(&event->refcount));
++bool perf_pmu_enabled(struct pmu *pmu)
++{
++	int *count = &this_cpc(pmu)->pmu_disable_count;
++	return *count == 0;
++}
 +
-+				event->pending_addr = 0;
-+				if (valid_sample && (data->sample_flags & PERF_SAMPLE_ADDR))
-+					event->pending_addr = data->addr;
-+			} else {
-+				event->pending_work = 0;
-+			}
- 		} else if (event->attr.exclude_kernel && valid_sample) {
- 			/*
- 			 * Should not be able to return to user space without
+ static void perf_assert_pmu_disabled(struct pmu *pmu)
+ {
+ 	int *count = &this_cpc(pmu)->pmu_disable_count;
+@@ -11147,6 +11153,9 @@ static int perf_swevent_match(struct perf_event *event,
+ 				struct perf_sample_data *data,
+ 				struct pt_regs *regs)
+ {
++	if (!perf_pmu_enabled(event->pmu))
++		return 0;
++
+ 	if (event->attr.type != type)
+ 		return 0;
+ 
+@@ -11527,6 +11536,9 @@ static int perf_tp_event_match(struct perf_event *event,
+ 				struct perf_raw_record *raw,
+ 				struct pt_regs *regs)
+ {
++	if (!perf_pmu_enabled(event->pmu))
++		return 0;
++
+ 	if (event->hw.state & PERF_HES_STOPPED)
+ 		return 0;
+ 	/*
 -- 
 2.53.0
 
