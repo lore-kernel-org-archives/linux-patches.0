@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383971;
-	b=zgMFx05WossyqqUVMcSuZAixsgDWHqMINC1o5d29MUsAyGfwCAXb8HGa6btqqWL3fw6m
-	 XvJfwQHtyh77AoxzSF3I9mu8nroqAvdqSQACViQkBd6ZWwb/k6uQCn+roZtdYZhmxGbdf
-	 TKF7JbL9QbZsznRSeVyfOu93KhmLoNBB4n+SdpZiTSBt2/YdurKGbLz1HmDi92XMKZvlr
-	 IZVc4NlnvRKdfdFhWPV0t3jDOZQLswaJAYDpScv/h+YMSU+adm6WzTxIFRt1YXrCp53KP
-	 eHd1KsLnUd4tRXzsvvoiCFPj36vS8u+DuNoVsDyUh9hwe/xwMT5wlpCEqoBRkx6gB9w==
+	t=1796383973;
+	b=vshxlzebQM8HevqMmxwoGs2Sn/2wmaPTfO6qcFt05DyAmJmcy4eOfjTcjRJ3lLqFa8u2
+	 ZRdeNjJh15ea53QqIvSmIG85oPUHAB5bq00WUazY+hP22FA5JjCdY/GFYKdTdnMIkmnSP
+	 5bDRWvfL6cR+GY8c4Fhfxd2cSiRqG7eKQnmgNwINvYg16xs3BhNxdau/PE++vM0xWzCO6
+	 IUo8CaS+M1eW4C9cCUJFuLSO6fX2IcUWZX/hiwBeC2/Uns5DeYFIFPrGdkj4bOrby+cnz
+	 mfvU4sHJjvytHRrZ3iE7m9hKrhX93QnnOXrUUpIQYaU5/VMeXzAlKxT6qknaPpZxEbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383973;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=joMsYWCB6jb545/lWxSIwIh6avgK6vpyXDvL+bGg9eU=;
-	b=T8T/PC16s0sk6ru3g8ua+Us1XUucR5iTWB06Ww/MWFb+Gtnge6yZLcPiET5TpvnXd6S3
-	 5u3BDoRaXDHQMKg2eFhcgPAp8NobJKRCiV1qZq7AVobDvmzOoaMGuXb60zjzhZ8OL+nwX
-	 m2IxbpTc1HhSHa/VnFUawL1qs2Y/ihY0U8dlIV7idBrwKoNeMtZ9xbt2VWRkPb2iEICoB
-	 b5PIbj7yYYM9Y4SDfSwyoeWKP2145cyg6E5UUxW3RZEQ69cFRhbJrV5Y0bdZk26NaOQNn
-	 pVLcs12RNYg38nQ14OpjJy6vbwquPxTTTTmLoaYmqqvImM90mGwGc+xFyvyzXAKTvvw==
+	bh=7H7fV1G39xFKZ6IYXV47fPR89q+iTCbtImF2ZcBFPvg=;
+	b=hCQVJFxKchd+GRnu8ywxYHNZeksCCZvtGP4qac5UA6PXY0MpE/JJnP5cH3C83RbPr2J3
+	 er4dKPz3IDaUQHub3nHdlUDz0BLf7c8lYgGCkT9E/r0iyPs9Xe+FsZKNCpF1jBfsjbLS8
+	 1CGFtOAYZX2fLzLTZ5ts5RuiastAAxYsaRcYpoUdqpUf2+zimhhupG3+H4NWNw3hURN5e
+	 +bMo/8P78GDPz8pFBaGXqDfTy9OwcqIG2TbJLEpfnRZoVgrh6ctmOaVlaajFU6fR/RgK/
+	 YPkRe4MRcjfDoFcW0xRK2MYITOL37miEwdGdCFRHjztq6twGgN2A1wx4ib28kiVvoaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XGUiCVS4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fvs13hNB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BF3606A336;
-	Fri,  4 Dec 2026 11:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B610E606A68E;
+	Fri,  4 Dec 2026 11:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XGUiCVS4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC411F00897;
-	Fri,  4 Dec 2026 11:32:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fvs13hNB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 217491F000C2;
+	Fri,  4 Dec 2026 11:32:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383970;
-	bh=joMsYWCB6jb545/lWxSIwIh6avgK6vpyXDvL+bGg9eU=;
+	s=korg; t=1796383973;
+	bh=7H7fV1G39xFKZ6IYXV47fPR89q+iTCbtImF2ZcBFPvg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XGUiCVS4Nq/N9AvMS1zEOfBUzqC/9qnq/W1HpXiHb4bW5K1Ad54Sxx12hT/ujuE4n
-	 iYefs2v3usu199aaymSQv8GRp4/hOfHjLdYeslQGdmgXwmFbFZJzdamqFj6hImHjt7
-	 8L+YawilURJWbFcg7H0+BO0GQjmRS+PQ8vOVQTYk=
+	b=fvs13hNB+N5OTI3lqcRKXwof12RBgKoRyo3xa3/JeQ/oF9rsbzildssqsVT4mvsZ+
+	 6qPgnBQwjL1/2OxzmqYTqIi60bodcoD20BzCnjGoVgfvGKCvUsJ/4rCbTQXjtETFGR
+	 k8WSeClrqdX1Z/6pEzeJAk3w6L2CihWDLp7avudQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+4a4f9998e2b4b490@bugs.sh,
-	Boyan Liu <yymhvert@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.12 442/555] scsi: sd_zbc: Cap zone report count by buffer size
-Date: Fri,  4 Dec 2026 19:08:05 +0900
-Message-ID: <20261204100626.385105967@linuxfoundation.org>
+	Gautam Menghani <gautam@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.12 416/555] KVM: PPC: Book3S HV: Take SRCU read lock around kvmppc_h_page_init() call
+Date: Fri,  4 Dec 2026 19:07:39 +0900
+Message-ID: <20261204100625.561964725@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,87 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Boyan Liu <yymhvert@gmail.com>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit 612293fb469c81408829e6325bae25725968986f upstream.
+commit b04be22bf6ea06b92bff7850328a8057b8d964ae upstream.
 
-sd_zbc_report_zones() limits descriptor parsing to the requested zone
-count and the device-reported ZONE LIST LENGTH, but not to the number of
-descriptors that fit in the allocated report buffer. A malicious or
-malfunctioning device can report an oversized length and cause
-out-of-bounds reads while the descriptors are parsed:
+Since there is no srcu read lock around kvmppc_h_page_init(), a
+"suspicious rcu_dereference_check() usage" can be triggered by running
+host linux with CONFIG_PROVE_RCU=y and the following code in the guest:
 
-    BUG: KASAN: slab-out-of-bounds in sd_zbc_report_zones (drivers/scsi/sd_zbc.c:256)
-    Read of size 8 at addr ffff88802c8d2610 by task kworker/u8:2/37
-    Call Trace:
-     sd_zbc_report_zones (drivers/scsi/sd_zbc.c:256)
-     blk_revalidate_disk_zones (block/blk-zoned.c:2354)
-     sd_zbc_revalidate_zones (drivers/scsi/sd_zbc.c:566)
-     sd_revalidate_disk (drivers/scsi/sd.c:3898)
-     sd_probe (drivers/scsi/sd.c:4101)
+plpar_hcall_norets(H_PAGE_INIT, H_ZERO_PAGE, phys_addr, 0);
 
-Cap the descriptor count with min3() over the remaining requested zones,
-the device-reported count, and max_in_buf derived from buflen. This
-matches nvme_ns_report_zones() and preserves iteration over reports that
-require multiple commands. Use shared constants for the REPORT ZONES
-header and zone descriptor sizes.
+ =============================
+ WARNING: suspicious RCU usage
+ 7.0.0-dirty #227 Not tainted
+ -----------------------------
+./include/linux/kvm_host.h:1074 suspicious rcu_dereference_check() usage!
 
-[mkp: define constants]
+other info that might help us debug this:
 
-Fixes: d41003513e61 ("block: rework zone reporting")
-Cc: stable@vger.kernel.org
-Reported-by: co+4a4f9998e2b4b490@bugs.sh
-Signed-off-by: Boyan Liu <yymhvert@gmail.com>
-Link: https://patch.msgid.link/20261028061651.110435-1-yymhvert@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+rcu_scheduler_active = 2, debug_locks = 1
+1 lock held by qemu-system-ppc/2093:
+ #0: c000000354197ab0 (&vcpu->mutex){+.+.}-{3:3}, at: kvm_vcpu_ioctl+0x10c/0xaf0
+
+stack backtrace:
+CPU: 30 UID: 0 PID: 2093 Comm: qemu-system-ppc Not tainted 7.0.0-dirty #227 PREEMPT(full)
+Hardware name: IBM,9080-HEX POWER10 (architected) 0x800200 0xf000006 of:IBM,FW1060.60 (NH1060_158) hv:phyp pSeries
+Call Trace:
+[c00000033e1bf430] [c000000001b3dbd4] dump_stack_lvl+0xc8/0x130 (unreliable)
+[c00000033e1bf470] [c0000000003da964] lockdep_rcu_suspicious+0x1f4/0x290
+[c00000033e1bf520] [c000000000231424] gfn_to_memslot+0x1b4/0x1c0
+[c00000033e1bf560] [c00000000023637c] kvm_clear_guest+0x9c/0x110
+[c00000033e1bf5c0] [c0000000002714a4] kvmppc_h_page_init+0x160/0x1a0
+[c00000033e1bf610] [c00000000026c040] kvmppc_pseries_do_hcall+0x1930/0x1940
+[c00000033e1bf6d0] [c00000000026fb18] kvmppc_vcpu_run_hv+0x268/0x800
+[c00000033e1bf7a0] [c000000000246b30] kvmppc_vcpu_run+0x30/0x50
+[c00000033e1bf7c0] [c000000000241ed4] kvm_arch_vcpu_ioctl_run+0x364/0x530
+[c00000033e1bf860] [c00000000022b870] kvm_vcpu_ioctl+0x1b0/0xaf0
+[c00000033e1bfa50] [c0000000009b4514] sys_ioctl+0x144/0x190
+[c00000033e1bfab0] [c000000000034330] system_call_exception+0x170/0x370
+[c00000033e1bfe50] [c00000000000d05c] system_call_vectored_common+0x15c/0x2ec
+
+Fix this by taking a srcu read lock around kvmppc_h_page_init().
+
+Fixes: 2d34d1c3bbfd ("KVM: PPC: Book3S HV: Implement virtual mode H_PAGE_INIT handler")
+Cc: stable@vger.kernel.org # 5.2+
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261012082922.218799-5-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/sd_zbc.c     |    9 +++++++--
- include/scsi/scsi_proto.h |    3 +++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ arch/powerpc/kvm/book3s_hv.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/scsi/sd_zbc.c
-+++ b/drivers/scsi/sd_zbc.c
-@@ -228,7 +228,7 @@ int sd_zbc_report_zones(struct gendisk *
- {
- 	struct scsi_disk *sdkp = scsi_disk(disk);
- 	sector_t lba = sectors_to_logical(sdkp->device, sector);
--	unsigned int nr, i;
-+	unsigned int nr, i, max_in_buf;
- 	unsigned char *buf;
- 	u64 zone_length, start_lba;
- 	size_t offset, buflen = 0;
-@@ -247,13 +247,18 @@ int sd_zbc_report_zones(struct gendisk *
- 	if (!buf)
- 		return -ENOMEM;
- 
-+	max_in_buf = (buflen - ZBC_REPORT_ZONES_HEADER_SIZE) /
-+		ZBC_ZONE_DESCRIPTOR_SIZE;
-+
- 	while (zone_idx < nr_zones && lba < sdkp->capacity) {
- 		ret = sd_zbc_do_report_zones(sdkp, buf, buflen, lba, true);
- 		if (ret)
- 			goto out;
- 
- 		offset = 0;
--		nr = min(nr_zones, get_unaligned_be32(&buf[0]) / 64);
-+		nr = min3(nr_zones - zone_idx,
-+			  get_unaligned_be32(&buf[0]) / ZBC_ZONE_DESCRIPTOR_SIZE,
-+			  max_in_buf);
- 		if (!nr)
- 			break;
- 
---- a/include/scsi/scsi_proto.h
-+++ b/include/scsi/scsi_proto.h
-@@ -419,6 +419,9 @@ enum zbc_zone_reporting_options {
- 
- #define ZBC_REPORT_ZONE_PARTIAL 0x80
- 
-+#define ZBC_REPORT_ZONES_HEADER_SIZE	64
-+#define ZBC_ZONE_DESCRIPTOR_SIZE	64
-+
- /* Zone types of REPORT ZONES zone descriptors */
- enum zbc_zone_type {
- 	ZBC_ZONE_TYPE_CONV		= 0x1,
+--- a/arch/powerpc/kvm/book3s_hv.c
++++ b/arch/powerpc/kvm/book3s_hv.c
+@@ -1368,9 +1368,11 @@ int kvmppc_pseries_do_hcall(struct kvm_v
+ 			ret = kvmhv_copy_tofrom_guest_nested(vcpu);
+ 		break;
+ 	case H_PAGE_INIT:
++		idx = srcu_read_lock(&kvm->srcu);
+ 		ret = kvmppc_h_page_init(vcpu, kvmppc_get_gpr(vcpu, 4),
+ 					 kvmppc_get_gpr(vcpu, 5),
+ 					 kvmppc_get_gpr(vcpu, 6));
++		srcu_read_unlock(&kvm->srcu, idx);
+ 		break;
+ 	case H_SVM_PAGE_IN:
+ 		ret = H_UNSUPPORTED;
 
 
