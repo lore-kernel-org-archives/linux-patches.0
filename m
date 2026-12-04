@@ -1,52 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380841;
-	b=eEbhtFiKqYnSAfDJiPgFyT/5ZeQpv0ZYfUXHkczTrFHysH5jlVs349yx1pZ4rM7sALdm
-	 mvzkI/uvwO+JYoqYJlJGT2gL7x1icYAXk+2XhthmYxxLKCF34ZpqfWGUbxg6SS5rqL63j
-	 ppjlkhrOykgTTcWRj7js+r5hpWGg2E/1lqqCZep1ZFaoauIwbE5oYOKhEJ2c6Abdgpig4
-	 wmctKha7+EwvcaaDWTGUhVnKN7jcbYkwCAiCEjFk8ffl3EMO8HApKf9YseSEHUx8YqE4v
-	 bXahwOL9/K0Lg0L5G/inqbiLzOWj3GSa05zYxp2ffM0WHLLzDBxlfI3XfadJyUCgKtA==
+	t=1796380843;
+	b=WKRKry5RS22sQ741XpdZkvD4E9IBaSScRQUf4REEmR6L1aX0J8qdj9f50QYMrPtiN5wu
+	 d1tpfPBBG1wiyYCwDdw2wmMKaUmuk47V1T/BOxi3aTvzRhyqzKpEdkg1mFpTh2/hfJMYk
+	 Gq5TWVbWTvKLK5vQy5bhwpz1mNbi7+Rn6lpBXrEhkh9WyyuYYG2dGUrcnlX0NaEkl/02I
+	 ORg+YAH0tdBPJFALhenvZXHl/RJLkkc2OYTFsqFMiqFJrU5U021mx3t6td5AthPohed4D
+	 b4j3u4TPXlglJdaX6Ek22hxxYhy21jCJBDUsdwtaY9txpbd0yT7mtYYNqUXigw9lhhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380843;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rTEI2nlY+2i7jkHyPlwAvlF9MnfIxWs41BanLZUB+P4=;
-	b=JKKwTDfDY/U7IKJnbfgUAnS7eI5u1g5McR3FbV62LyBJ8G/jBTGsWZtcSxsmtijGXs2y
-	 uc7zcQVqXdzQOCapKX2lJpR1LxA0zPw3ElEHO+/aohiE6lfm2BCPYDRWnVQk62lAQGBEj
-	 4Vz7zqOT4wQXE+hYk7lFkJrlpBKCGyIY5IjnvFpj2OkCNfK5v8eTUMcsfZYzeAjey+2id
-	 WcQMppdIF/B4RpxUAraQBL21q6IylwULWMhqmCxRX1XT883pVmYI5zeZgZjdADQ1wjZQj
-	 FGvq1yFtcaZpqODGuOiNPaTjnMD3QLVd3Sqp5TsBqInTni7MluPl6mWcYlc1joTI8fA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hcRnDZrSGx0+9yR5tPSbe5T81hIIHDMIwgkNEdlzRlI=;
+	b=5HurBB19U+aVfR8Lve90s9pHxtRVAFdSEfOFVHnNbxw5S2fqPPufNRC1Wv+8DVoEsIcG
+	 2UTTO/U89luHi0Ge6GGJ67qBV769S+H64zQEagVsYQc3vl6gTeLrK4VoWmF3KjSjqkJyB
+	 yH6CbKnVbLWfGGr/6L3yGB6hM886Vk/+5EWxKsetMwdM/+kJXDnOMOVTXg05ipv5W7GIx
+	 DOkQD/Ml1QWw8iAvj+s/+BhBSkg1LB/4105teqZT1n4oM6PqMZtIKY2lMZdJZkNAC/riv
+	 gbfvJYVEhXvN7WIPFhLdVsO3q4xG3yAo//Tg+pojzv0Ma72qttVzqsOktFfq99YNOlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kdsv8pGC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n6G5YCIF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9A7606A322;
-	Fri,  4 Dec 2026 10:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D362B606A322;
+	Fri,  4 Dec 2026 10:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kdsv8pGC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382ED1F000C2;
-	Fri,  4 Dec 2026 10:40:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n6G5YCIF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 554621F000C2;
+	Fri,  4 Dec 2026 10:40:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380841;
-	bh=rTEI2nlY+2i7jkHyPlwAvlF9MnfIxWs41BanLZUB+P4=;
+	s=korg; t=1796380843;
+	bh=hcRnDZrSGx0+9yR5tPSbe5T81hIIHDMIwgkNEdlzRlI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kdsv8pGCy864ctQM3HxYgewrYHAjpkEMyOUZj8/cMKwhWzmRSvipyRt3qACza6zIw
-	 HJ1CWe0Yq/kTDUsx8MhzvYl2kh8sZxaXTgo+RjKWH1NTsokEXYu2oTIOzUuDyK26U4
-	 LnUHJ8HpLlbiMK8FRFwp7yjqYZM6FjFNRGqTlKCI=
+	b=n6G5YCIFVAqx9hRZKryso/sctas4RPOV2HllHKvYJMQaqRP1psoPbV11bZoKYvxde
+	 j2plDdxIz18+VeAe4df9PJC/Ioou1BT4DxLA/2ppmq+z2nynImb51AIIGHV9mwrp/x
+	 IV+gJjlowIH6xWWXYCaoaEl03K2PPbRLtDqg/kU0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	yzddMr6 <yzddmr6@gmail.com>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 7.3 440/742] ASoC: qcom: q6dsp-lpass-clocks: Set driver data before registering clocks
-Date: Fri,  4 Dec 2026 19:05:04 +0900
-Message-ID: <20261204100646.848444344@linuxfoundation.org>
+	Christian Brauner <brauner@kernel.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	James Morris <jmorris@namei.org>,
+	John Johansen <john.johansen@canonical.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	"Serge Hallyn (AMD)" <sergeh@kernel.org>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+Subject: [PATCH 7.3 449/742] capabilities: Check PR_SET_SECUREBITS with ns_capable()
+Date: Fri,  4 Dec 2026 19:05:13 +0900
+Message-ID: <20261204100647.083479873@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,111 +70,105 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: yzddMr6 <yzddmr6@gmail.com>
+From: Mickaël Salaün <mic@digikod.net>
 
-commit bd6e011c8121c909daf51c78b56bb3bf7f467889 upstream.
+commit 2ff5a29db0f542226d5bd029459de9703fc2a2ae upstream.
 
-The clk ops of the q6dsp clock controller look up struct q6dsp_cc with
-dev_get_drvdata(), but q6dsp_clock_dev_probe() sets the driver data only
-after it has registered the clocks and added the OF clock provider. A
-consumer that gets and prepares one of the clocks in between
-dereferences a NULL pointer.
+PR_SET_SECUREBITS checks CAP_SETPCAP with cap_capable(), which skips the
+LSM capable hooks, so a task can change privileged securebits despite an
+LSM denial.
 
-fw_devlink does not keep consumers out of that window. The q6prm and
-q6afe clock controllers are described below the ADSP remoteproc node,
-and their devices are only created once the ADSP has booted and its
-GPR/APR services have come up, long after the remoteproc device has
-bound. fw_devlink therefore makes the remoteproc device the supplier of
-their consumers. A consumer such as the LPASS LPI pinctrl then just
-defers until of_clk_get() succeeds, and its retry from the deferred
-probe worker can run while the clock controller is still in its probe.
+Use ns_capable() instead, as PR_CAPBSET_DROP already does.  Move the
+check to a helper that only requires CAP_SETPCAP when needed, so that
+changes limited to the unprivileged securebits still do not reach the
+LSMs or set PF_SUPERPRIV.
 
-That happened once on a Xiaomi Pad 8 Pro (SM8750). While the LPI pinctrl
-probe registered its GPIO chip, gpiolib read a GPIO direction, which
-runtime resumed the device and prepared its q6prm vote clocks through
-pm_clk. The prepare op then faulted with a NULL pointer dereference at
-virtual address 0x350 (trimmed):
-
-  pc : clk_vote_q6dsp_block+0x24/0x58 [snd_q6dsp_common]
-  lr : clk_core_prepare+0x7c/0x298
-  Call trace:
-   clk_vote_q6dsp_block+0x24/0x58 [snd_q6dsp_common] (P)
-   clk_core_prepare+0x7c/0x298
-   clk_prepare+0x28/0x44
-   pm_clk_resume+0x10c/0x188
-   pm_generic_runtime_resume+0x2c/0x44
-   ...
-   __pm_runtime_resume+0x50/0x94
-   ...
-   lpi_gpio_get_direction+0x4c/0x8c [pinctrl_lpass_lpi]
-   gpiochip_add_data_with_key+0x7b0/0x10dc
-   devm_gpiochip_add_data_with_key+0x38/0x8c
-   lpi_pinctrl_probe+0x2b8/0x320 [pinctrl_lpass_lpi]
-   ...
-   deferred_probe_work_func+0x88/0xc0
-
-0x350 is the offset of desc in struct q6dsp_cc; the driver data pointer
-it was loaded from was NULL. The oops left the clk prepare_lock held,
-which blocks every later clk_prepare(), and the system did not finish
-booting.
-
-On mainline the window is short, but it includes a wait for prepare_lock
-in clk_core_reparent_orphans(), which of_clk_add_hw_provider() calls
-right after listing the provider. The kernel that hit this had
-out-of-tree changes to drivers/clk/clk.c that do more work at that
-point, which makes the window wider.
-
-Both q6afe-clocks and q6prm-clocks use q6dsp_clock_dev_probe(). Set the
-driver data before the first clock is registered.
-
-The oops was analysed and the fix written with the help of an AI coding
-assistant.
-
-Fixes: 9ab71ac37240 ("ASoC: qdsp6: q6afe-clocks: move audio-clocks to common file")
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Günther Noack <gnoack@google.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: John Johansen <john.johansen@canonical.com>
+Cc: KP Singh <kpsingh@kernel.org>
+Cc: Matt Bobrowski <matt@bobrowski.net>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Serge Hallyn <serge@hallyn.com>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: yzddMr6 <yzddmr6@gmail.com>
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261115-upstream-q6dsp-clk-drvdata-v1-1-4d7dbea52e52@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+Fixes: 3898b1b4ebff ("capabilities: implement per-process securebits")
+Link: https://patch.msgid.link/20261118145431.2551578-2-mic@digikod.net
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ security/commoncap.c |   45 +++++++++++++++++++++++----------------------
+ 1 file changed, 23 insertions(+), 22 deletions(-)
 
---- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-+++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-@@ -146,6 +146,12 @@ int q6dsp_clock_dev_probe(struct platfor
- 	cc->dev = dev;
- 	q6dsp_clks = desc->clks;
- 
-+	/*
-+	 * The clk ops look up cc through the driver data, so set it before
-+	 * any of the clocks can be prepared.
-+	 */
-+	dev_set_drvdata(dev, cc);
-+
- 	for (i = 0; i < desc->num_clks; i++) {
- 		unsigned int id = q6dsp_clks[i].clk_id;
- 		struct clk_init_data init = {
-@@ -174,12 +180,6 @@ int q6dsp_clock_dev_probe(struct platfor
- 			return ret;
- 	}
- 
--	ret = devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
--	if (ret)
--		return ret;
--
--	dev_set_drvdata(dev, cc);
--
--	return 0;
-+	return devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
+--- a/security/commoncap.c
++++ b/security/commoncap.c
+@@ -1283,6 +1283,26 @@ static int cap_prctl_drop(unsigned long
+ 	return commit_creds(new);
  }
- EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
+ 
++/*
++ * Doing anything with securebits requires privilege (go read about the
++ * "sendmail capabilities bug"), except for unprivileged bits.  Indeed, the
++ * SECURE_ALL_UNPRIVILEGED bits are not restrictions enforced by the kernel but
++ * by user space on itself.  Only checking CAP_SETPCAP when it is needed keeps
++ * LSMs from seeing (and logging) a capability check for unprivileged changes.
++ */
++static bool securebits_need_setpcap(unsigned long old, unsigned long new)
++{
++	const unsigned long unpriv_and_locks = SECURE_ALL_UNPRIVILEGED |
++					       SECURE_ALL_UNPRIVILEGED << 1;
++	const unsigned long changed = old ^ new;
++
++	/* For legacy reasons, a non-change requires privilege. */
++	if (!changed)
++		return true;
++
++	return changed & ~unpriv_and_locks;
++}
++
+ /**
+  * cap_task_prctl - Implement process control functions for this security module
+  * @option: The process control function requested
+@@ -1346,28 +1366,9 @@ int cap_task_prctl(int option, unsigned
+ 			/* cannot change a locked bit */
+ 			return -EPERM;
+ 
+-		/*
+-		 * Doing anything requires privilege (go read about the
+-		 * "sendmail capabilities bug"), except for unprivileged bits.
+-		 * Indeed, the SECURE_ALL_UNPRIVILEGED bits are not
+-		 * restrictions enforced by the kernel but by user space on
+-		 * itself.
+-		 */
+-		if (cap_capable(current_cred(), current_cred()->user_ns,
+-				CAP_SETPCAP, CAP_OPT_NONE) != 0) {
+-			const unsigned long unpriv_and_locks =
+-				SECURE_ALL_UNPRIVILEGED |
+-				SECURE_ALL_UNPRIVILEGED << 1;
+-			const unsigned long changed = old->securebits ^ arg2;
+-
+-			/* For legacy reason, denies non-change. */
+-			if (!changed)
+-				return -EPERM;
+-
+-			/* Denies privileged changes. */
+-			if (changed & ~unpriv_and_locks)
+-				return -EPERM;
+-		}
++		if (securebits_need_setpcap(old->securebits, arg2) &&
++		    !ns_capable(current_user_ns(), CAP_SETPCAP))
++			return -EPERM;
+ 
+ 		new = prepare_creds();
+ 		if (!new)
 
 
