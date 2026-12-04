@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383859;
-	b=UfJowGG82gZVkcdqOAxqyGvkxIleR5Sl6+qHLcmaXDiC6xOTbItoxRdRmDvG90eCJLyC
-	 I//AWRzkXU8M9fJLARfl5r8opYmSwreMJ7UH656HhuJrjI37ObCMfASpQHMpRQvh3HPj0
-	 SaD/Yz6cbfFd1NskFBDsng/3ELZMl+G/NabRg6J9W5E3Wec/jB5wovCY91RUFsHHEXyGp
-	 g+ZwRo2exCJznwa68l1F0eZExPGVL7KBVeU4/CKvho21zWL01+lZ8gO9ohVoS5LCaVtqz
-	 a4sb3tl41f/jX75Ehe2NL0BeKo1r+Y8a1UsU1HT3dDetlFhYgFD8xL2ybEgoR+iFjAg==
+	t=1796383862;
+	b=2U01SRjNJvpB+udnFcrJ2936UZeygWhv8DrFfAQ3u1zXb8WlvkF0M9ffpM2XcD7DeXwp
+	 VK1OnWhAWeCpDivplpaVy7GSgSZ+VE848/ra8/ZsVAWV5CEnefo9cK2izxyoxwZe04MZa
+	 vrnMd9m1XsoxPrGSkRUaFu/AKIHN6nWBcolDgS28PXu4DjWGqtZxdNHmqgcBcKGzSAbls
+	 i1PaTk65de77VQP/EVS4nZ3bG4TmMiK+Mb1dymvL4Xd04w7zUVfDBEtnrT8qrHWmGyIfz
+	 UK6xQrlbUWIonKyYALGf+6PGoKf+5xZwBqFf8jM5UNFYfrqnnZ4tLSja83yYhM+nKQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383862;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xM8drQJFJUMmnPP+vMbn1QvINDqDRHOJi/CAA+hsbGE=;
-	b=Ov7nwbfKUBJlzCcK3KvCUBlf+nZ4KetnI9xgrq4qTkGKwHt0MyxSH6SRXmFBwbG1lYrK
-	 OGKE+dksFruBCR6D+cZdGr/7eWO1zCb4YMpz9gHvjHKfhSJzjs+G3Mivj9VxYgLB8hudX
-	 qt2glOpfnrJasIb8/23J4L3Po7XUzsVLYi+NksrsFz547C/VN0BMMuy6FaQV9s5jzrwVC
-	 vn5DPuYJ2otcHDLDISpoJ8Tdkk4X4QlkWAu/h7fIeh3tLWQitz5b8lNlHhGC59T+UqgD2
-	 itCwEBKmqgA+gfDuq0uODxDYLL8auXj37xMfAApYitj2rG5NY+ZnpS7sgrLgQFW3ufg==
+	bh=dCHf1c3oFPRqZC+l4R8ObfgXAbuqAKZcGet+nLvGesQ=;
+	b=ouUTdRYi2W9vd8flA5nRqVpuTKlXYd6emke2wCUWuAhMDJjwyyVNlHOtk++Wqbt8cN+8
+	 6kKQBECHKz32wLcJ69T7wJ91hkwiReDjUiIiLdmBf/2ItMBkEKbAjXwo/bIuSS0owPSnC
+	 5yp23ub+YtFa1ZPrrBFJO41ER5Y7JhkPUIlqGb8LhZF62WXJWDwPL0uDwIvjZJtmlo9Vu
+	 Cu6QhO8Zx2R36dhvWb2Tca1eCPpagj7Q716ZvzNveco2D2Pjg+x9/dS0guDNeo2S87dF9
+	 U+LDcGMjpJcLcZ7AgmaCur78J0QBt6L8CMvR0Itwr1n6xvB5w7aVuzcsLktD9J5x6Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F0hERvCA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xarnuBoO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918A1606A322;
-	Fri,  4 Dec 2026 11:30:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FFF606A322;
+	Fri,  4 Dec 2026 11:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F0hERvCA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 073F61F000C2;
-	Fri,  4 Dec 2026 11:30:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xarnuBoO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5742A1F00897;
+	Fri,  4 Dec 2026 11:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383859;
-	bh=xM8drQJFJUMmnPP+vMbn1QvINDqDRHOJi/CAA+hsbGE=;
+	s=korg; t=1796383861;
+	bh=dCHf1c3oFPRqZC+l4R8ObfgXAbuqAKZcGet+nLvGesQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F0hERvCAJ6bLx4GKO0fxveMKtjYDUjNTblAaTt6+Us2AinclNYp/5+4ZBpbKqJuUY
-	 2rK8DOxu7Iy/MTZzrXmN+VmzX9mEpbaOB1yRWVtMcGkN3u27BkMzzkbGUEOZNPKpVb
-	 74XTyTXwyWH0vSHUcdPZnTMoDgzlk+kv0Nw9UHZ0=
+	b=xarnuBoOj+veiiwB288ahfoY1AMuPkJ6cKlzG/sBx1MoHvHSMLSWXopOfZAxMJ+8i
+	 ogFb8/VyQwAFvuFoSRLyWxQTmdtAT4NjtaB1b2Rz7G04xPQM5Cy8BBvFgOjK1lZIOn
+	 POTajChXHfo3qN9iBp1ICY99GzqVIsRnofN/SF7E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ziheng Wei <zihengw03@163.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.12 398/555] hwmon: (w83792d) Fix incorrect struct cast in show_temp1() and store_temp1()
-Date: Fri,  4 Dec 2026 19:07:21 +0900
-Message-ID: <20261204100624.794328906@linuxfoundation.org>
+	Ada Smith <adasmithgt@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 6.12 372/555] fscrypt: Initialize ->ci_master_key before publication
+Date: Fri,  4 Dec 2026 19:06:55 +0900
+Message-ID: <20261204100624.089376488@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,65 +67,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ziheng Wei <zihengw03@163.com>
+From: Eric Biggers <ebiggers@kernel.org>
 
-commit d4f7d626cc1a966dca930a5ba07e8c4739adceb0 upstream.
+commit 2de253924266eeedb798fb662173726c90b0cf04 upstream.
 
-On big-endian architectures, accessing the temp1_max and temp1_max_hyst
-sysfs attributes in the w83792d hardware monitoring driver uses a huge
-out-of-bounds index, because show_temp1() and store_temp1() downcast the
-attribute to the wrong struct.
+fscrypt_prepare_setflags() assumes that if the key for an inode with a
+v2 encryption policy has been set up, then ->ci_master_key is non-NULL.
+This is a reasonable assumption, but it does not take into account the
+very short gap in fscrypt_setup_encryption_info() between the inode's
+fscrypt_inode_info being set and ->ci_master_key being initialized.
+Thus, a NULL pointer dereference was possible.
 
-The driver defines the temp1_* attributes with SENSOR_DEVICE_ATTR_2(),
-which initializes them as struct sensor_device_attribute_2 (where the
-index is an 8-bit u8). The temp1_input attribute has index 0, temp1_max
-has index 1 and temp1_max_hyst has index 2. However, show_temp1() and
-store_temp1() downcast the attribute to struct sensor_device_attribute
-(where the index is a 32-bit int) and use it to index data->temp1[].
+Fix this by closing the gap: make fscrypt_setup_encryption_info()
+initialize ->ci_master_key before publication.  If it loses the cmpxchg
+race afterwards, set it back to NULL so that put_crypt_info() continues
+to have the same behavior.
 
-Because both structs start with struct device_attribute, container_of()
-resolves to the same base address, but the field widths differ. On
-big-endian architectures, reading the 32-bit int from the memory layout
-of the two u8 fields yields index << 24: 0x01000000 for temp1_max and
-0x02000000 for temp1_max_hyst, instead of 1 and 2. data->temp1[] has
-only 3 elements, so the access runs off the end of the array by up to
-32 MiB.
-
-Fix the type casts in show_temp1() and store_temp1().
-
-Confirmed on a big-endian s390x QEMU guest with the driver bound to an
-emulated chip: temp1_max and temp1_max_hyst read 0 instead of the
-register values. Not tested on real hardware.
-
-Fixes: 1f8dae31fe8d ("[PATCH] hwmon: w83792d use arrays of attributes")
+Fixes: b1c0ec3599f4 ("fscrypt: add FS_IOC_REMOVE_ENCRYPTION_KEY ioctl")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
-Link: https://patch.msgid.link/20261115080203.910033-4-zihengw03@163.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Reported-by: Ada Smith <adasmithgt@gmail.com>
+Link: https://patch.msgid.link/20261110212011.35487-1-ebiggers@kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/w83792d.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/crypto/keysetup.c |   14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
---- a/drivers/hwmon/w83792d.c
-+++ b/drivers/hwmon/w83792d.c
-@@ -487,7 +487,7 @@ store_fan_div(struct device *dev, struct
- static ssize_t show_temp1(struct device *dev, struct device_attribute *attr,
- 				char *buf)
- {
--	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
-+	struct sensor_device_attribute_2 *sensor_attr = to_sensor_dev_attr_2(attr);
- 	int nr = sensor_attr->index;
- 	struct w83792d_data *data = w83792d_update_device(dev);
- 	return sprintf(buf, "%d\n", TEMP1_FROM_REG(data->temp1[nr]));
-@@ -496,7 +496,7 @@ static ssize_t show_temp1(struct device
- static ssize_t store_temp1(struct device *dev, struct device_attribute *attr,
- 				const char *buf, size_t count)
- {
--	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
-+	struct sensor_device_attribute_2 *sensor_attr = to_sensor_dev_attr_2(attr);
- 	int nr = sensor_attr->index;
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct w83792d_data *data = i2c_get_clientdata(client);
+--- a/fs/crypto/keysetup.c
++++ b/fs/crypto/keysetup.c
+@@ -632,6 +632,13 @@ fscrypt_setup_encryption_info(struct ino
+ 		goto out;
+ 
+ 	/*
++	 * Preemptively initialize ->ci_master_key, even though we don't know
++	 * whether we'll win the race below yet, because if we do win the race
++	 * then other tasks can see it right away and need ->ci_master_key.
++	 */
++	crypt_info->ci_master_key = mk;
++
++	/*
+ 	 * For existing inodes, multiple tasks may race to set ->i_crypt_info.
+ 	 * So use cmpxchg_release().  This pairs with the smp_load_acquire() in
+ 	 * fscrypt_get_inode_info().  I.e., here we publish ->i_crypt_info with
+@@ -643,7 +650,6 @@ fscrypt_setup_encryption_info(struct ino
+ 		 * Now link it into the master key's inode list.
+ 		 */
+ 		if (mk) {
+-			crypt_info->ci_master_key = mk;
+ 			refcount_inc(&mk->mk_active_refs);
+ 			spin_lock(&mk->mk_decrypted_inodes_lock);
+ 			list_add(&crypt_info->ci_master_key_link,
+@@ -651,6 +657,12 @@ fscrypt_setup_encryption_info(struct ino
+ 			spin_unlock(&mk->mk_decrypted_inodes_lock);
+ 		}
+ 		crypt_info = NULL;
++	} else {
++		/*
++		 * Lost the race, so we won't be taking an active reference to
++		 * the master key.  Clear ->ci_master_key accordingly.
++		 */
++		crypt_info->ci_master_key = NULL;
+ 	}
+ 	res = 0;
+ out:
 
 
