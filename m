@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383753;
-	b=YYtS4T1VsK4ql6p7J5UUmF+hE0iKhK9lZsXHb7g/m6jbE1Gou7kecTtbvkrhOJYil/Zs
-	 WkLoDW2KP/AdcGHdQKD2WSxBLoPACU6Hv4AQVlYSlQ+pumzZaarxOVChfrv6k5v9QXHQU
-	 8x5dwvFnR65b13ouKXuwGp1H1duW2I96ngMJ3ve3RhsEEA26uORdUc6F2O0Vdbh1NY5F1
-	 MdPYuGKt9A02zXH4ympkACVQ1uF/XjjRW9Wn7nL73ZHBLZAnUupPyWrd5oBK4qt7TVg84
-	 Yx4vQWqu4ylVQU92bYTFN/bIhXJvIKW4Q5Q2Mc9DqpO/9SxHLJ42JHgSn1/DmPX6uGA==
+	t=1796383756;
+	b=a1H6o0ff97HzZHPdlvRZHMFrE0V3dtEvlrrrn9PfF73WbNal2vcIMU3YyniKuXuDAT39
+	 twdpdMXjICJgNQquCGq1/Rs9SezduyKNoD9/l5QTbplVgswNp6T9417YeElxbIhSpDmkZ
+	 guSNX9WmX88vFM4UP/JYU4xs4L5oBoE5owULJXMBZRKwv5IoDx7ZgUTNpvZCkaUqsRTLu
+	 traKyggADV/av8yGClIY6MJ9Q8avSYCyj+/X0F0+EaYVW9jGXz7jlX14149tRiq7m/jrf
+	 xksils31wFrtRfNN/G/fyh8CmqLwQANh4biKd3Wo5wvBpFKgGJ0zIkr7X/qVhpnaO1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383756;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VqNPPHqsh564akbL5mkaAg3bqweyDC8jhnzhxYReOR0=;
-	b=rsPwgZjnAjNx5GDhvcQ/5SczZvwZjgy2NBs5GeZKwOM3d9EtL3+a6MKdGJcYd5QkJGkf
-	 QLXjtmOQ9aFoz+5CAV3DZCB1Jwj9ohwzo1gI2VYQ2VQtdCBjtzZvIrbG3t70wjiZV3HJH
-	 8wi+Vaj3A7SEr1lvFvLHqMW7u/Qu/eqHvHJRTs3iq4gvypsE3gzqRrDXwaWyQw8yJvQ5E
-	 cgDeZAK//imxDnSY63fiy3zdwXcrd5vGBhvNYScdFZOqXVHla8S+kNkiOmnoX56UYbgEH
-	 QkH4PClkCgRm2o3SGL0tdWxKVSRzg4ugYKPEt1WpYvDz+Tc738WriSuk+a2hl7LOqcQ==
+	bh=iNVvtrYoe0NzNL0l44u6IC0OPbrbX6H3V3k0jZR/z+U=;
+	b=yRVQgwqrPdQwNlj7hmEJoVvaxHOdWz7apATKFZGi63BlE8AmF2aZplwVoRWun4U/R1Qk
+	 mtWIbT+JoUjV6OARgXbFXRNrtMjCA/qkkDEKJmIZVlUDSDsGl/I424Nxslq5MyCbVUrOf
+	 gXP0eRoHNmRxb/arNlRaqnu16lhZill1u50hSZFMqWEoqXrn2gFUtJp/eUYKR/E1912YI
+	 pzPoKgbhIvwRsKNB3gFE7QZCtnrR+1jsTKNd56Xu+QxcDTeHTqYnU7lW3bv9vf91581rh
+	 1K1Z87PO7DRSETIzMgJZkCv8KgbrKwhkQIOsHgKBtxeXo8XyQilxhQHNxtw5wZM6HOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dTYcl62p;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1IimI9aj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3241606A322;
-	Fri,  4 Dec 2026 11:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F134E606A322;
+	Fri,  4 Dec 2026 11:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dTYcl62p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6971F000C2;
-	Fri,  4 Dec 2026 11:29:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1IimI9aj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697E71F0092C;
+	Fri,  4 Dec 2026 11:29:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383753;
-	bh=VqNPPHqsh564akbL5mkaAg3bqweyDC8jhnzhxYReOR0=;
+	s=korg; t=1796383755;
+	bh=iNVvtrYoe0NzNL0l44u6IC0OPbrbX6H3V3k0jZR/z+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dTYcl62ptCpwiIJiw7+sc0nxHoZRtYxz2Go1lmmXlTuplj+FcQwRvgA5aw4lVGWHd
-	 RRmzs6JszbIwI4/0Z5Wv1h2ztxrS09etRYU+OFUdNBR420ufJqxQLIoUh90Og+9uzl
-	 i6xFo8DqWFWHCbyBPQs4FHNyJKr9cPwxnZYTriZA=
+	b=1IimI9ajKR5zT9acpXTs+aMazv8YxmRi2i7qhYpi+3c9jfJIdVLBk4OzqywpM7cQx
+	 DjmqS3woksqaVWIF5xLqz6eqMLyoAIKF67d/5o4x322SoUTg12NjOiR+gwAqXCccoJ
+	 SH4OLcAi+lfKbjwuRcXHVrAUUjjl836UgD/4GpQ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>
-Subject: [PATCH 6.12 327/555] drm/radeon: only unregister the ATPX handler if we registered it
-Date: Fri,  4 Dec 2026 19:06:10 +0900
-Message-ID: <20261204100622.348636308@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>,
+	Zack Rusin <zack.rusin@broadcom.com>
+Subject: [PATCH 6.12 354/555] drm/vmwgfx: close TOCTOU on guest_memory_bo in surface reference ioctl
+Date: Fri,  4 Dec 2026 19:06:37 +0900
+Message-ID: <20261204100623.413751130@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,74 +68,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiaming Fan <fan.jiaming@hotmail.com>
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 
-commit 83876755d089321e426a58f365a31b27b2c77f3b upstream.
+commit 30131b82b062180183a09a97183a944fadab72ee upstream.
 
-radeon_register_atpx_handler() registers the ATPX handler with
-vga_switcheroo only when ATPX is detected, and ignores the result:
-vga_switcheroo has a single handler slot and refuses a second handler
-with -EINVAL. radeon_unregister_atpx_handler() calls
-vga_switcheroo_unregister_handler() in either case, and that clears the
-slot no matter who set it.
+vmw_gb_surface_reference_internal() checks srf->res.guest_memory_bo
+for NULL and reads its vma_node offset and base.size outside the
+cmdbuf_mutex scope that protects the backup pointer.
 
-So unloading radeon removes a handler registered by another driver, such
-as apple-gmux. No Radeon GPU is needed for this; loading and unloading
-radeon is enough. amdgpu is another such driver: when radeon and amdgpu
-are both loaded and both detect ATPX, only the first one gets the slot,
-and unloading the other one clears it. Afterwards vga_switcheroo can no
-longer switch outputs, and a client that uses the vga_switcheroo runtime
-PM domain, such as nouveau on a non-Optimus machine with a v1 DSM, can
-dereference the now NULL handler during runtime suspend.
+A concurrent backup switch, e.g. from SVGA_3D_CMD_BIND_GB_SURFACE
+via vmw_resource_unreserve(), drops its reference to the old buffer
+and installs a new one under cmdbuf_mutex. The unlocked check in
+the surface reference ioctl can see a transient NULL. The reads
+after the unlock can return another buffer's offset and size; a
+further switch can drop that buffer's last reference and free it
+while the ioctl reads from it.
 
-Record whether the registration succeeded and unregister only in that
-case. amdgpu has the same problem and gets the same fix.
+Move the NULL check inside the mutex, and read buffer_map_handle
+and buffer_size while still holding it.
 
-Fixes: 6a9ee8af344e ("vga_switcheroo: initial implementation (v15)")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit f90ef5de500fa47d8e2371d429700f0275e0b88d)
+Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
 Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/20260808233347.209DD1F000E9@smtp.kernel.org
+Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Link: https://patch.msgid.link/20261007212051.2574235-3-qwe.aldo@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/radeon/radeon_atpx_handler.c |   13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_surface.c |   18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
---- a/drivers/gpu/drm/radeon/radeon_atpx_handler.c
-+++ b/drivers/gpu/drm/radeon/radeon_atpx_handler.c
-@@ -34,6 +34,7 @@ struct radeon_atpx {
- static struct radeon_atpx_priv {
- 	bool atpx_detected;
- 	bool bridge_pm_usable;
-+	bool handler_registered;
- 	/* handle for device - and atpx */
- 	acpi_handle dhandle;
- 	struct radeon_atpx atpx;
-@@ -605,7 +606,8 @@ void radeon_register_atpx_handler(void)
- 	if (!r)
- 		return;
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
+@@ -1753,23 +1753,32 @@ vmw_gb_surface_reference_internal(struct
  
--	vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags);
-+	if (!vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags))
-+		radeon_atpx_priv.handler_registered = true;
- }
- 
- /**
-@@ -615,5 +617,14 @@ void radeon_register_atpx_handler(void)
-  */
- void radeon_unregister_atpx_handler(void)
- {
-+	/*
-+	 * vga_switcheroo has a single handler slot and unregistering clears it
-+	 * no matter who set it, so leave a handler registered by another
-+	 * driver, such as amdgpu or apple-gmux, in place.
-+	 */
-+	if (!radeon_atpx_priv.handler_registered)
-+		return;
+ 	user_srf = container_of(base, struct vmw_user_surface, prime.base);
+ 	srf = &user_srf->srf;
++	metadata = &srf->metadata;
 +
- 	vga_switcheroo_unregister_handler();
-+	radeon_atpx_priv.handler_registered = false;
- }
++	mutex_lock(&dev_priv->cmdbuf_mutex);
++
+ 	if (!srf->res.guest_memory_bo) {
++		mutex_unlock(&dev_priv->cmdbuf_mutex);
+ 		DRM_ERROR("Shared GB surface is missing a backup buffer.\n");
+ 		ret = -EINVAL;
+ 		goto out_bad_resource;
+ 	}
+-	metadata = &srf->metadata;
+ 
+-	mutex_lock(&dev_priv->cmdbuf_mutex); /* Protect res->backup */
+ 	ret = drm_gem_handle_create(file_priv, &srf->res.guest_memory_bo->tbo.base,
+ 				    &backup_handle);
+-	mutex_unlock(&dev_priv->cmdbuf_mutex);
+ 	if (ret != 0) {
++		mutex_unlock(&dev_priv->cmdbuf_mutex);
+ 		drm_err(dev, "Wasn't able to create a backing handle for surface sid = %u.\n",
+ 			req->sid);
+ 		goto out_bad_resource;
+ 	}
+ 
++	rep->crep.buffer_map_handle =
++		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
++	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
++
++	mutex_unlock(&dev_priv->cmdbuf_mutex);
++
+ 	rep->creq.base.svga3d_flags = SVGA3D_FLAGS_LOWER_32(metadata->flags);
+ 	rep->creq.base.format = metadata->format;
+ 	rep->creq.base.mip_levels = metadata->mip_levels[0];
+@@ -1782,9 +1791,6 @@ vmw_gb_surface_reference_internal(struct
+ 	rep->crep.handle = user_srf->prime.base.handle;
+ 	rep->crep.backup_size = srf->res.guest_memory_size;
+ 	rep->crep.buffer_handle = backup_handle;
+-	rep->crep.buffer_map_handle =
+-		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
+-	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
+ 
+ 	rep->creq.version = drm_vmw_gb_surface_v1;
+ 	rep->creq.svga3d_flags_upper_32_bits =
 
 
