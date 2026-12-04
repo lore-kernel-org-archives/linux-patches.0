@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379663;
-	b=EWePvckXnUMXareGRFJpGmOzvz3SZKi4D1fboa2rUVUSfK/rwVXlrssNerFLu7ey6IRH
-	 BxMucFiyKbMNCImInLvQTsnUwAS5Abqe3Ku6/L1kXOgNvHo1SW4mAYDad0Xog+pSXg2Zy
-	 4yMmPUr+IMIFWgPjTncCwY/voPzhus9VgIvvChhe9iwb2v5CO84f9Hdf9qqTpZKzheOmJ
-	 qb/PtTR5GixNk0DrxoL3KyozEKRJdp7N2X6GJ6q/uw6L6EjmsFg+aC8z3MZBeZatHbDMg
-	 hD3N93Bw8n97gicI/kkFNfEK7hmWJ23uTqbv+fmXp0coFlnVkq7aMElu4sVEuTmPbfA==
+	t=1796379665;
+	b=YfbMxnZp+1x+w2xT+Jvw1+0Ayjko+lW08a1yqCZSnwAuqDFx8rRbLAY6UNZjmHaqEltn
+	 JHMN+rEKhbcMIGxXHybcaEbAUg+ilBWjcDIbxL+McHf+jyG4s/IDuAV4hih9RQyiCuGET
+	 f0nMjYBLQcxFV6OzbuxWD9/uGYgTqZhP/WyBhXHnsPV7bzqM7tWIYsBPgIAzSgUki1uoK
+	 3b2+c2vkQCgifHCHWMxhlzs+WM9NVdcgk0EX4CeDqC8zG6HNcPTlObjhfAIzopGt8LA87
+	 00t3heGmUyqqBEPXajb1R6mvzZCe1oizr1ci/aIhM3XY9I8F3j7wmmQSqa55seyjRtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379665;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wm2wJUqmdZ4yWZ22VJqDtI5DkXWLqVWkzLsYmE5881k=;
-	b=uya7YRMNXuahwJOOG/2Qr2NOho0A9xz4HSbsRVfTfRRDW1zcbKdBmzlqtHO0mNo2RE0W
-	 3h0aX2hiNIJ4o9EuATSTw8LdLidliGPD93+lh2DjbK23m4YorGXyccR/Ihq23PXK1JJZb
-	 1XPj7IwnYQnVmU4GXy1D1KDEvBLWEe5rTZSB1tnH2EdCD6QQnLkYNcRMUE93nUYpLj1JQ
-	 ZgbFl74r47/DRsHMkmi9lZNzKSftVpiepGqVv9WuGY5P7v296XLRDgiFobSqJB++SpoRz
-	 itU3q9LFLQ99zP47gtA7H9SNxD9KrA3zboA+kJBfBciFTL8YDIEn2+q/oZ79YXRvTQg==
+	bh=fClAefk5l0tfXtDZH/d25N4eOyqJgNx6TSfVVMBdQ1c=;
+	b=eOE24BfO7BGvj9S/VKZsVz9BxAMJNBB2ANM8+pl9sB0mgwrk4S/X7HTYILXJXgHpW05y
+	 nVUkGv7BMDzv6JxNLa3PFJMjR5SALXiW2xHKQiHuYVBPXe1lpJ2PXpJ3DXnGhnRCLVORi
+	 VMANM0KQJR8npRZ6NDB7jwzbwUZy6kJ7D8NXp2NjDbSqqQZ9RQaXXc/x8ruqM/FIVEEE+
+	 BxPPPy+djxQTWOBNGgo2bwhkBQEwU4T/JtwRF/qU+egKBOycAJYGmxQircPvs3kmMDLER
+	 mxaQV3Fk1lFjUz8Lshi6SdzGC0U6fDtfRFGw/8qe0Zsedc8aL4YHBiNM8dIEyWj2tpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r5oYMob3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bJBJtV2s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1742D606A339;
-	Fri,  4 Dec 2026 10:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7899606A32C;
+	Fri,  4 Dec 2026 10:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r5oYMob3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4461F00A0C;
-	Fri,  4 Dec 2026 10:21:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bJBJtV2s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F3D1F0092C;
+	Fri,  4 Dec 2026 10:21:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379662;
-	bh=wm2wJUqmdZ4yWZ22VJqDtI5DkXWLqVWkzLsYmE5881k=;
+	s=korg; t=1796379665;
+	bh=fClAefk5l0tfXtDZH/d25N4eOyqJgNx6TSfVVMBdQ1c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=r5oYMob3yFiSvdBXUN+tDAJH3QgTo6uV9YLQFXbVdA9UEMaI3aD+1D74JE6ldqVyX
-	 k0ErWVcC6RMC42lqpFgs8PF/RJFP56lO46fAg0uxczBlSlFaPau1EawEXEM5awVyZd
-	 tXPMPR2Nm6V+tAN1Mk0QNbt8+uBN5aVa2TcoeURg=
+	b=bJBJtV2s967bzJrEFzn/wUGUSXTXpjH4H1vqvc0XL6PHuPT/4SQMOXAzJd02z1lIU
+	 1PUGZBFRub4H5N69ULvLhRM/+QUZuMVsrn0Xod3BJNQP1TZ36q7EpFsqccdn24Dx/D
+	 xjrH1U12WVetilu47sAjIhv4t2cSiM7xg8RyYhUI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0059/1059] spi: acpi: only look up the IRQ of confirmed SPI devices
-Date: Fri,  4 Dec 2026 18:53:10 +0900
-Message-ID: <20261204100645.612870893@linuxfoundation.org>
+Subject: [PATCH 6.1 0039/1059] ptp: unwind partially completed virtual clock creation
+Date: Fri,  4 Dec 2026 18:52:50 +0900
+Message-ID: <20261204100645.059815894@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,126 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit 2d0953ab69d316589624b0517fdce01f8e630bf0 ]
+[ Upstream commit 3dea778260e3dddf30651a6913d87a42861346a2 ]
 
-When an SPI controller is registered, acpi_register_spi_device() is
-called for every present ACPI device in the namespace and
-acpi_spi_device_alloc() walks each device's _CRS. While doing so,
-acpi_spi_add_resource() converts the first interrupt resource it finds,
-even for devices that have no SpiSerialBus resource at all and are
-discarded right afterwards. Converting an interrupt resource registers
-its GSI, so this maps IRQs for arbitrary unrelated ACPI devices.
+n_vclocks_store() publishes the new clock count only after every child
+has been registered. If a later registration fails, it returns without
+unregistering the children already created by that request. Those clocks
+are left out of n_vclocks, and a subsequent request can overwrite their
+index entries without removing them.
 
-On a Dell Precision M4800 (Lynx Point, 24-pin IOAPIC) the DSDT reports
-Haswell-ULT LPSS child devices (\_SB.PCI0.I2C0.ACD0 and
-\_SB.PCI0.SDHC.WI01) as present with interrupts on GSI 37 and 38.
-Registering the intel-spi controller then results in:
+Unregister the newly created children in reverse order and clear their
+index entries on failure. Leave the previously installed clocks and
+their count unchanged. The n_vclocks mutex serializes this rollback with
+other sysfs changes, and parent removal drains the store before walking
+the children.
 
-  ERROR: Unable to locate IOAPIC for GSI 37
-  ERROR: Unable to locate IOAPIC for GSI 38
+This was found by code inspection while adding initial PHC sample error
+handling to virtual clock registration.
 
-Do what the I2C core does and only parse the interrupt resource once the
-device has been identified as an SPI device on this controller.
-
-Fixes: 4c3c59544f33 ("spi/acpi: enumerate all SPI slaves in the namespace")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261101200155.15740-1-rosenp@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: 73f37068d540 ("ptp: support ptp physical/virtual clocks conversion")
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-2-e705612541f1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi.c | 36 ++++++++++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 8 deletions(-)
+ drivers/ptp/ptp_sysfs.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index 411d2aee9ecec..4dedf4cdc78c0 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -2467,7 +2467,6 @@ struct acpi_spi_lookup {
- 	acpi_handle		device_handle;
- 	u32			max_speed_hz;
- 	u32			mode;
--	int			irq;
- 	u8			bits_per_word;
- 	u8			chip_select;
- 	int			n;
-@@ -2612,17 +2611,25 @@ static int acpi_spi_add_resource(struct acpi_resource *ares, void *data)
- 			if (sb->device_polarity == ACPI_SPI_ACTIVE_HIGH)
- 				lookup->mode |= SPI_CS_HIGH;
- 		}
--	} else if (lookup->irq < 0) {
--		struct resource r;
--
--		if (acpi_dev_resource_interrupt(ares, 0, &r))
--			lookup->irq = r.start;
- 	}
+diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
+index df43f40482e4b..f723fefa4eeea 100644
+--- a/drivers/ptp/ptp_sysfs.c
++++ b/drivers/ptp/ptp_sysfs.c
+@@ -212,7 +212,7 @@ static ssize_t n_vclocks_store(struct device *dev,
+ 		for (i = 0; i < num - ptp->n_vclocks; i++) {
+ 			vclock = ptp_vclock_register(ptp);
+ 			if (!vclock)
+-				goto out;
++				goto err_register;
  
- 	/* Always tell the ACPI core to skip this resource */
- 	return 1;
- }
+ 			*(ptp->vclock_index + ptp->n_vclocks + i) =
+ 				vclock->clock->index;
+@@ -244,6 +244,12 @@ static ssize_t n_vclocks_store(struct device *dev,
+ 	mutex_unlock(&ptp->n_vclocks_mux);
  
-+static int acpi_spi_add_irq_resource(struct acpi_resource *ares, void *data)
-+{
-+	int *irq = data;
-+	struct resource r;
-+
-+	if (*irq < 0 && ares->type != ACPI_RESOURCE_TYPE_SERIAL_BUS &&
-+	    acpi_dev_resource_interrupt(ares, 0, &r))
-+		*irq = r.start;
-+
-+	/* Always tell the ACPI core to skip this resource */
-+	return 1;
-+}
-+
- /**
-  * acpi_spi_device_alloc - Allocate a spi device, and fill it in with ACPI information
-  * @ctlr: controller to which the spi device belongs
-@@ -2647,6 +2654,7 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 	struct list_head resource_list;
- 	struct acpi_spi_lookup lookup = {};
- 	struct spi_device *spi;
-+	int irq = -1;
- 	int ret;
- 
- 	if (!ctlr && index == -1)
-@@ -2654,7 +2662,6 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 
- 	lookup.ctlr		= ctlr;
- 	lookup.device_handle	= acpi_device_handle(adev);
--	lookup.irq		= -1;
- 	lookup.index		= index;
- 	lookup.n		= 0;
- 
-@@ -2677,6 +2684,19 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 	if (!lookup.max_speed_hz)
- 		return ERR_PTR(-ENODEV);
- 
-+	/*
-+	 * Only look up the IRQ once we know this is an SPI device for us.
-+	 * Parsing an interrupt resource maps its GSI, which must not be done
-+	 * for every unrelated ACPI device walked during enumeration.
-+	 */
-+	INIT_LIST_HEAD(&resource_list);
-+	ret = acpi_dev_get_resources(adev, &resource_list,
-+				     acpi_spi_add_irq_resource, &irq);
-+	if (ret < 0)
-+		return ERR_PTR(ret);
-+
-+	acpi_dev_free_resource_list(&resource_list);
-+
- 	spi = spi_alloc_device(lookup.ctlr);
- 	if (!spi) {
- 		dev_err(&lookup.ctlr->dev, "failed to allocate SPI device for %s\n",
-@@ -2687,7 +2707,7 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 	ACPI_COMPANION_SET(&spi->dev, adev);
- 	spi->max_speed_hz	= lookup.max_speed_hz;
- 	spi->mode		|= lookup.mode;
--	spi->irq		= lookup.irq;
-+	spi->irq		= irq;
- 	spi->bits_per_word	= lookup.bits_per_word;
- 	spi_set_chipselect(spi, 0, lookup.chip_select);
- 
+ 	return count;
++err_register:
++	num = i;
++	if (num)
++		device_for_each_child_reverse(dev, &num, unregister_vclock);
++	for (num = 0; num < i; num++)
++		ptp->vclock_index[ptp->n_vclocks + num] = -1;
+ out:
+ 	mutex_unlock(&ptp->n_vclocks_mux);
+ 	return err;
 -- 
 2.53.0
 
