@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379979;
-	b=CRb9xBxLBtVgp2EEr8HDh2EmxK1fbREirNgDhJKLY2Bzy4QxfNderTRH5Ee/ozFpfpeU
-	 7PBAVdYN795uMjrcZBj23yvynL/8FPh90edzjT6PWQSmycZx5PsPVKdvzUQr/an2LgiNM
-	 7wyOrOoAk/2tXx5EQWodzL9hCmlluVdDSMVRzDgrHNJ8BKkP7sPXAYMOuWtEeTyhJSlnq
-	 bCwpM58Rpo8Hotym4EPMUo/m9fwbzEoT0CyHWdwMgl8cTF0Q+GVXlaFqRZcveWMrv+/BE
-	 f9z1w8S1pKyg2hxJuRw4O+BqGNSYp/rNT2m3V4wk8rm+lJxxLb+cuv/Ff8gcDGuhhcg==
+	t=1796379982;
+	b=S2Fu0rtPCiUkWk44dVZUHjpUvWiVlOe932DK2h3CSsAzTlwL3ODQ22CECn7bV/X1Plig
+	 5bSBR08Hvbq5Cejm1hnwfWdgR/giQscsT6BRUdychiDQBLQRgc/aEBpa4kOynwQ6JfQH9
+	 X9zXtLVHMXVWQpaoQHuyIgFhp7qMZokuD21gmlISUVaQxCKAhHKk+qsEt0IUZxMrqmujZ
+	 4lycbgtl+/f4UJyAbTERHfCLnecsy7zuLREFWMflwW83xvsqa0+Tkk2EYrgOHo+Hg5zoV
+	 8+cAULHnnekQh83mqMz9ijdvLglJlRCdb3/YvNE8UH9dAlKxQ6/59M68UQ3g7y4RUJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hxZxPsEGf0LoolLOtkNx/bArUi5/2MXpDkAwHFezrds=;
-	b=q9uoGqhe9nchb+7tDNuoxkFB9bDx4rHoQiLJeIyg/dBss+kUBB9Bnt4PBKhPvPB29iZF
-	 Wkq/dcLHpG16JCWDok8i6RANOpuDJiD/PzckOMjGWhoZcTi6v2nflm/UOKIuRq1yBbtCg
-	 YfPU7q8LLZcL4k7jbcjIhIZwxjnvouR9hcYXiOVEleIxYi6eFOcosFhAsdAaZBYVkfgvj
-	 fuyyCj75m6zbCdORJpI39B7283UV00X59H7yudI9DthOE5D3btxmPAp19rDeal0///AtT
-	 OTV7xclz0bZ9Bp1BhPbYtyQ3jtWu3lHTORpqvBH7FyAtJfSWJxzI4ivD9+IOmRqPOCw==
+	bh=knjgERjwULchnP15fh/8TUpne9yyb+jRaamwSaRLzSM=;
+	b=JDHLiZ35bWOZE8z/eaQernipob1aYja+LykAtOaNBqw1+mzSUiPb/epUG0kGF02abJup
+	 Dv7E52zrdXQwW7p8/HSs9e5N1XEfKrY7z3CurVLLzE7ZVoGk/uDi8qAcLAiQxSskRW4WU
+	 Gf2EV9NZefnTEbFwP7P2Tk3fG9gg47PtVAEmgnFDOrkC4e/iMcJumrzbKIv0HpclqJMY0
+	 YmZDBXvmwM3fO+27+oJmZkl0uOwSKzYgETrJs2BIZUxqam8BV/NbsbEpUnio9MG5fz06z
+	 PDpr7x5LVipwecCqm7GiSFMAyMR0W439eQ8bskvpAhik07RgjP/uPdBjDz504wv1Mqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ueT74Ioq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MQx71VJy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD26606A322;
-	Fri,  4 Dec 2026 10:26:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6FA606A322;
+	Fri,  4 Dec 2026 10:26:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ueT74Ioq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E5461F000C2;
-	Fri,  4 Dec 2026 10:26:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MQx71VJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647EC1F000C2;
+	Fri,  4 Dec 2026 10:26:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379979;
-	bh=hxZxPsEGf0LoolLOtkNx/bArUi5/2MXpDkAwHFezrds=;
+	s=korg; t=1796379981;
+	bh=knjgERjwULchnP15fh/8TUpne9yyb+jRaamwSaRLzSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ueT74IoqMBVVpqWUiRGVba2V7SFI4a4K3HYk1i0Rr2Kmfn7i8n8Fr2vDnXvLYI1FG
-	 V46Pn3Gx5kQXmNCMasvV6ZsLwlY1bbTqSxq/OJ/5wk2/wwnjzmSDdEwn6vFUQJri88
-	 2XPLYDi2A+pe5vcLfwsKqquRli3iV/xBL3eNpAG8=
+	b=MQx71VJyULYOslaA5Rm71hi8h2lIy79VjbWPqpWWxc3zXqhV0RQspBWaflaZmuqUj
+	 DVza4jh4oL2YnHPzQjjSIPrMkctXN3HK3I+VfgjJMaPHXZnFjBXDYn5g23COdkD7wV
+	 d4B2/FK/NfGVhiP+OsMp4zV4/HqMLZSnGJ7scjA8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 076/742] drm/msm: Fix a lock leak in msm_ioctl_gem_info_set_metadata()
-Date: Fri,  4 Dec 2026 18:59:00 +0900
-Message-ID: <20261204100637.102444007@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>
+Subject: [PATCH 7.3 077/742] selftests: drivers/s390x: Select uvdevice tests using the target architecture
+Date: Fri,  4 Dec 2026 18:59:01 +0900
+Message-ID: <20261204100637.131185187@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,45 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bart Van Assche <bvanassche@acm.org>
+From: Sasha Levin <sashal@kernel.org>
 
-[ Upstream commit 1e59855738454b14021b64115f0090eafc7526ae ]
+[ Upstream commit 62aef2c04e0e69a9b88affa74ff699ce5c4e8652 ]
 
-If krealloc() fails, msm_ioctl_gem_info_set_metadata() returns without
-unlocking the GEM object. Fix this by jumping to a new label that
-unlocks the GEM object before the buffer is freed. This bug has been
-detected by the Clang thread-safety analyzer.
+The uvdevice Makefile decides whether to build its test from uname -m,
+which describes the build host. A cross build for s390 on another host
+therefore silently omits the test, while the non-s390 branch provides
+no-op build and installation targets but no emit_tests target.
 
-Fixes: 1c8c354098ea ("drm/msm: Add error handling for krealloc in metadata setup")
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Patchwork: https://patchwork.freedesktop.org/patch/763272/
-Message-ID: <9671164f87138a0caf5c69b66129bbd6faf932f8.1793044688.git.bvanassche@acm.org>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Select the test from the target ARCH when it is given and from the
+host's SUBARCH otherwise, accepting both the s390 and s390x spellings,
+and include lib.mk unconditionally so that other architectures build,
+install and emit an empty runlist. ARCH itself is left unset so that a
+native LLVM=1 build keeps using the compiler's native target.
+
+Drop the include path derived from tools/arch/$(ARCH): the test only
+needs asm/uvdevice.h from the installed kernel headers, and the path
+does not exist for the s390x spelling.
+
+Fixes: cbac924200b8 ("selftests: drivers/s390x: Add uvdevice tests")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/msm/msm_drv.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../selftests/drivers/s390x/uvdevice/Makefile | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-index f3d2eaa04f142..0227f46a4963a 100644
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@ -498,13 +498,14 @@ static int msm_ioctl_gem_info_set_metadata(struct drm_gem_object *obj,
- 		krealloc(msm_obj->metadata, metadata_size, GFP_KERNEL);
- 	if (!new_metadata) {
- 		ret = -ENOMEM;
--		goto out;
-+		goto unlock;
- 	}
+diff --git a/tools/testing/selftests/drivers/s390x/uvdevice/Makefile b/tools/testing/selftests/drivers/s390x/uvdevice/Makefile
+index 755d164384c46..586a9aa6fb158 100644
+--- a/tools/testing/selftests/drivers/s390x/uvdevice/Makefile
++++ b/tools/testing/selftests/drivers/s390x/uvdevice/Makefile
+@@ -1,20 +1,13 @@
+ include ../../../../../build/Build.include
  
- 	msm_obj->metadata = new_metadata;
- 	msm_obj->metadata_size = metadata_size;
- 	memcpy(msm_obj->metadata, buf, metadata_size);
+-UNAME_M := $(shell uname -m)
+-
+-ifneq ($(UNAME_M),s390x)
+-nothing:
+-.PHONY: all clean run_tests install
+-.SILENT:
+-else
++top_srcdir ?= ../../../../../..
++include $(top_srcdir)/scripts/subarch.include
++ARCH_PROCESSED := $(or $(ARCH),$(SUBARCH))
  
-+unlock:
- 	msm_gem_unlock(obj);
++ifneq (,$(filter s390 s390x,$(ARCH_PROCESSED)))
+ TEST_GEN_PROGS := test_uvdevice
  
- out:
+-top_srcdir ?= ../../../../../..
+-LINUX_TOOL_ARCH_INCLUDE = $(top_srcdir)/tools/arch/$(ARCH)/include
+-
+-CFLAGS += -Wall -Werror -static $(KHDR_INCLUDES) -I$(LINUX_TOOL_ARCH_INCLUDE)
++CFLAGS += -Wall -Werror -static $(KHDR_INCLUDES)
++endif
+ 
+ include ../../../lib.mk
+-
+-endif
 -- 
 2.53.0
 
