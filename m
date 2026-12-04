@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383950;
-	b=Xhu7iCjzR8VnLaWHJ9qc5P3HgJDkPPdpsxzTkIFyONGibKO8ps1GPJFetqAZJsafzm6y
-	 OJ1VH29cUDrwhLRHpgWHkibuIlgoSHx8LU/HPdgjeyLb1Ykh/v/ujEhrwG2RJVB6hEXbR
-	 WroAafYsH0Z/3fWDPQvbrNIEpmPETsI9iWnjqJ2PGLlk9QCTEacRTHbNpnV1cRl5K/o3W
-	 8cq/xCi6lMQBWIZtRN91dCPBn1FczogQ/ByKJvW1z64Agu0vzlfK5GYqOSYR7O6NMkgiz
-	 oSGVisxNxkXirC0NgUrHUG+4kCM+25/iAZJYKcK6TLzBe3tM1zJO5wToWOCgrL966NQ==
+	t=1796383953;
+	b=1T0HWqC72afRXw1w22M6AdtHqtJAxOeQ3jPXxFrmC+LrCi6o0zPvufRf9pSylNY3xzLr
+	 PTj77DI2k6pITyPOwB280o12nWrRdS1R27xkNhaSaz1sDghPNdO9Xo5z/DN/h+w8aBF/8
+	 LdogJ+jei3z2UYxr6XEvXMOIjiRWQhcz5Qc7sD8MgipX7ZgU4rMQg6gfQtFbtydOYhgyx
+	 9s3kYB7kgJnAF27VrUiHK2wPu7QqEoCXgTSaRiI1CIl3LYrxk0O6QvrMb0YWPCgHtFnhD
+	 oGcJGQa4znjhItiM83VmggVmZdiwMiT6TIpFwQgF5oBCO6RgA7AQ4PBnRcoMUBPt5Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383953;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3O7AijdNpD8ULcibRmwTmgqc+8enm8alchA/TujxCMw=;
-	b=xtlJynq7Y4TmIFKzwAUbPURZ0W/wMmZaLZvaRX6eI8i/QSXAIgAEiJw2NIPuwAENgBUl
-	 85tZvdODOpZgwDNo4MjKPG4qmkhDvkC3A71E1UfC33cM2ZEHdtiq+ZOzG34WHgMAhZopr
-	 nPVAHWi0UFvyKmUe06uLhmP8sKuhPt45tvqm33W6cAitB0aDnOedO9hm9vtwMOpniZiXn
-	 C56UMdluv/NnsO+3vlu3AVDhI9q5jcvGoYKcFLj5xpFCScW3gq1vq7RUr7rTsRS+B+Fdc
-	 E4MqRhO/XbEOrq2+qRkKIRuj/OSV1hflso0OdgZosiajTKuFFRG1XomNk5wt3Ls451A==
+	bh=cAVYYHrGPTl5Pkat6xRXg3eL8jwlVH6IjmfeveRHiGQ=;
+	b=xSjSzDQQxWFe4ejVeCcUB+LJJ4i7oWyqiipRFVznykUB3OHHFNwByAmPpfyy4rnZLa9y
+	 LgiAYuBI40IXkjHZrI4icwSOc/qQzQlc/WGwqF9YNHd0KerPO7S8lQ3XP7RivcHlRJuql
+	 f4lbU2py91Kfnh+P5rXsn1IR9ZRcp1WMc1F+T51hKVf2emfGoz6ntifcj89koREhFiIv4
+	 46xnSJDSkxQr4jicnxJL38rwBIsksleVhJbZJm7HjsDh8X/9GIxfNz6D8gZOJadpYKJwB
+	 NvsauPdQxJhRMgJyZdwD2+crEFgakt779SZr057zPtK+w2EPQrRXJ361gG3W9gZEl5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n16rt90+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GL3pVt8W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD27E606A32C;
-	Fri,  4 Dec 2026 11:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AF7606A338;
+	Fri,  4 Dec 2026 11:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n16rt90+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 400311F00A05;
-	Fri,  4 Dec 2026 11:32:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GL3pVt8W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2B01F00897;
+	Fri,  4 Dec 2026 11:32:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383950;
-	bh=3O7AijdNpD8ULcibRmwTmgqc+8enm8alchA/TujxCMw=;
+	s=korg; t=1796383953;
+	bh=cAVYYHrGPTl5Pkat6xRXg3eL8jwlVH6IjmfeveRHiGQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n16rt90+eWZ+8NYchttMBJraLeGLvuQJ+dyyXAfCuT+cCk1reEqX7V1LcfZIAYryY
-	 Hs3xB4OFNhrn+tfT0lFUlznuQsItCy2r66xi++6/kE82FrORVHparbo14v1XJzK1fP
-	 XTJfdKzWxUNdVavpuUyj7MFumlan2zoyjNcgP8pM=
+	b=GL3pVt8WaqtOtL5zY3QL4rwVF0wSzTjw5DKwrWwFGC4cCDm4OBv1aPMmUtbgUTJdJ
+	 D8vlSEKwfGW6lGym93tkc1AJUmqnF/zPM+MOjRLyleYEoy2Ro2UhIPv5TVx4StIwGp
+	 hqZ7qzgzJuVYZTWBQWkGY8d0vyd2vCvYS9cbcXZY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiale Yao <yaojiale02@163.com>,
+	Nathan Chancellor <nathan@kernel.org>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
 	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.12 434/555] powerpc/eeh: NUL-terminate force recovery input
-Date: Fri,  4 Dec 2026 19:07:57 +0900
-Message-ID: <20261204100626.135675105@linuxfoundation.org>
+Subject: [PATCH 6.12 435/555] powerpc/xmon: Avoid unsequenced accesses to tsk in show_task()
+Date: Fri,  4 Dec 2026 19:07:58 +0900
+Message-ID: <20261204100626.164632187@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,44 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-commit f294ebd827e7a2b831b1eef4aaf437f07b2c235e upstream.
+commit 9ea01307e6c824eb0b8934d95d52bbacae17887d upstream.
 
-eeh_force_recover_write() can fill its entire stack buffer from userspace
-and then pass the unterminated data to strncmp() and sscanf(). This can
-make the string helpers read beyond the buffer.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in show_task(), which can
+break the build with CONFIG_PPC_WERROR=y / CONFIG_WERROR=y / W=e:
 
-Reserve the last byte and initialize the buffer so every accepted input is
-NUL-terminated. Propagate copy errors before parsing as well.
+  arch/powerpc/xmon/xmon.c:3262:3: error: unsequenced accesses to volatile qualified 'tsk' [-Werror,-Wunsequenced]
+   3261 |         printf("%16px %16lx %16px %6d %6d %c %2d %s\n", tsk,
+        |                                                         ~~~
+   3262 |                 tsk->thread.ksp, tsk->thread.regs,
+        |                 ^
 
-Fixes: 954bd99435b8 ("powerpc/eeh: Add eeh_force_recover to debugfs")
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
+function call is indeterminately sequenced, meaning any side effects in
+the arguments are unsequenced.
+
+tsk was made volatile in commit a2305e3de819 ("powerpc: mark local
+variables around longjmp as volatile") to ensure its value in
+show_tasks() was properly restored after returning from a potential
+longjmp(). Aside from that, the value is not being modified through
+other means, so rename the volatile parameter and add a local variable
+named tsk to hold its value throughout show_task(), clearing up the
+warning.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Fixes: a2305e3de819 ("powerpc: mark local variables around longjmp as volatile")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2199
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261029052948.2525048-1-yaojiale02@163.com
+Link: https://patch.msgid.link/20261115-xmon-wunsequenced-v1-1-42ae3fe45bf4@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/kernel/eeh.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/powerpc/xmon/xmon.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/arch/powerpc/kernel/eeh.c
-+++ b/arch/powerpc/kernel/eeh.c
-@@ -1734,10 +1734,12 @@ static ssize_t eeh_force_recover_write(s
- 	struct pci_controller *hose;
- 	uint32_t phbid, pe_no;
- 	struct eeh_pe *pe;
--	char buf[20];
-+	char buf[20] = {};
- 	int ret;
+--- a/arch/powerpc/xmon/xmon.c
++++ b/arch/powerpc/xmon/xmon.c
+@@ -3257,8 +3257,9 @@ memzcan(void)
+ 		printf("%.8lx\n", a - mskip);
+ }
  
--	ret = simple_write_to_buffer(buf, sizeof(buf), ppos, user_buf, count);
-+	ret = simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count);
-+	if (ret < 0)
-+		return ret;
- 	if (!ret)
- 		return -EFAULT;
+-static void show_task(struct task_struct *volatile tsk)
++static void show_task(struct task_struct *volatile vol_tsk)
+ {
++	struct task_struct *tsk = vol_tsk;
+ 	unsigned int p_state = READ_ONCE(tsk->__state);
+ 	char state;
  
 
 
