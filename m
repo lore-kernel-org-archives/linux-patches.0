@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388482;
-	b=W2pIdGFKGOs7Tfqj8UBF4RYyQ7g7Ja+Es53Zg32NTw20Wp0vnurLK/Rxybu13imkLn29
-	 OE2APcR/B4Ub5NDlvA8weTY+pHSkjV/bBNyRTJLGLYG92XHN/R332X+eP/tioANoLeeSy
-	 1VybW25/6P7nJT1FOZft/LY+HncgL6OH8dwyRvFkrTLDxW5lH9gh/UGIuLoarF45xZ2+J
-	 /VXh9HHFyjEfT1bTQuNu97VRS3qEpqxuS6raHiuf1RZ2OIJYTj9dulUL3FxuJkkb7bVxr
-	 Far1PwbOkko/0H537jK75toJXL8J3wr1kCe28NrbyKw9cq/UfHQt417Xr9SsT5ICXsQ==
+	t=1796388484;
+	b=czN089/lEo9Tm1QVvpYOKaljSI8S83nHtfHrFNnJaRsWDKqqVlbANu4PZViSp7b0cTx8
+	 znjmlVL2TV1FT/SYnWG+fM1M6sTIWtRaARlnAd/cDdB9ok1/a3pnVP0PEjKIE7M2Y/vHC
+	 8nwt/CpmIPhUikFcQFo23k3dDhjvTYo1UnDkjUFa9YPm+iBBL3NzY7JTZSIqTu7DzAMDV
+	 qdzYRpczg6pOSgcvPDiddAxXE85lMQ7HPcD4kqO22JEGaEB6hD6ZQKqbU9f9tM01A596+
+	 8eTfinxO0JJoTcCyQmSJT8J+8RhD/xRllvimGM3zQfowEkKbxlI+ljGsl4D+v7oCy0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eom+vkcVueJlwSr0eI4OZt/4YLKJhKVlti1klo1HTLU=;
-	b=j2xAPO37RVUxR32YPIfPKY76UAxS9/VG9MJvbUL7wVIJzqTG9thumwTyZQ1w2HpeKLPX
-	 znBZMTOZ782QgEd0vYJl7/pzhOWv2JmFcNd4cohz1zc4pv5ATckbHCkrxPVF9CgOs4iUF
-	 wDLaXJUSUzbeddfTFCFEsgqdofLVAbm2h3H+oucLgq7fDF7Zd/cAMqXnx6x69XHy3WStF
-	 ku/9SiPyNemTwOZFrBPhsCwNSMKq4G8RvJnQlxnd+dIvKTxuiihEBC9iN8VWaiXov6dN4
-	 BL3gvHxPllZ5hPUKk4YhcMFYeN59UxQqbhyPN2ePRdsMRP5cBtJ/G2kzItTyGVE+sVA==
+	bh=Gmj7ay7VeaGMBuLE4vskx33eS4s2hbcRPdTSEI3fvI0=;
+	b=YE8ON5lohJ5Wm171Fc+iW7qQ0NTFMaOZ3st+nt2GLCfd/Fr5jmAcTvUi5TZ/VEZnYqP7
+	 cu37P1YoiETwIBCO9kJ9M4jwiBH9VAt6XIo9R2j8O7JnDeLcTuhZuCFC76rWTq5PKFhES
+	 mGcr1PqhqfnDoxONw4j8Idm0f2lIP1+yLdPpIDMli75jmJdPIOEK0YmbknOWkuVborAnY
+	 +I2a7tpcG6eezP5J8piCAIqffk5H8Hp8KqN3d6O0dlm7xxPY2kR2ESHMCIoyUfBCRwH6W
+	 39ESLveZCBY6b55aQCxUFIGKt1x7JWYQqW+O/oRedj8R5tur01ksvNKiXYQEAqLj7+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F7TMiPMI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ABPYmVGH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30759606A322;
-	Fri,  4 Dec 2026 12:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D348606A322;
+	Fri,  4 Dec 2026 12:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F7TMiPMI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DC1A1F000C2;
-	Fri,  4 Dec 2026 12:48:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ABPYmVGH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A962B1F000C2;
+	Fri,  4 Dec 2026 12:48:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388481;
-	bh=eom+vkcVueJlwSr0eI4OZt/4YLKJhKVlti1klo1HTLU=;
+	s=korg; t=1796388484;
+	bh=Gmj7ay7VeaGMBuLE4vskx33eS4s2hbcRPdTSEI3fvI0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F7TMiPMIFW1CL/9mZYaZxSW8osz90Zjr8k4HqtJSFt+BFqEsxS7nEHBjIe9MHJCaK
-	 yU3WGp8teRh20yvd5PBwm3Jvjf+7L86hUoQIKPp5bZ48SCHlFt2ym6c5GNJ1w3ejXl
-	 s7qabnDaDmq2YelbE0+ZFZn8Eg7C/HI7NuHz1Sdk=
+	b=ABPYmVGH90kU0zRl7HZeGiq2AnmmayeH6BPTF3w6hWO9DPt5EIxnj3XVvIsk0JCQN
+	 iOYFvw+lrpZ1ktnkKaFyJYanj/mbs5cTXucSjm8xG92WmE1TkivQ0z9yHPGO86evwZ
+	 8SUQS6sCx3NPdRELTrOwFqw80t1KeVgzY8w3dOOo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Semyon Maryasin <simeon@maryasin.name>,
+	Vidhu Sarwal <vidhu.linux@gmail.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.1 0633/1059] iio: hid-sensors: fix fractional part for unit exponents -7 and -8
-Date: Fri,  4 Dec 2026 19:02:44 +0900
-Message-ID: <20261204100700.482440016@linuxfoundation.org>
+Subject: [PATCH 6.1 0634/1059] iio: humidity: am2315: fix negative temperature decoding
+Date: Fri,  4 Dec 2026 19:02:45 +0900
+Message-ID: <20261204100700.507948041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,47 +67,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Vidhu Sarwal <vidhu.linux@gmail.com>
 
-commit 79c8dffd84e9784ec05bea68dbe5e71f7ec9941a upstream.
+commit 0a570feeca37d85fbfd6b4f6e3d9f33e1461c634 upstream.
 
-split_micro_fraction() scales the remainder to micro units by
-multiplying it by 10^(6 - exp). The unit exponent of a HID field goes
-down to -8, so exp can be 7 or 8 here. Then the argument of int_pow()
-is negative, which the unsigned parameter turns into a huge power of
-ten: 0 modulo 2^64. As a result, the fractional part of a value read
-from the hysteresis attributes is always reported as 0.
+The AM2315/AM2320 report temperature as a sign-magnitude value,
+with bit 15 as the sign and bits 14-0 as the magnitude.
+am2315_read_data() stores the raw value directly in an s16, causing
+negative temperatures to be interpreted as two's complement. Both the
+read_raw and the triggered buffer paths are affected.
 
-Divide by 10^(exp - 6) in these two cases. This matches the reverse
-conversion in convert_to_vtf_format().
+Decode the sign bit before storing the temperature value. Positive
+readings are unaffected.
 
-Fixes: 73c6768b710a ("iio: hid-sensors: Common attribute and trigger")
+Fixes: 366a3270c1c5 ("iio: humidity: Add support for AM2315")
+Signed-off-by: Vidhu Sarwal <vidhu.linux@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Tested-by: Semyon Maryasin <simeon@maryasin.name>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/common/hid-sensors/hid-sensor-attributes.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/iio/humidity/am2315.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
---- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-+++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-@@ -95,9 +95,14 @@ static void simple_div(int dividend, int
- static void split_micro_fraction(unsigned int no, int exp, int *val1, int *val2)
- {
- 	int divisor = int_pow(10, exp);
-+	unsigned int rem;
+--- a/drivers/iio/humidity/am2315.c
++++ b/drivers/iio/humidity/am2315.c
+@@ -113,6 +113,7 @@ static int am2315_read_data(struct am231
+ 	 */
+ 	u8 rx_buf[8];
+ 	u16 crc;
++	u16 temp_raw;
  
- 	*val1 = no / divisor;
--	*val2 = no % divisor * int_pow(10, 6 - exp);
-+	rem = no % divisor;
-+	if (exp > 6)
-+		*val2 = rem / (unsigned int)int_pow(10, exp - 6);
-+	else
-+		*val2 = rem * int_pow(10, 6 - exp);
- }
+ 	/* First wake up the device. */
+ 	am2315_ping(data->client);
+@@ -144,8 +145,15 @@ static int am2315_read_data(struct am231
  
- /*
+ 	sensor_data->hum_data = (rx_buf[AM2315_HUM_OFFSET] << 8) |
+ 				 rx_buf[AM2315_HUM_OFFSET + 1];
+-	sensor_data->temp_data = (rx_buf[AM2315_TEMP_OFFSET] << 8) |
+-				  rx_buf[AM2315_TEMP_OFFSET + 1];
++
++	/*
++	 * Temperature is sign-magnitude, not two's complement:
++	 * bit 15 is the sign, bits 14-0 are the magnitude (x0.1 degC).
++	 */
++	temp_raw = (rx_buf[AM2315_TEMP_OFFSET] << 8) |
++		   rx_buf[AM2315_TEMP_OFFSET + 1];
++	sensor_data->temp_data = (temp_raw & 0x8000) ?
++				  -(temp_raw & 0x7fff) : temp_raw;
+ 
+ 	return ret;
+ 
 
 
