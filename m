@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389183;
-	b=qXJfU9vu1WdNW1vUuLDrmD22sY/Ow9I26mWmdV4kPlnYpTAnc1iD0OMkNDcIckZjkayM
-	 7iOi61OMde2YzjdRNner0JdEuckXzGNwpBez4ft+1ARJ0bOysVYiNKXRw03bpHXgemOWB
-	 icIfA06uyn3zpsKX4GIiN7ZOg7bEKdL27lwNC7Sy7NXot/IczwRpL47+iI0RWVLhZI4JT
-	 M4I6QfiXds9HFTYgMT6vfwVSdcieR4DJO38utzAy8ExBwnn2IhZy4bcG+b/O0RY1kdSWY
-	 B+ViIUJYNAqEClg2wqhiVO8jRFiAbJxn51whFCDCvU1hLuoykJ9MtQVLgAGnTjRVuDA==
+	t=1796389186;
+	b=t+7w/EWujKqQfQVOc97Bx4wSkWCFZBqm4L+/C+T7KCUy4S06Cvczo1mTISrqDgBJwhEq
+	 4cyaUu4oCZIDxuePGXR2TJnFPz2WBpfrd999wGGKfLgZ4MJt/ZhMlMFSGDP2M0q8Ef+nF
+	 8PU8yDqSvpZyrpqW8Sfmkd9KTbpr/qJ36j2EvG1/WGSeA+ISGS5mPwWuWzuYNDVMAcBfv
+	 OLsci6tYzC7T5KN/kycvmCa7Gu2IJoZnmmFNJ++fPKbl09VclPj4eKxvwKO5ntb9z/wqy
+	 YYXsONnu5lMvZAgKK9ft9d6nn2ll4Sdz5QC2uWzjy7KByNUxt8iglhLNTCFT8Etlelg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389186;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4W9f/mk927/VaXVSTkcUShcpMzBBa+OqMrip5lrJpQE=;
-	b=J7u17TvSCFDRN3htG2wfJzTohRAD2iTHi616ZHt0fLKfizvAKoVJqyp8TsIb0PTbuiBC
-	 fy1OSrpdOHspeO5Ft0FYtzIw4od2P0izoVEvO1tPDuiovDfTcCESggWu/Ri1BUevPIWQj
-	 CatcoHa1prtStu5ywptokqAg8UZMOkxP+bhLIhGclPHdj76sIB9WbBT42tD/Sj48P0bhY
-	 m8pgr3EQ0S7rpFtsYor/oO95QFYjutIKtPYB3nChWySdLa87mEc2IvRfINKcE9fGN//xZ
-	 W67xAjRYkcdR1Ix+N2/30iWO+xBshMU5GA7fOMMPDmULDwXDTkua70OIdoTPl7sE+tw==
+	bh=KwkHtoDhrQ1lwcCc35scUk2BVbJUHiwHJjM0qaQ8zR4=;
+	b=ZGoSfuRQjJOe7rF2MxFYtbeKtQm2FT5VDvAqQfzpGUCcNGMlJ7yGK+i0EBYjq8gUskTV
+	 j5vv5j5kzMs6F7p9qwi3hHi46eryrntRrjbEj59/R0vcPQoJXlQ+1ttJtIZVlHBpAAm5v
+	 tx3TB0RARMPyw3VLlHffwRwa/VZV1KS3ZtXcEmw1y16NF8YcjpvMIgHlXAF5h+Cy7KBTU
+	 2kOlQRRLSc+3ZrKQPFbeOAGvxA/lJ34UQtslzTK0H787JpoNk7ASENXO8n9p6xfApAllM
+	 5S+kbqcxOkdU/guLSXnBQeEMiZ6aPuko2PzV5QQq8rXAXcHPuXUMc+gEdd5RhHJ9JVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DzklZgo4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uS/y7s0Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF37606A322;
-	Fri,  4 Dec 2026 12:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60218606A32F;
+	Fri,  4 Dec 2026 12:59:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DzklZgo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 809AE1F00931;
-	Fri,  4 Dec 2026 12:59:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uS/y7s0Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA811F0092C;
+	Fri,  4 Dec 2026 12:59:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389182;
-	bh=4W9f/mk927/VaXVSTkcUShcpMzBBa+OqMrip5lrJpQE=;
+	s=korg; t=1796389185;
+	bh=KwkHtoDhrQ1lwcCc35scUk2BVbJUHiwHJjM0qaQ8zR4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DzklZgo49AxygWHSn6uTZVGMHFgTanwlqDDqI8o1ASm99BTL6ZWU+e0F8PF9XmpSw
-	 YgtBUnKjpCugf+TPVNyg6/kVz5EA8utj+2HtYh52pfCAEk0tD9UB4qgUkULmnpKwz8
-	 15ukBM+/Y7iXHndK378ytHjmnrUOjXvmKik3Ae6Q=
+	b=uS/y7s0ZSkBXveMgD6ei76EbEEOi+U3ubuSrQuyn+W3O6bnRv6IJJiPqU6NSjVlCc
+	 tr3DLZWW9UAOYDxL+zsb6ntBLW0N+cgkapYTr6ba9q5ZzUE2X0jJhxoK0Rn63TJt6P
+	 cHUpU2k6N72tzBecwrTWK3J0pIpdhSZlwOGIvK/Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alex Deucher <alexander.deucher@amd.com>,
-	Andrey Misiurov <amisiurov@cloudlinux.com>
-Subject: [PATCH 6.1 0896/1059] drm/radeon: Bound GPIO I2C table entry count from VBIOS
-Date: Fri,  4 Dec 2026 19:07:07 +0900
-Message-ID: <20261204100707.219995100@linuxfoundation.org>
+	Jiaming Fan <fan.jiaming@hotmail.com>
+Subject: [PATCH 6.1 0897/1059] drm/radeon: only unregister the ATPX handler if we registered it
+Date: Fri,  4 Dec 2026 19:07:08 +0900
+Message-ID: <20261204100707.248024715@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,77 +67,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <amisiurov@cloudlinux.com>
+From: Jiaming Fan <fan.jiaming@hotmail.com>
 
-commit 7345797c8652c976d18dc4be4bae632557c3bc38 upstream.
+commit 83876755d089321e426a58f365a31b27b2c77f3b upstream.
 
-radeon_atombios_i2c_init() derives the number of GPIO I2C entries from
-the size field of the VBIOS GPIO_I2C_Info table and stores a bus for
-every valid entry in rdev->i2c_bus[i], which has RADEON_MAX_I2C_BUS
-(16) slots.  A table that claims more than 16 entries makes it write
-past the end of the array into the rest of struct radeon_device.  A
-size smaller than the common header wraps the subtraction and the loop
-walks far past the table.  radeon_lookup_i2c_gpio() uses the same
-calculation.
+radeon_register_atpx_handler() registers the ATPX handler with
+vga_switcheroo only when ATPX is detected, and ignores the result:
+vga_switcheroo has a single handler slot and refuses a second handler
+with -EINVAL. radeon_unregister_atpx_handler() calls
+vga_switcheroo_unregister_handler() in either case, and that clears the
+slot no matter who set it.
 
-Reject undersized tables and cap the entry count at
-RADEON_MAX_I2C_BUS.
+So unloading radeon removes a handler registered by another driver, such
+as apple-gmux. No Radeon GPU is needed for this; loading and unloading
+radeon is enough. amdgpu is another such driver: when radeon and amdgpu
+are both loaded and both detect ATPX, only the first one gets the slot,
+and unloading the other one clears it. Afterwards vga_switcheroo can no
+longer switch outputs, and a client that uses the vga_switcheroo runtime
+PM domain, such as nouveau on a non-Optimus machine with a v1 DSM, can
+dereference the now NULL handler during runtime suspend.
 
-Fixes: f376b94fbc0a ("drm/radeon/kms: unify i2c handling")
+Record whether the registration succeeded and unregister only in that
+case. amdgpu has the same problem and gets the same fix.
+
+Fixes: 6a9ee8af344e ("vga_switcheroo: initial implementation (v15)")
 Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ad5ddb2f77ff5e80b3c793f062dc1cad9907a2b9)
+(cherry picked from commit f90ef5de500fa47d8e2371d429700f0275e0b88d)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/radeon/radeon_atombios.c |   22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/radeon/radeon_atpx_handler.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/radeon/radeon_atombios.c
-+++ b/drivers/gpu/drm/radeon/radeon_atombios.c
-@@ -124,6 +124,22 @@ static struct radeon_i2c_bus_rec radeon_
- 	return i2c;
+--- a/drivers/gpu/drm/radeon/radeon_atpx_handler.c
++++ b/drivers/gpu/drm/radeon/radeon_atpx_handler.c
+@@ -34,6 +34,7 @@ struct radeon_atpx {
+ static struct radeon_atpx_priv {
+ 	bool atpx_detected;
+ 	bool bridge_pm_usable;
++	bool handler_registered;
+ 	/* handle for device - and atpx */
+ 	acpi_handle dhandle;
+ 	struct radeon_atpx atpx;
+@@ -601,7 +602,8 @@ void radeon_register_atpx_handler(void)
+ 	if (!r)
+ 		return;
+ 
+-	vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags);
++	if (!vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags))
++		radeon_atpx_priv.handler_registered = true;
  }
  
-+/*
-+ * The VBIOS table size is not checked against the image; cap the
-+ * entry count to RADEON_MAX_I2C_BUS, the size of rdev->i2c_bus[].
-+ */
-+static int radeon_atombios_gpio_i2c_num_entries(uint16_t size)
-+{
-+	u32 bytes;
-+
-+	if (size < sizeof(ATOM_COMMON_TABLE_HEADER))
-+		return 0;
-+
-+	bytes = size - sizeof(ATOM_COMMON_TABLE_HEADER);
-+	return min_t(u32, bytes / sizeof(ATOM_GPIO_I2C_ASSIGMENT),
-+		     RADEON_MAX_I2C_BUS);
-+}
-+
- static struct radeon_i2c_bus_rec radeon_lookup_i2c_gpio(struct radeon_device *rdev,
- 							       uint8_t id)
+ /**
+@@ -611,5 +613,14 @@ void radeon_register_atpx_handler(void)
+  */
+ void radeon_unregister_atpx_handler(void)
  {
-@@ -141,8 +157,7 @@ static struct radeon_i2c_bus_rec radeon_
- 	if (atom_parse_data_header(ctx, index, &size, NULL, NULL, &data_offset)) {
- 		i2c_info = (struct _ATOM_GPIO_I2C_INFO *)(ctx->bios + data_offset);
- 
--		num_indices = (size - sizeof(ATOM_COMMON_TABLE_HEADER)) /
--			sizeof(ATOM_GPIO_I2C_ASSIGMENT);
-+		num_indices = radeon_atombios_gpio_i2c_num_entries(size);
- 
- 		gpio = &i2c_info->asGPIO_Info[0];
- 		for (i = 0; i < num_indices; i++) {
-@@ -175,8 +190,7 @@ void radeon_atombios_i2c_init(struct rad
- 	if (atom_parse_data_header(ctx, index, &size, NULL, NULL, &data_offset)) {
- 		i2c_info = (struct _ATOM_GPIO_I2C_INFO *)(ctx->bios + data_offset);
- 
--		num_indices = (size - sizeof(ATOM_COMMON_TABLE_HEADER)) /
--			sizeof(ATOM_GPIO_I2C_ASSIGMENT);
-+		num_indices = radeon_atombios_gpio_i2c_num_entries(size);
- 
- 		gpio = &i2c_info->asGPIO_Info[0];
- 		for (i = 0; i < num_indices; i++) {
++	/*
++	 * vga_switcheroo has a single handler slot and unregistering clears it
++	 * no matter who set it, so leave a handler registered by another
++	 * driver, such as amdgpu or apple-gmux, in place.
++	 */
++	if (!radeon_atpx_priv.handler_registered)
++		return;
++
+ 	vga_switcheroo_unregister_handler();
++	radeon_atpx_priv.handler_registered = false;
+ }
 
 
