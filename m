@@ -1,51 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382193;
-	b=ZXFsW+qSquP95Hgt74kRgxtE9MyT7VIcDqI5GRoLtQ0v+iA/FoP/lUVpNrrz0HZ7lSEh
-	 uvRJEEgZPlZkrZiS4CH4OHs7iDW4jsZKnoA/CeTIjpCzjueFQG+BpI5W5ix9fsNLGqiE6
-	 O8WBNyUcOqJquqzgc3At8ejPVheMTyMKbjDhjU4Jl4ttnqWIg1f+wloMqhA8zTnzNIqy/
-	 FIo97RD2NwtFr9pxocmaJ5S/mYxd67kWgHQQX9KS75JrEvKP+XIWjR7wW3hqyinKRD+xE
-	 Dk7l/+50tKZKynA8y6OwEW6ewd4mvx+XjdXoL1Mc9Lv5u8N6zXQ+Kb/uJqiXnkOBtBw==
+	t=1796382196;
+	b=zHkr8R3gkuVca1kz/1J0Fufj9KREMLeCTowuw0OfcW6lEeKevS8udkYmgw0dFG+EJ1Q3
+	 0d6nrryxovIp6wzWhFrrtdhzjYQODjA4FPiqNX3tnpc+Fb/Fck4TZvlLcC6l0vHeIuPrr
+	 nNJ/PdZNWqR+8F4CeLRIVZID9hHSnj+mbkvpy1LPvQi60u1CPBw9rpt6qgW5aUblHgw65
+	 bncuyQgE9zXaOizsaDpzCP5LvZAaJDQezgWgxFspoo+XQkSTLxMZbsQKx0igb973/8kvc
+	 xfJi2krpfazqRB3nOzIm2TLeAKFtvvSe2uTT/12EAqF63tTtKfMgolF7ZxpEHUKdTfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382196;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=55o99u10CjXHMi/rFwtzyhY1oBoHYLtTPYDbD7KwwJI=;
-	b=lY3+Ac1pTCdaenI61crMSyG3ENK3K2d/p/JnIAK6E7WMxdAYimPhhKl/cbeXYh0e+zHO
-	 42O9eDAJGjrzGxKKx3D7qYTvP6toiM9HVHauCjpY+6M1pyh706YJTEw7U3f934bMSt9da
-	 HOKzDhcwZaz2pJg188cEg3YyvjgATZbdEYIu7Bu6+0goSNZ6JbW9FucIvl+NvWJnsA1Ra
-	 e4VdpnB7OT2WTocmFX/JhPzzp9uaM1PWJsVFDEw0lDQcoac7eAttM1Wcm87sz89WM6HOc
-	 4sgbS7TMHkK2xRfeZCO78u7GdcnLxLN9xt63aK86QqYmQIoNrs1qnHGZVD+hV0zIuRQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9c1W+RSML4nHVS+yR0QFOKzW0PeksFHDZAY5A4f6cuE=;
+	b=24VW91vb+FK15t/HCd3Zw/keQ9q+1Zr80hG26d4o5GNH82LZsIGkF0CeBDHOcDYN5r4X
+	 cTmEyDSWR1ukzel0Q3zJBH8aIjC/azHoOBqnVa8sXTueDTE4ick1sAHljddGXcH8OOkim
+	 jXqEpJ0HTReYKl3FWPq7DIcSMmg7aN3QHKK2/ZWcSLFPAyecwplXx6UYZ5KUNx/VtWe1s
+	 5obgpsXZYZpGTq1qmYqpiDPpQLFNuCmuez60XqsBYAQedr/UyqGtsronSxZRScusdlt4U
+	 4gj4Epk8NVLvIoSdMaUPikmNBekmhHv1oBO6jZVs2Qr6wJWBVkuWm9BJiUyL/7QzgkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gtg47Jx8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EStMJyc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2CF606A322;
-	Fri,  4 Dec 2026 11:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CD7606A322;
+	Fri,  4 Dec 2026 11:03:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gtg47Jx8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55C851F000C2;
-	Fri,  4 Dec 2026 11:03:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EStMJyc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6752A1F000C2;
+	Fri,  4 Dec 2026 11:03:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382193;
-	bh=55o99u10CjXHMi/rFwtzyhY1oBoHYLtTPYDbD7KwwJI=;
+	s=korg; t=1796382195;
+	bh=9c1W+RSML4nHVS+yR0QFOKzW0PeksFHDZAY5A4f6cuE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gtg47Jx8hbciBSSG32S4/8NQbHjwu5Ma5Q/Lh1DYyWiUPp5YxD1BSxFgmIDExosc1
-	 7FeksRNXIJP0tePfhg97hl52+6/UK3SSRqWZVokR2LTrhQC8C1itlCAdkAX1LsoHoj
-	 B+x4ccza5ZT5Ar72EUBx778oEZrC2wOiLn/kpvKs=
+	b=0EStMJyczuvhHgGYYM67KzMAAocFwxy2T3k/wGKy8nXM5dxMsWCDUXe/mP/JFy1Dj
+	 PqeAhW4EqvWG4KCibJituOOVd/SailV15BzGq4qLWh87nj20X6mX6fHx75f3xbyo56
+	 xk+ymYzGf1FuORBUmdz2bH3bgJxGLV6oLLB8hGwg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>
-Subject: [PATCH 6.18 348/703] drm/radeon: only unregister the ATPX handler if we registered it
-Date: Fri,  4 Dec 2026 19:04:07 +0900
-Message-ID: <20261204100637.050049500@linuxfoundation.org>
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Louis Chauvet <louis.chauvet@bootlin.com>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH 6.18 349/703] drm/vblank: timer: Do not block within critical section
+Date: Fri,  4 Dec 2026 19:04:08 +0900
+Message-ID: <20261204100637.076058539@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -61,80 +69,130 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jiaming Fan <fan.jiaming@hotmail.com>
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-commit 83876755d089321e426a58f365a31b27b2c77f3b upstream.
+commit f02d1f70d361c42d09569e51612d6be5ffceb7d6 upstream.
 
-radeon_register_atpx_handler() registers the ATPX handler with
-vga_switcheroo only when ATPX is detected, and ignores the result:
-vga_switcheroo has a single handler slot and refuses a second handler
-with -EINVAL. radeon_unregister_atpx_handler() calls
-vga_switcheroo_unregister_handler() in either case, and that clears the
-slot no matter who set it.
+Remove try-to-cancel loop from drm_crtc_vblank_start_timer() to avoid
+a possible livelock while spinning within the loop. Hold interval_lock
+when starting and forwarding the vblank timer's hrtimer to avoid
+forwarding an already queued timer.
 
-So unloading radeon removes a handler registered by another driver, such
-as apple-gmux. No Radeon GPU is needed for this; loading and unloading
-radeon is enough. amdgpu is another such driver: when radeon and amdgpu
-are both loaded and both detect ATPX, only the first one gets the slot,
-and unloading the other one clears it. Afterwards vga_switcheroo can no
-longer switch outputs, and a client that uses the vga_switcheroo runtime
-PM domain, such as nouveau on a non-Optimus machine with a v1 DSM, can
-dereference the now NULL handler during runtime suspend.
+The vblank helper drm_vblank_disable_and_save() and the vblank IRQ
+handler hold the spin lock vblank_time_lock at some point. This can
+result in a deadlock if the vblank timer's disable code in
+drm_crtc_vblank_cancel_timer() calls hrtimer_cancel() directly: the
+helper waits for the timer function to complete and the timer function
+waits for the helper to release vblank_time_lock.
 
-Record whether the registration succeeded and unregister only in that
-case. amdgpu has the same problem and gets the same fix.
+drm_crtc_vblank_cancel_timer() works around this problem by calling
+hrtimer_try_to_cancel() instead. For re-enabling the vblank timer,
+drm_crtc_vblank_start_timer() currently waits for the vblank timer
+to stop. It runs into the same locking problem while waiting for the
+timer function to complete.
 
-Fixes: 6a9ee8af344e ("vga_switcheroo: initial implementation (v15)")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit f90ef5de500fa47d8e2371d429700f0275e0b88d)
-Cc: stable@vger.kernel.org
+Resolve the locking problem by removing hrtimer_try_to_cancel() from
+drm_crtc_vblank_start_timer(). Hold interval_lock while starting or
+forwarding the hrtimer. Without holding interval_lock,
+drm_crtc_vblank_start_timer() could set an interval and start the
+hrtimer; while a concurrent timer function forwards the timer with the
+old interval. This can corrupt the ordering of the hrtimer's internal
+queue. Holding the lock prevents this from happening.
+
+When starting the vblank timer, it is still possible that an already
+running timer sends out a vblank event at the previous vblank interval.
+This is merely an inconsistency and not critical.
+
+Closes: https://lore.kernel.org/dri-devel/20260914111129.300691F00898@smtp.kernel.org/
+Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
+Fixes: 74afeb812850 ("drm/vblank: Add vblank timer")
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Javier Martinez Canillas <javierm@redhat.com>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+Cc: <stable@vger.kernel.org> # v6.19+
+Link: https://patch.msgid.link/20261110084710.503870-2-tzimmermann@suse.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/radeon/radeon_atpx_handler.c |   13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/drm_vblank.c |   34 ++++++++++++----------------------
+ 1 file changed, 12 insertions(+), 22 deletions(-)
 
---- a/drivers/gpu/drm/radeon/radeon_atpx_handler.c
-+++ b/drivers/gpu/drm/radeon/radeon_atpx_handler.c
-@@ -34,6 +34,7 @@ struct radeon_atpx {
- static struct radeon_atpx_priv {
- 	bool atpx_detected;
- 	bool bridge_pm_usable;
-+	bool handler_registered;
- 	/* handle for device - and atpx */
- 	acpi_handle dhandle;
- 	struct radeon_atpx atpx;
-@@ -605,7 +606,8 @@ void radeon_register_atpx_handler(void)
- 	if (!r)
- 		return;
+--- a/drivers/gpu/drm/drm_vblank.c
++++ b/drivers/gpu/drm/drm_vblank.c
+@@ -2185,19 +2185,18 @@ static enum hrtimer_restart drm_vblank_t
+ 	struct drm_crtc *crtc = vtimer->crtc;
+ 	const struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
+ 	struct drm_device *dev = crtc->dev;
+-	unsigned long flags;
+-	ktime_t interval;
+-	u64 ret_overrun;
++	u64 ret_overrun = 1;
+ 	bool succ;
  
--	vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags);
-+	if (!vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags))
-+		radeon_atpx_priv.handler_registered = true;
- }
+-	spin_lock_irqsave(&vtimer->interval_lock, flags);
+-	interval = vtimer->interval;
+-	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
++	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
++		ktime_t interval = vtimer->interval;
  
- /**
-@@ -615,5 +617,14 @@ void radeon_register_atpx_handler(void)
-  */
- void radeon_unregister_atpx_handler(void)
- {
-+	/*
-+	 * vga_switcheroo has a single handler slot and unregistering clears it
-+	 * no matter who set it, so leave a handler registered by another
-+	 * driver, such as amdgpu or apple-gmux, in place.
-+	 */
-+	if (!radeon_atpx_priv.handler_registered)
-+		return;
+-	if (!interval)
+-		return HRTIMER_NORESTART;
++		if (!interval || hrtimer_is_queued(timer))
++			return HRTIMER_NORESTART;
 +
- 	vga_switcheroo_unregister_handler();
-+	radeon_atpx_priv.handler_registered = false;
++		ret_overrun = hrtimer_forward_now(timer, interval);
++	}
+ 
+-	ret_overrun = hrtimer_forward_now(&vtimer->timer, interval);
+ 	if (ret_overrun != 1)
+ 		drm_dbg_vbl(dev, "vblank timer overrun\n");
+ 
+@@ -2226,7 +2225,6 @@ int drm_crtc_vblank_start_timer(struct d
+ {
+ 	struct drm_vblank_crtc *vblank = drm_crtc_vblank_crtc(crtc);
+ 	struct drm_vblank_crtc_timer *vtimer = &vblank->vblank_timer;
+-	unsigned long flags;
+ 
+ 	if (!vtimer->crtc) {
+ 		/*
+@@ -2236,22 +2234,14 @@ int drm_crtc_vblank_start_timer(struct d
+ 		spin_lock_init(&vtimer->interval_lock);
+ 		hrtimer_setup(&vtimer->timer, drm_vblank_timer_function,
+ 			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	} else {
+-		/*
+-		 * Timer should not be active. If it is, wait for the
+-		 * previous cancel operations to finish.
+-		 */
+-		while (hrtimer_active(&vtimer->timer))
+-			hrtimer_try_to_cancel(&vtimer->timer);
+ 	}
+ 
+ 	drm_calc_timestamping_constants(crtc, &crtc->mode);
+ 
+-	spin_lock_irqsave(&vtimer->interval_lock, flags);
+-	vtimer->interval = ns_to_ktime(vblank->framedur_ns);
+-	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
+-
+-	hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
++	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
++		vtimer->interval = ns_to_ktime(vblank->framedur_ns);
++		hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
++	}
+ 
+ 	return 0;
  }
 
 
