@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388810;
-	b=UIiBdfya/t8lpEwe5GPvwCfEoiDuAhk3upqNGYvB98XoLYGUYX6665vwYg5jOmOfkEHP
-	 agUh7lrJI7x+zHklrFQ1ltgUTvBG9yUH21JNlLx1h4+Edn134R4dQBffphlyPqCo95mYD
-	 EhtE6j/VCTcJ/txUdQE2yB28WcdMXug5ZuikHVepKpO+1F1AKjC1qo+sihVMIz23ogWuB
-	 QjZ/UOV/dppMYLOAOTbbC1+sqceaC9574sQCx8dJiv2y0agxTfoYUzjmYIGqLYrt11or3
-	 inUH6WRaPc+++PMC2lfRI6e61GAl/cNGkWFpEWrOAGPHQMF6T2xqmfTWz/bkhSEtRww==
+	t=1796388813;
+	b=KrmfbVYcbgit6rQskQdEhQ5czS/ctfFpNEC9i+Bfb1xV8ba28f+9OQO5qjKV9f9hTLvO
+	 8yIckR29Y7sTmAzFTyaaj+NGac1IqMOXI6ePc0n2+TSz2G7PzANqBAs9XGr0CYBsV3PsX
+	 zryDbe1uAVcV+mzVGyaSip98qD3bsUD/MXeaSbYdXuLBeUAzJw/9dUp36rKTsAPD5+Dlo
+	 VGUUNJbmz1hX4gyOPFJC+DokRygR8qB7gLgp9GVlfiLFeR1KSYN+2F1pytYT40/xku58U
+	 MY/ZX08ckXa78CNEJa8Ikt36eyCevpuz6X6ET8D2R+EV4mgERTk3oQwUgZyuc5StFtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388813;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dxO/MSib+04c1J+azQCrRatU5bwPTJ0CF4f/RKSxPkg=;
-	b=uW91VgpS6ARuoLbjhyMJe6h4fM8zTak0+5T97YENblksS6zbSKjWDImXvyrek9Vqdgrl
-	 ucV7cv8EkbAOq8pX9yqeGhi0GsquXqCdqBdd/yfYwOMrdKYi23ceiR3GOsFcTQGHcNdWa
-	 LN5CjsDb30Hw/eE2FzUg6mKwbdTMpAqFBIDZ+ptIMzKD3Yw0ZSt40+BE9qGy2uRzwHwR4
-	 cDL4riV5dpc0kkvhNaLzq2oMZYPAtPwOsJsfAx7taPkraFDBuqr4kaZ/JftUuiNQppaWa
-	 i9EJIyi2eM0Z3ZdiLaIddy2AKKd7VzTG9km6XwwSnZM558TNOfvt23Shjvn9tQx7bxg==
+	bh=phUfgOh0YooPq8IGQd0JNNPQpe+4fosWysAEFOnnTr8=;
+	b=xKd/1UNZYpdcxhZbwUqX1IGnBd1x0VjMUX/qapAX5kj3jdgwRxTDu9EFXFIN77Csg9M9
+	 hE70wU00SupHHjYZRPUAJXfJDQEScRblB+y4q+o3loy09EJAhguIXCKOqTA68GPWO+1qe
+	 /TJq1j0bGoKNK7Ax8A4+NFoGvPn/8TrC0/XspKAR/79TZR1eej0RgMZdpPs3mcfudyfZT
+	 mSNmy8H1H1UVTenhEkMOCElLPuD3cEaze2KRW2xX4xozK4T4stP44b52/TLLhTeQpEbn5
+	 KhOcFYiVIy8jDtIW9j/Rm64YLpkb6pSkjf4sIXuZBm9lEmLy5KNXdUAeBSsll1JmfVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Mb2L/MlZ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MJkJO64c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FB4606A339;
-	Fri,  4 Dec 2026 12:53:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE164606A33F;
+	Fri,  4 Dec 2026 12:53:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mb2L/MlZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B15F1F000C2;
-	Fri,  4 Dec 2026 12:53:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MJkJO64c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609A11F00A0A;
+	Fri,  4 Dec 2026 12:53:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388810;
-	bh=dxO/MSib+04c1J+azQCrRatU5bwPTJ0CF4f/RKSxPkg=;
+	s=korg; t=1796388812;
+	bh=phUfgOh0YooPq8IGQd0JNNPQpe+4fosWysAEFOnnTr8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mb2L/MlZxcLOZMbqC9I1UxrAnWU3yNZkDqKxpjLuk15esA4QTAG8J2JKlNAhq0OJC
-	 NXC9xLAQiuMxC1zLEVt7haG+Ily9YF3b9ElyOvXJ/cVE7i0KsFzWlvjFoE80G7/bds
-	 kEGRBs/2zXQQNYv5uZOZTmzxrZhEywfDtOVnYd1Q=
+	b=MJkJO64c6A+daHTPHMUOKhSA/FELFGch/TuY+0jh4I3TejSLjkBeTyL49jE7gpqYL
+	 3SGOQgT59vDlIR3d4xclblkSVoiqnd2C4xH5lVDn8lr5WDtt3AMqRUct/WNgPNQdja
+	 RWn4f3ZuPJV/WfdrXOWKq26V+wFFzmX1xdYW/vYk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Luxing Yin <root@tr0jan.top>,
-	Zihan Xi <zihanx@nebusec.ai>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	syzbot+1288484b13bf6af3620d@syzkaller.appspotmail.com,
+	wuyuehong <wuyuehong@cmss.chinamobile.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0710/1059] netfilter: nf_dup: preserve guard across NFQUEUE reinjection
-Date: Fri,  4 Dec 2026 19:04:01 +0900
-Message-ID: <20261204100702.366598651@linuxfoundation.org>
+Subject: [PATCH 6.1 0755/1059] dm snapshot: fix discard_granularity unit in snapshot_io_hints
+Date: Fri,  4 Dec 2026 19:04:46 +0900
+Message-ID: <20261204100703.564602459@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,104 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zihan Xi <zihanx@nebusec.ai>
+From: wuyuehong <wuyuehong@cmss.chinamobile.com>
 
-[ Upstream commit 82052e5b5ec36504fe1b9c3c28a711a78fcacf37 ]
+[ Upstream commit d7216d7be2bbfdf3312695b6e41a4fc7c5e22902 ]
 
-NFQUEUE can suspend traversal of a duplicated packet while the task-local
-duplication guard is set. The output call then returns and clears the guard
-before a later verdict resumes hook traversal.
+snapshot_io_hints() copies the snapshot store's chunk_size, which is
+in 512-byte sectors, into queue_limits.discard_granularity, which, like
+all other members of struct queue_limits, is in bytes.
 
-Save the guard in the queue entry and restore it while reinjection
-continues hook traversal. Preserve and restore the verdict task's prior
-state, including nested synchronous reinjection.
+For snapshots with a chunk size smaller than 512 sectors, e.g. the
+16 KiB (32-sector) chunks created by the syzkaller reproducer, the
+resulting granularity is smaller than a single sector.  When
+dm_calculate_queue_limits() then stacks the target limits into the
+table limits:
 
-Fixes: cd58bcd9787e ("netfilter: xt_TEE: have cloned packet travel through Xtables too")
+	blk_stack_limits(limits, &ti_limits, 0)
+
+queue_limit_discard_alignment() truncates that granularity to zero
+sectors and sector_div() divides by zero:
+
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:queue_limit_discard_alignment block/blk-settings.c:645 [inline]
+  RIP: 0010:blk_stack_limits+0x1105/0x2d00 block/blk-settings.c:916
+  Call Trace:
+   dm_calculate_queue_limits+0x70c/0x1510 drivers/md/dm-table.c:1823
+   dm_setup_md_queue+0x199/0x4f0 drivers/md/dm.c:2618
+   table_load+0x4fd/0x8a0 drivers/md/dm-ioctl.c:1661
+
+The divide fault itself only became reachable when commit e924da7d6622
+("block: Drop granularity check in queue_limit_discard_alignment()")
+removed the check for a sub-sector granularity in v6.13.  Kernels
+before that returned a zero discard alignment instead of faulting, but
+they still advertised a granularity 512 times too small.
+
+Use the same chunk_size << SECTOR_SHIFT conversion that
+io_overlaps_chunk() already applies to turn chunk_size into bytes.
+
+Fixes: 2e6023850e17 ("dm snapshot: add optional discard support features")
+Reported-by: syzbot+1288484b13bf6af3620d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=1288484b13bf6af3620d
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Assisted-by: LLM
-Co-developed-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: adapted to use the per-CPU nf_skb_duplicated guard instead of current->in_nf_duplicate, and moved the nf_reinject changes into nf_queue.c with its older WARN_ON_ONCE/kfree_skb code. ]
+Signed-off-by: wuyuehong <wuyuehong@cmss.chinamobile.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+[ sashal: adjusted context: kept the old max_discard_sectors line in place of upstream's max_hw_discard_sectors, since that rename is absent here; the discard_granularity change itself is identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/netfilter/nf_queue.h |  1 +
- net/netfilter/nf_queue.c         | 13 ++++++++++---
- 2 files changed, 11 insertions(+), 3 deletions(-)
+ drivers/md/dm-snap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/net/netfilter/nf_queue.h b/include/net/netfilter/nf_queue.h
-index 4cf158b5ea698..1aedf2967a56f 100644
---- a/include/net/netfilter/nf_queue.h
-+++ b/include/net/netfilter/nf_queue.h
-@@ -21,6 +21,7 @@ struct nf_queue_entry {
- 	struct net_device	*physout;
- #endif
- 	struct nf_hook_state	state;
-+	bool			in_nf_duplicate;
- 	bool			nf_ct_is_unconfirmed;
- 	u16			size; /* sizeof(entry) + saved route keys */
+diff --git a/drivers/md/dm-snap.c b/drivers/md/dm-snap.c
+index 1422dcde989a4..78c3dc10a826e 100644
+--- a/drivers/md/dm-snap.c
++++ b/drivers/md/dm-snap.c
+@@ -2428,7 +2428,7 @@ static void snapshot_io_hints(struct dm_target *ti, struct queue_limits *limits)
+ 			snap = snap_src;
  
-diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
-index 2579f94e37444..7f3c24dccf015 100644
---- a/net/netfilter/nf_queue.c
-+++ b/net/netfilter/nf_queue.c
-@@ -218,6 +218,7 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
- 	*entry = (struct nf_queue_entry) {
- 		.skb	= skb,
- 		.skb_dev = skb->dev,
-+		.in_nf_duplicate = this_cpu_read(nf_skb_duplicated),
- 		.state	= *state,
- 		.hook_index = index,
- 		.size	= sizeof(*entry) + route_key_size,
-@@ -315,21 +316,26 @@ void nf_reinject(struct nf_queue_entry *entry, unsigned int verdict)
- 	const struct nf_hook_entry *hook_entry;
- 	const struct nf_hook_entries *hooks;
- 	struct sk_buff *skb = entry->skb;
-+	bool old_in_nf_duplicate;
- 	const struct net *net;
- 	unsigned int i;
- 	int err;
- 	u8 pf;
+ 		/* All discards are split on chunk_size boundary */
+-		limits->discard_granularity = snap->store->chunk_size;
++		limits->discard_granularity = snap->store->chunk_size << SECTOR_SHIFT;
+ 		limits->max_discard_sectors = snap->store->chunk_size;
  
-+	local_bh_disable();
-+	old_in_nf_duplicate = __this_cpu_read(nf_skb_duplicated);
-+
- 	net = entry->state.net;
- 	pf = entry->state.pf;
- 
-+	__this_cpu_write(nf_skb_duplicated, entry->in_nf_duplicate);
- 	hooks = nf_hook_entries_head(net, pf, entry->state.hook);
- 
- 	i = entry->hook_index;
- 	if (WARN_ON_ONCE(!hooks || i >= hooks->num_hook_entries)) {
- 		kfree_skb(skb);
- 		nf_queue_entry_free(entry);
--		return;
-+		goto out;
- 	}
- 
- 	hook_entry = &hooks->hooks[i];
-@@ -352,9 +358,7 @@ void nf_reinject(struct nf_queue_entry *entry, unsigned int verdict)
- 	switch (verdict & NF_VERDICT_MASK) {
- 	case NF_ACCEPT:
- 	case NF_STOP:
--		local_bh_disable();
- 		entry->state.okfn(entry->state.net, entry->state.sk, skb);
--		local_bh_enable();
- 		break;
- 	case NF_QUEUE:
- 		err = nf_queue(skb, &entry->state, i, verdict);
-@@ -368,5 +372,8 @@ void nf_reinject(struct nf_queue_entry *entry, unsigned int verdict)
- 	}
- 
- 	nf_queue_entry_free(entry);
-+out:
-+	__this_cpu_write(nf_skb_duplicated, old_in_nf_duplicate);
-+	local_bh_enable();
- }
- EXPORT_SYMBOL(nf_reinject);
+ 		up_read(&_origins_lock);
 -- 
 2.53.0
 
