@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379965;
-	b=Jndyv2a1ExmbROsM7VSzO1Tkj8IuKGS4dV+jFgYeRMll+0e5lj3vAXRB0zFGd/u+Xre+
-	 zn9t98FyWQGYETuqwZlTrO8HHtLXr7kKFiho+svpBDH1cuxRSe/rYHVsA769OCPDPxkIW
-	 qcHS0ISE0/8Y3rH7pQum8Na2smiAJ6hgZGPdPJUKjdRZLgXO3ukySEcPLngGBSQTKInDi
-	 ivRha0vt1lcfWZ4O9F6ywv94GoPF3W0KvIWehmpuIWsfgTu93uDwI5NqOZ8b8C2dRWJRX
-	 vwsskB1jlfW0JDxztqpS+HM6KkJNcl+nqwBdicu7GseOu5E6dyrPrebRF1cShVN5t8w==
+	t=1796379967;
+	b=cejlytndi2mE5ju8s1jQx/OCqvWLpwPRzeWCJgZOYI3J81xVcj6ooFt0wMLMzoaocIE7
+	 WKCZ3kIZbG7baMcGAw0F3T+i5tqG3U1ug6w7pp0qY2yXA6hIGwkLhy4Ngg5LYWzMBNAlN
+	 PyO4/ObkcibkQFcMoMVRBoIPzdjDvmhqe3i3KoaS033t1icmbvFaX2HUqMBWfNwTBH5ip
+	 8R49kpe0i4JG/RnL7ct/tlY5ulfS8ZK0cv15fDSUkLxJEiI7qI42WR15ul5Qn7gji+CTO
+	 eaI/+Aw1VrmTH9BuqwpMY/72cOjx7xyGzbJ2BOSD9cs5M8q7OFlRbqm6or/WswrtgCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379967;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VwjIpKe1Dx+ZB/7ffyt7BeloJnF7jJQmj6+4y9b84k4=;
-	b=TLHOFbcAGLXlOSrDxiJtwZUZHv2wBsgwyoRePLUeJgIsNTaEkZnmWsxPbn3twc/W4mZe
-	 VydI3Pjtw+BeNQdYW/lNgtLEXomcjOi9JiXAsW4bDm6KUPjUdCGcG7ICwGb+bPxwG+fSY
-	 Kc1B48+mCJXEd/ogSCOTzD51KzNO635sye6KXTsS9kfmUPFj3tCF1g9WxxttrTWMhwn0r
-	 KTKGiBKDi84qYnUllwmpKoeUFbQJyC4LqvX+SV3T0LSPjifzfgOwyeSvM4PXFE0Ptk8V/
-	 WhfYve3k789W9tGvRz4i6SkGlncqfZsZ9tLS4hNDUBne0gD7to8oP9IGTruijpyZkbg==
+	bh=e9X4yyutxHjZLCdjstrjOV+xwCYoOsltaPxa3DodRc4=;
+	b=QLLLOFt4o8AFvrlYtzOwh0vM/wqkyuv9WFcZEtIG3xaivh8l78NGWrOz2VWWf3hRGl2l
+	 w5FNFRToubY3ZQ312tRaHynIf7seLggz49qzAP4lBVBCYps8iXKzx1NzyCNE0IqtvNTtt
+	 2mKC3vJgTjtxLR7MJbbeGN9onfmOhfoNUwkfP76SRVApdxc8nobFXB8DpaRA1cAQrBUod
+	 ciWtM4KC2NYjiQzdmv8lb9lj3VvN/HlM4erFCvoFt1s6uzN3ckrFILSa2NBsApx/zNR7r
+	 7+9RfW0l+jpxSanSMY72EX9/NY7bUbHVdNlVYZucduwi8sE8QSdVF4nn7/AvpdwoyPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="JY0kGw0/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tXhovRJT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30136606A322;
-	Fri,  4 Dec 2026 10:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E0F606A322;
+	Fri,  4 Dec 2026 10:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JY0kGw0/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A26BA1F000CE;
-	Fri,  4 Dec 2026 10:26:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tXhovRJT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F14971F000C2;
+	Fri,  4 Dec 2026 10:26:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379965;
-	bh=VwjIpKe1Dx+ZB/7ffyt7BeloJnF7jJQmj6+4y9b84k4=;
+	s=korg; t=1796379967;
+	bh=e9X4yyutxHjZLCdjstrjOV+xwCYoOsltaPxa3DodRc4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JY0kGw0/vUXfktk8Ndyxoloa9ZDXtvUTVFJH196gxclXEajEja479mmQgOXkx8yBC
-	 wPmtQqbXii82XGe0R00Puvj6dZqgrfmjLdGUHRHpvz8SqoR6nCEEVpvoWBdaWenPVR
-	 dksev2EApMe8MOeG3AN1ys0nbJq/+apbEuQJm6Uw=
+	b=tXhovRJTtlTay4DxXz57L+Rvf1p3b+mspJ1igFjDta2Pd8SKwjVHHsPXhrZY5n1bD
+	 ZYgS68jP1rktXOQl6gRUbHakOm7mj5kClPtjIW9RyKyphbLAkr166L0hBzjujCK/qF
+	 NejwBRYhbtFnN5q6/jQsWukj+gsiokq8rT3x8TLc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 071/742] reset: Fix circular locking dependency in reset_controller_unregister()
-Date: Fri,  4 Dec 2026 18:58:55 +0900
-Message-ID: <20261204100636.966170521@linuxfoundation.org>
+Subject: [PATCH 7.3 072/742] drm/msm/gem: Fix VM_BIND range check
+Date: Fri,  4 Dec 2026 18:58:56 +0900
+Message-ID: <20261204100636.994476340@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,88 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tzung-Bi Shih <tzungbi@kernel.org>
+From: Rob Clark <robin.clark@oss.qualcomm.com>
 
-[ Upstream commit d1f583c1eab5e4432c7ad48a8abd27cffbc8a549 ]
+[ Upstream commit 4f0af27c3aef5a9480712cbac4bee14f7509ae5f ]
 
-reset_control_acquire() and reset_control_put_internal() acquire
-`rcdev->lock` inside the `rstc->srcu` read-side critical section
-(`rstc->srcu` -> `rcdev->lock`).
+Use size_add() to guard against overflow.
 
-However, reset_controller_unregister() holds `rcdev->lock` while calling
-synchronize_srcu(&rstc->srcu) (`rcdev->lock` -> `rstc->srcu`), causing a
-lockdep circular locking dependency warning and a potential ABBA
-deadlock.
-
-Run synchronize_srcu() outside `rcdev->lock`.
-
-Fixes: 44a0acb2caca ("reset: protect struct reset_controller_dev with its own mutex")
-Signed-off-by: Tzung-Bi Shih <tzungbi@kernel.org>
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
+Reported-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Fixes: 3a3bef68a6c1 ("drm/msm: Fix missing VM_BIND offset/range validation")
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/765329/
+Message-ID: <20261102172001.508440-2-robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/reset/core.c | 26 ++++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/msm/msm_gem_vma.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index f0ab09795ae1b..4a582721782f4 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -163,11 +163,15 @@ EXPORT_SYMBOL_GPL(reset_controller_register);
- static void __reset_control_release(struct kref *kref);
- static void __reset_control_free(struct reset_control *rstc);
+diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
+index 1badec3caa7b8..67de27c3ae550 100644
+--- a/drivers/gpu/drm/msm/msm_gem_vma.c
++++ b/drivers/gpu/drm/msm/msm_gem_vma.c
+@@ -1012,10 +1012,10 @@ lookup_op(struct msm_vm_bind_job *job, const struct drm_msm_vm_bind_op *op)
+ 	if (invalid_alignment(op->iova))
+ 		ret = UERR(EINVAL, dev, "invalid address: %016llx\n", op->iova);
  
-+/*
-+ * Removes rstc from its list and drops the references on rcdev's owner module
-+ * and device.  The caller must ensure rstc->list access is serialized (e.g.,
-+ * by holding rcdev->lock or moving rstc to a private list) and that no
-+ * operations on rcdev via rstc are in flight.
-+ */
- static void reset_controller_remove(struct reset_controller_dev *rcdev,
- 				    struct reset_control *rstc)
- {
--	lockdep_assert_held(&rcdev->lock);
--
- 	list_del(&rstc->list);
- 	module_put(rcdev->owner);
- 	put_device(rcdev->dev);
-@@ -180,6 +184,7 @@ static void reset_controller_remove(struct reset_controller_dev *rcdev,
- void reset_controller_unregister(struct reset_controller_dev *rcdev)
- {
- 	struct reset_control *rstc, *pos;
-+	LIST_HEAD(reset_control_head);
+-	if (invalid_alignment(op->obj_offset))
++	if (invalid_alignment(op->obj_offset) || (op->obj_offset > SIZE_MAX))
+ 		ret = UERR(EINVAL, dev, "invalid bo_offset: %016llx\n", op->obj_offset);
  
- 	scoped_guard(mutex, &reset_list_mutex)
- 		list_del(&rcdev->list);
-@@ -196,13 +201,22 @@ void reset_controller_unregister(struct reset_controller_dev *rcdev)
- 		list_for_each_entry_safe(rstc, pos, &rcdev->reset_control_head, list) {
- 			kref_get(&rstc->refcnt);
- 			rcu_assign_pointer(rstc->rcdev, NULL);
--			synchronize_srcu(&rstc->srcu);
--			reset_controller_remove(rcdev, rstc);
--			if (kref_put(&rstc->refcnt, __reset_control_release))
--				__reset_control_free(rstc);
-+			list_move(&rstc->list, &reset_control_head);
- 		}
- 	}
+-	if (invalid_alignment(op->range))
++	if (invalid_alignment(op->range) || (op->range > SIZE_MAX) || !op->range)
+ 		ret = UERR(EINVAL, dev, "invalid range: %016llx\n", op->range);
  
-+	/*
-+	 * Run synchronize_srcu() outside rcdev->lock to avoid a circular
-+	 * locking dependency with paths that acquire rcdev->lock inside
-+	 * the rstc->srcu read-side critical section.
-+	 */
-+	list_for_each_entry_safe(rstc, pos, &reset_control_head, list) {
-+		synchronize_srcu(&rstc->srcu);
-+		reset_controller_remove(rcdev, rstc);
-+		if (kref_put(&rstc->refcnt, __reset_control_release))
-+			__reset_control_free(rstc);
-+	}
-+
- 	mutex_destroy(&rcdev->lock);
- }
- EXPORT_SYMBOL_GPL(reset_controller_unregister);
+ 	if (!drm_gpuvm_range_valid(job->vm, op->iova, op->range))
+@@ -1118,7 +1118,7 @@ vm_bind_job_lookup_ops(struct msm_vm_bind_job *job, struct drm_msm_vm_bind *args
+ 		op->obj = obj;
+ 		cnt++;
+ 
+-		if ((op->range + op->obj_offset) > obj->size) {
++		if (size_add(op->range, op->obj_offset) > obj->size) {
+ 			ret = UERR(EINVAL, dev, "invalid range: %016llx + %016llx > %016zx\n",
+ 				   op->range, op->obj_offset, obj->size);
+ 			goto out_unlock;
 -- 
 2.53.0
 
