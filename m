@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382141;
-	b=KggNCYywsZ7F+Flm0kayYgdgzsBKtZSFm1WZN1ggj3CSO0T9ekeMfHCo2zzcmWXR9WgP
-	 8AjDbSOVFhVWGv8B6N3gDdWLTYbIgQ+tHlsN3Tv/ZVgOIl9NkE3ifg9GQFgDkLfoSEPfE
-	 94Ch1ZHyZZb0WsAjCxr0LRowIAEmsEGXfDov4P/GJs1m+hRjXcLVMr6SJPZdM342ccufN
-	 Wi9LDBlqQTWvePjKwgI/jtuahpIiDwN2FKZRCNERNvgbFaaDuuDE1tXlmmvWDo0/nut35
-	 RpbcE5VhYtb3ST81Z6DU3I9LvlGCoQBzmnN1C5krvBxcbnG1kRifTnaPEiIpa2b1Bew==
+	t=1796382143;
+	b=j0o+x1XS6FkLy3OPoYl3dRC34bB4esvV97WgvKXDWWuaKELyV71Ft4cHqvwCPOIXafqj
+	 gu3BgQ7wH4GWdEiqpNscKdNV9atpcEGNk094CIZkenZs7pazIJU7K7yEUNPW+1qJ2HZhN
+	 8xQbq7QBZSS++mftnVQQI2OyFbqurAPxxlVaH2DrzAI/Om7yGWQP+yGUxiWsEEnyjQ44I
+	 KOwZrnQ8hQAuvdCNPIvLFesiDCB8qVJMSGrk7qHc3v448B54DpYkaqhRiYa2O+av3BYLN
+	 NN5YM1X80jVN7SkrBaUBxo/VWOu6Mgje9CP/Pp85Vr+SGx2ujiT2jhlz6mPQO84Msag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382143;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aWGpvLUUo3izV7iyvgMeyxAFupb+bJX+DmEos930RXk=;
-	b=SU9mO26hx9H7bq41owZLqzevmVeIwniCDnLYnJ2eBQ7VP53LSucs5iS8ZeQ6neWNOFG/
-	 S8t9mNQ32vnS4pygjXEd4OcopB+xx7p83Qply0eiEzmf/h600j+wuFO6uJI8rl9dtYgdu
-	 OQ94GaeKHEcxa2yjM8X/giyh4WGdt3wZlZh8ROl3oxilxZbJopUQ5Ray2MsFjZx1FARj1
-	 qYkai6Z92+KLqsFNDWUGM1nFoiGCU80qVx6cKZ4iAfjIBJgjGrdAep8KJk+5R+RzpVGs6
-	 MuwsUm2ThHpW8kynq5Gj5sOEVMn38tjDJkMHZlJsSzRrnIgpV5MJT6+KqcAzXTkBLUQ==
+	bh=yKVG9zhpcqivA+mC8KtxsCnymoroeL8pt0d5Rp37SdQ=;
+	b=bW9LuYPoafayHgUVQ9nH9/4JZS8PHpY8kS2/jGKv+v9ihxcJ8DecUG29f21uW7+neXH1
+	 avWPy97Be4xV7xLuAFTjowf32cdYrHX3ciViRI7k5BiFniPkbDlsq+L0CXYD+K8a7f2KL
+	 g0znkZochyqKehW8htM2DVhXAxHQOSgnp6xfjwyZP9sJSbmmQqj/j/6PhYrBqLT62xyqq
+	 P/vi6iV6w+zRMCdUfAERRA3VCWxhdr8aMs54DsxIfSaueHKmjj5kStPsGNUCObwqnkoev
+	 yalqwb3NVCR8tWcgmPYVufKD8D8/SfS5Kpk1C7gLM+6b1eWJy9U4T5nKf4QCYJDMdKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="APr/WueU";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VQGc2Cp/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E91606A322;
-	Fri,  4 Dec 2026 11:02:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1E9606A322;
+	Fri,  4 Dec 2026 11:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=APr/WueU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 475B51F000C2;
-	Fri,  4 Dec 2026 11:02:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VQGc2Cp/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859841F000CE;
+	Fri,  4 Dec 2026 11:02:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382140;
-	bh=aWGpvLUUo3izV7iyvgMeyxAFupb+bJX+DmEos930RXk=;
+	s=korg; t=1796382143;
+	bh=yKVG9zhpcqivA+mC8KtxsCnymoroeL8pt0d5Rp37SdQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=APr/WueU11BuKBB46a7Jb8gTcglZBWZALrnF7+2lvq7CwAFWIxBOqk9uOoy3p6ZdF
-	 bubIgQhtw1vr/hH53EK4ISmkEVhkQxZ3/TW1XO5KEWp2lCbV4J10b2UIZzcMt9nMSN
-	 u3BgGrYqzqNzZUS+EDxuVOTQW1s+acrcasy7Xz/g=
+	b=VQGc2Cp/99mTIzAetWzVhK6vjv1mgFi8UpeTDS9SVQYNVmdTCWvqD4Ne51O0NJBvY
+	 auhOHrj04cNajZfXbsjsPzymMvGBjFgmv8cJsTHSodXhWC/etsgdOVpSjKiXJYJ1bA
+	 miL1j2UlP6aYDSQ3gmW1kf42vrEY1At7y/yP21+I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Tengda Wu <wutengda@huaweicloud.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 327/703] net: dsa: tag_brcm: fix link-local detection with a prepended tag
-Date: Fri,  4 Dec 2026 19:03:46 +0900
-Message-ID: <20261204100636.484573260@linuxfoundation.org>
+Subject: [PATCH 6.18 328/703] perf: Prevent duplicate sigtrap task work enqueue
+Date: Fri,  4 Dec 2026 19:03:47 +0900
+Message-ID: <20261204100636.512378026@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,55 +68,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Fainelli <florian.fainelli@broadcom.com>
+From: Tengda Wu <wutengda@huaweicloud.com>
 
-[ Upstream commit ae8e5ef9fa9eeaf4ee0a9a9bde0fc63023d9b154 ]
+[ Upstream commit e4c5112f01816b0ac6d74724545eca1195788c38 ]
 
-brcm_tag_rcv_ll() checks eth_hdr(skb)->h_dest to avoid marking link-local
-frames as forwarded by the switch. With a prepended tag, eth_type_trans()
-sets the MAC header at the start of the tag, so the address checked is the
-tag plus the first two bytes of the real destination address. Link-local
-frames such as BPDUs, LLDP or EAPOL are then not recognized and get
-skb->offload_fwd_mark set, which keeps the bridge from forwarding them in
-software to the other ports of the switch when it is configured to do so.
+The sigtrap handling in __perf_event_overflow() checks
+event->pending_work before calling task_work_add(), but only sets
+pending_work after the task work has been queued.
 
-Read the destination address after the tag instead when the tag is
-prepended. Tags embedded after the source address are not affected.
+This leaves a window where an NMI can interrupt task_work_add() and
+re-enter __perf_event_overflow() for the same (software/tracepoint)
+event. Since pending_work is still zero, the nested invocation can
+enqueue the same pending_task again.
 
-Fixes: 762e7e174da9 ("net: dsa: tag_brcm: do not mark link local traffic as offloaded")
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Link: https://patch.msgid.link/20261118184004.1916105-1-florian.fainelli@broadcom.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+The re-entrant call path looks like this:
+
+  __perf_event_overflow()
+    task_work_add()
+      <NMI>
+        __perf_event_overflow()
+          task_work_add()
+
+The nested invocation may enqueue pending_task before the outer
+invocation does. When the outer invocation resumes, it inserts the
+same task work entry again, potentially creating a cycle in the task
+work list.
+
+As a result, perf_pending_task() may be executed repeatedly, leading
+to unbalanced event reference counting.
+
+Fix this by atomically claiming pending_work with cmpxchg_local()
+before calling task_work_add(). This ensures that only one invocation
+can enqueue the task work, even when another overflow occurs
+re-entrantly from an NMI.
+
+Notably: sigtrap events must be per-task, meaning that the there is no
+concurrency, only re-entrancy.
+
+[peterz: clarify and rewrite]
+Fixes: c5d93d23a260 ("perf: Enqueue SIGTRAP always via task_work.")
+Signed-off-by: Tengda Wu <wutengda@huaweicloud.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/45bd71c976aea1a0e8bf5762dd6b6552e6009439.1795053619.git.wutengda@huaweicloud.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/dsa/tag_brcm.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ kernel/events/core.c | 34 +++++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/net/dsa/tag_brcm.c b/net/dsa/tag_brcm.c
-index 9d2ea75dcb269..e8c8369b8d65c 100644
---- a/net/dsa/tag_brcm.c
-+++ b/net/dsa/tag_brcm.c
-@@ -149,6 +149,7 @@ static struct sk_buff *brcm_tag_rcv_ll(struct sk_buff *skb,
- 				       unsigned int offset)
- {
- 	int source_port;
-+	const u8 *dest;
- 	u8 *brcm_tag;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index eea5cab38bc81..698444fba7736 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -7538,9 +7538,15 @@ static void perf_pending_task(struct callback_head *head)
+ 	rctx = perf_swevent_get_recursion_context();
  
- 	if (unlikely(!pskb_may_pull(skb, BRCM_TAG_LEN)))
-@@ -176,7 +177,11 @@ static struct sk_buff *brcm_tag_rcv_ll(struct sk_buff *skb,
- 	/* Remove Broadcom tag and update checksum */
- 	skb_pull_rcsum(skb, BRCM_TAG_LEN);
+ 	if (event->pending_work) {
+-		event->pending_work = 0;
+ 		perf_sigtrap(event);
+ 		local_dec(&event->ctx->nr_no_switch_fast);
++		/*
++		 * event->pending_work also acts as a 'lock' for
++		 * event->{pending_addr, orig_type, attr.sig_data}. As such we
++		 * must clear after perf_sigtrap is complete.
++		 */
++		barrier();
++		event->pending_work = 0;
+ 	}
+ 	put_event(event);
  
--	if (likely(!is_link_local_ether_addr(eth_hdr(skb)->h_dest)))
-+	/* With a prepended tag, the MAC header set by eth_type_trans() starts
-+	 * at the tag, and the destination address follows it.
-+	 */
-+	dest = offset == ETH_HLEN ? brcm_tag + BRCM_TAG_LEN : eth_hdr(skb)->h_dest;
-+	if (likely(!is_link_local_ether_addr(dest)))
- 		dsa_default_offload_fwd_mark(skb);
+@@ -10635,16 +10641,22 @@ static int __perf_event_overflow(struct perf_event *event,
  
- 	return skb;
+ 		notify_mode = in_nmi() ? TWA_NMI_CURRENT : TWA_RESUME;
+ 
+-		if (!event->pending_work &&
+-		    !task_work_add(current, &event->pending_task, notify_mode)) {
+-			event->pending_work = pending_id;
+-			local_inc(&event->ctx->nr_no_switch_fast);
+-			WARN_ON_ONCE(!atomic_long_inc_not_zero(&event->refcount));
+-
+-			event->pending_addr = 0;
+-			if (valid_sample && (data->sample_flags & PERF_SAMPLE_ADDR))
+-				event->pending_addr = data->addr;
+-
++		/*
++		 * Software events can nest and attempt this recursively;
++		 * claim the pending_work before task_work_add() recurses.
++		 */
++		if (cmpxchg_local(&event->pending_work, 0, 1) == 0) {
++			if (!task_work_add(current, &event->pending_task, notify_mode)) {
++				event->pending_work = pending_id;
++				local_inc(&event->ctx->nr_no_switch_fast);
++				WARN_ON_ONCE(!atomic_long_inc_not_zero(&event->refcount));
++
++				event->pending_addr = 0;
++				if (valid_sample && (data->sample_flags & PERF_SAMPLE_ADDR))
++					event->pending_addr = data->addr;
++			} else {
++				event->pending_work = 0;
++			}
+ 		} else if (event->attr.exclude_kernel && valid_sample) {
+ 			/*
+ 			 * Should not be able to return to user space without
 -- 
 2.53.0
 
