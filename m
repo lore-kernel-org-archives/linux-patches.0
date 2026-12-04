@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379970;
-	b=JEefBXC+/bsXe4u3JYP6OV9vPl9vhKYuO3jBwqyePhLSOhcbo/tXiBI0uL8ldrScSRap
-	 DKkfDuCSP99VIwaVoKHMuQxMq1mSC14WuCHWc9pyBrvgBazIVdV+I1ZFUboQmXHMioU1v
-	 aexXEqfQLZ3kUn3avTMueUb5WbBUBxUHUTLnlhdOWp2LcJdZQ5XG2JLjax8NixKWGfmT+
-	 5i8zkewcCae2sdBz6ujg6ZKWUZuqqo/FPgrwWoyrYfaInK+QkIbmcKu3ZxPgecEP9Hhrg
-	 XYlA3ULBUXZmb8ZJqMDw9e3btUyX4Z0rYE8ARkYNciWVLV/k2mt4AbaFJiGBxbOmigg==
+	t=1796379972;
+	b=hZD/bTIy3gubbA+PuR7fiNVfbMAFxz7tif1juwBMN0m5YSYi2IzGy7SIst+lfrIJKRvB
+	 hXNsTtCPFfJ+x2jW7SuXzvyyDquYSonTs0uOsEiYLaRMcOEVzskFC7IrEhB/g/9DqiFZi
+	 NrELdt0LPluC9IqgMVwMXeAK3RCTaGZrGoijT4XHzo7IoSNbY9zXjlR6T/zvZLQWK1K69
+	 sTF+O3YsaY5/y8YJYgAwaNPSl+0oX5NHHiMNjHips/mmK+Sc+M7Y5cXozx/TImEWTg5Ws
+	 UQKb5bBnOvqA3HVAbiLZJ3q6fyE3eQ2L9/AOPMlhgaV7X62M1UclR48iOsZvIynWjWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379972;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I/bqYR9YsFWAZ9A2yy6puwrR7XDHjsBt380oAmMpBlA=;
-	b=0CuqogmvRNqFApxRmkhJBxHuJXHVUlNmN9tovWkJvMeYxMCsKvJ3c1Al7NyVmC4SnN0a
-	 Re0bwU9TAw9J20UKqIEtj4nVlYpo6us11Ys9DmIbvunMUsZUZsPbswp6z8UiwT495ldtW
-	 fL9t2csVUePVVtsVzZbHZmFpVGUqP/pdVL056YROriD3TtMzK5PMElYD35iAVx9hWDLWe
-	 yYTuQC95rp3buxbVEoj0mFHUGpJqogXMCqSJH3OusZtPOchuLTVdRLIGp2G07QOeCIKpS
-	 iv8/qTmtUPmdSeai3EGi6VpSMOf7AiN0zuq/kbutqvlP5Hb9qsjdu0jKulAa7COcFJw==
+	bh=FyyrBgu5woOfj40pVxu0OIDit07wHfA3L9VA203YfEw=;
+	b=0O8mm/UsbRz5IemhjyFkOWl6OXKE52rk/I/MX2rXFzXyr7jO7bmyNkBs2A5SO3/cYBvi
+	 htxNnkogZ4aosU2kWfunuPL9wmTRDNnjwCjHQBOzDTleKdU1Y0KEDHeyM9aDl+0ZYNH3K
+	 u9RFhFC1CROIrYYj4upy7xQKIUpXUVZpgEqvK9/CYNCqrJz0lqUi8OsJAM0zC9izSizSV
+	 aPT64Yq/9BQE28VlmS+vKc3vhumLwjBGh+SHV7r2bTIP8WIhumlTTXqcWSRDWfmgWThnF
+	 29EFyjKLg91sxbImyn+T8U0TYxFDQa/RZwTkwWrWsIWY7PvPLMNhcEDMBth/kZz30HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hIQcxTlo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqM8E30G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3649B606A322;
-	Fri,  4 Dec 2026 10:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95280606A322;
+	Fri,  4 Dec 2026 10:26:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hIQcxTlo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A506B1F000CE;
-	Fri,  4 Dec 2026 10:26:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqM8E30G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28921F000C2;
+	Fri,  4 Dec 2026 10:26:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379970;
-	bh=I/bqYR9YsFWAZ9A2yy6puwrR7XDHjsBt380oAmMpBlA=;
+	s=korg; t=1796379972;
+	bh=FyyrBgu5woOfj40pVxu0OIDit07wHfA3L9VA203YfEw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hIQcxTlorWLz+rZF9T4nQIvG70u5HDpuu1HiYbZGqeeknVGyOY4jdr/4kwHfWnOrh
-	 dFVPJnfZl5mjvuxkh6iKuhSOv/dkyiU/X+T/bdy0C9SOUsAfydwXI0rppoGjkep4f4
-	 S7QHYHsB0Xu/L51p6zupqflZ/mIPaPOtVIrFrcMo=
+	b=DqM8E30GYUESSe0MpL1+XUtGCp12fUAf0c2JxDcJx+Ge2iaUmzVu2iISEu5I5/kRb
+	 MBFFGwccCAYww4htx0Q4okT1P6dXVZWYVL0+f2LVhPyX0V9fd1QIgoaarlJB2+7ske
+	 jOgAz59ys9t/oLcUWJv9V7fhQf70RQrlhGfGiKJk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Zhengping Jiang <jiangzp@google.com>,
+	Benjamin Tissoires <bentiss@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 073/742] drm/msm/gem: Disallow nr_bos for VM_BIND contexts
-Date: Fri,  4 Dec 2026 18:58:57 +0900
-Message-ID: <20261204100637.022339736@linuxfoundation.org>
+Subject: [PATCH 7.3 056/742] HID: vivaldi: avoid redundant feature report reads per usage
+Date: Fri,  4 Dec 2026 18:58:40 +0900
+Message-ID: <20261204100636.564310271@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,47 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rob Clark <robin.clark@oss.qualcomm.com>
+From: Zhengping Jiang <jiangzp@google.com>
 
-[ Upstream commit b3b44f7508c7f01273ba773595b7787883ceb4e0 ]
+[ Upstream commit 720806515cb6921ab05caaa6f470f7054b56385e ]
 
-If using VM_BIND, it is invalid to attach BOs to a GEM_SUBMIT ioctl.
-Only the VM_BIND ioctl should be used for binding objects.
+vivaldi_feature_mapping() is invoked by report_features() in ascending
+usage_index order for each usage in the top-row physical keymap field.
+Because fetching the feature report at usage_index == 0 already reads
+the entire report from hardware, calling hid_hw_raw_request() again for
+subsequent usages redundantly reads the same report N times (e.g., 12
+sequential BLE GATT reads taking ~2s on Vivaldi BLE keyboards).
 
-Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/765330/
-Message-ID: <20261102172001.508440-3-robin.clark@oss.qualcomm.com>
+Bail out immediately when usage->usage_index != 0, fetch the feature
+report once at usage_index == 0, and iterate over all usages in the
+field to populate data->function_row_physmap[].
+
+Fixes: 33bbe04a15f2 ("HID: google: extract Vivaldi hid feature mapping for use in hid-hammer")
+Signed-off-by: Zhengping Jiang <jiangzp@google.com>
+Link: https://patch.msgid.link/20261015064223.1939367-1-jiangzp@google.com
+Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/msm/msm_gem_submit.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/hid/hid-vivaldi-common.c | 33 +++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_gem_submit.c b/drivers/gpu/drm/msm/msm_gem_submit.c
-index 5862db05297a7..c03410c568a5a 100644
---- a/drivers/gpu/drm/msm/msm_gem_submit.c
-+++ b/drivers/gpu/drm/msm/msm_gem_submit.c
-@@ -272,7 +272,7 @@ static int submit_lock_objects_vmbind(struct msm_gem_submit *submit)
- 	struct drm_exec *exec = &submit->exec;
- 	int ret = 0;
+diff --git a/drivers/hid/hid-vivaldi-common.c b/drivers/hid/hid-vivaldi-common.c
+index 1359a107e63bd..973393d093561 100644
+--- a/drivers/hid/hid-vivaldi-common.c
++++ b/drivers/hid/hid-vivaldi-common.c
+@@ -39,19 +39,11 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
+ 	unsigned int offset;
+ 	u32 report_len;
+ 	int ret;
++	int i;
  
--	drm_exec_init(&submit->exec, flags, submit->nr_bos);
-+	drm_exec_init(&submit->exec, flags, 0);
- 	submit->has_exec = true;
+-	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP ||
+-	    (usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL ||
+-	    usage->usage_index >= field->report_count)
++	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP || usage->usage_index)
+ 		return;
  
- 	drm_exec_until_all_locked (&submit->exec) {
-@@ -589,6 +589,9 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
- 			return -EINVAL;
+-	fn_key = usage->hid & HID_USAGE;
+-	if (fn_key < MIN_FN_ROW_KEY || fn_key > MAX_FN_ROW_KEY)
+-		return;
+-
+-	if (fn_key > data->num_function_row_keys)
+-		data->num_function_row_keys = fn_key;
+-
+ 	u8 *buf __free(kfree) = hid_alloc_report_buf(report, GFP_KERNEL);
+ 	if (!buf)
+ 		return;
+@@ -74,9 +66,24 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
+ 		return;
  	}
  
-+	if (msm_context_is_vmbind(ctx) && args->nr_bos)
-+		return UERR(EINVAL, dev, "invalid nr_bos, must be zero for VM_BIND contexts");
+-	offset = field->report_offset + usage->usage_index * field->report_size;
+-	data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
+-		hid_field_extract(hdev, buf + 1, offset, field->report_size);
++	for (i = 0; i < field->maxusage && i < field->report_count; i++) {
++		usage = &field->usage[i];
 +
- 	queue = msm_submitqueue_get(ctx, args->queueid);
- 	if (!queue)
- 		return -ENOENT;
++		if ((usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL)
++			continue;
++
++		fn_key = usage->hid & HID_USAGE;
++		if (fn_key < MIN_FN_ROW_KEY || fn_key > MAX_FN_ROW_KEY)
++			continue;
++
++		if (fn_key > data->num_function_row_keys)
++			data->num_function_row_keys = fn_key;
++
++		offset = field->report_offset + i * field->report_size;
++		data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
++			hid_field_extract(hdev, buf + 1, offset,
++					  field->report_size);
++	}
+ }
+ EXPORT_SYMBOL_GPL(vivaldi_feature_mapping);
+ 
 -- 
 2.53.0
 
