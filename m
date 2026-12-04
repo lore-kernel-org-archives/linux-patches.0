@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385144;
-	b=z8jDqtmYS39Uk7rHUhC4uFGaGnoK4ZdePLDyFdOmbfMilfq0BN286b0GAj5w8+PPE+XK
-	 zpPh/+cTlvd1oRzhJy5K0bbKAX1JabBPbkNJxmb11t0SRE2PrbkFieMj99cUgCeUCeyTl
-	 B78BC+pZlnuYm3C6TD5eB2+1EsV9nsE5ueitjRqUeyMxNZcnZwvTi684pXTxIWn9nLGzm
-	 sV1qaH3cFB6Fn7UKS/tdpBYezy8muzyCandqF7t15esHJgrEGYRiMq3UdGMzWw4ODa6jw
-	 I46qDaqZ3+pp7kYmeeqEAaxuFsaIUA6k3oGvF/fZQX54b8c6hb0J4pmwNPsvvFXjwYw==
+	t=1796385147;
+	b=vkYZmWt2WII2JeXlP+S1dSjr//5NiSvtYyfIJmu9x3rgPqptiAx5qpYizaENtoZchMRs
+	 EEZSHNXm0EbKqoRhzAN7V/kaysa5enes2+XAGfGiSIZY1jTRwsjqFRyB8k+p9XPt5Nule
+	 aooNONnBt0q5xnJOFpb+Nj6gxEkalIj6RD9J2pO1qv5aksSUQsxK4BljaE7A1bVuqJj7J
+	 ew+YV/BTt1xuRSZj03SkxkBoUmOjqW2Gz0RcV22ne9b5LWjHVqCSfZhUJyRT4QkxTgWcb
+	 dnfX0AbLTbDSRGoO9b1mVFKK3zoNXpeyRexzK9scdIdIYchzCeGmyIbM+t2/SmMex/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385147;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lW9f3ezVX6bijxRmSpl+wB+VtWQQHRnoEPlZwi/AXak=;
-	b=5U4EwdcrZ9PU0L+TthXGhY5c5bB+sBgzVTSyea9R8n50fyqPhttJrwZo3c/XFfJ+UwuR
-	 fmfLMlWGXAfL6H7aokqiwXELIi3bzjlgKv3U0/EYEYuA42HkZt0Ymb8GNFCqRSg/Chgqq
-	 YN4nNuOIJTU3Oc5Nl/SAppm8BZmUZrfEyvHQNasW21UZMhMtuY6spYZTg8Tlrd/Vde0vq
-	 o5srb4w3IAyB2JTn+ze2je+3np95FTpXYXiymTg1YvAnopa2pTJeYLOlReNpdlo6W8Ld3
-	 +zcIQEZmSD59EParGXhgkCdC2OirwPM3I3RES9FtmGu1xziLvy+tgCpVY6c+TWEyYNg==
+	bh=jlemEY1HptE+MpgsGsed6mwd9F3Pcc9HpyUgs/BQXXM=;
+	b=a2tdp7ouUG4jHfVtBTxyNNZeVv+gdmIvFFM7MvwD0EA7G86l1ZuRNjRUPj3qNEge/WvB
+	 obSrjVlPCzyNNlNdsedSF8FdvNDKPOL7I7oCzJtZ2YqnSRhcDAIf6J9s1f2eypaQC/Gh8
+	 RCcei39Uv1gRMnN8F/b6LtigKi34PnjyytaQuElOuE94Dmp1CkrrcSDzN4GQdeblTj4gJ
+	 ARRWZRskrtNHCVID/mB/zB3F3SJEC17flvSLXBzxllVegn4lD46cK86d/YlyDDVI/9hV/
+	 YYUD+QsYJx5qjkQLQzVBgUtDWFv8KnX8ja0rG4R+GSCsosikHixWN5bXMKLt4bAtQ6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2J+NWCKB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SEFxn9C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F41606A322;
-	Fri,  4 Dec 2026 11:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE30606A32D;
+	Fri,  4 Dec 2026 11:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2J+NWCKB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADC6B1F000C2;
-	Fri,  4 Dec 2026 11:52:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SEFxn9C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59A841F000C2;
+	Fri,  4 Dec 2026 11:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385144;
-	bh=lW9f3ezVX6bijxRmSpl+wB+VtWQQHRnoEPlZwi/AXak=;
+	s=korg; t=1796385146;
+	bh=jlemEY1HptE+MpgsGsed6mwd9F3Pcc9HpyUgs/BQXXM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2J+NWCKBwKOx1iZblwIFi5jDNmNG3/U7FxDwtChY/8b86VPULOMZ94LhG3sMJ+AlL
-	 zJwpXhhddMekc7q48LY1Q/nbBtBkPv65ImrW74W4cI3+E6JzX3tNugYrD2I1hnxhgJ
-	 hO9aE7UQeQlOFdcFkvNNQyGU5ry7m8E+usfKyjcI=
+	b=1SEFxn9CPjNxpOSeuVqAksRBXnSxNh3MHKtlt/SZqFE9h20cNquzV5sUvUIoRcNRU
+	 Gxwr+W5SR9Wfr44m8w/2MwkA8THzbXifBP0H7Eagicq486DPsTABu6uVeSbfRmsD8M
+	 yVLvlYisfRTutNxih8ZzxGRdgc6KpE8nNx7ETOnQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
+	Woojin Ji <random6.xyz@gmail.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0436/1167] bpf: Follow the head if an skb is written from a slice
-Date: Fri,  4 Dec 2026 18:57:43 +0900
-Message-ID: <20261204100713.373788071@linuxfoundation.org>
+Subject: [PATCH 6.6 0437/1167] bpf: Zero-extend the index in inlined bpf_get_func_arg()
+Date: Fri,  4 Dec 2026 18:57:44 +0900
+Message-ID: <20261204100713.399386771@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,71 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Woojin Ji <random6.xyz@gmail.com>
 
-[ Upstream commit 1c19f2b3b2f3b55c8017092257634cb8229b7d97 ]
+[ Upstream commit 1c1dda9ba9f3af9cd511a197dcc86de2465d8fe5 ]
 
-The source of bpf_dynptr_write() may be a slice of the skb which is
-written to, that is a pointer into its head. bpf_dynptr_copy() does it by
-itself for a copy inside of one skb, if the source is linear and the
-destination is not.
+bpf_get_func_arg() takes a u32 index, but the inlined expansion compared
+only the low 32 bits of R2 with the argument count and then shifted the
+full 64-bit register to compute the context address. R2 is ARG_ANYTHING,
+so nothing guarantees that its upper bits are zero: an index of
+1ULL << 32 passes the bounds check as index zero while the load is
+performed at ctx + (1ULL << 35).
 
-__bpf_skb_store_bytes() and __bpf_skb_meta_store_bytes() make the skb
-writable first. If that reallocates the head, the source points to the old
-one, and freed memory is copied into the packet.
+Shift the index as a 32-bit value. When the 32-bit bounds check passes,
+the low 32 bits of R2 are below R0, and R0 is at most 255: the trampoline
+arm masks the argument count with 0xFF and the raw_tp arm uses the BTF
+argument count minus one, which the verifier caps at MAX_BPF_FUNC_ARGS.
+The 3-bit shift therefore cannot overflow and it clears the upper bits of
+the register. Widening the comparison instead would reject indices whose
+low 32 bits are valid. The check itself is unchanged, so this cannot
+change which programs are accepted, only the address that is computed.
 
-The offsets in the head do not change when it is reallocated here. Move
-the source along with the head.
-
-Fixes: 2012c867c800 ("bpf: verifier: Accept dynptr mem as mem in helpers")
-Fixes: f38499ff45f5 ("bpf: Unclone skb head on bpf_dynptr_write to skb metadata")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Fixes: f92c1e183604 ("bpf: Add get_func_[arg|ret|arg_cnt] helpers")
+Signed-off-by: Woojin Ji <random6.xyz@gmail.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261017230950.802052-14-alexei.starovoitov@gmail.com
-[ sashal: dropped the __bpf_skb_meta_store_bytes() hunk since that function doesn't exist here, so only the bpf_skb_store_bytes() call site is changed to use the new helper. ]
+Link: https://patch.msgid.link/20261018-get-func-arg-v2-1-048848b3eddf@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ kernel/bpf/verifier.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 356bf50afabea..93c87a0d0d7eb 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -1708,6 +1708,24 @@ static inline void bpf_pull_mac_rcsum(struct sk_buff *skb)
- 		skb_postpull_rcsum(skb, skb_mac_header(skb), skb->mac_len);
- }
- 
-+/*
-+ * The source of a write through a dynptr may be a slice of the same skb.
-+ * Making the skb writable can move its head: follow the move.
-+ */
-+static int bpf_try_make_writable_from(struct sk_buff *skb, u32 write_len,
-+				      const void **from)
-+{
-+	const void *head = skb->head;
-+	bool in_head = *from >= head &&
-+		       *from < (const void *)skb_end_pointer(skb);
-+	int err;
-+
-+	err = bpf_try_make_writable(skb, write_len);
-+	if (!err && in_head)
-+		*from = skb->head + (*from - head);
-+	return err;
-+}
-+
- BPF_CALL_5(bpf_skb_store_bytes, struct sk_buff *, skb, u32, offset,
- 	   const void *, from, u32, len, u64, flags)
- {
-@@ -1717,7 +1735,7 @@ BPF_CALL_5(bpf_skb_store_bytes, struct sk_buff *, skb, u32, offset,
- 		return -EINVAL;
- 	if (unlikely(offset > INT_MAX))
- 		return -EFAULT;
--	if (unlikely(bpf_try_make_writable(skb, offset + len)))
-+	if (unlikely(bpf_try_make_writable_from(skb, offset + len, &from)))
- 		return -EFAULT;
- 
- 	ptr = skb->data + offset;
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index e39b28012a44f..8db60a01b5415 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -19802,7 +19802,7 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
+ 			/* Load nr_args from ctx - 8 */
+ 			insn_buf[0] = BPF_LDX_MEM(BPF_DW, BPF_REG_0, BPF_REG_1, -8);
+ 			insn_buf[1] = BPF_JMP32_REG(BPF_JGE, BPF_REG_2, BPF_REG_0, 6);
+-			insn_buf[2] = BPF_ALU64_IMM(BPF_LSH, BPF_REG_2, 3);
++			insn_buf[2] = BPF_ALU32_IMM(BPF_LSH, BPF_REG_2, 3);
+ 			insn_buf[3] = BPF_ALU64_REG(BPF_ADD, BPF_REG_2, BPF_REG_1);
+ 			insn_buf[4] = BPF_LDX_MEM(BPF_DW, BPF_REG_0, BPF_REG_2, 0);
+ 			insn_buf[5] = BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_0, 0);
 -- 
 2.53.0
 
