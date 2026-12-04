@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384941;
-	b=xRMAHhFIMEhs6HcZuWp4VIyEBoFvFNRfLkMlw5KgmBVNpO+eWIgmtpwLDQvgHvCfQObJ
-	 HPMJeNgfoLbiEsqKeAK9X7NGBpo0A+ah83UVdo9UEXDC6SU+3vT5z2TRe5QMrIazenbL6
-	 N7egF/yDpzZrdpEiCiHRbSvZ1E+jlmoBbgxmVzyZ+MDhExmKODm27NNKQiP34m0buSzQh
-	 /dOnhEY090+SCDguI62UF3hActIQDcuk5ZZUkjuOttrfH/Xpy8/VR+99p1OWWBubWqfes
-	 z+4vQQnwg8/jOL6aHkPtq175XVH5YFINFccVCTj1BPqe4HEhnA1RkdNBqA23PnUnVTA==
+	t=1796384943;
+	b=Id6/YjjXE++BEXVgJKJI1VpgSzIudRL3y5vFORv0toR2AjrOf0A0ACccHnIe+UdjJzHQ
+	 GBGEgGbv0e6RtPM6e/n0eCtd6d5ray4yJwZhW5iHwvFv546gEXGEZcZ22MetH+tpzfGDg
+	 Zqi1qTKqVaWecXVvwYfbBQOKoxnnirrXvknuQ3Jf9xXPuugjbCHOAMFPnLs0nFFD0no61
+	 v9JCzGjWaU3zMXIq56P3kcx9YEGPsIQFnEcIC9NkNo4xXg51joddwPGobVJYUXK7ZtxNt
+	 y/TNYbFIR+cEljE5hcMfKiCZMYnWRCJf7Ka6QpzhQK5AFhAXuG75cMoLvvco6u9fmjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384943;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=enOmLv7nOw0FbfBOmETIIPfo2juLN3nv6Jb+hZOXBhs=;
-	b=qy5gAFhp8lgFrizC7hY8VpGe29/W7ciqB1DdsdM+n3qw0AvdVnnNfguGTInkAV1c8GGk
-	 kSSFz55fpLB1ZM16jCWMsUlkkyOYhKY9ahr5L4Ze/yXhjqaPICsLtgjNfoXSgAMy+MtDN
-	 yJ1DSJFukwlPKsKbce8S3j8+Mi58ULLM2z9/XwfWwWyV+LE08pH+Z1S7VhJ0oALXZvfE4
-	 Nb4phrN425uABHekz5G3b/nsOBZ3UTSShwiEsHPqLrdC7tQTuBYEVuBxrhXw4opMzMnkM
-	 vWcY2FdmX8b8iaaLu3JH3+g9EkBQYYhBIOBo5cTWimpCKM8SDq3V0TeQbgHSgRhA0iQ==
+	bh=kein7p3jkpZketSkCCNKeU58Gw9FHxNX04YinVhf3Aw=;
+	b=UFuR/FIPcYP0WHlsGx93KikICwFA4x7sFFF0ou9UxRYk4dKVk0ghh9hEbQ0xYwUeakgr
+	 hHwuqxB/hFznA9X8hVRbwFeZNUJEHx+9Ro2eSpx1zPin6CHKyvWEdbDBe+ASbRd+09IDk
+	 cSBwhJw0904HpNGcrqULHsqusnDb5rZNlAZ5QP7eWfrHben6vTyiT9t60vlBIgiDy2Ynj
+	 j8aM/ntrafRFm7s5UO4+O70J5YHPxraiJfbsJuJ74Eb5OEVwxje09DQ4+UUJHlPYAvUvf
+	 LDEUtue46VhDr7maYtFg8qG0JhphLkkdH30FpMzbsikHADsUlotTbQ+lEBizAGd1YIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kzFEa+hz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fXTEYdG8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7975606A33C;
-	Fri,  4 Dec 2026 11:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5616E606A32F;
+	Fri,  4 Dec 2026 11:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kzFEa+hz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302AB1F00935;
-	Fri,  4 Dec 2026 11:49:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fXTEYdG8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97BB21F00937;
+	Fri,  4 Dec 2026 11:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384940;
-	bh=enOmLv7nOw0FbfBOmETIIPfo2juLN3nv6Jb+hZOXBhs=;
+	s=korg; t=1796384943;
+	bh=kein7p3jkpZketSkCCNKeU58Gw9FHxNX04YinVhf3Aw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kzFEa+hzNhM2J8/jt3mKFdRulHl+1XqhbWNWHXUED/L7/nDpggnpYKEbP3R8gzmpl
-	 f4zzQrJIlHzkKlL1/H3NK0VYrbRQb6U2yF3F3xDIcytD4l1kEgKsbhBDcQynG2Azva
-	 cK4Dbiu8LLvCqU0rSyoMOnURV8bJQiHNSpVwr3qs=
+	b=fXTEYdG8RHbLiHejqtTUaMceJwBzXLbZx3qNk2DBLrXuRfgirLu/+OCYs6l3Gd66R
+	 Nk7AP2tTF2T8ouaE+DFfNerPaXyjAbjA2v1PeC/aNmGZgcw2zSyEUJ5vUMIx+spOYC
+	 UenOBGzE8TW/9LNboDyBxmmvBGBBkiTg4vkEUXVw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Venkat Rao Bagalkote <venkat88@linux.ibm.com>,
-	Mukesh Kumar Chaurasiya <mkchauras@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Zipdox <zipdox@zipdox.net>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0355/1167] powerpc/interrupt: Use early_radix_enabled() in NMI real-mode guard
-Date: Fri,  4 Dec 2026 18:56:22 +0900
-Message-ID: <20261204100711.235701776@linuxfoundation.org>
+Subject: [PATCH 6.6 0356/1167] ALSA: usb-audio: Fix UAC2 mixer unit request handling
+Date: Fri,  4 Dec 2026 18:56:23 +0900
+Message-ID: <20261204100711.260906224@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,93 +68,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 644ffb02746690c0ebfe143e066f81c9bde2975e ]
+[ Upstream commit 0458d97859840506c3688a963dcd4f72b4a23083 ]
 
-radix_enabled() uses a jump label which is only valid after
-setup_feature_keys() is called. Before that point, on a pSeries
-hash guest, early_check_vec5() clears MMU_FTR_TYPE_RADIX in
-cur_cpu_spec->mmu_features, but the jump label has not yet been patched,
-so radix_enabled() incorrectly returns true.
+For a request for a Mixer Unit on UAC2 (also UAC3), the wValue is
+different from UAC1 and an incompatible value must be passed.
+Namely, UAC1 takes a word consisting of 1-based input channel in the
+high byte and 1-based output channel in the low byte.
+Meanwhile, UAC2/3 takes UAC2_MU_MIXER in the high byte and a MCN
+(0-based bit position of input/output channels) in the low byte.
+The current driver implementation blindly assumes the UAC1 way, hence
+it would cause a firmware error.
 
-The dangerous usage window where it goes wrong in early_setup():
+This patch attempts to implement the conversion to UAC2 MCN at
+get_ctl_value_v2() and snd_usb_mixer_set_ctl_value() for mixer units.
+At the points above, the old wValue containing ICN and OCN is
+converted to the corresponding MCN, and it's used as the proper
+wValue.
 
-    early_setup:
-        configure_exceptions();
-        <exceptions can happen now, and handler enter/exit can be invoked>
-        <those could use radix_enabled(), which returns stale true>
-        setup_feature_keys();
-        <jump labels set up; post this it is safe to use radix_enabled()>
-
-If an NMI occurs in this window, !radix_enabled() evaluates to false in
-DEFINE_INTERRUPT_HANDLER_NMI. The handler fails to skip NMI entry in real
-mode and attempts to access memory outside the Real Mode Area (RMA),
-hanging the boot.
-
-Since common interrupt wrappers do not have the context of early or late,
-using early_radix_enabled() is the safer option. It does a plain bitmask
-check against cur_cpu_spec->mmu_features and is correct at all times.
-
-Console logs from a pSeries HASH guest showing values across boot stages:
-
-[    0.000000] DEBUG: after early_init_devtree: early_radix_enabled=0 radix_enabled=1 (mismatch means NMI real-mode check is unsafe!)
-[    0.000000] DEBUG: after configure_exceptions (DANGEROUS WINDOW): early_radix_enabled=0 radix_enabled=1
-[    0.000000] DEBUG: after setup_feature_keys (jump labels initialized): early_radix_enabled=0 radix_enabled=0 (should now match!)
-[    0.057124] DEBUG: post secondary CPU bringup: early_radix_enabled=0 radix_enabled=0 (should match!)
-
-Console logs from a RADIX guest showing values across boot stages:
-
-[    0.000000] DEBUG: after early_init_devtree: early_radix_enabled=1 radix_enabled=1 (mismatch means NMI real-mode check is unsafe!)
-[    0.000000] DEBUG: after configure_exceptions (DANGEROUS WINDOW): early_radix_enabled=1 radix_enabled=1
-[    0.000000] DEBUG: after setup_feature_keys (jump labels initialized): early_radix_enabled=1 radix_enabled=1 (should now match!)
-[    0.057016] DEBUG: post secondary CPU bringup: early_radix_enabled=1 radix_enabled=1 (should match!)
-
-Add the missing #include <asm/mmu.h> in alphabetical order since
-early_radix_enabled() is declared there.
-
-Fixes: 8d0e21012743 ("powerpc/mce: Avoid nmi_enter/exit in real mode on pseries hash")
-Signed-off-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
-Reviewed-by: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260909123240.58786-1-venkat88@linux.ibm.com
-[ sashal: Replaced radix_enabled() with early_radix_enabled() in the two inline functions interrupt_nmi_enter_prepare() and interrupt_nmi_exit_prepare(), since there is no DEFINE_INTERRUPT_HANDLER_NMI macro guard here, and adjusted the include context. ]
+Reported-by: Zipdox <zipdox@zipdox.net>
+Closes: https://lore.kernel.org/d46fcac6-bd7e-4fc4-95e1-4e8d39f92ad3@zipdox.net
+Fixes: 23caaf19b11e ("ALSA: usb-mixer: Add support for Audio Class v2.0")
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260930155356.348608-3-tiwai@suse.de
+[ sashal: Added the two new mixer.h fields without the neighbouring get_cur_broken context, which this tree lacks, and adjusted the first mixer.c hunk's context to match the older get_ctl_value_v1(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/powerpc/include/asm/interrupt.h | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ sound/usb/mixer.c | 23 +++++++++++++++++++++++
+ sound/usb/mixer.h |  2 ++
+ 2 files changed, 25 insertions(+)
 
-diff --git a/arch/powerpc/include/asm/interrupt.h b/arch/powerpc/include/asm/interrupt.h
-index 5f9d61b2159cc..4e2b1ca5253e2 100644
---- a/arch/powerpc/include/asm/interrupt.h
-+++ b/arch/powerpc/include/asm/interrupt.h
-@@ -72,6 +72,7 @@
- #include <asm/firmware.h>
- #include <asm/ftrace.h>
- #include <asm/kprobes.h>
-+#include <asm/mmu.h>
- #include <asm/runlatch.h>
+diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+index 5487657ece939..8229f4028db3c 100644
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -340,6 +340,17 @@ static int get_ctl_value_v1(struct usb_mixer_elem_info *cval, int request,
+ 	return err;
+ }
  
- #ifdef CONFIG_PPC_IRQ_SOFT_MASK_DEBUG
-@@ -326,7 +327,7 @@ static inline void interrupt_nmi_enter_prepare(struct pt_regs *regs, struct inte
- 	 */
- 	if (IS_ENABLED(CONFIG_PPC_BOOK3S_64) &&
- 	    firmware_has_feature(FW_FEATURE_LPAR) &&
--	    !radix_enabled())
-+	    !early_radix_enabled())
- 		return;
++/* convert the given UAC1 wValue (ICN|OCN) to UAC2 MCN */
++static unsigned char to_mcn(const struct usb_mixer_elem_info *cval,
++			    unsigned int validx)
++{
++	unsigned char m = (validx >> 8) & 0xff; /* 1-based input channel */
++	unsigned char v = validx & 0xff; /* 1-based output channel */
++
++	/* num_inputs * num_outputs is guaranteed to be < 256 */
++	return (m - 1) * cval->num_outputs + (v - 1);
++}
++
+ static int get_ctl_value_v2(struct usb_mixer_elem_info *cval, int request,
+ 			    int validx, int *value_ret)
+ {
+@@ -352,6 +363,10 @@ static int get_ctl_value_v2(struct usb_mixer_elem_info *cval, int request,
  
- 	/*
-@@ -355,7 +356,7 @@ static inline void interrupt_nmi_exit_prepare(struct pt_regs *regs, struct inter
- 		nmi_exit();
- 	} else if (IS_ENABLED(CONFIG_PPC_BOOK3S_64) &&
- 		   firmware_has_feature(FW_FEATURE_LPAR) &&
--		   !radix_enabled()) {
-+		   !early_radix_enabled()) {
- 		// no nmi_exit for a pseries hash guest taking a real mode exception
- 	} else if (IS_ENABLED(CONFIG_KASAN)) {
- 		// no nmi_exit for KASAN in real mode
+ 	val_size = uac2_ctl_value_size(cval->val_type);
+ 
++	/* correct wValue for UAC2 mixer control with MCN */
++	if (cval->v2_mixer)
++		validx = (UAC2_MU_MIXER << 8) | to_mcn(cval, validx);
++
+ 	if (request == UAC_GET_CUR) {
+ 		bRequest = UAC2_CS_CUR;
+ 		size = val_size;
+@@ -476,6 +491,10 @@ int snd_usb_mixer_set_ctl_value(struct usb_mixer_elem_info *cval,
+ 		}
+ 
+ 		request = UAC2_CS_CUR;
++
++		/* correct wValue for UAC2 mixer control with MCN */
++		if (cval->v2_mixer)
++			validx = (UAC2_MU_MIXER << 8) | to_mcn(cval, validx);
+ 	}
+ 
+ 	value_set = convert_bytes_value(cval, value_set);
+@@ -2203,6 +2222,10 @@ static void build_mixer_unit_ctl(struct mixer_build *state,
+ 
+ 	snd_usb_mixer_elem_init_std(&cval->head, state->mixer, unitid);
+ 	cval->control = in_ch + 1; /* based on 1 */
++	if (state->mixer->protocol == UAC_VERSION_2 ||
++	    state->mixer->protocol == UAC_VERSION_3)
++		cval->v2_mixer = true;
++	cval->num_outputs = num_outs;
+ 	cval->val_type = USB_MIXER_S16;
+ 	for (i = 0; i < num_outs; i++) {
+ 		__u8 *c = uac_mixer_unit_bmControls(desc, state->mixer->protocol);
+diff --git a/sound/usb/mixer.h b/sound/usb/mixer.h
+index 36cb4f7daee58..d9e8a0453d676 100644
+--- a/sound/usb/mixer.h
++++ b/sound/usb/mixer.h
+@@ -94,6 +94,8 @@ struct usb_mixer_elem_info {
+ 	int cache_val[MAX_CHANNELS];
+ 	u8 initialized;
+ 	u8 min_mute;
++	u8 num_outputs;
++	bool v2_mixer;
+ 	void *private_data;
+ };
+ 
 -- 
 2.53.0
 
