@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379572;
-	b=1OokjslVEirQqKf/M0C/2X0GfZ20mjZ2YTWGJai7Y2ugy+brmGrgtXNwJC8Tnq037rJb
-	 0PJ+N7JccRyoTtmR4YyHvDtzFte0yE+qRnjsrCk4J7Mz0gLkEfCLQz6GJYlEbD8Lxdecu
-	 5e9RLigC9ai6kWO2OjTE9YTdq7pEl/P7QxMTIkW2a5Npqn41LMKowHf3qOapSj5bbyTfF
-	 J/PBDyE6M4u+5tWEut/cH9ScJvbqRNwKmINoOk7hva9cFAq3xxITKV1xf0yCu1XaelBW9
-	 0bzpO8JGuccscGuTeRlRZC0nPQ93SRJo+/LDtM9ST2NeikBpBJPTaCZDK+m0oAaCbyw==
+	t=1796379574;
+	b=iyyEaxPn62KTYTkskPSoFMNlLDnD8OvY1BQSQV1VxmbG5whyXINEo2LynqSyFsjbkiHH
+	 f8sfq9LZMo4JsbN6DHDLLGjPVlXD9COjCWt4a+9I1om/YFt8hDaVRQJgEeQ3ajwlbe01y
+	 BoneLdSgDBi8IKsCLhkZH1WKsY0tXkwFtdMe6sj+9m2kogFNBdSYwWWyrHsRyzi89dHAQ
+	 Ii/sWyzWqe8RrOaXH/4jr+ys6i8rcbPWw3GSKT7KXqYBGu834ajjKdB4IAQAknLikmTVl
+	 I/zSFD3rhqEhgN5QSleROJzF4beiV3Z01/SbHWWDc1AnTrYGSOsA47gU2aOd0MMFwsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379574;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lpinXIoPsRpmMIS53ytZuhWVEGuf0fs97zKlT6c3dog=;
-	b=vuEPSVJSr8mT4FlUlCDx8tbXTrkD5KO0UqovX8I+mXql7Qm+O5QepG7sjIkOnDe9zIFX
-	 QztmC7OJH5qkpgJD8V+oCLQDG2Y5rN5cLhxQswD1HO8UckQ1nQgJQf3yXXJAXUn4kh2TA
-	 ou42zcLqfJJ9WpWyfmcN04BU2XlDzOdtgy7pf2gjXCwhuckNzM7LhBveDecfRl8nDAH+b
-	 IZ5Fcyh0gXvgt/ulv5g52ip3HIGRYBA6MdFGHY+/2zR2268RSP1f77HOEYU7H78UxWk0x
-	 33ED/8WZbOLcLN6Np3AGZaP0E9heXDfPMOQLn7JKXST1aCvpr7TOvGLwlDlHDSkCk0A==
+	bh=SbNwJhhb2JFe2IfmVkpLHr2EYnQd3bwyMBLQ4x+eyAE=;
+	b=omXLrICKbttNuCdOHByQ5m/nVw3rXz3pRT3Rid+iumndLNWKg+mlXuswfQ8ijPXsCLXj
+	 AGpFyVuge7GY8uIsESgMon3bbj/g56mie9r6Cgbf45z6vM9VKe2zt1EfuEifLZ9NHKPWG
+	 6/g+JeiPhoxjoIgxdgFAH9uQRslR5K18ECN755ijS1AXCii8q+0mhczotnvIQLt5TOQl3
+	 Uhi9zsgSboED357+ablcdi21UWJtpzdAQoEcHHdBete0yDC+Bev/SPYN6ZKGldjDFcTyE
+	 eRueGaeX/x4f2bkz2Ae3C8Eu4OZZE6CAo+XtPxhL/Ge7YE0q7gYOxlj4DOQJjiFUFbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hnWYIem3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Mqv0WJV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68B3606A322;
-	Fri,  4 Dec 2026 10:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D66606A322;
+	Fri,  4 Dec 2026 10:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hnWYIem3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221FE1F000CE;
-	Fri,  4 Dec 2026 10:19:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Mqv0WJV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F7571F000C2;
+	Fri,  4 Dec 2026 10:19:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379572;
-	bh=lpinXIoPsRpmMIS53ytZuhWVEGuf0fs97zKlT6c3dog=;
+	s=korg; t=1796379574;
+	bh=SbNwJhhb2JFe2IfmVkpLHr2EYnQd3bwyMBLQ4x+eyAE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hnWYIem30eXWZuAlDyB2vrTo6jYB2qQ2E1Q0oYEHp21Xr8yqWqxS5y/EhXCGCu/eb
-	 N19urcvjs5t2CDsdqgZ13qaxx7e7iQV81MfWOPNpqiuZScvdRFs46Q8LoKZYHjtmZD
-	 Nqvl3xy8lEI1tJ8agGwJbdGi57YWIrSj2vef1z1w=
+	b=2Mqv0WJV6cqcycNWAsZd1ILtFa5iV/Y5n0Wb1ugbCwaL8mj+sSJHSzihCOEtEMy4p
+	 vOWt0+8eO3Y689KSsBztZtAgbd6C/2P/SWb1XedAhd3+J7bX3xTwt5fF0Yz0vCYfZf
+	 vYFqz4Kgs9ivMBtSPouilCVXT11COZ05tYt23cQE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yang Xiuwei <yangxiuwei@kylinos.cn>,
-	Jens Axboe <axboe@kernel.dk>,
+	BoBppy <inkxiao12@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0020/1059] io_uring/rw: fail soft links on IOPOLL short or error IO
-Date: Fri,  4 Dec 2026 18:52:31 +0900
-Message-ID: <20261204100644.557844837@linuxfoundation.org>
+Subject: [PATCH 6.1 0006/1059] bpf: Drop inet_conn_established from lsm sleepable hooks
+Date: Fri,  4 Dec 2026 18:52:17 +0900
+Message-ID: <20261204100644.167139631@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,38 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yang Xiuwei <yangxiuwei@kylinos.cn>
+The backport of commit beaf0e96b1da ("bpf: Drop task_to_inode and
+inet_conn_established from lsm sleepable hooks") to this tree removed
+only bpf_lsm_task_to_inode from sleepable_lsm_hooks.
+bpf_lsm_inet_conn_established is still listed there, although the hook
+is called from softirq context and cannot be used by sleepable LSM
+programs.
 
-Commit 4d3db66c5363dcf42c3d43ebaea330ac2d1888bb upstream.
+Remove it too, which completes the backport.
 
-io_complete_rw_iopoll() updates cqe.res when the transfer does not
-match the requested length, but it does not call req_set_fail().
-Soft linked requests then still run after a short or failed IOPOLL
-read or write.
-
-Fixes: b66ceaf324b3 ("io_uring: move iopoll reissue into regular IO path")
-Signed-off-by: Yang Xiuwei <yangxiuwei@kylinos.cn>
-Link: https://patch.msgid.link/20261114072246.741950-3-yangxiuwei@kylinos.cn
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.1 reissues from inside the res != cqe.res branch, fail the
-request after the reissue check there]
+Fixes: f0fc2a982817 ("bpf: Drop task_to_inode and inet_conn_established from lsm sleepable hooks")
+Reported-by: BoBppy <inkxiao12@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/rw.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/bpf/bpf_lsm.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index 8c38449dd7da0..268f4e923997b 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -304,6 +304,7 @@ static void io_complete_rw_iopoll(struct kiocb *kiocb, long res)
- 			req->flags |= REQ_F_REISSUE | REQ_F_PARTIAL_IO;
- 			return;
- 		}
-+		req_set_fail(req);
- 		req->cqe.res = res;
- 	}
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index f26faa9a35db1..6fcf1e02a9d38 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -305,10 +305,6 @@ BTF_ID(func, bpf_lsm_file_lock)
+ BTF_ID(func, bpf_lsm_file_open)
+ BTF_ID(func, bpf_lsm_file_receive)
  
+-#ifdef CONFIG_SECURITY_NETWORK
+-BTF_ID(func, bpf_lsm_inet_conn_established)
+-#endif /* CONFIG_SECURITY_NETWORK */
+-
+ BTF_ID(func, bpf_lsm_inode_create)
+ BTF_ID(func, bpf_lsm_inode_free_security)
+ BTF_ID(func, bpf_lsm_inode_getattr)
 -- 
 2.53.0
 
