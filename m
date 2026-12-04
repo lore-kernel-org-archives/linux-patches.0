@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386456;
-	b=U1hT4AcfMuhnPZe3ihfnv3IKbbGVVQ0HdaYzlhbSUSYJ2kxm99pgymvMMGin17B6ACja
-	 TUbi4R6sNM6KGrpvevgtu2u+zQz4JJaLKwPwmjD1rC6sK7FcKksEPIkxBqIeiasuHTjmw
-	 HpxGo6zaOKmPwQug67VQP4IdnB6q19U5MUuz99Ly6vzqVH8Ld5Ryhd2gtFrOlxUFOPpe9
-	 UndU1nw8L4ZGZ80l+TRvCT6IkXj4PKw2yzCBkiD6M/CS51LqEleqckcvcYslHDQLox/f6
-	 QSGEFKjTp9Z+AvxJw4vDQV2vHnN9ZEmsuyjJqcDVFtZLSgLxPSjlatQ35sQWhbQq7ww==
+	t=1796386458;
+	b=5oTNB2o5cMf4F/STex5D3QRTg73Zg3zFJSf2OTe6xTL9e+JM67HShGky9ZhOhYs+vjXU
+	 CFCUiaPnfLxmk1CGVuVWFp25Vif0w2bSa3vZYnrbXHr2s22qP6uZUSKXrCPfeh8pO4Bqa
+	 EOAahUA1tCnwKiYSE9LB60tZOJI2cTsHCkqz8IHJ6iNSlFY1es/OUxh9tSBFZAfUJQZW9
+	 Kl1wmwFGIeaMAyDMq/lcpYOVNGJSSbVpE+6sIqpIKbkyrKZoxMybFoSXiRARiQlWeVT/r
+	 apo40UP76//lKZcNCFt1z7uBOHXEVxfuDTzZhlubj6pSZ0xVEZ9ORol7WUR3ODYY3Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VSoC+Iti9X1jny3EyHnHMzjcZX9zi+glVxZU01p1BWY=;
-	b=5sYYCX0/CE3sIf9TaT601ythuYEOLX95avfrkk0CQa89gGAFOrfaKci5r7afhr+F72YO
-	 hGrFGMnePHd63dXSgYxTIahL9eTZmnCxlwe+9FP7eknKKoRts7q27RYROqIbsdKs+eRh3
-	 cRWiXlf9t2vD0Jf1rk0GZ9VSRlM3iuafiBOErQjXMFkp6+CpSFDe/5TvNeMBrzFpoBb+/
-	 0peRJEp8aRooiAwTGQlHdIQdx0+ZzpqsUaYwHOFFaRo1aBUzCKuwgdzMcO0O0CETc+BJr
-	 3TWiNDIlRK0yM84GrjgAITM37OC5L3f32YhZbQroRqYcWuSSvL+Ao5OocmXF+ggvfNw==
+	bh=AnajyG7dR0g37YJ0j4IbeycjEkQLiv0ezJP258Vg5CI=;
+	b=DNccc2BLzUO/DOMmtUL2tV8YXPuoaF+9jG4XV8Zsn/ysV+O+plpxxDxrNAJtoTZ4DMrb
+	 8OUFK0Xmj28jsUdVrtKKkCjkXxzNT9/6ueF+31OcrIrtUow2z7pkIUiRusRQKmk8GT0st
+	 QK0XEDySHnNnhwQ0CiySRl6Dvx51nh2hOvIhf51gZLLVYR5YZjjll28E0kdSzf0dKnkVs
+	 FprCFq1nsce03x78qnbQSkIOgFoQH7Fo8D4xGhnhbjsyJd6fq53+WeUKWqyv6DM8JeqNX
+	 lSCJu7kHPkeObxmYQ/00di7P90cFFWR6yyCcGo+FJhzOyP/s0ISryUStBfjGrtDWkfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kIPKReok;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXHDb58A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9AA606A32C;
-	Fri,  4 Dec 2026 12:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455E3606A332;
+	Fri,  4 Dec 2026 12:14:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kIPKReok
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91BF31F00897;
-	Fri,  4 Dec 2026 12:14:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXHDb58A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B829C1F000C2;
+	Fri,  4 Dec 2026 12:14:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386456;
-	bh=VSoC+Iti9X1jny3EyHnHMzjcZX9zi+glVxZU01p1BWY=;
+	s=korg; t=1796386458;
+	bh=AnajyG7dR0g37YJ0j4IbeycjEkQLiv0ezJP258Vg5CI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kIPKReokfjmBz/xTrrm/7NzLIQJSTkH/XKhQkvY19BLIhp8HVIFZf7FpJrLamadaK
-	 Y3jetGcFptASCuK9EEQiRKs1s0tqg3eC7gZEUAukQRxvJwOZuAuSUyOhQSpV5XQK4F
-	 81J7xptr1cPV08E/6IjUPdY8lZPZS5CyDp42eyLQ=
+	b=RXHDb58ANYjdWVMJwSKtSh/66Dt/3m9fIz50Pv9HsuVW3hGTYU+bKtrwb2x8cW89J
+	 NM9oowst4mQX3NXcDkn/9PJUc861kLobesth1CLfMI7yqj3QV95PZ/qV1pUkG877EV
+	 Bv/Bn/rLZdv9vNLGk4ZNe99iiZ0eZwcDjMn+YZOo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Max Altgelt <max.altgelt@nextron-systems.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0969/1167] bpf: dont skip other information if xlated_prog_insns is skipped
-Date: Fri,  4 Dec 2026 19:06:36 +0900
-Message-ID: <20261204100727.433395911@linuxfoundation.org>
+Subject: [PATCH 6.6 0970/1167] bpf: Require CAP_PERFMON for dumps of xlated insns
+Date: Fri,  4 Dec 2026 19:06:37 +0900
+Message-ID: <20261204100727.458436503@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,59 +67,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Altgelt, Max (Nextron) <max.altgelt@nextron-systems.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 4722981cca373a338bbcf3a93ecf7144a892b03b ]
+[ Upstream commit b8aa487429d46a72881933c026a6ca2a8e72d6d2 ]
 
-If xlated_prog_insns should not be exposed, other information
-(such as func_info) still can and should be filled in.
-Therefore, instead of directly terminating in this case,
-continue with the normal flow.
+The verifier puts addresses of the kernel to insns: for ksyms, inlined
+helpers and hidden arguments. The dump of xlated insns hides the ones of
+maps and calls only, the others look like constants by then. Give no
+dump, as for a blinded program, to who has no CAP_PERFMON and can't read
+kallsyms.
 
-Signed-off-by: Max Altgelt <max.altgelt@nextron-systems.com>
-Link: https://lore.kernel.org/r/efd00fcec5e3e247af551632726e2a90c105fbd8.camel@nextron-systems.com
+Fixes: 2c78ee898d8f ("bpf: Implement CAP_BPF")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Stable-dep-of: b8aa487429d4 ("bpf: Require CAP_PERFMON for dumps of xlated insns")
+Link: https://patch.msgid.link/20261125032938.670542-30-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/syscall.c | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ kernel/bpf/syscall.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 459117e49c187..3dfc46a261f58 100644
+index 3dfc46a261f58..1b3cb088061f0 100644
 --- a/kernel/bpf/syscall.c
 +++ b/kernel/bpf/syscall.c
-@@ -4622,19 +4622,19 @@ static int bpf_prog_get_info_by_fd(struct file *file,
+@@ -4622,7 +4622,8 @@ static int bpf_prog_get_info_by_fd(struct file *file,
  		struct bpf_insn *insns_sanitized;
  		bool fault;
  
--		if (prog->blinded && !bpf_dump_raw_ok(file->f_cred)) {
-+		if (!prog->blinded || bpf_dump_raw_ok(file->f_cred)) {
-+			insns_sanitized = bpf_insn_prepare_dump(prog, file->f_cred);
-+			if (!insns_sanitized)
-+				return -ENOMEM;
-+			uinsns = u64_to_user_ptr(info.xlated_prog_insns);
-+			ulen = min_t(u32, info.xlated_prog_len, ulen);
-+			fault = copy_to_user(uinsns, insns_sanitized, ulen);
-+			kfree(insns_sanitized);
-+			if (fault)
-+				return -EFAULT;
-+		} else {
- 			info.xlated_prog_insns = 0;
--			goto done;
- 		}
--		insns_sanitized = bpf_insn_prepare_dump(prog, file->f_cred);
--		if (!insns_sanitized)
--			return -ENOMEM;
--		uinsns = u64_to_user_ptr(info.xlated_prog_insns);
--		ulen = min_t(u32, info.xlated_prog_len, ulen);
--		fault = copy_to_user(uinsns, insns_sanitized, ulen);
--		kfree(insns_sanitized);
--		if (fault)
--			return -EFAULT;
- 	}
- 
- 	if (bpf_prog_is_offloaded(prog->aux)) {
+-		if (!prog->blinded || bpf_dump_raw_ok(file->f_cred)) {
++		/* The verifier puts addresses to ld_imm64 and mov insns */
++		if (bpf_dump_raw_ok(file->f_cred) || (!prog->blinded && perfmon_capable())) {
+ 			insns_sanitized = bpf_insn_prepare_dump(prog, file->f_cred);
+ 			if (!insns_sanitized)
+ 				return -ENOMEM;
 -- 
 2.53.0
 
