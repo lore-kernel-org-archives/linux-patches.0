@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379629;
-	b=VCSjtQhEzSftZaimtlVljxk8+LZP9qdkA1nZoaxLSHXwdXyHtRTf7Zk6DVizAxII1biG
-	 5wUFDN25o6/yq2BYKLkXqC1OWwq81NmrskGrsRrwuyVdfHuXjdQ4Emmz4XZRJTVm1nJ/5
-	 xj9gKwdWF6rzcCW3kiNIUSIzI+BqhqmIo4SZBKQLpDm+dJnC1wo9pUjfFhpuiRHQjZ+Hj
-	 Rt66SvQ+YOSHcnDD7EgC9M4fHjEG1Yl5aAzze8iWif3BB2GYQz8BsuHMjDUZZH7S0kIh3
-	 7If8aO1ECcSlVQflmyGyeC2BKt6hbGIXTmBnjuRPs4TPIpDPhx7NRs0EqREyH8w2IAw==
+	t=1796379631;
+	b=bRfjLRVHPgkuo8vN8hpqAtCFeif5tsdif+KdC639obU4P+1yDtqJDrJDOCUFeuXECXxa
+	 meEXE2k/gUN9daxthWPcPXXZRoulI075wcbzSkwldjDL4qO0BUpYq9OD2mP8lYRRntGbp
+	 jCgu1F1Oa1b3joKTSNNmL9FqNlvGoNm89fezpB8rrAGHvDnGtdtM/CnrklWUuFOs4ZHLJ
+	 Tx0BciFu+E6GWJok4K/CtnL+SB8PNLjuIIAoSG9DWVNoZGYiMvzAT+rbMYKaet81QwArc
+	 TS3+32Z3j04oK6mA90/8bclLCplNdTs0onc/0F2ufUudIUXgEwUt8Xkcj2DwPJ+V4Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379631;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TUk2rVqFdazr5H7xnhF8yPU53QkjBj72IYc0u/4jouY=;
-	b=zN0nPCofw39X8vSt1QZCv2j0CTjcg8SX7sZSOOSDIbN9bgakczMYXlfxp/GDb8i1IahI
-	 Dzi72gS8q4xLkZxYKqNyCuzHzKHzXeLwIIl9uyqFvSTCpdWuqJ5gB7d+NKDqnNlTyKD0n
-	 bUYX5RhnoQI/75Sn5pnrpuwxctY208M7ZPx6lsmlEkbf1O8Hnawf/pFvPA8vxyVKsR1Do
-	 Nub4O8n+YqJi0GhT6+TK8iANPHjjw2V4sunZ/GZg4brmE5yt6vIgKAxV20pmQkrWDiex+
-	 aB1z6E/vj0DRBcArJHZSRxIc6M5yvyyiOjZ4BCYO+/i/o8kGcMffH3p83VexniNYkUg==
+	bh=AU/AD2KejqsO0NVq7THvtct9XfUIGDJAwMiEhDwyyps=;
+	b=hv76f4xLUMYW0z8k3ajiBObOgBs4cw4cm3532HAbPeAK+VMlexGiitRdlljHYggRwjys
+	 mwkM80bPzMwHPibu3gnzMhDLLwALzlOdfZaeCGgXhDBn8JZ9YtjijTFbzonKf2mmDK76w
+	 d03xhCxMvPJavsRAZE6/ySz/ft1B/kIwAlIaW9ZS7e8vJr1g1MYdJU/6z+VFGn0aaKsDD
+	 ZxLlqDmCq9Nt/8PbD2eH4LyO+tRb3iHEiQ2DqzRdVbzBTw30/Js4gUzH6U4lX7QN1L1sp
+	 +wCheyQZflvZdyUlksZY1opZcwhOSGIgSkJp6oFPK3OBmV9zCC/QyR7IynU5Ia53GaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V8Enxiy2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OAdZHowh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E281606A322;
-	Fri,  4 Dec 2026 10:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7F1606A322;
+	Fri,  4 Dec 2026 10:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V8Enxiy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C581F000C2;
-	Fri,  4 Dec 2026 10:20:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OAdZHowh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2ABC1F000C2;
+	Fri,  4 Dec 2026 10:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379629;
-	bh=TUk2rVqFdazr5H7xnhF8yPU53QkjBj72IYc0u/4jouY=;
+	s=korg; t=1796379631;
+	bh=AU/AD2KejqsO0NVq7THvtct9XfUIGDJAwMiEhDwyyps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V8Enxiy2o3vJVO+1UxENPifYgADLmNrUemCReT15On3+EFG/BrHb82nlxJ+e4F0dy
-	 nSP4ZF6ZC5VrpNrguDZKDcaVSaVVEfCBCo0MPVzHkH6FzWxhKgwDgq+0sqf0OQLAYU
-	 O+E9oeNHeQxsmI/isdBVqdnvQIGLfZcBUz9bfR7w=
+	b=OAdZHowhijgix9VPZEEbdrJgUrwk4OqfxL2LFKHvhlzNjnQtHqVDHtwwE1Xq+Zf/l
+	 qXDf0KAlGYaZFII6o3rvyLedrcQ3pfZC+38fj54kbIYqPGhElwHi6PEx+HWM4fHycg
+	 DThW0G5//4i2DigjYiNRurBuEaokRxb07y4a+IKs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Thomas Fourier <fourier.thomas@gmail.com>,
-	David Sterba <dsterba@suse.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0037/1059] btrfs: zoned: fix double free of bitmaps on clone failure
-Date: Fri,  4 Dec 2026 18:52:48 +0900
-Message-ID: <20261204100645.006480801@linuxfoundation.org>
+Subject: [PATCH 6.1 0046/1059] bpf: Dont let bpf_skb_adjust_room() raise gso_size to GSO_BY_FRAGS
+Date: Fri,  4 Dec 2026 18:52:57 +0900
+Message-ID: <20261204100645.251377477@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,45 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Thomas Fourier <fourier.thomas@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 8c66a6aa59a5df1d672d72b7cd379d897ff73200 ]
+[ Upstream commit 6d8118937ba477e03fa2e94e9bd9abac7291a2a2 ]
 
-btrfs_clone_dev_zone_info() duplicates the original orig_dev->zone_info
-with kmemdup(), which also copies the seq_zones, empty_zones and
-active_zones pointers. The clone then replaces them one by one with
-fresh bitmaps. If one of the allocations fails, the error path frees all
-three pointers, including those not yet replaced, which still point to
-the bitmaps owned by the original device.
+When bpf_skb_adjust_room() shrinks a TCP GSO skb, it adds the number of
+removed bytes to gso_size. gso_size has 16 bits, and nothing checks the
+sum. Thus gso_size can wrap to 0 or to a small size, or it can be
+GSO_BY_FRAGS. GSO_BY_FRAGS is not a size. It tells skb_segment() to read
+the length of each segment from the frag_list. If the TCP GSO skb has no
+frag_list, skb_segment() dereferences a NULL pointer.
 
-Clear the three pointers right after kmemdup() so the error path only frees
-what this function allocated.
+Return -ENOTSUPP and do not change the skb if the sum is GSO_BY_FRAGS or
+larger. With BPF_F_ADJ_ROOM_FIXED_GSO the helper does not change gso_size,
+so it shrinks the skb as before.
 
-Fixes: 21e61ec6d0bb ("btrfs: zoned: clone zoned device info when cloning a device")
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: 2be7e212d541 ("bpf: add bpf_skb_adjust_room helper")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101190535.1454146-16-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zoned.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/core/filter.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 2f9c6540b2655..d3f320e4dc7ce 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -652,6 +652,11 @@ struct btrfs_zoned_device_info *btrfs_clone_dev_zone_info(struct btrfs_device *o
- 	if (!zone_info)
- 		return NULL;
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 4872f5c27cf5b..b3582a59e3dda 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3653,6 +3653,14 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
+ 			return -ENOTSUPP;
+ 	}
  
-+	/* Don't let the error path free the bitmaps still owned by @orig_dev. */
-+	zone_info->seq_zones = NULL;
-+	zone_info->empty_zones = NULL;
-+	zone_info->active_zones = NULL;
++	/*
++	 * The MSS is raised by len_diff. It has 16 bits, and GSO_BY_FRAGS is
++	 * not a size.
++	 */
++	if (skb_is_gso(skb) && !(flags & BPF_F_ADJ_ROOM_FIXED_GSO) &&
++	    skb_shinfo(skb)->gso_size + len_diff >= GSO_BY_FRAGS)
++		return -ENOTSUPP;
 +
- 	zone_info->seq_zones = bitmap_zalloc(zone_info->nr_zones, GFP_KERNEL);
- 	if (!zone_info->seq_zones)
- 		goto out;
+ 	ret = skb_unclone(skb, GFP_ATOMIC);
+ 	if (unlikely(ret < 0))
+ 		return ret;
 -- 
 2.53.0
 
