@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386308;
-	b=Esxr5uhDZ8I8cQH6ASFusCrkQzLNHosH2V2McTvT2uE/kNTUVnDogu7sCzd7U0151jfw
-	 IO0a+PJa8hv5L/+91OINvQUG3fKm5Ax+fG3yxUChrMHN5bLz5nKOypothPdA5ViiYGklJ
-	 UYVYBmIF8Pg6HgLVOIgxhrwL/HoUcpC8eK03ASvJplfEUnzyy5dvdsnkAGQLZXpsbSZK6
-	 jd1834BzALGSALmlflhsJFTEq3/a6cVUvn8cT3sQfRZII8BjaxXMcJs7txMizDukeFaWa
-	 +I9MZTQx2PuvEqSWlbVROOamMlyYlUK7QwwrhQBquCrlA0eo7QozdO0PThVhsCQF6yw==
+	t=1796386310;
+	b=wsqskBp/N112QOP8TmrYMEPNcgzpqm8UD0MsLujmtWPZoKmXlXBWMcOJuy2vQINL1KRD
+	 kOZeRgtN8PexiVQZ0LE3g/Qk7AQIQo+qAVMQagkU+wyPdhvz+5apzl9HbCjCOv3f59Lh5
+	 8PtuMqvS2H9pK43j9tRh8t+wucd3qmwLYAFHAG+2beSgPaVkitgHp7S18znFNHBgmawFm
+	 CJ53bQbVZKgcGhxa8TOlSgrIt1qXrbV1zdiLYSv/R6dYP+8s3isLcg65T97q6diIkyR3u
+	 x1wMyMfPGX8yUD0vBRNtH2QQvr7GVUlkqh11sHNoYWycPmKp43P+i0MPL4RYIU2VHVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bL8Z3ph9s/aPSKuJEoQ4KVWucU44IMW34KeqvtsbNpg=;
-	b=oZOAeWelGg+Fvga8MlIH1ZO418Q5R1pwiPWEvpMArXm3QDjWS5ueSVYzFxTk/wRN0Oue
-	 6ReB+dcbxiAxUjdfdBMzyZwa6k3u+OUggmbGqUv+MGy5f/DwCAO5zx/hqpIyWcT7PZ6T+
-	 m9tyH16D55GPGwRzoNIG52n0EWRc07L7tQusGW7K6mt6Hq+w1qpgwfocIYzhH7Rdtva8N
-	 7DTVYEnAfJLuXaNZW5L6D6pckQ1ivvJok0dSsb8vC6JdQ9LdUqchYXh+zDi1+CwZJSJeW
-	 Z4F+UvZi45LOPHcLrAFCxSV1Wmln2KXWow4ouQHZvzx2dC9NHziBuyIEKFb7zvMSowQ==
+	bh=3GLjvAx8AZLznjax8KewRKSmNEN/V1D7TQrVzZpeCO0=;
+	b=LYEMLd/bk8QO6ylTrAmwTAFD/TE9xwX3e1iRTTyKnUE2aRC1sA+jwJ3oWj8iSWXzlEXC
+	 HD9Fz8OXNT/tQZfJQw64tHL9Ey6AIxF8OUGnm993pk5aAeIoDsvhxN+UmhegdVuCXO8sT
+	 iovSq2LB8RLFrRegcV0lEoGWBrZZmEAC3o/NS3Iv8qgK/SbWcdPgwOTU3A5VzHBJoXStQ
+	 NDJ5RN9wzPkpGWdqQkgvf0ns/eEnApRT79b5gqnSb/+gJbQwdc1gIKdhA6KF+6dFmlXHJ
+	 i6SMzFGbdb2sJBlZj7u/rUW1LU31DvuY5Cl4y6DFB5+FVtQ3M9IgQWQXgLxn48WGOsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W0mMYbDg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jdmQIveJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47DD606A322;
-	Fri,  4 Dec 2026 12:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2842B606A322;
+	Fri,  4 Dec 2026 12:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W0mMYbDg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628CE1F000CE;
-	Fri,  4 Dec 2026 12:11:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jdmQIveJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B8DF1F00931;
+	Fri,  4 Dec 2026 12:11:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386307;
-	bh=bL8Z3ph9s/aPSKuJEoQ4KVWucU44IMW34KeqvtsbNpg=;
+	s=korg; t=1796386310;
+	bh=3GLjvAx8AZLznjax8KewRKSmNEN/V1D7TQrVzZpeCO0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W0mMYbDgcFBcXjDPa0sF0hx31N1UXJM4GAqzIZEujO+36MP5xsP1pPCLka5b1TQD2
-	 AWmJsQiBDyjIyAI+bvwjV88rwnI0nX9dhuGhCWkNUzmajjP0rqagr9bgfC9uGf4B+5
-	 aMt5ib1X6TLsdo7o5epwS5k8v9fTGdu2fXzOqyfQ=
+	b=jdmQIveJUzctLKTpKEA+aeQukg+1CuAHnmFz2X1AkPUVjJj/62AmiumdxuSO8STkj
+	 KATFIYB1X32SeaD109C+pHm5862cQ3+KWJFWu9DZRPijMD8qoxIRULT7mIyggBbW1N
+	 GwA0sSMO/Oi/C4xZWgVB/5UFXbRHUrYky2tkEhnU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -47,9 +47,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0909/1167] HID: sensor: custom: Register enable attribute after misc device
-Date: Fri,  4 Dec 2026 19:05:36 +0900
-Message-ID: <20261204100725.879209669@linuxfoundation.org>
+Subject: [PATCH 6.6 0910/1167] HID: sensor-hub: Remove clients before stopping hardware
+Date: Fri,  4 Dec 2026 19:05:37 +0900
+Message-ID: <20261204100725.904616833@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,14 +73,23 @@ Content-Transfer-Encoding: 8bit
 
 From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit c6ebe27e3ba09edf956139c741b38e8432be3f67 ]
+[ Upstream commit 41cb3076a221afba052ae1624ccf62e500706b20 ]
 
-Register the enable_sensor sysfs group only after misc-device setup
-succeeds. This prevents userspace from opening the sensor hub while
-probe can still fail, which would otherwise leave the hub open reference
-unbalanced on unwind.
+Remove MFD clients before stopping the HID hardware so their close calls
+remain valid. Runtime-PM teardown may cancel a pending autosuspend without
+running the client suspend callback, leaving hub references after child
+removal.
 
-Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
+Clients share one HID open while ref_cnt is nonzero. After removing the
+children, drain any remaining references and call hid_hw_close() once if
+the count is nonzero. Then stop the HID hardware. This avoids both a
+leaked open and the underflow caused by an unconditional close.
+
+The pending-request walk runs before hid_hw_stop() disconnects HID-core
+children such as hidraw. Skip non-platform children and platform children
+without sensor-hub data before checking pending request state.
+
+Fixes: 1df3a401154a ("HID: Delay opening HID device")
 Reported-by: Semyon Maryasin <simeon@maryasin.name>
 Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
 Tested-by: Semyon Maryasin <simeon@maryasin.name>
@@ -90,40 +99,61 @@ Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-custom.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/hid/hid-sensor-hub.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
-index ec8d5426e939d..6410ce4d70062 100644
---- a/drivers/hid/hid-sensor-custom.c
-+++ b/drivers/hid/hid-sensor-custom.c
-@@ -1060,20 +1060,19 @@ static int hid_sensor_custom_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_remove_callback;
+diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+index fd4597eeb104e..3909a0e0ca152 100644
+--- a/drivers/hid/hid-sensor-hub.c
++++ b/drivers/hid/hid-sensor-hub.c
+@@ -10,6 +10,7 @@
+ #include <linux/slab.h>
+ #include <linux/mfd/core.h>
+ #include <linux/list.h>
++#include <linux/platform_device.h>
+ #include <linux/hid-sensor-ids.h>
+ #include <linux/hid-sensor-hub.h>
+ #include "hid-ids.h"
+@@ -808,7 +809,14 @@ static int sensor_hub_probe(struct hid_device *hdev,
  
--	ret = sysfs_create_group(&sensor_inst->pdev->dev.kobj,
--				 &enable_sensor_attr_group);
-+	ret = hid_sensor_custom_dev_if_add(sensor_inst);
- 	if (ret)
- 		goto err_remove_attributes;
+ static int sensor_hub_finalize_pending_fn(struct device *dev, void *data)
+ {
+-	struct hid_sensor_hub_device *hsdev = dev->platform_data;
++	struct hid_sensor_hub_device *hsdev;
++
++	if (!dev_is_platform(dev))
++		return 0;
++
++	hsdev = to_platform_device(dev)->dev.platform_data;
++	if (!hsdev)
++		return 0;
  
--	ret = hid_sensor_custom_dev_if_add(sensor_inst);
-+	ret = sysfs_create_group(&sensor_inst->pdev->dev.kobj,
-+				 &enable_sensor_attr_group);
- 	if (ret)
--		goto err_remove_group;
-+		goto err_remove_dev_if;
+ 	if (hsdev->pending.status)
+ 		complete(&hsdev->pending.ready);
+@@ -822,8 +830,6 @@ static void sensor_hub_remove(struct hid_device *hdev)
+ 	unsigned long flags;
  
- 	return 0;
+ 	hid_dbg(hdev, " hardware removed\n");
+-	hid_hw_close(hdev);
+-	hid_hw_stop(hdev);
  
--err_remove_group:
--	sysfs_remove_group(&sensor_inst->pdev->dev.kobj,
--			   &enable_sensor_attr_group);
-+err_remove_dev_if:
-+	hid_sensor_custom_dev_if_remove(sensor_inst);
- err_remove_attributes:
- 	hid_sensor_custom_remove_attributes(sensor_inst);
- err_remove_callback:
+ 	spin_lock_irqsave(&data->lock, flags);
+ 	device_for_each_child(&hdev->dev, NULL,
+@@ -831,6 +837,14 @@ static void sensor_hub_remove(struct hid_device *hdev)
+ 	spin_unlock_irqrestore(&data->lock, flags);
+ 
+ 	mfd_remove_devices(&hdev->dev);
++	/* Clients share one HID open; release it if references remain. */
++	mutex_lock(&data->mutex);
++	if (data->ref_cnt) {
++		data->ref_cnt = 0;
++		hid_hw_close(hdev);
++	}
++	mutex_unlock(&data->mutex);
++	hid_hw_stop(hdev);
+ 	mutex_destroy(&data->mutex);
+ }
+ 
 -- 
 2.53.0
 
