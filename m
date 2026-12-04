@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383376;
-	b=DKUC63j5HSsQNAgTqAFE+x4eq2HOU7zdEMdOqdQdHxlZDDuvqTQAvFkImqQUdq4cC+y0
-	 2jR/F99rjBHnpNcpScQ0baVnM/dAbyBzSHIHOGSUM5QKra8XI8SKj4ikina6YvGDNXfFI
-	 8uA6DRIOiEBdPD4Pc3axjeVxbLB2elku1UgPmreH5P7Cc+yWIoBKRQUIqlF9cf6s4We8X
-	 Sb+/WLYZueme/hTXn5EwE65ElPOI7867ouPmMudAlLtPaag4nD7PZa0OPIXoFcdG6flCb
-	 EN5rlkXUEo/V72PZegUyeXeNUgcfK04bPerG2Hm9Ac4eKCnlWBFl/LIoVz+6qNuL0Sg==
+	t=1796383377;
+	b=Dn+75m1t5BtCalI63Z5u+aq8qoemha5wSMTQ2DZwThvpWpJ7RvMc3qZrZwzxi86K0xTm
+	 2705tyJikmLTIWbiHHS2rQqbpO4nTZC3g2p76wrioVv/iZKXIoFS4nrve+dbhIvFubYLP
+	 rX6Qsdur7aWvsKrVdHMBqFAIZhD8jrv09jXSdb87XfOgop5GRq4J4PU3HQIzzww0GM2rG
+	 jMheeg0pkMc1RZhukktnscUK0/ZOkliXv0kqzxxxApywQj0Qlhquz4SvjfZgIAyIdXXJO
+	 rR4EtIY/MrRXxZPeuITUNzq7hhTSHiYnBAzgixhB8TdbvSvw7gu58h564SvmK2ks84w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383377;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sLHWud7xTprEZjSrNaK1e9aWysW5Aov304Y9XhuQ/n4=;
-	b=LhqW6LFTEE7DuwumI68/8t5ljKVeYENJkt/PmmLCntK1thNX8bxx2oGPgd8vxWrXL/nl
-	 ln1jZMxzNW3A+ygDwN4dAlnhNN36b2eNDgY6DMKxCcVoaRMjRxMgsDFt80bxRsnS5Rpge
-	 IgjGFgGNzFnA2aEoiMktETi9+Ryx9SjyegL6acbyvk6XbMegOWcIIfldoc7PjdlSCZ0Fd
-	 Ce0Rk1nPUlfJslcpuA+VHctHwbhCk/A4b+iIp1xDl/IrvONU10gjCLhXJRFSEVYy777Be
-	 6WgjtdO5NCwbLIfVWc5fK2Fr6qf+PXXT0nRKXd8qrNvlSANsp0MNKCrdpvIsqTNDxLw==
+	bh=vZSqpJwzrWvtGE404srrglTpVfqxwhNlzdlwEt3dxz0=;
+	b=wF3/zSg/5mQJM/9VVMr9oIayTo2qjnHHMQ/zfievY8ed/DduvySbs2Yuo5AYFeopD0Fo
+	 9vG+vzS+dCSaVyvP6Ax5MxxAjLRV1bxmxdRS5wmizOQ2aJrPliaUuHhfmH2ncb9u3B7Y1
+	 kEA5oSIGqAqIOdFEZmOfhBNYqYOgozx5aA1OS6f87V46uJYitr5HD7z1Pj224gQAh/P6I
+	 WoKZOCnHdQBLIApydANn4NlskuyZCBmf/tahpkhvxRru7Gm7AkK7tWR26482odOxm2EQk
+	 WSXok0I57I9mQXuLHOdyGXdZR9rqyuXv9lOADSednlbQulNsNuJaYpOhnfQpk3ncCBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aU0eaA4X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R+6zKw4B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A2D606A322;
-	Fri,  4 Dec 2026 11:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EA6606A322;
+	Fri,  4 Dec 2026 11:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aU0eaA4X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFC4B1F000C2;
-	Fri,  4 Dec 2026 11:22:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R+6zKw4B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 113EB1F000CE;
+	Fri,  4 Dec 2026 11:22:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383375;
-	bh=sLHWud7xTprEZjSrNaK1e9aWysW5Aov304Y9XhuQ/n4=;
+	s=korg; t=1796383377;
+	bh=vZSqpJwzrWvtGE404srrglTpVfqxwhNlzdlwEt3dxz0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aU0eaA4Xnt+Ld3OWZpO98AIyu8/yhCf05iDauUrCAufpKZYXrAv8EoBWqAC7NVues
-	 Sq3i0htkgHXL/lpTlB65MMDIZXluetknaowMP0Xv4OtFbODNle81rgX3EVAB0K3ibI
-	 aex2hvmL/diyWLT3cy6SBlcYY5GLu91tmUIoue5k=
+	b=R+6zKw4BstQSWcfANPHjX/NHf8kDJeK/VaSivxSkWQCcWemMSGfPM8+hdzmeEivSY
+	 wFOfNGvhABwORt27k3Fsu0emJo2CZe7YdHXHhrXZ4ILfq+V8Po6zjW5nzR2T0wLyF7
+	 moifsT6aQdttISpO7qvwOzoXWmcOWspTO3I4iTks=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Artemii Mashanov <ralerrdirsardx@gmail.com>,
-	Potnuri Bharat Teja <bharat@chelsio.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 200/555] cxgb4: allocate the full ethtool filter location array
-Date: Fri,  4 Dec 2026 19:04:03 +0900
-Message-ID: <20261204100615.870631741@linuxfoundation.org>
+Subject: [PATCH 6.12 201/555] net: bcm4908_enet: fix the TX ring wrap
+Date: Fri,  4 Dec 2026 19:04:04 +0900
+Message-ID: <20261204100615.922762170@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,46 +69,181 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Artemii Mashanov <ralerrdirsardx@gmail.com>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit ad2c7240a3981fd5f0142b61ca913b02ab476ede ]
+[ Upstream commit 4f8b1a7cf7548ebefae959486c3acc33799d1116 ]
 
-The ethtool filter location array stores nentries u32 values, but
-cxgb4_init_ethtool_filters() passes nentries to kvzalloc() as a byte
-count. The insertion and lookup paths allow indices below nentries,
-which can address memory beyond the requested allocation.
+start_xmit() wraps write_idx at length - 1 and sets WRAP on the
+descriptor at length - 2, while poll_tx() wraps read_idx at length,
+and the free descriptor count is taken from length. With read_idx at 0
+and write_idx at length - 2 the count comes out as 2, the frame is
+queued and write_idx wraps to 0 == read_idx: a full ring looks empty.
+The following frames overwrite slots whose skbs were never unmapped
+or freed, their bytes stay in BQL, and the queue stops for good with
+nothing left to wake it.
 
-Allocate nentries elements with kvcalloc() and the element size.
-The array remains compatible with the existing kvfree() calls.
+On a TP-Link Archer AX6000 this stopped everything the CPU sent to the
+switch under sustained TX load (about 1.3 Gbit/s through the switch's
+CPU port): tx_packets froze, nothing was logged, and BQL showed about
+185 KB in flight against a limit of about 10 KB.
 
-The size mismatch was found by reviewing the allocation, the array
-declaration and the indexed accesses in the filter handlers.
+The same mismatch also lets poll_tx() step onto slot length - 1, which
+start_xmit() never fills: once per lap it completes that slot,
+unmapping address 0 with length 0 and counting a packet that was never
+sent. That one is from reading the code.
 
-Fixes: d915c299f1da ("cxgb4: add skeleton for ethtool n-tuple filters")
-Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
-Reviewed-by: Potnuri Bharat Teja <bharat@chelsio.com>
-Link: https://patch.msgid.link/20261117090608.33178-1-ralerrdirsardx@gmail.com
+Use every descriptor, with WRAP on the last one, wrap both indexes at
+length and keep one descriptor free, so that read_idx == write_idx can
+only mean an empty ring. Stop and wake the queue with the
+netdev_queues.h helpers: start_xmit() stops it when the ring is full,
+also when it finds the ring full on entry, and poll_tx() wakes it once
+there is room again.
+
+Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-2-kudzo51@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 57 ++++++++++++--------
+ 1 file changed, 35 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-index 1546c3db08f09..fe6e9aea3dbd3 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-@@ -2261,7 +2261,9 @@ int cxgb4_init_ethtool_filters(struct adapter *adap)
- 	eth_filter->nentries = nentries;
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index 72df1bb101728..c661a752e2d57 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -13,6 +13,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
++#include <net/netdev_queues.h>
  
- 	for (i = 0; i < adap->params.nports; i++) {
--		eth_filter->port[i].loc_array = kvzalloc(nentries, GFP_KERNEL);
-+		eth_filter->port[i].loc_array =
-+			kvcalloc(nentries, sizeof(*eth_filter->port[i].loc_array),
-+				 GFP_KERNEL);
- 		if (!eth_filter->port[i].loc_array) {
- 			ret = -ENOMEM;
- 			goto free_eth_finfo;
+ #include "bcm4908_enet.h"
+ #include "unimac.h"
+@@ -518,30 +519,34 @@ static int bcm4908_enet_stop(struct net_device *netdev)
+ 	return 0;
+ }
+ 
++/* One descriptor always stays unused, so read_idx == write_idx can only
++ * mean an empty ring
++ */
++static int bcm4908_enet_tx_free_descs(struct bcm4908_enet_dma_ring *ring)
++{
++	int free = READ_ONCE(ring->read_idx) - READ_ONCE(ring->write_idx) - 1;
++
++	return free < 0 ? free + ring->length : free;
++}
++
+ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_device *netdev)
+ {
++	struct netdev_queue *txq = netdev_get_tx_queue(netdev, 0);
+ 	struct bcm4908_enet *enet = netdev_priv(netdev);
+ 	struct bcm4908_enet_dma_ring *ring = &enet->tx_ring;
+ 	struct bcm4908_enet_dma_ring_slot *slot;
+ 	struct device *dev = enet->dev;
+ 	struct bcm4908_enet_dma_ring_bd *buf_desc;
+-	int free_buf_descs;
+ 	u32 tmp;
+ 
+ 	/* Free transmitted skbs */
+ 	if (enet->irq_tx < 0 &&
+-	    !(le32_to_cpu(ring->buf_desc[ring->read_idx].ctl) & DMA_CTL_STATUS_OWN))
++	    !(le32_to_cpu(ring->buf_desc[READ_ONCE(ring->read_idx)].ctl) &
++	      DMA_CTL_STATUS_OWN))
+ 		napi_schedule(&enet->tx_ring.napi);
+ 
+-	/* Don't use the last empty buf descriptor */
+-	if (ring->read_idx <= ring->write_idx)
+-		free_buf_descs = ring->read_idx - ring->write_idx + ring->length;
+-	else
+-		free_buf_descs = ring->read_idx - ring->write_idx;
+-	if (free_buf_descs < 2) {
+-		netif_stop_queue(netdev);
++	if (!netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1))
+ 		return NETDEV_TX_BUSY;
+-	}
+ 
+ 	/* Hardware removes OWN bit after sending data */
+ 	buf_desc = &ring->buf_desc[ring->write_idx];
+@@ -562,7 +567,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 	tmp |= DMA_CTL_STATUS_SOP;
+ 	tmp |= DMA_CTL_STATUS_EOP;
+ 	tmp |= DMA_CTL_STATUS_APPEND_CRC;
+-	if (ring->write_idx + 1 == ring->length - 1)
++	if (ring->write_idx == ring->length - 1)
+ 		tmp |= DMA_CTL_STATUS_WRAP;
+ 
+ 	netdev_sent_queue(enet->netdev, skb->len);
+@@ -572,8 +577,13 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 
+ 	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
+ 
+-	if (++ring->write_idx == ring->length - 1)
+-		ring->write_idx = 0;
++	if (ring->write_idx == ring->length - 1)
++		WRITE_ONCE(ring->write_idx, 0);
++	else
++		WRITE_ONCE(ring->write_idx, ring->write_idx + 1);
++
++	/* poll_tx() wakes the queue once there is room again */
++	netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1);
+ 
+ 	return NETDEV_TX_OK;
+ }
+@@ -652,17 +662,19 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
+ {
+ 	struct bcm4908_enet_dma_ring *tx_ring = container_of(napi, struct bcm4908_enet_dma_ring, napi);
+ 	struct bcm4908_enet *enet = container_of(tx_ring, struct bcm4908_enet, tx_ring);
++	struct netdev_queue *txq = netdev_get_tx_queue(enet->netdev, 0);
+ 	struct bcm4908_enet_dma_ring_bd *buf_desc;
+ 	struct bcm4908_enet_dma_ring_slot *slot;
+ 	struct device *dev = enet->dev;
++	int read_idx = tx_ring->read_idx;
+ 	unsigned int bytes = 0;
+ 	int handled = 0;
+ 
+-	while (handled < weight && tx_ring->read_idx != tx_ring->write_idx) {
+-		buf_desc = &tx_ring->buf_desc[tx_ring->read_idx];
++	while (handled < weight && read_idx != READ_ONCE(tx_ring->write_idx)) {
++		buf_desc = &tx_ring->buf_desc[read_idx];
+ 		if (le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)
+ 			break;
+-		slot = &tx_ring->slots[tx_ring->read_idx];
++		slot = &tx_ring->slots[read_idx];
+ 
+ 		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_TO_DEVICE);
+ 		dev_kfree_skb(slot->skb);
+@@ -670,22 +682,23 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
+ 		handled++;
+ 		bytes += slot->len;
+ 
+-		if (++tx_ring->read_idx == tx_ring->length)
+-			tx_ring->read_idx = 0;
++		if (++read_idx == tx_ring->length)
++			read_idx = 0;
+ 	}
++	WRITE_ONCE(tx_ring->read_idx, read_idx);
+ 
+-	netdev_completed_queue(enet->netdev, handled, bytes);
+ 	enet->netdev->stats.tx_packets += handled;
+ 	enet->netdev->stats.tx_bytes += bytes;
+ 
++	/* Reports to BQL, and wakes the queue if start_xmit() stopped it */
++	netif_txq_completed_wake(txq, handled, bytes,
++				 bcm4908_enet_tx_free_descs(tx_ring), 1);
++
+ 	if (handled < weight) {
+ 		napi_complete_done(napi, handled);
+ 		bcm4908_enet_dma_ring_intrs_on(enet, tx_ring);
+ 	}
+ 
+-	if (netif_queue_stopped(enet->netdev))
+-		netif_wake_queue(enet->netdev);
+-
+ 	return handled;
+ }
+ 
 -- 
 2.53.0
 
