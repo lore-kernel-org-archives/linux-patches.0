@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389142;
-	b=vr5ul3ya70tU/+q5P10WpWsGAoLt5VGjCCOjtKDSPm/bMoFlr7yYR+uk8A0vyH6U0zkH
-	 GCoKCsRdx2Lzx6HS2OoGiEMrnsNhsYrDgTVe+lys/w0RA34bVOphZ5sdj1Dq3PePVxJgQ
-	 dc7nb4Z8iSz8gscPdwLU5lIvsxiRAtLCNwV9iP3DagvSn8fHictbIhngizZMVP5q9GTvf
-	 OSStO/u8zMBPtej4JX+ITnsecfs2o2O8m/IrsaYZIGopOFvvYC+X8fawtT87NyzjzTCb5
-	 tHK8yYbCymFoZqmOI1MKtoHCQbwNkrhZsjK/XtRLxtIHW75rWYOS09iXaPIUebsLyFg==
+	t=1796389145;
+	b=rzYSKMXkqQhR3vaZeZg/SoOf/67PkPxDnwvOFYPgQZxzwCPlcR2Cga7y3Yxp1Zpws1QI
+	 xXpu4QJdt1FPKFd/UPFQXiLcQVwxufSAZun4aQLB/qx0c0Oe4gSSqmZiGEezUk5Kom8kA
+	 ZsWpq393eNP6vR39B7mzlVOeCtUd67RP9g2Fn9kKkKivmMrKr7eceSG6JygXB4BEfgZQO
+	 HHSogTt+p0crxIM9KTQTFRWI3JgcGf/nptaXLL0ej1hls8jK5lLeyXyiTUMvvTwXRuT/Q
+	 /ePokM46i7ZRYKue9MXbdB+oyoSIqkx/8BecXkr3o2uUVLKEwYo+A01qWx5PIaDgszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389145;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eZRm5CcSRCf/XpNeNGCj+iO4oXeoIrMKWUn6C6voyl4=;
-	b=B3cudTSYGgHQCBObVzHAAYuZVS6Sgpz+83JA3ag0I6vFxQHW06LwRExQftMACg30XoNN
-	 7qhQFEKAbVNjzIeavHZ+L/fZ9hw4b3JT8tyEVc+KCT6qXGD9XgG+h1K405Bf4CWad2sTS
-	 rrFueQHPK7Z+08Sr0bxVU16a2O47nb8mu0w3jvxYg/z5Yl0koIABpSUDEKBcDHSAyqG2U
-	 wmNwg51gk7nP0kjOTBxmR3IFYCn88m9zdl+Qk7Ki/Q/TyW8Dleah6YD9B0/wI4rstxjZT
-	 rEW9fy1zA2W9Aj5kF2MYMYQEzu+uWcJL7+Tjm5+k33mti6wS60TzExT8vkqp873pn+A==
+	bh=GWw7AQ4BNZ8Iu9GvlOIUsVjjJZlU2mW+jVp00Rg8A7k=;
+	b=CGfhbCm+q3E2xB7y7j7j5hj2iRLFUZ0T5DfM8+jb7LYPWdQ3Y9rRvi2NRZQ21nXMJYwM
+	 fp0+fhX6npljaOSrmHshZ2Bp4KIdEcxFQy6RhOVh6oM3sRohsx5wcy4WGVNLq+dkoPirJ
+	 iVzHBE6IZ6plvSUSQfrceoD3wHnx4+8GFpVyBxui0YiZNY4JbiXKwp7EoW+i/ykxaq42p
+	 zr4ob7AvONpb+lTTIFWVwAqXmd1YdOSR6cYb4+fqFg5RDHmGmd5RWoJCWu0JzQa2pWxj2
+	 SKDGN9ygaq9N1SiImM+TgoI/OqvlhKBJBG2y7xSebmwf7uB5uh+KpwO5vW8j1bV65HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCLX0Bvx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SvRZMKJ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E9B606A32C;
-	Fri,  4 Dec 2026 12:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D198606A32C;
+	Fri,  4 Dec 2026 12:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCLX0Bvx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880251F00A14;
-	Fri,  4 Dec 2026 12:59:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SvRZMKJ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6D811F00A0B;
+	Fri,  4 Dec 2026 12:59:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389142;
-	bh=eZRm5CcSRCf/XpNeNGCj+iO4oXeoIrMKWUn6C6voyl4=;
+	s=korg; t=1796389145;
+	bh=GWw7AQ4BNZ8Iu9GvlOIUsVjjJZlU2mW+jVp00Rg8A7k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uCLX0BvxgZL1qcdNZFHtS4aQ1H9tMJyQsJkEtNUzG8xf4GJqvno5Z8gbZPqNn0t79
-	 I14HdQJYYVWkaQgBup5apiSe7QvAW7JRSq0Xg7BVoA15lU+8CYPTuHtJ4HxFiIrqi9
-	 keBW0wgiztasyIRGd6qq2DNt6tf+7JsSl1xFhduo=
+	b=SvRZMKJ3YkrIh/e1Lfyzuu5YVsHcu82JYUR3wnsg0heN3Irqv06XxhSw+78IrCh3G
+	 9GAii/9DH7zuQJimqCpmFJdy6ZrFPLd08Kj9j6jBQv0Zw4DyGYahJwB+QreohXxGxf
+	 h0GIiKjPiAzNaoMCEbkXqnc4qtNo9TzLut7CRTIg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0879/1059] tcp: Dont clear saddr before ->put_port().
-Date: Fri,  4 Dec 2026 19:06:50 +0900
-Message-ID: <20261204100706.782021326@linuxfoundation.org>
+Subject: [PATCH 6.1 0880/1059] bpf: Do not allow bpf_d_path() by an id of another BTF
+Date: Fri,  4 Dec 2026 19:06:51 +0900
+Message-ID: <20261204100706.807325634@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,124 +67,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 1ab3fb564f20b78615a6d88b8c90da292f29e227 ]
+[ Upstream commit 1139c7d8ffcd941d4860a75ef37eb1ffd15b4f87 ]
 
-When CGROUP_INET4_POST_BIND or CGROUP_INET6_POST_BIND prog fails,
-__inet_bind() / __inet6_bind() calls sk->sk_prot->put_port().
+For a program that is attached to a program attach_btf_id is an id in
+the BTF of the target. bpf_d_path_allowed() looks for it in a list of
+kernel functions, it can match by chance. Do not look at the list when
+there is a target program.
 
-For TCP, __inet_put_port() calls inet_bhashfn_portaddr() to get
-the corresponding bhash2 bucket.
-
-inet_bhashfn_portaddr() requires saddr, but it is cleared before
-__inet_put_port(), leading to bhash2 lock mismatch.
-
-This triggers list corruption or use-after-free by a conccurent
-thread touching the same bhash2 bucket, e.g. tcp_diag_dump()
-with TCPF_BOUND_INACTIVE. [0]
-
-Let's clear saddr after calling sk->sk_prot->put_port().
-
-[0]:
-BUG: KASAN: slab-use-after-free in tcp_diag_dump (net/ipv4/tcp_diag.c:415)
-Read of size 8 at addr ffff88810ae0e7a0 by task a/1007
-
-CPU: 10 UID: 0 PID: 1007 Comm: a Not tainted 7.4.0-rc3-00456-gd5b89d55a322 #295 PREEMPT(lazy)
-Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl (lib/dump_stack.c:120)
- print_address_description (mm/kasan/report.c:378)
- print_report (mm/kasan/report.c:482)
- kasan_report (mm/kasan/report.c:595)
- sock_recvmsg (net/socket.c:1154)
- __sys_recvfrom (net/socket.c:2333)
- __x64_sys_recvfrom (net/socket.c:2348 net/socket.c:2344 net/socket.c:2344)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-RIP: 0033:0x7f2f268f8e92
-Code: 08 0f 85 91 41 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 f3 0f 1e fa 55 bf 01 00
-RSP: 002b:00007f2f26874d28 EFLAGS: 00000246 ORIG_RAX: 000000000000002d
-RAX: ffffffffffffffda RBX: 00007f2f26879ce4 RCX: 00007f2f268f8e92
-RDX: 0000000000004000 RSI: 00007f2f26874db0 RDI: 00000000000007d7
-RBP: 00007f2f26874d50 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000021
-R13: 00007ffcbb216e70 R14: 0000000000000000 R15: 00007ffcbb216f77
- </TASK>
-
-Allocated by task 1009:
- kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
- __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
- kmem_cache_alloc_noprof (./include/linux/kasan.h:257 mm/slub.c:4720 mm/slub.c:5033 mm/slub.c:5047)
- inet_bind2_bucket_create (net/ipv4/inet_hashtables.c:162)
- inet_csk_get_port (net/ipv4/inet_connection_sock.c:573)
- __inet_bind (net/ipv4/af_inet.c:544)
- inet_bind_sk (net/ipv4/af_inet.c:470)
- __sys_bind (net/socket.c:1947 net/socket.c:1978)
- __x64_sys_bind (net/socket.c:1983 net/socket.c:1981 net/socket.c:1981)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-
-Freed by task 1009:
- kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
- kasan_save_free_info (mm/kasan/generic.c:599)
- __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
- kmem_cache_free (./include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)
- inet_put_port (net/ipv4/inet_hashtables.c:178)
- __inet_bind (net/ipv4/af_inet.c:554)
- inet_bind_sk (net/ipv4/af_inet.c:470)
- __sys_bind (net/socket.c:1947 net/socket.c:1978)
- __x64_sys_bind (net/socket.c:1983 net/socket.c:1981 net/socket.c:1981)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-
-The buggy address belongs to the object at ffff88810ae0e780
- which belongs to the cache tcp_bind2_bucket of size 80
-
-Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261121203537.341320-1-kuniyu@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 6e22ab9da793 ("bpf: Add d_path helper")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-5-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/af_inet.c  | 2 +-
- net/ipv6/af_inet6.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ kernel/trace/bpf_trace.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-index 61a3ad6259a09..f2f9aec6057b9 100644
---- a/net/ipv4/af_inet.c
-+++ b/net/ipv4/af_inet.c
-@@ -532,9 +532,9 @@ int __inet_bind(struct sock *sk, struct sockaddr *uaddr, int addr_len,
- 		if (!(flags & BIND_FROM_BPF)) {
- 			err = BPF_CGROUP_RUN_PROG_INET4_POST_BIND(sk);
- 			if (err) {
--				inet->inet_saddr = inet->inet_rcv_saddr = 0;
- 				if (sk->sk_prot->put_port)
- 					sk->sk_prot->put_port(sk);
-+				inet->inet_saddr = inet->inet_rcv_saddr = 0;
- 				goto out_release_sock;
- 			}
- 		}
-diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
-index 717f92db5ede8..9096576d6d055 100644
---- a/net/ipv6/af_inet6.c
-+++ b/net/ipv6/af_inet6.c
-@@ -421,10 +421,10 @@ static int __inet6_bind(struct sock *sk, struct sockaddr *uaddr, int addr_len,
- 		if (!(flags & BIND_FROM_BPF)) {
- 			err = BPF_CGROUP_RUN_PROG_INET6_POST_BIND(sk);
- 			if (err) {
--				sk->sk_ipv6only = saved_ipv6only;
--				inet_reset_saddr(sk);
- 				if (sk->sk_prot->put_port)
- 					sk->sk_prot->put_port(sk);
-+				sk->sk_ipv6only = saved_ipv6only;
-+				inet_reset_saddr(sk);
- 				goto out;
- 			}
- 		}
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 5521556fedf25..2e0769b7f2fb2 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -957,6 +957,10 @@ BTF_SET_END(btf_allowlist_d_path)
+ 
+ static bool bpf_d_path_allowed(const struct bpf_prog *prog)
+ {
++	/* attach_btf_id is a function of the target program */
++	if (prog->aux->dst_prog)
++		return false;
++
+ 	if (prog->type == BPF_PROG_TYPE_TRACING &&
+ 	    prog->expected_attach_type == BPF_TRACE_ITER)
+ 		return true;
 -- 
 2.53.0
 
