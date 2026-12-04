@@ -1,54 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382965;
-	b=qTHTvB2m9mhU9rUyQiF+GD9kdkxKDQVJvwOJSriKnIH6LoIJ6SEpelFsKtXd0KPyJ7rf
-	 +7Hypgp6gUfzY1yB8N/Bva6YTClkS92Yjk/G+jTKOz6io7nOBD9Xn9QE4O59Qcvkf2UK7
-	 Iwqm+3V5pQOKugoqpTk2H2ksyn3iHxE2nO4aEi5zZRQsZZwZR2vDwURqEKvi9OqWxfbg1
-	 3HDcHjbMP+9MXmFNNVb7cHN98ouo2w7cQmgwAadz+j7i9msVWOXYs+VzO2aSTxC8YyvuH
-	 X/lpjawUUcvUfvFTK14ozB7lTUm8wAcZIVq2My1Tv4D7KSKtfVJJlbtK+CCCAzSxnjw==
+	t=1796382967;
+	b=RRFnZFKVquqI70YSp8eU2z+ubPX2F18IIuHj/7g7TBE7hY2s7TRn6lTt1vJaOCFYUHmL
+	 DRC7WM8qkvcY9XUPgC9PUT5ujn2OTQS1Xued0JEKKikuzV+z7BAWVKIbM1B/g2PK7pgbb
+	 vXXRBe6gYBiJyteBKEsE0mmvZKXDR7li39nay/Ozyl+9aMwBaInJop+AiWnGBbTb5+w8p
+	 n+gMtVtOaq/+MzTDRKxUTcUhjHlP8cAELjxUSqhInOL8VEEbek73erOxuXKVQ3tmUInLH
+	 Einok6oP7QTx9H4RbjVIw8smwunszmz17WkpIyTRkuQ1ks2l9oEOdu7rX4ev98U8tRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382967;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YQk2ze6uiykb91uV8AmO3fdu3zebQIXONwqpKVW3SVY=;
-	b=ziTVH8Jv2q2w8SrhbkHV5SNchZ1oze/EFWzAAY8cCGG85Ww0Ctg2xjeTHTImuYOnfAlK
-	 QgtJmgje8awiDmf+Tre+IkA4US7uawKBCoWa7f0KZl/Vw8OMSoymzTRlzgBolqcp3wPfK
-	 t5tXwqxMQizjTSPYyPMXi1wmCzwl70xDWq6yGbfHXqNcuv+v26I8twCzwt3Cr7XOE68Av
-	 IPi6q2ewJqKlBk3AEQoY1+1vrOgpkAssA8Ykcwoz+Fu9/bro1NVdMJfrbMAQNGOK6UC/9
-	 G1LR1XUWRJt2msKoJ0LSoMaVwAXPUotIviQRXwPDsRl5e+hMhWhNSs4v1AS5MB1FTXg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sgQVotQikcn3zaFbGVZq8c3ibsILT+WhKUXyms8F86U=;
+	b=4tvwWFG3dPIuk/gBW1N/DhFsf6wYn7L5kzPKpH2zcQT/zYOWUYua4wJqt6rIY4YwxqnJ
+	 1JCpI8zUwIm87TZwJb4/gJcRupZDoxWmOZYaqLGK1PeIIM9uSuhwNf1/2hb59q6CweoHC
+	 RnjpjgmvdWtBtFKko12lslnYC1W1EkGi3FGrEE7d+GDJFhyF4pmZQhZiGfOF5vDceyreR
+	 1GKVm0dkLRbP5XDKhUmQdNH9xCa0fWboscBMAtqn8E4NReXZ7ZXv1KJAGJ59RLG5X2D5u
+	 oeRw60CgI5W35Ds6p5HsgFapBpAFb2is3RaehGkhJdGAYvA3Dvx6VaRBzTDkQUDvw9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hasBBaQF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WrTCLCdg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9514606A32C;
-	Fri,  4 Dec 2026 11:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFB0606A322;
+	Fri,  4 Dec 2026 11:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hasBBaQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 289451F000CE;
-	Fri,  4 Dec 2026 11:16:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WrTCLCdg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339E61F000C2;
+	Fri,  4 Dec 2026 11:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382965;
-	bh=YQk2ze6uiykb91uV8AmO3fdu3zebQIXONwqpKVW3SVY=;
+	s=korg; t=1796382967;
+	bh=sgQVotQikcn3zaFbGVZq8c3ibsILT+WhKUXyms8F86U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hasBBaQFM067E02vHVciAB8SNW/U+OjAFq39dGRK5QZMV3JlsS77eHhQjuOD47hIX
-	 7Ls/3rDvnD1JkZXBCxVoEBZfVHfHSNrq7mraj6WNlYpfp44Pqp8SnNEh4wSrqU4CH7
-	 Vy6xwHNcJHjf8VGLKrZapv5c/lDlxbQnsuYE1Qqg=
+	b=WrTCLCdg8u8aoCLsTqne/NWgABFd6eLnPSK8wVDz/PolCd8iDwG1q01IiXAd77A5D
+	 5+aqL71A39/Tw2+bDqsdz08SJMy+VTsBmxsP1GG8gVhDGSEoTb1l4q7t1z6/XeG2UP
+	 /sANKet0E93sZcD/YhLLcHoOtboG09SZy5iN2vS4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Amit Machhiwal <amachhiw@linux.ibm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Noah Weinberger <NoahWeinberger2003@proton.me>,
+	Tal Zussman <tz2294@columbia.edu>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Peter Xu <peterx@redhat.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 667/703] ring-buffer: Do not check si_mem_available() before deferred init completes
-Date: Fri,  4 Dec 2026 19:09:26 +0900
-Message-ID: <20261204100645.538409260@linuxfoundation.org>
+Subject: [PATCH 6.18 668/703] mm/vma: undo userfaultfd unmap preparation when unmapping fails
+Date: Fri,  4 Dec 2026 19:09:27 +0900
+Message-ID: <20261204100645.566965347@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -64,80 +71,207 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Amit Machhiwal <amachhiw@linux.ibm.com>
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 
-[ Upstream commit abf7185109d3986c1f945641d2fb20e44527f7c6 ]
+[ Upstream commit f987d9f38a46216d45326b7a61c619c574b45837 ]
 
-With CONFIG_DEFERRED_STRUCT_PAGE_INIT=y, only about one memory section
-per node is initialized early in boot (16 MiB on powerpc).  The rest is
-initialized on demand by deferred_grow_zone() when an allocation would
-otherwise fail, or later by page_alloc_init_late().
+vms_gather_munmap_vmas() collects VMAs to unmap and calls
+userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
+to the userfaultfd context, raises ctx->mmap_changing and queues an
+UFFD_EVENT_UNMAP on the caller's list.
 
-Until then NR_FREE_PAGES can be close to zero, because early allocations
-(SLUB, vmalloc, ftrace records) use up the first section.
-si_mem_available() is derived from NR_FREE_PAGES, so it under-reports.
+If gathering fails half way, e.g. because one of the VMAs is sealed, or
+the operation fails after the VMAs were gathered, the original mappings
+stay intact but the queued events remain on the list.
 
-__rb_allocate_pages() returns -ENOMEM when si_mem_available() is below
-the requested size.  This check wrongly fails the buffers allocated for
-the boot CPU in early_trace_init() and for secondary CPUs in smp_init(),
-both of which run before page_alloc_init_late().  The resulting boot log
-shows:
+Depending on the caller they are either delivered although nothing was
+unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
+(brk()). In the latter case the userfaultfd context and the mm_struct it
+pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
+UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
+-EAGAIN forever.
 
-  ERROR: Failed to allocate trace buffer
-  ERROR: tracer: failed to allocate ring buffer!
+With mseal() this is trivially triggered by an unprivileged process.
 
-Skip the check until SYSTEM_FREEING_INITMEM on
-CONFIG_DEFERRED_STRUCT_PAGE_INIT kernels.  The allocation itself still
-fails if memory really is short.
+Collect the events in do_vmi_align_munmap() on a local list and splice
+it to the caller's list only when the unmap completes, because mremap()
+may already have events for earlier unmaps on that list.
 
-This is the second half of the fix for the early boot crash reported on
-ppc64le KVM guests.  Commit b3b974008388 ("tracing: Do not initialize
-tracefs work if tracing is disabled") stopped the NULL pointer
-dereference in __find_event_file() that followed the failed allocation.
-This patch fixes the allocation failure itself.
+Drop the pending events with a new userfaultfd_unmap_abort() helper when
+do_vmi_align_munmap() or __mmap_setup() fail.
 
-Cc: stable@vger.kernel.org
-Fixes: 2a872fa4e9c8 ("ring-buffer: Check if memory is available before allocation")
-Link: https://patch.msgid.link/20261118183235.63310-1-amachhiw@linux.ibm.com
-Reported-by: Michal Suchánek <msuchanek@suse.de>
-Closes: https://lore.kernel.org/all/arYskzbiaNzBR9MD@kunlun.suse.cz/
-Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Adapted the fix to this tree's flat si_mem_available() check at the top of __rb_allocate_pages(), without upstream's branch chain, subbuf_order shift, or deeper indentation. ]
+Link: https://lore.kernel.org/20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org
+Fixes: 65ac132027a8 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Tested-by: Tal Zussman <tz2294@columbia.edu>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: <stable@vger.kernel.org>
+[ sashal: Moved userfaultfd_unmap_abort() into fs/userfaultfd.c and its test stub into vma_internal.h, and kept the older may_expand_vm(map->vm_flags) form in __mmap_setup(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/ring_buffer.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ fs/userfaultfd.c                 |   19 +++++++++++++++++++
+ include/linux/userfaultfd_k.h    |    5 +++++
+ mm/vma.c                         |   28 +++++++++++++++++++++++-----
+ tools/testing/vma/vma_internal.h |    4 ++++
+ 4 files changed, 51 insertions(+), 5 deletions(-)
 
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -2336,8 +2336,17 @@ static int __rb_allocate_pages(struct ri
- 	 * memory. It may not be accurate. But we don't care, we just want
- 	 * to prevent doing any allocation when it is obvious that it is
- 	 * not going to succeed.
-+	 *
-+	 * With CONFIG_DEFERRED_STRUCT_PAGE_INIT, si_mem_available()
-+	 * will reflect the actual available memory only after
-+	 * SYSTEM_FREEING_INITMEM.
- 	 */
--	i = si_mem_available();
-+	if (IS_ENABLED(CONFIG_DEFERRED_STRUCT_PAGE_INIT) &&
-+	    unlikely(system_state < SYSTEM_FREEING_INITMEM))
-+		i = LONG_MAX;
-+	else
-+		i = si_mem_available();
-+
- 	if (i < nr_pages)
- 		return -ENOMEM;
+--- a/fs/userfaultfd.c
++++ b/fs/userfaultfd.c
+@@ -863,6 +863,25 @@ void userfaultfd_unmap_complete(struct m
+ 	}
+ }
  
++void userfaultfd_unmap_abort(struct list_head *uf)
++{
++	struct userfaultfd_unmap_ctx *unmap_ctx, *n;
++
++	if (!uf)
++		return;
++
++	list_for_each_entry_safe(unmap_ctx, n, uf, list) {
++		struct userfaultfd_ctx *ctx = unmap_ctx->ctx;
++
++		atomic_dec(&ctx->mmap_changing);
++		VM_WARN_ON_ONCE(atomic_read(&ctx->mmap_changing) < 0);
++		userfaultfd_ctx_put(ctx);
++
++		list_del(&unmap_ctx->list);
++		kfree(unmap_ctx);
++	}
++}
++
+ static int userfaultfd_release(struct inode *inode, struct file *file)
+ {
+ 	struct userfaultfd_ctx *ctx = file->private_data;
+--- a/include/linux/userfaultfd_k.h
++++ b/include/linux/userfaultfd_k.h
+@@ -271,6 +271,7 @@ extern int userfaultfd_unmap_prep(struct
+ 		unsigned long start, unsigned long end, struct list_head *uf);
+ extern void userfaultfd_unmap_complete(struct mm_struct *mm,
+ 				       struct list_head *uf);
++void userfaultfd_unmap_abort(struct list_head *uf);
+ extern bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma);
+ extern bool userfaultfd_wp_async(struct vm_area_struct *vma);
+ 
+@@ -397,6 +398,10 @@ static inline void userfaultfd_unmap_com
+ {
+ }
+ 
++static inline void userfaultfd_unmap_abort(struct list_head *uf)
++{
++}
++
+ static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
+ {
+ 	return false;
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -1592,9 +1592,18 @@ int do_vmi_align_munmap(struct vma_itera
+ 	mt_init_flags(&mt_detach, vmi->mas.tree->ma_flags & MT_FLAGS_LOCK_MASK);
+ 	mt_on_stack(mt_detach);
+ 	struct vma_munmap_struct vms;
++	struct list_head *uf_unmaps;
++	LIST_HEAD(uf_new_unmaps);
+ 	int error;
+ 
+-	init_vma_munmap(&vms, vmi, vma, start, end, uf, unlock);
++	/*
++	 * @uf may already hold events of earlier successful unmaps, e.g. in
++	 * mremap().
++	 * Collect new events on a separate list so they can be dropped if this
++	 * unmap fails, and splice them into @uf on success.
++	 */
++	uf_unmaps = uf ? &uf_new_unmaps : NULL;
++	init_vma_munmap(&vms, vmi, vma, start, end, uf_unmaps, unlock);
+ 	error = vms_gather_munmap_vmas(&vms, &mas_detach);
+ 	if (error)
+ 		goto gather_failed;
+@@ -1604,12 +1613,15 @@ int do_vmi_align_munmap(struct vma_itera
+ 		goto clear_tree_failed;
+ 
+ 	/* Point of no return */
++	if (uf)
++		list_splice_tail(&uf_new_unmaps, uf);
+ 	vms_complete_munmap_vmas(&vms, &mas_detach);
+ 	return 0;
+ 
+ clear_tree_failed:
+ 	reattach_vmas(&mas_detach);
+ gather_failed:
++	userfaultfd_unmap_abort(&uf_new_unmaps);
+ 	validate_mm(mm);
+ 	return error;
+ }
+@@ -2473,7 +2485,7 @@ static int __mmap_setup(struct mmap_stat
+ 		if (error) {
+ 			/* On error VMAs will already have been reattached. */
+ 			vms->nr_pages = 0;
+-			return error;
++			goto abort_unmaps;
+ 		}
+ 
+ 		map->next = vms->next;
+@@ -2483,8 +2495,10 @@ static int __mmap_setup(struct mmap_stat
+ 	}
+ 
+ 	/* Check against address space limit. */
+-	if (!may_expand_vm(map->mm, map->vm_flags, map->pglen - vms->nr_pages))
+-		return -ENOMEM;
++	if (!may_expand_vm(map->mm, map->vm_flags, map->pglen - vms->nr_pages)) {
++		error = -ENOMEM;
++		goto abort_unmaps;
++	}
+ 
+ 	/* Private writable mapping: check memory availability. */
+ 	if (accountable_mapping(map->file, map->vm_flags)) {
+@@ -2494,7 +2508,7 @@ static int __mmap_setup(struct mmap_stat
+ 		if (uncharged) {
+ 			error = security_vm_enough_memory_mm(map->mm, uncharged);
+ 			if (error)
+-				return error;
++				goto abort_unmaps;
+ 		}
+ 
+ 		/* Our new mapping owns the entire charge now. */
+@@ -2512,6 +2526,10 @@ static int __mmap_setup(struct mmap_stat
+ 	vms_clean_up_area(vms, &map->mas_detach);
+ 
+ 	return 0;
++
++abort_unmaps:
++	userfaultfd_unmap_abort(uf);
++	return error;
+ }
+ 
+ 
+--- a/tools/testing/vma/vma_internal.h
++++ b/tools/testing/vma/vma_internal.h
+@@ -1274,6 +1274,10 @@ static inline void userfaultfd_unmap_com
+ {
+ }
+ 
++static inline void userfaultfd_unmap_abort(struct list_head *uf)
++{
++}
++
+ # define ACCESS_PRIVATE(p, member) ((p)->member)
+ 
+ static inline bool mm_flags_test(int flag, const struct mm_struct *mm)
 
 
