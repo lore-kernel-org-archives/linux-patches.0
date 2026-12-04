@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389570;
-	b=P400VyjniFvqvKZyuXlbxcu+4Yhrk/yU0xJw8ee8bEhNo6EsP+3yTLCnkThKXuZgY5Am
-	 cnuuYPTA9pBmTnnhp+UoZJXfRB6+fmmPyj8AYu9YiXl9/avV8Yki4JEfWfU+lZSdHnbeY
-	 Owj7IHFIqW1L7wSSKR/VNHNmH2OkUZRe6gwjI8A51a6M+kdEbwClUhTcPbUhiZfIBhecW
-	 nYSEW+qOsBkbR7LfmhjBx3pGA6zQqedHr4QGfSSU9pf5uwgF/Lx/Aqd5UXUhmnaKAmOJ6
-	 lRVAhmGJTtyMUpVVjOgRtwr+2eNKyju8EPf6G4Y8jPl92FIFiB9K/DPz7h8J34784vA==
+	t=1796389572;
+	b=S2Ziz75uXpJhP/SfvtC8Fi6pEgRp9queLWsAeNT3G7IYJ5uYG5d5aeW9rw6h0mAEN4uK
+	 9yWSIHgyoxgDSrivyQBgjOA/F4NAoHt5v1rRSd0kGuikackVI7Yf5Ifo5FnUhpflIwAwp
+	 +e1g/ZlAjlnUpLLMJ/EfxeCPbThb5HF6fIUYD+nxpzG7taUOz616oPm29z5VunhPpmnde
+	 VUrs9jfubylTVpixilWDiY8hthyqLoDpUBf332/IMBFtqfP4pMhaTNIRRrAXEvi0t10pL
+	 YyjW3t19rMr71NQw0WxDGNutvKORWHRYVk80CG8BJJrbbDpJtuhUBeEGKmrFEu15Xug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389572;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bY7hm6DU0qtt1045Zs5nxNqJ1WzZpgo1Nu4RSpR7m+U=;
-	b=smVNdOIbyqtZm/j3izytvzPPkietk+I0y6hYsCuRwFStJyNj1zVNKHRiEKkS7DdZx7ZE
-	 wrX8dmoahVFkrEqYAMROg5u3hPhL5M6Pztf64MgvpzyKJNLcqV1SH9OZu0zmUL8qf8zLL
-	 YZhqoSyt7nz/H/xz2SyhdSvKJFXJOQsT3hgjHRz44+KzZ1Jq2W8CJ4vH/qPMLqYg+T+Gn
-	 Xk3OgTA/Z8VTSw0tMtimFEpfn82b/gY73qLL5zMfeI1sSg02itL0h/h3fQycoG0YQDLK0
-	 4Y7sMXBGL5eWi77q0EZEiVtenUILh2MjgPNKgCjqJkioox1bhfu261pg3QkmRpnzLUA==
+	bh=FI8C0KQFjDoFDZStsNT06IwHZgY33hdi3s9OSGcq39M=;
+	b=2ZNvAIRimIhDUqaohUSqjcrgien+KSFZj0Rish/e95cI8tv4znZ2paS1/o3qmzyTJGry
+	 Rslblgte/hIjrhS6S7HqBgWxG2OF9wi4j7fYukz1JbB1E7PCRK8cYWjoRwcIieIz0VIGf
+	 Vipfud3LSuzrTC39jlxPL1efKTV3tnZmKLQ8uN44DyRrGr1zq8Yo4Fh0nhfPTvZbaT0dv
+	 B9JAFed40z+IYBC2TBfYov7u9DUpsZ5VWP1VGXHqWwmSjLeIp6D6REMA5kf1b+YJyI7bQ
+	 KwxHoe+ePDyuIAoLp98p8VdPzotdX4fgbrjDquK1Vgxayu6wYhYB1q5khv7++FueP7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="MWf/zZJH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1JJW6aOh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC0F606A322;
-	Fri,  4 Dec 2026 13:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9822D606A322;
+	Fri,  4 Dec 2026 13:06:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MWf/zZJH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C1E11F000C2;
-	Fri,  4 Dec 2026 13:06:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1JJW6aOh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9761F000C2;
+	Fri,  4 Dec 2026 13:06:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389570;
-	bh=bY7hm6DU0qtt1045Zs5nxNqJ1WzZpgo1Nu4RSpR7m+U=;
+	s=korg; t=1796389572;
+	bh=FI8C0KQFjDoFDZStsNT06IwHZgY33hdi3s9OSGcq39M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MWf/zZJHkUmmjq9KvhmUcevmtSPOtYJtRAfKaaKUTECYJSBxxgwusLtQ2crUfHxmL
-	 v2dKMxmOihlAUDq7d42CovWbNOF4BSRPq66eMA2md48yXuJ6OiXDiO+wZS2cyYZvgU
-	 DI3o1jiGGpUwP5nrdTO7PqR4Me7RyuBj/vOHErZE=
+	b=1JJW6aOhp88PCcSYr2b2FBl5mQYoZ6B5Bl8aoroj05x1/qQqsly1eWO4BZ3achFft
+	 hb254cK9JDCddEX6lLaafRhsgs8/035lSO71EHKHBnTHSrei0m1VRklY2U293yVoEr
+	 VbmxpF/PrhOIAa3Trn47oBQyW8We4r2CGRepP7mE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Guicai Ma <maguicai@kylinos.cn>,
 	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.1 1043/1059] KEYS: trusted: Update static calls before init
-Date: Fri,  4 Dec 2026 19:09:34 +0900
-Message-ID: <20261204100710.975917210@linuxfoundation.org>
+Subject: [PATCH 6.1 1044/1059] KEYS: Use kfree_sensitive() in keyctl_pkey_e_d_s()
+Date: Fri,  4 Dec 2026 19:09:35 +0900
+Message-ID: <20261204100711.004417420@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,51 +67,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Guicai Ma <maguicai@kylinos.cn>
 
-commit f8b462c497549e9991299156ed0e019eae8524f1 upstream.
+commit f779bd424bf27e17cee57c94f068328be29f3662 upstream.
 
-Given that the static calls are updated only after ->init() returns, an
-added trusted key can race with the callback initializations. This can
-ultimately lead into null dereference as static_call() is used unchecked.
+keyctl_pkey_e_d_s() frees the temporary 'in' and 'out' buffers with
+kfree(). For encrypt, decrypt and sign operations these buffers hold
+plaintext or other sensitive data.
 
-Address the bug by updating the static calls before invoking ->init(), and
-roll back on failure.
+Free them with kfree_sensitive() instead.
 
-Cc: stable@vger.kernel.org # v5.15+
-Fixes: 31de287345f4 ("KEYS: trusted: Rollback init_trusted() consistently")
+Closes: https://sashiko.dev/#/bug/linux-4199b169-0b8d-4055-9a71-6b5b79e38eb3
+Fixes: 00d60fd3b932 ("KEYS: Provide keyctls to drive the new key type ops for asymmetric keys [ver #2]")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+Link: https://lore.kernel.org/r/20261124052849.940005-1-maguicai@kylinos.cn
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/trusted-keys/trusted_core.c |   15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ security/keys/keyctl_pkey.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/security/keys/trusted-keys/trusted_core.c
-+++ b/security/keys/trusted-keys/trusted_core.c
-@@ -358,14 +358,19 @@ static int __init init_trusted(void)
- 		if (!get_random)
- 			get_random = kernel_get_random;
+--- a/security/keys/keyctl_pkey.c
++++ b/security/keys/keyctl_pkey.c
+@@ -323,9 +323,9 @@ out_up_key_sem:
+ 		ret = -EFAULT;
  
-+		static_call_update(trusted_key_seal, trusted_key_sources[i].ops->seal);
-+		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
-+		static_call_update(trusted_key_get_random, get_random);
-+		migratable = trusted_key_sources[i].ops->migratable;
-+
- 		ret = trusted_key_sources[i].ops->init();
- 		if (!ret) {
--			static_call_update(trusted_key_seal, trusted_key_sources[i].ops->seal);
--			static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
--			static_call_update(trusted_key_get_random, get_random);
--
- 			trusted_key_exit = trusted_key_sources[i].ops->exit;
--			migratable = trusted_key_sources[i].ops->migratable;
-+		} else {
-+			static_call_update(trusted_key_seal, NULL);
-+			static_call_update(trusted_key_unseal, NULL);
-+			static_call_update(trusted_key_get_random, NULL);
-+			migratable = 0;
- 		}
- 
- 		if (!ret || ret != -ENODEV)
+ error_out:
+-	kfree(out);
++	kfree_sensitive(out);
+ error_in:
+-	kfree(in);
++	kfree_sensitive(in);
+ error_params:
+ 	keyctl_pkey_params_free(&params);
+ 	return ret;
 
 
