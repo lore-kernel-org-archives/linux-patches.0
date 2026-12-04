@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380581;
-	b=0deKq7DeunldIr2F6ZD4N11W7lzBc6eWhThue6a1XqV3sRnmftumAjn9CcT72Yt6c8wE
-	 tI0XIjbInz5AOHlOGiTSHW5OtyxKVoxkx3UI0tsKjMmwCq8xGV2ufAuNvJpkUtKbERUEc
-	 AQIkH05dZBd5knf2xJlqVhxnl1F9eX5WyR7/dZZtFVt3LwYFpEKytb5nYUZWiaH8kBvas
-	 BtHCNSPXVVkjTFeGl6v5abdJdo9z5I7quL7kMZlMqaL1id4aeFlhd6YeUTtKujmgw7g72
-	 faZenTEvKtlovNXy/gH0lqT0vdDsJ1RCIgQihcTiNuuGfXGr7j+LUSbmGdTurC9zGlQ==
+	t=1796380584;
+	b=Z1oNunqZmV/SC0Zc9xdNVoHdx/mQQzPwpEcbtRXmY4pL/EMKS58b7800g4mLVycyLTcf
+	 CBLyu2WfA/6LbPqazpdRUlVJ9rf2tWmaklZYRo/X4kD9hhMj8Mj6sMbDmdmSLd4EOOwTa
+	 9XQvaeFuh+eVVcWoMFuVV6+MeRSXdRwcf4UWzHOYI2JC0D5PQAUvO3A7qXo3+bF7fFOy/
+	 uD9/m/7IjN0qOExkaGLwf7QeVlU7CWrKjYppM4oufjekQvB39TkmCAW6eRZE85oxheLLa
+	 ptj6Qs4fMMJzWGzJiVNCtcCSeEEutILjNpcRCWUh2epH08Am1DeY/nhM5M9dEcoFiqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380584;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OvvLGfr79f1+fr0l8DqYzrTRcjCUIKrqasR+GpbClHg=;
-	b=TzcxkLxU/XcEGHP+yfq0ZLN0Qq2Dqpda1ra7O1YdqiqM2TveQo/mHZcqJ9CvNowo3I3O
-	 FzGlvVWZKTPSiwgoMsBZFoW39RJ7KEDNahu5JPfiTD1Kph/iZLCI7+01ZcVahnl/O/uER
-	 rNSSNKw3NBZW1c1dVStA5Q2cbdExLsIFNRlVuEyVegFeXkMr2pMWQ4yAaxfznqSO1nGID
-	 TAlE4lR0O24Dioeq6EEYKqRLzdfDPdjB/B00FxgV+keqjHjx4vmpJ4OW/ZuT21bQxGjQX
-	 LLCKgHSfcATAs0/B7k9CKP8YuifkZtvXJi1Z2BbxOiDeO00BdaL2qSOBPDuzrh93r+A==
+	bh=5Gir4ygxqNMuMWkNGmte6JUcWHOkt/rF4KQTkLy87nI=;
+	b=d6oWFQXzddvBtjj7Xt3FoEyD6iMgC2vjk07zS44yXGeS94TsLNG8rvrHcg0uWpKDpaCK
+	 ckVzLlnS0wGJuBmvBfkI9xXsxeIwAxC9sekjzz5ltF9shxPHqYJDlws1jvGTsXzij9QZh
+	 tLScsMRSJQDk9njEsTBVwy47f7kwvixwQv3qKKQi8enCGLm6NeC99jGbHnXttSdm52Wut
+	 sRgejRlvy6L2pCNuHH6usJpLeVnoCygJgTj0XP5UB/FvO+GHvI+6DBfHGX7/sPpN9t9+D
+	 hE2Uhf+IDRkiRiDq3rRkPY9TDGIm5adhXpcVIYgcgaGUQRscJj7ZQqqfMHNrYFGy9Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oz7SmyDo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NeL5ArAz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD51606A681;
-	Fri,  4 Dec 2026 10:36:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE4A606A68E;
+	Fri,  4 Dec 2026 10:36:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oz7SmyDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 511F01F000CE;
-	Fri,  4 Dec 2026 10:36:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NeL5ArAz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6DA21F00933;
+	Fri,  4 Dec 2026 10:36:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380581;
-	bh=OvvLGfr79f1+fr0l8DqYzrTRcjCUIKrqasR+GpbClHg=;
+	s=korg; t=1796380584;
+	bh=5Gir4ygxqNMuMWkNGmte6JUcWHOkt/rF4KQTkLy87nI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oz7SmyDohAK62cjCBIVxNL6IqSpT4jqj3iR8gqN3VFKDFUr02N//XXdbuCvmjHtyh
-	 DLE22kelJAYBxGGaqzpNXj1VdkP3e+8exnNMSQI50v/dQCNOunaBGAVO589W+Itx3I
-	 nC+9M75oDiW/abFm5SAFfhU7L1NRI/hjoHh4zxZU=
+	b=NeL5ArAzasLCejlK6cGGBojyaunVl5lazFGHoJ2mfzoQlBHzIBk6N4R46VuNuw3lY
+	 3CY8UJ3F43xhgfN45oJeKcjVBaVZluptRCmInJcGNZEXyupK6kBEIxRekKpAfik07M
+	 UtMry9FZ1o8Oo0JQaPfDeFbT52ll6KzPJhqkdxH0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fernand Sieber <sieberf@amazon.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
+	Rui Salvaterra <rsalvaterra@gmail.com>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 336/742] sched/core: Rank DL server picks as deadline in the core-wide pick
-Date: Fri,  4 Dec 2026 19:03:20 +0900
-Message-ID: <20261204100643.975206867@linuxfoundation.org>
+Subject: [PATCH 7.3 310/742] tg3: Dont fail probe if 31-bit coherent DMA mask is unsupported
+Date: Fri,  4 Dec 2026 19:02:54 +0900
+Message-ID: <20261204100643.265754518@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,153 +70,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fernand Sieber <sieberf@amazon.com>
+From: Pavan Chebbi <pavan.chebbi@broadcom.com>
 
-[ Upstream commit edf8ee40167473828c1ae20ab9c6442f2e66dded ]
+[ Upstream commit 686b8dbcedf8773dc505f9f315a0551c0bca70a3 ]
 
-Commit 4b26cfdd3956 ("sched/core: Fix priority checking for DL server
-picks") made the core-wide selection rank a task picked through a DL
-server as deadline, so that a fair task competing with RT tasks under
-core scheduling still gets its server's bandwidth. It keys on
-p->dl_server, which pick_task() used to set.
+Commit 614f4d166eee ("tg3: Set coherent DMA mask bits to 31 for
+BCM57766 chipsets") lowered the coherent DMA mask to 31 bits as a
+workaround for a spurious address overflow error in the hardware.
+The result of dma_set_coherent_mask() is fatal to probe, so on
+platforms that cannot satisfy such a mask the device fails to probe:
 
-Since commit bd9bbc96e835 ("sched: Rework dl_server"), pick_task()
-records the server in rq->dl_server and p->dl_server is only set once
-the task is switched in. The core-wide selection still ranks each
-sibling's pick with prio_less(), so a task the sibling's server has
-just picked ranks as a plain fair or ext task and loses to an RT task
-on another sibling. The server's CPU then runs a task with the RT
-task's cookie or is forced idle, and the fair task gets none of the
-server's bandwidth for as long as the RT task runs.
+  tg3 0000:01:00.0: Unable to obtain 64 bit DMA for consistent allocations
+  tg3 0000:01:00.0: probe with driver tg3 failed with error -5
 
-Rank each sibling's pick by the server it came through, rq_i->dl_server.
-prio_less() keeps using p->dl_server for the core tree, whose tasks are
-not being picked.
+This was reported on a Mac mini (Macmini6,2, BCM57766) running a
+kernel built without CONFIG_ZONE_DMA and with IOMMU passthrough as
+the default. Without CONFIG_ZONE_DMA, dma_direct_supported() only
+accepts a mask narrower than 32 bits if it covers the highest
+physical memory address, so with direct mapping a 31-bit coherent
+mask is rejected whenever memory extends above 2GB.
 
-Fixes: bd9bbc96e835 ("sched: Rework dl_server")
-Signed-off-by: Fernand Sieber <sieberf@amazon.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Link: https://patch.msgid.link/20261112161548.78189-4-sieberf@amazon.com
+Treat the 31-bit mask as best effort.  If it is refused, warn and fall
+back to the mask used before 614f4d166eee, so that the device still
+probes.  Platforms that accept the mask are unaffected.  Where it is
+refused, 614f4d166eee never protected the device, it only stopped it
+from probing, so this restores the behaviour of kernels before that
+commit.  Warn when a status block lands at an address matching the
+pattern described in 614f4d166eee, so that a resulting TX timeout can
+be identified.
+
+Fixes: 614f4d166eee ("tg3: Set coherent DMA mask bits to 31 for BCM57766 chipsets")
+Reported-by: Rui Salvaterra <rsalvaterra@gmail.com>
+Link: https://lore.kernel.org/netdev/CALjTZvYKHWrD5m+RXimjxODvpFPw7Cq_EOEuzRi1PZT9_JxF+g@mail.gmail.com/
+Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261118105408.1076095-2-pavan.chebbi@broadcom.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c | 51 +++++++++++++++++++++++++++++++--------------
- 1 file changed, 35 insertions(+), 16 deletions(-)
+ drivers/net/ethernet/broadcom/tg3.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 645111c09d7ea..9c518ba210c14 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -196,12 +196,13 @@ __read_mostly int scheduler_running;
- DEFINE_STATIC_KEY_FALSE(__sched_core_enabled);
+diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
+index fd1c95f1111c5..25a74ac8b80f1 100644
+--- a/drivers/net/ethernet/broadcom/tg3.c
++++ b/drivers/net/ethernet/broadcom/tg3.c
+@@ -8867,6 +8867,13 @@ static int tg3_alloc_consistent(struct tg3 *tp)
+ 		if (!tnapi->hw_status)
+ 			goto err_out;
  
- /* kernel prio, less is more */
--static inline int __task_prio(const struct task_struct *p)
-+static inline int __task_prio(const struct task_struct *p,
-+			      const struct sched_dl_entity *dl_server)
- {
- 	if (p->sched_class == &stop_sched_class) /* trumps deadline */
- 		return -2;
- 
--	if (p->dl_server)
-+	if (dl_server)
- 		return -1; /* deadline */
- 
- 	if (rt_or_dl_prio(p->prio))
-@@ -223,12 +224,19 @@ static inline int __task_prio(const struct task_struct *p)
-  * ge(a,b) := !l(a,b)
-  */
- 
--/* real prio, less is less */
--static inline bool prio_less(const struct task_struct *a,
--			     const struct task_struct *b, bool in_fi)
-+/*
-+ * real prio, less is less
-+ *
-+ * @a_dl_server and @b_dl_server are the DL servers @a and @b run on
-+ * behalf of, if any.
-+ */
-+static inline bool __prio_less(const struct task_struct *a,
-+			       const struct sched_dl_entity *a_dl_server,
-+			       const struct task_struct *b,
-+			       const struct sched_dl_entity *b_dl_server,
-+			       bool in_fi)
- {
--
--	int pa = __task_prio(a), pb = __task_prio(b);
-+	int pa = __task_prio(a, a_dl_server), pb = __task_prio(b, b_dl_server);
- 
- 	if (-pa < -pb)
- 		return true;
-@@ -239,18 +247,13 @@ static inline bool prio_less(const struct task_struct *a,
- 	if (pa == -1) { /* dl_prio() doesn't work because of stop_class above */
- 		const struct sched_dl_entity *a_dl, *b_dl;
- 
--		a_dl = &a->dl;
- 		/*
--		 * Since,'a' and 'b' can be CFS tasks served by DL server,
-+		 * Since 'a' and 'b' can be tasks served by a DL server,
- 		 * __task_prio() can return -1 (for DL) even for those. In that
- 		 * case, get to the dl_server's DL entity.
- 		 */
--		if (a->dl_server)
--			a_dl = a->dl_server;
--
--		b_dl = &b->dl;
--		if (b->dl_server)
--			b_dl = b->dl_server;
-+		a_dl = a_dl_server ?: &a->dl;
-+		b_dl = b_dl_server ?: &b->dl;
- 
- 		return !dl_time_before(a_dl->deadline, b_dl->deadline);
- 	}
-@@ -266,6 +269,12 @@ static inline bool prio_less(const struct task_struct *a,
- 	return false;
- }
- 
-+static inline bool prio_less(const struct task_struct *a,
-+			     const struct task_struct *b, bool in_fi)
-+{
-+	return __prio_less(a, a->dl_server, b, b->dl_server, in_fi);
-+}
++		if (tg3_asic_rev(tp) == ASIC_REV_57766 &&
++		    (lower_32_bits(tnapi->status_mapping) & 0xffff0000) ==
++		    0xffff0000)
++			dev_warn(&tp->pdev->dev,
++				 "Status block at DMA address %pad may cause TX timeouts on this device\n",
++				 &tnapi->status_mapping);
 +
- static inline bool __sched_core_less(const struct task_struct *a,
- 				     const struct task_struct *b)
- {
-@@ -6251,6 +6260,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
- 	__must_hold(__rq_lockp(rq))
- {
- 	struct task_struct *next, *p, *max;
-+	struct sched_dl_entity *max_dl_server;
- 	bool fi_before = false;
- 	bool core_clock_updated = (rq == rq->core);
- 	unsigned long cookie;
-@@ -6365,6 +6375,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
- 	 * Tie-break prio towards the current CPU
- 	 */
- 	max = NULL;
-+	max_dl_server = NULL;
- 	for_each_core_cpu_wrap(i, rq) {
- 		rq_i = cpu_rq(i);
+ 		sblk = tnapi->hw_status;
  
-@@ -6388,8 +6399,16 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
- 		rq_i->core_pick = p;
- 		rq_i->core_dl_server = rq_i->dl_server;
+ 		if (tg3_flag(tp, ENABLE_RSS)) {
+@@ -17688,6 +17695,7 @@ static int tg3_init_one(struct pci_dev *pdev,
+ 	u64 dma_mask, persist_dma_mask;
+ 	netdev_features_t features = 0;
+ 	u8 addr[ETH_ALEN] __aligned(2);
++	u64 test_dma_mask = 0;
  
--		if (!max || prio_less(max, p, fi_before))
-+		/*
-+		 * p->dl_server is only set once @p runs; rank a pick that
-+		 * came through a DL server by that server.
-+		 */
-+		if (!max || __prio_less(max, max_dl_server,
-+					p, rq_i->dl_server,
-+					fi_before)) {
- 			max = p;
-+			max_dl_server = rq_i->dl_server;
-+		}
- 	}
+ 	err = pci_enable_device(pdev);
+ 	if (err) {
+@@ -17827,15 +17835,22 @@ static int tg3_init_one(struct pci_dev *pdev,
+ 		persist_dma_mask = dma_mask = DMA_BIT_MASK(64);
  
- 	cookie = rq->core->core_cookie = max->core_cookie;
+ 	if (tg3_asic_rev(tp) == ASIC_REV_57766)
+-		persist_dma_mask = DMA_BIT_MASK(31);
++		test_dma_mask = DMA_BIT_MASK(31);
+ 
+ 	/* Configure DMA attributes. */
+ 	if (dma_mask > DMA_BIT_MASK(32)) {
+ 		err = dma_set_mask(&pdev->dev, dma_mask);
+ 		if (!err) {
+ 			features |= NETIF_F_HIGHDMA;
+-			err = dma_set_coherent_mask(&pdev->dev,
+-						    persist_dma_mask);
++			if (!test_dma_mask ||
++			    dma_set_coherent_mask(&pdev->dev,
++						  test_dma_mask)) {
++				if (test_dma_mask)
++					dev_warn(&pdev->dev,
++						 "Unable to set 31 bit coherent DMA mask, workaround not applied\n");
++				err = dma_set_coherent_mask(&pdev->dev,
++							    persist_dma_mask);
++			}
+ 			if (err < 0) {
+ 				dev_err(&pdev->dev, "Unable to obtain 64 bit "
+ 					"DMA for consistent allocations\n");
 -- 
 2.53.0
 
