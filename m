@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388680;
-	b=VQN17bt1sMsAgY0u+UwjS2C/1WqmvoBlUwj/ydG6Mz4629BU2s9a5iQRtHToxqBeiAGL
-	 Gldyg660REZQrdDxhIkfaxlpabkgZkxfi2B1qE1Zwsq2alzgDgF5kKW0h1IQlUEgN/Pfm
-	 1smH9aH8bT72e02tMZzACNtLNooed2/q6rBl+KuKDTNwmfO4Mw/EQgGY0f/zdH5aJo/KR
-	 JHLgcOb4nigj11tD23YnAS+XtwHtGP1W3QkHD2PaGbc9w3qVCuLxwzAfP+SU9mC4/J5cY
-	 UgpW1tWiMxasJBznMDiXT/SHt3VrKzMZTtdJqIhMP+yITMiPRUf/Sg1peEQMFBuMvmA==
+	t=1796388683;
+	b=pyOyYl94WmHEg1LI1yv0OLnUNWZF5RmyJbCX0Hj4Icmu3oFI32+jogFPuNIIqUV1SaK+
+	 PcpzbvHZoFGLK7RzNaxJ9hnsFChx4OgFNzGVUgMYsXn2rqiB4owNTcswXCHii8sCjkrzb
+	 6NG6tV9D3ESGY5y/HKAVQmBi6ZKNTWItAJUplcXPTdLqmVbNmJkPm5RsDTuKqcn02c2Sj
+	 E3n+Sf4aQS4N0T9+5ZNWJu/Bu9289E05LP6MkMDZ/la+pk8AUooo53PiQsaX1d5nEXzY/
+	 d3WhBN0Mhg4Cmjf1lY7D6X6htY6vBFWoPwbUrh7rb1okdnfFNRFgzZsuigrD3ajRsug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388683;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z9wV1TipLUsrIf875pglT/RYzwr5/xOxBBi6iKZLMXE=;
-	b=cxN1+d5awfSZnBmyNemSe8HHsWeP6I9hhnYL7tepXRkKstLltcURSr3+dmRTlrBg08+D
-	 UJSXGOB0iJtlNUq9vCdqInHhmY4MRUMtBpczqa+4YOUZZ9MhcV7Uh6NsGy+nZVfcekGVW
-	 jxieraSlXh3BJyzmuyaHlFQ7LYSl20GEeXxjW7RSR2lMeU2nF4KBd+1oqEpzzJMYFeIUT
-	 XKLqgY5SfV5TmJY1EzlSQVRy1TLh7481F8eZfJkJpEThyy8FHorAUXQgxgI9FqMjehFWT
-	 B5UE/L9k5qlZvy9SnQ3+ZwAx/OL05PDWiMW36/aTMGAA7WXy5Bacyag+5psiPzavyHA==
+	bh=LWeLSWiO4qOIS/odalWyKz+afNZ2rdGOsDO3BS205co=;
+	b=eohNGhqmfF6bOSZ8u4yUEX4TOBbLqLuICslW+MtmBPIqxH0pJ2+qNBcnN4rhRDXxPpIf
+	 fNJVO4iaJv7lnhZSGXtBGTYaACA6Ou06ghSxEKTPE79DBy5/JuLyfh4QatbvClzqPVA0V
+	 vGOmB9NKQJ/qA5rPJBETBzg9trv+OEfQ3tVHdIXBfs+vXbuosyp0OtyaWrW1Lc3+QNYTy
+	 mjov9YhZeoc6OMd1U4CrDx7MmeSypg10B3OdR3wfoeGB1HWLXdXiEG0lagKmBuRnCa+hE
+	 FBj3o8cy3wlccx7OMA8lUKTQwHz17/nQ7T+rOftobw72m8Y5L/vitndS7Fruwtx5jLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jnv6S+Oy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2d6QK9W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF6B606A32C;
-	Fri,  4 Dec 2026 12:51:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3816F606A330;
+	Fri,  4 Dec 2026 12:51:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jnv6S+Oy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1914D1F000C2;
-	Fri,  4 Dec 2026 12:51:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2d6QK9W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7A41F00897;
+	Fri,  4 Dec 2026 12:51:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388680;
-	bh=Z9wV1TipLUsrIf875pglT/RYzwr5/xOxBBi6iKZLMXE=;
+	s=korg; t=1796388683;
+	bh=LWeLSWiO4qOIS/odalWyKz+afNZ2rdGOsDO3BS205co=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jnv6S+OyjsLbStTnFtEX2xjCNYel4VJBi7F0m+1RHqqVjbCna/yFAbfRzJl4r7BnY
-	 n2FL2LXF70Le5h982sdgeE9B9bjpVYM4OEZsO8Ay+ocnOCf6osXo3Zc1sNbkFqGGsU
-	 Vm8vUW+SXh2F84wEINMyPFsAOs3nFMTYBr+jVTrM=
+	b=H2d6QK9WUwrMiN537naDao2HaPp0O0ORQn2xciJQL7vbowNtskXIoSm/tpLsRiSTg
+	 /ZeE4mKYevZ7cbRvB+D0NOOXDVyNB8bPUsZ++/dAYikHeOXohS0oeew9++qn9mt2tE
+	 4aOPct94zkoDuZayABhznSWzumQeMI/3y143W9Dk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Phat Dinh <phatdt1116@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0672/1059] perf/core: Do not resurrect cpuctx->cgrp after last cgroup event exit
-Date: Fri,  4 Dec 2026 19:03:23 +0900
-Message-ID: <20261204100701.429274204@linuxfoundation.org>
+Subject: [PATCH 6.1 0673/1059] Bluetooth: L2CAP: Only accept LE responses to outstanding requests
+Date: Fri,  4 Dec 2026 19:03:24 +0900
+Message-ID: <20261204100701.453968283@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,108 +68,207 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Phat Dinh <phatdt1116@gmail.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-[ Upstream commit 59f1398140869432c7171b9a2a279ca315467c4e ]
+[ Upstream commit f50b32aa233d4687af2d241ddcb572da969e8989 ]
 
-perf_cgroup_switch() relies on:
+The LE and ECRED response handlers match channels by identifier without
+checking whether they sent the request. An incoming channel stores the
+identifier chosen by the peer, so an unsolicited response can bypass
+deferred setup, delete an established channel, or leave an unaccepted
+socket and channel allocated after l2cap_chan_del().
 
-    /*
-     * cpuctx->cgrp is set when the first cgroup event enabled,
-     * and is cleared when the last cgroup event disabled.
-     */
+Extend the BR/EDR lookup from commit a518b9a9ef6e ("Bluetooth: L2CAP:
+Only accept connection responses to outstanding requests") to LE.
+Require the matching connect-request flag and add a reconfigure-request
+flag. Check reconfigure identifiers under the channel lock, since
+BT_RCVMTU can replace a request without the connection lock. Match all
+members of a rejected ECRED request, which share one identifier.
 
-It computes the next task's cgroup, schedules out the CPU context and
-then assigns cpuctx->cgrp unconditionally:
+A reconfigure request can outlive close(). Complete it even in
+BT_DISCONN, and call the close callback after deletion to release an
+orphaned socket. Otherwise deletion cancels the timer and removes the
+channel before the disconnect response or the channel timeout can close
+it.
 
-    ctx_sched_out(&cpuctx->ctx, NULL, EVENT_ALL|EVENT_CGROUP);
-    /*
-     * must not be done before ctxswout due
-     * to update_cgrp_time_from_cpuctx() in
-     * ctx_sched_out()
-     */
-    cpuctx->cgrp = cgrp;
+AI assistance was used.
 
-However, ctx_sched_out() can disable events itself. If a cgroup event
-has a pending disable from perf_event_disable_inatomic() (e.g. its
-PERF_EVENT_IOC_REFRESH limit ran out) that the irq_work has not
-handled yet, event_sched_out() consumes it inline:
-
-    if (event->pending_disable) {
-        event->pending_disable = 0;
-        perf_cgroup_event_disable(event, ctx);
-        state = PERF_EVENT_STATE_OFF;
-    }
-
-If that was the last cgroup event, perf_cgroup_event_disable() clears
-cpuctx->cgrp:
-
-    if (--ctx->nr_cgroups)
-        return;
-
-    cpuctx->cgrp = NULL;
-
-and perf_cgroup_switch() then sets it again. cpuctx->cgrp is left
-non-NULL with ctx.nr_cgroups == 0, so the NULL check in
-perf_cgroup_switch() no longer catches it and the next switch trips:
-
-    WARN_ON_ONCE(cpuctx->ctx.nr_cgroups == 0);
-
-cpuctx->cgrp does not hold a reference on the cgroup. Once that cgroup
-is removed, the next ctx_sched_in() dereferences the stale pointer:
-
-  BUG: KASAN: slab-use-after-free in ctx_sched_in+0xb1f/0xfa0
-  Read of size 8 at addr ffff8881008972d0 by task swapper/3/0
-
-  Tainted: [W]=WARN
-  Call Trace:
-   <IRQ>
-   ctx_sched_in+0xb1f/0xfa0
-   perf_event_sched_in+0x1a/0x70
-   ctx_resched+0x32b/0xac0
-   __perf_install_in_context+0x475/0xab0
-   remote_function+0x105/0x200
-   __flush_smp_call_function_queue+0x179/0x8d0
-   __sysvec_call_function_single+0x1b/0x1c0
-   sysvec_call_function_single+0x66/0x80
-   </IRQ>
-   <TASK>
-   asm_sysvec_call_function_single+0x1a/0x20
-
-Only assign cpuctx->cgrp when cgroup events remain after the context
-has been scheduled out, so that it stays NULL as the invariant
-requires.
-
-Fixes: e19cd0b6fa59 ("perf/core: Always set cpuctx cgrp when enable cgroup event")
-Signed-off-by: Phat Dinh <phatdt1116@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261106101642.494674-1-phatdt1116@gmail.com
-[ sashal: Adjusted context for the older scheduler call cpu_ctx_sched_out(cpuctx, EVENT_ALL) and indented the guarded cpuctx->cgrp assignment one extra level to match this tree's loop. ]
+Fixes: f1496dee9cbd ("Bluetooth: Add initial code for LE L2CAP Connect Request")
+Fixes: 71fb419724fa ("Bluetooth: Fix handling of L2CAP Command Reject over LE")
+Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
+Cc: <stable@vger.kernel.org> # 5.7.x: a518b9a9ef6e: Bluetooth: L2CAP: Only accept connection responses to outstanding requests
+Cc: <stable@vger.kernel.org> # 5.7.x
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: adapted to older code: dropped __must_hold/lockdep annotations, kept explicit chan lock/hold handling, and used a stack pdu struct with sizeof(pdu) in the ecred reconfigure request. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ include/net/bluetooth/l2cap.h |  1 +
+ net/bluetooth/l2cap_core.c    | 78 +++++++++++++++++------------------
+ 2 files changed, 40 insertions(+), 39 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index ca5009e11b022..135cddab253ec 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -857,8 +857,13 @@ static void perf_cgroup_switch(struct task_struct *task)
- 		 * must not be done before ctxswout due
- 		 * to update_cgrp_time_from_cpuctx() in
- 		 * ctx_sched_out()
-+		 *
-+		 * ctx_sched_out() can consume a pending disable and drop the last cgroup
-+		 * event, which clear the cpuctx->cgrp. Cgroup tracking follow active cgroup
-+		 * event, so do not resurrect it
- 		 */
--		cpuctx->cgrp = cgrp;
-+		if (cpuctx->ctx.nr_cgroups)
-+			cpuctx->cgrp = cgrp;
- 		/*
- 		 * set cgrp before ctxsw in to allow
- 		 * perf_cgroup_set_timestamp() in ctx_sched_in()
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 9ba36d4a06cb7..b6a366b1af776 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -746,6 +746,7 @@ enum {
+ 	FLAG_DEFER_SETUP,
+ 	FLAG_LE_CONN_REQ_SENT,
+ 	FLAG_ECRED_CONN_REQ_SENT,
++	FLAG_ECRED_RECONF_REQ_SENT,
+ 	FLAG_PENDING_SECURITY,
+ 	FLAG_HOLD_HCI_CONN,
+ 	FLAG_DEL,
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index a9cfdae8ca935..1d5365b14ec3c 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -149,23 +149,12 @@ static struct l2cap_chan *l2cap_get_chan_by_dcid(struct l2cap_conn *conn,
+ 	return c;
+ }
+ 
+-static struct l2cap_chan *__l2cap_get_chan_by_ident(struct l2cap_conn *conn,
+-						    u8 ident)
+-{
+-	struct l2cap_chan *c;
+-
+-	list_for_each_entry(c, &conn->chan_l, list) {
+-		if (c->ident == ident)
+-			return c;
+-	}
+-	return NULL;
+-}
+-
+ /* Our connection request has been sent and is still outstanding */
+ static bool l2cap_chan_connect_pending(struct l2cap_chan *chan)
+ {
+ 	return chan->state == BT_CONNECT &&
+-	       test_bit(CONF_CONNECT_PEND, &chan->conf_state);
++	       (test_bit(CONF_CONNECT_PEND, &chan->conf_state) ||
++		test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags));
+ }
+ 
+ /* Other channels may hold the same ident for a response they still have
+@@ -177,7 +166,7 @@ static struct l2cap_chan *__l2cap_get_connect_chan_by_ident(struct l2cap_conn *c
+ 	struct l2cap_chan *c;
+ 
+ 	list_for_each_entry(c, &conn->chan_l, list) {
+-		if (c->ident == ident && l2cap_chan_connect_pending(c))
++		if (l2cap_chan_connect_pending(c) && c->ident == ident)
+ 			return c;
+ 	}
+ 	return NULL;
+@@ -4879,7 +4868,7 @@ static int l2cap_le_connect_rsp(struct l2cap_conn *conn,
+ 	BT_DBG("dcid 0x%4.4x mtu %u mps %u credits %u result 0x%2.2x",
+ 	       dcid, mtu, mps, credits, result);
+ 
+-	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
++	chan = __l2cap_get_connect_chan_by_ident(conn, cmd->ident);
+ 	if (!chan)
+ 		return -EBADSLT;
+ 
+@@ -5422,9 +5411,10 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
+ 		struct l2cap_chan *orig;
+ 		u16 dcid;
+ 
+-		if (chan->ident != cmd->ident ||
++		if (chan->state != BT_CONNECT ||
+ 		    chan->mode != L2CAP_MODE_EXT_FLOWCTL ||
+-		    chan->state == BT_CONNECTED)
++		    !test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags) ||
++		    chan->ident != cmd->ident)
+ 			continue;
+ 
+ 		l2cap_chan_hold(chan);
+@@ -5639,23 +5629,24 @@ static inline int l2cap_ecred_reconf_rsp(struct l2cap_conn *conn,
+ 
+ 	BT_DBG("result 0x%4.4x", result);
+ 
+-	if (!result) {
+-		list_for_each_entry(chan, &conn->chan_l, list) {
+-			if (chan->ident == cmd->ident)
+-				chan->ident = 0;
+-		}
+-		return 0;
+-	}
+-
+ 	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
+-		if (chan->ident != cmd->ident)
++		/* Reconfiguration updates ident with only chan->lock held. */
++		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
+ 			continue;
+ 
+ 		if (!l2cap_chan_hold_unless_zero(chan))
+ 			continue;
+ 		l2cap_chan_lock(chan);
+ 
+-		l2cap_chan_del(chan, ECONNRESET);
++		if (chan->ident == cmd->ident &&
++		    test_and_clear_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags)) {
++			if (result) {
++				l2cap_chan_del(chan, ECONNRESET);
++				chan->ops->close(chan);
++			} else {
++				chan->ident = 0;
++			}
++		}
+ 
+ 		l2cap_chan_unlock(chan);
+ 		l2cap_chan_put(chan);
+@@ -5669,25 +5660,33 @@ static inline int l2cap_le_command_rej(struct l2cap_conn *conn,
+ 				       u8 *data)
+ {
+ 	struct l2cap_cmd_rej_unk *rej = (struct l2cap_cmd_rej_unk *) data;
+-	struct l2cap_chan *chan;
++	struct l2cap_chan *chan, *tmp;
+ 
+ 	if (cmd_len < sizeof(*rej))
+ 		return -EPROTO;
+ 
+-	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
+-	if (!chan)
+-		goto done;
++	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
++		/* Reconfiguration updates ident with only chan->lock held. */
++		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
++			continue;
+ 
+-	chan = l2cap_chan_hold_unless_zero(chan);
+-	if (!chan)
+-		goto done;
++		if (!l2cap_chan_hold_unless_zero(chan))
++			continue;
+ 
+-	l2cap_chan_lock(chan);
+-	l2cap_chan_del(chan, ECONNREFUSED);
+-	l2cap_chan_unlock(chan);
+-	l2cap_chan_put(chan);
++		l2cap_chan_lock(chan);
++		if (chan->ident == cmd->ident &&
++		    ((chan->state == BT_CONNECT &&
++		      (test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags) ||
++		       test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags))) ||
++		     test_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags))) {
++			l2cap_chan_del(chan, ECONNREFUSED);
++			chan->ops->close(chan);
++		}
++
++		l2cap_chan_unlock(chan);
++		l2cap_chan_put(chan);
++	}
+ 
+-done:
+ 	return 0;
+ }
+ 
+@@ -7527,6 +7526,7 @@ static void l2cap_ecred_reconfigure(struct l2cap_chan *chan)
+ 	pdu.scid    = cpu_to_le16(chan->scid);
+ 
+ 	chan->ident = l2cap_get_ident(conn);
++	set_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags);
+ 
+ 	l2cap_send_cmd(conn, chan->ident, L2CAP_ECRED_RECONF_REQ,
+ 		       sizeof(pdu), &pdu);
 -- 
 2.53.0
 
