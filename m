@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385758;
-	b=ZJ+Tbi9AywRiGuSnZcNiy/+KrrLqyliwMRtS85ZKtfsTgokn57N7iRKYMwINVx3CMgQ1
-	 1yU+ccDleZIuPkgjAshZ0LxP17WLORNRQ/fVHHjqVueNt02x9yi09LFM3Rbt5ZailfQYF
-	 ppxwfR3hzlitFDTCTyzzEYX8rnEsToC7xSzIiuYYxVDBDVF+5Bo8aEJHYkDT2YPsnTGCF
-	 Uj3j/zSepx2zw3N81r8yU6vx6UFq3IDQyZnlrcMBxxXCVfdNYs6q6abqQKm7y4GYe0j/O
-	 Beq6EYmczfim8nlVNHIZ1hjwrOm6kltvlA9FYf5TiR+3LyJVhMzhPnVleBUrGJmuEXg==
+	t=1796385760;
+	b=BmqxLYauEcHxAhaDEz8iSZxfe9+0X4cALIl4l5yNGtYYZ+SQvCQ+OifdszOVYpX8aS9L
+	 zb+alTwzskjf60pODPEYZTqDRlIWtQ5BLZHv7ziq1hLRMDB+DMW40Udo3in8eu3ay7Xzq
+	 Qr4705cJ3PFKAnuOBEM0/2Ms9ihoelTpExymALgfRavEDp6mbGclb7aD2SpWosTgBmgFr
+	 LJl5Y91Z/aOY0ZIwqZrXwhLhWUQiDlXou1+SNVjxHnviQyrsyFzMidpJQpazb1AO5XxvJ
+	 hqOlmEA4kbHjeRNOuLsDEfTHrKETcJQOV/uwdQ8vRiDISZctK4FnWBcgu8hGb0CZjrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8ARGOUDXejr2g+rQb23cVsie1weUlQwYVPwffbihsNs=;
-	b=cfY/6iniVBuRZPUZx5TQ4VX3rguKu46tYXJ5VNP9vcVO5D9JTdEuHeycOunlJhdny6au
-	 6QEvF09Pd9X5GnhUUKGzV0T/Q/qsqe5K97zlOr9m+hcN+NRV4zkfj7OSnMeefkd67bp0j
-	 Xmy1WxQOtxOjWsPSQ/973eh1J1hm3nNcJonPTzbZCYMWbpAWuYEipE9Je35Lwbpy2nToO
-	 90xLv0ntEkNl+HyyxnBsIhViD2pDytfJxlu78yJKlCTx3f7700LJbWo0kCgLmgbaCBZxd
-	 l5O0UMOpi7UetJ/Vm8b4jUebROoihA1PACttd5WnO5GwqFzLRUPSkoFg0eFYYGCBi1g==
+	bh=OiwxCoRYCxmaYiSQVb5BjJAeOg+1t8+t2cuKr5VlEUk=;
+	b=dRMxgNdv/adwGDQK9q0DRZyiubfxHob010hx7KQhV0pOVXEGDAskHIn5QvVdAamjqdBZ
+	 Kzchgs5CknQbJnSOy6rJA05TgQVlUCHOQ7KqbWUUiP722yuNuUNDh3nQR5XLCWBbRVh5Q
+	 SAMX/NXFYKMFpOUZXB9Lp4IU6A4/AI3sfdwsSuosgsC91F9y+N4NRS7FmoNtQxYMViZ0M
+	 VRIisBgH4YAJc/yyvhWFoG9gRo34rBVvB7tajZT/O+lHIiz3XqfOARDS3Cnp7Oj5biy3t
+	 6EF/tIdz/zuG6kQbtI/sEb474wbcAFProt4BW8GPeAqYyXRk6e/NK9QPckRcFVpLnjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XSjz8r6M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="U/IVL3/Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E48606A322;
-	Fri,  4 Dec 2026 12:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BD0606A32C;
+	Fri,  4 Dec 2026 12:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XSjz8r6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91C751F000C2;
-	Fri,  4 Dec 2026 12:02:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U/IVL3/Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36F81F000CE;
+	Fri,  4 Dec 2026 12:02:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385758;
-	bh=8ARGOUDXejr2g+rQb23cVsie1weUlQwYVPwffbihsNs=;
+	s=korg; t=1796385760;
+	bh=OiwxCoRYCxmaYiSQVb5BjJAeOg+1t8+t2cuKr5VlEUk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XSjz8r6MmcWYyYlm8WigJhFhboCUKrElE0Fqy7fQbWL03NiURgw5c0gl/zuikjIxd
-	 YbjivaOAudbCRxPTonHHRQbXQixG4ahu54kxWr4DNK0hE3Bs/7deG+YCSMjmOgim5q
-	 O45hiYekTxEV/hDk1i0SIvZxq7nlpiRg9KKKcf/o=
+	b=U/IVL3/Q1qaqav99Y44e8x5wdJquGNgz8O41wIL0ZMtWrM9zklK/Ghyh6ScEO4YBo
+	 12t7imydEljY9DXyWXyGbbz7WHCUtWmP/k0ZpUvAUdp0CLE/R8ULaJnbq8oqSp6jHD
+	 329MDSNprlW3hmo7D0Y/VNk1xWO6ZIBbvOSxeTsY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	Jiale Yao <yaojiale02@163.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.6 0683/1167] iio: dac: mcp4725: Update the cached DAC value only on success
-Date: Fri,  4 Dec 2026 19:01:50 +0900
-Message-ID: <20261204100719.855315520@linuxfoundation.org>
+Subject: [PATCH 6.6 0684/1167] iio: gyro: bmg160: reject duplicate event disable
+Date: Fri,  4 Dec 2026 19:01:51 +0900
+Message-ID: <20261204100719.882594545@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,39 +67,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+From: Jiale Yao <yaojiale02@163.com>
 
-commit 098a4c37dc8815ea941866179220394e4d182c67 upstream.
+commit d0c8bd5d18a492d64d05482f4b1700e14df7ff84 upstream.
 
-mcp4725_write_raw() updates dac_value even if mcp4725_set_value() rejects
-the requested value or reports an I2C transfer error. After writing 1000,
-a rejected write of 4096 returns -EINVAL without an I2C transfer, but
-out_voltage0_raw reports 4096. A later powerdown exit sends 00 00 instead
-of the 03 e8 frame for the last successful value. The EEPROM store path
-uses the same cache.
+The IIO core does not filter duplicate writes to the event enable
+attribute. bmg160_write_event_config() already ignores repeated enable
+requests, but a repeated disable request still calls
+bmg160_set_power_state(data, false), dropping a runtime PM reference
+that was not acquired for this request. This can underflow the runtime
+PM usage count and trigger a "Runtime PM usage count underflow" warning.
 
-Return the setter error before updating dac_value. This keeps the last
-successful software value for readback, powerdown exit and EEPROM writes.
+Return early when the requested state already matches ev_enable_state.
 
-Fixes: cf35ad61aca2 ("iio: add mcp4725 I2C DAC driver")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Fixes: 22b46c45fb9b ("iio:gyro:bmg160 Gyro Sensor driver")
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/dac/mcp4725.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/iio/gyro/bmg160_core.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/iio/dac/mcp4725.c
-+++ b/drivers/iio/dac/mcp4725.c
-@@ -354,6 +354,8 @@ static int mcp4725_write_raw(struct iio_
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
- 		ret = mcp4725_set_value(indio_dev, val);
-+		if (ret)
-+			return ret;
- 		data->dac_value = val;
- 		break;
- 	default:
+--- a/drivers/iio/gyro/bmg160_core.c
++++ b/drivers/iio/gyro/bmg160_core.c
+@@ -766,7 +766,7 @@ static int bmg160_write_event_config(str
+ 	struct bmg160_data *data = iio_priv(indio_dev);
+ 	int ret;
+ 
+-	if (state && data->ev_enable_state)
++	if (state == data->ev_enable_state)
+ 		return 0;
+ 
+ 	mutex_lock(&data->mutex);
 
 
