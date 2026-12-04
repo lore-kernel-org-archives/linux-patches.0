@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379586;
-	b=cnq/XtlYeKFkzFs54ClxbZH+x0JfxjENjClEMznXfVSTF5pjFba+veycc4mEiYDX30yL
-	 ccYPueucbhPEUlopSrJbauALS+WvE6Rb0+t8DESvjjG7CZZw8ad/318d3BW9SoPcvRwoT
-	 L9IAq4DCgJ0aZycp/9rwa3u+fgQuUjbnTX9RJisxWRvVNGKoHz4kUiMeu06yEgNvtsQaa
-	 T2tqvBMB+XaYPrnHqxzRTw9OlSTETpxinW9VHltyD2tUjcCWJ5N6rU3n2/KwzVGSBCbLm
-	 ItFj6Ycs0dzmqnYLauvUotpDGkQ9Uzhw9BDjzGnTXOZbcs4vKqD7XsR6T5f0SYcwxMw==
+	t=1796379588;
+	b=mRrZajIrrDabQMJ9NYAigw471JhLj038j+HepY0sD4Bo1Q4QlZE7mDyqx/Lck8WrYvc2
+	 FBJfQaWbPLPYHvpE7TwTvTqAHUCpNHX4L/WbyjUdvKQ9JjY2pDnWj1OpKqhT+AHYmduSy
+	 DPWqvFP9dhVrGEREl1w7IXDqjQYne1RTimS7XKM9OoN6CTY5UUL219yurjFV+BJd9gIFE
+	 Zh+6aQenZ3VEzyVCXt8XaFsTyppGpvNQVI4OKwPi3UCZzc5Gx+FzozXrpMiMYEFkeaXs7
+	 kATVZeU7PPqqO3Lp8dFYnBfWVaQSMzUtdnM5S1kf3E/hutfLdlQ41aH2wiPC6iNgUtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379588;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WHNzwXTORl25RffVZTJpJDrd6Csi1jSw+Vy88H5wtaU=;
-	b=g5mnnwDqfO8xR1HGFuLyY0NzBRhhDvo2vd1+9diFR28XWh6dbJ/YemZ0QN8h98y9lADJ
-	 A7UZVDwn82R9IdALTUwbet+aNAJGcrcD56Yin/XvAVgS/Hvrey4ldHPl5Id8M9HfD3DyR
-	 HzmhygutAPB12/tfzd0KA52pIltLR/CKhU+jwHix98ykU/v9RlF/PyNw87WlOWebbOzUa
-	 xHzDT9Ny77FUR9OJcIaEW4pIjYpM7/gCxnovn+rUvI9OWDXlxWindW0XKkNPdVw7QUB2T
-	 6pl8ZkNW05Kmldxe4tcjDWKgYTEy75ppSR9w8bdWzNnTb/6hg7eWyoZ6+n2A1hHY24g==
+	bh=Gmg+Bl23GzWF1lC6kJM3TgHmnSmXLECCk94ba3fh1wo=;
+	b=dqmrLm6yN0+OF0Z+MYuL/3sah1ZodF3OXq1GHWeq4pfUsG41VBB0xqK1Uiqu2LX1kgzd
+	 gq7CAechPNyC4ax/dt9ITu/PUX5XgmOEXYC3wOdU+uCpEPwhclQpCwhq8Dj3FOED70jPG
+	 tUxYzqLKrqRJ2UhXbsKqMyB08TQEB0sqauYn5uio2bcBiUm0+Kqg1eYLujB913ywfB9Zx
+	 r2fwBMATt+dT/MHis41MfnecsW1EGIzl1pXpkbpmX6ZfyXRCNo2X1vAA0C5Njyn4XKr3k
+	 olu5BwUMWj2mnJISAMEhzEg//BCcUqWsXHmcINjUDbAFKcWwhs1LI/MIZ/WqIOPwsKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qiJPwkj3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jeEykj74;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47BC7606A330;
-	Fri,  4 Dec 2026 10:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C73D606A683;
+	Fri,  4 Dec 2026 10:19:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qiJPwkj3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56151F000CE;
-	Fri,  4 Dec 2026 10:19:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jeEykj74
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DDB1F00897;
+	Fri,  4 Dec 2026 10:19:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379586;
-	bh=WHNzwXTORl25RffVZTJpJDrd6Csi1jSw+Vy88H5wtaU=;
+	s=korg; t=1796379588;
+	bh=Gmg+Bl23GzWF1lC6kJM3TgHmnSmXLECCk94ba3fh1wo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qiJPwkj3Ro91Ef/7CGbH7qwzIbZM/BAQUFxqKPZUak/IhuEtKf8SW6Hv0MS/HlEjw
-	 GikPdwaZf/4Ki0rIU6Fp9IQUiNXm8M9NCfLYG1Glqt2MwvUoAEIgwPEBc2zLnutt15
-	 Q+IQJn1Nq5Mc7xHTL+GMPd7bmgyMH6NzioQMkZrg=
+	b=jeEykj74huQAxgi6z6Qlf/KfjKskRxuxloBIkfAAMZtOVrQ8c3aLMvzCUYC3gCvsl
+	 XTR3W0jCd06N/NDx6DTnK5XX2M1yvZVirABhoBb4doNrSdoKtHdKnr3rsFzgTd0GLH
+	 8u1qYB4YT+DE+a9xhJgerY4Oar7F0qjH2gHleDxs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Chris Mason <clm@meta.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <chuck.lever@oracle.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0011/1059] Revert "SUNRPC: Convert unwrap_priv_data() to use xdr_stream"
-Date: Fri,  4 Dec 2026 18:52:22 +0900
-Message-ID: <20261204100644.304898141@linuxfoundation.org>
+Subject: [PATCH 6.1 0012/1059] SUNRPC: svcauth_gss: enforce krb5 token minimum length
+Date: Fri,  4 Dec 2026 18:52:23 +0900
+Message-ID: <20261204100644.332668457@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,147 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-This reverts commit 82cf21374fb7ee55b37be9afb6704ba0eeffb236.
+From: Chris Mason <clm@meta.com>
 
+[ Upstream commit a919c5c88769cf8fb3ec071e6078d830bf512489 ]
+
+svcauth_gss_unwrap_priv() validates only an upper bound on the
+wire-supplied opaque length before handing the buffer to
+gss_unwrap():
+
+    if (len > xdr_stream_remaining(xdr))
+            goto unwrap_failed;
+    offset = xdr_stream_pos(xdr);
+    ...
+    maj_stat = gss_unwrap(ctx, offset, offset + len, buf);
+
+The wire value `len` flows unchanged as the upper bound into the
+krb5 unwrap path, so a len in [0, 16] passes this check and is
+handed to gss_unwrap(). For a krb5 v2 context that lands in
+gss_krb5_unwrap_v2(), which reads the 16-byte RFC 4121 token
+header fields at ptr+4 and ptr+6 and then calls rotate_left()
+before any integrity check. With a sub-header length the header
+reads run past the token, and _rotate_left()'s `shift %= buf->len`
+path can divide by zero when buf->len has been driven to zero by
+the truncated token. A header-only token (len == 16) is equally
+invalid: with a non-zero RRC field and the opaque blob ending at
+the XDR buffer boundary, rotate_left() builds a zero-length
+subbuffer, reaching the same division.
+
+Reject the token at the server entry point before it reaches the
+krb5 unwrap core. A valid sealed RFC 4121 token must contain
+the 16-byte header plus at least some encrypted payload.
+
+Fix by adding a minimum-length check immediately after the
+existing upper-bound check:
+
+    if (len <= GSS_KRB5_TOK_HDR_LEN)
+            goto unwrap_failed;
+
+Fixes: 7c9fdcfb1b64 ("[PATCH] knfsd: svcrpc: gss: server-side implementation of rpcsec_gss privacy")
+Cc: stable@vger.kernel.org
+Assisted-by: kres (claude-opus-4-7)
+Signed-off-by: Chris Mason <clm@meta.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Link: https://patch.msgid.link/20260524010213.557424-2-cel@kernel.org
+Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
+[ sashal: Kept the older pre-xdr_stream code and inserted the two-line len <= GSS_KRB5_TOK_HDR_LEN check after the existing len > remaining_len check, since upstream's xdr_stream context lines don't exist. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/sunrpc/xdr.h        |  1 +
- net/sunrpc/auth_gss/svcauth_gss.c | 64 +++++++++++++++++++++----------
- net/sunrpc/xdr.c                  |  7 ++++
- 3 files changed, 51 insertions(+), 21 deletions(-)
+ net/sunrpc/auth_gss/svcauth_gss.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/linux/sunrpc/xdr.h b/include/linux/sunrpc/xdr.h
-index f7e2850c8638f..f84e2a1358e17 100644
---- a/include/linux/sunrpc/xdr.h
-+++ b/include/linux/sunrpc/xdr.h
-@@ -188,6 +188,7 @@ xdr_adjust_iovec(struct kvec *iov, __be32 *p)
- /*
-  * XDR buffer helper functions
-  */
-+extern void xdr_shift_buf(struct xdr_buf *, size_t);
- extern void xdr_buf_from_iov(const struct kvec *, struct xdr_buf *);
- extern int xdr_buf_subsegment(const struct xdr_buf *, struct xdr_buf *, unsigned int, unsigned int);
- extern void xdr_buf_trim(struct xdr_buf *, unsigned int);
 diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svcauth_gss.c
-index 3d417548dc508..64fba16d8afc1 100644
+index 64fba16d8afc1..cc92e28c1a27d 100644
 --- a/net/sunrpc/auth_gss/svcauth_gss.c
 +++ b/net/sunrpc/auth_gss/svcauth_gss.c
-@@ -978,6 +978,17 @@ total_buf_len(struct xdr_buf *buf)
- 	return buf->head[0].iov_len + buf->page_len + buf->tail[0].iov_len;
- }
- 
-+static void
-+fix_priv_head(struct xdr_buf *buf, int pad)
-+{
-+	if (buf->page_len == 0) {
-+		/* We need to adjust head and buf->len in tandem in this
-+		 * case to make svc_defer() work--it finds the original
-+		 * buffer start using buf->len - buf->head[0].iov_len. */
-+		buf->head[0].iov_len -= pad;
-+	}
-+}
-+
- /*
-  * RFC 2203, Section 5.3.2.3
-  *
-@@ -990,37 +1001,49 @@ total_buf_len(struct xdr_buf *buf)
-  *		proc_req_arg_t arg;
-  *	};
-  */
--static noinline_for_stack int
--svcauth_gss_unwrap_priv(struct svc_rqst *rqstp, u32 seq, struct gss_ctx *ctx)
-+static int
-+svcauth_gss_unwrap_priv(struct svc_rqst *rqstp, struct xdr_buf *buf, u32 seq,
-+			struct gss_ctx *ctx)
- {
--	struct xdr_stream *xdr = &rqstp->rq_arg_stream;
--	u32 len, maj_stat, seq_num, offset;
--	struct xdr_buf *buf = xdr->buf;
--	unsigned int saved_len;
-+	u32 len, seq_num, maj_stat;
-+	int pad, remaining_len, offset;
- 
- 	clear_bit(RQ_SPLICE_OK, &rqstp->rq_flags);
- 
--	if (xdr_stream_decode_u32(xdr, &len) < 0)
--		goto unwrap_failed;
-+	len = svc_getnl(&buf->head[0]);
- 	if (rqstp->rq_deferred) {
- 		/* Already decrypted last time through! The sequence number
- 		 * check at out_seq is unnecessary but harmless: */
- 		goto out_seq;
- 	}
--	if (len > xdr_stream_remaining(xdr))
-+	/* buf->len is the number of bytes from the original start of the
-+	 * request to the end, where head[0].iov_len is just the bytes
-+	 * not yet read from the head, so these two values are different: */
-+	remaining_len = total_buf_len(buf);
-+	if (len > remaining_len)
+@@ -1022,6 +1022,8 @@ svcauth_gss_unwrap_priv(struct svc_rqst *rqstp, struct xdr_buf *buf, u32 seq,
+ 	remaining_len = total_buf_len(buf);
+ 	if (len > remaining_len)
  		goto unwrap_failed;
--	offset = xdr_stream_pos(xdr);
--
--	saved_len = buf->len;
--	maj_stat = gss_unwrap(ctx, offset, offset + len, buf);
-+	pad = remaining_len - len;
-+	buf->len -= pad;
-+	fix_priv_head(buf, pad);
-+
-+	maj_stat = gss_unwrap(ctx, 0, len, buf);
-+	pad = len - buf->len;
-+	/* The upper layers assume the buffer is aligned on 4-byte boundaries.
-+	 * In the krb5p case, at least, the data ends up offset, so we need to
-+	 * move it around. */
-+	/* XXX: This is very inefficient.  It would be better to either do
-+	 * this while we encrypt, or maybe in the receive code, if we can peak
-+	 * ahead and work out the service and mechanism there. */
-+	offset = xdr_pad_size(buf->head[0].iov_len);
-+	if (offset) {
-+		buf->buflen = RPCSVC_MAXPAYLOAD;
-+		xdr_shift_buf(buf, offset);
-+		fix_priv_head(buf, pad);
-+	}
- 	if (maj_stat != GSS_S_COMPLETE)
- 		goto bad_unwrap;
--	xdr->nwords -= XDR_QUADLEN(saved_len - buf->len);
--
- out_seq:
--	/* gss_unwrap() decrypted the sequence number. */
--	if (xdr_stream_decode_u32(xdr, &seq_num) < 0)
--		goto unwrap_failed;
-+	seq_num = svc_getnl(&buf->head[0]);
- 	if (seq_num != seq)
- 		goto bad_seqno;
- 	return 0;
-@@ -1656,9 +1679,8 @@ svcauth_gss_accept(struct svc_rqst *rqstp)
- 			/* placeholders for length and seq. number: */
- 			svc_putnl(resv, 0);
- 			svc_putnl(resv, 0);
--			svcxdr_init_decode(rqstp);
--			if (svcauth_gss_unwrap_priv(rqstp, gc->gc_seq,
--						    rsci->mechctx))
-+			if (svcauth_gss_unwrap_priv(rqstp, &rqstp->rq_arg,
-+						    gc->gc_seq, rsci->mechctx))
- 				goto garbage_args;
- 			rqstp->rq_auth_slack = RPC_MAX_AUTH_SIZE * 2;
- 			break;
-diff --git a/net/sunrpc/xdr.c b/net/sunrpc/xdr.c
-index 7c4e966a6aad2..612b1a5572ebc 100644
---- a/net/sunrpc/xdr.c
-+++ b/net/sunrpc/xdr.c
-@@ -863,6 +863,13 @@ static unsigned int xdr_shrink_pagelen(struct xdr_buf *buf, unsigned int len)
- 	return shift;
- }
- 
-+void
-+xdr_shift_buf(struct xdr_buf *buf, size_t len)
-+{
-+	xdr_shrink_bufhead(buf, buf->head->iov_len - len);
-+}
-+EXPORT_SYMBOL_GPL(xdr_shift_buf);
-+
- /**
-  * xdr_stream_pos - Return the current offset from the start of the xdr_stream
-  * @xdr: pointer to struct xdr_stream
++	if (len <= GSS_KRB5_TOK_HDR_LEN)
++		goto unwrap_failed;
+ 	pad = remaining_len - len;
+ 	buf->len -= pad;
+ 	fix_priv_head(buf, pad);
 -- 
 2.53.0
 
