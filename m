@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388887;
-	b=dMbmTkoj+8R4FIqb+HF9wBtbTIb7dMnGXNPzYSMGSeilTd+YDd1RAGJTRZ6sa1S/EPjR
-	 EghRmHKOssSKjrl7OF270upwrZiv/xuZyU79gPTZG02rsUH6W1zWQq8ELsRxNzX84+oa4
-	 shYt3Kid0ha80zEHN6wohX1EvFZHPT2qjxFPlyeqYup6Wfrz6JhMXZDcUyXBMMLtEiIqe
-	 IwIhbxv1ZTUwzj2pPBK9OlqFpQMCx304LGD4BF7pnIkwARbkka1Ye+7+XkOO+GryL20ZR
-	 GzdqGklkOuESdUY2rAsE4TfggGZDTmiNTOPtTeWH9OhcwFEuk3Zu5roFu25K1NzGzJw==
+	t=1796388890;
+	b=OQlMNoDQvGtI7mL7Llv7TtBpfpMb3tyB0O1IO7BwVMWl0nv0r/if3KVvbSgRykDzxJlo
+	 LLymYKelrJhA9r9C3XffmXB3A3RLFY5CiLx+Q+fPHAbC6dpXS6DE/oErK1HEZqW3BEU2u
+	 1/xZ93+Mf3VXajWg8+/gFRqVNSEn4JgnccEVT9GkQkXDAtyP9SaKHtP0ROJcT5dvgkjjA
+	 wWsoABqz52xUA3Pvv9lwpTOqNN0L91SIbU6/hIS4gkzlN20m0PATekTxplzfy+Rqcf5On
+	 93AgehRQqs4AxiIzHB6wF482TGNEvLIV0RDO82I9TDbH4TmGkr5ZWyGFCPFbasqcHHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xosWX5CLqUVmiKxigl8RpMOWgk/VBgwuwxvrG+EsqEQ=;
-	b=EGgX0rSSerOf0QBLc5oOquJTmACDLkuj8OWP/e3fWK1ReJkx+U2YeiytQe6zuJYbEPkS
-	 Eexh3NYfX994qpBNGOMHST9ZGdkek7zZvqfAoanWRqkZbDN0hUFvUNX3sS5hFqbYKAIMJ
-	 0hLv4PY3M5NVkPrsoZQI0WNTzxoZJIjm60QsgvLuLnF0zMPD/EaNo2Oio5hFNoX9Er6c+
-	 mKXVJPHpzlL1fR6/SZuy80PP58VzDs+BKBWMh2GxfQWpLnZ6OvfAJeKlT2FHLs1JX5t+d
-	 n8NQFYIEj7mlshecaAe5a1e7HQWqCk746ZOPCGusfthGy8wwhSILBuJ1bpqO08BF+VA==
+	bh=qwu73DAIEVrNSG0jTXUW2+umUpQmzqv+RIe+xg7yQjc=;
+	b=r6WRs0FLyFiINz+2As83FwlqbVMmZiGo6IwoIhfMxHBPpg/mbxSPTWFjcCVXjJGX0WXs
+	 E1SPftnZdWttZ+E+s2m5aOb87eGqjvFPiLc/SIHyYrOrsdKEKDq6lVMrOMSFjML/RzCvo
+	 QeYhqhhToWnq+qQe0mdyKuMudwJaXFt2x0a0zayUUr3wVZAyBQiIdWdTe5GoYb2bwEAb1
+	 HrOHcP54eOa6n4EsaK3/vvqHqF/Smdzln2VWjTpXZ8jq9G5vqKUj2qOJjPTw0mwn9cn8k
+	 gjHTzaVCD90RGT9jRN4s9pdhyZ5E5IL0aH57eOfQ8hK1+hhqSlxIoE1SsrzWT/b7mZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqUj+2nv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bqYFB2On;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99991606A330;
-	Fri,  4 Dec 2026 12:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B770606A33B;
+	Fri,  4 Dec 2026 12:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqUj+2nv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83EC1F0092C;
-	Fri,  4 Dec 2026 12:54:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bqYFB2On
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA2A1F0092C;
+	Fri,  4 Dec 2026 12:54:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388887;
-	bh=xosWX5CLqUVmiKxigl8RpMOWgk/VBgwuwxvrG+EsqEQ=;
+	s=korg; t=1796388889;
+	bh=qwu73DAIEVrNSG0jTXUW2+umUpQmzqv+RIe+xg7yQjc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tqUj+2nvy1KjAxTjMtyvvrJ+Nn0UA47MhcZ/yi1BypzvL5MrXk42rb3AriUG/UkPc
-	 qUuqoNqc+ex9A3EciH3nfX/ldn6YxCUGXNwLf9FcYu6SJpGgv/RrtLxHZYRitQQ/2A
-	 jp+qt4WJglkamPJEjrQ8vDx4k+Eq6RfbJFNcp9KQ=
+	b=bqYFB2OnsKgoI6+jEqnnE7w7M6KMCiRpsGlatA5lSwg17gQDrvHnz3UhOw0MSr+SE
+	 kUWFXeasm6X1TMGEkvZv9FXkN9CUWsu76l6CZDfH6H37uv36BJGVbGgP5BsjYBw6/g
+	 lhnrqOohXFO60cUBYA5QsRvngQoRVWLfsFSGd+X4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
-	Ian Bridges <icb@fastmail.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0787/1059] ksmbd: sign the last response of a compound that ends early
-Date: Fri,  4 Dec 2026 19:05:18 +0900
-Message-ID: <20261204100704.417233837@linuxfoundation.org>
+Subject: [PATCH 6.1 0788/1059] phy: rockchip: snps-pcie3: Raise the SRAM init timeout
+Date: Fri,  4 Dec 2026 19:05:19 +0900
+Message-ID: <20261204100704.443510148@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,79 +70,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
 
-[ Upstream commit 3d322b98b56628ee69e4528a52cc1f445880fa17 ]
+[ Upstream commit 7c2a2268bd3ddf3b2c674ebb7557ae24c22309d7 ]
 
-is_chained_smb2_message() ends a compound early when the next command
-does not fit in the request, or its response would not fit in the
-response buffer. Since commit e2b76ab8b5c9 ("ksmbd: add support for
-read compound"), __handle_ksmbd_work() then signs ksmbd_resp_buf_curr(),
-which is_chained_smb2_message() only moves to the response of the
-command just processed when it chains to the next command or reaches
-the last one. On an early end it returns without moving it, so for a
-command after the first, the previous command's response was signed
-again, over the iovecs of both responses, and the response of this
-command was left unsigned. Neither signature verifies at the client.
+The SRAM initialization of the PCIe3 PHY may take longer than the 500us
+currently allowed, especially on a slow power-up such as at low
+temperature. In that case the driver reports
 
-Handle an early end as the end of the compound: pad the response to 8
-bytes and make it the current one. smb2_allocate_rsp_buf() leaves room
-for that padding in the response buffer of a compound.
+  lock failed 0x..., check input refclk and power supply
 
-Only a compound whose NextCommand points past the end of the message,
-or whose responses fill the response buffer, takes this path. Sashiko
-pointed it out in its review of an unrelated series.
+even though the input refclk and power supply are fine.
 
-An AI assistant was used to draft the patch and as an independent
-reviewer.
+Raise the timeout to 20ms and use a named constant for it, applied to
+both the RK3568 and RK3588 paths.
 
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+A non-zero sleep interval (1ms) is passed to the polling helpers so the
+CPU is yielded between reads. With sleep_us == 0 the helpers tight-loop,
+which would otherwise burn the CPU during the now much longer wait.
+
+Fixes: 2e9bffc4f713 ("phy: rockchip: Support PCIe v3")
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+Link: https://patch.msgid.link/20261102005129.3745527-1-shawn.lin@rock-chips.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/phy/rockchip/phy-rockchip-snps-pcie3.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index f951c6047c16a..8501df4b0db54 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -468,22 +468,27 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
- 		    get_rfc1002_len(work->request_buf)) {
- 			pr_err("next command(%u) offset exceeds smb msg size\n",
- 			       next_cmd);
--			return false;
-+			goto last_rsp;
- 		}
- 
- 		if ((u64)get_rfc1002_len(work->response_buf) + MAX_CIFS_SMALL_BUFFER_SIZE >
- 		    work->response_sz) {
- 			pr_err("next response offset exceeds response buffer size\n");
--			return false;
-+			goto last_rsp;
- 		}
- 
- 		ksmbd_debug(SMB, "got SMB2 chained command\n");
- 		init_chained_smb2_rsp(work);
- 		return true;
--	} else if (work->next_smb2_rcv_hdr_off) {
-+	}
+diff --git a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+index c6aa6bc69e900..8c1da05de647e 100644
+--- a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
++++ b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+@@ -17,6 +17,9 @@
+ #include <linux/phy/phy.h>
+ #include <linux/regmap.h>
+ #include <linux/reset.h>
++#include <linux/units.h>
 +
-+last_rsp:
-+	if (work->next_smb2_rcv_hdr_off) {
- 		/*
--		 * This is last request in chained command,
--		 * align response to 8 byte
-+		 * This is the last response of a compound, also when the
-+		 * compound ends early because the next command does not fit.
-+		 * Align it to 8 bytes and make it the current response, which
-+		 * is the one the caller signs.
- 		 */
- 		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
- 		len = len - get_rfc1002_len(work->response_buf);
++#define RK_PCIE_SRAM_INIT_TIMEOUT_US		(20 * USEC_PER_MSEC)
+ 
+ /* Register for RK3568 */
+ #define GRF_PCIE30PHY_CON1			0x4
+@@ -119,7 +122,7 @@ static int rockchip_p3phy_rk3568_init(struct rockchip_p3phy_priv *priv)
+ 	ret = regmap_read_poll_timeout(priv->phy_grf,
+ 				       GRF_PCIE30PHY_STATUS0,
+ 				       reg, SRAM_INIT_DONE(reg),
+-				       0, 500);
++				       1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
+ 	if (ret)
+ 		dev_err(&priv->phy->dev, "%s: lock failed 0x%x, check input refclk and power supply\n",
+ 		       __func__, reg);
+@@ -166,11 +169,11 @@ static int rockchip_p3phy_rk3588_init(struct rockchip_p3phy_priv *priv)
+ 	ret = regmap_read_poll_timeout(priv->phy_grf,
+ 				       RK3588_PCIE3PHY_GRF_PHY0_STATUS1,
+ 				       reg, RK3588_SRAM_INIT_DONE(reg),
+-				       0, 500);
++				       1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
+ 	ret |= regmap_read_poll_timeout(priv->phy_grf,
+ 					RK3588_PCIE3PHY_GRF_PHY1_STATUS1,
+ 					reg, RK3588_SRAM_INIT_DONE(reg),
+-					0, 500);
++					1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
+ 	if (ret)
+ 		dev_err(&priv->phy->dev, "lock failed 0x%x, check input refclk and power supply\n",
+ 			reg);
 -- 
 2.53.0
 
