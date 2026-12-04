@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388051;
-	b=UFs9foWLCpfygdil+H9sziM4y4EdDHZ4fvHkoepO5I48IlgHFLSPtjLj7NtIs6u5XuKA
-	 oOq45Dg3QANUP8fHk78ZsY94YYPvtye0DR7mvz1jr+ruVSrIuqsjSqG1b1w11NnS8kVRh
-	 zHgw8jVhOSojMDNA9ibT4F/O83T7OXVezJ3wOsf/biJiWhL/EhIu6ffxPVkSKfcFjRWKv
-	 vPtQJVbSf414QRhuFd+BuJcQfCRX3XJjURd0NF1EnUqReaC3rZvTFnlS6/bNNHjvywXpy
-	 n1StwqMUr01RMnqT02RLj4jZv7ypuhrJpSxZYSBzE1Kp43INEbLQwTWp4duEFTMP/kA==
+	t=1796388054;
+	b=eMkL7grtQXtxCz2D3cKEe+40bP9calDYUMf0AYGoqT6udh9LbNSxlqqsd9++60aSzAda
+	 S1RDCxenvXiNaMJFlRj+iQ1GYqwulfs9JJQ4hANjyiSIZUKnyE/DpaO8yhyTHtuPCDKye
+	 9DcACsd9+7R3sXzjwN9q865nMxsstlh5mJ/uwa/WBJW0vnohk+yp8hB8j2y8H6Juh/ELk
+	 WozOwgYlSlL3K4FT8V3RCK6VLXe3skYf1rDF8jN94LflfbZQjpMZdAesAXQo5JGTVG3zk
+	 0hZueRE1IVjwrFzRvd7vrs3jaafDq58e+KQmmKGNNoyXaFU58tErox1DkEoKoQBBK/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388054;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GYoIq2zde+c7ja2v8J4vKe1JY5kjQ13THkTKZ8he2Hg=;
-	b=JE642/5HD7AlidRwW6H09Oia/ucib/XCY1vaRovalVxPb2RvkdmvsJZB40jZbepXzyHA
-	 hH0v8xY4xpMkgqN5Ev6lvpLeh2Z6FmHveatdmSJ3FdUSO3fRYXMymM94+3PfM/3LssMbe
-	 XWGksBChoR6xITgqjabxgjzmPDAsyFVh2DZUFFVZGigqZKqu81xDGjcx88INrijyQ1mSK
-	 vKKPZnrqEo+HzlKOeBiaZ+DeCCBVGfTGpVIJ5zr/tF2VG2oeGmB0WeF1uHeAAcql+7NzO
-	 DzjnmwCrnspdQvRC7p4JNCnvS8EiMiLsAuzLxsep+GAV11Xh2qeKvAIwBMCEoaJTUIg==
+	bh=Qf1EbdcerlGavKKQhI18jqWOLtZ13SYURWqaZ/14Uyo=;
+	b=orr4OtAcbLRQoovNMvGvJxKn4bFHcSK1yykNUIa+CJcfef/7J0zX/IgY2/SjdckrSXlH
+	 UsD1vTAygW2n8EGddFKfo6EfGcRY90TM2AWOD5oPNUmNKeh3vMP7SU5D4OyF0q+KP8kNB
+	 0ZUqJDD3SGSIOrutzuT5COv9uZdGaGB1ZF3Pm7UjUbO0mbzinOtGzCdmgbkL0j6QtOT72
+	 jGkkYp+CEc47cpUzbr7JMePS6A/Wj21WZAmbSgzwRl1wXqQ2lNL/2uFOcdZO8ZxbnHYtZ
+	 S7ROMQiH+JpLDmdKZA1OSXB/CGuf4pS89AyjHWQgmONp4hI2zOWn6ZADsSUtvvpCHxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=utBRVaAD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5rHT0MR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D19C606A322;
-	Fri,  4 Dec 2026 12:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1092606A339;
+	Fri,  4 Dec 2026 12:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=utBRVaAD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326E51F00897;
-	Fri,  4 Dec 2026 12:40:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5rHT0MR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1049C1F00931;
+	Fri,  4 Dec 2026 12:40:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388050;
-	bh=GYoIq2zde+c7ja2v8J4vKe1JY5kjQ13THkTKZ8he2Hg=;
+	s=korg; t=1796388053;
+	bh=Qf1EbdcerlGavKKQhI18jqWOLtZ13SYURWqaZ/14Uyo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=utBRVaADwpLzbrk7Wg/xBFxPZyYFw/sFc7zgzkrPLFZPk9za78wxBJxn5jM/Oa8iw
-	 IiWUMxX1miqm7Hoq9rF2odlMa6xcqXH1k3NyZ0fU0xGeW0tpk/houGInJmU9nuOG1P
-	 azbEEK9RgLlZvKEqcNKfE23pKwIXz60Zfeu6Ybzc=
+	b=J5rHT0MRGi8qbZnssjsXkTFTSSsfMcZ7xnXkuT7wdfyfMdUTKs1gw8Xr/+zAo6vmm
+	 PZ00kIGrzBjTPNLJCQYm8nr7Wpxl/GYWt7rr8C+bkPZtC41TwNggf5kP4HIrjstXvk
+	 9faUiYNacFlgdWXZDJYUDwbuXPjd8xP2HLLWsvmM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0466/1059] RDMA/vmw_pvrdma: Pin QP and SRQ rings writable to match device DMA write access
-Date: Fri,  4 Dec 2026 18:59:57 +0900
-Message-ID: <20261204100656.334833189@linuxfoundation.org>
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 6.1 0467/1059] KEYS: Reject descriptions larger than KEY_MAX_DESC_SIZE
+Date: Fri,  4 Dec 2026 18:59:58 +0900
+Message-ID: <20261204100656.358081535@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,69 +68,163 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yishai Hadas <yishaih@nvidia.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit 89abac4b60b708037595255ea2614b6967c86ee5 ]
+commit 094c53d2994975e36d4cab7cf5d9f34c1b0f1916 upstream.
 
-pvrdma embeds a pvrdma_ring_state header directly inside the QP and SRQ
-ring buffers, and the hypervisor writes cons_head into that header.
-Pinning with access=0 does not force a private page copy (no
-FOLL_WRITE), so the hypervisor may write into a shared page.
+KEY_MAX_DESC_SIZE includes the trailing NULL character. Descriptions
+generated from payloads and in-kernel paths bypass the userspace limit.
 
-Pass IB_ACCESS_LOCAL_WRITE for all three rings. The SRQ ring_state is
-not currently used by the driver but is pinned writable for consistency.
+Reject descriptions at or above KEY_MAX_DESC_SIZE with -EINVAL at the
+following sites:
 
-Fixes: 29c8d9eba550 ("IB: Add vmw_pvrdma driver")
-Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
-Link: https://patch.msgid.link/20260915140933.40580-4-yishaih@nvidia.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: Replaced ib_umem_get_va() with ib_umem_get(), since the helper is missing here, and re-wrapped the arguments to match. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+- key_alloc(): before quota calculation
+- __key_create_or_update(): before key_set_index_key()
+- keyring_search(): before match_preparse
+- request_key_and_link(): before match_preparse
+- request_key_rcu(): before check_cached_key()
+
+Cc: stable@vger.kernel.org
+Fixes: f771fde82051 ("keys: Simplify key description management")
+Reviewed-by: David Howells <dhowells@redhat.com>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Link: https://lore.kernel.org/r/20261020174325.2229448-3-jarkko@kernel.org
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c  | 6 ++++--
- drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c | 3 ++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ include/linux/key.h         |    3 +++
+ security/keys/key.c         |   10 +++++++++-
+ security/keys/keyctl.c      |    2 --
+ security/keys/keyring.c     |    7 ++++++-
+ security/keys/request_key.c |   14 ++++++++++++--
+ 5 files changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c b/drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c
-index f83cd4a9d9923..7ba9669053040 100644
---- a/drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c
-+++ b/drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c
-@@ -270,7 +270,8 @@ int pvrdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *init_attr,
- 				/* set qp->sq.wqe_cnt, shift, buf_size.. */
- 				qp->rumem = ib_umem_get(ibqp->device,
- 							ucmd.rbuf_addr,
--							ucmd.rbuf_size, 0);
-+							ucmd.rbuf_size,
-+							IB_ACCESS_LOCAL_WRITE);
- 				if (IS_ERR(qp->rumem)) {
- 					ret = PTR_ERR(qp->rumem);
- 					goto err_qp;
-@@ -282,7 +283,8 @@ int pvrdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *init_attr,
- 			}
+--- a/include/linux/key.h
++++ b/include/linux/key.h
+@@ -37,6 +37,9 @@ struct net;
  
- 			qp->sumem = ib_umem_get(ibqp->device, ucmd.sbuf_addr,
--						ucmd.sbuf_size, 0);
-+						ucmd.sbuf_size,
-+						IB_ACCESS_LOCAL_WRITE);
- 			if (IS_ERR(qp->sumem)) {
- 				if (!is_srq)
- 					ib_umem_release(qp->rumem);
-diff --git a/drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c b/drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c
-index bdc2703532c6c..99748f0f296dd 100644
---- a/drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c
-+++ b/drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c
-@@ -146,7 +146,8 @@ int pvrdma_create_srq(struct ib_srq *ibsrq, struct ib_srq_init_attr *init_attr,
- 		goto err_srq;
+ #undef KEY_DEBUGGING
+ 
++/* Maximum length of a key description, including the trailing NUL */
++#define KEY_MAX_DESC_SIZE 4096
++
+ #define KEY_POS_VIEW	0x01000000	/* possessor can view a key's attributes */
+ #define KEY_POS_READ	0x02000000	/* possessor can read key payload / view keyring */
+ #define KEY_POS_WRITE	0x04000000	/* possessor can update key payload / add link to keyring */
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -245,6 +245,8 @@ struct key *key_alloc(struct key_type *t
  	}
  
--	srq->umem = ib_umem_get(ibsrq->device, ucmd.buf_addr, ucmd.buf_size, 0);
-+	srq->umem = ib_umem_get(ibsrq->device, ucmd.buf_addr, ucmd.buf_size,
-+				IB_ACCESS_LOCAL_WRITE);
- 	if (IS_ERR(srq->umem)) {
- 		ret = PTR_ERR(srq->umem);
- 		goto err_srq;
--- 
-2.53.0
-
+ 	desclen = strlen(desc);
++	if (desclen >= KEY_MAX_DESC_SIZE)
++		goto error;
+ 	quotalen = desclen + 1 + type->def_datalen;
+ 
+ 	/* get hold of the key tracking for this user */
+@@ -834,6 +836,7 @@ key_ref_t key_create_or_update(key_ref_t
+ 	key_ref_t key_ref;
+ 	int ret;
+ 	struct key_restriction *restrict_link = NULL;
++	size_t desclen;
+ 
+ 	/* look up the key type to see if it's one of the registered kernel
+ 	 * types */
+@@ -874,7 +877,12 @@ key_ref_t key_create_or_update(key_ref_t
+ 		if (!index_key.description)
+ 			goto error_free_prep;
+ 	}
+-	index_key.desc_len = strlen(index_key.description);
++	desclen = strlen(index_key.description);
++	if (desclen >= KEY_MAX_DESC_SIZE) {
++		key_ref = ERR_PTR(-EINVAL);
++		goto error_free_prep;
++	}
++	index_key.desc_len = desclen;
+ 	key_set_index_key(&index_key);
+ 
+ 	ret = __key_link_lock(keyring, &index_key);
+--- a/security/keys/keyctl.c
++++ b/security/keys/keyctl.c
+@@ -24,8 +24,6 @@
+ #include <keys/request_key_auth-type.h>
+ #include "internal.h"
+ 
+-#define KEY_MAX_DESC_SIZE 4096
+-
+ static const unsigned char keyrings_capabilities[2] = {
+ 	[0] = (KEYCTL_CAPS0_CAPABILITIES |
+ 	       (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)	? KEYCTL_CAPS0_PERSISTENT_KEYRINGS : 0) |
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -957,7 +957,6 @@ key_ref_t keyring_search(key_ref_t keyri
+ 	struct keyring_search_context ctx = {
+ 		.index_key.type		= type,
+ 		.index_key.description	= description,
+-		.index_key.desc_len	= strlen(description),
+ 		.cred			= current_cred(),
+ 		.match_data.cmp		= key_default_cmp,
+ 		.match_data.raw_data	= description,
+@@ -965,8 +964,14 @@ key_ref_t keyring_search(key_ref_t keyri
+ 		.flags			= KEYRING_SEARCH_DO_STATE_CHECK,
+ 	};
+ 	key_ref_t key;
++	size_t desclen;
+ 	int ret;
+ 
++	desclen = strlen(description);
++	if (desclen >= KEY_MAX_DESC_SIZE)
++		return ERR_PTR(-EINVAL);
++	ctx.index_key.desc_len = desclen;
++
+ 	if (recurse)
+ 		ctx.flags |= KEYRING_SEARCH_RECURSE;
+ 	if (type->match_preparse) {
+--- a/security/keys/request_key.c
++++ b/security/keys/request_key.c
+@@ -584,7 +584,6 @@ struct key *request_key_and_link(struct
+ 		.index_key.type		= type,
+ 		.index_key.domain_tag	= domain_tag,
+ 		.index_key.description	= description,
+-		.index_key.desc_len	= strlen(description),
+ 		.cred			= current_cred(),
+ 		.match_data.cmp		= key_default_cmp,
+ 		.match_data.raw_data	= description,
+@@ -595,8 +594,14 @@ struct key *request_key_and_link(struct
+ 	};
+ 	struct key *key;
+ 	key_ref_t key_ref;
++	size_t desclen;
+ 	int ret;
+ 
++	desclen = strlen(description);
++	if (desclen >= KEY_MAX_DESC_SIZE)
++		return ERR_PTR(-EINVAL);
++	ctx.index_key.desc_len = desclen;
++
+ 	kenter("%s,%s,%p,%zu,%p,%p,%lx",
+ 	       ctx.index_key.type->name, ctx.index_key.description,
+ 	       callout_info, callout_len, aux, dest_keyring, flags);
+@@ -787,7 +792,6 @@ struct key *request_key_rcu(struct key_t
+ 		.index_key.type		= type,
+ 		.index_key.domain_tag	= domain_tag,
+ 		.index_key.description	= description,
+-		.index_key.desc_len	= strlen(description),
+ 		.cred			= current_cred(),
+ 		.match_data.cmp		= key_default_cmp,
+ 		.match_data.raw_data	= description,
+@@ -797,6 +801,12 @@ struct key *request_key_rcu(struct key_t
+ 	};
+ 	struct key *key;
+ 	key_ref_t key_ref;
++	size_t desclen;
++
++	desclen = strlen(description);
++	if (desclen >= KEY_MAX_DESC_SIZE)
++		return ERR_PTR(-EINVAL);
++	ctx.index_key.desc_len = desclen;
+ 
+ 	kenter("%s,%s", type->name, description);
+ 
 
 
