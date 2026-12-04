@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388703;
-	b=yUyT3CcCRwNtvSz5O9LcWISsOtATgVcZQF/Ea36MbHy2Fvsg+FXWY2WkZW/yl7ahKdwU
-	 w0ZRPToog1QnyVkB+L6cu3DBobzEpg4qL8A1qAP5z28Kyt95oKhDMK4IYzI3Jg5ZL+vsM
-	 DixrAR8uggC1ehgc/sWNpSqCQlo+32kUbFCpAS1bf/PQPFc1KqvtHNHG7WDELOpx+IPzv
-	 8Rl3hSWVY5B/YJLz0JUw4eewYTFK+qmunyROhjRMj6sw2ydl+Q6I98DcvDUS6Wo/JKDtu
-	 YrUXxA7UgoGswgrkegrNE3H5l2TmdrjHH/HOxzquqkx7GiBm34S7+tkESood4PNRTgA==
+	t=1796388706;
+	b=cfO67Hm6kRY/But7hmthriHVuWdklVaEmPj1ZedGkbrgKh21tt7Bsi11/vF2bxE5ZgTR
+	 OL8FTA5pm1+j9h6w+En7OA+1UnU+0+0lgPQSrV5lpykGNlENG6Ea2qel4vtKoDEBJlvx2
+	 0JujzrtPB8qQUQhj8+tOikDG6fwHoADLdQHRj/FM1yhOask49vhCKhInQ9xicL03Qeh9/
+	 aCcdXcr0DqA8a6L1bZgwrsnnRNVPdHUVqwQNFbXfk71uK9Xkx57Mw7wLWXlW44a02kiq+
+	 QFuALN5VT7tSeoI6Cru3xttIOo6kL7M21gORzNCvEGD+cE1NV04euwSAtQabP3Um8Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388706;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H9U9bvf3t1Q9FU5Q3U7Z9KJMKxMTsv6ANLdWI1TchaY=;
-	b=OKzJhHew8aRtSNGKauHdLY73Lkzktk8DO1D3SFJSPl08/JNsYmYrR8vygYhUPC7Z5Fsy
-	 aJ5E6H5vLihHUQuLylnOiXtCNS640MWKOi3xzkLv/NQMhxe80poPUvFe1lq0YTATyfym9
-	 BVV1nFoTCIURoZhPE7PZkUc0yeJcHkOIFLVpSLM/+r95zJAhZdmKTGEUfkyo+LzNHoXNe
-	 cKDyB5z5TEwZy6GdBlapXPLPwL8af+8Shp2JfSTPLUbAQErzri42V6I6mEKI/zudRVP9y
-	 IlSaNRiHwwRkKrs/KFFqsqpNkMzI3vphR0jQo5aN/u/7/YYJnKsM/ASfp8i9yWtX+WA==
+	bh=RuW8XmYt8Oof0qtVr1XdDsexGigcQQI8jFTUyfZNdTo=;
+	b=HvLVzWECJWnLpPzQ3fX3xxOtT8NsQjh6zNNKmd9lEpFLtsh+GcmiQpIeNjBgJbvzNdYY
+	 iA7ekMGzm59bT2pGhsSWNcIwS0Gw6eXiyYxMqpiIKM2oiTA+HCaMd3RWh57mMP0ZUEaZc
+	 mCl6DEOxu4udaZrIbMg392035iYUpzS+eIfyCw9ghM9Dw06TurcJn/s5/gC5n6TNKRSuw
+	 XsyGY9gJczHFEqrBJpOqIpZFdTsDcnR7pu+JFOLFa4ST8rgwDNNzTR5avTa123H7B9CUy
+	 Ez9tP0ow7Z5nOEizGpDhkB2wPp2KHYi8Aa45QOvlc10dEouJljgjU54Z4eUXaxlLHZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Auwvh8MF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cg7Gv+Ue;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7156606A334;
-	Fri,  4 Dec 2026 12:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8662C606A333;
+	Fri,  4 Dec 2026 12:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Auwvh8MF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13AB41F00A0C;
-	Fri,  4 Dec 2026 12:51:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cg7Gv+Ue
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F651F000CE;
+	Fri,  4 Dec 2026 12:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388703;
-	bh=H9U9bvf3t1Q9FU5Q3U7Z9KJMKxMTsv6ANLdWI1TchaY=;
+	s=korg; t=1796388706;
+	bh=RuW8XmYt8Oof0qtVr1XdDsexGigcQQI8jFTUyfZNdTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Auwvh8MFxtey5xIMHC8Xn4uzIGtemRfpQRcCFHoxYNgqrOb+JCYM3NDjBxc7xbAP0
-	 YtbF7c7KuR+3A94PlN5EEvEA+9xTXJLN14Sqlmz3YlyYIhNN4IWSrA99+fbBh11g+Y
-	 lNZVSOiqhjkPfUaUHSBTXhuG+NWaVybI+qQqnyz0=
+	b=cg7Gv+UebYVEY/igDeVe4VPafoNWSC9qUDIPnhBkjkwkBglipLzBnCcs6lOKxgmXU
+	 pgbTSyUri21spWkPyCEK9ELNrDP9/DhsRPMKTDbU+1sQ5hkdy6mb8qVCj37NCG/DZO
+	 2Kw39VFcyWsMhIqdTxFigwFjOBuiv66LxQGEh88w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Andrea Parri <parri.andrea@gmail.com>,
+	syzbot+681e729b2cf0d4860042@syzkaller.appspotmail.com,
+	Seiji Nishikawa <snishika@redhat.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Ingo Molnar <mingo@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0722/1059] sched/uclamp: Reject clamp values above SCHED_CAPACITY_SCALE
-Date: Fri,  4 Dec 2026 19:04:13 +0900
-Message-ID: <20261204100702.675924721@linuxfoundation.org>
+Subject: [PATCH 6.1 0723/1059] sched/core: Do not touch SMT siblings that have not joined the core yet
+Date: Fri,  4 Dec 2026 19:04:14 +0900
+Message-ID: <20261204100702.700412401@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,164 +70,177 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Seiji Nishikawa <snishika@redhat.com>
 
-[ Upstream commit 8127ec8458df29bd702db602473042ccb9e619b9 ]
+[ Upstream commit ec6f6731538e0d45872eb279fdeb477bed152d6f ]
 
-sched_setattr() accepts sched_util_min and sched_util_max values that do
-not fit in uclamp_se::value. A single thread can do:
+When a CPU comes online, it is added to cpu_smt_mask() of its siblings
+before sched_core_cpu_starting() sets its rq->core to the core leader.
+For example, on x86, ap_starting() calls set_cpu_sibling_map() first,
+and calls notify_cpu_starting() after that. This order is intended.
 
-  sched_setattr(max = 800)		returns 0
-  sched_setattr(min = 0xfffffffe)	returns 0
-  sched_getattr()			min=2046 max=800
+Before sched_core_cpu_starting() runs, rq->core of the new CPU still
+points to its own rq. But rq->core_enabled of the new CPU is already
+set. __sched_core_flip() sets it for all possible CPUs, also for
+offline CPUs, and CPU offline does not clear it. So __rq_lockp() of the
+new CPU returns its own rq->__lock. It does not return the core wide
+lock.
 
-which leaves the minimum above both SCHED_CAPACITY_SCALE and the task's own
-maximum.
+If a sibling CPU runs pick_next_task() for SCHED_CORE at this time, it
+checks all CPUs in cpu_smt_mask(). It calls update_rq_clock() and
+pick_task() for the rq of the new CPU. But it holds only its own core
+lock, not the lock of the new CPU. Then lockdep shows this warning in
+update_rq_clock().
 
-The range check in uclamp_validate() relies on the + 1 wrapping -1, the
-reset value, to 0:
-
-	if (util_min + 1 > SCHED_CAPACITY_SCALE + 1)
-
-That only works for an unsigned type. util_min and util_max are int and
-SCHED_CAPACITY_SCALE is a long, so every negative value passes the check,
-and so does INT_MAX, whose + 1 wraps.
-
-uclamp_se_set() then truncates what got through to the 11 bits of
-uclamp_se::value, but computes the bucket from the full value. A minimum
-of 0xfffff800 is stored as 0 in the top bucket, where uclamp_rq_max_value()
-takes it for the highest active clamp once a higher value leaves the rq.
-The rq clamp falls below what the remaining tasks requested, and emptying
-their bucket trips the WARN_ON_ONCE() in uclamp_rq_dec_id(), without any
-privilege:
-
-  WARNING: kernel/sched/core.c:1862 at dequeue_task+0x2a3/0x2b0, CPU#0: repro/126
+  debug_locks && !(lock_is_held(&(__rq_lockp(rq))->dep_map) != 0)
+  WARNING: kernel/sched/sched.h:1666 at update_rq_clock+0x40a/0xd20 kernel/sched/core.c:875, CPU#0: syz-executor251/5712
   Call Trace:
-   __schedule+0x933/0x1320
-   schedule+0x36/0x100
-   do_nanosleep+0x61/0x190
-   hrtimer_nanosleep+0xb5/0x1d0
+   <TASK>
+   pick_next_task kernel/sched/core.c:6375 [inline]
+   __schedule+0x1c69/0x6920 kernel/sched/core.c:7199
+   preempt_schedule_irq+0x4e/0x90 kernel/sched/core.c:7606
 
-Make util_min and util_max unsigned int, so that -1 is the only value that
-wraps. The pair check below is unaffected, since it skips -1 explicitly and
-anything else is at most SCHED_CAPACITY_SCALE by then.
+The next loops in pick_next_task() also change rq_i->core_pick of this
+rq, and can call resched_curr() for it, without its lock.
+resched_curr() has the same lockdep_assert_rq_held() check.
+__sched_core_account_forceidle() also checks all CPUs in the same mask.
 
-Requests that were only accepted because of this now fail with -EINVAL.
+CPU offline does not have this problem. remove_siblinginfo() and
+sched_core_cpu_dying() both run in take_cpu_down() under stop_machine.
+So no sibling CPU can be in pick_next_task() at that time.
 
-The following program triggers the warning when run by any user outside
-a child cpu cgroup. With this applied, its 0xfffff800 request fails with
--EINVAL and the warning no longer appears:
+Fix this. In these loops, skip a sibling CPU if its rq->core is
+different from our rq->core. At run time, rq->core of a CPU is changed
+by sched_core_cpu_starting(), sched_core_cpu_deactivate() and
+sched_core_cpu_dying(). The first two hold sched_core_lock(), and
+sched_core_lock() takes the rq locks of all CPUs in the SMT mask. The
+last one runs under stop_machine, as written above. So while we hold
+our core lock, the result of this check does not change. A CPU that is
+not in the core yet will pick its own tasks. The comment in the
+reschedule loop of pick_next_task() already expects this case.
 
-  #define _GNU_SOURCE
-  #include <pthread.h>
-  #include <sched.h>
-  #include <stdint.h>
-  #include <sys/syscall.h>
-  #include <time.h>
-  #include <unistd.h>
+I tested this with the syzbot C reproducer in QEMU. The two vCPUs were
+SMT siblings (-smp 2,sockets=1,cores=1,threads=2). Without this patch,
+the warning came after about 100 seconds. Just before the warning, a
+debug print showed that the loop on CPU 0 saw CPU 1 with rq->core
+pointing to CPU 1 itself, and cpu_online() was false for CPU 1. With
+this patch, the same state still happened, but there was no warning
+in more than 2 hours.
 
-  struct attr {
-      uint32_t size, policy;
-      uint64_t flags;
-      int32_t nice;
-      uint32_t prio;
-      uint64_t runtime, deadline, period;
-      uint32_t util_min, util_max;
-  };
-
-  static volatile int stop;
-
-  static void set_min(uint32_t v)
-  {
-      /* KEEP_POLICY | KEEP_PARAMS | UTIL_CLAMP_MIN */
-      struct attr a = { .size = sizeof(a), .flags = 0x38, .util_min = v };
-
-      syscall(SYS_sched_setattr, 0, &a, 0);
-  }
-
-  static void burn(long us)
-  {
-      struct timespec s, n;
-
-      clock_gettime(CLOCK_MONOTONIC, &s);
-      do
-          clock_gettime(CLOCK_MONOTONIC, &n);
-      while ((n.tv_sec - s.tv_sec) * 1000000 +
-             (n.tv_nsec - s.tv_nsec) / 1000 < us);
-  }
-
-  static void *bogus(void *arg)
-  {
-      set_min(0xfffff800);
-      while (!stop)
-          burn(1000);
-      return arg;
-  }
-
-  static void *worker(void *arg)
-  {
-      long v = (long)arg;
-
-      set_min(v);
-      while (!stop) {
-          burn(v == 800 ? 300 : 1500);
-          usleep(100);
-      }
-      return arg;
-  }
-
-  int main(void)
-  {
-      pthread_t t[3];
-      cpu_set_t c;
-      int i;
-
-      CPU_ZERO(&c);
-      CPU_SET(0, &c);
-      sched_setaffinity(0, sizeof(c), &c);
-      pthread_create(&t[0], NULL, bogus, NULL);
-      usleep(50000);
-      pthread_create(&t[1], NULL, worker, (void *)500L);
-      pthread_create(&t[2], NULL, worker, (void *)800L);
-      sleep(15);
-      stop = 1;
-      for (i = 0; i < 3; i++)
-          pthread_join(t[i], NULL);
-      return 0;
-  }
-
-An LLM helped find the warning and write this patch and its tests.
-
-Fixes: 480a6ca2dc6e ("sched/uclamp: Allow to reset a task uclamp constraint value")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Fixes: 3c474b3239f1 ("sched: Fix Core-wide rq->lock for uninitialized CPUs")
+Closes: https://syzkaller.appspot.com/bug?extid=681e729b2cf0d4860042
+Reported-by: syzbot+681e729b2cf0d4860042@syzkaller.appspotmail.com
+Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
 Cc: stable@vger.kernel.org
-Link: https://sashiko.dev/#/patchset/20261016062629.2102883-1-sh_def%40163.com
-Link: https://patch.msgid.link/20261102134831.243255-1-parri.andrea@gmail.com
-[ sashal: Applied the same uclamp_validate() change to its location in kernel/sched/core.c instead of kernel/sched/syscalls.c, with context adjusted accordingly. ]
+Link: https://patch.msgid.link/20261104022004.3810619-1-snishika@redhat.com
+[ sashal: Context-adapted for the older pick_next_task() (different signature, no restart: label), and the new helpers were placed before the existing cfs_prio_less declaration in sched.h. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/sched/core.c       |  8 +++-----
+ kernel/sched/core_sched.c |  3 +--
+ kernel/sched/sched.h      | 19 +++++++++++++++++++
+ 3 files changed, 23 insertions(+), 7 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 62ffcaa96685e..09dc321789b33 100644
+index 09dc321789b33..6369234fd3a13 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -1856,8 +1856,8 @@ static int sysctl_sched_uclamp_handler(struct ctl_table *table, int write,
- static int uclamp_validate(struct task_struct *p,
- 			   const struct sched_attr *attr)
+@@ -5946,7 +5946,6 @@ static struct task_struct *
+ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
  {
--	int util_min = p->uclamp_req[UCLAMP_MIN].value;
--	int util_max = p->uclamp_req[UCLAMP_MAX].value;
-+	unsigned int util_min = p->uclamp_req[UCLAMP_MIN].value;
-+	unsigned int util_max = p->uclamp_req[UCLAMP_MAX].value;
+ 	struct task_struct *next, *p, *max = NULL;
+-	const struct cpumask *smt_mask;
+ 	bool fi_before = false;
+ 	bool core_clock_updated = (rq == rq->core);
+ 	unsigned long cookie;
+@@ -5998,7 +5997,6 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
  
- 	if (attr->sched_flags & SCHED_FLAG_UTIL_CLAMP_MIN) {
- 		util_min = attr->sched_util_min;
+ 	put_prev_task_balance(rq, prev, rf);
+ 
+-	smt_mask = cpu_smt_mask(cpu);
+ 	need_sync = !!rq->core->core_cookie;
+ 
+ 	/* reset state */
+@@ -6053,7 +6051,7 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
+ 	 *
+ 	 * Tie-break prio towards the current CPU
+ 	 */
+-	for_each_cpu_wrap(i, smt_mask, cpu) {
++	for_each_core_cpu_wrap(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 
+ 		/*
+@@ -6075,7 +6073,7 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
+ 	 * For each thread: try and find a runnable task that matches @max or
+ 	 * force idle.
+ 	 */
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 		p = rq_i->core_pick;
+ 
+@@ -6120,7 +6118,7 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
+ 	 * their task. This ensures there is no inter-sibling overlap between
+ 	 * non-matching user state.
+ 	 */
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 
+ 		/*
+diff --git a/kernel/sched/core_sched.c b/kernel/sched/core_sched.c
+index a57fd8f27498f..681baa739fbcf 100644
+--- a/kernel/sched/core_sched.c
++++ b/kernel/sched/core_sched.c
+@@ -239,7 +239,6 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
+ /* REQUIRES: rq->core's clock recently updated. */
+ void __sched_core_account_forceidle(struct rq *rq)
+ {
+-	const struct cpumask *smt_mask = cpu_smt_mask(cpu_of(rq));
+ 	u64 delta, now = rq_clock(rq->core);
+ 	struct rq *rq_i;
+ 	struct task_struct *p;
+@@ -271,7 +270,7 @@ void __sched_core_account_forceidle(struct rq *rq)
+ 		delta = div_u64(delta, rq->core->core_forceidle_occupation);
+ 	}
+ 
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 		p = rq_i->core_pick ?: rq_i->curr;
+ 
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index accff24e091e4..f749104c6496a 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -1241,6 +1241,25 @@ static inline raw_spinlock_t *__rq_lockp(struct rq *rq)
+ 	return &rq->__lock;
+ }
+ 
++/*
++ * A CPU coming online is set in cpu_smt_mask() before
++ * sched_core_cpu_starting() links its rq->core to the core leader.
++ * Until then it does not share the core-wide lock, so it must not be
++ * touched as part of the core.
++ */
++static inline bool sched_core_sibling(struct rq *rq, struct rq *rq_i)
++{
++	return rq_i->core == rq->core;
++}
++
++#define for_each_core_cpu(i, rq) \
++	for_each_cpu(i, cpu_smt_mask(rq->cpu)) \
++		if (sched_core_sibling(rq, cpu_rq(i)))
++
++#define for_each_core_cpu_wrap(i, rq) \
++	for_each_cpu_wrap(i, cpu_smt_mask(rq->cpu), rq->cpu) \
++		if (sched_core_sibling(rq, cpu_rq(i)))
++
+ bool cfs_prio_less(struct task_struct *a, struct task_struct *b, bool fi);
+ 
+ /*
 -- 
 2.53.0
 
