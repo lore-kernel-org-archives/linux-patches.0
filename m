@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388183;
-	b=Uy46Fy5cAX4t1QSutauYRENfu8udflHo4z6sh7NXgTlYvyhxbwPkcPof/4Qv+h6W3yTM
-	 1bB81aydV+uDEakAfiW0c57us7dg83zJ52C0vJJYSegNIxB3Pf4GOdpVVd3vq0M/2kJXS
-	 ft46u2egVNA1punKauaWafwR9zdmKXIVBV9WB+YlfnfJLo8hdXfYqr7/FnaHqUo5FLzNL
-	 u4BTqj9mCW7nhXs/WeEyjINaSXwzlbPlvWlxGu3lqJ0IPjeNflexJuzS54QKdJXWBeRFx
-	 DnbO1DZGGvBpZRpuNYX6aap2gO4I1sa+pas3BKxeTDznmZ3+8ZUC2urTRjKNjMDNJLA==
+	t=1796388186;
+	b=l40KXmyddzeov0DWF6f/kWnDdh1n0S7o83qOhdTYLjVg9pxHnEg+LqluYgEAtqI0UL91
+	 B7XIcSvdWwD3L6Chg3p8WiFHbb7LIhGh+/ydJthdJHIIqKeFiA/v5Y5pN+AKg5D7CWBxj
+	 PYPN8pJpXedKru6h2zECz+/so8F4xG/DQBLYptkzX+eAe36Ml1spH8m7sthLf6ZT7TClc
+	 II5/oW9lLQxw4cVF/Zj5OlzldKrVjo7AkgishzYOliW20y0c4u7L3vbfmJyFxjZJD5qY1
+	 GnDYu/8QLyg5UH1cofTdXuNQ6DVypsJc0B3G+s1lsq+8aD3F88n+k5M09TQ2i0rEDiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388186;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uHwehHH88ABh8uE2FkuSeNgIJA5vUWynBmW++mNVhcM=;
-	b=Hn1Fiyha0fbm4t/WdwgsHZZylgEu3AoL22oTAZHMlV8MnJbiQy6IfvkU0OatTXt2HXLD
-	 nmLpPz3om8+tugX5P3OPeMrmFTxYEbP6kYUr+W0GYMu1dT/NfxG/ECLxNoMP4HQz+HmJw
-	 5DAo7wWVeN/LoXHaDNVQAQfN45Vkb0yPvXWFThc21a/i1XvWCjEeHEGh3brUD99SbRgtA
-	 uOsyEvlDv+JNphROP3GDYaY+ZFL8+kpIYhqGYcqTGFEgQZNn0dQEgnGP5INWR2GXyFhMA
-	 lZ2iaujINLHhVgYXvHAjMcjXfuVZ7yE77hY30vfz6TZW7n0JLOIK9P6VM+V+Ex4ebcA==
+	bh=dv+xlvPZGKAPIIZTK/SpCHGX9hqnZKKo4th788wXz+M=;
+	b=1AL8kqD5XYrFCVLP3wR1QbO45a4OXqnxi5I49mqLfbWhMKPDvt33s0jkkTx0vmhHMwWq
+	 3iamqQgGQVKOSJXWKT9TnkOUcYdfpVWcluWvrpbOxRRL50Jd4lFxugJA/EbikSvJM+bKy
+	 1RFBIkN1KzkO9XcHGAw4RvXWOkbwJUI7QT2X6RqVP0YbbTY+f+5fdspDQkuStiRp/9y/t
+	 q9qapQTveYmeEGgJBs6C/pzI+WWXF7KpnWuEsrDzi2wCnNDPRENKzrs+dccWvs95Go7UQ
+	 aHDxe7agS4W2tIsSk2sZG6CCWUtMGYiBb4pBsExT7DwyRyB2X02MuLkmKe99lI2X7EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cMqeSeBa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2NppmK6G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A8A606A322;
-	Fri,  4 Dec 2026 12:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A60B606A322;
+	Fri,  4 Dec 2026 12:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cMqeSeBa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC27C1F00897;
-	Fri,  4 Dec 2026 12:43:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2NppmK6G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087A21F000C2;
+	Fri,  4 Dec 2026 12:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388183;
-	bh=uHwehHH88ABh8uE2FkuSeNgIJA5vUWynBmW++mNVhcM=;
+	s=korg; t=1796388186;
+	bh=dv+xlvPZGKAPIIZTK/SpCHGX9hqnZKKo4th788wXz+M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cMqeSeBaDN4lArWuoqeNzWcj6FJYFJW8Xog9ygxGh8e1plSyeqMSJo6a6ZiKjzutk
-	 t4+I1OwFTncAOOFL516qA8qxdJdlI8yI/jIhgGWxqS3ZmpEjd7gy9RuYoigEYT7QOK
-	 9dSJeUtkAEGcfj0/Zk/PdAFMyvNiyhBqP9axXhGk=
+	b=2NppmK6GM2aEHn4Xn6n1k6Za20U2+nBjD7oQtgbgc3nVFBPKoFKLBdWdzoPJuDYw3
+	 e9zb5PTzRdQjx5l3WPwINLiIKKxFyXRRXsqn6Dve4pURf2keDGDJJRTgVofl3VMWum
+	 /LkpVSAz1GBT5EMJ5Aq+GHaa2n7K0uCT2jw4sUBk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Gongyi <zhaogongyi@bytedance.com>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Will Deacon <will@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 6.1 0516/1059] arm64: ptrace: dont warn on missing siginfo in a group-stop
-Date: Fri,  4 Dec 2026 19:00:47 +0900
-Message-ID: <20261204100657.603359726@linuxfoundation.org>
+	Li RongQing <lirongqing@baidu.com>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 6.1 0517/1059] cpufreq: acpi-cpufreq: fix P-state index mismatch in extract_io()
+Date: Fri,  4 Dec 2026 19:00:48 +0900
+Message-ID: <20261204100657.628541927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,48 +68,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+From: Li RongQing <lirongqing@baidu.com>
 
-commit 5306f124f3171289b2ef5bac1e08aad175f66d1e upstream.
+commit 6bc092a0fc4d331a4adbbb664078af149c580834 upstream.
 
-PTRACE_ATTACH to a group-stopped child can enter do_jobctl_trap(),
-which calls ptrace_stop() without siginfo. If the tracer writes
-NT_ARM_SYSTEM_CALL, system_call_set() can change syscallno from
-NO_SYSCALL before update_syscall_orig_x0_after_ptrace() checks
-last_siginfo. WARN_ON_ONCE(!info) then fires for a valid ptrace stop.
+When policy->freq_table is built in acpi_cpufreq_cpu_init(), entries
+that are not lower in frequency than the previous one are skipped.
+For each remaining entry, freq_table[].driver_data stores the
+original ACPI P-state index, so the index space of freq_table no
+longer matches perf->states[].
 
-Keep the early return when siginfo is absent, but remove the warning.
-This leaves orig_x0 untouched at a non-seized group-stop and preserves
-the existing syscall-exit-stop handling.
+extract_io() currently walks perf->states[] with index i and uses the
+same i to index policy->freq_table[i]. When duplicate frequencies
+exist, this can associate a P-state status with the frequency of a
+different P-state. It can also access an invalid or sentinel entry in
+freq_table when the number of entries in perf->states[] is greater than
+the number of entries remaining in the frequency table.
 
-Fixes: 88b839ce497c ("arm64: ptrace: Keep 'orig_x0' in-sync with x0 on syscall entry")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
-Acked-by: Oleg Nesterov <oleg@redhat.com>
-Acked-by: Will Deacon <will@kernel.org>
-[catalin.marinas@arm.com: modified comment as per Will's suggestion]
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+extract_io() is used on ACPI_ADR_SPACE_SYSTEM_IO platforms by the
+frequency verification path, which is enabled by the
+acpi_pstate_strict module parameter. With the mismatched lookup,
+check_freqs() can fail to match the frequency of the P-state that
+drv_write() has already programmed. It then sleeps through all 100
+iterations - at least ~1 ms of usleep_range() plus 100 cross-CPU
+calls and I/O port reads, all with policy->rwsem held, and
+.target_index() returns -EAGAIN, leaving perf->state at its previous
+value while the hardware is running at the newly requested P-state.
+
+The cpufreq core consequently keeps policy->cur at the old frequency.
+Since __cpufreq_driver_target() returns early when the requested
+frequency equals policy->cur, the driver is not called again for that
+frequency and the control register is not rewritten. The hardware can
+therefore remain at a frequency that differs from the frequency known
+to the cpufreq core.
+
+Fix this by iterating over policy->freq_table and using
+pos->driver_data as the original ACPI P-state index when accessing
+perf->states[], as extract_msr() already does.
+
+Fixes: fe27cb358835 ("[CPUFREQ][2/8] acpi: reorganize code to make MSR support addition easier")
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Cc: All applicable <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20260910111329.2220-2-lirongqing@baidu.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/kernel/ptrace.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/cpufreq/acpi-cpufreq.c |    9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
---- a/arch/arm64/kernel/ptrace.c
-+++ b/arch/arm64/kernel/ptrace.c
-@@ -577,8 +577,12 @@ static void update_syscall_orig_x0_after
- 	if (regs->syscallno == NO_SYSCALL)
- 		return;
+--- a/drivers/cpufreq/acpi-cpufreq.c
++++ b/drivers/cpufreq/acpi-cpufreq.c
+@@ -200,14 +200,13 @@ static unsigned extract_io(struct cpufre
+ {
+ 	struct acpi_cpufreq_data *data = policy->driver_data;
+ 	struct acpi_processor_performance *perf;
+-	int i;
++	struct cpufreq_frequency_table *pos;
  
--	/* We should only be called when target is in a ptrace stop */
--	if (WARN_ON_ONCE(!info))
-+	/*
-+	 * For exit-stops, info is always non-NULL, but that's not true for other
-+	 * stops such as non-seized group-stops. In those cases, just return early
-+	 * as there's no need to update orig_x0 anyway.
-+	 */
-+	if (!info)
- 		return;
+ 	perf = to_perf_data(data);
  
- 	/*
+-	for (i = 0; i < perf->state_count; i++) {
+-		if (value == perf->states[i].status)
+-			return policy->freq_table[i].frequency;
+-	}
++	cpufreq_for_each_entry(pos, policy->freq_table)
++		if (value == perf->states[pos->driver_data].status)
++			return pos->frequency;
+ 	return 0;
+ }
+ 
 
 
