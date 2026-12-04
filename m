@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387625;
-	b=s3zT2hVkqxjdBMhCuMyM5oRQyy+FXawHe9HTm/KLEO/9uQGuP3+ASL7sr5lwpZPlOy3Q
-	 Xy4qgqXsToRIGMCYrhGPiGH0DQmCJ0NqHmmyw6uJ2Ras8nRpUBS0+26OEtEQUEUcw3xYH
-	 ltZBtYn63c4x7kJZyGpUJuVb9ytzpblOuEHnqJANKqkttTD4KhX8JAN1bX0RNiqX629oT
-	 1GSFt5sXC75GvG3oQfeldn8N7rKz5Su6Mirrod0Lok+CCKz+8pWsa8ksdecxtzfpzfWKN
-	 PS2aFpvtiESUa1lNjM5HE/o7UoEI1nTXwmW4mwc/dK3PplHm8A77JsN1xg0qrlOveAg==
+	t=1796387628;
+	b=YXP/9DXmonQrgjroFcE6YWqxmtPKzDTRNqwYa7/je80gDENPV//7agx35cpafjf7N0L+
+	 rQIgI46IvWx1/JmbbQTCnKcKOgHZNrl6SetlKlZsZgoxGqMVIvYUSyHzNnwUwIObummFV
+	 CjoNuXrEHqLsdsl267sqcqE7a44isF8dENnMhkAZxumfGGYPXSpeoFvq2r93LnaJxyLNu
+	 fzkwyCxs3CnDq/Ubw9bKYUrA9qi4OHYYtnqLINmMt4vMJ0AwsbgqsZjpSGq3tqLj08yU+
+	 uOWICoxwgkihht6HIUc15DwVzgXn5Ov5hGhnm/D+eFDqsnQBUw2dnjij3da9/dC/qHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387628;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9fLeYJ/Rtc0jMZ+xLQyTkOfFsyHWPoyC3zAURWaXHRc=;
-	b=ku6sSkD9eIm3/NMrDXDQFbhgMxH32Ex/R7fKI8+y88ob4i9wVESMZcF5Wx9kHSjsbftc
-	 6VWEo4WJfBcLeai1YdlDS5RBp+2/GRlBhfGiY4XS4FN06+ohG6/Y9sp/bqDnFirJJNNQO
-	 +duknqTegvGWNw4KDbmjkfz46tEOt277BF//pUlvkf/U2A1vN/jFrdrtBvJkNxUKmQZr5
-	 v1oNh0zpuzvCg3rnyflfudmlK0zq9ffucdZqYt72pdBh7QNSYE315mfnXMWFXvvl28kdI
-	 GBrQkUhNHVVEDhk+nggPR3jKZyOOyaIjctiCVoYmYxL2W33xt08Iw3l0TCinJOiJmJw==
+	bh=Gp+39TPH9E/nX9W4cXe2cTH0KVp0LGp/2ElRFjIrE1Y=;
+	b=Ee7nodEhNSyouuVhJgPfntlCO7WPaj6pLJRFd+coBNyqHiIBNVgoyiwMnljWlytzh17C
+	 CZUPzv1NR/DGLPLqhP939cd31sJDW0JohliZtEvnJ68g7D2L7BfqdrpX2KiwLGybQcfj7
+	 v+LK47zCAZGouXoQTTZVLWDQJRP1xvxA1aCPJKtJBnLdIyepJznS9Y8zuZo0fl8VmJqhC
+	 o7Qqk11zwSmL74rfE5TuDOlLO28nOQKNoGOYxmqgkg6cPXB2OK33S9rhgyPRNYZPbfn1j
+	 ahkJhunYVFj7AgMDxfetmG+U3nCggnXPkgIrANRTmWnAOJFUOHT2JWHoQjLtIEC5K9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u+mC1NeX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uQFeE5zW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E804606A322;
-	Fri,  4 Dec 2026 12:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EAF606A322;
+	Fri,  4 Dec 2026 12:33:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u+mC1NeX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CACCA1F000C2;
-	Fri,  4 Dec 2026 12:33:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uQFeE5zW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5731F000C2;
+	Fri,  4 Dec 2026 12:33:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387625;
-	bh=9fLeYJ/Rtc0jMZ+xLQyTkOfFsyHWPoyC3zAURWaXHRc=;
+	s=korg; t=1796387628;
+	bh=Gp+39TPH9E/nX9W4cXe2cTH0KVp0LGp/2ElRFjIrE1Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u+mC1NeXD1sW9+x7FVLAB6sV1Dbh9Ys7uOJm1ub6eyQ03D1xmvF7Z2J1qunTX/fAm
-	 puHSwH+xGkJQunQE5WXmSaDvishEAgYpQaJlD3XOPCgSBi+uZkA0oDnp9z7tTzFOD3
-	 wc0biB6djSlxvFDKL4BMRtmPoD2qWE3wT4YmKWT4=
+	b=uQFeE5zWakfydAlAScee+xqs5k258uq7taOErOMPeksQHgqRl9yFxCn1CWL9i+Diq
+	 jSeUyyImW69qd4Jyg369pQ9HC1A/8y53FNgxAQtV+jqIPg+x7MVaB8IrTUbs8P161H
+	 y8O+qeiQ8iH/a5jXxy/Ml8wY0b7S2xRsZbc8xZuo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+50f9bc7ab8eb224b7629@syzkaller.appspotmail.com,
-	Zizhi Wo <wozizhi@huawei.com>,
-	Yu Kuai <yukuai@fygo.io>,
+	Pengpeng Hou <hppiscas@163.com>,
+	Brian Masney <bmasney@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0283/1059] md/raid5: reject a per-device size smaller than one chunk
-Date: Fri,  4 Dec 2026 18:56:54 +0900
-Message-ID: <20261204100651.604962622@linuxfoundation.org>
+Subject: [PATCH 6.1 0274/1059] clk: s2mps11: Propagate OF provider registration failures
+Date: Fri,  4 Dec 2026 18:56:45 +0900
+Message-ID: <20261204100651.368766182@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,86 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zizhi Wo <wozizhi@huawei.com>
+From: Pengpeng Hou <hppiscas@163.com>
 
-[ Upstream commit 370ca0760b18c64592a258bcb057ff0a2531aabf ]
+[ Upstream commit 276741aac3b56ba50bef59715ba18ba3f0b953a2 ]
 
-Both raid5_run() and raid5_resize() align the per-device size down to a
-whole multiple of the chunk size:
+s2mps11_clk_probe() ignores of_clk_add_hw_provider() failures, stores
+driver data and returns success even though DT consumers cannot acquire the
+registered clocks.
 
-	mddev->dev_sectors &= ~(chunk_sectors - 1);
+Return the provider error through the existing lookup cleanup path. Skip
+empty lookup slots while unwinding because S2MPS14 omits its CP clock.
 
-Neither checks the result, so a size smaller than one chunk silently
-becomes zero.
+The issue was found by our static-analysis tool and manually reviewed.
 
-In raid5_run() that is harmless: the array size is derived from the same
-zero, so the disk just ends up with no capacity.
-
-In raid5_resize() it leaves the array inconsistent -- mddev->dev_sectors
-becomes zero, while mddev->array_sectors and the gendisk capacity keep the
-previous. A later raid4/raid5 -> raid0 takeover copies the zero into every
-rdev->sectors (raid0_takeover_raid45()), so create_strip_zones() builds a
-strip zone table whose zone_end is zero. Any read then passes
-bio_check_eod() against the stale capacity and hits the BUG() in
-find_zone():
-
- kernel BUG at drivers/md/raid0.c:318!
- Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
- Call Trace:
-   raid0_make_request
-   md_handle_request
-   submit_bio_noacct_nocheck
-   block_read_full_folio
-   read_part_sector
-   bdev_disk_changed
-   bdev_open
-
-Reject a size smaller than one chunk in both functions, so that a running
-raid4/raid5 array always has mddev->dev_sectors >= one chunk.
-
-The check is done where the value takes effect, not where it is assigned.
-mddev->dev_sectors is written from several places, and none of them can
-tell whether the value is usable: the chunk size may still change later.
-raid5_run() and raid5_resize() are where every input is final, so one check
-in each covers them all.
-
-Fixes: eea136d69f9f ("md: fix buglet in RAID5 -> RAID0 conversion.")
-Reported-by: syzbot+50f9bc7ab8eb224b7629@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=50f9bc7ab8eb224b7629
-Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
-Link: https://patch.msgid.link/20260916095137.1157801-1-wozizhi@huaweicloud.com
-Signed-off-by: Yu Kuai <yukuai@fygo.io>
-[ sashal: Omitted ret = -EINVAL; before goto abort in raid5_run() because that function has no ret variable here, so the error code is -EIO instead. ]
+Fixes: b228fad50c00 ("clk: s2mps11: Migrate to clk_hw based OF and registration APIs")
+Assisted-by: LLM
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Signed-off-by: Brian Masney <bmasney@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/md/raid5.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/clk/clk-s2mps11.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index ae9a9b904931d..2ef9657967e55 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -8054,6 +8054,11 @@ static int raid5_run(struct mddev *mddev)
+diff --git a/drivers/clk/clk-s2mps11.c b/drivers/clk/clk-s2mps11.c
+index d89bd36529b45..5ba037fbc5480 100644
+--- a/drivers/clk/clk-s2mps11.c
++++ b/drivers/clk/clk-s2mps11.c
+@@ -188,8 +188,10 @@ static int s2mps11_clk_probe(struct platform_device *pdev)
+ 		clk_data->hws[i] = &s2mps11_clks[i].hw;
+ 	}
  
- 	/* device size must be a multiple of chunk size */
- 	mddev->dev_sectors &= ~((sector_t)mddev->chunk_sectors - 1);
-+	if (!mddev->dev_sectors) {
-+		pr_warn("md/raid:%s: device size is smaller than one chunk\n",
-+			mdname(mddev));
-+		goto abort;
+-	of_clk_add_hw_provider(s2mps11_clks->clk_np, of_clk_hw_onecell_get,
+-			       clk_data);
++	ret = of_clk_add_hw_provider(s2mps11_clks->clk_np,
++				     of_clk_hw_onecell_get, clk_data);
++	if (ret)
++		goto err_reg;
+ 
+ 	platform_set_drvdata(pdev, s2mps11_clks);
+ 
+@@ -197,8 +199,10 @@ static int s2mps11_clk_probe(struct platform_device *pdev)
+ 
+ err_reg:
+ 	of_node_put(s2mps11_clks[0].clk_np);
+-	while (--i >= 0)
+-		clkdev_drop(s2mps11_clks[i].lookup);
++	while (--i >= 0) {
++		if (s2mps11_clks[i].lookup)
++			clkdev_drop(s2mps11_clks[i].lookup);
 +	}
- 	mddev->resync_max_sectors = mddev->dev_sectors;
  
- 	if (mddev->degraded > dirty_parity_disks &&
-@@ -8459,6 +8464,8 @@ static int raid5_resize(struct mddev *mddev, sector_t sectors)
- 	if (raid5_has_log(conf) || raid5_has_ppl(conf))
- 		return -EINVAL;
- 	sectors &= ~((sector_t)conf->chunk_sectors - 1);
-+	if (!sectors)
-+		return -EINVAL;
- 	newsize = raid5_size(mddev, sectors, mddev->raid_disks);
- 	if (mddev->external_size &&
- 	    mddev->array_sectors > newsize)
+ 	return ret;
+ }
 -- 
 2.53.0
 
