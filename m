@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381662;
-	b=ez1fMzugqYE5UpQ6BBwuOjMZPjojqSfSDnv+uJHDNPzwilkFfuQBGNUj2E+ggYfKq1gh
-	 mC/ogswL/KVbkqDYCH4HQT8ajxeuvKdeMwbvsl+/A0o79NuzzL2Chm8E5nBap9EOWsTM9
-	 xekv2i0PkS8XqTcSm2RlfljsXRb92TEk5xNkTr4sMpqofJJdAspOc9c1mrRObj+JQgG0c
-	 TSv4DUY2OEERcx1lRtfO5xT6AD/v/gPh5QPBzmKK8bSfZedasGFRzCjvMz2fOuY+EkzLK
-	 xt6axls3K1K5mhb0qP05+aIGuourU8vD9aJXdU1wH4+Vz1Oosy9IcE4ulV27rr5ZhrA==
+	t=1796381664;
+	b=UuloW5Qozi50joHT3+GTOst0EoOCgFZm7XMok0h3phAIEjTnLmu7QAx72HbB+OPzb9lk
+	 z5NDp8u6UjoRD9sahFouBL2kV6SlfHK07yt4BNlV4X2RV02XGao+mFQWyPGpp4nPd/yTN
+	 wYZyaJsDef0ncQxGt29ewNwyF7EDKRr5QRnaCdphK8hLR+80K1SGxr6yLSwGx1V9tXlDI
+	 MPcr/uhPfy+eYi1zjiQayXCWAMfcVhlub5tS8cEMth/JazS9VI8ycsXqvsNlWMN/aR+dT
+	 xUYAZUV0JkxlVs9OHqthxMUgjS4KcOKiodHn7/dVi+bIfeXfD8n+JFwdoSmxNZdBmEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381664;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I9jj5cXREt8+p1NL/6aLMpyMpuE4Zi8vGCcDGD3CTBs=;
-	b=AMLyAPLK0rxJURbIaPDJmfYMLA/fN83oDhpDF5O4wndYGmGzXixjF+YKLETSrtR7pTU0
-	 se+OE47iTCBFJt1w3PXPZOZn45OLY11OL+0tLQ/mwIQ7yWXHFEkoTUT4lK0wd8qeMQtXj
-	 dBxbh24ZKmr9urgkMU3T3r2R0QT+AfsYSNjkpOhhLz5+CJvCP6gN6Oge9UOXCBkNl0CZE
-	 /X5z6j0NQetzoiz19lTBC6yM6Cm567D5E+ztjgrf1CbO8QjIo/lyUQsWUSFp4lVHFRWDQ
-	 Uk6m2MYVoMU9p5907iqxp5TyXiyHLcXyTRNhhmt7cdipdtVIR8hu2BlcwWBJrjtWNQw==
+	bh=vdGaAYrrwqHPd2uD4FuUzz8mm7/mOOzfY/rRsedtvN4=;
+	b=EuevUAcYJ6fxeny6wxR2Yt5ZogOEqCPBvVj1eeNt5qJT9amdjwsPJS/9V/rNDYUu/XSe
+	 0/CjpP83EZwVZii9W0/rLIi3aVL8CzcHlYh0fOoO6rxZ8UF81/rH5tEMdh/j1gVJnNyaW
+	 DNOvyNJRsluTMe+e6IWlNEet2kkTxNSPO+NohtKBGvERXuqbfulM8ih6OKUsEV7bVWyqy
+	 nmsW3JNoF+5SzEI++LYKgjc7tmPmW97exRXvt0kyuRWqGfg170K2zouNlViUp1pASj21d
+	 5fmWqV1naPo1TL9p8ck4yuPyx0ZS3//hOfEIZnrMg6ohcwEOIZ6Q0ERJmPLjLHosh3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hOLRnfgD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l7QmdaHY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8952B606A322;
-	Fri,  4 Dec 2026 10:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43E6606A322;
+	Fri,  4 Dec 2026 10:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hOLRnfgD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BC71F000C2;
-	Fri,  4 Dec 2026 10:54:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l7QmdaHY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F17E1F000CE;
+	Fri,  4 Dec 2026 10:54:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381662;
-	bh=I9jj5cXREt8+p1NL/6aLMpyMpuE4Zi8vGCcDGD3CTBs=;
+	s=korg; t=1796381664;
+	bh=vdGaAYrrwqHPd2uD4FuUzz8mm7/mOOzfY/rRsedtvN4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hOLRnfgDZZ9UrgkYXRUXXXWAHmqoDaLGxS15qf/xOY/uSABq36E4/RQe+wnuj0uDg
-	 e9aqDUO/hIP1+3YBJk4sqYTEpj+DI/ouQOENw0g9+iZaArEsxHSMYhokqDjcG89tgk
-	 356axZnbUBXrOMJi8SK1WmuiN2XRhgCf2GprFIE4=
+	b=l7QmdaHYrjWPenQWRkz3LNL8kc5Z+g5ppKDhJoDsYESI84KZDOiFZNApzZ37wiIjV
+	 PllJjbuEM0IToyu1+/Q7NRUNOqAs6sDycasjD/Lbll+hczG8TH2GVP+SdciuXyyv36
+	 q+aRwnZJJRoetPUzQYzyZXDl3dxAzSJAijPi1FyI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Peng Fan <peng.fan@nxp.com>,
 	Sudeep Holla <sudeep.holla@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 120/703] firmware: arm_scmi: imx: Validate MISC control response size
-Date: Fri,  4 Dec 2026 19:00:19 +0900
-Message-ID: <20261204100630.994688496@linuxfoundation.org>
+Subject: [PATCH 6.18 121/703] firmware: arm_scmi: Unregister notifier on enable failure
+Date: Fri,  4 Dec 2026 19:00:20 +0900
+Message-ID: <20261204100631.020465671@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,92 +71,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Sudeep Holla <sudeep.holla@kernel.org>
 
-[ Upstream commit 4e3652a0ac715ba7387b072b72eaff76e761aaf9 ]
+[ Upstream commit b9bb2eb88037a3823e7abd096b54d0a07d428f90 ]
 
-scmi_imx_misc_ctrl_get() uses @num to report the number of
-values returned by firmware, but it did not retain the caller's value
-as the capacity of @val.
+scmi_notifier_register() adds the caller's notifier block before
+enabling the corresponding event at the platform.
 
-A response with more values than the caller allocated was copied into
-@val unchecked. For example, the MQS regmap callback supplies storage
-for one value. Retain the input capacity and reject responses exceeding
-it before copying, then update @num only after a successful copy.
+If enablement fails, the caller receives an error and can free its
+notifier block. A concurrent registration can retain and later enable
+the handler, leaving the failed caller's block in its notification
+chain. Event delivery can then dereference the freed block.
 
-Document the in/out @num contract of the exported helper.
+Remove the notifier block before dropping the handler reference when
+event enablement fails.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-6897b44a-57fb-4964-95f8-447d0ce526e4
-Fixes: 61c9f03e22fc ("firmware: arm_scmi: Add initial support for i.MX MISC protocol")
+Closes: https://sashiko.dev/#/bug/linux-c3c9437c-ba1a-4db6-837f-cb0950d89018
+Fixes: e7c215f358a3 ("firmware: arm_scmi: Add notification callbacks-registration")
 Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Link: https://patch.msgid.link/20261028130502.2999676-2-sudeep.holla@kernel.org
+Link: https://patch.msgid.link/20261028130502.2999676-3-sudeep.holla@kernel.org
 Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../firmware/arm_scmi/vendors/imx/imx-sm-misc.c  | 16 ++++++++++++----
- include/linux/firmware/imx/sm.h                  |  6 ++++++
- 2 files changed, 18 insertions(+), 4 deletions(-)
+ drivers/firmware/arm_scmi/notify.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c b/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-index 700a3f24f4efc..b1050c214d046 100644
---- a/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-+++ b/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-@@ -228,10 +228,16 @@ static int scmi_imx_misc_ctrl_get(const struct scmi_protocol_handle *ph,
- {
- 	struct scmi_imx_misc_ctrl_get_out *out;
- 	struct scmi_xfer *t;
-+	u32 num_values, max_values;
- 	int ret, i;
- 	int max_msg_size = ph->hops->get_max_msg_size(ph);
- 	int max_num = (max_msg_size - sizeof(*out)) / sizeof(__le32);
- 
-+	if (!num || !val || !*num)
-+		return -EINVAL;
-+
-+	max_values = *num;
-+
- 	ret = scmi_imx_misc_ctrl_validate_id(ph, ctrl_id);
- 	if (ret)
- 		return ret;
-@@ -245,16 +251,18 @@ static int scmi_imx_misc_ctrl_get(const struct scmi_protocol_handle *ph,
- 	ret = ph->xops->do_xfer(ph, t);
- 	if (!ret) {
- 		out = t->rx.buf;
--		*num = le32_to_cpu(out->num);
-+		num_values = le32_to_cpu(out->num);
- 
--		if (*num >= max_num ||
--		    *num * sizeof(__le32) > t->rx.len - sizeof(__le32)) {
-+		if (num_values > max_values || num_values >= max_num ||
-+		    num_values * sizeof(__le32) > t->rx.len - sizeof(__le32)) {
- 			ph->xops->xfer_put(ph, t);
- 			return -EINVAL;
- 		}
- 
--		for (i = 0; i < *num; i++)
-+		for (i = 0; i < num_values; i++)
- 			val[i] = le32_to_cpu(out->val[i]);
-+
-+		*num = num_values;
+diff --git a/drivers/firmware/arm_scmi/notify.c b/drivers/firmware/arm_scmi/notify.c
+index 672c91197a68a..ee2fc0549508c 100644
+--- a/drivers/firmware/arm_scmi/notify.c
++++ b/drivers/firmware/arm_scmi/notify.c
+@@ -1399,8 +1399,10 @@ static int scmi_notifier_register(const struct scmi_handle *handle,
+ 	/* Enable events for not pending handlers */
+ 	if (!IS_HNDL_PENDING(hndl)) {
+ 		ret = scmi_event_handler_enable_events(hndl);
+-		if (ret)
++		if (ret) {
++			blocking_notifier_chain_unregister(&hndl->chain, nb);
+ 			scmi_put_handler(ni, hndl);
++		}
  	}
  
- 	ph->xops->xfer_put(ph, t);
-diff --git a/include/linux/firmware/imx/sm.h b/include/linux/firmware/imx/sm.h
-index a33b450273567..c3b99f3d11ed0 100644
---- a/include/linux/firmware/imx/sm.h
-+++ b/include/linux/firmware/imx/sm.h
-@@ -27,6 +27,12 @@
- #define SCMI_IMX94_CTRL_SAI4_MCLK	6U	/*!< WAKE SAI4 MCLK */
- 
- #if IS_ENABLED(CONFIG_IMX_SCMI_MISC_DRV)
-+/**
-+ * scmi_imx_misc_ctrl_get() - Read an i.MX MISC control
-+ * @id: Control identifier
-+ * @num: On entry, capacity of @val in words; on return, words read
-+ * @val: Buffer for the control value
-+ */
- int scmi_imx_misc_ctrl_get(u32 id, u32 *num, u32 *val);
- int scmi_imx_misc_ctrl_set(u32 id, u32 val);
- #else
+ 	return ret;
 -- 
 2.53.0
 
