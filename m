@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383695;
-	b=1SaQXrKV5fzyysKcTzk/mv83UiHyQwYy7x8Vx9WA1GbqXHSH4wMNxWMOB+4zhe3+BtUC
-	 BY1ijuWI2ZPNV66gguyeuDzdtZn5RDA3LbHYAQj3o9cWN0w0+Wd/+GfafqFfmXmXe8lAQ
-	 nCstrIPURpD1lF/OXt+vful6+G68BqWY1t+xHn3Pf4vtv7wfJVjinMplcyl7elQn7qzyx
-	 f+FW7xHQwSdUNVVdTgAQ2lZD3dEbZCf5/FN0OqJwJM/S6K+zbTTP9ycpoaWsWbYtxqgcq
-	 zC3AQp3jjbgG2A4i4XXV4mqUmxG10zxfg7h75FPwZly6pd9GTtHIwyWMx51RjYsGVZA==
+	t=1796383697;
+	b=Nb1brZjbHk5cPn0X1+kYeeU345TF23czVBb9cw+3uBra2r37J6lusvxR6sgkZb5NC+2i
+	 AdF5CW7QBvr5z7PaCS5MY8eu1OxgpW3GN1RVFgtpRZH7OKxadaOkIM9iCBvYBN0AW8j9E
+	 qx7kNS6Lb/tiIfSUZ0QUmy6EsjSEJyBBUtd+5pyBe5bB/ewLUgaFdxLSCHOi1k/L4t6iG
+	 qefvA/8VxjfKfCEn71o70aZknYNDAvBQs4cWWTfBg9qUrQEbtz48aBv+FnUmb3+temxzQ
+	 BTirbEKQX1qVnGVz8MDWrQAph9SJvQh1MDsEtHZmAnbNAFj9vVfLTHJJvXgAHMMMMZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bniaBigQAB4A+JUnXYL2bMtYzH0QgyS4ybHkE6pJb+Q=;
-	b=ZPuyrntSpjTIORKZAWRyxDbWOyvSaJw5Xu1dlY94m9af6qjgP+jjgB4Aep5TjWmjCt54
-	 4M46Wp1KiuCF0JMxJJcV1/rCXyryhSE08Gke5V9BY2QvjroOkVv8ymfH7yviwhWdF38Et
-	 xMhVDXoyIiP2WFAHOVB7cgytAV+tj01Qj6xzQJ/TD3/dI0eQhjG6HOqExSid7M1o+8AmS
-	 SBXTtBzVmEj+c+uZBR4/3jHmdjxqjOQJ4KTqYLzlMfhAIFSJY74b9prFikS+DlhSqLOTs
-	 HKYG7hSAqHAedz/Jk4hLGx/cbVY1yUDgXVB6MoLAel/Q7gjPptd5zU4BmrZvTTd5R2g==
+	bh=ysfQPwhulL5imKndREKygpg/o/AHxp9l+u4JOdC+aPY=;
+	b=i/uscXcXifZg8s8U83CuzvbeGfuYGmrh+5uosvTNNjRi28cY8uZHmqVFsJN3ILjrPxcf
+	 q4piDzgPbMdOduGLgQ8mLjgAJ0jKmDjVAlx1Mhi5V3ylhEE8UOwqXFDRXBR9hZHUgBsE5
+	 Fi500Aj/6F9aJWXWQWvAlfOwLG4uZ7wHirOBwZo9LRjcSnHGum1O1xNeixctRY72mq274
+	 Aga9vwMK2ioc0jKiemWydQ9jbdG32LHhVtg/o9DtQHmO+NiVSP+ujEglZhOUdZshq5JNO
+	 0hsHmTeSHPtcMTbL7LwoxoopMhRKa7xNCaz/V3SFabCmoFLLUs1DELGvh7syAuIOs9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rey0hFBr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tGU77OZD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57966606A322;
-	Fri,  4 Dec 2026 11:28:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9D8606A32F;
+	Fri,  4 Dec 2026 11:28:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rey0hFBr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BBFA1F000CE;
-	Fri,  4 Dec 2026 11:28:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tGU77OZD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE32E1F00897;
+	Fri,  4 Dec 2026 11:28:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383695;
-	bh=bniaBigQAB4A+JUnXYL2bMtYzH0QgyS4ybHkE6pJb+Q=;
+	s=korg; t=1796383697;
+	bh=ysfQPwhulL5imKndREKygpg/o/AHxp9l+u4JOdC+aPY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rey0hFBraaoYlwdxtDZ5iINA1iekg0WCl1P/DnvuQcD5Iuqh9fBG3t4iXDarqkmV8
-	 VeONjGzddr0JrwmTPyqog2H5EjyT67mvd3fuplJDETEbYbQPEiEX39wp41DdWIUR2c
-	 uleO3YJRmYEH18+gIUakmHvG1cAWoqDqGgwb9Ybw=
+	b=tGU77OZD8+/SGikx6EBHXZzD/oLrq+sHInSvKrOPqRYJYeU143nS9rP4aA27m7oyR
+	 DONmBmXZsnSr0A6nPq0daOz5rggYBuT8W5uHYydey+UUPKYlDMlqJ56OJxWBcICg3S
+	 9UNA2sIt67HS+KXSXU5kS6Yw8FweKHDGfYKcoU08=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
-	Thomas Andersen <phomes@gmail.com>,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 6.12 325/555] drm/nouveau: do not return early from a synchronous VM_BIND
-Date: Fri,  4 Dec 2026 19:06:08 +0900
-Message-ID: <20261204100622.172733009@linuxfoundation.org>
+	David Francis <David.Francis@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.12 334/555] drm/amdkfd: Acquire cwsr buffer during CRIU resume
+Date: Fri,  4 Dec 2026 19:06:17 +0900
+Message-ID: <20261204100622.640893415@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,44 +68,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+From: David Francis <David.Francis@amd.com>
 
-commit b1939b201353d803f09a8eb07aa69e44f8441701 upstream.
+commit 86aa8332ab2b2296cda98cde189e2ec539c4e1b3 upstream.
 
-A synchronous VM_BIND waits for its job with an interruptible wait and
-ignores the result. On a signal the ioctl returns 0 while the job is
-still queued. Userspace can then use the new mappings before the page
-tables are written, and the channel can take an MMU fault.
+In normal kfd queue create, a reference to the cwsr svm range
+is acquired so that this buffer is not freed from underneath the
+queue. We weren't doing that.
 
-Wait uninterruptibly. A synchronous job takes no syncobjs, so only the
-jobs queued before it on the same scheduler can delay it.
+After svm ranges are restored in RESUME phase of CRIU, go through
+all the queues and acquire a reference to the cwsr.
 
-Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
+Signed-off-by: David Francis <David.Francis@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 5a00bdd267a5d87307f9aaddabf550f2410c9d40)
 Cc: stable@vger.kernel.org
-Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-Tested-by: Thomas Andersen <phomes@gmail.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20261117214352.337961-2-mohamedahmedegypt2001@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/nouveau_sched.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c               |    2 +
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h                  |    3 +
+ drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c |   32 +++++++++++++++++
+ drivers/gpu/drm/amd/amdkfd/kfd_queue.c                 |    4 +-
+ 4 files changed, 39 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/nouveau/nouveau_sched.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_sched.c
-@@ -330,7 +330,11 @@ nouveau_job_submit(struct nouveau_job *j
- 	mutex_unlock(&sched->mutex);
- 
- 	if (done_fence) {
--		dma_fence_wait(done_fence, true);
-+		/* The job is queued and its VA space changes are applied. It
-+		 * can neither be restarted nor reported as failed, so wait
-+		 * until it has run.
-+		 */
-+		dma_fence_wait(done_fence, false);
- 		dma_fence_put(done_fence);
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -2689,6 +2689,8 @@ static int criu_resume(struct file *file
+ 		goto exit;
  	}
  
++	kfd_criu_resume_queues(target);
++
+ 	ret =  amdgpu_amdkfd_criu_resume(target->kgd_process_info);
+ 	if (ret)
+ 		pr_err("amdgpu_amdkfd_criu_resume failed for %i\n", args->pid);
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -1323,6 +1323,8 @@ int kfd_criu_restore_event(struct file *
+ 			   uint8_t __user *user_priv_data,
+ 			   uint64_t *priv_data_offset,
+ 			   uint64_t max_priv_data_size);
++
++int kfd_criu_resume_queues(struct kfd_process *p);
+ /* CRIU - End */
+ 
+ /* Queue Context Management */
+@@ -1339,6 +1341,7 @@ void kfd_queue_unref_bo_va(struct amdgpu
+ int kfd_queue_unref_bo_vas(struct kfd_process_device *pdd,
+ 			   struct queue_properties *properties);
+ void kfd_queue_ctx_save_restore_size(struct kfd_topology_device *dev);
++int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size);
+ 
+ struct mqd_manager *mqd_manager_init_cik(enum KFD_MQD_TYPE type,
+ 		struct kfd_node *dev);
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -1107,6 +1107,38 @@ exit:
+ 	return ret;
+ }
+ 
++int kfd_criu_resume_queues(struct kfd_process *p)
++{
++	int ret, i;
++	u64 total_cwsr_size;
++
++	for (i = 0; i < p->n_pdds; i++) {
++		struct kfd_process_device *pdd = p->pdds[i];
++		struct kfd_topology_device *topo_dev;
++		struct queue *q;
++
++		topo_dev = kfd_topology_device_by_id(pdd->dev->id);
++
++		list_for_each_entry(q, &pdd->qpd.queues_list, list) {
++			total_cwsr_size = q->properties.ctx_save_restore_area_size +
++					  topo_dev->node_props.debug_memory_size;
++			if (check_mul_overflow(total_cwsr_size,
++					       NUM_XCC(pdd->dev->xcc_mask),
++					       &total_cwsr_size))
++				return -EINVAL;
++			total_cwsr_size = ALIGN(total_cwsr_size, PAGE_SIZE);
++
++			ret = kfd_queue_buffer_svm_get(pdd, q->properties.ctx_save_restore_area_address,
++						       total_cwsr_size);
++			if (ret)
++				return ret;
++		}
++
++	}
++
++	return 0;
++}
++
+ int pqm_get_queue_checkpoint_info(struct process_queue_manager *pqm,
+ 				  unsigned int qid,
+ 				  uint32_t *mqd_size,
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
+@@ -88,7 +88,7 @@ void uninit_queue(struct queue *q)
+ 
+ #if IS_ENABLED(CONFIG_HSA_AMD_SVM)
+ 
+-static int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size)
++int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size)
+ {
+ 	struct kfd_process *p = pdd->process;
+ 	struct list_head update_list;
+@@ -183,7 +183,7 @@ static void kfd_queue_buffer_svm_put(str
+ }
+ #else
+ 
+-static int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size)
++int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size)
+ {
+ 	return -EINVAL;
+ }
 
 
