@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380657;
-	b=LA85O70xV7I42sCpoNFy3YDMN0jprQvZtY16hiv5Zds+ZwlyQ6MVJoyJKKuwzNcT9WVr
-	 ykmXyJ+4MOQKL8ySOwvWhykXme73jsG9MqyezT6Rr0+TeyZRhC/hMkOd/YgpsoJjrzQ9P
-	 KaWVHqUPMJz5Sf/YMx5cRyIcWhWagf7mB8YRafrZKxdsj2b2cQsxNwSoiGSvXO5xKfzhA
-	 7wpqTjiqNMtKcYoznh5XhLK/dJM9RZ8+jP/B5opuiGSckI01IyozXAYB26xb0HnoII5Rb
-	 WEEsSzbN5sPoE1g0+TJ+YTwRTbmIG3OnXIQWXgl26DZr37Rwoqk++8z9+6s4Ye2Rl8A==
+	t=1796380659;
+	b=tGkdtP9hq1TM7TibMh2XdV2sJT3TyZVI8pyjewB+0DMYWVvMIYOl9S3CspvoK9MCrGj/
+	 gq7KuLOy7226En5/06PaimdbWwETirKPZYSnVuyGVi5S90FObLThrqa/3Qk8R80c35TH4
+	 OXWip1gjijY77ee6CRn9wUTfJqd9aZ1YMOPwNhsJWW3tzXeJIi/PaifWC4s3F+3WykYu6
+	 onw8ljrQwktYTLA+oWRUU5B4VdQyjfXYJ9D0RsFosW0UrHbktj5wev2q1IdvSZ3Wg7I9N
+	 5ZeV2Yqd0eZfalji3ry/lSAZIa7K8rqlmU6MZkgoN3E9Wdl95kbuSWKRYHAzPF1o1uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380659;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LTTFI0wtEr2dtaEUeQk9oad/r16uvPlyKTQ4IGvxl6k=;
-	b=Bjt37zM3D5xOnXWjAGuybl4qqxeiOUbHCcsD0QIOMRhK8kLGG9Fsb6ehv/JQLnZCDbw8
-	 rt/iImatOf5Ihq5jxmbsBH/TdFqk7tk/aa7KHnesszkbUHbaddz2wIHepVl9Q7FP+RMvx
-	 1FjLlIUcqqcjFUhJT6ettYJJxTASjIyfZPTAlALJ4UximsTDEiD/YoX4DxNqaKS3Z6iTd
-	 tVJbimgGpyovL8CEOOPXW/j6gJMDqYTmswrSCo/6+VlgopV+pk4FwbqhCVapEjhWkr/nF
-	 7aFgSdHarwzukINEF5Q08gyriT1P3brx5cINyYl8wQxMD74FOThakdnB21WBclINW2g==
+	bh=yDmiIwPQ4mYMLkU6mSOS2LBOcNgQbC5dzy0WGxBlMxE=;
+	b=Kn6SGGyZ99B+eYu4q5yweHFvsfkBKdZrMaDYOTpM1snVYvooLBEvYaYcxuB6lUmn+105
+	 kA/URiTt2R2nD9cD/p43TlW7pR+LVwZRKvmFoRQ5Y4LogcLsGJzMci+AvM8fKxPgpxWuu
+	 LblMXOwnxKzgHWRNzbixgsCXzRb905ryj74HDrdVTlaQ8lK6+c/UXBsDb2gEZ5VfDaJBa
+	 stezkz0p1d+hpsfLoLoSw+d/DE9UIqj1AaFVd+tzR78K4fkjsh9T0FErbA+JQfGYnpmp9
+	 UEfEY0fPpnlQ4B0NN6AtZm7vrj/t44MA+Us7kd8V8qZeOV7TMNwILhvtCEBd2C6xhjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WU56h9/t";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tTrzVVHc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0D2606A681;
-	Fri,  4 Dec 2026 10:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E55606A680;
+	Fri,  4 Dec 2026 10:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WU56h9/t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9102C1F000CE;
-	Fri,  4 Dec 2026 10:37:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tTrzVVHc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8601F000C2;
+	Fri,  4 Dec 2026 10:37:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380657;
-	bh=LTTFI0wtEr2dtaEUeQk9oad/r16uvPlyKTQ4IGvxl6k=;
+	s=korg; t=1796380659;
+	bh=yDmiIwPQ4mYMLkU6mSOS2LBOcNgQbC5dzy0WGxBlMxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WU56h9/tCMYYwE/dg5NnQhQbwpMd0xiU3Q7Yw6cw0ANvPJlGGY+CN3EuJpD/U3upg
-	 v7KnzwOlP/1EZivaGAGcFnFmrjFeuuqCfP1WNRQkpItUlisntCH5ZOL5U0Vk6dZDB0
-	 hx7ACj2l0gL6i2UhmQxFkqdqsuIMa6r+aJEv1Y8o=
+	b=tTrzVVHcQyxRHq7ctj3R3+tPEIk87bq24ex8oeeN0NmXDzwWCrqHFmxqyD5P4kYM6
+	 8Ibd/G4ejmNunspj7EwBOY2aEvw7fgbXCEdFYol5cOABCpxZO2FzYYB1oS2h4mdLJQ
+	 P8GCwVd4dInIYY3vhOYL3m67uSZkrjPfP7JTdyNI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linlin Yang <yanglinlin@kylinos.cn>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Dillon Varone <dillon.varone@amd.com>,
-	Ivan Lipski <ivan.lipski@amd.com>,
-	Alex Hung <alex.hung@amd.com>
-Subject: [PATCH 7.3 370/742] drm/amd/display: Fix __udivdi3 link error in DCN6 DML2
-Date: Fri,  4 Dec 2026 19:03:54 +0900
-Message-ID: <20261204100644.916866399@linuxfoundation.org>
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Abdulla Bubshait <darkstego@gmail.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 371/742] drm/amd/display: Abort DPMS ON when enabling the link fails
+Date: Fri,  4 Dec 2026 19:03:55 +0900
+Message-ID: <20261204100644.943313240@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,107 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ivan Lipski <ivan.lipski@amd.com>
+From: Abdulla Bubshait <darkstego@gmail.com>
 
-commit d489c42c9bd542b3fbbda97b97dc9a0b07010eb3 upstream.
+commit 4aa51b904cac06fe2c82623ce24d80853af730f6 upstream.
 
-[Why&How]
-dchub_v2_get_sop_total_available_bandwidth_KBps() and
-dchub_v2_is_qos_bandwidth_supported_by_sop() divide 64-bit integers
-by 100. On 32-bit builds this emits a call to __udivdi3, which the
-kernel does not link.
+Since commit 843049bac7c0 ("drm/amd/display: Split DPMS ON into
+parts"), link_set_dpms_on_enable_link() returns
+DC_DPMS_FAILED_HANDSHAKE when enable_link() fails and the stream
+enable has to be aborted: any failure other than link training, or a
+link training failure on DP MST. The link has already been disabled at
+that point. The step loop in link_set_dpms_on() treats
+DC_DPMS_FAILED_HANDSHAKE like DC_DPMS_SUCCESS and goes on to
+link_set_dpms_on_post_enable_link().
 
-Use double-cast division instead.
+Before the split, this path returned right after disable_link(),
+because MST displays can't proceed without link training. Now, for
+failed MST handshakes MST slots are still allocated.  When the link
+trains again later, the new payload starts after the leaked slots so
+ACT never completes, and the display stays black until
+reboot. Replugging or power-cycling the monitor does not recover it.
 
-Fixes: 7f7d7ea1fa51 ("drm/amd/display: Add new sources for DCN6")
-Cc: Linlin Yang <yanglinlin@kylinos.cn>
-Cc: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
-Reviewed-by: Alex Hung <alex.hung@amd.com>
+Seen on Navi 33 (DCN 3.2.1) with a DP 2.1 MST monitor (Odyssey Neo G9)
+at UHBR10 x4 with DSC. Link training sometimes fails on DPMS
+wake. With this change, the failed attempt leaves no payload behind,
+and the next modeset after the sink reconnects bring the monitor back
+up.
+
+Return early on DC_DPMS_FAILED_HANDSHAKE, as for
+DC_DPMS_SKIPPED_HANDSHAKE. This restores the pre-split behaviour. Link
+training failures on non-MST signals still return DC_DPMS_SUCCESS and
+continue as before.
+
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6047
+Fixes: 843049bac7c0 ("drm/amd/display: Split DPMS ON into parts")
+Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Abdulla Bubshait <darkstego@gmail.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 83e7c8cb33363f2a2f893758c630f9a805ac4573)
-Cc: stable@vger.kernel.org
+(cherry picked from commit ece3dae13fb106684f8248f88387b1fbcfef8206)
+Cc: stable@vger.kernel.org # 7.3
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/utm_qos_model_dchub_v2.h |   32 +++++-----
- drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/utm_qos_model_dchub_v3.h |    2 
- 2 files changed, 17 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/amd/display/dc/link/link_dpms.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/utm_qos_model_dchub_v2.h
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/utm_qos_model_dchub_v2.h
-@@ -58,27 +58,27 @@ static inline void dchub_v2_get_sop_tota
- {
- 	const struct utm_soc_operating_point *sop = &model->sops[sop_index];
- 	const struct utm_qos_model_socbb *socbb = &model->socbb;
--	uint64_t dram_available_bandwidth_KBps_nominal;
--	uint64_t fabric_available_bandwidth_KBps_nominal;
--	uint64_t dram_available_bandwidth_KBps_urgent;
--	uint64_t fabric_available_bandwidth_KBps_urgent;
-+	double dram_available_bandwidth_KBps_nominal;
-+	double fabric_available_bandwidth_KBps_nominal;
-+	double dram_available_bandwidth_KBps_urgent;
-+	double fabric_available_bandwidth_KBps_urgent;
+--- a/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
++++ b/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
+@@ -2802,11 +2802,11 @@ enum dc_status link_set_dpms_on(
  
--	dram_available_bandwidth_KBps_nominal = (uint64_t) sop->uclk_khz
-+	dram_available_bandwidth_KBps_nominal = (double) sop->uclk_khz
- 			* socbb->dram_channel_count
- 			* socbb->dram_channel_width_bytes
- 			* socbb->dram_transactions_per_clock
--			* socbb->dram_derate_percent_nominal / 100;
--	dram_available_bandwidth_KBps_urgent = (uint64_t) sop->uclk_khz
-+			* socbb->dram_derate_percent_nominal / 100.0;
-+	dram_available_bandwidth_KBps_urgent = (double) sop->uclk_khz
- 			* socbb->dram_channel_count
- 			* socbb->dram_channel_width_bytes
- 			* socbb->dram_transactions_per_clock
--			* socbb->dram_derate_percent_urgent / 100;
--	fabric_available_bandwidth_KBps_nominal = (uint64_t) sop->fclk_khz
-+			* socbb->dram_derate_percent_urgent / 100.0;
-+	fabric_available_bandwidth_KBps_nominal = (double) sop->fclk_khz
- 			* socbb->fabric_datapath_to_dcn_data_return_bytes
--			* socbb->fabric_derate_percent_nominal / 100;
--	fabric_available_bandwidth_KBps_urgent = (uint64_t) sop->fclk_khz
-+			* socbb->fabric_derate_percent_nominal / 100.0;
-+	fabric_available_bandwidth_KBps_urgent = (double) sop->fclk_khz
- 			* socbb->fabric_datapath_to_dcn_data_return_bytes
--			* socbb->fabric_derate_percent_urgent / 100;
-+			* socbb->fabric_derate_percent_urgent / 100.0;
+ 		switch (step_result) {
+ 		case DC_DPMS_SUCCESS:
+-		case DC_DPMS_FAILED_HANDSHAKE:
+ 			// Enum is ordered from "best" to "worst" results
+ 			result = max(result, step_result);
+ 			break;
  
- 	total_available_bandwidth->nominal_bandwidth_KBps =
- 			dram_available_bandwidth_KBps_nominal < fabric_available_bandwidth_KBps_nominal ?
-@@ -99,8 +99,8 @@ static inline bool dchub_v2_is_qos_bandw
- {
- 	struct utm_qos_model_dchub_memory_path_bandwidth_v2 available_bandwidth = {0};
- 	const struct utm_qos_model_dchub_v2 *dchub = model->dchub_v2;
--	uint64_t nominal_available_bandwidth_KBps;
--	uint64_t urgent_available_bandwidth_KBps;
-+	double nominal_available_bandwidth_KBps;
-+	double urgent_available_bandwidth_KBps;
++		case DC_DPMS_FAILED_HANDSHAKE:
+ 		case DC_DPMS_SKIPPED_HANDSHAKE:
+ 			return step_result;
  
- 	if (nominal_utm_budget_percent > dchub->max_nominal_utm_budget_percent ||
- 			nominal_utm_budget_percent < dchub->min_nominal_utm_budget_percent ||
-@@ -112,9 +112,9 @@ static inline bool dchub_v2_is_qos_bandw
- 	nominal_available_bandwidth_KBps = available_bandwidth.nominal_bandwidth_KBps;
- 	urgent_available_bandwidth_KBps = available_bandwidth.urgent_bandwidth_KBps;
- 
--	if ((nominal_available_bandwidth_KBps * nominal_utm_budget_percent / 100) < qos_bandwidth->nominal_bandwidth_KBps)
-+	if ((nominal_available_bandwidth_KBps * nominal_utm_budget_percent / 100.0) < qos_bandwidth->nominal_bandwidth_KBps)
- 		return false;
--	else if ((urgent_available_bandwidth_KBps * urgent_utm_budget_percent / 100) < qos_bandwidth->urgent_bandwidth_KBps)
-+	else if ((urgent_available_bandwidth_KBps * urgent_utm_budget_percent / 100.0) < qos_bandwidth->urgent_bandwidth_KBps)
- 		return false;
- 	else
- 		return true;
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/utm_qos_model_dchub_v3.h
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/utm_qos_model_dchub_v3.h
-@@ -50,4 +50,4 @@ struct utm_qos_model_dchub_v3 {
- 		sops[UTM_QOS_MODEL_V3_MAX_LOAD_LEVEL_COUNT][UTM_QOS_MODEL_V3_MAX_SOP_COUNT];
- };
- 
--#endif /* #ifndef UTM_QOS_MODEL_DCHUB_V3_H */
-\ No newline at end of file
-+#endif /* #ifndef UTM_QOS_MODEL_DCHUB_V3_H */
 
 
