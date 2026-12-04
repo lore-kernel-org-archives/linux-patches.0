@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381404;
-	b=ThaCtc5C7wAUiz6n3+jYXA0CYfy/ZQKhCFfQf8SfFFMKv9H7WTW06APwk1/Z4cOW0nR3
-	 XIbghFSqsAcnjoZXwvqTXHR8ZY/bwM4xxpaXS8UroYr1DR3ggmbMUyw1LWQMnfCy015U3
-	 YRqwt1j5Tk1IKcmAs2iji5QcOUb2XnoF23UVK7X+xtbhPdj20O/CcRCQnv9hZk3UnrcSo
-	 P3zZREqzvB+dOAgdSTgkq0Ogi2s6TuAOBk35v/zAummGoaw5jzOKlUdZ8Pc5ceHxzOezb
-	 YbUzTmrTluy/EhJvBDudlY6c7zk+qF3HNe3XGzQd6vzQ5iEdinCep/vss+DWiCfII0Q==
+	t=1796381406;
+	b=rp5xFZCRMVmYMjIk70TdkkKz7EcdhhskS2pUmB6CVbPNWMu5icNGQbdpPxGHdRz6r3An
+	 foeXXdDsR3HW1/XfAWay/Z7u7JJJLA3VCNe3ypXcBKnSBdZIiMscvfJYbAbb4gZt/I0yx
+	 GG3LYsXQMFtiOScd8YsgtAtz81vNV1CLajEDlX4lo25A/C8DeBHJp9mAdm/3ydzKY7VH9
+	 6CxjQvXpvocNKYBJ0GokbYN4cNJfq+xkHbHnOEU8eYsjQQyA1B0qKlcdVIbAx16mXXZqB
+	 ifJm7MR/aWErhWbNHYdcECprXtGcLU3/bkR/69KTJyLCyWW2u9AY5JOSAxIcx2alPLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q5/R3y1J6pjErGJtGMCq6+fXpDe12CI0nrhB2IM+N4Q=;
-	b=oWzPXXrArXclZEV9gSI8C0l3ns4ZDgFuBnt9jAt+iF/E0Siw0BFBjWc3jIvLnzxAtBTp
-	 2A3GAm/eA9ftIkGk3Ns9mb0ICJcZmtFh3TT4HtsWAf2s3UeCfgvGdpxkAj4b/OP6ZnH2K
-	 /UUa9JWExRI0+NbPVzze2nDWqXpQfzvM+Nn5ISg5+8TEYFHehEhyc2E0BlZ+mcl0n7C2R
-	 fZ1PQ+rjq6rTUhnQkjvR5BVqao2EGgAH2j74loRJ88zxdZa44WjcTnfKnbb4m+SslVW1a
-	 btL/1MOCJUcRWmHfI8CVL/UAX+zv4oVeEUy/IHMoMQAZknzmHucTf2SupnMaF0DgKRQ==
+	bh=oa7L5CPvY+PtyKhDmbH2THOj9tCHF9ppIdIt/xYZ6mw=;
+	b=hbQEeiL/aiObg/ooS2MnHJfzdqixjnMh+s2akGvKkHXwWDx6K792g8/NooUxHpJmPQPv
+	 BJziWRrZMQBA1RMJtYqCV0lc3yFKq0Dvaa+3aKE8tbCgqUq9A4Tnbvq2Oqg0Bk6NYLOJe
+	 VU6hFZS/bJmu7XdlZnSi4rsuIUTwjTXKpwlfTTRSoOapPuONNCazuRaJdJeHdDbMBIw7i
+	 jOBxiCHnGtDb7HuZB2FOu5ioM2flhiGR1cg30Vxyy0d2BG+fKk6NTzz2uMtIG+9mp+ICI
+	 L0Z8LbLCRbxaJw94BMm8JYxl4UTbu4ToNFkF9j6/E0ahc7Ez4MCVQsnW4qlbLxN48mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FhE5heAw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GlCVTIed;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E58606A32C;
-	Fri,  4 Dec 2026 10:50:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4049606A339;
+	Fri,  4 Dec 2026 10:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FhE5heAw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A36E71F00935;
-	Fri,  4 Dec 2026 10:50:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GlCVTIed
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34F11F00931;
+	Fri,  4 Dec 2026 10:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381404;
-	bh=q5/R3y1J6pjErGJtGMCq6+fXpDe12CI0nrhB2IM+N4Q=;
+	s=korg; t=1796381406;
+	bh=oa7L5CPvY+PtyKhDmbH2THOj9tCHF9ppIdIt/xYZ6mw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FhE5heAwlktRW4nLIFwdG5b4V8y8Wdu9qjavT1Bh9o4i+ZLRmA4o8N3vR4GCohu5e
-	 IB7DYaltd5URXVwhGaPKvchvqB+lZusJ3eLD1/1Fdfcvo8l4+iuYi1/Nofq+smK+1g
-	 WhS3hTEqDDMZ70LZ9KWVf+ogoVcFZ6w4duI9UuJc=
+	b=GlCVTIedwGhHLdnA0qEvH6vdVlFGPI8Oq4oztruQvk6KV4anA0Eg+agdM/164g3Fn
+	 hlFbsd+zHk1FJfv6bRb0rSKx0JHtGqvaAPTx1paUzm6BaQTUgHg9EhzykYT1m2RlZM
+	 jUBD9oiiMYSWRJ4gpOz4Ab7O2zslSJz9vF5uYMj4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Aamir Ahmed <elb12345@hotmail.co.uk>,
-	Bradley Morgan <brads@mainlining.org>,
 	"Michael S. Tsirkin" <mst@redhat.com>
-Subject: [PATCH 7.3 688/742] vhost: Run TIF_NOTIFY_RESUME work in the vhost_task loop
-Date: Fri,  4 Dec 2026 19:09:12 +0900
-Message-ID: <20261204100653.328251525@linuxfoundation.org>
+Subject: [PATCH 7.3 689/742] Revert "vhost: split out-of-order used ring batches at every wrap"
+Date: Fri,  4 Dec 2026 19:09:13 +0900
+Message-ID: <20261204100653.356879133@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,65 +66,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aamir Ahmed <elb12345@hotmail.co.uk>
+From: Michael S. Tsirkin <mst@redhat.com>
 
-commit f20d30ff369de1f995546d11888d2b70b089afa4 upstream.
+commit 9842e945a0991c81993ce50926cc5a277ec1e5ba upstream.
 
-Since commit e1fad12dcb66 ("sched/fair: Switch to task based throttle
-model"), a throttled task is only dequeued when TWA_RESUME task_work
-runs on its way back to user mode.
+This reverts commit 5570a998b884c988dbe105430d7e2d8e9411e37e.
 
-vhost workers never return to user mode, and vhost_task_fn() only runs
-task_work via get_signal() when a signal is pending. A busy vhost worker
-therefore ignores its cgroup's cpu.max, while its runtime is still
-charged to the group, throttling the group's other tasks (typically the
-VM's vCPUs) harder.
+Commit 5570a998b884 ("vhost: split out-of-order used ring batches at
+every wrap") addressed completion batches larger than the ring on the
+out-of-order path, but did not cover all paths (such as the in-order
+dirty-log replay loop).
 
-This also fixes memory.high and block cgroup throttling for vhost
-workers, which are handled in resume_user_mode_work() as well.
+Revert it; a follow-up patch will address all paths in a more consistent
+manner.
 
-Run pending notify-resume work at the top of the worker loop, as io-wq
-does in io_run_task_work(). Commit 12013e3d4695 ("KVM: powerpc: Use
-generic xfer to guest work function") fixed the same problem for KVM.
-
-Fixes: e1fad12dcb66 ("sched/fair: Switch to task based throttle model")
-Cc: stable@vger.kernel.org # 6.18+
-Reviewed-by: Shakeel Butt <shakeel.butt@linux.dev>
-Tested-by: Shakeel Butt <shakeel.butt@linux.dev>
-Assisted-by: LLM
-Signed-off-by: Aamir Ahmed <elb12345@hotmail.co.uk>
-Reviewed-by: Bradley Morgan <brads@mainlining.org>
+Cc: stable@vger.kernel.org
+Fixes: 5570a998b884 ("vhost: split out-of-order used ring batches at every wrap")
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <AS8P251MB0001F1EACBED6E7A2AFA8A96C8692@AS8P251MB0001.EURP251.PROD.OUTLOOK.COM>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/vhost_task.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/vhost/vhost.c |   15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
---- a/kernel/vhost_task.c
-+++ b/kernel/vhost_task.c
-@@ -6,6 +6,7 @@
- #include <linux/completion.h>
- #include <linux/sched/task.h>
- #include <linux/sched/vhost_task.h>
-+#include <linux/resume_user_mode.h>
- #include <linux/sched/signal.h>
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3137,21 +3137,18 @@ static int vhost_add_used_n_ooo(struct v
+ 				struct vring_used_elem *heads,
+ 				unsigned count)
+ {
+-	unsigned int n;
+-	int r;
++	int start, n, r;
  
- enum vhost_task_flags {
-@@ -31,6 +32,14 @@ static int vhost_task_fn(void *data)
- 	for (;;) {
- 		bool did_work;
+-	do {
+-		unsigned int start = vq->last_used_idx & (vq->num - 1);
+-
+-		n = min(vq->num - start, count);
++	start = vq->last_used_idx & (vq->num - 1);
++	n = vq->num - start;
++	if (n < count) {
+ 		r = __vhost_add_used_n(vq, heads, n);
+ 		if (r < 0)
+ 			return r;
+ 		heads += n;
+ 		count -= n;
+-	} while (count);
+-
+-	return 0;
++	}
++	return __vhost_add_used_n(vq, heads, count);
+ }
  
-+		/*
-+		 * We never return to user mode, so TWA_RESUME task_work and
-+		 * memory.high/blkcg throttling would otherwise never run. Run
-+		 * them here, where no locks are held, like io-wq workers do.
-+		 */
-+		if (test_thread_flag(TIF_NOTIFY_RESUME))
-+			resume_user_mode_work(NULL);
-+
- 		if (signal_pending(current)) {
- 			struct ksignal ksig;
- 
+ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
 
 
