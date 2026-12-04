@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380706;
-	b=rrpm+3yrYcop5Zz1rSG9COA1IXy7VIqzrN8v/4wwCoWP2xhdIbMRql0Jac8orM9DJgDQ
-	 n2iIdfHZ9zc1V8Ezq0F/7NZV29esyAS/T8owgDQ1ze1E7J3CNY35i2Wj8CEkbd+jCkUOH
-	 v+hLr6gU/l6eGGEEQewypl+DpDNvzu72PFGREgXYbtMLNpnAL6KRy0mv2Ud9W+ToN2Nmo
-	 O5Ug+2M84IN/zSu+pf/odI3KQ8W+rtfhw7A6c11Y04Gawu5nARJ5Qt9+B+vBVQTESOuaB
-	 9Xt21dstUePuJyWzwRFsDNJWE/ggTXr5i4ro6DXh091RJudKKtwZ6d1dTCqXCF2pLRg==
+	t=1796380710;
+	b=XEFb6kjaltoPcNTVOYU2Pte6za62250ScV+JAQpc7o9kk6fTyDVSVUzjKqu3uRrZpNlY
+	 5ep+oyNzcNdgj/59DaYpxSSJCXhIkPiCEdbTxkyf1oYSDSC50u+a8lEgoVnkJ9TiA04r3
+	 k+juwDcJsXryCFbHnlJuXPGJC3NpggFE9cc3pmVshOR4MvEneaNSSkuU+xWBnuH4EDfqX
+	 P9aAtsmIs7OUgk8vlEmv8y4jd9iO3atv8zgOy85OyKZ/EsgDJybLkH3l/yJ+dUV49SH7g
+	 +r+GF1Vgc2cbcC1eBcRxNTWBXXYrpxxGZ0HyLTKlBW4/RJ6CheEvB5OC3Y6K9HHEf0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380710;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QNfDQBi6ZJxiXMCCz8mXSOTHU1CQ00+Zv4k2DAYq59g=;
-	b=silO3dsBartNpxbYDo/vS7ZmZ2GJ47tHCJfrF+orRI9nXkmi0Pq5mcMhhyHNsQasDq+c
-	 mRtS+n/9pV8+MCM9uHPU+tH/SZW26MhZboAyzLYmz5qI7VejvxTJtH3pEdDOY/9zoMfV5
-	 E05cUITOXEWIfYLfsx0biWBXQjSmL8IpM8q+ePECoD+w87V1HBrheXk6zTXVkBMKCbuu+
-	 HYjhZFV8QDKmMTBa8SxXtu9dXxtI/u2Z6tT5QmTZPYPEfEqJULmbyFcBWZAn2vDIPhQiM
-	 1pQIjnOORQsiNOJzLApaLtBLKaD3fOX9iR/9uukp+QdTX+1pqxOOMFOed1Hv31/dNUQ==
+	bh=b8jgU6t3ojkohHgpoyxW0/kw/hvrpKDHLVDao/5xri4=;
+	b=p9zY7tHh0QoJXob0wv0bHmsHhJSKnBvaDR0M9Ukv5fwRYy78DEVa+cBlmsontpU+mFHM
+	 N5bTbs8HXEsFybV24x1qjDRSfkGdOFWZfWcfPmh9voxbQoMsD0UiDL5PM6RYmSdOi9yJ8
+	 csb6ZS07np4WSe5Dw01Ehn6b623anid0XpPR1RV8/Ssu9reScMcRRyT1G4vn6yFb/61kB
+	 39hWXNvQKpziUpqbKDL3A8ByrbTy+p1uj0cRCjd2JpwE9f+ZbCcY12M+rmkJwccnHxsp/
+	 py7s2UGZ9unlv3XKjgtkTOGXcmpMyr6T4MKcN61xG8H6sFm1x49ypJgAoPiNYrKoPQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CX1zeg0c;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gVSFGCCi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB441606A322;
-	Fri,  4 Dec 2026 10:38:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A4E606A32D;
+	Fri,  4 Dec 2026 10:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CX1zeg0c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 641DC1F000C2;
-	Fri,  4 Dec 2026 10:38:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gVSFGCCi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06571F00897;
+	Fri,  4 Dec 2026 10:38:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380705;
-	bh=QNfDQBi6ZJxiXMCCz8mXSOTHU1CQ00+Zv4k2DAYq59g=;
+	s=korg; t=1796380710;
+	bh=b8jgU6t3ojkohHgpoyxW0/kw/hvrpKDHLVDao/5xri4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CX1zeg0cYnXQtgKSBUqDrvSt/xdiI/AqUyIqb0zapfPFUgKd2u2Q7gpbGvY2siIy4
-	 9Sp2ptvAeHjjjFta99YjQLwd+5Bo42A/Py0bJFvB5LWu/smo2/1i8f3Ky9harNd+me
-	 JxwOxeaf0rubsiCgSYoC/nJwgY1kbrAOp2ENq6lo=
+	b=gVSFGCCiYAY6vGh/zk/aC3erH9wJKXYEAgGvjVyzeFG6hIYJUuXwHcrfzcTVXq8cS
+	 Nrv2DTJVxf1+jOasDYIYhwhWp7tg21jUBdml2rv16/iRhtiYV5Q5tnpXgqMyITi+XX
+	 Inz6QcJPqdub2E67ZSN/EI4qsLTaHSAJT0DxSmWQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>
-Subject: [PATCH 7.3 388/742] drm/amdgpu: release the IMU firmware with the other GFX microcode
-Date: Fri,  4 Dec 2026 19:04:12 +0900
-Message-ID: <20261204100645.394888449@linuxfoundation.org>
+	Kanala Ramalingeswara Reddy <Kanala.RamalingeswaraReddy@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 390/742] drm/amdgpu: use supported SMU clock messages on SMU 15.0.0
+Date: Fri,  4 Dec 2026 19:04:14 +0900
+Message-ID: <20261204100645.449645633@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,70 +67,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Kanala Ramalingeswara Reddy <Kanala.RamalingeswaraReddy@amd.com>
 
-commit 85bea8c788852be6fd262381006dabd90946bda4 upstream.
+commit 6c9ad0fc63930830f12a4ccc9555121cc7db0aee upstream.
 
-The IMU firmware of GFX11 and GFX12 is only released when loading the
-microcode fails. Every unload or unbind of such a device leaks it. On
-navi31, binding and unbinding the device leaves:
+SMU 15.0.0 no longer implements SMU_MSG_SetHardMinGfxClk, or the
+SMU_MSG_SetHardMin and SMU_MSG_SetHardMax messages. Sending them
+makes the clock request fail.
 
-  unreferenced object 0xffff88810dd6cd80 (size 32):
-    comm "modprobe", pid 2891, jiffies 4294943088
-    backtrace:
-      _request_firmware+0x207/0xad0
-      request_firmware+0x3b/0x60
-      amdgpu_ucode_request+0x150/0x330 [amdgpu]
-      amdgpu_device_init+0x2d70/0xa650 [amdgpu]
-      amdgpu_driver_load_kms+0x1e/0x140 [amdgpu]
+Program the GFX hard-min clock with SMU_MSG_SetSoftMinGfxclk, which
+this SMU firmware still supports.
 
-a struct firmware of 132352 bytes, the size of gc_11_0_0_imu.bin.
-Release it in the free_microcode() functions; with that it's gone.
-
-Fixes: 289bcffb9d76 ("drm/amdgpu: support imu for gfx11")
-Fixes: 32d163768989 ("drm/amd/amdgpu: imu fw loading support")
-Fixes: a0f8297068cf ("drm/amdgpu: add imu support for gc 12_1")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Fixes: c7fc0f372374 ("drm/amd: Enable SMU 15_0_0 support")
+Signed-off-by: Kanala Ramalingeswara Reddy <Kanala.RamalingeswaraReddy@amd.com>
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ae8aff53de906d98982e3dc3c691a72eb81c844b)
+(cherry picked from commit a6ae245cea297fae613145d5e4c74145f81f2ee1)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c |    1 +
- drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c |    1 +
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c |    1 +
- 3 files changed, 3 insertions(+)
+ drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -687,6 +687,7 @@ static void gfx_v11_0_free_microcode(str
- 	amdgpu_ucode_release(&adev->gfx.me_fw);
- 	amdgpu_ucode_release(&adev->gfx.rlc_fw);
- 	amdgpu_ucode_release(&adev->gfx.mec_fw);
-+	amdgpu_ucode_release(&adev->gfx.imu_fw);
+--- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
+@@ -1459,7 +1459,7 @@ int smu_v15_0_od_edit_dpm_table(struct s
+ 			return -EINVAL;
+ 		}
  
- 	kfree(adev->gfx.rlc.register_list_format);
- }
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-@@ -559,6 +559,7 @@ static void gfx_v12_0_free_microcode(str
- 	amdgpu_ucode_release(&adev->gfx.me_fw);
- 	amdgpu_ucode_release(&adev->gfx.rlc_fw);
- 	amdgpu_ucode_release(&adev->gfx.mec_fw);
-+	amdgpu_ucode_release(&adev->gfx.imu_fw);
- 
- 	kfree(adev->gfx.rlc.register_list_format);
- }
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -494,6 +494,7 @@ static void gfx_v12_1_free_microcode(str
- {
- 	amdgpu_ucode_release(&adev->gfx.rlc_fw);
- 	amdgpu_ucode_release(&adev->gfx.mec_fw);
-+	amdgpu_ucode_release(&adev->gfx.imu_fw);
- 
- 	kfree(adev->gfx.rlc.register_list_format);
- }
+-		ret = smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_SetHardMinGfxClk,
++		ret = smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_SetSoftMinGfxclk,
+ 						      smu->gfx_actual_hard_min_freq,
+ 						      NULL);
+ 		if (ret) {
 
 
