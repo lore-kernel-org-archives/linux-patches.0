@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384922;
-	b=T27If5Itkhq3lDGqlxxZKwFlCUXRr7hksNa9qaUvwUm8uPlNcF02z38qaTYv3ADfVhMZ
-	 5LTcdeQL4DahcH18JCr9REW47YpjKGrIjGGTBoTUHUoO8F2Al4epmmW4LGtWEXxdvOCvh
-	 8bznkzCFMhmTIvyTXUL3YlByfRO0j7olfDVF0Lr+mHbeSnkmxkIpQww+tUXeaoFIf8sYC
-	 UO3SawghgE4Gfup3kGRVlviVoLDndMLV47ZFk6CTtrW57L8AjlPMF3QgdwBhCOxiRy7hU
-	 uMMiMYWvZ2AJI5EdmUcJsb9h8SOUyIL1nw5rbrQ/F7ANzyBFmzUn+8BUvGjGB/7RkAA==
+	t=1796384925;
+	b=DWLTNLEgIH6CAfrKdLu300vSP8tSqt9XSOG91XPYqxeWWHRwa7/OIm6UE0E4NWj53rqA
+	 2owDaKz0E0caWMNFCsTneA7NdFlsmB5lBMFf7B5PRS/5fIv6YLRR1B4gOHbpMECQfkPcS
+	 /dVFR5auHVr/8C9NWGKrV1FKjGc8JJLXfuAV7jbuGExG8KFzOs90UlOQLfipeeP+KLtnD
+	 Obo5lmNePF2HEBwQT1ce9l9w/b8l58qd9/gjyq0CMm0joQGofGEp5l3ts0MTN9tTsok96
+	 cbJQQjUR2XTSqt1j6y3wT0bU6JMb3LdRJfh6Y6NnDlpwxe+G/ImX+ytsSVBRqbbb0bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384925;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0L8HOjiiUgX+8KGH0ZMhX/xpfl/l7jSJaDWcPD8kM9g=;
-	b=jNnubaxAkLC1jz+rFeW6BzXYHbv0q0WMvWoEDqI2Zefmd3wKTB4sbR2OZqWac7ezcayq
-	 hL5XxrzOaeTvIEx4uyBvsviee+o3a4T8OHE95PxfYYPPFYDh/20ArPmSgCp80S2fPOr7d
-	 OVT6swmN6zaxStV14V1fttfBzIvus4qbWgzRGfGLOE3XsrHVb6tS2w2HtItpCL0AHWhXS
-	 0HNRz0Sbls+J+Ij76w98dQPiv7K1d5tSVRZ8BrgCiZkBbWIBuV40Z+w5I6J9ye637QDA1
-	 XZUKCpUebw/neSU2AXMI8ZO3Ll6Et/RFvSGl4Or2uYxqRic6VurBMMPwggQ4a6bRRgQ==
+	bh=IG3BwOo3zGOGj37UCKk0Y2liwHzyeawRBbKXs5mWlhM=;
+	b=BXwosocDkZnLdKRZ7Lf8eNaBhwzBcIa9OSQuzTBTe7MoY9h72GwlUeLhO/res+373VI8
+	 Wm7JJaXAHEwtZmQ0/hgWTPeNpwx+u7AvElFxhIEWXmFfYusX/VuRoExgpLlCWeeUO4Z3U
+	 QKnp6mIVtNoHweRtnPZV1gjxwBX7LogV7ewm9EcduUPCEi/TTSgTmpKA9mdIoBpn48TXj
+	 NxA2jbbvwg/3B+szr1T34v+Z6NtL1eqfO8Z7vMPbLSBgVy8SYlPtOZfwSjJbC1GzshD4P
+	 r7VRI2vpbxRTwkp6ah5+E4SPX3A8e4uxoIJBb2WzdZOvBfmegzGYglqlHph0/+nRorA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DwspQTTn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IywDWPD4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4361B606A339;
-	Fri,  4 Dec 2026 11:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63CB606A322;
+	Fri,  4 Dec 2026 11:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DwspQTTn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93BC61F000CE;
-	Fri,  4 Dec 2026 11:48:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IywDWPD4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C811F000CE;
+	Fri,  4 Dec 2026 11:48:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384922;
-	bh=0L8HOjiiUgX+8KGH0ZMhX/xpfl/l7jSJaDWcPD8kM9g=;
+	s=korg; t=1796384924;
+	bh=IG3BwOo3zGOGj37UCKk0Y2liwHzyeawRBbKXs5mWlhM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DwspQTTn9JOWuC9HGrPOmOXttxWL/ChcnouN8sowoaod6PfmaVnUAEkSIWVXafPpU
-	 K+GfjmxMY6NzA6Jaalmx/pR2UROJ7Y/zL2vhpaEZ8gW9NLeJyv1lGNzXZi5mu8Axa6
-	 A+nRWwxaXheJAhefBsbS60xrOgnwFLSYql+hYyts=
+	b=IywDWPD4EBRwVg6Eofm99mliq68/p1S8HwQTnyMD+i4gmYSWq0bb9m1+p0GOmV+1l
+	 K7wklPUFS770z1vssjONQseDCK5cVF0HFtsn2MK517Wt3ZH2oib01fOjpEsOBlgfJZ
+	 gSu3dV3eAmyShIVAMMOE0vcdaWuBsXmyh6/WU0Dc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Yishai Hadas <yishaih@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0349/1167] RDMA/vmw_pvrdma: Pin QP and SRQ rings writable to match device DMA write access
-Date: Fri,  4 Dec 2026 18:56:16 +0900
-Message-ID: <20261204100711.080916212@linuxfoundation.org>
+Subject: [PATCH 6.6 0350/1167] RDMA/mlx5: Fix mlx5_ib_dev_res_init() failure when XRC cap is absent
+Date: Fri,  4 Dec 2026 18:56:17 +0900
+Message-ID: <20261204100711.107036696@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,65 +70,126 @@ Content-Transfer-Encoding: 8bit
 
 From: Yishai Hadas <yishaih@nvidia.com>
 
-[ Upstream commit 89abac4b60b708037595255ea2614b6967c86ee5 ]
+[ Upstream commit 4354ab7a85d1ddd45a8a3337227fad5b37b44902 ]
 
-pvrdma embeds a pvrdma_ring_state header directly inside the QP and SRQ
-ring buffers, and the hypervisor writes cons_head into that header.
-Pinning with access=0 does not force a private page copy (no
-FOLL_WRITE), so the hypervisor may write into a shared page.
+mlx5_ib_dev_res_init() returns -EOPNOTSUPP when the firmware XRC
+capability is absent, failing driver probe on XRC-less devices.
 
-Pass IB_ACCESS_LOCAL_WRITE for all three rings. The SRQ ring_state is
-not currently used by the driver but is pinned writable for consistency.
+Make XRC optional throughout the devr resource path: initialize cq_lock
+and srq_lock unconditionally (needed for every QP creation), skip xrcd
+allocation and the XRC-type placeholder SRQ (s0) when xrc=0, and guard
+their cleanup paths accordingly.
 
-Fixes: 29c8d9eba550 ("IB: Add vmw_pvrdma driver")
+Fixes: f4375443b786 ("RDMA/mlx5: Get XRCD number directly for the internal use")
 Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
-Link: https://patch.msgid.link/20260915140933.40580-4-yishaih@nvidia.com
+Link: https://patch.msgid.link/20260915140933.40580-9-yishaih@nvidia.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: Replaced upstream's ib_umem_get_va() calls with ib_umem_get() (same arguments) in the QP and SRQ ring pinning, and re-aligned the continuation lines. ]
+[ sashal: Wrapped the XRC-guarded s0 SRQ creation and its failure path as upstream does, but kept the older single-line err=%d with ret in the mlx5_ib_err messages instead of err=%pe. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c  | 6 ++++--
- drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c | 3 ++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ drivers/infiniband/hw/mlx5/main.c | 52 +++++++++++++++++++------------
+ 1 file changed, 32 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c b/drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c
-index 98b2a0090bf2a..3017a4080235d 100644
---- a/drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c
-+++ b/drivers/infiniband/hw/vmw_pvrdma/pvrdma_qp.c
-@@ -270,7 +270,8 @@ int pvrdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *init_attr,
- 				/* set qp->sq.wqe_cnt, shift, buf_size.. */
- 				qp->rumem = ib_umem_get(ibqp->device,
- 							ucmd.rbuf_addr,
--							ucmd.rbuf_size, 0);
-+							ucmd.rbuf_size,
-+							IB_ACCESS_LOCAL_WRITE);
- 				if (IS_ERR(qp->rumem)) {
- 					ret = PTR_ERR(qp->rumem);
- 					goto err_qp;
-@@ -282,7 +283,8 @@ int pvrdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *init_attr,
- 			}
+diff --git a/drivers/infiniband/hw/mlx5/main.c b/drivers/infiniband/hw/mlx5/main.c
+index 2b7c1746a2836..86512e9627045 100644
+--- a/drivers/infiniband/hw/mlx5/main.c
++++ b/drivers/infiniband/hw/mlx5/main.c
+@@ -2949,7 +2949,7 @@ int mlx5_ib_dev_res_srq_init(struct mlx5_ib_dev *dev)
+ {
+ 	struct mlx5_ib_resources *devr = &dev->devr;
+ 	struct ib_srq_init_attr attr;
+-	struct ib_srq *s0, *s1;
++	struct ib_srq *s0 = NULL, *s1;
+ 	int ret = 0;
  
- 			qp->sumem = ib_umem_get(ibqp->device, ucmd.sbuf_addr,
--						ucmd.sbuf_size, 0);
-+						ucmd.sbuf_size,
-+						IB_ACCESS_LOCAL_WRITE);
- 			if (IS_ERR(qp->sumem)) {
- 				if (!is_srq)
- 					ib_umem_release(qp->rumem);
-diff --git a/drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c b/drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c
-index bdc2703532c6c..99748f0f296dd 100644
---- a/drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c
-+++ b/drivers/infiniband/hw/vmw_pvrdma/pvrdma_srq.c
-@@ -146,7 +146,8 @@ int pvrdma_create_srq(struct ib_srq *ibsrq, struct ib_srq_init_attr *init_attr,
- 		goto err_srq;
+ 	/*
+@@ -2967,17 +2967,25 @@ int mlx5_ib_dev_res_srq_init(struct mlx5_ib_dev *dev)
+ 	if (ret)
+ 		goto unlock;
+ 
+-	memset(&attr, 0, sizeof(attr));
+-	attr.attr.max_sge = 1;
+-	attr.attr.max_wr = 1;
+-	attr.srq_type = IB_SRQT_XRC;
+-	attr.ext.cq = devr->c0;
+-
+-	s0 = ib_create_srq(devr->p0, &attr);
+-	if (IS_ERR(s0)) {
+-		ret = PTR_ERR(s0);
+-		mlx5_ib_err(dev, "Couldn't create SRQ 0 for res init, err=%d\n", ret);
+-		goto unlock;
++	/*
++	 * s0 is an XRC-type placeholder SRQ used as the default XRQN for
++	 * XRC QPs.  Skip it when XRC is absent; all devr->s0 accesses in
++	 * qp.c are inside XRC QP paths that the verbs layer blocks before
++	 * reaching this driver when xrc=0, so NULL is safe.
++	 */
++	if (MLX5_CAP_GEN(dev->mdev, xrc)) {
++		memset(&attr, 0, sizeof(attr));
++		attr.attr.max_sge = 1;
++		attr.attr.max_wr = 1;
++		attr.srq_type = IB_SRQT_XRC;
++		attr.ext.cq = devr->c0;
++
++		s0 = ib_create_srq(devr->p0, &attr);
++		if (IS_ERR(s0)) {
++			ret = PTR_ERR(s0);
++			mlx5_ib_err(dev, "Couldn't create SRQ 0 for res init, err=%d\n", ret);
++			goto unlock;
++		}
  	}
  
--	srq->umem = ib_umem_get(ibsrq->device, ucmd.buf_addr, ucmd.buf_size, 0);
-+	srq->umem = ib_umem_get(ibsrq->device, ucmd.buf_addr, ucmd.buf_size,
-+				IB_ACCESS_LOCAL_WRITE);
- 	if (IS_ERR(srq->umem)) {
- 		ret = PTR_ERR(srq->umem);
- 		goto err_srq;
+ 	memset(&attr, 0, sizeof(attr));
+@@ -2989,7 +2997,8 @@ int mlx5_ib_dev_res_srq_init(struct mlx5_ib_dev *dev)
+ 	if (IS_ERR(s1)) {
+ 		ret = PTR_ERR(s1);
+ 		mlx5_ib_err(dev, "Couldn't create SRQ 1 for res init, err=%d\n", ret);
+-		ib_destroy_srq(s0);
++		if (s0)
++			ib_destroy_srq(s0);
+ 		goto unlock;
+ 	}
+ 
+@@ -3006,8 +3015,11 @@ static int mlx5_ib_dev_res_init(struct mlx5_ib_dev *dev)
+ 	struct mlx5_ib_resources *devr = &dev->devr;
+ 	int ret;
+ 
++	mutex_init(&devr->cq_lock);
++	mutex_init(&devr->srq_lock);
++
+ 	if (!MLX5_CAP_GEN(dev->mdev, xrc))
+-		return -EOPNOTSUPP;
++		return 0;
+ 
+ 	ret = mlx5_cmd_xrcd_alloc(dev->mdev, &devr->xrcdn0, 0);
+ 	if (ret)
+@@ -3019,9 +3031,6 @@ static int mlx5_ib_dev_res_init(struct mlx5_ib_dev *dev)
+ 		return ret;
+ 	}
+ 
+-	mutex_init(&devr->cq_lock);
+-	mutex_init(&devr->srq_lock);
+-
+ 	return 0;
+ }
+ 
+@@ -3032,10 +3041,13 @@ static void mlx5_ib_dev_res_cleanup(struct mlx5_ib_dev *dev)
+ 	/* After s0/s1 init, they are not unset during the device lifetime. */
+ 	if (devr->s1) {
+ 		ib_destroy_srq(devr->s1);
+-		ib_destroy_srq(devr->s0);
++		if (devr->s0)
++			ib_destroy_srq(devr->s0);
++	}
++	if (MLX5_CAP_GEN(dev->mdev, xrc)) {
++		mlx5_cmd_xrcd_dealloc(dev->mdev, devr->xrcdn1, 0);
++		mlx5_cmd_xrcd_dealloc(dev->mdev, devr->xrcdn0, 0);
+ 	}
+-	mlx5_cmd_xrcd_dealloc(dev->mdev, devr->xrcdn1, 0);
+-	mlx5_cmd_xrcd_dealloc(dev->mdev, devr->xrcdn0, 0);
+ 	/* After p0/c0 init, they are not unset during the device lifetime. */
+ 	if (devr->c0) {
+ 		ib_destroy_cq(devr->c0);
 -- 
 2.53.0
 
