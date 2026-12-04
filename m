@@ -1,57 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388106;
-	b=pfwpzAqt0eepEUnXFzTStJtpkiBYTCK0jDqGTep/hhbFz25AWWOq9QEBYv2rDJ5WNWmP
-	 2HbNqgDLLayavBx+x5zJH1OesVWcwMVlFAx9Zy08Fdc8ocqeoPAD10qx2QjdU5IzXNMDM
-	 m7JPt1eP9uAcQMwIcwJuBsYVzU6FFJXyWMVYT7kyowt8F1/o5V61eI6Uj0fPDaflT/w5g
-	 sx9EojSw/QoLAO0OJa3IpdevEKUM4t8TxUaFuJ99ZvvYEleCpEBQPGopQMB5ljtzZdoT5
-	 LFYoOpZ6fGu1ngZcxxcD/wDqI5f3MxSKNg06xu96J4Q2kINyYqKQvFhfJ/VjN6fxwMw==
+	t=1796388109;
+	b=4nidd+gQY483Ehuj9ga+SqKZQgp5z3H8V/9pKgSwqiePfsNYX2O8H+6EhxbtZqdMcXG3
+	 6ZznGx+4hdnfGsZrvAhw0kStDgD64zz0Ecrzy0COf6HYWCVv+rpn1Hg6aqqTwUoeX7tEi
+	 HBZw9Xs4+tc+DCNFOeajo/iy40v2JNkXMIhG14oBHdu8y1vTSWO5hVOiuJb4Pyl3Np978
+	 b9F6hTf29XH/xBssPiEDcW74XWmHYzXVabdl0VmgK3f2bwHh9daZtC2piflux7vhiOK/E
+	 3EJFwzeWVqwVzDTSZT7ADR45bKyl7BZKEbKqJNCw9DWVBfV/qro053gm3bVFtcaJtHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388109;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zoZgQjqjFhLPheLCCaB9DYyp1dXdy1+1jijuOgff2HI=;
-	b=szlEpZPzfmSJe2nY113K+GR8Vq/2gWc+q9dye+vicI32WrhCYo4oX89I+p8xOsOUnw3n
-	 YHBV+pu7JfKwObITof1fkF1vWi8dLSYnJHaxxbzj13W5OqxBRUZZxE4UNH1tuC+m8Clmb
-	 JY+3A5bV6oPqmAe9sdN9vAQLsoTFT0Y6Tct9iyi20ZWPRglpypUWm+OVnIW5ryKLcKhPV
-	 lWz4w0iO5WqwK4TNAK0vGE0t62BnOA+7fB1eOoRTlIWMcS6D7PsuDHBvPtk++v/BGyUSI
-	 XzCkwcOdE4qF9GQP6Fyyb+jTtcsiaqKq7zk8IGEvM4TuZNPcIMOQTbmRb0bKTKS1SVg==
+	bh=ZUVmj7DEzALcRX0dRASg25JMiJziXZRkeOIw6cKSvGI=;
+	b=bEnT3JbvxXSm7txC+udF1/U1oW/EpZqEbW96tU2D4ih6NWnEVhfDyigCYZIbITf9x7EX
+	 ShDFk6e85vGsLw3msavimzuXA40Yqml3ncM030YzbYVtwnKEBOl38r81VgAF7CHebdNkX
+	 cxVyBfCrvg3J3obxbPu9fKAufrr+hzJ2427WwabPOHwU96tHKgFV2jeYm1Zf3UaLxWM0/
+	 nHAg01lrAJBUFaRJGsoNkaS4b6dwgfK4uOW3SAqnA3/zYHDDrGuQ2d/x/3vMVPyPSDUmE
+	 PhiQ4jsVcwBWbCfnZcviptdBrrKOdZp9fCW1d417wYxnTy9wD0+udhIkm7AjtmIKsGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pxWcKD7U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MbPDRLg+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568FC606A322;
-	Fri,  4 Dec 2026 12:41:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01208606A337;
+	Fri,  4 Dec 2026 12:41:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pxWcKD7U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C541F000CE;
-	Fri,  4 Dec 2026 12:41:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MbPDRLg+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B151F000C2;
+	Fri,  4 Dec 2026 12:41:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388106;
-	bh=zoZgQjqjFhLPheLCCaB9DYyp1dXdy1+1jijuOgff2HI=;
+	s=korg; t=1796388108;
+	bh=ZUVmj7DEzALcRX0dRASg25JMiJziXZRkeOIw6cKSvGI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pxWcKD7UfaaJ+PvTM4Lw2H6D8ByoW1ra7uTpNmLENVAbo5kEVk9OforK3FfUTRg7e
-	 ZDrMgek37bUl1GXu2dLh7ds0kw2N23KPL4Ad0PZnxWQicVtmCT1r3WdcNy3qa3pTQi
-	 djQicchD8aRJMiRODuKpaxHOspOVhy5yzaqXUP3g=
+	b=MbPDRLg+8n0l2tKbHuhQrnRr1uFUtGjtbP1Z2DHowaY8stud5xf4bSPhscix1t6d6
+	 MmhQe3T0+d1G/cw3+Zv4TqM4mIWwlOuwD0jfDWtd6yXvnlafzYBDFX26qSPB8uHX4k
+	 bxGSf/tekoZ7QRhZy8LtiXzytEdxGJQHLlvTGaQk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+512459401510e2a9a39f@syzkaller.appspotmail.com,
-	syzbot+1659aaaaa8d9d11265d7@syzkaller.appspotmail.com,
-	Edward Adam Davis <eadavis@qq.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org,
-	Bin Lan <lanbincn@139.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0485/1059] ext4: avoid infinite loops caused by residual data
-Date: Fri,  4 Dec 2026 19:00:16 +0900
-Message-ID: <20261204100656.805001176@linuxfoundation.org>
+	Kyle Zeng <kylebot@openai.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Subject: [PATCH 6.1 0486/1059] macsec: reject frames that decapsulate into runt Ethernet frames
+Date: Fri,  4 Dec 2026 19:00:17 +0900
+Message-ID: <20261204100656.829555344@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,88 +67,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Edward Adam Davis <eadavis@qq.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 5422fe71d26d42af6c454ca9527faaad4e677d6c ]
+commit 1d5e2c57e9ffc134e14b3f837c8d7c53b508bd22 upstream.
 
-On the mkdir/mknod path, when mapping logical blocks to physical blocks,
-if inserting a new extent into the extent tree fails (in this example,
-because the file system disabled the huge file feature when marking the
-inode as dirty), ext4_ext_map_blocks() only calls ext4_free_blocks() to
-reclaim the physical block without deleting the corresponding data in
-the extent tree. This causes subsequent mkdir operations to reference
-the previously reclaimed physical block number again, even though this
-physical block is already being used by the xattr block. Therefore, a
-situation arises where both the directory and xattr are using the same
-buffer head block in memory simultaneously.
+When an SCI is unknown and the C bit is clear, macsec_handle_frame()
+removes the SecTAG and the default ICV without checking how much of the
+frame remains. A short frame can therefore become an skb shorter than
+ETH_HLEN. eth_type_trans() cannot pull its Ethernet header, and a second
+stacked MACsec device can copy stale skb headroom into a packet delivered
+to a packet socket.
 
-The above causes ext4_xattr_block_set() to enter an infinite loop about
-"inserted" and cannot release the inode lock, ultimately leading to the
-143s blocking problem mentioned in [1].
+The matched-SCI path has a related hole: macsec_validate_skb() accepts a
+short_length of one, so a frame that passes the existing length check can
+still become a 13-byte Ethernet frame.
 
-If the metadata is corrupted, then trying to remove some extent space
-can do even more harm. Also in case EXT4_GET_BLOCKS_DELALLOC_RESERVE
-was passed, remove space wrongly update quota information.
-Jan Kara suggests distinguishing between two cases:
+Require enough bytes for the MACsec overhead and a complete Ethernet
+header before decapsulating an unknown-SCI frame. Apply the same bound
+in macsec_validate_skb(), using the selected SecY's ICV length, to cover
+the no-SA, synchronous-decrypt and asynchronous-decrypt delivery paths.
+Leave other unknown-SCI handling unchanged.
 
-1) The error is ENOSPC or EDQUOT - in this case the filesystem is fully
-consistent and we must maintain its consistency including all the
-accounting. However these errors can happen only early before we've
-inserted the extent into the extent tree. So current code works correctly
-for this case.
-
-2) Some other error - this means metadata is corrupted. We should strive to
-do as few modifications as possible to limit damage. So I'd just skip
-freeing of allocated blocks.
-
-[1]
-INFO: task syz.0.17:5995 blocked for more than 143 seconds.
-Call Trace:
- inode_lock_nested include/linux/fs.h:1073 [inline]
- __start_dirop fs/namei.c:2923 [inline]
- start_dirop fs/namei.c:2934 [inline]
-
-Reported-by: syzbot+512459401510e2a9a39f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=1659aaaaa8d9d11265d7
-Tested-by: syzbot+1659aaaaa8d9d11265d7@syzkaller.appspotmail.com
-Reported-by: syzbot+1659aaaaa8d9d11265d7@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=512459401510e2a9a39f
-Tested-by: syzbot+1659aaaaa8d9d11265d7@syzkaller.appspotmail.com
-Signed-off-by: Edward Adam Davis <eadavis@qq.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Tested-by: syzbot+512459401510e2a9a39f@syzkaller.appspotmail.com
-Link: https://patch.msgid.link/tencent_43696283A68450B761D76866C6F360E36705@qq.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
-[ Minor context conflict resolved. ]
-Signed-off-by: Bin Lan <lanbincn@139.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: c09440f7dcb3 ("macsec: introduce IEEE 802.1AE driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/extents.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/net/macsec.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index d95bc66f07433..174cc15e3b260 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -4389,9 +4389,13 @@ int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
+--- a/drivers/net/macsec.c
++++ b/drivers/net/macsec.c
+@@ -399,8 +399,10 @@ static bool macsec_validate_skb(struct s
+ 	int len = skb->len - 2 * ETH_ALEN;
+ 	int extra_len = macsec_extra_len(!!(h->tci_an & MACSEC_TCI_SC)) + icv_len;
  
- 	err = ext4_ext_insert_extent(handle, inode, &path, &newex, flags);
- 	if (err) {
--		if (allocated_clusters) {
-+		/*
-+		 * Gracefully handle out of space conditions. If the filesystem
-+		 * is inconsistent, we'll just leak allocated blocks to avoid
-+		 * causing even more damage.
-+		 */
-+		if (allocated_clusters && (err == -EDQUOT || err == -ENOSPC)) {
- 			int fb_flags = 0;
--
- 			/*
- 			 * free data blocks we just allocated.
- 			 * not a good idea to call discard here directly,
--- 
-2.53.0
-
+-	/* a) It comprises at least 17 octets */
+-	if (skb->len <= 16)
++	/* a) It comprises at least 17 octets. The SecTAG and ICV must
++	 * also leave a complete Ethernet header.
++	 */
++	if (skb->len < ETH_HLEN + extra_len)
+ 		return false;
+ 
+ 	/* b) MACsec EtherType: already checked */
+@@ -1327,9 +1329,12 @@ drop_direct:
+ nosci:
+ 	/* 10.6.1 if the SC is not found */
+ 	cbit = !!(hdr->tci_an & MACSEC_TCI_C);
+-	if (!cbit)
+-		macsec_finalize_skb(skb, MACSEC_DEFAULT_ICV_LEN,
+-				    macsec_extra_len(macsec_skb_cb(skb)->has_sci));
++	if (!cbit) {
++		len = macsec_extra_len(macsec_skb_cb(skb)->has_sci);
++		if (skb->len < ETH_HLEN + len + MACSEC_DEFAULT_ICV_LEN)
++			goto drop_nosc;
++		macsec_finalize_skb(skb, MACSEC_DEFAULT_ICV_LEN, len);
++	}
+ 
+ 	list_for_each_entry_rcu(macsec, &rxd->secys, secys) {
+ 		struct sk_buff *nskb;
 
 
