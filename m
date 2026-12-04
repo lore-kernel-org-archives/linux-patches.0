@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385067;
-	b=VTytnQECcWZu0BkAjyAN4Q4zEwm6JWqsDX7PlvNb75o8ipoE4oO9ZCGNiR19Co0adm6V
-	 SRJsk1QKp7M98Hi7Ac6MHvE/EqRhrzyIAWI3p1tvQ4ZrN9K05Q6nQVXUao4qfkCqa5D/8
-	 XXkcA5C3PKgYGY3QiVcuSIFILbBAHxdSNLnfgLzCtvf447SyBA3O0pW45thxtWu7uctV9
-	 u4FpW2iC78nYUFFPDoCSvqjPAelCI0FHqESTbIBEy/kWxY+XOh3dkxG7LY4EKfJMwoExl
-	 knNgMQ1Duh500QDTwO7djGaW44tyvuETtJHegD579Wn9kmohWSE2I+VPE1iB+/P93UQ==
+	t=1796385069;
+	b=KhDd/y98WicaqMi+db68qWiko0wx8WF8vNfo0MsLmIFmRl/3jYtXf5dZuAkgbJOpTqt9
+	 E8FegYyOU6XpFPt7/fe5azQp2FHuwhOPF7vz7lgWjglB7GDRo0dSrP9xGX6DRoa2n5+vO
+	 l6eydBouQoXpmy0ZF0vAzmPSqR0tg2f3x0euFXCBpMJqxHv1qQJiUAOxEVtj3kYq3sY6f
+	 /sb24yo8EAtNg0+wVDJMOGRyC6QqFW+4+RCeyVfLvkOUyPQJBMEkbgaOT5N95NyEEj9Q/
+	 nKXhxgLjDyEHuYNphBYVU5tqdDi78I4X9tz4gKdAVXvekLp1CgkCBuwsO4agwWE/Arg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385069;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3pS+ezCHw79uK6na4C1yAA2rYfZmMMF8HXFIjkjUmRI=;
-	b=jJZas/UoDLXz8N07T/+IUvzd6fqYmGscyICMibLCGQG65Lz+LDJl7l+/Na3Bthjwoayg
-	 vfgRvE62g+sjw1QK1gawWSzpFExXcH+PKr05HgPZIdhuc5m/nUFb90cqiTFASc+f6t/w8
-	 /fc7jZ6a7lFH9JHTAzcd+3Hei55K9H7BVFOquEtdMmwlKrtsK5H6TIvxr11ool2+InhUM
-	 7koFARveJx6kkXNqjWby64X2quNSWs2tDdbYzsy/XiSCqXoNH1oluMfyT32HYzIT80XO/
-	 2b07ciuMljzxed5hXwrDCvh1UZGyDs7PpQNpYiCBg0ibBEhpQanjCKJQhN2LgSldLUw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xyVm3B5VVxV3JC7VzIhpW1nSvEmHDiiFUPF9wAwBKHU=;
+	b=ywtVtU0xSzFJG4pYLTqF1W4LYXqJOlFppzpjCZbe1Du8Ufpa3Te/kduqN1GcCjgTb4ze
+	 6m/+4UPtgzqBm5jbhs/glIgMS1E0naG5sAz6srJMMoIaqYJ1fXxCTa5t8Zo3hzAXzrIPP
+	 H5z5Oy9b9Dx6Wqj0szBJwuR6FEfkm1yk/tV9X63KP19pqrYh+4ZAPycafxvCreyjQCJsW
+	 mxUKOHiwhg4nAXgMh/Fn1UV/abCVwhjLU8WOMP3qxhjXxxxRqFuiaob+hIZueIMcsMS52
+	 FFdl8PXJxCSRfmoiQTVQtgQjGXSXBB3WDr2TLxxcUpgVeNzaFb+nyaFBbikVOr3G5Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lw2IfN1a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gzy5XI8Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A71606A32C;
-	Fri,  4 Dec 2026 11:51:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D268606A322;
+	Fri,  4 Dec 2026 11:51:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lw2IfN1a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDA81F000CE;
-	Fri,  4 Dec 2026 11:51:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gzy5XI8Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6B51F000C2;
+	Fri,  4 Dec 2026 11:51:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385066;
-	bh=3pS+ezCHw79uK6na4C1yAA2rYfZmMMF8HXFIjkjUmRI=;
+	s=korg; t=1796385069;
+	bh=xyVm3B5VVxV3JC7VzIhpW1nSvEmHDiiFUPF9wAwBKHU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lw2IfN1aXU4rk4Ixd7oMiHmtSPA+yQ3KpszoyX9ytOU4vcgsDen5dz9B88biCF7ab
-	 VWQ5ELmpqUf9a/yfdk/6/ta4arWKUx1SIHq4we4hkk2nbB2cg00GcFZkM/SAkap20G
-	 p0BXG3yVYTm5r+MOTWk8hD5nuRXfuyccg3HzvFbg=
+	b=Gzy5XI8QpGeyd24sM3EpjTOwhuvqXbapQNm3Cziuc9MVkSVdswcI2abnyOJpHBb0Y
+	 +nqxWwrGA69hj70GbCQFZWCXUaGztNflEkyEil7sIPlJYNfTXMZqk7XkMCFKVM1Cti
+	 pQ1+4brV+CMBR0J7iaG2Q/UpoYOEUaPBQYSsMXsM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0404/1167] platform/x86/amd/pmc: clear devm-managed pointers on remove to prevent stale reuse
-Date: Fri,  4 Dec 2026 18:57:11 +0900
-Message-ID: <20261204100712.548595070@linuxfoundation.org>
+Subject: [PATCH 6.6 0405/1167] ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE
+Date: Fri,  4 Dec 2026 18:57:12 +0900
+Message-ID: <20261204100712.574041664@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,59 +62,237 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit c9ba86f5411730ebd333d94b9e1aa8f652dc743f ]
+[ Upstream commit 50f413b83b31ea8d8ee4276165ab95ed5ab0e10f ]
 
-The driver stores its state in a single file-scope static struct
-amd_pmc_dev, which is reused on every bind. Its regbase, smu_virt_addr,
-stb_virt_addr and fch_virt_addr members are MMIO mappings created with
-devm_ioremap().
+A PCM DMA buffer must remain allocated until explicit DMA synchronization
+finishes. snd_pcm_delay() calls snd_pcm_dma_buffer_sync() after dropping
+the stream lock, without participating in the buffer-access exclusion
+used by HW_FREE.
 
-On unbind the driver core unmaps these mappings, but it does not clear
-the pointers in the static struct. Since the struct is not freed, the
-members keep pointing at the now-unmapped addresses.
+With a managed NONCONTIG buffer requiring explicit sync, HW_PARAMS can
+allocate a separate runtime descriptor when the requested ring exceeds
+the preallocation. In PREPARED state with mmap_count zero, concurrent
+HWSYNC and HW_FREE calls on the same open PCM file can interleave:
 
-On the next bind, the probe path re-maps a region only when its pointer
-is still NULL, so the stale pointer is reused and the following
-memcpy_fromio()/ioread32() touches freed MMIO, causing use-after-unmap
-crash. Clear these pointers in amd_pmc_remove() so the next probe re-maps
-them instead of reusing stale ones.
+1. HWSYNC checks the state in snd_pcm_delay() under the stream lock and
+   releases that lock.
+2. The sync helper fetches runtime->dma_buffer_p and enters
+   snd_dma_noncontig_sync() with that descriptor.
+3. HW_FREE takes the negative buffer-access count, checks PREPARED under
+   the stream lock, releases the lock, and frees the DMA allocation and
+   dynamic descriptor through snd_pcm_lib_free_pages().
+4. The sync callback resumes and reads the freed descriptor.
 
-Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Fixes: 156ec4731cb22b ("platform/x86: amd-pmc: Add AMD platform support for S2Idle")
-Link: https://patch.msgid.link/20260929155609.1712638-1-Shyam-sundar.S-k@amd.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-[ sashal: Added the four NULL assignments at the end of amd_pmc_remove() after mutex_destroy(), since the MP2 STB deinit call in the upstream context is not present in this tree. ]
+The stream lock does not cover the allocation's release, and the sync
+operation has no positive buffer-access count to prevent it. The stale
+read causes a use-after-free in snd_dma_noncontig_sync(). DELAY uses the
+same snd_pcm_delay() path.
+
+Take a positive buffer-access count before checking the state and keep it
+until the DMA sync finishes, as the transfer and mmap paths already do.
+HW_FREE then returns -EBUSY while this access is active. If a buffer
+writer has already entered, snd_pcm_delay() returns -EBUSY before using
+the buffer. Keep the sync outside the stream lock and balance the count
+on the state-error path as well.
+
+KASAN report as below:
+
+    BUG: KASAN: slab-use-after-free in snd_dma_noncontig_sync+0x295/0x310 [snd_pcm]
+    Read of size 4 at addr ffff888108f58584 by task pcm-uaf-fixture/487
+
+    CPU: 1 UID: 0 PID: 487 Comm: pcm-uaf-fixture Not tainted 7.2.0-rc6-pmb-alsa-functional-v2+ #1 PREEMPT(lazy)
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? snd_dma_noncontig_sync+0x295/0x310 [snd_pcm]
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? snd_dma_noncontig_sync+0x295/0x310 [snd_pcm]
+     kasan_report+0xe0/0x110
+     ? snd_dma_noncontig_sync+0x295/0x310 [snd_pcm]
+     ? __pfx_snd_dma_noncontig_sync+0x10/0x10 [snd_pcm]
+     snd_dma_noncontig_sync+0x295/0x310 [snd_pcm]
+     ? __pfx_snd_dma_noncontig_sync+0x10/0x10 [snd_pcm]
+     snd_dma_buffer_sync+0xc9/0x110 [snd_pcm]
+     snd_pcm_delay+0x3bd/0x550 [snd_pcm]
+     snd_pcm_common_ioctl+0x1e7/0x3aa0 [snd_pcm]
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? do_vfs_ioctl+0x1f5/0x1280
+     ? __pfx_do_vfs_ioctl+0x10/0x10
+     ? ioctl_has_perm.constprop.0.isra.0+0x34f/0x500
+     ? __pfx_snd_pcm_common_ioctl+0x10/0x10 [snd_pcm]
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     snd_pcm_ioctl+0x76/0xb0 [snd_pcm]
+     ? __pfx_snd_pcm_ioctl+0x10/0x10 [snd_pcm]
+     __x64_sys_ioctl+0x163/0x1d0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+    RIP: 0033:0x7f1cae7ab91b
+    Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+    RSP: 002b:00007ffe12d544f0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+    RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 00007f1cae7ab91b
+    RDX: 0000000000000000 RSI: 0000000000004122 RDI: 0000000000000003
+    RBP: 00000000000001ee R08: 0000000000000073 R09: 00000000ffffffff
+    R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000003
+    R13: 0000000000000001 R14: 00005584f32b1398 R15: 00005584f32b2ce8
+     </TASK>
+
+    Allocated by task 487:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_kmalloc+0xaa/0xb0
+     __kmalloc_cache_noprof+0x251/0x610
+     snd_pcm_lib_malloc_pages+0x27c/0x9f0 [snd_pcm]
+     snd_pcm_hw_params+0x171c/0x1d10 [snd_pcm]
+     snd_pcm_common_ioctl+0x1f62/0x3aa0 [snd_pcm]
+     snd_pcm_ioctl+0x76/0xb0 [snd_pcm]
+     __x64_sys_ioctl+0x163/0x1d0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    Freed by task 499:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kfree+0x307/0x580
+     snd_pcm_lib_free_pages+0x1c9/0x420 [snd_pcm]
+     snd_pcm_common_ioctl+0x2bd3/0x3aa0 [snd_pcm]
+     snd_pcm_ioctl+0x76/0xb0 [snd_pcm]
+     __x64_sys_ioctl+0x163/0x1d0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    The buggy address belongs to the object at ffff888108f58580
+     which belongs to the cache kmalloc-64 of size 64
+    The buggy address is located 4 bytes inside of
+     freed 64-byte region [ffff888108f58580, ffff888108f585c0)
+
+    The buggy address belongs to the physical page:
+    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x108f58
+    flags: 0x200000000000000(node=0|zone=2)
+    page_type: f5(slab)
+    raw: 0200000000000000 ffff8881000428c0 dead000000000100 dead000000000122
+    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
+    page dumped because: kasan: bad access detected
+
+    Memory state around the buggy address:
+     ffff888108f58480: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+     ffff888108f58500: 00 00 00 00 00 06 fc fc fc fc fc fc fc fc fc fc
+    >ffff888108f58580: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+                       ^
+     ffff888108f58600: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+     ffff888108f58680: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+    ==================================================================
+    Disabling lock debugging due to kernel taint
+    ------------[ cut here ]------------
+    kernel BUG at kernel/dma/mapping.c:417!
+    Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+    CPU: 1 UID: 0 PID: 487 Comm: pcm-uaf-fixture Tainted: G    B               7.2.0-rc6-pmb-alsa-functional-v2+ #1 PREEMPT(lazy)
+    Tainted: [B]=BAD_PAGE
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    RIP: 0010:__dma_sync_sg_for_cpu+0x230/0x360
+    Code: df 48 c1 e8 03 80 3c 10 00 0f 85 fa 00 00 00 4c 8b 35 d4 6b 7a 09 e8 7f e2 17 00 83 fd 02 0f 86 39 fe ff ff e8 71 e2 17 00 90 <0f> 0b e8 69 e2 17 00 be 08 00 00 00 4c 89 ff e8 bc 5f 77 00 4c 89
+    RSP: 0018:ffff888111f3fc50 EFLAGS: 00010293
+    RAX: 0000000000000000 RBX: ffffffffc0250d10 RCX: ffffffff816d395f
+    RDX: ffff88810836ba00 RSI: ffff888108f58580 RDI: ffffffffc02510d8
+    RBP: 00000000ffff8881 R08: 0000000000000000 R09: fffffbfff804a239
+    R10: ffffffffc02511cf R11: 6e696c6261736944 R12: ffff888108f58580
+    R13: 0000000002ce00e5 R14: ffffffffc0258720 R15: 0000000000000000
+    FS:  00007f1cae69c780(0000) GS:ffff8881fd861000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 000055d1affa2480 CR3: 0000000108fc0003 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Call Trace:
+     <TASK>
+     snd_dma_noncontig_sync+0x15a/0x310 [snd_pcm]
+     ? __pfx_snd_dma_noncontig_sync+0x10/0x10 [snd_pcm]
+     snd_dma_buffer_sync+0xc9/0x110 [snd_pcm]
+     snd_pcm_delay+0x3bd/0x550 [snd_pcm]
+     snd_pcm_common_ioctl+0x1e7/0x3aa0 [snd_pcm]
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? do_vfs_ioctl+0x1f5/0x1280
+     ? __pfx_do_vfs_ioctl+0x10/0x10
+     ? ioctl_has_perm.constprop.0.isra.0+0x34f/0x500
+     ? __pfx_snd_pcm_common_ioctl+0x10/0x10 [snd_pcm]
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     snd_pcm_ioctl+0x76/0xb0 [snd_pcm]
+     ? __pfx_snd_pcm_ioctl+0x10/0x10 [snd_pcm]
+     __x64_sys_ioctl+0x163/0x1d0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+    RIP: 0033:0x7f1cae7ab91b
+    Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+    RSP: 002b:00007ffe12d544f0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+    RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 00007f1cae7ab91b
+    RDX: 0000000000000000 RSI: 0000000000004122 RDI: 0000000000000003
+    RBP: 00000000000001ee R08: 0000000000000073 R09: 00000000ffffffff
+    R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000003
+    R13: 0000000000000001 R14: 00005584f32b1398 R15: 00005584f32b2ce8
+     </TASK>
+    Modules linked in: snd_pcmtest snd_pcm
+    ---[ end trace 0000000000000000 ]---
+    RIP: 0010:__dma_sync_sg_for_cpu+0x230/0x360
+    Code: df 48 c1 e8 03 80 3c 10 00 0f 85 fa 00 00 00 4c 8b 35 d4 6b 7a 09 e8 7f e2 17 00 83 fd 02 0f 86 39 fe ff ff e8 71 e2 17 00 90 <0f> 0b e8 69 e2 17 00 be 08 00 00 00 4c 89 ff e8 bc 5f 77 00 4c 89
+    RSP: 0018:ffff888111f3fc50 EFLAGS: 00010293
+    RAX: 0000000000000000 RBX: ffffffffc0250d10 RCX: ffffffff816d395f
+    RDX: ffff88810836ba00 RSI: ffff888108f58580 RDI: ffffffffc02510d8
+    RBP: 00000000ffff8881 R08: 0000000000000000 R09: fffffbfff804a239
+    R10: ffffffffc02511cf R11: 6e696c6261736944 R12: ffff888108f58580
+    R13: 0000000002ce00e5 R14: ffffffffc0258720 R15: 0000000000000000
+    FS:  00007f1cae69c780(0000) GS:ffff8881fd861000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 000055d1affa2480 CR3: 0000000108fc0003 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Kernel panic - not syncing: Fatal exception
+    Kernel Offset: disabled
+    Rebooting in 1 seconds..
+
+Fixes: a25684a95646 ("ALSA: memalloc: Support for non-contiguous page allocation")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://patch.msgid.link/pm-pmb-d74585d187e0b1810c08-v2-25432d0951f67fdaa1a9@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ sashal: Kept the explicit snd_pcm_stream_lock_irq()/unlock_irq() calls in snd_pcm_delay() instead of upstream's scoped_guard(), since the scoped-guard cleanup is missing here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/platform/x86/amd/pmc/pmc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/core/pcm_native.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
-index 19abca2e46763..690df8746cf52 100644
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -1163,6 +1163,10 @@ static void amd_pmc_remove(struct platform_device *pdev)
- 	amd_pmc_dbgfs_unregister(dev);
- 	pci_dev_put(dev->rdev);
- 	mutex_destroy(&dev->lock);
-+	dev->regbase = NULL;
-+	dev->smu_virt_addr = NULL;
-+	dev->stb_virt_addr = NULL;
-+	dev->fch_virt_addr = NULL;
- }
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 96b1de0537d04..0d0f5af95faa8 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -3096,14 +3096,19 @@ static snd_pcm_sframes_t snd_pcm_forward(struct snd_pcm_substream *substream,
+ static int snd_pcm_delay(struct snd_pcm_substream *substream,
+ 			 snd_pcm_sframes_t *delay)
+ {
++	struct snd_pcm_runtime *runtime = substream->runtime;
+ 	int err;
  
- static const struct acpi_device_id amd_pmc_acpi_ids[] = {
++	/* Keep the DMA buffer alive through the sync below. */
++	if (!atomic_inc_unless_negative(&runtime->buffer_accessing))
++		return -EBUSY;
+ 	snd_pcm_stream_lock_irq(substream);
+ 	err = do_pcm_hwsync(substream);
+ 	if (delay && !err)
+ 		*delay = snd_pcm_calc_delay(substream);
+ 	snd_pcm_stream_unlock_irq(substream);
+ 	snd_pcm_dma_buffer_sync(substream, SNDRV_DMA_SYNC_CPU);
++	atomic_dec(&runtime->buffer_accessing);
+ 
+ 	return err;
+ }
 -- 
 2.53.0
 
