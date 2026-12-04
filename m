@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386954;
-	b=IMsj6MCXs3XnvDRPc4JQhBgW6aLz7jJM76Wv6TRArTp23BxusnMfYKasLhYnlsSWfMvD
-	 jdzTA6UNHWVqxkgjuwAeNMBYDngLbFmNBKcxYuUcXFDkgus5TVKknayq1V20QKiyHcw3M
-	 rTCE6KSBgu1H5l3AJcO/+CkhQDXvq2hBjI4lZHC6hF0xNAlt5n+3ndN1yXP4JETBhg8DR
-	 thQmHkPSgnLQ2iF0TDCQx74IJdHcvYzlW38SSXsaUHHSnFfeR4TDXqxO/AwazxWvC9Wqv
-	 NYE00Mp9O0fA/5ObEaDVff6M5QvB7IPok2ZWEMxCG/993fRPNjo2oz0vDLVGZclUTYA==
+	t=1796386956;
+	b=292F2hVC2Vbf4QOFYDPJ3woeUGO8iMOFLegvy+3ijrWsHMX4uAQ/oZbHOwjSMfrY8Why
+	 xAptmuy1N+KS0hH0z7HDlp/Xt+9ZiCA8UA8z7ZVaAbBVi5XMlojxTWecMcw+F3ToDn8Jt
+	 MpdGSqpBoxCbziPErxHLYLtBHNb39FjHYRefCjVgpWt7DuzvJp2aCEQowZRHimWNxa0yB
+	 8UH0pKFwwuaoz94dPN/fc+K9j698MJw5t97lSwSu6jquA91YSZPv1ZhXdPu5MwMyzWkn6
+	 T5dPPxOGKAjePBHpJ8eKJK/Ud/qKjaRqKK6ldSON2HcRZv3D2v4eDv2TqkKYRhgUalw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CyDMEpPDNYrlaQkg0tk0fxLf4lahke/xTMFkjc+DQhg=;
-	b=nRNzfx3GVigXVDsB124WhYYpCesMOETk3wNJhQiy9YUqcx6HcWqHcKSeBn2Q1GmTWbPJ
-	 TVDsx8ibWkan6QofKW0Sfi/1mBosAEL8wFJDcIBaUhquIj/tv5spbKabCbTDQAgPFp55k
-	 Y/UOyhTbeViNbLSlD2XwzvseozEflKn+A6w9ZQsw+wpnaMqCvpEF7vgc9LmKr1UKeFDgV
-	 nzjjheMgEKZ+A6zXFjO0GUdcidzbJUUSP/zXG9T6Kwwv9oE7RSFThfrhU7UkvV9N7ty4y
-	 PNB0Xo8SuCwsvCkoImPB5EAb/At+ZKoQvLZG20a2M1oJe/IQz4oRqy0Q11XN3f9hoAQ==
+	bh=YX7/UMzbD964GNDaIWaJUZ300UpW0ndGK/K5UdOXah8=;
+	b=QLY+wrxNUAJLpBzlmk5Z6ICV8aJViX0j3aDeh/1dtsh7h7L2D4DoiODtirvXd3PH391S
+	 MhoAptKY+EQ+uO229iMRYmFsK7QoOIDgbOGCWYZR2eNgJPWhkhe0FDoUIneLn/3QY3XTD
+	 kPxlxQDFqoi9QJmxOnKE0dD2RX0p4u7HtINrDYGDm6OJyXRrFOBy1XdZ4jfBvfdK9Rg26
+	 gpKDjhht9OP0F5b12GLShMt538843XRPr+6Hqah+GX6QP+a4bUJh8ckBATyUJ3Vz+3yZv
+	 g3roaxt6Ib07+czH5Ek+sjq5oUfLBJbwASiD/DKsGvo6aR8hOe5wfOLSnxuvAW5593g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Re4p7ocX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F3vxMU4e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02991606A32C;
-	Fri,  4 Dec 2026 12:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA27606A322;
+	Fri,  4 Dec 2026 12:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Re4p7ocX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4941F00A02;
-	Fri,  4 Dec 2026 12:22:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F3vxMU4e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC18B1F00937;
+	Fri,  4 Dec 2026 12:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386953;
-	bh=CyDMEpPDNYrlaQkg0tk0fxLf4lahke/xTMFkjc+DQhg=;
+	s=korg; t=1796386956;
+	bh=YX7/UMzbD964GNDaIWaJUZ300UpW0ndGK/K5UdOXah8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Re4p7ocXoKHZUypeMcDSkItMk5VPJutbdf8xQj9Ne5wzaXuNwztCC9vEvR6jjx1ox
-	 uEVmQkzc+zdkytPNHMP+y4dT5HBLCUlTpPJ/uuKvZXNuYaAcafO0NC1VOUzzzBefOZ
-	 ovY/NU0iESmKYqvuFNgjyUxoRtYowOCkI3iq2YBU=
+	b=F3vxMU4eEdkaTJ3j5q8dyfwRLRqmhcvcEIsi9HuEDTY3fwxEm6rJ69UVfJbiJTMhG
+	 i0kgudm3pSgPzTAAhTxvIkR111znpBvztpwep5vDppP6wDRoTo7SAUr7rkQ92SM+1H
+	 JZMuCxMP+Ao19UxiAo7kiEVnhjB7Y21wfNTfjQc0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0073/1059] regulator: qcom_spmi: dont take a sleeping lock in the SAW IPI
-Date: Fri,  4 Dec 2026 18:53:24 +0900
-Message-ID: <20261204100645.989195750@linuxfoundation.org>
+Subject: [PATCH 6.1 0074/1059] net: sparx5/lan969x: release the in-flight slot of a stale TX skb
+Date: Fri,  4 Dec 2026 18:53:25 +0900
+Message-ID: <20261204100646.016440806@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,122 +69,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit 053c50a7052549aab0d310ad505947db3e211592 ]
+[ Upstream commit 873363ac591a1774aa3ced84f7ea3d93a3eb9b07 ]
 
-The SAW voltage change runs on CPU 0 from an IPI, but it reaches the SAW
-registers through the syscon regmap, which is protected by a spinlock_t.
-That is a sleeping lock on PREEMPT_RT, and lockdep complains as soon as
-VDD_APCC actually changes voltage:
+sparx5_ptp_txtstamp_request() counts every two step TX skb waiting for
+its timestamp in sparx5->ptp_skbs, and refuses new ones once
+SPARX5_MAX_PTP_ID are in flight. sparx5_ptp_txtstamp_old_release()
+frees the skbs that have waited longer than SPARX5_PTP_TIMEOUT.
 
-  BUG: Invalid wait context
-  ...
-  regmap_lock_spinlock+0x18/0x30
-  regmap_read+0x3c/0x78
-  spmi_saw_set_vdd+0x50/0x1ac
-  __flush_smp_call_function_queue+0x1ac/0x334
+Before this patch, old_release() does not decrement ptp_skbs, so every
+skb whose timestamp never arrives, for example because the switch
+discarded the frame, keeps its slot forever. Once SPARX5_MAX_PTP_ID
+slots are lost, two step frames fail to transmit on every port of the
+switch.
 
-Map the SAW with a regmap of our own that uses a raw spinlock, and fail
-the probe when that cannot be done instead of carrying an error pointer
-around as the SAW regmap.
+Return the number of released skbs from old_release() and subtract it
+from ptp_skbs in txtstamp_request(), under the ptp_ts_id_lock it already
+takes.
 
-Fixes: 0caecaa87202 ("regulator: qcom_spmi: Add support for SAW")
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261019-fix-qcom-saw-v1-3-9c7ba3fc2493@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+This fixes the accounting only. A port's stale skbs are still aged out
+only when that port sends a two step frame, so a port that stops sending
+them keeps its stale skbs, and their slots, until it sends one again.
+That behaviour is unchanged by this patch.
+
+Found by an AI code review agent. Reproduced on a lan9696 board with a
+modified kernel that drops the TX timestamps of two step frames, after
+which two step timestamping stopped working on the port. With the fix,
+timestamping keeps working on that board and on a sparx5 PCB135 board.
+
+Fixes: 70dfe25cd866 ("net: sparx5: Update extraction/injection for timestamping")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261029-sparx5-ptp-stale-tx-slot-v1-1-ec15f391bbb7@microchip.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/Kconfig               |  1 +
- drivers/regulator/qcom_spmi-regulator.c | 35 +++++++++++++++++++------
- 2 files changed, 28 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-index 070e4403c6c24..4aaae1ba4062e 100644
---- a/drivers/regulator/Kconfig
-+++ b/drivers/regulator/Kconfig
-@@ -998,6 +998,7 @@ config REGULATOR_QCOM_SMD_RPM
- config REGULATOR_QCOM_SPMI
- 	tristate "Qualcomm SPMI regulator driver"
- 	depends on SPMI || COMPILE_TEST
-+	select REGMAP_MMIO
- 	help
- 	  If you say yes to this option, support will be included for the
- 	  regulators found in Qualcomm SPMI PMICs.
-diff --git a/drivers/regulator/qcom_spmi-regulator.c b/drivers/regulator/qcom_spmi-regulator.c
-index 873f5c1b829fa..5c725c8706a52 100644
---- a/drivers/regulator/qcom_spmi-regulator.c
-+++ b/drivers/regulator/qcom_spmi-regulator.c
-@@ -12,13 +12,13 @@
- #include <linux/bitops.h>
- #include <linux/slab.h>
- #include <linux/of.h>
-+#include <linux/of_address.h>
- #include <linux/of_device.h>
- #include <linux/platform_device.h>
- #include <linux/ktime.h>
- #include <linux/regulator/driver.h>
- #include <linux/regmap.h>
- #include <linux/list.h>
--#include <linux/mfd/syscon.h>
- #include <linux/io.h>
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
+index 9c602f19d43b0..943ad6028449a 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
+@@ -202,9 +202,10 @@ static void sparx5_ptp_classify(struct sparx5_port *port, struct sk_buff *skb,
+ 	*rew_op = IFH_REW_OP_TWO_STEP_PTP;
+ }
  
- /* Pin control enable input pins. */
-@@ -1332,6 +1332,14 @@ static irqreturn_t spmi_regulator_vs_ocp_isr(int irq, void *data)
- 
- static struct regmap *saw_regmap;
- 
-+static const struct regmap_config saw_regmap_config = {
-+	.name = "saw",
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.use_raw_spinlock = true,
-+};
-+
- static void spmi_saw_set_vdd(void *data)
+-static void sparx5_ptp_txtstamp_old_release(struct sparx5_port *port)
++static unsigned int sparx5_ptp_txtstamp_old_release(struct sparx5_port *port)
  {
- 	u32 vctl, data3, avs_ctl, pmic_sts;
-@@ -2380,7 +2388,8 @@ static int qcom_spmi_regulator_probe(struct platform_device *pdev)
- 	const char *name;
- 	struct device *dev = &pdev->dev;
- 	struct device_node *node = pdev->dev.of_node;
--	struct device_node *syscon, *reg_node;
-+	struct device_node *saw, *reg_node;
-+	void __iomem *saw_base;
- 	struct property *reg_prop;
- 	int ret, lenp;
- 	struct list_head *vreg_list;
-@@ -2399,12 +2408,22 @@ static int qcom_spmi_regulator_probe(struct platform_device *pdev)
- 	if (!match)
- 		return -ENODEV;
+ 	struct sk_buff *skb, *skb_tmp;
++	unsigned int purged = 0;
+ 	unsigned long flags;
  
--	syscon = of_parse_phandle(node, "qcom,saw-reg", 0);
--	if (syscon) {
--		saw_regmap = syscon_node_to_regmap(syscon);
--		of_node_put(syscon);
--		if (IS_ERR(saw_regmap))
--			dev_err(dev, "ERROR reading SAW regmap\n");
-+	saw = of_parse_phandle(node, "qcom,saw-reg", 0);
-+	if (saw) {
-+		saw_base = devm_of_iomap(dev, saw, 0, NULL);
-+		of_node_put(saw);
-+		if (IS_ERR(saw_base))
-+			return dev_err_probe(dev, PTR_ERR(saw_base),
-+					     "failed to map the SAW\n");
-+
-+		saw_regmap = devm_regmap_init_mmio(dev, saw_base,
-+						   &saw_regmap_config);
-+		if (IS_ERR(saw_regmap)) {
-+			ret = PTR_ERR(saw_regmap);
-+			saw_regmap = NULL;
-+			return dev_err_probe(dev, ret,
-+					     "failed to set the SAW regmap up\n");
-+		}
+ 	spin_lock_irqsave(&port->tx_skbs.lock, flags);
+@@ -215,8 +216,11 @@ static void sparx5_ptp_txtstamp_old_release(struct sparx5_port *port)
+ 
+ 		__skb_unlink(skb, &port->tx_skbs);
+ 		dev_kfree_skb_any(skb);
++		purged++;
  	}
+ 	spin_unlock_irqrestore(&port->tx_skbs.lock, flags);
++
++	return purged;
+ }
  
- 	for (reg = match->data; reg->name; reg++) {
+ int sparx5_ptp_txtstamp_request(struct sparx5_port *port,
+@@ -224,6 +228,7 @@ int sparx5_ptp_txtstamp_request(struct sparx5_port *port,
+ {
+ 	struct sparx5 *sparx5 = port->sparx5;
+ 	u8 rew_op, pdu_type, pdu_w16_offset;
++	unsigned int purged;
+ 	unsigned long flags;
+ 
+ 	sparx5_ptp_classify(port, skb, &rew_op, &pdu_type, &pdu_w16_offset);
+@@ -234,9 +239,10 @@ int sparx5_ptp_txtstamp_request(struct sparx5_port *port,
+ 	if (rew_op != IFH_REW_OP_TWO_STEP_PTP)
+ 		return 0;
+ 
+-	sparx5_ptp_txtstamp_old_release(port);
++	purged = sparx5_ptp_txtstamp_old_release(port);
+ 
+ 	spin_lock_irqsave(&sparx5->ptp_ts_id_lock, flags);
++	sparx5->ptp_skbs -= purged;
+ 	if (sparx5->ptp_skbs == SPARX5_MAX_PTP_ID) {
+ 		spin_unlock_irqrestore(&sparx5->ptp_ts_id_lock, flags);
+ 		return -EBUSY;
 -- 
 2.53.0
 
