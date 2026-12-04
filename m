@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381265;
-	b=3OuVaaCAmte0ZRk+aWaENS1Yn94KE3sq1yx6bkrT4gQZ43hP8Vrd4MqVryW0La3UO3Pm
-	 KBNyli1aEuU8aaBBuPXFcsUSgg96ZNlPZoPI1cjpOYuL/Do4oo9H1kUum0Ptqn8gOLhlq
-	 GD31y9nJwMrkMkr2B6zO859YY2lcwfIJPUbm95HFJQYam6OVAV0pHke+DdMRXYFf9L8ng
-	 DcYlc0kXkHMvBxvSsx+WxFpk8/vYSp57w97F7DafClW7y7aaRCSFbYX7x7uQ7bttSITz1
-	 zdc7yV/0GrvBa9138Pu1IHqyMoyc27iUpHCi2acllw+wmSfoaKotTHKwvQz0cTfM1EA==
+	t=1796381267;
+	b=eXBYxAnU5USHwaJTw2m+WVN9Zyn7iJQ04E2XypiuAMnLoJxJ5kRXkVOW4q0xU7SOgmhD
+	 kw/Kz8zlsthy1GcgK8p/AxxLg+8U5Hudyk+8XB1Kb2S28/0lkpqSG/yNB6Lk1X6RKNA0i
+	 EimuxSlmsWid0j7oZNxaFDkbGwpziYXRVyGGYQ8k8BKAo9uXWTdKFlpu00MOcMroJSNPh
+	 2Rt5GsmMALcsg/5Om5YNrTVMsH/fn4FZ6VvkfKAmarxt4gi1JXSZsjRn74lb/roJ6QH1h
+	 pX+nfrUY4ot6NufTgfDxF3X5EhrjZ+4Tdx/DNCVX+QFaCTM7S1jdVJxc6vF7BP4z7Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381267;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o4QSMOvwCKe3/7NhgrXmTfys09rkWJyVzutzkJ0ZO0w=;
-	b=mcHrspP/yAzk4Bb8Na4L7cHQl6uqkISQvf3DqvR5I6YJfcRZTYQIzk3j+CyLeIzRy/zn
-	 8nQp9zjyL+I8TaJRxL3yRWOt5M8zMoypOWufOeekiQQWUmmRgeYiHoTK1N/Xr4o3MnTQl
-	 ZD6ohkwwDtQ8vtTjJ6pahvSnyBXSX9pFCL/UfBxYioba6L960SMFqrigveO9NQX8obIh3
-	 c5CKppgBFcrTyjWy+1gdMlYiXODf1PD15ATfxXIU9yG3/M7t1ABlwpRVZucyL9RaSZz7G
-	 MIQFqq5MIRTGuHU7XRpe7y28/DzLS37Pvt+qAzT1I0s1pTxqfTTKHRT470hGS0qWLnQ==
+	bh=QaUbXjkhKmKzPi6EHcW4+0wLKI3JPks1puBOpH92wA8=;
+	b=s6Eaj2gTnu7ULeNtG+sgI2ySbvd8mXk7Emm2c6MH/RR6L6sWo7GoJxgT9pjR3pB0GbGU
+	 54PBwhh/lI/7Kn6QbI0xYjVBwRkQ7lze6qdgyIiMVHVE0eITFxS8lHA06Gb81RRZip5yj
+	 5gUfvkHo65ce8YffmPGlOtJnEXC6nPjAqYqd4LcIunj+bl2sz/evNR7QVf7AjS7/z0PRT
+	 d8JjpCZujQhSawccxxY+lvjupCuMsy9DxnVwtf/L5kzMDGz1eyzuvjxOQ9mCYM0eb9isZ
+	 l/GwhQ+/dbQkcjXkTuS8VZKtmFaDU5f721/txN772FHvzkLvufVpl6ugCNLGdrkI0UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f89NZ0rq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uo9H4jXB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E2F606A33D;
-	Fri,  4 Dec 2026 10:47:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F032606A337;
+	Fri,  4 Dec 2026 10:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f89NZ0rq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E9181F000C2;
-	Fri,  4 Dec 2026 10:47:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uo9H4jXB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A601F00897;
+	Fri,  4 Dec 2026 10:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381264;
-	bh=o4QSMOvwCKe3/7NhgrXmTfys09rkWJyVzutzkJ0ZO0w=;
+	s=korg; t=1796381267;
+	bh=QaUbXjkhKmKzPi6EHcW4+0wLKI3JPks1puBOpH92wA8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f89NZ0rqBinbhugCVZaKb6fdoi394fChudge4jxeleIv9NOhZ2OPQbsX2goTrO6Jb
-	 nEHBI3qCltp1QKOjS/S5OyxooiCstZ5jvs79KlR5N18wXKqBc5bCsSCiAR7vBzUYyV
-	 BcsHmxXE9VRbnzaSKeHU5MBzubXNYk/WDdIDnz50=
+	b=uo9H4jXBI8PkMIi9t0T9x9KZbKzM1wyN54u78C4+XZhZX3Y3Zsx0yrixCvPdLAJxs
+	 QJRt2Pda3XbudmjB4OrezHG5xuYtOfjlCMWDj8pnGb8ikQSdsFDlWZpDe1omxKoTav
+	 hVtV/QhSaw65gzoKnw2KIHbZMYK/6/P1JQTciN8o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Christian Schmidbauer <opensource@grische.xyz>,
 	Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 631/742] net: stmmac: dwmac1000: stop hardware from dropping checksum-error packets
-Date: Fri,  4 Dec 2026 19:08:15 +0900
-Message-ID: <20261204100651.858665023@linuxfoundation.org>
+Subject: [PATCH 7.3 632/742] net: stmmac: honour Rx checksum errors in the AF_XDP zero-copy path
+Date: Fri,  4 Dec 2026 19:08:16 +0900
+Message-ID: <20261204100651.885886001@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,78 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Schmidbauer <opensource@grische.xyz>
 
-commit 2dd48c4615a67ebb1762c2b0d79801be1949fcfb upstream.
+commit fcfc52fcf89a3076c3a9afbbc70c0fecd2b5fc8d upstream.
 
-When the checksum offload engine (CoE) is enabled, the dwmac1000 MAC
-silently drops any frame for which the engine detects a checksum error,
-before the driver sees it.
+Commit ee0aace5f844 ("net: stmmac: Correctly handle Rx checksum offload
+errors") taught stmmac_rx() to honour the csum_none status, but
+stmmac_dispatch_skb_zc() still ignores it and sets CHECKSUM_UNNECESSARY
+for every IP frame whenever the checksum offload engine (CoE) is
+enabled.
 
-This breaks VXLAN over IPv6 with zero UDP checksums, which RFC 6935 and
-RFC 6936 allow for tunnels.
+Since commit fe4042797651 ("net: stmmac: dwmac4: stop hardware from
+dropping checksum-error packets") dwmac4 delivers such frames instead of
+dropping them, so this path receives them.
 
-Set DMA_CONTROL_DT so that such frames are delivered instead of dropped,
-as commit fe4042797651 ("net: stmmac: dwmac4: stop hardware from
-dropping checksum-error packets") did for dwmac4. CoE remains enabled,
-so the driver still sees the error status and marks the skb
-CHECKSUM_NONE for the stack to verify.
+Mark the skb CHECKSUM_NONE when csum_none is set, as stmmac_rx() does.
 
-Set the bit only with enhanced descriptors. The normal descriptor parser
-does not report a checksum-only error to the stack, so cores that use
-it keep dropping such frames in hardware anyway.
-
-Tested on an Aruba AP-325 (ipq806x-gmac-dwmac) with Rx checksum offload
-on.
-
-Link: https://lore.kernel.org/all/20250625132117.1b3264e8@kernel.org/
-Link: https://github.com/freifunk-gluon/gluon/issues/3783
-Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
-Cc: <stable@vger.kernel.org> # 6.6.x: ee0aace5f844: net: stmmac: Correctly handle Rx checksum offload errors
-Cc: <stable@vger.kernel.org> # 6.6.x
+Fixes: bba2556efad6 ("net: stmmac: Enable RX via AF_XDP zero-copy")
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Christian Schmidbauer <opensource@grische.xyz>
 Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261114133640.3285413-4-opensource@grische.xyz
+Link: https://patch.msgid.link/20261114133640.3285413-2-opensource@grische.xyz
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac1000.h     |    2 +-
- drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c |    8 ++++++++
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
-@@ -162,7 +162,7 @@ enum rx_tx_priority_ratio {
- /* DMA CRS Control and Status Register Mapping */
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5482,7 +5482,7 @@ static struct sk_buff *stmmac_construct_
  
- /* DMA operation mode defines (start/stop tx/rx are placed in common header)*/
--/* Disable Drop TCP/IP csum error */
-+#define DMA_CONTROL_DT		0x04000000	/* Disable Drop of TCP/IP csum errors */
- #define DMA_CONTROL_RSF		0x02000000	/* Receive Store and Forward */
- #define DMA_CONTROL_DFF		0x01000000	/* Disaable flushing */
- /* Threshold for Activating the FC */
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
-@@ -15,6 +15,7 @@
- #include <linux/io.h>
- #include "dwmac1000.h"
- #include "dwmac_dma.h"
-+#include "stmmac.h"
- 
- static void dwmac1000_dma_axi(void __iomem *ioaddr, struct stmmac_axi *axi)
+ static void stmmac_dispatch_skb_zc(struct stmmac_priv *priv, u32 queue,
+ 				   struct dma_desc *p, struct dma_desc *np,
+-				   struct xdp_buff *xdp)
++				   struct xdp_buff *xdp, int status)
  {
-@@ -129,6 +130,13 @@ static void dwmac1000_dma_operation_mode
- {
- 	u32 csr6 = readl(ioaddr + DMA_CHAN_CONTROL(channel));
+ 	struct stmmac_rxq_stats *rxq_stats = &priv->xstats.rxq_stats[queue];
+ 	struct stmmac_channel *ch = &priv->channel[queue];
+@@ -5510,7 +5510,8 @@ static void stmmac_dispatch_skb_zc(struc
  
-+	/* Deliver checksum-error frames only with enhanced
-+	 * descriptors, because the normal descriptor parser does not
-+	 * report a checksum-only error.
-+	 */
-+	if (priv->plat->enh_desc)
-+		csr6 |= DMA_CONTROL_DT;
-+
- 	if (mode == SF_DMA_MODE) {
- 		pr_debug("GMAC: enable RX store and forward mode\n");
- 		csr6 |= DMA_CONTROL_RSF | DMA_CONTROL_DFF;
+ 	skb->protocol = eth_type_trans(skb, priv->dev);
+ 
+-	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb))
++	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
++	    (status & csum_none))
+ 		skb_checksum_none_assert(skb);
+ 	else
+ 		skb->ip_summed = CHECKSUM_UNNECESSARY;
+@@ -5732,7 +5733,8 @@ read_again:
+ 
+ 		switch (res) {
+ 		case STMMAC_XDP_PASS:
+-			stmmac_dispatch_skb_zc(priv, queue, p, np, buf->xdp);
++			stmmac_dispatch_skb_zc(priv, queue, p, np, buf->xdp,
++					       status);
+ 			xsk_buff_free(buf->xdp);
+ 			break;
+ 		case STMMAC_XDP_CONSUMED:
 
 
