@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386991;
-	b=dPDCG/f+/5KMbbPtA0BhJqSL+qOT2x1k4dJLllv4HBKo6OBl0BmX5mUx/65YEUGocsmw
-	 Q/Y6JigEsrPbOl03RrhZW1BC5PMhzNh50HxqZUA1a+IRmFYCpGDwVbLUSvOXuy1sCa/L7
-	 nGpTGKpYUk7fvUl0KIKMM9J6cxZXudjzvzP5ej45TBAEuJG/uVDAgu2aE7L7esjJ9gKLu
-	 ufqOzE4ZVE2WVRU+p/Hy8kS5qe6cfM9nGozzu99+f5Z9tVMg6Luju1cBux0VFzTvtnnsr
-	 sfbuBtDRjjB1WOpegtkkJJQhrRY8Ysh0H77jXNxAc+AsM9fiQAWAZmNyA8tE8FFxQyQ==
+	t=1796386994;
+	b=RmYQ+istZI0+GHnXndN2crj0sZbuYme+AH33Dr0yBIOPf0O8MDbv1dONwrpZifcyStfk
+	 giIXBlGV3bdnPlDoBSjJMYuAGRxTUstyUEylmreWkAbKwcEtXplyWzcB1ZcZR3NfeJ0sq
+	 eh5hSYD6GlZo47xxRGIx4yi5Gr1o9J0Zy7Lm9PEfkntI+kaOBYUl+NZbzyUZrt+fiNrQx
+	 E8dXxWN1neoqyPlfGusNY/wHQeLEqsLDTBfXfANQAS/br5Nh8my3tNKc+Z8UJiVUEnczG
+	 3omdNUTYOnSzCYE5QQOOh3bsJDz8Bf+UbU4ENTmFFOWPT37FySb5eS8S5g43Y8Rtinw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386994;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U/7rj6sDXt64ZuywSlXCK51vjJGPr97eP5NH1BVeL2c=;
-	b=1t01n1cVmJciBILMk+pUg+8WC3GiBhGSgFlMlbe0FKyM2JJyxDBuExEqIiBHDEuIp0B7
-	 G9UGdll/rSQuEx1AG931JdRQjMY6wD8BYfR+I7S4w7shw8AM9IeHq06f01RV5SB/x1jyG
-	 36FxoUpPjXeyDeeeUFT/ut9riByvbT5gtGvjGWgi+U0lx3mSgjSO8dy9Bwc/rPs/RD6Hm
-	 qED+nIK8fjZbTLdVav6tq0O8oZJrBJB6o1Fho72BdsYa5OXdI096pRiw5abXWPn7irTNA
-	 r8+HWpG76I85RDP3Z574IZ0wrEVt9ZBiXmLQlf+bohRDoh1CUDqnp0cVflUc0iP3hoA==
+	bh=ypTEcARk2D3CtUTqNSro3D1db6t5Qy6C53IkQArTqpI=;
+	b=bD31/1o3eyw7+ZgMGNrmke4vcBx42FHO+Ok/ZSvwJq7Jei9IpZ7SmgVYoqaWSODf8p7e
+	 0KLA8pehIJzOAIr41DK8OGQ7R9TP9/huRxHhVfPPF5ji1bwrb0nn3N+AZCbZ9echPb49a
+	 oin1AGYlDkOmNSRwTfcHrgbr+5YcI73K0a7OCKM27xXS9R8IvMpALyCTQn8cf38EiJZxL
+	 3yt96xNn9ISEc+fFc4l+ZNAoT+DcwbyE1kV/C/+aAAsBnuTNxkpGnQLJDb7hC1mR/0kQ8
+	 4pM0waDfyP2OlYlsSaQ37iGzPp+GjoO9Qtlh5xwcT+1zBamfdM+axpGLqxoaWnf2F3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hd57IEgv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hZwTHuqT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 895A5606A322;
-	Fri,  4 Dec 2026 12:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8CF606A322;
+	Fri,  4 Dec 2026 12:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hd57IEgv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01C981F000CE;
-	Fri,  4 Dec 2026 12:23:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hZwTHuqT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9191F000CE;
+	Fri,  4 Dec 2026 12:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386991;
-	bh=U/7rj6sDXt64ZuywSlXCK51vjJGPr97eP5NH1BVeL2c=;
+	s=korg; t=1796386994;
+	bh=ypTEcARk2D3CtUTqNSro3D1db6t5Qy6C53IkQArTqpI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hd57IEgvl+TMBqL/UWkWMfHrhqPKOek5uAQ0aAp3n67Gr+9L27TXsIUHWYeduy2DA
-	 czHU1ZCBPN7IpNq8HKWlnfcmLHM8AYA8uk21jDE0NpMOWoCWHsmEOisx5t/Ausrx3H
-	 eT5i+MjZZSzsuDPuSWvq65/Hxqc+2JpTDf8+FrgY=
+	b=hZwTHuqTRc7bV1hb+KUf8lL6J8Yo8KYjPZYiBHHvmx0KxWpWp1BkPfWdc79TZUt/M
+	 HVjImzLRGiYQL3rNwyF0AaT5R0FUli603rx6/k+Tatt0JLCQSX9SX4AFv81JGVwUkm
+	 NmzuRWFbamCCluKtxZwPzjk9AOC62J+Lpr0PvqFw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+	Tobias Wilken <tooangel@tooangel.de>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0087/1059] Bluetooth: mgmt: reply to cancelled mgmt commands instead of silently dropping
-Date: Fri,  4 Dec 2026 18:53:38 +0900
-Message-ID: <20261204100646.365505514@linuxfoundation.org>
+Subject: [PATCH 6.1 0088/1059] Bluetooth: MGMT: Return RFKILLED for Set Powered on a blocked controller
+Date: Fri,  4 Dec 2026 18:53:39 +0900
+Message-ID: <20261204100646.393680612@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,70 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+From: Tobias Wilken <tooangel@tooangel.de>
 
-[ Upstream commit c0bb764fc082672678d371c375597a6a9f614cf9 ]
+[ Upstream commit 7eac80614300563470cffabf4df2b63616787ee7 ]
 
-The kernel sets HCI_AUTO_OFF when a controller is first registered and
-starts a 2-second timer. On slower boots bluetoothd and the HCI_AUTO_OFF
-timer can race: hci_power_off() is already queued while bluetoothd is
-still in the middle of its adapter setup sequence. hci_cmd_sync_clear()
-then cancels any pending mgmt commands with -ECANCELED, including the
-MGMT_OP_REMOVE_ADV_MONITOR sent by reset_adv_monitors() early in the
-setup sequence.
+Since MGMT_OP_SET_POWERED runs through hci_cmd_sync, powering on a
+controller that is blocked by rfkill fails with -ERFKILL from
+hci_dev_open_sync(), and mgmt_set_powered_complete() reports it with
+mgmt_status(err). mgmt_errno_status() has no case for -ERFKILL, so
+userspace gets MGMT_STATUS_FAILED instead of MGMT_STATUS_RFKILLED.
 
-When auto_off=1, hci_dev_close_sync() skips __mgmt_power_off() entirely,
-so there is no fallback path to reply to the cancelled commands.
-mgmt_remove_adv_monitor_complete() silently returns on -ECANCELED, leaving
-the command with no reply. Since bluez's mgmt queue is strictly serialised,
-this stalls all subsequent commands indefinitely, leaving bluetoothd unable
-to register the adapter.
+Before that conversion, power on went through hci_power_on(), whose
+error path mgmt_set_powered_failed() still maps -ERFKILL to
+MGMT_STATUS_RFKILLED. bluetoothd relies on that status: for
+RFKILLED it sets the adapter PowerState to "off-blocked" and returns
+org.bluez.Error.Blocked for the Powered property, for any other status
+it returns org.bluez.Error.Failed.
 
-Fix by mapping -ECANCELED to MGMT_STATUS_CANCELLED in mgmt_errno_status()
-and replying to the cancelled command in mgmt_remove_adv_monitor_complete()
-instead of returning early.
+With the controller soft blocked, "bluetoothctl power on" printed
+"Failed to set power on: org.bluez.Error.Failed" and btmon showed
+"Set Powered (0x0005) Status: Failed (0x03)". With this change it
+prints org.bluez.Error.Blocked and btmon shows "Status: RFKilled
+(0x12)".
 
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Map -ERFKILL to MGMT_STATUS_RFKILLED in mgmt_errno_status().
+
+Fixes: cf75ad8b41d2 ("Bluetooth: hci_sync: Convert MGMT_SET_POWERED")
+Assisted-by: LLM
+Signed-off-by: Tobias Wilken <tooangel@tooangel.de>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Stable-dep-of: 7eac80614300 ("Bluetooth: MGMT: Return RFKILLED for Set Powered on a blocked controller")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/mgmt.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ net/bluetooth/mgmt.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 574ef8bc7845d..e4f78685fb6d1 100644
+index e4f78685fb6d1..8bc08445b57ce 100644
 --- a/net/bluetooth/mgmt.c
 +++ b/net/bluetooth/mgmt.c
-@@ -304,6 +304,8 @@ static u8 mgmt_errno_status(int err)
- 		return MGMT_STATUS_ALREADY_CONNECTED;
- 	case -ENOTCONN:
+@@ -306,6 +306,8 @@ static u8 mgmt_errno_status(int err)
  		return MGMT_STATUS_DISCONNECTED;
-+	case -ECANCELED:
-+		return MGMT_STATUS_CANCELLED;
+ 	case -ECANCELED:
+ 		return MGMT_STATUS_CANCELLED;
++	case -ERFKILL:
++		return MGMT_STATUS_RFKILLED;
  	}
  
  	return MGMT_STATUS_FAILED;
-@@ -5557,8 +5559,18 @@ static void mgmt_remove_adv_monitor_complete(struct hci_dev *hdev,
- 	struct mgmt_pending_cmd *cmd = data;
- 	struct mgmt_cp_remove_adv_monitor *cp;
- 
--	if (status == -ECANCELED)
-+	/* Reply to a cancelled command so bluetoothd's serialised mgmt queue
-+	 * is not blocked.
-+	 */
-+	if (status == -ECANCELED) {
-+		cp = cmd->param;
-+		rp.monitor_handle = cp->monitor_handle;
-+
-+		mgmt_cmd_complete(cmd->sk, cmd->hdev->id, cmd->opcode,
-+				  mgmt_status(status), &rp, sizeof(rp));
-+		mgmt_pending_free(cmd);
- 		return;
-+	}
- 
- 	hci_dev_lock(hdev);
- 
 -- 
 2.53.0
 
