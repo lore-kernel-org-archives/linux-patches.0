@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386549;
-	b=ZNbieYAJKj+ny+LqOEZTfF0EL1bFDlVOYmKkHnJ+1nwNxp9QkPPt25BmAwmpwMNSQzGU
-	 p3XEvrUpk97MISJuMSuAUexQZGu4UCp5fo04kpp943FUqTOPf8iwOqA06GkZtWFRJDWkO
-	 YdvAjLEp9R5S2+RzhZ+1GOFlfdsA25BbsSJ/1Iw6Re7fDIKppLN1AxDXHIHj4L3r410Sx
-	 fy7MvBweobcFrxJX1XOz+mhJ72Fn1SL2X6Fv27LmTlMiBQqD2xOEoocuXZDN9hkGfYSkd
-	 QhKBy9u3cYfYZ5ydD3ogt+KNJZjjDrGcKNnnzjMXJ6k+ZDh6MXYPLdtfQhrp94sCTBA==
+	t=1796386552;
+	b=V1/45/J5b9Tsn5CwOISEjiAJAgTiuHtVbHN5jXv2nmy8k2ytZN/VJQxIlLX5t56O8iq6
+	 40QMRrT6j7AkoW0wXfDovhKfxU4nZJT/pee8UMQuy5zVeAnmy+Hl0LNeKIQPkDAyMoMhc
+	 I1AoARJIaJmOspySaFDhE7PzQahWIKP9iV0JO10PsTVCsu7RjSzc7bjjmAHNGxLKxB1QL
+	 MUfW0RLcsukasI1d8b+DlwZESo8RtCIWfB65kpjQtNSvzFPxN5hWbqXoPzP889k7ERx8t
+	 RIcqRUXVmdRs5zT4tFMI+FEWdZQa6GBivWI6Qm1JVaq0ATr/VZCNEmLfQE30TYg6/tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fIOssVF3YjNqFky6ZrtTiQQGh/5cVshanW+LORvJJ7E=;
-	b=dQafBq3o6T3NE/MIaIo4KlFCqaMlNN0rMRwfKJWLc1kciFQ6CKhQr2kUwm6AzY2XQWs0
-	 sWcIQG8KkKWoHpLnuipsobMnf7f0rm7lSGvSp+1UKcfWxhhqgVChaH3gJQPYuswsjXK5u
-	 +jijWpG7FIkBphjPjNhdWbJI9mmRi6UW8Gce6Q+FKmwFi5ToRlwMR2zpWa+KFpIsD+bae
-	 ztu5zbD5uRlXHZLRdacdWC0HChtxUosNI8+hM01tNUYoxybjLP7FVTBTtejSponajO13J
-	 09p0TMFRHVLtNR+jir99EB2iWkQNcpOffyhvh4mVY2tVpUrFzJSRhoU5tQ3D5unCyaw==
+	bh=ttA/6xkEbyoWQodXcgaz0t/LvZT4YK2OcakAsDIeXT0=;
+	b=vQ5eipdXNCrCcXQFbvQNX4O2TKY9tuyY48cVotWcU+eaWU7WYCNyiuVZDtPYwM71yoqy
+	 hw7BtoDw+Q6i16zdx+Dz9UVDOAWMgYlwPQXrLIf/rwVuI4vzVyq3YxlSr5AncVJYXUR4o
+	 Zs7f6Bz8YIFZBZbLlWqtm0zOcxnuk44qA8alK1av1jQge6vuF5ndk5ky8kjNB+MjJxIrQ
+	 qHfyE4PA+hLpabAI4RfA7ySlJr3ncE5oXdfDL35sLDnPWcoQxoQ3ggY9bX3oJj05dDkVx
+	 xmucMbrQ9JnZGxeF5V1uH17gwuGgv4JbrVJXHVC/mD+eF8QhQnyW3C7yHRGiwfo3xaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pJSToQvM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lp4oMxtg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B8D606A322;
-	Fri,  4 Dec 2026 12:15:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05BEF606A322;
+	Fri,  4 Dec 2026 12:15:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pJSToQvM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5801F000C2;
-	Fri,  4 Dec 2026 12:15:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lp4oMxtg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723F61F000CE;
+	Fri,  4 Dec 2026 12:15:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386549;
-	bh=fIOssVF3YjNqFky6ZrtTiQQGh/5cVshanW+LORvJJ7E=;
+	s=korg; t=1796386551;
+	bh=ttA/6xkEbyoWQodXcgaz0t/LvZT4YK2OcakAsDIeXT0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pJSToQvMEZ32DupBlFgwcVwqDtJbDS3rSeyCR2/Diw11K3WadphIfCX04QPzzO1wk
-	 xg+LO/klX+9y7xfABavqbMFC09EA4/WfDhHOapom6AdFnKY3kUacBQkBgPlNh3puZ0
-	 7TkgDmZByMI6sZlzy2y1jsgzFt9T4keN/d4qRQyY=
+	b=Lp4oMxtgL4HMeLwPTPB6QgTYQGkaa+5zsocI0m2asDiU2pTVydSzliszVjj8Vwvvh
+	 FEaSt41rV+6zQZ5GUTRxS75Zq01BlRW56OWsiaFzgYH1UvnQarrUmvAF23wYpoxifQ
+	 Ql757hqylyhb4wKyoeFciotRxiY4TCEn5bvi2zos=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Ruben Wauters <rubenru09@aol.com>
-Subject: [PATCH 6.6 0983/1167] drm/gud: avoid divide error in gud_stats_debugfs
-Date: Fri,  4 Dec 2026 19:06:50 +0900
-Message-ID: <20261204100727.804509128@linuxfoundation.org>
+	Marc Herrero <marcht@proton.me>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 6.6 1010/1167] ASoC: qcom: audioreach: only disconnect the route a mixer control owns
+Date: Fri,  4 Dec 2026 19:07:17 +0900
+Message-ID: <20261204100728.514468303@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,58 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Marc Herrero <marcht@proton.me>
 
-commit 431c2dffd2b7c1240a6e579f0c74104cd2e17329 upstream.
+commit 562b2cc2aa88e039790248b5f1014c4850a7e528 upstream.
 
-gud_stats_debugfs() computes the compression ratio by dividing the
-accumulated uncompressed length by stats_actual_length. That counter is
-zero until the first framebuffer flush has completed, so reading the
-stats debugfs file on a display which negotiates LZ4 compression raises
-a divide error before any frame has been sent. The wrap-around reset in
-gud_flush_rect() also clears the counter for a moment, which a
-concurrent read can observe.
+Each AudioReach virtual mixer route control ("<BE> Audio Mixer <FE>")
+connects a front-end stream graph to a back-end device graph by storing
+the source module in the device graph's audioreach_graph_info. Writing 0
+to any of these controls clears that link unconditionally, even when the
+device graph is connected to a different front end.
 
-Copy the counter into a local variable and skip the ratio computation
-when it is zero.
+When two front ends can feed the same back end the result therefore
+depends on write order. On QCS6490 (Radxa Dragon Q6A):
 
-Fixes: 40e1a70b4aed ("drm: Add GUD USB Display driver")
+ - alsactl restore writes 'DISPLAY_PORT_RX_0 Audio Mixer MultiMedia2' = 1
+   and then 'DISPLAY_PORT_RX_0 Audio Mixer MultiMedia1' = 0, which leaves
+   DisplayPort disconnected although the saved state has it connected;
+ - the UCM HDMI enable sequence writes
+   'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia2' = 0, which disconnects
+   MultiMedia1 from the headphones. A PCM started on MultiMedia1 after
+   that never advances (hw_ptr stays at 0).
+
+Make audioreach_connect_sub_graphs() only clear the link when it belongs
+to the control being cleared, using the same test as
+audioreach_is_vmixer_connected() does for get(). The DAPM mixer state is
+still updated for every write, so DAPM keeps tracking each route control
+as before.
+
+Fixes: e4977b91cff8 ("ASoC: qdsp6: audioreach: Simplify handing FE and BE graph connections")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Acked-by: Ruben Wauters <rubenru09@aol.com>
-Link: https://patch.msgid.link/20261029073311.14556-1-25031212351@stu.xidian.edu.cn
-Signed-off-by: Ruben Wauters <rubenru09@aol.com>
+Signed-off-by: Marc Herrero <marcht@proton.me>
+Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-2-ea89fb43316a@proton.me
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/gud/gud_drv.c |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ sound/soc/qcom/qdsp6/topology.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/gud/gud_drv.c
-+++ b/drivers/gpu/drm/gud/gud_drv.c
-@@ -343,10 +343,17 @@ static int gud_stats_debugfs(struct seq_
- 	seq_puts(m, "\n");
+--- a/sound/soc/qcom/qdsp6/topology.c
++++ b/sound/soc/qcom/qdsp6/topology.c
+@@ -1066,7 +1066,9 @@ static void audioreach_connect_sub_graph
+ 		info->dst_mod_inst_id = m2->module_instance_id;
+ 		info->dst_mod_ip_port_id = 2;
  
- 	if (gdrm->compression) {
-+		u64 actual_length = gdrm->stats_actual_length;
- 		u64 remainder;
--		u64 ratio = div64_u64_rem(gdrm->stats_length, gdrm->stats_actual_length,
--					  &remainder);
--		u64 ratio_frac = div64_u64(remainder * 10, gdrm->stats_actual_length);
-+		u64 ratio, ratio_frac;
-+
-+		if (!actual_length) {
-+			seq_puts(m, "Compression ratio: n/a\n");
-+			return 0;
-+		}
-+
-+		ratio = div64_u64_rem(gdrm->stats_length, actual_length, &remainder);
-+		ratio_frac = div64_u64(remainder * 10, actual_length);
- 
- 		seq_printf(m, "Compression ratio: %llu.%llu\n", ratio, ratio_frac);
- 	}
+-	} else {
++	} else if (info->src_mod_inst_id == m1->module_instance_id &&
++		   info->dst_mod_inst_id == m2->module_instance_id) {
++		/* only drop the link this control made, not another FE's */
+ 		info->src_mod_inst_id = 0;
+ 		info->src_mod_op_port_id = 0;
+ 		info->dst_mod_inst_id = 0;
 
 
