@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380713;
-	b=4jbfol4HPYaQCIXrI4qkSrnAksjPqm1vr2Ki0hgvx4B1ae7kEZaqk7HWidUp9jEJBCWo
-	 NjlpW4kQoVNbQ5C5NgdLQZNY6Kv6H2zTzQEKgrARVmMvYsZ4NU+iUxGo8c1bTL59YYIZi
-	 /BODTjK4mw34v8s6UaWOj3kg1NPImy3jJygKqzFJWvm1O6LIdmcfehX9vhDgaQIu6jTeg
-	 CboOupCGjSZdXjQSqQiXf5RPqwR+IU3IdaZKjHx8oa0G6PHvO0odAeb+ccuU0mjWiGcUL
-	 cfOKnNqegKueJbml4Goern1xSOZcSeCnHPhO883VcQ0EZu8bUNmUXZ0KNIpr0aZfgeA==
+	t=1796380716;
+	b=P9G+hxSl1ZHJO//ah+CApbml53hocxjrP/1HiSIy0aHGf9Cu2++lRscayySgBex4n1op
+	 xx4CR+IkUHniPWm0R8vHzSd/v653jdvsDimtxlC3lRsqk7K+yNlZqUKW7QONviLyKRFSo
+	 TbtnZgOH8R/wpeI2kHWzcdrrErRP43PuL9Dw2uqxvO4qawcGkocie4r+b7EYAybaOjRRt
+	 iz3KjIdJMAtPXUYcoc0KvR6a1AJBgkueeXiizJV5lXYao89HJ7/2mXf2/5Up1kZdg9WyO
+	 The3QTXuCBYCVtsLWB3Mfxk4IqzCBlU9b88V5wmytRaUrBTRtyz7aMOtDMJOho4VONQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380716;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CDS8WPwATykU1bU7/zW6zuFhp0n7bWei/ngZHj7qNoA=;
-	b=2fZYWH+rIKkCQXImweJ9EUdOUGs4lXwiHMZfvp4KrnlZBV1AjrorFv7w/152O3fLDnu4
-	 1XVtI1zLPMON8GaQr4uLbxZ6ybDX1nt4a31ZYKneqsLlRFy8BkR2Zq9N3ET6Ti9XaUFtv
-	 +2zHDlfUo3Equ5pVTM89TWHZBP1UiagmAVgd2fAcF/zD83NfluM4RS/g7zYknfDpCR14t
-	 p120v2LAecQ94aKeUbLT+S3IFbXgUDam4f3WtxqjDXasWfJGKFv8RDdaGCgvU3O+dbt1L
-	 DiOm1kQMiEzg9eD5HR98QMiZTLhVLCY0e6l0CHHqO/jN1uCeqyYrUCvZjXhGWDHmW8Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ElojNgq3ZLbH8gC40KvHzXhAXPpjr3ROKmsM8XnnlB0=;
+	b=kJ32dT6dR573IAA5zNERaK/7Pr1LRI0I6FJeRuZ/bmslCqgxpI17pHO8xMvs2GmtzSoA
+	 FcfLr9z7paWPf1VkOTtT9BCtEVSXu/TC0dkDRjnx3exuVstzRgqrC23mqOLRmk6lWFp5Y
+	 vCEScKRPw7I0jyqWE9DbeznsFdBaQJ3wPdUB3CV/gyBM8rkFy6IFOi1cjRGod1DwnBNiQ
+	 17VuVUH+YQBDImYbBrr15EWt7YZzUUrM3S6eI7cv6KEdLgYLJ26FfsRMc/WDusyxNDofb
+	 BAjaoD/ri8lbN2E0EO44gW8b8tZF20wz0N5QpVZDAhSc70rFRrTwiiWm+Xtys1Ubh7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2gDzYqhk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaZqiP8D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF37E606A322;
-	Fri,  4 Dec 2026 10:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D5E606A322;
+	Fri,  4 Dec 2026 10:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2gDzYqhk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A31B1F000C2;
-	Fri,  4 Dec 2026 10:38:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaZqiP8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7950E1F000CE;
+	Fri,  4 Dec 2026 10:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380713;
-	bh=CDS8WPwATykU1bU7/zW6zuFhp0n7bWei/ngZHj7qNoA=;
+	s=korg; t=1796380715;
+	bh=ElojNgq3ZLbH8gC40KvHzXhAXPpjr3ROKmsM8XnnlB0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2gDzYqhk5oFyHXFBdY74OBOVs+vJ2Mb1/yttFQ7Yum0ta2PH5s8/rpuxnzuVfCcya
-	 UXqh1wpTwFIxWFU4U2G8AheB01bJlOtf6CNLs7FKhjzDpZUWW0CaloR5GtjV6pMZxq
-	 5hxZoG2vg06/2arfTOo07bK0EYBwjG0Zr2sbEElM=
+	b=SaZqiP8D9e9JuncMos0vfrK50hBDwAIKmKfmTxhwtodjVnyMngNiAuYRkOQwlTbwR
+	 T7lBV/FIRI4zsJvDvk0JJBVfDGDrNslyAsR7UumnAnP1hTx7wUUV+LLdSrpItBeyib
+	 ByZzyF+fKrCRy1QdUaCcrHDvpH6KH9dXhMFnWu/o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Benjamin Cheng <benjamin.cheng@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 391/742] drm/amdgpu: wait for tlb flush before freeing BO
-Date: Fri,  4 Dec 2026 19:04:15 +0900
-Message-ID: <20261204100645.475183329@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Jiaming Fan <fan.jiaming@hotmail.com>
+Subject: [PATCH 7.3 356/742] drm/radeon: only unregister the ATPX handler if we registered it
+Date: Fri,  4 Dec 2026 19:03:40 +0900
+Message-ID: <20261204100644.535880537@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,64 +61,80 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Benjamin Cheng <benjamin.cheng@amd.com>
+From: Jiaming Fan <fan.jiaming@hotmail.com>
 
-commit 11f1080ba1bd3df2b2539dab878b3e2a0a89681f upstream.
+commit 83876755d089321e426a58f365a31b27b2c77f3b upstream.
 
-On gem object close, we previously only attached the fence of its own
-clear_freed() call to the BO's resv. If an unmap of this BO happened
-prior to the close call, clear_freed() would be invoked, leaving
-vm->freed empty, and no meaningful fence to be attached to the resv.
-Because of that the memory may be freed before the TLB flush is
-complete, and give a running userq potential access to a stale
-address translation.
+radeon_register_atpx_handler() registers the ATPX handler with
+vga_switcheroo only when ATPX is detected, and ignores the result:
+vga_switcheroo has a single handler slot and refuses a second handler
+with -EINVAL. radeon_unregister_atpx_handler() calls
+vga_switcheroo_unregister_handler() in either case, and that clears the
+slot no matter who set it.
 
-Fix this by attaching the last_tlb_inv fence to the BO's resv.
+So unloading radeon removes a handler registered by another driver, such
+as apple-gmux. No Radeon GPU is needed for this; loading and unloading
+radeon is enough. amdgpu is another such driver: when radeon and amdgpu
+are both loaded and both detect ATPX, only the first one gets the slot,
+and unloading the other one clears it. Afterwards vga_switcheroo can no
+longer switch outputs, and a client that uses the vga_switcheroo runtime
+PM domain, such as nouveau on a non-Optimus machine with a v1 DSM, can
+dereference the now NULL handler during runtime suspend.
 
-Fixes: a1d201e16940 ("drm/amdgpu: enable GFX-V11 userqueue support")
-Signed-off-by: Benjamin Cheng <benjamin.cheng@amd.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Record whether the registration succeeded and unregister only in that
+case. amdgpu has the same problem and gets the same fix.
+
+Fixes: 6a9ee8af344e ("vga_switcheroo: initial implementation (v15)")
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ab88e18030a1f2c340f64172287af19d1a48d3cc)
+(cherry picked from commit f90ef5de500fa47d8e2371d429700f0275e0b88d)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c |    7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/radeon/radeon_atpx_handler.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-@@ -326,7 +326,7 @@ static void amdgpu_gem_object_close(stru
+--- a/drivers/gpu/drm/radeon/radeon_atpx_handler.c
++++ b/drivers/gpu/drm/radeon/radeon_atpx_handler.c
+@@ -34,6 +34,7 @@ struct radeon_atpx {
+ static struct radeon_atpx_priv {
+ 	bool atpx_detected;
+ 	bool bridge_pm_usable;
++	bool handler_registered;
+ 	/* handle for device - and atpx */
+ 	acpi_handle dhandle;
+ 	struct radeon_atpx atpx;
+@@ -605,7 +606,8 @@ void radeon_register_atpx_handler(void)
+ 	if (!r)
+ 		return;
  
- 	drm_exec_init(&exec, DRM_EXEC_IGNORE_DUPLICATES, 0);
- 	drm_exec_until_all_locked(&exec) {
--		r = drm_exec_prepare_obj(&exec, &bo->tbo.base, 1);
-+		r = drm_exec_prepare_obj(&exec, &bo->tbo.base, 2); /* clear_freed + last_tlb_inv */
- 		drm_exec_retry_on_contention(&exec);
- 		if (unlikely(r))
- 			goto out_unlock;
-@@ -357,11 +357,14 @@ static void amdgpu_gem_object_close(stru
- 		dev_err(adev->dev, "failed to clear page "
- 			"tables on GEM object close (%ld)\n", r);
- 	if (r || !fence)
--		goto out_unlock;
-+		goto out_tlb;
+-	vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags);
++	if (!vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags))
++		radeon_atpx_priv.handler_registered = true;
+ }
  
- 	amdgpu_bo_fence(bo, fence, true);
- 	dma_fence_put(fence);
- 
-+out_tlb:
-+	amdgpu_bo_fence(bo, vm->last_tlb_inv, true);
+ /**
+@@ -615,5 +617,14 @@ void radeon_register_atpx_handler(void)
+  */
+ void radeon_unregister_atpx_handler(void)
+ {
++	/*
++	 * vga_switcheroo has a single handler slot and unregistering clears it
++	 * no matter who set it, so leave a handler registered by another
++	 * driver, such as amdgpu or apple-gmux, in place.
++	 */
++	if (!radeon_atpx_priv.handler_registered)
++		return;
 +
- out_unlock:
- 	if (r && !drm_dev_is_unplugged(adev_to_drm(adev)))
- 		dev_err(adev->dev, "leaking bo va (%ld)\n", r);
+ 	vga_switcheroo_unregister_handler();
++	radeon_atpx_priv.handler_registered = false;
+ }
 
 
