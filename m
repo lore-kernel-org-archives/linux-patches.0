@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388432;
-	b=NfZVaE5HttYzoAr8z9+7TdWp+zUwrGNt5YggMWZymlaHkAAKwWTSrnM1r778t6+/2G1A
-	 lTMwSuNQLlKLGaHcvdEEHZfQz+VPncROAF3rpcBLyuP6nsGmKxZX/42bZe5CRulxQVoAn
-	 G4A2wB0RH3FKDwFq0GIWtTlsSuG38/XkTDjBWXbz65yeRcjEUfpzEmPe87IJ3e3RUYjNZ
-	 cmCzFwfgi+bLOb/qxXyTjxUQqB8UYQDjZGfNvB1JV9TbRvKnhbEjN3Bi+TILMRJTbq2dF
-	 yChK2iEzIFi7YVjjr6CZ+5RMBuQZurPAoDTdQB/fHr+7aWijhzVTwWCBTLeiKH0qdfA==
+	t=1796388434;
+	b=3BIaxtw+ajpSXrNV5gTMsreV7vrP6JVVhXdxW3uCCmS9Jqgg5TTiBhrMOzDj9mX8OOoe
+	 rQ6TlnNam0+EhvhXczNjAd0NZl1b13k+QEBDFsxYWSRYKc/vhc1kq3PFgz8Ume5pIU/Hl
+	 KhcQTg+UStgXa6HuC+R4XwRLbOfjstwq0ueSZ83zOFQM4r3VVEi+5FMp2QjvA04dQDEDS
+	 xm6KhTUsTrHCKMkLRNoKxQugrn9YI9nUMow9hG7sNJew/JkEFS3zQv0iI2S7s0xsnql3n
+	 RMrcyi8qsJtYH0nnWWjvAgtejg5+sxPjJIKCyUSWR3LKfFaFTncS2bMdEuzVAXwuFJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=O63INy4MsFgsR8EWY6cP6O7eW7mgUs0WvoRWcymxBwY=;
-	b=zylKnPseYfR8xIoJx6WmoiTalH/eWTUkqiCx8tqJCTv0akWuF3XGy7A/Apqyz9GaGbfW
-	 NBkVcbyEDBoSWSAJkI40ttqW0InLLJHMQRR5cxXZr7F3cNpCycbspehvvXt4fqdz1f03+
-	 zFU8ekSOerkGok6J4+5AtYjSK0DeuAWuBU0eB4Q/vKVtY5hkcG4j6dm7cafewSkgNbm8b
-	 jQuKsvJGEwQrLSkV7PwUVI3mgFsGqy4vcr96lBr5OIVgtqLQjT/hlkf8TtJ6P6BLqo9re
-	 CBHkidOlDcVnHxK/SalU0IAx2hfiKT+OxqNg00lpIffr+Qtq1G9X5iZh9UUAHiUIqig==
+	bh=nctX2H7tmEiDQs9KcF2PcavYKeCPQJ0giPzkRiJQsow=;
+	b=h/RSqSePM5ZWBhKq2MBjat+BebJXuLKO6A8s9Sxmrd9JAU1yD8h/gzzE5r/N17X9c1Pv
+	 oUfYBuswRYciu46BUTrX4AeQ9GMocH5jPtYf459Oc0iINSFV4D5FkaGNCx+NTJ0suAM2o
+	 VToafQ25nUGL4ZFqXAiryr/cxxk4UjUxIPq8FX9e2bey0eLlzhYkXzcskkdq0IlDpnvvO
+	 f/THfydD/5lPXvyySqVpwAZm3kQe6tXnnDBHpsVhOXUTAV3BVX02GnbpRBQ+Bjz7AkpJq
+	 AN58Xy8l/G/giBSWvvtNcuCvhkjk8pc2rkkhJD+mZaDXns39u98fTG1tBN6sII4soAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jt+uennB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yxybjRJc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA186606A334;
-	Fri,  4 Dec 2026 12:47:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD54606A322;
+	Fri,  4 Dec 2026 12:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jt+uennB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597CA1F00897;
-	Fri,  4 Dec 2026 12:47:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yxybjRJc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85D01F00935;
+	Fri,  4 Dec 2026 12:47:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388431;
-	bh=O63INy4MsFgsR8EWY6cP6O7eW7mgUs0WvoRWcymxBwY=;
+	s=korg; t=1796388434;
+	bh=nctX2H7tmEiDQs9KcF2PcavYKeCPQJ0giPzkRiJQsow=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jt+uennBJNgSlPbtXZOOPZbPThiL2bXhKk/mmG/QNH7pyafBIjdHVCgZcZFZ2/BF/
-	 oUKDAKhWdfbAZYHrWRx/lTiz1/23VtHapBOrZrxQ5HmhaADEtzzdMDWNbezK4Kr9Zm
-	 LXWLDqf9Ux22geERBikQLFmaQAJZOtsK7sDj5+UE=
+	b=yxybjRJcfQZqeZcIPN1uQt2ejg6M/y57FhTkLpTge7im2AfSnR03VWBEXCRzI/6Uq
+	 cNzt+ShUGEaaGF2PzQ3YyygLsheNf/fczbwU/lRAW5hcXIWHf7Qv6/Rr9Mtq3oW6AR
+	 MJ1bIUwAhuXF8d/lKot+2Q3Rpphk+cHzhcwIW6VE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	stable <stable@kernel.org>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH 6.1 0610/1059] w1: ds2805: use the bus mutex to talk on the bus
-Date: Fri,  4 Dec 2026 19:02:21 +0900
-Message-ID: <20261204100659.919823095@linuxfoundation.org>
+Subject: [PATCH 6.1 0611/1059] w1: ds28e04: use the bus mutex to talk on the bus
+Date: Fri,  4 Dec 2026 19:02:22 +0900
+Message-ID: <20261204100659.945940499@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,12 +70,12 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit a2e52ccce044e13d2695bb1bbdc07942727f28dd upstream.
+commit 5bc51235d0ad4a4991e38f4e9dc3440738296850 upstream.
 
 Since commit b02f8bede217 ("W1: split master mutex to avoid deadlocks.")
 the slave drivers serialise their accesses to the bus with bus_mutex.
-This driver takes the mutex of the master in the callbacks of its eeprom
-file instead.
+This driver, which was merged shortly afterwards, takes the mutex of the
+master in the callbacks of its eeprom and pio files instead.
 
 That mutex is held while a slave which has disappeared from the bus is
 removed, which waits for the sysfs callbacks of the slave to return.  A
@@ -85,47 +85,29 @@ tasks are stuck, and with them the thread of the bus master.
 Besides, it does not keep the other slave drivers off the bus, so that two
 transactions can get mixed up on the wire.
 
-Fixes: f6887531c0c6 ("drivers: w1: Add 1w slave driver for DS28E05 EEPROM")
+Fixes: fbf7f7b4e2ae ("w1: Add 1-wire slave device driver for DS28E04-100")
 Cc: stable <stable@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-5-d2e6bfafb6a4@linuxfoundation.org
+Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-4-d2e6bfafb6a4@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/w1/slaves/w1_ds2805.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/w1/slaves/w1_ds28e04.c |   18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
---- a/drivers/w1/slaves/w1_ds2805.c
-+++ b/drivers/w1/slaves/w1_ds2805.c
-@@ -102,7 +102,7 @@ static ssize_t w1_f0d_read_bin(struct fi
+--- a/drivers/w1/slaves/w1_ds28e04.c
++++ b/drivers/w1/slaves/w1_ds28e04.c
+@@ -123,7 +123,7 @@ static ssize_t eeprom_read(struct file *
  	if (count == 0)
  		return 0;
  
 -	mutex_lock(&sl->master->mutex);
 +	mutex_lock(&sl->master->bus_mutex);
  
- 	/* read directly from the EEPROM in chunks of W1_F0D_READ_MAXLEN */
- 	while (todo > 0) {
-@@ -123,7 +123,7 @@ static ssize_t w1_f0d_read_bin(struct fi
- 		off += W1_F0D_READ_MAXLEN;
- 	}
- 
--	mutex_unlock(&sl->master->mutex);
-+	mutex_unlock(&sl->master->bus_mutex);
- 
- 	return count;
- }
-@@ -211,7 +211,7 @@ static ssize_t w1_f0d_write_bin(struct f
- 	if (count == 0)
- 		return 0;
- 
--	mutex_lock(&sl->master->mutex);
-+	mutex_lock(&sl->master->bus_mutex);
- 
- 	/* Can only write data in blocks of the size of the scratchpad */
- 	addr = off;
-@@ -256,7 +256,7 @@ static ssize_t w1_f0d_write_bin(struct f
+ 	if (w1_enable_crccheck) {
+ 		min_page = (off >> W1_PAGE_BITS);
+@@ -140,7 +140,7 @@ static ssize_t eeprom_read(struct file *
  	}
  
  out_up:
@@ -134,5 +116,58 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  
  	return count;
  }
+@@ -250,7 +250,7 @@ static ssize_t eeprom_write(struct file
+ 		}
+ 	}
+ 
+-	mutex_lock(&sl->master->mutex);
++	mutex_lock(&sl->master->bus_mutex);
+ 
+ 	/* Can only write data to one page at a time */
+ 	idx = 0;
+@@ -268,7 +268,7 @@ static ssize_t eeprom_write(struct file
+ 	}
+ 
+ out_up:
+-	mutex_unlock(&sl->master->mutex);
++	mutex_unlock(&sl->master->bus_mutex);
+ 
+ 	return count;
+ }
+@@ -287,9 +287,9 @@ static ssize_t pio_read(struct file *fil
+ 	if (off != 0 || count != 1 || buf == NULL)
+ 		return -EINVAL;
+ 
+-	mutex_lock(&sl->master->mutex);
++	mutex_lock(&sl->master->bus_mutex);
+ 	ret = w1_f1C_read(sl, W1_1C_REG_LOGIC_STATE, count, buf);
+-	mutex_unlock(&sl->master->mutex);
++	mutex_unlock(&sl->master->bus_mutex);
+ 
+ 	return ret;
+ }
+@@ -307,11 +307,11 @@ static ssize_t pio_write(struct file *fi
+ 	if (off != 0 || count != 1 || buf == NULL)
+ 		return -EINVAL;
+ 
+-	mutex_lock(&sl->master->mutex);
++	mutex_lock(&sl->master->bus_mutex);
+ 
+ 	/* Write the PIO data */
+ 	if (w1_reset_select_slave(sl)) {
+-		mutex_unlock(&sl->master->mutex);
++		mutex_unlock(&sl->master->bus_mutex);
+ 		return -1;
+ 	}
+ 
+@@ -325,7 +325,7 @@ static ssize_t pio_write(struct file *fi
+ 
+ 	w1_read_block(sl->master, &ack, sizeof(ack));
+ 
+-	mutex_unlock(&sl->master->mutex);
++	mutex_unlock(&sl->master->bus_mutex);
+ 
+ 	/* check for acknowledgement */
+ 	if (ack != 0xAA)
 
 
