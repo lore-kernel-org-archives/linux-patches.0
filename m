@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383355;
-	b=pFB0WXrk4pBNIn4li8hmPBwZ57JjDwMzBbl+MPwfnHEeXwUuOyJxvYReCTEDhN1UPUlT
-	 6POOVm1bH2GGrpXkMrZyDfWsheVxseyrbWn5OqfD5Du0lAWgq3TaxxBu47hVUKxGoHyHT
-	 pIOUcmx0NeK4B1mvBfw90kyl+HlMXU7VWJ0eP8mYqRX5DnUYZwIY2WTaaeysGb0ugaE7a
-	 xDJZ8HFq73GOMwXTauDshdTowmSjdmOWD+UprTxdQNSJrOfJgVsTdYql1ARI+c+R3bocv
-	 zYXL2WlSm2h3hrbFFbVrOLks1LNTlTIdzvBPmoDW9LymtIQLmbx0F3Cx7y9XpEnKxCw==
+	t=1796383357;
+	b=gB4PeOswiozOO1Oj9KweS2NurvgrNBBIFlwEwqPa+vcZCCt58NM/fYnLfNTCj+Q7BNtk
+	 89ifk+1bHBxOCyvJxvfDhXui2SsAFBBtjDdwQ52TkEZKPQe7fKnWda9GStlS3Sdr5LkXa
+	 msRcIHJSf2JTfxXwPLP182QqQKS6KbFsHuwDg9SI0do/soZ2tKqxz1b3ovfONWWyYs50a
+	 7tdd1aV7LJSkbQn8iUBj1MaYTX4dNUn2EeG2K9EEqeVPPtKswDni29YSyr+mR48cCRHz0
+	 TRAbpNQbtwMl6897JKTrKeGeyIaM4nDfoKy89bmxRymkJ5lnDtzJ9E4X2nRLGtuEcnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383357;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qqfMMeWYxBmbg8wM1xa+oh22VrbtR9HHThAhQAIDFIc=;
-	b=XPkBM2q07yOlx9yuS38TkAXd8us2kV1HmQtAArGC1hO0tF5tygTIU1jhkCBIfZcIiuzj
-	 hQMgKY7DcAZrQFqT8dIdsu1Gl6JVHd9w/bHwvKa7TLtO8QhFDkLtdUmwYbcABAdoZyePD
-	 9uh2rJ/LTPRhyk7UvE5senEcH5rb4nuQiJhKLoo20WVtrrohXRxLPryW4N4MoYH7er0z+
-	 yhwIILysIRgTWmvKWvkT3DgmXTt/zx/wUxx8r5Gro7xwQwPn9ynpY3lgJK/kwpPOZ8xSG
-	 sJqjnJx/kJlDlObJztoRrDbEd7dPzye+EkaypaAnxgzx4ABZxoQlvutkdHfpdM/MO5A==
+	bh=gI1cRXKsq7/HXmBOyxypuT1z7IVpO+yoNg35tqa4Mgg=;
+	b=DCrBzgfQS6jeu2eZeYAuU4Js7T4VMjEHAoKLX2M7JZ848qsa7Ze4qHSpGNz9UHYKK54v
+	 sR5z4b+tzFX29NWpPTcjc9cHFsxEJoJsZy5EPFZaRdCgQa9JbqZcWfjkz8Cwr6hdtwzD9
+	 LEOnqgwH++MyIsOQFrD5z8E0ZUaoSYXzehLAELjocF7o63u4M+/nY1nbM4S6uqFvqylq2
+	 Uu1kAAMzBPC1r7dlg2PkqsVrnE4av+Clb/7w4aOZIJPQnV7iw1t3krvJhCEH/7NZKs21I
+	 Kz+xh51RvYFgvlzwHW6ytaZ8qGG8o4ZVTXEiEOD8J76r71fHiwDX2O9fxZWX8+zXxdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ySvU9JpA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="F6/PyKWQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C83606A322;
-	Fri,  4 Dec 2026 11:22:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B6F606A322;
+	Fri,  4 Dec 2026 11:22:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ySvU9JpA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6378F1F000C2;
-	Fri,  4 Dec 2026 11:22:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F6/PyKWQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE801F000CE;
+	Fri,  4 Dec 2026 11:22:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383354;
-	bh=qqfMMeWYxBmbg8wM1xa+oh22VrbtR9HHThAhQAIDFIc=;
+	s=korg; t=1796383357;
+	bh=gI1cRXKsq7/HXmBOyxypuT1z7IVpO+yoNg35tqa4Mgg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ySvU9JpApKiEkaGEOSgzza2lOt5gmN04unl31E+PVQUmZ/MMO74xIra+o7JQV8vku
-	 2EHUnNwsqIULGZ3M4BkxS25jURkJKVQr1ycYSvHNWvGnpLYPx1XgTYCZ+5zcWmnPdY
-	 K5M3GyjATTGUyNzR08qLXbZIN4TFn5G7COezoKFk=
+	b=F6/PyKWQLysDUnnA8iaY1w0RMgEgzKV5ROWX5nXvNzSk/dQ2FsmYFjsNKf7fP6e6D
+	 tWDo1if09xABqbI5hJtAczT4mqD3X/9L9/5rbfvtVt00G2ScV5rG8ynMxFBIyUO0Xb
+	 xlMgdhVq7XdOR9Gc1RNuvvNSXevpCJYkSneTcSYo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 192/555] Bluetooth: MSFT: Protect the event prefix with hdev->lock
-Date: Fri,  4 Dec 2026 19:03:55 +0900
-Message-ID: <20261204100615.467418177@linuxfoundation.org>
+Subject: [PATCH 6.12 193/555] Bluetooth: hci_core: Hold hdev->lock when removing advertisement monitors
+Date: Fri,  4 Dec 2026 19:03:56 +0900
+Message-ID: <20261204100615.504042252@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,121 +70,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 0434cd10518c1b58ca3f5366341f0b1c469afbca ]
+[ Upstream commit 7f08b6ef44fa17f1a5ad3926663ddb5abe6ff68a ]
 
-msft_vendor_evt() read msft->evt_prefix_len and compared evt_prefix before
-taking hdev->lock, while msft_do_open() (and the supported features
-reply) free and reallocate the prefix without it, so an event received
-while the controller is being opened could access freed memory. Take
-hdev->lock for the whole event processing and while updating the prefix.
+hci_remove_single_adv_monitor() and hci_remove_all_adv_monitor() only
+require hci_req_sync_lock, yet they look up and free monitors, modifying
+hdev->adv_monitors_idr and adv_monitors_cnt, which Read Advertisement
+Monitor Features iterates under hdev->lock. Take hdev->lock around the
+IDR accesses and the freeing, but not across the HCI commands sent to the
+controller.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-246df501-f32c-46fd-8779-7fa755ed7f9d
-Fixes: 5031ffcc79b8 ("Bluetooth: Keep MSFT ext info throughout a hci_dev's life cycle")
+Link: https://sashiko.dev/#/bug/linux-8b358899-5ac9-4687-af16-58420a4d9bba
+Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/msft.c | 29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ net/bluetooth/hci_core.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/msft.c b/net/bluetooth/msft.c
-index feaabfd5399f4..5be09fce557de 100644
---- a/net/bluetooth/msft.c
-+++ b/net/bluetooth/msft.c
-@@ -170,11 +170,16 @@ static bool read_supported_features(struct hci_dev *hdev,
- 		goto failed;
- 	}
- 
-+	/* The event prefix is used by msft_vendor_evt() with hdev->lock held */
-+	hci_dev_lock(hdev);
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 53b677594fc2e..7811d7a3f6052 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -2066,7 +2066,10 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
+ 	if (status == -ENOENT)
+ 		bt_dev_warn(hdev, "Removing monitor with no matching handle %d",
+ 			    monitor->handle);
 +
- 	if (rp->evt_prefix_len > 0) {
- 		msft->evt_prefix = kmemdup(rp->evt_prefix, rp->evt_prefix_len,
- 					   GFP_KERNEL);
--		if (!msft->evt_prefix)
-+		if (!msft->evt_prefix) {
-+			hci_dev_unlock(hdev);
- 			goto failed;
-+		}
- 	}
- 
- 	msft->evt_prefix_len = rp->evt_prefix_len;
-@@ -183,6 +188,8 @@ static bool read_supported_features(struct hci_dev *hdev,
- 	if (msft->features & MSFT_FEATURE_MASK_CURVE_VALIDITY)
- 		hdev->msft_curve_validity = true;
- 
-+	hci_dev_unlock(hdev);
-+
- 	kfree_skb(skb);
- 	return true;
- 
-@@ -648,10 +655,12 @@ void msft_do_open(struct hci_dev *hdev)
- 	bt_dev_dbg(hdev, "Initialize MSFT extension");
- 
- 	/* Reset existing MSFT data before re-reading */
 +	hci_dev_lock(hdev);
- 	kfree(msft->evt_prefix);
- 	msft->evt_prefix = NULL;
- 	msft->evt_prefix_len = 0;
- 	msft->features = 0;
+ 	hci_free_adv_monitor(hdev, monitor);
 +	hci_dev_unlock(hdev);
  
- 	if (!read_supported_features(hdev, msft)) {
- 		hci_dev_lock(hdev);
-@@ -1078,12 +1087,15 @@ static void msft_monitor_device_evt(struct hci_dev *hdev, struct sk_buff *skb)
- 
- void msft_vendor_evt(struct hci_dev *hdev, void *data, struct sk_buff *skb)
- {
--	struct msft_data *msft = hdev->msft_data;
-+	struct msft_data *msft;
- 	u8 *evt_prefix;
- 	u8 *evt;
- 
-+	hci_dev_lock(hdev);
-+
-+	msft = hdev->msft_data;
- 	if (!msft)
--		return;
-+		goto unlock;
- 
- 	/* When the extension has defined an event prefix, check that it
- 	 * matches, and otherwise just return.
-@@ -1091,23 +1103,21 @@ void msft_vendor_evt(struct hci_dev *hdev, void *data, struct sk_buff *skb)
- 	if (msft->evt_prefix_len > 0) {
- 		evt_prefix = msft_skb_pull(hdev, skb, 0, msft->evt_prefix_len);
- 		if (!evt_prefix)
--			return;
-+			goto unlock;
- 
- 		if (memcmp(evt_prefix, msft->evt_prefix, msft->evt_prefix_len))
--			return;
-+			goto unlock;
- 	}
- 
- 	/* Every event starts at least with an event code and the rest of
- 	 * the data is variable and depends on the event code.
- 	 */
- 	if (skb->len < 1)
--		return;
-+		goto unlock;
- 
- 	evt = msft_skb_pull(hdev, skb, 0, sizeof(*evt));
- 	if (!evt)
--		return;
--
--	hci_dev_lock(hdev);
-+		goto unlock;
- 
- 	switch (*evt) {
- 	case MSFT_EV_LE_MONITOR_DEVICE:
-@@ -1121,6 +1131,7 @@ void msft_vendor_evt(struct hci_dev *hdev, void *data, struct sk_buff *skb)
- 		break;
- 	}
- 
-+unlock:
- 	hci_dev_unlock(hdev);
+ 	return status;
  }
+@@ -2074,7 +2077,11 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
+ /* This function requires the caller holds hci_req_sync_lock */
+ int hci_remove_single_adv_monitor(struct hci_dev *hdev, u16 handle)
+ {
+-	struct adv_monitor *monitor = idr_find(&hdev->adv_monitors_idr, handle);
++	struct adv_monitor *monitor;
++
++	hci_dev_lock(hdev);
++	monitor = idr_find(&hdev->adv_monitors_idr, handle);
++	hci_dev_unlock(hdev);
+ 
+ 	if (!monitor)
+ 		return -EINVAL;
+@@ -2090,7 +2097,10 @@ int hci_remove_all_adv_monitor(struct hci_dev *hdev)
+ 	int status = 0;
+ 
+ 	while (1) {
++		hci_dev_lock(hdev);
+ 		monitor = idr_get_next(&hdev->adv_monitors_idr, &idr_next_id);
++		hci_dev_unlock(hdev);
++
+ 		if (!monitor)
+ 			break;
  
 -- 
 2.53.0
