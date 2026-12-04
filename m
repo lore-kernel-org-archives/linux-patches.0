@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381400;
-	b=SMHXuW7U/Q9h3AwY38iGI55dCx0wwC2PjCCtrojnAGkQA8sh1yVK89wsCeO0gov6kppO
-	 0qnh0YB1qJduvErp/mKojhqBfKdBuDfuE/ETCPounbW3frFZDW1bUTGUI5G9gLkhQgPhq
-	 vtDdFqYlXxgntAaiOYjoDa+KSbZTYJqImRsD+Jt2Mu7um8NmzxK9QK6T2yJMAQTOT5YFY
-	 Unhcisedv5dSCdrJKcCAopEvzfSAacaVHN4afJIDRJ1KZngp3MzWY3uiZrgv19mIkHtrO
-	 Njq6CN6qitAgzG3O372ZREIysmEY5gP1Sv/xHUyLkR4tic0PlL5fjYO7TBmRDU8iYyg==
+	t=1796381402;
+	b=5I1o53cZCqzn0+lJ8JZLBi8rkgpP7OcueNHhm4mCwAFU1mZQVmwN8t3jNnh+fB2xacYf
+	 l7C5p1NQgo8PeLVqEKSljW69o3IyoMDG7bnVImOpc7VsUI7Hk6usiJdQanab7Qu6DaKsk
+	 lAXAOKrY68pdB6VC0B/FyhSp3aL0rh+wA4ZHRsESGANShIm9hHLIvE8HlDrr9+0t2Rq/g
+	 yQoMkfoMppFNIdnhQPrsiamcE6Uiif/DUmdMivyCPmzs9nbYO8cLB2v3oAJxR2cfjlF9y
+	 80bgoI4QirLZ9xZf9Oisa2YtekLnxptn0OBYwe9OS2xVnY3xm/r+5A36eR/a7PpK8SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381402;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2H/oJPOt8lLouIx3wsiHE0Jm3wnyuX7VCXck3rF3s8k=;
-	b=G+WdRBAIG88hiVPfx4v5Good9ufhvha63oSNlgUBt20DFe98WnKfGJQEgq/AdjCmJV8q
-	 2cXCByN53FlvdS5/RpIBN/A1Hc1lLk19Dkk1q5XsWg6/Dy10DUcKHLv0bo0wHGIdU62gn
-	 6WsQXtC0QPrUvDOdwIz7Z5rVExDR2isRf2EvDTthpjTHTVpaXuBB1xLAEoEJ7hdlPTyk0
-	 M4u6N5G4G7ak8v3+N6b6ij90fEY9AziAx9GA1pRvwA7Q07Uq+4DD3WRF1cgUY+8Nng6dW
-	 EBQEEMWLzGPIovfuT+YD29OSztV2GY61IsJROAe+ismqx57f8Qto+fhvR+iUCB2eLiQ==
+	bh=KjwniODaQSQKKlvjnjMIah/NeoweQrbvL1BXiqXPvyA=;
+	b=NDlYUCltUgLI4UW5AZapU4bJWGm/d7PCcw1++E1MVpWBG7Ak+UMwBZLq1xyzcPBrGhrJ
+	 XPs5lT+AjPjscfA2WO3F3cpovnU0OIFbFJS1p/V6cirhSQDc3s4ZV3aTwuXJVfIOnobYy
+	 hnKSGVSl2ub5VE2i5dkQT4HKrNg+my/xeuskgLE6Ewg8hvDbiLwJOKOt/ydyAT6jWZPQu
+	 eF04w46MgnWEF0Sz/bJrEgd6pat3swD4gmIhQdahMu4THrQmg42U1AnLagBAQfh7Yu77W
+	 cgPrbLPNqCf2Zb3MQFoPtGZb9t6D0O9gfoBsGNgEqwdK4jGJ72E+DGprdRyDHL9yrwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="u/AySqbY";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lI9apYa0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06697606A32C;
-	Fri,  4 Dec 2026 10:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0414606A322;
+	Fri,  4 Dec 2026 10:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u/AySqbY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5BE1F000CE;
-	Fri,  4 Dec 2026 10:49:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lI9apYa0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772331F000C2;
+	Fri,  4 Dec 2026 10:50:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381399;
-	bh=2H/oJPOt8lLouIx3wsiHE0Jm3wnyuX7VCXck3rF3s8k=;
+	s=korg; t=1796381401;
+	bh=KjwniODaQSQKKlvjnjMIah/NeoweQrbvL1BXiqXPvyA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u/AySqbYk2tI2BV0Nfm0B8hTq31J7VWm3EZQvqIjf8uo6Km0AFs38E83I2AqsmnaC
-	 P1dbzPBm2ZIYyW3svaHlgeus8RA7Qaf4teA9mZ6qvg+70G1Oc5OWy1UypRonprsPq5
-	 RHrMoWuSTzHhd6EsBSeW+rKycfvXOEtVW/ZBKh+E=
+	b=lI9apYa0WRZAX2G9O874VgG7hCsLDjl0XCAqBCQAtf1wyG7flc8QMoWCIa7N61eqN
+	 Fgu3VyZN8xtXzLdwwFsH01wotKnrjRQDrkMjs5/3bRx0cGl/bYk3VpZJUKUYa0KoFn
+	 YMi6lkL89FspLlYhRAoMpeDUMOkd95PUjQcfVEUw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fredric Cover <fredric.cover.lkernel@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 7.3 660/742] smb: client: convert path_consumed to mount charset units
-Date: Fri,  4 Dec 2026 19:08:44 +0900
-Message-ID: <20261204100652.611365552@linuxfoundation.org>
+	Xu Rao <raoxu@uniontech.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 687/742] vhost/net: Fix receive queue test in busy poll
+Date: Fri,  4 Dec 2026 19:09:11 +0900
+Message-ID: <20261204100653.303938881@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,140 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+From: Xu Rao <raoxu@uniontech.com>
 
-commit 3a191eec3627acd558640cf4092e9e337aa15291 upstream.
+commit cdf84b850584574fc81bd80990d3bf1cf81b6a00 upstream.
 
-path_consumed in a DFS referral counts bytes of the canonical path,
-which is in the DFS cache charset (utf8). dfs_parse_target_referral()
-applies it as an offset into full_path, which is in the mount charset.
-When the mount charset is not utf8, each non-ASCII character in the
-consumed part that encodes longer in utf8 than in the mount charset
-makes the offset too large, so leading characters of the prefix path
-are dropped. For example, with iocharset=iso8859-1, mounting
-//srv/dfs/café é/sub yields the prefix "ub" instead of "sub" and the
-mount fails with -ENOENT. (A single accented character only worked
-because the offset happened to land after the delimiter.)
+sock_has_rx_data() returns a positive value when receive data is
+available. For sockets without a peek_len() callback, however, its
+fallback returns skb_queue_empty(), which has the opposite meaning.
 
-Translate the count in parse_dfs_target(), where both strings are
-available, by matching path components: count the delimiters in the
-consumed part of the canonical path and find the same position in the
-mount charset path. Delimiters are ASCII in both and are not affected
-by remapping. If the consumed bytes are identical in both strings,
-which is the case for utf8 mounts and ASCII-only prefixes using the
-default backslash delimiter, the value is used unchanged.
+An AF_PACKET SOCK_RAW socket is accepted by get_raw_socket() as a
+vhost-net backend, and its socket operations do not provide peek_len().
+With busy polling enabled for this backend, an empty receive queue is
+treated as ready and a nonempty queue as not ready. This can make
+vhost_net_busy_poll() stop polling prematurely or fail to stop for
+queued receive data, and invert its receive-side scheduling decision.
+TUN and TAP backends provide peek_len() and are unaffected.
 
-This assumes the server reports PathConsumed on a component boundary;
-a translated value that ends mid-component is rounded up to the next
-boundary.
+Negate skb_queue_empty() so the fallback matches the callback and the
+readiness checks in vhost_net_busy_poll().
 
-Tested against Samba on a KASAN kernel: with iocharset=iso8859-1, links
-with 0 to 3 accented characters followed by a tail, a two-level tail,
-an accented tail, a link in a subdirectory, and mapposix with an
-accented name; iso8859-15 and cp932 mounts; and iocharset=utf8
-controls. Not tested against Windows servers, with posixpaths, or with
-reserved characters under mapchars/mapposix.
+The issue was found during AI-assisted code review. The helper's
+incorrect result was confirmed on x86_64 running 6.6.0-amd64-desktop
+using a temporary diagnostic module containing the original and fixed
+helpers. An AF_PACKET SOCK_RAW socket, without PACKET_RX_RING, was
+bound to loopback in a private network namespace. Across three cycles
+of sending and receiving a 60-byte frame, the original helper returned
+1 for an empty queue and 0 for a queued frame. The fixed helper returned
+0 and 1 respectively, matching socket readability in all nine checks.
+This tests helper copies on real sockets, not the running vhost-net
+busy-poll path; the vhost-net module was not replaced.
 
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
+The patched drivers/vhost/net.o was also build-tested on the net tree
+with x86_64 GCC 12.3 and W=1 under allmodconfig and allyesconfig.
+No end-to-end vhost tests or kernel selftests were run.
+
+Fixes: 1576d9860599 ("tun: switch to use skb array for tx")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Xu Rao <raoxu@uniontech.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Link: https://patch.msgid.link/1B3A1B72438119BC+20261120033824.681219-1-raoxu@uniontech.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/dfs.c |   77 +++++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 74 insertions(+), 3 deletions(-)
+ drivers/vhost/net.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -85,16 +85,87 @@ static void set_root_smb_session(struct
- 	ctx->dfs_root_ses = ses;
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -538,7 +538,7 @@ static int sock_has_rx_data(struct socke
+ 	if (sock->ops->peek_len)
+ 		return sock->ops->peek_len(sock);
+ 
+-	return skb_queue_empty(&sock->sk->sk_receive_queue);
++	return !skb_queue_empty(&sock->sk->sk_receive_queue);
  }
  
-+static bool dfs_is_delim(wchar_t c)
-+{
-+	return c == '/' || c == '\\';
-+}
-+
-+/*
-+ * @consumed counts bytes of the canonical (cache charset) path @cpath.
-+ * Return the matching byte offset in @fpath, which holds the same path in
-+ * the mount charset.  Offsets are matched by path component, since the
-+ * delimiters are ASCII in every charset and survive remapping.
-+ */
-+static int dfs_consumed_to_local(const struct nls_table *nls,
-+				 const char *cpath, const char *fpath,
-+				 int consumed)
-+{
-+	size_t clen = strlen(cpath), flen = strlen(fpath), off = 0;
-+	int ndelims = 0, seen = 0, i;
-+	bool ends_on_delim;
-+
-+	if (consumed < 0)
-+		return -EINVAL;
-+
-+	/* Identical bytes in both strings: units already agree */
-+	if ((size_t)consumed <= min(clen, flen) &&
-+	    !memcmp(cpath, fpath, consumed))
-+		return consumed;
-+
-+	if ((size_t)consumed > clen)
-+		consumed = clen;
-+
-+	for (i = 0; i < consumed; i++)
-+		if (dfs_is_delim(cpath[i]))
-+			ndelims++;
-+	ends_on_delim = consumed && dfs_is_delim(cpath[consumed - 1]);
-+
-+	while (off < flen) {
-+		wchar_t uni;
-+		int len;
-+
-+		len = nls->char2uni((const unsigned char *)fpath + off,
-+				    flen - off, &uni);
-+		if (len <= 0) {
-+			uni = (unsigned char)fpath[off];
-+			len = 1;
-+		}
-+		if (dfs_is_delim(uni)) {
-+			/* check if start of next component */
-+			if (!ends_on_delim && seen == ndelims)
-+				break;
-+			seen++;
-+			if (ends_on_delim && seen == ndelims) {
-+				/* just past the last consumed delimiter */
-+				off += len;
-+				break;
-+			}
-+		}
-+		off += len;
-+	}
-+	return off;
-+}
-+
- static inline int parse_dfs_target(struct smb3_fs_context *ctx,
- 				   struct dfs_ref_walk *rw,
- 				   struct dfs_info3_param *tgt)
- {
--	int rc;
- 	const char *fpath = ref_walk_fpath(rw) + 1;
-+	const char *cpath = ref_walk_path(rw) + 1;
-+	int rc;
- 
- 	rc = ref_walk_get_tgt(rw, tgt);
--	if (!rc)
--		rc = dfs_parse_target_referral(fpath, tgt, ctx);
-+	if (!rc) {
-+		struct dfs_info3_param local = *tgt;
-+		int off;
-+
-+		off = dfs_consumed_to_local(rw->mnt_ctx->cifs_sb->local_nls,
-+					    cpath, fpath, tgt->path_consumed);
-+		if (off < 0)
-+			return off;
-+		local.path_consumed = off;
-+		rc = dfs_parse_target_referral(fpath, &local, ctx);
-+	}
- 	return rc;
- }
- 
+ static void vhost_net_busy_poll_try_queue(struct vhost_net *net,
 
 
