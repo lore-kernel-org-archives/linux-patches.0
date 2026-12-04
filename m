@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381448;
-	b=gvTsoU9an66S4AtwOHQ/2nq4IkCImXmpieH+p7ZIgYamIkN/y5QJCyYgY+IyVFHIrIQc
-	 EVOunIMJj9YW9X8vzSzfD6E4RUPwtmyQtdTJrrxRsWiLKzk7as9O1KLXyfChhmCL9qRY7
-	 b4MxnGv1YBpofGtWmPQ6RUIsDrvra3N224zAIAXTizqWYRlKp3y+LKdommXqaIoSyF2Ld
-	 1PqMHZw86zSemU9EPnxkhytJV+oikv6RfDWQYxQZDLAGbv8clhEBpeSme/P9NElsiSGQh
-	 Lx1K3qdbL1yVxHRTXp8HChrHhQGv0kpCRhFLdiINbdums3ezUd1AwcOrOZnJ+8U9Avg==
+	t=1796381450;
+	b=nsNbmwB+Q/Am53tDuflvsilsOj7hmdS0/xvYFOLBCZJh+0XbwjHK+WLPycyREYlllxRt
+	 tLGWMSdA7ikRhc19sDystGaqRevCArEvGWYHgu8PyQAFLxkCtE3ifXLefwxcsPtuBRUCm
+	 XV/8ZwPqdgT20iHtjcRxyFeZM0J9L2zTCMRxrSuXmD5gWSOpvAXeg5z0EWh9kTUHpmHEt
+	 lzjc4jff5F7FcEYkvo/A3CwXnrbTIXSPLZo1SRPhOXoY1yXNA5kyllO+hVwObL+nl7dBH
+	 csFQ8XbbdPgoOIAd/Z+XqgpzsDGPPf2SLjfIrpxhWrUKwK+AbvXPc75stH9iiFgJfHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381450;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WqNMFXQimG0mBmRr25hP+pt8pZTMlLqSgF6Dcs97tbQ=;
-	b=lSJ6Rq1vPonva90qo9c7FcL5sdxsOQmgFkA/4c8ONj5Gr2jzpwCT2Y7mv2O0Uiuizbnj
-	 heis3VwOZtASSEncsNU7mAe9B7C57eWJjOo4YIYMnvmR52OM3UVDCXiReH0vUptn3kme0
-	 bflc30pPyA5LTjVYOrMPSyDSRpqNyXM0H3I6OL1gknH5A7iVHOJvxynaPkLMs3yH8Z5hw
-	 q0oZGhzKz+8wb8owofSNtzMDhwP6+lRMdTIZWyjDxzQXC4WhjWJjfUyobR3Mn7PcFT9RZ
-	 Rx5aZpAKGBwZb88MnKI3eYsFIxngfdlw9Eemn+Xfu3oMWm54Np82UUpzJwvbu4HYA3g==
+	bh=yE8+NQpHX70uspQkB3O4dGYHb/adHbJuVT4bsEWwyNc=;
+	b=IBX+0fhgSFzpiW0LjqVcfiui56Be1dZtZXZzP7VV844tz+ZkAIw7p7mgVJl7VGYne7WN
+	 tHZh3mms7GppUbGI0UKRzS6z8hgBPi7Kt2nK58aOPrzuklMaAOSZqyvIOmZZNITR1a/UI
+	 4pR6HYr3QHvoqBcJLJH7yHOlOSDT1Lp9hsiQPf4ebVVsDo7uxF639X98hO5SU0AAGilod
+	 6xhdvQ7aMx4IURSebUivitZss2cel8+DZzTdXuVqnCNf1/VnQCgqCfcAZIMPIRS37FEq7
+	 8R0iMF2/ZQ8TQ8vHfF/Y9XKMQmBUSviW7TfOU/brs1xmvUGT2TET/U5jNqOtnaIAttQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkkE8KYV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AEEgUvQ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BA9606A32D;
-	Fri,  4 Dec 2026 10:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF9C606A32F;
+	Fri,  4 Dec 2026 10:50:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkkE8KYV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5474E1F000C2;
-	Fri,  4 Dec 2026 10:50:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AEEgUvQ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FCB31F000CE;
+	Fri,  4 Dec 2026 10:50:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381447;
-	bh=WqNMFXQimG0mBmRr25hP+pt8pZTMlLqSgF6Dcs97tbQ=;
+	s=korg; t=1796381450;
+	bh=yE8+NQpHX70uspQkB3O4dGYHb/adHbJuVT4bsEWwyNc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GkkE8KYVzKJrvs4B/SUMJf++762bOOsX3KUG/Tp+yrdJ7YD18IRuHeTDo3j44+UCx
-	 Sj0ezwDzRZ9UMg2WfzMpzvEviMT8M2M4v1vw1y9F/9vDofNbIM3+NfDeWUGn3ocmC0
-	 4DBxOKYt3klCTEmoQeXwa1ekdvXoK1lllqFCM8XM=
+	b=AEEgUvQ7KgOYbQx5txV8rPO27r+kHjGVQocvGKZPM7NlLwVG8A4/uRUptVDv+xsni
+	 Zrx/4BnxgofhaqVjgzblWXL7WkP6KSMHrNji6oUw/6skA+4mid7kQGXn7z4RdLSKya
+	 c86ESHJEV+OZbTWF9z4IBe7pY2/EyCcEK8W1kKoQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Oleg Antonyan <oleg.b.antonyan@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 701/742] ALSA: hda/realtek: Fix headset mic on ASUS Zenbook S 13 UX5304MA
-Date: Fri,  4 Dec 2026 19:09:25 +0900
-Message-ID: <20261204100653.675985655@linuxfoundation.org>
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 7.3 710/742] KEYS: trusted: Update static calls before init
+Date: Fri,  4 Dec 2026 19:09:34 +0900
+Message-ID: <20261204100653.936411955@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,40 +66,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oleg Antonyan <oleg.b.antonyan@gmail.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-commit 896ec6bbe7dd2f29aff1a12eb318a6828be1edd8 upstream.
+commit f8b462c497549e9991299156ed0e019eae8524f1 upstream.
 
-The ASUS Zenbook S 13 UX5304MA (1043:1c33) uses an ALC294 codec with
-CS35L41 amplifiers over SPI. Its BIOS leaves pin 0x19 unconfigured, so
-the headset mic on the combo jack does not work.
+Given that the static calls are updated only after ->init() returns, an
+added trusted key can race with the callback initializations. This can
+ultimately lead into null dereference as static_call() is used unchecked.
 
-Use ALC294_FIXUP_ASUS_SPI_HEADSET_MIC like the UX3405MA and UX3402VA.
-It configures the headset mic pin and chains to
-ALC245_FIXUP_CS35L41_SPI_2 to keep the speakers working.
+Address the bug by updating the static calls before invoking ->init(), and
+roll back on failure.
 
-Tested on a UX5304MA: headset mic, internal mic and speakers work.
-
-Fixes: 61cbc08fdb04 ("ALSA: hda/realtek: Add quirks for ASUS 2024 Zenbooks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Oleg Antonyan <oleg.b.antonyan@gmail.com>
-Link: https://patch.msgid.link/20261122-ux5304ma-headset-mic-v1-1-80589ae749a8@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Cc: stable@vger.kernel.org # v5.15+
+Fixes: 31de287345f4 ("KEYS: trusted: Rollback init_trusted() consistently")
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/hda/codecs/realtek/alc269.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ security/keys/trusted-keys/trusted_core.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8026,7 +8026,7 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x1043, 0x1bbd, "ASUS Z550MA", ALC255_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1043, 0x1c03, "ASUS UM3406HA", ALC294_FIXUP_ASUS_I2C_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1c23, "Asus X55U", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
--	SND_PCI_QUIRK(0x1043, 0x1c33, "ASUS UX5304MA", ALC245_FIXUP_CS35L41_SPI_2),
-+	SND_PCI_QUIRK(0x1043, 0x1c33, "ASUS UX5304MA", ALC294_FIXUP_ASUS_SPI_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1c43, "ASUS UX8406MA", ALC245_FIXUP_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x1c62, "ASUS GU603", ALC289_FIXUP_ASUS_GA401),
- 	SND_PCI_QUIRK(0x1043, 0x1c63, "ASUS GU605M", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
+--- a/security/keys/trusted-keys/trusted_core.c
++++ b/security/keys/trusted-keys/trusted_core.c
+@@ -373,14 +373,19 @@ static int __init init_trusted(void)
+ 		if (!get_random)
+ 			get_random = kernel_get_random;
+ 
++		static_call_update(trusted_key_seal, trusted_key_sources[i].ops->seal);
++		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
++		static_call_update(trusted_key_get_random, get_random);
++		migratable = trusted_key_sources[i].ops->migratable;
++
+ 		ret = trusted_key_sources[i].ops->init();
+ 		if (!ret) {
+-			static_call_update(trusted_key_seal, trusted_key_sources[i].ops->seal);
+-			static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
+-			static_call_update(trusted_key_get_random, get_random);
+-
+ 			trusted_key_exit = trusted_key_sources[i].ops->exit;
+-			migratable = trusted_key_sources[i].ops->migratable;
++		} else {
++			static_call_update(trusted_key_seal, NULL);
++			static_call_update(trusted_key_unseal, NULL);
++			static_call_update(trusted_key_get_random, NULL);
++			migratable = 0;
+ 		}
+ 
+ 		if (!ret || ret != -ENODEV)
 
 
