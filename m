@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387413;
-	b=3zcyeLHESh9tY9ClW6W9LgXL035eeVYLmT3DLm/glCLwZqmOmS6buLqGLYqEK1841t3J
-	 X2XW/Icq3lnRTQoeU3PIH9QiAFkRnXGmtxOVeMPVAElsrc3W06snEhTAT0WL/h7b+fOVv
-	 GaGYddlOM499ElIgNbLBtVE0sv3QDP6NsRBJqvLa76xNeanPJveQ8RAdhcXbiIqi05g0A
-	 cOGh8jrY1Vsarr1E5/rkQn2rEb21Nzc4gVMHZE2LwP1GplsM9uRdhEwU4P09SyldzsVsh
-	 TTaMCyqwPUMA1nrHGkr8oUkVKZ342pT7aS6sjAxN0CsSSej0Hk6unijOkw5Bo1GevLQ==
+	t=1796387415;
+	b=zgcpC3eQzBPs1TDueERGKPwVa1nEEC4VDZnmK/45pSmz8NNSg+veX4JAruQ3eMKNX7oD
+	 6IeBI1vSPvjZibiqyTD5MUGSXNJucDQ0UYP05dJlrtrPqAF48QFUFQ8AwAyLcWjCxACDk
+	 6Kz+MPg/G0s3QqLozDOso3pUjpfwAk7L/f6GlrcmelNsS/CRejZLnnAr7J596civy6Gmb
+	 +vBsIUyuby7Ei5veLu8f1vIzNv6QkChErFqjiALVDiC5ooC8FwN/bBH/dRO8ADjldgXi1
+	 KiY571zvkq6ZkUU8faoSnkzEeqooomW1EvEa+JH9/YT02WnKgc89U9hk4Yf1mLMvrEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387415;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ScL/BHeNCk5Tn6JtYSUxhzNHNm2XKH52CeL1QxgORW8=;
-	b=OuUpfVAqDl9TJisN4S9iJhZCZ4qjKOvagi8wTMGsdHulwzBYgLuLf7BCqwbgyfPIsqyt
-	 IezDO6EBA8UjKvKGQGw5RG+eeaeK59X95sy6J9k/DnKTn0HVt9P3miiTb/zqgC3PHOM+e
-	 MW/nTHWonjorP9T9gAIN8g0sZCQYZt55rx/pJivIZpKnefdX4oZ1KloJA36ysAVFaw7Ik
-	 s1tPC0826rFq6ZFXBUO13+3Jbed1J/pcYlmNyrlyZ6zBKrLfNwvjf1S2ddAVMi3bamFBV
-	 YPEUloP4bcxsf/AdATOlJeihh8FyBjgJDGQj1XvBrxSHVGgOgS4n9+jRKCwNO6WxjOw==
+	bh=T7s+Ukmr0jeH4pl2XUcCVZ4M4rfOxt8pu0BlRPeqWL4=;
+	b=CARNJ2RfOWP2AnRgXfHrE3oq+L14aOLFz7D2iMuEuAqkmLXqR/Cg6qlhGbV/Tu/PMb3C
+	 OM+dyd3rHoPYX2h+cipr+eFEL+/vz9NAH2/Fjnn4fSzBMVqVIYc1sG0SsXQoysQAQKSwl
+	 q7mQxrM7NGqmc8dmSxYCLVktwj/FrJdcLqBf8mioACCh6O8XelcnwNot0UHoGNMmv2hGQ
+	 XH2V0rxLgNeCWPGaysvf07qoP6IAgX1hyzPk9ih3zBplrE+GbEGYwDF7IN2+kSMbbqQBA
+	 YMh+QQPKNuJ8QBRUAnHqs9W6fEauD692gYyLkETKGSyM3tdIQ0jlbZ6PYCFT8x5cUAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mqw5XV+j;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tfqfi6dO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E714A606A32C;
-	Fri,  4 Dec 2026 12:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB9E606A337;
+	Fri,  4 Dec 2026 12:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mqw5XV+j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 022491F000C2;
-	Fri,  4 Dec 2026 12:30:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tfqfi6dO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A86C1F000CE;
+	Fri,  4 Dec 2026 12:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387412;
-	bh=ScL/BHeNCk5Tn6JtYSUxhzNHNm2XKH52CeL1QxgORW8=;
+	s=korg; t=1796387414;
+	bh=T7s+Ukmr0jeH4pl2XUcCVZ4M4rfOxt8pu0BlRPeqWL4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mqw5XV+jxHimGGIj/hOE2RlRi1lj5Irfa6+CoPiYcSG7TkRSJ73Mam/JJ/M5Q6oSv
-	 B7eNdwGHvLDqcC5r87boXuGZzshWtOiMoq0zI6gqA+tWR9R2a9XKnRFSteZxq707c7
-	 sA29tyUMzMdDp+FvwpezQH9hYWgKPjroNl0z1TlU=
+	b=Tfqfi6dOUQOj1cimsSAK8rqRINDzOE1WW8So0sxF6/6YrDcTYj4fLuM1PIwzVKEQ8
+	 HM6rAvhWDhOSA92ZMlAFA0MRGItUpn0PUKnffhk56v0bDFO7dQgJqNJSS7xKkU0+RG
+	 rg097NFqCvxTOrxSPuOf++ncrp1TO7MBsK7tjmUM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kavitha Daula <kavi@edera.dev>,
-	Juergen Gross <jgross@suse.com>,
+	LiangCheng Wang <zaq14760@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0192/1059] xen/grant-table: annotate on-stack work in gnttab_unmap_refs_sync()
-Date: Fri,  4 Dec 2026 18:55:23 +0900
-Message-ID: <20261204100649.252603241@linuxfoundation.org>
+Subject: [PATCH 6.1 0193/1059] ASoC: max98090: keep the MIC boost across mic input power-up
+Date: Fri,  4 Dec 2026 18:55:24 +0900
+Message-ID: <20261204100649.279929808@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,90 +68,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kavitha Daula <kavi@edera.dev>
+From: LiangCheng Wang <zaq14760@gmail.com>
 
-[ Upstream commit 704f812cdab8bbf30987653c1c76c0d2c1e135e7 ]
+[ Upstream commit 58d51fa6ff1d21e79c3c340bfb3155dfa3025ca3 ]
 
-Both callers of gnttab_unmap_refs_sync(), free_persistent_gnts() and
-xen_blkbk_unmap_purged_grants() in blkback, keep their struct
-gntab_unmap_queue_data on the stack. gnttab_unmap_refs_async() sets up
-the delayed work inside it with INIT_DELAYED_WORK(), so with
-CONFIG_DEBUG_OBJECTS_WORK and CONFIG_DEBUG_OBJECTS_TIMERS every
-persistent grant teardown warns twice, once for the work and once for
-its timer:
+PA1EN/PA2EN select both the MIC1/MIC2 preamp enable and its gain
+(0 = off, 1 = 0 dB, 2 = +20 dB, 3 = +30 dB). "MICn Boost Volume" keeps
+the selected gain in max98090->pa1en/pa2en while the input is off, and
+max98090_micinput_event() writes it to the field when the "MICn Input"
+widget powers up.
 
-  [  104.366085] ODEBUG: object ffffc9004020fad8 is on stack ffffc9004020c000, but NOT annotated.
-  [  104.371551] WARNING: CPU: 1 PID: 48 at lib/debugobjects.c:672 lookup_object_or_alloc.part.0+0x12b/0x1f0
-  Call Trace:
-   <TASK>
-   __debug_object_init+0xfe/0x1a0
-   debug_object_init+0x38/0x50
-   __init_work+0x28/0x30
-   gnttab_unmap_refs_async+0x18/0xa0
-   gnttab_unmap_refs_sync+0x61/0x90
-   free_persistent_gnts+0x179/0x280
-   xen_blkbk_free_caches+0x16/0x30
-   xen_blkif_disconnect+0xfa/0x2d0
-   frontend_changed+0x90/0x680
-   xenbus_otherend_changed+0x80/0xb0
-   frontend_changed+0x14/0x20
-   xenwatch_thread+0x96/0x1a0
-   kthread+0x11d/0x250
-   ret_from_fork+0x29f/0x2d0
-   ret_from_fork_asm+0x1a/0x30
-   </TASK>
+The event handler also reads the field back to keep the stored gain in
+sync ("Update for volatile"), but it does so on POST_PMU and POST_PMD.
+The widget drives PA1EN/PA2EN as a single enable bit, the low bit of
+the field, so at both points DAPM has just rewritten it:
 
-gnttab_unmap_refs_sync() waits for the unmap to complete before it
-returns, so the work never outlives the caller's frame. Initialise it
-with INIT_DELAYED_WORK_ONSTACK() when the item is on the stack and
-destroy it before returning. The function is exported, so an item that
-is not on the stack keeps INIT_DELAYED_WORK().
+  - POST_PMU: DAPM has set the field to 1, so the read-back stores
+    0 dB and the handler then restores 0 dB.
+  - POST_PMD: DAPM has cleared the low bit, so a +30 dB (3) gain reads
+    back as +20 dB (2).
 
-Fixes: b44166cd46e2 ("xen/grant: introduce func gnttab_unmap_refs_sync()")
-Signed-off-by: Kavitha Daula <kavi@edera.dev>
-Reviewed-by: Juergen Gross <jgross@suse.com>
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Message-ID: <20261105000137.82224-1-kavithadaula@Kavithas-MacBook-Pro.local>
+As a result every capture starts at 0 dB: a boost set while the input is
+powered down, e.g. restored by alsactl or an audio HAL at boot, never
+takes effect, and one changed during capture is lost at the next
+power-up.
+
+Read the field back on PRE_PMD instead, while it still holds the active
+gain, and only restore the stored gain on POST_PMU.
+
+Tested on i.MX95 with a MAX98090 headset mic on MIC1, running NXP's
+6.18.38 vendor kernel (max98090_micinput_event() is the same as in
+mainline): with MIC1 Boost Volume set to 2 (+30 dB) before capture,
+register 0x10 reads 0x20 (0 dB) during capture without this change and
+0x60 (+30 dB) with it, and a boost changed during capture is kept for
+the next capture.
+
+Fixes: 685e42154dcf ("ASoC: Replace max98090 Device Driver")
+Signed-off-by: LiangCheng Wang <zaq14760@gmail.com>
+Link: https://patch.msgid.link/20261111-max98090-mic-boost-v1-1-20b9bd8816db@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/xen/grant-table.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ sound/soc/codecs/max98090.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
-index f13c3b76ad1eb..60f13c012ff29 100644
---- a/drivers/xen/grant-table.c
-+++ b/drivers/xen/grant-table.c
-@@ -38,6 +38,7 @@
- #include <linux/sched.h>
- #include <linux/mm.h>
- #include <linux/slab.h>
-+#include <linux/sched/task_stack.h>
- #include <linux/vmalloc.h>
- #include <linux/uaccess.h>
- #include <linux/io.h>
-@@ -1362,12 +1363,21 @@ static void unmap_refs_callback(int result,
- int gnttab_unmap_refs_sync(struct gntab_unmap_queue_data *item)
- {
- 	struct unmap_refs_callback_data data;
-+	bool on_stack = object_is_on_stack(item);
+diff --git a/sound/soc/codecs/max98090.c b/sound/soc/codecs/max98090.c
+index e64e2352c6aa4..ab443225c1fcf 100644
+--- a/sound/soc/codecs/max98090.c
++++ b/sound/soc/codecs/max98090.c
+@@ -744,14 +744,6 @@ static int max98090_micinput_event(struct snd_soc_dapm_widget *w,
+ 	else
+ 		val = (val & M98090_MIC_PA2EN_MASK) >> M98090_MIC_PA2EN_SHIFT;
  
- 	init_completion(&data.completion);
- 	item->data = &data;
- 	item->done = &unmap_refs_callback;
--	gnttab_unmap_refs_async(item);
-+	/* blkback keeps @item, and so its retry work, on the stack. */
-+	if (on_stack)
-+		INIT_DELAYED_WORK_ONSTACK(&item->gnttab_work, gnttab_unmap_work);
-+	else
-+		INIT_DELAYED_WORK(&item->gnttab_work, gnttab_unmap_work);
-+	item->age = 0;
-+	__gnttab_unmap_refs_async(item);
- 	wait_for_completion(&data.completion);
-+	if (on_stack)
-+		destroy_delayed_work_on_stack(&item->gnttab_work);
+-	if (val >= 1) {
+-		if (w->reg == M98090_REG_MIC1_INPUT_LEVEL) {
+-			max98090->pa1en = val - 1; /* Update for volatile */
+-		} else {
+-			max98090->pa2en = val - 1; /* Update for volatile */
+-		}
+-	}
+-
+ 	switch (event) {
+ 	case SND_SOC_DAPM_POST_PMU:
+ 		/* If turning on, set to most recently selected volume */
+@@ -760,6 +752,14 @@ static int max98090_micinput_event(struct snd_soc_dapm_widget *w,
+ 		else
+ 			val = max98090->pa2en + 1;
+ 		break;
++	case SND_SOC_DAPM_PRE_PMD:
++		if (val >= 1) {
++			if (w->reg == M98090_REG_MIC1_INPUT_LEVEL)
++				max98090->pa1en = val - 1;
++			else
++				max98090->pa2en = val - 1;
++		}
++		return 0;
+ 	case SND_SOC_DAPM_POST_PMD:
+ 		/* If turning off, turn off */
+ 		val = 0;
+@@ -1109,11 +1109,13 @@ static const struct snd_soc_dapm_widget max98090_dapm_widgets[] = {
  
- 	return data.result;
- }
+ 	SND_SOC_DAPM_PGA_E("MIC1 Input", M98090_REG_MIC1_INPUT_LEVEL,
+ 		M98090_MIC_PA1EN_SHIFT, 0, NULL, 0, max98090_micinput_event,
+-		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_POST_PMD),
++		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD |
++		SND_SOC_DAPM_POST_PMD),
+ 
+ 	SND_SOC_DAPM_PGA_E("MIC2 Input", M98090_REG_MIC2_INPUT_LEVEL,
+ 		M98090_MIC_PA2EN_SHIFT, 0, NULL, 0, max98090_micinput_event,
+-		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_POST_PMD),
++		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD |
++		SND_SOC_DAPM_POST_PMD),
+ 
+ 	SND_SOC_DAPM_MIXER("LINEA Mixer", SND_SOC_NOPM, 0, 0,
+ 		&max98090_linea_mixer_controls[0],
 -- 
 2.53.0
 
