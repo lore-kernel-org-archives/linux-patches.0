@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389318;
-	b=NIQVavkvHKG4+sQwIKR/Twl9esxkfTKVBVafVh1mNuWBPYsGRSiFfJ9C2fC9ZtAHWpB6
-	 6LgFwmIJDcK9RvYVZQFoupggVHlmqM5TBfIfClWErIw/WkE8tb5d1j7zIXu3l9qogUfaM
-	 k6456Vea5XBdHuO05FQ8R6TCeMXylWjaAY0+nN9iJacL9gi944hpKlTAMstrtC0avVJwl
-	 lBBuw2XkjgTm3dCpm7WVHyyywM3bkpjSKaimx9BuTKai5Uo8JcpIRDpHw1OTjMxrGSrch
-	 AKebODjyjcAfcpdZP0Ps1rMQbMnyj6tJBsrzlLq9epKd82X1x7mY1DWM+upd4Q46Phg==
+	t=1796389320;
+	b=i2/ow7gTphTekMyNlbqJ66x2TVwLxylEgoGaPxPNyPqcAJnXFIaA7Ei+9EauJcS8bTGi
+	 sA6Bu5ne376t//S2cZLyVwfrwZmB+xdRar7lIp/uhb/VELKMLsLjcvaQRjaaNlQsWji1A
+	 TBDJ0yzh4yoqeqaS9AHpXLYHrwe1QlUDxd6mytaSebV6fykt3HV6DMYafcgEHcLyhb94U
+	 J6E35qVv6Q0998Yfz2j9MMgz41oE8cBglMeUBVM5z/h5xDIF9BnNiCMykgeRf66dMv+nT
+	 TkcIj28q2yFg3kAPi9NP8o77qN9EZ06uQ2Nqde8k+koq4ME++6aWCuQwK4BX1iTK/Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389320;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/wfE8kLaknctBXApj+jv2ojrBcyYeWWNAB6n5soua08=;
-	b=IZ7NdaGd4A9/htXiv6ehgZlF6Y1HZqxvpVTKgoUrLwk+ANmyYvbx2UoEhA99Ej+82JCs
-	 o5kxmSDHojR5GGuFhZ141xqKuhK6S/4P7D7aO+PcY2iLF8t0ltZBjhYe+9kl0mXbGQgFB
-	 OrCi/j8QkJqUHebAXpuiFz+X0HCIclq2Gr+9kCHqwdKV18XVuzhF7fmACe4Enxv58xEb3
-	 pv+cr5hP7uQys0nSjZH8EXle1FiXdOl+n4yaJbwAIYdmvpDQBgn3P91atNO917F6PdyFe
-	 A9xHkJ56C+Mk4LiZ/n7ryGw2bAPTeMDFZgDAPO6T5HGhv8h4f5aHR22ZdvvIvsUU3Fw==
+	bh=d468K+cnfoAdd6xM4yMUMGTz/1K++WWqF9WdTLtPvGg=;
+	b=myg1Z/1S3poZMfEz1NW+jyL/gdN9YwgkZZY3WpX2OYoc0oZXdGa5PnCxmq0IwZGnroxO
+	 JqFyFNyBv3/RXu+jS8KMMb+B9/WGotw/CTfz4KkCVmsQ3dKKGyJCkdKsFejPwIg/iSHfo
+	 kCyI5MBDIpxoM9s0lJuirijkLD1sVyW/prgChte0U4OUtDxKeEfxYrNubbPgaRCjvUIry
+	 KBnWNr/Shr9c7IfAN1HfjZW/Wn2rhA3ZIU5P0HHiVDfOxDmZn4v8XZX1poQspC5U6SCfd
+	 Ln5YZVUL3UapW1QXC+WVl1taECJuv7Hgua3smhPyeCM6NQHiZQ0Eu53S/y5JAip9cqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aOf3zYZG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XHzUZubb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23665606A32C;
-	Fri,  4 Dec 2026 13:01:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB86606A322;
+	Fri,  4 Dec 2026 13:02:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aOf3zYZG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A28C1F00931;
-	Fri,  4 Dec 2026 13:01:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XHzUZubb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A00B1F000C2;
+	Fri,  4 Dec 2026 13:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389317;
-	bh=/wfE8kLaknctBXApj+jv2ojrBcyYeWWNAB6n5soua08=;
+	s=korg; t=1796389320;
+	bh=d468K+cnfoAdd6xM4yMUMGTz/1K++WWqF9WdTLtPvGg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aOf3zYZG1+wl8vG0JRsTe5b4rw8aP/eJ3GxXby5zV8Pkw44nn1/Hl1u/zNckjpeMB
-	 L2CIbchPxmvVzhBxpCpqfUza4oHi9gA+f71DEmvs0hYIP3dSKBKbHpxx7vH1+ener1
-	 Og+wXSmdO3/e992prg+fmiNqT6exIsqwnBcs6KY8=
+	b=XHzUZubbO9EPCm7LWBRkrb+z8EoKEJuOxY5XhykzsJeNJxcK07aqOkx6ZbxukIj1c
+	 1xw47A8NtD0KsAT5y4h/LMqYDr4jXsMBePrl4o4kfviZYO5B3J4nrcLesSdglRXvoX
+	 9lDTObqsKhAmbd19FL3k8I8JSoVNv0NTmtiU8qoM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ziheng Wei <zihengw03@163.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.1 0948/1059] hwmon: (w83791d) Fix incorrect struct cast in show_temp1() and store_temp1()
-Date: Fri,  4 Dec 2026 19:07:59 +0900
-Message-ID: <20261204100708.577755928@linuxfoundation.org>
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.1 0931/1059] fbdev: smscufx: dont free registered framebuffer on probe error
+Date: Fri,  4 Dec 2026 19:07:42 +0900
+Message-ID: <20261204100708.138020684@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,65 +67,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ziheng Wei <zihengw03@163.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit fb47eb0528d275362b01423ceb956e3ce1f9d715 upstream.
+commit ed52e47133f72195f246a9f70c98e47431bb566d upstream.
 
-On big-endian architectures, accessing the temp1_max and temp1_max_hyst
-sysfs attributes in the w83791d hardware monitoring driver uses a huge
-out-of-bounds index, because show_temp1() and store_temp1() downcast the
-attribute to the wrong struct.
+register_framebuffer() can return an error after the framebuffer has
+already been installed: do_register_framebuffer() bumps info->count,
+creates /dev/fbN and stores the fb_info in registered_fb[] before it
+returns the result of the console takeover, and that takeover may fail.
+ufx_usb_probe() treats any error as "nothing was registered" and unwinds
+through reset_active, which releases the fb_info and drops both
+references to struct ufx_data, freeing @dev.
 
-The driver defines the temp1_* attributes with SENSOR_ATTR_2(), which
-initializes them as struct sensor_device_attribute_2 (where the index is
-an 8-bit u8). The temp1_input attribute has index 0, temp1_max has
-index 1 and temp1_max_hyst has index 2. However, show_temp1() and
-store_temp1() downcast the attribute to struct sensor_device_attribute
-(where the index is a 32-bit int) and use it to index data->temp1[].
+The framebuffer stays registered and can still be opened, so the next
+open() of /dev/fbN reaches ufx_ops_open() with info->par pointing at
+freed memory:
 
-Because both structs start with struct device_attribute, container_of()
-resolves to the same base address, but the field widths differ. On
-big-endian architectures, reading the 32-bit int from the memory layout
-of the two u8 fields yields index << 24: 0x01000000 for temp1_max and
-0x02000000 for temp1_max_hyst, instead of 1 and 2. data->temp1[] has
-only 3 elements, so the access runs off the end of the array by up to
-32 MiB.
+  refcount_t: addition on 0; use-after-free.
+  WARNING: lib/refcount.c:25 at refcount_warn_saturate
+  Call Trace:
+   kref_get
+   ufx_ops_open    drivers/video/fbdev/smscufx.c:1033
+   fb_open         drivers/video/fbdev/core/fb_chrdev.c:351
+   chrdev_open
+   ...
+  refcount_t: underflow; use-after-free.
+  WARNING: lib/refcount.c:28 at refcount_warn_saturate
+  Call Trace:
+   ufx_ops_release drivers/video/fbdev/smscufx.c:1135
+   fb_release       drivers/video/fbdev/core/fb_chrdev.c:378
+   __fput
 
-Fix the type casts in show_temp1() and store_temp1().
+Reuse the "has this fb_info been registered" test that ufx_setup_modes()
+already uses: take the error path only when refcount_read(&info->count)
+says the core did not register the framebuffer.  A failed console
+takeover is not fatal for the driver, so report it and keep the
+framebuffer registered; the disconnect callback will unregister it
+normally.
 
-Confirmed on a big-endian s390x QEMU guest with the driver bound to an
-emulated chip: temp1_max and temp1_max_hyst read 0 instead of the
-register values. Not tested on real hardware.
-
-Fixes: 9873964d6eb2 ("[PATCH] HWMON: w83791d: New hardware monitoring driver for the Winbond W83791D")
+Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
-Link: https://patch.msgid.link/20261115080203.910033-3-zihengw03@163.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/w83791d.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/video/fbdev/smscufx.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/w83791d.c
-+++ b/drivers/hwmon/w83791d.c
-@@ -924,7 +924,7 @@ static struct sensor_device_attribute sd
- static ssize_t show_temp1(struct device *dev, struct device_attribute *devattr,
- 				char *buf)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
-+	struct sensor_device_attribute_2 *attr = to_sensor_dev_attr_2(devattr);
- 	struct w83791d_data *data = w83791d_update_device(dev);
- 	return sprintf(buf, "%d\n", TEMP1_FROM_REG(data->temp1[attr->index]));
- }
-@@ -932,7 +932,7 @@ static ssize_t show_temp1(struct device
- static ssize_t store_temp1(struct device *dev, struct device_attribute *devattr,
- 				const char *buf, size_t count)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
-+	struct sensor_device_attribute_2 *attr = to_sensor_dev_attr_2(devattr);
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct w83791d_data *data = i2c_get_clientdata(client);
- 	int nr = attr->index;
+--- a/drivers/video/fbdev/smscufx.c
++++ b/drivers/video/fbdev/smscufx.c
+@@ -1740,8 +1740,16 @@ static int ufx_usb_probe(struct usb_inte
+ 	dev_dbg(dev->gdev, "registering framebuffer");
+ 	retval = register_framebuffer(info);
+ 	if (retval < 0) {
+-		dev_err(dev->gdev, "error %d register_framebuffer", retval);
+-		goto reset_active;
++		/*
++		 * info is installed before the takeover can fail; freeing @dev
++		 * here would leave registered_fb[] and /dev/fbN pointing at
++		 * freed memory.
++		 */
++		if (!refcount_read(&info->count)) { /* not registered */
++			dev_err(dev->gdev, "error %d register_framebuffer", retval);
++			goto reset_active;
++		}
++		dev_warn(dev->gdev, "console takeover failed: %d\n", retval);
+ 	}
+ 
+ 	dev_info(dev->gdev, "SMSC UDX USB device /dev/fb%d attached. %dx%d resolution."
 
 
