@@ -1,53 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381457;
-	b=Vs21KWQ1QivC2tCe4oz3eQDla1iBvuX+LHD1osbtZPy+e9G7nPauZvV2iCVih1mzxSMh
-	 egoaxOhm1Uoqs6cEaVvtW3XnCld14fmfTuocs47uCx9fI/SYxizVHiuoN1MoIHbsGiS8E
-	 4yhsPlVYKuXwC7ROyyQJ1Xo2wpdX1RjT2lH0jL3fHIcJ6ry2fOMaiDUXcMDDoR3nB15QR
-	 VoJTezOgS2kn6KF8WjAdX4pAvjOb2XGygCuin3/H1uzUmJb8TvFKN/mNFMUmIfj9Q6HI5
-	 BEAGPmhylfXyRggUxpQ8UxC19mKC7KKFqkh190gmNHAhOkNLAcCeFXBh7OaiOsOD3Eg==
+	t=1796381459;
+	b=QB5E55OPexKujlNDJ6a3VMG/OLtoxzdxsMNTz3uCeYlsS5G+FxIUxNg3eIpAPkazL2VR
+	 u+SxM3VrN0qXxdgHFR/e4dUtyga58WtO5n14+C+irZPbPx9Rvrc8wQHaUcimFZC08BVKJ
+	 8yjYvOoy+aLX9eL+ga4Rcl9jN+YDPKcIpl1pW0ef3f3RZaKtlG+nsgXDCP/hEeJPewvDD
+	 t0cPNzVccNBNXJoKcLPxJoKfdMOtA/83FG987Z/7vxIeDisBvXlHmJvUXd0ZBif1Wiv6T
+	 jY3//emhj02LZBWpP3Xt9A6CWcOf1bailoT3x4FiV7GtFtr4VP8zJqes5BOSLTEePig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xlhvzwNmR6wtr/EjfYbaPq7M04vU0K7iaccCvg8aWSQ=;
-	b=uPL3ouZX79HDxwrioo2Br8DWM3lLiuerJin5es6Jq0NmqC0Z82/mT+D1nIORtqMLK+tl
-	 pO8dyz50S4t/h22bl6CqxYDnwcQ0pmUwZkt5u81UbGEWvuuW+wZcCVn+vzE3NraaHQwAC
-	 mrOQ8AYdu18XpMV1E6HeKPJe/2BaDsYKJ5d3OpCEeAO9h0f/LS5CoIHRx3dHFtOxkdezQ
-	 ahcsusiQ0LClZNYeZxfm4So4YOgGTlGZawrVvO3ZS5DWT9kjcAoTQ9SOsrsu9Jkm7/igy
-	 bunURwDCugBlFkQZ4/mw4GpomorbxD1VC2XJJUZ8cXMKemRVmUl0TYUQmSd4RckUwow==
+	bh=QFwFHZtX47Ugg+vZ/Ib+8G2PTEldSJ+HnqZQs1O02Aw=;
+	b=Eut/QvmR/tLw15qrApgG8AqO6oWvap3uDJeyey7426T2htm8plpqp7F2iRMTH/5xVmsI
+	 V57X+5z9R1gXVxF5ji8EJ6sJwEb13MYzmR/Ke7GDajeifeM0Z7z6vTwhHWmUngUwIvAZq
+	 C/C7hihwpthzm8d2jg4xZ0vl9t4M5SMtBgvrUxjaiI1r80xQzDSQsx674tw12FJFhBSMC
+	 E81xF0K11+zClywGLKp3RKt80j6VyKEwvb/gcJPk428cCayEdFM5ulDJULhryUbYO6wgt
+	 tKrbsnD0pXRbIpzze2tni9Fs5OytfEkAJ0yrpRuTby67lq3lQ0DsUb1El6EqgCC/+4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ5PJZNN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjrgMjuI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0632B606A32D;
-	Fri,  4 Dec 2026 10:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ADA0606A332;
+	Fri,  4 Dec 2026 10:50:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ5PJZNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7379B1F000C2;
-	Fri,  4 Dec 2026 10:50:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjrgMjuI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B3111F000CE;
+	Fri,  4 Dec 2026 10:50:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381456;
-	bh=xlhvzwNmR6wtr/EjfYbaPq7M04vU0K7iaccCvg8aWSQ=;
+	s=korg; t=1796381459;
+	bh=QFwFHZtX47Ugg+vZ/Ib+8G2PTEldSJ+HnqZQs1O02Aw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bQ5PJZNNaSWdrHyWWptuGcq4SbLxi0AKgQBrsarUOH+/aAbvph7xKxekr99rXo0hw
-	 E4OMuApfRhKq/99W3QycX6Ijb4L3XqIQtMHJw8LgYMKUubK5uyk/UO9ugPXaCI/3kO
-	 B20pIVSoLM8TVCbyyjiQS/NyhT6moLwVWX7ROnUc=
+	b=fjrgMjuIsC+HlbfSoCWtBblWt3VtiUUNTywskvan/LPVuz13p3R3YWMgMwGdBydRm
+	 iPmZGDTyiQt1MuqgJDgkaoEFgrD/z2cPI5zEAHXfmKHKLctayeRGdAvWLUl69TiGOm
+	 nllSesTopM7pqjZLif4aibPXqjvmgULEzhmTSJ5E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 713/742] xfrm: interface: drop non-IP packets before pskb_inet_may_pull()
-Date: Fri,  4 Dec 2026 19:09:37 +0900
-Message-ID: <20261204100654.017106348@linuxfoundation.org>
+	Donggeun Yoo <donggeunyoo.kernel@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Peter Xu <peterx@redhat.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>
+Subject: [PATCH 7.3 714/742] userfaultfd: clear the inherited uffd bit in move_swap_pte()
+Date: Fri,  4 Dec 2026 19:09:38 +0900
+Message-ID: <20261204100654.044223378@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,71 +78,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shuai Liu <847807867@qq.com>
+From: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
 
-commit e509726660dd06ce107437aecf7c106c9d3fc1e7 upstream.
+commit 50abb4245e1ecdd679aef504543bdbc055dc9247 upstream.
 
-AF_XDP sockets bound to an xfrm interface submit skbs with
-skb->protocol unset (0) and skb->network_header still 0 from the
-__alloc_skb() zero-initialization; skb_reserve() only moves data
-NET_SKB_PAD bytes into the headroom.
+UFFDIO_MOVE on a swapped-out page installs the source PTE at the
+destination unchanged, so a uffd bit set on a write-protected or
+RWP-protected source lands in a destination VMA that was never
+registered for either.  Nothing clears it there, and userspace sees:
 
-Since commit 86de3a1118a16 ("xfrm: interface: validate the IP header
-on xmit"), xfrmi_xmit() calls pskb_inet_may_pull() unconditionally.
-For such a skb, pskb_inet_may_pull_reason() selects nhlen = 0 for the
-unknown protocol and pskb_may_pull_reason() receives
-len = skb_network_offset(skb) = network_header - data = -64, which as
-unsigned int exceeds INT_MAX and trips the
-DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason():
+ - /proc/<pid>/pagemap reports the page as uffd-tracked (bit 57), both
+   while it is swapped out and after it is faulted back in.
+ - MADV_COLLAPSE fails with EINVAL on a range containing it, because the
+   collapse scan bails on a swap entry with the uffd bit set.
+ - With CONFIG_PAGE_TABLE_CHECK, faulting the page in warns.
+   do_swap_page() carries the bit into the present PTE and, since the
+   destination isn't WP-registered, also makes it writable:
 
-  WARNING: ./include/linux/skbuff.h:2856 at pskb_may_pull_reason [inline]
-  WARNING: ./include/linux/skbuff.h:3286 at pskb_network_may_pull_reason [inline]
-  WARNING: ./include/net/ip_tunnels.h:483 at pskb_inet_may_pull_reason [inline]
-  WARNING: ./include/net/ip_tunnels.h:488 at pskb_inet_may_pull [inline]
-  WARNING: ./include/net/ip_tunnels.h:488 at xfrmi_xmit+0x1844/0x1eb0
-    net/xfrm/xfrm_interface_core.c:534
-  RIP: 0010:pskb_may_pull_reason include/linux/skbuff.h:2856 [inline]
-  Call Trace:
-   __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:5164
-   __xsk_generic_xmit net/xdp/xsk.c:1288 [inline]
-   xsk_generic_xmit+0x27d8/0x47a0 net/xdp/xsk.c:1344
-   xsk_poll+0x326/0x670 net/xdp/xsk.c:1472
+   WARNING: mm/page_table_check.c:202 at __page_table_check_ptes_set+0x185/0x1e0
+   Call Trace:
+    set_ptes+0x67/0xc0
+    do_swap_page+0x990/0xfe0
+    __handle_mm_fault+0x7d0/0xeb0
+    handle_mm_fault+0x9c/0x250
+    do_user_addr_fault+0x207/0x650
+    exc_page_fault+0x65/0x150
+    asm_exc_page_fault+0x26/0x30
 
-The packet is dropped by the pull returning PKT_TOO_SMALL and hitting
-the default case afterwards anyway, so the only visible effect is the
-warning; reject unknown protocols before the pull to restore the
-pre-86de3a1118a16 behavior of dropping them silently via the switch
-default.
+Reaching it takes UFFDIO_MOVE out of a WP- or RWP-protected area into
+one that isn't, on a page that is swapped out at the time.  It hasn't
+been seen in practice.
 
-Reported-by: syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=d29af9ef5c96a3f5e96c
-Fixes: 86de3a1118a16 ("xfrm: interface: validate the IP header on xmit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shuai Liu <847807867@qq.com>
-Acked-by: Steffen Klassert <steffen.klassert@secunet.com>
-Link: https://patch.msgid.link/tencent_46F20906773869221623F9FA26275C133107@qq.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+A resident page doesn't carry the bit, because move_present_ptes() builds
+the destination PTE from dst_vma->vm_page_prot.  Clear it on the moved
+swap entry as well, then re-arm it if the destination is RWP-registered.
+
+The WP case has been there since v6.8, where UFFDIO_MOVE was added.
+
+Link: https://lore.kernel.org/20261003103030.63380-1-donggeunyoo.kernel@gmail.com
+Link: https://lore.kernel.org/20261003103030.63380-2-donggeunyoo.kernel@gmail.com
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Assisted-by: LLM
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- net/xfrm/xfrm_interface_core.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
 
---- a/net/xfrm/xfrm_interface_core.c
-+++ b/net/xfrm/xfrm_interface_core.c
-@@ -531,6 +531,14 @@ static netdev_tx_t xfrmi_xmit(struct sk_
- 
- 	memset(&fl, 0, sizeof(fl));
- 
-+	switch (skb->protocol) {
-+	case htons(ETH_P_IPV6):
-+	case htons(ETH_P_IP):
-+		break;
-+	default:
-+		goto tx_err;
-+	}
-+
- 	if (!pskb_inet_may_pull(skb))
- 		goto tx_err;
- 
+ mm/userfaultfd.c |    1 +
+ 1 file changed, 1 insertion(+)
+---
+ mm/userfaultfd.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1425,6 +1425,7 @@ static int move_swap_pte(struct mm_struc
+ 	orig_src_pte = ptep_get_and_clear(mm, src_addr, src_pte);
+ 	if (pgtable_supports_soft_dirty())
+ 		orig_src_pte = pte_swp_mksoft_dirty(orig_src_pte);
++	orig_src_pte = pte_swp_clear_uffd(orig_src_pte);
+ 	/* Re-arm RWP on the moved swap entry if dst_vma is RWP-registered. */
+ 	if (userfaultfd_rwp(dst_vma))
+ 		orig_src_pte = pte_swp_mkuffd(orig_src_pte);
 
 
