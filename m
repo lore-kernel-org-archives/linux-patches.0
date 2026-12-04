@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386197;
-	b=0dkL0g/IPigltql2AhKqP2LZxLuEj/0ELA4ksDJihzFwF8/02ruOUJaJlvTHYJdXlTg5
-	 /NQDIq0HFL1gEKdLv216+nznugFybewpnMAscicNB4oJBX9SzwfYEKcKKeYig8zsTaMxP
-	 AhqgZHwDqqaV/v8+KUqGAvQwLGn4HwpD58XolIX+jtzjfijKTGmA5FUP7+Ow3ZymAac7f
-	 aajcgHMi3hbI4sXgfIWE4p7FvCIk1ILmQKsCa439teJRpAt46xTrNiact0lIAa8V2Djrx
-	 OiqE3U0iXxw3g8Gkx1ZOAJoZ0u8Ttke0dPiVRA2ohUekFyGyJsEjvTi2fz6MOzqqEig==
+	t=1796386199;
+	b=Zfa/0E5oRRzhQTZrF3wyInlHcs7BYg+TVj+A7tRBvBakzRk0q5W/ZKs+erygk4ybEgip
+	 m2w/Vd1Tr2PWlBIrR0Q3n4vLlFleCtbtzQDEJIGcOLwUP9dm6wttShGHA7ONr/BNCm03Q
+	 xqNlFZws8BM4emgmpEmqW+2FTsvX61X/A+jWUNkzXra1qpTI4be1D7d5JDNQYJnXFM7qO
+	 bUnZrZAWzDyUChWsk/M2TS2jwEEXymYmT33Xz3AyfInC3qIvQvJxVcoq3A7JYo4pw3d7i
+	 AnePqjy9kkUEqo832STYRaM1gHLLbi+2aZ9rH6O+NI6MHF8MV7KFY6J5F4hlmqC1Vwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386199;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oagBKdXYH9tDwndmy/gd564AbojMV61MP7k2JhObhBU=;
-	b=XDT/O3KOAuprGlXReG/Izx3RHTszO/ct6oXTPZAGz4L4tcLEc/0ituRennIkwtMdzgw/
-	 gg5LsIJpoNA7jQiDxFzMGzTd/G7JmSB/1PnRrUnhoTsVhdhZAs9Em0frOuAW2Cv1/TiAc
-	 UoCd3QroJRU7k2GcFzy6ucit/YThAhZ0WV2cgTRgbC0D59BKtzW4BKtt4AROUomaBTgFm
-	 Cs91cpJg4wj551HpKDezTsNvm8uSDQZCjScRuZMcbc/dHMMgJgA5lpREYS945hsiZqcYQ
-	 C0Sbam8yX8rH9U9W6adZ271uFPsY8BsaAhiChUaE/9JhXZ95943bE35+UVHSN9xKYcg==
+	bh=2dd7ZuzryI4OKiizVKAVSbK4tPsvk1SErh7bMf81VNs=;
+	b=4J8cGQ/fo7p4NKbT2ciU4z7XSylrI+E1kTtLZtIN37HZ4+zqeIWkTMeSc5LNTpvY4N0U
+	 12W0mlOQkag3sUqqGWV3uVDM6HRmaPX9AVmgRxU/3aC7l1yovtejr6NI0K7EV/cuIkC9j
+	 wTwI3x5g0R5jdade1hB2ANoTaFF5rKexnD+e6YCerZx9Vu8Ox3Bp/xn32qNa1mpHjRfYf
+	 I3E/qwR7XgT/hDRRViofbrIlhnhmK18Ymxo7XXsRvOy1BLFENAx4X+P0TYzEDR1OMGWbA
+	 DqYyZDAbG6Wr8cypCdn3n2mbt2m47R3pfFUn2dZiKSgC0wCW2SvjPN7lWLQ4GvJ1tQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nU8WBOFS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lu1MO/ig";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1BD606A32C;
-	Fri,  4 Dec 2026 12:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B492D606A322;
+	Fri,  4 Dec 2026 12:09:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nU8WBOFS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F298A1F000CE;
-	Fri,  4 Dec 2026 12:09:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lu1MO/ig
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341571F000CE;
+	Fri,  4 Dec 2026 12:09:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386197;
-	bh=oagBKdXYH9tDwndmy/gd564AbojMV61MP7k2JhObhBU=;
+	s=korg; t=1796386199;
+	bh=2dd7ZuzryI4OKiizVKAVSbK4tPsvk1SErh7bMf81VNs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nU8WBOFSMt0P/r3YafBhJarGhIyUTCrziVpPyXcRoJkVnWiZFSIpp5ZY1Rl1iEaAc
-	 cAFevvFcjBo1I1D1Hp0lBNv6HAsO1Z3NC7NVnv/DAMn/y1sSYc7AHjRCR84ioOrYLZ
-	 2OYd+5oKRBF5WxgU+bCQrl+xuogxmYcLdLe/JzgM=
+	b=lu1MO/igTidF7pmn1hArNlb/clFJy53GD9PCgd3QuB17iIZXjulyqsbZoDsjQRpLa
+	 ReeHA36cUPp6iokvXVPhhWJCG0LZ2Xg5nE4HegOY2tRz5cepeNxl25ONFTXVsNYvV6
+	 945+0ekOH2xifsaNrs/QX5Y9nXs7TOBV0dG08Gfg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0867/1167] Bluetooth: hci_event: Fix not using key encryption size when its known
-Date: Fri,  4 Dec 2026 19:04:54 +0900
-Message-ID: <20261204100724.699566027@linuxfoundation.org>
+Subject: [PATCH 6.6 0868/1167] Bluetooth: SMP: Serialize link key updates from smp_notify_keys()
+Date: Fri,  4 Dec 2026 19:04:55 +0900
+Message-ID: <20261204100724.727320555@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,200 +70,222 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit c82b6357a5465a3222780ac5d3edcdfb02208cc3 ]
+[ Upstream commit e428ab70fb3398e835e5d70ba4839e7c06583b83 ]
 
-This fixes the regression introduced by 50c1241e6a8a ("Bluetooth: l2cap:
-Check encryption key size on incoming connection") introduced a check for
-l2cap_check_enc_key_size which checks for hcon->enc_key_size which may
-not be initialized if HCI_OP_READ_ENC_KEY_SIZE is still pending.
+smp_notify_keys() runs from the L2CAP RX path without hdev->lock, yet
+hci_add_link_key() and the debug key removal modify hdev->link_keys and
+dereference entries returned by hci_find_link_key(), so a concurrent
+unpair or Load Link Keys can free the entry being updated.
 
-If the key encryption size is known, due previously reading it using
-HCI_OP_READ_ENC_KEY_SIZE, then store it as part of link_key/smp_ltk
-structures so the next time the encryption is changed their values are
-used as conn->enc_key_size thus avoiding the racing against
-HCI_OP_READ_ENC_KEY_SIZE.
+hdev->lock can't be taken there since it is ordered before the l2cap
+channel lock held by the SMP receive path (see smp_user_confirm_reply()).
+Add a dedicated link_keys_lock protecting the writers of hdev->link_keys
+(add, remove and clear). SMP holds it while it adds the key, notifies
+mgmt and removes a debug key, so the key can't go away meanwhile, and
+the debug key removed by hci_link_key_notify_evt() is deleted by
+reference with hci_del_link_key() since a lookup by address skips the
+keys that are blocked.
 
-Now that the enc_size is stored as part of key the information the code
-then attempts to check that there is no downgrade of security if
-HCI_OP_READ_ENC_KEY_SIZE returns a value smaller than what has been
-previously stored.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=220061
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=220063
-Fixes: 522e9ed157e3 ("Bluetooth: l2cap: Check encryption key size on incoming connection")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-7482a666-d2a0-44a4-9e0d-05354860a5fa
+Fixes: 6a77083af57f ("Bluetooth: Add support for LE SC key generation")
+Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Stable-dep-of: e428ab70fb33 ("Bluetooth: SMP: Serialize link key updates from smp_notify_keys()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/hci_core.h |  1 +
- net/bluetooth/hci_conn.c         | 24 +++++++++++
- net/bluetooth/hci_event.c        | 73 ++++++++++++++++++--------------
- 3 files changed, 67 insertions(+), 31 deletions(-)
+ include/net/bluetooth/hci_core.h |  6 ++++
+ net/bluetooth/hci_core.c         | 62 +++++++++++++++++++++++++++++---
+ net/bluetooth/hci_event.c        |  3 +-
+ net/bluetooth/smp.c              | 11 ++++--
+ 4 files changed, 74 insertions(+), 8 deletions(-)
 
 diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 3d44f6bc6b3f3..4ac6f5547e6dd 100644
+index 4ac6f5547e6dd..af424b9ef0a03 100644
 --- a/include/net/bluetooth/hci_core.h
 +++ b/include/net/bluetooth/hci_core.h
-@@ -1753,6 +1753,7 @@ struct hci_conn_params *hci_pend_le_action_lookup(struct list_head *list,
+@@ -553,6 +553,8 @@ struct hci_dev {
+ 	struct list_head	accept_list;
+ 	struct list_head	uuids;
+ 	struct list_head	link_keys;
++	/* Serializes the writers of link_keys, see hci_add_link_key() */
++	struct mutex		link_keys_lock;
+ 	struct list_head	long_term_keys;
+ 	struct list_head	identity_resolving_keys;
+ 	struct mutex		remote_oob_lock;
+@@ -1753,6 +1755,10 @@ struct hci_conn_params *hci_pend_le_action_lookup(struct list_head *list,
  void hci_uuids_clear(struct hci_dev *hdev);
  
  void hci_link_keys_clear(struct hci_dev *hdev);
-+u8 *hci_conn_key_enc_size(struct hci_conn *conn);
++struct link_key *__hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
++				    bdaddr_t *bdaddr, u8 *val, u8 type,
++				    u8 pin_len, bool *persistent);
++void hci_del_link_key(struct hci_dev *hdev, struct link_key *key);
+ u8 *hci_conn_key_enc_size(struct hci_conn *conn);
  struct link_key *hci_find_link_key(struct hci_dev *hdev, bdaddr_t *bdaddr);
  struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
- 				  bdaddr_t *bdaddr, u8 *val, u8 type,
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 11066b6b84bfc..b7c0795064017 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -2972,3 +2972,27 @@ int hci_abort_conn(struct hci_conn *conn, u8 reason)
- 		hci_conn_put(conn);
- 	return (err == -EEXIST) ? 0 : err;
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 7b198f73599e3..68c585fd5d945 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -1047,10 +1047,14 @@ void hci_link_keys_clear(struct hci_dev *hdev)
+ {
+ 	struct link_key *key, *tmp;
+ 
++	mutex_lock(&hdev->link_keys_lock);
++
+ 	list_for_each_entry_safe(key, tmp, &hdev->link_keys, list) {
+ 		list_del_rcu(&key->list);
+ 		kfree_rcu(key, rcu);
+ 	}
++
++	mutex_unlock(&hdev->link_keys_lock);
  }
+ 
+ void hci_smp_ltks_clear(struct hci_dev *hdev)
+@@ -1269,13 +1273,16 @@ struct smp_irk *hci_find_irk_by_addr(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 	return irk_to_return;
+ }
+ 
+-struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
+-				  bdaddr_t *bdaddr, u8 *val, u8 type,
+-				  u8 pin_len, bool *persistent)
++/* This function requires the caller holds hdev->link_keys_lock */
++struct link_key *__hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
++				    bdaddr_t *bdaddr, u8 *val, u8 type,
++				    u8 pin_len, bool *persistent)
+ {
+ 	struct link_key *key, *old_key;
+ 	u8 old_key_type;
+ 
++	lockdep_assert_held(&hdev->link_keys_lock);
 +
-+u8 *hci_conn_key_enc_size(struct hci_conn *conn)
+ 	old_key = hci_find_link_key(hdev, bdaddr);
+ 	if (old_key) {
+ 		old_key_type = old_key->type;
+@@ -1318,6 +1325,26 @@ struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
+ 	return key;
+ }
+ 
++/* The writers of hdev->link_keys are serialized with hdev->link_keys_lock
++ * so the list can be modified without hdev->lock (e.g. from SMP, where it
++ * can't be taken after the l2cap channel lock). The returned key is only
++ * safe to use while hdev->lock is held, callers without it must use
++ * __hci_add_link_key() and keep hdev->link_keys_lock while using the key.
++ */
++struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
++				  bdaddr_t *bdaddr, u8 *val, u8 type,
++				  u8 pin_len, bool *persistent)
 +{
-+	if (conn->type == ACL_LINK) {
-+		struct link_key *key;
++	struct link_key *key;
 +
-+		key = hci_find_link_key(conn->hdev, &conn->dst);
-+		if (!key)
-+			return NULL;
++	mutex_lock(&hdev->link_keys_lock);
++	key = __hci_add_link_key(hdev, conn, bdaddr, val, type, pin_len,
++				 persistent);
++	mutex_unlock(&hdev->link_keys_lock);
 +
-+		return &key->pin_len;
-+	} else if (conn->type == LE_LINK) {
-+		struct smp_ltk *ltk;
++	return key;
++}
 +
-+		ltk = hci_find_ltk(conn->hdev, &conn->dst, conn->dst_type,
-+				   conn->role);
-+		if (!ltk)
-+			return NULL;
+ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 			    u8 addr_type, u8 type, u8 authenticated,
+ 			    u8 tk[16], u8 enc_size, __le16 ediv, __le64 rand)
+@@ -1379,18 +1406,44 @@ int hci_remove_link_key(struct hci_dev *hdev, bdaddr_t *bdaddr)
+ {
+ 	struct link_key *key;
+ 
++	mutex_lock(&hdev->link_keys_lock);
 +
-+		return &ltk->enc_size;
+ 	key = hci_find_link_key(hdev, bdaddr);
+-	if (!key)
++	if (!key) {
++		mutex_unlock(&hdev->link_keys_lock);
+ 		return -ENOENT;
++	}
+ 
+ 	BT_DBG("%s removing %pMR", hdev->name, bdaddr);
+ 
+ 	list_del_rcu(&key->list);
+ 	kfree_rcu(key, rcu);
+ 
++	mutex_unlock(&hdev->link_keys_lock);
++
+ 	return 0;
+ }
+ 
++/* Remove a key previously returned by hci_add_link_key(), unlike
++ * hci_remove_link_key() this also works for keys that are blocked.
++ */
++void hci_del_link_key(struct hci_dev *hdev, struct link_key *key)
++{
++	struct link_key *k;
++
++	mutex_lock(&hdev->link_keys_lock);
++
++	list_for_each_entry(k, &hdev->link_keys, list) {
++		if (k == key) {
++			list_del_rcu(&key->list);
++			kfree_rcu(key, rcu);
++			break;
++		}
 +	}
 +
-+	return NULL;
++	mutex_unlock(&hdev->link_keys_lock);
 +}
++
+ int hci_remove_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 bdaddr_type)
+ {
+ 	struct smp_ltk *k, *tmp;
+@@ -2530,6 +2583,7 @@ struct hci_dev *hci_alloc_dev_priv(int sizeof_priv)
+ 	hdev->def_page_scan_window = 0x0012;
+ 
+ 	mutex_init(&hdev->lock);
++	mutex_init(&hdev->link_keys_lock);
+ 	mutex_init(&hdev->req_lock);
+ 	mutex_init(&hdev->mgmt_pending_lock);
+ 	mutex_init(&hdev->remote_oob_lock);
 diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 4bdf1199dbb16..ffb4a268cc25e 100644
+index ffb4a268cc25e..f9763f73d4ae4 100644
 --- a/net/bluetooth/hci_event.c
 +++ b/net/bluetooth/hci_event.c
-@@ -746,10 +746,17 @@ static u8 hci_cc_read_enc_key_size(struct hci_dev *hdev, void *data,
- 			   handle);
- 		conn->enc_key_size = 0;
- 	} else {
-+		u8 *key_enc_size = hci_conn_key_enc_size(conn);
-+
- 		conn->enc_key_size = rp->key_size;
- 		status = 0;
- 
--		if (conn->enc_key_size < hdev->min_enc_key_size) {
-+		/* Attempt to check if the key size is too small or if it has
-+		 * been downgraded from the last time it was stored as part of
-+		 * the link_key.
-+		 */
-+		if (conn->enc_key_size < hdev->min_enc_key_size ||
-+		    (key_enc_size && conn->enc_key_size < *key_enc_size)) {
- 			/* As slave role, the conn->state has been set to
- 			 * BT_CONNECTED and l2cap conn req might not be received
- 			 * yet, at this moment the l2cap layer almost does
-@@ -762,6 +769,10 @@ static u8 hci_cc_read_enc_key_size(struct hci_dev *hdev, void *data,
- 			clear_bit(HCI_CONN_ENCRYPT, &conn->flags);
- 			clear_bit(HCI_CONN_AES_CCM, &conn->flags);
- 		}
-+
-+		/* Update the key encryption size with the connection one */
-+		if (key_enc_size && *key_enc_size != conn->enc_key_size)
-+			*key_enc_size = conn->enc_key_size;
- 	}
- 
- 	hci_encrypt_cfm(conn, status);
-@@ -3066,6 +3077,34 @@ static void hci_inquiry_result_evt(struct hci_dev *hdev, void *edata,
- 	hci_dev_unlock(hdev);
- }
- 
-+static int hci_read_enc_key_size(struct hci_dev *hdev, struct hci_conn *conn)
-+{
-+	struct hci_cp_read_enc_key_size cp;
-+	u8 *key_enc_size = hci_conn_key_enc_size(conn);
-+
-+	if (!read_key_size_capable(hdev)) {
-+		conn->enc_key_size = HCI_LINK_KEY_SIZE;
-+		return -EOPNOTSUPP;
-+	}
-+
-+	bt_dev_dbg(hdev, "hcon %p", conn);
-+
-+	memset(&cp, 0, sizeof(cp));
-+	cp.handle = cpu_to_le16(conn->handle);
-+
-+	/* If the key enc_size is already known, use it as conn->enc_key_size,
-+	 * otherwise use hdev->min_enc_key_size so the likes of
-+	 * l2cap_check_enc_key_size don't fail while waiting for
-+	 * HCI_OP_READ_ENC_KEY_SIZE response.
-+	 */
-+	if (key_enc_size && *key_enc_size)
-+		conn->enc_key_size = *key_enc_size;
-+	else
-+		conn->enc_key_size = hdev->min_enc_key_size;
-+
-+	return hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE, sizeof(cp), &cp);
-+}
-+
- static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
- 				  struct sk_buff *skb)
- {
-@@ -3169,23 +3208,11 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
- 		if (ev->encr_mode == 1 && !test_bit(HCI_CONN_ENCRYPT, &conn->flags) &&
- 		    ev->link_type == ACL_LINK) {
- 			struct link_key *key;
--			struct hci_cp_read_enc_key_size cp;
- 
- 			key = hci_find_link_key(hdev, &ev->bdaddr);
- 			if (key) {
- 				set_bit(HCI_CONN_ENCRYPT, &conn->flags);
--
--				if (!read_key_size_capable(hdev)) {
--					conn->enc_key_size = HCI_LINK_KEY_SIZE;
--				} else {
--					cp.handle = cpu_to_le16(conn->handle);
--					if (hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE,
--							 sizeof(cp), &cp)) {
--						bt_dev_err(hdev, "sending read key size failed");
--						conn->enc_key_size = HCI_LINK_KEY_SIZE;
--					}
--				}
--
-+				hci_read_enc_key_size(hdev, conn);
- 				hci_encrypt_cfm(conn, ev->status);
- 			}
- 		}
-@@ -3625,24 +3652,8 @@ static void hci_encrypt_change_evt(struct hci_dev *hdev, void *data,
- 
- 	/* Try reading the encryption key size for encrypted ACL links */
- 	if (!ev->status && ev->encrypt && conn->type == ACL_LINK) {
--		struct hci_cp_read_enc_key_size cp;
--
--		/* Only send HCI_Read_Encryption_Key_Size if the
--		 * controller really supports it. If it doesn't, assume
--		 * the default size (16).
--		 */
--		if (!read_key_size_capable(hdev)) {
--			conn->enc_key_size = HCI_LINK_KEY_SIZE;
--			goto notify;
--		}
--
--		cp.handle = cpu_to_le16(conn->handle);
--		if (hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE,
--				 sizeof(cp), &cp)) {
--			bt_dev_err(hdev, "sending read key size failed");
--			conn->enc_key_size = HCI_LINK_KEY_SIZE;
-+		if (hci_read_enc_key_size(hdev, conn))
- 			goto notify;
--		}
- 
+@@ -4744,8 +4744,7 @@ static void hci_link_key_notify_evt(struct hci_dev *hdev, void *data,
+ 	 */
+ 	if (key->type == HCI_LK_DEBUG_COMBINATION &&
+ 	    !hci_dev_test_flag(hdev, HCI_KEEP_DEBUG_KEYS)) {
+-		list_del_rcu(&key->list);
+-		kfree_rcu(key, rcu);
++		hci_del_link_key(hdev, key);
  		goto unlock;
  	}
+ 
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index cd224215e08c4..dc556a998ee6e 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -1113,8 +1113,13 @@ static void smp_notify_keys(struct l2cap_conn *conn)
+ 		else
+ 			type = HCI_LK_UNAUTH_COMBINATION_P256;
+ 
+-		key = hci_add_link_key(hdev, smp->conn->hcon, &hcon->dst,
+-				       smp->link_key, type, 0, &persistent);
++		/* hdev->lock can't be taken here since it is ordered before
++		 * the l2cap channel lock held by the caller.
++		 */
++		mutex_lock(&hdev->link_keys_lock);
++
++		key = __hci_add_link_key(hdev, smp->conn->hcon, &hcon->dst,
++					 smp->link_key, type, 0, &persistent);
+ 		if (key) {
+ 			mgmt_new_link_key(hdev, key, persistent);
+ 
+@@ -1127,6 +1132,8 @@ static void smp_notify_keys(struct l2cap_conn *conn)
+ 				kfree_rcu(key, rcu);
+ 			}
+ 		}
++
++		mutex_unlock(&hdev->link_keys_lock);
+ 	}
+ }
+ 
 -- 
 2.53.0
 
