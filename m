@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384819;
-	b=oUAQ/6/js/mzjxMvZ8INRH29wdGcaGqnuUdxSORFpNKPxt+3AKMYs0iEenC1eDRhlNJZ
-	 CyOmHqYc8U/u3I37GggydCy4JbfZJGGYS5Tcvt9sXDnXArtgPhitz36CLMMsH5ypf4Z7o
-	 f9DCKPqC8MhyCgMrlp7jEWH0bwVukNvZIEJ4rj+lAEjBD4H6ziPwrixI3FapMJSimbmzp
-	 Feh8L3S6z6Llj+ghQv74K+n5062rS4xp7uiar40d+kteh1/sISZ1w33RUChkU5xxvZXQu
-	 haRSN/S9rCcPeW0bPcNrDvqOl63kQY07qaTBSz3LcmG73s9Bp1PL7AqM8t+eMDUjPgA==
+	t=1796384821;
+	b=kg6z0cKQEi0YbVyK7wXYcxiPVa2ZalkVIwBXOeWXyiz7vLBOXArXOIkrOPMqtNbla5QY
+	 FiACcF7weMAN+eEc96WucK3H6uf5WcxYk/4JDFkNfmsGqMHQnXqNSuzgPAECWzpWI6w7X
+	 gRmLuUjryVe+kQwioTjjswQrbE15oBVdW3V/zGivJCrpn5KSssStXv7z9Udo1zVOjM/uE
+	 Oesl1YiMO55LiU4f9YwycuJZJX+sfzFGvFhy3sbXWEsXdYudo/1RkLa+DuCa8uXx/Tczl
+	 WqbLYQ/QclRhwiAGmsWGto2pyK82eq+OlOhK4piywFWpKmiT1W3AfqfrXXU+RMU0l+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384821;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y4ST4OhNOvQ9a9oytqYMRi2kU3vE/M7M5I2VE4pQp5o=;
-	b=BhjoxW/M3GxNg9MZ28fes2DSQiOwjA4oyGA3k8A1OE7bILQm4myOx/wrVtjbukx+G4EY
-	 erZ3Jl2wRdoW6AHtSqIknzgRrXO1vjrGslwWg4KlOjBYNHxFoAoA7mFZgcfs1EXggZvB5
-	 kB//JIBX8Alq07MY2WU7hEVotsdhEbEvkeZv4ON0mLBg329Zq+61bEXjv3oLqZIc/ze5x
-	 wDeHJ3HcYjf18Ty2oAzUte0sfXCdhR7DzxkB591iC9s8l5ZH1VYRz+dG41z1yCTf/3K2L
-	 1wCKTf26c0Pvmfcyj0rmf0nfWjcZihkfHacJWHSYn1eQ/GDv/Kiqxtk0mJCSt/rUFQw==
+	bh=ZZzKK7V4U3Bx/5zmfM3yzltsn2xH/8LRta7kvSC7RVc=;
+	b=zJapOBBRei4hrQfhYrFkoX5bTM4OUsqZLG30s2dSga1/wQEEsnzoPHJNvB/ywzlfkMJD
+	 458nmNpZqsFzXCKxSkt4Z1htOJp4RzramYIId7iHeZo3m937SgW2yyrCbahNyjSjmxlSn
+	 Ejm4encoZ5SrMHwKURmAfkUW/69PDhmZVYlRj89seiRj3IM1VOpAaD1BAcB2EpjZayPB5
+	 2oRLr6icBB/QQUu1W2F8VJrYP25nxmaj5o3AARSKiuHsbiAZbZuIBRG3YkWrbXMpG/Z+E
+	 y31qpqJYY3rKVuj/Sqf3R0wJmDQa59L/iUF4rTOuF2eGQ4tVjx+LzjEgueWiRaOxmxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kitCb85x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tbtePobW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBF0606A336;
-	Fri,  4 Dec 2026 11:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A98E606A32C;
+	Fri,  4 Dec 2026 11:47:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kitCb85x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B551F00937;
-	Fri,  4 Dec 2026 11:46:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tbtePobW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0201F0093B;
+	Fri,  4 Dec 2026 11:47:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384819;
-	bh=Y4ST4OhNOvQ9a9oytqYMRi2kU3vE/M7M5I2VE4pQp5o=;
+	s=korg; t=1796384821;
+	bh=ZZzKK7V4U3Bx/5zmfM3yzltsn2xH/8LRta7kvSC7RVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kitCb85xGYMtaHE7EpnPXS+1133YNybR8+SxIHiulwzhYWorVYd3gjc53W745zd6b
-	 48t++jS7NyWQOICbnZHzue0Hmn0MbWhTgcR7wXTuvrUigeUZwge5Q+PR8aNaEjtVhe
-	 az2sX/wjgmHizYnqStaqqcQDAD67OPcllWrVsu+Y=
+	b=tbtePobWb+FMZvZY3q2rx0zl+mbET0W7pTJYCItvXJlAaR3tguRgsDiZlcjhWXRNE
+	 bhnnyYed+AF73P2SvJAOowgM6XtcdoHlmxDEzgt7T8pSlp9mSRUagT6kYOAUHEEL3J
+	 c0UbiL6lki+A/gWRWyd/OV2PJbN9k9uIaLd6wI+E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot@kernel.org,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0307/1167] ACPI: APEI: GHES: Validate memory error section length before payload access
-Date: Fri,  4 Dec 2026 18:55:34 +0900
-Message-ID: <20261204100710.019667387@linuxfoundation.org>
+Subject: [PATCH 6.6 0308/1167] ASoC: sta32x: make power restoration transactional
+Date: Fri,  4 Dec 2026 18:55:35 +0900
+Message-ID: <20261204100710.045342252@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,101 +68,190 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dave Jiang <dave.jiang@intel.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 10338c9085b4939a428a8dc78d2bbf62c161278b ]
+[ Upstream commit 3e71dc4508bc84862dc3644e3b6a5b966bff22ad ]
 
-ghes_do_proc() hands the CPER_SEC_PLATFORM_MEM payload to the report chain,
-arch_apei_report_mem_error() and ghes_handle_memory_failure() without
-checking gdata->error_data_length. All three read validation_bits and
-physical_addr, at offsets 0 and 16, so a shorter section reads past the
-record.
+sta32x_set_bias_level() enables the codec supplies, restores the
+coefficient and register state, and then starts the watchdog. Register
+access errors in the mute and coefficient helpers and the cache replay
+are discarded, allowing DAPM to publish STANDBY for a partially restored
+codec.
 
-Check the length once in ghes_do_proc(), before any consumer runs. Take the
-73-byte struct cper_sec_mem_err_old as the floor: older firmware
-legitimately emits that UEFI 2.1/2.2 layout, and it makes validation_bits
-safe to read.
+Propagate every operation in the local restore transaction, including
+the final standby-state write. Start the watchdog only after that write
+succeeds. On failure, hold reset, mark the cache dirty, disable the
+supplies and report a cleanup failure while preserving the primary
+error. The DAPM bias callback consumes the returned error independently
+of component resume handling.
 
-The fields from "extended" on are absent from that layout, so also require
-whatever length the validation bits claim. Derive it per field rather than
-demanding the full 80 bytes: rank needs only 76, and the BANK_GROUP and
-BANK_ADDRESS bits describe "bank" at offset 38, which every record carries.
-Testing the whole mask against one size, as cper_print_mem() does, gets it
-wrong both ways.
-
-Reported-by: sashiko-bot@kernel.org
-Closes: https://sashiko.dev/#/patchset/20260714231835.303081-1-dave.jiang@intel.com?part=7
-Fixes: ca104edc1784 ("ACPI, APEI, GHES: Cleanup ghes memory error handling")
-Reviewed-by: Hanjun Guo <guohanjun@huawei.com>
-Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
-Link: https://patch.msgid.link/20260904172337.1409775-12-dave.jiang@intel.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: adjusted hunk context for the older file layout (helper placed after ghes_defer_non_standard_event(), ghes_do_proc() returns bool), with the added code otherwise identical to upstream. ]
+Fixes: 54dc6cabe684 ("ASoC: sta32x: preserve coefficient RAM")
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260830141521.33246-1-pengpeng@iscas.ac.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Dropped the struct snd_soc_dapm_context *dapm declaration removal from sta32x_set_bias_level(), since this tree has no such variable; context offsets also shifted. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/acpi/apei/ghes.c | 41 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ sound/soc/codecs/sta32x.c | 101 +++++++++++++++++++++++++++++---------
+ 1 file changed, 77 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index fd491c5476dfe..5f5b9ec6512d6 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -679,6 +679,28 @@ static void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
- 	schedule_work(&entry->work);
+diff --git a/sound/soc/codecs/sta32x.c b/sound/soc/codecs/sta32x.c
+index f896edb3c5c3c..57cdee25fd8f4 100644
+--- a/sound/soc/codecs/sta32x.c
++++ b/sound/soc/codecs/sta32x.c
+@@ -346,27 +346,48 @@ static int sta32x_sync_coef_shadow(struct snd_soc_component *component)
+ {
+ 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
+ 	unsigned int cfud;
+-	int i;
++	int i, ret;
+ 
+ 	/* preserve reserved bits in STA32X_CFUD */
+-	regmap_read(sta32x->regmap, STA32X_CFUD, &cfud);
++	ret = regmap_read(sta32x->regmap, STA32X_CFUD, &cfud);
++	if (ret)
++		return ret;
++
+ 	cfud &= 0xf0;
+ 
+ 	for (i = 0; i < STA32X_COEF_COUNT; i++) {
+-		regmap_write(sta32x->regmap, STA32X_CFADDR2, i);
+-		regmap_write(sta32x->regmap, STA32X_B1CF1,
+-			     (sta32x->coef_shadow[i] >> 16) & 0xff);
+-		regmap_write(sta32x->regmap, STA32X_B1CF2,
+-			     (sta32x->coef_shadow[i] >> 8) & 0xff);
+-		regmap_write(sta32x->regmap, STA32X_B1CF3,
+-			     (sta32x->coef_shadow[i]) & 0xff);
++		ret = regmap_write(sta32x->regmap, STA32X_CFADDR2, i);
++		if (ret)
++			return ret;
++
++		ret = regmap_write(sta32x->regmap, STA32X_B1CF1,
++				   (sta32x->coef_shadow[i] >> 16) & 0xff);
++		if (ret)
++			return ret;
++
++		ret = regmap_write(sta32x->regmap, STA32X_B1CF2,
++				   (sta32x->coef_shadow[i] >> 8) & 0xff);
++		if (ret)
++			return ret;
++
++		ret = regmap_write(sta32x->regmap, STA32X_B1CF3,
++				   sta32x->coef_shadow[i] & 0xff);
++		if (ret)
++			return ret;
++
+ 		/*
+ 		 * chip documentation does not say if the bits are
+ 		 * self-clearing, so do it explicitly
+ 		 */
+-		regmap_write(sta32x->regmap, STA32X_CFUD, cfud);
+-		regmap_write(sta32x->regmap, STA32X_CFUD, cfud | 0x01);
++		ret = regmap_write(sta32x->regmap, STA32X_CFUD, cfud);
++		if (ret)
++			return ret;
++
++		ret = regmap_write(sta32x->regmap, STA32X_CFUD, cfud | 0x01);
++		if (ret)
++			return ret;
+ 	}
++
+ 	return 0;
  }
  
-+/*
-+ * The fields from "extended" on are absent from the 73-byte UEFI 2.1/2.2
-+ * layout that older firmware still emits. Return the length needed for the
-+ * fields the validation bits claim, so over-claiming is rejected without
-+ * rejecting an honest short record.
-+ */
-+static u32 ghes_mem_err_min_len(u64 validation_bits)
-+{
-+	u32 len = sizeof(struct cper_sec_mem_err_old);
-+
-+	if (validation_bits & (CPER_MEM_VALID_ROW_EXT | CPER_MEM_VALID_CHIP_ID))
-+		len = offsetof(struct cper_sec_mem_err, rank);
-+	if (validation_bits & CPER_MEM_VALID_RANK_NUMBER)
-+		len = offsetof(struct cper_sec_mem_err, mem_array_handle);
-+	if (validation_bits & CPER_MEM_VALID_CARD_HANDLE)
-+		len = offsetof(struct cper_sec_mem_err, mem_dev_handle);
-+	if (validation_bits & CPER_MEM_VALID_MODULE_HANDLE)
-+		len = sizeof(struct cper_sec_mem_err);
-+
-+	return len;
-+}
-+
- static bool ghes_do_proc(struct ghes *ghes,
- 			 const struct acpi_hest_generic_status *estatus)
+@@ -374,15 +395,24 @@ static int sta32x_cache_sync(struct snd_soc_component *component)
  {
-@@ -703,6 +725,25 @@ static bool ghes_do_proc(struct ghes *ghes,
- 		if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM)) {
- 			struct cper_sec_mem_err *mem_err = acpi_hest_get_payload(gdata);
+ 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
+ 	unsigned int mute;
+-	int rc;
++	int restore_ret, ret;
  
-+			/*
-+			 * Check once for all three consumers below. The 73-byte
-+			 * UEFI 2.1/2.2 layout is the floor, matching
-+			 * cper_estatus_print_section() and making
-+			 * validation_bits safe to read.
-+			 */
-+			if (gdata->error_data_length <
-+			    sizeof(struct cper_sec_mem_err_old))
-+				continue;
+ 	/* mute during register sync */
+-	regmap_read(sta32x->regmap, STA32X_MMUTE, &mute);
+-	regmap_write(sta32x->regmap, STA32X_MMUTE, mute | STA32X_MMUTE_MMUTE);
+-	sta32x_sync_coef_shadow(component);
+-	rc = regcache_sync(sta32x->regmap);
+-	regmap_write(sta32x->regmap, STA32X_MMUTE, mute);
+-	return rc;
++	ret = regmap_read(sta32x->regmap, STA32X_MMUTE, &mute);
++	if (ret)
++		return ret;
 +
-+			/* Then require what the claimed fields actually need. */
-+			if (gdata->error_data_length <
-+			    ghes_mem_err_min_len(mem_err->validation_bits)) {
-+				pr_warn_ratelimited(FW_WARN GHES_PFX
-+						    "memory error section too small (%u) for the fields it claims\n",
-+						    gdata->error_data_length);
-+				continue;
-+			}
++	ret = regmap_write(sta32x->regmap, STA32X_MMUTE,
++			   mute | STA32X_MMUTE_MMUTE);
++	if (ret)
++		return ret;
 +
- 			atomic_notifier_call_chain(&ghes_report_chain, sev, mem_err);
++	ret = sta32x_sync_coef_shadow(component);
++	if (!ret)
++		ret = regcache_sync(sta32x->regmap);
++
++	restore_ret = regmap_write(sta32x->regmap, STA32X_MMUTE, mute);
++	return ret ?: restore_ret;
+ }
  
- 			arch_apei_report_mem_error(sev, mem_err);
+ /* work around ESD issue where sta32x resets and loses all configuration */
+@@ -798,8 +828,8 @@ static int sta32x_startup_sequence(struct sta32x_priv *sta32x)
+ static int sta32x_set_bias_level(struct snd_soc_component *component,
+ 				 enum snd_soc_bias_level level)
+ {
+-	int ret;
+ 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
++	int cleanup_ret, ret;
+ 
+ 	dev_dbg(component->dev, "level = %d\n", level);
+ 	switch (level) {
+@@ -823,15 +853,28 @@ static int sta32x_set_bias_level(struct snd_soc_component *component,
+ 				return ret;
+ 			}
+ 
+-			sta32x_startup_sequence(sta32x);
+-			sta32x_cache_sync(component);
++			ret = sta32x_startup_sequence(sta32x);
++			if (!ret)
++				ret = sta32x_cache_sync(component);
++			if (ret)
++				goto restore_failed;
++
++			ret = regmap_update_bits(sta32x->regmap, STA32X_CONFF,
++						 STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
++						 0);
++			if (ret)
++				goto restore_failed;
++
+ 			sta32x_watchdog_start(sta32x);
++			break;
+ 		}
+ 
+ 		/* Power down */
+-		regmap_update_bits(sta32x->regmap, STA32X_CONFF,
+-				   STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
+-				   0);
++		ret = regmap_update_bits(sta32x->regmap, STA32X_CONFF,
++					 STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
++					 0);
++		if (ret)
++			return ret;
+ 
+ 		break;
+ 
+@@ -849,6 +892,16 @@ static int sta32x_set_bias_level(struct snd_soc_component *component,
+ 		break;
+ 	}
+ 	return 0;
++
++restore_failed:
++	gpiod_set_value(sta32x->gpiod_nreset, 0);
++	regcache_mark_dirty(sta32x->regmap);
++	cleanup_ret = regulator_bulk_disable(ARRAY_SIZE(sta32x->supplies),
++					     sta32x->supplies);
++	if (cleanup_ret)
++		dev_warn(component->dev, "Failed to disable supplies: %d\n",
++			 cleanup_ret);
++	return ret;
+ }
+ 
+ static const struct snd_soc_dai_ops sta32x_dai_ops = {
 -- 
 2.53.0
 
