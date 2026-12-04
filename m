@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386161;
-	b=lCvTlNwu5APIb1cFOsma4NyPsOCxLCN/7kcbkucmYxVBxoSHUBO7p8xfQ+LGX65hIYhe
-	 OPzTmzpMrjJj3KYYBteZjOEbIyve3g6hZh8F+JZ3y7jRmUQviTSbP86Ht4SCEdN+pOpyx
-	 FXsN/8233EUuDBxJ5ZCfX3sYseRSDRkLeUb+/pKWbtgUNRfkaBKlwe/rNMltc9mtQX6js
-	 qyKyLzCziciQUJPuWNSiXXw8Y7Rh2FD9nf5ikX7uDAZatSftgS8Oo7oabVVUjdmcOg2Zb
-	 HAIQfmN/+XHW0JjPiGn5SfcFdNBX2ZQROLg02PZtm4njEgf+3T6iT5hoO7aCloZWMdg==
+	t=1796386163;
+	b=iLVItn5coPrtEaNvfwij8t46uU2dCFqileBvAE8RFn1A39SZuuf/dv9QAGh7CNSftItY
+	 EGAMdngZfPKbxEg6VvtId9rOdtfy5ZblPpe1rpnfJCQQ9Nw7/rLuzY6hQ7M6YoWAeosYX
+	 VILvYeH2d8MsWz+1KVboSPaFcoStWD6CGsgybfg+G3UwOz7H0NLARQqpbC4cYcamwGb/t
+	 DhOuvpukg8QhXyXYJjBfH+VcRkVKQKdsYUAyZLg2513fd0NBrz5Lm6FUS0sviRyxVlsqq
+	 OHcnpgsfn9KTSZx+YHlqWh0RB40fNb+ltybd+yWeVBgzTEFtu79LxEpYlPbdo1NVGxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386163;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n0pnIY4Oo6EdBg3EXLVYiVAouChceX3b5k1CFxizbyc=;
-	b=cjRXQCt9xOmX1IgytT+E5rRd8MaZ3SuWp44xGrSNnqMY/otzmUcQu188J1ewzXaf8MGn
-	 qv/Ew+hdzDZi9SyTYRB+EmiOm5IppZiSU11oCIQUSFBwpa2qyjX/ZDBabHE9Xpx1i/Mvd
-	 Nby1bNoYJlse9c4UQyDx/GwkaanaXKIQJK65OgoLP7Fki+KZDVoKKGVECxO8qCFbrthN2
-	 4VUCtzkYf2hPmDhSbE0wat8/z4xEti8DoQ4o1OrZpLIzAQrmbywnOR7GCZU3EdiVxPdXy
-	 Qg8gTKrN20mt2Rte18ltyv7LovoAQBq2oksfGj738yGm6oa/Gau+u04NAcCNLjzRjWQ==
+	bh=HGkhNTmLUxy898PLySqKmMaGmVnlNdC1PB/+dF/CkYU=;
+	b=K/1osxc3X35LUpqncPG2LKciVc3t79av1B1eTpK7WNuUn87fE2aVSguPbKPlqxHjT00D
+	 qlZPMJ7VKp8FnHMseiiOWcJJrUCOdz5BSZ4QstTHN7hqbc6JYSM2YYZtRF93hK/SgbrrU
+	 sqUFF1AsBJ2HWvsIls8oDZtgWi3YCC3PezUELwWhOnX/LQIlEu9/Wsh0LJzmghhBn38gH
+	 OhhpWkwltdMn2f7662mWT3tZWy7qYefg9VDEP29jOuDO6OZqP2eh1VG79YnTqpojbmm7k
+	 zvA1a003+a1+cYJPCXAZ87LR0jhSqCvo6dReCMYeeFqwliYgW0miaZ68jU1xRzVrOMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgvYKzwx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKC2ttnT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5FD606A32C;
-	Fri,  4 Dec 2026 12:09:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB39606A32F;
+	Fri,  4 Dec 2026 12:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgvYKzwx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375621F00897;
-	Fri,  4 Dec 2026 12:09:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKC2ttnT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A28D1F000C2;
+	Fri,  4 Dec 2026 12:09:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386160;
-	bh=n0pnIY4Oo6EdBg3EXLVYiVAouChceX3b5k1CFxizbyc=;
+	s=korg; t=1796386163;
+	bh=HGkhNTmLUxy898PLySqKmMaGmVnlNdC1PB/+dF/CkYU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dgvYKzwx/KKQA/W2YCQnKdPw0dUzH5bH/tPkAweo8aurSFivFZ1oUXwccuZoqeLut
-	 52N1CXUJtRrLymPtDhqFXR6bKO4hZU79jpVehsUa9sWltJaFQVZ9lyWRhkBwBz7EwT
-	 X7W/3B2hSnd/eotLO2PdsuII1z5FDuGQjSOZhcVU=
+	b=kKC2ttnTrUS4IDGdv1OEwYU1VFwwYspFip7XOYHCFMiJSuZsge3GBjHaKetwZha8H
+	 gDPzUJ054b81gyWmSqXO0eyAamw3sRE460xDMUmz+MRHQpnbAJTonHELJF+COVAfQE
+	 PdhKe6Ptr0VC995Ew2LxJY77HdLG2c+3n8HZFhAw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Muchun Song <songmuchun@bytedance.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Vlastimil Babka <vbabka@suse.cz>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0811/1167] ACPI: PM: Avoid initializing power management for absent devices
-Date: Fri,  4 Dec 2026 19:03:58 +0900
-Message-ID: <20261204100723.250788565@linuxfoundation.org>
+Subject: [PATCH 6.6 0812/1167] mm: list_lru: fix UAF for memory cgroup
+Date: Fri,  4 Dec 2026 19:03:59 +0900
+Message-ID: <20261204100723.276582609@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,108 +73,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Muchun Song <songmuchun@bytedance.com>
 
-[ Upstream commit b91ad39f29ceeee3e3d37eedff6b7c912855623c ]
+commit 5161b48712dcd08ec427c450399d4d1483e21dea upstream.
 
-Commit 2f4ddf2bd1ba ("ACPI: scan: Stop calling acpi_bus_init_power()
-early") removed a device presence check from acpi_bus_init_power() which
-in some cases causes power management to be initialized for an ACPI
-device object and never used going forward.  That in turn may prevent
-power management from working as expected for other devices.
+The mem_cgroup_from_slab_obj() is supposed to be called under rcu lock or
+cgroup_mutex or others which could prevent returned memcg from being
+freed.  Fix it by adding missing rcu read lock.
 
-Namely, if a given ACPI device object is not enabled according to its
-_STA, find_child_checks() will return an error for it which will prevent
-it from being used as an ACPI companion for a PCI device.  Thus if
-acpi_device_init_power() initializes power management for it and its
-initial power state turns out to be different from D3cold, it may stay
-in that power state forever.  If it has power resources and they are
-"on" during the initialization, they may be reference-counted and never
-turned off.  If they are shared with other devices, they will prevent
-power from going down after attempting to put the other devices into
-low-power states.
+Found by code inspection.
 
-To prevent that from happening, restore the device presence check in
-acpi_bus_init_power(), but also adjust find_child_checks() to return
-an error for absent devices (instead of doing that for disabled devices)
-in accordance with acpi_bus_init_power() and the existing check in
-acpi_bus_attach().
-
-Fixes: 2f4ddf2bd1ba ("ACPI: scan: Stop calling acpi_bus_init_power() early")
-Reported-by: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-Tested-by: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Tested-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Link: https://patch.msgid.link/13013440.O9o76ZdvQC@rafael.j.wysocki
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+[songmuchun@bytedance.com: only grab rcu lock when necessary, per Vlastimil]
+  Link: https://lkml.kernel.org/r/20240801024603.1865-1-songmuchun@bytedance.com
+Link: https://lkml.kernel.org/r/20240718083607.42068-1-songmuchun@bytedance.com
+Fixes: 0a97c01cd20b ("list_lru: allow explicit memcg and NUMA node selection")
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Acked-by: Vlastimil Babka <vbabka@suse.cz>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/acpi/device_pm.c | 15 +++++++++++++--
- drivers/acpi/glue.c      |  8 ++------
- 2 files changed, 15 insertions(+), 8 deletions(-)
+ mm/list_lru.c | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
-index 368a495e6f5dc..7723cee100ec3 100644
---- a/drivers/acpi/device_pm.c
-+++ b/drivers/acpi/device_pm.c
-@@ -365,14 +365,25 @@ int acpi_bus_init_power(struct acpi_device *device)
- 	 * fails, ACPI power management will not be used for the device going
- 	 * forward.
- 	 */
-+	if (!acpi_device_is_present(device)) {
-+		acpi_handle_debug(device->handle,
-+				  "Device not present, ACPI PM disabled\n");
-+		result = -ENXIO;
-+		goto fail;
+diff --git a/mm/list_lru.c b/mm/list_lru.c
+index fcca67ac26ec0..e362a956bf8fd 100644
+--- a/mm/list_lru.c
++++ b/mm/list_lru.c
+@@ -116,6 +116,7 @@ list_lru_from_kmem(struct list_lru *lru, int nid, void *ptr,
+ }
+ #endif /* CONFIG_MEMCG_KMEM */
+ 
++/* The caller must ensure the memcg lifetime. */
+ bool list_lru_add(struct list_lru *lru, struct list_head *item, int nid,
+ 		    struct mem_cgroup *memcg)
+ {
+@@ -140,14 +141,22 @@ EXPORT_SYMBOL_GPL(list_lru_add);
+ 
+ bool list_lru_add_obj(struct list_lru *lru, struct list_head *item)
+ {
++	bool ret;
+ 	int nid = page_to_nid(virt_to_page(item));
+-	struct mem_cgroup *memcg = list_lru_memcg_aware(lru) ?
+-		mem_cgroup_from_slab_obj(item) : NULL;
+ 
+-	return list_lru_add(lru, item, nid, memcg);
++	if (list_lru_memcg_aware(lru)) {
++		rcu_read_lock();
++		ret = list_lru_add(lru, item, nid, mem_cgroup_from_slab_obj(item));
++		rcu_read_unlock();
++	} else {
++		ret = list_lru_add(lru, item, nid, NULL);
 +	}
 +
- 	result = acpi_device_init_power(device);
- 	if (result) {
--		device->flags.power_manageable = 0;
--		device->power.state = ACPI_D_STATE_INVALID;
- 		acpi_handle_info(device->handle,
- 				 "Initial power state undetermined, ACPI PM disabled\n");
-+		goto fail;
- 	}
- 
-+	return 0;
-+
-+fail:
-+	device->flags.power_manageable = 0;
-+	device->power.state = ACPI_D_STATE_INVALID;
- 	return result;
++	return ret;
  }
+ EXPORT_SYMBOL_GPL(list_lru_add_obj);
  
-diff --git a/drivers/acpi/glue.c b/drivers/acpi/glue.c
-index f915a7c0e7cca..d2c1f969cef27 100644
---- a/drivers/acpi/glue.c
-+++ b/drivers/acpi/glue.c
-@@ -105,14 +105,10 @@ static bool acpi_dev_has_children(struct acpi_device *adev)
- 
- static int find_child_checks(struct acpi_device *adev, bool check_children)
++/* The caller must ensure the memcg lifetime. */
+ bool list_lru_del(struct list_lru *lru, struct list_head *item, int nid,
+ 		    struct mem_cgroup *memcg)
  {
--	unsigned long long sta;
--	acpi_status status;
--
- 	if (check_children && !acpi_dev_has_children(adev))
- 		return -ENODEV;
+@@ -170,11 +179,18 @@ EXPORT_SYMBOL_GPL(list_lru_del);
  
--	status = acpi_evaluate_integer(adev->handle, "_STA", NULL, &sta);
--	if (status == AE_NOT_FOUND) {
-+	if (!acpi_has_method(adev->handle, METHOD_NAME__STA)) {
- 		/*
- 		 * Special case: backlight device objects without _STA are
- 		 * preferred to other objects with the same _ADR value, because
-@@ -124,7 +120,7 @@ static int find_child_checks(struct acpi_device *adev, bool check_children)
- 		return FIND_CHILD_MIN_SCORE;
- 	}
+ bool list_lru_del_obj(struct list_lru *lru, struct list_head *item)
+ {
++	bool ret;
+ 	int nid = page_to_nid(virt_to_page(item));
+-	struct mem_cgroup *memcg = list_lru_memcg_aware(lru) ?
+-		mem_cgroup_from_slab_obj(item) : NULL;
  
--	if (ACPI_FAILURE(status) || !(sta & ACPI_STA_DEVICE_ENABLED))
-+	if (!acpi_device_is_present(adev))
- 		return -ENODEV;
+-	return list_lru_del(lru, item, nid, memcg);
++	if (list_lru_memcg_aware(lru)) {
++		rcu_read_lock();
++		ret = list_lru_del(lru, item, nid, mem_cgroup_from_slab_obj(item));
++		rcu_read_unlock();
++	} else {
++		ret = list_lru_del(lru, item, nid, NULL);
++	}
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(list_lru_del_obj);
  
- 	/*
 -- 
 2.53.0
 
