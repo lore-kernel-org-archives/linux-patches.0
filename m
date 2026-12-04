@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387007;
-	b=ncm+C3NaW/6Dflkm4++tXiGqHfYeZD8vnnkdN8o2VX3FSj2CJSArzNjzdMtUH3GY24yd
-	 4Z/LnSExUVB0ONZaZuSzynNV/nSMTzmqKgXQvMFTGiO10SgUceswzAtcJu9iLGhzWOWm3
-	 4VShH1dR5/9SXRM49c0y6ykdOhGnc4OEl+jqy2MPqemsoMbAW41IssOLmUk6N228aHK8w
-	 Ale2iqeJcdwEDKap6BOZEbMhhJCNTmEpKqmrZW7fu1/PyWhBwEgoh4dqy9uHtlCHTQ8qD
-	 4CLC7mf13NCnxOvSBMmCNYo0AFGd5JDyPXVv1jRHI/R0fhVTbbykTZJX4/s1aKxNmbA==
+	t=1796387010;
+	b=krV+yLxDEWXKvL9GGveI1LIzmW9P5d3LBOrcETuwCXhVMQHpOCvGw1LCH0klaBLpBXqb
+	 HRCL2JFJJA+fMsjX9/SeZsH3wSfVVTvwDSYYBhiDzVtDxL7gBL04OoWaIopiXo0b/ADZm
+	 qJSR0uve2JYOHHnXsR8B+FPrvOctik5PqZ8WOHyskSvHwR3arfwHtXIB4Xl2P7hlxvLbo
+	 JUGrykGpNzhgPkkfr0upPYwXLuPDL4Aex/IiZNDdJz0p0Oq8KI0tXH2A1H/ySmJDuN9rj
+	 SMbNi8Zybn+Bf4X01l/YWAWGHqh6KJoGZQBL7XlcfrTlopVOlaiw51FKzeOzfzmi0QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387010;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ucreCu+ipgjymvHS0b322aeDeU7tW0ZflKefyq7UXPE=;
-	b=zuXI8Jv/t/YfehZQUmiSyyfl8ULO+e2qmLqIj6f+fYKgTB4gHWGkj21CwFE+IenGvViu
-	 n+oQopUtXnj3KbUh9Af27M0PfYLfefixICaUL7TXcF2M6IRvDBdLbcwFbXVatyY64umrc
-	 ZJrcKY9B8I2M7Qwt8RNwg4c5eWzHSD778cjeaXdeC9Q3ji5rCcMK5K4vf9ERrxjKJ2T0r
-	 ZSK7gUO7U7CFCyA7SX1dO3xpLUB2+DHUA715VPv5zTvMy0PFVFlIMGDcjMUgQRS0NUzQO
-	 qIhesfiuYLDg62HDoYDGD2FtEf+aJ7NE2HqMUTXxekFj1CtDcDbicYVORCc9oWmIkhg==
+	bh=JuuAFeFkTzuClT66CSMKEib/M+ldb2grjEsDaotGXN8=;
+	b=w+ffCfdfeK6L/PSxzhQAnlXhKtzWInDNE71I6tfMVsDshzWt+pAuj5FlbeRSnCLv09TK
+	 OXom3TP+gFwbAPU3zJua5KK0GtTc/BDrOlXS6xVnC7/8XXTfnM1G8436FoZWKEfvMhIQK
+	 S3QafbeEJPbyXrahYhAl5VDQywov577gLHnZf6lNCrimUYP/2Ges4qS7cUKODK5lvnC/K
+	 SWTkJjfJ98rDXtW+/wMbPTanOdsXmmFRz/UXY3936yj+TOff2MYgMCvx61peCpEGwOomN
+	 mNP2CKO3UUKeorRI+BjIITjAs9Kv0X+2a1sN+lrKqN26W75jz0pfzV/NklC0fq1v+5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wG59vYDO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJvaNqLS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A0B606A322;
-	Fri,  4 Dec 2026 12:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2449D606A322;
+	Fri,  4 Dec 2026 12:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wG59vYDO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EA821F000C2;
-	Fri,  4 Dec 2026 12:23:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJvaNqLS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2181F000CE;
+	Fri,  4 Dec 2026 12:23:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387007;
-	bh=ucreCu+ipgjymvHS0b322aeDeU7tW0ZflKefyq7UXPE=;
+	s=korg; t=1796387009;
+	bh=JuuAFeFkTzuClT66CSMKEib/M+ldb2grjEsDaotGXN8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wG59vYDOJxcv8gq0yyGXAmShoDCEhXBerfVaGCtfTJq33+neXSEP3RedhM05FZvnU
-	 q6KV2WOGEj7olos69uemDtlbsoxkHswNnwlDtiTxwd+EtiODk9wY7ZOp+B/LB8Zwk0
-	 EQ1tpHvWnZF3gSHMvzLkqC0iaCEoSMlVp3GaIzHI=
+	b=uJvaNqLS1ddFZa0n46CKFsPuWovjLih4j97IgFDz4dNN0nq32V2pkTRpSqozG1229
+	 1h7QBcKf027IWS0kyA5ib2zgqqlFeKCzUXQEc1GeXGiKiHJ7hZOqYVEH1C4XQTx0p7
+	 qKRuDErxVxFCM20RE4xD9eTcdoVBWZX+l+nlrul4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0093/1059] ksmbd: require NUL-terminated EA names
-Date: Fri,  4 Dec 2026 18:53:44 +0900
-Message-ID: <20261204100646.522907632@linuxfoundation.org>
+Subject: [PATCH 6.1 0094/1059] soreuseport: annotate data-races around reuse->socks[] and num_socks
+Date: Fri,  4 Dec 2026 18:53:45 +0900
+Message-ID: <20261204100646.550675944@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,72 +70,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit e49296d51ccbf2ad0ed0484db1382f1d7217bd6e ]
+[ Upstream commit 213d491308b99d026514c93980cf8dd572226b1b ]
 
-smb2_set_ea() verifies that the byte reserved for the declared EA-name
-terminator lies inside the request, but it does not verify that the byte is
-zero. With SMB debug logging enabled, the name is passed to %s and the
-diagnostic reads beyond the request allocation.
+reuseport_select_sock() and reuseport_migrate_sock() read
+reuse->num_socks and reuse->socks[] locklessly under RCU, while
+writers holding reuseport_lock can change them.
 
-KASAN reports:
+Readers snapshot num_socks once, then index socks[] with it.
+Meanwhile, writers can perform several operations, storing into
+slots below the reader's stale count:
 
-  BUG: KASAN: slab-out-of-bounds in string
-  Read of size 1
-  string
-  vsnprintf
-  _printk
-  smb2_set_ea
-  smb2_set_info
+- __reuseport_detach_sock() moves the last socket into slot i.
+- __reuseport_add_sock() then writes the new socket at the
+  (now smaller) num_socks index.
+- reuseport_stop_listen_sock() calls __reuseport_detach_sock()
+  then __reuseport_add_closed_sock(), which writes slot
+  max_socks - num_closed_socks - 1. This can be the slot a reader
+  still considers part of the listener region when the array is full.
+- __reuseport_detach_closed_sock() can then rewrite that slot.
 
-Reject an EA entry whose declared terminator byte is nonzero. Return
--EBADMSG for the malformed buffer, and map that error to
-STATUS_EA_LIST_INCONSISTENT for both SET_INFO and CREATE.
+All pointers stored in socks[] remain valid for the RCU grace period,
+but without annotations the compiler is allowed to tear or reload
+these accesses. For instance, reuseport_select_sock_by_hash() could
+reload reuse->socks[i] between the sk_state/sk_incoming_cpu checks
+and the return, returning a socket that did not pass them.
 
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Suggested-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Use WRITE_ONCE() for all socks[] stores done while the array is
+visible to readers, and for num_socks updates (readers already use
+READ_ONCE()). Use READ_ONCE() in the two lockless readers.
+
+Fixes: ef456144da8e ("soreuseport: define reuseport groups")
+Link: https://lore.kernel.org/netdev/20260902071900.395567-1-ruanjinjie@huawei.com/
+Cc: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261030120956.3026324-1-edumazet@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ net/core/sock_reuseport.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index b00a575cd9fb6..5f9b9deb8b819 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -2446,6 +2446,11 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, unsigned int buf_len,
- 		if (!eabuf->EaNameLength)
- 			goto next;
+diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
+index 5a165286e4d8e..e7685956b09d7 100644
+--- a/net/core/sock_reuseport.c
++++ b/net/core/sock_reuseport.c
+@@ -124,10 +124,10 @@ static int reuseport_sock_index(struct sock *sk,
+ static void __reuseport_add_sock(struct sock *sk,
+ 				 struct sock_reuseport *reuse)
+ {
+-	reuse->socks[reuse->num_socks] = sk;
++	WRITE_ONCE(reuse->socks[reuse->num_socks], sk);
+ 	/* paired with smp_rmb() in reuseport_(select|migrate)_sock() */
+ 	smp_wmb();
+-	reuse->num_socks++;
++	WRITE_ONCE(reuse->num_socks, reuse->num_socks + 1);
+ 	reuseport_get_incoming_cpu(sk, reuse);
+ }
  
-+		if (eabuf->name[eabuf->EaNameLength]) {
-+			rc = -EBADMSG;
-+			break;
-+		}
-+
- 		ksmbd_debug(SMB,
- 			    "name : <%s>, name_len : %u, value_len : %u, next : %u\n",
- 			    eabuf->name, eabuf->EaNameLength,
-@@ -3603,6 +3608,8 @@ int smb2_open(struct ksmbd_work *work)
- 	if (rc) {
- 		if (rc == -EINVAL)
- 			rsp->hdr.Status = STATUS_INVALID_PARAMETER;
-+		else if (rc == -EBADMSG)
-+			rsp->hdr.Status = STATUS_EA_LIST_INCONSISTENT;
- 		else if (rc == -EOPNOTSUPP)
- 			rsp->hdr.Status = STATUS_NOT_SUPPORTED;
- 		else if (rc == -EACCES || rc == -ESTALE || rc == -EXDEV) {
-@@ -6429,6 +6436,8 @@ int smb2_set_info(struct ksmbd_work *work)
- 		rsp->hdr.Status = STATUS_ACCESS_DENIED;
- 	else if (rc == -EINVAL)
- 		rsp->hdr.Status = STATUS_INVALID_PARAMETER;
-+	else if (rc == -EBADMSG)
-+		rsp->hdr.Status = STATUS_EA_LIST_INCONSISTENT;
- 	else if (rc == -EMSGSIZE)
- 		rsp->hdr.Status = STATUS_INFO_LENGTH_MISMATCH;
- 	else if (rc == -ESHARE)
+@@ -139,8 +139,8 @@ static bool __reuseport_detach_sock(struct sock *sk,
+ 	if (i == -1)
+ 		return false;
+ 
+-	reuse->socks[i] = reuse->socks[reuse->num_socks - 1];
+-	reuse->num_socks--;
++	WRITE_ONCE(reuse->socks[i], reuse->socks[reuse->num_socks - 1]);
++	WRITE_ONCE(reuse->num_socks, reuse->num_socks - 1);
+ 	reuseport_put_incoming_cpu(sk, reuse);
+ 
+ 	return true;
+@@ -149,7 +149,7 @@ static bool __reuseport_detach_sock(struct sock *sk,
+ static void __reuseport_add_closed_sock(struct sock *sk,
+ 					struct sock_reuseport *reuse)
+ {
+-	reuse->socks[reuse->max_socks - reuse->num_closed_socks - 1] = sk;
++	WRITE_ONCE(reuse->socks[reuse->max_socks - reuse->num_closed_socks - 1], sk);
+ 	/* paired with READ_ONCE() in inet_csk_bind_conflict() */
+ 	WRITE_ONCE(reuse->num_closed_socks, reuse->num_closed_socks + 1);
+ 	reuseport_get_incoming_cpu(sk, reuse);
+@@ -163,7 +163,8 @@ static bool __reuseport_detach_closed_sock(struct sock *sk,
+ 	if (i == -1)
+ 		return false;
+ 
+-	reuse->socks[i] = reuse->socks[reuse->max_socks - reuse->num_closed_socks];
++	WRITE_ONCE(reuse->socks[i],
++		   reuse->socks[reuse->max_socks - reuse->num_closed_socks]);
+ 	/* paired with READ_ONCE() in inet_csk_bind_conflict() */
+ 	WRITE_ONCE(reuse->num_closed_socks, reuse->num_closed_socks - 1);
+ 	reuseport_put_incoming_cpu(sk, reuse);
+@@ -522,7 +523,7 @@ static struct sock *run_bpf_filter(struct sock_reuseport *reuse, u16 socks,
+ 	if (index >= socks)
+ 		return NULL;
+ 
+-	return reuse->socks[index];
++	return READ_ONCE(reuse->socks[index]);
+ }
+ 
+ static struct sock *reuseport_select_sock_by_hash(struct sock_reuseport *reuse,
+@@ -533,7 +534,7 @@ static struct sock *reuseport_select_sock_by_hash(struct sock_reuseport *reuse,
+ 
+ 	i = j = reciprocal_scale(hash, num_socks);
+ 	do {
+-		struct sock *sk = reuse->socks[i];
++		struct sock *sk = READ_ONCE(reuse->socks[i]);
+ 
+ 		if (sk->sk_state != TCP_ESTABLISHED) {
+ 			/* Paired with WRITE_ONCE() in __reuseport_(get|put)_incoming_cpu(). */
 -- 
 2.53.0
 
