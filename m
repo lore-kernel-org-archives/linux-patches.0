@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381454;
-	b=eh9vxIHP0pzYWWXa13tB1qxUyo3Jj3tgiP2nGkQ6IQNR+PK7QlSYCgrnS5ChJ2y0DzPB
-	 NgojHwGEairUacCJTZO0syvcfv74x+L6ZEoJLL6Gs+rjQvWYHcjvktui/bNYL8+29TiUH
-	 49d0gLADOeblqQ82kIGtcKyktbkXh8bXKcBYurnEJMszRM8ZEht4tX47R+5azjjsGDZxL
-	 y7u1ZW8rJVtrXDcRgKknk8iNSPQttBY5cC+61gfC88aSH9Psk8Km4/57cg+1/fV1K2dz5
-	 ChR92mDaYhX7KtFZqNfsdeuGP3VP6hsTxuWG0JCx0Q0//UCG5LFC/bFK7EaROrmA+yA==
+	t=1796381457;
+	b=Vs21KWQ1QivC2tCe4oz3eQDla1iBvuX+LHD1osbtZPy+e9G7nPauZvV2iCVih1mzxSMh
+	 egoaxOhm1Uoqs6cEaVvtW3XnCld14fmfTuocs47uCx9fI/SYxizVHiuoN1MoIHbsGiS8E
+	 4yhsPlVYKuXwC7ROyyQJ1Xo2wpdX1RjT2lH0jL3fHIcJ6ry2fOMaiDUXcMDDoR3nB15QR
+	 VoJTezOgS2kn6KF8WjAdX4pAvjOb2XGygCuin3/H1uzUmJb8TvFKN/mNFMUmIfj9Q6HI5
+	 BEAGPmhylfXyRggUxpQ8UxC19mKC7KKFqkh190gmNHAhOkNLAcCeFXBh7OaiOsOD3Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381457;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CBuFdo0N9hS627dY+kW1peywm7UF64AGd9aUkqOVRcI=;
-	b=y62OLC66NfkmzjJMXZtsNZXEDms7WzX8gFyDaE5Kve0xzyUTZENp7tvHp13pt+tbSKiD
-	 Dl8xrrZup/kUXUNge64ra82WTuJxc7qKdOsraBaTg40endfyY7yRhdocajV2KvQ6NuUIm
-	 E4KhtsotHaSUh1+4b597mNdi3KWVj7v3Btz2fWbGw4AyHwMYiaLMsgJTqk3r7Xx779k9W
-	 ZF+QLpvVSUDfFAuW9HOzTD5go3nZycGwiU1IXXyCWnIm2AV+uuLvZeI4GRtHKtSH5y0H0
-	 K18Yxfh/xZG58yvWOF1oTvvcM+prLCqjkaDGPSGCmhIvpq/yTh+bQrXzInvVdPgHLYA==
+	bh=xlhvzwNmR6wtr/EjfYbaPq7M04vU0K7iaccCvg8aWSQ=;
+	b=uPL3ouZX79HDxwrioo2Br8DWM3lLiuerJin5es6Jq0NmqC0Z82/mT+D1nIORtqMLK+tl
+	 pO8dyz50S4t/h22bl6CqxYDnwcQ0pmUwZkt5u81UbGEWvuuW+wZcCVn+vzE3NraaHQwAC
+	 mrOQ8AYdu18XpMV1E6HeKPJe/2BaDsYKJ5d3OpCEeAO9h0f/LS5CoIHRx3dHFtOxkdezQ
+	 ahcsusiQ0LClZNYeZxfm4So4YOgGTlGZawrVvO3ZS5DWT9kjcAoTQ9SOsrsu9Jkm7/igy
+	 bunURwDCugBlFkQZ4/mw4GpomorbxD1VC2XJJUZ8cXMKemRVmUl0TYUQmSd4RckUwow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HDA38bT/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ5PJZNN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD95606A32F;
-	Fri,  4 Dec 2026 10:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0632B606A32D;
+	Fri,  4 Dec 2026 10:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HDA38bT/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E33F1F000C2;
-	Fri,  4 Dec 2026 10:50:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ5PJZNN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7379B1F000C2;
+	Fri,  4 Dec 2026 10:50:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381454;
-	bh=CBuFdo0N9hS627dY+kW1peywm7UF64AGd9aUkqOVRcI=;
+	s=korg; t=1796381456;
+	bh=xlhvzwNmR6wtr/EjfYbaPq7M04vU0K7iaccCvg8aWSQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HDA38bT/O8o4j2FZUJ9Pc0ZkJPkfs3kiep1Z4ZRAqMsRF+nB0i+jccWIkdgQyiTfV
-	 4uf1WdNCRvMtsl8R1zp7XDmlVuWNiN7SseOOXn0nSteFPnQKgyqbUMiVTlsjyxSP2f
-	 bRUYnszznkSCgbL4vOi/CNLMjvxS+jJGTLewheQ8=
+	b=bQ5PJZNNaSWdrHyWWptuGcq4SbLxi0AKgQBrsarUOH+/aAbvph7xKxekr99rXo0hw
+	 E4OMuApfRhKq/99W3QycX6Ijb4L3XqIQtMHJw8LgYMKUubK5uyk/UO9ugPXaCI/3kO
+	 B20pIVSoLM8TVCbyyjiQS/NyhT6moLwVWX7ROnUc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Gongyi <zhaogongyi@bytedance.com>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 712/742] ext4: fix OOB memmove in ext4_xattr_set_entry
-Date: Fri,  4 Dec 2026 19:09:36 +0900
-Message-ID: <20261204100653.990398700@linuxfoundation.org>
+	syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com,
+	Shuai Liu <847807867@qq.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 713/742] xfrm: interface: drop non-IP packets before pskb_inet_may_pull()
+Date: Fri,  4 Dec 2026 19:09:37 +0900
+Message-ID: <20261204100654.017106348@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,92 +69,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+From: Shuai Liu <847807867@qq.com>
 
-commit e290c77088e6f829f7d1d88c915f2a2fb22241e6 upstream.
+commit e509726660dd06ce107437aecf7c106c9d3fc1e7 upstream.
 
-A corrupted filesystem can leave an inode marked as having inline data
-while the system.data xattr is missing. ext4_destroy_inline_data_nolock()
-then asks ext4_xattr_set_entry() to remove an entry even though
-ext4_xattr_ibody_find() left the search state at the insertion position.
+AF_XDP sockets bound to an xfrm interface submit skbs with
+skb->protocol unset (0) and skb->network_header still 0 from the
+__alloc_skb() zero-initialization; skb_reserve() only moves data
+NET_SKB_PAD bytes into the headroom.
 
-In the syzkaller reproducer, the old xattr value offset is smaller than
-min_offs. ext4_xattr_set_entry() then computes val - first_val for
-memmove(), the length wraps to a huge size_t, and memmove() can run out of
-the xattr buffer. This results in an out-of-bounds memmove and a kernel
-page fault.
+Since commit 86de3a1118a16 ("xfrm: interface: validate the IP header
+on xmit"), xfrmi_xmit() calls pskb_inet_may_pull() unconditionally.
+For such a skb, pskb_inet_may_pull_reason() selects nhlen = 0 for the
+unknown protocol and pskb_may_pull_reason() receives
+len = skb_network_offset(skb) = network_header - data = -64, which as
+unsigned int exceeds INT_MAX and trips the
+DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason():
 
-A crafted corrupted ext4 image can trigger this while inline data is being
-converted out of the inode. Treat the inconsistent inline/xattr state as
-filesystem corruption before updating the xattr entry.
-
-The issue was found by syzkaller and reproduced with the generated C
-reproducer. The crash signature is:
-
-  BUG: unable to handle page fault for address: ffff8880074cf000
-  RIP: 0010:memmove+0x28/0x1b0
+  WARNING: ./include/linux/skbuff.h:2856 at pskb_may_pull_reason [inline]
+  WARNING: ./include/linux/skbuff.h:3286 at pskb_network_may_pull_reason [inline]
+  WARNING: ./include/net/ip_tunnels.h:483 at pskb_inet_may_pull_reason [inline]
+  WARNING: ./include/net/ip_tunnels.h:488 at pskb_inet_may_pull [inline]
+  WARNING: ./include/net/ip_tunnels.h:488 at xfrmi_xmit+0x1844/0x1eb0
+    net/xfrm/xfrm_interface_core.c:534
+  RIP: 0010:pskb_may_pull_reason include/linux/skbuff.h:2856 [inline]
   Call Trace:
-   ext4_xattr_set_entry+0xe2f/0x1e90 fs/ext4/xattr.c:1761
-   ext4_xattr_ibody_set+0x3d6/0x5d0 fs/ext4/xattr.c:2268
-   ext4_destroy_inline_data_nolock+0x288/0x5b0 fs/ext4/inline.c:467
-   ext4_convert_inline_data_nolock+0x178/0xe80 fs/ext4/inline.c:1222
-   ext4_convert_inline_data+0x52a/0x610 fs/ext4/inline.c:2083
-   ext4_fallocate+0x1a0/0x3ba0 fs/ext4/extents.c:4752
+   __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:5164
+   __xsk_generic_xmit net/xdp/xsk.c:1288 [inline]
+   xsk_generic_xmit+0x27d8/0x47a0 net/xdp/xsk.c:1344
+   xsk_poll+0x326/0x670 net/xdp/xsk.c:1472
 
-Reject the missing system.data xattr before destroying inline data, and
-validate the old value offset before ext4_xattr_set_entry() reaches the
-memmove().
+The packet is dropped by the pull returning PKT_TOO_SMALL and hitting
+the default case afterwards anyway, so the only visible effect is the
+warning; reject unknown protocols before the pull to restore the
+pre-86de3a1118a16 behavior of dropping them silently via the switch
+default.
 
-The crash was reproduced on unpatched 7.3.0-rc3 and 6.6.122 kernels. With
-this fix applied to both versions, the same syzkaller C reproducer ran for
-120 seconds without triggering KASAN, Oops, a memmove fault, or panic.
-
-Fixes: 67cf5b09a46f ("ext4: add the basic function for inline data support")
-Cc: stable@vger.kernel.org # v3.8+
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
-Link: https://patch.msgid.link/20260918101249.43643-1-zhaogongyi@bytedance.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Reported-by: syzbot+d29af9ef5c96a3f5e96c@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=d29af9ef5c96a3f5e96c
+Fixes: 86de3a1118a16 ("xfrm: interface: validate the IP header on xmit")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shuai Liu <847807867@qq.com>
+Acked-by: Steffen Klassert <steffen.klassert@secunet.com>
+Link: https://patch.msgid.link/tencent_46F20906773869221623F9FA26275C133107@qq.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inline.c |    6 ++++++
- fs/ext4/xattr.c  |   12 ++++++++++++
- 2 files changed, 18 insertions(+)
+ net/xfrm/xfrm_interface_core.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -461,6 +461,12 @@ static int ext4_destroy_inline_data_nolo
- 	error = ext4_xattr_ibody_find(inode, &i, &is);
- 	if (error)
- 		goto out;
-+	if (is.s.not_found) {
-+		EXT4_ERROR_INODE(inode,
-+				 "corrupted inline data without system.data xattr");
-+		error = -EFSCORRUPTED;
-+		goto out;
-+	}
+--- a/net/xfrm/xfrm_interface_core.c
++++ b/net/xfrm/xfrm_interface_core.c
+@@ -531,6 +531,14 @@ static netdev_tx_t xfrmi_xmit(struct sk_
  
- 	BUFFER_TRACE(is.iloc.bh, "get_write_access");
- 	error = ext4_journal_get_write_access(handle, inode->i_sb, is.iloc.bh,
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -1712,6 +1712,18 @@ static int ext4_xattr_set_entry(struct e
- 		}
- 	}
+ 	memset(&fl, 0, sizeof(fl));
  
-+	if (!s->not_found && here->e_value_size && !here->e_value_inum) {
-+		size_t offs = le16_to_cpu(here->e_value_offs);
-+
-+		if (offs < min_offs) {
-+			EXT4_ERROR_INODE(inode,
-+					 "corrupted xattr: value offset %zu < min_offs %zu",
-+					 offs, min_offs);
-+			ret = -EFSCORRUPTED;
-+			goto out;
-+		}
++	switch (skb->protocol) {
++	case htons(ETH_P_IPV6):
++	case htons(ETH_P_IP):
++		break;
++	default:
++		goto tx_err;
 +	}
 +
- 	/*
- 	 * Getting access to old and new ea inodes is subject to failures.
- 	 * Finish that work before doing any modifications to the xattr data.
+ 	if (!pskb_inet_may_pull(skb))
+ 		goto tx_err;
+ 
 
 
