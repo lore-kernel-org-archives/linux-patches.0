@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382033;
-	b=1LlZpgIvW9/eOxRYhMXbytSbvS7t1TA/YgMVYyx+yfh98dGRxbRzSgFF4u6F/F/HtIy0
-	 s9pVf49jVJLBIxqi5yS3HvWKLoOs+Y0iL0CX4DnVT6MPvmX0PPLc13q1wSOB/0FoZGUne
-	 47vKHe9UERuVao4z7z+4/L7zULMowqCF/yc1bjK8n+75+qSTdLUIP4+W2x79Vq9KKfyCM
-	 b+uo6TcfY3BHhaw+fQ+UWEifAkjh77i4tNfPB1TdnlQX1CgXsrXXIRdKt/BjGzOsuI4h/
-	 d7M1yLO6a1FX42MAeONy6Ds5u3TOCyeyjhQh9oXtxQEdUhw81N/zkl8YwMz0B5Z8sqQ==
+	t=1796382036;
+	b=ddtAGkRfkXR0wUnzYaznLUg/ENaFpFmz4nj93zD12AhiwprXFboveLq8BwIJPVaIZcxS
+	 SwQ+haDPj8XDEg4dfUr2/Ta2R1r2dJryrOpSjJkERmrSOqlad5oQJCDoEQXKNUtEyzKEA
+	 EuaNwggN0mhubbtBPUClr063hzV2oIvy8jMDclDGBu5wKnytJ5XYI0k6F4jN9EvPzornl
+	 D4hM9DIvtNB9iXGQJxli/pW+NtNwqBDegeQMxAarOA6AFzM+xAhQlccb/xdjjPnL+fUtd
+	 EBsZClwnyjqysWnS3nJOyrcBs2nS9NMYL3lDHwdJgNM7qmdFnU3RiqA+DWtgBObs3ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382036;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FvtrC20dHszJ/4vfvqwQiN3hboz3Zg2vvlxAvAjpsVA=;
-	b=EWlncjZsUohUY9/00IV/o4nRJ33YEYQQ0Q+fKZYnq5a9eyeiro4SI9qMM1SxM3gPCZRy
-	 Sf1PDrbUWGICaIzH7Qt1QLMl7faPrkrgwrcVvGOLUDtJYoxCmyvJpR1WyCTm7sAn6K3TC
-	 +IzRtUknDP+WpNv8nKlGGWG1a7nlTpuVunxxWW1HPkThoRr369htRBHkRBCSiBsoCGBSG
-	 hCCURKNJBjCtQVRtVUFCqaM8Pm3cLBxzjEqoMLEHWc2XHVdZM1GDj/2BetkW7c8H86SUl
-	 tMFnVd+6iNoB2wq7Vd63xjseCi53gguue8HcYUsMgAwH/SvZ29qDcTw4brbCDTFhA8w==
+	bh=8zxiuaeIEklENrQ2MNTH/iDFPKzH4idjtXkBZl1uTyI=;
+	b=ugFEdvG6Oi4ITMWugsFmesGkeX5O8HVbAnf5yeWvT4L0aFLkYDndFAXQCjkB+EeUWe4E
+	 uYuxKHcn9m2ye0Ros9F4oJUktA7odqfLCCv8SR51mgkn6n+Rav2iOen/ErSLYuTjDXtpU
+	 b6ypHbyVhNTWRyGONhBIbq6O+CMgbdfcSVs3cw5dD56p9EzNtrkMjNclaTrowwZQKzl+Y
+	 yF8K0B9/LRPmDSPE1cYnZ2ToYs8j5B09Ht10/jQq35/PJhB4p4fY4mGbDHtIEuSux5GHs
+	 5Y/XrjwP8F9LRwtaOer618T89XqOYYYH+IJej5ghBqLJkjWcKGJ6ThhuYLu64oMOkMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fGdR0DVW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SVGriBc+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BC5606A330;
-	Fri,  4 Dec 2026 11:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E19F5606A322;
+	Fri,  4 Dec 2026 11:00:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fGdR0DVW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A211F00931;
-	Fri,  4 Dec 2026 11:00:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SVGriBc+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506DA1F0092C;
+	Fri,  4 Dec 2026 11:00:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382033;
-	bh=FvtrC20dHszJ/4vfvqwQiN3hboz3Zg2vvlxAvAjpsVA=;
+	s=korg; t=1796382035;
+	bh=8zxiuaeIEklENrQ2MNTH/iDFPKzH4idjtXkBZl1uTyI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fGdR0DVWMsUxClDv+E8zeMkpJOP96SDgXyiOxAXyqaJWE/5AiqhF7SKo9drJZlUEH
-	 qUv+FBJArSHpRX2hw6r3+0NgEksjgwoH18wxz5YqTiTgjIHIyWv5NDQoCBZxrXd5M1
-	 zuIS1cATxfW3WRCfBLyZ/AT+kZ7PaIt20PHC1m58=
+	b=SVGriBc+jT/7rxymLLBOsrNmJDAKvr8E3cc1SG4a5zREz+Vw8Tzy00AKIgIby0y4y
+	 +0wYerKt0zxB3VV1JTFnlVMHvAldq+xB7RAX8wLZ5e2dBPL7FCBmfSkCyqJWOHtf9g
+	 KyacHYgk0DiO+5RXh6FdTfFgklrO/2/bnejCIjPk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Uri Dar <udar@nvidia.com>,
-	Shay Drory <shayd@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Amelie Delaunay <amelie.delaunay@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 228/703] net/mlx5: E-Switch, skip vport change work for disabled vports
-Date: Fri,  4 Dec 2026 19:02:07 +0900
-Message-ID: <20261204100633.891596704@linuxfoundation.org>
+Subject: [PATCH 6.18 273/703] arm64: dts: st: add PSCI idle state to STM32MP23 CPU domains
+Date: Fri,  4 Dec 2026 19:02:52 +0900
+Message-ID: <20261204100635.042534324@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,41 +69,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Uri Dar <udar@nvidia.com>
+From: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-[ Upstream commit 890f23ba87a7ca1aba97c8320770a686e3b689fb ]
+[ Upstream commit 0818ec0de18627ff7d2306e5c2843a0358960874 ]
 
-A vport change work can still be pending when its vport is disabled.
-For an SF, the vport is then freed in FW and the work's query fails
-with syndrome 0x29d722. A disabled vport has nothing to sync, so skip
-the work.
+Define a PSCI CPU suspend state and reference it from both STM32MP23
+CPU power domains.
 
-Fixes: d970812b91d0 ("net/mlx5: E-switch, Add eswitch helpers for SF vport")
-Signed-off-by: Uri Dar <udar@nvidia.com>
-Reviewed-by: Shay Drory <shayd@nvidia.com>
-Reviewed-by: Mark Bloch <mbloch@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261118165155.1946097-1-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+In OSI mode, PSCI power domains are initialized as off. The idle-state
+allows the CPU power-domain governor to manage them, avoiding probe
+stalls for devices that depend on the cluster power domain, including
+SDMMC1.
+
+Fixes: e9b03ef21386 ("arm64: dts: st: introduce stm32mp23 SoCs family")
+Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
+Link: https://lore.kernel.org/all/20261030102907.1.I0ef2a7ac525ef18fa683368382d93e98cc36ee25@changeid/
+Link: https://lore.kernel.org/r/20261119184209.v2.1.If2b6b99285c1e60ca11b6e7fccf7d9b130ca20dd@changeid
+Signed-off-by: Alexandre Torgue <alexandre.torgue@foss.st.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/eswitch.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/arm64/boot/dts/st/stm32mp231.dtsi | 14 ++++++++++++++
+ arch/arm64/boot/dts/st/stm32mp233.dtsi |  1 +
+ 2 files changed, 15 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-index 19d203b049512..004c3c217cc52 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-@@ -758,7 +758,8 @@ static void esw_vport_change_handler(struct work_struct *work)
- 	struct mlx5_eswitch *esw = vport->dev->priv.eswitch;
+diff --git a/arch/arm64/boot/dts/st/stm32mp231.dtsi b/arch/arm64/boot/dts/st/stm32mp231.dtsi
+index 8a109e46af391..c887ad34d0ff8 100644
+--- a/arch/arm64/boot/dts/st/stm32mp231.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp231.dtsi
+@@ -24,6 +24,19 @@ cpu0: cpu@0 {
+ 			power-domains = <&cpu0_pd>;
+ 			power-domain-names = "psci";
+ 		};
++
++		idle-states {
++			entry-method = "psci";
++
++			cpu_sleep: cpu-sleep {
++				compatible = "arm,idle-state";
++				arm,psci-suspend-param = <0x00000002>;
++				local-timer-stop;
++				entry-latency-us = <150>;
++				exit-latency-us = <200>;
++				min-residency-us = <1000>;
++			};
++		};
+ 	};
  
- 	mutex_lock(&esw->state_lock);
--	esw_vport_change_handle_locked(vport);
-+	if (vport->enabled)
-+		esw_vport_change_handle_locked(vport);
- 	mutex_unlock(&esw->state_lock);
- }
+ 	arm-pmu {
+@@ -117,6 +130,7 @@ psci {
  
+ 		cpu0_pd: power-domain-cpu0 {
+ 			#power-domain-cells = <0>;
++			domain-idle-states = <&cpu_sleep>;
+ 			power-domains = <&cluster_pd>;
+ 		};
+ 
+diff --git a/arch/arm64/boot/dts/st/stm32mp233.dtsi b/arch/arm64/boot/dts/st/stm32mp233.dtsi
+index 78f4059fca5db..cebefd99906f6 100644
+--- a/arch/arm64/boot/dts/st/stm32mp233.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp233.dtsi
+@@ -26,6 +26,7 @@ arm-pmu {
+ 	psci {
+ 		cpu1_pd: power-domain-cpu1 {
+ 			#power-domain-cells = <0>;
++			domain-idle-states = <&cpu_sleep>;
+ 			power-domains = <&cluster_pd>;
+ 		};
+ 	};
 -- 
 2.53.0
 
