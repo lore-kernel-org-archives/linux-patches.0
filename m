@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389070;
-	b=KkR0ltvVoudrSDqV/zfhcsIfd64DOyo1ozrgK+gRB/LtT2iwKEJzxfWoEGIDVPYplqW2
-	 C34lITwM13ixFq6r2jUrAnzmXoh44b0M2GFnN9MN7UJY67LBFEdWFmSqlDjzO3tG3MptQ
-	 eiSgM13WOthOndIwIr0fv4ooGFBUY1m24o25Vb5DhOJ8Swn+A7dmkOwxV9vsNOI3LgCn9
-	 EymHsQshPbCMYl+Vn4e7sU0OWe3xcDOSh2AkvW9+N5fQYejoVwlUhFPnOtCugp2e/L4v0
-	 xy1KcluuDnhjOZiI0L9ffsxSRHd/tAHEoY8pzUvH+AinkmywlN+RTRRqPeeXD7zpqLw==
+	t=1796389073;
+	b=R57CvYPd/htGh/3C03GCadb2mycd19/0Mh6eUXsvcuMpnSxbQrzkU3gASbjYixsJDUr0
+	 OBtwWY9Nc+zvDoD2JzErzdlKSbpQXoE+hC6fJXZl31pen2b0Q8nuqMAi/6WLf6ET/ZOdB
+	 aZ1El65ozTLbIErtJfnLQrOg3GkQdC7uSH/2dnrF8biok0Zl3vfPR5rg08bbRnGisgyTg
+	 FJyI7xzLOCe1VT7zkgGqAQw+WqIwVcTHaxXn4cY0s/62peUysmFJmwk/c+Pfyj9+rokkf
+	 fFTReroP/ZQlL09OkSutI00qFOR7r8zH+dsEO8vV7ffRkrFr05U7PW/6UWJzL/tAbHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389073;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L9ll0ifPiCXJCFyOXE+OZ6zuNpAyoQbuTAJvgARaHkA=;
-	b=u/kdy2/roYMmlytwUHLqc3WvoydyTvjXag8ekzo5exmbfavSRtFCM8l1M7LqN+TlZ7n/
-	 FsjI/6aOhymIMVbeaoKgOADCboLk1ld/2jXYLZ/OIjOSO8IIBosMKbk79W54ExTENIIBl
-	 nnl39jkriKcKHiVhmI0s8gH1WkbVewd+xhyJ2chQGewsBYfgwXGv7zDodX8sleZkM2x2u
-	 sYFHhldKBr4jPwhtFgcZ6WLW0GyZVn1F8Uz0w3wzv0qtq1N0F72yvEXzzNaXmATWlgYk+
-	 eSXtrdSROsZMy94gRu0/0NcBa5TuGuwCn3P2IQBx0Gyz/wDKHGCkbdPAqDg7yE++H9Q==
+	bh=0QzFlDYmhT+njxY39nw/hiz6y5ZmuH2kJ1HYwVg4MkQ=;
+	b=KD52c706sjddrXshUr0FHKwE5E48rgITbaXUdhGJRO+G8Y5R/bB9BrhX+/lpH8CHXoYY
+	 upV5AE8w6FyqvLhG2AQviVB5wvrm9Y+VFGjNxVVjl3RNwkQKQjRQTa0hQILe44fr50ywX
+	 H59z7uEXx9iXWJfcHbPVImwnwNAkSnkB0a79nwYl+H22R9m9xyuAUX0mK5tIE2tB66i74
+	 1rNzByTo+D6GPHKfhpv4nlq9844L+790R6g1E6cxaZa4DGRcBR+an6uPkRcf2tyjzdQr8
+	 ojxQsQBtxvUS982aFYW0ZszFCOu1NGuxoOdtnUnkEpi8dlolXduwELeIn4I1uQ6qXxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZtXJaqpN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCXeuu5h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDB8606A32C;
-	Fri,  4 Dec 2026 12:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F14606A688;
+	Fri,  4 Dec 2026 12:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZtXJaqpN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733BE1F00A17;
-	Fri,  4 Dec 2026 12:57:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCXeuu5h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6A01F00935;
+	Fri,  4 Dec 2026 12:57:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389069;
-	bh=L9ll0ifPiCXJCFyOXE+OZ6zuNpAyoQbuTAJvgARaHkA=;
+	s=korg; t=1796389072;
+	bh=0QzFlDYmhT+njxY39nw/hiz6y5ZmuH2kJ1HYwVg4MkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZtXJaqpNIv3CQolxLGkR4DgIFvpyNdlK1Gu6htG5u6z9v2J483Q9BDg9wXEaqs3ja
-	 drCQfGcgsHorsBtZsDD6op7fKN67bYQHvA+HcPBU8O20X6T7D07gX5c+NFuetc6QbM
-	 AH4yBHnWXU4zI3GRME4DXFlJsKcw/b+N+lt/pCnQ=
+	b=zCXeuu5ht0nzKOdfD7Ilxnkeg+hOABVSJTVdCM8OtRoA5qiYdXqdP0y4o69UaVtRD
+	 tnqP9QpLjp+Fbn3L30Q8D+twxol2i6AxvVc5hVc2+iOg0B9iCUIreTfrcsidqDoW38
+	 yfH/EsrKKh6qwbi8KS5iySz8R0MUOgH8s4ejzQMg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Shengjiu Wang <shengjiu.wang@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0856/1059] ASoC: fsl_asrc: fix pair ownership on repeated or failed hw_params
-Date: Fri,  4 Dec 2026 19:06:27 +0900
-Message-ID: <20261204100706.200190933@linuxfoundation.org>
+Subject: [PATCH 6.1 0857/1059] ASoC: fsl_easrc: fix context ownership on repeated hw_params
+Date: Fri,  4 Dec 2026 19:06:28 +0900
+Message-ID: <20261204100706.225607613@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,85 +71,56 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-[ Upstream commit fbeac9352de6584bd5eb7c23d2f224339772c992 ]
+[ Upstream commit f50dfefe6d4dd8cf5e826353de21228b9f073e68 ]
 
-hw_params() can be called again without hw_free() in between, and
-hw_free() is also called after a failed hw_params().
+hw_params() can be called again without hw_free() in between.
+fsl_easrc_hw_params() then requests a second context while the stream
+still owns the first one, which is never released. After close, that
+easrc->pair[] entry points to freed memory and is dereferenced by
+fsl_easrc_runtime_resume() on the next open.
 
-fsl_asrc_request_pair() always takes a new pair, so a second hw_params()
-leaves the stream in two asrc->pair[] entries. Only one is released, and
-after close the other points to freed memory, which is dereferenced by
-fsl_asrc_isr() and fsl_asrc_m2m_suspend(). After a failed hw_params(),
-fsl_asrc_release_pair() releases a stale index that may belong to
-another running stream.
+The EASRC slots depend on the number of channels, so release the owned
+context before requesting a new one, and make
+fsl_easrc_release_context() ignore a context it does not own.
 
-Keep the owned pair and only update its channels when it is requested
-again, and ignore a pair the stream does not own on release.
-
-Fixes: 3117bb3109dc ("ASoC: fsl_asrc: Add ASRC ASoC CPU DAI and platform drivers")
+Fixes: 955ac624058f ("ASoC: fsl_easrc: Add EASRC ASoC CPU DAI drivers")
 Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261116093751.138455-3-stefan.ghetu@nxp.com
+Link: https://patch.msgid.link/20261116093751.138455-5-stefan.ghetu@nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_asrc.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ sound/soc/fsl/fsl_easrc.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/sound/soc/fsl/fsl_asrc.c b/sound/soc/fsl/fsl_asrc.c
-index 4a1229c29b2e2..c906c6c2e4d69 100644
---- a/sound/soc/fsl/fsl_asrc.c
-+++ b/sound/soc/fsl/fsl_asrc.c
-@@ -210,6 +210,8 @@ static void fsl_asrc_sel_proc(int inrate, int outrate,
-  * It assigns pair by the order of A->C->B because allocation of pair B,
-  * within range [ANCA, ANCA+ANCB-1], depends on the channels of pair A
-  * while pair A and pair C are comparatively independent.
-+ *
-+ * If @pair already owns a pair, it is kept and only its channels are updated.
-  */
- static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
- {
-@@ -221,6 +223,19 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
+diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
+index 4c3b462512461..afdf0a5e65a98 100644
+--- a/sound/soc/fsl/fsl_easrc.c
++++ b/sound/soc/fsl/fsl_easrc.c
+@@ -1353,6 +1353,10 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
  
- 	spin_lock_irqsave(&asrc->lock, lock_flags);
+ 	spin_lock_irqsave(&easrc->lock, lock_flags);
  
-+	if (asrc->pair[pair->index] == pair) {
-+		if (asrc->channel_avail + pair->channels < channels) {
-+			dev_err(dev, "can't afford required channels: %d\n", channels);
-+			return -EINVAL;
-+		}
++	/* Nothing to release if the context is not owned by @ctx */
++	if (easrc->pair[ctx->index] != ctx)
++		return;
 +
-+		asrc->channel_avail += pair->channels;
-+		asrc->channel_avail -= channels;
-+		pair->channels = channels;
-+
-+		return 0;
+ 	fsl_easrc_release_slot(easrc, ctx->index);
+ 
+ 	easrc->channel_avail += ctx->channels;
+@@ -1508,6 +1512,12 @@ static int fsl_easrc_hw_params(struct snd_pcm_substream *substream,
+ 	snd_pcm_format_t format = params_format(params);
+ 	int ret;
+ 
++	/* hw_params() may be called again without hw_free() in between */
++	if (ctx_priv->ctx_streams & BIT(substream->stream)) {
++		ctx_priv->ctx_streams &= ~BIT(substream->stream);
++		fsl_easrc_release_context(ctx);
 +	}
 +
- 	for (i = ASRC_PAIR_A; i < ASRC_PAIR_MAX_NUM; i++) {
- 		if (asrc->pair[i] != NULL)
- 			continue;
-@@ -254,6 +269,7 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
-  * @pair: pair to release
-  *
-  * It clears the resource from asrc and releases the occupied channels.
-+ * Nothing is done if @pair does not own a pair.
-  */
- static void fsl_asrc_release_pair(struct fsl_asrc_pair *pair)
- {
-@@ -261,6 +277,12 @@ static void fsl_asrc_release_pair(struct fsl_asrc_pair *pair)
- 	enum asrc_pair_index index = pair->index;
- 	unsigned long lock_flags;
- 
-+	/* Only the owner clears its entry, so it cannot change after this check */
-+	scoped_guard(spinlock_irqsave, &asrc->lock) {
-+		if (asrc->pair[index] != pair)
-+			return;
-+	}
-+
- 	/* Make sure the pair is disabled */
- 	regmap_update_bits(asrc->regmap, REG_ASRCTR,
- 			   ASRCTR_ASRCEi_MASK(index), 0);
+ 	ret = fsl_easrc_request_context(channels, ctx);
+ 	if (ret) {
+ 		dev_err(dev, "failed to request context\n");
 -- 
 2.53.0
 
