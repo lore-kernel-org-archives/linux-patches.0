@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381737;
-	b=uRgMC1Gz0JLoR0Z89CzG7mSvVjeeUTmOxAu9oW0C9in/fLuF+dJKmh1Cc9Pw8DL6VPmZ
-	 gdl9VZxTVg38bjJEV+/mIQsC+tFkpWq3J4/WdJYsFqjxJLmE0DlvlGEye7yXi2n3MX+on
-	 Lvv9HaMATj5jjvzsBjJUx2RlQs4T4KaX4n3HjgYiSaZSxWPkFvwcopYC5DqCUEO//2arv
-	 xHWtUeu6vbLLxH5NrZCnrIMjfsJrcPUUpq/WFGQ//HM3FlDB/DqUsRF5ARm2wSBygWbJ6
-	 BaZ+0SBqlTgKl+H8x29HVCtCgAO/yNkgQhi/nTy/3mGT1w9d6c5TGxgjYl2zeu/8f6w==
+	t=1796381740;
+	b=hV7zLjoXt/ei1OH20VZ/NzsQ77jsPXg5AT38dqb1fQ3CDRDfKKj4IdQME2/QRF8f3fZZ
+	 mWxPyGZqXIq4KXMlZlorGM7vo4aVuDKEKcBrSIfTpqAQi4cCVB78PQyN/1OBLfBAlX7Vc
+	 WGuwKaR7rBN9hO6O6vERe7pG+8y+ok6gprIJ+nJHF7zO7BedY0w7UeepaesfSkzWgEe/c
+	 8GaRP5YtAQtUoNaJbPsQ9nOY8ZlPdLX0b7sCWyZGTRlKeaKuvzXLFztNcEZurzxk8oCk4
+	 +mxIoPY5KJ+HewYQKmgPOuhLn041QSGxSQlHpzo0p00jm33PE+G04fSZ9Dt1wcYqEUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4lU83x/ejTjB9WATzS8vBKKzaFjMrzlWan4HYhxhkIE=;
-	b=CxbiMPbgEMdXVVmM1Hb52WYCjaavDKwimYRtzAnB0/XfX0QUM/AhgaECGpaP787TMGWE
-	 xfw5hihHQHPgWlT5SQN3clxLAIvFBY3k+LLD+0UARAeBpPZ5Yn3kgZaPdGkX+VCVmyuDR
-	 Tj8AtukXW+FleIVYNQcjn166SyR8ptKOljbkDFfQfwQnS6SVUORk5hehl3Mf3oWORg+hv
-	 +kxFMYEGbYRxbJk0eGCPM0yqTbzLYx3EvTsnWysxC+jVTxxZZn+tX9CmLFQvZc/fPka3G
-	 U+zBhDHTpWB3+wrVlISGrXoPzFXOg4EmVUKUJY/7tXK1RiMBUEGNScM47koi0/W+V/Q==
+	bh=wpERfHXr7zgdgsMTk1ojgFPV9COsv5mvSyrwT9NjFKI=;
+	b=TYmc9rBH/udOBpm1iwD60sSXkbR1m8ZSEzE4pkqMtEbaYDyhn+S3/GPvd5U/KS3lWSvJ
+	 cvSeeZnlMMFDp4MIZXbX7kMegyJlvOsfjzfqrBdQTusXnUI0xxz/pf16/sVn4PKpQK4uA
+	 mxAQUrnT4OZE4W5RWwEK3SslYXx73Mvctqjx0uLEYBbTXh/1gwDcgOM5DabPqJxLlU/Lj
+	 lIU8YODbc7Y1L6b4ETsabRgQU4Pthq5JbTmFQ3/weltUlAJmNGJknucUP+9ayQEZtq9k9
+	 iSuPzMDgdVmN9j5I/Vkjmtdf1aY2n617t/Dv+hAe+bnrh3VKIWiQMFp+sE/yFiMIHkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pdgp2roy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aY/sD74j";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD4E606A32D;
-	Fri,  4 Dec 2026 10:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDEE606A68B;
+	Fri,  4 Dec 2026 10:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pdgp2roy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591901F000C2;
-	Fri,  4 Dec 2026 10:55:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aY/sD74j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991971F00A0A;
+	Fri,  4 Dec 2026 10:55:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381737;
-	bh=4lU83x/ejTjB9WATzS8vBKKzaFjMrzlWan4HYhxhkIE=;
+	s=korg; t=1796381740;
+	bh=wpERfHXr7zgdgsMTk1ojgFPV9COsv5mvSyrwT9NjFKI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pdgp2royTffWuCUvajEJmxFcHcMUmYGekEvZIxIJsgSaHNvE13B04VvUB+dTstj4J
-	 C9b3RBKgF/aU6xL4V3jPvUgQ58tprCKdNwlVryESD0we83d7aL4A9GIXBnQRCYMUVd
-	 9cYjc2xJC+i4ZfsRizvRxv5KV3qSwMLeW5Au/12o=
+	b=aY/sD74jrffZ6FS+PsmAXEjVshaOfCvE4HBXHIenOIsWpGu7so4vbvPw8Gf7tzCHs
+	 O+UaijA417nTOdIXCN48HffXJuNPMyG8R+LYt0lQ86yuhaKCgrx/IBiMy/Eqoxazp6
+	 4q9f3X88RSLA8VeHtxW1XJvUgnX60EtqtjJspNNE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 153/703] Bluetooth: SMP: Check smp_data before using SMP_DEV()
-Date: Fri,  4 Dec 2026 19:00:52 +0900
-Message-ID: <20261204100631.971981130@linuxfoundation.org>
+Subject: [PATCH 6.18 154/703] Bluetooth: SMP: Dont create the BR/EDR channel while unregistered
+Date: Fri,  4 Dec 2026 19:00:53 +0900
+Message-ID: <20261204100631.998602546@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,46 +70,80 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit e8764a6946341e9ee809393386e7b815179c5f5f ]
+[ Upstream commit 8a119ba64f33dd9ab265d3b978f7811a80b7fe8a ]
 
-hdev->smp_data is NULL when the SMP channel could not be registered, so
-receiving a Pairing Request/Response with the OOB flag set would
-dereference NULL through SMP_DEV().
+smp_force_bredr() created a BR/EDR SMP channel even when the controller
+was powered off or not LE capable, leaving a stale channel that
+smp_register() later warns about and leaks. Only create it when SMP is
+registered and guard the removal; smp_register() creates it on power on
+if the flag is set. Since smp_unregister() runs with hdev->lock take it
+around smp_register() as well so they can't race with each other nor with
+smp_force_bredr().
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-9bc9da90-02a8-4a87-a603-87d0a4cf464c
-Fixes: 94f14e472812 ("Bluetooth: SMP: Fix trying to use non-existent local OOB data")
+Link: https://sashiko.dev/#/bug/linux-a921c99c-0b41-485c-91a4-1c6e54b45b0b
+Fixes: 300acfdec916 ("Bluetooth: Introduce force_bredr_smp debugfs option for testing")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/smp.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/bluetooth/hci_sync.c |  2 ++
+ net/bluetooth/smp.c      | 20 ++++++++++++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 3f75dbd63c279..b17b6b3a08d27 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -3823,7 +3823,9 @@ int hci_powered_update_sync(struct hci_dev *hdev)
+ 	 * registration is required so that LE SMP can clearly decide if
+ 	 * the public address or static address is used.
+ 	 */
++	hci_dev_lock(hdev);
+ 	smp_register(hdev);
++	hci_dev_unlock(hdev);
+ 
+ 	err = hci_write_ssp_mode_sync(hdev, 0x01);
+ 	if (err)
 diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index b16bfd85a17ae..a6b4593c43fbe 100644
+index a6b4593c43fbe..5cb4c1e5f6761 100644
 --- a/net/bluetooth/smp.c
 +++ b/net/bluetooth/smp.c
-@@ -1783,7 +1783,8 @@ static u8 smp_cmd_pairing_req(struct l2cap_conn *conn, struct sk_buff *skb)
- 	 * successfully received our local OOB data - therefore set the
- 	 * flag to indicate that local OOB is in use.
- 	 */
--	if (req->oob_flag == SMP_OOB_PRESENT && SMP_DEV(hdev)->local_oob)
-+	if (req->oob_flag == SMP_OOB_PRESENT && hdev->smp_data &&
-+	    SMP_DEV(hdev)->local_oob)
- 		set_bit(SMP_FLAG_LOCAL_OOB, &smp->flags);
+@@ -3394,20 +3394,28 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP))
+ 		return -EALREADY;
  
- 	/* SMP over BR/EDR requires special treatment */
-@@ -1969,7 +1970,8 @@ static u8 smp_cmd_pairing_rsp(struct l2cap_conn *conn, struct sk_buff *skb)
- 	 * successfully received our local OOB data - therefore set the
- 	 * flag to indicate that local OOB is in use.
- 	 */
--	if (rsp->oob_flag == SMP_OOB_PRESENT && SMP_DEV(hdev)->local_oob)
-+	if (rsp->oob_flag == SMP_OOB_PRESENT && hdev->smp_data &&
-+	    SMP_DEV(hdev)->local_oob)
- 		set_bit(SMP_FLAG_LOCAL_OOB, &smp->flags);
++	/* The channels are only registered while the controller is powered
++	 * and LE capable. Otherwise just record the flag, smp_register() will
++	 * create the BR/EDR channel on the next power on.
++	 */
+ 	if (enable) {
+ 		struct l2cap_chan *chan;
  
- 	smp->prsp[0] = SMP_CMD_PAIRING_RSP;
+-		chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
+-		if (IS_ERR(chan))
+-			return PTR_ERR(chan);
++		if (hdev->smp_data && !hdev->smp_bredr_data) {
++			chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
++			if (IS_ERR(chan))
++				return PTR_ERR(chan);
+ 
+-		hdev->smp_bredr_data = chan;
++			hdev->smp_bredr_data = chan;
++		}
+ 	} else {
+ 		struct l2cap_chan *chan;
+ 
+ 		chan = hdev->smp_bredr_data;
+-		hdev->smp_bredr_data = NULL;
+-		smp_del_chan(chan);
++		if (chan) {
++			hdev->smp_bredr_data = NULL;
++			smp_del_chan(chan);
++		}
+ 	}
+ 
+ 	hci_dev_change_flag(hdev, HCI_FORCE_BREDR_SMP);
 -- 
 2.53.0
 
