@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380262;
-	b=igzoRzWSv0wFf1/NyUzX5UQv3Yn1n3W+jctliIevk5UkeVx2xjyQDElBE+PdJhXZ7c6u
-	 g/l3iAaZrA8chYoMHWXVAHoppfdMoR7uozS5OK8eBO2nv2QswdyWJO4MJ0Rbv40lYZqk8
-	 slv6l8Ut5c7O7cBGtlhQcRVr8PdAEhvWe6WFGZXT46NU/lxRfHEBDqM/0Kg0hlDu2baUz
-	 ymrea2j1w9lL8EfM08W3SDMWRflNCIle3dOWnPMgS1AKsJmRGmOpimLJYWemnu7DRvdSq
-	 o5S+DG9i20zdCV3I7MnLqRvnAJdDAl9ocXkAOf2avpIsW43UKbm33eQr0Hl+WCSqIVg==
+	t=1796380264;
+	b=oQ4CLc7VwDvrrhcVXol7qDMmivJbXGorRzcWYC/vXPnESFBhsy6WmtR8vZjPJR1Q7PiG
+	 em3/hXuhauVc+PkhL35XPFcGzf7bY8NBbLVKjWyi9B3fYwlUGZ92FVdZr4b5V6Ypbkt5f
+	 0hHelg8sHO84dUUA6dcddpw4H9SR3bdzcuq+xLyC0+wAX9KglGSKnNmhn6dJ6usT/Jubj
+	 4PJJ4GvQRxq6tkVdPc2MZV39h5gKz3qBNfmDuKXI53/HNf5Z7UFkT/+au7BAEVLA5gSO4
+	 g8/aCkWVhvLkh74dOIynhYoh7N3/Y3lYacBkipgrLah2dj7wTCRHrt6aoZCZnG22TaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gcRe69QJ3XsqScXRs5RD3LugrLUq3ZdKTtenQLG+X4k=;
-	b=gElRKba0u3uWEbtiSmVFYyxG38CH925eUC66d+GkJGS3iSWEycB+iQUJsvFnxCmVeowo
-	 c4FcXsci1luyd+ZcfwtQA97snLokCX3C0JuWXtTF1JE8oZAr9BspjsOtP5xn1DMi0vkHF
-	 M175LIa7sE6P/dDDrZPAr6k36E3Is9L1PYxhFxVYicBtWayUI3a8s/Jx3V6Kiwo9wCgaX
-	 50MwAP2uZE5WLIA6UsYUqvXqSViUCC0GeJPFzLbVbdsZAPucCpC4+9ASsGsBmCm2eLelJ
-	 5T/0XzhusBh706OIAfk874CotnFxZBJsUSA4eykeuzKFnRswAIdG/6Y+wcMY3NpvxCQ==
+	bh=mwn4r5ZZph+lJGF/s0F3C5uFwORAergz/ftQIStrowI=;
+	b=k0dKiAC+FnSZlBp+JfvX0UTUdC7VlkLedZtvNIvo3ympoAUdN4jE3R+x4BjOkvRjzict
+	 SPK2O5T3/EBcCCIimXBVYmckWE4GxTZB35FShxKNKHhHYcyNs8tgcDUNd1Wkecyjt7GZk
+	 0+BowKvQoErFv+rYaFY3ZudFkpxHw25W8rnih2V9CdRprubRJjNevpEJEzmrAAVS0Ofef
+	 O9dKpXYN83knzUkYfETmuPhlyL7iFtHvNW3cdb7RwoBkVbbBGyRjJOKy/1O9at8KilnGa
+	 vmstG221u7wSM4LbiB19fda8Vn0a1rM516muQgogyNVstZVKkcaa+mbH9JLAWNG3bJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m7ZtfD3f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2pxuyCnz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F441606A322;
-	Fri,  4 Dec 2026 10:31:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C841606A32C;
+	Fri,  4 Dec 2026 10:31:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m7ZtfD3f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4981F000CE;
-	Fri,  4 Dec 2026 10:31:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2pxuyCnz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 975B41F000C2;
+	Fri,  4 Dec 2026 10:31:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380261;
-	bh=gcRe69QJ3XsqScXRs5RD3LugrLUq3ZdKTtenQLG+X4k=;
+	s=korg; t=1796380264;
+	bh=mwn4r5ZZph+lJGF/s0F3C5uFwORAergz/ftQIStrowI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m7ZtfD3fRW/X6oLTjGztNLizyHxKZuDCe39mq1UQ4qX6C65phYW8EBa0RBX/Y8hHQ
-	 twx3zX3CkkgxZQhj8X+inavZK24eTGGXGJFL3NdjPve2647am+DTpDAgJci8Mw/N+x
-	 ZcKO+Zf3rEW3CxjqDTHQmAMiPiMXdEhNWNzm0Ks8=
+	b=2pxuyCnzjFzKq2gg5bqiLG5sDh7x2RKVtCYkdRQ1D8OWvdIvEiToHAYUEbFJf9CTD
+	 U9n1zlUtMayOjC6xaJciUtPtLekwZzl8lw+Z7FZtmwlsaChOGKYl/4jOaTvP+3ZleE
+	 GB5IRIeM2HZicVWHUByKkT2wZncz8508yoU6qiwE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Zhu Jun <zhujun2@cmss.chinamobile.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 197/742] tools: gpio: Preserve device listing errors in lsgpio
-Date: Fri,  4 Dec 2026 19:01:01 +0900
-Message-ID: <20261204100640.322865670@linuxfoundation.org>
+Subject: [PATCH 7.3 198/742] tools: gpio: Return success after monitoring requested events
+Date: Fri,  4 Dec 2026 19:01:02 +0900
+Message-ID: <20261204100640.348377379@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,45 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhu Jun <zhujun2@cmss.chinamobile.com>
 
-[ Upstream commit 809117fc28453aafa7164ad45ea853f900974d08 ]
+[ Upstream commit 1eaf27d99938dd30ea7855174b65e37a2503a349 ]
 
-When no chip is selected, lsgpio breaks out of the directory scan on a
-list_device() failure, then unconditionally resets ret to zero. A chip
-that cannot be opened or queried is therefore reported as success.
+After reading the requested number of events, monitor_device() returns
+the positive byte count left in ret by read(). main() passes this value
+through as the exit status, so a successful invocation with -c reports
+failure.
 
-Initialize ret to zero before scanning instead, so an empty scan still
-succeeds and errors from list_device() reach the caller.
+Clear ret when the event limit is reached, keeping read failures on their
+existing error paths.
 
-Fixes: 6d591c46bce0 ("tools/gpio: create GPIO tools")
+Fixes: 97f69747d8b1 ("tools/gpio: add the gpio-event-mon tool")
 Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261120062053.98356-1-zhujun2@cmss.chinamobile.com
+Link: https://patch.msgid.link/20261120062107.98391-1-zhujun2@cmss.chinamobile.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/gpio/lsgpio.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ tools/gpio/gpio-event-mon.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/gpio/lsgpio.c b/tools/gpio/lsgpio.c
-index 52a0be45410c9..de2eccc134796 100644
---- a/tools/gpio/lsgpio.c
-+++ b/tools/gpio/lsgpio.c
-@@ -205,7 +205,7 @@ int main(int argc, char **argv)
- 			goto error_out;
- 		}
+diff --git a/tools/gpio/gpio-event-mon.c b/tools/gpio/gpio-event-mon.c
+index b70813b0bf8ef..af223e254bc98 100644
+--- a/tools/gpio/gpio-event-mon.c
++++ b/tools/gpio/gpio-event-mon.c
+@@ -124,8 +124,10 @@ int monitor_device(const char *device_name,
+ 		fprintf(stdout, "\n");
  
--		ret = -ENOENT;
-+		ret = 0;
- 		while (ent = readdir(dp), ent) {
- 			if (check_prefix(ent->d_name, "gpiochip")) {
- 				ret = list_device(ent->d_name);
-@@ -214,7 +214,6 @@ int main(int argc, char **argv)
- 			}
- 		}
+ 		i++;
+-		if (i == loops)
++		if (i == loops) {
++			ret = 0;
+ 			break;
++		}
+ 	}
  
--		ret = 0;
- 		if (closedir(dp) == -1) {
- 			perror("scanning devices: Failed to close directory");
- 			ret = -errno;
+ exit_line_close:
 -- 
 2.53.0
 
