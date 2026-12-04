@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380207;
-	b=aweolxu83Ay8rkUbWNYqq6AK84wiFxEO3ooz1tVdF9ZMbQZG12Ccc5VXOoYj52KLtVa3
-	 wWxgGCAClJcgj6rg29d4o4srpLg/Sqe+AjdYJdUypQo3/3L1CmbSC4vupEfRTCNkaj98F
-	 dT9ytuORbkY64CJbcYV4mhvwPzPCF7ykWHQPcCZrxHb5NO5CPzNV4V8mygrKK5HIZpo26
-	 8Ts/K2iua8XXd/v7RKH8ZxAbqRSMCjctulQHLYGcBiPsW15mz4yOIwhnMTtzQ6PNR1SDf
-	 ANIP3ZF8VxFouJxFphK6XAAAEezTMs54XLv4lFnsNbUNQi2CFPupQSipeo0M6B/dH5w==
+	t=1796380209;
+	b=enQ2saydGuK4VVmArCFQ5vLV1ozcfUwDHO6AzgbsChVfWvBs7F+UaY3eH0f0FAtRBCEW
+	 H1MM/JofKn+UL6TaUcq1tT8DvMJf1X4Jp5nPTSiHod5cCTFPo2W0r8adEs+LPF6UKeAEQ
+	 gCVJT42UnNuiOdBNiZapXEXdnbCm/wIYxSkOtLGuunSN0Y6D8rAlTHj/4VL8iWNeFUE5w
+	 FuTAn8kpePxyqU2cRpB0XXs7IewxPoEibgklnVaQDzQrAIF7xaskgNG+w6qoryzhZoYOg
+	 R44MrUMT00gzWVzZXho7I/IbQVHbcrYQM6gcENh355pmLlIAqHCpCnzTYb9rBtwO6tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380209;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lhak1juorpta+fvLRzFSclfJwzkcuvd8s5yqX3+Z/Ow=;
-	b=gj0qTLJeLjONfsknFlMzhHt4xeiM2ZEBLkL30VnQxlUNx1Ad/D7un1cVrGu1CEXakalI
-	 5gmqh5OVRWkCGKIFYJSS/edgeON/rMqfg8KRAGTZYKDpZK609v8ZjU37uA0n1HL+GQ/AO
-	 MGuIisnP2HiliGzD4OZzCIkjsUULDCPTQGgqWwg9zYR1wfzz5DXfOwP1DLmRdnNJsiDWj
-	 i5F/uYe0vNMTYsZgfX9WM604wZW/tlXD06qaHEaZonVIWdynuUPYkVLWIEHrsjg4S9W2f
-	 AoL5X4gITqEdKm6X+OFeOaCqUKU0uymFYgMRXY+fdpyV3+twT8VAUtoEbTUuUPRwfng==
+	bh=A5pHFOH7lkm4Rp83PngQQ3nv/sg+jj96NmIH99pJPVc=;
+	b=TbdtLLecAY818KQh8Meg4/wMSZElfIPWb1fhO9deTtgpNHUvPgnmYlw/08xkobmB5xLl
+	 ycI2a+nhEoZdWFnC5TRHxhOEzZKa8NCePYQ1CB/zegyur81HoRa/4Vpdl/77lWITVlUrt
+	 /YhT055vkIjroX3ht0wLk3ug7NMtpSzMSn9wiOXLvjk380VlCJ6YP2bKQbq0Xvs/ugm12
+	 GEfUgRV5ZP1S198Qf2ra04hxFHNT5BZXAxJ1vJLBCALGrIR/sHEQKyws0is5HRRI3cFo9
+	 fazo1UA6QU+9p94BdXPRT7kdo8n6qusB4gNJUwfnanfzH1EK59KF4cm28PDu7vYhLCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bn1jdLAW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PEsnQ3gJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6B1606A32D;
-	Fri,  4 Dec 2026 10:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B78606A32D;
+	Fri,  4 Dec 2026 10:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bn1jdLAW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 020D91F000CE;
-	Fri,  4 Dec 2026 10:30:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PEsnQ3gJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360371F000CE;
+	Fri,  4 Dec 2026 10:30:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380207;
-	bh=Lhak1juorpta+fvLRzFSclfJwzkcuvd8s5yqX3+Z/Ow=;
+	s=korg; t=1796380209;
+	bh=A5pHFOH7lkm4Rp83PngQQ3nv/sg+jj96NmIH99pJPVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bn1jdLAWPjssDMbFe/hl3QRwNuzjBdvTiW5H9/eSPGwQ7v94nB9G3BUJ9KZfa4653
-	 PB0PR2aelcaVUOg5VXoEKL6v5QCYjDZrC7l0Hqd23T/73Zhn024ydT5VSBd029FYK1
-	 ClnXUa6kHKZXqTX8wpEovJxqYl9+ywnORPtNzYO8=
+	b=PEsnQ3gJx094TyXvyYwGgqeGJcNQ1MD36yynzhy8g8dGwM8tqLAGV49MvMqwxmMYK
+	 8325pJHjxJlRAEniPU/GQjniT48v6HIVQiSOue7NcFfRk+E6Hnwk9JKK/Mbyd09VsM
+	 BTN7zG2hOBbt6HW6uW1LLiEpOOvYJd0gmnw6V2yg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Duyck <alexanderduyck@fb.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Paul Moore <paul@paul-moore.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 136/742] fbnic: Cover all of the HW stats with the stats lock
-Date: Fri,  4 Dec 2026 19:00:00 +0900
-Message-ID: <20261204100638.740070870@linuxfoundation.org>
+Subject: [PATCH 7.3 172/742] ipv6, calipso: fix data-race in calipso_cache_add() bucketsize check
+Date: Fri,  4 Dec 2026 19:00:36 +0900
+Message-ID: <20261204100639.664287147@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,168 +69,121 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexander Duyck <alexanderduyck@fb.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 52a64e64230e03b45c13c615d7cdf0aeea39b210 ]
+[ Upstream commit 18a7abf1a0b168ea6a50f08562de2f286d6f5a86 ]
 
-The hw_stats lock covers the PHY, TMI, TTI, RPC, RXB, queue and PCIe
-stats, but the MAC stats are left to RTNL: the fbnic_reset_hw_stats
-function resets them outside the lock and asserts RTNL, on the grounds
-that the ethtool API is their only other user and holds RTNL. That is no
-longer the case. ethtool only takes RTNL on the Netlink path for the
-operations a driver lists in op_needs_rtnl, and fbnic lists only the
-pause getter among the stats ones, so the eth-mac, eth-ctrl and rmon
-getters update the MAC stats with only the netdev instance lock held,
-racing each other and the reset.
+Issue found by sashiko when reviewing my data-races patch [1]. This is
+not a plain READ_ONCE() annotation like the rest of that series but a
+real fix, so it is sent separately.
 
-Take the stats lock around the MAC stats updates in those getters and in
-the reset, and drop the RTNL assertion. Take it in the pause getter as
-well: it still runs under RTNL, but that no longer serializes it against
-the reset once the reset does not rely on RTNL. The PCIe stats debugfs
-read never needed RTNL, as the fbnic_get_hw_stats function updates those
-stats under the stats lock, so drop it there too. The values are printed
-from their 64-bit fields without the lock, as the counters keep changing
-during the read anyway.
+calipso_cache_add() reads calipso_cache_bucketsize twice: the "<= 0"
+guard on entry, then the "size < bucketsize" test after taking the
+bucket lock. A writer can flip it to 0 in between:
 
-The issue was found by code review.
+  CPU0                                    CPU1
+  calipso_cache_add()
+    calipso_cache_bucketsize == 10 (> 0)
+                                          proc_dointvec()
+                                            calipso_cache_bucketsize = 0
+    spin_lock_bh(&bucket.lock)
+    size(0) < calipso_cache_bucketsize(0) -> false
+    -> else branch, but the bucket is empty
 
-Fixes: 45079e00133e ("net: ethtool: optionally skip rtnl_lock on Netlink path for GET ops")
-Signed-off-by: Alexander Duyck <alexanderduyck@fb.com>
-Link: https://patch.msgid.link/179460250360.8819.2203630667210523871.stgit@ahduyck-xeon-server.home.arpa
+On an empty bucket the else branch takes list.prev (the list head
+itself), list_del()s it and then list_add()s through the now poisoned
+head:
+
+ Oops: general protection fault, probably for non-canonical address
+ 0xdead000000000108
+ RIP: 0010:calipso_cache_add+0x2f0/0x380
+ Call Trace:
+  <IRQ>
+  calipso_cache_add+0x4c/0x70
+  netlbl_cache_add+0x4a/0xa0
+  selinux_netlbl_skbuff_getsid+0x1ac/0x280
+  selinux_skb_peerlbl_sid+0x7d/0x100
+  selinux_socket_sock_rcv_skb+0x2d3/0x460
+  security_sock_rcv_skb+0x86/0x150
+  sk_filter_trim_cap+0x56/0x730
+  sock_queue_rcv_skb_reason+0x1e/0x80
+  rawv6_rcv+0x679/0xb20
+  raw6_local_deliver+0x1f0/0x5b0
+  ip6_protocol_deliver_rcu+0x215/0x9a0
+  ip6_input_finish+0xb0/0x1b0
+  ip6_input+0xa8/0x250
+  ipv6_rcv+0x14b/0x1c0
+  __netif_receive_skb_one_core+0x8f/0xe0
+  __netif_receive_skb+0x23/0xb0
+  process_backlog+0x27a/0x950
+  __napi_poll.constprop.0+0x61/0x2c0
+  net_rx_action+0x372/0x800
+  handle_softirqs+0x109/0x570
+  __do_softirq+0x10/0x18
+  do_softirq.part.0+0x47/0xd0
+  </IRQ>
+  <TASK>
+  __local_bh_enable_ip+0xf0/0x120
+  __dev_queue_xmit+0x578/0x23f0
+  neigh_resolve_output+0x278/0x3c0
+  ip6_finish_output2+0x4b1/0xcb0
+  ip6_finish_output+0x2b6/0x6b0
+  ip6_output+0x122/0x400
+  ip6_local_out+0x61/0xb0
+  ip6_send_skb+0xa0/0x260
+  ip6_push_pending_frames+0x2b/0x40
+  rawv6_sendmsg+0x1b7a/0x2750
+  inet_sendmsg+0xa1/0xb0
+  __sys_sendto+0x2fe/0x350
+  __x64_sys_sendto+0x7f/0xb0
+  do_syscall_64+0xe1/0x450
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+Snapshot the sysctl into a local once and use it for both tests, like
+cipso_v4_cache_add() has since commit dd44f04b9214 ("cipso: Fix
+data-races around sysctl.").
+
+[1] https://lore.kernel.org/netdev/179428999963.994134.16904544500890053668@kernel.org/
+
+Fixes: 4fee5242bf41 ("calipso: Add a label cache.")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Acked-by: Paul Moore <paul@paul-moore.com>
+Link: https://patch.msgid.link/20261115144508.71543-1-jiayuan.chen@linux.dev
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c  |  3 ---
- drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c  |  8 ++++++++
- drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c | 13 +------------
- 3 files changed, 9 insertions(+), 15 deletions(-)
+ net/ipv6/calipso.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c b/drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c
-index 6edfa0aa69f11..0ad6707777941 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c
-@@ -3,7 +3,6 @@
- 
- #include <linux/debugfs.h>
- #include <linux/pci.h>
--#include <linux/rtnetlink.h>
- #include <linux/seq_file.h>
- 
- #include "fbnic.h"
-@@ -606,7 +605,6 @@ static int fbnic_dbg_pcie_stats_show(struct seq_file *s, void *v)
+diff --git a/net/ipv6/calipso.c b/net/ipv6/calipso.c
+index 4cd0ae9313b32..d7838451db095 100644
+--- a/net/ipv6/calipso.c
++++ b/net/ipv6/calipso.c
+@@ -263,13 +263,14 @@ static int calipso_cache_check(const unsigned char *key,
+ static int calipso_cache_add(const unsigned char *calipso_ptr,
+ 			     const struct netlbl_lsm_secattr *secattr)
  {
- 	struct fbnic_dev *fbd = s->private;
++	int bkt_size = READ_ONCE(calipso_cache_bucketsize);
+ 	int ret_val = -EPERM;
+ 	u32 bkt;
+ 	struct calipso_map_cache_entry *entry = NULL;
+ 	struct calipso_map_cache_entry *old_entry = NULL;
+ 	u32 calipso_ptr_len;
  
--	rtnl_lock();
- 	fbnic_get_hw_stats(fbd);
+-	if (!calipso_cache_enabled || calipso_cache_bucketsize <= 0)
++	if (!calipso_cache_enabled || bkt_size <= 0)
+ 		return 0;
  
- 	seq_printf(s, "ob_rd_tlp: %llu\n", fbd->hw_stats.pcie.ob_rd_tlp.value);
-@@ -625,7 +623,6 @@ static int fbnic_dbg_pcie_stats_show(struct seq_file *s, void *v)
- 		   fbd->hw_stats.pcie.ob_rd_no_cpl_cred.value);
- 	seq_printf(s, "ob_rd_no_np_cred: %llu\n",
- 		   fbd->hw_stats.pcie.ob_rd_no_np_cred.value);
--	rtnl_unlock();
+ 	calipso_ptr_len = calipso_ptr[1];
+@@ -289,7 +290,7 @@ static int calipso_cache_add(const unsigned char *calipso_ptr,
  
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-index 76e9a545bb165..cb4258bd20538 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-@@ -1855,12 +1855,14 @@ fbnic_get_pause_stats(struct net_device *netdev,
- 
- 	mac_stats = &fbd->hw_stats.mac;
- 
-+	spin_lock(&fbd->hw_stats.lock);
- 	fbd->mac->get_pause_stats(fbd, false, &mac_stats->pause);
- 
- 	pause_stats->tx_pause_frames = mac_stats->pause.tx_pause_frames.value;
- 	pause_stats->rx_pause_frames = mac_stats->pause.rx_pause_frames.value;
- 	tx_ps_events = mac_stats->pause.tx_pause_storm_events.value;
- 	pause_stats->tx_pause_storm_events = tx_ps_events;
-+	spin_unlock(&fbd->hw_stats.lock);
- }
- 
- static void
-@@ -1916,6 +1918,7 @@ fbnic_get_eth_mac_stats(struct net_device *netdev,
- 	mac_stats = &fbd->hw_stats.mac;
- 	mac = fbd->mac;
- 
-+	spin_lock(&fbd->hw_stats.lock);
- 	mac->get_eth_mac_stats(fbd, false, &mac_stats->eth_mac);
- 
- 	fbnic_set_counter(&eth_mac_stats->FramesTransmittedOK,
-@@ -1944,6 +1947,7 @@ fbnic_get_eth_mac_stats(struct net_device *netdev,
- 			  &mac_stats->eth_mac.BroadcastFramesReceivedOK);
- 	fbnic_set_counter(&eth_mac_stats->FrameTooLongErrors,
- 			  &mac_stats->eth_mac.FrameTooLongErrors);
-+	spin_unlock(&fbd->hw_stats.lock);
- }
- 
- static void
-@@ -1956,12 +1960,14 @@ fbnic_get_eth_ctrl_stats(struct net_device *netdev,
- 
- 	mac_stats = &fbd->hw_stats.mac;
- 
-+	spin_lock(&fbd->hw_stats.lock);
- 	fbd->mac->get_eth_ctrl_stats(fbd, false, &mac_stats->eth_ctrl);
- 
- 	eth_ctrl_stats->MACControlFramesReceived =
- 		mac_stats->eth_ctrl.MACControlFramesReceived.value;
- 	eth_ctrl_stats->MACControlFramesTransmitted =
- 		mac_stats->eth_ctrl.MACControlFramesTransmitted.value;
-+	spin_unlock(&fbd->hw_stats.lock);
- }
- 
- static const struct ethtool_rmon_hist_range fbnic_rmon_ranges[] = {
-@@ -1991,6 +1997,7 @@ fbnic_get_rmon_stats(struct net_device *netdev,
- 
- 	mac_stats = &fbd->hw_stats.mac;
- 
-+	spin_lock(&fbd->hw_stats.lock);
- 	fbd->mac->get_rmon_stats(fbd, false, &mac_stats->rmon);
- 
- 	rmon_stats->undersize_pkts =
-@@ -2006,6 +2013,7 @@ fbnic_get_rmon_stats(struct net_device *netdev,
- 		rmon_stats->hist[i] = mac_stats->rmon.hist[i].value;
- 		rmon_stats->hist_tx[i] = mac_stats->rmon.hist_tx[i].value;
- 	}
-+	spin_unlock(&fbd->hw_stats.lock);
- 
- 	*ranges = fbnic_rmon_ranges;
- }
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
-index 8b9b2076beecd..c3b9e8fae396f 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
-@@ -1,8 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /* Copyright (c) Meta Platforms, Inc. and affiliates. */
- 
--#include <linux/rtnetlink.h>
--
- #include "fbnic.h"
- 
- static void fbnic_hw_stat_rst32(struct fbnic_dev *fbd, u32 reg,
-@@ -551,17 +549,8 @@ void fbnic_reset_hw_stats(struct fbnic_dev *fbd)
- 	fbnic_reset_rxb_stats(fbd, &fbd->hw_stats.rxb);
- 	fbnic_reset_hw_rxq_stats(fbd, fbd->hw_stats.hw_q);
- 	fbnic_reset_pcie_stats_asic(fbd, &fbd->hw_stats.pcie);
--	spin_unlock(&fbd->hw_stats.lock);
--
--	/* Once registered, the only other access to MAC stats is via the
--	 * ethtool API which is protected by the rtnl_lock. The call to
--	 * fbnic_reset_hw_stats() during PCI recovery is also protected
--	 * by the rtnl_lock hence, we don't need the spinlock to access
--	 * the MAC stats.
--	 */
--	if (fbd->netdev)
--		ASSERT_RTNL();
- 	fbnic_reset_hw_mac_stats(fbd, &fbd->hw_stats.mac);
-+	spin_unlock(&fbd->hw_stats.lock);
- }
- 
- void fbnic_init_hw_stats(struct fbnic_dev *fbd)
+ 	bkt = entry->hash & (CALIPSO_CACHE_BUCKETS - 1);
+ 	spin_lock_bh(&calipso_cache[bkt].lock);
+-	if (calipso_cache[bkt].size < calipso_cache_bucketsize) {
++	if (calipso_cache[bkt].size < bkt_size) {
+ 		list_add(&entry->list, &calipso_cache[bkt].list);
+ 		calipso_cache[bkt].size += 1;
+ 	} else {
 -- 
 2.53.0
 
