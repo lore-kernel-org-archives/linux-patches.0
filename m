@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384461;
-	b=5K/w2i/HZoGTlaoP69w4SciJyHg6JZD3NCYYVCO2NY6lpoc4TUR3jzTTCk8nCN+cy8yG
-	 0DLx5FehZ7FPJ8DSQ90ptvJFSNazin9GMxUYQERdTyhayHKTiHBat5Ei+bKQxrYExq/fn
-	 pk5D04DQn6Xq+FCWPvrVbjrxnHwvZOcTP3Do3Df3kcjJkdJzbcQHhH4D2zktsO15kbI6d
-	 o4YVW0dO+ABdE61vO7NzMhryJ8svro0RW8119afa/ZS7/hTWYWYHRMbMAqYXMCiBM/9aB
-	 BGHAFIDcLJqyLFmgnLPSF7qYnegs6Xv3erkkd3stlBo6jtqz5otx8dHRnrGeFHVVXKQ==
+	t=1796384463;
+	b=kfTxgsFaZO4MZJQEbltkvcAYOlmHjgwo/QySD4q0OjOeAwWQcHNOZGbo5JtAJZGOaNxm
+	 4HJLX2XZjLdngyH8/EC364oKCTNk7aKJbid6MkzMVZfUrD4UXSWOiyKZtpMmHmPiVvP/1
+	 GGmg/dw30n7Cl1oui2PFOnMlcxjScnYizAHSmxMmBSy0gXXjL8a9aLOttW+hAGoQFDGnI
+	 u8BSbjXwsU48aSedm3vevsYAJoEdT5I32EmRQEJEeJuEztYKiG3ruc9l4zL+cRdraZIPe
+	 udFNq0ypYgJr68UZBR8YCL/Nb0uBtrGnGUoo9KdrIx2mCkH9A4A1YIS7NT5vzW+4jdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384463;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5ocNjbMkliMDnLCAuHtKmt5EBv578X7cUcVImvfTQuU=;
-	b=xzvYCw/FwcI4wG6xE8kctL5XHEptkzJeXUJk3TcUR6B9XkiZ5443GFoalr44wHGnmfcI
-	 eh9lXZFNXwYcb1WxoMl7BowqEbMQw4APke1YcU94+AoKmgRnDcYuo5Hgm96X6zGSqxVnW
-	 gUCWh/V5RwyBU1w4I8XiWnOjowWOgbZBhsqW7GA+XJwF/+w8/QWP0uC/sdAeFpdUUthhu
-	 Co+TtlPTzQLPN4nwap21LOg0amcoUfumYgqrC9kaQx5enZIswezWvexp1qwvqrkcYnh82
-	 eR1bRphNFRKRgnI2cfHS18Inpt74jBMqBOwJnr5AKfDy/bz4miP40EJigKFYQYOur+g==
+	bh=ixIrow06r/8OlWnj4FYh034Eof84HFjzFwYZRg255pM=;
+	b=RhHR1LgBz0W3CR2BnMUFGTZjgYpJxaJFwHuEvqI/awM9hNyuOfLezRu59jcaovkjJgyQ
+	 bOEUkZpdlhrhuAEFPrH22Q1N6IJS2Kk6HNz2Tra/mDpWJYtkn7WL4ryp8isQ1TquYdKXm
+	 gMAOSZC+qNbvnaCuh8kp3rImrLAaf6rBKY2pHuIkbHYlZKrKdJeWiiMQekBbdIFfH40z7
+	 3sTlIeS7ipiKt5VN/eeRumwFxTlWRqi3x2tEWA/XE8WLGxREgypNXAd7pF40uXFM4BETO
+	 916UqRcHzzgNBmtRnFaHIrLj+rPs36g9m1y8fH4A2OwJIsucAlynIyKa4xFBbrsYUvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kBY7jha9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BbyfCoAd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A5E606A32C;
-	Fri,  4 Dec 2026 11:41:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7114606A322;
+	Fri,  4 Dec 2026 11:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kBY7jha9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6271F000C2;
-	Fri,  4 Dec 2026 11:41:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BbyfCoAd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30B171F000CE;
+	Fri,  4 Dec 2026 11:41:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384461;
-	bh=5ocNjbMkliMDnLCAuHtKmt5EBv578X7cUcVImvfTQuU=;
+	s=korg; t=1796384463;
+	bh=ixIrow06r/8OlWnj4FYh034Eof84HFjzFwYZRg255pM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kBY7jha9PdHTr4+vUkZFTvv0VbksoyOFAGGfBMPHp4xKfTWTPmM4cKkMoTPtEn9yR
-	 VnEB/EQ7ATzlRkKsPrw1SnZMsyUoK67i+Jb5ejaAFLWTiBMXaIq/dgDwU4omx+o+R6
-	 lyanADOFZEP74pgL8CF73DcG9WcpftfEW0+j27AA=
+	b=BbyfCoAdB93Ek3IERsALLnrddeU+KD7QlwO9AcORztP4Q9G+VnXh4qbO5Ho3IWS0W
+	 pSLfgax2Gw2LbylKBhQwvsf8g0UsauBC7acdDf6T2zRmNXSNMfmqWrgQPkCS9KnDl0
+	 JQFmoUvf/ImC77TA7aTQdlYrbC3J2DnNt4flGQmM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0161/1167] Bluetooth: L2CAP: Clear request identifiers on incoming LE connections
-Date: Fri,  4 Dec 2026 18:53:08 +0900
-Message-ID: <20261204100706.275086148@linuxfoundation.org>
+Subject: [PATCH 6.6 0162/1167] net: ethernet: bgmac: preserve forced 2.5 Gbps link speed
+Date: Fri,  4 Dec 2026 18:53:09 +0900
+Message-ID: <20261204100706.300472170@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,73 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit 15a80cc8263abd50132a05d1b06824de8e28abcb ]
+[ Upstream commit d4f3d2c04624854d27aa948cd7bfc9d946faaac5 ]
 
-Incoming LE and ECRED channels retain the peer's request identifier
-after an immediate response. The deferred LE response also leaves the
-identifier set, unlike the deferred ECRED response.
+Northstar and Northstar Plus use a 2.5 Gbps internal link between the
+AMAC and the switch.  BGMAC_FEAT_FORCE_SPEED_2500 makes bgmac_miiconfig()
+configure that speed, but bgmac_adjust_link() subsequently replaces it
+with the synthetic fixed PHY's 1 Gbps speed.
 
-A later ECRED request can reuse that identifier and include an unrelated
-channel in its shared-response handling. That walk matches on the
-identifier alone, so an LE channel is selected too. If the old channel is
-closing, the checks can refuse the new connection. The check at request
-receipt rejects it with L2CAP_CR_LE_INVALID_PARAMS; the check before a
-deferred response returns L2CAP_CR_LE_AUTHORIZATION.
+Use the forced speed when processing link changes so the MAC remains at
+2.5 Gbps.  Together with configuring the switch IMP port for its 2 Gbps
+mode, this eliminates the output queue discards that caused approximately
+1000 TCP retransmissions per second during an iperf3 transmit test.
 
-Store the identifier only when deferring the response, and clear it
-after sending the deferred LE response. Keep deferred ECRED identifiers
-until the shared response is sent, since a partially accepted group
-still needs them.
+Restrict the platform forced-speed flag to Northstar Plus using the SoC
+compatible, since Hurricane2 shares the AMAC compatible. Other platform
+AMACs without a phy-handle must continue following the fixed PHY speed.
+The BCMA path already selects the flag only for the Northstar family.
 
-AI assistance was used.
-
-Fixes: 27e2d4c8d28b ("Bluetooth: Add basic LE L2CAP connect request receiving support")
-Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: f6a95a24957a ("net: ethernet: bgmac: Add platform device support")
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261029211540.4123250-2-florian.fainelli@broadcom.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/broadcom/bgmac-platform.c | 3 ++-
+ drivers/net/ethernet/broadcom/bgmac.c          | 8 ++++++--
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index d6dfcb197365e..3fec67f521d10 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -3867,6 +3867,7 @@ void __l2cap_le_connect_rsp_defer(struct l2cap_chan *chan)
+diff --git a/drivers/net/ethernet/broadcom/bgmac-platform.c b/drivers/net/ethernet/broadcom/bgmac-platform.c
+index 3f4e8bac40c19..f7ff7ddc690eb 100644
+--- a/drivers/net/ethernet/broadcom/bgmac-platform.c
++++ b/drivers/net/ethernet/broadcom/bgmac-platform.c
+@@ -243,7 +243,8 @@ static int bgmac_probe(struct platform_device *pdev)
+ 		bgmac->phy_connect = platform_phy_connect;
+ 	} else {
+ 		bgmac->phy_connect = bgmac_phy_connect_direct;
+-		bgmac->feature_flags |= BGMAC_FEAT_FORCE_SPEED_2500;
++		if (of_machine_is_compatible("brcm,nsp"))
++			bgmac->feature_flags |= BGMAC_FEAT_FORCE_SPEED_2500;
+ 	}
  
- 	l2cap_send_cmd(conn, chan->ident, L2CAP_LE_CONN_RSP, sizeof(rsp),
- 		       &rsp);
-+	chan->ident = 0;
- }
+ 	return bgmac_enet_probe(bgmac);
+diff --git a/drivers/net/ethernet/broadcom/bgmac.c b/drivers/net/ethernet/broadcom/bgmac.c
+index a09548cb81b6b..e331d1efe144b 100644
+--- a/drivers/net/ethernet/broadcom/bgmac.c
++++ b/drivers/net/ethernet/broadcom/bgmac.c
+@@ -1429,11 +1429,15 @@ void bgmac_adjust_link(struct net_device *net_dev)
+ {
+ 	struct bgmac *bgmac = netdev_priv(net_dev);
+ 	struct phy_device *phy_dev = net_dev->phydev;
++	int speed = phy_dev->speed;
+ 	bool update = false;
  
- static void l2cap_ecred_list_defer(struct l2cap_chan *chan, void *data)
-@@ -5090,10 +5091,10 @@ static int l2cap_le_connect_req(struct l2cap_conn *conn,
++	if (bgmac->feature_flags & BGMAC_FEAT_FORCE_SPEED_2500)
++		speed = SPEED_2500;
++
+ 	if (phy_dev->link) {
+-		if (phy_dev->speed != bgmac->mac_speed) {
+-			bgmac->mac_speed = phy_dev->speed;
++		if (speed != bgmac->mac_speed) {
++			bgmac->mac_speed = speed;
+ 			update = true;
+ 		}
  
- 	__set_chan_timer(chan, chan->ops->get_sndtimeo(chan));
- 
--	chan->ident = cmd->ident;
- 	chan->mode = L2CAP_MODE_LE_FLOWCTL;
- 
- 	if (test_bit(FLAG_DEFER_SETUP, &chan->flags)) {
-+		chan->ident = cmd->ident;
- 		l2cap_state_change(chan, BT_CONNECT2);
- 		/* The following result value is actually not defined
- 		 * for LE CoC but we use it to let the function know
-@@ -5324,10 +5325,10 @@ static inline int l2cap_ecred_conn_req(struct l2cap_conn *conn,
- 
- 		__set_chan_timer(chan, chan->ops->get_sndtimeo(chan));
- 
--		chan->ident = cmd->ident;
- 		chan->mode = L2CAP_MODE_EXT_FLOWCTL;
- 
- 		if (test_bit(FLAG_DEFER_SETUP, &chan->flags)) {
-+			chan->ident = cmd->ident;
- 			l2cap_state_change(chan, BT_CONNECT2);
- 			defer = true;
- 			chan->ops->defer(chan);
 -- 
 2.53.0
 
