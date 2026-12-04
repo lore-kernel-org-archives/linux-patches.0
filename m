@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386037;
-	b=Nyysp81hUuL+s9aJ280oXZajk7p2rm/jKpK9xUxtJ6QzrSrYMGSN278vkvsM8cBr9C4i
-	 GgNg92WcbHSxJwoUAJ91/tdpGeuNIy0pitOn2VKt+WqTYeuzjEJBr0VvdS2hci+7tT/CL
-	 iXUsitqHuRvxuQl1+Y/pF0f4zgMPR5WDrB2sQgA44aSD1CRQUL4CRGJrAYkFli1sLxaN7
-	 bWxPP15QUuGZdef66hrQVeAGbvYNJyf4Kg5SbVscC8zzzQ84/GOvJP4PAMtZ9MVfhtZ0z
-	 UiXF/l+4KzkpnwmW0ckQMiWhjR5gizSddpqsKpPesrLPkT76jNvmTunMjb38MekNMlw==
+	t=1796386039;
+	b=J1ZLtMU47MqMUWRIbLpL5o+NnwajtVGV3m6cAhc/5ig69uvxnZchugYV8ziEWH3NZZd0
+	 lrVBX5sMwmb5PPoGj8NTRTrrAslLP8tRKEPLZUUuBBmpOP+vEAHTK9ACzkIi1DOuuOEuW
+	 6BQqRrjVaBS10rIH9LmtoVQ5Hsgnr8mDwcenuGNcCTzv+HLVquDg6u9aUHKxIXw/QLzo1
+	 mve8Z/9x20p0tsL3d6D7Nie007GKAGaResxf9eNxtPXy7U9eQeJFsK9AMU/nmsC2RI8oO
+	 uth5XnBAEC73GEkZaCZ+Mtpe8L4XtbqvYuW3FNNK9aRDq7853hgdmtLOEDjSgVTKQ+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386039;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MVMXzXWvrxv4lDPNBdVOXoN/0de7J3pZDP92jXt0zGo=;
-	b=eI3ExhrJtLl626H4qDMpsMsXoXDmrb3RjhpqjBKvoWNTu7Sd3mgSg7qJmbVx8z+e21NL
-	 lPc4KM6T/ongS4f6j0IqD/U8Id7S7IrWuIUFrWt1hACpM1e/f1wmJgQoviW1p07zww9Ym
-	 V8pAnY8yA8zl8Ghs55GVopGqwMN7DC+5bltSbxCoejAoAXVIfyU6Kph6w2rYE121MepGW
-	 SXkwveb/ms9LlUJH7Zf8nD4UAerX1g2ebzaa2zXTNwVUHLtBgww3vO2J6NZ3CkyngRHtO
-	 XWrq/VuepckmhDDy4yQJ4+tSYMZr4N2kz1YcFNSODJnppV46XbyCCtOLVwK9TaCwmBw==
+	bh=qg2/diIcG4VMyzYTuWKy+ZNMUOcucL3ZdA/oOY3yu2M=;
+	b=wAnoUcWlj1U0V0s68aUEIgekao4T8bNvGxznk9IsLYrEC43wF1AOYPP7DtcYB4ijsLuT
+	 gdkUjO1SQ3Ey79JncwU7RVzjyWf5WvAs8cPAmN7C7jTFetAy/ruCIAmK0qwvyKcSGnDf7
+	 JlllkAzaOU/rrNQm/Hu0L76uNIDtRmOjfkW90eyQnWQ60xS2ZinOHmJoTe7AYS3u7dfud
+	 OSFgQVompkTAT+anU+gzAcHLFIdNvEVCAiHWy3KL6mhst0EGeLRcnKYGCcEa+ASdkyfIF
+	 bAwIpxIruTYx1eyVsActokvckIdsEpdjG7K5DNPM48kPj0q1PlJ316EPgLxWrJtNyfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F52MFbJE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cKTZAw6w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98E5606A322;
-	Fri,  4 Dec 2026 12:07:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB220606A322;
+	Fri,  4 Dec 2026 12:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F52MFbJE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8CE1F000C2;
-	Fri,  4 Dec 2026 12:07:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cKTZAw6w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66A341F000C2;
+	Fri,  4 Dec 2026 12:07:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386036;
-	bh=MVMXzXWvrxv4lDPNBdVOXoN/0de7J3pZDP92jXt0zGo=;
+	s=korg; t=1796386038;
+	bh=qg2/diIcG4VMyzYTuWKy+ZNMUOcucL3ZdA/oOY3yu2M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F52MFbJE2GgcOIym1kAeZR+icCc/S+fyvuc0kK4+St0zweWrrvjgqN71GD6M7GsoA
-	 flMjJ8fhxH0LOAlTnyQ8+1YI5H5zZzB4gn4ewYJ6Rp66yM2MAavJUtDEqY36hVxvtd
-	 objracj1Bk9DLDKdw5ADnAMD9oM9yuMtcGm4YWrw=
+	b=cKTZAw6wFPyznhwPEtxsPAdXY98Mh4OHf3nNwoYZP8TsPprBkycad4McddfqLXE4Q
+	 9vFBgeQlruIW024AUgiE0d0F0bWueGG07eBHZjj508thB3UJ/TADGNRzxN78vPn8Z0
+	 BLRvhp9RxRTh6XPynkHoEk+mvLzxntKQ2OCSjbnI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Lifeng Zheng <zhenglifeng1@huawei.com>,
 	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Christian Loehle <christian.loehle@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0798/1167] cpufreq: Avoid redundant target() calls for unchanged limits
-Date: Fri,  4 Dec 2026 19:03:45 +0900
-Message-ID: <20261204100722.912232224@linuxfoundation.org>
+Subject: [PATCH 6.6 0799/1167] cpufreq: Fix updates of cached resolved frequency and index
+Date: Fri,  4 Dec 2026 19:03:46 +0900
+Message-ID: <20261204100722.938903051@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,104 +69,155 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Viresh Kumar <viresh.kumar@linaro.org>
+From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 9801be8bef65dbcbc40c1a9c2f03d70ed67a5d30 ]
+[ Upstream commit 75120f31aed010c326b28d7c80d22314df34d9a8 ]
 
-Drivers setting CPUFREQ_NEED_UPDATE_LIMITS expect target() to be
-invoked even if the target frequency remains unchanged, so they can
-update their internal policy limits state.
+The cached resolved frequency and index, cached_target_freq and
+cached_resolved_idx, respectively, may be updated concurrently if
+cpufreq_driver_resolve_freq() is called by the schedutil governor
+while cpufreq_set_policy() is running for the same policy.  Those
+concurrent updates are not synchronized in any way and the values
+written by cpufreq_set_policy(), if it wins the race, may confuse
+drivers using those policy fields [1].
 
-Currently the core invokes target() unconditionally whenever the
-requested frequency matches policy->cur for such drivers, even if
-policy->min and policy->max haven't changed since the previous update.
+To address this, use the observation that the only place where
+cached_target_freq and cached_resolved_idx need to be updated is
+cpufreq_driver_resolve_freq() because the only legitimate users of
+them are .fast_switch() driver callbacks.  Although cached_resolved_idx
+is also used in __cpufreq_driver_target(), that is in fact unnecessary
+and it is better to use a local variable for storing the frequency
+table index in that function.
 
-Track pending policy limit updates explicitly and skip redundant
-target() invocations when neither the target frequency nor the
-effective limits changed.
+Accordingly, rearrange __resolve_freq() and its callers so that
+cached_target_freq and cached_resolved_idx are only updated in
+cpufreq_driver_resolve_freq().
 
-Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
-Reviewed-by: Lifeng Zheng <zhenglifeng1@huawei.com>
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Link: https://patch.msgid.link/d0107c364b709abca21acf88072220bc05478594.1779423281.git.viresh.kumar@linaro.org
+The cached_target_freq initialization in cpufreq_set_policy() is still
+needed, but move it after stopping the old governor and before starting
+the new one to avoid racing with cpufreq_driver_resolve_freq().
+
+Fixes: f9ccdec24d91 ("cpufreq: Reuse cpufreq_driver_resolve_freq() in __cpufreq_driver_target()")
+Fixes: 151717690694 ("cpufreq: Make policy min/max hard requirements")
+Reported-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Closes: https://lore.kernel.org/linux-pm/20261105140357.1331894-1-zhongqiu.han@oss.qualcomm.com/ [1]
+Co-developed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Stable-dep-of: 75120f31aed0 ("cpufreq: Fix updates of cached resolved frequency and index")
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+Tested-by: Christian Loehle <christian.loehle@arm.com>
+Cc: All applicable <stable@vger.kernel.org> # 342d3a73c5db cpufreq: Force passing target frequency to driver during resume
+Cc: All applicable <stable@vger.kernel.org> # 166207cac451 cpufreq: Cache post-resolution target frequency in __resolve_freq()
+Link: https://patch.msgid.link/3472677.aeNJFYEL58@rafael.j.wysocki
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+[ sashal: Dropped the missing cpufreq_update_pressure() context line from the cpufreq_set_policy() hunk, so only the early cached_target_freq = UINT_MAX removal remains. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 31 ++++++++++++++++++++++---------
- include/linux/cpufreq.h   |  3 +++
- 2 files changed, 25 insertions(+), 9 deletions(-)
+ drivers/cpufreq/cpufreq.c | 31 ++++++++++++++++++++-----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 8fc5f1fb62bdd..735dd4803ef99 100644
+index 735dd4803ef99..7c9e7d6556d38 100644
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2404,9 +2404,13 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
- 	 * exactly same freq is called again and so we can save on few function
- 	 * calls.
- 	 */
--	if (target_freq == policy->cur &&
--	    !(cpufreq_driver->flags & CPUFREQ_NEED_UPDATE_LIMITS))
--		return 0;
-+	if (target_freq == policy->cur) {
-+		if (!(cpufreq_driver->flags & CPUFREQ_NEED_UPDATE_LIMITS) ||
-+		    !policy->update_limits)
-+			return 0;
-+
-+		policy->update_limits = false;
-+	}
- 
- 	if (cpufreq_driver->target) {
- 		/*
-@@ -2661,6 +2665,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+@@ -540,7 +540,7 @@ EXPORT_SYMBOL_GPL(cpufreq_disable_fast_switch);
+ static unsigned int __resolve_freq(struct cpufreq_policy *policy,
+ 				   unsigned int target_freq,
+ 				   unsigned int min, unsigned int max,
+-				   unsigned int relation)
++				   unsigned int relation, unsigned int *idx_p)
  {
- 	struct cpufreq_policy_data new_data;
- 	struct cpufreq_governor *old_gov;
-+	unsigned int freq;
- 	int ret;
+ 	unsigned int idx;
  
- 	memcpy(&new_data.cpuinfo, &policy->cpuinfo, sizeof(policy->cpuinfo));
-@@ -2693,12 +2698,20 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 	 * compiler optimizations around them because they may be accessed
+@@ -550,9 +550,10 @@ static unsigned int __resolve_freq(struct cpufreq_policy *policy,
+ 		return target_freq;
+ 
+ 	idx = cpufreq_frequency_table_target(policy, target_freq, min, max, relation);
+-	policy->cached_resolved_idx = idx;
+-	policy->cached_target_freq = policy->freq_table[idx].frequency;
+-	return policy->cached_target_freq;
++	if (idx_p)
++		*idx_p = idx;
++
++	return policy->freq_table[idx].frequency;
+ }
+ 
+ /**
+@@ -583,7 +584,10 @@ unsigned int cpufreq_driver_resolve_freq(struct cpufreq_policy *policy,
+ 	if (unlikely(min > max))
+ 		min = max;
+ 
+-	return __resolve_freq(policy, target_freq, min, max, CPUFREQ_RELATION_LE);
++	policy->cached_target_freq = __resolve_freq(policy, target_freq, min, max,
++						    CPUFREQ_RELATION_LE,
++						    &policy->cached_resolved_idx);
++	return policy->cached_target_freq;
+ }
+ EXPORT_SYMBOL_GPL(cpufreq_driver_resolve_freq);
+ 
+@@ -2388,12 +2392,13 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
+ 			    unsigned int relation)
+ {
+ 	unsigned int old_target_freq = target_freq;
++	unsigned int idx = 0;
+ 
+ 	if (cpufreq_disabled())
+ 		return -ENODEV;
+ 
+ 	target_freq = __resolve_freq(policy, target_freq, policy->min,
+-				     policy->max, relation);
++				     policy->max, relation, &idx);
+ 
+ 	pr_debug("target for CPU %u: %u kHz, relation %u, requested %u kHz\n",
+ 		 policy->cpu, target_freq, relation, old_target_freq);
+@@ -2426,7 +2431,7 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
+ 	if (!cpufreq_driver->target_index)
+ 		return -EINVAL;
+ 
+-	return __target_index(policy, policy->cached_resolved_idx);
++	return __target_index(policy, idx);
+ }
+ EXPORT_SYMBOL_GPL(__cpufreq_driver_target);
+ 
+@@ -2699,14 +2704,14 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
  	 * concurrently by cpufreq_driver_resolve_freq() during the update.
  	 */
--	WRITE_ONCE(policy->max, __resolve_freq(policy, new_data.max,
--					       new_data.min, new_data.max,
--					       CPUFREQ_RELATION_H));
--	new_data.min = __resolve_freq(policy, new_data.min, new_data.min,
--				      new_data.max, CPUFREQ_RELATION_L);
--	WRITE_ONCE(policy->min, new_data.min > policy->max ? policy->max : new_data.min);
-+	freq = __resolve_freq(policy, new_data.max, new_data.min, new_data.max,
-+			      CPUFREQ_RELATION_H);
-+	if (freq != policy->max) {
-+		WRITE_ONCE(policy->max, freq);
-+		policy->update_limits = true;
-+	}
-+
-+	freq = __resolve_freq(policy, new_data.min, new_data.min, new_data.max,
-+			      CPUFREQ_RELATION_L);
-+	freq = min(freq, policy->max);
-+	if (freq != policy->min) {
-+		WRITE_ONCE(policy->min, freq);
-+		policy->update_limits = true;
-+	}
+ 	freq = __resolve_freq(policy, new_data.max, new_data.min, new_data.max,
+-			      CPUFREQ_RELATION_H);
++			      CPUFREQ_RELATION_H, NULL);
+ 	if (freq != policy->max) {
+ 		WRITE_ONCE(policy->max, freq);
+ 		policy->update_limits = true;
+ 	}
+ 
+ 	freq = __resolve_freq(policy, new_data.min, new_data.min, new_data.max,
+-			      CPUFREQ_RELATION_L);
++			      CPUFREQ_RELATION_L, NULL);
+ 	freq = min(freq, policy->max);
+ 	if (freq != policy->min) {
+ 		WRITE_ONCE(policy->min, freq);
+@@ -2715,8 +2720,6 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
  
  	trace_cpu_frequency_limits(policy);
  
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index 7a74140d7aa8a..03ea59ad0b2dc 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -150,6 +150,9 @@ struct cpufreq_policy {
- 	/* Per policy boost supported flag. */
- 	bool			boost_supported;
+-	policy->cached_target_freq = UINT_MAX;
+-
+ 	pr_debug("new min and max freqs are %u - %u kHz\n",
+ 		 policy->min, policy->max);
  
-+	/* Pending policy->min/max update for the driver */
-+	bool			update_limits;
+@@ -2742,6 +2745,12 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+ 		cpufreq_exit_governor(policy);
+ 	}
+ 
++	/*
++	 * Initialize cached_target_freq while no governor is running to avoid
++	 * racing with cpufreq_driver_resolve_freq(), which updates it.
++	 */
++	policy->cached_target_freq = UINT_MAX;
 +
- 	/* The policy has been suspended. */
- 	bool			suspended;
- 
+ 	/* start new governor */
+ 	policy->governor = new_gov;
+ 	ret = cpufreq_init_governor(policy);
 -- 
 2.53.0
 
