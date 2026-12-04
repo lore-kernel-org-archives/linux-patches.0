@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387595;
-	b=1weUZcFoO+8K5FNjTRHMDhSPE2Bjac0L7hdN6uNFbfWVIwxkJR7FKDMx6L6gObBKCRRw
-	 S1C3bcRwOdXLeK5BqOe9P8HHVbDINo6+RAB3r1w/57ssCGZ2HoTb3tPZ32mgECUilYf+t
-	 /cPmHIaICdyV8Hibk4VDAgQKNCzQIeABiDDpRp/LYiIN7m7Rt2R1gbnIPHR1k3HaQ4hS7
-	 15mcCs3NrGjcTlMcdxpJzyx9RhZGPqhplKok5gMWrSiTTB+V/3/qJykF7qU6gNYTgH+xw
-	 ENvMIWgQA8HHR3mtw/c75zQ3Bfz/yKY3J4R93Nn6L7COLun0D8pIt3Zz3mVv8xOLAuQ==
+	t=1796387597;
+	b=sFKp4XJmwfiNNtCsnFf/LFKNpGezHsWK5KGw8TOKxPSXS0GewaG13GEdMQbjXYDehAx1
+	 dAc9Yr721WByeF4kuCj7SFXa13oWRRoA17uxoZ8zfJUw+NTTJT1Xz6ic0WVSAvW/F26uN
+	 fBkKqVntFSMlVvg0aQlCMG1uXVupErXbe17D6eqJL6JxJb3BdAB6UJbIMWLdVIlg5V9dc
+	 FvECbKnhYMB5gxjGiZmEk3Ph5+HJOPiGpotaGX7C7UQ4bvLhXizWdwqntckgCZLuSx249
+	 edp0OVKXq0V3QwhMACgu1h4IdpAdCCvo9hAdr9V4LCFbi0yYRr6n6Hq9jncw+pRj2Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xrYRQPOvEbrK1RJJ72E2lMBwJSyEZU5Lec1Jbj8e6Cw=;
-	b=M6SbbowB1KkTFWjL9hnXw4JugC6x8XEco9Ho/s1rl+JfgtlLk2qmq2kXxcGsGIPTide1
-	 /KpqmRjdMgl5Do2Hfx6Ai4LjVrurKjZix+HsPVDNTGviZgdZISw8n+KT9qLw2BLVCozuk
-	 b8a4hFmhN5m6PwZA4HDrEXqqUuqH+ZLnmgW2WmXPvhx9/U9jLgjfR1s+6n8SAzeuT2wAU
-	 KTpBPsK6J3TNnmA8257gvyNJ3ek1JybQ70ktPCTBb6T1EIT59s+2QhBSR6XNOwtEYrBEz
-	 BAvnjp/pgrWt2hsE+RpCm4kSjFaz5ewIQTMqUAM1APSKUiA6tcBcJ8+2Kzrrhdqralg==
+	bh=XBpDGqvy4fUM8ej5ZVLtZxYg3rR/FpmOj+dVkpH92zY=;
+	b=JQMggfITKUK/BHKm3ro0KfhG8h/f9Fj1qSWlzNWrx8bCFXvByr/9qzATmyaaU8ik25pM
+	 X2DkFRQfqsHGqsSXbsvaRtHCRf+FJSus/5h2pbmr2JDMelK5Rl4vOBaBFwQkkfddtkqA1
+	 jM4pKwGlJFU23kISDXFvvQ7sf7wp1Zf7EF40By0v+4HTgh32Ioew5e2WAAHrh9mpa3ocL
+	 W8lrZj1Nj+J8JKKVecUq5hyTjkiAE7TyJM2z9WX2dzn3CmOFhOvR/LCEc4l4vPP8Ru1E4
+	 b5jtnYFGXumVn84SvXuijJJUYJuj4TjGRnQCJHOrS76OaqhgRIsIoVHyQGRlj7RgJwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L+WxLUhd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HyiOEmi3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6BC606A32D;
-	Fri,  4 Dec 2026 12:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B78606A322;
+	Fri,  4 Dec 2026 12:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L+WxLUhd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D301F000CE;
-	Fri,  4 Dec 2026 12:33:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HyiOEmi3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422E51F000CE;
+	Fri,  4 Dec 2026 12:33:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387595;
-	bh=xrYRQPOvEbrK1RJJ72E2lMBwJSyEZU5Lec1Jbj8e6Cw=;
+	s=korg; t=1796387597;
+	bh=XBpDGqvy4fUM8ej5ZVLtZxYg3rR/FpmOj+dVkpH92zY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L+WxLUhd1GP9h/2ElpYtP555qIr0lcN14QZr7Q8aCyR2U2U49WtJxfclwne6V2Xne
-	 igafibyMGPkUuMg1cnpoYclfLoVUyO9fSq3MCRY5glWRLk+30IQwwlOc/tyLGN5Qs/
-	 9kPLNEhR6FyugkJFyzsw0A+6BMIl32kECQuJ1CpY=
+	b=HyiOEmi30yvHjTD6QzebkCv+h+QKPVzuY8x69d2FmhbJoL8J++nc0fE90KnDHo3f7
+	 i2/i14hQejfTPYqCAv2MBRb/y5NuauorxlLwrH4+mWIRkI7F7xwIbhLHBQ0DFRZuA0
+	 rY8F7Q8l18nCfOqY63qXkqR3Mxd5D0xLKrpR32sg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Shashank Mohan Jain <jain.sm@gmail.com>,
 	Yury Norov <ynorov@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0309/1059] bitmap: bitmap_parselist(): reject trailing characters after group size
-Date: Fri,  4 Dec 2026 18:57:20 +0900
-Message-ID: <20261204100652.278592991@linuxfoundation.org>
+Subject: [PATCH 6.1 0310/1059] bitmap: bitmap_parselist(): dont wrap around on a huge group size
+Date: Fri,  4 Dec 2026 18:57:21 +0900
+Message-ID: <20261204100652.303468907@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,61 +70,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Shashank Mohan Jain <jain.sm@gmail.com>
 
-[ Upstream commit c55d102257fa31271c6f11fea595b78c48fd7aa2 ]
+[ Upstream commit d075c4dc0b3c8ed91a4f67ebdf3384aa59fd4fbb ]
 
-bitmap_parse_region() checks that every region ends at a separator
-(',', whitespace, '\n' or '\0'), except in the "range:used/group" form:
-after parsing the group size it returns the pointer to the following
-character without looking at it.  The caller then starts a new region
-at that character.
+In the "range:used/group" form bitmap_set_region() walks the range with
 
-Before 'N' and 'all' were accepted as region starts this happened to be
-harmless, because any other character would fail to parse as a new
-region.  Now text directly following the group size is silently parsed
-as another region:
+	for (start = r->start; start <= r->end; start += r->group_len)
 
-  "0-7:1/2N"    -> bits 0,2,4,6,7 (nbits = 8), returns 0
-  "0-7:1/2all"  -> all bits set, returns 0
+where all values are unsigned int.  bitmap_getnum() accepts any group
+size up to UINT_MAX, and bitmap_check_region() only requires it to be
+non-zero and at least the used size.  If start + group_len exceeds
+UINT_MAX, start wraps around to a small value that is still <= end, and
+bits below the start of the range get set:
 
-while "0-7N", "5N" or "0-7:1/2x" are correctly rejected with -EINVAL.
-bitmap_parselist() is documented to return -EINVAL for an invalid
-character.  It parses cpu lists from sysfs, cgroup cpuset files and
-boot parameters such as isolcpus= and nohz_full=, so a typo there is
-accepted and yields a different mask than intended.
+  "1-1:1/4294967295"    -> bits 0,1 (expected bit 1)
+  "15-15:1/4294967281"  -> bits 0,15 (expected bit 15)
 
-Check for the end of the region after the group size as well, like the
-other forms do.
+The loop still terminates, because start keeps decreasing until it
+wraps past zero again, but the resulting mask contains bits outside
+the requested range.
 
-Fixes: 2c4885d24e64 ("lib: bitmap: support "N" as an alias for size of bitmap")
+This needs a group size within 'start' of UINT_MAX, so it is unlikely
+to be hit by accident; all bits set stay below the end of the range,
+so there is no out-of-bounds write.
+
+A group larger than the range simply means that the range contains a
+single group, so stop the walk when the next group would start beyond
+UINT_MAX.
+
+Fixes: 0a5ce0831d04 ("lib/bitmap.c: make bitmap_parselist() thread-safe and much faster")
 Assisted-by: LLM
 Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
 Signed-off-by: Yury Norov <ynorov@nvidia.com>
-[ sashal: Applied the same hunk to bitmap_parse_region() in lib/bitmap.c, since the string-parsing code had not yet been split out into lib/bitmap-str.c. ]
+[ sashal: Applied the change to lib/bitmap.c instead of lib/bitmap-str.c, which doesn't exist in this tree, and added #include <linux/overflow.h> there. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/bitmap.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ lib/bitmap.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/lib/bitmap.c b/lib/bitmap.c
-index d3184db294e68..9b41b17c96d32 100644
+index 9b41b17c96d32..96641893c9e1d 100644
 --- a/lib/bitmap.c
 +++ b/lib/bitmap.c
-@@ -765,7 +765,14 @@ static const char *bitmap_parse_region(const char *str, struct region *r)
- 	if (*str != '/')
- 		return ERR_PTR(-EINVAL);
+@@ -13,6 +13,7 @@
+ #include <linux/export.h>
+ #include <linux/kernel.h>
+ #include <linux/mm.h>
++#include <linux/overflow.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/thread_info.h>
+@@ -652,10 +653,12 @@ struct region {
  
--	return bitmap_getnum(str + 1, &r->group_len, lastbit);
-+	str = bitmap_getnum(str + 1, &r->group_len, lastbit);
-+	if (IS_ERR(str))
-+		return str;
-+
-+	if (!end_of_region(*str))
-+		return ERR_PTR(-EINVAL);
-+
-+	return end_of_str(*str) ? NULL : str;
+ static void bitmap_set_region(const struct region *r, unsigned long *bitmap)
+ {
+-	unsigned int start;
++	unsigned int start = r->start;
  
- no_end:
- 	r->end = r->start;
+-	for (start = r->start; start <= r->end; start += r->group_len)
++	do {
+ 		bitmap_set(bitmap, start, min(r->end - start + 1, r->off));
++	} while (!check_add_overflow(start, r->group_len, &start) &&
++		 start <= r->end);
+ }
+ 
+ static int bitmap_check_region(const struct region *r)
 -- 
 2.53.0
 
