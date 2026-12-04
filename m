@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388502;
-	b=CBW2BQh+CQc2yaYCVVss49s7x9TZ2ci03nQRg0Nyvwz9LmxbWyg12nv/cNcbJu6wzqia
-	 atFl/eBZSp2NFqx7SaTN3jUmKTZ2tJYkGTMgjqn39qfwWG/aHHMYc3aNiL9/gpMc4bIA5
-	 1HoadVdEVnACF53jCtyNyDB/Xm3VX2uYyEAjkySxAPXinSCH3Yzspd/6zer8XjU63PxE9
-	 8p1Ewd49jxdbJEJ0K6rLCSCZuO5kKhs3kqfoUiSyjlew/6r/rrRfh6SQe6iBnsSZ23bMg
-	 Ue/lYb7MW1dZ5lJiybMePk29pkMDpc3rmbnELsXbi7KvJGYIprc2kPnQs4n+qmti6dw==
+	t=1796388505;
+	b=MqOzFkHTRc+QhatFlmOvqiESkp7VE9cHXVLWoaxwgksvAIjYtr/z4qPemqUBJfeLnBXa
+	 awvsTCe5YJbdtFy/sFBPbY08AWrRevkMXd/LRnDNid+6Y7WoPep7LKAv3G/TjTdzNXeqH
+	 3xfoJ616YgpAg9DtS0wzjF4LYwk8EcU5BOMfp/5StbZo/xbiAKCdAXwtPd8GVoBSMC3xL
+	 D7KL3OBS5jQG4THdvGBR6D4J6owoMvhT9nk4l5jg6pKVy2van2e9jmRz6CBSUipCzUfqo
+	 lFNselZ4IHJoBBLw1iJdMnM3VOcngqjctFjdU2euwBs5zzb5s8gWGkvpEXyrxeNtYJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wOF1eZdy+H5DUWWi6lyX11mkrA7mKbD5kUBf2lczkN4=;
-	b=NnDQbxpca3zOV6ePgRco34wQhchGXz7HB4rgIhk6HO7Hpbt9BHHKfP2OxJjQyUhuZ6zZ
-	 AprUGa4PEhQHo1YIeROeNNJAQh0es0n4ecw5Sgrb9Lqo9SmETTRZPutWmJG15hv5R52II
-	 yrX2Ux6XupwJM7D7FOPz6TJgrx92dOdJLaVNEJCVh4Dr+MFklakXsDnS9rHGECFIaSYOJ
-	 +qGDbWkn9I0R+LWBRRjU8hgpqbO0AlJUsKbpLcLWjSJZIyBpNMIhErE2rr3o75JNs+v4n
-	 Wl96QreSdtpjr84XwGhPtWxqirhdCyUdIDCvcHjgGeG5S1D037N6dOmFj6vdtWc7yAA==
+	bh=/RaAOuo1RqexLpCVCKmdR73YjHNFRUPhPxpEVblSbyU=;
+	b=VjnMF5Erwx492N2HEYuvmymwuSNCT5kwozIgZdkxRCWgnKZnQjGwkxecjMFOSMUVvV5K
+	 xVDqn8h5AXI+D5K9EQpT9llw/jmME9yWNfITimxtbYnMl7bjhOualvWyy3pRaphhOK0zr
+	 FnkKbLDIbCrxUTA1FSMAFMAu5bn9TzqNqtU6UjRUaEVDjwT7uAURjWi0MgnMfgFJL1k60
+	 Q/AdF18cBHBkp5Sh3VMZ8Pkw3YX160WtdTsAeSHm1yM+9JgFz2OxxkKlgw3rUYBAH/ny7
+	 Wq6JU+iONYgqVjhS32RIzgiwnzflQhYcBV30DikRBdC7GpgqGTQTLt6mXwM/I6RLGEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=udPAobPQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yKhpu7G5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD43A606A681;
-	Fri,  4 Dec 2026 12:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CF8606A32C;
+	Fri,  4 Dec 2026 12:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=udPAobPQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59F041F000C2;
-	Fri,  4 Dec 2026 12:48:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yKhpu7G5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8341F000CE;
+	Fri,  4 Dec 2026 12:48:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388502;
-	bh=wOF1eZdy+H5DUWWi6lyX11mkrA7mKbD5kUBf2lczkN4=;
+	s=korg; t=1796388505;
+	bh=/RaAOuo1RqexLpCVCKmdR73YjHNFRUPhPxpEVblSbyU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=udPAobPQYkhmEMA5S4R77+tWr3oA1pRdD4c6iLkrRXCPIDjOSa+AYILQ2XbXmvxhG
-	 +hy3GGzuU+q5dg95DhOex/7Oek0jCTqJZCNzWlNUMwzsCYYeFelHO8P57N0aekTMDO
-	 20E/HDmsvn2gezkaQ74m9rtGFV6hiATbgeI9UuyQ=
+	b=yKhpu7G56BuOH1GD+NqdF5BR+UP/zy3GR1jupmnh+vDwFG1CY7U3OdlJfKH0OCxjX
+	 IJfrBaXtROmiRqxsiEw7R28k++GQjX7EBanG3hjJxlfX0Mi7RoLQKu1IhOSy7TTgou
+	 1+uoMIZdmWwxgJdgx5q4A8AU83g6Al5iEhUG5wTg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.1 0642/1059] iio: trigger: Return an error when the trigger has no free irq
-Date: Fri,  4 Dec 2026 19:02:53 +0900
-Message-ID: <20261204100700.701891797@linuxfoundation.org>
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.1 0625/1059] USB: serial: io_edgeport: serialise MCR accesses
+Date: Fri,  4 Dec 2026 19:02:36 +0900
+Message-ID: <20261204100700.287762306@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,42 +66,123 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Johan Hovold <johan@kernel.org>
 
-commit dff701806ab6252f6a0fccba880c47cd09602625 upstream.
+commit 6e4629504d7e5a22dd26f3b262f0a0f80e3cad6a upstream.
 
-iio_trigger_attach_poll_func() prints an error when all
-CONFIG_IIO_CONSUMERS_PER_TRIGGER irqs of the trigger are in use, but
-returns 0. The buffer of the extra consumer is enabled without a poll
-function.
+Add a mutex to serialise modem control register updates to prevent
+concurrent tasks from interfering with each other.
 
-Disabling that buffer calls clear_bit() with a negative bit number and
-drops a module reference for the second time. On arm and arm64 the
-clear_bit() goes about 512 MB past the pool bitmap. That is an oops if
-the address is not mapped, and a bit cleared in unrelated memory if it
-is.
+Note that the register updates are currently asynchronous so a task may
+read back a value which has not yet taken effect.
 
-Return the error from iio_trigger_get_irq().
-
-Fixes: 995438233579 ("iio: Fix error handling in iio_trigger_attach_poll_func")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/industrialio-trigger.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/usb/serial/io_edgeport.c |   15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
---- a/drivers/iio/industrialio-trigger.c
-+++ b/drivers/iio/industrialio-trigger.c
-@@ -286,6 +286,7 @@ int iio_trigger_attach_poll_func(struct
- 	if (pf->irq < 0) {
- 		pr_err("Could not find an available irq for trigger %s, CONFIG_IIO_CONSUMERS_PER_TRIGGER=%d limit might be exceeded\n",
- 			trig->name, CONFIG_IIO_CONSUMERS_PER_TRIGGER);
-+		ret = pf->irq;
- 		goto out_put_module;
- 	}
+--- a/drivers/usb/serial/io_edgeport.c
++++ b/drivers/usb/serial/io_edgeport.c
+@@ -168,6 +168,7 @@ struct edgeport_port {
+ 	struct urb		*write_urb;		/* write URB for this port */
+ 	bool			write_in_progress;	/* 'true' while a write URB is outstanding */
+ 	spinlock_t		ep_lock;
++	struct mutex		mutex;
  
+ 	__u8			shadowLCR;		/* last LCR value received */
+ 	__u8			shadowMCR;		/* last MCR value received */
+@@ -877,7 +878,10 @@ static int edge_open(struct tty_struct *
+ 	spin_unlock_irq(&edge_port->ep_lock);
+ 
+ 	/* Must always set this bit to enable ints! */
++	mutex_lock(&edge_port->mutex);
+ 	edge_port->shadowMCR = MCR_MASTER_IE;
++	mutex_unlock(&edge_port->mutex);
++
+ 	edge_port->chaseResponsePending = false;
+ 
+ 	/* send a open port command */
+@@ -1398,9 +1402,11 @@ static void edge_throttle(struct tty_str
+ 
+ 	/* if we are implementing RTS/CTS, toggle that line */
+ 	if (C_CRTSCTS(tty)) {
++		mutex_lock(&edge_port->mutex);
+ 		edge_port->shadowMCR &= ~MCR_RTS;
+ 		status = send_cmd_write_uart_register(edge_port, MCR,
+ 							edge_port->shadowMCR);
++		mutex_unlock(&edge_port->mutex);
+ 		if (status != 0)
+ 			return;
+ 	}
+@@ -1435,9 +1441,11 @@ static void edge_unthrottle(struct tty_s
+ 	}
+ 	/* if we are implementing RTS/CTS, toggle that line */
+ 	if (C_CRTSCTS(tty)) {
++		mutex_lock(&edge_port->mutex);
+ 		edge_port->shadowMCR |= MCR_RTS;
+ 		send_cmd_write_uart_register(edge_port, MCR,
+ 						edge_port->shadowMCR);
++		mutex_unlock(&edge_port->mutex);
+ 	}
+ }
+ 
+@@ -1478,6 +1486,7 @@ static int edge_tiocmset(struct tty_stru
+ 	struct edgeport_port *edge_port = usb_get_serial_port_data(port);
+ 	unsigned int mcr;
+ 
++	mutex_lock(&edge_port->mutex);
+ 	mcr = edge_port->shadowMCR;
+ 	if (set & TIOCM_RTS)
+ 		mcr |= MCR_RTS;
+@@ -1496,6 +1505,7 @@ static int edge_tiocmset(struct tty_stru
+ 	edge_port->shadowMCR = mcr;
+ 
+ 	send_cmd_write_uart_register(edge_port, MCR, edge_port->shadowMCR);
++	mutex_unlock(&edge_port->mutex);
+ 
+ 	return 0;
+ }
+@@ -1509,6 +1519,7 @@ static int edge_tiocmget(struct tty_stru
+ 	unsigned int mcr;
+ 
+ 	msr = edge_port->shadowMSR;
++	mutex_lock(&edge_port->mutex);
+ 	mcr = edge_port->shadowMCR;
+ 	result = ((mcr & MCR_DTR)	? TIOCM_DTR: 0)	  /* 0x002 */
+ 		  | ((mcr & MCR_RTS)	? TIOCM_RTS: 0)   /* 0x004 */
+@@ -1516,6 +1527,7 @@ static int edge_tiocmget(struct tty_stru
+ 		  | ((msr & EDGEPORT_MSR_CD)	? TIOCM_CAR: 0)   /* 0x040 */
+ 		  | ((msr & EDGEPORT_MSR_RI)	? TIOCM_RI:  0)   /* 0x080 */
+ 		  | ((msr & EDGEPORT_MSR_DSR)	? TIOCM_DSR: 0);  /* 0x100 */
++	mutex_unlock(&edge_port->mutex);
+ 
+ 	return result;
+ }
+@@ -2430,12 +2442,14 @@ static void edge_set_termios(struct tty_
+ 		return;
+ 
+ 	/* set up the MCR register and send it to the EdgePort */
++	mutex_lock(&edge_port->mutex);
+ 	edge_port->shadowMCR = MCR_MASTER_IE;
+ 	if (cflag & CBAUD)
+ 		edge_port->shadowMCR |= (MCR_DTR | MCR_RTS);
+ 
+ 	status = send_cmd_write_uart_register(edge_port, MCR,
+ 						edge_port->shadowMCR);
++	mutex_unlock(&edge_port->mutex);
+ 	if (status != 0)
+ 		return;
+ 
+@@ -2930,6 +2944,7 @@ static int edge_port_probe(struct usb_se
+ 		return -ENOMEM;
+ 
+ 	spin_lock_init(&edge_port->ep_lock);
++	mutex_init(&edge_port->mutex);
+ 
+ 	init_waitqueue_head(&edge_port->wait_open);
+ 	init_waitqueue_head(&edge_port->wait_chase);
 
 
