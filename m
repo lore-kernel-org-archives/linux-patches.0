@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381723;
-	b=oK+nzCbOh/tNKBVA9VSY3uvRhpOfF7C2qsNxysV5i+idPFR1hqtt4Uc/H1glyCU7HM+0
-	 a6SZJuS216LBRYxS5NAyIqOTBRU1fJxntjOR/w4aHx6+9ds56CNFCpsvepv2NeKE3lEVx
-	 7zm68BAj2vlTo/0oC/PW5u22i7DJxRPT0NRvYxccpfOgf3Gc/oI6xdVNfPiluqnkz85PL
-	 1dnpAiBpnwWLeU0fd3TYPzDzu4th8poax4i5GTsN3LqFVoCShKe30nOc429CQU0v2J3rU
-	 zWYFycwAvTBj+FVSVBk6POJaqfYtwqQLufH0VfhUYH+1h5nC2URdqdQI3pedAGHJDlQ==
+	t=1796381726;
+	b=mbFzbXWNwK7nCmbW3IOyQ4BjXVFaoPUBRw1UOCwYH3XPh2lHWYLD/L210gpXX+roU7fh
+	 q07dxTZPGABdfPQNWnMhGsUCBTOxVfNC7Bt5OzhCLwXdLd5sac53Wej5qxkqHsTtEgmMd
+	 3CRZV2RhZ4pT2XNCQY4L5JdqZoWfbIp5z/r2eddwE3fpXmiPzoVI9xPve/HlFRrVmLmS4
+	 Za9l5l/jtu9m/bEu+AIF7Nafmyyr9ih8bqAtfb/0Yj6oX16hStfGdKvb6wSOkheVh4EQC
+	 DUSvgl2MA6HE7fb+AHxog87AytHQ2WTDddrgOD52vSlsjAyLTQ+Hky/ktwSnfQbt4zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381726;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NRivAU1+NcKVyvz0nHmixOqJ9cf0jvYJg1W9OQ8+Mcw=;
-	b=eZW4iIwJbvDM8u82lHbFjncMlEYSPHXWIjCoNc7tyFJ061X3rpgNlnnmkr+d0+gVj6Xo
-	 mk/9xtUTSg6MHgxVxCyuQORdSDvzV9nvBrcJPy0fgSnZNqWkmUaek5ZcPb/Xdq9O7gzXU
-	 J3kSd7HnAtkACgglScqi33EFbmYI/Vk6N0jedB4lslm8Dxzz7GEn2prV2f+Yd6hsCnP2N
-	 2Xn5GlcuEg1rRJIkTVoVy1Pm/xDxoyzVZylZC3Bj89DiHTHEplGXBhdZ3RXaDr3AYrx8a
-	 8z5eKCjEvcDmaZ8/7G+yeXh0WoZ8l+OiryCnNDF/5V+Dl3nadAviel8NiRFXiS/YGBg==
+	bh=MtiJKiC65MgkMy0SPgyMynvrDabcLocNcGVBCoozh3M=;
+	b=NiAbo4IlNY2xE7HJ0LGArup90XzdOcZaGrEGzFKLk8aDQDvcoGw+KJkdwidQvZLTRbod
+	 rvEzN1lKIH2Ab/TnKKXIS0LNLLKqYLEdRY9EqnAY4va2bS8bY9nKzQ/I1xQ4GkO9HTnvt
+	 hHAE8KsS5AwpLMl8rcHyffau7x4XUBN/cmGYq4kc+k8aIMz4bv9uPRJcvqtSHSPpa9w81
+	 kVcNZUk4zQyHstZfzHM2bSBt3DCgKSdwPX6qJHYEKNN/0usHlRj+qOU20SN+DtKqlkSn2
+	 LqMTRV0UilsjMDlBj8SQ6funaQseZaMKy/VDyQprSMd9W4B9XDcB4zEvbNEHR4K5etA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UanFoBvP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FK/LPM78";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D55606A32C;
-	Fri,  4 Dec 2026 10:55:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A50F606A322;
+	Fri,  4 Dec 2026 10:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UanFoBvP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CD241F000CE;
-	Fri,  4 Dec 2026 10:55:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FK/LPM78
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840EF1F00897;
+	Fri,  4 Dec 2026 10:55:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381723;
-	bh=NRivAU1+NcKVyvz0nHmixOqJ9cf0jvYJg1W9OQ8+Mcw=;
+	s=korg; t=1796381726;
+	bh=MtiJKiC65MgkMy0SPgyMynvrDabcLocNcGVBCoozh3M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UanFoBvPJA3zIkC0PcwAAtinoJ+u4RL4zUWnPYtsZ4LuelkfLmn8LtJ6I9tnu+bIg
-	 fEwW2Jk9gp8VTjpijI79CWq7BU+5pZYaOSAKy0NbZPC3iLDSuTP9ldbJRvpRfJ3iQq
-	 1J3Mk6uIT8XKI67hUFwi9H4QLoPFq0nkUCIY+IxM=
+	b=FK/LPM78gawvJpSUO/ARmzdXpU5qMdC6Nw+jxFDT0bJArTmnibSBKLIv3r0Gpm2k/
+	 I71smtkehYFJjJsd+VZJsYzToNNqn1SEq8qwZcB/q7oK5p+N3juMj2JZ84X6ctikXe
+	 fm5zQZk1sV0N5YDkRQi6bx23p7HP1FYuoxGHXUB0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Jocelyn Falempe <jfalempe@redhat.com>,
+	Sean Anderson <sean.anderson@linux.dev>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 104/703] drm/ast: Handle framebuffer from dma-buf
-Date: Fri,  4 Dec 2026 19:00:03 +0900
-Message-ID: <20261204100630.552281283@linuxfoundation.org>
+Subject: [PATCH 6.18 095/703] usb: dwc3: Always deassert xilinx resets
+Date: Fri,  4 Dec 2026 18:59:54 +0900
+Message-ID: <20261204100630.268383919@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,49 +68,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jocelyn Falempe <jfalempe@redhat.com>
+From: Sean Anderson <sean.anderson@linux.dev>
 
-[ Upstream commit 3dd0be7a301bb0adcca4f7021cfd2e366ca90a0e ]
+[ Upstream commit ec06c8039d396a1b558cc138f5c5aba17698e175 ]
 
-In the atomic update callback, ast should call
-drm_gem_fb_begin_cpu_access() to make sure it can read the
-framebuffer from the CPU, otherwise the data might not be there due
-to cache, and synchronization.
+If we don't have a usb3 phy we don't need to assert the core resets.
+Deassert them even if we didn't assert them to support booting when the
+bootloader never released the core from reset.
 
-Tested on a Lenovo SE100, while rendering on the ArrowLake GPU with
-i915 driver, and using ast for display.
-
-Suggested-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-Link: https://patch.msgid.link/20251030091627.340780-1-jfalempe@redhat.com
-Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
+Signed-off-by: Sean Anderson <sean.anderson@linux.dev>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20260106171018.501612-1-sean.anderson@linux.dev
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: f33f0dd2eb01 ("usb: dwc3: xilinx: re-assert resets on ZynqMP init error paths")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/ast/ast_mode.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/usb/dwc3/dwc3-xilinx.c | 71 ++++++++++++++++------------------
+ 1 file changed, 34 insertions(+), 37 deletions(-)
 
-diff --git a/drivers/gpu/drm/ast/ast_mode.c b/drivers/gpu/drm/ast/ast_mode.c
-index 30b011ed0a056..0eb6644637b85 100644
---- a/drivers/gpu/drm/ast/ast_mode.c
-+++ b/drivers/gpu/drm/ast/ast_mode.c
-@@ -572,9 +572,14 @@ static void ast_primary_plane_helper_atomic_update(struct drm_plane *plane,
- 		ast_set_vbios_color_reg(ast, fb->format, ast_crtc_state->vmode);
+diff --git a/drivers/usb/dwc3/dwc3-xilinx.c b/drivers/usb/dwc3/dwc3-xilinx.c
+index 8897fbe554745..449c03223c7f3 100644
+--- a/drivers/usb/dwc3/dwc3-xilinx.c
++++ b/drivers/usb/dwc3/dwc3-xilinx.c
+@@ -132,21 +132,6 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 		goto err;
  	}
  
--	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
--	drm_atomic_for_each_plane_damage(&iter, &damage) {
--		ast_handle_damage(ast_plane, shadow_plane_state->data, fb, &damage);
-+	/* if the buffer comes from another device */
-+	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE) == 0) {
-+		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
-+		drm_atomic_for_each_plane_damage(&iter, &damage) {
-+			ast_handle_damage(ast_plane, shadow_plane_state->data, fb, &damage);
+-	/*
+-	 * The following core resets are not required unless a USB3 PHY
+-	 * is used, and the subsequent register settings are not required
+-	 * unless a core reset is performed (they should be set properly
+-	 * by the first-stage boot loader, but may be reverted by a core
+-	 * reset). They may also break the configuration if USB3 is actually
+-	 * in use but the usb3-phy entry is missing from the device tree.
+-	 * Therefore, skip these operations in this case.
+-	 */
+-	if (!priv_data->usb3_phy) {
+-		/* Deselect the PIPE Clock Select bit in FPD PIPE Clock register */
+-		writel(PIPE_CLK_DESELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
+-		goto skip_usb3_phy;
+-	}
+-
+ 	crst = devm_reset_control_get_exclusive(dev, "usb_crst");
+ 	if (IS_ERR(crst)) {
+ 		ret = PTR_ERR(crst);
+@@ -171,22 +156,31 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 		goto err;
+ 	}
+ 
+-	ret = reset_control_assert(crst);
+-	if (ret < 0) {
+-		dev_err(dev, "Failed to assert core reset\n");
+-		goto err;
+-	}
+-
+-	ret = reset_control_assert(hibrst);
+-	if (ret < 0) {
+-		dev_err(dev, "Failed to assert hibernation reset\n");
+-		goto err;
+-	}
+-
+-	ret = reset_control_assert(apbrst);
+-	if (ret < 0) {
+-		dev_err(dev, "Failed to assert APB reset\n");
+-		goto err;
++	/*
++	 * Asserting the core resets is not required unless a USB3 PHY is used.
++	 * They may also break the configuration if USB3 is actually in use but
++	 * the usb3-phy entry is missing from the device tree. Therefore, skip
++	 * a full reset cycle and just deassert the resets if the phy is
++	 * absent.
++	 */
++	if (priv_data->usb3_phy) {
++		ret = reset_control_assert(crst);
++		if (ret < 0) {
++			dev_err(dev, "Failed to assert core reset\n");
++			goto err;
 +		}
 +
-+		drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
++		ret = reset_control_assert(hibrst);
++		if (ret < 0) {
++			dev_err(dev, "Failed to assert hibernation reset\n");
++			goto err;
++		}
++
++		ret = reset_control_assert(apbrst);
++		if (ret < 0) {
++			dev_err(dev, "Failed to assert APB reset\n");
++			goto err;
++		}
  	}
  
- 	/*
+ 	ret = phy_init(priv_data->usb3_phy);
+@@ -199,11 +193,15 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 		goto err_phy_exit;
+ 	}
+ 
+-	/* Set PIPE Power Present signal in FPD Power Present Register*/
+-	writel(FPD_POWER_PRSNT_OPTION, priv_data->regs + XLNX_USB_FPD_POWER_PRSNT);
+-
+-	/* Set the PIPE Clock Select bit in FPD PIPE Clock register */
+-	writel(PIPE_CLK_SELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
++	if (priv_data->usb3_phy) {
++		/* Set PIPE Power Present signal in FPD Power Present Register*/
++		writel(FPD_POWER_PRSNT_OPTION, priv_data->regs + XLNX_USB_FPD_POWER_PRSNT);
++		/* Set the PIPE Clock Select bit in FPD PIPE Clock register */
++		writel(PIPE_CLK_SELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
++	} else {
++		/* Deselect the PIPE Clock Select bit in FPD PIPE Clock register */
++		writel(PIPE_CLK_DESELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
++	}
+ 
+ 	ret = reset_control_deassert(crst);
+ 	if (ret < 0) {
+@@ -221,7 +219,6 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 	if (ret < 0)
+ 		goto err_phy_exit;
+ 
+-skip_usb3_phy:
+ 	/* ulpi reset via gpio-modepin or gpio-framework driver */
+ 	reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(reset_gpio)) {
 -- 
 2.53.0
 
