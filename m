@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389614;
-	b=sIHhEzg2lFii835WfeAwUskbtJejBkQdTbn70AOs/HkAHjPH6kxnApwNIxLg8/Am9qlH
-	 ju2OKXX70LdQ6/N/ZmooOHJmat+KK7Hm4rnCLPsA13C1me7F7m7rnXU0wccYbpDoB9iG6
-	 LiGzIhJW6db5o2tn0hGtzXOWEym6KR2NdF8oXGeBWDZzFsynCJVzckjGsDqGVqjjTDEkk
-	 7oQVbPlHEddv4/mWANdpsv8egUsCEfJ9wH0LoQPlc6sarHe3CBTlAv56Khp04tniaoVfB
-	 0hnD23/rCzJt2GJqMtyYkIgROmAU5lkAOPD1jIJ66N4BuQDQKYGR+Y2u7SIPZrYbT8A==
+	t=1796389616;
+	b=fIZvHxJ7uo/3vJg/ih4jNKJMRDjfw6r63R0Rgt8d7BiBOc/CFkN/oz2VJs3iLrc7Uzb6
+	 4zuo6zuKdgT17Uqf9xHF9OH7AZTvhRHzh3P4AGzvp86LuZkVsIWC75xS4wTHqC+ZKQIwJ
+	 6OylfM8i+rFNepgnRazGn1Uf/OYlOz2w++MBQo3qB3iqxVq3leaLp1S5xzcMs191SHr8I
+	 RuWjKSEpXtXodHt0Icbz7BJ+OXWp/CNBotqmK+GQkJ4fL8d0bMgUvcPgq8NtbQOunhQNf
+	 5e7NEMkML3yZNLYhRIHtuCYJafjSSBbadf/RFZNZGWnJf0xGzyKojAis9vhtNZwBZzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389616;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0PJuPYy7ihvrpxnu9L+Fg6ZGppdIKq9P8pgNlX4fkrs=;
-	b=aks5dclLOIhWtZ0ChGWKNcncEE1CX8/s0aayyF2EczkOu8O2cS789dUjErtck7QxyPz5
-	 mCtEqenTVV7cRbkHRsk0Abx/Lmnwf8ZWWl3+9EQQ/R4BIDFC00lpQt1RsAhRmYuF7E1c0
-	 IqfNdgGWlns+Nmre46SEz6mO8ucezcar9+2D9ZhJkLQHkNd5wX2EaKP4vxH9qDwuWsOBZ
-	 qvztt5jFvuEbIpkYI36DgZP8Oa/cTiFr1+ncv64b8bn+PqjrnsWj8jqdLX2adbdkvYEeZ
-	 Az29ueGbT0teeEDnpXlmUFURFcj+w331plkQyRaycap1nDh61FEizxd0qR6/4Sllj3g==
+	bh=VsskHlXG+RnY9Tut17k8S6r4vIbtw+FGzJb6p1GNyos=;
+	b=hf4rcQBiomqFrBJU3JnfmnetxX6vGBbqVXWv9i3QL9WnvQEHISMWaSEwg7xgeQBtwH4t
+	 5iUb9VEirRu9TdDeeJcXlxGqsKJErfsPgwiAQRCY17Iz1KqNQP97c9MYOquS3ylJoQ49f
+	 JLTegyf7ukf/fZ6G5/vPoS7itOXnx2uTjq+AyhjsYIsZ4TAHBGFFblZ/v/E+cFVqGiYsw
+	 OZ5UQqlvltZkUSw5DrFwv7QmYTb3HJb56lRArBZUSAJ1rFGEgTHD2WkuGes2a5mxmRLWC
+	 L3Wdk0PjMbXidngb4+i1I+7dkh2UbQ9zhe03G/tVPobt2PSavc0XgUx/GaA+L9DwU9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zEpVZPmi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BVDx1eJZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240AE606A32D;
-	Fri,  4 Dec 2026 13:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC92606A32F;
+	Fri,  4 Dec 2026 13:06:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zEpVZPmi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40D61F000C2;
-	Fri,  4 Dec 2026 13:06:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BVDx1eJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AABF31F000C2;
+	Fri,  4 Dec 2026 13:06:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389613;
-	bh=0PJuPYy7ihvrpxnu9L+Fg6ZGppdIKq9P8pgNlX4fkrs=;
+	s=korg; t=1796389616;
+	bh=VsskHlXG+RnY9Tut17k8S6r4vIbtw+FGzJb6p1GNyos=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zEpVZPmiTbKn5OtyAQ7ZL+SS111cNVYuwWjypTDgtk4liJaUiBXg/bjxB97s4n1FZ
-	 oWlVtIFdJzeO/wcUWoXvEG2Hx0Ct0heBdcIjHWsGW2s7DyfUjPcl03zUcCjePxcHvb
-	 eeYigI/M6Vc35Nfbv0mk8iwRJUd1BKWGUulM/qxQ=
+	b=BVDx1eJZZfg8/VKw8eP9ySTOXrPFniy4mP3qQo+C+1x/xjmnLYlzfDKd8vEd2SC4c
+	 ZxcEr/FPase2Qhd8+cu4eVG5ODrV/+pkYd2Ja8QFZFSqUSkoMuuzkInfLoLP/1vuDU
+	 ZJuEXsLGP79fuGmiPdIXWUv25TOfdfvzI/7Lama8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stephen Rothwell <sfr@canb.auug.org.au>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Bagas Sanjaya <bagasdotme@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>
-Subject: [PATCH 6.1 1059/1059] net: phylink: fix sphinx complaint about invalid literal
-Date: Fri,  4 Dec 2026 19:09:50 +0900
-Message-ID: <20261204100711.385496844@linuxfoundation.org>
+	NeilBrown <neilb@suse.de>,
+	Chuck Lever <chuck.lever@oracle.com>,
+	Dickson Wu <dickson.wu@certik.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 1021/1059] llist: add interface to check if a node is on a list.
+Date: Fri,  4 Dec 2026 19:09:12 +0900
+Message-ID: <20261204100710.420225242@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,51 +69,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: NeilBrown <neilb@suse.de>
 
-commit 1a961e74d5abbea049588a3d74b759955b4ed9d5 upstream.
+commit d6b3358a2813bb14791259a2227d9af1e7019ca0 upstream.
 
-sphinx complains about the use of "%PHYLINK_PCS_NEG_*":
+With list.h lists, it is easy to test if a node is on a list, providing
+it was initialised and that it is removed with list_del_init().
 
-Documentation/networking/kapi:144: ./include/linux/phylink.h:601: WARNING: Inline literal start-string without end-string.
-Documentation/networking/kapi:144: ./include/linux/phylink.h:633: WARNING: Inline literal start-string without end-string.
+This patch provides similar functionality for llist.h lists.
 
-These are not valid symbols so drop the '%' prefix.
+ init_llist_node()
+marks a node as being not-on-any-list be setting the ->next pointer to
+the node itself.
+ llist_on_list()
+tests if the node is on any list.
+ llist_del_first_init()
+remove the first element from a llist, and marks it as being off-list.
 
-Alternatively we could use %PHYLINK_PCS_NEG_\* (escape the *)
-or use normal literal ``PHYLINK_PCS_NEG_*`` but there is already
-a handful of un-adorned DEFINE_* in this file.
-
-Fixes: f99d471afa03 ("net: phylink: add PCS negotiation mode")
-Reported-by: Stephen Rothwell <sfr@canb.auug.org.au>
-Link: https://lore.kernel.org/all/20230626162908.2f149f98@canb.auug.org.au/
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Reviewed-by: Bagas Sanjaya <bagasdotme@gmail.com>
-Signed-off-by: David S. Miller <davem@davemloft.net>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: NeilBrown <neilb@suse.de>
+Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/phylink.h |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/linux/llist.h | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
---- a/include/linux/phylink.h
-+++ b/include/linux/phylink.h
-@@ -610,7 +610,7 @@ void pcs_get_state(struct phylink_pcs *p
-  *
-  * The %neg_mode argument should be tested via the phylink_mode_*() family of
-  * functions, or for PCS that set pcs->neg_mode true, should be tested
-- * against the %PHYLINK_PCS_NEG_* definitions.
-+ * against the PHYLINK_PCS_NEG_* definitions.
-  */
- int pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	       phy_interface_t interface, const unsigned long *advertising,
-@@ -640,7 +640,7 @@ void pcs_an_restart(struct phylink_pcs *
-  *
-  * The %mode argument should be tested via the phylink_mode_*() family of
-  * functions, or for PCS that set pcs->neg_mode true, should be tested
-- * against the %PHYLINK_PCS_NEG_* definitions.
-+ * against the PHYLINK_PCS_NEG_* definitions.
-  */
- void pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
- 		 phy_interface_t interface, int speed, int duplex);
+diff --git a/include/linux/llist.h b/include/linux/llist.h
+index 85bda2d02d65b..dcb91e3bac1cc 100644
+--- a/include/linux/llist.h
++++ b/include/linux/llist.h
+@@ -73,6 +73,33 @@ static inline void init_llist_head(struct llist_head *list)
+ 	list->first = NULL;
+ }
+ 
++/**
++ * init_llist_node - initialize lock-less list node
++ * @node:	the node to be initialised
++ *
++ * In cases where there is a need to test if a node is on
++ * a list or not, this initialises the node to clearly
++ * not be on any list.
++ */
++static inline void init_llist_node(struct llist_node *node)
++{
++	node->next = node;
++}
++
++/**
++ * llist_on_list - test if a lock-list list node is on a list
++ * @node:	the node to test
++ *
++ * When a node is on a list the ->next pointer will be NULL or
++ * some other node.  It can never point to itself.  We use that
++ * in init_llist_node() to record that a node is not on any list,
++ * and here to test whether it is on any list.
++ */
++static inline bool llist_on_list(const struct llist_node *node)
++{
++	return node->next != node;
++}
++
+ /**
+  * llist_entry - get the struct of this entry
+  * @ptr:	the &struct llist_node pointer.
+@@ -249,6 +276,21 @@ static inline struct llist_node *__llist_del_all(struct llist_head *head)
+ 
+ extern struct llist_node *llist_del_first(struct llist_head *head);
+ 
++/**
++ * llist_del_first_init - delete first entry from lock-list and mark is as being off-list
++ * @head:	the head of lock-less list to delete from.
++ *
++ * This behave the same as llist_del_first() except that llist_init_node() is called
++ * on the returned node so that llist_on_list() will report false for the node.
++ */
++static inline struct llist_node *llist_del_first_init(struct llist_head *head)
++{
++	struct llist_node *n = llist_del_first(head);
++
++	if (n)
++		init_llist_node(n);
++	return n;
++}
+ struct llist_node *llist_reverse_order(struct llist_node *head);
+ 
+ #endif /* LLIST_H */
+-- 
+2.53.0
+
 
 
