@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384915;
-	b=LLoaVY26y52lDoBuFp8KRXnccfxTymNJRJxsRogaWs6IOVf37ovKjMdB+hGfy1ZU/+mX
-	 A9RjNxo+jLTJ9iZV5E2Kr5qKify0j+9YFKgwmOQ0Sd7XHkgMb0BbukoSsRd55o7VZGe3A
-	 0X3PxNtdc8pJcZ9mVLNV7lg5UgEqWByq9Hiqgbj3eqhpAMel3qYj7vBEOZ4QdkRSRvqao
-	 3XVEuHUcF+ug202/fPt+2tKp1aZZIlosXc2GsvzQrvsUCiC9Oon1fl4KK4reo+iP7Yjpq
-	 yEfExvsxLaM2F59Pns+ZZofgCAs1dnt079gR3H0SPRsnyK5ZOLWQkEwfgURyGdj0JdA==
+	t=1796384917;
+	b=QcZ2WY+w+06O+3lNNKd9iMWAoOxOUDPqPhX3BaV60E1P1hqKIgxouf8NURCGeumYJRHW
+	 POJR//XrFYl/c03DuoYgIZAPI6dnWQjtZ9tJPbK/VMAipCOs1uhwxdIZq3gjR1Cam7dlG
+	 Dcx8Lk6a0hIcWK+Dxnqq2pCU0v8BQccoXE6Ns+6RiqPbQ1LJsPjHAIFHw4ctS0+h3yUP3
+	 dJJcjNLqxv0mnfvY9T6JJ0lNJl5j4T42PDUd13C45gDXoSdRsz4oTslCXcHDQUf+2h2cX
+	 vyg3iZFhJMArWMmhpjhFLQGmm9r7Kgsgk+b80Y3CVix+5TgM9da8FsUUlL2NmUXOfcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384917;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IPFId8DMkhgFLgifHV8dDslkMvNH6iCIJcJLSz4Kh6E=;
-	b=QEmSUQdn+y461Dp4eRsYdEJqh+ViT422ESIV4uxhgD6edJiomDq774rKZGRLDqDxtvHT
-	 OC1qfhaMNdjsR8EfZkiilWXLfEYi5uF/b+GC5cx/mfJ8O6fLdhKJnZSQ7Rsd9lHuXfiOl
-	 2ddsrZo4uIGBrpcd7TPYSBhfthDLEYe1WmoCAMCHSHh2YmzvnlDRwpbEdHaiciDlqYYzc
-	 c1JxPURgFJB8VFdQxmVjS0+qgkN9wZB23rRlC+e0ceEC6syUa242F0nq52AXQEa20wYPm
-	 mtGcstxIRrReuZwOGKFvQ573C9pPVoVRHzENTcixRMskOFG9FK4zoDxlpRxyFv2fA0g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6+DMAAVhwtF8rM1okFJTZXsWMf3T+Ak/i7IhnI763uo=;
+	b=TufDGAdFke0ugflkxXMDTqcEaA97UJ75deN66BH9l3Kz1zRgNsLi08yJFwia21ATnxlv
+	 eNcZkw7wj3Vcauk/oct7ttfwMlpK7d4V79gLI7ZFeG1ovCTpdYGP/2vygphOoEQeS9MwB
+	 GOoVPQ0JK3MwKqDrByFnJToTTFH+pxWUmtYLzptXnb2tH9xSWPEFxx5fgNXrcPUNZENBt
+	 dpAh3i7Hh4gZe8f8XEa2PGLAXSu7d4SuDkir0ZhBc4hg1sN9HIl5w7ETALxvg9UOiI9D3
+	 xCb6/mx/65lAFpW8RgL8VbZvwsL2Q1vzPpjozojllJUeA4w/3gbCSb3UBGKvuWzqlRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xrQPIrGh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LP5BsaWn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E947C606A322;
-	Fri,  4 Dec 2026 11:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42587606A322;
+	Fri,  4 Dec 2026 11:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xrQPIrGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6331F000CE;
-	Fri,  4 Dec 2026 11:48:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LP5BsaWn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2AA01F000CE;
+	Fri,  4 Dec 2026 11:48:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384914;
-	bh=IPFId8DMkhgFLgifHV8dDslkMvNH6iCIJcJLSz4Kh6E=;
+	s=korg; t=1796384917;
+	bh=6+DMAAVhwtF8rM1okFJTZXsWMf3T+Ak/i7IhnI763uo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xrQPIrGhKkipATYDcmf0DUlcYUVdtwyYqFif9ZFGBWHxmetGGKws6bB0MCH7MCJge
-	 o6j3DvaaxozlI4D3hs1gj4a0sfGQIBGPwfgsfT7N2DAgyyjjrr2lRCJiaEvG5RQ+A1
-	 BQ4qUHrgWjx3RiHOTeYFI6Zc4bqlPkGrWIXTjsCU=
+	b=LP5BsaWnVlsexL4FOMyKcuo/fRCd+CCg4jYqt9oyCJTgk99DDSFR4avB9+qXnSJ66
+	 +fFiawf+Weix9utS7Qx/V7kbHojwaF0Qx/BfNqZm9ki+tPeYhE4LBBaOU/Kmpj1Mu2
+	 pLsIiLdQdGmKfeWjX7PiJzUpLBFLAIzyEiL+3W2k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrei Vagin <avagin@google.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	"Chang S. Bae" <chang.seok.bae@intel.com>,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0346/1167] x86/fpu: Fix potential underflow in xstate_calculate_size()
-Date: Fri,  4 Dec 2026 18:56:13 +0900
-Message-ID: <20261204100711.003281729@linuxfoundation.org>
+Subject: [PATCH 6.6 0347/1167] tools/nolibc: fix FD_SET(), FD_CLR() and FD_ISSET() on 64-bit
+Date: Fri,  4 Dec 2026 18:56:14 +0900
+Message-ID: <20261204100711.029341138@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -64,61 +62,76 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Andrei Vagin <avagin@google.com>
+From: Danish Khateeb <danishkhateeb03@gmail.com>
 
-[ Upstream commit f1751b220bc8a9bd2dc38ecf61f5c29f3826ace0 ]
+[ Upstream commit 929ea5b3481fdbbb419f3986703280fb2b819504 ]
 
-xstate_calculate_size() calculates the size required for a given set of
-xfeatures. It determines the topmost feature by finding the most
-significant bit in xfeatures using fls64(xfeatures) - 1.
+Since commit feaf75658783 ("nolibc: fix fd_set type"), an fd_set is an
+array of unsigned long, but the FD_* macros still build their masks as
+an int or an unsigned int: 1 << n in FD_SET(), 1U << n in FD_CLR() and
+FD_ISSET(), where n is the fd modulo 64 on 64-bit architectures. So:
 
-If xfeatures is 0, fls64(0) returns 0, and topmost becomes -1.
-Previously, topmost was unsigned int, so -1 underflowed to UINT_MAX.
-This caused the subsequent check `topmost <= XFEATURE_SSE` to fail, and
-the code proceeded to access xstate arrays using topmost (UINT_MAX) as
-an index, leading to an out-of-bounds access.
+- FD_SET() of an fd with n == 31 sets the bits for n = 31-63, as
+  1 << 31 is negative and gets sign-extended.
+- For n >= 32 the shifts are undefined. x86-64, for instance, masks
+  the shift count, so FD_SET(40) and FD_ISSET(40) use the bit of fd 8.
+- FD_CLR() zero-extends ~(1U << n), so it also clears the bits for
+  n = 32-63, whichever fd it is given.
 
-  [ bp: Remove text explaining what the patch does. ]
+select() on fd 40, for instance, fails with EBADF, or watches fd 8
+instead if that one is open.
 
-Fixes: d6d6d50f1e80 ("x86/fpu/xstate: Consolidate size calculations")
-Signed-off-by: Andrei Vagin <avagin@google.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Alexander Mikhalitsyn <alexander@mihalicyn.com>
-Reviewed-by: Chang S. Bae <chang.seok.bae@intel.com>
-Link: https://patch.msgid.link/20260925162454.1403405-6-avagin@google.com
+Build the masks from 1UL.
+
+Fixes: feaf75658783 ("nolibc: fix fd_set type")
+Assisted-by: LLM
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+Link: https://patch.msgid.link/20260925211600.119116-3-danishkhateeb03@gmail.com
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+[ sashal: Applied the three 1UL mask changes to fd_set macros in types.h because the upstream sys/select.h file doesn't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kernel/fpu/xstate.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ tools/include/nolibc/types.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/kernel/fpu/xstate.c b/arch/x86/kernel/fpu/xstate.c
-index 255ff8f6c5270..e0bcbbf7267a3 100644
---- a/arch/x86/kernel/fpu/xstate.c
-+++ b/arch/x86/kernel/fpu/xstate.c
-@@ -559,12 +559,14 @@ static bool __init check_xstate_against_struct(int nr)
+diff --git a/tools/include/nolibc/types.h b/tools/include/nolibc/types.h
+index ff422a6d3277e..4305c2d1cb08a 100644
+--- a/tools/include/nolibc/types.h
++++ b/tools/include/nolibc/types.h
+@@ -128,7 +128,7 @@ typedef struct {
+ 		int __fd = (fd);					\
+ 		if (__fd >= 0)						\
+ 			__set->fds[__fd / FD_SETIDXMASK] &=		\
+-				~(1U << (__fd & FD_SETBITMASK));	\
++				~(1UL << (__fd & FD_SETBITMASK));	\
+ 	} while (0)
  
- static unsigned int xstate_calculate_size(u64 xfeatures, bool compacted)
- {
--	unsigned int topmost = fls64(xfeatures) -  1;
--	unsigned int offset = xstate_offsets[topmost];
-+	unsigned int topmost, offset;
+ #define FD_SET(fd, set) do {						\
+@@ -136,7 +136,7 @@ typedef struct {
+ 		int __fd = (fd);					\
+ 		if (__fd >= 0)						\
+ 			__set->fds[__fd / FD_SETIDXMASK] |=		\
+-				1 << (__fd & FD_SETBITMASK);		\
++				1UL << (__fd & FD_SETBITMASK);		\
+ 	} while (0)
  
--	if (topmost <= XFEATURE_SSE)
-+	if (!(xfeatures & ~XFEATURE_MASK_FPSSE))
- 		return sizeof(struct xregs_state);
+ #define FD_ISSET(fd, set) ({						\
+@@ -145,7 +145,7 @@ typedef struct {
+ 		int __r = 0;						\
+ 		if (__fd >= 0)						\
+ 			__r = !!(__set->fds[__fd / FD_SETIDXMASK] &	\
+-1U << (__fd & FD_SETBITMASK));						\
++1UL << (__fd & FD_SETBITMASK));						\
+ 		__r;							\
+ 	})
  
-+	topmost = fls64(xfeatures) -  1;
-+	offset = xstate_offsets[topmost];
-+
- 	if (compacted)
- 		offset = xfeature_get_offset(xfeatures, topmost);
- 	return offset + xstate_sizes[topmost];
 -- 
 2.53.0
 
