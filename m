@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388693;
-	b=e0kzCyH6RygAwgq+XTkcpYzeYydRVU84JPcQ2VUuW11+NxnSDKaChvVtLncwkdDD5BLR
-	 S/rOD7Lif9F8d8GKfStribvkX05YeMFEzny5wA5JeRvHHZyVvLlRFFSxv0s/AKKhfMV7G
-	 zQmOkgq5Y7XrmYrpGDFsGbvB5bRC8E6/g0uZrSlx4wW+vr31892MFVxGkxdwCh74W9v4a
-	 pPBXsrG3wAYAfqglYNrv3/kPXg86D18WEGtAw5P9sXMxjjm/prGO7tgIn9V4TH2xPgWIs
-	 BiUvOJUQoiAfJiXwXr0e9ytwOg/cUEfNDU4QPCtxQR5HLkqQk6y16b4G34rLwT2nXoA==
+	t=1796388696;
+	b=oFPuK9h6pEg12wbR3WdyMdHCssmomxtBLXTU/lC1HK6Rs+9kxxBhjQPByagwcI6p9VbI
+	 tUn+1m9UnCcyFTCKTglsBo80Eze+IAkF4u26SVC8PWRUo9WMYkqcnKHtgwomS0m/WsCSE
+	 z84UfGoXmLYOJ1o/ExieZGW6J/tfCiDtR0tBJq9G4Q9nl3sVrGNIHMfW7sEkwcKfNLtT0
+	 2FPrnpmVcZd8uEUD9QY3Oo0KtNJ+Uh4aCN2x+lVeF+8fxanVm1KDVSV9MJWRCj1SOzjso
+	 eJ1avBRKFdD66+Ak4O5BGW8SScVQywG/sI6wHoDPb5VEfjCKzV7itytFWeg2Vyym3WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=C+q7Fwqm7Qr59mSuUVIKKJHOvuO9Yti4RC+zyyAGfXw=;
-	b=Cj/XN5hs0nN3bQu1XN35/3bPGHXLdBYZ3aP8pBxGEKxTfHNw4Wo+fo0XAXlqF0LMCFpL
-	 ouSt1UcIz7EbtgdQTaszgDBl0sG7KtD/G3x66y4KPoJNRaBIKR4YN2CcGLYRrCY6Qp1sL
-	 FjtCUq5rUIiJ6xSaugKz7u4pmf5UOaIVBwn4dKAJ5rhXA4sJrtLYFeiv5IT3Q57jonTUJ
-	 iouHRBJJJ7W33uU6ZCqbph0ByhTJ7DN8WHPgxH5NzKiIMh/8fP9VmP1MCvg5vM/mrYAdr
-	 ylTbQBEDsnyZuXxfpLQtF/yERf2YwCIOCPbTUvmu1agWl5HFE9kwM4d2vMqAhaE0zMw==
+	bh=7Wehq8np0kX3nAz8/6fD/U60y/47XecaBP0E0cllwFQ=;
+	b=PJTK6Axr1SSHnjSqpjpXu6ISFTJU+RL416eFZPXyiml3uOjU4tawNYeRAvfFA1duMq+G
+	 ckmQlDGLhz5AKGOubARRa0of8/qI+aKBDFXhqB4u2ChgtxsFYb4h89WpQhGyd2Vk7FBbt
+	 j0ivaLjAF/PPEOTNWrlbIZNuhcKEKbvWvIYJf9xYMK5uPY4Fe+Yj2pAhv64Z9r7BH6a1r
+	 LMyrcYQb16T1HyRf3m7E2XE8MGAv1XhAbOdbfLI82BCMB8aLNx/mfcssKO4/RYf9zMH9g
+	 MK2usPl1WGIIxaliS0cgYvWnEZYCaOrIw2ZP3VbRfGZ4Jbvo2QvhLW5eBlCdxxyZLOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ubyW4nXg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXBtwhxf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C408A606A330;
-	Fri,  4 Dec 2026 12:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA11606A32C;
+	Fri,  4 Dec 2026 12:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ubyW4nXg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B28C1F00A05;
-	Fri,  4 Dec 2026 12:51:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXBtwhxf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0AEB1F000C2;
+	Fri,  4 Dec 2026 12:51:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388693;
-	bh=C+q7Fwqm7Qr59mSuUVIKKJHOvuO9Yti4RC+zyyAGfXw=;
+	s=korg; t=1796388696;
+	bh=7Wehq8np0kX3nAz8/6fD/U60y/47XecaBP0E0cllwFQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ubyW4nXg42gtx5jUmTQuXu57tQLNA7fD9pRtVYtlwXYmIZdmNkxy/nDhdR5mgXhuz
-	 PjYrEHugC5q07KY4gpkryMGYc4Wuxu+d/zWTT+YJ/RXx5jhj7YT4UwbGJctJyseIXI
-	 7Lx7emWdYeZgJEmXCnuwDhO1deB8UUUAdGc0cUxI=
+	b=cXBtwhxf2dVQ1A2AJuQTP3gGTOnlc1gmckqgytZwgbgE1EBDuihz4ikmmVWR1BXzF
+	 8mo0OWZbw/oDtsim1FQn1L1ANfCOwgzbwwQDuVeFJDKee4jTkOlX4Kq+tHJJl2+sMF
+	 UsaGrtM202Z5PScwSIyklnmrH7EalyCV4PdEddV0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jiabin Deng <dengjiabin2023@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Cheng Yongkang <teel4res@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0667/1059] net/mlx5e: SHAMPO, Disable end padding when relaxed ordering is supported
-Date: Fri,  4 Dec 2026 19:03:18 +0900
-Message-ID: <20261204100701.307225927@linuxfoundation.org>
+Subject: [PATCH 6.1 0711/1059] fs/splice: clamp an over-reported write_iter result
+Date: Fri,  4 Dec 2026 19:04:02 +0900
+Message-ID: <20261204100702.394154404@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,59 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiabin Deng <dengjiabin2023@gmail.com>
+From: Cheng Yongkang <teel4res@gmail.com>
 
-[ Upstream commit 68c183619f24982a635930697bf8e148f2d78f71 ]
+[ Upstream commit 2d956723e82cddae8ff8e9da99a666217b02065f ]
 
-When SHAMPO and relaxed ordering writes are enabled, aligned RQ end
-padding can corrupt received TCP data. Due to reordering, alignment
-padding written at the end of one packet can overwrite data from the
-next packet.
+iter_file_splice_write() builds a bvec iterator of at most
+sd.total_len - left bytes and passes it to ->write_iter().  It then
+subtracts the returned length from sd.total_len and walks the pipe
+buffers by that length.  A ->write_iter() implementation that reports
+more bytes than the iterator held makes sd.total_len underflow and the
+dismissal loop advance pipe->tail past pipe->head, releasing a zeroed
+pipe buffer:
 
-The current RQ end padding selection avoids alignment padding for LRO,
-but not for SHAMPO. Extend the condition to SHAMPO to prevent this
-corruption.
+  Splice Exceeded! ret=7 tot=1 left=0
+  Oops: general protection fault
+  RIP: 0010:iter_file_splice_write+0xb6f/0x1170
 
-The issue was observed in a two-host test using a BlueField-3 NIC and
-an NVIDIA H20 GPU. In the original test with MTU 1500, 354 of 400
-transfers contained corrupted data before the fix. After applying this
-change, all 400 transfers across eight message sizes from 32 KiB to
-4 MiB, with 50 transfers per size, completed successfully, with no
-incorrect bytes or corrupted intervals.
+Commit a3de58b12ce0 ("netfs: Fix unbuffered write error handling")
+added the warning for this condition but only reports it.  Clamp the
+return value to the size of the iterator that was actually handed to
+->write_iter(), so the pipe accounting stays consistent even when a
+producer violates the iterator contract.
 
-Fixes: e5ca8fb08ab2 ("net/mlx5e: Add control path for SHAMPO feature")
-Closes: https://lore.kernel.org/r/CAFxp=AY2cVRQrZvB9WNnigbsobuw11NMG-cagHx0_V+ur2ToFw@mail.gmail.com
-Link: https://lore.kernel.org/r/atZKOtjrb9HKSNHF@dtatulea-c5.nvidia.com
-Suggested-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Fixes: 8d0207652cbe ("->splice_write() via ->write_iter()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiabin Deng <dengjiabin2023@gmail.com>
-Link: https://patch.msgid.link/20261110035723.26587-1-dengjiabin2023@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+Link: https://patch.msgid.link/179328314072.648427.13388575162083843840@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: adapted the splice write path to the older vfs_iter_write() call instead of the kiocb-based write_iter, so the clamp is applied after that call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en/params.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/splice.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/params.c b/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
-index 1b109a8499f2d..b8d5dd737920a 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
-@@ -867,10 +867,11 @@ static void mlx5e_build_rx_cq_param(struct mlx5_core_dev *mdev,
+diff --git a/fs/splice.c b/fs/splice.c
+index 26824470af974..0141a847aca65 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -686,6 +686,12 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 		ret = vfs_iter_write(out, &from, &sd.pos, 0);
+ 		if (ret <= 0)
+ 			break;
++		if (unlikely(ret > sd.total_len - left)) {
++			WARN_ONCE(1,
++				  "Splice Exceeded! ret=%zd tot=%zu left=%zu\n",
++				  ret, sd.total_len, left);
++			ret = sd.total_len - left;
++		}
  
- static u8 rq_end_pad_mode(struct mlx5_core_dev *mdev, struct mlx5e_params *params)
- {
--	bool lro_en = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO;
-+	bool no_pad = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO ||
-+		      params->packet_merge.type == MLX5E_PACKET_MERGE_SHAMPO;
- 	bool ro = MLX5_CAP_GEN(mdev, relaxed_ordering_write);
- 
--	return ro && lro_en ?
-+	return ro && no_pad ?
- 		MLX5_WQ_END_PAD_MODE_NONE : MLX5_WQ_END_PAD_MODE_ALIGN;
- }
- 
+ 		sd.num_spliced += ret;
+ 		sd.total_len -= ret;
 -- 
 2.53.0
 
