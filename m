@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388326;
-	b=4YTiJ2+il9BuEV+45sqR5fjgyoZjnVrREDR4yKDnTr6AWHu0dexDltOyb51o9s4/XXDI
-	 mBcw1pvhzLvBBFpZYPEFDV7k8pBDeDTn2b+DiGCNQ2YNMfh37X+13jT7bJwOJLT+yYkHD
-	 PcTtdx1PnC/dBT8Of+sAi892QxUVLV/zLi16Bppb9a6D9PB9nwzgNWdYGxr08fpvangot
-	 BPJNumfUwInpveUJh57HYHuS8P++XUUfokXmHQl0hf6GbfxLeQ26tEeq4H8hodxueyhY0
-	 Ohb6xqu4SezTLv6ssCQ0K5c/lZmVVUDxaxDALibcW7LcJ8hTOXfM45rr3xmNjAcpMPA==
+	t=1796388329;
+	b=k8kIKz1ej/2rsaBnveth5KWeTVttI+C8yvltbGv2P6suBugqF6c7yTB0JlTDQsEQN7Cn
+	 xChClJ7qiuGpX1tc+lH4cTuV4l+ZxmUCf694Nvk9aBZiTx+RlvN3ao3xHX+2IPkKyAtDs
+	 Ztfm/BEscg1AD7oQ3Z7JmOkLXjEGKKpLO9vAMbkzuug/KBJ2eDrVZXlATL/8FGKj4ULKJ
+	 cmqxDh/H/42hcWk0qf6FDfguG6nssloiEqxSaaASpqAtCydV/9bHPHT+ihKx/wkviN0c+
+	 sdRcNyyveHOg4tjx9BRbnhWPkgYdVrOamsOecx2PMV3gYL3VsrRt/mW//xicRiSFkLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388329;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hoh19nW6GmyH7+3+00jsMQ7hiAJt4BtwWTTJDpEHmR8=;
-	b=e4AzqkEoIyumhyOfkThkx1ZJ7utHEFI+veWTmxS1hAm5dmQqZCAjsVJZqc0RCn8MSmnj
-	 U+VSaSAaws0F/a0hD9jIaKf58MitgZVj4g/OCzuJaBwO6RUC9dqw50umt8XFZveimrZ6p
-	 xNsRYyUL184Of1GuN4doAp6605D13yKxTgCrGIoiM0m09xsPvV42FTZjMHKGVpD4UhCEv
-	 74pRQlut2/ghAcXCIyPe8yNkALl5s0TaD6WwJc40SCru47LmPsty1OHgFN/OBvYjDlkkT
-	 AMdx0Gs98GG0WzSlFQ74jyfDYVSSD4hObf1x6y7pxGOeK9BfsBv3qRAEnTWmPH+MLRg==
+	bh=KbBSJgdbdLJR/8smmiD7eJefWx5Reu/0ydxSLSo9AkU=;
+	b=FchucWmmU9neiv1Ed/QgNeuEV3NAak7ZgZi1RUZvJFX3Q7150dKNsHreb2l7WdUUzx7S
+	 JyDWutkgbxRhq83Nm5y3bwsWsIqAFQKfiWI/CBpPKn183lKOeBAizURuoQuFkhaUTeern
+	 nt9RyE0Y892PawY/EKPbqItblzdyx1YiazSfDZuvZaGS/2VrIqMlqSggRX3y9dtweEKat
+	 4OAvn5xVMUfG2LZZ6k2jKUS9DYpszFrc9as3GUVc+NmFNVSShlB5H+gjHmquiR3VBHuT4
+	 QWOoQ/oOdyVvG+LNfRUjJrRsamOUifvNHP2V7GigPwmsOxgmt3Ua2akrOkuo+EHn/5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nY6IQ1HD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pUFY0xTw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57F3606A322;
-	Fri,  4 Dec 2026 12:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E431A606A322;
+	Fri,  4 Dec 2026 12:45:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nY6IQ1HD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA3D71F0092C;
-	Fri,  4 Dec 2026 12:45:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pUFY0xTw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54EE01F00897;
+	Fri,  4 Dec 2026 12:45:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388326;
-	bh=hoh19nW6GmyH7+3+00jsMQ7hiAJt4BtwWTTJDpEHmR8=;
+	s=korg; t=1796388328;
+	bh=KbBSJgdbdLJR/8smmiD7eJefWx5Reu/0ydxSLSo9AkU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nY6IQ1HDDVhWcy7ax/elihg4pZck+a0vpw60d4u7BDepd/rPvjZG4k9PQAfzF2MJJ
-	 HE7KmyugmGpjfHu3EjlCRHIgaLD9pfSmPz7+NtlC60gY1Hy0yFufR7wOasWOFINjMZ
-	 3fyfAc5UUssIDarhYIGdUSn5yh4n1MwhZnDFpEXw=
+	b=pUFY0xTwrFdEocXgA0MOF20aOZ2aOnl7P3t0/laaQZBXN0rgLmbSF6DXPdHceU4Q0
+	 7XoZMn75ktFTRaW14GKUlIfbt6yHLcGWxVsZAbQWnCEeneGcSmRqXzZNMbAQxFbuYl
+	 tR07Esj61ojPMVIV3CtZeiQJtvbuRjjElztP6Ng0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.1 0571/1059] dm-cache: fix NULL pointer dereference on open failure
-Date: Fri,  4 Dec 2026 19:01:42 +0900
-Message-ID: <20261204100658.944630788@linuxfoundation.org>
+Subject: [PATCH 6.1 0572/1059] dm-cache: fix ending a cursor that never began
+Date: Fri,  4 Dec 2026 19:01:43 +0900
+Message-ID: <20261204100658.987927687@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,33 +68,33 @@ Content-Transfer-Encoding: 8bit
 
 From: Mikulas Patocka <mpatocka@redhat.com>
 
-commit d12afc2f9ed6e14019fed9c02a74ad699915dc85 upstream.
+commit 421420758be348cb90715bfaa26e1211a12ff1d0 upstream.
 
-When __begin_transaction_flags in metadata_open fails,
-dm_cache_metadata_close is called. dm_cache_metadata_close attempts to
-execute list_del(&cmd->list);, but the "cmd" object is not on any list
-yet, thus it crashes with NULL pointer dereference.
-
-Fix this by initializing cmd->list after cmd is allocated.
+If dm_bitset_cursor_begin fails, dm_array_cursor_end(&cmd->hint_cursor)
+is called. However, cmd->hint_cursor was only initialized if the variable
+hints_valid is true. Thus, we must also destroy hint_cursor only if
+hints_valid is true.
 
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Assisted-by: Claude:claude-opus-5
 Cc: stable@vger.kernel.org
-Fixes: 9b1cc9f251af ("dm cache: share cache-metadata object across inactive and active DM tables")
+Fixes: 629d0a8a1a10 ("dm cache metadata: add "metadata2" feature")
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-cache-metadata.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/md/dm-cache-metadata.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 --- a/drivers/md/dm-cache-metadata.c
 +++ b/drivers/md/dm-cache-metadata.c
-@@ -765,6 +765,7 @@ static struct dm_cache_metadata *metadat
- 		return ERR_PTR(-ENOMEM);
- 	}
- 
-+	INIT_LIST_HEAD(&cmd->list);
- 	cmd->version = metadata_version;
- 	refcount_set(&cmd->ref_count, 1);
- 	init_rwsem(&cmd->root_lock);
+@@ -1450,7 +1450,8 @@ static int __load_mappings(struct dm_cac
+ 					   from_cblock(cmd->cache_blocks),
+ 					   &cmd->dirty_cursor);
+ 		if (r) {
+-			dm_array_cursor_end(&cmd->hint_cursor);
++			if (hints_valid)
++				dm_array_cursor_end(&cmd->hint_cursor);
+ 			dm_array_cursor_end(&cmd->mapping_cursor);
+ 			return r;
+ 		}
 
 
