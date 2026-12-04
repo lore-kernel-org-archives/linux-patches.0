@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381762;
-	b=ZumFMImLUpYqHLEIJsMjLtb1CCnqv6kNgxjTDDYZwSBl28P5th0hyS4qdE10/IIUTaT9
-	 JkL0/iHGviCFvuypMSJZLss01wS1jjLxW0+FBes/kDwvwfKgvvQwBkzRAHi/i868pmEjM
-	 CY5dM/xRfFCOBI+Mz0TzcMOTQXHhREMca/+G7e2VSUYnaGiAopcYtaIITx87JkZZ7jL11
-	 PRFdkxtzfTshx383LRf3jjJhcc85GQeeofdxHaVWo3hBaeD1PdwHXZKfwE0TgaO23cdAC
-	 Tlw4IOxzg5T8HDR4oWQ8YBhBjB317FqiGxqd79LMzlTvLBMHrmMml8lcJnGzGVAQZ4A==
+	t=1796381764;
+	b=0TcyAmrC9mhdzUZev9sTcX1NlC/W0grioNkK2p9aDPTnoWe95GWMbwchetOoRY2SgHW5
+	 UWTLU9vSkbJffd0XGXBjP/l7bedtG4jgkE72jebcunPvnfp92fpvFfbTg/GXGjA3jICHY
+	 aTVTRGSBxfZb7zHjZuJlcd4ZMNTYRSpaSvsNUFyK7hWJI9fZGBiaw+xjfEH0u+O/ngoNH
+	 Zmszmo+vS+v6luobVJWjuA5MbUYAk3wFXKZTwVywI12/CA0wBjRIuZ0XUcIBOM/IVCq/5
+	 c1bOdqKjAZfBGua2rYpoutvymTMd0V+yS7N3uuYzmo3FncHedgr9moUl71hxvDbWa8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381764;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zLiesvlgXawW6I03nh+Up2WCh1g9VR9YidaPMiKcMWA=;
-	b=VMHI9pXJRmvoT77v6LzYUWzvCpO19ogxjjOHhu5cTexb0vB+AamaHpnloLDLpddLtU51
-	 BB5CMjC3Fpw7xMDiXI3TjVTWPN88KUXgBU5PkvvGJ3SVQHnzF/S2Alj50kIE1Mf80advu
-	 B/Myxt/i3Iv2DQFvZMzcK11VQNyvOra6rema5AXUc5Iin0foAOgcYUtk9wFLZLRUpU6Do
-	 bTYytz7x6ANYCLZ9HWyPBShl3w//RkgYdBI0pj9yJPAYBnbF4CeumxQvjCjD+TKqPgtgP
-	 nsQHU+AF1gy7TkVgrVEH06Iv/A5RhzkYBS0EZ8R9jg15VYSg5x5KlLC/K83ZuQVwggA==
+	bh=7MOC1GWNDLrxV60T/+pSo4O2rWgiAKzl+MMQ9Su+Wtw=;
+	b=T8t63CXbDSFVxUKccUvUJ1oo9GfX3bhyn/Yhx/XFrehxR+PHUF4O4oujB0unbv0C+j93
+	 OjxKN6vZ3uzXPLZ+TOO9/WLsVP2/aR/x9HxufchGChC7ZKPCzrn3F0KKfiv9VCV5E9NNs
+	 OH+dSaWB6vXTOVHixl9nbDN4YCHoOGFf0/cu0UqArKodYiWKtUOUg2I9ehQncxHNELoVr
+	 PO644p4deQoeXhz7Iwp67bMYy21CQ9xMJQPEMndFqoj/1v0F4IVabas6i4mQFJOJUbtsV
+	 6r6HZAcy8NU7xWb3O1DwhZQdeaBO3+LgZDScdEXnmEXsN6AMLVpjdSAIYsXnvmCvwCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NRzSY1Pw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PAqCN3eS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057F5606A682;
-	Fri,  4 Dec 2026 10:56:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690FF606A681;
+	Fri,  4 Dec 2026 10:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NRzSY1Pw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71FB41F00897;
-	Fri,  4 Dec 2026 10:56:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PAqCN3eS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30721F00A08;
+	Fri,  4 Dec 2026 10:56:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381761;
-	bh=zLiesvlgXawW6I03nh+Up2WCh1g9VR9YidaPMiKcMWA=;
+	s=korg; t=1796381764;
+	bh=7MOC1GWNDLrxV60T/+pSo4O2rWgiAKzl+MMQ9Su+Wtw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NRzSY1PwWHMuvA1BjKC3/olATizAza0o9jIOZb8w3uxE2/VdFK7HTluxjCO94bcfa
-	 Rhl/jJKYtBp4lvPWtxolFzVAY2T6gs0Un8eCsBPbNT6ix5TMUrHTdbE11P6m1hMYiS
-	 sgbytF0oOjlYrLVEUBy79sLaRl/QVD1cAz/tyiFA=
+	b=PAqCN3eS+DYmoNfWJr8Dz6gcqfGZ2HwJUnx9M3meJvssOA1DAeVulk7vemg4ewNM3
+	 rTDwn+DAm5edINdZJFlw1z06Cqr0lWpegNFRcOJapKFsu6rhbKh7iOlcc7Kwwh+dMt
+	 qRWPVBKfUEsWe8TTuLGR0r5t1mL7HnFEL6TLZdZk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 162/703] s390/cert_store: Do not search the process keyrings for the cert_store keyring
-Date: Fri,  4 Dec 2026 19:01:01 +0900
-Message-ID: <20261204100632.199415262@linuxfoundation.org>
+Subject: [PATCH 6.18 163/703] s390/cert_store: Validate hash length in check_certificate_valid()
+Date: Fri,  4 Dec 2026 19:01:02 +0900
+Message-ID: <20261204100632.224348204@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,58 +70,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 5ac71bb84e34337d7be280d2c06ff9cae77b7bcf ]
+[ Upstream commit 8b4e340f7742c8c3b12353e882ad5d4d25c7acc9 ]
 
-find_cs_keyring() first searches the user session keyring for the
-cert_store keyring, and falls back to request_key(), which searches the
-thread, process and session keyrings of the calling task. Any keyring
-named "cert_store" found this way is accepted.
-
-cleanup_cs_keys() then invalidates and unlinks all of its keys, and
-clears and invalidates the keyring itself, without checking permissions.
-If the refresh is triggered by a task which inherited a session keyring
-that contains a keyring named "cert_store" not created by this code, this
-keyring and its keys are destroyed.
-
-create_cs_keyring() always links the keyring into the user session
-keyring, so the first search is sufficient. Remove the request_key()
-fallback.
+Validate that vc_hash_length is SHA256_DIGEST_SIZE before checking the
+hash and use sizeof(hash) in memcmp(). This avoids an out-of-bounds
+read if vc_hash_length is incorrect.
 
 Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ arch/s390/kernel/cert_store.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 444766e89c2db..8941ca3ad4841 100644
+index 8941ca3ad4841..56b21b4689c4d 100644
 --- a/arch/s390/kernel/cert_store.c
 +++ b/arch/s390/kernel/cert_store.c
-@@ -353,7 +353,7 @@ static int invalidate_keyring_keys(struct key *keyring)
- 
- static struct key *find_cs_keyring(void)
+@@ -260,13 +260,11 @@ static int diag320(unsigned long subcode, void *addr)
+ static int check_certificate_hash(const struct vce *vce)
  {
--	struct key *cs_keyring, *us_keyring;
-+	struct key *us_keyring;
- 	key_ref_t cs_keyring_ref;
+ 	u8 hash[SHA256_DIGEST_SIZE];
+-	u16 vc_hash_length;
+ 	u8 *vce_hash;
  
- 	us_keyring = get_user_session_keyring();
-@@ -366,11 +366,7 @@ static struct key *find_cs_keyring(void)
- 		if (!IS_ERR(cs_keyring_ref))
- 			return key_ref_to_ptr(cs_keyring_ref);
+ 	vce_hash = (u8 *)vce + vce->vce_hdr.vc_hash_offset;
+-	vc_hash_length = vce->vce_hdr.vc_hash_length;
+ 	sha256((u8 *)vce + vce->vce_hdr.vc_offset, vce->vce_hdr.vc_length, hash);
+-	if (memcmp(vce_hash, hash, vc_hash_length) == 0)
++	if (memcmp(vce_hash, hash, sizeof(hash)) == 0)
+ 		return 0;
+ 
+ 	pr_dbf_msg("SHA256 hash of received certificate does not match");
+@@ -292,6 +290,10 @@ static int check_certificate_valid(const struct vce *vce)
+ 		pr_dbf_msg("Hash type is not supported");
+ 		return -EINVAL;
  	}
--	/* Search default locations: thread, process, session keyrings */
--	cs_keyring = request_key(&key_type_keyring, CERT_STORE_KEYRING_NAME, NULL);
--	if (IS_ERR(cs_keyring))
--		return NULL;
--	return cs_keyring;
-+	return NULL;
- }
++	if (vce->vce_hdr.vc_hash_length != SHA256_DIGEST_SIZE) {
++		pr_dbf_msg("Hash length is not supported");
++		return -EINVAL;
++	}
  
- static void cleanup_cs_keys(void)
+ 	return check_certificate_hash(vce);
+ }
 -- 
 2.53.0
 
