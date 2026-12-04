@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382461;
-	b=yyW3nm/Vr8MlNsqaHl6r6B3+XHbPYkWHSaxoBtGnEhvEL0w+q5AKAiKgAxNuMILNsj8A
-	 OswOGPx0f3wBS6kuw70tDbpdYIPLgxECP7oLKvTmQ3sWQRT+Sr1pBbT1UzKouW300wYWU
-	 jS1FWXfAkAi2LY4M7j3SErrxo22pYvjWmiZOPjNu1fHuyfyhPZec3iuzhnfV5xTMyOIbe
-	 4BqYlmmGxM3JQ7NhQGCvhYvIVoVr5sIni/pnyZ7CYlIFnBc8X0KqpIXtxo4812oCcFLNT
-	 SBuR/yS0nafP/307t2TvH9qhVAINuxEG/sCa/zEoKnrxqjG489oWIjuGH9pflO3RaDw==
+	t=1796382463;
+	b=ObP10fpvaLnqRjS56XHMBwUYwiIUWNDeVeKi9ZRzeG7npPeghFdte0Jy2G48kjbXIqfV
+	 nAMNK6izbCUvJv2wIxnMWtQFzk7UqQJi+UaUctvX/aXMQdS1vdZhyTrwZEoc1g5GV6+zF
+	 UxhFNpka7P1CnQyuLzZLrnoEdASKZgNuGzaGlJnjIrBqil46pqssWdFqkaMIXHyqhRF6y
+	 MBFamHf/gyzoT+ctB0UmPFPJcygli7Ny60EJII6gQTW/4BVbmrxKKspxtjGadR9TwNwI9
+	 XrCQNjY/iHHaobFOFERXwNRfOwaZMenrNlHr3zhkqPJJnV7u5p/Elu696FhZoGQbINw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382463;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OIZgPaFi7/ZDonrkVuBLKXCjMpEiQ1sQ2UuAMAuNdGY=;
-	b=GilGN3/GfP8smeYtavAXb61vmyOk/juG7cCLRnck1LvRA6ZknMCQb71sMpy86G024BBK
-	 BK4ZOxdlTio9DbN7/zgFRtmk0slUItCKF2FN1MGl1zXLx1kUbI90r2HzLauiGF1xxUJok
-	 wzXfgzTDHX7OO4lcoRcymIWZJXP9/rgbqGSzXF8P1avsEdtySml7PD3qc7zhKfmFrGKH/
-	 RV4SSC9vF5Rpr3qdy7++faupsr/TOYjmN/9g25ojNB16jQ44fqsqjZ6hZLna3LATSBBUV
-	 JTgT4p1jtcHIFl1a/Ss/OC+KW/vMyjOlpUXLzKWoeg12rlobgeQ8wCN0UTuCeKh9A+w==
+	bh=t6Lzrg7b0Hg6khUsihSWdbjg/hwMg5DHMdcjkiZl2eA=;
+	b=3mwOM94TXrwHFVbsjoeYk4gkGjiwgai+DPUT2p+e384da469QAUn85ugIX/7+IY1wUGV
+	 +iQ4mFp7xX41a3niys9FsLKERPx1iBwUnBiOMQSOcmSm99VrZnHDde+t3CFX0BIKA6YI3
+	 pMhZPORw4d4AHKcyzCxaN8zvgd3PkL9iHI20YEPUfTTkBmJKcTJrQ5h73PkBqNNbvGNSU
+	 ZzoNjKTEV366HWyCpF+1GiEla816W1ToTjn2qiD2HEADEHS3yR6cM6br9uNSut19EcwLG
+	 b4LEJsXmEbL2a2zP0YeuvyL24APGy1prIxipcPuJSBPH4OmDv4xgH68wjdFKb5Oqzsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQD5mVdc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AIIDLqim;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660F9606A335;
-	Fri,  4 Dec 2026 11:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F41606A32F;
+	Fri,  4 Dec 2026 11:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQD5mVdc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D92361F000CE;
-	Fri,  4 Dec 2026 11:07:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AIIDLqim
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4051F000CE;
+	Fri,  4 Dec 2026 11:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382461;
-	bh=OIZgPaFi7/ZDonrkVuBLKXCjMpEiQ1sQ2UuAMAuNdGY=;
+	s=korg; t=1796382463;
+	bh=t6Lzrg7b0Hg6khUsihSWdbjg/hwMg5DHMdcjkiZl2eA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iQD5mVdcjl53iMDLskMdH0ReANUGdihvP2U/2mseMj2R68bTx+xc4WIa17mPhrCLO
-	 eUW05M2xn12CfN75H/TD9oXOMJ7Mr/ZwYs5wA9HhQwDa0gig26uNJ8Nyq76trVoLmW
-	 I9Izg+jxxNmHJcEsto+k+dnJIvFL1Nn2+c36xwi0=
+	b=AIIDLqimIBgCZYPz5Vl3FKA6j1xRc8OyWV87aHuEPMsR8hHs/cmHHebTrKfS39c3s
+	 Rdb9EQ8gy21HccpJguDJZA+l1CXXtXA09vxD3rFhyVPGDN7K07I8p/JbHh6QXAVewo
+	 2W61e3OpALmfO/2gdwc+F5TKmwNMZF4rEe7tcrKQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Ryhl <aliceryhl@google.com>,
-	Gary Guo <gary@garyguo.net>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: [PATCH 6.18 465/703] kbuild: rust: disable function merging unconditionally
-Date: Fri,  4 Dec 2026 19:06:04 +0900
-Message-ID: <20261204100640.151516930@linuxfoundation.org>
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.18 466/703] mac802154: llsec: reject secured frames with security level 0
+Date: Fri,  4 Dec 2026 19:06:05 +0900
+Message-ID: <20261204100640.176342356@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,81 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Ryhl <aliceryhl@google.com>
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-commit 73bdf8773de4af2c2b7f49370191ae6d5aeddea5 upstream.
+commit 3e8c853c959e9637ed66ae1e55e0d3bb97372cc5 upstream.
 
-Function merging causes various different issues:
+mac802154_llsec_decrypt() handles every received frame that has the
+Security Enabled bit set.  The security level is taken from the
+auxiliary security header of the frame and is not required to be
+non-zero.  The only check that looks at level 0 rejects the frame only
+if level 0 is not allowed by the matching seclevel entry, the entry has
+device_override set and the device is not seclevel_exempt:
 
-* For CONFIG_CFI there's an LLVM bug causing functions with different
-  CFI hashes to get merged. This can lead to crashes at runtime.
-* For gendwarfksyms it causes functions with different CRCs to get
-  merged. This leads to broken MODVERSIONS information if the function
-  changes in the future so that it can no longer be merged.
-* Wrong backtraces when a crash occurs in a merged function.
-* Possibly also issues with pahole/BTF as the merged function's debug
-  info is lost.
+	if (!(seclevel.sec_levels & BIT(hdr.sec.level)) &&
+	    (hdr.sec.level == 0 && seclevel.device_override &&
+	     !dev->dev.seclevel_exempt)) {
 
-These issues are new to Rust because in clang, function merging is off
-by default, so these things have never come up before. Because of this,
-turn this option off for all configurations.
+Otherwise the frame reaches llsec_do_decrypt(), which sends every level
+other than IEEE802154_SCF_SECLEVEL_ENC to llsec_do_decrypt_auth().
+There ieee802154_sechdr_authtag_len() returns 0 for level 0 and
 
-[ The LLVM bug is tracked at [1]. Nick asked what function merging
-  refers to here, and Alice writes [2]:
+	req = aead_request_alloc(llsec_tfm_by_len(key, authlen), GFP_ATOMIC);
 
-    No, this isn't linker ICF. rustc doesn't pass --icf, and in any case
-    kbuild invokes rustc with --emit=obj and does the final link itself, so
-    rustc's linker arguments never come into play.
+looks for a transform with an authentication tag size of 0.  The key
+only has transforms for tag sizes 4, 8 and 16, so llsec_tfm_by_len()
+runs into its BUG().
 
-    What I'm referring to is LLVM's MergeFunctions IR pass
-    (llvm/lib/Transforms/IPO/MergeFunctions.cpp). It runs as part of the
-    optimization pipeline, within a single codegen unit, before any object
-    file is emitted. Clang only enables it with the cc1-only flag
-    -fmerge-functions, which the kernel never passes, so C code in the
-    kernel never sees it.
+The frame is not authenticated at that point.  A station in radio range
+can crash a node that has llsec enabled if it sends a frame that matches
+a configured key entry and a device table entry (source address, key id
+mode and key id are sent in the clear and can be observed), uses a frame
+type that has a seclevel entry and carries a frame counter that is not
+lower than the stored one.  No key material is needed.  The frame
+counter of that device is also updated before the BUG() is reached.
 
-    rustc, however, enables it by default whenever optimizing for speed or
-    size (opt-level 2, 3, s or z), which covers both kernel configurations.
-    It uses the "aliases" mode: when two functions have identical bodies,
-    one is deleted and its symbol becomes a GlobalAlias to the other. You
-    can turn it off with -Zmerge-functions=disabled.
+A frame with the Security Enabled bit set and security level 0 carries
+no protection and cannot be processed by the incoming security
+procedure.  Reject it before any key or device state is looked up.  The
+transmit side already leaves such frames alone in
+mac802154_llsec_encrypt().
 
-      - Miguel ]
+Found by LLM-assisted source review.
 
-Link: https://lore.kernel.org/all/avy_9SPRaPSKD8b4@google.com/
-Fixes: ac61506bf2d1 ("rust: Use gendwarfksyms + extended modversions for CONFIG_MODVERSIONS")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Fixes: 4c14a2fb5d14 ("mac802154: add llsec decryption method")
 Cc: stable@vger.kernel.org
-Reviewed-by: Gary Guo <gary@garyguo.net>
-Reviewed-by: Sami Tolvanen <samitolvanen@google.com>
-Link: https://github.com/llvm/llvm-project/issues/217629 [1]
-Link: https://lore.kernel.org/rust-for-linux/CAH5fLgidhnPbP=xXQ3162w6q0U6rWHPZ9Mu6-E5va4_CXyanOg@mail.gmail.com/ [2]
-Link: https://patch.msgid.link/20261118-rust-merge-functions-v1-1-fe86126522b9@google.com
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://patch.msgid.link/20261110-llsec-seclevel-none-v1-1-06ef143e467f@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- Makefile |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/mac802154/llsec.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/Makefile
-+++ b/Makefile
-@@ -607,6 +607,7 @@ KBUILD_RUSTFLAGS := $(rust_common_flags)
- 		    -Csymbol-mangling-version=v0 \
- 		    -Crelocation-model=static \
- 		    -Zfunction-sections=n \
-+		    -Zmerge-functions=disabled \
- 		    -Wclippy::float_arithmetic
- KBUILD_RUSTFLAGS_OPTION_CHKS :=
+--- a/net/mac802154/llsec.c
++++ b/net/mac802154/llsec.c
+@@ -1019,6 +1019,8 @@ int mac802154_llsec_decrypt(struct mac80
+ 		return 0;
+ 	if (hdr.fc.version == 0)
+ 		return -EINVAL;
++	if (hdr.sec.level == IEEE802154_SCF_SECLEVEL_NONE)
++		return -EINVAL;
  
-@@ -1037,8 +1038,7 @@ endif
- ifdef CONFIG_RUST
- 	# Always pass -Zsanitizer-cfi-normalize-integers as CONFIG_RUST selects
- 	# CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.
--	# Disable function merging as LLVM incorrectly merges functions with different KCFI types.
--	RUSTC_FLAGS_CFI   := -Zsanitizer=kcfi -Zsanitizer-cfi-normalize-integers -Zmerge-functions=disabled
-+	RUSTC_FLAGS_CFI   := -Zsanitizer=kcfi -Zsanitizer-cfi-normalize-integers
- 	KBUILD_RUSTFLAGS += $(RUSTC_FLAGS_CFI)
- 	export RUSTC_FLAGS_CFI
- endif
+ 	read_lock_bh(&sec->lock);
+ 	if (!sec->params.enabled) {
 
 
