@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386438;
-	b=giz2OGYrWLb2dYz7xij9Do318E5znP8+4tta+NU+PNTSo/sx7/gvXLm2yI2Se/aoPKjz
-	 7qQuyn1ymvr+xSCdl1nAleUkznbyW40tejbEq6l9pPsJlzndSIwMDx0J5qX+HxTyiz0Lf
-	 BMsMeU4JVput5ZO3NRXB8LZz8lE4SbzbdO7YoHax/o1Mr/t2/qL0qP+xo9s+9CtFVwJn2
-	 te7a/7xuqO+cxgY616PxD3A7SCZ/c7vneor2zqQId9e0P10+kKkmdOobUaGL1MMTJiAps
-	 tTG/HfPNnCQ62LjMfPyoHmS0PlbN4ZywAViL6ID0Mlr/s2nvq6YaoGenuw433c5O6hQ==
+	t=1796386440;
+	b=HFUF06GFXX9Vvp+b/Gs/4u9wUYXHiadI6u/c6t01/rsb0Kck9enXnJ5obeGCwD+BdC03
+	 TINHInzzlPwG5prcYfz/D2jd0Dcm3qSpnqk6i/aGxf/O0CinBRmsBsVe4rptrRDKMh1fs
+	 DT7/AZBfMc+yB5EsO/MiZ5Q7z/CpNdkUHoCZ9unrhXtHwRBhFIQPKGOD3lNtTXT9fKQTg
+	 QbXbWp5DVFHWfWzu4bibTa1uKf/+Mla8JnU/2AbVMg2gjrG6++W99SvuIHNfUMnisSoXC
+	 zDYDeX9m2jMBgasxkkWootJfgkjZWv22PgGcvxm4SETfQt71dcK2pvEW2rRzBjb7IEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386440;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p54QzGiQegEXQooH137TAy1yw+uiGGf5EHwfBgF5hWA=;
-	b=vV9Evo9eLH/7ppSNPQC9OKdM3s0ZCR3hkNtppyeKNSmAWLdk7TzNBsR3BG/OWc3/BJ5i
-	 oJX8pquYvHESYyYZF/S+JMM4aOMBi238ao0xcqVu83LOq3+hbcroc0YAbHgNiN6+niwFS
-	 4wahcYGAxN5KpkqOASNZQXrarCWCbo0icnLcFiaFsSerYYE1BPLn4o8W7qfqQoJMm6mkO
-	 k8+sClsDG8HPly29JdpO3FEGJ3ZEHQBEaftQHjAFMyjtJDrmqZum5rd1Oj79BBovnOE0i
-	 JFyL1hygKjtri8DeJppeBJXdt6ybpNB6wv207W1VwoYoSzv5qJQ9NHiVQJuP1HhaxHw==
+	bh=soYzEtKBzW7JtX3+ntTPckmxwOFL2DJ8JzX7pzpmKFw=;
+	b=k+T0RB5kcekgn/uy+kBteQGSuSVQP/Nr3CuHcNXNe95nEJiX276OLLwn5d1d182S4kSS
+	 TRtuQNt0n7tvBf5dNzBdzs9xTRjr8BVdAyZz4DGafd2sheW3oGZGZW1Qm6X0/wYqUVzGg
+	 /y7Zd/JqAHIIFPd3e+wuLm/3AZEfCrAqOvAiwsgg7lFoHQ37kFJlLJo0L/aaWfZ+aSEdD
+	 qZNR/YurffsO7ZF1f28nNz73xtPsx3IAVlPefRIYATqbmnzj4mtb7f198FVI6ICot6Ens
+	 acedSLQElyzGs8TtZUokEYx/HzjDIVr8wbWysOsGVF4yIBdSybyF+v7md1bzw2ZdNZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O3+QCRA6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MIMeiGvW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351D9606A322;
-	Fri,  4 Dec 2026 12:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440B9606A322;
+	Fri,  4 Dec 2026 12:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O3+QCRA6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A3E1F00897;
-	Fri,  4 Dec 2026 12:13:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MIMeiGvW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEB961F000C2;
+	Fri,  4 Dec 2026 12:13:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386437;
-	bh=p54QzGiQegEXQooH137TAy1yw+uiGGf5EHwfBgF5hWA=;
+	s=korg; t=1796386440;
+	bh=soYzEtKBzW7JtX3+ntTPckmxwOFL2DJ8JzX7pzpmKFw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O3+QCRA6syDi3gyY0Co3WwzzNvxgMgZbvR870Zlxha8mxQb2JKox7PWzItyNXBrKE
-	 cXWfoQ9613dA1BsF32+TuuasyIt1E+0IGAxVVJI7jo0+rwx4tLMic19vjL2/TzKqcY
-	 O0ivdsvtlNxhT8Ln3/Uq15pzywhrmbwflrNHQKuo=
+	b=MIMeiGvWz6D29aVbA6CvGZgtX87NULR9efJi2Vl5Fjg1ZLOImQV0tPx4ZsiR12hu5
+	 HMwVWMzLYe3jcqpRBxC+nDrkj5Y3xXwe7vlSC+7fIjPcSP0BxwAd7r08p7lu6OwHJt
+	 6LFIV+y3PX8fF00Yjh2Q7ITJo1neyzDh4s2YS/L4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0962/1167] net: systemport: accumulate the DIM packet and byte counters
-Date: Fri,  4 Dec 2026 19:06:29 +0900
-Message-ID: <20261204100727.251559573@linuxfoundation.org>
+Subject: [PATCH 6.6 0963/1167] ipv4: fix conntrack defrag forwarding after ip_frag_reinit()
+Date: Fri,  4 Dec 2026 19:06:30 +0900
+Message-ID: <20261204100727.277247215@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,40 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolai Buchwitz <nb@tipi-net.de>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 3e7e20beef4ec04f7601e92e78608333f2ab3904 ]
+[ Upstream commit 3ab5aae0eb60079d17378af5aab0db84ba946e0e ]
 
-net_dim() computes rates from the difference between two samples and
-needs running totals, but bcm_sysport_desc_rx() passes the counts of the
-last poll. Adaptive coalescing then picks profiles from wrong rates.
+q.max_size and max_df_size are used by ip_frag_reasm() to set
+IPCB(skb)->frag_max_size and the DF bit of the reassembled packet.
 
-Accumulate the counters instead.
+ip_frag_reinit() reuses the queue for a new datagram but does not
+reset them, so the new datagram inherits them from the old one.
 
-Fixes: b6e0e875421e ("net: systemport: Implement adaptive interrupt coalescing")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+On a router with conntrack defrag, if the largest fragment of the old
+datagram had DF set and was larger than the egress MTU, a new datagram
+without DF gets DF set after reassembly and is rejected with
+ICMP_FRAG_NEEDED, even though all its fragments fit.
+
+Reset both fields.
+
+Fixes: 5f2d04f1f9b5 ("ipv4: fix path MTU discovery with connection tracking")
+Fixes: d6b915e29f4a ("ip_fragment: don't forward defragmented DF packet")
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261120094700.46500-1-jiayuan.chen@linux.dev
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcmsysport.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/ipv4/ip_fragment.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/ethernet/broadcom/bcmsysport.c b/drivers/net/ethernet/broadcom/bcmsysport.c
-index 28e9088a772cd..13f28f10a6443 100644
---- a/drivers/net/ethernet/broadcom/bcmsysport.c
-+++ b/drivers/net/ethernet/broadcom/bcmsysport.c
-@@ -878,8 +878,8 @@ static unsigned int bcm_sysport_desc_rx(struct bcm_sysport_priv *priv,
- 			priv->rx_read_ptr = 0;
- 	}
+diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
+index e9f3dd9880d0f..8c2a57ae65369 100644
+--- a/net/ipv4/ip_fragment.c
++++ b/net/ipv4/ip_fragment.c
+@@ -251,6 +251,8 @@ static int ip_frag_reinit(struct ipq *qp)
+ 	qp->q.flags = 0;
+ 	qp->q.len = 0;
+ 	qp->q.meat = 0;
++	qp->q.max_size = 0;
++	qp->max_df_size = 0;
+ 	qp->iif = 0;
+ 	qp->ecn = 0;
  
--	priv->dim.packets = processed;
--	priv->dim.bytes = processed_bytes;
-+	priv->dim.packets += processed;
-+	priv->dim.bytes += processed_bytes;
- 
- 	return processed;
- }
 -- 
 2.53.0
 
