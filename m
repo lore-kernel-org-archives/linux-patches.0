@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388748;
-	b=FQwJGA/zqel4+RRnlO1mFb+Lb6gATA0QkHHgFF1dlzt0RWs5Bwf6PrvK/EynzBcjPcPZ
-	 dbqwlIu+D+dZGFpAFfrUTP0//afMBki60aRfsRkytEdUeSdhLzvif2IOQFU/NGbE4h7Wd
-	 ik1p/nXh/WbTEaoUabSOGJn6x7hA9HyaQIciR8XriZ3eBb1dmQpoJKYNDuWiCdpcOB3Vy
-	 sSARac+r53hS9yM/CRE+DETTUVQKfuIYkYNj3ZrEW/pL9RGU3IFmrOvo0EJPo+BtvM+gx
-	 Z3yBzl0vIg1LqxCMsHqtg9qxt3b31qEK0PDiV9DBKu4SwMWMERkoTunDXIz7NvjN9uA==
+	t=1796388751;
+	b=atR3cX+JwoBh5osTSkr19QYfksVHHxNnktv1DEghKgHvtuhQeiKrCsBErCMu3xeIY+SI
+	 23w9wDxTVLz0xDUm/h7n6zE5awOfhT0Ff+woGbpU0bLfauBgzFaxWv9/NY4YBTC2prC+D
+	 Bd2Wo86Niw7QXWZhcTTqqfEvyprsF1sESHiz9xV/K3eAIa/2KB5vChzqgdFRzkQAvVlr9
+	 lH37e5++KJ7VBaIKQhx9JbVUL8DkmuR7TRa93WgBLdNLkw3oA2GbyAB3/jbjr7e/0ldOL
+	 cfDPX0rcQD4hdk1jzqSUBQStfMRJUyl7K8K75hBgP7f2MHT57FLoyw8sYtzbKSeUFtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388751;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gt7iNM+lJJ6bnM662HCYWCVIIJ6JcpUSK0pcdG7Hy/M=;
-	b=ceJcM9dI/ng7pB6y0Ze61/+eNpX8FJix58V/nJ1UVmxY3YPUXvbTBUVY9/6utmGGmWEm
-	 QMAdyWuxv7bNUeH7kjdBTMt5FY/7SBVJK9ua7OUjoNGZP5G9aocBIFkT+ocjI86Lz2nkv
-	 zdxHD077Kdw0N6LPA/dTpzpERjsYqDvmEKrxIQsz7f45RtIiVlFEyHuDIlGGjTcdr1lJC
-	 vq/wLM9s0Th8gEhS2zHZYNP2KPBuXMqnXK3L1n9jK2y6rmklZR7yw17l86GVV1Zu4cDtf
-	 YAkOYxoQFq2Lwpq7GeTqOZr4+89WWV1HWqyiQTE8Q5PlO5Jb8FB3HSGHxy0Z3qtrOsQ==
+	bh=EyDyc2DGv36VW4C6mu2DN6UILsDwRC9n6sH8WnJ61BE=;
+	b=U3TrfJ5l/M0+49PBUVW4/SO9OrOSBKBNerWftMGtHd9guGtbOZ372y0ZJmjmy2l2Bpb+
+	 L8eI9kreMUCGR/rWBKPnxFYHwaMoUNE2SX0KuLz3rN5P2qwLcZR/QetGeiBQIeT5lxuPv
+	 7RPAV9GAjV4sEv1+tG1b5SoK2wbSe403d+TWjpF9kfP7nUTbyPRvga7JJDqZTjDnzj2sw
+	 fgeFwDVKKBB1AfGJwYeihwUsmRK4zd9b2YT0pJDYmT9DueLdFfCevpkkoRgmCJdfRqTu7
+	 +7522YGaprZkel4OdqIC1V1BY5Y5JlJxd8Ahpc/LzpYsOL10DJND8DD5kppdkqoULmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u5YFVcwq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2QV65QQB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E087A606A32C;
-	Fri,  4 Dec 2026 12:52:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083E6606A32C;
+	Fri,  4 Dec 2026 12:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u5YFVcwq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3D1A1F000C2;
-	Fri,  4 Dec 2026 12:52:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2QV65QQB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF5631F000C2;
+	Fri,  4 Dec 2026 12:52:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388747;
-	bh=gt7iNM+lJJ6bnM662HCYWCVIIJ6JcpUSK0pcdG7Hy/M=;
+	s=korg; t=1796388750;
+	bh=EyDyc2DGv36VW4C6mu2DN6UILsDwRC9n6sH8WnJ61BE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u5YFVcwqAaSd2t6IrZEiWw2Fkgl8KwBZcOLHm0rkXIFYpwvKOrU9xQE0jlU2msZ9R
-	 XBIjooH99X/TUDW060e/QGtaI/tUndGKiAdh8pfn+IQqSemoju/A9+rMuSmRmLo4gH
-	 rLqyvPMfAg+FwaFpWz5eki3CreDorb2KMVWWcJZY=
+	b=2QV65QQBORudjURh4vWK6Xhb66T2WkVQy9whBI+3JpvnrAQyjQiVg4ecc0o6lK9jy
+	 kECeO9zs6+cYePyeKDqoTguilPArgWcTNoCv0ZupzXopOPhMAEVC0CTKBVX0qdrXhO
+	 nwzRMCL3IBrjGOSnusGyTYN8vihReLSEkQqkeews=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bryan Tan <bryantan@vmware.com>,
-	Vishnu Dasa <vdasa@vmware.com>,
-	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	"Joel Fernandes (Google)" <joel@joelfernandes.org>,
+	stable <stable@kernel.org>,
+	Bryan Tan <bryan-bt.tan@broadcom.com>,
+	Vishnu Dasa <vishnu.dasa@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Josef Bacik <josef@toxicpanda.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0738/1059] misc: vmw_vmci: Rename kvfree_rcu() to kvfree_rcu_mightsleep()
-Date: Fri,  4 Dec 2026 19:04:29 +0900
-Message-ID: <20261204100703.095356702@linuxfoundation.org>
+Subject: [PATCH 6.1 0739/1059] misc: vmw_vmci: wait for callbacks in event unsubscribe
+Date: Fri,  4 Dec 2026 19:04:30 +0900
+Message-ID: <20261204100703.123641901@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,53 +72,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Uladzislau Rezki (Sony) <urezki@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 09b2286af617bc6f9480404b565393628f86037d ]
+[ Upstream commit 824a27d391cf934d3232e8e2dabee221fc4e18ae ]
 
-The kvfree_rcu() macro's single-argument form is deprecated.  Therefore
-switch to the new kvfree_rcu_mightsleep() variant. The goal is to
-avoid accidental use of the single-argument forms, which can introduce
-functionality bugs in atomic contexts and latency bugs in non-atomic
-contexts.
+event_deliver() calls the callbacks of the subscribers inside an RCU read
+side critical section. vmci_event_unsubscribe() used to call
+synchronize_rcu() before it freed the subscription. This did more than
+to protect the struct vmci_subscription: when the function returned, no
+callback was running any more, and its callers rely on that.
 
-Cc: Bryan Tan <bryantan@vmware.com>
-Cc: Vishnu Dasa <vdasa@vmware.com>
-Reviewed-by: Vishnu Dasa <vdasa@vmware.com>
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
-Signed-off-by: Joel Fernandes (Google) <joel@joelfernandes.org>
-Stable-dep-of: 824a27d391cf ("misc: vmw_vmci: wait for callbacks in event unsubscribe")
+vmci_transport_free_resources() unsubscribes from
+VMCI_EVENT_QP_PEER_DETACH and frees the struct vmci_transport, which is
+the callback data, a few lines later:
+
+  CPU0                                CPU1
+  event_deliver()
+    rcu_read_lock()
+    vmci_transport_peer_detach_cb()
+                                      vmci_event_unsubscribe()
+                                        list_del_rcu(&s->node)
+                                        kvfree_rcu_mightsleep(s)
+                                      kfree(transport)
+      spin_lock_bh(&trans->lock)
+
+The event is sent when the peer of the queue pair detaches, so the other
+end of a vsock connection chooses the time. vmci_transport_exit() and
+vmci_guest_remove_device() unsubscribe callbacks which are gone with
+their module.
+
+kvfree_rcu_mightsleep() only waits for a grace period if it cannot
+allocate memory. Bring the synchronize_rcu() back. The cleanup work of
+the vmci transport now waits for one grace period per socket again.
+
+Fixes: 6da3f33770e0 ("misc: vmw_vmci: Switch to kvfree_rcu() API")
+Cc: stable <stable@kernel.org>
+Cc: Bryan Tan <bryan-bt.tan@broadcom.com>
+Cc: Vishnu Dasa <vishnu.dasa@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/2026102715-escapable-quaintly-8530@gregkh
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/vmw_vmci/vmci_context.c | 2 +-
- drivers/misc/vmw_vmci/vmci_event.c   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/misc/vmw_vmci/vmci_event.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/misc/vmw_vmci/vmci_context.c b/drivers/misc/vmw_vmci/vmci_context.c
-index 172696abce31b..f22b44827e929 100644
---- a/drivers/misc/vmw_vmci/vmci_context.c
-+++ b/drivers/misc/vmw_vmci/vmci_context.c
-@@ -687,7 +687,7 @@ int vmci_ctx_remove_notification(u32 context_id, u32 remote_cid)
- 	spin_unlock(&context->lock);
- 
- 	if (notifier)
--		kvfree_rcu(notifier);
-+		kvfree_rcu_mightsleep(notifier);
- 
- 	vmci_ctx_put(context);
- 
 diff --git a/drivers/misc/vmw_vmci/vmci_event.c b/drivers/misc/vmw_vmci/vmci_event.c
-index 5c35874671783..89ab9f05b88c5 100644
+index 89ab9f05b88c5..dcfe639abcb5e 100644
 --- a/drivers/misc/vmw_vmci/vmci_event.c
 +++ b/drivers/misc/vmw_vmci/vmci_event.c
-@@ -213,7 +213,7 @@ int vmci_event_unsubscribe(u32 sub_id)
+@@ -213,7 +213,12 @@ int vmci_event_unsubscribe(u32 sub_id)
  	if (!s)
  		return VMCI_ERROR_NOT_FOUND;
  
--	kvfree_rcu(s);
-+	kvfree_rcu_mightsleep(s);
+-	kvfree_rcu_mightsleep(s);
++	/*
++	 * Wait for event_deliver(): the caller is going to free what the
++	 * callback works on.
++	 */
++	synchronize_rcu();
++	kfree(s);
  
  	return VMCI_SUCCESS;
  }
