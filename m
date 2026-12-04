@@ -1,50 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385623;
-	b=NZs9Eh4Lt6GxSGwQGxO0s9RDoH4MVQ+uvoXGB7nrZbUKVkg/Hm6RlnFha+/839EhoZKf
-	 m+m/Y3/zsOirXYylnTBvhZ711PaYEFns2kOMdEALk+6QDRMUKcBKenCMjJFEhsi5pWp44
-	 ygpPB71Nui1UOagd5e94nfEwX0JIH86Lv09QjiB0SKBm9e01U0k5NEKwfk9Wnwf0ywlPy
-	 7a9o2IEOt5d4y1wxEPPDC2KjScGd7Ja6iRZAB9A40P0YOD6y/kPh9SsRyYbGeHGvSsEGp
-	 R9zri+U5+3pmVYxSRCAalSWdwH8P1FgB6Pe0xGmyiLoIA/1ejW1rMk4fmog+XMR3CoQ==
+	t=1796385625;
+	b=pwBGya6IvBm4J6rS+lrge/pz0yFiqRopORZw9HMrMGwic+UJb48EHHD8BlEdWDA3myou
+	 ynP/neS+GVs9bl3IERKOmL9H/B3ut8cCfbp/lW4CYjHdSay3md3hbB2gjkEoiZ78h4/UF
+	 RYp1APUyQohoO+m/VqR3cYAPODhwpqs+6/nZvUbvs7QSUkmY7gRDmlr7hzqoaCTK8GI6d
+	 2ye7gSqjeRsnwaSWxdUuRxMGKJaemjdudgGOAp+tBLMRne+4v0eX13anMvCdHUs4M4DyL
+	 mgstlgh2gs2EVHeV/ZFRV2xEUmzKf2e8vt0QASDOOLzLd+98bAZeDsLr/dMvkrjVffQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385625;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PepEfbySiqFsnk7oETBvlDAaHl9DAociVxo5ouiC7SY=;
-	b=LSP5xsOlk0r+KYrVC15rHzbRkkzpcgyTmyQtYDF6bs2W4B0AH/1un30Cs5cyrxTLTsJH
-	 goDVRO7lGxJF//dG3izN9HmA7mJ8emcut2xgXAt6rV9PTHz+rwIxqNicbFJlDiFN+MwPl
-	 qgMZ1klUxPOUX7qRzkabrw1Lo1Sze+dqnjg5Y2pjC1wIOI5ok/u0gRvotI1B4QRGtVHSG
-	 00iaRQMjdMRj4WLyi2lVdxsyltr9tndBGJjph7+ySU68EL9/cRLPmkFO7XJUt0tHoAlGo
-	 KgphHB4r+IzIZDg/0M+2KmluG9xCGD/KbtYtS6NBj8rd20dyt3Mj0QnA4qjL3I7KIJw==
+	bh=JE7gO+MpJhVTxYjMBGFivU06VJX4qtlFWDAAcwlZC7w=;
+	b=QCjhTgI2ENVxoV9+joZ3GdU8Sr2WaK0cw8UEpMrxDmxpML04kZFpfIRp84PX/Fi3npBi
+	 BjiB5g3x7FirUs8dcvqZy/ajHrH79jIEMuexN/R46YfpFp4VMrQloFayuL+OGbzfzHGth
+	 dxysR4b1crr/5eueBZFQEojywBqyGTEMOwqZZYv0CsuyOyWWs90fU5ZmeioAv+0mmVv25
+	 YtlO5gMXqvzDbIwWTOtLq9mDp3sNv044PXxKJvOq28KY+hP0dAKDSWrmnfxAzsJa0jjQ7
+	 hoMJ9kzweMDFBgVCpRSf4qeS7+2IuA5LfEL5C7rpvkcdH79sA2LbPqOLs+vMzqakfZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LbFrPq6Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k8OlTveI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEE4606A33A;
-	Fri,  4 Dec 2026 12:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166F1606A322;
+	Fri,  4 Dec 2026 12:00:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LbFrPq6Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C0D01F000C2;
-	Fri,  4 Dec 2026 12:00:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k8OlTveI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C551F000C2;
+	Fri,  4 Dec 2026 12:00:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385622;
-	bh=PepEfbySiqFsnk7oETBvlDAaHl9DAociVxo5ouiC7SY=;
+	s=korg; t=1796385624;
+	bh=JE7gO+MpJhVTxYjMBGFivU06VJX4qtlFWDAAcwlZC7w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LbFrPq6ZI/jpNJbO8C4mglwIIc2tEbYNCMhL5AtsuWmqEVIw+JokeYlIyqNMS0ojC
-	 rOLHO0R0kVdTYObOJQCqdsIWGoNS0GfL9MeuvifubzaOw18+6PrHFeeuV0lx+5IBm/
-	 4He0NT0juQun8BDtXB3pJZRIbriFpoCjAyzGyQmI=
+	b=k8OlTveIRjKhFgXGCpB+Lbog7TuMoAkHtv+SDCJXeDll8eh+23C/dPTYwgXqspzTe
+	 PmiaqCGo1ZD1p3TLSrkDq4jcd9A4jOZUYWHF7dyldsf5lIEOt5BF60LBeRFOFeZX7+
+	 oqyhSK9lQqW7YIAsTX5D2uH8SnHRqwPiFIHuXctc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.6 0623/1167] dm-thin: fix parsing of feature arguments
-Date: Fri,  4 Dec 2026 19:00:50 +0900
-Message-ID: <20261204100718.294737251@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Nicolas Pitre <npitre@baylibre.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Joshua Rogers <linux@joshua.hu>,
+	Chris Mason <mason@kernel.org>,
+	Helge Deller <deller@gmx.de>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronan Pigott <ronan@rjp.ie>,
+	Liav Mordouch <liavmordouch@gmail.com>
+Subject: [PATCH 6.6 0624/1167] vt: serialise the producers of the flip buffer
+Date: Fri,  4 Dec 2026 19:00:51 +0900
+Message-ID: <20261204100718.318942412@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -66,32 +77,124 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mikulas Patocka <mpatocka@redhat.com>
+From: Chris Mason <mason@kernel.org>
 
-commit c557fa19a83efad1e20eb733df821b745a4589ff upstream.
+commit 5d1d814408c1c8e797031eac8ddd40de1a9e8e93 upstream.
 
-"struct dm_arg _args" limits the number of arguments to 4, but there are
-5 possible arguments that can be specified.
+Typing on a virtual console while the console replies to an escape
+sequence can make the kernel write past the end of a buffer. A user who
+can write to the foreground console can cause this on purpose if they
+can also inject key events, through /dev/uinput or by writing to the
+/dev/input/event* node of a keyboard.
 
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-Assisted-by: Claude:claude-opus-5
-Cc: stable@vger.kernel.org
-Fixes: 787a996cb251 ("dm thin: add error_if_no_space feature")
+Input for a tty goes through the flip buffer of its port. A driver
+inserts the data with tty_insert_flip_*() and then calls
+tty_flip_buffer_push() to pass it on to the line discipline. The insert
+functions take no lock: they check that the current struct tty_buffer
+has room, copy the data to offset ->used, and then advance ->used. So a
+flip buffer supports only one producer at a time, and a driver that has
+several must serialise them.
+
+Four functions feed the flip buffer of a virtual console:
+
+- put_queue(), puts_queue() and fn_send_intr() insert typed characters
+  and breaks for the keyboard handler. They run under kbd_event_lock.
+- respond_string() inserts the reply when a program writes an escape
+  sequence that requests one, such as a cursor position report. It runs
+  under the console lock.
+
+The keyboard handler gets its events from the input layer and feeds the
+foreground console. Key events that a program writes to /dev/uinput or
+to an event node reach it in the same way as typed keys.
+
+The keyboard handler and respond_string() share no lock, so they can
+interleave:
+
+    keyboard handler                respond_string()
+    ================                ================
+    room check passes
+                                    room check passes
+    memcpy() to offset used
+    used += len
+                                    memcpy() to offset used
+                                    used += len
+                                      /* used > size of the buffer */
+
+The room check subtracts ->used from the size, and both are unsigned.
+Once ->used exceeds the size, the result wraps, so the check always
+passes, and each later insert lands further past the buffer.
+
+Reproduced as root, with keys from a uinput keyboard and cursor position
+reports on the same console: KFENCE reported an out-of-bounds write
+1,024 bytes past the buffer in under 10 s.
+
+Fix this by taking port->lock, with interrupts disabled, around the
+insert and the push in these four functions. kbd_keycode() already takes
+port->lock under kbd_event_lock, so this lock ordering is not new.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable <stable@kernel.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>
+Cc: Nicolas Pitre <npitre@baylibre.com>
+Cc: Kees Cook <kees+treewide@kernel.org>
+Cc: Joshua Rogers <linux@joshua.hu>
+Cc: Chris Mason <mason@kernel.org>
+Cc: Helge Deller <deller@gmx.de>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: Mingyu Wang <25181214217@stu.xidian.edu.cn>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Ronan Pigott <ronan@rjp.ie>
+Cc: Liav Mordouch <liavmordouch@gmail.com>
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/20261027-tty-llm-v1-1-99b0202ae546@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-thin.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/tty/vt/keyboard.c |    6 ++++++
+ drivers/tty/vt/vt.c       |    2 ++
+ 2 files changed, 8 insertions(+)
 
---- a/drivers/md/dm-thin.c
-+++ b/drivers/md/dm-thin.c
-@@ -3153,7 +3153,7 @@ static int parse_pool_features(struct dm
- 	const char *arg_name;
+--- a/drivers/tty/vt/keyboard.c
++++ b/drivers/tty/vt/keyboard.c
+@@ -321,15 +321,20 @@ int kbd_rate(struct kbd_repeat *rpt)
  
- 	static const struct dm_arg _args[] = {
--		{0, 4, "Invalid number of pool feature arguments"},
-+		{0, 5, "Invalid number of pool feature arguments"},
- 	};
+ /*
+  * Helper Functions.
++ *
++ * A flip buffer allows one producer at a time, and respond_string() in vt.c
++ * feeds the same one under the console lock. So take the lock of the port.
+  */
+ static void put_queue(struct vc_data *vc, int ch)
+ {
++	guard(spinlock_irqsave)(&vc->port.lock);
+ 	tty_insert_flip_char(&vc->port, ch, 0);
+ 	tty_flip_buffer_push(&vc->port);
+ }
  
- 	/*
+ static void puts_queue(struct vc_data *vc, const char *cp)
+ {
++	guard(spinlock_irqsave)(&vc->port.lock);
+ 	tty_insert_flip_string(&vc->port, cp, strlen(cp));
+ 	tty_flip_buffer_push(&vc->port);
+ }
+@@ -590,6 +595,7 @@ static void fn_inc_console(struct vc_dat
+ 
+ static void fn_send_intr(struct vc_data *vc)
+ {
++	guard(spinlock_irqsave)(&vc->port.lock);
+ 	tty_insert_flip_char(&vc->port, 0, TTY_BREAK);
+ 	tty_flip_buffer_push(&vc->port);
+ }
+--- a/drivers/tty/vt/vt.c
++++ b/drivers/tty/vt/vt.c
+@@ -1788,6 +1788,8 @@ static void csi_m(struct vc_data *vc)
+ 
+ static void respond_string(const char *p, size_t len, struct tty_port *port)
+ {
++	/* The keyboard handler feeds the same flip buffer. */
++	guard(spinlock_irqsave)(&port->lock);
+ 	tty_insert_flip_string(port, p, len);
+ 	tty_flip_buffer_push(port);
+ }
 
 
