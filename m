@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382093;
-	b=ELWrd9/YKoicaN0uyP4emx0Ci7vWW3X9JnAbUvwNa+IQKrixUckA/yzB/6sw4NJ952BF
-	 XTx9MwXy1w97tncMzkVvvIvBtlERIRS3hUdMsCLECCmw/HNk0q1KN7w2qDnOzACruvita
-	 sc+nmMKeghGLvjQiO3T9AirU/rk0V2nUpiY1TLlSmE59IQHdrcIjjcZhn4MlWu32oErnf
-	 7BAGJlU8wQc3QZ3nmdJEZx268DxXU0A3OkQ5Ejj7oQoKTAiIZmmqguIjV1H9N5+dQRbHq
-	 l3B6nWGo8L7FiCZsPxFf25brzjQKcRlaNUtltvqtdFCdHmS1UqqdYmeGL4uKkFm5MNQ==
+	t=1796382095;
+	b=rxXMHq4kPCv5xDK8lcdFjfen6ZyIzczxZqpV3VkPHiirf8k0+VZ3cdNTkWyxAXgCwAPW
+	 k1SX3iJKN/InN+t/mJKD2zfSGMRtAXnqvJ1Kbul5EyCD/0st41MbXO5SjJScuUK2/Mvp1
+	 hQIXxDt9uoIa5EbdQQu8IoR63/Tk6tZtHspWFREEOdHnP6kzNcMVDtxGVuU91dE+/dgY4
+	 Jc/9LdvdCHbih8a2p630QrdIf4AtMp6ZCkxd2I8v56OI+KtASrT51hPNQjXD/J309KxsC
+	 1eahZswhw0M229nfzGkSUhXZOfgK0Q7Gp4WvMQxzlONM+Gn35CVuWYyrOZ224Pp4m5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382095;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HqPD7eDu0rVGLobf0uYCFJy8R7hjiPaFMYybQiWO6fU=;
-	b=bHEk73uU4cZo9C9+R0pFTEIGQdRbJXKveFKlU/VOSOoOeKLf1+/EnZpw6OFk2h3QyHIA
-	 FLulQQlpquJz7rz624L4TbiiSPtFwHS6BQWcCzHItLCnuc8a0BC+HBOw//jAugGi5nXt7
-	 XGzqrOd7ckr6H+o007FIW9ujhYCaTXStmK7w16Mk6Gk9I8DNnO/Pi6rR5gRgAOmghM2Xs
-	 KKaxXGWDdxML5UOSy7Zuu7nTzaL1EYmv5fMGSKsK3D7fkFNVJHVk37JLOeaqfXOCJu+nq
-	 aKHAkeZhMfaBB6EwB0Yzj/z3gKBt1TQM/Ihll2VjdctrsSiH0Dp/YAGAFQ5l0P1KT2w==
+	bh=QjFCuuvqdK0g5l/umylvEPrlVqDN88LNA0ABIRxV4Ig=;
+	b=NM8SGxhFvAekvj+Sv8xxe22yczIJsiEdUfQkLemGrM2lquN/LRDDJW+I6SYxfLwMfug5
+	 E1gHYkpbva+gmdNDad2e5jG/uZXuoCDbGbnVCRRzRUSoyg5Q+CeqSWV2aT9z6V6X+za/m
+	 Q3w2xuHE8cCxMMZ765SAYwh2LBI7GTqY8mCRPt9s7DwyXalsAUD09opm6VccrtmsACntt
+	 xBmqTstWwKUiXjPli+TMnfqzzDS15qK+px9BkPgzTrh7uhcifLb7/q1yPT61hBWFQpswa
+	 WjJfo7FxTEtIUma+uhqaaV0Vtt/nYhmKMvr6YGR0wcz9ue81b3qQfRKG+5rO/yun9nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=biNGbO6f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bMgi7/Jb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE46606A322;
-	Fri,  4 Dec 2026 11:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B393606A322;
+	Fri,  4 Dec 2026 11:01:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=biNGbO6f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854161F000CE;
-	Fri,  4 Dec 2026 11:01:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bMgi7/Jb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C71831F000CE;
+	Fri,  4 Dec 2026 11:01:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382092;
-	bh=HqPD7eDu0rVGLobf0uYCFJy8R7hjiPaFMYybQiWO6fU=;
+	s=korg; t=1796382095;
+	bh=QjFCuuvqdK0g5l/umylvEPrlVqDN88LNA0ABIRxV4Ig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=biNGbO6fRf7SkcW1/E1EuPWqRsP8Suv8CEuUw0rCaf65/BTKz27nMrIkCWRhlnMei
-	 HGSNYURZ+Y43FvTsM0Dq896XwYZ1GoIoWLB5BA1lbSOQg+jsuwZQQoI0rAy+lj8FS8
-	 Iq+Ey0fe7Vb/TlA8isD+vfD84vnLqNO9afcN08Dw=
+	b=bMgi7/Jb5lXVxnt0Vbf/ujoj5LVmGgEGipWi4dJLQajJSZHxCmrXNZTGWHjJlLWVe
+	 ku/1SZIVEk7k41SHrIV+h1u55DRWbAp5Z8YyNkhMGNOBu3yNpZe8CSAjG2snhX2Nt8
+	 fBbA7l4SJIUzfXkut9EzTFl5hyrEcE2xs/14p3Og=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 304/703] bpf: Add the symbol of a prog before its id
-Date: Fri,  4 Dec 2026 19:03:23 +0900
-Message-ID: <20261204100635.863843179@linuxfoundation.org>
+Subject: [PATCH 6.18 305/703] bpf: Do not fill jited line info for a hidden subprog
+Date: Fri,  4 Dec 2026 19:03:24 +0900
+Message-ID: <20261204100635.888365566@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,48 +69,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit f7a40c2de8d4abdea6d1e21122b447b593e28bd9 ]
+[ Upstream commit 2f2b119ea30dfba27563c1c939eb42b5298a391a ]
 
-A prog can be taken by its id and run before bpf_prog_kallsyms_add().
-bpf_throw() does not find the main prog and oopses:
+func_idx of the default exception callback is func_cnt, and the test
+for hidden subprogs is off by one. The address of the callback goes to
+jited_linfo[0]. libbpf and bpftool refuse the jited line info of the
+prog.
 
-  KASAN: null-ptr-deref in range [0x0000000000000568-0x000000000000056f]
-  RIP: 0010:bpf_throw+0x129/0x220
-
-The exception table is found by the same symbol.
-
-Add the symbol first. bpf_prog_free() removes it when there is no id.
-
-Fixes: 3dec541b2e63 ("bpf: Add support for BTF pointers to x86 JIT")
-Fixes: f18b03fabaa9 ("bpf: Implement BPF exceptions")
+Fixes: 335d1c5b5452 ("bpf: Implement support for adding hidden subprogs")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-15-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-16-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/syscall.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/bpf/core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index a076c1bc41ac3..c4059cd3027ce 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -3094,6 +3094,9 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr, u32 uattr_size)
- 	if (err < 0)
- 		goto free_used_maps;
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 1d1d834482228..14d468049b6c2 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -233,7 +233,8 @@ void bpf_prog_fill_jited_linfo(struct bpf_prog *prog,
+ 	const struct bpf_line_info *linfo;
+ 	void **jited_linfo;
  
-+	/* bpf_throw() and faults look for the symbol. The prog can run once it has the id. */
-+	bpf_prog_kallsyms_add(prog);
-+
- 	err = bpf_prog_alloc_id(prog);
- 	if (err)
- 		goto free_used_maps;
-@@ -3112,7 +3115,6 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr, u32 uattr_size)
- 	 * Also, any failure handling from this point onwards must
- 	 * be using bpf_prog_put() given the program is exposed.
- 	 */
--	bpf_prog_kallsyms_add(prog);
- 	perf_event_bpf_event(prog, PERF_BPF_EVENT_PROG_LOAD, 0);
- 	bpf_audit_prog(prog, BPF_AUDIT_LOAD);
+-	if (!prog->aux->jited_linfo || prog->aux->func_idx > prog->aux->func_cnt)
++	if (!prog->aux->jited_linfo ||
++	    (prog->aux->func_idx && prog->aux->func_idx >= prog->aux->func_cnt))
+ 		/* Userspace did not provide linfo */
+ 		return;
  
 -- 
 2.53.0
