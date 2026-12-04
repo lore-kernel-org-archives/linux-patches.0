@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387415;
-	b=zgcpC3eQzBPs1TDueERGKPwVa1nEEC4VDZnmK/45pSmz8NNSg+veX4JAruQ3eMKNX7oD
-	 6IeBI1vSPvjZibiqyTD5MUGSXNJucDQ0UYP05dJlrtrPqAF48QFUFQ8AwAyLcWjCxACDk
-	 6Kz+MPg/G0s3QqLozDOso3pUjpfwAk7L/f6GlrcmelNsS/CRejZLnnAr7J596civy6Gmb
-	 +vBsIUyuby7Ei5veLu8f1vIzNv6QkChErFqjiALVDiC5ooC8FwN/bBH/dRO8ADjldgXi1
-	 KiY571zvkq6ZkUU8faoSnkzEeqooomW1EvEa+JH9/YT02WnKgc89U9hk4Yf1mLMvrEw==
+	t=1796387417;
+	b=DCBoYr8eOyIPkyon9W/78AgK9owURlghpTQa3S9ea7A1NE7Ne3DJveHifwjtLVTRmgOP
+	 7s3su3Hz3RGrm1bGsqXP5P5Q8Z6wgBza/BnuzqCMYhiobtblL5VUD4chm3UhULrNBOcNq
+	 9ceS+QwiEFETzSupUexPRdI634t3ZCm3CMGyrEPjZhdMn4uCtLcTTRdvG+ZesXhfCkpPi
+	 evgOEqHWqwiaWEbWr2vfXglgNhIfJfQWluTcygr5vcZpWtnKBPe7WS8toLpRiGXb4l48b
+	 Y3UC9CAV1vvRBwPo6foTXrWz0ylxgITKmyolADnfiD5jVNwLj7VmDLK9rUMFs4SMkvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387417;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=T7s+Ukmr0jeH4pl2XUcCVZ4M4rfOxt8pu0BlRPeqWL4=;
-	b=CARNJ2RfOWP2AnRgXfHrE3oq+L14aOLFz7D2iMuEuAqkmLXqR/Cg6qlhGbV/Tu/PMb3C
-	 OM+dyd3rHoPYX2h+cipr+eFEL+/vz9NAH2/Fjnn4fSzBMVqVIYc1sG0SsXQoysQAQKSwl
-	 q7mQxrM7NGqmc8dmSxYCLVktwj/FrJdcLqBf8mioACCh6O8XelcnwNot0UHoGNMmv2hGQ
-	 XH2V0rxLgNeCWPGaysvf07qoP6IAgX1hyzPk9ih3zBplrE+GbEGYwDF7IN2+kSMbbqQBA
-	 YMh+QQPKNuJ8QBRUAnHqs9W6fEauD692gYyLkETKGSyM3tdIQ0jlbZ6PYCFT8x5cUAQ==
+	bh=7dnw2pIAK7xwFuL6aZa311uzGzsanM/X//xmgTP3Z4Y=;
+	b=G0K8FmCTlwHfKDr694HcwsCEVNX0a+bdTDGUfIMzSo5MFiyJBKjoOrbDyPfRqartEzLM
+	 4gt9FIEyLe2ghwouyjnccBwzIFGVN0h8VFSnZvYZ55UC96gDC2SHAvQU7iFcG1W9k6lFX
+	 D3r5zH4hpFYUggCHGL+HzIXrH2s6Z0KBpnttqEQWLfUfRfNLBPN+wkeGghKtY2JksSlWG
+	 RqI+SFD+I0TAQ2omGuFQ9ryuxs/SbyaHcqeO8vSB7OJNwDZDg3h/tFFqXwGYGyTwvkatJ
+	 2a4pZ7qxz8AGAogEYRrF1oX5aX/zVF+wjm8C/M2kMuXg9cw0DXN3697O8WE0cib7ylA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tfqfi6dO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AGs4syNE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB9E606A337;
-	Fri,  4 Dec 2026 12:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B14606A335;
+	Fri,  4 Dec 2026 12:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tfqfi6dO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A86C1F000CE;
-	Fri,  4 Dec 2026 12:30:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AGs4syNE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A3C1F000C2;
+	Fri,  4 Dec 2026 12:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387414;
-	bh=T7s+Ukmr0jeH4pl2XUcCVZ4M4rfOxt8pu0BlRPeqWL4=;
+	s=korg; t=1796387417;
+	bh=7dnw2pIAK7xwFuL6aZa311uzGzsanM/X//xmgTP3Z4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tfqfi6dOUQOj1cimsSAK8rqRINDzOE1WW8So0sxF6/6YrDcTYj4fLuM1PIwzVKEQ8
-	 HM6rAvhWDhOSA92ZMlAFA0MRGItUpn0PUKnffhk56v0bDFO7dQgJqNJSS7xKkU0+RG
-	 rg097NFqCvxTOrxSPuOf++ncrp1TO7MBsK7tjmUM=
+	b=AGs4syNE9MuUtXODmZcNM/D+wvXVc5umQVaIvE8CZO7D7RpJduflH/YQY1U5+Ta8x
+	 XU+kQGNNh3IUhofn4CAcHGewqGOUk7ymWyPCj98QnNLfUkVeRbyLNymj039noEWdXC
+	 tDpUC8gNWXtmOJ2HbP8wE9yhMYcTe+1nM8/w/bW8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	LiangCheng Wang <zaq14760@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Omar Ramadan <omar@blockcast.net>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0193/1059] ASoC: max98090: keep the MIC boost across mic input power-up
-Date: Fri,  4 Dec 2026 18:55:24 +0900
-Message-ID: <20261204100649.279929808@linuxfoundation.org>
+Subject: [PATCH 6.1 0194/1059] amt: tear down every amt device on an unregistering lower
+Date: Fri,  4 Dec 2026 18:55:25 +0900
+Message-ID: <20261204100649.308774167@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,100 +69,145 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: LiangCheng Wang <zaq14760@gmail.com>
+From: Omar Ramadan <omar@blockcast.net>
 
-[ Upstream commit 58d51fa6ff1d21e79c3c340bfb3155dfa3025ca3 ]
+[ Upstream commit 7262e999ebec0a10ecc97ba4739f12255b7c6da8 ]
 
-PA1EN/PA2EN select both the MIC1/MIC2 preamp enable and its gain
-(0 = off, 1 = 0 dB, 2 = +20 dB, 3 = +30 dB). "MICn Boost Volume" keeps
-the selected gain in max98090->pa1en/pa2en while the input is off, and
-max98090_micinput_event() writes it to the field when the "MICn Input"
-widget powers up.
+amt_device_event() acts only on the amt device that
+amt_lookup_upper_dev() returns, which is the first amt device bound to
+the event's lower. Several amt devices can share one lower, for
+example two gateways.
 
-The event handler also reads the field back to keep the stored gain in
-sync ("Update for volatile"), but it does so on POST_PMU and POST_PMD.
-The widget drives PA1EN/PA2EN as a single enable bit, the low bit of
-the field, so at both points DAPM has just rewritten it:
+On NETDEV_UNREGISTER, only the first device is unlinked and
+unregistered. The others stay upper-linked to the lower, and
+unregister_netdevice_many_notify() warns, because the notifier chain
+must detach every upper device. They also still hold a reference on
+the lower, so each is torn down only when netdev_wait_allrefs_any(),
+called from netdev_run_todo(), rebroadcasts NETDEV_UNREGISTER. By then
+the lower's sysfs directory is gone, so unlinking it trips a kernfs
+WARN, and unregistering it from inside the rebroadcast trips the WARN
+in __rtnl_unlock(). On NETDEV_CHANGEMTU, only the first device is
+resized.
 
-  - POST_PMU: DAPM has set the field to 1, so the read-back stores
-    0 dB and the handler then restores 0 dB.
-  - POST_PMD: DAPM has cleared the low bit, so a +30 dB (3) gain reads
-    back as +20 dB (2).
+Walk every amt device in the lower's netns and act on each one bound
+to the lower. On NETDEV_UNREGISTER, queue them all and unregister them
+in one batch. amt_dellink() unlinks each device but leaves it on the
+netns device list until unregister_netdevice_many(), so the walk stays
+valid under RTNL.
 
-As a result every capture starts at 0 dB: a boost set while the input is
-powered down, e.g. restored by alsactl or an audio HAL at boot, never
-takes effect, and one changed during capture is lost at the next
-power-up.
+To reproduce:
 
-Read the field back on PRE_PMD instead, while it still holds the active
-gain, and only restore the stored gain on POST_PMU.
+  ip link add lower0 type dummy
+  ip link add amtg1 type amt mode gateway local 192.0.2.1 \
+          discovery 192.0.2.2 dev lower0
+  ip link add amtg2 type amt mode gateway local 192.0.2.1 \
+          discovery 192.0.2.2 dev lower0
+  ip link del lower0
 
-Tested on i.MX95 with a MAX98090 headset mic on MIC1, running NXP's
-6.18.38 vendor kernel (max98090_micinput_event() is the same as in
-mainline): with MIC1 Boost Volume set to 2 (+30 dB) before capture,
-register 0x10 reads 0x20 (0 dB) during capture without this change and
-0x60 (+30 dB) with it, and a boost changed during capture is kept for
-the next capture.
+Without this patch, the last command logs:
 
-Fixes: 685e42154dcf ("ASoC: Replace max98090 Device Driver")
-Signed-off-by: LiangCheng Wang <zaq14760@gmail.com>
-Link: https://patch.msgid.link/20261111-max98090-mic-boost-v1-1-20b9bd8816db@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+  WARNING: net/core/dev.c:12773 at unregister_netdevice_many_notify+0x13e5/0x1940, CPU#3: ip/216
+  kernfs: can not remove 'upper_amtg2', no directory
+  WARNING: fs/kernfs/dir.c:1784 at kernfs_remove_by_name_ns+0xc9/0xd0, CPU#0: ip/216
+  WARNING: net/core/rtnetlink.c:141 at __rtnl_unlock+0xb2/0xf0, CPU#0: ip/216
+  WARNING: net/core/rtnetlink.c:141 at __rtnl_unlock+0xb2/0xf0, CPU#0: ip/216
+
+With it, the commands log nothing and remove both amt devices, and
+tools/testing/selftests/net/amt.sh passes on a KASAN and lockdep
+kernel.
+
+Found by a selftest for our upcoming AMT offload RFC, which deletes a
+lower carrying two amt gateways, on our 6.18-based driver. The
+commands above reproduce it on net.
+
+Fixes: b9022b53adad ("amt: add control plane of amt interface")
+Signed-off-by: Omar Ramadan <omar@blockcast.net>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261105232302.494171-1-omar@blockcast.net
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/max98090.c | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ drivers/net/amt.c | 56 ++++++++++++++++++++---------------------------
+ 1 file changed, 24 insertions(+), 32 deletions(-)
 
-diff --git a/sound/soc/codecs/max98090.c b/sound/soc/codecs/max98090.c
-index e64e2352c6aa4..ab443225c1fcf 100644
---- a/sound/soc/codecs/max98090.c
-+++ b/sound/soc/codecs/max98090.c
-@@ -744,14 +744,6 @@ static int max98090_micinput_event(struct snd_soc_dapm_widget *w,
- 	else
- 		val = (val & M98090_MIC_PA2EN_MASK) >> M98090_MIC_PA2EN_SHIFT;
+diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+index ad855130b4300..d318dd9bf7671 100644
+--- a/drivers/net/amt.c
++++ b/drivers/net/amt.c
+@@ -3377,22 +3377,6 @@ static struct rtnl_link_ops amt_link_ops __read_mostly = {
+ 	.fill_info      = amt_fill_info,
+ };
  
--	if (val >= 1) {
--		if (w->reg == M98090_REG_MIC1_INPUT_LEVEL) {
--			max98090->pa1en = val - 1; /* Update for volatile */
--		} else {
--			max98090->pa2en = val - 1; /* Update for volatile */
+-static struct net_device *amt_lookup_upper_dev(struct net_device *dev)
+-{
+-	struct net_device *upper_dev;
+-	struct amt_dev *amt;
+-
+-	for_each_netdev(dev_net(dev), upper_dev) {
+-		if (netif_is_amt(upper_dev)) {
+-			amt = netdev_priv(upper_dev);
+-			if (amt->stream_dev == dev)
+-				return upper_dev;
 -		}
 -	}
 -
- 	switch (event) {
- 	case SND_SOC_DAPM_POST_PMU:
- 		/* If turning on, set to most recently selected volume */
-@@ -760,6 +752,14 @@ static int max98090_micinput_event(struct snd_soc_dapm_widget *w,
- 		else
- 			val = max98090->pa2en + 1;
- 		break;
-+	case SND_SOC_DAPM_PRE_PMD:
-+		if (val >= 1) {
-+			if (w->reg == M98090_REG_MIC1_INPUT_LEVEL)
-+				max98090->pa1en = val - 1;
+-	return NULL;
+-}
+-
+ static int amt_device_event(struct notifier_block *unused,
+ 			    unsigned long event, void *ptr)
+ {
+@@ -3402,26 +3386,34 @@ static int amt_device_event(struct notifier_block *unused,
+ 	LIST_HEAD(list);
+ 	int new_mtu;
+ 
+-	upper_dev = amt_lookup_upper_dev(dev);
+-	if (!upper_dev)
+-		return NOTIFY_DONE;
+-	amt = netdev_priv(upper_dev);
++	/* amt_dellink() leaves each device on the netns device list until
++	 * unregister_netdevice_many(), so the walk stays valid.
++	 */
++	for_each_netdev(dev_net(dev), upper_dev) {
++		if (!netif_is_amt(upper_dev))
++			continue;
++		amt = netdev_priv(upper_dev);
++		if (amt->stream_dev != dev)
++			continue;
+ 
+-	switch (event) {
+-	case NETDEV_UNREGISTER:
+-		amt_dellink(amt->dev, &list);
+-		unregister_netdevice_many(&list);
+-		break;
+-	case NETDEV_CHANGEMTU:
+-		if (amt->mode == AMT_MODE_RELAY)
+-			new_mtu = dev->mtu - AMT_RELAY_HLEN;
+-		else
+-			new_mtu = dev->mtu - AMT_GW_HLEN;
++		switch (event) {
++		case NETDEV_UNREGISTER:
++			amt_dellink(amt->dev, &list);
++			break;
++		case NETDEV_CHANGEMTU:
++			if (amt->mode == AMT_MODE_RELAY)
++				new_mtu = dev->mtu - AMT_RELAY_HLEN;
 +			else
-+				max98090->pa2en = val - 1;
++				new_mtu = dev->mtu - AMT_GW_HLEN;
+ 
+-		dev_set_mtu(amt->dev, new_mtu);
+-		break;
++			dev_set_mtu(amt->dev, new_mtu);
++			break;
 +		}
-+		return 0;
- 	case SND_SOC_DAPM_POST_PMD:
- 		/* If turning off, turn off */
- 		val = 0;
-@@ -1109,11 +1109,13 @@ static const struct snd_soc_dapm_widget max98090_dapm_widgets[] = {
+ 	}
  
- 	SND_SOC_DAPM_PGA_E("MIC1 Input", M98090_REG_MIC1_INPUT_LEVEL,
- 		M98090_MIC_PA1EN_SHIFT, 0, NULL, 0, max98090_micinput_event,
--		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_POST_PMD),
-+		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD |
-+		SND_SOC_DAPM_POST_PMD),
++	if (event == NETDEV_UNREGISTER)
++		unregister_netdevice_many(&list);
++
+ 	return NOTIFY_DONE;
+ }
  
- 	SND_SOC_DAPM_PGA_E("MIC2 Input", M98090_REG_MIC2_INPUT_LEVEL,
- 		M98090_MIC_PA2EN_SHIFT, 0, NULL, 0, max98090_micinput_event,
--		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_POST_PMD),
-+		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD |
-+		SND_SOC_DAPM_POST_PMD),
- 
- 	SND_SOC_DAPM_MIXER("LINEA Mixer", SND_SOC_NOPM, 0, 0,
- 		&max98090_linea_mixer_controls[0],
 -- 
 2.53.0
 
