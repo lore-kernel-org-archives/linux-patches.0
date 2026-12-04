@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384258;
-	b=XDhEJKNXc3fLXU4/12j4mmzSQltxQQEWFtRsFK8uEr+8Lg4VYe1jSTKvWuq9fvCxugDJ
-	 IvPNAJ6R5A1eFywfdukJnnCV36t3jf1ZYBYnNG3pQfyOrMSZAnL2eZ5PLbQBGG5VSKd33
-	 FvCn6TbAUuLXS1vkGw2x4DQC42FU4OdODOueVG0SisxCavv+LJdufuSEjwBZ+1IvBbPjQ
-	 Gw5Co4JETmm8qjEe+25ewOfRfUZnAgvSS4XkkPz2DvdbY/WrT+UII3+Pcm8cEaxLi41Lr
-	 6qiGmtUO/NFF0vj9sCzQOkam5bWtUHr9WUH5B8GFqBVblksZsrug455MMjKLsbEAK4A==
+	t=1796384260;
+	b=vTrpDX7+CpUO2j/itvY8lVp9RuBsft7d8QwAKdporDenLwfsOVdk80oxyDBAFK8tsymd
+	 tZzKXlkUB1RKSCV+N5OOq21MkLUUZxdAusuyztl8c7XWc2kLVNrN8m+8Qme3t14R5uH91
+	 8LBt8AiT4BlMvwT8AIaUgslvMZKKNR016EJWS71N1LcmThSgTICIfLnJjcpEw4wbbUTd1
+	 STUzM5biiQZLrphAjELMKm3J3Sidw5ZCMd+2m7kB+G8nfl22xa/hCBUMOHv06/phWjyG8
+	 B2uVJBHdTPQKnwnQOAEagTs0ZGxzJ80M7AHIY1pB6GgABn2aUz6n8caLyi/N0rriSXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384260;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q/vSxL0WHmX6a5YWi6Llu0ewRJJ9dbaCXGhnnJxR9Yw=;
-	b=L594P/Suwelyhqc7lyfmSIE6bSaeVEYR1yZFfc8wq/5CLbCEwVKWNYsMtCQy0K4nQj8J
-	 R7lLuXOKwFF1UaVJ8R9nwloIbaEiE2IOmQia82IQ2xWtYexwSY71xL/LWDkyB5+Oue1wW
-	 +Xct3xogkmxsUeXUf8nftn3sinbdmdOmWZY9SkxHVEz7Kn5Bv5gE4hSQ2YAhctUg1iMdP
-	 xPbaQQJ38K2pqwp9dTzZpmd9BljZd9YyI5UPwTiqou9KLTrrMh3rqDhzlHjYf53vGrP7E
-	 SL27EjD6mzQZwgcUtkmD5WCKJSjc/cxIgNmRzfyi/LxY26AVp1p9xlrbXIedWT5dPrg==
+	bh=IitOOgP+coYB+8M8EPjCZw9W2+IZTQZb0MnP2MsEjsU=;
+	b=UvdS300FDcYozLgGrbth2kU1R5z7jStia0z7DOBGSYiwl1kM2vrEicYVsRM6YXOfMHuq
+	 OabnhAFSlWOmY0j3gihBl16iqfdpIOcAsNKhY3frfGL/g21FIZLmBQkpnF/1bzGDP8ypA
+	 oFh6PMZdGkX0JEoQU0dTm4X4fjKiPqwx1csvg1o8gUSu9rTf4tgwA1bRhdBJukkbgVB4U
+	 vTDM4xN7LwYQjftSS+LymfO+UCG9I7cPTWpEXy39iDdCu9CaBJsbgcGHIstRg4DD6qWxI
+	 9o/dI0hMEt4d2T+Ubmlq4QotAcmrRedUOFuioVwNxxrQ6AytEcQ87uLghChsaGszl4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uycivAht;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L9yk5kTX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 934DE606A322;
-	Fri,  4 Dec 2026 11:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF151606A322;
+	Fri,  4 Dec 2026 11:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uycivAht
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080861F000CE;
-	Fri,  4 Dec 2026 11:37:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L9yk5kTX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8381F000C2;
+	Fri,  4 Dec 2026 11:37:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384258;
-	bh=q/vSxL0WHmX6a5YWi6Llu0ewRJJ9dbaCXGhnnJxR9Yw=;
+	s=korg; t=1796384260;
+	bh=IitOOgP+coYB+8M8EPjCZw9W2+IZTQZb0MnP2MsEjsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uycivAhtc0p8BQ17wF6SytGh6MDr1jLi2jZZXutXfZVryWnvVyrtU9TKhhwAz4eSb
-	 qJ7J8fteQS0pIwFjSpLg3+fjEQGny62Bd9S8UTSw013mlU/sVX5q8Va9oNhS0/q9k7
-	 zm5qAzfogMgxaOePJMdPVGbI4P4CDd2wNfXbdwOw=
+	b=L9yk5kTX6oXRuWr0rkug+KSoiWKaR7X7vmVCUWMyC0fknJNS3oPpWGNzymvzcF/Eg
+	 UrZ1yGUiyydFLoBRs0/3oNIJcZIgq9JwzosjRcjj9M68avKm6DURE7l2zDcxhoncy0
+	 u2HfZg98ueyicZDc3UE1fLcqtDsy14kQSDHmGBL8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0067/1167] bpf: Dont let bpf_skb_adjust_room() raise gso_size to GSO_BY_FRAGS
-Date: Fri,  4 Dec 2026 18:51:34 +0900
-Message-ID: <20261204100703.827141269@linuxfoundation.org>
+Subject: [PATCH 6.6 0076/1167] bpf: Require BPF_LWT_REROUTE when an lwt_in prog changes the protocol
+Date: Fri,  4 Dec 2026 18:51:43 +0900
+Message-ID: <20261204100704.059656894@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,46 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 6d8118937ba477e03fa2e94e9bd9abac7291a2a2 ]
+[ Upstream commit d9618a6196953718f7470de5d2e84121bed063f7 ]
 
-When bpf_skb_adjust_room() shrinks a TCP GSO skb, it adds the number of
-removed bytes to gso_size. gso_size has 16 bits, and nothing checks the
-sum. Thus gso_size can wrap to 0 or to a small size, or it can be
-GSO_BY_FRAGS. GSO_BY_FRAGS is not a size. It tells skb_segment() to read
-the length of each segment from the frag_list. If the TCP GSO skb has no
-frag_list, skb_segment() dereferences a NULL pointer.
+When an lwt_in prog returns BPF_OK, bpf_input() calls orig_input(), the
+input handler of the route. This handler is for one IP version and needs a
+dst of the same family. But BPF_LWT_ENCAP_IP lets the prog push a header of
+the other IP version and thus change skb->protocol. Then the handler reads
+and changes a header of the other IP version. The push of an SRH also
+replaces the dst, because seg6_lookup_nexthop() puts an rt6_info into the
+skb. Then ip_forward() uses the rt6_info as a struct rtable.
 
-Return -ENOTSUPP and do not change the skb if the sum is GSO_BY_FRAGS or
-larger. With BPF_F_ADJ_ROOM_FIXED_GSO the helper does not change gso_size,
-so it shrinks the skb as before.
+Drop the skb with -EINVAL when skb->protocol changes, as bpf_xmit() does.
+Drop it also when the family of the dst changes, because skb->protocol does
+not always show this change. Today no such skb leaves as the prog made it.
+A prog works as before if it returns BPF_LWT_REROUTE, or if it pushes an
+SRH on an IPv6 route.
 
-Fixes: 2be7e212d541 ("bpf: add bpf_skb_adjust_room helper")
+The commit in the first Fixes tag lets a prog change skb->protocol. The
+commit in the second tag adds the check to bpf_xmit() only.
+
+Fixes: 52f278774e79 ("bpf: implement BPF_LWT_ENCAP_IP mode in bpf_lwt_push_encap")
+Fixes: 3bd0b15281af ("bpf: add handling of BPF_LWT_REROUTE to lwt_bpf.c")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-16-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261101190535.1454146-24-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/core/lwt_bpf.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 03da8fe9860a8..02419c79b3abb 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3666,6 +3666,14 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
- 			return -ENOTSUPP;
+diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
+index fde1b4a2f4aac..87fae6fdeeba8 100644
+--- a/net/core/lwt_bpf.c
++++ b/net/core/lwt_bpf.c
+@@ -157,6 +157,16 @@ static int bpf_input(struct sk_buff *skb)
+ 			bpf_lwt_reset_cb(skb, proto);
+ 		if (ret == BPF_LWT_REROUTE)
+ 			return bpf_lwt_input_reroute(skb);
++		/*
++		 * orig_input() is for the old protocol only, see bpf_xmit().
++		 * It also needs a dst of the old family. BPF_LWT_ENCAP_SEG6
++		 * puts an IPv6 dst into the skb.
++		 */
++		if (skb->protocol != proto ||
++		    skb_dst(skb)->ops->family != dst->ops->family) {
++			kfree_skb(skb);
++			return -EINVAL;
++		}
  	}
  
-+	/*
-+	 * The MSS is raised by len_diff. It has 16 bits, and GSO_BY_FRAGS is
-+	 * not a size.
-+	 */
-+	if (skb_is_gso(skb) && !(flags & BPF_F_ADJ_ROOM_FIXED_GSO) &&
-+	    skb_shinfo(skb)->gso_size + len_diff >= GSO_BY_FRAGS)
-+		return -ENOTSUPP;
-+
- 	ret = skb_unclone(skb, GFP_ATOMIC);
- 	if (unlikely(ret < 0))
- 		return ret;
+ 	if (unlikely(!dst->lwtstate->orig_input)) {
 -- 
 2.53.0
 
