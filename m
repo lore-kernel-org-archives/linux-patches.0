@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383543;
-	b=aKkGHP22PRtC8REgUOnAluJKFkqPAA8T3OJhpYQnBq+ISsMGdSicQ8UobsTnY9lyPy5z
-	 QdLZvvVkkmZXaqGBt90mLdgNJSqix6paz8qOIJ4mvcNaykOBCTKHN4MfdX4KRScg9Qszs
-	 Dh0G0apKfEgA2VghiBCO38vnfLjkuQG6qcct6lpzlfAUBqoopDAOgn2ng/HFHs+p5Cret
-	 f4/P4LxrRT9ALyMQZDx/pydkfJm14JHCF8JXHEaoWSAsfPPDJIUjabJWejNx+OXe4xLy6
-	 zmW5mTrU5bGOhDvHXa+p4qsia3YMQh0AvVyBXwnPXoemXVUAezn9e32f5z4CXwyRWkQ==
+	t=1796383546;
+	b=5bAa+hpr2owcaMacLUzZuhQZXD0ozL58r7oT8lSs+Cxi2/8hpQOD7u97ZdaCE9eeQPlw
+	 yhaaHQRppU/8RRcX7zSg8jE27YPw1QJOzQrN/ZLSrMGD/AwuYXWjGjbTciQ/8m1oYOs5m
+	 gWQ0oScbpTESO8FE/RhqX10iw+c62oZiUhgKVLEiGdVuus4pQ/PXNpvwchRaFTiRPle6p
+	 Cx7kxalK8tTdZLq4QJv7IurD3K3WtVMsAsvYOHqfamqWFNbi+YwJPeEU6uYKGR8o9DFHY
+	 pPTc1R0M5qwVyYDsVrxWOSIlgCh5EOOIB0diYeNwaj2hWy1Gm3ZO4EzS1AZh+9WAuMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dXorutajP9r+kLmibkHW3kdLgW43Dstml0Ujr0hD0fc=;
-	b=5lu9s0Y1ynXd4wNbhwTASVV5dvTzKCs7So7ZNmK2MkrbRmzhd+JiI41h7eXCzpo3mf9A
-	 7fLWtU8vhXnnjBPyN80ag44mrwx5KuYy5272o1d9/xgRaN5o7mvzf5DAQtbP3Nhbvq4Gu
-	 XolnDleZaYrt+Kt+PnhxBQZBdMScvTi2rL0fQh8EA7lLbl5Fi9LgVJ1iiMbvb10zveGZv
-	 QtNqIaXv+OuFXI9KeEF1ufaz1/zHFyvXUEEzBgCgryghdLa3l4JGks55YOH/s1EUDUH/j
-	 2lkwo78ARyV9GNsvtdSDnfZOvf6iHDSTqGo6UdtUQoM/AwJ8VKL+37GInhnuWGPkeRQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZsK/wjDuaffDptGUBUSwi44R0KbvRtu0JRzuKJ8Yg9g=;
+	b=dUmzFu0S2RBs5Dc5w9PGi0CGOtjLli7fIj8vEzFs7hxcqpCyO53Ed/HWku84QBpHzJXE
+	 4E/XwgNlazhdG3ZDjhz8h7W0u8yJRds+3aCFHXshSVmnegriTBtPnkV6eeTSyXmw5dzCg
+	 jDChirU0RzNmtwk6oeH0EZUIqbRyOFLrPOumMmJ5IOEtDafAPvSGQNk4CvazSGtr76/3E
+	 33Qfb3+sQZmP5DJqIJmST4/+IJTCcEX0G7iCkhly5svKhkg8gESigY3ctgA2pLYUl41Pd
+	 QGqzakg22M5raNPcrQMAZekNbDFzGv/umnCD/dwx3EgX0pPMYtyF/qdaEH+ViLIqygA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tPNk2gIE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kpNcPLQo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 527D8606A322;
-	Fri,  4 Dec 2026 11:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F67606A322;
+	Fri,  4 Dec 2026 11:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tPNk2gIE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589691F000C2;
-	Fri,  4 Dec 2026 11:25:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kpNcPLQo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27A081F000C2;
+	Fri,  4 Dec 2026 11:25:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383542;
-	bh=dXorutajP9r+kLmibkHW3kdLgW43Dstml0Ujr0hD0fc=;
+	s=korg; t=1796383545;
+	bh=ZsK/wjDuaffDptGUBUSwi44R0KbvRtu0JRzuKJ8Yg9g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tPNk2gIEk+hMfqrMI6+esOgaqW1/CYCoaWybdqMd15uKKu/pc0TZLcahkmDaSfY7T
-	 5ugjGm2NkzdTwbqhkwRsB0xZAriX1l+wlV/+UnqgskdRwBvVaQtT26Q1n+H99dN8OU
-	 OvmEbuym0eKMhXqYHmBvrdRllyFgxA3HxlrAogk8=
+	b=kpNcPLQo8LneMpLi8XL2R/FNfLNDstkWJ/BVQ0UOCw975G38e2ZR4FSwEtV1MXSww
+	 Ax/qu1koRQYTeba2/tJAAYkglXMrzkhBVaGGzh+jJ/3eJMVdJr0hcBNMl2bYD4A13T
+	 ELPDzEO0o+1zc6bbXVvLhI8jzQkFODGxU4Nx0pxI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 265/555] btrfs: fix delayed inode count leak after failure to delete inode ref
-Date: Fri,  4 Dec 2026 19:05:08 +0900
-Message-ID: <20261204100619.195029886@linuxfoundation.org>
+Subject: [PATCH 6.12 266/555] jbd2: set JBD2_LOADED under j_state_lock
+Date: Fri,  4 Dec 2026 19:05:09 +0900
+Message-ID: <20261204100619.230157448@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -63,58 +63,67 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Christian Göttsche <cgzones@googlemail.com>
 
-[ Upstream commit 3100f46985fd14148e79a0e79912180934ef7231 ]
+[ Upstream commit 40e53dad45a92e932156de23a69c991f3e2512c9 ]
 
-When updating a delayed inode, if we have an inode ref to delete (the flag
-BTRFS_DELAYED_NODE_DEL_IREF is set) and we fail the deletion of the inode
-ref item (if it's in another leaf), we abort the transaction and then
-never release the delayed count for the inode ref deletion (by calling
-btrfs_release_delayed_iref()), resulting in a permanent leak of the
-delayed inode.
+j_flags is protected by j_state_lock, with only quick racy checks done
+without it.  jbd2_journal_load() however sets JBD2_LOADED with a plain
+read-modify-write after journal_reset() has already started kjournald2,
+which tests and may update j_flags under the lock.  KCSAN reports this
+while mounting the root file system:
 
-Fix this by jumping to the 'out' label instead and removing the now no
-longer necessary 'err_out' label.
+  BUG: KCSAN: data-race in jbd2_journal_load / kjournald2
 
-Fixes: 67de11769bd5 ("Btrfs: introduce the delayed inode ref deletion for the single link inode")
-Link: https://sashiko.dev/#/bug/linux-3520c6eb-7928-477d-b369-9caff2b98d10
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+  write to 0xffff9c6b012c6000 of 8 bytes by task 1 on cpu 3:
+   jbd2_journal_load+0x279/0x3c0
+   ext4_fill_super+0x34dc/0x5740
+   get_tree_bdev_flags+0x21d/0x340
+   ...
+  read to 0xffff9c6b012c6000 of 8 bytes by task 77 on cpu 0:
+   kjournald2+0xc8/0x3e0
+   kthread+0x1bd/0x200
+   ...
+
+  value changed: 0x00000000000000a8 -> 0x00000000000000b8
+
+A concurrent update of another flag, e.g. JBD2_ABORT, could be lost.
+Take j_state_lock when setting JBD2_LOADED, like the other writers of
+j_flags do.
+
+Fixes: 470decc613ab ("[PATCH] jbd2: initial copy of files from jbd")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260928202159.2463182-1-cgoettsche@seltendoof.de
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/delayed-inode.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ fs/jbd2/journal.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/btrfs/delayed-inode.c b/fs/btrfs/delayed-inode.c
-index 7fc46c69583de..f62e64c9d5776 100644
---- a/fs/btrfs/delayed-inode.c
-+++ b/fs/btrfs/delayed-inode.c
-@@ -1067,7 +1067,7 @@ static int __btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
- 		ret = btrfs_search_slot(trans, root, &key, path, -1, 1);
- 		if (ret < 0) {
- 			btrfs_abort_transaction(trans, ret);
--			goto err_out;
-+			goto out;
- 		}
- 		ASSERT(ret > 0);
- 		ASSERT(path->slots[0] > 0);
-@@ -1095,7 +1095,6 @@ static int __btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
- out:
- 	btrfs_release_delayed_iref(node);
- 	btrfs_release_path(path);
--err_out:
- 	btrfs_delayed_inode_release_metadata(fs_info, node, (ret < 0));
- 	btrfs_release_delayed_inode(node);
- 	return ret;
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index 67dc1903d53dc..47b39ad7013ea 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -2112,7 +2112,10 @@ int jbd2_journal_load(journal_t *journal)
+ 		return err;
+ 	}
+ 
++	/* kjournald2 is already running, see journal_reset(). */
++	write_lock(&journal->j_state_lock);
+ 	journal->j_flags |= JBD2_LOADED;
++	write_unlock(&journal->j_state_lock);
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
