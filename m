@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382000;
-	b=PhQew0EF+P1GjPcS5tqGS9HlKnp6nLc0ady4CQCrf/+mvv0BIVCYsUAxBzU7xNZ6z0Ye
-	 5q3QcEvpE+h35tkq9Wj23RN0IZC5ZWTtw4pwiik9+UmKUras+eHKtreIibpMDdStxV3U7
-	 KxxRIyPDOtSaCFjafwQDE1tSvLeghzkxn4/KDOX3HKdKV2uYSs8Oic/bGRwO5Zt/8HeCM
-	 4xtedw2XdBoYUB2JE9zYgDCOVil2XKOBo9NP5m6AJGOm4p9V5Ox9YP3CRk+o+vegJbA7w
-	 erYBDykff5JOPzaAZduuBQZX2AUdjfinYNzI6KTWKsfBNTeM9Aas1RPOAEuD/CkSu5Q==
+	t=1796382003;
+	b=pqaKyjdXCCsGSzg+04B56HlQAG1guznb0Sr2vHUu7gn+aNgw6U4XMxjo+tOGPR5pZjdV
+	 rCTwAGr4t1eLhnjM9ZVUvzw2K2K9VDGApRKrW+yhOdrNoD1MRog2i01OanLxdkFO8UE1K
+	 oxq0t9aa8c3mTCGha38w9eGkJdgws017r6cfje4L1/TmlZfVmC3FS8plDRTWbpSbbfn8h
+	 G9yZ5ch6qISRtXXUxkOCP0I5KpbmObYk8pS4a1SE9UCwnNQlJQOtI2e4hDvodUVALc5FD
+	 xw+u4ROt58uhzUrwKodLV+5iUlv7OdBuBBwh/4Z19y5g5NOQ26AAJbeEFSOng32v9bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382003;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lhOAw17r/y958pIRVJG2pMKtP38NWDKUrIFwGrbwUkM=;
-	b=Kh0CbLQcPdOKdPOsv7aOWvns3chMb5rSLekmbQEZK87IYdm07ODOgOputMfT7up9oabL
-	 5S7tfOzlwoJ9iR+BYw9ZEDXhsoILu0J4n32l9gcfYiCu8jPj11GU+P19ihJKgSjlbbOKg
-	 WPiDp9+jDGa6/ISHxaf3Wheet54B5BPY6GetSmlXQUYCEnEcgtVK5P1nPrgrrbxtec1Gz
-	 Mfk+TXb28gDuWyTEitvu1HAmfbMExnC6xL6F9Tk8SwEyMcPCGLakGCIBdCMezVLZUlzlb
-	 FNZYC2X6K6ntW0JTJXcJd10CbxZmFsXwoOy2sTl2gkcJAzTiAs81l057y5UI+Lgvy3A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=u3oJuRzekvA/GS0NEy/0oNNt5ov2wqV3ujxAtWsBjJU=;
+	b=drklrnDw3GWy7BPFYbiyYiGsWgDnHUpNotJjQyD7OHsvGh8HGlVrhI6qZQwhdDy98X4A
+	 o3k7MecIMic7k7PqP5IEARKNXGP5bdYHj8tNvW5Lm+L1iGTmTVA2hmpmWyqllhjpINpVu
+	 PCVuGSo+ivK9/fuS/29r25b85/6JVYrPf7qpPursebXS/BDiVJw3lSsnXD4AhBJJEPpde
+	 Ige/BASYXh+HB3RFj3o7EwUnSDwup6flB60lsxuoJ+md2tdPi9ySHwWb82iUkO8FqbwTt
+	 +fsoANaxca53lsKAhnxQt/N8B8Fb80XtQ4ZYeR3/nhTFlVcDLmdv8Orlpi3n43lUzDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="UTWo/9ca";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KtAuolCV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F87E606A32C;
-	Fri,  4 Dec 2026 11:00:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54BA606A32D;
+	Fri,  4 Dec 2026 11:00:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UTWo/9ca
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EC51F00939;
-	Fri,  4 Dec 2026 10:59:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KtAuolCV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203E31F00933;
+	Fri,  4 Dec 2026 11:00:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382000;
-	bh=lhOAw17r/y958pIRVJG2pMKtP38NWDKUrIFwGrbwUkM=;
+	s=korg; t=1796382003;
+	bh=u3oJuRzekvA/GS0NEy/0oNNt5ov2wqV3ujxAtWsBjJU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UTWo/9cafHalDOFmwhfP/mv/8hePvoG7aTHfbndeq56RY++w7fGcRO4H21hRHvDW0
-	 YxvPoKG8pN+yvQFe4ZZ4fXky5SfGUwxDQhpHbh9UkvN0nVm5Lz1nO7x665M9iXlCeh
-	 1CnzVG5zZRPBZR5zUEWi1DxW3Xoc85ErslacX61U=
+	b=KtAuolCVSVuQ0NfSjNdRvJ7VsgM+6sIAVOatLVt3vVnsxJ91j8EkPfCwM1TV7d8xT
+	 3+kcE2SO4jGOY3cm7YQwUBFdLo9F2hy8CETlGTIQREzmZbMbP5z7qFqsGzj8o3NZjV
+	 PlAyeONYO6J2iENq3946gXrOuuSti0mwll1MY5iA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 264/703] jbd2: set JBD2_LOADED under j_state_lock
-Date: Fri,  4 Dec 2026 19:02:43 +0900
-Message-ID: <20261204100634.809510401@linuxfoundation.org>
+Subject: [PATCH 6.18 265/703] bpf: Let the bpf_fastcall boundary cover the longest pattern
+Date: Fri,  4 Dec 2026 19:02:44 +0900
+Message-ID: <20261204100634.836430098@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -63,67 +62,77 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Christian Göttsche <cgzones@googlemail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 40e53dad45a92e932156de23a69c991f3e2512c9 ]
+[ Upstream commit 95d366cb57752fb8821488676f607ebd0050fa9e ]
 
-j_flags is protected by j_state_lock, with only quick racy checks done
-without it.  jbd2_journal_load() however sets JBD2_LOADED with a plain
-read-modify-write after journal_reset() has already started kjournald2,
-which tests and may update j_flags under the lock.  KCSAN reports this
-while mounting the root file system:
+A subprog can have bpf_fastcall patterns of different length:
 
-  BUG: KCSAN: data-race in jbd2_journal_load / kjournald2
+  *(u64 *)(r10 - 8) = r2
+  *(u64 *)(r10 - 16) = r1
+  call bpf_get_smp_processor_id
+  r1 = *(u64 *)(r10 - 16)
+  r2 = *(u64 *)(r10 - 8)
+  *(u64 *)(r10 - 16) = r1
+  call bpf_get_smp_processor_id
+  r1 = *(u64 *)(r10 - 16)
+  r0 = *(u64 *)(r10 - 8)
 
-  write to 0xffff9c6b012c6000 of 8 bytes by task 1 on cpu 3:
-   jbd2_journal_load+0x279/0x3c0
-   ext4_fill_super+0x34dc/0x5740
-   get_tree_bdev_flags+0x21d/0x340
-   ...
-  read to 0xffff9c6b012c6000 of 8 bytes by task 77 on cpu 0:
-   kjournald2+0xc8/0x3e0
-   kthread+0x1bd/0x200
-   ...
+For each pattern, take the offset just above its highest spill slot: 0 for
+the first pattern here, -8 for the second. Currently
+mark_fastcall_pattern_for_call() keeps the lowest of these offsets in
+fastcall_stack_off, the bpf_fastcall boundary of the subprog, which is -8
+here. check_fastcall_stack_contract() looks only at accesses below the
+boundary, so the last load, at -8, does not switch the rewrite off.
+bpf_remove_fastcall_spills_fills() then removes all three pairs of a spill
+and a fill, and the load reads a slot that nothing wrote, while the
+verifier took it for a slot with the type of R2.
 
-  value changed: 0x00000000000000a8 -> 0x00000000000000b8
+Keep the highest of these offsets instead: every slot of every pattern is
+below it. Start from S16_MIN, the value that says that nothing is
+rewritten. Stop at 0, as min() did, because a pattern in code that never
+runs may end above the frame pointer.
 
-A concurrent update of another flag, e.g. JBD2_ABORT, could be lost.
-Take j_state_lock when setting JBD2_LOADED, like the other writers of
-j_flags do.
-
-Fixes: 470decc613ab ("[PATCH] jbd2: initial copy of files from jbd")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260928202159.2463182-1-cgoettsche@seltendoof.de
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Fixes: 5b5f51bff1b6 ("bpf: no_caller_saved_registers attribute for helper calls")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Link: https://patch.msgid.link/adbe7671c30f744adf6682d6431b9d818039cefb.1795462417.git.memxor@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/jbd2/journal.c | 3 +++
- 1 file changed, 3 insertions(+)
+ kernel/bpf/verifier.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index 1184dbad43e57..ae6eebe40c9de 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -2102,7 +2102,10 @@ int jbd2_journal_load(journal_t *journal)
- 		return err;
- 	}
- 
-+	/* kjournald2 is already running, see journal_reset(). */
-+	write_lock(&journal->j_state_lock);
- 	journal->j_flags |= JBD2_LOADED;
-+	write_unlock(&journal->j_state_lock);
- 	return 0;
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 40265041cc056..4d76394cbac1a 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -18379,7 +18379,11 @@ static void mark_fastcall_pattern_for_call(struct bpf_verifier_env *env,
+ 		env->insn_aux_data[insn_idx].fastcall_spills_num = i - 1;
+ 	else
+ 		subprog->keep_fastcall_stack = 1;
+-	subprog->fastcall_stack_off = min(subprog->fastcall_stack_off, off);
++	/*
++	 * The upper end of the longest pattern: no slot of a pattern is above it. Code that never
++	 * runs may have a pattern that ends above the frame pointer.
++	 */
++	subprog->fastcall_stack_off = max(subprog->fastcall_stack_off, min_t(s16, off, 0));
  }
  
+ static int mark_fastcall_patterns(struct bpf_verifier_env *env)
+@@ -18390,6 +18394,7 @@ static int mark_fastcall_patterns(struct bpf_verifier_env *env)
+ 	int s, i;
+ 
+ 	for (s = 0; s < env->subprog_cnt; ++s, ++subprog) {
++		subprog->fastcall_stack_off = S16_MIN;
+ 		/* find lowest stack spill offset used in this subprog */
+ 		lowest_off = 0;
+ 		for (i = subprog->start; i < (subprog + 1)->start; ++i) {
 -- 
 2.53.0
 
