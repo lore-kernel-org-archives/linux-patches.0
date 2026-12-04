@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386387;
-	b=EkJuBlNqpabYeEox41WOf3s3ZWGM4k7jtwPhhf052WiAVglcT/QYmct4RXJTbuPpOPrw
-	 zO52xdQrFuRfFf23ylYeK/dfTWTbfWCFyP3UwKt4ztB2IN9xzn+wE5Oh0TnvRk0vJvnPE
-	 97YwVRnmAx/IXIwbutV3iBSuqLzreAvOphUFDxgbN11QCXjKKImyc6j3YEjAYZmoOccyl
-	 rZaQ+2qDvvWySWEKsEcK4ObwdFJ4qwdxC70UqpwLTaeynxKeH6AVmRXl5n4ru17xONrbi
-	 ntWLP1/vHhsFZ2EgpdJpteV93RO1Nm+UGs/1Q6Q20K9WoI4eHT7h5DZ8qLwxlBi9RIw==
+	t=1796386390;
+	b=4j4NB1LQTFlZaOMJ1RfZnaeBY+sIsptsToi9GXW+OrvQznj0qbl69S+DQjI7jVF2lRzB
+	 T79OOuwpB1X709T23g8ddFs0Sjvdk/9TM1CfL+8nArJ+XLsONxZOyx9UfHCeZCU8lWmEC
+	 PRK5UU6MG7/fZlfG3AGD91VShpRQ8JXZ1zy/amX8zEJ6Zn5nRb49KiV1Z/9psDNwqOPbC
+	 Mmw3MoF16dYSESZATSRVUFNBFwkDJ83U0GBsdrBT8Ke8KiadP+WercBqBxPzHId+wCRp6
+	 vhDgAfWps7/bSZy5nOuijnleonmLLzdkDUyZDXBE/JsGki55d/SdACDKyNdFrn50H1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386390;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZlRzpqMOn6bvYCcxktutZdn3irrUqaJXI35EMt+Tzy8=;
-	b=BQ3Y49TlqV/LNnjGfEM9JWzmCkvu7vmmRsawyHOoWTdkEbmriIjRI2ErS1M5+lqTA9NM
-	 Q9rV1otcXhSDJuhYTyvzBNUs8MH0rmfsWOs271Y7RBAUp9CEXdP8L6IGaDjk3l6AaNtJs
-	 nHwkiRZNNNEwS4uI1ZuPF2C29bkTTYcZihSWmx/jc86RW4xcqS/9DjYOIDnEPeEXkCwiG
-	 3RuhPEe93JaClLXCAcuu9g4IsBY0qRK+s7cmZ8EBOfSrYNQ6BAHEToO4K+dsZpIYvCr7O
-	 N41O2V2I2nii4R1knnCxphOyBkVsNtc+T+5/bC536OB7fkvmPaEZyrE7aZ1Ds6E+8rg==
+	bh=g7R21dD79LaeL6NxPgWve/lia9dDwb1vezBaMSzf1Q8=;
+	b=G+fDSbduxNZkLhAS6xiHk4BkoWGo9TZjSyMbKjyi9HCrmHHhYLrKfizKgdfUVOaeAb6z
+	 5/OaLjnTC22JkD328XCg/0EzunvQ7yJ448aeB4zYAkOfcHEf8OwEh+7pSi+a/gl9TIVke
+	 35BIFgg2Z8YV19+yvSVrr3HL8j+8nDk68dgyZg1pFW17AngMYi9/M6lOqalN8GpdH3oHd
+	 MJn+agZGJLLgnpCEs9npoIVNstaJ17Ir2CIVyYxQEG4skTjNom1+74Vg+cw+Np5ZaoCQw
+	 i99YN8OqGOmCH5v1H0rnxPgC6c15uWfpUNZk+QW9hiBcFQjtw7sjKPGy9WWwZOZfBbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rriJ8LIZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P4NV8lY+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927A5606A322;
-	Fri,  4 Dec 2026 12:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBCC606A322;
+	Fri,  4 Dec 2026 12:13:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rriJ8LIZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD53B1F00931;
-	Fri,  4 Dec 2026 12:13:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P4NV8lY+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DDD91F000C2;
+	Fri,  4 Dec 2026 12:13:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386387;
-	bh=ZlRzpqMOn6bvYCcxktutZdn3irrUqaJXI35EMt+Tzy8=;
+	s=korg; t=1796386389;
+	bh=g7R21dD79LaeL6NxPgWve/lia9dDwb1vezBaMSzf1Q8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rriJ8LIZfXKbjwtoWH4GvaKHWLefo7OPxsmy5OgX3sVaJoX4IKoZWMDNmzg43VJue
-	 AO85qfeWUrup//BskSkAepc+mr4oDl5eNwfTX0lW5HthCPulcLxlhDuSXwWu/Zeflh
-	 CuJX8Ivurg0xPUHRnwOWpIOlezxjrWcztmvQ6ki0=
+	b=P4NV8lY+WPgk+wuLUSmg3SkLUVMTpnwy/F6jaMjlR6hZKDG5asQdyu8XnkiV09wCC
+	 9dKNL3YNI1Sz9kH1drLp4EJksP5TSaPrsP6WsfXo5j+vVsL2WmZSthMBHZI46Spxkq
+	 ktnh4UYI69JFc24lnIgo9gx7yAFf4KqD1s8ksz6E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Amelie Delaunay <amelie.delaunay@foss.st.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0900/1167] net: bcm4908_enet: order the TX ring index accesses
-Date: Fri,  4 Dec 2026 19:05:27 +0900
-Message-ID: <20261204100725.646438781@linuxfoundation.org>
+Subject: [PATCH 6.6 0901/1167] dmaengine: stm32-mdma: Fix runtime PM reference leak in pm_suspend
+Date: Fri,  4 Dec 2026 19:05:28 +0900
+Message-ID: <20261204100725.673637191@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,102 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
 
-[ Upstream commit ebe31472ad0a08e19a31a6647b99c6b51f90026c ]
+[ Upstream commit 34c8c2ea213aab7b452df93e5b7547f4459a49e9 ]
 
-Since the TX interrupt was added, poll_tx() runs in its own NAPI and
-does not take the TX queue lock, so it and start_xmit() share the TX
-ring with only the two indexes between them. Nothing orders the
-accesses around those indexes:
+stm32_mdma_pm_suspend() increments the runtime PM usage counter with
+pm_runtime_resume_and_get(), but when a channel is still enabled it
+returns -EBUSY directly without dropping the reference.  The matching
+pm_runtime_put_sync() only runs on the success path.
 
-- poll_tx() reads write_idx, then the descriptor and the slot. On arm64
-  the later loads may be satisfied first, so poll_tx() may see the new
-  write_idx together with the previous lap's descriptor, which has no
-  OWN, and the previous lap's slot. It would then unmap and free a
-  frame the DMA has not sent yet, or free the old skb a second time.
-- poll_tx() publishes read_idx once it is done with the slots it
-  freed, but that store is not ordered after its loads from those
-  slots, so start_xmit() may refill a slot before poll_tx() has read
-  it.
+Each failed suspend attempt therefore leaks one runtime PM reference,
+so the device can never runtime suspend afterwards.  Drop the
+reference before returning -EBUSY.
 
-Publish each index with smp_store_release() and read the other side's
-index with smp_load_acquire() before touching the slots. start_xmit()
-now publishes write_idx right after the descriptor, before the MMIO
-write that kicks the DMA rather than after it, which narrows the window
-in which the DMA can complete a frame that poll_tx() cannot see yet.
-
-Sashiko's review of the previous version of this series pointed this
-out; I have not seen it on the hardware.
-
-Fixes: 12bb508bfe5a ("net: broadcom: bcm4908_enet: support TX interrupt")
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-8-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 7cb819c856d9 ("dmaengine: stm32-mdma: add suspend/resume power management support")
+Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
+Link: https://patch.msgid.link/20261102104432.873-1-laixiangwu@cmss.chinamobile.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 26 ++++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ drivers/dma/stm32-mdma.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index e419de9e1b958..9a0ebc525e6ab 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -566,7 +566,9 @@ static int bcm4908_enet_stop(struct net_device *netdev)
-  */
- static int bcm4908_enet_tx_free_descs(struct bcm4908_enet_dma_ring *ring)
- {
--	int free = READ_ONCE(ring->read_idx) - READ_ONCE(ring->write_idx) - 1;
-+	/* Pairs with smp_store_release() in bcm4908_enet_poll_tx() */
-+	int free = smp_load_acquire(&ring->read_idx) -
-+		   READ_ONCE(ring->write_idx) - 1;
- 
- 	return free < 0 ? free + ring->length : free;
- }
-@@ -619,12 +621,14 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 	dma_wmb();
- 	buf_desc->ctl = cpu_to_le32(tmp);
- 
--	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
-+	/* Publish the slot and the descriptor before the index; pairs with
-+	 * smp_load_acquire() in bcm4908_enet_poll_tx()
-+	 */
-+	smp_store_release(&ring->write_idx,
-+			  ring->write_idx < ring->length - 1 ?
-+			  ring->write_idx + 1 : 0);
- 
--	if (ring->write_idx == ring->length - 1)
--		WRITE_ONCE(ring->write_idx, 0);
--	else
--		WRITE_ONCE(ring->write_idx, ring->write_idx + 1);
-+	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
- 
- 	/* poll_tx() wakes the queue once there is room again */
- 	netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1);
-@@ -718,7 +722,10 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
- 	unsigned int bytes = 0;
- 	int handled = 0;
- 
--	while (handled < weight && read_idx != READ_ONCE(tx_ring->write_idx)) {
-+	while (handled < weight) {
-+		/* Pairs with the release in bcm4908_enet_start_xmit() */
-+		if (read_idx == smp_load_acquire(&tx_ring->write_idx))
-+			break;
- 		buf_desc = &tx_ring->buf_desc[read_idx];
- 		if (le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)
- 			break;
-@@ -733,7 +740,10 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
- 		if (++read_idx == tx_ring->length)
- 			read_idx = 0;
+diff --git a/drivers/dma/stm32-mdma.c b/drivers/dma/stm32-mdma.c
+index 87956563cb1d3..d07c6801aaf33 100644
+--- a/drivers/dma/stm32-mdma.c
++++ b/drivers/dma/stm32-mdma.c
+@@ -1786,6 +1786,7 @@ static int stm32_mdma_pm_suspend(struct device *dev)
+ 		ccr = stm32_mdma_read(dmadev, STM32_MDMA_CCR(id));
+ 		if (ccr & STM32_MDMA_CCR_EN) {
+ 			dev_warn(dev, "Suspend is prevented by Chan %i\n", id);
++			pm_runtime_put_sync(dev);
+ 			return -EBUSY;
+ 		}
  	}
--	WRITE_ONCE(tx_ring->read_idx, read_idx);
-+	/* Be done with the slots before start_xmit() may reuse them; pairs
-+	 * with smp_load_acquire() in bcm4908_enet_tx_free_descs()
-+	 */
-+	smp_store_release(&tx_ring->read_idx, read_idx);
- 
- 	enet->netdev->stats.tx_packets += handled;
- 	enet->netdev->stats.tx_bytes += bytes;
 -- 
 2.53.0
 
