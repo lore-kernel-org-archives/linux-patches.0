@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388875;
-	b=Q97kuU3BBlE4+7rrY3NtOP/ISIu32vhzKk6tIJQumGXkjIgIy1DMx976YFQayTRzm3ac
-	 nWelms1mRRhY+KknleuOSMgoSJL710sVyXQnlXx5C6zegUw5V/svpUH74JrQc4hjopo32
-	 1WMX7TABbXpBvtkfu+/gITbREeZQdul+VhntSSJ9l8x7mqBKcBNIOIaJN138zUacvATD8
-	 0QJxqBGPpWTIAGMGrLAxQClr/En9jnOESRuGloaf1aDS1FC7HVbhmFwO+wg24BN8Bb+4H
-	 FtrsJhKaWx6ztlJpC3nx++Zqz/3jRWAgrgmIHYznoBVfM562AckDn4Cop/oBuOyeiVA==
+	t=1796388877;
+	b=asSuehQZ66DTnbM8lrVJuqGUWZpQdmChgdEAzgcZfA0iGBLwBEQbkNAX7cAwiRq4ZfJ5
+	 XzM6jgDu96bYoQ1xruV/WGIGjTkVeaphXl9nhE+hu1liMQd0aTTK94ehcK6x7SRN/B1IM
+	 ITHxFxSj3gz0jACh/6ul78sNEmG1MXJ6waEQ8Ivfh3lWXGBK7p73BhU/PMVZxIljhQvDt
+	 1qNRMyA+KTEV7DK4N3EJjib56We+xl56Xu52vvbGu/1d71M/7p+fcdoVrqecvIhyowspP
+	 njmLhZFsacd5To01bvn+Eo1NUN5xp8bWzfMTjZYN7wtIH/0iJ4kBIXrQRZBWO8NFrRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388877;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QrjqIgxZmpTAkUCSfc8PHhe6DSxC6Rp4qAYz4lhaU/k=;
-	b=rwuws8ieotalE5/Piz1prCfk7q1lpiTBSnmJei1IWpCMGUvzCnjvVY6y/VCL3dLNy66T
-	 GwDKqDpGBgl6PyXXxOvQrWd1UDnJsLyFAOYOZKV0BOwurLH4nVmHwiB/BBYfmjlubNZxl
-	 ghmhFfOSD7kt5JRHXoWcJk4yWQtFaJZTtG46C7sAxU2fa9VXdtARqeKVvmfbcRPfvjXyC
-	 5/UsIUNimN8q8DyRHgb7UQCGx/DcuHDHb3ezmC7PY25MvZq5exWp+l4ZfOVOHbSw+Tkjo
-	 znu+ODgkQXgHKYaBzHrctbYJjgVM8AFqAID8nhpdlTVtUHPOOF7rwS5zrMlbWsyEv4g==
+	bh=ROD1d8obifoFDQ7stuE7T2iX6gDfV9UxiMbFauL51Lk=;
+	b=TrH2PBNeBOA/G5Z7TFSrTziqeZ3jMZrUFt9I9dT391deN0tZ+LhIRCXmjdZXjbmD47xe
+	 yAagDb/COmuyl26Zg6FZG0aS4svx3K8F2iQvNBzuMQ4WrVtwp4G29VX0VMKKj9gNf8Gn3
+	 8yX9lP5CBRGUUq6edps9fRdEaNd7+cELRsQ/DFDvRjJ4xT7MIBmL0Gs2Jwzq8TA5IBTB3
+	 W/jxnff1Ba7XUJIUwFRqL32WoOuXndROxLDwi2DXZaRz9oLhw7jymm+hDzcthfCg56twO
+	 f16YMHmbilwyF9TgbTC1gQo9DQsTa8CAZL38OfGWwyPWdo77N3vOangyLkvo6hhXFJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GgyKO5md;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SztFWMrv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BE8606A32D;
-	Fri,  4 Dec 2026 12:54:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5DD606A32C;
+	Fri,  4 Dec 2026 12:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GgyKO5md
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DBB71F0092C;
-	Fri,  4 Dec 2026 12:54:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SztFWMrv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FDD71F00A07;
+	Fri,  4 Dec 2026 12:54:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388875;
-	bh=QrjqIgxZmpTAkUCSfc8PHhe6DSxC6Rp4qAYz4lhaU/k=;
+	s=korg; t=1796388877;
+	bh=ROD1d8obifoFDQ7stuE7T2iX6gDfV9UxiMbFauL51Lk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GgyKO5mdK/bQz7TDMMoYRfEAHz2sA7aD7MQuV3JJLi6NYU3A8q/2fIuzPf6lqQUQW
-	 LA33kbyOCsEQiHY0G63s1uVzN+i5ZMIsmEWxQ8C+cgRk0xiNC6PQrm4FnFYhtdJD30
-	 PheC82bhazBmka3HkkW+km5xKovNaCNKJyiUiHXY=
+	b=SztFWMrvUyXfDpEDJlWQ319ste8/C7Eop2qj7EwI/T696r8NGtVjGzKBcsM4s7m+y
+	 6kvr4v5j/W1AiiPFOXq0lIllJdSKtMrwYIwheQBv2TJHeNR4yYA02ZdNBH8gQejAz+
+	 6U3GGxOMtvRF4E0ns2UGkLVfUu1AAfhJys5r8zkA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thomas Gleixner <tglx@linutronix.de>,
-	John Ogness <john.ogness@linutronix.de>,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0757/1059] serial: rda: Use port lock wrappers
-Date: Fri,  4 Dec 2026 19:04:48 +0900
-Message-ID: <20261204100703.617355198@linuxfoundation.org>
+Subject: [PATCH 6.1 0784/1059] phy: ti: pipe3: Fix clock resource leak on probe errors
+Date: Fri,  4 Dec 2026 19:05:15 +0900
+Message-ID: <20261204100704.331371296@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,185 +69,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Thomas Gleixner <tglx@linutronix.de>
+From: Hongling Zeng <zenghongling@kylinos.cn>
 
-[ Upstream commit 7c572c17ca898870822bf7d3a6c32f357527f132 ]
+[ Upstream commit 6dc01e3516d79cf4d690d892499a0bd08a14285b ]
 
-When a serial port is used for kernel console output, then all
-modifications to the UART registers which are done from other contexts,
-e.g. getty, termios, are interference points for the kernel console.
+When devm_phy_create() or devm_of_phy_provider_register() fails,
+the refclk that was enabled earlier is not disabled, causing a
+resource leak.
 
-So far this has been ignored and the printk output is based on the
-principle of hope. The rework of the console infrastructure which aims to
-support threaded and atomic consoles, requires to mark sections which
-modify the UART registers as unsafe. This allows the atomic write function
-to make informed decisions and eventually to restore operational state. It
-also allows to prevent the regular UART code from modifying UART registers
-while printk output is in progress.
+Fix this by adding an error handling path to disable the clock
+when these functions fail.
 
-All modifications of UART registers are guarded by the UART port lock,
-which provides an obvious synchronization point with the console
-infrastructure.
-
-To avoid adding this functionality to all UART drivers, wrap the
-spin_[un]lock*() invocations for uart_port::lock into helper functions
-which just contain the spin_[un]lock*() invocations for now. In a
-subsequent step these helpers will gain the console synchronization
-mechanisms.
-
-Converted with coccinelle. No functional change.
-
-Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
-Signed-off-by: John Ogness <john.ogness@linutronix.de>
-Link: https://lore.kernel.org/r/20230914183831.587273-51-john.ogness@linutronix.de
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Stable-dep-of: 859f7c56709b ("serial: rda: free the interrupt on shutdown")
+Fixes: 234738ea3390 ("phy: ti-pipe3: move clk initialization to a separate function")
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260909122630.1313205-3-zenghongling@kylinos.cn
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tty/serial/rda-uart.c | 34 +++++++++++++++++-----------------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+ drivers/phy/ti/phy-ti-pipe3.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/tty/serial/rda-uart.c b/drivers/tty/serial/rda-uart.c
-index 0e387e2144fa2..9deb1c11f743a 100644
---- a/drivers/tty/serial/rda-uart.c
-+++ b/drivers/tty/serial/rda-uart.c
-@@ -139,12 +139,12 @@ static unsigned int rda_uart_tx_empty(struct uart_port *port)
- 	unsigned int ret;
- 	u32 val;
- 
--	spin_lock_irqsave(&port->lock, flags);
-+	uart_port_lock_irqsave(port, &flags);
- 
- 	val = rda_uart_read(port, RDA_UART_STATUS);
- 	ret = (val & RDA_UART_TX_FIFO_MASK) ? TIOCSER_TEMT : 0;
- 
--	spin_unlock_irqrestore(&port->lock, flags);
-+	uart_port_unlock_irqrestore(port, flags);
- 
- 	return ret;
- }
-@@ -246,7 +246,7 @@ static void rda_uart_set_termios(struct uart_port *port,
- 	unsigned int baud;
- 	u32 irq_mask;
- 
--	spin_lock_irqsave(&port->lock, flags);
-+	uart_port_lock_irqsave(port, &flags);
- 
- 	baud = uart_get_baud_rate(port, termios, old, 9600, port->uartclk / 4);
- 	rda_uart_change_baudrate(rda_port, baud);
-@@ -325,7 +325,7 @@ static void rda_uart_set_termios(struct uart_port *port,
- 	/* update the per-port timeout */
- 	uart_update_timeout(port, termios->c_cflag, baud);
- 
--	spin_unlock_irqrestore(&port->lock, flags);
-+	uart_port_unlock_irqrestore(port, flags);
- }
- 
- static void rda_uart_send_chars(struct uart_port *port)
-@@ -409,7 +409,7 @@ static irqreturn_t rda_interrupt(int irq, void *dev_id)
- 	unsigned long flags;
- 	u32 val, irq_mask;
- 
--	spin_lock_irqsave(&port->lock, flags);
-+	uart_port_lock_irqsave(port, &flags);
- 
- 	/* Clear IRQ cause */
- 	val = rda_uart_read(port, RDA_UART_IRQ_CAUSE);
-@@ -426,7 +426,7 @@ static irqreturn_t rda_interrupt(int irq, void *dev_id)
- 		rda_uart_send_chars(port);
+diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
+index e02030e8f8b9e..8f47981fb2109 100644
+--- a/drivers/phy/ti/phy-ti-pipe3.c
++++ b/drivers/phy/ti/phy-ti-pipe3.c
+@@ -834,21 +834,39 @@ static int ti_pipe3_probe(struct platform_device *pdev)
+ 	 */
+ 	if (phy->mode == PIPE3_MODE_SATA) {
+ 		if (!IS_ERR(phy->refclk)) {
+-			clk_prepare_enable(phy->refclk);
++			ret = clk_prepare_enable(phy->refclk);
++			if (ret) {
++				dev_err(dev, "Failed to enable refclk %d\n", ret);
++				goto err_pm_disable;
++			}
+ 			phy->sata_refclk_enabled = true;
+ 		}
  	}
  
--	spin_unlock_irqrestore(&port->lock, flags);
-+	uart_port_unlock_irqrestore(port, flags);
+ 	generic_phy = devm_phy_create(dev, NULL, &ops);
+-	if (IS_ERR(generic_phy))
+-		return PTR_ERR(generic_phy);
++	if (IS_ERR(generic_phy)) {
++		ret = PTR_ERR(generic_phy);
++		goto err_clk_disable;
++	}
  
- 	return IRQ_HANDLED;
- }
-@@ -437,16 +437,16 @@ static int rda_uart_startup(struct uart_port *port)
- 	int ret;
- 	u32 val;
+ 	phy_set_drvdata(generic_phy, phy);
  
--	spin_lock_irqsave(&port->lock, flags);
-+	uart_port_lock_irqsave(port, &flags);
- 	rda_uart_write(port, 0, RDA_UART_IRQ_MASK);
--	spin_unlock_irqrestore(&port->lock, flags);
-+	uart_port_unlock_irqrestore(port, flags);
+ 	ti_pipe3_power_off(generic_phy);
  
- 	ret = request_irq(port->irq, rda_interrupt, IRQF_NO_SUSPEND,
- 			  "rda-uart", port);
- 	if (ret)
- 		return ret;
- 
--	spin_lock_irqsave(&port->lock, flags);
-+	uart_port_lock_irqsave(port, &flags);
- 
- 	val = rda_uart_read(port, RDA_UART_CTRL);
- 	val |= RDA_UART_ENABLE;
-@@ -457,7 +457,7 @@ static int rda_uart_startup(struct uart_port *port)
- 	val |= (RDA_UART_RX_DATA_AVAILABLE | RDA_UART_RX_TIMEOUT);
- 	rda_uart_write(port, val, RDA_UART_IRQ_MASK);
- 
--	spin_unlock_irqrestore(&port->lock, flags);
-+	uart_port_unlock_irqrestore(port, flags);
- 
- 	return 0;
- }
-@@ -467,7 +467,7 @@ static void rda_uart_shutdown(struct uart_port *port)
- 	unsigned long flags;
- 	u32 val;
- 
--	spin_lock_irqsave(&port->lock, flags);
-+	uart_port_lock_irqsave(port, &flags);
- 
- 	rda_uart_stop_tx(port);
- 	rda_uart_stop_rx(port);
-@@ -476,7 +476,7 @@ static void rda_uart_shutdown(struct uart_port *port)
- 	val &= ~RDA_UART_ENABLE;
- 	rda_uart_write(port, val, RDA_UART_CTRL);
- 
--	spin_unlock_irqrestore(&port->lock, flags);
-+	uart_port_unlock_irqrestore(port, flags);
+ 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+-	return PTR_ERR_OR_ZERO(phy_provider);
++	if (IS_ERR(phy_provider)) {
++		ret = PTR_ERR(phy_provider);
++		goto err_clk_disable;
++	}
++
++	return 0;
++
++err_clk_disable:
++	if (phy->sata_refclk_enabled)
++		clk_disable_unprepare(phy->refclk);
++err_pm_disable:
++	pm_runtime_disable(dev);
++	return ret;
  }
  
- static const char *rda_uart_type(struct uart_port *port)
-@@ -516,7 +516,7 @@ static void rda_uart_config_port(struct uart_port *port, int flags)
- 		rda_uart_request_port(port);
- 	}
- 
--	spin_lock_irqsave(&port->lock, irq_flags);
-+	uart_port_lock_irqsave(port, &irq_flags);
- 
- 	/* Clear mask, so no surprise interrupts. */
- 	rda_uart_write(port, 0, RDA_UART_IRQ_MASK);
-@@ -524,7 +524,7 @@ static void rda_uart_config_port(struct uart_port *port, int flags)
- 	/* Clear status register */
- 	rda_uart_write(port, 0, RDA_UART_STATUS);
- 
--	spin_unlock_irqrestore(&port->lock, irq_flags);
-+	uart_port_unlock_irqrestore(port, irq_flags);
- }
- 
- static void rda_uart_release_port(struct uart_port *port)
-@@ -598,9 +598,9 @@ static void rda_uart_port_write(struct uart_port *port, const char *s,
- 	if (port->sysrq) {
- 		locked = 0;
- 	} else if (oops_in_progress) {
--		locked = spin_trylock(&port->lock);
-+		locked = uart_port_trylock(port);
- 	} else {
--		spin_lock(&port->lock);
-+		uart_port_lock(port);
- 		locked = 1;
- 	}
- 
-@@ -616,7 +616,7 @@ static void rda_uart_port_write(struct uart_port *port, const char *s,
- 	rda_uart_write(port, old_irq_mask, RDA_UART_IRQ_MASK);
- 
- 	if (locked)
--		spin_unlock(&port->lock);
-+		uart_port_unlock(port);
- 
- 	local_irq_restore(flags);
- }
+ static int ti_pipe3_remove(struct platform_device *pdev)
 -- 
 2.53.0
 
