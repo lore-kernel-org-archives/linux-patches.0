@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385225;
-	b=aGbKIfbZnGj/IGuoC2baCj1h5az+NtIbD2M11d2YxJJnQFa99G2aMtnksHm0BqmfVXJ2
-	 HKDhwJEoXVvzpEr+JKJ5LWaLdDE6NOf9MRhRNd9RiMQ7NuIOVikKvx+S9XbE9HcK3EIu1
-	 I0yIgIWYW7NTvsXm00N43rb+kNo1l96Czkr60Gtu9CtY8BfEt0+9NCOS5YMFGgXYGoEQy
-	 pRDcVX1dUobRNeO2D9SEGNC4Yt1FNpoDlXAWtd3jYLTCAKb0tNJOS4NOFe/07Z3fYAh5i
-	 +VspxUDT7bh7wtye9xOA6U/TzoY9WG0RvV7OabnJRuR3S+ntyMZE4D2WsmFQlf73eRA==
+	t=1796385228;
+	b=a54DMA0PUvHKwzyIxiGpIhMRb2Sgo7jlWi09WY5IGiu9zpMcEqoLwQB6dL8wDYijhF57
+	 eyjDpdkSIyaAKOBYEMQTHf96hFxhS+L8RGDpopaZlbwiTdTOXCiECRmTok/Ow12zdopeR
+	 3ZvcpF6xeqaKgFkOoSaGvtlySHIj9qV4o7YxGZ4MfnNUZU9fXMyAXmZB+57R9SD1Mu+ac
+	 0Caj+d8wtqYAyViN4qbmTW77zEKD4iS1sd3C1uqZpYNstccpj1J2rU0v9l/eEB8InJPc7
+	 uvP7GaChLZhcv4F0WIx+lFpI5u/HNahs2P9L8hHXd6B7GhGZjbTpUL3Pa/lpuTc+nKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385228;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o6EAwlhBkA21Sa8FAGCe/nFhTNWy5iT5fWIQbYcT2AY=;
-	b=HzJXlYTD3++bEhAkoBjo/T87el+2wpy1KB/KuLrZcAruL9PLjLJnartTb9o9Qmpbb2q4
-	 icFKp40nruXtFxzZhV9i3MCU/QDe3FoHFFFrO8/O0o+LgTkxGSx+IxYfpcVZzxKcELE1r
-	 +S8ltKTt3OEN34KsCL12tUBDCi1VE6BLrVLAEwLUJBBYvs3dGB1kGTBaqPjuVrUY4aTrH
-	 S5cZ+eVNArEjt+N4W+bvLEyKbs/YpKEIJQHVBSfRpIQK52EOBbWGmMQPmgX8b/4mjObwi
-	 q4eV6RD723SciZkJMbdqgeCjp7Ytl8PiFcrkZ7ELfGar2Vfr8Y/qBgLFk8T6iNmNTCQ==
+	bh=OaRguT/4oVwl+6V8h6ZiJvOz20CV1wm6WWrLLclBRIg=;
+	b=WXCxG44FwBhlWJEVInTR54fzt2yooMktk8Im1Q8hD4adJk8WRJBvGLfbfFdjCPCh4xxP
+	 uPh7uHxY7L0/6sGyyZubVotRVk4kFndmw6cnhJdsMAGc5DgdZbjq+4fV3GToREvegASVB
+	 R462hFiOA/9o466VR5AuMR5rEcOz1Nu0bET2Mmo9+aEZeG1vx5bKfQveZg6uN/XtmZeSu
+	 ARmnZogLcG5BKxhobsMsYs532/7ODQLehapux63IrlHbPRsDRE+ftbZ0g8M84rYxVZ2G6
+	 gLKoSqhaIzPfibh0E98IdiB05wnnNngWEgTG+NNfGAVG5WsG0LfoUE9q/KVWs63Tk0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SskpE7qZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sq7jwmwY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FA4606A335;
-	Fri,  4 Dec 2026 11:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F79606A322;
+	Fri,  4 Dec 2026 11:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SskpE7qZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A5B1F000C2;
-	Fri,  4 Dec 2026 11:53:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sq7jwmwY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5E81F00931;
+	Fri,  4 Dec 2026 11:53:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385225;
-	bh=o6EAwlhBkA21Sa8FAGCe/nFhTNWy5iT5fWIQbYcT2AY=;
+	s=korg; t=1796385227;
+	bh=OaRguT/4oVwl+6V8h6ZiJvOz20CV1wm6WWrLLclBRIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SskpE7qZPL5QnIhsHv8tUF0pbQmYkStrvlEerA4yJLSwKrg0xSGWU4ThAwKh9Rw/D
-	 X5fdREJVn0wdZggyoMhq6UYw7pUWb0xNs3UD6KSz2OLipW49iYVjRTMUdrJJEs+kgO
-	 TMV8xfQAykW6sRfMNXXi6zX1pqqaWumvE2Hw0Eis=
+	b=Sq7jwmwYsUnRqcyBdBokGVYwckMUBmJhqUROhUK9Bkvfc0Oo2jw+/mBSt0wQpjhgX
+	 qFzaHI3s5Hc2vYjN5Oyf72CWzDlUWmX6w5qcc/az/CtmP2dEgrtqJPZIuuJuC3wrEz
+	 HvzZ/rp96YKpM0PKpkcKA/j0odrpWxeimoA4PpBI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chuck Lever <cel@kernel.org>,
+	Karol Kolacinski <karol.kolacinski@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+	Przemyslaw Korba <przemyslaw.korba@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0471/1167] tls: Honor O_NONBLOCK in tls_sw_splice_read()
-Date: Fri,  4 Dec 2026 18:58:18 +0900
-Message-ID: <20261204100714.290688046@linuxfoundation.org>
+Subject: [PATCH 6.6 0472/1167] ice: E822: keep Tx timestamps disabled during offset calibration
+Date: Fri,  4 Dec 2026 18:58:19 +0900
+Message-ID: <20261204100714.316249886@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,76 +72,170 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chuck Lever <cel@kernel.org>
+From: Karol Kolacinski <karol.kolacinski@intel.com>
 
-[ Upstream commit 78ded647d43e335891f981f68c5992a2e763cfcc ]
+[ Upstream commit 56af436b90acce7eaa7531189c827773983f7d07 ]
 
-tls_sw_splice_read() takes its blocking behavior from
-SPLICE_F_NONBLOCK alone. When splicing from a socket to a pipe,
-do_splice() sets that flag from the pipe's O_NONBLOCK, not the
-socket's. On a nonblocking socket, a splice(2) call without
-SPLICE_F_NONBLOCK therefore sleeps in tls_rx_rec_wait() until a
-record arrives. tcp_splice_read() instead reads sock->file->f_flags
-and returns -EAGAIN.
+Do not clear the tx.calibrating flag immediately after starting the PHY
+timer in ice_ptp_port_phy_restart(). Instead, keep Tx timestamps
+disabled until the offset verification work (ice_ptp_wait_for_offsets)
+has confirmed that the Tx PHY offset is properly configured.
 
-Polling first does not avoid the sleep once tls_sw_splice_read()
-consumes zero-length records, as it does after a later patch in this
-series. tls_sw_sock_is_readable() reports the socket readable while
-any record sits on rx_list, including a zero-length record that
-delivers no bytes to the pipe. For TLS 1.3 the strparser announces a
-record before decryption, when its plaintext length is still unknown,
-so the readiness test cannot screen such a record out. A splice that
-consumes the record and waits for the next stalls every connection
-an event loop multiplexes.
+Previously, tx.calibrating was set to true, then immediately back to
+false right after ice_start_phy_timer_e82x() returned. This allowed Tx
+timestamp requests to be served during the window where offset
+verification was still pending. Timestamps produced during this window
+should have their valid bit cleared, but it is better to prevent requests
+until the driver has confirmed calibration is complete.
 
-An LLM audit of the TLS read paths found this defect.
+Rename the tx.calibrating field to tx.disabled, and change where it is
+cleared. Only clear it in ice_ptp_wait_for_offsets(), and only after Tx
+offset configuration has completed successfully. This ensures that new Tx
+timestamp requests are only accepted after the PHY has properly calibrated
+the Tx offset.
 
-Treat the socket's O_NONBLOCK as nonblocking too. A caller that
-sets O_NONBLOCK on the socket and splices without SPLICE_F_NONBLOCK
-now gets -EAGAIN where the splice blocked before. sendfile(2) from
-a TLS socket changes the same way, because do_sendfile() leaves the
-input file's O_NONBLOCK out of the splice flags. Both now behave as
-they do on a plain TCP socket.
+If ice_start_phy_timer_e82x() fails, do not restore disabled to false.
+The device is in a state where timestamps cannot succeed properly anyways.
+A dev_err message is already logged on failure to start the timer at the
+end of the function.
 
-Fixes: c46234ebb4d1 ("tls: RX path for ktls")
-Signed-off-by: Chuck Lever <cel@kernel.org>
-Link: https://patch.msgid.link/20261027015215.605919-2-kuba@kernel.org
+Renaming the field improves clarity and will better reflect the nature of
+the flag in a future change that also applies disabling Tx timestamps in
+software in a following commit.
+
+Log a debug message while offset calibration is still pending, including
+the specific Tx/Rx error codes to aid debugging stalled calibration.
+This path is expected on every routine link-up: ov_work is first queued
+with no delay and the vernier offset cannot be computed until at least
+one packet has been transmitted, so the first several invocations
+normally land here. Use dev_dbg() rather than a rate-limited warning to
+avoid emitting KERN_WARNING on every link-up during normal operation.
+Log a debug message when calibration completes successfully.
+
+Note that sashiko review has previously complained that leaving the
+disabled flag set "permanently" disables Tx timestamps if vernier
+calibration never completes. This is true, but its important to realize
+that timestamps would still fail regardless of whether the flag is set.
+Until vernier calibration completes the device will not report valid
+timestamps regardless. Thus, keeping the calibrating flag set simply
+prevents new timestamp requests from software while it is known that the
+hardware will not complete them.
+
+Fixes: 3a7496234d17 ("ice: implement basic E822 PTP support")
+Signed-off-by: Karol Kolacinski <karol.kolacinski@intel.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
+Signed-off-by: Przemyslaw Korba <przemyslaw.korba@intel.com>
+Signed-off-by: Jacob Keller <jacob.e.keller@intel.com>
+Link: https://patch.msgid.link/20261027-reduction-v1-3-81237c67a361@intel.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Added a local bool nonblock as upstream does, but kept this tree's extra NULL psock argument in the tls_rx_rec_wait() call. ]
+[ sashal: Adapted to the older tree: the e82x helper names became e822, the restart function's flat control flow got the same edit as upstream's loop, and header doc context differs. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tls/tls_sw.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_ptp.c | 35 ++++++++++++++++++------
+ drivers/net/ethernet/intel/ice/ice_ptp.h |  6 ++--
+ 2 files changed, 29 insertions(+), 12 deletions(-)
 
-diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index e4990ccbe8ba0..3014a5bbeabab 100644
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -2299,10 +2299,14 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
- 	struct tls_msg *tlm;
- 	struct sk_buff *skb;
- 	ssize_t copied = 0;
-+	bool nonblock;
- 	int chunk;
- 	int err;
+diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
+index 8427b36bd8b55..843ce309630af 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ptp.c
++++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
+@@ -613,7 +613,7 @@ ice_ptp_is_tx_tracker_up(struct ice_ptp_tx *tx)
+ {
+ 	lockdep_assert_held(&tx->lock);
  
--	err = tls_rx_reader_lock(sk, ctx, flags & SPLICE_F_NONBLOCK);
-+	nonblock = flags & SPLICE_F_NONBLOCK ||
-+		   sock->file->f_flags & O_NONBLOCK;
+-	return tx->init && !tx->calibrating;
++	return tx->init && !tx->disabled;
+ }
+ 
+ /**
+@@ -1250,6 +1250,7 @@ static int ice_ptp_check_tx_fifo(struct ice_ptp_port *port)
+ static void ice_ptp_wait_for_offsets(struct kthread_work *work)
+ {
+ 	struct ice_ptp_port *port;
++	unsigned long flags;
+ 	struct ice_pf *pf;
+ 	struct ice_hw *hw;
+ 	int tx_err;
+@@ -1270,9 +1271,26 @@ static void ice_ptp_wait_for_offsets(struct kthread_work *work)
+ 	tx_err = ice_ptp_check_tx_fifo(port);
+ 	if (!tx_err)
+ 		tx_err = ice_phy_cfg_tx_offset_e822(hw, port->port_num);
++	if (!tx_err) {
++		/* Tx offset has been configured, re-enable Tx timestamps */
++		spin_lock_irqsave(&port->tx.lock, flags);
++		if (port->tx.disabled) {
++			port->tx.disabled = false;
++			dev_dbg(ice_pf_to_dev(pf), "PTP Tx offset valid for port %u, Tx timestamps enabled\n",
++				port->port_num);
++		}
++		spin_unlock_irqrestore(&port->tx.lock, flags);
++	}
 +
-+	err = tls_rx_reader_lock(sk, ctx, nonblock);
- 	if (err < 0)
- 		return err;
+ 	rx_err = ice_phy_cfg_rx_offset_e822(hw, port->port_num);
+ 	if (tx_err || rx_err) {
+-		/* Tx and/or Rx offset not yet configured, try again later */
++		/* Tx and/or Rx offset not yet configured, try again later.
++		 * This is expected during normal link-up: the vernier offset
++		 * calibration cannot complete until at least one packet has
++		 * been transmitted, so the first retries routinely land here.
++		 */
++		dev_dbg(ice_pf_to_dev(pf), "PTP offset not yet valid for port %u (tx_err=%d rx_err=%d)\n",
++			port->port_num, tx_err, rx_err);
+ 		kthread_queue_delayed_work(pf->ptp.kworker,
+ 					   &port->ov_work,
+ 					   msecs_to_jiffies(100));
+@@ -1335,9 +1353,9 @@ ice_ptp_port_phy_restart(struct ice_ptp_port *ptp_port)
  
-@@ -2316,8 +2320,7 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
- 	} else {
- 		struct tls_decrypt_arg darg;
+ 	kthread_cancel_delayed_work_sync(&ptp_port->ov_work);
  
--		err = tls_rx_rec_wait(sk, NULL, flags & SPLICE_F_NONBLOCK,
--				      true, false);
-+		err = tls_rx_rec_wait(sk, NULL, nonblock, true, false);
- 		if (err <= 0)
- 			goto splice_read_end;
+-	/* temporarily disable Tx timestamps while calibrating PHY offset */
++	/* Disable Tx timestamps until PHY calibration completes */
+ 	spin_lock(&ptp_port->tx.lock);
+-	ptp_port->tx.calibrating = true;
++	ptp_port->tx.disabled = true;
+ 	spin_unlock(&ptp_port->tx.lock);
+ 	ptp_port->tx_fifo_busy_cnt = 0;
+ 
+@@ -1346,11 +1364,10 @@ ice_ptp_port_phy_restart(struct ice_ptp_port *ptp_port)
+ 	if (err)
+ 		goto out_unlock;
+ 
+-	/* Enable Tx timestamps right away */
+-	spin_lock(&ptp_port->tx.lock);
+-	ptp_port->tx.calibrating = false;
+-	spin_unlock(&ptp_port->tx.lock);
+-
++	/* Do not clear disabled flag here. Tx timestamp requests
++	 * remain disabled until ice_ptp_wait_for_offsets() has
++	 * verified that the Tx offset calibration has completed.
++	 */
+ 	kthread_queue_delayed_work(pf->ptp.kworker, &ptp_port->ov_work, 0);
+ 
+ out_unlock:
+diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.h b/drivers/net/ethernet/intel/ice/ice_ptp.h
+index 3dd7584be0fa8..43b30be6d929f 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ptp.h
++++ b/drivers/net/ethernet/intel/ice/ice_ptp.h
+@@ -134,8 +134,8 @@ enum ice_tx_tstamp_work {
+  * @offset: offset into timestamp block to get the real index
+  * @len: length of the tstamps and in_use fields.
+  * @init: if true, the tracker is initialized;
+- * @calibrating: if true, the PHY is calibrating the Tx offset. During this
+- *               window, timestamps are temporarily disabled.
++ * @disabled: set to true when new Tx timestamp requests are disabled, such as
++ *            while the PHY Tx offset configuration has not yet completed.
+  * @verify_cached: if true, verify new timestamp differs from last read value
+  */
+ struct ice_ptp_tx {
+@@ -147,7 +147,7 @@ struct ice_ptp_tx {
+ 	u8 offset;
+ 	u8 len;
+ 	u8 init : 1;
+-	u8 calibrating : 1;
++	u8 disabled : 1;
+ 	u8 verify_cached : 1;
+ };
  
 -- 
 2.53.0
