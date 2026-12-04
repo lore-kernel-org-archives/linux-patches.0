@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383998;
-	b=vm8XLPGGjwmRr8FMEX8ryhiGeNBuKSwef/mgcZKyGqnJx6gyyA025Y+n0bFNG19wNHen
-	 dnNZMWbRgEXNEJ1pbwIaNh3HZeVL3QGKrlwWDQY4zwKiDNVk5VtsN23K0djPhbwJ3jC0J
-	 KSbiM1Vi4EYZiJqk5wfFijPCNLQ9btZ5VYU8SHP+KSGab3x/yv1t58bxAiAUFWYHqTm/u
-	 GNa2pCzIPfoQLkQFnIxwjoSXNf7GRfQcLNsloDOIaFaJHgLV1p6vkkk37zcIaoX32XQy6
-	 vxKjWUnT8DJU6s8xglMP/OxBG0hlPMrstwNk3X9HqKfzLY6sZgn/sYeuwdDWwJYTQ5w==
+	t=1796384000;
+	b=LXx6C+g6QAfDk8DLhvoPTs4ZB6z9ADwmMNOg/PyxzU34kxng7w52vcKDN3UMaDkaNyMo
+	 EUFe1pYOcgBUGmkDWnmS7Y+TXmtllYsVUP1xAvJZAX9KVdJrsXKNTXJt/g9JpM3Tin80L
+	 bHbIqJkVQpD4iuR5JIsBUBdbSBJAncJlPxCWy4ZGzbF0g8uFITPkULkd0dHqjRk9tTeBa
+	 DfjslcScOUie7tdUjSOoWFPr4yW27K0Il1QdK/9HkRBrByTDDRljo3/DIy75ydN/xgsCl
+	 zak8T8i1bLWlNoS8X3vbAALZQuHgsRr2zkxGITB9xzPNh5niv3iBKrdtu7jAj3qjSTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384000;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HlWXnhH40d5MyHjfatPfROwGLUe599tHsbaz7XYQ19g=;
-	b=Ai9+IyYsBSGsgcXJJaNC5+wFly3sWyMtIykRN9nxmqcM0IeACdntbipMN1wcZuVX2fhO
-	 FDuoXc3/BouAZyyQijkTtLD2TzjT9O9vwRjG0Zaqkr59hXCJZaVkBEeG/y6pgMrsOM+4J
-	 JDO0I8QkMSygmXZwcwYkC8PNu1xE4FOaXH1Wm+0+xEVCmhvxjjWb9jrv9uahEYwTHHErB
-	 f7JPsuGc7SZEe97jsZKZWDClH/fskKNIHaMACGtu5fZVdH+wQmYaCsctRazOFHJ2pay7r
-	 TpNxQqn+zc6UU6w35q2plvQeO2TZ4a+kY2opEGued1jBFEhW0ETiL1k63mfPRjs5aAg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=gbgv+L2VlitKvqC6SikELuVM/UDZ2o70AYfs0Ul17x4=;
+	b=en0euCTZDSJ0EVqG7Mj1iNrR4OYBOAWsmhCK48itwJY6wpBE8xtntmjETJgzzk7bahtT
+	 BK3AwTJn3EW/hHolDiJN8RDPMBETjj9LYZYRPNM6N3a49zjG4ZjfA1fhwLp3ZBsm60U41
+	 fYn1EtwSD47qPNfqGg5arOgLZqVEACFOubst8Afi4FXWOXH6l76YQGkQpMkspFcDH7igc
+	 rz6QYnl8wijBEt/7Md9J2GKutXkwTNx2tWuFbU6mdpJxgWTgk1nzsuXC5Q24/owxtFiIx
+	 3BqPdtw+m3/6HXys/yTgYGNQRn+ZveiO1DLcZYP8kM/nwp38OO8s4ckvc0uv/zsAcdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NTlgPQSH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="pvPlep/G";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584C5606A32C;
-	Fri,  4 Dec 2026 11:33:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BB2606A32C;
+	Fri,  4 Dec 2026 11:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NTlgPQSH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCC81F000C2;
-	Fri,  4 Dec 2026 11:33:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pvPlep/G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CF971F000C2;
+	Fri,  4 Dec 2026 11:33:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383998;
-	bh=HlWXnhH40d5MyHjfatPfROwGLUe599tHsbaz7XYQ19g=;
+	s=korg; t=1796384000;
+	bh=gbgv+L2VlitKvqC6SikELuVM/UDZ2o70AYfs0Ul17x4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NTlgPQSHkDGB11EFe95wCfa1OO41YSFArsAf/x3koUVkFc14s6wAdbVf+S0ggtTsu
-	 pxk1xoOlSyuY/f8L5auF8VngUefx1VB7ecQeMYhx6dzF1QaCcg+oyECuJwe4Bq7sU4
-	 qP1aA6FkNHuOC0EDhVd20tDgJHtwjACCg1e/c7KA=
+	b=pvPlep/GsWMkxzjgUrPjiF9zHuK72xSXVnw+YxM+mVE9i7DkQ4erJlPRaUAdjJgI1
+	 5Qf+SMBgit/xy6h378ZYp716P0sYqdHK+5FHLuv8dy5jdgSJKycQ5fRG48eGYDsy7t
+	 ksvgwpzF9U5y4Sgyxq995tmBvlGQlgalLX/bL8qw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 451/555] sctp: use skb_set_transport_header_careful() in sctp_v6_err()
-Date: Fri,  4 Dec 2026 19:08:14 +0900
-Message-ID: <20261204100626.627376669@linuxfoundation.org>
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+Subject: [PATCH 6.12 452/555] selftests/landlock: Test that layering does not break refer
+Date: Fri,  4 Dec 2026 19:08:15 +0900
+Message-ID: <20261204100626.653801065@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -62,62 +61,98 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Günther Noack <gnoack3000@gmail.com>
 
-commit 13391f1a8c584e7c1addaea3fd47105d92cc724c upstream.
+commit 047e27306d268d6972f8242b69f50e5814b09282 upstream.
 
-skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
-reserved as the "not set" value. skb_set_transport_header() silently
-truncates an offset that does not fit.
+Regression test to exercise that layered Landlock domains do not
+accidentally deny the LANDLOCK_ACCESS_FS_REFER access right.  This
+used to be the case when layering a non-filesystem ruleset with a
+filesystem-enforcing ruleset.  In that case, REFER operations that
+would have been allowed for the individual rulesets would get denied
+when layering the same rulesets.
 
-sctp_v6_err() stores @offset, computed by icmpv6_notify() from the
-extension headers of the packet embedded in an ICMPv6 error. Should
-the value be truncated, sctp_err_lookup() would read the SCTP header
-at the wrong place.
-
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
-(24576 bytes), so this needs a large skb->data - skb->head on top of it,
-for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain, since @offset is relative to
-the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
-this is hardening.
-
-Use skb_set_transport_header_careful() and ignore the ICMPv6 error if
-the offset can not be stored. Do this before changing the network
-header, so that nothing has to be restored on failure.
-
-Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
+Link: https://github.com/landlock-lsm/linux/issues/67
+Link: https://github.com/landlock-lsm/go-landlock/issues/66
+Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
 Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261113124625.4010206-5-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Günther Noack <gnoack3000@gmail.com>
+Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-3-02d7e42bcdfd@gmail.com
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/ipv6.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ tools/testing/selftests/landlock/fs_test.c |   54 +++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
---- a/net/sctp/ipv6.c
-+++ b/net/sctp/ipv6.c
-@@ -170,8 +170,11 @@ static int sctp_v6_err(struct sk_buff *s
- 	/* Fix up skb to look at the embedded net header. */
- 	saveip	 = skb->network_header;
- 	savesctp = skb->transport_header;
-+	if (unlikely(!skb_set_transport_header_careful(skb, offset))) {
-+		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev), ICMP6_MIB_INERRORS);
-+		return -EINVAL;
-+	}
- 	skb_reset_network_header(skb);
--	skb_set_transport_header(skb, offset);
- 	sk = sctp_err_lookup(net, AF_INET6, skb, sctp_hdr(skb), &asoc, &transport);
- 	/* Put back, the original pointers. */
- 	skb->network_header   = saveip;
+--- a/tools/testing/selftests/landlock/fs_test.c
++++ b/tools/testing/selftests/landlock/fs_test.c
+@@ -2612,6 +2612,60 @@ TEST_F_FORK(layout1, refer_denied_by_def
+ }
+ 
+ /*
++ * Regression test for layered domains: The two enforced Landlock layers both do
++ * not restrict the tested "refer" operations on their own, so they should also
++ * not restrict them when they are layered, regardless of the layer order.
++ */
++static void test_layering_does_not_break_refer(
++	struct __test_metadata *const _metadata,
++	const struct landlock_ruleset_attr *const non_fs_attr,
++	const bool non_fs_first)
++{
++	ASSERT_EQ(0, unlink(file1_s1d2));
++
++	if (non_fs_first)
++		drop_access_rights(_metadata, non_fs_attr);
++
++	enforce_fs(_metadata, LANDLOCK_ACCESS_FS_REFER, layer_dir_s1d1_refer);
++
++	if (!non_fs_first)
++		drop_access_rights(_metadata, non_fs_attr);
++
++	EXPECT_EQ(0, test_rename(file1_s1d1, file1_s1d2));
++	EXPECT_EQ(0, test_rename(file1_s1d2, file1_s1d1));
++	EXPECT_EQ(0, test_exchange(file2_s1d1, file2_s1d2));
++	EXPECT_EQ(0, test_exchange(file2_s1d2, file2_s1d1));
++}
++
++static const struct landlock_ruleset_attr net_attr = {
++	.handled_access_net = LANDLOCK_ACCESS_NET_BIND_TCP,
++};
++
++static const struct landlock_ruleset_attr scoped_attr = {
++	.scoped = LANDLOCK_SCOPE_SIGNAL,
++};
++
++TEST_F_FORK(layout1, layering_fs_then_net_does_not_break_refer)
++{
++	test_layering_does_not_break_refer(_metadata, &net_attr, false);
++}
++
++TEST_F_FORK(layout1, layering_net_then_fs_does_not_break_refer)
++{
++	test_layering_does_not_break_refer(_metadata, &net_attr, true);
++}
++
++TEST_F_FORK(layout1, layering_fs_then_scoped_does_not_break_refer)
++{
++	test_layering_does_not_break_refer(_metadata, &scoped_attr, false);
++}
++
++TEST_F_FORK(layout1, layering_scoped_then_fs_does_not_break_refer)
++{
++	test_layering_does_not_break_refer(_metadata, &scoped_attr, true);
++}
++
++/*
+  * Tests walking through a denied root mount.
+  */
+ TEST_F_FORK(layout1, refer_mount_root_deny)
 
 
