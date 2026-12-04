@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383249;
-	b=rZY6BBZ0+nEPDZHR0u8UKKNdEjPd+7Y0C2rn6tDr3HesvSiJ7TQEc+UmVFPt9GB0pv6T
-	 bUHZxuQr64ek4iM++N/2FlL80+mmB/FTPpW36sWl+GfW2KM7A0d3NJPE40sUXMkOQBFLj
-	 f3UaRSkg+W8er99WE95Zg9F97zOXVarNRHFyvWQJ0J6Fc7BXUpAqD61scAIhAuzq4cTuN
-	 u6tSCQyuRvJhhn6dwgHrRFnCMmvSRoFrtGeYXUyX772vbkt+5AAEQ+yTCpgbx1HBqEwRy
-	 H5JcPVfapEgLkCfL8M31IWF6AmTfL+Asao15TRlAjJnumbQiJfMQjx0/MPczrG+6MNA==
+	t=1796383251;
+	b=gNAiIdtISs9lmfW+AtYFp6cJOFVG5GASfhbGZ8K4elmtMAqDjH9xpp40ZDg7b9X7gvoR
+	 2up3fp1yZuHT4kuR803l7aBHPynWAgih+xepbdrrvPpMQkjvlzufL389hYX8XphgApFQv
+	 ZNHQVwkef/k8kG8dBlsoQl6OeLCGcReiu8CuZSM+GrRDqQQPGS6Hxnn3kca7wybJh6Yhk
+	 HqkRB9515eFTo8kVnhwqu85qEO3aLFL4g3XBc6VzYTB/cC5pKiIq/waTgMGgyBSFP9VCW
+	 NnXfuiIuQ47SpuNPbthLQ79cE5IQh7g1IlhJc5vdG6XgJbk8fnxLXyIbIwQvDplEr8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0pNrE38MLWbWpppspLafuiyVbl7C+uMHMTjokTXPDgs=;
-	b=4+WtLF3oyRBC7ibmE7AWyLQbati8f3WGS2BRKFA3Qx1UeblGwg+mJvaO6540NkqUsRaS
-	 2nwqewKaJaHcT9Yb2wc53Gr/VfngdkPN113Tcdl9NQtSU5hSUmMbE/zb0h6fiF324GTH0
-	 qjtMQa12sldNtNPyDC/kyM0csAjY2qMjIRErV3zjXqiYstsvRNqIarJzOBwY2/IwwnV5a
-	 cCQFmDZ8iZMXLFk6TTEen4At40ofF8Z6A6ixLUtJonkXNwG6rF+KZZUmVaMvR5os6YuLu
-	 PsHzYvPs1nvXtlPgaIB6B6LC5wCfQHjSnemQdk/EcTKFZf3UZbQtg177moxo6Gn/r0g==
+	bh=sxMBSTSCJLnphzETa+GTgBBYQ3IJ+7ny4p61yC9VBi8=;
+	b=aTVdjviFn4Jljjvr52n04E2r9XRUbkFKO+U8rtB2jJjmoalrArAJS9PmPT8kZO9FDQ4g
+	 6tou+FfGEuV2ISkCtdn0i+B6nTDZe4T8NBJbLxYYI3C5jZYP1ytc3n6L41CssGOUYOyEj
+	 6hb0doTgi7IBNYqGIFAgI5wuJRoH40FD2ATJZGGFQr8EZnBfkV2h7VduOuTgjhKM2+o8W
+	 oNRSK3V9oc0LPiwSw0ajXygThi0S7udNya7553gw1KlR1/pF7wcr2sxnzTB3qG0Ez0Ohb
+	 wjGFZGeYcVAD8Up3W6/fvlfL/U00h3QA6GmFSIX/unyrJQR0t9FoIRiNqY6vrAgVg3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oi0CfDl1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eTiJCT1D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 973A2606A32D;
-	Fri,  4 Dec 2026 11:20:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18FE606A334;
+	Fri,  4 Dec 2026 11:20:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oi0CfDl1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D9891F000C2;
-	Fri,  4 Dec 2026 11:20:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eTiJCT1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CC051F000CE;
+	Fri,  4 Dec 2026 11:20:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383249;
-	bh=0pNrE38MLWbWpppspLafuiyVbl7C+uMHMTjokTXPDgs=;
+	s=korg; t=1796383251;
+	bh=sxMBSTSCJLnphzETa+GTgBBYQ3IJ+7ny4p61yC9VBi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oi0CfDl1RPAYYmu5ZYt5wy4AOvZ4p1vIR4o50Mmq2+V91JVjPly86DQVZIYoDD2Hz
-	 /ApyOubW0Uc4tkCesfPq/s9TwbL4mJZhaAHl/X7TywzHw1ghLdBmScE4mYOGDtkJQM
-	 oLIaZbn8PaeVf/8W59yhtvD273Q92r4Pm405NXpg=
+	b=eTiJCT1DV2XSBP4vpwsPGDs1zsPMRKrxVSxXWaNvcuI/M/b/t1I5b9V0VssFMIf7L
+	 Tz8FbniJneQ6wk8cyL8YV+OlXP/xybI/2RhaECFUFAh50pX7OFftYLB4Xr/ZttLFuz
+	 E20PuwhwZj5Wn1qijMA0fIjUKPSK9FggoJUV5Ae8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhengping Jiang <jiangzp@google.com>,
-	Benjamin Tissoires <bentiss@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 147/555] HID: vivaldi: avoid redundant feature report reads per usage
-Date: Fri,  4 Dec 2026 19:03:10 +0900
-Message-ID: <20261204100613.640192311@linuxfoundation.org>
+Subject: [PATCH 6.12 148/555] firmware: arm_scmi: imx: Validate MISC control response size
+Date: Fri,  4 Dec 2026 19:03:11 +0900
+Message-ID: <20261204100613.743426154@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,84 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhengping Jiang <jiangzp@google.com>
+From: Sudeep Holla <sudeep.holla@kernel.org>
 
-[ Upstream commit 720806515cb6921ab05caaa6f470f7054b56385e ]
+[ Upstream commit 4e3652a0ac715ba7387b072b72eaff76e761aaf9 ]
 
-vivaldi_feature_mapping() is invoked by report_features() in ascending
-usage_index order for each usage in the top-row physical keymap field.
-Because fetching the feature report at usage_index == 0 already reads
-the entire report from hardware, calling hid_hw_raw_request() again for
-subsequent usages redundantly reads the same report N times (e.g., 12
-sequential BLE GATT reads taking ~2s on Vivaldi BLE keyboards).
+scmi_imx_misc_ctrl_get() uses @num to report the number of
+values returned by firmware, but it did not retain the caller's value
+as the capacity of @val.
 
-Bail out immediately when usage->usage_index != 0, fetch the feature
-report once at usage_index == 0, and iterate over all usages in the
-field to populate data->function_row_physmap[].
+A response with more values than the caller allocated was copied into
+@val unchecked. For example, the MQS regmap callback supplies storage
+for one value. Retain the input capacity and reject responses exceeding
+it before copying, then update @num only after a successful copy.
 
-Fixes: 33bbe04a15f2 ("HID: google: extract Vivaldi hid feature mapping for use in hid-hammer")
-Signed-off-by: Zhengping Jiang <jiangzp@google.com>
-Link: https://patch.msgid.link/20261015064223.1939367-1-jiangzp@google.com
-Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+Document the in/out @num contract of the exported helper.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-6897b44a-57fb-4964-95f8-447d0ce526e4
+Fixes: 61c9f03e22fc ("firmware: arm_scmi: Add initial support for i.MX MISC protocol")
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Link: https://patch.msgid.link/20261028130502.2999676-2-sudeep.holla@kernel.org
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-vivaldi-common.c | 33 +++++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+ .../firmware/arm_scmi/vendors/imx/imx-sm-misc.c  | 16 ++++++++++++----
+ include/linux/firmware/imx/sm.h                  |  6 ++++++
+ 2 files changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/hid/hid-vivaldi-common.c b/drivers/hid/hid-vivaldi-common.c
-index 1359a107e63bd..973393d093561 100644
---- a/drivers/hid/hid-vivaldi-common.c
-+++ b/drivers/hid/hid-vivaldi-common.c
-@@ -39,19 +39,11 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
- 	unsigned int offset;
- 	u32 report_len;
- 	int ret;
-+	int i;
+diff --git a/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c b/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
+index 2641faa329cdd..1fab0e0964247 100644
+--- a/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
++++ b/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
+@@ -204,10 +204,16 @@ static int scmi_imx_misc_ctrl_get(const struct scmi_protocol_handle *ph,
+ {
+ 	struct scmi_imx_misc_ctrl_get_out *out;
+ 	struct scmi_xfer *t;
++	u32 num_values, max_values;
+ 	int ret, i;
+ 	int max_msg_size = ph->hops->get_max_msg_size(ph);
+ 	int max_num = (max_msg_size - sizeof(*out)) / sizeof(__le32);
  
--	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP ||
--	    (usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL ||
--	    usage->usage_index >= field->report_count)
-+	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP || usage->usage_index)
- 		return;
++	if (!num || !val || !*num)
++		return -EINVAL;
++
++	max_values = *num;
++
+ 	ret = scmi_imx_misc_ctrl_validate_id(ph, ctrl_id);
+ 	if (ret)
+ 		return ret;
+@@ -221,16 +227,18 @@ static int scmi_imx_misc_ctrl_get(const struct scmi_protocol_handle *ph,
+ 	ret = ph->xops->do_xfer(ph, t);
+ 	if (!ret) {
+ 		out = t->rx.buf;
+-		*num = le32_to_cpu(out->num);
++		num_values = le32_to_cpu(out->num);
  
--	fn_key = usage->hid & HID_USAGE;
--	if (fn_key < MIN_FN_ROW_KEY || fn_key > MAX_FN_ROW_KEY)
--		return;
--
--	if (fn_key > data->num_function_row_keys)
--		data->num_function_row_keys = fn_key;
--
- 	u8 *buf __free(kfree) = hid_alloc_report_buf(report, GFP_KERNEL);
- 	if (!buf)
- 		return;
-@@ -74,9 +66,24 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
- 		return;
+-		if (*num >= max_num ||
+-		    *num * sizeof(__le32) > t->rx.len - sizeof(__le32)) {
++		if (num_values > max_values || num_values >= max_num ||
++		    num_values * sizeof(__le32) > t->rx.len - sizeof(__le32)) {
+ 			ph->xops->xfer_put(ph, t);
+ 			return -EINVAL;
+ 		}
+ 
+-		for (i = 0; i < *num; i++)
++		for (i = 0; i < num_values; i++)
+ 			val[i] = le32_to_cpu(out->val[i]);
++
++		*num = num_values;
  	}
  
--	offset = field->report_offset + usage->usage_index * field->report_size;
--	data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
--		hid_field_extract(hdev, buf + 1, offset, field->report_size);
-+	for (i = 0; i < field->maxusage && i < field->report_count; i++) {
-+		usage = &field->usage[i];
-+
-+		if ((usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL)
-+			continue;
-+
-+		fn_key = usage->hid & HID_USAGE;
-+		if (fn_key < MIN_FN_ROW_KEY || fn_key > MAX_FN_ROW_KEY)
-+			continue;
-+
-+		if (fn_key > data->num_function_row_keys)
-+			data->num_function_row_keys = fn_key;
-+
-+		offset = field->report_offset + i * field->report_size;
-+		data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
-+			hid_field_extract(hdev, buf + 1, offset,
-+					  field->report_size);
-+	}
- }
- EXPORT_SYMBOL_GPL(vivaldi_feature_mapping);
+ 	ph->xops->xfer_put(ph, t);
+diff --git a/include/linux/firmware/imx/sm.h b/include/linux/firmware/imx/sm.h
+index 61f7a02b05009..b678487d5b3e4 100644
+--- a/include/linux/firmware/imx/sm.h
++++ b/include/linux/firmware/imx/sm.h
+@@ -18,6 +18,12 @@
+ #define SCMI_IMX_CTRL_SAI5_MCLK		5	/* WAKE SAI5 MCLK */
  
+ #if IS_ENABLED(CONFIG_IMX_SCMI_MISC_DRV)
++/**
++ * scmi_imx_misc_ctrl_get() - Read an i.MX MISC control
++ * @id: Control identifier
++ * @num: On entry, capacity of @val in words; on return, words read
++ * @val: Buffer for the control value
++ */
+ int scmi_imx_misc_ctrl_get(u32 id, u32 *num, u32 *val);
+ int scmi_imx_misc_ctrl_set(u32 id, u32 val);
+ #else
 -- 
 2.53.0
 
