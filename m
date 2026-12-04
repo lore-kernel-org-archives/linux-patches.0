@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386593;
-	b=26hFXbeHOC5FHWVdrVEQmeSHcjbLIBCc/syXZMlmDUQz/JCub7WF2v5Pn+QthWTqp6n9
-	 EDZGCOk3uOR1ZLNSpcaz39mGLcsBqkiGc+Lg+ig2k9KrTNG2LL/Oz7ORytLGSMxxUOuCb
-	 H2itvHov5lbqAHvf8s1363yN+0BOxSsGCafxd7lX+Q68PkhpI5+T+AcJq19BSyRMkatU6
-	 htVEBZ06ogleOBteC2To3R5GBz7wMGd99I/ZJqWUWFdLWThZ1huFbbbCFjGQY2+unuQ0F
-	 AVjsAqJY+JwKl4vGYUJaek2wwO0Qs4y6DYVgqM8gSniujmSVNWIOh7G4aCFkaT/Wx2Q==
+	t=1796386595;
+	b=NjlYqbWEAg/qLDawaS9oSpLwOLxy9nCni1sF5x6jwJsNCjS7LUNjZ9OFlJya0YvqgnLZ
+	 UP3thSdUOfQ/gK0e4kmv81cPv0llWc2cY6lXV7XGHlo5ND3JEvxYQcfflMlXI/w8NdwYO
+	 7WNRMqC+NHKzt0ft07wFXQk2I+mE66aq2+DvlQ99WBKLY6teuV8De2fZ+cilHRtVeepVZ
+	 zJa9MPikiE1lFE/ziE55NxoqYb1NJscR1y+5ch9mTtUa+ntIhABtcR3pvNVGu+QGe8+U2
+	 41QdRYsCaYH2qDweNcexUOeCHffrgIfhdjPO2nKzgVCuFtA2S2r12YAq7lcPjblUPcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/p1WZCs/KnQcA1uHw1auEcniyHMvMFlKwL/0AAvOkyE=;
-	b=G2eWvq01lPtxq1nZ8Nkc8lxwyNN3iZGCWy10LODDUEr2uHq36boD5NrtlVYAd2Qq8XE2
-	 AypoPXvjTE5RU+XtpQtTfBqZPyOdsb9T243kPp/yGhLrPWdZZ3+O56BcABv9OgZFLlWqJ
-	 +P8JhbwqPuVfWXjZBt/jRMNbBGSmuPs4hBEb3gXfvT+dAo15mvbGXuvtielroALL7SYWK
-	 253z/cFvnKUaYYIva/7zvWKz6iMyL/I8NwQkjnrmQYSeWun0cVmM9I8oNikuxGnUynVod
-	 +C8YK+Z1n8PRLXzsiKtV1yzGhWO/y7qo8I8+9XbCCyzAtxvcCsyfQfBgrYiruocNA7w==
+	bh=4LlAlA9F/9Y+rRj76uF//j9TRPuuXjFv8lj14CJnoxc=;
+	b=XbLM9OdxKVFcttRdnOI6L9NZzPrSltgMUSMi7FPtPlmxBMtL8DOQnjIqptvHigKp9noC
+	 v230wHM06nmardVVmb4SaYTASiWchJHWvYy3SwG0EJFiYkvSsZsgQjto508y6slOGu1wl
+	 77yJAK3oLSb90pQCrGSNjRCsBGGthjV+OiR2dlAj+76YVxwoT7r8oZw4YiQp2aiJTMHPl
+	 MCUlQTuTVxrurQIfQrv6jxydl5xPtZ8AZfV/VKotcEPaDSs5BZZVbu+5c8pp+9g1fS2pM
+	 bq6dFhNGZUv5Y4cuYxUGCVUQq5Z8iJwjmBUXIExC4Qk6mV+tnnDgEfU+qHvIShs/+Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kZ/c86Nc";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="rC/oY7H/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A784606A32C;
-	Fri,  4 Dec 2026 12:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6666606A32C;
+	Fri,  4 Dec 2026 12:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kZ/c86Nc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADD241F00897;
-	Fri,  4 Dec 2026 12:16:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rC/oY7H/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03D61F000CE;
+	Fri,  4 Dec 2026 12:16:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386593;
-	bh=/p1WZCs/KnQcA1uHw1auEcniyHMvMFlKwL/0AAvOkyE=;
+	s=korg; t=1796386595;
+	bh=4LlAlA9F/9Y+rRj76uF//j9TRPuuXjFv8lj14CJnoxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kZ/c86NcM6PC33CoM7Eckl2xCicf2Z4vMyYKRUUkXZLRpy7hWOQKHduaEsHhPjSy4
-	 HZBQoPFztCGagTvyGj62Z46w2kUPw6saam4+DemSN89OgbNGnSR5bxU5DHMzL93gUp
-	 iPJS3FasX8/KStGjpG2wnDv9QwZpc5oTiVONHhwk=
+	b=rC/oY7H/ZSg8iv8irPe8aySXL+KQxJWWGF/3dzyxXllCn5ltxXJZpRZpmwJfdjplV
+	 jYQYbm7gkOyutnqo3vaS6nW0e6yGYf8QKgD2d/4iKzE12OHgRTfbQrNV/csUxDagsi
+	 Tc4WvdZIWBjJI9a1j+K1gfAQfICx/J260o37wF6E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Wang Jiang <jiangwang@kylinos.cn>
-Subject: [PATCH 6.6 0989/1167] drm/amdgpu/gfx_v9_0: Add gfxoff quirk for Lenovo Picasso 318F
-Date: Fri,  4 Dec 2026 19:06:56 +0900
-Message-ID: <20261204100727.962494034@linuxfoundation.org>
+	Linus Walleij <linusw@kernel.org>,
+	Sahaj Chaudhari <sahaj123.sc@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 0980/1167] gpio: davinci: use controller-specific MMIO for BINTEN
+Date: Fri,  4 Dec 2026 19:06:47 +0900
+Message-ID: <20261204100727.726032397@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,53 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wang Jiang <jiangwang@kylinos.cn>
+From: Sahaj Chaudhari <sahaj123.sc@gmail.com>
 
-commit 24916f2c98f86c90db617d0e828d930d7a35577e upstream.
+[ Upstream commit a142f1c5de4b9c03910cc304a26fbbdef69ca422 ]
 
-GFXOFF causes gfx ring timeout and desktop freeze on Lenovo 90NYA05DCD
-(Ryzen 5 3400G, Picasso). Add a quirk entry with ANY_REV marker to
-disable gfxoff for subsystem 17aa:318f regardless of chip revision.
+The file-global gpio_base can be overwritten when probes for multiple
+DaVinci GPIO controllers overlap. The later IRQ setup can then write the
+BINTEN register of a different controller.
 
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Wang Jiang <jiangwang@kylinos.cn>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 32a647c3218d8bb5bf03f68784fbc405c1e5fbd3)
-Cc: stable@vger.kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Derive the BINTEN address from the current controller's mapped bank
+instead of shared global state.
+
+Fixes: 118150f22d6b ("gpio: davinci: move to platform device")
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Sahaj Chaudhari <sahaj123.sc@gmail.com>
+Link: https://patch.msgid.link/20261124121500.2cd5cbf30f89-2-sahaj123.sc@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-davinci.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-@@ -1163,6 +1163,9 @@ struct amdgpu_gfxoff_quirk {
- 	u8 revision;
- };
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index da535b0b8fb0a..49c92e18b98dc 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -44,7 +44,6 @@ typedef struct irq_chip *(*gpio_get_irq_chip_cb_t)(unsigned int irq);
  
-+/* Match any chip revision in amdgpu_gfxoff_quirk.revision */
-+#define AMDGPU_GFXOFF_QUIRK_ANY_REV	0xff
-+
- static const struct amdgpu_gfxoff_quirk amdgpu_gfxoff_quirk_list[] = {
- 	/* https://bugzilla.kernel.org/show_bug.cgi?id=204689 */
- 	{ 0x1002, 0x15dd, 0x1002, 0x15dd, 0xc8 },
-@@ -1172,6 +1175,7 @@ static const struct amdgpu_gfxoff_quirk
- 	{ 0x1002, 0x15dd, 0x1002, 0x15dd, 0xc6 },
- 	/* Apple MacBook Pro (15-inch, 2019) Radeon Pro Vega 20 4 GB */
- 	{ 0x1002, 0x69af, 0x106b, 0x019a, 0xc0 },
-+	{ 0x1002, 0x15d8, 0x17aa, 0x318f, AMDGPU_GFXOFF_QUIRK_ANY_REV },
- 	/* https://bbs.openkylin.top/t/topic/171497 */
- 	{ 0x1002, 0x15d8, 0x19e5, 0x3e14, 0xc2 },
- 	/* HP 705G4 DM with R5 2400G */
-@@ -1188,7 +1192,8 @@ static bool gfx_v9_0_should_disable_gfxo
- 		    pdev->device == p->chip_device &&
- 		    pdev->subsystem_vendor == p->subsys_vendor &&
- 		    pdev->subsystem_device == p->subsys_device &&
--		    pdev->revision == p->revision) {
-+		    (p->revision == AMDGPU_GFXOFF_QUIRK_ANY_REV ||
-+		     pdev->revision == p->revision)) {
- 			return true;
- 		}
- 		++p;
+ #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
+ 
+-static void __iomem *gpio_base;
+ static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
+ 
+ struct davinci_gpio_irq_data {
+@@ -195,6 +194,7 @@ static int davinci_gpio_probe(struct platform_device *pdev)
+ 	struct davinci_gpio_controller *chips;
+ 	struct davinci_gpio_platform_data *pdata;
+ 	struct device *dev = &pdev->dev;
++	void __iomem *gpio_base;
+ 
+ 	pdata = davinci_gpio_get_pdata(pdev);
+ 	if (!pdata) {
+@@ -619,7 +619,7 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
+ 	 * BINTEN -- per-bank interrupt enable. genirq would also let these
+ 	 * bits be set/cleared dynamically.
+ 	 */
+-	writel_relaxed(binten, gpio_base + BINTEN);
++	writel_relaxed(binten, chips->regs[0] - offset_array[0] + BINTEN);
+ 
+ 	return 0;
+ }
+-- 
+2.53.0
+
 
 
