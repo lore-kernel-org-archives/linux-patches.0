@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381120;
-	b=XfyqoJ9W641MLUsxgLnwaRL+IrChOP5loAd+MXW5HhXgCXfQPb227of+W9Gp2X6KTjnv
-	 7P2dm1KjUUW54X06B54vXHBKEeJgf2d1NuCuAq4IGSFbDdlNCFk5iQL/A155NbR5c6c4D
-	 LiwBrlOtJfJiDIu6EGF7mZ5Il9OUKQNDOzp51Wekm+7Tw+hzZx5+wv3x+WcnndbfxET9o
-	 WkKNLxl4zp3bC1Bj2e1CB6n5oduqphtdqFWCFLpFPLv6NLqbuwv52f0o4BvF3jBh+6xRQ
-	 2MIaoPB3jWzAExT/A4JGXLMJVFRDtwk73FwOjk+faSjD1BIXTl9V9b4KqXEXsQOTNXA==
+	t=1796381122;
+	b=Tgwss5Crqu4eTDuUtHFV2Jr11ZGs/StcizFmv9P0PVaGj/f7e8J0Sar4pTPnb1i7BtEf
+	 z/oI7gzMrd1qaS9/rWZSAmlhJ6A4nRsxSxPOEHMCVoyXJnn8p+BijTUCMSnmUFkTjqyg5
+	 tXpwfwHKjg7OkFFQj8RB00F2hVBo54utPxPfvmdxM0uE/R2d0M8eEx27j67z8cwJfTmsR
+	 TA4vnvhSpvalpdvd+sSIAKY8qtZdjUrW81OgcEQUwcIgIb3MblQYA8NYx4AsJ0r3LQyp/
+	 odWSIljqY14QnhrP92PPqHYv2OEn9hqg6Jn6EhPUyQ0T+snU1kgir2nrJiD3wxgd1Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381122;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OCc8AXl0l5d4hvvdJmB7fWBf0yj6waKGjqyhRdVdFkM=;
-	b=3gEy8SmRwUkesnBcZNOantArNS9VHhv3iWGQVc2+Y1G5jFqJ9tWbzbveAU2xBW1U0DSy
-	 khI3H8Il3+CQ7FFt+8Iju0omOMgJBk6bcNZbck/qFo/1QA++df5VWsvbIwWkYXNarmwZr
-	 wLnEZvufOSrQNdd5z6CiqMPCjwqmtI+rSieT4sOJjW1sMKLzkXaUUZMDeLemBvRQOHl4B
-	 pYpNxJkex9M5vkxX94B5HhqEShJ4b+uV9a5KZmwAUPYvOA1hUa2EeQSzOOzLgWRu+stYi
-	 CGbiYUbmDB+NlICBHbPK1ZUL/2Mo9zrtYHZabhjHiktDrTsoyfQ5JfokmoDvUBIPXaw==
+	bh=ae/KfnQerJvXQzIc3X8XfjXulmjEU/gDsItgsdAz9mM=;
+	b=bWqIdCbKiPUc2F1m9djD4ZELXav+HCR4ABcHLaXlhRdhqrulGR12HfAJpOkgoYD4Hojp
+	 AKGiXCkY4cbBXHgggCbz9Zoqz/1G/WUC15zpeQTvEFt0ICOPHaVZd8oEjmuKrNrGIa1Oj
+	 PCNSP6GSWbyDkk8oOn2tRPwrcmi8sBVBaHznZobuIy7FAv6gsslyR7mlEfPj86eypWB3c
+	 7wNwhjbpyS1c9RhqyKyKGyFMAHyXQCRnnwQa0xjkZb03jyODzb3jEXe/0tOC/LwgSGye1
+	 6EdYOTQL8uMeYevTPXxV7zwWSx7Wdlc3cxyNoTmyN8TxoUxHi3yONze8JOHvAXcsrhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1wEUkkJP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SVYtURR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6054F606A684;
-	Fri,  4 Dec 2026 10:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E78606A330;
+	Fri,  4 Dec 2026 10:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1wEUkkJP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D01961F00935;
-	Fri,  4 Dec 2026 10:45:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SVYtURR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6611F00934;
+	Fri,  4 Dec 2026 10:45:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381120;
-	bh=OCc8AXl0l5d4hvvdJmB7fWBf0yj6waKGjqyhRdVdFkM=;
+	s=korg; t=1796381122;
+	bh=ae/KfnQerJvXQzIc3X8XfjXulmjEU/gDsItgsdAz9mM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1wEUkkJP1LCUqBHxTv/UFl1ZW5+znnsokMce1TO915c+u8YVJ+v4LMH9VI9dxFHRe
-	 DxyHXBKY4AiYp9QdbbPoJ1rGZ+TbpBhKQp/uRwGuNC+5/8xTeYcTvGtRlFltqDBCbM
-	 gUrLpmYeUCQSP18WnNvMdZ6uxI80i1l2XX+3knZE=
+	b=1SVYtURRY6ILzjP44HbWdo5eYkpJtCGaSEXvqIjjyKO9LO6Be9NhsjDEIbiTPsWVv
+	 cl4rz5F8f2KKn0hsqBI0SoUHq+Tj4Qz1UvWRNp1VI7moVh33E8z7lSYw0npRyzZp8F
+	 WaqwvLl+QKGPOGTfwlA5QmHePyp99OTP264NI7aM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 7.3 566/742] RDMA/srpt: reject zero-length buffer descriptors
-Date: Fri,  4 Dec 2026 19:07:10 +0900
-Message-ID: <20261204100650.180214460@linuxfoundation.org>
+	Gautam Menghani <gautam@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 7.3 531/742] KVM: PPC: Book3S HV: Take SRCU read lock around kvmppc_h_page_init() call
+Date: Fri,  4 Dec 2026 19:06:35 +0900
+Message-ID: <20261204100649.279846381@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,104 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit 252fc17ff4fbc2c6ead5e2f9404c9d0c490f0965 upstream.
+commit b04be22bf6ea06b92bff7850328a8057b8d964ae upstream.
 
-srpt_alloc_rw_ctxs() takes each buffer descriptor length straight from the
-wire and hands it to target_alloc_sgl(), which has no length check of its
-own.
+Since there is no srcu read lock around kvmppc_h_page_init(), a
+"suspicious rcu_dereference_check() usage" can be triggered by running
+host linux with CONFIG_PROVE_RCU=y and the following code in the guest:
 
-For the single descriptor of a DIRECT request, and for the last descriptor
-of an INDIRECT table, chainable is false, so a zero length makes
-sgl_alloc_order() compute nalloc zero. kmalloc_objs() answers that with
-ZERO_SIZE_PTR, which is not NULL, so the allocation looks like it
-succeeded and sg_init_table(sgl, 0) runs. That reaches sg_init_marker(),
-which does sg_mark_end(&sgl[nents - 1]) with nents unsigned, so the index
-is 4294967295 rather than minus one and the read modify write of page_link
-lands far outside any allocation.
+plpar_hcall_norets(H_PAGE_INIT, H_ZERO_PAGE, phys_addr, 0);
 
-  Oops: general protection fault, probably for non-canonical address 0xdffffc03fffffffe: 0000 [#1] KASAN PTI
-  KASAN: probably user-memory-access in range [0x0000001ffffffff0-0x0000001ffffffff7]
-  CPU: 0 UID: 0 PID: 43 Comm: kunit_try_catch Tainted: G                 N   7.3.0-12378-g6fba331225f5-dirty #1 PREEMPT(lazy)
-  Tainted: [N]=TEST
-  RIP: 0010:sgl_alloc_order+0xb6/0x370
-  Code: ef 01 4c 89 e2 49 89 c4 31 f6 49 c1 e7 05 48 89 c7 e8 ae e0 cb ff 4d 01 e7 48 b8 00 00 00 00 00 fc ff df 4c 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 6b 02 00 00 49 bc 00 00 00 00 00 fc ff df 49 8b
-  RSP: 0000:ffff888002d4fa38 EFLAGS: 00010202
-  RAX: dffffc0000000000 RBX: 0000000000001000 RCX: 0000000000000000
-  RDX: 00000003fffffffe RSI: 0000000000000000 RDI: 0000000000000010
-  RBP: 0000000000000000 R08: ffff888002b158a0 R09: 0000000000000000
-  R10: 0000000000000010 R11: 0000000000000037 R12: 0000000000000010
-  R13: ffff888002d6803c R14: 0000000000000000 R15: 0000001ffffffff0
-  FS:  0000000000000000(0000) GS:0000000000000000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: ffff88802f1c8000 CR3: 000000002e458000 CR4: 00000000000006f0
-  Call Trace:
-   <TASK>
-   target_alloc_sgl+0x2b/0x70
-   srpt_alloc_rw_ctxs+0x2ef/0x870
-   srpt_test_parse+0x114/0x580
-   ? __pfx_srpt_test_parse+0x10/0x10
-   ? srpt_test_ctx_init_direct+0x17d/0x280
-   srpt_direct_len0_test+0xa4/0x280
-   ? __pfx_srpt_direct_len0_test+0x10/0x10
-   ? __set_cpus_allowed_ptr+0x181/0x240
-   ? __pfx_read_tsc+0x10/0x10
-   ? ktime_get_ts64+0x192/0x250
-   kunit_try_run_case+0x1ca/0x4b0
-   ? __pfx_kunit_try_run_case+0x10/0x10
-   ? kthread_affine_node+0x24b/0x370
-   ? __pfx_kthread_affine_node+0x10/0x10
-   ? __pfx_kunit_try_run_case+0x10/0x10
-   ? __pfx_kunit_generic_run_threadfn_adapter+0x10/0x10
-   kunit_generic_run_threadfn_adapter+0x7b/0xe0
-   kthread+0x36e/0x500
-   ? __pfx_kthread+0x10/0x10
-   ret_from_fork+0x34d/0x620
-   ? __pfx_ret_from_fork+0x10/0x10
-   ? __switch_to+0x22/0xdd0
-   ? __pfx_kthread+0x10/0x10
-   ret_from_fork_asm+0x19/0x30
-   </TASK>
+ =============================
+ WARNING: suspicious RCU usage
+ 7.0.0-dirty #227 Not tainted
+ -----------------------------
+./include/linux/kvm_host.h:1074 suspicious rcu_dereference_check() usage!
 
-The KUnit harness that forces this is not part of this patch.
+other info that might help us debug this:
 
-A zero length descriptor elsewhere in a table is chainable, so one entry
-is allocated and that write does not happen, but the entry count comes
-back zero and the mapping in rdma_rw_ctx_init() then refuses it.
+rcu_scheduler_active = 2, debug_locks = 1
+1 lock held by qemu-system-ppc/2093:
+ #0: c000000354197ab0 (&vcpu->mutex){+.+.}-{3:3}, at: kvm_vcpu_ioctl+0x10c/0xaf0
 
-The target core never hands the same allocator a zero length. Its own call
-in transport_generic_new_cmd() sits behind a cmd->data_length test.
+stack backtrace:
+CPU: 30 UID: 0 PID: 2093 Comm: qemu-system-ppc Not tainted 7.0.0-dirty #227 PREEMPT(full)
+Hardware name: IBM,9080-HEX POWER10 (architected) 0x800200 0xf000006 of:IBM,FW1060.60 (NH1060_158) hv:phyp pSeries
+Call Trace:
+[c00000033e1bf430] [c000000001b3dbd4] dump_stack_lvl+0xc8/0x130 (unreliable)
+[c00000033e1bf470] [c0000000003da964] lockdep_rcu_suspicious+0x1f4/0x290
+[c00000033e1bf520] [c000000000231424] gfn_to_memslot+0x1b4/0x1c0
+[c00000033e1bf560] [c00000000023637c] kvm_clear_guest+0x9c/0x110
+[c00000033e1bf5c0] [c0000000002714a4] kvmppc_h_page_init+0x160/0x1a0
+[c00000033e1bf610] [c00000000026c040] kvmppc_pseries_do_hcall+0x1930/0x1940
+[c00000033e1bf6d0] [c00000000026fb18] kvmppc_vcpu_run_hv+0x268/0x800
+[c00000033e1bf7a0] [c000000000246b30] kvmppc_vcpu_run+0x30/0x50
+[c00000033e1bf7c0] [c000000000241ed4] kvm_arch_vcpu_ioctl_run+0x364/0x530
+[c00000033e1bf860] [c00000000022b870] kvm_vcpu_ioctl+0x1b0/0xaf0
+[c00000033e1bfa50] [c0000000009b4514] sys_ioctl+0x144/0x190
+[c00000033e1bfab0] [c000000000034330] system_call_exception+0x170/0x370
+[c00000033e1bfe50] [c00000000000d05c] system_call_vectored_common+0x15c/0x2ec
 
-Reject a descriptor whose length is zero. The existing unwind label covers
-the first iteration, where its loop body does not run because nothing has
-been allocated yet.
+Fix this by taking a srcu read lock around kvmppc_h_page_init().
 
-Fixes: b99f8e4d7bcd ("IB/srpt: convert to the generic RDMA READ/WRITE API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261025013748.3755639-3-yhlee@isslab.korea.ac.kr
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Fixes: 2d34d1c3bbfd ("KVM: PPC: Book3S HV: Implement virtual mode H_PAGE_INIT handler")
+Cc: stable@vger.kernel.org # 5.2+
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261012082922.218799-5-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/ulp/srpt/ib_srpt.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/powerpc/kvm/book3s_hv.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/infiniband/ulp/srpt/ib_srpt.c
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -979,6 +979,12 @@ static int srpt_alloc_rw_ctxs(struct srp
- 		u32 size = be32_to_cpu(db->len);
- 		u32 rkey = be32_to_cpu(db->key);
- 
-+		if (size == 0) {
-+			pr_err("received SRP_CMD buffer descriptor with zero length\n");
-+			ret = -EINVAL;
-+			goto unwind;
-+		}
-+
- 		ret = target_alloc_sgl(&ctx->sg, &ctx->nents, size, false,
- 				i < nbufs - 1);
- 		if (ret)
+--- a/arch/powerpc/kvm/book3s_hv.c
++++ b/arch/powerpc/kvm/book3s_hv.c
+@@ -1388,9 +1388,11 @@ int kvmppc_pseries_do_hcall(struct kvm_v
+ 			ret = kvmhv_copy_tofrom_guest_nested(vcpu);
+ 		break;
+ 	case H_PAGE_INIT:
++		idx = srcu_read_lock(&kvm->srcu);
+ 		ret = kvmppc_h_page_init(vcpu, kvmppc_get_gpr(vcpu, 4),
+ 					 kvmppc_get_gpr(vcpu, 5),
+ 					 kvmppc_get_gpr(vcpu, 6));
++		srcu_read_unlock(&kvm->srcu, idx);
+ 		break;
+ 	case H_SVM_PAGE_IN:
+ 		ret = H_UNSUPPORTED;
 
 
