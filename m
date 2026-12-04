@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382574;
-	b=VnZAc39/Ls0dHZJ3PrZixtOGD4aI7z3nSxlk6AmviQAOlc0DcG8I32F5BWnceOwns3BM
-	 z2vuXy0TPfLAV0dApxd9kzTnHzir7rKst2H4DCA7pYndTKwhtpArduic3KUWX+Io0gR7b
-	 xRccxNDw6TJyhiNyH5NiT/cvRIGHElUgDWuS7WzdVcJjAUL8PTphxWk6nOBKsxJXU8dnN
-	 1Gdu/vpnDAZTITEpMUj1CB3CXowVFd8LdOUVU67i6DOCmdx0YCCqQzCOb00xXJ5u8zgk8
-	 32D1F60HOhjISvEAVRHejg7yrlOkUDkd24ISFkq30gqd0HX4HBFofML9HOpWCpWPeKA==
+	t=1796382577;
+	b=y0DXpM4JdtqWIC/vw64QRUNr1oRHinLsYC9jipN2NCCLBrNNcAn7UpWCpRQeOXcg3FUn
+	 kMJtTZDGcxg/dGOihUYgYDqteQwPLzPJrAaySC2a7BE1yVjyoC3FUsbfz8L16hOQ0WpTc
+	 EcgoMjmwcZLRRfPWj0UsRuS04MmajidthnQ8fBdOc5bMg3mrMTuC8xKz+l4Qv0uDggk0v
+	 DEKQA4yDG/yhIO1kEVTLadfOGLICnD+01KDnZtplGxrQpTct5m4UpEb3+ko7Ir4D4ryhX
+	 J4UgxDXMmvAe8iezxKWsJNQYpZef3utQQjhZ/0zp8gPZrxhKTOk7dzxW/9qpEc5VxMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382577;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=d8o59E+/7lEUlKDTA4O7NRMNY66km2oaw7GZoXSihME=;
-	b=lKxz8oBWj38OFhfi8dtOoE8UV4GZVpTxzbCuoMoCGG5yfxGi1rYSitCTDlHerYLCZ63q
-	 OaxfQ+iiPFmm1pryegBdA/pRzjC5ZUbLIMKCMnK6RiFKbzuWSIDYP9Dr5vABkMAlPM4X8
-	 ixUxMVlhhCtnDge9SHVNGTyVjmeriM74Y7x1VyJC0XkDsWvL/+v7MCPyaAIq0KnXDao4I
-	 gbb4ozm5b8QfO483P1mYlokCTgab5a9AMz9tEL7AiBtav+L2N241j7EuTHsmRM1z4U1g7
-	 cGAXFoRMMMUvOx5bWS8dteaIP/DLud1O6K4DIlsHepNvXl963auiM3aTEc5Gzy8WQdA==
+	bh=ueXhuod0MjoGPUqzkIU3JTczHzVTFdK5tjCuyutAp80=;
+	b=dBDQN4R1X0im1JhkHOo0W9FZ5Z+C9DW1YttPhBMjvultzj3+s1EpD1K6GUMEdAfVUxGM
+	 HobEpoPc5idHF4fUI2DvNCzSXjfm8DGUtpvlubiQDu1Ae0kw7w5wJ/h0yB4aWSjTmhmN2
+	 GcSVKwEx8dbvguwg6WBcCsdTUWexSXG4O7suICciwDF6Z+spO8O1/YMSLo9PNR65inijW
+	 nRv1b7fjN5qFgp4duH5pIBkbo7ovoT3nMZZEa77mnF2IGieYwVXWz1IUCxDqgEqncOiyf
+	 Pk1X23XAeSnYllIEnrvqoK8tZArGWkQV5cusBJho5OJKaHS3kQPUOa/vfYYevD/Hk0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rZfWvwO+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lrUEraP1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE2A606A322;
-	Fri,  4 Dec 2026 11:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09281606A680;
+	Fri,  4 Dec 2026 11:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rZfWvwO+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1230F1F000CE;
-	Fri,  4 Dec 2026 11:09:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lrUEraP1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 462271F000C2;
+	Fri,  4 Dec 2026 11:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382574;
-	bh=d8o59E+/7lEUlKDTA4O7NRMNY66km2oaw7GZoXSihME=;
+	s=korg; t=1796382576;
+	bh=ueXhuod0MjoGPUqzkIU3JTczHzVTFdK5tjCuyutAp80=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rZfWvwO+Evlc8QOXfxG/+HC0vt3SYKuFddRhjDoBa/+uSK8PRSp7G5cs9CEfm2OSD
-	 C6yfvnPbAcWFjiojLT1HkL1IkLXivRWNiH1ZULs4HDsczbXXvyWaAeZqumJl2qS4mA
-	 X0dvEiXxVM2HarvdRufw258qk1+n7vF/gaPAwGeQ=
+	b=lrUEraP1Ix8m1NFSsBZr19SW2qO1RAUoV7y55rEKHJS5tcArwPI9h3YGWvpB7N6m0
+	 8oTVAFrWpbjD5eEqnp8dGlIYkAcQD4A3o31K0Bp57V+f140V8zkszH0cMDuHqQfDuh
+	 ptYnSEmw0L7vm1sdOg4WmWgQLOu4YG607h2gJGug=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	Peder Bergan <peder.bergan@gmail.com>,
-	Gary Guo <gary@garyguo.net>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: [PATCH 6.18 513/703] rust: str: tie Formatter to its backing buffer
-Date: Fri,  4 Dec 2026 19:06:52 +0900
-Message-ID: <20261204100641.443989386@linuxfoundation.org>
+	Nathan Chancellor <nathan@kernel.org>,
+	Joel Fernandes <jfern@kernel.org>
+Subject: [PATCH 6.18 496/703] rcu/nocb: Avoid unsequenced accesses to jiffies in show_rcu_nocb_state()
+Date: Fri,  4 Dec 2026 19:06:35 +0900
+Message-ID: <20261204100640.998138241@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,51 +67,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peder Bergan <peder.bergan@gmail.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-commit cf2212fd3053857f800cc22d903118d522131ca8 upstream.
+commit c3f98ff6309a29979e1867bc3c9d4172755ca122 upstream.
 
-Formatter::new() returns a Formatter whose lifetime is independent of the
-borrow of its backing buffer. Safe code can therefore drop the buffer and
-then write through the formatter, causing a use-after-free.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in show_rcu_nocb_state(),
+which can break the build with CONFIG_WERROR=y / W=e:
 
-Tie the buffer borrow to the formatter's lifetime so that the borrow
-checker rejects such callers and prevents overlapping mutable access.
+  In file included from kernel/rcu/tree.c:5123:
+  kernel/rcu/tree_nocb.h:1651:3: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
+   1650 |                 jiffies - rdp->nocb_bypass_first,
+        |                 ~~~~~~~
+   1651 |                 jiffies - rdp->nocb_nobypass_last,
+        |                 ^
 
-Fixes: 87482d6d9104 ("rust: str: allow `str::Formatter` to format into `&mut [u8]`.")
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
+function call is indeterminately sequenced, meaning any side effects in
+the arguments are unsequenced.
+
+Add a local variable to hold the value of jiffies before the function
+call so that there are no unsequenced side effects, clearing up the
+warning.
+
 Cc: stable@vger.kernel.org
-Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1261
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
-Reviewed-by: Gary Guo <gary@garyguo.net>
-Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261117-formatter-lifetime-v2-1-e216d86ffb57@gmail.com
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+Fixes: f7a81b12d6af ("rcu/nocb: Print no-CBs diagnostics when rcutorture writer unduly delayed")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2192
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Joel Fernandes <jfern@kernel.org>
+Signed-off-by: Joel Fernandes <jfern@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- rust/kernel/str.rs |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/rcu/tree_nocb.h |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/rust/kernel/str.rs
-+++ b/rust/kernel/str.rs
-@@ -845,7 +845,7 @@ impl fmt::Write for RawFormatter {
- /// Fails if callers attempt to write more than will fit in the buffer.
- pub struct Formatter<'a>(RawFormatter, PhantomData<&'a mut ()>);
+--- a/kernel/rcu/tree_nocb.h
++++ b/kernel/rcu/tree_nocb.h
+@@ -1541,6 +1541,7 @@ static void show_rcu_nocb_state(struct r
+ 	struct rcu_segcblist *rsclp = &rdp->cblist;
+ 	bool waslocked;
+ 	bool wassleep;
++	unsigned long j;
  
--impl Formatter<'_> {
-+impl<'a> Formatter<'a> {
-     /// Creates a new instance of [`Formatter`] with the given buffer.
-     ///
-     /// # Safety
-@@ -858,7 +858,7 @@ impl Formatter<'_> {
-     }
- 
-     /// Create a new [`Self`] instance.
--    pub fn new(buffer: &mut [u8]) -> Self {
-+    pub fn new(buffer: &'a mut [u8]) -> Self {
-         // SAFETY: `buffer` is valid for writes for the entire length for
-         // the lifetime of `Self`.
-         unsafe { Formatter::from_buffer(buffer.as_mut_ptr(), buffer.len()) }
+ 	if (rdp->nocb_gp_rdp == rdp)
+ 		show_rcu_nocb_gp_state(rdp);
+@@ -1559,6 +1560,7 @@ static void show_rcu_nocb_state(struct r
+ 		      rsclp->gp_seq[RCU_NEXT_READY_TAIL]);
+ 	sprintf(bufn, "%ld", rsclp->seglen[RCU_NEXT_TAIL]);
+ 	sprintf(bufb, "%ld", rcu_cblist_n_cbs(&rdp->nocb_bypass));
++	j = jiffies;
+ 	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%s%c%s%c%s%c%s%c%s q%ld %c CPU %d%s\n",
+ 		rdp->cpu, rdp->nocb_gp_rdp->cpu,
+ 		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
+@@ -1567,8 +1569,8 @@ static void show_rcu_nocb_state(struct r
+ 		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
+ 		"sS"[!!rdp->nocb_cb_sleep],
+ 		".W"[swait_active(&rdp->nocb_cb_wq)],
+-		jiffies - rdp->nocb_bypass_first,
+-		jiffies - rdp->nocb_nobypass_last,
++		j - rdp->nocb_bypass_first,
++		j - rdp->nocb_nobypass_last,
+ 		rdp->nocb_nobypass_count,
+ 		".D"[rcu_segcblist_ready_cbs(rsclp)],
+ 		rcu_segcblist_segempty(rsclp, RCU_DONE_TAIL) ? "" : bufd,
 
 
