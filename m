@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388788;
-	b=EyDbP7+xH5OCf1lTTC49SNBQLqusHrhxBOkPGd5jXouhxKsHDBYUfNS7qLvkFsDMdl0G
-	 HUgbiBG26kTe+1LSGyHvAN7USJRrj9HwaMiT/EO1dFfhReKrXPp4inB+mNkElmAH7P/b5
-	 XVAuWa/hHM6YKatL5N3/h7gNH/E/oK3K/rLjRVozE+rTTCfzJNdH7PLBGtgoYcghECC9b
-	 uHss2M+0vXo4vhilKPQ+iMF449/9RDHR33+/BrSc6fdPjvY+9bRCKobHeDli1fP8ibQmk
-	 WjL/E7kRc2fQww7fkXx3totSy8qsuHwSA1sbyLmdITCSD7w4ZU5MV0OvVwat5Os7AUg==
+	t=1796388791;
+	b=f+Z0m3SZn48CrCWbuNLQjE7OmAca58BzMNQfllE+6As6pqxUqQohNQ18EAg4l4TIu4ui
+	 fDZreTKGZVH6H7h3xeOP5Npg6E6pZihFh7pfmVF3WAY5XAcoGtoHu1lOUKx6rJ/s81nah
+	 jw1kJJrGGHeRzq/EcT9pVUPhu2TBYVjxXflEWTF/X7UNRGo/4bH7jRUrxEkjQztP1ns/u
+	 c9MlppS/GumT+JTdbPNVOpNDgbSSOz7l7hR8xzLZ5JPI5HSH2RvkVTFT/RTucPD/WBzlI
+	 j9IWKfSPWLlg9CwhZlMR8wgPw5NEbziOqQEIN7y/UZiRwNcZH5/eo1oWzYnwi3Ng0Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iVtyNYBLUqQpfiET60BNTXlQNwFjXvLbn05z8zXjwQU=;
-	b=rnjqMisDFppUbZjwkEyUIsTLRwvUWFnouym4FwtNYJ7lL+vcdFC8W9ab0RoDQu4WdSmP
-	 VjRtcH5sSXA9p4mlYDM5PcxAW27TFrTIDHkNmFV2nOmlm0/Zcp2h23nJpysQxqz+09BHe
-	 j4TDInnF8ix6Gbm/NeFv4b1Q4u+i32MamQ6SwwxtveLQu+hcSvzfKmQD2aWpKxxpaswxO
-	 XpJrF9i9iJ3KtNjfeL8awTMfCXTTOsdSI5L7NG4cTJG2cgo23qo8psb3c/OL3wMzYkZcQ
-	 RQVzzsHJU4AC4IlrheQyyn5fUPEURoQefx02D3o+2ZVFlNNTrRVE0GAXUYDkDlQlgMw==
+	bh=eF1/LFcNJBp0P6QfnogJMj/TskCN1laBHfT3IBYV2Ww=;
+	b=a4B+6kyx/sqzRZhUBuQpbV1M3F7htfGnWk1vHotQ9DVTkLz3uurXuo0/vU0oX9UWbhmH
+	 a7CZthDDwY7FrPnCrVzk1Rt0Fy/Wjr8BGtMAV1JJZ1QB3pXncDlQ6jA6PtmH9varbsuFQ
+	 FqEbw/mxMwEbn7NnSckI2GlxAweaW4/f1Svd6aJwn3Lq+FXGrzWGPPa85pZjXqx/G6/Ai
+	 pD3sbxGyrYFXD9HDTf95YCASUDgwS+cn+pyNB/3/sHBGG53ucuIQI+S8R5zvTnkCpD/GE
+	 j2wlWt0srl0C26B9aO5XypUflaQOEnKtCm6S8NDYWsHGFUx2uoTGpToks3xKcXpSJKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0O8QFmM9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oa4kAQc7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5896C606A32D;
-	Fri,  4 Dec 2026 12:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AEFF606A32C;
+	Fri,  4 Dec 2026 12:53:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0O8QFmM9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FD481F00931;
-	Fri,  4 Dec 2026 12:53:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oa4kAQc7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486FA1F000C2;
+	Fri,  4 Dec 2026 12:53:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388787;
-	bh=iVtyNYBLUqQpfiET60BNTXlQNwFjXvLbn05z8zXjwQU=;
+	s=korg; t=1796388790;
+	bh=eF1/LFcNJBp0P6QfnogJMj/TskCN1laBHfT3IBYV2Ww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0O8QFmM9iFcoe4fw46YlwH8ogvbphBafedRXT5pb/8v2veurHIlMrljvbFxwUkIe9
-	 VZApAUWG5o+AFSsSywoPnV4uxqiDWU/Be4ijkCoi6O034laC2NB5OQvi0sWlNrc+Hg
-	 7eVYWTjb9fpcPtgJahWmrSYeLWEz9xHTUWERorSM=
+	b=Oa4kAQc7b2qCvnuLGWmMURlA7VO2fpAYdnoZcMQ0N888eb8pcnY/jIoLeU3Bpm6Ym
+	 I276Wh2x6XXgZV51zidTma7jcOuwww3WbY/vrDgTc9EcDuUbKzck1A+lKl7f/OCW8C
+	 b1L+z1FaREKe8Ak+l7Nhlp3mIpuZ1Nh2Em2eHTtw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cristian-Marian Fotache <cristianmarianfotache@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0751/1059] Revert "ALSA: hda/realtek: Fix silent speaker on Higole F9B"
-Date: Fri,  4 Dec 2026 19:04:42 +0900
-Message-ID: <20261204100703.450718686@linuxfoundation.org>
+Subject: [PATCH 6.1 0752/1059] ovl: do not read the flags of a put upper dentry in lookup
+Date: Fri,  4 Dec 2026 19:04:43 +0900
+Message-ID: <20261204100703.481716067@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,44 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Amir Goldstein <amir73il@gmail.com>
 
-[ Upstream commit b9fd2f07df77076f83a58fe7a5640cbcbc5a61ff ]
+[ Upstream commit 7031366be218f291592a7ad38bc34a7cd1459737 ]
 
-This reverts commit 2a8ee6897302ca12ff39e8eb180503956797c60c.
+ovl_lookup_layers() passes ctx->upperdentry to ovl_get_inode(), which
+takes over the reference. If an overlay inode for the upper inode is
+already cached, as for a second hard link, ovl_get_inode() puts the
+dentry and returns the cached inode. ovl_lookup_layers() then passes
+the put dentry to ovl_dentry_init_reval(), which reads its d_flags.
 
-We've received a regression report due to this commit, and it turned
-out that the PCI SSID for this quirk entry is too generic (10ec:111e)
-that may match with several different models.
+With a local upper fs the put dentry usually stays in the dcache, but
+with a FUSE upper whose entry has timed out, dput() kills it, so this
+is a use-after-free.
 
-Usually a workaround would be to apply the quirk for a more unique ID
-such as codec SSID, but in this case, unfortunately, the codec SSID is
-also 10ec:111e, so BIOS is in a premature state.
+Fix this by taking the revalidate flags from the upper dentry of the
+overlay inode, which is the one that ovl_dentry_revalidate_common()
+revalidates.
 
-For addressing the regression, revert the change for now.
-
-Fixes: 2a8ee6897302 ("ALSA: hda/realtek: Fix silent speaker on Higole F9B")
-Reported-by: Cristian-Marian Fotache <cristianmarianfotache@gmail.com>
-Closes: https://lore.kernel.org/CACGjpbf73XdwrG34ffjmYU3ZYuStPpFNXf9w+AGYcTmLyHCN_w@mail.gmail.com
-Link: https://patch.msgid.link/20261123093436.48511-1-tiwai@suse.de
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-986db859-840c-479d-944c-b9c43b93377e
+Fixes: bccece1ead36 ("ovl: allow remote upper")
+Cc: stable@vger.kernel.org
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+[ sashal: Moved the ovl_dentry_init_reval() call inside the if (upperdentry || ctr) block, taking flags from ovl_i_dentry_upper(inode) with an else branch for negative dentries, and dropped upstream's third argument since this tree's helper takes two. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 1 -
- 1 file changed, 1 deletion(-)
+ fs/overlayfs/namei.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index a78b23d922ea2..f233885f2eb37 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -10289,7 +10289,6 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x10cf, 0x1757, "Lifebook E752", ALC269_FIXUP_LIFEBOOK_HP_PIN),
- 	SND_PCI_QUIRK(0x10cf, 0x1845, "Lifebook U904", ALC269_FIXUP_LIFEBOOK_EXTMIC),
- 	SND_PCI_QUIRK(0x10ec, 0x10f2, "Intel Reference board", ALC700_FIXUP_INTEL_REFERENCE),
--	SND_PCI_QUIRK(0x10ec, 0x111e, "Higole F9B", ALC290_FIXUP_MONO_SPEAKERS),
- 	SND_PCI_QUIRK(0x10ec, 0x118c, "Medion EE4254 MD62100", ALC256_FIXUP_MEDION_HEADSET_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x10ec, 0x119e, "Positivo SU C1400", ALC269_FIXUP_ASPIRE_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x10ec, 0x11bc, "VAIO VJFE-IL", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
+index 124c437e65e6a..a255102adc624 100644
+--- a/fs/overlayfs/namei.c
++++ b/fs/overlayfs/namei.c
+@@ -1123,9 +1123,16 @@ struct dentry *ovl_lookup(struct inode *dir, struct dentry *dentry,
+ 			goto out_free_oe;
+ 		if (upperdentry && !uppermetacopy)
+ 			ovl_set_flag(OVL_UPPERDATA, inode);
+-	}
+ 
+-	ovl_dentry_init_reval(dentry, upperdentry);
++		/*
++		 * ovl_get_inode() puts upperdentry if it finds a cached
++		 * inode, e.g. for another hard link, so use the upper dentry
++		 * of the inode.
++		 */
++		ovl_dentry_init_reval(dentry, ovl_i_dentry_upper(inode));
++	} else {
++		ovl_dentry_init_reval(dentry, NULL);
++	}
+ 
+ 	revert_creds(old_cred);
+ 	if (origin_path) {
 -- 
 2.53.0
 
