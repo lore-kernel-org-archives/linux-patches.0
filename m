@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380161;
-	b=gPLHw7hancjNj1rrBYbqSFlGajz6Z/XkZIfJDJG/EMkQ/MdCs/y3vVCOr38niqzjpqdp
-	 Z/uQZghzrmyncrUKfj6uzc/Dg1agXdCJ/0997w2WtM2+IxjxU/cZJVwxzgODL9Xx34N29
-	 ewKHcL19/BJ+R8fF8OMVNULiFFJBmwlwRHD+5wvMRY3ABVKhvNLgSrrpD8onjFSxvArtI
-	 MBrV7JKD2t3qwM9HPRShkE1nnjeSNFAKo4npArY3/346bfXtiwgowlGvndyQx+HQxQahl
-	 T0VbDUdsL4nVhrjwEVqBr1xvYTx7RrlnWH8gQ9/3fe1ZBp0jUsX0tTCHLClY6TK9Cbg==
+	t=1796380163;
+	b=0G8VOjCiaYg+4gk4E37Y3DrR57yhcfRlIn1UesBfMeJ6wmjOn84S3DxrxT3MkWa6QcBa
+	 AYExvR+ul9sRMrytUb5XNMEu30alraYq8AcUY3jcbk7JM+bjRHNFROFiaMcc5tx8wDsIf
+	 W7cOLF2OzW0GnnB5XSdf99672lyoCcD3EkrHhOR6vDLrIrMY8MZuSwteQ9WX+tBer14Wq
+	 WaI36bL3Aj3jYN6Azre8BQ/f88QlDX5xg+YlNwL+ZVaHLdcsoWKNRYFv6OthM7HcMVGTp
+	 zec80cGMexaRXmCfV5tYY3wnY/WfgQATCt9lZcSMZM9hUeQ0HzpOAxSt26iQfWAgxCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380163;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yklti5rNdTx3HRNgBGdzg7tmWWS0yUcdwyTtVMLirkc=;
-	b=jAbXl/F8ikzFS+q+p2MPiz1cgcQ1GtIoepYnFikhhoB954upCkyCwZS8+G2aqQJH3Gsl
-	 QjQxdFkgXsmscRKxBgDAna1GkpsCjajWIyWlrEWElYOsr3JUAlW0oFA7dpMhlY6Vlinu8
-	 lKQnxOUBB7VU1a66LAqrYDuTbwjEAnic9og3RYrdANqqBGJiUfqvzGVPBqrm0Wtikb4t3
-	 rxTQKInxtu3bnwlrGdwgwtmogjT3XWr7ytB/EY2+k49fT3pNsJpyGy38gLYcilJRA1Gxu
-	 k3Gx0v1KevUbbiiYcbOZSuM0AR3l5LD4siH+wROPTuMmebYKvXtxk7sqq+0fK6x0lHQ==
+	bh=UZtFRHTzfIqPi1ace7wh5SeXT2pftWWFAAjwNay7qhw=;
+	b=mZKBmYirSs2T1d/KBC+MZx+876l+LdpkokuBYmNDgG1pJ7TZJfL67VMFwLwJX22F38H9
+	 1C5Sl3WHEjAXUiYM9JMZPj8cqGN/99VXAHBmzxcLaWdZqPGR40EBRDKtkihanG5VklRZi
+	 aTd7IS01Zcz8DCsH6BdnIWudNaNvEboYAA4qdXs/DB7lCMy3sfw4g1zwGrsPFk7XPgrSM
+	 Ri0D4zHoZrBjpz2qpJzTyG4hbyp/93Y38ZROWzO9SeZ2/0zNbYOGf/UcrqOHi6lwouism
+	 g9vNlJTDgIlyS6CbBbVXeiU6r5MUPSoSxyt0MzJihvLq4lpi78IEMvlFJRocmwVH9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tLHeQcom;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EfNPON2Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD982606A6A1;
-	Fri,  4 Dec 2026 10:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6CF60A2607;
+	Fri,  4 Dec 2026 10:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tLHeQcom
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3401F00897;
-	Fri,  4 Dec 2026 10:29:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EfNPON2Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5896C1F01814;
+	Fri,  4 Dec 2026 10:29:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380161;
-	bh=yklti5rNdTx3HRNgBGdzg7tmWWS0yUcdwyTtVMLirkc=;
+	s=korg; t=1796380163;
+	bh=UZtFRHTzfIqPi1ace7wh5SeXT2pftWWFAAjwNay7qhw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tLHeQcom19HH5I9Eb4lW1ln4XudZ9JnCxJPsRwYM/DabWpr3QHstwMoWgcAFXrnSh
-	 vOB3Zrlfw7spN8ROGT0mDosRwcjlhErvyDHFlQgtrRmZLdtKCJMHEbIP2h9mU6PQiO
-	 RBDR+R6LR81NCMOaYP1Ku46rGVanA44jQB9ZylH8=
+	b=EfNPON2QG5H40RHfH9OZIQH5c92w7jUTkVGvgDZoOKu4Ni1cL2YMtSuZ/+v397S+q
+	 GQX5cAx4ke5qptAtlUHdQbKtNCHF8XJLET+i/FMcg4Re/Qf7ZDUREehkgV0yYWv636
+	 pwDg6bkrZRLj54Be/LhYLhW80ROLjCgCvmq3sh+8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Koichiro Den <den@valinux.co.jp>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Shunbo Shi <shishunbo@cmss.chinamobile.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 153/742] dmaengine: rcar-dmac: Add missing dma_descriptor_unmap()
-Date: Fri,  4 Dec 2026 19:00:17 +0900
-Message-ID: <20261204100639.179919718@linuxfoundation.org>
+Subject: [PATCH 7.3 154/742] usb: gadget: f_hid: fix report_list entries leak
+Date: Fri,  4 Dec 2026 19:00:18 +0900
+Message-ID: <20261204100639.207345006@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,51 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Koichiro Den <den@valinux.co.jp>
+From: Shunbo Shi <shishunbo@cmss.chinamobile.com>
 
-[ Upstream commit 0ca154b10168d8874b871edf5510640c51b326c3 ]
+[ Upstream commit 19e8981057fb5947697f99a3c6a3f6ff4a2d85a1 ]
 
-Call dma_descriptor_unmap() right before dma_cookie_complete() in the
-threaded IRQ completion path. Without this, streaming DMA mappings
-attached to the descriptor are never released and may eventually exhaust
-DMA mapping resources (e.g. IOVA with an IOMMU or bounce-buffer slots
-with SWIOTLB), leading to dma_map_* failures.
+Each GADGET_HID_WRITE_GET_REPORT ioctl for a report ID that is not
+yet in hidg->report_list allocates a report_entry and adds it to
+the list.  hidg_release() frees report_desc and set_report_buf, but
+never walks report_list, so every accumulated entry leaks on
+function destroy (e.g. when the HID gadget is unbound and the
+device is removed).
 
-Also ensure dma_descriptor_unmap() is called in rcar_dmac_chan_reinit()
-(error/terminate path) to avoid the same type of leaks.
+Free the entries in hidg_release().  This is safe without extra
+locking: at release time the function is unbound (the workqueue is
+already destroyed and userspace has no way to reach the ioctl).
 
-Fixes: 87244fe5abdf ("dmaengine: rcar-dmac: Add Renesas R-Car Gen2 DMA Controller (DMAC) driver")
-Signed-off-by: Koichiro Den <den@valinux.co.jp>
-[wsa: moved unmap before cookie completion, added Fixes tag]
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20261012123020.11320-7-wsa+renesas@sang-engineering.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Fixes: a139c98f760e ("USB: gadget: f_hid: Add GET_REPORT via userspace IOCTL")
+Signed-off-by: Shunbo Shi <shishunbo@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261117125051.5646-2-shishunbo@cmss.chinamobile.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/sh/rcar-dmac.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/usb/gadget/function/f_hid.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/dma/sh/rcar-dmac.c b/drivers/dma/sh/rcar-dmac.c
-index 2d2baa36feeae..8d9fcb0bd809a 100644
---- a/drivers/dma/sh/rcar-dmac.c
-+++ b/drivers/dma/sh/rcar-dmac.c
-@@ -842,6 +842,7 @@ static void rcar_dmac_chan_reinit(struct rcar_dmac_chan *chan)
+diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
+index 3c6b43d06a6d1..670ae7959bbd7 100644
+--- a/drivers/usb/gadget/function/f_hid.c
++++ b/drivers/usb/gadget/function/f_hid.c
+@@ -121,6 +121,12 @@ static inline struct f_hidg *func_to_hidg(struct usb_function *f)
+ static void hidg_release(struct device *dev)
+ {
+ 	struct f_hidg *hidg = container_of(dev, struct f_hidg, dev);
++	struct report_entry *entry, *tmp;
++
++	list_for_each_entry_safe(entry, tmp, &hidg->report_list, node) {
++		list_del(&entry->node);
++		kfree(entry);
++	}
  
- 	list_for_each_entry_safe(desc, _desc, &descs, node) {
- 		list_del(&desc->node);
-+		dma_descriptor_unmap(&desc->async_tx);
- 		rcar_dmac_desc_put(chan, desc);
- 	}
- }
-@@ -1651,6 +1652,7 @@ static irqreturn_t rcar_dmac_isr_channel_thread(int irq, void *dev)
- 	while (!list_empty(&chan->desc.done)) {
- 		desc = list_first_entry(&chan->desc.done, struct rcar_dmac_desc,
- 					node);
-+		dma_descriptor_unmap(&desc->async_tx);
- 		dma_cookie_complete(&desc->async_tx);
- 		list_del(&desc->node);
- 
+ 	kfree(hidg->report_desc);
+ 	kfree(hidg->set_report_buf);
 -- 
 2.53.0
 
