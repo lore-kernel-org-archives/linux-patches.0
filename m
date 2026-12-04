@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388321;
-	b=IOA9wxfwMbS8OhI07WnyUeCbE3/FIcoo6r+XBCPPypwpv+nbfvXa2T0fRa3ERRZEGTtU
-	 9mCiM2BE8Cw/D+xd3zquddf6IZi7ainUezxTGOFyy2onUlw10SKsZEvqP9dr4TIFOCQTG
-	 UxNQ1we6azvvnK7tj2cMxXslRQeE76sAhTkd8be9FbkfQUq1SnpFVuoHrhrGTdZmXVjvJ
-	 N+0ecLdsrxdlZjFi2DFjO+m2nYmFHT+ruYCbsVn1XNwjlZBTFwfPDWDU7Je86O3K6p+fT
-	 20nT6wC6Uy+33loKx+gvF5xfNnQuLR7/+4krScv5c+I7DbxJ+tLPavhujItEe/GWZLQ==
+	t=1796388324;
+	b=wMuo4jkKUhRNusDAkqyN08R3tkCEXu4kjkPb+Iv3lqZvBeB5BPpLy9jGSHZBOrV8E9Xl
+	 8hSG14+9FYCBoCw6csHSW96T/E0iBYlbT+vczt8RPoFw6CjdIEpdA4QADU9Bf8Ve+qyLR
+	 4b6HJhjFpe2B94SVBf/xGb3+X6JVzHusuvGp8dX/o57u1vcZAR0lvD+vYQbIN/ydi6s3H
+	 H+P1hllx04QKVUkuejfONv0oUo+IHabqwRKGiURauO+LkyAyfeTuRMXsZblghpgPmC4j4
+	 gAgplJnGqEeWMH4gWCYHUBGlyqbeAJpp+86+EcgHwekoJNjkm4ukcZEvaUZ1QlbNSmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388324;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D1mehIX/PXKvtfwtA6Pz9O2MXVmxZIZPJaU8igkcHqk=;
-	b=n8Fp+x7FyenYUH2GxMYkhEp88yNmZvpcRC/xeo+GU9q1DPft/MIsUvuIS9nJcYwDuitQ
-	 7+V7RmrV3nnadi8eFruReHz1tEs17NStJVr4GFVfcEDQLe1g6UHTu+VGuAFylWKXEsqn+
-	 gvTG0D/x8rl0Vn7/J1gqTid4pznv5Iy83r41asAdJTW4BcaePVtyIhYJAKe50X7/2j4uC
-	 9+P8sQ/K9p8XbBtgX/yGBqg7xJsVV4guRCNOv82hHdv9/kOkTrjvajMwklDVjfjT7HJ/M
-	 BerEtso494KXo13IxXOI4kueIlZu3GXZ5scuXmNjigT/UMCCFOLAGJNKVmC+y51FG7g==
+	bh=Av+GANFYiedEHbfhxLqP0+TIqi85Wy9Mkm+VXVlH05A=;
+	b=Ma3BBchk9+8J1ukiTmpUfxmLoZF4+GkOa5Az6ww7WYsR28GyaMiORxwCKE7VxCZKY5QO
+	 +PC/X7O8x1Z8ZTv+qa+Brl4yAk7i7EMRcraM44asiDxWlMSSPa4Z14PpgSYI/aOBIRb7O
+	 6hHvbvpxbxj0BTl2GWwFo9AxsPAy/rN3R2iPIocoZTufjXv76CwuxPyjwRnAtOGMIlyCn
+	 SDeM+5ND65vLwEEfaim2KbfZQoqYvclthQi+JByxPGZM+JH7aB+SbMJhHLpnRz9RKMXE1
+	 eUVouf441NjQuHuWsDjO7V2YXMdPWElnqNqxp5gzQArzcmLWlTng41otTPrhRHZkmAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJpbypFN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1b+t9lH0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55571606A334;
-	Fri,  4 Dec 2026 12:45:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504AC606A335;
+	Fri,  4 Dec 2026 12:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJpbypFN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5791F000C2;
-	Fri,  4 Dec 2026 12:45:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1b+t9lH0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02D841F0092C;
+	Fri,  4 Dec 2026 12:45:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388320;
-	bh=D1mehIX/PXKvtfwtA6Pz9O2MXVmxZIZPJaU8igkcHqk=;
+	s=korg; t=1796388323;
+	bh=Av+GANFYiedEHbfhxLqP0+TIqi85Wy9Mkm+VXVlH05A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EJpbypFNace7pYMMwlQMP7GcYgT/Emo8bZ7iAOR8mN5EmADH55HafULrl4opANggN
-	 oD2f6+ewva4QFt5lYOC6c7+orgNhWQhOZFc/Ht31OLa2Dj4sUzdm7iz9XIGO/EEH6C
-	 1o8hYoiaddaS/dGTiK8qRbixA+DhAAL7Oldw3DBY=
+	b=1b+t9lH0N6DMM9ED1vD5PXnyquGhPX2O09iK8q/f8aoje8LfMaL/qI+bArUu3d1Do
+	 ebK95tyHlvwSUCCXeLKH2jya3b7escuLDUtKW7tx6LuzDmMyQ+cmGCXexbNMndEWjP
+	 2BPpQQa50CiJAMcy+l/QR/qwqvcUWbLjVc5GZAaA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyrylo Biryuk <illofspeed@gmail.com>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Hannes Reinecke <hare@kernel.org>,
+	Kyrylo Biryuk <illofspeed@gmail.com>,
 	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.1 0569/1059] dm zoned: back off when reclaim cannot make progress
-Date: Fri,  4 Dec 2026 19:01:40 +0900
-Message-ID: <20261204100658.897034554@linuxfoundation.org>
+Subject: [PATCH 6.1 0570/1059] dm zoned: do not reclaim a random zone into another random zone
+Date: Fri,  4 Dec 2026 19:01:41 +0900
+Message-ID: <20261204100658.919767158@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,96 +71,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyrylo Biryuk <illofspeed@gmail.com>
 
-commit 9bb1d14877f4929be17f7fdbeb4cfdf5025d464b upstream.
+commit dab527d83462a618d99bfc96370ce45ae3428706 upstream.
 
-When a reclaim pass cannot make progress, dmz_reclaim_work() still ends
-with dmz_schedule_reclaim(). If the target is idle, dmz_should_reclaim()
-keeps returning true, the work is queued again with no delay and the
-worker spins on the same failing pass. This patch handles two such
-cases:
+dmz_reclaim_rnd_data() falls back to a random destination zone when no
+free sequential zone is available and the target has cache zones. When
+the target is idle and the cache zone list is empty,
+dmz_get_rnd_zone_for_reclaim() selects random zones of the zoned device
+as well, so a random zone is then copied into another random zone. That
+frees nothing: the next pass picks the next random zone and copies it
+again, for as long as the target stays idle.
 
-  - dmz_do_reclaim() fails with -ENOSPC because no free zone is
-    available to copy the data into, for example on a target without
-    cache zones that has no free sequential zone left. The next patch
-    also makes this the expected result when an idle target with cache
-    zones has random zones but no free sequential zone.
-  - dmz_do_reclaim() finds no zone it can lock for reclaim and returns
-    -EBUSY. Since commit 90a9b8693f1b ("dm zoned: reclaim random zones
-    when idle"), dmz_should_reclaim() returns true on an idle target
-    whenever the total number of random (and cache) zones is non-zero,
-    whether or not any of them holds data. Each pass then also runs
-    dmz_check_dev(), which checks every device for media events (a TEST
-    UNIT READY on SCSI disks).
+Seen on a two-device target (256 GiB regular cache device plus a 27 TB
+host-managed drive) used as an md RAID5 member: after a full rebuild
+every chunk was mapped and no sequential zone was free, and the idle
+drive kept reading and writing while the free zone counters
+in "dmsetup status" did not change.
 
-The -EBUSY loop lasts as long as the target stays idle; it ends when a
-pass finishes while the target is busy and has enough free zones. On
-three 27 TB host-managed SATA drives used as md RAID5 members (7.2.10
-with the module built out of tree, all random zones free, target idle
-for 300 seconds, kprobes attached, two other drives on the controller
-being zero-filled), each member's SCSI device counted about 108,000
-requests per second with the stock module and the system used about
-915 s of CPU time, against about 46 s with this series. libata completes
-TEST UNIT READY in software, so these counters do not measure commands
-sent to the drives; the cost is CPU time.
+Only switch to a random destination zone when the zone being reclaimed
+is a cache zone: moving it to the zoned device still frees cache space.
 
-When a pass fails with -ENOSPC or -EBUSY, retrying at once is unlikely
-to make progress: re-arm the idle poll instead, so that reclaim is
-retried after DMZ_IDLE_PERIOD unless a zone allocation or a "reclaim"
-message queues it earlier. On a busy target, zone allocations can
-restart reclaim immediately when free space is low enough to require
-reclaim. Re-arming also keeps the poll running after a complete idle
-drain. The poll can still stop after a pass that ends while reclaim is
-not needed; that is unchanged.
+This depends on "dm zoned: back off when reclaim cannot make progress":
+without it, dmz_reclaim_work() would retry the resulting -ENOSPC at
+once, and run dmz_check_dev(), for as long as the target stays idle.
 
-Skip the device check for these two results: they normally mean that
-there is no zone to copy into or no zone to reclaim, not that a device
-failed, and the I/O paths check the devices themselves. Use
-queue_delayed_work() so that work an allocation has already queued is
-not postponed.
+Tested on 7.4-rc1 together with the previous patch, on a two-device
+target (a 512 MiB RAM-backed regular cache device plus a 1 GiB
+scsi_debug host-managed drive) filled until no sequential zone was
+free, then idle for 60 seconds: the stock module made 877
+random-to-random copies; with this series it made none, and each pass
+failed with -ENOSPC once per DMZ_IDLE_PERIOD without a device check.
 
-A pass that fails with an I/O error, for example on an unreadable block
-of a device that stays online, is still retried at once while the
-target is idle; this patch does not change that.
-
-Tested on 7.4-rc1 with this patch and the next one, on three emulated
-host-managed drives (scsi_debug, 1 GiB, 32 MiB zones) each under
-dm-zoned as md RAID5 members, all random zones free and the target idle
-for 300 seconds. With the stock module each member's SCSI device counted
-about 70.2 million requests and the reclaim workers used 726 s of CPU.
-With this series: 75 requests per member, 30 passes per worker (one per
-DMZ_IDLE_PERIOD) and 0.08 s of CPU. Data written during the tests read
-back with matching checksums, and no kernel warnings were logged.
-
-Fixes: 3b1a94c88b79 ("dm zoned: drive-managed zoned block device target")
-Fixes: 90a9b8693f1b ("dm zoned: reclaim random zones when idle")
+Fixes: c5c788595292 ("dm zoned: start reclaim with sequential zones")
 Cc: stable@vger.kernel.org
-Signed-off-by: Kyrylo Biryuk <illofspeed@gmail.com>
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Signed-off-by: Kyrylo Biryuk <illofspeed@gmail.com>
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-zoned-reclaim.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/md/dm-zoned-reclaim.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 --- a/drivers/md/dm-zoned-reclaim.c
 +++ b/drivers/md/dm-zoned-reclaim.c
-@@ -539,6 +539,16 @@ static void dmz_reclaim_work(struct work
- 		dmz_nr_rnd_zones(zmd, zrc->dev_idx));
- 
- 	ret = dmz_do_reclaim(zrc);
-+	if (ret == -ENOSPC || ret == -EBUSY) {
-+		/*
-+		 * No zone to copy into (-ENOSPC) or no zone to reclaim
-+		 * (-EBUSY): retrying at once cannot make progress and would
-+		 * spin. Poll again after the idle period instead, without
-+		 * postponing work that an allocation has already queued.
-+		 */
-+		queue_delayed_work(zrc->wq, &zrc->work, DMZ_IDLE_PERIOD);
-+		return;
-+	}
- 	if (ret && ret != -EINTR) {
- 		if (!dmz_check_dev(zmd))
- 			return;
+@@ -290,7 +290,13 @@ static int dmz_reclaim_rnd_data(struct d
+ again:
+ 	szone = dmz_alloc_zone(zmd, zrc->dev_idx,
+ 			       alloc_flags | DMZ_ALLOC_RECLAIM);
+-	if (!szone && alloc_flags == DMZ_ALLOC_SEQ && dmz_nr_cache_zones(zmd)) {
++	/*
++	 * If no free sequential zone is available, a cache zone can still be
++	 * moved into a free random zone of the zoned device, which frees cache
++	 * space. Do not do this for a random zone: moving it into another
++	 * random zone frees nothing and, on an idle target, repeats forever.
++	 */
++	if (!szone && alloc_flags == DMZ_ALLOC_SEQ && dmz_is_cache(dzone)) {
+ 		alloc_flags = DMZ_ALLOC_RND;
+ 		goto again;
+ 	}
 
 
