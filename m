@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388869;
-	b=ps6DOz8x4nSCU8+MwNmW6FEyxfImfDL8UoGh1y7pkGBRuP8DHQQ9chf/ynUzUUV2gpgB
-	 sMDdXiTymxz2BKDiq3CFg8DKMvQNaKtm2AilltT9vjAJpZgcdkiWKgbT36Mpdjb284F9u
-	 MQGWX8PaUexR1zA+FNHl/UPDdpztyh+X7hkFrPzBkQbe0IfnTeJoY6yukuuKZ4PbF/n7C
-	 YjmnPutZIvCMszr9NqP6/ej+gW5VUj+eQ80+aALEu7FSStPgQYWOJrs5FMs3Xea0LATzr
-	 OU39AjYr5XyiiKJaVZ7e/Z0fipbdNuJ/qGcjDJ/K5d61IDQr6QU8mBSBPKr/CVg6+ZQ==
+	t=1796388875;
+	b=Q97kuU3BBlE4+7rrY3NtOP/ISIu32vhzKk6tIJQumGXkjIgIy1DMx976YFQayTRzm3ac
+	 nWelms1mRRhY+KknleuOSMgoSJL710sVyXQnlXx5C6zegUw5V/svpUH74JrQc4hjopo32
+	 1WMX7TABbXpBvtkfu+/gITbREeZQdul+VhntSSJ9l8x7mqBKcBNIOIaJN138zUacvATD8
+	 0QJxqBGPpWTIAGMGrLAxQClr/En9jnOESRuGloaf1aDS1FC7HVbhmFwO+wg24BN8Bb+4H
+	 FtrsJhKaWx6ztlJpC3nx++Zqz/3jRWAgrgmIHYznoBVfM562AckDn4Cop/oBuOyeiVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388875;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bWR8HuwXIVeiTJPQCWM2gYdXqJ60S7YcGbB1vv1O4bs=;
-	b=Tax6b1OEXH0kjLyXr9kSgevqKrMU9xvUtDd7MYWIyu37ndkcD+xZrIUclBKfx00Ymq5L
-	 lNuntDrSDIyMzrEVbftUxYEGu1f3fWYmnlqNyioCNXb0JhyC8r+1C1gcZsVQb76QLL/yy
-	 hvSlAiSi0F5Ni8fYmGpgrpuIp65BvVWAV3BtC/OkMqZ/6YB8PdAA+ZhApQW+a8DSdf0n8
-	 OQInr9Pv+icFqO7u7QxNO6TS5KrmQSX2sTY59/OKouB00YCbghkplxt+Wiac+zqBRrCsW
-	 YytHF2P7r+9qD8guVHK3KJLdEGDsgJD12V8Vq929nnircAZmjUTqx9eD/eIR+eIymGg==
+	bh=QrjqIgxZmpTAkUCSfc8PHhe6DSxC6Rp4qAYz4lhaU/k=;
+	b=rwuws8ieotalE5/Piz1prCfk7q1lpiTBSnmJei1IWpCMGUvzCnjvVY6y/VCL3dLNy66T
+	 GwDKqDpGBgl6PyXXxOvQrWd1UDnJsLyFAOYOZKV0BOwurLH4nVmHwiB/BBYfmjlubNZxl
+	 ghmhFfOSD7kt5JRHXoWcJk4yWQtFaJZTtG46C7sAxU2fa9VXdtARqeKVvmfbcRPfvjXyC
+	 5/UsIUNimN8q8DyRHgb7UQCGx/DcuHDHb3ezmC7PY25MvZq5exWp+l4ZfOVOHbSw+Tkjo
+	 znu+ODgkQXgHKYaBzHrctbYJjgVM8AFqAID8nhpdlTVtUHPOOF7rwS5zrMlbWsyEv4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WFUe2SOp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GgyKO5md;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C3F606A330;
-	Fri,  4 Dec 2026 12:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BE8606A32D;
+	Fri,  4 Dec 2026 12:54:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WFUe2SOp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B18621F00935;
-	Fri,  4 Dec 2026 12:54:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GgyKO5md
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DBB71F0092C;
+	Fri,  4 Dec 2026 12:54:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388869;
-	bh=bWR8HuwXIVeiTJPQCWM2gYdXqJ60S7YcGbB1vv1O4bs=;
+	s=korg; t=1796388875;
+	bh=QrjqIgxZmpTAkUCSfc8PHhe6DSxC6Rp4qAYz4lhaU/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WFUe2SOpKAUrURHEjbrd/icmvNAl3C/JeafKvhNie33Y/oamOecn7D3zJsiJKhmkK
-	 wDLNbrx89Z8rvHQjZQh8fJH9t4aq5BqCbYUnREKrWxZiBU5PZbZs/dweRMJKLJgciU
-	 2vwxvw9Pmmy07aKIQxXdN39txM3T9ak/baGTNJhY=
+	b=GgyKO5mdK/bQz7TDMMoYRfEAHz2sA7aD7MQuV3JJLi6NYU3A8q/2fIuzPf6lqQUQW
+	 LA33kbyOCsEQiHY0G63s1uVzN+i5ZMIsmEWxQ8C+cgRk0xiNC6PQrm4FnFYhtdJD30
+	 PheC82bhazBmka3HkkW+km5xKovNaCNKJyiUiHXY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Gu <ustc.gu@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Olivier Louvignes <olivier@mgcrea.io>,
-	"H. Nikolaus Schaller" <hns@goldelico.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	John Ogness <john.ogness@linutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0782/1059] phy: ingenic: fix unbalanced regulator disable in exit
-Date: Fri,  4 Dec 2026 19:05:13 +0900
-Message-ID: <20261204100704.276830407@linuxfoundation.org>
+Subject: [PATCH 6.1 0757/1059] serial: rda: Use port lock wrappers
+Date: Fri,  4 Dec 2026 19:04:48 +0900
+Message-ID: <20261204100703.617355198@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,41 +68,184 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Felix Gu <ustc.gu@gmail.com>
+From: Thomas Gleixner <tglx@linutronix.de>
 
-[ Upstream commit 71c1be5cc4e083852c8437bd6afcb99ee3050e8e ]
+[ Upstream commit 7c572c17ca898870822bf7d3a6c32f357527f132 ]
 
-exit() and power_off() both disable vcc_supply, so the regulator
-gets disabled twice for every power cycle, causing an unbalanced
-disable WARN.
+When a serial port is used for kernel console output, then all
+modifications to the UART registers which are done from other contexts,
+e.g. getty, termios, are interference points for the kernel console.
 
-Drop the regulator_disable() call from the exit callback and leave
-the regulator to the power_on/power_off pair.
+So far this has been ignored and the printk output is based on the
+principle of hope. The rework of the console infrastructure which aims to
+support threaded and atomic consoles, requires to mark sections which
+modify the UART registers as unsafe. This allows the atomic write function
+to make informed decisions and eventually to restore operational state. It
+also allows to prevent the regular UART code from modifying UART registers
+while printk output is in progress.
 
-Fixes: 31de313dfdcf ("PHY: Ingenic: Add USB PHY driver using generic PHY framework.")
-Signed-off-by: Felix Gu <ustc.gu@gmail.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
-Tested-by: Olivier Louvignes <olivier@mgcrea.io>
-Reviewed-By: H. Nikolaus Schaller <hns@goldelico.com>
-Link: https://patch.msgid.link/20260906-ingenic-v1-1-2311f3df8ddc@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+All modifications of UART registers are guarded by the UART port lock,
+which provides an obvious synchronization point with the console
+infrastructure.
+
+To avoid adding this functionality to all UART drivers, wrap the
+spin_[un]lock*() invocations for uart_port::lock into helper functions
+which just contain the spin_[un]lock*() invocations for now. In a
+subsequent step these helpers will gain the console synchronization
+mechanisms.
+
+Converted with coccinelle. No functional change.
+
+Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: John Ogness <john.ogness@linutronix.de>
+Link: https://lore.kernel.org/r/20230914183831.587273-51-john.ogness@linutronix.de
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: 859f7c56709b ("serial: rda: free the interrupt on shutdown")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/ingenic/phy-ingenic-usb.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/tty/serial/rda-uart.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/phy/ingenic/phy-ingenic-usb.c b/drivers/phy/ingenic/phy-ingenic-usb.c
-index 28c28d8164849..7b7588f0e0d41 100644
---- a/drivers/phy/ingenic/phy-ingenic-usb.c
-+++ b/drivers/phy/ingenic/phy-ingenic-usb.c
-@@ -123,7 +123,6 @@ static int ingenic_usb_phy_exit(struct phy *phy)
- 	struct ingenic_usb_phy *priv = phy_get_drvdata(phy);
+diff --git a/drivers/tty/serial/rda-uart.c b/drivers/tty/serial/rda-uart.c
+index 0e387e2144fa2..9deb1c11f743a 100644
+--- a/drivers/tty/serial/rda-uart.c
++++ b/drivers/tty/serial/rda-uart.c
+@@ -139,12 +139,12 @@ static unsigned int rda_uart_tx_empty(struct uart_port *port)
+ 	unsigned int ret;
+ 	u32 val;
  
- 	clk_disable_unprepare(priv->clk);
--	regulator_disable(priv->vcc_supply);
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	val = rda_uart_read(port, RDA_UART_STATUS);
+ 	ret = (val & RDA_UART_TX_FIFO_MASK) ? TIOCSER_TEMT : 0;
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ 
+ 	return ret;
+ }
+@@ -246,7 +246,7 @@ static void rda_uart_set_termios(struct uart_port *port,
+ 	unsigned int baud;
+ 	u32 irq_mask;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	baud = uart_get_baud_rate(port, termios, old, 9600, port->uartclk / 4);
+ 	rda_uart_change_baudrate(rda_port, baud);
+@@ -325,7 +325,7 @@ static void rda_uart_set_termios(struct uart_port *port,
+ 	/* update the per-port timeout */
+ 	uart_update_timeout(port, termios->c_cflag, baud);
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ }
+ 
+ static void rda_uart_send_chars(struct uart_port *port)
+@@ -409,7 +409,7 @@ static irqreturn_t rda_interrupt(int irq, void *dev_id)
+ 	unsigned long flags;
+ 	u32 val, irq_mask;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	/* Clear IRQ cause */
+ 	val = rda_uart_read(port, RDA_UART_IRQ_CAUSE);
+@@ -426,7 +426,7 @@ static irqreturn_t rda_interrupt(int irq, void *dev_id)
+ 		rda_uart_send_chars(port);
+ 	}
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -437,16 +437,16 @@ static int rda_uart_startup(struct uart_port *port)
+ 	int ret;
+ 	u32 val;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 	rda_uart_write(port, 0, RDA_UART_IRQ_MASK);
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ 
+ 	ret = request_irq(port->irq, rda_interrupt, IRQF_NO_SUSPEND,
+ 			  "rda-uart", port);
+ 	if (ret)
+ 		return ret;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	val = rda_uart_read(port, RDA_UART_CTRL);
+ 	val |= RDA_UART_ENABLE;
+@@ -457,7 +457,7 @@ static int rda_uart_startup(struct uart_port *port)
+ 	val |= (RDA_UART_RX_DATA_AVAILABLE | RDA_UART_RX_TIMEOUT);
+ 	rda_uart_write(port, val, RDA_UART_IRQ_MASK);
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
  
  	return 0;
+ }
+@@ -467,7 +467,7 @@ static void rda_uart_shutdown(struct uart_port *port)
+ 	unsigned long flags;
+ 	u32 val;
+ 
+-	spin_lock_irqsave(&port->lock, flags);
++	uart_port_lock_irqsave(port, &flags);
+ 
+ 	rda_uart_stop_tx(port);
+ 	rda_uart_stop_rx(port);
+@@ -476,7 +476,7 @@ static void rda_uart_shutdown(struct uart_port *port)
+ 	val &= ~RDA_UART_ENABLE;
+ 	rda_uart_write(port, val, RDA_UART_CTRL);
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	uart_port_unlock_irqrestore(port, flags);
+ }
+ 
+ static const char *rda_uart_type(struct uart_port *port)
+@@ -516,7 +516,7 @@ static void rda_uart_config_port(struct uart_port *port, int flags)
+ 		rda_uart_request_port(port);
+ 	}
+ 
+-	spin_lock_irqsave(&port->lock, irq_flags);
++	uart_port_lock_irqsave(port, &irq_flags);
+ 
+ 	/* Clear mask, so no surprise interrupts. */
+ 	rda_uart_write(port, 0, RDA_UART_IRQ_MASK);
+@@ -524,7 +524,7 @@ static void rda_uart_config_port(struct uart_port *port, int flags)
+ 	/* Clear status register */
+ 	rda_uart_write(port, 0, RDA_UART_STATUS);
+ 
+-	spin_unlock_irqrestore(&port->lock, irq_flags);
++	uart_port_unlock_irqrestore(port, irq_flags);
+ }
+ 
+ static void rda_uart_release_port(struct uart_port *port)
+@@ -598,9 +598,9 @@ static void rda_uart_port_write(struct uart_port *port, const char *s,
+ 	if (port->sysrq) {
+ 		locked = 0;
+ 	} else if (oops_in_progress) {
+-		locked = spin_trylock(&port->lock);
++		locked = uart_port_trylock(port);
+ 	} else {
+-		spin_lock(&port->lock);
++		uart_port_lock(port);
+ 		locked = 1;
+ 	}
+ 
+@@ -616,7 +616,7 @@ static void rda_uart_port_write(struct uart_port *port, const char *s,
+ 	rda_uart_write(port, old_irq_mask, RDA_UART_IRQ_MASK);
+ 
+ 	if (locked)
+-		spin_unlock(&port->lock);
++		uart_port_unlock(port);
+ 
+ 	local_irq_restore(flags);
  }
 -- 
 2.53.0
