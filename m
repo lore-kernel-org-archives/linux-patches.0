@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388457;
-	b=xjPW/uKuY6JbA5ZEWYp79MEybHrJ9QefnINhNs2jiIgg/zTRxoIAee856SH8qyTDv1AP
-	 p4/hrLpcPn1LMx99sSLMvFnoHz8GHXjMJ4NXPWZO3K08GioKrsTvC942kV9QzygxPGBLV
-	 h75sgoS50ZAmLnVkauU6YaPPjaOJMjDl5va+Mqjpm5OaJL+GtSM05Y/7xJWODrLQaMnUj
-	 WXAEc27PuscnyHyIBIm/EWkOMcFomTKfh4sp9XOudQMglRIkT463/J5TDzyDUhaUiYTA7
-	 ALZ9H2pHZH7R3z/F1fuqZhPcke70dYOLh4lHWufMHgzYAjrja4Ou9UdxcmrNpjMG6+g==
+	t=1796388459;
+	b=DlSmxaMQcQKGZ99OsXuOXXMNXMAeBih8msI7hx+/Yt/zPUxbJVKka+WGzDG6T1EqFcvG
+	 /ycVHexNFoU9zUAvLR1h9NkFPnZ890Cal36O8SIlsDW4n8vQnAM3w6uJqkhtpwOidUK09
+	 +8gisWbU/3aZaQFOveWo+2KQhDwbkqeGyn2ZAWvj9c/dgZ+hnHkSOSkpb9qKL0C+PBeAU
+	 oE0rwKJGbL6EPB+pVGhl3QECDQu7vqi4k6WpXXSL8oOfILGyj47oqcWDZPs/S3c4bDkV5
+	 IFd9dIbB1bqCKHTvrup3ul2Aa2UvDR7rbbSglEG0TkVufVT+G9Q1MDVyYrRcF6DINAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k3lEw33P0R5FyDdXJGqph770AY9YoatUfK/YpNeNSNM=;
-	b=03CY7eDmbxhIwVTglMN8phq5Z2JMO0gdyc+UMeRi57uVPXaFfVJZFCdm7idgvoLo0wfX
-	 Ams7lJNADzomFwz+dJAm4HjXhj+sqUd1ZWHBaBryz/jZd3NIo7yTiADhZREx86VIQRF5W
-	 9l4BFtEHr4CNwlzmRx/2NlS8zEkpzrIHUWrixXyA5ga8NV5UpCNoYVQKFCLryxmXC2Ttj
-	 qk+8EQi9gr5EBaoRoYRKj42v3nW0AChAWR3Esgg1G5mEb6N5mgW57nE6JVjdRaYbrx62V
-	 DXo2POFsL34YfZeYwNB2Ugn5nugNyMeKuVfzwWr2SJ79BlKJ35jHOXDUaxBC17yIeEw==
+	bh=AG0lAruKE1KWxNMC+khPD+hPXOCFYg8sw92Qx3/3sbs=;
+	b=SElckN4pXen+t+epPQihsOW/ocjE/mrWFiBe1JKh0SF1VEn+Ss4aQVgq+Jx7+LFLqz1v
+	 f2WcbgdTGR05fWhMNHl3b+8W9KmkxDKQDksdkJ/nz0yGWhmtWLV4Qs1q2qBr76xjLKDGe
+	 w6h+oShtJ60gsnKeaR3cm5zP63nvPMXGJBgQZEYVeyJ0mSwNPC9y6S3NM3ihYrv0era1y
+	 qUlAMprk7drUwzxsjx6bfK7g9ozR7d/1p6t23vYq+jTYxQnFsdC8fmn7pjGwZUawFwJuI
+	 YRdRp0/Nhg8D2B7SGSAw5Pq00FCBFPEYJt3hbN8ex/PMEPyrOpWiFMuPzCuufKk+4oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dw3q3m0x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qfDKfH2d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F034A606A32D;
-	Fri,  4 Dec 2026 12:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B3F606A32F;
+	Fri,  4 Dec 2026 12:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dw3q3m0x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C8241F000CE;
-	Fri,  4 Dec 2026 12:47:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qfDKfH2d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3DA21F000C2;
+	Fri,  4 Dec 2026 12:47:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388456;
-	bh=k3lEw33P0R5FyDdXJGqph770AY9YoatUfK/YpNeNSNM=;
+	s=korg; t=1796388459;
+	bh=AG0lAruKE1KWxNMC+khPD+hPXOCFYg8sw92Qx3/3sbs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dw3q3m0xk9zWEP0YH7FRCYT0QKAkZCpk/wKHvZbdQL9frgnbtYVUEAwpN4MF+deof
-	 vZANZf2JiB7Hh/ROaiQ/8Wt7RzzGSQpwUStJ/QhpSeNqrY2fyAtH1IaDTXhPPDpEnA
-	 6EU7cTwlGy9pth/wBu28ViqskhqYGDaJeIT1WMJk=
+	b=qfDKfH2dc7BnVLIMXT91WkhxkQk0g65uZR3C7O/VD38BOF2f6c1i+AD35t2hY56d9
+	 TQ9rBD91903y2i81P4Op548rLk+1sEqnbDolY6FrUaytmZaVIFGP8edkKixsmqGDdP
+	 COFMIpt2DFrV9Wz2mFpZYtJEGzssd2Ca++zezi9I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+763813d65c7e18c1b6d5@syzkaller.appspotmail.com,
 	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.1 0619/1059] USB: serial: io_edgeport: fix NULL-deref on early status
-Date: Fri,  4 Dec 2026 19:02:30 +0900
-Message-ID: <20261204100700.142545754@linuxfoundation.org>
+Subject: [PATCH 6.1 0620/1059] USB: serial: io_edgeport: fix potential close() use-after-free
+Date: Fri,  4 Dec 2026 19:02:31 +0900
+Message-ID: <20261204100700.167832331@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,54 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Johan Hovold <johan@kernel.org>
 
-commit ae22e9b6412e5dc99e1cf8bd13c6176d44c7d42e upstream.
+commit 839ff5fa30995c40cd5fba15fd976ad63416738a upstream.
 
-The driver submits the interrupt-in URB during probe or on first port
-open, which on completion may submit the bulk-in URB before all ports
-have been opened and their waitqueues have been initialised.
+Add the missing open check on write() and locking when updating the port
+status during close() to prevent a racing interrupt completion handler
+from trying to submit more data for the port while its write URB and
+FIFO are being deallocated.
 
-If a (malicious) device sends a status message for a port that has not
-yet been opened this may lead to a NULL-pointer dereference in the
-bulk-in completion handler when attempting to wakeup blocked tasks.
-
-Move waitqueue initialisation from open() to port_probe() to address
-this.
+This issue was flagged by Sashiko when reviewing a related fix.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: syzbot+763813d65c7e18c1b6d5@syzkaller.appspotmail.com
-Link: https://lore.kernel.org/6a8818d8.ae6ddae5.3da009.0031.GAE@google.com
 Cc: stable@vger.kernel.org
+Link: https://sashiko.dev/#/patchset/20260714101316.823942-1-shpark061104%40gmail.com?part=1
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/serial/io_edgeport.c |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/usb/serial/io_edgeport.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 --- a/drivers/usb/serial/io_edgeport.c
 +++ b/drivers/usb/serial/io_edgeport.c
-@@ -877,11 +877,6 @@ static int edge_open(struct tty_struct *
- 		}
- 	}
+@@ -1085,7 +1085,9 @@ static void edge_close(struct usb_serial
  
--	/* initialize our wait queues */
--	init_waitqueue_head(&edge_port->wait_open);
--	init_waitqueue_head(&edge_port->wait_chase);
--	init_waitqueue_head(&edge_port->wait_command);
--
- 	/* initialize our port settings */
- 	edge_port->txCredits = 0;	/* Can't send any data yet */
- 	/* Must always set this bit to enable ints! */
-@@ -2965,6 +2960,11 @@ static int edge_port_probe(struct usb_se
- 		return -ENOMEM;
+ 	/* port->close = true; */
+ 	edge_port->closePending = false;
++	spin_lock_irq(&edge_port->ep_lock);
+ 	edge_port->open = false;
++	spin_unlock_irq(&edge_port->ep_lock);
+ 	edge_port->openPending = false;
  
- 	spin_lock_init(&edge_port->ep_lock);
+ 	usb_kill_urb(edge_port->write_urb);
+@@ -1127,6 +1129,12 @@ static int edge_write(struct tty_struct
+ 
+ 	spin_lock_irqsave(&edge_port->ep_lock, flags);
+ 
++	/* avoid accessing freed fifo if tty_wakeup() races with close() */
++	if (!edge_port->open) {
++		spin_unlock_irqrestore(&edge_port->ep_lock, flags);
++		return 0;
++	}
 +
-+	init_waitqueue_head(&edge_port->wait_open);
-+	init_waitqueue_head(&edge_port->wait_chase);
-+	init_waitqueue_head(&edge_port->wait_command);
-+
- 	edge_port->port = port;
- 
- 	usb_set_serial_port_data(port, edge_port);
+ 	/* calculate number of bytes to put in fifo */
+ 	copySize = min((unsigned int)count,
+ 				(edge_port->txCredits - fifo->count));
 
 
