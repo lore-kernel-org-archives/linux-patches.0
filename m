@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387719;
-	b=bzYJukxNGP9vZ7abDPDPYxlaHXCtz2pxn1UWITFguW/thyRbwKzl4Q1beP65EPw2IvKn
-	 tTGnhVZZ+efhBFIc2c/e1kqK3Wtd1d+tK0+CMVip7RIe8b9VmCaHn9e4LPyEsBeVYvpoH
-	 udHsZYNpndKLa0ZqkuFcAttRPea8rPEnvzjAZATvWT/CGKM4fN/BS0471AqpL8Sq9NuFa
-	 X0oJEo1ULMX3z4I2b3j/IuThNd9Mxch4FlAsgAobUp/2tr3FaUEyUgCCqG0PAbOyzfy+Y
-	 IOYvn3mg8sFRdwcyOF3E53bNspwXmwEDaTOpnCRE0LLOhldZIQs7s9zbsjNC2OxuVrw==
+	t=1796387721;
+	b=g/yYhbS4w0ERpOEand93mNQdk1udTIF7cqe5fSgSqUTbLvqLvP2E4lg9MxcT93Ty8Jj0
+	 YCbhWyB7/25zo9N92QFPRvHk/h11dSxlKy58CTT7DjGpJHxlvCR/JsM9vw6PY7p6MiIDQ
+	 uN0mlRw1DjwihSBMjBeme1azQ+WJp9wiz7VmElrX+Rz+xK+ProMKi6bowwq38RVoWi2mG
+	 fdOievhA5pt9OMPOqPlUl176eYFBOiLIFCypxVrjTv/3Pg5VCswVYyYR7IdQODqZokVFL
+	 iR8tPRxcCJ6spnVK8qv4MTP6uhpP6yyI6ImYYwOrJJdRu+EFFJ+jVUe8241/+1MZ6hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387721;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OvL4myeoSU1PSEGnEtY7kD8G6nAvErVC/eAa609w8j4=;
-	b=WXbenlgpnEm+GY7blm0CcjMM9Hczm8bHZdLJWLN6/gjUN7/Hae/gjh9NXlouL1zv0PgL
-	 VXButfiVDK1FMxY1HIerCRO2KCA8CO7ZgwYjOGuHhvXvacjbA830XE5wCzIzVT0YE9EQ1
-	 SaQ9pT3drni3/AW9VLRPoOmUnK2r0VMsiX+r/cqkoqOkQ7LJ0Y3IvkInrIsWGvFqIh2sd
-	 LCJ3Ay0SzcosxGXopxGT1ilwNaLeeMwUfESieaxqmHlEEvtGmaBNeBnxmpL6nzcx0+mDl
-	 kYFjaWF+BWmFET0H667kgDXY7a3+zZHp3H48mSf+8wmSzp20HkAMqMKCfo030OwWxBA==
+	bh=ILei9wEDpAP2Jk1/BX3UXshpBtqHjSyYnVd4C8ifz7U=;
+	b=Z+nFWjkJk3CGyK2E5qRWe02P13b2rTMgso7U6TV2KE1jvPNxcL4LU2C/zbR4RGCZirRy
+	 rr1OftxUaFBtaq1d0rf/cRbwxQyGCQ0xQx/RP0QbVPQepYCqLRm4MuzpUsXwPZJ+Vs+Wn
+	 CGIrJg7I0QGXW3P4biY1iyfhozcNELyqA0kGqF3vW8QDbJk7UO4qiNzCXXa4iuf/hh4Tu
+	 8WDF0rr0z7do9NSZGIboeWwMl3nR2p+rgx0kQcRw589m9yvaERW456KT9p70Vz6wj46lN
+	 nT1dDUfP2nfeL55/Qn5KFWMvaiTx7RmntyGqvRszMlCRti7CLx/uCBag5bDGlG5KomQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWFwL8ij;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v37vYHIu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E24E606A322;
-	Fri,  4 Dec 2026 12:35:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863F2606A332;
+	Fri,  4 Dec 2026 12:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWFwL8ij
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9701F000C2;
-	Fri,  4 Dec 2026 12:35:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v37vYHIu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99431F00934;
+	Fri,  4 Dec 2026 12:35:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387719;
-	bh=OvL4myeoSU1PSEGnEtY7kD8G6nAvErVC/eAa609w8j4=;
+	s=korg; t=1796387721;
+	bh=ILei9wEDpAP2Jk1/BX3UXshpBtqHjSyYnVd4C8ifz7U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fWFwL8ijKO3Gh6YUyw5UWCnSi2uUi6Dp7LXN2VocD6gOdykDhPwRRPJF7HE3EAGBv
-	 euRrrfvmjyX+D86UANb57Gj6MeHCIOJeBi1AzkAJow2DQtSCEmmS35+xnq7WsJMRoQ
-	 MnedUqecosQjpCT6jbIQVEap/5VB/NSgfpaM9GOc=
+	b=v37vYHIuyKSKsABpDvb0WDE3qwKGaoUOzDuX7/aQ+YuZ30K4vwriE6VRuCA19G3sG
+	 GDvrdh3iI/d6ZjKZKEylSWabYOn6to9bbehFxKaLqcV9afWkbPWbeONpBfxBy1W2G5
+	 /WIzYvi27PgFKSI24b7YqYHkA9dcmjg2ugMOMdIQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Morgun <d.morgun@ispras.ru>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>,
+	David Ahern <dsahern@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0360/1059] fs/ntfs3: check return values in indx_delete_entry()
-Date: Fri,  4 Dec 2026 18:58:11 +0900
-Message-ID: <20261204100653.594050483@linuxfoundation.org>
+Subject: [PATCH 6.1 0322/1059] seg6: factor out End lookup nexthop processing to a dedicated function
+Date: Fri,  4 Dec 2026 18:57:33 +0900
+Message-ID: <20261204100652.609659205@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,60 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Morgun <d.morgun@ispras.ru>
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
 
-[ Upstream commit 131f7d7abf0f10edc6ea6b032f8a3908bdb13ce8 ]
+[ Upstream commit 525c65ff5696f7ccd8335edde1d9964420707910 ]
 
-When the index tree collapses down to an empty root,
-indx_delete_entry() calls attr_set_size() and ni_remove_attr() for
-both ATTR_ALLOC and ATTR_BITMAP, but their return values are
-overwritten by the following call without being checked.
+The End nexthop lookup/input operations are moved into a new helper
+function named input_action_end_finish(). This avoids duplicating the
+code needed to compute the nexthop in the different flavors of the End
+behavior.
 
-In most other call sites of these functions the return value is
-checked, so add the same checks here in case an error at this point
-is meaningful.
-
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
-Signed-off-by: Dmitry Morgun <d.morgun@ispras.ru>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-[ sashal: Added four error checks after the attr_set_size/ni_remove_attr calls in the index collapse path, passing an extra NULL argument to attr_set_size() for the older signature and omitting the missing i_size_write context. ]
+Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Stable-dep-of: f9cb4d296d81 ("seg6: fix HMAC validation when an extension header precedes the SRH")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ntfs3/index.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/ipv6/seg6_local.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
-index 05e4c2fee712d..18620b37e69e4 100644
---- a/fs/ntfs3/index.c
-+++ b/fs/ntfs3/index.c
-@@ -2684,15 +2684,25 @@ int indx_delete_entry(struct ntfs_index *indx, struct ntfs_inode *ni,
+diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+index d138ae182d0c2..5b1418f7c062c 100644
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -381,6 +381,14 @@ static void seg6_next_csid_advance_arg(struct in6_addr *addr,
+ 	memset(&addr->s6_addr[16 - fnc_octects], 0x00, fnc_octects);
+ }
  
- 		err = attr_set_size(ni, ATTR_ALLOC, in->name, in->name_len,
- 				    &indx->alloc_run, 0, NULL, false, NULL);
-+		if (err)
-+			goto out;
++static int input_action_end_finish(struct sk_buff *skb,
++				   struct seg6_local_lwt *slwt)
++{
++	seg6_lookup_nexthop(skb, NULL, 0);
 +
- 		err = ni_remove_attr(ni, ATTR_ALLOC, in->name, in->name_len,
- 				     false, NULL);
- 		run_close(&indx->alloc_run);
-+		if (err)
-+			goto out;
- 
- 		err = attr_set_size(ni, ATTR_BITMAP, in->name, in->name_len,
- 				    &indx->bitmap_run, 0, NULL, false, NULL);
-+		if (err)
-+			goto out;
++	return dst_input(skb);
++}
 +
- 		err = ni_remove_attr(ni, ATTR_BITMAP, in->name, in->name_len,
- 				     false, NULL);
- 		run_close(&indx->bitmap_run);
-+		if (err)
-+			goto out;
+ static int input_action_end_core(struct sk_buff *skb,
+ 				 struct seg6_local_lwt *slwt)
+ {
+@@ -392,9 +400,7 @@ static int input_action_end_core(struct sk_buff *skb,
  
- 		root = indx_get_root(indx, ni, &attr, &mi);
- 		if (!root) {
+ 	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
+ 
+-	seg6_lookup_nexthop(skb, NULL, 0);
+-
+-	return dst_input(skb);
++	return input_action_end_finish(skb, slwt);
+ 
+ drop:
+ 	kfree_skb(skb);
+@@ -412,9 +418,7 @@ static int end_next_csid_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 	/* update DA */
+ 	seg6_next_csid_advance_arg(daddr, finfo);
+ 
+-	seg6_lookup_nexthop(skb, NULL, 0);
+-
+-	return dst_input(skb);
++	return input_action_end_finish(skb, slwt);
+ }
+ 
+ static bool seg6_next_csid_enabled(__u32 fops)
 -- 
 2.53.0
 
