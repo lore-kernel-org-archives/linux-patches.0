@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386034;
-	b=bhwIqKdig9h54JnK6XHXhMbELYbGrK17jNMNc7LSp3vLZG0uw4fm5DjYZgrkaZHTw6Ap
-	 a/UvzOjhAnGQ1WRzwFCW1uNvGFBWyh8LKnq6rMMBTWQuFCKadKrLVIBqDX9ie8fxt3EO7
-	 qYzEXoa2gvYh/vtcPyZLjqa17EM/4k+P7gMP3M5IvucltLjijEqtP7WXIAJV5teuTIp1E
-	 /SYdznuFEHWAAB+/G6J+gFV1i+1kgxqJTS0aX2FbJvThlvM2Nw1bJ+7EtXDlhpM7w3/zp
-	 Bk1aIeCfJwcAu59uEtJax3SBE8IrVGXvsZJNKGLbASVYp/kzzE41f18dSTiXzF7jP2Q==
+	t=1796386037;
+	b=Nyysp81hUuL+s9aJ280oXZajk7p2rm/jKpK9xUxtJ6QzrSrYMGSN278vkvsM8cBr9C4i
+	 GgNg92WcbHSxJwoUAJ91/tdpGeuNIy0pitOn2VKt+WqTYeuzjEJBr0VvdS2hci+7tT/CL
+	 iXUsitqHuRvxuQl1+Y/pF0f4zgMPR5WDrB2sQgA44aSD1CRQUL4CRGJrAYkFli1sLxaN7
+	 bWxPP15QUuGZdef66hrQVeAGbvYNJyf4Kg5SbVscC8zzzQ84/GOvJP4PAMtZ9MVfhtZ0z
+	 UiXF/l+4KzkpnwmW0ckQMiWhjR5gizSddpqsKpPesrLPkT76jNvmTunMjb38MekNMlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nKe/rr2zTmouwFy04vnvOF72T+wpnENtSGRaemhFuPg=;
-	b=3WFhfH1YUOD63jZ+4ni+nv6e8Fq/KkeCt0rnXoXtshyZw9UZx1aezdd0y4QO79JJyEQQ
-	 RG5n6JFCxMv1GXbEsIVfLpkLSfjeZX5x2eqcBUUFLXDI4zO/Mijpy+kna6oceU7kpLZeY
-	 aCsQaxGKCt96MQdu2SUUvWqh0X7K0hv2IIA6t3fIXWbFR6TqXYIG8pyk8pMDu+N/3/WpS
-	 BV2nH4aU7Gv9abuUNJn0AQSZA/+rcoMMvcjXcjVJ+tVnpbC2Hn/tCjhV64Knd/XwKz+br
-	 fZjcsTlWWkCIB8rsDkqsvaUsg8pVNYC1vtAoVtS9/x1WHPP20MIty7k6dasGyWDZ3eA==
+	bh=MVMXzXWvrxv4lDPNBdVOXoN/0de7J3pZDP92jXt0zGo=;
+	b=eI3ExhrJtLl626H4qDMpsMsXoXDmrb3RjhpqjBKvoWNTu7Sd3mgSg7qJmbVx8z+e21NL
+	 lPc4KM6T/ongS4f6j0IqD/U8Id7S7IrWuIUFrWt1hACpM1e/f1wmJgQoviW1p07zww9Ym
+	 V8pAnY8yA8zl8Ghs55GVopGqwMN7DC+5bltSbxCoejAoAXVIfyU6Kph6w2rYE121MepGW
+	 SXkwveb/ms9LlUJH7Zf8nD4UAerX1g2ebzaa2zXTNwVUHLtBgww3vO2J6NZ3CkyngRHtO
+	 XWrq/VuepckmhDDy4yQJ4+tSYMZr4N2kz1YcFNSODJnppV46XbyCCtOLVwK9TaCwmBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="A3+//FdJ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F52MFbJE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EAF1606A322;
-	Fri,  4 Dec 2026 12:07:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98E5606A322;
+	Fri,  4 Dec 2026 12:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3+//FdJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD521F000C2;
-	Fri,  4 Dec 2026 12:07:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F52MFbJE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8CE1F000C2;
+	Fri,  4 Dec 2026 12:07:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386034;
-	bh=nKe/rr2zTmouwFy04vnvOF72T+wpnENtSGRaemhFuPg=;
+	s=korg; t=1796386036;
+	bh=MVMXzXWvrxv4lDPNBdVOXoN/0de7J3pZDP92jXt0zGo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A3+//FdJDBgmiyiYs3jgdfTEAD7B6w30ao348D0mFY3KUOYMTiCuDB7Z6/uOA/cGW
-	 lTmjpPFSmNDcmGFjFZOso0rg7wEqEZjBwytAievVlqmQ4xxrDWfY/GyagjGUfiU9R6
-	 J1lARHK32APxAXPuHF1V+31uFESwm8K9qGRaAzJE=
+	b=F52MFbJE2GgcOIym1kAeZR+icCc/S+fyvuc0kK4+St0zweWrrvjgqN71GD6M7GsoA
+	 flMjJ8fhxH0LOAlTnyQ8+1YI5H5zZzB4gn4ewYJ6Rp66yM2MAavJUtDEqY36hVxvtd
+	 objracj1Bk9DLDKdw5ADnAMD9oM9yuMtcGm4YWrw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Viresh Kumar <viresh.kumar@linaro.org>,
+	Lifeng Zheng <zhenglifeng1@huawei.com>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0797/1167] cpufreq: Introduce policy->boost_supported flag
-Date: Fri,  4 Dec 2026 19:03:44 +0900
-Message-ID: <20261204100722.884605174@linuxfoundation.org>
+Subject: [PATCH 6.6 0798/1167] cpufreq: Avoid redundant target() calls for unchanged limits
+Date: Fri,  4 Dec 2026 19:03:45 +0900
+Message-ID: <20261204100722.912232224@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,54 +72,98 @@ Content-Transfer-Encoding: 8bit
 
 From: Viresh Kumar <viresh.kumar@linaro.org>
 
-[ Upstream commit 1f7d1bab50e6ae517f8b6699e56d709d61ae13e5 ]
+[ Upstream commit 9801be8bef65dbcbc40c1a9c2f03d70ed67a5d30 ]
 
-It is possible to have a scenario where not all cpufreq policies support
-boost frequencies. And letting sysfs (or other parts of the kernel)
-enable boost feature for that policy isn't correct.
+Drivers setting CPUFREQ_NEED_UPDATE_LIMITS expect target() to be
+invoked even if the target frequency remains unchanged, so they can
+update their internal policy limits state.
 
-Add a new flag, boost_supported, which will be set to true by the
-cpufreq core only if the freq table contains valid boost frequencies.
+Currently the core invokes target() unconditionally whenever the
+requested frequency matches policy->cur for such drivers, even if
+policy->min and policy->max haven't changed since the previous update.
 
-Some cpufreq drivers though don't have boost frequencies in the
-freq-table, they can set this flag from their ->init() callbacks.
-
-Once all the drivers are updated to set the flag correctly, we can check
-it before enabling boost feature for a policy.
+Track pending policy limit updates explicitly and skip redundant
+target() invocations when neither the target frequency nor the
+effective limits changed.
 
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+Reviewed-by: Lifeng Zheng <zhenglifeng1@huawei.com>
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Link: https://patch.msgid.link/d0107c364b709abca21acf88072220bc05478594.1779423281.git.viresh.kumar@linaro.org
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Stable-dep-of: 75120f31aed0 ("cpufreq: Fix updates of cached resolved frequency and index")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/freq_table.c | 4 ++++
- include/linux/cpufreq.h      | 3 +++
- 2 files changed, 7 insertions(+)
+ drivers/cpufreq/cpufreq.c | 31 ++++++++++++++++++++++---------
+ include/linux/cpufreq.h   |  3 +++
+ 2 files changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
-index 94de089b14539..14584d0ba8530 100644
---- a/drivers/cpufreq/freq_table.c
-+++ b/drivers/cpufreq/freq_table.c
-@@ -367,6 +367,10 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
- 	if (ret)
- 		return ret;
- 
-+	/* Driver's may have set this field already */
-+	if (policy_has_boost_freq(policy))
-+		policy->boost_supported = true;
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 8fc5f1fb62bdd..735dd4803ef99 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2404,9 +2404,13 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
+ 	 * exactly same freq is called again and so we can save on few function
+ 	 * calls.
+ 	 */
+-	if (target_freq == policy->cur &&
+-	    !(cpufreq_driver->flags & CPUFREQ_NEED_UPDATE_LIMITS))
+-		return 0;
++	if (target_freq == policy->cur) {
++		if (!(cpufreq_driver->flags & CPUFREQ_NEED_UPDATE_LIMITS) ||
++		    !policy->update_limits)
++			return 0;
 +
- 	return set_freq_table_sorted(policy);
- }
++		policy->update_limits = false;
++	}
+ 
+ 	if (cpufreq_driver->target) {
+ 		/*
+@@ -2661,6 +2665,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+ {
+ 	struct cpufreq_policy_data new_data;
+ 	struct cpufreq_governor *old_gov;
++	unsigned int freq;
+ 	int ret;
+ 
+ 	memcpy(&new_data.cpuinfo, &policy->cpuinfo, sizeof(policy->cpuinfo));
+@@ -2693,12 +2698,20 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+ 	 * compiler optimizations around them because they may be accessed
+ 	 * concurrently by cpufreq_driver_resolve_freq() during the update.
+ 	 */
+-	WRITE_ONCE(policy->max, __resolve_freq(policy, new_data.max,
+-					       new_data.min, new_data.max,
+-					       CPUFREQ_RELATION_H));
+-	new_data.min = __resolve_freq(policy, new_data.min, new_data.min,
+-				      new_data.max, CPUFREQ_RELATION_L);
+-	WRITE_ONCE(policy->min, new_data.min > policy->max ? policy->max : new_data.min);
++	freq = __resolve_freq(policy, new_data.max, new_data.min, new_data.max,
++			      CPUFREQ_RELATION_H);
++	if (freq != policy->max) {
++		WRITE_ONCE(policy->max, freq);
++		policy->update_limits = true;
++	}
++
++	freq = __resolve_freq(policy, new_data.min, new_data.min, new_data.max,
++			      CPUFREQ_RELATION_L);
++	freq = min(freq, policy->max);
++	if (freq != policy->min) {
++		WRITE_ONCE(policy->min, freq);
++		policy->update_limits = true;
++	}
+ 
+ 	trace_cpu_frequency_limits(policy);
  
 diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index 0bcd173db3355..7a74140d7aa8a 100644
+index 7a74140d7aa8a..03ea59ad0b2dc 100644
 --- a/include/linux/cpufreq.h
 +++ b/include/linux/cpufreq.h
-@@ -147,6 +147,9 @@ struct cpufreq_policy {
- 	/* Per policy boost enabled flag. */
- 	bool			boost_enabled;
+@@ -150,6 +150,9 @@ struct cpufreq_policy {
+ 	/* Per policy boost supported flag. */
+ 	bool			boost_supported;
  
-+	/* Per policy boost supported flag. */
-+	bool			boost_supported;
++	/* Pending policy->min/max update for the driver */
++	bool			update_limits;
 +
  	/* The policy has been suspended. */
  	bool			suspended;
