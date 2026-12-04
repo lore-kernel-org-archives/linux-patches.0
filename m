@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387611;
-	b=Jy2tMQfr6f5byC4fOnlJrxFXU6Kkv0GWOq6v3zv5W9ODpciyMJuE8dXmuEY0D0PvbLLv
-	 E0jk55ZDsmSMHFYPjJMBmTkHqjtXducizvRoaqRjLBxdK+XqHdDZ9Bzl1A/BE4skpEEB1
-	 nS0psxCUoRhLzZyqExae58Ao6d0FH1mFaTLlf8TdnKsv0U9Cfh7NZpVSGu/5x8Ja5E61y
-	 zr6AyxifCfZFgnUWCsiUIiGTjLrOqSxC5tK81AJURSlI4qVBmdMMl6kgbp5RgMg8slmX9
-	 U7yHCdC27AByFf6ZrN+0CPCqDIcippRsc0k57sHsPYB3nMGn+gnygo/CZrjxJHdL/Ug==
+	t=1796387613;
+	b=vVQ17cYL3/nnoX88UMa+Bp1tk9LkNNu6swlQhC3pXLAgC3FCL5D9t22Ns1S1W55FgF/P
+	 vBBpy26UJn/9Rl3K6CILqsEyi95XTF8lN3OQ3rCvDLtbsp16d3PC6vItoOSUXrJDwfbBA
+	 TetOW8oHznWWKESz7I8ULtBgCoKeXnz9IgYnrfcWsZH1PVJ8s+eKTwZiVsA/eY/O0voRs
+	 SQs2RZvgTz3y2JPmPH+Kt1w+REgAzyOMLfPH+Dxgg617x7fNp4jma7ApM+MECqhPmq+db
+	 hwHykZp/xzaPJcN1IWZbEMnWD7BTpmsYDuunckm8xaElfhBvli83FPQ7yEbg0VTcpEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387613;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I5tPERUOHY5PWgsVFTfgoVeTqyCJKMq6X3BKJRwM5Vw=;
-	b=IG8k9EUUtTgAHlR+5FAH1g0dok8Cg8c7hJZI6OTaHV+gRS3sIhZkjo/cg3S3qBNzniu7
-	 5DUL/l/K3sADAWGWDmQ8e37kXl+RvHLSJWpKYbGnTrl8OOXQ/v89ISrXC9NWCq2nF4FFM
-	 v/XCsAXOnBCZxIeMwPR/+ohwJfrdbmYTn1s4a6/K8Roavq6Rxfafy7KTmvvR6OthYOePg
-	 T7HFkh+ti2llOpgTC+H2+fq6ZIZZLHb9did+kdwugXmO1ULIhP3o97q9v/WD8bbclrR5t
-	 XiobGd5E46NA0a+AY328LO+tE7LzfsK883pUs1PfnCLTYdujLYqrTO77ZWFeIt3Gv8w==
+	bh=V8r/TaAV5137nO22zeNnRxk04z+M/zeIIXHAo76DX1A=;
+	b=CCRxqAn8bpCfh/D17cYFXQaJ0kmgrk6MXxnA4wl5FAquELpvAtFHz5TRgJzedbkNDvNZ
+	 W2azkIsQ4mwFccLexeTA9kKlxUjRIJSE5Wn/EU5rmuK4cdeuMXg9KilhXgazfA02GnaqT
+	 4BsZoFCR9aEp7a/Qq0on/RuSzwB9MUbm8eKILphebBx0F36z8G9Q9+e6sPhQEZSaHcYqi
+	 Tcy+duOhy66qzvOCl5K03ex3UBAynoiXUj+pm5Y1Zj733yn0kMaeofzssgF6mkQYuTIjo
+	 nrVIPKWPa7/j96bmNjLPuDQNP1Xo/yivfv/GJefApzovXJHYc0wmm9uryxQqtYPVoXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DEvQBARV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Y/X4Bm7n";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8865F606A322;
-	Fri,  4 Dec 2026 12:33:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31C8606A322;
+	Fri,  4 Dec 2026 12:33:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DEvQBARV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01BC1F00897;
-	Fri,  4 Dec 2026 12:33:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y/X4Bm7n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487351F00897;
+	Fri,  4 Dec 2026 12:33:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387611;
-	bh=I5tPERUOHY5PWgsVFTfgoVeTqyCJKMq6X3BKJRwM5Vw=;
+	s=korg; t=1796387613;
+	bh=V8r/TaAV5137nO22zeNnRxk04z+M/zeIIXHAo76DX1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DEvQBARVA0ARjdl+0aLW/3prc80jM5MfuSYV8COSHcKjVIxuRmBh1CxNCuELujgnd
-	 i6ZPYV6nBIpbQ/L81D4/GXcs5/1ZenZMmPkMkCaruoTkFn7Gg+b/xTpSlTGuBYGoIB
-	 OjvDonBN1l8eijyxC6MZoon/k6o6l2aH2TUiiADU=
+	b=Y/X4Bm7nTVgdMDThH2MLleiZnOBVgyCTh5uF/ldjCHvo3Ste8nOftK74LNRmFy+zv
+	 +YWWOwHZJDaPIp+9oPlN3wjkd6Fd5KHqeTQ/2Gcns40uuVSvX46O6vxSKDy7doauIO
+	 SkQprn64aucrVNIQ3cbd/avsxW/U225Y2fC314yE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Venkat Rao Bagalkote <venkat88@linux.ibm.com>,
+	Mukesh Kumar Chaurasiya <mkchauras@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0315/1059] perf build: Clean libperf-gtk.so in make clean
-Date: Fri,  4 Dec 2026 18:57:26 +0900
-Message-ID: <20261204100652.431609737@linuxfoundation.org>
+Subject: [PATCH 6.1 0316/1059] powerpc/interrupt: Use early_radix_enabled() in NMI real-mode guard
+Date: Fri,  4 Dec 2026 18:57:27 +0900
+Message-ID: <20261204100652.455977084@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,43 +70,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
 
-[ Upstream commit fb0da4af899ab1d6a66d29b21189bda3c68c2ce0 ]
+[ Upstream commit 644ffb02746690c0ebfe143e066f81c9bde2975e ]
 
-When GTK support was made opt-in (first via GTK2=1 and recently ported
-to GTK4=1), $(OUTPUT)libperf-gtk.so is only added to ALL_PROGRAMS when
-GTK4 is defined. As a result, running 'make clean' without GTK4=1 does
-not remove $(OUTPUT)libperf-gtk.so.
+radix_enabled() uses a jump label which is only valid after
+setup_feature_keys() is called. Before that point, on a pSeries
+hash guest, early_check_vec5() clears MMU_FTR_TYPE_RADIX in
+cur_cpu_spec->mmu_features, but the jump label has not yet been patched,
+so radix_enabled() incorrectly returns true.
 
-Add $(OUTPUT)libperf-gtk.so explicitly to the core-progs clean list so
-it is always removed by 'make clean'.
+The dangerous usage window where it goes wrong in early_setup():
 
-Fixes: 4751bddd3f983af2 ("perf tools: Make GTK2 support opt-in")
-Closes: https://lore.kernel.org/linux-perf-users/CAP-5=fV6+mzN3Lf_mCAJ4aP42JFZsF55ekvt8XrX505xOWwrmA@mail.gmail.com/
-Reported-by: Ian Rogers <irogers@google.com>
-Assisted-by: Antigravity:gemini-3.1-pro
-Signed-off-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-[ sashal: kept the single-line core-progs clean rule and appended $(OUTPUT)libperf-gtk.so, since the context line is not split with a backslash continuation here. ]
+    early_setup:
+        configure_exceptions();
+        <exceptions can happen now, and handler enter/exit can be invoked>
+        <those could use radix_enabled(), which returns stale true>
+        setup_feature_keys();
+        <jump labels set up; post this it is safe to use radix_enabled()>
+
+If an NMI occurs in this window, !radix_enabled() evaluates to false in
+DEFINE_INTERRUPT_HANDLER_NMI. The handler fails to skip NMI entry in real
+mode and attempts to access memory outside the Real Mode Area (RMA),
+hanging the boot.
+
+Since common interrupt wrappers do not have the context of early or late,
+using early_radix_enabled() is the safer option. It does a plain bitmask
+check against cur_cpu_spec->mmu_features and is correct at all times.
+
+Console logs from a pSeries HASH guest showing values across boot stages:
+
+[    0.000000] DEBUG: after early_init_devtree: early_radix_enabled=0 radix_enabled=1 (mismatch means NMI real-mode check is unsafe!)
+[    0.000000] DEBUG: after configure_exceptions (DANGEROUS WINDOW): early_radix_enabled=0 radix_enabled=1
+[    0.000000] DEBUG: after setup_feature_keys (jump labels initialized): early_radix_enabled=0 radix_enabled=0 (should now match!)
+[    0.057124] DEBUG: post secondary CPU bringup: early_radix_enabled=0 radix_enabled=0 (should match!)
+
+Console logs from a RADIX guest showing values across boot stages:
+
+[    0.000000] DEBUG: after early_init_devtree: early_radix_enabled=1 radix_enabled=1 (mismatch means NMI real-mode check is unsafe!)
+[    0.000000] DEBUG: after configure_exceptions (DANGEROUS WINDOW): early_radix_enabled=1 radix_enabled=1
+[    0.000000] DEBUG: after setup_feature_keys (jump labels initialized): early_radix_enabled=1 radix_enabled=1 (should now match!)
+[    0.057016] DEBUG: post secondary CPU bringup: early_radix_enabled=1 radix_enabled=1 (should match!)
+
+Add the missing #include <asm/mmu.h> in alphabetical order since
+early_radix_enabled() is declared there.
+
+Fixes: 8d0e21012743 ("powerpc/mce: Avoid nmi_enter/exit in real mode on pseries hash")
+Signed-off-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
+Reviewed-by: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260909123240.58786-1-venkat88@linux.ibm.com
+[ sashal: Applied the same !radix_enabled() to !early_radix_enabled() change in the inline functions interrupt_nmi_enter_prepare() and interrupt_nmi_exit_prepare(), since the DEFINE_INTERRUPT_HANDLER_NMI macro lacks the guard here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/Makefile.perf | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/powerpc/include/asm/interrupt.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index a432e59afc42a..b1264be032d45 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -1093,7 +1093,7 @@ clean:: $(LIBTRACEEVENT)-clean $(LIBAPI)-clean $(LIBBPF)-clean $(LIBSUBCMD)-clea
- 	$(call QUIET_CLEAN, core-objs)  $(RM) $(LIBPERF_A) $(OUTPUT)perf-archive $(OUTPUT)perf-iostat $(LANG_BINDINGS)
- 	$(Q)find $(or $(OUTPUT),.) -name '*.o' -delete -o -name '\.*.cmd' -delete -o -name '\.*.d' -delete
- 	$(Q)$(RM) $(OUTPUT).config-detected
--	$(call QUIET_CLEAN, core-progs) $(RM) $(ALL_PROGRAMS) perf perf-read-vdso32 perf-read-vdsox32 $(OUTPUT)$(LIBJVMTI).so
-+	$(call QUIET_CLEAN, core-progs) $(RM) $(ALL_PROGRAMS) perf perf-read-vdso32 perf-read-vdsox32 $(OUTPUT)$(LIBJVMTI).so $(OUTPUT)libperf-gtk.so
- 	$(call QUIET_CLEAN, core-gen)   $(RM)  *.spec *.pyc *.pyo */*.pyc */*.pyo $(OUTPUT)common-cmds.h TAGS tags cscope* $(OUTPUT)PERF-VERSION-FILE $(OUTPUT)FEATURE-DUMP $(OUTPUT)util/*-bison* $(OUTPUT)util/*-flex* \
- 		$(OUTPUT)util/intel-pt-decoder/inat-tables.c \
- 		$(OUTPUT)tests/llvm-src-{base,kbuild,prologue,relocation}.c \
+diff --git a/arch/powerpc/include/asm/interrupt.h b/arch/powerpc/include/asm/interrupt.h
+index 4999de47b4a38..b2517538bcaea 100644
+--- a/arch/powerpc/include/asm/interrupt.h
++++ b/arch/powerpc/include/asm/interrupt.h
+@@ -72,6 +72,7 @@
+ #include <asm/firmware.h>
+ #include <asm/ftrace.h>
+ #include <asm/kprobes.h>
++#include <asm/mmu.h>
+ #include <asm/runlatch.h>
+ 
+ #ifdef CONFIG_PPC64
+@@ -345,7 +346,7 @@ static inline void interrupt_nmi_enter_prepare(struct pt_regs *regs, struct inte
+ 	 */
+ 	if (IS_ENABLED(CONFIG_PPC_BOOK3S_64) &&
+ 	    firmware_has_feature(FW_FEATURE_LPAR) &&
+-	    !radix_enabled())
++	    !early_radix_enabled())
+ 		return;
+ 
+ 	/*
+@@ -374,7 +375,7 @@ static inline void interrupt_nmi_exit_prepare(struct pt_regs *regs, struct inter
+ 		nmi_exit();
+ 	} else if (IS_ENABLED(CONFIG_PPC_BOOK3S_64) &&
+ 		   firmware_has_feature(FW_FEATURE_LPAR) &&
+-		   !radix_enabled()) {
++		   !early_radix_enabled()) {
+ 		// no nmi_exit for a pseries hash guest taking a real mode exception
+ 	} else if (IS_ENABLED(CONFIG_KASAN)) {
+ 		// no nmi_exit for KASAN in real mode
 -- 
 2.53.0
 
