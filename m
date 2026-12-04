@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382914;
-	b=RJ0+jg4caVMqZ6ioY7qJq9VeZwKJOzDzs+qkvYtAOL1KvBBIhz/jiJNfGVljmmOFl/MW
-	 Le8IWseUXC2TUkPAzzorZXK1gvaoYw2sPqiulnvEbxMT/3/ZcqdW2AExqszFh3ww1n9+c
-	 MCWAInjt3cGaSHL/c+bY4j66zYo1m1tCck/gwUOmySoiWZeAlDBAxxTi53OggXHxKp8zr
-	 f1+RwLb1MXw/tG4fNnKcCC6n+KJbwEG0wewARhI83JlzvU4x46irq8HcyEH7BY3niFoQ1
-	 /h8D6Nt6B7NvHqNPN+n/6ucEwDo4Z0RXH9YrrPn3VFEf8F78u1areCX9xhnqOCv8CrA==
+	t=1796382916;
+	b=xGFYF005o6IRGrW5SAUCK4jl7+35sRpuIfM0PMvJqQA2cAlYYPFFG7LV+NRKjJtWTaqS
+	 Z5UMqRfhzqt3g+prAZD+TvcJQ9hpOPz5qLEObwQveSJYyQ8zKRr7lxytmeqC3I2TR08E6
+	 /Ml0BwliVMJ1nSoh3OSEHiq7geCd1VNdQbo+KEs9/Md0MeDuI5mq7fWtB3EVCvU6CRfQS
+	 cnM62oDSGPa49v9tVaUPO5SrSI0FisGkMDuL9jCKHID2O5SxSWed+Fnnwj2ThYyG2uhvs
+	 Zpn8w8i9LuMGGr/sS6AsbI208BSEcSzCNau8+7jT56RpLCH5Wx2y20XQLIlp2/1WH9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382916;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XnVEtLOyRX0P/cOM7LriBsdsqP4vCUXerwvhzy+95vk=;
-	b=QhKUQLNgI7MkcPj8ahzTpsXKsT1pCMtdpg6oTA35x7rRgSrRjNwFTkrGZtB9WGbeHsOZ
-	 FQSWIk4ZifaRPcDNhNuwtoeqAwCaoB7CCm/I/DJpT9ezW4crxpMZuq8gTCiI1GadKHc68
-	 DBWeLexPV8qyHFAkNLE88dAy+/5wZ1zWnQrwqmPUzVlfLp9+2wkvqgZ5s0ADATSye52WQ
-	 i0nxsOFluzcAnLRMK0di3FRlQobEm7udsn/6pp5CYuq2EhyZydkw5bNx2tTMv9V6n/QXT
-	 lwjzcftH4/F70AuxGGq5Ih/3fsO3eJv3yNea8XDPirWOMPPXEEBz+Z2oQWUWSb/X7eQ==
+	bh=nRx1ICXveL5d1eeNrTH4lEbdCsnhxXqjVGZwpqrpCpQ=;
+	b=hRGhZiNaBiaUze/zWl4yXRw/R7asyk9en2MusAaUNUTq8SDmQlPolFocpalk+l05twxB
+	 WrOaXtIA2CFiVJOuJkkL0FkdLNQe8GBkQwSeP75lUHZWnlZ0WkwmhzqcH052BFAKTiG/K
+	 Gna7aFCdUKO24kL8px+JV6GgblIFGbjnQa6prdw9TifCp/0NpJwJ4RNuT5qBbXznL9Efo
+	 HWIeJJJY86+0LI6KxkLbWI+8EdVCEoG6mTjfuJmtKUKjssyRZ3LNM7JvzOMfPf8I/nHGV
+	 KJyhCQqj+I617RUjfcU+vgirkuunLNFFjZ79SuMeAAkc1RDwjm07E29e6BerJa1BQGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1CrdWjnT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yj5wGh0d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5FB606A332;
-	Fri,  4 Dec 2026 11:15:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF96C606A336;
+	Fri,  4 Dec 2026 11:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1CrdWjnT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DEE81F000C2;
-	Fri,  4 Dec 2026 11:15:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yj5wGh0d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 590A71F00897;
+	Fri,  4 Dec 2026 11:15:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382914;
-	bh=XnVEtLOyRX0P/cOM7LriBsdsqP4vCUXerwvhzy+95vk=;
+	s=korg; t=1796382916;
+	bh=nRx1ICXveL5d1eeNrTH4lEbdCsnhxXqjVGZwpqrpCpQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1CrdWjnTSJ7zDSH9nR9zzw82PskoffG/LwFgiNPbxa5D/Lb8kQS6pgcQN0xXAXmbl
-	 sM2SgD6mi5C9ls+WLg5Tr8yhbeQIN5ZNFP0W4jyiGH444OaU7M6UNmobQp8EQV5lmx
-	 Cae32lKwZkUkZ3TbL+smRnkPEzW89jCrnrRKJ+Jk=
+	b=Yj5wGh0dkzTwOeozFLqA5owFeLFgo+FjlpC9M87ORdlC+16ZCzASIJUKopS16S1lp
+	 O3t0dry0/JCtAGWLjA8xUqNW/p4hmLw4ezNWboUWmTuBi1BNg63tQUlmckKU3Uc+in
+	 8VavN7Ke6CFUFASBCbSYahvk6pNHJwS3gTjR/4CM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Harry Wentland <harry.wentland@amd.com>,
-	Cooper Morgan <ext-github@cwooper.dev>,
-	Wayne Lin <Wayne.Lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Kent Gibson <warthog618@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 648/703] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync infopackets
-Date: Fri,  4 Dec 2026 19:09:07 +0900
-Message-ID: <20261204100645.025001178@linuxfoundation.org>
+Subject: [PATCH 6.18 649/703] gpiolib: clear debounce period before the "requested" flag
+Date: Fri,  4 Dec 2026 19:09:08 +0900
+Message-ID: <20261204100645.050164448@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,80 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cooper Morgan <ext-github@cwooper.dev>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit 76850a457474a629dc0ceffaafb3aed78ff5f469 upstream.
+[ Upstream commit 8509d643ffb7be508568c696c9fe45eb1f84c33c ]
 
-The v1 and v2 FreeSync infopackets carry the minimum and maximum
-refresh rate in one byte each, and build_vrr_infopacket_data_v1() casts
-the rate in Hz to unsigned char. On a sink whose range goes above
-255 Hz the value wraps: a 320 Hz mode is advertised as a 64 Hz maximum.
+The debounce_period_us field is protected by the GPIOD_FLAG_REQUESTED
+flag, so it should be cleared before the flag, else it could potentially
+race with a new request.
 
-Sinks that treat the field as authoritative misbehave once the wrapped
-value lands inside their range. An MSI MAG 271QPX32 (48-320 Hz) over
-native DP looks like a ~720p image upscaled to the full screen at 320 Hz
-and runs its self-test pattern at 305-315 Hz, while 300 Hz (wrapping to
-44 Hz, below its minimum) is fine. Capping the EDID range at 255 Hz, so
-the packet says 255, gives a correct picture at 320 Hz.
-
-Saturate the fields at 255 Hz instead of wrapping.
-
-Capping v1 at 255 as a fallback was suggested by oystersuki in the linked
-issue.
-
-Fixes: 98e6436d3af5 ("drm/amd/display: Refactor FreeSync module")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5988
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 8f91c13d9a14085216725f60b55546fce5c2dd19)
-Cc: stable@vger.kernel.org
-(cherry picked from commit 76850a457474a629dc0ceffaafb3aed78ff5f469)
-[ Cooper: Dropped the KUnit test hunks, since 6.18.y has no
-  amdgpu_dm_freesync_test.c. The freesync.c change is unchanged. ]
-Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
+Suggested-by: Kent Gibson <warthog618@gmail.com>
+Closes: https://lore.kernel.org/all/20261105042905.GB8436@rigel/
+Fixes: 81625f362497 ("gpio: cdev: go back to storing debounce period in the GPIO descriptor")
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-3-2f463bce8086@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../gpu/drm/amd/display/modules/freesync/freesync.c  | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/gpio/gpiolib.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-index 4a957f87c07c5..a54708991da63 100644
---- a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-+++ b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-@@ -560,6 +560,12 @@ static bool vrr_settings_require_update(struct core_freesync *core_freesync,
- 	return false;
- }
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 832c76379f1d8..b7989bd2cc77e 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -2518,6 +2518,10 @@ static void gpiod_free_commit(struct gpio_desc *desc)
+ 		if (guard.gc->free)
+ 			guard.gc->free(guard.gc, gpiod_hwgpio(desc));
  
-+/* v1/v2 packets hold each rate in one byte; saturate instead of wrapping. */
-+static unsigned char vrr_refresh_hz_u8(unsigned int refresh_in_uhz)
-+{
-+	return min((refresh_in_uhz + 500000) / 1000000, 255U);
-+}
++#ifdef CONFIG_GPIO_CDEV
++		WRITE_ONCE(desc->debounce_period_us, 0);
++#endif
 +
- static void build_vrr_infopacket_data_v1(const struct mod_vrr_params *vrr,
- 		struct dc_info_packet *infopacket,
- 		bool freesync_on_desktop)
-@@ -603,15 +609,15 @@ static void build_vrr_infopacket_data_v1(const struct mod_vrr_params *vrr,
- 	/* PB7 = FreeSync Minimum refresh rate (Hz) */
- 	if (vrr->state == VRR_STATE_ACTIVE_VARIABLE ||
- 			vrr->state == VRR_STATE_ACTIVE_FIXED) {
--		infopacket->sb[7] = (unsigned char)((vrr->min_refresh_in_uhz + 500000) / 1000000);
-+		infopacket->sb[7] = vrr_refresh_hz_u8(vrr->min_refresh_in_uhz);
- 	} else {
--		infopacket->sb[7] = (unsigned char)((vrr->max_refresh_in_uhz + 500000) / 1000000);
-+		infopacket->sb[7] = vrr_refresh_hz_u8(vrr->max_refresh_in_uhz);
+ 		clear_bit(GPIOD_FLAG_ACTIVE_LOW, &flags);
+ 		clear_bit(GPIOD_FLAG_REQUESTED, &flags);
+ 		clear_bit(GPIOD_FLAG_OPEN_DRAIN, &flags);
+@@ -2535,9 +2539,6 @@ static void gpiod_free_commit(struct gpio_desc *desc)
+ #endif
+ 		desc_set_label(desc, NULL);
+ 		WRITE_ONCE(desc->flags, flags);
+-#ifdef CONFIG_GPIO_CDEV
+-		WRITE_ONCE(desc->debounce_period_us, 0);
+-#endif
+ 		gpiod_line_state_notify(desc, GPIO_V2_LINE_CHANGED_RELEASED);
  	}
- 
- 	/* PB8 = FreeSync Maximum refresh rate (Hz)
- 	 * Note: We should never go above the field rate of the mode timing set.
- 	 */
--	infopacket->sb[8] = (unsigned char)((vrr->max_refresh_in_uhz + 500000) / 1000000);
-+	infopacket->sb[8] = vrr_refresh_hz_u8(vrr->max_refresh_in_uhz);
  }
- 
- static void build_vrr_infopacket_data_v3(const struct mod_vrr_params *vrr,
 -- 
 2.53.0
 
