@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386959;
-	b=1LHKHYdq9V4TGr4tHXUQaxy86ORDFutkGDZ43br4KjRrFB7W6+uiFY8JsvXD6xMC3GMC
-	 eCCViP0hJ8jG5itf49ghgNnhgaxBkWP5OiZUsheWNDH9ERcBgXiXZi3do3cDgmTbjuYhr
-	 ZTKLjaEBF21OC6+kSZHZr1tqXIK8P+pxmDCcHPSqRPw0zwefACzqS82RUs346frv/fxCH
-	 ewzI36DBAqE2oiQckF2sRah2jPlmglQkdpfn15WFXizS66txZ/iDjKhlD1XyWCJLd2SWZ
-	 yOn/AgIK8YdX0WzidTH5ZF9GWyBLvEsUjd9zzxbYUQz2Ukiu7bOq5wn5ZcC3UEYg9nA==
+	t=1796386962;
+	b=NkDGyOHljCOU2VG5/RuROgGVRiV3kPm9FyjRijrlqXfKR0Ef0q8wef8njZPB56n+vDs8
+	 pKHgacuNQ82nA96j+AjIJJp/k2fPiIP7ZymP9l0/rmHS/VkENcrpNY9N9k3qTf89659gd
+	 gXurdP/jFPTzwB+g/y9Sv0gHrLxdpGFKi+U2hKmnRVbftVGBf7f23MN54nGY32WpatAz6
+	 sz0QDdXp+0mQGhOqzdfSBGPc1ZMgYOPFbEiz9+jmFv2kmoL7Rmqso3Nd8bLxsEmU0P2s0
+	 PfN2+fH+PhTr51FrqydjMw3znYL2Bl7RcYCfaFjbRHZBhgcRDMSqDqbPbUnfHWXGeHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386962;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=veNCskEzOovSuQsHtueZ3Y/VKu5Tmv2Kq02HNSJBrKQ=;
-	b=zOJrrDB79kcyAe6t8l1KbqWDBgGlKSrQ+c2WhFLrJCpUyH4JDA6FFeWZDdo+T/vucoeQ
-	 D+M35gin70GogkDs2XQzmDXqxTvURwV74P+vbh503FEQ6kSoUDmKDWCVdR3DWVbQdKDKF
-	 /QHyy1x8ZCmUJK5qzNYXO2bkxuMztPvL0Q9Fj/cYREAIrGOpchhYSO3NZCZYuTAS3TwAr
-	 nkWwjhbt/H0T/KhiQTYyCtfLSVjdDvRX3PnGB0BBlg/jVR0reukXKbQctceM9vYyf7rUA
-	 igKRa95KV4AR5E0uORhKUahtzcYZT9JwKhCZkbScesbOGFi2GvtfFsLL0fpExRPwFZw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=nw5JPvofwWzcROanng2w6OrwAJM9Y0JOD6Nbbe1rilM=;
+	b=b7NLLTP2Xv4sb5YIuJU2WbkL9mPswty9+QX6+f88LLvuwA2Z0xnppJWHm0dfMv3/Z9vl
+	 lDLlVNsFiKiGX5QQ6xK2A/HAoXUxc99AOTY/iRmJnijthchJjtULw+b/qfQSpVABy0UxA
+	 LuKYiBEfDwkzHhXBs6V/v/GUMqFXd5+PhFpAD9+hsjFKRJ2vThInqFef6wwSQqisJOyrt
+	 jJRCGL8hYeis594Kbf9aFyOq9uD8buSgNfgh7DOobnWEIbYnqy/m/WS/dXoeFLSDUjV+2
+	 Uwxt7iI3hnU+SiuAX+300tm9PTbx2eDn1K7b1odMf9SAnn8hC7pf4N2tV1dbVi0zHqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=US6sGlYN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TGpxAThb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508A9606A322;
-	Fri,  4 Dec 2026 12:22:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36714606A32C;
+	Fri,  4 Dec 2026 12:22:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=US6sGlYN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F8C1F000CE;
-	Fri,  4 Dec 2026 12:22:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TGpxAThb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6B421F000C2;
+	Fri,  4 Dec 2026 12:22:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386959;
-	bh=veNCskEzOovSuQsHtueZ3Y/VKu5Tmv2Kq02HNSJBrKQ=;
+	s=korg; t=1796386962;
+	bh=nw5JPvofwWzcROanng2w6OrwAJM9Y0JOD6Nbbe1rilM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=US6sGlYN+3djiOcyZyO/U7P18WazNrFDlY+KzB5IwhBnscW8/EVN1deEbdoZbaz9Z
-	 +iFtKBwgeUQffLi3uUOCIu+paNryDSc77Wd5kf8z657Htv9QF/kUJ6k6bDCdtZ1jtD
-	 J27s/xPWHQvZPzNw+Ym9QCl6kXkK3h0ZnyzXjMJc=
+	b=TGpxAThb2LphkHtFlMgbWU5pmZnunDjS8cRNO5JYgUv4X94pjAopQAQ5FJQpDM9ub
+	 RZY09xR+YUuGDEqtFg055EJdzKCOct6fExNV21vQQ6qPjgJRFiMyI6FCtiPOPV0TAy
+	 5DiZaLzIFejAfNTjgkeLrCy0rmNm7Hhah47uBFLg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
-	Linus Walleij <linus.walleij@linaro.org>,
+	Martyn Welch <martyn.welch@collabora.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0075/1059] gpio: mpc8xxx: Convert to platform remove callback returning void
-Date: Fri,  4 Dec 2026 18:53:26 +0900
-Message-ID: <20261204100646.044484927@linuxfoundation.org>
+Subject: [PATCH 6.1 0076/1059] gpio: mpc8xxx: Add wake on GPIO support
+Date: Fri,  4 Dec 2026 18:53:27 +0900
+Message-ID: <20261204100646.073437150@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -63,67 +62,85 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
+From: Martyn Welch <martyn.welch@collabora.com>
 
-[ Upstream commit 7a222f57d856c30433e5a526fc1bcc42fc8d92b1 ]
+[ Upstream commit e9482dc50ab2cb81b7735180345c48ada87205a5 ]
 
-The .remove() callback for a platform driver returns an int which makes
-many driver authors wrongly assume it's possible to do error handling by
-returning an error code. However the value returned is ignored (apart
-from emitting a warning) and this typically results in resource leaks.
+The mpc8xxx GPIO can generate an interrupt on state change. This
+interrupt can be used to wake up the device from its sleep state if
+enabled to do so. Add required support to the driver so that the GPIO
+can be used in this way.
 
-To improve here there is a quest to make the remove callback return
-void. In the first step of this quest all drivers are converted to
-.remove_new(), which already returns void. Eventually after all drivers
-are converted, .remove_new() will be renamed to .remove().
+In order for the GPIO to actually function in this way, it is necessary
+to also set the GPIO bit in the RCPM. This can be done via the device
+tree fsl,rcpm-wakeup property.
 
-Trivially convert this driver from always returning zero in the remove
-callback to the void returning variant.
-
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
-Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Martyn Welch <martyn.welch@collabora.com>
+Link: https://lore.kernel.org/r/20240820143328.1987442-1-martyn.welch@collabora.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
 Stable-dep-of: 9e4b35c95fed ("gpio: mpc8xxx: Fix potential use-after-free of IRQ domain")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mpc8xxx.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/gpio/gpio-mpc8xxx.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/drivers/gpio/gpio-mpc8xxx.c b/drivers/gpio/gpio-mpc8xxx.c
-index 3eb08cd1fdc08..5a91044f86f2c 100644
+index 5a91044f86f2c..82641263d8067 100644
 --- a/drivers/gpio/gpio-mpc8xxx.c
 +++ b/drivers/gpio/gpio-mpc8xxx.c
-@@ -418,7 +418,7 @@ static int mpc8xxx_probe(struct platform_device *pdev)
- 	return ret;
- }
- 
--static int mpc8xxx_remove(struct platform_device *pdev)
-+static void mpc8xxx_remove(struct platform_device *pdev)
- {
- 	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
- 
-@@ -426,8 +426,6 @@ static int mpc8xxx_remove(struct platform_device *pdev)
- 		irq_set_chained_handler_and_data(mpc8xxx_gc->irqn, NULL, NULL);
- 		irq_domain_remove(mpc8xxx_gc->irq);
+@@ -412,6 +412,8 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 		goto err;
  	}
--
--	return 0;
+ 
++	device_init_wakeup(&pdev->dev, true);
++
+ 	return 0;
+ err:
+ 	irq_domain_remove(mpc8xxx_gc->irq);
+@@ -428,6 +430,31 @@ static void mpc8xxx_remove(struct platform_device *pdev)
+ 	}
  }
  
++#ifdef CONFIG_PM
++static int mpc8xxx_suspend(struct platform_device *pdev, pm_message_t state)
++{
++	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
++
++	if (mpc8xxx_gc->irqn && device_may_wakeup(&pdev->dev))
++		enable_irq_wake(mpc8xxx_gc->irqn);
++
++	return 0;
++}
++
++static int mpc8xxx_resume(struct platform_device *pdev)
++{
++	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
++
++	if (mpc8xxx_gc->irqn && device_may_wakeup(&pdev->dev))
++		disable_irq_wake(mpc8xxx_gc->irqn);
++
++	return 0;
++}
++#else
++#define mpc8xxx_suspend NULL
++#define mpc8xxx_resume NULL
++#endif
++
  #ifdef CONFIG_ACPI
-@@ -440,7 +438,7 @@ MODULE_DEVICE_TABLE(acpi, gpio_acpi_ids);
- 
+ static const struct acpi_device_id gpio_acpi_ids[] = {
+ 	{"NXP0031",},
+@@ -439,6 +466,8 @@ MODULE_DEVICE_TABLE(acpi, gpio_acpi_ids);
  static struct platform_driver mpc8xxx_plat_driver = {
  	.probe		= mpc8xxx_probe,
--	.remove		= mpc8xxx_remove,
-+	.remove_new	= mpc8xxx_remove,
+ 	.remove_new	= mpc8xxx_remove,
++	.suspend	= mpc8xxx_suspend,
++	.resume		= mpc8xxx_resume,
  	.driver		= {
  		.name = "gpio-mpc8xxx",
  		.of_match_table	= mpc8xxx_gpio_ids,
