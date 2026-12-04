@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386648;
-	b=ukBHn3cSMPwz3Rx6KOEbC3KF+Trh0UKFpaMMcXheG8nJk9pETi1DhOEdRoBJT3R3S3bI
-	 9TUVmwgnc2/2esoYH11RcCadzc24PLVu5+8Q5Salgx/1oIOaivMn41QK2FT83taY+L1BW
-	 esGe5pzsxtnX8fhsFLI+6YUhx5byJ3diKWyrTrFzlB7t9D6w2SVpfkCCHoESxYQUOcaV1
-	 Z2BSHcqe/s9WByHnSYsvQQKGGsEOKd99D+3AI01qbNAyQAuOMiJDHJDkT5g+Z6FZVs9Lf
-	 oF5NnEbk5ZOWaKy5eRREy8VfqjuPbLTstTqezd+jDarxHqW87fufdnnHiCE15esTjfA==
+	t=1796386650;
+	b=ikP4/jGlXYqIqVtPAvtUC/0qvn5LXZ6FKCzbPcVyp3V2yJgPVenIwJ8bmEegQWT6VWau
+	 NpeIbICVEuAZHlUW5MVJBK7XR3YeE+/t3Nee3Z56pmUA/k9XHnwtI159jhOxDaOl27rfD
+	 B4isSu2jth6vEnUm932IjKOnEi/Acqw9PgQ+sNkYcO1/lARwU+ul2OWLs8p7qgcxtQx06
+	 2wyWGUsAihz6q1kRbE2oFXKaDN/CUXdvrF7/H/0quNFBQjBk8WRPW0tO/Rd8sBE4C6q5J
+	 tOW4bSrwKunPjzZ4gSkD7COynuc8dyyrL9BdUOlZMcVfZsHQsLVwlP1ROFer7lGScHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386650;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fa3BPOeQjA3wIsvOprcVD1cKw4wCXq+aJ+eTyaKH7E4=;
-	b=MqIc8ad+OKPC6ED0tS4gABm9RcMVAQhPU066niBIHefpDyUBc4l+BwfUpLTCkmShXV5Q
-	 eSQAKXW+HPSjeSA6aTyqBR0tZutottcer3kVEXAYDqiCMYW/rt1uMP35yPbyXTj+6NDCH
-	 T4/79yW1b3QKu0QcRCwoFCCIbMXGH6GsS5++siy1pivZEiOZMlzQnneMIez0iFMK0ccad
-	 ZwxDJYE4dD3foEnm4xrjddktagXj/WwgKE4wW0zmFKAAD/+GavbqZA/5BZhKtdHqc/FPi
-	 EpHxEHoENt8DuSj0dfjkVEcFMbycugOeXgv0iJc9Zp+H5wrBybz7z7z5ByX+/N1w6cg==
+	bh=PaIhyBb3aurE05ajhoepG+z98lRSBAeuH64cL6QuJK0=;
+	b=MS5y1/cZgUrp7p+gxbMO5uizoBItJ53pXXh2TpeaD6ezmHnrHqc+PsepbBVNTTNHNCcd
+	 CUZI+5PEhNC18ndBKqa4ZHTyOCa++HGZrS5vDbUxJFVfbaiMBZVOQlWK6eUCagu3Oo/K4
+	 RESor9K75rQ8x7tPYw6ZhdTmDoIfV43m5H3XEDJPW7X2U7BcO0a6BT7Gql4lLkSBQMP4V
+	 yaBIAf1NPYVred2I/D4FCpZIAzbzZ8L0V+9TLXCaQ32FMuGA/38euxRv8nhg7BVKCISxH
+	 XwD7JL0YH6PSvwRugmBNGqCmDEUwAqnyfI02dZS+1ukSxWCoAD/bhf0FLcboJSI6hHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tyFuyONb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=diHdZ5NB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4320B606A32D;
-	Fri,  4 Dec 2026 12:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFCB606A32D;
+	Fri,  4 Dec 2026 12:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tyFuyONb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37291F00897;
-	Fri,  4 Dec 2026 12:17:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=diHdZ5NB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0AE21F00931;
+	Fri,  4 Dec 2026 12:17:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386648;
-	bh=fa3BPOeQjA3wIsvOprcVD1cKw4wCXq+aJ+eTyaKH7E4=;
+	s=korg; t=1796386650;
+	bh=PaIhyBb3aurE05ajhoepG+z98lRSBAeuH64cL6QuJK0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tyFuyONbyL/FM+dtN4nLFbqpSck2RhKjJn6tRf1aHt/f8NxTk7q0IjjRhiJhd7LAE
-	 DTkS2/dtZPvf1iLSPsgrm/hD1SumlUJaGzbUYks584uTYQ5Zg8Q1hEJ29V/Ery3I5Z
-	 g2hMKYB6DmHURXx4NPVfucFbkvBfolRz/RY5nNf8=
+	b=diHdZ5NB3WCBOkWLLQJ+1D2zh7T6jxjpQTBixmVYH5mvAmZ9VnuSmIbnIvL6Lh7ha
+	 ZLLLKfC4zXhLAAjRp6vzZhqqofY1gJ2HYF3L9lVw5aKOJ+c5zN4V/Fb7Kz42dox3Le
+	 y7RxThA77IdbpZlES0ttK+eeMgyoGx6+Sme+I0MY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tim Douglas <me@timdoug.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.6 1026/1167] fbdev: macmodes: compare the pixel clock of each candidate mode
-Date: Fri,  4 Dec 2026 19:07:33 +0900
-Message-ID: <20261204100728.927189631@linuxfoundation.org>
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 6.6 1053/1167] Input: trackpoint - add new TP JYT_NDT device variant id 7
+Date: Fri,  4 Dec 2026 19:08:00 +0900
+Message-ID: <20261204100729.624382053@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,44 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tim Douglas <me@timdoug.com>
+From: Yuan Yao <yaoyuan0329os@gmail.com>
 
-commit 3e973ab62c86d620b2db9e90eb8fc3b065929e6e upstream.
+commit ce8010f11f3ea62f8675e9bc921ee485aef82019 upstream.
 
-In the second pass through the mode table in mac_var_to_vmode(),
-the requested pixel clock period was compared with the first mode's
-period at every step. The last mode at that resolution was therefore
-returned even when its period was too short. Compare against the
-current candidate's period.
+The new trackpoint variant id 7 is found on Lenovo Thinkpad X14
+Gen1 laptop(Product Name: 21XMA006CD), it belongs to JYT_NDT with
+confirmation from Vishnu Sankar in Lenovo. now it's incorrectly
+probed as Generic or Logitech PS/2 mouse.
 
-Tested on a Performa 6200CD using a kernel with local platform
-support. With video=valkyriefb:vmode:10 (800x600 at 60 Hz), the
-measured refresh rate was about 72 Hz before the fix and 60 Hz
-afterward. At 640x480, 67 Hz was also selected for a 60 Hz request
-before the fix.
+Add the variant id 7 to match the TP_READ_ID command return
+value, probe the device as trackpoint correctly.
 
-AI assistance was used to investigate the mode-table walk and draft
-the fix.
+BEFORE:
+input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input63
 
-Signed-off-by: Tim Douglas <me@timdoug.com>
-Fixes: d876c11a0fd4 ("fbdev: mac_var_to_mode() fix")
+AFTER:
+psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, buttons: 3/3
+input: TPPS/2 JYT_NDT TrackPoint as /devices/platform/i8042/serio1/input/input8
+
+Signed-off-by: Yuan Yao <yaoyuan@linux.alibaba.com>
+Link: https://patch.msgid.link/20261113112202.10304-2-yaoyuan@linux.alibaba.com
 Cc: stable@vger.kernel.org
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/macmodes.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/input/mouse/trackpoint.c |    2 ++
+ drivers/input/mouse/trackpoint.h |    1 +
+ 2 files changed, 3 insertions(+)
 
---- a/drivers/video/fbdev/macmodes.c
-+++ b/drivers/video/fbdev/macmodes.c
-@@ -341,7 +341,7 @@ int mac_var_to_vmode(const struct fb_var
+--- a/drivers/input/mouse/trackpoint.c
++++ b/drivers/input/mouse/trackpoint.c
+@@ -23,6 +23,7 @@ static const char * const trackpoint_var
+ 	[TP_VARIANT_NXP]		= "NXP",
+ 	[TP_VARIANT_JYT_SYNAPTICS]	= "JYT_Synaptics",
+ 	[TP_VARIANT_SYNAPTICS]		= "Synaptics",
++	[TP_VARIANT_JYT_NDT]		= "JYT_NDT"
+ };
  
- 	    if (mode->xres != clk_mode->xres || mode->yres != clk_mode->yres)
- 		break;
--	    if (var->pixclock > mode->pixclock)
-+	    if (var->pixclock > clk_mode->pixclock)
- 	        break;
- 	    if (mode->vmode != clk_mode->vmode)
- 		continue;
+ /*
+@@ -283,6 +284,7 @@ static int trackpoint_start_protocol(str
+ 	case TP_VARIANT_ELAN:
+ 	case TP_VARIANT_NXP:
+ 	case TP_VARIANT_JYT_SYNAPTICS:
++	case TP_VARIANT_JYT_NDT:
+ 	case TP_VARIANT_SYNAPTICS:
+ 		if (variant_id)
+ 			*variant_id = param[0];
+--- a/drivers/input/mouse/trackpoint.h
++++ b/drivers/input/mouse/trackpoint.h
+@@ -30,6 +30,7 @@
+ #define TP_VARIANT_NXP			0x04
+ #define TP_VARIANT_JYT_SYNAPTICS	0x05
+ #define TP_VARIANT_SYNAPTICS		0x06
++#define TP_VARIANT_JYT_NDT		0x07
+ 
+ /*
+  * Commands
 
 
