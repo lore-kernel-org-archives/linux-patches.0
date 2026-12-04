@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379773;
-	b=MOjRgI/o1XWPEKf75tJkx7c/wthzb36K8bYQGJbDoo/m0kEgpuXWA6TluZyo8qBHOpOE
-	 nTQugrZIooxQRDfvFfFcecPIJ7qXAYAaSZ3NPKo5X04KXJfvoz1x6t6cIdLfbWxo1C8F2
-	 Pd38EGfGXiyt7mS1rWWN96HDVf43BFbfEmYl9cAfgYRj2UoLQxdsyB3SXtWjJ6ia1wnN6
-	 mbQCW/wV3XGWS8mwJ9dm9fxZh/wHSmu4ThRjZFOyPQbbLBMSPG856qhOX5j2T7lcEOmgx
-	 ZpYXR9cmkr2k1C96hh4lUWp8It935iaL40BOF5idJZA1M9zCaAHGyOObF+VHeRTG/sA==
+	t=1796379775;
+	b=OyQbw7SxC+LIWAELzmzbrQEBT61rG0nzhaErAsyK4Xv8vMxklSo9YunAoOCBJR6cu8qw
+	 5WfC9BAeiMb0NTBeZg14d20k9uYBYXa8GZJVGyh3IfHDpSokfwgJ2g28yLcZmwsmHE1Mq
+	 FyaezT6j6CAcc7bEbw2ywZBH1uA3i0IWD5cfzKhRrolYZ2ZykypUjF2tlbs5WsatxFdml
+	 aw3apSN/boVFWE9gUgPKPmUaGBlS1UB6MxXv7aqUDUlRxux2vyrrClkVfjlYOljXMcOUI
+	 FGDUdq+zlvIkdLtst1dFrbLcokvpdvrpYxF5kjDX06JnUB+QAEG72L1Fc+mJBUC2+sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379775;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ArbyfvBsLMAkeGH+KLpXspVpTdrWhsYSJUlh/qjoiOw=;
-	b=v144FlrM32QKTNxlejky04qSTFBM7F2BEhaw595h4Sk9e6MUumAIJFh+zIlBXQcyjGq7
-	 WDAwn9OJqAdaNDnJaeXIhQbNnLuLjKYsdQHMV8LvUNuvBKuCI2JIklE0cY6MJnapn7/ee
-	 jILOv58mQXLV4raZKUPt8yH4/bfNTXRORGcrt/36eaPASIWdMFjeel1Txa7qwHJ2JxmV4
-	 aSmKyS2cV3H0aTPl5is6Iay+jadEe5Oyquod1eYKPwnoJsSVcCGN1xRIM1newZJk9oVEa
-	 nxnxUNH6fTvXb8W0l/NPizm1N9b5MbHjt6UE7vI1MMLTDLNLS93QIsOuPgaVh7IEfuA==
+	bh=HD+DzJeTLZug5T54hCE/L7Q6YCbwsqqp8OKLFPtvSKw=;
+	b=NeW1MSYfkKq0rRlm0Pp5TNj0OZss+lbGB/CnCJeKv93sBMUSjvFjM0JRD+F2fldrlGHW
+	 NLo9vRGDvqg2KFkdjQg9yQsk+Py7NoGJdX192Pnux5ybZDGV+4ozOBiZl7KVKsZOn//uP
+	 679lY6FertlG16qOwJN3OCEg/wd/mrAFw/uvHmsM/SSw8sDnniIW6/fSDJ6o/INwebpvf
+	 M4UL614jIZYsny2n6Vov8GH4F7+QtbfNEFwMB5AVrlqgC22bOwKVM6EcO/SpJTnN1sVRt
+	 UNlefHFB3jIubPbPcNr/meBTZata1QngbntLSN/+n8NDT5tgRXaSRT8xLHgccBt8lSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N5Njklv9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a8RpvoS6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF892606A322;
-	Fri,  4 Dec 2026 10:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E89A606A32D;
+	Fri,  4 Dec 2026 10:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N5Njklv9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 684B61F000CE;
-	Fri,  4 Dec 2026 10:22:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a8RpvoS6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8BD81F000C2;
+	Fri,  4 Dec 2026 10:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379772;
-	bh=ArbyfvBsLMAkeGH+KLpXspVpTdrWhsYSJUlh/qjoiOw=;
+	s=korg; t=1796379775;
+	bh=HD+DzJeTLZug5T54hCE/L7Q6YCbwsqqp8OKLFPtvSKw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N5Njklv9LSbY8DGKHsrFxvDW8k1EuMNHt4WSiXe4Lc1XmVbBD9F30YaO0x26AyvpB
-	 EDBn7b1tZbFHLfnUSiRVQLMeZgPt1LMg8CjNV/frds3jvT9/LmrtLn2xdm5QUBlqOl
-	 UjdPVA9rQYso0xRKlELHg8K5wzHf5VXogTVUIW+E=
+	b=a8RpvoS60X0Yngz/uK2FiVvX5iilTT4+DWru7NQC3zOPPLIsYL4PJ+OxuY9nu290J
+	 HupFBmbSybfWibpaUZqEe4+5MobQ7zVOUcK2yCCuwNiwa2IRdWU6VHpKBmXY7vtdbW
+	 v8TM8ZbUjnZZpIbcCl7dZ/ojxLFNeXgMu5EETpZI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 054/555] ipv6: Remove IPV6_ADDRFORM.
-Date: Fri,  4 Dec 2026 19:01:37 +0900
-Message-ID: <20261204100608.520320709@linuxfoundation.org>
+Subject: [PATCH 6.12 055/555] iio: proximity: sx9360: fix sampling frequency write and available range
+Date: Fri,  4 Dec 2026 19:01:38 +0900
+Message-ID: <20261204100608.574416510@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,266 +68,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit 31c5ea8a3296e1486ac34bccea452bfe8c0bb1f9 ]
+commit d252425c1533bfacd5940faa3371af82196bff5b upstream.
 
-Recently, IPV6_ADDRFORM has received many AI-driven bug reports.
-Fixing them properly would needlessly churn the fast paths in TCP
-and UDP.
+GNRL_CTRL1/2 hold the scan period in units of 8192 / FOSC, but
+sx9360_set_samp_freq() computes freq * 8192 / FOSC and mis-scales val2,
+which is in micro units. Any integer frequency then programs a period
+of 0, and fractional parts above ~0.26 Hz overflow the int, writing
+0x10 to GNRL_CTRL1 outside the SCANPERIOD field.
 
-IPV6_ADDRFORM was initially introduced in RFC 2133 in 1997,
-but only two years later, it was removed from RFC 2553 in 1999.
+Compute FOSC / (freq * 8192), rounded to the closest value, and reject
+frequencies outside the 1..2047 period range.
 
-In 2026, modern applications natively support dual-stack sockets;
-notably, systemd's socket activation does not use IPV6_ADDRFORM.
+The available range doesn't match the limits in the comments next to it
+either: 4 MHz / 8192 is 488.28125 Hz, not 448.28125 Hz,
+4 MHz / (8192 * 2047) is 0.238535 Hz, and (max - min) / 2047 is
+0.238419 Hz. Use those values.
 
-Also, getsockopt(IPV6_ADDRFORM) can be replaced with SO_DOMAIN.
-
-Let's remove IPV6_ADDRFORM.
-
-Later, we can remove sk->sk_prot_creator and revert commit
-c26c192c3d48 ("udp: properly deal with xfrm encap and ADDRFORM").
-
-Reported-by: Daehyeon Ko <4ncienth@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260902010408.1057857-1-4ncienth@gmail.com/
-Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260824033331.1084971-1-imv4bel@gmail.com/
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260904033543.2635540-3-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Hyunwoo Kim: Remove UDP-Lite handling from the IPV6_ADDRFORM
-  set/get branches on 6.12.y. ]
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+Fixes: 1cdb4c47f7f5 ("iio:proximity:sx9360: Add sx9360 support")
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+[ Context: <linux/acpi.h> and <linux/mod_devicetable.h> are still
+included here. ]
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/net.h      |  2 +-
- net/core/sock.c          |  4 +-
- net/ipv4/af_inet.c       |  3 --
- net/ipv6/af_inet6.c      |  4 --
- net/ipv6/ipv6_sockglue.c | 95 ----------------------------------------
- 5 files changed, 2 insertions(+), 106 deletions(-)
+ drivers/iio/proximity/sx9360.c | 29 +++++++++++++++++++++++------
+ 1 file changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/net.h b/include/linux/net.h
-index c6d92428c71a5..6d2241615532b 100644
---- a/include/linux/net.h
-+++ b/include/linux/net.h
-@@ -144,7 +144,7 @@ struct socket {
+diff --git a/drivers/iio/proximity/sx9360.c b/drivers/iio/proximity/sx9360.c
+index 2b90bf45a2012..10ab7aa352f95 100644
+--- a/drivers/iio/proximity/sx9360.c
++++ b/drivers/iio/proximity/sx9360.c
+@@ -15,11 +15,13 @@
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
+ #include <linux/log2.h>
++#include <linux/math64.h>
+ #include <linux/mod_devicetable.h>
+ #include <linux/module.h>
+ #include <linux/pm.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/units.h>
  
- 	struct file		*file;
- 	struct sock		*sk;
--	const struct proto_ops	*ops; /* Might change with IPV6_ADDRFORM or MPTCP. */
-+	const struct proto_ops	*ops; /* Might change with MPTCP. */
+ #include <linux/iio/iio.h>
  
- 	struct socket_wq	wq;
+@@ -45,6 +47,7 @@
+ #define SX9360_REG_GNRL_CTRL1_SCANPERIOD_MASK GENMASK(2, 0)
+ #define SX9360_REG_GNRL_CTRL2		0x12
+ #define SX9360_REG_GNRL_CTRL2_PERIOD_102MS	0x32
++#define SX9360_REG_GNRL_SCANPERIOD_MAX		GENMASK(10, 0)
+ #define SX9360_REG_GNRL_REG_2_PERIOD_MS(_r)	\
+ 	(((_r) * 8192) / (SX9360_FOSC_HZ / 1000))
+ #define SX9360_REG_GNRL_FREQ_2_REG(_f)  (((_f) * 8192) / SX9360_FOSC_HZ)
+@@ -184,9 +187,9 @@ static const struct {
+ 	int val;
+ 	int val2;
+ } sx9360_samp_freq_interval[] = {
+-	{ 0, 281250 },  /* 4MHz / (8192 * 2047) */
+-	{ 0, 281250 },
+-	{ 448, 281250 },  /* 4MHz / 8192 */
++	{ 0, 238535 },  /* 4MHz / (8192 * 2047) */
++	{ 0, 238419 },
++	{ 488, 281250 },  /* 4MHz / 8192 */
  };
-diff --git a/net/core/sock.c b/net/core/sock.c
-index c71b175d13206..b77cb9cfcdb29 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -765,7 +765,7 @@ bool sk_mc_loop(const struct sock *sk)
- 	sk = sk_const_to_full_sk(sk);
- 	if (!sk)
- 		return true;
--	/* IPV6_ADDRFORM can change sk->sk_family under us. */
+ 
+ static const struct regmap_range sx9360_writable_reg_ranges[] = {
+@@ -378,11 +381,25 @@ static int sx9360_read_avail(struct iio_dev *indio_dev,
+ static int sx9360_set_samp_freq(struct sx_common_data *data,
+ 				int val, int val2)
+ {
+-	int reg;
++	unsigned int period_ticks;
++	u64 freq_uHz;
+ 	__be16 buf;
+ 
+-	reg = val * 8192 / SX9360_FOSC_HZ + val2 * 8192 / (SX9360_FOSC_MHZ);
+-	buf = cpu_to_be16(reg);
++	if (val < 0 || val2 < 0)
++		return -EINVAL;
 +
- 	switch (READ_ONCE(sk->sk_family)) {
- 	case AF_INET:
- 		return inet_test_bit(MC_LOOP, sk);
-@@ -3849,7 +3849,6 @@ int sock_common_getsockopt(struct socket *sock, int level, int optname,
- {
- 	struct sock *sk = sock->sk;
++	freq_uHz = (u64)val * MICROHZ_PER_HZ + val2;
++	if (!freq_uHz)
++		return -EINVAL;
++
++	/* The register holds the scan period in ticks of 8192 FOSC cycles. */
++	period_ticks = DIV64_U64_ROUND_CLOSEST((u64)SX9360_FOSC_HZ * MICROHZ_PER_HZ,
++					       freq_uHz * 8192);
++	if (!period_ticks || period_ticks > SX9360_REG_GNRL_SCANPERIOD_MAX)
++		return -EINVAL;
++
++	buf = cpu_to_be16(period_ticks);
++
+ 	guard(mutex)(&data->mutex);
  
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	return READ_ONCE(sk->sk_prot)->getsockopt(sk, level, optname, optval, optlen);
- }
- EXPORT_SYMBOL(sock_common_getsockopt);
-@@ -3876,7 +3875,6 @@ int sock_common_setsockopt(struct socket *sock, int level, int optname,
- {
- 	struct sock *sk = sock->sk;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	return READ_ONCE(sk->sk_prot)->setsockopt(sk, level, optname, optval, optlen);
- }
- EXPORT_SYMBOL(sock_common_setsockopt);
-diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-index b67c20019978a..b61d07620c1fd 100644
---- a/net/ipv4/af_inet.c
-+++ b/net/ipv4/af_inet.c
-@@ -575,7 +575,6 @@ int inet_dgram_connect(struct socket *sock, struct sockaddr *uaddr,
- 	if (addr_len < sizeof(uaddr->sa_family))
- 		return -EINVAL;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 
- 	if (uaddr->sa_family == AF_UNSPEC)
-@@ -776,7 +775,6 @@ int inet_accept(struct socket *sock, struct socket *newsock,
- {
- 	struct sock *sk1 = sock->sk, *sk2;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	arg->err = -EINVAL;
- 	sk2 = READ_ONCE(sk1->sk_prot)->accept(sk1, arg);
- 	if (!sk2)
-@@ -861,7 +859,6 @@ void inet_splice_eof(struct socket *sock)
- 	if (unlikely(inet_send_prepare(sk)))
- 		return;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	if (prot->splice_eof)
- 		prot->splice_eof(sock);
-diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
-index 5cbb20e3788c4..3b701dbb4691d 100644
---- a/net/ipv6/af_inet6.c
-+++ b/net/ipv6/af_inet6.c
-@@ -444,7 +444,6 @@ int inet6_bind_sk(struct sock *sk, struct sockaddr *uaddr, int addr_len)
- 	const struct proto *prot;
- 	int err = 0;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	/* If the socket has its own bind function then use it. */
- 	if (prot->bind)
-@@ -583,7 +582,6 @@ int inet6_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 	case SIOCSIFDSTADDR:
- 		return addrconf_set_dstaddr(net, argp);
- 	default:
--		/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 		prot = READ_ONCE(sk->sk_prot);
- 		if (!prot->ioctl)
- 			return -ENOIOCTLCMD;
-@@ -654,7 +652,6 @@ int inet6_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
- 	if (unlikely(inet_send_prepare(sk)))
- 		return -EAGAIN;
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	return INDIRECT_CALL_2(prot->sendmsg, tcp_sendmsg, udpv6_sendmsg,
- 			       sk, msg, size);
-@@ -673,7 +670,6 @@ int inet6_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 	if (likely(!(flags & MSG_ERRQUEUE)))
- 		sock_rps_record_flow(sk);
- 
--	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
- 	prot = READ_ONCE(sk->sk_prot);
- 	err = INDIRECT_CALL_2(prot->recvmsg, tcp_recvmsg, udpv6_recvmsg,
- 			      sk, msg, size, flags, &addr_len);
-diff --git a/net/ipv6/ipv6_sockglue.c b/net/ipv6/ipv6_sockglue.c
-index 0f1242138d176..df5858ffa058f 100644
---- a/net/ipv6/ipv6_sockglue.c
-+++ b/net/ipv6/ipv6_sockglue.c
-@@ -557,93 +557,7 @@ int do_ipv6_setsockopt(struct sock *sk, int level, int optname,
- 		rtnl_lock();
- 	sockopt_lock_sock(sk);
- 
--	/* Another thread has converted the socket into IPv4 with
--	 * IPV6_ADDRFORM concurrently.
--	 */
--	if (unlikely(sk->sk_family != AF_INET6))
--		goto unlock;
--
- 	switch (optname) {
--
--	case IPV6_ADDRFORM:
--		if (optlen < sizeof(int))
--			goto e_inval;
--		if (val == PF_INET) {
--			if (sk->sk_type == SOCK_RAW)
--				break;
--
--			if (sk->sk_protocol == IPPROTO_UDP ||
--			    sk->sk_protocol == IPPROTO_UDPLITE) {
--				struct udp_sock *up = udp_sk(sk);
--				if (up->pending == AF_INET6) {
--					retv = -EBUSY;
--					break;
--				}
--			} else if (sk->sk_protocol == IPPROTO_TCP) {
--				if (sk->sk_prot != &tcpv6_prot) {
--					retv = -EBUSY;
--					break;
--				}
--			} else {
--				break;
--			}
--
--			if (sk->sk_state != TCP_ESTABLISHED) {
--				retv = -ENOTCONN;
--				break;
--			}
--
--			if (ipv6_only_sock(sk) ||
--			    !ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
--				retv = -EADDRNOTAVAIL;
--				break;
--			}
--
--			__ipv6_sock_mc_close(sk);
--			__ipv6_sock_ac_close(sk);
--
--			if (sk->sk_protocol == IPPROTO_TCP) {
--				struct inet_connection_sock *icsk = inet_csk(sk);
--
--				sock_prot_inuse_add(net, sk->sk_prot, -1);
--				sock_prot_inuse_add(net, &tcp_prot, 1);
--
--				/* Paired with READ_ONCE(sk->sk_prot) in inet6_stream_ops */
--				WRITE_ONCE(sk->sk_prot, &tcp_prot);
--				/* Paired with READ_ONCE() in tcp_(get|set)sockopt() */
--				WRITE_ONCE(icsk->icsk_af_ops, &ipv4_specific);
--				WRITE_ONCE(sk->sk_socket->ops, &inet_stream_ops);
--				WRITE_ONCE(sk->sk_family, PF_INET);
--				tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
--			} else {
--				struct proto *prot = &udp_prot;
--
--				if (sk->sk_protocol == IPPROTO_UDPLITE)
--					prot = &udplite_prot;
--
--				sock_prot_inuse_add(net, sk->sk_prot, -1);
--				sock_prot_inuse_add(net, prot, 1);
--
--				/* Paired with READ_ONCE(sk->sk_prot) in inet6_dgram_ops */
--				WRITE_ONCE(sk->sk_prot, prot);
--				WRITE_ONCE(sk->sk_socket->ops, &inet_dgram_ops);
--				WRITE_ONCE(sk->sk_family, PF_INET);
--			}
--
--			/* Disable all options not to allocate memory anymore,
--			 * but there is still a race.  See the lockless path
--			 * in udpv6_sendmsg() and ipv6_local_rxpmtu().
--			 */
--			np->rxopt.all = 0;
--
--			inet6_cleanup_sock(sk);
--
--			module_put(THIS_MODULE);
--			retv = 0;
--			break;
--		}
--		goto e_inval;
--
- 	case IPV6_V6ONLY:
- 		if (optlen < sizeof(int) ||
- 		    inet_sk(sk)->inet_num)
-@@ -1107,15 +1021,6 @@ int do_ipv6_getsockopt(struct sock *sk, int level, int optname,
- 	if (copy_from_sockptr(&len, optlen, sizeof(int)))
- 		return -EFAULT;
- 	switch (optname) {
--	case IPV6_ADDRFORM:
--		if (sk->sk_protocol != IPPROTO_UDP &&
--		    sk->sk_protocol != IPPROTO_UDPLITE &&
--		    sk->sk_protocol != IPPROTO_TCP)
--			return -ENOPROTOOPT;
--		if (sk->sk_state != TCP_ESTABLISHED)
--			return -ENOTCONN;
--		val = sk->sk_family;
--		break;
- 	case MCAST_MSFILTER:
- 		if (in_compat_syscall())
- 			return compat_ipv6_get_msfilter(sk, optval, optlen, len);
+ 	return regmap_bulk_write(data->regmap, SX9360_REG_GNRL_CTRL1, &buf,
 -- 
 2.53.0
 
