@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388334;
-	b=QPMQRgIDsMD6nVjk8ibyxFRKuc7KdmmHdEEs3wpvtFumGVLPQTLZ6723q+IrQIrHsKD5
-	 hpXZFpsDosjof0nk5Sdv3gqhOcKDBLXZN7fc5C7bP6abrs6zfTobgSflgIwuWj9HcXU1u
-	 uT4mo8NaLmIZhx7tXnt+c10nmll9S47Y43qASr4LYuOWjig3tzfnUFxc7k07OSFvp+cxW
-	 ubFZVNjTzXiyKXFNeloQzk9ZJcIMr0v1ngfU/YzwZPPYuoSPW8JjhdFmSifvx3dadZk9c
-	 tGH9lXedbEsiYuPgxSbtvg3gbvn6NvqRoEU4niFN/lltsfjH2sFAUbNDKHu+v2qi3EQ==
+	t=1796388338;
+	b=iEKY4JbucD9oP4w648FPyU0KmVLFpMMXPe9igQWqzbtbFiDj91zkABW6vyL3pJ5sN/pj
+	 rh9IW67Jq7rplWLegAof4XET0aJxqdkmDUjr1KI+alazgucF3w7DhZUScqdhm1qGZjp9Y
+	 JFUfwo5K/C+VPI0oPgTR/grbjq8irCJ1ZUlzqwRxkQOMbTNZLVoyb6oPLMxuTRzW9e1+U
+	 PnSLTEVzFE2+Qxs+wmt9E/5Mfkh/vM2J/aXl2ugXUrG088QyUSEuSbS1iiVi5vrdw8K/B
+	 uNTLK4qMMXoad0kcaEHCTfP/wsN+DTmfNLNSGdnWE9c/1ozF+J/ncXpj3jk7oasD4Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388338;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=awQnlmbAxu7fHO86cKswnaPYObW2tH2x8u5eSvY6ctQ=;
-	b=rc/ip1cl2Woq1wbEWyzkZ0a0gQc/NKrTCK431jzCg+OAVtZ5lHibn1lF81/BuQhQtSx8
-	 HC49Rsgn+ynZ1ps8V4ANEGE6cO20RGUZdhstpG0dCUv+5rF0R0qaIjadz7AnjWiJBAVki
-	 4nlXYYjI8/jEIbDbfPEg3VBwJ8ALowtklmPZ2RvOIfELrRpA8WA2RdbZ598W2yFkEYpRk
-	 RnDXNR2SrPS1nY/upvg4f6JRyMcEQ73oc24D09+U93ycgf/8bF1W3VAg1pAieqC1SO+bH
-	 sclrZhHLOjfwtg3YPR91zKCqODMTLvY550zM5rYoegfaB5e737q30PYV7jW1p7KXhXg==
+	bh=xgnk07+oFT4o9FjLeyyK/s/EINfYinys9yZl0K2vjvo=;
+	b=uMRda5bBvdiEtW6kwGwN633Kz3/btqmd1GUjK5ilzC1wHb1ZsinKC6zLD9/Ix95Im4Tc
+	 zRI0iJaACvwVTzzxR97yBN5qqsTGhomeIGWoxE+gBp92pKX6gDrxdtmj2EIRlrKaQySk8
+	 HOVJ8O8OjQfPhr/oo77MswrvqDSeLLnFPQ6fgkWpFx0DspwC2InmN4ZW2ma6ARdUQy6Qd
+	 Vm+WBqKV/J+2Zo8vuZGA5UvQXaph+n/TP7OMiLgRHkpg4PRQescLv46kCciFahS1ttil5
+	 6aal5STe0Qq4IFqRrHgfU/qYOk79KQMv77cA3DamZQjuWEGLJUt/HjBAUOxfFrzHWsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Dz/D08/D";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Xp/xMy4E";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCA8606A330;
-	Fri,  4 Dec 2026 12:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4C7606A32D;
+	Fri,  4 Dec 2026 12:45:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dz/D08/D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4B51F00937;
-	Fri,  4 Dec 2026 12:45:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xp/xMy4E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D3A1F00939;
+	Fri,  4 Dec 2026 12:45:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388334;
-	bh=awQnlmbAxu7fHO86cKswnaPYObW2tH2x8u5eSvY6ctQ=;
+	s=korg; t=1796388337;
+	bh=xgnk07+oFT4o9FjLeyyK/s/EINfYinys9yZl0K2vjvo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dz/D08/DJ3IJ4NI0h0k9Mmq5VYP6ExI6pwDy/vjFxoZcLVMyH+GZ2FIq0OY1Er3AA
-	 VfCGS7nsPGTPOMYXEZOSR0W9t6D6eU8kUdrTxteYwPwwqSiUmiFMkRaKPzPy4kOfKQ
-	 H3zDGRVRILz6ThsZimWDE8EnMWRNN7ThqMO1dbC0=
+	b=Xp/xMy4EKO3h5iCJE/+vY+kAKF0LfOuPTypRrDnPyE661G1NbJrRmyMcaHxx77T2i
+	 kR069neFYhhvIdJRCrHsScJLigFh2ijLuTyeVLwXSdprtNuSjX0ZSVcM3Qp5+VSHS/
+	 OSitvvuY8Mj9fFq+BQmnY77R/sGFn7X5hhqV7zyM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sinan Polat <sinan86polat@gmail.com>,
+	syzbot+94dac3c75477e184f0b0@syzkaller.appspotmail.com,
 	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.1 0574/1059] dm-integrity: dont recalculate with HMAC because of a dirty bitmap
-Date: Fri,  4 Dec 2026 19:01:45 +0900
-Message-ID: <20261204100659.036615568@linuxfoundation.org>
+Subject: [PATCH 6.1 0575/1059] dm-integrity: dont attempt to commit journal on disabled device
+Date: Fri,  4 Dec 2026 19:01:46 +0900
+Message-ID: <20261204100659.063201504@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,77 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sinan Polat <sinan86polat@gmail.com>
+From: Mikulas Patocka <mpatocka@redhat.com>
 
-commit 875a7161fe1574205293c36f7bbd0815023e48a1 upstream.
+commit e5e03918fbec31f0c896f4f43c2bd2aadf35d43d upstream.
 
-Commit 5c02406428d5 ("dm integrity: conditionally disable "recalculate"
-feature") refuses a superblock with SB_FLAG_RECALCULATING if a keyed
-hash is used without "legacy_recalculate". Otherwise someone who can
-write to the device, but does not know the key, could modify data and
-have the kernel compute valid tags for it.
+If the device is disabled due to an error, we shouldn't attempt to flush
+the journal. We jump straight to the label release_flush_bios, that will
+call do_endio on all queued bios. do_endio will terminate the bios with
+the error.
 
-dm_integrity_resume() can still start the same recalculation in J or D
-mode: if SB_FLAG_DIRTY_BITMAP is set and the bitmap is not clear, or
-log2_blocks_per_bitmap_bit does not match, it sets
-SB_FLAG_RECALCULATING and recalc_sector = 0. The superblock is not
-authenticated unless fix_hmac and journal_mac are both used, so the
-flag can be set offline. Resume also runs on the first activation.
+This fixes WARN_ON in the function pad_uncommitted reported by syzkaller.
 
-Apply the constructor's policy there. If recalculation is not allowed,
-log an error and keep the existing tags, so modified blocks fail
-verification. This also avoids queueing recalc_work on a NULL
-recalc_wq when internal_hash is not used.
-
-Fixes: 5c02406428d5 ("dm integrity: conditionally disable "recalculate" feature")
+Reported-by: syzbot+94dac3c75477e184f0b0@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=94dac3c75477e184f0b0
+Fixes: 7eada909bfd7 ("dm: add integrity target")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Sinan Polat <sinan86polat@gmail.com>
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-integrity.c |   24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ drivers/md/dm-integrity.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 --- a/drivers/md/dm-integrity.c
 +++ b/drivers/md/dm-integrity.c
-@@ -3267,6 +3267,24 @@ static bool superblock_changed(struct dm
- 	       memcmp(ic->sb->salt, ic->sb_copy->salt, SALT_SIZE) != 0;
- }
+@@ -2460,6 +2460,11 @@ static void integrity_commit(struct work
  
-+/*
-+ * The superblock is authenticated only if fix_hmac and journal_mac are used,
-+ * so SB_FLAG_DIRTY_BITMAP may have been set by someone who doesn't know the
-+ * key. Apply the policy that the constructor applies to SB_FLAG_RECALCULATING.
-+ */
-+static bool dm_integrity_may_recalc_dirty_bitmap(struct dm_integrity_c *ic)
-+{
-+	if (!ic->internal_hash) {
-+		DMERR("Dirty bitmap found, but internal_hash is not used");
-+		return false;
+ 	spin_lock_irq(&ic->endio_wait.lock);
+ 	flushes = bio_list_get(&ic->flush_bio_list);
++	if (unlikely(dm_integrity_failed(ic))) {
++		wake_up_locked(&ic->endio_wait);
++		spin_unlock_irq(&ic->endio_wait.lock);
++		goto release_flush_bios;
 +	}
-+	if (dm_integrity_disable_recalculate(ic)) {
-+		DMERR("Dirty bitmap found, but HMAC recalculation requires \"legacy_recalculate\"");
-+		return false;
-+	}
-+	return true;
-+}
-+
- static void dm_integrity_resume(struct dm_target *ti)
- {
- 	struct dm_integrity_c *ic = (struct dm_integrity_c *)ti->private;
-@@ -3354,8 +3372,10 @@ static void dm_integrity_resume(struct d
- 			if (!(ic->sb->log2_blocks_per_bitmap_bit == ic->log2_blocks_per_bitmap_bit &&
- 			      block_bitmap_op(ic, ic->journal, 0, ic->provided_data_sectors, BITMAP_OP_TEST_ALL_CLEAR)) ||
- 			    ic->reset_recalculate_flag) {
--				ic->sb->flags |= cpu_to_le32(SB_FLAG_RECALCULATING);
--				ic->sb->recalc_sector = cpu_to_le64(0);
-+				if (dm_integrity_may_recalc_dirty_bitmap(ic)) {
-+					ic->sb->flags |= cpu_to_le32(SB_FLAG_RECALCULATING);
-+					ic->sb->recalc_sector = cpu_to_le64(0);
-+				}
- 			}
- 			init_journal(ic, 0, ic->journal_sections, 0);
- 			replay_journal(ic);
+ 	if (unlikely(ic->mode != 'J')) {
+ 		spin_unlock_irq(&ic->endio_wait.lock);
+ 		dm_integrity_flush_buffers(ic, true);
+@@ -4669,7 +4674,6 @@ try_smaller_buffer:
+ 		r = create_journal(ic, &ti->error);
+ 		if (r)
+ 			goto bad;
+-
+ 	}
+ 
+ 	if (ic->mode == 'B') {
 
 
