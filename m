@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381363;
-	b=v8zZgvQ5gXTw4rPvVVkYdDgC2Y8DZ0ZjqC0l2/lpqwD8fz2r/grWOfMWgYvSk7+hannh
-	 e/H+eHkc0dAEwoU03IrjI6sP4fc6XpEsALUK5WvL/ruKuw5wFZqimUSbnepoK98wqN3kW
-	 s+TsQAUN3ewisKEI5mTBntHCawBVluIC/Ab69ElG+utrecna0lqWmMmlBd6j/Bz6jgr3d
-	 DN2saLTnMvhmh0ke0DGoOCa4IuOpLWI7GRKs6sweX1N5FXM7dpfHkST54SSLA2tNsixG6
-	 xziUSKgNX6QwqjOjUUo8z+FQrXeoBQ0nSZaXlrLK2piknnXd9x9XT6Q6kdxgjlQXEaQ==
+	t=1796381365;
+	b=udYNIlz0xU6KidjNiL9Bhg/WTIpegfu9v60mVTWVMRVoRTUgndmXZOD5SWFeFy5BY4KE
+	 7Ysm+2cE9ylTuA6B18UGYbzTtmtOyBcpPWdV+3LxDIVbA/jQ9vJUUzrJm3f2+AddatbrX
+	 FLgdoywtQnD3bT5N9hHg621VHff83s3A+r4pXfK11XvzjTu9YTVDxhgMpWtDwk05toDgI
+	 mXjrgeIdNExJjJGt75qGCUti/ZrHRRQRYcHBQOAc7U0eZwv/dD3iEOa7RcdmiIANs518o
+	 Cl4W5i8XSoDbFqSbLHsL73riV1s8Z96MCmPmNkaTv5DEYkDAuIS0+mSWyoXzE8LMIJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CIDnJkmDFmXBoDFPq16RmcpSiFDoI/tFyVLU1CfBQco=;
-	b=omOLzIHxD/zTK3OkVrk4qZnQDB5N/BavmpTmmuSSdawGLRJmtMhQ6oaxWtSwjQmi2oFN
-	 TnOzSjMG9kfFnyJdo67rkaGtrUseHsTondZNkqicVq8qTm8Ix7Lm1/LClv09F+n/KmHwR
-	 XWb1Ep5+voLV0471JDwnXtcAe0x04D5yH1LNXjIhex2XP0fR4wbgx8+xAqy+IwinLNSY5
-	 cYdN7Ul6lBAQZ2sNUaRYTMlnJfh8WJuqwX+Il4wk+NSltKbVs1bli7rGi651RCoui/yUu
-	 sPWILoMz7DTikCfwlEi6QpIVLxo8sBlaplj0AAVKM4/82zmvdycnK0onvFv/3y2jG+g==
+	bh=unU3uRo3+zHl2u2xSXlrFdXizwnJCL44EhqaMqK1R7g=;
+	b=0A5AcrQRbUdjB6Bt4Hp/lQcGldjzQLUDFw8ORsLT83EWnOBWh9SqCEV242d5iYflfWMc
+	 BBK8ggW/LwzhJyh4jiz4PZHYMcsuAjmia5FbCE6X2DJV6trPW3KeGl0qzboG1XU3/2wEl
+	 /nmkWO0HtNIAvI9yZjdtoGvNhopFKWkPzUlfQnlH3T06Is5wLdkAIIfdnsjRq2LSIYPVV
+	 /glKa7MJBtgi01v3rP8W8B1k/ZihfEv/zx+sVNKqjlX+Cu3drp/y3uLwQJqVceidd0oPg
+	 H2HVoVWs3Qm09v5HKl5WeUQizyqpAW+bORfV1rS6Ej7j1et3LBju5JuXNj8EzgU13wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nq3TwfLM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Td/C1QZT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF60A606A680;
-	Fri,  4 Dec 2026 10:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE51606A336;
+	Fri,  4 Dec 2026 10:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nq3TwfLM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 687551F00897;
-	Fri,  4 Dec 2026 10:49:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Td/C1QZT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C9D71F0092C;
+	Fri,  4 Dec 2026 10:49:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381362;
-	bh=CIDnJkmDFmXBoDFPq16RmcpSiFDoI/tFyVLU1CfBQco=;
+	s=korg; t=1796381365;
+	bh=unU3uRo3+zHl2u2xSXlrFdXizwnJCL44EhqaMqK1R7g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nq3TwfLMXnIMH4CmtcQSMVfeHYWecKVw2lzLyosYwZ0SWU1k0XcgJPU8Fk4G7KTAs
-	 pzohK05qU76xkH3f/x/RowusfNHXI2jN6PUv55ZLtsYpLSQy5VyE2qsDqO6U2iVo8M
-	 okXC8gRf2YujH9TJlzC+ESdITxaiMuKPYpOwdTnw=
+	b=Td/C1QZTFrkYLjuJtEqCWmSEf/1z4LF/j5eQm+bEM3rTSVFjAkNZQ0SDLZ0nnQa9o
+	 9rb1hsZl2TNiZtoZGqul6wJ5hSUstQBGgKR5pwA3/B4zbNecIXljvx33ehBrntC1zD
+	 anLrpbWZOeuJ9SpDPMiQ1bxG+vaI5w6BVedzrN8g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 672/742] tracing/filters: Fix MATCH_END_ONLY regex matching for fixed-size strings
-Date: Fri,  4 Dec 2026 19:08:56 +0900
-Message-ID: <20261204100652.917891122@linuxfoundation.org>
+Subject: [PATCH 7.3 673/742] tracing/filters: Handle out-of-range CPU for OP_NE in cpumask comparison
+Date: Fri,  4 Dec 2026 19:08:57 +0900
+Message-ID: <20261204100652.945158125@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,101 +69,38 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit b82178ad9e282e20c3f3636bde5c52143ed5b933 upstream.
+commit 87e0a196153e983a4d95903e7422b7d766cd37cf upstream.
 
-regex_match_end() calculates string length as "len - 1", assuming @len
-is the string length including trailing '\0'. For dynamic strings
-(filter_pred_strloc) and pointer strings (filter_pchar), this assumption
-holds and allows O(1) constant-time suffix matching.
+In filter_pred_##size##_cpumask(), if the event's scalar CPU value is
+out of range (cpu >= nr_cpu_ids), it unconditionally returns 0.
 
-However, for fixed-size string fields (FILTER_STATIC_STRING) and "comm"
-(FILTER_COMM), the callers pass the buffer capacity rather than the
-actual string length (field->size for filter_pred_string, and
-TASK_COMM_LEN for filter_pred_comm). Because these buffers hold
-null-terminated strings (e.g. prev_comm in sched_switch holding "bash"
-in a 16-byte buffer), regex_match_end() tests against the tail of the
-buffer capacity (typically trailing '\0' padding at offset 13) rather
-than the actual string end. Consequently, suffix matching like
-comm ~ "*sh" or prev_comm ~ "*sh" fails for all strings shorter than
-the buffer capacity.
+However, if the predicate operation is OP_NE (e.g., field != CPUS{0,1}),
+an out-of-range CPU cannot match any valid CPU in the user-provided
+cpumask and the condition is satisfied. Returning 0 produces a false
+negative.
 
-Furthermore, for trace events like ftrace/print (trace_marker), the
-"buf" field is defined with size 0, denoting an unbounded NUL-terminated
-string. regex_match_end() and regex_match_end_str() return 0 when len
-is 0, causing suffix matching to fail on ftrace/print events as well.
-
-To fix this without penalizing dynamic and pointer strings with an
-unnecessary scan on every event:
-- Introduce regex_match_end_str() using strnlen(str, len) for fixed-size
-  buffers (FILTER_COMM and FILTER_STATIC_STRING with field->size > 0).
-- Introduce regex_match_end_dynstr() using strlen(str) for unbounded
-  strings (FILTER_STATIC_STRING with field->size == 0).
-
-Assign these match callbacks in parse_pred() when MATCH_END_ONLY is
-requested.
+Return "pred->op == OP_NE" instead of 0 when cpu >= nr_cpu_ids.
 
 Cc: stable@vger.kernel.org
-Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
-Fixes: 10f20e9f9da9 ("tracing: Have zero size length in filter logic be full string")
-Link: https://patch.msgid.link/179323785497.740114.7643531772387726730.stgit@devnote2
+Fixes: 3cbec9d7b93d ("tracing/filters: Enable filtering a scalar field by a cpumask")
+Link: https://patch.msgid.link/179323787340.740114.14434420599496956193.stgit@devnote2
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_filter.c |   32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ kernel/trace/trace_events_filter.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/kernel/trace/trace_events_filter.c
 +++ b/kernel/trace/trace_events_filter.c
-@@ -1064,6 +1064,30 @@ static int regex_match_end(char *str, st
- 	return 0;
+@@ -756,7 +756,7 @@ static int filter_pred_##size##_cpumask(
+ 	unsigned int cpu = *addr;						\
+ 										\
+ 	if (cpu >= nr_cpu_ids)							\
+-		return 0;							\
++		return pred->op == OP_NE;					\
+ 										\
+ 	return do_filter_scalar_cpumask(pred->op, cpu, pred->mask);		\
  }
- 
-+static int regex_match_end_str(char *str, struct regex *r, int len)
-+{
-+	int slen;
-+
-+	if (len < r->len)
-+		return 0;
-+
-+	slen = strnlen(str, len);
-+	if (slen >= r->len &&
-+	    memcmp(str + slen - r->len, r->pattern, r->len) == 0)
-+		return 1;
-+	return 0;
-+}
-+
-+static int regex_match_end_dynstr(char *str, struct regex *r, int len)
-+{
-+	int slen = strlen(str);
-+
-+	if (slen >= r->len &&
-+	    memcmp(str + slen - r->len, r->pattern, r->len) == 0)
-+		return 1;
-+	return 0;
-+}
-+
- static int regex_match_glob(char *str, struct regex *r, int len)
- {
- 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
-@@ -2006,10 +2030,18 @@ static int parse_pred(const char *str, v
- 
- 		if (field->filter_type == FILTER_COMM) {
- 			pred->fn_num = FILTER_PRED_FN_COMM;
-+			if (pred->regex->match == regex_match_end)
-+				pred->regex->match = regex_match_end_str;
- 
- 		} else if (field->filter_type == FILTER_STATIC_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRING;
- 			pred->regex->field_len = field->size;
-+			if (pred->regex->match == regex_match_end) {
-+				if (!field->size)
-+					pred->regex->match = regex_match_end_dynstr;
-+				else
-+					pred->regex->match = regex_match_end_str;
-+			}
- 
- 		} else if (field->filter_type == FILTER_DYN_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRLOC;
 
 
