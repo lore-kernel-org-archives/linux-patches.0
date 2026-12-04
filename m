@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385183;
-	b=XYYtDlwfEEAEfqoW3J2CCloPYQ35TIe2I67aLykujPc7BzTkcOswsNzTY1dCiQuqsLdi
-	 61S8agva6Kmr28AtOTo3YJ1JFzLYDP1DwnuSrCyr1suuUAMWKNr0mmbJGBwuCdCCiObTK
-	 aRoQvv+z4mD28IgwrDjkhV8COSHheyTHdGOMBnYwTcGymUcdOhmEIL3OOQjG+OSid3Sp7
-	 Kp9uErZ0wrJy/z6c0hwIiy2RHUv38Vq0SNFUsUSgE7asYkDDo5MaaUDOf7bXuKTiM9bAW
-	 +Ece0oYZWza+5DVqZIpbJC3d0sMo/fm1BbMo4JTtDdjSUEwjbm7Pyrky2cewvGyqCBw==
+	t=1796385185;
+	b=ovI7Dpr9pFf1i7QeJxukjCnYq5yGoCE5eD+DQ6tjMWlyByN4j3bCMOkAk5T0FxYMfMlK
+	 lEsWq8zcIf9xEO9yFv9z7xofiUMucK2WpCPT5Yev3VFExgVYrdUma3OAPDH8otsJ0rOHD
+	 AQU8fEPDRLGumckCQctc1dlJ08ac1Vwosm6GykZK4kx0XXOT3ZNQs6NTE/ciyPzSd6gGV
+	 wtoirYWr8a+L0msdcj5mVxA9mChrM0v1xIrpPWdz5TMT1BtKOZWZIpH9zJyy4GdpN3652
+	 dTUEqkzpBBOIm3m/EmVAY4Jd3Yn8iuj7zhoyX314dflPPcflYjpxrFDWnWfAaiUqVwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385185;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jWGn5bORgcqXJ8yeeQ0xyfkpxH0G3GH9Y/eknBrGsuQ=;
-	b=z3iX22SujzFVEkKsF/rOYitrpotBmBPABhL7W5j/WRBMpydkJvuy/l4fQ5+hAp5wOLeY
-	 Qet9Y9xLX9Ic4j+eHSiQFuTHL1Rl0kwa+Wz8IqiTMqwZgDl5mhMC0j7ef6f1jF5KfGiKy
-	 nGYWXNGXCNwU9bbWi5GMOZj0TQP/Q+Njs2kFSr4Ngoxi31fUHGFum3FSxVUSDSlYxO58s
-	 E8Ccrp0e+FkFasu3tY17flsExyXY9ei/qp3zNRCBC1YNQJYyXFMTMJezDVs/uvu2f6gXP
-	 lic61vpX/UsapTCXLDxhMS0VtvyHfQhT4ZVIpiNZS3jrd8GJPS+SPO6DgNohB7/28oA==
+	bh=NP9EvWn33VXvAGbVGo8dAvf4Ejmc6q9hJxs6lfkfYWw=;
+	b=V4u++MW+octpYR9Q4wI4H4MGGpKh0lr0siSxQJUQLJyccUIgrK++UjZqW2nZBJEJjqGm
+	 eJXaEaxS4z3vY/d8q7RQWI2LMrvZWwIPzDOnihZXt5Bt1j/BnRrZ74ieNm8t/aPG+R8dA
+	 avyPp2jnpcUMEAoUu8oc17eLN9G6BUJEmUsMOv2X8/7g2JRZ1NefTbvOLtUrHAQtcsQRb
+	 35fuUVyY8q8daZZpSIxug96Q1IvFqe3ZawYT6GNRpADVUHj3DUxmpsNLxcy4/Tt8dXSku
+	 vXLmGIBydqnnAIAepyjSHLV8wEw+aMDl1Xybr7ohIbfp0JvtNQQGy6VFozK5ftWDojg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n0QWKUuf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YaqLuMwJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E26606A322;
-	Fri,  4 Dec 2026 11:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89FD606A322;
+	Fri,  4 Dec 2026 11:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n0QWKUuf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA5001F000CE;
-	Fri,  4 Dec 2026 11:53:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YaqLuMwJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F7AA1F000CE;
+	Fri,  4 Dec 2026 11:53:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385183;
-	bh=jWGn5bORgcqXJ8yeeQ0xyfkpxH0G3GH9Y/eknBrGsuQ=;
+	s=korg; t=1796385185;
+	bh=NP9EvWn33VXvAGbVGo8dAvf4Ejmc6q9hJxs6lfkfYWw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n0QWKUufWqj68pAsLpS3g1PwCd9PMU4wGcC6kq77BO07zJm+kW4meBn0FyAP7PQ82
-	 OgygUC3ikgUJa3JaFOJcG+H6EF+2JTw5QGT5vxWbVHrw0GaP/NJXM0yjmKDp+rG5jC
-	 td6eREmSP3FoqSW1RguJ2l+CZ5O0hEdRi7X7Jyec=
+	b=YaqLuMwJd2WeqAQTnpVSA+mVIfF+vCUXSNh8/Ms2C8JdTDxF623U2dBaK0CqQvT/G
+	 C+I0cX9bNZTmbvp7ISx5Y2KZBC+sRYVlGZV5SO3xDi+ApClwvYaVaUpsj1SFcsb9Ws
+	 HLvITCPLf3l+Hln59O+gX9wy2AZSyt7V92S80LOk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Dairui Zhang <zhangdairui@gmail.com>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0451/1167] ksmbd: disconnect on invalid encryption transform flags
-Date: Fri,  4 Dec 2026 18:57:58 +0900
-Message-ID: <20261204100713.761098077@linuxfoundation.org>
+Subject: [PATCH 6.6 0452/1167] ksmbd: cache the resolved share path for durable reconnects
+Date: Fri,  4 Dec 2026 18:57:59 +0900
+Message-ID: <20261204100713.786050359@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,43 +70,157 @@ Content-Transfer-Encoding: 8bit
 
 From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit 0882f124ae329eefb66b00e63b9043f24c006b0e ]
+[ Upstream commit 2a90ba573d41efa82e075ba9ac532bb3ec0519c4 ]
 
-MS-SMB2 3.3.5.2.1.1 requires the Flags/EncryptionAlgorithm field in an
-SMB2 transform header to be 0x0001. The server must disconnect the
-connection when it has any other value.
+A share configured as /a/link/b, with /a/link pointing to /real, is
+opened relative to share->vfs_path at /real/b. However,
+ksmbd_validate_name_reconnect() compares the file's d_path() result
+against the original /a/link/b string and rejects a valid reconnect.
 
-smb3_decrypt_req() currently ignores this field. A client with the
-session key can therefore send a correctly authenticated encrypted
-request with invalid flags and have it processed. Check the field
-before looking up the session key or decrypting the request. The caller
-aborts the connection when this check fails.
+Render share->vfs_path with d_path() after the existing kern_path()
+lookup and cache a copy in real_path along with its length. Use the
+resolved string for durable reconnect name validation. Keep path and
+path_sz as the configured spelling for existing consumers, including
+the volume serial calculation and path lookups.
 
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Fixes: c8efcc786146 ("ksmbd: add support for durable handles v1/v2")
+Reported-by: Dairui Zhang <zhangdairui@gmail.com>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Inserted the new transform-flags check in smb3_decrypt_req() unchanged, but adapted context because this tree lacks the compression-header check and the original_msg_size local. ]
+[ sashal: adjusted the call site to a plain share_config_resolve_path() call without scoped_with_init_fs(), and used GFP_KERNEL instead of KSMBD_DEFAULT_GFP. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/smb/server/mgmt/share_config.c | 43 +++++++++++++++++++++++++++++--
+ fs/smb/server/mgmt/share_config.h |  2 ++
+ fs/smb/server/vfs_cache.c         | 12 +++++----
+ 3 files changed, 50 insertions(+), 7 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 16e7ff0b618a1..727b0bca9743f 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -9552,6 +9552,12 @@ int smb3_decrypt_req(struct ksmbd_work *work)
- 		return -ECONNABORTED;
- 	}
+diff --git a/fs/smb/server/mgmt/share_config.c b/fs/smb/server/mgmt/share_config.c
+index cb89e54c4da84..d1cc7fde739b8 100644
+--- a/fs/smb/server/mgmt/share_config.c
++++ b/fs/smb/server/mgmt/share_config.c
+@@ -8,6 +8,7 @@
+ #include <linux/slab.h>
+ #include <linux/rwsem.h>
+ #include <linux/parser.h>
++#include <linux/dcache.h>
+ #include <linux/namei.h>
+ #include <linux/sched.h>
+ #include <linux/mm.h>
+@@ -50,6 +51,7 @@ static void kill_share(struct ksmbd_share_config *share)
+ 		path_put(&share->vfs_path);
+ 	kfree(share->name);
+ 	kfree(share->path);
++	kfree(share->real_path);
+ 	kfree(share);
+ }
  
-+	if (tr_hdr->Flags != cpu_to_le16(TRANSFORM_FLAG_ENCRYPTED)) {
-+		pr_err_ratelimited("Invalid transform flags 0x%04x\n",
-+				   le16_to_cpu(tr_hdr->Flags));
-+		return -ECONNABORTED;
+@@ -124,6 +126,43 @@ static int parse_veto_list(struct ksmbd_share_config *share,
+ 	return 0;
+ }
+ 
++static int share_config_resolve_path(struct ksmbd_share_config *share)
++{
++	char *buf, *path;
++	int ret;
++
++	ret = kern_path(share->path, 0, &share->vfs_path);
++	if (ret)
++		return ret;
++
++	buf = kmalloc(PATH_MAX, GFP_KERNEL);
++	if (!buf) {
++		ret = -ENOMEM;
++		goto out;
 +	}
 +
- 	if (buf_data_size < le32_to_cpu(tr_hdr->OriginalMessageSize)) {
- 		pr_err("Transform message is broken\n");
- 		return -ECONNABORTED;
++	path = d_path(&share->vfs_path, buf, PATH_MAX);
++	if (IS_ERR(path)) {
++		ret = PTR_ERR(path);
++		goto out_buf;
++	}
++
++	path = kstrdup(path, GFP_KERNEL);
++	if (!path) {
++		ret = -ENOMEM;
++		goto out_buf;
++	}
++
++	share->real_path = path;
++	share->real_path_sz = strlen(path);
++out_buf:
++	kfree(buf);
++out:
++	if (ret)
++		path_put(&share->vfs_path);
++	return ret;
++}
++
+ static struct ksmbd_share_config *share_config_request(struct ksmbd_work *work,
+ 						       const char *name)
+ {
+@@ -212,12 +251,12 @@ static struct ksmbd_share_config *share_config_request(struct ksmbd_work *work,
+ 				goto out;
+ 			}
+ 
+-			ret = kern_path(share->path, 0, &share->vfs_path);
++			ret = share_config_resolve_path(share);
+ 			ksmbd_revert_fsids(work);
+ 			if (ret) {
+ 				ksmbd_debug(SMB, "failed to access '%s'\n",
+ 					    share->path);
+-				/* Avoid put_path() */
++				/* No path reference is retained on failure. */
+ 				kfree(share->path);
+ 				share->path = NULL;
+ 			}
+diff --git a/fs/smb/server/mgmt/share_config.h b/fs/smb/server/mgmt/share_config.h
+index d4ac2dd4de204..baa9f9ed91cde 100644
+--- a/fs/smb/server/mgmt/share_config.h
++++ b/fs/smb/server/mgmt/share_config.h
+@@ -16,8 +16,10 @@ struct ksmbd_work;
+ struct ksmbd_share_config {
+ 	char			*name;
+ 	char			*path;
++	char			*real_path;
+ 
+ 	unsigned int		path_sz;
++	unsigned int		real_path_sz;
+ 	unsigned int		flags;
+ 	struct list_head	veto_list;
+ 
+diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
+index 42d2b9cbdd894..e2f7a7d9cca96 100644
+--- a/fs/smb/server/vfs_cache.c
++++ b/fs/smb/server/vfs_cache.c
+@@ -1354,6 +1354,8 @@ void ksmbd_free_global_file_table(void)
+ int ksmbd_validate_name_reconnect(struct ksmbd_share_config *share,
+ 				  struct ksmbd_file *fp, char *name)
+ {
++	const char *share_path = share->real_path;
++	size_t share_path_sz = share->real_path_sz;
+ 	char *pathname, *ab_pathname;
+ 	int ret = 0;
+ 
+@@ -1370,14 +1372,14 @@ int ksmbd_validate_name_reconnect(struct ksmbd_share_config *share,
+ 	if (name) {
+ 		size_t len = strlen(ab_pathname);
+ 
+-		if (len == share->path_sz && !strncmp(ab_pathname, share->path, len)) {
++		if (len == share_path_sz && !strncmp(ab_pathname, share_path, len)) {
+ 			/* the durable fp is the share root itself */
+ 			if (name[0])
+ 				ret = -EINVAL;
+-		} else if (len <= share->path_sz ||
+-			   strncmp(ab_pathname, share->path, share->path_sz) ||
+-			   ab_pathname[share->path_sz] != '/' ||
+-			   strcmp(&ab_pathname[share->path_sz + 1], name)) {
++		} else if (len <= share_path_sz ||
++			   strncmp(ab_pathname, share_path, share_path_sz) ||
++			   ab_pathname[share_path_sz] != '/' ||
++			   strcmp(&ab_pathname[share_path_sz + 1], name)) {
+ 			ret = -EINVAL;
+ 		}
+ 		if (ret)
 -- 
 2.53.0
 
