@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383231;
-	b=I0YUqBpZVsToTZ33BT9LPDO+xDAC3kMB3renJnMPyYsgle5RRoMCYE//9dEoJaD+ndHx
-	 R8ONbwNmsp/9j23/PYW5rcU8hvrWEP4Bddj7+3MaoOWIbL+pFFilqXZbE5V+9Xhc/tiQB
-	 hfeN8EZ3EkgrMFiD4IHhnKONFqHaRulOLy3F3qI3fmBaHol+bohS/CFZdINBG4tw3j8VK
-	 imOcieOkDgKNahoi6YeN6h553eCCyFlmZM9PLOZ3DknzHx4/KKTuPU6SCVUH59cp/fr3J
-	 +pUIaIP0Rsj6YwWstioCQXGOpGrFRUivUsjp0CQ6GLteOgNQ/s8Kkc9trl0DQCqvGaQ==
+	t=1796383233;
+	b=2N+kh3xWL0+bNZLuMON68QmWA68qgaWNZCq/VYI2gEGDq62xy+NWSdXRSp6guOv9vkrd
+	 4b+kOyrelHQ7axkBJf8QSxPH7TuWZ1Eb9niTa0DqkN99Mh7Cx1E/lBHIZzBphq5F8eB9K
+	 fQo30RENnmtlBqmiwmA8nAfx3nEQjln+0JTp7pb3frtZf/JJZiwmKzCWj4gtW2+HiETJa
+	 sZI+fHrSd903HD61BdScmm+dWmcirvc6ZSikkFhXZEdgK2V2oi25LZk0fLiEe0J1DR0F8
+	 PC6L4Hrw0Up5CRERrEOWfDF/wCyLiM1y44RYIxxrt6ewj9a6u7ZNxPlCMlriibhTr9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383233;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u27i2v+MhwcDqkGCiGsu7e8sI6zKFypFoshXs3y+z5c=;
-	b=x08oslmRryjQhzWjWV7Ncz7XH8D5XwxMEndbVEI23w93NNvAibASlb8tcHqcLWU5NSE4
-	 0bB0QmpmqxioMARLGNJGzZ7NB3r70Ee/WGbpaV/patzK77KeiPjU8lGfxjAA1l5YkPaCp
-	 /NM+docBPU9/fddrSBkXgTpoVok6v4kUUsdVxG1nAlEWdbUd3yrzQtjJFtZ7eaZh9Ikqg
-	 UBrR0LmsVJwjFn/Rz+dzbBx3UoqvPl6k9P4Ho+L58TUFL2dAfQfn9CVWNFqSiAJaXOlRZ
-	 VszEPsvcTE4dT8Vfk6S/E9tystN5szxTYzcTsXLlI4c7OCMDmHrmOMofdp5uIcIyXAw==
+	bh=5vLvM6X2F/3W/P8d1wJbe9eiKyBZOl6egJEmd+K0SFA=;
+	b=mNi7wNZMWEL+241UPOhbLABrx4g7UsW43NBUp2YCCxEi69tBlr9JrAgMNL1wPLRzUw5H
+	 aERKumLT8BVZiDoJ/z2goPohyAbl6MqYof3bhSAYwten2TtTF9oTqCubwgVJu8vJX3X4A
+	 O/NcEOyoG6ru9Vaq8Zk3PZBgBtHC34hW4s6eh9t5L6fH6Lh+CXKsXRz7e7eIwG7a2I3XN
+	 +deg2jblJgc6VeCBMymErJ2q8Se77mx0/v3OOYHICbgLussDB/th1ZW5jm2Kk0Q0wp9Wq
+	 Dw34PUCFzXcJz+fSkE27OlQClSCTcvI89nZ9j+pVFS4+R/XNXctGHcwVfE1nEt/7IcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HcM56Wbj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N693RUIo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFA2606A322;
-	Fri,  4 Dec 2026 11:20:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7CB606A322;
+	Fri,  4 Dec 2026 11:20:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HcM56Wbj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A951F000C2;
-	Fri,  4 Dec 2026 11:20:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N693RUIo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575B71F000CE;
+	Fri,  4 Dec 2026 11:20:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383231;
-	bh=u27i2v+MhwcDqkGCiGsu7e8sI6zKFypFoshXs3y+z5c=;
+	s=korg; t=1796383233;
+	bh=5vLvM6X2F/3W/P8d1wJbe9eiKyBZOl6egJEmd+K0SFA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HcM56WbjNCp596QUsCiF9vGtcuuzJLkLvCNbbZDj86NuEQuKZgZzaXC0kzSiWv6k5
-	 /PeBBxv6eJ9Mzdu1rYT7d9z4Eb4SCOJqt3U15bPm/WGcSWCV39cTLIGCR99LoTF/p0
-	 UcuH9OK2p1hjRqglTTMMX2lWPiTujuoRn6Znb59k=
+	b=N693RUIopje93efRMXIekRwdGK40mYZ5jyE7LL0QQzIakQ5+j4PUS7MXdbnuRgnVr
+	 DLDjPjiHtmjBveSyOaN+P++4XspGgUw/vhX+hz+UrcygjPwQTgdpuyVrYgkWFFJPI6
+	 jdlStBJznkp6CfySk0YZ2yS7xPFShyAXw/+U2ozg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 131/555] ipvs: read flags and seqs in master atomically
-Date: Fri,  4 Dec 2026 19:02:54 +0900
-Message-ID: <20261204100612.767531592@linuxfoundation.org>
+Subject: [PATCH 6.12 140/555] iio: inv_sensors: prevent timestamps going back in time in transitions
+Date: Fri,  4 Dec 2026 19:03:03 +0900
+Message-ID: <20261204100613.057445490@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,97 +68,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Julian Anastasov <ja@ssi.bg>
+From: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 
-[ Upstream commit aa9afc79f57ba5ef4385aa85cfb7dd50d5c484f6 ]
+[ Upstream commit 3785dffc7c68751a8429ae6dd75804c14a5a7c7a ]
 
-After we fixed the double read of cp->flags in the master with
-commit 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
-Sashiko reports that we should also read the cp->flags and the seqs
-atomically. So if the SEQ_MASK is set, re-read the flags and the
-seqs under cp->lock to provide a snapshot when sending the sync
-message.
+Ensure when computing first timestamp and when applying odr change,
+that the next timestamp will not be lower than the previous one.
 
-Fixes: 3e3fe49e8678 ("ipvs: fix buffer overflow when sending sync messages")
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+This way there is no risk to have a timestamp going back in time, meaning
+being lower than the previous one. It already can never happen without
+a transition because we are generating timestamps by adding the period
+to the last timestamp.
+
+Fixes: 0ecc363ccea7 ("iio: make invensense timestamp module generic")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_sync.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ .../common/inv_sensors/inv_sensors_timestamp.c   | 16 ++++++++++++----
+ include/linux/iio/common/inv_sensors_timestamp.h |  3 ++-
+ 2 files changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
-index 0036008fee65f..2f18c2b0b3e85 100644
---- a/net/netfilter/ipvs/ip_vs_sync.c
-+++ b/net/netfilter/ipvs/ip_vs_sync.c
-@@ -540,6 +540,7 @@ static int ip_vs_sync_conn_needed(struct netns_ipvs *ipvs,
- static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
- 			       int pkts)
- {
-+	struct ip_vs_sync_conn_options opts;
- 	struct ip_vs_sync_mesg_v0 *m;
- 	struct ip_vs_sync_conn_v0 *s;
- 	struct ip_vs_sync_buff *buff;
-@@ -558,6 +559,14 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
- 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
+diff --git a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
+index aacc56d1a2c77..4795a24171af0 100644
+--- a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
++++ b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
+@@ -133,10 +133,15 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
  		return;
  
-+	if (flags & IP_VS_CONN_F_SEQ_MASK) {
-+		/* Take atomic snapshot of flags and seqs */
-+		spin_lock_bh(&cp->lock);
-+		flags = cp->flags;
-+		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
-+		spin_unlock_bh(&cp->lock);
-+	}
+ 	/* no previous data, compute theoretical value from interrupt */
+-	if (ts->timestamp == 0) {
++	if (!ts->init) {
+ 		/* elapsed time: sensor period * sensor samples number */
+ 		interval = (s64)ts->period * (s64)sample_nb;
+-		ts->timestamp = timestamp - interval;
++		delta = timestamp - interval;
++		/* prevent next timestamp to be lower than the last one */
++		if ((delta + ts->period) > ts->timestamp)
++			ts->timestamp = delta;
++		ts->init = true;
 +
- 	spin_lock_bh(&ipvs->sync_buff_lock);
- 	if (!(ipvs->sync_state & IP_VS_STATE_MASTER)) {
- 		spin_unlock_bh(&ipvs->sync_buff_lock);
-@@ -605,7 +614,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
- 	if (seq_mask) {
- 		struct ip_vs_sync_conn_options *opt =
- 			(struct ip_vs_sync_conn_options *)&s[1];
--		memcpy(opt, &cp->sync_conn_opt, sizeof(*opt));
-+		memcpy(opt, &opts, sizeof(*opt));
  	}
  
- 	m->nr_conns++;
-@@ -631,6 +640,7 @@ static void ip_vs_sync_conn_v0(struct netns_ipvs *ipvs, struct ip_vs_conn *cp,
-  */
- void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ 	/* update delta timestamps and estimated period */
+@@ -179,7 +184,7 @@ void inv_sensors_timestamp_apply_odr(struct inv_sensors_timestamp *ts,
+ 				     u32 fifo_period, size_t fifo_nb,
+ 				     unsigned int fifo_no)
  {
-+	struct ip_vs_sync_conn_options opts;
- 	struct ip_vs_sync_mesg *m;
- 	union ip_vs_sync_conn *s;
- 	struct ip_vs_sync_buff *buff;
-@@ -652,6 +662,13 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
- 	if (!ip_vs_sync_conn_needed(ipvs, cp, pkts))
- 		goto control;
- 	flags = READ_ONCE(cp->flags);
-+	if (flags & IP_VS_CONN_F_SEQ_MASK) {
-+		/* Take atomic snapshot of flags and seqs */
-+		spin_lock_bh(&cp->lock);
-+		flags = cp->flags;
-+		memcpy(&opts, &cp->sync_conn_opt, sizeof(opts));
-+		spin_unlock_bh(&cp->lock);
-+	}
+-	s64 interval;
++	s64 interval, timestamp;
+ 	u32 fifo_mult;
  
- 	/* Sanity checks */
- 	pe_name_len = 0;
-@@ -753,9 +770,9 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
- 	if (seq_mask) {
- 		*(p++) = IPVS_OPT_SEQ_DATA;
- 		*(p++) = sizeof(struct ip_vs_sync_conn_options);
--		hton_seq(&cp->in_seq, (struct ip_vs_seq *)p);
-+		hton_seq(&opts.in_seq, (struct ip_vs_seq *)p);
- 		p += sizeof(struct ip_vs_seq);
--		hton_seq(&cp->out_seq, (struct ip_vs_seq *)p);
-+		hton_seq(&opts.out_seq, (struct ip_vs_seq *)p);
- 		p += sizeof(struct ip_vs_seq);
+ 	if (ts->new_mult == 0)
+@@ -202,7 +207,10 @@ void inv_sensors_timestamp_apply_odr(struct inv_sensors_timestamp *ts,
+ 		fifo_period = fifo_mult * ts->chip_period.val;
+ 		/* computes time interval between interrupt and this sample */
+ 		interval = (s64)(fifo_nb - fifo_no) * (s64)fifo_period;
+-		ts->timestamp = ts->it.up - interval;
++		timestamp = ts->it.up - interval;
++		/* prevent next timestamp to be lower than current one */
++		if ((timestamp + ts->period) > ts->timestamp)
++			ts->timestamp = timestamp;
  	}
- 	/* Handle pe data */
+ }
+ EXPORT_SYMBOL_NS_GPL(inv_sensors_timestamp_apply_odr, IIO_INV_SENSORS_TIMESTAMP);
+diff --git a/include/linux/iio/common/inv_sensors_timestamp.h b/include/linux/iio/common/inv_sensors_timestamp.h
+index 4f08204ede3b4..91690778ae88b 100644
+--- a/include/linux/iio/common/inv_sensors_timestamp.h
++++ b/include/linux/iio/common/inv_sensors_timestamp.h
+@@ -66,6 +66,7 @@ struct inv_sensors_timestamp {
+ 	u32 new_mult;
+ 	u32 period;
+ 	struct inv_sensors_timestamp_acc chip_period;
++	bool init;
+ };
+ 
+ void inv_sensors_timestamp_init(struct inv_sensors_timestamp *ts,
+@@ -94,7 +95,7 @@ static inline void inv_sensors_timestamp_reset(struct inv_sensors_timestamp *ts)
+ 	ts->it = interval_init;
+ 	ts->delta = interval_init;
+ 	ts->delta_counter = 0;
+-	ts->timestamp = 0;
++	ts->init = false;
+ }
+ 
+ #endif
 -- 
 2.53.0
 
