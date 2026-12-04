@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389287;
-	b=tr7KAf+wwYQ3Mg9hplolHDtouJ16c8Hf8MxeWos2/klRbTdJNWd0lAqimRNRtLsbyE7v
-	 rtV09QhnyGTxnyMe6IwXSDRhxQQZGjS46pTlFrT1Z9JFflu3DzFRyRtqsKOc2o2Vw0iub
-	 TX7X6bC6DYFtYl7O8Pmop4zSKDdGEh2OPvbOkOy7r+tJZLZUHtY8omSHtcyDTS37K6bhD
-	 1jDA78yzIGsguHOEhxhv7597WxC5OCNeEbCav57FGbWHgl5iLxGFs6VbY3oOe1U9tGLzV
-	 Nl+J2QcdU29QPDEZYWVTjWpFwgNVV7y6obYP1RYPyvZV0uMSMQFug3mM2Xng6CXT3Tg==
+	t=1796389289;
+	b=GqFSpdkQCFrIHOkYWT7RpfKdoHrRSnlnK4ta0zgbxjSA+R6qd52eWK72zQorSK5hNNU5
+	 8YvQZWCu1o75FhbH6tiSK1Aekpr6opCpac8xImDf4VDCH6uspm0PUAfhOIZlXb2f9ooOX
+	 DgfcC+9YbZG7yD65YrqspJ2TveqhojHm9OQyq5qkFZPynC1J6ou+Lu3AsIIykXTr45Fv1
+	 XZM98OXdXGkrXWVS3u1p4nLNhfIer9dzQ/QwQTCOEkzwiEmnYJSgXiyBLPhYHvfY1pBKK
+	 9sleR6mGQ4OfsSVhSU9/0ADaDBeq19jGnG/xGUNufAEA6+yrPNY7VmBjz6R6OqCjisg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389289;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uozaSWVN0o665SLo6+kLFZm9E5D+/Mg6rlBuqPhlQgM=;
-	b=N8q0N4IyZT5zc2aUtdAGqPrda2NveuT83xCVuWrGVdR9TluPI5AdfGlgtucI1hKRNSII
-	 8Fqa+XColCXzahnEA9Gzk67yXHEhH8Y+YHW06PBu9nLJe47yoxPkjLdJZaKiNTZOj/Lqd
-	 tpgkt2EgQVQwr0qrd2rUH05zbN++oE2ruuX0c78YdTm9YA9Xcg03Jayy3gOkPcjVxW6gW
-	 6rlCQET79peQ1t0y59dLof54Gg5l6MGWdyGZTV9kPKoYZleJdOvUQ5hnLeC3n+WfYUF6t
-	 LPL1Nn5yU4W1clgPNUgVk+QPHh/nLXq4I+MJprRt2YN6Ie+U0gk+7xj4fC2jsa+HzFg==
+	bh=b6fiJEW41We8m1R2Pb5ikobMx5y4JgMFytdCpNaYQe8=;
+	b=YUq4cfQSvX3e/gqpDokoJEW8Oivdzfi2v79uc+lKwdNGIBR0u4JzRUKABAR38R5vQSsT
+	 S3iymqxwUiwpKmtdsCLAfV8HeRtWpSmhP/I4P5tocBj4a9Ni5nuoDnVqSTDjAhZh47pbk
+	 8Uv7XeHB7RY5CWE2HRofM2zY7KXjxxm6XjglVYJHJePJvar5WE+eL4Ggb83HUzUSx/0JX
+	 +si4uMdgL/4Pz1Jyvx6qsYZa8C+k9ZbaXlYdFhnUUKsuI6a0prhioIoUdWwiAN4cqhujs
+	 Ktg4xbDENYUSmlS5qhA77Lqerd3ou7cHN/3WdbDdv5CGNocEYa/kA5hT2CH4HvZscXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tFJgaTEJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pk7LchMQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08519606A322;
-	Fri,  4 Dec 2026 13:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC54606A322;
+	Fri,  4 Dec 2026 13:01:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tFJgaTEJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3053B1F00897;
-	Fri,  4 Dec 2026 13:01:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pk7LchMQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00FD11F00937;
+	Fri,  4 Dec 2026 13:01:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389286;
-	bh=uozaSWVN0o665SLo6+kLFZm9E5D+/Mg6rlBuqPhlQgM=;
+	s=korg; t=1796389289;
+	bh=b6fiJEW41We8m1R2Pb5ikobMx5y4JgMFytdCpNaYQe8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tFJgaTEJ3vEaQvsb3v3HTecu6tE4ZIieFVo7xeri6vLkYuavj3mx5o7yNChq/swME
-	 528Q0dAeLP50B7uFdjiuHxGPvK5fI3q/zMz5cKAq2gXfEEZJ3Z2/yt8NQXvXdt4W0h
-	 NVrdqB7+gyG0QvbA6nG0tOg8iQDxzD3TthJ53sxY=
+	b=Pk7LchMQrQRdmmN5GfjeSavW1w0DIB7JKvCiFqHh+abCW9lU/KoAaRegNIcIEhg5C
+	 3UTXR0itOAUsPuZgdGI4jz4rRT13Kj1frb5Ce+u5NVJG/uoPY6c3iqUIArsbr12HUk
+	 4tQEAupfxIjgzay+HRyy6L4YbEjwCgbLgokajHiU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Ruben Wauters <rubenru09@aol.com>
-Subject: [PATCH 6.1 0895/1059] drm/gud: avoid divide error in gud_stats_debugfs
-Date: Fri,  4 Dec 2026 19:07:06 +0900
-Message-ID: <20261204100707.194183727@linuxfoundation.org>
+	Alexei Starovoitov <ast@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0886/1059] bpf: Fail loads from a network header that was not set
+Date: Fri,  4 Dec 2026 19:06:57 +0900
+Message-ID: <20261204100706.963122677@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,58 +67,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Alexei Starovoitov <ast@kernel.org>
 
-commit 431c2dffd2b7c1240a6e579f0c74104cd2e17329 upstream.
+[ Upstream commit 766907cdaeefb57faddc5d09a49bdd4ce20a6272 ]
 
-gud_stats_debugfs() computes the compression ratio by dividing the
-accumulated uncompressed length by stats_actual_length. That counter is
-zero until the first framebuffer flush has completed, so reading the
-stats debugfs file on a display which negotiates LZ4 compression raises
-a divide error before any frame has been sent. The wrap-around reset in
-gud_flush_rect() also clears the counter for a moment, which a
-concurrent read can observe.
+skb->network_header is 0 until something sets it. Loads at SKF_NET_OFF
+and bpf_skb_load_bytes_relative() start at skb->head then, and read
+headroom that nobody has written. qrtr and AF_XDP in copy mode make such
+skbs.
 
-Copy the counter into a local variable and skip the ratio computation
-when it is zero.
+Fail the load, like for the MAC header. A network header at skb->head
+counts as set when skb->data or the MAC header is there too. CAN and
+6LoWPAN make such skbs.
 
-Fixes: 40e1a70b4aed ("drm: Add GUD USB Display driver")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Acked-by: Ruben Wauters <rubenru09@aol.com>
-Link: https://patch.msgid.link/20261029073311.14556-1-25031212351@stu.xidian.edu.cn
-Signed-off-by: Ruben Wauters <rubenru09@aol.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 2e07fa9cd3ba ("[SK_BUFF]: Use offsets for skb->{mac,network,transport}_header on 64bit architectures")
+Fixes: 0f5d82f187e1 ("net/filter: Permit reading NET in load_bytes_relative when MAC not set")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-40-alexei.starovoitov@gmail.com
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/gud/gud_drv.c |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ include/linux/filter.h | 9 +++++++++
+ kernel/bpf/core.c      | 2 ++
+ net/core/filter.c      | 5 ++++-
+ 3 files changed, 15 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/gud/gud_drv.c
-+++ b/drivers/gpu/drm/gud/gud_drv.c
-@@ -341,10 +341,17 @@ static int gud_stats_debugfs(struct seq_
- 	seq_puts(m, "\n");
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 673aef4e1465a..ce6237f5d1db9 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -722,6 +722,15 @@ static inline void bpf_restore_data_end(
+ 	cb->data_end = saved_data_end;
+ }
  
- 	if (gdrm->compression) {
-+		u64 actual_length = gdrm->stats_actual_length;
- 		u64 remainder;
--		u64 ratio = div64_u64_rem(gdrm->stats_length, gdrm->stats_actual_length,
--					  &remainder);
--		u64 ratio_frac = div64_u64(remainder * 10, gdrm->stats_actual_length);
-+		u64 ratio, ratio_frac;
++/*
++ * If nothing has set the header, it points to headroom that was not written.
++ * The packet starts at skb->head when skb->data or the MAC header is there.
++ */
++static inline bool bpf_skb_has_network_header(const struct sk_buff *skb)
++{
++	return skb->network_header || !skb->mac_header || !skb_headroom(skb);
++}
 +
-+		if (!actual_length) {
-+			seq_puts(m, "Compression ratio: n/a\n");
-+			return 0;
-+		}
-+
-+		ratio = div64_u64_rem(gdrm->stats_length, actual_length, &remainder);
-+		ratio_frac = div64_u64(remainder * 10, actual_length);
+ static inline u8 *bpf_skb_cb(const struct sk_buff *skb)
+ {
+ 	/* eBPF programs may read/write skb->cb[] area to transfer meta
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index b73a6df03016b..3470ec89042eb 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -71,6 +71,8 @@ void *bpf_internal_load_pointer_neg_helper(const struct sk_buff *skb, int k, uns
+ 	u8 *ptr = NULL;
  
- 		seq_printf(m, "Compression ratio: %llu.%llu\n", ratio, ratio_frac);
- 	}
+ 	if (k >= SKF_NET_OFF) {
++		if (unlikely(!bpf_skb_has_network_header(skb)))
++			return NULL;
+ 		ptr = skb_network_header(skb) + k - SKF_NET_OFF;
+ 	} else if (k >= SKF_LL_OFF) {
+ 		if (unlikely(!skb_mac_header_was_set(skb)))
+diff --git a/net/core/filter.c b/net/core/filter.c
+index b176ab515d737..d4a3da83d33d2 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -218,7 +218,8 @@ static int bpf_skb_load_helper_convert_offset(const struct sk_buff *skb, int off
+ 		return offset;
+ 
+ 	if (offset >= SKF_NET_OFF)
+-		return offset - SKF_NET_OFF + skb_network_offset(skb);
++		return bpf_skb_has_network_header(skb) ?
++		       offset - SKF_NET_OFF + skb_network_offset(skb) : INT_MIN;
+ 
+ 	if (offset >= SKF_LL_OFF && skb_mac_header_was_set(skb))
+ 		return offset - SKF_LL_OFF + skb_mac_offset(skb);
+@@ -1826,6 +1827,8 @@ BPF_CALL_5(bpf_skb_load_bytes_relative, const struct sk_buff *, skb,
+ 		start = skb_mac_header(skb);
+ 		break;
+ 	case BPF_HDR_START_NET:
++		if (unlikely(!bpf_skb_has_network_header(skb)))
++			goto err_clear;
+ 		start = skb_network_header(skb);
+ 		break;
+ 	default:
+-- 
+2.53.0
+
 
 
