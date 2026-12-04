@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379402;
-	b=c8RbygzEyN4NjkEtG/GDeLVOrb14u1tCz52giHgMNpcY1o2HTEN6V+1zHwz2qo+rkwbm
-	 DU3GgA7igkuM2qZwd9BVqpBXX3k4Vj00r5A7J2wE3veRXlZYASkNEO88N+vzRjNVmQSqc
-	 TqpwVOjizwW29KGgdlFg5GTnnAVXm9uaGRuR5ovYvrRDhCzlXw2qDMAv+O7Rjf+WR2Jmr
-	 pZkhQ72MRboJSb9lTVPqLbMKZPa7xUiHvfX6lHwGPP/fAJf5e4f/gU6dvts6a1HZUu2Wc
-	 grYH00b3bJEi3L0vOcp1OS7cQzH0FC1aB3nuBWekBElI+/wxnkOPSc1QNy/0Vlx4UJQ==
+	t=1796379404;
+	b=M0YXuBISgkQ0rPZj0Vk4Jg4M2gSnquPz/JY5SxZC6l9ykyAe96x2g9d14muVM0FRzRuG
+	 HfeF1WhAiCI3aT+P761ZCi7rWJRBBrFkiMDMZPY/0dvT6SKSzDvG5Y3wMu5fzpApuoGGz
+	 Vq5YdizEBMOi00f8BDykMt4rGe6VZSPtdQ2r+/NR/IieZMOQRQweZrpaLYEzBKM0LOBPd
+	 QinJjTwipFaMgvfe75jtPLwRG13sUt3PRFF5EZNExz/J02mbJEo7tzSOOAKhfy/GllQow
+	 mfYsq5c8jMa16BODQc5MLCw6T2gLo5+DB3ltyMa4hKUMEKRu8Y2qbAnNOhdWFMBxPxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379404;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lndyAdfiFcizdg7Sn11qaojZVvFsI368p0WLeHKG+ZY=;
-	b=SYqw4pW/boA6XLrPZca2ncgLSisa2eOyzalZvdt6MCg8qPrXyYuGXMCz2A/RLO5OZSpR
-	 AxX0cyUVtokgxPgOdguQo5ojq29fqEQJ3K5/AKNMCvR5LwD8UcM1luOC/6xVvtEvhKZan
-	 wqrNdHBrHa3mwzP8cP89BXGXMd2IONnZsfoaFkWomska6KCPBL+QtrrSVM4/ccJYBvkbk
-	 B4wrujObioXDvgzMSaXYx2bQWl9MiW0ORKLcmiA8yeSf+1Q7X5/VFpn0+Ih6E5gD5Ba08
-	 Qd0UZzDHu9ns0bxmPuJkVkRtH9akwURVgKws+lpoWcJApM2nXuHGlfDTbFA811Y7aFg==
+	bh=m82sk2oZsAjWlI9GaWUGzihrkiTQU2dfkcyl/FnVIV8=;
+	b=fVILYPvi+wXPvSXgjjRhKuUQI5cWfsqDroZRKetwPxsERSB4j0KcnUByql6piSwRJNHc
+	 H2hZ033L2Zjh6zPWuFztSsorjUJ5of2z9GrW6vIC1s0roT4c4pv0s2vDXC6n/RiCnn1aO
+	 w3cD3JvBkJ3GlEQUfHnumOMTobVGD91A9bvEzyqASijW8DBGGXa5zSH72C3iw6SqL1FlL
+	 kkRckjauNdNrpCHUZlfYqtMgZVGOap5XSneKFQIWP6X+y0s/r9PK3C9k/rFplKpVO6w0L
+	 nr89JQYOTDpmM3e0eocfOmdG9dj+yK4kFE7jMJEJxdbqXIPwtjo+kg7EKySJIUIwG/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FaXGuMHP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Bc/bPjpI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69E1606A322;
-	Fri,  4 Dec 2026 10:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40F4606A322;
+	Fri,  4 Dec 2026 10:16:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FaXGuMHP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0230E1F000C2;
-	Fri,  4 Dec 2026 10:16:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bc/bPjpI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3101F000C2;
+	Fri,  4 Dec 2026 10:16:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379402;
-	bh=lndyAdfiFcizdg7Sn11qaojZVvFsI368p0WLeHKG+ZY=;
+	s=korg; t=1796379404;
+	bh=m82sk2oZsAjWlI9GaWUGzihrkiTQU2dfkcyl/FnVIV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FaXGuMHPmNveY5uX/uxL3y1oKx1nqhJi/g350vgsoYptkexLHDvvvMfTCj6IUSXA4
-	 6hwOvdMG3nlhx8QEsPDnMYCKzETkmWDmFXzxVWLhq5NtYa3Cw1XUU6y97U1VLAPdoB
-	 XZkUPw5Rkx+WhNG/HwTVm19F3vgDSt57vSAt+y/E=
+	b=Bc/bPjpI8o03ORWQmHbFwAhtiwaCPzw3y1bDrrw7WN3Ef9dqENeoshlxbZZoaMS1Z
+	 o8uKC82LQgQWsnwUyNsYP3pKxQeZX9IiSFdR464HFeYrbFKHgieU+gfPtJyNHp7GEd
+	 fH7EGjGZ/c8XQlFyH0U2q6KtfCXuCdyb9kfIduAg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Denis V. Lunev" <den@openvz.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Benjamin Berg <benjamin.berg@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 005/555] virtio_balloon: quiesce balloon work before device shutdown
-Date: Fri,  4 Dec 2026 19:00:48 +0900
-Message-ID: <20261204100604.159655575@linuxfoundation.org>
+Subject: [PATCH 6.12 014/555] wifi: mac80211: fix use-after-free on TTLM disconnect
+Date: Fri,  4 Dec 2026 19:00:57 +0900
+Message-ID: <20261204100604.500914130@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,73 +68,111 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Denis V. Lunev <den@openvz.org>
+From: Johannes Berg <johannes.berg@intel.com>
 
-commit 7e17eef04600c399c7e0f5ce765da5cf9d40d8e1 upstream.
+[ Upstream commit 4af2b71495a3f12196cbea1c9a502c62ada867be ]
 
-Commit 8bd2fa086a04 ("virtio: break and reset virtio devices on
-device_shutdown()") added a generic virtio bus .shutdown handler that
-breaks and resets every virtio device during device_shutdown(), i.e. on
-reboot and kexec.
+If ieee80211_process_adv_ttlm() disconnects, and some other
+changes were also detected in the beacon, the link update
+to the driver is still done, leading to use-after-free. Fix
+this by returning, like other functions, whether or not the
+update was accepted by the function.
 
-virtio_balloon provides no .shutdown of its own, so that generic path
-runs while the balloon's asynchronous work is still armed. Once the
-device has been broken, virtqueue_add_inbuf() in
-virtballoon_free_page_report() returns -EIO and trips its
-WARN_ON_ONCE(). On a kernel booted with panic_on_warn that turns an
-ordinary reboot, for example a kexec based upgrade, into a fatal panic
-in the middle of device_shutdown(), so the machine never reaches the
-new kernel.
-
-Relaxing that single WARN_ON_ONCE() would only hide the symptom: the
-inflate/deflate and OOM paths do not warn, they call
-wait_event(vb->acked, ...) and would instead block forever on a broken
-queue that can no longer complete. The device has to be quiesced, not
-just kept quiet.
-
-Add a .shutdown handler that quiesces the balloon via the shared
-virtballoon_quiesce() helper while the device is still alive, and only
-then breaks and resets it via virtio_device_shutdown(). Unlike
-virtballoon_remove() the balloon workqueue is not destroyed, as shutdown
-does not free the device and cancel_work_sync() together with stop_update
-already prevent any further work from being queued.
-
-Fixes: 8bd2fa086a04 ("virtio: break and reset virtio devices on device_shutdown()")
-Signed-off-by: Denis V. Lunev <den@openvz.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260624140846.2616797-4-den@openvz.org>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Cc: stable@vger.kernel.org
+Fixes: 702e80470a33 ("wifi: mac80211: support handling of advertised TID-to-link mapping")
+Reviewed-by: Benjamin Berg <benjamin.berg@intel.com>
+Link: https://patch.msgid.link/20261102220313.3cf5e709417b.I339967c7e614057253aa68c005d9ae220577f99a@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[ sashal: Kept this tree's timer API and function placement, applying only the bool return change and the goto free in the beacon handler, since upstream context lines differ. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio_balloon.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/mac80211/mlme.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
-index a3b6e38752ab9..14443e66d118a 100644
---- a/drivers/virtio/virtio_balloon.c
-+++ b/drivers/virtio/virtio_balloon.c
-@@ -1158,6 +1158,12 @@ static void virtballoon_remove(struct virtio_device *vdev)
- 	kfree(vb);
+diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
+index 3a08bb4dfca50..d4c69a68774f8 100644
+--- a/net/mac80211/mlme.c
++++ b/net/mac80211/mlme.c
+@@ -6491,15 +6491,15 @@ ieee80211_parse_adv_t2l(struct ieee80211_sub_if_data *sdata,
+ 	return 0;
  }
  
-+static void virtballoon_shutdown(struct virtio_device *vdev)
-+{
-+	virtballoon_quiesce(vdev->priv);
-+	virtio_device_shutdown(vdev);
-+}
-+
- #ifdef CONFIG_PM_SLEEP
- static int virtballoon_freeze(struct virtio_device *vdev)
+-static void ieee80211_process_adv_ttlm(struct ieee80211_sub_if_data *sdata,
+-					  struct ieee802_11_elems *elems,
+-					  u64 beacon_ts)
++static bool ieee80211_process_adv_ttlm(struct ieee80211_sub_if_data *sdata,
++				       struct ieee802_11_elems *elems,
++				       u64 beacon_ts)
  {
-@@ -1228,6 +1234,7 @@ static struct virtio_driver virtio_balloon_driver = {
- 	.validate =	virtballoon_validate,
- 	.probe =	virtballoon_probe,
- 	.remove =	virtballoon_remove,
-+	.shutdown =	virtballoon_shutdown,
- 	.config_changed = virtballoon_changed,
- #ifdef CONFIG_PM_SLEEP
- 	.freeze	=	virtballoon_freeze,
+ 	u8 i;
+ 	int ret;
+ 
+ 	if (!ieee80211_vif_is_mld(&sdata->vif))
+-		return;
++		return true;
+ 
+ 	if (!elems->ttlm_num) {
+ 		if (sdata->u.mgd.ttlm_info.switch_time) {
+@@ -6517,14 +6517,14 @@ static void ieee80211_process_adv_ttlm(struct ieee80211_sub_if_data *sdata,
+ 						      0);
+ 			if (ret) {
+ 				sdata_info(sdata, "Failed setting valid/dormant links\n");
+-				return;
++				return true;
+ 			}
+ 			ieee80211_vif_cfg_change_notify(sdata,
+ 							BSS_CHANGED_MLD_VALID_LINKS);
+ 		}
+ 		memset(&sdata->u.mgd.ttlm_info, 0,
+ 		       sizeof(sdata->u.mgd.ttlm_info));
+-		return;
++		return true;
+ 	}
+ 
+ 	for (i = 0; i < elems->ttlm_num; i++) {
+@@ -6536,7 +6536,7 @@ static void ieee80211_process_adv_ttlm(struct ieee80211_sub_if_data *sdata,
+ 
+ 		if (res) {
+ 			__ieee80211_disconnect(sdata);
+-			return;
++			return false;
+ 		}
+ 
+ 		if (ttlm_info.switch_time) {
+@@ -6561,7 +6561,7 @@ static void ieee80211_process_adv_ttlm(struct ieee80211_sub_if_data *sdata,
+ 			 * switch the AP will continue to announce it anyway.
+ 			 */
+ 			if (delay > IEEE80211_ADV_TTLM_ST_UNDERFLOW)
+-				return;
++				return true;
+ 
+ 			delay_jiffies = TU_TO_JIFFIES(delay);
+ 
+@@ -6580,9 +6580,11 @@ static void ieee80211_process_adv_ttlm(struct ieee80211_sub_if_data *sdata,
+ 			wiphy_delayed_work_queue(sdata->local->hw.wiphy,
+ 						 &sdata->u.mgd.ttlm_work,
+ 						 delay_jiffies);
+-			return;
++			return true;
+ 		}
+ 	}
++
++	return true;
+ }
+ 
+ static void
+@@ -7025,8 +7027,9 @@ static void ieee80211_rx_mgmt_beacon(struct ieee80211_link_data *link,
+ 					       elems->cisco_dtpc_elem);
+ 
+ 	ieee80211_ml_reconfiguration(sdata, elems);
+-	ieee80211_process_adv_ttlm(sdata, elems,
+-				      le64_to_cpu(mgmt->u.beacon.timestamp));
++	if (!ieee80211_process_adv_ttlm(sdata, elems,
++					le64_to_cpu(mgmt->u.beacon.timestamp)))
++		goto free;
+ 
+ 	ieee80211_link_info_change_notify(sdata, link, changed);
+ free:
 -- 
 2.53.0
 
