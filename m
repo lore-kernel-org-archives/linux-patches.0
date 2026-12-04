@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380083;
-	b=FrllElCkKGRfch2E6XsNASgjbpLoP2dg5daH1TsRA7bdADezITxMhO1LRcyIaMGLAXW0
-	 cQeZ6uXAMmi+v1uoG5Z2qtNGUloSCGe0JE3+wuhHe6T+c8jqp26NtNHHILWvkdNbQXtgJ
-	 Ec1bKuyziqTv49K8wdhwS1CRzHEnVUZ7g4PmX1MUwQRmyQWzKsTgI2N/MWKrJ6LatXur5
-	 E6/T7DQq9AoR4yapqA2ksb2HqVy7Jq/yyWcxxtoGc8JzQhaRBDsKERibT1XCYTJarbkbR
-	 HU5vBrQaZ3+l6wRGUdBjGNh2B1EoDg+NK6gbqKh/WkY/Kxx9RRmC+GJyIXYvH2yqJXg==
+	t=1796380085;
+	b=2i57qJMASXeSb+XQZyY9TjCf7OcC5o3zCPr0Lo1NRhviqhQCRcaNc3DkK+e5G9Z02KU5
+	 yjZtkWhnXQpRBEW9+aV4DZkTwM+q+j61Egx/y/8xCSXRfl6BZMoq8aFhbGDX5uiroyCro
+	 1W7MozwUoQHevyJrr0Ldjk44R27BS+g2eQ6Q6axbH0P3EEZevHmlQ7XXiHpsL58pV/jkN
+	 AVangxodzaJAoFUkkIE1hMj+3LIfoLaV416v1/pi6/MLLYjOieRKVBKCtcBpgrubJeYsw
+	 qUQRE/YykCkZtNHmz9NiswPBWOgrG8OWCT5uE8XBejWGOxVT0G0OAv6xc1iCiQnhhCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CxfRD74N+BuYu3JhP47Kv/VEvlU7KjTRPVI56myAFug=;
-	b=VgO0niAea9XN37O5ao/8Fhse71yZ68B7/hPfaJ+tuPZcBJfzcSafIaErtdPNe+5g+kFp
-	 SUHbXP1gPYw2M5AUOoaKhFp37oevKt7UyU0+UNG3j4TDUNSkMYZs5cg4guvYNg6+gytVy
-	 asIeaX0FAhQcOvKnT3ahxCZYewk9DYz5FItXYIol7UF/NRb2imCkKnhNFgqipMTa4RjVQ
-	 hOBrUUA2JoFum6oRUyYbhCsvYOeb+MjZVxUIwv1TbDhS3PiXqxhvvjuSg8ijM0fER2IKf
-	 1JQk7ezFJRi/Dkx39RTxH892WNc8tpvEuLf90XTcHdne/z1JZN1c0HClRJ6Mw/Q6gDg==
+	bh=5SFc/N0S0HLX+DMoO5HcvW/ripKb2GujSs3mhlB3ugo=;
+	b=k9FqtZaHdT/bg8cqJgUx8gzhXh0K7eVxyr0iWEbhNQl8bDE2bRk24tWZel7BYbtP+PKP
+	 lCIc3kYOPcBuLW0NmC8gxv5Svud7byVWlRaINYZ//sx9sAv4my4zl/LgE4LMvmMrCz8uE
+	 npYnrL6SdgtbDWNZi6mCpsPnyR1Ysag0Uk2Ges/dzb57/vI3aSHiBJEo12qhtcBX4sMlq
+	 +NPjQ1BvBx807BrF7BVIU5mUVl8Mso+edXRgVe7qizdHKmr+AnXEmalDhbYZgNNDU/Y1x
+	 z/mQAxbYBdzkaqffEKE+U6UMM2EGtrgAQ9rFpEa9HiWTKwLRvUiTcfQPGqFzEhyQhtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efwFgnm4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oZJRd8IL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650B6606A33E;
-	Fri,  4 Dec 2026 10:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B90606A69A;
+	Fri,  4 Dec 2026 10:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efwFgnm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33931F000C2;
-	Fri,  4 Dec 2026 10:28:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oZJRd8IL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F6341F00897;
+	Fri,  4 Dec 2026 10:28:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380083;
-	bh=CxfRD74N+BuYu3JhP47Kv/VEvlU7KjTRPVI56myAFug=;
+	s=korg; t=1796380085;
+	bh=5SFc/N0S0HLX+DMoO5HcvW/ripKb2GujSs3mhlB3ugo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=efwFgnm43srgcN6QhWZ5E5I0ZjDvuR7vjSZ6cFVEZsYO3385Fk6gvaIKqD5QcA7c/
-	 qpYql7lFZ3v3A4IYFHxS6YmWuGPtqYXRyzwfQyoJ8nfFvOHsbbORYbTWipvG7HZz9I
-	 COD6K09MEiaQZ7131QFVJxIqlcYooHQFDttEvYjc=
+	b=oZJRd8ILYtLUGgogtoYvmbkKM8IBEGXsCwBijl/YHRnZ4fKJzppZsTVCGNHy7JdKB
+	 j5HzfPYF/B+UygkB0uU/7FdFdAlqWrK9lZY1AWV0fuRy5Y2cXNh3Ye7Z/htBy2h0kJ
+	 zjZ/28FT3Vw0dtSfGWsK9m534uUScKoJvccf32AY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 118/742] Bluetooth: mgmt: Reject zero multi advertising rotation duration
-Date: Fri,  4 Dec 2026 18:59:42 +0900
-Message-ID: <20261204100638.263309373@linuxfoundation.org>
+Subject: [PATCH 7.3 119/742] Bluetooth: L2CAP: Dont use uninitialized EFS in l2cap_parse_conf_rsp()
+Date: Fri,  4 Dec 2026 18:59:43 +0900
+Message-ID: <20261204100638.290129481@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,41 +70,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 4e0dc0523bd98adbd45ce1c66dd1a96d4f6a3ec9 ]
+[ Upstream commit cb3251457da29ac1118f130bf45ac696421594a8 ]
 
-A zero def_multi_adv_rotation_duration makes
-hci_schedule_adv_instance_sync() requeue itself with no delay, spinning
-the request workqueue. Reject it in Set Default System Configuration.
+The local EFS values were copied from an on-stack struct even when the
+response carried no EFS option. Track whether it was received.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-24ecb695-0c5c-408a-a016-a980c3115e95
-Fixes: 17896406ff35 ("Bluetooth: implement read/set default system parameters mgmt")
+Link: https://sashiko.dev/#/bug/linux-089f015e-6251-4fea-85ef-7d6761e8c457
+Fixes: 66af7aaf9edf ("Bluetooth: EFS: parse L2CAP config response")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/mgmt_config.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/bluetooth/l2cap_core.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/mgmt_config.c b/net/bluetooth/mgmt_config.c
-index fdcc752c6f13f..ef1b8da539903 100644
---- a/net/bluetooth/mgmt_config.c
-+++ b/net/bluetooth/mgmt_config.c
-@@ -224,6 +224,14 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
- 				MGMT_STATUS_INVALID_PARAMS);
- 		}
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index 59ae6ee4ff345..6eb919f943b49 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -3805,6 +3805,7 @@ static int l2cap_parse_conf_rsp(struct l2cap_chan *chan, void *rsp, int len,
+ 	unsigned long val;
+ 	struct l2cap_conf_rfc rfc = { .mode = L2CAP_MODE_BASIC };
+ 	struct l2cap_conf_efs efs;
++	bool remote_efs = false;
  
-+		/* A zero rotation duration would make the advertising instance
-+		 * scheduler requeue itself with no delay.
-+		 */
-+		if (type == 0x000c && !TLV_GET_LE16(buffer))
-+			return mgmt_cmd_status(sk, hdev->id,
-+				MGMT_OP_SET_DEF_SYSTEM_CONFIG,
-+				MGMT_STATUS_INVALID_PARAMS);
-+
- 		buffer_left -= exp_len;
- 		buffer += exp_len;
- 	}
+ 	BT_DBG("chan %p, rsp %p, len %d, req %p", chan, rsp, len, data);
+ 
+@@ -3860,6 +3861,7 @@ static int l2cap_parse_conf_rsp(struct l2cap_chan *chan, void *rsp, int len,
+ 			if (olen != sizeof(efs))
+ 				break;
+ 			memcpy(&efs, (void *)val, olen);
++			remote_efs = true;
+ 			if (chan->local_stype != L2CAP_SERV_NOTRAFIC &&
+ 			    efs.stype != L2CAP_SERV_NOTRAFIC &&
+ 			    efs.stype != chan->local_stype)
+@@ -3898,7 +3900,8 @@ static int l2cap_parse_conf_rsp(struct l2cap_chan *chan, void *rsp, int len,
+ 				chan->ack_win = min_t(u16, chan->ack_win,
+ 						      rfc.txwin_size);
+ 
+-			if (test_bit(FLAG_EFS_ENABLE, &chan->flags)) {
++			if (remote_efs &&
++			    test_bit(FLAG_EFS_ENABLE, &chan->flags)) {
+ 				chan->local_msdu = le16_to_cpu(efs.msdu);
+ 				chan->local_sdu_itime =
+ 					le32_to_cpu(efs.sdu_itime);
 -- 
 2.53.0
 
