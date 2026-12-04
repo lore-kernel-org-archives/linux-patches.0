@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385024;
-	b=fdpaPJ+muF1VnccPSBeJzU5ZR1RUmEQLwgZjIDXOa1MYl04bz/LdoChE3+/2E12WbwKk
-	 1lNgdJxIxhiQANcceyrZKpNlqfzRshtV5ZcTrwy7Imz86S+ltJ8yZ6d9OxYwHQkGskqxw
-	 p8RPHsJdMWv2WeUK7pBRyYbfwaRIZfkASJsP2dXWdwKVTqkIVuoLLgagmtRfSEsQF+cjF
-	 xiu1PMJ2953dNa0jkzrECHiQMtuOXA8BY9jukd3KMpd0ef0pE4LePjugOMpwC7o1cX0T6
-	 y2zH4bI+6Hi3SdVVBXZGGKRRM+h+07TQYzlNMS/ldayvBB0YsWXvQA7LhGUjs2CRbdg==
+	t=1796385027;
+	b=UBQwRcAmEeKF3iMU7PLYwZ8zHXZRe/xxhLXYTE+N7UktThD/zutNbYc8aRUbQifiHxXj
+	 KdAGtPqNgLTdeYsym013pabydfnKveoLaIsQxNuBeMHDGtUyvv7BGNhIZ4CfsLCW6wEe7
+	 kgWHDS1ZtB/zhb3qgqQvnoZqF/QQzHwQ7WTc9ziKc0M4f2f6Ay484FzIHubBNX1JqLmbG
+	 p9Gvt3ANX81bwommO0d3UjQMwIbwILZNvcVeJtSmYGrxIBRdL29tCtbYxiP0x0PZVfJG+
+	 lXdWwRZva1zlBtsFcmZ8g0rzTthxDEdMUtAUuwQRdOe7StehYYjErZaYynXKRRDCgPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bIYi+evx0qsziBf7wV8FCk6HKprsFqhnbuEp3B7QhOw=;
-	b=aqrJO7BOJLq/VTalCNfn6+UpMoTTTT/uaPWzRE+APWHRZwj/vuxYq/Rrt/mcF6SDI0tc
-	 La9WXJjLquZQylxJhI5LKXfc1zBcTcLGW8CRoCDdwg3nz/d1SAh+yqpNl9Q1OaHKBIjZ5
-	 gbwkOHCaF03M6291iGQHvr6cl/KVXxnNaSsDfbzhzg169m61s+9PJeGMuQf+y5xnMpWAJ
-	 VvWRFrSPsrYisozpDGYIPWk69i1s4N4bMUIuPl6svjwu9ujP7tOYe8VvZRr3ty7R5WjRe
-	 pucXRqrS+P+w7Xh+exjoMnefVcS5Imy5ZM874a9yJ5HqkmAXubQTMNtWhYzFkUJgdwA==
+	bh=KKaIaaLN+i9JSGnrjHtI6x4iF2bNAOJyhCTonPwTV/k=;
+	b=5rQuKNkAi5lVGi+U/GHhjmWJHoLoUX+H/gwA0SO1VOCU3rxlP3vkgl5SLiuhe9c0xxDx
+	 T7GebUGVPJHFC/oaUzaS8GhulHPrDs/yU4dlYG1SayiDxYUzMKhSYi8zXyGGLHs9GlA3V
+	 A+xf1Jn3Gqq7NBr1+fMaa4MvlJkTPEzP0gpe5FGbUXPvA5f3kSlEBw0q/13dHC2xSumen
+	 qvhAx+VMMBFGJNUgbA2eh3D3unnCKiSR1pb5kZyzijMVtY+m+0rVq6PyTY7udGXjgcxmi
+	 Y1RDmx+BAh6CB5GdxWtbsk08bToXVHHAa2a0AjhhTVyhbI0gwm51muyXcTwmaVFKRHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F7iAYsQb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ruw1cFKm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69B9606A32C;
-	Fri,  4 Dec 2026 11:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A07C606A322;
+	Fri,  4 Dec 2026 11:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F7iAYsQb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B8761F00931;
-	Fri,  4 Dec 2026 11:50:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ruw1cFKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB35F1F00A02;
+	Fri,  4 Dec 2026 11:50:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385024;
-	bh=bIYi+evx0qsziBf7wV8FCk6HKprsFqhnbuEp3B7QhOw=;
+	s=korg; t=1796385027;
+	bh=KKaIaaLN+i9JSGnrjHtI6x4iF2bNAOJyhCTonPwTV/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F7iAYsQbxgIZ47YHW4zV20RkqN7eT8vl6v+vBXez1pr2O10Fz1nXMsYy1WuhfX/hY
-	 HPv353DzgM4jkeIyVO9UbPJ+p8sKv8EyBMK4e13o6aEQNphBruqhGIwMpP+NaBALho
-	 3i5l9WbJ5DECAJf2wThAgphVO2S1F2VJDIpaS8bY=
+	b=ruw1cFKm7gUoXtCMeBoLN2iiqyVGE0LAOPgrILaH6yyHxKP5PNaDDL6uux2xOt7Z/
+	 e3WCqQ6GDrXNHGzK7Y+vTNsnfbJOw4hNnxBztpNSH0xpdBzwHtugeVYBpRyiO8lEjl
+	 +i/Fr1knHmYy3useumHKd2xOKgWSOwNMivRAFQP0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0388/1167] wifi: nl80211: reject zero RNR/MBSSID elements
-Date: Fri,  4 Dec 2026 18:56:55 +0900
-Message-ID: <20261204100712.131519554@linuxfoundation.org>
+Subject: [PATCH 6.6 0389/1167] wifi: mac80211: limit injected HT/VHT MCSes
+Date: Fri,  4 Dec 2026 18:56:56 +0900
+Message-ID: <20261204100712.157686526@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,59 +69,81 @@ Content-Transfer-Encoding: 8bit
 
 From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit c767e1173aeab7825a8dfb197041d3996db84e39 ]
+[ Upstream commit 22d8e38161c722fe6e7ffb2a4c7fadab0f111271 ]
 
-That's a nonsensical configuration, and we get errors
-reported further down in mac80211 for it; hostapd has
-code that only adds the nested element if it'll not be
-an empty list.
+With radiotap injection the HT/VHT MCSes can be just
+about anything, but that can later get problematic.
 
-Remove an unnecessary NULL check while at it.
+Limit them to the rates the device reports, which is
+presumably going to be a subset of what mac80211 can
+do, except for HT MCS 32 which some devices report as
+supported, but then TX status can't deal with it.
 
-Fixes: dbbb27e183b1 ("cfg80211: support RNR for EMA AP")
+If it's not supported just ignore the config.
+
 Assisted-by: LLM
-Link: https://patch.msgid.link/20261005224950.97db49d9d104.I5765a3310528b3d1cb1673dc90ad5ab5fc3ea571@changeid
+Fixes: dfdfc2beb0dd ("mac80211: Parse legacy and HT rate in injected frames")
+Fixes: 646e76bb5daf ("mac80211: parse VHT info in injected frames")
+Link: https://patch.msgid.link/20261005224950.68e210b8487a.I2ee0e4664c54cf31002eb9e4f5190fd05ff4130f@changeid
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-[ sashal: adjusted context to keep the older kzalloc(struct_size(...), GFP_KERNEL) allocation instead of kzalloc_flex(), placing the zero-element checks before it. ]
+[ sashal: Dropped the antenna-reset and chandef/bandwidth context the tree lacks, and placed the new VHT helper before ieee80211_parse_tx_radiotap() instead of after ieee80211_rate_bw_usable(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/wireless/nl80211.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ net/mac80211/tx.c | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
-diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index 08d321ce1a64a..b895c14a8700f 100644
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -5482,6 +5482,9 @@ nl80211_parse_mbssid_elems(struct wiphy *wiphy, struct nlattr *attrs,
- 		num_elems++;
- 	}
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 9e9b5ad93be18..96ee7798a6b49 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -2144,6 +2144,27 @@ static bool ieee80211_validate_radiotap_len(struct sk_buff *skb)
+ 	return true;
+ }
  
-+	if (!num_elems)
-+		return ERR_PTR(-EINVAL);
++static bool
++ieee80211_vht_tx_rate_supported(const struct ieee80211_sta_vht_cap *vht_cap,
++				u8 mcs, u8 nss)
++{
++	u16 map = le16_to_cpu(vht_cap->vht_mcs.tx_mcs_map);
 +
- 	elems = kzalloc(struct_size(elems, elem, num_elems), GFP_KERNEL);
- 	if (!elems)
- 		return ERR_PTR(-ENOMEM);
-@@ -5517,6 +5520,9 @@ nl80211_parse_rnr_elems(struct wiphy *wiphy, struct nlattr *attrs,
- 		num_elems++;
- 	}
- 
-+	if (!num_elems)
-+		return ERR_PTR(-EINVAL);
++	if (!vht_cap->vht_supported)
++		return false;
 +
- 	elems = kzalloc(struct_size(elems, elem, num_elems), GFP_KERNEL);
- 	if (!elems)
- 		return ERR_PTR(-ENOMEM);
-@@ -5665,7 +5671,8 @@ static int nl80211_parse_beacon(struct cfg80211_registered_device *rdev,
- 			if (IS_ERR(rnr))
- 				return PTR_ERR(rnr);
++	switch ((map >> (2 * (nss - 1))) & 3) {
++	case IEEE80211_VHT_MCS_SUPPORT_0_7:
++		return mcs <= 7;
++	case IEEE80211_VHT_MCS_SUPPORT_0_8:
++		return mcs <= 8;
++	case IEEE80211_VHT_MCS_SUPPORT_0_9:
++		return mcs <= 9;
++	default:
++		return false;
++	}
++}
++
+ bool ieee80211_parse_tx_radiotap(struct sk_buff *skb,
+ 				 struct net_device *dev)
+ {
+@@ -2322,10 +2343,16 @@ bool ieee80211_parse_tx_radiotap(struct sk_buff *skb,
+ 		}
  
--			if (rnr && rnr->cnt < bcn->mbssid_ies->cnt) {
-+			/* RNR elements are only used with MBSSID elements */
-+			if (rnr->cnt < bcn->mbssid_ies->cnt) {
- 				kfree(rnr);
- 				return -EINVAL;
- 			}
+ 		if (rate_flags & IEEE80211_TX_RC_MCS) {
+-			info->control.rates[0].idx = rate;
++			/* MCS 32 and up aren't handled, e.g. by TX status */
++			if (sband && sband->ht_cap.ht_supported && rate < 32 &&
++			    sband->ht_cap.mcs.rx_mask[rate / 8] & BIT(rate % 8))
++				info->control.rates[0].idx = rate;
+ 		} else if (rate_flags & IEEE80211_TX_RC_VHT_MCS) {
+-			ieee80211_rate_set_vht(info->control.rates, vht_mcs,
+-					       vht_nss);
++			if (sband &&
++			    ieee80211_vht_tx_rate_supported(&sband->vht_cap,
++							    vht_mcs, vht_nss))
++				ieee80211_rate_set_vht(info->control.rates,
++						       vht_mcs, vht_nss);
+ 		} else if (sband) {
+ 			for (i = 0; i < sband->n_bitrates; i++) {
+ 				if (rate * 5 != sband->bitrates[i].bitrate)
 -- 
 2.53.0
 
