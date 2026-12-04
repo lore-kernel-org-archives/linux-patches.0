@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384315;
-	b=naYEpyZqFPSaXJZqySarEyVreZb2qjkoxmyRnRcqv+XVr0XlX/eVUMU9Ci3CGgy+2HHf
-	 StwfofYNs+4OT1t9538neIRFV9Aaw6VpwMVVY9NY7fWNqmC91EGXS76bt7stkBJf290jI
-	 kQTI1PLnwPcUcQO5t0BSIUc+kYjTUIl+TNL9uedjiKtkIckgWQLCZyVO6lBDnPZ8He2Dp
-	 LpmKIB3LBrSRJXx9ahC+AkMhycjlAn4mdU3w4N/spY/N0Vf9375D0CpHKylvnKkCsO8hs
-	 H6x5ZnrGoxyQ2DAIob8Z2ezUnGwbTrtRHk5GlReJY9eV7trKQIzTXXJ4q5ifd3t3W0w==
+	t=1796384317;
+	b=X6htvFniGDkq4jWD7ldpT0FAd/dNfPMToMkyOKARCKCUYk+Cq5f7Fe1gqYGVupRvmeJ3
+	 8NaZs9FZ7SlHklsqJaffRy24ewXyalT9r83jCocUJHLcEowzI21y4aWXU+c+nxb4rN7bp
+	 4YK9TjOCa5lzOCLnigE7sMka781W4O9j9zEhq9FgZIf2EsWk083ZI0Hsj1IXFobzZs/z4
+	 awhyrASP8l1yxOp88QPtxvD+wqqQdaymX+yWryGhucZztSpPPSQFg5Vq2fm+66m3Fk7ua
+	 smuGK7IIok99IFQ4Z32YPT9liTLGj+NJR7XBBVA412ctq1T2FTUeFalBRCw/WrvQylg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384317;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lt4JnphdA79AtixqmSSJiRiDDLFDXD3JDOe+uXZ7hIg=;
-	b=Cc1EcyHimoO5sPSC4sWHGXEbLDOLDpYnN1jubpN/JzxJrlSjMIlaZcDxbtOSnfp79QwU
-	 XjzfH4oKCqpC2796hzA06WBmVYhVqimq9SGZmvgkyWqjUapEApiDiyA3IVaheX2mOn6rI
-	 aal1kdmD7rKfw4UJbeEb+vMzUGMK4v+Sd/wFC2GsDDWGC/aNVNK0v1ArzGQxpZZm1KP+S
-	 6EySgYMQXtNPmQtTbQFviJ2IkNqTgiTCJFwd7/o4e93CG6DAu5D+YXuYAJboKxmkJIcGa
-	 7pyXqsCGPFQQtYCKJNCO9OvujcQFeVBEsTwwBEDOd2m6GtKM5pZc2FdQUzs84FDtJ9Q==
+	bh=33U9YfzVb49CM2gaQKwYat5llpHpoe7sUyQtIAJ3M4s=;
+	b=jDVnNG2uz0C2ibH3beOvXFL0Pp6fXAmqlfpRJnU2qUuLZitxycOwQqG0hW5/QOpLJdm2
+	 y9im9sLzkXLdLcJZMX2Jq9Txn0P1nGsLio+KxVJ23Svu1HLpYAX7rEfVs2a4J6tGQjz3a
+	 jE8mMto9khp/Eiw51vOKTmv99vcm2Z5EkTUoAyjswf1Tdsv7TTwwp3CZRUrV3SnecFaxj
+	 IDiaIPLle4INqltgJQ7reRVWhPDnLyS75SthF2R4+FHaoHI9+rvgeP8+uQ4GqH22qLi6v
+	 FsZt6PW72CXDbsKJCzz24ufEB+k/02sKFqvOM9iDOe6BBk3bmCQvGNb5jY8pla+T8Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GzkUnckZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="y/cWjQHB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5208C606A32D;
-	Fri,  4 Dec 2026 11:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4555606A32D;
+	Fri,  4 Dec 2026 11:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GzkUnckZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8D611F0092C;
-	Fri,  4 Dec 2026 11:38:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y/cWjQHB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8361F000C2;
+	Fri,  4 Dec 2026 11:38:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384315;
-	bh=Lt4JnphdA79AtixqmSSJiRiDDLFDXD3JDOe+uXZ7hIg=;
+	s=korg; t=1796384317;
+	bh=33U9YfzVb49CM2gaQKwYat5llpHpoe7sUyQtIAJ3M4s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GzkUnckZ7JHXV4Tg4jGrtUzoiBCi3GITSXwWj5/Rl1m5hF4bkoKs51KzeQBQcYfE2
-	 OvUzYd4otYEl0P5TnGr0m7Xurmwb0E+5Zye48jsyZCC3sug93dov26aAnmmboa/Xoz
-	 0u4OBFUP7+ZlkJgDM2m4mLSS9DDFAtE5v7+25ric=
+	b=y/cWjQHBPDrFHteym/mKYu0BzdieAhXSu0fEQJCXU0O8X3ZSFBvJ1zcmie77M85CA
+	 hVoNjxy2UQERKXg3W809XmBbtrkXOr61zifpt8DFOcMOUubSERiPIBZD1HxW9Zbtwk
+	 Yb90YzsTQTWiLMg2CU4ROUH4dNgkylG0Ww4XTuwk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+6dcbccedc9ec6452@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
-	Paul Moses <p@1g4.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0098/1167] vdpa: fix double free of the reply skb in vdpa_nl_cmd_dev_config_get_doit()
-Date: Fri,  4 Dec 2026 18:52:05 +0900
-Message-ID: <20261204100704.648251296@linuxfoundation.org>
+Subject: [PATCH 6.6 0099/1167] vhost: reject invalid IOTLB update permissions
+Date: Fri,  4 Dec 2026 18:52:06 +0900
+Message-ID: <20261204100704.674334122@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,81 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Linfeng Sun <linfeng.sun.dev@gmail.com>
 
-[ Upstream commit 1f8824fe7f6eaaf2355404db08d3cd05a28aa576 ]
+[ Upstream commit b179f21d2d8a60ede29a00472bffdefb0284ef39 ]
 
-genlmsg_reply() consumes the reply skb on every outcome: netlink_unicast()
-frees it whether it queues it, drops it, or bails out early.
-vdpa_nl_cmd_dev_config_get_doit() lets its return value fall through to the
-shared error label, which calls nlmsg_free(msg) again and double-frees the
-sk_buff on any reply failure. The failure is reachable unprivileged:
-VDPA_CMD_DEV_CONFIG_GET carries no GENL_ADMIN_PERM, so batching several
-requests into one sendto() on a socket with a shrunken SO_RCVBUF fills the
-receive queue, and netlink_attachskb() then takes its MSG_DONTWAIT path,
-freeing the skb and returning -EAGAIN.
+vhost_chr_write_iter() validates the type and size of an IOTLB update, but
+does not validate its permission field. An invalid permission can therefore
+reach perm_to_iommu_flags() and trigger its warning in vhost_vdpa_map().
 
-Set msg to NULL once genlmsg_reply() has consumed it so the shared exit
-path frees the skb only on the early error gotos that still own it;
-nlmsg_free(NULL) is a no-op.
+Reject IOTLB UPDATE messages whose permission field is empty or contains
+bits outside VHOST_ACCESS_RW before dispatching them to a backend.
 
-  BUG: KASAN: slab-use-after-free in sk_skb_reason_drop (net/core/skbuff.c:1220)
-  Read of size 4 at addr ffff88800d99d49c by task exploit/147
-  Call Trace:
-   sk_skb_reason_drop (net/core/skbuff.c:1220)
-   vdpa_nl_cmd_dev_config_get_doit (drivers/vdpa/vdpa.c:1324)
-   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
-   genl_rcv_msg (net/netlink/genetlink.c:1194)
-   netlink_rcv_skb (net/netlink/af_netlink.c:2556)
-   genl_rcv (net/netlink/genetlink.c:1218)
-   netlink_unicast (net/netlink/af_netlink.c:1345)
-   netlink_sendmsg (net/netlink/af_netlink.c:1900)
-   __sys_sendto (net/socket.c:2281)
-   __x64_sys_sendto (net/socket.c:2284)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-
-  The buggy address belongs to the object at ffff88800d99d3c0
-   which belongs to the cache skbuff_head_cache of size 232
-  The buggy address is located 220 bytes inside of
-   freed 232-byte region [ffff88800d99d3c0, ffff88800d99d4a8)
-
-Fixes: ad69dd0bf26b ("vdpa: Introduce query of device config layout")
-Reported-by: co+6dcbccedc9ec6452@bugs.sh
-Closes: https://lore.kernel.org/all/ILTHcT8oe1HP47sY25JVxssvKmkCTjYlX9Hs%40bugs.sh/
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
+Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Reported-by: Paul Moses <p@1g4.org>
-Message-ID: <20260912215401.126194-1-xmei5@asu.edu>
+Message-ID: <20260913-fix-vhost_chr_write_iter-v1-1-76bf1f436cfe@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/vdpa.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/vhost/vhost.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/vdpa/vdpa.c b/drivers/vdpa/vdpa.c
-index 28a2fb1d0fa45..9c280fcf9df2e 100644
---- a/drivers/vdpa/vdpa.c
-+++ b/drivers/vdpa/vdpa.c
-@@ -1099,15 +1099,16 @@ static int vdpa_nl_cmd_dev_config_get_doit(struct sk_buff *skb, struct genl_info
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 7e7f80cb5dabb..8fc9bf3783c8b 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -1569,7 +1569,8 @@ ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
+ 		goto done;
  	}
- 	err = vdpa_dev_config_fill(vdev, msg, info->snd_portid, info->snd_seq,
- 				   0, info->extack);
--	if (!err)
-+	if (!err) {
- 		err = genlmsg_reply(msg, info);
-+		msg = NULL;
-+	}
  
- mdev_err:
- 	put_device(dev);
- dev_err:
- 	up_read(&vdpa_dev_lock);
--	if (err)
--		nlmsg_free(msg);
-+	nlmsg_free(msg);
- 	return err;
- }
- 
+-	if (msg.type == VHOST_IOTLB_UPDATE && msg.size == 0) {
++	if (msg.type == VHOST_IOTLB_UPDATE &&
++	    (!msg.size || !msg.perm || (msg.perm & ~VHOST_ACCESS_RW))) {
+ 		ret = -EINVAL;
+ 		goto done;
+ 	}
 -- 
 2.53.0
 
