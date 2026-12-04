@@ -1,50 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385840;
-	b=wJSzGYDyuwoScShnWQQglaHea1reQhXpZrBayjATGw9kcoAsv0bbiK/pIzy42lXOZpK0
-	 R1L9QwEIFOUhVde/+W2b/2ikjp5ffJyzl23sEfrlJcGlHD3tdHMmXiZiw6xiFZUDCbiEb
-	 C5DleJYtcj/1JV4KagfmLYB2AxrMsiL3R0vrnp4MzNgewi84kyu2hnzNWDYoidvUvZy1H
-	 mGO7B3bjiODt8H7lOxi5lNTci+76VzIzqYAaoHuzcYxh3P8RnuyXpv3eGssLO6anbvK5U
-	 8ldFvFnyFzZY/Zqy0aCuYJL5yE1ndy46K8iKKV5m2ky9fun4tc+YYYWssqIUbg7b7NQ==
+	t=1796385843;
+	b=RiIkc6ibTok8Bxw8PCPa3rzL+cocdRrTRzJIGzkyxv5bCQ8zCHlAHaCTEViJezKN4cdd
+	 zlbmCYFwyntrn2BFxEm3fhj4oVqcYvlpIJJPuXLoHg/gUzdrRDpfXZH5D0Nqf0TN0+zig
+	 55Q15JQKcyur4tQ/RqhqUwjEIlufZZ9Bz2pns/ZP4qK6RzGLwgf9I5jE4Y4xJaIfgs2XP
+	 0Xt1eNTEylQ7anJR7JORo+HTnk3Gmo50WZ2f5YjZBDEZdEIQpjq2OD7L0Zf8ClgYiXw43
+	 16jksXmL01k+6wuvvEcKtf2O0llT5SwnHG1u6Y47smlT9F4J6M67lZyuWuKFBKbW0hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385843;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yyZ8/qS0d0lHROR7hEPZ9xbS60K0Vxezj9zEYqKULiU=;
-	b=a3+B1R/np31Dm8rtOVyuYzsWHdNFogApfC6mbTc6yXgcV53iAIlCWgmiYwms9+qJHytC
-	 w0ul8a6qI42GsfbUXlFievJH436bzXp98WkmZ29HVtR1lEMtz2BoiklHbxEjzAh6DBBiX
-	 ivPSdltKIWE/mWpydUCj0dtknFOmZT7fFPx7UZi01A4Y33eShAvQP31pWxuvBuG6qw73D
-	 RC3q0MFg5UT4oRv7C8h5hBAPkeQb10+I/h/1bBjGhaHI4MVW2uHG5RGIpM5VhODisxr6S
-	 4zxWqaa/t7ohX/IN7+H4NjhOyhPAe6LtYPDJ1tfH0R3qVjAiM967IPmM9CAaX+1GqWQ==
+	bh=OFtnA/s/higQdhxU4UfGcweBW7BZOMiwF+JlF9PEcsI=;
+	b=lNQXL2mDs8dW69t2AKxBc1GZ6v4R8GzYfFCcdCYoyeGmqixHfC9GISqub+Bw/QIVNN4W
+	 pC3kKat6kIhJP13h8bn33eWXP+JcP65xCvjaD4qWQTzSZr5TfoN6v+aM/TuEqISt46hY+
+	 5gmmc/+0PnhuzbKwpgOimjoqFE3Tl/nQaeboCcvJFiR7QEyQ21CKHAf5SsPlagCsAD+JU
+	 QINkzxaeN0WfSEOd+XlcAzi4wRWVWyIKawfkrtvCl1+PzInXVsnZJEsdumbnKywDVAbap
+	 t9O6dLpWi3yr3cllV+UNAOixqHVyyBaAMe+x2K+RW+tlHUpy0JJFSyMBZvKdcsZU2XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o88N6Ook;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=geKwGBMB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECAB606A322;
-	Fri,  4 Dec 2026 12:04:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB45606A322;
+	Fri,  4 Dec 2026 12:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o88N6Ook
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788781F000C2;
-	Fri,  4 Dec 2026 12:04:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=geKwGBMB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901C51F000C2;
+	Fri,  4 Dec 2026 12:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385840;
-	bh=yyZ8/qS0d0lHROR7hEPZ9xbS60K0Vxezj9zEYqKULiU=;
+	s=korg; t=1796385843;
+	bh=OFtnA/s/higQdhxU4UfGcweBW7BZOMiwF+JlF9PEcsI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o88N6OokfC/SawPkyMKua3PiijnjQjmkXeQlTCNnOy3gg5XkBrW0tpLMLlmsN12MB
-	 P47qLBkF7q4A/ffCXxNwRBMAWofSrLDh+C/GLjodqv/fkdZFlO6jLXFQLhmau9AGO4
-	 nlXTSRCkEU6IXxPvzBKUFcFZWzAt8hpS6AJOVsPY=
+	b=geKwGBMB+EvN9pkkcZq3UBRH2YfHS+foEhWvK0KfFWf5iurvLkX1eqT3iZQczI0jB
+	 4DDM4thQb1g2JBVUnuMtdBN5fxshgaWf33zdan9a9YsSUkd1RgOrqdIq9bR+XaqpGt
+	 uq38FYoI2Q+CPMKtMBUptM7P4WxGBAZEHjv7vWfA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.6 0677/1167] USB: serial: io_edgeport: fix potential use-after-free on disconnect
-Date: Fri,  4 Dec 2026 19:01:44 +0900
-Message-ID: <20261204100719.691966034@linuxfoundation.org>
+	Kyle Huey <khuey@kylehuey.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Song Liu <song@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Luo Gengkun <luogengkun@huaweicloud.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 0713/1167] perf/bpf: Allow a BPF program to suppress all sample side effects
+Date: Fri,  4 Dec 2026 19:02:20 +0900
+Message-ID: <20261204100720.641463398@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -66,101 +73,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johan Hovold <johan@kernel.org>
+From: Kyle Huey <me@kylehuey.com>
 
-commit 50613e6380db7a904ef15c60ed0c436baf308f0a upstream.
+[ Upstream commit c4fcc7d1f41532e878087c7c43f4cf247604d68b ]
 
-The driver submits command URBs asynchronously but fails to stop them on
-disconnect, something which could lead to a use-after-free when
-accessing driver data in the completion handler after a port has been
-unbound.
+Returning zero from a BPF program attached to a perf event already
+suppresses any data output. Return early from __perf_event_overflow() in
+this case so it will also suppress event_limit accounting, SIGTRAP
+generation, and F_ASYNC signalling.
 
-Add an URB anchor to track and kill outstanding command URBs on
-disconnect.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Kyle Huey <khuey@kylehuey.com>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Acked-by: Song Liu <song@kernel.org>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Acked-by: Namhyung Kim <namhyung@kernel.org>
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/r/20240412015019.7060-7-khuey@kylehuey.com
+Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/serial/io_edgeport.c |   19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ kernel/events/core.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/serial/io_edgeport.c
-+++ b/drivers/usb/serial/io_edgeport.c
-@@ -225,6 +225,7 @@ struct edgeport_serial {
- 	__u8			rxStatusParam;			/* the receive status parameter */
- 	__s16			rxBytesRemaining;		/* the number of port bytes left to read */
- 	struct usb_serial	*serial;			/* loop back to the owner of this object */
-+	struct usb_anchor	cmd_anchor;
- };
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index dcc4d4f07912f..d8b4e6e33a36b 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -9718,6 +9718,9 @@ static int __perf_event_overflow(struct perf_event *event,
  
- /* baud rate information */
-@@ -261,9 +262,6 @@ static const struct divisor_table_entry
- 	{   230400,	1},
- };
+ 	ret = __perf_event_account_interrupt(event, throttle);
  
--/* Number of outstanding Command Write Urbs */
--static atomic_t CmdUrbs = ATOMIC_INIT(0);
--
- 
- /* function prototypes */
- 
-@@ -776,11 +774,6 @@ static void edge_bulk_out_cmd_callback(s
- 	struct device *dev = &urb->dev->dev;
- 	int status = urb->status;
- 
--	atomic_dec(&CmdUrbs);
--	dev_dbg(dev, "%s - FREE URB %p (outstanding %d)\n", __func__, urb,
--		atomic_read(&CmdUrbs));
--
--
- 	/* clean up the transfer buffer */
- 	kfree(urb->transfer_buffer);
- 
-@@ -2127,24 +2120,21 @@ static int write_cmd_usb(struct edgeport
- 	if (!urb)
- 		return -ENOMEM;
- 
--	atomic_inc(&CmdUrbs);
--	dev_dbg(dev, "%s - ALLOCATE URB %p (outstanding %d)\n",
--		__func__, urb, atomic_read(&CmdUrbs));
--
- 	usb_fill_bulk_urb(urb, edge_serial->serial->dev,
- 			usb_sndbulkpipe(edge_serial->serial->dev,
- 					edge_serial->bulk_out_endpoint),
- 			buffer, length, edge_bulk_out_cmd_callback, edge_port);
- 
- 	edge_port->commandPending = true;
-+	usb_anchor_urb(urb, &edge_serial->cmd_anchor);
- 	status = usb_submit_urb(urb, GFP_ATOMIC);
- 
- 	if (status) {
- 		/* something went wrong */
- 		dev_err(dev, "%s - usb_submit_urb(write command) failed, status = %d\n",
- 			__func__, status);
-+		usb_unanchor_urb(urb);
- 		usb_free_urb(urb);
--		atomic_dec(&CmdUrbs);
- 		return status;
++	if (event->prog && !bpf_overflow_handler(event, data, regs))
++		return ret;
++
+ 	/*
+ 	 * XXX event_limit might not quite work as expected on inherited
+ 	 * events
+@@ -9767,8 +9770,7 @@ static int __perf_event_overflow(struct perf_event *event,
+ 		irq_work_queue(&event->pending_irq);
  	}
  
-@@ -2696,6 +2686,7 @@ static int edge_startup(struct usb_seria
+-	if (!(event->prog && !bpf_overflow_handler(event, data, regs)))
+-		READ_ONCE(event->overflow_handler)(event, data, regs);
++	READ_ONCE(event->overflow_handler)(event, data, regs);
  
- 	spin_lock_init(&edge_serial->es_lock);
- 	edge_serial->serial = serial;
-+	init_usb_anchor(&edge_serial->cmd_anchor);
- 	usb_set_serial_data(serial, edge_serial);
- 
- 	/* get the name for the device from the device */
-@@ -2900,6 +2891,8 @@ static void edge_disconnect(struct usb_s
- {
- 	struct edgeport_serial *edge_serial = usb_get_serial_data(serial);
- 
-+	usb_kill_anchored_urbs(&edge_serial->cmd_anchor);
-+
- 	if (edge_serial->is_epic) {
- 		usb_kill_urb(edge_serial->interrupt_read_urb);
- 		usb_kill_urb(edge_serial->read_urb);
+ 	if (*perf_event_fasync(event) && event->pending_kill) {
+ 		event->pending_wakeup = 1;
+-- 
+2.53.0
+
 
 
