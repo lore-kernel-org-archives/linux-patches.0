@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388706;
-	b=cfO67Hm6kRY/But7hmthriHVuWdklVaEmPj1ZedGkbrgKh21tt7Bsi11/vF2bxE5ZgTR
-	 OL8FTA5pm1+j9h6w+En7OA+1UnU+0+0lgPQSrV5lpykGNlENG6Ea2qel4vtKoDEBJlvx2
-	 0JujzrtPB8qQUQhj8+tOikDG6fwHoADLdQHRj/FM1yhOask49vhCKhInQ9xicL03Qeh9/
-	 aCcdXcr0DqA8a6L1bZgwrsnnRNVPdHUVqwQNFbXfk71uK9Xkx57Mw7wLWXlW44a02kiq+
-	 QFuALN5VT7tSeoI6Cru3xttIOo6kL7M21gORzNCvEGD+cE1NV04euwSAtQabP3Um8Pw==
+	t=1796388708;
+	b=EnMIamuOibJSsTShn9XfyyZDG9FH6nBI4tSXNcWPu4ocq76HEi2CTpFRTKpQ3Vf51RfF
+	 VI8CWh2UAzJnpHApYRx9HSPcScMKVTw/4qPNJ81jmMzcJ8IBTmghfHwDbx96UrwKNQ/F7
+	 Dxbvlr914uEpC4+IUP0LxH3cOCBEjbNgpIH9zuNJWXOWW1oe0xXm+L9kSaKy+tbcrZnuh
+	 XOIo7t9BML8z3z79i13gMK/j8LXU3wj2rTkX1Ux8hetZJdwCwkgYrAT+bqsfyH5zgJEU6
+	 P+k5pmU0ugew32l+pM0cPrEoYhnhdC34Mef74uffNJBsBPD9F4tWxEWdHPICOv/RqYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388708;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RuW8XmYt8Oof0qtVr1XdDsexGigcQQI8jFTUyfZNdTo=;
-	b=HvLVzWECJWnLpPzQ3fX3xxOtT8NsQjh6zNNKmd9lEpFLtsh+GcmiQpIeNjBgJbvzNdYY
-	 iA7ekMGzm59bT2pGhsSWNcIwS0Gw6eXiyYxMqpiIKM2oiTA+HCaMd3RWh57mMP0ZUEaZc
-	 mCl6DEOxu4udaZrIbMg392035iYUpzS+eIfyCw9ghM9Dw06TurcJn/s5/gC5n6TNKRSuw
-	 XsyGY9gJczHFEqrBJpOqIpZFdTsDcnR7pu+JFOLFa4ST8rgwDNNzTR5avTa123H7B9CUy
-	 Ez9tP0ow7Z5nOEizGpDhkB2wPp2KHYi8Aa45QOvlc10dEouJljgjU54Z4eUXaxlLHZQ==
+	bh=/jH+RUvSTEzsbSQMeHjTXq/KbayQ0oMmXh0cMnTfFNc=;
+	b=BNd5W9WzZumYNelmlTIQ67/07QiLKFD/vfbcO1i3Q0KCDXpBesjLamxq7RK1Qye4OIaV
+	 lx13m9DCkxkTwpKq1TKdWajs4MOKi7yz2vhUyHWQU1+uW10f5+JbXrA/2G2eYyxgjRoBi
+	 rcROXoNhNmlIzQDrL/kAcKsb/6x6D2HMppiymtbiySuLN0YyOr8jVBZn3X81bzrJYJgtL
+	 H9iAcUcM3juFBccT9GUGLoL6I3komrLf1vNSt3YN4IbBzKVVSXR9wlb02MCbtYK8Yc9yr
+	 9OBkGYB7RKEqx7d281VsvTerhCBvsMJRWOeP7qilfxgyKWIIBt88OCWVEuuETdtLW9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cg7Gv+Ue;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1GwHVTVR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8662C606A333;
-	Fri,  4 Dec 2026 12:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA678606A32C;
+	Fri,  4 Dec 2026 12:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cg7Gv+Ue
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F651F000CE;
-	Fri,  4 Dec 2026 12:51:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1GwHVTVR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A681F000CE;
+	Fri,  4 Dec 2026 12:51:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388706;
-	bh=RuW8XmYt8Oof0qtVr1XdDsexGigcQQI8jFTUyfZNdTo=;
+	s=korg; t=1796388708;
+	bh=/jH+RUvSTEzsbSQMeHjTXq/KbayQ0oMmXh0cMnTfFNc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cg7Gv+UebYVEY/igDeVe4VPafoNWSC9qUDIPnhBkjkwkBglipLzBnCcs6lOKxgmXU
-	 pgbTSyUri21spWkPyCEK9ELNrDP9/DhsRPMKTDbU+1sQ5hkdy6mb8qVCj37NCG/DZO
-	 2Kw39VFcyWsMhIqdTxFigwFjOBuiv66LxQGEh88w=
+	b=1GwHVTVRVZGuFu4Kk9IdS4P1RsWCJpuYphBakE7zoRVee60jz/Emv7SCxGf6VekEY
+	 zfMDs26MzA1N/rcKbw1lOOMwinFnFXIn/1Beu7H76CY92yzBfcV0iG/revvgIF9Eer
+	 fkUoSsdYs+NAdRZFBa5Vtfb4cKod3mEQBHmp/xVk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+681e729b2cf0d4860042@syzkaller.appspotmail.com,
-	Seiji Nishikawa <snishika@redhat.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
+	Ian Bridges <icb@fastmail.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0723/1059] sched/core: Do not touch SMT siblings that have not joined the core yet
-Date: Fri,  4 Dec 2026 19:04:14 +0900
-Message-ID: <20261204100702.700412401@linuxfoundation.org>
+Subject: [PATCH 6.1 0724/1059] ksmbd: skip metadata-only opens in sharing checks
+Date: Fri,  4 Dec 2026 19:04:15 +0900
+Message-ID: <20261204100702.725561929@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,177 +68,218 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Seiji Nishikawa <snishika@redhat.com>
+From: Ian Bridges <icb@fastmail.org>
 
-[ Upstream commit ec6f6731538e0d45872eb279fdeb477bed152d6f ]
+[ Upstream commit 81fefb6c635489e71e286d1465b6dd1d0a27ceec ]
 
-When a CPU comes online, it is added to cpu_smt_mask() of its siblings
-before sched_core_cpu_starting() sets its rq->core to the core leader.
-For example, on x86, ap_starting() calls set_cpu_sibling_map() first,
-and calls notify_cpu_starting() after that. This order is intended.
+A READ_CONTROL open without sharing can block later reads, writes and
+deletes even though it holds no data, execute or delete access.
 
-Before sched_core_cpu_starting() runs, rq->core of the new CPU still
-points to its own rq. But rq->core_enabled of the new CPU is already
-set. __sched_core_flip() sets it for all possible CPUs, also for
-offline CPUs, and CPU offline does not clear it. So __rq_lockp() of the
-new CPU returns its own rq->__lock. It does not return the core wide
-lock.
+Keep the existing attribute-only exception. For other pairs, require
+both effective access masks to hold one of those rights. MS-FSA
+2.1.5.1.2 grants FILE_WRITE_DATA when an open overwrites a file or
+stream, or creates a named stream on an existing file. Use that granted
+access for sharing checks while keeping the requested access on the
+returned handle.
 
-If a sibling CPU runs pick_next_task() for SCHED_CORE at this time, it
-checks all CPUs in cpu_smt_mask(). It calls update_rq_clock() and
-pick_task() for the rq of the new CPU. But it holds only its own core
-lock, not the lock of the new CPU. Then lockdep shows this warning in
-update_rq_clock().
+The Time Machine AFP_AfpInfo synthesis keeps its requested access.
+ksmbd implements FILE_SUPERSEDE by truncating the file, so count it as
+a write.
 
-  debug_locks && !(lock_is_held(&(__rq_lockp(rq))->dep_map) != 0)
-  WARNING: kernel/sched/sched.h:1666 at update_rq_clock+0x40a/0xd20 kernel/sched/core.c:875, CPU#0: syz-executor251/5712
-  Call Trace:
-   <TASK>
-   pick_next_task kernel/sched/core.c:6375 [inline]
-   __schedule+0x1c69/0x6920 kernel/sched/core.c:7199
-   preempt_schedule_irq+0x4e/0x90 kernel/sched/core.c:7606
+This also prevents an overwrite from truncating a file while another
+open that holds data, execute or delete access does not share writing.
 
-The next loops in pick_next_task() also change rq_i->core_pick of this
-rq, and can call resched_curr() for it, without its lock.
-resched_curr() has the same lockdep_assert_rq_held() check.
-__sched_core_account_forceidle() also checks all CPUs in the same mask.
-
-CPU offline does not have this problem. remove_siblinginfo() and
-sched_core_cpu_dying() both run in take_cpu_down() under stop_machine.
-So no sibling CPU can be in pick_next_task() at that time.
-
-Fix this. In these loops, skip a sibling CPU if its rq->core is
-different from our rq->core. At run time, rq->core of a CPU is changed
-by sched_core_cpu_starting(), sched_core_cpu_deactivate() and
-sched_core_cpu_dying(). The first two hold sched_core_lock(), and
-sched_core_lock() takes the rq locks of all CPUs in the SMT mask. The
-last one runs under stop_machine, as written above. So while we hold
-our core lock, the result of this check does not change. A CPU that is
-not in the core yet will pick its own tasks. The comment in the
-reschedule loop of pick_next_task() already expects this case.
-
-I tested this with the syzbot C reproducer in QEMU. The two vCPUs were
-SMT siblings (-smp 2,sockets=1,cores=1,threads=2). Without this patch,
-the warning came after about 100 seconds. Just before the warning, a
-debug print showed that the loop on CPU 0 saw CPU 1 with rq->core
-pointing to CPU 1 itself, and cpu_online() was false for CPU 1. With
-this patch, the same state still happened, but there was no warning
-in more than 2 hours.
-
-Fixes: 3c474b3239f1 ("sched: Fix Core-wide rq->lock for uninitialized CPUs")
-Closes: https://syzkaller.appspot.com/bug?extid=681e729b2cf0d4860042
-Reported-by: syzbot+681e729b2cf0d4860042@syzkaller.appspotmail.com
-Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261104022004.3810619-1-snishika@redhat.com
-[ sashal: Context-adapted for the older pick_next_task() (different signature, no restart: label), and the new helpers were placed before the existing cfs_prio_less declaration in sched.h. ]
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Adapted to the older tree: mnt_idmap became mnt_user_ns, and the unlock call, m_lock locking and surrounding context differ, with the allocation_size_set and posix fields absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c       |  8 +++-----
- kernel/sched/core_sched.c |  3 +--
- kernel/sched/sched.h      | 19 +++++++++++++++++++
- 3 files changed, 23 insertions(+), 7 deletions(-)
+ fs/smb/server/smb2pdu.c    | 30 ++++++++++++++++++++++--------
+ fs/smb/server/smb_common.c | 34 +++++++++++++++++++++++++++++++++-
+ fs/smb/server/smb_common.h |  5 +++++
+ fs/smb/server/vfs_cache.h  |  2 ++
+ 4 files changed, 62 insertions(+), 9 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 09dc321789b33..6369234fd3a13 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -5946,7 +5946,6 @@ static struct task_struct *
- pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index cd01774de5f0c..f951c6047c16a 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -2533,7 +2533,8 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, unsigned int buf_len,
+ 
+ static noinline int smb2_set_stream_name_xattr(const struct path *path,
+ 					       struct ksmbd_file *fp,
+-					       char *stream_name, int s_type)
++					       char *stream_name, int s_type,
++					       bool *created)
  {
- 	struct task_struct *next, *p, *max = NULL;
--	const struct cpumask *smt_mask;
- 	bool fi_before = false;
- 	bool core_clock_updated = (rq == rq->core);
- 	unsigned long cookie;
-@@ -5998,7 +5997,6 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
+ 	struct user_namespace *user_ns = mnt_user_ns(path->mnt);
+ 	size_t xattr_stream_size;
+@@ -2571,6 +2572,8 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
+ 	rc = ksmbd_vfs_setxattr(user_ns, path, xattr_stream_name, NULL, 0, 0, false);
+ 	if (rc < 0)
+ 		pr_err("Failed to store XATTR stream name :%d\n", rc);
++	else
++		*created = true;
+ 	return 0;
+ }
  
- 	put_prev_task_balance(rq, prev, rf);
+@@ -2808,6 +2811,7 @@ int smb2_open(struct ksmbd_work *work)
+ 	char *name = NULL;
+ 	char *stream_name = NULL;
+ 	bool file_present = false, created = false, already_permitted = false;
++	bool stream_created = false;
+ 	int share_ret, need_truncate = 0;
+ 	u64 time;
+ 	umode_t posix_mode = 0;
+@@ -3359,7 +3363,8 @@ int smb2_open(struct ksmbd_work *work)
+ 		rc = smb2_set_stream_name_xattr(&path,
+ 						fp,
+ 						stream_name,
+-						s_type);
++						s_type,
++						&stream_created);
+ 		if (rc)
+ 			goto err_out;
+ 		file_info = FILE_CREATED;
+@@ -3367,10 +3372,22 @@ int smb2_open(struct ksmbd_work *work)
  
--	smt_mask = cpu_smt_mask(cpu);
- 	need_sync = !!rq->core->core_cookie;
+ 	fp->attrib_only = !(req->DesiredAccess & ~(FILE_READ_ATTRIBUTES_LE |
+ 			FILE_WRITE_ATTRIBUTES_LE | FILE_SYNCHRONIZE_LE));
++	need_truncate = !S_ISDIR(file_inode(filp)->i_mode) &&
++			open_flags & O_TRUNC && !fp->attrib_only && !stream_name;
++	/*
++	 * Count the FILE_WRITE_DATA that MS-FSA 2.1.5.1.2 grants an overwrite,
++	 * supersede included, or a new named stream on an existing file.
++	 * An attribute-only open of the file is not truncated, and the
++	 * synthesized AFP_AfpInfo stream is not created by the client.
++	 */
++	fp->implied_write = need_truncate ||
++			    (stream_name &&
++			     (open_flags & O_TRUNC ||
++			      (file_present && stream_created)));
  
- 	/* reset state */
-@@ -6053,7 +6051,7 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
- 	 *
- 	 * Tie-break prio towards the current CPU
+ 	/* fp should be searchable through ksmbd_inode.m_fp_list
+-	 * after daccess, saccess, attrib_only, and stream are
+-	 * initialized.
++	 * after daccess, saccess, attrib_only, implied_write, and
++	 * stream are initialized.
  	 */
--	for_each_cpu_wrap(i, smt_mask, cpu) {
-+	for_each_core_cpu_wrap(i, rq) {
- 		rq_i = cpu_rq(i);
+ 	write_lock(&fp->f_ci->m_lock);
+ 	list_add(&fp->node, &fp->f_ci->m_fp_list);
+@@ -3385,11 +3402,8 @@ int smb2_open(struct ksmbd_work *work)
+ 	if (file_present || created)
+ 		ksmbd_vfs_kern_path_unlock(&parent_path, &path);
  
- 		/*
-@@ -6075,7 +6073,7 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
- 	 * For each thread: try and find a runnable task that matches @max or
- 	 * force idle.
- 	 */
--	for_each_cpu(i, smt_mask) {
-+	for_each_core_cpu(i, rq) {
- 		rq_i = cpu_rq(i);
- 		p = rq_i->core_pick;
+-	if (!S_ISDIR(file_inode(filp)->i_mode) && open_flags & O_TRUNC &&
+-	    !fp->attrib_only && !stream_name) {
++	if (need_truncate)
+ 		smb_break_all_oplock(work, fp);
+-		need_truncate = 1;
+-	}
  
-@@ -6120,7 +6118,7 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
- 	 * their task. This ensures there is no inter-sibling overlap between
- 	 * non-matching user state.
- 	 */
--	for_each_cpu(i, smt_mask) {
-+	for_each_core_cpu(i, rq) {
- 		rq_i = cpu_rq(i);
- 
- 		/*
-diff --git a/kernel/sched/core_sched.c b/kernel/sched/core_sched.c
-index a57fd8f27498f..681baa739fbcf 100644
---- a/kernel/sched/core_sched.c
-+++ b/kernel/sched/core_sched.c
-@@ -239,7 +239,6 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
- /* REQUIRES: rq->core's clock recently updated. */
- void __sched_core_account_forceidle(struct rq *rq)
- {
--	const struct cpumask *smt_mask = cpu_smt_mask(cpu_of(rq));
- 	u64 delta, now = rq_clock(rq->core);
- 	struct rq *rq_i;
- 	struct task_struct *p;
-@@ -271,7 +270,7 @@ void __sched_core_account_forceidle(struct rq *rq)
- 		delta = div_u64(delta, rq->core->core_forceidle_occupation);
- 	}
- 
--	for_each_cpu(i, smt_mask) {
-+	for_each_core_cpu(i, rq) {
- 		rq_i = cpu_rq(i);
- 		p = rq_i->core_pick ?: rq_i->curr;
- 
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index accff24e091e4..f749104c6496a 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -1241,6 +1241,25 @@ static inline raw_spinlock_t *__rq_lockp(struct rq *rq)
- 	return &rq->__lock;
+ 	req_op_level = req->RequestedOplockLevel;
+ 	if (req_op_level == SMB2_OPLOCK_LEVEL_LEASE)
+diff --git a/fs/smb/server/smb_common.c b/fs/smb/server/smb_common.c
+index 85e29f63813e2..a2b2b5be1803a 100644
+--- a/fs/smb/server/smb_common.c
++++ b/fs/smb/server/smb_common.c
+@@ -661,10 +661,24 @@ static void smb_shared_mode_error(int error, struct ksmbd_file *prev_fp,
+ 		    prev_fp->saccess, curr_fp->daccess);
  }
  
 +/*
-+ * A CPU coming online is set in cpu_smt_mask() before
-+ * sched_core_cpu_starting() links its rq->core to the core leader.
-+ * Until then it does not share the core-wide lock, so it must not be
-+ * touched as part of the core.
++ * Sharing checks use fp->daccess plus the FILE_WRITE_DATA that MS-FSA
++ * grants an open that overwrites data or creates a named stream.
++ * fp->daccess keeps the open's own access.
 + */
-+static inline bool sched_core_sibling(struct rq *rq, struct rq *rq_i)
++__le32 ksmbd_sharing_daccess(const struct ksmbd_file *fp)
 +{
-+	return rq_i->core == rq->core;
++	if (fp->implied_write)
++		return fp->daccess | FILE_WRITE_DATA_LE;
++	return fp->daccess;
 +}
 +
-+#define for_each_core_cpu(i, rq) \
-+	for_each_cpu(i, cpu_smt_mask(rq->cpu)) \
-+		if (sched_core_sibling(rq, cpu_rq(i)))
-+
-+#define for_each_core_cpu_wrap(i, rq) \
-+	for_each_cpu_wrap(i, cpu_smt_mask(rq->cpu), rq->cpu) \
-+		if (sched_core_sibling(rq, cpu_rq(i)))
-+
- bool cfs_prio_less(struct task_struct *a, struct task_struct *b, bool fi);
+ int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
+ {
+ 	int rc = 0;
+ 	struct ksmbd_file *prev_fp;
++	__le32 curr_access = ksmbd_sharing_daccess(curr_fp);
++	__le32 access;
  
- /*
+ 	/*
+ 	 * Lookup fp in master fp list, and check desired access and
+@@ -685,6 +699,24 @@ int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
+ 		if (prev_fp->attrib_only != curr_fp->attrib_only)
+ 			continue;
+ 
++		/*
++		 * MS-FSA checks sharing per stream, so a named stream open's
++		 * implied write is not a write against the primary stream.
++		 * It still decides whether the pair is checked.
++		 */
++		access = curr_access;
++		if (ksmbd_stream_fd(curr_fp) && !ksmbd_stream_fd(prev_fp))
++			access = curr_fp->daccess;
++
++		/*
++		 * Two opens conflict only if both hold a right in
++		 * FILE_SHARE_CHECKED_ACCESS_LE (MS-FSA 2.1.5.1.2.1 and
++		 * 2.1.5.1.2.2)
++		 */
++		if (!(ksmbd_sharing_daccess(prev_fp) & FILE_SHARE_CHECKED_ACCESS_LE) ||
++		    !(curr_access & FILE_SHARE_CHECKED_ACCESS_LE))
++			continue;
++
+ 		if (!(prev_fp->saccess & FILE_SHARE_DELETE_LE) &&
+ 		    curr_fp->daccess & FILE_DELETE_LE) {
+ 			smb_shared_mode_error(SHARE_DELETE_ERROR,
+@@ -711,7 +743,7 @@ int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
+ 		}
+ 
+ 		if (!(prev_fp->saccess & FILE_SHARE_WRITE_LE) &&
+-		    curr_fp->daccess & (FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE)) {
++		    access & (FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE)) {
+ 			smb_shared_mode_error(SHARE_WRITE_ERROR,
+ 					      prev_fp,
+ 					      curr_fp);
+diff --git a/fs/smb/server/smb_common.h b/fs/smb/server/smb_common.h
+index 75de404a9efcc..cc886e9106456 100644
+--- a/fs/smb/server/smb_common.h
++++ b/fs/smb/server/smb_common.h
+@@ -153,6 +153,10 @@
+ #define SMB_COM_NEGOTIATE		0x72
+ #define SMB1_CLIENT_GUID_SIZE		(16)
+ 
++/* Rights that make an open take part in sharing checks */
++#define FILE_SHARE_CHECKED_ACCESS_LE	(FILE_EXECUTE_LE | FILE_READ_DATA_LE | \
++		FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE | FILE_DELETE_LE)
++
+ #define SMBFLG_RESPONSE 0x80	/* this PDU is a response from server */
+ 
+ #define SMBFLG2_IS_LONG_NAME	cpu_to_le16(0x40)
+@@ -410,6 +414,7 @@ int ksmbd_extract_shortname(struct ksmbd_conn *conn,
+ 
+ int ksmbd_smb_negotiate_common(struct ksmbd_work *work, unsigned int command);
+ 
++__le32 ksmbd_sharing_daccess(const struct ksmbd_file *fp);
+ int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp);
+ int __ksmbd_override_fsids(struct ksmbd_work *work,
+ 			   struct ksmbd_share_config *share);
+diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
+index ffa2737e279af..51ad1be4acc0e 100644
+--- a/fs/smb/server/vfs_cache.h
++++ b/fs/smb/server/vfs_cache.h
+@@ -96,6 +96,8 @@ struct ksmbd_file {
+ 
+ 	bool				is_nt_open;
+ 	bool				attrib_only;
++	/* writes data on open, see ksmbd_sharing_daccess() */
++	bool				implied_write;
+ 
+ 	char				client_guid[16];
+ 	char				create_guid[16];
 -- 
 2.53.0
 
