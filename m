@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386712;
-	b=hKexbFCq4r4kEJbooj5Z1/F09r7za+ims4OAvNUWwDBp39s6EQUV2NDEEKelBKIlJIiE
-	 UJ9Je2i4m4ZR3eJSOmsCVDZHmCG9tfsaDvgVD1lE5abr9msyCVDBPnfQ/alXvK9Uy5kQ2
-	 +eVpONfj/qHjE4gQp+9IIPtlpZkOKCtp0GBuDeV1BVhABXjxlXNNJEch5f6OK6HGhzqYY
-	 NzEhtjfdGSLxeu08r0ANsvOwupGirhEPL1XOZhyXtMLCuB1BgqMQP93jbbMKgekI6nWDU
-	 EkdXX0r+J+togtnEqb6KBZJuMaZSBD/uIN/YWe38WJb1MUOGF3Z0n2kWhDx4FPyJ+QA==
+	t=1796386714;
+	b=K4tyagXiNUr3N42dLnkmHxZn4DH1QQB2HAKPi0acpts3xvDnRI2jGiOZFxHpLsBQP6Bx
+	 QKdV3hn2LP1N72V1sKheV977/PeOiiii1/Hg4wI/Hru+XKunE6IAiZyRdTxAaRqLsVx0z
+	 ptoxfrSUDRczi+GdDlRrxgjnfxjVgYkkDLnbgVbPprcmXg4Dr5GbnAyKJqkWcbtWS4pAg
+	 W06URt98z1Jhh+8F2i4KqYGC07+zPcpCTYkUbz4MMtDdpAXi7QKcs+gtAp8Cx+I2Tfrbp
+	 7ymWLAifnfj6LtEbqmUdKFxiO4CKv4lNw9p9PiBaJ7PlMjwHBmGOqAHZdwLA+JQoZ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386714;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zP/4LyWGOdno5rcvCpiOBcEecYpc5lk1TA2ffrYhUuk=;
-	b=mHwLiWG4/4NdfhUzA3ecLX6OI9c63v0bIJqdWzs9+Gykd/crQp1w2eDkHhwTdNMTWgYT
-	 drSos9fRrMM44gCg7yJGa+z1ChEyy2k7e+1+s/haMf80exVAlOEpAmV8fPyRRCn6ifASt
-	 zSU8I3qKwZK6o4V1SxHsUMmPTvDVj+Yct+t1wFOC9MWnHL1t8htm20ozxRs7t3gm1mNzZ
-	 Wsa5D3XqviFvVp8uvO8+/keVgD76JruNrzVU9xIa1CNnGoo6PQKrSaFNzcIdUGu9RnAst
-	 moB+pO7XTs+I7jf9dnylQph0wZ22nDiol9KCLNLnTwHQzVkmraD33JZ2qOa9JtBXBDA==
+	bh=vfEgOPGPVxl6BFN8i51cKbFm9cqzVho6CX5uVfZn1qg=;
+	b=LN88h/Ju7VAjTiLoTdWHEsnygLGcP4Y8+YEOEfLyRaVygD4jHg4s9EQXW9tb5K8DJINC
+	 0oYTWDYA4MN5nwj/fvKt16bUvW7/rvXNb9ppCInJRs19agNjaCNe++j4h5/g861n8pDpS
+	 zQ55V2W0jobIUQUmwZCqZA6AXLvSDdSQmVpv9Hsl5b5+kx5n2qPzEL+5Oqn0wyuE7I3WY
+	 FkvY3sDIIjlx+iJc6iJeDbYt/+NgmEObLMa1ttWjuq8ECruA/GP5SL0zTQOWX8I7DhRo3
+	 CV2PpKsej6Vtz5QFi18y/FVhv6mPE8cCwhUmz+4JfhfMXZnbdW4ZfT4dvf2IxMx8WOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vnpsow81;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEb+72dm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46D1606A32C;
-	Fri,  4 Dec 2026 12:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E588606A322;
+	Fri,  4 Dec 2026 12:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vnpsow81
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 580001F000CE;
-	Fri,  4 Dec 2026 12:18:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEb+72dm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C36E1F000CE;
+	Fri,  4 Dec 2026 12:18:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386711;
-	bh=zP/4LyWGOdno5rcvCpiOBcEecYpc5lk1TA2ffrYhUuk=;
+	s=korg; t=1796386714;
+	bh=vfEgOPGPVxl6BFN8i51cKbFm9cqzVho6CX5uVfZn1qg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vnpsow81rTUjcWQ2P4AKwI4IFCYBwqVC+KUvQGLoFx93HIaeNAVEokS1tSKW726Qj
-	 td5UTf/Jacu6HavOIDNwArLBfFSe4CUJKzWZG1is4BDtw7fUS3c9PZvSI8KGp6d72Z
-	 o8S1yAXh7jKRsLuQ0IKSCJYfPXAQJ/HrPmvCqdYo=
+	b=OEb+72dmmKM3oOUGJ7bn+J/6W1jZRp5WUeQUmncHYy75p+c8tvG9xou3GvNVWGOz2
+	 EfCUtXq6ItfYJgrSWvGpy3NfaSayEqce72mJfxkvVT6d9NGRqlQAerylRw2WusO8m3
+	 HHjGAQSd+oQEAdahBsqfkTIr8MJypmJddUD2zEEk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Milan P. Gandhi" <mgandhi@redhat.com>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.6 1082/1167] scsi: mpi3mr: Validate reply frame size bounds
-Date: Fri,  4 Dec 2026 19:08:29 +0900
-Message-ID: <20261204100730.373310290@linuxfoundation.org>
+Subject: [PATCH 6.6 1083/1167] scsi: rdac: Keep the error status when controller lookup fails
+Date: Fri,  4 Dec 2026 19:08:30 +0900
+Message-ID: <20261204100730.400874458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,80 +67,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Milan P. Gandhi <mgandhi@redhat.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit e550f2b2b4aab4c5f12db89d04d8978ce4ed7b4e upstream.
+commit 46846939d5f33c9333612662c52475f92e753407 upstream.
 
-Firmware provides reply_frame_size in dwords, which the driver multiplies
-by 4 to compute facts.reply_sz (u16). If the reported size exceeds U16_MAX
-/ 4, the multiplication overflows u16 before assignment, causing
-under-allocated DMA reply buffers.
+initialize_controller() records SCSI_DH_RES_TEMP_UNAVAIL when
+get_controller() fails, but then overwrites it with SCSI_DH_OK
+unconditionally. It therefore reports success with h->ctlr == NULL and
+rdac_bus_attach() continues with check_ownership(), which dereferences
+h->ctlr:
 
-Furthermore, several paths assume a minimal reply frame size:
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  ...
+  check_ownership
+  rdac_bus_attach
 
- - logdata_entry_sz calculations underflow or hit zero when reply_sz <= 20
-   bytes, leading to zero-size allocations and divide-by-zero crashes.
+get_controller() only fails when its GFP_ATOMIC allocation fails, so the
+crash happens exactly when memory is already scarce.
 
- - Unsolicited status descriptors and fixed replies (such as struct
-   mpi3_iounit_control_reply, 64 bytes) require at least 16 dwords.
+Only report success after the controller was found and the device was added
+to its list.
 
-Validate reply_frame_size in mpi3mr_issue_iocfacts() to ensure it is within
-[16, U16_MAX / 4] dwords before processing facts data.
-
-Fixes: 824a156633df ("scsi: mpi3mr: Base driver code")
+Fixes: 327825574132 ("scsi_dh_rdac: switch to scsi_execute_req_flags()")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Milan P. Gandhi <mgandhi@redhat.com>
-Link: https://patch.msgid.link/20261105122401.266559-1-mgandhi@redhat.com
+Link: https://patch.msgid.link/20261026195409354OWEI2b6HO7swSphvv1FOc@zte.com.cn
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/mpi3mr/mpi3mr.h    |    1 +
- drivers/scsi/mpi3mr/mpi3mr_fw.c |   18 ++++++++++++++++++
- 2 files changed, 19 insertions(+)
+ drivers/scsi/device_handler/scsi_dh_rdac.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/scsi/mpi3mr/mpi3mr.h
-+++ b/drivers/scsi/mpi3mr/mpi3mr.h
-@@ -82,6 +82,7 @@ extern atomic64_t event_counter;
- #define MPI3MR_ADMIN_REPLY_Q_SIZE	(4 * MPI3MR_PAGE_SIZE_4K)
- #define MPI3MR_ADMIN_REQ_FRAME_SZ	128
- #define MPI3MR_ADMIN_REPLY_FRAME_SZ	16
-+#define MPI3MR_MIN_REPLY_FRAME_SZ_DWORDS	16	/* 64 bytes */
+--- a/drivers/scsi/device_handler/scsi_dh_rdac.c
++++ b/drivers/scsi/device_handler/scsi_dh_rdac.c
+@@ -450,14 +450,14 @@ static int initialize_controller(struct
  
- /* Operational queue management definitions */
- #define MPI3MR_OP_REQ_Q_QD		512
---- a/drivers/scsi/mpi3mr/mpi3mr_fw.c
-+++ b/drivers/scsi/mpi3mr/mpi3mr_fw.c
-@@ -2741,6 +2741,7 @@ static int mpi3mr_issue_iocfacts(struct
- 	struct mpi3_ioc_facts_data *facts_data)
- {
- 	struct mpi3_ioc_facts_request iocfacts_req;
-+	u16 reply_frame_size;
- 	void *data = NULL;
- 	dma_addr_t data_dma;
- 	u32 data_len = sizeof(*facts_data);
-@@ -2798,6 +2799,23 @@ static int mpi3mr_issue_iocfacts(struct
- 		goto out_unlock;
+ 		spin_lock(&list_lock);
+ 		h->ctlr = get_controller(index, array_name, array_id, sdev);
+-		if (!h->ctlr)
++		if (!h->ctlr) {
+ 			err = SCSI_DH_RES_TEMP_UNAVAIL;
+-		else {
++		} else {
+ 			h->sdev = sdev;
+ 			list_add_rcu(&h->node, &h->ctlr->dh_list);
++			err = SCSI_DH_OK;
+ 		}
+ 		spin_unlock(&list_lock);
+-		err = SCSI_DH_OK;
  	}
- 	memcpy(facts_data, (u8 *)data, data_len);
-+
-+	reply_frame_size = le16_to_cpu(facts_data->reply_frame_size);
-+	/*
-+	 * Validate reply_frame_size:
-+	 * - Must be at least 16 dwords (64 bytes) to accommodate fixed reply
-+	 *   structures and avoid underflow/divide-by-zero in logdata sizing.
-+	 * - Must not exceed U16_MAX / 4 to prevent integer overflow.
-+	 */
-+	if (reply_frame_size < MPI3MR_MIN_REPLY_FRAME_SZ_DWORDS ||
-+	    reply_frame_size > (U16_MAX / 4)) {
-+		ioc_err(mrioc, "Invalid reply_frame_size %u (must be %u..%u dwords)\n",
-+			reply_frame_size, MPI3MR_MIN_REPLY_FRAME_SZ_DWORDS,
-+			(unsigned int)(U16_MAX / 4));
-+		retval = -EINVAL;
-+		goto out_unlock;
-+	}
-+
- 	mpi3mr_process_factsdata(mrioc, facts_data);
- out_unlock:
- 	mrioc->init_cmds.state = MPI3MR_CMD_NOTUSED;
+ 	return err;
+ }
 
 
