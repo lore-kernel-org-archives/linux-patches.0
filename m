@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381376;
-	b=zafIHCxHv17oFQ+Tzc6gJc+bg95iE8Zz29sCF9DSt1Y6nueeSia4KvjlB43FrQBgBwU6
-	 /kz8I9b165W8Hg9A+aScbp44w4xTOY/fzjhBFEdC6w8zW/CTyBmIDMgAuNFc1YKpgmOp5
-	 jvKkAfsUKta3fA6jRQ2+IxHeS//1vrvqgKKHWZhagnKVnHeHlP6HtOU6KDkVYick9WMQl
-	 SZEXemuRsfEAykVWqDhLVXPCsOBlHsllKBLb0auXPTtV2DOD62TXCImRrHey+l5hs3FM2
-	 z8bv0kGGbj11k14K6dirPoR6pVOq3RSsaADNfptYpuWfDesin2532xKDDyJWiFZvzpQ==
+	t=1796381379;
+	b=41FzYew2+z0hMnp1+yk6iiR0myocs+AsNqx5VZM6EzAjxHqCX9I4zoYQVmCUXBS5clmn
+	 BlS3oGk81uM8WtxywtthHkbDnXSP5lDoCC3tx35cN3mjZt8BHlYXOourwp5D9vOJqkw4d
+	 jlexhrl38UaV7ya0F3gC1yEOhwt8H2+W2ryxju24+5apsgU57XLhpB4wGt9uyZkHGEwGS
+	 OnIR2Lw5h8vSl+mZfaP2XbcjsFBPL1Y8faAPwH3Y2Nh9v/ig/M4twIRgJE34eTb0Lgs87
+	 tabu4qw7fuDos19uJ5UvLzx7mX9TTNbBDo6n2XsuiUxgOjI54p7eRSazGjAvzDwfLWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yA9gpbUGIoz/8MRrCj3/InBBF00hDNpZMmY9roOQG8U=;
-	b=H8SkxUvZAQv73Y3EKI1h53loNeqWG179pmUEYLoy634pu2Isg/G1T68w7QQTfl7V2zSu
-	 +J635jB5vNwm0KxY3G5PqNPPSVZREJE7MkzOoK9d1XCWdDN+o5/nv/+1KbcHkPY9JGa/7
-	 8Oir4IKlG82y1oUlEVLoOBp51YBIiPV+7IRoR4gOzIUYO0ceHd/95iJywyoXg/bDToJ/3
-	 njvSxOwZa5ey6ESYjkBvJydhx6Dk+41nOHd2k+uuNbEEGvhUYr/0/sP4OYKgo+A25yLwM
-	 vXoaIK0O1TXKRW3mhQHZNOyK6gp7qD5lvXyYe08cik8lUz5kWop23Hbf/Rw66vaLnEQ==
+	bh=bVmzf83hwcyUqYAXTqSYHXuzH4WxNcTDsA2QUwLWQmc=;
+	b=TX7o7jPr/hrzFzyssSej8T4o9tQtZkvJOQhuPDS6e71B4PhfZDUmk9wPwHgYT8LX3CWu
+	 d0gsMQ3PZO9jmXGHGlzj6g8iPhaRnofcxmJ3oQm6emhqSlchCEUeZj1AIvGHwGyK6MZxf
+	 AeQY8I+qWkxSi/hTaRunIH5xU4Uv2F09KBaIdzayK+0zMZG13/rjJvj9jo6zsyVpO7onH
+	 ip/RkhFYMUX7xuh6VOockSWWBYG+VrKK6Ei4XDU9FscyNVhC1dHPHLj8uREHDHn5a87kr
+	 z+iEgHGnEFlw6GPBc8ZJIHmFTmo9oifFi0aoU1MXGaiCB0jcLzAFDxyHrk9xySBVHZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zlTkQsr+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TvW6DpHD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4E5606A32D;
-	Fri,  4 Dec 2026 10:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8514606A32F;
+	Fri,  4 Dec 2026 10:49:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zlTkQsr+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A121F000C2;
-	Fri,  4 Dec 2026 10:49:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TvW6DpHD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6733B1F000C2;
+	Fri,  4 Dec 2026 10:49:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381376;
-	bh=yA9gpbUGIoz/8MRrCj3/InBBF00hDNpZMmY9roOQG8U=;
+	s=korg; t=1796381378;
+	bh=bVmzf83hwcyUqYAXTqSYHXuzH4WxNcTDsA2QUwLWQmc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zlTkQsr+uO/pzrMfVR4+qSSiT30DRn+2xzRAVAZ05y09AWe6XuXH0llBHxx7WZ64B
-	 SGXI+BTvCVFzg7lV+wUW7/7MIfEApUXOzQS/7mXDvmL4Ro+zvzhZHSYAjDn/gnkyZH
-	 ZCY0oBNMOphIMp96BY9oQXVF23N1BBnFgFLniHTA=
+	b=TvW6DpHDePzDVgHVdwUW4NEBcvdDQgYYEfppU3dB0GRo+2mxguKaD1wcYjOdVySS+
+	 7WwVddae2AOkdb/w9sRaBX5GYD6UizS/H0JNwSzoA988jfDb5CDk+PI1oIUh2ZjOL5
+	 EMGWRN0g08vmgcXXtDs1JoimeTexem1ZQwVySibQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Beau Belgrave <beaub@linux.microsoft.com>,
+	David Carlier <devnexen@gmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 677/742] tracing: Do not allow user events to add a system name
-Date: Fri,  4 Dec 2026 19:09:01 +0900
-Message-ID: <20261204100653.046204867@linuxfoundation.org>
+Subject: [PATCH 7.3 678/742] tracing: Drop the synthetic event ref when clearing hist triggers
+Date: Fri,  4 Dec 2026 19:09:02 +0900
+Message-ID: <20261204100653.071136207@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,55 +67,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Steven Rostedt <rostedt@goodmis.org>
+From: David Carlier <devnexen@gmail.com>
 
-commit 761a77e09577bc7e5fdaff1d11bbff3486a87bf9 upstream.
+commit 2b3bed9617bb71c9b1893d9f54ef8df59a239224 upstream.
 
-User events currently do not support the addition of a system name, but
-the parsing does not check to see if one is specified.
-
-A kprobe can add its own system name with the following command:
-
- ~# echo 'p:mysystem/kprobe_event schedule a=%ax' >> dynamic_events
- ~# ls events/mysystem
- enable  filter  kprobe_event
-
-But if one tries to do the same with user events:
-
- ~# echo 'u:user_events/test u32 a' >> dynamic_events
- ~# ls events/user_events
- ls: reading directory 'events/user_events/': Invalid argument
- enable  filter
-
-It corrupts the file system as the event added had a '/' in the name.
-
-Until user events support specifying system names, just return -EINVAL to
-prevent the corrupted file system from happening:
-
- ~# echo 'u:user_events/test u32 a' >> dynamic_events
- -bash: echo: write error: Invalid argument
+clear_event_triggers() frees a hist trigger on a synthetic event without
+dropping the se->ref taken by event_hist_trigger_parse(). Removing an
+instance with such a trigger leaves the synthetic event busy forever.
 
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261118122520.4a689710@gandalf.local.home
-Acked-by: Beau Belgrave <beaub@linux.microsoft.com>
-Fixes: 7f5a08c79df35 ("user_events: Add minimal support for trace_event into ftrace")
+Fixes: 4b147936fa50 ("tracing: Add support for 'synthetic' events")
+Link: https://patch.msgid.link/20261022205405.1228742-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_user.c |    3 +++
- 1 file changed, 3 insertions(+)
+ kernel/trace/trace.h                |    2 ++
+ kernel/trace/trace_events_hist.c    |   20 +++++++++++++-------
+ kernel/trace/trace_events_trigger.c |    2 ++
+ 3 files changed, 17 insertions(+), 7 deletions(-)
 
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -1040,6 +1040,9 @@ static int user_event_parse_cmd(struct u
- 	if (flags)
- 		*flags++ = '\0';
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -1911,9 +1911,11 @@ extern const struct file_operations even
+ #ifdef CONFIG_HIST_TRIGGERS
+ extern int register_trigger_hist_cmd(void);
+ extern int register_trigger_hist_enable_disable_cmds(void);
++extern void hist_put_synth_event(struct trace_event_file *file);
+ #else
+ static inline int register_trigger_hist_cmd(void) { return 0; }
+ static inline int register_trigger_hist_enable_disable_cmds(void) { return 0; }
++static inline void hist_put_synth_event(struct trace_event_file *file) { }
+ #endif
  
-+	if (strstr(name, "/") != NULL)
-+		return -EINVAL;
-+
- 	return user_event_parse(group, name, args, flags, newuser, reg_flags);
+ extern int register_trigger_cmds(void);
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6768,6 +6768,17 @@ static bool hist_trigger_check_refs(stru
+ 	return false;
  }
  
++void hist_put_synth_event(struct trace_event_file *file)
++{
++	struct synth_event *se;
++
++	lockdep_assert_held(&event_mutex);
++
++	se = find_synth_event_call(file->event_call);
++	if (se)
++		se->ref--;
++}
++
+ static void hist_unregister_trigger(char *glob,
+ 				    struct event_trigger_data *data,
+ 				    struct trace_event_file *file)
+@@ -6823,7 +6834,6 @@ static void hist_unreg_all(struct trace_
+ {
+ 	struct event_trigger_data *test, *n;
+ 	struct hist_trigger_data *hist_data;
+-	struct synth_event *se;
+ 
+ 	lockdep_assert_held(&event_mutex);
+ 
+@@ -6836,9 +6846,7 @@ static void hist_unreg_all(struct trace_
+ 			list_del_rcu(&test->list);
+ 			trace_event_trigger_enable_disable(file, 0);
+ 
+-			se = find_synth_event_call(file->event_call);
+-			if (se)
+-				se->ref--;
++			hist_put_synth_event(file);
+ 
+ 			update_cond_flag(file);
+ 			if (hist_data->enable_timestamps)
+@@ -6953,9 +6961,7 @@ static int event_hist_trigger_parse(stru
+ 		}
+ 
+ 		event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
+-		se = find_synth_event_call(file->event_call);
+-		if (se)
+-			se->ref--;
++		hist_put_synth_event(file);
+ 		ret = 0;
+ 		goto out_free;
+ 	}
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -643,6 +643,8 @@ clear_event_triggers(struct trace_array
+ 		list_for_each_entry_safe(data, n, &file->triggers, list) {
+ 			trace_event_trigger_enable_disable(file, 0);
+ 			list_del_rcu(&data->list);
++			if (data->cmd_ops->trigger_type == ETT_EVENT_HIST)
++				hist_put_synth_event(file);
+ 			if (data->cmd_ops->free)
+ 				data->cmd_ops->free(data);
+ 		}
 
 
