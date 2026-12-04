@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384877;
-	b=3/uV4uhmpikM8JLEb/MVrkTRzxgbtEmYH+pQdN80KOUdzyjL6iMMrPTtTXzI7uoPjDQ8
-	 GkYd2H+YacVpjh5r/rtPikUPN1LVGvnC/iWbqMElU2XawKaJm13+JNWGhmC1tdDBQu+JJ
-	 C0Lq5RdZGJ1UYkzRLCsRh0kUvOVob0GL9nFFsdIYNen4PRdXKQ2IoCHD8pdNJBFKYW1Ji
-	 lqWfPrNh9J5i0VgO4pEpR68Rhxzy2ysfC9O2c+HfPXI7MR4cleoxADPyDQ4piCYvpvGAY
-	 /NhxoUTQ20cH9hNLulNQt+wokQK7i9UFEDSqXEnrgiQ/By5WdzZCxXWOuI3y9byQqaA==
+	t=1796384879;
+	b=SsrpLCX4NRluMRhyj+c1RMNjyiq5Ln5IfbsIek4bdi3VCfdPHMIMli8CpL4JehRHVc1n
+	 rws7Uivg80D2Dg9JLqkfvrrj7PlTx3dQMdKhflBdFai38vhBjcvkB2PT1xzL5G1sd7Et4
+	 xMdjnivYF2M+QmZutVNzuW05ehcN7acft7+hbmNrFJN8HN8sF5a4jpqxT5DeKzbwllO4C
+	 16OCbw1Mx+JarDIDKQV+nVYoE1nsWYY6he4o7cFf4oa5GpnJKN7KaT5TfLeAJw7fph/XY
+	 oSWz+OOZb6Qs0IMU1CYw3khiT5oDy7bSleF7D8gdm31aPlgN4g/SCvF85WTKYGPDHqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384879;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7mpy8F690GiYtzQExjAyD7h7cFpXe3RWS74f6WPr0rE=;
-	b=A9oHdczzHKNqqTl032Mz0heqSOoG3gfSwaEacYMflqEQ+T+YrmRp3yo9RRhXfqhHywVk
-	 k3tbDvktr20ghlGw1tCMLzTDbX5aokKZmjcNfrEO/TgR4Vxv9xViO9Fb0hBI76EqgNdLM
-	 3dsDW9uAZ9a6eKRve5gx2q2jE4aRGxH8BcLsEriIEc6AeV1gNXVoFqR6S4CTA4YO4RFaN
-	 129MA6gl+63smtocsVZfEFdylEg276GHjY6zjJjp7NsR+Z2Det46nD0GhtpoCcEHnKDT4
-	 114p2s6L2AdXSNiSByD3/BlAW/1w3JF49K+8fnU6Dh0fiLr3P49Y22I3oFkHHg7wVog==
+	bh=9/UPn7n4Ul7SdTDd/5uBGtql36xXcN16/sHISvxfn1k=;
+	b=rMUjMj7DFV7InAUTIq9gUQhEtUjg5iCtDtp+hjOtr/1qVklNqmV19BEQHgEcwnTuF9QV
+	 OoNQS0Jrq3IGfkC97jsCDhlxbkV7dW77J90oSX8TuMIa3E9kA2kiteVRCJ9OcWfu1h++r
+	 tQw85/y14qfBZ5HEjRsrHwz93ynx0kC8FTJgnaEzeSTuR1bzWkIlo6W/Y4XfpJZyve2qq
+	 QTh2fJy5xH2EI1i93pmUF9R+QoHuN0iHDVOwv8aDCJsKq4w7kxuCkUC7Zh6yctun2STR/
+	 +UjEmhg0sGeEqhJ6HSRBHxbYovJWuu+pNiVALahFuO4dG3gr+yV3wuEAPnhDpSfA7gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w4Pw8lhc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nnIa9Fem;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E37F606A322;
-	Fri,  4 Dec 2026 11:47:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0950606A322;
+	Fri,  4 Dec 2026 11:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w4Pw8lhc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA31F1F000C2;
-	Fri,  4 Dec 2026 11:47:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nnIa9Fem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B331F000C2;
+	Fri,  4 Dec 2026 11:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384877;
-	bh=7mpy8F690GiYtzQExjAyD7h7cFpXe3RWS74f6WPr0rE=;
+	s=korg; t=1796384879;
+	bh=9/UPn7n4Ul7SdTDd/5uBGtql36xXcN16/sHISvxfn1k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w4Pw8lhcuX2piMzmjVumNw8nxZ/3yhYYjSOmB6392f07HfrnaAuQm0hSd3LVGNWsM
-	 wMwO1ivpvBarj4XAZTmbWk34A3pdTdNdLy2ysFNmv4G2gCAYW8IQ4GO3mFSrvyhUj5
-	 xXexPWxq7GUxg0EjlwLsTr6ak3zAv9CJkm3JPYDE=
+	b=nnIa9FemxMCtVzCR+BL9o/EXL23ttPBW7wBFqVZ/OM7B2Ge+2+wii9tDpsdv5g+sw
+	 GSJ/1UPSgzbzgqAgA4rJx2B8QpIpSGp6eHcHoB3Hy9ReCge92cKtaUCxbfTOaZH1zg
+	 65fc6z/I0p5XtJgniMoeCgl0NKMYyQvsZimuX/NE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Li Ming <ming.li@zohomail.com>,
-	Richard Cheng <icheng@nvidia.com>,
-	Alison Schofield <alison.schofield@intel.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
+	Kim Wooseok <5mghybrid@khu.ac.kr>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0324/1167] cxl/hdm: Restore commit_end when decoder enumeration fails
-Date: Fri,  4 Dec 2026 18:55:51 +0900
-Message-ID: <20261204100710.445666947@linuxfoundation.org>
+Subject: [PATCH 6.6 0333/1167] wifi: rtl8xxxu: unwind incomplete receive startup
+Date: Fri,  4 Dec 2026 18:56:00 +0900
+Message-ID: <20261204100710.677143749@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,98 +68,232 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alison Schofield <alison.schofield@intel.com>
+From: Kim Wooseok <5mghybrid@khu.ac.kr>
 
-[ Upstream commit 7dae18c39e99813461db6ef3fc13f077452109ce ]
+[ Upstream commit 4c58fb8944a2cfbe5506534de0cf58646408d31a ]
 
-commit_end tracks the highest committed decoder on a port. It gets
-advanced before decoder enumeration is complete, so a later failure
-leaves it pointing at a decoder that was never added. The next probe
-then rejects decoder0 as out of order and enumeration fails.
+rtl8xxxu_start() allocates and submits RX URBs one at a time. If a later
+allocation fails, the error path frees the TX pool but leaves earlier RX
+requests active. A partial TX or RX allocation failure can also leave
+ret at zero, so start reports success despite the incomplete setup.
 
-Reset commit_end to the uncommitted baseline once the decoders are
-torn down, so a subsequent probe rebuilds it from scratch. Register
-the reset before the decoders are added so that on unwind it runs
-after every decoder has been unregistered. This prevents commit_end
-from dropping below the highest committed decoder still registered and
-exposing an inconsistent value to a concurrent reader.
+Allocate the RX pool before submitting any of it, and return ENOMEM
+whenever a pool allocation fails. Pass start errors through
+rtl8xxxu_stop(), including interrupt URB submission failures, so the
+existing stop path cancels work and releases both active requests and
+partially allocated pools.
 
-Protect the commit_end advance in the DVSEC emulation path against
-concurrent readers, matching the register-programmed path.
+Share the submission loop with the RX worker. Both callers keep requests
+that fail with ENOMEM/EAGAIN. For a fatal error during startup, free the
+rest of the unsubmitted batch and return the error so start can unwind.
+In the worker, free only the failed request and continue with the rest
+of the batch.
 
-Fixes: 176baefb2eb5 ("cxl/hdm: Commit decoder state to hardware")
-Fixes: b777e9bec960 ("cxl/hdm: Emulate HDM decoder from DVSEC range registers")
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-Reviewed-by: Li Ming <ming.li@zohomail.com>
-Reviewed-by: Richard Cheng <icheng@nvidia.com>
-Signed-off-by: Alison Schofield <alison.schofield@intel.com>
-Link: https://patch.msgid.link/4802c5abc906b858a4754bfc4fa3e4c2c455d0c3.1786143520.git.alison.schofield@intel.com
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
-[ sashal: Replaced upstream's cxl_rwsem.region lock with this tree's global cxl_region_rwsem, and kept the local target_map context line while dropping the inner rc. ]
+Keep the allocation loop in a small helper so the setup and error paths
+in start remain easy to follow.
+
+On an RTL8192EU, I exercised every error exit in rtl8xxxu_start()
+except interrupt-URB allocation and submission failures, which this
+adapter does not use.
+
+Fixes: 26f1fad29ad9 ("New driver: rtl8xxxu (mac80211)")
+Assisted-by: GPT-6 Astra
+Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Kim Wooseok <5mghybrid@khu.ac.kr>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260921-codex-rtl-rx-v3-submit-v4-2-eeb09fe8f791@khu.ac.kr
+[ sashal: adapted allocator calls to the older kmalloc(sizeof(), GFP_KERNEL) form and dropped the bool suspend argument from rtl8xxxu_stop() to match the older mac80211 stop callback. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cxl/core/hdm.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ .../wireless/realtek/rtl8xxxu/rtl8xxxu_core.c | 96 +++++++++++--------
+ 1 file changed, 54 insertions(+), 42 deletions(-)
 
-diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
-index f46e206724642..18b4542657f22 100644
---- a/drivers/cxl/core/hdm.c
-+++ b/drivers/cxl/core/hdm.c
-@@ -821,7 +821,8 @@ static int cxl_setup_hdm_decoder_from_dvsec(
- 	 * change the range registers at run time.
- 	 */
- 	cxld->flags |= CXL_DECODER_F_ENABLE | CXL_DECODER_F_LOCK;
--	port->commit_end = cxld->id;
-+	scoped_guard(rwsem_write, &cxl_region_rwsem)
-+		port->commit_end = cxld->id;
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
+index b625de928ebd7..729f4e8b79710 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
+@@ -76,6 +76,7 @@ MODULE_PARM_DESC(dma_agg_pages, "Set DMA aggregation pages (range 1-127, 0 to di
+ #define RTL8XXXU_TX_URB_LOW_WATER	25
+ #define RTL8XXXU_TX_URB_HIGH_WATER	32
  
- 	rc = devm_cxl_dpa_reserve(cxled, *dpa_base, len, 0);
- 	if (rc) {
-@@ -1020,6 +1021,14 @@ static void cxl_settle_decoders(struct cxl_hdm *cxlhdm)
- 		msleep(20);
++static void rtl8xxxu_stop(struct ieee80211_hw *hw);
+ static int rtl8xxxu_submit_rx_urb(struct rtl8xxxu_priv *priv,
+ 				  struct rtl8xxxu_rx_urb *rx_urb);
+ 
+@@ -5824,6 +5825,28 @@ static void rtl8xxxu_free_rx_resources(struct rtl8xxxu_priv *priv)
+ 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
  }
  
-+static void cxl_reset_commit_end(void *data)
++static int rtl8xxxu_alloc_rx_urbs(struct rtl8xxxu_priv *priv)
 +{
-+	struct cxl_port *port = data;
++	struct rtl8xxxu_rx_urb *rx_urb;
++	int i;
 +
-+	guard(rwsem_write)(&cxl_region_rwsem);
-+	port->commit_end = -1;
++	/* No RX work is active until the complete pool has been allocated. */
++	for (i = 0; i < RTL8XXXU_RX_URBS; i++) {
++		rx_urb = kmalloc(sizeof(struct rtl8xxxu_rx_urb), GFP_KERNEL);
++		if (!rx_urb)
++			return -ENOMEM;
++
++		usb_init_urb(&rx_urb->urb);
++		INIT_LIST_HEAD(&rx_urb->list);
++		rx_urb->hw = priv->hw;
++
++		list_add_tail(&rx_urb->list, &priv->rx_urb_pending_list);
++		priv->rx_urb_pending_count++;
++	}
++
++	return 0;
 +}
 +
- /**
-  * devm_cxl_enumerate_decoders - add decoder objects per HDM register set
-  * @cxlhdm: Structure to populate with HDM capabilities
-@@ -1030,8 +1039,8 @@ int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
+ static void rtl8xxxu_queue_rx_urb(struct rtl8xxxu_priv *priv,
+ 				  struct rtl8xxxu_rx_urb *rx_urb)
  {
- 	void __iomem *hdm = cxlhdm->regs.hdm_decoder;
- 	struct cxl_port *port = cxlhdm->port;
--	int i;
- 	u64 dpa_base = 0;
-+	int i, rc;
+@@ -5851,32 +5874,21 @@ static void rtl8xxxu_queue_rx_urb(struct rtl8xxxu_priv *priv,
+ 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
+ }
  
- 	/*
- 	 * Per CXL 4.0 8.2.4.20.1 Target Count is the number of target ports
-@@ -1047,9 +1056,17 @@ int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
+-static void rtl8xxxu_rx_urb_work(struct work_struct *work)
++static int rtl8xxxu_submit_rx_urbs(struct rtl8xxxu_priv *priv, bool startup)
+ {
+-	struct rtl8xxxu_priv *priv;
+ 	struct rtl8xxxu_rx_urb *rx_urb, *tmp;
+-	struct list_head local;
+ 	unsigned long flags;
++	LIST_HEAD(local);
+ 	int ret;
  
- 	cxl_settle_decoders(cxlhdm);
+-	priv = container_of(work, struct rtl8xxxu_priv, rx_urb_wq);
+-	INIT_LIST_HEAD(&local);
+-
+ 	spin_lock_irqsave(&priv->rx_urb_lock, flags);
+-
+ 	list_splice_init(&priv->rx_urb_pending_list, &local);
+ 	priv->rx_urb_pending_count = 0;
+-
+ 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
  
-+	/*
-+	 * Reset commit_end after all decoders have been torn down so a
-+	 * subsequent probe rebuilds it from scratch.
-+	 */
-+	rc = devm_add_action(&port->dev, cxl_reset_commit_end, port);
-+	if (rc)
-+		return rc;
+ 	list_for_each_entry_safe(rx_urb, tmp, &local, list) {
+ 		list_del_init(&rx_urb->list);
+ 		ret = rtl8xxxu_submit_rx_urb(priv, rx_urb);
+-		/*
+-		 * If out of memory or temporary error, put it back on the
+-		 * queue and try again. Otherwise the device is dead/gone
+-		 * and we should drop it.
+-		 */
+ 		switch (ret) {
+ 		case 0:
+ 			break;
+@@ -5885,11 +5897,29 @@ static void rtl8xxxu_rx_urb_work(struct work_struct *work)
+ 			rtl8xxxu_queue_rx_urb(priv, rx_urb);
+ 			break;
+ 		default:
++			usb_free_urb(&rx_urb->urb);
++			if (startup)
++				goto free_remaining;
+ 			dev_warn(&priv->udev->dev,
+ 				 "failed to requeue urb with error %i\n", ret);
+-			usb_free_urb(&rx_urb->urb);
+ 		}
+ 	}
 +
- 	for (i = 0; i < cxlhdm->decoder_count; i++) {
- 		int target_map[CXL_DECODER_MAX_INTERLEAVE] = { 0 };
--		int rc, target_count = cxlhdm->target_count;
-+		int target_count = cxlhdm->target_count;
- 		struct cxl_decoder *cxld;
++	return 0;
++
++free_remaining:
++	list_for_each_entry_safe(rx_urb, tmp, &local, list) {
++		list_del(&rx_urb->list);
++		usb_free_urb(&rx_urb->urb);
++	}
++	return ret;
++}
++
++static void rtl8xxxu_rx_urb_work(struct work_struct *work)
++{
++	struct rtl8xxxu_priv *priv = container_of(work, struct rtl8xxxu_priv, rx_urb_wq);
++
++	rtl8xxxu_submit_rx_urbs(priv, false);
+ }
  
- 		if (is_cxl_endpoint(port)) {
+ /*
+@@ -7183,7 +7213,6 @@ static void rtl8xxxu_watchdog_callback(struct work_struct *work)
+ static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ {
+ 	struct rtl8xxxu_priv *priv = hw->priv;
+-	struct rtl8xxxu_rx_urb *rx_urb;
+ 	struct rtl8xxxu_tx_urb *tx_urb;
+ 	unsigned long flags;
+ 	int ret, i;
+@@ -7198,14 +7227,13 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ 	if (priv->usb_interrupts) {
+ 		ret = rtl8xxxu_submit_int_urb(hw);
+ 		if (ret)
+-			goto exit;
++			goto error_out;
+ 	}
+ 
+ 	for (i = 0; i < RTL8XXXU_TX_URBS; i++) {
+ 		tx_urb = kmalloc(sizeof(struct rtl8xxxu_tx_urb), GFP_KERNEL);
+ 		if (!tx_urb) {
+-			if (!i)
+-				ret = -ENOMEM;
++			ret = -ENOMEM;
+ 
+ 			goto error_out;
+ 		}
+@@ -7216,31 +7244,21 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ 		priv->tx_urb_free_count++;
+ 	}
+ 
++	ret = rtl8xxxu_alloc_rx_urbs(priv);
++	if (ret)
++		goto error_out;
++
+ 	priv->tx_stopped = false;
+ 
+ 	spin_lock_irqsave(&priv->rx_urb_lock, flags);
+ 	priv->shutdown = false;
+ 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
+ 
+-	for (i = 0; i < RTL8XXXU_RX_URBS; i++) {
+-		rx_urb = kmalloc(sizeof(struct rtl8xxxu_rx_urb), GFP_KERNEL);
+-		if (!rx_urb) {
+-			if (!i)
+-				ret = -ENOMEM;
+-
+-			goto error_out;
+-		}
+-		usb_init_urb(&rx_urb->urb);
+-		INIT_LIST_HEAD(&rx_urb->list);
+-		rx_urb->hw = hw;
+-
+-		ret = rtl8xxxu_submit_rx_urb(priv, rx_urb);
+-		if (ret)
+-			rtl8xxxu_queue_rx_urb(priv, rx_urb);
+-	}
++	ret = rtl8xxxu_submit_rx_urbs(priv, true);
++	if (ret)
++		goto error_out;
+ 
+ 	schedule_delayed_work(&priv->ra_watchdog, 2 * HZ);
+-exit:
+ 	/*
+ 	 * Accept all data and mgmt frames
+ 	 */
+@@ -7253,13 +7271,7 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ 	return ret;
+ 
+ error_out:
+-	rtl8xxxu_free_tx_resources(priv);
+-	/*
+-	 * Disable all data and mgmt frames
+-	 */
+-	rtl8xxxu_write16(priv, REG_RXFLTMAP2, 0x0000);
+-	rtl8xxxu_write16(priv, REG_RXFLTMAP0, 0x0000);
+-
++	rtl8xxxu_stop(hw);
+ 	return ret;
+ }
+ 
 -- 
 2.53.0
 
