@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387246;
-	b=nMFg6opd/jriIhgfvP9btKK/fS68EG/6/XY8mWm8HKPlSSRj+KfHuj1UMiNXSVHjC7W2
-	 BOo3zMcx4HXfun60Yp50XHgfUYXJ5k+PNtKz3oFVqlgvtDkimBkut7HbS/Uue7EUzWIPA
-	 UXUuHd7oTHH57WYwiYiT1/lAYpuqREQCesqDR/9+W4saFAh1FDdpyaemd/Ar3WXLNLUVs
-	 /WlcVYKF1K49R63HO04WFgPVKNOd+Pvg+b8G7Oxd7zC2RvcEog54yad7PXaWpwCbeua18
-	 xMSiaXelBNh9IBsHRu6VLohnoJIsqlqjjSGwxku4lzHXAFtgaVAdwELwwx0CQ6l6swA==
+	t=1796387248;
+	b=pl/qqkKeDOG5e+Uvmdm+Vy9Wymmx2Pr0T2iacrdfKEdv0Qq6vZKWNRV4mNNeLU/ge0C6
+	 U/Q1NOfNEe97VKRzWBQ/6FA6Q8Du0s6FiGtj7KemkdBGep5DkGLcTD8ST2IBWh1eAPSd3
+	 TurqCvqmOTkdEL1CWqp9qZdDuZ0Mee7xYKnAWsHtfeeNFsV3TVxyQh5LqaCcPmMrb4uWW
+	 PpPLqWqlb8qdsprWyJeNzQbSIzEkLmDolS8CfXeiC/LLOXT5pwSc/IMYhXPUvA9g5VETA
+	 yoFNsi0r0isX3nJvSiLouby+10u5yxl9HZ0zYs5nq6O3cbnsJdziZifEFuUgBi/qgEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387248;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BAUFjZ/M0qsthhhc/OXFax2DArWuJ8z3AD7B3z+/zzs=;
-	b=nnyWXTt6tNBMBItZ2Zy6367QSG5QRQFkOUobslPG6F5K4GtcU5wUbtB4f1+MdNFY66cS
-	 0vOuS/nuXBGXtEWmS6nVlPW3KNSIpiZOtILTCnNTP/l+4huNLiSUzeW5JALCXRFAJR/tC
-	 AIiH8zFc+ew6qzkl/fD7+WR7v6t4rxnaQTkqcqQVWDGMBuHOQekwjqua/YQV2q/jAbbQ4
-	 dMp8zF8EyDRiMz0B3dpc8rFvvqBM+blO6cJvhX7NK0Wp0ozNRb+KYZInkfoUGyOp4yBzb
-	 P5LYieQxlZFrMoBaICXXClyGNsPgD6PL/ZX9m9hbITTzPsDN0OwdPhfo/wygJl0YHqg==
+	bh=Oc7wmoE5nIG5UdVHeOSmTJ/MayQokjVs3eXjC6zzglY=;
+	b=yJeimmWUsLwflga4G+MYkFlqmWMNJ+AlHW0jNGH+NVy6rTjMcIcfCvcskC1ijcQBXBlq
+	 maCFD/0baVQAeL1/niJBI1r1QxFQz8sc8+Lv9LSRpvFBjb9VJTPc1vKg9oAQtCaRgNL8g
+	 YYGB6ufGoWAxshRdak/EZQvWxvN5I1nUjPkNJIU7kz9ZlIIPCeSjmyrCtgAEJDZZD+0Ai
+	 SlQjWNRNO5AYa/ELQ9uUPVLjiNldSGVpeQEBzh5I25vihNnV/trqKSQ1CBMUYU3RS1IX2
+	 jYkuQE6PqVdbdWmSIvLmS6XgnGemwn9l/Pq/UEk0N/qLJLZeNiIalOOOlL5MjLHd4SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddgEPXKy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IJPK5UGN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57749606A32D;
-	Fri,  4 Dec 2026 12:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BB7606A322;
+	Fri,  4 Dec 2026 12:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddgEPXKy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821D51F000C2;
-	Fri,  4 Dec 2026 12:27:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IJPK5UGN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44FC1F000C2;
+	Fri,  4 Dec 2026 12:27:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387245;
-	bh=BAUFjZ/M0qsthhhc/OXFax2DArWuJ8z3AD7B3z+/zzs=;
+	s=korg; t=1796387248;
+	bh=Oc7wmoE5nIG5UdVHeOSmTJ/MayQokjVs3eXjC6zzglY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ddgEPXKyTsdQoUQYA54LC7hOgOk4QjTSLXfXlabL9G8LfIBbXoPKIiis/ZkgSv+7k
-	 DZKXOz1r+d0McgDMWX5+dzzXYGoY+II1Qeqpn1hfeyeYJnTKbyP+SeTHAHMIZ+Yu8R
-	 DfyxCQKdBLT8MMd4NekwGU0CXAO6rZLqSGLIVpbc=
+	b=IJPK5UGNWkgFVHlqTZ7UtctpY/RQCnP3aRqgH/ZIuPlHcxJZf1tFmjkM9s7tpkmcC
+	 ZpZ90/6txwWQbHiC3j6au5+lkn8MRg65HUAqyqhpqT/H5IsgUvQbQS9ffB/qZSZxvq
+	 3+2itegXfLkfHWTQqigEoDKlS4JcRaNMFbwR69Ys=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Ira Weiny <ira.weiny@intel.com>,
+	"Fabio M. De Francesco" <fmdefrancesco@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Anna Schumaker <Anna.Schumaker@Netapp.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0164/1059] NFS: Fix inverted cross-directory rename check
-Date: Fri,  4 Dec 2026 18:54:55 +0900
-Message-ID: <20261204100648.477512820@linuxfoundation.org>
+Subject: [PATCH 6.1 0165/1059] fs/nfs: Replace kmap_atomic() with kmap_local_page() in dir.c
+Date: Fri,  4 Dec 2026 18:54:56 +0900
+Message-ID: <20261204100648.508173062@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,42 +70,147 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Fabio M. De Francesco <fmdefrancesco@gmail.com>
 
-[ Upstream commit b9d518902ff1969f93d2b4787951d98e50ab0181 ]
+[ Upstream commit 1683ed16ff1a51705f58e8083ed93a7428a543f2 ]
 
-nfs_rename_is_unsafe_cross_dir() returns false for cross-directory
-renames, causing nfs_rename() to skip nfs_sync_inode() even when
-filehandles may expire on rename. Same-directory renames may instead
-trigger unnecessary synchronization.
+kmap_atomic() is deprecated in favor of kmap_local_page().
 
-Current condition directly contradicts the function name/comments.
+With kmap_local_page() the mappings are per thread, CPU local, can take
+page-faults, and can be called from any context (including interrupts).
+Furthermore, the tasks can be preempted and, when they are scheduled to
+run again, the kernel virtual addresses are restored and still valid.
 
-Return false for same-directory renames so cross-directory renames
-reach the existing filehandle-volatility check. Keep the conservative
-fallback unchanged..
+kmap_atomic() is implemented like a kmap_local_page() which also disables
+page-faults and preemption (the latter only for !PREEMPT_RT kernels,
+otherwise it only disables migration).
 
-Fixes: dcd21b609d4ab ("NFS: Avoid flushing data while holding directory locks in nfs_rename()")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+The code within the mappings/un-mappings in the functions of dir.c don't
+depend on the above-mentioned side effects of kmap_atomic(), so that mere
+replacements of the old API with the new one is all that is required
+(i.e., there is no need to explicitly add calls to pagefault_disable()
+and/or preempt_disable()).
+
+Therefore, replace kmap_atomic() with kmap_local_page() in fs/nfs/dir.c.
+
+Tested in a QEMU/KVM x86_32 VM, 6GB RAM, booting a kernel with
+HIGHMEM64GB enabled.
+
+Suggested-by: Ira Weiny <ira.weiny@intel.com>
+Signed-off-by: Fabio M. De Francesco <fmdefrancesco@gmail.com>
+Reviewed-by: Luis Chamberlain <mcgrof@kernel.org>
+Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Stable-dep-of: 89b91409b234 ("NFS: restore directory index when resuming readdir")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/dir.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/nfs/dir.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-index be793e10da830..330d747856d10 100644
+index 330d747856d10..261031ef7895e 100644
 --- a/fs/nfs/dir.c
 +++ b/fs/nfs/dir.c
-@@ -2635,7 +2635,7 @@ static bool nfs_rename_is_unsafe_cross_dir(struct dentry *old_dentry,
+@@ -203,14 +203,14 @@ static void nfs_readdir_page_init_array(struct page *page, u64 last_cookie,
  {
- 	struct nfs_server *server = NFS_SB(old_dentry->d_sb);
+ 	struct nfs_cache_array *array;
  
--	if (old_dentry->d_parent != new_dentry->d_parent)
-+	if (old_dentry->d_parent == new_dentry->d_parent)
- 		return false;
- 	if (server->fh_expire_type & NFS_FH_RENAME_UNSAFE)
- 		return !(server->fh_expire_type & NFS_FH_NOEXPIRE_WITH_OPEN);
+-	array = kmap_atomic(page);
++	array = kmap_local_page(page);
+ 	array->change_attr = change_attr;
+ 	array->last_cookie = last_cookie;
+ 	array->size = 0;
+ 	array->page_full = 0;
+ 	array->page_is_eof = 0;
+ 	array->cookies_are_ordered = 1;
+-	kunmap_atomic(array);
++	kunmap_local(array);
+ }
+ 
+ /*
+@@ -221,11 +221,11 @@ static void nfs_readdir_clear_array(struct page *page)
+ 	struct nfs_cache_array *array;
+ 	unsigned int i;
+ 
+-	array = kmap_atomic(page);
++	array = kmap_local_page(page);
+ 	for (i = 0; i < array->size; i++)
+ 		kfree(array->array[i].name);
+ 	array->size = 0;
+-	kunmap_atomic(array);
++	kunmap_local(array);
+ }
+ 
+ static void nfs_readdir_free_folio(struct folio *folio)
+@@ -371,14 +371,14 @@ static pgoff_t nfs_readdir_page_cookie_hash(u64 cookie)
+ static bool nfs_readdir_page_validate(struct page *page, u64 last_cookie,
+ 				      u64 change_attr)
+ {
+-	struct nfs_cache_array *array = kmap_atomic(page);
++	struct nfs_cache_array *array = kmap_local_page(page);
+ 	int ret = true;
+ 
+ 	if (array->change_attr != change_attr)
+ 		ret = false;
+ 	if (nfs_readdir_array_index_cookie(array) != last_cookie)
+ 		ret = false;
+-	kunmap_atomic(array);
++	kunmap_local(array);
+ 	return ret;
+ }
+ 
+@@ -418,9 +418,9 @@ static u64 nfs_readdir_page_last_cookie(struct page *page)
+ 	struct nfs_cache_array *array;
+ 	u64 ret;
+ 
+-	array = kmap_atomic(page);
++	array = kmap_local_page(page);
+ 	ret = array->last_cookie;
+-	kunmap_atomic(array);
++	kunmap_local(array);
+ 	return ret;
+ }
+ 
+@@ -429,9 +429,9 @@ static bool nfs_readdir_page_needs_filling(struct page *page)
+ 	struct nfs_cache_array *array;
+ 	bool ret;
+ 
+-	array = kmap_atomic(page);
++	array = kmap_local_page(page);
+ 	ret = !nfs_readdir_array_is_full(array);
+-	kunmap_atomic(array);
++	kunmap_local(array);
+ 	return ret;
+ }
+ 
+@@ -439,9 +439,9 @@ static void nfs_readdir_page_set_eof(struct page *page)
+ {
+ 	struct nfs_cache_array *array;
+ 
+-	array = kmap_atomic(page);
++	array = kmap_local_page(page);
+ 	nfs_readdir_array_set_eof(array);
+-	kunmap_atomic(array);
++	kunmap_local(array);
+ }
+ 
+ static struct page *nfs_readdir_page_get_next(struct address_space *mapping,
+@@ -568,14 +568,14 @@ static int nfs_readdir_search_array(struct nfs_readdir_descriptor *desc)
+ 	struct nfs_cache_array *array;
+ 	int status;
+ 
+-	array = kmap_atomic(desc->page);
++	array = kmap_local_page(desc->page);
+ 
+ 	if (desc->dir_cookie == 0)
+ 		status = nfs_readdir_search_for_pos(array, desc);
+ 	else
+ 		status = nfs_readdir_search_for_cookie(array, desc);
+ 
+-	kunmap_atomic(array);
++	kunmap_local(array);
+ 	return status;
+ }
+ 
 -- 
 2.53.0
 
