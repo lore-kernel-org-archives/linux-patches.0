@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387081;
-	b=UPfqRpqDCxlV1UBHkTpdfbY6GSVugXkzvUV0I3L6m+8JkLp9iyA0mud4nWkapJz3Y2Wo
-	 Kl2phIXNJa5Y1hsiEE2kPfQHty8XHX5p82AdtZ3yMjdWamkF5qswmbHudEUpcPOrRe6CH
-	 f95jbNO5+y/Jshz9S1FHsMNqVk0KPy5+5nFL4ks43T3yP0mTPLqe0zDQCBVFaMuBQkJIT
-	 ZH9+h15RBtneoHc5EbMzNb398aTQ6JXU0MLsEGw8lUhHOQqmL5ax16+9lVAGOLpK0aaFd
-	 +ZVNX0/6DvSkU8y6fQL4CgeSqjXY03FutEk9+wjeSGbLJNugp4QHaEAkfUsowdtBQyA==
+	t=1796387084;
+	b=I8AkrpaziwUkAXETkWA1Sqw+NDXhykzaVPOFX9c2C8HNLsP/z3beS3tNLkjo+TPbljCe
+	 fyfZ/thuApy7t6CBh9oirYJIGLpM+Ay65xodae7XSdH5j/cUdJ/0xLSt+6znKMxA07eI6
+	 iwCItA9ffMH82dJ4ENAcDBhQW68gPBwqbPi4jfOx8BiuFon7Ga29B+0bZ6uqm75Fv7kWk
+	 nRWaLwBehtxoqbjEP8vGPbh2YO9FE9PiM/LoCQ1CTmqbJs8MeyrH/NHHUMAjnWKSTKHvu
+	 vLYw/NXXHZSTL3eJLCK8k2ri86e1Ifvj4SG0XYxk4X90U+8kAAEylFs5GTll9ojrFyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387084;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=U5RzT3DG3GwkX4MiJiej5s2M1CI8fmKYKj70wnnI058=;
-	b=QCYAiUrNCjPOLUCc9PKEx0T7EBOK81EEVKX67oSXMcYCxV9nHdTJIEWDPt19Ea+UdFpt
-	 nrAx2p3+nLNFqf53URo69Lc3LBzamP51UIGzwYUXiDTkT3o2UYNy0nvE6yjSu1mZsixRE
-	 XaOmx0uZZqSp9pl//+pFWtL3oyhXYBN9HFtRHqcWEEOBWSuK6d/nwhFRR5yvmrdPgdeDP
-	 gbsf6UfCxx8QPhfgMYiVX1o5SrmYlBJqvMsOTdxO4lGVwCc+eHRAE507CDJp4i96FEMQP
-	 NcLRUIT3RPTs/IwapFdaGo3MvdDovsRHhYinKcElabcZcH7TO1kNWss4kuDvM/nZIGA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dMHg14oEidU3sW2YbrpTcAv8dt/UyG9JkcmRm5akxjQ=;
+	b=wq6xrqILMWG3Y7SmCWaMsiWANGpHNw0RwIBUhG2S85qP9P8/n7x2jWhLGJpNkj15w1ZV
+	 FIFm6GRJlA9LYinCbI55JeK2LFNLrLdZRWWndpFoJUWJ5cHrAMgybfjUOFeR2CNtF36hG
+	 tlMp4Pfviw8aXpmbUm8RyH93/wn87ht7HDawBBMqnbRYOkqgcl9oIP7LXkDj4NoBCyA1s
+	 ee6mAElow73VkabdktlepB4JeYOEn8OvoNOEJGqWpRpegOQr1UXbPU5HZf+knUZbIigBP
+	 8xbkxt11Z1lZR7xhuIdGnPH/h2Wn9I0L1EN3ZoL6nmuETsOptMfZgxPDwGA88+ALMcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u3n04S9r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zgDzoHya;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1E4606A322;
-	Fri,  4 Dec 2026 12:24:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71088606A322;
+	Fri,  4 Dec 2026 12:24:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u3n04S9r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7D11F000CE;
-	Fri,  4 Dec 2026 12:24:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zgDzoHya
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CBE81F000CE;
+	Fri,  4 Dec 2026 12:24:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387081;
-	bh=U5RzT3DG3GwkX4MiJiej5s2M1CI8fmKYKj70wnnI058=;
+	s=korg; t=1796387083;
+	bh=dMHg14oEidU3sW2YbrpTcAv8dt/UyG9JkcmRm5akxjQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u3n04S9rq/GCSqzBig8GU+c27z87e2MxMw88Shoe+32MeILMDl0QHdZp/MrcljQnQ
-	 Evg9N5FIMCVcohjVDvoNiejM2aewVJjQOnPnFHcDvWx0z28ZZb1MvGCicggiWbKalR
-	 YSws3mvVnBIk6bkdzr9h37Btt/7px8iEkQgHcH7g=
+	b=zgDzoHyawq6ZMviTL+U65SdfBmRy2pSyOEC1AXBXQmIGVKOYRWlzWEjfrQcl7w0k4
+	 VfqthCY/xdQXGAciKlGaySO2hbJdjCU6kS24YavTvO3b6d4T0bHJBTw6ZXZSrSqVHX
+	 ZT4CTfy7afMBnjoR5rjO4ypHEbPRPQ76aN72Whto=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frederic Konrad <fkonrad@amd.com>,
-	Srikanth Boyapally <srikanth.boyapally@amd.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Mark Brown <broonie@kernel.org>,
+	=?UTF-8?q?Micha=C5=82=20Kope=C4=87?= <michal.kopec@3mdeb.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0126/1059] spi: cadence-quadspi: Fix race between DMA completion and transfer start
-Date: Fri,  4 Dec 2026 18:54:17 +0900
-Message-ID: <20261204100647.486431908@linuxfoundation.org>
+Subject: [PATCH 6.1 0127/1059] ALSA: hda/core: Stop capability walk on empty capability header
+Date: Fri,  4 Dec 2026 18:54:18 +0900
+Message-ID: <20261204100647.511455294@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -64,61 +62,71 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Frederic Konrad <fkonrad@amd.com>
+From: Michał Kopeć <michal.kopec@3mdeb.com>
 
-[ Upstream commit 059518f775baecc9803fc97787bd0b17558f8047 ]
+[ Upstream commit f65c917397c77daeb7e6d0893ebe89107ddd5692 ]
 
-In cqspi_versal_indirect_read_dma(), the DMA transfer is started by
-writing CQSPI_REG_INDIRECTRD_START_MASK to the indirect read control
-register. Under certain timing conditions, the DMA completion interrupt
-may be triggered and complete the transfer before the completion
-structure is reinitialized.
+snd_hdac_bus_parse_capabilities() walks the controller's linked
+capability list starting at LLCH. On some platforms one of the entries
+reads back as all zeros. Such a header does not describe a capability,
+but the walk still treats it as one: it falls into the default case and
+reports an error, printing the raw register value instead of the
+capability ID:
 
-This creates a race where the completion event is lost, causing
-wait_for_completion_timeout() to time out even though the transfer has
-already completed, resulting in errors such as:
+  snd_hda_intel 0000:00:1f.3: Unknown capability 0
 
-  spi-nor spi0.0: CS0: operation failed with -110
+The walk then stops anyway, because the next pointer of a zero header
+is 0, so the message is only noise.
 
-Fix this by reinitializing the completion structure before starting the
-DMA transfer, ensuring that any completion event generated after the
-transfer begins is correctly observed.
+Treat an all-zero header as the end of the list, the same way a failed
+read (-1) is already handled, and log it at debug level only. Also
+print the capability ID in hex for a genuinely unknown capability,
+instead of the full header value.
 
-Fixes: 1a6f854f7daa ("spi: cadence-quadspi: Add Xilinx Versal external DMA support")
-Signed-off-by: Frederic Konrad <fkonrad@amd.com>
-Signed-off-by: Srikanth Boyapally <srikanth.boyapally@amd.com>
-Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Link: https://patch.msgid.link/20261104071958.2405117-1-radhey.shyam.pandey@amd.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: 0b00a5615dc4 ("ALSA: hdac_ext: add hdac extended controller")
+Signed-off-by: Michał Kopeć <michal.kopec@3mdeb.com>
+Link: https://patch.msgid.link/20261102114939.2182131-1-michal.kopec@3mdeb.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-cadence-quadspi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/hda/hdac_controller.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-quadspi.c
-index dccbeaf3d690f..eb7f0a56b6e5b 100644
---- a/drivers/spi/spi-cadence-quadspi.c
-+++ b/drivers/spi/spi-cadence-quadspi.c
-@@ -857,11 +857,11 @@ static int cqspi_versal_indirect_read_dma(struct cqspi_flash_pdata *f_pdata,
- 	writel(CQSPI_REG_VERSAL_DMA_DST_CTRL_VAL,
- 	       reg_base + CQSPI_REG_VERSAL_DMA_DST_CTRL);
+diff --git a/sound/hda/hdac_controller.c b/sound/hda/hdac_controller.c
+index 9a60bfdb39bac..525375d84747b 100644
+--- a/sound/hda/hdac_controller.c
++++ b/sound/hda/hdac_controller.c
+@@ -322,6 +322,13 @@ int snd_hdac_bus_parse_capabilities(struct hdac_bus *bus)
+ 			break;
+ 		}
  
-+	reinit_completion(&cqspi->transfer_complete);
++		/* An all-zero header means no capability is present here */
++		if (!cur_cap) {
++			dev_dbg(bus->dev, "Empty capability header at offset 0x%x\n",
++				offset);
++			break;
++		}
 +
- 	writel(CQSPI_REG_INDIRECTRD_START_MASK,
- 	       reg_base + CQSPI_REG_INDIRECTRD);
+ 		switch ((cur_cap & AZX_CAP_HDR_ID_MASK) >> AZX_CAP_HDR_ID_OFF) {
+ 		case AZX_ML_CAP_ID:
+ 			dev_dbg(bus->dev, "Found ML capability\n");
+@@ -352,7 +359,8 @@ int snd_hdac_bus_parse_capabilities(struct hdac_bus *bus)
+ 			break;
  
--	reinit_completion(&cqspi->transfer_complete);
--
- 	if (!wait_for_completion_timeout(&cqspi->transfer_complete,
- 					 msecs_to_jiffies(CQSPI_READ_TIMEOUT_MS))) {
- 		ret = -ETIMEDOUT;
+ 		default:
+-			dev_err(bus->dev, "Unknown capability %d\n", cur_cap);
++			dev_err(bus->dev, "Unknown capability ID 0x%x\n",
++				(cur_cap & AZX_CAP_HDR_ID_MASK) >> AZX_CAP_HDR_ID_OFF);
+ 			cur_cap = 0;
+ 			break;
+ 		}
 -- 
 2.53.0
 
