@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381855;
-	b=dpuOdD4HjJQSWgjkDIzyss1dmGEOoHO/oIrfK3NMvH2vSVoFG/Zw+vdlxB8A4xWWxcfq
-	 sYWwgXBv7lGBPewZYGQJL+HddMibu3lSLMdqaqLlYbqNy1Bmku//t/02jKcAxd55W07YM
-	 Lsxu0vJ/XL/qgX21DsUFa83Gk4kNEXCmJUMJdD+n8cj0Ls+rAQJ0wxaLz0J/XS1eVS8pW
-	 /sYRM9YxrP33puRE09AlEi9SPZaoSrLfG9FprvOhqliUFP7DYWCSX/G/+HhtVVA/gWllc
-	 uJiE5k8vd4snWn9YGHQpXf98JNKMQs5PvgGO2e+t4oYJ7ZqLIuPcFGT8GMEhx2xxDEw==
+	t=1796381858;
+	b=YzWCVI1cjITysEjmkSxf2FYWJ39oz+MOfX9YpdReHQr0/80Ou2auNypbjq5TRs8Ldn08
+	 +PZxrTerc0fEZs+MzEI/0FzXKswHu8MRMFnaMOhGdVkIEj30UmCBlAFBNLGak5dsH206T
+	 Bgbf2y4FUzbntgn5UW49Ub8TQ4CqWhwXLB0N2htN0xxqr13y2ug0qdku3/SOyuHtB9Tqc
+	 FJ6PPn0CWR/PcAfGr3ec2BvgvIR7xGHD4ZEDHWlEt438dGqJjiisI+LityIwIuzK5AklN
+	 RTbqJ0G2bicLM+qs3Bk+EC+s8v12GHKbafWQ6fuIVDFPbd2FiZZxfC93XyQ1SCljP1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381858;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HTGMYkVMFFIKyQHjNB5Jb8ZrMkEhj3s7kKT5pcHZzgQ=;
-	b=EjDATTahTWCPr02drN3E7gqPTGLoajbsQXb74OCUd9g1C8iz4NSvKCWUeNdDNCVaiY2U
-	 hCM+ENmCZLd+L43UIZkEae1gbBo+NFgVmxTxBDGD8h7Or9HV2UlF3Tw/N7C0llLFENz3C
-	 fbmn9xDeQSpEhu+W3eXJj3nLsPWwIrl2GsAvCDVXoQTCBeORdE8crxi+mgSGwEofYgbYd
-	 cpMyWeLpuFvybv2BjSxxLbVpq0Em+hMFwOegJ3zCJkY4P+VX1esn9h8OdobE5QqeJZp21
-	 wBYp0WCtmyqfT/sUMceki78qp5Bp4Md3mjXgbLdmoTXW2pllQMMrlSzJh7VCCzHFcbA==
+	bh=yOHQHzS+U8vNbPjJ5K0bx1+6j+C3tTGQNqPyNNgcn1U=;
+	b=Ig4iB7pMLGnPB4TAW1VyftBiZxEcPPU5t50GgqPc1iaMskUIGyR1vNRMpsKcFqjBuB8K
+	 /wnpQE+fvBGL8cjZCI4UeNVHj662F1vsaPM3sBTXW6NZDeDAkLEU1bWR50UWifGMxajay
+	 rNjhK2mKdmuzt6wlbECCLYM7LgZdw5gJTZlSgLsE4DDr1DcuwP99OVEQGRAyY/4byq9Kc
+	 qYGLozs6Dmgm7PIttadP3iHyQB2SC8R2Gg5CY1Hirtc9Fi1wboi77KBczYMwwjEEi9JTv
+	 cmmyBpvcI2tSi2k49AYFR2FFpYdmwyrAhnka18NJlW4EqLj1S1nffP42/IrgmEtdNvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fSUzk2Pv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cf0FCJtZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51C4606A322;
-	Fri,  4 Dec 2026 10:57:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12261606A32C;
+	Fri,  4 Dec 2026 10:57:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fSUzk2Pv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37CB91F000C2;
-	Fri,  4 Dec 2026 10:57:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cf0FCJtZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858861F000C2;
+	Fri,  4 Dec 2026 10:57:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381855;
-	bh=HTGMYkVMFFIKyQHjNB5Jb8ZrMkEhj3s7kKT5pcHZzgQ=;
+	s=korg; t=1796381857;
+	bh=yOHQHzS+U8vNbPjJ5K0bx1+6j+C3tTGQNqPyNNgcn1U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fSUzk2Pvslf1Y7foAXyeuPU4CJ8Y71adZX5G9DaiTNR0lf39rCFO69/nt1ixwC9aw
-	 1XLKbt+b6CmwzhPBCG22oZ3vBIa3witifxGHCPCeAiDNPpiy9Oa78ZIDOqIPoGBl76
-	 YrDOfMu1P4bp1UAriCGkqGP2lsa/eNTZBnxFMWWs=
+	b=cf0FCJtZ+9zgSKeRWu+a7QggAtCaMzb25nMVIX/oNzpPxDqQoaPNeF6sGsVelTTx4
+	 QiINBRxnANCoYt/PLOHAhhasmvK2uDkz1J3ML8CKNC/DDx96ShdZbxja4wkY8ePv5f
+	 43KUhS2LsLprBHwVsH/8DnVd/gLCZGnrSl1UvgrE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Semyon Maryasin <simeon@maryasin.name>,
+	Zhang Lixu <lixu.zhang@intel.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 186/703] net: bcm4908_enet: unmap the buffer of a dropped RX frame
-Date: Fri,  4 Dec 2026 19:01:25 +0900
-Message-ID: <20261204100632.812893289@linuxfoundation.org>
+Subject: [PATCH 6.18 204/703] HID: sensor-hub: Remove clients before stopping hardware
+Date: Fri,  4 Dec 2026 19:01:43 +0900
+Message-ID: <20261204100633.277460496@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,40 +71,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit 1b48d619448c8425bd907722784f08e4e8fa4c5b ]
+[ Upstream commit 41cb3076a221afba052ae1624ccf62e500706b20 ]
 
-When poll_rx() drops a frame (too short, or not in a single buffer),
-it frees the buffer without unmapping it first, so the memory goes
-back to the page allocator while still mapped for the device. Unmap it
-as the path for good frames does.
+Remove MFD clients before stopping the HID hardware so their close calls
+remain valid. Runtime-PM teardown may cancel a pending autosuspend without
+running the client suspend callback, leaving hub references after child
+removal.
 
-Found by reading the code.
+Clients share one HID open while ref_cnt is nonzero. After removing the
+children, drain any remaining references and call hid_hw_close() once if
+the count is nonzero. Then stop the HID hardware. This avoids both a
+leaked open and the underflow caused by an unconditional close.
 
-Fixes: 4dc7f09b8bec ("net: broadcom: bcm4908_enet: fix RX path possible mem leak")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-5-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+The pending-request walk runs before hid_hw_stop() disconnects HID-core
+children such as hidraw. Skip non-platform children and platform children
+without sensor-hub data before checking pending request state.
+
+Fixes: 1df3a401154a ("HID: Delay opening HID device")
+Reported-by: Semyon Maryasin <simeon@maryasin.name>
+Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
+Tested-by: Semyon Maryasin <simeon@maryasin.name>
+Tested-by: Zhang Lixu <lixu.zhang@intel.com>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/hid/hid-sensor-hub.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index e9ed88ebd3f9f..219368723a373 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -661,6 +661,8 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
+diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+index 9f14439cc0788..e9eb32f15f091 100644
+--- a/drivers/hid/hid-sensor-hub.c
++++ b/drivers/hid/hid-sensor-hub.c
+@@ -10,6 +10,7 @@
+ #include <linux/slab.h>
+ #include <linux/mfd/core.h>
+ #include <linux/list.h>
++#include <linux/platform_device.h>
+ #include <linux/hid-sensor-ids.h>
+ #include <linux/hid-sensor-hub.h>
+ #include "hid-ids.h"
+@@ -808,7 +809,14 @@ static int sensor_hub_probe(struct hid_device *hdev,
  
- 		if (len < ETH_ZLEN ||
- 		    (ctl & (DMA_CTL_STATUS_SOP | DMA_CTL_STATUS_EOP)) != (DMA_CTL_STATUS_SOP | DMA_CTL_STATUS_EOP)) {
-+			dma_unmap_single(dev, slot.dma_addr,
-+					 ENET_RX_BUF_DMA_SIZE, DMA_FROM_DEVICE);
- 			skb_free_frag(slot.buf);
- 			enet->netdev->stats.rx_dropped++;
- 			break;
+ static int sensor_hub_finalize_pending_fn(struct device *dev, void *data)
+ {
+-	struct hid_sensor_hub_device *hsdev = dev->platform_data;
++	struct hid_sensor_hub_device *hsdev;
++
++	if (!dev_is_platform(dev))
++		return 0;
++
++	hsdev = to_platform_device(dev)->dev.platform_data;
++	if (!hsdev)
++		return 0;
+ 
+ 	if (hsdev->pending.status)
+ 		complete(&hsdev->pending.ready);
+@@ -822,8 +830,6 @@ static void sensor_hub_remove(struct hid_device *hdev)
+ 	unsigned long flags;
+ 
+ 	hid_dbg(hdev, " hardware removed\n");
+-	hid_hw_close(hdev);
+-	hid_hw_stop(hdev);
+ 
+ 	spin_lock_irqsave(&data->lock, flags);
+ 	device_for_each_child(&hdev->dev, NULL,
+@@ -831,6 +837,14 @@ static void sensor_hub_remove(struct hid_device *hdev)
+ 	spin_unlock_irqrestore(&data->lock, flags);
+ 
+ 	mfd_remove_devices(&hdev->dev);
++	/* Clients share one HID open; release it if references remain. */
++	mutex_lock(&data->mutex);
++	if (data->ref_cnt) {
++		data->ref_cnt = 0;
++		hid_hw_close(hdev);
++	}
++	mutex_unlock(&data->mutex);
++	hid_hw_stop(hdev);
+ 	mutex_destroy(&data->mutex);
+ }
+ 
 -- 
 2.53.0
 
