@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383120;
-	b=TQdEsMXu5k6SnF1aNlsUNpFXqtYCmzfDP4txaXb2hb76OI+uhAfTHuFuqB7MO91pEFnE
-	 1u+480ZM+uhbPkmjCnTBKlPgthizPubhO+pQc2pBfipANHiblCRTi2PBgJi/bNqVaU58U
-	 GXJakj+8eLIZGtujSn/zctmP5vEstinAIv95Epcuc+HFP6fz3kOrzAs+yq59Jh/r8Hsmu
-	 puwe4ZS9LHb8WAX4zQobZwQyBeD/CqU/kQ2zaliVm1KISsQEASLfCiDGxJ62M40QAuVri
-	 qK3Su8qXj+YcDE6IwzJha6PPiDCcIWvH2yAykIU/JQnxI+RBv2+qT/k8YvzBGHQ3VBw==
+	t=1796383123;
+	b=01bomyaPPP6MJ4hhxl8O9zSQLJp3J2vWUyXzhaVdcnmI6eXIdXKd+04Hff3tEiFUKeKl
+	 FydDqv0vKfcdCiwjJc2xGUIy41VYLnh0cPilcJ/+ANoYEWZIiEakkMMnM1pQo1RArbVyL
+	 F3GbxzG4fnN54r7TtwPpE0lAGQt9k1+eV8I79uQhm7y2KmqjXCWqFznnv/1056dYal8/E
+	 CYqd/jJzVTBEslvRaq3b+kazMiE6BmpRRobA1EKvCoy8sQFE5lvPJeCh3kkqWXh5d2yfC
+	 SZrBHlU64JSA3uBcC/D08Mju5woBtWv1l1ZTrfLPPHb4LytI+VPxaDg3ic9fmGDYZ3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383123;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=z0c+669xjgZ8+OGnCEKS9v3v0uqHc3xmpY/4mEVf89g=;
-	b=iU2BckaS0S0Nx+G8NfeXjC5CtJvBVcVR3TgMPZRZ0HIPgu4DPjJAmDwtsWsfMdwRRB0m
-	 7drPQoyL1QXxNqPSwsCbEuop52UVSYAJgoRlyTkkMciICJEqNyJONO7JVi6sdIBYkrITW
-	 1ejxgLGy1vIKryXW3H2IFSZ6q2U3LkL3if0BpbU1gBFgk9UbYGhZq6QoI+wIoFPzQsQEU
-	 p4MZrKgK+UvVcDKG2aZzIk0VP6R7Y5r+ok8PXBtdymhlbCGl7EdF9jzkd1/lEo7ka1mrZ
-	 rc3neQ4ibUJW//Na+8sW6+bR8Et1FMaDefRoklAhM6oFJyTiKMVz8//narESVzp5ZHw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SDQbzlYRXSvqToiYX1TBCrhZlDa6QmrXgWvUss1MxPQ=;
+	b=csFvLWLf8TZiypO/Zo2MJUR02Ls2c5c9XJesyO0l4fT+BPXZM2ulQqx5vnxU2xddh+FX
+	 T8sOZH+kePyfp81hGOyEgCrrSG0fxh5sC61LSOuSz/B+dZuZCTQtJgdUxaJ5r+kxRV0YA
+	 waGtE5rzbZbWBL+n+jyM9RpMc0YaVeWRq7JDFohqFZbunYYvRhNngmMOh77vLqY1fYjr3
+	 bky8YxGACNUT6fyb5JLNWbF6SJrHhgnPRAfUxNWYf8oIPr4y4r4t/DdVgVNcQY3x24Ugo
+	 guhneUjwuXAddRoBzxIRDOC4ye/chW20XyN1V467g14SKIa9FiIKyvLtbv/NDjbZKCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rjfgRUDR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8z+M511;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB5F606A322;
-	Fri,  4 Dec 2026 11:18:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F25D606A322;
+	Fri,  4 Dec 2026 11:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rjfgRUDR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FD611F000C2;
-	Fri,  4 Dec 2026 11:18:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8z+M511
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B7FD1F000C2;
+	Fri,  4 Dec 2026 11:18:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383119;
-	bh=z0c+669xjgZ8+OGnCEKS9v3v0uqHc3xmpY/4mEVf89g=;
+	s=korg; t=1796383122;
+	bh=SDQbzlYRXSvqToiYX1TBCrhZlDa6QmrXgWvUss1MxPQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rjfgRUDRsYEV2ZPZBxEJ3b/X3tAQ0mXt1Os2UdToPTqWO8TyjJqe5wQEo0nQSHv9B
-	 MP1Pj5B8wUGrwG7j1PbykI8QJ0hkmPvOQaQlHGILc1vuWCn0dSPkXn9fK7yT27CqUU
-	 qkny/1D+STcBX1h8cKCkwvDtXXOFPEptme4D0hrE=
+	b=A8z+M511SJ96VoFGkwfyG9lTmfIJLY/wUFTyJLaxYd2VOZIYruhPrH1Sd97hpiiJ0
+	 9sBLBhX/zEdSAM9FgJvS+d3QSMhywBr84LPr6KEYmMPOyLXVcyFWUO88BVl7HRqjEw
+	 KQXCWxW7Q9wAcX2Wrj2GtzaGHb30OvrTgjg3DTwU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Heiko Carstens <hca@linux.ibm.com>,
-	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
-	Stefan Haberland <sth@linux.ibm.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 068/555] s390/dasd: Fix typo immediatly -> immediately
-Date: Fri,  4 Dec 2026 19:01:51 +0900
-Message-ID: <20261204100609.869752053@linuxfoundation.org>
+Subject: [PATCH 6.12 087/555] jump_label: Define guard() for jump_label_lock
+Date: Fri,  4 Dec 2026 19:02:10 +0900
+Message-ID: <20261204100610.448736983@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -64,148 +61,46 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stefan Haberland <sth@linux.ibm.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit ae6f19236b5ae4eef4df2780d51bee19add0eba8 ]
+[ Upstream commit e2b6e5e4877ac898b61338dc20491cd837af79b2 ]
 
-Fix typo in function name dasd_sleep_on_immediatly().
+Link: https://lore.kernel.org/all/173371207108.480397.12818384744149153972.stgit@devnote2/
 
-Suggested-by: Heiko Carstens <hca@linux.ibm.com>
-Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
-Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
-Link: https://patch.msgid.link/20261112102608.1057852-2-sth@linux.ibm.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Stable-dep-of: 25cdc1f63227 ("s390/dasd: Re-initialize RCD buffer with "V1.0" before every start")
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Stable-dep-of: f60f98881b54 ("kprobes: Switch ftrace ops when adding probe with post_handler")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/block/dasd.c       |  4 ++--
- drivers/s390/block/dasd_alias.c |  2 +-
- drivers/s390/block/dasd_eckd.c  | 14 +++++++-------
- drivers/s390/block/dasd_int.h   |  2 +-
- 4 files changed, 11 insertions(+), 11 deletions(-)
+ include/linux/jump_label.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/s390/block/dasd.c b/drivers/s390/block/dasd.c
-index 12b219b72bd4a..9f5998d5da305 100644
---- a/drivers/s390/block/dasd.c
-+++ b/drivers/s390/block/dasd.c
-@@ -2571,7 +2571,7 @@ static inline int _dasd_term_running_cqr(struct dasd_device *device)
- 	return rc;
- }
+diff --git a/include/linux/jump_label.h b/include/linux/jump_label.h
+index f5a2727ca4a9a..fdb79dd1ebd8c 100644
+--- a/include/linux/jump_label.h
++++ b/include/linux/jump_label.h
+@@ -75,6 +75,7 @@
  
--int dasd_sleep_on_immediatly(struct dasd_ccw_req *cqr)
-+int dasd_sleep_on_immediately(struct dasd_ccw_req *cqr)
- {
- 	struct dasd_device *device;
- 	int rc;
-@@ -2619,7 +2619,7 @@ int dasd_sleep_on_immediatly(struct dasd_ccw_req *cqr)
+ #include <linux/types.h>
+ #include <linux/compiler.h>
++#include <linux/cleanup.h>
  
- 	return rc;
- }
--EXPORT_SYMBOL(dasd_sleep_on_immediatly);
-+EXPORT_SYMBOL(dasd_sleep_on_immediately);
+ extern bool static_key_initialized;
  
- /*
-  * Cancels a request that was started with dasd_sleep_on_req.
-diff --git a/drivers/s390/block/dasd_alias.c b/drivers/s390/block/dasd_alias.c
-index f7e768d8ca766..2afac13cb79c2 100644
---- a/drivers/s390/block/dasd_alias.c
-+++ b/drivers/s390/block/dasd_alias.c
-@@ -751,7 +751,7 @@ static int reset_summary_unit_check(struct alias_lcu *lcu,
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
+@@ -347,6 +348,8 @@ static inline void static_key_disable(struct static_key *key)
  
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	return rc;
- }
+ #endif	/* CONFIG_JUMP_LABEL */
  
-diff --git a/drivers/s390/block/dasd_eckd.c b/drivers/s390/block/dasd_eckd.c
-index cad655b28c0c1..27f5df6973cdc 100644
---- a/drivers/s390/block/dasd_eckd.c
-+++ b/drivers/s390/block/dasd_eckd.c
-@@ -886,7 +886,7 @@ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
- 	set_bit(DASD_CQR_ALLOW_SLOCK, &cqr->flags);
- 	cqr->retries = 5;
- 	cqr->callback = read_conf_cb;
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	return rc;
- }
++DEFINE_LOCK_GUARD_0(jump_label_lock, jump_label_lock(), jump_label_unlock())
++
+ #define STATIC_KEY_INIT STATIC_KEY_INIT_FALSE
+ #define jump_label_enabled static_key_enabled
  
-@@ -5100,7 +5100,7 @@ dasd_eckd_release(struct dasd_device *device)
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	if (!rc)
- 		clear_bit(DASD_FLAG_IS_RESERVED, &device->flags);
- 
-@@ -5155,7 +5155,7 @@ dasd_eckd_reserve(struct dasd_device *device)
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	if (!rc)
- 		set_bit(DASD_FLAG_IS_RESERVED, &device->flags);
- 
-@@ -5209,7 +5209,7 @@ dasd_eckd_steal_lock(struct dasd_device *device)
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	if (!rc)
- 		set_bit(DASD_FLAG_IS_RESERVED, &device->flags);
- 
-@@ -5272,7 +5272,7 @@ static int dasd_eckd_snid(struct dasd_device *device,
- 	cqr->status = DASD_CQR_FILLED;
- 	cqr->lpm = usrparm.path_mask;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	/* verify that I/O processing didn't modify the path mask */
- 	if (!rc && usrparm.path_mask && (cqr->lpm != usrparm.path_mask))
- 		rc = -EIO;
-@@ -5914,7 +5914,7 @@ static int dasd_eckd_read_message_buffer(struct dasd_device *device,
- 	cqr->block = NULL;
- 	cqr->expires = 10 * HZ;
- 	set_bit(DASD_CQR_VERIFY_PATH, &cqr->flags);
--	/* dasd_sleep_on_immediatly does not do complex error
-+	/* dasd_sleep_on_immediately does not do complex error
- 	 * recovery so clear erp flag and set retry counter to
- 	 * do basic erp */
- 	clear_bit(DASD_CQR_FLAGS_USE_ERP, &cqr->flags);
-@@ -5946,7 +5946,7 @@ static int dasd_eckd_read_message_buffer(struct dasd_device *device,
- 
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	if (rc == 0) {
- 		prssdp = (struct dasd_psf_prssd_data *) cqr->data;
- 		message_buf = (struct dasd_rssd_messages *)
-diff --git a/drivers/s390/block/dasd_int.h b/drivers/s390/block/dasd_int.h
-index 81cfb5c89681b..99c2534216537 100644
---- a/drivers/s390/block/dasd_int.h
-+++ b/drivers/s390/block/dasd_int.h
-@@ -857,7 +857,7 @@ void dasd_schedule_device_bh(struct dasd_device *);
- void dasd_schedule_block_bh(struct dasd_block *);
- int  dasd_sleep_on(struct dasd_ccw_req *);
- int  dasd_sleep_on_queue(struct list_head *);
--int  dasd_sleep_on_immediatly(struct dasd_ccw_req *);
-+int  dasd_sleep_on_immediately(struct dasd_ccw_req *);
- int  dasd_sleep_on_queue_interruptible(struct list_head *);
- int  dasd_sleep_on_interruptible(struct dasd_ccw_req *);
- void dasd_device_set_timer(struct dasd_device *, int);
 -- 
 2.53.0
 
