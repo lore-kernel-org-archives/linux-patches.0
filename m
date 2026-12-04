@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381885;
-	b=EMd0bo9p7u/or+BGhg0sIa0mVVw/E+9kzqtVZP7+IUB3pSKUNfG1iPU8rXbAufJhKS32
-	 x/1vpSkNgJ+uPfiIM0aMEzatSpmoSa9sAPRHTYpWc7enD1yNvsEU/Ifc2fx/HuQ3IK2ut
-	 LX3WFGmV/UajZny0AsTkBnJNIUOBGoZ7sFV6dLF09qu3o5ZYN9gWoZgGM5V2AFVPnLKJr
-	 V/SzkHN6McSDKL6D9Wsy0azX91AZlQXa8L06agbLvDkLCdO3Xu5eGFmA3blyHH2Huuom+
-	 OFvaJsfyeyXFonrgFRfTVjlf6pp5zQjPtZUBmW7vLQ+lWUKPoL8CAi1tvveSkhCT1Pw==
+	t=1796381888;
+	b=GfNI5z+cULKw6Ay+fhFPI9yTiJLggV+MsvGWHNH4K6J98a/kEpvWF21b1tNIR9Z6MkYA
+	 ncu8PSjcQuzoza9EAjRfNtScXFmTCIC19pIwbfZ3vR0N3goyqzBU9RGSz6f/B/Pr/yOSq
+	 l1EUzoU14dAkqlFRA5jdjRzhjQoWEjlGYaUVRHFZO0q9w41wNzJihWZjp7JpD0IGVOt6O
+	 sXyB1ur8mRGpnNptVuBgO9wx8HInOR1nYXsVrybhJgMKMyndKNeG8fJ+7H6GCaIJ22BIV
+	 3dL296E9b01iGoNkf2KST2ees04WSxDajn0X4AN4cGDwMxBfDmc9ggD9xG3IPaQYQUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381888;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2nnY4PKoAt6lcyFaAAhigWtO8j44eNopCYD1Ijqhwls=;
-	b=gUoH3qQy9beHy4pEUWnoEgqQPOndzwkFyetLbg16lsG5J55dlajUxGx0lR/o6msjJiOJ
-	 axqypWxpsEPgnFsszbqitorCay37UcOv2sJFH1LC1K/FZ4uW+PhgdJ/fOOzHG8hw5Yjte
-	 AF3t5N2XT5HfGVKHJQ+nQ+xaHnUj0fcAh8vQuJPvxBdgsCX7zBBGVS9+OqdZvScouW7RR
-	 JJiBjUlkq3MmEvqiWpzzgFJ4na6Mob/9NWdr+/FqtsoBAmmG0bvFG6mTBBm591aoColVX
-	 C5gcNMzr6mfXDmkdFa4pSq+OnkB43bE7Qu0ddZcBHk32/B6Dgn/bwCAcPs6PtRYCxHg==
+	bh=J91ZkCo2hGIC6y7NXalU427VKqD4W5knxiRSjS6/bLk=;
+	b=YZRIe4WQw5/az7rwFmjJ187KmImkwtDQJ7/m9Klx7jJtgUbZcBQYoAZMm5Ix7UT7INX0
+	 3oMNzJIO2FNAJjNLKo0AaTEKRCoYgzmusxIMmzOz95vqJ1xg2gAPaWue604TPEOtEjpFF
+	 yuL6fucthvWQwl2JPi8XFNXSnyESnPYcsAsgBOKOrRHS6QE5sXJtHsBnGPaeyHtH7Eka7
+	 g652gusKi3Aq35Q2JBqaXYRg97ATPztPQqeKs2A/Keeed81M/huI8z8JcTdMwe2U5mZpK
+	 /6Yyp3E9p+8F3pBHi7Kn6RgfAZ5OzDFsfr3a6iihvIBuBBBWfhI6a5i7hLV7ISTXwdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljz06a4s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AwuJu7zE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D108B606A333;
-	Fri,  4 Dec 2026 10:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27964606A330;
+	Fri,  4 Dec 2026 10:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljz06a4s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48E551F0092C;
-	Fri,  4 Dec 2026 10:58:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AwuJu7zE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 931BB1F000C2;
+	Fri,  4 Dec 2026 10:58:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381885;
-	bh=2nnY4PKoAt6lcyFaAAhigWtO8j44eNopCYD1Ijqhwls=;
+	s=korg; t=1796381888;
+	bh=J91ZkCo2hGIC6y7NXalU427VKqD4W5knxiRSjS6/bLk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ljz06a4sDk3FSRC3MovtOyWiqWiDr4pvU8sN1k2hBAmyT4JlYfMa1vMuu8vN+J28T
-	 6Ts4vHX9GQmy2jySeLRzgFDiXs+4je76yxj9Shv59FYEjCKJ9Jm8vMC7ZuHZ/g/uEZ
-	 F0/V+Ouddg9QBYEQ1KG1otRMhEZxZxYW0tXq5+AU=
+	b=AwuJu7zE0aCwJ20bv/Ew6xR5kl0dWa4NoMw8hxLCOX35KyoKFOwOmNCGsOrX53UW5
+	 zkFE7+LlddctAp8UfOSZioB47nKel22PmuP7tqH7V7zq0OaK8kTUMb+46kmNXgA4se
+	 j6R/kCvr9SiLddutxUIxpAbw2onu1UKhhiVk4Rsc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jingxuan Xie <jingxuanxie@deeproute.ai>,
-	Willem de Bruijn <willemb@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Paul Moore <paul@paul-moore.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 215/703] af_packet: avoid waiting for TPACKET_V3 copies at retirement
-Date: Fri,  4 Dec 2026 19:01:54 +0900
-Message-ID: <20261204100633.558489458@linuxfoundation.org>
+Subject: [PATCH 6.18 216/703] ipv6, calipso: fix data-race in calipso_cache_add() bucketsize check
+Date: Fri,  4 Dec 2026 19:01:55 +0900
+Message-ID: <20261204100633.582630365@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,157 +69,121 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jingxuan Xie <jingxuanxie@deeproute.ai>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit d7f2d9b6c7d0ff0af7d19d889810d35dfe07da90 ]
+[ Upstream commit 18a7abf1a0b168ea6a50f08562de2f286d6f5a86 ]
 
-TPACKET_V3 retires a full or expired block while holding
-sk_receive_queue.lock. prb_retire_current_block() takes
-blk_fill_in_prog_lock for write to wait for in-flight skb_copy_bits()
-before publishing the block.
+Issue found by sashiko when reviewing my data-races patch [1]. This is
+not a plain READ_ONCE() annotation like the rest of that series but a
+real fix, so it is sent separately.
 
-On PREEMPT_RT a read lock can be held by a task that has been
-preempted or is running on another CPU. The packet path or the
-retirement timer then blocks on the write lock while holding
-sk_receive_queue.lock, and the receive path resumes only after the
-copy completes. This was observed as a receive stall of hundreds of
-milliseconds in a PREEMPT_RT deployment; manual inspection found the
-same unconditional write_lock() in both the full-block and the timer
-retirement paths.
+calipso_cache_add() reads calipso_cache_bucketsize twice: the "<= 0"
+guard on entry, then the "size < bucketsize" test after taking the
+bucket lock. A writer can flip it to 0 in between:
 
-Try to take the write lock without blocking on PREEMPT_RT. If a copy
-is still in progress, leave the current block and its metadata
-untouched:
+  CPU0                                    CPU1
+  calipso_cache_add()
+    calipso_cache_bucketsize == 10 (> 0)
+                                          proc_dointvec()
+                                            calipso_cache_bucketsize = 0
+    spin_lock_bh(&bucket.lock)
+    size(0) < calipso_cache_bucketsize(0) -> false
+    -> else branch, but the bucket is empty
 
-- the retirement timer re-arms itself and retries after the configured
-  interval;
+On an empty bucket the else branch takes list.prev (the list head
+itself), list_del()s it and then list_add()s through the now poisoned
+head:
 
-- packet allocation returns NULL, so tpacket_rcv() drops this capture
-  record and accounts it in tp_drops, while the original packet remains
-  in the network stack;
+ Oops: general protection fault, probably for non-canonical address
+ 0xdead000000000108
+ RIP: 0010:calipso_cache_add+0x2f0/0x380
+ Call Trace:
+  <IRQ>
+  calipso_cache_add+0x4c/0x70
+  netlbl_cache_add+0x4a/0xa0
+  selinux_netlbl_skbuff_getsid+0x1ac/0x280
+  selinux_skb_peerlbl_sid+0x7d/0x100
+  selinux_socket_sock_rcv_skb+0x2d3/0x460
+  security_sock_rcv_skb+0x86/0x150
+  sk_filter_trim_cap+0x56/0x730
+  sock_queue_rcv_skb_reason+0x1e/0x80
+  rawv6_rcv+0x679/0xb20
+  raw6_local_deliver+0x1f0/0x5b0
+  ip6_protocol_deliver_rcu+0x215/0x9a0
+  ip6_input_finish+0xb0/0x1b0
+  ip6_input+0xa8/0x250
+  ipv6_rcv+0x14b/0x1c0
+  __netif_receive_skb_one_core+0x8f/0xe0
+  __netif_receive_skb+0x23/0xb0
+  process_backlog+0x27a/0x950
+  __napi_poll.constprop.0+0x61/0x2c0
+  net_rx_action+0x372/0x800
+  handle_softirqs+0x109/0x570
+  __do_softirq+0x10/0x18
+  do_softirq.part.0+0x47/0xd0
+  </IRQ>
+  <TASK>
+  __local_bh_enable_ip+0xf0/0x120
+  __dev_queue_xmit+0x578/0x23f0
+  neigh_resolve_output+0x278/0x3c0
+  ip6_finish_output2+0x4b1/0xcb0
+  ip6_finish_output+0x2b6/0x6b0
+  ip6_output+0x122/0x400
+  ip6_local_out+0x61/0xb0
+  ip6_send_skb+0xa0/0x260
+  ip6_push_pending_frames+0x2b/0x40
+  rawv6_sendmsg+0x1b7a/0x2750
+  inet_sendmsg+0xa1/0xb0
+  __sys_sendto+0x2fe/0x350
+  __x64_sys_sendto+0x7f/0xb0
+  do_syscall_64+0xe1/0x450
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-- a later packet can retire the block once the copier has finished.
+Snapshot the sysctl into a local once and use it for both tests, like
+cipso_v4_cache_add() has since commit dd44f04b9214 ("cipso: Fix
+data-races around sysctl.").
 
-Do not dispatch the next block while the current block is still open.
-The existing lock order and completion ordering are preserved, and no
-new state or worker is introduced. The trade-off is a higher capture
-drop rate while a copy is in progress; original traffic is unaffected.
+[1] https://lore.kernel.org/netdev/179428999963.994134.16904544500890053668@kernel.org/
 
-Non-PREEMPT_RT kernels keep the unconditional write_lock(): there
-read_lock() disables preemption, so the writer only waits for the copy
-to finish, not for a scheduled-out task to run again.
-
-The stall was reproduced on QEMU arm64 SMP PREEMPT_RT by delaying a
-copier after frame reservation: without this change the next sender
-blocks until the copier is released, with this change only that
-capture record is dropped.
-
-Fixes: 632ca50f2cbd ("af_packet: TPACKET_V3: replace busy-wait loop")
-Signed-off-by: Jingxuan Xie <jingxuanxie@deeproute.ai>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261118135443.24767-1-jingxuanxie@deeproute.ai
+Fixes: 4fee5242bf41 ("calipso: Add a label cache.")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Acked-by: Paul Moore <paul@paul-moore.com>
+Link: https://patch.msgid.link/20261115144508.71543-1-jiayuan.chen@linux.dev
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/packet/af_packet.c | 40 ++++++++++++++++++++++++++++++----------
- 1 file changed, 30 insertions(+), 10 deletions(-)
+ net/ipv6/calipso.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 7b8ba1690d543..e48a435e87408 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -199,7 +199,7 @@ static void packet_increment_head(struct packet_ring_buffer *buff);
- static int prb_curr_blk_in_use(struct tpacket_block_desc *);
- static void *prb_dispatch_next_block(struct tpacket_kbdq_core *,
- 			struct packet_sock *);
--static void prb_retire_current_block(struct tpacket_kbdq_core *,
-+static bool prb_retire_current_block(struct tpacket_kbdq_core *,
- 		struct packet_sock *, unsigned int status);
- static int prb_queue_frozen(struct tpacket_kbdq_core *);
- static void prb_open_block(struct tpacket_kbdq_core *,
-@@ -667,6 +667,24 @@ static void init_prb_bdqc(struct packet_sock *po,
- 	prb_open_block(p1, pbd);
- }
- 
-+/*
-+ * Wait for an in-flight skb_copy_bits() before retiring the current block.
-+ * On PREEMPT_RT the read lock can be held by a task that has been preempted
-+ * or is running on another CPU, so do not block while holding
-+ * sk_receive_queue.lock; return false and let the caller retry.
-+ */
-+static bool prb_wait_for_copy_bits(struct tpacket_kbdq_core *pkc)
-+{
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
-+		if (!write_trylock(&pkc->blk_fill_in_prog_lock))
-+			return false;
-+	} else {
-+		write_lock(&pkc->blk_fill_in_prog_lock);
-+	}
-+	write_unlock(&pkc->blk_fill_in_prog_lock);
-+	return true;
-+}
-+
- /*
-  * With a 1MB block-size, on a 1Gbps line, it will take
-  * i) ~8 ms to fill a block + ii) memcpy etc.
-@@ -701,9 +719,9 @@ static enum hrtimer_restart prb_retire_rx_blk_timer_expired(struct hrtimer *t)
- 	 *
- 	 */
- 	if (BLOCK_NUM_PKTS(pbd)) {
--		/* Waiting for skb_copy_bits to finish... */
--		write_lock(&pkc->blk_fill_in_prog_lock);
--		write_unlock(&pkc->blk_fill_in_prog_lock);
-+		/* Retry later if a packet copy is still in progress. */
-+		if (!prb_wait_for_copy_bits(pkc))
-+			goto refresh_timer;
- 	}
- 
- 	if (!frozen) {
-@@ -728,6 +746,7 @@ static enum hrtimer_restart prb_retire_rx_blk_timer_expired(struct hrtimer *t)
- 		}
- 	}
- 
-+refresh_timer:
- 	hrtimer_forward_now(&pkc->retire_blk_timer, pkc->interval_ktime);
- 	spin_unlock(&po->sk.sk_receive_queue.lock);
- 	return HRTIMER_RESTART;
-@@ -936,7 +955,7 @@ static void *prb_dispatch_next_block(struct tpacket_kbdq_core *pkc,
- 	return (void *)pkc->nxt_offset;
- }
- 
--static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
-+static bool prb_retire_current_block(struct tpacket_kbdq_core *pkc,
- 		struct packet_sock *po, unsigned int status)
+diff --git a/net/ipv6/calipso.c b/net/ipv6/calipso.c
+index ae0cf6520f21c..adaf2c2a25bfb 100644
+--- a/net/ipv6/calipso.c
++++ b/net/ipv6/calipso.c
+@@ -264,13 +264,14 @@ static int calipso_cache_check(const unsigned char *key,
+ static int calipso_cache_add(const unsigned char *calipso_ptr,
+ 			     const struct netlbl_lsm_secattr *secattr)
  {
- 	struct tpacket_block_desc *pbd = GET_CURR_PBLOCK_DESC_FROM_CORE(pkc);
-@@ -953,13 +972,13 @@ static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
- 		 * the timer-handler already handled this case.
- 		 */
- 		if (!(status & TP_STATUS_BLK_TMO)) {
--			/* Waiting for skb_copy_bits to finish... */
--			write_lock(&pkc->blk_fill_in_prog_lock);
--			write_unlock(&pkc->blk_fill_in_prog_lock);
-+			/* Do not wait for copies while holding the queue lock. */
-+			if (!prb_wait_for_copy_bits(pkc))
-+				return false;
- 		}
- 		prb_close_block(pkc, pbd, po, status);
--		return;
- 	}
-+	return true;
- }
++	int bkt_size = READ_ONCE(calipso_cache_bucketsize);
+ 	int ret_val = -EPERM;
+ 	u32 bkt;
+ 	struct calipso_map_cache_entry *entry = NULL;
+ 	struct calipso_map_cache_entry *old_entry = NULL;
+ 	u32 calipso_ptr_len;
  
- static int prb_curr_blk_in_use(struct tpacket_block_desc *pbd)
-@@ -1087,7 +1106,8 @@ static void *__packet_lookup_frame_in_block(struct packet_sock *po,
- 	}
+-	if (!calipso_cache_enabled || calipso_cache_bucketsize <= 0)
++	if (!calipso_cache_enabled || bkt_size <= 0)
+ 		return 0;
  
- 	/* Ok, close the current block */
--	prb_retire_current_block(pkc, po, 0);
-+	if (!prb_retire_current_block(pkc, po, 0))
-+		return NULL;
+ 	calipso_ptr_len = calipso_ptr[1];
+@@ -290,7 +291,7 @@ static int calipso_cache_add(const unsigned char *calipso_ptr,
  
- 	/* Now, try to dispatch the next block */
- 	curr = (char *)prb_dispatch_next_block(pkc, po);
+ 	bkt = entry->hash & (CALIPSO_CACHE_BUCKETS - 1);
+ 	spin_lock_bh(&calipso_cache[bkt].lock);
+-	if (calipso_cache[bkt].size < calipso_cache_bucketsize) {
++	if (calipso_cache[bkt].size < bkt_size) {
+ 		list_add(&entry->list, &calipso_cache[bkt].list);
+ 		calipso_cache[bkt].size += 1;
+ 	} else {
 -- 
 2.53.0
 
