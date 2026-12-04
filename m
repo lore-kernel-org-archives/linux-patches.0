@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382152;
-	b=tszIuUQnEs5chQwIfCEpgOsKf+5tPKaAThzh+GfZk0PPAU8ovcc81dUMoB0awR8eWgu7
-	 O8aTVY9R6X9l+a/XdQxwWEnqglyj3spgIRRSwFIDzBXRBIGgj8LB+lDE9LClavQ6PnmfW
-	 +lRTb2kIoDLdc1YaaTyt+lq9F1Klxiv50rjxfdSI6QOwF7+mYetqkJgwj0xyOEaHeysWD
-	 0pJNxwJTCZWIltDjzaDTGqHBmGopxaiXgfjBQr7ZuAW52votHXdUu+SE4SxEpO7/RbKLa
-	 EzAVU8oOByLPPMsGLm+VHBJH1eagyLCKJ2mPomFBDHPoHduRy4cEYikbsoD1AtJjA5A==
+	t=1796382154;
+	b=4AJcxty/G+mtXDy9Zt8HR1DFURKO446nlbbKda9Zl1AMoQRGSvSYmtSyZ3kakrNrhTZ5
+	 pcQmgjUakzmEHS4+juhnptl8u3PH+Mc+ZDLLSgh0S9C2nvGh2rNVYCNwNqlUNFeCw11+9
+	 QgDCIRyd8grAKtn0VrBQ8toimrIYJS0o1L3y/iTFaI6ZgyMcT9HR5li6ztYdkVJx5ZoGp
+	 sR0COkfOoF+z8fP0j7yqfl2QLu1Hck1us9MPGmI5urDpbQTD1ZVKCSZQt7tlwLTtByxio
+	 /w4Hbo0kxcJu3AxPT4duAE59qzgDPdaRMbpmIXGZGUEsJcIFHAFT7h6xsMKPSNE+8YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382154;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QEMS40FpWOe4j3gwXMoMsXAjm3p9GYfvc1WaLTJ1IS8=;
-	b=emgD3gkMJTvZEcTmt6iTw9BQTH2neNKN17NZO5AeVktNcVEN1hsZt7/euVqgqFnalsJG
-	 cvj4+4VyCpROs+G38KFyKy57u3MZEx/NOuLf/mMq5grd3zcnIwRZ9Z1L1T78f5p4KlhB9
-	 XnyTZxhGdJkOrA/3ROuQ5/UZQBYv1jQw6hYUHNBHPzTkxe0hG07cH/+/EWEBJWHghCICX
-	 lZOLYLbRbhaIhvZuUJ9TNlkZ3cB94OmdmVUPEElspOLoQJ5Ksn+F+VeZJK3GsPqpPrVz4
-	 LVKSZF6SNWM033enNhE3WZ6zqRYAnsrthG01VM394QyTqCjN3R96CTP5IXm++0sfJSQ==
+	bh=UvEobPNcDQpvDYwtgiZGBJEKimEU3P+y2o/URmLSUaM=;
+	b=ihPy0OLgaDuRnnu/JY+UzsrOfReeCkalGM4hRA2h59pj7epv4MHxnR0Jpw5ltjYgzrE9
+	 F3wsXgfmfCdNtq2mrP+FWf1ymRIMjV/krh7NqaBU2VyRKB0/Q6RAmNwQ91d+U1q6VeO6A
+	 vWFZanXt1/s41LRFZ4IlMyIx1lzrQsfTYpDefJNL2A/9v9buEn2jpuHGth2i6j9nNVsMk
+	 zuz52XeWnlx+D46+6BlyjxnV8AtI8YgepyKwEPD6W7Lk6ZUxCD7VHVGa/W0aDfBw0kUaC
+	 GzycA37A3RFy25nqTNYRhqaJq3rRf4SeglGGe5BDwvSR04XSMRvdhOA8Q1Gu/YHLkiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="pVi/FgYK";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ri5UpcZ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB25606A32F;
-	Fri,  4 Dec 2026 11:02:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7998E606A32F;
+	Fri,  4 Dec 2026 11:02:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pVi/FgYK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A843A1F00931;
-	Fri,  4 Dec 2026 11:02:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ri5UpcZ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95201F000CE;
+	Fri,  4 Dec 2026 11:02:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382152;
-	bh=QEMS40FpWOe4j3gwXMoMsXAjm3p9GYfvc1WaLTJ1IS8=;
+	s=korg; t=1796382154;
+	bh=UvEobPNcDQpvDYwtgiZGBJEKimEU3P+y2o/URmLSUaM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pVi/FgYKlIuq8Uqu0jeQIOUqy//LYAkqBNL9tTcPqMB042FWERQEFPNfxzPRXO8Dp
-	 qP809i24gIlksF+YVOOJ//57DYcuFSTbgSEyj1jQ6FeIgBd3wdJTYNyxVJeZ0XqS2Z
-	 Kox+Ax6CuFSogb09xz3+4SwAEts/nXBLhgjitfNI=
+	b=Ri5UpcZ8SHNx7O1p0jHjOzQZUkip1HmEaIbw0FjJtk1F3EUHBgblpEXx+yKDK4oJV
+	 6jRa2giZwKYS9Bbz9t0Rs4AaEcO+T7bFbIGTKQ+jPMG83dyDJtpPQ+94Z339vp6vg9
+	 QNjy7D5KmNxbPgeag+AbuT1j2OH5ViIBRJRAkQnU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Marco Giunta <marco_giunta@outlook.it>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 332/703] gpio: mvebu: validate ngpios before use
-Date: Fri,  4 Dec 2026 19:03:51 +0900
-Message-ID: <20261204100636.618661618@linuxfoundation.org>
+Subject: [PATCH 6.18 333/703] ASoC: aw88399: fix register used to disable I2S TX
+Date: Fri,  4 Dec 2026 19:03:52 +0900
+Message-ID: <20261204100636.644914287@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,40 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Marco Giunta <marco_giunta@outlook.it>
 
-[ Upstream commit 62a41997c1553b723a7a333c0246d0646ebd2c95 ]
+[ Upstream commit 1e5a677a5c53b96abf8004cc4d7ba0387f4e8505 ]
 
-If ngpios is read as 0 from device tree, it is passed via
-irq_alloc_domain_generic_chips() as irqs_per_chip, which leads to a
-division by zero in DIV_ROUND_UP(d->revmap_size, irqs_per_chip).
-Reject ngpios == 0 early.
+aw_dev_i2s_tx_enable() uses I2SCTRL3 when enabling the I2S transmitter
+but I2SCFG1 when disabling it. Per the datasheet, the I2STXEN bit lives
+in I2SCTRL3.
 
-Also reject higher than 32, which is the limit.
+As a result, the I2S transmitter is never disabled when the device is
+stopped.
 
-Fixes: fefe7b0923459 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261126002650.603321-1-rosenp@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Use I2SCTRL3 in both cases, as the vendor Android driver (aw883xx) and
+aw88166 (which is also derived from aw883xx) do.
+
+Fixes: 8ade6cc7e261 ("ASoC: codecs: Add aw88399 amplifier driver")
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/SN6PR19MB23038B66A212CA32A4B6B3CCFC472@SN6PR19MB2303.namprd19.prod.outlook.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/soc/codecs/aw88399-lib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 7ad2b1fe95d5e..689eb0f7d397a 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -1186,6 +1186,9 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
- 		return -ENODEV;
- 	}
+diff --git a/sound/soc/codecs/aw88399-lib.c b/sound/soc/codecs/aw88399-lib.c
+index 7d4d701083376..fd384330e1d0d 100644
+--- a/sound/soc/codecs/aw88399-lib.c
++++ b/sound/soc/codecs/aw88399-lib.c
+@@ -561,7 +561,7 @@ static void aw_dev_i2s_tx_enable(struct aw_device *aw_dev, bool flag)
+ 		ret = regmap_update_bits(aw_dev->regmap, AW88399_I2SCTRL3_REG,
+ 			~AW88399_I2STXEN_MASK, AW88399_I2STXEN_ENABLE_VALUE);
+ 	else
+-		ret = regmap_update_bits(aw_dev->regmap, AW88399_I2SCFG1_REG,
++		ret = regmap_update_bits(aw_dev->regmap, AW88399_I2SCTRL3_REG,
+ 			~AW88399_I2STXEN_MASK, AW88399_I2STXEN_DISABLE_VALUE);
  
-+	if (ngpios == 0 || ngpios > MVEBU_MAX_GPIO_PER_BANK)
-+		return dev_err_probe(&pdev->dev, -EINVAL, "ngpios must be between 1 and 32\n");
-+
- 	id = of_alias_get_id(pdev->dev.of_node, "gpio");
- 	if (id < 0) {
- 		dev_err(&pdev->dev, "Couldn't get OF id\n");
+ 	if (ret)
 -- 
 2.53.0
 
