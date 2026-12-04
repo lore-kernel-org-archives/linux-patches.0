@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381351;
-	b=MSPd5RfLiJCfT6s5SmfAnq4RhU/doN5mqjhovbvM+NXnT1sXSNuEfYsPypj6CluLfCcj
-	 0tXMcHJsbL9OtXRrwU6d/Tqww6YPkaIIAsciYplOaFUnjwf6sHAWkKzQLMg45Ta4RNu46
-	 5xiGr5GI183KwJ+bJsvu8ryQofUHUU8/cRPpI6BkAoeYuqQezvRw+015+lMr5c9FOsx1b
-	 GQZiADisStHZgOob8+kR24NpgzeO7CN4cyTyoPmPJ9IgSaUGcwq0Ye2Fylw5LYnijrnQZ
-	 sI5CTJFPPOt8aD6/mkgtwy48GZXmG4xNjIvDq4mmV9v4WI28T4zKZgjAjNj0Xd8m1RQ==
+	t=1796381354;
+	b=3kSxM9xfIGw26FsH5u088XISU9dHou8gCqMC5oElRQcaRGgia/U9N4wmNDtwf4R3fbFa
+	 ylCtALyvpe1rV/cIzlqHQozDNdmYML2kvWoduI1TCc0hYeC2lqooHBKDVZsmP00R3zu3G
+	 6kLaPOLERALZkMQTSL1nck01XBAyv03soFU52TE2aQ+Zn9W4G/VFgUDJNMkEl0arVW0fu
+	 Inh6GkBqHJdwmZcPsfWZxjeh5lcH/HsQaLs2HpNxMaKTodiTem/rYm0mgARhz4greIywp
+	 gG6ya8aUOjUVlds9WX5gex8Hf5L2kdL24Fez4grGvkCeB2+f85U8pNyW3dd0Vbslpkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381354;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OEWVBpzWqVZQEj0orAJ4ZvGaD1EFHMEfgYoRgKPmAW0=;
-	b=u4p7C88oU5w5TsqzGiHsiGkRQcSvPNmchk8fDTSaySaugBBxrGQy3VaDN+CYZ76SR1dk
-	 naOAz083ZeVkOfow5sQkltSLS4r6wgV4DGiPcjPmiOTr6mKNE2f+WRgBBlunMtIYk7OBs
-	 MuPSbCh456vLLix/8BuqRk37OubVdRSqq4HCBgleiJXuWfhNWNWjUSjgbIEt/xgUnnVWE
-	 KzRd4uyHcfpxNWfgvrVFNZ6gD+VJHxBTLLqsDD9/hT2CKESei7T1bGB0DcdkyDqA87Q3z
-	 0xrmA/KxsAq7D6lxsE/wjNs/ey2D7EQg5AkW5UEoURlpfSgw30YS19KlkB3kTsk7dqQ==
+	bh=EV+FU1sYNjsqvV85ppwb8JDg9k4tQvManA0KfJAloEM=;
+	b=wB2BQMEYEyjQPYp+IRgWiK77EsBMF+/ZqwHmfE7exGARIThCgyZPX0m38XsBnZOkZiDi
+	 p3kfPOwEiLK9DMHl8vepFihwbiodml/joHmqBmYcmvok5chdx7qnmAevfb/TXKPTILgxJ
+	 GJDS4UQBT+H7hPb3YeOoRzxpdMEsjm3jVqkbhK4Ahi4nXasuaV1nlk/hFXEt2OP+gyZKK
+	 dUN9PdvJ2EXfDBnMvd/x5uvK+ibmkUcc103vJPjBdDIZIyJT1HOFcqBTuCTUfpoP/melc
+	 BQ/7y3CevoOTEvBoRqL/i0SRPJe+VMuYfuwoqUJQwhYa5YyYnZq/8fZzlDIlbk33DwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IqEpHG1V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2g8cb8MJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEFBA606A322;
-	Fri,  4 Dec 2026 10:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06912606A322;
+	Fri,  4 Dec 2026 10:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IqEpHG1V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 300AD1F000C2;
-	Fri,  4 Dec 2026 10:49:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2g8cb8MJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7447A1F000C2;
+	Fri,  4 Dec 2026 10:49:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381351;
-	bh=OEWVBpzWqVZQEj0orAJ4ZvGaD1EFHMEfgYoRgKPmAW0=;
+	s=korg; t=1796381353;
+	bh=EV+FU1sYNjsqvV85ppwb8JDg9k4tQvManA0KfJAloEM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IqEpHG1V5I0PwSP9Q+u19m/peJrYXH1m1wnFsByQcn5527qvogJAo0h8cLI0g91rX
-	 /0J0lS7wZ27y2TuNW5ds4NwI5xQm5TE3E40gTV00mlnN44DFY6UMq1N/TTp6DZRsAZ
-	 +YbudEqeABQOWqTXewFugwB6KcmQZOVgM+w18GdY=
+	b=2g8cb8MJKEMPU9eVk7hIrdyjmQv7ehAE2fU6Mg4Zq5GV5aGwhcXrYbizzJ6xFQCEt
+	 dw4ixU2/Tq7HMJEyfFjkxG8TIgypFs9/dSi+EvxqlYVjzcVwdKapOkL5ZmH4IcnwhP
+	 bJgiDmFC7ocqXNkpbNhkC0VyWJIgaIirvNRgrhis=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	koraynilay <koray.fra@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 7.3 667/742] smb: client: fix times assignments in cifs_posix_to_fattr()
-Date: Fri,  4 Dec 2026 19:08:51 +0900
-Message-ID: <20261204100652.788287223@linuxfoundation.org>
+	Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 7.3 668/742] tracing/osnoise: Dont start a kthread in timerlat user-space mode
+Date: Fri,  4 Dec 2026 19:08:52 +0900
+Message-ID: <20261204100652.813389827@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,110 +67,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: koraynilay <koray.fra@gmail.com>
+From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
 
-commit 8b456f136a76a29fee8d36934740cb7f7fb5c837 upstream.
+commit 5f855410554564ca05903979e6dab96e754d8773 upstream.
 
-Currently cifs_posix_to_fattr() wrongly sets SMB's CreationTime to
-fattr->cf_ctime.
+In timerlat user-space mode (NO_OSNOISE_WORKLOAD) the workload is a user
+task reading timerlat_fd, so there is no per-CPU kernel thread to run.
+start_kthread() only checks for that in the osnoise branch:
 
-Fix this by setting fattr->cf_createtime to SMB's CreationTime and
-fattr->cf_ctime to SMB's ChangeTime, matching the behaviour of
-__dir_info_to_fattr().
+	if (timerlat_enabled()) {
+		snprintf(comm, 24, "timerlat/%d", cpu);
+		main = timerlat_main;
+	} else {
+		/* if no workload, just return */
+		if (!test_bit(OSN_WORKLOAD, &osnoise_options)) {
+			...
+			return 0;
+		}
+		...
+	}
 
-This patch also fixes a few related issues reported by sashiko on
-another patch (see Sashiko Link tag).
+start_per_cpu_kthreads() guards against this mode itself, but
+osnoise_hotplug_workfn() calls start_kthread() directly. Bringing a CPU
+online in user-space mode therefore starts a timerlat/N thread and sets
+its bit in kthread_cpumask while OSN_WORKLOAD is clear.
 
-Reproducers for these bugs, with /tmp as the local filesystem folder
-exported as [test] in ksmbd.conf and /mnt as the smb folder mounted with
-mount -t cifs:
+stop_kthread() uses that bit to decide what the recorded task is:
 
-  mount -t cifs //127.0.0.1/test /mnt -o username=ciao,password=c,posix
+	if (cpumask_test_and_clear_cpu(cpu, &kthread_cpumask) &&
+	    !WARN_ON(!test_bit(OSN_WORKLOAD, &osnoise_options))) {
+		kthread_stop(kthread);
+	} else if (!WARN_ON(test_bit(OSN_WORKLOAD, &osnoise_options))) {
+		kill_pid(kthread->thread_pid, SIGKILL, 1);
+		put_task_struct(kthread);
+	}
 
-Issue 1: ctime clobbered by CreationTime during readdir
+The bit is set but OSN_WORKLOAD is not, so the first WARN_ON() fires and
+the && short-circuits into the user-task branch. A running kernel thread
+is SIGKILLed and its task_struct is put without ever being stopped, so it
+keeps executing until it is freed underneath itself.
 
-  mkdir -p /mnt/dir
-  touch /mnt/dir/file
-  sleep 4
-  chmod 644 /mnt/dir/file
-  stat -c "ctime and btime before readdir: %Z %W" /mnt/dir/file
-  ls -lc /mnt/dir > /dev/null
-  stat -c "ctime and btime after readdir:  %Z %W" /mnt/dir/file
-  stat -c "ctime and btime on disk:        %Z %W" /tmp/dir/file
+Any write to osnoise/options reaches this: osnoise_options_write() stops
+the per-CPU threads before applying the new value, so stop_kthread()
+still sees OSN_WORKLOAD clear. Re-writing the value that is already set
+triggers it just as well as changing it.
 
-output before the fix, notice how ctime is the same as btime after the
-readdir, while it's 4 seconds ahead (because of the sleep 4) before the
-readdir (on disk timestamps are not touched):
+  echo NO_OSNOISE_WORKLOAD > osnoise/options
+  echo timerlat > current_tracer
+  echo 0 > /sys/devices/system/cpu/cpu1/online
+  echo 1 > /sys/devices/system/cpu/cpu1/online
+  echo NO_OSNOISE_WORKLOAD > osnoise/options
 
-  ctime and btime before readdir: 1794842068 1794842064
-  ctime and btime after readdir:  1794842064 1794842064
+The offline/online pair is required, otherwise no kthread is recorded and
+no bit is set. Running this on 7.3-rc7 with KASAN gives a WARNING in
+stop_kthread() followed by a slab-use-after-free in update_se(); leaving
+out the hotplug step produces neither.
 
-  ctime and btime on disk:        1794842068 1794842064
+Keep the check in start_kthread(), where the related hotplug bug was
+fixed in 0bb0a5c12ecf, instead of adding another copy to the callback.
 
-output after the fix:
-
-  ctime and btime before readdir: 1794842908 1794842904
-  ctime and btime after readdir:  1794842908 1794842904
-
-  ctime and btime on disk:        1794842908 1794842904
-
-Issue 2: btime and ptime wiped out by readdir
-
-[ no reproducer as it only happens after the linked patch series is
-  applied, since it needs cifs_i->createtime = fattr->cf_createtime in
-  cifs_fattr_to_inode() ]
-
-Issue 3: in-memory inode aliasing (flock bypass on hardlink via readdir)
-
-  mkdir -p /mnt/dir1 /mnt/dir2
-  echo "test" > /mnt/dir1/h1
-  ln /mnt/dir1/h1 /mnt/dir2/h2
-  exec 3< /mnt/dir1/h1
-  flock -x -n 3 # get exclusive lock
-  ls /mnt/dir2 > /dev/null
-  exec 4< /mnt/dir2/h2
-  flock -x -n 4
-  if [ $? -eq 0 ];then
-  	echo "acquired: duplicate in-memory inode"
-  else
-  	echo "blocked: same inode"
-  fi
-
-output before the fix:
-
-  acquired: duplicate in-memory inode
-
-output after the fix:
-
-  blocked: same inode
-
-Fixes: 3d519bd1269f ("cifs: plumb smb2 POSIX dir enumeration")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261115180343.576773-1-koray.fra%40gmail.com?part=10
-Link: https://lore.kernel.org/all/20261115180343.576773-11-koray.fra@gmail.com/
-Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.7
-Signed-off-by: koraynilay <koray.fra@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Fixes: e88ed227f639 ("tracing/timerlat: Add user-space interface")
+Link: https://patch.msgid.link/20261014081034.12702-1-chaosheng.qu.linux@gmail.com
+Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/readdir.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ kernel/trace/trace_osnoise.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/fs/smb/client/readdir.c
-+++ b/fs/smb/client/readdir.c
-@@ -253,9 +253,10 @@ cifs_posix_to_fattr(struct cifs_fattr *f
- 	fattr->cf_bytes = le64_to_cpu(info->AllocationSize);
- 	fattr->cf_eof = le64_to_cpu(info->EndOfFile);
+--- a/kernel/trace/trace_osnoise.c
++++ b/kernel/trace/trace_osnoise.c
+@@ -2038,6 +2038,14 @@ static int start_kthread(unsigned int cp
+ 		return 0;
  
-+	fattr->cf_createtime = le64_to_cpu(info->CreationTime);
- 	fattr->cf_atime = cifs_NTtimeToUnix(info->LastAccessTime);
- 	fattr->cf_mtime = cifs_NTtimeToUnix(info->LastWriteTime);
--	fattr->cf_ctime = cifs_NTtimeToUnix(info->CreationTime);
-+	fattr->cf_ctime = cifs_NTtimeToUnix(info->ChangeTime);
- 
- 	fattr->cf_nlink = le32_to_cpu(info->HardLinks);
- 	fattr->cf_cifsattrs = le32_to_cpu(info->DosAttributes);
+ 	if (timerlat_enabled()) {
++		/*
++		 * In timerlat user-space mode the workload is the user task
++		 * reading timerlat_fd, so there is no kernel thread to start.
++		 * One started here would set its kthread_cpumask bit, which
++		 * stop_kthread() reads as "osnoise workload kthread".
++		 */
++		if (!test_bit(OSN_WORKLOAD, &osnoise_options))
++			return 0;
+ 		snprintf(comm, 24, "timerlat/%d", cpu);
+ 		main = timerlat_main;
+ 	} else {
 
 
