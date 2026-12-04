@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381982;
-	b=0DkwqdoNEysq3Ij82evkSEjxjowcZn0Cf6SCzzb4bf/B8MEM/miiMdogDxv+PNGT3EZm
-	 D3NemDu7lXiNGeuJKtRNMDECVxY4j3U9NBvBJK+j5Xws/7NJ0MS1TWYNFjlXfCVUPKiZj
-	 CzXqD/9AHAO2oda7MtQmu4FQYb9tscnF/ae1z6hbSaYW/ghTntpZR1frtrD/hqwdu+6HC
-	 pbu1lIx87nkoeV407AZZng3dJfeS316IfFaP6s/g1/mb7/E3E5rDUM7eNgNOBexBBzARa
-	 FX7GoRVlYBwY+uBzMKUOOC7NolxbQMd+i7kB7xXzgDk3G7LNOdrRMfJAiOY1V1+ZLVg==
+	t=1796381984;
+	b=S+o2eFCVFy/lomhzA7MWryMOni2zv9kUsUajk3SwaLMEjBmWyufsl4k+oUVx4FYlrYaB
+	 Z0P9n4epx2CqDAPnKrkTAuXqGQEcnIvKHiyWghTjJ0IKayRIcJwRVn912tYFJzaBTHP3O
+	 2GNxWTS1CMoppUiRkuc/CeUxBmaZOl5btmWQF4LQv/Zca4fx2sAZjb7ioIR/5UwoWkk60
+	 yUn6wa9FJzWLOGN/XdXW06dMDC/OTI0hbMuOeAG3TFWpbXyQ8bLDLTr4szeB8+j0MLKZu
+	 sk8f3wy7Ly9V0EsEt8OjrZAvKRTw8aiVjNRvKQdco0hl4zLxqcWCpODp0UHtGV/9c8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PcFubkHO0m/gFWiW8wdxR/vjk1Iaeq4ti1Nag3OHRfE=;
-	b=rkibPJk6M7/JbGdcfgGPWBALr4nZ7Fhl1egnj9HTT4ntGu5UiovfXaf9huS5ce2KLQJz
-	 t+enPgDp+3xZtPFTdfhFm9Bk2sIDkIJobhKQu/wOCGMNF+jciUlWz/FPksDVcJCx1pnw4
-	 9FeChzZd3xFdiBBKeGIm6o6mTOc3xtg3lVImQWVN/s9vfQo5mUNATvGO3HxfhpI12Cauc
-	 8dIKbL4WDoIfk783CcGIrxHSH5dmgC0y6Ljrr8IIX+D97pt875PEi/29DmHvqaCTfPtsH
-	 WOFI+zbLNi8nEAJ9QS1yWg6fyTuBHyhUVoyZ6pz77yd+6Ly0aVtQpBdxD4tFT3rAXQA==
+	bh=dxiZZlr2fftTTbaC0NfuqgntwsNX3hiTaMQq50/H1xc=;
+	b=DRF/IMeJ7Vl4UZXxJLXSP6Ka02361QKTKOQ9veeK1pMgc54zDW2hBBy9gAITa7QiTfka
+	 XhKbR3Y2oN32+/B+gkDsh8/8egPQk7Ei2rqzlGOfwZA6RdUV2kMtDd2RxQpQ2bAVZ8aZb
+	 VGFA98mZJuccLGAet71SoT1mruJbzi4g3ukcF7faJtEfS0DLzXP0z52DiTXT/Lje2OMdb
+	 TL5Cf6UbdYKhUeLw9A74h/APyU9atIk+V2GaXwsM6o3A1GhyMMhh0YnVLrl+qmMhGCGYe
+	 hopCKEFtavcnwaVQHCS2PgpQUSkwyxBCUHUV5AqyVQChcNThMWAI7wrER64XY0jYlVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thNUZ6jB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0kbFStGD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 022A3606A322;
-	Fri,  4 Dec 2026 10:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E802606A322;
+	Fri,  4 Dec 2026 10:59:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thNUZ6jB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700391F000CE;
-	Fri,  4 Dec 2026 10:59:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0kbFStGD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABEB11F000C2;
+	Fri,  4 Dec 2026 10:59:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381981;
-	bh=PcFubkHO0m/gFWiW8wdxR/vjk1Iaeq4ti1Nag3OHRfE=;
+	s=korg; t=1796381984;
+	bh=dxiZZlr2fftTTbaC0NfuqgntwsNX3hiTaMQq50/H1xc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=thNUZ6jBwNzOWbHJ+fqdq/beywpyq/hyvrHtjhM/hccR/UuNS8PM80XSR0slKF784
-	 NtQaWblfLs2pEj1JjK8wdeVQKviB+pXS7UnYGCAhci598psXNJWYeTfGH0YZCHDwNI
-	 sQyIRRDol9MjGjYuIEoz+XDOom1joTAuY80ueMI0=
+	b=0kbFStGD+Zdt5p6mG+DkNXy9Gl4KWQQCsmLEKrupKp2taiAger8h9Vw2DfiVphDJ4
+	 v5eu8aS8G/9DDcaIYfSiM39x4PpNCEaFAChXvsyUc5TP2cPzhzq08p4jVBkuNC6F6O
+	 b/VIXgZXhcMC+KlBsdDFJoXX79WQvvY82E8MXGvI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Michal Grzelak <michal.grzelak@intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 257/703] btrfs: fiemap: deal with inline extent in fiemap_find_last_extent_offset()
-Date: Fri,  4 Dec 2026 19:02:36 +0900
-Message-ID: <20261204100634.631190270@linuxfoundation.org>
+Subject: [PATCH 6.18 231/703] ALSA: hda: intel: Release i915 power also when delayed probe fails
+Date: Fri,  4 Dec 2026 19:02:10 +0900
+Message-ID: <20261204100633.967714223@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,43 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
 
-[ Upstream commit fd573263740371f76cad610cbcc70629b27f6c0c ]
+[ Upstream commit 0a5550dd94e61852941fb37142f4664ecddef312 ]
 
-In the while loop that finds the first file extent item, counting from the
-end of the file, that is not a hole, we are accessing the disk_bytenr
-field of each file extent item, which is wrong in case we have an item
-that represents an inline extent. In that case the inline data starts at
-the disk_bytenr offset and therefore we are reading user data or in case
-the inline data is less than 8 bytes, we are accessing another region of
-the leaf or even beyond the leaf boundaries in case it's the last item.
+Commit fbaccb1b19c7 ("ALSA: hda: intel: Don't free card in the probe
+work") stopped freeing the card from azx_probe_work() when the delayed
+probe fails, and only disconnects it, leaving the free to azx_remove().
+This avoids the double free, but the resources that were released by
+the card free via azx_free() are now kept until the PCI device is
+unbound. In particular the display power reference stay held, blocking
+runtime suspend for i915/xe.
 
-This should be a very rare case, as it implies having an inline extent
-followed by a hole file extent item (the no-holes feature is not used).
+Release the display power in the azx_probe_continue() work in all cases.
+This power reference is only taken for the purpose of the display codec
+probe. If the display codec probe was successful, it will have taken its
+own reference. In case of systems with the HDA controller on GPU side
+(hda->need_i915_power), functionality is same as before - we have to
+keep power.
 
-Fixes: ac3c0d36a2a2 ("btrfs: make fiemap more efficient and accurate reporting extent sharedness")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: fbaccb1b19c7 ("ALSA: hda: intel: Don't free card in the probe work")
+Reported-by: Michal Grzelak <michal.grzelak@intel.com>
+Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17751
+Signed-off-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+Link: https://patch.msgid.link/20261120150937.2187228-1-kai.vehmanen@linux.intel.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/fiemap.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/hda/controllers/intel.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/fiemap.c b/fs/btrfs/fiemap.c
-index 5fb7342a616d1..7bf95a295a00f 100644
---- a/fs/btrfs/fiemap.c
-+++ b/fs/btrfs/fiemap.c
-@@ -621,6 +621,8 @@ static int fiemap_find_last_extent_offset(struct btrfs_inode *inode,
- 		leaf = path->nodes[0];
- 		ei = btrfs_item_ptr(leaf, path->slots[0],
- 				    struct btrfs_file_extent_item);
-+		if (btrfs_file_extent_type(leaf, ei) == BTRFS_FILE_EXTENT_INLINE)
-+			break;
- 		disk_bytenr = btrfs_file_extent_disk_bytenr(leaf, ei);
+diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
+index 6390fc91c0a45..a543580561cf6 100644
+--- a/sound/hda/controllers/intel.c
++++ b/sound/hda/controllers/intel.c
+@@ -2385,6 +2385,9 @@ static int azx_probe_continue(struct azx *chip, bool free_on_error)
  	}
  
+ out_free:
++	if (!hda->need_i915_power)
++		display_power(chip, false);
++
+ 	if (err < 0) {
+ 		if (hda->vga_switcheroo_registered)
+ 			dev_warn(&pci->dev, "GPU sound probed, but not operational: please add a quirk to driver_denylist\n");
+@@ -2395,8 +2398,6 @@ static int azx_probe_continue(struct azx *chip, bool free_on_error)
+ 		return err;
+ 	}
+ 
+-	if (!hda->need_i915_power)
+-		display_power(chip, false);
+ 	complete_all(&hda->probe_wait);
+ 	to_hda_bus(bus)->bus_probing = 0;
+ 	hda->probe_retry = 0;
 -- 
 2.53.0
 
