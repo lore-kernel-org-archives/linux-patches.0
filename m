@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387479;
-	b=nJKOq7Pbn/B0mouQHJO+te2AEjGRJFV7YF99Sh5IvMk7fLVIBMvRWi6/VC7GWEeoD204
-	 AjXj0QqqgXP4AZzXn6I9DtUsMDXHTuk/meDrIU4FoyYy/nxXSFpjOjcBowSM8e5astDrS
-	 rTX83m2Xotz7wUhXFARxPU0RzWWu7xYBYRK5GicImAj5opEbziOeDu9j/cddS3fmR73mN
-	 PNlVCRs121G716saexgrZk5xC3IT70851VWI3+H5aLSGZqCjP+Fm+BRF8VC2LlvNNRVxL
-	 Z0h8J0Y6ANjZf9GLYYExbsGQHfX2606rLIrZaYtKz6z3SgvPeRyC++KXgVKazrjA8iA==
+	t=1796387481;
+	b=dx23edYzFSGtQGYAAtXgF7mR/C8zfkke38KlV6WIX52Bfi8VhJ6PgDH0wObfKEaUy+AL
+	 gaW3zqTCxakhd3jGxo3mj42Ray7RZSnEVnIbdgCIUOrtZ6w3i2RJQtTLYwuK4obxRsjwf
+	 9NUZtRugppmnBCxEY0j22qnDn1DmnbzmN0/Fkxb0I/gc8XHoRKmI8VPQh7KVnSglB7w+k
+	 p53+l1v0Fdo4RZasxk9sjobMOIj6NUzzPrFMVqgtOryoODDUQeNcMk4mBhSLhDBIMlJZy
+	 Hkwgf73zlP3bRemYUJBfvjC9R6msSGEiyUTt4Q/SemWO6hzMjGUzr/OmP+LrFtbrSYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387481;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2GJIMxQ2rwUBxi5X8f1v9qRz9vBwS8OF4+Wz5ElripM=;
-	b=Fk/klMuGhd0OIOnTUKmqHlP9FoOxeTteX7tId3//vl+RlWuiJa+ujHXJ5mrw9Z3nyRNq
-	 ylMutfbe8ay+zKQoKZamZzU3yINAsVpvK8C6vAKUQWtBL0WORJDK5Y7q7kCDd4r1Gqc09
-	 RM/Mv2PCV9Pyr/idUxUhvPQEMtz7FrNi/7Q1DY2Lpbi7wNssRLwsUGzmUwBkU+2xAVZyA
-	 o2nuDEiAkK7MU5pp8JJCOlHc14IHMliGTPeVgWJ5AhJklPeegHPx4ejRLmiUAjpCEwqpF
-	 gpapSHYK6kFiDl4Hn2vz6KJAI8A4Kbh37A9JwH5vTGeke8fRDE2p4dsGWQu09w2KBdw==
+	bh=ZforqdXX+mtATWNnjhd4vQzzhublB9ZFmnPxE8AumeE=;
+	b=CE3hvfv/BwXW1+VlKXI6IdTk6i2rOn+cQAROoC2HB0tAGWw0sob69EqJlDwV62ozz/Hg
+	 DHW7j542w/PdbZZ2egY2HTW3MI8QEZFRLBBEx8J6t7xL0W0skGcAjwo5LF797pgp2D1gR
+	 rzyXPZtgcMjAdFqQXP3IMAYve6MuSLHXHMdMFE9Cwh/QSLKaJC4Wa98zfaNS1RGg4FGQH
+	 mznSl/K5WwIjFVD++ItlqIteGV1zZwQG1m5nwi9B0L+wPlr7hcssfJrWvoIYB9FAH3XHS
+	 iPTsdH72bkAjxBOE3CwI3Rw6j92jwwg75uTAvTNhAjrzoJVAsa3sotsjO7F0US02+tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=spvnqVBA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EFN9Ybqw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E80606A334;
-	Fri,  4 Dec 2026 12:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A96C606A322;
+	Fri,  4 Dec 2026 12:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=spvnqVBA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EBC21F000CE;
-	Fri,  4 Dec 2026 12:31:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EFN9Ybqw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A471F00931;
+	Fri,  4 Dec 2026 12:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387479;
-	bh=2GJIMxQ2rwUBxi5X8f1v9qRz9vBwS8OF4+Wz5ElripM=;
+	s=korg; t=1796387481;
+	bh=ZforqdXX+mtATWNnjhd4vQzzhublB9ZFmnPxE8AumeE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=spvnqVBAko0Syo6yRvqS8IyjQ7f3X2ol9QPzKPCIC5ZKaG0DErK6PTRPEwEsfcJbS
-	 XZhqkTkUjnLLaERBGkFxQHeC+15YFsDSADIiR9KIh3sgBgx9HufZi0CUJ0GhYUP+vk
-	 ktkBKKJ7NToXwyuyuC1RKzwhn2iv/iTMayyl5TZA=
+	b=EFN9YbqwtWEUQdXZ/JcsW17xxB81RkR/F7EAKH2rZyCOvQMezawYQBaga7mQ39/+2
+	 TwmTU+3tO7ke9IAD6AZCwiMMOkGOYAKEBXmpf+0WZndt6/OMdY9Q/QdxO7pdTkmvcF
+	 jjSDI/3ZDOthPigEpbHc09D64oyfRIGwZGW1vjvw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0260/1059] dmaengine: zynqmp_dma: Fix PM rollback on sw_desc_pool alloc failure
-Date: Fri,  4 Dec 2026 18:56:31 +0900
-Message-ID: <20261204100651.006352446@linuxfoundation.org>
+Subject: [PATCH 6.1 0261/1059] dmaengine: zynqmp_dma: Free sw_desc_pool on desc_pool_v alloc failure
+Date: Fri,  4 Dec 2026 18:56:32 +0900
+Message-ID: <20261204100651.031532826@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,54 +71,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Golla Nagendra <nagendra.golla@amd.com>
 
-[ Upstream commit f2f44b952ea6e0c600e92ea21fcaa83cafeedf6e ]
+[ Upstream commit 4ea99b14b3bd955d768666941e2e03ba186b52f5 ]
 
-If sw_desc_pool allocation fails after pm_runtime_resume_and_get()
-succeeds in zynqmp_dma_alloc_chan_resources(), the error path returns
-without dropping the runtime PM reference.
+In zynqmp_dma_alloc_chan_resources(), sw_desc_pool is allocated before
+desc_pool_v. If dma_alloc_coherent() for desc_pool_v fails, the function
+currently exits through the runtime PM rollback path but leaves the
+already allocated sw_desc_pool behind.
 
-Route that failure path through err_pm so the runtime PM reference is
-balanced before returning the error.
+Add a dedicated err_free_sw_desc_pool label for the desc_pool_v failure
+path, free sw_desc_pool there, then fall through to err_pm for
+pm_runtime_put_autosuspend().
 
-Fixes: 8982d48af36d ("dmaengine: zynqmp_dma: Fix PM reference leak in zynqmp_dma_alloc_chan_resourc()")
+This keeps the error unwind symmetric and avoids leaking the software
+descriptor pool on coherent descriptor allocation failure.
+
+Fixes: b0cc417c1637 ("dmaengine: Add Xilinx zynqmp dma engine driver support")
 Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-2-nagendra.golla@amd.com
+Link: https://patch.msgid.link/20260814045616.1661199-3-nagendra.golla@amd.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
-[ sashal: Adapted the hunk context because this tree uses kcalloc() for the sw_desc_pool allocation instead of kzalloc_objs(), leaving that call unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/xilinx/zynqmp_dma.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/dma/xilinx/zynqmp_dma.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index b10f626ca2c99..217f33f12aa82 100644
+index 217f33f12aa82..e5f0eb8489ade 100644
 --- a/drivers/dma/xilinx/zynqmp_dma.c
 +++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -483,8 +483,10 @@ static int zynqmp_dma_alloc_chan_resources(struct dma_chan *dchan)
- 
- 	chan->sw_desc_pool = kcalloc(ZYNQMP_DMA_NUM_DESCS, sizeof(*desc),
- 				     GFP_KERNEL);
--	if (!chan->sw_desc_pool)
+@@ -504,8 +504,10 @@ static int zynqmp_dma_alloc_chan_resources(struct dma_chan *dchan)
+ 					       (2 * ZYNQMP_DMA_DESC_SIZE(chan) *
+ 					       ZYNQMP_DMA_NUM_DESCS),
+ 					       &chan->desc_pool_p, GFP_KERNEL);
+-	if (!chan->desc_pool_v)
 -		return -ENOMEM;
-+	if (!chan->sw_desc_pool) {
++	if (!chan->desc_pool_v) {
 +		ret = -ENOMEM;
-+		goto err_pm;
++		goto err_free_sw_desc_pool;
 +	}
  
- 	chan->idle = true;
- 	chan->desc_free_cnt = ZYNQMP_DMA_NUM_DESCS;
-@@ -516,6 +518,10 @@ static int zynqmp_dma_alloc_chan_resources(struct dma_chan *dchan)
- 	}
+ 	for (i = 0; i < ZYNQMP_DMA_NUM_DESCS; i++) {
+ 		desc = chan->sw_desc_pool + i;
+@@ -519,6 +521,9 @@ static int zynqmp_dma_alloc_chan_resources(struct dma_chan *dchan)
  
  	return ZYNQMP_DMA_NUM_DESCS;
-+
-+err_pm:
-+	pm_runtime_put_autosuspend(chan->dev);
-+	return ret;
- }
  
- /**
++err_free_sw_desc_pool:
++	kfree(chan->sw_desc_pool);
++	chan->sw_desc_pool = NULL;
+ err_pm:
+ 	pm_runtime_put_autosuspend(chan->dev);
+ 	return ret;
 -- 
 2.53.0
 
