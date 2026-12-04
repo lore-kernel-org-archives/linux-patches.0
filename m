@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379770;
-	b=xxD7/ollW24grqsbNMQzVgWjG6YmhTLVg+BLOgzGWaGBg0vf74bACnmwjXo9G1OHZm1v
-	 KYpKuNhMyUsjttModDYvLaejN45Vgg2fMJvAQb6T/OZaUYiAA3ZDo2ho0TUVQYCTokBTG
-	 pueneqEVw7p4FkFRIVLwMdO0z2Ge7yvZIws4y5f9Wai9AXO4JTcgHDUcYiXoQqydjiJyf
-	 k8uM60BGJ7Djf0o6zFEkGRug1pCRici/1541CZt/7eeHOBqV7K4bJ1q7BVYnjgZ3jaUry
-	 mqy/2y2DEMyliWJnlIpYr7dtO0VHH7clGcmDuhSy/spbVozpMp7twh07N4vqVrulEaA==
+	t=1796379773;
+	b=MOjRgI/o1XWPEKf75tJkx7c/wthzb36K8bYQGJbDoo/m0kEgpuXWA6TluZyo8qBHOpOE
+	 nTQugrZIooxQRDfvFfFcecPIJ7qXAYAaSZ3NPKo5X04KXJfvoz1x6t6cIdLfbWxo1C8F2
+	 Pd38EGfGXiyt7mS1rWWN96HDVf43BFbfEmYl9cAfgYRj2UoLQxdsyB3SXtWjJ6ia1wnN6
+	 mbQCW/wV3XGWS8mwJ9dm9fxZh/wHSmu4ThRjZFOyPQbbLBMSPG856qhOX5j2T7lcEOmgx
+	 ZpYXR9cmkr2k1C96hh4lUWp8It935iaL40BOF5idJZA1M9zCaAHGyOObF+VHeRTG/sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379773;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wxti/R72kQ2ul8x6roEkkDq0R84/tfuo06V8St5byFg=;
-	b=aKAhrX0uH9wOnoVjBE3KHlfOdSAZQmN8+EyUuIdvwhE3EH5PnlFMSjsBSCrQ0kKZx/Ev
-	 p522H+NCiiRGrA3hK4qgM7RB1oGCtfpg1ez82gn5Yc6AVm2TpD5skd+Y4tOEdnV0Bxqn+
-	 +AHl7MEx0TNCYPZAPtiswcG6PWvNrOWpysWZHyUhEuqjw+Std7n9nkDBSS615ogqEkjJA
-	 +/YneOdEzq+WxgHyn668BVlQJlK6/Xp5HMhJdc/Hqvoyp0qy8vsqvs6rMPBh0oNRzrwBO
-	 WBXiTodXuRODyCljitCjdY93iV0ZNTWeFGrqw9lIMymIeUvaKFouDFYSEKciWnWfUcg==
+	bh=ArbyfvBsLMAkeGH+KLpXspVpTdrWhsYSJUlh/qjoiOw=;
+	b=v144FlrM32QKTNxlejky04qSTFBM7F2BEhaw595h4Sk9e6MUumAIJFh+zIlBXQcyjGq7
+	 WDAwn9OJqAdaNDnJaeXIhQbNnLuLjKYsdQHMV8LvUNuvBKuCI2JIklE0cY6MJnapn7/ee
+	 jILOv58mQXLV4raZKUPt8yH4/bfNTXRORGcrt/36eaPASIWdMFjeel1Txa7qwHJ2JxmV4
+	 aSmKyS2cV3H0aTPl5is6Iay+jadEe5Oyquod1eYKPwnoJsSVcCGN1xRIM1newZJk9oVEa
+	 nxnxUNH6fTvXb8W0l/NPizm1N9b5MbHjt6UE7vI1MMLTDLNLS93QIsOuPgaVh7IEfuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lnBfMAvL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N5Njklv9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68BA606A322;
-	Fri,  4 Dec 2026 10:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF892606A322;
+	Fri,  4 Dec 2026 10:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lnBfMAvL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ADA81F000CE;
-	Fri,  4 Dec 2026 10:22:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N5Njklv9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 684B61F000CE;
+	Fri,  4 Dec 2026 10:22:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379770;
-	bh=Wxti/R72kQ2ul8x6roEkkDq0R84/tfuo06V8St5byFg=;
+	s=korg; t=1796379772;
+	bh=ArbyfvBsLMAkeGH+KLpXspVpTdrWhsYSJUlh/qjoiOw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lnBfMAvLNOpaMFD5+8MqsiDEO20NQ3fdLW8YF9r9K00KA1Bjai8bc41WPRZoyTiju
-	 aC9nY/zI+va7Yhs8PmRqfTnZmthXGRpbMqZv91IxFq/gcUKGwSOIGKYIg8cngLWzBd
-	 /H3BtfwFmK6goEjxHw4fFx3ri40n+ZclO1j4Lbs4=
+	b=N5Njklv9LSbY8DGKHsrFxvDW8k1EuMNHt4WSiXe4Lc1XmVbBD9F30YaO0x26AyvpB
+	 EDBn7b1tZbFHLfnUSiRVQLMeZgPt1LMg8CjNV/frds3jvT9/LmrtLn2xdm5QUBlqOl
+	 UjdPVA9rQYso0xRKlELHg8K5wzHf5VXogTVUIW+E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
+	Daehyeon Ko <4ncienth@gmail.com>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 053/555] tools/bootconfig: Close only opened braces in compact output
-Date: Fri,  4 Dec 2026 19:01:36 +0900
-Message-ID: <20261204100608.419013981@linuxfoundation.org>
+Subject: [PATCH 6.12 054/555] ipv6: Remove IPV6_ADDRFORM.
+Date: Fri,  4 Dec 2026 19:01:37 +0900
+Message-ID: <20261204100608.520320709@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,135 +70,266 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-commit 26fa92f351d4993428268afebf6c60c987477af5 upstream.
+[ Upstream commit 31c5ea8a3296e1486ac34bccea452bfe8c0bb1f9 ]
 
-A key may have both a value and subkeys. When it has only one subkey,
-xbc_show_compact_tree() can print that subkey using dotted notation
-without opening a brace. During backtracking, however, it treats the
-value node followed by a subkey as evidence that a brace was opened.
+Recently, IPV6_ADDRFORM has received many AI-driven bug reports.
+Fixing them properly would needlessly churn the fast paths in TCP
+and UDP.
 
-For example, a.b=v, a.b.c=w and a.z=q are printed with the brace for a
-closed before z. Reading that output back changes a.z into the root key
-z, silently changing the configuration.
+IPV6_ADDRFORM was initially introduced in RFC 2133 in 1997,
+but only two years later, it was removed from RFC 2553 in 1999.
 
-Check the key children when deciding whether to close a brace. Skip the
-value child, and account for a sole subkey that itself has both a value
-and subkeys, since that combination is not compacted. This follows the
-conditions used to open braces without keeping a depth-indexed array.
-Extend the mixed-value/subkey sample to cover the lost sibling.
+In 2026, modern applications natively support dual-stack sockets;
+notably, systemd's socket activation does not use IPV6_ADDRFORM.
 
-The stable test script only checks whether the good samples can
-be attached. Add the compact-output comparison for the extended
-mixed-value/subkey sample and add its expected output file.
+Also, getsockopt(IPV6_ADDRFORM) can be replaced with SO_DOMAIN.
 
-Link: https://lore.kernel.org/all/6ad67e4cda05238cd173c99e820a85de2c13f5fc.1794337724.git.edumucelli@gmail.com/
+Let's remove IPV6_ADDRFORM.
 
-Fixes: e5efaeb8a8f5 ("bootconfig: Support mixing a value and subkeys under a key")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+Later, we can remove sk->sk_prot_creator and revert commit
+c26c192c3d48 ("udp: properly deal with xfrm encap and ADDRFORM").
+
+Reported-by: Daehyeon Ko <4ncienth@gmail.com>
+Closes: https://lore.kernel.org/netdev/20260902010408.1057857-1-4ncienth@gmail.com/
+Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
+Closes: https://lore.kernel.org/netdev/20260824033331.1084971-1-imv4bel@gmail.com/
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260904033543.2635540-3-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ Hyunwoo Kim: Remove UDP-Lite handling from the IPV6_ADDRFORM
+  set/get branches on 6.12.y. ]
+Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c                       | 29 ++++++++++++++-----
- .../samples/exp-good-mixed-kv1.bconf          |  7 +++++
- tools/bootconfig/samples/good-mixed-kv1.bconf |  5 ++++
- tools/bootconfig/test-bootconfig.sh           |  6 ++++
- 4 files changed, 40 insertions(+), 7 deletions(-)
- create mode 100644 tools/bootconfig/samples/exp-good-mixed-kv1.bconf
+ include/linux/net.h      |  2 +-
+ net/core/sock.c          |  4 +-
+ net/ipv4/af_inet.c       |  3 --
+ net/ipv6/af_inet6.c      |  4 --
+ net/ipv6/ipv6_sockglue.c | 95 ----------------------------------------
+ 5 files changed, 2 insertions(+), 106 deletions(-)
 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 5ccdb9881b5a0..0c73eacd8c1e5 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -38,6 +38,23 @@ static int xbc_show_value(struct xbc_node *node, bool semicolon)
- 	return i;
- }
+diff --git a/include/linux/net.h b/include/linux/net.h
+index c6d92428c71a5..6d2241615532b 100644
+--- a/include/linux/net.h
++++ b/include/linux/net.h
+@@ -144,7 +144,7 @@ struct socket {
  
-+/* Match the conditions under which the compact formatter opens braces. */
-+static bool xbc_node_needs_braces(struct xbc_node *node)
-+{
-+	struct xbc_node *child = xbc_node_get_child(node);
+ 	struct file		*file;
+ 	struct sock		*sk;
+-	const struct proto_ops	*ops; /* Might change with IPV6_ADDRFORM or MPTCP. */
++	const struct proto_ops	*ops; /* Might change with MPTCP. */
+ 
+ 	struct socket_wq	wq;
+ };
+diff --git a/net/core/sock.c b/net/core/sock.c
+index c71b175d13206..b77cb9cfcdb29 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -765,7 +765,7 @@ bool sk_mc_loop(const struct sock *sk)
+ 	sk = sk_const_to_full_sk(sk);
+ 	if (!sk)
+ 		return true;
+-	/* IPV6_ADDRFORM can change sk->sk_family under us. */
 +
-+	if (child && xbc_node_is_value(child))
-+		child = xbc_node_get_next(child);
-+	if (!child)
-+		return false;
-+	if (child->next)
-+		return true;
-+
-+	/* A single subkey with both a value and subkeys is not compacted. */
-+	child = xbc_node_get_child(child);
-+	return child && xbc_node_is_value(child) && child->next;
-+}
-+
- static void xbc_show_compact_tree(void)
+ 	switch (READ_ONCE(sk->sk_family)) {
+ 	case AF_INET:
+ 		return inet_test_bit(MC_LOOP, sk);
+@@ -3849,7 +3849,6 @@ int sock_common_getsockopt(struct socket *sock, int level, int optname,
  {
- 	struct xbc_node *node, *cnode = NULL, *vnode;
-@@ -98,14 +115,12 @@ static void xbc_show_compact_tree(void)
- 			node = xbc_node_get_parent(node);
- 			if (!node)
- 				return;
--			if (!xbc_node_get_child(node)->next)
-+			if (!depth || !xbc_node_needs_braces(node))
- 				continue;
--			if (depth) {
--				depth--;
--				for (i = 0; i < depth; i++)
--					printf("\t");
--				printf("}\n");
+ 	struct sock *sk = sock->sk;
+ 
+-	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 	return READ_ONCE(sk->sk_prot)->getsockopt(sk, level, optname, optval, optlen);
+ }
+ EXPORT_SYMBOL(sock_common_getsockopt);
+@@ -3876,7 +3875,6 @@ int sock_common_setsockopt(struct socket *sock, int level, int optname,
+ {
+ 	struct sock *sk = sock->sk;
+ 
+-	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 	return READ_ONCE(sk->sk_prot)->setsockopt(sk, level, optname, optval, optlen);
+ }
+ EXPORT_SYMBOL(sock_common_setsockopt);
+diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
+index b67c20019978a..b61d07620c1fd 100644
+--- a/net/ipv4/af_inet.c
++++ b/net/ipv4/af_inet.c
+@@ -575,7 +575,6 @@ int inet_dgram_connect(struct socket *sock, struct sockaddr *uaddr,
+ 	if (addr_len < sizeof(uaddr->sa_family))
+ 		return -EINVAL;
+ 
+-	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 	prot = READ_ONCE(sk->sk_prot);
+ 
+ 	if (uaddr->sa_family == AF_UNSPEC)
+@@ -776,7 +775,6 @@ int inet_accept(struct socket *sock, struct socket *newsock,
+ {
+ 	struct sock *sk1 = sock->sk, *sk2;
+ 
+-	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 	arg->err = -EINVAL;
+ 	sk2 = READ_ONCE(sk1->sk_prot)->accept(sk1, arg);
+ 	if (!sk2)
+@@ -861,7 +859,6 @@ void inet_splice_eof(struct socket *sock)
+ 	if (unlikely(inet_send_prepare(sk)))
+ 		return;
+ 
+-	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 	prot = READ_ONCE(sk->sk_prot);
+ 	if (prot->splice_eof)
+ 		prot->splice_eof(sock);
+diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
+index 5cbb20e3788c4..3b701dbb4691d 100644
+--- a/net/ipv6/af_inet6.c
++++ b/net/ipv6/af_inet6.c
+@@ -444,7 +444,6 @@ int inet6_bind_sk(struct sock *sk, struct sockaddr *uaddr, int addr_len)
+ 	const struct proto *prot;
+ 	int err = 0;
+ 
+-	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 	prot = READ_ONCE(sk->sk_prot);
+ 	/* If the socket has its own bind function then use it. */
+ 	if (prot->bind)
+@@ -583,7 +582,6 @@ int inet6_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ 	case SIOCSIFDSTADDR:
+ 		return addrconf_set_dstaddr(net, argp);
+ 	default:
+-		/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 		prot = READ_ONCE(sk->sk_prot);
+ 		if (!prot->ioctl)
+ 			return -ENOIOCTLCMD;
+@@ -654,7 +652,6 @@ int inet6_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	if (unlikely(inet_send_prepare(sk)))
+ 		return -EAGAIN;
+ 
+-	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 	prot = READ_ONCE(sk->sk_prot);
+ 	return INDIRECT_CALL_2(prot->sendmsg, tcp_sendmsg, udpv6_sendmsg,
+ 			       sk, msg, size);
+@@ -673,7 +670,6 @@ int inet6_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
+ 	if (likely(!(flags & MSG_ERRQUEUE)))
+ 		sock_rps_record_flow(sk);
+ 
+-	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
+ 	prot = READ_ONCE(sk->sk_prot);
+ 	err = INDIRECT_CALL_2(prot->recvmsg, tcp_recvmsg, udpv6_recvmsg,
+ 			      sk, msg, size, flags, &addr_len);
+diff --git a/net/ipv6/ipv6_sockglue.c b/net/ipv6/ipv6_sockglue.c
+index 0f1242138d176..df5858ffa058f 100644
+--- a/net/ipv6/ipv6_sockglue.c
++++ b/net/ipv6/ipv6_sockglue.c
+@@ -557,93 +557,7 @@ int do_ipv6_setsockopt(struct sock *sk, int level, int optname,
+ 		rtnl_lock();
+ 	sockopt_lock_sock(sk);
+ 
+-	/* Another thread has converted the socket into IPv4 with
+-	 * IPV6_ADDRFORM concurrently.
+-	 */
+-	if (unlikely(sk->sk_family != AF_INET6))
+-		goto unlock;
+-
+ 	switch (optname) {
+-
+-	case IPV6_ADDRFORM:
+-		if (optlen < sizeof(int))
+-			goto e_inval;
+-		if (val == PF_INET) {
+-			if (sk->sk_type == SOCK_RAW)
+-				break;
+-
+-			if (sk->sk_protocol == IPPROTO_UDP ||
+-			    sk->sk_protocol == IPPROTO_UDPLITE) {
+-				struct udp_sock *up = udp_sk(sk);
+-				if (up->pending == AF_INET6) {
+-					retv = -EBUSY;
+-					break;
+-				}
+-			} else if (sk->sk_protocol == IPPROTO_TCP) {
+-				if (sk->sk_prot != &tcpv6_prot) {
+-					retv = -EBUSY;
+-					break;
+-				}
+-			} else {
+-				break;
 -			}
-+			depth--;
-+			for (i = 0; i < depth; i++)
-+				printf("\t");
-+			printf("}\n");
- 		}
- 		node = xbc_node_get_next(node);
- 	}
-diff --git a/tools/bootconfig/samples/exp-good-mixed-kv1.bconf b/tools/bootconfig/samples/exp-good-mixed-kv1.bconf
-new file mode 100644
-index 0000000000000..0b8b2f59da31e
---- /dev/null
-+++ b/tools/bootconfig/samples/exp-good-mixed-kv1.bconf
-@@ -0,0 +1,7 @@
-+key = "value";
-+key.subkey = "another-value";
-+a {
-+	b = "v";
-+	b.c = "w";
-+	z = "q";
-+}
-diff --git a/tools/bootconfig/samples/good-mixed-kv1.bconf b/tools/bootconfig/samples/good-mixed-kv1.bconf
-index 1761547dd05ca..35442ee62b751 100644
---- a/tools/bootconfig/samples/good-mixed-kv1.bconf
-+++ b/tools/bootconfig/samples/good-mixed-kv1.bconf
-@@ -1,3 +1,8 @@
- # value -> subkey pattern
- key = value
- key.subkey = another-value
-+
-+# A valued parent with one subkey must not close its enclosing brace.
-+a.b = v
-+a.b.c = w
-+a.z = q
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index be8d05833704d..42bac54e74b25 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -199,6 +199,12 @@ for i in samples/good-* ; do
- done
- 
- 
-+echo "Compact output keeps siblings under their parent"
-+xpass $BOOTCONF -a samples/good-mixed-kv1.bconf $INITRD
-+$BOOTCONF $INITRD > $OUTFILE
-+xpass cmp samples/exp-good-mixed-kv1.bconf $OUTFILE
-+
-+
- echo
- echo "=== Summary ==="
- echo "# of Passed: $(expr $NO - $NG - 1)"
+-
+-			if (sk->sk_state != TCP_ESTABLISHED) {
+-				retv = -ENOTCONN;
+-				break;
+-			}
+-
+-			if (ipv6_only_sock(sk) ||
+-			    !ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
+-				retv = -EADDRNOTAVAIL;
+-				break;
+-			}
+-
+-			__ipv6_sock_mc_close(sk);
+-			__ipv6_sock_ac_close(sk);
+-
+-			if (sk->sk_protocol == IPPROTO_TCP) {
+-				struct inet_connection_sock *icsk = inet_csk(sk);
+-
+-				sock_prot_inuse_add(net, sk->sk_prot, -1);
+-				sock_prot_inuse_add(net, &tcp_prot, 1);
+-
+-				/* Paired with READ_ONCE(sk->sk_prot) in inet6_stream_ops */
+-				WRITE_ONCE(sk->sk_prot, &tcp_prot);
+-				/* Paired with READ_ONCE() in tcp_(get|set)sockopt() */
+-				WRITE_ONCE(icsk->icsk_af_ops, &ipv4_specific);
+-				WRITE_ONCE(sk->sk_socket->ops, &inet_stream_ops);
+-				WRITE_ONCE(sk->sk_family, PF_INET);
+-				tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
+-			} else {
+-				struct proto *prot = &udp_prot;
+-
+-				if (sk->sk_protocol == IPPROTO_UDPLITE)
+-					prot = &udplite_prot;
+-
+-				sock_prot_inuse_add(net, sk->sk_prot, -1);
+-				sock_prot_inuse_add(net, prot, 1);
+-
+-				/* Paired with READ_ONCE(sk->sk_prot) in inet6_dgram_ops */
+-				WRITE_ONCE(sk->sk_prot, prot);
+-				WRITE_ONCE(sk->sk_socket->ops, &inet_dgram_ops);
+-				WRITE_ONCE(sk->sk_family, PF_INET);
+-			}
+-
+-			/* Disable all options not to allocate memory anymore,
+-			 * but there is still a race.  See the lockless path
+-			 * in udpv6_sendmsg() and ipv6_local_rxpmtu().
+-			 */
+-			np->rxopt.all = 0;
+-
+-			inet6_cleanup_sock(sk);
+-
+-			module_put(THIS_MODULE);
+-			retv = 0;
+-			break;
+-		}
+-		goto e_inval;
+-
+ 	case IPV6_V6ONLY:
+ 		if (optlen < sizeof(int) ||
+ 		    inet_sk(sk)->inet_num)
+@@ -1107,15 +1021,6 @@ int do_ipv6_getsockopt(struct sock *sk, int level, int optname,
+ 	if (copy_from_sockptr(&len, optlen, sizeof(int)))
+ 		return -EFAULT;
+ 	switch (optname) {
+-	case IPV6_ADDRFORM:
+-		if (sk->sk_protocol != IPPROTO_UDP &&
+-		    sk->sk_protocol != IPPROTO_UDPLITE &&
+-		    sk->sk_protocol != IPPROTO_TCP)
+-			return -ENOPROTOOPT;
+-		if (sk->sk_state != TCP_ESTABLISHED)
+-			return -ENOTCONN;
+-		val = sk->sk_family;
+-		break;
+ 	case MCAST_MSFILTER:
+ 		if (in_compat_syscall())
+ 			return compat_ipv6_get_msfilter(sk, optval, optlen, len);
 -- 
 2.53.0
 
