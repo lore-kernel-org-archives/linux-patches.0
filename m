@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380232;
-	b=alB5CZxSF5QacfhRQ+9bR28J4caafXpBDz7SUwtn3G84Nq/5MrctTzo4xzgoYXgKAy03
-	 EGh8L0uUFjSSstnFSwq9SA/11K3OEKkT8c9Q1VgOV7sn1gjWvyrTlHWkbKW8NMB0dLBmY
-	 rY1Tu9n/FwuOHOnw0ydAbgAJeB5Y7rKEbzeq8OzSKPSUWbta/G23Yg8a0YrXn8a7J3+8C
-	 x4Y6dd3ilOnUA32ZHoRTeUaY7iiDerQgvAMstHAfDIn+JqhPCDQkY1S057J/ctsL/9Y/K
-	 qXldtxjFxg4VDgUrIKNPslAVXgVq5EpVyg+MUtzGeCwNPPhz/JliaLBTN9I6mgI6TTg==
+	t=1796380234;
+	b=D45k67r3skQ0RFZSzYozAyiGiQ2v0GxUSP4+igh2i9acl4wDMcMkxBUnNJ8r5p1HgF8+
+	 J469rgBb1RtNw7THJW+ApTlMBdrH1k74Sulk0FBGsszE32RRIgzfe/Aeg3bob+jIdawu+
+	 D0P0lFnYhKlaDaTfusHaxj90mW8fNe/d9IM4EoCThbeCOJnP3nd4A4LMFaChDr/L4i6Fb
+	 sNxcJXpTvwzW7CHqFxPuUlTWGdoWlqS4CpFeCO7kO1WXdAdXi2X5DyKssexmKR7dKvKg5
+	 Zi7DUMghKVp26TNa4Z0z/xcbrGcJT4+VdW8PBmhr4vxwyCrGLWaK7wIASGCz5Q6nYKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380234;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wj1CeVut+lG/FwIKJa40Fi/itLbEcOjEKTk6X+mKdzY=;
-	b=seqpkMpaYkuV0sxOFBezAo+8RXAoei7prrHVEeRTSXwKaIwSuo0q0hIICVzH5viz4Lus
-	 NjWB/fY582v2vfGCDbBqdgFapBuDckG5EMLLi4d80g/ZKRzWO0IaxF+FcHciTi9A6kWCk
-	 RiGsF890O/flEr5R1n/PaKsoui0J+RJbdXaHdl4ITEi0OYeIAiyXMF2IGzcP46WQhe8O0
-	 oFwRvwuW6hR1mwfkyA8OGlZzOaKCNejVXNqGtYqO0yw65wApXQuIMBIHqETzrAqWaVmvb
-	 RMlctU3vTqzplmQ8CV3t1UJmXRaIdif8y82jcOc2f+JYxLOzN1FtWP+IZRikm33iScQ==
+	bh=qOMQbUnXfgXA5+31rPtLrpUn2cPqkkxNi6UApGz9R4Q=;
+	b=QHLn01SB37Rq3D/D9qRWsysiV0ltb3s7SFDiDd1I37xqqxG7FP0aEUzpLYtcJVuqcFeW
+	 KxylFSUis5guzomhM1H6eyGKbSP5vkvL++UxHimA7g+iTCuGQ8EyX0Nua0RUXyqbEZNgS
+	 g3yhzWAcMpGlIxHBSHNvRjq+Kc3XaZ/eywqQ1LBVK5+uFLPZ/jL8WQuYGd5rZ+04KY6AB
+	 46R0KsoIu5zAtjXRIP5obqyEhTIrNIqpWervnqD4KClkI3La1QPOTlDyy/sXg1Wne28Uh
+	 3QyZBqaQXgJA4LJclK4bsxfvYvT8MihxjsKsqcMZX+m4OGl3o+1AMR/GDctMiCPBDfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HdWf6Zwc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L2wP233Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E545606A32C;
-	Fri,  4 Dec 2026 10:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBA2606A322;
+	Fri,  4 Dec 2026 10:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HdWf6Zwc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8831F000C2;
-	Fri,  4 Dec 2026 10:30:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L2wP233Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BADB1F00897;
+	Fri,  4 Dec 2026 10:30:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380232;
-	bh=Wj1CeVut+lG/FwIKJa40Fi/itLbEcOjEKTk6X+mKdzY=;
+	s=korg; t=1796380234;
+	bh=qOMQbUnXfgXA5+31rPtLrpUn2cPqkkxNi6UApGz9R4Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HdWf6Zwcw+RFImXOTeUF9MV1gqy+eFkdtAivnvpMburuUzq2AJjqHaRJO5sVYKdnL
-	 6+zHWyvCGYDAI9SjmqKEb2nYmxePyvoUWyXR8vnspBgDriBDaDsL+vC1p58oWqrndD
-	 5nri9lZkFaFVHxDPZ0PaC58QSKhIfN62JP/G0fII=
+	b=L2wP233YiGW/ODdbWRrFGnFYn4VqnByFxzulD8vO2bNz7/BXHOE5Ec9MtLy6N9CmK
+	 JRY6hxvj3kQxmeCYpCG56cs8ir0lkec/nu+w8iMiPA3QP1gJFXGwyz2z1RhetpclO+
+	 LIucJq/FpktUZjA6AvhW/GkELKUDo17KicUIlySw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yevgeny Kliteynik <kliteyn@nvidia.com>,
-	Alex Vesker <valex@nvidia.com>,
+	Uri Dar <udar@nvidia.com>,
+	Shay Drory <shayd@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 177/742] net/mlx5: DR, Fix out-of-bounds write when sync to HW fails
-Date: Fri,  4 Dec 2026 19:00:41 +0900
-Message-ID: <20261204100639.788811686@linuxfoundation.org>
+Subject: [PATCH 7.3 186/742] net/mlx5: E-Switch, skip vport change work for disabled vports
+Date: Fri,  4 Dec 2026 19:00:50 +0900
+Message-ID: <20261204100640.021520016@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,125 +71,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yevgeny Kliteynik <kliteyn@nvidia.com>
+From: Uri Dar <udar@nvidia.com>
 
-[ Upstream commit 0e56ff4441eea333bfbfeff86ef39038f6e8c378 ]
+[ Upstream commit 890f23ba87a7ca1aba97c8320770a686e3b689fb ]
 
-mlx5dr_icm_free_chunk() moves a freed chunk to the "hot" chunks array by
-writing it to hot_chunks_arr and, once the accumulated hot memory
-crosses a threshold, triggers a sync to HW that flushes the array.  The
-array is large enough to hold the chunks of a single accumulation cycle,
-and relies on the sync path to flush it.
+A vport change work can still be pending when its vport is disabled.
+For an SF, the vport is then freed in FW and the work's query fails
+with syndrome 0x29d722. A disabled vport has nothing to sync, so skip
+the work.
 
-However, if sync to HW fails, hot chunks array is not cleared, and every
-subsequent mlx5dr_icm_free_chunk will write past the end of
-hot_chunks_arr, resulting in an out-of-bounds write and kernel heap
-corruption.
-
-A failed sync to HW also means it is no longer safe to recycle ICM: a
-chunk's memory may only be returned to the buddy allocator (and thus be
-reused) after a sync has confirmed that HW no longer references it.
-
-The issue was discovered by a fuzzer that repeatedly triggered sync
-failure, at which point the out-of-bounds write was reported by KASAN:
-
-   KASAN log excerpt: BUG:
-     slab-out-of-bounds in mlx5dr_icm_free_chunk+0x4cd at call 2
-     (hot_chunks_num=3 > cap=2).
-
-Fix this by putting the pool into an error state on the first failed
-sync to HW, reporting the failure once. The sync is not retried, and
-while the pool is in this state:
-
-- mlx5dr_icm_free_chunk() doesn't queue freed chunks; the segment is
-  left reserved and is reclaimed when the pool is destroyed.
-
-- mlx5dr_icm_alloc_chunk() doesn't serve new chunks.
-
-Fixes: 4519fc45beeb ("net/mlx5: DR, Keep track of hot ICM chunks in an array instead of list")
-Signed-off-by: Yevgeny Kliteynik <kliteyn@nvidia.com>
-Reviewed-by: Alex Vesker <valex@nvidia.com>
+Fixes: d970812b91d0 ("net/mlx5: E-switch, Add eswitch helpers for SF vport")
+Signed-off-by: Uri Dar <udar@nvidia.com>
+Reviewed-by: Shay Drory <shayd@nvidia.com>
+Reviewed-by: Mark Bloch <mbloch@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261118173227.1957670-3-tariqt@nvidia.com
+Link: https://patch.msgid.link/20261118165155.1946097-1-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mlx5/core/steering/sws/dr_icm_pool.c      | 32 +++++++++++++++++--
- 1 file changed, 29 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_icm_pool.c b/drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_icm_pool.c
-index 1b928b40686e5..a906a72601c4f 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_icm_pool.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_icm_pool.c
-@@ -33,6 +33,11 @@ struct mlx5dr_icm_pool {
- 	u64 hot_memory_size;
- 	/* hot memory size threshold for triggering sync */
- 	u64 th;
-+	/* Set when a sync to HW fails - no new chunks are served, freed
-+	 * chunks are no longer queued, and their ICM is not returned to
-+	 * the buddy allocator.
-+	 */
-+	bool error_state;
- };
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+index 07bea6b0e3d68..c9f057b9f6a95 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+@@ -758,7 +758,8 @@ static void esw_vport_change_handler(struct work_struct *work)
+ 	struct mlx5_eswitch *esw = vport->dev->priv.eswitch;
  
- struct mlx5dr_icm_dm {
-@@ -368,7 +373,15 @@ static int dr_icm_pool_sync_all_buddy_pools(struct mlx5dr_icm_pool *pool)
- 
- 	err = mlx5dr_cmd_sync_steering(pool->dmn->mdev);
- 	if (err) {
--		mlx5dr_err(pool->dmn, "Failed to sync to HW (err: %d)\n", err);
-+		/* The hot chunks could not be flushed. Put the pool in an
-+		 * error state so that no further chunks are queued (which
-+		 * would overflow hot_chunks_arr), and no new chunks are
-+		 * served. The sync is not retried.
-+		 */
-+		mlx5dr_err(pool->dmn,
-+			   "Failed to sync to HW (err: %d), disabling ICM pool\n",
-+			   err);
-+		pool->error_state = true;
- 		return err;
- 	}
- 
-@@ -443,6 +456,10 @@ mlx5dr_icm_alloc_chunk(struct mlx5dr_icm_pool *pool,
- 		return NULL;
- 
- 	mutex_lock(&pool->mutex);
-+
-+	if (pool->error_state)
-+		goto out;
-+
- 	/* find mem, get back the relevant buddy pool and seg in that mem */
- 	ret = dr_icm_handle_buddies_get_mem(pool, chunk_size, &buddy, &seg);
- 	if (ret)
-@@ -475,6 +492,14 @@ void mlx5dr_icm_free_chunk(struct mlx5dr_icm_chunk *chunk)
- 	/* move the chunk to the waiting chunks array, AKA "hot" memory */
- 	mutex_lock(&pool->mutex);
- 
-+	/* If the pool is in an error state, the chunk must not be queued.
-+	 * ICM memory is not returned to the buddy allocator - it is
-+	 * reclaimed only when the pool is destroyed.
-+	 * Just free the chunk's bookkeeping struct.
-+	 */
-+	if (pool->error_state)
-+		goto out;
-+
- 	pool->hot_memory_size += mlx5dr_icm_pool_get_chunk_byte_size(chunk);
- 
- 	hot_chunk = &pool->hot_chunks_arr[pool->hot_chunks_num++];
-@@ -482,12 +507,13 @@ void mlx5dr_icm_free_chunk(struct mlx5dr_icm_chunk *chunk)
- 	hot_chunk->seg = chunk->seg;
- 	hot_chunk->size = chunk->size;
- 
--	kmem_cache_free(chunks_cache, chunk);
--
- 	/* Check if we have chunks that are waiting for sync-ste */
- 	if (dr_icm_pool_is_sync_required(pool))
- 		dr_icm_pool_sync_all_buddy_pools(pool);
- 
-+out:
-+	kmem_cache_free(chunks_cache, chunk);
-+
- 	mutex_unlock(&pool->mutex);
+ 	mutex_lock(&esw->state_lock);
+-	esw_vport_change_handle_locked(vport);
++	if (vport->enabled)
++		esw_vport_change_handle_locked(vport);
+ 	mutex_unlock(&esw->state_lock);
  }
  
 -- 
