@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388564;
-	b=HG3snaMLMEnuVbqUKE6BoXQ6a125Ep9Cqbe5U5s3iDEItPnkIaFNT9LpNyGOISpYEh5W
-	 OtB2MEsfuqE+3yOVoku1uZNFPAmSxRW9mXRlm6ZBb2W7JW/I74WJgmkOZOYxilLOtFknv
-	 M8Y7ODnIBzoCo9F5Za/lYFKdw1HmWhYRSBjFjqusXVGdlnDOMO4N55hP5+D17EateTFiH
-	 wcveZBLcj4wiRm85YdDqlUGReFI+3mkitUhlad2aRS/8a0WFPHclj+3Cc2F7fo0iYMjKB
-	 1Bho9XcB4dsclhhuX5pjirEQwo+TmfnQJlulkZq6LyXPa3P3UxSmwSOLW8YLGjDWkuQ==
+	t=1796388566;
+	b=OusLR9g6a2l+yGEBbHVvYBtDIqrwYqG1PpgLBgZ0EGM/LkSRZ0AJzwYfRfo4poCU1oMc
+	 oCYfg2u9bparreE2F5RwqDTuhH1zPwMij24d0fcmZedqSrQAZB1eeg7x6VSRSQzMVpt18
+	 RTimsAXrGchKobFiGrsBnvalniWcY2PtNAvGU18kLR0hvo7CiEGuuJzHCyMsBQrd9vLcf
+	 aS0iM+0peiBW1ns38FHipiqxe2pyFboTGDdW86iqxow8wW63mFJdM2rk9tQl/zeWwJASm
+	 wZ2dTbAr2TeiwpQfvn+HI7QoRfSvmO309Hf7tTHuYpOVg/kHwA9x0oZwMJJStjSVRKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EXfNN1DlYfYJfq33A/Zxt5sg5hBVLWU9colySmcw21A=;
-	b=g+kQ1GyasKhpNm7YRtGD46UNqGYP8RHEN+mNwJsgae12g+XBhCVr0XN84eUQY4tse71+
-	 gbG9me4Bq9P4ieBC4KsDbkv+NNs+LkT4tWQ9cKt2BTK1FngDC+qNOiJTkhr6JoSik85Pd
-	 i1WWMpTCBD7pfeMT8+Y9HQy/iyZsVwBhf/OqhKFulhxv2Ih1ls8Zegvo7Skxpxo1MNi7r
-	 sruJXjWcquohedRRlEhFsz3Y+qKVKNr5iFGPhN2FdMuYNgqiHgTaS4Xr1OVC1EUrRGCKb
-	 e2J6W4XYWsKBFky/6D2luoRR7PgWBm1+2ySc8NcsZbTTjXb5VoY5xK/t+AQCyMePraA==
+	bh=avn6lTZR1L3+fIhiIncMBoYhe5luaIcWCIt56zdcTr4=;
+	b=bHbkSslfOn4s20nGE/UejCfXbxN/PD3rBVjqQZqrIVEQo/l4kVcoDHXjQz8diC0n0jyl
+	 Za2wTtS9qsUktjXg5mspHgmoNzjEXRG0xbrlpyEW7Lr8ixQHJW/1pnNnWT8UAzqn5EOEo
+	 CmZQqE3p1JWrEldMBqdT40QilkR9LuXrUh9UVONMAZEr82Ma2O6bR12wSz6LJwob8mGku
+	 lLQxlTlC88DpCwvA19Bi41gVhDlsQoajJkEi6ZVJF0liXsj9sahWYCbtyf7ujlfDiQ5D4
+	 znLlEnOCeJilaxCsdOxH9rS03fznukzxPgtXbbpFfeWdcO9mlDFy4aC0GdnTIe4TYtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRrress3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bnjD/NEl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D00F606A322;
-	Fri,  4 Dec 2026 12:49:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87EF606A32C;
+	Fri,  4 Dec 2026 12:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRrress3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB4551F000CE;
-	Fri,  4 Dec 2026 12:49:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bnjD/NEl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 340051F000CE;
+	Fri,  4 Dec 2026 12:49:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388564;
-	bh=EXfNN1DlYfYJfq33A/Zxt5sg5hBVLWU9colySmcw21A=;
+	s=korg; t=1796388566;
+	bh=avn6lTZR1L3+fIhiIncMBoYhe5luaIcWCIt56zdcTr4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zRrress3YExLiql/cyDSSlBtsGdSk6z+tvElD5ZUx1Wj1rTcPyoQ8ojgPXTTXROT+
-	 o53nortgIuZiYGRSrsSddp/3UYhrYCcK8sqADC2rI7fj6nrE8vC4D2/+TJCUe4QXbi
-	 cb3jTRkCo4PZXqdjQ93VLP2EuxnyK5/GsHGjGBzs=
+	b=bnjD/NElvWuF1qGJNdiiFTmCpaUoQij3IeztWD6EK4uOm+ZG6VeyPHBSBi/4b6u8N
+	 +PN3PwVgQcbedfdxm175r14x0obDz2r1fYUWXkfIfGRUvmfQFBEcjaaehWoWJkuljM
+	 B3MPi25mBn5pHTsyG8rGvRz1NP6SK+NxYKwu4/cE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Avihai Horon <avihaih@nvidia.com>,
+	Shay Drory <shayd@nvidia.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0665/1059] mm/page_alloc: remove the zone_spans_pfn() check from get_pfnblock_bitmap_bitidx()
-Date: Fri,  4 Dec 2026 19:03:16 +0900
-Message-ID: <20261204100701.258647424@linuxfoundation.org>
+Subject: [PATCH 6.1 0666/1059] RDMA/mlx5: Remove pcie_relaxed_ordering_enabled() check for RO write
+Date: Fri,  4 Dec 2026 19:03:17 +0900
+Message-ID: <20261204100701.283338938@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,58 +70,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+From: Avihai Horon <avihaih@nvidia.com>
 
-[ Upstream commit 2122887b04f3f2d76daa80055c2c273926032fa0 ]
+[ Upstream commit ed4b0661cce119870edb1994fd06c9cbc1dc05c3 ]
 
-Whenever the flags of a pageblock are read or written, a kernel with
-CONFIG_DEBUG_VM makes sure that the pfn lies within the zone of the page.
-Unlike bad_range(), that check reads zone->zone_start_pfn and
-zone->spanned_pages without zone->span_seqlock.
+pcie_relaxed_ordering_enabled() check was added to avoid a syndrome when
+creating a MKey with relaxed ordering (RO) enabled when the driver's
+relaxed_ordering_{read,write} HCA capabilities are out of sync with FW.
 
-Memory hotplug changes the two fields one after the other. If the lower
-end of a zone moves, the zone seems to end before its last pages in
-between. A page of that part which is freed at that moment, on another
-CPU, ends in
+While this can happen with relaxed_ordering_read, it can't happen with
+relaxed_ordering_write as it's set if the device supports RO write,
+regardless of RO in PCI config space, and thus can't change during
+runtime.
 
-  page dumped because: VM_BUG_ON_PAGE(!zone_spans_pfn(page_zone(page), pfn))
-  kernel BUG at mm/page_alloc.c:372!
-   free_unref_folios+0x55e/0xed0
-   folios_put_refs+0x2b5/0x530
+Therefore, drop the pcie_relaxed_ordering_enabled() check for
+relaxed_ordering_write while keeping it for relaxed_ordering_read.
+Doing so will also allow the usage of RO write in VFs and VMs (where RO
+in PCI config space is not reported/emulated properly).
 
-An attempt has been made [1] to fix this with the span seqlock check.
-But that can trigger all sorts of problems in restricted contexts, as
-noted by sashiko [2].
-
-Since this is just a sanity debug check and anything with BUG_ON is
-frowned upon anyway, just remove it altogether.
-
-Reported-by: Josef Bacik <josef@toxicpanda.com>
-Closes: https://lore.kernel.org/all/20261027-pgalloc-ai-hotfixes-v1-9-9c7d1aca801e@kernel.org/ [1]
-Link: https://lore.kernel.org/all/sashiko-outbox-188081@kernel.org/ [2]
-Fixes: 86051ca5eaf5 ("mm: fix usemap initialization")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261103-pgalloc-ai-hotfixes-v2-5-e0d2890ab74f@kernel.org
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-[ sashal: Adapted the zone_spans_pfn() check removal to its location in set_pfnblock_flags_mask(). ]
+Signed-off-by: Avihai Horon <avihaih@nvidia.com>
+Reviewed-by: Shay Drory <shayd@nvidia.com>
+Link: https://lore.kernel.org/r/7e8f55e31572c1702d69cae015a395d3a824a38a.1681131553.git.leon@kernel.org
+Reviewed-by: Jacob Keller <jacob.e.keller@intel.com>
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Stable-dep-of: 68c183619f24 ("net/mlx5e: SHAMPO, Disable end padding when relaxed ordering is supported")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/infiniband/hw/mlx5/mr.c                     | 6 +++---
+ drivers/net/ethernet/mellanox/mlx5/core/en/params.c | 3 +--
+ drivers/net/ethernet/mellanox/mlx5/core/en_common.c | 2 +-
+ 3 files changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 96dbf055ae99f..49dd1d679ccd6 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -623,8 +623,6 @@ void set_pfnblock_flags_mask(struct page *page, unsigned long flags,
- 	word_bitidx = bitidx / BITS_PER_LONG;
- 	bitidx &= (BITS_PER_LONG-1);
+diff --git a/drivers/infiniband/hw/mlx5/mr.c b/drivers/infiniband/hw/mlx5/mr.c
+index dacda8d63c5a6..f235028376381 100644
+--- a/drivers/infiniband/hw/mlx5/mr.c
++++ b/drivers/infiniband/hw/mlx5/mr.c
+@@ -67,11 +67,11 @@ static void set_mkc_access_pd_addr_fields(void *mkc, int acc, u64 start_addr,
+ 	MLX5_SET(mkc, mkc, lw, !!(acc & IB_ACCESS_LOCAL_WRITE));
+ 	MLX5_SET(mkc, mkc, lr, 1);
  
--	VM_BUG_ON_PAGE(!zone_spans_pfn(page_zone(page), pfn), page);
--
- 	mask <<= bitidx;
- 	flags <<= bitidx;
+-	if ((acc & IB_ACCESS_RELAXED_ORDERING) &&
+-	    pcie_relaxed_ordering_enabled(dev->mdev->pdev)) {
++	if (acc & IB_ACCESS_RELAXED_ORDERING) {
+ 		if (MLX5_CAP_GEN(dev->mdev, relaxed_ordering_write))
+ 			MLX5_SET(mkc, mkc, relaxed_ordering_write, 1);
+-		if (MLX5_CAP_GEN(dev->mdev, relaxed_ordering_read))
++		if (MLX5_CAP_GEN(dev->mdev, relaxed_ordering_read) &&
++		    pcie_relaxed_ordering_enabled(dev->mdev->pdev))
+ 			MLX5_SET(mkc, mkc, relaxed_ordering_read, 1);
+ 	}
  
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/params.c b/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
+index 542cc017e64cd..1b109a8499f2d 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
+@@ -868,8 +868,7 @@ static void mlx5e_build_rx_cq_param(struct mlx5_core_dev *mdev,
+ static u8 rq_end_pad_mode(struct mlx5_core_dev *mdev, struct mlx5e_params *params)
+ {
+ 	bool lro_en = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO;
+-	bool ro = pcie_relaxed_ordering_enabled(mdev->pdev) &&
+-		MLX5_CAP_GEN(mdev, relaxed_ordering_write);
++	bool ro = MLX5_CAP_GEN(mdev, relaxed_ordering_write);
+ 
+ 	return ro && lro_en ?
+ 		MLX5_WQ_END_PAD_MODE_NONE : MLX5_WQ_END_PAD_MODE_ALIGN;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_common.c b/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
+index 03a99918a8942..35eda9e8ba437 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
+@@ -43,7 +43,7 @@ void mlx5e_mkey_set_relaxed_ordering(struct mlx5_core_dev *mdev, void *mkc)
+ 	bool ro_read = MLX5_CAP_GEN(mdev, relaxed_ordering_read);
+ 
+ 	MLX5_SET(mkc, mkc, relaxed_ordering_read, ro_pci_enable && ro_read);
+-	MLX5_SET(mkc, mkc, relaxed_ordering_write, ro_pci_enable && ro_write);
++	MLX5_SET(mkc, mkc, relaxed_ordering_write, ro_write);
+ }
+ 
+ int mlx5e_create_mkey(struct mlx5_core_dev *mdev, u32 pdn, u32 *mkey)
 -- 
 2.53.0
 
