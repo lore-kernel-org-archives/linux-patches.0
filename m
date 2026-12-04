@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387833;
-	b=vk4/LGOLAbD1TJgIN9EzbT14oVj+PXZsVJq3O/xO3OvxrHQJ+kxYt/d4peQ4j54kPMOH
-	 wqeVTqJSN/9uWVY3NaKTDXY84BlS3S/e5wOtb0kvfTVeMZJrU8fuDL8vDtFue1yJ3UKJq
-	 Nfg7DoPFQvFpx+kpIlZqhDh4gtEc7ZQI73rKxD56YV8ZZ2R5kiP0PMbjnmG9hu1IjeZAW
-	 7qWS9L3XZ+4lGtG54iVksZaWunae82UTONCcrK0vI332HNm/t4GUfTdTzEoHbwpIzbqMV
-	 y+2Ebyw0Tgr1m8LYijZDH74zsbYCXV2I8+OYhO1a9zLZEYejOKLcJlvhC/Kb/neFYpA==
+	t=1796387835;
+	b=AqM0Mpl01emduyz9+nXKbGygbelblH9UE4FMcA+lSFAhvBSg9jOj3kq2uz3Pb47PuwMe
+	 XplJZcFZZqcyHUjR/vaXVqxCjohCnWpFrSUb4FXcx0QnfoY1bdrZx7KpIKy8LjYED986L
+	 3QREdclWwYsWir2K1Nctmj2Y8Oy7OCt1wFd1lkfGHr8PMrHY76HnygHOolB2hxBI/Z8v+
+	 Wu74K48wJUUkbqkNdmAYTbTNf0enXj6Gh9jny67Q0FmvNSc9x1KWgP7IVH7viBN3P4H6E
+	 AQwlbrEsS6KnOio/11DgYePBrENNAQjyektbmwQ/Gf5a2M+jlDxW/86cRxqeGTqLlIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387835;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5iNGLjbw3TxyyG/SjIOoMMgjOZLmuos10DVbMH6SAKg=;
-	b=EOZEDpIt6Y6f91XwG2tEmA5WHqY73CmJOPYKU1GG0jeRWakTZNqCFQcIyQOAU+RDOeQf
-	 DPJQGK1Cr4dbaLRLw381wjBYrQbv7EsAKHyKnBZCEarh2m/EWPpoZ4G5ZFdYF85Y8h0i9
-	 obsXbBQYCNIWl0YU5qgHNKhm0/u/ZQ+llrYXYvL0SZiHUC/303eXoCCH6qzlWiWRkj6OS
-	 7RMnUNgt2F8K+O83E+Zm1Eb06fbxJ7c1EjnVq6e/t18bW+1dVZfb3VYTLqrk8erOY3jlk
-	 QGPdBtMrKWerzLZAtu4I10IfmgGJFoOaOEvPkhT3/33gU6eaw9NF9LOSVXJ31yX346A==
+	bh=PZThVWeaJPbLRRl8Qe0pwf7FB4JU4M+68eFx84KSjmA=;
+	b=p5PMfDoEtojOOK3q+NYDWeCRqC2Pm/qudbEcP2/8sejPphjbR67w59rIwgl2i5LA3eJQ
+	 qJOHBb4qkYRXhH5bqUpwTQ+r+VM5TAaeqpNC+adrxpc8xsIgd+iAIJ3zfVTCo+fSGsup0
+	 M+RnblClBSWz/zRa8WT/bD0ULeBwQu9FyQ3SuQhfIeD4x9Vn05W08gxANcEicxiVgDRUU
+	 DrxE446z3a82/Ujpw3UV33UT58bPLPp2FjrGmxAfv2aasfiVaI34ibS1V3Yuq3kKuk0F4
+	 3uu0rnohpwCJa81SDGVaFtsBjLlzEI3v5xh9yv4SciCiCGhNs+lKjw44EIkCW6wOx2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkC1rBK9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XeS4kcUJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40BFD606A32C;
-	Fri,  4 Dec 2026 12:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F48606A322;
+	Fri,  4 Dec 2026 12:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkC1rBK9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 582EB1F000CE;
-	Fri,  4 Dec 2026 12:37:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XeS4kcUJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0009B1F000C2;
+	Fri,  4 Dec 2026 12:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387833;
-	bh=5iNGLjbw3TxyyG/SjIOoMMgjOZLmuos10DVbMH6SAKg=;
+	s=korg; t=1796387835;
+	bh=PZThVWeaJPbLRRl8Qe0pwf7FB4JU4M+68eFx84KSjmA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GkC1rBK9h7hXgU1OnjEG1EHGTLOtJmCGHiehtugTBxZQh0487T0I2U+bOM/uy8SMT
-	 07xO9Ymiz9biaSOU+eNS0ZJ4nP+AapaIrds1QbdekV7VzIPNxtlXQJQlksU9vaFfZq
-	 H+peUfDgpPUV9q+rR0uWJskXPLAUg+WYWry46aeo=
+	b=XeS4kcUJPnyoaCjL+Cr24aT1KiPQqFUXfA81ckgrTTb8kPiQSbFBoaTdnmGw0THbu
+	 SsUHnu+kwgDpjFIUqbQAgaDdZe727ZCgaTmPGXdVtVjvlNVX660dR0FnKYkw5N4CRg
+	 soa7/pC6vMzT/eyypdAqrbl1z8L+MC9DN9dazZIE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Qu Wenruo <wqu@suse.com>,
-	Guanghui Yang <3497809730@qq.com>,
+	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0377/1059] btrfs: roll back sprout setup after device add failure
-Date: Fri,  4 Dec 2026 18:58:28 +0900
-Message-ID: <20261204100654.055377085@linuxfoundation.org>
+Subject: [PATCH 6.1 0378/1059] btrfs: fix incomplete iteration over fs state when logging messages
+Date: Fri,  4 Dec 2026 18:58:29 +0900
+Message-ID: <20261204100654.081297038@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,94 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guanghui Yang <3497809730@qq.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit f5166f53b60b4d1ee9957c0baccd3b09735001d4 ]
+[ Upstream commit d1d74665ab9a8971d42177ca865cfbe2897c1fc7 ]
 
-btrfs_init_new_device() calls btrfs_setup_sprout() before creating the
-first writable chunks for a seed filesystem. That moves the seed devices
-out of fs_info->fs_devices, clears the seeding state and installs a new
-fsid for the sprout filesystem.
+In btrfs_state_to_string() we iterate over all the bits set in
+fs_info->fs_state using for_each_set_bit(), which requires its third
+argument to match the number of bits, but we pass it the number of bytes
+of the type used by fs_info->fs_state, an unsigned long, which is 8 on
+64 bits platforms and 4 on 32 bits platforms. This means we are not
+iterating over bits in the ranges [8, 63] or [4, 31].
 
-If a later step fails, the error path removes the new device but leaves
-fs_info->fs_devices in the partially initialized sprout state.  The
-mounted filesystem can then be left with no open devices after the
-failed device add.
+Fix this by passing BTRFS_FS_STATE_COUNT instead of sizeof(fs_state).
+Note that we could pass BITS_PER_TYPE(fs_state), but since
+BTRFS_FS_STATE_COUNT is 11 and we have no bits beyond that, it would
+cause pointless iterations over fs_state.
 
-Add the inverse of btrfs_setup_sprout() and use it from the error path
-so the mounted seed filesystem is restored before the temporary
-seed_devices copy is released.
+This also makes pointless the checks for the bit being inside the limit
+of BTRFS_FS_STATE_COUNT inside the loop.
 
-Fixes: 2b82032c34ec ("Btrfs: Seed device support")
-Assisted-by: Codex:gpt-5
+Fixes: c067da878156 ("btrfs: add filesystems state details to error messages")
 Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Guanghui Yang <3497809730@qq.com>
-[ Fix a conflict with per-profile available space, revert sprout before
-  updating per-profile available space estimation. ]
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Dropped the context line calling btrfs_update_per_profile_avail(), which doesn't exist here, so btrfs_rollback_sprout() now sits directly before the chunk_mutex unlock. ]
+[ sashal: Applied the fix to btrfs_state_to_string() in super.c because messages.c doesn't exist here, and the surrounding context differs slightly. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/volumes.c | 37 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ fs/btrfs/super.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 04283d3497e5a..4223defd9ca74 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -2717,6 +2717,41 @@ static void btrfs_setup_sprout(struct btrfs_fs_info *fs_info,
- 	btrfs_set_super_flags(disk_super, super_flags);
- }
+diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
+index 3b8afd05e3748..3dcf785e56137 100644
+--- a/fs/btrfs/super.c
++++ b/fs/btrfs/super.c
+@@ -97,9 +97,8 @@ static void btrfs_state_to_string(const struct btrfs_fs_info *info, char *buf)
+ 	memcpy(curr, STATE_STRING_PREFACE, sizeof(STATE_STRING_PREFACE));
+ 	curr += sizeof(STATE_STRING_PREFACE) - 1;
  
-+static void btrfs_rollback_sprout(struct btrfs_fs_info *fs_info,
-+				  struct btrfs_fs_devices *seed_devices)
-+{
-+	struct btrfs_fs_devices *fs_devices = fs_info->fs_devices;
-+	struct btrfs_super_block *disk_super = fs_info->super_copy;
-+	struct btrfs_device *device;
-+	u64 super_flags;
-+
-+	lockdep_assert_held(&uuid_mutex);
-+	lockdep_assert_held(&fs_devices->device_list_mutex);
-+
-+	list_del_init(&seed_devices->seed_list);
-+	list_splice_init_rcu(&seed_devices->devices, &fs_devices->devices, synchronize_rcu);
-+	list_for_each_entry(device, &fs_devices->devices, dev_list) {
-+		device->fs_devices = fs_devices;
-+	}
-+
-+	fs_devices->seeding = true;
-+	fs_devices->num_devices = seed_devices->num_devices;
-+	fs_devices->open_devices = seed_devices->open_devices;
-+	fs_devices->missing_devices = seed_devices->missing_devices;
-+	fs_devices->rotating = seed_devices->rotating;
-+	fs_devices->latest_dev = seed_devices->latest_dev;
-+
-+	memcpy(fs_devices->fsid, seed_devices->fsid, BTRFS_FSID_SIZE);
-+	memcpy(fs_devices->metadata_uuid, seed_devices->metadata_uuid, BTRFS_FSID_SIZE);
-+	memcpy(disk_super->fsid, seed_devices->fsid, BTRFS_FSID_SIZE);
-+
-+	super_flags = (btrfs_super_flags(disk_super) | BTRFS_SUPER_FLAG_SEEDING);
-+	btrfs_set_super_flags(disk_super, super_flags);
-+
-+	seed_devices->opened = 0;
-+	free_fs_devices(seed_devices);
-+}
-+
- /*
-  * Store the expected generation for seed devices in device items.
-  */
-@@ -3032,6 +3067,8 @@ int btrfs_init_new_device(struct btrfs_fs_info *fs_info, const char *device_path
- 				    orig_super_total_bytes);
- 	btrfs_set_super_num_devices(fs_info->super_copy,
- 				    orig_super_num_devices);
-+	if (seeding_dev)
-+		btrfs_rollback_sprout(fs_info, seed_devices);
- 	mutex_unlock(&fs_info->chunk_mutex);
- 	mutex_unlock(&fs_info->fs_devices->device_list_mutex);
- error_trans:
+-	for_each_set_bit(bit, &fs_state, sizeof(fs_state)) {
+-		WARN_ON_ONCE(bit >= BTRFS_FS_STATE_COUNT);
+-		if ((bit < BTRFS_FS_STATE_COUNT) && fs_state_chars[bit]) {
++	for_each_set_bit(bit, &fs_state, BTRFS_FS_STATE_COUNT) {
++		if (fs_state_chars[bit]) {
+ 			*curr++ = fs_state_chars[bit];
+ 			states_printed = true;
+ 		}
 -- 
 2.53.0
 
