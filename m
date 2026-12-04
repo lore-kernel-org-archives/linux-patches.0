@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379697;
-	b=SMSNzF0PQL85IBZxZ2d3dg+digEYLzk5OW/hkSxuMiCTzYnyMIrnJCZTARHVcslw2aNu
-	 FCo1uK9Wip1mGT0NYLjOupv/LTHL9i0Q8UR4zD2jiVDlkkaaHuwf70CDdWU8JEBaPYWff
-	 cKu4JEhSTdeWI8U5xwUU4gDKS9n421sM8Vz4QPOll4xD/6vF+IBL1N8lIeeut4LWw4hdm
-	 HP38KlMqvlzma3qF3t8ZkrPbuJMKZqkdQkm0NNz6wzfsHamRVT7oM8BrtOfgy1ZHZfUkp
-	 LjTCEysVEhYM5EhyxF0HWw+3eKeVoChMbTeY97sCh4V8rew/AmfF8PIEM9F9ijHO6VA==
+	t=1796379699;
+	b=eVcHRdAMyhw84FL4LqbpJYfZYZvRNpoLB8Ig9I2Qnkker2OEMvM+kt7ZPg2EyF9vJfln
+	 8aMQW6RqlNd+qDUQ4eT3IplCwtTS3oR+G56fk86uBmlf2/nxZieLAvUIKjyM8zVS+0OvX
+	 zWSbvC36miw2Z35ffx8izYlH4FSNuscPYC2dLsKamJlG3I+cMfIHJu7qB/iiHzuDq1f3Y
+	 yCtAt5rpcESxV/GA52hzrv9dBASB1KqLjf+QOM/8l7Dq3bnEI5F4ASTi6ZTeqhN+SSeg6
+	 eZ+BXqdXCNMcjBkYzwvMUDBhPN9szYsjPS2/UTEnIKPtH3mP2Yfr30TKd+AOQByLvcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379699;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0SCg0wkfcr5vZuO43ApRBZO7p6Yu06OZ4/4vcYkvg9s=;
-	b=3t25sWNmBRGOUumA9ektudeFzEm/6tv1pD1j6rWwA6fzJatPylASJuavG8HCK/FLuk+o
-	 92f5jKI+FkAYg8458/gjAtCMgH3mFjDKyUkUJZf7qjZTy2zvgcGPZIuo6qbvn/DQmqx7b
-	 3RPs1Yt8kvfYKRbsotvk7TOpMl0lErziTrWVU9QdHqP51ttZWoahPc5vsk9bHJ9XHUjca
-	 ibT1Td9+tMCXukjA80J5837zjhMz8SQPYkDlIu2IkXO80LGc15Y+UlctInTP7r1I8Ud11
-	 a0YY9xsx56nlJ+e1B4Pep0DW3sBgwf1zXSMZYAcKexiXls73FHNk7dMYBsXlasQXeew==
+	bh=p9uhYxmm2AOY7Og0hdJw6E65TYKE8ctKrf62fiS3CdY=;
+	b=Hh1f1+7hp6QG4fqm70eSE2AoDcsGJC4OpG2P4qqZuTYOaY0o1PJXRuOt6jYcxGox9hHW
+	 G29rvcfBpB5LSeA0KfI/WBVUWzCX/ZZIKG+CBaJPxkqR5knsP7lr0pQaemPYNy/8ndbYQ
+	 xIzH6rN5qfsrFDozUGAm0M0cpikFl7fuajnJmuU+0MdudzjtRRSriZQwUJ33mQhJjE64v
+	 BsyqtX1tSp9X7W2novAHlZnyqjOukTZ7EyaYw68IbGdU7SARBRRMmZnkaZM5HRYOGPrhQ
+	 Z50R0sKVBaQ162PMCn88lvWvoBBZjqCE/3Ae/+3Bl/dDHkJnj1LshUeycrbQVCVEE0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cFxazV3Q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u+GWdvhm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52EA5606A322;
-	Fri,  4 Dec 2026 10:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99618606A322;
+	Fri,  4 Dec 2026 10:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cFxazV3Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C02831F000C2;
-	Fri,  4 Dec 2026 10:21:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u+GWdvhm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11DE41F000C2;
+	Fri,  4 Dec 2026 10:21:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379697;
-	bh=0SCg0wkfcr5vZuO43ApRBZO7p6Yu06OZ4/4vcYkvg9s=;
+	s=korg; t=1796379699;
+	bh=p9uhYxmm2AOY7Og0hdJw6E65TYKE8ctKrf62fiS3CdY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cFxazV3Qvioowo/7MiXguQ06zkpKlBlT1WIKeD+L6Bcnxg9t/cVWgQqiJJjHJ0IWQ
-	 ZLahH2wBu5No5w7vQPtroashXIIAFk9qEkc4fI/2bedC4cOl0j0EWD47JkjYx2IxKH
-	 N3JmQ795XKz4rix8EyJIDU3cakikmTgqr8OfPMpQ=
+	b=u+GWdvhmGQwMTexRrt5VNWkjpY4Hcs3P23aiXgJ8RrgZ3kN8k2Rx10SIjVcS9IRdd
+	 XRIo8ndPBzGTTJzYfrTEeSbF4GZtFM/tYAp+MoIcKUobdybyFRj4EcIss6+7PFIYFL
+	 AnskbNsLhtsoWce3lpiK2StmiuA54Nis8f+fBXBA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hazley Samsudin <hazleycryilis@gmail.com>,
-	David Ahern <dsahern@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0049/1167] seg6: fix transport header for inner IPv4 with IP options
-Date: Fri,  4 Dec 2026 18:51:16 +0900
-Message-ID: <20261204100703.343743776@linuxfoundation.org>
+Subject: [PATCH 6.6 0050/1167] gpio: omap: Propagate runtime PM failures in probe and request
+Date: Fri,  4 Dec 2026 18:51:17 +0900
+Message-ID: <20261204100703.369517260@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,203 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 5838f10563d58afca6711edb5e4eda968ca181d9 ]
+[ Upstream commit 05be1a99d6d68b24cbe24a191e1af67c70193ac3 ]
 
-The End.DT4, End.DT46 (its IPv4 path only) and End.DX4 behaviors set the
-transport header of the decapsulated IPv4 packet at a fixed 20 bytes, the
-size of an IPv4 header without options. They do not validate the header
-length either. With options, the transport header points at the first
-option byte. The effects include:
-- ping -R sends an echo request with a 60-byte IPv4 header to a local
-  address through an End.DT4 or an End.DX4 SID. Since icmp_rcv()
-  computes the ICMP checksum from the first option byte, the request
-  fails the check and is counted in IcmpInCsumErrors.
-- A UDP datagram can reach a port that an iptables rule drops. The rule
-  checks the UDP header after the full IPv4 header, while the socket
-  lookup reads it at the fixed 20-byte offset.
-- With an inbound AH state, ah_input() reads the AH header at the fixed
-  20-byte offset, but copies the IPv4 header over it with the length in
-  the IHL field. A packet shorter than that length can make ah_input()
-  write past the end of the data, into skb_shared_info when the skb has
-  no tailroom.
+pm_runtime_get_sync() can fail when the OMAP PM domain cannot
+resume a GPIO controller, but omap_gpio_probe() and
+omap_gpio_request() ignore its return value.
 
-Validate the inner IPv4 header length with the new helper
-seg6_validate_iphdr_len() and set the transport header at that length. A
-packet that is not IPv4, whose header length field is below 5, or whose
-header is truncated, is dropped with a drop reason. The fix is limited to
-the header length, which the transport header relies on. Other checks done
-on IPv4 input, such as the header checksum, the total length and the IP
-options, are not addressed here.
+Consequently, probe can register a GPIO controller despite a failed
+resume, while a GPIO request can report success and modify GPIO
+state even though runtime-PM acquisition failed.
 
-Found by code inspection while reviewing commit 44930446dde4 ("ipv6: seg6:
-clear IPv4 control block on IPIP decapsulation"), as a pre-existing issue
-that Sashiko also reported on v2 of that patch. Without this patch, a
-bpftrace probe on ah_input() shows the reporter's reproducer packet
-written into skb_shared_info. With it, that packet is dropped before
-ah_input(), ping -R no longer fails the ICMP checksum, the UDP datagram
-reaches its real port, and the SRv6 selftests still pass. These effects
-reproduce on an unmodified kernel, without error injection.
+Use pm_runtime_resume_and_get() in both paths and propagate
+resume errors. On probe failure, disable runtime PM and unprepare
+the debounce clock when applicable.
 
-Fixes: 891ef8dd2a8d ("ipv6: sr: implement additional seg6local actions")
-Fixes: 664d6f86868b ("seg6: add support for the SRv6 End.DT4 behavior")
-Reported-by: Hazley Samsudin <hazleycryilis@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260809221915.2ffc1ecd0f445fcb70270e31@uniroma2.it/
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Link: https://patch.msgid.link/20261028171511.35-1-andrea.mayer@uniroma2.it
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reproduced both failures on QEMU N800 by injecting -EIO from the
+OMAP PM-domain resume callback. The original driver continues
+probe and accepts the GPIO request - while the patched driver
+rejects both operations with -EIO. Normal GPIO controller
+registration continues to work without fault injection.
+
+Fixes: 77640aabd755 ("OMAP: GPIO: Implement GPIO as a platform device")
+Fixes: 55b93c32520d ("gpio/omap: use pm-runtime framework")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Link: https://patch.msgid.link/20261029103626.1527919-2-thnkslprpt@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/seg6_local.c | 69 +++++++++++++++++++++++++++++++++----------
- 1 file changed, 53 insertions(+), 16 deletions(-)
+ drivers/gpio/gpio-omap.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index 6986553af342f..24f5ff3ae4286 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -149,9 +149,7 @@ struct seg6_end_dt_info {
- 	int vrf_ifindex;
- 	int vrf_table;
- 
--	/* tunneled packet family (IPv4 or IPv6).
--	 * Protocol and header length are inferred from family.
--	 */
-+	/* tunneled packet family (IPv4 or IPv6) */
- 	u16 family;
- };
- 
-@@ -969,6 +967,40 @@ static int input_action_end_dx6(struct sk_buff *skb,
- 	return -EINVAL;
- }
- 
-+/* Validate the length of the IPv4 header at skb->data (which must point to
-+ * the network header) and report that length, options included.
-+ * Only the version, the header length and the presence of the whole header
-+ * are checked.
-+ * The length is written only when SKB_NOT_DROPPED_YET is returned.
-+ *
-+ * skb pointers may change: after this call, the caller must evaluate again
-+ * any pointer into the packet data.
-+ */
-+static enum skb_drop_reason
-+seg6_validate_iphdr_len(struct sk_buff *skb, int *hdrlen)
-+{
-+	enum skb_drop_reason reason;
-+	const struct iphdr *iph;
-+	int len;
-+
-+	reason = pskb_may_pull_reason(skb, sizeof(struct iphdr));
-+	if (reason)
-+		return reason;
-+
-+	iph = ip_hdr(skb);
-+	if (iph->version != 4 || iph->ihl < 5)
-+		return SKB_DROP_REASON_IP_INHDR;
-+
-+	len = ip_hdrlen(skb);
-+
-+	reason = pskb_may_pull_reason(skb, len);
-+	if (reason)
-+		return reason;
-+
-+	*hdrlen = len;
-+	return SKB_NOT_DROPPED_YET;
-+}
-+
- static int input_action_end_dx4_finish(struct net *net, struct sock *sk,
- 				       struct sk_buff *skb)
+diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
+index 772fddc02b818..a23b3195af1d1 100644
+--- a/drivers/gpio/gpio-omap.c
++++ b/drivers/gpio/gpio-omap.c
+@@ -814,8 +814,11 @@ static int omap_gpio_request(struct gpio_chip *chip, unsigned offset)
  {
-@@ -998,14 +1030,18 @@ static int input_action_end_dx4_finish(struct net *net, struct sock *sk,
- static int input_action_end_dx4(struct sk_buff *skb,
- 				struct seg6_local_lwt *slwt)
- {
-+	SKB_DR(reason);
-+	int hdrlen;
-+
- 	if (!decap_and_validate(skb, IPPROTO_IPIP))
- 		goto drop;
+ 	struct gpio_bank *bank = gpiochip_get_data(chip);
+ 	unsigned long flags;
++	int ret;
  
--	if (!pskb_may_pull(skb, sizeof(struct iphdr)))
-+	reason = seg6_validate_iphdr_len(skb, &hdrlen);
-+	if (reason)
- 		goto drop;
+-	pm_runtime_get_sync(chip->parent);
++	ret = pm_runtime_resume_and_get(chip->parent);
++	if (ret < 0)
++		return ret;
  
- 	skb->protocol = htons(ETH_P_IP);
--	skb_set_transport_header(skb, sizeof(struct iphdr));
-+	skb_set_transport_header(skb, hdrlen);
- 	nf_reset_ct(skb);
+ 	raw_spin_lock_irqsave(&bank->lock, flags);
+ 	omap_enable_gpio_module(bank, offset);
+@@ -1466,7 +1469,13 @@ static int omap_gpio_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, bank);
  
- 	if (static_branch_unlikely(&nf_hooks_lwtunnel_enabled))
-@@ -1015,7 +1051,7 @@ static int input_action_end_dx4(struct sk_buff *skb,
- 
- 	return input_action_end_dx4_finish(dev_net(skb->dev), NULL, skb);
- drop:
--	kfree_skb(skb);
-+	kfree_skb_reason(skb, reason);
- 	return -EINVAL;
- }
- 
-@@ -1150,16 +1186,24 @@ static struct sk_buff *end_dt_vrf_core(struct sk_buff *skb,
- 	struct seg6_end_dt_info *info = &slwt->dt_info;
- 	struct net_device *vrf;
- 	__be16 protocol;
-+	SKB_DR(reason);
- 	int hdrlen;
- 
- 	vrf = end_dt_get_vrf_rcu(skb, info);
- 	if (unlikely(!vrf))
- 		goto drop;
- 
-+	if (unlikely(info->family != AF_UNSPEC && info->family != family)) {
-+		pr_warn_once("seg6local: SRv6 End.DT* family mismatch");
-+		goto drop;
+ 	pm_runtime_enable(dev);
+-	pm_runtime_get_sync(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0) {
++		pm_runtime_disable(dev);
++		if (bank->dbck_flag)
++			clk_unprepare(bank->dbck);
++		return ret;
 +	}
-+
- 	switch (family) {
- 	case AF_INET:
- 		protocol = htons(ETH_P_IP);
--		hdrlen = sizeof(struct iphdr);
-+		reason = seg6_validate_iphdr_len(skb, &hdrlen);
-+		if (unlikely(reason))
-+			goto drop;
- 		break;
- 	case AF_INET6:
- 		protocol = htons(ETH_P_IPV6);
-@@ -1171,11 +1215,6 @@ static struct sk_buff *end_dt_vrf_core(struct sk_buff *skb,
- 		goto drop;
- 	}
  
--	if (unlikely(info->family != AF_UNSPEC && info->family != family)) {
--		pr_warn_once("seg6local: SRv6 End.DT* family mismatch");
--		goto drop;
--	}
--
- 	skb->protocol = protocol;
- 
- 	skb_dst_drop(skb);
-@@ -1186,7 +1225,7 @@ static struct sk_buff *end_dt_vrf_core(struct sk_buff *skb,
- 	return end_dt_vrf_rcv(skb, family, vrf);
- 
- drop:
--	kfree_skb(skb);
-+	kfree_skb_reason(skb, reason);
- 	return ERR_PTR(-EINVAL);
- }
- 
-@@ -1199,9 +1238,7 @@ static int input_action_end_dt4(struct sk_buff *skb,
- 	if (!decap_and_validate(skb, IPPROTO_IPIP))
- 		goto drop;
- 
--	if (!pskb_may_pull(skb, sizeof(struct iphdr)))
--		goto drop;
--
-+	/* end_dt_vrf_core() validates the inner IPv4 header length */
- 	skb = end_dt_vrf_core(skb, slwt, AF_INET);
- 	if (!skb)
- 		/* packet has been processed and consumed by the VRF */
+ 	if (bank->is_mpuio)
+ 		omap_mpuio_init(bank);
 -- 
 2.53.0
 
