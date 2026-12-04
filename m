@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381552;
-	b=nktrAppOAyhFwydVxvy2gZKrk6RH6djphtd5QUKu2d62F9XfxSXL8CjJ9782wqRvS6t7
-	 IH6DWTz7ldSErmMwEjp1Xvmc1hXc2m93Y0Wk2Tw1Dp1CeS8O0HAnJ8E9yPGSEW9XhEPz5
-	 C4HsvUjtdhUPdAndTCVjZUGeU/qWJnLCJowUCY3AowmXI0vM9tZ69Zkq9qHz0M4beJdQO
-	 SZblTmXlTzLGf9Y3fsyJyzIqhpZrql5yAd0/A3aWnnJlZo1O70Rudx8au14Acwxrb5OWw
-	 3QOdaNv6edsOGtYvY92hhZrc9Z1zKwuQUrpE/V3Vg122hSUTSTCKKXa5+oXFTU2Upfg==
+	t=1796381554;
+	b=CKXYlVRcWk463yqhR0pFsDb2u3bKRYYdsl/rEWzpTmKcKlHk8ZFEtFi+9hkinbFv3sF9
+	 996zdxImrlnVOwbkL9t51CBSD8DuaKlQrX8rv0uqFefaAQuGQwXgxCwW9CXgpG14rhjw6
+	 rcmjabQuAcoo9aTm13sGynSGBfjgkvBNntVjF8IDT+5/xe0AZhDmdmY5Py4BtJDX+eD75
+	 KChByxwjAbRpcFTyWYRA1e55fxPUsGXQ2gB0VBRiWZtj3gyqt8HchHmR+rNu/sVqCfQhr
+	 04SdDYZAc7EUATQDIUcBobukC6xEn9kRd45g1gUYA/UajUcBMkYgHDzZ42emECSH1/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CtJTLxJOUrLJoVNGW64Wgt7XqFEQVONA+oR/rwdq9aM=;
-	b=y0MuqykkpDVvcRY9adX5j8HZWuZcJWrNHcStPEMvv3FGn6j9yHmtfYPA1dsiADn2E6EG
-	 aErn1SeHNjdhZOvGQpipxRf2LKiw+Trii8+ONbr07cnhWEmQTVIJIZQGcxvVtMWl6Smzo
-	 PYtSsBqP1W14ssbv8OgvTgStBuwfuXxSrr96ziKLW3Kpkc5AQRPJRqEz882geQFz7rR/P
-	 TO30SJAGgwAi2J8r5zHTGiGdc9iD39ttJh9zvsGqwO/NgzjuNu9i2YG0qo/pWqGXtmaTV
-	 j/0E+yeNc1UE0sT0Seme28eIhLhkUHnpiMfRdFx+MvzWdULxyv15zKfm871HjZTRX+g==
+	bh=bZzzNZKRVc0ZysIlkTYkNdD7ZZW1JrWLhQla3YjrjV8=;
+	b=vSbNG/eZVJLFZmRtAWTupFTM9+FHedVEXNuv0Y0/TTTYDFvdS9dVqa1Afmuc7FGX9y/T
+	 4euU1LKcikJwazfqhlfrAVHwuIG28Og8TLwpacLchkiHKvSdVHFO+gopclJlWoJQhvxmN
+	 mJortLGqUR1EZkFjn1zGOmTpPw1NwnDRtHKpqvUFZp656pitRSLUO22GMJr/vHFb3uu7U
+	 i6rH+6toHOzGcdmsZKTVHbf3pQb9FEtXju37ZOGt1btYh/3k/Y2wWzjlm4CUu+nGEfZhD
+	 rrb9cGZMwE3bl9LSChpAXyyYM8elH7EZi9UxTo3aGAWinq0Q2Wv+uhM6Zy86ZyjHb3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U3D5xGde;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s+TtMVJi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B32606A32D;
-	Fri,  4 Dec 2026 10:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C1F606A32C;
+	Fri,  4 Dec 2026 10:52:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U3D5xGde
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3A691F000C2;
-	Fri,  4 Dec 2026 10:52:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s+TtMVJi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E04F1F000C2;
+	Fri,  4 Dec 2026 10:52:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381552;
-	bh=CtJTLxJOUrLJoVNGW64Wgt7XqFEQVONA+oR/rwdq9aM=;
+	s=korg; t=1796381554;
+	bh=bZzzNZKRVc0ZysIlkTYkNdD7ZZW1JrWLhQla3YjrjV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U3D5xGdeW+E+1M3MeXX91QXwLUAZaMQSBZyBoNOl+0AFKhqN2Etci+BrMZMYAkOo9
-	 eWddDrfqllv2V+QBgLA3+gHFYvZ77ULPsfRA6TcXVtMnjeYPwzdsRSH3FGXvwPJJVX
-	 e/TWM64ecS13hRV2D6asjxQV3l4yRLYVU4OIYiWw=
+	b=s+TtMVJiICWd9thD9odynEGXHqZCoO6pAJ5DQP9K/069TAiv/r9odgz4uBENue7DG
+	 kDYaV+kg8Off7F0fB/Ivk9cXdq5CT7kwA/zctsy/qfFsO8f20iZOWlPIt8cLZaYEbQ
+	 INCcMcwlJMdoTT0zmPt/B2JxZPhXQfHQXH9SrHKc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Vishwaroop A <va@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 074/703] spi: tegra210-quad: Check hardware status on timeout
-Date: Fri,  4 Dec 2026 18:59:33 +0900
-Message-ID: <20261204100629.694071255@linuxfoundation.org>
+Subject: [PATCH 6.18 075/703] spi: tegra210-quad: Unmap DMA buffers on transfer timeout
+Date: Fri,  4 Dec 2026 18:59:34 +0900
+Message-ID: <20261204100629.720170797@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,157 +70,72 @@ Content-Transfer-Encoding: 8bit
 
 From: Vishwaroop A <va@nvidia.com>
 
-[ Upstream commit 380fd29d57abe6679d87ec56babe65ddc5873a37 ]
+[ Upstream commit d04ad85dd8015713b0b2531b5b934fe67828d741 ]
 
-Under high system load, QSPI interrupts can be delayed or blocked on the
-target CPU, causing wait_for_completion_timeout() to report failure even
-though the hardware successfully completed the transfer.
+tegra_qspi_start_dma_based_transfer() maps the client TX/RX buffers with
+dma_map_single() via tegra_qspi_dma_map_xfer(). The matching unmap only
+happens in handle_dma_based_xfer(), which runs from the interrupt bottom
+half.
 
-When a timeout occurs, check the QSPI_RDY bit in QSPI_TRANS_STATUS to
-determine if the hardware actually completed the transfer. If so, manually
-invoke the completion handler to process the transfer successfully instead
-of failing it.
+When wait_for_completion_timeout() expires and tegra_qspi_handle_timeout()
+cannot establish that the hardware finished, it returns an error without
+the bottom half ever having run. Both transfer paths then abort the
+transfer with tegra_qspi_dma_stop(), reset the controller and clear
+curr_xfer, but never unmap the buffers. Every genuine transfer timeout
+therefore leaks the streaming DMA mappings for that chunk, which
+gradually exhausts the IOVA space on systems with an IOMMU in front of
+QSPI.
 
-This distinguishes lost/delayed interrupts from real hardware timeouts,
-preventing unnecessary failures of transfers that completed successfully.
+Unmap the transfer after stopping DMA on both timeout error paths. The
+unmap is placed after tegra_qspi_dma_stop() so the DMA engine is
+quiesced before the mappings go away.
 
+The recovery paths that do reach handle_dma_based_xfer() unmap there
+themselves. The preceding patch makes tegra_qspi_dma_unmap_xfer() a no-op
+once the mapping is released, so this cleanup cannot unmap twice or run
+against a chunk that was never mapped.
+
+Fixes: 921fc1838fb0 ("spi: tegra210-quad: Add support for Tegra210 QSPI controller")
+Cc: stable@vger.kernel.org # with "spi: tegra210-quad: Track DMA mapping state"
 Signed-off-by: Vishwaroop A <va@nvidia.com>
-Acked-by: Thierry Reding <treding@nvidia.com>
-Link: https://patch.msgid.link/20251028155703.4151791-4-va@nvidia.com
+Link: https://patch.msgid.link/20261026111412.3843954-4-va@nvidia.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
-Stable-dep-of: d04ad85dd801 ("spi: tegra210-quad: Unmap DMA buffers on transfer timeout")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-tegra210-quad.c | 100 +++++++++++++++++++++++++-------
- 1 file changed, 80 insertions(+), 20 deletions(-)
+ drivers/spi/spi-tegra210-quad.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/spi/spi-tegra210-quad.c b/drivers/spi/spi-tegra210-quad.c
-index a7f8fef7d8256..8caf17a32e397 100644
+index 8caf17a32e397..1b28dcce8372e 100644
 --- a/drivers/spi/spi-tegra210-quad.c
 +++ b/drivers/spi/spi-tegra210-quad.c
-@@ -1077,6 +1077,49 @@ static void tegra_qspi_transfer_end(struct spi_device *spi)
- 	tegra_qspi_writel(tqspi, tqspi->def_command1_reg, QSPI_COMMAND1);
- }
+@@ -1261,10 +1261,12 @@ static int tegra_qspi_combined_seq_xfer(struct tegra_qspi *tqspi,
+ 					dev_err(tqspi->dev, "transfer timeout\n");
  
-+static irqreturn_t handle_cpu_based_xfer(struct tegra_qspi *tqspi);
-+static irqreturn_t handle_dma_based_xfer(struct tegra_qspi *tqspi);
-+
-+/**
-+ * tegra_qspi_handle_timeout - Handle transfer timeout with hardware check
-+ * @tqspi: QSPI controller instance
-+ *
-+ * When a timeout occurs but hardware has completed the transfer (interrupt
-+ * was lost or delayed), manually trigger transfer completion processing.
-+ * This avoids failing transfers that actually succeeded.
-+ *
-+ * Returns: 0 if transfer was completed, -ETIMEDOUT if real timeout
-+ */
-+static int tegra_qspi_handle_timeout(struct tegra_qspi *tqspi)
-+{
-+	irqreturn_t ret;
-+	u32 status;
-+
-+	/* Check if hardware actually completed the transfer */
-+	status = tegra_qspi_readl(tqspi, QSPI_TRANS_STATUS);
-+	if (!(status & QSPI_RDY))
-+		return -ETIMEDOUT;
-+
-+	/*
-+	 * Hardware completed but interrupt was lost/delayed. Manually
-+	 * process the completion by calling the appropriate handler.
-+	 */
-+	dev_warn_ratelimited(tqspi->dev,
-+			     "QSPI interrupt timeout, but transfer complete\n");
-+
-+	/* Clear the transfer status */
-+	status = tegra_qspi_readl(tqspi, QSPI_TRANS_STATUS);
-+	tegra_qspi_writel(tqspi, status, QSPI_TRANS_STATUS);
-+
-+	/* Manually trigger completion handler */
-+	if (!tqspi->is_curr_dma_xfer)
-+		ret = handle_cpu_based_xfer(tqspi);
-+	else
-+		ret = handle_dma_based_xfer(tqspi);
-+
-+	return (ret == IRQ_HANDLED) ? 0 : -EIO;
-+}
-+
- static u32 tegra_qspi_cmd_config(bool is_ddr, u8 bus_width, u8 len)
- {
- 	u32 cmd_config = 0;
-@@ -1207,20 +1250,28 @@ static int tegra_qspi_combined_seq_xfer(struct tegra_qspi *tqspi,
- 					QSPI_DMA_TIMEOUT);
+ 					/* Abort transfer by resetting pio/dma bit */
+-					if (tqspi->is_curr_dma_xfer)
++					if (tqspi->is_curr_dma_xfer) {
+ 						tegra_qspi_dma_stop(tqspi);
+-					else
++						tegra_qspi_dma_unmap_xfer(tqspi, xfer);
++					} else {
+ 						tegra_qspi_pio_stop(tqspi);
++					}
  
- 			if (WARN_ON_ONCE(ret == 0)) {
--				dev_err_ratelimited(tqspi->dev,
--						    "QSPI Transfer failed with timeout\n");
--
--				/* Abort transfer by resetting pio/dma bit */
+ 					/* Reset controller if timeout happens */
+ 					tegra_qspi_reset(tqspi);
+@@ -1377,8 +1379,10 @@ static int tegra_qspi_non_combined_seq_xfer(struct tegra_qspi *tqspi,
+ 				/* Real timeout - clean up and fail */
+ 				dev_err(tqspi->dev, "transfer timeout\n");
+ 
 -				if (tqspi->is_curr_dma_xfer)
--					tegra_qspi_dma_stop(tqspi);
--				else
--					tegra_qspi_pio_stop(tqspi);
--
--				/* Reset controller if timeout happens */
--				tegra_qspi_reset(tqspi);
--
--				ret = -EIO;
--				goto exit;
-+				/*
-+				 * Check if hardware completed the transfer
-+				 * even though interrupt was lost or delayed.
-+				 * If so, process the completion and continue.
-+				 */
-+				ret = tegra_qspi_handle_timeout(tqspi);
-+				if (ret < 0) {
-+					/* Real timeout - clean up and fail */
-+					dev_err(tqspi->dev, "transfer timeout\n");
-+
-+					/* Abort transfer by resetting pio/dma bit */
-+					if (tqspi->is_curr_dma_xfer)
-+						tegra_qspi_dma_stop(tqspi);
-+					else
-+						tegra_qspi_pio_stop(tqspi);
-+
-+					/* Reset controller if timeout happens */
-+					tegra_qspi_reset(tqspi);
-+
-+					ret = -EIO;
-+					goto exit;
++				if (tqspi->is_curr_dma_xfer) {
+ 					tegra_qspi_dma_stop(tqspi);
++					tegra_qspi_dma_unmap_xfer(tqspi, xfer);
 +				}
- 			}
  
- 			if (tqspi->tx_status ||  tqspi->rx_status) {
-@@ -1316,14 +1367,23 @@ static int tegra_qspi_non_combined_seq_xfer(struct tegra_qspi *tqspi,
- 		ret = wait_for_completion_timeout(&tqspi->xfer_completion,
- 						  QSPI_DMA_TIMEOUT);
- 		if (WARN_ON(ret == 0)) {
--			dev_err(tqspi->dev, "transfer timeout\n");
-+			/*
-+			 * Check if hardware completed the transfer even though
-+			 * interrupt was lost or delayed. If so, process the
-+			 * completion and continue.
-+			 */
-+			ret = tegra_qspi_handle_timeout(tqspi);
-+			if (ret < 0) {
-+				/* Real timeout - clean up and fail */
-+				dev_err(tqspi->dev, "transfer timeout\n");
- 
--			if (tqspi->is_curr_dma_xfer)
--				tegra_qspi_dma_stop(tqspi);
-+				if (tqspi->is_curr_dma_xfer)
-+					tegra_qspi_dma_stop(tqspi);
- 
--			tegra_qspi_handle_error(tqspi);
--			ret = -EIO;
--			goto complete_xfer;
-+				tegra_qspi_handle_error(tqspi);
-+				ret = -EIO;
-+				goto complete_xfer;
-+			}
- 		}
- 
- 		if (tqspi->tx_status ||  tqspi->rx_status) {
+ 				tegra_qspi_handle_error(tqspi);
+ 				ret = -EIO;
 -- 
 2.53.0
 
