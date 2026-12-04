@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382134;
-	b=irDbLg8zrYFQyEzPWDOoIglJ0cNFmdiSoDe3L5cNjtL0OCnbeaeV11/hDkwn2RH2XU6z
-	 Nj/iwq3iiBpMReYV98edM8uwP4gAUrABBTG8y2I5MdZkeWPNy0QOUH+B6gJQgXuSI+QT3
-	 3HJWtqpwlqlmzeAo8jxCKMSJ3up6ieMFkYy+rbp2mMVzXktKVArMq545bR/hUcj1Vuw//
-	 +ppwEWa8r9m9dYhK+rs0hirYvdOqH5XMKIf1vNetadOVL+HlqOBeO6juf+Kj3VWFLbIyC
-	 3HX5qxvgorsVVrdVxIoweKWVGPzN0Ccislx6eGnWxaqx5pxiPr3UonYA8WHfqMnifkw==
+	t=1796382136;
+	b=PJ9Id9MqGCoAZm9itbTrEO4dasO1MiRgpUoF3YudbGwRk1x/Fe/urBQ2Thy9ah3jmcYp
+	 OhU1LnkjC5ZdrTPBUPNFrvPeV1dEuw/k8s6NDsyVbAu8UxQzbZut8Y3uhwizITrAPVovm
+	 y0/UH+VstmCneJx5pxcOxADROfSxsa0DB0stHv40k2ev3/60mUOqF9OlEP76mxeoQuTsn
+	 f0XaFNwGUIemEidnJ++g/vaR6EUynAdnLtskg/3TJtgOZXsVRvn+TI/Fv17ME663xuQz5
+	 Nk+lB0fOQun1i2+ltY5DU4kjeJRCebLTh7cD3u7TxoUFLLkxMZ2CddnTJCnJFmpyVFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+AeqtLEfarAgwt2QcQiL2yU+NBvgwg8nwGjehxkK39I=;
-	b=MJs2ltevxYfYtWvJGhL14wQan77pXrdz1B7ahSLUiIZw+LP8VvcK8tKWjThts9ooL8TO
-	 SewDfUSCIzCRVkkS/Ka5dnePJ624cE/4LiZZxYisttPAfvVu4RUpVfrLHJdzoj58LS/0J
-	 SotwiU0DzgNvIhkIWpR2lNfS+EYakF3qUJSRFGeoaE2OFU2nq3zYxcL241vWChhhYtf1I
-	 /ygVREnIjYBNaTt9UuC5/oac55NAOqfuzdwB759eAoP+oAE554Mr2M4OYmbnWbU2MXu1O
-	 GjfjpeViKoCsTPsB7A5CAigS6ED5y6OcBwIy7sfW01KS+RcBgaGOwPS0CdfoifBajCQ==
+	bh=6ZymyVjwhok3GjupCqdFfH0QxrswpMH8TlhB4e+JKUs=;
+	b=julUUHjRvdnPn2OjWH6jXFpkiljfqFcc1jtQjZvdQg8/h+kHRf62U5jt/f0LyTvWb8BQ
+	 aC8zT7//yqGjIPHxQLBHVJq5vUxgrOuJqXocVO2Ld2vQdqExoRTKKk4/SnmlUaYM8muHa
+	 97of7X6V8j/ymOGtaxEoErwElvddizM+kKlszaE+VxD6O9Q9/GJV1x0wlSHXkF6lnssox
+	 bkD1jVHskoTV0JWhBHaA8mxCRuk/HyajjiJA8eQ2PzEsSjXcRWSPP2gLLJLEVmKlZ9Hs3
+	 WZP5F9vFKjLIJLPrRAjrhMuOd1fkjlUrzfw8VENgIEyYDuJQxjEmlqtY/EWzvrTquIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8VUn0fW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ftEkDD/M";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0E1606A322;
-	Fri,  4 Dec 2026 11:02:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668D6606A32C;
+	Fri,  4 Dec 2026 11:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8VUn0fW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985E21F000CE;
-	Fri,  4 Dec 2026 11:02:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ftEkDD/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39A21F000C2;
+	Fri,  4 Dec 2026 11:02:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382134;
-	bh=+AeqtLEfarAgwt2QcQiL2yU+NBvgwg8nwGjehxkK39I=;
+	s=korg; t=1796382136;
+	bh=6ZymyVjwhok3GjupCqdFfH0QxrswpMH8TlhB4e+JKUs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m8VUn0fW5FXcdOyRI/SORc+7T5rW9aoGMs2mS+z1PXDKwqOQtlBtnJH1M7zJEpk/J
-	 UBC9I9Kp7uA3ELA+eaQW7pdLDWmdLJjAQ6ATapfrM191t2+MQ5pduU7aif3Z7vTIg7
-	 P52fX0pcEi7Y+BXIlyTxA4zvKZ5zeubWBB+yQxRA=
+	b=ftEkDD/M8HMM2a6GNj12FW63S6+mkLxgxNC2GnTS/W3Cr1ZISVbJadjjyRGAIvc/p
+	 dq5/A9Q3+ytFD0P0vFX6akTMhN8rUoeZqQv456359uyVAOwOC9GrtK2afZo8XlUa7R
+	 QwgaDF23odjnC/X1y5T66rAhDCSdlL4Oczf9AXU0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Amelie Delaunay <amelie.delaunay@foss.st.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 272/703] arm64: dts: st: add PSCI idle state to STM32MP25 CPU domains
-Date: Fri,  4 Dec 2026 19:02:51 +0900
-Message-ID: <20261204100635.016646303@linuxfoundation.org>
+Subject: [PATCH 6.18 317/703] bpf: Fail loads from a network header that was not set
+Date: Fri,  4 Dec 2026 19:03:36 +0900
+Message-ID: <20261204100636.210757924@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,74 +67,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Patrick Delaunay <patrick.delaunay@foss.st.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit ab4ce1d0630f677032d7e20d27c80ecfbd9960cb ]
+[ Upstream commit 766907cdaeefb57faddc5d09a49bdd4ce20a6272 ]
 
-Define a PSCI CPU suspend state and reference it from both STM32MP25
-CPU power domains.
+skb->network_header is 0 until something sets it. Loads at SKF_NET_OFF
+and bpf_skb_load_bytes_relative() start at skb->head then, and read
+headroom that nobody has written. qrtr and AF_XDP in copy mode make such
+skbs.
 
-In OSI mode, PSCI power domains are initialized as off. The idle-state
-allows the CPU power-domain governor to manage them, avoiding probe
-stalls for devices that depend on the cluster power domain, including
-SDMMC1.
+Fail the load, like for the MAC header. A network header at skb->head
+counts as set when skb->data or the MAC header is there too. CAN and
+6LoWPAN make such skbs.
 
-Fixes: 9c8d852dabbd ("arm64: dts: st: add power domain on stm32mp25")
-Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Tested-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
-Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
-Link: https://lore.kernel.org/r/20261119185544.v2.1.Ia5e0774883d237f5825b7090962b454294922558@changeid
-Signed-off-by: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Fixes: 2e07fa9cd3ba ("[SK_BUFF]: Use offsets for skb->{mac,network,transport}_header on 64bit architectures")
+Fixes: 0f5d82f187e1 ("net/filter: Permit reading NET in load_bytes_relative when MAC not set")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-40-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/boot/dts/st/stm32mp251.dtsi | 14 ++++++++++++++
- arch/arm64/boot/dts/st/stm32mp253.dtsi |  1 +
- 2 files changed, 15 insertions(+)
+ include/linux/filter.h | 9 +++++++++
+ kernel/bpf/core.c      | 2 ++
+ net/core/filter.c      | 5 ++++-
+ 3 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/st/stm32mp251.dtsi b/arch/arm64/boot/dts/st/stm32mp251.dtsi
-index 323ac04b550a6..8c055548c79ff 100644
---- a/arch/arm64/boot/dts/st/stm32mp251.dtsi
-+++ b/arch/arm64/boot/dts/st/stm32mp251.dtsi
-@@ -25,6 +25,19 @@ cpu0: cpu@0 {
- 			power-domains = <&CPU_PD0>;
- 			power-domain-names = "psci";
- 		};
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 59a029db56059..623092e20305e 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -976,6 +976,15 @@ static inline void bpf_restore_data_end(
+ 	cb->data_end = saved_data_end;
+ }
+ 
++/*
++ * If nothing has set the header, it points to headroom that was not written.
++ * The packet starts at skb->head when skb->data or the MAC header is there.
++ */
++static inline bool bpf_skb_has_network_header(const struct sk_buff *skb)
++{
++	return skb->network_header || !skb->mac_header || !skb_headroom(skb);
++}
 +
-+		idle-states {
-+			entry-method = "psci";
-+
-+			cpu_sleep: cpu-sleep {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x00000002>;
-+				local-timer-stop;
-+				entry-latency-us = <150>;
-+				exit-latency-us = <200>;
-+				min-residency-us = <1000>;
-+			};
-+		};
- 	};
+ static inline u8 *bpf_skb_cb(const struct sk_buff *skb)
+ {
+ 	/* eBPF programs may read/write skb->cb[] area to transfer meta
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 14d468049b6c2..f6caaa1014e3e 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -80,6 +80,8 @@ void *bpf_internal_load_pointer_neg_helper(const struct sk_buff *skb, int k, uns
+ 	u8 *ptr = NULL;
  
- 	arm-pmu {
-@@ -145,6 +158,7 @@ psci {
+ 	if (k >= SKF_NET_OFF) {
++		if (unlikely(!bpf_skb_has_network_header(skb)))
++			return NULL;
+ 		ptr = skb_network_header(skb) + k - SKF_NET_OFF;
+ 	} else if (k >= SKF_LL_OFF) {
+ 		if (unlikely(!skb_mac_header_was_set(skb)))
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 3f5a9831e7ca4..e0a280cec411d 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -233,7 +233,8 @@ static int bpf_skb_load_helper_convert_offset(const struct sk_buff *skb, int off
+ 		return offset;
  
- 		CPU_PD0: power-domain-cpu0 {
- 			#power-domain-cells = <0>;
-+			domain-idle-states = <&cpu_sleep>;
- 			power-domains = <&CLUSTER_PD>;
- 		};
+ 	if (offset >= SKF_NET_OFF)
+-		return offset - SKF_NET_OFF + skb_network_offset(skb);
++		return bpf_skb_has_network_header(skb) ?
++		       offset - SKF_NET_OFF + skb_network_offset(skb) : INT_MIN;
  
-diff --git a/arch/arm64/boot/dts/st/stm32mp253.dtsi b/arch/arm64/boot/dts/st/stm32mp253.dtsi
-index eeceb086252bf..96483733d7a86 100644
---- a/arch/arm64/boot/dts/st/stm32mp253.dtsi
-+++ b/arch/arm64/boot/dts/st/stm32mp253.dtsi
-@@ -26,6 +26,7 @@ arm-pmu {
- 	psci {
- 		CPU_PD1: power-domain-cpu1 {
- 			#power-domain-cells = <0>;
-+			domain-idle-states = <&cpu_sleep>;
- 			power-domains = <&CLUSTER_PD>;
- 		};
- 	};
+ 	if (offset >= SKF_LL_OFF && skb_mac_header_was_set(skb))
+ 		return offset - SKF_LL_OFF + skb_mac_offset(skb);
+@@ -1864,6 +1865,8 @@ BPF_CALL_5(bpf_skb_load_bytes_relative, const struct sk_buff *, skb,
+ 		start = skb_mac_header(skb);
+ 		break;
+ 	case BPF_HDR_START_NET:
++		if (unlikely(!bpf_skb_has_network_header(skb)))
++			goto err_clear;
+ 		start = skb_network_header(skb);
+ 		break;
+ 	default:
 -- 
 2.53.0
 
