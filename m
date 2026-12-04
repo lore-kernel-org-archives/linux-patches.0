@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384644;
-	b=mo+40tqWniJRhalRdVs7xKAwYEJk30HPVKYkdedKYI5KEAVDVkNT0S7Kegpgwi1caj5O
-	 x3Y8Azb/YUkRgOaOxNpKolDPEmCF2fqMUE8qXxrY0QVRLd2UP7FQZ689/OV8YwXqOZzi6
-	 XFzDWeJENofcqrf5Zw7o3gPLPf0X2tykG9dv4YQr3kxs8Ib8oiZ+yXNp0WmVaMbmV+Y0F
-	 tmU2QIFpAcplRoiuxehU7HGBA3ruV0hgh02ACnKfR4/LS84YdOaQYwhUWWwsQtOr3vbGc
-	 AY1JHSNUiru3yFJodI56lIn7JU96tkWxTnDA3wLF34cOYzCsn1kQ4gUA9JUl/E3OVAQ==
+	t=1796384647;
+	b=QNLPfvDrVZH2aMIp7D6cflgsbSeLzAOr2EWG3dc5TEw1xX/7dR4BnO0g+RIeoPbkX5pP
+	 MdAejxHKP8p6o7/DcbT01xQ7IY1OVzPpf3v1Oq/Yx6dTUyyAj5m+6NFj69xP+FMc9vA4Q
+	 wYizOSvnMSgcr24Lx4hCGv5U6BDy3yhbDymMe0QhQU3JXB1YERP32Z9gejEpuylYWYrhG
+	 Sw7uI5fORq0pcQONnakOD/hdd9EUtY9xBFkjzwQ8UU0YR8uZT1YA97eLUomUbdMBw9SGC
+	 rz7GsNCM2aos2hBGX2IowZUOYz8MSjJQIi15o8lfTsF8erCP2fzCqPE7b610Z+CoMUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384647;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZXcXcW0UPB+YGc/l4aub9OIL6KkS0c4eCq5oT9VrFdA=;
-	b=XMjnfP3HnLiASxaXWeppfY008GAXxX6WWSGZ9PU2cPCLQmYoy6sC5Fx0vH+V67WxYBX4
-	 HzWyUY6XiAZI3BobmbJg0W5+3xy2uWUOquP3//VoWT94nbZWy7EFppiC13O2xRnYe02b1
-	 QR+cotSNwQSeC/LNT6grpcLTAACmNpl0aagej1r0TOmEnQLrsdoyi9I7cLExU9wXtIkoP
-	 KZEGHAyOWFv28fsVb7VnLP/bQbZydlV/LleBQwGuvI+T2PnuhsebI6SwCSMBLCfrJUDjy
-	 i9RhJFSIuGR25UxjCfqgXZbstGpQHnfJMtFmzdG1ozCpWR4bIgcej1Gh9LqnmlaMpBw==
+	bh=NYZD4C6G/M0QJXr4GV77ocygC4fcKkQ4xAg0PWB5Qrw=;
+	b=WtABnqjU6nd8F1YyAOJ1EZIDRK0+ZghUY2wxxSObORoo42nDWHP3uh+YJyGN3gw35ema
+	 kAuyV9DL2PNqDHPXnHi2/9uOh786efyqMa8N2shb1vuzsgDhEBfemf2ZwGV1A10JrR2cK
+	 vrgj7idhR1w9KwzpwA3QiTIPuqCJrPnmhfw7LJA4WXX6iJwkPtsNMflFoLxJGo47bn+Kx
+	 9HM69pKRb7V9cpysIrjJDoJEOhf6POYpAOq4XlzPaK/oCyIKwFVrVuhYYBUPM2+Bolgor
+	 O+TMWcVk/tVnJdyKiWXsnuYQqzS8/ttWCi1rRqwGm89KazZel+sS1TCTM3Kdvp58ZSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MFuKtecB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nkzTcObR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EEA606A337;
-	Fri,  4 Dec 2026 11:44:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34106606A336;
+	Fri,  4 Dec 2026 11:44:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MFuKtecB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D05E1F00A02;
-	Fri,  4 Dec 2026 11:44:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nkzTcObR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416E71F00934;
+	Fri,  4 Dec 2026 11:44:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384644;
-	bh=ZXcXcW0UPB+YGc/l4aub9OIL6KkS0c4eCq5oT9VrFdA=;
+	s=korg; t=1796384646;
+	bh=NYZD4C6G/M0QJXr4GV77ocygC4fcKkQ4xAg0PWB5Qrw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MFuKtecB8lUlmxDj61aZuEXs/8uDJryHjAnX1/gp0PkQgAAt4nyj6949sKF2SH0Yu
-	 6aNWialZ4YfOXfNuwc8JBz2HBZM7Rw7EclJHdLBqtl3EWlet11CUNUjVQiuQyUNe3v
-	 15Cmm8DT/JNMKYZstATdSGBT82RBpT/eblxzaU1M=
+	b=nkzTcObRYpEO6djK9F1UqmFjdCNThG73xq2jZedoSbU80IBMxujz76NJTq/5Cfup/
+	 qhku20xcyIaalWr3od75Y2jAENqIEaxv5cB31vnEQW4WpNAhpNiPpSEf0QIWoJQJWY
+	 nUm3E0yLGaFQB2yAM0dQij8Xk/wPPSXI9o57nx8E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Kyle Zeng <kylebot@openai.com>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0232/1167] net: protect negative destination advice with RCU
-Date: Fri,  4 Dec 2026 18:54:19 +0900
-Message-ID: <20261204100708.114481835@linuxfoundation.org>
+Subject: [PATCH 6.6 0233/1167] net: require a full socket in sock_confirm_neigh()
+Date: Fri,  4 Dec 2026 18:54:20 +0900
+Message-ID: <20261204100708.138264564@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,55 +72,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 4b77d2792c3e482afa108c08f224ea6fa396d80b ]
+[ Upstream commit c78b47704934e44442f4e48bfdcc99039e3b85a5 ]
 
-SO_CNX_ADVICE calls __dst_negative_advice() while holding the socket
-lock. Connected UDP sends can still invalidate or replace sk_dst_cache
-without that lock. A concurrent sk_dst_check() can drop the final
-destination reference and allow an RCU callback to destroy it while
-__dst_negative_advice() retains only a borrowed pointer. This can cause
-a use-after-free while accessing dst->ops or running the negative_advice
-callback.
+An skb can retain dst_pending_confirm after its original output and
+socket owner have changed. For example, a raw MSG_CONFIRM packet can
+cross veth, have a TCP request socket assigned by TPROXY, and be bridged
+into gretap. Neighbor output for the outer packet then calls
+sock_confirm_neigh() with the request socket in skb->sk.
 
-The writer-side ordering fixed by commit 92f1655aa2b2 ("net: fix
-__dst_negative_advice() race") does not protect this reader from an
-independent cache replacement.
+The helper unconditionally treats a non-NULL skb->sk as a full socket
+when accessing sk_dst_pending_confirm. TCP request and TIME_WAIT sockets
+do not contain that field. This produces an out-of-bounds four-byte read
+and, if the word is nonzero, an out-of-bounds four-byte zero write. A
+KASAN-enabled kernel reports:
 
-Hold an RCU read-side critical section across the lookup and callback.
-This follows the datagram release callbacks and covers IPv4, IPv6, and
-XFRM advice without changing cache-reset or reference-ownership rules.
+  BUG: KASAN: slab-out-of-bounds in ip_finish_output2+0xc9f/0xd60
+  Read of size 4 at addr ffff8880bdc3d880 by task tproxy_dst_conf/1771
 
-Fixes: a87cb3e48ee8 ("net: Facility to report route quality of connected sockets")
+Require sk_fullsock() before accessing the socket field, moving the
+existing helper earlier in the header to make it available here. Keep
+neigh_confirm() independent of the socket type so the skb's neighbor
+confirmation still works, including for socketless packets. This also
+covers the IPv6, VRF, and BPF neighbor-output callers.
+
+Fixes: 4ff0620354f2 ("net: add dst_pending_confirm flag to skbuff")
 Signed-off-by: Kyle Zeng <kylebot@openai.com>
 Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261104131744.1056562-1-edumazet@kernel.org
+Link: https://patch.msgid.link/20261104132900.1071940-1-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/sock.h | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ include/net/sock.h | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/include/net/sock.h b/include/net/sock.h
-index 78e4bfbd3d7ae..0d31cf3652f7a 100644
+index 0d31cf3652f7a..3bec786cf6967 100644
 --- a/include/net/sock.h
 +++ b/include/net/sock.h
-@@ -2250,10 +2250,13 @@ sk_dst_get(const struct sock *sk)
+@@ -2305,6 +2305,14 @@ struct dst_entry *__sk_dst_check(struct sock *sk, u32 cookie);
  
- static inline void __dst_negative_advice(struct sock *sk)
+ struct dst_entry *sk_dst_check(struct sock *sk, u32 cookie);
+ 
++/* This helper checks if a socket is a full socket,
++ * ie _not_ a timewait or request socket.
++ */
++static inline bool sk_fullsock(const struct sock *sk)
++{
++	return (1 << sk->sk_state) & ~(TCPF_TIME_WAIT | TCPF_NEW_SYN_RECV);
++}
++
+ static inline void sk_dst_confirm(struct sock *sk)
  {
--	struct dst_entry *dst = __sk_dst_get(sk);
-+	struct dst_entry *dst;
+ 	if (!READ_ONCE(sk->sk_dst_pending_confirm))
+@@ -2316,7 +2324,8 @@ static inline void sock_confirm_neigh(struct sk_buff *skb, struct neighbour *n)
+ 	if (skb_get_dst_pending_confirm(skb)) {
+ 		struct sock *sk = skb->sk;
  
-+	rcu_read_lock();
-+	dst = __sk_dst_get(sk);
- 	if (dst && dst->ops->negative_advice)
- 		dst->ops->negative_advice(sk, dst);
-+	rcu_read_unlock();
+-		if (sk && READ_ONCE(sk->sk_dst_pending_confirm))
++		if (sk && sk_fullsock(sk) &&
++		    READ_ONCE(sk->sk_dst_pending_confirm))
+ 			WRITE_ONCE(sk->sk_dst_pending_confirm, 0);
+ 		neigh_confirm(n);
+ 	}
+@@ -2921,14 +2930,6 @@ skb_sk_is_prefetched(struct sk_buff *skb)
+ #endif /* CONFIG_INET */
  }
  
- static inline void dst_negative_advice(struct sock *sk)
+-/* This helper checks if a socket is a full socket,
+- * ie _not_ a timewait or request socket.
+- */
+-static inline bool sk_fullsock(const struct sock *sk)
+-{
+-	return (1 << sk->sk_state) & ~(TCPF_TIME_WAIT | TCPF_NEW_SYN_RECV);
+-}
+-
+ static inline bool
+ sk_is_refcounted(struct sock *sk)
+ {
 -- 
 2.53.0
 
