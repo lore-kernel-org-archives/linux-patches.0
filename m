@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381184;
-	b=diELYOTB/RLz0T9Yx6zBUlExr/eGCh0pZiVYFALy9XyzwpEEiIZtQxZmCcN2dQcWMYLa
-	 ZxDNQ+OFkGmyDSl0iW2pz0J6Iy0ljR/+38IhChhILLUQ29/olpXgXbHT8Ms+mGwf42chk
-	 ckJPSWuShLQVg6M0V90YL3kjai/Gom1EW9DK0X/j2ppIm7vqMj+i95mw0J3SrWF+3w0TS
-	 yn9s69HCZZLoUIAnduCH7csdhwa3+qeuw0riwH+Y7bbRRao852emjnaF/SBfAFOlRrZ1W
-	 6KBI5HWteuaaNHe0CkCEzQ2F7lHCwlqvSRI80XeIwTwGG9Nfag7w9/GH2tQ8qteVQAA==
+	t=1796381186;
+	b=JTnqm6xCaEjsmcLZfWPDPOTEu2h4bnAphlIqm7/9hMUzcJBUhOxaghaR1PxIUJMAT2rF
+	 pramguN+YDnja4De9lbpaDXLBkUAC1E1MYw1fwDo/CS7Ec4fsbEagfsqekbMqKUN4rZgW
+	 P4YUOuAXsSR/bMp3mHJNe424+4x59gib/09edzdfSCfMLI1/SV0wiJpNgHZCWEDlC1ejx
+	 P/2tF9ERJRe/9mJCO6vNxJSrDGtsORov7/7dbeVRbM1F/liq6qEmdKp8CPnWBYaMzZxuJ
+	 L6tmJ4WoucfW7RatU2Q8cVt+FnXQ7vsV1sz3I5vHU7fCWgk+c2xiOgrHkBzjga8IW4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381186;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SSsOzAWMj5JB0nM8FoabmotiXKfdijPNwVsxOe3gmc8=;
-	b=xWyxcioNrblOUsGzzgedDfUiRjtrxHIMsfPPGRQXXoDcSi2xJ+zAghAj/wKB4gXJPBy4
-	 DweyEXAK2rKjZfmRkSsWPZYarRpd/9B0vf5D6OmmliOZEJwN1RdYS9qWP0OKQ6yJVN5rU
-	 ju/uYfOD3SGtXZWUh/m40zlt8Q6hNaxqzkv2v/j4fdbG/n+nkbAY0Leiv23ntDF1u9RLO
-	 CzxUxLxDSBXmEpNEqxawe1EIi4NeXtXykDaQ+o+5gMF0Ts9S03xlxAxMrrlfg9zJkWujT
-	 adkph3MNj7dNzxrhk5ZjQPSc4mK0DCq++4Ul+6CNWu4XFYylkqonxO74ViJGb+2/XmA==
+	bh=k8Kv9cp54JT31yIbMGpWVmB/v4yvWbREwfOaI0D6TwQ=;
+	b=n0ZTIASQ67nIG6bf7N1hoG7bMLMzaUb1xl/lRqynvk6qvKB5GZAPWeQMN7cwC8m/dxzE
+	 ivEUtXfQJmNpCZHsz/k+Iwd1BxA3azZXY4IsrLJUI4h+b3spgVtKPjEaJ7m7Ml1KRH4ZS
+	 +czbn90E6tCxaY5Fe48jtMuefKHi0OlP/QDRXib96up8G4W/WpoIhTkac84abKkV4oMyZ
+	 onv1YHL1CISWfeA7bSQbrwPwjDx7dG7OP/9P5pe517Xw2gkKAhWte66VvuF8nl7kixzcN
+	 tE5KFiYkXM1Kc71vXGB31GqySqp7n5D0CIwGjawjfxNAJiPpJhhuY5U/yjkqOGZUc/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vG7akibd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YBxIf2rJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09151606A322;
-	Fri,  4 Dec 2026 10:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F08F606A334;
+	Fri,  4 Dec 2026 10:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vG7akibd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359AD1F000C2;
-	Fri,  4 Dec 2026 10:46:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YBxIf2rJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A1A1F000CE;
+	Fri,  4 Dec 2026 10:46:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381183;
-	bh=SSsOzAWMj5JB0nM8FoabmotiXKfdijPNwVsxOe3gmc8=;
+	s=korg; t=1796381185;
+	bh=k8Kv9cp54JT31yIbMGpWVmB/v4yvWbREwfOaI0D6TwQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vG7akibdJcGvilu2idE3awsQuzzp2ydj9bzp4D7Kth+zA1qf9iFeuSkcE3bUEeIuX
-	 MbuOLFugapS2zXHxsYbOFuDSzqQ+mRgx9odqbXmYex02eQV4RQmzC0Fm7B1Q2Tg4rK
-	 7Chcr93ujXXlElM+cfy+ykA8o5e42Trn8nI2Tts8=
+	b=YBxIf2rJWwmtH50EJV6gRUq6FFsFJ/uDCYGS5UfGpQ/VnzhiFmMRK02zCr0OupXhJ
+	 uIPbn17NpSwn6mKR7nlpFQ3kRET7OMVlqNb13OYrKxjXoNjpiN8iKL8AShU7e/NZCk
+	 0dx7a7y259nrgiJ02s0uX9jnHZ+IO3xNciKXVrys=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 595/742] sctp: use skb_set_transport_header_careful() in sctp_v6_err()
-Date: Fri,  4 Dec 2026 19:07:39 +0900
-Message-ID: <20261204100650.930770246@linuxfoundation.org>
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
+Subject: [PATCH 7.3 596/742] selftests/damon/sysfs_memcg_path_leak: define ksft_skip
+Date: Fri,  4 Dec 2026 19:07:40 +0900
+Message-ID: <20261204100650.955652345@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,56 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: SJ Park <sj@kernel.org>
 
-commit 13391f1a8c584e7c1addaea3fd47105d92cc724c upstream.
+commit c8c47f4072bdcff783cedd5a8565242a212af058 upstream.
 
-skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
-reserved as the "not set" value. skb_set_transport_header() silently
-truncates an offset that does not fit.
+sysfs_memcg_path_leak test uses $ksft_skip without defining it.  As a
+result, the test is marked as passed while it was skipped, like below.
 
-sctp_v6_err() stores @offset, computed by icmpv6_notify() from the
-extension headers of the packet embedded in an ICMPv6 error. Should
-the value be truncated, sctp_err_lookup() would read the SCTP header
-at the wrong place.
+    $ ./sysfs_memcg_path_leak.sh
+    Run as root
+    $ echo $?
+    0
 
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
-(24576 bytes), so this needs a large skb->data - skb->head on top of it,
-for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain, since @offset is relative to
-the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
-this is hardening.
+Users who run the test could therefore wrongly believe the test was run
+and passed while it was skipped.
 
-Use skb_set_transport_header_careful() and ignore the ICMPv6 error if
-the offset can not be stored. Do this before changing the network
-header, so that nothing has to be restored on failure.
+Define the value at the beginning of the test.  After this patch, the
+exit code reflects the skip.
 
-Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261113124625.4010206-5-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+    $ ./sysfs_memcg_path_leak.sh
+    Run as root
+    $ echo $?
+    4
+
+Link: https://lore.kernel.org/20261102144627.88843-4-sj@kernel.org
+Fixes: dfa3cf0bc018 ("selftets/damon: add a test for memcg_path leak")
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Closes: https://sashiko.dev/#/bug/linux-a0456336-0608-4fec-ac22-0ee61d1d6a91
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Tested-by: Aveline Noir <jm5905938@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
+Cc: <stable@vger.kernel.org> # 6.17.x
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/ipv6.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ tools/testing/selftests/damon/sysfs_memcg_path_leak.sh |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/sctp/ipv6.c
-+++ b/net/sctp/ipv6.c
-@@ -170,8 +170,11 @@ static int sctp_v6_err(struct sk_buff *s
- 	/* Fix up skb to look at the embedded net header. */
- 	saveip	 = skb->network_header;
- 	savesctp = skb->transport_header;
-+	if (unlikely(!skb_set_transport_header_careful(skb, offset))) {
-+		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev), ICMP6_MIB_INERRORS);
-+		return -EINVAL;
-+	}
- 	skb_reset_network_header(skb);
--	skb_set_transport_header(skb, offset);
- 	sk = sctp_err_lookup(net, AF_INET6, skb, sctp_hdr(skb), &asoc, &transport);
- 	/* Put back, the original pointers. */
- 	skb->network_header   = saveip;
+--- a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
++++ b/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
+@@ -1,6 +1,9 @@
+ #!/bin/bash
+ # SPDX-License-Identifier: GPL-2.0
+ 
++# Kselftest framework requirement - SKIP code is 4.
++ksft_skip=4
++
+ if [ $EUID -ne 0 ]
+ then
+ 	echo "Run as root"
 
 
