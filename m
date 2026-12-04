@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387347;
-	b=sDA/yV1WACLP4zvGiwOP3Vvos8lQHbd/XJFSoA7Jd2ze5RRuwyhuBqQnDJUAi8n9IZq6
-	 WP2CaWjMXnACqvfB1m9uXupNNTpIuVnMhHhBRAgv3GlbcyZMlNu8MHzidBOaUcPCWid+y
-	 WZki8KXtxd+eGEu7ItMCR+amjXnEuenR2OWt50kbYnG16ejuE3Rd6AgJpXG8GPI8hxZbe
-	 clq0gsffLmEGQ9qJ8IKdKQy3lfZvXPCgrN9sbKFza+wyCVXN7mOM/YZqkIDWowz9J68EB
-	 WCE870lEM+vhxUV9rTBpTZVn46ax8voqg7jabik03gmuMcOgnUfqkytvPpcH51EY4ag==
+	t=1796387350;
+	b=0b9nioOsCt3fuTNa6pioaDJDBi7J4HpTUIihxbWlOSuGgOumibQM/8wziGeo/xzHaa3/
+	 GpqVslCMgNifwTu3K2fO69QVMw2ZCdcXx41NxIGPi35hwhIppqrM5mN2VPhW5OzF2koC9
+	 RpFQ3NlRE+K5uFzgsSpzkI75w7mjTCPzRCdMTEb3XWKQ8l1+1fZ5UPB5bmCvn4XCMDoCC
+	 t3KVHXUrK+RFiGMBq5S6NFgcvOIZ1NG0PTG6C/Nf7yunUaidiNS7Y7GvUBul6BoBu0NRq
+	 KhduYH9v0l1ZuaClSzv3XvDVcfAl7M+kKbX13pTsWKmHDS+8jO1PkjOBN64bJp1VTHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387350;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1qSzBPzGQG8fZJTnZ6YlwADqr1vEqdblYBSXYHYw2pI=;
-	b=0fjjPEZbU7EIedgFuT45T8iamavYxd4ntIFyPGlfAeS/0/cB4wKsM9XggoXSGF8mmU6d
-	 FdSfCfGdphZPF4Kal/LvV684yqR6qqH3leZo5AQLyU6wPmt5CemzThQRQVALPhh9z0a3S
-	 bRdA3Wk1tI2Sb8JMBhotlKNEqTcLmR1j8bE0aBblhDNsVb8R+Sih/7JNc2Lhn+uJygq5W
-	 G+RVzUTogolKPVder7FhhlFzcngsVynqC/xAOh3MOFxx4nhApNty6Omoct3cLn8ufNnR7
-	 SoEoA58EH5I9kgqV2avUPN5mJyye/b0kRfgp9GL4VU+2sEhUL3XQiMq15Ohi0jdXFtQ==
+	bh=wAe2j4iryDTIWZyCUxfIyG4wzdf907KeLc+dzEbbAXA=;
+	b=eJSiXT30hfALIYTMto6d9J+XiHaGT/yj1+nEBrQkk4OEIJf24yE6aYKvDkDtGI9OYaTZ
+	 pZyq15Osul2cfpGA/l6GeVhqh/wmGs+Q7FPval17DgrMjhV04H7/Rsfj8fc2yhIbzpAEP
+	 JqaTGkNF8nDZPRCIkMfhSvHyxXDP1Z6xij7owgJamM1o7jhyuKOOLLUiA9k8l5UY5BcNl
+	 C0hTwnN2o+tfa0PWYKGS/a2dvDyhylWJpGmGN4ejOucHLFrtqcRoe5u7glvjVP9IA+7p2
+	 uoOf9hso+cmQp1icizIELasBjaMkvR9ATspXfZ1D5c+otGHWxITi3pGQp/JqMjUoGmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ueiLmqFK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQEDiM3E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704AF606A322;
-	Fri,  4 Dec 2026 12:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C868606A322;
+	Fri,  4 Dec 2026 12:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ueiLmqFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7DAF1F00A06;
-	Fri,  4 Dec 2026 12:29:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQEDiM3E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601131F0092C;
+	Fri,  4 Dec 2026 12:29:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387347;
-	bh=1qSzBPzGQG8fZJTnZ6YlwADqr1vEqdblYBSXYHYw2pI=;
+	s=korg; t=1796387349;
+	bh=wAe2j4iryDTIWZyCUxfIyG4wzdf907KeLc+dzEbbAXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ueiLmqFK/oZYfmNdUlYIKTG9qrbBCozTIkS94H16PKrdvD30hQPB3PT3yTQRvxPyL
-	 gz7NF1NxbS5jFaH/KA8DhGDqlB1kSBC2fwSvEGK46Icr9kws6/vKaYY0/kYI2mWx0i
-	 LjF/Z3QxEMMhTqeI8n4GxVatdfWJ3mlzcuhqji4Q=
+	b=rQEDiM3EI8xiq1+smEeGASyuHtunIP3pBE0p4APM3k0m2rwRyMEd8JhD6QYJNAMfh
+	 ClyUI8UCX4uXBNsACTZWdpSpZq5Y5EfznAF3QK0/24z9Xy9QLx1xHdWUx8UgB9jLMq
+	 qgVG6ay7Ze+H4j4hGabgwW8xJkBGA6cugxecjrTE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jan Beulich <jbeulich@suse.com>,
-	Juergen Gross <jgross@suse.com>,
+	Mike Christie <michael.christie@oracle.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	"Christian Brauner (Microsoft)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0207/1059] Xen/gnttab: improve error handling in gnttab_dma_{alloc,free}_pages()
-Date: Fri,  4 Dec 2026 18:55:38 +0900
-Message-ID: <20261204100649.640566215@linuxfoundation.org>
+Subject: [PATCH 6.1 0208/1059] kernel: Make io_thread and kthread bit fields
+Date: Fri,  4 Dec 2026 18:55:39 +0900
+Message-ID: <20261204100649.665239079@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,78 +69,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jan Beulich <jbeulich@suse.com>
+From: Mike Christie <michael.christie@oracle.com>
 
-[ Upstream commit 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9 ]
+[ Upstream commit c81cc5819faf5dd77124f5086aa654482281ac37 ]
 
-Both decrease-reservation and populate-physmap can succeed partially. For
-the former this may be pretty unlikely, but clearly the latter can hit
-both out-of-memory conditions in the hypervisor or denial because of the
-allocation exceeding the domain's allowance (there's no interaction with
-the balloon driver here either).
+We only set args->io_thread/kthread to 0 or 1 then test if they are set,
+so make them bit fields.
 
-In gnttab_dma_free_pages() we simply can't give back to the system what
-hasn't been re-filled with backing memory. For gnttab_dma_alloc_pages()
-both parts of the overall region need dealing with differently.
-
-While no present caller of gnttab_dma_free_pages() checks its return
-value, also don't use -EFAULT there: It really is an out-of-memory
-condition. (In gnttab_dma_alloc_pages() -EFAULT doesn't look quite right
-either, but I couldn't think of a clearly better error code there.)
-
-Fixes: 9bdc7304f536 ("xen/grant-table: Allow allocating buffers suitable for DMA")
-Signed-off-by: Jan Beulich <jbeulich@suse.com>
-Reviewed-by: Jan Beulich <jbeulich@suse.com>
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Message-ID: <20261110095605.369848-3-jgross@suse.com>
+Signed-off-by: Mike Christie <michael.christie@oracle.com>
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Christian Brauner (Microsoft) <brauner@kernel.org>
+Stable-dep-of: cabc249e6560 ("ptrace: refuse to change the signal mask of a user worker")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/xen/grant-table.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ include/linux/sched/task.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
-index 60f13c012ff29..01950a51c151e 100644
---- a/drivers/xen/grant-table.c
-+++ b/drivers/xen/grant-table.c
-@@ -1098,6 +1098,24 @@ int gnttab_dma_alloc_pages(struct gnttab_dma_alloc_args *args)
- 	ret = xenmem_reservation_decrease(args->nr_pages, args->frames);
- 	if (ret != args->nr_pages) {
- 		pr_debug("Failed to decrease reservation for DMA buffer\n");
-+		if (ret >= 0) {
-+			/* Free the part where decrease didn't work. */
-+			size_t done = ret << PAGE_SHIFT;
-+
-+			if (args->coherent)
-+				dma_free_coherent(args->dev, size - done,
-+						  args->vaddr + done,
-+						  args->dev_bus_addr + done);
-+			else
-+				dma_free_wc(args->dev, size - done,
-+					    args->vaddr + done,
-+					    args->dev_bus_addr + done);
-+
-+			if (!ret) /* Nothing else to do? */
-+				return -EFAULT;
-+
-+			args->nr_pages = ret;
-+		}
- 		ret = -EFAULT;
- 		goto fail;
- 	}
-@@ -1131,7 +1149,12 @@ int gnttab_dma_free_pages(struct gnttab_dma_alloc_args *args)
- 	ret = xenmem_reservation_increase(args->nr_pages, args->frames);
- 	if (ret != args->nr_pages) {
- 		pr_debug("Failed to increase reservation for DMA buffer\n");
--		ret = -EFAULT;
-+		/* Can only free what has been re-filled. */
-+		if (!ret)
-+			return -ENOMEM;
-+		if (ret > 0)
-+			args->nr_pages = ret;
-+		ret = -ENOMEM;
- 	} else {
- 		ret = 0;
- 	}
+diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
+index 00135a8d57737..67ea05da511dc 100644
+--- a/include/linux/sched/task.h
++++ b/include/linux/sched/task.h
+@@ -24,6 +24,8 @@ struct kernel_clone_args {
+ 	int __user *child_tid;
+ 	int __user *parent_tid;
+ 	int exit_signal;
++	u32 kthread:1;
++	u32 io_thread:1;
+ 	unsigned long stack;
+ 	unsigned long stack_size;
+ 	unsigned long tls;
+@@ -31,8 +33,6 @@ struct kernel_clone_args {
+ 	/* Number of elements in *set_tid */
+ 	size_t set_tid_size;
+ 	int cgroup;
+-	int io_thread;
+-	int kthread;
+ 	int idle;
+ 	int (*fn)(void *);
+ 	void *fn_arg;
 -- 
 2.53.0
 
