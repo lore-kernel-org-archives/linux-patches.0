@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384616;
-	b=a6JYNTRPmFM7AQNu8iqtVgI1j4BK+5n24NBNCmjMvQ23gvXFwaaLEL/9BDDpQBj3PXdE
-	 xluinssfE0flMv8mdgYM2SRLzz/7fHJLcbClzZuGnxtUaj1fiKRSMlpBZJSg37qZw1VVp
-	 UX2EAC/V2ol4emMrRS4Pi4burhSrQHSWZ+E6ig2Ap8BxxH83o2O4xDSeZ/+ctRHKE2mho
-	 gNJYYA1SZDxynjrxdgjLKRnLDAHrFoEPvjSe9oyZIMxPIiTnPqUWVl8uz+iRWGkImpTT9
-	 iJZBDbjGKy+c/NmtWLvXke7aYSZ/xxA2CpCCtdZHT7/9bcZHXrsAep8hmezAWGMrong==
+	t=1796384619;
+	b=oivX2llROGid3RgVNU012s5IIPii6DD8Rb6ePPUCQ8w7rxDdjTui3PgmwvIIRiLLPLEh
+	 Sm3B9EWhAY6R2VGLamFQq/k4cJ7UHF7wB37wwh9pP+vJtlFZPXCFygANSIZ0O+exbO1+A
+	 8gPWpOvLT5ioo8F/CqIOGVB4z+ZxbU23D/il6xcPK99JieBHY+mwAmSu+4QBUojd9wAw6
+	 neqIJ/4XeUvQvxbfitdwhuv1i5A1J9L9846eibFas7VdzsuOKTL/91oO8aRq+uv1n57MK
+	 L3l9nDGLicuUrG104EjodfLvmZsEKY698NM7aEoARahi6dj+4/QxlwKkS9TAZ/YMCGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384619;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vc6GR6M6XFfHQAn1BaNVCb++hYY7JL5hrWE5UBaSVQU=;
-	b=RjaYK6mF6Q+Xxi43w7e6Cdf1Pcx11PIEKhhpf+ebli43ZdCNMDk7O+2DFZQp9WBh+A0+
-	 eTuLdxwsuCkFZ0wr01FeRdmQdFZQYWAggHdw1s8pO0h0FakeHKD3sphSXlwiMl4JmyUXF
-	 x2+vC6EdoMdkN0kHELZvCOXsXic9Tryb/cbDLKSfIFKOPO6Nv3zio7vvUnFD7aw8GvVMZ
-	 wqnvbYboANjH/OztrRverJCbhbPCJWXj9AJEWCCkjp1Si0mzRxz9Q9ox0pg7TQc5yxp9u
-	 gu/amuYUsUMR24xdgdcRODbelPjMCKKzps6LmbvjM2dlMgewIrBkbTel64tFqeO1Rcw==
+	bh=r/mKC1/RKOn3fO/YwRWRrZ3zxuOtj5DSjP6Cwujsu8c=;
+	b=guW3c2apgsyI7ETdDQ99p1lv/etxR9TucASXrfp2Pr+KAyP44i6MavW51hUl8D93mE0i
+	 GNCHVBZhmVuQ5EaEM/mRBiVeMHVcYpH55dHWfWE8iXq9aFJJcxsAsT48a6XIJHPL68MpK
+	 jnu5Q2iWV8OP1K8m7szLgxK2zlRoPU8flNIcHn/wMis2LIhlfcQ2JMq+8UFWVE7wZeNYR
+	 SOPqFP7wwRI5iZQlelbIWCG7R+CKpHL0CIR01G3FYUlkn36tGaf+xxA3LYCiQtWS9Gg7i
+	 /bdPrLRvx1c+X6ncUiR9ObTA+YFTso+WVIHiwgAeYhI8+ISyCaAgpeO8VnvadIUVrKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U4TDu2oh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPD+qEXa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943E0606A322;
-	Fri,  4 Dec 2026 11:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4786606A322;
+	Fri,  4 Dec 2026 11:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U4TDu2oh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2ECE1F00933;
-	Fri,  4 Dec 2026 11:43:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPD+qEXa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DBD71F00933;
+	Fri,  4 Dec 2026 11:43:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384616;
-	bh=Vc6GR6M6XFfHQAn1BaNVCb++hYY7JL5hrWE5UBaSVQU=;
+	s=korg; t=1796384618;
+	bh=r/mKC1/RKOn3fO/YwRWRrZ3zxuOtj5DSjP6Cwujsu8c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U4TDu2ohtYb04AwMcG/T2cPJn9H0j8GV2M6TXzuqyVElzbz2N5g0pE9EZ0m0ek7d9
-	 lel2/Bdnf7csR5jhDQHPmXegKBXJr1yXRT7QyfPbdX+WT1L5E6Iy72ww3na0xf3qr9
-	 DMoEMLpQFGHahXVSTIc8Ez6gI6WJbo0ct8MX4QO0=
+	b=XPD+qEXanTWZyzIyjzLmg518kts6IrcG0dwwTFBGd6nsLh+o4UUxXEyfqL2ik/qnm
+	 Ke1bx8lyrSF315jm2dy8xUp61cRb4MZRj5M1bDivLFafNcHSc4OzVkS7umX9zTSeC4
+	 CQUp5Sx75k8J7ztbih+akKEy62/ankGqiX2ttu7Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Mike Christie <michael.christie@oracle.com>,
+	Ming Lei <ming.lei@redhat.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0223/1167] SUNRPC: Balance queue accounting when relocating a task
-Date: Fri,  4 Dec 2026 18:54:10 +0900
-Message-ID: <20261204100707.879128867@linuxfoundation.org>
+Subject: [PATCH 6.6 0224/1167] ublk: Limit dev_id/ub_number values
+Date: Fri,  4 Dec 2026 18:54:11 +0900
+Message-ID: <20261204100707.906578378@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,45 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Mike Christie <michael.christie@oracle.com>
 
-[ Upstream commit f14b157168ac106cfac6d577e08726488b1b886c ]
+[ Upstream commit 56974c07f2c77d302fc311b0c6b95f45be76a3ae ]
 
-When rpc_task_set_transport() relocates a movable task from an
-offline transport, it releases the request and drops the
-transport reference without decrementing the old transport's
-queuelen or the switch's xps_queuelen. Releasing the task
-later only accounts for the replacement transport.
+The dev_id/ub_number is used for the ublk dev's char device's minor
+number so it has to fit into MINORMASK. This patch adds checks to prevent
+userspace from passing a number that's too large and limits what can be
+allocated by the ublk_index_idr for the case where userspace has the
+kernel allocate the dev_id/ub_number.
 
-The stale counts affect transport selection and can prevent
-xprt_delete_locked() from removing an otherwise idle transport.
-
-Use rpc_task_release_xprt() to balance the previous assignment
-before selecting a replacement. Pass clnt explicitly because
-rpc_task_set_client() can assign a transport before tk_client
-is initialized.
-
-Fixes: 82ee41b85cef ("SUNRPC don't resend a task on an offlined transport")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Signed-off-by: Mike Christie <michael.christie@oracle.com>
+Reviewed-by: Ming Lei <ming.lei@redhat.com>
+Link: https://lore.kernel.org/r/20231012150600.6198-2-michael.christie@oracle.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Stable-dep-of: e5c463e5074a ("ublk: publish a new device by its id only once it is set up")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sunrpc/clnt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/block/ublk_drv.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
-index 417037595f6fb..32042cb3d5c9d 100644
---- a/net/sunrpc/clnt.c
-+++ b/net/sunrpc/clnt.c
-@@ -1184,7 +1184,7 @@ void rpc_task_set_transport(struct rpc_task *task, struct rpc_clnt *clnt)
- 		      (task->tk_flags & RPC_TASK_MOVEABLE)))
- 			return;
- 		xprt_release(task);
--		xprt_put(task->tk_xprt);
-+		rpc_task_release_xprt(clnt, task->tk_xprt);
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index ad1156e36d8aa..547492b56067a 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -504,6 +504,7 @@ static DEFINE_MUTEX(ublk_ctl_mutex);
+  * It can be extended to one per-user limit in future or even controlled
+  * by cgroup.
+  */
++#define UBLK_MAX_UBLKS UBLK_MINORS
+ static unsigned int ublks_max = 64;
+ static unsigned int ublks_added;	/* protected by ublk_ctl_mutex */
+ 
+@@ -2158,7 +2159,8 @@ static int ublk_alloc_dev_number(struct ublk_device *ub, int idx)
+ 		if (err == -ENOSPC)
+ 			err = -EEXIST;
+ 	} else {
+-		err = idr_alloc(&ublk_index_idr, ub, 0, 0, GFP_NOWAIT);
++		err = idr_alloc(&ublk_index_idr, ub, 0, UBLK_MAX_UBLKS,
++				GFP_NOWAIT);
  	}
- 	if (task->tk_flags & RPC_TASK_NO_ROUND_ROBIN)
- 		task->tk_xprt = rpc_task_get_first_xprt(clnt);
+ 	spin_unlock(&ublk_idr_lock);
+ 
+@@ -2450,6 +2452,12 @@ static int ublk_ctrl_add_dev(struct io_uring_cmd *cmd)
+ 		return -EINVAL;
+ 	}
+ 
++	if (header->dev_id != U32_MAX && header->dev_id >= UBLK_MAX_UBLKS) {
++		pr_warn("%s: dev id is too large. Max supported is %d\n",
++			__func__, UBLK_MAX_UBLKS - 1);
++		return -EINVAL;
++	}
++
+ 	ublk_dump_dev_info(&info);
+ 
+ 	ret = mutex_lock_killable(&ublk_ctl_mutex);
 -- 
 2.53.0
 
