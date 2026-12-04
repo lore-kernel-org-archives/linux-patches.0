@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382787;
-	b=txetdlOu2NQP9/w3oBCD7mmqhZS4RuExiO8c9DzjNjhHnO5CbYv9ufBRdnYgStY9wWa4
-	 KYG9B1AIRJemZNi/v9Wxiu1aAXLS/p3i1dJxBOuS5HNNoJG9fYUsea4WzIrnq/ZFadcL7
-	 V2eobQB5S2IzBehcjXfs9uKEzTkwPE57+oFOjtrGNuq6gqVcq/RZEU9O2+k96pYMywPav
-	 4+vj3YQL/j2kXpTleFvFvdM4aJV/HS64aAp2QVE0pYdjM6XORSACodQCWf5K3OTZl27Ss
-	 8KUF3nzpppt8biKqZjNb+mnm4kxqWG8RFXgkQy0RkttXZ7O15mzf+LrQfQp/Miwyu7g==
+	t=1796382790;
+	b=PtW5H2eT9E2nfmn3WZ584HXMHizuxMKr6PC1akvCTqvlFr2D9wnL5LKgwCCngRA4mkRE
+	 64RpN7XHkNJBG8TASiMQfqz3SNh8MppJUCNEvkceL2NLY2EsNTzKHvGSkIp3wKgYWgD4/
+	 cxNnQKW4iVfKD4DU4vXJkoeahDIryl5E0LhNY9B2VEqZW59YExhXvncOvw0lgoVSZCokD
+	 XNplf8lZGmFweNe7w/mcQeIRpgaJuBWBexTsUMFXWGcxi8yRZ/NtdJEIBgd+/n1H2ith8
+	 JOhzvxRhIWhtLcw7FggKvLAHYPNX57ZrBzIS9zk08ZL77EXfMiT7r0Jd6UFyy2zVadA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382790;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zJngz7NiaxmOVaWlrJcXpSsF2llm2UC4ZpyFAPO/uWc=;
-	b=dy75x1wRkWL17g92Vvbeb8rnqRvdQcy22fNW6q2IweDMvT3Boj55rhluEAo7KVP9p/u/
-	 cmo3TGqYDQEeMFjUOy8GCsq6qwFjIIe7mwMgXa+i4r32s+wCclCEzPXcshi6CWlcfWILh
-	 DT0sma29e6nkSAUk5e5mo2ODiSYHTw0BOrNTbUrI7OKguEVzhnWGwJu5eL3No9zutXOOk
-	 tKShhSR1z2fpAk7XGIGUQ+Zn2AEWXZQr/bOsY5NFs7CQSmlWNXQ3W39UZriTKRyBvmg3h
-	 qt6ZHk9Q/bXLuYF5Ds6ZjoJiHX1lpxurBIPRWKg9ORVMcySztnK2xzZIbeF/cO5e5gg==
+	bh=G6a7xY455BrUUH6wdxgd4aBitR9pv2UWVOAckPupufA=;
+	b=Yb1PM+YGghDwQw1BgrLHe+AUf+3A1YzYen+2EHK/ZxnMRQXM59bqVgJI9y5+uCExoXyz
+	 X6LDkGTrMopomP0syAcKX8328Hf8QonYU1hTbIFx5aeww8EEqQVNwOREk2hZSTa8OM6F6
+	 +JX6M/B/UXVqQ2oCtpOrMIe+cLj6Z7ci4mDN1b7+WEkw0XEBw88FWEbm06t8T+bzkAzdC
+	 fHg6hYDkKjJS9TtoWpGD+/4uLwabphbFICLCdMl+BFebxIpGb+ADchCKgX0p21iKgDKHX
+	 AeBQ2VCk0BlTZ/O9oPPIpUOnH7y7zaH4rbBKQP8AncaMSj0E43VKXRIQXenn6b95PCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cOfDETDJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GBFVfm0d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC50606A322;
-	Fri,  4 Dec 2026 11:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4040B606A322;
+	Fri,  4 Dec 2026 11:13:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cOfDETDJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD721F000CE;
-	Fri,  4 Dec 2026 11:13:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GBFVfm0d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE5F1F000C2;
+	Fri,  4 Dec 2026 11:13:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382786;
-	bh=zJngz7NiaxmOVaWlrJcXpSsF2llm2UC4ZpyFAPO/uWc=;
+	s=korg; t=1796382789;
+	bh=G6a7xY455BrUUH6wdxgd4aBitR9pv2UWVOAckPupufA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cOfDETDJIgqv7IHWb6fbPfTI3xEG07G+c2RnP7p2mdqox5m64/tcW2ChEkj0yfMMw
-	 dCq1xKiKVly9Z1fupYtIkruEUZksONHqsZCTeUNrbWwHIInNdKuXUNmHVQTarVbfaR
-	 Y+ymVzVhKWQdTRroh+BCSXAsadPGubEI3zYbss2Y=
+	b=GBFVfm0d5Zr5lAiCrrt7xvvbNuLZYwaPoV+7lATU0czV0+RLjbeFM3rKzkZDFV6Ub
+	 S9H+HXpTBhSYM3Se26alGDUDxpT/A4sfvzfLXWfC4Q3aVGJw8hU8h+aBEyohW7lFr7
+	 4KUqkIvZ4swVRDUC7yDTnoKdds4R+IKTkU4KvQTQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	koraynilay <koray.fra@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.18 583/703] smb: client: fix times assignments in cifs_posix_to_fattr()
-Date: Fri,  4 Dec 2026 19:08:02 +0900
-Message-ID: <20261204100643.265737305@linuxfoundation.org>
+	Bernard Pidoux <bernard.f6bvp@gmail.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 601/703] ax25: leave the busy state when the application reads
+Date: Fri,  4 Dec 2026 19:08:20 +0900
+Message-ID: <20261204100643.769606089@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,110 +67,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: koraynilay <koray.fra@gmail.com>
+From: Bernard Pidoux <bernard.f6bvp@gmail.com>
 
-commit 8b456f136a76a29fee8d36934740cb7f7fb5c837 upstream.
+When the receive buffer of a connected socket is full, the frame is
+not taken, AX25_COND_OWN_RX_BUSY is set and the peer gets RNR. Only the
+heartbeat clears it again, up to five seconds after the application
+has read its data. Until then every I frame is answered with RNR and
+the peer waits, so with a slow reader the flow stops and starts in
+steps of up to five seconds.
 
-Currently cifs_posix_to_fattr() wrongly sets SMB's CreationTime to
-fattr->cf_ctime.
+Add ax25_check_rx_busy(), which leaves the busy state once the buffer
+is half empty and sends RR at once, as the heartbeat does. A DAMA slave
+only clears the condition and answers the master's next poll, as
+ax25_ds_heartbeat_expiry() does. Call it from the standard heartbeat
+instead of its own copy of the code, and from ax25_recvmsg() after a
+frame of a SOCK_SEQPACKET socket is consumed.
 
-Fix this by setting fattr->cf_createtime to SMB's CreationTime and
-fattr->cf_ctime to SMB's ChangeTime, matching the behaviour of
-__dir_info_to_fattr().
+Tested on two QEMU guests (6.12.94, KASAN, lockdep) linked by KISS: A
+writes twelve messages of 200 bytes on a connected socket, B has a
+minimal receive buffer and starts reading after 20 s.
 
-This patch also fixes a few related issues reported by sashiko on
-another patch (see Sashiko Link tag).
+  before: B reads messages 1-3 at 20.0 s, messages 4-12 at 23.5 s
+  after:  B reads messages 1-12 between 20.0 s and 20.1 s
 
-Reproducers for these bugs, with /tmp as the local filesystem folder
-exported as [test] in ksmbd.conf and /mnt as the smb folder mounted with
-mount -t cifs:
+No KASAN, lockdep or WARN report.
 
-  mount -t cifs //127.0.0.1/test /mnt -o username=ciao,password=c,posix
-
-Issue 1: ctime clobbered by CreationTime during readdir
-
-  mkdir -p /mnt/dir
-  touch /mnt/dir/file
-  sleep 4
-  chmod 644 /mnt/dir/file
-  stat -c "ctime and btime before readdir: %Z %W" /mnt/dir/file
-  ls -lc /mnt/dir > /dev/null
-  stat -c "ctime and btime after readdir:  %Z %W" /mnt/dir/file
-  stat -c "ctime and btime on disk:        %Z %W" /tmp/dir/file
-
-output before the fix, notice how ctime is the same as btime after the
-readdir, while it's 4 seconds ahead (because of the sleep 4) before the
-readdir (on disk timestamps are not touched):
-
-  ctime and btime before readdir: 1794842068 1794842064
-  ctime and btime after readdir:  1794842064 1794842064
-
-  ctime and btime on disk:        1794842068 1794842064
-
-output after the fix:
-
-  ctime and btime before readdir: 1794842908 1794842904
-  ctime and btime after readdir:  1794842908 1794842904
-
-  ctime and btime on disk:        1794842908 1794842904
-
-Issue 2: btime and ptime wiped out by readdir
-
-[ no reproducer as it only happens after the linked patch series is
-  applied, since it needs cifs_i->createtime = fattr->cf_createtime in
-  cifs_fattr_to_inode() ]
-
-Issue 3: in-memory inode aliasing (flock bypass on hardlink via readdir)
-
-  mkdir -p /mnt/dir1 /mnt/dir2
-  echo "test" > /mnt/dir1/h1
-  ln /mnt/dir1/h1 /mnt/dir2/h2
-  exec 3< /mnt/dir1/h1
-  flock -x -n 3 # get exclusive lock
-  ls /mnt/dir2 > /dev/null
-  exec 4< /mnt/dir2/h2
-  flock -x -n 4
-  if [ $? -eq 0 ];then
-  	echo "acquired: duplicate in-memory inode"
-  else
-  	echo "blocked: same inode"
-  fi
-
-output before the fix:
-
-  acquired: duplicate in-memory inode
-
-output after the fix:
-
-  blocked: same inode
-
-Fixes: 3d519bd1269f ("cifs: plumb smb2 POSIX dir enumeration")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261115180343.576773-1-koray.fra%40gmail.com?part=10
-Link: https://lore.kernel.org/all/20261115180343.576773-11-koray.fra@gmail.com/
-Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.7
-Signed-off-by: koraynilay <koray.fra@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
+Assisted-by: Claude:claude-opus-5-5
+(cherry picked from commit 321859eeb03bd6d5e2a7c298b974ec6e93370435)
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/readdir.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/net/ax25.h        |  1 +
+ net/ax25/af_ax25.c        |  9 +++++++++
+ net/ax25/ax25_std_timer.c | 11 +----------
+ net/ax25/ax25_subr.c      | 27 +++++++++++++++++++++++++++
+ 4 files changed, 38 insertions(+), 10 deletions(-)
 
---- a/fs/smb/client/readdir.c
-+++ b/fs/smb/client/readdir.c
-@@ -253,9 +253,10 @@ cifs_posix_to_fattr(struct cifs_fattr *f
- 	fattr->cf_bytes = le64_to_cpu(info->AllocationSize);
- 	fattr->cf_eof = le64_to_cpu(info->EndOfFile);
+diff --git a/include/net/ax25.h b/include/net/ax25.h
+index e3c10a9395944..59d2dd2b77431 100644
+--- a/include/net/ax25.h
++++ b/include/net/ax25.h
+@@ -452,6 +452,7 @@ void ax25_requeue_frames(ax25_cb *);
+ int ax25_validate_nr(ax25_cb *, unsigned short);
+ int ax25_decode(ax25_cb *, struct sk_buff *, int *, int *, int *);
+ void ax25_send_control(ax25_cb *, int, int, int);
++void ax25_check_rx_busy(ax25_cb *ax25);
+ void ax25_return_dm(struct net_device *, ax25_address *, ax25_address *,
+ 		    ax25_digi *);
+ void ax25_calculate_t1(ax25_cb *);
+diff --git a/net/ax25/af_ax25.c b/net/ax25/af_ax25.c
+index d0ac09cc46e74..7db0e2d3058a9 100644
+--- a/net/ax25/af_ax25.c
++++ b/net/ax25/af_ax25.c
+@@ -1874,6 +1874,15 @@ static int ax25_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
+ 	skb_free_datagram(sk, skb);
+ 	err = copied;
  
-+	fattr->cf_createtime = le64_to_cpu(info->CreationTime);
- 	fattr->cf_atime = cifs_NTtimeToUnix(info->LastAccessTime);
- 	fattr->cf_mtime = cifs_NTtimeToUnix(info->LastWriteTime);
--	fattr->cf_ctime = cifs_NTtimeToUnix(info->CreationTime);
-+	fattr->cf_ctime = cifs_NTtimeToUnix(info->ChangeTime);
++	/* Room was made: leave the busy state now if we can */
++	if (sk->sk_type == SOCK_SEQPACKET) {
++		local_bh_disable();
++		bh_lock_sock(sk);
++		ax25_check_rx_busy(sk_to_ax25(sk));
++		bh_unlock_sock(sk);
++		local_bh_enable();
++	}
++
+ out:
+ 	release_sock(sk);
  
- 	fattr->cf_nlink = le32_to_cpu(info->HardLinks);
- 	fattr->cf_cifsattrs = le32_to_cpu(info->DosAttributes);
+diff --git a/net/ax25/ax25_std_timer.c b/net/ax25/ax25_std_timer.c
+index 05ff1032748f6..be5720b469d8d 100644
+--- a/net/ax25/ax25_std_timer.c
++++ b/net/ax25/ax25_std_timer.c
+@@ -58,16 +58,7 @@ void ax25_std_heartbeat_expiry(ax25_cb *ax25)
+ 		/*
+ 		 * Check the state of the receive buffer.
+ 		 */
+-		if (sk != NULL) {
+-			if (atomic_read(&sk->sk_rmem_alloc) <
+-			    (sk->sk_rcvbuf >> 1) &&
+-			    (ax25->condition & AX25_COND_OWN_RX_BUSY)) {
+-				ax25->condition &= ~AX25_COND_OWN_RX_BUSY;
+-				ax25->condition &= ~AX25_COND_ACK_PENDING;
+-				ax25_send_control(ax25, AX25_RR, AX25_POLLOFF, AX25_RESPONSE);
+-				break;
+-			}
+-		}
++		ax25_check_rx_busy(ax25);
+ 	}
+ 
+ 	if (sk)
+diff --git a/net/ax25/ax25_subr.c b/net/ax25/ax25_subr.c
+index a1e33092e6d88..35bf50d0c3d65 100644
+--- a/net/ax25/ax25_subr.c
++++ b/net/ax25/ax25_subr.c
+@@ -212,6 +212,33 @@ void ax25_send_control(ax25_cb *ax25, int frametype, int poll_bit, int type)
+  *
+  *	Note: src here is the sender, thus it's the target of the DM
+  */
++/*
++ *	Leave the busy state as soon as the application has made room in
++ *	the receive buffer, instead of waiting for the next heartbeat.
++ *	A DAMA slave does not send on its own: the master's next poll is
++ *	answered with RR. Called with the socket spinlock held.
++ */
++void ax25_check_rx_busy(ax25_cb *ax25)
++{
++	struct sock *sk = ax25->sk;
++
++	if (!sk || !ax25->ax25_dev ||
++	    !(ax25->condition & AX25_COND_OWN_RX_BUSY) ||
++	    (ax25->state != AX25_STATE_3 && ax25->state != AX25_STATE_4) ||
++	    atomic_read(&sk->sk_rmem_alloc) >= (sk->sk_rcvbuf >> 1))
++		return;
++
++	ax25->condition &= ~AX25_COND_OWN_RX_BUSY;
++	ax25->condition &= ~AX25_COND_ACK_PENDING;
++
++#ifdef CONFIG_AX25_DAMA_SLAVE
++	if (ax25->ax25_dev->values[AX25_VALUES_PROTOCOL] == AX25_PROTO_DAMA_SLAVE &&
++	    ax25->ax25_dev->dama.slave)
++		return;
++#endif
++	ax25_send_control(ax25, AX25_RR, AX25_POLLOFF, AX25_RESPONSE);
++}
++
+ void ax25_return_dm(struct net_device *dev, ax25_address *src, ax25_address *dest, ax25_digi *digi)
+ {
+ 	struct sk_buff *skb;
+-- 
+2.53.0
+
 
 
