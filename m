@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384968;
-	b=tF7YfY6OAUnvy2afZPNY/sJvRyF2hjpnLROsjnmgTf9HRVZTKOa/YX84bjiICasaj5AF
-	 +8CrWif7gwTxcZsscfPXYwvd+LBo05OnbJ29phCMNgFPEmJ0lDJkRwFWxIfUZsT/v7HwN
-	 /ryW0Fx+RxzaRcfGjfJ0HTgoK2EhUJGmFZ8ZMnWPLnhzgE2R7cENN92hY3dOnjGty7c5T
-	 oQ6Fv68KlRyn6yqCZLqSJQmN/iLrWo2J1dviKrdWXrCAEEg7W9wlLouwQJdQiAuTUi8f3
-	 LZAaN5xeCspjhF0qecDcX/hPEF3wU0+C++88STTG4KWhWHd3nuhxqUdxQ+4tfIoKTbA==
+	t=1796384971;
+	b=fMrEiotGbTaxoiZn9qZhCwf6XkxAUSKuQZrQWJC6VxkNgpD69qAzhJwUfkgxbaqsInvz
+	 XhZSESZh1bPQ9+YlDa13GgurwAxzO/vbSuowlQMDkhGGJHa/32/Ua4ebhD4gXJI7HbvG1
+	 6eejqoPNJynPSPnQ8JT0H0Z0uvya7xEXHozla1/qtyQ5zgSqy0fnfb0IusPmMe2PltgJb
+	 wlIhPrwVfpEQddgkYkiDSk5ccYSKI+WOCKI+dp7ewLCQ3N6mUDfh0RIvABLBZRQmVb9qu
+	 kUdue2B58vSyIIfDuSOPdMBnDqJ+AhxZj6Wot1ioMMO7cw/2ueaUWnnb6Je3QCR/Qzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kpknKuZSIv20QeTLUt4D4H2Sm6R0/+E/tCA9JHgVwlE=;
-	b=bGpf5HaFWerhs7zaGPqYzJ8q7CGSs045ravxzSCyMyl2/wQupB8lvD+8zQlEHmqAJhYO
-	 vt5G4ExrK9SYMLQNn+OQ5w7JzSccFL8mr1BLpB0/nzQOfFW1mw0pRrqNtZoIL7QmnCL8z
-	 l3tIe02Rt6Wqvl4Bf3QYZU22Y7t1gK072AhRcd3n8UOApgvyYv4u5kQvI/jP7BaFUqma3
-	 V6dIArakTCrn0F4tlnCCDmn6gVLkCSJRK9b5eI+ZItE4wK0TN0n+AY+RZ2SbaTe1aXdof
-	 /MynrFO87DjQKEiWsSV4+bZdjwudazIUGA2aQ31ZBZ62mTdZoNwk9PCl+8qa1sdp/2w==
+	bh=AXHCKh23L6XNEP5rTT+Lx9QMP8WE8OoAXHq4XaxmBAY=;
+	b=PN11Ra60FZt/B8+4edelY8xxUTAE+Y4NzIjWmbLpOuQu10txXAU8EwnECPZgBjar+y0r
+	 BrQQ3Nd8fXpWcEV340tz6Y+O0BO9Fr2oCoV2UleYk+8W6fvh56Mzs4vELs2uEZAJli6jF
+	 bUv36da3E5jLXM48mm2pLaTpHQVCov+6QGIapKvmt3eiMqP9NNQduPNIfBzlkfSBjg/u8
+	 xPTqNn1HOAqSqxAbYTUAmPALeguRirt7LbyeVfJu9e4KG091fo78Z5STk8dRro/Vni5Oz
+	 I5kbxw+jePGfB2NG7V9R8wkp0q2bCOCYEpm4Rwk+loMnBe4aDwgA8+SJ+VHlPAPPxFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mNEp/OSp";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TRCjHfxj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E92C606A322;
-	Fri,  4 Dec 2026 11:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F387606A322;
+	Fri,  4 Dec 2026 11:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mNEp/OSp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B8F1F0092C;
-	Fri,  4 Dec 2026 11:49:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TRCjHfxj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F7531F0092C;
+	Fri,  4 Dec 2026 11:49:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384967;
-	bh=kpknKuZSIv20QeTLUt4D4H2Sm6R0/+E/tCA9JHgVwlE=;
+	s=korg; t=1796384971;
+	bh=AXHCKh23L6XNEP5rTT+Lx9QMP8WE8OoAXHq4XaxmBAY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mNEp/OSppuoADM6HX2E2kD7ZtwBsvKXEUugDKr9ixNIunZ38KpwA9AgDAjMNQNHiY
-	 q3Cx/mQLrwQYYV5Wd1kKdgGftA5TTL3xrwtLQ+xhKNOEwdZcQdpHIJcpjT3XDbIBTj
-	 XjBkZ2DrHTjr1FuvLxNdVTLl2TrBqyYYN4ivrJpM=
+	b=TRCjHfxjNeoO5Q9CjCtcAQgYJy4KCL2ztI44tD3R8fvwC8KFp2AGER70Gza7txvft
+	 Mar6Bk7oS9BvFPL6yZ6MKrip7pScEDbhFMOAaCibzCo0Se7LDbzyGBYPSJo5DS76aL
+	 SjC56qqn9Ijwyx8qHOkgD1XH2BdydluH3Npys4vc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Niklas Cassel <cassel@kernel.org>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0364/1167] scsi: scsi_debug: Report the residual of a write
-Date: Fri,  4 Dec 2026 18:56:31 +0900
-Message-ID: <20261204100711.465172424@linuxfoundation.org>
+Subject: [PATCH 6.6 0365/1167] scsi: scsi_debug: Do not write a partial physical block to a zoned device
+Date: Fri,  4 Dec 2026 18:56:32 +0900
+Message-ID: <20261204100711.491582905@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,88 +71,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit 7c000c4ad2c0a7b2da06ffe28f5a7489fc52ca2d ]
+[ Upstream commit b8fad9f02485f179e35bc4677386b6608d8cefb0 ]
 
-Documentation/scsi/scsi_mid_low_api.rst defines the residual as the length
-of the data buffer less the number of bytes actually transferred, so a
-write whose data buffer is larger than its transfer length leaves
-one. resp_read_dt0() and resp_write_tape() report it, but the write paths
-for a disk do not, so such a write completes with GOOD status and a
-residual of zero while a READ of the same length into the same buffer
-reports it correctly.
+do_device_access() copies one logical block at a time and stops at the
+first short copy, so a data-out buffer smaller than the transfer length of
+the command can leave part of a physical block written. An initiator can
+arrange that with SG_IO.
 
-Report it in resp_write_dt0(), resp_write_scat() and resp_atomic_write().
+That is acceptable everywhere but a sequential write required zone, where
+ZBC-3 r06 (T10/BSR INCITS 579), 4.5.3.3.2, requires a write to end on a
+physical block boundary.
 
-resp_write_scat() differs twice over. Its data-out buffer also holds the
-parameter list header and the LBA range descriptors, so what the command
-consumed is sg_off rather than the bytes that the last range transferred;
-and sg_off counts what was asked for rather than what was transferred, so
-it can exceed the buffer and needs a guard. A command with no LBA range
-descriptors or a buffer transfer length of zero transfers nothing, so the
-whole buffer is residual. An error, real or injected, can end the command
-after some ranges have been written, so the residual is reported on every
-exit once the parameter list has been fetched.
+For such a zone, stop at the last whole physical block that the buffer
+holds. The bytes left over are not written, and are reported to the
+initiator as part of the residual.
 
 Assisted-by: LLM
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Link: https://patch.msgid.link/20260929082456.857423-22-cassel@kernel.org
+Link: https://patch.msgid.link/20260929082456.857423-24-cassel@kernel.org
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Dropped the resp_atomic_write() hunk (function absent), and adapted context to use sdeb_write_unlock() and the older mk_sense_buffer()/THRESHOLD_EXCEEDED names. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/scsi_debug.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ drivers/scsi/scsi_debug.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index 0d5dce648ff33..df9cd0352cb31 100644
+index 0a7dff23a4e90..3be6f38d473d1 100644
 --- a/drivers/scsi/scsi_debug.c
 +++ b/drivers/scsi/scsi_debug.c
-@@ -3699,6 +3699,9 @@ static int resp_write_dt0(struct scsi_cmnd *scp, struct sdebug_dev_info *devip)
- 			    "%s: write: cdb indicated=%u, IO sent=%d bytes\n",
- 			    my_name, num * sdebug_sector_size, ret);
+@@ -3020,6 +3020,8 @@ static int do_device_access(struct sdeb_store_info *sip, struct scsi_cmnd *scp,
+ 	u64 block, rest = 0;
+ 	enum dma_data_direction dir;
+ 	struct scsi_data_buffer *sdb = &scp->sdb;
++	struct scsi_device *sdp = scp->device;
++	struct sdebug_dev_info *devip = (struct sdebug_dev_info *)sdp->hostdata;
+ 	u8 *fsp;
  
-+	if (ret < scsi_bufflen(scp))
-+		scsi_set_resid(scp, scsi_bufflen(scp) - ret);
-+
- 	if (unlikely((sdebug_opts & SDEBUG_OPT_RECOV_DIF_DIX) &&
- 		     atomic_read(&sdeb_inject_pending))) {
- 		if (sdebug_opts & SDEBUG_OPT_RECOVERED_ERR) {
-@@ -3766,8 +3769,10 @@ static int resp_write_scat(struct scsi_cmnd *scp,
- 					    "Unprotected WR to DIF device\n");
- 		}
- 	}
--	if ((num_lrd == 0) || (bt_len == 0))
-+	if (num_lrd == 0 || bt_len == 0) {
-+		scsi_set_resid(scp, scsi_bufflen(scp));
- 		return 0;       /* T10 says these do-nothings are not errors */
-+	}
- 	if (lbdof == 0) {
- 		if (sdebug_verbose)
- 			sdev_printk(KERN_INFO, scp->device,
-@@ -3859,6 +3864,8 @@ static int resp_write_scat(struct scsi_cmnd *scp,
+ 	if (do_write) {
+@@ -3035,6 +3037,25 @@ static int do_device_access(struct sdeb_store_info *sip, struct scsi_cmnd *scp,
+ 		return -1;
+ 	fsp = sip->storep;
  
- 		if (unlikely((sdebug_opts & SDEBUG_OPT_RECOV_DIF_DIX) &&
- 			     atomic_read(&sdeb_inject_pending))) {
-+			/* This range has been written */
-+			sg_off += num_by;
- 			if (sdebug_opts & SDEBUG_OPT_RECOVERED_ERR) {
- 				mk_sense_buffer(scp, RECOVERED_ERROR, THRESHOLD_EXCEEDED, 0);
- 				atomic_set(&sdeb_inject_pending, 0);
-@@ -3882,6 +3889,13 @@ static int resp_write_scat(struct scsi_cmnd *scp,
- 	}
- 	ret = 0;
- err_out_unlock:
 +	/*
-+	 * sg_off counts what the command asked for, which can exceed the
-+	 * buffer: lbdof is not validated against it, and a range is counted
-+	 * in full even if do_device_access() copied less.
++	 * A write to a sequential write required zone has to end on a physical
++	 * block boundary, so if the data-out buffer does not hold all of the
++	 * data that the command asks for, write up to the last whole physical
++	 * block that it does hold. What is left over is reported as part of
++	 * the residual.
 +	 */
-+	if (scsi_bufflen(scp) > sg_off)
-+		scsi_set_resid(scp, scsi_bufflen(scp) - sg_off);
- 	sdeb_write_unlock(sip);
- err_out:
- 	kfree(lrdp);
++	if (do_write && sdebug_dev_is_zoned(devip)) {
++		struct sdeb_zone_state *zsp = zbc_zone(devip, lba);
++
++		if (zsp->z_type == ZBC_ZTYPE_SWR) {
++			u32 avail = (sdb->length - sg_skip)
++				>> ilog2(sdebug_sector_size);
++
++			if (avail < num)
++				num = round_down(avail, 1U << sdebug_physblk_exp);
++		}
++	}
++
+ 	block = do_div(lba, sdebug_store_sectors);
+ 	if (block + num > sdebug_store_sectors)
+ 		rest = block + num - sdebug_store_sectors;
 -- 
 2.53.0
 
