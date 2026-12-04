@@ -1,133 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407487;
-	b=LjmvtCj+tkd2/1m8eqTKscYQTvCkEt1FrxQ1FS9q59sCpjjaeGb54jRDqwkFAbVKihUa
-	 eycSLpSU7vSjaQ/PQh+kp8uXgVlOReXVZp0z4V/XZU8BicAzPzJB4xZ4uruSPTExc/s64
-	 lEaqxAE7+YR+Volasn3vZZO+IyIR9N5UVha7jCdwhbh2PnJHHMPl2Vfl6V7w/2Y31Hsgs
-	 U0aU87wWHiwXIgQvU9sJB94T4/6si6ijD13E2i//wAXN2FlAV2+/W2e6YqyJ4vPtpGtdy
-	 XlyIeAV6JhLh9NVEJG8qwlZAD/gO+scjw6iPEpaCrfoLznZb8BX3hsDlVMmX8EbAYPA==
+	t=1796409777;
+	b=m0Lu4imVbcapveGUtys8ndOggNQnmu1CHCImPo0IsPQv393ztnj3W6XOxBL76vVGl9Gq
+	 +MkezySdMy3URxIZtGRi5ew6kpXww4m9kHDCTM53WjLlNsPQnJ9EzWm8zLE/KzqhwJn5U
+	 sfm87VlJBlSZiCvBEJwlf7BTPwrnHnWhlKu57qCDGFBRgxb+7/C+aL2G29Pyaj2CCBm0U
+	 EaeKHBSD5Bxjma+SOZssZQ4qyBYxHapzDyBVbptNAef2kFj75RMOJbdDYNqoC/vXjCZIR
+	 ajgn6pY0x14MN4bQVdm7IoROZappMOvn1xY1+tnJRrI7Br7k+glj0evqm1QbQVm2+vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407487;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
-	b=jXJTAW8iYIIFjA436EMnRfoEXHnRecQJg4YV7IkshPmIutWaTzxQNg7nejnEMFyNtfsg
-	 6HbSlqimSbFQCqgl2H8PYvnrLK+xonU5B9TGc/pYdr6RAeIkuYwMuTfPW9lQe5FIzU2oX
-	 0iW6yTXoWEPSi7nD2g0vprs/s5dg73AltnGRsTr2dlUYQl/H14e+DxDMcNr8lIco/nZZ8
-	 L/csU6GnNjAqObHnpJSDdj04q499XCUpYoLDgE2uiSGmXlokyU0/dVQkVAs3khqKMgfGm
-	 wHNCHCQojJidKNpwjsfNzh8TfZdBGOhInETjbTgyoEPfUSZQFxjaxWxp4AQCDsl1wMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409777;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gCxaWDJkMpvx6a3JfLhKBlK3ePCGVUGyQhtx/0pLwgY=;
+	b=2SMxP7MD9hNPGguc8Kdsdk1S4DJvnP27xRDjTju92RzrWRL++pIM98W6o+452cHcjOcg
+	 D+iWhpHAKAm2Xu3ef9GIKnUpBeS/y2DiQQ4ben4axrldnjRIugU18cWxwXFqEBYUKGgZB
+	 o4XK3pg7SYlDJC83oCweNg/kD4ChCbvi1HiCC3VF6X5DtUidHZXefxoFrB6jjsw4HjiWV
+	 OEDEbUU0S2bTOpptjaCjauHRdg4drSQFSSV7KQZLXqVrg9kLm6nphYxxuYpvm2M6q9ek+
+	 dws8KLMgUrGGt+Pjb9aS9qtNVOvH6xU7uDVUzlrsTUJD3EyeFRblItVfCqPYh4rn8lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw78pZJ2;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=FoAz9SPN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c9+6YnRY;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8011606A33C
-	for <patches@lists.linux.dev>; Fri,  4 Dec 2026 18:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8011606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7C1606A322
+	for <patches@lists.linux.dev>; Fri,  4 Dec 2026 18:42:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7C1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw78pZJ2
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2802933eec.0
-        for <patches@lists.linux.dev>; Fri, 04 Dec 2026 10:04:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796407486; x=1797012286; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
-        b=nw78pZJ2f3JfCz3BYp24MBQ920rOZVuz/fMfCF84U7MXitVOX7Mt5g+4Tb+u86XMcV
-         nDkfyXAE4k2euE++ZdbFjvRzHxAh8FDo1Pqyi6l9OkSWJd2PZROnIpQ1wng6F2PjlKmg
-         85Y2+5fovTYXe2bhCJvPwNlKJYHY3qYeQTAlV0NL3dJsUof/Ak25xTQf0b94uIXq2KrV
-         HCbCKl7neX/Bzk42FTcikfRjAKLUFf703GF887LtVdzizYy240FLy3vA19bllGKj7eVd
-         xw/5FryX0hxezSvCVVK6Yh3ZASCYGOp2nyywKOvN9TdiRFgaxIaJ1/3CHheIEOwB183o
-         gfgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796407486; x=1797012286;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
-        b=jN5IqBsOIbTZoTo2QmkblQZNe2R58HEgP0JFjxe7hVR0zZ63mdtajIs8v5cD4koMdF
-         zRZioTWwQjlhXk3zW5sLhZCMs+Eld0CRlk94X3Naa9k6sB3vZ0h/ej2LfDomW+W6qTbV
-         nZCIcEzcjWLZBILz4dXmOk0wHKzuu3ShRSum8awFAhJk70p56iSWqW/9rRP5mEl1W7l3
-         1mEV1qrUdEd0kcKETuJ8kaaDdOOgeFG0C8+UipQsj//grDFYHJ5faKhOKilugTneTDG+
-         9kxKQR0komUMxDPXyIxAhByDx3CveiQtvyg+9apUFbAbjlxdlUvTsYLW0KwIXCUEDeqi
-         LMSQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNJKNpSqSw9gAWFe6ScSIP3In67l9GhnVr8VI1LLa8CKxBFWyIzfIUnoavnw+wf0pQPmzeOrsZ@lists.linux.dev
-X-Gm-Message-State: AB4q+uFdyx6GTCpFrkIppxm7GabxddA+DzYAG85R3k/RyQ5fie5Wbekn
-	ycSNlyvdmvPWJWu41PckFPXeGXDM910FGH9JJ5qi0TKG0y7K/dqa/a5MQR4d/3glS3wV0/smj4r
-	T1NYT
-X-Gm-Gg: AZFdTZdWmR8LmtQ8G9g3n1we4eZxKfkf1FBpMvlZXRxx3sEuk8hWKlE3b0aFiHShlro
-	oYj5Z04QQWG8A9HKSj2PTrxRiz5D6s78gQNJ0vMbdWxYOpdZQ+8wHAIuZLljCCYw8FtYh2ZE4E0
-	6XLpvifVPnM9bMkLS6q1QQDS+MoYUFaWtAGKaQNRqoTlvFMY9l+V7GxBgJy+569zzDMBIhnHsKb
-	NBLuBpwQEa0VkQmq0fyVv0834G1B7WSukXAPhpJZuLvXBCS+XToLfFOdInJHvaxNZs/+yqMoncT
-	rDbabWnzBq2Vq4+GhQSeehRCfXHQxgFDCqZY2wMwYEaJagAn0vaCmsyieL8IpVvJVSWxvxFytfq
-	0Syu9RO6e9EdjhOnMMY7TvQaYvLNh9UmJtGyMrs8QifsGUF1yZV68JyLNQqhmPCxn/2vdpNVpmg
-	36ANHWX1ubidgUEkCaHNtnLyQNOQU6D0kkIzkbTFuqho5dpRf8nDRQnrrwtDNDHPWKsk4fAkr91
-	EmiS7Kw1uba9KSL8gTAdtm+MXuP3ZRF9RPLQVt1p30Zh01eLP2U07yIkN2cAVdMOOAMcyLV5PBg
-	S/xQAfqifGCWfxcBbAMFyE4=
-X-Received: by 2002:a05:693c:41d8:b0:387:4d80:eebf with SMTP id 5a478bee46e88-38751fc92a7mr2750584eec.5.1796407485857;
-        Fri, 04 Dec 2026 10:04:45 -0800 (PST)
-Received: from ziepe.ca ([130.41.10.206])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm9915508eec.12.2026.12.04.10.04.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:04:45 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xZXeG-00000009rG9-0dgf;
-	Fri, 04 Dec 2026 14:04:44 -0400
-Date: Fri, 4 Dec 2026 14:04:44 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: Re: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
- framework
-Message-ID: <20261204180444.GK1074888@ziepe.ca>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-9-aneesh.kumar@kernel.org>
- <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
- <yq5a1p7y4w3k.fsf@kernel.org>
- <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261203160113.GF1074888@ziepe.ca>
- <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=FoAz9SPN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c9+6YnRY
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id DA10114000DD
+	for <patches@lists.linux.dev>; Fri,  4 Dec 2026 13:42:55 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 13:42:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796409775;
+	 x=1796496175; bh=gCxaWDJkMpvx6a3JfLhKBlK3ePCGVUGyQhtx/0pLwgY=; b=
+	FoAz9SPNwj8Ql0qg6fCzOdnRMCcTW9nU8zAX6OtxjUVZp4dlcXHyvEarCBxG34yY
+	/i6pU+NTCF1NJno8J6JuhNAKf8G7CHt7d3mLuVqrSuX55fT/XbPhw238JVepqMbA
+	kzH4Kw+jUJtiG5szmyrH5gZlhjbLWxhyr6HHttmdRF6ktr+ozECrDTgmvjOjqx6Y
+	9cuQoCHJ6VLWw2cmY8DvCKgO1RMiECTq+lhfHcaI25Q4D+LeGPt7UyWT+K4yeRIT
+	BnaTBKwzBIInFs8LSVn6hM2MHKOml6Evc2I8VVpKUq3ZlIwpv5O5iWY4IXz4ex89
+	lgMy/V3MZ/asRuyA/Qo8lw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796409775; x=
+	1796496175; bh=gCxaWDJkMpvx6a3JfLhKBlK3ePCGVUGyQhtx/0pLwgY=; b=c
+	9+6YnRYXhnoS6G4GgofeD486AmhYhO9XGO09Up32cDZGuucacwmARoP22TMZlLrm
+	ftTjTZ0GZbM9SHHAl9PDxYcN+3WTrKCO3wS3rMR6ortcKkS4UF2Y+ZVfllfNxsge
+	vYeRzeIUDJceUyoMmgnPSzarfyEuw67YCPeIcuBzTFT2xLnhp4jdpo5bLBw/lypc
+	nfQosFESCMLyojWE6EKRsbzXjJE1YlikwjppC2ZPOSASYECpMwGQiLHbZ9hPKFS4
+	BxeTta2M+oyV6fgw9OnJQdKts/FGQejz8wX+xFfAzoUbzZdZK8ZcZYy5T2Q9tw9d
+	QiJgXRHBCMgIf88G6WZgg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796409775; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHBhdGNoZXNAbGlzdHMubGludXguZGV2Pg==;
+	s=fm3:rsa-sha256:EBYgyfoO8sfFYig6ZAFAnxspnd56FaC5T/yVeJIRepBRQr/
+	vX69KjlCc2I9o/q9H/+Je3bnnh7JaUqsE8xeQrGnFaWHfn9yV8aC68Ph/vx6wXoi
+	MUrwn2CApjGZUtBT+ifXsn8A390kyJYV0RXn8B2U2Ct3XkeaWYzqs2t5/wNUiNLs
+	WbawxI90I08ZmCa6KrpT7jwd3vnjuI42VP1A+NdO7oK3KrNqsWTVGXNc34/Ap7dF
+	TRYTz8tj1YwEgbG9V4DQRM03asftQmCq8WuXlvQpGHpLWqaV6x5bhBqTMbMwA5OX
+	VdYSyjt+xkgE9xXgkA/LMWzxsu7NW+BlizaBS0Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:w703svsAshr44gd8AlFGb6rVBujlfBtZJcVK734rHfU=:pReioRnr3CPpttVG6+F11on2yiLuZ2LWZcUEsx0ovg0=;
+X-ME-Sender: <xms:rwkTa6g596oz9hAwzQuvZ5d7IXqST3RigyyLAz4m7jBJ2WK-w2yoJw>
+    <xme:rwkTa8m5nvK8V11bBkn9MfgoLhSwRB4xQ4e4BOPauo9iEXiufNrLR5GQPdCyY7JkZ
+    LBB38NyGB6nDwVwt_0z4YyIgYD8DxIgHiboRx8QrPDoz4Ta4X7BhLBA>
+X-ME-Received: <xmr:rwkTaxVHVsJm4efYFQjBMLzdRX4hBWO-y_Ov1dKMCdN9Ty87wvDFDQbJi7Uzh7hvNhqIxCo2gmgPZJZ8NT5oj6CZG4ux01p3>
+X-ME-Proxy-Cause: dmFkZTFZ/iqJ23fngh/9SvLbfDcmY6KufmMuTzBl5VGpsUOrj58JN3cneNWOqb7CRAdQ/s
+    kbZ+4s3eI/3o/YPh0uOpK8Er/KR7d+py8jL4zVBOOjZ7yvXg2b2D37E30kPDw6fJbQckj+
+    mNYJOwGsCd5ZTGjOunjZja9TPcQT6j1+OJULVl2D3mkc6jtzgGAR6DI6xErfV09eJ9Vi0q
+    PBPzt8uCSrQE/LDSe54qyQGhJv4UhNwa2NI3vr6KFK0Do8fuFiM+vsnMm6SY/EWzD1ICzA
+    KfMD/p4Xgnl8DgUtj2UZebqrEbsiXlbWdm3IHGKVfmBlZTjKPSGTM8LR/3awOx+/ysH+Qy
+    Nlq28vFz034UWtG51SCmZL9yAtrcFlzTYnRUt62kKRf/i6lR68PpWyyQbksdmsCgkRkOsq
+    NjJ9/M98LvnkbOzbb8ZkHDT6kOGsb46gtGTk1S8cOVQLxPhmxbvSYaGzC+a94KosHPSItl
+    oYi7LFcH63QzBOF9IoRthtY+ZkGyrWqRniHRVo6gfhgxuAKQ6rxMATFUzEAIqTVvp8yQJG
+    kiNtK821MqGhuX1aoLCPtvg4WOKIzktI3E9jzwJfoTarlarzzSWj994an/Eeg5Rvu8KJXA
+    punoT3CHh/PJzlPIsCa8O0eJIZwTCi7RhW3QX6F1hC0UcdsLujZ+PV61vpAg
+X-ME-Proxy: <xmx:rwkTa5vz8yqf1lHVlQ2gb6UZ2YDsgy1ntF8Ux-CXQvRGJGVn-7_rpw>
+    <xmx:rwkTa84IOT3xT5PgXlUtqlQ90QhuKXI0lzuBN1VT1zK6v_ZFeurkmQ>
+    <xmx:rwkTa0RShGN_4-uEXHLaZBh0SS2eV8YlmTeXIPGWIoeTkBQnoor-Og>
+    <xmx:rwkTa3tA4IxKmJKxLh6hMzpj1X3j1Y_-N7Q07WEEldUW5cOKwuwHPA>
+    <xmx:rwkTa0CDwrhPVM_hGPs8MePK-H5iKb2Din3WOfgACancLEKMeet7T3pU>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 13:42:53 -0500 (EST)
+Message-ID: <4abc87c6-7ed4-4519-ae86-29e9b393b85a@pobox.com>
+Date: Fri, 4 Dec 2026 10:42:52 -0800
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -137,69 +119,97 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.1 1663/2857] mm/hugetlb: fix mremap deadlock when PMD
+ sharing is possible
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, Li Zhe <lizhe.67@bytedance.com>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Peter Xu <peterx@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ Sasha Levin <sashal@kernel.org>
+References: <20261118150201.293410965@linuxfoundation.org>
+ <20261118150301.203755895@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261118150301.203755895@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 03:24:55AM +0000, Tian, Kevin wrote:
+On 11/18/26 6:44 AM, Greg Kroah-Hartman wrote:
+> 6.1-stable review patch.  If anyone has any objections, please let me know.
+> 
+> ------------------
+> 
+> From: Li Zhe <lizhe.67@bytedance.com>
+> 
+> [ Upstream commit 92daa8652f88c8cfc05f4899a8408a04b02f211e ]
+> 
+> move_hugetlb_page_tables() holds the mapping's i_mmap_rwsem for
+> write while moving hugetlb PTEs. This prevents races with truncation
+> and protects huge_pmd_unshare(), but the move loop must not call
+> helpers that can acquire the same rwsem for read.
+> 
+> huge_pte_alloc() can do that when the destination can use PMD
+> sharing: it may call huge_pmd_share(), which takes i_mmap_rwsem for
+> read while searching for a shareable PMD table. Calling it while the
+> move path already holds i_mmap_rwsem for write can deadlock.
+> 
+> Avoid that path for PMD-sized hugetlb mappings that can use PMD
+> sharing. Instead of allocating or sharing the destination page table
+> while moving, zap the source range and let the destination fault path
+> populate or share the PMD lazily.
+> 
+> Reuse the hugetlb unmap logic for the source-side zap by splitting
+> the core loop out of __unmap_hugepage_range(). The wrapper keeps the
+> existing tlb_start_vma(), tlb_end_vma() and huge_pmd_unshare_flush()
+> behavior, while move_hugetlb_page_tables() can reuse the unmap loop
+> with its existing mmu_gather.
+> 
+> Link: https://lore.kernel.org/20261022034543.51226-4-lizhe.67@bytedance.com
+> Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
+> Signed-off-by: Li Zhe <lizhe.67@bytedance.com>
+> Co-developed-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Oscar Salvador <osalvador@suse.de>
+> Cc: Peter Xu <peterx@redhat.com>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Cc: <stable@vger.kernel.org>
+> [ sashal: moved existing MMU notifier calls into the unmap wrapper to preserve notification ordering ]
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>   mm/hugetlb.c | 66 ++++++++++++++++++++++++++++++++++++++--------------
+>   1 file changed, 48 insertions(+), 18 deletions(-)
 
-> I didn't follow the attestation part closely, so may need more background
-> to better understand the open here. I vaguely remember you gave an idea
-> about returning a ctlv fd in vdev creation, but not sure whether you already
-> covered all your thoughts there.
+I tried testing 6.1.y on arm64 for the first time since 2024 and I got
+this compile error (with 6.1.194-rc1):
 
-Yeah, that's a bit separate
+mm/hugetlb.c: In function ‘__unmap_hugepage_range’:
+mm/hugetlb.c:5516:27: error: unused variable ‘mm’ [-Werror=unused-variable]
+  5516 |         struct mm_struct *mm = vma->vm_mm;
+       |                           ^~
+cc1: all warnings being treated as errors
 
-But you can imagine the system as a tunnel,
- 1) The host gets an attestation FD it reports SPDM information and
-    the host accepts it
- 2) The VMM gets an attestation FD and it gives the same SPDM
-    information and maybe a bit more, scoped to the VDEVICE, not the
-    physical device. So collection actions on this FD (only) cause
-    guest visible changes.
- 3) The guest guest an attestaion FD, and it shows the same
-    information as #1, in the same way
+It turns out that 6.1.193 also fails to build but 6.1.192 is OK. I
+bisected it and the culprit is the patch that I'm replying to now.
 
-The attestation FD is reflecting standards based stuff, so it turns
-out all the vendors have or can align to it, in all three
-presentations.
+I dug into it a bit further and it happens when CONFIG_HUGETLBFS is
+enabled but CONFIG_MMU_NOTIFIER is disabled. The following steps
+create a minimal config that reproduces this build failure, on
+both arm64 and i386:
 
-Then there are four attestation ops:
-              Physical                  Guest
- prepare      VERSION .. GET_DIGESTS    TDISP LOCKED
- start        KEY_EXCHANGE .. FINISH    no change
- get evidence GET_MEASUREMENTS          GET_MEASUREMENTS
-     	      				TDISP INTERFACE_REPORT
- accept       Load IDE Keys             TDISP RUN
+make tinyconfig
+./scripts/config -e CONFIG_WERROR
+./scripts/config -e CONFIG_SYSFS
+./scripts/config -e CONFIG_HUGETLBFS
+make olddefconfig
 
-and the device trust sequence:
- trust=full
- bind         pIOMMU to DMA             DMA_ENABLE
-                                        vIOMMU to DMA
-
-From a user flow on the attestation FD the same code works on guest
-and host just as well.
-
-The goal of the secure world is to provide the fullest API surface and
-make it 1:1 between guest and host.
-
-I don't know how the VMM will relay the TDISP locked/run ops right
-now, but the guest/host side seems to be working out.
-
-> 'lock/unlock' sounds directly related to attestation, but I'm not sure
-> about 'run'. Is 'run' state triggering any specific action from attestation angle?
-
-For SPDM, to be general, we have this notion of 'accept' which means
-the userspace has looked at the connection and device then approved
-it.
-
-Upon approval the kernel does 'something' defined by the driver
-that created the SPDM attestation interface. So it is fine for Guest
-TSM to define its accept action as RUN
-
-This is also convient because the session binding from LOCKED -> RUN,
-that proves nothing unlocked it, is contained entirely with a single
-FD under a single cookie, which seems much more robust than what we
-had with sysfs..
-
-Jason
+This build failure appears specific to 6.1.y. It does not happen for
+me on 6.6.164-rc1, 6.12.121-rc1, 6.18.67-rc1, 7.3.8-rc1, or 7.4-rc5.
+-- 
+-Barry K. Nathan  <barryn@pobox.com>
