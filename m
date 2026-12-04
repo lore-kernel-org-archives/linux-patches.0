@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387039;
-	b=hQCd5/Zntb/5lZPtvMYJwxqO6spW2i0RSTAtTgOLpJkRn0NBm78gNpo0//li/3jDxK2Z
-	 H1oN66Zn9ksWx8Vsh64a09jzolTJzsCJ5qp5qRxvOnO9XNO+EVWWEQNeEynvmfgawO8my
-	 ps8FkL52OM+jNvgZJTTv4HHWVk7maa2ngGDVl807S7f0aW9DQQ4GOtDjaKc1aYw2yXlNK
-	 mvSht9CcJPgAw+QUn2CvJIMXhG3LGRgix6x9BC06E61/GvgJ+5mcDMYVyOXdnWedCzbVQ
-	 p1IZq6kkxm72AoK/JNCbZQtq9ovFUNwHekr7IdQH/NFn0EAA47u/pJZKjjIoyxQacNw==
+	t=1796387041;
+	b=ZBXd0bHTQ3owYBA/06EpXINJnl9cz20coIl9hpP4V7TyWuD8LACmUGQmmvzikU0ropQZ
+	 N+M/I+PHpnQ0aBlQFHp54s6LxCtR0TDhJpTuUMTdiU9mLXPLSJagQbxv7dEEuN1ykI8WW
+	 gVqG3jGMifaTsbcGNi4PuNoPHuLCwWpnAJaQWmpP+9rUOO81+LmPnoPYdAs6J0dGgvQIG
+	 iZS3is94zu1SU7woyIIgLx5Rodnltj8804BecfboPVxln5vDKZL9pbkeChXFCIdFNHd71
+	 KtuEVIdmW6rJ4xvsaiLYbfjcWH94jPVHSvBiiW3U4nftnA8GPZfY17XNxLhUkPCH61A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=skO1g99X75LPBNupO3mAic+U28C2pSDH1zWQc6EnBaU=;
-	b=c3J66KkyqEm/aXr1Nj47u1yLWKeDl7eOjomxGRzEeEJCCdTbv8XktPTULIiobRIzNjBN
-	 ElZCt5jgVayyaeKjTuZ/9VDPpUte42V6gT6WDuYY/2wrstGcmcn6LN9YsUanDdQiBg3tr
-	 i48bCyPgRj4Ycs8LlW1fMKbUqdXek0lwO6Dv3peHX4N9GPTnCaoPDWfEdPtZ8v8dky4zn
-	 /pYuBuRUKkDlGvGt9wHhUpYy/y++9iad+b/Oyo1UPfg3Zct/PVMEa6OsTmsSO5GGRkrt1
-	 4Oa8/t0xRT9gWF8BUDvDEks3XfBRIFcJQhpuR9LhBHM9TVvKDCW8gvq+Hkq52PymMMA==
+	bh=yguLbDYQQaMaECasSKIy6va4i2gIigPPYcUh+P6qWvc=;
+	b=K1xM/mDNFlF+uF1ay+ZOMBT48vtfZz+xkOFfCtJRYLMDm6eo5K3fdFh0bTZECAjjLbLy
+	 vHjpq+UKwQ7c6TbZnN728KpwsCIOlMBa8CmE+NWLkqQQaDKZpvoTt9u2hC1BlgAUpjDL+
+	 jZQ+6et03ZdHO4uqU4CDqlo1uJhVZeoJHQ7nxj3QUtlAMgZ1yVpQsshtuGviODd+juahS
+	 3TROawEcpAAjCIuaC50xDDvivBCMnO0/Ul9wMjjHj7UEG6w7NxhLa9/W7xEW1ssc8oVjz
+	 9Dba3Jsahyny2rcRsaDazrO2UviI9aly5X1mOFvbDPuPj1Z8k4M0SMpKDLn2NjwcG1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Md9f+zk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QPfCfd4T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E2BA606A32C;
-	Fri,  4 Dec 2026 12:23:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA34D606A322;
+	Fri,  4 Dec 2026 12:24:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Md9f+zk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AB9F1F000C2;
-	Fri,  4 Dec 2026 12:23:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QPfCfd4T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535641F000C2;
+	Fri,  4 Dec 2026 12:24:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387039;
-	bh=skO1g99X75LPBNupO3mAic+U28C2pSDH1zWQc6EnBaU=;
+	s=korg; t=1796387041;
+	bh=yguLbDYQQaMaECasSKIy6va4i2gIigPPYcUh+P6qWvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0Md9f+zkSb9eJ5En/vQ5vmm9Z9JAd/ZvIJ++m2Eb7+SbtDhyRqjg3MDK7PqPWiNoQ
-	 2vYmok5AXR/p9jOfbCajSLVzfKLupyozDDrqsb94ZI+HwwexDEirEhsOBXjTrUSHD5
-	 NlPPCvnVPasKqQO940+Z82C9GHOwWorpn363IoZU=
+	b=QPfCfd4TsezWil3W4gO1Obn+4sEHDlLesaDcekhg6PiIPIiXhbV1Yqn2Kt7TUvyj0
+	 DOIrNXiyC7l2z2l0a2rCL3CHqs5k3P2KWjog6WPImjwGl3PSpFiuMFP9IiM3vcbn7a
+	 YzUKBGaiBQ2ThuYJpUXgnJiAaFW3SdqMuSEvtKZI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0101/1059] null_blk: dont finish zones to set them read-only or offline
-Date: Fri,  4 Dec 2026 18:53:52 +0900
-Message-ID: <20261204100646.743980890@linuxfoundation.org>
+Subject: [PATCH 6.1 0110/1059] nvmet-rdma: disconnect a queue on device removal
+Date: Fri,  4 Dec 2026 18:54:01 +0900
+Message-ID: <20261204100647.051871242@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,92 +72,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 973bf587d79f061beffdd392e77012a07f25fcd6 ]
+[ Upstream commit a4387799d4228866dc1746b466cd17e1c638d050 ]
 
-null_set_zone_cond() calls null_finish_zone() to release the zone
-resources held by a zone before setting it read-only or offline.
+cma_remove_one() sends DEVICE_REMOVAL to the owner of every cm_id on
+the device and then waits, without timeout, until they're all
+destroyed. nvmet_rdma_device_removal() does nothing for a queue cm_id
+and leaves the queues to nvmet_rdma_remove_one(), which only works if
+that runs first. As a module it does, nvmet-rdma registers after
+rdma_cm. Built in, both register at the same initcall level and
+drivers/Makefile lists nvme/ ahead of infiniband/, so cma_remove_one()
+runs first and waits for cm_ids that only the later callback would
+destroy. Since the RDMA CM drops all later events for a cm_id once it
+has sent DEVICE_REMOVAL, a peer closing its connection doesn't help
+either. One connection from anyone who can reach the port hangs "rdma
+link delete" until something else ends the queue.
 
-For an empty or closed zone, null_finish_zone() first runs the zone
-resource checks, which can close an unrelated implicitly open zone, or
-fail. As the error is ignored, a failure for a closed zone leaks
-nr_zones_closed, permanently lowering the effective active zone limit.
+Call nvmet_rdma_queue_disconnect() for the queue. It unlists the queue
+and queues the release work, which destroys the cm_id. Don't wait for
+it, rdma_destroy_id() waits for the handler to return, which was the
+deadlock before commit f1d4ef7d8883.
 
-Setting a zone read-only or offline requires no zone resources, so
-release the zone resources held by the zone directly instead, using a
-new helper, null_release_zone_resources().
-
-Fixes: d3a5738849e0 ("null_blk: support read-only and offline zone conditions")
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Link: https://patch.msgid.link/20261022092158.2248831-7-cassel@kernel.org
+Fixes: f1d4ef7d8883 ("nvmet-rdma: register ib_client to not deadlock in device removal")
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: Chaitanya Kulkarni <kch@nvidia.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/null_blk/zoned.c | 35 +++++++++++++++++++++++++++++-----
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ drivers/nvme/target/rdma.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
-index 643fe80a43fb0..df4d253f6ce9e 100644
---- a/drivers/block/null_blk/zoned.c
-+++ b/drivers/block/null_blk/zoned.c
-@@ -713,6 +713,33 @@ blk_status_t null_process_zoned_cmd(struct nullb_cmd *cmd, enum req_op op,
- 	}
- }
- 
-+/*
-+ * Release the zone resources held by a zone, before changing the condition of
-+ * the zone to a condition that does not hold any zone resources.
-+ */
-+static void null_release_zone_resources(struct nullb_device *dev,
-+					struct nullb_zone *zone)
-+{
-+	if (!dev->need_zone_res_mgmt)
-+		return;
-+
-+	spin_lock(&dev->zone_res_lock);
-+	switch (zone->cond) {
-+	case BLK_ZONE_COND_IMP_OPEN:
-+		dev->nr_zones_imp_open--;
-+		break;
-+	case BLK_ZONE_COND_EXP_OPEN:
-+		dev->nr_zones_exp_open--;
-+		break;
-+	case BLK_ZONE_COND_CLOSED:
-+		dev->nr_zones_closed--;
-+		break;
-+	default:
-+		break;
-+	}
-+	spin_unlock(&dev->zone_res_lock);
-+}
-+
- /*
-  * Set a zone in the read-only or offline condition.
+diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
+index 9bf61e7448e41..f3a4123b1d69b 100644
+--- a/drivers/nvme/target/rdma.c
++++ b/drivers/nvme/target/rdma.c
+@@ -1779,10 +1779,13 @@ static void nvmet_rdma_queue_connect_fail(struct rdma_cm_id *cm_id,
+  * queue cm_id and/or a device bound listener cm_id (where in this
+  * case queue will be null).
+  *
+- * We registered an ib_client to handle device removal for queues,
+- * so we only need to handle the listening port cm_ids. In this case
+- * we nullify the priv to prevent double cm_id destruction and destroying
+- * the cm_id implicitly by returning a non-zero rc to the callout.
++ * The RDMA CM waits until each cm_id of the device is destroyed, so a queue
++ * has to go now. Our ib_client also removes the queues, but it cannot be
++ * relied on here: built in, it is called after the RDMA CM's client.
++ *
++ * For a listening port cm_id we nullify the priv to prevent double cm_id
++ * destruction and destroying the cm_id implicitly by returning a non-zero
++ * rc to the callout.
   */
-@@ -729,8 +756,8 @@ static void null_set_zone_cond(struct nullb_device *dev,
- 	 * If the read-only condition is requested again to zones already in
- 	 * read-only condition, restore back normal empty condition. Do the same
- 	 * if the offline condition is requested for offline zones. Otherwise,
--	 * set the specified zone condition to the zones. Finish the zones
--	 * beforehand to free up zone resources.
-+	 * set the specified zone condition to the zones. Release the zone
-+	 * resources held by the zones beforehand.
- 	 */
- 	if (zone->cond == cond) {
- 		zone->cond = BLK_ZONE_COND_EMPTY;
-@@ -738,9 +765,7 @@ static void null_set_zone_cond(struct nullb_device *dev,
- 		if (dev->memory_backed)
- 			null_handle_discard(dev, zone->start, zone->len);
- 	} else {
--		if (zone->cond != BLK_ZONE_COND_READONLY &&
--		    zone->cond != BLK_ZONE_COND_OFFLINE)
--			null_finish_zone(dev, zone);
-+		null_release_zone_resources(dev, zone);
- 		zone->cond = cond;
- 		zone->wp = (sector_t)-1;
+ static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
+ 		struct nvmet_rdma_queue *queue)
+@@ -1790,11 +1793,7 @@ static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
+ 	struct nvmet_rdma_port *port;
+ 
+ 	if (queue) {
+-		/*
+-		 * This is a queue cm_id. we have registered
+-		 * an ib_client to handle queues removal
+-		 * so don't interfere and just return.
+-		 */
++		nvmet_rdma_queue_disconnect(queue);
+ 		return 0;
  	}
+ 
 -- 
 2.53.0
 
