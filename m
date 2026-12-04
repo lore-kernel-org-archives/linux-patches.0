@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389045;
-	b=V0JPpD6VWM0d3CK4FTdFd1f14f5B0xL6MZUGCGOPbyB2TP26WxvXVbDGQzIp6VISpH+M
-	 Ji3dpgdrv2ZRCS8ogmuvPB2WIEa2W88KFxR9e3DuGuEzuEE6IN2FpiCa5vjfLEveJkoHc
-	 5st1tKJtbOgM9LJPO82QxCAdsHSnllAauebTAHU+y93vwuACE/6+Cq//zBGlt87zXwS5V
-	 kSnsZiKrcC81dfkCW+iJSK3dL3Ykd+MyZ6h7rLLGA+U30M02/KzWmz0uLq4/4936JBq48
-	 KbJ9OeqUU1cDLjTIwK/KL2b47p+t4tThLs3UJ9/3mhRAvOubEqJGArKlXCHKNRn+0rg==
+	t=1796389048;
+	b=DEV5toXLdGmiK9jH0jGYHRDI0Tg2y5IbfUqCLdfk74sO/7KUC30qZLbWY/zoMS6nKjxQ
+	 Jv1RhLbLL4zSqc9u7lzd4esCzL+dN2hWxC80GbSX9Mo2PCtAdlBdzCqfiiRQWUlWYe6Fz
+	 M4e3R2LE8Xwj8Ev83/yIjtjRuE3g0smmKX2Wip5UR04yMAWA0/5RpyRCtRQo69q/0o5oA
+	 bRdtTSodGJbAYOorT4NkS5oK6JCDqYdNoGm7OAwYtL/ksgA0y2WKJ1A55+nxl2Jj27t85
+	 AYIr71tXmvuAlKe85wqhcg+FfxVQbiKMtwIPxTcyB7bgb5xydmwYKPaNnpt72FJjPpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389048;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ji8Ht8zsWu/mgLo5TeZk+EWQ2oH4LW12K9mD1Y3s+j8=;
-	b=DZqPRl+Eku2IQ+lKRNZG4fBqLTL8psbrW8tZUwRJ7QWpTA8WbVA0RZPsi5EvCDZ3GjAs
-	 My/HW0tkjyyfVRjkzqObrtdWA1jhUi7qEgY1sb/Cm51VgG6+5C1vx3+eNrw6LfkSw4tGw
-	 SXWmelpR3kla2ilEZB5LgOzgpZ+MEi/MAmVbC1q/BRzwyfRoubb51HMut7kgHTuEtFjqG
-	 FgL+JxRCdEP9CXLQrrsenuxTquXFrCd6X/ruQJtnSNYNeyePY8OvkczCuUkQnYw3o8hV1
-	 IeISSkzylMe8jE7SgXrF91zN9qdjc+rYF3pMMsElhSIbPeBtPs4gQJbO+9hteLzzjlw==
+	bh=ItPkiLEUWW4PXNjnnEA9dZkX5nD2/ypef/H1ouD0Ppg=;
+	b=oMRpsUvhdF3zjD5uhafP3SYrZITvXlj7ESJbH9eY7RN8PACipPk+4AO9RgnHpV0auzkZ
+	 iDh6viLU+pMA+EV9RvvVJkTdkApqN3zca6xknko1V9neMPyDepvBtooHIZy65Ct5ffAA2
+	 ARJz/ZbbjdQ4HseykgHWgXIpGapTw21beEfzonSpGXGMQwufp/fOe164E5ehT65p0EAJq
+	 2D/feEoAQ+ASJH6haNjnjH+MqJjK1AYAcj91ryJWADl3qQlVFtJFkv2+w3pZaXsXFDBeW
+	 tj6bF+VXrQdw6g8midbC0/4MMrupqf9nRuHwww4rBCpfyZtEXMuy6s262eeSx6TFpVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VOwZKK4s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=quQrP39i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D82606A322;
-	Fri,  4 Dec 2026 12:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83746606A334;
+	Fri,  4 Dec 2026 12:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VOwZKK4s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6DDF1F0092C;
-	Fri,  4 Dec 2026 12:57:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=quQrP39i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831D11F0092C;
+	Fri,  4 Dec 2026 12:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389045;
-	bh=ji8Ht8zsWu/mgLo5TeZk+EWQ2oH4LW12K9mD1Y3s+j8=;
+	s=korg; t=1796389047;
+	bh=ItPkiLEUWW4PXNjnnEA9dZkX5nD2/ypef/H1ouD0Ppg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VOwZKK4s364t4uvglSELYtSkkN3drTgR4zOzDfZuXTA/5rzU7OmUmUtyTUO74ZW9W
-	 8vkV14O9A4gnUWwZBAUTb4jDVRlN599Hci4EXHtOpj+IjNDqdspCDOBlVUFbsFm9mH
-	 oKSHqGQpEcni396Mn8VyHFzqUYkPRwuVP0gCFCwQ=
+	b=quQrP39i6bOlXYPiJa9DMHqqCUv9FTxAXlkaf4YkUpvZtz3rEokervjbElY6GzEgb
+	 8c1T0hcWRnOxDHrxf7+Osu/4vGKek89x1O3UPCPwxn6uhgoAVVI2Pvt3X2D/BlxLFB
+	 BEWQPxAo/XT/m2WdTo/9w0yHIndcxsB7vMJqZLPY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Michael Chan <michael.chan@broadcom.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0806/1059] ixgbe: use new queue try_stop/try_wake macros
-Date: Fri,  4 Dec 2026 19:05:37 +0900
-Message-ID: <20261204100704.906166366@linuxfoundation.org>
+Subject: [PATCH 6.1 0807/1059] bnxt: use new queue try_stop/try_wake macros
+Date: Fri,  4 Dec 2026 19:05:38 +0900
+Message-ID: <20261204100704.934848001@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,96 +70,104 @@ Content-Transfer-Encoding: 8bit
 
 From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 9ded5bc77fe5f396a58da95627695a89a427c962 ]
+[ Upstream commit 08a096780d9239e69909c48f4b1fcd99c860b2ef ]
 
-Convert ixgbe to use the new macros, I think a lot of people
-copy the ixgbe code. The only functional change is that the
-unlikely() in ixgbe_clean_tx_irq() turns into a likely()
-inside the new macro and no longer includes
+Convert bnxt to use new macros rather than open code the logic.
+Two differences:
+(1) bnxt_tx_int() will now only issue a memory barrier if it sees
+    enough space on the ring to wake the queue. This should be fine,
+    the mb() is between the writes to the ring pointers and checking
+    queue state.
+(2) we'll start the queue instead of waking on race, this should
+    be safe inside the xmit handler.
 
-  total_packets && netif_carrier_ok(tx_ring->netdev)
-
-which is probably for the best, anyway.
-
+Reviewed-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: 4f8b1a7cf754 ("net: bcm4908_enet: fix the TX ring wrap")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 38 +++++--------------
- 1 file changed, 10 insertions(+), 28 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 40 ++++-------------------
+ 1 file changed, 7 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-index acff872984d8e..694317bf48141 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-@@ -36,6 +36,7 @@
- #include <net/tc_act/tc_mirred.h>
- #include <net/vxlan.h>
- #include <net/mpls.h>
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 0ea54713c1d7f..7d7c2b7fccc59 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -57,6 +57,7 @@
+ #include <linux/hwmon-sysfs.h>
+ #include <net/page_pool.h>
+ #include <linux/align.h>
 +#include <net/netdev_queues.h>
- #include <net/xdp_sock_drv.h>
- #include <net/xfrm.h>
  
-@@ -1119,6 +1120,7 @@ static bool ixgbe_clean_tx_irq(struct ixgbe_q_vector *q_vector,
- 	unsigned int total_bytes = 0, total_packets = 0, total_ipsec = 0;
- 	unsigned int budget = q_vector->tx.work_limit;
- 	unsigned int i = tx_ring->next_to_clean;
-+	struct netdev_queue *txq;
- 
- 	if (test_bit(__IXGBE_DOWN, &adapter->state))
- 		return true;
-@@ -1253,20 +1255,12 @@ static bool ixgbe_clean_tx_irq(struct ixgbe_q_vector *q_vector,
- 				  total_packets, total_bytes);
- 
- #define TX_WAKE_THRESHOLD (DESC_NEEDED * 2)
--	if (unlikely(total_packets && netif_carrier_ok(tx_ring->netdev) &&
--		     (ixgbe_desc_unused(tx_ring) >= TX_WAKE_THRESHOLD))) {
--		/* Make sure that anybody stopping the queue after this
--		 * sees the new next_to_clean.
--		 */
--		smp_mb();
--		if (__netif_subqueue_stopped(tx_ring->netdev,
--					     tx_ring->queue_index)
--		    && !test_bit(__IXGBE_DOWN, &adapter->state)) {
--			netif_wake_subqueue(tx_ring->netdev,
--					    tx_ring->queue_index);
--			++tx_ring->tx_stats.restart_queue;
--		}
--	}
-+	txq = netdev_get_tx_queue(tx_ring->netdev, tx_ring->queue_index);
-+	if (total_packets && netif_carrier_ok(tx_ring->netdev) &&
-+	    !__netif_txq_maybe_wake(txq, ixgbe_desc_unused(tx_ring),
-+				    TX_WAKE_THRESHOLD,
-+				    test_bit(__IXGBE_DOWN, &adapter->state)))
-+		++tx_ring->tx_stats.restart_queue;
- 
- 	return !!budget;
+ #include "bnxt_hsi.h"
+ #include "bnxt.h"
+@@ -364,26 +365,6 @@ static void bnxt_txr_db_kick(struct bnxt *bp, struct bnxt_tx_ring_info *txr,
+ 	txr->kick_pending = 0;
  }
-@@ -8271,22 +8265,10 @@ static void ixgbe_tx_olinfo_status(union ixgbe_adv_tx_desc *tx_desc,
  
- static int __ixgbe_maybe_stop_tx(struct ixgbe_ring *tx_ring, u16 size)
- {
--	netif_stop_subqueue(tx_ring->netdev, tx_ring->queue_index);
+-static bool bnxt_txr_netif_try_stop_queue(struct bnxt *bp,
+-					  struct bnxt_tx_ring_info *txr,
+-					  struct netdev_queue *txq)
+-{
+-	netif_tx_stop_queue(txq);
 -
--	/* Herbert's original patch had:
--	 *  smp_mb__after_netif_stop_queue();
--	 * but since that doesn't exist yet, just open code it.
+-	/* netif_tx_stop_queue() must be done before checking
+-	 * tx index in bnxt_tx_avail() below, because in
+-	 * bnxt_tx_int(), we update tx index before checking for
+-	 * netif_tx_queue_stopped().
+-	 */
+-	smp_mb();
+-	if (bnxt_tx_avail(bp, txr) >= bp->tx_wake_thresh) {
+-		netif_tx_wake_queue(txq);
+-		return false;
+-	}
+-
+-	return true;
+-}
+-
+ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ {
+ 	struct bnxt *bp = netdev_priv(dev);
+@@ -425,7 +406,8 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		if (net_ratelimit() && txr->kick_pending)
+ 			netif_warn(bp, tx_err, dev,
+ 				   "bnxt: ring busy w/ flush pending!\n");
+-		if (bnxt_txr_netif_try_stop_queue(bp, txr, txq))
++		if (!netif_txq_try_stop(txq, bnxt_tx_avail(bp, txr),
++					bp->tx_wake_thresh))
+ 			return NETDEV_TX_BUSY;
+ 	}
+ 
+@@ -641,7 +623,8 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		if (netdev_xmit_more() && !tx_buf->is_push)
+ 			bnxt_txr_db_kick(bp, txr, prod);
+ 
+-		bnxt_txr_netif_try_stop_queue(bp, txr, txq);
++		netif_txq_try_stop(txq, bnxt_tx_avail(bp, txr),
++				   bp->tx_wake_thresh);
+ 	}
+ 	return NETDEV_TX_OK;
+ 
+@@ -734,17 +717,8 @@ static void bnxt_tx_int(struct bnxt *bp, struct bnxt_napi *bnapi, int nr_pkts)
+ 	netdev_tx_completed_queue(txq, nr_pkts, tx_bytes);
+ 	txr->tx_cons = cons;
+ 
+-	/* Need to make the tx_cons update visible to bnxt_start_xmit()
+-	 * before checking for netif_tx_queue_stopped().  Without the
+-	 * memory barrier, there is a small possibility that bnxt_start_xmit()
+-	 * will miss it and cause the queue to be stopped forever.
 -	 */
 -	smp_mb();
 -
--	/* We need to check again in a case another CPU has just
--	 * made room available.
--	 */
--	if (likely(ixgbe_desc_unused(tx_ring) < size))
-+	if (!netif_subqueue_try_stop(tx_ring->netdev, tx_ring->queue_index,
-+				     ixgbe_desc_unused(tx_ring), size))
- 		return -EBUSY;
- 
--	/* A reprieve! - use start_queue because it doesn't call schedule */
--	netif_start_subqueue(tx_ring->netdev, tx_ring->queue_index);
- 	++tx_ring->tx_stats.restart_queue;
- 	return 0;
+-	if (unlikely(netif_tx_queue_stopped(txq)) &&
+-	    bnxt_tx_avail(bp, txr) >= bp->tx_wake_thresh &&
+-	    READ_ONCE(txr->dev_state) != BNXT_DEV_STATE_CLOSING)
+-		netif_tx_wake_queue(txq);
++	__netif_txq_maybe_wake(txq, bnxt_tx_avail(bp, txr), bp->tx_wake_thresh,
++			       READ_ONCE(txr->dev_state) != BNXT_DEV_STATE_CLOSING);
  }
+ 
+ static struct page *__bnxt_alloc_rx_page(struct bnxt *bp, dma_addr_t *mapping,
 -- 
 2.53.0
 
