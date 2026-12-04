@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386489;
-	b=u0kQSlKum/idwapJMnGgDJmiqTT6KuHq4indiZsBLH2IH8XGLzekaSlqQ9H21+kpSjq9
-	 v/GU3tx3Er/uLlbK2ZYeC5BRsocn3sSqpIHZ4K9DI40OcwnwQ+pFGH3JGunqi8P8GMLk8
-	 RSDwfWRCm39brZUZHBA7RhXFxne+qB6xdBdy/Q54lRPZOwGBUV7biLDjxHwpPnZ7uyA5e
-	 jTByrSYL8rVzxXXdrNeGClpiJg2Yu4UUw7jLCFsZt+p5aTuU15Oha+mSXfwairMgrjSp9
-	 o2ZRU+6KBG20pjIBjIKavm95exdujx9YWwoBbcX7fSyWh/8mO84oUq0QApuJeOl/jXw==
+	t=1796386491;
+	b=KTWsAN63v5+F+1bRRitCKXwfjToF+200YyxdRCbbpOgoLxRBGnDaWZblV71oRXSc0LNA
+	 oNfctOnJJxgIf3aKwfXanZEcBIhLYqdINHyCcPXfWIwFGiPUUUWfVNfRLNE198SHYUL6/
+	 GfDdy2fdrbs/QeefXaeLhV5vOJRoiz7/NsouG8K/NDQfUl6hexaIpVdWMXUIYBrkYylH8
+	 BEGq+E2XDmXBFwnvPUDw8ldiiyKlFx7lZfLVIDItBwzv21Ft1tlzQ3E92yXBBzlZbgpNS
+	 cFlqdz0SHdfwWwKtg4IChh/AVSTV1uk/c1BIqMTQQgG7XBZ/iWoL/b36vZQ9FV/k7GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386491;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pyRog63EfOuB8TTv5709AQEjxx217sAfN4iTYEmcxoU=;
-	b=spbRIfK/bguHf3QVuQoD0/PhXXWacucOwoDyK8FCUVCEGvx7pwc3TPEvf1H/1DVCJiOd
-	 k+p+7jL3gczl/kxwS8oNvixQg4dx8DnMdFKMt1veo2ORaeiYclUSE8AxHM3e4GT5gMCjJ
-	 cOyXZPAJPCRz6asV0QHWzimUi/FsJOt1IcsqVaK8uEPZCVsa43TvX/wZ3b1A6dsZS3Wdo
-	 X8FXBXEDnq+DwqDYis4ecollDPBQx7q6s3/On08VlDIXdt9gbSFw39gIrkqrtin8YNxzt
-	 Lxy7iAIYeEKQZQwF5BNEJSOdXJeToyIqCcoF/N/9hYEBSuVjybP8nW0sXRDsbURHUZw==
+	bh=v3v2avLulBJiEtpkOd3roQ4eopYa8d2Iv/fIVANJp0s=;
+	b=19gRMiXbWD0dinqAph8DcqMQ7Lw5UjV2VjqW2sQR96axkkkb+j6FoDoGlxeh7qWTumM5
+	 nwEn2Y1hqrCyQU4+/GKRpUFH/fDzSlxuVYE+Yg63mbRNq9IBknXVe82IszuBCtzCm5BC+
+	 2oY9oCFrHJlvpejHpZ6uMu79UTZBHxCg0zrtjO64mN5HyLeKWT0a75DcpwVjvpQqTE7uI
+	 C0SgLmKRpUfTd4SPHoiWJ5HuYyaztTHm1nVJcGUHUXrWvU2v9K1ixkKRnWMo7KIGXniZm
+	 CGAbJ+ijxNAcQU9XCszfLovlh/iVibqvAhmNJm/GnoSkYTsm6XjiV5NUdtuglUO4pag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RBblr62Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wy5fPytJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77215606A32C;
-	Fri,  4 Dec 2026 12:14:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C825F606A336;
+	Fri,  4 Dec 2026 12:14:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RBblr62Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E877B1F000CE;
-	Fri,  4 Dec 2026 12:14:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wy5fPytJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FF8E1F0092C;
+	Fri,  4 Dec 2026 12:14:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386489;
-	bh=pyRog63EfOuB8TTv5709AQEjxx217sAfN4iTYEmcxoU=;
+	s=korg; t=1796386491;
+	bh=v3v2avLulBJiEtpkOd3roQ4eopYa8d2Iv/fIVANJp0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RBblr62YYDm2kfTvmGmwCqKgMxrQgZ40c8HugMd3T29zvJ9s8M1G1dgnBvKO8i654
-	 JPdysc/9G0ax2N1gvhrSXFb0suxPEbLilqiqON9Ip/FY4+pGC05DFQyYuwb2JGqkV8
-	 y1BAUTyrhEhCc7DcXmVhmW+DHy+4nwRDdZ1PLBGY=
+	b=wy5fPytJdHJokYB9xyqn5A4GltvQyZS4rnASw8YgIyYyPp05+mVRzu8GlX6asIgr5
+	 Im+eYzQslZiOBQWKhbtgjV0vtqtPjh/mlBVjheoJoA8OBtN15mEUZ0D83rqR01wjf2
+	 HD/GT7Y65ikz/qYS/ohsyywgPfF7r/kS0P/Yj2Ec=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arnav Kapoor <kapoorarnav43@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0944/1167] ASoC: SOF: control: reject out-of-range enum values
-Date: Fri,  4 Dec 2026 19:06:11 +0900
-Message-ID: <20261204100726.778940920@linuxfoundation.org>
+Subject: [PATCH 6.6 0945/1167] btrfs: abort transaction on failure to update inode after hole punching
+Date: Fri,  4 Dec 2026 19:06:12 +0900
+Message-ID: <20261204100726.804451128@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,44 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 3092b9e481fedc413bf7acda9edc04b0bd8cb28a ]
+[ Upstream commit 6cd72166183bfc290fd853470232020c4b807aa2 ]
 
-snd_sof_enum_put() passes the item indexes from user space to the IPC
-enum_put() op unchecked, and the IPC3 and IPC4 ops store them as they
-are and send them to the DSP. With the IPC4 sof-hda-generic-2ch.tplg on
-a Tiger Lake laptop, "Dmic0 Capture TDFB angle set enum" has 13 items
-but accepts 13 and 0xffffffff, and reads them back. The ALSA mixer-test
-selftest reports this as a write_invalid failure.
+If we fail to update the inode we simply release the transaction and don't
+abort the transaction. This means the transaction can get committed and we
+will not persist important updates to the inode item such as nbytes (which
+gets reduced after punching holes) and the timestamps. Fix this by adding
+the missing abort.
 
-Reject indexes past the last item, as snd_soc_put_enum_double() does.
-
-Fixes: c3078f539704 ("ASoC: SOF: Add Sound Open Firmware KControl support")
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Link: https://patch.msgid.link/20261118103129.113970-1-kapoorarnav43@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-d8b4cb7a-8dfe-454f-9b19-a67af28b81bd
+Fixes: 2aaa66558172 ("Btrfs: add hole punching")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/sof/control.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ fs/btrfs/file.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/sof/control.c b/sound/soc/sof/control.c
-index 75e13f4fd1eb8..8494f860c62dd 100644
---- a/sound/soc/sof/control.c
-+++ b/sound/soc/sof/control.c
-@@ -120,6 +120,11 @@ int snd_sof_enum_put(struct snd_kcontrol *kcontrol,
- 	struct snd_soc_component *scomp = scontrol->scomp;
- 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
- 	const struct sof_ipc_tplg_ops *tplg_ops = sof_ipc_get_ops(sdev, tplg);
-+	unsigned int i;
-+
-+	for (i = 0; i < scontrol->num_channels; i++)
-+		if (ucontrol->value.enumerated.item[i] >= se->items)
-+			return -EINVAL;
+diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
+index fe742200154e8..7fce2f0d04207 100644
+--- a/fs/btrfs/file.c
++++ b/fs/btrfs/file.c
+@@ -2740,7 +2740,10 @@ static int btrfs_punch_hole(struct file *file, loff_t offset, loff_t len)
+ 	inode_inc_iversion(inode);
+ 	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 	ret = btrfs_update_inode(trans, BTRFS_I(inode));
+-	updated_inode = true;
++	if (ret)
++		btrfs_abort_transaction(trans, ret);
++	else
++		updated_inode = true;
+ 	btrfs_end_transaction(trans);
+ 	btrfs_btree_balance_dirty(fs_info);
+ out:
+@@ -2766,6 +2769,8 @@ static int btrfs_punch_hole(struct file *file, loff_t offset, loff_t len)
+ 			int ret2;
  
- 	if (tplg_ops && tplg_ops->control && tplg_ops->control->enum_put)
- 		return tplg_ops->control->enum_put(scontrol, ucontrol);
+ 			ret = btrfs_update_inode(trans, BTRFS_I(inode));
++			if (ret)
++				btrfs_abort_transaction(trans, ret);
+ 			ret2 = btrfs_end_transaction(trans);
+ 			if (!ret)
+ 				ret = ret2;
 -- 
 2.53.0
 
