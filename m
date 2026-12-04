@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388902;
-	b=M/y5kZ62zTTLxNROhDv6F1vIniaS7syd3TYQjipFMbgcxGGelM/k/o/j+g/pZeTqvhyr
-	 EC1Xwd3hpsG11lm+SmaXxj/XqiltRoelTBbGeZTT3xVzIstGqB8VEVZVNzP1ckGiVcGaR
-	 MtYpnnXz2Hk5NmLtuu0mJjSIMqGal5VACynXn7nhwEaCY9IT7GkzYDigXUnHG//f5T2pl
-	 41kuNbTtqDAqphBa7AlPLMIY7splHx6mluFUAXiN4aXACr0u7fRZYeYGu6npx6ko+KTaA
-	 U2I5dsVKCgH/hvZZRi8URcRYWfCFobBQGwGFtThNUSgeQAz/hXZBh9YJ/KUFF525Gow==
+	t=1796388905;
+	b=a2qPsFzfLMzxSKpQIVKEoCpo38+6dUoWAPiwSAxOH4Cb5RyFkr5oii188rxGfXPM17ju
+	 6dw2DajAxE3QeCuNBpJBhyC9P1b8ge2aqS/nFTvnATdYWZ5YvU93hP235hTNad4uckzpX
+	 +OON0VUO4LVVuqJ3jtKG8pAvIIjbqmhJuf9XMbc6BxodBiMQx/LJZ4jnBoWEzrurOsEPM
+	 9tF4P42Emb2EyvLOsaXhv37JwMzSKIB5hZCTeo/ADrXG/l8ejumUcOELM5yhLWVmklEQa
+	 XWW60pWvAfhl8Y34ExkPUVqUn48u16ms/R9fHikH2qLHjE77oKSa6h85+/euIgT5EQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388905;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lyo3GU4S6UMyuCnfHTv3Pu+mQchvfdJCPI+KUt5oAJI=;
-	b=NogPk8ymZ4xh/35u+UX3qNys9tm9BnprNG4wFEmgmKwoPNKcrW9on0VWpF5iHEhu7SUN
-	 8cmnRxX5lwKTFGS/Gf6SnsUF8ctTRwBQpVl7h1/NzoHjgtoh14FN5U48pgcbyVhuLzM5s
-	 BGNlVWMs3MEYdMVJKGOG2D7GiI4AsKSGLlCdkaRa6I8phteOmkWkuJNuArs/keUlZVzIs
-	 Il9Ri0m69fu7vfpe666c7ZiYj8yzOZdmApHVLkZLfTNQwJL3qi3MbLv+xPPwxB/DGniYN
-	 ltubgtzqHyv6PQ0zlE8x26nXy3RXcaK8tGCWfmZ6Q26aEIqGabzQ5r5m+9fPgiShkfg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=utv9AFaTUQISmRSIrBge112nsUdOIAsLF3Ggp8UNQPU=;
+	b=nZedIqelFHSkvyEWdDc46Rcm4TAyoQNorw1qCDpah392lLV4bDOiDPhjg28mCG9Ajsim
+	 pI0hZPtijLoBpNRTgwTvYhL91Db8W1ysScms/456phljjEsSOCX23D3t7MV8J2v3mnXz5
+	 okBjiHfB9o9LuAz6EP5d1cf0IbLGSuKVyYHOGynv9AhvQlGREegDOAUrCbpkcm2XPCyLK
+	 G0+TtWvFqkFX4J82UQPXzZLTH+K3T2vc2OZzzpAJXPlux/CnJaOaN7toxHnyApKPkEkcO
+	 ufoDlAPrPLi1BwgD3ar4dkBLjgU/hv65h5Z8frYqQWhg4s8z//xroCcb7sfp5l82/PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZGxDSfIT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EYIp3qSL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F99606A32D;
-	Fri,  4 Dec 2026 12:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555CC606A332;
+	Fri,  4 Dec 2026 12:55:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZGxDSfIT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503091F000CE;
-	Fri,  4 Dec 2026 12:55:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EYIp3qSL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BACCE1F00A17;
+	Fri,  4 Dec 2026 12:55:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388902;
-	bh=lyo3GU4S6UMyuCnfHTv3Pu+mQchvfdJCPI+KUt5oAJI=;
+	s=korg; t=1796388905;
+	bh=utv9AFaTUQISmRSIrBge112nsUdOIAsLF3Ggp8UNQPU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZGxDSfITb5H3EYCLACt09vcWv6JE4i2CI7WzqgbDdfEffxaRwb74R530cJ3l8s/N7
-	 52j1UHYnviGBAPiKTHio6NT3eDiXXK8OQt2IQz7YHk1BpXCSB9HEjqCAGLdZ6gVH0T
-	 DpthMNKx72RJ/Y60VjrL29g7I11sZ76XNduXwkco=
+	b=EYIp3qSLfRbkcRwMp7qswP9dpcrKLjnUQCAPQgphkzhPx9FwLiBUUCyKiucMLSWE1
+	 9Zdx6ckYLzXwfGb8mDoeo/JkFfpdKNZ7M5r9OxbpM/TMSPO+akgjeCGh9iJbYZgIu1
+	 aQHTvGMhGB41yFnhqmPRu4f5KLnXaUFGjijilsuw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	stable <stable@kernel.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	=?UTF-8?q?Andreas=20F=C3=A4rber?= <afaerber@suse.de>,
+	Olof Johansson <olof@lixom.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0793/1059] Bluetooth: SMP: Check smp_data before using SMP_DEV()
-Date: Fri,  4 Dec 2026 19:05:24 +0900
-Message-ID: <20261204100704.574471541@linuxfoundation.org>
+Subject: [PATCH 6.1 0758/1059] serial: rda: free the interrupt on shutdown
+Date: Fri,  4 Dec 2026 19:04:49 +0900
+Message-ID: <20261204100703.646199360@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -62,54 +67,52 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit e8764a6946341e9ee809393386e7b815179c5f5f ]
+[ Upstream commit 859f7c56709b161a72b629b6f2f1384dcd374404 ]
 
-hdev->smp_data is NULL when the SMP channel could not be registered, so
-receiving a Pairing Request/Response with the OOB flag set would
-dereference NULL through SMP_DEV().
+rda_uart_startup() requests the interrupt, and nothing ever frees it.
+It is not shared, so once the port has been closed, the next startup
+fails with -EBUSY and the port cannot be opened any more.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-9bc9da90-02a8-4a87-a603-87d0a4cf464c
-Fixes: 94f14e472812 ("Bluetooth: SMP: Fix trying to use non-existent local OOB data")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Free it in rda_uart_shutdown().
+
+Fixes: c10b13325ced ("tty: serial: Add RDA8810PL UART driver")
+Cc: stable <stable@kernel.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: "Andreas Färber" <afaerber@suse.de>
+Cc: Olof Johansson <olof@lixom.net>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/20261027-tty-llm-v1-20-99b0202ae546@linuxfoundation.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/smp.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/tty/serial/rda-uart.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index d5c183855ae50..46a9d187fc6e1 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -1770,7 +1770,8 @@ static u8 smp_cmd_pairing_req(struct l2cap_conn *conn, struct sk_buff *skb)
- 	 * successfully received our local OOB data - therefore set the
- 	 * flag to indicate that local OOB is in use.
- 	 */
--	if (req->oob_flag == SMP_OOB_PRESENT && SMP_DEV(hdev)->local_oob)
-+	if (req->oob_flag == SMP_OOB_PRESENT && hdev->smp_data &&
-+	    SMP_DEV(hdev)->local_oob)
- 		set_bit(SMP_FLAG_LOCAL_OOB, &smp->flags);
+diff --git a/drivers/tty/serial/rda-uart.c b/drivers/tty/serial/rda-uart.c
+index 9deb1c11f743a..fcbc49508d467 100644
+--- a/drivers/tty/serial/rda-uart.c
++++ b/drivers/tty/serial/rda-uart.c
+@@ -477,6 +477,8 @@ static void rda_uart_shutdown(struct uart_port *port)
+ 	rda_uart_write(port, val, RDA_UART_CTRL);
  
- 	/* SMP over BR/EDR requires special treatment */
-@@ -1956,7 +1957,8 @@ static u8 smp_cmd_pairing_rsp(struct l2cap_conn *conn, struct sk_buff *skb)
- 	 * successfully received our local OOB data - therefore set the
- 	 * flag to indicate that local OOB is in use.
- 	 */
--	if (rsp->oob_flag == SMP_OOB_PRESENT && SMP_DEV(hdev)->local_oob)
-+	if (rsp->oob_flag == SMP_OOB_PRESENT && hdev->smp_data &&
-+	    SMP_DEV(hdev)->local_oob)
- 		set_bit(SMP_FLAG_LOCAL_OOB, &smp->flags);
+ 	uart_port_unlock_irqrestore(port, flags);
++
++	free_irq(port->irq, port);
+ }
  
- 	smp->prsp[0] = SMP_CMD_PAIRING_RSP;
+ static const char *rda_uart_type(struct uart_port *port)
 -- 
 2.53.0
 
