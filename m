@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385739;
-	b=ZC02+jorG0qxrNdqZUXKTAH/6dzy5PIoNq+r8Kma+inG7BW+lhEaQVCGPKq1iB+P5ghs
-	 IrGx34cCcSDUmUbSziYGf/6drkndi2pWmHM3bHfVfb1kEmASXoUB0ULBb7Bw2NLLTD6Ex
-	 d0TyEzHaFQ94Hkn+oMNvyQJEEqIsbfg5Y7XcxEnu68UGewdwqFEAuZGBkehur9hN+3OVn
-	 L+Y/bq4H8xNoa+BjyKSOak1Py9u7rbyiUY2p2hmtARe7JbILBJV5m76xN6k3Gk7ukTO6t
-	 p6wB0cHmZpaTAmmTyE447J2w/qtArSu53gg3N3vmdOi3jDydBdAsBq8lfQTraE9GmvQ==
+	t=1796385741;
+	b=swv3ArvFLCxGtMSczvi3kLCdebGct2x60GE+9QjFLBaLrxZo5K71b9Di9OnKwJPn1ZnC
+	 sxPhDL4TbpRompqzM//gCu8H2/pAoNJBiloZsXsqVrP4cD5Ws+z/s4a+pSS7ZR1ql17W3
+	 WFH9UmWi8SkomZ6stJStNj21Shzourc1xm7BJ3UPZwPvhFL2kCti0txNunkU0nweoL07b
+	 ajLx5ko4HzuCYx0FF4FkyBvgMUzzeGOrxf0tsPSn+5b/0hNknvWve8UI9cPgt+oiFOFnn
+	 bReFbwUqnJwHBto9acBb9RGlfaOtqzlPKRLnkdol5uS9kYFpcWKnmooiaVxesZfn1+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385741;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XlyckDq4X9Y9vebuF6rDsnqIhqyRj2HsbGTtEg7REKE=;
-	b=4YD4180ES6ZCVrcjc8cNSRQ5S/wfuDpfkXmXnehDASTXYORF2QrFTUk+EMjtD0ni6t8+
-	 QJ5P64kOO392LV4YUB0kCTG0NUwdtfmx7ZHvcQhcUGEQrjJBwh7GlPRYbY6Y+VoAZvvt/
-	 uAbOe/0JPFq4KzS1Outcg1y/mo1f38RBYb4UV/XVMRsJPdiB+r6pcEXWsAaRA+qBvUbBx
-	 6vrAQJpr5fGXO7Ieb8lNNYz8gb7Z7xBYbDTeUHVhQLvV4yosJ3uundL3/Lon1UOtgTPeX
-	 KRNCs248SXSk+FMzHERlsH7BDz6d+gN1f1esX76A5ZVI3dpPR+XHhdM5Bft2ib0nLUg==
+	bh=IHQ/Dtdi/b/A+5VEarwTVI+zFiEpDjCldIe2mdtwLoM=;
+	b=3i8ao/KRwEnpQqDo6+pDRdu7wTpIsxg+dxXiMb1KpTd8Eq+0JCvu4rgiU84eynpgoE63
+	 acl0jmU38ZwgR5QkmDqaI9ciVRh1fZf4JSL7lkrGK1NkttIcEmfm+HdvsmJFFr3ejpg/Y
+	 pxqVoi8kEcMdns+tzKi1eLjaOs20inOEw8p5WJRtJkHMSvQC7th3DYuModpxctC7U04hr
+	 /FZLxcNTwfZeWbGXMM2/BF7G7jz/qbURj5/6toubDA6SMxVEtasYn6rOFYTiHA7ShNHqT
+	 y1JBpwcdhZFh94VuSrWSKGQZm8PHJNOOTZPzneo9JVzwTIvv+DDGBdp4yITUkPwTiWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H28Ah0zP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XmhHjbAJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BDF606A322;
-	Fri,  4 Dec 2026 12:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84868606A322;
+	Fri,  4 Dec 2026 12:02:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H28Ah0zP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658561F000C2;
-	Fri,  4 Dec 2026 12:02:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XmhHjbAJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018151F000C2;
+	Fri,  4 Dec 2026 12:02:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385738;
-	bh=XlyckDq4X9Y9vebuF6rDsnqIhqyRj2HsbGTtEg7REKE=;
+	s=korg; t=1796385741;
+	bh=IHQ/Dtdi/b/A+5VEarwTVI+zFiEpDjCldIe2mdtwLoM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H28Ah0zP+Yn/YgRx71RbOMLzFXB44HF9FZOe9xFHTJ52nTODZMr6Fdr09qH94L9jg
-	 9ln1j1Oq/IR2zWO21onHYBx7pbQCm66OGRu5T499EtpgHX/OA/CjZdoyHrt2tL1L3g
-	 OowHSvQ22DeYUoqsvEsjCQ+0Ji/bEzwxCRJRbeQ4=
+	b=XmhHjbAJyyw2hmqsTyhyrNdFJ+vpgZgMEj/96+TNM69fazCGZbmpSXtUHd5K02Wnr
+	 TYirDPuw+6gZ8WOt2wyu1qrM13rbdLx3RaTr1CZxYlcb0EOigcoBZD3MfxosztYjOK
+	 iTM13XMcfjp+Q+6SXPngpjT2Mx1QM0H74bvBT9/I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+763813d65c7e18c1b6d5@syzkaller.appspotmail.com,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.6 0672/1167] USB: serial: io_edgeport: fix NULL-deref on early status
-Date: Fri,  4 Dec 2026 19:01:39 +0900
-Message-ID: <20261204100719.563601187@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Robert Baldyga <r.baldyga@samsung.com>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.6 0635/1167] serial: samsung: dont leak the tty on an RX IRQ
+Date: Fri,  4 Dec 2026 19:01:02 +0900
+Message-ID: <20261204100718.596490170@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,56 +72,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johan Hovold <johan@kernel.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit ae22e9b6412e5dc99e1cf8bd13c6176d44c7d42e upstream.
+commit 7ada442f5ef77f8d53f608a0141a5e88a888ca9f upstream.
 
-The driver submits the interrupt-in URB during probe or on first port
-open, which on completion may submit the bulk-in URB before all ports
-have been opened and their waitqueues have been initialised.
+s3c24xx_serial_rx_chars_dma() starts by taking a reference to the tty.
+If the interrupt is not a receive timeout, it switches the port from PIO
+back to DMA and leaves through the "finish" label, which does not drop
+the reference.
 
-If a (malicious) device sends a status message for a port that has not
-yet been opened this may lead to a NULL-pointer dereference in the
-bulk-in completion handler when attempting to wakeup blocked tasks.
+A port with RX DMA changes to PIO on every receive timeout, that is at
+the end of every burst of data, and comes back this way when the next
+burst starts.  So each burst takes a reference which is never dropped,
+and the tty structure is not freed when the port is closed for the last
+time.
 
-Move waitqueue initialisation from open() to port_probe() to address
-this.
+Drop the reference on both paths.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: syzbot+763813d65c7e18c1b6d5@syzkaller.appspotmail.com
-Link: https://lore.kernel.org/6a8818d8.ae6ddae5.3da009.0031.GAE@google.com
-Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
+Fixes: b543c301c2c5 ("serial: samsung: add DMA support for RX")
+Cc: stable <stable@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>
+Cc: Robert Baldyga <r.baldyga@samsung.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/20261027-tty-llm-v1-21-99b0202ae546@linuxfoundation.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/serial/io_edgeport.c |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/tty/serial/samsung_tty.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/serial/io_edgeport.c
-+++ b/drivers/usb/serial/io_edgeport.c
-@@ -877,11 +877,6 @@ static int edge_open(struct tty_struct *
- 		}
- 	}
+--- a/drivers/tty/serial/samsung_tty.c
++++ b/drivers/tty/serial/samsung_tty.c
+@@ -736,14 +736,13 @@ static irqreturn_t s3c24xx_serial_rx_cha
  
--	/* initialize our wait queues */
--	init_waitqueue_head(&edge_port->wait_open);
--	init_waitqueue_head(&edge_port->wait_chase);
--	init_waitqueue_head(&edge_port->wait_command);
--
- 	/* initialize our port settings */
- 	edge_port->txCredits = 0;	/* Can't send any data yet */
- 	/* Must always set this bit to enable ints! */
-@@ -2965,6 +2960,11 @@ static int edge_port_probe(struct usb_se
- 		return -ENOMEM;
+ 	s3c24xx_serial_rx_drain_fifo(ourport);
  
- 	spin_lock_init(&edge_port->ep_lock);
-+
-+	init_waitqueue_head(&edge_port->wait_open);
-+	init_waitqueue_head(&edge_port->wait_chase);
-+	init_waitqueue_head(&edge_port->wait_command);
-+
- 	edge_port->port = port;
+-	if (tty) {
++	if (tty)
+ 		tty_flip_buffer_push(t);
+-		tty_kref_put(tty);
+-	}
  
- 	usb_set_serial_port_data(port, edge_port);
+ 	wr_regl(port, S3C2410_UTRSTAT, S3C2410_UTRSTAT_TIMEOUT);
+ 
+ finish:
++	tty_kref_put(tty);
+ 	uart_port_unlock(port);
+ 
+ 	return IRQ_HANDLED;
 
 
