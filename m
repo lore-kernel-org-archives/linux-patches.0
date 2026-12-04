@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388072;
-	b=GvpDvB8NCRPMmVP3ddbZi2PaZiBCar8fhNIdXxz53LsjKSv3n9aeuxG3Xe3PJH6wcSxp
-	 Yj7BvqyKKisJn67qLbCrkIOXwSaoa5S7133cjIYgAdmCPgSuzyfGxrryKBIpULs49Bcjo
-	 gHTKnRR7CI1h13WMqtbubO/YuFY5pzR3ZSroUvjFLX8bshCWV5cLZhKwDO260Loz7Wt6o
-	 tcqzPtEyutEln15CpUW4sboLQzTF3W3JE3+41jmeIu903/HAq0CHhRBS0VaLibYMPCGuw
-	 Jg6wAVxyVNEHggAcnBtTYuX8J28NZSJHYavjsuQO3UKN7l0quK0mMcWtg2T6r0u5Igg==
+	t=1796388075;
+	b=0Sx50bg50EYpsr98zHRZCrCor+An0OBY/nk7FsFqOcr7nzmk6eAA8i1OztoaB59I6d+Z
+	 KwlNOhfnn83k44zc668UaPlRa3GQdz6BqeFisOznlGs79DTdsnrluimuLo2eeflgeqo4t
+	 qgJnReKY4vZbY56TXSdMQValcGy7ZAnarFvlnF8z4fnF2ALEoSHm2GyqQ1LGTWP5Pd+1u
+	 lcDJRkva8b0IMuhCpBLHTovG/GT+op7XrHNntaPXt9n4wfP3scu5ugL6ZfHiImWEoikd/
+	 vKNuxhSP3Xn1wEY1MQnUMqSpLJ9pcFKsuaGMiyyTWixg7s3x4VaHSddjff4JxZDz8/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388075;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t9qriOexZf2RrsRQWCIrggA6NG4vfNZ+Tguga0v0GJk=;
-	b=kqNGhYg6EtRp/vTxWTndgkXLPlx4MPdAiLKxNYZZIp8o9yhKg6aBulTC1qwyobxt8I4m
-	 grKCqGde0+cbxmaamLsPssYtZgbesrM9WtHlrnqVzIs9bJYqciahLbRDOBRKKT8TwXi6T
-	 g5epL1nXYQdyBUeKdmIJXnE/51Jhgkl5c7NtwKvYQ5hZr3jsNgybXKv+HQR0juSj225ok
-	 G+nCy0TnB1XD1AHqq13HEMJKf/XnSmLlJbIq/PYqarTthfazsXuvQTesWVZj/d82D4Gqi
-	 V8/5F0R22NG4QjAxsHo41Rns2aXuxbGDCz6Lr88NgYT+HfSeDXhR9RVsODsAf9MV04w==
+	bh=4wbgikBAjqniAL0E6Gf8t2MYuarLBO43SBao2UqpIF0=;
+	b=pB9BTYJiEdJKBLuh3dV8j31Xoi9BZ/y/RYZDoOQL+l+7xlE14ZSz29OxIBaBnV4XgPXu
+	 udCWH3qVgk7zCbza8eNl2kvBq+R8S/K2u6r1qeoSe7FlvAVucBaSFQahGIsisVD32ht81
+	 hKAxDB80Qp7r0qhpe+moi43TVcyGNeGq9Cvl3Ix5DZDeGUQftarZkPqvdWnpRxu0PS9mw
+	 HPtPbDbsnrTZUXPRyfcFFilruoiUxScCA54uqF3NpytlLfKRTcdQrC9IR5OlFvPEDslxz
+	 YkxZP7OEvJiL1LIqhTDwsOPEcj4ydqlgZgkqGme+cNBLemF/8F+MPOptvC8dJ2koKnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mR/5HZ7p";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jl7loYqP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1843606A32D;
-	Fri,  4 Dec 2026 12:41:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E01606A32C;
+	Fri,  4 Dec 2026 12:41:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mR/5HZ7p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825451F00939;
-	Fri,  4 Dec 2026 12:41:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jl7loYqP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259041F000C2;
+	Fri,  4 Dec 2026 12:41:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388071;
-	bh=t9qriOexZf2RrsRQWCIrggA6NG4vfNZ+Tguga0v0GJk=;
+	s=korg; t=1796388074;
+	bh=4wbgikBAjqniAL0E6Gf8t2MYuarLBO43SBao2UqpIF0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mR/5HZ7p8g0kjXFAraxNcRF4tdC+UsYET4xUYe3KdzQ7EmWXkeukvPuicZCKpE/bR
-	 oDzMVg381aFoLWiEIgvtu7uNf2oRQCJDQYbMFzMor+M4zjaGnUCbYvPQuIc48G+WD6
-	 fluhYw424hlwK/XDVyAY9zFJ28S396VLRijImNSs=
+	b=Jl7loYqPpFlmvrpTWudWPF+oJdpEthvI6xzjlELiN5eEUb5ELjlRAwe65uZbGbYJE
+	 22KbGhDgfaiarBbfGnmQELsf3T7P5urPQVMLEjvKu0U5X8m20uYEdmtH3wKySCz6Sj
+	 PcmcOeElMyR418e/v3FPL2DoDXsCUE67+HuimK9Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anfernee Cao <anferneemelokc5@gmail.com>,
+	Igor Velkov <iav@iav.lv>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.1 0473/1059] mmc: mmci: fix DMA channel leak when mmc_add_host() fails
-Date: Fri,  4 Dec 2026 19:00:04 +0900
-Message-ID: <20261204100656.507162292@linuxfoundation.org>
+Subject: [PATCH 6.1 0474/1059] mmc: meson-gx: report busy from DAT0 alone
+Date: Fri,  4 Dec 2026 19:00:05 +0900
+Message-ID: <20261204100656.532214518@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,48 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anfernee Cao <anferneemelokc5@gmail.com>
+From: Igor Velkov <iav@iav.lv>
 
-commit 2d8927fadbf95e2d2dfa95bcc73882d6e19c2ce4 upstream.
+commit 318fdb75f4dc9d18ae621b9fb25eb11160c95649 upstream.
 
-mmci_probe() calls mmci_dma_setup(), which acquires the RX and TX DMA
-channels via dma_request_chan(). These channels are not managed by
-devres, and are released only by mmci_dma_release().
+meson_mmc_card_busy() reports busy only while DAT0..3 are all low. A
+busy card drives DAT0 low and leaves DAT1..3 to the pull-ups, and the
+callback is defined as "Check if the card is pulling dat[0] low". So a
+busy card is reported free, and the core, which prefers card_busy over
+CMD13 in mmc_busy_cb(), stops polling after CMD6 and erase at once. The
+controller hides this on R1b commands, where it waits for busy itself.
+Once max_busy_timeout is reported, the core sends the longer waits, the
+120 s BKOPS and 240 s sanitize switches among them, as R1 and has only
+the polling left.
 
-If the following mmc_add_host() fails, probe jumps to the clk_disable
-label, which only disables the clock. As probe then fails,
-mmci_remove() is never called, so both DMA channels are leaked.
+Look at DAT0 only, as sdhci_card_busy() does. The checks around the
+voltage switch in mmc_set_uhs_voltage() still hold: the card drives
+DAT0..3 low together after CMD11 and keeps them low together on
+failure.
 
-Release them by adding a dedicated unwind label, reached only after
-mmci_dma_setup().
-
-This issue was found by manual code inspection.
-
-Fixes: b38a20f29a49 ("mmc: mmci: fix return value check of mmc_add_host()")
+Fixes: 186cd8b7f586 ("mmc: meson-gx: implement card_busy callback")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
+Signed-off-by: Igor Velkov <iav@iav.lv>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/mmci.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/mmc/host/meson-gx-mmc.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/mmc/host/mmci.c
-+++ b/drivers/mmc/host/mmci.c
-@@ -2259,11 +2259,13 @@ static int mmci_probe(struct amba_device
+--- a/drivers/mmc/host/meson-gx-mmc.c
++++ b/drivers/mmc/host/meson-gx-mmc.c
+@@ -1112,8 +1112,8 @@ static int meson_mmc_card_busy(struct mm
  
- 	ret = mmc_add_host(mmc);
- 	if (ret)
--		goto clk_disable;
-+		goto dma_release;
+ 	regval = readl(host->regs + SD_EMMC_STATUS);
  
- 	pm_runtime_put(&dev->dev);
- 	return 0;
+-	/* We are only interrested in lines 0 to 3, so mask the other ones */
+-	return !(FIELD_GET(STATUS_DATI, regval) & 0xf);
++	/* The card signals busy on DAT0 alone. */
++	return !(FIELD_GET(STATUS_DATI, regval) & BIT(0));
+ }
  
-+dma_release:
-+	mmci_dma_release(host);
-  clk_disable:
- 	clk_disable_unprepare(host->clk);
-  host_free:
+ static int meson_mmc_voltage_switch(struct mmc_host *mmc, struct mmc_ios *ios)
 
 
