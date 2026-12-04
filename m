@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384627;
-	b=3G1u2NV0fMrVNDYWe4OfCOyq4+Xgwh0pAlIYcHEs7ccgYEHOZ4Gi98rY0oPTFoR5/p0j
-	 5tTDJQNef9IcYCBilOcablC845er0Z/at01DPWvNlC1PJoZnr37Z7+ymroCtbtq9kARkk
-	 f963V4wYRT8Cuk21Sm4B88dlxT+udRuZG2RIMtslEc8z8utfZ3rVpOAQQDwOMoCQp8n4M
-	 fxa/HeuyjPTA8hpX32RSvrjYQtuX3dyYriLenJ23NncE8H72DBkOn6K09BGZNixDHJoMa
-	 UxURX02wxmNGzs6rtlBV4uNMUmYNwlxhzgcHhOlZAHeHuHZtCKPJ43i5UhLlzLY60jg==
+	t=1796384630;
+	b=vndqQA1t1jVBDOqxqr40tY4j+TiMCQl/MI2k3fbC0Yb1XpzN6WOcBbkJXVm0aupx/gqr
+	 3Yhuc0DuhJSRQL0EQgn4THoGMIL0TnAGzuWP7krZpaEwomkCAYJ1eF8JlEnvfbqY2743a
+	 mOdKsfx3WpsB4A1KNOT2aQ9UYdtQzLhfLf+SdugNN2nWayM1bI8F/WtbdvempY9D2oZUl
+	 nbZH+fiXITBhBx0Nw6LIdxSF0EKLdHD7jodlGnglPwyKG3oB0l3WXpO7AgRPqrJId0Na9
+	 RMZsc+YfoJob5xNpy+R4xqINwkFTY+tIgloo+dm+RvkZTYeGjUVCchWe/To6l2qKGWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=O5FqJiZUjEkPZjv1MO8VjkLIRTNOY04AlsbtAIIlRHQ=;
-	b=dgdWmaG0BLCmwAyRyi+5YwKB/7AI65sobbY71dHeLVp3vfCC9iZsG/uhfK+rL80wXp9t
-	 2t57z8qhrNtSJYpLMriUkSpbvxlZy3mC8zodolzwD7CKHJKNMskATLb29sR9AsuTrp3I4
-	 VvciTtioubbqy2ZwXqvN9M1FpI5Uzh6wN4/hiZP7Ax4spzwW+GLsKSY9yXjJju/6qRp/S
-	 gztLBwQHkSOsYXXmPKD0+liaXcUPzAasXxRWpgEWDev19zjO+Mmot1UxhspOIaFmt7oKd
-	 Y5o2My52o2fDGpAuHeVtqlmz6McL35H00FeC3UaqPK7s0XjCDgDw9tnuUgriZt1pVqg==
+	bh=kLGdOsck/6+RR5zdWE6ToNo9LcmqHH4Ji2+uqdlhCEQ=;
+	b=qEd34te/9ZsTDvX2St0qyAbRfvkeBct/n+Abm7NCg2PKVqaKvAq/lksnXqusmtelRM+0
+	 x6etspYtTeAOg+Zki2cWoxkoBAFctyCef5EvmHH7VNDElvuZJ6amFvV40HxKS1TEFvK0T
+	 2KnVJ70zS2+CfNkNwGVmNrARhcqzun6xsiBeby9EaaeXz5FLClRRMbt59TQf2QG0NgFjN
+	 VgMOgXfquP4xQgy7+uU+Z0K5tGdK64pq/jidGQHDzZfRO+0ZCnw+0vhEK4uhca6aHbeAF
+	 GYLO/Idwj8NC/gxT/+TBWK9VyOgXtkoCgSzDCiyxuIOVVqdudH/4fMVwSsJo2VMKsaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IdTgh1WK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Pb/SRNeT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC13606A686;
-	Fri,  4 Dec 2026 11:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB11606A32C;
+	Fri,  4 Dec 2026 11:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IdTgh1WK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A96C1F00933;
-	Fri,  4 Dec 2026 11:43:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pb/SRNeT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A621B1F00933;
+	Fri,  4 Dec 2026 11:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384627;
-	bh=O5FqJiZUjEkPZjv1MO8VjkLIRTNOY04AlsbtAIIlRHQ=;
+	s=korg; t=1796384630;
+	bh=kLGdOsck/6+RR5zdWE6ToNo9LcmqHH4Ji2+uqdlhCEQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IdTgh1WKn0fN/FCza1wmHunFh/Z3mBWHukCgYJfVcCibYZn4B4HyAZC1ZuX3RZ79L
-	 WFMGybITBkxRgpnGVNYefVefV/TwYEHyfrQtReVh6PSIgLIJSxP0YID3/zt1Apxv8M
-	 ykcfUF8nIt9s+WjJD+zY3katu4t8sv8suPi821qY=
+	b=Pb/SRNeTBfc4HlTeSN4DW6RLQCoLViuplQbQGPtSFjaHFkMg8zEIAQl/1mIYT3xGc
+	 UIApLEgu7ImrSAmhJ14XxsgtD/q92VFWFAOFOFBm7LY6OA0FdwXjG2/2qqGGSAw57O
+	 tRUlB5cqyRZw09zTXPdV3/p7H69AbxDzoK1YlF+Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qihang Tang <q.h.hack.winter@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Yaroslav Dudkov <aroslavdudkov622@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0227/1167] af_unix: Remove gc_in_progress check in unix_peek_fpl().
-Date: Fri,  4 Dec 2026 18:54:14 +0900
-Message-ID: <20261204100707.982087500@linuxfoundation.org>
+Subject: [PATCH 6.6 0228/1167] ipv6: ignore link state in gateway check
+Date: Fri,  4 Dec 2026 18:54:15 +0900
+Message-ID: <20261204100708.009717380@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,53 +70,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Yaroslav Dudkov <aroslavdudkov622@gmail.com>
 
-[ Upstream commit 0edbc945eb9edd0086f25b151a79cfe4adc0dfa8 ]
+[ Upstream commit b76bcf3fff9332076d92de47a80d12fd3d5268e2 ]
 
-unix_vertex_dead() and unix_peek_fpl() are synchronised
-with unix_peek_seq to prevent GC from purging a live
-socket's recvq.
+IPv6 route cannot be added in table when all
+following conditions are true:
+- gateway is not link-local address
+- ignore_routes_with_linkdown=1 on device
+- nexthop has no carrier
+- gateway is not present or covered by any route in table already
+Also multipath routes addition is invalidated by kernel even
+if only one of added nexthops satisfies all above conditions.
 
-unix_peek_fpl() skips the synchronisation if gc_in_progress
-is false.
+Reproducer:
 
-However, on weakly ordered arch, GC might have already
-started working while the write to gc_in_progress is
-buffered.
+  ip netns add t
+  ip -n t link add va type veth peer name vb
+  ip -n t link set va up
+  ip -n t addr add fd00::1/64 dev va nodad
+  ip netns exec t sysctl -w \
+    net.ipv6.conf.va.ignore_routes_with_linkdown=1
+  ip -n t -6 route add 2001:db8::/64 via fd00::2 dev va
+  # added
+  ip -n t -6 route add 2001:db8::/64 table 100 via fd00::2 dev va
+  # RTNETLINK answers: No route to host
+  ip -n t -6 route show table all
+  ip netns del t
 
-This does not occur on x86.
+Route should be added because:
+- RT6_LOOKUP_F_IGNORE_LINKSTATE in commit d5d32e4b7668
+("net: ipv6: Do not consider link state for nexthop validation")
+was added for this
+- the same route is valid in main table (when no specifying table id
+while adding route)
+- fib6_nh_init() initializes nexthops with no carrier
+- IPv4 already does this (fib_check_nh_v4_gw() ignores link state
+using the FIB_LOOKUP_IGNORE_LINKSTATE flag)
 
-This is an unlikely path that happens only when AF_UNIX
-fd is peeked so not worth complicating.
+Before commit b2c709cce682 ("ipv6: Convert gateway validation to
+use fib6_info") rt6_lookup() was used for checking if nexthop is
+valid, rt6_lookup called rt6_device_match() which does not check the
+link state. After change rt6_lookup() to fib6_lookup()
+find_match() under fib6_lookup() started to invalidate linkdown
+devices, because RT6_LOOKUP_F_IGNORE_LINKSTATE is not passed to it.
 
-Instead of adding memory barriers in unix_gc() and
-unix_peek_fpl(), let's simply remove the broken short-circuit.
+Adding RT6_LOOKUP_F_IGNORE_LINKSTATE to flags for ip6_route_check_nh()
+solves the problem. RT6_LOOKUP_F_IGNORE_LINKSTATE is already used
+inside the first search ip6_nh_lookup_table() and fixes the
+bug in second search fib6_lookup(). Also RT6_LOOKUP_F_IGNORE_LINKSTATE
+isn't read inside fib6_select_path().
 
-Fixes: e5b31d988a41 ("af_unix: Give up GC if MSG_PEEK intervened.")
-Reported-by: Qihang Tang <q.h.hack.winter@gmail.com>
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261104162858.991930-1-kuniyu@google.com
+Fixes: b2c709cce682 ("ipv6: Convert gateway validation to use fib6_info")
+Signed-off-by: Yaroslav Dudkov <aroslavdudkov622@gmail.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261104195655.1406837-2-aroslavdudkov622@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/unix/garbage.c | 3 ---
- 1 file changed, 3 deletions(-)
+ net/ipv6/route.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/unix/garbage.c b/net/unix/garbage.c
-index 338769200065e..9c1afd8507c57 100644
---- a/net/unix/garbage.c
-+++ b/net/unix/garbage.c
-@@ -317,9 +317,6 @@ void unix_peek_fpl(struct scm_fp_list *fpl)
- 	if (!fpl || !fpl->count_unix)
- 		return;
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index b65740b264689..1651ebf8573aa 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -3436,9 +3436,9 @@ static int ip6_route_check_nh(struct net *net,
+ 			      netdevice_tracker *dev_tracker,
+ 			      struct inet6_dev **idev)
+ {
++	int flags = RT6_LOOKUP_F_IFACE | RT6_LOOKUP_F_IGNORE_LINKSTATE;
+ 	const struct in6_addr *gw_addr = &cfg->fc_gateway;
+ 	struct net_device *dev = _dev ? *_dev : NULL;
+-	int flags = RT6_LOOKUP_F_IFACE;
+ 	struct fib6_result res = {};
+ 	int err = -EHOSTUNREACH;
  
--	if (!READ_ONCE(gc_in_progress))
--		return;
--
- 	/* Invalidate the final refcnt check in unix_vertex_dead(). */
- 	spin_lock(&unix_peek_lock);
- 	raw_write_seqcount_barrier(&unix_peek_seq);
 -- 
 2.53.0
 
