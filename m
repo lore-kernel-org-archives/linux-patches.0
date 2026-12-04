@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384590;
-	b=hR4QL8ZCrjYT7emOJKldmvZYMjoyaNwQ4fe6cW9Ydsb+cZHbaoWuGxWf/OYBC2Z3n9a3
-	 73C2gpoUzgNggWaH8AMnBZEB2tfLDMbA8DOHV7tcMK5H1u16OsHGr64j31EPvFNt+mr6K
-	 ZXi1o686okLZUbSmqj5NBNpkYX877trH09RyTCvT48wfoepHwHH/HwbDgnd1PdrTdqe8F
-	 BeTN8X8ng/AYatptdmRFpduBxHNpJEwvxE0l87PmgdW+SSReThGhMk3oCPQtx/mivaHC0
-	 fGZFyCP/iDGwC/5YdsjsKoGP8pMv1V6FJpryFaqGtiXnVNMdwrwHiOQ3vn/Ab8Eug9g==
+	t=1796384593;
+	b=y5dh+KBIUY2XR0lh6HlN11Gf/7k8XULGOeIKuKQd7zzh1pG+MuqBK4B3Y2VsSPeJAQT7
+	 xoki6vr5X24hvFLSbFj69Bd91WN16cHgpP+4gPZcaAoALnGJtg9niyK1/GjXVVHsPibmz
+	 lVB42Wy2BVeX02iHqoyUELXSiHCMDpaSaGPvJ/X0X5qKFFKGuec/OkTjEElhLYVBEXjIr
+	 Y05Pm3atR9ayKfzv8o69y4zyXFkCANZQQil1Bt9LP7fHdnTLhBol1sGuibnszIVcLJBXy
+	 8C1Y9kky5PK5tDMk+n3P6gj0Jptd3fy/meBSl42TzDEaqKTiikvI7oqoPiwClI6oe+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384593;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fo2mHngYhib4p0KLO83i0kTgLebIgvEwE+Od2/hfXpg=;
-	b=ct0MMUQzbPUCqytyL/z+zdTp0TXpwjk/tnhEb7KSaoTXNWnJPcyqupY7MXG8PY0LCvrd
-	 WfAq3IndNwr1alaEDbIFNkw5NohoqL3Oj9NJhVw1kLWwK8qsrkZAi7F1uCTa/WJaRapYh
-	 XqkiTTLhEPF30wetdu9LEYyRARnknbZ7jJMgV6ZJR84xMDpguMCKK4rt/usje+ngwPtpU
-	 1jVfNSwT9NeXa/EFhSoccLlfim2wdAi8uudyHpVVu8HiYVwCsogQhVZUHTMQrzMABGYkv
-	 LDJD5PkQ3j7yQmf26GBXVff/Dnu17oOUVk6ZYoYm34eXMNtxH+YHGQcUmwEtCR0Knkg==
+	bh=RHMJxPjt1xYPCjYPQM0phRf8R6TZe2Si8eKdVgiKk1U=;
+	b=HUvLhn9gNN02VgTWaQZwfEN97LiFMYvDp80taYFNn8bw7hVDJlZzfVfWWonrfIP9d8u3
+	 bJlKWIXf0BlOeAbZgO3q6zoBdnfN7aKdqE34Zjq/jPwpGgRlrsU8wGb1vdLDmljwmWdD7
+	 +8tNM6AsmtyrmnhOzpOcIaG5f2Cz2G2FK94RMRro2bmKw7L+8F9YFueR668vNTWmFc+eT
+	 yqc+nFMWhX7fzWq1gotO2Z9lLsJCNBdfpEI7OEynUSjNGCbbevOc1/57caL9+QCpioyTB
+	 4aQ2hCdYTZj7dwXxfujA0lfNH6/U3y6VO/GlkgYh6u6xnBAs5E2ZvGeG0Yv77tocp5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QW5Ivz7K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AwY2vE4N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD0EE606A322;
-	Fri,  4 Dec 2026 11:43:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063B7606A32D;
+	Fri,  4 Dec 2026 11:43:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QW5Ivz7K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B28931F000C2;
-	Fri,  4 Dec 2026 11:43:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AwY2vE4N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717D41F000CE;
+	Fri,  4 Dec 2026 11:43:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384590;
-	bh=fo2mHngYhib4p0KLO83i0kTgLebIgvEwE+Od2/hfXpg=;
+	s=korg; t=1796384592;
+	bh=RHMJxPjt1xYPCjYPQM0phRf8R6TZe2Si8eKdVgiKk1U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QW5Ivz7KoHXlv8YQN3Gue+yDZran+UtJa1wWLuQKFwKaNR76sBbR68qZz6GLbNSRt
-	 WMU4xds+MW6OqtzMavmX+zsJnj9XcBs8x1vD/0EJPJmOkUVLqUcQNihqnd7bO4hscf
-	 GljEgnz5y0ScI3XLfL0VnL+2281QAj0OpIVYNuzE=
+	b=AwY2vE4N3y52erTQXHudRMHzrry8orDjyE6cHwVEVBl9N3wBEBIEnaT3waXehjbhw
+	 FovRhKx/lFoBFXmValmKtVGOXVYtfQk4epM95QCC++oM7z9HrZotN8m+u2r4D2PDqm
+	 kRzibpOBjt27VFxJn0G17PRFHpBeksM9IrGUCybw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Tyler Baker <tyler.baker@oss.qualcomm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0214/1167] gpiolib: of: return -ENOENT from of_gpio_count() stub
-Date: Fri,  4 Dec 2026 18:54:01 +0900
-Message-ID: <20261204100707.646591435@linuxfoundation.org>
+Subject: [PATCH 6.6 0215/1167] ASoC: soc-core: copy the DAI link names into the card
+Date: Fri,  4 Dec 2026 18:54:02 +0900
+Message-ID: <20261204100707.671663625@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,43 +68,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
 
-[ Upstream commit e20e4b8cda2b4d7dd32dbd2c0875a15d92545f04 ]
+[ Upstream commit 33a130f6ed8c75ed59b12889a417a57fb80d0abf ]
 
-gpiod_count() and its firmware backends are expected to return either a
-positive number of GPIOs or a negative error code (-ENOENT) when no
-GPIOs are assigned. However, the !CONFIG_OF_GPIO stub for
-of_gpio_count() returns 0 instead of -ENOENT. This causes gpiod_count()
-to skip the platform_gpio_count() fallback (which triggers when
-count < 0) and erroneously return 0 to callers.
+snd_soc_of_get_dai_link_codecs() and snd_soc_of_get_dai_link_cpus()
+keep a DAI name owned by the component, which is freed when the
+component unbinds, so the card cannot bind again afterwards.
 
-Change the stub to return -ENOENT to match the real of_gpio_count()
-implementation and the other error-returning stubs in gpiolib-of.h.
+Copy the name onto the card device, as simple-card and audio-graph-card
+do since commit aa173b70d372 ("ASoC: generic: keep fallback dai_name
+stable across rebind").
 
-Fixes: f626d6dfb709 ("gpio: of: Break out OF-only code")
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://patch.msgid.link/20261105-b4-gpiolib-free-v3-3-bb47ad58642d@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: e894efef9ac7 ("ASoC: core: add support to card rebind")
+Fixes: 900dedd7e47c ("ASoC: Introduce snd_soc_of_get_dai_link_cpus")
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261106054333.2748248-2-tyler.baker@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib-of.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/soc-core.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/gpio/gpiolib-of.h b/drivers/gpio/gpiolib-of.h
-index 6b3a5347c5d92..12937d843097a 100644
---- a/drivers/gpio/gpiolib-of.h
-+++ b/drivers/gpio/gpiolib-of.h
-@@ -34,7 +34,7 @@ static inline int of_gpiochip_add(struct gpio_chip *gc) { return 0; }
- static inline void of_gpiochip_remove(struct gpio_chip *gc) { }
- static inline int of_gpio_get_count(struct device *dev, const char *con_id)
- {
--	return 0;
-+	return -ENOENT;
+diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
+index 9cebe0ff9c07d..7a6e54355de3d 100644
+--- a/sound/soc/soc-core.c
++++ b/sound/soc/soc-core.c
+@@ -3552,6 +3552,18 @@ void snd_soc_of_put_dai_link_codecs(struct snd_soc_dai_link *dai_link)
  }
- #endif /* CONFIG_OF_GPIO */
+ EXPORT_SYMBOL_GPL(snd_soc_of_put_dai_link_codecs);
  
++/* dai_name belongs to the component, which can unbind before the card. */
++static int snd_soc_of_dup_dai_name(struct device *dev,
++				   struct snd_soc_dai_link_component *dlc)
++{
++	if (!dlc->dai_name)
++		return 0;
++
++	dlc->dai_name = devm_kstrdup_const(dev, dlc->dai_name, GFP_KERNEL);
++
++	return dlc->dai_name ? 0 : -ENOMEM;
++}
++
+ /*
+  * snd_soc_of_get_dai_link_codecs - Parse a list of CODECs in the devicetree
+  * @dev: Card device
+@@ -3581,6 +3593,8 @@ int snd_soc_of_get_dai_link_codecs(struct device *dev,
+ 	/* Parse the list */
+ 	for_each_link_codecs(dai_link, index, component) {
+ 		ret = snd_soc_of_get_dlc(of_node, NULL, component, index);
++		if (!ret)
++			ret = snd_soc_of_dup_dai_name(dev, component);
+ 		if (ret)
+ 			goto err;
+ 	}
+@@ -3636,6 +3650,8 @@ int snd_soc_of_get_dai_link_cpus(struct device *dev,
+ 	/* Parse the list */
+ 	for_each_link_cpus(dai_link, index, component) {
+ 		ret = snd_soc_of_get_dlc(of_node, NULL, component, index);
++		if (!ret)
++			ret = snd_soc_of_dup_dai_name(dev, component);
+ 		if (ret)
+ 			goto err;
+ 	}
 -- 
 2.53.0
 
