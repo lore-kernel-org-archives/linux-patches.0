@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383359;
-	b=cKe1lkepGpGeH2jhMLEpMJuq4wEF5KwAtYLv1epT1DFhs1gvOx0PmOcjQ+BzJzPJ7CJE
-	 Z9SOMOK0cj07tmYwaxKESZH0YGMBH6XzJ/u+zdEpysVzojG8zUt7JpYSMErpOPExiWPPZ
-	 bPw9Xzgfc8SdfPBv2jReSYi+3pSRVNZI1okSEH06r00jjsY9jJImgZmxcRrvCSmM2cSOF
-	 3Wz8fWVAVVPw11Jw3ExWawRbI20N7XvCBc+ONHl0LiWJL6xV6eOfXeO0shHQqZdrAA6la
-	 riKbKWWEHsWJ0r3s+vQ16mSrjegTicaKYv41BkHkNkIZsJ5ii8Tpp2ORgZCSlJyY9Zg==
+	t=1796383362;
+	b=eNKrjf6FqvRAKBSAxx13tyeCM4YRSHLkODBwc0R1eNeYQBuj2uOsi20TvC9ZwywFxVoj
+	 JDtLGuiXLU5Qjc7eyhhyAaxBGDSmfSPsAPN90lGOAaQOuPezqEl7uHW4wE4Rt6UGDVq5r
+	 58VmxCYIX6HB/fRGkBbnER51LVuH909HTakGdOdh6HgvZfkYKO8nF8pA5g95tdHyuzlL5
+	 Mx9n1bCi/hlbZjb6DyA7Vo3LHoT/rqH+xI3UCQyx97ijxP088vW5mkCTBC41+zwPZgJuH
+	 fZA1OAP043AwnkqAhU8oBoSdsBdaO88eqjaUdo2cCSrvFoDk8XkPQs1WCwO5QwWKdOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383362;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E2GMxiLqDvSZsfFDC8BA59lbjpyycI1UBtiOZdVULBw=;
-	b=ySqiu94EZlb/wqNob3eRz47+AHF7bF3j+5Z1rZPqz8cfBDekPRMH4hK3YpL4+km/uG9f
-	 nqr2vHIeNdrw5nuudvzpuTBQrmjj7ta0AgCuSabS1nX4X+ELfOwl2OIiRrh+vNdNiCKVA
-	 eRXZG/D/TLDpW1VilI0JHPEr02C4LwPu+uqg3wqhk05+EvU7oWpdMJw7mzguOL7QTKT0L
-	 I5fJs3jflTpICcZtG4lkmpwKiZUwBiZCLIxkus9Pz2kxF3UjDuNU0Dj4vzdVORogd24Hm
-	 HEBZrtDkxnRa7OrN15Bh70A1lr4RbzsAgdhFGvTMnH1nMAetMRXBZ5DWyL8tYEHlFLw==
+	bh=v8pCG0qodsp2Kl363grr3x/dbXDjXGGQFiyM6seI3/M=;
+	b=WDcnzA+bgC9tE6PJrtEXYw8mzMNtgHbeALinib90YlIuMZqEOnvOhY67kMmRz8yuL9jm
+	 hZFi3l4B0/bT2D7+oJ3PibSjyXjWwzva7lzCppOcoargFbl60Cy6bGEdYaTIGfS1VtWsV
+	 TtoztaVhH8SrcivIVJyEv/A6f7ddE1ktw/oX8B6eOutPq/WKZ7UwZnZsITjuXD0Q5GrhT
+	 qIGKuLgZ4ajZ+mOA6WqjbciqziI0tD9ipBZCVNm7JT/jAelo2TBxzTUG3HOQ5yHWrtLFe
+	 GFsXxOhZAny36Cv89K1vFDndUQl91kcBPixRw++aaQUTNgnj03GukWShUZw1EQxTGBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=usTKdRoo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ToxQTfSr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4BE606A32C;
-	Fri,  4 Dec 2026 11:22:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2799606A322;
+	Fri,  4 Dec 2026 11:22:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=usTKdRoo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E61401F000CE;
-	Fri,  4 Dec 2026 11:22:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ToxQTfSr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E7D1F00897;
+	Fri,  4 Dec 2026 11:22:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383359;
-	bh=E2GMxiLqDvSZsfFDC8BA59lbjpyycI1UBtiOZdVULBw=;
+	s=korg; t=1796383361;
+	bh=v8pCG0qodsp2Kl363grr3x/dbXDjXGGQFiyM6seI3/M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=usTKdRoo1Txwy0ApC1LFvqFCptPrkq+eFFwp/Ap9USzb14+favdCpYr1BG8qSrouC
-	 8QQwWqwWfSgwOT5iVNberEXEs2ULGTEBJRahjkYSGGCCPZD9TeVkho29xIpotcsKqC
-	 mlGeKOp+sFOLvm/MX2ItI2LmT/A5tvk3sNTDeaKs=
+	b=ToxQTfSrQ6MEzN37vmTzuAI8f18SV4VgQjvbLveN0LVLSN/IpURn5HJmn4IEx65CS
+	 bWF4KavhgUrIYcCC0103MdMge4YPulB7suRNDEx04rn6zpi6a1TCubfeQv7TcGk9Hp
+	 nEHQiM2vv1byzeppyGz1SAq0bETdXEM09CBpdLsI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 194/555] Bluetooth: MSFT: Free the response of the monitor commands
-Date: Fri,  4 Dec 2026 19:03:57 +0900
-Message-ID: <20261204100615.557198936@linuxfoundation.org>
+Subject: [PATCH 6.12 177/555] s390/cert_store: Check key_lookup() return code in invalidate_keyring_keys()
+Date: Fri,  4 Dec 2026 19:03:40 +0900
+Message-ID: <20261204100614.934515972@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,111 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 775eca0c3df2f0272f21ebc8c812ad010fd47243 ]
+[ Upstream commit 2a102f513a68ef6771e1cf107c7f98985686ad71 ]
 
-msft_add_monitor_sync() and msft_remove_monitor_sync() send the MSFT
-command with __hci_cmd_sync() and pass the returned skb to the callbacks,
-which only parse it, so it is never freed. Free it once the callback
-returns.
+keyring->sem is released after writing the key serial numbers into
+key_array. Keys corresponding to those serial numbers may have been
+removed before key_lookup() is called.
 
-While at it initialize the RSSI fields of the handle data when it is
-created instead of after the command completed, so they are never exposed
-uninitialized, and do the lookup of the handle map in
-msft_remove_monitor_sync() with hdev->lock held.
+Therefore check the return code of key_lookup() before dereferencing it.
 
-Found by the sashiko.dev review of the previous revision of this series.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261117185737.3758255-1-luiz.dentz%40gmail.com
-Fixes: b747a83690c8 ("Bluetooth: hci_sync: Refactor add Adv Monitor")
-Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/msft.c | 32 +++++++++++++++-----------------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+ arch/s390/kernel/cert_store.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/bluetooth/msft.c b/net/bluetooth/msft.c
-index 5be09fce557de..cd42b020c6c8d 100644
---- a/net/bluetooth/msft.c
-+++ b/net/bluetooth/msft.c
-@@ -297,6 +297,10 @@ static int msft_le_monitor_advertisement_cb(struct hci_dev *hdev, u16 opcode,
- 	handle_data->mgmt_handle = monitor->handle;
- 	handle_data->msft_handle = rp->handle;
- 	handle_data->cond_type   = MSFT_MONITOR_ADVERTISEMENT_TYPE_PATTERN;
-+	handle_data->rssi_high	= monitor->rssi.high_threshold;
-+	handle_data->rssi_low	= monitor->rssi.low_threshold;
-+	handle_data->rssi_low_interval	  = (u8)monitor->rssi.low_threshold_timeout;
-+	handle_data->rssi_sampling_period = monitor->rssi.sampling_period;
- 	INIT_LIST_HEAD(&handle_data->list);
- 	list_add(&handle_data->list, &msft->handle_map);
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index bf983513dd333..4b54e57ad5e42 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -332,8 +332,11 @@ static int invalidate_keyring_keys(struct key *keyring)
+ 		goto out;
+ 	}
  
-@@ -438,23 +442,30 @@ static int msft_remove_monitor_sync(struct hci_dev *hdev,
- 	struct msft_cp_le_cancel_monitor_advertisement cp;
- 	struct msft_monitor_advertisement_handle_data *handle_data;
- 	struct sk_buff *skb;
-+	int err;
++	rc = 0;
+ 	for (key_index = 0; key_index < num_keys; key_index++) {
+ 		current_key = key_lookup(key_array[key_index]);
++		if (IS_ERR(current_key))
++			continue;
+ 		pr_dbf_msg("Invalidating key %08x", current_key->serial);
  
-+	hci_dev_lock(hdev);
- 	handle_data = msft_find_handle_data(hdev, monitor->handle, true);
-+	if (handle_data)
-+		cp.handle = handle_data->msft_handle;
-+	hci_dev_unlock(hdev);
- 
- 	/* If no matched handle, just remove without telling controller */
- 	if (!handle_data)
- 		return -ENOENT;
- 
- 	cp.sub_opcode = MSFT_OP_LE_CANCEL_MONITOR_ADVERTISEMENT;
--	cp.handle = handle_data->msft_handle;
- 
- 	skb = __hci_cmd_sync(hdev, hdev->msft_opcode, sizeof(cp), &cp,
- 			     HCI_CMD_TIMEOUT);
- 	if (IS_ERR(skb))
- 		return PTR_ERR(skb);
- 
--	return msft_le_cancel_monitor_advertisement_cb(hdev, hdev->msft_opcode,
--						       monitor, skb);
-+	err = msft_le_cancel_monitor_advertisement_cb(hdev, hdev->msft_opcode,
-+						      monitor, skb);
-+	kfree_skb(skb);
-+
-+	return err;
- }
- 
- /* This function requires the caller holds hci_req_sync_lock */
-@@ -519,7 +530,6 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
- {
- 	struct msft_cp_le_monitor_advertisement *cp;
- 	struct msft_le_monitor_advertisement_pattern_data *pattern_data;
--	struct msft_monitor_advertisement_handle_data *handle_data;
- 	struct msft_le_monitor_advertisement_pattern *pattern;
- 	struct adv_pattern *entry;
- 	size_t total_size = sizeof(*cp) + sizeof(*pattern_data);
-@@ -571,19 +581,7 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
- 
- 	err = msft_le_monitor_advertisement_cb(hdev, hdev->msft_opcode,
- 					       monitor, skb);
--	if (err)
--		goto out_free;
--
--	handle_data = msft_find_handle_data(hdev, monitor->handle, true);
--	if (!handle_data) {
--		err = -ENODATA;
--		goto out_free;
--	}
--
--	handle_data->rssi_high	= cp->rssi_high;
--	handle_data->rssi_low	= cp->rssi_low;
--	handle_data->rssi_low_interval	  = cp->rssi_low_interval;
--	handle_data->rssi_sampling_period = cp->rssi_sampling_period;
-+	kfree_skb(skb);
- 
- out_free:
- 	kfree(cp);
+ 		key_invalidate(current_key);
 -- 
 2.53.0
 
