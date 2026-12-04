@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382577;
-	b=y0DXpM4JdtqWIC/vw64QRUNr1oRHinLsYC9jipN2NCCLBrNNcAn7UpWCpRQeOXcg3FUn
-	 kMJtTZDGcxg/dGOihUYgYDqteQwPLzPJrAaySC2a7BE1yVjyoC3FUsbfz8L16hOQ0WpTc
-	 EcgoMjmwcZLRRfPWj0UsRuS04MmajidthnQ8fBdOc5bMg3mrMTuC8xKz+l4Qv0uDggk0v
-	 DEKQA4yDG/yhIO1kEVTLadfOGLICnD+01KDnZtplGxrQpTct5m4UpEb3+ko7Ir4D4ryhX
-	 J4UgxDXMmvAe8iezxKWsJNQYpZef3utQQjhZ/0zp8gPZrxhKTOk7dzxW/9qpEc5VxMg==
+	t=1796382579;
+	b=ifTuJ52sQOGy54RGjQ0Li/BtQbzinpE6M56V3Z9Ih7OSCH/4Ywz6+dalWOjd24Do7HQt
+	 UHlmP7IeQPgUGI2j1KmMJrlTv9fuKmhV0MqN4kKgMvIepc3JWrkFYlD7JtE0YKa9J1U6P
+	 P/5z/UEqGyO8FVf7GOEpFF0YXs8Oo0j9+oHMW228o/Rpj+QEbkwf+OHIBNM3YpFFsq668
+	 /kcHlFbhsUO5HhLK+0DTUMy0oqbeyjFEECoCt/aW7J5d6lF512pcviYqBnyjNp49eqx8G
+	 R3wVvDgVDOm7rJOqPFqs+oknu1lMGHcSvfrO+lMNnewyeOTi1SNRY58ddfOdIMClgAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382579;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ueXhuod0MjoGPUqzkIU3JTczHzVTFdK5tjCuyutAp80=;
-	b=dBDQN4R1X0im1JhkHOo0W9FZ5Z+C9DW1YttPhBMjvultzj3+s1EpD1K6GUMEdAfVUxGM
-	 HobEpoPc5idHF4fUI2DvNCzSXjfm8DGUtpvlubiQDu1Ae0kw7w5wJ/h0yB4aWSjTmhmN2
-	 GcSVKwEx8dbvguwg6WBcCsdTUWexSXG4O7suICciwDF6Z+spO8O1/YMSLo9PNR65inijW
-	 nRv1b7fjN5qFgp4duH5pIBkbo7ovoT3nMZZEa77mnF2IGieYwVXWz1IUCxDqgEqncOiyf
-	 Pk1X23XAeSnYllIEnrvqoK8tZArGWkQV5cusBJho5OJKaHS3kQPUOa/vfYYevD/Hk0g==
+	bh=jMwkbBGEkpK4BcmFXHUlxJWmu8GFI41md5wQ1ICprM8=;
+	b=iBuhH55ineJF3ySg6SBs0s0tOgEDFj6w58IyA/Iic2Srm54E3EScYBefczwFs6YRQhiQ
+	 dsFEWnEe7sA3dMbVf0hqwaHnKJIOQVphpgkog0dn477JdmGsV0WjLuwsboe6bWNDEGmM6
+	 iNwbrd27l8NsmiV3+VXfyqTMX/QFV0tilwSOR4JUrq2mLp1TIfE0hKFfVygdrVAj801NM
+	 8pVAlbojeKCsS4iMMnRfvNPk/oJFtKj7Uk2Mv2zYj/ZKGwaR4u4i9218l3vx0Tw6EherW
+	 XfDvFYjXmDmK/5LrJqU1N2MYvGq2KddyQkoic1QrCgCu3fk6IbWCH59iAgzA8lKacUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lrUEraP1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Au8Ke2LH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09281606A680;
-	Fri,  4 Dec 2026 11:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3F4606A322;
+	Fri,  4 Dec 2026 11:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lrUEraP1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 462271F000C2;
-	Fri,  4 Dec 2026 11:09:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Au8Ke2LH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C65A1F000CE;
+	Fri,  4 Dec 2026 11:09:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382576;
-	bh=ueXhuod0MjoGPUqzkIU3JTczHzVTFdK5tjCuyutAp80=;
+	s=korg; t=1796382578;
+	bh=jMwkbBGEkpK4BcmFXHUlxJWmu8GFI41md5wQ1ICprM8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lrUEraP1Ix8m1NFSsBZr19SW2qO1RAUoV7y55rEKHJS5tcArwPI9h3YGWvpB7N6m0
-	 8oTVAFrWpbjD5eEqnp8dGlIYkAcQD4A3o31K0Bp57V+f140V8zkszH0cMDuHqQfDuh
-	 ptYnSEmw0L7vm1sdOg4WmWgQLOu4YG607h2gJGug=
+	b=Au8Ke2LHA/Q9zjyg5ayasb4HuBOx850CSJhqXP754hAwvC5OT/I13p/U3k55y0cm7
+	 ghm8GglAUjNfkDql3eifohLuBexao72PM4IlvOkDPpStq9jaB35lYhlNY1Yk2/MgXO
+	 CoURDupdudgU+b8P54vVXfz7YPogyAeU69kUFt7A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Joel Fernandes <jfern@kernel.org>
-Subject: [PATCH 6.18 496/703] rcu/nocb: Avoid unsequenced accesses to jiffies in show_rcu_nocb_state()
-Date: Fri,  4 Dec 2026 19:06:35 +0900
-Message-ID: <20261204100640.998138241@linuxfoundation.org>
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>
+Subject: [PATCH 6.18 514/703] s390/appldata: Fix error handling in appldata_generic_handler()
+Date: Fri,  4 Dec 2026 19:06:53 +0900
+Message-ID: <20261204100641.471455531@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,71 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
 
-commit c3f98ff6309a29979e1867bc3c9d4172755ca122 upstream.
+commit 0f01f3156f260a5fbce3b4017e1f1ff93cb29465 upstream.
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in show_rcu_nocb_state(),
-which can break the build with CONFIG_WERROR=y / W=e:
+appldata_generic_handler() always returns 0 after starting or stopping
+monitor recording.
 
-  In file included from kernel/rcu/tree.c:5123:
-  kernel/rcu/tree_nocb.h:1651:3: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-   1650 |                 jiffies - rdp->nocb_bypass_first,
-        |                 ~~~~~~~
-   1651 |                 jiffies - rdp->nocb_nobypass_last,
-        |                 ^
+So "echo {0,1} > /proc/sys/appldata/{os,mem,net_sum}" returns success even
+when DIAG 0xDC failed. A failed start would keep ops->active as 0, so
+reading the sysctl later would correctly reflect this.
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
-function call is indeterminately sequenced, meaning any side effects in
-the arguments are unsequenced.
+A failed stop would falsely set ops->active to 0 and decrement module
+refcount. This would allow the data gathering module to be removed, and
+the data buffer to be freed, while z/VM monitor service is still collecting
+data from that buffer.
 
-Add a local variable to hold the value of jiffies before the function
-call so that there are no unsequenced side effects, clearing up the
-warning.
+Fix this by returning -EIO when appldata_diag() failed, and only set
+ops->active to 0 and decrement module refcount when it succeeded on stop
+path.
 
 Cc: stable@vger.kernel.org
-Fixes: f7a81b12d6af ("rcu/nocb: Print no-CBs diagnostics when rcutorture writer unduly delayed")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2192
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Joel Fernandes <jfern@kernel.org>
-Signed-off-by: Joel Fernandes <jfern@kernel.org>
+Signed-off-by: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/rcu/tree_nocb.h |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/s390/appldata/appldata_base.c |   12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
---- a/kernel/rcu/tree_nocb.h
-+++ b/kernel/rcu/tree_nocb.h
-@@ -1541,6 +1541,7 @@ static void show_rcu_nocb_state(struct r
- 	struct rcu_segcblist *rsclp = &rdp->cblist;
- 	bool waslocked;
- 	bool wassleep;
-+	unsigned long j;
+--- a/arch/s390/appldata/appldata_base.c
++++ b/arch/s390/appldata/appldata_base.c
+@@ -320,21 +320,25 @@ appldata_generic_handler(const struct ct
+ 			pr_err("Starting the data collection for %s "
+ 			       "failed with rc=%d\n", ops->name, rc);
+ 			module_put(ops->owner);
++			rc = -EIO;
+ 		} else
+ 			ops->active = 1;
+ 	} else if (!active && (ops->active == 1)) {
+-		ops->active = 0;
+ 		rc = appldata_diag(ops->record_nr, APPLDATA_STOP_REC,
+ 				(unsigned long) ops->data, ops->size,
+ 				ops->mod_lvl);
+-		if (rc != 0)
++		if (rc != 0) {
+ 			pr_err("Stopping the data collection for %s "
+ 			       "failed with rc=%d\n", ops->name, rc);
+-		module_put(ops->owner);
++			rc = -EIO;
++		} else {
++			ops->active = 0;
++			module_put(ops->owner);
++		}
+ 	}
+ 	mutex_unlock(&appldata_ops_mutex);
+ 	module_put(ops->owner);
+-	return 0;
++	return rc;
+ }
  
- 	if (rdp->nocb_gp_rdp == rdp)
- 		show_rcu_nocb_gp_state(rdp);
-@@ -1559,6 +1560,7 @@ static void show_rcu_nocb_state(struct r
- 		      rsclp->gp_seq[RCU_NEXT_READY_TAIL]);
- 	sprintf(bufn, "%ld", rsclp->seglen[RCU_NEXT_TAIL]);
- 	sprintf(bufb, "%ld", rcu_cblist_n_cbs(&rdp->nocb_bypass));
-+	j = jiffies;
- 	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%s%c%s%c%s%c%s%c%s q%ld %c CPU %d%s\n",
- 		rdp->cpu, rdp->nocb_gp_rdp->cpu,
- 		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
-@@ -1567,8 +1569,8 @@ static void show_rcu_nocb_state(struct r
- 		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
- 		"sS"[!!rdp->nocb_cb_sleep],
- 		".W"[swait_active(&rdp->nocb_cb_wq)],
--		jiffies - rdp->nocb_bypass_first,
--		jiffies - rdp->nocb_nobypass_last,
-+		j - rdp->nocb_bypass_first,
-+		j - rdp->nocb_nobypass_last,
- 		rdp->nocb_nobypass_count,
- 		".D"[rcu_segcblist_ready_cbs(rsclp)],
- 		rcu_segcblist_segempty(rsclp, RCU_DONE_TAIL) ? "" : bufd,
+ /*************************** /proc stuff <END> *******************************/
 
 
