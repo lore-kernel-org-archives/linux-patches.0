@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386414;
-	b=y4pidRARN97aUdg4YCHVW7fqhwIcY8bkJcVzX64itQZZJoc2q/9KJBOJtCulqupUozjU
-	 Q6e87rRWCtg+jY2nhpF8Esuy0KBH/eijI72/tZT+QdssTCumSs6j1DJnT1flBLyAH3G5i
-	 cJPSyD0K41NpVEf9OdhqM6TTPEE0pC0VDcBU5/KGrVoGPJSnl+Fv3JpBHZWWgvFMDbN2B
-	 nyJMzEAOB5tsTa3O2VBN6gVoGeFb+aFwbIEs/EC/XSHm6VAAQR3SsqL2aKZ7+RqwLIvMz
-	 7tO+t5P7vxrXhtQJ+GXJNjC0X6Sf85F2gOJ4Pr/QLngWJ+KbWeijkqTbCEGhxLoPQoQ==
+	t=1796386417;
+	b=ZARGc4NRN4vCHS/iQ+K/aJh7VROV26M0/eWHlVNtlAU+p5s7R6nkmDFP5KMZXb4bkky2
+	 s/pa3rS9R9NayllwRLBPt0vA0RzN7gYEgoUY9vgKuw0HvC2+AM+ByO8Q2bzn3yNNO2XJJ
+	 ks6IuNORk0gERsN8PJPMpWTv+hAS2iysr9UWg5lunKl6ti0iqzF8cH67leHmdVeDknKBz
+	 /9WPIs7SMqUIgBS0Vt73SX1onfonSqLLERvxRBoe2STcE7fL3eDye+Kd8etGpQQMlafBa
+	 rNAvuor9XLa96yR5Yzlh7LjuvH3orI4tSpIBTh70G6MN0GcGR4RgdSneWYQZG5zf7fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386417;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=268aY4H496uIo8xxmQ8co9lO/gvJ7KOMysQucR8Z3cU=;
-	b=Q2U1oulDw+94ba3CRViSFsOq4zVHhO0BvhFvqF31DBOypz0wJILW/bx9v9w2ZhWqmr2f
-	 TImGr5hwOngp5l7Ay/511/TUDEG+/z+B4mfbcQf8thZRQVTGo+m/jBhAR1rdm10mIIzf8
-	 vITvX1SnIbau5bK+7eKvV3gASt/4sgDm7NIlGYg6lgynmVSeuodGR7zyMxiQzPBrPxVIt
-	 ULByUJ6MICDxJKBXqfpBwlVUpSZgJQz7U6TJvVgkZYY/aX9asNgvzcdOiJOX7HS3HHrrE
-	 NtNddxKfyeq8BfsooA+ttYN9qYBaDPed9MHMtPGYvd8iMkZnc7bJQ5D5FVqj95khEjQ==
+	bh=ZSgjDqMpqZOdRLR/lQrMImEoU3PjOqqbQ+omHm/e5Bc=;
+	b=HjlfXVm3CL2COb99/hRE/CAPgJUBtJUWlF5llXyRdRsLHOOwmAziXN6Ylq3PCoA+0+N6
+	 F56zvhqhz5CPQXCS6X6z+sL3LwsQQ/muzPpiRSeNHdUtuIIMDXrgL0qbn68xjhL1ZE72q
+	 c0+LFxMqI5ePLfGoa03DFVTe4FQuQM0WdKAHNvPJkwFrqZgS/6N/JbpcoChVxBA0fW+gA
+	 Gilquqded/uDvZgKl46+1mKYdL1NTVVBrPWYpy9DXr61bzZJ6Out6ckyleLL58M3KnxWI
+	 MGXsY/nDw/sZEIhzY8+dEdQSsGqhKSBppOAULgSVTiNSnn3kHc0wh56TX3ielCDnNWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dfO5dL4o;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cb3wQonn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0E1606A322;
-	Fri,  4 Dec 2026 12:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14537606A322;
+	Fri,  4 Dec 2026 12:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dfO5dL4o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41EA11F000CE;
-	Fri,  4 Dec 2026 12:13:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cb3wQonn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80FCF1F000C2;
+	Fri,  4 Dec 2026 12:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386414;
-	bh=268aY4H496uIo8xxmQ8co9lO/gvJ7KOMysQucR8Z3cU=;
+	s=korg; t=1796386416;
+	bh=ZSgjDqMpqZOdRLR/lQrMImEoU3PjOqqbQ+omHm/e5Bc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dfO5dL4oYfVwy3pw2ejvakXs+7NQyqjSwfeakUIKz617yMzW/jpiHgFzvwLjD2AZ5
-	 ljtbyyRXDbK45MGTDdnt8yklXn0kR7SP0bmeEtoXvrJ+SocPSTYXfg6YAwxVFi+d1Z
-	 gD0Kz848Q/xgcOuk4VH01zlSKcrONf1rAWuhTBMU=
+	b=cb3wQonnFgHe2NJpk99WcQFuLqGEULXVKDBMDBW7C+3fHN4ZmArENRbDzRjppSxeq
+	 aBRCgeoyJ10kVX1MmuoWqbaQzhM3OhfqSlssLz3WimmGq+8JtbLKpI/8o7//4Vtofm
+	 c58J9qT0f79IxHo/45X2yUtfOHSVABgK2MvreMd4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Jonas Gorski <jonas.gorski@gmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0953/1167] net: dsa: b53: fix the SRAB grant timeout check
-Date: Fri,  4 Dec 2026 19:06:20 +0900
-Message-ID: <20261204100727.012894845@linuxfoundation.org>
+Subject: [PATCH 6.6 0954/1167] net: dsa: b53: use the correct override register 2 Gbps bit
+Date: Fri,  4 Dec 2026 19:06:21 +0900
+Message-ID: <20261204100727.039258581@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,39 +71,64 @@ Content-Transfer-Encoding: 8bit
 
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit bd7fc60896b3de8ce677142142c96277377e5167 ]
+[ Upstream commit fd2752aac6c2193507af2e96cfc1406b28cade6f ]
 
-b53_srab_request_grant() polls for a grant up to 20 times, but checks for
-an iteration count of five to detect a timeout. This rejects a grant
-received on the sixth poll and reports success when all 20 polls finish
-without a grant. The latter allows a register access to proceed without
-ownership of the switch resources.
+The IMP and per-port GMII override registers swap the override-enable and 2
+Gbps speed bits. Using the IMP speed bit on a GMII port clears its override
+enable and leaves any previous 2 Gbps selection intact. Select the speed
+bit alongside the register and enable bit so lower speeds clear the correct
+bit and 2 Gbps sets it.
 
-Check for exhaustion of all 20 iterations instead.
-
-Fixes: 967dd82ffc52 ("net: dsa: b53: Add support for Broadcom RoboSwitch")
+Fixes: b6a8a5477fe9 ("net: dsa: b53: fix resetting speed and pause on forced link")
+Fixes: 41af38324341 ("net: dsa: b53: restore the NSP IMP port 2 Gbps mode")
 Reviewed-by: Jonas Gorski <jonas.gorski@gmail.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/dsa/b53/b53_srab.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/dsa/b53/b53_common.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/dsa/b53/b53_srab.c b/drivers/net/dsa/b53/b53_srab.c
-index bcb44034404d3..e306a7bb746a9 100644
---- a/drivers/net/dsa/b53/b53_srab.c
-+++ b/drivers/net/dsa/b53/b53_srab.c
-@@ -105,7 +105,7 @@ static int b53_srab_request_grant(struct b53_device *dev)
- 			break;
- 		usleep_range(10, 100);
- 	}
--	if (WARN_ON(i == 5))
-+	if (WARN_ON(i == 20))
- 		return -EIO;
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index 48d51616e8314..23363bcbf9c60 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -1252,17 +1252,19 @@ static void b53_force_port_config(struct b53_device *dev, int port,
+ 				  int speed, int duplex,
+ 				  bool tx_pause, bool rx_pause)
+ {
+-	u8 reg, val, off;
++	u8 reg, val, off, speed2000;
  
- 	return 0;
+ 	/* Override the port settings */
+ 	if (port == dev->imp_port) {
+ 		off = B53_PORT_OVERRIDE_CTRL;
+ 		val = PORT_OVERRIDE_EN;
++		speed2000 = PORT_OVERRIDE_SPEED_2000M;
+ 	} else if (is5325(dev)) {
+ 		return;
+ 	} else {
+ 		off = B53_GMII_PORT_OVERRIDE_CTRL(port);
+ 		val = GMII_PO_EN;
++		speed2000 = GMII_PO_SPEED_2000M;
+ 	}
+ 
+ 	b53_read8(dev, B53_CTRL_PAGE, off, &reg);
+@@ -1274,11 +1276,12 @@ static void b53_force_port_config(struct b53_device *dev, int port,
+ 
+ 	reg &= ~(0x3 << GMII_PO_SPEED_S);
+ 	if (is5301x(dev) || is58xx(dev))
+-		reg &= ~PORT_OVERRIDE_SPEED_2000M;
++		reg &= ~speed2000;
+ 
+ 	switch (speed) {
+ 	case 2000:
+-		reg |= PORT_OVERRIDE_SPEED_2000M;
++		if (is5301x(dev) || is58xx(dev))
++			reg |= speed2000;
+ 		fallthrough;
+ 	case SPEED_1000:
+ 		reg |= PORT_OVERRIDE_SPEED_1000M;
 -- 
 2.53.0
 
