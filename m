@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385550;
-	b=JxKsEOawTCV4h1qIAPUz3AcnbRPQ2xrbfW4MobcwpDa3Sh43zObwgB3hq/xN5NfREMeC
-	 chHIHvJIwxwkGayQ/XsfokHdNp0iqYuS3Dqz3ZrTZoilwI3JNfI8nXNSIjj9bbGcbBJ5g
-	 gDHQOz6YSoRD0nUY0lMqj9pBX9w/X2JMEkP5WZVteYWTOEOFZXKwfQhWakRXoAfOlrgCi
-	 TapOqjNET7HlsmxRhiyy5et+6iis0rW6SMcD8SOE6jO69RLotlaTZcSC2meqPKJR3duzS
-	 XMa67CtzBGhi6LRzq9XSwCblXmDgWfvNT9jPz8YrHvr8cXeMe1hb/DGriJiTy7DUDDw==
+	t=1796385552;
+	b=abgMIwCm1YmaLe9viBjAQ+X4ulqrRsfWL94zfVc/mLzrWiaNHTz6irthZUDujsC4LLGa
+	 ytZfE7/5hbmcE7qZYg+NLMF08zrv4soGWE6nn574lLgSwyGqv2qRcMfk4ymmpnxv8Sxbc
+	 O9PyO/KSyEgaAwGx6TukMPuWNNu3X6ap0iy6rFgFUY2gGFmPeVA/qIShkIO/mqD333tox
+	 5agBT7mQR9gJLTSG84lwJUp4eb4yHI0fUw5HYiKk9nnMWGjJ+WoNhB0Es6LNtTqXt/GE/
+	 t6j1z/zD6GwPICkEqO+dY8/T0mBfA8mY7Sobc6ppECeF/BZHe/wG6pibvzC8qWhFDVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a8Yf1J+GVIaf0nK5/uNSXNIZKLMVEOI7pq4M+CuW1fU=;
-	b=hwDTBE/iYbIqNhsKZrw45owVzS3S59qUsqnZcF6k4DjPqRlnxB9aGlOOW/t0UGAPPeGm
-	 qVgybvqc7oJLREZxjHaYTAszsO28Dn2uvt6CaTihm8Y6+QXujQ5I55K48Fq4zV8uuZYsM
-	 IhGyMG6mc8+EnRAeB/rODLUbV19EObymUzNZQPvFtxSg6XJrB4Qin6XSNSg57T88/whOX
-	 fr9IW0Xrm3xH/6VX5gMXd3IYVtnsSmzTvq0G+7Fvam097g1JMw8Y+ayhIQ76rawT/2NgP
-	 vAqW1tDV96e62zPrcuHnWBaFbyyGv44jleYHT3OWvYea8q0tGlM3zwx//4NcKd5q4DA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1u/B6YHkODAbp3nCr5bPDH+8e7ruzFAYTC5Wk5luYb4=;
+	b=qCm25o+zMQBg80Xeo7sf71v2VB8HvnlyZsnmTcuXzwTNwrET+asMM5CYvwJ7bzAUD4jH
+	 /Xakj6Howik9Nr4cSSgBYw+t5/p5HsQfwl5a1ughOUtebCkyxkuMAFpb/U3p8jAzO95Sn
+	 RhtgGJ5y/PInzlV/3RZ2CzpvsdvjW9fTUvim3BYxrWafDGCXDIvvQi/w8BEEWtZq7X34r
+	 aTKzT1IzlzrvlYieYuu2zueBQp0leYskv3cKlMGBT1IKhsyPGWNX/hlFAqgooj8qvGi/Q
+	 csfwwdPydbceviUBwFUKHU5EvuijtPdT3rWX1752CT+Nu/VYE0JXnkUwGpg9O1il3+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Bh4i/WNr";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jCmHL4ku;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C43606A322;
-	Fri,  4 Dec 2026 11:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F80606A322;
+	Fri,  4 Dec 2026 11:59:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bh4i/WNr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D4A11F000CE;
-	Fri,  4 Dec 2026 11:59:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jCmHL4ku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DB81F000CE;
+	Fri,  4 Dec 2026 11:59:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385549;
-	bh=a8Yf1J+GVIaf0nK5/uNSXNIZKLMVEOI7pq4M+CuW1fU=;
+	s=korg; t=1796385552;
+	bh=1u/B6YHkODAbp3nCr5bPDH+8e7ruzFAYTC5Wk5luYb4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bh4i/WNrDpFzwo5/3YTqj4uW85lYK3oIVEjiCw/O2SRiv9DniZLJQKzLvJujGMJ9T
-	 EoGkXfpKriTy/CgOKOy4pILLPAWNqTNHGgbHv1e0cuFmoJQk57v40Z1sxWia7Tm4+3
-	 LQcA5GOb0yviQAhACZUB9+vwbZS/1g55b3AT5oYo=
+	b=jCmHL4kuiBIm1rqW/oSpti8KZ7KsrBVQ7Yz02P8vnW1rSlSoBJ7yyAXDBmhFO9QQQ
+	 uPrcGgs5EJ7QMAXm/kTXKiE9vdczQxDFS+Vrxmc1lkNW8cM3qmZKlL8j8BrmEf09QY
+	 9JSjM7Kw+GiZHYntteloji7+e5FFaEd+dErERqIY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fredric Cover <fredric.cover.lkernel@gmail.com>,
+	Giuseppe Piscitelli <ooonea@gmail.com>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.6 0597/1167] smb: client: fix out-of-bounds read in dfs_parse_target_referral()
-Date: Fri,  4 Dec 2026 19:00:24 +0900
-Message-ID: <20261204100717.604798819@linuxfoundation.org>
+Subject: [PATCH 6.6 0598/1167] smb: client: flush deferred handles of other names before a hard link open
+Date: Fri,  4 Dec 2026 19:00:25 +0900
+Message-ID: <20261204100717.631837231@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -62,76 +62,53 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+From: Paulo Alcantara <pc@manguebit.org>
 
-commit 86aacc2f3f6ba18e1d87feee24f37c94b3ce863a upstream.
+commit 25912ed3b75dcf5ff623dcb549b925dd0d0948f7 upstream.
 
-dfs_parse_target_referral() decides whether a prefix path remains after
-the consumed part of full_path with:
+Opening a hard link of a file whose other name still holds a deferred,
+leased handle fails with EINVAL over SMB3.  The client caches lease keys
+per inode, but the server ties a lease to the file name it was granted
+under, so reusing the inode's lease key to open a different name of the
+same inode is rejected with STATUS_INVALID_PARAMETER (MS-SMB2 3.3.5.9.11).
 
-	if (strlen(full_path) - ref->path_consumed)
+Commit 262b73ef442e ("smb3 client: fix open hardlink on deferred close
+file error") already closes the inode's deferred handles before such an
+open so the new name can take a fresh lease, but cifs_get_hardlink_path()
+only triggered that flush when a cached handle had the same open flags as
+the new open, so a differently accessed name - written then read, say -
+slipped through and still failed.
 
-strlen() returns size_t, so if path_consumed is larger than the length
-of full_path, the subtraction wraps around to a huge non-zero value.
-The branch is then taken, prepath is set to a pointer past the
-terminating NUL of full_path, and *prepath reads out of bounds.
+Match on the name instead: flush when a cached handle for another name of
+the inode is open, regardless of access mode.
 
-path_consumed can exceed strlen(full_path) when the mount charset is
-not utf8.  The referral code derives path_consumed from the canonical
-path, which is in the DFS cache charset (utf8), but it is applied here
-to full_path, which is in the mount charset.  Each non-ASCII character
-in the consumed part of the path that is longer in utf8 than in the
-mount charset makes the count too large by the difference.
-
-This was reproduced with iocharset=iso8859-1 against a Samba DFS root
-containing a link named "café", mounting with the single Latin-1 byte
-0xe9 in the path.  On an unmodified tree such a mount fails earlier
-with -ENOENT because the path is converted to utf8 twice in
-setup_dfs_ref(); with that fixed ("smb: client: fix double conversion
-of DFS path in setup_dfs_ref()"), the mount reaches this code.
-full_path was 29 bytes while path_consumed was 30:
-
-  BUG: KASAN: slab-out-of-bounds in dfs_parse_target_referral+0x26a/0x270
-  Read of size 1 at addr ffff88810db89d5f by task mount/1743
-  ...
-  The buggy address is located 0 bytes to the right of
-   allocated 31-byte region [ffff88810db89d40, ffff88810db89d5f)
-
-Compare path_consumed against the string length instead of subtracting,
-so that no prefix path is used when the consumed count covers the whole
-string.  With the bounds check in place the same mount succeeds and no
-KASAN report is produced.
-
-This only prevents the out-of-bounds access.  path_consumed is still in
-the wrong units, so a non-ASCII link followed by a path component can
-still produce a wrong prefix path.  That needs a separate fix.
-
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
+Reported-by: Giuseppe Piscitelli <ooonea@gmail.com>
+Closes: https://lore.kernel.org/r/CACmoRBbDZR3eyEM65j73sWMS7A=T89z1QAvCP=+u0WGzZhwW6g@mail.gmail.com
+Fixes: 262b73ef442e ("smb3 client: fix open hardlink on deferred close file error")
 Cc: stable@vger.kernel.org
 Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/dfs.c |    2 +-
+ fs/smb/client/file.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -31,7 +31,7 @@ int dfs_parse_target_referral(const char
- 	if (WARN_ON_ONCE(!ref->node_name || ref->path_consumed < 0))
- 		return -EINVAL;
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -1975,7 +1975,7 @@ cifs_get_hardlink_path(struct cifs_tcon
+ 	spin_lock(&cinode->open_file_lock);
  
--	if (strlen(full_path) - ref->path_consumed) {
-+	if ((size_t)ref->path_consumed < strlen(full_path)) {
- 		prepath = full_path + ref->path_consumed;
- 		/* skip initial delimiter */
- 		if (*prepath == '/' || *prepath == '\\')
+ 	list_for_each_entry(open_file, &cinode->openFileList, flist) {
+-		if (file->f_flags == open_file->f_flags) {
++		if (open_file->dentry != file_dentry(file)) {
+ 			rc = -EINVAL;
+ 			break;
+ 		}
 
 
