@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383364;
-	b=VjOCjHf5y/RTk4kp0OBBl0j6sZm/l/FWfBtzJtiUXtwH9h2IoM0UanwG7e3dZ7RYqeqS
-	 HrhTy8WA1fjLwzkzkS90hFvY+9mqrOkX4Q5S/b5cGURSrajhi7Aum7MlHGNfBq3ReNBqM
-	 zGW21wH1ieY8wETSEfqFqjKSQp+/oCOwQu398z186U12ZzH1VAGGyV26YIobJqtMlQFmG
-	 1eVSn7ooPEWBNhg/vtmK+PATwMSegml0DxGeUuiz5IEIJttwyl7KzNImaCAf6C+SvXMQN
-	 iolBiU9+tkiM3rEOr7y6Sd8JdYa7F0ICU4A5CsmBB5dLsc0AvHorNKBTi9RxoW7OL+Q==
+	t=1796383366;
+	b=cacZNhfittCPXYJTRS9+zgq76tkV7ySc6FkwkA8QEohbs/IWESvhUbUI2jKxgMxSZFXY
+	 apZ/tlZiWWed3f1B3Ng7rmtkvouaI4rkYeNvu0QWTJIdU0v/7lwlP4gjASQOi3ccZM1H3
+	 fJJuTUVVQs8aaSKYpqqF9Kd/t3B9qR3iicIM3PsfgLdxlwM5qgquxGY/NSC74VUBFAp9K
+	 7ketyoIMf3pUw+B4DqObnohr98Rabq5edPqtSLFFFUXVY2R97puqqJuzUcSxZ/tpfWhbO
+	 WanAmVLbOCd3v0sIi4eARk1OzaeTzI9nvBr4DZSaIKqlidCpCLF6Qm74gehLmE1txgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383366;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EhdQuncHi+7jqrL3+ow8VSbBZV5xb7GcNp7/GnHzuww=;
-	b=G72R381jRBCeEmS9CDSSqvWmsfkAIoP6yw9n0DrYQtRObbHw4H7KHhzDfdGmSYvIwzDu
-	 zy6+7vJQ8HyCW/GZldfdlaKdw9hr7NsE9ORB6pvSrWuvKWvZASVx6u3hsmA3q2qKEhy7D
-	 uA/PSaziBFtaqawoa9zwYDdFhwFPpsucZXFuGlsU7BmC0kjbTtLSFE7cYxY5/xiUyYTSj
-	 aY0VYaTT53VL87z8W5QauUc/gmBj6pxR2Q7Jd44GnpQznZUeKraF1AeQlDKkQs+xFgYZo
-	 Y+xPU3W74eJV6A8ilulfk8+qFklTQx+hvkcFFXVSv8BXqUjul8eI8wjyfxZbl+FCQuQ==
+	bh=1fg/6QxpXi9YPl+q3HdSU4MS5TyZ92Xr5/qKzrb1E74=;
+	b=lD3THHKmXCAmo3xm6g/zUQ+n7PSHiIxSL3xHFnPtJ+3uh0bIK7K57bjTzdBOa0b3/8QY
+	 FhiSJOGLx1adqBVC31AfhBoZDJYDC662jZQO2R81DVYP6KfSEKPnmNJuMDcqi3X0U865r
+	 D1Wzw9YKDUnFi1s2CEbRjGWO6M9k7TvTWb40uZkAfJzIqcVq9qU6wo3EvY9gfS8S3Cfhx
+	 iEd/L+0+J5zP1tG2nw5XgCtkZ6ylo7eW3mSZ/tZpp/8xNb1OvUngp4BGd8/vtLDO8hOXO
+	 k/N0X33eDIiyxl53+TLqPtid4UtU/wKFq6E7dzgFlyGc9duP1e+n06gV26pzg4HyN1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hcn2tUW8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sA+D9CHL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2078D606A32C;
-	Fri,  4 Dec 2026 11:22:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68062606A322;
+	Fri,  4 Dec 2026 11:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hcn2tUW8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921EE1F000CE;
-	Fri,  4 Dec 2026 11:22:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sA+D9CHL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2BC41F000C2;
+	Fri,  4 Dec 2026 11:22:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383364;
-	bh=EhdQuncHi+7jqrL3+ow8VSbBZV5xb7GcNp7/GnHzuww=;
+	s=korg; t=1796383366;
+	bh=1fg/6QxpXi9YPl+q3HdSU4MS5TyZ92Xr5/qKzrb1E74=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hcn2tUW8Ra3SSuxPGUw+6MfNImEAQat0fyvn1EZS6IuZqFd7PMjyK3L7J2wAFn6gF
-	 AFzgenkTKw0yFKpm1r5YW3MzzBqhYjYOd4SpHoouFjW8Bh62NCFjiAvnyUQmTi5/5C
-	 PqEcNczhQudN8a4DyED9eSTMglDZIneiZZwjj2QQ=
+	b=sA+D9CHLEhqMpaEnIfvQpi3Jd29MTkBKYoUgjExGFSQi60B4lX7ksEOqCDJgLw7El
+	 3Wm8NSeU2dhLJs5BETljqPonDAbIWZfhQ4oWQi/9HyrQSwcaCdo54BOXJ+UYVcV7Dw
+	 LpgyJG7aQVhejYTLvKrlTabq4vxd5IQlTRiEPkgE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 195/555] Bluetooth: hci_core: Dont fail removing a monitor unknown to the controller
-Date: Fri,  4 Dec 2026 19:03:58 +0900
-Message-ID: <20261204100615.608933047@linuxfoundation.org>
+Subject: [PATCH 6.12 196/555] HID: magicmouse: disable the multitouch work on removal
+Date: Fri,  4 Dec 2026 19:03:59 +0900
+Message-ID: <20261204100615.662207152@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,44 +69,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-[ Upstream commit 8d3e5e6fe6d0be5634b28788abf5685d571b13a4 ]
+[ Upstream commit 348597b22005a8f20d267cdcc503a41dcc658acf ]
 
-hci_remove_adv_monitor() frees the monitor when the controller has no
-matching handle for it but still returned -ENOENT, so callers took it for
-a failure of a monitor that is gone, and hci_remove_all_adv_monitor()
-stopped at the first one leaving the others behind. Return success since
-the monitor was removed.
+During USB runtime reset-resume, usbhid can call magicmouse_reset_resume()
+without serialization against HID driver unbind. The USB interface
+remains bound to usbhid, so this callback can queue msc->work after
+magicmouse_remove() cancels it. The delayed work can then run after
+devres frees msc.
 
-Found by the sashiko.dev review of the previous revision of this series.
+Use disable_delayed_work_sync() to drain the work and reject later
+queueing. Probe initializes fresh work on rebind.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261117185737.3758255-1-luiz.dentz%40gmail.com
-Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Found by a static analysis tool under development.
+
+Fixes: 4253fe22b137 ("HID: magicmouse: re-enable multitouch after reset-resume")
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/hid/hid-magicmouse.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 7811d7a3f6052..2c52e4369453e 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -2071,7 +2071,10 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
- 	hci_free_adv_monitor(hdev, monitor);
- 	hci_dev_unlock(hdev);
+diff --git a/drivers/hid/hid-magicmouse.c b/drivers/hid/hid-magicmouse.c
+index ca711d690b6bc..3329f4589f85c 100644
+--- a/drivers/hid/hid-magicmouse.c
++++ b/drivers/hid/hid-magicmouse.c
+@@ -1002,7 +1002,7 @@ static void magicmouse_remove(struct hid_device *hdev)
+ 	struct magicmouse_sc *msc = hid_get_drvdata(hdev);
  
--	return status;
-+	/* The monitor is gone, not having been known by the controller is not
-+	 * an error for the caller.
-+	 */
-+	return status == -ENOENT ? 0 : status;
- }
- 
- /* This function requires the caller holds hci_req_sync_lock */
+ 	if (msc) {
+-		cancel_delayed_work_sync(&msc->work);
++		disable_delayed_work_sync(&msc->work);
+ 		if (is_usb_magicmouse2(hdev->vendor, hdev->product) ||
+ 		    is_usb_magictrackpad2(hdev->vendor, hdev->product))
+ 			del_timer_sync(&msc->battery_timer);
 -- 
 2.53.0
 
