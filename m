@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385834;
-	b=paJc7+XzUOt+hsCxLGiJsdMOUkiNTEN00iVCxYn+TfEQLQ655sffycjMLAKDp0Mce5jY
-	 o7y/oWsmnwrmqGAr0AoOlcpA3T4hO3O8NfYE2X5hn/DT/kXhqv7Q9dKWG6xkxUuZZei/S
-	 Lm3pz9SpSGOI3jQX+4xJku2j0fo1+WQvqBWInXGVZtipv8rvzUJkI444DuUY75EKhgFzE
-	 j/5Dq2U6fpcBjP93hJczdZpYhH98NnNpychjmoQ1Y+zj0p0rASZt7u5NIRIRsRDzxVosh
-	 5KtGM+P+7QKygXfrZGbWFvgSr8x67BIAns0G7qzx9nhSXNLQrYUHN0cxDVS8xwaW4Dw==
+	t=1796385836;
+	b=n60VI+zaCH/hkLi0116KVXoJyR71US3h/P7jF5F2YbBYwWW3nOE1K4TqUJW1pbW+Abzf
+	 sgsooVSSyiW+D//VW1vGPRY26dGVAZwrX+GG+IhrBcIPjIO/MJHey/rCB++yAtEnGXCzO
+	 Ydd8cqoMYcKEZctWeJQU0NtAThIyUBMFtd0qalSArPhprD+TG5w6+uCG87yerZuFIJVnl
+	 xjMA9UyBFNxdPpR27Num5YScNbXpubX/roZ38idLwKlsV2k2QTZ/wvK8eLOQirkCZywlD
+	 /7f7tVtYv7P2OZO0lARB4l/SAh4abzRj+ISixJsw4W9gDziAAWfmGr+DTb7NeLvob+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e9GSQdOYImOwwvh50dsyymkNdmz1y9nBcGru6meLGZ8=;
-	b=phUnuiXFWbSXvFxS9EjjIV4QLwqtcPmyFUM12ZGborxTh/VJdmLydzqMcgB4VPzgv19Y
-	 HyOVHS2mMH6zYofUk0529IVppbsCe0QA9H05Uf2CIW4fVnccDtqTjSQOoPa3UPBjn3bwe
-	 KS0TZJe/+GDVGjIRabd6d0lua+rXRV/GMHMCblniQR8TJJyJX5MvaetuKNEOHO9EHFak/
-	 m9j/4C9nNDbhw2DQ/OPtZqfiHdCLYpoLSe0WcfgyhoKLca0aJNVPe/lm6Z7A8r4AEIBMM
-	 sRT7/i1Xilmaflfa2Xyf7WKuso4BE/qsz5ZVouRAnBwxYUMG8jSNzOnXnqt/ZH/Falw==
+	bh=JJCqxDbiQQ5cHJK/kYey0aykUt3fZcJs1qCsLNbfPrc=;
+	b=e5SQzh/EUwZbxC1Z1Bg2oY4Rb0KQs+dkxr00Dfb4Jpdfh4DhlFskunTs9k/CowZdawwR
+	 nOrZbzCjgxZRyOSUDMzBuk+duDRyfBPjWkY0dVTS6JKdT8V4XhfVYdq2QItj4U6o+Clb7
+	 S9q+bvtkPAIZ2NiebJyMusS2gG9vk8k8qtr/x8YC6vEF57RvvrQUNGahOY8L0TSjsX65e
+	 u3v2IxVkLzzGHEgHUQlJID5cgnkmmypZlyJdU4wmxrzdDD/NG29NIsykanBWuyYFiS1OP
+	 qHpGSylm3hpAHKqRFlTc1NP/7TnJX7G50JBnHNTa151Th/i7mqjHpD4FNKKpytFg4zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OMwLUA1D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mZvnYRYQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6350E606A330;
-	Fri,  4 Dec 2026 12:03:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1D2606A32D;
+	Fri,  4 Dec 2026 12:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OMwLUA1D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C981F000CE;
-	Fri,  4 Dec 2026 12:03:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mZvnYRYQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C982D1F000C2;
+	Fri,  4 Dec 2026 12:03:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385833;
-	bh=e9GSQdOYImOwwvh50dsyymkNdmz1y9nBcGru6meLGZ8=;
+	s=korg; t=1796385836;
+	bh=JJCqxDbiQQ5cHJK/kYey0aykUt3fZcJs1qCsLNbfPrc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OMwLUA1Djw1SAUoxeABmKJaSyaGtaR3P0Wqb8DryGbsTd0OmlJ1X+QhGS1LM9ezoO
-	 qYlYN72xXydKOeoz80xJ7T9BSwYl+xIXokoVqwDvBvQT7HN/LWqCTYOU1yFfiYEjw+
-	 M4pP3H+tmJrCtgPYseJ5w/iCl/WEfrRA1BFxSCQw=
+	b=mZvnYRYQpeIGUimPZL/FHnljUGXcXvW52Y9m6NMDzrv/+Vb/ZyhRIYNMdwjVRhk4M
+	 c0+tm3LRUg/NFOP2laMLqroagvHNxWH5JVc1K7BIUaYk75mjef6EXu3S/Nsj0v+jCU
+	 SgCvdewGhn/z1bGoa7x4IjMM+IY9LrCpWoSZ62Kc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ingo Molnar <mingo@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
 	Kyle Huey <khuey@kylehuey.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Song Liu <song@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Luo Gengkun <luogengkun@huaweicloud.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0710/1167] perf/bpf: Remove #ifdef CONFIG_BPF_SYSCALL from struct perf_event members
-Date: Fri,  4 Dec 2026 19:02:17 +0900
-Message-ID: <20261204100720.561467796@linuxfoundation.org>
+Subject: [PATCH 6.6 0711/1167] perf/bpf: Call BPF handler directly, not through overflow machinery
+Date: Fri,  4 Dec 2026 19:02:18 +0900
+Message-ID: <20261204100720.586605404@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,38 +75,140 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyle Huey <me@kylehuey.com>
 
-[ Upstream commit 14e40a9578b70cc5323e55f61292a7e021f6037c ]
+[ Upstream commit f11f10bfa1ca23b32020b2073aa13131a27978fe ]
 
-This will allow __perf_event_overflow() (which is independent of
-CONFIG_BPF_SYSCALL) to use struct perf_event's prog to decide whether to
-call bpf_overflow_handler().
+To ultimately allow BPF programs attached to perf events to completely
+suppress all of the effects of a perf event overflow (rather than just the
+sample output, as they do today), call bpf_overflow_handler() from
+__perf_event_overflow() directly rather than modifying struct perf_event's
+overflow_handler. Return the BPF program's return value from
+bpf_overflow_handler() so that __perf_event_overflow() knows how to
+proceed. Remove the now unnecessary orig_overflow_handler from struct
+perf_event.
 
-Suggested-by: Ingo Molnar <mingo@kernel.org>
+This patch is solely a refactoring and results in no behavior change.
+
+Suggested-by: Namhyung Kim <namhyung@kernel.org>
 Signed-off-by: Kyle Huey <khuey@kylehuey.com>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Link: https://lore.kernel.org/r/20240412015019.7060-4-khuey@kylehuey.com
+Acked-by: Song Liu <song@kernel.org>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/r/20240412015019.7060-5-khuey@kylehuey.com
 Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/perf_event.h | 2 --
- 1 file changed, 2 deletions(-)
+ include/linux/perf_event.h |  6 +-----
+ kernel/events/core.c       | 27 +++++++++++----------------
+ 2 files changed, 12 insertions(+), 21 deletions(-)
 
 diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index 1a0df11dddc14..b504d7eec86fd 100644
+index b504d7eec86fd..f3bf97c4877bf 100644
 --- a/include/linux/perf_event.h
 +++ b/include/linux/perf_event.h
-@@ -809,11 +809,9 @@ struct perf_event {
+@@ -809,7 +809,6 @@ struct perf_event {
  	u64				(*clock)(void);
  	perf_overflow_handler_t		overflow_handler;
  	void				*overflow_handler_context;
--#ifdef CONFIG_BPF_SYSCALL
- 	perf_overflow_handler_t		orig_overflow_handler;
+-	perf_overflow_handler_t		orig_overflow_handler;
  	struct bpf_prog			*prog;
  	u64				bpf_cookie;
--#endif
  
- #ifdef CONFIG_EVENT_TRACING
- 	struct trace_event_call		*tp_event;
+@@ -1352,10 +1351,7 @@ __is_default_overflow_handler(perf_overflow_handler_t overflow_handler)
+ #ifdef CONFIG_BPF_SYSCALL
+ static inline bool uses_default_overflow_handler(struct perf_event *event)
+ {
+-	if (likely(is_default_overflow_handler(event)))
+-		return true;
+-
+-	return __is_default_overflow_handler(event->orig_overflow_handler);
++	return is_default_overflow_handler(event);
+ }
+ #else
+ #define uses_default_overflow_handler(event) \
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 047c0eaf18464..dcc4d4f07912f 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -9605,9 +9605,9 @@ static inline bool sample_is_allowed(struct perf_event *event, struct pt_regs *r
+ }
+ 
+ #ifdef CONFIG_BPF_SYSCALL
+-static void bpf_overflow_handler(struct perf_event *event,
+-				 struct perf_sample_data *data,
+-				 struct pt_regs *regs)
++static int bpf_overflow_handler(struct perf_event *event,
++				struct perf_sample_data *data,
++				struct pt_regs *regs)
+ {
+ 	struct bpf_perf_event_data_kern ctx = {
+ 		.data = data,
+@@ -9628,10 +9628,8 @@ static void bpf_overflow_handler(struct perf_event *event,
+ 	rcu_read_unlock();
+ out:
+ 	__this_cpu_dec(bpf_prog_active);
+-	if (!ret)
+-		return;
+ 
+-	event->orig_overflow_handler(event, data, regs);
++	return ret;
+ }
+ 
+ static int perf_event_set_bpf_handler(struct perf_event *event,
+@@ -9667,8 +9665,6 @@ static int perf_event_set_bpf_handler(struct perf_event *event,
+ 
+ 	event->prog = prog;
+ 	event->bpf_cookie = bpf_cookie;
+-	event->orig_overflow_handler = READ_ONCE(event->overflow_handler);
+-	WRITE_ONCE(event->overflow_handler, bpf_overflow_handler);
+ 	return 0;
+ }
+ 
+@@ -9679,15 +9675,15 @@ static void perf_event_free_bpf_handler(struct perf_event *event)
+ 	if (!prog)
+ 		return;
+ 
+-	WRITE_ONCE(event->overflow_handler, event->orig_overflow_handler);
+ 	event->prog = NULL;
+ 	bpf_prog_put(prog);
+ }
+ #else
+-static void bpf_overflow_handler(struct perf_event *event,
+-				 struct perf_sample_data *data,
+-				 struct pt_regs *regs)
++static int bpf_overflow_handler(struct perf_event *event,
++				struct perf_sample_data *data,
++				struct pt_regs *regs)
+ {
++	return 1;
+ }
+ 
+ static int perf_event_set_bpf_handler(struct perf_event *event,
+@@ -9771,7 +9767,8 @@ static int __perf_event_overflow(struct perf_event *event,
+ 		irq_work_queue(&event->pending_irq);
+ 	}
+ 
+-	READ_ONCE(event->overflow_handler)(event, data, regs);
++	if (!(event->prog && !bpf_overflow_handler(event, data, regs)))
++		READ_ONCE(event->overflow_handler)(event, data, regs);
+ 
+ 	if (*perf_event_fasync(event) && event->pending_kill) {
+ 		event->pending_wakeup = 1;
+@@ -12126,13 +12123,11 @@ perf_event_alloc(struct perf_event_attr *attr, int cpu,
+ 		overflow_handler = parent_event->overflow_handler;
+ 		context = parent_event->overflow_handler_context;
+ #if defined(CONFIG_BPF_SYSCALL) && defined(CONFIG_EVENT_TRACING)
+-		if (overflow_handler == bpf_overflow_handler) {
++		if (parent_event->prog) {
+ 			struct bpf_prog *prog = parent_event->prog;
+ 
+ 			bpf_prog_inc(prog);
+ 			event->prog = prog;
+-			event->orig_overflow_handler =
+-				parent_event->orig_overflow_handler;
+ 		}
+ #endif
+ 	}
 -- 
 2.53.0
 
