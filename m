@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383483;
-	b=vdMyqovNwy0V8/nw0EaLP3Dh0CRdYrVSh8kgxnzFX7TiWLvWBWWKozt/SNfMCVFRMIKf
-	 xSxwM7/nyYkiiKl9f5K1Pt6XN3IBOXo2ufd7fZrwxqRs9bTsFuZJP3u2OJcL4LCGYWphb
-	 lOP+1u6wTvME8QF4m2UOfu+ZfIw4YTHmncKlEag1+TtfN3yzUYSyWSBabBbUQYNfz4S47
-	 e8bgYfTF/ohNgXSK2aCFZxK2wC75HiMq2DutTFby6xzaBkNw4N6HT/EwyIhHVfoyRyFDE
-	 ExNmSvERCXVi7x9vn/7xLlUIM+9UfSCLrWojnAfCmhqG192EmRfDDC5HOex1TQVHqSQ==
+	t=1796383486;
+	b=24v7fZFiqhz34grape11+JS/xNmKF72GVJrsGgmVWAovZ5yA28qItBnINh+6ZDO8GvY0
+	 omPSTq0yZfeJMXuJT3lNxq17qZw7V4P54umAZve81tYo9lu0WI4ljE2jn7csm9fWfpG6T
+	 lj31GKDt1TPXoC3fDBIF8t9Xt8rDzpdDmWwV7qFsiFQNgQxfFzYHy86CjqfN7W05HL5E3
+	 86ztIoQKk23fTKoAiMXGuM8BRk6NNCddpJIEa1LwMtcOBMJi75FWFvaQDnw8Dx/6xNXq5
+	 dh2MkhfRPLGAjjKHVlHVRS3CnBoJWlalvaq8c1+nN2M11ep3KzIdfq+fmm603Baq0cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383486;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XQSDYKYXmakwmy6xK4JGW8U63oh5qor5iEoqI/Uk80E=;
-	b=Eym4VtFJliOYJF9d1S4755oqyHPZJgafTnLPWya3H1xxaPl4jI2PyjMxqZlDpIrjDXRv
-	 RO2YdHb5AuKGjHTdrIOLwwS1Ofwn7jqzsjuh6Ku84iwFKGQdm1HgJ/uUZ36DhAefGtY+o
-	 YxB562z4kaWNzUmZC3sovdm+D4JEyaJMkOSgeZgo6+UaOx0V+u88yyp/92YMJYTumN7sb
-	 t5XnOWxhuGKs0BfqlzaasPN3Lj1BDbxJVR8F1gzRRtdO2pT9rU3X5zau0tTKw84E8f7QX
-	 FLk/wFS9qVkMay7T8JqtvpCAVWuqTOA1DUvUpXeqV5J30+g6ixMXLiFuxmW00JJiEYg==
+	bh=azVOFzD5v6mldmxvhONgZk7QV83qhp2gbCjEIjOuLNI=;
+	b=CWa6gXO3ocspSWASOdgcx6GtI403aew/7dpJurya4Srqs/fLoiLTw6EdbrP3op4CWGkZ
+	 AV1qU7uqdjlUM+uqalfWT2FNlNFcLyUaOkvQSQw0T8BCdivTHoFUhCtyGWGO0ILO1qFyg
+	 VqT4amx02ptH+JX2Jn1HJ6FQJoCLbXe6yW2lFEuxE47bHd1VBpsuEKaI2XZlQlML0HeKk
+	 XTRAvgTR8JD+87muqDZfjpOX8nn7sxU7DnQK5bjt6+qRHa5nqrk/APL4FarniV9CafEJK
+	 hUehyy8Fwhuic2OV4zL970jgItluJ+1YY9WPRUH3yS0WyDyJbF6TeA4LqlbswVHPbew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0Toh5pU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj+PP1Gi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4F0606A32D;
-	Fri,  4 Dec 2026 11:24:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77234606A32D;
+	Fri,  4 Dec 2026 11:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0Toh5pU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE601F000C2;
-	Fri,  4 Dec 2026 11:24:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj+PP1Gi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AEC1F00897;
+	Fri,  4 Dec 2026 11:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383483;
-	bh=XQSDYKYXmakwmy6xK4JGW8U63oh5qor5iEoqI/Uk80E=;
+	s=korg; t=1796383485;
+	bh=azVOFzD5v6mldmxvhONgZk7QV83qhp2gbCjEIjOuLNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b0Toh5pUx1XZei6XWxH06EMeahpUJPCNpVZR+TuW3WOY/XIqOOdV9UDlkpy6Q19sV
-	 EgQHQ4h5FsLALP/Whl6GgECXz7vHZBK5rlJ4osXZqYVYslwkqnYr3JdHW7LuUWUdZI
-	 LwjpFS4y5Fg7iVeSBmmWr5VVWfex1Cd6TRDoW4MQ=
+	b=vj+PP1GiZ1O9VoCVWsHMrt21thQa1KJXn+mp3SW4UwnL3bCq2l8wEhWgj/9lLtYiH
+	 otfTc5FZV00X2n7wfBm1G5L9nrUxuUNbzBqH/VgkZ5hVua1QGD99qW4Eri8wghUaQw
+	 KqJu61Jm+7jhdf7oVHZS3CtTldvd9jwFgztV7E04=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Jun <zhujun2@cmss.chinamobile.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Anastasia Eskova <anastasia.eskova@ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 243/555] tools: gpio: Return success after monitoring requested events
-Date: Fri,  4 Dec 2026 19:04:46 +0900
-Message-ID: <20261204100618.443249201@linuxfoundation.org>
+Subject: [PATCH 6.12 244/555] s390/cert_store: Allocate keyring with link restriction
+Date: Fri,  4 Dec 2026 19:04:47 +0900
+Message-ID: <20261204100618.478511527@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,43 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Jun <zhujun2@cmss.chinamobile.com>
+From: Anastasia Eskova <anastasia.eskova@ibm.com>
 
-[ Upstream commit 1eaf27d99938dd30ea7855174b65e37a2503a349 ]
+[ Upstream commit 602af7b1c19309330a36ffe787336cb95e040ab1 ]
 
-After reading the requested number of events, monitor_device() returns
-the positive byte count left in ret by read(). main() passes this value
-through as the exit status, so a successful invocation with -c reports
-failure.
+The keyring is linked into the user session keyring on allocation, but
+keyring_restrict() is only called after all certificates were added.
+Until then a possessor of the keyring can link arbitrary keys into it.
+If keyring_restrict() fails, the error is only logged and the keyring
+stays writable.
 
-Clear ret when the event limit is reached, keeping read failures on their
-existing error paths.
+Allocate the keyring with a restriction which rejects all links, create
+the certificate keys with KEY_ALLOC_BYPASS_RESTRICTION and drop the late
+keyring_restrict() call.
 
-Fixes: 97f69747d8b1 ("tools/gpio: add the gpio-event-mon tool")
-Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261120062107.98391-1-zhujun2@cmss.chinamobile.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Anastasia Eskova <anastasia.eskova@ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/gpio/gpio-event-mon.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ arch/s390/kernel/cert_store.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/tools/gpio/gpio-event-mon.c b/tools/gpio/gpio-event-mon.c
-index 5dee2b98ab604..77807be4fc39b 100644
---- a/tools/gpio/gpio-event-mon.c
-+++ b/tools/gpio/gpio-event-mon.c
-@@ -124,8 +124,10 @@ int monitor_device(const char *device_name,
- 		fprintf(stdout, "\n");
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index d91f1d21e3795..35b64bad24c19 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -402,6 +402,7 @@ static void cleanup_cs_keys(void)
  
- 		i++;
--		if (i == loops)
-+		if (i == loops) {
-+			ret = 0;
- 			break;
-+		}
+ static struct key *create_cs_keyring(void)
+ {
++	struct key_restriction *restriction;
+ 	struct key *cs_keyring, *us_keyring;
+ 
+ 	/* Cleanup previous cs_keyring and all associated keys if any. */
+@@ -409,13 +410,21 @@ static struct key *create_cs_keyring(void)
+ 	us_keyring = get_user_session_keyring();
+ 	if (IS_ERR(us_keyring))
+ 		return NULL;
++	restriction = kzalloc_obj(*restriction);
++	if (!restriction) {
++		key_put(us_keyring);
++		return NULL;
++	}
++	/* Reject all links, the kernel bypasses the restriction. */
++	restriction->check = restrict_link_reject;
+ 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
+ 				   GLOBAL_ROOT_GID, current_cred(),
+ 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
+ 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
+-				   NULL, us_keyring);
++				   restriction, us_keyring);
+ 	key_put(us_keyring);
+ 	if (IS_ERR(cs_keyring)) {
++		kfree(restriction);
+ 		pr_dbf_msg("Can't allocate cert_store keyring");
+ 		return NULL;
  	}
+@@ -478,7 +487,7 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
+ 		vce->vce_hdr.vc_length,
+ 		(KEY_POS_ALL & ~KEY_POS_SETATTR)  | KEY_USR_VIEW | KEY_USR_READ,
+-		KEY_ALLOC_NOT_IN_QUOTA);
++		KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_BYPASS_RESTRICTION);
  
- exit_line_close:
+ 	rc = PTR_ERR_OR_ZERO(newkey);
+ 	if (rc) {
+@@ -646,14 +655,6 @@ static int add_certificates_to_keyring(struct vcssb *vcssb, struct key *keyring)
+ 
+ 	pr_info("Added %d of %d keys to cert_store keyring", added, count);
+ 
+-	/*
+-	 * Do not allow to link more keys to certificate store keyring after all
+-	 * the VCEs were processed.
+-	 */
+-	rc = keyring_restrict(make_key_ref(keyring, true), NULL, NULL);
+-	if (rc)
+-		pr_dbf_msg("Failed to set restriction to cert_store keyring (%d)", rc);
+-
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
