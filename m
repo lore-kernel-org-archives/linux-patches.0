@@ -1,53 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379337;
-	b=04EI3S/4gjSPVBBzy2UNumBwuf/zMMA9iUSbnyy7120yi/qPqqYHsO8fCz0VlwHxTy8N
-	 c7ckBOXAmRAvKXjoki8hEB3iWAKlZ2h0eNUSeirWU61R6gawG08HWUlFUjbLRJJuin4kG
-	 y8H84zSzWJ1g52fwP3XcdZvyBDtzhHzQqpfjyuaBT50YVCMHOwWEhqkDLnQEdIpkXQ841
-	 9Q0Dg/xgLwy28EQNvWtvCc+ZAsTPsQeYPcl6cXJ6k2beSkalAkrWkpfGeY6D8nDvtSzOV
-	 Q1LdaB8WJY5QPT8KB3CoeHbcQdyv3BxfCEt4zBUjqsttIQ2YUPL2szcPPVC5sD/uwvQ==
+	t=1796379339;
+	b=sFQ1B+jYVfg9JtKb0p4zyaPnfWIH9KQeVw95yA/5fCkRKhJy1BoqL2VqmS0jHeBLcN7s
+	 DaiZLOzpFCmibC1uY15po01PvSZd3B6VUOtv27rcyRzQbrCHMvpSPTwu0OhLrvXlOkdNr
+	 FVfmcEOFYgLx/5b+L5eUo1Hv7Tb/lgYCqm7vQIA+IIw1G6xuCE10XBzqx19F2iS78joNC
+	 lD6VZA6rKkVZ2wuIgWpIwRoYHEaFbGSrrZzgT2x4LfZW+sYwcof0zcnuMhHGpib9GCzto
+	 r0OCi8boca4Z6QewKxPRQUASpfBMax0uxH9U9dWDFhHtNTdK9yM6iVIcyHdVc62Ru9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6gpQUW5feZN7yG+K9a+WCSUdI5RdBfbP67ohD7OpdrY=;
-	b=SuxVXgR2BjusQnxvV+emgXsakBw6MyuN9+F0Oy/1X0Zyn8HeuNKPDolRzXCgpezofL+s
-	 bI8wHKIoZwGq0Hd+/o+Pj+v5PVZ9Iel+AWsEHTg4gSIJlm826ZY3yG6K3ksfbejwffrB4
-	 Z6XXz4uqupcdrrDvQGiXnaeMtos3LqbDOo6yBixRgSwpNvLyOu/9lVS2I2LcmT/pXHEJ5
-	 tNB98GcT0HRoRodbMetUwNMHObDdvdCxOrlooHwaN0OlATn+3mJgjnemmi68cL2tvg4RL
-	 aLpIGQuf9PNc4NhGmMuUvIBZFR3iV/QS+dZ4WK8+QSu6pdv/z6JN8sWBPw+PJFKXs1A==
+	bh=nvYRsPk+OUjWJJbi7+sK00OLLXO84NWrc/jTk0Y58bE=;
+	b=HxBj1q3C0g4U6yCAJ+LB+CbuCpLkVUhu1Bf9NDAwIxxHDBc/nbNO0PulMCzWTU9r2T9h
+	 UThA9KI+exBT0TsKc8sT/PHYFjMI5YTAHeALVcZNsgV3Q1o688Qnhh7uMoDOq/vbV3C9V
+	 swxxNN9BjU8+7A7m+q3ftnbuEN0Gzvs03FqYvsE+JKwDbRFJZ3mIVjiXRbS/iJbPJbIai
+	 CwbFN7dVvtpl6AVopLlPeUvu38ax88VFfJudDz7UU1XUG71hOV9jGg2Xn2JXsvzCG7iZ/
+	 4bk+fsEQCGnDCMU+mx6y5lPwmFv63r93zJeJCToim7wXCQ2PEzM96QcqLC+wsBdk/Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tYJEaZmQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQHEtOIK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F34E606A32C;
-	Fri,  4 Dec 2026 10:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974F3606A330;
+	Fri,  4 Dec 2026 10:15:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tYJEaZmQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0001F000C2;
-	Fri,  4 Dec 2026 10:15:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQHEtOIK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 179581F000C2;
+	Fri,  4 Dec 2026 10:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379337;
-	bh=6gpQUW5feZN7yG+K9a+WCSUdI5RdBfbP67ohD7OpdrY=;
+	s=korg; t=1796379339;
+	bh=nvYRsPk+OUjWJJbi7+sK00OLLXO84NWrc/jTk0Y58bE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tYJEaZmQpesUgHAYF7IdYbiP0SYCbxm0ND0gZp+t/DYITxvKwGfkLz0N8+MnvAljY
-	 s8R3K0ae0QiE7uOYJpDD9SP5kWt4Y0k8+Mou5fiEH/NGVmthhw+aJ71uqwkDz4ahri
-	 oEqAMjH/tKHHneGCUb7FcSnIqj2QWajPt4MuwicE=
+	b=bQHEtOIKlxEbEfwqKBNCJqnx3UaFDMrWLbS4G8iLQ1kI00CzTJ2Ri4FBki/CUIFtM
+	 zKzmvay479liFuu3e3Yp4V1QHPMWTs2lDgusDydlYA0rgC2PPP2IJTiz7OSEGS8e2H
+	 OWprR8qcnVkheuy44D9QIeGuycrLQcxGLhH21/lw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Zhiguo Jiang <justinjiang@vivo.com>,
+	Frank van der Linden <fvdl@google.com>,
 	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Brendan Jackman <jackmanb@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
 	Zi Yan <ziy@nvidia.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 018/703] mm/mmzone: read each zoneref slot once when filtering by nodemask
-Date: Fri,  4 Dec 2026 18:58:37 +0900
-Message-ID: <20261204100628.040558630@linuxfoundation.org>
+Subject: [PATCH 6.18 019/703] mm/page_alloc: dont increase highatomic reserve after pcp alloc
+Date: Fri,  4 Dec 2026 18:58:38 +0900
+Message-ID: <20261204100628.067168505@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,86 +75,128 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gregory Price (Meta) <gourry@gourry.net>
+From: Frank van der Linden <fvdl@google.com>
 
-[ Upstream commit e55119ab611a0e47595db7e1d2ac1e69f7a73ff0 ]
+[ Upstream commit b480cbb071020bd590a0dc0166635b448e9fc46b ]
 
-__next_zones_zonelist() tests a slot's zone for NULL, then reads the
-slot again to look up the zone's node. Offlining a zone's last block
-rebuilds the zonelists in place, so the second read can return the
-terminator:
+Higher order GFP_ATOMIC allocations can be served through a PCP list with
+ALLOC_HIGHATOMIC set.  Such an allocation can e.g.  happen if a zone is
+between the low and min watermarks, and get_page_from_freelist is retried
+after the alloc_flags are relaxed.
 
-  CPU 0                             CPU 1
-  __next_zones_zonelist(nodemask)
-    zonelist_zone(slot 1) = NORMAL
-                                    offline_pages()
-                                      build_all_zonelists()
-                                        [MOVABLE, NORMAL, NULL]
-                                        -> [NORMAL, NULL]
-    zref_in_nodemask(slot 1)
-      zone_to_nid(NULL)
+The call to reserve_highatomic_pageblock() after such a PCP allocation
+will result in an increase every single time: the page from the
+(unmovable) PCP list will never have migrate type MIGRATE_HIGHATOMIC,
+since MIGRATE_HIGHATOMIC pages do not appear on the unmovable PCP list.
+So a new pageblock is converted to MIGRATE_HIGHATOMIC.
 
-Current GCC and clang merge the two reads, but nothing requires it.
-With mm/mmzone.o built with -fno-inline -fno-ipa-sra, holding a
-nodemask allocation between the reads while the node's last movable
-block goes offline oopses every time:
+Eventually that leads to the maximum of 1% of the zone being used up by
+(often mostly free) MIGRATE_HIGHATOMIC pageblocks, for no good reason.
+Since this space is not available for normal allocations, this wastes
+memory and will push things in to reclaim too soon.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000060
-  RIP: 0010:zone_to_nid+0x0/0x10
-  Call Trace:
-   zref_in_nodemask+0x9/0x20
-   __next_zones_zonelist+0x23/0x70
-   prepare_alloc_pages.constprop.0+0x16c/0x190
-   __alloc_frozen_pages_noprof+0xaf/0x330
+This was observed on a system that ran a test with bursts of memory
+activity, paired with GFP_ATOMIC SLUB activity.  These would lead to a new
+slab being allocated with GFP_ATOMIC, sometimes hitting the
+get_page_from_freelist retry path by being below the low watermark.  While
+the frequency of those allocations was low, it kept adding up over time,
+and the number of MIGRATE_ATOMIC pageblocks kept increasing.
 
-Read the slot once and test that zone. A NULL zone still ends the walk.
-To achieve that, rename zref_in_nodemask() to zone_in_nodemask() and
-pass a zone instead of zoneref pointer.
+If a higher order atomic allocation can be served by the unmovable PCP
+list, there is probably no need yet to extend the reserves.  So, move the
+check and possible extension of the highatomic reserves to the buddy case
+only, and do not refill the PCP list for ALLOC_HIGHATOMIC if it's empty.
+This way, the PCP list is tried for ALLOC_HIGHATOMIC for a fast atomic
+allocation.  But it will immediately fall back to rmqueue_buddy() if it's
+empty.  In rmqueue_buddy(), the MIGRATE_HIGHATOMIC buddy lists are tried
+first (as before), and the reserves are extended only if that fails.
 
-Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+With this change, the test was stable.  Highatomic reserves were built up,
+but to a normal level.  No highatomic failures were seen.
+
+This is similar to the patch proposed in [1] by Zhiguo Jiang, but
+re-arranged a bit.
+
+Link: https://lkml.kernel.org/r/20260320173426.1831267-1-fvdl@google.com
+Link: https://lore.kernel.org/all/20231122013925.1507-1-justinjiang@vivo.com/ [1]
+Fixes: 44042b449872 ("mm/page_alloc: allow high-order pages to be stored on the per-cpu lists")
+Signed-off-by: Zhiguo Jiang <justinjiang@vivo.com>
+Signed-off-by: Frank van der Linden <fvdl@google.com>
 Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Link: https://patch.msgid.link/20261101021340.2251928-8-gourry@gourry.net
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-[ sashal: Adjusted the context line because the helper still has the old one-line signature, and took upstream's const nodemask_t * post-image unchanged. ]
+Cc: Brendan Jackman <jackmanb@google.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Zhiguo Jiang <justinjiang@vivo.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/mmzone.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ mm/page_alloc.c | 30 +++++++++++++++++++++++-------
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/mm/mmzone.c b/mm/mmzone.c
-index 0c8f181d9d500..cabe38127f798 100644
---- a/mm/mmzone.c
-+++ b/mm/mmzone.c
-@@ -43,12 +43,14 @@ struct zone *next_zone(struct zone *zone)
- 	return zone;
- }
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 074178f4d7a07..6b4a1dd7253e8 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -244,6 +244,8 @@ unsigned int pageblock_order __read_mostly;
  
--static inline int zref_in_nodemask(struct zoneref *zref, nodemask_t *nodes)
-+/* A NULL zone terminates the zonelist, so it ends the search. */
-+static inline bool zone_in_nodemask(const struct zone *zone,
-+				    const nodemask_t *nodes)
- {
- #ifdef CONFIG_NUMA
--	return node_isset(zonelist_node_idx(zref), *nodes);
-+	return !zone || node_isset(zone_to_nid(zone), *nodes);
- #else
--	return 1;
-+	return true;
- #endif /* CONFIG_NUMA */
- }
+ static void __free_pages_ok(struct page *page, unsigned int order,
+ 			    fpi_t fpi_flags);
++static void reserve_highatomic_pageblock(struct page *page, int order,
++					 struct zone *zone);
  
-@@ -66,7 +68,7 @@ struct zoneref *__next_zones_zonelist(struct zoneref *z,
- 			z++;
- 	else
- 		while (zonelist_zone_idx(z) > highest_zoneidx ||
--				(zonelist_zone(z) && !zref_in_nodemask(z, nodes)))
-+		       !zone_in_nodemask(zonelist_zone(z), nodes))
- 			z++;
+ /*
+  * results with 256, 32 in the lowmem_reserve sysctl:
+@@ -3256,6 +3258,13 @@ struct page *rmqueue_buddy(struct zone *preferred_zone, struct zone *zone,
+ 		spin_unlock_irqrestore(&zone->lock, flags);
+ 	} while (check_new_pages(page, order));
  
- 	return z;
++	/*
++	 * If this is a high-order atomic allocation then check
++	 * if the pageblock should be reserved for the future
++	 */
++	if (unlikely(alloc_flags & ALLOC_HIGHATOMIC))
++		reserve_highatomic_pageblock(page, order, zone);
++
+ 	__count_zid_vm_events(PGALLOC, page_zonenum(page), 1 << order);
+ 	zone_statistics(preferred_zone, zone, 1);
+ 
+@@ -3327,6 +3336,20 @@ struct page *__rmqueue_pcplist(struct zone *zone, unsigned int order,
+ 			int batch = nr_pcp_alloc(pcp, zone, order);
+ 			int alloced;
+ 
++			/*
++			 * Don't refill the list for a higher order atomic
++			 * allocation under memory pressure, as this would
++			 * not build up any HIGHATOMIC reserves, which
++			 * might be needed soon.
++			 *
++			 * Instead, direct it towards the reserves by
++			 * returning NULL, which will make the caller fall
++			 * back to rmqueue_buddy. This will try to use the
++			 * reserves first and grow them if needed.
++			 */
++			if (alloc_flags & ALLOC_HIGHATOMIC)
++				return NULL;
++
+ 			alloced = rmqueue_bulk(zone, order,
+ 					batch, list,
+ 					migratetype, alloc_flags);
+@@ -3955,13 +3978,6 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 		if (page) {
+ 			prep_new_page(page, order, gfp_mask, alloc_flags);
+ 
+-			/*
+-			 * If this is a high-order atomic allocation then check
+-			 * if the pageblock should be reserved for the future
+-			 */
+-			if (unlikely(alloc_flags & ALLOC_HIGHATOMIC))
+-				reserve_highatomic_pageblock(page, order, zone);
+-
+ 			return page;
+ 		} else {
+ 			if (cond_accept_memory(zone, order, alloc_flags))
 -- 
 2.53.0
 
