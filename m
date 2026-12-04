@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388552;
-	b=cjG3mn22xJBOZTX0Kv/BEKdSaC00bcgKFKUWIWlRGxYLXmozcwQYmXSjh7YSTUQPH5Ij
-	 wnEGzK7zaJ3a8RxCdNytBUeJdWpEO5Ogp6hkzsm2R9NQB4uN60urxAjAPBqVwdgoBFraG
-	 R7YHB5w7i7GB/+NCmKAStXLhT+XwebFjn6f1CunQcPIwBCU+OtZJdxctEax4D06CvYrSV
-	 L4jyNNonO8TIKd+yHA1gwHglChAhJdmiXEUmG0pchGt7r30xrCP57TJpxz37fWO/129lo
-	 iL1upWNHSfVV4oYhTOyKe6bQCHISpS1I8qee4e+XV+QEu+iHXrwet7msSjCxVnyhqyQ==
+	t=1796388554;
+	b=xNIxCZmkZj1TLVwqAlyufMkh1/lxgAftnu9qqAz+TycsV9iQqofg+zhGi3jOw4GSSPgE
+	 5uZGGfn0yHqxpBLbgxHvD7FCr6QSYcNe9bE3mvWUliJTDxVOnVqTVLO/VC+4igA/UWHK9
+	 vyAJecJemcaE32gzYGty7ySCYQW7DJQOWWCTtOsC8Al0tSVnmX5K4ojYkP1aTAIHI07kc
+	 PAGYuRoXKIFQaHh9Vgunw8ne+22RrcoTjhZ/6qBm4uOgyFHzv6a+Fhoe/Bk4z71nfjzJm
+	 Lg6wWhiWwNqA4oZ5/s3hepjuKVDkcjyJK1Jq4XW5b43YjhNItMWjyukG5uEifoF66fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VY+Mp6ity7mVDMR83sGdz9rDQi0KUhMVhBAy73QACzk=;
-	b=Fku+1Ry9yIW71qU9tt3zju6d58npQwSDnLkVclElfsLQu+k0e2JLBFGfWfQJdD/D5QMv
-	 KpxHKuRNdCnSiStmS0A/X0rlbb8qdbwLLQqkVCOh1gKuiTnTB0srLD0A0FP/t3RzZ+WsH
-	 0NHFwV0ggEnhOqNJmL/d49hxNChQWfrDfJWLyctrnqKOZb7hKBItBvij+TlNciZNsBvGb
-	 Ey5aQX7R/WEeoRgaJEGzLXidDU/0n75dMVEYaDsh104/XSTOtOgr7o53fF4WVTukfNeQN
-	 sCmjJDW6td5cymrDNCWhtfiK9Me9rNMnvQqgXK+EZ2Xa83Q+xvtPATUep8vOaJ7e2tg==
+	bh=mla681N7aiQumZ3j7eKIqOs3tbyXVIbJRDFpZFskn20=;
+	b=wTjl7kl2TRIF+/19kzb8em0OTbt22L/RytqfCvYayA7XAICdbWS+NUdDWCDeQ6EoXgA9
+	 lZdpi3YdU5Y0PaviH7vyyTWNTJxkljI03kddk+U6jCB/slLc0hbKq+59ndVQhXsG08y2k
+	 0yXK8nMQp7ttCo+YKeFs/v4UUfCxZ3y9wSZMg3hU+zh/fWEycC5WZ4QYAd9gibwhb+puR
+	 KV4xACv4VE7j3Nev9cbmhc9fWVW2YUtgxkxIJ4rKYdle0qqRKslPKL/p9V6y/VWgHSNuQ
+	 X8I0K6ir94mva4mgYADoSVCjzuzcXupEiPR/krG3Y/0bKmo1q/AEfQytC8lZzPwJS+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yzXCzgGz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GObtXpli;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 313B7606A322;
-	Fri,  4 Dec 2026 12:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6219E606A32D;
+	Fri,  4 Dec 2026 12:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yzXCzgGz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F391F000C2;
-	Fri,  4 Dec 2026 12:49:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GObtXpli
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D43301F000C2;
+	Fri,  4 Dec 2026 12:49:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388552;
-	bh=VY+Mp6ity7mVDMR83sGdz9rDQi0KUhMVhBAy73QACzk=;
+	s=korg; t=1796388554;
+	bh=mla681N7aiQumZ3j7eKIqOs3tbyXVIbJRDFpZFskn20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yzXCzgGzxTPUKFfHReeWAE5AK00wrQikucP0QtS8AD3ClcE67Xj3isiYk4DgQzkD5
-	 x5mqNFCTVIijD2MKbeLCWIUeacty2euPxdj7iJIaUlVpD1zixMtQ8Lqgx7266C0J5u
-	 PRX7AVZ0o1ln9ZPJdRMUFxPm04bmRBv0FwxrA3KE=
+	b=GObtXpliBjoGVV76wm/ITWxXhtVJDDG5AaENPq/a5bs3IfRC6OhKnW7wkjGVRUqKB
+	 2y/ldFs0xmA8DhTm+K6TRDMxNr+kHaJLuAsRH7evM5DDoBG6waog5AhquGW+oiI1xz
+	 PMgO1U2KBR212EbJZe7sH58OhIGzUDaUuny3rhMU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
 	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0661/1059] mm/hugetlb: retry the pool walk when the zonelist is rebuilt
-Date: Fri,  4 Dec 2026 19:03:12 +0900
-Message-ID: <20261204100701.162983763@linuxfoundation.org>
+Subject: [PATCH 6.1 0662/1059] mm/page_alloc: retry alloc_contig_pages() when the zonelist is rebuilt
+Date: Fri,  4 Dec 2026 19:03:13 +0900
+Message-ID: <20261204100701.185797669@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,160 +71,87 @@ Content-Transfer-Encoding: 8bit
 
 From: Gregory Price (Meta) <gourry@gourry.net>
 
-[ Upstream commit 9f6674f842bbceda8326cf4e494af5ad3a5a05e6 ]
+[ Upstream commit da0d7a895e9021dc2cffa90fb6fafd8b9379e544 ]
 
 Onlining the first block of a zone rebuilds every zonelist in place,
-shifting the slots after the new zone.  dequeue_hugetlb_folio_nodemask()
-approves a slot by its node, then loads the zone from it, so a hugetlb
-fault bound to one node can take a pool page from another:
+shifting the slots after the new zone.
+alloc_contig_frozen_pages_noprof() approves a slot by the caller's gfp
+and nodemask, then loads the zone from it:
 
   CPU 0                             CPU 1
-  dequeue_hugetlb_folio_nodemask(nodemask {2})
-    slot 3 (NORMAL2) approved
+  alloc_contig_frozen_pages_noprof(GFP_HIGHUSER | __GFP_THISNODE)
+    slot 0 (NORMAL1) approved
                                     online_pages()
                                       build_all_zonelists()
-                                        [.., NORMAL1, NORMAL2]
-                                        -> [.., MOVABLE1, NORMAL1, ...]
-    zone = zonelist_zone(slot 3)    /* NORMAL1 */
-    dequeue_hugetlb_folio_node_exact(h, 1)
+                                        [NORMAL1]
+                                        -> [MOVABLE1, NORMAL1]
+    zone = zonelist_zone(slot 0)    /* MOVABLE1 */
+    alloc_contig_frozen_range(MOVABLE1 pfns)
 
-Check zonelist_update_seq before using each zone, and on the way out
-with nothing found, and restart the walk if it changed.  Checking before
-the dequeue leaves nothing to put back.  Reset the last-tried node on
-restart, so it is not skipped.
+A gigantic hugetlb page can then land in ZONE_MOVABLE, and a nodemask
+caller can get a range from another node.  Gigantic pages are kept out
+of ZONE_MOVABLE since commit 79b63f12abcb ("mm, hugetlb: do not allocate
+non-migrateable gigantic pages from movable zones").
 
-With kprobes holding the walk across the online, a fault bound to node 2
-took a node 1 page in 3 of 3 runs, and a node 2 page in 3 of 3 with this
-change.
+Check zonelist_update_seq before using each zone, and restart the walk
+if it changed, as the hugetlb pool walk does.  Check again before
+escalating to the pass that may migrate hugetlb pages, so a pass a
+rebuild cut short is redone rather than escalated.
 
-Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
+With kprobes holding the walk across the online, the base kernel put the
+1G page in ZONE_MOVABLE in 3 of 3 runs, and this change put it in
+ZONE_NORMAL in 3 of 3.  Direct GFP_KERNEL calls with nodemask {1} and
+{2} got a ZONE_MOVABLE range and a node 1 range on base, 3 of 3 each,
+and neither with this change.
+
+Fixes: 5e27a2df03b8 ("mm/page_alloc: add alloc_contig_pages()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Link: https://patch.msgid.link/20261101021340.2251928-10-gourry@gourry.net
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Link: https://patch.msgid.link/20261101021340.2251928-11-gourry@gourry.net
+Acked-by: Zi Yan <ziy@nvidia.com>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-[ sashal: Adapted to the older tree: folio-based dequeue code became struct page, and the zonelist seqlock helpers moved into mm/internal.h (not page_alloc.h). ]
+[ sashal: Backported to the older alloc_contig_pages() function, since the frozen-pages variant doesn't exist here, and the retry label and check were placed at the end of the function with no hugetlb escalation path. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/hugetlb.c    | 13 ++++++++++---
- mm/internal.h   | 19 +++++++++++++++++++
- mm/page_alloc.c | 18 +-----------------
- 3 files changed, 30 insertions(+), 20 deletions(-)
+ mm/page_alloc.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index a0372189a23d4..fdd23db12875e 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1361,19 +1361,25 @@ static struct page *dequeue_huge_page_node_exact(struct hstate *h, int nid)
- static struct page *dequeue_huge_page_nodemask(struct hstate *h, gfp_t gfp_mask, int nid,
- 		nodemask_t *nmask)
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2bd1641d8403a..44a22f7f213da 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -9509,13 +9509,20 @@ struct page *alloc_contig_pages(unsigned long nr_pages, gfp_t gfp_mask,
+ 				int nid, nodemask_t *nodemask)
  {
--	unsigned int cpuset_mems_cookie;
-+	unsigned int cpuset_mems_cookie, zonelist_cookie;
+ 	unsigned long ret, pfn, flags;
++	unsigned int zonelist_cookie;
  	struct zonelist *zonelist;
  	struct zone *zone;
  	struct zoneref *z;
--	int node = NUMA_NO_NODE;
-+	int node;
  
++retry:
  	zonelist = node_zonelist(nid, gfp_mask);
- 
- retry_cpuset:
-+	node = NUMA_NO_NODE;
- 	cpuset_mems_cookie = read_mems_allowed_begin();
 +	zonelist_cookie = zonelist_iter_begin();
- 	for_each_zone_zonelist_nodemask(zone, z, zonelist, gfp_zone(gfp_mask), nmask) {
- 		struct page *page;
- 
-+		/* A rebuild may have shifted a node outside @nmask into this slot. */
+ 	for_each_zone_zonelist_nodemask(zone, z, zonelist,
+ 					gfp_zone(gfp_mask), nodemask) {
++		/* A rebuild may have shifted an ineligible zone into this slot. */
 +		if (unlikely(check_retry_zonelist(zonelist_cookie)))
-+			goto retry_cpuset;
++			goto retry;
 +
- 		if (!cpuset_zone_allowed(zone, gfp_mask))
- 			continue;
- 		/*
-@@ -1388,7 +1394,8 @@ static struct page *dequeue_huge_page_nodemask(struct hstate *h, gfp_t gfp_mask,
- 		if (page)
- 			return page;
+ 		spin_lock_irqsave(&zone->lock, flags);
+ 
+ 		pfn = ALIGN(zone->zone_start_pfn, nr_pages);
+@@ -9539,6 +9546,9 @@ struct page *alloc_contig_pages(unsigned long nr_pages, gfp_t gfp_mask,
+ 		}
+ 		spin_unlock_irqrestore(&zone->lock, flags);
  	}
--	if (unlikely(read_mems_allowed_retry(cpuset_mems_cookie)))
-+	if (unlikely(read_mems_allowed_retry(cpuset_mems_cookie) ||
-+		     check_retry_zonelist(zonelist_cookie)))
- 		goto retry_cpuset;
- 
++	/* Redo a pass that a rebuild cut short. */
++	if (unlikely(check_retry_zonelist(zonelist_cookie)))
++		goto retry;
  	return NULL;
-diff --git a/mm/internal.h b/mm/internal.h
-index a94aae7f6c8df..5ac9e0cc8774b 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -11,6 +11,7 @@
- #include <linux/mm.h>
- #include <linux/pagemap.h>
- #include <linux/rmap.h>
-+#include <linux/seqlock.h>
- #include <linux/tracepoint-defs.h>
- 
- struct folio_batch;
-@@ -404,6 +405,24 @@ extern void zone_pcp_reset(struct zone *zone);
- extern void zone_pcp_disable(struct zone *zone);
- extern void zone_pcp_enable(struct zone *zone);
- 
-+extern seqlock_t zonelist_update_seq;
-+
-+static inline unsigned int zonelist_iter_begin(void)
-+{
-+	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
-+		return read_seqbegin(&zonelist_update_seq);
-+
-+	return 0;
-+}
-+
-+static inline unsigned int check_retry_zonelist(unsigned int seq)
-+{
-+	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
-+		return read_seqretry(&zonelist_update_seq, seq);
-+
-+	return 0;
-+}
-+
- extern void *memmap_alloc(phys_addr_t size, phys_addr_t align,
- 			  phys_addr_t min_addr,
- 			  int nid, bool exact_nid);
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index eefe71662d0e0..2bd1641d8403a 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -4808,15 +4808,7 @@ EXPORT_SYMBOL_GPL(fs_reclaim_release);
-  * retries the allocation if zonelist changes. Writer side is protected by the
-  * embedded spin_lock.
-  */
--static DEFINE_SEQLOCK(zonelist_update_seq);
--
--static unsigned int zonelist_iter_begin(void)
--{
--	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
--		return read_seqbegin(&zonelist_update_seq);
--
--	return 0;
--}
-+DEFINE_SEQLOCK(zonelist_update_seq);
- 
- /*
-  * Never wait for the writer, which an ALLOC_NOLOCK caller in NMI may have
-@@ -4831,14 +4823,6 @@ static unsigned int zonelist_iter_sample(void)
- 	return 0;
  }
- 
--static unsigned int check_retry_zonelist(unsigned int seq)
--{
--	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
--		return read_seqretry(&zonelist_update_seq, seq);
--
--	return 0;
--}
--
- /* Perform direct synchronous page reclaim */
- static unsigned long
- __perform_reclaim(gfp_t gfp_mask, unsigned int order,
+ #endif /* CONFIG_CONTIG_ALLOC */
 -- 
 2.53.0
 
