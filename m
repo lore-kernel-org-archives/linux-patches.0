@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379063;
-	b=K6qiMF0L8mhQQ5U7UIoEi/YvomZl2rZP5UYls7Xgp/VKuQPpkYEdICeAF0lK63G5+Qe5
-	 gk7w5sDo/kloNpoNaRCWDleVH1Sx9W+7JsyklIr9oG2XrnOaRIe/w37FN8Foi8ZO+omIu
-	 aqsGX832DFFkiLm6ucuMB2oH7ZonhUUVObrG1yWv36Kzj6dwwQ+cO3S+UaPQE3MxtGzst
-	 LZvlN4+SZ2YdZ28UQ/HRkFXCmHnXejRQjFWnbBPdK/JT5PJFGy5Pj4zfrv6B9fLrvzP7T
-	 X3YWr973+3sIMmrTQQHo4xeRJ6z7gz2csIRTbxdTDOTS8mQwZk22Zg1s7e/RP/mqemg==
+	t=1796379066;
+	b=xGDzlAmOmTCraFPARfhzGmb1YWcHelZ3Rr0IkA+C8iVAxv4AL/owlB+kbiiImOy7LMl5
+	 JOsSzVICGxKMSeB/IathXJADXtlKHtSTEJj6JHL18x1cnxmQVG//YfpHj/1++pQhH7UQr
+	 zNPoLh2n7fw+o/2UZ4DZs9Dz9Kd755xyV0hDa3+EJDMkeEhbG3Gs1JyJD+jCpVk9Xwj9A
+	 PfapEXiFyxpYZJELOxmCQRc4nmEApBTRLsTP1cOslvlh4r5bhh4sXe6i/DFwQc6owlHNx
+	 Wl5kUN6itMAVz1mwi6Gz7anGiWbNgZxcy6efU2AMyXqsxK/VIps9vmIoob89S5dLASA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379066;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WjaufIlNS9YqZ1V5tUejPnnVvSngdmTM4gBMXHQ07zM=;
-	b=UTwTZ22FJB/qkMGftlcFlNNBHiAj5Xg1j2I8LPXBTi87z14eYRFex3QhFiT4L5GUovZy
-	 sxwe7XBaTVtGT/+oM42UpEBi9JwqUP/1h32gPCqultciMa9x6nd8KspVquV0fjXWkSNqa
-	 55hIO06gJ280BKd/7UfdJuwM6pZipiOo+GFT8ImERkRuKBzp1MyDEVIDPzcL/KzUroj8l
-	 B5BsygXBaEuVPAzF/WpdjeVrldEdTjxg3CAoRZdw/OINZjr3/q7ZMRvZYiqYCOs/aq8uO
-	 JQO7ZCGOvwjRt9meWNgTMef6Fskg+zZ4p+xlzzqIeU4hSZYx+cyl4EQ1fVKP3tAsx+A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Nug8mOplrWQKSnGUngsUViZueu19gRWFs/8zDJITMIQ=;
+	b=1uJGJ6iDtEQMAOjWPULKq6Ei9v2Bzg2TZg3XEsrweWtWo7dOOEi+IQ2Yygcdm3J1v4XH
+	 lvXMspltimvA0VSLir5kmpqLYEXdzcRYZ7y6w1H3k+3iIhp8Vl7r/op/5Sq5b14YTrCrC
+	 3yr3r8iRMC7FYy66eLoPqbY8C6Le7nOCt4f5JAOnuTVp0kI4N2Wb9ZOrHGkZAQ7QH51TG
+	 ZXVYBbl0Oiq/C6fhZ532zqPsldEto2p3fIT7pmQ3gkI2U2A020WQ8dKWO+xXXnXIBnDIP
+	 7Scw77RNurzzSTpifLx9wIIx+bnPrL7wLwlIC6tIkzkdyzl2udLra78ac+b4xluzTEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HqmJHPvG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d0hUAjMW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A521606A32C;
-	Fri,  4 Dec 2026 10:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C28606A322;
+	Fri,  4 Dec 2026 10:11:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HqmJHPvG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013161F000C2;
-	Fri,  4 Dec 2026 10:11:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d0hUAjMW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3477F1F00936;
+	Fri,  4 Dec 2026 10:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379063;
-	bh=WjaufIlNS9YqZ1V5tUejPnnVvSngdmTM4gBMXHQ07zM=;
+	s=korg; t=1796379065;
+	bh=Nug8mOplrWQKSnGUngsUViZueu19gRWFs/8zDJITMIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HqmJHPvGGjY4ITygO3OiJ6jPcOQJmMgWvv34qTlJWMS61L5EM1Ylam9oszZHML6KD
-	 mIB48y8ZFgbLQ6p+Fviq1D32MUFNXHrXDnIXczZAVqRNmvHIc9/P35Jd1JO2NYS4tl
-	 Wx5fxgTy7JbQak5UXmHztiGbgz+etGhac3kPexwk=
+	b=d0hUAjMWuGKkBYGr3kV1iaYxKRl+Fy3/IiL7Y4MCJ41BuNliKRtlRhd+Oxfj9LqTk
+	 b/gMPB9l4rovh9NZsBLhLFCWu9ECJbaBGCa0MeqjqXhWrsnjYoWyZ56M7sS4xYRQL8
+	 ZHLdaI+HmOmrRVLMbEnpkLydKqaBnrydJhQ1+1M8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Kayra Cizmeci <kayracizmeci@gmail.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Josh Don <joshdon@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 001/703] drm/gem-dma: Support dedicated DMA device for allocation and mapping
-Date: Fri,  4 Dec 2026 18:58:20 +0900
-Message-ID: <20261204100627.570099820@linuxfoundation.org>
+Subject: [PATCH 7.3 002/742] sched/fair: Make cfs_rq::idle the sum of ancestor tg::idle
+Date: Fri,  4 Dec 2026 18:57:46 +0900
+Message-ID: <20261204100635.103004529@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
-References: <20261204100627.522266145@linuxfoundation.org>
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100635.034361255@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -64,109 +64,191 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Chen-Yu Tsai <wenst@chromium.org>
+From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit a9da24732aaa80d631bffc8a1390836d4b896690 ]
+[ Upstream commit 75545668ae0fd80c08fe8fd0c6799b2ba9284557 ]
 
-Support for a dedicated DMA device for prime imports was added in commit
-143ec8d3f939 ("drm/prime: Support dedicated DMA device for dma-buf imports").
-This allowed the DRM driver to provide a dedicated DMA device when its
-own underlying device was not capable of DMA, for example when it is a
-USB device (the original target) or a virtual device. The latter case is
-common on embedded SoCs, on which the display pipeline is composed of
-various fixed function blocks, and the DRM device is simply a made-up
-device, an address space managing the routing between the blocks, or
-whichever block the implementor thought made sense at the time. The
-point is that the chosen device is often not the actual device doing
-the DMA. Various drivers have used workarounds or reimplemented the
-GEM DMA helpers to get the DMA addresses and IOMMUs to work correctly.
+Rather than keeping cfs_rq::idle as a copy of tg::idle, make it the sum of
+all ancestor tg::idle. This makes it trivial to tell if the current cgroup
+is marked idle somewhere along its ancestral path.
 
-Add support for the dedicated DMA device to the GEM DMA helpers.
+This makes se_is_idle() behave differently. Notably is will now be true when
+there is a idle cgroup anywhere in the ancestor path. This addresses an issue
+where preemption of cgroup::idle was overlooked when flattening the runqueue.
 
-No existing driver currently uses the GEM DMA helpers and calls
-drm_dev_set_dma_dev() to set a dedicated DMA device, so no existing
-users should be affected.
-
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Link: https://patch.msgid.link/20260311094929.3393338-3-wenst@chromium.org
-Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+Fixes: 85570f10a4c6 ("sched/eevdf: Move to a single runqueue")
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
+Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+Reviewed-by: Josh Don <joshdon@google.com>
+Link: https://patch.msgid.link/20261107113639.GK2668200@noisy.programming.kicks-ass.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/drm_gem_dma_helper.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ kernel/sched/debug.c |  1 +
+ kernel/sched/fair.c  | 88 +++++++++++++++++++++++++++-----------------
+ kernel/sched/sched.h |  2 +-
+ 3 files changed, 56 insertions(+), 35 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_gem_dma_helper.c b/drivers/gpu/drm/drm_gem_dma_helper.c
-index 4f0320df858f8..55246a59e8bb8 100644
---- a/drivers/gpu/drm/drm_gem_dma_helper.c
-+++ b/drivers/gpu/drm/drm_gem_dma_helper.c
-@@ -144,12 +144,13 @@ struct drm_gem_dma_object *drm_gem_dma_create(struct drm_device *drm,
- 		return dma_obj;
+diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
+index 72236db67983b..9206e081bec2c 100644
+--- a/kernel/sched/debug.c
++++ b/kernel/sched/debug.c
+@@ -1118,6 +1118,7 @@ void print_cfs_rq(struct seq_file *m, int cpu, struct cfs_rq *cfs_rq)
+ 			atomic_long_read(&cfs_rq->tg->load_avg));
+ 	SEQ_printf(m, "  .%-30s: %lu\n", "h_load",
+ 			cfs_rq->h_load);
++	SEQ_printf(m, "  .%-30s: %d\n", "idle", cfs_rq->idle);
+ #endif /* CONFIG_FAIR_GROUP_SCHED */
+ #ifdef CONFIG_CFS_BANDWIDTH
+ 	SEQ_printf(m, "  .%-30s: %d\n", "throttled",
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index bb32341728d0f..2c9dd314771e8 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -445,8 +445,10 @@ static int cfs_rq_is_idle(struct cfs_rq *cfs_rq)
  
- 	if (dma_obj->map_noncoherent) {
--		dma_obj->vaddr = dma_alloc_noncoherent(drm->dev, size,
-+		dma_obj->vaddr = dma_alloc_noncoherent(drm_dev_dma_dev(drm),
-+						       size,
- 						       &dma_obj->dma_addr,
- 						       DMA_TO_DEVICE,
- 						       GFP_KERNEL | __GFP_NOWARN);
- 	} else {
--		dma_obj->vaddr = dma_alloc_wc(drm->dev, size,
-+		dma_obj->vaddr = dma_alloc_wc(drm_dev_dma_dev(drm), size,
- 					      &dma_obj->dma_addr,
- 					      GFP_KERNEL | __GFP_NOWARN);
+ static int se_is_idle(struct sched_entity *se)
+ {
+-	if (entity_is_task(se))
+-		return task_has_idle_policy(task_of(se));
++	if (entity_is_task(se)) {
++		return task_has_idle_policy(task_of(se)) ||
++			cfs_rq_is_idle(cfs_rq_of(se));
++	}
+ 	return cfs_rq_is_idle(group_cfs_rq(se));
+ }
+ 
+@@ -15688,19 +15690,20 @@ int alloc_fair_sched_group(struct task_group *tg, struct task_group *parent)
+ 
+ void online_fair_sched_group(struct task_group *tg)
+ {
+-	struct sched_entity *se;
+-	struct rq_flags rf;
+-	struct rq *rq;
+ 	int i;
+ 
+ 	for_each_possible_cpu(i) {
+-		rq = cpu_rq(i);
+-		se = tg_se(tg, i);
+-		rq_lock_irq(rq, &rf);
++		struct cfs_rq *cfs_rq = tg_cfs_rq(tg, i);
++		struct sched_entity *se = tg_se(tg, i);
++		struct rq *rq = cpu_rq(i);
++
++		guard(rq_lock_irq)(rq);
++
+ 		update_rq_clock(rq);
+ 		attach_entity_cfs_rq(se);
+ 		sync_throttle(tg, i);
+-		rq_unlock_irq(rq, &rf);
++
++		cfs_rq->idle = tg_cfs_rq(tg->parent, i)->idle;
  	}
-@@ -234,12 +235,14 @@ void drm_gem_dma_free(struct drm_gem_dma_object *dma_obj)
- 		drm_prime_gem_destroy(gem_obj, dma_obj->sgt);
- 	} else if (dma_obj->vaddr) {
- 		if (dma_obj->map_noncoherent)
--			dma_free_noncoherent(gem_obj->dev->dev, dma_obj->base.size,
-+			dma_free_noncoherent(drm_dev_dma_dev(gem_obj->dev),
-+					     dma_obj->base.size,
- 					     dma_obj->vaddr, dma_obj->dma_addr,
- 					     DMA_TO_DEVICE);
- 		else
--			dma_free_wc(gem_obj->dev->dev, dma_obj->base.size,
--				    dma_obj->vaddr, dma_obj->dma_addr);
-+			dma_free_wc(drm_dev_dma_dev(gem_obj->dev),
-+				    dma_obj->base.size, dma_obj->vaddr,
-+				    dma_obj->dma_addr);
+ }
+ 
+@@ -15809,6 +15812,43 @@ int sched_group_set_shares(struct task_group *tg, unsigned long shares)
+ 	return ret;
+ }
+ 
++struct tg_set_idle_struct {
++	long idle;
++	int cpu;
++};
++
++static int tg_set_idle_up(struct task_group *tg, void *data)
++{
++	struct tg_set_idle_struct *tsi = data;
++	struct cfs_rq *grp_cfs_rq = tg_cfs_rq(tg, tsi->cpu);
++	struct sched_entity *se = tg_se(tg, tsi->cpu);
++	int old_idle = grp_cfs_rq->idle;
++	int task_delta;
++
++	grp_cfs_rq->idle += tsi->idle;
++
++	if (!!old_idle == !!grp_cfs_rq->idle)
++		return 0;
++
++	task_delta = grp_cfs_rq->h_nr_queued - grp_cfs_rq->h_nr_idle;
++	if (!task_delta)
++		return 0;
++
++	task_delta *= tsi->idle;
++	for_each_sched_entity(se) {
++		struct cfs_rq *cfs_rq = cfs_rq_of(se);
++
++		if (!se->on_rq)
++			break;
++
++		cfs_rq->h_nr_idle += task_delta;
++
++		if (cfs_rq_is_idle(cfs_rq))
++			break;
++	}
++	return 0;
++}
++
+ int sched_group_set_idle(struct task_group *tg, long idle)
+ {
+ 	int i;
+@@ -15827,34 +15867,14 @@ int sched_group_set_idle(struct task_group *tg, long idle)
+ 
+ 	for_each_possible_cpu(i) {
+ 		struct rq *rq = cpu_rq(i);
+-		struct sched_entity *se = tg_se(tg, i);
+-		struct cfs_rq *grp_cfs_rq = tg_cfs_rq(tg, i);
+-		bool was_idle = cfs_rq_is_idle(grp_cfs_rq);
+-		long idle_task_delta;
+ 
+ 		guard(rq_lock_irqsave)(rq);
+ 
+-		grp_cfs_rq->idle = idle;
+-		if (WARN_ON_ONCE(was_idle == cfs_rq_is_idle(grp_cfs_rq)))
+-			continue;
+-
+-		idle_task_delta = grp_cfs_rq->h_nr_queued -
+-				  grp_cfs_rq->h_nr_idle;
+-		if (!cfs_rq_is_idle(grp_cfs_rq))
+-			idle_task_delta *= -1;
+-
+-		for_each_sched_entity(se) {
+-			struct cfs_rq *cfs_rq = cfs_rq_of(se);
+-
+-			if (!se->on_rq)
+-				break;
+-
+-			cfs_rq->h_nr_idle += idle_task_delta;
+-
+-			/* Already accounted at parent level and above. */
+-			if (cfs_rq_is_idle(cfs_rq))
+-				break;
+-		}
++		struct tg_set_idle_struct tsi = {
++			.idle = idle ? 1 : -1,
++			.cpu = i,
++		};
++		walk_tg_tree_from(tg, tg_nop, tg_set_idle_up, &tsi);
  	}
  
- 	drm_gem_object_release(gem_obj);
-@@ -428,7 +431,7 @@ struct sg_table *drm_gem_dma_get_sg_table(struct drm_gem_dma_object *dma_obj)
- 	if (!sgt)
- 		return ERR_PTR(-ENOMEM);
+ 	/* Idle groups have minimum weight. */
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index b345f62263b3e..61b913032c640 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -751,7 +751,7 @@ struct cfs_rq {
+ 	struct list_head	leaf_cfs_rq_list;
+ 	struct task_group	*tg;	/* Group that "owns" this runqueue */
  
--	ret = dma_get_sgtable(obj->dev->dev, sgt, dma_obj->vaddr,
-+	ret = dma_get_sgtable(drm_dev_dma_dev(obj->dev), sgt, dma_obj->vaddr,
- 			      dma_obj->dma_addr, obj->size);
- 	if (ret < 0)
- 		goto out;
-@@ -535,12 +538,12 @@ int drm_gem_dma_mmap(struct drm_gem_dma_object *dma_obj, struct vm_area_struct *
- 	if (dma_obj->map_noncoherent) {
- 		vma->vm_page_prot = vm_get_page_prot(vma->vm_flags);
+-	/* Locally cached copy of our task_group's idle value */
++	/* Sum of all ancestor tg->idle. */
+ 	int			idle;
  
--		ret = dma_mmap_pages(dma_obj->base.dev->dev,
-+		ret = dma_mmap_pages(drm_dev_dma_dev(dma_obj->base.dev),
- 				     vma, vma->vm_end - vma->vm_start,
- 				     virt_to_page(dma_obj->vaddr));
- 	} else {
--		ret = dma_mmap_wc(dma_obj->base.dev->dev, vma, dma_obj->vaddr,
--				  dma_obj->dma_addr,
-+		ret = dma_mmap_wc(drm_dev_dma_dev(dma_obj->base.dev), vma,
-+				  dma_obj->vaddr, dma_obj->dma_addr,
- 				  vma->vm_end - vma->vm_start);
- 	}
- 	if (ret)
+ # ifdef CONFIG_CFS_BANDWIDTH
 -- 
 2.53.0
 
