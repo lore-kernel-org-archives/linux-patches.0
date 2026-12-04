@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385266;
-	b=PjC1fwqUWxnjoG3ElrbUlcw05xLXwR3MqvwbPXpIyzpcZaekFFpUs9MnNmgZvAwRgYb/
-	 IQYlI/k14Nv5ygRwluNkXwlBZs3ci1FWNzYeIz8Adky8fNts9l8FsPZbrmWu17HbC7fCK
-	 s2knfWcmOgXy8BSaiViUb/3D7O511OVldIvKKN+qFKZVXGl4XhxCT9VPGYV5Ggp0+CtkK
-	 01pdfElxtgfslAXWVzvRbFOpGknD9rFHDO9DQo++UJzMV+cR05CO3fvYv2fi+Q9CaVrGq
-	 N7etn5jj0n3fpJrCzHxT27ox6kNd9bVqu9KYdhXA1Fhc0HI1K7VzfPvkuHZ6CLsPfRQ==
+	t=1796385268;
+	b=wIh+eDTSEQy8QRO23tqOnFuUV+uNSNPY+lkLQWfRZgy2sbjURyw8PJoT5cSX7f/CllFY
+	 f9hmCrvyTMt2+4EbxT1oNN4V4iBXI9qtkK/KjZgXKKIDwxzV6KLDuWT7bGo+jsSkoT49v
+	 tk7lusdYiju4IqwsHTri1g/1vd/B0hb5V5GNsjH+JX6nY5HTQ/mLpPwdDI7dDP/VpHBmz
+	 l7Du1GCmGhzDmvgqsdLEpMuBUN6JmMTl1O2I2YPdebNOtIK3WEHW1J7UhCzzt6MqlM6dh
+	 N7IIU4FJKmrljuMLPB7ZriP0l+IbLuTNRkXZLSQV6O4HgoaOueh1PS0kdIml0Mv4WfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385268;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zZai9isqajSG8OCKbHunH54wqRVjqxSPgyk/r64Epew=;
-	b=gzNeVi6xlN+ccVekwP3G86Y5mSyloTqJlGVf08B1uT4RDyD+3RBBHcCG8kvmGgbKlI+9
-	 /7h9WWvJWzWKHOUvz+zqBYzp6ipDtnsgOLJotl04gQ5u1XPlQI+a3jYewiBf6ZH73dXmT
-	 SVDrsPSAco9pHxQuGFwLpzJKdZcpeO8gFElOw5MLxMdf5CA4wUkUz4fQEM+8xSyfPR2bo
-	 vejCU1JC61woQFu32l2WaRcHDW7EY2et+pty5j0TRdCLsgXvX5n/cy6dU5Ob2CnmdNE2f
-	 jgPB0KpWhqJRmEJf+/7mv/DJlQz0bP/iZYDTQxS/IrEhJxiT2q2isR7RhLJFTldEPmQ==
+	bh=sZZZPQHIkCLD9EhBtIWhUn/RUFZFDhn5+0xZQ3L8ZRc=;
+	b=T0SA9bzeHLvqgfec62pcGY8UFUviFp79VGe9S0ORm8+g0d0OZlm1ebJqMOUOVPp4KGVt
+	 9lH0DUlSV8MtA4NT9+nKzTNXX6rv7ZVzGl+RP7gFZtDWUEntGoSXAW8lUoVXZL+hg/Tq2
+	 B2SckbmfKeay5VAnQENZyYUGoW09gsPs9IHKlhAaXUFd2op4ygZvXF+CSppVl68r7toTz
+	 ppBB3q/ezTeyEqtLARfyY3p0iDzVWJMfg8opVlDr7rNV4/J397RBDEPCmTP8sY33iZ+GL
+	 k7Lr/rFbobr40CUqRmHtfMaRygDrhqXlNenJ1DaOIXJ7UMLalklTn7BkhGpqdULNXNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="g/7TDlhU";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RoRt38IM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E3B606A32C;
-	Fri,  4 Dec 2026 11:54:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E29606A322;
+	Fri,  4 Dec 2026 11:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g/7TDlhU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07B01F000C2;
-	Fri,  4 Dec 2026 11:54:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RoRt38IM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6F11F000C2;
+	Fri,  4 Dec 2026 11:54:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385266;
-	bh=zZai9isqajSG8OCKbHunH54wqRVjqxSPgyk/r64Epew=;
+	s=korg; t=1796385268;
+	bh=sZZZPQHIkCLD9EhBtIWhUn/RUFZFDhn5+0xZQ3L8ZRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g/7TDlhUnKKDGaE2pcqwenMQfCu05aQWaYirsN6AFqOBL/M6K/AaFfgvpGVSLJArp
-	 BHQRQaaEfX67+OFz2kJFpf/RYaXAVeUWq9DEnZ84CPLXW8l1Rwps7EniocszvqKteq
-	 CwPPbmCz540X3dMi9rmepRp/rc3Ww66xiQs3rHZk=
+	b=RoRt38IMdnzY+w9g3fDLz5pYQSbMcycakVZEA2tCreK3JNWnkZoQ5U4e7WcOCwOL6
+	 OZVeOCHGfFmg4ypmaTXojx705RJOlDRho/fSK1t92MvYZVtGSckV0vR4UqAm8z5K3F
+	 qGipucxacbhw/IFGZOEc21cLtbfISsb5JfJoTjI4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gal Pressman <gal@nvidia.com>,
-	Leon Romanovsky <leonro@nvidia.com>,
-	Yael Chemla <ychemla@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0458/1167] net/mlx5e: IPsec, Fix out-of-bounds comparison of neighbour keys
-Date: Fri,  4 Dec 2026 18:58:05 +0900
-Message-ID: <20261204100713.944495125@linuxfoundation.org>
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 6.6 0485/1167] KEYS: Reject descriptions larger than KEY_MAX_DESC_SIZE
+Date: Fri,  4 Dec 2026 18:58:32 +0900
+Message-ID: <20261204100714.690420801@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,81 +68,163 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gal Pressman <gal@nvidia.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit 520631554a689d2cd52452578f3140f045730ee0 ]
+commit 094c53d2994975e36d4cab7cf5d9f34c1b0f1916 upstream.
 
-mlx5e_ipsec_netevent_event() keeps the L2 headers of offloaded tunnel
-mode SAs up to date: on every neighbour change it looks for SAs whose
-endpoint matches the neighbour's address. The compare width, 4 bytes for
-IPv4 or 16 for IPv6, is chosen from the SA's address family, with no
-check that the neighbour is of the same family.
+KEY_MAX_DESC_SIZE includes the trailing NULL character. Descriptions
+generated from payloads and in-kernel paths bypass the userspace limit.
 
-An ARP entry only stores a 4-byte key, so with an IPv6 tunnel mode SA
-offloaded, any IPv4 neighbour update in the system is compared as if it
-were a 16-byte IPv6 address, reading past the end of the object:
+Reject descriptions at or above KEY_MAX_DESC_SIZE with -EINVAL at the
+following sites:
 
-  BUG: KASAN: slab-out-of-bounds in mlx5e_ipsec_netevent_event+0x736/0x8d0 [mlx5_core]
-  Read of size 4 at addr ff110001260a4ad8 by task swapper/8/0
-  Call Trace:
-   <IRQ>
-   mlx5e_ipsec_netevent_event+0x736/0x8d0 [mlx5_core]
-   notifier_call_chain+0x97/0x2b0
-   atomic_notifier_call_chain+0x5d/0x130
-   neigh_timer_handler+0x35c/0x1140
-   call_timer_fn+0x164/0x490
-   __run_timers+0x5b9/0x960
-   run_timer_softirq+0xf0/0x1d0
-   handle_softirqs+0x189/0x8a0
-   __irq_exit_rcu+0x10d/0x250
-   ...
+- key_alloc(): before quota calculation
+- __key_create_or_update(): before key_set_index_key()
+- keyring_search(): before match_preparse
+- request_key_and_link(): before match_preparse
+- request_key_rcu(): before check_cached_key()
 
-  Allocated by task 1015:
-   __kmalloc_noprof+0x2e6/0x8b0
-   ___neigh_create+0xcc9/0x24c0
-   ip_finish_output2+0xfc7/0x1e80
-   ip_output+0x172/0x3b0
-   ip_send_skb+0xa5/0x1b0
-   udp_send_skb+0x852/0x10f0
-   udp_sendmsg+0x1333/0x2150
-   ...
-
-The opposite mix (IPv4 SA with IPv6 neighbour) stays in bounds, but only
-the first 32 bits of the IPv6 address are compared, so an unrelated
-neighbour can match.
-
-Skip neighbours whose address family doesn't match the SA.
-
-Fixes: 4c24272b4e2b ("net/mlx5e: Listen to ARP events to update IPsec L2 headers in tunnel mode")
-Signed-off-by: Gal Pressman <gal@nvidia.com>
-Reviewed-by: Leon Romanovsky <leonro@nvidia.com>
-Reviewed-by: Yael Chemla <ychemla@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
-Link: https://patch.msgid.link/20261021064231.3466989-1-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Replaced attrs->addrs.family with attrs->family because this tree's SA attrs struct has no addrs sub-struct. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: f771fde82051 ("keys: Simplify key description management")
+Reviewed-by: David Howells <dhowells@redhat.com>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Link: https://lore.kernel.org/r/20261020174325.2229448-3-jarkko@kernel.org
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/linux/key.h         |    3 +++
+ security/keys/key.c         |   10 +++++++++-
+ security/keys/keyctl.c      |    2 --
+ security/keys/keyring.c     |    7 ++++++-
+ security/keys/request_key.c |   14 ++++++++++++--
+ 5 files changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-index 13c143610d6cf..ee4c02fd0a840 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-@@ -855,6 +855,9 @@ static int mlx5e_ipsec_netevent_event(struct notifier_block *nb,
- 	xa_for_each_marked(&ipsec->sadb, idx, sa_entry, MLX5E_IPSEC_TUNNEL_SA) {
- 		attrs = &sa_entry->attrs;
+--- a/include/linux/key.h
++++ b/include/linux/key.h
+@@ -37,6 +37,9 @@ struct net;
  
-+		if (attrs->family != n->tbl->family)
-+			continue;
+ #undef KEY_DEBUGGING
+ 
++/* Maximum length of a key description, including the trailing NUL */
++#define KEY_MAX_DESC_SIZE 4096
 +
- 		if (attrs->family == AF_INET) {
- 			if (!neigh_key_eq32(n, &attrs->saddr.a4) &&
- 			    !neigh_key_eq32(n, &attrs->daddr.a4))
--- 
-2.53.0
-
+ #define KEY_POS_VIEW	0x01000000	/* possessor can view a key's attributes */
+ #define KEY_POS_READ	0x02000000	/* possessor can read key payload / view keyring */
+ #define KEY_POS_WRITE	0x04000000	/* possessor can update key payload / add link to keyring */
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -245,6 +245,8 @@ struct key *key_alloc(struct key_type *t
+ 	}
+ 
+ 	desclen = strlen(desc);
++	if (desclen >= KEY_MAX_DESC_SIZE)
++		goto error;
+ 	quotalen = desclen + 1 + type->def_datalen;
+ 
+ 	/* get hold of the key tracking for this user */
+@@ -814,6 +816,7 @@ static key_ref_t __key_create_or_update(
+ 	key_ref_t key_ref;
+ 	int ret;
+ 	struct key_restriction *restrict_link = NULL;
++	size_t desclen;
+ 
+ 	/* look up the key type to see if it's one of the registered kernel
+ 	 * types */
+@@ -854,7 +857,12 @@ static key_ref_t __key_create_or_update(
+ 		if (!index_key.description)
+ 			goto error_free_prep;
+ 	}
+-	index_key.desc_len = strlen(index_key.description);
++	desclen = strlen(index_key.description);
++	if (desclen >= KEY_MAX_DESC_SIZE) {
++		key_ref = ERR_PTR(-EINVAL);
++		goto error_free_prep;
++	}
++	index_key.desc_len = desclen;
+ 	key_set_index_key(&index_key);
+ 
+ 	ret = __key_link_lock(keyring, &index_key);
+--- a/security/keys/keyctl.c
++++ b/security/keys/keyctl.c
+@@ -24,8 +24,6 @@
+ #include <keys/request_key_auth-type.h>
+ #include "internal.h"
+ 
+-#define KEY_MAX_DESC_SIZE 4096
+-
+ static const unsigned char keyrings_capabilities[2] = {
+ 	[0] = (KEYCTL_CAPS0_CAPABILITIES |
+ 	       (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)	? KEYCTL_CAPS0_PERSISTENT_KEYRINGS : 0) |
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -957,7 +957,6 @@ key_ref_t keyring_search(key_ref_t keyri
+ 	struct keyring_search_context ctx = {
+ 		.index_key.type		= type,
+ 		.index_key.description	= description,
+-		.index_key.desc_len	= strlen(description),
+ 		.cred			= current_cred(),
+ 		.match_data.cmp		= key_default_cmp,
+ 		.match_data.raw_data	= description,
+@@ -965,8 +964,14 @@ key_ref_t keyring_search(key_ref_t keyri
+ 		.flags			= KEYRING_SEARCH_DO_STATE_CHECK,
+ 	};
+ 	key_ref_t key;
++	size_t desclen;
+ 	int ret;
+ 
++	desclen = strlen(description);
++	if (desclen >= KEY_MAX_DESC_SIZE)
++		return ERR_PTR(-EINVAL);
++	ctx.index_key.desc_len = desclen;
++
+ 	if (recurse)
+ 		ctx.flags |= KEYRING_SEARCH_RECURSE;
+ 	if (type->match_preparse) {
+--- a/security/keys/request_key.c
++++ b/security/keys/request_key.c
+@@ -584,7 +584,6 @@ struct key *request_key_and_link(struct
+ 		.index_key.type		= type,
+ 		.index_key.domain_tag	= domain_tag,
+ 		.index_key.description	= description,
+-		.index_key.desc_len	= strlen(description),
+ 		.cred			= current_cred(),
+ 		.match_data.cmp		= key_default_cmp,
+ 		.match_data.raw_data	= description,
+@@ -595,8 +594,14 @@ struct key *request_key_and_link(struct
+ 	};
+ 	struct key *key;
+ 	key_ref_t key_ref;
++	size_t desclen;
+ 	int ret;
+ 
++	desclen = strlen(description);
++	if (desclen >= KEY_MAX_DESC_SIZE)
++		return ERR_PTR(-EINVAL);
++	ctx.index_key.desc_len = desclen;
++
+ 	kenter("%s,%s,%p,%zu,%p,%p,%lx",
+ 	       ctx.index_key.type->name, ctx.index_key.description,
+ 	       callout_info, callout_len, aux, dest_keyring, flags);
+@@ -787,7 +792,6 @@ struct key *request_key_rcu(struct key_t
+ 		.index_key.type		= type,
+ 		.index_key.domain_tag	= domain_tag,
+ 		.index_key.description	= description,
+-		.index_key.desc_len	= strlen(description),
+ 		.cred			= current_cred(),
+ 		.match_data.cmp		= key_default_cmp,
+ 		.match_data.raw_data	= description,
+@@ -797,6 +801,12 @@ struct key *request_key_rcu(struct key_t
+ 	};
+ 	struct key *key;
+ 	key_ref_t key_ref;
++	size_t desclen;
++
++	desclen = strlen(description);
++	if (desclen >= KEY_MAX_DESC_SIZE)
++		return ERR_PTR(-EINVAL);
++	ctx.index_key.desc_len = desclen;
+ 
+ 	kenter("%s,%s", type->name, description);
+ 
 
 
