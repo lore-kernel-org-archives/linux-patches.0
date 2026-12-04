@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384985;
-	b=cA7PIc2aGobYPPXTxWHjfTEEKUHXjVCxIuNdciKZl/PirPbw3qv9s+rvUONXToR2P3VI
-	 veEEsYCW65KjfQtGp3GhviFtw8rnccykx5Nqf4UFF3o7iQ1zHewqODjlChY1BXqKx238l
-	 Nw38vERGZ45NXl3N7CUZmkIMkpfgiX0FVbbC9NlLLC5yLxqSHi5kDm3UztXCcejJDkIqy
-	 EOxdColUpjWFyXUNonT7Pzsg/dHqqdMJREmTlFouJw6UTPlCZsmhAn928hBH6pvAhryE0
-	 FH3zXSABXzTtEFnLBRXYdy3RND15rh76sh2O+LXL1hPY3TXOk07v4gDaFH5cjy8ivIw==
+	t=1796384987;
+	b=sm6LpqrnP99pxs6KiiUPGecR+YbVzvuLFlW/gep1laRf5LJG2GdDsBjXOxlLcaWdy+7Y
+	 UJmZoeSuQbs5KOQj25eoYGMPI35QG4//YDaMUGa4j2pQJGUI3e52dCAJl2RgKhuFmAwF/
+	 jNMc4YtmJL99RHvO9vVy3CZ2L9/Aek+IHA9XW/ONG2LC9yBkouheoXtaGSL7gnqcberzO
+	 pXTiLLjdnP9hNIB+5pR6hsvOSG8g88iiPcb2Pw770CWkU1yP0Ql1A11jedaFyu0lxpiFV
+	 /WkIfKfcuKNWZYpdvCLnfrSZ8u6cgJc+iK5SNJqaVYIbWUpFPFxNn0Blwwr8t1AyVgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384987;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MTitFy30aLDjo5lXx6q/FisnSMlQeQxAFwbBjQCA2UA=;
-	b=F142cioit0R5EtS3I6XhEeorXAWWcMhkvMOSoobw1F9LfmyMfA+pANyEu3bD6TyzPKSg
-	 JGVaak0fOrBsYk1B271TiMg2x4nfWcxmBciP7L0bCR6aRiQb9wL9e72ODYUEmSNJ1wpvY
-	 IO9WlPj3jV/cydniJKQm6BvF5A+QHuqD9L+W4TomGiBnfKTkgfXUPj70Vs31K3Jblv4pM
-	 tM4LkwGeVEh7dvOXpMLROKbRAQmXw58Nm9+OTQzdK5h+zUzMzM71jl9g+lg9bHSMr0oQ8
-	 HhgJyenQ7BMYRtmNLoyPyfHaPVNLedI4mGlYN4biCF0+ya26OpCeeakpDieR5oZmwXA==
+	bh=OcDmCyn2TTMOW1lpEjMCBP9BkoMYHgJtujbBEKb1ZlY=;
+	b=O99gQYzoXDOKl4PMa5AoE0bJ8mtWi2Xg4yobjsTRvJkfgt9/DqeBrnJHxRgNFChoR1Z3
+	 fSDdeHSrrrNt7bYO1PQI7KqO80X7uM4+nKsH0kW3bZJiCFstk39Tt5AqN0cRmxteOwAGA
+	 IggF6T8dGx9foK2KJ5xWSbWPok+AwfhrTE7d/SWB2GabHDoL6W5KWKDzO4MD/uI8ruJxT
+	 nOy3DG4T9JNTRLT+z7kdV7n52Rn4gqukaP/0dpZEDwGLvCwDESuyMriztoLwktUZzZQND
+	 81yZ4ymAkkmPz/Es8LzWJBttlaEJnzVQDNqS23l8GVfEAxSaApwlzsgnACQh7wN3dAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bJiJ1H1b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uaaYI7Nj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3E8606A32D;
-	Fri,  4 Dec 2026 11:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A88F606A32D;
+	Fri,  4 Dec 2026 11:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bJiJ1H1b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A2D1F000CE;
-	Fri,  4 Dec 2026 11:49:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uaaYI7Nj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17C291F000CE;
+	Fri,  4 Dec 2026 11:49:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384985;
-	bh=MTitFy30aLDjo5lXx6q/FisnSMlQeQxAFwbBjQCA2UA=;
+	s=korg; t=1796384987;
+	bh=OcDmCyn2TTMOW1lpEjMCBP9BkoMYHgJtujbBEKb1ZlY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bJiJ1H1bN1mJYL/tpT6922uWq1sx/dkVDS0gjXRV9YHA2SnsZFMLN5ErYuOFS+4a+
-	 bTTvKkc/jnODNuPWjJthNOsvpgXyioYelXmajQnQNgW7+ol2C3/OOfnlGvQE6imfAO
-	 DW/Zm2rs76JANP6uIwCEaMHPnjfToceB7T8T1L7o=
+	b=uaaYI7NjwQjA+yweM1hYmBJKmatI/ORTzSypflyhzfzmuxftWZrufb7ARnCn2EZiP
+	 v/+ebvRc7OYG+yx3xec5Yox4BSGUbVdho104BD4OMMh1N1vveEG/mNdZvVqPhg1pyW
+	 kBeXTcYoERgJIRqy1vpXWObJHf1xU9IxrAL4NfDo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	Lance Yang <lance.yang@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0331/1167] i3c: mipi-i3c-hci: Process multiple IBIs per interrupt
-Date: Fri,  4 Dec 2026 18:55:58 +0900
-Message-ID: <20261204100710.625851649@linuxfoundation.org>
+Subject: [PATCH 6.6 0332/1167] mm/gup: honour FOLL_PIN in NOMMU __get_user_pages_locked()
+Date: Fri,  4 Dec 2026 18:55:59 +0900
+Message-ID: <20261204100710.650680258@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,125 +72,111 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Adrian Hunter <adrian.hunter@intel.com>
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-[ Upstream commit 5fbd0790af9484c251341e3ba2ebbb2887c570c8 ]
+[ Upstream commit da01399b90a73cd00b502f7903fa5acbfac4a103 ]
 
-INTR_IBI_READY indicates that one or more IBI Status Descriptors are
-present in the IBI ring.  After clearing interrupt status, the interrupt
-handler processes only a single IBI even though additional IBIs may
-already be queued.
+The !CONFIG_MMU implementation of __get_user_pages_locked() takes a bare
+get_page() reference for each page regardless of foll_flags:
+	if (pages[i])
+		get_page(pages[i]);
 
-The controller does not reassert INTR_IBI_READY solely because entries
-remain in the ring after interrupt status has been cleared.  Consequently,
-the remaining IBIs are not processed until some later interrupt occurs,
-and can accumulate if IBIs arrive more often than the interrupt handler
-runs.
+This is reached from pin_user_pages*() with FOLL_PIN set.
+unpin_user_page() is shared between MMU and NOMMU configurations and
+unconditionally calls gup_put_folio(..., FOLL_PIN), which subtracts
+GUP_PIN_COUNTING_BIAS (1024) from the folio refcount.
 
-Process all IBIs that are pending when the handler runs: capture the IBI
-enqueue pointer up front and continue until the dequeue pointer reaches
-that position.
+This means that pin adds 1, and then unpin will subtract 1024.
 
-Fixes: 9ad9a52cce28 ("i3c/master: introduce the mipi-i3c-hci driver")
-Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260920151248.46936-10-adrian.hunter@intel.com
-Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
-[ sashal: Kept the DBG macro and the existing rh->lock around the IBI dequeue-pointer update, re-reading RING_OPERATION1 under the lock instead of writing back the cached op1_val. ]
+If a user maps a page (refcount 1), registers it 1023 times as an
+io_uring fixed buffer (1023 pin_user_pages calls -> refcount 1024), then
+unregisters: the first unpin_user_page subtracts 1024, refcount hits 0,
+the page is freed and returned to the buddy allocator.  The remaining
+1022 unpins write into whatever was reallocated, and the user's VMA
+still maps the freed page (NOMMU has no MMU to invalidate it).
+Reallocating the page for an io_uring pbuf_ring then lets userspace
+corrupt the new owner's data through the stale mapping.
+
+Use try_grab_folio() which adds GUP_PIN_COUNTING_BIAS for FOLL_PIN and 1
+for FOLL_GET, mirroring the CONFIG_MMU path so pin and unpin are
+symmetric. Keep supporting the traditional behavior where users specify
+a pages array but don't set FOLL_GET.
+
+While at it, don't return NULL pointers in the page array,
+as this is really not expected for GUP users; instead, just fail and return
+-EFAULT.
+
+[ david: support traditional behavior with no FOLL_GET, extend
+  description ]
+
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: John Hubbard <jhubbard@nvidia.com>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Lance Yang <lance.yang@linux.dev>
+Reported-by: Anthropic
+Fixes: 3faa52c03f44 ("mm/gup: track FOLL_PIN pages")
+Assisted-by: gkh_clanker_t1000
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Tested-by: Lance Yang <lance.yang@linux.dev>
+Link: https://patch.msgid.link/20260921-nommu_gup_pin-v4-1-c410041cc479@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Kept unsigned long vm_flags; instead of upstream's vm_flags_t vm_flags; in the NOMMU __get_user_pages_locked() declarations context, since the vm_flags_t type is missing here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/i3c/master/mipi-i3c-hci/dma.c | 40 +++++++++++++++++----------
- 1 file changed, 26 insertions(+), 14 deletions(-)
+ mm/gup.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/i3c/master/mipi-i3c-hci/dma.c b/drivers/i3c/master/mipi-i3c-hci/dma.c
-index 60da4be20c5f2..7e273e22f9d6a 100644
---- a/drivers/i3c/master/mipi-i3c-hci/dma.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/dma.c
-@@ -594,24 +594,23 @@ static void hci_dma_recycle_ibi_slot(struct i3c_hci *hci,
- 	i3c_generic_ibi_recycle_slot(dev_ibi->pool, slot);
- }
+diff --git a/mm/gup.c b/mm/gup.c
+index af2435cd73d66..05b0a06623dac 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -1716,6 +1716,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+ 	struct vm_area_struct *vma;
+ 	bool must_unlock = false;
+ 	unsigned long vm_flags;
++	int ret, err = -EFAULT;
+ 	long i;
  
--static void hci_dma_process_ibi(struct i3c_hci *hci, struct hci_rh_data *rh)
-+static bool hci_dma_process_ibi(struct i3c_hci *hci, struct hci_rh_data *rh,
-+				u32 *op1_val, unsigned int enq_ptr)
- {
- 	struct i3c_dev_desc *dev;
- 	struct i3c_hci_dev_data *dev_data;
- 	struct hci_dma_dev_ibi_data *dev_ibi;
- 	struct i3c_ibi_slot *slot;
--	u32 op1_val, op2_val, ibi_status_error;
--	unsigned int ptr, enq_ptr, deq_ptr;
-+	u32 ibi_status_error;
-+	unsigned int ptr, deq_ptr;
- 	unsigned int ibi_size, ibi_chunks, ibi_data_offset, first_part;
- 	int ibi_addr, last_ptr;
- 	void *ring_ibi_data;
- 	dma_addr_t ring_ibi_data_dma;
- 
--	op1_val = rh_reg_read(RING_OPERATION1);
--	deq_ptr = FIELD_GET(RING_OP1_IBI_DEQ_PTR, op1_val);
--
--	op2_val = rh_reg_read(RING_OPERATION2);
--	enq_ptr = FIELD_GET(RING_OP2_IBI_ENQ_PTR, op2_val);
-+	deq_ptr = FIELD_GET(RING_OP1_IBI_DEQ_PTR, *op1_val);
-+	if (deq_ptr == enq_ptr)
-+		return false;
- 
- 	ibi_status_error = 0;
- 	ibi_addr = -1;
-@@ -659,7 +658,7 @@ static void hci_dma_process_ibi(struct i3c_hci *hci, struct hci_rh_data *rh)
- 	if (last_ptr == -1) {
- 		/* this IBI sequence is not yet complete */
- 		DBG("no LAST_STATUS available (e=%d d=%d)", enq_ptr, deq_ptr);
--		return;
-+		return false;
+ 	if (!nr_pages)
+@@ -1732,6 +1733,10 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+ 		*locked = 1;
  	}
- 	deq_ptr = last_ptr + 1;
- 	deq_ptr %= rh->ibi_status_entries;
-@@ -732,10 +731,10 @@ static void hci_dma_process_ibi(struct i3c_hci *hci, struct hci_rh_data *rh)
- done:
- 	/* take care to update the ibi dequeue pointer atomically */
- 	spin_lock(&rh->lock);
--	op1_val = rh_reg_read(RING_OPERATION1);
--	op1_val &= ~RING_OP1_IBI_DEQ_PTR;
--	op1_val |= FIELD_PREP(RING_OP1_IBI_DEQ_PTR, deq_ptr);
--	rh_reg_write(RING_OPERATION1, op1_val);
-+	*op1_val = rh_reg_read(RING_OPERATION1);
-+	*op1_val &= ~RING_OP1_IBI_DEQ_PTR;
-+	*op1_val |= FIELD_PREP(RING_OP1_IBI_DEQ_PTR, deq_ptr);
-+	rh_reg_write(RING_OPERATION1, *op1_val);
- 	spin_unlock(&rh->lock);
  
- 	/* update the chunk pointer */
-@@ -744,6 +743,19 @@ static void hci_dma_process_ibi(struct i3c_hci *hci, struct hci_rh_data *rh)
++	/* See the MMU variant: support the traditional behavior. */
++	if (pages && !(foll_flags & FOLL_PIN))
++		foll_flags |= FOLL_GET;
++
+ 	/* calculate required read or write permissions.
+ 	 * If FOLL_FORCE is set, we only require the "MAY" flags.
+ 	 */
+@@ -1752,8 +1757,14 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
  
- 	/* and tell the hardware about freed chunks */
- 	rh_reg_write(CHUNK_CONTROL, rh_reg_read(CHUNK_CONTROL) + ibi_chunks);
-+
-+	return true;
-+}
-+
-+static void hci_dma_drain_ibi_ring(struct i3c_hci *hci, struct hci_rh_data *rh)
-+{
-+	u32 op1_val = rh_reg_read(RING_OPERATION1);
-+	u32 op2_val = rh_reg_read(RING_OPERATION2);
-+	unsigned int enq_ptr = FIELD_GET(RING_OP2_IBI_ENQ_PTR, op2_val);
-+
-+	/* Loop is bounded by enq_ptr. Further IBIs will re-assert INTR_IBI_READY */
-+	while (hci_dma_process_ibi(hci, rh, &op1_val, enq_ptr))
-+		;
+ 		if (pages) {
+ 			pages[i] = virt_to_page((void *)start);
+-			if (pages[i])
+-				get_page(pages[i]);
++			if (!pages[i])
++				break;
++			ret = try_grab_folio(page_folio(pages[i]), 1, foll_flags);
++			if (unlikely(ret)) {
++				pages[i] = NULL;
++				err = ret;
++				break;
++			}
+ 		}
+ 
+ 		start = (start + PAGE_SIZE) & PAGE_MASK;
+@@ -1764,7 +1775,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+ 		*locked = 0;
+ 	}
+ 
+-	return i ? : -EFAULT;
++	return i ? : err;
  }
+ #endif /* !CONFIG_MMU */
  
- static bool hci_dma_irq_handler(struct i3c_hci *hci, unsigned int mask)
-@@ -768,7 +780,7 @@ static bool hci_dma_irq_handler(struct i3c_hci *hci, unsigned int mask)
- 		rh_reg_write(INTR_STATUS, status);
- 
- 		if (status & INTR_IBI_READY)
--			hci_dma_process_ibi(hci, rh);
-+			hci_dma_drain_ibi_ring(hci, rh);
- 		if (status & (INTR_TRANSFER_COMPLETION | INTR_TRANSFER_ERR))
- 			hci_dma_xfer_done(hci, rh);
- 		if (status & INTR_RING_OP)
 -- 
 2.53.0
 
