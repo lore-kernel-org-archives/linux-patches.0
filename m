@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388602;
-	b=yXIlrQsJI6ZP9N8OoYefhopKsij95N66GZVZZAjFJyvW2w14kKQbKsW2I6hN6sb6O2yR
-	 1b9J/oI+D2I/g+jsh6xD8GCpStI0oF/N9cfzKDsN/RreZGtN6de/vzb5ke1vVym61XrNF
-	 GUe9WCw+kZdipQkPrU+cdcQzAwjm/INxJVqSfpCUxYxsZPO2/j61Gt+tIzBVmCy06ZBFQ
-	 VufJqApa4RJjozNeVBCylois13cmL58rJj1ngHOWDL8ohbFJZTiK+YDpC5HVGCbJ38MEI
-	 QxafhWC8NFb/2S4ueyCvv/ilVV+QwzYMIC2cJXXz8jG8BiQ6U33xp+dxvaf0Td8tnSA==
+	t=1796388605;
+	b=QxsGV1DKOEier4g3gF6tTbjUz21wGH0sciNgVU7/ZQLjcBMWZwxsJwGGjDRHNKAfjpb2
+	 qLRC8RLIq8+O8ILS4oeTLnvLrEj4F1TTotrQ7IyihfPL9cZ+WLnahJEHoVzEIFtZhPtjS
+	 oR2Kog9giihzSm+qeU6Ic2A7zCMm9cpliUbUAeqtqjQw3Mu5TV//Uc1rct0YwjlmmZrPQ
+	 CJ8f/l+MXBBqoN/ngoKuxJS6hr1QGL0O+BlbIzxmHMypv7qMX/VwBEtm/0ztfRCkBY6ir
+	 EADud9DalglsX4DR6ufnEM+0MNLZg7cP5g/ODwzjWrA9+qDKaXfCcC4L+mVaoA8BDyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388605;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uG5fZw7LPfJbulP1PWzlMUqkN9LP2Gn8+CDV8P3I7lU=;
-	b=RU/hcfMpjZJqr9PQr3mN8axx1LG9kIUh4yp+rASvzUCOI9TvEiTHjnIyIaeiG4pjkRTP
-	 3eFiGLX2HYiU8Ir59xT6zZRIy1X0JN/7bmHUhf01sV3P6T4DMw5YR0paiAlsGzy9RRnm1
-	 /goivvxXHvAbGaaBF/by29zvOIy3g/IXivSjgJrqEJuzE9jMT826FUopMDde/WV/dNi+k
-	 gQAEyCzLZsYehVCMWNkI6a/acpJSgTWZAYBzMJ22zqMbS16jp1IlO2t6b6bCT4Z9N+Bzk
-	 JrzRt1f0z88EABt0B0lx0cx4N9O+t8EN0Y7zuPBueXIhpaU2klak7olFCZNiMsKN/xA==
+	bh=R7irRdpTLGlTbwqx2ei1hT08YmHefQuKd8XD2SlOtnU=;
+	b=t4odf6rVjUkBL5vGJGTwhH6DX+nEviYx8tiTeG4Op/V3Y0PUIpOzJs15Xkjaj+QtPkOp
+	 YdNmvSGeOJaWqk0X95JSgUJ85UDLDtHcSmg3yZ4fsCNuNT2Ru16vsnS83mySZsqvnaD4u
+	 Gz4MctxW7l3hzsgVAt9Cts2yO1BueEMy0bxdx5z5DAkWuaLRdU6sTEOV1rmsYee5lsXzv
+	 wZOLsoCF4i6AGwjV3yUFDMFTPVUxgDsUKpd41YbQEHsKdirYpqyyh3nMH9j+SPVrheSNB
+	 wf6MIe9A+g752k8krrRBR8+7SYySTDleZaWoXJB1SUozf5u2ptrAr56M3/2/J5x6yAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g0lKu49A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C0kSPyCS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD74606A322;
-	Fri,  4 Dec 2026 12:50:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0418606A322;
+	Fri,  4 Dec 2026 12:50:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g0lKu49A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216361F000CE;
-	Fri,  4 Dec 2026 12:50:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C0kSPyCS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DF3B1F000C2;
+	Fri,  4 Dec 2026 12:50:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388602;
-	bh=uG5fZw7LPfJbulP1PWzlMUqkN9LP2Gn8+CDV8P3I7lU=;
+	s=korg; t=1796388604;
+	bh=R7irRdpTLGlTbwqx2ei1hT08YmHefQuKd8XD2SlOtnU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g0lKu49AKWgyH30ZIRhXtko9Pe/27X6d2fuVa+aJZhL9cIJCiS6c0GpEmxeJx2vU/
-	 ajoylCdG9mgFOi7lpDLRWRu6Ja/8S5uuEch1VxS5bBNmh1I4R5Tg5xaFVKKC5rVwrf
-	 HylKjyAy2h2hELl9KgKJPSaRGsbIlA25gOSSeWr8=
+	b=C0kSPyCSXrhzakRnnr2Vl8iFT9ROb2ivp8zrqsDP6hPbPyD88Gt+P66VjA1VwwknP
+	 j/7ZftYa2oDOJx2Tf8newER/ZwTj/vV0yWzumpsvKJn41XUiFJ0f91nFqoO7S4y8VX
+	 94C89hKf8r7GfSO7hqNWTXro/uN8L8ONSQ9yThwk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0684/1059] tools/bootconfig: Close only opened braces in compact output
-Date: Fri,  4 Dec 2026 19:03:35 +0900
-Message-ID: <20261204100701.721101973@linuxfoundation.org>
+Subject: [PATCH 6.1 0685/1059] tcp: Do not allow buggy transitions between ehash and lhash2.
+Date: Fri,  4 Dec 2026 19:03:36 +0900
+Message-ID: <20261204100701.744533333@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,135 +71,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-commit 26fa92f351d4993428268afebf6c60c987477af5 upstream.
+[ Upstream commit 8cc3aef0cb198049805ecc061a2cc7b79b0ae43e ]
 
-A key may have both a value and subkeys. When it has only one subkey,
-xbc_show_compact_tree() can print that subkey using dotted notation
-without opening a brace. During backtracking, however, it treats the
-value node followed by a subkey as evidence that a brace was opened.
+The following state transitions have long been a playground for
+syzbot, and recently AI joined in, reporting a lot more bugs.
 
-For example, a.b=v, a.b.c=w and a.z=q are printed with the brace for a
-closed before z. Reading that output back changes a.z into the root key
-z, silently changing the configuration.
+  * listen() + shutdown() + connect()
+  * connect() + connect(AF_UNSPEC) + listen()
 
-Check the key children when deciding whether to close a brace. Skip the
-value child, and account for a sole subkey that itself has both a value
-and subkeys, since that combination is not compacted. This follows the
-conditions used to open braces without keeping a depth-indexed array.
-Extend the mixed-value/subkey sample to cover the lost sibling.
+All the fix attempts would add more code to the fast path, which
+is not worth it.
 
-The stable test script only checks whether the good samples can
-be attached. Add the compact-output comparison for the extended
-mixed-value/subkey sample and add its expected output file.
+Instead of playing whack-a-mole with these edge-case bugs,
+let's disallow these transitions.
 
-Link: https://lore.kernel.org/all/6ad67e4cda05238cd173c99e820a85de2c13f5fc.1794337724.git.edumucelli@gmail.com/
+Note that unhashed_state is placed in the 4-byte hole after
+icsk_pmtu_cookie.
 
-Fixes: e5efaeb8a8f5 ("bootconfig: Support mixing a value and subkeys under a key")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+  $ pahole -C inet_connection_sock vmlinux
+  struct inet_connection_sock {
+  ...
+	__u32                      icsk_pmtu_cookie;     /*  1208     4 */
+	unsigned char              unhashed_state;       /*  1212     1 */
+
+	/* XXX 3 bytes hole, try to pack */
+
+Reported-by: Kyle Zeng <kylebot@openai.com>
+Closes: https://lore.kernel.org/netdev/20260731140512.566464-1-david.lee@trailofbits.com/
+Reported-by: Michal Luczaj <mhal@rbox.co>
+Closes: https://lore.kernel.org/netdev/20260803-sockmap-lookup-tcp-leak-v2-0-306e025bfe66@rbox.co/
+Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
+Closes: https://lore.kernel.org/netdev/20260824033331.1084971-1-imv4bel@gmail.com/
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260904033543.2635540-2-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ Hyunwoo Kim: Check __inet_hash() for IPv4 and IPv6 on 6.1.y;
+  record the state after each locked unhashed check. ]
+Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c                       | 29 ++++++++++++++-----
- .../samples/exp-good-mixed-kv1.bconf          |  7 +++++
- tools/bootconfig/samples/good-mixed-kv1.bconf |  5 ++++
- tools/bootconfig/test-bootconfig.sh           |  6 ++++
- 4 files changed, 40 insertions(+), 7 deletions(-)
- create mode 100644 tools/bootconfig/samples/exp-good-mixed-kv1.bconf
+ include/net/inet_connection_sock.h |  1 +
+ net/ipv4/inet_connection_sock.c    |  1 +
+ net/ipv4/inet_hashtables.c         | 11 +++++++++++
+ 3 files changed, 13 insertions(+)
 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 5429a7674b35f..c464ee6ed32ca 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -38,6 +38,23 @@ static int xbc_show_value(struct xbc_node *node, bool semicolon)
- 	return i;
- }
+diff --git a/include/net/inet_connection_sock.h b/include/net/inet_connection_sock.h
+index 51be99667a23c..76ec18fdc5bbb 100644
+--- a/include/net/inet_connection_sock.h
++++ b/include/net/inet_connection_sock.h
+@@ -102,6 +102,7 @@ struct inet_connection_sock {
+ 	__u32                     icsk_rto_min;
+ 	__u32                     icsk_delack_max;
+ 	__u32			  icsk_pmtu_cookie;
++	unsigned char		  unhashed_state;
+ 	const struct tcp_congestion_ops *icsk_ca_ops;
+ 	const struct inet_connection_sock_af_ops *icsk_af_ops;
+ 	const struct tcp_ulp_ops  *icsk_ulp_ops;
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 00102d364a42d..b188cfa0c04db 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1196,6 +1196,7 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
+ 	if (newsk) {
+ 		struct inet_connection_sock *newicsk = inet_csk(newsk);
  
-+/* Match the conditions under which the compact formatter opens braces. */
-+static bool xbc_node_needs_braces(struct xbc_node *node)
-+{
-+	struct xbc_node *child = xbc_node_get_child(node);
-+
-+	if (child && xbc_node_is_value(child))
-+		child = xbc_node_get_next(child);
-+	if (!child)
-+		return false;
-+	if (child->next)
-+		return true;
-+
-+	/* A single subkey with both a value and subkeys is not compacted. */
-+	child = xbc_node_get_child(child);
-+	return child && xbc_node_is_value(child) && child->next;
-+}
-+
- static void xbc_show_compact_tree(void)
- {
- 	struct xbc_node *node, *cnode = NULL, *vnode;
-@@ -98,14 +115,12 @@ static void xbc_show_compact_tree(void)
- 			node = xbc_node_get_parent(node);
- 			if (!node)
- 				return;
--			if (!xbc_node_get_child(node)->next)
-+			if (!depth || !xbc_node_needs_braces(node))
- 				continue;
--			if (depth) {
--				depth--;
--				for (i = 0; i < depth; i++)
--					printf("\t");
--				printf("}\n");
--			}
-+			depth--;
-+			for (i = 0; i < depth; i++)
-+				printf("\t");
-+			printf("}\n");
- 		}
- 		node = xbc_node_get_next(node);
++		newicsk->unhashed_state = 0;
+ 		inet_sk_set_state(newsk, TCP_SYN_RECV);
+ 		newicsk->icsk_bind_hash = NULL;
+ 		newicsk->icsk_bind2_hash = NULL;
+diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+index d4fc6ad1e2d58..7510330e2dc1c 100644
+--- a/net/ipv4/inet_hashtables.c
++++ b/net/ipv4/inet_hashtables.c
+@@ -735,6 +735,11 @@ int __inet_hash(struct sock *sk, struct sock *osk)
+ 		return 0;
  	}
-diff --git a/tools/bootconfig/samples/exp-good-mixed-kv1.bconf b/tools/bootconfig/samples/exp-good-mixed-kv1.bconf
-new file mode 100644
-index 0000000000000..0b8b2f59da31e
---- /dev/null
-+++ b/tools/bootconfig/samples/exp-good-mixed-kv1.bconf
-@@ -0,0 +1,7 @@
-+key = "value";
-+key.subkey = "another-value";
-+a {
-+	b = "v";
-+	b.c = "w";
-+	z = "q";
-+}
-diff --git a/tools/bootconfig/samples/good-mixed-kv1.bconf b/tools/bootconfig/samples/good-mixed-kv1.bconf
-index 1761547dd05ca..35442ee62b751 100644
---- a/tools/bootconfig/samples/good-mixed-kv1.bconf
-+++ b/tools/bootconfig/samples/good-mixed-kv1.bconf
-@@ -1,3 +1,8 @@
- # value -> subkey pattern
- key = value
- key.subkey = another-value
+ 	WARN_ON(!sk_unhashed(sk));
 +
-+# A valued parent with one subkey must not close its enclosing brace.
-+a.b = v
-+a.b.c = w
-+a.z = q
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index be8d05833704d..42bac54e74b25 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -199,6 +199,12 @@ for i in samples/good-* ; do
- done
++	if (unlikely(inet_csk(sk)->unhashed_state &&
++		     inet_csk(sk)->unhashed_state != TCP_LISTEN))
++		return -EINVAL;
++
+ 	ilb2 = inet_lhash2_bucket_sk(hashinfo, sk);
  
+ 	spin_lock(&ilb2->lock);
+@@ -788,6 +793,8 @@ void inet_unhash(struct sock *sk)
+ 			return;
+ 		}
  
-+echo "Compact output keeps siblings under their parent"
-+xpass $BOOTCONF -a samples/good-mixed-kv1.bconf $INITRD
-+$BOOTCONF $INITRD > $OUTFILE
-+xpass cmp samples/exp-good-mixed-kv1.bconf $OUTFILE
++		inet_csk(sk)->unhashed_state = sk->sk_state;
 +
+ 		if (rcu_access_pointer(sk->sk_reuseport_cb))
+ 			reuseport_stop_listen_sock(sk);
+ 
+@@ -802,6 +809,7 @@ void inet_unhash(struct sock *sk)
+ 			spin_unlock_bh(lock);
+ 			return;
+ 		}
++		inet_csk(sk)->unhashed_state = sk->sk_state;
+ 		__sk_nulls_del_node_init_rcu(sk);
+ 		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, -1);
+ 		spin_unlock_bh(lock);
+@@ -1008,6 +1016,9 @@ int __inet_hash_connect(struct inet_timewait_death_row *death_row,
+ 	int l3mdev;
+ 	u32 index;
+ 
++	if (unlikely(inet_csk(sk)->unhashed_state == TCP_LISTEN))
++		return -EINVAL;
 +
- echo
- echo "=== Summary ==="
- echo "# of Passed: $(expr $NO - $NG - 1)"
+ 	if (port) {
+ 		local_bh_disable();
+ 		ret = check_established(death_row, sk, port, NULL);
 -- 
 2.53.0
 
