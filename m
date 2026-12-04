@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388807;
-	b=XAcWGwGPfuEvNjWL5ulnXKbxczmsG7camdWT1HTOYWVFWMCMhN9pbwSgJBFYXdU+cKte
-	 SuHcdIuPJwfLtLQWOzdiZqT1AB5cAaYVp/4jaUl3aOnGT2EN3lnpk5/AtiWeSgnqPNIjO
-	 NLvFjTG40B692l3KnZVHR5L0HqGWkBw23weIUvjACpyQ4Cd3QrH22cYbynnHSctZYt2kU
-	 g6tDEH1BbjoiPXc1il/xpEjSxtE6DyClP9CriWT6kL88P6ZQ0JKARrTec0Y+aS2LKUJM0
-	 1H2vyXqkPQz/YFF7x9GJEe84nPpJr7YKmN1wxHjt299phSB2IHStV54xsnEibT16nHQ==
+	t=1796388810;
+	b=UIiBdfya/t8lpEwe5GPvwCfEoiDuAhk3upqNGYvB98XoLYGUYX6665vwYg5jOmOfkEHP
+	 agUh7lrJI7x+zHklrFQ1ltgUTvBG9yUH21JNlLx1h4+Edn134R4dQBffphlyPqCo95mYD
+	 EhtE6j/VCTcJ/txUdQE2yB28WcdMXug5ZuikHVepKpO+1F1AKjC1qo+sihVMIz23ogWuB
+	 QjZ/UOV/dppMYLOAOTbbC1+sqceaC9574sQCx8dJiv2y0agxTfoYUzjmYIGqLYrt11or3
+	 inUH6WRaPc+++PMC2lfRI6e61GAl/cNGkWFpEWrOAGPHQMF6T2xqmfTWz/bkhSEtRww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388810;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sU07YkhFErE7DU6PiUhjCFq9snYXh48eqmPaWyluPTI=;
-	b=EZdfmw8hUcNuGa+kaMhZaqmCZ0wqfpLjYWZ0CckAA205KmjE0OASXdGNTE1jjrK3jQKP
-	 Qr12G+nhcYgiOYhjQDwsWdcvQEt+I8CHCUbvY5iw/T4WZmRoZaZoiR7xLqAKoVTv9xC04
-	 J0YQnXHCT91avjAfUUP9dH/QXhcxMslWEa+/H7g867apwVkTTmI/vM+VKxKrdcAoiare2
-	 Fk/s4VoE5YOCn0kuHtnzDKSG9LTRI5sY+9Sk2ct0ItnF+OHZFOFG0FVNgBb7cdL4inCta
-	 4sJcwznH9xNRhHHvs8AwtKFhszA0wG6/18Jv6ZVy4LK0e4rRbzLZ056z+OopnjYZ2Ng==
+	bh=dxO/MSib+04c1J+azQCrRatU5bwPTJ0CF4f/RKSxPkg=;
+	b=uW91VgpS6ARuoLbjhyMJe6h4fM8zTak0+5T97YENblksS6zbSKjWDImXvyrek9Vqdgrl
+	 ucV7cv8EkbAOq8pX9yqeGhi0GsquXqCdqBdd/yfYwOMrdKYi23ceiR3GOsFcTQGHcNdWa
+	 LN5CjsDb30Hw/eE2FzUg6mKwbdTMpAqFBIDZ+ptIMzKD3Yw0ZSt40+BE9qGy2uRzwHwR4
+	 cDL4riV5dpc0kkvhNaLzq2oMZYPAtPwOsJsfAx7taPkraFDBuqr4kaZ/JftUuiNQppaWa
+	 i9EJIyi2eM0Z3ZdiLaIddy2AKKd7VzTG9km6XwwSnZM558TNOfvt23Shjvn9tQx7bxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RhrG7plx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Mb2L/MlZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2119606A32C;
-	Fri,  4 Dec 2026 12:53:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FB4606A339;
+	Fri,  4 Dec 2026 12:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RhrG7plx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6971F0092C;
-	Fri,  4 Dec 2026 12:53:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mb2L/MlZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B15F1F000C2;
+	Fri,  4 Dec 2026 12:53:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388807;
-	bh=sU07YkhFErE7DU6PiUhjCFq9snYXh48eqmPaWyluPTI=;
+	s=korg; t=1796388810;
+	bh=dxO/MSib+04c1J+azQCrRatU5bwPTJ0CF4f/RKSxPkg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RhrG7plxqNUUUfyryEJSe8Y9ZifvkFGspAaRzdizlfdkFecuqSgPYhmrobHf3PRxm
-	 503aUMaet6PT2qss0dyTOmhiK5ZaX//uyDMD0LU/V8XobgxQ8K2nVJfiMOmsRhz0Rn
-	 JC/J7wY4j8e8h2BgPKXSs1+frKyEIU8+YzERCed0=
+	b=Mb2L/MlZxcLOZMbqC9I1UxrAnWU3yNZkDqKxpjLuk15esA4QTAG8J2JKlNAhq0OJC
+	 NXC9xLAQiuMxC1zLEVt7haG+Ily9YF3b9ElyOvXJ/cVE7i0KsFzWlvjFoE80G7/bds
+	 kEGRBs/2zXQQNYv5uZOZTmzxrZhEywfDtOVnYd1Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anton Lundin <glance@ac2.se>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Vega <vega@nebusec.ai>,
+	Luxing Yin <root@tr0jan.top>,
+	Zihan Xi <zihanx@nebusec.ai>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0719/1059] hwmon: (nct6775) Handle dual use registers
-Date: Fri,  4 Dec 2026 19:04:10 +0900
-Message-ID: <20261204100702.599773223@linuxfoundation.org>
+Subject: [PATCH 6.1 0710/1059] netfilter: nf_dup: preserve guard across NFQUEUE reinjection
+Date: Fri,  4 Dec 2026 19:04:01 +0900
+Message-ID: <20261204100702.366598651@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,53 +70,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anton Lundin <glance@ac2.se>
+From: Zihan Xi <zihanx@nebusec.ai>
 
-[ Upstream commit ca1abdd1a9b9ce51713a18c8905bf10579533c3b ]
+[ Upstream commit 82052e5b5ec36504fe1b9c3c28a711a78fcacf37 ]
 
-The REG_TARGET register has different meaning, depending on if pwm is in
-thermal_cruise or speed_cruise.
+NFQUEUE can suspend traversal of a duplicated packet while the task-local
+duplication guard is set. The output call then returns and clears the guard
+before a later verdict resumes hook traversal.
 
-This means we can't assume it's always word sized, so we need to handle
-it differently depending on which mode we're in.
+Save the guard in the queue entry and restore it while reinjection
+continues hook traversal. Preserve and restore the verdict task's prior
+state, including nested synchronous reinjection.
 
-The code already does this, but the register was configured as word
-sized for the speed_cruise mode, which would do the wrong thing in
-thermal_cruise mode.
-
-Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
-Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
-Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
+Fixes: cd58bcd9787e ("netfilter: xt_TEE: have cloned packet travel through Xtables too")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anton Lundin <glance@ac2.se>
-Link: https://patch.msgid.link/20261109082511.851377-2-glance@ac2.se
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Reported-by: Vega <vega@nebusec.ai>
+Assisted-by: LLM
+Co-developed-by: Luxing Yin <root@tr0jan.top>
+Signed-off-by: Luxing Yin <root@tr0jan.top>
+Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: adapted to use the per-CPU nf_skb_duplicated guard instead of current->in_nf_duplicate, and moved the nf_reinject changes into nf_queue.c with its older WARN_ON_ONCE/kfree_skb code. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/nct6775-core.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ include/net/netfilter/nf_queue.h |  1 +
+ net/netfilter/nf_queue.c         | 13 ++++++++++---
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hwmon/nct6775-core.c b/drivers/hwmon/nct6775-core.c
-index 7e8e265cc6c18..548837c4113a4 100644
---- a/drivers/hwmon/nct6775-core.c
-+++ b/drivers/hwmon/nct6775-core.c
-@@ -1151,14 +1151,12 @@ bool nct6775_reg_is_word_sized(struct nct6775_data *data, u16 reg)
- 	case nct6106:
- 		return reg == 0x20 || reg == 0x22 || reg == 0x24 ||
- 		  (reg >= 0x59 && reg < 0x69 && (reg & 1)) ||
--		  reg == 0xe0 || reg == 0xe2 || reg == 0xe4 ||
--		  reg == 0x111 || reg == 0x121 || reg == 0x131;
-+		  reg == 0xe0 || reg == 0xe2 || reg == 0xe4;
- 	case nct6116:
- 		return reg == 0x20 || reg == 0x22 || reg == 0x24 ||
- 		  reg == 0x26 || reg == 0x28 || reg == 0x59 || reg == 0x5b ||
- 		  reg == 0xe0 || reg == 0xe2 || reg == 0xe4 || reg == 0xe6 ||
--		  reg == 0xe8 || reg == 0x111 || reg == 0x121 || reg == 0x131 ||
--		  reg == 0x191 || reg == 0x1a1;
-+		  reg == 0xe8;
- 	case nct6775:
- 		return (((reg & 0xff00) == 0x100 ||
- 		    (reg & 0xff00) == 0x200) &&
+diff --git a/include/net/netfilter/nf_queue.h b/include/net/netfilter/nf_queue.h
+index 4cf158b5ea698..1aedf2967a56f 100644
+--- a/include/net/netfilter/nf_queue.h
++++ b/include/net/netfilter/nf_queue.h
+@@ -21,6 +21,7 @@ struct nf_queue_entry {
+ 	struct net_device	*physout;
+ #endif
+ 	struct nf_hook_state	state;
++	bool			in_nf_duplicate;
+ 	bool			nf_ct_is_unconfirmed;
+ 	u16			size; /* sizeof(entry) + saved route keys */
+ 
+diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
+index 2579f94e37444..7f3c24dccf015 100644
+--- a/net/netfilter/nf_queue.c
++++ b/net/netfilter/nf_queue.c
+@@ -218,6 +218,7 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
+ 	*entry = (struct nf_queue_entry) {
+ 		.skb	= skb,
+ 		.skb_dev = skb->dev,
++		.in_nf_duplicate = this_cpu_read(nf_skb_duplicated),
+ 		.state	= *state,
+ 		.hook_index = index,
+ 		.size	= sizeof(*entry) + route_key_size,
+@@ -315,21 +316,26 @@ void nf_reinject(struct nf_queue_entry *entry, unsigned int verdict)
+ 	const struct nf_hook_entry *hook_entry;
+ 	const struct nf_hook_entries *hooks;
+ 	struct sk_buff *skb = entry->skb;
++	bool old_in_nf_duplicate;
+ 	const struct net *net;
+ 	unsigned int i;
+ 	int err;
+ 	u8 pf;
+ 
++	local_bh_disable();
++	old_in_nf_duplicate = __this_cpu_read(nf_skb_duplicated);
++
+ 	net = entry->state.net;
+ 	pf = entry->state.pf;
+ 
++	__this_cpu_write(nf_skb_duplicated, entry->in_nf_duplicate);
+ 	hooks = nf_hook_entries_head(net, pf, entry->state.hook);
+ 
+ 	i = entry->hook_index;
+ 	if (WARN_ON_ONCE(!hooks || i >= hooks->num_hook_entries)) {
+ 		kfree_skb(skb);
+ 		nf_queue_entry_free(entry);
+-		return;
++		goto out;
+ 	}
+ 
+ 	hook_entry = &hooks->hooks[i];
+@@ -352,9 +358,7 @@ void nf_reinject(struct nf_queue_entry *entry, unsigned int verdict)
+ 	switch (verdict & NF_VERDICT_MASK) {
+ 	case NF_ACCEPT:
+ 	case NF_STOP:
+-		local_bh_disable();
+ 		entry->state.okfn(entry->state.net, entry->state.sk, skb);
+-		local_bh_enable();
+ 		break;
+ 	case NF_QUEUE:
+ 		err = nf_queue(skb, &entry->state, i, verdict);
+@@ -368,5 +372,8 @@ void nf_reinject(struct nf_queue_entry *entry, unsigned int verdict)
+ 	}
+ 
+ 	nf_queue_entry_free(entry);
++out:
++	__this_cpu_write(nf_skb_duplicated, old_in_nf_duplicate);
++	local_bh_enable();
+ }
+ EXPORT_SYMBOL(nf_reinject);
 -- 
 2.53.0
 
