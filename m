@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385710;
-	b=MGgRltSN+J4BaUhyh8MkXMZzltQQOm9j82SKxOXMKnSOUqnbGmcPPFftTNTXz6D7XeaZ
-	 Zv1WdO1ZQ92OjqFBtDUzvaa98iC+eI8XQnD0Ta6aKnYZi9+R8g+g9jOdlJts+WqZdu13e
-	 dfkjebIAOLh9AIaLndxs81Vu/sKaWjLYaJIAfLU6SpS294nWRIiiQB9CaQrUDq+TmujpR
-	 /YIjw9D4MVRx++3421OSBL1S6p7FZt+nLk7DAHgXo7a0lgCqXcDzFpvywONVZMY5u1wjb
-	 Ohqa0TfO5q/mE5Imw59/evBfcgSaOJ2o1YPMT9PPXgAXmCwipo9O3RDBH/c2vH4v42Q==
+	t=1796385713;
+	b=zrJ7Awq8G0nKlYZM45j+cfZqnW2lU1jdoc81Tc7fBz6sww/2959jDwwqFaCgkhSpP0cP
+	 mDglXE4EoPgtoO34FQox0pHrxFZ+Z+MfaqwIleqsbIZBfUwsRaAHVa3av6jeclSnLfuCm
+	 wz9DRleXZA3OHZkf5s313lWPyHADKCrTFiu86yVbRLUKJnDqX8tsco/0fra7Wo0khQ9hn
+	 caoJoLGtcDjpzBeZPGwybJ10k+J8DR5M2M/zZrwlEO4DXa9Z5dyfpjPvaGg2ig+O2gATZ
+	 Q/PkoV0++0S38cBVpHHPKm0cU7jaAwmMEtxxXOR1XcLaEro3b3WaMrZQahn12AJfUrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385713;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r1HzAbv8Qz7hYWqrl1lTRqvffKfoAyfXw2/CAqKn7Bo=;
-	b=wLevi5snpH7blQ8RMgcQlr04mUfQbnR8fq6jFUrq757rDpOFcrMMxx2n1IgW5HzUpmpv
-	 MUKwSolFU9Lxen0xIBvh6wVZwyRsQj1ED5fP1EtZg/CIWaXaR+r+JdRImUuDUq6dFZwn9
-	 uPnL4Ee1TdMc0tQVUim1aoIh6/NiB8bN6lVDex6JKbHpBFvJXiin/EijPRyCGI1zoKoWH
-	 QMTCzaZCJyUpuPMtAybDWeA5vUXicgTnCl91I1fYvMYyYt6qrHhuJGYBRBAn9P/sR1XCT
-	 piKKPAKwsxGbIecVAb2KYvdjQ5/TLv+UimNK4SlLRmrtPjeMBGbSR05bhJoHYTgEqYQ==
+	bh=qZWetLOGjjj5d6L5Rbl2GQaT0NgP9wKr7PjQYYOzcY0=;
+	b=4HolSE1rcgXbMlYvsIuG+lFhrj+RbhH/qHRXbv9zIxv/f8eCrdghX/tijltc6iA/2ngm
+	 sFlCKcFtqgTMtdNm4a6GbF1OIvTP0Lu9kXuhPZv0/easgrdZzqlQpQtOZRTimk+5cE9qj
+	 4XqqcpYumdGN1LKPjP8o5/7cdEU/wXg6TjP5lGcUlGADAafU8zlAet4+maDrG3s/MXuFO
+	 BNidgha/7EvJtqVKI+QkcHeBORuRr0pMcgWKWZnFy7XYH6KaPcJ1Yrj8qWySSvCBLuTgn
+	 Xn6yHx/FXlKU7eWKjfy4o6ktZKZyeKtyz27tqu4UlCZI0lsoveNvulbaNm0UtOrFolg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OecdmvXX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zWj+BH/y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A48606A322;
-	Fri,  4 Dec 2026 12:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1B2606A322;
+	Fri,  4 Dec 2026 12:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OecdmvXX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427571F000C2;
-	Fri,  4 Dec 2026 12:01:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWj+BH/y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEADC1F000C2;
+	Fri,  4 Dec 2026 12:01:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385710;
-	bh=r1HzAbv8Qz7hYWqrl1lTRqvffKfoAyfXw2/CAqKn7Bo=;
+	s=korg; t=1796385713;
+	bh=qZWetLOGjjj5d6L5Rbl2GQaT0NgP9wKr7PjQYYOzcY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OecdmvXXWbxKNInT7zBKVArTbBcaTm12PhBcVRmI2M8lZtlwZFdFJ3FMnc6cj/RA/
-	 7kNBBQucEMuyVcPOOHV/0k2+KswJS0P+auJiFuN9XGZZoEoo2AgVXeqPVSEuB/lg01
-	 vrVTZII6zLVZIbQwPXR04wsw0xGkncWTLQyE9dRo=
+	b=zWj+BH/yXVLm2Im+TP1JjuClO50nZNKVSHCtVbIC2uvEvR3cOiOMy7xFG4zxRZOwt
+	 wiF7/D/KZ7FpHGk+e0YF2qYvHt60osY3rTgkzoTggTMg6d+2wxpl9ldICGh991Ryh/
+	 rNez0iRPkrH1CezqSA9yG818fJENV2JARWjU2Eio=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	stable <stable@kernel.org>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH 6.6 0661/1167] w1: ds2482: set the strong pull-up with its byte
-Date: Fri,  4 Dec 2026 19:01:28 +0900
-Message-ID: <20261204100719.274460714@linuxfoundation.org>
+Subject: [PATCH 6.6 0662/1167] w1: ds2805: use the bus mutex to talk on the bus
+Date: Fri,  4 Dec 2026 19:01:29 +0900
+Message-ID: <20261204100719.300755313@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,106 +70,69 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit e4f673632fa8292a2922bcfbb39519b08016b382 upstream.
+commit a2e52ccce044e13d2695bb1bbdc07942727f28dd upstream.
 
-The eight channels of a DS2482-800 are eight independent 1-wire masters
-for the w1 core, but share one I2C device. Each bus operation consists of
-several I2C transfers: select the channel, send the command, poll the
-status, set the read pointer, read the result. access_lock keeps the
-operations of the channels apart.
+Since commit b02f8bede217 ("W1: split master mutex to avoid deadlocks.")
+the slave drivers serialise their accesses to the bus with bus_mutex.
+This driver takes the mutex of the master in the callbacks of its eeprom
+file instead.
 
-ds2482_w1_set_pullup() polls the status, writes the configuration and
-polls again without the lock. Polling sets the read pointer of the device
-to the status register. In the middle of a read on another channel, after
-that one has set the pointer to the data register, this makes the read
-return the status instead of the data. The cached copy of the pointer in
-pdev->read_prt can go wrong as well.
+That mutex is held while a slave which has disappeared from the bus is
+removed, which waits for the sysfs callbacks of the slave to return.  A
+callback which is waiting for the mutex at that moment never does: both
+tasks are stuck, and with them the thread of the bus master.
 
-The lock alone is not enough. The strong pull-up is a setting of the
-whole chip which is used up by the next byte. If an operation of another
-channel gets in before the byte it was meant for, that channel gets the
-pull-up, and the sensor converts without power.
+Besides, it does not keep the other slave drivers off the bus, so that two
+transactions can get mixed up on the wire.
 
-So only note the request in ds2482_w1_set_pullup(), and write the
-configuration in ds2482_w1_write_byte(), under the lock and after the
-channel has been selected. The w1 core calls the former right before the
-latter, under the bus mutex of the channel.
-
-Fixes: 9c95bb6f25ff ("w1: ds2482: Added 1-Wire pull-up support to the driver")
+Fixes: f6887531c0c6 ("drivers: w1: Add 1w slave driver for DS28E05 EEPROM")
 Cc: stable <stable@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-3-d2e6bfafb6a4@linuxfoundation.org
+Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-5-d2e6bfafb6a4@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/w1/masters/ds2482.c |   36 +++++++++++++++++++++---------------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+ drivers/w1/slaves/w1_ds2805.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/w1/masters/ds2482.c
-+++ b/drivers/w1/masters/ds2482.c
-@@ -102,6 +102,7 @@ struct ds2482_data;
- struct ds2482_w1_chan {
- 	struct ds2482_data	*pdev;
- 	u8			channel;
-+	bool			spu;	/* strong pullup after the next byte */
- 	struct w1_bus_master	w1_bm;
- };
+--- a/drivers/w1/slaves/w1_ds2805.c
++++ b/drivers/w1/slaves/w1_ds2805.c
+@@ -102,7 +102,7 @@ static ssize_t w1_f0d_read_bin(struct fi
+ 	if (count == 0)
+ 		return 0;
  
-@@ -335,6 +336,19 @@ static void ds2482_w1_write_byte(void *d
- 	if (pdev->w1_count > 1)
- 		ds2482_set_channel(pdev, pchan->channel);
+-	mutex_lock(&sl->master->mutex);
++	mutex_lock(&sl->master->bus_mutex);
  
-+	if (pchan->spu) {
-+		pchan->spu = false;
-+		/* the wait above and this one are crucial, otherwise devices
-+		 * might not be powered long enough, causing e.g. a w1_therm
-+		 * sensor to provide wrong conversion results
-+		 */
-+		/* note: it seems like both SPU and APU have to be set! */
-+		ds2482_send_cmd_data(pdev, DS2482_CMD_WRITE_CONFIG,
-+				     ds2482_calculate_config(DS2482_REG_CFG_SPU |
-+							     DS2482_REG_CFG_APU));
-+		ds2482_wait_1wire_idle(pdev);
-+	}
-+
- 	/* Send the write byte command */
- 	ds2482_send_cmd_data(pdev, DS2482_CMD_1WIRE_WRITE_BYTE, byte);
+ 	/* read directly from the EEPROM in chunks of W1_F0D_READ_MAXLEN */
+ 	while (todo > 0) {
+@@ -123,7 +123,7 @@ static ssize_t w1_f0d_read_bin(struct fi
+ 		off += W1_F0D_READ_MAXLEN;
+ 	}
  
-@@ -419,27 +433,19 @@ static u8 ds2482_w1_reset_bus(void *data
- static u8 ds2482_w1_set_pullup(void *data, int delay)
- {
- 	struct ds2482_w1_chan *pchan = data;
--	struct ds2482_data    *pdev = pchan->pdev;
--	u8 retval = 1;
+-	mutex_unlock(&sl->master->mutex);
++	mutex_unlock(&sl->master->bus_mutex);
  
- 	/* if delay is non-zero activate the pullup,
- 	 * the strong pullup will be automatically deactivated
- 	 * by the master, so do not explicitly deactive it
-+	 *
-+	 * The setting is used up by the next byte on any channel of the chip:
-+	 * ds2482_w1_write_byte() makes it, in one go with the byte.
- 	 */
--	if (delay) {
--		/* both waits are crucial, otherwise devices might not be
--		 * powered long enough, causing e.g. a w1_therm sensor to
--		 * provide wrong conversion results
--		 */
--		ds2482_wait_1wire_idle(pdev);
--		/* note: it seems like both SPU and APU have to be set! */
--		retval = ds2482_send_cmd_data(pdev, DS2482_CMD_WRITE_CONFIG,
--			ds2482_calculate_config(DS2482_REG_CFG_SPU |
--						DS2482_REG_CFG_APU));
--		ds2482_wait_1wire_idle(pdev);
--	}
-+	if (!delay)
-+		return 1;
- 
--	return retval;
-+	pchan->spu = true;
-+	return 0;
+ 	return count;
  }
+@@ -211,7 +211,7 @@ static ssize_t w1_f0d_write_bin(struct f
+ 	if (count == 0)
+ 		return 0;
  
+-	mutex_lock(&sl->master->mutex);
++	mutex_lock(&sl->master->bus_mutex);
  
+ 	/* Can only write data in blocks of the size of the scratchpad */
+ 	addr = off;
+@@ -256,7 +256,7 @@ static ssize_t w1_f0d_write_bin(struct f
+ 	}
+ 
+ out_up:
+-	mutex_unlock(&sl->master->mutex);
++	mutex_unlock(&sl->master->bus_mutex);
+ 
+ 	return count;
+ }
 
 
