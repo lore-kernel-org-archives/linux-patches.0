@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385083;
-	b=0Be+naawrgua1O7VpJLKX6tO/QwfB8iJbKqVNmaQz11kMEzzUe4k+UwOS230YgQGSEoR
-	 N1pasG1YlkISgYdoHMeRQzSBlLQPzwQT3MPqCcbfZfAGUrY3oTeSC9FzJZHg/vt1z81GJ
-	 gqPbN+VQsCeIpUZJiZCy1gE1nH7uK+S+A7Qf/gBkWD5o/CCyJNT1HOi/6og/+RCl/ys7q
-	 0NQG144CtxSkQjo800eGU9CibJKC8bC1mf0Bb+fEMEuOEzGSS9xTnSj8Vpl57y5HhQwdQ
-	 ZBRbqHuyMJ8B7tI6FW7Vv/pWwaVzs3yqABA6NVb7kKp6Ho0IHTGE0Hym0O+MmEnHBpg==
+	t=1796385085;
+	b=gAdid6FYvmCHsuI4vcsDG7bU6k3gP3nwjFKH6vSQ3wXIeTb3k9vx3Nzdcl41XJf8OzxG
+	 I300jKlGqgePjOCpplIK7nm7/aEuZDsDEJuf8nnjCkqsQ7BBx9lN3vcD9mqGkI2vUF6K3
+	 T6pMw3NbCe8kTHnXbnP3vzjD/xUhNCNXLf+6hy/Er6qYs2Pt+LFak3l2j/OCGdrzfKl1q
+	 SqmXKpJVjY7rFQ1Eq2t4gyBvN2oOsw9+aPYJnFxOwD1+50MgG7kHxZIfeAeNFeF5e8nRj
+	 W7Cf9DH+RRDmWfr3+IyU7sINL3crvSzTmqV2cKKcUD6E0CqTZekENIh3pX6NeTjaLig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wHlYIieY4rJFJx9+7Sy58ZnQBB8vhUVSr4oHA5AxHWo=;
-	b=QrFgIl3IWY6U4iXBeGC+zmIqIBbYorKGaUlQDK3qM1BkvWoTYUuD/YgWj4PUEad8AVzO
-	 F7cmGpH8L8IwCGpOjsk3Hvx4kznIlnzTPC9sOmfxV6cLSiGa0m3HqdfBPf6R1pXlU88g1
-	 q0tamfEKX5GKPIEcIpvYdDfCNmhgjfcH8ZRaYSmDwvdI8ZLFmDTbuwb+3MivXmx/1sGzd
-	 Q5W/gJnD2FAxlUrG00Zz8gJNZU8J1Opa+oNUEDsUOu9hQHUx3ovr6SbXe9qz1k6iiTLUZ
-	 VEpHcNp4k8byRbqajnXsivVpps51oXJKajPNqSrDwPQ61C55wIgeUreq9y7KjEVw5qw==
+	bh=o/g+jDReekdDwB9+1ZNoyMAWSovCRHCkN1iXj5zBo78=;
+	b=wwPowW+kusHtjnJsFni2adj2hsjMDwYHyc6rL/2SSJlk0RLQFoXQBc7OMVEAjQWipsgR
+	 Sxa5KhXUgkzBvkNSUdTgDga8AFCNBg4wRkmnjp0lCP3IwDxT1jZ9NxS2DDqe3UWAp8LOu
+	 ZJvPBoPqAw/nPHM4/vjQhuW0YWTgZID67C3lPL5pz0JyEGgJvYN95UmsR69bcpS5rufw2
+	 AvhQ9UaYWjFYHn4ntbsBGyqcJe6Si3C/6lY50gbkM4SC0zs5ZnS4+3mCABJlSIaoR+o0x
+	 t2h8V5E+hJikEVjk1q9y47/DUYgBc6EOm33RykegrE09bBvXQNB8v0CgkCUUZHtt9Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=In3JwOmT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OELbXQqN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16677606A680;
-	Fri,  4 Dec 2026 11:51:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5CA606A32D;
+	Fri,  4 Dec 2026 11:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=In3JwOmT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5801F00936;
-	Fri,  4 Dec 2026 11:51:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OELbXQqN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53461F0093A;
+	Fri,  4 Dec 2026 11:51:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385082;
-	bh=wHlYIieY4rJFJx9+7Sy58ZnQBB8vhUVSr4oHA5AxHWo=;
+	s=korg; t=1796385085;
+	bh=o/g+jDReekdDwB9+1ZNoyMAWSovCRHCkN1iXj5zBo78=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=In3JwOmTO/+IM0t3nOnVYQjy6ybNSvRz9FMXLlCLeqzpoKQFTdfJUCQ9H2MYuDN6f
-	 iPlGCaOyh/8aAWAWeFMp/ZnQZul6k2pCgMVx7aYjANpSSNp0sgbiFtyTIWdhD8Y4Ie
-	 kmtH/bCyH5p/GfEGdxerCH2xoCEnr3LZuZIl+QVc=
+	b=OELbXQqNPq2DrrOJU8fPSNHJBhnDP4jGnz2WGLhV1xbe3NvC196cJ1GP4Z3iuWddo
+	 V2BLJq9JZtzQng2gVM1rV0N1+x2vE6xdBlr1ldzw2AXBEbiREvwpHJvUms2n2313TF
+	 sCB1FSxqfq5eJd4m1BFpnLuW5YebPGVtv/7SGH1k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Lu <chris.lu@mediatek.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Frank Li <Frank.li@oss.nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0410/1167] Bluetooth: btmtk: Validate the firmware layout before parsing it
-Date: Fri,  4 Dec 2026 18:57:17 +0900
-Message-ID: <20261204100712.702682145@linuxfoundation.org>
+Subject: [PATCH 6.6 0372/1167] dmaengine: ste_dma40: Fix cyclic transfer residue
+Date: Fri,  4 Dec 2026 18:56:39 +0900
+Message-ID: <20261204100711.685897717@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,156 +70,238 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Lu <chris.lu@mediatek.com>
+From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit 760ac9d02dce001f2e20c17deb18e7bb63d8355e ]
+[ Upstream commit c80edceff29ee212987c2d2c851b2cb2eb4b477a ]
 
-btmtk_setup_firmware_79xx() reads the section count out of the firmware's
-global descriptor, then walks a 64-byte section map per section and hands
-each section's file-supplied offset and length to the WMT download path.
-None of that is checked against fw->size, so a truncated or corrupted
-file makes the driver read past the end of request_firmware()'s buffer.
-On 32-bit the section count can also wrap the section map size
-calculation.
+DMA40 reads residue from the element count of the currently active LLI.
+For a cyclic transfer this reports at most one period, not the bytes
+remaining until the cyclic buffer wraps.
 
-Add btmtk_fw_validate_layout() to check that the header, global
-descriptor and section map array all fit, and btmtk_fw_validate_section()
-to check one section's offset and length, both written so the size
-arithmetic cannot wrap. A section count of zero is rejected as well: it
-passes every size check but leaves the download loop with nothing to do,
-so the function would report success on hardware it never programmed.
-They are helpers rather than open-coded because the MT7928 CBMCU download
-path added later needs the same arithmetic.
+Once DMA40 advertises burst granularity, DMAengine PCM uses this residue
+directly. For a four-period PCM buffer it consequently reports the
+hardware pointer near three periods after every period interrupt. ALSA
+eventually stops playback with -EIO although DMA period callbacks
+continue.
 
-This is hardening against a corrupted /lib/firmware rather than a bug an
-unprivileged user can trigger, hence bluetooth-next and no Fixes: tag.
-Well-formed firmware files are unaffected.
+Calculate cyclic residue from the current memory-side hardware pointer
+instead. Read the destination pointer for capture and the source pointer
+for playback. Sample the split logical channel pointer coherently and
+retain the last valid residue during relink transitions.
 
-Signed-off-by: Chris Lu <chris.lu@mediatek.com>
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Adjusted the include to the older <asm/unaligned.h> name and dropped the dev_id parameter and MT6639 context that this tree lacks; the validation logic is unchanged. ]
+Make at most three residue sampling attempts: one initial read plus two
+retries. The retries let transient split-register updates or LLI relink
+windows settle, while the limit prevents unbounded polling if hardware does
+not yield a valid pointer.
+
+This avoids counting terminal-count interrupts, which races with hardware
+advancing to the next LLI and cannot account for coalesced interrupt
+status. Also reject cyclic periods that expand into multiple LLIs because
+logical cyclic LLIs each request a terminal-count interrupt and would
+generate more than one callback per period.
+
+Reject invalid cyclic geometries before dividing or constructing the
+scatterlist as well.
+
+Reported-by: Frank Li <Frank.li@oss.nxp.com>
+Closes: https://lore.kernel.org/dmaengine/aq2wIPJW6viUxyy9@SMW015318/
+Fixes: 15c606686541 ("dmaengine: ste_dma40: indicate granularity on channels")
+Assisted-by: LLM
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20260927-dma40-fixes-v7-2-89f595e8851d@kernel.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+[ sashal: Replaced kzalloc_objs() with kcalloc() in dma40_prep_dma_cyclic() because kzalloc_objs() doesn't exist in this tree; the rest matches upstream apart from line offsets. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/btmtk.c | 74 +++++++++++++++++++++++++++++++++++++--
- 1 file changed, 71 insertions(+), 3 deletions(-)
+ drivers/dma/ste_dma40.c | 106 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 101 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
-index 9ab4157be92f9..bf894abd13ee4 100644
---- a/drivers/bluetooth/btmtk.c
-+++ b/drivers/bluetooth/btmtk.c
-@@ -6,6 +6,7 @@
- #include <linux/firmware.h>
- #include <linux/usb.h>
- #include <linux/iopoll.h>
-+#include <linux/overflow.h>
- #include <asm/unaligned.h>
+diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
+index 49d1e907b3437..9e13b97fbc86e 100644
+--- a/drivers/dma/ste_dma40.c
++++ b/drivers/dma/ste_dma40.c
+@@ -71,6 +71,9 @@ struct stedma40_platform_data {
+ /* Maximum iterations taken before giving up suspending a channel */
+ #define D40_SUSPEND_MAX_IT 500
  
- #include <net/bluetooth/bluetooth.h>
-@@ -56,6 +57,67 @@ struct btmtk_section_map {
- 	};
- } __packed;
++/* Maximum attempts to sample a stable cyclic residue position */
++#define D40_RESIDUE_MAX_ATTEMPTS 3
++
+ /* Milliseconds */
+ #define DMA40_AUTOSUSPEND_DELAY	100
  
-+/* Reject a firmware image whose header, global descriptor or section map
-+ * array does not fit in the file, and hand back the validated section
-+ * count, so that the section map walks stay inside the firmware buffer.
-+ */
-+static int btmtk_fw_validate_layout(struct hci_dev *hdev,
-+				    const struct firmware *fw,
-+				    u32 *section_num)
+@@ -370,6 +373,9 @@ struct d40_lli_pool {
+  * @lli_len: Number of llis of current descriptor.
+  * @lli_current: Number of transferred llis.
+  * @lcla_alloc: Number of LCLA entries allocated.
++ * @cyclic_dma_addr: Start address of the cyclic buffer.
++ * @cyclic_buf_len: Length of the cyclic buffer.
++ * @cyclic_residue: Last valid cyclic residue sample.
+  * @txd: DMA engine struct. Used for among other things for communication
+  * during a transfer.
+  * @node: List entry.
+@@ -388,6 +394,9 @@ struct d40_desc {
+ 	int				 lli_len;
+ 	int				 lli_current;
+ 	int				 lcla_alloc;
++	dma_addr_t			 cyclic_dma_addr;
++	size_t				 cyclic_buf_len;
++	size_t				 cyclic_residue;
+ 
+ 	struct dma_async_tx_descriptor	 txd;
+ 	struct list_head		 node;
+@@ -1414,6 +1423,64 @@ static u32 d40_residue(struct d40_chan *d40c)
+ 	return num_elt * d40c->dma_cfg.dst_info.data_width;
+ }
+ 
++static bool d40_current_addr(struct d40_chan *d40c, dma_addr_t *addr)
 +{
-+	const struct btmtk_global_desc *globaldesc;
-+	size_t need;
++	bool dst = d40c->dma_cfg.dir == DMA_DEV_TO_MEM;
++	void __iomem *high_reg;
++	void __iomem *low_reg;
++	u32 low;
++	u32 high;
++	u32 check;
++	int i;
 +
-+	if (fw->size < MTK_FW_ROM_PATCH_HEADER_SIZE + MTK_FW_ROM_PATCH_GD_SIZE) {
-+		bt_dev_err(hdev, "Firmware too small: %zu bytes, need at least %u",
-+			   fw->size,
-+			   MTK_FW_ROM_PATCH_HEADER_SIZE + MTK_FW_ROM_PATCH_GD_SIZE);
-+		return -EINVAL;
++	if (chan_is_physical(d40c)) {
++		*addr = readl(chan_base(d40c) +
++			      (dst ? D40_CHAN_REG_SDPTR : D40_CHAN_REG_SSPTR));
++		return true;
 +	}
 +
-+	globaldesc = (const struct btmtk_global_desc *)(fw->data +
-+			MTK_FW_ROM_PATCH_HEADER_SIZE);
-+	*section_num = le32_to_cpu(globaldesc->section_num);
-+
-+	if (!*section_num) {
-+		bt_dev_err(hdev, "Firmware declares no sections");
-+		return -EINVAL;
++	if (dst) {
++		low_reg = &d40c->lcpa->lcsp2;
++		high_reg = &d40c->lcpa->lcsp3;
++	} else {
++		low_reg = &d40c->lcpa->lcsp0;
++		high_reg = &d40c->lcpa->lcsp1;
 +	}
 +
-+	if (check_mul_overflow((size_t)MTK_FW_ROM_PATCH_SEC_MAP_SIZE,
-+			       (size_t)*section_num, &need) ||
-+	    check_add_overflow(need,
-+			       (size_t)(MTK_FW_ROM_PATCH_HEADER_SIZE +
-+					MTK_FW_ROM_PATCH_GD_SIZE),
-+			       &need)) {
-+		bt_dev_err(hdev, "Firmware section count too large: %u",
-+			   *section_num);
-+		return -EINVAL;
++	for (i = 0; i < D40_RESIDUE_MAX_ATTEMPTS; i++) {
++		high = readl(high_reg) & D40_MEM_LCSP1_SPTR_MASK;
++		low = readl(low_reg) & D40_MEM_LCSP0_SPTR_MASK;
++		check = readl(high_reg) & D40_MEM_LCSP1_SPTR_MASK;
++		if (high == check) {
++			*addr = low | high;
++			return true;
++		}
 +	}
 +
-+	if (fw->size < need) {
-+		bt_dev_err(hdev, "Firmware truncated: %zu bytes, need %zu for %u sections",
-+			   fw->size, need, *section_num);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
++	return false;
 +}
 +
-+/* Reject a section whose payload does not lie within the firmware file. */
-+static int btmtk_fw_validate_section(struct hci_dev *hdev,
-+				     const struct firmware *fw, int index,
-+				     u32 offset, u32 size)
++static bool d40_cyclic_offset(struct d40_chan *d40c, struct d40_desc *d40d,
++			      size_t *offset)
 +{
-+	if (offset > fw->size || size > fw->size - offset) {
-+		bt_dev_err(hdev, "Firmware section %d out of bounds: offset=%u, size=%u, fw_size=%zu",
-+			   index, offset, size, fw->size);
-+		return -EINVAL;
++	dma_addr_t current_addr;
++	dma_addr_t current_offset;
++	int i;
++
++	for (i = 0; i < D40_RESIDUE_MAX_ATTEMPTS; i++) {
++		if (!d40_current_addr(d40c, &current_addr))
++			continue;
++
++		current_offset = current_addr - d40d->cyclic_dma_addr;
++		if (current_offset <= d40d->cyclic_buf_len) {
++			*offset = current_offset;
++			return true;
++		}
 +	}
 +
-+	return 0;
++	return false;
 +}
 +
- static void btmtk_coredump(struct hci_dev *hdev)
+ static bool d40_tx_is_linked(struct d40_chan *d40c)
  {
- 	int err;
-@@ -129,7 +191,6 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
+ 	bool is_link;
+@@ -2204,15 +2271,26 @@ static bool d40_is_paused(struct d40_chan *d40c)
+ 
+ }
+ 
+-static u32 stedma40_residue(struct dma_chan *chan)
++static u32 stedma40_residue(struct dma_chan *chan, dma_cookie_t cookie)
  {
- 	struct btmtk_hci_wmt_params wmt_params;
- 	struct btmtk_patch_header *hdr;
--	struct btmtk_global_desc *globaldesc = NULL;
- 	struct btmtk_section_map *sectionmap;
- 	const struct firmware *fw;
- 	const u8 *fw_ptr;
-@@ -145,11 +206,13 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 		return err;
- 	}
+ 	struct d40_chan *d40c =
+ 		container_of(chan, struct d40_chan, chan);
++	struct d40_desc *d40d;
++	size_t offset;
+ 	u32 bytes_left;
+ 	unsigned long flags;
  
-+	err = btmtk_fw_validate_layout(hdev, fw, &section_num);
-+	if (err < 0)
-+		goto err_release_fw;
+ 	spin_lock_irqsave(&d40c->lock, flags);
+-	bytes_left = d40_residue(d40c);
++	d40d = d40_first_active_get(d40c);
++	if (d40d && d40d->txd.cookie == cookie && d40d->cyclic &&
++	    d40d->cyclic_buf_len) {
++		if (d40_cyclic_offset(d40c, d40d, &offset))
++			d40d->cyclic_residue = d40d->cyclic_buf_len - offset;
++		bytes_left = d40d->cyclic_residue;
++	} else {
++		bytes_left = d40_residue(d40c);
++	}
 +
- 	fw_ptr = fw->data;
- 	fw_bin_ptr = fw_ptr;
- 	hdr = (struct btmtk_patch_header *)fw_ptr;
--	globaldesc = (struct btmtk_global_desc *)(fw_ptr + MTK_FW_ROM_PATCH_HEADER_SIZE);
--	section_num = le32_to_cpu(globaldesc->section_num);
+ 	spin_unlock_irqrestore(&d40c->lock, flags);
  
- 	bt_dev_info(hdev, "HW/SW Version: 0x%04x%04x, Build Time: %s",
- 		    le16_to_cpu(hdr->hwver), le16_to_cpu(hdr->swver), hdr->datetime);
-@@ -164,6 +227,11 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 		dl_size = le32_to_cpu(sectionmap->bin_info_spec.dlsize);
+ 	return bytes_left;
+@@ -2348,8 +2426,13 @@ d40_prep_sg(struct dma_chan *dchan, struct scatterlist *sg_src,
+ 	if (desc == NULL)
+ 		goto unlock;
  
- 		if (dl_size > 0) {
-+			err = btmtk_fw_validate_section(hdev, fw, i,
-+							section_offset, dl_size);
-+			if (err < 0)
-+				goto err_release_fw;
+-	if (sg_next(&sg_src[sg_len - 1]) == sg_src)
++	if (sg_next(&sg_src[sg_len - 1]) == sg_src) {
+ 		desc->cyclic = true;
++		if (desc->lli_len != sg_len) {
++			chan_err(chan, "Cyclic periods must fit in one LLI\n");
++			goto free_desc;
++		}
++	}
+ 
+ 	src_dev_addr = 0;
+ 	dst_dev_addr = 0;
+@@ -2632,11 +2715,18 @@ dma40_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t dma_addr,
+ 		     size_t buf_len, size_t period_len,
+ 		     enum dma_transfer_direction direction, unsigned long flags)
+ {
+-	unsigned int periods = buf_len / period_len;
++	unsigned int periods;
+ 	struct dma_async_tx_descriptor *txd;
++	struct d40_desc *desc;
+ 	struct scatterlist *sg;
++	dma_addr_t buf_addr = dma_addr;
+ 	int i;
+ 
++	if (!buf_len || !period_len || buf_len % period_len)
++		return NULL;
 +
- 			retry = 20;
- 			while (retry > 0) {
- 				cmd[0] = 0; /* 0 means legacy dl mode. */
++	periods = buf_len / period_len;
++
+ 	sg = kcalloc(periods + 1, sizeof(struct scatterlist), GFP_NOWAIT);
+ 	if (!sg)
+ 		return NULL;
+@@ -2651,6 +2741,12 @@ dma40_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t dma_addr,
+ 
+ 	txd = d40_prep_sg(chan, sg, sg, periods, direction,
+ 			  DMA_PREP_INTERRUPT);
++	if (txd) {
++		desc = container_of(txd, struct d40_desc, txd);
++		desc->cyclic_dma_addr = buf_addr;
++		desc->cyclic_buf_len = buf_len;
++		desc->cyclic_residue = buf_len;
++	}
+ 
+ 	kfree(sg);
+ 
+@@ -2671,7 +2767,7 @@ static enum dma_status d40_tx_status(struct dma_chan *chan,
+ 
+ 	ret = dma_cookie_status(chan, cookie, txstate);
+ 	if (ret != DMA_COMPLETE && txstate)
+-		dma_set_residue(txstate, stedma40_residue(chan));
++		dma_set_residue(txstate, stedma40_residue(chan, cookie));
+ 
+ 	if (d40_is_paused(d40c))
+ 		ret = DMA_PAUSED;
 -- 
 2.53.0
 
