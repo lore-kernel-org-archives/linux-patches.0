@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387686;
-	b=TajamPYqOGcR5aZVUOzw/uwTTD4fUw+2RwLr5HYdQI3cPukqq4NYDDJ1UzwGV8hRPxBU
-	 mWYRUwanUWY6IhUMPN2k5BZNTOh1GCpPtcotaOafmqWbVr0R+U5dnXbzncMLtFQyCo/PT
-	 skSnHZAnyf5u5EpMWhHYGsAi4x6PcDUCwfnfgB29hO6GOx0xc3eTqNB3M5X716qUxlHzi
-	 kMkBe/F9O6CT7lEmRzDR9rLgYCGlrUIrFtnbrDFDdh7M1RdugYzuHhC60jKXPg/6zGe9T
-	 KjTJbZAIgpw6WimZo4rDz9GamxE7YehAvONzcvI5UtxLgLTJFH1HK+O8FmtdzBdMF/g==
+	t=1796387688;
+	b=RBuVER5EkJ7mXDqI/r9ZA/+8ipbRg6IL44rFfliNGIa5TeUrDO/LJGq5aNO7c6htSAHz
+	 2+sljZMwcfgBahhK6zRtMP1QjPmE6ZCDZE4ZuPH1pewt+yBCMyyhZKmUWPy/Wgav76v85
+	 rKwAnL897YjA9KSjItpiSp6267QhcWxBaqxq7sHBxOA2ZoEqisIkOmbndbsrVCUM0BDpR
+	 XH3wM85MxtvLsH9V+muAhrecvBEtZquSY/yFPFp67V9CYsjrv41ZQ9OxlyMTc0PZoSRRS
+	 tUHGsSN78Ci2E87FMB4vaj+yzE9bWU6o9/9nQlGGALag9G2ga7jD44Oti/iNLDK42gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387688;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hOCx523VSQvCDSENAXnH1YKQzWgZ7rG21zyqXcgxdY0=;
-	b=iy8uHXw0RIbN7jnCovdAT2SdehjdPmLzh8p6TT2xNk1xDvNWeYOB4BpqwNuHR4UhuhMa
-	 sWNtIeTdmVow77eXHAYKSnUgrvpKRY7H+72//dKn/g4GnAt+E7tJmm0Tj5dw/GBkPXKl4
-	 +ELiH+3TdZmTo5Yu2VZuQszxwxK2jxgkwDb3eNXuFGcP4t2vGPNsFim40ZIkeExyoL04c
-	 KxbEfgxlseOQ6wLTvM0axD42/F76KPNCXG57W58PB1ocS7zjBfwjzCvi5OyYzKNTvghMy
-	 r3m56qy/Ll62aGUF8EldBCwcHnVdPGdQG/eZ10qC3NdPx5bq9pHRvHSawzQa/qn1/MQ==
+	bh=32Az4zyWCF0QIXKx53ST12x0+C4y2ZPpiFbK48WedF8=;
+	b=ijuwugOADzFFZQWk7NBxGZVNJTHinTzjqr7MpqhwmyBhBaZbUJujiymvtiZ0HKOj1XCR
+	 tgbBkyfafmj9aHu10aUAIzlEZHHipbCyDQkdk3Wp3fexp1D1A8B6ctRnWqr7UGvbPEqjp
+	 wdac98g3xQ1mBWwDbAMMfiOOLpISPkK/bb/PukIJQcNJmpR1DuFswF3KIlVByrqFMu7WW
+	 k+ZAJoQsIsDXB+fuGV2WIJxc8M0bKGJKXfSdQeNQvQ2pzDqY0eBTLybWX/USsuHgCGIWg
+	 xvvbj5z+EGDU3Wj9gezYpqoAmlrpFrlHjxBsO5flmkI7HwAtvGvfFEdV034SH0yMwQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QAcS1lP0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hm0gQPeI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE7D606A322;
-	Fri,  4 Dec 2026 12:34:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B587A606A322;
+	Fri,  4 Dec 2026 12:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QAcS1lP0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A872B1F00897;
-	Fri,  4 Dec 2026 12:34:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hm0gQPeI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA1C1F000CE;
+	Fri,  4 Dec 2026 12:34:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387686;
-	bh=hOCx523VSQvCDSENAXnH1YKQzWgZ7rG21zyqXcgxdY0=;
+	s=korg; t=1796387688;
+	bh=32Az4zyWCF0QIXKx53ST12x0+C4y2ZPpiFbK48WedF8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QAcS1lP0H/BayhX/DIzGbaqfMQSgbhyVcBvEAGvj59mrjM9qFfAMIzPZBw8TWGhrj
-	 dlw9M+YcctxYjLDNS+wHN0VtIloD8EqSwu1NdbEPG+R96TufvhZ4ZTliEGYs1Ignlt
-	 pkT2QjzRHw9LpBCoxE+Vlah9WejHn60oTSfE48oE=
+	b=hm0gQPeIV6KvLNLt38Bm7/hAidBKjRHyqgvq+T+/ty1rRe9ZJLVhg7OpSruA8iTLK
+	 kE0AT6cxTTcpkjvsx4m3u7fxTWfzqI/YbM+bGTmSlSe86tuqn0mdvFIa4CxYPHFfag
+	 tGn0lIFsf2LytkL0tQFBcI0Rk1mr1HTIvKyfyAj0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Linus Walleij <linusw@kernel.org>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0347/1059] dmaengine: ste_dma40: Validate fixed physical channel indexes
-Date: Fri,  4 Dec 2026 18:57:58 +0900
-Message-ID: <20261204100653.253681678@linuxfoundation.org>
+Subject: [PATCH 6.1 0348/1059] dmaengine: ste_dma40: Validate memcpy configuration
+Date: Fri,  4 Dec 2026 18:57:59 +0900
+Message-ID: <20261204100653.280825940@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,48 +72,76 @@ Content-Transfer-Encoding: 8bit
 
 From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit 884e01160bc727509b4fdf04e763a86b936df464 ]
+[ Upstream commit 0ac4a90c4805b41013044fdefff051ae59a54302 ]
 
-Fixed physical memcpy allocation uses dma_cfg.phy_channel directly as an
-index into phy_res when use_fixed_channel is set. d40_validate_conf()
-validates dev_type but not the fixed physical channel, allowing an invalid
-configuration to access memory outside the array.
+d40_config_memcpy() builds a default memcpy configuration without passing
+it through d40_validate_conf(). A dev_type supplied through the
+memcpy-channels device tree property can therefore bypass the bounds
+checks added for client configurations.
 
-Validate the fixed physical channel centrally before accepting the channel
-configuration.
+The generic DMA direction enum assigns zero to DMA_MEM_TO_MEM, unlike
+DMA40's old private enum. Allow memory-to-memory directions in the
+validator so checking the generated configuration does not reject all
+memcpy channels.
 
-Fixes: f000df8c5a0e ("dmaengine: ste_dma40: support fixed physical channel allocation")
+Validate the generated memcpy configuration before deriving logical
+channel registers or allocating the channel.
+
+Fixes: 2c2b62d5d911 ("dmaengine: ste_dma40: Replace ST-E's home-brew DMA direction defs with generic ones")
 Reported-by: sashiko-bot@kernel.org
 Closes: https://lore.kernel.org/dmaengine/20260819225008.5F9651F000E9@smtp.kernel.org/
 Assisted-by: LLM
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260927-dma40-fixes-v7-23-89f595e8851d@kernel.org
+Link: https://patch.msgid.link/20260927-dma40-fixes-v7-24-89f595e8851d@kernel.org
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/ste_dma40.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/dma/ste_dma40.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 321e277cdf621..14d36b9dca5c5 100644
+index 14d36b9dca5c5..9276ac7f63eb4 100644
 --- a/drivers/dma/ste_dma40.c
 +++ b/drivers/dma/ste_dma40.c
-@@ -1878,6 +1878,14 @@ static int d40_validate_conf(struct d40_chan *d40c,
+@@ -1857,7 +1857,8 @@ static int d40_validate_conf(struct d40_chan *d40c,
+ 	    d40c->base->gen_dmac.num_event_groups)
+ 		invalid_dev_type = true;
+ 
+-	if (!conf->dir) {
++	if (conf->dir != DMA_MEM_TO_MEM &&
++	    !is_slave_direction(conf->dir)) {
+ 		chan_err(d40c, "Invalid direction.\n");
  		res = -EINVAL;
  	}
+@@ -2152,11 +2153,16 @@ static int d40_allocate_channel(struct d40_chan *d40c, bool *first_phy_user)
+ static int d40_config_memcpy(struct d40_chan *d40c)
+ {
+ 	dma_cap_mask_t cap = d40c->chan.device->cap_mask;
++	int ret;
  
-+	if (conf->use_fixed_channel &&
-+	    (conf->phy_channel < 0 ||
-+	     conf->phy_channel >= d40c->base->num_phy_chans)) {
-+		chan_err(d40c, "Invalid physical channel (%d)\n",
-+			 conf->phy_channel);
-+		res = -EINVAL;
-+	}
+ 	if (dma_has_cap(DMA_MEMCPY, cap) && !dma_has_cap(DMA_SLAVE, cap)) {
+ 		d40c->dma_cfg = dma40_memcpy_conf_log;
+ 		d40c->dma_cfg.dev_type = dma40_memcpy_channels[d40c->chan.chan_id];
+ 
++		ret = d40_validate_conf(d40c, &d40c->dma_cfg);
++		if (ret)
++			return ret;
 +
- 	if (conf->dir == DMA_DEV_TO_DEV) {
- 		/*
- 		 * DMAC HW supports it. Will be added to this driver,
+ 		d40_log_cfg(&d40c->dma_cfg,
+ 			    &d40c->log_def.lcsp1, &d40c->log_def.lcsp3);
+ 
+@@ -2164,6 +2170,10 @@ static int d40_config_memcpy(struct d40_chan *d40c)
+ 		   dma_has_cap(DMA_SLAVE, cap)) {
+ 		d40c->dma_cfg = dma40_memcpy_conf_phy;
+ 
++		ret = d40_validate_conf(d40c, &d40c->dma_cfg);
++		if (ret)
++			return ret;
++
+ 		/* Generate interrupt at end of transfer or relink. */
+ 		d40c->dst_def_cfg |= BIT(D40_SREG_CFG_TIM_POS);
+ 
 -- 
 2.53.0
 
