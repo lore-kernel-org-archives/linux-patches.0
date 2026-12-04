@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382477;
-	b=3RPc9XlZb15w2Ge12hth7fcrPnYqdrdDGarpRYdhLdj/75r2ESBkh846wJiRXxBp5RcD
-	 V3dPyQce2yqi0AMS4CEZbNOIWrMiRntwbW3tLHvQP93b3pVLWr/vKjL9qAsMfG5dTYFXg
-	 zqYc7P5Ai0Rx/ZKIRrz4TtcRRY4oNB/euOdXMgSX0/QdrRM7Yubj3S7P3m4sZLT0YlNAu
-	 ofsMqQujMpsgU39zKnvMGNN9cPqxZfiaYE/Hiwsat0vjDDtiW/iThvOCg2bQRIjp1esii
-	 rAeTldxZPcavEe31ikHTeZ30vQD+to+WxHfm51k7+hgnJShUsrM8eTDiacGibfZgxYA==
+	t=1796382479;
+	b=zqkVuYapFwMTYh9QeBF7RpQkLjy41hGEr9OJuoLdw17lWe1JxSonV6xy2iLVTwKK03QD
+	 H04diHmDbtW98NK8/x/ZqCgwMEswTxnV+AP4zqDiWXaGUtIubBpxEhsd1LSNSshpk7xe7
+	 3Rjxi+bUTXPHywAua6ySit7bRQ1wIWDV8DW4ATzHuqsU8lSH6PO3KtP6EPMou5m+KnThd
+	 IP5b0YP5yTEH4cEZ5eViDoCs8C4eUWQyvcjobouVAZd7lTlT8UfK+NznbESRTBxCxBvDn
+	 +LdsDh8ZVjJOnJ0iBCPJsHlb/UUEjg7GRErw8rRFTyqjXBLs61lGaKUfROlTX1z/22Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OKLfisar32ry4CEn899z2reeeLANHsCUNizqkmXEHsQ=;
-	b=Wr7obdTbCx+x+coQEqaynRcKtglUz9yhfVTzNJYDdcOPD+LbOnbYzolCRecih4o5qVzx
-	 AUx1OVWVOE08FDc/ZCC3NdB7yw/RB+oKK59ATrQ1uxYtN0iAXmAbPAjBug1c4E7o/h964
-	 FYifACjT6VV+8AxK25opGZhe/KrJ/xU6uD0EkCqfCR4gGi3c3rMtTgfXMjFcj9ACwXcW2
-	 aR9RYH1gIarnDZYYWtBtg8W4R5+AQJ/trfKif2Au3wGn5qmk8ibCY4YkIwqaVW1A59wgo
-	 i49UhzWoN4LCP6sVmNe5l0AVQUbwffJkE8n1wBC4iPspghTsKZTly22GDY4hFdixO2A==
+	bh=yTKkSvaWSclavTNgasHPtpu/Bfl6oSf36S9xwr5EqJw=;
+	b=uremkvNze/XO7JaKOWMpBNdm16PI9w5xBHRCyBT/IvvNVidOKlTnDVhfjIv9DDOZAxdY
+	 Mot21HLuDHXTqzr+bwtMopkpND6RHuJLc/E263Xy2pxBxxhjs6a0QcVZkpmmZLAuYtsXa
+	 eiSz4LvYOQvwRXtYvcjHins/yHEhMvVSx3jTYpTHxfkeaKdTEDjb6c0qcwYNEWcoGDA5k
+	 hdWxTtYV48ot3SxGhHfWsYjSHuY8GnF6rfjh6R5pZNV2rZ4MGPcmMJ9wkp/0zYtqbvzUR
+	 UEvtXR0rEGxebE2/w7NFIhFEf2QR9qSxqki2/NHMetIgVbMS6aqXq+qZRgSb/fDS+tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U85ElK5b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mYvn8ECS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A079606A322;
-	Fri,  4 Dec 2026 11:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71935606A322;
+	Fri,  4 Dec 2026 11:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U85ElK5b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BA951F00936;
-	Fri,  4 Dec 2026 11:07:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mYvn8ECS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDF431F000C2;
+	Fri,  4 Dec 2026 11:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382477;
-	bh=OKLfisar32ry4CEn899z2reeeLANHsCUNizqkmXEHsQ=;
+	s=korg; t=1796382479;
+	bh=yTKkSvaWSclavTNgasHPtpu/Bfl6oSf36S9xwr5EqJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U85ElK5bxPj77ddOpmo0eTzzQTqBOzmoxEZhEGSGHZR4ILWzFNx0yb5/TUx7IvPOm
-	 LbWAWO/DttnkMb9AeK1mHA7yJFVPuEsuBnoc9cTxhS6lLJYb+SqEDxqtRg/co2N1Rz
-	 q4npxZ4BzP96H4mLFz+k8qng2BNOlW0nzBBFyoEU=
+	b=mYvn8ECSq/Bv76IowA3q7GwIYsuIJWbz3L/aIrMGX+ZERLxfaS9tjqW0X6x7tmlry
+	 qhB3YP8fmhWsqax0ncN8Y2zb/eH+xdT1Og+YQrOSYzAIOn9ntbRWOwCa8vT3QFU/x8
+	 u9gk5Fw3XeLMfSz4mWMWLuN8R1O8xOXq/GVZZ4js=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 471/703] ipv6: mcast: use skb_set_transport_header_careful() in ipv6_mc_check_exthdrs()
-Date: Fri,  4 Dec 2026 19:06:10 +0900
-Message-ID: <20261204100640.323096946@linuxfoundation.org>
+	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>
+Subject: [PATCH 6.18 472/703] ipvs: ftp: skip conntrack templates in ip_vs_ftp_out
+Date: Fri,  4 Dec 2026 19:06:11 +0900
+Message-ID: <20261204100640.348375706@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,52 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
 
-commit 425b1fe50b71628299d33faff28057e7fa4c60c7 upstream.
+commit 4656934d460da68382cf91766a1ff2d0610554ae upstream.
 
-skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
-reserved as the "not set" value. skb_set_transport_header() silently
-truncates an offset that does not fit.
+A CT target hooked after conntrack attaches its template to a packet
+that conntrack left without an entry. On an IPVS FTP PASV/EPSV reply,
+ip_vs_ftp_out() then mangles with the template and creates an
+expectation with the template as master. Deleting the CT rule frees
+the template and leaves the expectation, so a later expectation flush
+reads freed memory:
 
-ipv6_mc_check_exthdrs() stores the offset returned by ipv6_skip_exthdr(),
-which depends on the extension headers found in the packet. Should the
-value be truncated, ipv6_mc_check_icmpv6() and ipv6_mc_check_mld_msg()
-would then validate and parse the MLD message at the wrong place.
+  BUG: KASAN: slab-use-after-free in nf_ct_unlink_expect_report
 
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
-(24576 bytes), so this needs a large skb->data - skb->head on top of it,
-for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain. No reproducer was written,
-this is hardening.
+Reachable with CAP_NET_ADMIN in a user namespace.
 
-Use skb_set_transport_header_careful() and treat such a packet as
-broken (-EINVAL).
+Skip templates, as nft_ct and nfnetlink_queue do.
 
-Fixes: 9afd85c9e455 ("net: Export IGMP/MLD message validation code")
+Fixes: f4bc17cdd205 ("ipvs: netfilter connection tracking changes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261113124625.4010206-3-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+Acked-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/mcast_snoop.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/netfilter/ipvs/ip_vs_ftp.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/ipv6/mcast_snoop.c
-+++ b/net/ipv6/mcast_snoop.c
-@@ -56,7 +56,8 @@ static int ipv6_mc_check_exthdrs(struct
- 	if (nexthdr != IPPROTO_ICMPV6)
- 		return -ENOMSG;
+--- a/net/netfilter/ipvs/ip_vs_ftp.c
++++ b/net/netfilter/ipvs/ip_vs_ftp.c
+@@ -369,7 +369,7 @@ static int ip_vs_ftp_out(struct ip_vs_ap
+ 	buf_len = strlen(buf);
  
--	skb_set_transport_header(skb, offset);
-+	if (!skb_set_transport_header_careful(skb, offset))
-+		return -EINVAL;
+ 	ct = nf_ct_get(skb, &ctinfo);
+-	if (ct) {
++	if (ct && !nf_ct_is_template(ct)) {
+ 		bool mangled;
  
- 	return 0;
- }
+ 		/* If mangling fails this function will return 0
 
 
