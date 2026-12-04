@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385169;
-	b=jS5qmQJO5W0mzrallrgw1HxpzLjaRZCAR+T3pYrWs8rvJ0HsT6FOKlXXQL1CzPrgR82s
-	 qWe+1JzqK2P4XYGp2Yf11jcCBQjHbrgRJKlB76xBKDKks/0jKX5JgyNVnKjr9a14y99It
-	 OrLTUZyS7FYS8mRjY3SlUCR/nOfSu9uBlCBnNHeTXpSsabr2VD5z3F2YJTlUDQRSoI9tv
-	 seBMVG9iwFTT/xmWCkQfl1xBEAqahlg9qAWZ4Gz4/tmxDvKVX0qNtWq+nUmzUBj6gLe+Y
-	 AI1i6433ydqDpMcbl8lvIiZjQU1XcAOAq0SXXbpGWe+Q2BUAubuRhAVJqKrnKofSdFw==
+	t=1796385172;
+	b=cs0IyWFlofSO6ssjMm17UVjPoI7hwminPsJ+R/iNuymRa8sXtjB587PmWVVGwcPrDZ1v
+	 9UO1eWr3CuT4UnuLT4Kg31iP5BPa00j3FUfhxOkHrB8YF8hXyTyg4tDRgcORcZAdCrCdM
+	 LOH76roi2GjpoPJTzBcWIyWzn1F0g4iif2xOT427LKzBih9WxRg0tnThrcHrOflxdcZuc
+	 KDdzZ1YTlyVhkMSN8XYIVpD8B+B8pWajZV8/lXi3bmMgstIXeS5DVt+c3MPbogdg6TgQA
+	 uCJfNAVj5muJahW24OJoa8UXLqXUcsceKmqpreG6W0piV7rc6xmmPo0BswTLPj8gchg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385172;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KM2WKUiq+vsz1a5o5WQRzqUNmGvjxS/rXuT4LlPNwKU=;
-	b=K4c3a3GK8k95J8XF4Y+q+Rtn/+idu9+C8wwyBLb7NvLTPnHGEHxc/QP7EzXI/7Fh1fn8
-	 zQ0UXuC0gpmNRUHEcmtB71U3meDljmxuaTN8kariqIvTkS/8EzHlGo1RyMUWHy561elHS
-	 hHZJfzWI1R24y/loO5rKUgsD9KXizWE5Ro9YqtP5j7aa0o59uZc9GXDBXOF5P7jpxMUi3
-	 vb0tRqYoKaH8TwrDpfkOFsiK9IRjMUzB2Qz8scFoeUdBKaBfATZ9QxXe1lneOJFuX52EI
-	 LYtUD0ex5muOcDUeo7fy2lUIT/UD2vhnT90Jgo3Y03nkwHZgZ47WbCMZtav2yy/wgJQ==
+	bh=BNYUI+iZDPf/b3gvl7nkERXtYTgpNMUxouQezLCYaSc=;
+	b=YGqHqdjjP+1fG3P1TW9D8s+DXZm2yhA8yAaW/LZeq6bFxSRMVz30vZwhIOqfp+AEqRdR
+	 AtIbyLboVA0ZLIsJBuT5eWWEIabKv0gWfDtjI7sKPqlnWevFqh24LH1D6trRa9oUH6J15
+	 L7ZgGK0+Kn6MGAXo0IpEg+EnCEMHMzXHjRK6FaY+M0LQ6D7GMHSkVeoRKniWaMM/7sXWe
+	 3D9XgWcSCWxboUXGrLneDG57rDOh9fThPuT0kP7vOayVDzR2QL4RMYLF2PXgzo8a/jTs2
+	 Pa64/2hq6qx+3zGK0x02c/mDPNhX3+NPP7K9115xi09q6rF1ucwvN9TEuc6sQXr9YIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="e+0Rb/im";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NE4zCtbb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72D0606A322;
-	Fri,  4 Dec 2026 11:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DCF606A322;
+	Fri,  4 Dec 2026 11:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e+0Rb/im
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFE91F000C2;
-	Fri,  4 Dec 2026 11:52:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NE4zCtbb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6108B1F000CE;
+	Fri,  4 Dec 2026 11:52:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385169;
-	bh=KM2WKUiq+vsz1a5o5WQRzqUNmGvjxS/rXuT4LlPNwKU=;
+	s=korg; t=1796385171;
+	bh=BNYUI+iZDPf/b3gvl7nkERXtYTgpNMUxouQezLCYaSc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e+0Rb/imYcnXWYYnDyzCxfXi5r5czV2Mi5WaGCV5s8qHTdqII3PVTGpaXvY/RLViU
-	 rj8Bq8pkKBFnGR0FWcS+zb8bkI3QkuYzsCB9lewTnR9Ukb8iCQbLDFxt8aUw3ZckbM
-	 FSlRIPhTl0VYN0lOkf4bwvbSviLRYaBWxZ3Bouqo=
+	b=NE4zCtbbevBJC5xTgtldN3Pi0Jwh+ORjAe8Dicn2Po4wgLxSaAatyjF7FHzcgkgbr
+	 Cly4fi3iresbhTUOG48PlhcOI7h2oS3E3pmTk2NrcbmicHGh3U/jvELc0HNf2CYF7V
+	 mj1J+Dm0lIMmJoFZKePEo7eHSgATZaH/xWENQ7gs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Igor Velkov <iav@iav.lv>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0446/1167] net: phy: marvell: keep WOL_EIE across interrupt reconfiguration
-Date: Fri,  4 Dec 2026 18:57:53 +0900
-Message-ID: <20261204100713.632467507@linuxfoundation.org>
+Subject: [PATCH 6.6 0447/1167] ip6mr: clear skb->cb[] in reg_vif_xmit()
+Date: Fri,  4 Dec 2026 18:57:54 +0900
+Message-ID: <20261204100713.659102529@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,227 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit f434191f93884c9de58c38f18ac7fc7f1fdf9e42 ]
+[ Upstream commit 238164201431a425e48dfcb8e9a59de63caf175b ]
 
-marvell_config_intr() rewrites the whole interrupt enable register, so
-the config_intr call from phy_init_hw() on resume silently cleared
-WOL_EIE on the 88E1318S and 88E1510: m88e1318_get_wol() still reported
-WAKE_MAGIC, but a matched magic packet was no longer routed to INTn and
-the board did not wake.
+reg_vif_xmit() hands the skb to ip6mr_cache_report() as an
+MRT6MSG_WHOLEPKT report. skb_realloc_headroom() copies skb->cb[]
+into the report, which is queued to the mroute socket, where
+rawv6_recvmsg() reads it as IP6CB.
 
-Bit 7 of that register is WOL_EIE only on these two PHYs; on others,
-such as the 88E1111, it enables a FIFO error interrupt. So give the
-88E1318S and 88E1510 their own config_intr and handle_interrupt, and
-leave the shared callbacks unchanged.
+By the time the pim6reg device transmits the packet, skb->cb[] is
+not IP6CB anymore: qdisc_pkt_len_init() overwrites iif and ra,
+and any qdisc installed on the device (fq, fq_codel, pie, cake...)
+or a tc BPF program writing skb->cb[] fills the area holding
+dst0, srcrt, dst1, lastopt and flags.
 
-m88e1318_set_wol() now records whether WoL is enabled, and both it and
-the new config_intr derive WOL_EIE from that state under the MDIO bus
-lock. WOL_EIE stays set across config_intr while WoL is enabled, except
-when the PHY has an interrupt line and interrupts are being disabled,
-as in phy_free_interrupt(): INTn is then the PHY IRQ, and nothing would
-read IEVENT after free_irq() to release it. The bit is set again once
-interrupts are re-enabled. phy_probe() still clears a WOL_EIE left by a
-previous boot, since WoL starts out disabled. The new handler also
-claims WoL events, so they do not go unacknowledged when the PHY IRQ is
-in use.
+Since commit dd433671fef3 ("ipv6: validate extension header length
+before copying to cmsg") these stale offsets can no longer cause
+out-of-bounds reads, but the mroute socket can still receive bogus
+IPV6_PKTINFO ifindex and extension header ancillary data.
 
-Helios4 (Armada 388, 88E1512), 7.2.9. With this patch WOL_EIE stays set
-over 3 link down/up cycles, "wol d" clears it, and a magic packet on a
-running board is a handled interrupt. Without it, WOL_EIE is lost on the
-first down/up, survives "wol d", and the magic packet is an unhandled
-interrupt.
+Clear IP6CB before building the report. The skb is freed right
+after, so nothing else depends on its control block.
 
-Fixes: 3871c3876f80 ("mv643xx_eth with 88E1318S: support Wake on LAN")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Tested-by: Igor Velkov <iav@iav.lv>
-Link: https://patch.msgid.link/20261014194818.11640-2-rosenp@gmail.com
+Fixes: 14fb64e1f449 ("[IPV6] MROUTE: Support PIM-SM (SSM).")
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adjusted the struct marvell_priv hunk context because the vct_phase field is missing; the added wol_enabled line is unchanged. ]
+[ sashal: adjusted context to keep the existing rcu_read_lock() line after DEV_STATS_INC() where upstream had a blank line; the added comment and memset are identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/phy/marvell.c | 97 ++++++++++++++++++++++++++++++---------
- 1 file changed, 75 insertions(+), 22 deletions(-)
+ net/ipv6/ip6mr.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/phy/marvell.c b/drivers/net/phy/marvell.c
-index 760d0d2f791ca..4d25c6114c4ea 100644
---- a/drivers/net/phy/marvell.c
-+++ b/drivers/net/phy/marvell.c
-@@ -55,6 +55,8 @@
- #define MII_M1011_IMASK			0x12
- #define MII_M1011_IMASK_INIT		0x6400
- #define MII_M1011_IMASK_CLEAR		0x0000
-+/* WOL Event Interrupt Enable, 88E1318S and 88E1510 only */
-+#define MII_M1011_IMASK_WOL		BIT(7)
- 
- #define MII_M1011_PHY_SCR			0x10
- #define MII_M1011_PHY_SCR_DOWNSHIFT_EN		BIT(11)
-@@ -139,11 +141,6 @@
- #define MII_88E1318S_PHY_MSCR1_REG	16
- #define MII_88E1318S_PHY_MSCR1_PAD_ODD	BIT(6)
- 
--/* Copper Specific Interrupt Enable Register */
--#define MII_88E1318S_PHY_CSIER				0x12
--/* WOL Event Interrupt Enable */
--#define MII_88E1318S_PHY_CSIER_WOL_EIE			BIT(7)
--
- #define MII_88E1318S_PHY_LED_FUNC		0x10
- #define MII_88E1318S_PHY_LED_FUNC_OFF		(0x8)
- #define MII_88E1318S_PHY_LED_FUNC_ON		(0x9)
-@@ -310,6 +307,7 @@ struct marvell_priv {
- 	u32 last;
- 	u32 step;
- 	s8 pair;
-+	bool wol_enabled;
- };
- 
- static int marvell_read_page(struct phy_device *phydev)
-@@ -363,7 +361,8 @@ static int marvell_config_intr(struct phy_device *phydev)
- 	return err;
- }
- 
--static irqreturn_t marvell_handle_interrupt(struct phy_device *phydev)
-+static irqreturn_t __marvell_handle_interrupt(struct phy_device *phydev,
-+					      u16 mask)
- {
- 	int irq_status;
- 
-@@ -373,7 +372,7 @@ static irqreturn_t marvell_handle_interrupt(struct phy_device *phydev)
- 		return IRQ_NONE;
- 	}
- 
--	if (!(irq_status & MII_M1011_IMASK_INIT))
-+	if (!(irq_status & mask))
- 		return IRQ_NONE;
- 
- 	phy_trigger_machine(phydev);
-@@ -381,6 +380,57 @@ static irqreturn_t marvell_handle_interrupt(struct phy_device *phydev)
- 	return IRQ_HANDLED;
- }
- 
-+static irqreturn_t marvell_handle_interrupt(struct phy_device *phydev)
-+{
-+	return __marvell_handle_interrupt(phydev, MII_M1011_IMASK_INIT);
-+}
+diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
+index 26152a710d4ad..8ec6b72675929 100644
+--- a/net/ipv6/ip6mr.c
++++ b/net/ipv6/ip6mr.c
+@@ -625,6 +625,13 @@ static netdev_tx_t reg_vif_xmit(struct sk_buff *skb,
+ 	DEV_STATS_ADD(dev, tx_bytes, skb->len);
+ 	DEV_STATS_INC(dev, tx_packets);
+ 	rcu_read_lock();
 +
-+/* WOL_EIE also routes WoL events to INTn. Keep it set while WoL is enabled,
-+ * unless INTn is the PHY interrupt and that interrupt is being disabled:
-+ * nothing would read IEVENT after free_irq() to release the line.
-+ */
-+static u16 m88e1318_wol_imask(struct phy_device *phydev)
-+{
-+	struct marvell_priv *priv = phydev->priv;
++	/* skb->cb[] holds qdisc/tc state at this point, not IP6CB.
++	 * ip6mr_cache_report() copies it to the report delivered to
++	 * the mroute socket, where it is read as IP6CB.
++	 */
++	memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
 +
-+	if (priv->wol_enabled &&
-+	    (phydev->interrupts == PHY_INTERRUPT_ENABLED ||
-+	     !phy_interrupt_is_valid(phydev)))
-+		return MII_M1011_IMASK_WOL;
-+
-+	return 0;
-+}
-+
-+static int m88e1318_config_intr(struct phy_device *phydev)
-+{
-+	bool enable = phydev->interrupts == PHY_INTERRUPT_ENABLED;
-+	u16 imask;
-+	int err;
-+
-+	if (enable) {
-+		err = marvell_ack_interrupt(phydev);
-+		if (err)
-+			return err;
-+	}
-+
-+	/* Serialise against m88e1318_set_wol() updating wol_enabled */
-+	phy_lock_mdio_bus(phydev);
-+	imask = enable ? MII_M1011_IMASK_INIT : MII_M1011_IMASK_CLEAR;
-+	imask |= m88e1318_wol_imask(phydev);
-+	err = __phy_write(phydev, MII_M1011_IMASK, imask);
-+	phy_unlock_mdio_bus(phydev);
-+	if (err || enable)
-+		return err;
-+
-+	return marvell_ack_interrupt(phydev);
-+}
-+
-+static irqreturn_t m88e1318_handle_interrupt(struct phy_device *phydev)
-+{
-+	return __marvell_handle_interrupt(phydev, MII_M1011_IMASK_INIT |
-+					  MII_M1011_IMASK_WOL);
-+}
-+
- static int marvell_set_polarity(struct phy_device *phydev, int polarity)
- {
- 	u16 val;
-@@ -1869,18 +1919,27 @@ static void m88e1318_get_wol(struct phy_device *phydev,
- static int m88e1318_set_wol(struct phy_device *phydev,
- 			    struct ethtool_wolinfo *wol)
- {
-+	struct marvell_priv *priv = phydev->priv;
- 	int err = 0, oldpage;
- 
- 	oldpage = phy_save_page(phydev);
- 	if (oldpage < 0)
- 		goto error;
- 
--	if (wol->wolopts & (WAKE_MAGIC | WAKE_PHY)) {
--		/* Explicitly switch to page 0x00, just to be sure */
--		err = marvell_write_page(phydev, MII_MARVELL_COPPER_PAGE);
--		if (err < 0)
--			goto error;
-+	priv->wol_enabled = !!(wol->wolopts & (WAKE_MAGIC | WAKE_PHY));
- 
-+	/* Explicitly switch to page 0x00, just to be sure */
-+	err = marvell_write_page(phydev, MII_MARVELL_COPPER_PAGE);
-+	if (err < 0)
-+		goto error;
-+
-+	/* Update the WOL interrupt enable */
-+	err = __phy_modify(phydev, MII_M1011_IMASK, MII_M1011_IMASK_WOL,
-+			   m88e1318_wol_imask(phydev));
-+	if (err < 0)
-+		goto error;
-+
-+	if (priv->wol_enabled) {
- 		/* If WOL event happened once, the LED[2] interrupt pin
- 		 * will not be cleared unless we reading the interrupt status
- 		 * register. If interrupts are in use, the normal interrupt
-@@ -1890,12 +1949,6 @@ static int m88e1318_set_wol(struct phy_device *phydev,
- 		if (!phy_interrupt_is_valid(phydev))
- 			__phy_read(phydev, MII_M1011_IEVENT);
- 
--		/* Enable the WOL interrupt */
--		err = __phy_set_bits(phydev, MII_88E1318S_PHY_CSIER,
--				     MII_88E1318S_PHY_CSIER_WOL_EIE);
--		if (err < 0)
--			goto error;
--
- 		err = marvell_write_page(phydev, MII_MARVELL_LED_PAGE);
- 		if (err < 0)
- 			goto error;
-@@ -3434,8 +3487,8 @@ static struct phy_driver marvell_drivers[] = {
- 		.config_init = m88e1318_config_init,
- 		.config_aneg = m88e1318_config_aneg,
- 		.read_status = marvell_read_status,
--		.config_intr = marvell_config_intr,
--		.handle_interrupt = marvell_handle_interrupt,
-+		.config_intr = m88e1318_config_intr,
-+		.handle_interrupt = m88e1318_handle_interrupt,
- 		.get_wol = m88e1318_get_wol,
- 		.set_wol = m88e1318_set_wol,
- 		.resume = genphy_resume,
-@@ -3539,8 +3592,8 @@ static struct phy_driver marvell_drivers[] = {
- 		.config_init = m88e1510_config_init,
- 		.config_aneg = m88e1510_config_aneg,
- 		.read_status = marvell_read_status,
--		.config_intr = marvell_config_intr,
--		.handle_interrupt = marvell_handle_interrupt,
-+		.config_intr = m88e1318_config_intr,
-+		.handle_interrupt = m88e1318_handle_interrupt,
- 		.get_wol = m88e1318_get_wol,
- 		.set_wol = m88e1318_set_wol,
- 		.resume = m88e1510_resume,
+ 	ip6mr_cache_report(mrt, skb, READ_ONCE(mrt->mroute_reg_vif_num),
+ 			   MRT6MSG_WHOLEPKT);
+ 	rcu_read_unlock();
 -- 
 2.53.0
 
