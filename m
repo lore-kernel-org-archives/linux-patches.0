@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381701;
-	b=2ay6VLavswp1L4wkohSlQs77JJcidrYm3dhQ7FNl1s1opfz1QAEtIWXzByY4uw4t2JZ/
-	 JLElTYJoW5mu/PWdESeDq5mI9voQn4gE1PBQrRbkalLoEL9/i+aW5zzb6j3rjNJ+NX1oX
-	 N+BsLupdBREMdf4be4SrPTeQRqPm9DZRC1tY5S/5inkMtVjP5SsHWcywWtBUXcIrjX+DT
-	 J6KY0rZ5xHOmnkrbAHzKNU57lrO+3BgBChsJ54XoiP5XUX9F7gj8wm8VCZR0vsSJ1gXQ0
-	 3+C2Vbsr1N1yrtAptpZRC86FTPsCMwCANgM40C3REw1OhLf17SBWMbDLEF9dRXP8J0g==
+	t=1796381703;
+	b=QwFTVdDK0FTMbUaqKj2Mdzb3jDPUPt8fKPGJ0dVo8QS9IbT2OLFJA7//ND5Pa4CqnNtY
+	 i1MM8xjAnxnLipqRupYznPwHJ9dJtHQtfUVbX67DHDZnEMY+fUb+ygHfuINIjHQUARFJQ
+	 vLeJVsbSvKZKGs36zCJxzwzKEjaEp2Dc0VnpAvivYrAg+b+/rNJEpx7VHb1QxMlpKyvPw
+	 DZsMC5MvJ8x4wzgL7uy1csqvvYXw/YJMEUnNb+RWqtTPyXG+QRPEzbl7bhV0hCP5axUcT
+	 u/8+UeyAdrdkca9CnoLrXXA2BJ2XKmmRMUZr7FtDnqjzr9kqDQck3JSD8ddFr2qQ2/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381703;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YrZ4izrsOKstRWYHU/VsWhxwdnvLKWAuvI6Oq+kEL3w=;
-	b=C+PFQvXomBjYe6FGi9JeKnsGW/ZubTD78PJmT3rOIopiUVZQx9/FL0qLqGV8uKfgBVl2
-	 nt0U0uDNfhzZgpLtLLSgLLbx2OfXmn8VeNlOitfm+ntskuPXv+0cgERl4j/a2U2Vo39Ps
-	 ZG3ydYVvBOBvOwQsqy7tnF6A1iiRfh3wuT6nSZEKxiIruH39W2tqhU+CDpabtFYmyX473
-	 BK7ppokr5uPF2+lNoJvQ+KtqjolyuHOt6BOQbvlSOOa3SUsEVurl/jBvC5nfmZh+eMker
-	 gDQoWFY/VkPqY5zpRMJ43lEv6U1ZQ+M73KA+S0OTWorFzQJfo2i57Lsg2upOmkBlapw==
+	bh=Xdp0X5Mu09Uw7AK6pgcfYTfzA6GbYsd5MkNG51zpdyw=;
+	b=n5Q3eQ1y74oK8pcczz91Cjb+/o2MqXik/atZ61Uvtigc1hLcflWtNqrQ/uEHAmmJJyEf
+	 TfLZ8jpg2dZSJw91GBwpQTtmzmrK4pinuwwUn7gA609DI/Ok10ME4QWk6ppZlUwdXu3de
+	 oJgtOEfrrH9y+04ARmS5TWlysVi6QAKVxwajWC06SHwHXjRqbL2/cO/EHbRpx75qZM8aK
+	 GZeAMMhJcMZ03ZxXyJl+r+00fK2CCPHFgxDh2vRKzTeSpc9VgmsC9hINv0usxs1jN9L2a
+	 G8rzS6Gkn+zUJ9AarmJX4cy87AdyW0hgkdBGwfp7EyIjtprlBASpTiWZY9GeogzJbHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUNcbWdO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qYlnpbi1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B45A606A322;
-	Fri,  4 Dec 2026 10:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C823B606A322;
+	Fri,  4 Dec 2026 10:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUNcbWdO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C328B1F000C2;
-	Fri,  4 Dec 2026 10:55:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qYlnpbi1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4129C1F000C2;
+	Fri,  4 Dec 2026 10:55:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381701;
-	bh=YrZ4izrsOKstRWYHU/VsWhxwdnvLKWAuvI6Oq+kEL3w=;
+	s=korg; t=1796381703;
+	bh=Xdp0X5Mu09Uw7AK6pgcfYTfzA6GbYsd5MkNG51zpdyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FUNcbWdO5bov+yj4M4+p9A7EY1dBSuzsbJDLMxffS4wF2J8S6vQhPXsEYo8Vr+9Ad
-	 ON49PuGNxv1LanNzlpmJpGuVvksy2utUHlKpJyKvxk2HNxKkhmbM+J3a12hrJpthT0
-	 sZGCWC2/mPrH7g0ecBcFWQkecEAOw8RGKKkm977o=
+	b=qYlnpbi1lZRFVm+h0mCC+A9wiTIvx3sflSIn7MRtIJOS4x3tXkQvvLIienTI52Vlm
+	 YE9H9iv1I8k3GpPs0sp3Uu9RtLI704jPbgj6lXFNwmltmmLuA5yIT4r8krNCFAdT4N
+	 NrIH8BzZCPFbquF+wIBeDeiongLKuD5ZRVmBvPOE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Bart Van Assche <bvanassche@acm.org>,
 	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 135/703] drm/msm/gem: Clear nr_ops in lookup_ops() failure path
-Date: Fri,  4 Dec 2026 19:00:34 +0900
-Message-ID: <20261204100631.441120021@linuxfoundation.org>
+Subject: [PATCH 6.18 136/703] drm/msm: Fix a lock leak in msm_ioctl_gem_info_set_metadata()
+Date: Fri,  4 Dec 2026 19:00:35 +0900
+Message-ID: <20261204100631.484777719@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,44 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rob Clark <robin.clark@oss.qualcomm.com>
+From: Bart Van Assche <bvanassche@acm.org>
 
-[ Upstream commit b22f5d783eadbebe90481db0c48cecf719e71dad ]
+[ Upstream commit 1e59855738454b14021b64115f0090eafc7526ae ]
 
-We've already dropped the references taken in the handle lookup loop, so
-we don't want to drop them again in msm_vma_job_free().
+If krealloc() fails, msm_ioctl_gem_info_set_metadata() returns without
+unlocking the GEM object. Fix this by jumping to a new label that
+unlocks the GEM object before the buffer is freed. This bug has been
+detected by the Clang thread-safety analyzer.
 
+Fixes: 1c8c354098ea ("drm/msm: Add error handling for krealloc in metadata setup")
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+Patchwork: https://patchwork.freedesktop.org/patch/763272/
+Message-ID: <9671164f87138a0caf5c69b66129bbd6faf932f8.1793044688.git.bvanassche@acm.org>
 Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
-Patchwork: https://patchwork.freedesktop.org/patch/765324/
-Message-ID: <20261102172001.508440-5-robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/msm/msm_gem_vma.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/msm/msm_drv.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index c4dc0ad036b66..bd3408fcb241d 100644
---- a/drivers/gpu/drm/msm/msm_gem_vma.c
-+++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -1069,7 +1069,6 @@ vm_bind_job_lookup_ops(struct msm_vm_bind_job *job, struct drm_msm_vm_bind *args
+diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
+index 8094e5e7e9a54..2eb5a8520e0eb 100644
+--- a/drivers/gpu/drm/msm/msm_drv.c
++++ b/drivers/gpu/drm/msm/msm_drv.c
+@@ -493,13 +493,14 @@ static int msm_ioctl_gem_info_set_metadata(struct drm_gem_object *obj,
+ 		krealloc(msm_obj->metadata, metadata_size, GFP_KERNEL);
+ 	if (!new_metadata) {
+ 		ret = -ENOMEM;
+-		goto out;
++		goto unlock;
  	}
  
- 	if (ret) {
--		job->nr_ops = 0;
- 		goto out;
- 	}
+ 	msm_obj->metadata = new_metadata;
+ 	msm_obj->metadata_size = metadata_size;
+ 	memcpy(msm_obj->metadata, buf, metadata_size);
  
-@@ -1124,6 +1123,9 @@ vm_bind_job_lookup_ops(struct msm_vm_bind_job *job, struct drm_msm_vm_bind *args
- 		}
- 	}
++unlock:
+ 	msm_gem_unlock(obj);
+ 
  out:
-+	if (ret)
-+		job->nr_ops = 0;
-+
- 	return ret;
- }
- 
 -- 
 2.53.0
 
