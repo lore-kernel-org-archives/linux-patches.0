@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389626;
-	b=BrSqM/p8D4bIh+TkrTge3LyNHUJKvQi+GVkaW/ggu/s/0AbpI9i4uDrJP9WXLiMyZIPC
-	 KIVvXUf+ZD/2acWAYWEObzBHyvdiIRq3+kqcwVcnYODF1QbXzrEbNQ2xAOea3v/reMh3f
-	 lv9rJTddOGMNzsVvEXfB5zwzhZrF081NSaQcp7XiDOKWpNXDPVfrGxz7hlm8GfD5l8oK/
-	 5/5K4DGZXqkvFTj9EmlDCGVC9zHrashhSpiq0qr18AzwEReWQos+XV6qLzhbADSuxk3k+
-	 x3Jn6lMM96yR4gwjVTmXxONKXwJNQV9Iy69WL3+RdtMsUGWYdzGoo6zxFBNFocHspow==
+	t=1796389630;
+	b=cceyYPWjDGxvhp7540Byw1UuabI1Y6LyIRL4ypYCTgJtl10TxbMl5cJM1YvNPuOdgYzY
+	 +4/IrjN0S81zC3ulxewgRTsvYHq0GN+NgiPpvdRfioJ6iorCu9/9xo2DUDpow9Gk0DFky
+	 Z1jtf4b6eBrc9IL/bYdIwnf3xfWbwOkJxw8tgEPrMBeafaBa5Yltb1spUF2hYxrvxgWRi
+	 ZYC61Mml9ePMyLFBtQ3mKkxrW2G1Yqxsr/05G3h4Kt46sRu5dVp689kwSgn5ZqEmzCwY1
+	 ynJnAY5AG0BifqkMBtrTJUZA7/fsnoEa9i//XG0XXEPJ+RhOrYI9mWX7csauoMXZ34g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q0kydX95UqFgTCLdbp+9dGIfE3zB+3jTqo36Jq++XBk=;
-	b=SSGpJ5sgbSiaqAki2ycUzKJVvBJnAKWYWTXbf7rj4wUprO/09WS4KoqK4Vzs9VwyE/x8
-	 TGbIa6TwdIo5shqmrq6YhzHt1U2asl7XSWZRexR4tiVlPhYpDiMTNYK378N6Gbr15WIjY
-	 lnC4WDxtaJ/jWQ0JSZEAeiwX7pqBoEWhdDJFuhcoBs2KKMtEKedUnXOpEEr831R32laHi
-	 ryDmPGhzh9T/Ca/YwAYx/21laNRqlmxrYxRQXVYJTpvw7+rogmz05cM3Ebk467j2GiC3M
-	 FX9ox3J8n1Y2NMf3z74oHJ/ELt4ylJ67ZSeqno+octWZXwfn0z+6OkoQyaJ4OD6vbhA==
+	bh=3t+DI6Rf0w1kxxU00x4P0YSWTvvx+m00BKKA5cYvkus=;
+	b=Rasv/LkSgxyymsmNbZzPPfoKeXGbuYCw92+7dyYWVnhPvJ0RgwNEp/RTijq/GPFy/TKF
+	 4EJippb/n7hkfh4HOSbqaGkM/92scChfm2Qs+y1kXm73PyxhYLXSGodPBmu9f3kTQc6XQ
+	 vsqvBC0NcmUm4C2XGDIJd4FgDoUBC4eyc11ALt4F0JSAKvuFnXkO6Gpnxa8QUUr6J5I+K
+	 O/bCCqpkF59NC7oC1CQbBQ/ObX/NoSlFIBbwJVVc/JDTahiHABBs3bNx75eNzEcPcm6Jt
+	 i+IaEc0QKpEU+TWtPE48faepfP/yD3MTH6FQF69zbjqU4Bl4r7gr0zZJhuVhnC0tfwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qFUrcQm+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z3xn8n7d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EB4606A322;
-	Fri,  4 Dec 2026 13:07:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CD9606A32C;
+	Fri,  4 Dec 2026 13:07:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qFUrcQm+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251561F0092C;
-	Fri,  4 Dec 2026 13:07:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z3xn8n7d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10CA61F0092C;
+	Fri,  4 Dec 2026 13:07:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389626;
-	bh=Q0kydX95UqFgTCLdbp+9dGIfE3zB+3jTqo36Jq++XBk=;
+	s=korg; t=1796389629;
+	bh=3t+DI6Rf0w1kxxU00x4P0YSWTvvx+m00BKKA5cYvkus=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qFUrcQm+0aQpB7kEkUQbJ1fyxZd4Wt/IIgSam6xfgbrAAqFPiLFqCKw1Jzz5MuATz
-	 7zLmAYlhOF8ulb1NFWwUBbcJiR8xNbjGI+CoIfnArGqqaSYQrjqrSgdekFjfVuzZIb
-	 q/89yLv4ouLGnvBRR4fLhrPYGZazd2kV8mQQgSo4=
+	b=Z3xn8n7dkesOypsZIoFB2QK6hV0Ap1NxWIHqc7lrfynMPwHuyDUD/LV7lQNWMW1dj
+	 YU7D6n8CUwNc+maGa2/3Wg7tqQywGnIVazkYvGlyLL/u0QTbQR08vRqsfAw/pm1Ldz
+	 gtDdq7bR+xfJVSpPssULMOLgdl9Kd+sp2q/9n3KE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Minchan Kim <minchan@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Dickson Wu <dickson.wu@certik.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 1025/1059] zram: return errors from read_from_bdev_sync
-Date: Fri,  4 Dec 2026 19:09:16 +0900
-Message-ID: <20261204100710.522671213@linuxfoundation.org>
+	Praneeth Balasubramanian <praneeth@ucsb.edu>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.1 1016/1059] scsi: target: iscsi: Check for existing sessions only after authentication
+Date: Fri,  4 Dec 2026 19:09:07 +0900
+Message-ID: <20261204100710.295595907@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,78 +67,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christoph Hellwig <hch@lst.de>
+From: Praneeth Balasubramanian <praneeth@ucsb.edu>
 
-commit 1e9460d132cc728941621f0f7a7b03a7d1c469af upstream.
+commit 48d3b732e5ad3fffe74e033d9a3cf47ebaa314b0 upstream.
 
-Propagate read errors to the caller instead of dropping them on the floor,
-and stop returning the somewhat dangerous 1 on success from
-read_from_bdev*.
+In the operational-negotiation path (CSG=1), iscsi_target_handle_csg_one()
+calls iscsi_target_check_for_existing_instances() before
+iscsi_conn_authenticated(). An initiator can therefore send a first Login
+PDU with CSG=1, TSIH=0 and no CHAP exchange, carrying the InitiatorName and
+ISID of an existing session. The target reinstates that session, which
+tears down the legitimate initiator's connection. Only afterwards does it
+reject the login with AUTH_FAILED.
 
-Link: https://lkml.kernel.org/r/20230411171459.567614-18-hch@lst.de
-Signed-off-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
-Acked-by: Minchan Kim <minchan@kernel.org>
-Cc: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-[ adapted to 6.1.y: preserve errors in int-valued async helper ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+iscsi_check_for_session_reinstatement() matches on ISID, InitiatorName and
+SessionType only. The InitiatorName is not secret, and open-iscsi ISIDs are
+a fixed OUI followed by a small session counter. A remote peer with no
+credentials can thus repeatedly disconnect a CHAP-authenticated session and
+keep its I/O failing.
+
+The comment above iscsi_target_check_for_existing_instances() already
+states the intended invariant:
+
+  NOTE: We check for existing sessions or connections AFTER the initiator
+  has been successfully authenticated in order to protect against faked
+  ISID/TSIH combinations.
+
+The security-negotiation path (CSG=0) honours this, calling the check only
+once authentication completes. Move the CSG=1 call below the authentication
+check so both paths behave the same. When authentication is not required,
+iscsi_conn_authenticated() returns true and behaviour is unchanged.
+
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneeth@ucsb.edu>
+Link: https://patch.msgid.link/20261029205456.1211532-1-praneethb2002@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/block/zram/zram_drv.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ drivers/target/iscsi/iscsi_target_nego.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 6fc89548dc4e1..ee3fa4f22e426 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -606,9 +606,6 @@ static void zram_page_end_io(struct bio *bio)
- 	bio_put(bio);
- }
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -988,9 +988,6 @@ static int iscsi_target_handle_csg_one(s
+ 		if (iscsi_target_check_first_request(conn, login) < 0)
+ 			return -1;
  
--/*
-- * Returns 1 if the submission is successful.
-- */
- static int read_from_bdev_async(struct zram *zram, struct bio_vec *bvec,
- 			unsigned long entry, struct bio *parent)
- {
-@@ -631,7 +628,7 @@ static int read_from_bdev_async(struct zram *zram, struct bio_vec *bvec,
- 		bio_chain(bio, parent);
+-	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
+-		return -1;
+-
+ 	ret = iscsi_encode_text_output(
+ 			PHASE_OPERATIONAL|PHASE_DECLARATIVE,
+ 			SENDER_TARGET,
+@@ -1014,6 +1011,9 @@ static int iscsi_target_handle_csg_one(s
+ 		return -1;
+ 	}
  
- 	submit_bio(bio);
--	return 1;
-+	return 0;
- }
- 
- #define PAGE_WB_SIG "page_index="
-@@ -820,6 +817,7 @@ struct zram_work {
- 	struct zram *zram;
- 	unsigned long entry;
- 	struct page *page;
-+	int error;
- };
- 
- #if PAGE_SIZE != 4096
-@@ -832,7 +830,7 @@ static void zram_sync_read(struct work_struct *work)
- 	bio_init(&bio, zw->zram->bdev, &bv, 1, REQ_OP_READ);
- 	bio.bi_iter.bi_sector = zw->entry * (PAGE_SIZE >> 9);
- 	__bio_add_page(&bio, zw->page, PAGE_SIZE, 0);
--	submit_bio_wait(&bio);
-+	zw->error = submit_bio_wait(&bio);
- }
- 
- /*
-@@ -854,7 +852,7 @@ static int read_from_bdev_sync(struct zram *zram, struct page *page,
- 	flush_work(&work.work);
- 	destroy_work_on_stack(&work.work);
- 
--	return 1;
-+	return work.error;
- }
- #else
- static int read_from_bdev_sync(struct zram *zram, struct page *page,
--- 
-2.53.0
-
++	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
++		return -1;
++
+ 	if (!iscsi_check_negotiated_keys(conn->param_list))
+ 		if ((login_req->flags & ISCSI_FLAG_LOGIN_NEXT_STAGE3) &&
+ 		    (login_req->flags & ISCSI_FLAG_LOGIN_TRANSIT))
 
 
