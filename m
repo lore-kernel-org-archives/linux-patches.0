@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384338;
-	b=olIcMsXGxOmOz3bCNIjbX8jFUw1goxLaGDKlpAJJdrIxZ/e0I+IL34bCj+eUYtQT2DvG
-	 99xbB9NHfopXhuQY2VmrNjxAkNQn8E+lkJdL0vjmyBxHaGgv/7akkts+CwPh2rpTnqAlN
-	 TLkFrD1dx8Xfyllvpwz+wV0r2L8QCNGLM3gUAk/nrD2cP3hZ9recid/BPSOUZidFe03VQ
-	 KmS2xRhxeIgRhXE5wydsrxzMErzgb1uhU6GhxYQfak325FiBcXUEx8DWjKOHNCDYvRl2u
-	 6z8H+kyRRWSwqgSBFOQv6T1a02IHf7EE0IG3sEJXdUykVEqhZfRq0E1xQ1ntrA6uikw==
+	t=1796384340;
+	b=qKfaT8g9G62t17IhaGmn9Yyg7qB65Ot26WEHsM4nFzMwYgpLmxps0WOVjOzw6UEBcsez
+	 Shc7wUWmDhb0oUMXju303E0HqOwPysh5/F8cwXixrM7AksjXkQjSDfz/u6SMONrVeuVGl
+	 e1HzEbcIDD6OdlKmGUzYL2Tgi2QJkK8AaRn6oPVFhrZBnZwLIki3ZXdud6wZ4V3rT/ck7
+	 vsfVghFepo7yynraClDR3oqQNn9stNp+qVDJq5/72a8YQlH+UZsb+KS5ubO+iFFYohk2f
+	 ScriETDbyPJWkHZz4+m8Yt0C8CG8TRDSyHASrRnomENOug2quI165X5hLp/GKRxp6Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xmjsTmorRPT0EewMAva+JiKEejsnVgvdq7HYZLzF5Ko=;
-	b=QeUYVEiTuYoMRP/sxFpyKaWO1MpXfBDy9XJ8tBxcKSu3JcC+6WkTUWNhcczk/KsINj7F
-	 J3Yx5juJiH3AAzverFYj0K57i4h1hdw7z7+6L94CeP0c/xZ0n/uUZVGUKYeRUCunUus35
-	 lOLKgbAe0/iXf82GPJREejeVTWu8EkEeisHKTi9nJT4xGcCRGerZlpAZHrVx5Motgvj0N
-	 lccFKO7AjMEaDP/NQW3RQIqGi24Pzu1lgBnpUiqCUFGSpfTzErelpGudk8acpKaxc7NLF
-	 702rSfOATb6ZWmkp68rcnzHc0YOO8nvH8cZJMeGKH7zTXC1O7M5JzDIk+6Zm2nHGuEg==
+	bh=QIt5rvjEMfdamVZfaqUCw8tOxUVVqITInAKVh7HwWgQ=;
+	b=nrJu6j8cbGf6Mj2alZCTjDPSGXVWxniBLG7agwEOlU+o1Z4ldnHn+6wPg2AY69F19oY0
+	 zG3KqRUxG8JYFBalZOtZKwF1NQ433wVySUbyZhjZN/K/AUXuiOqvFgVCr7mLHzhUU1hoi
+	 sOrYSLLgbeMEyNDvCmopOQ91cOmSuNx3lIYMiAggYu3ztrNskflAH1GMS46V7PdRz+JQM
+	 xthboNAk4rZ5IFWDQ2mU08EFmhGJPKhs4omyYZ/toi6QoHXtXsRlOR7zUozLEhHopOsR0
+	 zx9igDW86CQem7N3OspM+We6lpEdZYJJ6PYRNBs3oTjSZzfgvL/vivsHgFLWm10SfVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uqXfkKIo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kPsFPqTa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C54606A322;
-	Fri,  4 Dec 2026 11:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FDD606A335;
+	Fri,  4 Dec 2026 11:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uqXfkKIo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2711F000C2;
-	Fri,  4 Dec 2026 11:38:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kPsFPqTa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B011F00A02;
+	Fri,  4 Dec 2026 11:38:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384337;
-	bh=xmjsTmorRPT0EewMAva+JiKEejsnVgvdq7HYZLzF5Ko=;
+	s=korg; t=1796384340;
+	bh=QIt5rvjEMfdamVZfaqUCw8tOxUVVqITInAKVh7HwWgQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uqXfkKIo4+zxeqo1iClMPB49ai7GZzg5xXVz5BWLad/Hbj273CuDLmSTMP5z0VR7F
-	 gZtHTTuvakwd1bQQWNr/dWnTpvoFURtQwtkfpdC4j/NxxW0t3OOPyvHBGV0GCwwZIv
-	 rktvSNx9IuOc9CgDd3W2dbJFudhAsvfPkRizm7v0=
+	b=kPsFPqTavY0Bjd2k1C71EOSHPyWSjw6kO9CLy2rcQ1/N8O5dn446nF2XJMGF8gUzb
+	 jtj41uZ1cgq11h6msV9BHbTk94kkRRQZl/tWs9S7sYWIytC59C2QMv+dd3uW0KT9z4
+	 L9Vwt78lKOm7ENFoBc06AcArdxzFGwQDmC6rKHjI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiang Mei <xmei5@asu.edu>,
-	Daniel Borkmann <daniel@iogearbox.net>,
+	Chris Mason <mason@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0075/1167] bpf: Reset skb->cb after an lwt prog pushes an IP header
-Date: Fri,  4 Dec 2026 18:51:42 +0900
-Message-ID: <20261204100704.033368411@linuxfoundation.org>
+Subject: [PATCH 6.6 0066/1167] bpf, cgroup: Keep the skb network offset signed
+Date: Fri,  4 Dec 2026 18:51:33 +0900
+Message-ID: <20261204100703.801758673@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,108 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit b3ad42f6183286ab376389a5d26edf7ee3bdba27 ]
+[ Upstream commit 3f9780d62dd1112ca15b5ae73568d29d42ccc950 ]
 
-IPCB(skb)->opt holds the offsets from the network header to the IPv4
-options. But bpf_lwt_push_ip_encap() moves the network header and does not
-change IPCB(skb). Then ip_forward_options() and __ip_options_echo() use the
-old offsets on the pushed header. Thus the kernel corrupts the skb and the
-stack. If the family changes, the kernel also reads IP6CB(skb) as
-IPCB(skb), or the reverse. With CONFIG_IPV6_MIP6, it reads IPSKB_FORWARDED
-as frag_max_size and adds a needless fragment header.
+cgroup_skb progs see a packet from its network header. While they run,
+__cgroup_bpf_run_filter_skb() moves skb->data there. It assumes that the
+network header is not after skb->data. It negates skb_network_offset(skb)
+and pushes skb->data by this offset. The offset is an unsigned int.
 
-Reset skb->cb after the prog. bpf_lwt_push_ip_encap() cannot do it, because
-bpf_prog_run_save_cb() can restore skb->cb. For IPv4 in IPv4, clear
-IPCB(skb)->opt as ip_tunnel_xmit() does. If the family changes, clear the
-cb of the new family but keep iif, because ip6_forward() gets the input
-device from it. Behind a VRF, skb->skb_iif is the VRF device and cannot
-replace iif. Do nothing for IPv6 in IPv6, as in seg6_do_srh_encap().
+But ip6mr_cache_report() and bpf_lwt_xmit_reroute() can pass an skb that
+has data before the network header. Then the offset wraps. On a 64-bit
+kernel skb->data is then far below skb->head.
 
-Do the reset in bpf_input() only after a push. Without a push,
-ip_forward_options() needs the offsets. Do it in bpf_xmit() before each
-reroute, because an lwt_xmit prog can also change the options. Thus after a
-reroute without a push, ip_options_fragment() leaves the options in all
-fragments, and ICMP errors echo none. After BPF_OK or BPF_REDIRECT the skb
-goes to a device, thus bpf_xmit() does no reset. The inner IPv4 checksum
-can still be wrong after ip_rcv_options() changes an option.
+skb->len has 32 bits and wraps to the correct value, thus only skb->data is
+wrong. A read of packet data faults or gets other memory.
 
-Fixes: 52f278774e79 ("bpf: implement BPF_LWT_ENCAP_IP mode in bpf_lwt_push_encap")
-Reported-by: Xiang Mei <xmei5@asu.edu>
-Suggested-by: Daniel Borkmann <daniel@iogearbox.net>
+Keep the offset in an int. Pull skb->data when the network header is after
+it. Otherwise push it, as today.
+
+Fixes: 3007098494be ("cgroup: add support for eBPF programs")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-23-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261101190535.1454146-15-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/lwt_bpf.c | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ kernel/bpf/cgroup.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index ed5bafe584128..fde1b4a2f4aac 100644
---- a/net/core/lwt_bpf.c
-+++ b/net/core/lwt_bpf.c
-@@ -84,6 +84,32 @@ static int run_lwt_bpf(struct sk_buff *skb, struct bpf_lwt_prog *lwt,
- 	return ret;
- }
- 
-+/*
-+ * skb->cb still describes the IP header that was the first one before the
-+ * prog ran. The option offsets in IPCB(skb)->opt are wrong for a pushed
-+ * header, and a header of the other family needs the other layout. iif
-+ * stays: behind a VRF skb->skb_iif is the L3 master and not the port.
-+ * bpf_lwt_push_encap() cannot do this, because bpf_prog_run_save_cb() can
-+ * restore skb->cb after the prog.
-+ */
-+static void bpf_lwt_reset_cb(struct sk_buff *skb, __be16 proto)
-+{
-+	int iif;
-+
-+	if (skb->protocol == proto) {
-+		if (proto == htons(ETH_P_IP))
-+			memset(&IPCB(skb)->opt, 0, sizeof(IPCB(skb)->opt));
-+	} else if (skb->protocol == htons(ETH_P_IP)) {
-+		iif = IP6CB(skb)->iif;
-+		memset(IPCB(skb), 0, sizeof(*IPCB(skb)));
-+		IPCB(skb)->iif = iif;
-+	} else {
-+		iif = IPCB(skb)->iif;
-+		memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
-+		IP6CB(skb)->iif = iif;
-+	}
-+}
-+
- static int bpf_lwt_input_reroute(struct sk_buff *skb)
+diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+index 1fb1831d102ac..0e2e64ce2a630 100644
+--- a/kernel/bpf/cgroup.c
++++ b/kernel/bpf/cgroup.c
+@@ -1438,7 +1438,7 @@ int __cgroup_bpf_run_filter_skb(struct sock *sk,
+ 				struct sk_buff *skb,
+ 				enum cgroup_bpf_attach_type atype)
  {
- 	int err = -EINVAL;
-@@ -116,6 +142,8 @@ static int bpf_lwt_input_reroute(struct sk_buff *skb)
- static int bpf_input(struct sk_buff *skb)
- {
- 	struct dst_entry *dst = skb_dst(skb);
-+	__be16 proto = skb->protocol;
-+	unsigned int len = skb->len;
- 	struct bpf_lwt *bpf;
- 	int ret;
+-	unsigned int offset = -skb_network_offset(skb);
++	int offset = skb_network_offset(skb);
+ 	struct sock *save_sk;
+ 	void *saved_data_end;
+ 	struct cgroup *cgrp;
+@@ -1453,7 +1453,15 @@ int __cgroup_bpf_run_filter_skb(struct sock *sk,
+ 	cgrp = sock_cgroup_ptr(&sk->sk_cgrp_data);
+ 	save_sk = skb->sk;
+ 	skb->sk = sk;
+-	__skb_push(skb, offset);
++
++	/*
++	 * The program sees the packet from its network header on, on
++	 * whichever side of skb->data that header lies.
++	 */
++	if (offset > 0)
++		__skb_pull(skb, offset);
++	else
++		__skb_push(skb, -offset);
  
-@@ -124,6 +152,9 @@ static int bpf_input(struct sk_buff *skb)
- 		ret = run_lwt_bpf(skb, &bpf->in, dst, NO_REDIRECT);
- 		if (ret < 0)
- 			return ret;
-+		/* An lwt_in prog can change the length only with a push. */
-+		if (skb->len != len)
-+			bpf_lwt_reset_cb(skb, proto);
- 		if (ret == BPF_LWT_REROUTE)
- 			return bpf_lwt_input_reroute(skb);
+ 	/* compute pointers for the bpf prog */
+ 	bpf_compute_and_save_data_end(skb, &saved_data_end);
+@@ -1495,7 +1503,10 @@ int __cgroup_bpf_run_filter_skb(struct sock *sk,
+ 			ret = -EFAULT;
  	}
-@@ -303,6 +334,8 @@ static int bpf_xmit(struct sk_buff *skb)
- 		case BPF_REDIRECT:
- 			return LWTUNNEL_XMIT_DONE;
- 		case BPF_LWT_REROUTE:
-+			/* An lwt_xmit prog can also write to the options. */
-+			bpf_lwt_reset_cb(skb, proto);
- 			return bpf_lwt_xmit_reroute(skb);
- 		default:
- 			return ret;
+ 	bpf_restore_data_end(skb, saved_data_end);
+-	__skb_pull(skb, offset);
++	if (offset > 0)
++		__skb_push(skb, offset);
++	else
++		__skb_pull(skb, -offset);
+ 	skb->sk = save_sk;
+ 
+ 	return ret;
 -- 
 2.53.0
 
