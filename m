@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386531;
-	b=lwQWf3jZ38YJ1w1bHcwFTqGMOHqjA2IHMAzvGYD3NT8qtaT+mFzM+sufyXFU+7yXhzeb
-	 bbrZXYOJ5mI6q6YprPPLym14bFTH7zrWRKiMNbA+tiKM/DztaLyEESksBvETm/st4wM/N
-	 WzkRRnqeb/0MdbU+JxXUX2YqzoFwJHz/lqH/Yur6aTZS/0i3rh2zAhru8Tm9NMi2t3AXm
-	 fB6CQtBZjbkzJ+dVgdIwFejDw1FhasFqRvq8Z2oex4M7u/+ja4DppWYwAW4yJkkfLlf9h
-	 aPgBl9/yvzIaAf5N41Qf7rgFCmUflb1sUArKI1i8JhVJv7iT/b4GucW0SOQHLOmwDIw==
+	t=1796386533;
+	b=pDy5V7T7Da5C4vloYz6mCpCQ5xRuERsuDtW9N3EuaSB8McwIqUR3g2cR/ZJkKTXzi3l7
+	 1w51yWxEW5SjRbO9urB7r7TrSHyTecRDIbX7iF8H8DZ+1IXp/BTH+pIhJ3dnvWccYK2bx
+	 yRVCFKVA5RQ3hsdgExtlAuS/XHSxhI3ka5DTlNKuJR1gHHFeOBYnydw8UtpfYaOFmQx0M
+	 G5nZCMEvpxYDxwbSkmGU0x0VV8hYv+Rzaebr6JNOcV1Is/wviwUrgzr+wOHY9eSY2hlDX
+	 G9Nl+OMKwRiGUE2I00O5f8CD9bcOUTnE9QUs++/KIfG2a+qAiToQFjNpoOaA0jtwQ1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0DqjfgR1WsQymNZrYj3+ZVp2HmKUEXtZ1KVkmRue9Vo=;
-	b=uF5XUh0XguAjzcRtw82VKANFR/2QslBG+5Tjhogll3jiGK5G7L322Cpty26wtVeukP0I
-	 +Gb4cLtoCwbT7hxBRhiaDdd2pmgwk7jNrY6mQmaREwee9lFuFSorGM+K8KnQi7CPRkfIt
-	 yc+XMJtaQrunCuyvm1HzHWtB2XpZY92hwyJMiyvlOZ8NRizsyS6gpr8HNbUHamcVbDrNX
-	 LNPPxqtAUDxSIzIOhqjEK7GaqFprgcqjfvk0ro4nMWgHD+4xf08OU681QUbUvWIoADk1y
-	 sQP0KCPushNR5wQx/ldLeEK2KPvjXT1DhR1UQgF6pVpsx+IvJdLEOkMaPxGiM1SP3/w==
+	bh=eDIHQKgj/FGHJRrFf4/MWqKdD9iZ8Km5rbtjVvDF60g=;
+	b=mxeT+91z04YUHVzlvgIe9xMIeFlbD+3KXvv+/SVg0Q4+X8EbEsh8OsKWmmFMTQ2m+dT6
+	 yZ9+9iiQ1lvDIQXEEex1X1R4eWzYT2oIqqY1FMWop6eBBUNXEIrOosYd1hR0/XacPOP2o
+	 DC5b+R2di97SgpHmyOlXQkKzy2KB1iPpJAiI4wXknVWIvOjVbrQfhy+U33TU0OGsgCxeo
+	 6+O/KZGHjU7kB6tz6UDG7uu33Ftg/rA7dXPDGLNilvYZ7E+4uAxJi+zz7C5z8+t80s/H6
+	 /majmoNyC5Aiev7FUKYmHWT2Ym+4J6FMnalZmwpK5QDbpQqPV39MlWuOd7u2EgEEfog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IMZukPRh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u+WDwzQP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315A3606A32D;
-	Fri,  4 Dec 2026 12:15:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BDE606A682;
+	Fri,  4 Dec 2026 12:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IMZukPRh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C1D91F00934;
-	Fri,  4 Dec 2026 12:15:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u+WDwzQP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29541F0093A;
+	Fri,  4 Dec 2026 12:15:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386531;
-	bh=0DqjfgR1WsQymNZrYj3+ZVp2HmKUEXtZ1KVkmRue9Vo=;
+	s=korg; t=1796386533;
+	bh=eDIHQKgj/FGHJRrFf4/MWqKdD9iZ8Km5rbtjVvDF60g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IMZukPRh/Qonh5cQuOxkD/kNaNgG5owed2ByNJDavO+L0cX7J2XLgGar4ak7tecnv
-	 QKSrLijhCGfUEMhPSLYyIg3VI28DJA3m5MyfaK6HL0pUgLAwf9Qy0SpUqSQwG/TWAd
-	 cBMuaHqx32ppRlrsUkzeb2Z2UEMx0/+PEBVPuDGA=
+	b=u+WDwzQP+ZiABIbmzTKaW40A9Ias5TX5zF1idvCcdeXz133lpVxeAewXMItHQGdpy
+	 qoO3OM0yOheT1oH+rcztMKXKuJsLyI5opg8ZIbbwv5qwWsQr/zABSUSbo7dH7aFQyT
+	 /UiwvRjjLvIEC49+GjFHZuxW2/R6E5cHhbXhOEa8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vladimir Popov <popov.nkv@gmail.com>,
-	Zack Rusin <zack.rusin@broadcom.com>
-Subject: [PATCH 6.6 1002/1167] drm/vmwgfx: fix NULL pointer dereference in vmw_validation_bo_fence()
-Date: Fri,  4 Dec 2026 19:07:09 +0900
-Message-ID: <20261204100728.309916779@linuxfoundation.org>
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Subject: [PATCH 6.6 1003/1167] drm/vmwgfx: log missing primary planes only once
+Date: Fri,  4 Dec 2026 19:07:10 +0900
+Message-ID: <20261204100728.334436659@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,72 +67,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vladimir Popov <popov.nkv@gmail.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-commit 06f8a6708a98dff199ef7ea553b092efc38b4eab upstream.
+commit f01848d84577e5860a187eea64f5321acaf1f893 upstream.
 
-If vmw_execbuf_fence_commands() call fails in
-vmw_kms_helper_validation_finish(), it sets *p_fence = NULL. If
-ctx->bo_list is not empty, the caller, vmw_kms_helper_validation_finish(),
-passes the fence through a chain of functions to dma_fence_is_array(),
-which causes a NULL pointer dereference in dma_fence_is_array():
+Stop filling kernel logs due to something that's not even a bug. Some
+igt tests, e.g. kms_flip trigger this message ~17000 times which makes
+all the other diagnostics almost impossible to find.
 
-vmw_kms_helper_validation_finish() // pass NULL fence
-  vmw_validation_done()
-    vmw_validation_bo_fence()
-      ttm_eu_fence_buffer_objects() // pass NULL fence
-        dma_resv_add_fence()
-          dma_fence_is_container()
-            dma_fence_is_array() // NULL deref
+Just inform the user about this condition once and let it through
+afterward.
 
-Fix this by adding a NULL check in vmw_validation_bo_fence(): if the fence
-is NULL, fall back to ttm_eu_backoff_reservation()to safely release
-the buffer object reservations without attempting to add a NULL fence to
-dma_resv. This is safe because when fence is NULL, vmw_fallback_wait()
-has already been called inside vmw_execbuf_fence_commands() to synchronize
-the GPU.
-
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Fixes: 038ecc503236 ("drm/vmwgfx: Add a validation module v2")
+Fixes: a60ccade88f9 ("drm/vmwgfx: Fix crtc's atomic check conditional")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Popov <popov.nkv@gmail.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20260414105529.9883-1-popov.nkv@gmail.com
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Link: https://patch.msgid.link/20261029215540.3008997-1-zack.rusin@broadcom.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_validation.h |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_kms.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_validation.h
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_validation.h
-@@ -134,16 +134,23 @@ vmw_validation_bo_reserve(struct vmw_val
-  * vmw_validation_bo_fence - Unreserve and fence buffer objects registered
-  * with a validation context
-  * @ctx: The validation context
-+ * @fence: Fence with which to fence all buffer objects taking part in the
-+ * command submission.
-  *
-  * This function unreserves the buffer objects previously reserved using
-- * vmw_validation_bo_reserve, and fences them with a fence object.
-+ * vmw_validation_bo_reserve, and fences them with a fence object if the
-+ * given fence object is not NULL.
-  */
- static inline void
- vmw_validation_bo_fence(struct vmw_validation_context *ctx,
- 			struct vmw_fence_obj *fence)
- {
--	ttm_eu_fence_buffer_objects(&ctx->ticket, &ctx->bo_list,
--				    (void *) fence);
-+	/* fence is able to be NULL if vmw_execbuf_fence_commands() fails */
-+	if (fence)
-+		ttm_eu_fence_buffer_objects(&ctx->ticket, &ctx->bo_list,
-+					    (void *)fence);
-+	else
-+		ttm_eu_backoff_reservation(&ctx->ticket, &ctx->bo_list);
- }
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
+@@ -956,9 +956,8 @@ int vmw_du_crtc_atomic_check(struct drm_
+ 	 * some actual rendering so give a clue as why it's blank.
+ 	 */
+ 	if (new_state->enable && !has_primary)
+-		drm_dbg_driver(&vmw->drm,
+-			       "CRTC without a primary plane will be blank.\n");
+-
++		drm_info_once(&vmw->drm,
++			      "CRTC without a primary plane will be blank.\n");
  
- /**
+ 	if (new_state->connector_mask != connector_mask &&
+ 	    new_state->connector_mask != 0) {
 
 
