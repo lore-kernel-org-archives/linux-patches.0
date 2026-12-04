@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385836;
-	b=n60VI+zaCH/hkLi0116KVXoJyR71US3h/P7jF5F2YbBYwWW3nOE1K4TqUJW1pbW+Abzf
-	 sgsooVSSyiW+D//VW1vGPRY26dGVAZwrX+GG+IhrBcIPjIO/MJHey/rCB++yAtEnGXCzO
-	 Ydd8cqoMYcKEZctWeJQU0NtAThIyUBMFtd0qalSArPhprD+TG5w6+uCG87yerZuFIJVnl
-	 xjMA9UyBFNxdPpR27Num5YScNbXpubX/roZ38idLwKlsV2k2QTZ/wvK8eLOQirkCZywlD
-	 /7f7tVtYv7P2OZO0lARB4l/SAh4abzRj+ISixJsw4W9gDziAAWfmGr+DTb7NeLvob+A==
+	t=1796385838;
+	b=28SVQIbWjIzDfy7Yq9AHJ8rKdqqncLZ77AjdUfeGxYBbwPSSV8Ry7fxGV1S8QANc+Axv
+	 swZjV2SJZf6Ps9d4a0EqyvhJKIbnt4yP7OG0nG+bwo98/x87ma/ZZugf2QKlbtQE1pE7e
+	 WDYokhqio3mvUyvloBK2IdUIiSUjur/lImM1w1wN49YV4l6G29amDengtFYVP5qRY4BIv
+	 4QNPAntW6t2lWQAGBZE52MUEY/mwhJmfki+HDr5/V93t4CojMBDK2JkKVRkQhpfYWzg5j
+	 Gm+XMNu8pobCNqkpAU4Y0xEJM6j7qu3PZdx4ppHrbkxRVDttYMk5vznaHLbzxZzqCNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JJCqxDbiQQ5cHJK/kYey0aykUt3fZcJs1qCsLNbfPrc=;
-	b=e5SQzh/EUwZbxC1Z1Bg2oY4Rb0KQs+dkxr00Dfb4Jpdfh4DhlFskunTs9k/CowZdawwR
-	 nOrZbzCjgxZRyOSUDMzBuk+duDRyfBPjWkY0dVTS6JKdT8V4XhfVYdq2QItj4U6o+Clb7
-	 S9q+bvtkPAIZ2NiebJyMusS2gG9vk8k8qtr/x8YC6vEF57RvvrQUNGahOY8L0TSjsX65e
-	 u3v2IxVkLzzGHEgHUQlJID5cgnkmmypZlyJdU4wmxrzdDD/NG29NIsykanBWuyYFiS1OP
-	 qHpGSylm3hpAHKqRFlTc1NP/7TnJX7G50JBnHNTa151Th/i7mqjHpD4FNKKpytFg4zg==
+	bh=r38owpeFLyd8wTquNAMb7cMHpn7Q/L1jMsfFdoXCODU=;
+	b=3flWznKeSk1ncGVhu19S7Ci8S01pEAfZzURriAC+RAWR1f2Xj8USBIKc4nmUExM4lCAe
+	 ai3uD5D9pXyCJeVVRQ3ECoc9/JWZqd4yvZYlNnFJ/h43r8kF+QKNqpMttxQlbBcMXY0d9
+	 e42XZn06j2e7+yp3oyo+YK9LoXdV9WZLJtvmboZdFCUZ884/BaQv7p3suCl9p+yGZRBOg
+	 tM/pnfwEJ5ZklitJgO+Nn8KZNy5Kk3TpKp1faVCLpPDKHuuTatSXMuuezVKwSxhglZZqU
+	 Ck9u8z1jf8jZGEHHvw0hbnFF5VW+ri5b8rsBZR1BtVuPu5Lh7offdWCHrXjbUaXZqnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mZvnYRYQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bp8jjuZv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1D2606A32D;
-	Fri,  4 Dec 2026 12:03:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949F4606A322;
+	Fri,  4 Dec 2026 12:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mZvnYRYQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C982D1F000C2;
-	Fri,  4 Dec 2026 12:03:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bp8jjuZv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F551F000C2;
+	Fri,  4 Dec 2026 12:03:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385836;
-	bh=JJCqxDbiQQ5cHJK/kYey0aykUt3fZcJs1qCsLNbfPrc=;
+	s=korg; t=1796385838;
+	bh=r38owpeFLyd8wTquNAMb7cMHpn7Q/L1jMsfFdoXCODU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mZvnYRYQpeIGUimPZL/FHnljUGXcXvW52Y9m6NMDzrv/+Vb/ZyhRIYNMdwjVRhk4M
-	 c0+tm3LRUg/NFOP2laMLqroagvHNxWH5JVc1K7BIUaYk75mjef6EXu3S/Nsj0v+jCU
-	 SgCvdewGhn/z1bGoa7x4IjMM+IY9LrCpWoSZ62Kc=
+	b=Bp8jjuZvtZ75oYKLtVuxvpPswSmAxS+3c4baVSRxQdFKG1O8FfxY86h4G4r0T+oOD
+	 fLQcWpWPexPG3Cueqjb5U5IxmWvYYcJlxrFyPsce0eEuKU5OeSBrzwTb0KxZ47eCzD
+	 /Ex1N5nTvWU2GV2XVrgNzgt6Ro9ANVzYoL0vdRhE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namhyung Kim <namhyung@kernel.org>,
 	Kyle Huey <khuey@kylehuey.com>,
 	Ingo Molnar <mingo@kernel.org>,
+	Will Deacon <will@kernel.org>,
 	Song Liu <song@kernel.org>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Luo Gengkun <luogengkun@huaweicloud.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0711/1167] perf/bpf: Call BPF handler directly, not through overflow machinery
-Date: Fri,  4 Dec 2026 19:02:18 +0900
-Message-ID: <20261204100720.586605404@linuxfoundation.org>
+Subject: [PATCH 6.6 0712/1167] perf/bpf: Remove unneeded uses_default_overflow_handler()
+Date: Fri,  4 Dec 2026 19:02:19 +0900
+Message-ID: <20261204100720.613970741@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -75,140 +75,127 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyle Huey <me@kylehuey.com>
 
-[ Upstream commit f11f10bfa1ca23b32020b2073aa13131a27978fe ]
+[ Upstream commit 76f6d58845829e5d6ef55532e67a323e7d30c26e ]
 
-To ultimately allow BPF programs attached to perf events to completely
-suppress all of the effects of a perf event overflow (rather than just the
-sample output, as they do today), call bpf_overflow_handler() from
-__perf_event_overflow() directly rather than modifying struct perf_event's
-overflow_handler. Return the BPF program's return value from
-bpf_overflow_handler() so that __perf_event_overflow() knows how to
-proceed. Remove the now unnecessary orig_overflow_handler from struct
-perf_event.
+Now that struct perf_event's orig_overflow_handler is gone, there's no need
+for the functions and macros to support looking past overflow_handler to
+orig_overflow_handler.
 
 This patch is solely a refactoring and results in no behavior change.
 
-Suggested-by: Namhyung Kim <namhyung@kernel.org>
 Signed-off-by: Kyle Huey <khuey@kylehuey.com>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Acked-by: Will Deacon <will@kernel.org>
 Acked-by: Song Liu <song@kernel.org>
 Acked-by: Jiri Olsa <jolsa@kernel.org>
 Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/r/20240412015019.7060-5-khuey@kylehuey.com
+Link: https://lore.kernel.org/r/20240412015019.7060-6-khuey@kylehuey.com
 Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/perf_event.h |  6 +-----
- kernel/events/core.c       | 27 +++++++++++----------------
- 2 files changed, 12 insertions(+), 21 deletions(-)
+ arch/arm/kernel/hw_breakpoint.c   |  8 ++++----
+ arch/arm64/kernel/hw_breakpoint.c |  4 ++--
+ include/linux/perf_event.h        | 17 +++--------------
+ 3 files changed, 9 insertions(+), 20 deletions(-)
 
+diff --git a/arch/arm/kernel/hw_breakpoint.c b/arch/arm/kernel/hw_breakpoint.c
+index dc0fb7a813715..054e9199f30db 100644
+--- a/arch/arm/kernel/hw_breakpoint.c
++++ b/arch/arm/kernel/hw_breakpoint.c
+@@ -626,7 +626,7 @@ int hw_breakpoint_arch_parse(struct perf_event *bp,
+ 	hw->address &= ~alignment_mask;
+ 	hw->ctrl.len <<= offset;
+ 
+-	if (uses_default_overflow_handler(bp)) {
++	if (is_default_overflow_handler(bp)) {
+ 		/*
+ 		 * Mismatch breakpoints are required for single-stepping
+ 		 * breakpoints.
+@@ -798,7 +798,7 @@ static void watchpoint_handler(unsigned long addr, unsigned int fsr,
+ 		 * Otherwise, insert a temporary mismatch breakpoint so that
+ 		 * we can single-step over the watchpoint trigger.
+ 		 */
+-		if (!uses_default_overflow_handler(wp))
++		if (!is_default_overflow_handler(wp))
+ 			continue;
+ step:
+ 		enable_single_step(wp, instruction_pointer(regs));
+@@ -811,7 +811,7 @@ static void watchpoint_handler(unsigned long addr, unsigned int fsr,
+ 		info->trigger = addr;
+ 		pr_debug("watchpoint fired: address = 0x%x\n", info->trigger);
+ 		perf_bp_event(wp, regs);
+-		if (uses_default_overflow_handler(wp))
++		if (is_default_overflow_handler(wp))
+ 			enable_single_step(wp, instruction_pointer(regs));
+ 	}
+ 
+@@ -886,7 +886,7 @@ static void breakpoint_handler(unsigned long unknown, struct pt_regs *regs)
+ 			info->trigger = addr;
+ 			pr_debug("breakpoint fired: address = 0x%x\n", addr);
+ 			perf_bp_event(bp, regs);
+-			if (uses_default_overflow_handler(bp))
++			if (is_default_overflow_handler(bp))
+ 				enable_single_step(bp, addr);
+ 			goto unlock;
+ 		}
+diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
+index c94dcffb7e83d..559bf7b5f0f09 100644
+--- a/arch/arm64/kernel/hw_breakpoint.c
++++ b/arch/arm64/kernel/hw_breakpoint.c
+@@ -663,7 +663,7 @@ static int breakpoint_handler(unsigned long unused, unsigned long esr,
+ 		perf_bp_event(bp, regs);
+ 
+ 		/* Do we need to handle the stepping? */
+-		if (uses_default_overflow_handler(bp))
++		if (is_default_overflow_handler(bp))
+ 			step = 1;
+ unlock:
+ 		rcu_read_unlock();
+@@ -742,7 +742,7 @@ static u64 get_distance_from_watchpoint(unsigned long addr, u64 val,
+ static int watchpoint_report(struct perf_event *wp, unsigned long addr,
+ 			     struct pt_regs *regs)
+ {
+-	int step = uses_default_overflow_handler(wp);
++	int step = is_default_overflow_handler(wp);
+ 	struct arch_hw_breakpoint *info = counter_arch_bp(wp);
+ 
+ 	info->trigger = addr;
 diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b504d7eec86fd..f3bf97c4877bf 100644
+index f3bf97c4877bf..43033a651bc0b 100644
 --- a/include/linux/perf_event.h
 +++ b/include/linux/perf_event.h
-@@ -809,7 +809,6 @@ struct perf_event {
- 	u64				(*clock)(void);
- 	perf_overflow_handler_t		overflow_handler;
- 	void				*overflow_handler_context;
--	perf_overflow_handler_t		orig_overflow_handler;
- 	struct bpf_prog			*prog;
- 	u64				bpf_cookie;
+@@ -1336,8 +1336,10 @@ extern int perf_event_output(struct perf_event *event,
+ 			     struct pt_regs *regs);
  
-@@ -1352,10 +1351,7 @@ __is_default_overflow_handler(perf_overflow_handler_t overflow_handler)
- #ifdef CONFIG_BPF_SYSCALL
- static inline bool uses_default_overflow_handler(struct perf_event *event)
+ static inline bool
+-__is_default_overflow_handler(perf_overflow_handler_t overflow_handler)
++is_default_overflow_handler(struct perf_event *event)
  {
--	if (likely(is_default_overflow_handler(event)))
--		return true;
++	perf_overflow_handler_t overflow_handler = event->overflow_handler;
++
+ 	if (likely(overflow_handler == perf_event_output_forward))
+ 		return true;
+ 	if (unlikely(overflow_handler == perf_event_output_backward))
+@@ -1345,19 +1347,6 @@ __is_default_overflow_handler(perf_overflow_handler_t overflow_handler)
+ 	return false;
+ }
+ 
+-#define is_default_overflow_handler(event) \
+-	__is_default_overflow_handler((event)->overflow_handler)
 -
--	return __is_default_overflow_handler(event->orig_overflow_handler);
-+	return is_default_overflow_handler(event);
- }
- #else
- #define uses_default_overflow_handler(event) \
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 047c0eaf18464..dcc4d4f07912f 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -9605,9 +9605,9 @@ static inline bool sample_is_allowed(struct perf_event *event, struct pt_regs *r
- }
- 
- #ifdef CONFIG_BPF_SYSCALL
--static void bpf_overflow_handler(struct perf_event *event,
--				 struct perf_sample_data *data,
--				 struct pt_regs *regs)
-+static int bpf_overflow_handler(struct perf_event *event,
-+				struct perf_sample_data *data,
-+				struct pt_regs *regs)
- {
- 	struct bpf_perf_event_data_kern ctx = {
- 		.data = data,
-@@ -9628,10 +9628,8 @@ static void bpf_overflow_handler(struct perf_event *event,
- 	rcu_read_unlock();
- out:
- 	__this_cpu_dec(bpf_prog_active);
--	if (!ret)
--		return;
- 
--	event->orig_overflow_handler(event, data, regs);
-+	return ret;
- }
- 
- static int perf_event_set_bpf_handler(struct perf_event *event,
-@@ -9667,8 +9665,6 @@ static int perf_event_set_bpf_handler(struct perf_event *event,
- 
- 	event->prog = prog;
- 	event->bpf_cookie = bpf_cookie;
--	event->orig_overflow_handler = READ_ONCE(event->overflow_handler);
--	WRITE_ONCE(event->overflow_handler, bpf_overflow_handler);
- 	return 0;
- }
- 
-@@ -9679,15 +9675,15 @@ static void perf_event_free_bpf_handler(struct perf_event *event)
- 	if (!prog)
- 		return;
- 
--	WRITE_ONCE(event->overflow_handler, event->orig_overflow_handler);
- 	event->prog = NULL;
- 	bpf_prog_put(prog);
- }
- #else
--static void bpf_overflow_handler(struct perf_event *event,
--				 struct perf_sample_data *data,
--				 struct pt_regs *regs)
-+static int bpf_overflow_handler(struct perf_event *event,
-+				struct perf_sample_data *data,
-+				struct pt_regs *regs)
- {
-+	return 1;
- }
- 
- static int perf_event_set_bpf_handler(struct perf_event *event,
-@@ -9771,7 +9767,8 @@ static int __perf_event_overflow(struct perf_event *event,
- 		irq_work_queue(&event->pending_irq);
- 	}
- 
--	READ_ONCE(event->overflow_handler)(event, data, regs);
-+	if (!(event->prog && !bpf_overflow_handler(event, data, regs)))
-+		READ_ONCE(event->overflow_handler)(event, data, regs);
- 
- 	if (*perf_event_fasync(event) && event->pending_kill) {
- 		event->pending_wakeup = 1;
-@@ -12126,13 +12123,11 @@ perf_event_alloc(struct perf_event_attr *attr, int cpu,
- 		overflow_handler = parent_event->overflow_handler;
- 		context = parent_event->overflow_handler_context;
- #if defined(CONFIG_BPF_SYSCALL) && defined(CONFIG_EVENT_TRACING)
--		if (overflow_handler == bpf_overflow_handler) {
-+		if (parent_event->prog) {
- 			struct bpf_prog *prog = parent_event->prog;
- 
- 			bpf_prog_inc(prog);
- 			event->prog = prog;
--			event->orig_overflow_handler =
--				parent_event->orig_overflow_handler;
- 		}
- #endif
- 	}
+-#ifdef CONFIG_BPF_SYSCALL
+-static inline bool uses_default_overflow_handler(struct perf_event *event)
+-{
+-	return is_default_overflow_handler(event);
+-}
+-#else
+-#define uses_default_overflow_handler(event) \
+-	is_default_overflow_handler(event)
+-#endif
+-
+ extern void
+ perf_event_header__init(struct perf_event_header *header,
+ 			struct perf_sample_data *data,
 -- 
 2.53.0
 
