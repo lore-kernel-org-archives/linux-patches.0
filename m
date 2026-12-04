@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386945;
-	b=ACGxG8LlcDkgvEB0dKDN1IBfdUKuOyjR3+qnVhZJC/ywT4S57S2AIkO+6jM5qybQOWxp
-	 7zDEa3gznVvd1eekgpG0lTVceLoDuDLbSgQIrFMp22/cqvmzEp6EG0MLQaKr1OIY9/Q1V
-	 4u1q1BFBBzHw0mLO1wLIe600fSMevxD++VhIJNO5O4lr+0WEoti3146mdRUL8daHzEhk2
-	 pMWrVDCQQyRbu6xbYh5RCFqwIAyw6npQ8XT3Xv9VbkKi4AYU3rIKzGcq90afdeBrseCwI
-	 sO9At1VOVFLY9nTvRASe8cgjpFkdiT3z3tl7cf+2OtAwUZ18JNA13evFLcy6/k6GgFg==
+	t=1796386948;
+	b=myEVtAWH2toX7UOXqq/dfDOy+qTHs3F4bB+Wfo4oQmf+HjxY/ZTu3LQEPPw/VXHdkf7e
+	 AXQx3amo8/UYhZWFtz1e8PLH50Wms2Pt6CaSsBTw+1d5R1ooUoSS0XfRVDhPRP3cjd4BR
+	 XgjGful6N+7FSuya/KKSdsnVgjj7tkj2Gf4FyP1FtKtmCZ6BsMPzXof3yFKSvq/l3gC8e
+	 2RfOQEnBuMirpvt7fHYBw/OtCo0Dzic02h2G4ey0iR5fLMwNdr3HasB8b28O2dZVwALU0
+	 Dk+5T3Xutbq81w4V6yOnUR/InaHnsp/aP9gHKxTo+/teAZ+3XbeAk2Wo7iLHs5aGFFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386948;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j4845DN+a36iGmKPlFXXBdt25zWh3NxCU5hXQyztRZE=;
-	b=DG8tofUQoSE+7k4EIhoCJPVc14xWm5sa3/tQEgpCJnRBgcfE4z1y09xx56pCcRLlLW7y
-	 teMXF3Y8qJCR05Sr70f/kPsmSAM3/iE3OmcVh+nbe82zEXM+eJuXlbXmreL0lPLTQ5HWQ
-	 B96z+BXO4Jd6Fb2o2+fz2JTbpRWJk5TAK5wI6L1rLUR2tJbE4q1bkrGTI5zVaFVd2rv1W
-	 O3jUIjYjJXZsMeA6meUdMdVArLtRMZlyZhf5ecV3uVZWcXMf/mj3FLp1UkMDwPSy/ldRW
-	 uMk6wOA8T1rst7VIBQx3HT3iF23rCiLCBiD+6DYP1vLnlsOVoVA9ACFjJyuXIh0UqWw==
+	bh=xCvhVZVx4AZQMu4qwGL6+A7L9N6On/eYMiqut6kddvI=;
+	b=fAK2rwkLaeNdyug7uSx/bAI4WNCnIZzO3FW4xpjTsF3l5WXFXXIZmc+9tmJgW7VmLrE7
+	 ccEgfybRgAjk0Z4Qdo6PBHPiToTOfR4JpUJy3irmFtVY+vB+dOs2oK1tdAAfvOfM1IijN
+	 GkSnGrBeQBCDmY1K7SBhlpN9rmP72em89Orhn01lQadaz09201wR97hj1FBKjJj/YuwuL
+	 O3sMEq3NtRq9nvN3y/C1WP6SkRdv5rjTiT9gLC5eGwGhbs4zowWg462sJaK8FlbmATJt7
+	 hOIesPPXvwbnj5tc2MrkZ0Nija/MC5oBM9U0Vb3IX/wqSKceLv3JOOObqnd/7jRHcSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tBk0PdyM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VamoreYA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2220606A322;
-	Fri,  4 Dec 2026 12:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AC9606A322;
+	Fri,  4 Dec 2026 12:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tBk0PdyM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10BA1F0092C;
-	Fri,  4 Dec 2026 12:22:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VamoreYA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6441F1F00A07;
+	Fri,  4 Dec 2026 12:22:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386945;
-	bh=j4845DN+a36iGmKPlFXXBdt25zWh3NxCU5hXQyztRZE=;
+	s=korg; t=1796386947;
+	bh=xCvhVZVx4AZQMu4qwGL6+A7L9N6On/eYMiqut6kddvI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tBk0PdyMZSOUCHLEeBDbzoRF+YxKxqKDeYLmRdgEm+x+l1ueGytYkTDuKPLaN2ZDm
-	 9HB0l46rcRtdk87crA3YyVFvpNmK4OOe4Xpl7keoCRrXpAyanZQsGpkjhhuSfFiskd
-	 HAh+Qbh3HEaFQjn2i8qqtffGyHu9IEH7wUTdIGjU=
+	b=VamoreYA9CDF/O7pKDeSQTd4vfWqffuTFgR+37PxYYEGm9uYw3dGEKtF3T5Drds59
+	 A+9+rZeHYQ/WFdR0Q6ZVSPkGwA2l1ZperGqhvmHwURpzELD1HDBUiZq3HTfvG5YsPs
+	 BbtrSRcmQ7Zt6m5Si03tZ2OkDzohCv5/qfAA3O9s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	Yuho Choi <oss.patchbox@gmail.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0070/1059] vhost: reject invalid IOTLB update permissions
-Date: Fri,  4 Dec 2026 18:53:21 +0900
-Message-ID: <20261204100645.907232855@linuxfoundation.org>
+Subject: [PATCH 6.1 0071/1059] virtio_blk: Reset device on probe error paths after DRIVER_OK
+Date: Fri,  4 Dec 2026 18:53:22 +0900
+Message-ID: <20261204100645.935980283@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,40 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linfeng Sun <linfeng.sun.dev@gmail.com>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-[ Upstream commit b179f21d2d8a60ede29a00472bffdefb0284ef39 ]
+[ Upstream commit f4f6e9a9cb349003d333f0776de94f12ac95b8d2 ]
 
-vhost_chr_write_iter() validates the type and size of an IOTLB update, but
-does not validate its permission field. An invalid permission can therefore
-reach perm_to_iommu_flags() and trigger its warning in vhost_vdpa_map().
+virtblk_probe() marks the device ready before revalidating zones and
+adding the disk, and either of those can fail.  The out_cleanup_disk path
+they take goes on to delete the virtqueues, but nothing tells the device
+to stop first, so it is still live when the rings are freed.
 
-Reject IOTLB UPDATE messages whose permission field is empty or contains
-bits outside VHOST_ACCESS_RW before dispatching them to a backend.
+Reset the device at out_cleanup_disk, which is only reachable after
+virtio_device_ready().  virtblk_remove() and virtblk_freeze_priv() both
+reset before deleting the virtqueues for the same reason.
 
-Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
-Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
+Fixes: dbb301f91fc8 ("virtio_blk: add error handling support for add_disk()")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260913-fix-vhost_chr_write_iter-v1-1-76bf1f436cfe@gmail.com>
+Message-ID: <20260922211207.523999-1-oss.patchbox@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vhost/vhost.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/block/virtio_blk.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index d68f61cef67e2..3e0ed85898b90 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -1208,7 +1208,8 @@ ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
- 		goto done;
- 	}
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index 4e43de5724108..8e20eb74c0594 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -1157,6 +1157,7 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 	return 0;
  
--	if (msg.type == VHOST_IOTLB_UPDATE && msg.size == 0) {
-+	if (msg.type == VHOST_IOTLB_UPDATE &&
-+	    (!msg.size || !msg.perm || (msg.perm & ~VHOST_ACCESS_RW))) {
- 		ret = -EINVAL;
- 		goto done;
- 	}
+ out_cleanup_disk:
++	virtio_reset_device(vdev);
+ 	put_disk(vblk->disk);
+ out_free_tags:
+ 	blk_mq_free_tag_set(&vblk->tag_set);
 -- 
 2.53.0
 
