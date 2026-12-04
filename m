@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382386;
-	b=kRTmiVGsdeNvWUz+ZxMvL9ed756VVJ9VQTHEP7WmJdz4lvcSjypDjHG6eoqt9m/f/xry
-	 eyNOriS9cJNDYzzGoBvcSKa3AADODVIuxYVjB4eAnJfm2alY8iQSiAgwIhjDvAuKASFNG
-	 3o1f7Jlc4onEnybRQHmCTbOa6xQzw+7HtfjgyX2QChpt3+1MSgbB3UpSjzJ74klcV9nzN
-	 6Rfq+y0Z00rIm+kCnMXmYzXSZ+hLeIXW2JRhTicZjp386cWdHalgsM0hXk4q0IAwpvFha
-	 uf3aee8XhmaDR6KYbARARU/qjgX+Z8RvKtkvip85FAU0uRRpPSJRb9PnEDgS091v7cA==
+	t=1796382388;
+	b=fvncWa7uS+WEXgm6y0yyix+j76s5DGwSdgb9wgnYWh77R2qFrhxumdrMVET7y5GiDKMu
+	 gJgagNH4by6DYf7q3YaHRrzdsqlN4n8CXExnFqsfSFgQ6kpPVTW4PlqyuL88b97Y2Egn0
+	 xk9OM1nneMUzpmsMIreAwgswqLAYmzBbbYN6pnH4KOO3KKIP+w2aaPwcJPY/4JIyM8rXa
+	 E6YeRDXHsJ23zSX0AZptdvQDwV4n4TCLGKDdJNUJ8EjIn47779orTxeOPKzuacVPyn4j3
+	 eP3Q+DnZD0TMJcFWOEt810BvSZj67D2HJK/uIL/3+QIQMyFc+ZzaSSbkEDFu2C12OUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382388;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CosrQ/BBRryFBhHUjmTBQ+78dCvOuWHxBj5YIcd5T24=;
-	b=yFb9fAiGpzzNI8C5jBnc0LN1cKye7iVMJY3fydxBXkJBy+Iw8oSRVHq5BIYKhwTPesaj
-	 sOUekOBwV6o1CVjjEAa0OFL/KurZWydGi8m1WXNOP+xnKjU9icly5lhV3rtDJkiCpO7MP
-	 u1RsSmviAQ+55jEKaQFdY+tNfHv5VQfwbI95Hz2f0yESaINS6NiAY/pHKCKS33Ltr4NUi
-	 lAcj22fr17fHtzPyTEiqcTkAbfejvolbqRQrPNAkbk3VoQjKogp5d6v7rhY5dL3jGsFVA
-	 XdHKaEKCcchr06EulvR2vd9IrXqMPI/FgZZA0/C0sXIFqiAQG9tL/zJCdxtRQdveAug==
+	bh=iu+W3vnyo0OsTfHCZN5AkRezwGKRI6ao2gK6WtS0+hU=;
+	b=JvWcezGbmy7PA+DCMvDDrozQ90x7O0MeSO/RWXny6iPzJ1F1y0Fl+A7orBsLPws3kjVp
+	 HohNvZVeKepaGCJFKIuciA3MPV0fIKyOMfsmNHa9Dc+zxKP+VcCbMwYjD8ObSco6TOYIX
+	 1o2NHdp1Qa/V8IRHtOj62sEnSWC6l+bIeFN+k7C3ODlYjGFy4NjObpDbcTR8sThSJyx3v
+	 ii6E4yiqfzjofzWYsvMify2C2DeTsp4GuiauOjEYr7wds54DQ9sfw6sVRBdrxafM8GpFy
+	 uOgqvSUUtgHilwr8sp/gRqlaC6fDSTSCE6BV00uEAD6IKtBn7/BYnopj2H1si8msTmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4OwSXcT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DxtFb80r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79451606A322;
-	Fri,  4 Dec 2026 11:06:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71463606A322;
+	Fri,  4 Dec 2026 11:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4OwSXcT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91621F000CE;
-	Fri,  4 Dec 2026 11:06:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DxtFb80r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E13AC1F000C2;
+	Fri,  4 Dec 2026 11:06:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382386;
-	bh=CosrQ/BBRryFBhHUjmTBQ+78dCvOuWHxBj5YIcd5T24=;
+	s=korg; t=1796382388;
+	bh=iu+W3vnyo0OsTfHCZN5AkRezwGKRI6ao2gK6WtS0+hU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j4OwSXcTd8b0prigZ/+dMS2UPOql+yHcvE7IIPuc9MqqXKAnuYQcIaoZcLDUMFGb7
-	 LR2DzpEB0elDoKfWH2VcWvAiW17Nt2AUyKBGsxubaV1Ig9EX9ekLl6Iut08RptLuWB
-	 69ZbEWbSO/zojlAV4TcyeCIkwnn70BbAuY/2iUiE=
+	b=DxtFb80rPbgXivYpkcJcxFAtdWAGEtgsZTOBpdeqi9GP3kyLQx0tjXPUA/LYsV41+
+	 fvW1JchFdXNKeDY3kgW7o/XOap0tcgioQpcmwn1DOw7GAhuFVjDzKhoj4sfd/OFBOM
+	 iRFthIVYp60nzV6NNTamHu5VlTdDSERzavo19VIw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	Junyoung Jang <graypanda.inzag@gmail.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 6.18 431/703] fuse: skip dcache instantiation for readdirplus names with embedded NUL
-Date: Fri,  4 Dec 2026 19:05:30 +0900
-Message-ID: <20261204100639.286417890@linuxfoundation.org>
+	Kent Gibson <warthog618@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.18 432/703] gpio: cdev: dont overwrite the whole flags field when configuring lines
+Date: Fri,  4 Dec 2026 19:05:31 +0900
+Message-ID: <20261204100639.310914246@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,48 +67,186 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit ae932b1f5727004f585d603e0cbab7e0725c04cf upstream.
+commit fa8bc4aa06674e78a4ee702966419aa4fdd8dc94 upstream.
 
-FUSE READDIRPLUS can pass a length-bearing qstr with an embedded NUL to
-d_splice_alias().  Unlike verify_dirent_name() in fs/readdir.c, this
-path can create a dentry whose d_name.len extends past the NUL.
+linehandle_flags_to_desc_flags() and
+gpio_v2_line_config_flags_to_desc_flags() read the flags word with
+READ_ONCE(), modify the local copy and write it back with WRITE_ONCE().
 
-For such a name, strscpy() in inotify_handle_inode_event() and the
-fanotify name-copy helpers stop early.  The kmalloc() and kvmalloc()
-event-name buffers retain uninitialized bytes within the recorded name
-length, which copy_event_to_user() and copy_fid_info_to_user() can expose.
+The per-request config_mutex does not exclude sysfs, the irq core or
+drivers touching the same descriptor, so bits they set or clear
+concurrently can be lost.
 
-Some FUSE servers include a terminating NUL in namelen.  Follow
-nfs_prime_dcache() in commit 78d04af4995a1 ("NFS: nfs_prime_dcache must
-validate the filename") by skipping dcache instantiation without
-failing getdents().  Return -EIO from fuse_direntplus_link() so
-parse_dirplusfile() sends FUSE_FORGET for the unused lookup reference
-and continues readdir.
+Build the mask of bits owned by the line configuration and their new
+values locally and apply them with gpiod_update_flags(). The whole
+group changes in a single atomic step.
 
-Fixes: 0b05b18381ee ("fuse: implement NFS-like readdirplus support")
+While at it: rename the functions whose semantics changed from
+"conversion" to "flags update" accordingly.
+
 Cc: stable@vger.kernel.org
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Fixes: b7adfb6076ff ("gpio: cdev: update flags at once when reconfiguring from user-space")
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-5-2f463bce8086@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/readdir.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpio/gpiolib-cdev.c |   95 +++++++++++++++++++++-----------------------
+ 1 file changed, 47 insertions(+), 48 deletions(-)
 
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -194,6 +194,8 @@ static int fuse_direntplus_link(struct f
- 		return -EIO;
- 	if (fuse_invalid_attr(&o->attr))
- 		return -EIO;
-+	if (memchr(name.name, '\0', name.len))
-+		return -EIO;
+--- a/drivers/gpio/gpiolib-cdev.c
++++ b/drivers/gpio/gpiolib-cdev.c
+@@ -140,24 +140,25 @@ static int linehandle_validate_flags(u32
+ 	return 0;
+ }
  
- 	fc = get_fuse_conn(dir);
- 	epoch = atomic_read(&fc->epoch);
+-static void linehandle_flags_to_desc_flags(u32 lflags, unsigned long *flagsp)
++static void linehandle_update_desc_flags(u32 lflags, struct gpio_desc *desc)
+ {
+-	unsigned long flags = READ_ONCE(*flagsp);
++	unsigned long flags = 0, mask;
+ 
+-	assign_bit(GPIOD_FLAG_ACTIVE_LOW, &flags,
+-		   lflags & GPIOHANDLE_REQUEST_ACTIVE_LOW);
+-	assign_bit(GPIOD_FLAG_OPEN_DRAIN, &flags,
+-		   lflags & GPIOHANDLE_REQUEST_OPEN_DRAIN);
+-	assign_bit(GPIOD_FLAG_OPEN_SOURCE, &flags,
+-		   lflags & GPIOHANDLE_REQUEST_OPEN_SOURCE);
+-	assign_bit(GPIOD_FLAG_PULL_UP, &flags,
+-		   lflags & GPIOHANDLE_REQUEST_BIAS_PULL_UP);
+-	assign_bit(GPIOD_FLAG_PULL_DOWN, &flags,
+-		   lflags & GPIOHANDLE_REQUEST_BIAS_PULL_DOWN);
+-	assign_bit(GPIOD_FLAG_BIAS_DISABLE, &flags,
+-		   lflags & GPIOHANDLE_REQUEST_BIAS_DISABLE);
++	mask = BIT(GPIOD_FLAG_ACTIVE_LOW) |
++	       BIT(GPIOD_FLAG_OPEN_DRAIN) |
++	       BIT(GPIOD_FLAG_OPEN_SOURCE) |
++	       BIT(GPIOD_FLAG_PULL_UP) |
++	       BIT(GPIOD_FLAG_PULL_DOWN) |
++	       BIT(GPIOD_FLAG_BIAS_DISABLE);
++
++	__assign_bit(GPIOD_FLAG_ACTIVE_LOW, &flags, lflags & GPIOHANDLE_REQUEST_ACTIVE_LOW);
++	__assign_bit(GPIOD_FLAG_OPEN_DRAIN, &flags, lflags & GPIOHANDLE_REQUEST_OPEN_DRAIN);
++	__assign_bit(GPIOD_FLAG_OPEN_SOURCE, &flags, lflags & GPIOHANDLE_REQUEST_OPEN_SOURCE);
++	__assign_bit(GPIOD_FLAG_PULL_UP, &flags, lflags & GPIOHANDLE_REQUEST_BIAS_PULL_UP);
++	__assign_bit(GPIOD_FLAG_PULL_DOWN, &flags, lflags & GPIOHANDLE_REQUEST_BIAS_PULL_DOWN);
++	__assign_bit(GPIOD_FLAG_BIAS_DISABLE, &flags, lflags & GPIOHANDLE_REQUEST_BIAS_DISABLE);
+ 
+-	WRITE_ONCE(*flagsp, flags);
++	set_mask_bits(&desc->flags, mask, flags);
+ }
+ 
+ static long linehandle_set_config(struct linehandle_state *lh,
+@@ -182,7 +183,7 @@ static long linehandle_set_config(struct
+ 
+ 	for (i = 0; i < lh->num_descs; i++) {
+ 		desc = lh->descs[i];
+-		linehandle_flags_to_desc_flags(lflags, &desc->flags);
++		linehandle_update_desc_flags(lflags, desc);
+ 
+ 		if (lflags & GPIOHANDLE_REQUEST_OUTPUT) {
+ 			int val = !!gcnf.default_values[i];
+@@ -349,7 +350,7 @@ static int linehandle_create(struct gpio
+ 		if (ret)
+ 			goto out_free_lh;
+ 		lh->descs[i] = desc;
+-		linehandle_flags_to_desc_flags(handlereq.flags, &desc->flags);
++		linehandle_update_desc_flags(handlereq.flags, desc);
+ 
+ 		ret = gpiod_set_transitory(desc, false);
+ 		if (ret < 0)
+@@ -1245,37 +1246,35 @@ static int gpio_v2_line_config_validate(
+ 	return 0;
+ }
+ 
+-static void gpio_v2_line_config_flags_to_desc_flags(u64 lflags,
+-						    unsigned long *flagsp)
++static void linereq_update_desc_flags(u64 lflags, struct gpio_desc *desc)
+ {
+-	unsigned long flags = READ_ONCE(*flagsp);
++	unsigned long flags = 0, mask;
+ 
+-	assign_bit(GPIOD_FLAG_ACTIVE_LOW, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_ACTIVE_LOW);
++	mask = BIT(GPIOD_FLAG_ACTIVE_LOW) |
++	       BIT(GPIOD_FLAG_EDGE_RISING) |
++	       BIT(GPIOD_FLAG_EDGE_FALLING) |
++	       BIT(GPIOD_FLAG_OPEN_DRAIN) |
++	       BIT(GPIOD_FLAG_OPEN_SOURCE) |
++	       BIT(GPIOD_FLAG_PULL_UP) |
++	       BIT(GPIOD_FLAG_PULL_DOWN) |
++	       BIT(GPIOD_FLAG_BIAS_DISABLE) |
++	       BIT(GPIOD_FLAG_EVENT_CLOCK_REALTIME) |
++	       BIT(GPIOD_FLAG_EVENT_CLOCK_HTE);
++
++	__assign_bit(GPIOD_FLAG_ACTIVE_LOW, &flags, lflags & GPIO_V2_LINE_FLAG_ACTIVE_LOW);
++	__assign_bit(GPIOD_FLAG_EDGE_RISING, &flags, lflags & GPIO_V2_LINE_FLAG_EDGE_RISING);
++	__assign_bit(GPIOD_FLAG_EDGE_FALLING, &flags, lflags & GPIO_V2_LINE_FLAG_EDGE_FALLING);
++	__assign_bit(GPIOD_FLAG_OPEN_DRAIN, &flags, lflags & GPIO_V2_LINE_FLAG_OPEN_DRAIN);
++	__assign_bit(GPIOD_FLAG_OPEN_SOURCE, &flags, lflags & GPIO_V2_LINE_FLAG_OPEN_SOURCE);
++	__assign_bit(GPIOD_FLAG_PULL_UP, &flags, lflags & GPIO_V2_LINE_FLAG_BIAS_PULL_UP);
++	__assign_bit(GPIOD_FLAG_PULL_DOWN, &flags, lflags & GPIO_V2_LINE_FLAG_BIAS_PULL_DOWN);
++	__assign_bit(GPIOD_FLAG_BIAS_DISABLE, &flags, lflags & GPIO_V2_LINE_FLAG_BIAS_DISABLED);
++	__assign_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &flags,
++		     lflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME);
++	__assign_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &flags,
++		     lflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE);
+ 
+-	assign_bit(GPIOD_FLAG_EDGE_RISING, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_EDGE_RISING);
+-	assign_bit(GPIOD_FLAG_EDGE_FALLING, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_EDGE_FALLING);
+-
+-	assign_bit(GPIOD_FLAG_OPEN_DRAIN, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_OPEN_DRAIN);
+-	assign_bit(GPIOD_FLAG_OPEN_SOURCE, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_OPEN_SOURCE);
+-
+-	assign_bit(GPIOD_FLAG_PULL_UP, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_BIAS_PULL_UP);
+-	assign_bit(GPIOD_FLAG_PULL_DOWN, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_BIAS_PULL_DOWN);
+-	assign_bit(GPIOD_FLAG_BIAS_DISABLE, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_BIAS_DISABLED);
+-
+-	assign_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME);
+-	assign_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &flags,
+-		   lflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE);
+-
+-	WRITE_ONCE(*flagsp, flags);
++	set_mask_bits(&desc->flags, mask, flags);
+ }
+ 
+ static long linereq_get_values(struct linereq *lr, void __user *ip)
+@@ -1433,7 +1432,7 @@ static long linereq_set_config(struct li
+ 		 */
+ 		if (!(flags & GPIO_V2_LINE_DIRECTION_FLAGS))
+ 			continue;
+-		gpio_v2_line_config_flags_to_desc_flags(flags, &desc->flags);
++		linereq_update_desc_flags(flags, desc);
+ 		edflags = flags & GPIO_V2_LINE_EDGE_DETECTOR_FLAGS;
+ 		if (flags & GPIO_V2_LINE_FLAG_OUTPUT) {
+ 			int val = gpio_v2_line_config_output_value(&lc, i);
+@@ -1692,7 +1691,7 @@ static int linereq_create(struct gpio_de
+ 
+ 		lr->lines[i].desc = desc;
+ 		flags = gpio_v2_line_config_flags(lc, i);
+-		gpio_v2_line_config_flags_to_desc_flags(flags, &desc->flags);
++		linereq_update_desc_flags(flags, desc);
+ 
+ 		ret = gpiod_set_transitory(desc, false);
+ 		if (ret < 0)
+@@ -2108,7 +2107,7 @@ static int lineevent_create(struct gpio_
+ 	le->desc = desc;
+ 	le->eflags = eflags;
+ 
+-	linehandle_flags_to_desc_flags(lflags, &desc->flags);
++	linehandle_update_desc_flags(lflags, desc);
+ 
+ 	ret = gpiod_direction_input(desc);
+ 	if (ret)
 
 
