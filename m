@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385568;
-	b=l2uRk+itOMnVsg+2pQd2sstGolGwYdhfUF9VsT+XZSejjB0lKQUWB75/Zn3lWXb31TVW
-	 x9LTEyhiGT5fd2enygeczwCRnFdUOok/GFZnb0bo4Thxxu5lMZ4MCL3TaoPCAF00kiWI0
-	 Z6c1WceSWWKe6X2GueROZjxPegc57zTXKus86e/ihl4K/Db24BiUifqqmDDvCG+obD9nJ
-	 NiGXHbz4qmwV6w7i3FeO3JwOdyk8gYurF+wpJlCEDCoGqbBS/hlG7Uhjlg39fvNbAzdxG
-	 PuamvYZjibrntVGIeeXZDy/2r0lE9sY52s1e9uu9DunG9aQFP8x8oG/HiiLyLYvHFDA==
+	t=1796385570;
+	b=EwcoByTBfbc1nFFpKchGbZi0Pofn23Em3gYJWkyamA1bb25OXDJlHwolpwnGPyQhjBTJ
+	 mlscNauR2Fx25h/vT33uWDnLU1GlXkTf4tzum2oEwCErDh744TP6SXIu3Lz139luFKUGK
+	 H8Xfbv7tzIlwvae858P7CG9jkfsTD093XrMYu7ElzcaP7neK0bqBw6fDkKdm05HuTnkH5
+	 1aqR/3Yf4fuldaDFv7cejtUsJwUwbft1cFrdt5b+Zo3lfgentwVJGsIAzYkT7a0cgJcFO
+	 3zhp3++ZViFCEsY39Ip9L46s9z6ly+gUKx1V2vMVSBBoXWJYB1jJUI/d9pVceaasA8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385570;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DGjuYbpIj9VJsjhdsXaf1SKAJOVKioWyBOAOsaRrxb0=;
-	b=uyq+eGlG3FKDdG2PB8eqmppQ1bJ8zxspRR+wp+3IH+U+hCcYyRxgxBEATghPMTC+L7ae
-	 tOjn4s+eUH0LaykJtwphMXeDTDsjXra8CGbkWe/c+xytRcrgkYtwMk0eNRgTTtN8G8Zg7
-	 QFk7rBq53ZQ7hf5SuHqaR8hW3BbWrsv5zE84+gRPlIfZ19K0XNt+CVmnODZLqoUgXxvDf
-	 3A34TRFMIzEPIejqHuZLekYqSa3NPLQFvObdG5OL9TFyI7pUmXeq4g3wzJCXj5KEpJddw
-	 UP9/ilnF54qRUELc8RmqvkOf2RIbtBUi0KSIlAbzRC3h/mIph3pHC3r4kG2TRzmamAA==
+	bh=qAHRA928YFjA/dhIzrMGpBgFZk4umPA00rxyXwViUsQ=;
+	b=MQGD46a1dvBQWqOLA9dnD8KumdKcTeYdk4i8uanV1cwTAzCOJyEhdu2Hqb27sglMYlNs
+	 xOuyLxhw5HzayGks+7Qq705j+vAQXsUzUVWZiYNkgf3kBoip9vJhNi+VPKc251k5g+8Gc
+	 oeRARVdjjr1zsQWfLUPX79Dldhp4eut5LZr2umldp9u9O1V6Uc0AW2XzgbUGSXswWNwyR
+	 rriGo2RZlEmVboFXlbyPpb6CMoG+jbdLmCcKZUe4zQ05Fx7c7FQgKp+UHvN2Y/G+4IRPq
+	 tKmLiZQHFMSVE6o61jwYuN+e8NJejbW36dYmASiSIE7+dy5MSrqHYRRojCJAYLLZNzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lrtHnoE1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TxZFpjcT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A252606A322;
-	Fri,  4 Dec 2026 11:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB8B606A32C;
+	Fri,  4 Dec 2026 11:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lrtHnoE1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CDA21F00931;
-	Fri,  4 Dec 2026 11:59:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TxZFpjcT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50A01F00936;
+	Fri,  4 Dec 2026 11:59:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385567;
-	bh=DGjuYbpIj9VJsjhdsXaf1SKAJOVKioWyBOAOsaRrxb0=;
+	s=korg; t=1796385570;
+	bh=qAHRA928YFjA/dhIzrMGpBgFZk4umPA00rxyXwViUsQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lrtHnoE1SE4aGHpgYomy43lJmJE7LcWhEuxjGnhiGeMAR5NBp/PvR63pIx0QZqCzO
-	 DUkIFsYg+GW5v6ts7d9I/rudAt993CZYaF4gNJuGFq1lO+XuvpwvXsYKtIKloOy+D1
-	 HBU3SOgAuEsOTEbd9q6sLHAIJdDPh7z4B3fKbUEs=
+	b=TxZFpjcTIex7206Lx6bnudGf+lOURXwuadPGbhE5SSwOe3xKBKw3jXGOOh3ZxyDz1
+	 6txtdpeu5lbpvD1UpiBY6vJbieWayZMMPJOauFa01CWlUbgcTOCZ1mwEkQoQUr5HYi
+	 pnPSPY6y06kaOU9CK2QURyde0b/Ono6/Rq+s3vps=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.6 0604/1167] dm mpath: fix buffer overflow in parse_hw_handler()
-Date: Fri,  4 Dec 2026 19:00:31 +0900
-Message-ID: <20261204100717.788919129@linuxfoundation.org>
+	Cunhao Lu <1579567540@qq.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.6 0587/1167] gpio: rockchip: Fix debounce arithmetic for GPIO v2
+Date: Fri,  4 Dec 2026 19:00:14 +0900
+Message-ID: <20261204100717.340767193@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,44 +67,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: shao.mingyin@zte.com.cn <shao.mingyin@zte.com.cn>
+From: Cunhao Lu <1579567540@qq.com>
 
-commit 8f611fe94a781c6fb658488cc7eab4e4923e6df6 upstream.
+commit 13467fd6998f5da4f5b4f172f1af3d9c48d5de8f upstream.
 
-parse_hw_handler() builds the hw_handler parameter string in a buffer
-sized with
+The debounce interval calculations use unsigned long operands. On 32-bit
+systems, the numerator used to calculate the maximum interval overflows
+before division, while multiplying the requested interval by the clock
+rate overflows before it is assigned to a u64. A zero debounce clock rate
+also causes division by zero.
 
-	len = 4;
+Use 64-bit arithmetic for both calculations and reject a zero clock rate
+before division.
 
-plus one byte per argument.  Those four bytes were meant for the decimal
-form of the parameter count, three digits plus the terminating NUL.
-dm_read_arg_group() accepts up to 1024 arguments and the count written is
-'hw_argc - 1', so a count of 1000 or more needs four digits plus the NUL
-and sprintf() writes one byte past the allocation.
+At 32768 Hz, a 1 us request rounds to zero divider periods. Subtracting
+one then wraps the divider value to ULONG_MAX. Decrement only a nonzero
+rounded period count so that such requests use the smallest divider
+value.
 
-Size the buffer from the actual string length instead.
-
-Fixes: 2bfd2e1337f0 ("[SCSI] scsi_dh: Use scsi_dh_set_params() in multipath.")
+Fixes: 3bcbd1a85b68 ("gpio/rockchip: support next version gpio controller")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Link: https://patch.msgid.link/20261023-fix-rockchip-gpio-v2-debounce-v1-1-f1141bd5b58f@qq.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-mpath.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-rockchip.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
---- a/drivers/md/dm-mpath.c
-+++ b/drivers/md/dm-mpath.c
-@@ -1083,8 +1083,9 @@ static int parse_hw_handler(struct dm_ar
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -192,20 +192,25 @@ static int rockchip_gpio_set_debounce(st
+ {
+ 	struct rockchip_pin_bank *bank = gpiochip_get_data(gc);
+ 	const struct rockchip_gpio_regs	*reg = bank->gpio_regs;
+-	unsigned long flags, div_reg, freq, max_debounce;
++	unsigned long flags, div_reg, freq;
+ 	bool div_debounce_support;
+ 	unsigned int cur_div_reg;
+-	u64 div;
++	u64 div, max_debounce;
  
- 	if (hw_argc > 1) {
- 		char *p;
--		int i, j, len = 4;
-+		int i, j, len;
+ 	if (bank->gpio_type == GPIO_TYPE_V2 && !IS_ERR(bank->db_clk)) {
+ 		div_debounce_support = true;
+ 		freq = clk_get_rate(bank->db_clk);
+-		max_debounce = (GENMASK(23, 0) + 1) * 2 * 1000000 / freq;
++		if (!freq)
++			return -EINVAL;
++
++		div = (u64)(GENMASK(23, 0) + 1) * 2 * USEC_PER_SEC;
++		max_debounce = div64_u64(div, freq);
+ 		if (debounce > max_debounce)
+ 			return -EINVAL;
  
-+		len = snprintf(NULL, 0, "%d", hw_argc - 1) + 1;
- 		for (i = 0; i <= hw_argc - 2; i++)
- 			len += strlen(as->argv[i]) + 1;
- 		p = m->hw_handler_params = kzalloc(len, GFP_KERNEL);
+-		div = debounce * freq;
+-		div_reg = DIV_ROUND_CLOSEST_ULL(div, 2 * USEC_PER_SEC) - 1;
++		div = (u64)debounce * freq;
++		div_reg = DIV_ROUND_CLOSEST_ULL(div, 2 * USEC_PER_SEC);
++		div_reg = div_reg ? div_reg - 1 : 0;
+ 	} else {
+ 		div_debounce_support = false;
+ 	}
 
 
