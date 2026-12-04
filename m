@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380095;
-	b=ugXcg+iRs1x+YI9Stu1wXcvX+zXwFyIaTr/HCestSzuv6FkBz0RJIndRxR9s+rsg4CN3
-	 svAQbuYNZdDYmIIX0RjhM7lz2XUYbf8yIGEsu4G3qE9x5BS7FDjvVcy6j7gg8UyOh+r01
-	 t0XQzqFeke4bHEKuQszSUbxEUW/I38UPiwEM6ERffFDrrJN/x1nu7EL55nniiuhnfxA16
-	 Mjez8upGfUaF1pP/NtBCo88FHm3v7JMLy4gcAFiRC9C5DFQ7mU6npH4wwQq+G7AMdNhS8
-	 U1g+ZIz9REL6LacqgsMKsMX8GLORviJUbYhk5Z3zWgFpafci0f2ikRV/SIXbAZWOWQQ==
+	t=1796380098;
+	b=2aYoXjxB5bzLcXcSgTjz18tG4pWzMWluGObmlSKmE40kdAX/rQhr4+ZKLcPQceLirlbb
+	 e3t5kjELKeKZIa+8O05BV5fq+sWZRUDsINUX3chCbG1aHdjv+18SC3GMi66niGIcx+Jke
+	 Fumse351Jmw/q1ZuTmA3etu9Qrbj0jDkLpDM2PgNpc23VfUHlelVNCfz3Qc2Hij2rG3ck
+	 BFXAEL0DQF/WcOKwLfJANrCqB+kEpysLdCdX288hP9M3HCKAlS+WX71DcE8fOYiJWc2EH
+	 Nbw8RInSzIoYXUqNXi1W5jOEiUQIJdv9DiArOgCPAz3oh6ODzXlgon97Wly4MppqjNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380098;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FzwMHNGPJVluzFvvBa71VIRg+FgvebdtyVOagz038LA=;
-	b=LU/fu0qX0dpkijRWDmqJ1KLxrhkSeSOCDitVXv/g9+Yo0VQftpJvS4h/xBnVPdYZiQRw
-	 wL0ezaFVzvI2UMiGTbEItFgXMb0M5MWtd/VQ2d+gul5A9SehqRhEFdbCNcQlU9p4lEZS2
-	 uWOckPa6KS814o7i4eIeM6AbY6Nvh1TRQfjb4nJ+k8NpZDhcSc+Yxhl5QWOSCX1bHTNwu
-	 hmqW3XZgJuD0pAmypccHbZvo54X8lWNDV4qRZP9HpDcut42NlbaUtNY+pWp6KH1d3qjG0
-	 YhTwU9vfWRik0iJQmFdP02TFR98whOZMK99n/IO3fdC/XVbCoAtbxR2mSKmlZiGE3Sg==
+	bh=pVv6Sw/T9rRsu4U60fow3/HnVgXh+XKdnqhn5Hkj3rs=;
+	b=JOJzbTFbgJ7Ahw2ObvYptKprL58tI51XLAcXz+hunkRmJvrX5nYKSwB6L4qRVzVZTn/8
+	 ezBE7EMLYxu45r9oEO2vzZV1EZKGYeVXP8q+HY99ZWYYU6CRwP7k+Bdcw+ag7WpcTf7mV
+	 L4arrjqmjMzEG3gt9vbujki5c0dBcoGU/mtCjR5ccMDGIXU4nLGZb1ezBI51pB+TTGKhJ
+	 vJpu0f2poxJkQ8HnPTN9t4UZeUZn0lEeq+Ua9AGzDzEB3g4+vpBDGDm6WgRHiZzWlcCQU
+	 8JjWdmTXOzuYdcllUSK2y4e+v4Uzu7ygdQDvzAEAuqgpc4aiav6I46AXPMfPYnbuUGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SXHBpbde;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o2PsmP2P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7314606A322;
-	Fri,  4 Dec 2026 10:28:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8F5606A32D;
+	Fri,  4 Dec 2026 10:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SXHBpbde
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0861F00A13;
-	Fri,  4 Dec 2026 10:28:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o2PsmP2P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91BC91F000CE;
+	Fri,  4 Dec 2026 10:28:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380095;
-	bh=FzwMHNGPJVluzFvvBa71VIRg+FgvebdtyVOagz038LA=;
+	s=korg; t=1796380098;
+	bh=pVv6Sw/T9rRsu4U60fow3/HnVgXh+XKdnqhn5Hkj3rs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SXHBpbdeR4b6+P5o0QyNv9tIQn6jNV0Sxvs28dsfaSjfd5DGCRmBEllaj9fGMYYVS
-	 bvaDhK+6s3RXSqVxGnGLbhuAEhRE77HIxeYHvZ5pugND2ICfqArMPon/eanBwOSxKy
-	 +B7N4gro0MEQRcq/mmv7crntrxuno9npXeibZymI=
+	b=o2PsmP2Pw1ZS99K3IHCW4yQg0ugLmbb8t0pMBCrGFQCA9Ga0XRKyThIvsLRWE2CGv
+	 Fxvl3DyTmr4rIikBZAxTZGzslouiEidNfqtEUWsVubVAKIK1O2uaFp8XB/U9PA7lc4
+	 XgP5NlaY3ySXvVX5DPyRUieDoske/Hz/KD4l5M28=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 123/742] Bluetooth: hci_debugfs: Fix racy toggling of debugfs controlled flags
-Date: Fri,  4 Dec 2026 18:59:47 +0900
-Message-ID: <20261204100638.390339669@linuxfoundation.org>
+Subject: [PATCH 7.3 124/742] Bluetooth: hci_core: Hold hdev->lock when removing advertisement monitors
+Date: Fri,  4 Dec 2026 18:59:48 +0900
+Message-ID: <20261204100638.416076294@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,156 +70,64 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit b49abf5f92ea0e03ebc0fe41ce4af87b094fe9b5 ]
+[ Upstream commit 7f08b6ef44fa17f1a5ad3926663ddb5abe6ff68a ]
 
-The debugfs writers checked the current state of the flag, then blindly
-inverted it with hci_dev_change_flag(). Two concurrent writers both pass
-the check and the second inversion undoes the first one, leaving the flag
-out of sync with the actual controller/SMP channel state (e.g. DUT mode
-flag vs controller, or the BR/EDR SMP channel being leaked or removed
-twice).
-
-Set or clear the flag explicitly instead, redo the dut_mode check under
-hci_req_sync_lock() and serialize smp_force_bredr() with hdev->lock. The
-same applies to the quirk attributes.
+hci_remove_single_adv_monitor() and hci_remove_all_adv_monitor() only
+require hci_req_sync_lock, yet they look up and free monitors, modifying
+hdev->adv_monitors_idr and adv_monitors_cnt, which Read Advertisement
+Monitor Features iterates under hdev->lock. Take hdev->lock around the
+IDR accesses and the freeing, but not across the HCI commands sent to the
+controller.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-442108d5-76ce-44a1-a84d-16b44d6a26a6
-Fixes: 4b4148e9acc1 ("Bluetooth: Add support for setting DUT mode")
-Fixes: b55d1abf568c ("Bluetooth: Expose quirks through debugfs")
+Link: https://sashiko.dev/#/bug/linux-8b358899-5ac9-4687-af16-58420a4d9bba
+Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_debugfs.c | 32 +++++++++++++++++++++++++-------
- net/bluetooth/smp.c         | 25 +++++++++++++++++++------
- 2 files changed, 44 insertions(+), 13 deletions(-)
+ net/bluetooth/hci_core.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/hci_debugfs.c b/net/bluetooth/hci_debugfs.c
-index cd5ef398f2382..1af68bfc2257a 100644
---- a/net/bluetooth/hci_debugfs.c
-+++ b/net/bluetooth/hci_debugfs.c
-@@ -59,7 +59,7 @@ static ssize_t __name ## _write(struct file *file,			      \
- 	if (enable == test_bit(__quirk, hdev->quirk_flags))		      \
- 		return -EALREADY;					      \
- 									      \
--	change_bit(__quirk, hdev->quirk_flags);				      \
-+	assign_bit(__quirk, hdev->quirk_flags, enable);			      \
- 									      \
- 	return count;							      \
- }									      \
-@@ -777,7 +777,10 @@ static ssize_t force_static_address_write(struct file *file,
- 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_STATIC_ADDR))
- 		return -EALREADY;
- 
--	hci_dev_change_flag(hdev, HCI_FORCE_STATIC_ADDR);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_STATIC_ADDR);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_STATIC_ADDR);
- 
- 	return count;
- }
-@@ -1177,7 +1180,10 @@ static ssize_t force_no_mitm_write(struct file *file,
- 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_NO_MITM))
- 		return -EALREADY;
- 
--	hci_dev_change_flag(hdev, HCI_FORCE_NO_MITM);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_NO_MITM);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_NO_MITM);
- 
- 	return count;
- }
-@@ -1303,20 +1309,32 @@ static ssize_t dut_mode_write(struct file *file, const char __user *user_buf,
- 		return -EALREADY;
- 
- 	hci_req_sync_lock(hdev);
-+
-+	/* Check again now that concurrent writers are excluded */
-+	if (enable == hci_dev_test_flag(hdev, HCI_DUT_MODE)) {
-+		hci_req_sync_unlock(hdev);
-+		return -EALREADY;
-+	}
-+
- 	if (enable)
- 		skb = __hci_cmd_sync(hdev, HCI_OP_ENABLE_DUT_MODE, 0, NULL,
- 				     HCI_CMD_TIMEOUT);
- 	else
- 		skb = __hci_cmd_sync(hdev, HCI_OP_RESET, 0, NULL,
- 				     HCI_CMD_TIMEOUT);
--	hci_req_sync_unlock(hdev);
--
--	if (IS_ERR(skb))
-+	if (IS_ERR(skb)) {
-+		hci_req_sync_unlock(hdev);
- 		return PTR_ERR(skb);
-+	}
- 
- 	kfree_skb(skb);
- 
--	hci_dev_change_flag(hdev, HCI_DUT_MODE);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_DUT_MODE);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_DUT_MODE);
-+
-+	hci_req_sync_unlock(hdev);
- 
- 	return count;
- }
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index ae94d33d020fa..33445d1988a26 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -3365,8 +3365,14 @@ static void smp_del_chan(struct l2cap_chan *chan)
- 
- int smp_force_bredr(struct hci_dev *hdev, bool enable)
- {
--	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP))
--		return -EALREADY;
-+	int err = 0;
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index ed9a83777af0d..110d2ec51f411 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -2028,7 +2028,10 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
+ 	if (status == -ENOENT)
+ 		bt_dev_warn(hdev, "Removing monitor with no matching handle %d",
+ 			    monitor->handle);
 +
 +	hci_dev_lock(hdev);
-+
-+	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP)) {
-+		err = -EALREADY;
-+		goto unlock;
-+	}
- 
- 	/* The channels are only registered while the controller is powered
- 	 * and LE capable. Otherwise just record the flag, smp_register() will
-@@ -3377,8 +3383,10 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
- 
- 		if (hdev->smp_data && !hdev->smp_bredr_data) {
- 			chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
--			if (IS_ERR(chan))
--				return PTR_ERR(chan);
-+			if (IS_ERR(chan)) {
-+				err = PTR_ERR(chan);
-+				goto unlock;
-+			}
- 
- 			hdev->smp_bredr_data = chan;
- 		}
-@@ -3392,9 +3400,14 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
- 		}
- 	}
- 
--	hci_dev_change_flag(hdev, HCI_FORCE_BREDR_SMP);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_BREDR_SMP);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_BREDR_SMP);
- 
--	return 0;
-+unlock:
+ 	hci_free_adv_monitor(hdev, monitor);
 +	hci_dev_unlock(hdev);
-+	return err;
- }
  
- int smp_register(struct hci_dev *hdev)
+ 	return status;
+ }
+@@ -2036,7 +2039,11 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
+ /* This function requires the caller holds hci_req_sync_lock */
+ int hci_remove_single_adv_monitor(struct hci_dev *hdev, u16 handle)
+ {
+-	struct adv_monitor *monitor = idr_find(&hdev->adv_monitors_idr, handle);
++	struct adv_monitor *monitor;
++
++	hci_dev_lock(hdev);
++	monitor = idr_find(&hdev->adv_monitors_idr, handle);
++	hci_dev_unlock(hdev);
+ 
+ 	if (!monitor)
+ 		return -EINVAL;
+@@ -2052,7 +2059,10 @@ int hci_remove_all_adv_monitor(struct hci_dev *hdev)
+ 	int status = 0;
+ 
+ 	while (1) {
++		hci_dev_lock(hdev);
+ 		monitor = idr_get_next(&hdev->adv_monitors_idr, &idr_next_id);
++		hci_dev_unlock(hdev);
++
+ 		if (!monitor)
+ 			break;
+ 
 -- 
 2.53.0
 
