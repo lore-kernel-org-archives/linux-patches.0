@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387187;
-	b=ME/N03TMPEi+hhBndxd/abnAyBpHg9OwEcuv+K8pfkfhdIjkcPAVQR/3X8NbIqGuWJAs
-	 E6ApZcUStRNp/tpSWWA2CC8ILjBJqquXK8IRS82MZBBY7NDv6h2mhoEYIkEmHXGqof769
-	 J/SfH90TyX43C/5eqe6s7g/1n9KFGs7QEIUstrdX9eZi/WtTZwZwKOQ+CgcitoIdpyHAf
-	 Vtq8c0jLnn+KxowFTFS9m9PKLYwW/zhlqH6EUQfTlekVGv5fxMJtiParuY5YclRQhiI+z
-	 WsEVdUAA0Ka24RnIHjFFZ9s4926aa3IiDqNB6MG+pJAIozTleBniwnOAJNQ8Lkbpp5Q==
+	t=1796387190;
+	b=4IXhUsyHouVEzj8TqUS8+258xD/Vai68MWuNOp46PDic9IvVBm+fsL3jYzWFqXqI72rE
+	 gCEHKacKL8gylelIRt0MEraRABUFI9yR8EUqlnXmBrCUoEdY81M+lNu0Uzlb7JngSoTTP
+	 dEd+y5/u7p8cBfTezgJzfx/auCp1Zp2EJQ1qxsgGMzp5/juTC5qy2g23731S0Ld+7e+Zr
+	 h/qTE6tVk0JuY4OTRJh0fIkt6Cpo8vz/LbdxkX32PdL4H64+2qZ2Ch3xr4mjM4UDKQS+u
+	 OWeJIRVU3uR30XmJp7mVPJadblRPjjqo3UZiobyhhzke4xIrGcCPDdTr3td2weBbtEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387190;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lLiGPKZAfhAcPUc/lLseQjJo01cBUk0Y8gw2g0N2xXs=;
-	b=bM2vvoIRjlGTxWc3k3aa2o2EnRt5EAxstz7wGXUeZNW9piKgz4Ez/PO8VKv+xkH8RVlP
-	 CzApUnERxjWMK2fXT9NJ4DecgQ/X6RLe2Z1hLo57ge0tDHuSVE99CDUo33ZpXYKUNGH0G
-	 1gN8zml6hXrDhmLLDLzz6twWkAtWtqdKSoTA9mv8q9KH8IXZ/NXNI9qUY35v3DVNPP9EY
-	 WueMqrTzOG3w6xYjx0CAg9rGRIIhZy/3jbb9QA9dkuJjRoqRvXwoO3DXq6HwU1vj0uQgX
-	 rb8dpwg5GLpE1d5sE5U1UlEEufQmOoj95nWixFXMpwckejH2S3vKUq/wGNgbnOt7F1A==
+	bh=6NEk8jGCMq30/4WHcHYjYlC8BqbZNB1JvMkWZWyYwYE=;
+	b=pa4ukmJuHKlIo8m3vMaQh4yCHFikDKMfDszuqsfbEFrexrzksz36cKgVBM1pxRmS3yDu
+	 +kuml6lRqV98pGxPDR5NWDHpaoPngR9fD+Jsnlcmdd31vTG4Y+E3A1I2IhuEiH4kxiqQ/
+	 CxtINEk4+iU/29qJ3462qxN1C1vRSGwWtWnTx4dVpo9wzbvwEycXJOJhrr8teiB68FY9g
+	 mkpdWH8Ej3Js+WmKXKpcuuMWopFAbWNM3FHVLbonNk/b5Wx7ptvLWtBquYYKBdrve16Wp
+	 1/RTKZ722Y/n0N/ek0bHlp3niFK79BrMMj0hWeGB+w4vWn4CFw4tlYztd40A96rWh4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4oDRqWU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RfivZujP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8551A606A330;
-	Fri,  4 Dec 2026 12:26:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA394606A33D;
+	Fri,  4 Dec 2026 12:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4oDRqWU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C731F0093A;
-	Fri,  4 Dec 2026 12:26:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RfivZujP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698CC1F00A1C;
+	Fri,  4 Dec 2026 12:26:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387187;
-	bh=lLiGPKZAfhAcPUc/lLseQjJo01cBUk0Y8gw2g0N2xXs=;
+	s=korg; t=1796387189;
+	bh=6NEk8jGCMq30/4WHcHYjYlC8BqbZNB1JvMkWZWyYwYE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I4oDRqWUiu4cbEijoyde/37ntjDdProILToemGRSrk6Cy4VfYt/8saQR72Yzv9jBq
-	 J3mAagJUzhc2xGjR0I27yjZxiVqkpJIoN7CFbDqIZdBOicx8/vgNZpz9COiPy1Jgh8
-	 +OiuvLE+MEG75UBocCitzZ1ocpWQeO4lC0P0S5o4=
+	b=RfivZujPd912Gbr+PbnhKHL4M3c7T+zWnotu2BPMPtkWj146NSPRn3RAe6thIo0PE
+	 DA9MzKR3/A2X0RNjPN5s82Q0BnzREDl1kXXZxkmxir9K4ax14qu4A7HpwmCqe2GqYY
+	 hGEgYdcY20w01m8aPv+b/hmJBqOhpKwHtejFg4Fs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
 	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0138/1059] MIPS: Avoid dead code/data elimination when using recordmcount
-Date: Fri,  4 Dec 2026 18:54:29 +0900
-Message-ID: <20261204100647.794305123@linuxfoundation.org>
+Subject: [PATCH 6.1 0139/1059] MIPS: Alchemy: Save the Ethernet address before reusing PROM memory
+Date: Fri,  4 Dec 2026 18:54:30 +0900
+Message-ID: <20261204100647.821121800@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,49 +68,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Florian Fainelli <f.fainelli@gmail.com>
 
-[ Upstream commit 255d9dbd936f7db8b963e82429f6e57cd9d48999 ]
+[ Upstream commit 792ac17faa0503448f3ef85b49f16456ac54ab84 ]
 
-CONFIG_LD_DEAD_CODE_DATA_ELIMINATION builds with -ffunction-sections,
-placing every function in its own section. recordmcount refuses to use
-weak symbols as section bases, as a strong definition could override
-them, so a weak function alone in its section, such as the generic
-pcibios_fixup_bus() stub, breaks the build:
+Alchemy keeps pointers into the firmware environment and looks up ethaddr
+when initializing the Ethernet devices. By that point, memory allocation
+can have overwritten the environment, causing prom_getenv() to pass an
+invalid pointer to strchr() and panic during boot.
 
-  Cannot find symbol for section 88: .text.pcibios_fixup_bus.
-  drivers/pci/probe.o: failed
+On the MTX-1, the struct page layout change in 9ddb3c14afba reduces struct
+page from 40 to 32 bytes and exposes this unreserved firmware memory.
+Bisection and boot tests confirmed that the parent boots while the change
+reproduces the panic.
 
-MIPS always records mcount locations with recordmcount, so this hits
-any config with the function tracer and dead code elimination enabled,
-e.g. malta_defconfig built with LLVM=1.
+Parse the Ethernet address during prom_init(), before registering RAM
+with memblock, and keep the six bytes in kernel-owned init data. Return
+the saved address during device initialization, preserving the existing
+YAMON formats and command-line fallback without reserving a fixed
+low-memory region.
 
-Only offer dead code elimination when recordmcount is not used, as
-powerpc does since commit f8b2336f15f3 ("powerpc: Avoid dead code/data
-elimination when using recordmcount"). In practice this makes it
-unavailable together with the function tracer on MIPS.
-
-Fixes: c0436b503591 ("MIPS: Enable dead code elimination")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Fixes: b93ddc4f9156 ("mips: Reserve memory for the kernel image resources")
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/mips/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/mips/alchemy/common/prom.c | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 585783c9907ef..3075178e28d7f 100644
---- a/arch/mips/Kconfig
-+++ b/arch/mips/Kconfig
-@@ -80,7 +80,7 @@ config MIPS
- 	select HAVE_IRQ_TIME_ACCOUNTING
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
--	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION
-+	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if !FTRACE_MCOUNT_USE_RECORDMCOUNT
- 	select HAVE_MOD_ARCH_SPECIFIC
- 	select HAVE_NMI
- 	select HAVE_PERF_EVENTS
+diff --git a/arch/mips/alchemy/common/prom.c b/arch/mips/alchemy/common/prom.c
+index b13d8adf3be47..11dc800f75663 100644
+--- a/arch/mips/alchemy/common/prom.c
++++ b/arch/mips/alchemy/common/prom.c
+@@ -45,6 +45,11 @@ int prom_argc;
+ char **prom_argv;
+ char **prom_envp;
+ 
++static char prom_ethaddr[6] __initdata;
++static bool prom_ethaddr_valid __initdata;
++
++static void __init prom_init_ethernet_addr(void);
++
+ void __init prom_init_cmdline(void)
+ {
+ 	int i;
+@@ -94,6 +99,9 @@ void __init prom_init(void)
+ 	if (!memsize_str || kstrtoul(memsize_str, 0, &memsize))
+ 		memsize = SZ_64M; /* minimum memsize is 64MB RAM */
+ 
++	/* Save the MAC before the allocator can reuse the PROM environment. */
++	prom_init_ethernet_addr();
++
+ 	memblock_add(0, memsize);
+ }
+ 
+@@ -124,7 +132,7 @@ static inline void str2eaddr(unsigned char *ea, unsigned char *str)
+ 	}
+ }
+ 
+-int __init prom_get_ethernet_addr(char *ethernet_addr)
++static void __init prom_init_ethernet_addr(void)
+ {
+ 	char *ethaddr_str;
+ 
+@@ -134,12 +142,21 @@ int __init prom_get_ethernet_addr(char *ethernet_addr)
+ 		/* Check command line */
+ 		ethaddr_str = strstr(arcs_cmdline, "ethaddr=");
+ 		if (!ethaddr_str)
+-			return -1;
++			return;
+ 
+ 		ethaddr_str += strlen("ethaddr=");
+ 	}
+ 
+-	str2eaddr(ethernet_addr, ethaddr_str);
++	str2eaddr(prom_ethaddr, ethaddr_str);
++	prom_ethaddr_valid = true;
++}
++
++int __init prom_get_ethernet_addr(char *ethernet_addr)
++{
++	if (!prom_ethaddr_valid)
++		return -1;
++
++	memcpy(ethernet_addr, prom_ethaddr, sizeof(prom_ethaddr));
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
