@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386353;
-	b=qXChvIIXL063Fkl0V+5Sn42S934lg0UuBxZt1aelb1AH7BQH4nBC2dehbkD3zuHcVikx
-	 MSaei/cSIN1182te3g3h6KuKbXpeTajCjc7srDMnuzzJvxt4hg/u0MpRTGYluFSPR5egH
-	 7a0sg5lhN2cfcAlHc2p+Ps08T3m86B/81n3lM9v+x3ipGu9IJ54uEny3Pj0TZu/6mt+p9
-	 khosMwYTo0Rq/FC8NzH8jn2lqudoRglyzdb/rednyOCeQltRwIX636mfKuUqdUO9XK6xk
-	 5ttSpOWfHoo5RxRd7i4CiWOxl8Y7UyV+k+XtSwuZ/5s9hIQMYzDOxGuZByMZ0L38XOA==
+	t=1796386356;
+	b=2zZorCjGjFbnoruMDT+ZWc2JrTbtpxEJkiyS0IokNSmHNVYLH2IRw+1CjbMVOOP/91tx
+	 vv1chNAPy3R6M03kFT8b8Ax34jjZhie0kL7Y5tRh0+b1dpc+KmkgMq3AYE7BDNuGODoMT
+	 Q+Zp1wLwwNvykZ9j6BV6vVEb0YMNmPzQkVvfwhMFxX00IqCG49AM1AVIA9E0lsinrCr3o
+	 mUhyRCMITSO33VP3m+OpaU2gMxlMhwWepgVmvQmvA/dom2yV/pdngfCS4wLydaJL2Q9V9
+	 WcJeDiYe/B+nEd4mjHtzXVk6IJubYzzErXYNWKeTQyfG/t/qKRjAoYOhMXDLw7TNXiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+pD0uJzy2JDkMzVuGyA4g+mbn5W7HEcygpb6uNkfeVQ=;
-	b=RHH1lgj0KZUJPv9SjoedXrjiRIe/ZRKHm1vM1gZ8EBO+H4VfLssmqyjShphR5KZEGNzQ
-	 zISYLoMsYXZfRToWBWG/oIYQpRT4xCk2ebdpF+dmF3kF3wjN6BHOC+95mTxJyYQ/u53oB
-	 UoSvML0PE7gfumlpd/g159MQyOH8QlpiGIDB13D90QuTdr3hWz3E5o4eECF6Kah6Cja2R
-	 uk1uWedD5KAa4yhY4dIx7IkCO1ciLLipRiA4XXuFFajbtjl9OuTjwzczR6Q1LSp0eOLL1
-	 4ZVTI94YVqSUHsyQpc6CPNqZbdZmhJUHzAaU6e2gIomecoVCf6LfMoM9JkrFIZZfSqA==
+	bh=GBpS5SmBJzVH/SoFrkuowUkKwkcE0jer9vgg/cYLVnA=;
+	b=XDcHxg4SLp8eUOfoqZyZWbrNdMD4wtIODqxrBY6efOB6fkRK93dfzMbOFxnt8lLnjUj6
+	 juLrJOSKv+xe4ZaCokAcMsu9DFYxEA7l7M7mdbMMzWJk1AAWRVxsYtVYQkl8/l6YEp714
+	 FcdmqB84r9qSydPsaHHpQ4lKyrjLZq6z/zeuMHmLAHLESYFWg3c6mdiAHXui5A0CiAp4r
+	 M7+U4HZweBwZDEczDYxz6a6FdMObpPPF0ijQtMKvOjNnxjm9B9FRp3lswyJKmbq5i2EzU
+	 Ipcfpp1fCKpVtz7zwO083avdp2w+Y+GC0GAGSulwyB8DKfQm53xUjoCoj3BVabHRHuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Eryp/leZ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="itqhWG/g";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75366606A32F;
-	Fri,  4 Dec 2026 12:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F93B606A336;
+	Fri,  4 Dec 2026 12:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eryp/leZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A2151F000C2;
-	Fri,  4 Dec 2026 12:12:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=itqhWG/g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 318AE1F0092C;
+	Fri,  4 Dec 2026 12:12:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386352;
-	bh=+pD0uJzy2JDkMzVuGyA4g+mbn5W7HEcygpb6uNkfeVQ=;
+	s=korg; t=1796386355;
+	bh=GBpS5SmBJzVH/SoFrkuowUkKwkcE0jer9vgg/cYLVnA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Eryp/leZEF/HnHxAcvrLs1WSVNZLXe7TrUpVfc1+9xgLp6YjtBE0AMKIUpoLkXunD
-	 gVO0SUUXI+fADk/6ipSU4IUE+i1/Zn/UOMeaHZ4wRwQ4KN0FBGzwkyp7nPTNDApRlM
-	 1057mzyyBOqGvDC09zbULo7N1dReKaVw38BzmkB8=
+	b=itqhWG/gAsJd/RzWbP5HkICy4MDBjcRn8J2uYqUuRtAtZm6lvDzRioyH5uUREI5bA
+	 s11tvjuxr/V9ewnq3mLbqFTIUU+s1sbEW1GueSA3iQXY+aYXnP1odJOI4CQI4VwMVe
+	 RUumd8mYTDgXPNkpwCTYr8t3zsSl5BlaUmIY01CQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Han Gao <gaohan@iscas.ac.cn>,
-	Ard Biesheuvel <ardb@kernel.org>,
+	Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0926/1167] riscv: efi: Map runtime MMIO with device attributes
-Date: Fri,  4 Dec 2026 19:05:53 +0900
-Message-ID: <20261204100726.315624004@linuxfoundation.org>
+Subject: [PATCH 6.6 0927/1167] net: do not run out of frags in alloc_skb_with_frags()
+Date: Fri,  4 Dec 2026 19:05:54 +0900
+Message-ID: <20261204100726.339765663@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,43 +68,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Han Gao <gaohan@iscas.ac.cn>
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-[ Upstream commit 7d49d6e0898680925ea410cbb9d1a6a0e6441462 ]
+[ Upstream commit 5924465bb4e986eae6809c899ddaf38d3897f55d ]
 
-EFI_MEMORY_MAPPED_IO regions are mapped with PAGE_KERNEL, so device
-registers end up mapped as normal memory.
+alloc_skb_with_frags() can need more than MAX_SKB_FRAGS frags for a
+data_len that passed its size check, and then fails with -ENOBUFS:
 
-On Milk-V Pioneer, GetTime() reads the clock controller registers and
-faults:
+- the tail is split into one frag per bit set in its page count;
+- after a failed high-order allocation, the order is lowered without
+  checking that the frags left can hold the rest.
 
-  Oops - load access fault [#1]
-  Workqueue: efi_runtime efi_call_rts
-  status: 0000000200000120 badaddr: 0000007030012000 cause: 0000000000000005
+tun hits this with large GSO packets from a vhost-net guest.
 
-Use PAGE_KERNEL_IO for these regions.
+Use one larger page for the tail when splitting it would not fit. Only
+lower the order if the rest still fits, else retry the same order with
+direct reclaim. If that retry fails too, the allocation still fails.
 
-Fixes: b91540d52a08 ("RISC-V: Add EFI runtime services")
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Found while prototyping >64K TSO in a virtio-net guest. Tested with that
+guest, page allocation fault injection and the KUnit test in patch 2.
+
+Fixes: 09c2c90705bb ("net: allow alloc_skb_with_frags() to allocate bigger packets")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261116115620.18151-2-yanhaishuang@cmss.chinamobile.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/riscv/kernel/efi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/core/skbuff.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
-diff --git a/arch/riscv/kernel/efi.c b/arch/riscv/kernel/efi.c
-index b64bf1624a052..0cf27d4e10f0d 100644
---- a/arch/riscv/kernel/efi.c
-+++ b/arch/riscv/kernel/efi.c
-@@ -22,7 +22,7 @@ static __init pgprot_t efimem_to_pgprot_map(efi_memory_desc_t *md)
- 	u32 type = md->type;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index ba3ed28fea478..ef8e2c8fa028f 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6385,17 +6385,40 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
+ 	while (data_len) {
+ 		if (nr_frags == MAX_SKB_FRAGS)
+ 			goto failure;
+-		while (order && PAGE_ALIGN(data_len) < (PAGE_SIZE << order))
+-			order--;
++		if (order && PAGE_ALIGN(data_len) < (PAGE_SIZE << order)) {
++			unsigned long pages = DIV_ROUND_UP(data_len, PAGE_SIZE);
++
++			/* If splitting the rest into smaller pages would need
++			 * more frags than we have left, use one larger page.
++			 */
++			if (hweight_long(pages) > MAX_SKB_FRAGS - nr_frags)
++				order = order_base_2(pages);
++			else
++				order = ilog2(pages);
++		}
  
- 	if (type == EFI_MEMORY_MAPPED_IO)
--		return PAGE_KERNEL;
-+		return PAGE_KERNEL_IO;
- 
- 	/* R-- */
- 	if ((attr & (EFI_MEMORY_XP | EFI_MEMORY_RO)) ==
+ 		if (order) {
+ 			page = alloc_pages((gfp_mask & ~__GFP_DIRECT_RECLAIM) |
+ 					   __GFP_COMP |
+ 					   __GFP_NOWARN,
+ 					   order);
+-			if (!page) {
+-				order--;
+-				continue;
++			if (unlikely(!page)) {
++				unsigned int shift = PAGE_SHIFT + order - 1;
++
++				/* Can smaller pages hold the rest? */
++				if (((data_len - 1) >> shift) + 1 <=
++				    MAX_SKB_FRAGS - nr_frags) {
++					order--;
++					continue;
++				}
++				/* No, retry this order with direct reclaim. */
++				if (!gfpflags_allow_blocking(gfp_mask))
++					goto failure;
++				page = alloc_pages(gfp_mask | __GFP_COMP |
++						   __GFP_NOWARN | __GFP_NORETRY,
++						   order);
++				if (!page)
++					goto failure;
+ 			}
+ 		} else {
+ 			page = alloc_page(gfp_mask);
 -- 
 2.53.0
 
