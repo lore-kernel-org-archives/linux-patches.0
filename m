@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388688;
-	b=t7Dy/TInMzqWdcEsan1RaZTaFQuJPmDvgb98mPUtGoOf61hFleWabWeIALiTK+PcSAIi
-	 Gzsig4L/PBEz1PURYDJsK7m1SPDLkfUF2/K2jB4NBz+6ENUcDC4tB+vcmiHTs6q2HRo2/
-	 1LmjK73QtIQRQf1Rye9Z1LNfCbZNj+7f2UKP1z434MGf6jDeZ/1GWrYzEyF2Z6EI8wdGI
-	 fKgxrMlypbLOanBtZNo4opbEN4Gx3avi6FKv1S4nsUzxDieC8hAsXZhEhLh/E9s3HAiAm
-	 sioX3LkFH9Au6octfCbhjePdnrUNBM/paJ7rbMFOLapvV8lXTyhyuaHd0rvrUTwPNuw==
+	t=1796388691;
+	b=tQNyLFS1ZKLQY6rb/cpsB9NXBK+BYsl89PZV3HnqyB2YMreyxc6SZjfnOx/2MwJMawI1
+	 qoNtxZ3xKXfLn8KZQtdt7/WdDhxPFklPnWMTsb3UBuuMX1B+/O62cdDjAEPmaHKqSWgyG
+	 fNIx4XFLIUa1PJAplelQSCrvf8D2Zx1VtR8Yz2K10vV9TL2fP8nXMvE6FDN1R6vKCzV3Z
+	 9TvhfC863RcPAk69NONNrBlazUffamaHePzL52N6OOSRvx1DrhcuaigOAuHoDOLsPm0aV
+	 93a21zuoEv29eMH/tl/2IxuByIlTTlOxTiprddUhCgusOLnw3yZMbRNuem9tgXsMmKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388691;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1GHN1wmMYqYtfjsLJUutG8Rrs8DG1G4Q/ezAe1sr1L8=;
-	b=RaZxZ1LOaOSyzWBr3PwwswoQOWE6S0NzZIr4tFHUnePIpp5jJMJuLCSriUFi6jzk0QPm
-	 23dhKNY+78m4fR/SbPfZ8fiAk0+uL85Q5ef3TdIx54lqZMDIcQ450g3qI9a3+k48zMGUR
-	 UXzabG4+h6aSxggJ9pKQNd7kEnQtz5SzdAkTEBwCbrHzHeivdV6Ic5UO2E1Ukz450SATx
-	 BZneQ0odnKbLbuFkHU8xFktWzGbY0K0pIjXC2D4ENn9cabcOLtOvC/phlvt1L9yuhkLGF
-	 LElbR4aBUaTI9ABEWtYJ9Oz3WTEsOJd7dt9qw/etDgMmRHAWWsmlC7BzChZWCq+1IFA==
+	bh=j8EdaX18HTWMxDK/BQ9zBhKhs3v0hxtW8vMIThvZOys=;
+	b=HPrbYnK+cA7uOthc46m9FYzsgsvo3ObJtZJa7reU3ralIKafJw3GVDz8xydmioI2Z7VP
+	 faG57+4z2xMxvmZBSrOJk3/zPHFU8Be5JAhw49fVavWOc4sl0Db86TTU/+EQ6mnccXaaK
+	 klfB8wb6p0MrMu3OtIv1sxuha5mTpZnLWhiDpgf8XY5pFomwK8whWSJXuNTc0jHMEkPxO
+	 3RiAgOIutpXAJm/SlWbHqQWpvHmUOzFPgGopoMzqZaAfMsiQS/9VrG14mfhw1vl1Ugs3E
+	 1jbLO2sXSg+j4t6saogeoBTHwzywWrPNh3jg+/KlJG/Akh9OqGUtEs6Ea4/aKtGg9ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WzC6U/h+";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rDypcw11;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80427606A337;
-	Fri,  4 Dec 2026 12:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24077606A33A;
+	Fri,  4 Dec 2026 12:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WzC6U/h+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB5D1F0092C;
-	Fri,  4 Dec 2026 12:51:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rDypcw11
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DAA61F00933;
+	Fri,  4 Dec 2026 12:51:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388688;
-	bh=1GHN1wmMYqYtfjsLJUutG8Rrs8DG1G4Q/ezAe1sr1L8=;
+	s=korg; t=1796388690;
+	bh=j8EdaX18HTWMxDK/BQ9zBhKhs3v0hxtW8vMIThvZOys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WzC6U/h+Vfgd47CqpYtl9PdVBowj2ABChl1rR6+GOrsY0PCkSuisXGabpTpGOykI1
-	 NYwBrmij5yyep9Eq54z1m0G/NBTkHF1ofGF7A5+jEK1se3rzjsknAfQ4V/qIdS1YOs
-	 UR4XNxY24R1xUJQSajKRIRAGyA+IbMHcGQ2bVwvY=
+	b=rDypcw11xqHz5hf7F498SEGDTuX2y9okYzpm+Kt2pfvmVBYgwI3XzIkX+tdVLjHNj
+	 TpEOKcAJTc/uwP5FwaOtX1NQPyQ1hZGBoGr/XP5OkM7/5EKD2c5NZALmExXfSyg3jZ
+	 HlNJResP05nhlZIEc0Xm1Z0H8y659UCDPm59+dRQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Andrea Parri <parri.andrea@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Kayra Cizmeci <kayracizmeci@gmail.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
+	stable@kernel.org,
+	Jiwoo Kim <arpe1618@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0675/1059] sched/core: Fix cpuset_mutex double unlock in __sched_setscheduler()
-Date: Fri,  4 Dec 2026 19:03:26 +0900
-Message-ID: <20261204100701.504438913@linuxfoundation.org>
+Subject: [PATCH 6.1 0676/1059] ksmbd: pin parent dentries in SMB2 CREATE ACL path
+Date: Fri,  4 Dec 2026 19:03:27 +0900
+Message-ID: <20261204100701.527841708@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,168 +69,141 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Jiwoo Kim <arpe1618@gmail.com>
 
-[ Upstream commit f7141257dd67d4936f906a6cfd1d0007721f6898 ]
+[ Upstream commit 0383a66dabd7aa06237b9b24713c03656abeffe4 ]
 
-A sched_setattr() with SCHED_FLAG_KEEP_POLICY on a SCHED_DEADLINE task
-unlocks cpuset_mutex twice if the task's policy changes concurrently:
+smb2_open() and smb_inherit_dacl() read a child's d_parent without a
+dentry reference. A concurrent SMB request can move the child and
+remove the parent while CREATE uses its inode for permission, status,
+and ACL inheritance work. A remote SMB race with concurrent opener and
+mover connections on a writable KSMBD acl_xattr share triggered an
+8-byte slab-use-after-free read in get_cached_acl on tmpfs and ext4
+KASAN guests. With oops=panic, it also caused an Oops and kernel panic
+on an ext4 guest.
 
-  WARNING: bad unlock balance detected!
-  7.4.0-rc1 #1 Not tainted
-  -------------------------------------
-  repro/126 is trying to release lock (cpuset_mutex) at:
-  [<ffffffff9a17cacc>] __sched_setscheduler+0x9cc/0xc40
-  but there are no more locks to release!
-  ...
-  Call Trace:
-   print_unlock_imbalance_bug.part.0+0xfb/0x110
-   lock_release+0x286/0x2e0
-   __mutex_unlock_slowpath+0x1a/0x400
-   __sched_setscheduler+0x9cc/0xc40
-   __x64_sys_sched_setattr+0xa3/0x1b0
-   do_syscall_64+0x106/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Take a parent dentry reference around each parent inode or ACL access
+in these paths and release it when the operation completes. Treat a
+negative parent dentry as -ENOENT for the affected operation.
 
-__sched_setscheduler() samples p->policy before taking any lock, and
-restarts from the recheck label if p->policy differs under the rq lock.
-The restart drops cpuset_mutex but leaves cpuset_locked set, so a pass
-that no longer needs the mutex still unlocks it on its way out:
+On a tmpfs KASAN QEMU guest, two 3,000-round reproducer instances
+completed without a KASAN report or Oops; SMB remained reachable. On
+an ext4 non-KASAN QEMU guest with oops=panic, a 2,000-operation no-race
+control and two 5,000-round reproducer instances completed without an
+Oops or panic. An SMB health probe still succeeded.
 
-  CPU 1                                CPU 2
-  __sched_setscheduler(KEEP_POLICY)
-    policy = p->policy /* DEADLINE */
-                                       __sched_setscheduler(SCHED_OTHER)
-                                         p->policy = SCHED_OTHER
-    cpuset_locked = true
-    cpuset_lock()
-    rq = task_rq_lock(p)
-    oldpolicy != p->policy
-      cpuset_unlock()
-      goto recheck
-    /* no cpuset_lock() this time */
-    ...
-    if (cpuset_locked)
-      cpuset_unlock()
+OpenAI Codex assisted with finding the bug, generating the SMB race
+reproducer, drafting this fix and changelog, and running the tests.
 
-Without CONFIG_DEBUG_MUTEXES, or CONFIG_DEBUG_RT_MUTEXES on PREEMPT_RT,
-nothing warns. The second unlock still clears the owner field regardless
-of who holds the mutex, so another task can lose cpuset_mutex inside its
-critical section. Entering SCHED_DEADLINE needs CAP_SYS_NICE, but a
-racing caller that owns the task does not need it if it samples a policy
-other than SCHED_DEADLINE.
-
-Clear cpuset_locked when dropping the mutex for the restart. This should be
-safe because the flag is only tested on the paths leaving the next pass,
-after that pass has set it again if it took the mutex.
-
-The following program, run as root, reproduces the splat, which no longer
-appears with this applied. On PREEMPT_RT it crashes the kernel within
-seconds, which this also fixes:
-
-  #define _GNU_SOURCE
-  #include <pthread.h>
-  #include <stdint.h>
-  #include <sys/syscall.h>
-  #include <unistd.h>
-
-  struct attr {
-      uint32_t size, policy;
-      uint64_t flags;
-      int32_t nice;
-      uint32_t prio;
-      uint64_t runtime, deadline, period;
-  };
-
-  static volatile int stop;
-  static volatile pid_t target;
-
-  static void set(struct attr a)
-  {
-      a.size = sizeof(a);
-      syscall(SYS_sched_setattr, target, &a, 0);
-  }
-
-  static void *sleeper(void *arg)
-  {
-      target = syscall(SYS_gettid);
-      while (!stop)
-          usleep(1000);
-      return arg;
-  }
-
-  static void *switcher(void *arg)
-  {
-      while (!stop) {
-          /* SCHED_DEADLINE, 2us every 1s */
-          set((struct attr){ .policy = 6, .runtime = 2000,
-                             .deadline = 1000000000,
-                             .period = 1000000000 });
-          set((struct attr){ .policy = 0 }); /* SCHED_OTHER */
-      }
-      return arg;
-  }
-
-  static void *racer(void *arg)
-  {
-      /* KEEP_POLICY | KEEP_PARAMS */
-      while (!stop)
-          set((struct attr){ .flags = 0x18 });
-      return arg;
-  }
-
-  int main(void)
-  {
-      pthread_t t[5];
-      int i;
-
-      pthread_create(&t[0], NULL, sleeper, NULL);
-      while (!target)
-          usleep(100);
-      pthread_create(&t[1], NULL, switcher, NULL);
-      for (i = 2; i < 5; i++)
-          pthread_create(&t[i], NULL, racer, NULL);
-      sleep(30);
-      stop = 1;
-      for (i = 0; i < 5; i++)
-          pthread_join(t[i], NULL);
-      return 0;
-  }
-
-An LLM helped find the PREEMPT_RT crash and write this patch and its test.
-
-Fixes: 111cd11bbc54 ("sched/cpuset: Bring back cpuset_mutex")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Waiman Long <longman@redhat.com>
-Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-Cc: stable@vger.kernel.org
-Link: https://sashiko.dev/#/patchset/20261016062629.2102883-1-sh_def%40163.com
-Link: https://patch.msgid.link/20261102134606.242743-1-parri.andrea@gmail.com
-[ sashal: adjusted the file path and function context from kernel/sched/syscalls.c to kernel/sched/core.c, where __sched_setscheduler() is static in this tree. ]
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Cc: stable@kernel.org
+Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Replaced idmap with user_ns throughout and dropped the <kunit/visibility.h> include, since this tree's smbacl.c has no KUnit hooks and the smbacl.c context lines differ. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/smb/server/smb2pdu.c | 39 +++++++++++++++++++++++++++++++--------
+ fs/smb/server/smbacl.c  |  9 ++++++++-
+ 2 files changed, 39 insertions(+), 9 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index cf470ac63af72..9a338369262b5 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -7673,8 +7673,10 @@ static int __sched_setscheduler(struct task_struct *p,
- 	if (unlikely(oldpolicy != -1 && oldpolicy != p->policy)) {
- 		policy = oldpolicy = -1;
- 		task_rq_unlock(rq, p, &rf);
--		if (cpuset_locked)
-+		if (cpuset_locked) {
- 			cpuset_unlock();
-+			cpuset_locked = false;
-+		}
- 		goto recheck;
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 70150e016e6f7..cd01774de5f0c 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -3188,16 +3188,32 @@ int smb2_open(struct ksmbd_work *work)
+ 
+ 			if ((daccess & FILE_DELETE_LE) ||
+ 			    (req->CreateOptions & FILE_DELETE_ON_CLOSE_LE)) {
+-				rc = inode_permission(user_ns,
+-						      d_inode(path.dentry->d_parent),
+-						      MAY_EXEC | MAY_WRITE);
++				struct dentry *parent = dget_parent(path.dentry);
++				struct inode *parent_inode = d_inode(parent);
++
++				if (parent_inode)
++					rc = inode_permission(user_ns, parent_inode,
++							      MAY_EXEC | MAY_WRITE);
++				else
++					rc = -ENOENT;
++				dput(parent);
+ 				if (rc)
+ 					goto err_out;
+ 			}
+ 		}
  	}
+ 
+-	rc = ksmbd_query_inode_status(path.dentry->d_parent);
++	{
++		struct dentry *parent = dget_parent(path.dentry);
++
++		if (!d_inode(parent)) {
++			dput(parent);
++			rc = -ENOENT;
++			goto err_out;
++		}
++		rc = ksmbd_query_inode_status(parent);
++		dput(parent);
++	}
+ 	if (rc == KSMBD_INODE_STATUS_PENDING_DELETE) {
+ 		rc = -EBUSY;
+ 		goto err_out;
+@@ -3251,10 +3267,17 @@ int smb2_open(struct ksmbd_work *work)
+ 	if (created) {
+ 		int posix_acl_rc;
+ 		struct inode *inode = d_inode(path.dentry);
+-
+-		posix_acl_rc = ksmbd_vfs_inherit_posix_acl(user_ns,
+-							   &path,
+-							   d_inode(path.dentry->d_parent));
++		struct inode *parent_inode;
++		struct dentry *parent;
++
++		parent = dget_parent(path.dentry);
++		parent_inode = d_inode(parent);
++		if (parent_inode)
++			posix_acl_rc = ksmbd_vfs_inherit_posix_acl(user_ns, &path,
++								   parent_inode);
++		else
++			posix_acl_rc = -ENOENT;
++		dput(parent);
+ 		if (posix_acl_rc)
+ 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
+ 
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index cb434c7539e02..e021c6bf79682 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/fs.h>
++#include <linux/dcache.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/mnt_idmapping.h>
+@@ -1184,7 +1185,7 @@ int smb_inherit_dacl(struct ksmbd_conn *conn,
+ 	struct smb_acl *parent_pdacl;
+ 	struct smb_ntsd *parent_pntsd = NULL;
+ 	struct smb_sid owner_sid, group_sid;
+-	struct dentry *parent = path->dentry->d_parent;
++	struct dentry *parent;
+ 	struct user_namespace *user_ns = mnt_user_ns(path->mnt);
+ 	int inherited_flags = 0, flags = 0, i, ace_cnt = 0, nt_size = 0, pdacl_size;
+ 	int rc = 0, num_aces, pntsd_type, ppntsd_size, acl_len, aces_size;
+@@ -1193,8 +1194,14 @@ int smb_inherit_dacl(struct ksmbd_conn *conn,
+ 	char *aces_base;
+ 	bool is_dir = S_ISDIR(d_inode(path->dentry)->i_mode);
+ 
++	parent = dget_parent(path->dentry);
++	if (!d_inode(parent)) {
++		dput(parent);
++		return -ENOENT;
++	}
+ 	ppntsd_size = ksmbd_vfs_get_sd_xattr(conn, user_ns,
+ 					    parent, &parent_pntsd);
++	dput(parent);
+ 	if (ppntsd_size <= 0)
+ 		return -ENOENT;
  
 -- 
 2.53.0
