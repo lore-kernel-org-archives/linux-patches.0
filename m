@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379056;
-	b=gctLSfGJBaej8kwhTuZ8I1GgsjlRMqnLxn5Sun0gBFkpKRtxLUzUe5/RJFkxif1A0dUt
-	 9Vz/R027SWI/y3fEG32yBFF8+dt2Ga3zoNS6icaaAKRk3NO+xU2VMs4yGbBWRPFXxUss7
-	 NVL8fqyBb9UPYBg+RpteyqHoK4NgNCzPVvhvkdmrU+UIO9TYPANkAB25yhBpq67VZFQ4p
-	 0prQLmzAwzfWXrsGrTx4g2lkksHaZBijO4NiqefhnWFQGQ45nvRfPwS3zZRxM7m1se3+/
-	 ixhfa/xz6AMN/cFfIWxnycmCZsqhVjYkM6T6gQfb8C3mPphpiVkGQk7rZY7DCukrjoA==
+	t=1796379058;
+	b=SD4IX0hLVyZPimYNcJQDiuDIUR7mZzCSqGVM+yTSZY5hqMoA9o7nhf/rrbEwVPqH9S9+
+	 EqH0tjmYP6NrqeSDleUPTp4Uasr1AmJ9nghMTFA3IV/rGpoTG7U6gnlrAzc4N9U2sUA88
+	 0FKzKES6s+6d401UujzWOwIskr0/Hq1C+9aePRyu1zzaFOCY5qpLcgJxWQGBjeBzNy3RS
+	 QDzuaVDTvoyffbHhqmrcS8mMb75H5DnfKE+sZqK1higAvRJreOnj+mQBt56nqaSbRaJqz
+	 bFpcb6/CGMOJyNWqJiALdKDHKdpZGpzqnlYRV6asB5MeGvXd8lRZwEj0js1kVCL3Row==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379058;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=M/5qL91pw2PjvHYNK5JStCxo9o+eOtpGgRAMBUysSzU=;
-	b=C3Xe9y3nhCWDI/rgxpqY4heLCxhfUTzNImIB9SWipyozIH99fCC2A8Q53azSpWyw51Wt
-	 4wvnJKZZVAipEKkfEoLS4FbZKbPMcEBeBqpjqRcoaXswqOK6ctO0WGNlYYGGkZDbobvcY
-	 MEo0Y0xA4g+m+YxTTgNi3wGmxOEqBDj0PyH2SWX4b6037rgo5TWa4TZMuhvp5vGLYtNio
-	 cEnDmf/F+pMMPeK5ugppKrG2/CMHZDhONV88EoGUcGdRPIW7YFrGSWWHIQ+l/T3h8zWHf
-	 dUSJnghVOVX5jLA/Z98I/4o+Igdb69jZ22lTRlwPldvYsrMyJBuIwJXbslJLbhWTckg==
+	bh=FMCe3F3q15eUPYf+6K7da5pOWyaFUywuyRbbrz5bT8A=;
+	b=sy66RwvGweE/3Ack05LN4Yninc0uwH072nJtBXMgPM2U7a/AyG/ckmLx4far2Qh9/dHp
+	 +6aD9xRK6vqWEU9Jy8+sxssvKejjBpx0/4iorB6aUdhyQp18a0EtyOnEYrKRzbL8bgiuJ
+	 Fa+iJmmnMdKGSonoGjmoYZ98E47xL5VZKPUk5m5GQxQ10HTun8WudKsBgS+7GjH/IMbED
+	 vHjBSZ45vJkx9BLRKf1Va9GVYxhljKy7lehiwCma/UBdNrwQVyBvgPDY8G1SZOI2iq1we
+	 lm0NR3Od9CuTIdpJYJFhATGiVFcsc+oCdOT3EMHoQPHoh21KqjLMkY+qLNO1yTBmHAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DzAqPojn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UKgQdZi4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E5B606A334;
-	Fri,  4 Dec 2026 10:10:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4C1606A32D;
+	Fri,  4 Dec 2026 10:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DzAqPojn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79221F000CE;
-	Fri,  4 Dec 2026 10:10:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UKgQdZi4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0B8D1F00931;
+	Fri,  4 Dec 2026 10:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379056;
-	bh=M/5qL91pw2PjvHYNK5JStCxo9o+eOtpGgRAMBUysSzU=;
+	s=korg; t=1796379058;
+	bh=FMCe3F3q15eUPYf+6K7da5pOWyaFUywuyRbbrz5bT8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DzAqPojnQIDSXUxXmWuxpfw2kVeJZYcYnCgHasNUho7BnCpGmOP7V78EYQoDD8BK6
-	 kl4rs+wJzzs94Q8ckgSm33Kk0x6AmdQh21ha4RKtfz8aHFMqPbJFIch8lpEFHc7+6H
-	 rk8T8REbw/I6AJIf2GQ1+KDwT23KcqMUbTSsLLFI=
+	b=UKgQdZi4pR+A0W6jkY2BKPB1HVxdXKjHUK7Y8us6ojHYG8GuC2MblAffL2Zng4F+q
+	 FAgNs8Rsr2B5spf0xa0KgKClHrXNCnS6gvnkASTO5oaiIaKxrf0i+Z0JuqDI3UeKzo
+	 cTUioxlcKNCu38W1N2+9UcWZRTm9fVcAsxgVCzn4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Auger <eric.auger@redhat.com>,
-	Eric Auger <eauger@redhat.com>,
-	Jocelyn Falempe <jfalempe@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Yuan Tan <tanyuan98@outlook.com>,
+	Yifan Wu <yifanwucs@gmail.com>,
+	Juefei Pu <tomapufckgml@gmail.com>,
+	Xin Liu <bird@lzu.edu.cn>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Artem Dinaburg <artem@trailofbits.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 002/555] virtgpu: dont reset on shutdown
-Date: Fri,  4 Dec 2026 19:00:45 +0900
-Message-ID: <20261204100604.065117485@linuxfoundation.org>
+Subject: [PATCH 6.18 002/703] mpls: add seqcount to protect the platform_label{,s} pair
+Date: Fri,  4 Dec 2026 18:58:21 +0900
+Message-ID: <20261204100627.596676734@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
-References: <20261204100603.988357525@linuxfoundation.org>
+In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
+References: <20261204100627.522266145@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -67,161 +69,141 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Michael S. Tsirkin <mst@redhat.com>
+From: Sabrina Dubroca <sd@queasysnail.net>
 
-commit 183a08715af1491d381b4e22efd61578fbe05fa5 upstream.
+[ Upstream commit 629ec78ef8608d955ce217880cdc3e1873af3a15 ]
 
-It looks like GPUs are used after shutdown is invoked.
-Thus, breaking virtio gpu in the shutdown callback is not a good idea -
-guest hangs attempting to finish console drawing, with these warnings:
+The RCU-protected codepaths (mpls_forward, mpls_dump_routes) can have
+an inconsistent view of platform_labels vs platform_label in case of a
+concurrent resize (resize_platform_label_table, under
+platform_mutex). This can lead to OOB accesses.
 
-[   20.504464] WARNING: CPU: 0 PID: 568 at drivers/gpu/drm/virtio/virtgpu_vq.c:358 virtio_gpu_queue_ctrl_sgs+0x236/0x290 [virtio_gpu]
-[   20.505685] Modules linked in: nft_fib_inet nft_fib_ipv4 nft_fib_ipv6 nft_fib nft_reject_inet nf_reject_ipv4 nf_reject_ipv6 nft_reject nft_ct nft_chain_nat nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 rfkill ip_set nf_tables nfnetlink vfat fat intel_rapl_msr intel_rapl_common intel_uncore_frequency_common nfit libnvdimm kvm_intel kvm rapl iTCO_wdt iTCO_vendor_support virtio_gpu virtio_dma_buf pcspkr drm_shmem_helper i2c_i801 drm_kms_helper lpc_ich i2c_smbus virtio_balloon joydev drm fuse xfs libcrc32c ahci libahci crct10dif_pclmul crc32_pclmul crc32c_intel libata virtio_net ghash_clmulni_intel net_failover virtio_blk failover serio_raw dm_mirror dm_region_hash dm_log dm_mod
-[   20.511847] CPU: 0 PID: 568 Comm: kworker/0:3 Kdump: loaded Tainted: G        W         -------  ---  5.14.0-578.6675_1757216455.el9.x86_64 #1
-[   20.513157] Hardware name: Red Hat KVM/RHEL, BIOS edk2-20241117-3.el9 11/17/2024
-[   20.513918] Workqueue: events drm_fb_helper_damage_work [drm_kms_helper]
-[   20.514626] RIP: 0010:virtio_gpu_queue_ctrl_sgs+0x236/0x290 [virtio_gpu]
-[   20.515332] Code: 00 00 48 85 c0 74 0c 48 8b 78 08 48 89 ee e8 51 50 00 00 65 ff 0d 42 e3 74 3f 0f 85 69 ff ff ff 0f 1f 44 00 00 e9 5f ff ff ff <0f> 0b e9 3f ff ff ff 48 83 3c 24 00 74 0e 49 8b 7f 40 48 85 ff 74
-[   20.517272] RSP: 0018:ff34f0a8c0787ad8 EFLAGS: 00010282
-[   20.517820] RAX: 00000000fffffffb RBX: 0000000000000000 RCX: 0000000000000820
-[   20.518565] RDX: 0000000000000000 RSI: ff34f0a8c0787be0 RDI: ff218bef03a26300
-[   20.519308] RBP: ff218bef03a26300 R08: 0000000000000001 R09: ff218bef07224360
-[   20.520059] R10: 0000000000008dc0 R11: 0000000000000002 R12: ff218bef02630028
-[   20.520806] R13: ff218bef0263fb48 R14: ff218bef00cb8000 R15: ff218bef07224360
-[   20.521555] FS:  0000000000000000(0000) GS:ff218bef7ba00000(0000) knlGS:0000000000000000
-[   20.522397] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   20.522996] CR2: 000055ac4f7871c0 CR3: 000000010b9f2002 CR4: 0000000000771ef0
-[   20.523740] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
-[   20.524477] DR3: 0000000000000000 DR6: 00000000fffe07f0 DR7: 0000000000000400
-[   20.525223] PKRU: 55555554
-[   20.525515] Call Trace:
-[   20.525777]  <TASK>
-[   20.526003]  ? show_trace_log_lvl+0x1c4/0x2df
-[   20.526464]  ? show_trace_log_lvl+0x1c4/0x2df
-[   20.526925]  ? virtio_gpu_queue_fenced_ctrl_buffer+0x82/0x2c0 [virtio_gpu]
-[   20.527643]  ? virtio_gpu_queue_ctrl_sgs+0x236/0x290 [virtio_gpu]
-[   20.528282]  ? __warn+0x7e/0xd0
-[   20.528621]  ? virtio_gpu_queue_ctrl_sgs+0x236/0x290 [virtio_gpu]
-[   20.529256]  ? report_bug+0x100/0x140
-[   20.529643]  ? handle_bug+0x3c/0x70
-[   20.530010]  ? exc_invalid_op+0x14/0x70
-[   20.530421]  ? asm_exc_invalid_op+0x16/0x20
-[   20.530862]  ? virtio_gpu_queue_ctrl_sgs+0x236/0x290 [virtio_gpu]
-[   20.531506]  ? virtio_gpu_queue_ctrl_sgs+0x174/0x290 [virtio_gpu]
-[   20.532148]  virtio_gpu_queue_fenced_ctrl_buffer+0x82/0x2c0 [virtio_gpu]
-[   20.532843]  virtio_gpu_primary_plane_update+0x3e2/0x460 [virtio_gpu]
-[   20.533520]  drm_atomic_helper_commit_planes+0x108/0x320 [drm_kms_helper]
-[   20.534233]  drm_atomic_helper_commit_tail+0x45/0x80 [drm_kms_helper]
-[   20.534914]  commit_tail+0xd2/0x130 [drm_kms_helper]
-[   20.535446]  drm_atomic_helper_commit+0x11b/0x140 [drm_kms_helper]
-[   20.536097]  drm_atomic_commit+0xa4/0xe0 [drm]
-[   20.536588]  ? __pfx___drm_printfn_info+0x10/0x10 [drm]
-[   20.537162]  drm_atomic_helper_dirtyfb+0x192/0x270 [drm_kms_helper]
-[   20.537823]  drm_fbdev_shmem_helper_fb_dirty+0x43/0xa0 [drm_shmem_helper]
-[   20.538536]  drm_fb_helper_damage_work+0x87/0x160 [drm_kms_helper]
-[   20.539188]  process_one_work+0x194/0x380
-[   20.539612]  worker_thread+0x2fe/0x410
-[   20.540007]  ? __pfx_worker_thread+0x10/0x10
-[   20.540456]  kthread+0xdd/0x100
-[   20.540791]  ? __pfx_kthread+0x10/0x10
-[   20.541190]  ret_from_fork+0x29/0x50
-[   20.541566]  </TASK>
-[   20.541802] ---[ end trace 0000000000000000 ]---
+This patch adds a seqcount, so that we get a consistent snapshot.
 
-It looks like the shutdown is called in the middle of console drawing, so
-we should either wait for it to finish, or let drm handle the shutdown.
+Note that mpls_label_ok is also susceptible to this, so the check
+against RTA_DST in rtm_to_route_config, done outside platform_mutex,
+is not sufficient. This value gets passed to mpls_label_ok once more
+in both mpls_route_add and mpls_route_del, so there is no issue, but
+that additional check must not be removed.
 
-This patch implements this second option:
+Reported-by: Yuan Tan <tanyuan98@outlook.com>
+Reported-by: Yifan Wu <yifanwucs@gmail.com>
+Reported-by: Juefei Pu <tomapufckgml@gmail.com>
+Reported-by: Xin Liu <bird@lzu.edu.cn>
+Fixes: 7720c01f3f590 ("mpls: Add a sysctl to control the size of the mpls label table")
+Fixes: dde1b38e873c ("mpls: Convert mpls_dump_routes() to RCU.")
+Signed-off-by: Sabrina Dubroca <sd@queasysnail.net>
+Link: https://patch.msgid.link/cd8fca15e3eb7e212b094064cd83652e20fd9d31.1774284088.git.sd@queasysnail.net
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-Add an option for drivers to bypass the common break+reset handling.
-As DRM is careful to flush/synchronize outstanding buffers, it looks like
-GPU can just have a NOP there.
+[ Backport to 6.18.y: 6.18.y has neither the per-netns platform_mutex
+  (upstream e833eb25161a) nor the RCU conversion of mpls_dump_routes()
+  (upstream dde1b38e873c); resize_platform_label_table() is serialized
+  by RTNL. Use a plain seqcount_t instead of seqcount_mutex_t and
+  disable preemption explicitly around the write section, since
+  local_bh_disable() does not do so on PREEMPT_RT. Keep
+  rcu_dereference_rtnl() in the helper because mpls_getroute() reaches
+  it under RTNL without rcu_read_lock(). mpls_dump_routes() still runs
+  under RTNL, so it is left unchanged. ]
+Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
 
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
-Tested-by: Eric Auger <eric.auger@redhat.com>
-Fixes: 8bd2fa086a04 ("virtio: break and reset virtio devices on device_shutdown()")
-Cc: Eric Auger <eauger@redhat.com>
-Cc: Jocelyn Falempe <jfalempe@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-Id: <8490dbeb6f79ed039e6c11d121002618972538a3.1744293540.git.mst@redhat.com>
-[ adapted to 6.12: no reset_prepare/reset_done in struct virtio_driver, add only .shutdown ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/virtio/virtgpu_drv.c | 9 +++++++++
- drivers/virtio/virtio.c              | 6 ++++++
- include/linux/virtio.h               | 3 +++
- 3 files changed, 18 insertions(+)
+ include/net/netns/mpls.h |  2 ++
+ net/mpls/af_mpls.c       | 37 ++++++++++++++++++++++++++++++-------
+ 2 files changed, 32 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 44d99e89bb9b6..92332f9d17963 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -126,6 +126,14 @@ static void virtio_gpu_remove(struct virtio_device *vdev)
- 	drm_dev_put(dev);
- }
+diff --git a/include/net/netns/mpls.h b/include/net/netns/mpls.h
+index 19ad2574b267c..9b83b7f43d83b 100644
+--- a/include/net/netns/mpls.h
++++ b/include/net/netns/mpls.h
+@@ -7,6 +7,7 @@
+ #define __NETNS_MPLS_H__
  
-+static void virtio_gpu_shutdown(struct virtio_device *vdev)
+ #include <linux/types.h>
++#include <linux/seqlock.h>
+ 
+ struct mpls_route;
+ struct ctl_table_header;
+@@ -16,6 +17,7 @@ struct netns_mpls {
+ 	int default_ttl;
+ 	size_t platform_labels;
+ 	struct mpls_route __rcu * __rcu *platform_label;
++	seqcount_t platform_label_seq;
+ 
+ 	struct ctl_table_header *ctl;
+ };
+diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
+index 608c43a4602d6..9ed136931c4f1 100644
+--- a/net/mpls/af_mpls.c
++++ b/net/mpls/af_mpls.c
+@@ -75,16 +75,31 @@ static void rtmsg_lfib(int event, u32 label, struct mpls_route *rt,
+ 		       struct nlmsghdr *nlh, struct net *net, u32 portid,
+ 		       unsigned int nlm_flags);
+ 
++static struct mpls_route __rcu **mpls_platform_label_rcu(struct net *net, size_t *platform_labels)
 +{
-+	/*
-+	 * drm does its own synchronization on shutdown.
-+	 * Do nothing here, opt out of device reset.
-+	 */
++	struct mpls_route __rcu **platform_label;
++	unsigned int sequence;
++
++	do {
++		sequence = read_seqcount_begin(&net->mpls.platform_label_seq);
++		platform_label = rcu_dereference_rtnl(net->mpls.platform_label);
++		*platform_labels = net->mpls.platform_labels;
++	} while (read_seqcount_retry(&net->mpls.platform_label_seq, sequence));
++
++	return platform_label;
 +}
 +
- static void virtio_gpu_config_changed(struct virtio_device *vdev)
+ static struct mpls_route *mpls_route_input_rcu(struct net *net, unsigned index)
  {
- 	struct drm_device *dev = vdev->priv;
-@@ -160,6 +168,7 @@ static struct virtio_driver virtio_gpu_driver = {
- 	.id_table = id_table,
- 	.probe = virtio_gpu_probe,
- 	.remove = virtio_gpu_remove,
-+	.shutdown = virtio_gpu_shutdown,
- 	.config_changed = virtio_gpu_config_changed
- };
+-	struct mpls_route *rt = NULL;
++	struct mpls_route __rcu **platform_label;
++	size_t platform_labels;
  
-diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
-index 078e5483b22f4..8241024f0890b 100644
---- a/drivers/virtio/virtio.c
-+++ b/drivers/virtio/virtio.c
-@@ -391,6 +391,12 @@ static void virtio_dev_shutdown(struct device *_d)
- 	if (!drv)
- 		return;
- 
-+	/* If the driver has its own shutdown method, use that. */
-+	if (drv->shutdown) {
-+		drv->shutdown(dev);
-+		return;
-+	}
+-	if (index < net->mpls.platform_labels) {
+-		struct mpls_route __rcu **platform_label =
+-			rcu_dereference_rtnl(net->mpls.platform_label);
+-		rt = rcu_dereference_rtnl(platform_label[index]);
+-	}
+-	return rt;
++	platform_label = mpls_platform_label_rcu(net, &platform_labels);
 +
- 	/*
- 	 * Some devices get wedged if you kick them after they are
- 	 * reset. Mark all vqs as broken to make sure we don't.
-diff --git a/include/linux/virtio.h b/include/linux/virtio.h
-index 3ad94d939d281..2759e2c24d6ea 100644
---- a/include/linux/virtio.h
-+++ b/include/linux/virtio.h
-@@ -204,6 +204,8 @@ size_t virtio_max_dma_size(const struct virtio_device *vdev);
-  *    changes; may be called in interrupt context.
-  * @freeze: optional function to call during suspend/hibernation.
-  * @restore: optional function to call on resume.
-+ * @shutdown: synchronize with the device on shutdown. If provided, replaces
-+ *    the virtio core implementation.
-  */
- struct virtio_driver {
- 	struct device_driver driver;
-@@ -219,6 +221,7 @@ struct virtio_driver {
- 	void (*config_changed)(struct virtio_device *dev);
- 	int (*freeze)(struct virtio_device *dev);
- 	int (*restore)(struct virtio_device *dev);
-+	void (*shutdown)(struct virtio_device *dev);
- };
++	if (index >= platform_labels)
++		return NULL;
++
++	return rcu_dereference_rtnl(platform_label[index]);
+ }
  
- #define drv_to_virtio(__drv)	container_of_const(__drv, struct virtio_driver, driver)
+ bool mpls_output_possible(const struct net_device *dev)
+@@ -2582,8 +2597,14 @@ static int resize_platform_label_table(struct net *net, size_t limit)
+ 	}
+ 
+ 	/* Update the global pointers */
++	local_bh_disable();
++	preempt_disable();
++	write_seqcount_begin(&net->mpls.platform_label_seq);
+ 	net->mpls.platform_labels = limit;
+ 	rcu_assign_pointer(net->mpls.platform_label, labels);
++	write_seqcount_end(&net->mpls.platform_label_seq);
++	preempt_enable();
++	local_bh_enable();
+ 
+ 	rtnl_unlock();
+ 
+@@ -2664,6 +2685,8 @@ static int mpls_net_init(struct net *net)
+ 	struct ctl_table *table;
+ 	int i;
+ 
++	seqcount_init(&net->mpls.platform_label_seq);
++
+ 	net->mpls.platform_labels = 0;
+ 	net->mpls.platform_label = NULL;
+ 	net->mpls.ip_ttl_propagate = 1;
 -- 
 2.53.0
 
