@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388054;
-	b=eMkL7grtQXtxCz2D3cKEe+40bP9calDYUMf0AYGoqT6udh9LbNSxlqqsd9++60aSzAda
-	 S1RDCxenvXiNaMJFlRj+iQ1GYqwulfs9JJQ4hANjyiSIZUKnyE/DpaO8yhyTHtuPCDKye
-	 9DcACsd9+7R3sXzjwN9q865nMxsstlh5mJ/uwa/WBJW0vnohk+yp8hB8j2y8H6Juh/ELk
-	 WozOwgYlSlL3K4FT8V3RCK6VLXe3skYf1rDF8jN94LflfbZQjpMZdAesAXQo5JGTVG3zk
-	 0hZueRE1IVjwrFzRvd7vrs3jaafDq58e+KQmmKGNNoyXaFU58tErox1DkEoKoQBBK/A==
+	t=1796388056;
+	b=FC+AF+h6cNbynp+2x7zlS4SYIh4QI0XHwqyHL4L7d7/+I/j5nW44EJ7Y7hrp05hQRjPK
+	 RVJWXspbROlubf4u0VyQSkvSGdIexpHeTUPXmH9tYorLGE/l4hNBXs76m3up+wWMr5h1d
+	 MoccNpLIQUU35ALDuVHukIS8+7cO8MF9ZByDKrfU0Rf/JUTL9XEubOKx73GCmAkulLd63
+	 gNRIyri+66FVBVaHwgphaRZ5zNdCQgq0MChD600Sl3MB2rYNr2TiKC3oHKhZlgLwqp322
+	 /pp9y3k09zI6d6oVZILd/ahJX4TJNTbezsO6JWWZtHDDauNDgOrXs739Ck9kDvLJgoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388056;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Qf1EbdcerlGavKKQhI18jqWOLtZ13SYURWqaZ/14Uyo=;
-	b=orr4OtAcbLRQoovNMvGvJxKn4bFHcSK1yykNUIa+CJcfef/7J0zX/IgY2/SjdckrSXlH
-	 UsD1vTAygW2n8EGddFKfo6EfGcRY90TM2AWOD5oPNUmNKeh3vMP7SU5D4OyF0q+KP8kNB
-	 0ZUqJDD3SGSIOrutzuT5COv9uZdGaGB1ZF3Pm7UjUbO0mbzinOtGzCdmgbkL0j6QtOT72
-	 jGkkYp+CEc47cpUzbr7JMePS6A/Wj21WZAmbSgzwRl1wXqQ2lNL/2uFOcdZO8ZxbnHYtZ
-	 S7ROMQiH+JpLDmdKZA1OSXB/CGuf4pS89AyjHWQgmONp4hI2zOWn6ZADsSUtvvpCHxA==
+	bh=xPBuQCVZnWynJm3M66YYPVkP+TbpN+gih8I5RORJGJ8=;
+	b=tLDaiTYJol5g1K0DldYW5mLy+QzJbyKhkiW54axK0F3AWtvC6McVRqJ9HdB7h2iv/RDj
+	 gVIvgKH7JVcGa9oaL4raYVouaHTafVBdwrqzPm4tIANBc7yWxgvPKu0+5ZD8YJokG2A9i
+	 5OjluOghzfPJx3s+zD350oDjZjwPrN+jG/sy/loyEteoUpeJ2w0bktKRPzu2BofR0bcLd
+	 juBdt84gc5scMCzB5VyM96KEK1WmHuT9LoRfB1B+zCXoeqzkZoz+feVCvm8sFKcUsO8h2
+	 isZMP7NyakhToGop2ulJceo/cZ0nO30RYucGUUw73oQiRrHxotaB++AUL4+BIphs4iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5rHT0MR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uF4Tpa3K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1092606A339;
-	Fri,  4 Dec 2026 12:40:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386A1606A32C;
+	Fri,  4 Dec 2026 12:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5rHT0MR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1049C1F00931;
-	Fri,  4 Dec 2026 12:40:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uF4Tpa3K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38661F000CE;
+	Fri,  4 Dec 2026 12:40:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388053;
-	bh=Qf1EbdcerlGavKKQhI18jqWOLtZ13SYURWqaZ/14Uyo=;
+	s=korg; t=1796388056;
+	bh=xPBuQCVZnWynJm3M66YYPVkP+TbpN+gih8I5RORJGJ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J5rHT0MRGi8qbZnssjsXkTFTSSsfMcZ7xnXkuT7wdfyfMdUTKs1gw8Xr/+zAo6vmm
-	 PZ00kIGrzBjTPNLJCQYm8nr7Wpxl/GYWt7rr8C+bkPZtC41TwNggf5kP4HIrjstXvk
-	 9faUiYNacFlgdWXZDJYUDwbuXPjd8xP2HLLWsvmM=
+	b=uF4Tpa3KRif2h/lCX2mLRCRa+suLHu6UtDDPQ/hYHJCq0Vk96Td1vADCB60Pc5SPt
+	 NYUM6nPdT4MprdVHWxcYoihw+rgqi7jZFUHMtEtYULqMOvosWL9roeH0RCd6dSb20Y
+	 9pFszIWKnyCVm7UQqA3XN6I/HBER2bM6JneWyooI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.1 0467/1059] KEYS: Reject descriptions larger than KEY_MAX_DESC_SIZE
-Date: Fri,  4 Dec 2026 18:59:58 +0900
-Message-ID: <20261204100656.358081535@linuxfoundation.org>
+	Linkui Xiao <xiaolinkui@kylinos.cn>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0450/1059] net: bridge: netlink: do not clear the vlan info dump error
+Date: Fri,  4 Dec 2026 18:59:41 +0900
+Message-ID: <20261204100655.950749983@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,163 +70,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Linkui Xiao <xiaolinkui@kylinos.cn>
 
-commit 094c53d2994975e36d4cab7cf5d9f34c1b0f1916 upstream.
+[ Upstream commit fcc00b15cb21a6de76826e5012b2c758505f5e65 ]
 
-KEY_MAX_DESC_SIZE includes the trailing NULL character. Descriptions
-generated from payloads and in-kernel paths bypass the userspace limit.
+br_fill_ifinfo() assigns the result of br_fill_vlan_tunnel_info() over
+the result of br_fill_ifvlaninfo() or br_fill_ifvlaninfo_compressed()
+instead of only running the second helper when the first one succeeded.
 
-Reject descriptions at or above KEY_MAX_DESC_SIZE with -EINVAL at the
-following sites:
+When the vlan information no longer fits in the skb but the port has no
+vlan mapped to a tunnel dst, br_fill_vlan_tunnel_info() walks the vlan
+list and returns 0 without touching the skb. The -EMSGSIZE is lost,
+br_fill_ifinfo() completes a message whose IFLA_AF_SPEC is truncated,
+and the dump carries on to the next interface instead of stopping, so
+userspace silently sees an incomplete vlan list.
 
-- key_alloc(): before quota calculation
-- __key_create_or_update(): before key_set_index_key()
-- keyring_search(): before match_preparse
-- request_key_and_link(): before match_preparse
-- request_key_rcu(): before check_cached_key()
+Only fill the tunnel information when the vlan information was filled
+successfully.
 
-Cc: stable@vger.kernel.org
-Fixes: f771fde82051 ("keys: Simplify key description management")
-Reviewed-by: David Howells <dhowells@redhat.com>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Link: https://lore.kernel.org/r/20261020174325.2229448-3-jarkko@kernel.org
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+This was flagged as a pre-existing issue in the Sashiko review of the
+net-next series, which noted that the VLAN fill result is overwritten
+before it is tested (see the Link tag below). Not triggered or tested.
+
+Fixes: efa5356b0d97 ("bridge: per vlan dst_metadata netlink support")
+Link: https://lore.kernel.org/bridge/ed1de95e-e112-4076-93f0-6f7668e657ad@blackwall.org/T/#u#5
+Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
+Link: https://patch.msgid.link/20261027085200.1501599-1-xiaolinkui@126.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Adapted the one-line !err && guard to this branch's older flag test, port->flags & BR_VLAN_TUNNEL, in place of test_bit(BR_VLAN_TUNNEL_BIT, ...). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/key.h         |    3 +++
- security/keys/key.c         |   10 +++++++++-
- security/keys/keyctl.c      |    2 --
- security/keys/keyring.c     |    7 ++++++-
- security/keys/request_key.c |   14 ++++++++++++--
- 5 files changed, 30 insertions(+), 6 deletions(-)
+ net/bridge/br_netlink.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -37,6 +37,9 @@ struct net;
+diff --git a/net/bridge/br_netlink.c b/net/bridge/br_netlink.c
+index e9e5c77ef0f4a..bd99091edeb6f 100644
+--- a/net/bridge/br_netlink.c
++++ b/net/bridge/br_netlink.c
+@@ -518,7 +518,7 @@ static int br_fill_ifinfo(struct sk_buff *skb,
+ 		else
+ 			err = br_fill_ifvlaninfo(skb, vg);
  
- #undef KEY_DEBUGGING
- 
-+/* Maximum length of a key description, including the trailing NUL */
-+#define KEY_MAX_DESC_SIZE 4096
-+
- #define KEY_POS_VIEW	0x01000000	/* possessor can view a key's attributes */
- #define KEY_POS_READ	0x02000000	/* possessor can read key payload / view keyring */
- #define KEY_POS_WRITE	0x04000000	/* possessor can update key payload / add link to keyring */
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -245,6 +245,8 @@ struct key *key_alloc(struct key_type *t
- 	}
- 
- 	desclen = strlen(desc);
-+	if (desclen >= KEY_MAX_DESC_SIZE)
-+		goto error;
- 	quotalen = desclen + 1 + type->def_datalen;
- 
- 	/* get hold of the key tracking for this user */
-@@ -834,6 +836,7 @@ key_ref_t key_create_or_update(key_ref_t
- 	key_ref_t key_ref;
- 	int ret;
- 	struct key_restriction *restrict_link = NULL;
-+	size_t desclen;
- 
- 	/* look up the key type to see if it's one of the registered kernel
- 	 * types */
-@@ -874,7 +877,12 @@ key_ref_t key_create_or_update(key_ref_t
- 		if (!index_key.description)
- 			goto error_free_prep;
- 	}
--	index_key.desc_len = strlen(index_key.description);
-+	desclen = strlen(index_key.description);
-+	if (desclen >= KEY_MAX_DESC_SIZE) {
-+		key_ref = ERR_PTR(-EINVAL);
-+		goto error_free_prep;
-+	}
-+	index_key.desc_len = desclen;
- 	key_set_index_key(&index_key);
- 
- 	ret = __key_link_lock(keyring, &index_key);
---- a/security/keys/keyctl.c
-+++ b/security/keys/keyctl.c
-@@ -24,8 +24,6 @@
- #include <keys/request_key_auth-type.h>
- #include "internal.h"
- 
--#define KEY_MAX_DESC_SIZE 4096
--
- static const unsigned char keyrings_capabilities[2] = {
- 	[0] = (KEYCTL_CAPS0_CAPABILITIES |
- 	       (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)	? KEYCTL_CAPS0_PERSISTENT_KEYRINGS : 0) |
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -957,7 +957,6 @@ key_ref_t keyring_search(key_ref_t keyri
- 	struct keyring_search_context ctx = {
- 		.index_key.type		= type,
- 		.index_key.description	= description,
--		.index_key.desc_len	= strlen(description),
- 		.cred			= current_cred(),
- 		.match_data.cmp		= key_default_cmp,
- 		.match_data.raw_data	= description,
-@@ -965,8 +964,14 @@ key_ref_t keyring_search(key_ref_t keyri
- 		.flags			= KEYRING_SEARCH_DO_STATE_CHECK,
- 	};
- 	key_ref_t key;
-+	size_t desclen;
- 	int ret;
- 
-+	desclen = strlen(description);
-+	if (desclen >= KEY_MAX_DESC_SIZE)
-+		return ERR_PTR(-EINVAL);
-+	ctx.index_key.desc_len = desclen;
-+
- 	if (recurse)
- 		ctx.flags |= KEYRING_SEARCH_RECURSE;
- 	if (type->match_preparse) {
---- a/security/keys/request_key.c
-+++ b/security/keys/request_key.c
-@@ -584,7 +584,6 @@ struct key *request_key_and_link(struct
- 		.index_key.type		= type,
- 		.index_key.domain_tag	= domain_tag,
- 		.index_key.description	= description,
--		.index_key.desc_len	= strlen(description),
- 		.cred			= current_cred(),
- 		.match_data.cmp		= key_default_cmp,
- 		.match_data.raw_data	= description,
-@@ -595,8 +594,14 @@ struct key *request_key_and_link(struct
- 	};
- 	struct key *key;
- 	key_ref_t key_ref;
-+	size_t desclen;
- 	int ret;
- 
-+	desclen = strlen(description);
-+	if (desclen >= KEY_MAX_DESC_SIZE)
-+		return ERR_PTR(-EINVAL);
-+	ctx.index_key.desc_len = desclen;
-+
- 	kenter("%s,%s,%p,%zu,%p,%p,%lx",
- 	       ctx.index_key.type->name, ctx.index_key.description,
- 	       callout_info, callout_len, aux, dest_keyring, flags);
-@@ -787,7 +792,6 @@ struct key *request_key_rcu(struct key_t
- 		.index_key.type		= type,
- 		.index_key.domain_tag	= domain_tag,
- 		.index_key.description	= description,
--		.index_key.desc_len	= strlen(description),
- 		.cred			= current_cred(),
- 		.match_data.cmp		= key_default_cmp,
- 		.match_data.raw_data	= description,
-@@ -797,6 +801,12 @@ struct key *request_key_rcu(struct key_t
- 	};
- 	struct key *key;
- 	key_ref_t key_ref;
-+	size_t desclen;
-+
-+	desclen = strlen(description);
-+	if (desclen >= KEY_MAX_DESC_SIZE)
-+		return ERR_PTR(-EINVAL);
-+	ctx.index_key.desc_len = desclen;
- 
- 	kenter("%s,%s", type->name, description);
- 
+-		if (port && (port->flags & BR_VLAN_TUNNEL))
++		if (!err && port && (port->flags & BR_VLAN_TUNNEL))
+ 			err = br_fill_vlan_tunnel_info(skb, vg);
+ 		rcu_read_unlock();
+ 		if (err)
+-- 
+2.53.0
+
 
 
