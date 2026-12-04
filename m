@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382795;
-	b=GGTUFhLl2eW7ZKHIDVJldO8fdUC6yfm82KE5JduMGqV5CKSbjgLQDLQXTkn1Yg3hRL28
-	 0xo+h3gDW1mt0tLSk/QrYL+xFys0x08xicGMoqNeWoYpGeD/0njBJFrBaF2Icv2Y5pZPj
-	 tMIds6utJ6wukE2ZxedQsSO3xNLkUye/0SotL1/uzL/ERP2D5ZiT1MEO8cj9l1uXujWyy
-	 AFLwcsmR94VISOFptwNQfX5ejhTmVWSvVXVQEw2hb94U9ByhzJjmwnD/zP7N9zru15K+i
-	 lDCf9GLgiVXYJoY0LHTttxrTeu5Ai/d03oUUxuzAQ3gTAPVDQqfDlmSmrxxrclvtiDQ==
+	t=1796382798;
+	b=zXilx2QTFmRj7DkEgDwhHnBh7p9EdzS5FvESiRLgHJj+qtWoVcD3T5875OXoPTW/pzxS
+	 YArIpDDFoX1Ybf7mJPy2YtM1Npq4mXZz4ZfJgwNNAGK4yGrh4uGrOscC6UlFnBCzfZd4V
+	 UffLWKYySXgQdpb0n022CznZdqr9+Af4+GkEaxYwqJ3r/0AAuitkxHzF0FeGlDFlYiVsY
+	 wZSV0/8WfjLZSle7k8/b8lbf2D7zdHcL9T55FbrYSynULtX1Zxj5VpYhAF0t+Ha76/a4q
+	 MTNKjJHOg40g+s2LR0t7JICp5sE1shQ83v1gOvP9g2VvoCjYtPfTfIsf1EyaTQW5pqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382798;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tjtUfnYAbS0HjatxMC4lnRgV+rGtWpVwWeZxDynSkv4=;
-	b=O4ckgdvjp/I2J7E3LPyyuDJdIX/WgeWbO5WOGOJB1cfNoAXVdQoH0jvGp7uapcL9tHDV
-	 DaWEwP4V/SoBkSUEWzd1DOqwWCH1wwncfrkZSg5sudffvY5YDBbNyEc8KCpTC/BQfrZ9F
-	 ebbV/3Iq6ABMjpkFMPbB7ZOq4JxuWEsqY+I3Hmx2z1gLXIU+fmB39dTjhjmkk3f5XodYQ
-	 6Znw8buLG4H6O5h+B+ZKDwvBS4lRzYKMaSy7FXlsPFLrKGRtlmTmZnH4h06jysI39MYaw
-	 wgT2DdEj/LYyGeDAOrLfc9kf0/i4yHtw+c1lcPc0v+Hf2TTNr2pR9tYdAiunBYV1GTQ==
+	bh=dCXRWm5DiX+cph/1/OAOjYRtkOWIDGWtYJKTR1AMqVU=;
+	b=1dcYi1ghViF2c7Ax8cYbu6Qjz4g5Ko0pNWxNLnS4/Zd/v8+7fNPgWMTjLHJicoBSv25L
+	 LbigCognwyqU0MVCQffT5t3hTY/rL7Feg3DUJ/vz1/1KKsW7HwhnGyfPt32U0g27sXHuI
+	 Q5THpKLCWwqZMvZONh2SojPt4iGhL51VCBX1svurhqlP+eKrWXqeeUJCusoLFPwRVuP9i
+	 BhS5MQjnVtRP8vpJ8YssGswUR5P5HLjlwSJdtrkGaXojveT4bfI6D9DIFxe9podGVQij+
+	 wdA6B5FClQFdO64UywwzY/p38G3rIrUMwdABeCNIa1QZGqFj0H8f71jHlMWLcvSM3bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoHLv7s3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L39CWnUT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA94606A33D;
-	Fri,  4 Dec 2026 11:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E28B606A68B;
+	Fri,  4 Dec 2026 11:13:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CoHLv7s3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860AF1F00933;
-	Fri,  4 Dec 2026 11:13:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L39CWnUT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40E231F00937;
+	Fri,  4 Dec 2026 11:13:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382795;
-	bh=tjtUfnYAbS0HjatxMC4lnRgV+rGtWpVwWeZxDynSkv4=;
+	s=korg; t=1796382797;
+	bh=dCXRWm5DiX+cph/1/OAOjYRtkOWIDGWtYJKTR1AMqVU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CoHLv7s3ZfTLGVunpuQYpuLYzjAPHTVO2jC1njK/ka+4R3YKXlugPyMa4Y7NtANFB
-	 6+sYaX6WiAhWV1CA/v/vbHKBjFy8Fz6MrTKZ4QYs9InCCaoilALEQqL4BhILRn2UmR
-	 EJrRg4HzPkjYnG+ie6SoBTTPOn/KgPwW6MU1t9Zs=
+	b=L39CWnUTGLjSIPqdOzxxDcjS6LTOsqIos0z8LG3OZY+XXp3H/vifctE0LqM/pmEOt
+	 83t3CsncckeLfoNp1UMROOd2ex/Aj2kd9STJR8t05sU/ENFstNWAMvhhYHG/E5j+7T
+	 gaPBKQnXocxh0qD/DAKK8qoC3UNyI1hTh1yj/Lz4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bernard Pidoux <bernard.f6bvp@gmail.com>,
+	Chris Mason <mason@kernel.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Artem Dinaburg <artem@trailofbits.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 603/703] rose: say when we are busy, and leave the busy state on read
-Date: Fri,  4 Dec 2026 19:08:22 +0900
-Message-ID: <20261204100643.818523104@linuxfoundation.org>
+Subject: [PATCH 6.18 604/703] futex: Fix private hash use-after-free on resize
+Date: Fri,  4 Dec 2026 19:08:23 +0900
+Message-ID: <20261204100643.845560559@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,141 +70,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bernard Pidoux <bernard.f6bvp@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-ROSE_COND_OWN_RX_BUSY is set when the receive buffer is more than half
-full, but the peer only learns it with the next acknowledgment, which
-is held back for up to the hold-back time (5 s by default). Meanwhile
-it keeps sending, the buffer overflows and the call is reset. The busy
-state is then only left by the heartbeat, up to five seconds after the
-application has read its data.
+[ Upstream commit f35e3b5784221654f9cdbd6222275a7fa203f6c3 ]
 
-Acknowledge at once when we have just become busy, so that the peer
-gets RNR before the buffer overflows. Add rose_check_rx_busy(), which
-leaves the busy state once the buffer is half empty and sends RR, as
-the heartbeat does, and call it from the heartbeat and from
-rose_recvmsg() after a message is consumed, with the socket locked so
-that it does not race with the receive path.
+poll_state_synchronize_rcu(mm->futex.phash.batches) is used by
+futex_ref_drop() to check that a grace period has passed since the
+current hash was published. This relies on batches referencing a grace
+period which started after the hash pointer was assigned.
 
-Tested on two QEMU guests (6.12.94, KASAN, lockdep) linked by KISS: A
-calls B and writes twelve messages of 200 bytes; B has a minimal
-receive buffer and starts reading after 20 s.
+__futex_pivot_hash() sets mmph->batches before it replaces mmph->hash:
 
-  before: messages 1-3 read at 20.0 s, the others at 23.5 s
-  after:  the twelve messages read between 20.0 s and 20.1 s
+    scoped_guard(rcu) {
+            mmph->batches = get_state_synchronize_rcu();
+            rcu_assign_pointer(mmph->hash, new);
+    }
 
-No KASAN, lockdep or WARN report.
+The scoped_guard(rcu) doesn't stop new grace periods from starting, and
+if one starts between those two assignments, futex_ref_drop() can move
+forward while a reader still holds a pointer to the old hash.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
-Assisted-by: Claude:claude-opus-5-5
-(cherry picked from commit 09b0e6261615f80f35e4df588cf18134990d21d8)
+Fix things by setting mmph->batches after assigning mmph->hash.  The
+scoped_guard(rcu) isn't needed, so let's drop that as well.
+
+Fixes: 56180dd20c19 ("futex: Use RCU-based per-CPU reference counting instead of rcuref_t")
+Assisted-by: kres
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+Link: https://patch.msgid.link/20261001135022.2220288-1-mason@kernel.org
+[ Backport to 6.18.y: 6.18 predates commit 1f7f4816b9b0 ("futex: Move
+  futex related mm_struct data into a struct"), so use mm->futex_phash
+  and mm->futex_batches instead of mmph->hash and mmph->batches. ]
+Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/rose.h    |  1 +
- net/rose/af_rose.c    |  5 +++++
- net/rose/rose_in.c    |  7 +++++--
- net/rose/rose_out.c   | 21 +++++++++++++++++++++
- net/rose/rose_timer.c | 10 +---------
- 5 files changed, 33 insertions(+), 11 deletions(-)
+ kernel/futex/core.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/include/net/rose.h b/include/net/rose.h
-index 30b0809dd0a65..b60d2dd5d2995 100644
---- a/include/net/rose.h
-+++ b/include/net/rose.h
-@@ -253,6 +253,7 @@ int rose_loopback_queue(struct sk_buff *, struct rose_neigh *);
- /* rose_out.c */
- void rose_kick(struct sock *);
- void rose_enquiry_response(struct sock *);
-+void rose_check_rx_busy(struct sock *sk);
- 
- /* rose_route.c */
- extern struct rose_neigh *rose_loopback_neigh;
-diff --git a/net/rose/af_rose.c b/net/rose/af_rose.c
-index 916b8aad03d40..ba28058b991b8 100644
---- a/net/rose/af_rose.c
-+++ b/net/rose/af_rose.c
-@@ -1490,6 +1490,11 @@ static int rose_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 
- 	skb_free_datagram(sk, skb);
- 
-+	/* Room was made: leave the busy state now if we can */
-+	lock_sock(sk);
-+	rose_check_rx_busy(sk);
-+	release_sock(sk);
-+
- 	return copied;
- }
- 
-diff --git a/net/rose/rose_in.c b/net/rose/rose_in.c
-index 0154b16e0cfd2..c6ac23ddb62ba 100644
---- a/net/rose/rose_in.c
-+++ b/net/rose/rose_in.c
-@@ -225,9 +225,12 @@ static int rose_state3_machine(struct sock *sk, struct sk_buff *skb, int framety
- 		}
- 		/*
- 		 * If the window is full, ack the frame, else start the
--		 * acknowledge hold back timer.
-+		 * acknowledge hold back timer. When we have just become busy,
-+		 * send RNR at once, so that the peer stops before our
-+		 * receive buffer overflows.
- 		 */
--		if (((rose->vl + sysctl_rose_window_size) % ROSE_MODULUS) == rose->vr) {
-+		if (((rose->vl + sysctl_rose_window_size) % ROSE_MODULUS) == rose->vr ||
-+		    (rose->condition & ROSE_COND_OWN_RX_BUSY)) {
- 			rose->condition &= ~ROSE_COND_ACK_PENDING;
- 			rose_stop_timer(sk);
- 			rose_enquiry_response(sk);
-diff --git a/net/rose/rose_out.c b/net/rose/rose_out.c
-index 6672fc65a7651..6a8881116bf31 100644
---- a/net/rose/rose_out.c
-+++ b/net/rose/rose_out.c
-@@ -121,3 +121,24 @@ void rose_enquiry_response(struct sock *sk)
- 
- 	rose_stop_timer(sk);
- }
-+
-+/*
-+ * Leave the busy state as soon as the application has made room in the
-+ * receive buffer, instead of waiting for the next heartbeat. Called with
-+ * the socket locked.
-+ */
-+void rose_check_rx_busy(struct sock *sk)
-+{
-+	struct rose_sock *rose = rose_sk(sk);
-+
-+	if (rose->state != ROSE_STATE_3 ||
-+	    !(rose->condition & ROSE_COND_OWN_RX_BUSY) ||
-+	    atomic_read(&sk->sk_rmem_alloc) >= (sk->sk_rcvbuf / 2))
-+		return;
-+
-+	rose->condition &= ~ROSE_COND_OWN_RX_BUSY;
-+	rose->condition &= ~ROSE_COND_ACK_PENDING;
-+	rose->vl         = rose->vr;
-+	rose_write_internal(sk, ROSE_RR);
-+	rose_stop_timer(sk);	/* HB */
-+}
-diff --git a/net/rose/rose_timer.c b/net/rose/rose_timer.c
-index 4130ddf848504..facaa3bc218ad 100644
---- a/net/rose/rose_timer.c
-+++ b/net/rose/rose_timer.c
-@@ -218,15 +218,7 @@ static void rose_heartbeat_expiry(struct timer_list *t)
- 		/*
- 		 * Check for the state of the receive buffer.
- 		 */
--		if (atomic_read(&sk->sk_rmem_alloc) < (sk->sk_rcvbuf / 2) &&
--		    (rose->condition & ROSE_COND_OWN_RX_BUSY)) {
--			rose->condition &= ~ROSE_COND_OWN_RX_BUSY;
--			rose->condition &= ~ROSE_COND_ACK_PENDING;
--			rose->vl         = rose->vr;
--			rose_write_internal(sk, ROSE_RR);
--			rose_stop_timer(sk);	/* HB */
--			break;
--		}
-+		rose_check_rx_busy(sk);
- 		break;
+diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+index e6fbeb2ac1901..cb8cfa81d71ac 100644
+--- a/kernel/futex/core.c
++++ b/kernel/futex/core.c
+@@ -214,10 +214,12 @@ static bool __futex_pivot_hash(struct mm_struct *mm,
+ 		futex_rehash_private(fph, new);
  	}
- 
+ 	new->state = FR_PERCPU;
+-	scoped_guard(rcu) {
+-		mm->futex_batches = get_state_synchronize_rcu();
+-		rcu_assign_pointer(mm->futex_phash, new);
+-	}
++	rcu_assign_pointer(mm->futex_phash, new);
++	/*
++	 * mm->futex_batches must reference a grace period which started after
++	 * mm->futex_phash was assigned. See futex_ref_drop().
++	 */
++	mm->futex_batches = get_state_synchronize_rcu();
+ 	kvfree_rcu(fph, rcu);
+ 	return true;
+ }
 -- 
 2.53.0
 
