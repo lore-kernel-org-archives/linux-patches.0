@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383686;
-	b=iz0ZVuzq3iVEMNVresPSmkYVgD5D1MHWiIIKpM+JWNrM3LWHqRcIKWDsioLzkspHprdX
-	 0DRBiK++dhTcuAMNIaX9xqiFN7ug/uRio7XeP8jyS89YJZ7h9R87WOSd8UwMMcEjeJ84s
-	 iRdYlLsQ9w0q8qzbpckT1yVHKNmsgCGTH5rHImT2/K1ovwZZ5PZI7bdTgxhVPYdB/vAdz
-	 XtiVP5M8/OlzEoUgpmC/eXRCS3N0T60nEB95SjB9VRlUnK/vjpwOqkSczCMubqGFzp/xV
-	 +9A5yNUmM86KHIulYJszxccu5iNp2FfiLET/L4mD6L2o+ca0bW91YcGPMYXf8n3jg8w==
+	t=1796383688;
+	b=wK5/flDlVkRiH5eQqdV5MWo8a5Y3d6zj9e78yNb189x3ZAo5zNYI60BB05o3yEQRt/cJ
+	 2r1d4PwwxB6uPz9N0GBE7Be7JiVY4zNcPlnQg4Ca5dF4KRK2c1wu9ZnY9B9Ahf+aiEyi0
+	 3CvZapglJshu6mjA3hE/MqCp/Zc1cdzdhfRZKC+4TboGMkjwlcr6vaC/UFmdKwSVdp/+g
+	 JBqmi5SBeHwD4tJDSuk5vbbz7us7mawLEunvDIk+etY34c6mpAs9kXqLr3M/b4Zxqdviq
+	 3Z43dYXknA2GQHpOGV4yyB1mLiERYuRuqLu+JMMcRagM+34uhmL358UyiEK1BK2sEwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383688;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uajvyoeIJZ9mFURnE67LbgvHH8dYk+AqqcYlNHxs6c4=;
-	b=QSHHfTutQTlMvrSmGxx0SLyi6Q/MKYRMZkyovRSMFRB8AFKkKlr7rsCWA+DT33/dxFDk
-	 z09zwQioIENDQXX7jg9Z6AfBIHFx/kWYGOFA6XqzU/O5ClKNP26zcG7uuA4g1auXBbG7x
-	 5rUkADfhXTnQWkR+gz3hmjodfHAFkaDC/bpAwFIPFssgVXCyw69dI7ZtG9IQasY/1WQZi
-	 49aKbm1mpro5cSIK51INVp0mvoMOTzC5MpznaSxrInkHapgdN5EkGdWVsxAOlaISkeQcE
-	 e1zj0sq/1guJga01wi15MoSoYy++h5XScS5dHo3IIkQWZSjjJVq61+exW9yYVMsHLUQ==
+	bh=+HHUz6iVBjx2ba8+t3ekWrls5FLLiw0QGBS8DyoCIZM=;
+	b=rR0PqvCQ3s1viK/pWBVDfMZCyCB/QHrZv2CdjS0djMPUTu3bijJ9P25S4Qxa7D3Q1XAX
+	 hvtunRr+dkgwQHz3eg9rMnYGP9T0HLYpXsoRCMDHg1zkEjsnQ3CJ/7T5UiIz6/ltSml45
+	 Tb6X3yqosxpEMCK/PPph1IiwyFBV0binHd5h79MwrF7Cz9m9CIKirq2BXfzzmcAyGYDI4
+	 FEeblMyLV4t3/nkWwRrriOv5H8rcQvoi32FNZNDHGJQEvFJcCr4En+4XkeyEse7jrv3Vs
+	 RM6IqsbNXOyO0RmulSWq0qctuyErIHIfVYNdlaW04xVu3KudbdNY3dMxCIXpjVVATUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dn8HhjaQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cxvHX9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A61606A322;
-	Fri,  4 Dec 2026 11:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0FC606A322;
+	Fri,  4 Dec 2026 11:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dn8HhjaQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A2F1F000C2;
-	Fri,  4 Dec 2026 11:28:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cxvHX9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C344B1F00897;
+	Fri,  4 Dec 2026 11:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383686;
-	bh=uajvyoeIJZ9mFURnE67LbgvHH8dYk+AqqcYlNHxs6c4=;
+	s=korg; t=1796383688;
+	bh=+HHUz6iVBjx2ba8+t3ekWrls5FLLiw0QGBS8DyoCIZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dn8HhjaQMEBT+Q12BZSxqjfENXhn1QWraZM6Er2GMzSdVMVldKcFD329jQq8Kb0eI
-	 IAbg9rvih6WSGplm8BsLWiSQ0bWHOaYFVq4o9/BI3iU0KZmVADi6Q+qHEM56EpxWeQ
-	 fmuzEET5BJwiFysxfacPW5zfgpj8BYWEfR83WmdY=
+	b=0cxvHX9JWigKD2f2sn4I2LhL3ZRFeFwYM8HKK+i/2NmGQMJMayO3atTjaCn+d9cmH
+	 Ig11UFb7xk7hZXw4ecQJo+40OR3UTh/j843AYHqZh515tsiz0lZz/+0Z9mno05uiFv
+	 6RJVxI+FAL1FZbbv4WpQjWVe4vCMGLFSnReAgni8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Kaitao Cheng <chengkaitao@kylinos.cn>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 287/555] tun: bound the NAPI receive queue
-Date: Fri,  4 Dec 2026 19:05:30 +0900
-Message-ID: <20261204100620.042971225@linuxfoundation.org>
+Subject: [PATCH 6.12 288/555] bpf: clear list node owner and unlink before drop
+Date: Fri,  4 Dec 2026 19:05:31 +0900
+Message-ID: <20261204100620.080727012@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,177 +68,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Antonio Quartulli <antonio@mandelbit.com>
+From: Kaitao Cheng <chengkaitao@kylinos.cn>
 
-[ Upstream commit cc7fe6e741730fef549e484379281736d32746f0 ]
+[ Upstream commit cfa6afa4b931aed08288454943e5077f114fd7f3 ]
 
-With IFF_NAPI, tun_get_user() queues every written packet for NAPI on
-an unbounded list. When the poll runs asynchronously (threaded NAPI or
-ksoftirqd) and is slower than the writer, the queue grows until the
-system runs out of memory. An unprivileged user can do this from its own
-user and network namespaces, and the queued skbs are not charged to its
-memcg: in a test VM, a uid 1000 process limited to 128 MB caused a
-global OOM in ~6 seconds. The socket send buffer does not help: tun sets
-it to INT_MAX by default, the build_skb() path is only used while it is
-INT_MAX, and the XDP batch path never checks it.
+The issue only becomes exposed once bpf_list_del() is available: callers
+can pass an arbitrary bpf_list_head and bpf_list_node pair, including
+nodes that are not actually linked to the supplied head, or nodes that
+outlive their original head after refcount-based retention.  This was
+not practically reachable for callers restricted to pop-style helpers
+alone; bpf_list_del() widens the API surface.
 
-Drop packets once more than netdev_max_backlog of them are queued, like
-enqueue_to_backlog() does, and count them as rx_dropped; the write still
-reports success, as for a full backlog. The check sits where packets are
-queued for NAPI, in tun_get_user() and in tun_xdp_one() for the batches
-vhost-net passes, so packets consumed by XDP or delivered through
-IFF_NAPI_FRAGS are not affected. A dropped zerocopy skb completes its
-buffer when freed. The check is lockless, so concurrent writers can each
-still add one packet.
+A failure mode appears when bpf_list_head_free() runs while a program
+still holds an independent refcount on a node (for example via
+bpf_refcount_acquire()).  The list head value embedded in map memory can
+go away while the node object survives.  If node->owner is left pointing
+at the old head address until drop completes, that pointer becomes stale.
+If a new bpf_list_head is later allocated at the same address and the
+stale node is passed to bpf_list_del(), the owner comparison can succeed
+even though the node is not really linked to the new head, and
+list_del_init() will follow bogus next/prev pointers with the risk of
+memory corruption.
 
-The NAPI poll moved the whole queue out, processed up to its budget and
-put the rest back: while it ran, the queue looked empty to writers, so
-with the poll on another CPU the backlog could still grow without limit.
-Take at most budget packets instead: the rest stays on the queue writers
-check.
+When draining a bpf_list_head, mark each node owner with BPF_PTR_POISON
+under the map spinlock while moving it to a private drain list, then
+list_del_init() the node and clear owner to NULL before calling
+__bpf_obj_drop_impl().  Concurrent readers therefore never observe a
+node that appears linked to a head while its list_head is inconsistent,
+and surviving refcounted nodes never retain a stale non-NULL owner.
 
-Dropping also schedules NAPI. vhost-net sends with MSG_MORE while it has
-more packets, and tun_get_user() schedules NAPI only for a packet
-without it or once more than NAPI_POLL_WEIGHT are queued. With a
-netdev_max_backlog below that, the queue fills first and the packet
-without MSG_MORE is dropped too: nothing would schedule NAPI, and the
-queued packets, with zerocopy also their buffers, would wait forever.
-
-Reproducer, as an unprivileged user in a new user and network
-namespace, without kernel modifications or fault injection:
-  ip tuntap add t0 mode tun; ip addr add 10.11.0.1/24 dev t0
-  ip link add d0 type dummy; ip addr add 10.20.0.1/24 dev d0
-  ip link set t0 up; ip link set d0 up; sysctl net.ipv4.ip_forward=1
-  install ~500 iptables FORWARD rules, to slow down the poll, and a
-  MASQUERADE rule on d0
-  open t0 with IFF_TUN | IFF_NO_PI | IFF_NAPI
-  echo 1 > /sys/class/net/t0/threaded
-  write() 1400-byte IPv4 packets for 10.20.0.2 in a loop
-
-Found by code inspection while analysing the performance of the tun
-write path. Tested in an x86-64 VM on net, with 1 and 2 vCPUs: the
-reproducer causes a global OOM without the patch, while with it memory
-use stays flat and the forwarding rate is unchanged; the tun kselftest
-passes; a local vhost-net test of the batch, copy and zerocopy paths
-with netdev_max_backlog set to 8 passes, and fails without the patch;
-an XDP program on the device sees every packet while the excess is
-dropped.
-
-Still open: neither the packet size nor the queued memory is bounded,
-and the skbs are not charged to the writer's memcg. A single write can
-create an skb of several hundred KB, so even one queue can hold a lot,
-and IFF_MULTI_QUEUE (allowed in a user namespace) and more devices
-multiply it. This bounds the queue as enqueue_to_backlog() bounds the
-per-CPU backlog; charging the skbs to the writer is left to a follow-up.
-
-Fixes: 943170998b20 ("tun: enable NAPI for TUN/TAP driver")
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261119153056.353156-1-antonio@mandelbit.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Kaitao Cheng <chengkaitao@kylinos.cn>
+Link: https://lore.kernel.org/r/20260521032306.97118-3-kaitao.cheng@linux.dev
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Stable-dep-of: 81c6c8c608b6 ("bpf: Save irq flags on the stack when freeing a list head or rb root")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 52 +++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 44 insertions(+), 8 deletions(-)
+ kernel/bpf/helpers.c | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 815a0b8319983..9662d2a8cd9de 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -58,6 +58,7 @@
- #include <linux/nsproxy.h>
- #include <linux/virtio_net.h>
- #include <linux/rcupdate.h>
-+#include <net/hotdata.h>
- #include <net/net_namespace.h>
- #include <net/netns/generic.h>
- #include <net/rtnetlink.h>
-@@ -224,6 +225,16 @@ struct veth {
- static void tun_flow_init(struct tun_struct *tun);
- static void tun_flow_uninit(struct tun_struct *tun);
- 
-+/* In IFF_NAPI mode written packets wait in the tfile's sk_write_queue for the
-+ * NAPI poll, which may run later in a kthread or ksoftirqd. Bound that queue
-+ * like the per-CPU backlog.
-+ */
-+static bool tun_napi_queue_full(const struct sk_buff_head *queue)
-+{
-+	return skb_queue_len_lockless(queue) >
-+	       READ_ONCE(net_hotdata.max_backlog);
-+}
-+
- static int tun_napi_receive(struct napi_struct *napi, int budget)
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 7ae6acfc14d36..4614442745afd 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -2076,10 +2076,11 @@ EXPORT_SYMBOL_GPL(bpf_base_func_proto);
+ void bpf_list_head_free(const struct btf_field *field, void *list_head,
+ 			struct bpf_spin_lock *spin_lock)
  {
- 	struct tun_file *tfile = container_of(napi, struct tun_file, napi);
-@@ -234,21 +245,22 @@ static int tun_napi_receive(struct napi_struct *napi, int budget)
+-	struct list_head *head = list_head, *orig_head = list_head;
++	struct list_head *head = list_head, drain, *pos, *n;
  
- 	__skb_queue_head_init(&process_queue);
+ 	BUILD_BUG_ON(sizeof(struct list_head) > sizeof(struct bpf_list_head));
+ 	BUILD_BUG_ON(__alignof__(struct list_head) > __alignof__(struct bpf_list_head));
++	INIT_LIST_HEAD(&drain);
  
-+	/* At most budget skbs: the rest stays on the queue writers check */
- 	spin_lock(&queue->lock);
--	skb_queue_splice_tail_init(queue, &process_queue);
-+	if (skb_queue_len(queue) <= budget) {
-+		skb_queue_splice_tail_init(queue, &process_queue);
-+	} else {
-+		while (skb_queue_len(&process_queue) < budget &&
-+		       (skb = __skb_dequeue(queue)))
-+			__skb_queue_tail(&process_queue, skb);
+ 	/* Do the actual list draining outside the lock to not hold the lock for
+ 	 * too long, and also prevent deadlocks if tracing programs end up
+@@ -2090,20 +2091,30 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
+ 	__bpf_spin_lock_irqsave(spin_lock);
+ 	if (!head->next || list_empty(head))
+ 		goto unlock;
+-	head = head->next;
++	list_for_each_safe(pos, n, head) {
++		struct bpf_list_node_kern *node;
++
++		node = container_of(pos, struct bpf_list_node_kern, list_head);
++		WRITE_ONCE(node->owner, BPF_PTR_POISON);
++		list_move_tail(pos, &drain);
 +	}
- 	spin_unlock(&queue->lock);
+ unlock:
+-	INIT_LIST_HEAD(orig_head);
++	INIT_LIST_HEAD(head);
+ 	__bpf_spin_unlock_irqrestore(spin_lock);
  
--	while (received < budget && (skb = __skb_dequeue(&process_queue))) {
-+	while ((skb = __skb_dequeue(&process_queue))) {
- 		napi_gro_receive(napi, skb);
- 		++received;
+-	while (head != orig_head) {
+-		void *obj = head;
++	while (!list_empty(&drain)) {
++		struct bpf_list_node_kern *node;
+ 
+-		obj -= field->graph_root.node_offset;
+-		head = head->next;
++		pos = drain.next;
++		node = container_of(pos, struct bpf_list_node_kern, list_head);
++		list_del_init(pos);
++		/* Ensure __bpf_list_add() sees the node as unlinked. */
++		smp_store_release(&node->owner, NULL);
+ 		/* The contained type can also have resources, including a
+ 		 * bpf_list_head which needs to be freed.
+ 		 */
+-		__bpf_obj_drop_impl(obj, field->graph_root.value_rec, false);
++		__bpf_obj_drop_impl((char *)pos - field->graph_root.node_offset,
++				    field->graph_root.value_rec, false);
  	}
- 
--	if (!skb_queue_empty(&process_queue)) {
--		spin_lock(&queue->lock);
--		skb_queue_splice(&process_queue, queue);
--		spin_unlock(&queue->lock);
--	}
--
- 	return received;
  }
  
-@@ -2021,6 +2033,19 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
- 		struct sk_buff_head *queue = &tfile->sk.sk_write_queue;
- 		int queue_len;
- 
-+		/* Queue full: drop, and schedule NAPI, which a MSG_MORE sender
-+		 * may not have done yet. Lockless: concurrent writers can each
-+		 * still add one.
-+		 */
-+		if (unlikely(tun_napi_queue_full(queue))) {
-+			local_bh_disable();
-+			napi_schedule(&tfile->napi);
-+			local_bh_enable();
-+			rcu_read_unlock();
-+			drop_reason = SKB_DROP_REASON_FULL_RING;
-+			goto drop;
-+		}
-+
- 		spin_lock_bh(&queue->lock);
- 
- 		if (unlikely(tfile->detached)) {
-@@ -2577,6 +2602,17 @@ static int tun_xdp_one(struct tun_struct *tun,
- 
- 	if (tfile->napi_enabled) {
- 		queue = &tfile->sk.sk_write_queue;
-+
-+		/* Queue full: drop, and schedule NAPI so that it drains even if
-+		 * nothing in this batch gets queued.
-+		 */
-+		if (unlikely(tun_napi_queue_full(queue))) {
-+			napi_schedule(&tfile->napi);
-+			kfree_skb_reason(skb, SKB_DROP_REASON_FULL_RING);
-+			dev_core_stats_rx_dropped_inc(tun->dev);
-+			return 0;
-+		}
-+
- 		spin_lock(&queue->lock);
- 
- 		if (unlikely(tfile->detached)) {
 -- 
 2.53.0
 
