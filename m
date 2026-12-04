@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388760;
-	b=4DUBvJVU6XsvaKsWa4O503MeYqGMgy8k3eNd9s12ZZzj/KlHc5W7rRhaG+dJHgRhWeYm
-	 xIVhxBXltXSai4JsgzmcEVVukziKrG0li0Asb+a4qwpk5Ah2wRHez6O001jev6CdaSAVO
-	 mGroPdpLihLK6oYEvQzAPwcwGVpLiFXGxmH1bgEGnXqqjFWTmDvlB16TrMCBitdLbfHvZ
-	 y5JCVwDM/bJc0P5Y0++wKXzNKEXUbB11akmUwnhH/rmEzuxvDL8aRNaGrlEexUfuapYpA
-	 vitj3TfIsK6RhGn4ohL79ol3T10C75WOyVaYg19EOxiKNpS0l5fKb1blM2HG7Ou35Pw==
+	t=1796388763;
+	b=kYI/LwbbSK4hFhlYc5KSm5TCJa1EF1NylAGT4nNd8P91E8BgaBgN2vL6qmE2xXIhlB7T
+	 hx30Pq13li87FYYS2Y8rokkOrx/HkpHWFhIQ9iPZrTbU75bOSk2UqXHvPCa+DbfY+Vg/n
+	 QMOFnDQpjB4PSUpsi/onDmhECIuIwPfK0OQhF0w/J72DqdSi+eMt4SpV7b3RvXzBLfLyh
+	 70WHLSu0iHUv7qZhZRAr38ZhYtIsRydPNeIisWQT6sr1jVXPCWgbr5BRe8zoZcHB7HLxo
+	 OpZcD1+FHqhYpN1CJd9X4RThz/Szwm/W+yw5ifeRj6S5E4fqGCBogh8lRGZXRA9scxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388763;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RyRcr2VJajqaFoibm5mJjYwFV9uRSlkXwbYTeJISUOo=;
-	b=Lc+ynF9TNLmIwozQTONpCujsAlRO2bE/lZ1P0g/yzAFtHvkLMBdIpfbTWxj/MDjKNyJz
-	 JHjJjasqQw2fTGjZ/JyrEyGCn2pLIuT4Hx+Un2lClu6O4fjuQb4hBSgt77yNz3TVhdM87
-	 SEwfsvbPYZTthDYAgZRfy8JOPwyQZ5AUEkn9ppcHYz7W7qTQNPEp95RaPPNvm6Z3RwQsi
-	 Q3y3WezmI1/o61LYoqPTiJgfcs8gJDvXDHnlwau6oi5FcYbPlfKeKzx6bqOUcNc8D8HVm
-	 YGeeLpjwJ4SJrdT4eNGwz9+SNQbNM9pCrf5U6owYz07qp9XKlYMfB8PHKsQpGalpEHg==
+	bh=a1+YT3ZBvY9Y4qVGXLF+a+9O6Hbt+cj8vPxFw0gF/1k=;
+	b=QCSJMjS/5uKVY61JA2UsVLlREoISQn0K/sc9VSUPR/56pF58mBvf+gyTl/aS9uS7Lqjm
+	 woO7qhYpTSePX92d9Vs9dT/J5XiQIl3OeZprKYg/GzY2vpSujTOeLSkfvwe6Fri3wMCvC
+	 8QZrI/q3FtUykmyMDN8QEEU+g2Vc8F6JW0bL8OLoo+RXaX9+Hwog2XCpSOcHDp/1qnWvb
+	 3xKzyPwSO+dWUb+fWI+hsJL+TrASEvVHtpMvDf/cff9q/Qj1R6VioH0OlwM0TyPfmPS76
+	 4THFCiQTiFXVgV8YwGFx3kIZq31MFqhdah1COZ/pAN8rsj3DImZ28+cjUOnkWxXhkVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inQexq75;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="y/ZCyJOh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA347606A680;
-	Fri,  4 Dec 2026 12:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BD8606A32C;
+	Fri,  4 Dec 2026 12:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inQexq75
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FAE81F00897;
-	Fri,  4 Dec 2026 12:52:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y/ZCyJOh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC0551F00A24;
+	Fri,  4 Dec 2026 12:52:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388760;
-	bh=RyRcr2VJajqaFoibm5mJjYwFV9uRSlkXwbYTeJISUOo=;
+	s=korg; t=1796388763;
+	bh=a1+YT3ZBvY9Y4qVGXLF+a+9O6Hbt+cj8vPxFw0gF/1k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=inQexq75u4v1XyoSEqjngOPyr7X34aqT714Lb4bTav+W+gsPFXs0xS86KdSKDY7Ha
-	 Htca9EWhqWEGOd8On3ia52HgJPGlr/ZpeXL85KfGqjeNDbjBQuZEksLGkiIIf1xkV9
-	 d9WeJezkaI/QrQYhT1KOhZDJtEAoWRNGi51Cc9bM=
+	b=y/ZCyJOhrThM5j3PP4drt9mzdj+NldWHVBIUv4BeI+SDmwlq8TFRB1Hssf/5STEY4
+	 F+aYpiKq9EfXlmAGd1DNNjFnYfK29HCF/MJVHTsawrFYw0rjzjyjB/VmYUPvO/01Gi
+	 eP9o4E5iKt1JtYG7dMc+PuMvcF5b9ejJShDvnjEU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+c8564fc0a96e3ecbe4d4@syzkaller.appspotmail.com,
-	Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>,
+	Ming Hung Tsai <mtsai@redhat.com>,
 	Mikulas Patocka <mpatocka@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0742/1059] dm cache: validate the discard block size before narrowing
-Date: Fri,  4 Dec 2026 19:04:33 +0900
-Message-ID: <20261204100703.207869942@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>,
+	Claude Opus 5 <noreply@anthropic.com>
+Subject: [PATCH 6.1 0743/1059] dm: fix use-after-free when dm_get_device() widens the open mode
+Date: Fri,  4 Dec 2026 19:04:34 +0900
+Message-ID: <20261204100703.233684042@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,84 +69,323 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
+From: Ming-Hung Tsai <mtsai@redhat.com>
 
-[ Upstream commit df8daa4d916c88ef7888c738e0eb3b6f11714a6f ]
+[ Upstream commit c834161ded1a141a58d5f03b24f6894291222c96 ]
 
-The discard block size doubles until the origin fits within the discard
-bitset limit. too_many_discard_blocks() passes this sector_t size to
-sector_div(), whose divisor is only 32 bits. Once the size exceeds that
-range, the division uses a truncated divisor, which can become zero.
+There's an UAF bug in dm_get_device(): when a table construction calls
+dm_get_device() on the same device twice with widen access mode (e.g.,
+read-only first then read-write), the second dm_get_device() calls
+upgrade_mode(), which reopens the device in upgraded mode, making
+previously returned dm_dev* a stale pointer.
 
-Use a 64-bit divisor when checking the block count. The selected size is
-stored in a u32, so reject sizes that cannot be represented before the
-assignment and before calculating the bitset size. This prevents a
-truncated zero size from reaching dm_sector_div_up().
+Fixing approaches:
+- Add per-mode views (dm_dev_ref) from a per-device dm_dev_internal to
+  multiple table_devices.
+- Keep reusing the dm_dev_ref when the requested mode is included, i.e.,
+  a read-only reference can reuse the read-write opened device within a
+  table.
+- Maintain a canonical block_device pointer in dm_dev_internal for
+  handling the DM_TABLE_DEPS ioctl.
 
-An earlier proposal checks whether the mapped length exceeds the origin
-device. This fix also covers an origin device whose valid size requires a
-discard block size beyond the field's range.
+Also tweak the way of mode sharing check in find_ref() to
+"(x & mask) == mask". The result stays the same to the previous
+upgrade_mode() guard "(x | mask) == x".
 
-Reported-by: syzbot+c8564fc0a96e3ecbe4d4@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c8564fc0a96e3ecbe4d4
-Cc: stable@vger.kernel.org
-Fixes: 08b184514f65 ("dm cache: revert 'prevent corruption caused by discard_block_size > cache_block_size'")
-Signed-off-by: Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
+Pros: keep the relationship between dm_dev_internal and table_device:
+one dm_dev_internal per device, regardless the mode, so the output of
+DMM_TABLE_DEPS ioctl unchanged.
+
+Cons: extra dm_dev_ref allocation.
+
+Note that now the table_device's count not necessarily mean the number
+tables referecing this <dev, mode> pair, since we're allowing multiple
+references within a table.
+
+Signed-off-by: Ming Hung Tsai <mtsai@redhat.com>
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-[ sashal: Adjusted the include context: added only #include <linux/math64.h> between init.h and mempool.h, since kstrtox.h isn't present in this tree. ]
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Fixes: 86f1152b117a ("dm: allow active and inactive tables to share dm_devs")
+Cc: stable@vger.kernel.org
+[ sashal: Adapted to the older API by using fmode_t and kmalloc(), keeping the existing devices_lock handling, and switching dm_table_get_integrity_disk() to dd->bdev; the dm.c hunk was dropped as inapplicable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/md/dm-cache-target.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ drivers/md/dm-ioctl.c |   2 +-
+ drivers/md/dm-table.c | 141 +++++++++++++++++++++++-------------------
+ drivers/md/dm.h       |  18 +++++-
+ 3 files changed, 96 insertions(+), 65 deletions(-)
 
-diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
-index d209b46fdb6fe..ec589230a5a33 100644
---- a/drivers/md/dm-cache-target.c
-+++ b/drivers/md/dm-cache-target.c
-@@ -14,6 +14,7 @@
- #include <linux/dm-kcopyd.h>
- #include <linux/jiffies.h>
- #include <linux/init.h>
-+#include <linux/math64.h>
- #include <linux/mempool.h>
- #include <linux/module.h>
- #include <linux/rwsem.h>
-@@ -2391,9 +2392,7 @@ static int create_cache_policy(struct cache *cache, struct cache_args *ca,
- static bool too_many_discard_blocks(sector_t discard_block_size,
- 				    sector_t origin_size)
+diff --git a/drivers/md/dm-ioctl.c b/drivers/md/dm-ioctl.c
+index 2153f93a26d06..225a0a8eef624 100644
+--- a/drivers/md/dm-ioctl.c
++++ b/drivers/md/dm-ioctl.c
+@@ -1637,7 +1637,7 @@ static void retrieve_deps(struct dm_table *table,
+ 	deps->count = count;
+ 	count = 0;
+ 	list_for_each_entry(dd, dm_table_get_devices(table), list)
+-		deps->dev[count++] = huge_encode_dev(dd->dm_dev->bdev->bd_dev);
++		deps->dev[count++] = huge_encode_dev(dd->bdev->bd_dev);
+ 
+ 	param->data_size = param->data_start + needed;
+ 
+diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+index 214a7af330f89..b3a407759e760 100644
+--- a/drivers/md/dm-table.c
++++ b/drivers/md/dm-table.c
+@@ -165,14 +165,16 @@ int dm_table_create(struct dm_table **result, fmode_t mode,
+ 
+ static void free_devices(struct list_head *devices, struct mapped_device *md)
  {
--	(void) sector_div(origin_size, discard_block_size);
+-	struct list_head *tmp, *next;
 -
--	return origin_size > MAX_DISCARD_BLOCKS;
-+	return div64_u64(origin_size, discard_block_size) > MAX_DISCARD_BLOCKS;
+-	list_for_each_safe(tmp, next, devices) {
+-		struct dm_dev_internal *dd =
+-		    list_entry(tmp, struct dm_dev_internal, list);
+-		DMWARN("%s: dm_table_destroy: dm_put_device call missing for %s",
+-		       dm_device_name(md), dd->dm_dev->name);
+-		dm_put_table_device(md, dd->dm_dev);
++	struct dm_dev_internal *dd, *dd_next;
++	struct dm_dev_ref *ref, *ref_next;
++
++	list_for_each_entry_safe(dd, dd_next, devices, list) {
++		list_for_each_entry_safe(ref, ref_next, &dd->refs, list) {
++			DMWARN("%s: dm_table_destroy: dm_put_device call missing for %s",
++			       dm_device_name(md), ref->dm_dev->name);
++			dm_put_table_device(md, ref->dm_dev);
++			kfree(ref);
++		}
+ 		kfree(dd);
+ 	}
+ }
+@@ -218,12 +220,27 @@ static struct dm_dev_internal *find_device(struct list_head *l, dev_t dev)
+ 	struct dm_dev_internal *dd;
+ 
+ 	list_for_each_entry(dd, l, list)
+-		if (dd->dm_dev->bdev->bd_dev == dev)
++		if (dd->bdev->bd_dev == dev)
+ 			return dd;
+ 
+ 	return NULL;
  }
  
- static sector_t calculate_discard_block_size(sector_t cache_block_size,
-@@ -2430,6 +2429,7 @@ static int cache_create(struct cache_args *ca, struct cache **result)
- 	struct cache *cache;
- 	struct dm_target *ti = ca->ti;
- 	dm_block_t origin_blocks;
-+	sector_t discard_block_size;
- 	struct dm_cache_metadata *cmd;
- 	bool may_format = ca->features.mode == CM_WRITE;
++/*
++ * See if the device is already open with a mode that covers the
++ * requested one.
++ */
++static struct dm_dev_ref *find_ref(struct dm_dev_internal *dd, fmode_t mode)
++{
++	struct dm_dev_ref *ref;
++
++	list_for_each_entry(ref, &dd->refs, list)
++		if ((ref->dm_dev->mode & mode) == mode)
++			return ref;
++
++	return NULL;
++}
++
+ /*
+  * If possible, this checks an area of a destination device is invalid.
+  */
+@@ -303,31 +320,6 @@ static int device_area_is_invalid(struct dm_target *ti, struct dm_dev *dev,
+ 	return 0;
+ }
  
-@@ -2529,9 +2529,15 @@ static int cache_create(struct cache_args *ca, struct cache **result)
- 	}
- 	clear_bitset(cache->dirty_bitset, from_cblock(cache->cache_size));
+-/*
+- * This upgrades the mode on an already open dm_dev, being
+- * careful to leave things as they were if we fail to reopen the
+- * device and not to touch the existing bdev field in case
+- * it is accessed concurrently.
+- */
+-static int upgrade_mode(struct dm_dev_internal *dd, fmode_t new_mode,
+-			struct mapped_device *md)
+-{
+-	int r;
+-	struct dm_dev *old_dev, *new_dev;
+-
+-	old_dev = dd->dm_dev;
+-
+-	r = dm_get_table_device(md, dd->dm_dev->bdev->bd_dev,
+-				dd->dm_dev->mode | new_mode, &new_dev);
+-	if (r)
+-		return r;
+-
+-	dd->dm_dev = new_dev;
+-	dm_put_table_device(md, old_dev);
+-
+-	return 0;
+-}
+-
+ /*
+  * Convert the path to a device
+  */
+@@ -343,7 +335,9 @@ EXPORT_SYMBOL_GPL(dm_get_dev_t);
  
--	cache->discard_block_size =
-+	discard_block_size =
- 		calculate_discard_block_size(cache->sectors_per_block,
- 					     cache->origin_sectors);
-+	if (discard_block_size > U32_MAX) {
-+		*error = "Discard block size exceeds 32 bits";
-+		r = -EOVERFLOW;
+ /*
+  * Add a device to the list, or just increment the usage count if
+- * it's already present.
++ * it's already present with a mode that covers the requested one.
++ * Otherwise open the device again with the requested mode, so the
++ * dm_devs returned earlier stay valid.
+  */
+ int dm_get_device(struct dm_target *ti, const char *path, fmode_t mode,
+ 		  struct dm_dev **result)
+@@ -353,6 +347,7 @@ int dm_get_device(struct dm_target *ti, const char *path, fmode_t mode,
+ 	unsigned int major, minor;
+ 	char dummy;
+ 	struct dm_dev_internal *dd;
++	struct dm_dev_ref *ref;
+ 	struct dm_table *t = ti->table;
+ 
+ 	BUG_ON(!t);
+@@ -371,33 +366,48 @@ int dm_get_device(struct dm_target *ti, const char *path, fmode_t mode,
+ 	down_write(&t->devices_lock);
+ 
+ 	dd = find_device(&t->devices, dev);
+-	if (!dd) {
++	if (dd) {
++		ref = find_ref(dd, mode);
++		if (ref) {
++			refcount_inc(&ref->count);
++			goto out;
++		}
++	} else {
+ 		dd = kmalloc(sizeof(*dd), GFP_KERNEL);
+ 		if (!dd) {
+ 			r = -ENOMEM;
+ 			goto unlock_ret_r;
+ 		}
++		INIT_LIST_HEAD(&dd->refs);
++	}
+ 
+-		if ((r = dm_get_table_device(t->md, dev, mode, &dd->dm_dev))) {
+-			kfree(dd);
+-			goto unlock_ret_r;
+-		}
++	ref = kmalloc(sizeof(*ref), GFP_KERNEL);
++	if (!ref) {
++		r = -ENOMEM;
 +		goto bad;
 +	}
-+	cache->discard_block_size = discard_block_size;
- 	cache->discard_nr_blocks = to_dblock(dm_sector_div_up(cache->origin_sectors,
- 							      cache->discard_block_size));
- 	cache->discard_bitset = alloc_bitset(from_dblock(cache->discard_nr_blocks));
+ 
+-		refcount_set(&dd->count, 1);
+-		list_add(&dd->list, &t->devices);
+-		goto out;
++	r = dm_get_table_device(t->md, dev, mode, &ref->dm_dev);
++	if (r) {
++		kfree(ref);
++		goto bad;
++	}
++	refcount_set(&ref->count, 1);
+ 
+-	} else if (dd->dm_dev->mode != (mode | dd->dm_dev->mode)) {
+-		r = upgrade_mode(dd, mode, t->md);
+-		if (r)
+-			goto unlock_ret_r;
++	/* A device in the list always has at least one ref */
++	if (list_empty(&dd->refs)) {
++		dd->bdev = ref->dm_dev->bdev;
++		list_add(&dd->list, &t->devices);
+ 	}
+-	refcount_inc(&dd->count);
++	list_add_tail(&ref->list, &dd->refs);
+ out:
+ 	up_write(&t->devices_lock);
+-	*result = dd->dm_dev;
++	*result = ref->dm_dev;
+ 	return 0;
+ 
++bad:
++	if (list_empty(&dd->refs))
++		kfree(dd);
+ unlock_ret_r:
+ 	up_write(&t->devices_lock);
+ 	return r;
+@@ -435,26 +445,31 @@ static int dm_set_device_limits(struct dm_target *ti, struct dm_dev *dev,
+  */
+ void dm_put_device(struct dm_target *ti, struct dm_dev *d)
+ {
+-	int found = 0;
+ 	struct dm_table *t = ti->table;
+ 	struct list_head *devices = &t->devices;
+ 	struct dm_dev_internal *dd;
++	struct dm_dev_ref *ref;
+ 
+ 	down_write(&t->devices_lock);
+ 
+-	list_for_each_entry(dd, devices, list) {
+-		if (dd->dm_dev == d) {
+-			found = 1;
+-			break;
+-		}
+-	}
+-	if (!found) {
+-		DMERR("%s: device %s not in table devices list",
+-		      dm_device_name(t->md), d->name);
++	list_for_each_entry(dd, devices, list)
++		list_for_each_entry(ref, &dd->refs, list)
++			if (ref->dm_dev == d)
++				goto found;
++
++	DMERR("%s: device %s not in table devices list",
++	      dm_device_name(t->md), d->name);
++	goto unlock_ret;
++
++found:
++	if (!refcount_dec_and_test(&ref->count))
+ 		goto unlock_ret;
+-	}
+-	if (refcount_dec_and_test(&dd->count)) {
+-		dm_put_table_device(t->md, d);
++
++	dm_put_table_device(t->md, d);
++	list_del(&ref->list);
++	kfree(ref);
++
++	if (list_empty(&dd->refs)) {
+ 		list_del(&dd->list);
+ 		kfree(dd);
+ 	}
+@@ -1147,7 +1162,7 @@ static struct gendisk *dm_table_get_integrity_disk(struct dm_table *t)
+ 	}
+ 
+ 	list_for_each_entry(dd, devices, list) {
+-		template_disk = dd->dm_dev->bdev->bd_disk;
++		template_disk = dd->bdev->bd_disk;
+ 		if (!integrity_profile_exists(template_disk))
+ 			goto no_integrity;
+ 		else if (prev_disk &&
+diff --git a/drivers/md/dm.h b/drivers/md/dm.h
+index 22eaed1889079..bbbb10e4de792 100644
+--- a/drivers/md/dm.h
++++ b/drivers/md/dm.h
+@@ -36,10 +36,26 @@
+ 
+ /*
+  * List of devices that a metadevice uses and should open/close.
++ * There is one dm_dev_internal per device. It holds one dm_dev_ref
++ * for each mode that the targets opened the device with.
+  */
+ struct dm_dev_internal {
+ 	struct list_head list;
+-	refcount_t count;
++	struct block_device *bdev;
++	struct list_head refs;
++};
++
++/*
++ * One open of a device with one mode, shared by the targets of a table.
++ * dm_get_device() reuses a dm_dev_ref whose mode covers the requested
++ * mode, and adds a new one only when none does. So the dm_dev_refs of
++ * a device have different modes, and a table holds each table_device
++ * at most once. table_device->count is still the number of tables that
++ * use the table_device.
++ */
++struct dm_dev_ref {
++	struct list_head list;
++	refcount_t count;	/* dm_get_device() calls that returned dm_dev */
+ 	struct dm_dev *dm_dev;
+ };
+ 
 -- 
 2.53.0
 
