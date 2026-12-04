@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380145;
-	b=XYJtPcFhinkw/fHvw8inUnHXh2emwJ2V4icjpuyLJgmSbH90kAB+w9BHbYbmacRnfX1U
-	 a1NkBcVtj/KQClwDm9kLLMFjCIRsApX2eQ4mmRy6MYJVF90akPEXw8VdREWXFNV4rsP7B
-	 IEc70oN2PpYlc+xyY+E4sNk0bfXhLsiEBmajdExAZxV0Ehn0o+LbYgVXCM3m/9SasJQHm
-	 fNMJq8Vqv/6tXlWD39lwEux3h2O+2WZPiYbYGqlqlG8kYE39JrmvkXp/BIleeomYibv9z
-	 4HujUlHXSZMkbdgRWrwhl5gTKl2qyjApQUW3LyAa4m5Lh3wgPXd1OQvSlqtXjzkV5ig==
+	t=1796380148;
+	b=EoyGHaFGQwlhwjqkFru68lBsKjZHFw6ZgKxsYEQ/pzeP2rXysbkZLn44R0+El9MTNMuC
+	 KKrPcpYotDdGvyv0g7xeA54Ri+7wIPvkPsqol+fnkCP4HJE2PqReREvJOnDlLTnQGCyow
+	 6xD4/4g4rQE4UGaqpXqpjJMtGM1zQPCmO4HxEwKIEMtSmbQL1Gont+cqid/1D7fFzV1PC
+	 Cl503gnKvxWCtzH9MvIzPNFgohMxOoqMWrZqMn3L05hDDgk1UnCq9dwkDmsb2iWq595Dl
+	 Ul/h2rmLgyfrOy/lUfZ9A3MdEamdyZaVbYloaN6F3DTFabU4wzYsHGGEx5wICmyZ+/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380148;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UV6asSo2HCkif2PTIkpz5n5Q+ilM8aS3/KHKY07I9y4=;
-	b=av+KBvEbEE7L6O+04DnTe85XbNrYCGNyrh7XJO3I3AM8kX/wOvpVsvAXPF6YkOQ9BbFy
-	 PsAWWWwBH94h1mZL3loRQLCn/q6SKsHlZEKgjOLLcZZckw0+MR4W1PFdmf7u1eK7aCSqt
-	 xU19WN8CUpK65iux5+EsRo22JBMvysHDfYoeDXrXy0qAstWiJ7I48FILCeL7Dw/UHtSCD
-	 ZjpCCb52psponjEZZLjb43RskuxHwnXtUjeFpBrL1GrgBPYjJsyMAI8g+yANeZJkXjDea
-	 I0CQ1afS/xPRRImyQxQsPzmYOlf4/wvQZakeXQALJsD6rez9rZA7bWkGft0ftG429Iw==
+	bh=m6sXJyncW5Hl6GbXgkZ0taHEWt7PyJDnc0p5iVxA6GU=;
+	b=L77B9wi+LdrllJ3nyhxT1/QooXj1R4YmthD0tEZ654kWwzFPv8mQy+twHz3oL/5YCxfL
+	 sQ1rWTea0awNjnI2gt6T/GChKGYNNmc1k5g7zdvPOn9tf4Rr9nLnNDUX4oudfOhkD0Gvz
+	 DQSQxlrxrHSEfL7ukfKEsuySY3ziN4pW2/I9dL4fkezZIHjfWa85ihfhI5a/X0Jz/I/Lm
+	 bZ+PXtexNK0aJes0pzMkukZIkHVpJh4Pjvv6MzI3ney8EXUc+kQXKNwoXKxCEZ5Cv8i0F
+	 d19itjl1bidC+0B03cLJUHJa2/Ku7bkeTLNIzYDBjY/NjYsIRJX3Oq24TksYn1SkdRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rXXl9HeT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PTlICQqi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97794606A32C;
-	Fri,  4 Dec 2026 10:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24500606A335;
+	Fri,  4 Dec 2026 10:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rXXl9HeT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157C81F000C2;
-	Fri,  4 Dec 2026 10:29:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PTlICQqi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53C781F00933;
+	Fri,  4 Dec 2026 10:29:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380145;
-	bh=UV6asSo2HCkif2PTIkpz5n5Q+ilM8aS3/KHKY07I9y4=;
+	s=korg; t=1796380147;
+	bh=m6sXJyncW5Hl6GbXgkZ0taHEWt7PyJDnc0p5iVxA6GU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rXXl9HeTZURN77mpq/x1hdFpBhY1LuERSuogsBIm9rXEslxAMU3PJy0nXjUFq19KG
-	 9HjnR8eKNO8LPOabhHLlmO0AGCxqJXOulyhFgSAOVJRNTuCmzO5Ext6miZt1Hs7bfj
-	 uP+z7G8lzCUr7kVTBdJvs+Si/Y7x29qdwRP9jr2Q=
+	b=PTlICQqiS+nNzpEsyreOJ/1gLbn8kBJ4xSTEPY+hYCMXt8Inhl0nMKTYo6W5CMfaI
+	 hC0K5p1Otu0QzgSNH67dVpAjTw1+kMiiupJuW/5RUgMvTmrAc4lVlhpft8p00UFxMf
+	 zEaHy5wp2oJYYVTf1Xml0fk2F2F2ZtGTaSTiLuFA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Gal Pressman <gal@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
+	Thaison Phan <thaisonphan@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 147/742] net/mlx5e: SHAMPO: Do not merge packets with different kTLS RX state
-Date: Fri,  4 Dec 2026 19:00:11 +0900
-Message-ID: <20261204100639.025587910@linuxfoundation.org>
+Subject: [PATCH 7.3 148/742] tcp: initialize ir_rmt_addr and ir_loc_addr in cookie_v6_check()
+Date: Fri,  4 Dec 2026 19:00:12 +0900
+Message-ID: <20261204100639.051047652@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,108 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tariq Toukan <tariqt@nvidia.com>
+From: Thaison Phan <thaisonphan@google.com>
 
-[ Upstream commit e421df3c838692c0c3503768ec3c9183f6df77aa ]
+[ Upstream commit 7411fb1929075884648e9db0b9ec7e424c095185 ]
 
-HW-GRO (SHAMPO) sessions are not terminated by HW when the kTLS RX
-offload indication in the CQE changes. The driver applies the offload
-metadata of the first packet in the session only, so ciphertext and
-plaintext can end up in the same skb under a single skb->decrypted
-indication, and resync requests carried by non-first packets are lost.
+Commit a3a128f611a9 ("inet: consolidate inet_csk_clone_lock()") moved
+the LOOPBACK4_IPV6 initialization for passive IPv6 TCP sockets from
+tcp_v6_syn_recv_sock() to tcp_v6_init_req().
 
-Do not merge a CQE whose decryption state differs from skb->decrypted,
-which the first packet of the session sets. Never merge a CQE that
-carries a resync request or a TLS error, so that each of them starts a
-session and is handled.
+IPv6 SYN cookie connections allocate a fresh request_sock without
+__GFP_ZERO and call tcp_v6_syn_recv_sock() without tcp_v6_init_req(),
+leaving ireq->ir_rmt_addr and ireq->ir_loc_addr uninitialized in
+cookie_v6_check(). inet_csk_clone_lock() then copies uninitialized slab
+bytes into sk_daddr, sk_rcv_saddr, and inet_saddr, exposing them to
+tracepoints and bpf_sock and causing inet_daddr != LOOPBACK4_IPV6 checks
+(such as IP_OPTIONS in do_ip_setsockopt()) to misclassify native IPv6
+child sockets as IPv4-mapped.
 
-The failure was reproduced on ConnectX-7 with HW GRO and kTLS RX offload
-on and 0.3% loss added by netem on the sender's egress: TlsDecryptError
-increased and the receiving sockets failed with EBADMSG. With this
-patch, TlsDecryptError stays 0.
+This was originally noticed via an out-of-tree socket hook observing
+inet_sk(sk)->inet_saddr != LOOPBACK4_IPV6 on KASAN test runs. KASAN
+enables SLUB_RCU_DEBUG by default, introducing an RCU grace period that
+prevents cookie_v6_check() from reusing the warm request_sock initialized
+during the initial SYN. Upstream, with tcp_syncookies=2,
+SLUB_RCU_DEBUG=y, and slub_debug=P, sock:inet_sock_set_state shows slab
+poison instead of 127.0.0.6:
 
-Fixes: 92552d3abd32 ("net/mlx5e: HW_GRO cqe handler implementation")
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Gal Pressman <gal@nvidia.com>
-Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
-Link: https://patch.msgid.link/20261118144042.1916204-1-tariqt@nvidia.com
+  ... sock:inet_sock_set_state: family=AF_INET6 protocol=IPPROTO_TCP \
+      sport=59839 dport=41050 \
+      saddr=90.90.90.90 daddr=90.90.90.90 \
+      saddrv6=::1 daddrv6=::1 \
+      oldstate=TCP_LISTEN newstate=TCP_SYN_RECV
+
+Initialize ireq->ir_rmt_addr and ireq->ir_loc_addr to LOOPBACK4_IPV6 in
+cookie_v6_check() to match tcp_v6_init_req(). Tested against a QEMU
+reproducer checking inet_sock_set_state and IP_OPTIONS, as well as the
+packetdrill syncookie selftests.
+
+Fixes: a3a128f611a9 ("inet: consolidate inet_csk_clone_lock()")
+Signed-off-by: Thaison Phan <thaisonphan@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261118210933.2477423-2-thaisonphan@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/en_accel/en_accel.h    |  5 +++--
- .../mellanox/mlx5/core/en_accel/ktls_txrx.h   | 21 +++++++++++++++++++
- .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  2 +-
- 3 files changed, 25 insertions(+), 3 deletions(-)
+ net/ipv6/syncookies.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-index 5a340f1435e6b..554c225f73767 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-@@ -219,9 +219,10 @@ static inline void mlx5e_accel_tx_finish(struct mlx5e_txqsq *sq,
- }
+diff --git a/net/ipv6/syncookies.c b/net/ipv6/syncookies.c
+index b581cb1ee2e8a..b33011b71fff6 100644
+--- a/net/ipv6/syncookies.c
++++ b/net/ipv6/syncookies.c
+@@ -17,6 +17,7 @@
+ #include <net/ipv6.h>
+ #include <net/tcp.h>
+ #include <net/tcp_ecn.h>
++#include <net/transp_v6.h>
  
- static inline bool
--mlx5e_accel_shampo_can_merge(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe)
-+mlx5e_accel_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
- {
--	return mlx5e_psp_shampo_can_merge(rq->hw_gro_data->skb, cqe);
-+	return mlx5e_psp_shampo_can_merge(skb, cqe) &&
-+	       mlx5e_ktls_shampo_can_merge(skb, cqe);
- }
+ #define COOKIEBITS 24	/* Upper bits store count */
+ #define COOKIEMASK (((__u32)1 << COOKIEBITS) - 1)
+@@ -205,6 +206,8 @@ struct sock *cookie_v6_check(struct sock *sk, struct sk_buff *skb)
  
- static inline int mlx5e_accel_init_rx(struct mlx5e_priv *priv)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
-index 93bd383a23d8c..20e5dc6a718e1 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
-@@ -60,6 +60,21 @@ mlx5e_ktls_handle_tx_wqe(struct mlx5_wqe_ctrl_seg *cseg,
- {
- 	cseg->tis_tir_num = cpu_to_be32(state->tls_tisn << 8);
- }
-+
-+/* The first CQE of a HW-GRO session sets skb->decrypted. A resync request or
-+ * a TLS error is handled on the first CQE only, so it starts a new session.
-+ */
-+static inline bool
-+mlx5e_ktls_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
-+{
-+	u8 tls_offload = get_cqe_tls_offload(cqe);
-+
-+	if (unlikely(tls_offload > CQE_TLS_OFFLOAD_DECRYPTED))
-+		return false;
-+
-+	return (tls_offload == CQE_TLS_OFFLOAD_DECRYPTED) ==
-+	       skb_is_decrypted(skb);
-+}
- #else
- static inline bool
- mlx5e_ktls_tx_try_handle_resync_dump_comp(struct mlx5e_txqsq *sq,
-@@ -93,6 +108,12 @@ static inline void mlx5e_ktls_handle_rx_skb(struct mlx5e_rq *rq,
- 					    u32 *cqe_bcnt)
- {
- }
-+
-+static inline bool
-+mlx5e_ktls_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
-+{
-+	return true;
-+}
- #endif /* CONFIG_MLX5_EN_TLS */
+ 	ireq->ir_v6_rmt_addr = ipv6_hdr(skb)->saddr;
+ 	ireq->ir_v6_loc_addr = ipv6_hdr(skb)->daddr;
++	ireq->ir_rmt_addr = LOOPBACK4_IPV6;
++	ireq->ir_loc_addr = LOOPBACK4_IPV6;
  
- #endif /* __MLX5E_TLS_TXRX_H__ */
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-index d49f26323b1e2..ffcb6ec760a57 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-@@ -2271,7 +2271,7 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
- 	if (*skb &&
- 	    !(match &&
- 	      mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt, page_size) &&
--	      mlx5e_accel_shampo_can_merge(rq, cqe))) {
-+	      mlx5e_accel_shampo_can_merge(*skb, cqe))) {
- 		match = false;
- 		mlx5e_shampo_flush_skb(rq, cqe, match);
- 	}
+ 	if (security_inet_conn_request(sk, skb, req)) {
+ 		SKB_DR_SET(reason, SECURITY_HOOK);
 -- 
 2.53.0
 
