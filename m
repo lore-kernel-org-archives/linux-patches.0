@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382031;
-	b=WPL26tO87G+WPWYN9T2tCdc1LBbSKgqRscDyui9+L8AMUPdu2O7pwe0GUahKcsf73t3i
-	 S7gecYk4/z3XQdPP9vLTPeVatN/ddALc7ALmt+kpmx/wunQFXNw2G3v7DCe8/4o2oBtnf
-	 CGYrcQ+sENt7PidkYJwDpnqtrBJzHUvBY8zw1rb15TUCBYbdEy6ZqMFMbbyErwEHw3zb6
-	 bG40o/kpf185LvIicjNB/oQgVag6qgQNNakT3QeV7/F4iuludviq0YpSMQ3roEt1ZWKJf
-	 AvFy/gP2lJpT0Xcsij80Em8k09Myxdtrbh/g1Rzpqmq4Hy/UbjJIRdcigIFty8v2Mhg==
+	t=1796382033;
+	b=1LlZpgIvW9/eOxRYhMXbytSbvS7t1TA/YgMVYyx+yfh98dGRxbRzSgFF4u6F/F/HtIy0
+	 s9pVf49jVJLBIxqi5yS3HvWKLoOs+Y0iL0CX4DnVT6MPvmX0PPLc13q1wSOB/0FoZGUne
+	 47vKHe9UERuVao4z7z+4/L7zULMowqCF/yc1bjK8n+75+qSTdLUIP4+W2x79Vq9KKfyCM
+	 b+uo6TcfY3BHhaw+fQ+UWEifAkjh77i4tNfPB1TdnlQX1CgXsrXXIRdKt/BjGzOsuI4h/
+	 d7M1yLO6a1FX42MAeONy6Ds5u3TOCyeyjhQh9oXtxQEdUhw81N/zkl8YwMz0B5Z8sqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382033;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FGmU/NnA4BwN7GqRfXCvoo0dpFQZiikJN+8V7TZ5rv4=;
-	b=NYAxnGxW+pAz9WqniuoNdRuMtCotR9f7cW/5XaiVpnRNxk8SkorK+yZJ7/s6/FJRwwoI
-	 t5vTsZ8CE3cWg5XrjU3yZ10P18Kjy0hDeC1JnPUdsAWVWQqSASu+p09gcRUPtRJYJTcX4
-	 y7IfvlYm1ZGFlEq2mDw/kWFPvVpRQ+do4ZwRQHvhxOuXxU/hqro2CpKSNIaFz19EZCycl
-	 +Bawy0A2mgXaXbscQ5WvOpkd9PxVnH5YjCcV08M0EM45Gv72s8VWv2KON1OH58K0A+CZq
-	 63mQmjM+jYrgS8ZjH53FeESqVabcquT6GrTSZ5PBE8CchYUbMa+PFOQrjay8W/ETFFQ==
+	bh=FvtrC20dHszJ/4vfvqwQiN3hboz3Zg2vvlxAvAjpsVA=;
+	b=EWlncjZsUohUY9/00IV/o4nRJ33YEYQQ0Q+fKZYnq5a9eyeiro4SI9qMM1SxM3gPCZRy
+	 Sf1PDrbUWGICaIzH7Qt1QLMl7faPrkrgwrcVvGOLUDtJYoxCmyvJpR1WyCTm7sAn6K3TC
+	 +IzRtUknDP+WpNv8nKlGGWG1a7nlTpuVunxxWW1HPkThoRr369htRBHkRBCSiBsoCGBSG
+	 hCCURKNJBjCtQVRtVUFCqaM8Pm3cLBxzjEqoMLEHWc2XHVdZM1GDj/2BetkW7c8H86SUl
+	 tMFnVd+6iNoB2wq7Vd63xjseCi53gguue8HcYUsMgAwH/SvZ29qDcTw4brbCDTFhA8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yApImE38;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fGdR0DVW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373EE606A32D;
-	Fri,  4 Dec 2026 11:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BC5606A330;
+	Fri,  4 Dec 2026 11:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yApImE38
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6A81F00935;
-	Fri,  4 Dec 2026 11:00:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fGdR0DVW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A211F00931;
+	Fri,  4 Dec 2026 11:00:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382031;
-	bh=FGmU/NnA4BwN7GqRfXCvoo0dpFQZiikJN+8V7TZ5rv4=;
+	s=korg; t=1796382033;
+	bh=FvtrC20dHszJ/4vfvqwQiN3hboz3Zg2vvlxAvAjpsVA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yApImE38VqNbtXjoPMZ+cFfSYX0rh6/7DL/1u3NCJMAtjBoIZjX+8goHVCBUUyo6a
-	 XpMMZJGq0fXJD4qnCuGfFN4XHeCIRVyCvSVGAcOfvsbvpUDj0KvDkVwMRScC0sU9/A
-	 D9vCABqO9ZnVgsVE6Jp5+8aajxMUrShbD5IGSfUk=
+	b=fGdR0DVWMsUxClDv+E8zeMkpJOP96SDgXyiOxAXyqaJWE/5AiqhF7SKo9drJZlUEH
+	 qUv+FBJArSHpRX2hw6r3+0NgEksjgwoH18wxz5YqTiTgjIHIyWv5NDQoCBZxrXd5M1
+	 zuIS1cATxfW3WRCfBLyZ/AT+kZ7PaIt20PHC1m58=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Jun <zhujun2@cmss.chinamobile.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Uri Dar <udar@nvidia.com>,
+	Shay Drory <shayd@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 237/703] tools: gpio: Return success after monitoring requested events
-Date: Fri,  4 Dec 2026 19:02:16 +0900
-Message-ID: <20261204100634.116653778@linuxfoundation.org>
+Subject: [PATCH 6.18 228/703] net/mlx5: E-Switch, skip vport change work for disabled vports
+Date: Fri,  4 Dec 2026 19:02:07 +0900
+Message-ID: <20261204100633.891596704@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,43 +71,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Jun <zhujun2@cmss.chinamobile.com>
+From: Uri Dar <udar@nvidia.com>
 
-[ Upstream commit 1eaf27d99938dd30ea7855174b65e37a2503a349 ]
+[ Upstream commit 890f23ba87a7ca1aba97c8320770a686e3b689fb ]
 
-After reading the requested number of events, monitor_device() returns
-the positive byte count left in ret by read(). main() passes this value
-through as the exit status, so a successful invocation with -c reports
-failure.
+A vport change work can still be pending when its vport is disabled.
+For an SF, the vport is then freed in FW and the work's query fails
+with syndrome 0x29d722. A disabled vport has nothing to sync, so skip
+the work.
 
-Clear ret when the event limit is reached, keeping read failures on their
-existing error paths.
-
-Fixes: 97f69747d8b1 ("tools/gpio: add the gpio-event-mon tool")
-Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261120062107.98391-1-zhujun2@cmss.chinamobile.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: d970812b91d0 ("net/mlx5: E-switch, Add eswitch helpers for SF vport")
+Signed-off-by: Uri Dar <udar@nvidia.com>
+Reviewed-by: Shay Drory <shayd@nvidia.com>
+Reviewed-by: Mark Bloch <mbloch@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261118165155.1946097-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/gpio/gpio-event-mon.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tools/gpio/gpio-event-mon.c b/tools/gpio/gpio-event-mon.c
-index b70813b0bf8ef..af223e254bc98 100644
---- a/tools/gpio/gpio-event-mon.c
-+++ b/tools/gpio/gpio-event-mon.c
-@@ -124,8 +124,10 @@ int monitor_device(const char *device_name,
- 		fprintf(stdout, "\n");
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+index 19d203b049512..004c3c217cc52 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+@@ -758,7 +758,8 @@ static void esw_vport_change_handler(struct work_struct *work)
+ 	struct mlx5_eswitch *esw = vport->dev->priv.eswitch;
  
- 		i++;
--		if (i == loops)
-+		if (i == loops) {
-+			ret = 0;
- 			break;
-+		}
- 	}
+ 	mutex_lock(&esw->state_lock);
+-	esw_vport_change_handle_locked(vport);
++	if (vport->enabled)
++		esw_vport_change_handle_locked(vport);
+ 	mutex_unlock(&esw->state_lock);
+ }
  
- exit_line_close:
 -- 
 2.53.0
 
