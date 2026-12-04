@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379743;
-	b=XdaPAwrEM9sKz2/6WmMcnf8g459NrB34qHIOAHO4ht09/d6thO3cIPsLPzOO6cpG6Yg2
-	 OrFUf738LPYkXyA7I5C8XdZbH4SndXmAyQUfZz9jG6LcC+exRy8ZKQwAUaoPus8B0oHjn
-	 ogWOkVTfDueyTOmy8vbFLQ1mjQ3lJQe7S3UtH2TFZoGWflbBZzsRv3H1iifvvxDt+miR3
-	 VrkNRA1y/zLvIPIYcRUPwRGYfC2GpJ72OQ7NMtBkFoWXc3V4qlGjtUpeH+uYxIG4amfnv
-	 2eMhFsldqIfB0hnCs7rz2TN1gSl30NsjE/GPEr5ExZwjYwb54t2MWnUqJ3582bQsYSw==
+	t=1796379745;
+	b=P81wgxEZbNvV3ZXgU1p2LHmQAUugKhGxsMgq68RrkHPGnuyNAr8S8YdQ8Fe3wzzTWsrB
+	 mxxkDmp0Ja5LPJ37Y8XPm1niG1nN0w1veK1qtnWW3MuWnVtYoF6n0qsJSsLT6iEzMLxOo
+	 tnIc4AGLiDiBbYbb4Sy0soRi+EopMNa0KuxZ6g4A/W+dlA7QvS/Y/1Qo/UJEBfwjcYRrd
+	 IDA4aHMaNM7oXVL9ypA+rvFAaSEnISmtmMJPtyWSKFaU5FN3pu1ZVIgnez+NDO7wsz+9a
+	 KU07ed/zkmYhtlWjiuHjjP4Up39mb4as3s9u7Wu+eO4yaOVI6Beg57eDdRaw4BIqbTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379745;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GrrL+lVnL8oqilgzfJCWxmVnRICo7lTAZG1K6GR+5Xw=;
-	b=fzp4ON7T121SimYhKgO9FW2XiZdrVXsexIZ1wAwSwZEJTTph7vKssV384U4A5K5NmUtS
-	 YqHtHYL5Q61HWRXNOS7aDiMKJq06mxJ7f3laR0ubf4/fzwD4njjnHuiO86tivCWHZ4jk+
-	 uUhf5CJjcS6b9QORG9f/sIQMCqiScLW2JUyCdhJrZKAqJRBrdhqvH1WCoISKDYuCMDXCl
-	 nfSLUfKMUr2e5EPa6gdmUapCRwiGdPIT/cbEIqAy0+qRuoarMFKNTWDFfVW7VxaPJANMH
-	 opVJoH6XMr9sEptE+MB0xuwG37Xt7VkSWB69OFa4g5LL1XdPd/vNt65lRaNhQBQw1aA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wMotRcZrrOWqU/vSOJ1ERrBvzqZZbZGeDNOYlDGMNt0=;
+	b=ms+u+tVpkf9BDLloeUTzH0Sk1PVQqgQYI9oT1Dd7Ex2LrD0viWRiqCtR7Yus+lJFnwz4
+	 SnFthi+t6G/VqFdc46x422OiF/Zq6LVlIE4NbIh/q7DIpVGo3MIpfKUWUbqwyNhOB7ABD
+	 3VSe8HMdD2T0m8mFMcV1vZS6t3aSQm6EAD2kbpvlcxABd44Fe6/2FC3ewiCTPSlzPl4se
+	 Yt0AGR2kLqkG0phKO3GT+4a+3adzXh09y4GanGSLKYYrogOJfbqmXGRwdGa/Cd7xltto7
+	 n3WTkK7ynd1rKnXtYuuQRerEjLZuSTLUeEm1QOT0AtcDQVXP29jR5qhvdq8sXD/5u2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JZy9e0Na;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rKvwZu5G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE550606A322;
-	Fri,  4 Dec 2026 10:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFF9606A332;
+	Fri,  4 Dec 2026 10:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JZy9e0Na
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BE931F000C2;
-	Fri,  4 Dec 2026 10:22:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rKvwZu5G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55921F000C2;
+	Fri,  4 Dec 2026 10:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379742;
-	bh=GrrL+lVnL8oqilgzfJCWxmVnRICo7lTAZG1K6GR+5Xw=;
+	s=korg; t=1796379745;
+	bh=wMotRcZrrOWqU/vSOJ1ERrBvzqZZbZGeDNOYlDGMNt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JZy9e0NabTGgP4JvZR7QI4QxDYfqEHBcF3riXkWVQQj67v2xdJKM+j2zLeJ6pUVAH
-	 RGo6sYx2xYCwa3e4zZtQzvjIMtVrDQXGZ7rZoDMDed9Rk4fhfjQMRYfBqWfQcx4ph4
-	 bfwKf3RHATtXTPc1GgWTfNt1QnZteIFIYo2t5qKc=
+	b=rKvwZu5GqSA+a2hoQn5wV4HbYOZYGN1TDfz4RY+UMYj1zZVbwJWyjCqN2M/hW7iNC
+	 2GTbRaf7ySMj3arh7ii9cReR4/EoJueqyvjB9K2Rcak4gfJHWAG3f+sGUXfRiS4B+T
+	 t8DXSAdKb7OEDiTt03CBKzdRu6Tzbp8FJ9ViRfx4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Imre Kaloz <kaloz@kernel.org>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0043/1167] wifi: ath9k_htc: start ANI when an AP interface begins to beacon
-Date: Fri,  4 Dec 2026 18:51:10 +0900
-Message-ID: <20261204100703.179487861@linuxfoundation.org>
+Subject: [PATCH 6.6 0044/1167] scsi: aic7xxx: Fix REQUEST SENSE allocation length on big-endian hosts
+Date: Fri,  4 Dec 2026 18:51:11 +0900
+Message-ID: <20261204100703.208654932@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,54 +62,45 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+From: Imre Kaloz <kaloz@kernel.org>
 
-[ Upstream commit 5c1b202d67a212c87e7389aaa093ce77828fa98f ]
+[ Upstream commit 9a2690eb4bbea8d7fbc3dfe478fca75fe956abb4 ]
 
-ath9k_htc_vif_reconfig() re-arms ANI after a channel change when an AP
-interface beacons. mac80211 configures the channel before it enables
-the beacon, so during a normal AP start that never triggers, and the
-start from add_interface that the previous patch removed was cancelled
-by the same channel configuration: with hostapd, ANI and the periodic
-calibration it drives did not run in AP mode until a later channel
-change.
+The REQUEST SENSE length was taken from sg->len after the AHC_DMA_LAST_SEG
+flag was or-ed in and the value converted to little-endian, so the 8-bit
+field is 0x80 on big-endian hosts and the target is asked for 128 bytes
+into a 32-byte buffer. Use the buffer size, as aic79xx does. On an SGI O2
+with a Fujitsu MAX3147NC, the sense data of its CHECK CONDITIONs during
+probe was lost.
 
-Start ANI when the beacon is enabled. The channel and its calibration
-data are in place by then, which is the state vif_reconfig() re-arms
-it in, and remove_interface() already stops it with the last AP
-interface.
-
-Fixes: a236254c35f0 ("ath9k_htc: Add ANI for AP mode")
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20261005072209.4101009-3-mehmet.fide@gmail.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Link: https://patch.msgid.link/20261013094253.2956-1-kaloz@kernel.org
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/ath/ath9k/htc_drv_main.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/scsi/aic7xxx/aic7xxx_core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_main.c b/drivers/net/wireless/ath/ath9k/htc_drv_main.c
-index 9a9b5212051af..7fe304c9b5fc9 100644
---- a/drivers/net/wireless/ath/ath9k/htc_drv_main.c
-+++ b/drivers/net/wireless/ath/ath9k/htc_drv_main.c
-@@ -1552,6 +1552,9 @@ static void ath9k_htc_bss_info_changed(struct ieee80211_hw *hw,
- 		ath9k_htc_set_tsfadjust(priv, vif);
- 		priv->cur_beacon_conf.enable_beacon = 1;
- 		ath9k_htc_beacon_config(priv, vif);
-+		if (priv->ah->opmode == NL80211_IFTYPE_AP &&
-+		    !test_bit(ATH_OP_ANI_RUN, &common->op_flags))
-+			ath9k_htc_start_ani(priv);
- 	}
+diff --git a/drivers/scsi/aic7xxx/aic7xxx_core.c b/drivers/scsi/aic7xxx/aic7xxx_core.c
+index d747d0b72a13a..989e8c9bda4ac 100644
+--- a/drivers/scsi/aic7xxx/aic7xxx_core.c
++++ b/drivers/scsi/aic7xxx/aic7xxx_core.c
+@@ -1097,7 +1097,7 @@ ahc_handle_seqint(struct ahc_softc *ahc, u_int intstat)
+ 				sc->byte2 = SCB_GET_LUN(scb) << 5;
+ 			sc->unused[0] = 0;
+ 			sc->unused[1] = 0;
+-			sc->length = sg->len;
++			sc->length = ahc_get_sense_bufsize(ahc, scb);
+ 			sc->control = 0;
  
- 	if ((changed & BSS_CHANGED_BEACON_ENABLED) && !bss_conf->enable_beacon) {
+ 			/*
 -- 
 2.53.0
 
