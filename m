@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381883;
-	b=eJ5TctJFg48dxQRXroV+91o69mtJz/u7VCybf7gG0E0paJuLfflUdsZBF4emrRjkB0YO
-	 AGmO5n3vVPCaMcf6QVdwuAFdyWsmbSXE9H2hnQE4fyqot9YGOBIa8rfy80IsfR9SHEEca
-	 q8fJFdtqk8nj/rTWVo+J4xbBZ8aQCeGWhBiwXrU79JtaYBAQH6xQxSoK2dVZ844886tH/
-	 eMPqBrz6DxsvMBNLYJg/YG6f54RhhnX4eysa/1WdtZAUTNZjewRwCr4yEUb5g0U9bRc9L
-	 ZAVOCD4G1FVRj11sxEUW8ZrcnPs3uA2sIAIaAXZrIHLvccNhMSElHBt2Fpf7wMQ/d5A==
+	t=1796381885;
+	b=EMd0bo9p7u/or+BGhg0sIa0mVVw/E+9kzqtVZP7+IUB3pSKUNfG1iPU8rXbAufJhKS32
+	 x/1vpSkNgJ+uPfiIM0aMEzatSpmoSa9sAPRHTYpWc7enD1yNvsEU/Ifc2fx/HuQ3IK2ut
+	 LX3WFGmV/UajZny0AsTkBnJNIUOBGoZ7sFV6dLF09qu3o5ZYN9gWoZgGM5V2AFVPnLKJr
+	 V/SzkHN6McSDKL6D9Wsy0azX91AZlQXa8L06agbLvDkLCdO3Xu5eGFmA3blyHH2Huuom+
+	 OFvaJsfyeyXFonrgFRfTVjlf6pp5zQjPtZUBmW7vLQ+lWUKPoL8CAi1tvveSkhCT1Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381885;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7qykmub33v+iZumfXVkxYdhP6z+qlqm9jmVH8KJ/K90=;
-	b=aYynlGc7T6J2/MAf4kaiiG5zD5vr3cowPVBT5HsVVYiM4nWBkPmrxFMemwCyCtHS970E
-	 Fh1prODkYH7yBtPxoVd7Gs3NVSpBUDMXBZgHfGysXJiY7fMxqWEfwZCHUv4Csx1e/SV+t
-	 0ztHzjt/Ic0bhGkauZ0s+MdwAclag8NQd9qBZlDm5P+T2a0Q57yTFWqcCiCzPI7W2FiaO
-	 52k8kuRVWDQKEG4etkMPjpGelnkZ7pQNvn5XBN9xJXosU4gpiaAU4YHfSrBXdDTeRhwdp
-	 gYiVDhwRMQEvtwdk1Bps0LgmG0ISMV/HZ2/tJIQrHfaQ1LEWY0UMUS7N3RdsrjpBw3A==
+	bh=2nnY4PKoAt6lcyFaAAhigWtO8j44eNopCYD1Ijqhwls=;
+	b=gUoH3qQy9beHy4pEUWnoEgqQPOndzwkFyetLbg16lsG5J55dlajUxGx0lR/o6msjJiOJ
+	 axqypWxpsEPgnFsszbqitorCay37UcOv2sJFH1LC1K/FZ4uW+PhgdJ/fOOzHG8hw5Yjte
+	 AF3t5N2XT5HfGVKHJQ+nQ+xaHnUj0fcAh8vQuJPvxBdgsCX7zBBGVS9+OqdZvScouW7RR
+	 JJiBjUlkq3MmEvqiWpzzgFJ4na6Mob/9NWdr+/FqtsoBAmmG0bvFG6mTBBm591aoColVX
+	 C5gcNMzr6mfXDmkdFa4pSq+OnkB43bE7Qu0ddZcBHk32/B6Dgn/bwCAcPs6PtRYCxHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IXKuphp6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljz06a4s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB3E606A32D;
-	Fri,  4 Dec 2026 10:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D108B606A333;
+	Fri,  4 Dec 2026 10:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IXKuphp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080AA1F000C2;
-	Fri,  4 Dec 2026 10:58:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljz06a4s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48E551F0092C;
+	Fri,  4 Dec 2026 10:58:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381883;
-	bh=7qykmub33v+iZumfXVkxYdhP6z+qlqm9jmVH8KJ/K90=;
+	s=korg; t=1796381885;
+	bh=2nnY4PKoAt6lcyFaAAhigWtO8j44eNopCYD1Ijqhwls=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IXKuphp6Q+pNuP0Rm3zkLHHQJeYQRGWpXfqmukwddZAMdCJXKd4aTR1cKtD6NSftw
-	 YkYRizq8PmNjDqjKc/jUejjWTKcqA9+4gZL13dqSVhuLz/57BCb/mMtD0eZHVq5wDH
-	 qdw8JjmpFK8DVkYOh1aJBlOIsgvlGo1YLrdOGllw=
+	b=ljz06a4sDk3FSRC3MovtOyWiqWiDr4pvU8sN1k2hBAmyT4JlYfMa1vMuu8vN+J28T
+	 6Ts4vHX9GQmy2jySeLRzgFDiXs+4je76yxj9Shv59FYEjCKJ9Jm8vMC7ZuHZ/g/uEZ
+	 F0/V+Ouddg9QBYEQ1KG1otRMhEZxZxYW0tXq5+AU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christopher Snowhill <chris@kode54.net>,
-	Takashi Iwai <tiwai@suse.de>,
+	Jingxuan Xie <jingxuanxie@deeproute.ai>,
+	Willem de Bruijn <willemb@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 214/703] ALSA: usb-audio: Ignore trailing whitespace in quirk_flags
-Date: Fri,  4 Dec 2026 19:01:53 +0900
-Message-ID: <20261204100633.532895089@linuxfoundation.org>
+Subject: [PATCH 6.18 215/703] af_packet: avoid waiting for TPACKET_V3 copies at retirement
+Date: Fri,  4 Dec 2026 19:01:54 +0900
+Message-ID: <20261204100633.558489458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,43 +69,157 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: chris@kode54.net <chris@kode54.net>
+From: Jingxuan Xie <jingxuanxie@deeproute.ai>
 
-[ Upstream commit 9d30450b6ac8cfc827be3d38f4f5ee86f68687ad ]
+[ Upstream commit d7f2d9b6c7d0ff0af7d19d889810d35dfe07da90 ]
 
-Writing a flag name to the quirk_flags module parameter through sysfs
-with echo leaves a trailing newline on the string. The parser keeps it
-as part of the last flag name, so a valid flag is rejected:
+TPACKET_V3 retires a full or expired block while holding
+sk_receive_queue.lock. prb_retire_current_block() takes
+blk_fill_in_prog_lock for write to wait for in-flight skb_copy_bits()
+before publishing the block.
 
-  snd_usb_audio: unknown flag SKIP_IFACE_SETUP
-   while parsing param quirk_flags
+On PREEMPT_RT a read lock can be held by a task that has been
+preempted or is running on another CPU. The packet path or the
+retirement timer then blocks on the write lock while holding
+sk_receive_queue.lock, and the receive path resumes only after the
+copy completes. This was observed as a receive stall of hundreds of
+milliseconds in a PREEMPT_RT deployment; manual inspection found the
+same unconditional write_lock() in both the full-block and the timer
+retirement paths.
 
-Numeric flags are not affected because kstrtou64() accepts a trailing
-newline. Strip leading and trailing whitespace before parsing.
+Try to take the write lock without blocking on PREEMPT_RT. If a copy
+is still in progress, leave the current block and its metadata
+untouched:
 
-Fixes: ffd586126a82 ("ALSA: usb-audio: improve module param quirk_flags")
-Assisted-by: AI
-Signed-off-by: Christopher Snowhill <chris@kode54.net>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261120120356.10909-2-chris@kode54.net
+- the retirement timer re-arms itself and retries after the configured
+  interval;
+
+- packet allocation returns NULL, so tpacket_rcv() drops this capture
+  record and accounts it in tp_drops, while the original packet remains
+  in the network stack;
+
+- a later packet can retire the block once the copier has finished.
+
+Do not dispatch the next block while the current block is still open.
+The existing lock order and completion ordering are preserved, and no
+new state or worker is introduced. The trade-off is a higher capture
+drop rate while a copy is in progress; original traffic is unaffected.
+
+Non-PREEMPT_RT kernels keep the unconditional write_lock(): there
+read_lock() disables preemption, so the writer only waits for the copy
+to finish, not for a scheduled-out task to run again.
+
+The stall was reproduced on QEMU arm64 SMP PREEMPT_RT by delaying a
+copier after frame reservation: without this change the next sender
+blocks until the copier is released, with this change only that
+capture record is dropped.
+
+Fixes: 632ca50f2cbd ("af_packet: TPACKET_V3: replace busy-wait loop")
+Signed-off-by: Jingxuan Xie <jingxuanxie@deeproute.ai>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261118135443.24767-1-jingxuanxie@deeproute.ai
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/quirks.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/packet/af_packet.c | 40 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 01a5564eda7af..139efeb95d47b 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2602,7 +2602,7 @@ void snd_usb_init_quirk_flags_parse_string(struct snd_usb_audio *chip,
- 	if (!val)
- 		return;
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 7b8ba1690d543..e48a435e87408 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -199,7 +199,7 @@ static void packet_increment_head(struct packet_ring_buffer *buff);
+ static int prb_curr_blk_in_use(struct tpacket_block_desc *);
+ static void *prb_dispatch_next_block(struct tpacket_kbdq_core *,
+ 			struct packet_sock *);
+-static void prb_retire_current_block(struct tpacket_kbdq_core *,
++static bool prb_retire_current_block(struct tpacket_kbdq_core *,
+ 		struct packet_sock *, unsigned int status);
+ static int prb_queue_frozen(struct tpacket_kbdq_core *);
+ static void prb_open_block(struct tpacket_kbdq_core *,
+@@ -667,6 +667,24 @@ static void init_prb_bdqc(struct packet_sock *po,
+ 	prb_open_block(p1, pbd);
+ }
  
--	for (p = val; p && *p;) {
-+	for (p = strim(val); p && *p;) {
- 		/* Each entry consists of VID:PID:flags */
- 		field = strsep(&p, ":");
- 		if (!field)
++/*
++ * Wait for an in-flight skb_copy_bits() before retiring the current block.
++ * On PREEMPT_RT the read lock can be held by a task that has been preempted
++ * or is running on another CPU, so do not block while holding
++ * sk_receive_queue.lock; return false and let the caller retry.
++ */
++static bool prb_wait_for_copy_bits(struct tpacket_kbdq_core *pkc)
++{
++	if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
++		if (!write_trylock(&pkc->blk_fill_in_prog_lock))
++			return false;
++	} else {
++		write_lock(&pkc->blk_fill_in_prog_lock);
++	}
++	write_unlock(&pkc->blk_fill_in_prog_lock);
++	return true;
++}
++
+ /*
+  * With a 1MB block-size, on a 1Gbps line, it will take
+  * i) ~8 ms to fill a block + ii) memcpy etc.
+@@ -701,9 +719,9 @@ static enum hrtimer_restart prb_retire_rx_blk_timer_expired(struct hrtimer *t)
+ 	 *
+ 	 */
+ 	if (BLOCK_NUM_PKTS(pbd)) {
+-		/* Waiting for skb_copy_bits to finish... */
+-		write_lock(&pkc->blk_fill_in_prog_lock);
+-		write_unlock(&pkc->blk_fill_in_prog_lock);
++		/* Retry later if a packet copy is still in progress. */
++		if (!prb_wait_for_copy_bits(pkc))
++			goto refresh_timer;
+ 	}
+ 
+ 	if (!frozen) {
+@@ -728,6 +746,7 @@ static enum hrtimer_restart prb_retire_rx_blk_timer_expired(struct hrtimer *t)
+ 		}
+ 	}
+ 
++refresh_timer:
+ 	hrtimer_forward_now(&pkc->retire_blk_timer, pkc->interval_ktime);
+ 	spin_unlock(&po->sk.sk_receive_queue.lock);
+ 	return HRTIMER_RESTART;
+@@ -936,7 +955,7 @@ static void *prb_dispatch_next_block(struct tpacket_kbdq_core *pkc,
+ 	return (void *)pkc->nxt_offset;
+ }
+ 
+-static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
++static bool prb_retire_current_block(struct tpacket_kbdq_core *pkc,
+ 		struct packet_sock *po, unsigned int status)
+ {
+ 	struct tpacket_block_desc *pbd = GET_CURR_PBLOCK_DESC_FROM_CORE(pkc);
+@@ -953,13 +972,13 @@ static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
+ 		 * the timer-handler already handled this case.
+ 		 */
+ 		if (!(status & TP_STATUS_BLK_TMO)) {
+-			/* Waiting for skb_copy_bits to finish... */
+-			write_lock(&pkc->blk_fill_in_prog_lock);
+-			write_unlock(&pkc->blk_fill_in_prog_lock);
++			/* Do not wait for copies while holding the queue lock. */
++			if (!prb_wait_for_copy_bits(pkc))
++				return false;
+ 		}
+ 		prb_close_block(pkc, pbd, po, status);
+-		return;
+ 	}
++	return true;
+ }
+ 
+ static int prb_curr_blk_in_use(struct tpacket_block_desc *pbd)
+@@ -1087,7 +1106,8 @@ static void *__packet_lookup_frame_in_block(struct packet_sock *po,
+ 	}
+ 
+ 	/* Ok, close the current block */
+-	prb_retire_current_block(pkc, po, 0);
++	if (!prb_retire_current_block(pkc, po, 0))
++		return NULL;
+ 
+ 	/* Now, try to dispatch the next block */
+ 	curr = (char *)prb_dispatch_next_block(pkc, po);
 -- 
 2.53.0
 
