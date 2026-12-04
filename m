@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382061;
-	b=cu88mKINsqTp30LTp8bebWKINtuQ0WwfusyuRyOzLbjPkq1P9DgX8GSStB1N+DrOMvlm
-	 1sHJLzRwsvGcmBIt5GXjnTw5InHwKZmwyHZ0zX1kE8wn8FvRWZwdCuY8s0A5CFlQN3bsE
-	 hUZz98bw4k4Hp/wmRylds64/xBEi5/oZUNyWeNtNtXDDhGDFy6amKXss4RISSXgIsw5u/
-	 Jf9hJu6DMa2jdXnccyDXoHZ2wFeORFI6bUcJJZtBoRYXbLqwzrqOGdRe6IUVhaQ4pFRfq
-	 aOLFWCQf1Q54Zy/+tzqc3uhQ61ouO+be/PJRpzhBG2m95kTvtuoDNJhyaiHJw4GU45A==
+	t=1796382063;
+	b=qjdHW6Kx0K3sVCvgt9xNx9hZJG9JthIvCms85azBarEZCTSY4cWJiYZ/kO7mXX0lcpis
+	 cZUqRbYhRagx0UHyfRQsPPpHE1vTJPPON4F0cipitCupK/oUZy0lxml24Y+81HGB+20+9
+	 76LAmzv+a5Lkz6tiyNQtQwh5mAUrsln/tPcKXqyDez9rDB+cY6p65xfxpUwz+b5iI93+Q
+	 4egfD2BciWjjf/lyCRdZgD8GTWZ5ImBbX7QB305f+G94tQSnEjCG1Vl2p+F9jz3fSbq3s
+	 VUSMR+0vk1aST+8ObBSQ6PHuYnXEwRxh0wNiN/LA70ZU/rdZhEZZ7bgPv5YpAeJrl1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382063;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=imtqi63IDqkAdIjpgyjpVnzuRE5Md7SJqd1EZDoqCQI=;
-	b=xJ0cWmj2VUx+sXOnFTyySMOfRISaQQaBZoKRF8FHTPQUI+HZhXktpV3190RHstTwdjUa
-	 VzyXOM1PqMggwjbaUF5soXhTEsHd680PRFR6q9pdZsWzVv5Ddks2bc+WNMw5RRyIxxH2P
-	 hgz2rRSIhg+sSVidGObOQp1IG5CKbAL6hVcaIsoUquWU3JAlhrkOeWa1wLPblWZU2sRyk
-	 NVftoXxpNVvpjHzr+VKgolQhgGIAdcD44aNr4HsyI158wuKPOpaYKURQUysCfd31fvE87
-	 FN0iB8rTeEqQNXDiBPlZdLIbxuPRQSGIg5/REZCbAMUyKCTSeqlPdGYkThsOixsc+Ig==
+	bh=F9lN8cQ1gu2a+quu2r/1HAb94/v95AT9+3Gbc3BFj1U=;
+	b=WBQEFzcPcDF96kUZNkRYxa/MNVgjMfwLnGYgzWtFmLsUSFE0XEDOOLAJCRwmngBoMe0c
+	 TToFf1MgWQjSXNKWCUboKJSG8KHyrEfVKfvj4w/hcacQwyUUvNLUDo/EJMczowKBRkn45
+	 V5Bieu5hnrBABWWK5lE3RRlZiHgI9SN/mpMeRgsuvXMTQ14LCl/6v0NS5HkcARc8ZsfDy
+	 e62Bb/9DqJ85c2CCViwHTx7Ybo3j7RHTAw8AX/VpHLVQi7ZK8IRIUdvqOMKl+e+7BUcUq
+	 3Hpo+9DnXGjdpBVAVFp548tdJ9eVM9nulpaBic1K9BCkpsFYVKP83v4vPG2D97t468g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="C/vYoX3d";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DVp7qkcb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E35606A32C;
-	Fri,  4 Dec 2026 11:01:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4336B606A32D;
+	Fri,  4 Dec 2026 11:01:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C/vYoX3d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2FA1F000C2;
-	Fri,  4 Dec 2026 11:01:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DVp7qkcb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09EE1F000CE;
+	Fri,  4 Dec 2026 11:01:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382060;
-	bh=imtqi63IDqkAdIjpgyjpVnzuRE5Md7SJqd1EZDoqCQI=;
+	s=korg; t=1796382063;
+	bh=F9lN8cQ1gu2a+quu2r/1HAb94/v95AT9+3Gbc3BFj1U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C/vYoX3d8T1Bu6Q9xVkN0WK0icPDCLCGbKIppC7aH8BPFDP6ACvfNnw52jmkPnvHa
-	 YokxJnsPAboEQmUKnrXR7g4UBP/5jxtgBg0l0F8RpQi4lZ9bspvGnNbTBZn+pIC7x9
-	 0aknaoDhwpgZvFUJXQkhy7h41FzvnQJXtxPkN/Dk=
+	b=DVp7qkcbY1r1IwQgWpgl4D1MA+pntbBrEdWb6MzI8Nw96l2i221Uy8+YqlXQLfzT3
+	 W6ywNsZCO53RZpgBgmZDD6daETKHgveFKestH5YmmizgKDvdbmQo87c4MPTVzQxUw6
+	 Wuixo1tHrInn5qeTUN247CbaYB2SmQoDXbfbM8ok=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Amelie Delaunay <amelie.delaunay@foss.st.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 274/703] arm64: dts: st: mark STM32MP23 timer as stopping in suspend
-Date: Fri,  4 Dec 2026 19:02:53 +0900
-Message-ID: <20261204100635.066951803@linuxfoundation.org>
+Subject: [PATCH 6.18 292/703] ipv4: fix conntrack defrag forwarding after ip_frag_reinit()
+Date: Fri,  4 Dec 2026 19:03:11 +0900
+Message-ID: <20261204100635.552580943@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,38 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Patrick Delaunay <patrick.delaunay@foss.st.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 9eb9bea92c7ea2a8886eeab01cdfe4365bee0328 ]
+[ Upstream commit 3ab5aae0eb60079d17378af5aab0db84ba946e0e ]
 
-The generic ARM timer, based on STGEN, stops ticking in low-power
-states such as Stop1. Replace the always-on property with
-arm,no-tick-in-suspend in the STM32MP23 timer node, matching the
-STM32MP25 configuration.
+q.max_size and max_df_size are used by ip_frag_reasm() to set
+IPCB(skb)->frag_max_size and the DF bit of the reassembled packet.
 
-Fixes: e9b03ef21386 ("arm64: dts: st: introduce stm32mp23 SoCs family")
-Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
-Link: https://lore.kernel.org/r/20261030102907.1.I0ef2a7ac525ef18fa683368382d93e98cc36ee25@changeid
-Signed-off-by: Alexandre Torgue <alexandre.torgue@foss.st.com>
+ip_frag_reinit() reuses the queue for a new datagram but does not
+reset them, so the new datagram inherits them from the old one.
+
+On a router with conntrack defrag, if the largest fragment of the old
+datagram had DF set and was larger than the egress MTU, a new datagram
+without DF gets DF set after reassembly and is rejected with
+ICMP_FRAG_NEEDED, even though all its fragments fit.
+
+Reset both fields.
+
+Fixes: 5f2d04f1f9b5 ("ipv4: fix path MTU discovery with connection tracking")
+Fixes: d6b915e29f4a ("ip_fragment: don't forward defragmented DF packet")
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261120094700.46500-1-jiayuan.chen@linux.dev
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/boot/dts/st/stm32mp231.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv4/ip_fragment.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/st/stm32mp231.dtsi b/arch/arm64/boot/dts/st/stm32mp231.dtsi
-index c887ad34d0ff8..93c4b20a7a277 100644
---- a/arch/arm64/boot/dts/st/stm32mp231.dtsi
-+++ b/arch/arm64/boot/dts/st/stm32mp231.dtsi
-@@ -151,7 +151,7 @@ timer {
- 			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>,
- 			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>,
- 			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>;
--		always-on;
-+		arm,no-tick-in-suspend;
- 	};
+diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
+index ef7fd61284a3f..0688be8142c4b 100644
+--- a/net/ipv4/ip_fragment.c
++++ b/net/ipv4/ip_fragment.c
+@@ -250,6 +250,8 @@ static int ip_frag_reinit(struct ipq *qp)
+ 	qp->q.flags = 0;
+ 	qp->q.len = 0;
+ 	qp->q.meat = 0;
++	qp->q.max_size = 0;
++	qp->max_df_size = 0;
+ 	qp->iif = 0;
+ 	qp->ecn = 0;
  
- 	soc@0 {
 -- 
 2.53.0
 
