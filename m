@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379364;
-	b=gzsM0f2c2wt2d8wR2Hl9dL2pmnxGh/TTyUDtTFPanjgjZyLy7H3v/7S3fU/LINo/OMoW
-	 MNn7Z8+n4gYdRp6Dur95BI3LI0BmKt6KK+kX32u3W9Vz5WtoPnT4wJC7sqzc2OfG/fIkx
-	 6AGOb3KqC9z3vkp8dutEfuPBkWAf6fC0/FjmiQUanWj9lx5CYiv4wopBOL50uyLFbo0JE
-	 Dfm2VUJOny6naffsudvcMmYW6adKiULAhxJow1pssB5KXAtlYJUqN4VGAIwGjYtX2Xi4Q
-	 fa1hqMxxYi2a2OfnIu4rUowD8amPQBHD3JqlTVc+67BMRUTvRbrtzLoR2ReLsnC2+/Q==
+	t=1796379366;
+	b=M6QN3QFnFTlfRdgCOy3XuOLlWF1AjDrSoOA9OZvhu/7Cdw4BjHNq8n7FwzmFLo6jY1Bk
+	 XfEFOrW3X/KrWerL75Y8kz/YYjeoAcpoQp61VSDRM4M2556CqE/DVDBWAue1WWLNksQM/
+	 ag8r4xqH7kPGckl4Evvns8X10u8x2gNjqZxGdrDLh6u5ZgYvsSgD5bU8Vh3LQMq2HiR/I
+	 JHsVddgSm5gM0ehOcnHC+OjMbYS3PJ8cbyPlq2O0EIFvE1B9H0Urqe3/V2VJVP2Cl36Of
+	 rTtVd/F2zcvP+Pu+FzJhRZy8+qaK/2UdoF5hTIj2jN07I7OV1IDQnqtYGtJH5Z7XDtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379366;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BqrrJKPAUlpyiYTp1K3+QovvG/UCzPcJZ83gwaYE5VY=;
-	b=rHjajwuj93N/hEhdBiqXzXMu3cvOXRfEsdlm6XwguAx3rT2qaf94+RTyKYjg+NEyyltf
-	 9TgjXhsTWOKDdJ5EDc5W74EjhUfdyMrAHGfaBQ7QmtOYe8VpAJhvqI0yyuctLFksF/bOY
-	 lGuIEHlqQnRiy96crdDyL1NYBdk+tZu9i8tpSWokOKLN7rLQ6GXd98FvdFCOGbqGmjJ+b
-	 KZeSVWYgM1o+AxF5rAGAXoR7hLj67U4cmjb06tTlwwgKNDx+WcKpaP1V5VmdqUG5yBXoV
-	 zx9LYjErKQRir7vRpafNNEUSL47u4htAwCgM8kwBsCrD/TI1ZEykLrLYGQ6plSTb1CQ==
+	bh=9u7DFRFC4yMP4FX9vvzJ0sSqSaCVxQtZdhLc+a0V9So=;
+	b=OeBUUMbQ97lo2RgNunBRe5zgWExs3dHMRg9h54Rk/9/Ls0uOrCZeNpt0GjYBV+KuEl3u
+	 f909Juv2m+Vf0XMM0a8lv6vi4upewTLfJbrtyN84FawOG3ht1sylrMbbxDw37LTucID0u
+	 Zz2EM8cFlZ/30uRB563opDZU4NZ+R6btMbRsyt2FG1iQkJHeO/o7VqlV3ygw3nmdJNy1Z
+	 /B4BF8JgfqpOlpQ6qtTDW/s7ThvapzO7nhAmVyRGxraLPIeLvu4qInXEOGlKgM4/rX1Sk
+	 2tGhUAMutSZ9qMaHmMtRxWtblAmjhfuHSmgrE63afyqCz2lgGwuSlY/zY0ShZ/RKSbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yV+ngmwZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LtyxuSTS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8056F606A322;
-	Fri,  4 Dec 2026 10:16:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BEC606A322;
+	Fri,  4 Dec 2026 10:16:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yV+ngmwZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01F61F000C2;
-	Fri,  4 Dec 2026 10:16:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LtyxuSTS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7531F000C2;
+	Fri,  4 Dec 2026 10:16:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379364;
-	bh=BqrrJKPAUlpyiYTp1K3+QovvG/UCzPcJZ83gwaYE5VY=;
+	s=korg; t=1796379366;
+	bh=9u7DFRFC4yMP4FX9vvzJ0sSqSaCVxQtZdhLc+a0V9So=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yV+ngmwZ0FHxfqtgbqWepRpA5AoQ/4Gd0uf16ctzPNjll9VUefPvZw49PHGTYWn45
-	 15/u6IDk/s5XOq5TmzQ/SNRzU35JsDYHfxHGtEtTO2geWKPIC97JsT2Ei+g/MLY+sE
-	 NB/RD6KIS+1XK97Cql8w45kubxrc7QC67riKe52I=
+	b=LtyxuSTS3msLHFx+azbh5jUXV/2nYOVpu0J8a0POZ9X/LgOBLlt7EQWXEd1mzVtAK
+	 wIuuTZQhiGbFeANVleAqDl2pbP2O86+gU9en3zF+LE/hrcgBwz+h/A/8SY9JyPBNz+
+	 0CArwnp2d6p8QTYFFIPK8LUTGBNySEgsxoZfmjCA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Ryhl <aliceryhl@google.com>,
+	Yuan Tan <yuantan098@gmail.com>,
+	Longxuan Yu <ylong030@ucr.edu>,
+	Ren Wei <n05ec@lzu.edu.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Artem Dinaburg <artem@trailofbits.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 029/703] rust_binder: push BR_TRANSACTION_COMPLETE before BR_FAILED_REPLY
-Date: Fri,  4 Dec 2026 18:58:48 +0900
-Message-ID: <20261204100628.358502201@linuxfoundation.org>
+Subject: [PATCH 6.18 030/703] 8021q: use RCU for egress QoS mappings
+Date: Fri,  4 Dec 2026 18:58:49 +0900
+Message-ID: <20261204100628.389204323@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,134 +71,221 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Ryhl <aliceryhl@google.com>
+From: Longxuan Yu <ylong030@ucr.edu>
 
-commit ff9de8571f05e8f62f9cbe29f38e0aedda9389cf upstream.
+[ Upstream commit fc69decc811b155a0ed8eef17ee940f28c4f6dbc ]
 
-When building a reply fails in Thread::reply_inner(), BR_FAILED_REPLY is
-delivered to the caller before BR_TRANSACTION_COMPLETE is pushed to the
-replying thread's work list.
+The TX fast path and reporting paths walk egress QoS mappings without
+RTNL. Convert the mapping lists to RCU-protected pointers, use RCU
+reader annotations in readers, and defer freeing mapping nodes with an
+embedded rcu_head.
 
-In a nested transaction, the caller can wake up upon receiving
-BR_FAILED_REPLY and send an outer reply to the replying thread before
-BR_TRANSACTION_COMPLETE is queued. This causes the outer BR_REPLY to
-arrive ahead of BR_TRANSACTION_COMPLETE, which is not legal. This leads
-to userspace tripping on an assertion.
+This prepares the egress QoS mapping code for safe removal of mapping
+nodes in a follow-up change while preserving the current behavior.
 
-Thus, push BR_TRANSACTION_COMPLETE in Thread::reply_inner() before
-delivering BR_FAILED_REPLY to the caller.
+Co-developed-by: Yuan Tan <yuantan098@gmail.com>
+Signed-off-by: Yuan Tan <yuantan098@gmail.com>
+Signed-off-by: Longxuan Yu <ylong030@ucr.edu>
+Signed-off-by: Ren Wei <n05ec@lzu.edu.cn>
+Link: https://patch.msgid.link/9136768189f8c6d3f824f476c62d2fa1111688e8.1776647968.git.yuantan098@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-As a nice side effect, this lets us remove the now-unused
-BR_TRANSACTION_COMPLETE error path in Thread::transaction().
-
-Cc: stable@vger.kernel.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Link: https://patch.msgid.link/20261028-binder-reply-fail-v1-1-8b71d4daaf1d@google.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[aliceryhl: resolve conflicts in Thread::transaction() and reply_inner()]
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+[ Backport to 6.18.y: context adjusted in vlan_dev_set_egress_priority();
+  6.18.y predates the kmalloc_obj() conversion. No functional change
+  from upstream. ]
+Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/android/binder/error.rs  |  1 -
- drivers/android/binder/thread.rs | 46 +++++++++++++++-----------------
- 2 files changed, 21 insertions(+), 26 deletions(-)
+ include/linux/if_vlan.h  | 25 ++++++++++++++++---------
+ net/8021q/vlan_dev.c     | 31 ++++++++++++++++---------------
+ net/8021q/vlan_netlink.c | 10 ++++++----
+ net/8021q/vlanproc.c     | 12 ++++++++----
+ 4 files changed, 46 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/android/binder/error.rs b/drivers/android/binder/error.rs
-index fd9e9d9e5658b..4b5689cdb2b8e 100644
---- a/drivers/android/binder/error.rs
-+++ b/drivers/android/binder/error.rs
-@@ -78,7 +78,6 @@ fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-             BR_DEAD_REPLY => f.pad("BR_DEAD_REPLY"),
-             BR_FROZEN_REPLY => f.pad("BR_FROZEN_REPLY"),
-             BR_TRANSACTION_PENDING_FROZEN => f.pad("BR_TRANSACTION_PENDING_FROZEN"),
--            BR_TRANSACTION_COMPLETE => f.pad("BR_TRANSACTION_COMPLETE"),
-             _ => match self.source.as_ref() {
-                 Some(source) => source.fmt(f),
-                 None => self.reply.fmt(f),
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index e2320704c722e..5ae26faaf13bc 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -1262,26 +1262,25 @@ fn transaction(self: &Arc<Self>, cmd: u32, reader: &mut UserSliceReader) -> Resu
-             self.transaction_inner(&mut info)
-         };
+diff --git a/include/linux/if_vlan.h b/include/linux/if_vlan.h
+index 89472ba4425f0..2c30c5b62fb59 100644
+--- a/include/linux/if_vlan.h
++++ b/include/linux/if_vlan.h
+@@ -147,11 +147,13 @@ extern __be16 vlan_dev_vlan_proto(const struct net_device *dev);
+  *	@priority: skb priority
+  *	@vlan_qos: vlan priority: (skb->priority << 13) & 0xE000
+  *	@next: pointer to next struct
++ *	@rcu: used for deferred freeing of mapping nodes
+  */
+ struct vlan_priority_tci_mapping {
+ 	u32					priority;
+ 	u16					vlan_qos;
+-	struct vlan_priority_tci_mapping	*next;
++	struct vlan_priority_tci_mapping __rcu	*next;
++	struct rcu_head			rcu;
+ };
  
-+        // This runs when a transaction fails with an error returned to the caller.
-         if let Err(err) = ret {
-             self.push_return_work(err.reply);
--            if err.reply != BR_TRANSACTION_COMPLETE {
--                info.reply = err.reply;
--                if let Some(source) = &err.source {
--                    info.errno = source.to_errno();
--
--                    {
--                        let mut inner = self.inner.lock();
--                        inner.extended_error =
--                            ExtendedError::new(info.debug_id as u32, err.reply, source.to_errno());
--                    }
--
--                    pr_warn!(
--                        "{}:{} transaction to {} failed: {err:?}",
--                        info.from_pid,
--                        info.from_tid,
--                        info.to_pid
--                    );
-+            info.reply = err.reply;
-+            if let Some(source) = &err.source {
-+                info.errno = source.to_errno();
+ struct proc_dir_entry;
+@@ -177,7 +179,7 @@ struct vlan_dev_priv {
+ 	unsigned int				nr_ingress_mappings;
+ 	u32					ingress_priority_map[8];
+ 	unsigned int				nr_egress_mappings;
+-	struct vlan_priority_tci_mapping	*egress_priority_map[16];
++	struct vlan_priority_tci_mapping __rcu	*egress_priority_map[16];
+ 
+ 	__be16					vlan_proto;
+ 	u16					vlan_id;
+@@ -209,19 +211,24 @@ static inline u16
+ vlan_dev_get_egress_qos_mask(struct net_device *dev, u32 skprio)
+ {
+ 	struct vlan_priority_tci_mapping *mp;
++	u16 vlan_qos = 0;
+ 
+-	smp_rmb(); /* coupled with smp_wmb() in vlan_dev_set_egress_priority() */
++	rcu_read_lock();
+ 
+-	mp = vlan_dev_priv(dev)->egress_priority_map[(skprio & 0xF)];
++	mp = rcu_dereference(vlan_dev_priv(dev)->egress_priority_map[skprio & 0xF]);
+ 	while (mp) {
+ 		if (mp->priority == skprio) {
+-			return mp->vlan_qos; /* This should already be shifted
+-					      * to mask correctly with the
+-					      * VLAN's TCI */
++			vlan_qos = READ_ONCE(mp->vlan_qos);
++			break;
+ 		}
+-		mp = mp->next;
++		mp = rcu_dereference(mp->next);
+ 	}
+-	return 0;
++	rcu_read_unlock();
 +
-+                {
-+                    let mut inner = self.inner.lock();
-+                    inner.extended_error =
-+                        ExtendedError::new(info.debug_id as u32, err.reply, source.to_errno());
-                 }
++	/* This should already be shifted to mask correctly with
++	 * the VLAN's TCI.
++	 */
++	return vlan_qos;
+ }
+ 
+ extern bool vlan_do_receive(struct sk_buff **skb);
+diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+index 27b84c4120082..f86f6b7706099 100644
+--- a/net/8021q/vlan_dev.c
++++ b/net/8021q/vlan_dev.c
+@@ -208,39 +208,34 @@ int vlan_dev_set_egress_priority(const struct net_device *dev,
+ 				 u32 skb_prio, u16 vlan_prio)
+ {
+ 	struct vlan_dev_priv *vlan = vlan_dev_priv(dev);
+-	struct vlan_priority_tci_mapping *mp = NULL;
++	struct vlan_priority_tci_mapping *mp;
+ 	struct vlan_priority_tci_mapping *np;
++	u32 bucket = skb_prio & 0xF;
+ 	u32 vlan_qos = (vlan_prio << VLAN_PRIO_SHIFT) & VLAN_PRIO_MASK;
+ 
+ 	/* See if a priority mapping exists.. */
+-	mp = vlan->egress_priority_map[skb_prio & 0xF];
++	mp = rtnl_dereference(vlan->egress_priority_map[bucket]);
+ 	while (mp) {
+ 		if (mp->priority == skb_prio) {
+ 			if (mp->vlan_qos && !vlan_qos)
+ 				vlan->nr_egress_mappings--;
+ 			else if (!mp->vlan_qos && vlan_qos)
+ 				vlan->nr_egress_mappings++;
+-			mp->vlan_qos = vlan_qos;
++			WRITE_ONCE(mp->vlan_qos, vlan_qos);
+ 			return 0;
+ 		}
+-		mp = mp->next;
++		mp = rtnl_dereference(mp->next);
+ 	}
+ 
+ 	/* Create a new mapping then. */
+-	mp = vlan->egress_priority_map[skb_prio & 0xF];
+ 	np = kmalloc(sizeof(struct vlan_priority_tci_mapping), GFP_KERNEL);
+ 	if (!np)
+ 		return -ENOBUFS;
+ 
+-	np->next = mp;
+ 	np->priority = skb_prio;
+ 	np->vlan_qos = vlan_qos;
+-	/* Before inserting this element in hash table, make sure all its fields
+-	 * are committed to memory.
+-	 * coupled with smp_rmb() in vlan_dev_get_egress_qos_mask()
+-	 */
+-	smp_wmb();
+-	vlan->egress_priority_map[skb_prio & 0xF] = np;
++	RCU_INIT_POINTER(np->next, rtnl_dereference(vlan->egress_priority_map[bucket]));
++	rcu_assign_pointer(vlan->egress_priority_map[bucket], np);
+ 	if (vlan_qos)
+ 		vlan->nr_egress_mappings++;
+ 	return 0;
+@@ -616,11 +611,17 @@ void vlan_dev_free_egress_priority(const struct net_device *dev)
+ 	int i;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(vlan->egress_priority_map); i++) {
+-		while ((pm = vlan->egress_priority_map[i]) != NULL) {
+-			vlan->egress_priority_map[i] = pm->next;
+-			kfree(pm);
++		pm = rtnl_dereference(vlan->egress_priority_map[i]);
++		RCU_INIT_POINTER(vlan->egress_priority_map[i], NULL);
++		while (pm) {
++			struct vlan_priority_tci_mapping *next;
 +
-+                pr_warn!(
-+                    "{}:{} transaction to {} failed: {err:?}",
-+                    info.from_pid,
-+                    info.from_tid,
-+                    info.to_pid
-+                );
-             }
-         }
++			next = rtnl_dereference(pm->next);
++			kfree_rcu(pm, rcu);
++			pm = next;
+ 		}
+ 	}
++	vlan->nr_egress_mappings = 0;
+ }
  
-@@ -1336,7 +1335,7 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
-         info.to_pid = orig.from.process.task.pid();
+ static void vlan_dev_uninit(struct net_device *dev)
+diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+index a000b1ef05206..a5b16833e2cee 100644
+--- a/net/8021q/vlan_netlink.c
++++ b/net/8021q/vlan_netlink.c
+@@ -260,13 +260,15 @@ static int vlan_fill_info(struct sk_buff *skb, const struct net_device *dev)
+ 			goto nla_put_failure;
  
-         // We need to complete the transaction even if we cannot complete building the reply.
--        let out = (|| -> BinderResult<_> {
-+        if let Err(err) = (|| -> BinderResult<_> {
-             let completion = DTRWrap::arc_try_new(DeliverCode::new(BR_TRANSACTION_COMPLETE))?;
-             let process = orig.from.process.clone();
-             let allow_fds = orig.flags & TF_ACCEPT_FDS != 0;
-@@ -1344,11 +1343,10 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
-             self.inner.lock().push_work(completion);
-             orig.from.deliver_reply(Ok(reply), &orig, None);
-             Ok(())
--        })()
--        .map_err(|mut err| {
-+        })() {
-             // At this point we only return `BR_TRANSACTION_COMPLETE` to the caller, and we must let
-             // the sender know that the transaction has completed (with an error in this case).
--
-+            self.push_return_work(BR_TRANSACTION_COMPLETE);
-             pr_warn!(
-                 "{}:{} reply to {} failed: {err:?}",
-                 info.from_pid,
-@@ -1360,11 +1358,9 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
-             let ee = ExtendedError::new(info.debug_id as u32, err.reply, param);
-             orig.from
-                 .deliver_reply(Err(BR_FAILED_REPLY), &orig, Some(ee));
--            err.reply = BR_TRANSACTION_COMPLETE;
--            err
--        });
-+        }
+ 		for (i = 0; i < ARRAY_SIZE(vlan->egress_priority_map); i++) {
+-			for (pm = vlan->egress_priority_map[i]; pm;
+-			     pm = pm->next) {
+-				if (!pm->vlan_qos)
++			for (pm = rcu_dereference_rtnl(vlan->egress_priority_map[i]); pm;
++			     pm = rcu_dereference_rtnl(pm->next)) {
++				u16 vlan_qos = READ_ONCE(pm->vlan_qos);
++
++				if (!vlan_qos)
+ 					continue;
  
--        out
-+        Ok(())
-     }
+ 				m.from = pm->priority;
+-				m.to   = (pm->vlan_qos >> 13) & 0x7;
++				m.to   = (vlan_qos >> 13) & 0x7;
+ 				if (nla_put(skb, IFLA_VLAN_QOS_MAPPING,
+ 					    sizeof(m), &m))
+ 					goto nla_put_failure;
+diff --git a/net/8021q/vlanproc.c b/net/8021q/vlanproc.c
+index fa67374bda494..0e424e0895b7e 100644
+--- a/net/8021q/vlanproc.c
++++ b/net/8021q/vlanproc.c
+@@ -262,15 +262,19 @@ static int vlandev_seq_show(struct seq_file *seq, void *offset)
+ 		   vlan->ingress_priority_map[7]);
  
-     fn oneway_transaction_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
+ 	seq_printf(seq, " EGRESS priority mappings: ");
++	rcu_read_lock();
+ 	for (i = 0; i < 16; i++) {
+-		const struct vlan_priority_tci_mapping *mp
+-			= vlan->egress_priority_map[i];
++		const struct vlan_priority_tci_mapping *mp =
++			rcu_dereference(vlan->egress_priority_map[i]);
+ 		while (mp) {
++			u16 vlan_qos = READ_ONCE(mp->vlan_qos);
++
+ 			seq_printf(seq, "%u:%d ",
+-				   mp->priority, ((mp->vlan_qos >> 13) & 0x7));
+-			mp = mp->next;
++				   mp->priority, ((vlan_qos >> 13) & 0x7));
++			mp = rcu_dereference(mp->next);
+ 		}
+ 	}
++	rcu_read_unlock();
+ 	seq_puts(seq, "\n");
+ 
+ 	return 0;
 -- 
 2.53.0
 
