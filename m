@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387501;
-	b=pg3IsHmPfFF/u3nYPUZIDCQcT0fzOI33Tgyvx+K4OGY+YXX7egx2wBqCV26dD/Zj4Hov
-	 MDW1W8DTjEMatZEgwKIWGf60WvWY2z3tWYbVD+sxQf6xbxvvNMpNTD9U4K13YLruQAuzs
-	 Ocrj8BHwNDBKpTlCA8k3VCS2xO0yEVYgPN09u8e7bqXV26eJqv798YgnRiSa2uQsxcXLQ
-	 Mt0XS1xzWtgzkvArOBHrNP813oDpl7rrC5Iu7ShBO1oXptH99LmtCbaiGBnLB6ssfCNvw
-	 lf5lmC0en/+yChRWszZJ6rudLTW7ZAf4jAybqClCrAYJxXgJgWmfMhtneHD/CGpP7lw==
+	t=1796387504;
+	b=eC98GvNBsQvV+NsQ90pVK7b5RnPDEG2BgRsSN7n+GmBD+IOOA8dnG4vGFwquGyT4gnfK
+	 BKcpU94kCIr5HZ8YsoMdSOxSvRa9RM4p010DwI4IJJzW+EZOcdmHaWBqkn4owVkDH7+p8
+	 H07J1cZE61AUpQYKH0tNUHG6jsZEhZldguMWpSXRcfc+agOTuUjrObwZh+TdTo5QhsO65
+	 AXiywG2iB+NYEVRwQBOWg4t/kZ9l7B4fvbbAMQq8ueqiqS/NhkgXl2IB2ojrFSPy/vzMh
+	 TrauUZH813xGLMjiEczDz/41FrdEAIxPLjSgt/KZc42N574VnUODk0ISSsncEf/lhmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387504;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q/W3Th3dQD+7ttO1Wl5+SlsfSKqZJoIUX1aHLHYdPWc=;
-	b=IVtbT3Eyy+2pX2bT0EHCikKJj3pF+e+vU9Dr0lXqIjfiI7nDBkZ6LrhDECF4bE5TiJAI
-	 wUk/r0BRPUsG3lePLGM8+DNRcOsdCgG2WE11BCkd5DBm0KzJ48iEFBidPtSixtDISFsa6
-	 8gJ/1/oWIb5rS6GfaCAZIhCitHlGruzX3fDie9X54RDL8FDT/kB6IvK1iQIRSQdsm5sbj
-	 iRN91nLQ8ny8QGcOpcXjhCwRPCNoySlgzs8c7a9UjSEEwo71hS/mna7uOcdPLzBO6V0oq
-	 zRXb7TNRa4VxZXuDEj9cd2fkLlO5haohQHQcXfw4dJff+Ms1WzWF+hmsCeE9keEtOYg==
+	bh=RqeOZr9+zKc4yVVcaLo8Q5JKoroJzI2v3ow1iTYeBV8=;
+	b=4wBdy1+4Bbf9NRfRWfPcZONzcaFEDQ11MmIjri+Z6KBQPGxwBVEHHWd3nosNM6Gp2qqz
+	 ckCKN3tMCRWFylS3m8PoBrbCO1UZvQrUqtP0joBclxIl6WvFNjY8kKIxQen7Cd9EmI1xC
+	 76wEgqKRbDESbX6di30GNDcKhqLqwyc+54lfkL2J8xw+Df0KmxalwVup2ng/TPWvjp2TM
+	 a7sh5piHPNU5jthxt0Ra7Fbfr/iUmTXl8vXfdkbg6aoxf+JKV7GoFZSvBAEtx0JBBH8fP
+	 FvaKgK3zdg13qaXm3Dt9q7lT6OclWkkKBVbehltZfB16Qxy3PNvmV0i3g6/Slf7xPKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c+XEFlXz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H58yYq40;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD06D606A334;
-	Fri,  4 Dec 2026 12:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CBD606A32F;
+	Fri,  4 Dec 2026 12:31:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c+XEFlXz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0AE1F00933;
-	Fri,  4 Dec 2026 12:31:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H58yYq40
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83BD51F00933;
+	Fri,  4 Dec 2026 12:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387501;
-	bh=q/W3Th3dQD+7ttO1Wl5+SlsfSKqZJoIUX1aHLHYdPWc=;
+	s=korg; t=1796387503;
+	bh=RqeOZr9+zKc4yVVcaLo8Q5JKoroJzI2v3ow1iTYeBV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c+XEFlXzAuE7ATWQm5TXAFf421MkNafW98ATs2tK1PBhbzs7upOUBIN/hD+baEwan
-	 /1zChRM3Mul6lPcQ04ZQzBY4CzqNzO1ikxkNEx8+O7oiwM1VzHAm85A7keufUn5zv8
-	 kPoaZa3kYhz5+UDZXre3mk59B2sg140d7nvWeiOc=
+	b=H58yYq40BpjzYsuOCny3SB7QV/3pm1OONPWeprSPFYOLbgbgBMKcA/liJCV45XoKO
+	 HILQqy9GZaPqbdGGZo1zFuejW8BocGTF16uABghELWv8iWQhA1kh9dyNvTVdl7Zhai
+	 DibnQcHOUTzQL8V0pyj6jdh+PIT3ZqnRnpTerx6s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Bean Huo <beanhuo@micron.com>,
-	Peter Wang <peter.wang@mediatek.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0234/1059] scsi: ufs: bsg: Complete the job on error
-Date: Fri,  4 Dec 2026 18:56:05 +0900
-Message-ID: <20261204100650.333450604@linuxfoundation.org>
+Subject: [PATCH 6.1 0270/1059] ACPI: glue: Rearrange acpi_bind_one() to avoid breakage
+Date: Fri,  4 Dec 2026 18:56:41 +0900
+Message-ID: <20261204100651.267662330@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,54 +67,135 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-[ Upstream commit cc0ce3fe8fac073ecded4f32c8ee5b89da1397e8 ]
+[ Upstream commit fcfb2b562115632e0a60a0928dca495f98eb335c ]
 
-When ufs_bsg_request() fails, it returns a non-zero status without calling
-bsg_job_done(). bsg_queue_rq() then ends the request with BLK_STS_IOERR
-without running bsg_complete(), leaking the job's device reference and
-mapped scatterlists.
+Rearange the code in acpi_bind_one() to avoid situations in which the
+existing ACPI companion of the given device would be replaced with NULL
+due to a memory allocation error or because somebody tries to bind a
+physical device with an ACPI companion to a different ACPI device
+erroneously.
 
-Always complete the job via bsg_job_done() and return 0, matching other BSG
-transports. Requests failing with a negative errno now return it from SG_IO
-with the 4-byte result in the reply, while positive status codes still
-return 0 from SG_IO with the reply header.
-
-Fixes: b13a3539eb2a ("scsi: ufs-bsg: complete ufs-bsg job only if no error")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bean Huo <beanhuo@micron.com>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Link: https://patch.msgid.link/20261015001855.3450573-2-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Replaced the RPMB-dependent reply_len ternary with sizeof(struct ufs_bsg_reply), used desc_buff instead of buff, and dropped the old unconditional reply_len assignment. ]
+Fixes: 7b1998116bbb ("ACPI / driver core: Store an ACPI device pointer in struct acpi_dev_node")
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+[ rjw: Merged two conditionals to avoid redundant check ]
+Link: https://patch.msgid.link/3465482.44csPzL39Z@rafael.j.wysocki
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+[ sashal: Replaced the kzalloc_obj(*physical_node) call, which this tree lacks, with kzalloc(sizeof(*physical_node), GFP_KERNEL); the rest is unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/core/ufs_bsg.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/acpi/glue.c | 58 +++++++++++++++++++--------------------------
+ 1 file changed, 24 insertions(+), 34 deletions(-)
 
-diff --git a/drivers/ufs/core/ufs_bsg.c b/drivers/ufs/core/ufs_bsg.c
-index 89cb6825dd531..f09ebdfe711e7 100644
---- a/drivers/ufs/core/ufs_bsg.c
-+++ b/drivers/ufs/core/ufs_bsg.c
-@@ -163,12 +163,11 @@ static int ufs_bsg_request(struct bsg_job *job)
+diff --git a/drivers/acpi/glue.c b/drivers/acpi/glue.c
+index e2a40847d24b6..f915a7c0e7cca 100644
+--- a/drivers/acpi/glue.c
++++ b/drivers/acpi/glue.c
+@@ -243,31 +243,25 @@ static void acpi_physnode_link_name(char *buf, unsigned int node_id)
+ int acpi_bind_one(struct device *dev, struct acpi_device *acpi_dev)
+ {
+ 	struct acpi_device_physical_node *physical_node, *pn;
++	struct acpi_device *comp_dev = ACPI_COMPANION(dev);
+ 	char physical_node_name[PHYSICAL_NODE_NAME_SIZE];
+ 	struct list_head *physnode_list;
+ 	unsigned int node_id;
+ 	int retval = -EINVAL;
  
- out:
- 	bsg_reply->result = ret;
--	job->reply_len = sizeof(struct ufs_bsg_reply);
--	/* complete the job here only if no error */
- 	if (ret == 0)
--		bsg_job_done(job, ret, bsg_reply->reply_payload_rcv_len);
-+		job->reply_len = sizeof(struct ufs_bsg_reply);
-+	bsg_job_done(job, ret, bsg_reply->reply_payload_rcv_len);
+-	if (has_acpi_companion(dev)) {
+-		if (acpi_dev) {
+-			dev_warn(dev, "ACPI companion already set\n");
++	if (!acpi_dev) {
++		if (!comp_dev)
+ 			return -EINVAL;
+-		} else {
+-			acpi_dev = ACPI_COMPANION(dev);
+-		}
+-	}
+-	if (!acpi_dev)
+-		return -EINVAL;
  
--	return ret;
-+	return 0;
+-	acpi_dev_get(acpi_dev);
+-	get_device(dev);
+-	physical_node = kzalloc(sizeof(*physical_node), GFP_KERNEL);
+-	if (!physical_node) {
+-		retval = -ENOMEM;
+-		goto err;
++		/* If the companion has been set upfront, pick it up. */
++		acpi_dev = comp_dev;
++	} else if (comp_dev && acpi_dev != comp_dev) {
++		dev_warn(dev, "ACPI companion already set to %s which is not %s\n",
++			 acpi_dev_name(comp_dev), acpi_dev_name(acpi_dev));
++		return -EEXIST;
+ 	}
+ 
+-	mutex_lock(&acpi_dev->physical_node_lock);
++	guard(mutex)(&acpi_dev->physical_node_lock);
+ 
+ 	/*
+ 	 * Keep the list sorted by node_id so that the IDs of removed nodes can
+@@ -278,15 +272,12 @@ int acpi_bind_one(struct device *dev, struct acpi_device *acpi_dev)
+ 	list_for_each_entry(pn, &acpi_dev->physical_node_list, node) {
+ 		/* Sanity check. */
+ 		if (pn->dev == dev) {
+-			mutex_unlock(&acpi_dev->physical_node_lock);
+-
+-			dev_warn(dev, "Already associated with ACPI node\n");
+-			kfree(physical_node);
+-			if (ACPI_COMPANION(dev) != acpi_dev)
+-				goto err;
+-
+-			put_device(dev);
+-			acpi_dev_put(acpi_dev);
++			if (!comp_dev) {
++				/* Really unexpected. */
++				ACPI_COMPANION_SET(dev, acpi_dev);
++				dev_warn(&acpi_dev->dev,
++					 "Physical device list corruption fixed up\n");
++			}
+ 			return 0;
+ 		}
+ 		if (pn->node_id == node_id) {
+@@ -295,12 +286,19 @@ int acpi_bind_one(struct device *dev, struct acpi_device *acpi_dev)
+ 		}
+ 	}
+ 
++	physical_node = kzalloc(sizeof(*physical_node), GFP_KERNEL);
++	if (!physical_node)
++		return -ENOMEM;
++
++	acpi_dev_get(acpi_dev);
++	get_device(dev);
++
+ 	physical_node->node_id = node_id;
+ 	physical_node->dev = dev;
+ 	list_add(&physical_node->node, physnode_list);
+ 	acpi_dev->physical_node_count++;
+ 
+-	if (!has_acpi_companion(dev))
++	if (!comp_dev)
+ 		ACPI_COMPANION_SET(dev, acpi_dev);
+ 
+ 	acpi_physnode_link_name(physical_node_name, node_id);
+@@ -316,18 +314,10 @@ int acpi_bind_one(struct device *dev, struct acpi_device *acpi_dev)
+ 		dev_err(dev, "Failed to create link firmware_node (%d)\n",
+ 			retval);
+ 
+-	mutex_unlock(&acpi_dev->physical_node_lock);
+-
+ 	if (acpi_dev->wakeup.flags.valid)
+ 		device_set_wakeup_capable(dev, true);
+ 
+ 	return 0;
+-
+- err:
+-	ACPI_COMPANION_SET(dev, NULL);
+-	put_device(dev);
+-	acpi_dev_put(acpi_dev);
+-	return retval;
  }
+ EXPORT_SYMBOL_GPL(acpi_bind_one);
  
- /**
 -- 
 2.53.0
 
