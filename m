@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382815;
-	b=OeuXKdFDkMoF60iL5U87m4QLM83e4u9psKEgBz5GG7vhKxj1HH4NZov/fzmLCT6Zmk4I
-	 JxfNLYIhlqQQuz6zA85dgUNIK0WoPBJ1jO6IJx2cGNBfy5kVgo85geuGo6mgf2XVouhlX
-	 F+vjF8px0dW2htORlrC1WB5puxGFaeY05aPr0GhQEzArn7nLAOzzQTiiGBW8GS1HgPnX1
-	 jS4l+hhbTPsOeSR1IsLftJNC/kB0WoXsfb/C7w2MTBI+TOC9oAbFzvgAykdzXopkK9cQS
-	 TYUpgwwX9K0R+dd0FKXoV+6hU8M6CE1xiAjJnT7YnwhyGQj8XpSD2WzaLSHMhqNfHKg==
+	t=1796382817;
+	b=h3myFHSncuspwQqSifhWJJZP0tCvYpZFwCd3wEkdyzTOoahkDBRwrdcqZm2232teKwVq
+	 U+hOIvF4IoxOC0ww0La2ZJMq3TBCdgRmOc8B6yoxQyLKJ++8DzHtWUFvbGYy1ccUO/pNt
+	 /rM1yXs60nQHPE+C9i4coS28ow8SEhxjlXv0v8H2mP4JVkswnW1r7T1zU/NSlxIVnz6Hr
+	 BTiFTXNYoxMI2yyn3kS0W3pZevOSFXJzYBCnXPh/aMLXku8iVJTZTeB4Pg0ScECf/mv1N
+	 v0514jQgmHIFaOGCfVDweUpFa2mR04LFBJK+r0bn6xR/4mOiKRkpGZHL1Mat8seNbWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382817;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j70jOhOA8LsjC1leTInVvE2qjrVARVL25ayJYhu5bx0=;
-	b=1GjCGLJmUGGRIPJl5QH4bTM6n63zyDcaWZOHFlT1cyjtfRhcAOD+RwCfvJuwdg7PdkOA
-	 ZJjhILPoSoxOkxwli89Ig89ojKEelnyQsfAsjbZ7YMT29bxIjQ88pajNBWvbyulqMBHqi
-	 fl6DxcZ1AU7ulR6tYUku3Q1TLoS2k0F9D7pmz1Ymhzc1wzDnmNTZcs1c72gW7iZ+nuhaY
-	 emQXaVIwu+Jbwm6mO2jcq/T2QxEN2ixqkd5cIRjvT6z7KX+i1KBGBnQW5g8G5hXpCcrnz
-	 E5lj9jHcsC0NxTlgtt91DInwdspgzV7NlIs3SAYLmp2c3YrZxnFI1GDJwxDgEWlmxTA==
+	bh=xPjpNrAGnQ6UJbMOuwxx/LAWadEkxY/YM0jDmq3M/MA=;
+	b=UixT31mt33uETg7fxV4+KTLKQW8GzdizuajF58m7PbnrveIOxqRVj6ulSi8OuLfGgkVw
+	 x9J025BSUdZYXMOmtKQJQLCy2p6WpuyyFikMkVw678E0SqFApOB90fPUiZ4vYyK9nH7tu
+	 bIFjmfhWFeO87ngZBUpxeGNqwD3yOH86/33biHmkNi7Ox750QCMMk0W5BPRcEjMZ92O7c
+	 Y90d86sNUUAMmyO220RCt4e9QnQQVlg0YTsXJsjb8v35T5m2xBPhYGsAre4Y7Sl4PiYhr
+	 mBnzk4ij7lmynSkWXs7whUQvSOyJma//6FMN38tiQ48sA/1PqYjec0aPtTIlhT9FwnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FNa05R81;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4aNe0fn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13685606A681;
-	Fri,  4 Dec 2026 11:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BE0606A33F;
+	Fri,  4 Dec 2026 11:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FNa05R81
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C351E1F000C2;
-	Fri,  4 Dec 2026 11:13:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4aNe0fn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A601F0092C;
+	Fri,  4 Dec 2026 11:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382814;
-	bh=j70jOhOA8LsjC1leTInVvE2qjrVARVL25ayJYhu5bx0=;
+	s=korg; t=1796382817;
+	bh=xPjpNrAGnQ6UJbMOuwxx/LAWadEkxY/YM0jDmq3M/MA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FNa05R81LpeGRrmC1yccfxD5zAGHc91/240GC51E4qg0fA9D9QlT2gF0Xk5AKMYVf
-	 ndjZihHWqdW+QtIEHJj4mp5dQ10KhDKW1DAz8lMVLMT6ppa1Py63J6J55krvBoTAyw
-	 mVJBdgVFBgvul5FAmaoET1opTectJTUtuChrTfP4=
+	b=I4aNe0fn10p/+FdQMWsvskEfDL7Qbtw+2DySpKIKlzSJ9m82U7zMX1o8PILQpqBLO
+	 aSto1nfNZxXY8qUuvpMGHtCMl+/2KaEtH4Bxvrb/xB0kdKt7kxh7YLPQMat04Witre
+	 BG/fAQKjPhO8JGcRn6K1lHDwVhIo1pcYQcE2D7A4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 610/703] ipv6: Remove FIB6_EXCEPTION_BUCKET_FLUSHED.
-Date: Fri,  4 Dec 2026 19:08:29 +0900
-Message-ID: <20261204100644.000504311@linuxfoundation.org>
+	Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.18 584/703] tracing/osnoise: Dont start a kthread in timerlat user-space mode
+Date: Fri,  4 Dec 2026 19:08:03 +0900
+Message-ID: <20261204100643.291333032@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,145 +67,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
 
-[ Upstream commit c66d93e68728cfb5f40b40d0f24129d7768faf43 ]
+commit 5f855410554564ca05903979e6dab96e754d8773 upstream.
 
-The FIB6_EXCEPTION_BUCKET_FLUSHED logic has been dead since added.
+In timerlat user-space mode (NO_OSNOISE_WORKLOAD) the workload is a user
+task reading timerlat_fd, so there is no per-CPU kernel thread to run.
+start_kthread() only checks for that in the osnoise branch:
 
-Commit 0346ec2f080b ("ipv6: Prevent rt6_insert_exception() for
-dying fib6_info.") restored the original race protection in
-rt6_insert_exception() by reusing fib6_info.fib6_destroying.
+	if (timerlat_enabled()) {
+		snprintf(comm, 24, "timerlat/%d", cpu);
+		main = timerlat_main;
+	} else {
+		/* if no workload, just return */
+		if (!test_bit(OSN_WORKLOAD, &osnoise_options)) {
+			...
+			return 0;
+		}
+		...
+	}
 
-The flag now prevents two races for per-cpu and exception routes.
+start_per_cpu_kthreads() guards against this mode itself, but
+osnoise_hotplug_workfn() calls start_kthread() directly. Bringing a CPU
+online in user-space mode therefore starts a timerlat/N thread and sets
+its bit in kthread_cpumask while OSN_WORKLOAD is clear.
 
-Let's remove FIB6_EXCEPTION_BUCKET_FLUSHED and set fib6_destroying
-in fib6_purge_rt().
+stop_kthread() uses that bit to decide what the recorded task is:
 
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260926033355.3295550-1-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+	if (cpumask_test_and_clear_cpu(cpu, &kthread_cpumask) &&
+	    !WARN_ON(!test_bit(OSN_WORKLOAD, &osnoise_options))) {
+		kthread_stop(kthread);
+	} else if (!WARN_ON(test_bit(OSN_WORKLOAD, &osnoise_options))) {
+		kill_pid(kthread->thread_pid, SIGKILL, 1);
+		put_task_struct(kthread);
+	}
+
+The bit is set but OSN_WORKLOAD is not, so the first WARN_ON() fires and
+the && short-circuits into the user-task branch. A running kernel thread
+is SIGKILLed and its task_struct is put without ever being stopped, so it
+keeps executing until it is freed underneath itself.
+
+Any write to osnoise/options reaches this: osnoise_options_write() stops
+the per-CPU threads before applying the new value, so stop_kthread()
+still sees OSN_WORKLOAD clear. Re-writing the value that is already set
+triggers it just as well as changing it.
+
+  echo NO_OSNOISE_WORKLOAD > osnoise/options
+  echo timerlat > current_tracer
+  echo 0 > /sys/devices/system/cpu/cpu1/online
+  echo 1 > /sys/devices/system/cpu/cpu1/online
+  echo NO_OSNOISE_WORKLOAD > osnoise/options
+
+The offline/online pair is required, otherwise no kthread is recorded and
+no bit is set. Running this on 7.3-rc7 with KASAN gives a WARNING in
+stop_kthread() followed by a slab-use-after-free in update_se(); leaving
+out the hotplug step produces neither.
+
+Keep the check in start_kthread(), where the related hotplug bug was
+fixed in 0bb0a5c12ecf, instead of adding another copy to the callback.
+
+Cc: stable@vger.kernel.org
+Fixes: e88ed227f639 ("tracing/timerlat: Add user-space interface")
+Link: https://patch.msgid.link/20261014081034.12702-1-chaosheng.qu.linux@gmail.com
+Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/ip6_fib.c | 14 +++++++-------
- net/ipv6/route.c   | 45 ---------------------------------------------
- 2 files changed, 7 insertions(+), 52 deletions(-)
+ kernel/trace/trace_osnoise.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 0ec46c65ee0b5..5914d050252ba 100644
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -1043,12 +1043,6 @@ static int fib6_nh_drop_pcpu_from(struct fib6_nh *nh, void *_arg)
+--- a/kernel/trace/trace_osnoise.c
++++ b/kernel/trace/trace_osnoise.c
+@@ -1993,6 +1993,14 @@ static int start_kthread(unsigned int cp
+ 		return 0;
  
- static void fib6_drop_pcpu_from(struct fib6_info *f6i)
- {
--	/* Make sure rt6_make_pcpu_route() wont add other percpu routes
--	 * while we are cleaning them here.
--	 */
--	f6i->fib6_destroying = 1;
--	mb(); /* paired with the cmpxchg() in rt6_make_pcpu_route() */
--
- 	if (f6i->nh) {
- 		rcu_read_lock();
- 		nexthop_for_each_fib6_nh(f6i->nh, fib6_nh_drop_pcpu_from, f6i);
-@@ -1066,7 +1060,13 @@ static void fib6_purge_rt(struct fib6_info *rt, struct fib6_node *fn,
- {
- 	struct fib6_table *table = rt->fib6_table;
- 
--	/* Flush all cached dst in exception table */
-+	/* Make sure rt6_make_pcpu_route() / rt6_insert_exception()
-+	 * will not add other percpu / exception routes after cleaning
-+	 * them up in __fib6_drop_pcpu_from() / rt6_flush_exceptions().
-+	 */
-+	rt->fib6_destroying = 1;
-+	mb(); /* paired with the cmpxchg() in rt6_make_pcpu_route() */
-+
- 	fib6_drop_pcpu_from(rt);
- 	rt6_flush_exceptions(rt);
- 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 9ea43498a1b3f..013b9a52df7d9 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -1674,13 +1674,6 @@ static unsigned int fib6_mtu(const struct fib6_result *res)
- 	return mtu - lwtunnel_headroom(nh->fib_nh_lws, mtu);
- }
- 
--#define FIB6_EXCEPTION_BUCKET_FLUSHED  0x1UL
--
--/* used when the flushed bit is not relevant, only access to the bucket
-- * (ie., all bucket users except rt6_insert_exception);
-- *
-- * called under rcu lock; sometimes called with rt6_exception_lock held
-- */
- static
- struct rt6_exception_bucket *fib6_nh_get_excptn_bucket(const struct fib6_nh *nh,
- 						       spinlock_t *lock)
-@@ -1693,40 +1686,9 @@ struct rt6_exception_bucket *fib6_nh_get_excptn_bucket(const struct fib6_nh *nh,
- 	else
- 		bucket = rcu_dereference(nh->rt6i_exception_bucket);
- 
--	/* remove bucket flushed bit if set */
--	if (bucket) {
--		unsigned long p = (unsigned long)bucket;
--
--		p &= ~FIB6_EXCEPTION_BUCKET_FLUSHED;
--		bucket = (struct rt6_exception_bucket *)p;
--	}
--
- 	return bucket;
- }
- 
--static bool fib6_nh_excptn_bucket_flushed(struct rt6_exception_bucket *bucket)
--{
--	unsigned long p = (unsigned long)bucket;
--
--	return !!(p & FIB6_EXCEPTION_BUCKET_FLUSHED);
--}
--
--/* called with rt6_exception_lock held */
--static void fib6_nh_excptn_bucket_set_flushed(struct fib6_nh *nh,
--					      spinlock_t *lock)
--{
--	struct rt6_exception_bucket *bucket;
--	unsigned long p;
--
--	bucket = rcu_dereference_protected(nh->rt6i_exception_bucket,
--					   lockdep_is_held(lock));
--
--	p = (unsigned long)bucket;
--	p |= FIB6_EXCEPTION_BUCKET_FLUSHED;
--	bucket = (struct rt6_exception_bucket *)p;
--	rcu_assign_pointer(nh->rt6i_exception_bucket, bucket);
--}
--
- static int rt6_insert_exception(struct rt6_info *nrt,
- 				const struct fib6_result *res)
- {
-@@ -1756,9 +1718,6 @@ static int rt6_insert_exception(struct rt6_info *nrt,
- 			goto out;
- 		}
- 		rcu_assign_pointer(nh->rt6i_exception_bucket, bucket);
--	} else if (fib6_nh_excptn_bucket_flushed(bucket)) {
--		err = -EINVAL;
--		goto out;
- 	}
- 
- #ifdef CONFIG_IPV6_SUBTREES
-@@ -1829,10 +1788,6 @@ static void fib6_nh_flush_exceptions(struct fib6_nh *nh, struct fib6_info *from)
- 	if (!bucket)
- 		goto out;
- 
--	/* Prevent rt6_insert_exception() to recreate the bucket list */
--	if (!from)
--		fib6_nh_excptn_bucket_set_flushed(nh, &rt6_exception_lock);
--
- 	for (i = 0; i < FIB6_EXCEPTION_BUCKET_SIZE; i++) {
- 		hlist_for_each_entry_safe(rt6_ex, tmp, &bucket->chain, hlist) {
- 			if (!from ||
--- 
-2.53.0
-
+ 	if (timerlat_enabled()) {
++		/*
++		 * In timerlat user-space mode the workload is the user task
++		 * reading timerlat_fd, so there is no kernel thread to start.
++		 * One started here would set its kthread_cpumask bit, which
++		 * stop_kthread() reads as "osnoise workload kthread".
++		 */
++		if (!test_bit(OSN_WORKLOAD, &osnoise_options))
++			return 0;
+ 		snprintf(comm, 24, "timerlat/%d", cpu);
+ 		main = timerlat_main;
+ 	} else {
 
 
