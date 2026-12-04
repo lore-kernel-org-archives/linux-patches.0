@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382539;
-	b=KrpbB5m3ermYhf+rk4CbiJ30ShZ5RABRjtC4VnGnmNoKYvi6dWoxyvq5BGfWgbrp6UEV
-	 H2i6IiPbns1r3MoRnJWeAUdyr47T37NV9ucrXQ3rq6vI7WOYPgTICGDvLylGc26FG8VcK
-	 MmldMY5nRutrtjQkXwlK03rQy4hgFXmVEuvfYLSu0iJGJzOjOTcVIylJCTBx91AXuIR/X
-	 h9/6sBBDszHRdueMlPw6345GuHAjKOpF9ifbNYf5nLxuFb4J2550yvnjeV368IchNspKt
-	 8uuOAMHNIW0PwwZSa2xai5ZD7FEr2Ke/BhzWrMyIJs9JcW0Hn/N5kDlooM2M0RmUCHQ==
+	t=1796382542;
+	b=UcQkHkmMNcnTG08ODsY2JyolFDFWns5AOfa6Kaah92YergUWqMncM3c1vrfztSKLHKTB
+	 5KRUdoyJpKuS4GoHL6oX87XkjQeeQZC7l8e7L/oT5GnefyTUzYsf36OImCjhBfvM23R5i
+	 hZRErgzBdX15pESOWwwi5OLon/XUd0Dms8XV7z8UgwWHifHBWRj3oAQ0uP7hhu6Xr5pgP
+	 XdgE3ATCj9AIk4/4y4QWShHiLUHwNirFkEL5XtwUs+CmeZ3pSonFCkeM5rkT4jBF6I00/
+	 PlI+9pQt/FzcSEvapdGtD0Y7odFQ3S9cEO9+8ZfYxbWeaqzwJymgvTJdvd8tDFWrpKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382542;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fo2rAaInZOCgaogfsk5GjBlbbMDNa1i/gVh4z1dITd0=;
-	b=jWg8EBSGoS/FXx/E2Zx+saMzT1GIleQnOi6bFA5a4599/wK3f/e5ps+FBOV1mbUCcOQ8
-	 mMs/fFLnifjmnLi+FFViBcYKqvIuG5KPFDvpP9X7pb6Tf9OO7dZ2C39vE5eRIrkgQSzoM
-	 fmZZORsaMn9nL+g5MSiaZRGHnFOBwczXfE8l9lM+v1r40F1RnVSmuhLuwKPenaBQW6Pyd
-	 5OxGPl8cUVRTjLWDWouhFV1lr7MoAVHT9OpZFaz3h2e+LSv5J20x2/3IgdYnWhdTXkehP
-	 E3RZSomewQ4dXGJnkIN1WOflrmMuMd5p0moBIs2naNiISQELwAC4r/GblrNv4VATCZA==
+	bh=5RlyuAduMGm2nPVq3XwdpCjt5PCg2KKfF3B1XUqbkAU=;
+	b=A/SYvOnn3maaTabc9D4F+aWyj8PhHx1PTWjee2NDbS5zDfT59A/cFY03jdi5b9WS0/zu
+	 niTdTKl1OuMZ8ETY5mSuQJ1eL9P32WizcE/rBJdr87qH4r06VSAco6v99SdE1cuLyueog
+	 RaHk8R6q/lGXI6/+HlRTaV8ynsLSLuOMYW9my/sh5kwk3sfdJQWMgSEtaOXIm1ENt5xZr
+	 V0R+ag7g2yOJO1gR6mCdcYbDPOEsSsB+MOrq4sBEHYQAnSDbktiBwpH8RcgilPjtqpE9g
+	 R/znRP2Rhtd8KmmIUY6hS/mv1pQF9FFOmQSr83n6Z+6Pid1I4EU7aZjgcE/TkgYIqrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v0UPPciU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EeVMO8Ly;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E2E606A32F;
-	Fri,  4 Dec 2026 11:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057FE606A322;
+	Fri,  4 Dec 2026 11:09:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v0UPPciU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11B401F00931;
-	Fri,  4 Dec 2026 11:08:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EeVMO8Ly
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D0F1F000C2;
+	Fri,  4 Dec 2026 11:09:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382539;
-	bh=fo2rAaInZOCgaogfsk5GjBlbbMDNa1i/gVh4z1dITd0=;
+	s=korg; t=1796382541;
+	bh=5RlyuAduMGm2nPVq3XwdpCjt5PCg2KKfF3B1XUqbkAU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v0UPPciUCpdscJ9c4NwhWONTbGABSBeVj38k7gu46eoJYIr1jYNCRBoR9EuCD8K0G
-	 F5o5Sfl4QZ+oSHTfVH/ESPnEJOApEufeAXOK1SaF/3Mx4A0rnodBalEikR0hYX0yNp
-	 M2x33MyxTDjV29pKJjm3gU5NyNuH/bQsPtTRVjnc=
+	b=EeVMO8LyNz3NYGu9kWu1cUi6JAzsQXtbHit9a6SStDyhZ+OqCCVbeyCe7FjfukY8W
+	 qklRolQdRQfEyRq+X0VbEMfsJZmKRKrvKGu/rcTILxFiU2s1m1vPTaq/Wjn12dTYV9
+	 N7gFNXDIyteh0jOSjp2eQBD354n53KRLxak4ulYY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ziheng Wei <zihengw03@163.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 455/703] hwmon: (w83792d) Fix incorrect struct cast in show_temp1() and store_temp1()
-Date: Fri,  4 Dec 2026 19:05:54 +0900
-Message-ID: <20261204100639.891298626@linuxfoundation.org>
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 6.18 456/703] Input: cyapa - fix runtime PM leak in cyapa_update_rt_suspend_scanrate()
+Date: Fri,  4 Dec 2026 19:05:55 +0900
+Message-ID: <20261204100639.917406750@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,65 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ziheng Wei <zihengw03@163.com>
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-commit d4f7d626cc1a966dca930a5ba07e8c4739adceb0 upstream.
+commit f5f8cc539f8b2bd5324c03dfce8cca57284653e6 upstream.
 
-On big-endian architectures, accessing the temp1_max and temp1_max_hyst
-sysfs attributes in the w83792d hardware monitoring driver uses a huge
-out-of-bounds index, because show_temp1() and store_temp1() downcast the
-attribute to the wrong struct.
+pm_runtime_get_sync() unconditionally increments the runtime PM usage
+counter. If mutex_lock_interruptible() is interrupted, the function
+returns without dropping that reference, so the usage count stays
+elevated for as long as the driver is bound and the device can no longer
+be autosuspended. Drop the reference on the error path.
 
-The driver defines the temp1_* attributes with SENSOR_DEVICE_ATTR_2(),
-which initializes them as struct sensor_device_attribute_2 (where the
-index is an 8-bit u8). The temp1_input attribute has index 0, temp1_max
-has index 1 and temp1_max_hyst has index 2. However, show_temp1() and
-store_temp1() downcast the attribute to struct sensor_device_attribute
-(where the index is a 32-bit int) and use it to index data->temp1[].
+Use pm_runtime_put_autosuspend() rather than the synchronous variant
+there: nothing has been done to the device on this path, so there is
+nothing to wait for, and with the 2 s autosuspend delay the driver
+configures the put only arms the autosuspend timer instead of suspending
+the device.
 
-Because both structs start with struct device_attribute, container_of()
-resolves to the same base address, but the field widths differ. On
-big-endian architectures, reading the 32-bit int from the memory layout
-of the two u8 fields yields index << 24: 0x01000000 for temp1_max and
-0x02000000 for temp1_max_hyst, instead of 1 and 2. data->temp1[] has
-only 3 elements, so the access runs off the end of the array by up to
-32 MiB.
-
-Fix the type casts in show_temp1() and store_temp1().
-
-Confirmed on a big-endian s390x QEMU guest with the driver bound to an
-emulated chip: temp1_max and temp1_max_hyst read 0 instead of the
-register values. Not tested on real hardware.
-
-Fixes: 1f8dae31fe8d ("[PATCH] hwmon: w83792d use arrays of attributes")
+Fixes: 672865080a8f ("Input: cyapa - add runtime power management support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
-Link: https://patch.msgid.link/20261115080203.910033-4-zihengw03@163.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Link: https://patch.msgid.link/1794120347.2701234.vulab@iscas.ac.cn
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/w83792d.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/input/mouse/cyapa.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/hwmon/w83792d.c
-+++ b/drivers/hwmon/w83792d.c
-@@ -487,7 +487,7 @@ store_fan_div(struct device *dev, struct
- static ssize_t show_temp1(struct device *dev, struct device_attribute *attr,
- 				char *buf)
- {
--	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
-+	struct sensor_device_attribute_2 *sensor_attr = to_sensor_dev_attr_2(attr);
- 	int nr = sensor_attr->index;
- 	struct w83792d_data *data = w83792d_update_device(dev);
- 	return sprintf(buf, "%d\n", TEMP1_FROM_REG(data->temp1[nr]));
-@@ -496,7 +496,7 @@ static ssize_t show_temp1(struct device
- static ssize_t store_temp1(struct device *dev, struct device_attribute *attr,
- 				const char *buf, size_t count)
- {
--	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
-+	struct sensor_device_attribute_2 *sensor_attr = to_sensor_dev_attr_2(attr);
- 	int nr = sensor_attr->index;
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct w83792d_data *data = i2c_get_clientdata(client);
+--- a/drivers/input/mouse/cyapa.c
++++ b/drivers/input/mouse/cyapa.c
+@@ -904,8 +904,10 @@ static ssize_t cyapa_update_rt_suspend_s
+ 	pm_runtime_get_sync(dev);
+ 
+ 	error = mutex_lock_interruptible(&cyapa->state_sync_lock);
+-	if (error)
++	if (error) {
++		pm_runtime_put_autosuspend(dev);
+ 		return error;
++	}
+ 
+ 	cyapa->runtime_suspend_sleep_time = min_t(u16, time, 1000);
+ 	cyapa->runtime_suspend_power_mode =
 
 
