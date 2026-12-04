@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382713;
-	b=dQ3rdbxugn3WWXPF24f51FWv+pCtXTc/allq/tGfNBRN+YZ2oepqoB6JX3uUVm9wAIxF
-	 irD1GianBtuV5bAZDvF/gr5K9Kx+LGMKhs7YYRtOj33XyYw3bqXSv+xvJWOYyHhtw58+h
-	 oRD9d3XvLn4d+feE3z7Sz6Nev5nJFyp+GDgZAZUbQL77nJJlCqN+QZR/CDSZY/eC2dZGG
-	 pAnR0uRFZKQaUn0Gjk8SPHdPrfYIDfmPNU7W/4Xxy+pzXXxr60CJhnP239NJ/TNasW8yS
-	 zgGuWStq6vsI1nG9Leik83GgX6OXl3Gj56U7JpMBzRlcRdXQF7g+MkRaJ3U1BC6Xg8w==
+	t=1796382715;
+	b=PY5SGt8PQoqBMz698ODmFXJ1eb2Mi4UKIQUnpjS9c512sijFHrTla2YPnpsH6ASzosoY
+	 Xi29dIUEoji/LHMkjfi+OrY15Nt+glq/mrqY/EyoUsbUiXM9U/gei82AbBm8eIaGJGiiM
+	 vNWq6RZsHU5C+HtfkRSAuL7bab30DO922LOfMcImob7Gw+hwdzB4fF6Bf4n0r1fSPG1/i
+	 uNFZ2jgsKhHUuKPJkHBpez5ck3bHX4LK9VaF9ygKPggPA7epAA1Fg5GYCXOS+HTRgvml7
+	 mrq0DRSf6tbM51GVtlCBcHrBLqqxhexKYJzjrv9Sfx3D1Fx9pMYfl5KbjBTRsDf/NOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382715;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G0NWmFxcZjfHwJFOzKMZJsX0cR8S8yJe1VxfqeKQWak=;
-	b=WGbZV2H+y5ZFgAJ2ZZLgXLhg1PaeBaTpphpDR7Pjh1ASTcPdOW4sJXUGuN+LFEBT8Ixz
-	 AdsWVm2BztlbjT5DOKaTenk9NnvTNAzkbYRE6e4+ScacICYGx36jix71hQmmMww9KJppr
-	 i+0oFmhaMoG0LxJxJ7OkMk4t4csjJ+1c4jVXwC3DTgaMjnyrA3EDqVxdX0LDIswhL3zTE
-	 SEpRYV93Ucl663TQHbVoHzeNl1a+VGwZKIoMmVLpYdKWcJOc7y8DMOKTtSPx/9EV+8aln
-	 6H+piHUTKOc90Qn6LpUVQiEu39VEbfUsx8A+PfTSVwQU80Q6UfyMitdOkzcRLjKrHhw==
+	bh=xu+brRAlOQ/E0piJIH2TAFdjB6TK5wS7GPV4/4gkG9E=;
+	b=WMy2XnMx6jMGaw5IyvHIvEfsbkRs6j0i+PHQFL+8WtYy1XGsCs5PEJ9lQbs5718sXO0J
+	 HibQ3Yof+ghd4WFN3b84JAp5eXSe0Z+kxHBg5FY9Bn5bfQCGst4p1C6V5dgvxou194ciY
+	 PnMGPs33p5/CIwcZswkv7Zdy8OtyJO653UZ8Wb7IqeHwvRaTJxowcgnT/VOSx/zuPvfbP
+	 VzGWwyeWPIoC8mRdmGNFSz5fwc8r0YuZLMJSsgJ+xovPmh/wCemVOAtHcp0ej7WdzCnbc
+	 4QIUpTsuM1iL5NdOctKUMTgVBmOzR8rnGCQIcBfnUdJnYXj8Z6dXS7I9WX50QFfDc1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zzFLNmxL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zP2UUunb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081FA606A322;
-	Fri,  4 Dec 2026 11:11:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41922606A322;
+	Fri,  4 Dec 2026 11:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zzFLNmxL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 706131F000C2;
-	Fri,  4 Dec 2026 11:11:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zP2UUunb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B13701F000C2;
+	Fri,  4 Dec 2026 11:11:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382712;
-	bh=G0NWmFxcZjfHwJFOzKMZJsX0cR8S8yJe1VxfqeKQWak=;
+	s=korg; t=1796382715;
+	bh=xu+brRAlOQ/E0piJIH2TAFdjB6TK5wS7GPV4/4gkG9E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zzFLNmxLYP9/zEy3xQ7bolatjyBnV40Adbd82bYAO9EtIdqVdTTyGsUTC0LU3IdWz
-	 WlNQE8LulSakXgbIqJXHyZymVotJKz7lm/IVAzM2nYRBiFwWaC+luHdS6qdtsg5Rv+
-	 pd2L5CSI5xb+qAlnIcT4UG0oZ/+783AyUouXiZ8Q=
+	b=zP2UUunbW1Vxi2PABhmz2+kNopaW3cWxpbteAxr9Ub124PDGt2EuJlkPtCX6PXL0G
+	 HTzMFbknX31AnI4who2JZxqSr5HYw8kL6FrroHnC1r9yHaMRvStYLaYNWwi0Ou4rzo
+	 F8bgEQvmbLmRZaBg6BqmDQiW6JRPpKABfYD4YuOg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 571/703] nvmet: use overflow-safe range checks in the file backend
-Date: Fri,  4 Dec 2026 19:07:50 +0900
-Message-ID: <20261204100642.954445584@linuxfoundation.org>
+Subject: [PATCH 6.18 572/703] nvmet: zero the entire Get Log Page transfer buffer
+Date: Fri,  4 Dec 2026 19:07:51 +0900
+Message-ID: <20261204100642.981388371@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,111 +69,167 @@ Content-Transfer-Encoding: 8bit
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit bcd5316e708d418f03707c183571549ad878cfff upstream.
+commit ad606ae5635b68e324005aaa06421be752619dab upstream.
 
-The file backend shifts a host-supplied SLBA to form a byte offset
-before checking it against the namespace size. The shift can discard
-high bits: with a 4 KiB block size, SLBA 2^52 + 1 becomes offset 4096.
-The range check then accepts a command aimed outside the namespace and
-the backend accesses data at the wrapped offset.
+Several fixed-size Get Log Page handlers copy only the log structure
+and leave the rest of the host buffer untouched.  The transport buffers
+are not zeroed, so a host requesting more bytes than the structure
+receives stale kernel memory.
 
-Reject overflowing LBA-to-byte conversions and check the transfer
-length against the remaining namespace size without adding it to the
-offset. Apply the checks to reads, writes, discard and write zeroes.
+Zero the entire transfer length before filling the buffer in the
+Supported Log Pages, Commands Supported and Effects, Supported
+Features, Endurance Group, Rotational Media Information and Reservation
+handlers.  For the Error log, also clamp the ring walk to the requested
+length and propagate copy failures instead of completing with success.
 
-Fixes: 9c891c139894 ("nvmet: check fileio lba range access boundaries")
+The Rotational Media Information handler now accepts a buffer larger
+than its fixed structure.
+
+Fixes: 11ad507784ed ("nvmet: add error log page cmd handler")
+Fixes: 83acb24e6de7 ("nvmet: implement supported log pages")
+Fixes: 0866bf0c3778 ("nvmet: add commands supported and effects log page")
+Fixes: e973c91727d4 ("nvmet: implement supported features log")
+Fixes: 266b652c65b4 ("nvmet: implement endurance groups")
+Fixes: 5fd075cdaf36 ("nvmet: implement rotational media information log")
+Fixes: 5a47c2080a73 ("nvmet: support reservation feature")
 Cc: stable@vger.kernel.org
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/io-cmd-file.c |   40 +++++++++++++++++++++++++++-----------
- 1 file changed, 29 insertions(+), 11 deletions(-)
+ drivers/nvme/target/admin-cmd.c |   51 +++++++++++++++++++++++++++++++---------
+ drivers/nvme/target/pr.c        |    6 ++++
+ 2 files changed, 46 insertions(+), 11 deletions(-)
 
---- a/drivers/nvme/target/io-cmd-file.c
-+++ b/drivers/nvme/target/io-cmd-file.c
-@@ -117,6 +117,19 @@ static void nvmet_file_io_done(struct ki
- 	nvmet_req_complete(req, status);
+--- a/drivers/nvme/target/admin-cmd.c
++++ b/drivers/nvme/target/admin-cmd.c
+@@ -176,16 +176,35 @@ static void nvmet_execute_get_log_page_e
+ {
+ 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
+ 	unsigned long flags;
+-	off_t offset = 0;
++	u32 offset = 0;
++	u32 len;
+ 	u64 slot;
+ 	u64 i;
++	u16 status = 0;
++
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (status) {
++		nvmet_req_complete(req, status);
++		return;
++	}
++
++	len = min_t(u32, req->transfer_len,
++		    NVMET_ERROR_LOG_SLOTS * sizeof(struct nvme_error_slot));
+ 
+ 	spin_lock_irqsave(&ctrl->error_lock, flags);
++
++	/*
++	 * The NVMe base specification requires the most recent error to be
++	 * the first log entry, so walk the ring backwards from the slot of
++	 * the last error and stop at the end of the requested buffer.
++	 */
+ 	slot = ctrl->err_counter % NVMET_ERROR_LOG_SLOTS;
+ 
+-	for (i = 0; i < NVMET_ERROR_LOG_SLOTS; i++) {
+-		if (nvmet_copy_to_sgl(req, offset, &ctrl->slots[slot],
+-				sizeof(struct nvme_error_slot)))
++	for (i = 0; i < NVMET_ERROR_LOG_SLOTS &&
++	     offset + sizeof(struct nvme_error_slot) <= len; i++) {
++		status = nvmet_copy_to_sgl(req, offset, &ctrl->slots[slot],
++					   sizeof(struct nvme_error_slot));
++		if (status)
+ 			break;
+ 
+ 		if (slot == 0)
+@@ -195,7 +214,7 @@ static void nvmet_execute_get_log_page_e
+ 		offset += sizeof(struct nvme_error_slot);
+ 	}
+ 	spin_unlock_irqrestore(&ctrl->error_lock, flags);
+-	nvmet_req_complete(req, 0);
++	nvmet_req_complete(req, status);
  }
  
-+static bool nvmet_file_check_lba_range(struct nvmet_req *req, u64 slba,
-+				       u64 len, loff_t *pos)
-+{
-+	u64 pos64;
-+
-+	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
-+	    pos64 > req->ns->size || len > req->ns->size - pos64)
-+		return false;
-+
-+	*pos = pos64;
-+	return true;
-+}
-+
- static bool nvmet_file_execute_io(struct nvmet_req *req, int ki_flags)
- {
- 	ssize_t nr_bvec = req->sg_cnt;
-@@ -131,8 +144,9 @@ static bool nvmet_file_execute_io(struct
- 	if (req->f.mpool_alloc && nr_bvec > NVMET_MAX_MPOOL_BVEC)
- 		is_sync = true;
+ static void nvmet_execute_get_supported_log_pages(struct nvmet_req *req)
+@@ -221,7 +240,9 @@ static void nvmet_execute_get_supported_
+ 	logs->lids[NVME_LOG_RMI] = cpu_to_le32(NVME_LIDS_LSUPP);
+ 	logs->lids[NVME_LOG_RESERVATION] = cpu_to_le32(NVME_LIDS_LSUPP);
  
--	pos = le64_to_cpu(req->cmd->rw.slba) << req->ns->blksize_shift;
--	if (unlikely(pos + req->transfer_len > req->ns->size)) {
-+	if (unlikely(!nvmet_file_check_lba_range(req,
-+						 le64_to_cpu(req->cmd->rw.slba),
-+						 req->transfer_len, &pos))) {
- 		ret = -ENOSPC;
- 		goto complete;
+-	status = nvmet_copy_to_sgl(req, 0, logs, sizeof(*logs));
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (!status)
++		status = nvmet_copy_to_sgl(req, 0, logs, sizeof(*logs));
+ 	kfree(logs);
+ out:
+ 	nvmet_req_complete(req, status);
+@@ -303,7 +324,7 @@ static void nvmet_execute_get_log_page_r
+ 		goto out;
  	}
-@@ -283,19 +297,22 @@ static void nvmet_file_execute_discard(s
- 	int i;
  
- 	for (i = 0; i <= le32_to_cpu(req->cmd->dsm.nr); i++) {
-+		u64 len64;
-+
- 		status = nvmet_copy_from_sgl(req, i * sizeof(range), &range,
- 					sizeof(range));
- 		if (status)
- 			break;
- 
--		offset = le64_to_cpu(range.slba) << req->ns->blksize_shift;
--		len = le32_to_cpu(range.nlb);
--		len <<= req->ns->blksize_shift;
--		if (offset + len > req->ns->size) {
-+		if (check_shl_overflow((u64)le32_to_cpu(range.nlb),
-+				       req->ns->blksize_shift, &len64) ||
-+		    !nvmet_file_check_lba_range(req, le64_to_cpu(range.slba),
-+					len64, &offset)) {
- 			req->error_slba = le64_to_cpu(range.slba);
- 			status = errno_to_nvme_status(req, -ENOSPC);
- 			break;
- 		}
-+		len = len64;
- 
- 		ret = vfs_fallocate(req->ns->file, mode, offset, len);
- 		if (ret && ret != -EOPNOTSUPP) {
-@@ -340,16 +357,17 @@ static void nvmet_file_write_zeroes_work
- 	int mode = FALLOC_FL_ZERO_RANGE | FALLOC_FL_KEEP_SIZE;
- 	loff_t offset;
- 	loff_t len;
-+	u64 len64;
- 	int ret;
- 
--	offset = le64_to_cpu(write_zeroes->slba) << req->ns->blksize_shift;
--	len = (((sector_t)le16_to_cpu(write_zeroes->length) + 1) <<
--			req->ns->blksize_shift);
--
--	if (unlikely(offset + len > req->ns->size)) {
-+	if (check_shl_overflow((u64)le16_to_cpu(write_zeroes->length) + 1,
-+			       req->ns->blksize_shift, &len64) ||
-+	    !nvmet_file_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
-+				len64, &offset)) {
- 		nvmet_req_complete(req, errno_to_nvme_status(req, -ENOSPC));
- 		return;
+-	if (req->transfer_len != sizeof(*log)) {
++	if (req->transfer_len < sizeof(*log)) {
+ 		status = NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR;
+ 		goto out;
  	}
-+	len = len64;
+@@ -321,7 +342,9 @@ static void nvmet_execute_get_log_page_r
+ 	else
+ 		log->numa = cpu_to_le16(1);
  
- 	ret = vfs_fallocate(req->ns->file, mode, offset, len);
- 	nvmet_req_complete(req, ret < 0 ? errno_to_nvme_status(req, ret) : 0);
+-	status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (!status)
++		status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
+ 	kfree(log);
+ out:
+ 	nvmet_req_complete(req, status);
+@@ -436,7 +459,9 @@ static void nvmet_execute_get_log_cmd_ef
+ 		goto free;
+ 	}
+ 
+-	status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (!status)
++		status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
+ free:
+ 	kfree(log);
+ out:
+@@ -527,7 +552,9 @@ static void nvmet_execute_get_log_page_e
+ 	put_unaligned_le64(host_writes, &log->hwc[0]);
+ 	put_unaligned_le64(data_units_written, &log->duw[0]);
+ copy:
+-	status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (!status)
++		status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
+ 	kfree(log);
+ out:
+ 	nvmet_req_complete(req, status);
+@@ -611,7 +638,9 @@ static void nvmet_execute_get_log_page_f
+ 	features->fis[NVME_FEAT_RESV_MASK] =
+ 		cpu_to_le32(NVME_FIS_FSUPP | NVME_FIS_NSCPE);
+ 
+-	status = nvmet_copy_to_sgl(req, 0, features, sizeof(*features));
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (!status)
++		status = nvmet_copy_to_sgl(req, 0, features, sizeof(*features));
+ 	kfree(features);
+ out:
+ 	nvmet_req_complete(req, status);
+--- a/drivers/nvme/target/pr.c
++++ b/drivers/nvme/target/pr.c
+@@ -99,6 +99,12 @@ void nvmet_execute_get_log_page_resv(str
+ 	u64 cur_count;
+ 	u64 next_count;
+ 
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (status) {
++		nvmet_req_complete(req, status);
++		return;
++	}
++
+ 	mutex_lock(&log_mgr->lock);
+ 	if (!kfifo_get(&log_mgr->log_queue, &log))
+ 		goto out;
 
 
