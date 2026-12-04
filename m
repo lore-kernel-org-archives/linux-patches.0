@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388932;
-	b=SOivaRZnCDPGHc62JTxX3cI4mRCMXYF5tbi/Dg+jTuUNKT2YNnMS3t0Z0crKU50ALD4d
-	 HqT852QY55wZy+oU3ESjxKHeMX8v6cE8GKrJmxJkQH0OP2JOaYYLlIRxc2Ww9OUCLKy5y
-	 PaYhXuZsIq3DXQd6DXxh6J/oJUSSXbOiLOx6ZK44jH5VL+9lK5TbzIULEbZ+bNQVlhQ9c
-	 OcCXrXb2d9gbNDoXddIOy46D6mqvzr22JXzrRRYxXI2O6ipqCO/99+LhmOAGAlnE6Pbin
-	 OAMstLl0LDvQ4tcrLW64DlTJxFifPZ8Rm2QoyiXSK1Oa1fce5khaJ+ouHh10e6Nxi8g==
+	t=1796388935;
+	b=ApgXpBhKConO1prwhfeNgQ3qwi6GpqtIWyqKZ1bpsMF0YcEokuK8U7gBpedQnL640eAj
+	 kR44s2/nerl5ItwktDW4mtv5ImqgZxfVLm0+nG2+o1mMtHg8ydDzUwueo8e1p8i8D9i/S
+	 mK/T8CEnFE/ywe30mw57/96Lm9rLsAv/p8C2Hgcd+5gcgznmT5KGwMVk2jAsc+5CKB0xc
+	 oG4sk3rFABhZULHuNBGZ7S+vrcRaph5PeD8rsUYvhv3qzpPoL7Vlzb/zSa5k/8dHbem2U
+	 cJmKiUbjzpVOsuIm5odl9+C/cz/VjD7s/kBkAkYPY25p5H0sQLRMYCBibeVuArolPnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388935;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lw65lwBHukWdBJnoYJ2TbHdYe0JuZronOTD6WBs2/bI=;
-	b=yR7Px7tnZi2nxucG7R4jJEleWrEcpTiuVQivAs+evvuNrEnHPtpR0SV9lQZ3I3nZpSUQ
-	 QiERYq6PJ1DWgJp8PsWmZ8UQL004IUx2Om3CiZ9DaMvR+4i/75jKeq25m0soZF0quL9uC
-	 j3csQS8UwjdrAU9aV7oEj+WHqigJeCDd96CKOViHMe2cdTaAOOwnEMHhMCq1C/1csmTmu
-	 MZs+KfMl012rZqo8sUBhEBwgs2IS8S55YzT9KDgu1qCmkknRkG60NnD0NjUq9gdFH30cg
-	 WIRspbGDj88y6fNXdXRjjk1UVhFk2Y13ng00seb6u6V2ePPly3YNWPA/lvPR26fS5YQ==
+	bh=BCd+LcCLy5KYelffxB8UYzl87weSBRLJ/BXxiIQMxfw=;
+	b=vOj8ta5YkxvQVa3B8eaXsIgpOjVKIJokfTWQsDprEWT80DCtuhwk83+54qx5vnjqyiw/
+	 W8IoSVRzNSdnRxdF58ADipp8uHms6QhY05nWaULe+9W0sjQ9cCEtlYCzN2uty7svtQFd4
+	 nwOFX87Rqn3u4dpxJSj99ycmyCMcAgSRjdrRVHCaY38/HhbnBiNJ1AlYfTjkcG/CwveqI
+	 fyXmacpF0UDeTvwsPLiD+A5y6aSvp1FqY6xHtMzP0D6vt8NYb2A0kPMuZfPzknKSWEIUo
+	 4IWpTun81HYbDXzsoID+RzUiF5iNt98MxoFukGx4O0CnqIJ/MqL2IHIuRsdhOSSDvmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NVtNc+ye;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N7UF9s96;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79100606A32D;
-	Fri,  4 Dec 2026 12:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4066B606A32C;
+	Fri,  4 Dec 2026 12:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NVtNc+ye
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E7A1F000C2;
-	Fri,  4 Dec 2026 12:55:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N7UF9s96
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40ADE1F000C2;
+	Fri,  4 Dec 2026 12:55:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388932;
-	bh=lw65lwBHukWdBJnoYJ2TbHdYe0JuZronOTD6WBs2/bI=;
+	s=korg; t=1796388934;
+	bh=BCd+LcCLy5KYelffxB8UYzl87weSBRLJ/BXxiIQMxfw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NVtNc+ye+txTCzWfvuP4tOvQxEf9S1LD8P64cFjNSlCbqgHwMVORD4yKHNv0xaqwh
-	 B8dj4+KesCcg8nvPFOv0jf4uWGQn2FZutrNLCYeJ28pY0G/Na4LzCUiXPJZfmazroY
-	 7W2kitBPKujmIupHN583xTuwIbXIhO8XJyEmHysA=
+	b=N7UF9s96Mw6pPNLr3DR0SojFVJmFgusklRXlFnYZPR94ayCy6/ThrDTlMfd3mQIi5
+	 hGF5YtoEObB7Ijrpkfd7SDLqO/VALeSW+G+G4R2Y52Tbai1Fd5VJ2FpOir2DVHg7SA
+	 NpZ+05pM5SQ3mzrmhWHHtFEJhsjtP3TImNNlQUDk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Hongyu Jin <hongyu.jin@unisoc.com>,
+	"weijiang.zhou" <weijiang.zhou@unisoc.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0763/1059] w1: w1_therm: lock the list of slaves for the bulk read
-Date: Fri,  4 Dec 2026 19:04:54 +0900
-Message-ID: <20261204100703.775772729@linuxfoundation.org>
+Subject: [PATCH 6.1 0754/1059] dm-verity: dont restart or panic on errors during system shutdown
+Date: Fri,  4 Dec 2026 19:04:45 +0900
+Message-ID: <20261204100703.536753153@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,111 +69,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Weijiang Zhou <weijiang.zhou@unisoc.com>
 
-[ Upstream commit 1e46334d38e0217f5d255dc6fd63243593052f8e ]
+[ Upstream commit 47930d1236d2988cdc580c10d3af21b6b02d7ece ]
 
-The callbacks of the file therm_bulk_read walk the list of the slaves of
-the master, trigger_bulk_read() three times and therm_bulk_read_show()
-once, without the list_mutex which protects it.  In the meantime the
-thread of the master may find out that a sensor has gone:
+Commit 252bd1256396 ("dm verity: skip verity work if I/O error when system
+is shutting down") stopped I/O errors during shutdown from triggering a
+restart, since devices may legitimately be gone by then. Errors that reach
+verity_handle_err(), e.g. through a failed hash block read followed by a
+failed FEC attempt, are not covered and still call kernel_restart() or
+panic().
 
-  write to therm_bulk_read              w1_process()
-  trigger_bulk_read()                     w1_slave_detach()
-    list_for_each_entry(sl, ...)            w1_unref_slave()
-      bulk_read_slave(sl)                     list_del()
-                                              w1_therm_remove_slave()
-                                                kfree(sl->family_data)
-                                              kfree(sl)
-      SLAVE_CONVERT_TRIGGERED(sl) = 1
+During a reboot that is both wrong (nothing is corrupt) and harmful: it
+races with the reboot already in progress and replaces its reason with
+"dm-verity device corrupted", which bootloaders such as Android's treat as
+a verity failure and switch the device to EIO mode.
 
-The walk reads, and writes to, memory which has been freed, and follows
-the poisoned list pointers.
+Apply the same shutdown check in verity_handle_err(). Corruption is still
+logged, recorded in hash_failed and reported via uevent, and the I/O still
+fails.
 
-Take list_mutex around each of the four walks.  No pointer to a slave is
-kept from one walk to the next.
-
-This could not be done as long as w1_unref_slave() held the mutex while
-it waited, in w1_therm_remove_slave(), for these very callbacks and for
-the readers of the sensor, who need the bus_mutex which
-trigger_bulk_read() holds around its second walk.  Now nothing is waited
-for with list_mutex held, and none of the other mutexes of the subsystem
-is taken under it, so it can be nested inside bus_mutex.
-
-Fixes: 57c76221d5af ("w1_therm: adding bulk read support to trigger multiple conversion on bus")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-8-d2e6bfafb6a4@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Hongyu Jin <hongyu.jin@unisoc.com>
+Signed-off-by: weijiang.zhou <weijiang.zhou@unisoc.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+Fixes: 252bd1256396 ("dm verity: skip verity work if I/O error when system is shutting down")
+Cc: stable@vger.kernel.org
+[ sashal: adjusted the final hunk's context, since the surrounding code in this tree differs (verity_verify_io returns 0 where mainline returns r, and the removed helper is followed by a different function). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/w1/slaves/w1_therm.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/md/dm-verity-target.c | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
-index 739d73349d58d..b53cd284f7911 100644
---- a/drivers/w1/slaves/w1_therm.c
-+++ b/drivers/w1/slaves/w1_therm.c
-@@ -1519,6 +1519,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 	 * and compute duration of conversion for these devices
- 	 * so we can apply a strong pullup if required
- 	 */
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl)) {
- 			int t_cur = conversion_time(sl);
-@@ -1530,6 +1531,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 					w1_strong_pullup));
- 		}
- 	}
-+	mutex_unlock(&dev_master->list_mutex);
- 
- 	/*
- 	 * t_conv is the max conversion time required on the bus
-@@ -1556,11 +1558,13 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 			w1_write_8(dev_master, W1_CONVERT_TEMP);
- 
- 			/* set a flag to instruct that converT pending */
-+			mutex_lock(&dev_master->list_mutex);
- 			list_for_each_entry(sl,
- 				&dev_master->slist, w1_slave_entry) {
- 				if (bulk_read_slave(sl))
- 					SLAVE_CONVERT_TRIGGERED(sl) = -1;
- 			}
-+			mutex_unlock(&dev_master->list_mutex);
- 
- 			if (strong_pullup) { /* some device need pullup */
- 				sleep_rem = msleep_interruptible(t_conv);
-@@ -1586,10 +1590,12 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 	mutex_unlock(&dev_master->bus_mutex);
- set_flag:
- 	/* set a flag to register convsersion is done */
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl))
- 			SLAVE_CONVERT_TRIGGERED(sl) = 1;
- 	}
-+	mutex_unlock(&dev_master->list_mutex);
- error:
- 	return ret;
- }
-@@ -1954,6 +1960,7 @@ static ssize_t therm_bulk_read_show(struct device *device,
- 	struct w1_slave *sl = NULL;
- 	int ret = 0;
- 
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl)) {
- 			if (SLAVE_CONVERT_TRIGGERED(sl) == -1) {
-@@ -1966,6 +1973,7 @@ static ssize_t therm_bulk_read_show(struct device *device,
- 		}
- 	}
- show_result:
-+	mutex_unlock(&dev_master->list_mutex);
- 	return sprintf(buf, "%d\n", ret);
+diff --git a/drivers/md/dm-verity-target.c b/drivers/md/dm-verity-target.c
+index 3e582c1b544fe..ce72eed21d6c5 100644
+--- a/drivers/md/dm-verity-target.c
++++ b/drivers/md/dm-verity-target.c
+@@ -215,6 +215,15 @@ static void verity_hash_at_level(struct dm_verity *v, sector_t block, int level,
+ 		*offset = idx << (v->hash_dev_block_bits - v->hash_per_block_bits);
  }
  
++/*
++ * Skip verity work in response to I/O error when system is shutting down.
++ */
++static inline bool verity_is_system_shutting_down(void)
++{
++	return system_state == SYSTEM_HALT || system_state == SYSTEM_POWER_OFF
++		|| system_state == SYSTEM_RESTART;
++}
++
+ /*
+  * Handle verification errors.
+  */
+@@ -262,6 +271,15 @@ static int verity_handle_err(struct dm_verity *v, enum verity_block_type type,
+ 	if (v->mode == DM_VERITY_MODE_LOGGING)
+ 		return 0;
+ 
++	/*
++	 * Devices may already be quiesced (e.g. UFS set offline by its
++	 * shutdown hook), so a failure here does not imply corruption.  Fail
++	 * the I/O but do not restart or panic, which would also override the
++	 * reboot reason of the shutdown already in progress.
++	 */
++	if (verity_is_system_shutting_down())
++		return 1;
++
+ 	if (v->mode == DM_VERITY_MODE_RESTART)
+ 		kernel_restart("dm-verity device corrupted");
+ 
+@@ -656,15 +674,6 @@ static int verity_verify_io(struct dm_verity_io *io)
+ 	return 0;
+ }
+ 
+-/*
+- * Skip verity work in response to I/O error when system is shutting down.
+- */
+-static inline bool verity_is_system_shutting_down(void)
+-{
+-	return system_state == SYSTEM_HALT || system_state == SYSTEM_POWER_OFF
+-		|| system_state == SYSTEM_RESTART;
+-}
+-
+ /*
+  * End one "io" structure with a given error.
+  */
 -- 
 2.53.0
 
