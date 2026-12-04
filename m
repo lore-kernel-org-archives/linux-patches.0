@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386510;
-	b=SpsdBjJYfVyzB2W5PgV8N1pR2UUYIpr35Gb39pWTTJLNyQN7LE0NKBBktpND+183/T63
-	 1OiiWaaA6UyEwtDamDUZodZbynufQJybh9DxNW6G1AksYkSTFtOuOjsfpUvjEz1jNcuLp
-	 oOBs0RAuMweuc3JsEFH5Y/oTAXinERfBz0Wv99NsT018p/xy2GWU67LpgkdO7u2h6nQFk
-	 QLpFceSmixGye5AaGS5fcV35HekL+3hm360s9GY8DRFUmcqh3unjDRwBjQPU361ZlTwaO
-	 9JLkQoaWouiSKk3Iz6/pbsL32H4VH+iAdKReDUu86szmuAir9Z1u+px9v8drZSODJsA==
+	t=1796386512;
+	b=AL0qT1jqRL2Yjxvou+GNyQKCNcXLclS0qsj8iFO1A8QAo6sZw0HjzLCTA3VTYpyAfkT5
+	 49QKCA6josbMVkRXRR5d92RV+xPS82ic6hwiOpzJPZtUPu0ZROxv8eSTT7UNJH64yGDz+
+	 IGzUS+6p2TE8XWQgupH12577uB9OGj76o4igrxFTS0fZZ9xPrqORk9eWMuuPsedO1B9oh
+	 u7YP+Sl0c5pM1ufpyXWrbJfXY2uRVptEOUJ4RUbTx0WF04czdwuDjTPqf2ftAvvyZr6l+
+	 YbiTwAjVeBuqgC+SKef+4R2kEuxu/zoyYv0RPX+mIBlGXKkMtwBMaatveG9q+dRxTJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6l+tvjuxDMdG5OQLWetWY9C4UwQLPIuNo2Gp/Ah9LRo=;
-	b=cBeaGvDwe3uTGTHe1N1EhY0o/M6BlLLMGugtNfYRrNaxktoS8kj9hjK5a0Sl+E7F1LPY
-	 KQtpa8IIQV31KuOV5BhXnEUa+bllcR8fU3QDfCPf1DtZ5mCE41MeJ4JSiFX/MZlQkWAvQ
-	 8syGlgGVa9IXLg7kEZJXQCCpcPcSuIiTrmYf91o42SKpjFcG7d8GR/Z32JtsEL1aFC+71
-	 JppvSL7VusU1fTvYvZUFZvfe+DxhEKLEdKzNGoM6BhiZV7XafrtO+wwImaQJo1d3cxmE/
-	 EHpK3s5sigfjIg9EytXHD7zagupoGGOPu2uQUhpc8WCs63Ic1lTG9IsEyVQ4HBX6cHA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=oTVc+KJPgvsJ8nRv2BAAnuLSTDKRvP0Jqy4TCO6ZBPM=;
+	b=KjTGPVjBo5uXWk4gDOapwFwjdn/eS/dYNSx+i1OEyBfFzctYstU9c4SG9sZXmQ7tmLAD
+	 CLUmMa6YP3PwcGdkU1FRu0HeByrFq1IZjL/qMaEQpMgir3fJP3eyiKBA1dcaoXND6hF1X
+	 Ey0MYJSfOt9jrcpSFnq1538CvwBvR3T1TeQxz8KwQn2aQLMHiGRiO0C/lTNDnQiefA1X6
+	 02r95tLnJFrHXjIchb5PpIRcXKmR37BSmc3xtHcciZ+LX4IPlycQsGkack419GOCv47S9
+	 cqWLXrXB4kW2bm8MT8g665pzY0F9KHpLGfXgXdiI2FK5KdqtF9b1m8AaJRXiCX7wGxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jlbzH51P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N1uI0OXg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63616606A330;
-	Fri,  4 Dec 2026 12:15:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD3A606A32D;
+	Fri,  4 Dec 2026 12:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jlbzH51P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1CBD1F000C2;
-	Fri,  4 Dec 2026 12:15:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N1uI0OXg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12ACF1F000CE;
+	Fri,  4 Dec 2026 12:15:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386510;
-	bh=6l+tvjuxDMdG5OQLWetWY9C4UwQLPIuNo2Gp/Ah9LRo=;
+	s=korg; t=1796386512;
+	bh=oTVc+KJPgvsJ8nRv2BAAnuLSTDKRvP0Jqy4TCO6ZBPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jlbzH51PZUrVrdDjw2j5VDHpJ2aFGwiSNj0RoIFxrldEjS8XSlHMI+0Ik8RzXMQW3
-	 xwrnLJ4LyZEc+MVMJhClFN2c+bvx1T4AGqOmBq1MFDHWb+WQ9gR+iJpWO1B++o9i5y
-	 pRboKJY6//MHBPd4keMjesVv2hoADkH7EOfRWK88=
+	b=N1uI0OXgPkGg6oaEBPnqKnX8Rt5vt18UjLRVzPw8dyjJXNrKGuAlLkVJuk6/kXLaA
+	 WZ6S7Lrzl31Vappm1Dak44qoVkufoFpFcB0Nmy0T1tG9jSZuzRZUn5jVmn/vWGocNG
+	 snJR4ChKJeKUnh5CedLXwmtkVJ9SpZaXtiE3BDlg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Perry Yuan <perry.yuan@amd.com>,
-	Yifan Zhang <yifan1.zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.6 0994/1167] drm/amdkfd: check CRIU SVM priv data bounds before allocating
-Date: Fri,  4 Dec 2026 19:07:01 +0900
-Message-ID: <20261204100728.093975299@linuxfoundation.org>
+	Iago Toral Quiroga <itoral@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
+Subject: [PATCH 6.6 0995/1167] drm/vc4: Check for a validated shader before reading its thread mode
+Date: Fri,  4 Dec 2026 19:07:02 +0900
+Message-ID: <20261204100728.122051221@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -62,54 +61,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Perry Yuan <perry.yuan@amd.com>
+From: Maíra Canal <mcanal@igalia.com>
 
-commit 732239b002678d8c534503f52a16afc310095523 upstream.
+commit 15da41dff1f66a389d238db60a1c19fa83582d07 upstream.
 
-kfd_criu_restore_svm() allocated the per-range metadata before checking
-that the range fits in the user supplied private data buffer, so an out
-of range offset cost a pointless kzalloc()/kfree() round trip. Do the
-bounds check first and return -EINVAL directly.
+validate_gl_shader_rec() reads the thread mode from the validated_shader
+of the FS, VS and CS BOs before checking it for NULL. A shader record
+pointing at a BO not created by DRM_IOCTL_VC4_CREATE_SHADER_BO has no
+validated_shader, so userspace can trigger a NULL pointer dereference.
 
-v2:
-- split the original patch into two, one change per patch (Yifan)
+Check that every shader BO has a validated shader before using it.
 
-Signed-off-by: Perry Yuan <perry.yuan@amd.com>
-Reviewed-by: Yifan Zhang <yifan1.zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 0c3caec1161e458092364cb448e5bd165a26dcdb)
 Cc: stable@vger.kernel.org
+Fixes: c778cc5df944 ("drm/vc4: Add fragment shader threading support")
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-2-5b8adc2c84fe@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c |    7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/vc4/vc4_validate.c |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -3977,15 +3977,14 @@ int kfd_criu_restore_svm(struct kfd_proc
- 	svm_priv_data_size = sizeof(struct kfd_criu_svm_range_priv_data) +
- 								svm_attrs_size;
- 
-+	if (*priv_data_offset + svm_priv_data_size > max_priv_data_size)
-+		return -EINVAL;
+--- a/drivers/gpu/drm/vc4/vc4_validate.c
++++ b/drivers/gpu/drm/vc4/vc4_validate.c
+@@ -830,6 +830,9 @@ validate_gl_shader_rec(struct drm_device
+ 		bo[i] = to_drm_gem_dma_obj(exec->bo[src_handles[i]]);
+ 		if (!bo[i])
+ 			return -EINVAL;
 +
- 	criu_svm_md = kzalloc(svm_object_md_size, GFP_KERNEL);
- 	if (!criu_svm_md) {
- 		pr_err("failed to allocate memory to store svm metadata\n");
- 		return -ENOMEM;
++		if (!to_vc4_bo(&bo[i]->base)->validated_shader)
++			return -EINVAL;
  	}
--	if (*priv_data_offset + svm_priv_data_size > max_priv_data_size) {
--		ret = -EINVAL;
--		goto exit;
--	}
+ 	for (i = shader_reloc_count; i < nr_relocs; i++) {
+ 		bo[i] = vc4_use_bo(exec, src_handles[i]);
+@@ -850,7 +853,8 @@ validate_gl_shader_rec(struct drm_device
+ 	}
  
- 	ret = copy_from_user(&criu_svm_md->data, user_priv_ptr + *priv_data_offset,
- 			     svm_priv_data_size);
+ 	for (i = 0; i < shader_reloc_count; i++) {
+-		struct vc4_validated_shader_info *validated_shader;
++		struct vc4_validated_shader_info *validated_shader =
++			to_vc4_bo(&bo[i]->base)->validated_shader;
+ 		uint32_t o = shader_reloc_offsets[i];
+ 		uint32_t src_offset = *(uint32_t *)(pkt_u + o);
+ 		uint32_t *texture_handles_u;
+@@ -865,10 +869,6 @@ validate_gl_shader_rec(struct drm_device
+ 			return -EINVAL;
+ 		}
+ 
+-		validated_shader = to_vc4_bo(&bo[i]->base)->validated_shader;
+-		if (!validated_shader)
+-			return -EINVAL;
+-
+ 		if (validated_shader->uniforms_src_size >
+ 		    exec->uniforms_size) {
+ 			DRM_DEBUG("Uniforms src buffer overflow\n");
 
 
