@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386565;
-	b=M64X7NPjOSIpFbJCKq1JkLm6qHKW4xn6CRGNUeQO22wV+pF3IEiQD0JNUwJVehIborda
-	 D8CsU82C1CKAJ2Ipr139KaJaYezE9vtip2CFwT+VgQ4EdF4zSvpI0vYvvnp65IylVPLN9
-	 zinssDe4vICcf8KLLvr8Tv1VoETNNQJkmZ6/4h9U2mX9vLbtbOLlPyNrOx/xIR8vm59Vc
-	 JuAPPnc1xSQEQAO1x/wRyT4Ty1TTul4ZQYtNdDwO9TRQvSL73Dcd9Grj2LzqSz8LJrmF7
-	 uhyowBDNtB0j1NeGZpz2ZfL/mf+NUVRHz1if98ToUyOXAMIH26oELCu8VhGVuaQ88sA==
+	t=1796386567;
+	b=oQ4s4ufZjhn10x5xUh1NgIW0g0onLfCktOzPQcCcZGVqaKViTHDBzD3DcROz3pdd4iQ6
+	 QwQxI3+stANP9vjTkf/8yQPMFofQR/L7nCIG3/Nn5lhMzGi3BqGIeSzpaPVQ/8xf/A2m6
+	 +lMzN7juU2ahPufyTJeLCwG+2seGDZJo3qfruT9vkIBT2SuEzcuvjkzNTnl8NPrll3gSa
+	 InqXRROsVhViSpY/RkaMvAH/3rHuWEa6eUUW+DJdH0h5cr3SiBW6fBS5yzEQHoapxxqlk
+	 mhTruJqlBHUKKxnjnP9EOwCwoJenRDGzTaKeUwyAxyulOvQjU7YwQs5q6mvmaOf1JVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UEbDr/gP9+P0A84fiqxS50/umUiyl3Wc6ZpNo9gMy7U=;
-	b=Dz4jZE0qnUYVCg+2Vcx0vnqs6nDc0QWXR2GtP1ZHREZ56hoD+kprBOsZ5nzluM10Pirq
-	 hTyAsSSuvQ4d4o8ne8iY65DgvaPQnXmutW6fp4fq71JQUi/NtE5nKcCvgM1jqv6uaiACa
-	 aTVNOeLoIbB0z428P3iY+LQbuzLj3phW73WaJ1qNQALVfleE5s4YFP3K6HNtLJkrJTojS
-	 p3WETw4V01+9uwg3Do61qoDw+c/VjtrGwtTT6jmLv22eKY3pI34dvuMgvs2wPRYtY0aK9
-	 4grLRbVxVgHShrSomuk1BAPgLkIhgCtsDHqRP/o3aBgCn6MRFOw70GN283JWTteyoHA==
+	bh=tWyYk/mHDvKffGOZWAoh8MEo3HmteP8st0zL1qebzOE=;
+	b=n902PChQpojSKv3c6SJ1fQtCeqliZDu84lESx088WSpToQLp9xmGlKLJwjUY4E0hxriQ
+	 S6m9+N5WruMXJ2VpGh3RmEqfrFVu7H86T3ZmYp+Mtmp8ii2tP9Z6fwA9UYMGr6WJn6a60
+	 BvQ8uKHj9yrPwXWyK2jSX8JDRzex1JJaHH342dE/iArlr2CNuo47XmXQGSUjrZm8V6zu+
+	 59K2nSg6dDpop3jCobrRYhEEAgUKJjbfYXvUKxDVcpN70VTRZBiARt1SyCFDAakhMZfn+
+	 rCXNMdPbMZKsFllI+kpLbXGLUIe/Ihfb85rYAw/9pKIo+TSaUHAL2jGaFypAUbGNS8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uc//f8gg";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="T/6WckcI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B2C4606A322;
-	Fri,  4 Dec 2026 12:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C588A606A322;
+	Fri,  4 Dec 2026 12:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uc//f8gg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E4D1F000C2;
-	Fri,  4 Dec 2026 12:16:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T/6WckcI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418611F000C2;
+	Fri,  4 Dec 2026 12:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386565;
-	bh=UEbDr/gP9+P0A84fiqxS50/umUiyl3Wc6ZpNo9gMy7U=;
+	s=korg; t=1796386567;
+	bh=tWyYk/mHDvKffGOZWAoh8MEo3HmteP8st0zL1qebzOE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uc//f8ggm4ZCNrKv83opFZUE8IP5MjbrnkDBtAjyuqXB+EMEmbyfy9ZC3KAkD+H84
-	 /KvD+lL+eSGS1Yx/92UwHEXXZWXmUuq0D/3fl8eWRJFPF/9iaLy075CmE0W0tYTMAh
-	 DTEtp1frt/YNUbd6/iDg2ys2dWtmftkla03UB1nw=
+	b=T/6WckcIAgemQXA9PPxhNjtQqd4zkLAtGO+r4H85UjDtHCpjyZzFkJs1e4YRWzGNV
+	 uXizCCprz4wdWUoiATGwoScMvhx/17rPEApMDInYo+9mC4AjALJx2FJsa7NJzPlY0f
+	 EpNa3yne5fS3+kLLxqeiirQu7ouuwxcpg3cxTcZA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Kazinsky <a.kazinsky@ideco.ru>,
-	Tejun Heo <tj@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 6.6 1016/1167] blk-iocost: Fix overflow in donation weight calculation
-Date: Fri,  4 Dec 2026 19:07:23 +0900
-Message-ID: <20261204100728.672040709@linuxfoundation.org>
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Subject: [PATCH 6.6 1017/1167] Bluetooth: hci_qca: clear qca_memdump when discarding dump packets
+Date: Fri,  4 Dec 2026 19:07:24 +0900
+Message-ID: <20261204100728.698100993@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,46 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alex Kazinsky <a.kazinsky@ideco.ru>
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-commit a56d5a485be4a9d52f0d7b3ed0dc3521367cb986 upstream.
+commit 45a25a1bfd267d9e420119a48e5291d7882395df upstream.
 
-hweight_after_donation() receives usage as u32, clamped to the range
-[1, WEIGHT_ONE]. Since WEIGHT_ONE is 1 << 16, multiplying it by usage
-equal to WEIGHT_ONE wraps the 32-bit unsigned result to zero before
-it is passed to div64_s64().
+qca_controller_memdump() frees qca_memdump when a memdump packet with a
+non-zero sequence number arrives while QCA_MEMDUMP_COLLECTION is not
+set, but leaves qca->qca_memdump pointing at the freed object.
 
-This makes new_hwi zero, which is then clamped to 1, incorrectly
-reducing the cgroup's in-use weight to the minimum.
+The next run of the work reads the stale pointer into its local
+variable, skips the allocation and uses the freed memory.  Another
+packet with a non-zero sequence number frees it a second time, and a
+packet with sequence number 0 writes ram_dump_size, current_seq_no and
+received_dump into it.
 
-Cast WEIGHT_ONE to s64 before multiplication to preserve the full
-product.
+The original code cleared the pointer here; the assignment was dropped
+when the condition was changed to test QCA_MEMDUMP_COLLECTION.  All
+other places that free the structure clear the pointer.
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE static
-analysis tool.
+A controller that sends two memdump events without a leading sequence
+number 0 can trigger a use-after-free or double free of a kmalloc
+object.
 
-Fixes: f1de2439ec43 ("blk-iocost: revamp donation amount determination")
+Found by LLM-assisted source review.
+
+Fixes: 06d3fdfcdf5c ("Bluetooth: hci_qca: Add qcom devcoredump support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alex Kazinsky <a.kazinsky@ideco.ru>
-Acked-by: Tejun Heo <tj@kernel.org>
-Link: https://patch.msgid.link/20261113110842.4189035-1-a.kazinsky@ideco.ru
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- block/blk-iocost.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/bluetooth/hci_qca.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/block/blk-iocost.c
-+++ b/block/blk-iocost.c
-@@ -1857,7 +1857,8 @@ static u32 hweight_after_donation(struct
- 	delta = div64_s64(WEIGHT_ONE * (now->vnow - vtime),
- 			  now->vnow - ioc->period_at_vtime);
- 	target = WEIGHT_ONE * MARGIN_TARGET_PCT / 100;
--	new_hwi = div64_s64(WEIGHT_ONE * usage, WEIGHT_ONE - target + delta);
-+	new_hwi = div64_s64((s64)WEIGHT_ONE * usage,
-+			    WEIGHT_ONE - target + delta);
- 
- 	return clamp_t(s64, new_hwi, 1, hwm);
- }
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1114,6 +1114,7 @@ static void qca_controller_memdump(struc
+ 		if (!test_bit(QCA_MEMDUMP_COLLECTION, &qca->flags)) {
+ 			bt_dev_err(hu->hdev, "QCA: Discarding other packets");
+ 			kfree(qca_memdump);
++			qca->qca_memdump = NULL;
+ 			kfree_skb(skb);
+ 			mutex_unlock(&qca->hci_memdump_lock);
+ 			return;
 
 
