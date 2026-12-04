@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382495;
-	b=3Ez9bcrWzDs/5Cb1ni1lnOhlNJRy5/+dhndNamAkk5+eQ9P4ybp61+2W42J/Di4JXqKG
-	 NKfO9vlF1zPtiQkMihYRAWpyRcNyT5EieA2IpOP65LEjw3BTyQjqiV/j33/M5SFrU0b6H
-	 sI0Bg+c9sYyesUAAQQ2MqiBLxXpNdDCHMjNa6DzWfjo16r2fb9nXrSrWDo1pReToZUCiJ
-	 v6LYZjcaeqaok7u2lVd4NDahHknYAk+5PbJ4zUG5IcIgFbKQURt7omrvn5nQy0suc1uKo
-	 1lAZk2fVq0pCIz7ez2dp00swY4aHpQx9meSHH9s1zVttNvv6hxzISkngbCiIdQ6nfng==
+	t=1796382497;
+	b=CzWdPmXdHZ8/58IpttVgM9u/v/nzsfV6vZgF0jEMEE305DvsUTUdEv5OyNFtlJ7vxe+i
+	 F61BtirpM/s1vI/WuwHVhSC5WWbdN4hxfWOJRG956DBPR8zG0dwMBT18JdYuMFmcDKubW
+	 uRs5Nb2hXbzJecPvkJnnfQQDjrUV9tD0DAt6mpZ6j4PNb907Zvct4ZoSirI2alcmJuvC+
+	 XU3akdHoPnCqvTWzZlBl81TDXGrBsr7+DpB5tD89vbkFi5eWcxz1iNW5uou0S/ReO/qUz
+	 3Qelq6FGI9fpMRmHk372hrje99/nYmseRg1NxZTPz+6smBFm5ZOHOl67cKh9zxKqN3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382497;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GY4sbVi6x6K+KMUoXRfeqaYHI7UVBclyjRwb8RxTNxI=;
-	b=AmsuWiQuCjO2dVld1io87K7PYls1Ea/lSPNwClS3rq+PeVpVzU6jlVpoACLAZIecK628
-	 EGpWulrQ/fwUk1NsLl5BfOwXHQ4wL8t9F//YiWzcpyEl0q1nA33L8x3XYC2HNSwe2/LBp
-	 v6KMQ/Kkd4lCm/ubh2NUCuD0SRjpee0/Kcfchz/KAi1em0D7vuStgP5mFgaGuFx0sd4j+
-	 iYhcr14Uq6s/ck54l2KygNVFcJchjs3J0YAgYY3BlJt5F6E/8PyywIvujJVXz8mA6zwJm
-	 H26T1yGIHU7xz83zf9EwaLaT1UhTR33l+Jvh81ACwNMH/XWEcAnpHghHENb6hEjsDhQ==
+	bh=XmgBLdT+Z/gcB1Y6RBX6Ld7yFygLGNx60S3uTggr794=;
+	b=mxIJOCFvKFKL19t2MSodSi3/u4UHrDTig5efvyFbqHKllS5agWXrD1VAfzOVWIWZK86P
+	 guOZFdXjVnyG7lxj9BbfkO3oSVH7mj50TmgHSZ0iBYgYaFmdfqyFXhuQFswAiC9XYYoAM
+	 nntds20PoXa1lJO8EkeVlpUX0PR7zKGdiazXBUYjYZWxxMPSUU2dCX656W4rRSghHo+0m
+	 MPDi8bogE6LYeowlBFGk0sIemIcOtjW216BAl7TdaI4phAcn528ApFXiqW/UtMbZWzoPu
+	 oVXHWQYv3txx+yp9zKSp9PXomq7eP4DcWey2sIsBf/I478Vy285sEpIXfHRitIGq+NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ng4jR2ng;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oC9ptG2I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A29B606A322;
-	Fri,  4 Dec 2026 11:08:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1BF606A33D;
+	Fri,  4 Dec 2026 11:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ng4jR2ng
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B77001F000C2;
-	Fri,  4 Dec 2026 11:08:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oC9ptG2I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048161F000C2;
+	Fri,  4 Dec 2026 11:08:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382495;
-	bh=GY4sbVi6x6K+KMUoXRfeqaYHI7UVBclyjRwb8RxTNxI=;
+	s=korg; t=1796382497;
+	bh=XmgBLdT+Z/gcB1Y6RBX6Ld7yFygLGNx60S3uTggr794=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ng4jR2ng0kIlBMkMveO8mEnHPdruuaGRQvLHsFzNWGB/ZxMh80/r4ol8WQ7dGLZBc
-	 B7L3BYYo06UM2r1X74Z/d2jv49hWScUDiflN7V13HrhfyDHTWcpvJ4VuHHLEI78afi
-	 ZI7Ki/o35MLPqVIfaQTWhKkzF+WSa7nddOrDt0LY=
+	b=oC9ptG2Iv8xQquxXcEyqk0NRAGD0Ul+dqowCxjxDjRGM4z2yiUiteZKR5l6ofYsaD
+	 RiFjynamyazH7BFAtUhtYAJIjhrTtdkjx7tcXv22H8KJqFl87/f4OEQoBjg9mEFakb
+	 GZtCbrsIelvHaAFOiSZRAtSe2lArYPR5dnEauxdI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Anton Lundin <glance@ac2.se>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 452/703] hwmon: (nct6775) Fix tolerance bitmask when reading REG_FAN_MODE
-Date: Fri,  4 Dec 2026 19:05:51 +0900
-Message-ID: <20261204100639.813047511@linuxfoundation.org>
+	Gautam Menghani <gautam@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.18 479/703] KVM: PPC: Book3S HV: XICS: Avoid NULL ptr deref in kvmppc_xive_cleanup_vcpu()
+Date: Fri,  4 Dec 2026 19:06:18 +0900
+Message-ID: <20261204100640.545971841@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,48 +68,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit 39cd14ca605d1aa55a0ad26767014a88b5c39f20 upstream.
+commit 7279692d70f3e399b3dd2d07ffa365e9f533761f upstream.
 
-On NCT6775, bits 0..3 of REG_FAN_MODE hold the temperature or fan speed
-tolerance (tolerance_mask is 0x0f), whereas on NCT5525, NCT6106,
-NCT6116, NCT6126, and NCT6776+, only bits 0..2 hold the temperature
-tolerance or low 3 bits of speed tolerance (tolerance_mask is 0x07).
-However, nct6775_update_pwm() masks fanmodecfg with a hardcoded 0x0f.
+In kvmppc_xive_connect_vcpu() if there is a failure before
+xc->vp_ipi_data is setup, it can result in a NULL pointer dereference in
+kvmppc_xive_cleanup_vcpu() when accessing the MMIO page in
+xive_vm_esb_load(). Fix this by adding a check before masking
+the VP IPI before accessing the MMIO pages.
 
-When bit 3 of REG_FAN_MODE is set on chips where tolerance_mask is 0x07,
-nct6775_update_pwm() includes bit 3 in temp_tolerance[0] and
-target_speed_tolerance, corrupting reported tolerance values and causing
-pwm_update_registers() to OR bit 3 back into REG_FAN_MODE.
-
-Mask fanmodecfg with data->tolerance_mask instead of 0x0f in
-nct6775_update_pwm().
-
-Fixes: cdcaeceb74ff ("hwmon: (nct6775) Add support for automatic fan control")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: Anton Lundin <glance@ac2.se>
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Fixes: 5af50993850a ("KVM: PPC: Book3S HV: Native usage of the XIVE interrupt controller")
+Cc: stable@vger.kernel.org # 4.12+
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261012082922.218799-4-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/nct6775-core.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/powerpc/kvm/book3s_xive.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/hwmon/nct6775-core.c
-+++ b/drivers/hwmon/nct6775-core.c
-@@ -1418,10 +1418,10 @@ static int nct6775_update_pwm(struct dev
+--- a/arch/powerpc/kvm/book3s_xive.c
++++ b/arch/powerpc/kvm/book3s_xive.c
+@@ -1818,7 +1818,8 @@ void kvmppc_xive_cleanup_vcpu(struct kvm
+ 	kvmppc_xive_disable_vcpu_interrupts(vcpu);
  
- 		if (!data->temp_tolerance[0][i] ||
- 		    data->pwm_enable[i] != speed_cruise)
--			data->temp_tolerance[0][i] = fanmodecfg & 0x0f;
-+			data->temp_tolerance[0][i] = fanmodecfg & data->tolerance_mask;
- 		if (!data->target_speed_tolerance[i] ||
- 		    data->pwm_enable[i] == speed_cruise) {
--			u8 t = fanmodecfg & 0x0f;
-+			u8 t = fanmodecfg & data->tolerance_mask;
+ 	/* Mask the VP IPI */
+-	xive_vm_esb_load(&xc->vp_ipi_data, XIVE_ESB_SET_PQ_01);
++	if (xc->vp_ipi_data.eoi_mmio)
++		xive_vm_esb_load(&xc->vp_ipi_data, XIVE_ESB_SET_PQ_01);
  
- 			if (data->REG_TOLERANCE_H) {
- 				err = nct6775_read_value(data, data->REG_TOLERANCE_H[i], &reg);
+ 	/* Free escalations */
+ 	for (i = 0; i < KVMPPC_XIVE_Q_COUNT; i++) {
 
 
