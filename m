@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389562;
-	b=MPAITGtkxX4TRhdsEWZ/HazgiFXMDytEQtxWXIxKZ+oW7kvEJfZEpjA84kEc30zKT+k9
-	 5MAAl47SEOGLMUalFQAWlJ6TuNGqltLteQr/V3ZUvZg9dbwSFi/jhKG8J/E2pSOBpDhQj
-	 N9ACKpfFTSlhmUYaM/1CwJl374tPd3LiTVWoAn3B/7viK7rsKvk0xSLL7qlOgN8NbT8nU
-	 caTEaXyLifyaCe5RjHZxIE5+gzxXbUgCQ29CYL1MRiGpxbOmuaZkTvWoe824o7jnhdm2f
-	 i/ebEStzSzxV1Gvd3mi1/+bMzIRe87WBwRiWyuoPQd9qK8GSAs7Yu3GowOrySIwQX6g==
+	t=1796389565;
+	b=MM1fhzDRLgZE0w7tEVKIcRLH08/bcTKejxX5eweXIiLw89qzfR9vtP2eaYQW1kLre4dj
+	 DmyBtxQ47TROyx2E0LYk+1U8+DR+f+Ofb4Njim9pT0eJntTqyV9MiIG0UQ5hICqPrurpq
+	 bxzTDmW6i39XAw+HWud+86BVL2akLIjRuvaDFo67br8ynoV3G1V/aPkMOaMAlndqmcfqp
+	 VJ3MgF0tyWEy9wI2qijbkDmnvT8YZIDvAb9JXEiKdMn8SC9LWFpxhsgGKo65BY0JhroFl
+	 3gpa2y+qtAXsteBravULXEn5WnGdo+a8u4lkX4oq1DJQq3BNcBS0AwXBIwPKHJEv2+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389565;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6PThVEIJDkb5qoD8giCELC9lXvi5d/trzuq2J6qhOLk=;
-	b=c4Z7tD37StsU+PERua8uQpumiAYj6TE8ypOE3dEvtn4RiuE/WGvuquHPrWOhxlLMeJvb
-	 crVAHbBsKmETClMfHoFs2zTZuNFGvaV5D72AozacgRdjX6MQycsgaMADU9uRJZ9sX3mjX
-	 533pwhKfpzfMmHgybng3ViV785defcHIytwA63NLWyRHUJfRwZvC+9VGd4hStc2s81MWx
-	 veUHUvyfKd0xfkeki/t+7R1+vxiyJaCBl6ipgPnJBWxDeyA5KBHXsSlCyPw9FJhEgjwwX
-	 grpM+iN5KkBcgKflHNEsyOqC8cTiaTUBHD9E6DCJoMLXQx3e31EUiQr5/am+qo4S5bw==
+	bh=npmCG4ZvACp6wBCt5jjCTc2JbNhLYEdbWAzCrBgG3Zw=;
+	b=V27ZgvZFZ4h8jGrJ1W3GfS73/dflku2nijB9nJAKJlc0ox6zWXBWPo1KH98rjp+3hz80
+	 TZYY7huWcfq6vlvTm3+VLp6AlZSaJ/Y66cZAxv0KR7haVqhzaHdq8r8OuQt8M590wHddv
+	 v7bxp5DY27ityEowo+ocY3YIRJzMDVZiVbcU9woOZCIiUJvySG/EWPeLJknclV9Y3HZQQ
+	 ON7aGtUXdMsUNpCbwnU133ec8LDYhxioDw2MIRqxvO3urTVK9Q+rb6Gd9o9Y5TYR0UGd6
+	 jmeZvMS189DiO5OOwswsBYRyJfr6rnnwSPcZIh2q3erK4I1bum07vdq0EUkhEDdsJEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V80109EJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RFZA7g7q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39019606A322;
-	Fri,  4 Dec 2026 13:06:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D420606A322;
+	Fri,  4 Dec 2026 13:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V80109EJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A767E1F000C2;
-	Fri,  4 Dec 2026 13:06:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RFZA7g7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B977D1F000C2;
+	Fri,  4 Dec 2026 13:06:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389562;
-	bh=6PThVEIJDkb5qoD8giCELC9lXvi5d/trzuq2J6qhOLk=;
+	s=korg; t=1796389565;
+	bh=npmCG4ZvACp6wBCt5jjCTc2JbNhLYEdbWAzCrBgG3Zw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V80109EJnJQeMXP6YiQ9AHet1+vIRzo9huhom+rgdGbFt5LvEA51eDp/IUd5pfxUg
-	 9Icu0BG2gm5ivJ+WPstrjN6UbFLqmHeYPptCfLhsNFgW2guW5lFdvFYP6iZqBvW92j
-	 bhzQJGxgaucSxGGW+ecYXRYdSkwZDl6F/gSxpENw=
+	b=RFZA7g7qFpalr3ivnAhZn8fVTNnFR7mjMy88TFhxKcHBElFvvOTasdpEPPPeNiCIN
+	 n6YkPCt9hjcS9PVIDMMlSBnt83bsiKrc+u4hzvGWBpo+Sniec/EGi3yXMfE9tr7Oyp
+	 BFKpeX7QNg4HNzZKuf5+Ul7atKG1ZhN60E+bBuyc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guicai Ma <maguicai@kylinos.cn>,
+	Sinan Turunc <enscrpt@pm.me>,
 	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.1 1041/1059] KEYS: Fix userspace buffer overflow in keyctl_pkey_e_d_s()
-Date: Fri,  4 Dec 2026 19:09:32 +0900
-Message-ID: <20261204100710.926665234@linuxfoundation.org>
+Subject: [PATCH 6.1 1042/1059] KEYS: serialise key instantiation against keyctl_chown_key()
+Date: Fri,  4 Dec 2026 19:09:33 +0900
+Message-ID: <20261204100710.951653625@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,92 +67,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guicai Ma <maguicai@kylinos.cn>
+From: Sinan Turunc <enscrpt@pm.me>
 
-commit 484dc27f031229b374446cf038fa9c7a84d0f725 upstream.
+commit 899af9ffd2671351e5402d572934dd59b5e91ae5 upstream.
 
-Commit cb481e59ea6c ("KEYS: fix overflow in keyctl_pkey_params_get_2()")
-changed keyctl_pkey_params_get_2() to set params->out_len to the maximum
-output size of the operation instead of uparams.out_len, so that the
-kernel buffer allocated in keyctl_pkey_e_d_s() is large enough.
+keyctl_chown_key() looks up the target key by calling lookup_user_key()
+with the KEY_LOOKUP_PARTIAL flag. That flag lets a caller with
+CAP_SYS_ADMIN change the UID of an uninstantiated key during construction.
+When the UID changes, keyctl_chown_key() replaces key->user under key->sem
+and drops the old reference with key_user_put().
 
-Because uparams.out_len is no longer kept, keyctl_pkey_e_d_s() copies
-ret bytes to _out without checking whether the result fits in the
-caller's buffer. If a smaller out_len was passed, copy_to_user() writes
-past the end of _out instead of failing with -EOVERFLOW.
+__key_instantiate_and_link() and key_reject_and_link() hold
+key_construction_mutex during instantiation, but neither function takes
+key->sem. Both functions increment key->user->nikeys, and
+__key_instantiate_and_link() also calls key->type->instantiate() without
+holding key->sem. When a key is in quota and its size changes,
+key_payload_reserve() reads key->user seven times without key->sem. Those
+reads include spin_lock_irqsave(&key->user->lock, flags) at the start and
+spin_unlock_irqrestore(&key->user->lock, flags) at the end.
 
-uparams.out_len cannot simply be required to be at least the maximum
-output size in keyctl_pkey_params_get_2(), since KEYCTL_PKEY_DECRYPT
-with enc=pkcs1 can return a plaintext shorter than max_dec_size into a
-matching smaller buffer.
+If keyctl_chown_key() swaps key->user between those two calls,
+key_payload_reserve() unlocks the new owner's spinlock and leaves the old
+spinlock held. By source inspection, key_user_put() can also kfree() the
+old struct key_user while instantiation still dereferences it. That struct
+key_user use-after-free was found by reading the code and did not trigger
+during our KASAN runs.
 
-Pass uparams.out_len back to keyctl_pkey_e_d_s() and return -EOVERFLOW
-before copy_to_user() if ret exceeds it.
+  =====================================
+  WARNING: bad unlock balance detected!
+  7.4.0-rc2-g23c62304dde2 #3 Not tainted
+  -------------------------------------
+  request-key/163 is trying to release lock (&candidate->lock) at:
+  [<ffffffff82698fff>] key_payload_reserve+0x29f/0x370
+  but there are no more locks to release!
 
-Cc: stable@vger.kernel.org # v7.2+
-Fixes: cb481e59ea6c ("KEYS: fix overflow in keyctl_pkey_params_get_2()")
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+  other info that might help us debug this:
+  locks held by request-key/163: 2, on CPU#3:
+   #0: ffffffff871c10a0 (key_construction_mutex){+.+.}-{4:4}, at: __key_instantiate_and_link+0x38/0x370
+   #1: ffff88800de4a8b8 (&candidate->lock){..-.}-{3:3}, at: key_payload_reserve+0x160/0x370
+
+  Call Trace:
+   lock_release+0x286/0x2e0
+   _raw_spin_unlock_irqrestore+0x1a/0x50
+   key_payload_reserve+0x29f/0x370
+   generic_key_instantiate+0x42/0x230
+   __key_instantiate_and_link+0xd7/0x370
+   key_instantiate_and_link+0x40d/0x4b0
+   keyctl_instantiate_key_common+0x2d2/0x450
+   keyctl_instantiate_key+0x167/0x180
+   __do_sys_keyctl+0x391/0x550
+
+Take key->sem for write with down_write_nested(&key->sem, 2) inside
+key_construction_mutex in __key_instantiate_and_link() and
+key_reject_and_link().
+
+Fixes: 5801649d8b83 ("[PATCH] keys: let keyctl_chown() change a key's owner")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sinan Turunc <enscrpt@pm.me>
 Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/20261121111246.3478-1-enscrpt@pm.me
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/keyctl_pkey.c |   15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ security/keys/key.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/security/keys/keyctl_pkey.c
-+++ b/security/keys/keyctl_pkey.c
-@@ -113,7 +113,8 @@ static int keyctl_pkey_params_get(key_se
- static int keyctl_pkey_params_get_2(const struct keyctl_pkey_params __user *_params,
- 				    const char __user *_info,
- 				    int op,
--				    struct kernel_pkey_params *params)
-+				    struct kernel_pkey_params *params,
-+				    u32 *user_out_len)
- {
- 	struct keyctl_pkey_params uparams;
- 	struct kernel_pkey_query info;
-@@ -183,6 +184,8 @@ static int keyctl_pkey_params_get_2(cons
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -439,6 +439,7 @@ static int __key_instantiate_and_link(st
+ 	ret = -EBUSY;
+ 
+ 	mutex_lock(&key_construction_mutex);
++	down_write_nested(&key->sem, 2);
+ 
+ 	/* can't instantiate twice */
+ 	if (key->state == KEY_IS_UNINSTANTIATED) {
+@@ -471,6 +472,7 @@ static int __key_instantiate_and_link(st
+ 		}
  	}
  
- 	params->in_len  = uparams.in_len;
-+	if (user_out_len)
-+		*user_out_len = uparams.out_len;
++	up_write(&key->sem);
+ 	mutex_unlock(&key_construction_mutex);
  
- 	switch (op) {
- 	case KEYCTL_PKEY_VERIFY:
-@@ -264,10 +267,12 @@ long keyctl_pkey_e_d_s(int op,
- 		       void __user *_out)
- {
- 	struct kernel_pkey_params params;
-+	u32 user_out_len;
- 	void *in, *out;
- 	long ret;
+ 	/* wake up anyone waiting for a key to be constructed */
+@@ -607,6 +609,7 @@ int key_reject_and_link(struct key *key,
+ 	}
  
--	ret = keyctl_pkey_params_get_2(_params, _info, op, &params);
-+	ret = keyctl_pkey_params_get_2(_params, _info, op, &params,
-+				       &user_out_len);
- 	if (ret < 0)
- 		goto error_params;
+ 	mutex_lock(&key_construction_mutex);
++	down_write_nested(&key->sem, 2);
  
-@@ -310,6 +315,10 @@ out_up_key_sem:
- 	if (ret < 0)
- 		goto error_out;
+ 	/* can't instantiate twice */
+ 	if (key->state == KEY_IS_UNINSTANTIATED) {
+@@ -630,6 +633,7 @@ int key_reject_and_link(struct key *key,
+ 			key_invalidate(authkey);
+ 	}
  
-+	if (ret > user_out_len) {
-+		ret = -EOVERFLOW;
-+		goto error_out;
-+	}
- 	if (copy_to_user(_out, out, ret) != 0)
- 		ret = -EFAULT;
++	up_write(&key->sem);
+ 	mutex_unlock(&key_construction_mutex);
  
-@@ -349,7 +358,7 @@ long keyctl_pkey_verify(const struct key
- 	long ret;
- 
- 	ret = keyctl_pkey_params_get_2(_params, _info, KEYCTL_PKEY_VERIFY,
--				       &params);
-+				       &params, NULL);
- 	if (ret < 0)
- 		goto out_free_params;
- 
+ 	if (keyring && link_ret == 0)
 
 
