@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387044;
-	b=vngm32+FVtQFybFORgm7VHOCzLd4Tp9R1MKDWpWqAgHp2lkCwi96xX+KgdZ2+LE/WLm4
-	 kdvhlNmdOLWNTU+R7fwNxU2+4PgQ2MBbNeVZ/RcXCdPqnQs5T2VQKDv0jfVbJK+E0W3FE
-	 HrEQ/i8VzeL5IKqyV/QLCSfLzQlp2oroIa3jnqthP96+U2FLZICz8Zou2x4wcYtb6lYo1
-	 O1qMnWxhQikhdZ+L9MblYFGeEWwSam8uYya25n66gRjQ5ovD3Bh0zDVHS4SKJNcQl3AQy
-	 dRRutm49id0tM0ofP99DZ33JMzeOeDs0WnMcE0FA8plt8JGJzjCTomMoN8A+5q3wHBA==
+	t=1796387046;
+	b=0K2JZJTCf0/1QPfCyy1IHn1CyEA2uhevyoUzjeFwo+6sQxRcfvmIr9DRjo5gtF9aVTy5
+	 foLZhroENTm4GbKOo1LiC9HcVH0Sikyxmo1jPNtdSzmncn05CyWBAO9cxad7dh242hOFb
+	 FFhUBFSQERkGIVlU4MAKhVHwmuiROo/D9bay3g+wgqDfMdW/eRat7RADz29htZ/pUUYQv
+	 mkdDXNUoQFB8AHX7eN9uiKppCusyGzUUl/VoXnjZQMmGnBWQEC3ZYMnsoK/t2y2vgl5Sz
+	 kyJBJI1oNWAa4BDfE9V64zR4fwNk26gLOM1sb1gPo1yhUZayY214gWmQeqKb7An/JLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U6cJLF6gSdJHAZ+CJ+ow91Q4MOStj6jjoeKRit6fxNk=;
-	b=2/AEhqArtSS73ixU1pt7zOb2Ue/1V5uMEVv0K+tXIcCAUDeLZX24SYvNgf+FCVoRG4Dm
-	 WtwP2ekfeWW1T9JtsWCrSJt3rRXSBQsWtw9fu/L52RWWGJg+QZxre/LJrIq1PCAMIcFC7
-	 zIpR59ydrTaBjkYRpks/cHKr04NFXEgZnwZaOIbQvznpEQzBHCagC0Bdn8qQnWYT+Bq5A
-	 cgL+mifwaw/IosDqJhRlt/nZuXc2HbnlluR0BO5NdHPYv6Dad6Lh+H4zu5cbkRpsEqu0q
-	 SLm+bQhjmhwafF6wi1UydEe4fyKgjEeZEL/MCpRVuP3uZ+imBfkzW+cWAsETQ5UGuzw==
+	bh=FIb3T6KCX4l0ngxYiXKwGogqmzndSBeWcqd9NjjdeQw=;
+	b=IiA/26bSMZRfzRuAbwnJEuTc09OtU3OZtVYV9eIShswORq1eP3lBFCNfkY1MwSCjz+Gd
+	 gpFZsyUxC5A1k6d92HZFB80yphHbtWmJEX2OgC3l2eJ4RwCOZMe23YAjgNThcS+ukBKDP
+	 iPwMg7GUJbKhuRaIPXkN8ysJbA+Ybj6rs9yvXxY7bLi27k6Royn6RqIIiK4O+0UssS93+
+	 ambLrjwN+2Kn/Z5kYKeT/5tssbo2UBknQvIPrdyNsy29t+Meo3nvU/M7bC59MXa9uQhPz
+	 LPNbYmUJw/rs9jeIxkJC6pdRdNkmM+FrkSMOC10OlGA9aIqr+OL4s8b79z1QNKC8C5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=axmjcru6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UC4eOAMo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380A8606A322;
-	Fri,  4 Dec 2026 12:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CCA606A32C;
+	Fri,  4 Dec 2026 12:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=axmjcru6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50201F000C2;
-	Fri,  4 Dec 2026 12:24:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UC4eOAMo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42521F000C2;
+	Fri,  4 Dec 2026 12:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387044;
-	bh=U6cJLF6gSdJHAZ+CJ+ow91Q4MOStj6jjoeKRit6fxNk=;
+	s=korg; t=1796387046;
+	bh=FIb3T6KCX4l0ngxYiXKwGogqmzndSBeWcqd9NjjdeQw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=axmjcru64l+BnBRqMQ2Nxng5ADJpNjxyKkb88rjbpW5Ew7NsiGfgUXcv51s6V5G+v
-	 R0rX5bejfJNoeJPC3VwcA0+rX6c9xW1+9w48OoZRrk4Dp8VGIkc2S1N1d17YLnazhc
-	 uBPbxrub+KLaskVj4kuUwqez54ex1w0bWkitycHE=
+	b=UC4eOAMolw43tkbwHhfzXhJzq4kTMWZKnZdrKC5sRKHa5nORyrT666upW4Cof7WLw
+	 DNiIvaAZo7cWulF8OUd0Wjbjwto0/fvfXcJDhvLuX1bGjS7XWOGqZ98rBYIj3wF+/o
+	 NNLpho+jK+kJ7gK3ahUoNFQTCvV70/Vw7IWmMkhM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tom Williams <Tom.D.Williams@MorganStanley.com>,
-	Guillaume Nault <gnault@redhat.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Xia Yan <yanxia@cmss.chinamobile.com>,
+	Simon Horman <horms@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0111/1059] tcp: Fix dup-ack detection on non-SACK bidirectional data transfer.
-Date: Fri,  4 Dec 2026 18:54:02 +0900
-Message-ID: <20261204100647.085278714@linuxfoundation.org>
+Subject: [PATCH 6.1 0112/1059] net: skbuff: reject zero MPLS TTL before decrementing
+Date: Fri,  4 Dec 2026 18:54:03 +0900
+Message-ID: <20261204100647.116036160@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,165 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guillaume Nault <gnault@redhat.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 11140c51df12e594d6bf2c8d2af5dec63b0219ac ]
+[ Upstream commit 24614e72df484ad50ecba98aaa88c7df2448c122 ]
 
-When receiving a pure ack from a peer that also sends data, we can
-have SEG.SEQ > SND.WL1, even though the segment contains no data. This
-makes tcp_may_update_window() return true (because of the
-"after(ack_seq, tp->snd_wl1)" condition), and tcp_ack_update_window()
-then adds FLAG_WIN_UPDATE to the segment set of flags, even when
-there's no window update.
+skb_mpls_dec_ttl() decrements the u8 TTL before checking whether it
+expired. An incoming TTL of zero wraps to 255, causing the TC MPLS
+dec_ttl action to pass an expired packet instead of dropping it.
 
-Since FLAG_WIN_UPDATE prevents the segment from being considered as
-dup-ack (as it's part of FLAG_NOT_DUP), this can inhibit fast
-retransmit on non-SACK connections, making recovery very slow as it
-now entirely relies on RTO.
+Reject a zero TTL before the decrement while preserving the existing
+behavior for TTL one and valid TTL values.
 
-The "DUPLICATE ACKNOWLEDGMENT" definition of RFC 5681, section 2,
-says that lack of window update is a necessary condition for a dup ack:
-"(e) the advertised window in the incoming acknowledgment equals the
-advertised window in the last incoming acknowledgment.". Spurious
-window updates can thus prevent dup ack detection and, in the end, fast
-retransmit.
-
-Avoid this scenario by setting FLAG_WIN_UPDATE only when a window
-update actually occurs. Pure acks with SEG.SEQ > SND.WL1 can now
-be detected as dup-ack and trigger fast retransmission.
-
-Also, stop setting FLAG_WIN_UPDATE in tcp_ack()'s header prediction
-path. One of the conditions for header prediction to happen is that
-received segments don't trigger a window update. This flag update was
-thus wrong to begin with. Now that tcp_ack_update_window() sets
-FLAG_WIN_UPDATE only if a window update actually occurred, we need the
-header prediction path to stop reporting spurious window updates too.
-Otherwise BPF programs would get inconsistent window update information
-(CA_ACK_WIN_UPDATE) between fast an slow paths.
-
-Finally, add FLAG_SND_UNA_ADVANCED to the definition of FLAG_NOT_DUP.
-This is necessary for the case where an incoming segment acknowledges
-less than a full segment of the retransmit queue. Such segments were
-not considered dubious by tcp_ack_is_dubious() because of the spurious
-FLAG_WIN_UPDATE flag, which prevented the segment from being seen as a
-duplicate ack. Now that FLAG_WIN_UPDATE doesn't cover this scenario
-anymore, we need another way to mark these acks as non-duplicate.
-Adding FLAG_SND_UNA_ADVANCED to FLAG_NOT_DUP is the natural way of
-doing this, since, by definition, a segment advancing SND.UNA, even by
-a small amount, cannot be a duplicate ack.
-
-A side effect of this patch is that repeated zero window acks received
-from peer can now be considered duplicate acks (because of the the
-"|| !win" condition in tcp_may_update_window()). Therefore, they can
-now trigger fast retransmission and fast recovery, including congestion
-window reduction, when the peer is stalled. This is RFC compliant and
-shouldn't have any negative effect.
-
-Add packetdrill selftest. Before this patch, the 1001:2001 segment was
-retransmitted upon RTO, now it's sent right after reception of the
-third duplicate ack.
-
-Thanks to Tom Williams for the investigation help and initial
-reproducer.
-
-Reported-by: Tom Williams <Tom.D.Williams@MorganStanley.com>
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Guillaume Nault <gnault@redhat.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/6426d558e45fc6ab724c40af62e4a8793215dd8a.1793219189.git.gnault@redhat.com
+Fixes: 2a2ea50870ba ("net: sched: add mpls manipulation actions to TC")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261031114135.3784868-2-thnkslprpt@gmail.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_input.c                          |  6 +--
- .../tcp_bidir_fast_retransmit_nosack.pkt      | 42 +++++++++++++++++++
- 2 files changed, 45 insertions(+), 3 deletions(-)
- create mode 100644 tools/testing/selftests/net/packetdrill/tcp_bidir_fast_retransmit_nosack.pkt
+ net/core/skbuff.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index cdd918198d0e6..63fb1d5372030 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -103,7 +103,8 @@ int sysctl_tcp_max_orphans __read_mostly = NR_FILE;
- #define FLAG_DSACK_TLP		0x20000 /* DSACK for tail loss probe */
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 96286a16199b0..7a1dd29e80b8e 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6170,7 +6170,7 @@ int skb_mpls_dec_ttl(struct sk_buff *skb)
  
- #define FLAG_ACKED		(FLAG_DATA_ACKED|FLAG_SYN_ACKED)
--#define FLAG_NOT_DUP		(FLAG_DATA|FLAG_WIN_UPDATE|FLAG_ACKED)
-+#define FLAG_NOT_DUP		(FLAG_DATA|FLAG_WIN_UPDATE|FLAG_ACKED|	\
-+				 FLAG_SND_UNA_ADVANCED)
- #define FLAG_CA_ALERT		(FLAG_DATA_SACKED|FLAG_ECE|FLAG_DSACKING_ACK)
- #define FLAG_FORWARD_PROGRESS	(FLAG_ACKED|FLAG_DATA_SACKED)
+ 	lse = be32_to_cpu(mpls_hdr(skb)->label_stack_entry);
+ 	ttl = (lse & MPLS_LS_TTL_MASK) >> MPLS_LS_TTL_SHIFT;
+-	if (!--ttl)
++	if (!ttl || !--ttl)
+ 		return -EINVAL;
  
-@@ -3638,11 +3639,11 @@ static int tcp_ack_update_window(struct sock *sk, const struct sk_buff *skb, u32
- 		nwin <<= tp->rx_opt.snd_wscale;
- 
- 	if (tcp_may_update_window(tp, ack, ack_seq, nwin)) {
--		flag |= FLAG_WIN_UPDATE;
- 		tcp_update_wl(tp, ack_seq);
- 
- 		if (tp->snd_wnd != nwin) {
- 			tp->snd_wnd = nwin;
-+			flag |= FLAG_WIN_UPDATE;
- 
- 			/* Note, it is the only place, where
- 			 * fast path is recovered for sending TCP.
-@@ -3956,7 +3957,6 @@ static int tcp_ack(struct sock *sk, const struct sk_buff *skb, int flag)
- 		 */
- 		tcp_update_wl(tp, ack_seq);
- 		tcp_snd_una_update(tp, ack);
--		flag |= FLAG_WIN_UPDATE;
- 
- 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPHPACKS);
- 	} else {
-diff --git a/tools/testing/selftests/net/packetdrill/tcp_bidir_fast_retransmit_nosack.pkt b/tools/testing/selftests/net/packetdrill/tcp_bidir_fast_retransmit_nosack.pkt
-new file mode 100644
-index 0000000000000..5c66b7171d229
---- /dev/null
-+++ b/tools/testing/selftests/net/packetdrill/tcp_bidir_fast_retransmit_nosack.pkt
-@@ -0,0 +1,42 @@
-+// SPDX-License-Identifier: GPL-2.0
-+//
-+// Verify that non-SACK connections properly detect duplicate acks when mixed
-+// with other data segments from peer.
-+
-+`./defaults.sh`
-+
-+    0     socket(..., SOCK_STREAM, IPPROTO_TCP) = 4
-+   +0...0 connect(4, ..., ...) = 0
-+
-+   // Three-way handshake, SACK not supported by peer
-+   +0 > S  0:0(0) <mss 1460,sackOK,TS val 0 ecr 0,nop,wscale 8>
-+   +0 < S. 0:0(0) ack 1 win 65535 <mss 1000>
-+   +0 > .  1:1(0) ack 1
-+
-+   // Send 1000 bytes, peer acks everything
-+   +0 send(4, ..., 1000, 0) = 1000
-+   +0 > P. 1:1001(1000) ack 1
-+   +0 < .  1:1(0) ack 1001 win 65535
-+
-+   // Send 4000 more bytes
-+   +0 send(4, ..., 4000, 0) = 4000
-+   +0 > P. 1001:5001(4000) ack 1
-+
-+   // Receive first dup-ack (considering segment 1001-2001 was lost)
-+   +0 < .  1:1(0) ack 1001 win 65535
-+
-+   // Receive unrelated data segment from peer and ack it
-+   +0 < P. 1:11(10) ack 1001 win 65535
-+   +0 > .  5001:5001(0) ack 11
-+
-+   // Receive second dup-ack
-+   +0 < .  11:11(0) ack 1001 win 65535
-+
-+   // Receive another data segment from peer and ack it
-+   +0 < P. 11:21(10) ack 1001 win 65535
-+   +0 > .  5001:5001(0) ack 21
-+
-+   // Receive third dup-ack, which should trigger fast retransmit (without
-+   // waiting for RTO)
-+   +0 < .  21:21(0) ack 1001 win 65535
-+   +0 > .  1001:2001(1000) ack 21
+ 	lse &= ~MPLS_LS_TTL_MASK;
 -- 
 2.53.0
 
