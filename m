@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387458;
-	b=GbEoITgIU1rq/N1MN7GUXfqafMSGtaDulyGrCU+6mqmItE9qwLGikkhVcSnTyxol02Y4
-	 ukoh7HIZ5yn/Vrg/9mfa+mfERSpHID8pebrhskxKBsH6duSVuT18K7kNkI68jbZBy9KR4
-	 n7jul4layGqy7gS1aNM6/9cBSw609zeC5w5d98xsvUrDUQqJZATb0TSVt4sTkNQq22Pjt
-	 3o2RdICvpIfOvXTNisxzzcJRic75H6CNfiOrDl3KgUj9C0AEUQtMW6UozyczETdJO5/uC
-	 7seGePrg30QCe5gQwhfZrUyAx5ey71+Q2y8GTFvxD7mfdIKmyoq2UrBfin1T17FvUjQ==
+	t=1796387461;
+	b=czHsuqAQmYG9BdsJkE3xhyxm1EosV0eGR6eaZ8HqnhLjcAXMSR8BZIlZK8miLNuWVEvC
+	 vVjqlvnvp5mZmKYXv1n1qQ7CcRDrXMXzzPjCM4W+pp7XviXyOIO5AS1srffR+Ivbu4F32
+	 dvSBNgVStznM2D3yQ/G/26/K5cSiV6t18/O9/MJzL/S0iCQZuWRpSSCbpxabee13RqnfN
+	 mS4dPGZfUCaLGTe6Ow3D03g8ldTp0OdDiKzUlGWhevoRnkrx8xDwQXciiML6+ctOoOgIm
+	 FITztfcAIHCsG8GFBB+mjdfFrYYzUgzovyaAFkb7bovUjJLPM//xTRBrEviuZhc3PzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UHwORJsw682ruXX13sGnSNoH2+nXeGICZ5Pe+qUUxxU=;
-	b=liPHkp2DvdgPokwKDY+CcAHmDVYc+4HIqE1GRye3/2zv2L/PzOx624gfcrKpsVmNS08N
-	 RZG+AXvJVmwCkzSXi1B20LoZ8hiRKF+nLzrNo/B6aGohJVw8q2nW2SKMIcNo+71wrilih
-	 JW5Jt7JjptGodp2ieMiVCGFUlhTAZFDIf4le6USkeY4p/+VpsQzHqOGBIur2du1nCIymv
-	 bclcFBjtHh7qN2I/up1sTdDjKRxjh7iSzfQXwuRabZL5cLkwk3Lc54fgpZpSoa2+To1CI
-	 eVpUa5V3pb7KIL9/AM4b8FJefvuwDI2aUlwPgHaXFG3HfV2FTQ2aBDS1lRigjFeRvsg==
+	bh=jqniLgmSFDqOcuQWmHuWYD1wTmgHnOABvPO0bnWN9KQ=;
+	b=dSBux863kYxO8WDg6/tYwpbysGiUTiI8tpGmLGB8Ep7Nx6lSk4gqSIx4zWPHQEVDXdwv
+	 87+aLw/u/Tk+QPRnKdm3uLZ7mdcaUUG16NbR5DshxPfWuGgt3fAa2gITjKywCV6nZRK1z
+	 xWFqm3Emz5LF0ltgAcsU01/mEJAoMnhE+FX9aYmPdIJ9UxIcB5v893VPE5qylVdgSwSKH
+	 gErf5BZzshgSQt5VMIO8ra+0GQUqhIpVx1graoXGxWglfyiMY4+y0SagdMjVLfdrPKCh5
+	 Ttti3CMcKkof+Ga2Kzof4hO0gqU8rNG5jCVuvBL2eRfYQy0Hcs4ItyWhRcdXrQ/qKyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4jx1WKQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0XLOzvx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BCB606A322;
-	Fri,  4 Dec 2026 12:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23505606A322;
+	Fri,  4 Dec 2026 12:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4jx1WKQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2D31F000C2;
-	Fri,  4 Dec 2026 12:30:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0XLOzvx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E6BC1F0092C;
+	Fri,  4 Dec 2026 12:31:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387458;
-	bh=UHwORJsw682ruXX13sGnSNoH2+nXeGICZ5Pe+qUUxxU=;
+	s=korg; t=1796387461;
+	bh=jqniLgmSFDqOcuQWmHuWYD1wTmgHnOABvPO0bnWN9KQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y4jx1WKQ4Vdm8Qc43yByblsZvriSs4va7bobulfjXuEn8LnxiiucH9fejup9RBUpj
-	 kGBAzdp0eL0P0Oq7NOgyYOMFlZCo7ELzd5VZYlM13unD+cvjdiAJB3NKoKQLhpqc9a
-	 zll6iA75zDllRXBSuw15bGPeahh/xZ32dSpgBv8M=
+	b=k0XLOzvxjGwBaJMzF+v2rK299QNmhc4oxXPGyI+daTuwMUT/QHe8/iDRje/+KLXYB
+	 X4udB09mxwm5A32jsz1yUXwaeT1C58kYZ1BCAbaa4CWjz2IZ+jr88IS3uWDd2WsloA
+	 AG3NyFY/m18C8D1U+RcTfkYxEBWbyrcY+IDyuvoI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Horst Birthelmer <hbirthelmer@ddn.com>,
-	Jingbo Xu <jefflexu@linux.alibaba.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	Chengchang Tang <tangchengchang@huawei.com>,
+	Junxian Huang <huangjunxian6@hisilicon.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0252/1059] fuse: dont bump attr_version for async direct read completion
-Date: Fri,  4 Dec 2026 18:56:23 +0900
-Message-ID: <20261204100650.798916162@linuxfoundation.org>
+Subject: [PATCH 6.1 0253/1059] RDMA/hns: Fix missing CQE when UD QP use different SL
+Date: Fri,  4 Dec 2026 18:56:24 +0900
+Message-ID: <20261204100650.825569179@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,52 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jingbo Xu <jefflexu@linux.alibaba.com>
+From: Chengchang Tang <tangchengchang@huawei.com>
 
-[ Upstream commit fc60668db85584da911e5d0a65c8698628f98bba ]
+[ Upstream commit 3547f46c31993d41748f0f7936f9d4dc5b5d4b12 ]
 
-The attr_version counter should only be incremented when cached
-attributes are actually modified (as documented in commit 1fb69e781729
-("fuse: fix race between getattr and write")).  Async direct reads do not
-modify any cached inode attributes (size, mtime, ctime), so bumping
-attr_version in fuse_aio_complete() for reads is incorrect.
+Due to the hardware contraint, CQEs may be dropped when a UD QP
+sends with multiple SLs. Pin the SL to the value from the first
+post_send on the QP to avoid this issue.
 
-This unconditional bump causes a livelock when auto_inval_data is
-enabled together with writeback_cache: fuse_cache_read_iter() issues a
-FUSE_GETATTR before every read, but by the time the response arrives,
-an async DIO read completion has already incremented fi->attr_version
-past the snapshot taken before the request.  The GETATTR result is then
-discarded (attr_version race), fi->i_time is never refreshed, and every
-subsequent read triggers yet another GETATTR -- creating an infinite
-loop of useless round-trips.
-
-Fix this by only bumping attr_version for write completions, consistent
-with the synchronous DIO write path (fuse_write_update_attr) and the
-cached write path.
-
-Fixes: 01e9d11a3e79 ("fuse: add support of async IO")
-Reviewed-by: Horst Birthelmer <hbirthelmer@ddn.com>
-Signed-off-by: Jingbo Xu <jefflexu@linux.alibaba.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-[ sashal: Adjusted hunk context because this tree uses a local inode variable in fuse_aio_complete() where upstream uses mapping; the one-line io->write condition is unchanged. ]
+Fixes: 66d86e529dd5 ("RDMA/hns: Add UD support for HIP09")
+Signed-off-by: Chengchang Tang <tangchengchang@huawei.com>
+Signed-off-by: Junxian Huang <huangjunxian6@hisilicon.com>
+Link: https://patch.msgid.link/20260831020324.3540901-2-huangjunxian6@hisilicon.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[ sashal: Adjusted the struct hns_roce_qp hunk to add ud_sl_set after cong_type and kept the existing SL bounds check in fill_ud_av() ahead of the new SL latch. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/infiniband/hw/hns/hns_roce_device.h |  1 +
+ drivers/infiniband/hw/hns/hns_roce_hw_v2.c  | 15 ++++++++++-----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index 8290db2b4f13b..5d632a41ed496 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -719,7 +719,7 @@ static void fuse_aio_complete(struct fuse_io_priv *io, int err, ssize_t pos)
- 	if (!left && !io->blocking) {
- 		ssize_t res = fuse_get_res_by_io(io);
+diff --git a/drivers/infiniband/hw/hns/hns_roce_device.h b/drivers/infiniband/hw/hns/hns_roce_device.h
+index fec4084e2dfff..d22012dd4d469 100644
+--- a/drivers/infiniband/hw/hns/hns_roce_device.h
++++ b/drivers/infiniband/hw/hns/hns_roce_device.h
+@@ -653,6 +653,7 @@ struct hns_roce_qp {
+ 	struct hns_user_mmap_entry *dwqe_mmap_entry;
+ 	u32			config;
+ 	enum hns_roce_cong_type	cong_type;
++	bool			ud_sl_set;
+ };
  
--		if (res >= 0) {
-+		if (res >= 0 && io->write) {
- 			struct inode *inode = file_inode(io->iocb->ki_filp);
- 			struct fuse_conn *fc = get_fuse_conn(inode);
- 			struct fuse_inode *fi = get_fuse_inode(inode);
+ struct hns_roce_ib_iboe {
+diff --git a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
+index f57212698a70f..d61efee7ae8fe 100644
+--- a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
++++ b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
+@@ -425,7 +425,8 @@ static int set_ud_opcode(struct hns_roce_v2_ud_send_wqe *ud_sq_wqe,
+ 	return 0;
+ }
+ 
+-static int fill_ud_av(struct hns_roce_v2_ud_send_wqe *ud_sq_wqe,
++static int fill_ud_av(struct hns_roce_qp *qp,
++		      struct hns_roce_v2_ud_send_wqe *ud_sq_wqe,
+ 		      struct hns_roce_ah *ah)
+ {
+ 	struct ib_device *ib_dev = ah->ibah.device;
+@@ -439,7 +440,12 @@ static int fill_ud_av(struct hns_roce_v2_ud_send_wqe *ud_sq_wqe,
+ 	if (WARN_ON(ah->av.sl > MAX_SERVICE_LEVEL))
+ 		return -EINVAL;
+ 
+-	hr_reg_write(ud_sq_wqe, UD_SEND_WQE_SL, ah->av.sl);
++	if (!qp->ud_sl_set) {
++		qp->sl = ah->av.sl;
++		qp->ud_sl_set = true;
++	}
++
++	hr_reg_write(ud_sq_wqe, UD_SEND_WQE_SL, qp->sl);
+ 
+ 	ud_sq_wqe->sgid_index = ah->av.gid_index;
+ 
+@@ -489,12 +495,10 @@ static inline int set_ud_wqe(struct hns_roce_qp *qp,
+ 			  qp->qkey : ud_wr(wr)->remote_qkey);
+ 	hr_reg_write(ud_sq_wqe, UD_SEND_WQE_DQPN, ud_wr(wr)->remote_qpn);
+ 
+-	ret = fill_ud_av(ud_sq_wqe, ah);
++	ret = fill_ud_av(qp, ud_sq_wqe, ah);
+ 	if (ret)
+ 		return ret;
+ 
+-	qp->sl = to_hr_ah(ud_wr(wr)->ah)->av.sl;
+-
+ 	set_extend_sge(qp, wr->sg_list, &curr_idx, valid_num_sge);
+ 
+ 	/*
+@@ -5374,6 +5378,7 @@ static void v2_set_flushed_fields(struct ib_qp *ibqp,
+ 	hr_reg_write(context, QPC_SQ_PRODUCER_IDX, hr_qp->sq.head);
+ 	hr_reg_clear(qpc_mask, QPC_SQ_PRODUCER_IDX);
+ 	hr_qp->state = IB_QPS_ERR;
++	hr_qp->ud_sl_set = false;
+ 	spin_unlock_irqrestore(&hr_qp->sq.lock, sq_flag);
+ 
+ 	if (ibqp->srq || ibqp->qp_type == IB_QPT_XRC_INI) /* no RQ */
 -- 
 2.53.0
 
