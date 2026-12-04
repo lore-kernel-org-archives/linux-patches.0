@@ -1,53 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382949;
-	b=GpvUAjy/ngu5UflJ8N4PJ/BzywsskAdFD/XkbeGE8PtFub834bfTYx1ogrs0gSAQMEsX
-	 V9V4v/XeM7hsH8HMmY4L2OCTJpPUgJJ65skfqUw+BGMyWPev85dcrgvdLwG9NOWownf0i
-	 mc60EVxSLKWNHPpfx6OTs75PzVnBM2uCbEPH/J2gj5qI2ah0tWcP6Lkfz0K/IHlZktoct
-	 P5m08NsgJRK8v8h3E0rGf7604RC8EU3QhCwseBjdJVh0tSR0wPTS6JtBKy1mSW8fNxWx4
-	 p4itmYW5JOrL68P2tynQTt4vVbBmamiLGaxq7R7EarUDx38StPftuKrk2LIPfnp6y+g==
+	t=1796382951;
+	b=ShSsdBkca9cQqEAZ0A1gxsaJTwl7kFzGMMhrLuaHBtiRHdETFU5u2o1AAlYqCa4XRTbT
+	 e/TqPSllj0prglIhhkfVhluBJswTQrAPXeuIZFBHZ9ENfQKra/r1vv+jymdGGrXwDd2Q5
+	 hDdGIYmArC2bkx+TmfBq4TqJjAbrM3nDmnVT9YPn40cxRryB1/G40r2LqOgC+rWKqxt0d
+	 EFNLmxPuHBH/by6en9C1WK5oHZeU7z/kXMKhUx+bipNlLS5ZJoObwasjNa/iQe+n7InSO
+	 /vGIL0BNE7GA9beFVCsvhxgJQOnY9FhxUdNbnKGom/nxxx8GQm0zTkJxiSJbCdCUgIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L9H59puodEGJMN0MW437xV52axyMw4SNr76gaLimUd8=;
-	b=bPtjF+2gfpw6lTwKalE/7pY6koOeynQXxHfOau816fCgaB3YGQacJwxtDemPQOa7wmHH
-	 N1Eu0CW+F+NJCkFfFgXTTqTtQoVr+uj/raSCuJFIrs7BnRl4BhQRzXSXYizVQaFMitiZ7
-	 C3rzQIgpg0Mp+WqscQzdfvES2LSY5DHUQDsGpqOzqZab+LlV4dWxMhHTIf5dZAHlYopKV
-	 IUq+tTtXLahCPEkHXyngXo2ynrlgzo1ie7ZauuUCG95d28B3CkdtAF2bhkIGl1FrunRi5
-	 BywRRc8wPyEsQ8+96E1hHgB05EOaG+WwEcXvN2vGMiBrIYx2fRqBgL5Tmb/G6eOSP5w==
+	bh=r6vGOJ1fE5nMmaUG4O09J23py/ZffoulP2J0l7N4F/I=;
+	b=tqN1sPs+jRPXWyviPd6I4kZj1VJzoXcKFjlNL8WdyEuED9pJO78/9zXtcQTXc/TqIXic
+	 F3qGG76aXS0z3x6R+W609A25acnbzjDcJKej3fqsWew2J1rsYnpT17ucUGxMP/cV0cUdI
+	 3hIWt3AVIPQNw524OsNg9r8SrrvvpeKUk4uB2AG/WNStCnjm7aKEfH3bL0as1fjJdN4qv
+	 AoBa+0eMELrWWGVX2JeVgEBiQpUFVurW/ZLAWVjri/kUzEdYxYlpLX6/6A0IdOdRuvVXL
+	 PRBk6os5Bd8n1ifNq8VzENUkn7Xdc6EbX9vlFqgn9RXFYWgoWa37OJvYKV3JsxMg28Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="o/KEQ5hH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iE5cOuxh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E90606A322;
-	Fri,  4 Dec 2026 11:15:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BB7606A339;
+	Fri,  4 Dec 2026 11:15:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o/KEQ5hH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E311F000C2;
-	Fri,  4 Dec 2026 11:15:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iE5cOuxh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DD661F000C2;
+	Fri,  4 Dec 2026 11:15:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382949;
-	bh=L9H59puodEGJMN0MW437xV52axyMw4SNr76gaLimUd8=;
+	s=korg; t=1796382951;
+	bh=r6vGOJ1fE5nMmaUG4O09J23py/ZffoulP2J0l7N4F/I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o/KEQ5hHxNf3Q5+IWJ+EfbU3zCLM3aIUZOXNpwJuxjIKS21cG7g+hRkK1SAlZP0Lc
-	 w0TOiJeUbsunBTXt4i4MrkdIqYBMI6Se+xn6ed16zPa+YZfHXYphFXbw2GF3ZPW/7d
-	 u4vZfzPQAmbbxBz7aoQedIChYv7z+6zBg7bZw2Cs=
+	b=iE5cOuxhZRh/oejJmYnmUe2Yr8Pd3chOQf/LdamZe6XFPr6PSBXms0Xefiqzi4s5N
+	 bmOTehC4KK12W5AzHsV3lJijMhTObv2NI8Kz1BKxUSnToiKqAzaQQkASE4Rpypf/sm
+	 A6n0vvqXIJB0pIZA3/JRvcVk4YsupO7Y8paURx7A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christian Schmidbauer <opensource@grische.xyz>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Umang Pokhriyal <umangpokhriyall@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Peter Xu <peterx@redhat.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 661/703] net: stmmac: dwmac1000: stop hardware from dropping checksum-error packets
-Date: Fri,  4 Dec 2026 19:09:20 +0900
-Message-ID: <20261204100645.366647907@linuxfoundation.org>
+Subject: [PATCH 6.18 662/703] userfaultfd: validate the whole range before changing write protection
+Date: Fri,  4 Dec 2026 19:09:21 +0900
+Message-ID: <20261204100645.395877383@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,83 +76,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Schmidbauer <opensource@grische.xyz>
+From: Umang Pokhriyal <umangpokhriyall@gmail.com>
 
-[ Upstream commit 2dd48c4615a67ebb1762c2b0d79801be1949fcfb ]
+[ Upstream commit 28ae0385b638f095109d282b927ac1a51f75c530 ]
 
-When the checksum offload engine (CoE) is enabled, the dwmac1000 MAC
-silently drops any frame for which the engine detects a checksum error,
-before the driver sees it.
+mwriteprotect_range() checks each VMA as it walks the range.  When a later
+VMA is not registered for write protection, or is a hugetlb VMA the range
+is not aligned to, the call fails after the earlier VMAs were already
+changed.  When unprotecting, userfaultfd_writeprotect() then skips
+wake_userfault(), so threads blocked on those pages are not woken although
+the pages are writable again.
 
-This breaks VXLAN over IPv6 with zero UDP checksums, which RFC 6935 and
-RFC 6936 allow for tunnels.
+An unprivileged process can trigger this with a range that spans an
+unregistered VMA.  It hasn't been seen in practice; it was found while
+reviewing the userfaultfd range ioctls with an LLM.
 
-Set DMA_CONTROL_DT so that such frames are delivered instead of dropped,
-as commit fe4042797651 ("net: stmmac: dwmac4: stop hardware from
-dropping checksum-error packets") did for dwmac4. CoE remains enabled,
-so the driver still sees the error status and marks the skb
-CHECKSUM_NONE for the stack to verify.
+Validate the whole range first, as mrwprotect_range() already does.
 
-Set the bit only with enhanced descriptors. The normal descriptor parser
-does not report a checksum-only error to the stack, so cores that use
-it keep dropping such frames in hardware anyway.
-
-Tested on an Aruba AP-325 (ipq806x-gmac-dwmac) with Rx checksum offload
-on.
-
-Link: https://lore.kernel.org/all/20250625132117.1b3264e8@kernel.org/
-Link: https://github.com/freifunk-gluon/gluon/issues/3783
-Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
-Cc: <stable@vger.kernel.org> # 6.6.x: ee0aace5f844: net: stmmac: Correctly handle Rx checksum offload errors
-Cc: <stable@vger.kernel.org> # 6.6.x
-Signed-off-by: Christian Schmidbauer <opensource@grische.xyz>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261114133640.3285413-4-opensource@grische.xyz
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adjusted the header hunk for the existing two-line DMA_CONTROL_DT comment and define, and the C context line has csr6 |= DMA_CONTROL_RSF; without DMA_CONTROL_DFF. ]
+Link: https://lore.kernel.org/20261104093457.152245-1-umangpokhriyall@gmail.com
+Fixes: a1b92a3f1498 ("mm/userfaultfd: support WP on multiple VMAs")
+Signed-off-by: Umang Pokhriyal <umangpokhriyall@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: <stable@vger.kernel.org>
+[ sashal: Adapted to the older tree by using is_vm_hugetlb_page() instead of vma_is_hugetlb() and dropping the static qualifier from the mwriteprotect_range() hunk context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac1000.h     |    3 +--
- drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c |    8 ++++++++
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ mm/userfaultfd.c |   21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
-@@ -206,8 +206,7 @@ enum rx_tx_priority_ratio {
- #define DMA_BUS_FB	  	  0x00010000	/* Fixed Burst */
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -961,21 +961,26 @@ int mwriteprotect_range(struct userfault
+ 	if (atomic_read(&ctx->mmap_changing))
+ 		goto out_unlock;
  
- /* DMA operation mode defines (start/stop tx/rx are placed in common header)*/
--/* Disable Drop TCP/IP csum error */
--#define DMA_CONTROL_DT		0x04000000
-+#define DMA_CONTROL_DT		0x04000000	/* Disable Drop of TCP/IP csum errors */
- #define DMA_CONTROL_RSF		0x02000000	/* Receive Store and Forward */
- #define DMA_CONTROL_DFF		0x01000000	/* Disaable flushing */
- /* Threshold for Activating the FC */
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
-@@ -15,6 +15,7 @@
- #include <linux/io.h>
- #include "dwmac1000.h"
- #include "dwmac_dma.h"
-+#include "stmmac.h"
- 
- static void dwmac1000_dma_axi(void __iomem *ioaddr, struct stmmac_axi *axi)
- {
-@@ -153,6 +154,13 @@ static void dwmac1000_dma_operation_mode
- {
- 	u32 csr6 = readl(ioaddr + DMA_CHAN_CONTROL(channel));
- 
-+	/* Deliver checksum-error frames only with enhanced
-+	 * descriptors, because the normal descriptor parser does not
-+	 * report a checksum-only error.
++	/*
++	 * Validate every spanned VMA before changing any of them, so an
++	 * invalid range is rejected without changing part of it.
 +	 */
-+	if (priv->plat->enh_desc)
-+		csr6 |= DMA_CONTROL_DT;
-+
- 	if (mode == SF_DMA_MODE) {
- 		pr_debug("GMAC: enable RX store and forward mode\n");
- 		csr6 |= DMA_CONTROL_RSF;
+ 	err = -ENOENT;
+ 	for_each_vma_range(vmi, dst_vma, end) {
+-
+-		if (!userfaultfd_wp(dst_vma)) {
+-			err = -ENOENT;
+-			break;
+-		}
++		if (!userfaultfd_wp(dst_vma))
++			goto out_unlock;
+ 
+ 		if (is_vm_hugetlb_page(dst_vma)) {
+-			err = -EINVAL;
+ 			page_mask = vma_kernel_pagesize(dst_vma) - 1;
+-			if ((start & page_mask) || (len & page_mask))
+-				break;
++			if ((start & page_mask) || (len & page_mask)) {
++				err = -EINVAL;
++				goto out_unlock;
++			}
+ 		}
++	}
+ 
++	vma_iter_set(&vmi, start);
++	for_each_vma_range(vmi, dst_vma, end) {
+ 		_start = max(dst_vma->vm_start, start);
+ 		_end = min(dst_vma->vm_end, end);
+ 
 
 
