@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385176;
-	b=1medUvrshQ2r5DqKQ9C5OHp0YFhl+wpOyVidXtM4YOCv6r1coC9fXUfvZaElcKF281fV
-	 msBd+mVKSDOkEcADjht0w+Ae/wxMfQhSvs+rpYNWoFdcL6i9zG5sU0WbvkBAa2YyORVBt
-	 tR7GmudgO8Jk5Re/mJ4WANOOQ/CaA6LIqXE6dYtTARFQS8lWyR+7n/shGycfWbz8seiYh
-	 /+HWZNc6yzv0eTRXLaAHqm35hYKeOwLak6jy0DDGWXfl4YmCuhqFXfs6P0leOPbhmZwcw
-	 NdYRIC+GLneO3D0xU87yYVsS+JNZX08e7Ci7uDSwObM0w/sMxXYrrffzZzJJtjJn9mg==
+	t=1796385179;
+	b=xgAVb6QtK7Uz4xXzshSjGQdbZSSipai6BsmHyo550FJ69v/ybs2Cr09hh1Cn+KSKuMWp
+	 aZ1gtt5xRLbwRHRNTUUqBizoNx9qp3yGJXYPs/0IOEffRRKrvSRoyIaP9joseYc5HRs7x
+	 U9axHUNaopgRG0EdfIihkyW3h7yBUjma+mGJ+YoHdIw0+XfjNRkrGyGUflsW44Z7fcyMb
+	 NIXluMFWwslpAfHEiLN3JormO+By535cLgOt7LPI3dCieNxfjuSmjYj/4kOND4ttksH33
+	 6eqT3tYw7rcP+hm59XbsifNxFg2jItZ2+x16okeMY39dLiA21I/vtuQiLAas0ZzJibw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385179;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G42405Uc45fJcb5r5TH3kRsCMNs4vTvVw/D0g6mpMOg=;
-	b=3ZVpheLKe6x5tzR0PqP+HcwFslr3wt0Xk7+TV/jIaq52UVNWWb/fTrWNA03x7/lElqb6
-	 OHKlXh2Cn7qv3nraj4bsZxavbkIZr5Dl0yIvzEX0SDq1rVpW4PNi1pev6pKu58bz60B7P
-	 3EooGSiNl5OKFV8zQKG6wBJPuWKT2UYh46R87SHftK0DXJ1C5XaR4zX1ZZu0wJ6THKyLl
-	 y+PN+LoS8LMJc4s25zTHIzT63Xst/0QRKNh53tMS5z9G/7hEt7Tk5gh5VJraSAGpNtGIN
-	 xj2LJvln2JjTMwingBz9ZUwfF5pPnqs2oL1wYDsxtNiiJrhSenqgV+ra1o3lLYtEQnA==
+	bh=9LFQOJW4jn8VoGYFmUpc8yyqaLK7nPfMngO/OFs62BA=;
+	b=XGG0/ghcpKb8qR1eRmRgNPwsvuYU1bb3S1UFLFaWj+OJK9ei5HlYvFwyvokGrYC/If6r
+	 iw5CdIQ/DbCT8/QgzwJyoWMJ2X9mQqTeHaMBRmkCfgMU9ej9dCHGZtrvvnsb4XpIadj9P
+	 PaFz9hHIG4bZL9ntABZuhn7FQyH21yTCZ2Zb77izIfNxX0dvGAr2YoriGQMDZTudYi5Dh
+	 ooD6XbD1negddDf4UKxWTS7Ta9S3pIAY1ARs6/p1fAVYsfWFObl5aimaZMtQoUgK875+I
+	 6AXRe5e66PkYpKnxS8GZyUQm2Z6NVc+G5tFXAYKQTVFO++NU/yhVzFEH/1AwLh/P5hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gfeFegjX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dt8WH7tn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC18606A322;
-	Fri,  4 Dec 2026 11:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E570A606A322;
+	Fri,  4 Dec 2026 11:52:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gfeFegjX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB39E1F000C2;
-	Fri,  4 Dec 2026 11:52:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dt8WH7tn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 287FC1F000CE;
+	Fri,  4 Dec 2026 11:52:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385176;
-	bh=G42405Uc45fJcb5r5TH3kRsCMNs4vTvVw/D0g6mpMOg=;
+	s=korg; t=1796385178;
+	bh=9LFQOJW4jn8VoGYFmUpc8yyqaLK7nPfMngO/OFs62BA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gfeFegjXyp3GV+OJlS8JHAvMbP89JsHxQIh2M8tiEnKl1DuveQateono8v0eZOXuJ
-	 GCDl5CtvBZUEynl1H4WytxQ3q4RzaSPIAczVRI5gG/OMz6EMws4qgNN8W9jdAieo8O
-	 zsd2bR128sRLBa5111Uzg380iFKpgGS+4LiGwsxc=
+	b=Dt8WH7tnX54dMoikwA0HbrYypo0Bzt3oyctL8FhS4ETWuY/pNUnTrhabwhNPMFAwc
+	 eFcsRAMaT7uaFcD8DmwFkonIEJh3K+3URdgXynfbDFEeQQiwuSMewSAhO4yv3MV+6R
+	 d4mtzcmIb4ehSX4nEgVKLmX92udUitqhb9o8L6Hg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chi Zhiling <chizhiling@kylinos.cn>,
+	Sashiko <sashiko-bot+sashiko@kernel.org>,
+	Henry Hu <huhai@kylinos.cn>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0449/1167] exfat: fix used_clusters accounting during cluster allocation
-Date: Fri,  4 Dec 2026 18:57:56 +0900
-Message-ID: <20261204100713.709528886@linuxfoundation.org>
+Subject: [PATCH 6.6 0450/1167] ksmbd: fix iface_list use-after-free during server reset
+Date: Fri,  4 Dec 2026 18:57:57 +0900
+Message-ID: <20261204100713.735263272@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,67 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chi Zhiling <chizhiling@kylinos.cn>
+From: Henry Hu <huhai@kylinos.cn>
 
-[ Upstream commit cb9dbf8a4e34b4fdf311598835ab4d76ed7e07c1 ]
+[ Upstream commit d34d38ab0c62fe4eb9e746420c554e6d0e6f54db ]
 
-In the current exfat_alloc_cluster(), p_chain->size is incremented as
-each cluster is allocated so that the partially allocated chain can
-be freed by __exfat_free_cluster() on the error path.
+ksmbd_find_netdev_name_iface_list() walks iface_list for
+fsctl_query_iface_info_ioctl(), which holds RTNL. But during server
+reset, ksmbd_tcp_destroy() unlinks and frees the entries without RTNL,
+and queued SMB requests can still be running at that point. So an
+FSCTL_QUERY_NETWORK_INTERFACE_INFO request can therefore race with
+interface destruction and dereference a freed entry. With debug-only
+instrumentation to make the race deterministic, KASAN reports:
 
-However, sbi->used_clusters is still updated only after all clusters
-have been allocated, while __exfat_free_cluster() unconditionally
-subtracts the number of freed clusters from sbi->used_clusters.
-Therefore, when allocation fails partway through, the partially
-allocated clusters are subtracted from sbi->used_clusters even
-though they were never added to it. This corrupts the free-space
-accounting and can cause sbi->used_clusters to underflow.
+   BUG: KASAN: slab-use-after-free in
+   ksmbd_find_netdev_name_iface_list
 
-Increment sbi->used_clusters together with p_chain->size as each
-cluster is allocated. This keeps the accounting consistent with
-__exfat_free_cluster() on both the success and error paths.
+   ksmbd_find_netdev_name_iface_list
+   fsctl_query_iface_info_ioctl
+   smb2_ioctl
+   handle_ksmbd_work
 
-This issue is caught by generic/476 with 256k cluster size:
+   Freed by:
+   kfree
+   ksmbd_tcp_destroy
+   ksmbd_conn_transport_destroy
+   kill_server_store
 
-    Ran: generic/476
-    Failures: generic/476
-    Failed 1 of 1 tests
+The fix is to detach iface_list to a temporary list under RTNL, then drop
+RTNL before cleanup because the following cleanup may block and hold RTNL
+for a long time.
 
-    *** fsck.exfat output ***
-    ERROR: <path>: more clusters are allocated. truncate to N bytes
-    ...
-    /dev/vdc: corrupted. directories 331, files 526
-    /dev/vdc: files corrupted 9, files fixed 0
-    *** end fsck.exfat output ***
-
-Fixes: d5c514b6a0c0 ("exfat: fix the newly allocated clusters are not freed in error handling")
-Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
+Fixes: b2d99376c5d6 ("ksmbd: browse interfaces list on FSCTL_QUERY_INTERFACE_INFO IOCTL")
+Reported-by: Sashiko <sashiko-bot+sashiko@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260911163516.6403-1-15815827059%40163.com
+Assisted-by: LLM
+Signed-off-by: Henry Hu <huhai@kylinos.cn>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Dropped the local sbi->used_clusters += num_alloc; line and its trailing blank line instead of upstream's p_chain->size form, since this tree has no done: label. ]
+[ sashal: Dropped the ksmbd_tcp_stop_listener() context line from the ksmbd_tcp_destroy() hunk, since that helper doesn't exist here; the rest of the fix is unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/exfat/fatent.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ fs/smb/server/transport_tcp.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/fs/exfat/fatent.c b/fs/exfat/fatent.c
-index e5f4ce8c38e1a..c25613fe4d948 100644
---- a/fs/exfat/fatent.c
-+++ b/fs/exfat/fatent.c
-@@ -402,13 +402,12 @@ int exfat_alloc_cluster(struct inode *inode, unsigned int num_alloc,
- 			}
- 		}
- 		p_chain->size++;
-+		sbi->used_clusters++;
+diff --git a/fs/smb/server/transport_tcp.c b/fs/smb/server/transport_tcp.c
+index 31a241043fb46..8d12b26c94b33 100644
+--- a/fs/smb/server/transport_tcp.c
++++ b/fs/smb/server/transport_tcp.c
+@@ -681,10 +681,15 @@ static void tcp_stop_kthread(struct task_struct *kthread)
+ void ksmbd_tcp_destroy(void)
+ {
+ 	struct interface *iface, *tmp;
++	LIST_HEAD(iface_list_to_free);
  
- 		last_clu = new_clu;
+ 	unregister_netdevice_notifier(&ksmbd_netdev_notifier);
  
- 		if (p_chain->size == num_alloc) {
- 			sbi->clu_srch_ptr = hint_clu;
--			sbi->used_clusters += num_alloc;
--
- 			mutex_unlock(&sbi->bitmap_lock);
- 			return 0;
- 		}
+-	list_for_each_entry_safe(iface, tmp, &iface_list, entry) {
++	rtnl_lock();
++	list_splice_init(&iface_list, &iface_list_to_free);
++	rtnl_unlock();
++
++	list_for_each_entry_safe(iface, tmp, &iface_list_to_free, entry) {
+ 		list_del(&iface->entry);
+ 		kfree(iface->name);
+ 		kfree(iface);
 -- 
 2.53.0
 
