@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382340;
-	b=BdnUeuijLrct9WuwEfrhj/X2xvCUAS431HGrXz9Y80FGwP7QTf4rACRMdha0PIf82S7G
-	 PSx8ByuHOt98qgKBindc8RYFJKBOeB76T3I3ryOrGzqt666ATJLRi9Z3ZyG0KBq8v2qA3
-	 cjgnaPpc54RepcI1eAWuU3xYPfAXHYQ4VNQUxUoV7KA3zvAlfEKzCvxQYMG3nC9ebWE09
-	 kcuekcCNv1qHT4V9UB0e0/6cb4tFh1UIJqECzebQrvwAOEnR2N/Usl/Nrm3A5MG/ZMuCN
-	 IXbcx6lYHPuQpTWfg+lrdppibkOfbD7iS8cuAuhpBdYnmPJApYvx95vcPZpcvWFREJQ==
+	t=1796382343;
+	b=w/H2wvAa57IaNJ8YFFLFZX4bbkYQO3x05Ca6SuLJiGbGDSIwI0P4X9ybogQWA+A08plw
+	 jENrSCfBTdej0EA82FtoGfR2pJZnnpl/XwAdn143Wkq9eZo2gpUkJ4reGulgCr0ZsrKaV
+	 fceyBSIXKw0iMn6QPtOSn4sgmwr4vC1lfjCdVdKw2XtVNgsDUf+BBoqp9TVfC3GwKLqwm
+	 emhAXQri+XZBZKEu85nWw4HIHTXI4suwYId3zgIiuLZf4IwDbAA8/LgTwqecKx4rVuxlI
+	 uVofoqL+e3tAEeGdt2RSueQJI4D+fb/5PISwtrU2mRArmg/P795g8QOKMVDsX8U+r1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382343;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pDphmeUuGql4hE8Qcx6wz4166jQeP9l2KvcaL6mfuV0=;
-	b=tdt//OlgRlLiseMildGYPy/i8J68p2KEcjriTv3f39+FFQih5/KhfyXQSRxgiTgcX/Vl
-	 Ak89IXc8B/auAEzml6a4sRG9FWpsjbcc0GPFBL2av6pVoiNxshKahV1nPFq8jsRvu/IYZ
-	 Vj8V248KZeYS8Sm/bQx3EgAxcxYB2aGKhDc2lTrkFb7YN/IyBA3BWeQe96c7VDSqES6ra
-	 9/xQWKT/erG+jXUeFUohUAGa+pqpFeyLUw3mg3v0n1qwKP+fXnMg2F84IFx1rjk3vQXuO
-	 QXITnstSXQNMWJf4b5zWNjgZpTZ0pLFhsRkGrYZLUq0t1tT7fAyxylUmt51SfHKWNuQ==
+	bh=KU0i7oyNIv1bO/kAXzGqJ8NzAZ48UrR8cY5S79QX9To=;
+	b=KFcwoYEnTryprHEmIm7966juEXeT3PMHw/woBSPHMsnvC73qXW4t5xtByvn31tfxQkpO
+	 xV3skB1UvrTbHq6q4F9E1ctfxbHYQx6AlC5mE7iV5sF3YDVWI2e9FiqZTrn8E0aFW/foX
+	 3XHSqJZGG8RcI5ZSva9cRIUklDMRndysQIBfmtsKFs4mUUazOfiW7k6lootGh7K4VvoQO
+	 eL97mAgMlh8T2ycb20ceWik/LRu6jwSbmwfixV5gupd14CHrgC2Gcu7NJkxgBV1MKYgIh
+	 EE048/Cy6YPWg7CYVJq6aRVRqAsss7V0yBTXmHalpzNtZ4c69dSxzRUHoATpe/8uCLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zvJyoqKr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hlC+YznT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCA4606A32C;
-	Fri,  4 Dec 2026 11:05:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41974606A322;
+	Fri,  4 Dec 2026 11:05:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zvJyoqKr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FBA31F000CE;
-	Fri,  4 Dec 2026 11:05:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hlC+YznT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BEED1F000C2;
+	Fri,  4 Dec 2026 11:05:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382340;
-	bh=pDphmeUuGql4hE8Qcx6wz4166jQeP9l2KvcaL6mfuV0=;
+	s=korg; t=1796382342;
+	bh=KU0i7oyNIv1bO/kAXzGqJ8NzAZ48UrR8cY5S79QX9To=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zvJyoqKrdVn+lFJ3SXoKLgG6ysVRdKWgOPql4TG+qHO3NyJ3o+MstYNWeMk36f0Zv
-	 42MGo2pRUEZUS/mKIKd49Z7EjZhlF8gR2fxraz2u41036WqXd5ivppJ7A+idnvTPrK
-	 1L5/EkvbUdEt6qimQAQ/yCIWZG4iP5Lx9zIUrLLI=
+	b=hlC+YznTkWfmL/4VK13E3OWxonKw/tBlOCekzGUM2sqJhzokNMbP+cKD/XqJ73SOk
+	 1F64v0qELyhj5bnj+F1U2Ma/h3F2/7wuKC2wDHJN64uoiI4Q2ZSW6IYxgKYK25RA/M
+	 IEUt3NCwxN+mtmv13qdFP0makgeB64JGW7V731/4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.18 405/703] Bluetooth: hci_qca: clear qca_memdump when discarding dump packets
-Date: Fri,  4 Dec 2026 19:05:04 +0900
-Message-ID: <20261204100638.609046123@linuxfoundation.org>
+	Aristeu Rozanski <aris@redhat.com>,
+	Andrew Luebke <andrew.luebke@gmail.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>
+Subject: [PATCH 6.18 414/703] EDAC/i5000: Fix slot number passed to determine_mtr()
+Date: Fri,  4 Dec 2026 19:05:13 +0900
+Message-ID: <20261204100638.845242002@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,48 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Aristeu Rozanski <aris@redhat.com>
 
-commit 45a25a1bfd267d9e420119a48e5291d7882395df upstream.
+commit a088b092a8962db62327690ae2d0d68827e81229 upstream.
 
-qca_controller_memdump() frees qca_memdump when a memdump packet with a
-non-zero sequence number arrives while QCA_MEMDUMP_COLLECTION is not
-set, but leaves qca->qca_memdump pointing at the freed object.
+When the logic mapping branch/slot/channel was reworked back in
 
-The next run of the work reads the stale pointer into its local
-variable, skips the allocation and uses the freed memory.  Another
-packet with a non-zero sequence number frees it a second time, and a
-packet with sequence number 0 writes ram_dump_size, current_seq_no and
-received_dump into it.
+  64e1fdaf55d6 ("i5000_edac: Fix the logic that retrieves memory information")
 
-The original code cleared the pointer here; the assignment was dropped
-when the condition was changed to test QCA_MEMDUMP_COLLECTION.  All
-other places that free the structure clear the pointer.
+i5000_init_csrows() was not updated and kept passing twice the number
+of slots to determine_mtr(), which leads to accessing past the end of
+i5000_pvt.b1_mtr[]. This was found by KASAN.
 
-A controller that sends two memdump events without a leading sequence
-number 0 can trigger a use-after-free or double free of a kmalloc
-object.
-
-Found by LLM-assisted source review.
-
-Fixes: 06d3fdfcdf5c ("Bluetooth: hci_qca: Add qcom devcoredump support")
+Fixes: 64e1fdaf55d6 ("i5000_edac: Fix the logic that retrieves memory information")
+Signed-off-by: Aristeu Rozanski <aris@redhat.com>
+Signed-off-by: Andrew Luebke <andrew.luebke@gmail.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Tested-by: Andrew Luebke <andrew.luebke@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Link: https://lore.kernel.org/all/20220921181009.oxytvicy6sry6it7@redhat.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/bluetooth/hci_qca.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/edac/i5000_edac.c |    4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1130,6 +1130,7 @@ static void qca_controller_memdump(struc
- 		if (!test_bit(QCA_MEMDUMP_COLLECTION, &qca->flags)) {
- 			bt_dev_err(hu->hdev, "QCA: Discarding other packets");
- 			kfree(qca_memdump);
-+			qca->qca_memdump = NULL;
- 			kfree_skb(skb);
- 			mutex_unlock(&qca->hci_memdump_lock);
- 			return;
+--- a/drivers/edac/i5000_edac.c
++++ b/drivers/edac/i5000_edac.c
+@@ -1250,14 +1250,12 @@ static int i5000_init_csrows(struct mem_
+ 	struct i5000_pvt *pvt;
+ 	struct dimm_info *dimm;
+ 	int empty;
+-	int max_csrows;
+ 	int mtr;
+ 	int csrow_megs;
+ 	int channel;
+ 	int slot;
+ 
+ 	pvt = mci->pvt_info;
+-	max_csrows = pvt->maxdimmperch * 2;
+ 
+ 	empty = 1;		/* Assume NO memory */
+ 
+@@ -1268,7 +1266,7 @@ static int i5000_init_csrows(struct mem_
+ 	 * to map the dimms. A good cleanup would be to remove this array,
+ 	 * and do a loop here with branch, channel, slot
+ 	 */
+-	for (slot = 0; slot < max_csrows; slot++) {
++	for (slot = 0; slot < pvt->maxdimmperch; slot++) {
+ 		for (channel = 0; channel < pvt->maxch; channel++) {
+ 
+ 			mtr = determine_mtr(pvt, slot, channel);
 
 
