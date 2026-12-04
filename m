@@ -1,50 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388379;
-	b=oXJldw+6wzeH5ZnPWNjGea61S8mITt9lnlbDd14TIKI4wCK1zrBa2z9UnszoZxi4h+tu
-	 5EDmUicpbIbL8XDi2koGvIjXvRnoQDkJy7u6XSRc0D9ct+eC75hdBds3B6uT/4qOxj/vi
-	 GFzLLFuUxsyrUvyEIW59b5F9j+jHrkw0Fc8tdDuBtTeYUXL6IkeCJ/IJUBzNNOdnc8IKR
-	 NGk9LEi17aG6Url/8Nyr9cnkyhzHMGhanNbjVel0DiKJkE6wOVO8tA9Sbxeg08t2PYWQM
-	 Mzbn+E7hbNImBooDzxWIodM04jx1ANuYT4O3ht8bVgOpnpG788gn+1fUNaMQaNxwvpA==
+	t=1796388382;
+	b=bOaOaEI79RRqFD+BdwM2z1gIWVcwbqBjlsxBj+QgJaf/hqG9oxOu+eYvxJ76vAwboIek
+	 biO11WCa93o58Bn370ynXIKYwxPClOdOAezQ7NI8FbB6hqV/jOtMcsWBZAcXk2596JXjN
+	 dzIhubEVSWHFOVO14HUwAMTIbf12ASH4yUSfKotEdFusB3qDKKfQLZgEJYbrNlpE3pTq8
+	 uutIR7a4E380xJ2nbqkcUwE57mO7WAWcVCCM+xst/AxJTUvLbmZnjURj+sz2IiRGixjrf
+	 XYowX4ZikvCkh3Yz7n0t6Bj6Y5fxhaX791wzz5sHXDR4yijheivjwnSs2LeYsvQEwrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mvbyBCjlAW0PiRGwHz3QhAIIEmCP3bAXsHMmDUeTh2Q=;
-	b=09D2i6pOy1nX54iznwQyHjnF7wFpOwcqaZBYW+pDKHbc/cHQ5cLd6FoUdl6Ba4O33iPP
-	 +1KQsaeLwOPVBe9FV1UZL2giEoJkKdB4NLD4o8WctcKGzIgLVfLa9Mgmt4KI00iFNQQji
-	 q1o1pRZBylcGeZvUfJUzq4gzc9hbl2wIA4kccrTCEGC3WdEGNwrFVEYcFVmCPLCZ07pcM
-	 S+3tssAlr0bzAPFWdODclbB2TcyG0reWtZdADxkI3bjDCVMm2LAQ4DhE6YTZflm9IJPfT
-	 Kbms1yz3xzfWLjxldqly2GX0m1ARdz6VqqLpNEV8RRVpliDbFk7wBKTgZBl5YHXVWDg==
+	bh=tMq94FTBebdp9AIF0hUOru/Fm4FhRO4IfVhtL7zkVwk=;
+	b=xKXXT8GyqFhOdOyJwkfM0aCK+aHw6eglYhje+G+bljklPs9Rc0Dx0bgQp6/UlEwmlxgV
+	 r/3EaBj9NTvq8I5+wLiJWJZZW1IZM/kL3dONefdF0p4rlpe8LJgiz4d5/MUlo0MIo++4a
+	 RKkgOvvzyeUBbKC92HdMuk6IP1dIMKQKU/k2Z5Cv5923kiwcsYrFRzRK7YtP06EocPozk
+	 qU4LB7xF0qEtJ1jm/8RYQ0cZmjgpJTdt9ipQGcfq/RJqC8WucbW6Zu8libEpix5Xmt8Og
+	 Eix47iuvfyXHR3vfWrKtUDN32r3M7wlLpIbI77Bx7BWF71Agk4u6aNajQd0P82TQNsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJMPdlCk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sgifqOwX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9205A606A32D;
-	Fri,  4 Dec 2026 12:46:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9B2606A322;
+	Fri,  4 Dec 2026 12:46:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJMPdlCk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59621F00939;
-	Fri,  4 Dec 2026 12:46:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sgifqOwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57551F00897;
+	Fri,  4 Dec 2026 12:46:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388379;
-	bh=mvbyBCjlAW0PiRGwHz3QhAIIEmCP3bAXsHMmDUeTh2Q=;
+	s=korg; t=1796388382;
+	bh=tMq94FTBebdp9AIF0hUOru/Fm4FhRO4IfVhtL7zkVwk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EJMPdlCkdFzmIzwf9JtwjMnvMsZbI9PxkJ1THy21I/KhVMR2lQ2Pn9kZ6q8VzzNgZ
-	 plDSkIJKKRDpPWSva64Ze0ZJ3PZvhWDfNzhgI9EA1HTlItIqpEHqCF+wEay2MvmG+d
-	 hePwyi5iFoCNAQxRMPprCA5MkUE0L7t04R/nL/t8=
+	b=sgifqOwXIsL/VoXpRgGBIAzU7m9YlVFOZ39LiAUM51SbsRbBpLTBTkCBT9xVpHvcy
+	 qgSpwgnFOJ5gzR/jJsCr77AocWMu27FlnTCFzk9lbvPaERO0fhflomjNCbL2YHNIbo
+	 JnluPubnFIa9E/TUY466LrniUSF85zWlE9fIvbH8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: [PATCH 6.1 0591/1059] tty: fix misapplied compat_ptr() in tty_compat_ioctl()
-Date: Fri,  4 Dec 2026 19:02:02 +0900
-Message-ID: <20261204100659.454208775@linuxfoundation.org>
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	McKenna Fan <blue_sun@tuta.io>,
+	Quinn Schive <quinnschive@hotmail.com>,
+	Bruno Filipe <bmilreu@gmail.com>,
+	Maciej Zonski <me@zonni.pl>,
+	Rishabh Jain <rishabh.jain1198@gmail.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>
+Subject: [PATCH 6.1 0592/1059] usb: pci-quirks: always assert xHCI OS ownership
+Date: Fri,  4 Dec 2026 19:02:03 +0900
+Message-ID: <20261204100659.478457366@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,44 +72,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+From: Rishabh Jain <rishabh.jain1198@gmail.com>
 
-commit 895dc0eaa2779ff46a0b2a20b5ce9eb0b1125cb2 upstream.
+commit 5550405351199fe78f4a3cd606c07f5ad7220e1b upstream.
 
-Since commit f0193d3ea73b below, `cmd` was converted with compat_ptr(),
-while `arg` was passed to ld->ops->ioctl() unmodified. Fix it so `cmd`
-stays `cmd` and `arg` gets converted through compat_ptr() as intended.
+The xHCI ownership protocol requires the OS driver to assert the HC OS
+Owned semaphore before using the host controller, then wait for HC BIOS
+Owned to clear if firmware owns it.
 
-Notes:
-2) compat_ptr() did nothing to `cmd`, provided it is uint,
-1) compat_ptr() is no-op everywhere (was different on s390 before
-   8e0b986c59c6 ("s390: Remove compat support")),
-3) `arg` might not have been chopped correctly until 8e0b986c59c6. But I
-   am not sure why noone noticed all those (7) years (from f0193d3ea73b
-   to 8e0b986c59c6)?
+quirk_usb_handoff_xhci() currently asserts OS Owned only when BIOS Owned
+is already set. If firmware leaves BIOS Owned clear, Linux uses the xHC
+while both ownership semaphores remain clear.
 
-Fixes: f0193d3ea73b ("change semantics of ldisc ->compat_ioctl()")
-Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-Cc: stable@vger.kernel.org # applicable from 4.20 to 6.18 incl
-Assisted-by: LLM
-Link: https://patch.msgid.link/63e9d84a1e8e23852423206cf3f8907aafc88f17.1793704520.git.jirislaby@kernel.org
+The timeout fallback also clears BIOS Owned using the original register
+value, which can clear OS Owned at the same time.
+
+On an AMD PROM21 xHCI controller (1022:43fc), this caused every S3
+resume to terminate Controller Restore State with USBSTS 0x401. Linux
+then reset the host controller, both root hubs and the USB Bluetooth
+adapter.
+
+The controller entered resume ready and halted with USBSTS 0x1.
+Endpoint state, 100 ms save/restore delays, scratchpads, the DCBAA,
+device contexts and command, event and transfer rings were verified not
+to cause the restore error.
+
+Across four S3 cycles, asserting only HC OS Owned changed USBLEGSUP from
+0x00000801 to 0x01000801 and eliminated the restore failure. Testing
+included the unmodified 7.1.8-ogc1.1.fc44.x86_64 distribution kernel
+using a test module that set the HC OS Owned semaphore. The same test
+was repeated after review with the same result. Clearing USBLEGCTLSTS
+was independently verified to be unnecessary.
+
+Always assert OS Owned for controllers using the standard xHCI handoff,
+and leave the existing TI/Renesas forced handoff unchanged. Keep OS
+Owned asserted after the standard handoff, including when forcing BIOS
+Owned clear after a timeout, to prevent firmware from reclaiming the
+controller during subsequent suspends.
+
+Fixes: 66d4eadd8d06 ("USB: xhci: BIOS handoff and HW initialization.")
+Cc: stable@vger.kernel.org
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Tested-by: McKenna Fan <blue_sun@tuta.io>
+Tested-by: Quinn Schive <quinnschive@hotmail.com>
+Tested-by: Bruno Filipe <bmilreu@gmail.com>
+Tested-by: Maciej Zonski <me@zonni.pl>
+Signed-off-by: Rishabh Jain <rishabh.jain1198@gmail.com>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261105175106.241182-4-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/tty_io.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/usb/host/pci-quirks.c |   13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -2980,8 +2980,7 @@ static long tty_compat_ioctl(struct file
- 	if (ld->ops->compat_ioctl)
- 		retval = ld->ops->compat_ioctl(tty, cmd, arg);
- 	if (retval == -ENOIOCTLCMD && ld->ops->ioctl)
--		retval = ld->ops->ioctl(tty, (unsigned long)compat_ptr(cmd),
--				arg);
-+		retval = ld->ops->ioctl(tty, cmd, (unsigned long)compat_ptr(arg));
- 	tty_ldisc_deref(ld);
+--- a/drivers/usb/host/pci-quirks.c
++++ b/drivers/usb/host/pci-quirks.c
+@@ -1182,10 +1182,11 @@ static void quirk_usb_handoff_xhci(struc
+ 			 && pdev->device == 0x0014)) {
+ 		val = (val | XHCI_HC_OS_OWNED) & ~XHCI_HC_BIOS_OWNED;
+ 		writel(val, base + ext_cap_offset);
+-	}
+-
+-	/* If the BIOS owns the HC, signal that the OS wants it, and wait */
+-	if (val & XHCI_HC_BIOS_OWNED) {
++	} else {
++		/*
++		 * Perform the standard handoff and leave OS ownership set to
++		 * keep the BIOS at bay during subsequent suspends.
++		 */
+ 		writel(val | XHCI_HC_OS_OWNED, base + ext_cap_offset);
  
- 	return retval;
+ 		/* Wait for 1 second with 10 microsecond polling interval */
+@@ -1197,7 +1198,9 @@ static void quirk_usb_handoff_xhci(struc
+ 			dev_warn(&pdev->dev,
+ 				 "xHCI BIOS handoff failed (BIOS bug ?) %08x\n",
+ 				 val);
+-			writel(val & ~XHCI_HC_BIOS_OWNED, base + ext_cap_offset);
++			writel((val | XHCI_HC_OS_OWNED) &
++			       ~XHCI_HC_BIOS_OWNED,
++			       base + ext_cap_offset);
+ 		}
+ 	}
+ 
 
 
