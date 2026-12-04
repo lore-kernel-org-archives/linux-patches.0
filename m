@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386169;
-	b=GZnz2vwGH3zo9QW00EPxrEzwEQBai6kutjgz2HPZbhpF/DlGeoZIp4+ffRVGclc6spe7
-	 5g20pA/bzL9bCdOVFfZ8wPTGhHdOtQ8rS4O9LItRKTiDFEfZ9WkEYE67328btmQhlJTWs
-	 og4Wpo6u/Aq4uKOjJT7lAhWvHF6GQ/zrW3z8jT8urV50FsFYWwtB84jjTv6v2zOGBh/M+
-	 otRrK3uUkP1MZTyfLSK/e7gVZjpQFt3F6vvKqiCKvUU0KIXrA5msP724nUEAp0rnMbI1w
-	 LN7HQ8gMjAtrtNkekIaBgMFrKkTsuuPOUCIKqMAPw/qfRL7BF5Yl8u/6tLTfwDO0Dew==
+	t=1796386172;
+	b=gZNTiThRaA4QBcu/Q8mUm3w12J0ptR7yvn4CSVgsbwz43rsSmwrQeF+GXBjd5cug8sMn
+	 O1HSLyhXIbJuOZ3xuK4M4MSsUg3/a7jgXXlCTJifKYVQKZqAdGGUi5vis8OCxBPELSgTW
+	 W7lyEn9EDZlAse3pMvjZcH24/agNna1qs7/xZg9zlufncog4pktEdwCz6FDjb0tkpHPVD
+	 wpnNUXQqooL63qUrY9JgmgzH5ljS5vN3wvT1OCi80vdMQzwBJ/o7IN6PsuYWIHM1SbMmu
+	 R8VRxXEOnZ1q+TyAX7rvv9cBo0bs8ZNIt9oYG2GXS/MwTz3pYeeiPivn9cNT8rw9RLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386172;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=quBFNRXMMUPAF6nlvGvAtgk3inK43+mOFLssp7DWHOg=;
-	b=guAknesMcVoFyRzHmH6VGQrCDVSSfTHlhvZAyL4Q9nrPMWnWKjZ1RpGFycmMSErLpBFC
-	 +QEccFCmo1G37Ym/ZrsKdNhhpzji1tuaJLufpGRbgJ8WSZd2Gf/gdaxdUvQG3FwA1cjbX
-	 u5W79iYFuhB2pv+j/HfDkJFAJeFc1y+0VoYByA9pgIKgKHMa0ZdnOY/JCdjTJHlAjvtfH
-	 ejkJvPimlUszJiuc9aNtWuTsDqxwChmDQ+7SvYD+Gwg1p17AczN+a6bL85u86I7FNb00e
-	 lgcQezx/r/ec88lyufC0LalKPKfkPsC18/ny39muJnK2SlHp3OFpWs+JF2nzTkC/3XA==
+	bh=AoUvDYCoFxUFDw4pQ73y+GyKfSOf0BYmQembNXYBlX4=;
+	b=diFFaq+gmnmqVSvB37ZNvdOOvex+pcrMHBlwhLx/am1jUZb4mzQ2cORCFOfpzwnrJ9Iy
+	 9myZfYRs/qR7w8RqnZPel2WTy+zACeF/3j2iwqau8+tolKM7Cb4NNIqF+gJwa+rLmhWDK
+	 u0U/QUmXMf2rkNUZKazmnEVj91zt9F4eFJP3m+xVdV/jZGw/kSJhyqBx4YhJgLirPYOHj
+	 v+vTj6cM6FhmeLya6Bdp4GMaCKQ4lYHpJ69qspqgORuKSrU0JNH52tY+kxfsMMhg7BrZK
+	 28MShJkVVQA0HDt3+udBy1iMRNXXmdMzwJYv2Vwf5ThEFpYcMkEv9JAN6j6ePioKO6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p8DpATsr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JCFO6vMN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABA1606A32C;
-	Fri,  4 Dec 2026 12:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C40606A32D;
+	Fri,  4 Dec 2026 12:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p8DpATsr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516551F000CE;
-	Fri,  4 Dec 2026 12:09:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JCFO6vMN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6121F000C2;
+	Fri,  4 Dec 2026 12:09:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386169;
-	bh=quBFNRXMMUPAF6nlvGvAtgk3inK43+mOFLssp7DWHOg=;
+	s=korg; t=1796386172;
+	bh=AoUvDYCoFxUFDw4pQ73y+GyKfSOf0BYmQembNXYBlX4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p8DpATsrkZaYN3tOgIgGO9n8dnZxGd3qtNzUxa+oHxprmtARHoVPZ+swWr2MzSiO5
-	 sXfWIt890QTlbPVGtq/+c05TvPsfU/+9lXZl6gpEdqsf0tVa5i937MsWuRxBxtbDk3
-	 4yGaJPjyEmU0t+weMUlPP7tYRC7HURJiqwNWQgtk=
+	b=JCFO6vMNAHQ/TQ0EMZv/YYYdQD1pcB6TlQNqZO+lthsgHU0vI6QwH9bMC77KZqkpI
+	 ltrzwFlLSxGS+aznGqVUs8HFuG2i5Yk5U5l+kR+v8xYIVCR592juiH/YXwoWvTHWeB
+	 Av0Kc/dUncaWpeQzy+oDYhlVllOIQTvEM8bEgEeE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	liuyong <pkfxxxing@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Marc Zyngier <maz@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0805/1167] smb: client: validate descriptor headers before query result allocation
-Date: Fri,  4 Dec 2026 19:03:52 +0900
-Message-ID: <20261204100723.093374706@linuxfoundation.org>
+Subject: [PATCH 6.6 0850/1167] irqchip/gic-v4: Clear the domain and fwnode pointers after freeing them
+Date: Fri,  4 Dec 2026 19:04:37 +0900
+Message-ID: <20261204100724.262015288@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,91 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: liuyong <pkfxxxing@gmail.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
 
-[ Upstream commit ffb59029c0d52bf76fdd2678f5d6fd13e26220dd ]
+[ Upstream commit 861bebd1fac5f5a25c11e40aec3c3291542045d1 ]
 
-query_info() uses the server's returned length instead of the caller's
-minimum when a dynamic result is requested. A zero-length ACL response
-can therefore return ZERO_SIZE_PTR to id_mode_to_cifs_acl(), whose
-ownership-change path reads dacloffset before checking the header size.
-A KASAN-enabled test shows a read at address 0x20 and a kernel Oops.
+The GICv4 allocation and teardown paths free their irq domains and
+fwnodes but leave the pointers set, and the allocation error paths test
+those pointers before removing them. struct its_vm and struct its_vpe
+are embedded in KVM's per-VM and per-vCPU state, so nothing re-zeroes
+them between two attempts, and an error path taken after an earlier one
+already freed the domain calls irq_domain_remove() on freed memory.
 
-Validate the returned range and the caller's minimum before allocating
-the dynamic result. Keep the reported length zero if validation fails.
+Reaching this takes two allocation failures, one to leave the stale
+pointer behind and one to send the next attempt down the error path.
 
-Use the security descriptor header size as the minimum in SMB2_query_acl().
-DACL-only and SACL-only xattr queries do not require owner and group SIDs,
-so enforcing MIN_SEC_DESC_LEN would reject short descriptors that these
-queries could previously return. The rewrite paths validate the required
-owner/group SIDs and DACL separately before using their contents.
-
-These issues were discovered and fixed by Qihoo 360's Tulongfeng
-multi-agent system.
-
-Fixes: 9ee2afe5207b ("cifs: prevent copying past input buffer boundaries")
-Cc: stable@vger.kernel.org
-Signed-off-by: liuyong <pkfxxxing@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Fixes: 7de5c0af9c7c ("irqchip/gic-v4: Add per-VM VPE domain creation")
+Fixes: 6d31b6ff985d ("irqchip/gic-v4.1: Add VSGI allocation/teardown")
+Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20260921072958.2918477-2-fuad.tabba@linux.dev
+Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsacl.h | 14 --------------
- fs/smb/client/smb2pdu.c | 11 ++++++++++-
- 2 files changed, 10 insertions(+), 15 deletions(-)
+ drivers/irqchip/irq-gic-v4.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/fs/smb/client/cifsacl.h b/fs/smb/client/cifsacl.h
-index 31b51a8fc2561..ebc1b7c08c6ad 100644
---- a/fs/smb/client/cifsacl.h
-+++ b/fs/smb/client/cifsacl.h
-@@ -93,18 +93,4 @@ struct owner_group_sids {
- 	struct owner_sid group;
- } __packed;
+diff --git a/drivers/irqchip/irq-gic-v4.c b/drivers/irqchip/irq-gic-v4.c
+index 94d56a03b1757..2597f1404d0cb 100644
+--- a/drivers/irqchip/irq-gic-v4.c
++++ b/drivers/irqchip/irq-gic-v4.c
+@@ -146,10 +146,14 @@ static int its_alloc_vcpu_sgis(struct its_vpe *vpe, int idx)
+ 	return 0;
  
--/*
-- * Minimum security identifier can be one for system defined Users
-- * and Groups such as NULL SID and World or Built-in accounts such
-- * as Administrator and Guest and consists of
-- * Revision + Num (Sub)Auths + Authority + Domain (one Subauthority)
-- */
--#define MIN_SID_LEN  (1 + 1 + 6 + 4) /* in bytes */
--
--/*
-- * Minimum security descriptor can be one without any SACL and DACL and can
-- * consist of revision, type, and two sids of minimum size for owner and group
-- */
--#define MIN_SEC_DESC_LEN  (sizeof(struct smb_ntsd) + (2 * MIN_SID_LEN))
--
- #endif /* _CIFSACL_H */
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 24863ba8a0926..c24f912581f48 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -3927,6 +3927,14 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 				ses->Suid, info_class, (__u32)info_type);
+ err:
+-	if (vpe->sgi_domain)
++	if (vpe->sgi_domain) {
+ 		irq_domain_remove(vpe->sgi_domain);
+-	if (vpe->fwnode)
++		vpe->sgi_domain = NULL;
++	}
++	if (vpe->fwnode) {
+ 		irq_domain_free_fwnode(vpe->fwnode);
++		vpe->fwnode = NULL;
++	}
+ 	kfree(name);
+ 	return -ENOMEM;
+ }
+@@ -190,10 +194,14 @@ int its_alloc_vcpu_irqs(struct its_vm *vm)
+ 	return 0;
  
- 	if (dlen) {
-+		rc = smb2_validate_iov(le16_to_cpu(rsp->OutputBufferOffset),
-+				       le32_to_cpu(rsp->OutputBufferLength),
-+				       &rsp_iov, min_len);
-+		if (rc) {
-+			*dlen = 0;
-+			goto qinf_exit;
-+		}
-+
- 		*dlen = le32_to_cpu(rsp->OutputBufferLength);
- 		if (!*data) {
- 			*data = kmalloc(*dlen, GFP_KERNEL);
-@@ -4000,7 +4008,8 @@ SMB2_query_acl(const unsigned int xid, struct cifs_tcon *tcon,
+ err:
+-	if (vm->domain)
++	if (vm->domain) {
+ 		irq_domain_remove(vm->domain);
+-	if (vm->fwnode)
++		vm->domain = NULL;
++	}
++	if (vm->fwnode) {
+ 		irq_domain_free_fwnode(vm->fwnode);
++		vm->fwnode = NULL;
++	}
  
- 	return query_info(xid, tcon, persistent_fid, volatile_fid,
- 			  0, SMB2_O_INFO_SECURITY, additional_info,
--			  SMB2_MAX_BUFFER_SIZE, MIN_SEC_DESC_LEN, data, plen);
-+			  SMB2_MAX_BUFFER_SIZE, sizeof(struct smb_ntsd),
-+			  data, plen);
+ 	return -ENOMEM;
+ }
+@@ -214,6 +222,8 @@ static void its_free_sgi_irqs(struct its_vm *vm)
+ 		irq_domain_free_irqs(irq, 16);
+ 		irq_domain_remove(vm->vpes[i]->sgi_domain);
+ 		irq_domain_free_fwnode(vm->vpes[i]->fwnode);
++		vm->vpes[i]->sgi_domain = NULL;
++		vm->vpes[i]->fwnode = NULL;
+ 	}
  }
  
- int
+@@ -223,6 +233,8 @@ void its_free_vcpu_irqs(struct its_vm *vm)
+ 	irq_domain_free_irqs(vm->vpes[0]->irq, vm->nr_vpes);
+ 	irq_domain_remove(vm->domain);
+ 	irq_domain_free_fwnode(vm->fwnode);
++	vm->domain = NULL;
++	vm->fwnode = NULL;
+ }
+ 
+ static int its_send_vpe_cmd(struct its_vpe *vpe, struct its_cmd_info *info)
 -- 
 2.53.0
 
