@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384992;
-	b=TJW2mmf1Jrx0JWOn31U7sKepbFYXNWlwCCWINlh0Af7pbFiIo2mC71WXPKCZjnrXS3i9
-	 hsURVjNr0vMCmxBNif256/eIi/DXfulKHPhoau5z9wcFV+YPfp9REJ0RkRTMb2SKaq5b0
-	 rTcN4Qul+OtYDh2GNpR7WaVi61elD76+dMwWli5gPSF3YRbjiY4hAK3m3twUDp6RdOkyF
-	 OCDWOZV3N0gGBZuOcEJFTvdTawG3k1D+vZ/psQjblpWWnt1b0ZXi8GeJi464b5Stdwtkh
-	 cI0M549VQQNDBUnfNgQC2W89sZtfsteRVqUSmF07Bgak/G17/3iWYyRDMsv7QRAa9IA==
+	t=1796384995;
+	b=G+qwEBRQIgmuLPnnRtZV8aa0fA49OCH909yDg0UGNXKSnoNzMzuoWLTGjQym0TPSoXP7
+	 0MN1kpu3wOYrXSiRT882AiD6xRTfc3B+D2JiUbrksAbBpm12PXw7OQI0etCf4brTff4js
+	 I5Ie+fy3LqdAqUL8BXUn+QbDNvUSGnyDYV24/jgabuQxU2Q1knUfXZwoZJy0kU4TDPP/X
+	 CeenlqffM8Ks2/NiDeiKd9ROqKgPEDfDk/KIY9741HcUEMMt8yEUe3E8V5xsAfXIJMjHO
+	 SPkaNrYbTZyA1U32Rmk7tJtSpTuTjixJSqGaejWTwZm5lvdXguF174M/Pt8YKrBsOyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384995;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mdgfNq5rVFyjUcw+3a7wgTcGiKsFFl4OhTCcNH9xZCs=;
-	b=tSRosnPOqwXbQs+srReX8AkGx3/Ne1Xxl09lNeaXVXY75eHiKEibyp++vl8ezyMdBBCk
-	 nFWQKJU+OeT2LViS0jp+p01CVKqXUHfF/B7G8oZEAEQ7/g+B501012L4h9pwUmUSe+SrN
-	 1rBUq32caJXKpZBdRMgAnWuUZIxYZj1W82yB11CSorelsrxlEc60hyVJ+eWL9AkJI763c
-	 fyJpOogmPhomRO05R8p6TP5ICvioXUAzshS0uCNsk7S5tdIpjZjPqx6sNBDovXtqUgsWZ
-	 DybAudYVB8Oy4jsbdRE/JqZSbHcV1bixCfdtBVgAmA2Hic8NaAnuGkmxPKARIsac2HA==
+	bh=fVpljNg2c5T7kXh7u/n/FH491qdRM2A7nIi0yln9uuc=;
+	b=drfSZ/8vTugiDKbqW43EEUJ4h/II1crhe6CGtRW8ScDRqN85343X3i0IGF+/Ab7zo6U3
+	 A/D9x+C8+mdMIHUSL6AIGLagi8OLhJaxgoWar38axkNTN3SuYz7leFWqLypmaF2fxSFDL
+	 ZQknX69o3sQbqdMcv7/Frjm367CpdBhqRN4+k41QmKtSrq+n/Q49aLZiBUP7QcTCSAbkf
+	 22J3hrYMrS69/fev31uZmN8dcF6fIAxKT5TQwrEQJiup05PUf+/tVgcTCWxU3fWlNCvCA
+	 ZPXLj1fwiwbIL4sgbFsucTWJ2tOm1b3Rtg276lvL4IkZwECajM7eChKy0NlO6pYjQ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="b/DDlQJ9";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dRX1CQ4S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BCB606A322;
-	Fri,  4 Dec 2026 11:49:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66185606A322;
+	Fri,  4 Dec 2026 11:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b/DDlQJ9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A074A1F000C2;
-	Fri,  4 Dec 2026 11:49:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dRX1CQ4S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 496AE1F000CE;
+	Fri,  4 Dec 2026 11:49:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384992;
-	bh=mdgfNq5rVFyjUcw+3a7wgTcGiKsFFl4OhTCcNH9xZCs=;
+	s=korg; t=1796384994;
+	bh=fVpljNg2c5T7kXh7u/n/FH491qdRM2A7nIi0yln9uuc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b/DDlQJ9pxeZe+dd098Ureo8mC8r5MerkGFDFoey9eUWtfaQPrM2/GeFkC2GTI44j
-	 cXg9PvQ8bT0zuStMqPhis8Ef5PfZ53iYfIiuG20oxt+M//MMFA6pdrFBzC/wXf3LRc
-	 UBpvX7+wocNjhiMKkZmEKMAQk4bVLKq8jUA14pCU=
+	b=dRX1CQ4Sml9dnIcE62ONnxnnlsdzDoQcbjl6rqMSgMN2Mo71/cQz3Qu1EAHbXpPeV
+	 oWvKDEX/AQTETHBSzx9s0sk7vXGLF+k6XUL9z8Ow3sdWDGDv8M/vjhf7LbvQDDOMlA
+	 jrTzqMsd4nRjQ8kVbqS/9FU7U3/LGhwdB63qKSCU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Aamir Ahmed <elb12345@hotmail.co.uk>,
+	Felix Fietkau <nbd@nbd.name>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0368/1167] soc: qcom: pmic_glink: Avoid losing early rpmsg probe
-Date: Fri,  4 Dec 2026 18:56:35 +0900
-Message-ID: <20261204100711.571702291@linuxfoundation.org>
+Subject: [PATCH 6.6 0377/1167] wifi: mt76: mt7996: validate TLV length in mt7996_mcu_ie_countdown()
+Date: Fri,  4 Dec 2026 18:56:44 +0900
+Message-ID: <20261204100711.818566533@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,49 +68,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+From: Aamir Ahmed <elb12345@hotmail.co.uk>
 
-[ Upstream commit 0c79a829af36a94143c747a0ab8f0a8563b17cfa ]
+[ Upstream commit e75897e6cb8b900d095acf6fbff1ffb026c86c35 ]
 
-The PMIC GLINK rpmsg device can appear before the platform device has
-finished probing. In that case pmic_glink_rpmsg_probe() sees
-__pmic_glink as NULL and returns -ENODEV, which is treated as a fatal
-probe failure for the rpmsg endpoint.
+mt7996_mcu_ie_countdown() iterates over TLV entries in the countdown
+event but only checks for a non-zero tlv->len.  A malformed event with
+a TLV length smaller than the 4-byte TLV header advances the cursor by
+less than a header size, causing misaligned reads on subsequent
+iterations.  A TLV whose declared length exceeds the remaining buffer
+is also not caught, so the cursor can overshoot the end.  The band
+field of the event header is also read without checking that the event
+is long enough to contain it.
 
-If this race is hit, pg->ept is never installed and PMIC GLINK clients
-never receive the service-up notification. This may leave the system
-with no Type-C functionality and without battery/power supply
-management.
+This is the same class of bug fixed for mt7925 in
+commit fc7801b7f11d ("wifi: mt76: mt7925: fix infinite loop in UNI
+event TLV parsing").
 
-Return -EPROBE_DEFER when the rpmsg endpoint arrives before the platform
-device is ready.
+Fix by checking that the event contains the header before reading the
+band, and that each TLV is large enough to contain the countdown notify
+payload and does not exceed the remaining buffer.
 
-Fixes: 58ef4ece1e41 ("soc: qcom: pmic_glink: Introduce base PMIC GLINK driver")
-Assisted-by: Codex:GPT-5.5
-Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260720-topic-pmic_glink_defer-v1-1-94c0f233f2f7@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-[ sashal: Adapted to the older locking style: the error is assigned with ret = dev_err_probe(..., -EPROBE_DEFER, ...) and goto out_unlock, instead of upstream's return dev_err_probe(...) under a scoped guard. ]
+Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
+Assisted-by: Claude (Anthropic)
+Signed-off-by: Aamir Ahmed <elb12345@hotmail.co.uk>
+Link: https://patch.msgid.link/AS8P251MB0001CCE8D1BEE1F330D9E57AC8B22@AS8P251MB0001.EURP251.PROD.OUTLOOK.COM
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+[ sashal: Replaced the upstream payload-size check with a bare TLV-header minimum, because this tree has no countdown event struct or omac_idx read. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/soc/qcom/pmic_glink.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/soc/qcom/pmic_glink.c b/drivers/soc/qcom/pmic_glink.c
-index ae8bf1f4116a8..c23ee5cc4813c 100644
---- a/drivers/soc/qcom/pmic_glink.c
-+++ b/drivers/soc/qcom/pmic_glink.c
-@@ -230,7 +230,8 @@ static int pmic_glink_rpmsg_probe(struct rpmsg_device *rpdev)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+index 276264c950a09..80f30ff796323 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+@@ -434,6 +434,9 @@ mt7996_mcu_ie_countdown(struct mt7996_dev *dev, struct sk_buff *skb)
+ 	struct header *hdr = (struct header *)data;
+ 	struct tlv *tlv = (struct tlv *)(data + 4);
  
- 	mutex_lock(&__pmic_glink_lock);
- 	if (!pg) {
--		ret = dev_err_probe(&rpdev->dev, -ENODEV, "no pmic_glink device to attach to\n");
-+		ret = dev_err_probe(&rpdev->dev, -EPROBE_DEFER,
-+				    "no pmic_glink device to attach to\n");
- 		goto out_unlock;
++	if (skb->len < sizeof(*rxd) + sizeof(*hdr))
++		return;
++
+ 	if (hdr->band >= ARRAY_SIZE(dev->mt76.phys))
+ 		return;
+ 
+@@ -442,7 +445,12 @@ mt7996_mcu_ie_countdown(struct mt7996_dev *dev, struct sk_buff *skb)
+ 
+ 	tail = skb->data + skb->len;
+ 	data += sizeof(struct header);
+-	while (data + sizeof(struct tlv) < tail && le16_to_cpu(tlv->len)) {
++	while (data + sizeof(*tlv) <= tail) {
++		u16 tag_len = le16_to_cpu(tlv->len);
++
++		if (tag_len < sizeof(*tlv) || data + tag_len > tail)
++			break;
++
+ 		switch (le16_to_cpu(tlv->tag)) {
+ 		case UNI_EVENT_IE_COUNTDOWN_CSA:
+ 			ieee80211_iterate_active_interfaces_atomic(mphy->hw,
+@@ -456,7 +464,7 @@ mt7996_mcu_ie_countdown(struct mt7996_dev *dev, struct sk_buff *skb)
+ 			break;
+ 		}
+ 
+-		data += le16_to_cpu(tlv->len);
++		data += tag_len;
+ 		tlv = (struct tlv *)data;
  	}
- 
+ }
 -- 
 2.53.0
 
