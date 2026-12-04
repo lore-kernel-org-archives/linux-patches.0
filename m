@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385732;
-	b=jSZIpFyScBv/Ek6x/JSG8cJ0drD6zSabmFYaNWPYp/eslk9gf2e/iJsDiRGYKAwGCbn+
-	 1dv7HkKuSr7goW1aB3r9BHY5pc2sKvBSqRWbDHApfrHBksY0TVEz+OfJYWp10Aw7qXw5A
-	 9cC2PiXVwSA/TQu7u9bcNOTdIxvVEAAS9Uh7baETX8/ge/HJFQkgtWGrAQhH61prR9IyJ
-	 Gef1jSlLvvpKxu9S77HQt2nP//h++Pmh68Q5wiQ8fpwjJsMtrGl6YkQ++p+zhOyORvRoJ
-	 oumqTbZQ/I7/VfDWCLQ3GkR/dZhhASzViapYngpQ4UgsQ6E/8eFsct2pohATnbozlUA==
+	t=1796385734;
+	b=KwRvHPScuihq8mT4/zFCtuQDVM7cCa5e/qgoLWjICPRdto7C4g7VZMKhwiTuu+b4qp3A
+	 ifZas7oDSGwBWTrDWA2UBlRRuc71Z3k9znS3uzm7UHorcEJOwU9P21DOW3vonBZL0IKqJ
+	 RmDUiDj2/9PPmiv48P04Iz/Bs6EaP/ImPl9IMkY4cVDTTrJ2XHIgLMLgbIH3MhtYg7D7r
+	 +SBt0zdexTAzF5Yq80GcNfVSKglkftJDlXX+dCOlNu6L5YFB3STfJiKCTkLZTEBfCIM2n
+	 OisOzI2oBs5LWmDXYUGZl6D5faCR9LQIQzS+R5roKQlyKfyHY/HdZ41yUHPa3E0xF3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385734;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dRT6PNvjEK4pnT3XogR7JeSjWSbNjfx4ODovRuCPzWs=;
-	b=SjUoUostqUMFLWwtHa9pdvA6KqKDiGL65jZoc9qpRhDuF21o+QzryxV8X0tOolNVieKL
-	 TldjDCrRg9bj8iBZLXoSOA2IswtUMc90khb6gtStJODokD5++gUjbDOcylYW9FFl7aK98
-	 PgabxJlFzYAz68Rl00cm+595ULaTV3TGIuR+m4JHu+KJLwka8jN9BGsBTXLh1W6wJMpt0
-	 wOiOMcW+u5TEhFl5KU1qAfS5zwRCRE692wo0v4b0zs5of9m4wt00Gp9QpZ+dTyljQ2UF3
-	 0ELQs85X7RELPjxs3//dRNnEKl9JKSE5acDw5sEa+Nv8k6Atf3o4Yr74/L0zln5axtQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Spc162KlkVP3XTMsgVKqfMr2S0Mg2bse7/CijVLkeec=;
+	b=sR5u2kFhxqCGYRMYc9sUN6babtrL0EqKcoGewYfm/WBaORFJUa7vq1kjjQVkpEulAoP7
+	 9VOAcK08fH4d7tJAInT+uGEEL9SaM5yrSmTNNzxbwziOMrOME2asaxCKUW0kr7rgOBOl4
+	 CXfPIh1gQmtFIBIBB77VL8cGh3iy3fwtIbidyL7ZZhOlGZFk1sdFukHfw1mLdLIaRbShx
+	 /27T8wDJ3VC+HtjnzqiIlUmIXbGTaGONWqDJopo9pM+3oj8aiJwupnrlk/5LeWmZDXauC
+	 7UFVJVHoJMiHkgM1ir1HRzQVyw6KWzGyhL5siNiSDbxuqQHbnfAdRvHVe3vFihGAksw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hiTHD/g7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BogKJIHv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E296606A322;
-	Fri,  4 Dec 2026 12:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E61606A322;
+	Fri,  4 Dec 2026 12:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hiTHD/g7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0DB1F000CE;
-	Fri,  4 Dec 2026 12:02:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BogKJIHv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29B01F000CE;
+	Fri,  4 Dec 2026 12:02:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385732;
-	bh=dRT6PNvjEK4pnT3XogR7JeSjWSbNjfx4ODovRuCPzWs=;
+	s=korg; t=1796385734;
+	bh=Spc162KlkVP3XTMsgVKqfMr2S0Mg2bse7/CijVLkeec=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hiTHD/g7je1XNtzsjH53Go2IciacstIlCLzN50cP1LwpYhb3hMcNaBYdsb9ZBauYk
-	 v8gKENhKgRcgNBY5gzDQK5+dx0fOwAs3FnGefCHv7O2+dwRPAXzuKhlaT3uLK2hTaH
-	 V49gpXqKUMtW/qZQRiyXcQE18jsQBSkU3U1tta8s=
+	b=BogKJIHvssn2+diMQr1MrYprZpNMqXFJfnvAzR7WKQpQss+E1MNh7FvWXfmHQjm1k
+	 K832xNoIOAJ7ZsARGufJPlPgP5R8NVHhEmhhR2gx6iFLZmpo45TP02kPjbd+1j8ybD
+	 pNnAQAA2T/+SjM+bMtKLIp5doM2NKeEDkwcCMlJc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Peter Hurley <peter@hurleysoftware.com>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.6 0634/1167] serial: 8250_lpss: dont divide by 0 above 6.25 Mbaud
-Date: Fri,  4 Dec 2026 19:01:01 +0900
-Message-ID: <20261204100718.570904196@linuxfoundation.org>
+	Tristan Madani <tristan@talencesecurity.com>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.6 0670/1167] USB: serial: sierra: validate URB length in instat callback
+Date: Fri,  4 Dec 2026 19:01:37 +0900
+Message-ID: <20261204100719.508291170@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -66,67 +61,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Tristan Madani <tristan@talencesecurity.com>
 
-commit 08daebfd63e9054e097eb2653eff9381de43a422 upstream.
+commit a3d43b39032cc5565a5693a10c581844342372cd upstream.
 
-byt_set_termios() derives the clock of the UART from the baud rate in
-the termios, which nobody has looked at yet:
+sierra_instat_callback() reads request fields and one byte past the
+usb_ctrlrequest header without first checking that urb->actual_length
+is large enough.  A short USB interrupt transfer could cause an
+out-of-bounds read.
 
-	fuart = baud * 16;
-	...
-	fuart *= rounddown_pow_of_two(fref / fuart);
-	...
-	p->uartclk = fuart;
+Add two length checks matching the pattern already present in the
+option driver (option_instat_callback): one for the request header
+before accessing bRequestType, and one for the line-state data byte
+inside the serial-state notification handler.  Use dev_err() since
+failing these checks causes the interrupt URB not to be resubmitted.
 
-fref is 100 MHz. For a baud rate above 6250000, which BOTHER allows,
-fref / fuart is 0, and rounddown_pow_of_two(0) shifts 1UL by -1. On x86
-that is 1UL << 63, the product with a multiple of 16 is 0, and so is
-uartclk. serial8250_get_baud_rate() then passes 0 for both limits,
-uart_get_baud_rate() finds no rate which fits, WARNs and returns 0, and
-uart_get_divisor() or dw8250_get_divisor() divide by 16 * 0.
-
-Everybody who may open the tty can oops the kernel with one TCSETS2.
-
-Don't ask for more than fref. The limits are those of a 100 MHz clock
-then, and uart_get_baud_rate() falls back to the old rate as for any
-other rate that the port cannot do. 8250_mid, which has the same
-formula, treats this case separately.
-
-Fixes: 21947ba654a6 ("serial: 8250_pci: replace switch-case by formula")
-Cc: stable <stable@kernel.org>
-Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: Peter Hurley <peter@hurleysoftware.com>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://patch.msgid.link/20261027-tty-llm-v1-16-99b0202ae546@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 033a3fb980b041 ("USB: Sierra Wireless driver update")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+[ johan: use sizeof(*req_pkt) consistently ]
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/serial/8250/8250_lpss.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/serial/sierra.c |   18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
---- a/drivers/tty/serial/8250/8250_lpss.c
-+++ b/drivers/tty/serial/8250/8250_lpss.c
-@@ -82,6 +82,9 @@ static void byt_set_termios(struct uart_
- 	/* Gracefully handle the B0 case: fall back to B9600 */
- 	fuart = fuart ? fuart : 9600 * 16;
- 
-+	/* Fuart <= Fref: leave it to the core to refuse a higher baud rate */
-+	fuart = min(fuart, fref);
+--- a/drivers/usb/serial/sierra.c
++++ b/drivers/usb/serial/sierra.c
+@@ -575,12 +575,24 @@ static void sierra_instat_callback(struc
+ 				__func__);
+ 			return;
+ 		}
++		if (urb->actual_length < sizeof(*req_pkt)) {
++			dev_err(&port->dev, "%s: short transfer\n",
++				__func__);
++			return;
++		}
+ 		if ((req_pkt->bRequestType == 0xA1) &&
+ 				(req_pkt->bRequest == 0x20)) {
+ 			int old_dcd_state;
+-			unsigned char signals = *((unsigned char *)
+-					urb->transfer_buffer +
+-					sizeof(struct usb_ctrlrequest));
++			unsigned char signals;
 +
- 	/* Get Fuart closer to Fref */
- 	fuart *= rounddown_pow_of_two(fref / fuart);
++			if (urb->actual_length < sizeof(*req_pkt) + 1) {
++				dev_err(&port->dev,
++					"%s: short interrupt transfer\n",
++					__func__);
++				return;
++			}
++			signals = *((unsigned char *)urb->transfer_buffer +
++					sizeof(*req_pkt));
  
+ 			dev_dbg(&port->dev, "%s: signal x%x\n", __func__,
+ 				signals);
 
 
