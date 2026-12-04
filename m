@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382481;
-	b=wMEh1sVntfrw0LnX3QNVN9jMO6cF1luV53/D2VrCm1i15GcIL4DrNejgTy1pP8NShPXj
-	 lDje98MmUhcyKf63aJaCJk+87upRDSyVccZ+sDE95Ps3mM3z1FGfUWl6bSd6RYbeYahrU
-	 SYT/nde2AxRgR/cRe1P7V3dFsdqxizW/ubgLlNc8u0yTkJ1SafGcGJoonvGM6v3VB7G4c
-	 VAx3Gk8ISwoQNulAyiOkEZBUQnUBa37rIsAVU/+4xG8w7zEKRgJu3MJSo7xvfN0hNav/x
-	 7TM8ip1KuXFAKO4K6AcGMCJkuBZH71zEFaOTVbJcWFm2A5N6Pk66RaN/WGNzzAdAp7w==
+	t=1796382483;
+	b=E9pOMESJUWZdXbG9uN6ImQH5PgvBwtNq3KhaJ/z8D+M6wD2e8ZmAZiKbbY2bRWt8hsi7
+	 fESDBlf/G7YGMkryJuC6R0jduwMBtkQLgVMQ+wgAmCqAv2dN2X6oE2uswmT6tgo+VovRL
+	 QikLLf4rH8c0SqySu6FxkW7JR+tl+eSMktOotKBHZ6AUxA0Aqe1rEogtDrHBC6WGGea3q
+	 ux2mUnXoBUj8UGc/gjpYGdC85bFrnP25N1tk/cC63PLI6WATsGtX0BAmwNWL8xfNPczO3
+	 ae9AmpvcRuwTja/oAXrZxiFRM1liEuIw5GUKOwf1QoD5Mk7EGVc4YnAlWeI59fxkfkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382483;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DAIjJ0qo/3LZiGnaDi9Nj+XrcgR7v+V1D+tzvb1KhAc=;
-	b=hxRRlWBWO8BZxJ/82kVI/JrO3dGHjXx2gGg4HwlsXCF24nIyDN5u6NIcy5cs33xo7M29
-	 U3vRoeejzPr0pcC6SQ5NrH3MwOabXbQmgDek05fHlpWIBgaGO5n9Kdnlv5DeubqaY88OA
-	 PbYfT64w8lRlVMi4AwnehI5vTncxdLitpkelvVNd3e1xqf5ezv8qdrAJxiyxoEhtyqopm
-	 fcRa2dhRIvOw7BeyY3hEAaiwHoSBU3NRmtvJ6BXBNvqfrxQP6zEZwEsKZxwyRyjQSw3AK
-	 OCOwhZL0hTJkkx12S6SnzPy0BFmvlXbfVhwR37G7HoA9ukaDLecOamKHmbd3liX21fA==
+	bh=pBDnMXeJAWCIXhyaY1LBjTGuv1FwBc1dJR+CNMUn2VQ=;
+	b=KN4UxR5HK/WymREz6FlIT0rS116rQ/CwaYqSrBSlgCzrQaD8WVXEOV7pZLfwztNxcF3j
+	 ozYDTR4rA6i/VpBx8yQS624iQA4+2yyoHEGK2UHb07z0GAa0wSXxh1LpbX7s51DgOltNV
+	 8xGXCAXgSvnXAb31bAU/xOO4/Ep8+OBvheisC5+OqreWHH/KdwMgT06X4DtzdKezYsc4J
+	 bmNFHsu99WgDB2l8/qJvlcWS4ToC8H9o2+lAu92ebFYpsdZK6sHW+kclICgx7vgstSlxQ
+	 z8vL22y3k1hJtPE/0fFg5r+odBVH1TMJh3OwyJAVgDVElWt4NNv38F7gdgZlqCA43wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1UMOk+i8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="H/dNDNpW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE13606A322;
-	Fri,  4 Dec 2026 11:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B0C606A336;
+	Fri,  4 Dec 2026 11:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1UMOk+i8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F9451F00897;
-	Fri,  4 Dec 2026 11:08:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H/dNDNpW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D2F1F000C2;
+	Fri,  4 Dec 2026 11:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382481;
-	bh=DAIjJ0qo/3LZiGnaDi9Nj+XrcgR7v+V1D+tzvb1KhAc=;
+	s=korg; t=1796382483;
+	bh=pBDnMXeJAWCIXhyaY1LBjTGuv1FwBc1dJR+CNMUn2VQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1UMOk+i8BotIqzbWeFBu+fJvaaFVXauF/ny8hqh04eLM2Rs4TLQl24BljABUK7ei2
-	 aLIAb1L5ZHg5lFcW1DLzjTT4AhzQFUHZLvi/8EkvGRCOBtq1ugHsoYC5PJVTIiSzKj
-	 xw9A4M35tlit7UZHz6Wg2jMAgJnJNWHWZatzyQS0=
+	b=H/dNDNpWK3AYfEWmcRFDjmJv5E71RRttJQfPjx1o5tNFDSjCRbykiAyXNwcu2vbwU
+	 29+0XlEvD+aFC+KtDgK4OBfM9ZumrwZBW2eh+66ku/8A2CmrZaYyhtJ/XnYlwqXHwm
+	 9t3f50rkHJzPm4C4Z2B/Mv0hpKsD42zkkMaibhgM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Luxing Yin <root@tr0jan.top>,
-	Zihan Xi <zihanx@nebusec.ai>,
 	Julian Anastasov <ja@ssi.bg>,
+	Axel Mierczuk <axel.mierczuk@1password.com>,
 	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.18 473/703] ipvs: reject FTP control ports as data ports
-Date: Fri,  4 Dec 2026 19:06:12 +0900
-Message-ID: <20261204100640.374734693@linuxfoundation.org>
+Subject: [PATCH 6.18 474/703] ipvs: validate cport in received sync records
+Date: Fri,  4 Dec 2026 19:06:13 +0900
+Message-ID: <20261204100640.400808482@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,71 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zihan Xi <zihanx@nebusec.ai>
+From: Axel Mierczuk <axel.mierczuk@1password.com>
 
-commit a107e150e105836bb5349cdee14541d4995009ea upstream.
+commit 1d1e8bc81f790a48cd643b1b1762de43334d4f14 upstream.
 
-The FTP helper must not treat a configured control port as a data port.
-Accepting such a port can leave IPVS connections in a state that leads
-to recursive expiration and kernel stack exhaustion.
+Local templates have cport 0 and IP_VS_CONN_F_NO_CPORT clear, so
+ip_vs_conn_in_get() cannot match them. A template received over the
+unauthenticated sync protocol with a nonzero cport can reach the
+protocol state machine. Before template state validation, this
+could cause out-of-bounds reads, crashes and kernel data leaks.
 
-Reject zero and configured control ports before creating passive data
-connections. For active mode, reject a zero client port and a derived
-data port that is itself a configured control port.
+Ordinary records with cport 0 and IP_VS_CONN_F_NO_CPORT clear, or
+with a nonzero cport and IP_VS_CONN_F_NO_CPORT set, create connections
+that incoming lookups cannot match. The latter also keeps the
+cport-zero fallback in ip_vs_conn_in_get() enabled.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reject all three cases. Continue accepting ordinary connections with
+cport 0 and IP_VS_CONN_F_NO_CPORT. The companion commit f96e91748f63
+("ipvs: filter some flags received in the backup server") rejects
+template records carrying IP_VS_CONN_F_NO_CPORT.
+
+Fixes: 87375ab47cd0 ("[IPVS]: ip_vs_ftp breaks connections using persistence")
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Co-developed-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Suggested-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
+Acked-by: Julian Anastasov <ja@ssi.bg>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/ipvs/ip_vs_ftp.c |   18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ net/netfilter/ipvs/ip_vs_sync.c |   19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
---- a/net/netfilter/ipvs/ip_vs_ftp.c
-+++ b/net/netfilter/ipvs/ip_vs_ftp.c
-@@ -63,6 +63,17 @@ static unsigned short ports[IP_VS_APP_MA
- module_param_array(ports, ushort, &ports_count, 0444);
- MODULE_PARM_DESC(ports, "Ports to monitor for FTP control commands");
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -871,6 +871,25 @@ static void ip_vs_proc_conn(struct netns
+ 	struct ip_vs_dest *dest;
+ 	struct ip_vs_conn *cp;
  
-+static bool is_control_port(u16 port)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ports_count; i++) {
-+		if (ports[i] == port)
-+			return true;
++	/* Templates require cport 0. Ordinary connections require
++	 * NO_CPORT exactly when cport is 0.
++	 */
++	if (flags & IP_VS_CONN_F_TEMPLATE) {
++		if (param->cport) {
++			IP_VS_DBG(2, "BACKUP, template with cport dropped\n");
++			kfree(param->pe_data);
++			return;
++		}
++	} else if (!param->cport && !(flags & IP_VS_CONN_F_NO_CPORT)) {
++		IP_VS_DBG(2, "BACKUP, conn without cport dropped\n");
++		kfree(param->pe_data);
++		return;
++	} else if (param->cport && (flags & IP_VS_CONN_F_NO_CPORT)) {
++		IP_VS_DBG(2, "BACKUP, conn with cport and NO_CPORT dropped\n");
++		kfree(param->pe_data);
++		return;
 +	}
-+	return false;
-+}
 +
- 
- static char *ip_vs_ftp_data_ptr(struct sk_buff *skb, struct ip_vs_iphdr *ipvsh)
- {
-@@ -320,6 +331,10 @@ static int ip_vs_ftp_out(struct ip_vs_ap
- 		return 1;
- 	}
- 
-+	/* Do not redirect data to control ports */
-+	if (!port || is_control_port(ntohs(port)))
-+		return 0;
-+
- 	/* Now update or create a connection entry for it */
- 	{
- 		struct ip_vs_conn_param p;
-@@ -530,6 +545,9 @@ static int ip_vs_ftp_in(struct ip_vs_app
- 		return 1;
- 	}
- 
-+	if (!port || is_control_port(ntohs(cp->vport) - 1))
-+		return 0;
-+
- 	/* Passive mode off */
- 	cp->app_data = (void *) IP_VS_FTP_ACTIVE;
- 
+ 	if (!(flags & IP_VS_CONN_F_TEMPLATE)) {
+ 		cp = ip_vs_conn_in_get(param);
+ 		if (cp && ((cp->dport != dport) ||
 
 
