@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388590;
-	b=NSva1kHUP+6UqE0nS94XEOw42BQYFD5v65tDOaozLlrV8DoYKwJJhMiwYNInZ3w5opxl
-	 QiHlsWJeIcXy6JKxTIUVeUdgS3uwahEFYW2dYvjZ+LqhDzSG1GMrP6Lx6epsYRfrZzOSH
-	 +ng/i99lZJDNf0PoOsJY7DETWuD20KDu1MDYPKJb2eRy9uTXRDGvi5TQ7E0sJzmvjcwl+
-	 lukDFqxNfTuxNd71g/RfWjK9ValxJ2/YWmTd6SfGooM7Vf8WypKpPtNITQQ3DdiFY56Fq
-	 LruEE2f6Mi/OpoNQwBAOeU8NmRA+fJQWv+AxCMgMf4YK69wpxoETC5P41F5KVLfdN5Q==
+	t=1796388592;
+	b=LkaD6MnWipHUos0OIKKE2MKKKFdFEsjHvM8GW0psBI0VTRpFttNJTxZbILMfrVEcZApb
+	 PlvV85yGmpEjNUFoHtQVg2/l8/xs9KAkUmRNs1EowlmZyLjwMvyzTNOpRSQ3VYK9RBcrC
+	 xS19izkskkMi6n0y3T46vXaYHPbCgRnooCpowzacMZKKE9TgdfSEDK7bqE4NnQR51ZoTK
+	 ts1j6yhVcOkHwXCj7NSjKQ+GVmcq0sijRFb7qffDBdH9badXt7VmyBco440JMPYa5GT5R
+	 QuTgKOn6w0Muc+45Sxw5z7PlVnrysKoqE3AdRNnnRFCOZpx+Uoxs8QDQXMRTgC9r7NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388592;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1LrJ/PEikQvpiIH5T3OYpcvBlO/MxLpHNyWXSh1Mazg=;
-	b=xnKtQGe03WooMbaez05HQghz+AXGaluA4QDxlhCCGeTPhLRNvMIppaeLCfNZFZ7EPEQl
-	 aePbhP7U82hAVTjlL81M8Pjo45zdzPydVnCysxLDIGqjmkNeRgXXifK9nKlDWTAh9BeTk
-	 da8w79ay3+VtfGuFYhdj+YGT7oAz4N3dhILp2EmM9fArwliyuxWbpwTfsCD+XTl9If4ou
-	 RNTomSCMXHpBVQICnkWjk9SKB7BVE9Nx9qWeybfxDGIpkp0LMBXtg++9QdmiJ1ukxjmLq
-	 r1uxdcmCLouwCzsZ5rrHYmbmLJw4mWmblEz4d3zmWbaGQw6Rz5OXBsCS7ChWsvfQ3fQ==
+	bh=KJUaKGQHzRG0Zg1BvKW5hTlekFU0dmsP1KmXn4FJOdc=;
+	b=GV5EMBqh0PdPNY+NSo+qNJTLmg41MWxlqxElgA3KKTPPwYpVL8oqumBYnvsZgRXk0OVe
+	 LB6hyaHdxvrzJD5yty6BDD1hNe7jz3VDhQkFZ7pVgJh+0Vg3KQIvpYh8bg2N9GPHJ1rZ0
+	 VGpyk50vAkyHAPyfPqYW8GY/43zbvY5ZhoGeLcHtQqnQ6eXKOuPF/g9GpDx5P5sIZD3/y
+	 Mheo3a+/jk49ASU8krXdlOiHuCA9FEzUPNuHrWx6FwrMBaJAE80J2/sXkd5tl+l5HpXx0
+	 b54kdnUFoMDvLRa3ODifvpnYB6oIlWjjsIT5fXKBG7EeRQq0rqNbMSlYs99ijC/GgXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P9qoO2w+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E1R9k2R9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9690E606A32F;
-	Fri,  4 Dec 2026 12:49:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB35606A335;
+	Fri,  4 Dec 2026 12:49:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P9qoO2w+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12BA71F000CE;
-	Fri,  4 Dec 2026 12:49:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E1R9k2R9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 515E21F000C2;
+	Fri,  4 Dec 2026 12:49:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388590;
-	bh=1LrJ/PEikQvpiIH5T3OYpcvBlO/MxLpHNyWXSh1Mazg=;
+	s=korg; t=1796388592;
+	bh=KJUaKGQHzRG0Zg1BvKW5hTlekFU0dmsP1KmXn4FJOdc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P9qoO2w+TuWDtzoJWKVnjXt6+VaePQFOgyJOzQoPqM5mERnuJTQuM9NGKEnKmkI6T
-	 er7dpkSd9sdRA29a8YdD8vD0hWiJoxLng0BfTvrE45+2n4mcoZS9xvYs7MVChkif8q
-	 yQ3MKj1qBhxtAq8igdAIs4sfX/+Vojg0TrFL9CZg=
+	b=E1R9k2R97bbV8EPHCWy+clEj3yFuCwS6ZsozlPTlYUMpfeHFNCv431W4sMDM0fLwi
+	 7rVUzowAQ3bu4fcn+UmAf0ASJf/qnzy1JFKF0WofvG75qfZyGl+LAaNztUY6WpoSMI
+	 oCjGR1huWrJcotxNMmJzYOYpsXAz+H/6PNk3wVp0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mark Bundschuh <mkbund@amazon.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Damien Le Moal <dlemoal@kernel.org>,
+	Felix Fietkau <nbd@nbd.name>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0679/1059] dm: fix infinite loop in dm_blk_do_report_zones()
-Date: Fri,  4 Dec 2026 19:03:30 +0900
-Message-ID: <20261204100701.600276491@linuxfoundation.org>
+Subject: [PATCH 6.1 0680/1059] wifi: mt76: mt7915: clear wcid mask under mutex after RCU pointer clear
+Date: Fri,  4 Dec 2026 19:03:31 +0900
+Message-ID: <20261204100701.625170297@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,54 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Bundschuh <mkbund@amazon.com>
+From: Felix Fietkau <nbd@nbd.name>
 
-[ Upstream commit 648320de920b30ae1730bbf0e8b86c0df0fb490a ]
+commit 6486e11a6e2f679597af2d5bb48c3b07a2b2a7ba upstream.
 
-If the device underlying a zoned target is removed, its capacity is set
-to 0 and blkdev_report_zones() returns 0 without reporting any zones.
-The mapped device keeps its old capacity, so args->zone_idx and
-args->next_sector never advance and dm_blk_do_report_zones() loops
-forever. On non-preemptible kernels this causes soft lockups and RCU
-stalls.
+mt7915_remove_interface() cleared the wcid mask bit with no lock held and
+before clearing the RCU wcid pointer. The mask is a non-atomic RMW shared
+with the allocators, which all run under dev->mt76.mutex; on DBDC the two
+wiphys share one mt76_dev, so this raced add_interface/sta_add on the
+other band and could leak or double-hand-out a wcid. Clearing the bit
+before the RCU pointer also let a concurrent allocation reuse the index
+and publish its wcid, which the subsequent NULL assignment then wiped.
+Move the clear into the existing mutex section, after the RCU pointer is
+cleared.
 
-The following sequence of commands triggers the hang:
-
-modprobe scsi_debug zbc=managed dev_size_mb=1024 zone_size_mb=64
-udevadm settle
-echo '0 2097152 linear /dev/sda 0' | dmsetup create lin
-echo 1 > /sys/block/sda/device/delete
-blkzone report -o 0 -c 1 /dev/mapper/lin
-
-Fix this by returning -EIO when a target reports no zones. The target
-always maps args->next_sector, so a zero return means the underlying
-device no longer covers that sector.
-
-Fixes: d41003513e61 ("block: rework zone reporting")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-[ Context differs due to commit: fdb9aed869f3 ]
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Fixes: f3049b88b2b3 ("wifi: mt76: mt7915: allocate vif wcid in the same range as stations")
+Link: https://patch.msgid.link/20260722082610.2699628-8-nbd@nbd.name
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+[ adapted to 6.1.y: context only, older mt7915_mcu_add_sta() and sta_poll_lock ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/md/dm-zone.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/mediatek/mt76/mt7915/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/md/dm-zone.c b/drivers/md/dm-zone.c
-index 3dafc0e8b7a9d..354987f9e3ffc 100644
---- a/drivers/md/dm-zone.c
-+++ b/drivers/md/dm-zone.c
-@@ -41,6 +41,8 @@ static int dm_blk_do_report_zones(struct mapped_device *md, struct dm_table *t,
- 					      nr_zones - args.zone_idx);
- 		if (ret < 0)
- 			return ret;
-+		if (!ret)
-+			return -EIO;
- 	} while (args.zone_idx < nr_zones &&
- 		 args.next_sector < get_capacity(disk));
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/main.c b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
+index dde451d818ba4..6ed4c9879b6e1 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
+@@ -297,7 +297,6 @@ static void mt7915_remove_interface(struct ieee80211_hw *hw,
  
+ 	mt7915_mcu_add_bss_info(phy, vif, false);
+ 	mt7915_mcu_add_sta(dev, vif, NULL, false);
+-	mt76_wcid_mask_clear(dev->mt76.wcid_mask, mvif->sta.wcid.idx);
+ 
+ 	mutex_lock(&dev->mt76.mutex);
+ 	mt76_testmode_reset(phy->mt76, true);
+@@ -313,6 +312,7 @@ static void mt7915_remove_interface(struct ieee80211_hw *hw,
+ 	mutex_lock(&dev->mt76.mutex);
+ 	dev->mt76.vif_mask &= ~BIT_ULL(mvif->mt76.idx);
+ 	phy->omac_mask &= ~BIT_ULL(mvif->mt76.omac_idx);
++	mt76_wcid_mask_clear(dev->mt76.wcid_mask, mvif->sta.wcid.idx);
+ 	mutex_unlock(&dev->mt76.mutex);
+ 
+ 	spin_lock_bh(&dev->sta_poll_lock);
 -- 
 2.53.0
 
